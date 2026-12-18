@@ -1,0 +1,118 @@
+/* ===================== FUNDO DE TODAS AS ABAS (proposta fundo-a, opção fA2 "Um A grande no canto") =====================
+   Aprovado pelo dono em 13/12/2026 na página de aprovação (Sim, sem comentário). Veio depois da recusa da proposta
+   "fundo-padrao", em que o dono escreveu: "precisa aparecer o A do aprendice no fundo" e "abas que não são das matérias
+   não ficaram com o fundo quadriculado". A proposta fundo-a dizia, no texto que ele aprovou: "Fora das matérias: sem
+   quadriculado, com a aguada no canto e o A. Dentro das matérias: quadriculado com aquarela na cor da matéria e o A."
+   Por isso o quadriculado continua só nas matérias; pôr a grade fora delas é mudança visual e precisa de nova proposta
+   ao dono. Reprodução do protótipo aprovado; as imagens estão em
+   src/assets/fundo/ (as quatro aguadas grandes recomprimidas em webp, de 3,6 MB para 0,9 MB: só o alfa delas
+   é usado; na tela, a diferença para o protótipo é de no máximo 5 níveis de 255, em média 0,5).
+
+   - Fora das matérias (Início, Simulados, Revisão, Provas, Configurações...): papel creme com fibra leve, sem quadriculado,
+     e a aguada lima da marca só no canto de cima, à direita: duas máscaras em alfa (corpo, veio) pintadas com o lima;
+     rola com a página, não repete e acaba sozinha.
+   - Dentro de uma matéria: a folha quadriculada (48 px e linha da margem, nas posições de sempre) e, por baixo dela,
+     duas aguadas na cor da matéria (aguada-1 com os respingos de aguada-3, e aguada-2), ladrilhos de períodos diferentes.
+   - Nas duas: um único "A" grande do logo, em relevo seco, como marca-d'água, fixo no canto de baixo, à direita da área
+     do conteúdo (não rola, não repete), por cima do papel e por baixo do conteúdo.
+
+   As aguadas da matéria vêm em duas resoluções (image-set): a tela comum (1x) baixa e decodifica o ladrilho já no tamanho
+   em que ele aparece (aguada-N-1x, o alfa do original do protótipo reduzido em Lanczos), e a tela de alta densidade
+   (1,5x ou mais) continua com o arquivo grande. O desenho é o mesmo; o original de 11 megapixels atrasava em cerca de
+   100 ms a primeira pintura da aguada (o LCP da matéria).
+
+   Camadas (todas dentro do contexto de empilhamento da coluna .principal, então nunca passam por cima do conteúdo nem
+   recebem clique): fundo da .principal (papel + fibra) < aguadas (::before/::after da .principal) < "A" (::before/::after
+   da .conteudo-wrap) < quadriculado (fundo da .conteudo-wrap, só na matéria) < conteúdo. */
+
+.principal { position: relative; isolation: isolate; background-color: var(--papel);
+  background-image: url('../assets/fundo/fibra-claro.webp'); background-size: 520px 520px; background-position: 0 0; background-repeat: repeat;
+  /* aguada do canto: lugar e tamanho (a mesma conta nas duas máscaras) */
+  --ag-pos: right 0 top var(--topo, 61px); --ag-tam: clamp(620px, 86%, 1340px) auto;
+  --ag-base: #A6BD22; --ag-f: .80; --ag-f2: .36;
+  --ag-cor: color-mix(in srgb, var(--ag-base) 38%, #FFFFFF); --ag-cor2: color-mix(in srgb, var(--ag-base) 60%, #FFFFFF); }
+[data-theme='dark'] .principal { background-image: url('../assets/fundo/fibra-escuro.webp'); --ag-f: .80; --ag-f2: .70;
+  --ag-cor: color-mix(in srgb, var(--ag-base) 30%, #14140C); --ag-cor2: color-mix(in srgb, var(--ag-base) 38%, #14140C); }
+@supports (color: oklch(from red l c h)) {
+  .principal { --ag-cor: oklch(.93 .125 119); --ag-cor2: oklch(.88 .15 121); }
+  [data-theme='dark'] .principal { --ag-cor: oklch(.258 .072 128); --ag-cor2: oklch(.285 .085 128); }
+}
+/* janela por cima de tudo aberta de dentro da coluna (lupa da questão, confirmação do simulado, livro de revisão): a
+   coluna inteira sobe acima do menu lateral (z-index 2), senão o menu ficaria por cima do véu */
+.principal:has(.veu, .lv) { z-index: 3; }
+
+.principal::before, .principal::after, .conteudo-wrap::before, .conteudo-wrap::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+
+/* ---------- a aguada lima do canto (fora das matérias) ---------- */
+.principal::before { z-index: -2; background: var(--ag-cor); opacity: var(--ag-f);
+  -webkit-mask: url('../assets/fundo/corpo.webp') var(--ag-pos) / var(--ag-tam) no-repeat; mask: url('../assets/fundo/corpo.webp') var(--ag-pos) / var(--ag-tam) no-repeat; }
+.principal::after { z-index: -2; background: var(--ag-cor2); opacity: var(--ag-f2);
+  -webkit-mask: url('../assets/fundo/veio.webp') var(--ag-pos) / var(--ag-tam) no-repeat; mask: url('../assets/fundo/veio.webp') var(--ag-pos) / var(--ag-tam) no-repeat; }
+
+/* ---------- dentro da matéria ---------- */
+.casca.em-materia .principal { background-image: none; --aq-mix: darken;
+  --aq-t1: color-mix(in srgb, var(--p) 45%, #FFFFFF); --aq-t2: color-mix(in srgb, var(--p) 32%, #FFFFFF);
+  --aq-1: color-mix(in srgb, var(--aq-t1) 24%, var(--papel)); --aq-2: color-mix(in srgb, var(--aq-t2) 16%, var(--papel));
+  /* quadriculado e margem translúcidos (a mesma cor de antes sobre o papel limpo; sobre a tinta, escurecem a tinta) */
+  --aq-quadro: color-mix(in srgb, #3F7FD6 6%, transparent); --aq-margem: color-mix(in srgb, #E2487E 22%, transparent); }
+[data-theme='dark'] .casca.em-materia .principal { --aq-mix: lighten;
+  --aq-t1: color-mix(in srgb, var(--p) 80%, #808080); --aq-t2: color-mix(in srgb, var(--p) 65%, #808080);
+  --aq-1: color-mix(in srgb, var(--aq-t1) 23%, var(--papel)); --aq-2: color-mix(in srgb, var(--aq-t2) 16%, var(--papel));
+  --aq-quadro: color-mix(in srgb, #8DB4E2 4%, transparent); --aq-margem: color-mix(in srgb, #EE6E9A 16%, transparent); }
+@supports (color: oklch(from red l c h)) {
+  .casca.em-materia .principal { --aq-t1: oklch(from var(--p) .80 calc(c * .75) h); --aq-t2: oklch(from var(--p) .84 calc(c * .50) calc(h + 15)); }
+  [data-theme='dark'] .casca.em-materia .principal { --aq-t1: oklch(from var(--p) .52 calc(c * .70) h); --aq-t2: oklch(from var(--p) .50 calc(c * .55) calc(h + 15)); }
+}
+/* as aguadas: a primeira tinta leva junto os respingos (aguada-3), somados na mesma máscara; a segunda é o tom vizinho.
+   A tinta é transparente: 'darken' no claro e 'lighten' no escuro (onde duas se cruzam não soma). */
+.casca.em-materia .principal::before, .casca.em-materia .principal::after { z-index: -3; opacity: 1; mix-blend-mode: var(--aq-mix); }
+.casca.em-materia .principal::before { background: var(--aq-1);
+  -webkit-mask: image-set(url('../assets/fundo/aguada-1-1x.webp') 1x, url('../assets/fundo/aguada-1.webp') 1.5x) 0 0 / 1600px auto repeat,
+    image-set(url('../assets/fundo/aguada-3-1x.webp') 1x, url('../assets/fundo/aguada-3.webp') 1.5x) 0 0 / 1024px auto repeat;
+  mask: image-set(url('../assets/fundo/aguada-1-1x.avif') type('image/avif') 1x, url('../assets/fundo/aguada-1-1x.webp') type('image/webp') 1x, url('../assets/fundo/aguada-1.webp') 1.5x) 0 0 / 1600px auto repeat,
+    image-set(url('../assets/fundo/aguada-3-1x.webp') 1x, url('../assets/fundo/aguada-3.webp') 1.5x) 0 0 / 1024px auto repeat;
+  -webkit-mask-composite: source-over; mask-composite: add; }
+.casca.em-materia .principal::after { background: var(--aq-2);
+  -webkit-mask: image-set(url('../assets/fundo/aguada-2-1x.webp') 1x, url('../assets/fundo/aguada-2.webp') 1.5x) 0 0 / 1792px auto repeat;
+  mask: image-set(url('../assets/fundo/aguada-2-1x.avif') type('image/avif') 1x, url('../assets/fundo/aguada-2-1x.webp') type('image/webp') 1x, url('../assets/fundo/aguada-2.webp') 1.5x) 0 0 / 1792px auto repeat; }
+/* na tela 1x as quatro aguadas grandes vêm primeiro em AVIF sem perda (os mesmos pixels do webp, uns 30% mais leve:
+   de 544 KB para 379 KB no claro e de 307 KB para 200 KB no escuro); o navegador que não lê AVIF, ou não conhece type()
+   no image-set, fica com o webp (a declaração -webkit-mask, logo acima, é a reserva de quem descarta a sem prefixo) */
+/* escuro: as mesmas aguadas com o grão mais fino, para a falha do grão não virar furo preto */
+[data-theme='dark'] .casca.em-materia .principal::before {
+  -webkit-mask-image: image-set(url('../assets/fundo/aguada-1-escuro-1x.webp') 1x, url('../assets/fundo/aguada-1-escuro.webp') 1.5x), image-set(url('../assets/fundo/aguada-3-1x.webp') 1x, url('../assets/fundo/aguada-3.webp') 1.5x);
+  mask-image: image-set(url('../assets/fundo/aguada-1-escuro-1x.avif') type('image/avif') 1x, url('../assets/fundo/aguada-1-escuro-1x.webp') type('image/webp') 1x, url('../assets/fundo/aguada-1-escuro.webp') 1.5x), image-set(url('../assets/fundo/aguada-3-1x.webp') 1x, url('../assets/fundo/aguada-3.webp') 1.5x); }
+[data-theme='dark'] .casca.em-materia .principal::after {
+  -webkit-mask-image: image-set(url('../assets/fundo/aguada-2-escuro-1x.webp') 1x, url('../assets/fundo/aguada-2-escuro.webp') 1.5x);
+  mask-image: image-set(url('../assets/fundo/aguada-2-escuro-1x.avif') type('image/avif') 1x, url('../assets/fundo/aguada-2-escuro-1x.webp') type('image/webp') 1x, url('../assets/fundo/aguada-2-escuro.webp') 1.5x); }
+/* o quadriculado e a linha da margem ficam no fundo da coluna do conteúdo (.conteudo-wrap), acima das aguadas e do "A" e
+   abaixo do conteúdo, até o pé da página. Origem: a borda esquerda do .conteudo cai numa linha vertical (também quando ele
+   fica centralizado acima de --pag-max) e a primeira linha horizontal fica meia linha abaixo da barra do topo (a mesma
+   conta de ui/gradeTexto.ts). */
+.casca.em-materia .conteudo-wrap { flex: 1 0 auto;
+  --gt-x: max(var(--pag-x), calc(50% + var(--quadro-passo) / 2 - var(--pag-max) / 2 + var(--pag-x)));
+  background-image:
+    linear-gradient(to right, transparent calc(var(--margem-x) - 1px), var(--aq-margem) calc(var(--margem-x) - 1px),
+      var(--aq-margem) calc(var(--margem-x) + 1px), transparent calc(var(--margem-x) + 1px)),
+    linear-gradient(to right, var(--aq-quadro) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--aq-quadro) 1px, transparent 1px);
+  background-size: 100% 100%, var(--quadro-passo) var(--quadro-passo), var(--quadro-passo) var(--quadro-passo);
+  background-position: 0 0, calc(var(--gt-x) - 1px) 0, 0 calc(var(--quadro-passo) / 2);
+  background-repeat: no-repeat, repeat, repeat; }
+
+/* ---------- o "A" grande, fixo no canto de baixo à direita ----------
+   Fora das matérias é uma imagem de luz e sombra (a-claro/escuro). Dentro da matéria, a mesma letra em duas máscaras, por
+   cima das aguadas e por baixo do quadriculado: ::before pinta com a cor do papel (a letra prensada repele a aguada e fica
+   mais clara que a tinta em volta); ::after pinta com a cor da própria aguada e mistura como ela (a tinta se junta na
+   aresta). Nenhuma das duas deixa o fundo mais carregado que o ponto mais carregado da aguada. */
+.conteudo-wrap::before { content: none; }
+.conteudo-wrap::after, .casca.em-materia .conteudo-wrap::before { content: ''; position: fixed; inset: auto;
+  right: clamp(16px, 2.6vw, 56px); bottom: clamp(12px, 2.6vh, 40px); height: min(66vh, 46vw); aspect-ratio: 1053 / 1320; }
+.conteudo-wrap::after { z-index: -3; background: url('../assets/fundo/a-claro.webp') 50% 50% / contain no-repeat; }
+[data-theme='dark'] .conteudo-wrap::after { background-image: url('../assets/fundo/a-escuro.webp'); }
+.casca.em-materia .conteudo-wrap::before { z-index: -2; background: var(--papel);
+  -webkit-mask: url('../assets/fundo/a-materia-claro-papel.webp') 50% 50% / contain no-repeat; mask: url('../assets/fundo/a-materia-claro-papel.webp') 50% 50% / contain no-repeat; }
+.casca.em-materia .conteudo-wrap::after { z-index: -2; background: var(--aq-1); mix-blend-mode: var(--aq-mix);
+  -webkit-mask: url('../assets/fundo/a-materia-claro-tinta.webp') 50% 50% / contain no-repeat; mask: url('../assets/fundo/a-materia-claro-tinta.webp') 50% 50% / contain no-repeat; }
+[data-theme='dark'] .casca.em-materia .conteudo-wrap::before { -webkit-mask-image: url('../assets/fundo/a-materia-escuro-papel.webp'); mask-image: url('../assets/fundo/a-materia-escuro-papel.webp'); }
+[data-theme='dark'] .casca.em-materia .conteudo-wrap::after { -webkit-mask-image: url('../assets/fundo/a-materia-escuro-tinta.webp'); mask-image: url('../assets/fundo/a-materia-escuro-tinta.webp'); }

@@ -1,0 +1,570 @@
+{
+ "Pce5a3ab2": {
+  "n": "22",
+  "conceito": "Variação percentual de uma carteira: média ponderada das variações.",
+  "equivocos": {
+   "A": "M03.2:ignorou-os-pesos",
+   "B": "M03.2:so-as-perdas",
+   "C": "M03.2:sem-origem-identificada",
+   "D": "M03.2:trocou-o-sinal"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Cada parte do capital varia com sua taxa. A variação total é a soma de (peso · variação): 35% · (+15%) + 25% · (−10%) + 40% · (−5%).",
+    "formulas": [
+     "variação total = Σ peso · variação"
+    ],
+    "simbolos": []
+   },
+   "pista": "Quanto cada aplicação contribui para a variação, em pontos percentuais?",
+   "passos": [
+    {
+     "faz": "Ações A",
+     "conta": "0,35 · 15% = +5,25%",
+     "porque": "A fatia A é 35% do capital e subiu 15%: isso soma 5,25% ao capital total.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ações B",
+     "conta": "0,25 · (−10%) = −2,5%",
+     "porque": "B é 25% do capital e caiu 10%: tira 2,5% do capital total.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Cripto",
+     "conta": "0,40 · (−5%) = −2%",
+     "porque": "A cripto é 40% do capital e caiu 5%: tira 2% do capital total.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Total",
+     "conta": "5,25 − 2,5 − 2 = +0,75% → alternativa E",
+     "porque": "Aumentou 0,75%.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — aumentou 0,75%.",
+   "checagem": "Com capital de 1 000: A vira 350 · 1,15 = 402,50; B vira 250 · 0,9 = 225; cripto vira 400 · 0,95 = 380. Soma 1 007,50: +0,75%. Confere.",
+   "erradas": {
+    "A": "O capital mudou: 1 000 vira 1 007,50.",
+    "B": "4,50% é só a soma das perdas (2,5% + 2% do capital), sem o ganho de 5,25% que veio de A.",
+    "C": "Com capital de 1 000, uma alta de 4,50% daria 1 045; as contas dão 1 007,50.",
+    "D": "O sinal está trocado: o resultado é +0,75%, não −0,75%."
+   },
+   "armadilha": "Somar as variações sem os pesos (15 − 10 − 5 = 0) e concluir que nada mudou.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Variação do capital.",
+    "chave": "+5,25 − 2,5 − 2 = +0,75%.",
+    "cuidado": "Pese cada variação pela fatia do capital."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "compensação",
+    "ideia": "As perdas somam 2,5 + 2 = 4,5 p.p. Para empatar, A (35% do capital) teria de subir 4,5 ÷ 0,35 ≈ 12,86%. Subiu 15%: sobram (15 − 12,86) · 0,35 ≈ 0,75 p.p. de ganho."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "+5,25",
+    "nota": "A"
+   },
+   {
+    "linha": "−2,5",
+    "nota": "B"
+   },
+   {
+    "linha": "−2",
+    "nota": "cripto"
+   },
+   {
+    "linha": "+0,75%",
+    "nota": "resposta"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "mat-0049"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P1088e958": {
+  "n": "20",
+  "conceito": "Usar o termo geral do binômio de Newton e a contagem de anagramas para montar uma equação em a.",
+  "equivocos": {
+   "A": "M13.3:valor-sem-base",
+   "B": "M13.3:expoente-trocado",
+   "C": "M13.3:valor-sem-base",
+   "E": "M13.3:valor-sem-base"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "No desenvolvimento de (x + a)⁶, o termo com x² usa x duas vezes e a quatro vezes: C(6, 2) x² a⁴. O lado direito vem da contagem: TERMO tem 5 letras diferentes, então 5! anagramas. A equação compara o coeficiente com o dobro disso. Atenção: o a aparece com expoente 4, não 2.",
+    "formulas": [
+     "termo de (x + a)ⁿ com xᵏ: C(n, k) xᵏ aⁿ⁻ᵏ",
+     "anagramas de palavra com n letras diferentes: n!"
+    ],
+    "simbolos": [
+     [
+      "C(6, 2)",
+      "número binomial 6! / (2! 4!) = 15"
+     ],
+     [
+      "anagrama",
+      "reordenação das letras de uma palavra"
+     ],
+     [
+      "a ∈ ℝ",
+      "a é um número real"
+     ]
+    ]
+   },
+   "pista": "Escreva o termo em x² do binômio com cuidado no expoente de a.",
+   "passos": [
+    {
+     "faz": "Escreva o coeficiente de x²",
+     "conta": "C(6, 2) x² a⁶⁻² → 15 a⁴",
+     "porque": "(x + a)⁶ é o produto de 6 fatores (x + a). Para ter x², pega-se o x em 2 deles e o a nos outros 4, que dão a⁴. C(6, 2) é a combinação: quantos jeitos há de escolher esses 2 fatores entre 6, sem ordem: (6 × 5)/(2 × 1) = 15.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conte os anagramas e dobre",
+     "conta": "5! = 120 → 2 × 120 = 240",
+     "porque": "Anagrama é cada jeito de reordenar as letras da palavra. As 5 letras de TERMO são diferentes: 5 opções para a 1ª posição, 4 para a 2ª, e assim por diante, 5! = 5 × 4 × 3 × 2 × 1 = 120. O coeficiente é o dobro disso.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Resolva a equação",
+     "conta": "15 a⁴ = 240 → a⁴ = 240/15 → a⁴ = 16",
+     "porque": "O 15 que multiplica passa para o outro lado dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire a raiz quarta",
+     "conta": "a⁴ = 16 → a² = 4 → a = ± 2",
+     "porque": "a² = −4 não tem solução real; de a² = 4 saem 2 e −2, porque o expoente par apaga o sinal: a = ± 2, alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — a = ± 2",
+   "checagem": "Substitua: com a = 2, o termo em x² é 15 × 2⁴ = 15 × 16 = 240 = 2 × 120; com a = −2, (−2)⁴ = 16 dá o mesmo.",
+   "erradas": {
+    "A": "± 5 não confere: daria 15 × 5⁴ = 9 375, e o dobro dos anagramas é 240. O engano mais perto é escrever a² no lugar de a⁴, que leva a ± 4 (alternativa B).",
+    "B": "± 4 sai de escrever a² no lugar de a⁴: 15 a² = 240 → a² = 16 → a = ± 4. O termo em x² de (x + a)⁶ tem a⁴.",
+    "C": "± 3 não confere: daria 15 × 3⁴ = 1 215, e o dobro dos anagramas é 240. O engano mais perto é escrever a² no lugar de a⁴, que leva a ± 4 (alternativa B).",
+    "E": "± 1 não confere: daria 15 × 1⁴ = 15, e o dobro dos anagramas é 240. O engano mais perto é escrever a² no lugar de a⁴, que leva a ± 4 (alternativa B)."
+   },
+   "armadilha": "No termo em x² de (x + a)⁶, o a vem com expoente 4: quem escreve a² chega a ± 4.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Os valores reais de a para os quais o coeficiente de x² em (x + a)⁶ é 2 × (anagramas de TERMO).",
+    "chave": "15 a⁴ = 2 × 5! = 240, logo a⁴ = 16 e a = ± 2.",
+    "cuidado": "O expoente de a é 6 − 2 = 4."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "testar as alternativas",
+    "ideia": "Calcule 15 × a⁴ para cada valor: só a = 2 dá 15 × 16 = 240."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "C(6, 2) x² a⁶⁻² → 15 a⁴",
+    "nota": "coeficiente de x²"
+   },
+   {
+    "linha": "5! = 120 → 2 × 120 = 240",
+    "nota": "dobro dos anagramas"
+   },
+   {
+    "linha": "15 a⁴ = 240 → a⁴ = 240/15 → a⁴ = 16",
+    "nota": "o 15 passa dividindo"
+   },
+   {
+    "linha": "a⁴ = 16 → a² = 4 → a = ± 2",
+    "nota": "raiz quarta real de 16"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0067"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pb16be995": {
+  "n": "21",
+  "conceito": "Matriz inversa: se A é a inversa de B, então A·B = I, e cada elemento do produto vira uma equação.",
+  "equivocos": {
+   "A": "M15.1:relacao-sem-testar-valores",
+   "B": "M15.1:relacao-sem-testar-valores",
+   "D": "M15.1:relacao-sem-testar-valores",
+   "E": "M15.1:relacao-sem-testar-valores"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Dizer que A é a inversa de B é dizer que A × B dá a matriz identidade I. Você não precisa calcular inversa nenhuma: basta multiplicar linhas de A por colunas de B e igualar a 1 (na diagonal) ou a 0 (fora dela). A primeira linha de A já entrega a, b e c.",
+    "formulas": [
+     "A × B = I (A é a inversa de B)",
+     "elemento (i, j) de A × B = linha i de A × coluna j de B"
+    ],
+    "simbolos": [
+     [
+      "I",
+      "matriz identidade: 1 na diagonal principal e 0 no resto"
+     ],
+     [
+      "inversa",
+      "matriz que, multiplicada pela outra, dá I"
+     ],
+     [
+      "a, b, c ∈ ℝ",
+      "a, b e c são números reais"
+     ]
+    ]
+   },
+   "pista": "Escreva A × B = I e use só a primeira linha de A, multiplicando-a por cada coluna de B.",
+   "passos": [
+    {
+     "faz": "Use a primeira coluna de B",
+     "conta": "(−1) × (a − 2) + (−1) × 0 + 2 × 1 = 1 → −a + 4 = 1 → −a = −3 → a = 3",
+     "porque": "A é a inversa de B, então A × B = I, a matriz identidade (1 na diagonal, 0 fora dela). Cada elemento do produto é uma linha de A vezes uma coluna de B, termo a termo e somando. O elemento (1, 1) usa a 1ª linha de A, (−1, −1, 2), e a 1ª coluna de B, (a − 2, 0, 1), e vale 1 por estar na diagonal. O 4 passa subtraindo e, trocando o sinal dos dois lados, a = 3.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Use a segunda coluna de B",
+     "conta": "(−1) × 1 + (−1) × b + 2 × 0 = 0 → −1 − b = 0 → b = −1",
+     "porque": "Elemento (1, 2): 1ª linha de A vezes a 2ª coluna de B, (1, b, 0). Está fora da diagonal, então vale 0. O −1 passa somando e o sinal de b se inverte.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Use a terceira coluna de B",
+     "conta": "(−1) × 0 + (−1) × 2 + 2 × c = 0 → 2c = 2 → c = 1",
+     "porque": "Elemento (1, 3): 1ª linha de A vezes a 3ª coluna de B, (0, 2, c), também vale 0. O −2 passa somando e o 2 que multiplica c vai dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a relação da alternativa C",
+     "conta": "bc = (−1) × 1 = −1 | −1/(a − 2) = −1/(3 − 2) = −1",
+     "porque": "Com a = 3, b = −1 e c = 1, os dois lados da relação da alternativa C valem −1: ela é a verdadeira.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — bc = −1/(a − 2)",
+   "checagem": "Com a = 3, b = −1 e c = 1, B = (1  1  0 / 0  −1  2 / 1  0  1). Faça as outras linhas do produto: a 2.ª linha de A, (2, 1, −2), dá 2 − 2 = 0, 2 − 1 = 1 e 2 − 2 = 0; a 3.ª, (1, 1, −1), dá 1 − 1 = 0, 1 − 1 = 0 e 2 − 1 = 1. Sai a identidade inteira.",
+   "erradas": {
+    "A": "Com a = 3, b = −1 e c = 1: bc = −1, mas −(2b + a)/2 = −(−2 + 3)/2 = −1/2.",
+    "B": "Sai de abrir −(a − 2) como −a − 2 na 1ª equação: −a − 2 + 2 = 1 dá a = −1, e então 1/(ac) = 1/((−1) × 1) = −1 = bc. Com o sinal certo, a = 3, e 1/(ac) = 1/(3 × 1) = 1/3, diferente de bc = −1.",
+    "D": "Com a = 3, b = −1 e c = 1: 2bc = −2, mas 1/(a − 1) = 1/2.",
+    "E": "Com a = 3, b = −1 e c = 1: bc = −1, mas (1 − ba)/2 = (1 + 3)/2 = 2."
+   },
+   "armadilha": "Errar o sinal ao abrir −(a − 2) como −a − 2: a 1ª equação vira −a − 2 + 2 = 1 e dá a = −1; aí 1/(ac) = 1/((−1) × 1) = −1 = bc, e o aluno marca a alternativa B. O certo é −(a − 2) = −a + 2, que dá a = 3.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Qual relação entre a, b e c é verdadeira sabendo que A é a inversa de B.",
+    "chave": "A × B = I: a 1.ª linha de A vezes as colunas de B dá a = 3, b = −1 e c = 1, logo bc = −1 = −1/(a − 2).",
+    "cuidado": "Na diagonal o produto vale 1; fora dela, 0."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "B × A = I",
+    "ideia": "Também vale B × A = I: a 1.ª coluna de A com a 3.ª linha de B dá −1 + c = 0, c = 1, e o resto sai igual."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "(−1) × (a − 2) + (−1) × 0 + 2 × 1 = 1 → −a + 4 = 1 → −a = −3 → a = 3",
+    "nota": "linha 1 × coluna 1 = 1"
+   },
+   {
+    "linha": "(−1) × 1 + (−1) × b + 2 × 0 = 0 → −1 − b = 0 → b = −1",
+    "nota": "linha 1 × coluna 2 = 0"
+   },
+   {
+    "linha": "(−1) × 0 + (−1) × 2 + 2 × c = 0 → 2c = 2 → c = 1",
+    "nota": "linha 1 × coluna 3 = 0"
+   },
+   {
+    "linha": "bc = (−1) × 1 = −1 | −1/(a − 2) = −1/(3 − 2) = −1",
+    "nota": "os dois lados batem"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0071"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pdc0be22e": {
+  "n": "19",
+  "conceito": "Perímetro do floco de Koch: a cada iteração o perímetro é multiplicado por 4/3, formando uma PG.",
+  "equivocos": {
+   "A": "M07.4:expoente-do-denominador",
+   "C": "M07.4:valor-que-nao-fecha",
+   "D": "M07.4:valor-que-nao-fecha",
+   "E": "M07.4:valor-que-nao-fecha"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Em cada iteração, todo segmento vira 4 segmentos com 1/3 do comprimento. Então o número de lados é multiplicado por 4 e o tamanho de cada lado é dividido por 3: o perímetro é multiplicado por 4/3. O perímetro forma uma progressão geométrica que começa em 3 cm.",
+    "formulas": [
+     "P(n) = 3 · (4/3)ⁿ",
+     "aᵐ = aⁿ ⇒ m = n (mesma base)"
+    ],
+    "simbolos": [
+     [
+      "n",
+      "número da iteração (o triângulo é n = 0)"
+     ],
+     [
+      "P(n)",
+      "perímetro da figura na iteração n, em cm"
+     ],
+     [
+      "PG",
+      "progressão geométrica: cada termo é o anterior vezes a mesma razão"
+     ]
+    ]
+   },
+   "pista": "Veja o que acontece com um lado só: em quantos pedaços ele vira e de que tamanho.",
+   "passos": [
+    {
+     "faz": "Descubra o fator por iteração",
+     "conta": "fator = 4 × 1/3 = 4/3",
+     "porque": "Cada lado é dividido em 3 partes iguais; a do meio sai e entram dois lados do triângulo novo, do mesmo tamanho: o lado vira 4 pedaços de 1/3 do comprimento. Assim, a cada iteração (cada vez que os passos 1 e 2 são feitos) o perímetro é multiplicado por 4/3.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva o perímetro na iteração n",
+     "conta": "P(0) = 3 × 1 = 3 | P(n) = 3 × (4/3)ⁿ",
+     "porque": "O triângulo inicial, a iteração 0, tem 3 lados de 1 cm. O perímetro forma uma PG (progressão geométrica: cada termo é o anterior vezes o mesmo número, a razão) que começa em 3 e tem razão 4/3; depois de n iterações, multiplicou-se n vezes por 4/3, que é (4/3)ⁿ.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale ao perímetro dado",
+     "conta": "3 × (4/3)ⁿ = 256/27 → (4/3)ⁿ = 256/(27 × 3) → (4/3)ⁿ = 256/81",
+     "porque": "O perímetro dado no enunciado é 256/27 cm. O 3 que multiplica passa para o outro lado dividindo: 27 × 3 = 81.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva como potência de 4/3",
+     "conta": "256/81 = 4⁴/3⁴ = (4/3)⁴ | (4/3)ⁿ = (4/3)⁴ → n = 4",
+     "porque": "256 = 4 × 4 × 4 × 4 = 4⁴ e 81 = 3 × 3 × 3 × 3 = 3⁴; com a mesma base, os expoentes são iguais.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ligue à alternativa",
+     "conta": "",
+     "porque": "A questão pede o número da iteração, que é o expoente n = 4: alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — iteração 4",
+   "checagem": "Conte lados e tamanho: na iteração 4 há 3 · 4⁴ = 768 lados de 1/3⁴ = 1/81 cm; 768/81 = 256/27 cm. Fecha.",
+   "erradas": {
+    "A": "3 sai de tirar o expoente do 27 = 3³; mas na iteração 3 o perímetro é 3 × (4/3)³ = 64/9 cm, e não 256/27.",
+    "C": "5 sai de usar o termo geral aₙ = a₁ × qⁿ⁻¹ com a₁ = 3: 3 × (4/3)ⁿ⁻¹ = 256/27 dá n − 1 = 4 e n = 5. Mas o triângulo é a iteração 0, então o 5º termo é a iteração 4.",
+    "D": "Na iteração 6 o perímetro é 3 × (4/3)⁶ = 4096/243 cm, perto de 16,86 cm, bem mais que 256/27 cm, perto de 9,48 cm.",
+    "E": "Na iteração 7 o perímetro é 3 × (4/3)⁷ = 16384/729 cm, perto de 22,47 cm, mais que o dobro de 256/27 cm, perto de 9,48 cm."
+   },
+   "armadilha": "Ver 27 = 3³ no denominador e marcar iteração 3, alternativa A. Antes é preciso dividir pelo perímetro inicial 3: (4/3)ⁿ = 256/81 = (4/3)⁴, iteração 4.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A iteração em que o perímetro vale 256/27 cm.",
+    "chave": "P(n) = 3 · (4/3)ⁿ; (4/3)ⁿ = 256/81 = (4/3)⁴.",
+    "cuidado": "Divida pelo perímetro inicial 3 antes de comparar as potências."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "tabela de iterações",
+    "ideia": "Multiplique por 4/3 em sequência: 3 → 4 → 16/3 → 64/9 → 256/27; o quinto termo é a iteração 4."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "fator = 4 × 1/3 = 4/3",
+    "nota": "cada lado vira 4 de um terço"
+   },
+   {
+    "linha": "P(n) = 3 × (4/3)ⁿ",
+    "nota": "PG que começa em 3 cm"
+   },
+   {
+    "linha": "3 × (4/3)ⁿ = 256/27 → (4/3)ⁿ = 256/(27 × 3) → (4/3)ⁿ = 256/81",
+    "nota": "o 3 passa dividindo"
+   },
+   {
+    "linha": "(4/3)ⁿ = (4/3)⁴ → n = 4",
+    "nota": "mesma base, mesmo expoente"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0078"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pc2bd8b58": {
+  "n": "23",
+  "conceito": "Usar o modelo logarítmico de estimativa populacional com P1 = 16 · P0 para achar quando a população dobra.",
+  "equivocos": {
+   "B": "M06.5:tratou-o-crescimento-como-linear",
+   "C": "M06.5:tratou-o-crescimento-como-linear",
+   "D": "M06.5:tratou-o-crescimento-como-linear",
+   "E": "M06.5:tratou-o-crescimento-como-linear"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O modelo é uma igualdade de logaritmos: substitua Pn = 2 · P0 e P1/P0 = 16 e o log(P0) dos dois lados se cancela. Escrevendo 16 como 2⁴, tudo vira múltiplo de log 2, que também se cancela. N é o tempo entre as pesquisas, de 2004 a 2024.",
+    "formulas": [
+     "log(Pn) = log(P0) + (n/N) · log(P1/P0)",
+     "log(2 · P0) = log 2 + log(P0)",
+     "log 16 = log 2⁴ = 4 · log 2"
+    ],
+    "simbolos": [
+     [
+      "P0",
+      "população no ano base, 2004"
+     ],
+     [
+      "P1",
+      "população na outra pesquisa, 2024"
+     ],
+     [
+      "Pn",
+      "população estimada n anos depois do ano base"
+     ],
+     [
+      "N",
+      "tempo entre as duas pesquisas, em anos"
+     ]
+    ]
+   },
+   "pista": "Troque Pn por 2 · P0 e separe o logaritmo do produto.",
+   "passos": [
+    {
+     "faz": "Leia os dados do modelo",
+     "conta": "N = 2024 − 2004 = 20 | P1/P0 = 16 | Pn = 2 × P0",
+     "porque": "A população de 2024 é 16 vezes a de 2004, e se quer a estimativa igual ao dobro da de 2004.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Substitua no modelo e cancele log(P0)",
+     "conta": "log(Pn) = log(P0) + (n/N) × log(P1/P0) → log(2 × P0) = log(P0) + (n/20) × log 16 → log 2 + log(P0) = log(P0) + (n/20) × log 16 → log 2 = (n/20) × log 16",
+     "porque": "No modelo do enunciado entram Pn = 2 × P0, N = 20 e P1/P0 = 16. Log de produto é soma de logs: log(2 × P0) = log 2 + log(P0). O log(P0) aparece dos dois lados e sai: o resultado não depende do tamanho da população.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva 16 como potência de 2",
+     "conta": "log 2 = (n/20) × 4 × log 2 → 1 = (4n)/20",
+     "porque": "16 = 2⁴, e o expoente desce multiplicando: log 16 = 4 × log 2. Depois, divide-se tudo por log 2.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole n",
+     "conta": "1 = n/5 → n = 5",
+     "porque": "O 5 que divide passa multiplicando: a população dobra 5 anos após o ano base.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some ao ano base",
+     "conta": "2004 + 5 = 2009",
+     "porque": "n conta anos a partir de 2004, então o ano pedido é 2009: alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — 2009",
+   "checagem": "Pelo crescimento: o modelo equivale a Pn = P0 · 16^(n/20). Em 20 anos multiplica por 16 = 2⁴, ou seja, dobra 4 vezes; cada dobra leva 20/4 = 5 anos, e 2004 + 5 = 2009.",
+   "erradas": {
+    "B": "2012 não confere: com n = 8, Pn = 16^(8/20) × P0 ≈ 3,03 × P0, já mais que o dobro.",
+    "C": "2014 é a metade do intervalo, mas com n = 10, Pn = 16^(1/2) × P0 = 4 × P0, o quádruplo, não o dobro.",
+    "D": "2016 não confere: com n = 12, Pn = 16^(12/20) × P0 ≈ 5,28 × P0, mais que 5 vezes a população de 2004, e não o dobro.",
+    "E": "Somar o 16 do enunciado ao ano base, 2004 + 16 = 2020, confunde o fator de crescimento (16 vezes) com um número de anos. Com n = 16, Pn = 16^(16/20) × P0 ≈ 9,19 × P0, bem mais que o dobro."
+   },
+   "armadilha": "O crescimento é exponencial: quem divide o intervalo ao meio marca 2014, alternativa C, quando a população já é 4 vezes a de 2004. Como 16 = 2⁴, o dobro chega em um quarto do tempo: 5 anos.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Em que ano a estimativa da população é o dobro da de 2004.",
+    "chave": "log 2 = (n/20) · 4 · log 2 dá n = 5; 2004 + 5 = 2009.",
+    "cuidado": "Some n ao ano base e não trate o crescimento como linear."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "dobras",
+    "ideia": "16 = 2⁴: a população dobra 4 vezes em 20 anos, uma a cada 5 anos."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "log 2 = (n/20) × log 16",
+    "nota": "log(P0) cancela"
+   },
+   {
+    "linha": "1 = (4n)/20",
+    "nota": "16 = 2⁴; divide por log 2"
+   },
+   {
+    "linha": "n = 5",
+    "nota": "5 anos após 2004"
+   },
+   {
+    "linha": "2004 + 5 = 2009",
+    "nota": "ano pedido"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0080"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ }
+}

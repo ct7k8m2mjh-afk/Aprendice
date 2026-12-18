@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulados · Opção 6 · Recomendada</title>
+<link rel="stylesheet" href="casca.css">
+<style>
+  :root { --ease: cubic-bezier(.16, 1, .3, 1); --t-rapido: 160ms; --t-medio: 240ms; --t-longo: 300ms;
+    /* cor principal de cada matéria (docs/cores/paleta.json): barras e pontos; o tom de texto fica para letra */
+    --p-mat: #1F3FA6; --p-por: #8A3FD1; --p-qui: #D31A8D; --p-bio: #3FA535; --p-fis: #F27700; --p-his: #75451D; --p-geo: #0F6E7A; --p-ing: #AC002A; --p-fs: #E8B616;
+    /* nota da prova feita: uma cor só (o verde de "certo"), do claro ao escuro */
+    --nota-1: color-mix(in srgb, var(--certo) 30%, var(--folha)); --nota-2: color-mix(in srgb, var(--certo) 55%, var(--folha)); --nota-3: color-mix(in srgb, var(--certo) 78%, var(--folha)); --nota-4: var(--certo); }
+  :root[data-theme='dark'] { --p-mat: #6B93F6; --p-his: #B77B4C; --p-geo: #59A0AB; --p-ing: #FE3E3A; --p-por: #B679FC; }
+  ::selection { background: color-mix(in srgb, var(--lima) 55%, var(--folha)); color: #2B2722; }
+
+  .duas { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
+
+  /* lista de instituições */
+  .lista { position: sticky; top: 77px; display: flex; flex-direction: column; height: calc(100vh - 101px); min-height: 480px; padding: 0; overflow: hidden; }
+  .lista .topo-l { padding: 16px 16px 12px; border-bottom: 1px solid var(--linha); display: grid; gap: 12px; }
+  .lista .seg button { flex: 1; height: 36px; font-size: 14px; }
+  .lista .seg button small { margin-left: 5px; font-size: 13px; font-weight: 600; color: inherit; }
+  .lista .campo-busca { height: 44px; }
+  .lista .campo-busca input { height: 42px; }
+  .leg-tl { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; font-size: 14px; color: var(--lapis); }
+  .leg-tl .escala { display: inline-flex; align-items: center; gap: 6px; }
+  .leg-tl .escala i { width: 14px; height: 6px; border-radius: 3px; }
+  .leg-tl .com i { width: 14px; height: 6px; border-radius: 3px; display: inline-block; vertical-align: 2px; margin-right: 6px; background: var(--aviso); }
+  .rolo { position: relative; overflow: auto; padding: 0 8px 120px; flex: 1; scrollbar-width: thin; scrollbar-color: var(--borda2) transparent; overscroll-behavior: contain; }
+  .rolo h3 { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; margin: 0 -8px; padding: 12px 18px 8px; background: var(--folha); border-bottom: 1px solid var(--linha);
+    font: 600 14px 'Familjen Grotesk', sans-serif; color: var(--fraco); }
+  .rolo h3 + .it { margin-top: 4px; }
+  .it { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; text-align: left; border: 0; background: none; border-radius: 12px; padding: 12px;
+    transition: background-color var(--t-rapido) var(--ease); }
+  .it:hover { background: color-mix(in srgb, var(--tinta) 4%, var(--folha)); }
+  .it b { font: 700 16px/1.2 'Inter Tight', sans-serif; letter-spacing: -.01em; min-width: 0; }
+  .it .loc { grid-column: 1; font-size: 14px; color: var(--lapis); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .it .qtd { grid-column: 2; grid-row: 1; font-size: 14px; color: var(--fraco); }
+  .it .tl { grid-column: 1 / -1; margin-top: 8px; }
+  .it[aria-current='true'] { background: var(--marca); color: var(--marca-ink); }
+  .it[aria-current='true'] .loc, .it[aria-current='true'] .qtd { color: inherit; opacity: .8; }
+
+  /* linha do tempo de cada instituição: 2027 (esquerda) → 2020, como as abas do painel */
+  .tl { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+  .tl i { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--tinta) 7%, var(--folha)); }
+  .tl i.t { background: color-mix(in srgb, var(--tinta) 45%, var(--folha)); }
+  .tl i.n1 { background: var(--nota-1); } .tl i.n2 { background: var(--nota-2); } .tl i.n3 { background: var(--nota-3); } .tl i.n4 { background: var(--nota-4); }
+  .tl i.c { background: var(--aviso); }
+  .it[aria-current='true'] .tl i { background: color-mix(in srgb, var(--marca-ink) 14%, var(--marca)); }
+  .it[aria-current='true'] .tl i.t { background: color-mix(in srgb, var(--marca-ink) 68%, var(--marca)); }
+  .it[aria-current='true'] .tl i[class^='n'] { background: color-mix(in srgb, var(--certo) 50%, var(--marca-ink)); }
+  .it[aria-current='true'] .tl i.c { background: color-mix(in srgb, var(--aviso) 55%, var(--marca-ink)); }
+
+  /* painel */
+  .painel { min-width: 0; padding: 28px 32px 32px; margin-bottom: 120px; }
+  .p-in { animation: entra var(--t-medio) var(--ease) both; }
+  @keyframes entra { from { opacity: 0; transform: translateY(8px); } }
+  .p-cab { display: flex; align-items: flex-start; gap: 16px; }
+  .p-cab .info { flex: 1; min-width: 0; }
+  .p-cab h2 { font-size: 32px; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; }
+  .p-cab p { margin: 8px 0 0; color: var(--lapis); font-size: 16px; }
+  .p-meta { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .p-meta .chip { cursor: default; }
+  .p-meta .chip .ic { width: 16px; height: 16px; }
+
+  /* abas de ano: o fundo da escolhida desliza; os pontos dizem quantas provas há naquele ano */
+  .anos { position: relative; display: flex; gap: 2px; margin: 24px 0 20px; padding: 4px; border-radius: 14px; background: color-mix(in srgb, var(--tinta) 6%, transparent); overflow-x: auto; scrollbar-width: none; }
+  .anos .ind { position: absolute; top: 4px; left: 0; height: calc(100% - 8px); border-radius: 10px; background: var(--folha); box-shadow: 0 1px 2px rgba(21, 25, 51, .12);
+    transition: transform var(--t-medio) var(--ease), width var(--t-medio) var(--ease); }
+  .anos button { position: relative; z-index: 1; flex: 1 1 0; min-width: 58px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 9px 4px; border: 0; background: none; border-radius: 10px; color: var(--lapis); }
+  .anos button b { font: 800 18px/1 'Inter Tight', sans-serif; letter-spacing: -.02em; }
+  .anos .pts { display: flex; gap: 3px; height: 6px; }
+  .anos .pts i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--tinta) 40%, var(--folha)); }
+  .anos .pts i.n1 { background: var(--nota-1); } .anos .pts i.n2 { background: var(--nota-2); } .anos .pts i.n3 { background: var(--nota-3); } .anos .pts i.n4 { background: var(--nota-4); }
+  .anos .pts i.c { background: var(--aviso); }
+  .anos button[aria-selected='true'] { color: var(--tinta); }
+
+  /* provas do ano */
+  .eds { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+  .ed { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--borda2); border-radius: 16px; background: var(--folha);
+    transition: border-color var(--t-rapido) var(--ease); animation: entra var(--t-medio) var(--ease) both; }
+  .ed:nth-child(2) { animation-delay: 30ms; } .ed:nth-child(n+3) { animation-delay: 60ms; }
+  .ed:hover { border-color: var(--tinta); }
+  .ed.on { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
+  .ed-bt { all: unset; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+  .ed-bt::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
+  .ed:has(.ed-bt:focus-visible) { outline: 2px solid var(--tinta); outline-offset: 2px; }
+  .ed-bt .txt { flex: 1; min-width: 0; color: var(--tinta); }
+  .ed-bt b { display: block; font: 700 17px/1.25 'Inter Tight', sans-serif; letter-spacing: -.01em; }
+  .ed-bt .det { display: block; margin-top: 2px; font-size: 14px; color: var(--lapis); }
+  .ed-bt .ic { color: var(--fraco); margin-top: 2px; }
+  .ed:hover .ed-bt .ic { color: var(--tinta); }
+
+  /* o que cai, por matéria */
+  .comp { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; transform-origin: left center; animation: cresce var(--t-longo) var(--ease) both; animation-delay: 20ms; }
+  @keyframes cresce { from { transform: scaleX(0); } }
+  .comp i { min-width: 3px; }
+  .leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; color: var(--lapis); }
+  .leg span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .leg i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+  .leg b { font-weight: 600; color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+  /* o que já fez */
+  .sit { display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--linha); font-size: 14px; }
+  .sit .barra-ac { flex: 1; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--tinta) 8%, var(--folha)); overflow: hidden; }
+  .sit .barra-ac i { display: block; height: 100%; border-radius: 3px; transform-origin: left; animation: cresce var(--t-longo) var(--ease) both; animation-delay: 20ms; }
+  .sit.f .barra-ac i { background: var(--certo); } .sit.c .barra-ac i { background: var(--aviso); }
+  .sit .lapis { white-space: nowrap; }
+  .etq.meio { background: var(--aviso-bg); color: var(--aviso); }
+
+  .escolha { transition-duration: 280ms; }
+  .escolha:not(.on) { transition-duration: 180ms; }
+  .escolha .e-txt.troca { animation: troca var(--t-medio) var(--ease); }
+  @keyframes troca { from { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .p-in, .ed { animation: aparece var(--t-rapido) linear both; }
+    @keyframes aparece { from { opacity: 0; } }
+    .comp, .sit .barra-ac i { animation: none; }
+    .anos .ind { transition: none; }
+    .escolha, .escolha:not(.on) { transition: none; }
+  }
+
+</style>
+</head>
+<body>
+<div id="miolo">
+  <h1 class="sr">Simulados</h1>
+  <div id="abas"></div>
+  <div class="duas" id="duas">
+    <section class="folha lista" aria-label="Instituições">
+      <div class="topo-l">
+        <label class="campo-busca"><span id="ic-b"></span><span class="sr">Buscar instituição</span><input id="q" type="search" placeholder="Instituição, cidade ou estado"></label>
+        <div class="seg" role="group" aria-label="Quais provas" id="seg"></div>
+        <div class="leg-tl" aria-hidden="true"><span>Anos 2027 → 2020</span><span class="escala">nota <i style="background:var(--nota-1)"></i><i style="background:var(--nota-2)"></i><i style="background:var(--nota-3)"></i><i style="background:var(--nota-4)"></i></span><span class="com"><i></i>começada</span></div>
+      </div>
+      <div class="rolo" id="rolo"></div>
+    </section>
+    <section class="folha painel" id="painel" aria-labelledby="p-tit"></section>
+  </div>
+  <p class="sr" id="anuncio" aria-live="polite"></p>
+</div>
+<script src="dados.js"></script>
+<script src="casca.js"></script>
+<script>
+function inicia() {
+  const A = window.A;
+  document.getElementById('abas').innerHTML = A.abas(415);
+  document.getElementById('ic-b').innerHTML = A.icone('busca');
+  const MAT = { por: 'Português', mat: 'Matemática', bio: 'Biologia', qui: 'Química', fis: 'Física', his: 'História', geo: 'Geografia', ing: 'Inglês', fs: 'Filosofia e Sociologia' };
+  const ORDEM = ['mat', 'por', 'qui', 'bio', 'fis', 'his', 'geo', 'ing', 'fs'];
+  const DIA1 = ['por', 'ing', 'his', 'geo', 'fs'], DIA2 = ['mat', 'qui', 'bio', 'fis'];
+  const ANOS_TL = ['2027', '2026', '2025', '2024', '2023', '2022', '2021', '2020'];
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const st = { filtro: 'minha', termo: '', inst: 'Fuvest', ano: null, escolhida: null };
+  const rolo = document.getElementById('rolo'), painel = document.getElementById('painel'), duas = document.getElementById('duas');
+  const nivel = (pct) => (pct >= 80 ? 4 : pct >= 65 ? 3 : pct >= 50 ? 2 : 1);
+  // situação de um ano: melhor nota (n1 a n4), começada (c) ou nada
+  const sitDoAno = (o, a) => { const s = o.eds.filter((e) => e.ano === a).map(A.sit).filter(Boolean); const f = s.filter((x) => x.pct != null);
+    return f.length ? 'n' + nivel(Math.max(...f.map((x) => x.pct))) : s.length ? 'c' : ''; };
+  // busca por começo de palavra ("rio" acha "Rio Preto", não "Universitário")
+  const acha = (o, termo) => { const ws = A.semAcento(termo).split(/\s+/).filter(Boolean); const t = ' ' + A.semAcento([o.escola, o.nome, o.cidade, o.uf, A.REGIOES[o.regiao], o.banca, ...o.eds.map((e) => e.ano)].join(' ')).replace(/[^a-z0-9]+/g, ' ');
+    return ws.every((w) => t.includes(' ' + w)); };
+  const visiveis = () => A.provas.filter((o) => (st.termo ? acha(o, st.termo) : st.filtro === 'todas' || A.MINHA.includes(o.regiao)));
+
+  const seg = () => { const nMinha = A.provas.filter((o) => A.MINHA.includes(o.regiao)).length;
+    document.getElementById('seg').innerHTML = [['minha', 'Minha região', nMinha], ['todas', 'Todas', A.provas.length]].map(([k, t, n]) =>
+      `<button type="button" data-f="${k}" aria-pressed="${!st.termo && st.filtro === k}">${t}<small class="num">${n}</small></button>`).join(''); };
+  const item = (o) => {
+    const tl = ANOS_TL.map((a) => (o.eds.some((e) => e.ano === a) ? `<i class="${sitDoAno(o, a) || 't'}"></i>` : '<i></i>')).join('');
+    const feitas = o.eds.filter((e) => A.sit(e)).map((e) => `${e.ano}: ${A.sitTxt(e)}`).join('; ');
+    const atual = o.escola === st.inst;
+    return `<button class="it" data-e="${o.escola}" aria-current="${atual}" tabindex="${atual ? 0 : -1}"
+      aria-label="${o.escola}, ${A.local(o)}, ${o.eds.length} ${o.eds.length > 1 ? 'provas' : 'prova'} de ${A.intervalo(o)}${feitas ? '. ' + feitas : ''}">
+      <b>${o.escola}</b><span class="qtd num">${o.eds.length}</span><span class="loc">${A.local(o)}</span><span class="tl" aria-hidden="true">${tl}</span></button>`;
+  };
+  const lista = () => {
+    const l = visiveis();
+    let h = '';
+    const suas = l.filter((o) => A.ALVO.includes(o.escola));
+    if (suas.length && !st.termo) h += `<h3><span>Suas provas</span></h3>` + suas.map(item).join('');
+    for (const r of A.ORDEM_REGIOES) { const g = l.filter((o) => o.regiao === r && (st.termo || !A.ALVO.includes(o.escola))); if (g.length) h += `<h3><span>${A.REGIOES[r]}</span><span class="num">${g.length}</span></h3>` + g.map(item).join(''); }
+    rolo.innerHTML = h || '<p class="lapis" style="padding:20px 12px">Nenhuma instituição com esse nome. Confira a grafia ou busque pela cidade.</p>';
+    if (!rolo.querySelector('[tabindex="0"]')) rolo.querySelector('.it')?.setAttribute('tabindex', '0');
+  };
+  const mostraSelecionada = () => { const sel = rolo.querySelector('[aria-current="true"]'); if (!sel) return; const r = sel.offsetTop - rolo.scrollTop;
+    if (r < 46 || r > rolo.clientHeight - 140) rolo.scrollTop = sel.offsetTop - 106; };
+
+  // ENEM: 1º dia, 2º dia ou prova inteira, como no site
+  const partes = (e) => {
+    if (e.escola !== 'ENEM') return [{ id: e.id, nome: A.fase(e) || 'Prova completa', det: A.detalhe(e), a: e.a, e }];
+    const soma = (ms) => ms.reduce((s, m) => s + (e.a[m] || 0), 0), so = (ms) => Object.fromEntries(ms.filter((m) => e.a[m]).map((m) => [m, e.a[m]]));
+    return [{ id: e.id + '?parte=d1', nome: '1º dia · Linguagens e Humanas', det: `${soma(DIA1)} questões · 5 h 30`, a: so(DIA1), e },
+      { id: e.id + '?parte=d2', nome: '2º dia · Natureza e Matemática', det: `${soma(DIA2)} questões · 5 h`, a: so(DIA2), e },
+      { id: e.id + '?parte=inteira', nome: 'Os dois dias · prova inteira', det: `${e.q} questões · 10 h 30`, a: e.a, e }];
+  };
+  const composicao = (a) => {
+    const ms = ORDEM.filter((m) => a[m]).map((m) => [m, MAT[m], a[m]]);
+    return `<div class="comp" aria-hidden="true">${ms.map(([m, n, v]) => `<i style="flex:${v};background:var(--p-${m})"></i>`).join('')}</div>
+      <div class="leg"><span class="sr">O que cai:</span>${ms.map(([m, n, v]) => `<span><i style="background:var(--p-${m})" aria-hidden="true"></i>${n} <b>${v}</b></span>`).join('')}</div>`;
+  };
+  const cartao = (pt) => {
+    const s = A.sit(pt.e); const daParte = s && (pt.e.escola !== 'ENEM' || pt.id.endsWith('d1'));
+    let sit = '';
+    if (daParte && s.pct != null) sit = `<div class="sit f"><span class="etq ok">feita</span><span class="barra-ac" aria-hidden="true"><i style="width:${s.pct}%"></i></span><span class="lapis num">${s.pct}% de acertos</span></div>`;
+    else if (daParte) { const [r, t] = s.comecada.split(' de ').map(Number); sit = `<div class="sit c"><span class="etq meio">começada</span><span class="barra-ac" aria-hidden="true"><i style="width:${Math.round(100 * r / t)}%"></i></span><span class="lapis num">${r} de ${t} respondidas</span></div>`; }
+    return `<article class="ed${st.escolhida === pt.id ? ' on' : ''}" data-id="${pt.id}">
+      <button type="button" class="ed-bt" aria-pressed="${st.escolhida === pt.id}"><span class="txt"><b>${pt.nome}</b><span class="det num">${pt.det}</span></span>${A.icone('seta', 20)}</button>
+      ${composicao(pt.a)}${sit}</article>`;
+  };
+  const painelDe = () => {
+    const o = A.provas.find((x) => x.escola === st.inst);
+    const anos = [...new Set(o.eds.map((e) => e.ano))];
+    if (!anos.includes(st.ano)) st.ano = anos[0];
+    painel.innerHTML = `<div class="p-in">
+      <div class="p-cab"><div class="info"><h2 id="p-tit">${o.escola}</h2><p>${o.nome !== o.escola ? o.nome : 'Exame Nacional do Ensino Médio'}</p>
+        <div class="p-meta"><span class="chip">${A.icone('mapa', 16)} ${A.local(o)}</span><span class="chip">${o.rede === 'privada' ? 'Particular' : 'Pública'}</span>${o.banca && o.banca !== o.escola ? `<span class="chip">Banca ${o.banca}</span>` : ''}<span class="chip num">${o.eds.length} ${o.eds.length > 1 ? 'provas' : 'prova'} · ${A.intervalo(o)}</span></div></div>
+        ${A.ALVO.includes(o.escola) ? '<span class="etq sua">sua prova</span>' : ''}</div>
+      <div class="anos" role="tablist" aria-label="Ano da prova"><span class="ind" aria-hidden="true"></span>${anos.map((a) => { const eds = o.eds.filter((e) => e.ano === a); const s = sitDoAno(o, a);
+        const pts = eds.map((e, i) => `<i class="${i === 0 && s ? s : ''}"></i>`).join('');
+        return `<button role="tab" type="button" data-a="${a}" aria-selected="${a === st.ano}" tabindex="${a === st.ano ? 0 : -1}" aria-label="${a}, ${eds.length} ${eds.length > 1 ? 'provas' : 'prova'}${s ? (s === 'c' ? ', começada' : ', feita') : ''}"><b class="num">${a}</b><span class="pts" aria-hidden="true">${pts}</span></button>`; }).join('')}</div>
+      <div class="eds" role="tabpanel" id="eds" aria-label="Provas do ano"></div></div>`;
+    eds(); moveInd(false);
+    document.getElementById('anuncio').textContent = `${o.escola}: ${o.eds.length} ${o.eds.length > 1 ? 'provas' : 'prova'}, ano ${st.ano} aberto.`;
+  };
+  const eds = () => { const o = A.provas.find((x) => x.escola === st.inst); document.getElementById('eds').innerHTML = o.eds.filter((e) => e.ano === st.ano).flatMap(partes).map(cartao).join(''); };
+  const moveInd = (anima = true) => {
+    const bar = painel.querySelector('.anos'), b = bar && bar.querySelector('[aria-selected="true"]'), ind = bar && bar.querySelector('.ind'); if (!b) return;
+    if (!anima) ind.style.transition = 'none';
+    ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`;
+    if (!anima) { ind.offsetWidth; ind.style.transition = ''; }
+    const r = b.offsetLeft - bar.scrollLeft; if (r < 0 || r + b.offsetWidth > bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - 40, behavior: anima && !reduz ? 'smooth' : 'auto' });
+  };
+  const trocaAno = (a, foco) => {
+    st.ano = a; st.escolhida = null; A.fechaEscolha();
+    painel.querySelectorAll('.anos button').forEach((x) => { const on = x.dataset.a === a; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; if (on && foco) x.focus(); });
+    moveInd(); eds();
+  };
+  const abre = (escola) => { st.inst = escola; st.ano = null; st.escolhida = null; A.fechaEscolha(); lista(); painelDe(); mostraSelecionada();
+    if (painel.getBoundingClientRect().top < 77) scrollTo({ top: painel.offsetTop - 90 }); };
+
+  seg(); lista(); painelDe(); mostraSelecionada();
+  rolo.addEventListener('click', (ev) => { const b = ev.target.closest('.it'); if (b) abre(b.dataset.e); });
+  // a lista é uma parada só do Tab: setas sobem e descem, Enter abre
+  rolo.addEventListener('keydown', (ev) => { const b = ev.target.closest('.it'); if (!b || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(ev.key)) return; ev.preventDefault();
+    const its = [...rolo.querySelectorAll('.it')]; let i = its.indexOf(b); i = ev.key === 'Home' ? 0 : ev.key === 'End' ? its.length - 1 : Math.max(0, Math.min(its.length - 1, i + (ev.key === 'ArrowDown' ? 1 : -1)));
+    its.forEach((x) => (x.tabIndex = -1)); its[i].tabIndex = 0; its[i].focus(); });
+  painel.addEventListener('click', (ev) => {
+    const t = ev.target.closest('.anos button'); if (t) { trocaAno(t.dataset.a); return; }
+    const card = ev.target.closest('.ed'); if (!card) return;
+    const o = A.provas.find((x) => x.escola === st.inst); const pt = o.eds.filter((e) => e.ano === st.ano).flatMap(partes).find((x) => x.id === card.dataset.id);
+    const esc = document.querySelector('.escolha'); const trocou = esc.classList.contains('on') && st.escolhida !== pt.id;
+    st.escolhida = pt.id; painel.querySelectorAll('.ed').forEach((x) => { const on = x === card; x.classList.toggle('on', on); x.querySelector('.ed-bt').setAttribute('aria-pressed', String(on)); });
+    A.escolhe(pt.e);
+    if (pt.e.escola === 'ENEM') { esc.querySelector('.e-tit').innerHTML = `ENEM <em>${pt.e.ano}</em> <span style="font-weight:600;opacity:.8">· ${pt.nome}</span>`; esc.querySelector('.e-sub').textContent = pt.det; }
+    if (trocou) { const t2 = esc.querySelector('.e-txt'); t2.classList.remove('troca'); t2.offsetWidth; t2.classList.add('troca'); }
+  });
+  painel.addEventListener('keydown', (ev) => { const t = ev.target.closest('.anos button'); if (!t || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(ev.key)) return; ev.preventDefault();
+    const bs = [...painel.querySelectorAll('.anos button')]; let i = bs.indexOf(t);
+    i = ev.key === 'Home' ? 0 : ev.key === 'End' ? bs.length - 1 : Math.max(0, Math.min(bs.length - 1, i + (ev.key === 'ArrowRight' ? 1 : -1))); trocaAno(bs[i].dataset.a, true); });
+  document.getElementById('q').addEventListener('input', (ev) => { st.termo = ev.target.value.trim(); seg(); lista(); rolo.scrollTop = 0; });
+  document.getElementById('seg').addEventListener('click', (ev) => { const b = ev.target.closest('[data-f]'); if (!b) return; st.filtro = b.dataset.f;
+    if (st.termo) { st.termo = ''; document.getElementById('q').value = ''; } seg(); lista(); rolo.scrollTop = 0; mostraSelecionada(); });
+  addEventListener('resize', () => moveInd(false));
+  document.addEventListener('escolheu', (ev) => { if (!ev.detail && st.escolhida) { st.escolhida = null; painel.querySelectorAll('.ed').forEach((x) => { x.classList.remove('on'); x.querySelector('.ed-bt').setAttribute('aria-pressed', 'false'); }); } });
+}
+</script>
+</body>
+</html>

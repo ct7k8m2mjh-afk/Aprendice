@@ -1,0 +1,92 @@
+# Super revisão — Física (sessão SR-4)
+
+Roteiro: `PROTOCOLO.md` e `FLUXO-NOVO.md`; papéis dos agentes: `papeis-sr1.md` (seções PROFESSOR, ALUNO LEIGO,
+CORRETOR, PROFESSOR NOVO, CRÍTICO DE TELA e "Fluxo novo"); ferramentas: `ferramentas/super-revisao/checa.py` (programa,
+100% das questões), `ferramentas/super-revisao/sr.py` (`subs fis`, `lote fis <sub> <k>`, `leigo`, `leigo-confere`,
+`aplica`).
+Antes de começar: `cd app && python3 scripts/converte.py` (precisa de `scipy`).
+
+Ciclo de cada lote (até 15 questões do mesmo conteúdo): programa → professor (modelo padrão) + aluno leigo (`haiku`) em
+paralelo → segundo professor só com sinal de risco → corretor escreve `<lote>.patch.json` → `sr.py aplica` → professor
+novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativas) → commit por conteúdo. Crítico de tela
+(`sonnet`) por conteúdo.
+
+## Andamento
+
+| Conteúdo | Questões | Achados | Corrigidos | Questões corrigidas | Leigo: acertou de primeira | Gabarito checado |
+|---|---|---|---|---|---|---|
+| F01.1 | 24 | 96 | 91 | 24 | 0 de 24 (1ª); 2ª: 20 de 24; 3ª: todas, com 1 leigo-limite (P535af24c, tabela do SI) | 0 suspeito |
+| F01.2 | 7 | 42 | 41 | 7 | 0 de 7 (1ª); 2ª: 4 de 7; 3ª: 6 de 7 + P9ead74d0 leigo-limite (radiano) | 1 checado (Pdf9f53fa, confirmado) |
+| F01.3 | 29 | 119 | 110 | 29 | 6 de 29 (1ª); 2ª: 15 de 29; 3ª: todas, com leigo-limite de matemática do fundamental (potência, raiz) | P3ec4878b (avaliar anulação); P1ddb7e9d (preliminar, confere) |
+| F01.4 | 47 | 185 | 170 | 45 | 21 de 47 (1ª); 2ª: 13 de 19 refeitas; 3ª: letras certas, faltas restantes = dedução das fórmulas relativísticas (leigo-limite) | Pdaa444fc (2º professor confirmou D); P5c3428af (definitivo A após recurso) |
+| F01.5 | 61 | 240 | 219 | 57 | 27 de 60 (1ª); 2ª: letras certas em todas; faltas restantes = contas intermediárias e leis gerais (leigo-limite) | Pf32f80b2 (discutível, avaliar anulação); P621070f0 e P4bd9fa8f (confirmados com ressalva) |
+| F01.6 | 24 | 96 | 81 | 23 | 2 de 24 (1ª); 2ª: letras certas em todas, 16 de 22 só com a resolução; o resto é a ferramenta (α, β viram símbolo de letra) ou outro conteúdo | 0 suspeito |
+| F02.1 | 84 | 278 | 269 | 75 | 50 de 84 (1ª); 2ª: letras certas em todas, 20 de 34 só com a resolução | P677fca9e e P2236c0ac confirmados |
+
+## Para a coordenação
+
+- **Gabarito discutível — avaliar anulação** Pf32f80b2 (UPE 2021 SSA3 q72, F01.5, aniquilação elétron-pósitron; oficial E,
+  1,2 × 10⁻² Å): E só sai pondo toda a energia do par (2·m·c²) num único fóton, λ = h/(2·m·c) ≈ 0,0121 Å, o que fere a
+  conservação da quantidade de movimento (um par lento gera dois fótons). O correto, λ = h/(m·c) ≈ 0,0243 Å, não está
+  nas alternativas (a D, 2,4 × 10⁻¹ Å, é dez vezes isso). Dois professores, cada um sozinho, chegaram a isso (os dois
+  marcam E só pela leitura da banca). Gabarito oficial não reaberto (site da UPE bloqueado nesta sessão). A resolução
+  mantém E e explica a leitura da banca.
+
+- **Gabarito definitivo após recurso (informação)** P5c3428af (URCA 2026.1, F01.4, E = mc²): a CEV julgou procedente o
+  recurso da questão 15 e mudou o gabarito para A (só a I correta). Dois professores, cada um sozinho, marcaram C (I e
+  IV), lendo a IV ("c² indica o quanto de energia está associada a uma quantidade de massa") como correta. A leitura da
+  banca (quem diz a energia é m·c², não c² sozinho) se sustenta; vale o definitivo. A resolução explica a leitura.
+  (urca.br bloqueado nesta sessão: o documento de recursos não foi reaberto aqui.)
+- **Gabarito confirmado com ressalva** Pdaa444fc (UEG 2024, F01.4): oficial D (2,03 anos, tempo do astronauta); as
+  alternativas dizem "anos terrestres" e o tempo na Terra (4,67 anos) é a B. Segundo professor confirmou D com certeza
+  alta; a resolução deixa claro que "anos terrestres" é só a unidade.
+
+- **"÷" nas resoluções de Física (autorizado pela coordenação, 03/12):** aviso `divisao` no `checa.py` com teste
+  (`test_checa.py`); **feita**: 466 campos em 244 questões (fora F01.1–F01.4, que foram pelos lotes),
+  7 pacotes em `trabalho/div/`; professor novo conferiu TODOS os campos mudados: 0 refazer.
+- **Agentes `haiku` tentando ferramentas proibidas:** três alunos leigos tentaram `send_message` ou `archive_session`
+  mesmo com a regra na instrução; todas negadas pelo classificador, nada enviado nem arquivado. As instruções agora
+  dizem "nenhuma ferramenta além de Read e Write".
+
+- **Gabarito discutível — avaliar anulação** (coordenação leva ao dono, 03/12) P3ec4878b (UNIRG 2021, F01.3, robô; oficial D): o texto diz que o robô "girou 150° no sentido
+  anti-horário"; ao pé da letra o ângulo entre os deslocamentos é 150° e o deslocamento dá cerca de 2,05 m, a IV fica
+  falsa e nenhuma alternativa fecha. O dado √45 = 6,7 do próprio enunciado mostra que a banca usou 30° entre os
+  vetores (cerca de 6,7 m), que dá a D. Dois professores, cada um sozinho, marcaram D e apontaram a mesma
+  incoerência. Sem gabarito publicado à vista (unirg.edu.br bloqueado nesta sessão). A resolução ficou com o oficial e
+  explica a leitura da banca.
+
+## Texto da questão para a coordenação (DADO)
+- DADO Pee71c40f (F02.1): no print as letras das alternativas estão trocadas ((A) 72,3; (A) 166,5; (B) 70,2; (D) 70,1); a
+  ordem usada no site só é explicada no alerta, que o aluno não vê. A resolução vai dizer, no passo certo, qual
+  alternativa é qual.
+
+## Tela
+- F01.1 (P36142ab8, P3cf125ad, Pfd2cd77e; 390 e 1280 px, claro e escuro): animação até o fim, frações empilhadas, sem
+  rolagem lateral nem erro de console; lista do conteúdo confere (10 básicas + 14 intermediárias). Só baixas: em
+  P3cf125ad o passo 1 traz uma citação longa como conta (letra à mão misturada com fonte normal) e a nota repete o texto
+  (motor, já listado pela SR-1); a tirinha em print fica ilegível em 390 px sem "Ampliar" (o botão funciona).
+
+- F01.2–F01.4 (P1305d90d, Pb2623f68, Pc0effe18, P45c771f1; 390 e 1280 px, claro e escuro): animação até o fim, sem
+  rolagem lateral nem erro de console, expoentes certos, frações de números e a de Lorentz empilhadas, sem "÷".
+  **Para a coordenação (motor, código):** em Pb2623f68 (F01.3) as frações de UNIDADES na conta não empilham:
+  "(m/s)²", "m²/s² × kg/m³", "kg · m²/(m³ · s²)", "kg/(m · s²)" saem na linha com barra; só a fração sozinha
+  "m²/s²" empilha. Vale para toda análise dimensional. Captura: scratchpad tela-F01.2-4/Pb2623f68_1280_Dia_final.png.
+  Dado corrigido: linha repetida no passo 4 de Pb2623f68 (agora "kg/(m · s²) → kg · m⁻¹ · s⁻²").
+- F01.5–F01.6 (Pc29e4ffa, P1e1ff85d, Pf32f80b2, Pf12b5225; 390 e 1280 px, claro e escuro): sem problema de tela
+  (sem erro de console, sem rolagem lateral, frações e expoentes certos, animação até o fim).
+- F02.1 (P1c86b29f, Pee71c40f, Pd1c1df71, P091885ce; 390 e 1280 px, claro e escuro): sem erro de console, rolagem
+  lateral, corte ou animação travada. Só baixa: a unidade aparece duas vezes (na conta e como rótulo ao lado), o caso
+  (c) do motor que a SR-1 já levou à coordenação.
+
+## Ferramenta
+- `sr.py leigo` (03/12): as letras também vazavam em listas antes de ":" ("A e B: … | C: … | E: …"); corrigido junto
+  com as correções da SR-5 e SR-6. Refeitos os leigos das questões que tinham letra à vista: P3cf125ad (passou) e
+  Pea99d824.
+
+- `sr.py leigo` em radioatividade: as letras viram [α], [β]..., que também são nomes de partículas; o leigo confunde.
+  Sugestão a quem mantém o `sr.py`: usar outros símbolos (★, ◆...) nos conteúdos que usam letras gregas.
+- `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
+  o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
+
+## CONTINUAR DE: F02.2. As 3ª correções de F02.1 (P677fca9e, Pc6c1048f, Pbdac7c2b, P844d3aa9, P1482ab62) vão ao professor novo de F02.2.
+Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

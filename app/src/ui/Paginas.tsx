@@ -1,0 +1,113 @@
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Icone } from './Icone';
+
+/**
+ * Correção em partes (dono, 02/12/2026): no computador, a resolução cabe inteira no painel da direita, sem rolagem.
+ * As peças (Por que eu errei, Resposta correta + pegadinha, cada passo da resolução em texto, Por que as outras...) vão
+ * enchendo a parte na ordem; só começa uma parte nova quando a próxima peça não cabe ("dividir só se fizer sentido").
+ * A resolução animada (`cheia`) ocupa uma parte sozinha, com a folha do tamanho que sobra. Embaixo, "Anterior" e
+ * o botão que diz o que vem na parte seguinte ("Ver a resposta", "Ver a resolução"); na última parte, o botão da próxima questão (`fim`).
+ */
+export interface Peca {
+  id: string;
+  no: ReactNode;
+  /** ocupa a parte inteira, sozinha (resolução animada) */
+  cheia?: boolean;
+  /** cola na peça de antes, sem o espaço entre blocos (passo seguinte da mesma lista) */
+  junto?: boolean;
+}
+
+const VAO = 16;
+
+/** O botão de avançar diz o que vem na parte seguinte (revisão do designer das matérias, 07/12/2026: "Próxima" se
+ *  confundia com "Próxima questão", que fica ao lado no cartão da questão). */
+export function rotuloParte(id: string | undefined): string {
+  if (!id) return 'Continuar';
+  if (id === 'resposta') return 'Ver a resposta';
+  if (id === 'animada' || id === 'passo-0') return 'Ver a resolução';
+  return 'Continuar';
+}
+
+export function reparte(pecas: Peca[], alt: Map<string, number>, H: number): number[][] {
+  const pags: number[][] = [];
+  let cur: number[] = [], h = 0;
+  pecas.forEach((p, i) => {
+    if (p.cheia) { if (cur.length) pags.push(cur); pags.push([i]); cur = []; h = 0; return; }
+    const a = alt.get(p.id) || 0;
+    const v = cur.length && !p.junto ? VAO : 0;
+    if (cur.length && h + v + a > H) { pags.push(cur); cur = [i]; h = a; } else { cur.push(i); h += v + a; }
+  });
+  if (cur.length) pags.push(cur);
+  return pags.length ? pags : [[]];
+}
+
+export function Paginas({ pecas, fim, inicio, chave }: { pecas: Peca[]; fim: ReactNode;
+  /** botão à esquerda na última parte quando só há uma (questão anterior) */ inicio?: ReactNode;
+  /** muda a cada questão: volta à primeira parte */ chave: string }) {
+  const corpo = useRef<HTMLDivElement>(null);
+  const mede = useRef<HTMLDivElement>(null);
+  const [pags, setPags] = useState<number[][] | null>(null);
+  const [pag, setPag] = useState(0);
+
+  useEffect(() => { setPag(0); }, [chave]);
+
+  useLayoutEffect(() => {
+    const c = corpo.current, m = mede.current;
+    if (!c || !m) return;
+    const calcula = () => {
+      const alt = new Map<string, number>();
+      m.querySelectorAll<HTMLElement>(':scope > [data-peca]').forEach((e) => alt.set(e.dataset.peca!, e.getBoundingClientRect().height));
+      const v = reparte(pecas, alt, c.clientHeight - 8); // folga: a peça que abre a parte recupera a borda de cima
+      setPags((x) => (x && JSON.stringify(x) === JSON.stringify(v) ? x : v));
+    };
+    calcula();
+    let w = c.clientWidth, h = c.clientHeight;
+    const ro = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => { if (c.clientWidth !== w || c.clientHeight !== h) { w = c.clientWidth; h = c.clientHeight; calcula(); } })
+      : null;
+    ro?.observe(c);
+    let vivo = true;
+    document.fonts?.ready.then(() => { if (vivo) calcula(); });
+    return () => { vivo = false; ro?.disconnect(); };
+  }, [pecas]);
+
+  const total = pags?.length || 1;
+  const atual = Math.min(pag, total - 1);
+  const vai = (k: number) => { setPag(k); const lc = corpo.current?.closest('.q-lado-corpo'); if (lc) { lc.scrollTop = 0; lc.scrollLeft = 0; } corpo.current?.querySelector<HTMLElement>('.pg-pagina')?.scrollTo?.({ top: 0 }); };
+  // ao trocar de questão, `pags` ainda é o da questão anterior até o próximo cálculo: ignora índices que não existem mais
+  const daPagina = pags ? (pags[atual] || []).map((i) => pecas[i]).filter(Boolean) : [];
+  const soCheia = daPagina.length === 1 && daPagina[0].cheia;
+
+  return (
+    <div className="pg">
+      <div className="pg-corpo" ref={corpo}>
+        {/* medida: as peças na largura do painel, invisíveis (a animada não entra: ela usa a altura que sobra) */}
+        <div className="pg-mede" ref={mede} aria-hidden="true" {...{ inert: '' }}>
+          {pecas.filter((p) => !p.cheia).map((p) => <div key={p.id} data-peca={p.id} className="pg-peca">{p.no}</div>)}
+        </div>
+        {pags && (
+          <div className={'pg-pagina' + (soCheia ? ' cheia' : '')} key={atual}>
+            {daPagina.map((p) => <div key={p.id} className={'pg-peca' + (p.junto ? ' junto' : '')}>{p.no}</div>)}
+          </div>
+        )}
+      </div>
+      <nav className="pg-pe" aria-label="Partes da resolução">
+        {atual > 0
+          ? <button type="button" className="btn sec" onClick={() => vai(atual - 1)}><Icone nome="esquerda" /> Anterior</button>
+          : inicio ?? <span />}
+        {total > 1 ? (
+          <span className="pg-pontos" aria-live="polite">
+            <span className="sr">Parte {atual + 1} de {total}</span>
+            {Array.from({ length: total }, (_, k) => (
+              <button key={k} type="button" className={'pg-ponto' + (k === atual ? ' atual' : '')} onClick={() => vai(k)}
+                aria-label={`Parte ${k + 1} de ${total}`} aria-current={k === atual ? 'step' : undefined} />
+            ))}
+          </span>
+        ) : <span />}
+        {atual < total - 1
+          ? <button type="button" className="btn" onClick={() => vai(atual + 1)}>{rotuloParte(pecas[pags?.[atual + 1]?.[0] ?? -1]?.id)} <Icone nome="direita" /></button>
+          : fim}
+      </nav>
+    </div>
+  );
+}

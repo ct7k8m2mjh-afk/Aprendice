@@ -7,7 +7,9 @@
 
 ## Regras de forma
 1. Frente: uma pergunta, uma ideia. Até ~90 caracteres. Em Português, quando a pergunta cita uma frase curta de exemplo, até ~150 caracteres no total.
-2. Verso: a resposta em UMA frase (ou um número/expressão). Até ~110 caracteres. Sem lista longa.
+00. Flashcard é teórico, para decorar (dono, 17/12/2026): nada de conta nem fração como resposta; em Mat, Fís e Quí, o nome do conceito, fórmula, lei ou propriedade (ex.: lado do triângulo retângulo → Pitágoras).
+0. Objetivo (dono, 16/12/2026): ajudar o aluno a memorizar o conteúdo; por isso, textos curtos em tudo.
+2. Verso: a resposta em UMA PALAVRA ou UMA PALAVRA COMPOSTA (ex.: Hemólise, Auxina, Bomba de sódio-potássio; ou um número/símbolo; decisão do dono, 16/12/2026). A pergunta é curta, direta e sem ambiguidade: quem sabe tem certeza da resposta, e a resposta não se encaixa em várias perguntas. Referência: as discursivas dos vestibulares, principalmente em Química e Biologia.
 3. Pergunta aberta (não sim/não), precisa: só uma resposta certa possível.
 4. "Por quê/Como" só quando a resposta é um mecanismo exato (Matuschak: "focused, precise, consistent, tractable, effortful").
 5. Nada de enunciado de prova copiado ou parafraseado de perto. Frases de exemplo em Português são autorais (marcar no campo "exemplo_autoral": true) e corretas pela norma.
@@ -19,7 +21,7 @@
   - Quí: pH/ionização e gases todo ano; físico-química, soluções, orgânica (funções, isomeria, polímeros, reações), eletroquímica, termoquímica.
   - Mat: geometria, porcentagem/proporção, funções, probabilidade/contagem, PA/PG, log/exponencial. Cartão de Mat = um passo-chave de resolução ou uma relação que se usa na prova (não só "fórmula de X?"; prefira "Como achar X quando se sabe Y?" com resposta curta), conta mental curta permitida.
   - Port: tarefas da 2ª fase — reescrever com restrição (voz, tempo, discurso, pontuação, conector), efeito de sentido de uma palavra/pontuação/figura numa frase dada, identificar e JUSTIFICAR, erro de norma numa frase e a correção (concordância, regência, crase, colocação, pontuação), função de um conector, literatura (característica marcante do movimento/autor reconhecida num traço concreto).
-- Exatidão: zero erro. Cada cartão traz "fonte" com URL de material confiável (livro/site didático reconhecido, apostila pública, gramática, site de universidade). Não inventar fonte.
+- Exatidão: zero erro. O cartão não mostra fonte (dono, 16/12/2026: os cartões são criação do Aprendice); a lente de fatos confere cada fato em material confiável (nunca site didático) e o campo "fonte" fica só como apoio interno dessa conferência. Não inventar fonte.
 
 ## Formato JSON de cada cartão (campo "flash" do dados.json)
 {
@@ -28,13 +30,15 @@
  "tipo": "conceito|processo|comparar|identificar|formula|exemplo",
  "frente": "...", "verso": "...",
  "essencial": ["1 a 3 termos que a resposta precisa conter"],
- "aceita": ["sinônimos/formas equivalentes aceitas na correção automática"],
- "erro_comum": "uma frase: o erro típico de quem responde",
+ "aceita": ["todas as formas equivalentes CERTAS: sinônimo, sigla, nome por extenso, plural"],
+ "quase": ["2 a 5 respostas aparentadas, ERRADAS para a pergunta: o site responde 'Foi quase' (dono, 16/12/2026)"],
+ "erro_comum": "uma frase curta: o erro típico (fica nos dados, não aparece na tela)",
  "peso": 1|2|3,                 // 3 = cai quase todo ano
- "exemplo": "opcional, até ~200 caracteres, concreto",
- "fonte": "URL",
- "exemplo_autoral": true|false
+ "fonte": "URL"
 }
+// Sem "exemplo" nem "explica" nos cartões novos: depois da resposta o cartão mostra só o veredito ("Você acertou",
+// "Foi quase", "Você errou") em cima da resposta certa, e "Revise este conteúdo" (dono, 16/12/2026). Acento e erro de
+// digitação não precisam ir em "aceita": o corretor do site aceita e avisa ("Faltou o acento").
 
 ## Frases de completar (campo "essencial.completar")
 {"id":"<m>-k001","mod":"..","sub":"..","frase":"... ___ ...","resp":"1 a 3 palavras","aceita":[...],"fonte":"URL"}

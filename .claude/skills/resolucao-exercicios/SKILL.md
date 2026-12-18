@@ -53,6 +53,7 @@ Escreva para um aluno que **errou** a questão e está lendo no celular. Use fra
 - `faz`: o comando, no imperativo, com até ~8 palavras ("Converta o volume para litro").
 - `conta`: o que se escreve no caderno, seja a conta, o trecho citado do texto, a leitura do gráfico ou o esquema em linha. Contas por extenso, com unidades e os valores intermediários.
 - `porque`: a razão do passo, em 1 ou 2 frases. Aqui mora o ensino. Use o "porque" que o professor fala em voz alta ("O L de baixo cancela com o L do volume, sobrando grama").
+- `onde` e `notas` (Português, modelo de 02/12/2026): ver `materias/portugues.md`.
 - `tipo`: sempre preencher, com um destes: `localizar` (achar no texto, figura ou gráfico), `calcular`, `comparar`, `eliminar` (descartar alternativa ou hipótese), `concluir`. Cerca de 2.500 passos antigos estão sem tipo; ao revisar, complete.
 - Normalmente são de 3 a 6 passos. O último é `concluir` e liga o resultado à letra.
 - A ordem é a do raciocínio, não a do enunciado. Antes de executar, sempre vem o passo que traduz o que é pedido, quando ele não é óbvio.
@@ -71,6 +72,7 @@ Não repita a conta. Confira por um caminho diferente, por exemplo:
 
 ### `erradas`: de onde vem cada distrator (princípio "Errar ensina")
 - Uma entrada para cada letra errada, em até ~30 palavras.
+- Cada entrada é o bloco "Por que eu errei" da correção (dono, 05/11/2026): diga o que faltou no raciocínio de quem marcou aquela letra, com a origem real ("X sai de…") ou o teste objetivo ("X não confere…").
 - Quando um erro típico real chega exatamente ao valor, escreva "X sai de …" e mostre a conta. Por exemplo: "Parou numa etapa: calculou só o gasto do degrau, 1/5 × 50 = 10 kg".
 - Quando nenhuma conta plausível chega ao valor, escreva "X não confere" e mostre o teste objetivo que derruba a alternativa. **Nunca invente uma origem.** Proibido: "provavelmente", "talvez", "chute", "distrator", "não sai de conta nenhuma" sem o teste.
 - Nas questões de leitura, diga o que a alternativa afirma e onde o texto a desmente ou deixa de sustentá-la. Ela pode ser extrapolação, generalização, inversão, verdadeira mas fora do que se pede, ou meia verdade.
@@ -89,11 +91,11 @@ Use quando a dificuldade ou o degrau do banco parecem errados, com a justificati
 
 ## Regras que não se quebram
 
-1. **Resolva antes de ver o gabarito.** Se o seu resultado divergir do gabarito publicado, a questão vai para a fila de exceção. Nunca ajuste a resolução ao gabarito sem explicar.
+1. **Resolva antes de ver o gabarito.** Se divergir, procure na web errata, gabarito definitivo e resoluções publicadas. Vale o gabarito oficial: entenda e explique no `alerta` por que ele é o certo. A questão só sai com anulação confirmada pela banca ou como "Questão anulada pelo Aprendice" (gabarito que contradiz fatos ou contas, ou enunciado com erro), decisões do dono de 12/11 e 13/11/2026; fica pendente só o que não se resolver assim. Nunca ajuste a resolução ao gabarito sem explicar. Sem gabarito publicado (ou só o preliminar), vale o gabarito do Aprendice: dois especialistas às cegas na mesma letra (e na do preliminar, se houver) — princípio 2, dono, 11/11/2026. Pode buscar na web gabaritos e resoluções publicadas para conferir; registre a fonte e nunca copie o texto.
 2. **Toda conta é conferida por código** (Python) antes de entrar, inclusive as contas das `erradas`.
 3. **Nada de fato sem fonte.** Datas, autores, dados biológicos e constantes têm que ser conferíveis. Na dúvida, não afirme.
 4. **Questão de prova versus Questão Aprendice** (ver `docs/questoes-aprendice.md`). A resolução nunca cita site didático. Na Questão Aprendice, ela nunca chama a questão pelo nome de uma banca.
-5. **Revisão em lentes** (ver `docs/fabrica-de-conteudo-api.md`). Nada entra no app sem passar por elas.
+5. **Revisão em lentes.** Na fábrica pela API: fatos, didática e fatos de novo (ver `docs/fabrica-de-conteudo-api.md`). Nas sessões de resolução com agentes (dono, 11/11/2026): o resolvedor confere a si mesmo e um conferente por lote faz fatos e didática numa passada, reconferindo só o que foi corrigido. Nada entra no site sem uma dessas duas conferências.
 6. **Sem emoji, sem "Ótima pergunta!", sem enrolação.** O tom é de professor bom de cursinho: direto, seguro e gentil.
 
 ## O que os vídeos ensinam (vale para todas as matérias)
@@ -117,4 +119,4 @@ O que os fracos fazem e deve ser evitado: marcar a letra sem comentar as erradas
 - [ ] Cada letra errada tem origem real ("sai de…") ou teste objetivo ("não confere…"), sem especulação.
 - [ ] A `armadilha` e o `essencial` estão preenchidos.
 - [ ] As contas foram conferidas por código e o JSON é válido.
-- [ ] Vi a resolução renderizada no app (claro, escuro, 390 px) quando for integrar.
+- [ ] Vi a resolução renderizada no app (claro e escuro, 1280 e 1440 px — só computador por enquanto, dono 13/12/2026) quando for integrar.
