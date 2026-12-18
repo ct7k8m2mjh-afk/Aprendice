@@ -4,6 +4,60 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), nas primeiras propostas da página (a mais nova em cima),
 com antes e depois, claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
+## Rodada 9: montar o plano em dois toques, em dois jeitos (18/12/2026, 01:25)
+O Aaron viu a rodada 8 e respondeu, pelas palavras dele: "Não gostei, tem muito texto, muita função, muito tempo o
+aluno perde procurando oque fazer, pense em formas de agilizar, e facilitar a leitura e entendimento, me apresente
+duas opções uma que mantemos na tela de inicio e uma que montando seu plano de estudos te leva a outra tela, mas
+preste atenção a facilidade, preciso que seja simples."
+
+O que foi feito (só no bloco "Plano de hoje" da opção 2; tema claro; 1440 e 1280):
+- **Dois toques.** O aluno toca na matéria (ou na Revisão, que é um toque só) e depois no tema; a tarefa entra no
+  plano. Uma pergunta por vez: "O que você vai estudar?" com Revisão e as 9 matérias (cada uma com o seu objeto);
+  ao tocar numa matéria aparecem os temas dela e o botão "‹ Matérias". Até 4 tarefas.
+- **Um campo de busca** ("Buscar assunto"): acha temas e conteúdos, sem depender de acento; mostra até 12
+  resultados, com a matéria embaixo; Esc ou o "×" limpam; sem resultado mostra "Nada encontrado.".
+- **Saíram, para simplificar:** as vagas numeradas, as três formas de navegar, os filtros, o "tema inteiro", as
+  contagens de questões, os links "Sugestão do Aprendice", "Limpar" e "Cancelar", o **plano da semana e a folga**
+  (pedidos pelo Aaron na rodada 7) e as frases de explicação. Tarefa escolhida pelos toques é o tema inteiro
+  (10 questões e 15 min são valores de exemplo); conteúdo específico entra pela busca.
+- **Opção A, na tela inicial:** com o plano vazio o bloco já mostra a escolha (sem botão no meio). Depois da
+  primeira escolha aparecem os cartões da opção 2, um cartão tracejado "+ Adicionar" enquanto há menos de 4 e um
+  "×" no cartão aberto para tirar. O "+" abre a escolha no mesmo lugar, com "‹ Plano" para voltar.
+- **Opção B, em outra tela:** na tela inicial fica a caixa "O que você vai estudar hoje?" com o botão "Montar meu
+  plano". Ele troca o conteúdo por uma tela só para isso: "‹ Início", o título "Monte o seu plano" e "Pronto" numa
+  linha presa no alto; as 4 vagas do plano (com "×"); e a mesma escolha embaixo. O que se escolhe já vale (não há
+  rascunho): "‹ Início" e "Pronto" voltam do mesmo jeito, para a mesma rolagem de antes, com os cartões e o botão
+  "Editar plano".
+- A caixa da escolha tem altura estável (cerca de 420 px, perto dos 380 px dos cartões) e a outra tela cabe em
+  uma janela de 780 px de altura.
+
+Conferência:
+- `t9.cjs` (clique, teclado, axe, 1440 e 1280): 348 de 348. `toque9.cjs` (toque com o dedo dentro da página de
+  aprovação): 27 de 27 nas duas larguras.
+- Revisão independente (`revisor-design`): 18 achados (3 altos, 6 médios, 9 baixos). Corrigidos: aviso "Plano
+  cheio." sem o desenho; "Pronto" desligado igual ao ligado (deixou de existir estado desligado); "‹ Início"
+  descartava as escolhas (agora guarda); palavras partidas com hífen nos temas; nome cortado nas vagas (3 linhas);
+  salto de altura do bloco entre os estados; outra tela alta demais; foco do teclado perdido em três situações;
+  "×" do cartão pouco visível; três "×" com sentidos diferentes (o de fechar virou "‹ Plano"); campo de busca fora
+  do sistema (borda `--campo-borda`, canto 12); anel de marcado abaixo de 3:1; ordem de títulos da outra tela;
+  anel de foco fora do padrão; título do cartão pequeno com 1 ou 2 tarefas; volta para a rolagem de antes.
+- Não foi rodado o Lighthouse: é proposta no artefato, não uma tela do site.
+
+Para o Josué decidir (ficam como estão na proposta):
+- O plano da semana e a folga saíram nas duas opções; voltam fácil se ele quiser.
+- A busca mostra só os 12 primeiros resultados, sem dizer que há mais (o aluno refina digitando).
+- Tema e conteúdo do mesmo tema não ficam juntos no plano: vale o último toque, sem aviso.
+- "Revisão" aparece em Dancing Script (a fonte é reservada ao nome da matéria no DESIGN.md), como desde a rodada 7.
+- A outra tela (opção B) não cria entrada no histórico do navegador; no site, o botão Voltar do navegador precisa
+  ser tratado.
+- Sombra nos objetos continua contrariando o DESIGN.md ("sem sombra em nenhum ícone"), por ordem do Aaron.
+
+Arquivos: `fonte/` (esta rodada: `plano9.js`, `plano9.css`, `op-b.js`, `cat.json`, `r9.py` monta a página,
+`r9_pag.py` monta a comparação e a proposta na página de aprovação, testes `t9.cjs`, `toque9.cjs`, `ver9.cjs`);
+`fonte-rodada-8/` guarda a rodada anterior (e as sombras, que continuam as mesmas). No artefato: `inicio/pro9.html`
+(a prévia), `inicio-pro9.html` (comparação com seletor "Opção A / Opção B") e a seção `inicio-op2-simples` em
+`index.html`; resposta do Aaron em `prototipos/inicio-op2-9`. Versão do artefato: `1797567926-3be8`.
+
 ## Rodada 8: escolha livre do que estudar, em três formas (17/12/2026, 20:27)
 O Aaron testou o montador da rodada 7 com o dedo e pediu, pelas palavras dele:
 - "não deixar pré-selecionado as matérias";

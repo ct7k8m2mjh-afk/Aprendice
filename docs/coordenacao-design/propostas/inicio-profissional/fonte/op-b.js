@@ -56,8 +56,8 @@
       </div>
     </section>`;
 
-    /* plano: rodada 8 (caixa para montar, três formas de escolher o que estudar, cartões) em plano8.js */
-    PLANO8($('.bp', palcoOp));
+    /* plano: rodada 9 (dois toques: matéria e tema; na tela inicial ou em outra tela) em plano9.js */
+    PLANO9($('.bp', palcoOp));
 
     /* meta e resultados */
     esperaSobe($('.bm', palcoOp)); esperaSobe($('.br', palcoOp)); esperaSobe($('.bq-rosca', $('.bq', palcoOp)));
