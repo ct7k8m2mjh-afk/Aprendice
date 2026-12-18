@@ -7,6 +7,7 @@
 import type { Flashcard, MateriaId } from '../dados/tipos';
 import type { FlashRec } from '../estado/tipos';
 import { flashVencido } from './revisao';
+import { propostaAtual } from './proposta';
 
 export const N_SESSAO_FLASH = 20;
 
@@ -21,7 +22,9 @@ export interface ItemRodada { m: MateriaId; id: string }
 
 /** A rodada da aba Flashcards: os vencidos de todas as matérias pela data em que venceram, depois os novos, uma matéria
  *  de cada vez (na ordem do menu), até n cartões. */
-export function montaRodadaFlash(materias: { m: MateriaId; cartoes: Pick<Flashcard, 'id' | 'peso'>[]; flash: Record<string, FlashRec | undefined> }[], n = N_SESSAO_FLASH, agora = Date.now()): ItemRodada[] {
+export function montaRodadaFlash(materias: { m: MateriaId; cartoes: Pick<Flashcard, 'id' | 'peso'>[]; flash: Record<string, FlashRec | undefined> }[], n = N_SESSAO_FLASH, agora = Date.now(),
+  /** cartão que abre a rodada (chave temporária de proposta "carta=<id>", logica/proposta.ts; só para os prints) */
+  primeira: string | undefined = propostaAtual().carta): ItemRodada[] {
   const venc: (ItemRodada & { vence: number })[] = [];
   const novos: ItemRodada[][] = [];
   for (const x of materias) {
@@ -33,6 +36,10 @@ export function montaRodadaFlash(materias: { m: MateriaId; cartoes: Pick<Flashca
   const out: ItemRodada[] = venc.slice(0, n).map(({ m, id }) => ({ m, id }));
   for (let k = 0; out.length < n && novos.some((l) => k < l.length); k++) {
     for (const l of novos) if (k < l.length && out.length < n) out.push(l[k]);
+  }
+  if (primeira) {
+    const dono = materias.find((x) => x.cartoes.some((c) => c.id === primeira));
+    if (dono) return [{ m: dono.m, id: primeira }, ...out.filter((x) => x.id !== primeira)].slice(0, Math.max(1, n));
   }
   return out;
 }

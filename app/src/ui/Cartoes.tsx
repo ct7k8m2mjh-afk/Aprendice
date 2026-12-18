@@ -7,7 +7,9 @@ import { agendaDe, quandoVolta } from '../logica/revisao';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { EH_PREVIA, urlArteMateria, urlFlashImg } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
-import { ARTE_NO_LUGAR, DESENHOS_FLASH, urlDesenhoFlash, type FundoDesenho as FundoDesenhoTipo } from '../dados/ilustracoesFlash';
+import { ARTE_NO_LUGAR, DESENHOS_2D, DESENHOS_FLASH, urlDesenhoFlash, type FundoDesenho as FundoDesenhoTipo } from '../dados/ilustracoesFlash';
+import { Desenho2D, precisaPapel, useDesenho2D, useProposta } from './Desenho2D';
+import { corDoCartao, type CorCartao } from '../logica/corCartao';
 import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { partesFracao } from '../logica/fracao';
@@ -189,6 +191,18 @@ export function ajustaPalavra(p: HTMLElement) {
   p.style.whiteSpace = duas ? 'normal' : 'nowrap';
 }
 
+/** PROPOSTA "prox=b": a pílula "Próximo cartão" abre para a esquerda por cima do espaço livre depois da palavra (o lugar
+ *  dela não é reservado, para a palavra não encolher). Só abre se couber inteira ali; senão fica o círculo. */
+function abrePilula(p: HTMLElement) {
+  const row = p.parentElement;
+  if (!row?.classList.contains('fcard-px-b')) return;
+  const t = row.querySelector<HTMLElement>('.fcard-px-t'), dentro = p.querySelector<HTMLElement>('.fcard-pal-in');
+  if (!t || !dentro) return;
+  const fk = parseFloat(getComputedStyle(row).getPropertyValue('--fk')) || 1;
+  const livre = p.clientWidth - dentro.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || '0');
+  row.classList.toggle('fcard-px-curto', livre < t.scrollWidth + 26 * fk + 8 * fk);
+}
+
 /** A faixa da frente encolhe quando a pergunta é longa: a frente e a pilha cabem na altura da janela, sem rolagem
  *  (1440 × 900 e 1280 × 800). A faixa ganha um --fk próprio, menor: a figura da pergunta (cartão com imagem) e o desenho
  *  diminuem juntos com ela, sem recorte, centrados; até metade do tamanho aprovado. */
@@ -229,7 +243,23 @@ function FundoDesenho({ tipo }: { tipo: FundoDesenhoTipo }) {
 
 /** O desenho do cartão sobre o fundo discreto: na faixa da frente ou na miniatura da correção. Sem desenho, a arte da
  *  matéria no mesmo lugar, com o mesmo fundo (nunca uma faixa vazia). */
-function Palco({ m, c, modo }: { m: MateriaId; c: Flashcard; modo: 'faixa' | 'mini' }) {
+function Palco({ m, c, modo, cor }: { m: MateriaId; c: Flashcard; modo: 'faixa' | 'mini'; cor?: CorCartao }) {
+  // PROPOSTA "des=2d" (logica/proposta.ts): o desenho 2D desenhado no próprio cartão, sem o painel, o brilho e as manchas.
+  // Com "cor=materia", a linha do desenho vai na cor do texto do cartão; se a pintura some na cor da matéria, papel atrás.
+  // Cartão ainda sem desenho 2D (ou o SVG falhou): nada no lugar (a pergunta sobe), nunca o ícone 3D sobre o cartão.
+  const com2d = useProposta().des === '2d';
+  const d2 = com2d ? DESENHOS_2D[c.id] : undefined;
+  const dados2 = useDesenho2D(d2 ? c.id : null);
+  if (com2d && (!d2 || dados2 === null)) return null;
+  if (d2) {
+    const papel = !!(cor && dados2 && precisaPapel(dados2, cor.fundo));
+    return (
+      <figure className={'fcard-palco fcard-' + modo + ' fcard-2d'} aria-hidden={modo === 'mini' || !dados2 || undefined}>
+        {dados2 && <Desenho2D dados={dados2} alt={modo === 'faixa' ? d2.alt : undefined} anima={modo === 'faixa' && !reduzMovimento()}
+          contorno={cor?.texto} papel={papel} semente={c.id} />}
+      </figure>
+    );
+  }
   const d = DESENHOS_FLASH[c.id];
   // cartão "com imagem" (flash_img): a figura faz parte da pergunta e ocupa a faixa inteira, sem recorte
   const fig = !d && c.img && !EH_PREVIA ? urlFlashImg(m, c.img) : null;
@@ -322,7 +352,9 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     const el = art.current, faixa = el?.querySelector<HTMLElement>('.fcard-faixa');
     if (el && faixa && !reduzMovimento()) {
       const img = faixa.querySelector('img');
-      passagem.current = { h: el.getBoundingClientRect().height, faixa: faixa.cloneNode(true) as HTMLElement, r: faixa.getBoundingClientRect(), d: img ? img.getBoundingClientRect() : null };
+      const fant = faixa.cloneNode(true) as HTMLElement;
+      fant.querySelectorAll('.fcard-d2-anima').forEach((x) => x.classList.remove('fcard-d2-anima')); // o desenho 2D voa pronto
+      passagem.current = { h: el.getBoundingClientRect().height, faixa: fant, r: faixa.getBoundingClientRect(), d: img ? img.getBoundingClientRect() : null };
     }
     if (ns) { setNaoSei(true); setCor(null); } else setCor(corrige(c, resp));
     setFase('verso');
@@ -333,7 +365,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     const p = palRef.current;
     if (fase !== 'verso' || !p) return;
     let larg = -1;
-    const f = () => { if (p.clientWidth !== larg) { larg = p.clientWidth; ajustaPalavra(p); } };
+    const f = () => { if (p.clientWidth !== larg) { larg = p.clientWidth; ajustaPalavra(p); abrePilula(p); } };
     f();
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(f) : null;
     ro?.observe(p);
@@ -357,7 +389,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     const r1 = mini.getBoundingClientRect(), i1 = mini.querySelector('img')?.getBoundingClientRect();
     const fant = p.faixa;
     const fk = getComputedStyle(el).getPropertyValue('--fk');
-    Object.assign(fant.style, { position: 'fixed', left: p.r.left + 'px', top: p.r.top + 'px', width: p.r.width + 'px', height: p.r.height + 'px', margin: '0', zIndex: '60', background: 'var(--marca-lima)', pointerEvents: 'none' });
+    Object.assign(fant.style, { position: 'fixed', left: p.r.left + 'px', top: p.r.top + 'px', width: p.r.width + 'px', height: p.r.height + 'px', margin: '0', zIndex: '60', background: getComputedStyle(el).backgroundColor, pointerEvents: 'none' });
     if (!fant.style.getPropertyValue('--fk')) fant.style.setProperty('--fk', fk); // a faixa encolhida guarda o --fk dela
     fant.setAttribute('aria-hidden', 'true');
     mini.style.visibility = 'hidden';
@@ -427,18 +459,37 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     ? `${VEREDITO_TXT[v]}.${grafia ? ' ' + grafia.aviso : ''} Resposta certa: ${certa}.${resp.trim() ? ` Você escreveu: ${resp.trim()}.` : ''}`
     : '';
   const tam = tamanhoPalavra(certa);
-  const fio = infoMateria(m)?.paleta.textoClaro;
+  const info = infoMateria(m);
+  const pr = useProposta();
+  // PROPOSTA "cor=materia" (logica/proposta.ts, logica/corCartao.ts): o cartão na cor principal da matéria
+  const cm = pr.cor === 'materia' && info ? corDoCartao(info.paleta.principal, info.paleta.fundoClaro) : undefined;
+  const fio = cm ? cm.fio : info?.paleta.textoClaro;
+  // PROPOSTA "prox=a|b|c" (logica/proposta.ts): o botão do próximo cartão dentro do cartão, à direita da palavra certa
+  const px = pr.prox;
+  // PROPOSTA "pilha=sem": sem as bordas da pilha; fica a linha "Próximo: <matéria>" e "+N cartões" solta embaixo do cartão
+  const semPilha = pr.pilha === 'sem';
+  // PROPOSTA "aviso=a|b" (com cor=materia): a, o aviso da grafia na faixa clara de baixo; b, na cor do texto do cartão
+  const av = cm ? pr.aviso : undefined;
+  const avisos = grafia ? grafia.aviso.split(/(?<=\.)\s+/).filter(Boolean) : [];
+  const estiloCm = cm ? ({
+    '--fc-bg': cm.fundo, '--fc-tx': cm.texto, '--fc-fraco': cm.fraco, '--fc-folha-c': cm.folhaClaro, '--fc-folha-e': cm.folhaEscuro,
+    '--lima-grafia': cm.grafia, '--fc-btn': cm.botao, '--fc-btn-tx': cm.botaoTx, '--fc-sq': cm.quadro, '--fc-sq-tx': cm.quadroTx,
+    '--fc-grafia-fc': cm.grafiaFolhaC, '--fc-grafia-fe': cm.grafiaFolhaE,
+    ...(fase === 'verso' ? { '--vk': cm.texto, '--vf': cm.res[v].f, '--vr': cm.res[v].f, '--vg': cm.res[v].g, '--fc-ic': cm.res[v].ic, '--fc-icg': cm.res[v].icg } : {}),
+  } as CSSProperties) : undefined;
+  const palavra = <p ref={palRef} className={'fcard-pal fcard-pal-' + tam} lang="pt-BR"><span className="fcard-pal-in"><PalavraCerta texto={certa} grafia={grafia} /></span></p>;
 
   return (
     <div className={'fcard-area' + (saindo ? ' fcard-saindo' : '')}>
-      <div className={'fcard-mesa' + (proximos.length ? '' : ' fcard-sem-pilha')}>
+      <div className={'fcard-mesa' + (proximos.length ? (semPilha ? ' fcard-mesa-solta' : '') : ' fcard-sem-pilha')}>
         <article ref={art} aria-labelledby={'fcard-p-' + c.id}
-          className={'fcard' + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
+          className={'fcard' + (cm ? ' fcard-cm' + (cm.escuro ? ' fcard-cm-escuro' : '') + (av ? ' fcard-av-' + av : '') : '') + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
+          style={estiloCm}
           onAnimationEnd={(e) => { if (saindo && e.target === e.currentTarget) nota1(); }}>
           <i className="fcard-fio" aria-hidden style={fio ? ({ '--mk': fio } as CSSProperties) : undefined} />
           {fase === 'pergunta' ? (<>
             <div className="fcard-topo">
-              <Palco m={m} c={c} modo="faixa" />
+              <Palco m={m} c={c} modo="faixa" cor={cm} />
               <h2 className="fcard-perg" id={'fcard-p-' + c.id}>{comFracoes(c.frente)}</h2>
             </div>
             <div className="fcard-baixo">
@@ -456,18 +507,31 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
               <h2 className="sr" id={'fcard-p-' + c.id}>{c.frente}</h2>
               <div className="fcard-reslin">
                 <p className="fcard-ver"><IconeResultado v={v} /><span>{VEREDITO_TXT[v]}</span></p>
-                <Palco m={m} c={c} modo="mini" />
+                <Palco m={m} c={c} modo="mini" cor={cm} />
               </div>
-              <p ref={palRef} className={'fcard-pal fcard-pal-' + tam} lang="pt-BR"><span className="fcard-pal-in"><PalavraCerta texto={certa} grafia={grafia} /></span></p>
-              {(grafia || v !== 'certo') && (
+              {px ? (
+                <div className={'fcard-palrow fcard-px-' + px}>
+                  {palavra}
+                  <div className="fcard-pxw">
+                    <button type="button" ref={prox} className="fcard-px" aria-keyshortcuts="Enter" aria-label={rotuloProximo} onClick={proximo}>
+                      {px === 'b' && <span className="fcard-px-t" aria-hidden>{rotuloProximo}</span>}
+                      {px === 'c' && <span className="fcard-px-t" aria-hidden>{rotuloProximo === 'Próximo cartão' ? 'Próximo' : rotuloProximo}</span>}
+                      <span className="fcard-px-s" aria-hidden><svg viewBox="0 0 24 24"><path d="M9.5 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                    </button>
+                    <p className="fcard-pxv">{maiuscula(volta(notaFinal))}{px === 'a' && <kbd aria-hidden>Enter</kbd>}</p>
+                  </div>
+                </div>
+              ) : palavra}
+              {((grafia && av !== 'a') || v !== 'certo') && (
                 <div className="fcard-avisos">
                   {/* um aviso por pílula ("Faltou o acento." e "Erro de digitação." juntos viram duas) */}
-                  {grafia && grafia.aviso.split(/(?<=\.)\s+/).filter(Boolean).map((a, i) => <p key={i} className="fcard-aviso">{a}</p>)}
+                  {av !== 'a' && avisos.map((a, i) => <p key={i} className="fcard-aviso">{a}</p>)}
                   {v !== 'certo' && <Link className="fcard-revise" to={`/m/${m}/tema/${c.mod}?aba=revisao`}>Revise este conteúdo<Icone nome="seta" tam={16} /></Link>}
                 </div>
               )}
             </section>
             <div className="fcard-curt" role="group" aria-label="Curtiu este cartão?">
+              {av === 'a' && avisos.length > 0 && <span className="fcard-avf" aria-hidden>{avisos.map((a, i) => <span key={i} className="fcard-aviso">{a}</span>)}</span>}
               <span className="fcard-curt-t" aria-hidden>Curtiu este cartão?</span>
               <button type="button" className={'fcard-sim' + (g === 1 ? ' fcard-on' : '')} aria-pressed={g === 1} onClick={() => vota(1)}>
                 <Icone nome="check" tam={14} className="fcard-ok" />Sim
@@ -478,7 +542,14 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
           </>)}
           <p className="sr" aria-live="polite">{lido}</p>
         </article>
-        {proximos.length > 0 && (
+        {proximos.length > 0 && semPilha && (
+          <div className={'fcard-pilha fcard-pilha-solta' + (chegada === 'sobe' ? ' fcard-anda' : '')} aria-hidden>
+            <p className="fcard-prox" style={{ '--k': infoMateria(proximos[0].m)?.paleta.principal } as CSSProperties}>
+              <span><i />Próximo: <b>{infoMateria(proximos[0].m)?.nome}</b></span>{resto > 0 && <span className="num">+{resto} {resto === 1 ? 'cartão' : 'cartões'}</span>}
+            </p>
+          </div>
+        )}
+        {proximos.length > 0 && !semPilha && (
           <div className={'fcard-pilha' + (chegada === 'sobe' ? ' fcard-anda' : '')} aria-hidden>
             {proximos.slice(0, 3).map((pm, i) => (
               <div key={i} className={'fcard-borda fcard-b' + (i + 1)} style={{ '--k': infoMateria(pm.m)?.paleta.principal } as CSSProperties}>
@@ -489,7 +560,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
         )}
         {proximos.length > 0 && <p className="sr">Próximo cartão: {infoMateria(proximos[0].m)?.nome}{resto > 0 ? `, e mais ${resto}` : ''}.</p>}
       </div>
-      {fase === 'verso' && (<>
+      {fase === 'verso' && !px && (<>
         <div className="fcard-pos">
           <button type="button" ref={prox} className="fcard-seg" aria-keyshortcuts="Enter" onClick={proximo}>{rotuloProximo}<kbd aria-hidden>Enter</kbd></button>
           <span className="fcard-volta"><Icone nome="calendario" tam={16} />{maiuscula(volta(notaFinal))}</span>

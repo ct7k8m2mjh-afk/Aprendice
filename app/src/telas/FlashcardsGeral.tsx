@@ -12,6 +12,8 @@ import { FlashcardView, type Nota } from '../ui/Cartoes';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
 import { notaFlash } from './Flashcards';
+import { propostaAtual } from '../logica/proposta';
+import { alterna, ehTodas, marcadasIniciais, mudouEscolha, naOrdem } from '../logica/menuMaterias';
 
 /**
  * Aba Flashcards (cartão aprovado pelo dono em 16/12/2026, modelo "Camadas"): abre direto no cartão, com os cartões
@@ -179,12 +181,148 @@ export function FlashcardsGeral() {
   );
 }
 
+type PropsMenu = { habilitadas: MateriaId[]; inicial: MateriaId[]; contagem: (m: MateriaId) => number; aoAplicar: (l: MateriaId[]) => void; aoFechar: () => void };
+
+/**
+ * O seletor "Escolha sua matéria". Proposta temporária (pedido do dono: escolher matéria sem desmarcar uma por uma):
+ * menu=a "Clique escolhe só ela" e menu=b "Botões de matéria" (logica/proposta.ts). Sem a chave, o seletor de hoje.
+ */
+function MenuMaterias(props: PropsMenu) {
+  const v = propostaAtual().menu;
+  return v === 'a' ? <MenuSoEla {...props} /> : v === 'b' ? <MenuBotoes {...props} /> : <MenuMateriasHoje {...props} />;
+}
+
+/** Esc e clique fora fecham; ao abrir, o foco vai para o primeiro controle do menu. */
+function useFechaMenu(caixa: React.RefObject<HTMLDivElement | null>, aoFechar: () => void) {
+  useEffect(() => { caixa.current?.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled)')?.focus({ preventScroll: true }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    // Esc devolve o foco ao botão "Escolha sua matéria"
+    const tecla = (ev: KeyboardEvent) => { if (ev.key === 'Escape') { ev.preventDefault(); document.querySelector<HTMLElement>('.fcard-esc')?.focus({ preventScroll: true }); aoFechar(); } };
+    const fora = (ev: MouseEvent) => { const t = ev.target as Node; if (caixa.current && !caixa.current.contains(t) && !(t as HTMLElement).closest?.('.fcard-esc')) aoFechar(); };
+    addEventListener('keydown', tecla);
+    addEventListener('mousedown', fora);
+    return () => { removeEventListener('keydown', tecla); removeEventListener('mousedown', fora); };
+  }, [aoFechar]); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
+/** O que as duas propostas têm em comum: as matérias, a escolha atual, a marcação para juntar e a conta de cartões. */
+function useEscolha({ habilitadas, inicial, contagem }: PropsMenu) {
+  const todas = MATERIAS_MENU.filter((m) => MATERIAS_COM_CONTEUDO.includes(m.id));
+  const ids = todas.filter((m) => habilitadas.includes(m.id)).map((m) => m.id);
+  const eTodas = ehTodas(inicial, ids);
+  const antes = useMemo(() => marcadasIniciais(inicial, ids), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const [sel, setSel] = useState<MateriaId[]>(antes);
+  const conta = useMemo(() => Object.fromEntries(ids.map((m) => [m, contagem(m)])), []) as Record<string, number>; // eslint-disable-line react-hooks/exhaustive-deps
+  const hoje = (l: MateriaId[]) => Math.min(N_SESSAO_FLASH, l.reduce((a, m) => a + (conta[m] || 0), 0));
+  return { todas, ids, eTodas, antes, sel, setSel, conta, hoje, mudou: mudouEscolha(sel, antes) };
+}
+
+/**
+ * Proposta a, "Clique escolhe só ela": clicar no nome da matéria escolhe só ela e já aplica; a caixa à direita junta
+ * matérias, e com uma escolha nova aparece o Aplicar. "Todas" volta para todas e aplica. O véu da cor da matéria mostra
+ * o que vai ser estudado; a caixa, o que está sendo juntado.
+ */
+function MenuSoEla(props: PropsMenu) {
+  const { habilitadas, inicial, aoAplicar, aoFechar } = props;
+  const { todas, ids, eTodas, sel, setSel, conta, hoje, mudou } = useEscolha(props);
+  const caixa = useRef<HTMLDivElement>(null);
+  useFechaMenu(caixa, aoFechar);
+  const vale = sel.length ? sel : eTodas ? ids : inicial;
+  const n = hoje(vale);
+  return (
+    <div className="fcard-menu fcard-ma" role="dialog" aria-label="Matérias desta rodada" ref={caixa}>
+      <div className="fcard-menu-cab"><b>Matérias desta rodada</b>
+        <button type="button" className="fcard-link" onClick={() => aoAplicar([])} aria-pressed={eTodas}>Todas</button></div>
+      <p className="fcard-dica">Clique numa matéria para estudar só ela. Use as caixas para juntar.</p>
+      <ul className="fcard-lista">
+        {todas.map((m) => {
+          const tem = habilitadas.includes(m.id);
+          const marcada = tem && sel.includes(m.id);
+          const estuda = tem && (sel.length ? marcada : eTodas || inicial.includes(m.id));
+          return (
+            <li key={m.id} className={`fcard-ra m-${m.id}` + (estuda ? ' fcard-va' : '') + (marcada ? ' fcard-mc' : '') + (tem ? '' : ' fcard-off')}
+              title={tem ? undefined : 'Esta matéria ainda não tem flashcards'}>
+              <button type="button" className="fcard-so" disabled={!tem} onClick={() => aoAplicar([m.id])}
+                aria-label={tem ? `Estudar só ${m.nome}` : `${m.nome}: ainda sem flashcards`}>
+                <Icone nome={`m_${m.id}` as NomeIcone} tam={20} className="fcard-mi" />
+                <span className="fcard-mn">{m.nome}</span>
+                <span className="fcard-mq num">{tem ? Math.min(N_SESSAO_FLASH, conta[m.id] || 0) : 0} hoje</span>
+              </button>
+              <label className="fcard-cxw" title={tem ? `Juntar ${m.nome}` : undefined}>
+                <input type="checkbox" className="sr" checked={marcada} disabled={!tem} onChange={() => setSel((l) => alterna(l, m.id))} aria-label={`Juntar ${m.nome}`} />
+                <i className="fcard-cx" aria-hidden><Icone nome="check" tam={14} /></i>
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="fcard-menu-pe"><span className="num"><b>{plural(n, 'cartão', 'cartões')}</b> · ≈ {minutosFlash(n)} min</span>
+        {mudou && <button type="button" className="fcard-aplica" onClick={() => aoAplicar(naOrdem(ids, sel))}>{sel.length > 1 ? `Aplicar ${sel.length} matérias` : 'Aplicar'}</button>}</div>
+    </div>
+  );
+}
+
+/**
+ * Proposta b, "Botões de matéria": grade de 3 colunas com o ícone e o nome de cada matéria e "Todas as matérias" em
+ * cima. Um clique escolhe só aquela e aplica; Ctrl ou Shift + clique, ou o interruptor "Juntar várias", marca mais de
+ * uma, e aparece o Aplicar. Matéria sem cartões fica apagada e desabilitada.
+ */
+/** No Mac a tecla é o ⌘ (Command); nos outros, o Ctrl. */
+const TECLA_JUNTA = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl';
+
+function MenuBotoes(props: PropsMenu) {
+  const { habilitadas, inicial, aoAplicar, aoFechar } = props;
+  const { todas, ids, eTodas, antes, sel, setSel, conta, hoje, mudou } = useEscolha(props);
+  const [junta, setJunta] = useState(false);
+  const caixa = useRef<HTMLDivElement>(null);
+  useFechaMenu(caixa, aoFechar);
+  const trocaJunta = (on: boolean) => { setJunta(on); if (!on) setSel(antes); };
+  const clica = (ev: React.MouseEvent, m: MateriaId) => {
+    if (junta || ev.ctrlKey || ev.metaKey || ev.shiftKey) { setJunta(true); setSel((l) => alterna(l, m)); } else aoAplicar([m]);
+  };
+  const vale = junta && sel.length ? sel : eTodas ? ids : inicial;
+  const n = hoje(vale);
+  return (
+    <div className={'fcard-menu fcard-mb' + (junta ? ' fcard-juntando' : '')} role="dialog" aria-label="Matérias desta rodada" ref={caixa}>
+      <div className="fcard-menu-cab"><b>Matérias desta rodada</b><span className="fcard-conta num"><b>{plural(n, 'cartão', 'cartões')}</b> · ≈ {minutosFlash(n)} min</span></div>
+      <button type="button" className={'fcard-bt fcard-btodas' + (eTodas && !junta ? ' fcard-sel' : '')} aria-pressed={eTodas && !junta} onClick={() => aoAplicar([])}>
+        <Icone nome="cartas" tam={20} className="fcard-mi" /><span className="fcard-mn">Todas as matérias</span>
+        <span className="fcard-mq num">{hoje(ids)} hoje</span>
+      </button>
+      <ul className="fcard-grade">
+        {todas.map((m) => {
+          const tem = habilitadas.includes(m.id);
+          const on = tem && (junta ? sel.includes(m.id) : !eTodas && inicial.includes(m.id));
+          return (
+            <li key={m.id}>
+              <button type="button" className={`fcard-bt m-${m.id}` + (on ? ' fcard-sel' : '')} disabled={!tem} aria-pressed={tem ? on : undefined}
+                onClick={(ev) => clica(ev, m.id)} title={tem ? (junta ? `Juntar ${m.nome}` : `Estudar só ${m.nome} (${TECLA_JUNTA} ou Shift + clique junta)`) : 'Esta matéria ainda não tem flashcards'}>
+                <Icone nome={`m_${m.id}` as NomeIcone} tam={22} className="fcard-mi" />
+                <span className="fcard-mn">{m.nome}</span>
+                <span className="fcard-mq num">{tem ? Math.min(N_SESSAO_FLASH, conta[m.id] || 0) : 0} hoje</span>
+                <i className="fcard-cx" aria-hidden><Icone nome="check" tam={14} /></i>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="fcard-menu-pe">
+        <button type="button" role="switch" aria-checked={junta} className="fcard-junta" onClick={() => trocaJunta(!junta)}>
+          <i className="fcard-chave" aria-hidden><i /></i><span>Juntar várias</span>
+        </button>
+        {junta && mudou ? <button type="button" className="fcard-aplica" onClick={() => aoAplicar(naOrdem(ids, sel))}>{sel.length > 1 ? `Aplicar ${sel.length} matérias` : 'Aplicar'}</button>
+          : <span className="fcard-dica-pe">{junta ? 'Marque as matérias' : `Ou ${TECLA_JUNTA} + clique`}</span>}
+      </div>
+    </div>
+  );
+}
+
 /**
  * Seletor compacto das matérias da rodada: as nove matérias na ordem do menu (como na maquete aprovada), marcar várias,
  * "Todas", e Aplicar. As que ainda não têm cartões aparecem com "0 hoje", apagadas e sem caixa para marcar.
  * Esc ou clique fora fecham.
  */
-function MenuMaterias({ habilitadas, inicial, contagem, aoAplicar, aoFechar }: { habilitadas: MateriaId[]; inicial: MateriaId[]; contagem: (m: MateriaId) => number; aoAplicar: (l: MateriaId[]) => void; aoFechar: () => void }) {
+function MenuMateriasHoje({ habilitadas, inicial, contagem, aoAplicar, aoFechar }: PropsMenu) {
   const todas = MATERIAS_MENU.filter((m) => MATERIAS_COM_CONTEUDO.includes(m.id));
   const lista = todas.filter((m) => habilitadas.includes(m.id));
   // sem escolha, a rodada é de todas as que têm cartões: essas aparecem marcadas

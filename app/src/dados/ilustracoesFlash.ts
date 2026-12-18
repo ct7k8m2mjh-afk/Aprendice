@@ -33,3 +33,21 @@ export const ARTE_NO_LUGAR: Pick<DesenhoFlash, 'f' | 'm'> = { f: [336, 14, 168],
 export function urlDesenhoFlash(arquivo: string): string {
   return import.meta.env.BASE_URL + 'ilustracoes/flash/' + arquivo;
 }
+
+/**
+ * PROPOSTA (chave temporária "des=2d", logica/proposta.ts): o desenho 2D animado, desenhado no próprio cartão (pedido do
+ * dono em 17/12/2026). Um SVG por cartão em public/ilustracoes/flash2d/<id do cartão>.svg, no contrato: viewBox recortado
+ * no conteúdo (altura ~300), só <path> com fill="#rrggbb" e class="c" (contorno escuro) ou class="p" (pintura), na ordem
+ * de empilhamento; sem texto, sem <image>, sem fundo. Origem: ilustrações do Aprendice geradas no Nano Banana 2 e
+ * vetorizadas (sessão de 17/12/2026); nenhuma é de terceiros. Desenha: ui/Desenho2D.tsx.
+ */
+export const DESENHOS_2D: Record<string, { alt: string }> = {
+  'bio-d004': { alt: 'Célula animal cortada ao meio, com o núcleo, o retículo, as vesículas e um lisossomo digerindo uma partícula' }, // (Lisossomo)
+  'mat-d001': { alt: 'Dois dados lançados e, ao lado, uma nuvem com todos os pares de faces possíveis' }, // (Espaço amostral)
+  'fis-d001': { alt: 'Placa de metal: luz violeta arrancando elétrons e luz vermelha sendo refletida sem arrancar nenhum' }, // (Frequência de corte)
+  'qui-d018': { alt: 'Armário aberto com uma blusa e bolinhas de naftalina soltando vapor' }, // (Sublimação)
+};
+
+export function urlDesenho2D(id: string): string {
+  return import.meta.env.BASE_URL + 'ilustracoes/flash2d/' + id + '.svg';
+}
