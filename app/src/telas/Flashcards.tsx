@@ -198,7 +198,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
         <BotaoTelaCheia />
       </div>
       <div className="q-corpo">
-        {c && <FlashcardView m={m} c={c} todos={todos} dic={mc.conteudo.dic} proximos={ids.slice(i + 1, i + 4).map(() => ({ m }))} resto={Math.max(0, ids.length - i - 2)}
+        {c && <FlashcardView m={m} c={c} todos={todos} dic={mc.conteudo.dic} proximos={ids.slice(i + 1, i + 2).map(() => ({ m }))} resto={Math.max(0, ids.length - i - 2)}
           aoNotar={(n, origem) => { notaFlash(m, c.id, n, origem); setRes((r) => ({ ...r, [c.id]: n })); setI((k) => k + 1); }} />}
       </div>
     </div>

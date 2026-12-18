@@ -1,8 +1,9 @@
 import type { MateriaId } from '../dados/tipos';
 
 /**
- * Regras do seletor "Escolha sua matéria" nas propostas menu=a e menu=b (logica/proposta.ts): um clique escolhe uma
- * matéria só; as caixas (a) ou "Juntar várias" (b) montam uma escolha de várias, que só vale depois do Aplicar.
+ * Regras do seletor "Escolha sua matéria" em botões (aprovado pelo dono em 18/12/2026; telas/FlashcardsGeral.tsx): um
+ * clique escolhe uma matéria só; Ctrl/Shift + clique ou "Juntar várias" montam uma escolha de várias, que só vale depois
+ * do Aplicar.
  */
 
 /** A rodada é de todas quando não há escolha ou quando a escolha cobre todas as que têm cartões. */

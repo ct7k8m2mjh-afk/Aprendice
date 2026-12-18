@@ -1,19 +1,9 @@
-// Seletor "Escolha sua matéria", propostas menu=a e menu=b (logica/menuMaterias.ts, logica/proposta.ts).
+// Seletor "Escolha sua matéria" em botões (aprovado pelo dono em 18/12/2026; logica/menuMaterias.ts).
 import { describe, expect, it } from 'vitest';
 import { alterna, ehTodas, marcadasIniciais, mudouEscolha, naOrdem } from '../logica/menuMaterias';
-import { lePropostaDe } from '../logica/proposta';
 import type { MateriaId } from '../dados/tipos';
 
 const ids: MateriaId[] = ['mat', 'por', 'qui', 'bio'];
-
-describe('chave menu', () => {
-  it('lê a e b; outro valor ou sem chave, nada', () => {
-    expect(lePropostaDe('#/flashcards?menu=a')).toEqual({ menu: 'a' });
-    expect(lePropostaDe('#/flashcards?m=bio&menu=b')).toEqual({ menu: 'b' });
-    expect(lePropostaDe('#/flashcards?menu=c')).toEqual({});
-    expect(lePropostaDe('#/flashcards')).toEqual({});
-  });
-});
 
 describe('escolha de matérias', () => {
   it('sem escolha ou com todas: é "todas" e nada vem marcado para juntar', () => {

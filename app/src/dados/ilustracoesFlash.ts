@@ -35,19 +35,20 @@ export function urlDesenhoFlash(arquivo: string): string {
 }
 
 /**
- * PROPOSTA (chave temporária "des=2d", logica/proposta.ts): o desenho 2D animado, desenhado no próprio cartão (pedido do
- * dono em 17/12/2026). Um SVG por cartão em public/ilustracoes/flash2d/<id do cartão>.svg, no contrato: viewBox recortado
- * no conteúdo (altura ~300), só <path> com fill="#rrggbb" e class="c" (contorno escuro) ou class="p" (pintura), na ordem
- * de empilhamento; sem texto, sem <image>, sem fundo. Origem: ilustrações do Aprendice geradas no Nano Banana 2 e
- * vetorizadas (sessão de 17/12/2026); nenhuma é de terceiros. Desenha: ui/Desenho2D.tsx.
+ * PROPOSTA (chave temporária "des=2d", logica/proposta.ts): o desenho do flashcard direto sobre a cor do cartão, revelado
+ * por uma caneta ao entrar (ui/Desenho2D.tsx). Um WebP com transparência por cartão em
+ * public/ilustracoes/flash2d/<id do cartão>.webp, recortado no conteúdo, sem fundo, sem texto, letra ou número, e sem
+ * entregar a resposta. Origem: ilustrações do Aprendice geradas no Nano Banana 3 (Higgsfield, 18/12/2026; prompt, modelo
+ * e job de cada uma em conteudo-fonte/desenhos-flash/<id>.txt); nenhuma é de terceiros. O texto alternativo descreve o
+ * desenho sem dizer a resposta (a resposta fica só no comentário, entre parênteses).
  */
 export const DESENHOS_2D: Record<string, { alt: string }> = {
-  'bio-d004': { alt: 'Célula animal cortada ao meio, com o núcleo, o retículo, as vesículas e uma organela pequena digerindo uma partícula' }, // (Lisossomo)
-  'mat-d001': { alt: 'Dois dados lançados e, ao lado, uma nuvem com todos os pares de faces possíveis' }, // (Espaço amostral)
-  'fis-d001': { alt: 'Placa de metal: luz violeta arrancando elétrons e luz vermelha sendo refletida sem arrancar nenhum' }, // (Frequência de corte)
-  'qui-d018': { alt: 'Armário aberto com uma blusa e bolinhas de naftalina soltando vapor' }, // (Sublimação)
+  'bio-d004': { alt: 'Vesícula com enzimas digerindo uma partícula e uma organela gasta, e outra vesícula se fundindo a ela' }, // (Lisossomo)
+  'mat-d001': { alt: 'Dois dados lançados e, ao lado, uma grade com os 36 pares de faces possíveis' }, // (Espaço amostral)
+  'fis-d001': { alt: 'Luz violeta batendo numa placa de metal e arrancando elétrons' }, // (Frequência de corte)
+  'qui-d018': { alt: 'Armário aberto com roupas e bolinhas de naftalina soltando vapor, sem poça' }, // (Sublimação)
 };
 
 export function urlDesenho2D(id: string): string {
-  return import.meta.env.BASE_URL + 'ilustracoes/flash2d/' + id + '.svg';
+  return import.meta.env.BASE_URL + 'ilustracoes/flash2d/' + id + '.webp';
 }

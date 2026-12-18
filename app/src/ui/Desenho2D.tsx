@@ -1,111 +1,64 @@
-import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useEffect, useId, useMemo, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { urlDesenho2D } from '../dados/ilustracoesFlash';
 import { lePropostaDe, type Proposta } from '../logica/proposta';
-import { contraste } from '../logica/contraste';
 
 /* ============================================================================================================
-   PROPOSTA (chave temporária "des=2d"): o desenho 2D do flashcard, desenhado no próprio cartão (pedido do dono em
-   17/12/2026). Lê o SVG do contrato (dados/ilustracoesFlash.ts, DESENHOS_2D), monta cada <path> como elemento React
-   (só d, fill e a classe; nada de innerHTML) e anima ao entrar: (1) os contornos (class="c") se desenham como uma caneta,
-   do maior para o menor, e a tinta escura entra no fim de cada traço (~1,4 s); (2) a pintura (class="p") entra como quem
-   colore, das áreas maiores para as menores (~0,8 s). Sem movimento reduzido: o desenho pronto. Estilo: flashcard.css.
+   PROPOSTA (chave temporária "des=2d"): o desenho do flashcard direto sobre a cor do cartão, como se fosse desenhado no
+   próprio cartão. O dono recusou o SVG vetorial sobre a mancha creme (18/12/2026: "o desenho precisa ser sem fundo em PNG.
+   Como se fosse desenhado direto no card"): agora é o WebP com transparência de dados/ilustracoesFlash.ts (DESENHOS_2D),
+   sem mancha, papel, painel, brilho ou caixa. Ao entrar, uma "caneta" larga e irregular varre o desenho em zigue-zague, de
+   cima para baixo (uma máscara SVG: o traço da máscara é desenhado por stroke-dashoffset, ~1,6 s) e o desenho aparece
+   por onde ela passa. Sem movimento reduzido, na miniatura da correção e depois da entrada: o desenho pronto, sem máscara.
+   Estilo: flashcard.css.
    ============================================================================================================ */
 
-export interface Traco { d: string; fill: string; c: boolean; a: number; t: number; tam: number }
-export interface Desenho2DDados { w: number; h: number; tracos: Traco[] }
+export interface Desenho2DDados { src: string; w: number; h: number }
 
-const INICIO = 0.15; // s: o cartão termina de entrar
-const CONTORNO = 1.4; // s: todos os contornos
-const PINTURA = 0.8; // s: toda a pintura
+export const PENA_INICIO = 0.15; // s: o cartão termina de entrar
+export const PENA_DUR = 1.6; // s: a caneta passa pelo desenho inteiro
 
-const D_OK = /^[MmLlHhVvCcSsQqTtAaZz0-9eE.,\s+-]+$/;
-const COR_OK = /^#[0-9a-fA-F]{6}$/;
-
-/** caixa aproximada de um path (pares de números; basta para ordenar do maior para o menor) */
-function tamanho(d: string): number {
-  const n = d.match(/-?\d*\.?\d+(?:e-?\d+)?/gi)?.map(Number) || [];
-  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-  for (let i = 0; i + 1 < n.length; i += 2) { x0 = Math.min(x0, n[i]); x1 = Math.max(x1, n[i]); y0 = Math.min(y0, n[i + 1]); y1 = Math.max(y1, n[i + 1]); }
-  return x1 > x0 && y1 > y0 ? Math.sqrt((x1 - x0) * (y1 - y0)) : 1;
-}
-
-/** Lê o texto do SVG do contrato e calcula o tempo de cada traço. Fora do contrato: null. */
-export function leDesenho2D(texto: string): Desenho2DDados | null {
-  if (typeof DOMParser === 'undefined') return null;
-  const doc = new DOMParser().parseFromString(texto, 'image/svg+xml');
-  const svg = doc.documentElement;
-  if (!svg || svg.nodeName !== 'svg' || doc.getElementsByTagName('parsererror').length) return null;
-  const vb = (svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
-  if (vb.length !== 4 || vb.some((v) => !Number.isFinite(v)) || vb[2] <= 0 || vb[3] <= 0) return null;
-  const lidos: { d: string; fill: string; c: boolean; tam: number }[] = [];
-  for (const p of Array.from(doc.getElementsByTagName('path'))) {
-    const d = p.getAttribute('d') || '', fill = p.getAttribute('fill') || '';
-    if (!d || !D_OK.test(d) || !COR_OK.test(fill)) continue;
-    lidos.push({ d, fill, c: (p.getAttribute('class') || '').split(/\s+/).includes('c'), tam: tamanho(d) });
-  }
-  if (!lidos.length) return null;
-  // horário de cada traço: do maior para o menor, um começando antes do outro acabar (mão desenhando)
-  const agenda = (grupo: typeof lidos, ini: number, total: number, base: number, extra: number) => {
-    const ord = [...grupo].sort((x, y) => y.tam - x.tam);
-    const soma = ord.reduce((s, x) => s + x.tam, 0) || 1, max = ord[0]?.tam || 1;
-    const janela = Math.max(0, total - base - extra);
-    const hora = new Map<(typeof lidos)[number], { a: number; t: number }>();
-    let acc = 0;
-    for (const x of ord) { hora.set(x, { a: ini + (janela * acc) / soma, t: base + (extra * x.tam) / max }); acc += x.tam; }
-    return hora;
-  };
-  const hc = agenda(lidos.filter((x) => x.c), INICIO, CONTORNO, 0.25, 0.2);
-  const hp = agenda(lidos.filter((x) => !x.c), INICIO + CONTORNO - 0.05, PINTURA, 0.36, 0);
-  const tracos = lidos.map((x) => { const h = (x.c ? hc : hp).get(x)!; return { d: x.d, fill: x.fill, c: x.c, a: +h.a.toFixed(3), t: +h.t.toFixed(3), tam: x.tam }; });
-  return { w: vb[2], h: vb[3], tracos };
-}
-
-/** PROPOSTA "cor=materia": o desenho sobre a cor da matéria precisa de um "papel" atrás quando alguma área pintada some
- *  no cartão: as áreas abaixo de 1,5:1 contra a cor do cartão somam mais de 3% do desenho (pela caixa aproximada de cada
- *  uma; nos dados de Matemática, o dado azul no cartão azul), ou o contraste médio da pintura fica abaixo de 2. */
-export function precisaPapel(d: Desenho2DDados, fundo: string): boolean {
-  let tot = 0, soma = 0, baixa = 0;
-  for (const t of d.tracos) {
-    if (t.c) continue;
-    const a = t.tam * t.tam, k = contraste(t.fill, fundo);
-    tot += a; soma += a * k; if (k < 1.5) baixa += a;
-  }
-  return tot > 0 && (baixa / (d.w * d.h) > 0.03 || soma / tot < 2);
-}
-
-/** A mancha de papel: uma forma orgânica (quase um retângulo de cantos bem redondos, com a borda irregular de quem
- *  recortou à mão) que cobre o desenho com folga; sempre a mesma para o mesmo desenho. */
-export function caminhoPapel(w: number, h: number, folga: number, semente: string): string {
+/** O traço da caneta que revela o desenho: passadas em zigue-zague, de cima para baixo, cada uma levemente inclinada e
+ *  ondulada (sempre a mesma para o mesmo desenho), largas o bastante para se sobreporem e cobrirem tudo no fim.
+ *  w e h são o tamanho do desenho (as unidades da máscara). */
+export function caminhoPena(w: number, h: number, semente: string): { d: string; largura: number; passadas: number } {
   let x = 0;
   for (const ch of semente) x = (x * 31 + ch.charCodeAt(0)) >>> 0;
-  const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
-  const a = w / 2 + folga, b = h / 2 + folga, cx = w / 2, cy = h / 2, N = 30, n = 3.4;
-  const pts: [number, number][] = [];
-  for (let i = 0; i < N; i++) {
-    const t = (i / N) * Math.PI * 2, co = Math.cos(t), si = Math.sin(t);
-    const j = 1 + (rnd() - 0.5) * 0.05;
-    pts.push([cx + a * j * Math.sign(co) * Math.abs(co) ** (2 / n), cy + b * j * Math.sign(si) * Math.abs(si) ** (2 / n)]);
-  }
+  const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296 - 0.5; }; // -0,5 a 0,5
+  const n = Math.max(4, Math.min(8, Math.round((8 * h) / w)));
+  const passo = h / n;
   const f = (v: number) => v.toFixed(1);
-  let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
-  for (let i = 0; i < N; i++) {
-    const p0 = pts[(i - 1 + N) % N], p1 = pts[i], p2 = pts[(i + 1) % N], p3 = pts[(i + 2) % N];
-    d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)},${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)},${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])},${f(p2[1])}`;
+  const ini = -0.05 * w, fim = 1.05 * w;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const y = passo * (i + 0.5);
+    const ida = i % 2 === 0;
+    const xa = ida ? ini : fim, xb = ida ? fim : ini;
+    const ya = y - 0.1 * passo + rnd() * 0.12 * passo, yb = y + 0.1 * passo + rnd() * 0.12 * passo;
+    const c1 = [xa + (xb - xa) / 3, ya + rnd() * 0.24 * passo], c2 = [xa + (2 * (xb - xa)) / 3, yb + rnd() * 0.24 * passo];
+    d += (i ? `L${f(xa)},${f(ya)}` : `M${f(xa)},${f(ya)}`) + `C${f(c1[0])},${f(c1[1])} ${f(c2[0])},${f(c2[1])} ${f(xb)},${f(yb)}`;
   }
-  return d + 'Z';
+  return { d, largura: +(1.8 * passo).toFixed(1), passadas: n };
 }
 
 const pedidos = new Map<string, Promise<Desenho2DDados | null>>();
 const prontos = new Map<string, Desenho2DDados | null>();
 
+/** Carrega e decodifica a imagem antes de mostrar (a caneta nunca passa por um desenho ainda vazio). */
 function busca(id: string): Promise<Desenho2DDados | null> {
   let p = pedidos.get(id);
   if (!p) {
-    p = fetch(urlDesenho2D(id))
-      .then((r) => (r.ok ? r.text() : null))
-      .then((t) => (t ? leDesenho2D(t) : null))
-      .catch(() => null)
-      .then((d) => { prontos.set(id, d); return d; });
+    const src = urlDesenho2D(id);
+    p = new Promise<Desenho2DDados | null>((ok) => {
+      if (typeof Image === 'undefined') { ok(null); return; }
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        const fim = () => ok(img.naturalWidth && img.naturalHeight ? { src, w: img.naturalWidth, h: img.naturalHeight } : null);
+        (img.decode ? img.decode() : Promise.resolve()).then(fim, fim);
+      };
+      img.onerror = () => ok(null);
+      img.src = src;
+    }).then((d) => { prontos.set(id, d); return d; });
     pedidos.set(id, p);
   }
   return p;
@@ -133,11 +86,12 @@ export function useProposta(): Proposta {
   return lePropostaDe(h);
 }
 
-/** O desenho: anima ao entrar (faixa da frente) ou fica pronto e parado (miniatura, movimento reduzido).
- *  PROPOSTA "cor=materia": `contorno` pinta a linha do desenho na cor do texto do cartão (a caneta sobre o cartão) e
- *  `papel` põe a mancha creme atrás (aí a linha volta ao escuro original, que é o que contrasta com o creme). */
-export function Desenho2D({ dados, alt, anima, contorno, papel, semente = '' }: { dados: Desenho2DDados; alt?: string; anima: boolean; contorno?: string; papel?: boolean; semente?: string }) {
-  // com a abertura do site (ui/Abertura.tsx) na frente, o desenho espera ela sair para começar (senão ele se desenharia escondido)
+/** O desenho: revelado pela caneta ao entrar (faixa da frente) ou pronto e parado (miniatura, movimento reduzido).
+ *  aDireita: na miniatura da correção o desenho encosta na direita (na linha da grade, como a palavra e o botão), em vez de
+ *  ficar centrado na caixa. */
+export function Desenho2D({ dados, alt, anima, semente = '', aDireita = false }: { dados: Desenho2DDados; alt?: string; anima: boolean; semente?: string; aDireita?: boolean }) {
+  const id = 'fcard-pena-' + useId().replace(/[^a-zA-Z0-9]/g, '');
+  // com a abertura do site (ui/Abertura.tsx) na frente, a caneta espera ela sair para começar (senão desenharia escondida)
   const [espera, setEspera] = useState(() => anima && typeof document !== 'undefined' && !!document.querySelector('.abertura'));
   useEffect(() => {
     if (!espera) return;
@@ -147,18 +101,34 @@ export function Desenho2D({ dados, alt, anima, contorno, papel, semente = '' }: 
     const t = setTimeout(() => setEspera(false), 5000);
     return () => { mo.disconnect(); clearTimeout(t); };
   }, [espera]);
-  const folga = papel ? Math.round(Math.max(dados.w, dados.h) * 0.07) : 0;
-  const linha = papel ? undefined : contorno;
+  // terminada a passada da caneta, a máscara sai: fica a imagem inteira, sem nenhum filtro por cima
+  const [pronto, setPronto] = useState(!anima);
+  useEffect(() => {
+    if (!anima || espera || pronto) return;
+    const t = setTimeout(() => setPronto(true), (PENA_INICIO + PENA_DUR) * 1000 + 120);
+    return () => clearTimeout(t);
+  }, [anima, espera, pronto]);
+  const { w, h } = dados;
+  const pena = useMemo(() => caminhoPena(w, h, semente), [w, h, semente]);
+  const mascara = anima && !pronto;
+  const passo = h / pena.passadas;
   return (
-    <svg className={'fcard-d2' + (anima ? ' fcard-d2-anima' : '') + (espera ? ' fcard-d2-espera' : '')} viewBox={`${-folga} ${-folga} ${dados.w + 2 * folga} ${dados.h + 2 * folga}`} preserveAspectRatio="xMidYMid meet"
+    <svg className={'fcard-d2' + (mascara ? ' fcard-d2-anima' : '') + (mascara && espera ? ' fcard-d2-espera' : '')} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio={aDireita ? 'xMaxYMid meet' : 'xMidYMid meet'}
       role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : true} focusable="false">
-      {papel && <path className="fcard-d2-papel" d={caminhoPapel(dados.w, dados.h, folga, semente)} style={{ fill: 'var(--lima-creme, #FCFAF5)' }} fillOpacity={0.85} />}
-      {dados.tracos.map((p, i) => {
-        const cor = p.c && linha ? linha : p.fill;
-        return p.c
-          ? <path key={i} className="c" d={p.d} fill={cor} {...(anima ? { stroke: cor, pathLength: 1, style: { '--a': p.a + 's', '--t': p.t + 's' } as CSSProperties } : {})} />
-          : <path key={i} className="p" d={p.d} fill={cor} {...(anima ? { style: { '--a': p.a + 's', '--t': p.t + 's' } as CSSProperties } : {})} />;
-      })}
+      {mascara && (
+        <defs>
+          {/* a borda do traço, irregular como a de um pincel seco */}
+          <filter id={id + '-f'} x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency={+(2.2 / passo).toFixed(4)} numOctaves={2} seed={semente.length + 3} />
+            <feDisplacementMap in="SourceGraphic" scale={+(0.34 * passo).toFixed(1)} xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={w} height={h}>
+            <path className="fcard-d2-pena" d={pena.d} pathLength={1} fill="none" stroke="#fff" strokeWidth={pena.largura} strokeLinecap="round" strokeLinejoin="round"
+              filter={`url(#${id}-f)`} style={{ '--pena-a': PENA_INICIO + 's', '--pena-t': PENA_DUR + 's' } as CSSProperties} />
+          </mask>
+        </defs>
+      )}
+      <image href={dados.src} x={0} y={0} width={w} height={h} preserveAspectRatio="none" mask={mascara ? `url(#${id})` : undefined} />
     </svg>
   );
 }
