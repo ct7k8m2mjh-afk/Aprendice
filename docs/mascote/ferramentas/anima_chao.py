@@ -287,8 +287,10 @@ def recorta(quadro, fundo, y_sombra, y_patas, baixo=0.08, alto=0.92):
     cor[mistura] = pele[mistura]
     # na faixa larga que sobra o azul é limitado. Das patas para baixo não passa de 80% do verde, que é a cor
     # da garra: borrada ou na beirada, sobre o azul, ela ficaria lilás. Acima (a crista da cabeça e das costas)
-    # o limite é 95% do verde: as contas creme da crista têm de 85% a 95%, e com 80% saíam amareladas. A
-    # passagem de um limite para o outro é suave, em 3% da altura, numa faixa em que o corpo não tem creme
+    # o limite é 95% do verde: as contas creme da crista têm de 85% a 100%, e com 80% saíam amareladas (com
+    # 95% as mais brancas ainda perdem uns poucos níveis de azul, o que não se vê; sem limite nenhum voltavam
+    # pontas lilás nos cones das costas). A passagem de um limite para o outro é suave, em 3% da altura, entre
+    # a crista e os espinhos do papo; nessa altura o limite só alcança a ponta clara do lábio de baixo
     das_patas = np.clip((np.arange(alt) - y_patas) / (0.03 * alt) + 0.5, 0.0, 1.0)[:, None].astype(np.float32)
     teto_azul = (0.8 + 0.15 * (1.0 - das_patas)) * cor[..., 1]
     cor[..., 2] = np.where(larga, np.minimum(cor[..., 2], teto_azul), cor[..., 2])
