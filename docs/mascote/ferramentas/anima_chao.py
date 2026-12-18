@@ -15,12 +15,14 @@ O que o programa faz, sem nenhum ajuste à mão:
      sai dessa medida, e a cor da borda vem da pele vizinha de dentro (sem fio azul). Dois casos à parte: furo
      pequeno e escuro fechado dentro do corpo (a pupila reflete o azul) é corpo; e faixa larga de borrão de
      movimento é mistura de pele com fundo, com a transparência tirada de quanto a cor andou do fundo até a pele
-     (pele escura, na sombra, não é borrão: fica inteira). No borrão o azul é limitado, para a garra creme não
-     sair lilás. Na sombra funda, junto da sola, a medida de azul não vale: ali é chão o ponto escuro que tem a
-     cor do chão escurecido. Só na faixa do chão o fundo "atrás" de um ponto é lido também dos pontos de chão
-     colados nele (a sombra de contato é mais escura que a de alguns pontos adiante); fora do chão não, porque
-     a pupila também tem ponto escuro e azulado, e com essa leitura ela furava. Pontos soltos de "corpo" no
-     meio da sombra voltam a ser chão.
+     (pele escura, na sombra, não é borrão: fica inteira). Na faixa larga que sobra o azul é limitado: das
+     patas para baixo a 80% do verde, a cor da garra (sem isso a garra borrada sairia lilás); na crista a 95%,
+     porque as contas creme têm mais azul que a garra e com 80% saíam amareladas. Na imagem parada, que não
+     tem borrão, vale o limite da crista no corpo todo. Na sombra funda, junto da sola, a medida de azul não
+     vale: ali é chão o ponto escuro que tem a cor do chão escurecido. Só na faixa do chão o fundo "atrás" de
+     um ponto é lido também dos pontos de chão colados nele (a sombra de contato é mais escura que a de alguns
+     pontos adiante); fora do chão não, porque a pupila também tem ponto escuro e azulado, e com essa leitura
+     ela furava. Pontos soltos de "corpo" no meio da sombra voltam a ser chão.
   3. Sombra. O que o chão escurece em relação ao modelo vira uma sombra preta, transparente, sob o corpo, junto
      ao chão; ela continua por baixo da beirada dos pés e o véu muito fraco some aos poucos. Onde não há corpo
      vale o escuro do próprio ponto, e não o dos vizinhos (um véu de borrão sobre fundo claro não ganha sombra).
@@ -223,10 +225,12 @@ def borrao(a, alfa, medida, escuro, atras, e, baixo, alto):
     return alfa, frente, mistura, larga
 
 
-def recorta(quadro, fundo, y_sombra, baixo=0.08, alto=0.92):
+def recorta(quadro, fundo, y_sombra, y_patas, baixo=0.08, alto=0.92):
     """Personagem e sombra de contato de um quadro, RGBA float32 (0..255) com a cor já multiplicada pelo alfa.
 
-    y_sombra: linha a partir da qual o chão pode ter sombra (acima dela o fundo é parede, não chão)."""
+    y_sombra: linha a partir da qual o chão pode ter sombra (acima dela o fundo é parede, não chão).
+    y_patas: linha que separa a crista (em cima) das patas, mãos e garras (embaixo), para o limite de azul; fora
+    da imagem, vale em todo o corpo o limite da crista."""
     a = quadro.astype(np.float32)
     alt = a.shape[0]
     e = alt / 1080.0                                             # as medidas em pixels valem para 1080 linhas
@@ -281,9 +285,13 @@ def recorta(quadro, fundo, y_sombra, baixo=0.08, alto=0.92):
         cor[..., c] = np.where(troca, ndi.gaussian_filter(cor[..., c] * cheio, 1.6 * e) / np.maximum(quanto, 1e-3),
                                cor[..., c])
     cor[mistura] = pele[mistura]
-    # no borrão que sobra (a garra creme borrada sobre o azul fica lilás) o azul não passa de 80% do verde: o
-    # personagem não tem cor mais azulada que isso fora da boca, que é pele certa e não entra aqui
-    cor[..., 2] = np.where(larga, np.minimum(cor[..., 2], 0.8 * cor[..., 1]), cor[..., 2])
+    # na faixa larga que sobra o azul é limitado. Das patas para baixo não passa de 80% do verde, que é a cor
+    # da garra: borrada ou na beirada, sobre o azul, ela ficaria lilás. Acima (a crista da cabeça e das costas)
+    # o limite é 95% do verde: as contas creme da crista têm de 85% a 95%, e com 80% saíam amareladas. A
+    # passagem de um limite para o outro é suave, em 3% da altura, numa faixa em que o corpo não tem creme
+    das_patas = np.clip((np.arange(alt) - y_patas) / (0.03 * alt) + 0.5, 0.0, 1.0)[:, None].astype(np.float32)
+    teto_azul = (0.8 + 0.15 * (1.0 - das_patas)) * cor[..., 1]
+    cor[..., 2] = np.where(larga, np.minimum(cor[..., 2], teto_azul), cor[..., 2])
     # sombra de contato: só no chão, só as manchas que têm um miolo forte (o resto é textura do fundo). Debaixo
     # da beirada do corpo vale a sombra do chão encostado (a média dos vizinhos clarearia o contato)
     # (onde não há corpo nenhum vale o escuro do próprio ponto, mesmo que a medida de azul não o dê por fundo puro:
@@ -321,11 +329,12 @@ def recorta_video(nome, avisa):
     fundo = modelo_do_fundo(q, avisa=avisa)
     pes = linha_dos_pes(q)
     y_sombra = pes - round(0.072 * q.shape[1])
-    avisa('    linha dos pés: %d; sombra a partir da linha %d' % (pes, y_sombra))
+    y_patas = pes - round(0.24 * q.shape[1])
+    avisa('    linha dos pés: %d; sombra a partir da linha %d; patas a partir da linha %d' % (pes, y_sombra, y_patas))
     cor = np.zeros(q.shape[:3] + (4,), np.uint8)
     corpo = np.zeros(q.shape[:3], np.uint8)
     for i, quadro in enumerate(q):
-        rgba, alfa = recorta(quadro, fundo, y_sombra)
+        rgba, alfa = recorta(quadro, fundo, y_sombra, y_patas)
         cor[i] = np.clip(rgba + 0.5, 0, 255).astype(np.uint8)
         corpo[i] = np.clip(alfa * 255 + 0.5, 0, 255).astype(np.uint8)
     return cor, corpo
@@ -616,7 +625,9 @@ def imagem_no_chao(avisa):
     a = np.asarray(Image.open(os.path.join(ORIG, 'adulto-chao.png')).convert('RGB'))
     fundo = modelo_do_fundo(a[None], passo=1, avisa=avisa)
     pes = linha_dos_pes(a[None])
-    pm, alfa = recorta(a, fundo, pes - round(0.072 * a.shape[0]))
+    # a imagem não tem borrão de movimento: nela vale no corpo todo o limite de azul da crista (a linha das patas
+    # fica fora da imagem), e a garra da mão erguida sai com o creme do gerador
+    pm, alfa = recorta(a, fundo, pes - round(0.072 * a.shape[0]), 2 * a.shape[0])
     ys, xs = np.where(pm[..., 3] > 2)
     m = 24
     x0, x1 = max(xs.min() - m, 0), min(xs.max() + m + 1, a.shape[1])
