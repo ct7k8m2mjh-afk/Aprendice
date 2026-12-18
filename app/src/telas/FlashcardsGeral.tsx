@@ -232,8 +232,8 @@ function MenuSoEla(props: PropsMenu) {
   return (
     <div className="fcard-menu fcard-ma" role="dialog" aria-label="Matérias desta rodada" ref={caixa}>
       <div className="fcard-menu-cab"><b>Matérias desta rodada</b>
-        <button type="button" className="fcard-link" onClick={() => aoAplicar([])} aria-pressed={eTodas}>Todas</button></div>
-      <p className="fcard-dica">Clique numa matéria para estudar só ela. Use as caixas para juntar.</p>
+        <button type="button" className="fcard-link" onClick={() => aoAplicar([])} aria-pressed={eTodas}>{eTodas && <Icone nome="check" tam={14} />}Todas</button></div>
+      <p className="fcard-dica">{eTodas ? 'Todas estão na rodada. Clique numa para estudar só ela; use as caixas para juntar.' : 'Clique numa matéria para estudar só ela. Use as caixas para juntar.'}</p>
       <ul className="fcard-lista">
         {todas.map((m) => {
           const tem = habilitadas.includes(m.id);

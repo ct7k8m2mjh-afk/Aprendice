@@ -79,7 +79,9 @@
 /* ---------- PROPOSTA TEMPORÁRIA do seletor (chave menu=a|b, logica/proposta.ts; sai quando o dono escolher) ---------- */
 .fcard-dica { margin: -2px 12px 6px; font: 400 13px/1.35 var(--fonte); color: var(--fraco); }
 .fcard-dica-pe { font: 400 13px/1.2 var(--fonte); color: var(--fraco); padding-right: 6px; }
-.fcard-ma .fcard-link[aria-pressed='true'] { text-decoration-thickness: 2px; }
+.fcard-ma .fcard-link[aria-pressed='true'] { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px 6px 9px; border-radius: 999px; text-decoration: none;
+  background: var(--tinta); color: var(--folha); }
+.fcard-ma .fcard-link .ic { width: 14px; height: 14px; stroke-width: 2.6; }
 .fcard-menu .fcard-mi { width: 20px; height: 20px; color: var(--t-texto); }
 /* a: a linha é o botão "só ela" (ícone, nome, hoje) e a caixa de juntar à direita */
 .fcard-ra { display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; height: 40px; border-radius: 10px; }
@@ -402,14 +404,27 @@
    contraste com o cartão */
 .fcard-cm .fcard-ic { background: var(--fc-ic, var(--vf)); color: var(--fc-icg, var(--vg)); box-shadow: 0 0 0 calc(2.5px * var(--fk)) var(--fc-tx); }
 .fcard-cm .fcard-px { --px-anel: color-mix(in srgb, var(--fc-btn) 35%, transparent); }
-/* aviso=a: o aviso da grafia sai do bloco colorido e vai para a faixa clara de baixo, no vermelho do site; "Curtiu" à direita */
-.fcard-cm .fcard-avf { display: inline-flex; align-items: center; gap: calc(16px * var(--fk)); margin-right: auto; }
+/* o foco do teclado na faixa clara de baixo (Corrigir, Não sei, Sim, Não): contorno tinta (≥ 8,5:1 sobre todas as faixas);
+   o --t do tema escuro é claro e sumiria na faixa */
+.fcard-cm .fcard-btn:focus-visible, .fcard-cm .fcard-curt button:focus-visible { outline-color: var(--marca); }
+/* aviso=a e aviso=c: o aviso da grafia sai do bloco colorido e vai para a faixa clara de baixo, no vermelho do site;
+   "Curtiu" fica sempre à direita da linha, haja aviso ou não */
+.fcard-cm .fcard-avf { display: inline-flex; align-items: center; gap: calc(16px * var(--fk)); }
+.fcard-cm.fcard-av-baixo .fcard-curt-t { margin-left: auto; }
 .fcard-cm .fcard-avf .fcard-aviso { font-size: calc(28px * var(--fk)); color: var(--fc-grafia-fc); animation-delay: 1000ms; }
 [data-theme='dark'] .fcard-cm .fcard-avf .fcard-aviso { color: var(--fc-grafia-fe); }
 /* aviso=b: o aviso na cor do texto do cartão; na palavra, a letra que faltou fica na cor do texto e o vermelho vai só
    para o sublinhado (mais grosso) */
 .fcard-cm.fcard-av-b .fcard-aviso { color: var(--fc-tx); }
 .fcard-cm.fcard-av-b .fcard-gm { color: inherit; text-decoration-thickness: calc(8px * var(--fk)); }
+/* aviso=c: nos cartões escuros (onde o vermelho vivo não chega a 3:1), a letra que faltou fica no vermelho do site sobre
+   um marca-texto creme (≥ 6:1); nos cartões claros, o vermelho da grafia de sempre */
+.fcard-cm.fcard-cm-escuro.fcard-av-c .fcard-gm { color: var(--fc-grafia-marca); background: var(--lima-creme); border-radius: .08em; padding: 0 .02em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; text-decoration: none; }
+.fcard-cm.fcard-cm-escuro.fcard-av-c .fcard-gm0 { background: var(--fc-grafia-marca); box-shadow: 0 0 0 .05em var(--lima-creme); }
+/* anel=sem: a correção sem a faixa do alto e sem o anel do resultado; a cor do resultado fica só no círculo do ícone */
+.fcard-cm.fcard-anel-sem.fcard-corr::after, .fcard-cm.fcard-anel-sem .fcard-fio { display: none; }
+.fcard-cm.fcard-anel-sem .fcard-revise { text-decoration-color: var(--fc-tx); }
 .fcard-cm .fcard-motivo { color: var(--fc-tx); }
 .fcard-cm .fcard-m2 { background: rgba(43, 39, 34, .07); }
 .fcard-cm .fcard-px { background: var(--fc-btn); color: var(--fc-btn-tx); }

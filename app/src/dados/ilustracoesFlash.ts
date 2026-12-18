@@ -42,7 +42,7 @@ export function urlDesenhoFlash(arquivo: string): string {
  * vetorizadas (sessão de 17/12/2026); nenhuma é de terceiros. Desenha: ui/Desenho2D.tsx.
  */
 export const DESENHOS_2D: Record<string, { alt: string }> = {
-  'bio-d004': { alt: 'Célula animal cortada ao meio, com o núcleo, o retículo, as vesículas e um lisossomo digerindo uma partícula' }, // (Lisossomo)
+  'bio-d004': { alt: 'Célula animal cortada ao meio, com o núcleo, o retículo, as vesículas e uma organela pequena digerindo uma partícula' }, // (Lisossomo)
   'mat-d001': { alt: 'Dois dados lançados e, ao lado, uma nuvem com todos os pares de faces possíveis' }, // (Espaço amostral)
   'fis-d001': { alt: 'Placa de metal: luz violeta arrancando elétrons e luz vermelha sendo refletida sem arrancar nenhum' }, // (Frequência de corte)
   'qui-d018': { alt: 'Armário aberto com uma blusa e bolinhas de naftalina soltando vapor' }, // (Sublimação)

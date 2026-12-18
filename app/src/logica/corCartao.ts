@@ -18,6 +18,7 @@ import type { Veredito } from './correcao';
  *              Nos cartões escuros ele clareia até virar rosa (o vermelho vivo não chega a 3:1 em Química, Português e
  *              Geografia); por isso a chave "aviso" leva ao dono duas saídas:
  *   grafiaFolhaC/E  (aviso=a) o vermelho do site (#B3261E) sobre a faixa clara de baixo, tema claro e escuro (≥ 4,5:1)
+ *   grafiaMarca    (aviso=c) a letra que faltou nos cartões escuros: o vermelho do site sobre um marca-texto creme (≥ 4,5:1)
  *   ic         o círculo do ícone do resultado no verde, âmbar ou vermelho do site, sem clarear (o fio da cor do texto em
  *              volta dele dá o contraste com o cartão; assim certo e errado não viram dois tons pastel parecidos)
  *   botao      o botão do próximo dentro do cartão: tinta nos cartões claros, creme nos escuros (contorno visível)
@@ -30,7 +31,7 @@ const ALVO_GRANDE = 3;
 export interface CorCartao {
   fundo: string; texto: string; fraco: string; escuro: boolean;
   folhaClaro: string; folhaEscuro: string; fio: string;
-  grafia: string; grafiaFolhaC: string; grafiaFolhaE: string; botao: string; botaoTx: string; quadro: string; quadroTx: string;
+  grafia: string; grafiaFolhaC: string; grafiaFolhaE: string; grafiaMarca: string; botao: string; botaoTx: string; quadro: string; quadroTx: string;
   res: Record<Veredito, { f: string; g: string; ic: string; icg: string }>;
 }
 
@@ -69,6 +70,7 @@ export function corDoCartao(principal: string, fundoClaro: string): CorCartao {
     fio: mistura(texto, 0.5, principal),
     grafia: tomContra('#B3261E', principal, escuro),
     grafiaFolhaC: tomContra('#B3261E', fundoClaro, false, ALVO_TEXTO), grafiaFolhaE: tomContra('#B3261E', folhaEscuro, false, ALVO_TEXTO),
+    grafiaMarca: tomContra('#B3261E', CREME, false, ALVO_TEXTO),
     botao: escuro ? CREME : TINTA, botaoTx: escuro ? TINTA : CREME,
     quadro: escuro ? principal : fundoClaro, quadroTx: escuro ? CREME : TINTA,
     res,

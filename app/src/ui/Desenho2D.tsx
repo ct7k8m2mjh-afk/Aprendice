@@ -152,7 +152,7 @@ export function Desenho2D({ dados, alt, anima, contorno, papel, semente = '' }: 
   return (
     <svg className={'fcard-d2' + (anima ? ' fcard-d2-anima' : '') + (espera ? ' fcard-d2-espera' : '')} viewBox={`${-folga} ${-folga} ${dados.w + 2 * folga} ${dados.h + 2 * folga}`} preserveAspectRatio="xMidYMid meet"
       role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : true} focusable="false">
-      {papel && <path className="fcard-d2-papel" d={caminhoPapel(dados.w, dados.h, folga, semente)} fill="#FCFAF5" fillOpacity={0.85} />}
+      {papel && <path className="fcard-d2-papel" d={caminhoPapel(dados.w, dados.h, folga, semente)} style={{ fill: 'var(--lima-creme, #FCFAF5)' }} fillOpacity={0.85} />}
       {dados.tracos.map((p, i) => {
         const cor = p.c && linha ? linha : p.fill;
         return p.c

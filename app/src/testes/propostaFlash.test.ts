@@ -19,7 +19,8 @@ describe('chaves de proposta', () => {
     expect(lePropostaDe('#/flashcards?cor=lima&pilha=com')).toEqual({});
     expect(lePropostaDe('#/flashcards?carta=fs-d005').carta).toBe('fs-d005');
     expect(lePropostaDe('#/flashcards?cor=materia&aviso=b')).toEqual({ cor: 'materia', aviso: 'b' });
-    expect(lePropostaDe('#/flashcards?aviso=c')).toEqual({});
+    expect(lePropostaDe('#/flashcards?cor=materia&aviso=c&anel=sem')).toEqual({ cor: 'materia', aviso: 'c', anel: 'sem' });
+    expect(lePropostaDe('#/flashcards?aviso=d&anel=com')).toEqual({});
   });
   it('sem chave ou com valor fora da lista: nada', () => {
     expect(lePropostaDe('#/flashcards?m=mat')).toEqual({});
@@ -79,6 +80,12 @@ describe('cartão na cor da matéria (cor=materia)', () => {
       // aviso=a: o vermelho do site, na faixa clara de baixo, segue vermelho (só escurece se faltar contraste)
       expect(contraste(c.grafiaFolhaC, c.folhaClaro)).toBeGreaterThanOrEqual(4.5);
       expect(contraste(c.grafiaFolhaE, c.folhaEscuro)).toBeGreaterThanOrEqual(4.5);
+      // aviso=c: a letra que faltou no vermelho do site sobre o marca-texto creme
+      expect(c.grafiaMarca).toBe('#B3261E');
+      expect(contraste(c.grafiaMarca, CREME)).toBeGreaterThanOrEqual(4.5);
+      // o foco do teclado na faixa de baixo é tinta: ≥ 3:1 nos dois temas
+      expect(contraste(TINTA, c.folhaClaro)).toBeGreaterThanOrEqual(3);
+      expect(contraste(TINTA, c.folhaEscuro)).toBeGreaterThanOrEqual(3);
       expect(contraste(c.botaoTx, c.botao)).toBeGreaterThanOrEqual(4.5);
       expect(contraste(c.quadroTx, c.quadro)).toBeGreaterThanOrEqual(4.5);
     });

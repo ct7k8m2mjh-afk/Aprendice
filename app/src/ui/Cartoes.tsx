@@ -468,13 +468,17 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
   const px = pr.prox;
   // PROPOSTA "pilha=sem": sem as bordas da pilha; fica a linha "Próximo: <matéria>" e "+N cartões" solta embaixo do cartão
   const semPilha = pr.pilha === 'sem';
-  // PROPOSTA "aviso=a|b" (com cor=materia): a, o aviso da grafia na faixa clara de baixo; b, na cor do texto do cartão
+  // PROPOSTA "aviso=a|b|c" (com cor=materia): a, o aviso da grafia na faixa clara de baixo; b, na cor do texto do cartão;
+  // c, como a, e nos cartões escuros a letra que faltou em vermelho sobre um marca-texto creme
   const av = cm ? pr.aviso : undefined;
+  const avBaixo = av === 'a' || av === 'c';
+  // PROPOSTA "anel=sem" (com cor=materia): a correção sem a faixa do alto e sem o anel; o resultado só no círculo do ícone
+  const semAnel = !!cm && pr.anel === 'sem';
   const avisos = grafia ? grafia.aviso.split(/(?<=\.)\s+/).filter(Boolean) : [];
   const estiloCm = cm ? ({
     '--fc-bg': cm.fundo, '--fc-tx': cm.texto, '--fc-fraco': cm.fraco, '--fc-folha-c': cm.folhaClaro, '--fc-folha-e': cm.folhaEscuro,
     '--lima-grafia': cm.grafia, '--fc-btn': cm.botao, '--fc-btn-tx': cm.botaoTx, '--fc-sq': cm.quadro, '--fc-sq-tx': cm.quadroTx,
-    '--fc-grafia-fc': cm.grafiaFolhaC, '--fc-grafia-fe': cm.grafiaFolhaE,
+    '--fc-grafia-fc': cm.grafiaFolhaC, '--fc-grafia-fe': cm.grafiaFolhaE, '--fc-grafia-marca': cm.grafiaMarca,
     ...(fase === 'verso' ? { '--vk': cm.texto, '--vf': cm.res[v].f, '--vr': cm.res[v].f, '--vg': cm.res[v].g, '--fc-ic': cm.res[v].ic, '--fc-icg': cm.res[v].icg } : {}),
   } as CSSProperties) : undefined;
   const palavra = <p ref={palRef} className={'fcard-pal fcard-pal-' + tam} lang="pt-BR"><span className="fcard-pal-in"><PalavraCerta texto={certa} grafia={grafia} /></span></p>;
@@ -483,7 +487,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     <div className={'fcard-area' + (saindo ? ' fcard-saindo' : '')}>
       <div className={'fcard-mesa' + (proximos.length ? (semPilha ? ' fcard-mesa-solta' : '') : ' fcard-sem-pilha')}>
         <article ref={art} aria-labelledby={'fcard-p-' + c.id}
-          className={'fcard' + (cm ? ' fcard-cm' + (cm.escuro ? ' fcard-cm-escuro' : '') + (av ? ' fcard-av-' + av : '') : '') + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
+          className={'fcard' + (cm ? ' fcard-cm' + (cm.escuro ? ' fcard-cm-escuro' : '') + (av ? ' fcard-av-' + av + (avBaixo ? ' fcard-av-baixo' : '') : '') + (semAnel ? ' fcard-anel-sem' : '') : '') + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
           style={estiloCm}
           onAnimationEnd={(e) => { if (saindo && e.target === e.currentTarget) nota1(); }}>
           <i className="fcard-fio" aria-hidden style={fio ? ({ '--mk': fio } as CSSProperties) : undefined} />
@@ -522,16 +526,16 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
                   </div>
                 </div>
               ) : palavra}
-              {((grafia && av !== 'a') || v !== 'certo') && (
+              {((grafia && !avBaixo) || v !== 'certo') && (
                 <div className="fcard-avisos">
                   {/* um aviso por pílula ("Faltou o acento." e "Erro de digitação." juntos viram duas) */}
-                  {av !== 'a' && avisos.map((a, i) => <p key={i} className="fcard-aviso">{a}</p>)}
+                  {!avBaixo && avisos.map((a, i) => <p key={i} className="fcard-aviso">{a}</p>)}
                   {v !== 'certo' && <Link className="fcard-revise" to={`/m/${m}/tema/${c.mod}?aba=revisao`}>Revise este conteúdo<Icone nome="seta" tam={16} /></Link>}
                 </div>
               )}
             </section>
             <div className="fcard-curt" role="group" aria-label="Curtiu este cartão?">
-              {av === 'a' && avisos.length > 0 && <span className="fcard-avf" aria-hidden>{avisos.map((a, i) => <span key={i} className="fcard-aviso">{a}</span>)}</span>}
+              {avBaixo && avisos.length > 0 && <span className="fcard-avf" aria-hidden>{avisos.map((a, i) => <span key={i} className="fcard-aviso">{a}</span>)}</span>}
               <span className="fcard-curt-t" aria-hidden>Curtiu este cartão?</span>
               <button type="button" className={'fcard-sim' + (g === 1 ? ' fcard-on' : '')} aria-pressed={g === 1} onClick={() => vota(1)}>
                 <Icone nome="check" tam={14} className="fcard-ok" />Sim
