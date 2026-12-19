@@ -34,7 +34,7 @@ A regra da pauta já existe no sistema de design para o "Caderno de fórmulas" (
 **R3. Página cheia com conteúdo real.** Nenhuma área morta maior que 5 pautas seguidas. O que pode entrar (tudo já existe nos dados; nada é inventado):
 - do tópico: `pontos`, `pegadinha`, a figura descrita em `imagem.descricao` (desenhada em SVG), os tópicos vizinhos do capítulo, o próximo tópico;
 - da lição: `pergunta`, `texto`, `formula`, `exemplo`, `guarde`, a figura do ciclo, `antes`, `depois`, `na_prova`;
-- do banco: quantas questões reais o conteúdo tem, por nível, e de quais provas (`comum/dados-reais.js`);
+- do banco: quantas questões reais o conteúdo tem, por nível, e de quais provas (`comum/dados-reais.js`), **só como informação**. Nenhum botão ou link abre questão: a aba Revisão é só conteúdo (dono, 11/11 e 07/12/2026; `docs/pedidos-do-dono.md`). A Folha de véspera já mostra esse número do mesmo jeito;
 - do aluno: palpite, marca-texto, "Entendi / Ainda não", "Marcar como lido / para rever", e linhas para ele escrever (ideia nova, ver cada modelo).
 Linhas livres só contam como conteúdo quando são claramente para o aluno escrever.
 

@@ -13,7 +13,7 @@
 2. *A folha vira para cima:* trocar de parada levanta a folha pelo picote (300ms; sem animação com movimento reduzido).
 
 **Telas**
-- `topico`: coluna A com título e pontos 1 a 5; B com a figura da barra de frações e o "Cuidado"; C com "Questões deste conteúdo", tópicos do capítulo e botões de marcar.
+- `topico`: coluna A com título e pontos 1 a 5; B com a figura da barra de frações e o "Cuidado"; C com "Na prova" (números reais, sem link), tópicos do capítulo e botões de marcar.
 - `mapa`: o caminho das paradas na largura inteira; embaixo, três colunas: resumo, antes e depois, na prova.
 - `abre`: A com a pergunta e o palpite nas linhas; B com a figura; C com o que vem na parada.
 - `licao`, `exemplo`: A texto; B figura; C fórmula ou exemplo e "Guarde".

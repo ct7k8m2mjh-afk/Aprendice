@@ -13,7 +13,7 @@
 2. *Resumo com as suas palavras:* na faixa do pé o aluno escreve a frase dele; "Comparar" mostra o "Guarde" ao lado.
 
 **Telas**
-- `topico`: perguntas = número e primeiras palavras de cada ponto; anotações = o ponto inteiro, a figura e o "Cuidado"; faixa do pé = questões do conteúdo e botões de marcar.
+- `topico`: perguntas = número e primeiras palavras de cada ponto; anotações = o ponto inteiro, a figura e o "Cuidado"; faixa do pé = "Na prova" (números reais, sem link) e botões de marcar.
 - `mapa`: coluna com "Antes", "Depois", "Na prova"; anotações com o caminho das paradas; pé com o resumo do capítulo.
 - `abre`: a pergunta na coluna da esquerda, grande; anotações vazias com "Seu palpite" nas linhas; figura na página direita.
 - `licao`, `exemplo`: pergunta na coluna; texto, figura e conta nas anotações; "Guarde" na faixa do pé.

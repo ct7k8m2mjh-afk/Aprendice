@@ -14,6 +14,6 @@
 2. *Fita "Você parou aqui":* a fita marca a página em que o aluno parou; clicar nela leva de volta a essa página.
 
 **Telas**
-- `topico`: esquerda com margem viva (tópicos do capítulo, próximo tópico), título, pontos 1 a 5 e "Cuidado"; direita com a barra de frações construída na grade (1/2 + 1/3 = 5/6), "Questões deste conteúdo" e botões de marcar.
+- `topico`: esquerda com margem viva (tópicos do capítulo, próximo tópico), título, pontos 1 a 5 e "Cuidado"; direita com a barra de frações construída na grade (1/2 + 1/3 = 5/6), "Na prova" (números reais, sem link) e botões de marcar.
 - `mapa`: caminho das paradas na página direita, sobre a grade; esquerda com o resumo, antes, depois e na prova.
 - `abre`, `licao`, `exemplo`: texto e conta à mão na esquerda; figura construída na direita.
