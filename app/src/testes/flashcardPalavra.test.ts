@@ -22,7 +22,7 @@ describe('palavra certa em trechos que não quebram', () => {
     expect([...p.querySelectorAll('.fcard-w')].map((x) => x.textContent)).toEqual(['Bomba', 'de', 'sódio-potássio']);
     fim();
   });
-  it('com a marca da grafia, a letra em vermelho fica dentro da palavra dela', () => {
+  it('com a marca da grafia, a letra marcada no tom da matéria fica dentro da palavra dela', () => {
     const { p, fim } = monta('Ácido sulfúrico', { certa: 'Ácido sulfúrico', digitada: 'acido sulfurico', tipos: ['acento'], marcas: [{ i: 0, n: 1, tipo: 'acento' }, { i: 10, n: 1, tipo: 'acento' }], aviso: 'Faltou o acento.' });
     expect(p.textContent).toBe('Ácido sulfúrico');
     const ws = [...p.querySelectorAll('.fcard-w')];

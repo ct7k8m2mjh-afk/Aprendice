@@ -10,6 +10,7 @@ import { MATERIAS, materia as infoMateria } from '../dados/materias';
 import { ARTE_NO_LUGAR, DESENHOS_2D, DESENHOS_FLASH, urlDesenhoFlash, type FundoDesenho as FundoDesenhoTipo } from '../dados/ilustracoesFlash';
 import { Desenho2D, useDesenho2D, useProposta } from './Desenho2D';
 import { corDoCartao } from '../logica/corCartao';
+import type { LugarDesenho } from '../logica/proposta';
 import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { partesFracao } from '../logica/fracao';
@@ -99,8 +100,9 @@ export function CompletarView(p: Parameters<typeof CompletarCartao>[0]) {
    (18/12/2026; logica/corCartao.ts). Cartão liso: na frente, o desenho, a pergunta e, na faixa de baixo (um tom mais
    fundo da matéria), o campo de uma linha, Corrigir e Não sei; na correção, o resultado com cor (verde, âmbar ou
    vermelho: faixa do alto, anel e círculo do ícone), a palavra certa grande, "Revise este conteúdo" (quando não acertou)
-   e "Curtiu este cartão?" na faixa de baixo. Fora do cartão: a linha "Próximo: <matéria>" e "+N cartões" e "Próximo
-   cartão" com quando ele volta. Classes com o prefixo fcard- (flashcard.css).
+   e "Curtiu este cartão?" na faixa de baixo; à direita da palavra certa, dentro do cartão, o botão do próximo (círculo
+   com a seta desenhada, aprovado em 18/12/2026) com "Volta …" embaixo. Fora do cartão: a linha "Próximo: <matéria>" e
+   "+N cartões". Classes com o prefixo fcard- (flashcard.css).
    ============================================================================================================ */
 
 const VEREDITO_TXT: Record<Veredito, string> = { certo: 'Você acertou', quase: 'Foi quase', errado: 'Você errou' };
@@ -117,7 +119,7 @@ export function PalavraCerta({ texto, grafia }: { texto: string; grafia?: Grafia
   const materia = useContext(MateriaDoTexto);
   const marcas = grafia?.marcas.length ? [...grafia.marcas].sort((x, y) => x.i - y.i || x.n - y.n) : [];
   if (!marcas.length && partesFracao(texto, materia).some((p) => p.t !== 'txt')) return <span className="fcard-w">{comFracoes(texto)}</span>;
-  // pedaços do texto: comum, marcado em vermelho ou a marca vazia (n = 0)
+  // pedaços do texto: comum, marcado num tom da matéria ou a marca vazia (n = 0)
   const peds: { v: string; t: 'txt' | 'gm' | 'gm0' }[] = [];
   let k = 0;
   marcas.forEach((mc) => {
@@ -193,8 +195,8 @@ export function ajustaPalavra(p: HTMLElement) {
   p.style.whiteSpace = duas ? 'normal' : 'nowrap';
 }
 
-/** PROPOSTA "prox=d": com o mouse ou o foco, a seta do botão se apaga (sai pela ponta) e se desenha de novo, a haste e
- *  depois a ponta. Só depois que o botão terminou de se desenhar (a entrada) e sem movimento reduzido. */
+/** O botão do próximo cartão (aprovado pelo dono em 18/12/2026): com o mouse ou o foco, a seta do botão se apaga (sai
+ *  pela ponta) e se desenha de novo, a haste e depois a ponta. Só depois que o botão terminou de se desenhar (a entrada) e sem movimento reduzido. */
 function redesenhaSeta(b: HTMLElement) {
   if (reduzMovimento()) return;
   const [haste, ponta] = Array.from(b.querySelectorAll<SVGPathElement>('.fcard-px-seta path'));
@@ -214,18 +216,35 @@ function redesenhaSeta(b: HTMLElement) {
 
 /** A faixa da frente encolhe quando a pergunta é longa: a frente e a pilha cabem na altura da janela, sem rolagem
  *  (1440 × 900 e 1280 × 800). A faixa ganha um --fk próprio, menor: a figura da pergunta (cartão com imagem) e o desenho
- *  diminuem juntos com ela, sem recorte, centrados; até metade do tamanho aprovado. */
+ *  diminuem juntos com ela, sem recorte, centrados; até metade do tamanho aprovado.
+ *  Proposta lay (logica/proposta.ts): em "b" (desenho ao lado da pergunta) encolher o desenho só ganha o que ele tem a mais
+ *  de altura que a pergunta; em "c" (desenho no canto, fora do fluxo) quem ocupa altura é a reserva em cima e embaixo da
+ *  pergunta, do tamanho do desenho: as duas e o desenho encolhem juntos (--fcd no topo do cartão), até a metade. */
 export function ajustaFaixa(art: HTMLElement) {
   const faixa = art.querySelector<HTMLElement>('.fcard-faixa');
   const mesa = art.parentElement;
   if (!faixa || !mesa) return;
+  const topo = faixa.parentElement;
   faixa.style.removeProperty('--fk');
+  topo?.style.removeProperty('--fcd');
   const fk = parseFloat(getComputedStyle(art).getPropertyValue('--fk')) || 1;
   const nat = faixa.offsetHeight;
   const cont = art.closest<HTMLElement>('.conteudo');
   const pe = Math.min(24, cont ? parseFloat(getComputedStyle(cont).paddingBottom) || 0 : 0);
-  const falta = Math.ceil(mesa.getBoundingClientRect().bottom + scrollY + pe - innerHeight);
-  if (falta > 0 && nat > 0) faixa.style.setProperty('--fk', String(+(fk * Math.max(0.5, (nat - falta) / nat)).toFixed(4)));
+  let falta = Math.ceil(mesa.getBoundingClientRect().bottom + scrollY + pe - innerHeight);
+  if (falta <= 0 || nat <= 0) return;
+  if (art.classList.contains('fcard-lay-c') && topo) {
+    const cs = getComputedStyle(topo);
+    const res = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    if (res > 0) topo.style.setProperty('--fcd', String(+Math.max(0.5, (res - falta) / res).toFixed(4)));
+    return;
+  }
+  if (art.classList.contains('fcard-lay-b')) {
+    const sobra = nat - (art.querySelector<HTMLElement>('.fcard-perg')?.offsetHeight ?? 0);
+    if (sobra <= 0) return;
+    falta = Math.min(falta, sobra);
+  }
+  faixa.style.setProperty('--fk', String(+(fk * Math.max(0.5, (nat - falta) / nat)).toFixed(4)));
 }
 
 /** padrão fino atrás do desenho (na cor do texto do cartão, bem apagado): água, íons, lago, ou os raios da luz */
@@ -252,18 +271,21 @@ function FundoDesenho({ tipo }: { tipo: FundoDesenhoTipo }) {
 
 /** O desenho do cartão sobre o fundo discreto: na faixa da frente ou na miniatura da correção. Sem desenho, a arte da
  *  matéria no mesmo lugar, com o mesmo fundo (nunca uma faixa vazia). */
-function Palco({ m, c, modo }: { m: MateriaId; c: Flashcard; modo: 'faixa' | 'mini' }) {
+function Palco({ m, c, modo, lay }: { m: MateriaId; c: Flashcard; modo: 'faixa' | 'mini'; lay?: LugarDesenho }) {
   // PROPOSTA "des=2d" (logica/proposta.ts): o desenho (WebP sem fundo) direto sobre a cor do cartão, sem painel, brilho,
   // mancha ou papel; na frente, revelado por uma caneta ao entrar; na miniatura da correção, parado.
   // Cartão ainda sem desenho 2D (ou a imagem falhou): nada no lugar (a pergunta sobe), nunca o ícone 3D sobre o cartão.
+  // Com lay (o lugar do desenho): "a" embaixo da pergunta e, na correção, some (a resposta é o foco); "b" ao lado da
+  // pergunta e, na correção, a miniatura ao lado do resultado; "c" pequeno no canto de cima, onde fica também na correção.
   const com2d = useProposta().des === '2d';
   const d2 = com2d ? DESENHOS_2D[c.id] : undefined;
   const dados2 = useDesenho2D(d2 ? c.id : null);
   if (com2d && (!d2 || dados2 === null)) return null;
   if (d2) {
+    if (modo === 'mini' && lay === 'a') return null;
     return (
       <figure className={'fcard-palco fcard-' + modo + ' fcard-2d'} aria-hidden={modo === 'mini' || !dados2 || undefined}>
-        {dados2 && <Desenho2D key={dados2.src} dados={dados2} alt={modo === 'faixa' ? d2.alt : undefined} anima={modo === 'faixa' && !reduzMovimento()} semente={c.id} aDireita={modo !== 'faixa'} />}
+        {dados2 && <Desenho2D key={dados2.src} dados={dados2} alt={modo === 'faixa' ? d2.alt : undefined} anima={modo === 'faixa' && !reduzMovimento()} semente={c.id} aDireita={modo !== 'faixa'} noCanto={lay === 'c'} />}
       </figure>
     );
   }
@@ -311,10 +333,13 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
   aoNotar: (n: Nota, origem: string) => void;
   /** a linha embaixo do cartão: a matéria do próximo cartão (só o primeiro da lista conta) e quantos vêm depois dele */
   proximos?: ProximoNaPilha[]; resto?: number;
-  /** o botão depois de responder: "Próximo cartão" na aba Flashcards; no Treino geral o que vem pode não ser cartão */
+  /** o nome (aria-label) do botão da seta depois de responder: "Próximo cartão" na aba Flashcards; no Treino geral o que
+   *  vem pode não ser cartão */
   rotuloProximo?: string;
 }) {
   const s = useMateriaEstado(m);
+  // PROPOSTA "lay" (só com des=2d; logica/proposta.ts): o texto do cartão centralizado e o lugar do desenho (a, b ou c)
+  const lay = useProposta().lay;
   const corrige = useMemo(() => corretorDe(m, todos, dic), [m, todos, dic]);
   const [visto, setVisto] = useState(c.id);
   const [resp, setResp] = useState('');
@@ -469,11 +494,8 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     : '';
   const tam = tamanhoPalavra(certa);
   const info = infoMateria(m) || MATERIAS[0];
-  const pr = useProposta();
   // o cartão na cor principal da matéria, em tons dela (logica/corCartao.ts; aprovado pelo dono em 18/12/2026)
   const cm = corDoCartao(info.paleta.principal, info.paleta.fundoClaro, info.paleta.fundoEscuro);
-  // PROPOSTA "prox=d" (logica/proposta.ts): o botão do próximo cartão dentro do cartão, à direita da palavra certa
-  const px = pr.prox;
   const avisos = grafia ? grafia.aviso.split(/(?<=\.)\s+/).filter(Boolean) : [];
   const estiloCm = {
     '--fc-bg': cm.fundo, '--fc-tx': cm.texto, '--fc-fraco': cm.fraco,
@@ -490,14 +512,16 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     <div className={'fcard-area' + (saindo ? ' fcard-saindo' : '')}>
       <div className={'fcard-mesa' + (proximos.length ? '' : ' fcard-sem-pilha')}>
         <article ref={art} aria-labelledby={'fcard-p-' + c.id}
-          className={'fcard' + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
+          className={'fcard' + (lay ? ' fcard-lay fcard-lay-' + lay : '') + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
           style={estiloCm}
           onAnimationEnd={(e) => { if (saindo && e.target === e.currentTarget) nota1(); }}>
           <i className="fcard-fio" aria-hidden />
           {fase === 'pergunta' ? (<>
+            {/* com lay, a pergunta vem antes do desenho (também para o leitor de tela): o desenho é o apoio dela */}
             <div className="fcard-topo">
-              <Palco m={m} c={c} modo="faixa" />
+              {!lay && <Palco m={m} c={c} modo="faixa" />}
               <h2 className="fcard-perg" id={'fcard-p-' + c.id}>{comFracoes(c.frente)}</h2>
+              {lay && <Palco m={m} c={c} modo="faixa" lay={lay} />}
             </div>
             <div className="fcard-baixo">
               <label className="sr" htmlFor={'fcard-r-' + c.id}>Sua resposta, em uma palavra</label>
@@ -514,24 +538,24 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
               <h2 className="sr" id={'fcard-p-' + c.id}>{c.frente}</h2>
               <div className="fcard-reslin">
                 <p className="fcard-ver"><IconeResultado v={v} /><span>{VEREDITO_TXT[v]}</span></p>
-                <Palco m={m} c={c} modo="mini" />
+                <Palco m={m} c={c} modo="mini" lay={lay} />
               </div>
-              {px ? (
-                <div className="fcard-palrow">
-                  {palavra}
-                  <div className="fcard-pxw">
-                    {/* só o contorno do círculo e a seta, na cor do texto do cartão: o círculo se desenha, depois a seta */}
-                    <button type="button" ref={prox} className="fcard-px" aria-keyshortcuts="Enter" aria-label={rotuloProximo} onClick={proximo}
-                      onMouseEnter={(e) => redesenhaSeta(e.currentTarget)} onFocus={(e) => redesenhaSeta(e.currentTarget)}>
-                      <svg viewBox="0 0 64 64" aria-hidden focusable="false">
-                        <circle className="fcard-px-anel" cx={32} cy={32} r={31} pathLength={1} />
-                        <g className="fcard-px-seta"><path className="fcard-px-haste" d="M20.5 32H43" pathLength={1} /><path className="fcard-px-ponta" d="M34 23l9 9-9 9" pathLength={1} /></g>
-                      </svg>
-                    </button>
-                    <p className="fcard-pxv">{maiuscula(volta(notaFinal))}</p>
-                  </div>
+              {/* o botão do próximo cartão dentro do cartão, à direita da palavra certa, e "Volta …" embaixo dele (aprovado
+                  pelo dono em 18/12/2026): só o contorno do círculo e a seta, na cor do texto do cartão; o círculo se
+                  desenha, depois a seta */}
+              <div className="fcard-palrow">
+                {palavra}
+                <div className="fcard-pxw">
+                  <button type="button" ref={prox} className="fcard-px" aria-keyshortcuts="Enter" aria-label={rotuloProximo} onClick={proximo}
+                    onMouseEnter={(e) => redesenhaSeta(e.currentTarget)} onFocus={(e) => redesenhaSeta(e.currentTarget)}>
+                    <svg viewBox="0 0 64 64" aria-hidden focusable="false">
+                      <circle className="fcard-px-anel" cx={32} cy={32} r={31} pathLength={1} />
+                      <g className="fcard-px-seta"><path className="fcard-px-haste" d="M20.5 32H43" pathLength={1} /><path className="fcard-px-ponta" d="M34 23l9 9-9 9" pathLength={1} /></g>
+                    </svg>
+                  </button>
+                  <p className="fcard-pxv">{maiuscula(volta(notaFinal))}</p>
                 </div>
-              ) : palavra}
+              </div>
               {(grafia || v !== 'certo') && (
                 <div className="fcard-avisos">
                   {/* um aviso por linha ("Faltou o acento." e "Erro de digitação." juntos viram dois) */}
@@ -562,12 +586,6 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
         )}
         {prox0 && <p className="sr">Próximo cartão: {prox0.nome}{resto > 0 ? `, e mais ${resto}` : ''}.</p>}
       </div>
-      {fase === 'verso' && !px && (<>
-        <div className="fcard-pos">
-          <button type="button" ref={prox} className="fcard-seg" aria-keyshortcuts="Enter" onClick={proximo}>{rotuloProximo}<kbd aria-hidden>Enter</kbd></button>
-          <span className="fcard-volta"><Icone nome="calendario" tam={16} />{maiuscula(volta(notaFinal))}</span>
-        </div>
-      </>)}
     </div>
   );
 }

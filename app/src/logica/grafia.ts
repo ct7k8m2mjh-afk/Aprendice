@@ -1,7 +1,7 @@
 /**
  * Grafia da resposta curta do flashcard (decisão do dono, 16/12/2026): a resposta certa escrita sem acento, com acento
  * trocado, sem hífen ou com uma letra errada CONTA COMO CERTA; o site avisa em poucas palavras ("Faltou o acento.") e pinta
- * de vermelho, na palavra certa, o que o aluno errou. Puro (sem DOM): só compara a resposta com as formas do cartão.
+ * num tom da matéria, na palavra certa, o que o aluno errou. Puro (sem DOM): só compara a resposta com as formas do cartão.
  *
  * Tolerância (plano aprovado pelo dono):
  * - acento (falta, sobra, troca, ç/c) e hífen/espaço entre palavras: sempre aceitos; artigo e preposição omitidos ou
@@ -39,7 +39,7 @@ import { irmasDe, PALAVRAS_COMUNS } from './palavrasIrmas';
 
 /** 'espaco': o espaço entre duas palavras faltou (n = 1, sobre o espaço da certa) ou sobrou (n = 0, onde entrou) */
 export type TipoMarca = 'acento' | 'faltou' | 'trocou' | 'sobrou' | 'hifen' | 'espaco';
-/** Trecho [i, i + n) da palavra certa a pintar de vermelho. 'sobrou' (o aluno pôs letra a mais), o hífen e o espaço que
+/** Trecho [i, i + n) da palavra certa a marcar num tom da matéria. 'sobrou' (o aluno pôs letra a mais), o hífen e o espaço que
  *  sobraram têm n = 0: i é a posição, na certa, onde entrou o que sobrou. */
 export interface MarcaGrafia { i: number; n: number; tipo: TipoMarca }
 export interface Grafia {

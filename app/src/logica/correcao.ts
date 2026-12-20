@@ -19,7 +19,7 @@ import { MATERIAS_COM_IRMAS } from './palavrasIrmas';
 export { NEGACOES, OPOSTO, PARES };
 
 export type Veredito = 'certo' | 'quase' | 'errado';
-/** grafia: a resposta conta como certa, mas foi escrita com acento, hífen ou letra errada (o que pintar de vermelho) */
+/** grafia: a resposta conta como certa, mas foi escrita com acento, hífen ou letra errada (o que marcar num tom da matéria; logica/corCartao.ts, letraDe) */
 export interface Correcao { veredito: Veredito; faltou: string[]; comentario: string; grafia?: Grafia }
 
 interface Num { v: number; pc: boolean; pi: boolean; dec: number }

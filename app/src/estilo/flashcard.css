@@ -5,10 +5,11 @@
    calculadas em logica/corCartao.ts e postas no cartão como variáveis --fc-*). Na frente, o desenho sobre fundo discreto,
    a pergunta usando a largura toda e, na faixa de baixo (um tom mais fundo da matéria), o campo de uma linha, Corrigir
    (Enter) e Não sei. Na correção, só o resultado com a cor dele (faixa do alto, anel e ícone), a palavra certa grande,
-   "Revise este conteúdo" (quando não acertou) e "Curtiu este cartão?" pequeno na faixa de baixo. Fora do cartão: a linha
-   "Próximo: <matéria>" e "+N cartões" e "Próximo cartão" com quando ele volta.
+   "Revise este conteúdo" (quando não acertou), à direita dela o botão do próximo (o círculo com a seta desenhada, com
+   quando o cartão volta embaixo; aprovado em 18/12/2026) e "Curtiu este cartão?" pequeno na faixa de baixo. Fora do
+   cartão: a linha "Próximo: <matéria>" e "+N cartões".
    Escala (decisão do dono, depois do Sim): a coluna é a largura útil da página, como as outras abas, e tudo o que está no
-   cartão, na linha de baixo e na linha "Próximo cartão" cresce na mesma proporção, --fk × as medidas do cartão aprovado
+   cartão e na linha de baixo cresce na mesma proporção, --fk × as medidas do cartão aprovado
    (1,2 em 1440; 1,06 em 1280).
    Escada tipográfica: pergunta 42 (Inter Tight 750) > campo 20 > botões 16; correção: palavra certa 100/82/68 (Inter
    Tight 800, o maior texto) > resultado 36 > aviso 30 (Caveat) > "Revise" 15 > "Curtiu" 14 (tudo × --fk).
@@ -115,7 +116,7 @@
 
 /* ---------- a mesa: o cartão e a linha do próximo embaixo dele ---------- */
 .fcard-mesa { position: relative; padding-bottom: calc(40px * var(--fk)); }
-/* sem o próximo (treino geral, onde o item seguinte pode não ser cartão): só o respiro até "Próximo cartão" */
+/* sem o próximo (treino geral, onde o item seguinte pode não ser cartão): só o respiro embaixo do cartão */
 .fcard-mesa.fcard-sem-pilha { padding-bottom: calc(24px * var(--fk)); }
 /* --fc-*: as cores do cartão, calculadas da paleta da matéria (logica/corCartao.ts) e postas no cartão (ui/Cartoes.tsx) */
 .fcard { position: relative; z-index: 2; border-radius: calc(28px * var(--fk)); overflow: hidden; background: var(--fc-bg); color: var(--fc-tx);
@@ -151,7 +152,7 @@
 .fcard-revise:focus-visible { outline: 2px solid var(--fc-tx); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .fcard-btn:hover { box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .65); } .fcard-btn.fcard-sec:hover { box-shadow: inset 0 0 0 1.5px var(--fc-faixa-tx); } }
 /* a dica de teclado "Enter corrige" mora dentro do botão Corrigir */
-.fcard-btn kbd, .fcard-seg kbd { display: inline-grid; place-items: center; height: calc(26px * var(--fk)); padding: 0 calc(8px * var(--fk)); margin: 0; border: 0; border-radius: calc(7px * var(--fk));
+.fcard-btn kbd { display: inline-grid; place-items: center; height: calc(26px * var(--fk)); padding: 0 calc(8px * var(--fk)); margin: 0; border: 0; border-radius: calc(7px * var(--fk));
   font: 600 calc(12.5px * var(--fk))/1 var(--fonte); color: inherit; background: rgba(252, 250, 245, .14); box-shadow: inset 0 0 0 1px rgba(252, 250, 245, .38); }
 .fcard-btn kbd { background: color-mix(in srgb, var(--fc-acao-tx) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc-acao-tx) 32%, transparent); }
 
@@ -213,7 +214,7 @@
 .fcard-pal.fcard-mede .fcard-pal-in { white-space: nowrap; }
 .fcard-pal.fcard-pal-2 { white-space: normal; line-height: 1.06; text-wrap: balance; }
 /* fração na palavra certa ("10/3 h"): a fração empilhada do site (.frac), numa altura proporcional: numerador e
-   denominador com metade do corpo, a pilha inteira pouco mais alta que a letra (antes ~200 px, empurrava "Próximo cartão") */
+   denominador com metade do corpo, a pilha inteira pouco mais alta que a letra (antes ~200 px) */
 .fcard-pal .frac { font-size: .5em; line-height: 1; margin: 0 .1em; letter-spacing: -0.02em; vertical-align: middle; }
 .fcard-pal .frac-n { padding: 0 .16em .05em; border-bottom-width: max(2px, .075em); }
 .fcard-pal .frac-d { padding: .07em .16em 0; }
@@ -251,17 +252,6 @@
 .completar .fcard-gm { color: var(--errado); text-decoration: underline 2px var(--errado); }
 .completar .cz-aviso { margin: 0 0 2px; font-size: 14px; font-weight: 600; color: var(--errado); }
 
-/* ---------- fora do cartão: "Próximo cartão" e quando volta ---------- */
-.fcard-pos { margin-top: calc(4px * var(--fk)); display: flex; align-items: center; gap: calc(18px * var(--fk)); white-space: nowrap; animation: fcard-sobe 420ms 960ms var(--fcard-ease) both; }
-.fcard-seg { height: calc(48px * var(--fk)); display: inline-flex; align-items: center; gap: calc(14px * var(--fk)); padding: 0 calc(11px * var(--fk)) 0 calc(22px * var(--fk)); border: 0; border-radius: calc(14px * var(--fk)); cursor: pointer;
-  background: var(--fcard-marca); color: var(--fcard-marca-tx); font: 600 calc(16px * var(--fk))/1 var(--fonte); transition: transform 160ms var(--fcard-ease), box-shadow 160ms var(--fcard-ease); }
-[data-theme='dark'] .fcard-seg kbd { background: rgba(43, 39, 34, .08); box-shadow: inset 0 0 0 1px rgba(43, 39, 34, .35); }
-@media (hover: hover) and (pointer: fine) { .fcard-seg:hover { box-shadow: 0 8px 18px -10px rgba(20, 18, 14, .7); } }
-.fcard-seg:active { transform: translateY(1px) scale(.98); }
-.fcard-seg:focus-visible { outline: 2px solid var(--t); outline-offset: 2px; }
-.fcard-volta { display: inline-flex; align-items: center; gap: calc(7px * var(--fk)); font: 400 calc(14px * var(--fk))/1.2 var(--fonte); color: var(--lapis); }
-.fcard-volta .ic { width: calc(16px * var(--fk)); height: calc(16px * var(--fk)); color: var(--lapis); }
-
 /* ---------- a linha do próximo, solta logo abaixo do cartão, sem as bordas da pilha (aprovado pelo dono em 18/12/2026):
    o pontinho da matéria e "Próximo: <matéria>" à esquerda, "+N cartões" à direita. O cartão novo sobe de baixo com fade
    (fcard-sobepilha). ---------- */
@@ -278,7 +268,6 @@
 /* saída do cartão respondido e subida do próximo (nunca há dois textos sobrepostos) */
 .fcard.fcard-sai { animation: fcard-sai 260ms cubic-bezier(.4, 0, 1, 1) both; pointer-events: none; }
 .fcard.fcard-sobe { animation: fcard-sobepilha 600ms var(--fcard-ease) both; transform-origin: 50% 100%; }
-.fcard-saindo .fcard-pos { animation: fcard-some 220ms var(--fcard-ease) both; }
 .fcard-saindo .fcard-prox { animation: fcard-some 200ms var(--fcard-ease) both; }
 
 /* ---------- PROPOSTA "des=2d" (chave temporária, logica/proposta.ts; ui/Desenho2D.tsx): o desenho (WebP sem fundo) direto
@@ -296,9 +285,46 @@
 .fcard-d2-espera .fcard-d2-pena { animation-play-state: paused; }
 @keyframes fcard-d2-pena { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-/* ---------- PROPOSTA "prox=d" (chave temporária, logica/proposta.ts): o botão do próximo cartão DENTRO do cartão, à
-   direita, centrado na altura da palavra certa; quando o cartão volta fica pequeno embaixo dele. A linha de baixo
-   (.fcard-seg) sai. Sem fundo: só o contorno do círculo (2 px) e a seta, na cor do texto do cartão (creme nos cartões
+/* ---------- PROPOSTA "lay=a|b|c" (só com des=2d; logica/proposta.ts): pedido do dono em 20/12/2026 sobre o des=2d ("o
+   texto deve ser centralizado. o lugar do desenho não está bom, porém, o desenho está"). O desenho e a caneta não mudam;
+   mudam o lugar dele e o alinhamento do texto, como num flashcard: a pergunta no eixo do cartão, a resposta grande e no
+   centro depois de responder. Fontes, cores, tamanhos e a faixa de baixo continuam os do cartão aprovado. ---------- */
+/* o texto centralizado, nas três opções: a pergunta; na correção, o resultado, a palavra certa e os avisos. A palavra fica
+   centrada no CARTÃO: o botão da seta sai do fluxo, à direita, e a linha da palavra reserva dos dois lados o espaço dele
+   mais o vão (64 + 28 × --fk), então a palavra nunca encosta no botão. */
+.fcard-lay .fcard-perg { text-align: center; }
+.fcard-lay .fcard-reslin { position: relative; justify-content: center; }
+.fcard-lay .fcard-palrow { padding-left: calc(92px * var(--fk)); padding-right: calc(92px * var(--fk)); }
+.fcard-lay .fcard-palrow .fcard-pal { text-align: center; }
+.fcard-lay .fcard-pxw { position: absolute; top: 0; right: 0; bottom: 0; align-items: center; padding-bottom: calc(34px * var(--fk)); }
+.fcard-lay .fcard-avisos { justify-content: center; }
+/* a) o desenho EMBAIXO da pergunta, centralizado e menor (150 em vez de 196 × --fk; encolhe com a pergunta longa, como a
+   faixa: ajustaFaixa); na correção ele sai */
+.fcard-lay-a .fcard-faixa { height: calc(150px * var(--fk)); margin-top: calc(22px * var(--fk)); }
+/* b) duas colunas: a pergunta centralizada na dela (dois terços da largura), o desenho na da direita (um terço), os dois
+   no meio da altura. O desenho é o apoio: a faixa fica na altura aprovada (196 × --fk, sem aumentar) e a coluna dele tem
+   metade da largura da pergunta, então a pergunta longa cabe em até 4 linhas. A pergunta fica no centro da coluna dela, não
+   no do cartão: cerca de 190 px à esquerda do eixo em 1440 e 160 em 1280. Na correção, a miniatura (96 × 52) fica ao lado
+   do resultado, à direita, sem tirar o resultado do centro. Ela já está no lugar, sem subir: o desenho que voa pousa nela
+   sem piscar, como em c. */
+.fcard-lay-b .fcard-topo:has(> .fcard-faixa) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .5fr); align-items: center; column-gap: calc(36px * var(--fk)); }
+.fcard-lay-b .fcard-topo:has(> .fcard-faixa) > .fcard-perg { margin-top: 0 !important; }
+.fcard-lay-b .fcard-reslin .fcard-mini { position: absolute; right: 0; top: 0; bottom: 0; margin: auto 0; animation: none; }
+/* c) a pergunta sozinha no centro do cartão; o desenho pequeno (150 × 76 × --fk) no canto de cima, à direita, na linha da
+   grade (24 do alto, 36 da lateral), fora do fluxo. Para nunca disputar com a pergunta, ela tem em cima e embaixo a mesma
+   reserva (alto + desenho + 20 de vão = 120 × --fk), e fica no meio. Com a pergunta longa, desenho e reserva encolhem
+   juntos (--fcd, ajustaFaixa). Na correção o desenho fica no mesmo canto e encolhe até o tamanho da miniatura (96 × 52):
+   a palavra é o foco, e o canto direito já tem o botão da seta embaixo. */
+.fcard-lay-c .fcard-topo:has(> .fcard-faixa) { --fc-res: calc(120px * var(--fk) * var(--fcd, 1)); padding-top: var(--fc-res); padding-bottom: var(--fc-res); }
+.fcard-lay-c .fcard-topo:has(> .fcard-faixa) > .fcard-perg { margin-top: 0 !important; }
+.fcard-lay-c .fcard-reslin { position: static; }
+.fcard-lay-c .fcard-faixa, .fcard-lay-c .fcard-reslin .fcard-mini { position: absolute; z-index: 1; top: calc(24px * var(--fk) * var(--fcd, 1)); right: calc(36px * var(--fk));
+  width: calc(150px * var(--fk) * var(--fcd, 1)); height: calc(76px * var(--fk) * var(--fcd, 1)); border-radius: 0; }
+.fcard-lay-c .fcard-reslin .fcard-mini { top: calc(24px * var(--fk)); width: calc(96px * var(--fk)); height: calc(52px * var(--fk)); animation: none; }
+
+/* ---------- o botão do próximo cartão DENTRO do cartão (aprovado pelo dono em 18/12/2026; antes o botão escuro "Próximo
+   cartão" embaixo do cartão): à direita, centrado na altura da palavra certa; quando o cartão volta fica pequeno embaixo
+   dele. Sem fundo: só o contorno do círculo (2 px) e a seta, na cor do texto do cartão (creme nos cartões
    escuros, tinta nos claros). Ao aparecer, o círculo se desenha (400 ms) e depois a seta (haste e ponta, 500 ms); com o
    mouse ou o foco a seta anda 3 px para a direita e se redesenha (ui/Cartoes.tsx, redesenhaSeta). ---------- */
 .fcard-palrow { position: relative; display: flex; align-items: center; gap: calc(28px * var(--fk)); margin-top: calc(14px * var(--fk)); padding-bottom: calc(34px * var(--fk)); }
@@ -343,6 +369,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fcard-area, .fcard-area *, .fcard-area *::before, .fcard-area *::after, .fcard-tela, .fcard-tela *, .fcard-tela *::before, .fcard-tela *::after { animation: none !important; transition: none !important; }
-  /* propostas des=2d e prox=d: o desenho, o círculo e a seta prontos (o JS já não liga a caneta; isto é a garantia) */
+  /* a proposta des=2d e o botão da seta: o desenho, o círculo e a seta prontos (o JS já não liga a caneta; isto é a garantia) */
   .fcard-d2-pena, .fcard-px svg :is(circle, path) { stroke-dashoffset: 0 !important; }
 }

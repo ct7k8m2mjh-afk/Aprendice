@@ -88,8 +88,9 @@ export function useProposta(): Proposta {
 
 /** O desenho: revelado pela caneta ao entrar (faixa da frente) ou pronto e parado (miniatura, movimento reduzido).
  *  aDireita: na miniatura da correção o desenho encosta na direita (na linha da grade, como a palavra e o botão), em vez de
- *  ficar centrado na caixa. */
-export function Desenho2D({ dados, alt, anima, semente = '', aDireita = false }: { dados: Desenho2DDados; alt?: string; anima: boolean; semente?: string; aDireita?: boolean }) {
+ *  ficar centrado na caixa. noCanto: encosta na direita e no alto da caixa (proposta lay=c: o desenho pequeno no canto de
+ *  cima do cartão, logica/proposta.ts). */
+export function Desenho2D({ dados, alt, anima, semente = '', aDireita = false, noCanto = false }: { dados: Desenho2DDados; alt?: string; anima: boolean; semente?: string; aDireita?: boolean; noCanto?: boolean }) {
   const id = 'fcard-pena-' + useId().replace(/[^a-zA-Z0-9]/g, '');
   // com a abertura do site (ui/Abertura.tsx) na frente, a caneta espera ela sair para começar (senão desenharia escondida)
   const [espera, setEspera] = useState(() => anima && typeof document !== 'undefined' && !!document.querySelector('.abertura'));
@@ -113,7 +114,7 @@ export function Desenho2D({ dados, alt, anima, semente = '', aDireita = false }:
   const mascara = anima && !pronto;
   const passo = h / pena.passadas;
   return (
-    <svg className={'fcard-d2' + (mascara ? ' fcard-d2-anima' : '') + (mascara && espera ? ' fcard-d2-espera' : '')} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio={aDireita ? 'xMaxYMid meet' : 'xMidYMid meet'}
+    <svg className={'fcard-d2' + (mascara ? ' fcard-d2-anima' : '') + (mascara && espera ? ' fcard-d2-espera' : '')} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio={noCanto ? 'xMaxYMin meet' : aDireita ? 'xMaxYMid meet' : 'xMidYMid meet'}
       role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : true} focusable="false">
       {mascara && (
         <defs>

@@ -22,7 +22,8 @@ import type { Veredito } from './correcao';
  *              da principal, mais claro ou mais escuro, com croma no máximo o da principal) no menor passo que chega a
  *              3:1 contra a principal (texto grande), com cor de matéria (croma ≥ 0,05, claridade OKLab entre 0,25 e
  *              0,95) e, dos dois lados, o mais longe do creme ou da tinta do resto da palavra (ΔE OKLab ≥ 0,12;
- *              letraDe). Nada de vermelho no cartão (dono, 18/12/2026: "o cartão precisa ter uma única cor completa").
+ *              letraDe). Nada de vermelho na letra (dono, 18/12/2026: "o cartão precisa ter uma única cor completa"); o
+ *              vermelho do site fica só no anel e no ícone do resultado "Você errou" (res, ic).
  *              No Inglês nenhum tom mais escuro do cereja chega a 3:1 com ele: a letra sai num cereja claro, rosado.
  */
 export const CREME = '#FCFAF5';

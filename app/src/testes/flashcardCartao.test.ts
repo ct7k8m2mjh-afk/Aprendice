@@ -1,5 +1,5 @@
 // Cartão do flashcard aprovado pelo dono em 16/12/2026 (modelo "Camadas"): resposta de uma palavra; a correção dá
-// "Você acertou", "Foi quase" ou "Você errou", aceita acento ou letra trocada (com aviso e a marca em vermelho), e o
+// "Você acertou", "Foi quase" ou "Você errou", aceita acento ou letra trocada (com aviso e a marca num tom da matéria), e o
 // número certo com a unidade errada não vale "certo" (qui-p15 e qui-p17 do piloto de uma palavra). Também a ordem da
 // rodada da aba Flashcards e um teste de render do cartão (Enter corrige, Próximo cartão, Curtiu).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -48,19 +48,19 @@ describe('veredito do cartão de uma palavra', () => {
 
 describe('grafia tolerada: acento ou letra trocada contam como certo, com aviso e marca', () => {
   const corr = criaCorretor(BIO, [], 'bio');
-  it('sem acento: "Faltou o acento." e o ó em vermelho', () => {
+  it('sem acento: "Faltou o acento." e o ó marcado no tom da matéria', () => {
     const r = corr(HEMO, 'hemolise');
     expect(r.veredito).toBe('certo');
     expect(r.grafia?.aviso).toBe('Faltou o acento.');
     expect(r.grafia?.marcas).toEqual([{ i: 3, n: 1, tipo: 'acento' }]);
   });
-  it('letra trocada: "Erro de digitação." e só o s em vermelho', () => {
+  it('letra trocada: "Erro de digitação." e só o s marcado no tom da matéria', () => {
     const r = corr(HEMO, 'Hemólize');
     expect(r.veredito).toBe('certo');
     expect(r.grafia?.aviso).toBe('Erro de digitação.');
     expect(r.grafia?.marcas).toEqual([{ i: 6, n: 1, tipo: 'trocou' }]);
   });
-  it('a palavra certa sai com o trecho de cada marca em vermelho', () => {
+  it('a palavra certa sai com o trecho de cada marca no tom da matéria', () => {
     const el = document.createElement('p');
     const raiz = createRoot(el);
     act(() => raiz.render(createElement(PalavraCerta, { texto: 'Hemólise', grafia: corr(HEMO, 'hemolise').grafia })));
@@ -138,6 +138,8 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
     act(() => { inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); });
   };
   const botao = (t: string) => [...el.querySelectorAll('button')].find((b) => b.textContent?.startsWith(t)) as HTMLButtonElement;
+  // o botão do próximo: o círculo com a seta desenhada, dentro do cartão (padrão desde 18/12/2026; o botão escuro saiu)
+  const seta = () => el.querySelector<HTMLButtonElement>('.fcard .fcard-px')!;
 
   it('frente: só a pergunta, o campo de uma linha, Corrigir e Não sei; a pilha diz o próximo', () => {
     expect(el.querySelector('.fcard-perg')?.textContent).toBe(HEMO.frente);
@@ -157,28 +159,43 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
     expect(el.querySelector('.fcard-revise')).toBeNull();
     expect(el.textContent).not.toContain('A resposta certa é');
     expect(el.querySelector('[aria-live]')?.textContent).toContain('Você acertou. Faltou o acento. Resposta certa: Hemólise.');
-    expect(document.activeElement).toBe(botao('Próximo cartão'));
-    act(() => botao('Próximo cartão').click());
+    expect(seta().getAttribute('aria-label')).toBe('Próximo cartão');
+    expect(seta().getAttribute('aria-keyshortcuts')).toBe('Enter');
+    expect(el.querySelector('.fcard-seg, .fcard-pos')).toBeNull();
+    expect(document.activeElement).toBe(seta());
+    act(() => seta().click());
     expect(notas).toEqual([['a', 'local']]);
   });
   it('quase: "Foi quase", "Revise este conteúdo"; sem "Discordo da correção" (saiu, dono 17/12/2026); a tecla 3 não muda a nota', () => {
     escreve('Lise');
     expect(el.querySelector('.fcard-ver')?.textContent).toBe('Foi quase');
     expect(el.querySelector('.fcard-revise')?.getAttribute('href')).toBe('/m/bio/tema/B01?aba=revisao');
-    expect(el.querySelector('.fcard-volta')?.textContent).toBe('Volta amanhã');
+    expect(el.querySelector('.fcard-px + .fcard-pxv')?.textContent).toBe('Volta amanhã');
     expect(el.textContent).not.toContain('Discordo');
     expect(el.querySelector('.fcard-nota')).toBeNull();
     act(() => { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '3', bubbles: true, cancelable: true })); });
-    act(() => botao('Próximo cartão').click());
+    act(() => seta().click());
     expect(notas).toEqual([['q', 'local']]);
   });
   it('Não sei: "Você errou" e volta hoje; Curtiu "Não" tira o cartão das próximas sessões', () => {
     act(() => botao('Não sei').click());
     expect(el.querySelector('.fcard-ver')?.textContent).toBe('Você errou');
-    expect(el.querySelector('.fcard-volta')?.textContent).toBe('Volta hoje');
+    expect(el.querySelector('.fcard-px + .fcard-pxv')?.textContent).toBe('Volta hoje');
     act(() => botao('Não').click());
     expect(pegaEstado().materias.bio?.flg[HEMO.id]?.g).toBe(-1);
-    act(() => botao('Próximo cartão').click());
+    act(() => seta().click());
     expect(notas).toEqual([['e', 'nao-sei']]);
+  });
+  it('Enter fora de botão, na correção, passa ao próximo (como o clique na seta); no Treino geral a seta se chama "Continuar"', () => {
+    escreve('Auxina');
+    expect(notas).toEqual([]);
+    act(() => { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); });
+    expect(notas).toEqual([['e', 'local']]);
+    act(() => raiz!.render(createElement(MemoryRouter, null, createElement(FlashcardView, {
+      m: 'bio', c: AUXINA, todos: BIO, rotuloProximo: 'Continuar', aoNotar: () => {},
+    }))));
+    escreve('Auxina');
+    expect(seta().getAttribute('aria-label')).toBe('Continuar');
+    expect(el.querySelector('.fcard-prox')).toBeNull();
   });
 });
