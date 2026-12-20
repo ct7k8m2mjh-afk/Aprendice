@@ -2,7 +2,7 @@
 
 **Ideia:** tirar o meio do caminho. Em vez de duas páginas, uma folha larga de bloco, presa em cima, que usa a largura toda da tela.
 
-- **Papel:** uma folha só (até 1340px), pauta de 30px, linha a 12% da tinta, margem vermelha à esquerda. As linhas correm de ponta a ponta.
+- **Papel:** uma folha só (até 1340px), pauta de 30px, linha a 15% da tinta (12% quase sumia), margem vermelha à esquerda. As linhas correm de ponta a ponta.
 - **Encadernação:** faixa de 2 pautas no alto, na cor escura da matéria (a lombada do bloco), com o nome do capítulo; logo abaixo, a linha de picote. Sem dobra, sem sombra.
 - **Segundo objeto:** a régua de leitura (abaixo).
 - **Como enche:** três colunas na mesma grade: (A) texto; (B) figura com os rótulos nas linhas; (C) fórmula, exemplo à mão, "Guarde" e as ações. As colunas dividem as mesmas linhas, então um parágrafo e a figura ao lado ficam na mesma altura.
