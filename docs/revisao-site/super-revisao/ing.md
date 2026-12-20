@@ -58,6 +58,8 @@ o texto do PDF para cada questão do grupo, ou o site mostrar junto o print da q
 - acafe-2025-verao: Pdca57eca (q21, I03.8)
 - cmmg-2023-1: P82492451 (q55, I01.3), Pe7d63db6 (q54, I01.3)
 - puccampinas-2027: P0495ba7f (q21, I02.1), P91941880 (q16, I03.2), Pb8f8d9ee (q18, I01.3), Pc04834dd (q20, I01.3)
+- uece-2026-1: P8e288415 (q80, I01.3) — o texto-base não está em nenhum arquivo nem no print; a resolução (lote 38) diz só o que o comando, as alternativas e o gabarito oficial permitem, sem citar texto; pendente até o texto entrar. Pcf4bf745 (q83; vale para as q78–84) idem (lote 39)
+- udesc: Pe5b4512d (q35, I01.3) — o Text 3 está só no print da q32 (lote 39)
 - udesc-2020-1: P49ea17ab (q34, I01.3), P76d62aa0 (q33, I02.1), Pe5b4512d (q35, I01.3)
 - udesc-2023-2: P0ed25cb6 (q36, I03.6)
 - udesc-2024-2: Pf0fcfc0b (q35, I01.1)
