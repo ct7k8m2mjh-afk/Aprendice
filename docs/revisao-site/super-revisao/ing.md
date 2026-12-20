@@ -113,6 +113,7 @@ e repor a letra (a resolução não depende disso; não foi mexida).
 ## Gabaritos para a coordenação (anular / errata)
 - (nenhum para anular até aqui)
 - P456c8bf7 (UFU, I01.3, lote 39): para decisão (possível anulação). Pelo texto, as afirmativas corretas são I, III e V, e nenhuma alternativa traz as três; a oficial A é a única sem afirmativa falsa. Conferido por corretor e professor novo, em agentes separados. Letra mantida; a resolução explica isso nos passos.
+- Pf2aab3c7 (UFU q48, I01.3, lote 46): para decisão (possível anulação), mesmo caso de P456c8bf7. Pelo texto, I, IV e V são verdadeiras e nenhuma alternativa traz as três; a oficial D é a única sem afirmativa falsa. Conferido por professor, corretor e professor novo, em agentes separados. Letra mantida; a resolução explica nos passos.
 - P8f321726 (Mackenzie, I01.3, lote 39): E se sustenta, mas a C também não tem apoio literal. Alerta.
 - Pdbf84a9b (UNIRG 2023/2 q13, I01.3): o “rare” da D não está no texto (só a forma da vasculite de Kutcher é super-rara); D é a única que o texto não desmente. 3 tentativas do aluno leigo sem passar. Mantida; para decisão.
 - Alertas (oficial defensável, explicado na resolução): P0d27a44a (URCA 2025.2 q54), P93946146, Pd1089ddd (palavra impressa “regente”), P72be7ca0 (“one of the most frequent” × “as mais comuns”).
