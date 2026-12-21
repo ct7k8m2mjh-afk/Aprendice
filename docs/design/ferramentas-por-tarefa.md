@@ -2,7 +2,11 @@
 
 Regra do dono: "precisa ser usado os dois [Chrome DevTools e Nano Banana]. Façam com que as sessões usem e calculem sempre o que será melhor para determinada tarefa."
 
-**Regra do dono (20/12/2026): imagem gerada só pelo plugin Nano Banana** (`.claude/skills/nano-banana-2/`, API do Gemini). "VOCE DEVE USAR O PLUGIN NANO BANANA PARA GERAR IMAGENS. VOCE ESTA PROIBIDO DE USAR O HIGGSFIELD PARA GERAR IMAGENS." Nenhuma sessão gera imagem pelo Higgsfield, nem pelo modelo Nano Banana servido lá. Se a API do Gemini falhar (chave ou cobrança), a geração para e o dono é avisado; não se troca de ferramenta.
+**Regra do dono (21/12/2026): o Higgsfield está liberado para gerar imagens** ("entao pode usar o higgsfield. liberado O USO DE HIGGSFIELD PARA GERAR IMAGENS"). Isso revoga a proibição de 20/12/2026, que mandava gerar só pelo plugin Nano Banana. As ilustrações continuam saindo do modelo Nano Banana 2 por um destes caminhos:
+- o plugin (`.claude/skills/nano-banana-2/`, API do Gemini);
+- o conector Higgsfield (modelo `nano_banana_2`).
+
+Em 21/12/2026 a API do Gemini recusava gerar imagens por um problema de cobrança na conta do Google (erro 403), e por isso o dono liberou o Higgsfield.
 
 Antes de cada tarefa visual, a sessão escolhe a ferramenta por esta tabela e diz em uma linha qual usou e por quê. Na dúvida, testa duas e fica com a que respeita melhor a identidade (cores, fontes, A do logo, giz lima). Base: testes com arquivos reais em 13/12/2026 (página "Ferramentas de design").
 

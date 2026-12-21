@@ -15,8 +15,12 @@ python3 .claude/skills/nano-banana-2/scripts/gera_imagem.py \
   [--proporcao 1:1|4:3|16:9|9:16] [--tamanho 1K|2K|4K]
 ```
 
-## Só este plugin (regra do dono, 20/12/2026)
-Imagem gerada sai **só** deste script (API do Gemini). É **proibido** gerar imagem pelo Higgsfield (nem o "nano_banana_2" de lá) ou por outro serviço. Se a API recusar (chave, cobrança), pare e avise o dono; não troque de ferramenta.
+## Higgsfield liberado (regra do dono, 21/12/2026)
+O Higgsfield voltou a ser permitido para gerar imagens ("liberado O USO DE HIGGSFIELD PARA GERAR IMAGENS"), o que revoga a regra de 20/12/2026 ("só este plugin"). O modelo continua sendo o Nano Banana 2, gerado de um destes jeitos:
+- por este script;
+- pelo conector Higgsfield (modelo `nano_banana_2`).
+
+Em 21/12/2026 a API do Gemini dava 403 por cobrança na conta do Google.
 
 ## Chave
 A chave do Gemini é um **segredo de rede** do ambiente (host `generativelanguage.googleapis.com`, cabeçalho
