@@ -49,7 +49,8 @@ export interface Grafia {
   digitada: string;
   tipos: ('acento' | 'letra' | 'hifen' | 'espaco')[];
   marcas: MarcaGrafia[];
-  /** aviso curto, sem emoji, no máximo duas ideias: "Faltou o acento.", "Faltou o acento. Erro de digitação." */
+  /** aviso curto, sem emoji, no máximo duas ideias: "Faltou o acento.", "Faltou a cedilha.", "Faltou o acento e a cedilha.",
+   *  "Faltou o acento. Erro de digitação." */
   aviso: string;
 }
 /** casa: 'exata' | 'grafia' | 'nao'; trava: não casou porque a palavra digitada é outro termo (travas a, b, c, e) */
@@ -228,6 +229,8 @@ interface Op {
   t: 'acento' | 'trocou' | 'faltou' | 'sobrou' | 'sepFalta' | 'sepSobra'; p: number; n: number;
   /** acento: o aluno não pôs acento (falta) ou pôs onde não tem (sobra); nos dois falsos, trocou o acento */
   falta?: boolean; sobra?: boolean; sep?: ' ' | '-'; ch?: string;
+  /** acento: a marca é a cedilha (ç), que não é acento: o aviso diz "Faltou a cedilha." (coordenação, 21/12/2026) */
+  cedilha?: boolean;
 }
 interface Comp { custo: number; ops: Op[] }
 
@@ -267,7 +270,7 @@ function alinha(A: Le[], R: Le[], lim: number, som: boolean): Comp | null {
       const a = A[i - 1], r = R[j - 1];
       if (!a.sep && !r.sep) {
         if (a.b !== r.b) ops.push({ t: 'trocou', p: a.p, n: 1 });
-        else if (a.o !== r.o) ops.push({ t: 'acento', p: a.p, n: 1, falta: a.o !== a.b && r.o === r.b, sobra: a.o === a.b && r.o !== r.b });
+        else if (a.o !== r.o) ops.push({ t: 'acento', p: a.p, n: 1, falta: a.o !== a.b && r.o === r.b, sobra: a.o === a.b && r.o !== r.b, cedilha: a.o === 'ç' || r.o === 'ç' });
       }
       i--; j--;
     } else if (v === 2) { const a = A[i - 1]; ops.push(a.sep ? { t: 'sepFalta', p: a.p, n: 1, sep: a.sep } : { t: 'faltou', p: a.p, n: 1, ch: a.b }); i--; }
@@ -456,10 +459,10 @@ function acentoNoPlural(a: Tok, r: Tok): Op[] {
   const A = letras(a), R = letras(r), ops: Op[] = [];
   let k = 0;
   for (; k < A.length && k < R.length && A[k].b === R[k].b; k++) {
-    if (A[k].o !== R[k].o) ops.push({ t: 'acento', p: A[k].p, n: 1, falta: A[k].o !== A[k].b && R[k].o === R[k].b, sobra: A[k].o === A[k].b && R[k].o !== R[k].b });
+    if (A[k].o !== R[k].o) ops.push({ t: 'acento', p: A[k].p, n: 1, falta: A[k].o !== A[k].b && R[k].o === R[k].b, sobra: A[k].o === A[k].b && R[k].o !== R[k].b, cedilha: A[k].o === 'ç' || R[k].o === 'ç' });
   }
   const ac = A.slice(k).find((x) => x.o !== x.b);
-  if (ac && R.slice(k).every((x) => x.o === x.b)) ops.push({ t: 'acento', p: ac.p, n: 1, falta: true, sobra: false });
+  if (ac && R.slice(k).every((x) => x.o === x.b)) ops.push({ t: 'acento', p: ac.p, n: 1, falta: true, sobra: false, cedilha: ac.o === 'ç' });
   return ops;
 }
 
@@ -592,10 +595,14 @@ function resumo(ops: Op[]): Omit<Casamento, 'custo'> {
     const k = marcas.findIndex((x) => x.i === m.i && (x.tipo === m.tipo || (x.n === 0 && m.n === 0)));
     if (k < 0) marcas.push(m); else if (PRIORIDADE[m.tipo] < PRIORIDADE[marcas[k].tipo]) marcas[k] = m;
   };
-  let acFalta = 0, acSobra = 0, acTroca = 0, letra = 0, faltou = 0, apostrofo = 0;
+  let acFalta = 0, acSobra = 0, acTroca = 0, cedFalta = 0, cedSobra = 0, letra = 0, faltou = 0, apostrofo = 0;
   let hifenFalta = false, hifenSobra = false, espacoFalta = false, espacoSobra = false;
   for (const op of ops) {
-    if (op.t === 'acento') { poe({ i: op.p, n: 1, tipo: 'acento' }); if (op.falta) acFalta++; else if (op.sobra) acSobra++; else acTroca++; }
+    if (op.t === 'acento') {
+      poe({ i: op.p, n: 1, tipo: 'acento' });
+      if (op.cedilha) { if (op.falta) cedFalta++; else cedSobra++; }
+      else if (op.falta) acFalta++; else if (op.sobra) acSobra++; else acTroca++;
+    }
     else if (op.t === 'trocou') { poe({ i: op.p, n: op.n, tipo: 'trocou' }); letra++; }
     else if (op.t === 'faltou') { poe({ i: op.p, n: 1, tipo: 'faltou' }); if (op.ch === "'") apostrofo++; else { letra++; faltou++; } }
     else if (op.t === 'sobrou') { poe({ i: op.p, n: 0, tipo: 'sobrou' }); if (op.ch === "'") apostrofo++; else letra++; }
@@ -610,9 +617,15 @@ function resumo(ops: Op[]): Omit<Casamento, 'custo'> {
   marcas.sort((x, y) => x.i - y.i || y.n - x.n);
   const tipos: Grafia['tipos'] = [];
   const ideias: string[] = [];
-  if (acFalta || acSobra || acTroca) {
+  if (acFalta || acSobra || acTroca || cedFalta || cedSobra) {
+    // a cedilha não é acento: "Faltou a cedilha." ("Espaco" por "Espaço"); faltando os dois, uma frase só ("Faltou o
+    // acento e a cedilha.", "Acao" por "Ação"); a marca na palavra certa é a mesma (tipo acento)
     tipos.push('acento');
-    ideias.push(acTroca || (acFalta && acSobra) ? 'Acento trocado.' : acSobra ? 'Não tem acento.' : acFalta > 1 ? 'Faltaram os acentos.' : 'Faltou o acento.');
+    const soFalta = !acSobra && !acTroca && !cedSobra;
+    const ac = acTroca || (acFalta && acSobra) ? 'Acento trocado.' : acSobra ? 'Não tem acento.' : acFalta > 1 ? 'Faltaram os acentos.' : acFalta ? 'Faltou o acento.' : '';
+    const ced = cedSobra ? 'Não tem cedilha.' : cedFalta > 1 ? 'Faltaram as cedilhas.' : cedFalta ? 'Faltou a cedilha.' : '';
+    if (soFalta && acFalta && cedFalta) ideias.push(`${acFalta > 1 ? 'Faltaram os acentos' : 'Faltou o acento'} e ${cedFalta > 1 ? 'as cedilhas' : 'a cedilha'}.`);
+    else ideias.push([ac, ced].filter(Boolean).join(' '));
   }
   if (letra || apostrofo) {
     tipos.push('letra');

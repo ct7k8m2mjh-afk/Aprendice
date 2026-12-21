@@ -24,6 +24,19 @@ describe('grafia: acento, letra e hífen contam como certo, com aviso e marca na
     expect(g('Hemólise', ['Hemólise']).casa).toBe('exata');
     expect(g('  HEMÓLISE. ', ['Hemólise']).casa).toBe('exata');
   });
+  it('a cedilha não é acento: "Faltou a cedilha." (Espaco por Espaço) e, faltando os dois, uma frase só (coordenação, 21/12/2026)', () => {
+    const e = g('Espaco amostral', ['Espaço amostral']);
+    expect(e.casa).toBe('grafia');
+    expect(e.grafia!.aviso).toBe('Faltou a cedilha.');
+    expect(e.grafia!.marcas).toEqual([{ i: 4, n: 1, tipo: 'acento' }]);
+    expect('Espaço amostral'[e.grafia!.marcas[0].i]).toBe('ç');
+    expect(g('acao', ['Ação']).grafia!.aviso).toBe('Faltou o acento e a cedilha.');
+    expect(g('acoes e eleicoes', ['Ações e eleições']).grafia!.aviso).toBe('Faltaram os acentos e as cedilhas.');
+    expect(g('Moça', ['Moca']).grafia!.aviso).toBe('Não tem cedilha.');
+    expect(g('Açao', ['Ação']).grafia!.aviso).toBe('Faltou o acento.');
+    expect(g('Acão', ['Ação']).grafia!.aviso).toBe('Faltou a cedilha.');
+    expect(g('acao', ['Ação']).grafia!.tipos).toEqual(['acento']);
+  });
   it('hemolize (s/z, meio erro) e emólise (h inicial) e hemólse (falta uma letra)', () => {
     const z = g('hemolize', ['Hemólise']).grafia!;
     expect(z.marcas).toEqual([{ i: 3, n: 1, tipo: 'acento' }, { i: 6, n: 1, tipo: 'trocou' }]);
@@ -67,7 +80,7 @@ describe('grafia: acento, letra e hífen contam como certo, com aviso e marca na
     expect(x.grafia!.marcas).toEqual([{ i: 'Pacto de Varsóvia'.indexOf('ó'), n: 1, tipo: 'acento' }]);
     expect(x.grafia!.aviso).toBe('Faltou o acento.');
     // a variante sem acento listada no cartão também ganha o aviso
-    expect(g('sublimacao', ['Sublimação', 'sublimacao']).grafia!.aviso).toBe('Faltaram os acentos.');
+    expect(g('sublimacao', ['Sublimação', 'sublimacao']).grafia!.aviso).toBe('Faltou o acento e a cedilha.');
     // artigo omitido, sem erro de grafia: casa, sem nada a avisar
     const a = g('ligada x', ['Ligada ao X']);
     expect(a.casa).toBe('grafia');
@@ -188,7 +201,7 @@ describe('quase: resposta aparentada', () => {
     const c = corr(mito, 'producao de energia');
     expect(c.veredito).toBe('certo');
     // o comentário é só o aviso: o veredito fica em cima da resposta certa (dono, 16/12/2026)
-    expect(c.comentario).toBe('Faltaram os acentos.');
+    expect(c.comentario).toBe('Faltou o acento e a cedilha.');
     expect(c.grafia!.certa).toBe('Produção de energia');
     expect(corr(mito, 'ATP')).toEqual({ veredito: 'certo', faltou: [], comentario: 'Você acertou.' });
     expect(corr(mito, 'fotossíntese').veredito).toBe('errado');
@@ -662,6 +675,6 @@ describe('achado (coordenação, 16/12/2026): grafia acentuada declarada no cart
     expect(g('agogé', ['Agogê', 'agogé']).casa).toBe('exata');
     expect(g('lógos', ['Logos', 'lógos']).casa).toBe('exata');
     // a variante sem acento listada continua com o aviso
-    expect(g('sublimacao', ['Sublimação', 'sublimacao']).grafia!.aviso).toBe('Faltaram os acentos.');
+    expect(g('sublimacao', ['Sublimação', 'sublimacao']).grafia!.aviso).toBe('Faltou o acento e a cedilha.');
   });
 });

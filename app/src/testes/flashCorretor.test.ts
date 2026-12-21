@@ -92,8 +92,8 @@ describe('1. sem acento conta como certo, com o aviso e a marca, na resposta cer
     avisa('his-d001', 'Cidadaos', 'Faltou o acento.', 'Cidadãos');
     avisa('his-d001', 'cidadao', 'Faltou o acento.', 'Cidadãos');
     avisa('fs-d020', 'Impressoes', 'Faltou o acento.', 'Impressões');
-    avisa('qui-d054', 'De funcao', 'Faltaram os acentos.', 'De função');
-    avisa('fs-d032', 'Acao social', 'Faltaram os acentos.', 'Ação social');
+    avisa('qui-d054', 'De funcao', 'Faltou o acento e a cedilha.', 'De função');
+    avisa('fs-d032', 'Acao social', 'Faltou o acento e a cedilha.', 'Ação social');
     // a marca cai no ã de "Depressão" (posição 7)
     expect(corrige('geo-d011', 'Depressao').grafia!.marcas).toEqual([{ i: 7, n: 1, tipo: 'acento' }]);
   });
@@ -113,7 +113,7 @@ describe('1. sem acento conta como certo, com o aviso e a marca, na resposta cer
   });
   it('nome longo (5 palavras de conteúdo) com uma letra trocada: certo com aviso (antes: certo sem aviso)', () => {
     avisa('his-z049', 'Declatação dos Direitos do Homem e do Cidadão', 'Erro de digitação.', 'Declaração dos Direitos do Homem e do Cidadão');
-    avisa('his-z049', 'Declaracao dos Direitos do Homem e do Cidadao', 'Faltaram os acentos.');
+    avisa('his-z049', 'Declaracao dos Direitos do Homem e do Cidadao', 'Faltaram os acentos e a cedilha.');
   });
   it('grafia acentuada declarada no cartão é certa sem aviso (antes: "Não tem acento." / "Acento trocado.")', () => {
     certoSemAviso('his-d004', 'Édito de Milão');
