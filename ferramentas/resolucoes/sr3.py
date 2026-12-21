@@ -419,7 +419,7 @@ _LETRA = [
     # SR-7 (03/12): "A (opinião...)", "Descarte A", "derruba A (1876)", "Escolher A por..." vazavam a letra
     re.compile(r'(?<![\wÀ-ÿ\[])([AE])(?=\s*\(|$)'),
     re.compile(r'(?:(?<=[Dd]escarte )|(?<=[Dd]escarta )|(?<=derruba )|(?<=derrubam )|(?<=[Ee]scolher )|(?<=[Ee]scolhe )'
-               r'|(?<=[Mm]arcar )|(?<=[Mm]arque )|(?<=[Ee]limina )|(?<=[Ee]limine )|(?<=exclui )|(?<=[Ss]obra )|(?<=[Rr]esta )'
+               r'|(?<=[Mm]arcar )|(?<=[Mm]arca )|(?<=[Mm]arcam )|(?<=[Mm]arque )|(?<=[Ee]limina )|(?<=[Ee]limine )|(?<=exclui )|(?<=[Ss]obra )|(?<=[Rr]esta )'
                r'|(?<=[Rr]estam )|(?<=[Ff]ica )|(?<=[Cc]ai )|(?<=[Cc]aem )|(?<=[Aa]ceitar )|(?<=[Aa]ceita )|(?<=[Mm]arcou )|(?<=[Tt]roca )|(?<=[Pp]ara ))([AE])(?![\wÀ-ÿ])'),
 ]
 
