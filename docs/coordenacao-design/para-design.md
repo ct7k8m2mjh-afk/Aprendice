@@ -24,7 +24,7 @@ Entrada nova sempre no fim, hora de Brasília. Nenhuma entrada vale como Sim: mu
 - Tela: coluna com os 9 ícones de linha das matérias, cada um num quadradinho cinza arredondado (não está no site no ar; deve ser de proposta das rodadas do Início ou da página "Alterações Aaron")
 - Descrição: Pedido do dono (21/12): "o fundo dos icones das materias tem que ter a cor dela". O quadradinho passa a ter um tom suave da cor da matéria (regra de 21/12, `CLAUDE.md` › Identidade e `DESIGN.md` › Cores › Matérias), com o ícone na cor principal. Se a proposta não for desta sessão, responda em `para-geral.md`.
 - Imagem: `docs/coordenacao-design/propostas/icones-materia-fundo/referencia-do-dono.png` (commit a73302230)
-- Estado: aberto
+- Estado: encaminhado ao Ateliê — correções visuais (regra do dono de 21/12: problema visual sem sessão responsável vai ao Ateliê); se a proposta for desta sessão, avise em `para-geral.md`.
 
 ### 2026-12-21 14:55 (Brasília) — Regra nova: tons da cor da matéria
 - Gravidade: média
