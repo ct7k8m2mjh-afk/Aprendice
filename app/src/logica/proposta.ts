@@ -10,19 +10,18 @@
  *                 GRANDE E ATRAPALHANDO A LEITURA DA ESCRITA")
  *   caixa=1       a caixa de resposta do modelo do dono ("Sua resposta", campo grande, "Enviar resposta", "Pedir pista" e
  *                 "Ver gabarito") numa folha clara embaixo da pergunta (proposta de 21/12/2026)
- *   respiro=1     mais espaço entre o título "Flashcards" e o cartão (proposta de 21/12/2026)
  * As opções aprovadas viraram padrão e as chaves delas saíram: em 18/12/2026 o cartão na cor da matéria com o anel do
  * resultado, a pilha sem as bordas, o seletor de matérias em botões, o botão do próximo com a seta desenhada ("prox") e a
  * letra que faltou em tons da matéria ("letra"); em 20/12/2026 o desenho 2D sem fundo ("des=2d") na opção A do lugar
  * ("lay=a"): texto do cartão centralizado e o desenho embaixo da pergunta (as opções b e c saíram); em 21/12/2026 o aviso
- * de grafia em cima da letra que faltou, com setinha ("aviso=cima"; a opção "baixo" saiu).
+ * de grafia em cima da letra que faltou, com setinha ("aviso=cima"; a opção "baixo" saiu) e mais espaço entre o título e o
+ * cartão ("respiro=1").
  */
 export interface Proposta {
   carta?: string;
   tom?: 'claro' | 'medio';
   nome?: 'p' | 'pp' | 'm';
   caixa?: boolean;
-  respiro?: boolean;
 }
 
 /** Lê as chaves de proposta de um texto de busca ("?a=1&b=2", "a=1&b=2") ou de um hash inteiro ("#/rota?a=1"). */
@@ -38,7 +37,6 @@ export function lePropostaDe(texto: string | null | undefined): Proposta {
   const nome = p.get('nome');
   if (nome === 'p' || nome === 'pp' || nome === 'm') out.nome = nome;
   if (p.get('caixa') === '1') out.caixa = true;
-  if (p.get('respiro') === '1') out.respiro = true;
   return out;
 }
 

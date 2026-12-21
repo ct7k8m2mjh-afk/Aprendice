@@ -13,10 +13,6 @@ import { Icone, type NomeIcone } from '../ui/Icone';
 import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
 import { notaFlash } from './Flashcards';
 import { alterna, ehTodas, marcadasIniciais, mudouEscolha, naOrdem } from '../logica/menuMaterias';
-import { propostaAtual } from '../logica/proposta';
-
-/** proposta de 21/12/2026 (chave respiro=1): mais espaço entre o título "Flashcards" e o cartão (pedido do dono) */
-const TELA = 'conteudo fcard-tela' + (propostaAtual().respiro ? ' fcard-respiro' : '');
 
 /**
  * Aba Flashcards (cartão aprovado pelo dono em 16/12/2026, modelo "Camadas"): abre direto no cartão, com os cartões
@@ -129,7 +125,7 @@ export function FlashcardsGeral() {
 
   // uma coluna só dentro da .conteudo: o cabeçalho, a faixa e o cartão ficam nas medidas do cartão aprovado (a grade do
   // caderno só alinha o topo da coluna; ui/gradeTexto.ts)
-  if (!conteudos || !rodada) return <div className={TELA}><div className="fcard-col">{cab}<Carregando /></div></div>;
+  if (!conteudos || !rodada) return <div className="conteudo fcard-tela"><div className="fcard-col">{cab}<Carregando /></div></div>;
   const { fila, i } = rodada;
   const total = fila.length;
   if (!total || i >= total) {
@@ -139,7 +135,7 @@ export function FlashcardsGeral() {
       return l.length ? Math.min(...l) : null;
     })();
     return (
-      <div className={TELA}><div className="fcard-col">
+      <div className="conteudo fcard-tela"><div className="fcard-col">
         {cab}
         <div className="resultado-fl folha fcard-fim">
           {total ? (<>
@@ -166,7 +162,7 @@ export function FlashcardsGeral() {
   const c = todos.find((x) => x.id === it.id);
   const avanca = (n: Nota) => setRodada((r) => (r ? { ...r, i: r.i + 1, res: { ...r.res, [it.id]: n } } : r));
   return (
-    <div className={TELA}><div className="fcard-col">
+    <div className="conteudo fcard-tela"><div className="fcard-col">
       {cab}
       <p className="fcard-info num">
         <Icone nome="cartas" />
