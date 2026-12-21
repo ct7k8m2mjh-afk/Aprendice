@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelo 5: Caderno de geometria · Livro de revisão de Matemática</title>
+<link rel="stylesheet" href="../comum/fontes.css">
+<link rel="stylesheet" href="estilo.css">
+<script>
+  /* tema antes de pintar: ?tema=escuro ou o que o aluno escolheu por último */
+  (function () {
+    var q = new URLSearchParams(location.search), t = q.get('tema'), g = null;
+    try { g = localStorage.getItem('m5-tema'); } catch (e) {}
+    document.documentElement.dataset.theme = (t ? t === 'escuro' : g === 'dark') ? 'dark' : 'light';
+  })();
+</script>
+</head>
+<body>
+<header class="topo">
+  <nav class="trilha" aria-label="Você está em">
+    <a class="volta" href="#" data-parado><svg viewBox="0 0 7 12" aria-hidden="true"><path d="M6 1 1 6l5 5"/></svg>Revisão</a>
+    <svg class="sep" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+    <a class="nome" href="#" data-parado>Matemática</a>
+    <svg class="sep" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+    <span class="fim" id="trilha-fim"></span>
+  </nav>
+  <label class="busca">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+    <input id="busca" type="search" placeholder="Buscar: radiano, logaritmo, sen 150°" aria-label="Buscar no livro" autocomplete="off">
+    <kbd>/</kbd>
+  </label>
+  <div class="ferr">
+    <button class="bt" id="bt-materia" type="button" data-parado>A matéria inteira</button>
+    <button class="bt" id="bt-sumario" type="button" data-parado>Sumário do livro</button>
+    <button class="bt bt-tema" id="bt-tema" type="button" aria-label="Trocar entre dia e noite">Noite</button>
+  </div>
+</header>
+<main class="mesa" id="mesa"></main>
+<script src="../comum/conteudo.js"></script>
+<script src="../comum/dados-reais.js"></script>
+<script src="figura.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
