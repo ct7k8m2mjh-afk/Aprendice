@@ -74,10 +74,10 @@ describe('cartão na cor da matéria, uma cor só em tons', () => {
 });
 
 // Proposta de 21/12/2026 (dono: "eu gostaria que ficasse mais suave"; CLAUDE.md, Identidade): o cartão num tom suave da
-// matéria, um para cada tema (corSuave, atrás da chave tom=claro|medio até o Aprovo). Nas nove matérias, nos dois tons e
+// matéria, um para cada tema (corSuave; o site usa o tom claro, aprovado em 21/12/2026). Nas nove matérias, nos dois tons e
 // nos dois temas: letra tinta no tema claro e creme no escuro, todos os textos com 4,5:1, o anel e a letra que faltou
 // com 3:1, a faixa separada do cartão, e o tom continua sendo da matéria (mesmo matiz).
-describe('cartão no tom suave da matéria (proposta de 21/12/2026)', () => {
+describe('cartão no tom suave da matéria (aprovado em 21/12/2026)', () => {
   for (const mi of MATERIAS) for (const tom of ['claro', 'medio'] as const) for (const tema of ['claro', 'escuro'] as const) {
     it(`${mi.id} · tom ${tom} · tema ${tema}`, () => {
       const p = mi.paleta;
