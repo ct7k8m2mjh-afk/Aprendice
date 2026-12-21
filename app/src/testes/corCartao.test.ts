@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { MATERIAS } from '../dados/materias';
 import { contraste, mistura } from '../logica/contraste';
-import { CLARIDADE, corDoCartao, corSuave, croma, CROMA_MIN, CREME, CREME_NA_FAIXA, distancia, LONGE_DO_TEXTO, oklab, PASSO_FAIXA, TINTA } from '../logica/corCartao';
+import { AJUSTE_SUAVE, CLARIDADE, corDoCartao, corSuave, croma, FRACO_SUAVE, lch, oklch, principalSuave, TEXTO_SUAVE, CROMA_MIN, CREME, CREME_NA_FAIXA, distancia, LONGE_DO_TEXTO, oklab, PASSO_FAIXA, TINTA } from '../logica/corCartao';
 
 /** a tabela calculada (cor da matéria · texto do cartão · faixa de baixo · campo · letra que faltou) */
 const TABELA: Record<string, { p: string; tx: 'creme' | 'tinta'; faixa: string; campo: string; letra: string }> = {
@@ -81,18 +81,44 @@ describe('cartão no tom suave da matéria (proposta de 21/12/2026)', () => {
   for (const mi of MATERIAS) for (const tom of ['claro', 'medio'] as const) for (const tema of ['claro', 'escuro'] as const) {
     it(`${mi.id} · tom ${tom} · tema ${tema}`, () => {
       const p = mi.paleta;
-      const c = corSuave(p.principal, p.fundoClaro, p.fundoEscuro, tom, tema);
+      const pr = principalSuave(mi.id, p.principal);
+      const c = corSuave(pr, p.fundoClaro, p.fundoEscuro, tom, tema, mi.id);
       expect(c.texto).toBe(tema === 'claro' ? TINTA : CREME);
+      // texto com maior contraste (dono, 21/12/2026): o da pergunta ≥ 7,5:1; o apagado e o texto sobre o nome da matéria
+      // apagado no alto ≥ 7:1
+      expect(contraste(c.texto, c.fundo)).toBeGreaterThanOrEqual(TEXTO_SUAVE);
+      expect(contraste(c.fraco, c.fundo)).toBeGreaterThanOrEqual(FRACO_SUAVE);
+      expect(c.nome).toBeTruthy();
+      expect(contraste(c.texto, c.nome!)).toBeGreaterThanOrEqual(FRACO_SUAVE);
+      // o nome se vê: mais escuro (claro) ou mais claro (escuro) que o cartão, no mesmo matiz
+      const dn = oklab(c.nome!)[0] - oklab(c.fundo)[0];
+      if (tema === 'claro') expect(dn).toBeLessThan(-0.05); else expect(dn).toBeGreaterThan(0.05);
+      expect(difMatiz(matiz(c.nome!), matiz(c.fundo))).toBeLessThan(25);
       for (const [a, b] of [[c.texto, c.fundo], [c.fraco, c.fundo], [c.faixaTx, c.faixa], [c.faixaFraco, c.faixa], [c.campoPh, c.campo], [c.acaoTx, c.acao], [c.faixaTx, c.campo]])
         expect(contraste(a, b), `${a} sobre ${b}`).toBeGreaterThanOrEqual(4.5);
       expect(contraste(c.letra, c.fundo)).toBeGreaterThanOrEqual(3);
       for (const r of Object.values(c.res)) expect(contraste(r.f, c.fundo)).toBeGreaterThanOrEqual(3);
       // suave: no tema claro, mais claro que a principal; no escuro, mais fundo que ela (ou igual, se ela já é funda)
-      const L = oklab(c.fundo)[0], Lp = oklab(p.principal)[0];
+      const L = oklab(c.fundo)[0], Lp = oklab(pr)[0];
       if (tema === 'claro') expect(L).toBeGreaterThan(Lp); else expect(L).toBeLessThanOrEqual(Lp + 1e-9);
       expect(Math.abs(oklab(c.faixa)[0] - L)).toBeGreaterThanOrEqual(0.04);
       // ainda a cor da matéria: mesmo matiz da principal (até 25°)
-      expect(difMatiz(matiz(c.fundo), matiz(p.principal))).toBeLessThan(25);
+      expect(difMatiz(matiz(c.fundo), matiz(pr))).toBeLessThan(25);
     });
   }
+  // "DEIXE GEOGRAFIA MAIS VERDE FOLHA. E O AZUL MAIS MATEMATICO." (dono, 21/12/2026)
+  it('Geografia mais verde, ainda longe do verde-folha da Biologia; Matemática num azul sem lilás', () => {
+    const geo = MATERIAS.find((x) => x.id === 'geo')!.paleta.principal, bio = MATERIAS.find((x) => x.id === 'bio')!.paleta.principal;
+    const hg = lch(principalSuave('geo', geo))[2];
+    expect(hg).toBeLessThan(lch(geo)[2] - 30);
+    expect(hg - lch(bio)[2]).toBeGreaterThan(15);
+    expect(AJUSTE_SUAVE.mat.matiz).toBeLessThan(lch(MATERIAS.find((x) => x.id === 'mat')!.paleta.principal)[2]);
+  });
+  it('Biologia na cor que o dono mandou (#C8EE71) no tom claro do tema claro', () => {
+    const p = MATERIAS.find((x) => x.id === 'bio')!.paleta;
+    expect(corSuave(principalSuave('bio', p.principal), p.fundoClaro, p.fundoEscuro, 'claro', 'claro', 'bio').fundo).toBe('#C8EE71');
+  });
+  it('oklch volta à cor de partida', () => {
+    for (const mi of MATERIAS) { const [L, C, H] = lch(mi.paleta.principal); expect(distancia(oklch(L, C, H), mi.paleta.principal)).toBeLessThan(0.01); }
+  });
 });

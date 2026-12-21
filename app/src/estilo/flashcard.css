@@ -127,13 +127,23 @@
 [data-theme='dark'] .fcard { box-shadow: 0 34px 80px -26px rgba(0, 0, 0, .85), 0 0 0 1px rgba(0, 0, 0, .25); }
 /* PROPOSTA de 21/12/2026 (chave tom=claro|medio): o cartão num tom suave da matéria, um para cada tema (as variáveis -c e
    -e vêm de logica/corCartao.ts, corSuave, postas no cartão em ui/Cartoes.tsx). */
-.fcard.fcard-tom, [data-theme='light'] .fcard.fcard-tom { --fc-bg: var(--fc-bg-c); --fc-tx: var(--fc-tx-c); --fc-fraco: var(--fc-fraco-c); --fc-faixa: var(--fc-faixa-c); --fc-faixa-tx: var(--fc-faixa-tx-c); --fc-faixa-fraco: var(--fc-faixa-fraco-c); --fc-campo: var(--fc-campo-c); --fc-campo-ph: var(--fc-campo-ph-c); --fc-acao: var(--fc-acao-c); --fc-acao-tx: var(--fc-acao-tx-c); --fc-grafia: var(--fc-grafia-c); --vk: var(--vk-c); --vf: var(--vf-c); --vr: var(--vr-c); --fc-ic: var(--fc-ic-c); --fc-icg: var(--fc-icg-c); }
-[data-theme='dark'] .fcard.fcard-tom { --fc-bg: var(--fc-bg-e); --fc-tx: var(--fc-tx-e); --fc-fraco: var(--fc-fraco-e); --fc-faixa: var(--fc-faixa-e); --fc-faixa-tx: var(--fc-faixa-tx-e); --fc-faixa-fraco: var(--fc-faixa-fraco-e); --fc-campo: var(--fc-campo-e); --fc-campo-ph: var(--fc-campo-ph-e); --fc-acao: var(--fc-acao-e); --fc-acao-tx: var(--fc-acao-tx-e); --fc-grafia: var(--fc-grafia-e); --vk: var(--vk-e); --vf: var(--vf-e); --vr: var(--vr-e); --fc-ic: var(--fc-ic-e); --fc-icg: var(--fc-icg-e); }
+.fcard.fcard-tom, [data-theme='light'] .fcard.fcard-tom { --fc-bg: var(--fc-bg-c); --fc-tx: var(--fc-tx-c); --fc-fraco: var(--fc-fraco-c); --fc-faixa: var(--fc-faixa-c); --fc-faixa-tx: var(--fc-faixa-tx-c); --fc-faixa-fraco: var(--fc-faixa-fraco-c); --fc-campo: var(--fc-campo-c); --fc-campo-ph: var(--fc-campo-ph-c); --fc-acao: var(--fc-acao-c); --fc-acao-tx: var(--fc-acao-tx-c); --fc-grafia: var(--fc-grafia-c); --vk: var(--vk-c); --vf: var(--vf-c); --vr: var(--vr-c); --fc-ic: var(--fc-ic-c); --fc-icg: var(--fc-icg-c); --fc-nome: var(--fc-nome-c); }
+[data-theme='dark'] .fcard.fcard-tom { --fc-bg: var(--fc-bg-e); --fc-tx: var(--fc-tx-e); --fc-fraco: var(--fc-fraco-e); --fc-faixa: var(--fc-faixa-e); --fc-faixa-tx: var(--fc-faixa-tx-e); --fc-faixa-fraco: var(--fc-faixa-fraco-e); --fc-campo: var(--fc-campo-e); --fc-campo-ph: var(--fc-campo-ph-e); --fc-acao: var(--fc-acao-e); --fc-acao-tx: var(--fc-acao-tx-e); --fc-grafia: var(--fc-grafia-e); --vk: var(--vk-e); --vf: var(--vf-e); --vr: var(--vr-e); --fc-ic: var(--fc-ic-e); --fc-icg: var(--fc-icg-e); --fc-nome: var(--fc-nome-e); }
 .fcard h2, .fcard p, .fcard figure { margin: 0; }
 /* a faixa do resultado no alto, só na correção (na frente o cartão inteiro já tem a cor da matéria: "tire esta borda",
    dono, 17/12/2026) */
 .fcard-fio { position: absolute; left: 0; right: 0; top: 0; z-index: 3; height: calc(5px * var(--fk)); }
 .fcard-frente .fcard-fio { display: none; }
+/* PROPOSTA de 21/12/2026 (chave nome=1): o nome da matéria grande e apagado no alto do cartão, como o "9" do Revise seus
+   erros, na cor da matéria (--fc-nome: logica/corCartao.ts, nomeDe; o texto do cartão tem ≥ 7:1 sobre ele). Cortado pela
+   borda de cima, se desfaz para baixo e para a esquerda (nomes longos, como Filosofia e Sociologia, somem aos poucos);
+   atrás de todo o texto (z-index -1 dentro do cartão) e das faixas. */
+.fcard-nome { position: absolute; z-index: -1; top: 0; left: 0; right: calc(30px * var(--fk)); display: flex; justify-content: flex-end; overflow: hidden; margin: 0; pointer-events: none; user-select: none;
+  font: 800 calc(150px * var(--fk))/0.8 var(--titulo); letter-spacing: -0.045em; white-space: nowrap;
+  color: var(--fc-nome, color-mix(in srgb, var(--fc-tx) 12%, var(--fc-bg))); transform: translateY(-0.07em);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%), linear-gradient(to left, #000 45%, transparent 98%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 30%, transparent 100%), linear-gradient(to left, #000 45%, transparent 98%);
+  mask-composite: intersect; }
 
 /* frente: grade de 36 nas laterais; respiros 24 + 8 em cima da pergunta, 22 entre ela e o desenho, 26 embaixo. A
    pergunta fica no eixo do cartão (20/12/2026) */
@@ -236,6 +246,17 @@
 .fcard-avisos { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: calc(18px * var(--fk)); margin-top: calc(18px * var(--fk)); }
 .fcard-aviso { display: inline-flex; align-items: center; margin: 0; font: 700 calc(30px * var(--fk))/1 var(--mao); color: var(--fc-grafia);
   animation: fcard-sobe 380ms 760ms var(--fcard-ease) both; } /* escrito à mão, sem caixa (dono, 17/12/2026) */
+/* PROPOSTA de 21/12/2026 (chave aviso=cima|baixo): o aviso de grafia junto da letra que faltou, com uma setinha à mão
+   apontando para ela; --nx (ui/Cartoes.tsx) leva o aviso até o centro das letras marcadas e as setas (desenhadas no SVG
+   pelo mesmo efeito) vão dele até cada letra. Embaixo, ele sobe para perto da cedilha (o espaço do "Volta em ..." fica só
+   do lado do botão). */
+.fcard-nota { position: relative; display: flex; justify-content: center; }
+.fcard-nota .fcard-aviso { translate: var(--nx, 0px) 0; }
+.fcard-nota-seta { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible;
+  fill: none; stroke: var(--fc-grafia); stroke-width: calc(2.4px * var(--fk)); stroke-linecap: round; stroke-linejoin: round;
+  animation: fcard-sobe 380ms 760ms var(--fcard-ease) both; }
+.fcard-nota-baixo { margin-top: calc(-26px * var(--fk)); padding-top: calc(30px * var(--fk)); margin-bottom: calc(4px * var(--fk)); }
+.fcard-nota-cima { margin-top: calc(6px * var(--fk)); padding-bottom: calc(30px * var(--fk)); margin-bottom: calc(-10px * var(--fk)); }
 /* "Revise este conteúdo": pequeno, mas chama um pouco a atenção (sublinhado grosso na cor do resultado) */
 .fcard-revise { display: inline-flex; align-items: center; gap: calc(7px * var(--fk)); font: 600 calc(15px * var(--fk))/1.2 var(--fonte); color: var(--fc-tx);
   text-decoration: underline 2px var(--vr); text-underline-offset: calc(5px * var(--fk)); border-radius: 4px; animation: fcard-sobe 380ms 800ms var(--fcard-ease) both; }

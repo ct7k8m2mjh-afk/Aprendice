@@ -46,6 +46,8 @@ export interface CorCartao {
   faixa: string; faixaTx: string; faixaFraco: string; campo: string; campoPh: string; acao: string; acaoTx: string;
   letra: string;
   res: Record<Veredito, { f: string; g: string; ic: string; icg: string }>;
+  /** só no cartão suave (proposta de 21/12/2026): a cor do nome da matéria apagado no alto do cartão */
+  nome?: string;
 }
 
 /** A cor base, escurecida (cartão claro) ou clareada (cartão escuro) no menor passo que chega ao alvo contra o fundo. */
@@ -132,8 +134,8 @@ export function croma(cor: string): number { const [, a, b] = oklab(cor); return
 /** a letra de mais contraste sobre a cor */
 const letraSobre = (cor: string) => (contraste(cor, CREME) >= contraste(cor, TINTA) ? CREME : TINTA);
 /** a letra um pouco apagada sobre a cor, só até onde ainda dá 4,5:1 */
-function apagada(letra: string, cor: string): string {
-  for (const a of [0.8, 0.85, 0.9, 0.95]) { const f = mistura(letra, a, cor); if (contraste(f, cor) >= ALVO_TEXTO) return f; }
+function apagada(letra: string, cor: string, alvo = ALVO_TEXTO): string {
+  for (const a of [0.8, 0.85, 0.9, 0.95]) { const f = mistura(letra, a, cor); if (contraste(f, cor) >= alvo) return f; }
   return letra;
 }
 
@@ -168,17 +170,66 @@ export function corDoCartao(principal: string, fundoClaro: string, fundoEscuro: 
  * cartão do flashcard, um tom suave da cor da matéria, e não a principal pura e forte). Só com a chave tom=claro|medio
  * (logica/proposta.ts) até o Aprovo. O cartão continua de uma cor só, em tons da própria matéria, com o anel do
  * resultado; muda com o tema: no claro, um tom claro da matéria com letra tinta; no escuro, um tom fundo dela com letra
- * creme. As alturas de claridade (OKLab) de cada tom estão em CLARIDADE_SUAVE.
+ * creme. A claridade e o croma de cada tom estão em SUAVE; o nome da matéria apagado no alto, em nomeDe.
  * ------------------------------------------------------------------------------------------------------------------ */
 export type TomCartao = 'claro' | 'medio';
 export type TemaCartao = 'claro' | 'escuro';
-/** tom claro: claridade OKLab do fundo do cartão, [tema claro, tema escuro] */
-export const CLARIDADE_SUAVE: [number, number] = [0.91, 0.33];
-/** tom médio: quanto da principal entra no fundo, [tema claro (o resto é creme), tema escuro (o resto é o fundo suave
- *  escuro da matéria)]; por proporção, para as matérias de cor clara (Filosofia e Sociologia, Física) também suavizarem */
-export const PROPORCAO_MEDIO: [number, number] = [0.45, 0.45];
+/**
+ * O fundo do cartão suave sai do MATIZ da matéria (OKLCH), não de uma mistura com o creme: a mistura apagava a cor
+ * (o azul de Matemática virava um lilás acinzentado). Para cada tom e tema: a claridade OKLab do fundo, a fração do croma
+ * da principal que fica e o teto de croma (cartão suave, sem cor forte em área grande; CLAUDE.md, Identidade).
+ * Proporcional ao croma da principal: História (couro) fica bege e não pêssego como a Física.
+ * O tom claro segue a cor que o dono deu para a Biologia (21/12/2026, "cor biologia": #C8EE71, claridade OKLab 0,896 e
+ * croma 0,158, 0,9 do croma da principal): claro e vivo, não acinzentado; cada matéria fica tão viva quanto cabe no sRGB.
+ */
+export const SUAVE: Record<TomCartao, Record<TemaCartao, { L: number; k: number; max: number }>> = {
+  claro: { claro: { L: 0.896, k: 0.9, max: 0.16 }, escuro: { L: 0.31, k: 0.6, max: 0.1 } },
+  medio: { claro: { L: 0.85, k: 0.65, max: 0.12 }, escuro: { L: 0.38, k: 0.6, max: 0.11 } },
+};
+/** o contraste mínimo do texto do cartão suave ("texto com maior contraste", dono, 21/12/2026: AAA e um pouco mais) */
+export const TEXTO_SUAVE = 7.5;
+/** o contraste mínimo do texto apagado e do texto sobre o nome da matéria no cartão suave (AAA) */
+export const FRACO_SUAVE = 7;
+/**
+ * Ajustes do dono na proposta de 21/12/2026 ("DEIXE GEOGRAFIA MAIS VERDE FOLHA. E O AZUL MAIS MATEMATICO."), só no cartão
+ * suave: Geografia com a principal levada do azul-petróleo para o verde (matiz OKLCH 209° → 162°, ainda longe do
+ * verde-folha da Biologia, 142°); Matemática com o fundo num azul de verdade (matiz 256°: o 266° da principal, claro,
+ * puxava para o lilás). Biologia na cor que o dono mandou ("cor biologia", 21/12/2026): o cartão claro é #C8EE71, um
+ * verde-lima (matiz 124°); o tema escuro e os outros tons usam esse matiz. "Use o mesmo tom para as outras" (dono,
+ * 21/12/2026): o mesmo claro e vivo em todas; onde o sRGB não deixa o laranja ser vivo nessa claridade, a Física desce
+ * um pouco (0,86) e vai para o damasco (62°), e a História fica bege-couro (croma 0,05, 70°), para as duas não ficarem
+ * no mesmo pêssego (`claro`: só no tom claro do tema claro).
+ */
+export const AJUSTE_SUAVE: Record<string, { principal?: string; matiz?: number; cartaoClaro?: string; claro?: { L?: number; C?: number; H?: number } }> = {
+  geo: { principal: '#077651' },
+  mat: { matiz: 256 },
+  bio: { matiz: 124, cartaoClaro: '#C8EE71' },
+  fis: { claro: { L: 0.86, H: 62 } },
+  his: { claro: { C: 0.05, H: 70 } },
+};
+/** a principal da matéria no cartão suave (a da paleta, ou a do ajuste do dono) */
+export function principalSuave(m: string, principal: string): string { return AJUSTE_SUAVE[m]?.principal ?? principal; }
 /** o passo de claridade entre o cartão suave e a faixa de baixo */
 export const PASSO_FAIXA_SUAVE = 0.07;
+
+/** OKLCH: claridade, croma e matiz (graus) */
+export function lch(cor: string): [number, number, number] {
+  const [L, a, b] = oklab(cor);
+  return [L, Math.hypot(a, b), ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360];
+}
+const delin = (v: number) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+/** OKLCH -> hex; o croma desce até a cor caber no sRGB (mesma claridade e matiz) */
+export function oklch(L: number, C: number, H: number): string {
+  const h = (H * Math.PI) / 180;
+  let c = Math.max(0, C);
+  for (;;) {
+    const a = c * Math.cos(h), b = c * Math.sin(h);
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    const rgbL = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+    if (c <= 0 || rgbL.every((v) => v >= -1e-4 && v <= 1 + 1e-4)) return hex(rgbL.map((v) => delin(Math.max(0, Math.min(1, v)))) as [number, number, number]);
+    c = Math.max(0, c - 0.002);
+  }
+}
 
 /** A mistura de `de` rumo a `para` (passos de 0,5%) cuja claridade OKLab fica mais perto do alvo. */
 function naClaridade(de: string, para: string, alvo: number): string {
@@ -192,23 +243,35 @@ function naClaridade(de: string, para: string, alvo: number): string {
 }
 
 const cacheSuave = new Map<string, CorCartao>();
-/** As cores do cartão no tom suave da matéria (proposta de 21/12/2026), num tema. */
-export function corSuave(principal: string, fundoClaro: string, fundoEscuro: string, tom: TomCartao, tema: TemaCartao): CorCartao {
-  const k = [principal, fundoClaro, fundoEscuro, tom, tema].join('|');
+/** As cores do cartão no tom suave da matéria (proposta de 21/12/2026), num tema. `m`: a matéria, para o ajuste de matiz
+ *  do dono (AJUSTE_SUAVE; a principal ajustada vem de principalSuave). */
+export function corSuave(principal: string, fundoClaro: string, fundoEscuro: string, tom: TomCartao, tema: TemaCartao, m = ''): CorCartao {
+  const k = [principal, fundoClaro, fundoEscuro, tom, tema, m].join('|');
   const c0 = cacheSuave.get(k);
   if (c0) return c0;
   const claro = tema === 'claro';
-  // o fundo: a principal levada ao creme (tema claro) ou ao fundo suave escuro da matéria e, se precisar, à tinta (escuro)
-  const alvo = CLARIDADE_SUAVE[claro ? 0 : 1];
-  const fundo = tom === 'medio' ? mistura(principal, PROPORCAO_MEDIO[claro ? 0 : 1], claro ? CREME : fundoEscuro)
-    : claro ? naClaridade(principal, CREME, alvo)
-    : oklab(fundoEscuro)[0] <= alvo ? naClaridade(principal, fundoEscuro, alvo) : naClaridade(principal, TINTA, alvo);
-  // no tema escuro o cartão é sempre fundo, com letra creme (≥ 4,5:1): a matéria clara (Filosofia e Sociologia) escurece
-  let fundoOk = fundo;
-  for (let n = 0; !claro && n < 60 && contraste(CREME, fundoOk) < ALVO_TEXTO + 2; n++) fundoOk = mistura(fundoOk, 0.92, fundoEscuro);
-  return montaSuave(k, principal, fundoEscuro, fundoOk, claro);
+  // o fundo: o matiz da matéria numa claridade fixa, com parte do croma dela
+  const [, C0, H0] = lch(principal);
+  const H = AJUSTE_SUAVE[m]?.matiz ?? H0;
+  const s = SUAVE[tom][tema];
+  const aj = tom === 'claro' && claro ? AJUSTE_SUAVE[m] : undefined;
+  let fundo = aj?.cartaoClaro ?? oklch(aj?.claro?.L ?? s.L, aj?.claro?.C ?? Math.min(C0 * s.k, s.max), aj?.claro?.H ?? H);
+  // o texto (tinta no claro, creme no escuro) com folga de contraste: o cartão clareia ou escurece um pouco se precisar
+  for (let n = 0; n < 40 && contraste(claro ? TINTA : CREME, fundo) < TEXTO_SUAVE; n++) fundo = oklch(lch(fundo)[0] + (claro ? 0.005 : -0.005), lch(fundo)[1], H);
+  return montaSuave(k, principal, fundoEscuro, fundo, claro, H);
 }
-function montaSuave(k: string, principal: string, fundoEscuro: string, fundo: string, claro: boolean): CorCartao {
+/** O nome da matéria apagado no cartão (proposta de 21/12/2026; como o "9" do Revise seus erros, na cor da matéria):
+ *  um tom da matéria mais forte que o cartão (mais escuro no claro, mais claro no escuro), no maior passo em que o texto
+ *  do cartão ainda tem FRACO_SUAVE de contraste sobre ele (a pergunta pode passar por cima). */
+function nomeDe(fundo: string, principal: string, H: number, texto: string, claro: boolean): string {
+  const Lf = oklab(fundo)[0], C = Math.min(lch(principal)[1], 0.17);
+  for (let d = claro ? 0.17 : 0.11; d > 0.02; d -= 0.005) {
+    const c = oklch(claro ? Lf - d : Lf + d, C, H);
+    if (contraste(texto, c) >= FRACO_SUAVE) return c;
+  }
+  return fundo;
+}
+function montaSuave(k: string, principal: string, fundoEscuro: string, fundo: string, claro: boolean, H: number): CorCartao {
   const texto = letraSobre(fundo);
   const escuro = texto === CREME;
   const res = {} as CorCartao['res'];
@@ -229,8 +292,9 @@ function montaSuave(k: string, principal: string, fundoEscuro: string, fundo: st
     const campo = mistura(CREME, 0.72, fundo);
     // Corrigir: a principal escurecida até 4,5:1 com o creme (a ação forte, ainda na cor da matéria)
     const acao = tomContra(principal, CREME, false, ALVO_TEXTO);
-    out = { fundo, texto, fraco: apagada(texto, fundo), escuro, faixa, faixaTx: TINTA, faixaFraco: apagada(TINTA, faixa),
-      campo, campoPh: apagada(TINTA, campo), acao, acaoTx: CREME, letra: letraDe(principal, texto, fundo), res };
+    out = { fundo, texto, fraco: apagada(texto, fundo, FRACO_SUAVE), escuro, faixa, faixaTx: TINTA, faixaFraco: apagada(TINTA, faixa),
+      campo, campoPh: apagada(TINTA, campo), acao, acaoTx: CREME, letra: letraDe(principal, texto, fundo), res,
+      nome: nomeDe(fundo, principal, H, texto, true) };
   } else {
     // faixa de baixo: um tom mais fundo da matéria (rumo ao fundo suave escuro dela), com letra creme (≥ 5:1); quando o
     // cartão já é tão fundo quanto ele (tom claro), um tom um pouco mais claro (rumo à principal): mais escuro só
@@ -241,8 +305,9 @@ function montaSuave(k: string, principal: string, fundoEscuro: string, fundo: st
       for (let n = 0; n < 40 && contraste(CREME, faixa) < CREME_NA_FAIXA && oklab(faixa)[0] > L; n++) faixa = mistura(fundo, 0.25, faixa);
     }
     const campo = mistura(faixa, 0.55, mistura(fundoEscuro, 0.7, TINTA));
-    out = { fundo, texto, fraco: apagada(texto, fundo), escuro, faixa, faixaTx: CREME, faixaFraco: apagada(CREME, faixa),
-      campo, campoPh: apagada(CREME, campo), acao: CREME, acaoTx: fundoEscuro, letra: letraDe(principal, texto, fundo), res };
+    out = { fundo, texto, fraco: apagada(texto, fundo, FRACO_SUAVE), escuro, faixa, faixaTx: CREME, faixaFraco: apagada(CREME, faixa),
+      campo, campoPh: apagada(CREME, campo), acao: CREME, acaoTx: fundoEscuro, letra: letraDe(principal, texto, fundo), res,
+      nome: nomeDe(fundo, principal, H, texto, false) };
   }
   cacheSuave.set(k, out);
   return out;

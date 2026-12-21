@@ -9,7 +9,7 @@ import { EH_PREVIA, urlFlashImg } from '../dados/conteudo';
 import { MATERIAS, materia as infoMateria } from '../dados/materias';
 import { DESENHOS_2D } from '../dados/ilustracoesFlash';
 import { Desenho2D, useDesenho2D } from './Desenho2D';
-import { corDoCartao, corSuave, type CorCartao } from '../logica/corCartao';
+import { corDoCartao, corSuave, principalSuave, type CorCartao } from '../logica/corCartao';
 import { propostaAtual } from '../logica/proposta';
 import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
@@ -484,6 +484,8 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
   const art = useRef<HTMLElement>(null);
   const notou = useRef(false);
   const palRef = useRef<HTMLParagraphElement>(null);
+  /** o aviso de grafia junto da letra que faltou (proposta de 21/12/2026, chave aviso=cima|baixo) */
+  const notaRef = useRef<HTMLDivElement>(null);
   /** a altura do cartão na frente, guardada ao corrigir: na correção a altura cruza da antiga para a nova */
   const passagem = useRef<number | null>(null);
 
@@ -525,6 +527,58 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     ro?.observe(p);
     let vivo = true;
     document.fonts?.ready.then(() => { if (vivo) { larg = -1; f(); } });
+    return () => { vivo = false; ro?.disconnect(); };
+  }, [fase, certa]);
+  // o aviso de grafia junto da letra que faltou (proposta aviso=cima|baixo): o centro do aviso vai para o centro das letras
+  // marcadas, sem sair da largura da palavra (o botão do próximo fica de fora); de perto do aviso sai uma setinha à mão para
+  // cada letra marcada (as vizinhas, a menos de 24 px, dividem uma). Medidas de layout (offset*) e diferenças dentro da
+  // palavra: a entrada animada dela (translateY) não muda o resultado.
+  useLayoutEffect(() => {
+    const nota = notaRef.current, pal = palRef.current;
+    const row = pal?.parentElement;
+    if (fase !== 'verso' || !nota || !pal || !row) return;
+    const cima = nota.classList.contains('fcard-nota-cima');
+    const f = () => {
+      const av = nota.querySelector<HTMLElement>('.fcard-aviso'), svg = nota.querySelector<SVGSVGElement>('.fcard-nota-seta');
+      const pr = pal.getBoundingClientRect();
+      const ms = [...pal.querySelectorAll('.fcard-gm, .fcard-gm0')].map((e) => e.getBoundingClientRect());
+      if (!av || !svg || !ms.length) return;
+      // a palavra no sistema da nota
+      const px = row.offsetLeft + pal.offsetLeft - nota.offsetLeft, py = row.offsetTop + pal.offsetTop - nota.offsetTop;
+      const fs = parseFloat(getComputedStyle(pal).fontSize) || 100;
+      const xs = ms.map((r) => px + (r.left + r.right) / 2 - pr.left).sort((a, b) => a - b);
+      const grupos: number[][] = [];
+      xs.forEach((x) => { const g = grupos[grupos.length - 1]; if (g && x - g[g.length - 1] < 24) g.push(x); else grupos.push([x]); });
+      const alvos = grupos.map((g) => g.reduce((a, b) => a + b, 0) / g.length);
+      // o aviso: centro nas marcas, dentro da largura da palavra (sem o espaço do botão do próximo)
+      const cs = getComputedStyle(row), w = av.offsetWidth;
+      const cl = row.offsetLeft - nota.offsetLeft + parseFloat(cs.paddingLeft);
+      let cr = row.offsetLeft - nota.offsetLeft + row.clientWidth - parseFloat(cs.paddingRight);
+      // embaixo, o aviso fica à esquerda do "Volta ..." (que está na mesma altura, embaixo do botão do próximo)
+      const pxv = row.querySelector('.fcard-pxv');
+      if (!cima && pxv) cr = Math.min(cr, row.offsetLeft - nota.offsetLeft + pxv.getBoundingClientRect().left - row.getBoundingClientRect().left - 20);
+      const mx = (alvos[0] + alvos[alvos.length - 1]) / 2;
+      const centro = Math.min(Math.max(mx, cl + w / 2), cr - w / 2);
+      const nx = Math.round(centro - (av.offsetLeft + w / 2));
+      nota.style.setProperty('--nx', nx + 'px');
+      // as setas: do aviso (perto da borda dele) até a letra: embaixo dela (cedilha) ou em cima (onde vai o acento)
+      const aL = av.offsetLeft + nx, aR = aL + w;
+      const yTxt = cima ? av.offsetTop + av.offsetHeight + 2 : av.offsetTop + 2;
+      const mTop = Math.min(...ms.map((r) => r.top)) - pr.top, mBot = Math.max(...ms.map((r) => r.bottom)) - pr.top;
+      const yLetra = cima ? py + mTop + 0.2 * fs : py + mBot + 4;
+      const n = (v: number) => v.toFixed(1);
+      svg.innerHTML = alvos.map((xe) => {
+        const x0 = Math.min(Math.max(xe, aL + 10), aR - 10), y0 = yTxt, y1 = yLetra;
+        const qx = (x0 + xe) / 2 + (xe >= x0 ? -8 : 8), qy = (y0 + y1) / 2;
+        const ang = Math.atan2(y1 - qy, xe - qx), k = 9, a1 = ang + Math.PI - 0.5, a2 = ang + Math.PI + 0.5;
+        return `<path d="M${n(x0)} ${n(y0)}Q${n(qx)} ${n(qy)} ${n(xe)} ${n(y1)}"/><path d="M${n(xe + k * Math.cos(a1))} ${n(y1 + k * Math.sin(a1))}L${n(xe)} ${n(y1)}L${n(xe + k * Math.cos(a2))} ${n(y1 + k * Math.sin(a2))}"/>`;
+      }).join('');
+    };
+    f();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(f) : null;
+    ro?.observe(pal);
+    let vivo = true;
+    document.fonts?.ready.then(() => { if (vivo) f(); });
     return () => { vivo = false; ro?.disconnect(); };
   }, [fase, certa]);
   // frente -> correção: o foco vai ao botão do próximo e a altura do cartão cruza da antiga para a nova
@@ -598,19 +652,21 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
   const avisos = grafia ? grafia.aviso.split(/(?<=\.)\s+/).filter(Boolean) : [];
   // proposta de 21/12/2026 (chave tom=claro|medio): o cartão num tom suave da matéria, um para cada tema; o CSS
   // (.fcard-tom) escolhe o do tema aberto. Sem a chave, o cartão de hoje, na principal, igual nos dois temas.
-  const tom = useMemo(() => propostaAtual().tom, []);
+  const prop = useMemo(() => propostaAtual(), []);
+  const tom = prop.tom;
   const varsCm = (cm: CorCartao, s = ''): Record<string, string> => ({
     ['--fc-bg' + s]: cm.fundo, ['--fc-tx' + s]: cm.texto, ['--fc-fraco' + s]: cm.fraco,
     ['--fc-faixa' + s]: cm.faixa, ['--fc-faixa-tx' + s]: cm.faixaTx, ['--fc-faixa-fraco' + s]: cm.faixaFraco, ['--fc-campo' + s]: cm.campo, ['--fc-campo-ph' + s]: cm.campoPh,
     ['--fc-acao' + s]: cm.acao, ['--fc-acao-tx' + s]: cm.acaoTx,
     // a letra que faltou e o aviso num tom da própria matéria (uma cor só no cartão: dono, 18/12/2026)
     ['--fc-grafia' + s]: cm.letra,
+    ...(cm.nome ? { ['--fc-nome' + s]: cm.nome } : {}),
     ...(fase === 'verso' ? { ['--vk' + s]: cm.texto, ['--vf' + s]: cm.res[v].f, ['--vr' + s]: cm.res[v].f, ['--fc-ic' + s]: cm.res[v].ic, ['--fc-icg' + s]: cm.res[v].icg } : {}),
   });
   const p = info.paleta;
   // o cartão na cor principal da matéria, em tons dela (logica/corCartao.ts; aprovado pelo dono em 18/12/2026)
   const estiloCm = (tom
-    ? { ...varsCm(corSuave(p.principal, p.fundoClaro, p.fundoEscuro, tom, 'claro'), '-c'), ...varsCm(corSuave(p.principal, p.fundoClaro, p.fundoEscuro, tom, 'escuro'), '-e') }
+    ? { ...varsCm(corSuave(principalSuave(m, p.principal), p.fundoClaro, p.fundoEscuro, tom, 'claro', m), '-c'), ...varsCm(corSuave(principalSuave(m, p.principal), p.fundoClaro, p.fundoEscuro, tom, 'escuro', m), '-e') }
     : varsCm(corDoCartao(p.principal, p.fundoClaro, p.fundoEscuro))) as CSSProperties;
   const palavra = <p ref={palRef} className={'fcard-pal fcard-pal-' + tam} lang="pt-BR"><span className="fcard-pal-in"><PalavraCerta texto={certa} grafia={grafia} /></span></p>;
   const prox0 = proximos.length ? infoMateria(proximos[0].m) : undefined;
@@ -623,6 +679,9 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
           style={estiloCm}
           onAnimationEnd={(e) => { if (saindo && e.target === e.currentTarget) nota1(); }}>
           <i className="fcard-fio" aria-hidden />
+          {/* proposta de 21/12/2026 (chave nome=1): o nome da matéria grande e apagado no alto, na cor da matéria, como o
+              "9" do Revise seus erros; atrás do texto */}
+          {prop.nome && <span className="fcard-nome" aria-hidden>{info.nome}</span>}
           {fase === 'pergunta' ? (<>
             {/* a pergunta vem antes do desenho ou da figura (também para o leitor de tela): o desenho é o apoio dela */}
             <div className="fcard-topo">
@@ -646,6 +705,12 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
               <div className="fcard-reslin">
                 <p className="fcard-ver"><IconeResultado v={v} /><span>{VEREDITO_TXT[v]}</span></p>
               </div>
+              {grafia && prop.aviso === 'cima' && (
+                <div ref={notaRef} className={'fcard-nota fcard-nota-' + prop.aviso}>
+                  <svg className="fcard-nota-seta" aria-hidden focusable="false" />
+                  <p className="fcard-aviso">{grafia.aviso}</p>
+                </div>
+              )}
               {/* o botão do próximo cartão dentro do cartão, à direita da palavra certa, e "Volta …" embaixo dele (aprovado
                   pelo dono em 18/12/2026): só o contorno do círculo e a seta, na cor do texto do cartão; o círculo se
                   desenha, depois a seta */}
@@ -662,10 +727,16 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
                   <p className="fcard-pxv">{maiuscula(volta(notaFinal))}</p>
                 </div>
               </div>
-              {(grafia || v !== 'certo') && (
+              {grafia && prop.aviso === 'baixo' && (
+                <div ref={notaRef} className={'fcard-nota fcard-nota-' + prop.aviso}>
+                  <svg className="fcard-nota-seta" aria-hidden focusable="false" />
+                  <p className="fcard-aviso">{grafia.aviso}</p>
+                </div>
+              )}
+              {((grafia && !prop.aviso) || v !== 'certo') && (
                 <div className="fcard-avisos">
                   {/* um aviso por linha ("Faltou o acento." e "Erro de digitação." juntos viram dois) */}
-                  {avisos.map((a, i) => <p key={i} className="fcard-aviso">{a}</p>)}
+                  {!prop.aviso && avisos.map((a, i) => <p key={i} className="fcard-aviso">{a}</p>)}
                   {v !== 'certo' && <Link className="fcard-revise" to={`/m/${m}/tema/${c.mod}?aba=revisao`}>Revise este conteúdo<Icone nome="seta" tam={16} /></Link>}
                 </div>
               )}
