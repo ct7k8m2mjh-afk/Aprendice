@@ -6,7 +6,7 @@ Regra do dono: "precisa ser usado os dois [Chrome DevTools e Nano Banana]. Faça
 - o plugin (`.claude/skills/nano-banana-2/`, API do Gemini);
 - o conector Higgsfield (modelo `nano_banana_2`).
 
-Em 21/12/2026 a API do Gemini recusava gerar imagens por um problema de cobrança na conta do Google (erro 403), e por isso o dono liberou o Higgsfield.
+Em 21/12/2026 a API do Gemini recusava gerar imagens por um problema de cobrança na conta do Google (erro 403), e por isso o dono liberou o Higgsfield. No mesmo dia a conta do Google voltou e o dono mandou trocar para ela ("Troca para o Google"). O caminho preferido é o plugin; o Higgsfield continua permitido.
 
 Antes de cada tarefa visual, a sessão escolhe a ferramenta por esta tabela e diz em uma linha qual usou e por quê. Na dúvida, testa duas e fica com a que respeita melhor a identidade (cores, fontes, A do logo, giz lima). Base: testes com arquivos reais em 13/12/2026 (página "Ferramentas de design").
 
