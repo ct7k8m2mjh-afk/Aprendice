@@ -1,0 +1,33 @@
+# Livro de revisão: o Fichário (modelo escolhido)
+
+## O que o dono decidiu (21/12/2026)
+- **Aprovou o modelo 2, Fichário**, na página de aprovação (`rev-caderno-2`, Aprovo, sem comentário).
+- Na conversa, mandou dois recortes, do "Na prova" e da barra do pé com "Entendi" e "Ainda não", e escreveu:
+  > "informacao desnecessaria. voce precisa ter certeza que a revisao sera entendida pelo usuario. voce nao deve pergunta se ele entendeu, tem que ter certeza."
+
+## Regras novas (valem para todo o livro)
+- **R8. A folha só tem o que ensina e o que leva adiante.** Sai toda informação que não ajuda a entender o conteúdo:
+  - quantas questões caem e em quais provas (o "Na prova" e o "Cai na prova");
+  - os níveis;
+  - datas ("Revisado em", "entendi em");
+  - contadores de posição ("Parada 8 de 10", "folha 2 de 2", "passo 1 de 5", "4 perguntas");
+  - números de página e títulos correndo no pé;
+  - a dica de teclado escrita.
+
+  Onde o aluno está já aparece nas abas da direita.
+- **R9. O livro não pergunta se o aluno entendeu.** Saem "Entendi" e "Ainda não", e com eles "entendida", "paradas entendidas" e "marcada para voltar depois". Para andar, fica um botão só: "Continuar" no passo a passo; no fim da parada, o nome da próxima.
+  - O progresso passa a ser "parada lida", quando o aluno chega ao fim dela.
+  - O que o aluno já marcou continua guardado (princípio 7): "Entendi" vira "lida", e nada se apaga.
+- **R10. A certeza de que o aluno entende é nossa, antes de publicar.** Toda lição passa pelo **teste de entendimento**:
+  1. Quem prepara o teste escreve, para cada parada, perguntas que só acerta quem entendeu: a pergunta da própria parada, uma aplicação e a pegadinha do "Cuidado".
+  2. Três alunos simulados respondem sem ajuda, cada um com um perfil. Eles leem só o que o site mostra, na ordem, e o pré-requisito indicado em "Antes você precisa saber".
+  3. Cada passo da resposta precisa apontar a frase da lição que o ensina. Passo sem frase que o ensine é **lacuna**. Frase, palavra ou símbolo que travou a leitura também entra na lista.
+  4. As lacunas são corrigidas no texto, a lente de fatos confere cada frase que mudou, e o teste roda de novo só nas paradas que mudaram, com alunos novos.
+  5. A lição só vai ao ar quando os três alunos acertam tudo sem nenhuma lacuna.
+- O espaço que fica livre é preenchido com conteúdo que ajuda a entender, nunca com enfeite. Exemplos: o que é preciso saber antes, com a fórmula, e a frase da parada anterior para ligar uma parada à outra. A regra do vazio continua valendo: no máximo 5 pautas vazias seguidas.
+
+## Etapas
+1. **Ajuste do protótipo do Fichário** (R8 e R9), com revisão independente até não sobrar diferença alta nem média.
+2. **Teste de entendimento da lição do ciclo** (`docs/revisao/mat/licoes/M10.4.json`, R10). O mesmo texto é atualizado no kit do protótipo (`prototipo/kit/conteudo.js`), porque o teste do site compara os dois palavra por palavra.
+3. **Página de aprovação:** o Fichário aprovado e o Fichário ajustado lado a lado, no claro e no escuro.
+4. **Montagem no site:** o livro (`app/src/ui/revisao-livro/`, `app/src/estilo/livro.css`) passa a ser o Fichário. Depois vêm o revisor independente, o Lighthouse e a publicação, quando a Vercel voltar.
