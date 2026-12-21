@@ -153,6 +153,7 @@ dono. O fundo vale para todas as abas do site; imagens em
 | Inglês (ing) vermelho-cereja | #AC002A | #AC002A | #FE3E3A | #FFEFEF | #4B1D1F | #FFFFFF | #AC002A / branco |
 | Filosofia e Sociologia (fs) amarelo-ouro | #E8B616 | #8C6C02 | #E8B616 | #FFF3D5 | #3B2B00 | #17181C | #E8B616 / #17181C |
 
+- **Tons da cor da matéria (decisão do dono, 21/12/2026, `CLAUDE.md` › Identidade):** a matéria continua reconhecida em outros tons do mesmo matiz (mais claros, mais suaves ou mais escuros). Em áreas grandes (cartão do flashcard, fundos, faixas) vai um tom suave da matéria, nunca a principal `--p` pura e forte, para o texto ler bem sem contraste forçado; a principal forte fica para detalhes (barras, anéis, pontos, botões).
 - Escopo `.m-<id>` (injetado por `EstiloMaterias`); ao entrar na matéria a casca ganha `.em-materia .m-<id>` e o site inteiro assume a cor (menu, abas, onda, anel, título, botões, barras, faixa).
 - No escuro: `--c` = `--t` = texto escuro, `--ink` #17181C. `--sv` = 13% de `--c` sobre a folha; `--sv2` = 7%.
 - Uso: `--p` barras, anéis, pontos; `--t` todo texto colorido (nunca `--c`); `--s` etiqueta do tema ativo, item ativo do menu, fundos de destaque; `--c`/`--ink` botão. Trilho de barra neutro (`linha`). fs no claro: barra amarela com contorno 1px no tom de texto.
