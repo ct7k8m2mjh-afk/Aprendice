@@ -9,7 +9,7 @@ import { EH_PREVIA, urlFlashImg } from '../dados/conteudo';
 import { MATERIAS, materia as infoMateria } from '../dados/materias';
 import { DESENHOS_2D } from '../dados/ilustracoesFlash';
 import { Desenho2D, useDesenho2D } from './Desenho2D';
-import { botaoNaFolha, corDoCartao, corSuave, pistaDe, principalSuave, type CorCartao } from '../logica/corCartao';
+import { botaoNaFolha, corSuave, pistaDe, principalSuave, type CorCartao } from '../logica/corCartao';
 import { propostaAtual } from '../logica/proposta';
 import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
@@ -665,10 +665,8 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     : '';
   const tam = tamanhoPalavra(certa);
   const info = infoMateria(m) || MATERIAS[0];
-  // proposta de 21/12/2026 (chave tom=claro|medio): o cartão num tom suave da matéria, um para cada tema; o CSS
-  // (.fcard-tom) escolhe o do tema aberto. Sem a chave, o cartão de hoje, na principal, igual nos dois temas.
+  // chaves de proposta ainda sem resposta do dono (logica/proposta.ts); sem elas, o cartão aprovado
   const prop = useMemo(() => propostaAtual(), []);
-  const tom = prop.tom;
   const varsCm = (cm: CorCartao, s = ''): Record<string, string> => ({
     ['--fc-bg' + s]: cm.fundo, ['--fc-tx' + s]: cm.texto, ['--fc-fraco' + s]: cm.fraco,
     ['--fc-faixa' + s]: cm.faixa, ['--fc-faixa-tx' + s]: cm.faixaTx, ['--fc-faixa-fraco' + s]: cm.faixaFraco, ['--fc-campo' + s]: cm.campo, ['--fc-campo-ph' + s]: cm.campoPh,
@@ -679,12 +677,12 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     ...(fase === 'verso' ? { ['--vk' + s]: cm.texto, ['--vf' + s]: cm.res[v].f, ['--vr' + s]: cm.res[v].f, ['--fc-ic' + s]: cm.res[v].ic, ['--fc-icg' + s]: cm.res[v].icg } : {}),
   });
   const p = info.paleta;
-  // o cartão na cor principal da matéria, em tons dela (logica/corCartao.ts; aprovado pelo dono em 18/12/2026)
-  const estiloCm = (tom
-    ? { ...varsCm(corSuave(principalSuave(m, p.principal), p.fundoClaro, p.fundoEscuro, tom, 'claro', m), '-c'), ...varsCm(corSuave(principalSuave(m, p.principal), p.fundoClaro, p.fundoEscuro, tom, 'escuro', m), '-e') }
-    : varsCm(corDoCartao(p.principal, p.fundoClaro, p.fundoEscuro))) as CSSProperties;
+  // o cartão num tom suave da cor da matéria, um para cada tema (aprovado pelo dono em 21/12/2026, com o nome da matéria
+  // no canto; logica/corCartao.ts, corSuave); o CSS (.fcard-tom) escolhe o do tema aberto
+  const principal = principalSuave(m, p.principal);
+  const estiloCm = { ...varsCm(corSuave(principal, p.fundoClaro, p.fundoEscuro, 'claro', 'claro', m), '-c'), ...varsCm(corSuave(principal, p.fundoClaro, p.fundoEscuro, 'claro', 'escuro', m), '-e') } as CSSProperties;
   if (prop.caixa) {
-    const bt = botaoNaFolha(tom ? principalSuave(m, p.principal) : p.principal);
+    const bt = botaoNaFolha(principal);
     Object.assign(estiloCm, { '--fc-cx-bg-c': bt.c.bg, '--fc-cx-tx-c': bt.c.tx, '--fc-cx-bg-e': bt.e.bg, '--fc-cx-tx-e': bt.e.tx });
   }
   const palavra = <p ref={palRef} className={'fcard-pal fcard-pal-' + tam} lang="pt-BR"><span className="fcard-pal-in"><PalavraCerta texto={certa} grafia={grafia} /></span></p>;
@@ -694,13 +692,13 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     <div className={'fcard-area' + (saindo ? ' fcard-saindo' : '')}>
       <div className={'fcard-mesa' + (proximos.length ? '' : ' fcard-sem-pilha')}>
         <article ref={art} aria-labelledby={'fcard-p-' + c.id}
-          className={'fcard' + (tom ? ' fcard-tom' : '') + (prop.nome ? ' fcard-com-nome-' + prop.nome : '') + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
+          className={'fcard fcard-tom fcard-com-nome' + (prop.contorno ? ' fcard-contorno' : '') + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
           style={estiloCm}
           onAnimationEnd={(e) => { if (saindo && e.target === e.currentTarget) nota1(); }}>
           <i className="fcard-fio" aria-hidden />
-          {/* proposta de 21/12/2026 (chave nome=p|m): o nome da matéria apagado no canto de cima, na cor da matéria, como o
-              "9" do Revise seus erros, pequeno ou médio; o texto do cartão desce o bastante para nunca passar por cima dele */}
-          {prop.nome && <span className={'fcard-nome fcard-nome-' + prop.nome} aria-hidden>{info.nome}</span>}
+          {/* o nome da matéria apagado no canto de cima, pequeno e inteiro, na cor da matéria (aprovado pelo dono em 21/12/2026:
+              "o A porém menor ainda"); o texto do cartão desce o bastante para nunca passar por cima dele */}
+          <span className="fcard-nome" aria-hidden>{info.nome}</span>
           {fase === 'pergunta' ? (<>
             {/* a pergunta vem antes do desenho ou da figura (também para o leitor de tela): o desenho é o apoio dela */}
             <div className="fcard-topo">
@@ -719,9 +717,9 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
                   onChange={(e) => setResp(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); corrigir(); } }} />
                 <div className="fcard-cx-acoes">
-                  <button type="button" className={'fcard-cx-enviar' + (resp.trim() ? '' : ' fcard-cx-vazio')} aria-keyshortcuts="Enter" onClick={() => corrigir()}>Enviar resposta</button>
+                  <button type="button" className={'fcard-cx-enviar' + (resp.trim() ? '' : ' fcard-cx-vazio')} aria-disabled={!resp.trim()} aria-keyshortcuts="Enter" onClick={() => corrigir()}>Enviar resposta</button>
                   <button type="button" className="fcard-cx-pista" aria-live="polite" disabled={pista} onClick={() => { setPista(true); inp.current?.focus(); }}>
-                    <Icone nome="lampada" tam={18} />{pista ? pistaDe(c.verso) : 'Pedir pista'}
+                    <Icone nome="lampada" tam={16} />{pista ? pistaDe(c.verso) : 'Pedir pista'}
                   </button>
                   <button type="button" className="fcard-cx-gab" onClick={() => corrigir(true)}>Ver gabarito</button>
                 </div>

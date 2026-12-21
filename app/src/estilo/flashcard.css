@@ -126,8 +126,8 @@
   box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 30px 60px -32px rgba(20, 18, 14, .55), 0 10px 22px -14px rgba(20, 18, 14, .30);
   animation: fcard-entra 560ms 80ms var(--fcard-ease) both; }
 [data-theme='dark'] .fcard { box-shadow: 0 34px 80px -26px rgba(0, 0, 0, .85), 0 0 0 1px rgba(0, 0, 0, .25); }
-/* PROPOSTA de 21/12/2026 (chave tom=claro|medio): o cartão num tom suave da matéria, um para cada tema (as variáveis -c e
-   -e vêm de logica/corCartao.ts, corSuave, postas no cartão em ui/Cartoes.tsx). */
+/* o cartão num tom suave da cor da matéria, um para cada tema (aprovado pelo dono em 21/12/2026; as variáveis -c e -e vêm
+   de logica/corCartao.ts, corSuave, postas no cartão em ui/Cartoes.tsx) */
 .fcard.fcard-tom, [data-theme='light'] .fcard.fcard-tom { --fc-bg: var(--fc-bg-c); --fc-tx: var(--fc-tx-c); --fc-fraco: var(--fc-fraco-c); --fc-faixa: var(--fc-faixa-c); --fc-faixa-tx: var(--fc-faixa-tx-c); --fc-faixa-fraco: var(--fc-faixa-fraco-c); --fc-campo: var(--fc-campo-c); --fc-campo-ph: var(--fc-campo-ph-c); --fc-acao: var(--fc-acao-c); --fc-acao-tx: var(--fc-acao-tx-c); --fc-grafia: var(--fc-grafia-c); --vk: var(--vk-c); --vf: var(--vf-c); --vr: var(--vr-c); --fc-ic: var(--fc-ic-c); --fc-icg: var(--fc-icg-c); --fc-nome: var(--fc-nome-c); }
 [data-theme='dark'] .fcard.fcard-tom { --fc-bg: var(--fc-bg-e); --fc-tx: var(--fc-tx-e); --fc-fraco: var(--fc-fraco-e); --fc-faixa: var(--fc-faixa-e); --fc-faixa-tx: var(--fc-faixa-tx-e); --fc-faixa-fraco: var(--fc-faixa-fraco-e); --fc-campo: var(--fc-campo-e); --fc-campo-ph: var(--fc-campo-ph-e); --fc-acao: var(--fc-acao-e); --fc-acao-tx: var(--fc-acao-tx-e); --fc-grafia: var(--fc-grafia-e); --vk: var(--vk-e); --vf: var(--vf-e); --vr: var(--vr-e); --fc-ic: var(--fc-ic-e); --fc-icg: var(--fc-icg-e); --fc-nome: var(--fc-nome-e); }
 .fcard h2, .fcard p, .fcard figure { margin: 0; }
@@ -135,27 +135,15 @@
    dono, 17/12/2026) */
 .fcard-fio { position: absolute; left: 0; right: 0; top: 0; z-index: 3; height: calc(5px * var(--fk)); }
 .fcard-frente .fcard-fio { display: none; }
-/* PROPOSTA de 21/12/2026 (chave nome=p|m), refeita depois do "Peço mudanças" do dono ("muito grande e atrapalhando a
-   leitura"): o nome da matéria apagado no canto de cima à esquerda, como o "9" do Revise seus erros, na cor da matéria
-   (--fc-nome: logica/corCartao.ts, nomeDe), cortado de leve pela borda de cima e se desfazendo para a direita e para
-   baixo; pequeno (p: a palavra inteira, sem corte) ou médio (m: cortado de leve pela borda, como o 9). A pergunta e o
-   resultado descem o bastante para nunca passar por cima dele. */
-.fcard-nome { position: absolute; z-index: -1; top: calc(12px * var(--fk)); left: calc(30px * var(--fk)); right: calc(30px * var(--fk)); overflow: hidden; margin: 0;
-  pointer-events: none; user-select: none; font: 800 calc(30px * var(--fk))/1.05 var(--titulo); letter-spacing: -0.03em; white-space: nowrap;
-  color: var(--fc-nome, color-mix(in srgb, var(--fc-tx) 12%, var(--fc-bg)));
-  -webkit-mask-image: linear-gradient(to right, #000 30%, transparent 100%); mask-image: linear-gradient(to right, #000 30%, transparent 100%); }
-.fcard-nome-m { top: 0; font-size: calc(72px * var(--fk)); line-height: 0.8; transform: translateY(-0.16em); letter-spacing: -0.045em;
-  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%), linear-gradient(to right, #000 30%, transparent 100%);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 40%, transparent 100%), linear-gradient(to right, #000 30%, transparent 100%);
-  mask-composite: intersect; }
-/* pp (21/12/2026, "Peço mudanças" do dono na opção A: "o A porém menor ainda"): o pequeno, menor ainda, inteiro */
-.fcard-nome-pp { top: calc(14px * var(--fk)); font-size: calc(20px * var(--fk)); letter-spacing: -0.02em; }
-.fcard-com-nome-pp .fcard-topo { padding-top: calc(40px * var(--fk)); }
-.fcard-com-nome-pp .fcard-res { padding-top: calc(46px * var(--fk)); }
-.fcard-com-nome-p .fcard-topo { padding-top: calc(50px * var(--fk)); }
-.fcard-com-nome-p .fcard-res { padding-top: calc(52px * var(--fk)); }
-.fcard-com-nome-m .fcard-topo { padding-top: calc(54px * var(--fk)); }
-.fcard-com-nome-m .fcard-res { padding-top: calc(66px * var(--fk)); }
+/* o nome da matéria apagado no canto de cima à esquerda, pequeno e inteiro, na cor da matéria (aprovado pelo dono em
+   21/12/2026: "o A porém menor ainda", depois de "muito grande e atrapalhando a leitura"; --fc-nome: logica/corCartao.ts,
+   nomeDe). A pergunta e o resultado descem o bastante para nunca passar por cima dele.
+   Linha de 1,35: a caixa corta o que sobra, e com menos que isso a perna do "g" sumia. */
+.fcard-nome { position: absolute; z-index: -1; top: calc(11px * var(--fk)); left: calc(30px * var(--fk)); right: calc(30px * var(--fk)); overflow: hidden; margin: 0;
+  pointer-events: none; user-select: none; font: 800 calc(20px * var(--fk))/1.35 var(--titulo); letter-spacing: -0.02em; white-space: nowrap;
+  color: var(--fc-nome, color-mix(in srgb, var(--fc-tx) 12%, var(--fc-bg))); }
+.fcard-com-nome .fcard-topo { padding-top: calc(40px * var(--fk)); }
+.fcard-com-nome .fcard-res { padding-top: calc(46px * var(--fk)); }
 
 /* frente: grade de 36 nas laterais; respiros 24 + 8 em cima da pergunta, 22 entre ela e o desenho, 26 embaixo. A
    pergunta fica no eixo do cartão (20/12/2026) */
@@ -170,8 +158,8 @@
 .fcard-perg.fcard-perg-uma { white-space: nowrap; text-wrap: nowrap; }
 .fcard-perg.fcard-perg-med { text-wrap: wrap; }
 /* a faixa de baixo: um tom mais fundo da mesma matéria (nunca um tom claro de outra cor: o cartão é uma cor só, em tons;
-   dono, 18/12/2026). Tudo nela é creme: o campo num tom ainda mais fundo da matéria, com letra creme; Corrigir creme
-   com a letra no fundo suave escuro da matéria; Não sei com contorno creme */
+   dono, 18/12/2026). No claro a letra é tinta, o campo um creme tingido e o Corrigir a principal escurecida com letra
+   creme; no escuro tudo é creme e o Corrigir é creme com a letra no fundo suave escuro (21/12/2026) */
 .fcard-baixo { display: flex; align-items: center; gap: calc(12px * var(--fk)); padding: calc(20px * var(--fk)) calc(36px * var(--fk)) calc(22px * var(--fk));
   background: var(--fc-faixa); color: var(--fc-faixa-tx); }
 .fcard-linha { flex: 1 1 auto; min-width: 0; height: calc(54px * var(--fk)); display: block; margin: 0; border: 1.5px solid color-mix(in srgb, var(--fc-faixa-tx) 40%, transparent); border-radius: calc(14px * var(--fk));
@@ -184,7 +172,7 @@
   transition: transform 160ms var(--fcard-ease), box-shadow 160ms var(--fcard-ease); }
 .fcard-btn.fcard-sec { padding: 0 calc(24px * var(--fk)); background: transparent; color: var(--fc-faixa-tx); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fc-faixa-tx) 60%, transparent); }
 .fcard-btn:active { transform: translateY(1px) scale(.98); }
-/* o foco do teclado na faixa de baixo (Corrigir, Não sei, Sim, Não): contorno creme (≥ 5:1 sobre todas as faixas) */
+/* o foco do teclado na faixa de baixo (Corrigir, Não sei, Sim, Não): contorno na letra da faixa (≥ 5:1 sobre todas) */
 .fcard-btn:focus-visible, .fcard-curt button:focus-visible { outline: 2px solid var(--fc-faixa-tx); outline-offset: 2px; }
 .fcard-revise:focus-visible { outline: 2px solid var(--fc-tx); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .fcard-btn:hover { box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .65); } .fcard-btn.fcard-sec:hover { box-shadow: inset 0 0 0 1.5px var(--fc-faixa-tx); } }
@@ -201,6 +189,10 @@
    Ao entrar, uma caneta larga e irregular varre o desenho em zigue-zague e ele aparece por onde ela passa: o traço da
    máscara (.fcard-d2-pena) é desenhado por stroke-dashoffset em 1,6 s (ui/Desenho2D.tsx) */
 .fcard-d2 { position: absolute; left: 0; top: calc(4px * var(--fk)); width: 100%; height: calc(100% - 8px * var(--fk)); display: block; }
+/* PROPOSTA de 21/12/2026 (chave contorno=1): no tema escuro, um contorno claro e fino em volta do desenho; o traço escuro
+   dele quase some no cartão escuro (1,06 a 1,17:1). Medidas na escala do desenho (viewBox). */
+[data-theme='dark'] .fcard-contorno .fcard-d2 image { --k: color-mix(in srgb, #FCFAF5 82%, var(--fc-bg));
+  filter: drop-shadow(1.7px 0 0 var(--k)) drop-shadow(-1.7px 0 0 var(--k)) drop-shadow(0 1.7px 0 var(--k)) drop-shadow(0 -1.7px 0 var(--k)); }
 .fcard-d2-pena { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
 .fcard-d2-anima .fcard-d2-pena { stroke-dashoffset: 1; animation: fcard-d2-pena var(--pena-t, 1.6s) var(--pena-a, .15s) cubic-bezier(.32, .06, .55, .97) forwards; }
 .fcard-d2-espera .fcard-d2-pena { animation-play-state: paused; }
@@ -266,24 +258,25 @@
 .fcard-nota-seta { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible;
   fill: none; stroke: var(--fc-grafia); stroke-width: calc(2.4px * var(--fk)); stroke-linecap: round; stroke-linejoin: round;
   animation: fcard-sobe 380ms 760ms var(--fcard-ease) both; }
-/* PROPOSTA de 21/12/2026 (chave caixa=1): a caixa de resposta do modelo do dono, numa folha clara embaixo da pergunta:
+/* PROPOSTA de 21/12/2026 (chave caixa=1), refeita depois do "Peço mudanças" do dono ("diminua a parte branca um pouco,
+   deixe os botões menores e textos também"): a caixa de resposta do modelo do dono, numa folha clara embaixo da pergunta:
    "Sua resposta", o campo grande, "Enviar resposta" na cor da matéria (apagado enquanto o campo está vazio), "Pedir pista"
    (a primeira letra e o tamanho, logicaCorCartao.pistaDe) e "Ver gabarito" à direita. Cores do botão: botaoNaFolha. */
-.fcard-baixo.fcard-caixa { display: block; padding: calc(18px * var(--fk)) calc(36px * var(--fk)) calc(20px * var(--fk)); background: var(--folha); color: var(--tinta);
+.fcard-baixo.fcard-caixa { display: block; padding: calc(13px * var(--fk)) calc(36px * var(--fk)) calc(15px * var(--fk)); background: var(--folha); color: var(--tinta);
   --fc-cx-bg: var(--fc-cx-bg-c); --fc-cx-tx: var(--fc-cx-tx-c); }
 [data-theme='dark'] .fcard-baixo.fcard-caixa { --fc-cx-bg: var(--fc-cx-bg-e); --fc-cx-tx: var(--fc-cx-tx-e); }
-.fcard-cx-rot { display: block; margin: 0 0 calc(8px * var(--fk)); font: 600 calc(17px * var(--fk))/1.2 var(--fonte); color: var(--tinta); }
-.fcard-caixa .fcard-cx-campo { width: 100%; height: calc(58px * var(--fk)); padding: 0 calc(18px * var(--fk));
-  border: 1px solid var(--borda2); border-radius: calc(10px * var(--fk)); background: color-mix(in srgb, var(--papel) 35%, var(--folha));
-  color: var(--tinta); caret-color: var(--tinta); font: 400 calc(18px * var(--fk))/1.3 var(--fonte); }
+.fcard-cx-rot { display: block; margin: 0 0 calc(6px * var(--fk)); font: 600 calc(14px * var(--fk))/1.2 var(--fonte); color: var(--tinta); }
+.fcard-caixa .fcard-cx-campo { width: 100%; height: calc(46px * var(--fk)); padding: 0 calc(15px * var(--fk));
+  border: 1px solid var(--borda2); border-radius: calc(9px * var(--fk)); background: color-mix(in srgb, var(--papel) 35%, var(--folha));
+  color: var(--tinta); caret-color: var(--tinta); font: 400 calc(16px * var(--fk))/1.3 var(--fonte); }
 .fcard-caixa .fcard-cx-campo::placeholder { color: var(--lapis); }
 .fcard-caixa .fcard-cx-campo:focus { outline: none; border-color: var(--fc-cx-bg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fc-cx-bg) 22%, transparent); }
-.fcard-cx-acoes { display: flex; align-items: center; gap: calc(24px * var(--fk)); margin-top: calc(12px * var(--fk)); }
-.fcard-cx-enviar { flex: none; height: calc(44px * var(--fk)); padding: 0 calc(30px * var(--fk)); border: 0; border-radius: calc(10px * var(--fk)); cursor: pointer;
-  background: var(--fc-cx-bg); color: var(--fc-cx-tx); font: 600 calc(16px * var(--fk))/1 var(--fonte); transition: opacity 160ms var(--fcard-ease); }
+.fcard-cx-acoes { display: flex; align-items: center; gap: calc(20px * var(--fk)); margin-top: calc(10px * var(--fk)); }
+.fcard-cx-enviar { flex: none; height: calc(36px * var(--fk)); padding: 0 calc(20px * var(--fk)); border: 0; border-radius: calc(9px * var(--fk)); cursor: pointer;
+  background: var(--fc-cx-bg); color: var(--fc-cx-tx); font: 600 calc(14px * var(--fk))/1 var(--fonte); transition: opacity 160ms var(--fcard-ease); }
 .fcard-cx-enviar.fcard-cx-vazio { opacity: .55; }
-.fcard-cx-pista, .fcard-cx-gab { display: inline-flex; align-items: center; gap: calc(8px * var(--fk)); padding: 0; border: 0; background: none; cursor: pointer;
-  font: 500 calc(16px * var(--fk))/1 var(--fonte); color: var(--tinta); border-radius: 6px; }
+.fcard-cx-pista, .fcard-cx-gab { display: inline-flex; align-items: center; gap: calc(6px * var(--fk)); padding: 0; border: 0; background: none; cursor: pointer;
+  font: 500 calc(14px * var(--fk))/1 var(--fonte); color: var(--tinta); border-radius: 6px; }
 .fcard-cx-pista .ic { color: var(--lapis); }
 .fcard-cx-pista:disabled { cursor: default; font-weight: 600; }
 .fcard-cx-gab { margin-left: auto; color: var(--lapis); }

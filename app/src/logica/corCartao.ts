@@ -2,7 +2,11 @@ import { contraste, hex, mistura, rgb } from './contraste';
 import type { Veredito } from './correcao';
 
 /**
- * As cores do cartão do flashcard: o cartão inteiro na cor da matéria dele (ordem do dono, 17/12/2026: "A COR DO FLASH
+ * O cartão do site é o de tom suave, um para cada tema: corSuave, mais abaixo (aprovado pelo dono em 21/12/2026). O que segue
+ * descreve corDoCartao, o cartão anterior, na principal; a tela não o usa mais, mas as regras de contraste (resultado, letra
+ * que faltou, uma cor só) continuam valendo para o cartão suave.
+ *
+ * As cores do cartão anterior: o cartão inteiro na cor da matéria dele (ordem do dono, 17/12/2026: "A COR DO FLASH
  * CARD TEM QUE SER A COR DA MATÉRIA"; aprovado na página de aprovação em 18/12/2026, com o anel do resultado). O cartão é
  * o mesmo nos dois temas. Uma cor só, em tons (dono, 18/12/2026: "o cartão precisa ter uma única cor completa. Você pode
  * usar outros tons da cor de cada matéria"): nada de tom claro de outra cor no cartão. Tudo calculado aqui a partir da
@@ -46,7 +50,7 @@ export interface CorCartao {
   faixa: string; faixaTx: string; faixaFraco: string; campo: string; campoPh: string; acao: string; acaoTx: string;
   letra: string;
   res: Record<Veredito, { f: string; g: string; ic: string; icg: string }>;
-  /** só no cartão suave (proposta de 21/12/2026): a cor do nome da matéria apagado no alto do cartão */
+  /** só no cartão suave (aprovado em 21/12/2026): a cor do nome da matéria apagado no alto do cartão */
   nome?: string;
 }
 
@@ -166,9 +170,9 @@ export function corDoCartao(principal: string, fundoClaro: string, fundoEscuro: 
 }
 
 /* ------------------------------------------------------------------------------------------------------------------
- * PROPOSTA (dono, 21/12/2026: "eu gostaria que ficasse mais suave"; CLAUDE.md, Identidade: em áreas grandes, como o
- * cartão do flashcard, um tom suave da cor da matéria, e não a principal pura e forte). Só com a chave tom=claro|medio
- * (logica/proposta.ts) até o Aprovo. O cartão continua de uma cor só, em tons da própria matéria, com o anel do
+ * APROVADO (dono, 21/12/2026: "eu gostaria que ficasse mais suave"; CLAUDE.md, Identidade: em áreas grandes, como o
+ * cartão do flashcard, um tom suave da cor da matéria, e não a principal pura e forte). É o cartão do site no tom "claro"
+ * (ui/Cartoes.tsx); o "medio" ficou só como referência da proposta. O cartão continua de uma cor só, em tons da própria matéria, com o anel do
  * resultado; muda com o tema: no claro, um tom claro da matéria com letra tinta; no escuro, um tom fundo dela com letra
  * creme. A claridade e o croma de cada tom estão em SUAVE; o nome da matéria apagado no alto, em nomeDe.
  * ------------------------------------------------------------------------------------------------------------------ */
@@ -191,7 +195,7 @@ export const TEXTO_SUAVE = 7.5;
 /** o contraste mínimo do texto apagado e do texto sobre o nome da matéria no cartão suave (AAA) */
 export const FRACO_SUAVE = 7;
 /**
- * Ajustes do dono na proposta de 21/12/2026 ("DEIXE GEOGRAFIA MAIS VERDE FOLHA. E O AZUL MAIS MATEMATICO."), só no cartão
+ * Ajustes do dono de 21/12/2026 ("DEIXE GEOGRAFIA MAIS VERDE FOLHA. E O AZUL MAIS MATEMATICO."), só no cartão
  * suave: Geografia com a principal levada do azul-petróleo para o verde (matiz OKLCH 209° → 162°, ainda longe do
  * verde-folha da Biologia, 142°); Matemática com o fundo num azul de verdade (matiz 256°: o 266° da principal, claro,
  * puxava para o lilás). Biologia na cor que o dono mandou ("cor biologia", 21/12/2026): o cartão claro é #C8EE71, um
@@ -211,6 +215,8 @@ export const AJUSTE_SUAVE: Record<string, { principal?: string; matiz?: number; 
 export function principalSuave(m: string, principal: string): string { return AJUSTE_SUAVE[m]?.principal ?? principal; }
 /** o passo de claridade entre o cartão suave e a faixa de baixo */
 export const PASSO_FAIXA_SUAVE = 0.07;
+/** o véu da etiqueta "Enter" dentro do Corrigir (o mesmo 7% de `.fcard-btn kbd`, em estilo/flashcard.css) */
+export const VEU_TECLA = 0.07;
 
 /** OKLCH: claridade, croma e matiz (graus) */
 export function lch(cor: string): [number, number, number] {
@@ -243,7 +249,7 @@ function naClaridade(de: string, para: string, alvo: number): string {
 }
 
 const cacheSuave = new Map<string, CorCartao>();
-/** As cores do cartão no tom suave da matéria (proposta de 21/12/2026), num tema. `m`: a matéria, para o ajuste de matiz
+/** As cores do cartão no tom suave da matéria (aprovado em 21/12/2026), num tema. `m`: a matéria, para o ajuste de matiz
  *  do dono (AJUSTE_SUAVE; a principal ajustada vem de principalSuave). */
 export function corSuave(principal: string, fundoClaro: string, fundoEscuro: string, tom: TomCartao, tema: TemaCartao, m = ''): CorCartao {
   const k = [principal, fundoClaro, fundoEscuro, tom, tema, m].join('|');
@@ -260,7 +266,7 @@ export function corSuave(principal: string, fundoClaro: string, fundoEscuro: str
   for (let n = 0; n < 40 && contraste(claro ? TINTA : CREME, fundo) < TEXTO_SUAVE; n++) fundo = oklch(lch(fundo)[0] + (claro ? 0.005 : -0.005), lch(fundo)[1], H);
   return montaSuave(k, principal, fundoEscuro, fundo, claro, H);
 }
-/** O nome da matéria apagado no cartão (proposta de 21/12/2026; como o "9" do Revise seus erros, na cor da matéria):
+/** O nome da matéria apagado no cartão (aprovado em 21/12/2026; como o "9" do Revise seus erros, na cor da matéria):
  *  um tom da matéria mais forte que o cartão (mais escuro no claro, mais claro no escuro), no maior passo em que o texto
  *  do cartão ainda tem FRACO_SUAVE de contraste sobre ele (a pergunta pode passar por cima). */
 function nomeDe(fundo: string, principal: string, H: number, texto: string, claro: boolean): string {
@@ -290,8 +296,10 @@ function montaSuave(k: string, principal: string, fundoEscuro: string, fundo: st
     // se assim ela quase some no cartão (Inglês no tom médio), fica um pouco mais clara que ele, rumo ao creme
     if (Math.abs(L - oklab(faixa)[0]) < 0.04) faixa = naClaridade(fundo, CREME, L + PASSO_FAIXA_SUAVE);
     const campo = mistura(CREME, 0.72, fundo);
-    // Corrigir: a principal escurecida até 4,5:1 com o creme (a ação forte, ainda na cor da matéria)
-    const acao = tomContra(principal, CREME, false, ALVO_TEXTO);
+    // Corrigir: a principal escurecida (a ação forte, ainda na cor da matéria) até a letra creme ter 4,5:1 também em cima
+    // da etiqueta "Enter", que tem um véu creme por baixo
+    let acao = tomContra(principal, CREME, false, ALVO_TEXTO);
+    for (let n = 0; n < 40 && contraste(CREME, mistura(CREME, VEU_TECLA, acao)) < ALVO_TEXTO; n++) acao = mistura('#000000', 0.02, acao);
     out = { fundo, texto, fraco: apagada(texto, fundo, FRACO_SUAVE), escuro, faixa, faixaTx: TINTA, faixaFraco: apagada(TINTA, faixa),
       campo, campoPh: apagada(TINTA, campo), acao, acaoTx: CREME, letra: letraDe(principal, texto, fundo), res,
       nome: nomeDe(fundo, principal, H, texto, true) };
