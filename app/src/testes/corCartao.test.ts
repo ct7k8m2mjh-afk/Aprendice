@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { MATERIAS } from '../dados/materias';
 import { contraste, mistura } from '../logica/contraste';
-import { AJUSTE_SUAVE, CLARIDADE, corDoCartao, corSuave, croma, FRACO_SUAVE, lch, oklch, principalSuave, TEXTO_SUAVE, CROMA_MIN, CREME, CREME_NA_FAIXA, distancia, LONGE_DO_TEXTO, oklab, PASSO_FAIXA, TINTA } from '../logica/corCartao';
+import { AJUSTE_SUAVE, CLARIDADE, corDoCartao, corSuave, croma, FRACO_SUAVE, lch, oklch, principalSuave, TEXTO_SUAVE, CROMA_MIN, CREME, CREME_NA_FAIXA, distancia, LONGE_DO_TEXTO, oklab, PASSO_FAIXA, TINTA, VEU_TECLA } from '../logica/corCartao';
 
 /** a tabela calculada (cor da matéria · texto do cartão · faixa de baixo · campo · letra que faltou) */
 const TABELA: Record<string, { p: string; tx: 'creme' | 'tinta'; faixa: string; campo: string; letra: string }> = {
@@ -96,6 +96,7 @@ describe('cartão no tom suave da matéria (aprovado em 21/12/2026)', () => {
       expect(difMatiz(matiz(c.nome!), matiz(c.fundo))).toBeLessThan(25);
       for (const [a, b] of [[c.texto, c.fundo], [c.fraco, c.fundo], [c.faixaTx, c.faixa], [c.faixaFraco, c.faixa], [c.campoPh, c.campo], [c.acaoTx, c.acao], [c.faixaTx, c.campo]])
         expect(contraste(a, b), `${a} sobre ${b}`).toBeGreaterThanOrEqual(4.5);
+      expect(contraste(c.acaoTx, mistura(c.acaoTx, VEU_TECLA, c.acao)), 'a etiqueta Enter').toBeGreaterThanOrEqual(4.5);
       expect(contraste(c.letra, c.fundo)).toBeGreaterThanOrEqual(3);
       for (const r of Object.values(c.res)) expect(contraste(r.f, c.fundo)).toBeGreaterThanOrEqual(3);
       // suave: no tema claro, mais claro que a principal; no escuro, mais fundo que ela (ou igual, se ela já é funda)

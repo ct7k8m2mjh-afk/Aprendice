@@ -692,7 +692,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     <div className={'fcard-area' + (saindo ? ' fcard-saindo' : '')}>
       <div className={'fcard-mesa' + (proximos.length ? '' : ' fcard-sem-pilha')}>
         <article ref={art} aria-labelledby={'fcard-p-' + c.id}
-          className={'fcard fcard-tom fcard-com-nome' + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
+          className={'fcard fcard-tom fcard-com-nome' + (prop.contorno ? ' fcard-contorno' : '') + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
           style={estiloCm}
           onAnimationEnd={(e) => { if (saindo && e.target === e.currentTarget) nota1(); }}>
           <i className="fcard-fio" aria-hidden />

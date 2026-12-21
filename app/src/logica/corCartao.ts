@@ -2,7 +2,11 @@ import { contraste, hex, mistura, rgb } from './contraste';
 import type { Veredito } from './correcao';
 
 /**
- * As cores do cartão do flashcard: o cartão inteiro na cor da matéria dele (ordem do dono, 17/12/2026: "A COR DO FLASH
+ * O cartão do site é o de tom suave, um para cada tema: corSuave, mais abaixo (aprovado pelo dono em 21/12/2026). O que segue
+ * descreve corDoCartao, o cartão anterior, na principal; a tela não o usa mais, mas as regras de contraste (resultado, letra
+ * que faltou, uma cor só) continuam valendo para o cartão suave.
+ *
+ * As cores do cartão anterior: o cartão inteiro na cor da matéria dele (ordem do dono, 17/12/2026: "A COR DO FLASH
  * CARD TEM QUE SER A COR DA MATÉRIA"; aprovado na página de aprovação em 18/12/2026, com o anel do resultado). O cartão é
  * o mesmo nos dois temas. Uma cor só, em tons (dono, 18/12/2026: "o cartão precisa ter uma única cor completa. Você pode
  * usar outros tons da cor de cada matéria"): nada de tom claro de outra cor no cartão. Tudo calculado aqui a partir da
@@ -211,6 +215,8 @@ export const AJUSTE_SUAVE: Record<string, { principal?: string; matiz?: number; 
 export function principalSuave(m: string, principal: string): string { return AJUSTE_SUAVE[m]?.principal ?? principal; }
 /** o passo de claridade entre o cartão suave e a faixa de baixo */
 export const PASSO_FAIXA_SUAVE = 0.07;
+/** o véu da etiqueta "Enter" dentro do Corrigir (o mesmo 7% de `.fcard-btn kbd`, em estilo/flashcard.css) */
+export const VEU_TECLA = 0.07;
 
 /** OKLCH: claridade, croma e matiz (graus) */
 export function lch(cor: string): [number, number, number] {
@@ -290,8 +296,10 @@ function montaSuave(k: string, principal: string, fundoEscuro: string, fundo: st
     // se assim ela quase some no cartão (Inglês no tom médio), fica um pouco mais clara que ele, rumo ao creme
     if (Math.abs(L - oklab(faixa)[0]) < 0.04) faixa = naClaridade(fundo, CREME, L + PASSO_FAIXA_SUAVE);
     const campo = mistura(CREME, 0.72, fundo);
-    // Corrigir: a principal escurecida até 4,5:1 com o creme (a ação forte, ainda na cor da matéria)
-    const acao = tomContra(principal, CREME, false, ALVO_TEXTO);
+    // Corrigir: a principal escurecida (a ação forte, ainda na cor da matéria) até a letra creme ter 4,5:1 também em cima
+    // da etiqueta "Enter", que tem um véu creme por baixo
+    let acao = tomContra(principal, CREME, false, ALVO_TEXTO);
+    for (let n = 0; n < 40 && contraste(CREME, mistura(CREME, VEU_TECLA, acao)) < ALVO_TEXTO; n++) acao = mistura('#000000', 0.02, acao);
     out = { fundo, texto, fraco: apagada(texto, fundo, FRACO_SUAVE), escuro, faixa, faixaTx: TINTA, faixaFraco: apagada(TINTA, faixa),
       campo, campoPh: apagada(TINTA, campo), acao, acaoTx: CREME, letra: letraDe(principal, texto, fundo), res,
       nome: nomeDe(fundo, principal, H, texto, true) };

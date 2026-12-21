@@ -137,12 +137,11 @@
 .fcard-frente .fcard-fio { display: none; }
 /* o nome da matéria apagado no canto de cima à esquerda, pequeno e inteiro, na cor da matéria (aprovado pelo dono em
    21/12/2026: "o A porém menor ainda", depois de "muito grande e atrapalhando a leitura"; --fc-nome: logica/corCartao.ts,
-   nomeDe), se desfazendo para a direita. A pergunta e o resultado descem o bastante para nunca passar por cima dele.
+   nomeDe). A pergunta e o resultado descem o bastante para nunca passar por cima dele.
    Linha de 1,35: a caixa corta o que sobra, e com menos que isso a perna do "g" sumia. */
 .fcard-nome { position: absolute; z-index: -1; top: calc(11px * var(--fk)); left: calc(30px * var(--fk)); right: calc(30px * var(--fk)); overflow: hidden; margin: 0;
   pointer-events: none; user-select: none; font: 800 calc(20px * var(--fk))/1.35 var(--titulo); letter-spacing: -0.02em; white-space: nowrap;
-  color: var(--fc-nome, color-mix(in srgb, var(--fc-tx) 12%, var(--fc-bg)));
-  -webkit-mask-image: linear-gradient(to right, #000 30%, transparent 100%); mask-image: linear-gradient(to right, #000 30%, transparent 100%); }
+  color: var(--fc-nome, color-mix(in srgb, var(--fc-tx) 12%, var(--fc-bg))); }
 .fcard-com-nome .fcard-topo { padding-top: calc(40px * var(--fk)); }
 .fcard-com-nome .fcard-res { padding-top: calc(46px * var(--fk)); }
 
@@ -159,8 +158,8 @@
 .fcard-perg.fcard-perg-uma { white-space: nowrap; text-wrap: nowrap; }
 .fcard-perg.fcard-perg-med { text-wrap: wrap; }
 /* a faixa de baixo: um tom mais fundo da mesma matéria (nunca um tom claro de outra cor: o cartão é uma cor só, em tons;
-   dono, 18/12/2026). Tudo nela é creme: o campo num tom ainda mais fundo da matéria, com letra creme; Corrigir creme
-   com a letra no fundo suave escuro da matéria; Não sei com contorno creme */
+   dono, 18/12/2026). No claro a letra é tinta, o campo um creme tingido e o Corrigir a principal escurecida com letra
+   creme; no escuro tudo é creme e o Corrigir é creme com a letra no fundo suave escuro (21/12/2026) */
 .fcard-baixo { display: flex; align-items: center; gap: calc(12px * var(--fk)); padding: calc(20px * var(--fk)) calc(36px * var(--fk)) calc(22px * var(--fk));
   background: var(--fc-faixa); color: var(--fc-faixa-tx); }
 .fcard-linha { flex: 1 1 auto; min-width: 0; height: calc(54px * var(--fk)); display: block; margin: 0; border: 1.5px solid color-mix(in srgb, var(--fc-faixa-tx) 40%, transparent); border-radius: calc(14px * var(--fk));
@@ -173,7 +172,7 @@
   transition: transform 160ms var(--fcard-ease), box-shadow 160ms var(--fcard-ease); }
 .fcard-btn.fcard-sec { padding: 0 calc(24px * var(--fk)); background: transparent; color: var(--fc-faixa-tx); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fc-faixa-tx) 60%, transparent); }
 .fcard-btn:active { transform: translateY(1px) scale(.98); }
-/* o foco do teclado na faixa de baixo (Corrigir, Não sei, Sim, Não): contorno creme (≥ 5:1 sobre todas as faixas) */
+/* o foco do teclado na faixa de baixo (Corrigir, Não sei, Sim, Não): contorno na letra da faixa (≥ 5:1 sobre todas) */
 .fcard-btn:focus-visible, .fcard-curt button:focus-visible { outline: 2px solid var(--fc-faixa-tx); outline-offset: 2px; }
 .fcard-revise:focus-visible { outline: 2px solid var(--fc-tx); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .fcard-btn:hover { box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .65); } .fcard-btn.fcard-sec:hover { box-shadow: inset 0 0 0 1.5px var(--fc-faixa-tx); } }
@@ -190,6 +189,10 @@
    Ao entrar, uma caneta larga e irregular varre o desenho em zigue-zague e ele aparece por onde ela passa: o traço da
    máscara (.fcard-d2-pena) é desenhado por stroke-dashoffset em 1,6 s (ui/Desenho2D.tsx) */
 .fcard-d2 { position: absolute; left: 0; top: calc(4px * var(--fk)); width: 100%; height: calc(100% - 8px * var(--fk)); display: block; }
+/* PROPOSTA de 21/12/2026 (chave contorno=1): no tema escuro, um contorno claro e fino em volta do desenho; o traço escuro
+   dele quase some no cartão escuro (1,06 a 1,17:1). Medidas na escala do desenho (viewBox). */
+[data-theme='dark'] .fcard-contorno .fcard-d2 image { --k: color-mix(in srgb, #FCFAF5 82%, var(--fc-bg));
+  filter: drop-shadow(1.7px 0 0 var(--k)) drop-shadow(-1.7px 0 0 var(--k)) drop-shadow(0 1.7px 0 var(--k)) drop-shadow(0 -1.7px 0 var(--k)); }
 .fcard-d2-pena { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
 .fcard-d2-anima .fcard-d2-pena { stroke-dashoffset: 1; animation: fcard-d2-pena var(--pena-t, 1.6s) var(--pena-a, .15s) cubic-bezier(.32, .06, .55, .97) forwards; }
 .fcard-d2-espera .fcard-d2-pena { animation-play-state: paused; }
