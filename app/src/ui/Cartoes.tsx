@@ -1,16 +1,15 @@
-import { Fragment, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Completar, Flashcard, MateriaId } from '../dados/tipos';
 import { confereCompletarDet, criaCorretor, type Correcao, type Veredito } from '../logica/correcao';
 import type { Grafia } from '../logica/grafia';
 import { agendaDe, quandoVolta } from '../logica/revisao';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
-import { EH_PREVIA, urlArteMateria, urlFlashImg } from '../dados/conteudo';
+import { EH_PREVIA, urlFlashImg } from '../dados/conteudo';
 import { MATERIAS, materia as infoMateria } from '../dados/materias';
-import { ARTE_NO_LUGAR, DESENHOS_2D, DESENHOS_FLASH, urlDesenhoFlash, type FundoDesenho as FundoDesenhoTipo } from '../dados/ilustracoesFlash';
-import { Desenho2D, useDesenho2D, useProposta } from './Desenho2D';
+import { DESENHOS_2D } from '../dados/ilustracoesFlash';
+import { Desenho2D, useDesenho2D } from './Desenho2D';
 import { corDoCartao } from '../logica/corCartao';
-import type { LugarDesenho } from '../logica/proposta';
 import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { partesFracao } from '../logica/fracao';
@@ -97,12 +96,15 @@ export function CompletarView(p: Parameters<typeof CompletarCartao>[0]) {
 
 /* ============================================================================================================
    O cartão do flashcard (modelo "Camadas", aprovado pelo dono em 16/12/2026), na cor da matéria dele, em tons dela
-   (18/12/2026; logica/corCartao.ts). Cartão liso: na frente, o desenho, a pergunta e, na faixa de baixo (um tom mais
-   fundo da matéria), o campo de uma linha, Corrigir e Não sei; na correção, o resultado com cor (verde, âmbar ou
-   vermelho: faixa do alto, anel e círculo do ícone), a palavra certa grande, "Revise este conteúdo" (quando não acertou)
-   e "Curtiu este cartão?" na faixa de baixo; à direita da palavra certa, dentro do cartão, o botão do próximo (círculo
-   com a seta desenhada, aprovado em 18/12/2026) com "Volta …" embaixo. Fora do cartão: a linha "Próximo: <matéria>" e
-   "+N cartões". Classes com o prefixo fcard- (flashcard.css).
+   (18/12/2026; logica/corCartao.ts). Cartão liso, com o texto CENTRALIZADO (20/12/2026). Na frente, a pergunta em linhas
+   equilibradas (sem palavra sozinha na última; ajustaPergunta) e, embaixo dela, centralizado e menor, o desenho 2D do
+   cartão (sem fundo, revelado por uma caneta; ui/Desenho2D.tsx) ou, no cartão com imagem, a figura da pergunta; cartão
+   sem desenho, só a pergunta. Na faixa de baixo (um tom mais fundo da matéria), o campo de uma linha, Corrigir e Não sei.
+   Na correção o desenho e a figura saem: o resultado com cor (verde, âmbar ou vermelho: faixa do alto, anel e círculo do
+   ícone), a palavra certa grande, "Revise este conteúdo" (quando não acertou) e "Curtiu este cartão?" na faixa de baixo;
+   à direita da palavra certa, dentro do cartão, o botão do próximo (círculo com a seta desenhada, aprovado em
+   18/12/2026) com "Volta …" embaixo. Fora do cartão: a linha "Próximo: <matéria>" e "+N cartões". Classes com o prefixo
+   fcard- (flashcard.css).
    ============================================================================================================ */
 
 const VEREDITO_TXT: Record<Veredito, string> = { certo: 'Você acertou', quase: 'Foi quase', errado: 'Você errou' };
@@ -214,105 +216,230 @@ function redesenhaSeta(b: HTMLElement) {
   ], o);
 }
 
-/** A faixa da frente encolhe quando a pergunta é longa: a frente e a pilha cabem na altura da janela, sem rolagem
- *  (1440 × 900 e 1280 × 800). A faixa ganha um --fk próprio, menor: a figura da pergunta (cartão com imagem) e o desenho
- *  diminuem juntos com ela, sem recorte, centrados; até metade do tamanho aprovado.
- *  Proposta lay (logica/proposta.ts): em "b" (desenho ao lado da pergunta) encolher o desenho só ganha o que ele tem a mais
- *  de altura que a pergunta; em "c" (desenho no canto, fora do fluxo) quem ocupa altura é a reserva em cima e embaixo da
- *  pergunta, do tamanho do desenho: as duas e o desenho encolhem juntos (--fcd no topo do cartão), até a metade. */
+/** Uma palavra da pergunta medida com o h2 numa linha só, em px do layout a partir da borda esquerda do h2 (sem a escala
+ *  da animação de entrada do cartão): l e r são as bordas dela; pedacos, o texto (Range) e os elementos que a formam, para
+ *  pôr a quebra antes dela e contar e conferir as linhas na tela. */
+export interface PalavraMedida { l: number; r: number; pedacos?: (Range | Element)[]; t?: string }
+/** espaço em que a linha pode quebrar (o espaço que não quebra, U+00A0, U+2007 e U+202F, fica dentro da palavra) */
+const ESPACO = ' \\t\\n\\r\\f\\u1680\\u2000-\\u2006\\u2008-\\u200a\\u205f\\u3000';
+const PEDACOS = new RegExp(`[${ESPACO}]+|[^${ESPACO}]+`, 'g');
+const EH_ESPACO = new RegExp(`^[${ESPACO}]`);
+/** sinal de conta sozinho entre espaços ("b² − 4ac", "A + B → C"): fica na mesma linha das duas palavras vizinhas
+ *  (revisão de 21/12/2026: "b²" numa linha e "− 4ac" na outra parecia um termo negativo) */
+const SINAL = /^[−\-+×÷=⇌⇄→←↔·±∓<>≤≥≠≈≅∝]+$/;
+/** artigo: a linha que termina nele separa o artigo do nome; entre quebras parecidas, fica a que evita isso */
+const ARTIGO = /^(o|a|os|as|um|uma|uns|umas)$/i;
+
+/** As palavras da pergunta, na ordem do texto, medidas com o h2 numa linha só (classe fcard-perg-uma, posta e tirada
+ *  aqui). Palavra é o que não tem espaço que quebra no meio ("pré-Estado" e "but-2-eno" são uma palavra só); o que o
+ *  navegador não quebra (o que já não quebra na pergunta, como "quadrado = soma" num .nq ou a conta num .mt; fração;
+ *  índice; inline-block) é um pedaço só; o texto só para o leitor de tela (.sr) fica de fora. */
+export function palavrasDe(h: HTMLElement): PalavraMedida[] {
+  // o que não quebra, visto na pergunta como ela é (com a classe de medida tudo herdaria o nowrap)
+  const atomos = new Set<Element>();
+  const fora = new Set<Element>();
+  h.querySelectorAll('*').forEach((e) => {
+    const cs = getComputedStyle(e);
+    if (cs.display === 'none' || e.classList.contains('sr') || cs.position === 'absolute' || cs.position === 'fixed') fora.add(e);
+    else if (/nowrap|pre/.test(cs.whiteSpace) || (cs as CSSStyleDeclaration & { textWrapMode?: string }).textWrapMode === 'nowrap'
+      || cs.display.startsWith('inline-') || e.tagName === 'SUB' || e.tagName === 'SUP' || e.classList.contains('frac')) atomos.add(e);
+  });
+  h.classList.add('fcard-perg-uma');
+  // a escala da animação do cartão (fcard-entra, fcard-sobepilha) sai da conta: tudo em px do layout
+  const hb = h.getBoundingClientRect();
+  const k = h.offsetWidth > 0 && hb.width > 0 ? hb.width / h.offsetWidth : 1;
+  const x = (v: number) => (v - hb.left) / k;
+  const out: Required<PalavraMedida>[] = [];
+  let junta = false; // o pedaço seguinte cola no anterior (nenhum espaço entre eles)
+  let cola = false; // o pedaço anterior é um sinal de conta: o seguinte cola nele, mesmo com espaço no meio
+  let espaco = false; // houve espaço desde o último pedaço (só para o texto da palavra, t)
+  const poe = (pd: Range | Element, b: DOMRect, t: string) => {
+    const u = out[out.length - 1];
+    if (junta && u) { u.r = x(b.right); u.pedacos.push(pd); u.t += (espaco ? ' ' : '') + t; }
+    else out.push({ l: x(b.left), r: x(b.right), pedacos: [pd], t });
+    junta = true; espaco = false;
+  };
+  const anda = (n: Node) => {
+    if (n.nodeType === Node.TEXT_NODE) {
+      const t = n.nodeValue || '';
+      PEDACOS.lastIndex = 0;
+      for (let m = PEDACOS.exec(t); m; m = PEDACOS.exec(t)) {
+        const rg = document.createRange();
+        rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+        if (EH_ESPACO.test(m[0])) { espaco = true; if (!cola) junta = false; continue; }
+        const b = rg.getBoundingClientRect();
+        if (b.width <= 0) continue;
+        // o sinal de conta cola nas duas vizinhas; a barra do verso ("… heroico / De um …") cola só na anterior
+        const sinal = SINAL.test(m[0]);
+        if ((sinal || m[0] === '/') && out.length) junta = true;
+        poe(rg, b, m[0]);
+        cola = sinal;
+      }
+      return;
+    }
+    if (!(n instanceof Element) || fora.has(n)) return;
+    if (atomos.has(n)) {
+      const b = n.getBoundingClientRect();
+      if (b.width > 0) { poe(n, b, n.textContent || ''); cola = false; }
+      return;
+    }
+    n.childNodes.forEach(anda);
+  };
+  h.childNodes.forEach(anda);
+  h.classList.remove('fcard-perg-uma');
+  return out;
+}
+
+/** As quebras da pergunta em n linhas, da melhor para a pior (no máximo `quantas`): a palavra nunca se parte, cada linha
+ *  cabe na largura larg (a conferência na tela pega o que passar por arredondamento) e a última leva pelo menos duas
+ *  palavras; melhor = larguras mais parecidas (a diferença entre a linha mais larga e a mais curta, sobre a mais larga;
+ *  cada linha que termina em artigo soma 0,03), no empate a mais estreita. Cada quebra é a lista das linhas (os índices
+ *  das palavras). Vazio quando nenhuma serve. */
+export function quebrasEm(ps: PalavraMedida[], larg: number, n: number, quantas = 3): { linhas: number[][]; dif: number }[] {
+  if (n < 2 || ps.length < n + 1) return [];
+  const lw = (i: number, j: number) => ps[j].r - ps[i].l;
+  const todas: { linhas: number[][]; dif: number; max: number; nota: number }[] = [];
+  const cortes: number[] = []; // início de cada linha depois da primeira
+  const anda = (ini: number, resta: number) => {
+    if (resta === 1) {
+      if (ps.length - ini < 2 || lw(ini, ps.length - 1) > larg) return;
+      const inis = [0, ...cortes];
+      const linhas = inis.map((a, q) => Array.from({ length: (q + 1 < inis.length ? inis[q + 1] : ps.length) - a }, (_, z) => a + z));
+      const ws = linhas.map((l) => lw(l[0], l[l.length - 1]));
+      const max = Math.max(...ws);
+      const dif = (max - Math.min(...ws)) / max;
+      // cada linha que termina em artigo pesa como 3 pontos de diferença: só desempata quebras quase iguais (as linhas
+      // alinhadas, pedido do dono, vêm antes; em "…se chama o / segmento…" a outra quebra é 8 pontos pior e o artigo fica)
+      const artigos = linhas.slice(0, -1).filter((l) => ARTIGO.test(ps[l[l.length - 1]].t || '')).length;
+      todas.push({ linhas, dif, max, nota: dif + 0.03 * artigos });
+      return;
+    }
+    for (let j = ini; j < ps.length - resta && lw(ini, j) <= larg; j++) { cortes.push(j + 1); anda(j + 1, resta - 1); cortes.pop(); }
+  };
+  anda(0, n);
+  todas.sort((a, b) => a.nota - b.nota || a.max - b.max);
+  return todas.slice(0, quantas).map(({ linhas, dif }) => ({ linhas, dif }));
+}
+
+/** O meio da altura de cada pedaço de uma palavra na tela (uma por linha em que ela aparece). */
+const meios = (pd: Range | Element) => [...pd.getClientRects()].filter((r) => r.width > 0).map((r) => (r.top + r.bottom) / 2);
+
+/** Quantas linhas a pergunta tem na tela agora. */
+function linhasNaTela(ps: PalavraMedida[], lh: number): number {
+  const ys = ps.flatMap((p) => (p.pedacos || []).flatMap(meios)).sort((a, b) => a - b);
+  let n = 0, ult = -Infinity;
+  for (const y of ys) if (y - ult >= lh / 2) { n++; ult = y; }
+  return n;
+}
+
+/** A quebra na tela é a escolhida? Cada palavra inteira numa linha só, e cada linha nova começa logo embaixo da
+ *  anterior (nem na mesma linha, nem com uma linha vazia no meio). */
+function quebraConfere(ps: PalavraMedida[], linhas: number[][], lh: number): boolean {
+  let antes = -Infinity;
+  for (const l of linhas) {
+    let ref: number | null = null;
+    for (const i of l) for (const pd of ps[i].pedacos || []) for (const y of meios(pd)) {
+      if (ref === null) ref = y;
+      else if (Math.abs(y - ref) > lh / 2) return false;
+    }
+    if (ref === null || ref - antes < lh / 2 || (antes > -Infinity && ref - antes > lh * 1.5)) return false;
+    antes = ref;
+  }
+  return true;
+}
+
+/** As quebras de linha postas na pergunta (o <br> e, quando ele entrou no meio de um texto, as duas metades). */
+const quebrasPostas = new WeakMap<HTMLElement, { br: HTMLBRElement; a?: Text; b?: Text }[]>();
+function tiraQuebras(h: HTMLElement) {
+  for (const { br, a, b } of (quebrasPostas.get(h) || []).reverse()) {
+    br.remove();
+    if (a && b) { a.appendData(b.data); b.remove(); }
+  }
+  quebrasPostas.delete(h);
+  // alguma que a lista não conhece (o módulo recarregado no desenvolvimento): sai também; o texto partido fica igual na tela
+  h.querySelectorAll('br[data-fcard-quebra]').forEach((br) => br.remove());
+  h.classList.remove('fcard-perg-med');
+}
+/** Põe um <br> logo antes da palavra (no começo do texto ou do elemento dela). */
+function quebraAntes(h: HTMLElement, p: PalavraMedida) {
+  const pd = p.pedacos?.[0];
+  if (!pd) return;
+  const br = document.createElement('br');
+  br.setAttribute('data-fcard-quebra', '');
+  const lista = quebrasPostas.get(h) || [];
+  if (pd instanceof Range) {
+    const t = pd.startContainer as Text;
+    if (pd.startOffset > 0) {
+      const b = t.splitText(pd.startOffset);
+      t.parentNode!.insertBefore(br, b);
+      lista.push({ br, a: t, b });
+    } else { t.parentNode!.insertBefore(br, t); lista.push({ br }); }
+  } else { pd.parentNode!.insertBefore(br, pd); lista.push({ br }); }
+  quebrasPostas.set(h, lista);
+}
+
+/** As linhas da pergunta equilibradas (dono, 20/12/2026: "as linhas precisam ficar alinhadas" e "não faça uma nova linha
+ *  para por apenas uma palavra"). O CSS já equilibra (text-wrap: balance) e é o que fica quando a medida não serve; aqui,
+ *  medindo as palavras, a pergunta de duas ou mais linhas mantém o número de linhas que tem na largura cheia e ganha a
+ *  quebra de quebrasEm (larguras mais parecidas, sem partir palavra, pelo menos duas palavras na última), posta com um
+ *  <br> entre as linhas (o texto não muda; cada linha centrada; fonte, tamanho e largura do bloco os de sempre). A quebra
+ *  é conferida na tela; se não sair como a escolhida, as quebras saem e fica o balance. O h2 tem key = id do cartão, então
+ *  o React nunca reaproveita um texto que levou quebra. */
+export function ajustaPergunta(h: HTMLElement) {
+  tiraQuebras(h);
+  const larg = h.clientWidth;
+  if (!larg || typeof document.createRange !== 'function') return;
+  let ps = palavrasDe(h);
+  const k = h.offsetWidth > 0 ? h.getBoundingClientRect().width / h.offsetWidth || 1 : 1;
+  const lh = (parseFloat(getComputedStyle(h).lineHeight) || 40) * k;
+  let tentou = false;
+  for (const q of quebrasEm(ps, larg, linhasNaTela(ps, lh))) {
+    if (tentou) ps = palavrasDe(h); // a tentativa anterior juntou de novo os textos partidos: mede outra vez
+    tentou = true;
+    // do fim para o começo: as quebras postas não mexem nos pedaços das palavras de antes
+    for (let z = q.linhas.length - 1; z > 0; z--) quebraAntes(h, ps[q.linhas[z][0]]);
+    h.classList.add('fcard-perg-med');
+    if (quebraConfere(ps, q.linhas, lh)) return;
+    tiraQuebras(h);
+  }
+}
+
+/** A faixa da frente (o desenho ou a figura embaixo da pergunta) encolhe quando a pergunta é longa: a frente e a pilha
+ *  cabem na altura da janela, sem rolagem (1440 × 900 e 1280 × 800). A faixa ganha um --fk próprio, menor: o desenho e a
+ *  figura diminuem junto com ela, sem recorte, centrados; até metade do tamanho aprovado. */
 export function ajustaFaixa(art: HTMLElement) {
   const faixa = art.querySelector<HTMLElement>('.fcard-faixa');
   const mesa = art.parentElement;
   if (!faixa || !mesa) return;
-  const topo = faixa.parentElement;
   faixa.style.removeProperty('--fk');
-  topo?.style.removeProperty('--fcd');
   const fk = parseFloat(getComputedStyle(art).getPropertyValue('--fk')) || 1;
   const nat = faixa.offsetHeight;
   const cont = art.closest<HTMLElement>('.conteudo');
   const pe = Math.min(24, cont ? parseFloat(getComputedStyle(cont).paddingBottom) || 0 : 0);
-  let falta = Math.ceil(mesa.getBoundingClientRect().bottom + scrollY + pe - innerHeight);
+  const falta = Math.ceil(mesa.getBoundingClientRect().bottom + scrollY + pe - innerHeight);
   if (falta <= 0 || nat <= 0) return;
-  if (art.classList.contains('fcard-lay-c') && topo) {
-    const cs = getComputedStyle(topo);
-    const res = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-    if (res > 0) topo.style.setProperty('--fcd', String(+Math.max(0.5, (res - falta) / res).toFixed(4)));
-    return;
-  }
-  if (art.classList.contains('fcard-lay-b')) {
-    const sobra = nat - (art.querySelector<HTMLElement>('.fcard-perg')?.offsetHeight ?? 0);
-    if (sobra <= 0) return;
-    falta = Math.min(falta, sobra);
-  }
   faixa.style.setProperty('--fk', String(+(fk * Math.max(0.5, (nat - falta) / nat)).toFixed(4)));
 }
 
-/** padrão fino atrás do desenho (na cor do texto do cartão, bem apagado): água, íons, lago, ou os raios da luz */
-function FundoDesenho({ tipo }: { tipo: FundoDesenhoTipo }) {
-  const id = 'fcard-pt-' + useId().replace(/[^a-zA-Z0-9]/g, '');
-  let corpo: ReactNode;
-  if (tipo === 'luz') {
-    let d = '';
-    for (let i = 0; i < 15; i++) {
-      const a = ((150 + i * 9) * Math.PI) / 180;
-      d += `M${(560 + Math.cos(a) * 90).toFixed(1)} ${(64 + Math.sin(a) * 90).toFixed(1)}L${(560 + Math.cos(a) * 640).toFixed(1)} ${(64 + Math.sin(a) * 640).toFixed(1)}`;
-    }
-    corpo = <path d={d} fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" />;
-  } else {
-    const p = tipo === 'agua'
-      ? <pattern id={id} width={56} height={22} patternUnits="userSpaceOnUse"><path d="M0 11c7-6 21-6 28 0s21 6 28 0" fill="none" stroke="currentColor" strokeWidth={1.4} /></pattern>
-      : tipo === 'ions'
-        ? <pattern id={id} width={34} height={34} patternUnits="userSpaceOnUse"><circle cx={8} cy={8} r={2.6} fill="currentColor" /><circle cx={25} cy={25} r={1.6} fill="currentColor" /></pattern>
-        : <pattern id={id} width={64} height={30} patternUnits="userSpaceOnUse"><path d="M6 20q12-9 24 0M38 8q10-7 20 0" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" /></pattern>;
-    corpo = <><defs>{p}</defs><rect width="100%" height="100%" fill={`url(#${id})`} /></>;
-  }
-  return <svg className="fcard-motivo" viewBox="0 0 848 196" preserveAspectRatio="xMidYMid slice" aria-hidden>{corpo}</svg>;
-}
-
-/** O desenho do cartão sobre o fundo discreto: na faixa da frente ou na miniatura da correção. Sem desenho, a arte da
- *  matéria no mesmo lugar, com o mesmo fundo (nunca uma faixa vazia). */
-function Palco({ m, c, modo, lay }: { m: MateriaId; c: Flashcard; modo: 'faixa' | 'mini'; lay?: LugarDesenho }) {
-  // PROPOSTA "des=2d" (logica/proposta.ts): o desenho (WebP sem fundo) direto sobre a cor do cartão, sem painel, brilho,
-  // mancha ou papel; na frente, revelado por uma caneta ao entrar; na miniatura da correção, parado.
-  // Cartão ainda sem desenho 2D (ou a imagem falhou): nada no lugar (a pergunta sobe), nunca o ícone 3D sobre o cartão.
-  // Com lay (o lugar do desenho): "a" embaixo da pergunta e, na correção, some (a resposta é o foco); "b" ao lado da
-  // pergunta e, na correção, a miniatura ao lado do resultado; "c" pequeno no canto de cima, onde fica também na correção.
-  const com2d = useProposta().des === '2d';
-  const d2 = com2d ? DESENHOS_2D[c.id] : undefined;
+/** Embaixo da pergunta, na frente: a figura do cartão com imagem (faz parte da pergunta, inteira, sem recorte) ou o
+ *  desenho 2D do cartão (sem fundo, direto sobre a cor do cartão; na entrada, revelado por uma caneta). Cartão sem
+ *  nenhum dos dois (ou a imagem do desenho falhou): nada, e a pergunta fica sozinha (nunca uma faixa vazia nem a arte
+ *  da matéria). Na correção, nada (a resposta é o foco). */
+function Palco({ m, c }: { m: MateriaId; c: Flashcard }) {
+  const fig = c.img && !EH_PREVIA ? urlFlashImg(m, c.img) : null;
+  const d2 = fig ? undefined : DESENHOS_2D[c.id];
   const dados2 = useDesenho2D(d2 ? c.id : null);
-  if (com2d && (!d2 || dados2 === null)) return null;
-  if (d2) {
-    if (modo === 'mini' && lay === 'a') return null;
-    return (
-      <figure className={'fcard-palco fcard-' + modo + ' fcard-2d'} aria-hidden={modo === 'mini' || !dados2 || undefined}>
-        {dados2 && <Desenho2D key={dados2.src} dados={dados2} alt={modo === 'faixa' ? d2.alt : undefined} anima={modo === 'faixa' && !reduzMovimento()} semente={c.id} aDireita={modo !== 'faixa'} noCanto={lay === 'c'} />}
-      </figure>
-    );
-  }
-  const d = DESENHOS_FLASH[c.id];
-  // cartão "com imagem" (flash_img): a figura faz parte da pergunta e ocupa a faixa inteira, sem recorte
-  const fig = !d && c.img && !EH_PREVIA ? urlFlashImg(m, c.img) : null;
   if (fig) {
     return (
-      <figure className={'fcard-palco fcard-' + modo + ' fcard-comfig'} aria-hidden={modo === 'mini' || undefined}>
-        <i className="fcard-brilho" />
-        <img className="fcard-fig" src={fig} alt={modo === 'mini' ? '' : 'Figura da pergunta' + (c.credito ? ` (${c.credito})` : '')} decoding="async" draggable={false} />
+      <figure className="fcard-faixa fcard-comfig">
+        <img className="fcard-fig" src={fig} alt={'Figura da pergunta' + (c.credito ? ` (${c.credito})` : '')} decoding="async" draggable={false} />
       </figure>
     );
   }
-  const q = d || ARTE_NO_LUGAR;
-  const src = d ? urlDesenhoFlash(d.arquivo) : urlArteMateria(m);
-  const [l, t, w] = modo === 'mini' ? q.m : q.f;
-  const k = (v: number) => `calc(${v}px * var(--fk))`;
-  const x = (v: number) => (modo === 'mini' ? k(v) : `calc(50% - ${424 - v}px * var(--fk))`);
-  const s = modo === 'faixa' ? d?.s : undefined;
-  const mudo = modo === 'mini' || !d;
+  if (!d2 || dados2 === null) return null;
   return (
-    <figure className={'fcard-palco fcard-' + modo + (d ? '' : ' fcard-arte')} aria-hidden={mudo || undefined}>
-      <i className="fcard-brilho" /><i className="fcard-mancha fcard-m1" /><i className="fcard-mancha fcard-m2" />
-      {modo === 'faixa' && d?.fundo && <FundoDesenho tipo={d.fundo} />}
-      {s && <i className="fcard-sombra" style={{ left: x(s[0] - s[2] / 2), top: k(s[1] - 7), width: k(s[2]) }} />}
-      {src && <img className="fcard-des" src={src} alt={mudo ? '' : d!.alt} style={{ left: x(l), top: k(t), width: k(w) }} decoding="async" draggable={false} />}
+    <figure className="fcard-faixa fcard-2d" aria-hidden={!dados2 || undefined}>
+      {dados2 && <Desenho2D key={dados2.src} dados={dados2} alt={d2.alt} anima={!reduzMovimento()} semente={c.id} />}
     </figure>
   );
 }
@@ -338,8 +465,6 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
   rotuloProximo?: string;
 }) {
   const s = useMateriaEstado(m);
-  // PROPOSTA "lay" (só com des=2d; logica/proposta.ts): o texto do cartão centralizado e o lugar do desenho (a, b ou c)
-  const lay = useProposta().lay;
   const corrige = useMemo(() => corretorDe(m, todos, dic), [m, todos, dic]);
   const [visto, setVisto] = useState(c.id);
   const [resp, setResp] = useState('');
@@ -358,7 +483,8 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
   const art = useRef<HTMLElement>(null);
   const notou = useRef(false);
   const palRef = useRef<HTMLParagraphElement>(null);
-  const passagem = useRef<{ h: number; faixa: HTMLElement; r: DOMRect; d: DOMRect | null } | null>(null);
+  /** a altura do cartão na frente, guardada ao corrigir: na correção a altura cruza da antiga para a nova */
+  const passagem = useRef<number | null>(null);
 
   useEffect(() => {
     notou.current = false;
@@ -380,16 +506,9 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
   const corrigir = (ns = false) => {
     if (fase !== 'pergunta') return;
     if (!ns && !resp.trim()) { inp.current?.focus(); return; }
-    // guarda onde estavam o cartão e o desenho: a faixa encolhe até a miniatura da correção
-    const el = art.current, faixa = el?.querySelector<HTMLElement>('.fcard-faixa');
-    if (el && faixa && !reduzMovimento()) {
-      const img = faixa.querySelector('img');
-      const fant = faixa.cloneNode(true) as HTMLElement;
-      // o desenho 2D voa pronto: sem a caneta e sem a máscara
-      fant.querySelectorAll('.fcard-d2-anima').forEach((x) => x.classList.remove('fcard-d2-anima'));
-      fant.querySelectorAll('[mask]').forEach((x) => x.removeAttribute('mask'));
-      passagem.current = { h: el.getBoundingClientRect().height, faixa: fant, r: faixa.getBoundingClientRect(), d: img ? img.getBoundingClientRect() : null };
-    }
+    // a altura da frente (cartão com desenho ou figura): na correção o cartão encolhe dela até a nova
+    const el = art.current;
+    if (el && el.querySelector('.fcard-faixa') && !reduzMovimento()) passagem.current = el.getBoundingClientRect().height;
     if (ns) { setNaoSei(true); setCor(null); } else setCor(corrige(c, resp));
     setFase('verso');
   };
@@ -407,60 +526,41 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     document.fonts?.ready.then(() => { if (vivo) { larg = -1; f(); } });
     return () => { vivo = false; ro?.disconnect(); };
   }, [fase, certa]);
-  // frente -> correção: a altura do cartão cruza da antiga para a nova e o desenho voa até a miniatura
+  // frente -> correção: o foco vai ao botão do próximo e a altura do cartão cruza da antiga para a nova
   useLayoutEffect(() => {
     if (fase !== 'verso') return;
     prox.current?.focus({ preventScroll: true });
-    const p = passagem.current, el = art.current;
+    const h0 = passagem.current, el = art.current;
     passagem.current = null;
-    if (!p || !el || typeof el.animate !== 'function') return;
-    const ease = 'cubic-bezier(.2,.7,.2,1)';
+    if (h0 === null || !el || typeof el.animate !== 'function') return;
     const h1 = el.getBoundingClientRect().height;
-    const alt = el.animate([{ height: p.h + 'px' }, { height: h1 + 'px' }], { duration: 420, easing: ease });
+    const alt = el.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
     alt.onfinish = () => { el.style.height = ''; };
-    const mini = el.querySelector<HTMLElement>('.fcard-mini');
-    if (!mini) return;
-    const r1 = mini.getBoundingClientRect(), i1 = mini.querySelector('img')?.getBoundingClientRect();
-    const fant = p.faixa;
-    const fk = getComputedStyle(el).getPropertyValue('--fk');
-    Object.assign(fant.style, { position: 'fixed', left: p.r.left + 'px', top: p.r.top + 'px', width: p.r.width + 'px', height: p.r.height + 'px', margin: '0', zIndex: '60', background: getComputedStyle(el).backgroundColor, pointerEvents: 'none' });
-    if (!fant.style.getPropertyValue('--fk')) fant.style.setProperty('--fk', fk); // a faixa encolhida guarda o --fk dela
-    fant.setAttribute('aria-hidden', 'true');
-    mini.style.visibility = 'hidden';
-    document.body.appendChild(fant);
-    const dur = 480;
-    fant.animate([
-      { left: p.r.left + 'px', top: p.r.top + 'px', width: p.r.width + 'px', height: p.r.height + 'px', opacity: 1 },
-      { left: r1.left + 'px', top: r1.top + 'px', width: r1.width + 'px', height: r1.height + 'px', borderRadius: getComputedStyle(mini).borderRadius, opacity: 0.9 },
-    ], { duration: dur, easing: ease, fill: 'forwards' });
-    const des = fant.querySelector<HTMLElement>('.fcard-des');
-    if (des && p.d && i1) {
-      des.style.animation = 'none';
-      des.animate([
-        { left: p.d.left - p.r.left + 'px', top: p.d.top - p.r.top + 'px', width: p.d.width + 'px' },
-        { left: i1.left - r1.left + 'px', top: i1.top - r1.top + 'px', width: i1.width + 'px' },
-      ], { duration: dur, easing: ease, fill: 'forwards' });
-    }
-    fant.querySelector('.fcard-motivo')?.animate([{ opacity: 0.12 }, { opacity: 0 }], { duration: 260, fill: 'forwards' });
-    fant.querySelector('.fcard-sombra')?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
-    const fim = setTimeout(() => { mini.style.visibility = ''; fant.remove(); }, dur + 10);
-    return () => { clearTimeout(fim); mini.style.visibility = ''; fant.remove(); };
   }, [fase]);
 
-  // a faixa do desenho ou da figura encolhe quando a pergunta é longa (a frente e a pilha cabem na janela)
+  // a pergunta em linhas equilibradas (ajustaPergunta) e a faixa do desenho ou da figura, que encolhe quando a pergunta é
+  // longa (a frente e a pilha cabem na janela); refaz se a largura do cartão ou a fonte mudar
   useLayoutEffect(() => {
     const el = art.current;
-    if (fase !== 'pergunta' || !el || !el.querySelector('.fcard-faixa')) return;
-    const f = () => ajustaFaixa(el);
+    const perg = el?.querySelector<HTMLElement>('.fcard-perg');
+    if (fase !== 'pergunta' || !el || !perg) return;
+    const temFaixa = !!el.querySelector('.fcard-faixa');
+    let larg = -1;
+    const f = (forca = false) => {
+      const w = perg.parentElement?.clientWidth ?? 0;
+      if (forca || w !== larg) { larg = w; ajustaPergunta(perg); }
+      if (temFaixa) ajustaFaixa(el);
+    };
     f();
-    const perg = el.querySelector('.fcard-perg');
+    // a altura da pergunta mudou: a faixa refaz a conta (só ela: a pergunta não se mede de novo por causa da própria largura)
     let alt = -1;
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => { const h = (perg as HTMLElement | null)?.offsetHeight ?? 0; if (h !== alt) { alt = h; f(); } }) : null;
-    if (perg) ro?.observe(perg);
-    addEventListener('resize', f);
+    const ro = temFaixa && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => { const h = perg.offsetHeight; if (h !== alt) { alt = h; ajustaFaixa(el); } }) : null;
+    ro?.observe(perg);
+    const rz = () => f();
+    addEventListener('resize', rz);
     let vivo = true;
-    document.fonts?.ready.then(() => { if (vivo) f(); });
-    return () => { vivo = false; ro?.disconnect(); removeEventListener('resize', f); };
+    document.fonts?.ready.then(() => { if (vivo) f(true); });
+    return () => { vivo = false; ro?.disconnect(); removeEventListener('resize', rz); };
   }, [fase, c.id]);
 
   const nota1 = () => { if (notou.current) return; notou.current = true; aoNotar(notaFinal, origem); };
@@ -512,16 +612,16 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     <div className={'fcard-area' + (saindo ? ' fcard-saindo' : '')}>
       <div className={'fcard-mesa' + (proximos.length ? '' : ' fcard-sem-pilha')}>
         <article ref={art} aria-labelledby={'fcard-p-' + c.id}
-          className={'fcard' + (lay ? ' fcard-lay fcard-lay-' + lay : '') + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
+          className={'fcard' + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
           style={estiloCm}
           onAnimationEnd={(e) => { if (saindo && e.target === e.currentTarget) nota1(); }}>
           <i className="fcard-fio" aria-hidden />
           {fase === 'pergunta' ? (<>
-            {/* com lay, a pergunta vem antes do desenho (também para o leitor de tela): o desenho é o apoio dela */}
+            {/* a pergunta vem antes do desenho ou da figura (também para o leitor de tela): o desenho é o apoio dela */}
             <div className="fcard-topo">
-              {!lay && <Palco m={m} c={c} modo="faixa" />}
-              <h2 className="fcard-perg" id={'fcard-p-' + c.id}>{comFracoes(c.frente)}</h2>
-              {lay && <Palco m={m} c={c} modo="faixa" lay={lay} />}
+              {/* key: um cartão novo ganha um h2 novo (ajustaPergunta põe <br> no texto deste) */}
+              <h2 key={c.id} className="fcard-perg" id={'fcard-p-' + c.id}>{comFracoes(c.frente)}</h2>
+              <Palco m={m} c={c} />
             </div>
             <div className="fcard-baixo">
               <label className="sr" htmlFor={'fcard-r-' + c.id}>Sua resposta, em uma palavra</label>
@@ -538,7 +638,6 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
               <h2 className="sr" id={'fcard-p-' + c.id}>{c.frente}</h2>
               <div className="fcard-reslin">
                 <p className="fcard-ver"><IconeResultado v={v} /><span>{VEREDITO_TXT[v]}</span></p>
-                <Palco m={m} c={c} modo="mini" lay={lay} />
               </div>
               {/* o botão do próximo cartão dentro do cartão, à direita da palavra certa, e "Volta …" embaixo dele (aprovado
                   pelo dono em 18/12/2026): só o contorno do círculo e a seta, na cor do texto do cartão; o círculo se

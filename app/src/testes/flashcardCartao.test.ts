@@ -1,14 +1,20 @@
 // Cartão do flashcard aprovado pelo dono em 16/12/2026 (modelo "Camadas"): resposta de uma palavra; a correção dá
 // "Você acertou", "Foi quase" ou "Você errou", aceita acento ou letra trocada (com aviso e a marca num tom da matéria), e o
 // número certo com a unidade errada não vale "certo" (qui-p15 e qui-p17 do piloto de uma palavra). Também a ordem da
-// rodada da aba Flashcards e um teste de render do cartão (Enter corrige, Próximo cartão, Curtiu).
+// rodada da aba Flashcards, um teste de render do cartão (Enter corrige, Próximo cartão, Curtiu) e o lugar do desenho
+// (opção A, aprovada pelo dono em 20/12/2026): embaixo da pergunta, também para o leitor de tela; na correção ele sai; a
+// figura do cartão com imagem no mesmo lugar (faz parte da pergunta); cartão sem desenho, só a pergunta; a faixa encolhe
+// quando a pergunta é longa (ajustaFaixa); e as linhas da pergunta equilibradas, sem palavra sozinha na última (quebrasEm).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { criaCorretor } from '../logica/correcao';
 import { montaRodadaFlash, vencidosENovos } from '../logica/sessaoFlash';
-import { FlashcardView, PalavraCerta, tamanhoPalavra } from '../ui/Cartoes';
+import { ajustaFaixa, ajustaPergunta, FlashcardView, PalavraCerta, quebrasEm, tamanhoPalavra, type PalavraMedida } from '../ui/Cartoes';
+import { DESENHOS_2D } from '../dados/ilustracoesFlash';
+import desenhos2d from '../dados/desenhos2d.json';
+import { existsSync } from 'node:fs';
 import { atualiza, pegaEstado } from '../estado/loja';
 import { estadoMateriaVazio } from '../estado/tipos';
 import type { Flashcard } from '../dados/tipos';
@@ -148,7 +154,7 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
     expect(botao('Não sei')).toBeTruthy();
     expect(el.querySelector('.fcard-prox')?.textContent).toContain('Próximo: Química');
     expect(el.querySelector('.fcard-prox')?.textContent).toContain('+7 cartões');
-    expect(el.querySelector('.fcard-faixa img')).toBeTruthy(); // sem desenho: a arte da matéria, nunca faixa vazia
+    expect(el.querySelector('.fcard-faixa')).toBeNull(); // cartão sem desenho: só a pergunta, sem faixa vazia nem a arte da matéria
   });
   it('acento: "Você acertou", a palavra certa com o ó marcado, o aviso, sem "Revise"; Próximo grava Acertei', () => {
     escreve('hemolise');
@@ -197,5 +203,213 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
     escreve('Auxina');
     expect(seta().getAttribute('aria-label')).toBe('Continuar');
     expect(el.querySelector('.fcard-prox')).toBeNull();
+  });
+});
+
+describe('o desenho embaixo da pergunta (opção A, padrão desde 20/12/2026)', () => {
+  // bio-d004 tem desenho 2D; bio-t01 não; bio-i01 é cartão com imagem (a figura faz parte da pergunta)
+  const LISO = cartao('bio-d004', 'Que organela guarda as enzimas que fazem a digestão intracelular?', 'Lisossomo');
+  const SEM = cartao('bio-t01', 'Como se chama o rompimento da hemácia colocada em água destilada?', 'Hemólise');
+  const FIG = cartao('bio-i01', 'Qual parte do encéfalo é indicada pelo número 1?', 'Cerebelo', { img: 'bio-i01.svg', credito: 'Servier Medical Art, CC BY 3.0', tipo: 'identificar' });
+  let raiz: Root | null = null;
+  let el: HTMLDivElement;
+  beforeEach(() => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), media: q, addEventListener() {}, removeEventListener() {} }));
+    atualiza((e) => ({ ...e, materias: { ...e.materias, bio: estadoMateriaVazio() } }));
+    el = document.createElement('div');
+    document.body.appendChild(el);
+    raiz = createRoot(el);
+  });
+  afterEach(() => { act(() => raiz?.unmount()); raiz = null; document.body.innerHTML = ''; vi.unstubAllGlobals(); });
+  const abre = (c: Flashcard, hash = '') => {
+    if (hash) location.hash = hash;
+    act(() => raiz!.render(createElement(MemoryRouter, null, createElement(FlashcardView, { m: 'bio', c, todos: [LISO, SEM, FIG], aoNotar: () => {} }))));
+  };
+  const naoSei = () => act(() => ([...el.querySelectorAll('button')].find((b) => b.textContent === 'Não sei') as HTMLButtonElement).click());
+  const topo = () => [...el.querySelector('.fcard-topo')!.children].map((x) =>
+    (x.classList.contains('fcard-perg') ? 'pergunta' : x.classList.contains('fcard-comfig') ? 'figura' : x.classList.contains('fcard-2d') ? 'desenho' : x.className));
+
+  it('os desenhos 2D vêm de dados/desenhos2d.json, com texto alternativo e o WebP em public/ilustracoes/flash2d', () => {
+    expect(Object.keys(desenhos2d).sort()).toEqual(['bio-d004', 'fis-d001', 'mat-d001', 'qui-d018']);
+    for (const [id, d] of Object.entries(DESENHOS_2D)) {
+      expect(d.alt.length, id).toBeGreaterThan(20);
+      expect(existsSync(`public/ilustracoes/flash2d/${id}.webp`), id).toBe(true);
+    }
+    expect(DESENHOS_2D[LISO.id]).toBeTruthy();
+    expect(DESENHOS_2D[SEM.id]).toBeUndefined();
+    expect(DESENHOS_2D[FIG.id]).toBeUndefined();
+    // o caminho antigo do desenho (faixa com fundo, miniatura) saiu, com os arquivos dele
+    expect(existsSync('public/ilustracoes/flash')).toBe(false);
+  });
+  it('frente: a pergunta e, depois dela, o desenho (a mesma ordem para o leitor de tela); sem classe de proposta', () => {
+    abre(LISO);
+    expect(topo()).toEqual(['pergunta', 'desenho']);
+    expect(el.querySelector('.fcard-perg')?.textContent).toBe(LISO.frente);
+    expect(el.querySelector('.fcard')!.className).not.toMatch(/fcard-lay/);
+    // nada do caminho antigo: fundo, brilho, mancha, sombra, arte da matéria
+    expect(el.querySelector('.fcard-brilho, .fcard-mancha, .fcard-motivo, .fcard-sombra, .fcard-des, .fcard-arte, .fcard-palco')).toBeNull();
+  });
+  it('a chave antiga des=2d&lay=b não muda nada: o cartão segue a opção A', () => {
+    const antes = location.hash;
+    abre(LISO, '#/flashcards?des=2d&lay=b');
+    expect(topo()).toEqual(['pergunta', 'desenho']);
+    expect(el.querySelector('.fcard')!.className).not.toMatch(/fcard-lay/);
+    location.hash = antes;
+  });
+  it('correção: o desenho sai (sem miniatura); a palavra certa e o botão da seta ficam', () => {
+    abre(LISO);
+    naoSei();
+    expect(el.querySelector('.fcard-ver')?.textContent).toBe('Você errou');
+    expect(el.querySelector('.fcard-pal')?.textContent).toBe('Lisossomo');
+    expect(el.querySelector('.fcard-faixa, .fcard-mini, .fcard-2d, .fcard-d2')).toBeNull();
+    expect(el.querySelector('.fcard-px')).toBeTruthy();
+  });
+  it('cartão sem desenho: só a pergunta (sem faixa nem buraco) e, na correção, nada no lugar', () => {
+    abre(SEM);
+    expect(topo()).toEqual(['pergunta']);
+    expect(el.querySelector('.fcard-faixa, img')).toBeNull();
+    naoSei();
+    expect(el.querySelector('.fcard-faixa, .fcard-mini, img')).toBeNull();
+  });
+  it('cartão com imagem: a figura fica na frente, embaixo da pergunta, com o crédito no texto alternativo; na correção ela sai', () => {
+    abre(FIG);
+    expect(topo()).toEqual(['pergunta', 'figura']);
+    const img = el.querySelector<HTMLImageElement>('.fcard-faixa.fcard-comfig img.fcard-fig')!;
+    expect(img.getAttribute('src')).toMatch(/bio\/flash_img\/bio-i01\.svg$/);
+    expect(img.getAttribute('alt')).toBe('Figura da pergunta (Servier Medical Art, CC BY 3.0)');
+    expect(img.closest('[aria-hidden]')).toBeNull();
+    naoSei();
+    expect(el.querySelector('.fcard-pal')?.textContent).toBe('Cerebelo');
+    expect(el.querySelector('.fcard-faixa, .fcard-mini, .fcard-fig, img')).toBeNull();
+  });
+});
+
+describe('a faixa do desenho encolhe quando a pergunta é longa (ajustaFaixa)', () => {
+  // cartão de mentira, com as medidas postas à mão: a mesa passa 20 px do pé da janela (900)
+  const monta = (faixaH: number, pe = 920) => {
+    const mesa = document.createElement('div');
+    const art = document.createElement('article'); art.className = 'fcard';
+    const topo = document.createElement('div'); topo.className = 'fcard-topo';
+    const perg = document.createElement('h2'); perg.className = 'fcard-perg';
+    const faixa = document.createElement('figure'); faixa.className = 'fcard-faixa fcard-2d';
+    topo.append(perg, faixa); art.append(topo); mesa.append(art); document.body.append(mesa);
+    Object.defineProperty(faixa, 'offsetHeight', { value: faixaH, configurable: true });
+    mesa.getBoundingClientRect = () => ({ bottom: pe }) as DOMRect;
+    return { art, faixa, mesa };
+  };
+  beforeEach(() => { vi.stubGlobal('innerHeight', 900); vi.stubGlobal('scrollY', 0); });
+  afterEach(() => { document.body.innerHTML = ''; vi.unstubAllGlobals(); });
+  const fkDe = (e: HTMLElement) => parseFloat(getComputedStyle(e).getPropertyValue('--fk')) || 1;
+
+  it('passa da janela: a faixa ganha um --fk menor, na proporção do que falta', () => {
+    const { art, faixa } = monta(180);
+    ajustaFaixa(art);
+    expect(parseFloat(faixa.style.getPropertyValue('--fk'))).toBeCloseTo(fkDe(art) * (160 / 180), 3);
+  });
+  it('nunca abaixo da metade', () => {
+    const { art, faixa } = monta(180, 1600);
+    ajustaFaixa(art);
+    expect(parseFloat(faixa.style.getPropertyValue('--fk'))).toBeCloseTo(fkDe(art) * 0.5, 3);
+  });
+  it('cabe na janela: nada muda (e o que um ajuste anterior pôs sai)', () => {
+    const { art, faixa } = monta(180, 880);
+    faixa.style.setProperty('--fk', '0.7');
+    ajustaFaixa(art);
+    expect(faixa.style.getPropertyValue('--fk')).toBe('');
+  });
+  it('sem faixa (cartão sem desenho): nada', () => {
+    const { art, faixa } = monta(180);
+    faixa.remove();
+    expect(() => ajustaFaixa(art)).not.toThrow();
+  });
+});
+
+describe('as linhas da pergunta: larguras parecidas e nunca uma palavra sozinha na última (dono, 20/12/2026)', () => {
+  // palavras de mentira numa linha só: largura de cada uma e o espaço de 12 px entre elas
+  const mede = (ws: number[]): PalavraMedida[] => { let x = 0; return ws.map((w) => { const p = { l: x, r: x + w }; x += w + 12; return p; }); };
+  const larguras = (ps: PalavraMedida[], linhas: number[][]) => linhas.map((l) => ps[l[l.length - 1]].r - ps[l[0]].l);
+  // "Como se chama o conjunto de todos os resultados possíveis de um experimento aleatório?" medido no cartão de 1440
+  const MAT_D001 = mede([128, 57, 154, 29, 196, 57, 133, 59, 237, 207, 57, 72, 287, 236]);
+
+  it('o exemplo do dono: três linhas quase iguais, e "aleatório?" nunca sozinha', () => {
+    const [q] = quebrasEm(MAT_D001, 1046, 3);
+    const ws = larguras(MAT_D001, q.linhas);
+    expect(q.linhas.map((l) => l.length)).toEqual([6, 4, 4]);
+    expect(q.linhas[2].length).toBeGreaterThanOrEqual(2);
+    expect(Math.max(...ws) - Math.min(...ws)).toBeLessThan(0.05 * Math.max(...ws));
+    expect(q.dif).toBeLessThan(0.05);
+  });
+  it('mantém o número de linhas pedido, nenhuma linha passa da largura e a última leva duas palavras ou mais', () => {
+    const ps = mede([90, 160, 60, 200, 130, 70, 220, 50, 180, 95, 140]);
+    for (const n of [2, 3, 4]) {
+      const qs = quebrasEm(ps, 1046, n);
+      expect(qs.length, String(n)).toBeGreaterThan(0);
+      for (const q of qs) {
+        expect(q.linhas).toHaveLength(n);
+        expect(q.linhas.flat()).toEqual(ps.map((_, i) => i)); // todas as palavras, na ordem, nenhuma partida
+        expect(Math.max(...larguras(ps, q.linhas))).toBeLessThanOrEqual(1046);
+        expect(q.linhas[n - 1].length).toBeGreaterThanOrEqual(2);
+      }
+      // da melhor para a pior
+      expect(qs.map((q) => q.dif)).toEqual([...qs.map((q) => q.dif)].sort((a, b) => a - b));
+    }
+  });
+  it('prefere a quebra de larguras parecidas, sem partir palavra (o balance do navegador deixava 45% de diferença)', () => {
+    // "Que isomeria espacial tem o but-2-eno, mas não o but-1-eno?" (1440): o navegador deixa "but-" subir para a 1ª
+    // linha, então o balance dava "…tem o but-2-eno, / mas não o but-1-eno?" (883 / 485)
+    const ps = mede([94, 195, 188, 89, 29, 245, 97, 85, 29, 249]);
+    const [q] = quebrasEm(ps, 1046, 2);
+    expect(q.linhas.map((l) => l.length)).toEqual([5, 5]);
+    expect(q.dif).toBeLessThan(0.16);
+  });
+  it('entre quebras quase iguais, evita a linha que termina em artigo ("…é o / centro…"; revisão de 21/12/2026)', () => {
+    const ts = ['Qual', 'parte', 'do', 'encéfalo', 'é', 'o', 'centro', 'da', 'fala?'];
+    const ps = mede([110, 130, 60, 210, 40, 30, 250, 100, 230]);
+    const [sem] = quebrasEm(ps, 1046, 2);
+    expect(sem.linhas[0].length).toBe(6); // só pela largura, a 1ª linha terminaria no "o"
+    const [com] = quebrasEm(ps.map((p, i) => ({ ...p, t: ts[i] })), 1046, 2);
+    expect(com.linhas[0].length).toBe(5); // com o texto, a quebra fica antes do artigo
+    expect(com.dif).toBeLessThan(sem.dif + 0.03);
+  });
+  it('o artigo só desempata: com diferença grande, ficam as linhas mais alinhadas (pedido do dono)', () => {
+    const ts = ['Qual', 'parte', 'do', 'encéfalo', 'é', 'o', 'centro', 'da', 'fala?'];
+    const ps = mede([110, 130, 60, 210, 40, 30, 250, 100, 246]).map((p, i) => ({ ...p, t: ts[i] }));
+    const [q] = quebrasEm(ps, 1046, 2);
+    expect(q.linhas[0].length).toBe(6);
+    expect(q.dif).toBeLessThan(0.04);
+  });
+  it('sem quebra possível (palavra que não cabe, poucas palavras ou uma linha só): nada', () => {
+    expect(quebrasEm(mede([600, 600, 600]), 1046, 2)).toEqual([]); // 1212 numa linha: não cabe
+    expect(quebrasEm(mede([100, 100]), 1046, 2)).toEqual([]); // a última ficaria com uma palavra
+    expect(quebrasEm(MAT_D001, 1046, 1)).toEqual([]);
+  });
+  it('sem layout (jsdom): ajustaPergunta não mexe na pergunta', () => {
+    const h = document.createElement('h2');
+    h.className = 'fcard-perg';
+    h.textContent = 'Como se chama o conjunto de todos os resultados possíveis de um experimento aleatório?';
+    document.body.append(h);
+    ajustaPergunta(h);
+    expect(h.querySelector('br')).toBeNull();
+    expect(h.className).toBe('fcard-perg');
+    expect(h.textContent).toBe('Como se chama o conjunto de todos os resultados possíveis de um experimento aleatório?');
+    h.remove();
+  });
+  it('cartão novo, h2 novo (as quebras postas num texto nunca passam para o cartão seguinte)', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduce'), media: q, addEventListener() {}, removeEventListener() {} }));
+    const el = document.createElement('div');
+    document.body.appendChild(el);
+    const raiz = createRoot(el);
+    const A = cartao('bio-t01', 'Como se chama o rompimento da hemácia colocada em água destilada?', 'Hemólise');
+    const B = cartao('bio-t03', 'Que hormônio vegetal faz o caule se curvar em direção à luz?', 'Auxina');
+    const mostra = (c: Flashcard) => act(() => raiz.render(createElement(MemoryRouter, null, createElement(FlashcardView, { m: 'bio', c, todos: [A, B], aoNotar: () => {} }))));
+    mostra(A);
+    const h1 = el.querySelector('.fcard-perg');
+    mostra(B);
+    const h2 = el.querySelector('.fcard-perg');
+    expect(h2?.textContent).toBe(B.frente);
+    expect(h2).not.toBe(h1);
+    act(() => raiz.unmount());
+    el.remove();
+    vi.unstubAllGlobals();
   });
 });

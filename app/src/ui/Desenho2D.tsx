@@ -1,15 +1,14 @@
-import { useEffect, useId, useMemo, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useEffect, useId, useMemo, useState, type CSSProperties } from 'react';
 import { urlDesenho2D } from '../dados/ilustracoesFlash';
-import { lePropostaDe, type Proposta } from '../logica/proposta';
 
 /* ============================================================================================================
-   PROPOSTA (chave temporária "des=2d"): o desenho do flashcard direto sobre a cor do cartão, como se fosse desenhado no
-   próprio cartão. O dono recusou o SVG vetorial sobre a mancha creme (18/12/2026: "o desenho precisa ser sem fundo em PNG.
-   Como se fosse desenhado direto no card"): agora é o WebP com transparência de dados/ilustracoesFlash.ts (DESENHOS_2D),
-   sem mancha, papel, painel, brilho ou caixa. Ao entrar, uma "caneta" larga e irregular varre o desenho em zigue-zague, de
-   cima para baixo (uma máscara SVG: o traço da máscara é desenhado por stroke-dashoffset, ~1,6 s) e o desenho aparece
-   por onde ela passa. Sem movimento reduzido, na miniatura da correção e depois da entrada: o desenho pronto, sem máscara.
-   Estilo: flashcard.css.
+   O desenho do flashcard, direto sobre a cor do cartão, como se fosse desenhado no próprio cartão (pedido do dono em
+   18/12/2026: "o desenho precisa ser sem fundo em PNG. Como se fosse desenhado direto no card"; lugar aprovado em
+   20/12/2026, opção A: embaixo da pergunta, centralizado e menor; na correção ele sai). É o WebP com transparência de
+   dados/ilustracoesFlash.ts (DESENHOS_2D), sem mancha, papel, painel, brilho ou caixa. Ao entrar, uma "caneta" larga e
+   irregular varre o desenho em zigue-zague, de cima para baixo (uma máscara SVG: o traço da máscara é desenhado por
+   stroke-dashoffset, ~1,6 s) e o desenho aparece por onde ela passa. Com movimento reduzido e depois da entrada: o
+   desenho pronto, sem máscara. Estilo: flashcard.css.
    ============================================================================================================ */
 
 export interface Desenho2DDados { src: string; w: number; h: number }
@@ -78,19 +77,8 @@ export function useDesenho2D(id: string | null): Desenho2DDados | null | undefin
   return id ? d : null;
 }
 
-/** As chaves de proposta da página (relê quando o hash muda). */
-const assina = (f: () => void) => { addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); };
-const hashAgora = () => (typeof location === 'undefined' ? '' : location.hash);
-export function useProposta(): Proposta {
-  const h = useSyncExternalStore(assina, hashAgora, () => '');
-  return lePropostaDe(h);
-}
-
-/** O desenho: revelado pela caneta ao entrar (faixa da frente) ou pronto e parado (miniatura, movimento reduzido).
- *  aDireita: na miniatura da correção o desenho encosta na direita (na linha da grade, como a palavra e o botão), em vez de
- *  ficar centrado na caixa. noCanto: encosta na direita e no alto da caixa (proposta lay=c: o desenho pequeno no canto de
- *  cima do cartão, logica/proposta.ts). */
-export function Desenho2D({ dados, alt, anima, semente = '', aDireita = false, noCanto = false }: { dados: Desenho2DDados; alt?: string; anima: boolean; semente?: string; aDireita?: boolean; noCanto?: boolean }) {
+/** O desenho, centrado na faixa: revelado pela caneta ao entrar, ou pronto e parado (movimento reduzido). */
+export function Desenho2D({ dados, alt, anima, semente = '' }: { dados: Desenho2DDados; alt?: string; anima: boolean; semente?: string }) {
   const id = 'fcard-pena-' + useId().replace(/[^a-zA-Z0-9]/g, '');
   // com a abertura do site (ui/Abertura.tsx) na frente, a caneta espera ela sair para começar (senão desenharia escondida)
   const [espera, setEspera] = useState(() => anima && typeof document !== 'undefined' && !!document.querySelector('.abertura'));
@@ -114,7 +102,7 @@ export function Desenho2D({ dados, alt, anima, semente = '', aDireita = false, n
   const mascara = anima && !pronto;
   const passo = h / pena.passadas;
   return (
-    <svg className={'fcard-d2' + (mascara ? ' fcard-d2-anima' : '') + (mascara && espera ? ' fcard-d2-espera' : '')} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio={noCanto ? 'xMaxYMin meet' : aDireita ? 'xMaxYMid meet' : 'xMidYMid meet'}
+    <svg className={'fcard-d2' + (mascara ? ' fcard-d2-anima' : '') + (mascara && espera ? ' fcard-d2-espera' : '')} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid meet"
       role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : true} focusable="false">
       {mascara && (
         <defs>
