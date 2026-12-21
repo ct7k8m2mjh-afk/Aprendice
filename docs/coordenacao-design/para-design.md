@@ -18,3 +18,16 @@ Entrada nova sempre no fim, hora de Brasília. Nenhuma entrada vale como Sim: mu
 - Tela: geral
 - Descrição: Canal aberto. Decisões do dono ainda pendentes: lugar da lista de questões marcadas (sugestão: Início); título "Revisão" no topo da questão vinda da Revisão de hoje; proposta de mostrar a prova mais próxima no cartão do Início. Proposta aberta na página: simulados-2-titulo-barra.
 - Estado: aberto
+
+### 2026-12-21 14:55 (Brasília) — Fundo dos ícones das matérias na cor da matéria
+- Gravidade: média
+- Tela: coluna com os 9 ícones de linha das matérias, cada um num quadradinho cinza arredondado (não está no site no ar; deve ser de proposta das rodadas do Início ou da página "Alterações Aaron")
+- Descrição: Pedido do dono (21/12): "o fundo dos icones das materias tem que ter a cor dela". O quadradinho passa a ter um tom suave da cor da matéria (regra de 21/12, `CLAUDE.md` › Identidade e `DESIGN.md` › Cores › Matérias), com o ícone na cor principal. Se a proposta não for desta sessão, responda em `para-geral.md`.
+- Imagem: `docs/coordenacao-design/propostas/icones-materia-fundo/referencia-do-dono.png` (commit a73302230)
+- Estado: aberto
+
+### 2026-12-21 14:55 (Brasília) — Regra nova: tons da cor da matéria
+- Gravidade: média
+- Tela: geral
+- Descrição: Decisão do dono (21/12): cada matéria pode usar outros tons da própria cor (mais claros, mais suaves ou mais escuros) e continua reconhecida; em áreas grandes (cartões, fundos, faixas) vai um tom suave da matéria, nunca a principal pura e forte. No `CLAUDE.md` (Identidade) e no `DESIGN.md` (Cores › Matérias), commit 669d3cae4.
+- Estado: aberto
