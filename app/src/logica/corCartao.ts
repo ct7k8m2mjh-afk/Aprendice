@@ -108,7 +108,7 @@ export function faixaDe(principal: string, fundoEscuro: string): string {
  *  tem cor de matéria (croma OKLab ≥ CROMA_MIN e claridade dentro de CLARIDADE: nada de quase branco nem quase preto) e,
  *  dos dois, o mais longe do texto
  *  do cartão (o resto da palavra), para a letra marcada se distinguir dela. */
-export function letraDe(principal: string, texto: string): string {
+export function letraDe(principal: string, texto: string, fundo = principal): string {
   const [h, s, l] = paraHsl(principal);
   const cmax = croma(principal);
   const achados: string[] = [];
@@ -120,10 +120,10 @@ export function letraDe(principal: string, texto: string): string {
       // saturação até o croma da própria principal, para o tom continuar a mesma cor, só mais clara ou mais escura
       let t = deHsl(h, s, L);
       for (let s2 = s; croma(t) > cmax + 1e-9 && s2 > 0;) { s2 = Math.max(0, s2 - 0.01); t = deHsl(h, s2, L); }
-      if (contraste(t, principal) >= ALVO_GRANDE) { const Lk = oklab(t)[0]; if (croma(t) >= CROMA_MIN && Lk >= CLARIDADE[0] && Lk <= CLARIDADE[1]) achados.push(t); break; }
+      if (contraste(t, fundo) >= ALVO_GRANDE) { const Lk = oklab(t)[0]; if (croma(t) >= CROMA_MIN && Lk >= CLARIDADE[0] && Lk <= CLARIDADE[1]) achados.push(t); break; }
     }
   }
-  if (!achados.length) return tomContra(principal, principal, texto === CREME);
+  if (!achados.length) return tomContra(principal, fundo, texto === CREME);
   return achados.sort((x, y) => distancia(y, texto) - distancia(x, texto))[0];
 }
 /** croma OKLab: quanto de cor tem (0 = cinza) */
@@ -160,5 +160,90 @@ export function corDoCartao(principal: string, fundoClaro: string, fundoEscuro: 
     res,
   };
   cache.set(k, out);
+  return out;
+}
+
+/* ------------------------------------------------------------------------------------------------------------------
+ * PROPOSTA (dono, 21/12/2026: "eu gostaria que ficasse mais suave"; CLAUDE.md, Identidade: em áreas grandes, como o
+ * cartão do flashcard, um tom suave da cor da matéria, e não a principal pura e forte). Só com a chave tom=claro|medio
+ * (logica/proposta.ts) até o Aprovo. O cartão continua de uma cor só, em tons da própria matéria, com o anel do
+ * resultado; muda com o tema: no claro, um tom claro da matéria com letra tinta; no escuro, um tom fundo dela com letra
+ * creme. As alturas de claridade (OKLab) de cada tom estão em CLARIDADE_SUAVE.
+ * ------------------------------------------------------------------------------------------------------------------ */
+export type TomCartao = 'claro' | 'medio';
+export type TemaCartao = 'claro' | 'escuro';
+/** tom claro: claridade OKLab do fundo do cartão, [tema claro, tema escuro] */
+export const CLARIDADE_SUAVE: [number, number] = [0.91, 0.33];
+/** tom médio: quanto da principal entra no fundo, [tema claro (o resto é creme), tema escuro (o resto é o fundo suave
+ *  escuro da matéria)]; por proporção, para as matérias de cor clara (Filosofia e Sociologia, Física) também suavizarem */
+export const PROPORCAO_MEDIO: [number, number] = [0.45, 0.45];
+/** o passo de claridade entre o cartão suave e a faixa de baixo */
+export const PASSO_FAIXA_SUAVE = 0.07;
+
+/** A mistura de `de` rumo a `para` (passos de 0,5%) cuja claridade OKLab fica mais perto do alvo. */
+function naClaridade(de: string, para: string, alvo: number): string {
+  let melhor = de, dif = Math.abs(oklab(de)[0] - alvo);
+  for (let k = 0; k <= 200; k++) {
+    const c = mistura(para, k / 200, de);
+    const d = Math.abs(oklab(c)[0] - alvo);
+    if (d < dif) { melhor = c; dif = d; }
+  }
+  return melhor;
+}
+
+const cacheSuave = new Map<string, CorCartao>();
+/** As cores do cartão no tom suave da matéria (proposta de 21/12/2026), num tema. */
+export function corSuave(principal: string, fundoClaro: string, fundoEscuro: string, tom: TomCartao, tema: TemaCartao): CorCartao {
+  const k = [principal, fundoClaro, fundoEscuro, tom, tema].join('|');
+  const c0 = cacheSuave.get(k);
+  if (c0) return c0;
+  const claro = tema === 'claro';
+  // o fundo: a principal levada ao creme (tema claro) ou ao fundo suave escuro da matéria e, se precisar, à tinta (escuro)
+  const alvo = CLARIDADE_SUAVE[claro ? 0 : 1];
+  const fundo = tom === 'medio' ? mistura(principal, PROPORCAO_MEDIO[claro ? 0 : 1], claro ? CREME : fundoEscuro)
+    : claro ? naClaridade(principal, CREME, alvo)
+    : oklab(fundoEscuro)[0] <= alvo ? naClaridade(principal, fundoEscuro, alvo) : naClaridade(principal, TINTA, alvo);
+  // no tema escuro o cartão é sempre fundo, com letra creme (≥ 4,5:1): a matéria clara (Filosofia e Sociologia) escurece
+  let fundoOk = fundo;
+  for (let n = 0; !claro && n < 60 && contraste(CREME, fundoOk) < ALVO_TEXTO + 2; n++) fundoOk = mistura(fundoOk, 0.92, fundoEscuro);
+  return montaSuave(k, principal, fundoEscuro, fundoOk, claro);
+}
+function montaSuave(k: string, principal: string, fundoEscuro: string, fundo: string, claro: boolean): CorCartao {
+  const texto = letraSobre(fundo);
+  const escuro = texto === CREME;
+  const res = {} as CorCartao['res'];
+  for (const [v, base] of [['certo', '#0A7550'], ['quase', '#C98A00'], ['errado', '#B3302A']] as [Veredito, string][]) {
+    const f = tomContra(base, fundo, escuro);
+    res[v] = { f, g: letraSobre(f), ic: base, icg: letraSobre(base) };
+  }
+  const L = oklab(fundo)[0];
+  let out: CorCartao;
+  if (claro) {
+    // faixa de baixo: um tom um pouco mais forte da matéria (rumo à principal), com letra tinta
+    let faixa = naClaridade(fundo, principal, L - PASSO_FAIXA_SUAVE);
+    if (L - oklab(faixa)[0] < PASSO_FAIXA_SUAVE * 0.8) faixa = naClaridade(fundo, fundoEscuro, L - PASSO_FAIXA_SUAVE);
+    // a letra pequena da faixa ("Curtiu este cartão?") precisa de ≥ 5:1 com a tinta: a faixa clareia rumo ao cartão
+    for (let n = 0; n < 40 && contraste(TINTA, faixa) < CREME_NA_FAIXA; n++) faixa = mistura(faixa, 0.85, fundo);
+    // se assim ela quase some no cartão (Inglês no tom médio), fica um pouco mais clara que ele, rumo ao creme
+    if (Math.abs(L - oklab(faixa)[0]) < 0.04) faixa = naClaridade(fundo, CREME, L + PASSO_FAIXA_SUAVE);
+    const campo = mistura(CREME, 0.72, fundo);
+    // Corrigir: a principal escurecida até 4,5:1 com o creme (a ação forte, ainda na cor da matéria)
+    const acao = tomContra(principal, CREME, false, ALVO_TEXTO);
+    out = { fundo, texto, fraco: apagada(texto, fundo), escuro, faixa, faixaTx: TINTA, faixaFraco: apagada(TINTA, faixa),
+      campo, campoPh: apagada(TINTA, campo), acao, acaoTx: CREME, letra: letraDe(principal, texto, fundo), res };
+  } else {
+    // faixa de baixo: um tom mais fundo da matéria (rumo ao fundo suave escuro dela), com letra creme (≥ 5:1); quando o
+    // cartão já é tão fundo quanto ele (tom claro), um tom um pouco mais claro (rumo à principal): mais escuro só
+    // sobraria a tinta, que não é cor da matéria
+    let faixa = naClaridade(fundo, fundoEscuro, L - PASSO_FAIXA_SUAVE);
+    if (L - oklab(faixa)[0] < PASSO_FAIXA_SUAVE * 0.7 || contraste(CREME, faixa) < CREME_NA_FAIXA) {
+      faixa = naClaridade(fundo, principal, L + PASSO_FAIXA_SUAVE * 0.85);
+      for (let n = 0; n < 40 && contraste(CREME, faixa) < CREME_NA_FAIXA && oklab(faixa)[0] > L; n++) faixa = mistura(fundo, 0.25, faixa);
+    }
+    const campo = mistura(faixa, 0.55, mistura(fundoEscuro, 0.7, TINTA));
+    out = { fundo, texto, fraco: apagada(texto, fundo), escuro, faixa, faixaTx: CREME, faixaFraco: apagada(CREME, faixa),
+      campo, campoPh: apagada(CREME, campo), acao: CREME, acaoTx: fundoEscuro, letra: letraDe(principal, texto, fundo), res };
+  }
+  cacheSuave.set(k, out);
   return out;
 }

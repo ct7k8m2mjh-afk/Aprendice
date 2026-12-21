@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { MATERIAS } from '../dados/materias';
 import { contraste, mistura } from '../logica/contraste';
-import { CLARIDADE, corDoCartao, croma, CROMA_MIN, CREME, CREME_NA_FAIXA, distancia, LONGE_DO_TEXTO, oklab, PASSO_FAIXA, TINTA } from '../logica/corCartao';
+import { CLARIDADE, corDoCartao, corSuave, croma, CROMA_MIN, CREME, CREME_NA_FAIXA, distancia, LONGE_DO_TEXTO, oklab, PASSO_FAIXA, TINTA } from '../logica/corCartao';
 
 /** a tabela calculada (cor da matéria · texto do cartão · faixa de baixo · campo · letra que faltou) */
 const TABELA: Record<string, { p: string; tx: 'creme' | 'tinta'; faixa: string; campo: string; letra: string }> = {
@@ -69,6 +69,30 @@ describe('cartão na cor da matéria, uma cor só em tons', () => {
       expect(oklab(c.letra)[0]).toBeLessThanOrEqual(CLARIDADE[1]); // nem quase branco
       expect(difMatiz(matiz(c.letra), matiz(c.fundo))).toBeLessThanOrEqual(25); // a mesma matiz (nada de rosa num azul)
       expect(croma(c.letra)).toBeLessThanOrEqual(croma(c.fundo) + 0.005); // nunca mais viva que a principal (nada de ciano neon no petróleo)
+    });
+  }
+});
+
+// Proposta de 21/12/2026 (dono: "eu gostaria que ficasse mais suave"; CLAUDE.md, Identidade): o cartão num tom suave da
+// matéria, um para cada tema (corSuave, atrás da chave tom=claro|medio até o Aprovo). Nas nove matérias, nos dois tons e
+// nos dois temas: letra tinta no tema claro e creme no escuro, todos os textos com 4,5:1, o anel e a letra que faltou
+// com 3:1, a faixa separada do cartão, e o tom continua sendo da matéria (mesmo matiz).
+describe('cartão no tom suave da matéria (proposta de 21/12/2026)', () => {
+  for (const mi of MATERIAS) for (const tom of ['claro', 'medio'] as const) for (const tema of ['claro', 'escuro'] as const) {
+    it(`${mi.id} · tom ${tom} · tema ${tema}`, () => {
+      const p = mi.paleta;
+      const c = corSuave(p.principal, p.fundoClaro, p.fundoEscuro, tom, tema);
+      expect(c.texto).toBe(tema === 'claro' ? TINTA : CREME);
+      for (const [a, b] of [[c.texto, c.fundo], [c.fraco, c.fundo], [c.faixaTx, c.faixa], [c.faixaFraco, c.faixa], [c.campoPh, c.campo], [c.acaoTx, c.acao], [c.faixaTx, c.campo]])
+        expect(contraste(a, b), `${a} sobre ${b}`).toBeGreaterThanOrEqual(4.5);
+      expect(contraste(c.letra, c.fundo)).toBeGreaterThanOrEqual(3);
+      for (const r of Object.values(c.res)) expect(contraste(r.f, c.fundo)).toBeGreaterThanOrEqual(3);
+      // suave: no tema claro, mais claro que a principal; no escuro, mais fundo que ela (ou igual, se ela já é funda)
+      const L = oklab(c.fundo)[0], Lp = oklab(p.principal)[0];
+      if (tema === 'claro') expect(L).toBeGreaterThan(Lp); else expect(L).toBeLessThanOrEqual(Lp + 1e-9);
+      expect(Math.abs(oklab(c.faixa)[0] - L)).toBeGreaterThanOrEqual(0.04);
+      // ainda a cor da matéria: mesmo matiz da principal (até 25°)
+      expect(difMatiz(matiz(c.fundo), matiz(p.principal))).toBeLessThan(25);
     });
   }
 });

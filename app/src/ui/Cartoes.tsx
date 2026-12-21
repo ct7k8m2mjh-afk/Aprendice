@@ -9,7 +9,8 @@ import { EH_PREVIA, urlFlashImg } from '../dados/conteudo';
 import { MATERIAS, materia as infoMateria } from '../dados/materias';
 import { DESENHOS_2D } from '../dados/ilustracoesFlash';
 import { Desenho2D, useDesenho2D } from './Desenho2D';
-import { corDoCartao } from '../logica/corCartao';
+import { corDoCartao, corSuave, type CorCartao } from '../logica/corCartao';
+import { propostaAtual } from '../logica/proposta';
 import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { partesFracao } from '../logica/fracao';
@@ -594,17 +595,23 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     : '';
   const tam = tamanhoPalavra(certa);
   const info = infoMateria(m) || MATERIAS[0];
-  // o cartão na cor principal da matéria, em tons dela (logica/corCartao.ts; aprovado pelo dono em 18/12/2026)
-  const cm = corDoCartao(info.paleta.principal, info.paleta.fundoClaro, info.paleta.fundoEscuro);
   const avisos = grafia ? grafia.aviso.split(/(?<=\.)\s+/).filter(Boolean) : [];
-  const estiloCm = {
-    '--fc-bg': cm.fundo, '--fc-tx': cm.texto, '--fc-fraco': cm.fraco,
-    '--fc-faixa': cm.faixa, '--fc-faixa-tx': cm.faixaTx, '--fc-faixa-fraco': cm.faixaFraco, '--fc-campo': cm.campo, '--fc-campo-ph': cm.campoPh,
-    '--fc-acao': cm.acao, '--fc-acao-tx': cm.acaoTx,
+  // proposta de 21/12/2026 (chave tom=claro|medio): o cartão num tom suave da matéria, um para cada tema; o CSS
+  // (.fcard-tom) escolhe o do tema aberto. Sem a chave, o cartão de hoje, na principal, igual nos dois temas.
+  const tom = useMemo(() => propostaAtual().tom, []);
+  const varsCm = (cm: CorCartao, s = ''): Record<string, string> => ({
+    ['--fc-bg' + s]: cm.fundo, ['--fc-tx' + s]: cm.texto, ['--fc-fraco' + s]: cm.fraco,
+    ['--fc-faixa' + s]: cm.faixa, ['--fc-faixa-tx' + s]: cm.faixaTx, ['--fc-faixa-fraco' + s]: cm.faixaFraco, ['--fc-campo' + s]: cm.campo, ['--fc-campo-ph' + s]: cm.campoPh,
+    ['--fc-acao' + s]: cm.acao, ['--fc-acao-tx' + s]: cm.acaoTx,
     // a letra que faltou e o aviso num tom da própria matéria (uma cor só no cartão: dono, 18/12/2026)
-    '--fc-grafia': cm.letra,
-    ...(fase === 'verso' ? { '--vk': cm.texto, '--vf': cm.res[v].f, '--vr': cm.res[v].f, '--fc-ic': cm.res[v].ic, '--fc-icg': cm.res[v].icg } : {}),
-  } as CSSProperties;
+    ['--fc-grafia' + s]: cm.letra,
+    ...(fase === 'verso' ? { ['--vk' + s]: cm.texto, ['--vf' + s]: cm.res[v].f, ['--vr' + s]: cm.res[v].f, ['--fc-ic' + s]: cm.res[v].ic, ['--fc-icg' + s]: cm.res[v].icg } : {}),
+  });
+  const p = info.paleta;
+  // o cartão na cor principal da matéria, em tons dela (logica/corCartao.ts; aprovado pelo dono em 18/12/2026)
+  const estiloCm = (tom
+    ? { ...varsCm(corSuave(p.principal, p.fundoClaro, p.fundoEscuro, tom, 'claro'), '-c'), ...varsCm(corSuave(p.principal, p.fundoClaro, p.fundoEscuro, tom, 'escuro'), '-e') }
+    : varsCm(corDoCartao(p.principal, p.fundoClaro, p.fundoEscuro))) as CSSProperties;
   const palavra = <p ref={palRef} className={'fcard-pal fcard-pal-' + tam} lang="pt-BR"><span className="fcard-pal-in"><PalavraCerta texto={certa} grafia={grafia} /></span></p>;
   const prox0 = proximos.length ? infoMateria(proximos[0].m) : undefined;
 
@@ -612,7 +619,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     <div className={'fcard-area' + (saindo ? ' fcard-saindo' : '')}>
       <div className={'fcard-mesa' + (proximos.length ? '' : ' fcard-sem-pilha')}>
         <article ref={art} aria-labelledby={'fcard-p-' + c.id}
-          className={'fcard' + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
+          className={'fcard' + (tom ? ' fcard-tom' : '') + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
           style={estiloCm}
           onAnimationEnd={(e) => { if (saindo && e.target === e.currentTarget) nota1(); }}>
           <i className="fcard-fio" aria-hidden />
