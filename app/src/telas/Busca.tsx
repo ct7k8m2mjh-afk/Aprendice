@@ -106,7 +106,9 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
                 {g && <div className="busca-grupo">{g}</div>}
                 <button className={'busca-item' + (i === sel ? ' sel' : '') + (r.m ? ' m-' + r.m : '') + (r.grupo === 'Matérias' ? ' busca-mat' : '')} onMouseEnter={() => setSel(i)} onClick={() => vai(r)}>
                   {r.m && r.ic ? (r.ic.includes('.') ? <span className="mini-ic mini-ponto" aria-hidden><i className="ponto-sub" aria-hidden /></span> : <IcTema m={r.m} tema={r.ic} tam={32} />) : <span className="mini-ic"><Icone nome={r.grupo === 'Simulados' ? 'relogio' : r.grupo === 'Matérias' ? (`m_${r.m}` as NomeIcone) : r.grupo === 'Flashcards' ? 'cartas' : 'predio'} /></span>}
-                  <span><span className="tit">{r.titulo}</span><span className="det">{r.det}</span></span>
+                  {/* matérias: só o nome, sem a descrição embaixo (dono, 21/12/2026: "tire estes textos pequenos complementares");
+                      a descrição continua no índice, para "geometria" ainda achar Matemática. "Em preparação" é aviso e fica. */}
+                  <span><span className="tit">{r.titulo}</span>{!(r.grupo === 'Matérias' && r.det !== 'Em preparação') && <span className="det">{r.det}</span>}</span>
                 </button>
               </div>
             );
