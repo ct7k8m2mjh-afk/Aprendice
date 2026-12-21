@@ -24,6 +24,12 @@
   3. Cada passo da resposta precisa apontar a frase da lição que o ensina. Passo sem frase que o ensine é **lacuna**. Frase, palavra ou símbolo que travou a leitura também entra na lista.
   4. As lacunas são corrigidas no texto, a lente de fatos confere cada frase que mudou, e o teste roda de novo só nas paradas que mudaram, com alunos novos.
   5. A lição só vai ao ar quando os três alunos acertam tudo sem nenhuma lacuna.
+
+  **A base que o livro supõe** (21/12/2026, depois da 2.ª rodada do teste): a aritmética do ensino fundamental.
+  - Ela inclui conta com inteiros e frações, regra de sinais, simplificar uma fração, isolar um termo numa igualdade e raiz de quadrado perfeito.
+  - Um passo que só usa essa base não conta como lacuna. Mesmo assim, o exemplo resolvido mostra cada conta por extenso.
+  - O que vai além dessa base tem de estar na lição ou num tópico de "Antes você precisa saber", com o ponto exato à vista na caixa da parada que o usa. Exemplos: os radicais, o comprimento da circunferência e as ternas de Pitágoras.
+  - O Confira entra no teste sem a resposta certa e sem o porquê, para o teste ser cego.
 - O espaço que fica livre é preenchido com conteúdo que ajuda a entender, nunca com enfeite. Exemplos: o que é preciso saber antes, com a fórmula, e a frase da parada anterior para ligar uma parada à outra. A regra do vazio continua valendo: no máximo 5 pautas vazias seguidas.
 
 ## Etapas
