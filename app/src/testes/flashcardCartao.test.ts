@@ -230,7 +230,9 @@ describe('o desenho embaixo da pergunta (opção A, padrão desde 20/12/2026)', 
     (x.classList.contains('fcard-perg') ? 'pergunta' : x.classList.contains('fcard-comfig') ? 'figura' : x.classList.contains('fcard-2d') ? 'desenho' : x.className));
 
   it('os desenhos 2D vêm de dados/desenhos2d.json, com texto alternativo e o WebP em public/ilustracoes/flash2d', () => {
-    expect(Object.keys(desenhos2d).sort()).toEqual(['bio-d004', 'fis-d001', 'mat-d001', 'qui-d018']);
+    // os desenhos de todos os cartões (aprovados pelo dono em 21/12/2026): mais de 500, com os 4 primeiros (18/12/2026)
+    expect(Object.keys(desenhos2d).length).toBeGreaterThan(500);
+    for (const id of ['bio-d004', 'fis-d001', 'mat-d001', 'qui-d018']) expect(Object.keys(desenhos2d)).toContain(id);
     for (const [id, d] of Object.entries(DESENHOS_2D)) {
       expect(d.alt.length, id).toBeGreaterThan(20);
       expect(existsSync(`public/ilustracoes/flash2d/${id}.webp`), id).toBe(true);

@@ -9,9 +9,11 @@
  * resposta. Cartão fora do mapa: sem desenho (só a pergunta).
  *
  * Origem: ilustrações do Aprendice, nenhuma de terceiros (prompt, modelo, job e remoção de fundo de cada uma em
- * conteudo-fonte/desenhos-flash/<id>.txt; a grade do mat-d001 é desenhada por código). Os 4 desenhos de hoje (bio-d004,
- * mat-d001, fis-d001 e qui-d018) foram feitos no Nano Banana 2 pelo Higgsfield em 18/12/2026, antes da regra do dono de
- * 20/12/2026 (imagem gerada só pelo plugin Nano Banana; proibido o Higgsfield); serão refeitos pelo plugin.
+ * conteudo-fonte/desenhos-flash/<id>.txt; a grade do mat-d001 é desenhada por código). Os 4 primeiros (bio-d004,
+ * mat-d001, fis-d001 e qui-d018) são de 18/12/2026; os de todos os outros cartões foram feitos no Nano Banana 2 em
+ * 21/12/2026, pelo Higgsfield (liberado pelo dono nesse dia) e pelo plugin do Google, com as 3 referências de estilo do
+ * dono, conferidos um a um e aprovados pelo dono na página de aprovação em 21/12/2026 ("Desenho em cada cartão, nas 9
+ * matérias"). Os cartões que não dá para desenhar sem texto ficam sem desenho.
  */
 import desenhos2d from './desenhos2d.json';
 

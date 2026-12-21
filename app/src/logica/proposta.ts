@@ -4,19 +4,25 @@
  *   carta=<id>    a sessão da aba Flashcards começa por esse cartão (só para tirar os prints de uma proposta)
  *   tom=claro|medio  o cartão do flashcard num tom suave da matéria (proposta de 21/12/2026, logica/corCartao.ts,
  *                 corSuave): claro (tom claro no tema claro, tom fundo no escuro) ou medio
- *   nome=1        o nome da matéria grande e apagado no alto do cartão, na cor da matéria (proposta de 21/12/2026)
- *   aviso=cima|baixo  o aviso de grafia ("Faltou a cedilha.") junto da letra que faltou, em cima ou embaixo dela, com
- *                 uma setinha (proposta de 21/12/2026); sem a chave, centralizado embaixo da palavra, como hoje
+ *   nome=p|pp|m   o nome da matéria apagado no canto de cima do cartão, na cor da matéria, pequeno (p), menor ainda
+ *                 (pp, refeito depois do "Peço mudanças" do dono na opção A: "o A porém menor ainda") ou médio (m),
+ *                 sem nunca ficar atrás do texto (refeito em 21/12/2026 depois do "Peço mudanças" do dono: "ESTA MUITO
+ *                 GRANDE E ATRAPALHANDO A LEITURA DA ESCRITA")
+ *   caixa=1       a caixa de resposta do modelo do dono ("Sua resposta", campo grande, "Enviar resposta", "Pedir pista" e
+ *                 "Ver gabarito") numa folha clara embaixo da pergunta (proposta de 21/12/2026)
+ *   respiro=1     mais espaço entre o título "Flashcards" e o cartão (proposta de 21/12/2026)
  * As opções aprovadas viraram padrão e as chaves delas saíram: em 18/12/2026 o cartão na cor da matéria com o anel do
  * resultado, a pilha sem as bordas, o seletor de matérias em botões, o botão do próximo com a seta desenhada ("prox") e a
  * letra que faltou em tons da matéria ("letra"); em 20/12/2026 o desenho 2D sem fundo ("des=2d") na opção A do lugar
- * ("lay=a"): texto do cartão centralizado e o desenho embaixo da pergunta (as opções b e c saíram).
+ * ("lay=a"): texto do cartão centralizado e o desenho embaixo da pergunta (as opções b e c saíram); em 21/12/2026 o aviso
+ * de grafia em cima da letra que faltou, com setinha ("aviso=cima"; a opção "baixo" saiu).
  */
 export interface Proposta {
   carta?: string;
   tom?: 'claro' | 'medio';
-  nome?: boolean;
-  aviso?: 'cima' | 'baixo';
+  nome?: 'p' | 'pp' | 'm';
+  caixa?: boolean;
+  respiro?: boolean;
 }
 
 /** Lê as chaves de proposta de um texto de busca ("?a=1&b=2", "a=1&b=2") ou de um hash inteiro ("#/rota?a=1"). */
@@ -29,9 +35,10 @@ export function lePropostaDe(texto: string | null | undefined): Proposta {
   if (carta && /^[a-z]{2,4}-[a-z0-9-]{1,40}$/.test(carta)) out.carta = carta;
   const tom = p.get('tom');
   if (tom === 'claro' || tom === 'medio') out.tom = tom;
-  if (p.get('nome') === '1') out.nome = true;
-  const aviso = p.get('aviso');
-  if (aviso === 'cima' || aviso === 'baixo') out.aviso = aviso;
+  const nome = p.get('nome');
+  if (nome === 'p' || nome === 'pp' || nome === 'm') out.nome = nome;
+  if (p.get('caixa') === '1') out.caixa = true;
+  if (p.get('respiro') === '1') out.respiro = true;
   return out;
 }
 

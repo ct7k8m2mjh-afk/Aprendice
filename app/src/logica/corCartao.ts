@@ -312,3 +312,25 @@ function montaSuave(k: string, principal: string, fundoEscuro: string, fundo: st
   cacheSuave.set(k, out);
   return out;
 }
+
+/** PROPOSTA de 21/12/2026 (chave caixa=1, modelo do dono "Sua resposta"): o botão "Enviar resposta" na cor da matéria,
+ *  sobre a folha do site (creme #FCFAF5 no claro, #24201A no escuro), embaixo da pergunta. No claro, a principal
+ *  escurecida até 4,5:1 com o creme (letra creme); no escuro, clareada até 3:1 com a folha escura e, se preciso, mais,
+ *  até a letra (creme ou tinta) chegar a 4,5:1. */
+export const FOLHA_CLARA = '#FCFAF5';
+export const FOLHA_ESCURA = '#24201A';
+export function botaoNaFolha(principal: string): { c: { bg: string; tx: string }; e: { bg: string; tx: string } } {
+  const bgC = tomContra(principal, FOLHA_CLARA, false, ALVO_TEXTO);
+  let bgE = tomContra(principal, FOLHA_ESCURA, true, ALVO_GRANDE);
+  for (let n = 0; n < 40 && Math.max(contraste(CREME, bgE), contraste(TINTA, bgE)) < ALVO_TEXTO; n++) bgE = mistura('#FFFFFF', 0.06, bgE);
+  return { c: { bg: bgC, tx: CREME }, e: { bg: bgE, tx: letraSobre(bgE) } };
+}
+/** "Pedir pista" (proposta caixa=1): a primeira letra e o tamanho da resposta, sem entregar a palavra. */
+export function pistaDe(verso: string): string {
+  const v = verso.trim();
+  const palavras = v.split(/\s+/).filter(Boolean);
+  const primeira = (v.match(/\p{L}|\p{N}/u)?.[0] || v.charAt(0)).toUpperCase();
+  if (palavras.length > 1) return `Começa com ${primeira} · ${palavras.length} palavras`;
+  const n = [...v].filter((ch) => /\p{L}/u.test(ch)).length;
+  return `Começa com ${primeira} · ${n} letras`;
+}
