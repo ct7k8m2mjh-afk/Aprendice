@@ -271,37 +271,43 @@
    "passos": [
     {
      "faz": "Calcule as capacidades térmicas",
-     "conta": "C_água = 70 · 1 = 70 cal/°C | C_rec = 30 cal/°C | C_ferro = 200 · 0,1 = 20 cal/°C",
-     "porque": "Capacidade térmica = massa × calor específico; a do recipiente já vem pronta.",
+     "conta": "C = m × c | água: 70 × 1 = 70 cal/°C | ferro: 200 × 0,1 = 20 cal/°C",
+     "porque": "C é a capacidade térmica: o calor para o corpo todo mudar 1 °C. É a massa m vezes o calor específico c (calor para 1 g mudar 1 °C). A do recipiente já vem pronta no enunciado: 30 cal/°C.",
      "tipo": "calcular"
     },
     {
      "faz": "Some o que começa a 10 °C",
-     "conta": "C_frio = 70 + 30 = 100 cal/°C",
-     "porque": "Água e recipiente partem da mesma temperatura e recebem calor juntos.",
+     "conta": "água + recipiente: 70 + 30 = 100 cal/°C",
+     "porque": "A água está dentro do recipiente: os dois partem de 10 °C e esquentam juntos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte o balanço e resolva",
-     "conta": "100 · (T − 10) = 20 · (100 − T) → 100T + 20T = 2000 + 1000 → 120T = 3000 → T = 25 °C",
-     "porque": "O calor que o ferro cede ao esfriar é o que a água e o recipiente recebem.",
+     "faz": "Iguale os calores",
+     "conta": "Q = C × ΔT | 100 × (T − 10) = 20 × (100 − T)",
+     "porque": "Q é o calor trocado e ΔT, a variação até a temperatura final T. Água e recipiente sobem de 10 °C a T; o ferro desce de 100 °C a T. Nada se perde para fora: recebido é igual a cedido.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Resolva para T",
+     "conta": "100T − 1000 = 2000 − 20T → 120T = 3000",
+     "porque": "−20T e −1000 trocam de lado somando.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "T = 25 °C → alternativa B",
-     "porque": "A temperatura de equilíbrio é 25 °C.",
+     "conta": "T = 3000/120 → T = 25 °C",
+     "porque": "O 120 passa dividindo. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 25 °C.",
    "checagem": "Substitua T = 25 °C: água e recipiente recebem 100 · 15 = 1500 cal; o ferro cede 20 · 75 = 1500 cal. Fecha.",
    "erradas": {
-    "A": "Não confere: a 20 °C água e recipiente receberiam 100 · 10 = 1000 cal, mas o ferro cederia 20 · 80 = 1600 cal.",
-    "C": "Sai de esquecer o recipiente: 70 · (T − 10) = 20 · (100 − T) → 90T = 2700 → T = 30 °C.",
-    "D": "Não confere: a 35 °C água e recipiente receberiam 100 · 25 = 2500 cal, mas o ferro cederia só 20 · 65 = 1300 cal."
+    "A": "20 °C não confere: água e recipiente receberiam 100 × 10 = 1000 cal, mas o ferro cederia 20 × 80 = 1600 cal. O engano é achar que a esfera quase não esquenta o conjunto.",
+    "C": "Sai de esquecer o recipiente: 70 × (T − 10) = 20 × (100 − T), então 90T = 2700 e T = 30 °C. Ele também esquenta, com 30 cal/°C.",
+    "D": "35 °C não confere: água e recipiente receberiam 100 × 25 = 2500 cal, mas o ferro só cederia 20 × 65 = 1300 cal. O engano é dar peso demais aos 100 °C do ferro, que tem a menor capacidade."
    },
-   "armadilha": "Esquecer a capacidade térmica do recipiente, que também está a 10 °C e absorve calor.",
+   "armadilha": "Esquecer o recipiente: 70 × (T − 10) = 20 × (100 − T) dá T = 30 °C, a C. Ele também está a 10 °C e recebe calor.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura de equilíbrio de recipiente, água e esfera de ferro.",
@@ -317,24 +323,44 @@
   ],
   "quadro": [
    {
-    "linha": "C_ferro = 200 · 0,1 = 20 cal/°C",
-    "nota": "capacidade do ferro"
+    "linha": "C = m × c",
+    "nota": "capacidade térmica"
    },
    {
-    "linha": "C_frio = 70 · 1 + 30 = 100 cal/°C",
-    "nota": "água + recipiente"
+    "linha": "água: 70 × 1 = 70 cal/°C",
+    "nota": "C da água"
    },
    {
-    "linha": "100 · (T − 10) = 20 · (100 − T)",
+    "linha": "ferro: 200 × 0,1 = 20 cal/°C",
+    "nota": "C do ferro"
+   },
+   {
+    "linha": "água + recipiente: 70 + 30 = 100 cal/°C",
+    "nota": "esquentam juntos"
+   },
+   {
+    "linha": "Q = C × ΔT",
+    "nota": "calor trocado"
+   },
+   {
+    "linha": "100 × (T − 10) = 20 × (100 − T)",
     "nota": "recebido = cedido"
    },
    {
-    "linha": "100T + 20T = 2000 + 1000",
-    "nota": "termos com T de um lado"
+    "linha": "100T − 1000 = 2000 − 20T",
+    "nota": "distribui"
    },
    {
-    "linha": "120T = 3000 → T = 25 °C",
-    "nota": "alternativa B"
+    "linha": "120T = 3000",
+    "nota": "junta os termos"
+   },
+   {
+    "linha": "T = 3000/120",
+    "nota": "isola T"
+   },
+   {
+    "linha": "T = 25 °C",
+    "nota": "equilíbrio"
    }
   ],
   "visual": null,
@@ -347,7 +373,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P97e6a8c4": {
   "n": "26",

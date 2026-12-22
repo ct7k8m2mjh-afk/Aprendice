@@ -244,39 +244,45 @@
    "pista": "Transforme os 5,0 L em massa e calcule as duas capacidades térmicas.",
    "passos": [
     {
+     "faz": "Ache a massa da água",
+     "conta": "m = d × V → m = 1,0 × 5,0 = 5,0 kg",
+     "porque": "d é a densidade (1,0 kg/L, dada) e V o volume (5,0 L). O calor específico está por kg, então a água precisa entrar em kg.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Calcule as capacidades térmicas",
-     "conta": "ferro: 2,0 × 450 = 900 J/°C | água: 5,0 × 4000 = 20000 J/°C",
-     "porque": "5,0 L de água têm 5,0 kg.",
+     "conta": "C = m × c | ferro: 2,0 × 450 = 900 J/°C | água: 5,0 × 4000 = 20000 J/°C",
+     "porque": "C é o calor que o corpo todo troca para mudar 1 °C: massa m vezes o calor específico c, que é o calor para 1 kg mudar 1 °C. Do enunciado: 4,5 × 10² = 450 e 4 × 10³ = 4000.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale os calores",
-     "conta": "900 × (120 − T) = 20000 × (T − 20)",
-     "porque": "O ferro cede o que a água recebe.",
+     "conta": "Q = C × ΔT | 900 × (120 − T) = 20000 × (T − 20)",
+     "porque": "Q é o calor trocado e ΔT, a variação até a temperatura final T. O ferro esfria de 120 °C a T; a água esquenta de 20 °C a T. Só eles trocam calor, nada se perde para fora: cedido é igual a recebido.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva para T",
-     "conta": "108000 + 400000 = 20900T → T = 508000/20900 ≈ 24,3 °C",
-     "porque": "Junte os termos com T.",
+     "conta": "108000 − 900T = 20000T − 400000 → 508000 = 20900T → T = 508000/20900 → T ≈ 24,3 °C",
+     "porque": "900 × 120 = 108000 e 20000 × 20 = 400000. O −900T e o −400000 trocam de lado somando.",
      "tipo": "calcular"
     },
     {
-     "faz": "Marque a mais próxima",
+     "faz": "Conclua",
      "conta": "T ≈ 24 °C",
-     "porque": "É a alternativa B.",
+     "porque": "É a alternativa B. Fica perto dos 20 °C da água porque a capacidade dela é mais de 20 vezes a do ferro.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — aproximadamente 24 °C.",
    "checagem": "Estimativa: se a água ficasse em 20 °C, o ferro cederia no máximo 900 × 100 = 90000 J; isso aquece a água em no máximo 90000/20000 = 4,5 °C. O equilíbrio tem de ficar abaixo de 24,5 °C.",
    "erradas": {
-    "A": "57 °C não confere: a água receberia 20000 × 37 = 740000 J, e o ferro cederia só 900 × 63 = 56700 J.",
-    "C": "73 °C não confere: a água receberia 1,06 × 10⁶ J, e o ferro cederia só 42300 J.",
-    "D": "68 °C não confere: a água receberia 960000 J, e o ferro cederia só 46800 J.",
-    "E": "Quem marca E lê o calor específico do ferro como 4500, e não 450 (4,5 × 10²). Com 9000 J/°C do ferro contra 20000 J/°C da água, o equilíbrio cai em cerca de 51 °C."
+    "A": "57 °C não confere: a água receberia 20000 × 37 = 740000 J, e o ferro só cederia 900 × 63 = 56700 J. O engano é achar que os 120 °C do ferro pesam quase tanto quanto a água.",
+    "C": "73 °C não confere: a água receberia 20000 × 53 = 1060000 J, e o ferro só cederia 900 × 47 = 42300 J. O engano é ficar perto da média das temperaturas, 70 °C, sem olhar as capacidades.",
+    "D": "Chega perto quem faz a média simples: (120 + 20)/2 = 70 °C. Ela só vale para capacidades iguais; aqui são 900 J/°C do ferro contra 20000 J/°C da água.",
+    "E": "Sai de ler 4,5 × 10² como 4500: o ferro ficaria com 2 × 4500 = 9000 J/°C, e T = (9000 × 120 + 20000 × 20)/29000 ≈ 51 °C. O certo é 450, que dá 900 J/°C."
    },
-   "armadilha": "Fazer a média das temperaturas sem pesar pelas capacidades térmicas: a água tem capacidade mais de 20 vezes maior.",
+   "armadilha": "Fazer a média simples, (120 + 20)/2 = 70 °C, e marcar a D, a mais próxima. A água tem capacidade térmica mais de 20 vezes maior e puxa T para perto de 20 °C.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura de equilíbrio entre 2,0 kg de ferro a 120 °C e 5,0 L de água a 20 °C.",
@@ -292,20 +298,52 @@
   ],
   "quadro": [
    {
-    "linha": "C_Fe = 2,0 × 450 = 900 J/°C ; C_água = 5,0 × 4000 = 20000 J/°C",
-    "nota": "capacidades"
+    "linha": "m = d × V",
+    "nota": "massa pela densidade"
+   },
+   {
+    "linha": "m = 1,0 × 5,0 = 5,0 kg",
+    "nota": "massa da água"
+   },
+   {
+    "linha": "C = m × c",
+    "nota": "capacidade térmica"
+   },
+   {
+    "linha": "ferro: 2,0 × 450 = 900 J/°C",
+    "nota": "C do ferro"
+   },
+   {
+    "linha": "água: 5,0 × 4000 = 20000 J/°C",
+    "nota": "C da água"
+   },
+   {
+    "linha": "Q = C × ΔT",
+    "nota": "calor trocado"
    },
    {
     "linha": "900 × (120 − T) = 20000 × (T − 20)",
     "nota": "cedido = recebido"
    },
    {
+    "linha": "108000 − 900T = 20000T − 400000",
+    "nota": "distribui"
+   },
+   {
     "linha": "508000 = 20900T",
     "nota": "junta os termos"
    },
    {
-    "linha": "T = 508000/20900 ≈ 24,3 °C",
+    "linha": "T = 508000/20900",
+    "nota": "isola T"
+   },
+   {
+    "linha": "T ≈ 24,3 °C",
     "nota": "equilíbrio"
+   },
+   {
+    "linha": "T ≈ 24 °C",
+    "nota": "arredonda"
    }
   ],
   "visual": null,
@@ -318,7 +356,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f759036": {
   "n": "20",

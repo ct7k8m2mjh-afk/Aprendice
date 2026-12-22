@@ -545,24 +545,24 @@
    "passos": [
     {
      "faz": "Calcule as capacidades térmicas",
-     "conta": "peça: 500 × 0,22 = 110 cal/°C | água: 1000 × 1,00 = 1000 cal/°C",
-     "porque": "Capacidade térmica é massa × calor específico.",
+     "conta": "C = m × c | peça: 500 × 0,22 = 110 cal/°C | água: 1000 × 1 = 1000 cal/°C",
+     "porque": "C é a capacidade térmica: o calor para o corpo todo mudar 1 °C. É a massa m vezes o calor específico c (calor para 1 g mudar 1 °C). Os valores estão no enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale os calores",
-     "conta": "110 × (80 − T) = 1000 × (T − 22,2)",
-     "porque": "O que a peça cede, a água recebe.",
+     "conta": "Q = C × ΔT | 110 × (80 − T) = 1000 × (T − 22,2)",
+     "porque": "Q é o calor trocado e ΔT, a variação até a temperatura final T. A peça esfria de 80 °C a T; a água esquenta de 22,2 °C a T. Só elas trocam calor, nada se perde para fora: cedido é igual a recebido.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva para T",
-     "conta": "8800 − 110T = 1000T − 22200 → 1110T = 31000 → T = 31000/1110 ≈ 27,9 °C",
-     "porque": "Junte os termos com T de um lado.",
+     "conta": "8800 − 110T = 1000T − 22200 → 31000 = 1110T → T = 31000/1110 → T ≈ 27,9 °C",
+     "porque": "−110T e −22200 trocam de lado somando: 8800 + 22200 = 31000 e 1000T + 110T = 1110T.",
      "tipo": "calcular"
     },
     {
-     "faz": "Marque a mais próxima",
+     "faz": "Conclua",
      "conta": "T ≈ 28 °C",
      "porque": "É a alternativa B.",
      "tipo": "concluir"
@@ -571,11 +571,11 @@
    "resposta": "Alternativa B — aproximadamente 28 °C.",
    "checagem": "Média ponderada pelas capacidades: (110 × 80 + 1000 × 22,2)/(110 + 1000) = 31000/1110 ≈ 27,9 °C. Faz sentido ficar perto de 22,2 °C, porque a água tem capacidade térmica quase dez vezes maior.",
    "erradas": {
-    "A": "25 °C não confere: a peça perderia 110 × 55 = 6050 cal e a água ganharia só 1000 × 2,8 = 2800 cal.",
+    "A": "25 °C não confere: a peça cederia 110 × 55 = 6050 cal e a água só receberia 1000 × 2,8 = 2800 cal. O engano é achar que, por ter mais massa, a água quase não esquenta.",
     "C": "Quem marca C usa 80 °C como variação da peça, como se ela esfriasse até 0 °C: 110 × 80 = 1000 × (T − 22,2), e T = 31 °C. A variação certa da peça é 80 − T.",
-    "D": "Quem marca D não troca o sinal ao passar −110T para o outro lado: 1000T − 110T = 31000, ou seja, 890T = 31000 e T ≈ 34,8 °C. O certo é 1110T = 31000."
+    "D": "Chega perto quem não troca o sinal ao passar −110T para o outro lado: 1000T − 110T = 31000, ou 890T = 31000, e T ≈ 34,8 °C. Ele passa somando: 1110T = 31000, e T ≈ 28 °C."
    },
-   "armadilha": "Fazer a média simples das temperaturas: a água tem capacidade térmica muito maior e puxa o equilíbrio para perto de 22,2 °C.",
+   "armadilha": "Usar 80 °C como variação da peça: 110 × 80 = 1000 × (T − 22,2) dá T = 31 °C, a C. A peça não esfria até 0 °C; ela para em T, e a variação é 80 − T.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura de equilíbrio entre 500 g de alumínio a 80 °C e 1 000 g de água a 22,2 °C.",
@@ -591,20 +591,44 @@
   ],
   "quadro": [
    {
-    "linha": "C_peça = 500 × 0,22 = 110 cal/°C ; C_água = 1000 cal/°C",
-    "nota": "capacidades"
+    "linha": "C = m × c",
+    "nota": "capacidade térmica"
+   },
+   {
+    "linha": "peça: 500 × 0,22 = 110 cal/°C",
+    "nota": "C da peça"
+   },
+   {
+    "linha": "água: 1000 × 1 = 1000 cal/°C",
+    "nota": "C da água"
+   },
+   {
+    "linha": "Q = C × ΔT",
+    "nota": "calor trocado"
    },
    {
     "linha": "110 × (80 − T) = 1000 × (T − 22,2)",
     "nota": "cedido = recebido"
    },
    {
-    "linha": "8800 + 22200 = 1110T",
+    "linha": "8800 − 110T = 1000T − 22200",
+    "nota": "distribui"
+   },
+   {
+    "linha": "31000 = 1110T",
     "nota": "junta os termos"
    },
    {
-    "linha": "T = 31000/1110 ≈ 27,9 °C ≈ 28 °C",
+    "linha": "T = 31000/1110",
+    "nota": "isola T"
+   },
+   {
+    "linha": "T ≈ 27,9 °C",
     "nota": "equilíbrio"
+   },
+   {
+    "linha": "T ≈ 28 °C",
+    "nota": "arredonda"
    }
   ],
   "visual": null,
@@ -617,7 +641,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3d68b43c": {
   "n": "36",

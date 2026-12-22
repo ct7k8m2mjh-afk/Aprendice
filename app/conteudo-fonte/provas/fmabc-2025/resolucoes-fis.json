@@ -387,39 +387,45 @@
    "pista": "Calcule quanto calor cada grama de gelo precisa para virar água a 0 °C.",
    "passos": [
     {
+     "faz": "Escreva as duas fórmulas do calor",
+     "conta": "Q = m × c × ΔT | Q = m × L",
+     "porque": "Q é o calor trocado, m a massa, c o calor específico (calor para 1 g mudar 1 °C) e ΔT a variação de temperatura. Para derreter, a temperatura não muda e vale a segunda: L é o calor latente, que derrete 1 g.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Calcule o calor que a água cede",
-     "conta": "Q = 450 × 1 × 20 = 9000 cal",
-     "porque": "A água vai de 20 °C para 0 °C.",
+     "conta": "Q = 450 × 1 × (20 − 0) → Q = 9000 cal",
+     "porque": "São 450 g de água, com c = 1 cal/(g × °C), que esfriam de 20 °C até 0 °C, a temperatura final pedida.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor por grama de gelo",
-     "conta": "0,5 × 20 + 80 = 10 + 80 = 90 cal/g",
-     "porque": "Cada grama sobe de −20 °C a 0 °C (calor sensível) e depois derrete (calor latente).",
+     "faz": "Calcule o que 1 g de gelo recebe",
+     "conta": "esquentar 1 g: 0,5 × 20 = 10 cal | derreter 1 g: 80 cal | total: 10 + 80 = 90 cal",
+     "porque": "O gelo primeiro sobe de −20 °C a 0 °C (20 °C, com c do gelo = 0,5) e depois derrete, com L = 80 cal/g. Os valores estão na tabela.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a massa de gelo",
-     "conta": "m_gelo = 9000/90 = 100 g",
-     "porque": "O calor cedido pela água é todo usado pelo gelo.",
+     "conta": "90 × m = 9000 → m = 9000/90 = 100 g",
+     "porque": "Recipiente isolado, nada se perde para fora: o calor que a água cede é o que o gelo recebe, 90 cal em cada um dos m gramas. O 90 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a água final",
      "conta": "450 + 100 = 550 g",
-     "porque": "Todo o gelo virou água a 0 °C e se juntou à água inicial.",
+     "porque": "A questão pede toda a água líquida no fim: a que já estava lá e a que veio do gelo. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 550 g.",
    "checagem": "Substitua de volta: 100 g de gelo pedem 100 × 0,5 × 20 = 1000 cal para chegar a 0 °C e 100 × 80 = 8000 cal para derreter, total 9000 cal, exatamente o que os 450 g de água cedem.",
    "erradas": {
-    "A": "Não confere: seriam 75 g de gelo, que pedem 75 × 90 = 6750 cal, e a água cede 9000 cal.",
-    "B": "Não confere: seriam 125 g de gelo, que pedem 125 × 90 = 11250 cal, mais que os 9000 cal que a água cede.",
-    "C": "Não confere: seriam 150 g de gelo, que pedem 150 × 90 = 13500 cal, mais que os 9000 cal que a água cede.",
-    "E": "Não confere: seriam 175 g de gelo, que pedem 175 × 90 = 15750 cal, quase o dobro dos 9000 cal que a água cede."
+    "A": "525 g não confere: seriam 75 g de gelo, que só recebem 75 × 90 = 6750 cal dos 9000 cal cedidos, e a água não chegaria a 0 °C. O engano é pôr gelo de menos.",
+    "B": "Chega perto quem subtrai o aquecimento do gelo: 9000/(80 − 10) ≈ 129 g, e 450 + 129 = 579 g. As duas etapas gastam calor, então somam: 90 cal por grama e 100 g de gelo.",
+    "C": "Sai de usar no gelo o c da água (1 × 20 = 20) e ainda subtrair: 9000/(80 − 20) = 150 g, e 450 + 150 = 600 g. O c do gelo é 0,5, e as duas etapas se somam.",
+    "E": "625 g não confere: seriam 175 g de gelo, que pedem 175 × 90 = 15750 cal, bem mais que os 9000 cal cedidos. O engano é pôr gelo demais: sobraria gelo, e a pessoa quer só água líquida."
    },
-   "armadilha": "Esquecer o calor para levar o gelo de −20 °C a 0 °C, ou responder só a massa de gelo em vez da água total.",
+   "armadilha": "Subtrair o aquecimento do gelo em vez de somar: 9000/(80 − 10) ≈ 129 g, e 450 + 129 = 579 g, perto da B. O gelo recebe calor nas duas etapas: 10 + 80 = 90 cal por grama.",
    "alerta": "",
    "essencial": {
     "pede": "A massa de água líquida a 0 °C no fim, misturando gelo a −20 °C com 450 g de água a 20 °C.",
@@ -435,20 +441,44 @@
   ],
   "quadro": [
    {
-    "linha": "Q_água = 450 × 1 × 20 = 9000 cal",
-    "nota": "água cede"
+    "linha": "Q = m × c × ΔT",
+    "nota": "muda a temperatura"
    },
    {
-    "linha": "por grama de gelo: 0,5 × 20 + 80 = 90 cal",
-    "nota": "aquece e derrete"
+    "linha": "Q = m × L",
+    "nota": "derrete"
    },
    {
-    "linha": "m_gelo = 9000/90 = 100 g",
-    "nota": "balanço"
+    "linha": "Q = 450 × 1 × (20 − 0)",
+    "nota": "água de 20 °C a 0 °C"
+   },
+   {
+    "linha": "Q = 9000 cal",
+    "nota": "calor cedido"
+   },
+   {
+    "linha": "esquentar 1 g: 0,5 × 20 = 10 cal",
+    "nota": "de −20 °C a 0 °C"
+   },
+   {
+    "linha": "derreter 1 g: 80 cal",
+    "nota": "calor latente dado"
+   },
+   {
+    "linha": "total: 10 + 80 = 90 cal",
+    "nota": "por grama de gelo"
+   },
+   {
+    "linha": "90 × m = 9000",
+    "nota": "recebido = cedido"
+   },
+   {
+    "linha": "m = 9000/90 = 100 g",
+    "nota": "massa de gelo"
    },
    {
     "linha": "450 + 100 = 550 g",
-    "nota": "água final"
+    "nota": "água inicial + gelo derretido"
    }
   ],
   "visual": null,
@@ -461,7 +491,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdb7908b8": {
   "n": "57",

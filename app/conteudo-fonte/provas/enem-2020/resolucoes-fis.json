@@ -669,26 +669,32 @@
    "pista": "Quanta energia o aquário perde em 1 hora? Quantos quilogramas de água há em 50 L?",
    "passos": [
     {
-     "faz": "Calcule a energia perdida",
-     "conta": "50 × 3 600 = 180 000 J = 180 kJ",
-     "porque": "Potência vezes tempo; 1 h = 3 600 s.",
+     "faz": "Entenda o que os 50 W contam",
+     "conta": "aquário perde 50 W",
+     "porque": "O aquecedor de 50 W só repõe o calor que a água perde. Então a perda também é de 50 W, e 1 W é 1 joule por segundo. Desligado o aquecedor, ela continua.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o calor perdido em 1 h",
+     "conta": "Q = P × Δt → Q = 50 × 3600 = 180000 J | 180000/1000 = 180 kJ",
+     "porque": "P é a potência e Δt, o tempo em segundos: 1 h = 3600 s. O calor específico está em kJ, então passe o calor para kJ.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a massa",
-     "conta": "50 L × 1 kg/L = 50 kg",
-     "porque": "Densidade da água.",
+     "faz": "Calcule a massa de água",
+     "conta": "m = d × V → m = 1 × 50 = 50 kg",
+     "porque": "d é a densidade (1 kg/L) e V, o volume (50 L). O calor específico está por kg.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a variação de temperatura",
-     "conta": "ΔT = Q/(m · c) = 180/(50 × 4,0)",
-     "porque": "De Q = m · c · ΔT.",
+     "conta": "Q = m × c × ΔT → ΔT = Q/(m × c)",
+     "porque": "Q é o calor que a água cede ao ambiente, m a massa, c o calor específico (4,0 kJ para 1 kg mudar 1 K) e ΔT a variação de temperatura. Variar 1 K é o mesmo que variar 1 °C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "ΔT = 0,9 °C",
+     "faz": "Substitua",
+     "conta": "ΔT = 180/(50 × 4,0) → ΔT = 180/200 = 0,9 °C",
      "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
@@ -696,12 +702,12 @@
    "resposta": "Alternativa C: o aquário perde 180 kJ em 1 h; ΔT = 180/(50 × 4,0) = 0,9 °C.",
    "checagem": "Volte: para aquecer 50 kg de água em 0,9 °C são precisos 50 × 4,0 × 0,9 = 180 kJ, o que o aquecedor de 50 W fornece em 3 600 s.",
    "erradas": {
-    "A": "4,0 é o valor do calor específico, em kJ/(kg · K), não uma variação de temperatura.",
+    "A": "Quem marca A repete o calor específico da água, 4,0, que está no enunciado em kJ/(kg × K). Ele entra na conta, mas não é a queda de temperatura: 180/(50 × 4,0) = 0,9 °C.",
     "B": "3,6 é 180/50: dividiu a energia só pela massa. Falta dividir pelo calor específico, 4,0.",
-    "D": "0,6 °C não confere: essa queda corresponderia a 50 × 4,0 × 0,6 = 120 kJ, e o aquário perde 180 kJ em 1 h.",
-    "E": "0,3 °C não confere: corresponderia a 60 kJ, um terço da energia perdida em 1 h."
+    "D": "0,6 °C não confere: essa queda seria de 50 × 4,0 × 0,6 = 120 kJ, o que o aquário perde em 40 min. O engano que chega perto é não usar a hora inteira: em 3600 s são 180 kJ.",
+    "E": "0,3 °C não confere: essa queda seria de 50 × 4,0 × 0,3 = 60 kJ, o que o aquário perde em 20 min. O engano que chega perto é errar o tempo: em 1 h são 180 kJ, o triplo."
    },
-   "armadilha": "Esquecer de dividir pelo calor específico e marcar 3,6.",
+   "armadilha": "Dividir a energia só pela massa, 180/50 = 3,6, e marcar a B. Falta dividir também pelo calor específico, 4,0.",
    "alerta": "",
    "essencial": {
     "pede": "a queda de temperatura da água em 1 h sem aquecimento",
@@ -717,20 +723,44 @@
   ],
   "quadro": [
    {
-    "linha": "Q = 50 × 3 600 = 180 000 J = 180 kJ",
-    "nota": "energia perdida em 1 h"
+    "linha": "aquário perde 50 W",
+    "nota": "50 J por segundo"
    },
    {
-    "linha": "m = 50 kg",
-    "nota": "50 L de água"
+    "linha": "Q = P × Δt",
+    "nota": "potência vezes tempo"
    },
    {
-    "linha": "ΔT = Q/(m · c)",
-    "nota": ""
+    "linha": "Q = 50 × 3600 = 180000 J",
+    "nota": "em 1 h"
    },
    {
-    "linha": "ΔT = 180/(50 × 4,0) = 0,9 °C",
-    "nota": ""
+    "linha": "180000/1000 = 180 kJ",
+    "nota": "joule para quilojoule"
+   },
+   {
+    "linha": "m = d × V",
+    "nota": "massa pela densidade"
+   },
+   {
+    "linha": "m = 1 × 50 = 50 kg",
+    "nota": "massa de água"
+   },
+   {
+    "linha": "Q = m × c × ΔT",
+    "nota": "calor que muda a temperatura"
+   },
+   {
+    "linha": "ΔT = Q/(m × c)",
+    "nota": "m e c passam dividindo"
+   },
+   {
+    "linha": "ΔT = 180/(50 × 4,0)",
+    "nota": "valores"
+   },
+   {
+    "linha": "ΔT = 180/200 = 0,9 °C",
+    "nota": "queda em 1 h"
    }
   ],
   "visual": {
@@ -750,6 +780,7 @@
    "lote": "fis-0001"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

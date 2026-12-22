@@ -522,43 +522,43 @@
    "passos": [
     {
      "faz": "Converta o calor específico da água",
-     "conta": "4180 J/kg·K → 4180/4,18 = 1000 cal/kg·°C → 1 cal/g·°C",
-     "porque": "1 cal = 4,18 J, 1 kg = 1000 g, e variar 1 K é o mesmo que variar 1 °C.",
+     "conta": "4180/4,18 = 1000 cal/(kg × °C) | 1000/1000 = 1 cal/(g × °C)",
+     "porque": "O do óleo está em cal e em grama, então passe o da água também. O enunciado dá 1 cal = 4,18 J: divida por 4,18. Como 1 kg = 1000 g, divida por 1000. Variar 1 K é o mesmo que variar 1 °C.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue I",
-     "conta": "c_água = 1 > c_óleo = 0,5 cal/g·°C",
-     "porque": "O calor específico da água é o dobro do do óleo. I verdadeira.",
+     "conta": "água: c = 1 | óleo: c = 0,5",
+     "porque": "c é o calor específico: calor para 1 g mudar 1 °C. O da água é maior: I é verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Julgue II",
-     "conta": "C_água = 500 · 1 = 500 cal/°C | C_óleo = 2000 · 0,5 = 1000 cal/°C",
-     "porque": "Com 2 kg, o óleo tem o dobro da capacidade térmica da água, apesar do calor específico menor. II falsa.",
-     "tipo": "comparar"
+     "conta": "C = m × c | água: 500 × 1 = 500 cal/°C | óleo: 2000 × 0,5 = 1000 cal/°C",
+     "porque": "C é o calor para o corpo todo mudar 1 °C, e m é a massa: 500 g de água e 2,0 kg = 2000 g de óleo. A do óleo é o dobro: II é falsa.",
+     "tipo": "calcular"
     },
     {
      "faz": "Julgue III",
-     "conta": "500 · (T − 10) = 1000 · (40 − T) → 500T + 1000T = 40000 + 5000 → 1500T = 45000 → T = 30 °C",
-     "porque": "A água fria recebe o calor que o óleo quente cede. III verdadeira.",
+     "conta": "Q = C × ΔT | 500 × (T − 10) = 1000 × (40 − T) → 500T − 5000 = 40000 − 1000T → 1500T = 45000 → T = 45000/1500 = 30 °C",
+     "porque": "Q é o calor trocado e ΔT, a variação até a temperatura final T. A água sobe de 10 °C a T; o óleo desce de 40 °C a T. Calorímetro ideal: nada se perde para fora, recebido é igual a cedido. III é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "I e III verdadeiras → alternativa C",
-     "porque": "II é a única falsa.",
+     "conta": "I e III verdadeiras, II falsa",
+     "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — apenas as afirmativas I e III são verdadeiras.",
    "checagem": "Média ponderada pelas capacidades térmicas: (500 · 10 + 1000 · 40)/1500 = 30 °C, mais perto dos 40 °C do óleo, que tem a maior capacidade térmica.",
    "erradas": {
-    "A": "Exclui I, mas convertendo 4180 J/kg·K = 1 cal/g·°C, a água tem calor específico maior que o óleo (0,5).",
-    "B": "Inclui II e exclui III: C_óleo = 2000 · 0,5 = 1000 cal/°C, maior que C_água = 500 cal/°C; e a mistura dá mesmo 30 °C.",
-    "D": "Inclui II: a capacidade térmica do óleo (1000 cal/°C) é o dobro da da água (500 cal/°C), porque a massa do óleo é 4 vezes maior."
+    "A": "Quem marca A acerta a III, mas se perde nas unidades da I. Convertendo, 4180 J/(kg × K) = 1 cal/(g × °C), maior que o 0,5 do óleo: a I também é verdadeira.",
+    "B": "Quem marca B passa da I para a II sem olhar as massas. O óleo tem 2000 × 0,5 = 1000 cal/°C e a água, 500 × 1 = 500 cal/°C: II é falsa. E a III é verdadeira: T = 30 °C.",
+    "D": "Quem marca D aceita a II pela fama da água de \"guardar mais calor\". Isso vale por grama; aqui há 4 vezes mais óleo, com o dobro da capacidade térmica. E a I é verdadeira."
    },
-   "armadilha": "Achar que, por ter calor específico maior, a água também tem capacidade térmica maior; a massa do óleo é quatro vezes a da água.",
+   "armadilha": "Achar que calor específico maior já garante capacidade térmica maior, aceitar a II e marcar a B. A massa também entra, e a do óleo é 4 vezes a da água.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre a mistura de água e óleo são verdadeiras.",
@@ -574,24 +574,56 @@
   ],
   "quadro": [
    {
-    "linha": "c_água = 4180/4,18 J/kg·K = 1000 cal/kg·°C = 1 cal/g·°C",
-    "nota": "converta: I verdadeira"
+    "linha": "4180/4,18 = 1000 cal/(kg × °C)",
+    "nota": "joule para caloria"
    },
    {
-    "linha": "C_água = 500 · 1 = 500 cal/°C | C_óleo = 2000 · 0,5 = 1000 cal/°C",
-    "nota": "II falsa"
+    "linha": "1000/1000 = 1 cal/(g × °C)",
+    "nota": "kg para g"
    },
    {
-    "linha": "500 · (T − 10) = 1000 · (40 − T)",
-    "nota": "calor recebido = calor cedido"
+    "linha": "água: c = 1",
+    "nota": "por grama"
    },
    {
-    "linha": "1500T = 45000 → T = 30 °C",
-    "nota": "III verdadeira"
+    "linha": "óleo: c = 0,5",
+    "nota": "por grama"
    },
    {
-    "linha": "I e III → alternativa C",
-    "nota": "conclusão"
+    "linha": "C = m × c",
+    "nota": "capacidade térmica"
+   },
+   {
+    "linha": "água: 500 × 1 = 500 cal/°C",
+    "nota": "C da água"
+   },
+   {
+    "linha": "óleo: 2000 × 0,5 = 1000 cal/°C",
+    "nota": "C do óleo"
+   },
+   {
+    "linha": "Q = C × ΔT",
+    "nota": "calor trocado"
+   },
+   {
+    "linha": "500 × (T − 10) = 1000 × (40 − T)",
+    "nota": "recebido = cedido"
+   },
+   {
+    "linha": "500T − 5000 = 40000 − 1000T",
+    "nota": "distribui"
+   },
+   {
+    "linha": "1500T = 45000",
+    "nota": "junta os termos"
+   },
+   {
+    "linha": "T = 45000/1500 = 30 °C",
+    "nota": "equilíbrio"
+   },
+   {
+    "linha": "I e III verdadeiras, II falsa",
+    "nota": "resposta"
    }
   ],
   "visual": null,
@@ -618,7 +650,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P665db00a": {
   "n": "61",
@@ -662,38 +697,44 @@
    "pista": "Escreva a massa e o calor específico do líquido em função dos da água antes de montar a equação.",
    "passos": [
     {
-     "faz": "Escreva os dados do líquido em função da água",
-     "conta": "m_líq = 2m | c_líq = c/3 → m_líq · c_líq = 2m · c/3 = (2/3) · m · c",
-     "porque": "Mesmo volume com o dobro da densidade dá o dobro da massa; o calor específico é um terço.",
+     "faz": "Compare as massas",
+     "conta": "massa = densidade × volume | água: m | líquido: 2m",
+     "porque": "Os volumes são iguais e o líquido tem o dobro da densidade, então tem o dobro da massa. Chame de m a massa da água.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Compare as capacidades térmicas",
+     "conta": "C = massa × calor específico | água: m × c | líquido: 2m × (c/3) = (2/3) × m × c",
+     "porque": "C é a capacidade térmica: o calor para o corpo todo mudar 1 °C. O calor específico é o calor para 1 g mudar 1 °C: c na água e um terço dele, c/3, no líquido.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte o balanço de calor",
-     "conta": "(2/3) · m · c · (T − 20) = m · c · (65 − T)",
-     "porque": "O líquido frio recebe o que a água quente cede; m · c aparece dos dois lados.",
+     "faz": "Iguale os calores",
+     "conta": "Q = C × ΔT | (2/3) × m × c × (T − 20) = m × c × (65 − T) → (2/3) × (T − 20) = 65 − T",
+     "porque": "Q é o calor trocado e ΔT, a variação até a temperatura final T. O líquido sobe de 20 °C a T; a água desce de 65 °C a T. Nada se perde para fora: recebido é igual a cedido. O m × c se cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Cancele m · c e resolva",
-     "conta": "(2/3) · (T − 20) = 65 − T → 2T − 40 = 195 − 3T → 5T = 235 → T = 47 °C",
-     "porque": "Multiplicar tudo por 3 tira a fração; os termos com T vão para um lado.",
+     "faz": "Tire a fração e junte os termos",
+     "conta": "2 × (T − 20) = 3 × (65 − T) → 2T − 40 = 195 − 3T → 5T = 235",
+     "porque": "Multiplique os dois lados por 3 para tirar o denominador. O −3T e o −40 trocam de lado somando.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "T = 47,0 °C → alternativa C",
-     "porque": "A temperatura final é 47,0 °C.",
+     "conta": "T = 235/5 → T = 47,0 °C",
+     "porque": "O 5 passa dividindo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 47,0 °C.",
    "checagem": "Média ponderada pelas capacidades térmicas (2/3 para o líquido, 1 para a água): ((2/3) · 20 + 1 · 65)/(5/3) = 47 °C, mais perto da água, que tem a maior capacidade térmica.",
    "erradas": {
-    "A": "Sai de usar o triplo do calor específico em vez de um terço: fator 2 · 3 = 6 no líquido, 6 · (T − 20) = 65 − T → T ≈ 26,4 °C.",
-    "B": "Sai de pôr o fator 2/3 na água em vez do líquido: (T − 20) = (2/3) · (65 − T) → T = 38,0 °C.",
-    "D": "Sai de dividir pela densidade em vez de multiplicar: fator (1/2) · (1/3) = 1/6 no líquido, (1/6) · (T − 20) = 65 − T → T ≈ 58,6 °C."
+    "A": "Sai de usar o triplo do calor específico em vez de um terço: o fator do líquido vira 2 × 3 = 6, e 6 × (T − 20) = 65 − T dá T ≈ 26,4 °C.",
+    "B": "Sai de pôr o fator 2/3 na água em vez do líquido: T − 20 = (2/3) × (65 − T) dá T = 38,0 °C.",
+    "D": "Sai de dividir pela densidade em vez de multiplicar: o fator do líquido vira (1/2) × (1/3) = 1/6, e (1/6) × (T − 20) = 65 − T dá T ≈ 58,6 °C."
    },
-   "armadilha": "Tratar volumes iguais como massas iguais ou aplicar os fatores de densidade e calor específico ao contrário.",
+   "armadilha": "Pôr o fator 2/3 na água, e não no líquido: T − 20 = (2/3) × (65 − T) dá 38 °C, a B. O enunciado descreve o líquido: dobro da densidade e um terço do calor específico.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura final de volumes iguais de água e de um líquido mais denso e de menor calor específico.",
@@ -709,24 +750,60 @@
   ],
   "quadro": [
    {
-    "linha": "m_líq · c_líq = 2m · c/3 = (2/3) · m · c",
-    "nota": "dobro da massa, um terço do c"
+    "linha": "massa = densidade × volume",
+    "nota": "compara as massas"
    },
    {
-    "linha": "(2/3) · m · c · (T − 20) = m · c · (65 − T)",
-    "nota": "calor recebido = cedido"
+    "linha": "água: m",
+    "nota": "massa da água"
    },
    {
-    "linha": "(2/3) · (T − 20) = 65 − T",
-    "nota": "m · c cancela"
+    "linha": "líquido: 2m",
+    "nota": "mesmo volume, dobro da densidade"
+   },
+   {
+    "linha": "C = massa × calor específico",
+    "nota": "capacidade térmica"
+   },
+   {
+    "linha": "água: m × c",
+    "nota": "capacidade da água"
+   },
+   {
+    "linha": "líquido: 2m × (c/3) = (2/3) × m × c",
+    "nota": "capacidade do líquido"
+   },
+   {
+    "linha": "Q = C × ΔT",
+    "nota": "calor trocado"
+   },
+   {
+    "linha": "(2/3) × m × c × (T − 20) = m × c × (65 − T)",
+    "nota": "recebido = cedido"
+   },
+   {
+    "linha": "(2/3) × (T − 20) = 65 − T",
+    "nota": "m × c se cancela"
+   },
+   {
+    "linha": "2 × (T − 20) = 3 × (65 − T)",
+    "nota": "multiplica por 3"
    },
    {
     "linha": "2T − 40 = 195 − 3T",
-    "nota": "multiplique por 3"
+    "nota": "distribui"
    },
    {
-    "linha": "5T = 235 → T = 47 °C",
-    "nota": "alternativa C"
+    "linha": "5T = 235",
+    "nota": "junta os termos"
+   },
+   {
+    "linha": "T = 235/5",
+    "nota": "isola T"
+   },
+   {
+    "linha": "T = 47,0 °C",
+    "nota": "equilíbrio"
    }
   ],
   "visual": null,
@@ -753,7 +830,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1960883e": {
   "n": "60",
