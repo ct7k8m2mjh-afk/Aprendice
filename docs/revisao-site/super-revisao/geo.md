@@ -15,7 +15,7 @@ por conteúdo.
 Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
 conta 1 (corrigidos lote a lote).
 
-CONTINUAR DE: G02.6 (lote 1 no corretor, 2 e 3 preparados); rodada de enxugamento de 32 questões longas (geo-enxuto-1..3, meta de 300 palavras); G01.1 a G02.5 feitos; leigo sempre em sonnet (coordenação, 03/12; sessão da coordenação arquivada em 09/12); telas conferidas até G02.3, falta G02.4 em diante; só computador (dono, 13/12).
+CONTINUAR DE: G02.6 (lote 1 fechado, lote 2 no corretor, lote 3 no professor); G01.1 a G02.5 feitos; leigo sempre em sonnet (coordenação, 03/12; sessão da coordenação arquivada em 09/12); telas conferidas até G02.3, falta G02.4 em diante; só computador (dono, 13/12). Tamanho: até cerca de 320 palavras visíveis por questão, 380 com muitas contas.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -46,6 +46,7 @@ Lista completa, questão por questão, em `geo-achados.jsonl` (linhas com `"pape
 - P7733f2cb (G01.1, UERR): texto da prova começa com lixo de OCR ("e / Questão 20 / <UERR225001A05E2636>").
 
 ## Para a coordenação
+- Enxugamento (22/12): 32 resoluções de G01.1 a G02.3 tinham passado de 420 palavras visíveis nas rodadas do leigo haiku. Reescritas em cerca de 325 palavras (170 correções, 3 lotes geo-enxuto), conferidas por professor novo; leigo sonnet acertou as 32 (em P471370ae a falha apontada é a máscara do teste). Vale medir o mesmo nas outras matérias.
 - Tela G01.4–G02.3 (22/12, 14 questões, 1280 e 1440 px, claro e escuro): os 4 blocos certos, sem erro no console, sem rolagem lateral, sem marca crua. Revisão por conteúdo (G01.4 a G02.3) e essencial (G01, G02) seguem "em preparação"; a linha Fonte do print é cortada com reticências quando longa (o texto inteiro está na aba Fonte). Print alto "abre rolado" conferido à mão: não procede, abre no início e é legível.
 - Marcas `**` e `~~` na resolução (22/12): o site só converte essas marcas no texto da prova; em passos, erradas, resposta e armadilha saem cruas. Geografia limpa (13 questões). No build de 22/12 restam: por 10 questões, bio 7, ing 2, fs 1.
 - Gabarito preliminar (22/12): P35967412 (A), Pd0dc35db (B) e P71971982 (B) resolvidas às cegas por especialista sem acesso a letra nenhuma; batem com o preliminar.
