@@ -31,3 +31,9 @@ Veredito por item:
 - `remover`: o item não tem conserto seguro (fato duvidoso, ambíguo sem remédio, fora do que a prova cobra, repetido).
 
 Não reescreva por estilo; isso é da lente didática. Devolva o JSON do esquema com um veredito para cada item recebido.
+
+## Revisão das perguntas (dono, 22/12/2026)
+Critério em `fabrica_saida/conteudo/flash-perguntas/CRITERIO.md`. Além dos fatos, confira: `aceita` só com resposta
+certa (sinônimo de verdade, nome e fórmula inteira); `quase` sem o oposto, sem erro grosseiro e sem resposta certa;
+`erro_comum` falando da pergunta atual; a página gravada em `fonte` confirma o fato inteiro (se não, troque pela que
+você abriu). Fonte que não abre não vale: grave só o que abriu.
