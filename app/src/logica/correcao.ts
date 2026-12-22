@@ -94,6 +94,25 @@ export function mesmoNum(a: Num, b: Num): boolean {
 
 const contemNums = (alvo: Num[], resp: Num[]) => alvo.every((x) => resp.some((y) => mesmoNum(x, y)));
 
+/** fórmula química sem índice subscrito nem marcas de escrita ("H₂SO₄", "H_2SO_4" → "H2SO4"), em maiúsculas */
+function formulaLimpa(t: string): string {
+  return t.trim().replace(/[₀-₉]/g, (d) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d))).replace(/[_{}^\s]/g, '').toUpperCase();
+}
+/** A resposta é o fim de uma fórmula aceita, faltando o começo: "SO4" para "H2SO4" (o ânion sem o hidrogênio), "HCO3"
+ *  para "NaHCO3". Só vale para forma aceita que é fórmula com índice (tem número e só símbolos de elemento), com pelo
+ *  menos 3 caracteres digitados e metade da fórmula, começando num símbolo de elemento. O começo da fórmula não entra
+ *  ("H2S" para "H2SO4" é outro ácido), nem outra fórmula inteira ("H2SO3"). */
+export function formulaPelaMetade(resp: string, formas: string[]): boolean {
+  const r = formulaLimpa(resp);
+  if (r.length < 3 || !/^[A-Z0-9()]+$/.test(r) || !/[A-Z]/.test(r)) return false;
+  return formas.some((f) => {
+    const cru = f.trim().replace(/[₀-₉]/g, (d) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d))).replace(/[_{}^\s]/g, '');
+    if (!/\d/.test(cru) || !/^(?:[A-Z][a-z]?\d*|[()]\d*)+$/.test(cru)) return false;
+    const x = cru.toUpperCase(), i = x.length - r.length;
+    return i > 0 && r.length * 2 >= x.length && x.endsWith(r) && /[A-Z(]/.test(cru[i]);
+  });
+}
+
 export function norm(s: string): string {
   s = String(s || '').replace(/[º°]/g, ' graus ').replace(/π/g, ' pi ').replace(/√/g, ' raiz ').replace(/(^|[\s([])-(?=[\dπ√(])/g, '$1 menos ');
   return s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -279,6 +298,8 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     if (g.casa !== 'nao') return certoGrafia(g.grafia);
     // 2) resposta aparentada (quase do cartão): "Foi quase"
     if (ehQuase(c, resp)) return { veredito: 'quase', faltou: [], comentario: RESPOSTA_CURTA.quase };
+    // 2b) fórmula química pela metade ("SO4" para "H₂SO₄": é o íon sulfato, não o ácido): "Foi quase", nunca "certo"
+    if (curto && formulaPelaMetade(resp, alvos)) return { veredito: 'quase', faltou: [], comentario: RESPOSTA_CURTA.quase };
     // 3) a palavra digitada é outro termo da matéria (trava da grafia): no cartão curto é "errado", sem passar pela
     //    aproximação da correção antiga (citocina por citosina, éteres por éster)
     if (curto && g.trava) return { veredito: 'errado', faltou: [], comentario: RESPOSTA_CURTA.errado };
