@@ -4,6 +4,36 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), nas primeiras propostas da página (a mais nova em cima),
 com antes e depois, claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
+## Rodada 16: títulos variados e plano sem caixa (22/12/2026, 16:59)
+O Aaron viu a rodada 15 (com os títulos no marca-texto) e pediu, pelas palavras dele: "os títulos com um ícone e esse
+negócio verde embaixo está muito repetitivo. Eu quero que você dê uma variada... Do flashcards pode tirar. Da meta da
+semana pode deixar. A preparação da Unesp pode tirar. E meus resultados também pode tirar esse ícone. Sobre o plano de
+hoje, tava mais legal como tava antes, só com os quadrados passando, sem ele estar dentro de uma caixa... tá dando
+muita impressão de tela de login da Apple... O retângulo de biologia, quando ele está fechado, está muito grande...
+o site está comendo no final, eu não consigo arrastar até o final para ver 100% tudo."
+
+O que mudou (só opção 2, tema claro, 1440 e 1280), por cima da rodada 15:
+- **Plano de hoje sem caixa:** `.bp-caixa9.pc15` sem fundo, borda, sombra nem barra dos lados; os cartões ficam sobre
+  o papel, com o canto de 18 px e a sombra do cartão do site. Fileira de 272 px (era 320); cartão fechado com 127 px
+  no 1440 e 121 no 1280 (`--bp-g: 6` e `4.8`; menos que isso o nome da matéria em 24 px não cabe).
+- **Títulos variados:** Plano de hoje e "O que você vai estudar hoje?" com os livros e a marca lima; Continue de onde
+  parou só com a marca; Flashcards liso; Meta da semana com o alvo e "da semana" em `--lapis`; Meus resultados sem
+  objeto, com a marca virando um traço fino embaixo de "resultados"; Sua preparação / para a Unesp em duas linhas, a
+  de baixo em `--lapis`.
+- **Prévia de página inteira:** os quadros da comparação têm a altura do conteúdo (sem rolagem por dentro) e o quadro
+  do artefato acompanha; quem rola é só a página do artefato. Ao abrir outra tela (Simulados, passagem), a página vai
+  para o alto da janela e, na volta, retorna ao ponto anterior. O menu lateral fica com a altura de uma tela.
+  Motivo: com a janela de 1440 x 900 rolando dentro da página, no toque o fim ficava fora de alcance.
+
+Arquivos (em `fonte-rodada-16/`): `r16.css`, `r16.py` (monta `inicio/pro16.html` a partir de `pro15.html`),
+`r16_indice.py` (seção `inicio-r16` no topo do artefato), `inicio-pro16.html` (comparação), `t16.cjs` (202 testes,
+com iPad deitado, em pé e computador, com toque), `fim16.cjs` e `ipad16.cjs` (prints). Resposta do Aaron em
+`prototipos/inicio-op2-16`. Nada foi ao site; só entra com o Sim do Josué.
+
+Revisor independente (22/12, 17:20): 1 grave, 2 médios e 4 leves, todos tratados. Grave: ao trocar de tela ou usar os
+botões de cima, a barra presa do artefato cobria o alto da prévia; o ponto de chegada agora desconta a altura dela.
+Sem Lighthouse (prévia no artefato) e sem Safari de iPad de verdade (o toque foi conferido no Chromium).
+
 ## Rodada 15: o Início com a cara do resto do site (22/12/2026, 13:32)
 As rodadas 10 a 14 foram feitas pela sessão Designer Início (registro em `../../estado/inicio.md`). O Aaron viu a 14
 e pediu, pelas palavras dele: "mantenha a opção que tinha do plano de estudos onde ficava alternando... isso aparece

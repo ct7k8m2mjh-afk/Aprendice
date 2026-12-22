@@ -157,6 +157,12 @@ Mesmo formato de entrada de `para-design.md`. Entrada nova sempre no fim, hora d
 - Descrição: o Aaron não gostou da rodada 8 ("tem muito texto, muita função, muito tempo o aluno perde procurando oque fazer... preciso que seja simples") e pediu duas opções, uma na tela inicial e uma que leva a outra tela. Está na página de aprovação dele (https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci, primeira proposta): o aluno toca na matéria e depois no tema e a tarefa entra no plano, com um campo de busca e até 4 tarefas; opção A dentro do bloco Plano de hoje, opção B em uma tela só para montar o plano. Saíram, para simplificar, as vagas, os filtros, as três formas da rodada 8, o plano da semana e a folga. Para o Josué: aprovar ou não depois que o Aaron escolher (resposta em `prototipos/inicio-op2-9`); decidir se o plano da semana volta, se a busca deve mostrar mais de 12 resultados e como a outra tela entra no histórico do navegador. Nada foi ao site. Detalhes em `docs/coordenacao-design/propostas/inicio-profissional/LEIAME.md` (rodada 9).
 - Estado: aberto
 
+### 2026-12-22 16:59 (Brasília) — Aaron: Início com títulos variados e plano sem caixa (rodada 16)
+- Gravidade: baixa
+- Tela: Início
+- Descrição: o Aaron achou os títulos repetitivos ("os títulos com um ícone e esse negócio verde embaixo está muito repetitivo... dê uma variada"), pediu o plano sem caixa ("tava mais legal como tava antes, só com os quadrados passando... tá dando muita impressão de tela de login da Apple"), o cartão fechado menor e o fim da prévia ao alcance. Está na página de aprovação dele (https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), primeira proposta, com a rodada 15 logo abaixo. Para o Josué decidir: (1) o plano solto de novo desfaz, só nesse bloco, o "nada solto fora de caixa" que o próprio Aaron pediu na rodada 13; (2) os objetos 3D ficam só no Plano e na Meta; (3) a pergunta da pista (na caixa ou solta) segue sem resposta. Nada foi ao site.
+- Estado: aberto
+
 ### 2026-12-22 13:32 (Brasília) — Aaron: Início com a cara do resto do site (rodada 15)
 - Gravidade: baixa
 - Tela: Início
