@@ -177,6 +177,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - PRINT P764fce23 (UNEMAT, F06.1) e Pbf47f189 (FCM-MG, F08.3): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
 - PRINT P802465a0 (F08.3): corte embaixo, a linha da alternativa E (45 °C) aparece pela metade; dá para ler, recortar de novo.
 - PRINT com sobra que não atrapalha: Pbe492471 (Unitins 2022), P639d94cc (ENEM 2024), Pb8074628 (PUC Minas), P78558614 (PUC-SP 2026).
+- DADO, F08.5: P67004c26 (UFJF 2025): a prova não traz o comando e imprime σ = 5,7 sem o 10⁻⁸ (erro da banca, dito na resolução); Pb436a7cf: D extraída
+  com trecho do portal Terra colado (print certo); P996770ff (Famerp 2022): na transcrição o 1º verso está centralizado e o 2º à esquerda.
 - DADO, F08.4: P42642b2d (UFT 2023.2 q53): o texto extraído embaralha as fórmulas e traz "0,2 kg" de óleo; o print, que o aluno vê, diz 2,0 kg.
   Pc9102e30 (ITA 2026): texto e alternativas estragados; P5e423c4a, P58fc5401, P8d499ecf e P5990633d: "Dados"/"Note e adote" colado na E.
 - DADO, F08.3: alternativas extraídas com sobra, print certo: P519d1b0d (D virou "25"), Pad835247 (E com os "Dados"), P5697d0ea (E termina em "p p"),
