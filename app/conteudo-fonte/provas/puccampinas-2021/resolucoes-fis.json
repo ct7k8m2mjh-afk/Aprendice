@@ -74,7 +74,7 @@
    "checagem": "Com 60 m/s: 3.600/4 = 900 m para acelerar e 3.600/5 = 720 m para frear. 900 + 720 = 1.620 m.",
    "erradas": {
     "A": "50 m/s não confere: os dois trechos somariam 0,45 × 2.500 = 1.125 m; ainda sobraria pista.",
-    "B": "B não confere: os dois trechos somariam 0,45 × 3.025 ≈ 1.361 m e sobraria pista. O engano que chega perto é dar meia pista para acelerar: V1² = 2 × 2,0 × 810 = 3.240, V1 ≈ 57 m/s; mas a pista não se divide ao meio.",
+    "B": "Não confere: os dois trechos somariam 0,45 × 3.025 ≈ 1.361 m e sobraria pista. O engano que chega perto é dar meia pista para acelerar: V1² = 2 × 2,0 × 810 = 3.240, V1 ≈ 57 m/s; mas a pista não se divide ao meio.",
     "D": "70 m/s não confere: os dois trechos somariam 0,45 × 4.900 = 2.205 m, mais que a pista.",
     "E": "80 sai de usar a pista toda só para acelerar: V1² = 2 × 2,0 × 1.620 = 6.480, V1 ≈ 80,5; faltaria pista para frear."
    },
@@ -168,33 +168,39 @@
    "pista": "As duas velocidades têm direções perpendiculares. Como se calcula o módulo da diferença entre dois vetores perpendiculares?",
    "passos": [
     {
-     "faz": "Calcule o módulo da variação da velocidade",
-     "conta": "√(300² + 400²) = √(90 000 + 160 000) = √250 000 = 500 m/s",
-     "porque": "v₂ − v₁ com vetores perpendiculares: Pitágoras.",
+     "faz": "Escreva o impulso",
+     "conta": "I = m × Δv",
+     "porque": "Impulso é a variação da quantidade de movimento: massa vezes variação da velocidade (Δv). Velocidade tem direção, então Δv não é só a diferença dos números.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Monte o triângulo",
+     "conta": "Δv² = v₁² + v₂²",
+     "porque": "Desenhe v₁ e v₂ saindo do mesmo ponto: Δv liga as duas pontas. Como as direções são perpendiculares, o triângulo é retângulo, e Δv é o lado maior: vale o teorema de Pitágoras.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule Δv",
+     "conta": "Δv = √(300² + 400²) → Δv = √(90 000 + 160 000) → Δv = √250 000 → Δv = 500 m/s",
+     "porque": "As velocidades, 300 m/s e 400 m/s, vêm do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Multiplique pela massa",
-     "conta": "1,50 × 10⁴ × 500 = 7,50 × 10⁶ N · s",
-     "porque": "Impulso = massa × variação da velocidade.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "7,50 × 10⁶ N · s → alternativa D",
-     "porque": "É o módulo do impulso.",
+     "faz": "Calcule o impulso",
+     "conta": "I = 1,50 × 10⁴ × 500 → I = 7,50 × 10⁶ N·s",
+     "porque": "A massa, 1,50 × 10⁴ kg, vem do enunciado. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 7,50 × 10⁶ N · s",
    "checagem": "Pelas quantidades de movimento: antes, 1,5 × 10⁴ × 300 = 4,5 × 10⁶; depois, 1,5 × 10⁴ × 400 = 6,0 × 10⁶, perpendiculares; √(4,5² + 6,0²) × 10⁶ = √56,25 × 10⁶ = 7,5 × 10⁶ N · s.",
    "erradas": {
-    "A": "3,00 × 10⁶ não confere: exigiria variação de velocidade de 200 m/s, e a variação vetorial é 500 m/s.",
-    "B": "4,50 × 10⁶ é a quantidade de movimento inicial (1,5 × 10⁴ × 300), não a variação.",
-    "C": "6,00 × 10⁶ é a quantidade de movimento final (1,5 × 10⁴ × 400), não a variação.",
+    "A": "3,00 × 10⁶ não confere: exigiria Δv de 200 m/s. O engano mais próximo é subtrair, 400 − 300 = 100 m/s, que dá 1,50 × 10⁶. Com direções perpendiculares, Δv = 500 m/s.",
+    "B": "É só a quantidade de movimento do começo: 1,50 × 10⁴ × 300 = 4,50 × 10⁶. O impulso depende da mudança de v₁ para v₂, que vale 500 m/s.",
+    "C": "É só a quantidade de movimento do fim: 1,50 × 10⁴ × 400 = 6,00 × 10⁶. Isso valeria se o avião partisse do repouso; ele já tinha 300 m/s em outra direção.",
     "E": "1,05 × 10⁷ é a soma dos módulos (4,5 × 10⁶ + 6,0 × 10⁶): só valeria se as velocidades tivessem sentidos opostos."
    },
-   "armadilha": "Subtrair os módulos (400 − 300 = 100 m/s) como se as velocidades tivessem a mesma direção.",
+   "armadilha": "Somar as velocidades, 300 + 400 = 700 m/s, leva à alternativa E. Elas são perpendiculares: a variação sai por Pitágoras, 500 m/s.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo do impulso recebido pelo avião.",
@@ -210,27 +216,19 @@
   ],
   "quadro": [
    {
-    "linha": "Δv = √(300² + 400²)",
-    "nota": "Pitágoras"
+    "linha": "I = m × Δv",
+    "nota": "teorema do impulso"
    },
    {
-    "linha": "Δv = √(90 000 + 160 000)",
-    "nota": "eleva ao quadrado"
-   },
-   {
-    "linha": "Δv = √250 000",
-    "nota": "soma"
+    "linha": "Δv² = v₁² + v₂²",
+    "nota": "direções perpendiculares"
    },
    {
     "linha": "Δv = 500 m/s",
     "nota": "tira a raiz"
    },
    {
-    "linha": "I = 1,50 × 10⁴ × 500",
-    "nota": "massa × Δv"
-   },
-   {
-    "linha": "I = 7,50 × 10⁶ N · s",
+    "linha": "I = 7,50 × 10⁶ N·s",
     "nota": "módulo do impulso"
    }
   ],
@@ -244,7 +242,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P24d9dfea": {
   "n": "36",
@@ -401,39 +402,39 @@
    "pista": "Substitua os dois instantes na equação horária antes de pensar em energia: descubra onde a esfera começa e onde termina.",
    "passos": [
     {
+     "faz": "Escolha a relação",
+     "conta": "W = (k × x₁²)/2 − (k × x₂²)/2",
+     "porque": "A mola deformada guarda energia: (k × x²)/2, com k a constante da mola e x a deformação. O trabalho W dela é a energia que ela perde da posição x₁ até x₂.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Ache a posição em t₁ = 0",
-     "conta": "x = 0,20 · cos(π · 0) → x = 0,20 · 1 = 0,20 m",
-     "porque": "cos 0 = 1: a esfera parte da posição de máxima deformação.",
+     "conta": "x₁ = 0,20 × cos(π × 0) = 0,20 × 1 = 0,20 m",
+     "porque": "A expressão de x está no enunciado; troque t por 0. O cosseno de 0 é 1: a mola está na deformação máxima.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a posição em t₂ = 0,5 s",
-     "conta": "x = 0,20 · cos(π · 0,5) → x = 0,20 · 0 = 0",
-     "porque": "cos(π/2) = 0: em meio segundo a esfera chega à posição de equilíbrio.",
+     "conta": "x₂ = 0,20 × cos(π × 0,5) = 0,20 × 0 = 0",
+     "porque": "π × 0,5 é π/2, ou 90°, e cos 90° = 0. A esfera está na posição de equilíbrio, com a mola sem deformação.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o trabalho da força elástica",
-     "conta": "W = 10 × 0,20²/2 − 10 × 0²/2 → W = 0,4/2 = 0,20 J",
-     "porque": "O trabalho da força elástica é a energia potencial elástica que a mola perde entre as duas posições.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "W = 0,20 J",
-     "porque": "O valor positivo, 0,20 J, é a alternativa C.",
+     "faz": "Calcule o trabalho",
+     "conta": "W = (10 × 0,20²)/2 − (10 × 0²)/2 = 0,4/2 − 0 = 0,20 J",
+     "porque": "k = 10 N/m está no enunciado, e 0,20² = 0,04. A mola entrega toda a energia: trabalho positivo, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 0,20 J.",
    "checagem": "Pela energia cinética: em x = 0 a velocidade é máxima, v = ω · A = π × 0,20; com m = k/ω² = 10/π², Ec = m · v²/2 = (10/π²) × (0,2π)²/2 = 0,20 J. Partindo do repouso, o trabalho é essa energia cinética.",
    "erradas": {
-    "A": "Não confere: 0,05 J é a energia com deformação de 0,10 m (10 × 0,10²/2), mas a esfera vai de 0,20 m até 0, e não de 0,10 m.",
-    "B": "Não confere: 0,10 J seria metade da energia em x = 0,20 m; em t = 0,5 s toda a energia potencial (0,20 J) já virou cinética, pois x = 0.",
-    "D": "Não confere: 0,50 J supera a energia total do oscilador, 10 × 0,20²/2 = 0,20 J; a mola não pode fazer mais trabalho do que tem de energia.",
-    "E": "Sai de calcular k · A = 10 × 0,20 = 2,0: isso é a força máxima da mola, em newtons, e não o trabalho."
+    "A": "Quem marca A usa metade da deformação: (10 × 0,10²)/2 = 0,05 J. A esfera sai de 0,20 m, o número que multiplica o cosseno: (10 × 0,20²)/2 = 0,20 J.",
+    "B": "Quem marca B divide por 2 duas vezes: 10 × 0,20² = 0,4, depois 0,4/2 = 0,2 e 0,2/2 = 0,10. A fórmula (k × x²)/2 tem um só 2 embaixo.",
+    "D": "Quem marca D repete o 0,5 do enunciado, que é o instante t₂, em segundos. E 0,50 J passa dos 0,20 J que a mola tinha guardados: ela não pode entregar mais do que tem.",
+    "E": "Quem marca E calcula a força da mola, k × x = 10 × 0,20 = 2,0 N, e a toma como trabalho. A força diminui até zero no caminho; o trabalho é (k × x²)/2 = 0,20 J."
    },
-   "armadilha": "Não descobrir que em t = 0,5 s a esfera está na posição de equilíbrio: sem as posições, não há como usar a energia elástica.",
+   "armadilha": "Parar em k × x = 10 × 0,20 = 2,0 leva à letra E. Isso é a força máxima da mola, em newtons. O trabalho usa x ao quadrado e o 1/2.",
    "alerta": "",
    "essencial": {
     "pede": "O trabalho da força elástica entre t = 0 e t = 0,5 s.",
@@ -449,16 +450,20 @@
   ],
   "quadro": [
    {
-    "linha": "x(0) = 0,20 · cos 0 = 0,20 m",
-    "nota": "posição inicial"
+    "linha": "W = (k × x₁²)/2 − (k × x₂²)/2",
+    "nota": "energia que a mola perde"
    },
    {
-    "linha": "x(0,5) = 0,20 · cos(π/2) = 0",
-    "nota": "posição final: equilíbrio"
+    "linha": "x₁ = 0,20 × cos(π × 0) = 0,20 × 1 = 0,20 m",
+    "nota": "cos 0 = 1"
    },
    {
-    "linha": "W = (10 × 0,20²)/2 − 0 = 0,20 J",
-    "nota": "trabalho = perda de energia elástica"
+    "linha": "x₂ = 0,20 × cos(π × 0,5) = 0,20 × 0 = 0",
+    "nota": "cos 90° = 0"
+   },
+   {
+    "linha": "W = (10 × 0,20²)/2 − (10 × 0²)/2 = 0,4/2 − 0 = 0,20 J",
+    "nota": "trabalho da mola"
    }
   ],
   "visual": null,
@@ -476,6 +481,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

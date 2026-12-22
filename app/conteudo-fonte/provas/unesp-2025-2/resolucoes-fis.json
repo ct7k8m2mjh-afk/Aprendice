@@ -34,19 +34,19 @@
     {
      "faz": "Ache o intervalo",
      "conta": "10 − 2 = 8 s",
-     "porque": "Duração da ultrapassagem.",
+     "porque": "O enunciado diz que a ultrapassagem começa em t = 2 s e termina em t = 10 s.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o deslocamento da moto",
      "conta": "((8 + 10) × 8)/2 = 72 m",
-     "porque": "Área do trapézio.",
+     "porque": "Em v × t, a área sob a linha é o deslocamento, porque velocidade × tempo dá distância. A linha M vai de 8 m/s (t = 2 s) a 10 m/s (t = 10 s): trapézio, área = ((base menor + base maior) × altura)/2, com bases 8 e 10 m/s e altura 8 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o do caminhão",
      "conta": "5 × 8 = 40 m",
-     "porque": "Área do retângulo.",
+     "porque": "A linha C fica em 5 m/s o tempo todo: retângulo de 5 m/s por 8 s.",
      "tipo": "calcular"
     },
     {
@@ -84,16 +84,16 @@
     "nota": "duração"
    },
    {
-    "linha": "(8 + 10) × 8/2 = 72",
-    "nota": "m, moto"
+    "linha": "((8 + 10) × 8)/2 = 72 m",
+    "nota": "moto"
    },
    {
-    "linha": "5 × 8 = 40",
-    "nota": "m, caminhão"
+    "linha": "5 × 8 = 40 m",
+    "nota": "caminhão"
    },
    {
-    "linha": "L = 72 − 40 = 32",
-    "nota": "m"
+    "linha": "L = 72 − 40 = 32 m",
+    "nota": "comprimento do caminhão"
    }
   ],
   "visual": {
@@ -113,6 +113,8 @@
    "lote": "fis-0005"
   },
   "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -155,25 +157,25 @@
    "passos": [
     {
      "faz": "Leia a figura",
-     "conta": "primeiro intervalo: D na horizontal, h na vertical",
-     "porque": "Entre a primeira e a segunda imagem.",
+     "conta": "primeiro intervalo T: anda D e desce h",
+     "porque": "T é o tempo entre duas imagens seguidas. Na figura, da 1ª para a 2ª imagem o projétil anda D na horizontal e desce h (um espaço entre as linhas).",
      "tipo": "localizar"
     },
     {
      "faz": "Tempo pela queda",
-     "conta": "h = g × T²/2 → T = √(2h/g)",
-     "porque": "Queda livre a partir do repouso.",
+     "conta": "h = (g × T²)/2 → T² = (2 × h)/g → T = √((2 × h)/g)",
+     "porque": "O projétil sai na horizontal, então na vertical parte do repouso: a velocidade de queda vai de 0 a g × T, e a média, (g × T)/2, vezes o tempo T dá a altura h. O 2 passa multiplicando e o g passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Velocidade horizontal",
-     "conta": "v₀ = D/T = D × √(g/(2h))",
-     "porque": "Movimento uniforme na horizontal.",
+     "conta": "v₀ = D/T → v₀ = D/√((2 × h)/g) → v₀ = D × √(g/(2 × h))",
+     "porque": "Na horizontal nenhuma força age: v₀ é constante, distância dividida por tempo. Dividir por uma fração é multiplicar por ela invertida.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "D × √(g/(2h))",
+     "conta": "D × √(g/(2 × h))",
      "porque": "É a alternativa D.",
      "tipo": "concluir"
     }
@@ -181,12 +183,12 @@
    "resposta": "Alternativa D: v₀ = D × √(g/(2h)).",
    "checagem": "Com D = 10 m, h = 5 m e g = 10 m/s²: T = 1 s e v₀ = 10 m/s. Na expressão: 10 × √(10/10) = 10 m/s.",
    "erradas": {
-    "A": "Com D = 10 m, h = 5 m e g = 10 m/s², a expressão dá cerca de 4,1 m/s; o projétil anda 10 m em 1 s.",
-    "B": "Sai de inverter a fração ao isolar o tempo, usando T = √(h/(2g)).",
-    "C": "Sai de esquecer o 1/2 da queda livre, usando h = g × T².",
-    "E": "Sai de dividir D por 3; D já é a distância de um só intervalo de tempo."
+    "A": "Sai de supor quedas h, 2h e 3h, total 6h, e usar só D para os três intervalos: T = √((12 × h)/g). As quedas são h, 3h e 5h, e D é de um intervalo só.",
+    "B": "Sai de errar a passagem ao isolar o tempo: o 2 foi dividir, e deu T = √(h/(2 × g)). O certo é T = √((2 × h)/g).",
+    "C": "Sai de esquecer o 2 da queda: com h = g × T², T = √(h/g) e v₀ = D × √(g/h). Partindo do zero, a queda é (g × T²)/2.",
+    "E": "Sai de usar a queda total, 9h (figura), que dá o tempo dos três intervalos, mas só D na horizontal. Em três intervalos o projétil anda 3D; em um só, anda D e desce h."
    },
-   "armadilha": "Esquecer o 1/2 de h = g × T²/2 e marcar a C.",
+   "armadilha": "Marcar C: esquecer o 2 de h = (g × T²)/2 e usar T = √(h/g).",
    "alerta": "",
    "essencial": {
     "pede": "a velocidade de disparo em função de D, g e h",
@@ -202,20 +204,16 @@
   ],
   "quadro": [
    {
-    "linha": "h = g × T²/2",
-    "nota": ""
+    "linha": "primeiro intervalo T: anda D e desce h",
+    "nota": "leitura da figura"
    },
    {
-    "linha": "T = √(2h/g)",
-    "nota": ""
+    "linha": "h = (g × T²)/2 → T² = (2 × h)/g → T = √((2 × h)/g)",
+    "nota": "queda a partir do repouso"
    },
    {
-    "linha": "v₀ = D/T",
-    "nota": ""
-   },
-   {
-    "linha": "v₀ = D × √(g/(2h))",
-    "nota": ""
+    "linha": "v₀ = D/T → v₀ = D/√((2 × h)/g) → v₀ = D × √(g/(2 × h))",
+    "nota": "v₀ constante na horizontal"
    }
   ],
   "visual": {
@@ -233,7 +231,10 @@
    ],
    "data": "2026-11-11",
    "lote": "fis-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc958aac3": {
   "n": "77",
@@ -270,39 +271,33 @@
    "pista": "Só duas forças agem em cada barco e ele está em repouso. Quanto vale o empuxo em relação ao peso?",
    "passos": [
     {
-     "faz": "Use o equilíbrio",
-     "conta": "E = P",
-     "porque": "Só peso e empuxo agem, e o barco está em repouso.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Escreva o peso",
-     "conta": "E = m × g",
-     "porque": "Maior massa, maior peso, maior empuxo.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Descarte os outros parâmetros",
-     "conta": "maior E → maior V(imerso) | L e H não entram em E",
-     "porque": "O empuxo cresce com o volume imerso e não depende da parte fora da água.",
+     "faz": "Escreva o empuxo",
+     "conta": "E = d(água) × V(imerso) × g",
+     "porque": "Empuxo (E) é a força da água para cima. Vale o peso da água deslocada: densidade vezes volume dá a massa, e vezes g dá o peso. Menor volume imerso dá menos empuxo (A cai). L e H não aparecem na fórmula (B e E caem).",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conclua",
-     "conta": "maior empuxo no barco de maior massa → alternativa C",
-     "porque": "É o parâmetro que decide.",
+     "faz": "Escreva o equilíbrio do barco",
+     "conta": "E = P",
+     "porque": "Só o empuxo e o peso (P) agem, e o barco está parado: os dois são iguais.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque o peso pela massa",
+     "conta": "E = m × g",
+     "porque": "Peso é massa (m) vezes g, e g é o mesmo para os dois barcos. Menor peso daria menor empuxo (D cai); maior massa dá maior empuxo: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — maior massa.",
    "checagem": "Pela outra fórmula: E = d × V(imerso) × g. Maior empuxo exige maior volume imerso, e o barco mais pesado é justamente o que afunda mais para deslocar mais água. As duas leituras combinam.",
    "erradas": {
-    "A": "Menor volume imerso desloca menos água: o empuxo é menor.",
-    "B": "A largura sozinha não define o volume imerso; um barco largo e leve desloca pouca água.",
-    "D": "Menor peso é equilibrado por menor empuxo.",
-    "E": "A altura fora da água não entra no empuxo; só a parte imersa desloca água."
+    "A": "Quem marca A inverte a relação. O empuxo é o peso da água deslocada: menor volume imerso desloca menos água e dá empuxo menor.",
+    "B": "Quem marca B pensa que o barco mais largo empurra mais água. A largura sozinha não diz isso: um barco largo e leve afunda pouco e desloca pouca água.",
+    "D": "Quem marca D pensa que o barco leve flutua porque a água o empurra mais. Parado, o empuxo só iguala o peso: menor peso, menor empuxo.",
+    "E": "Quem marca E supõe que barco baixo está mais afundado. H depende da altura do próprio barco, não só do que afundou, e a parte de fora não desloca água."
    },
-   "armadilha": "A figura destaca L e H, que são da parte de fora e não entram na conta do empuxo.",
+   "armadilha": "Usar o que a figura destaca, a largura L (alternativa B) ou a altura H (alternativa E). Nenhuma das duas entra na conta do empuxo.",
    "alerta": "",
    "essencial": {
     "pede": "Qual característica garante maior empuxo sobre um barco que flutua.",
@@ -318,24 +313,16 @@
   ],
   "quadro": [
    {
+    "linha": "E = d(água) × V(imerso) × g",
+    "nota": "L e H não entram"
+   },
+   {
     "linha": "E = P",
-    "nota": "equilíbrio"
+    "nota": "barco em repouso"
    },
    {
     "linha": "E = m × g",
-    "nota": "escreve o peso"
-   },
-   {
-    "linha": "m maior → E maior",
-    "nota": "compara as massas"
-   },
-   {
-    "linha": "E maior → V(imerso) maior",
-    "nota": "volume imerso"
-   },
-   {
-    "linha": "E = d × V(imerso) × g",
-    "nota": "L e H não entram"
+    "nota": "maior massa, maior empuxo"
    }
   ],
   "visual": null,
@@ -348,7 +335,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pe920bee7": {
   "n": "80",
@@ -692,27 +683,27 @@
    "pista": "Antes de ler números, pergunte: quando Calisto está o mais longe possível do centro na projeção, o valor de S é o raio ou o diâmetro?",
    "passos": [
     {
-     "faz": "Leia o máximo e o mínimo de S",
-     "conta": "S máx ≈ +1,8 × 10⁶ km | S mín ≈ −1,8 × 10⁶ km",
-     "porque": "No gráfico, o pico fica perto de 1,85 e o vale perto de −1,8, na unidade 10⁶ km.",
+     "faz": "Leia o pico e o vale do gráfico",
+     "conta": "S do pico ≈ 1,8 × 10⁶ km | S do vale ≈ −1,8 × 10⁶ km",
+     "porque": "S é a posição de Calisto vista sobre um eixo que passa pelo centro de Júpiter (S = 0). O eixo do gráfico está em 10⁶ km; pico e vale ficam a pouco mais de 1,8 e a −1,8.",
      "tipo": "localizar"
     },
     {
-     "faz": "Tire o raio da amplitude",
-     "conta": "R = S máx → R ≈ 1,8 × 10⁶ km",
-     "porque": "A projeção vai de +R a −R; o máximo, medido a partir do zero (centro de Júpiter), é o próprio raio.",
-     "tipo": "calcular"
+     "faz": "Tire o raio da órbita do pico",
+     "conta": "R = S do pico → R ≈ 1,8 × 10⁶ km",
+     "porque": "Calisto fica sempre à distância R do centro. S é máximo quando ela está sobre o próprio eixo: aí a distância até o centro é o raio inteiro.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Leia um ciclo completo",
-     "conta": "mínimos em t ≈ 3 dias e t ≈ 20 dias → T = 20 − 3 = 17 dias",
-     "porque": "De um mínimo ao mínimo seguinte, Calisto volta à mesma posição: é uma volta inteira.",
+     "faz": "Leia uma volta completa",
+     "conta": "T = t₂ − t₁ → T = 20 − 3 = 17 dias",
+     "porque": "Período T é o tempo de uma volta. De um vale (t₁ ≈ 3 dias) ao vale seguinte (t₂ ≈ 20 dias), Calisto volta à mesma posição; do vale ao pico seria só meia volta.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "R ≈ 1,8 × 10⁶ km e T ≈ 17 dias → alternativa E",
-     "porque": "Raio pela amplitude, período pelo ciclo completo.",
+     "conta": "raio: 1,8 × 10⁶ km | período: 17 dias",
+     "porque": "É o par da alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -720,11 +711,11 @@
    "checagem": "Confira o período pelo máximo: o pico está em t ≈ 11 dias, cerca de 8 a 8,5 dias depois do mínimo de t ≈ 3. De um mínimo a um máximo passa meia volta, então a volta inteira leva cerca de 17 dias.",
    "erradas": {
     "A": "Sai de tomar a distância entre o pico e o vale, 1,8 − (−1,8) = 3,6 × 10⁶ km; isso é o diâmetro da órbita, não o raio.",
-    "B": "O raio está certo, mas 8,5 dias é meio período, o tempo do mínimo ao máximo; a volta completa vai de mínimo a mínimo, cerca de 17 dias.",
+    "B": "Acerta o raio, mas toma como período o tempo do vale ao pico, cerca de 8,5 dias, que é só meia volta (17/2 = 8,5). A volta completa vai de um vale ao vale seguinte: 20 − 3 = 17 dias.",
     "C": "Sai de achar que 1,8 × 10⁶ km é a distância de pico a vale e dividi-la por 2: 9,0 × 10⁵ km. O máximo, medido a partir do zero, já é o raio.",
     "D": "Junta os dois erros: metade do raio (9,0 × 10⁵ km) e meio período (8,5 dias)."
    },
-   "armadilha": "O máximo da projeção já é o raio, e o período vai de mínimo a mínimo; dobrar ou dividir por 2 a toa leva às outras alternativas.",
+   "armadilha": "Tomar a distância do pico ao vale, 1,8 + 1,8 = 3,6 (× 10⁶ km), como raio e marcar A. O zero do eixo é o centro de Júpiter: do zero ao pico já é o raio.",
    "alerta": "",
    "essencial": {
     "pede": "O raio da órbita de Calisto e seu período, lidos no gráfico da projeção S × t.",
@@ -740,16 +731,12 @@
   ],
   "quadro": [
    {
-    "linha": "S máx ≈ 1,8 × 10⁶ km → R ≈ 1,8 × 10⁶ km",
-    "nota": "amplitude da projeção é o raio"
-   },
-   {
-    "linha": "t mín₁ ≈ 3 dias; t mín₂ ≈ 20 dias",
-    "nota": "dois mínimos seguidos"
+    "linha": "R ≈ 1,8 × 10⁶ km",
+    "nota": "do zero ao pico"
    },
    {
     "linha": "T = 20 − 3 = 17 dias",
-    "nota": "um ciclo completo"
+    "nota": "de vale a vale"
    }
   ],
   "visual": null,
@@ -762,6 +749,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

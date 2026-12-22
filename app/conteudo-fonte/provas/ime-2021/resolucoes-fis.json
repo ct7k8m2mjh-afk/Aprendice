@@ -73,10 +73,10 @@
    "resposta": "Alternativa E — 3, 1 e −1.",
    "checagem": "Confira a regra: com y = n·λ·D/(2d), n par dá diferença de caminho de um número inteiro de λ (claras) e n ímpar dá λ/2 a mais (escuras). P é escura, então n tem de ser ímpar; e como há uma franja clara entre a central e P, n = 3, não 1.",
    "erradas": {
-    "A": "A sai de tomar P como a primeira franja escura (n = 1). Os expoentes estão certos, mas entre O e P há uma franja clara: P é a segunda escura, n = 3.",
+    "A": "Sai de tomar P como a primeira franja escura (n = 1). Os expoentes estão certos, mas entre O e P há uma franja clara: P é a segunda escura, n = 3.",
     "B": "B junta dois enganos: n = 1 (P como primeira escura) e z = 1, mas v · f tem unidade (m/s) · (1/s) = m/s², não metro.",
-    "C": "C não confere: n = 2 é par, franja clara, e P é escura; e x = z = −1 dá 1/(v · f), de unidade s²/m, não metro.",
-    "D": "D acerta n = 3, mas multiplica v por f (z = 1): v · f tem unidade m/s², não metro. O comprimento é v/f."
+    "C": "Não confere: n = 2 é par, franja clara, e P é escura; e x = z = −1 dá 1/(v · f), de unidade s²/m, não metro.",
+    "D": "Acerta n = 3, mas multiplica v por f (z = 1): v · f tem unidade m/s², não metro. O comprimento é v/f."
    },
    "armadilha": "Escolher z = 1 sem testar a dimensão; v·f não é comprimento.",
    "alerta": "",
@@ -167,39 +167,57 @@
    "pista": "Ponha A na origem e ache as posições horizontais de B e C e a altura de BC usando o triângulo 3-4-5.",
    "passos": [
     {
-     "faz": "Monte as coordenadas",
-     "conta": "altura = (3 × 4)/5 = 2,4 m | B: x = −√(3² − 2,4²) = −1,8 m | C: x = +√(4² − 2,4²) = +3,2 m",
-     "porque": "O triângulo é retângulo em A (3² + 4² = 5²), e a altura relativa à hipotenusa é o produto dos catetos dividido por ela.",
+     "faz": "Ache a altura do triângulo",
+     "conta": "h = (AB × AC)/BC = (3 × 4)/5 = 2,4 m",
+     "porque": "Os lados 3, 4 e 5 formam um triângulo com ângulo reto em A. A área é a mesma pelos dois caminhos: (AB × AC)/2 = (BC × h)/2. Daí sai h. Na figura, B e C ficam no alto, os dois à altura h acima do pino A.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os torques dos pesos em A",
-     "conta": "3μ × (−0,9) + 4μ × 1,6 + 5μ × 0,7 = −2,7μ + 6,4μ + 3,5μ = 7,2μ (× g, em N·m)",
-     "porque": "Cada barra pesa μ × comprimento × g, aplicado no meio: AB em −0,9 m, AC em 1,6 m, BC em (−1,8 + 3,2)/2 = 0,7 m. O total positivo, à direita, gira no sentido horário.",
+     "faz": "Ache B e C na horizontal",
+     "conta": "B: √(3² − 2,4²) = 1,8 m à esquerda de A | C: √(4² − 2,4²) = 3,2 m à direita de A",
+     "porque": "É Pitágoras: cada barra inclinada é o maior lado de um triângulo com um lado na vertical, a altura 2,4 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale ao torque da força horizontal",
-     "conta": "F × 2,4 = 7,2μg → F = 7,2μg/2,4 = 3μg",
-     "porque": "A força horizontal aplicada em B ou C tem braço igual à altura, 2,4 m.",
+     "faz": "Ache o meio de cada barra",
+     "conta": "AB: 1,8/2 = 0,9 m à esquerda | AC: 3,2/2 = 1,6 m à direita | BC: (3,2 − 1,8)/2 = 0,7 m à direita",
+     "porque": "O peso de uma barra uniforme age no meio dela. As distâncias são medidas na horizontal, a partir de A.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva o peso de cada barra",
+     "conta": "AB: 3 × µ × g | AC: 4 × µ × g | BC: 5 × µ × g",
+     "porque": "µ é a massa de cada metro de barra. A massa é µ vezes o comprimento, e o peso é a massa vezes g.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Some os torques dos pesos",
+     "conta": "4µg × 1,6 + 5µg × 0,7 − 3µg × 0,9 = 6,4µg + 3,5µg − 2,7µg = 7,2µg",
+     "porque": "Torque é o efeito de giro: força vezes a distância ao pino A. Os pesos à direita giram no sentido horário; o de AB, à esquerda, no contrário, e por isso é subtraído. Sobra giro horário.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale ao torque da força",
+     "conta": "F × h = 7,2µg → F = 7,2µg/2,4 = 3µg",
+     "porque": "B e C estão à mesma altura, então uma força horizontal em qualquer um deles tem distância h = 2,4 m até A.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o sentido",
-     "conta": "no topo, força para a esquerda (←) → giro anti-horário",
-     "porque": "Os pesos giram para a direita (horário); uma força horizontal no alto do triângulo apontando para a esquerda gira no sentido oposto. A única alternativa com 3μg e ← é a B.",
+     "conta": "força no alto, para a esquerda (←): giro anti-horário",
+     "porque": "Na figura, o pino A está embaixo e B e C, no alto. Os pesos tombam o triângulo para a direita (giro horário). Para impedir, a força leva o alto para a esquerda. Com 3µg e sentido ←, só existe a alternativa B, com a força aplicada em B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — módulo 3μg, aplicada em B, para a esquerda.",
    "checagem": "Confira pelo centro de massa: a massa total é 12μ, e a posição horizontal do centro de massa é 7,2μ/12μ = 0,6 m à direita de A. Peso total 12μg com braço 0,6 m dá 7,2μg, igual a 3μg × 2,4 m.",
    "erradas": {
-    "A": "Não confere: para a direita, a força somaria seu giro ao dos pesos (ambos horários), e 6μg × 2,4 = 14,4μg é o dobro do torque dos pesos.",
-    "C": "Módulo certo, sentido trocado: para a direita, a força gira no mesmo sentido horário dos pesos e o triângulo tomba.",
-    "D": "Módulo certo, sentido trocado: em C a força tem o mesmo braço de 2,4 m, mas para a direita gira no mesmo sentido dos pesos.",
-    "E": "Não confere: o sentido está certo, mas 6μg × 2,4 = 14,4μg é o dobro dos 7,2μg dos pesos; o triângulo giraria para a esquerda."
+    "A": "Quem marca A esquece de dividir por 2 para achar o meio de cada barra (usa 1,8, 3,2 e 1,4 m): o torque dobra, 14,4µg, e F = 6µg. E ainda erra o sentido: para a direita, a força gira igual aos pesos.",
+    "C": "Quem marca C acha o módulo certo, 3µg, mas aponta a força para o lado em que há mais peso. Para a direita, no alto, ela gira no sentido horário, igual aos pesos, e o triângulo tomba.",
+    "D": "Quem marca D acha 3µg e percebe que em C a distância até A é a mesma, 2,4 m, mas erra o sentido. Para a direita, a força ajuda os pesos a tombar o triângulo.",
+    "E": "Quem marca E acerta o sentido, mas esquece de dividir por 2 para achar o meio de cada barra (usa 1,8, 3,2 e 1,4 m): o torque dobra, 14,4µg, e F = 14,4µg/2,4 = 6µg."
    },
-   "armadilha": "Errar o sentido: os pesos ficam mais à direita do pino, e a força no alto tem de puxar para a esquerda.",
+   "armadilha": "Acertar 3µg e apontar a força para a direita leva às letras C ou D. Os pesos já giram no sentido horário; a força tem de puxar para a esquerda.",
    "alerta": "",
    "essencial": {
     "pede": "o módulo, o ponto de aplicação e o sentido da força horizontal que equilibra o triângulo apoiado em A",
@@ -215,24 +233,32 @@
   ],
   "quadro": [
    {
-    "linha": "h = 3 · 4/5 = 2,4",
-    "nota": "altura de BC"
+    "linha": "h = (AB × AC)/BC = (3 × 4)/5 = 2,4 m",
+    "nota": "altura de B e de C"
    },
    {
-    "linha": "xB = −1,8 | xC = 3,2",
-    "nota": "posições"
+    "linha": "B: √(3² − 2,4²) = 1,8 m à esquerda de A | C: √(4² − 2,4²) = 3,2 m à direita de A",
+    "nota": "por Pitágoras"
    },
    {
-    "linha": "3μ · (−0,9) + 4μ · 1,6 + 5μ · 0,7 = 7,2μ",
-    "nota": "torque dos pesos dividido por g"
+    "linha": "AB: 1,8/2 = 0,9 m à esquerda | AC: 3,2/2 = 1,6 m à direita | BC: (3,2 − 1,8)/2 = 0,7 m à direita",
+    "nota": "onde age cada peso"
    },
    {
-    "linha": "F · 2,4 = 7,2μg",
-    "nota": "torques iguais"
+    "linha": "AB: 3 × µ × g | AC: 4 × µ × g | BC: 5 × µ × g",
+    "nota": "µ × comprimento × g"
    },
    {
-    "linha": "F = 3μg, ←",
-    "nota": "módulo e sentido"
+    "linha": "4µg × 1,6 + 5µg × 0,7 − 3µg × 0,9 = 6,4µg + 3,5µg − 2,7µg = 7,2µg",
+    "nota": "giro horário"
+   },
+   {
+    "linha": "F × h = 7,2µg → F = 7,2µg/2,4 = 3µg",
+    "nota": "módulo da força"
+   },
+   {
+    "linha": "força no alto, para a esquerda (←): giro anti-horário",
+    "nota": "contra os pesos"
    }
   ],
   "visual": null,
@@ -245,7 +271,12 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0050"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Paf65533f": {
   "n": "29",
@@ -289,39 +320,39 @@
    "pista": "Compare primeiro os raios dos dois planetas usando a velocidade de escape; só depois pense na densidade.",
    "passos": [
     {
-     "faz": "Escreva a razão das velocidades ao quadrado",
-     "conta": "(v_X/v_T)² = (M_X/M_T) × (R_T/R_X)",
-     "porque": "Elevando v = √(2GM/R) ao quadrado, 2 e G cancelam na razão entre os planetas.",
+     "faz": "Parta da velocidade de escape",
+     "conta": "m × v²/2 = G × M × m/R → v² = 2 × G × M/R",
+     "porque": "É a menor velocidade para sair do planeta e não voltar: a energia do movimento paga a que prende o corpo. M e R são a massa e o raio do planeta; G, uma constante. O m do corpo cancela, e o 2 passa multiplicando.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Divida a de X pela da Terra",
+     "conta": "(vX/vT)² = (MX/MT) × (RT/RX)",
+     "porque": "O 2 e o G são iguais nos dois planetas e cancelam. O raio está embaixo na fórmula, por isso a razão dos raios fica invertida.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os dados",
-     "conta": "2² = 4 × (R_T/R_X) → 4 = 4 × (R_T/R_X)",
-     "porque": "A velocidade de escape de X é o dobro e a massa é 4 vezes a da Terra.",
+     "conta": "2² = 4 × (RT/RX) → 4 = 4 × (RT/RX) → RT/RX = 1",
+     "porque": "Do enunciado: a velocidade de X é o dobro e a massa é 4 vezes a da Terra. Dividindo os dois lados por 4, sobra 1: os raios são iguais.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole a razão dos raios",
-     "conta": "R_T/R_X = 1 → R_X = R_T",
-     "porque": "Dividindo os dois lados por 4, sobra 1: os raios são iguais.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Calcule a razão das densidades",
-     "conta": "d_X/d_T = (M_X/M_T) × (R_T/R_X)³ = 4 × 1³ = 4,00",
-     "porque": "Com o mesmo raio, o volume é o mesmo, e a densidade cresce na mesma proporção da massa: alternativa E.",
+     "faz": "Compare as densidades",
+     "conta": "dX/dT = (MX/MT) × (RT/RX)³ → dX/dT = 4 × 1³ → dX/dT = 4,00",
+     "porque": "Densidade é massa/volume. O volume da esfera, (4/3) × π × R³, cresce com o cubo do raio. Raios iguais dão volumes iguais: com 4 vezes a massa, X é 4 vezes mais denso. Alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — a densidade de X é 4,00 vezes a da Terra.",
    "checagem": "Pense no caso: mesmo raio e massa 4 vezes maior dá GM/R 4 vezes maior, e a velocidade de escape, que é a raiz disso, dobra. Bate com o enunciado.",
    "erradas": {
-    "A": "0,25 sai de inverter a razão: d_T/d_X = 1/4.",
-    "B": "0,64 não confere: exigiria (R_T/R_X)³ = 0,16, mas a velocidade de escape fixa R_X = R_T.",
-    "C": "1,00 sai de usar a razão dos raios, R_T/R_X = 1, como se fosse a das densidades, esquecendo a massa 4 vezes maior.",
-    "D": "2,00 sai de usar a razão das velocidades de escape, 2, como razão das densidades."
+    "A": "Quem marca A faz a razão ao contrário, Terra dividida por X: 1/4 = 0,25. O enunciado pede a densidade de X dividida pela da Terra, que é 4.",
+    "B": "Não confere: a razão é 4 × (RT/RX)³, e RT/RX = 1. Quem supõe densidades iguais acha RT/RX = 1/∛4 ≈ 0,63, perto de 0,64, mas isso é razão de raios e contraria a velocidade de escape dada.",
+    "C": "Quem marca C acha RT/RX = 1 e para aí. Esse 1 é a razão dos raios. A densidade ainda leva a massa, que é 4 vezes maior no mesmo volume.",
+    "D": "Quem marca D passa a razão das velocidades, 2, direto para as densidades. A velocidade só serve para achar o raio; com raios iguais, a densidade segue a massa: 4."
    },
-   "armadilha": "Parar na conclusão de que os raios são iguais: a densidade ainda leva a massa, que é 4 vezes maior.",
+   "armadilha": "Achar RT/RX = 1 e parar leva a 1,00, a alternativa C. Esse 1 é a razão dos raios; a densidade ainda leva a massa.",
    "alerta": "",
    "essencial": {
     "pede": "a razão entre a densidade de X e a da Terra",
@@ -337,20 +368,28 @@
   ],
   "quadro": [
    {
-    "linha": "(v_X/v_T)² = (M_X/M_T)(R_T/R_X)",
-    "nota": "escape ao quadrado"
+    "linha": "v² = 2 × G × M/R",
+    "nota": "velocidade de escape"
    },
    {
-    "linha": "4 = 4 × (R_T/R_X)",
+    "linha": "(vX/vT)² = (MX/MT) × (RT/RX)",
+    "nota": "divide X pela Terra"
+   },
+   {
+    "linha": "4 = 4 × (RT/RX)",
     "nota": "substitui"
    },
    {
-    "linha": "R_T/R_X = 1",
+    "linha": "RT/RX = 1",
     "nota": "raios iguais"
    },
    {
-    "linha": "d_X/d_T = 4 × 1³ = 4,00",
-    "nota": "densidade ∝ M/R³"
+    "linha": "dX/dT = (MX/MT) × (RT/RX)³",
+    "nota": "massa/volume"
+   },
+   {
+    "linha": "dX/dT = 4,00",
+    "nota": "4 vezes mais denso"
    }
   ],
   "visual": null,
@@ -363,7 +402,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0054"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P33b96efc": {
   "n": "28",
@@ -411,45 +454,45 @@
    "pista": "Compare o volume que o gelo ocupa abaixo da água com o volume da água em que ele se transforma.",
    "passos": [
     {
-     "faz": "Escreva a flutuação do gelo",
-     "conta": "V(submerso) = m(gelo)/d(água)",
-     "porque": "Flutuando, o gelo desloca água de massa igual à dele.",
+     "faz": "Escreva o empuxo sobre o gelo",
+     "conta": "E = d(água) × V(sub) × g",
+     "porque": "Empuxo (E) é a força da água para cima. Vale o peso da água deslocada: densidade vezes volume dá a massa dessa água, e vezes g dá o peso. V(sub) é o volume do gelo dentro da água.",
      "tipo": "localizar"
     },
     {
+     "faz": "Iguale o empuxo ao peso",
+     "conta": "E = P | d(água) × V(sub) × g = m × g → V(sub) = m/d(água)",
+     "porque": "O gelo flutua parado: o empuxo é igual ao peso P, que é a massa m do gelo vezes g. O g cancela, e a densidade passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Derreta o gelo",
-     "conta": "água do derretimento: V = m(gelo)/d(água) = V(submerso) → nível constante (II)",
-     "porque": "A água que surge preenche exatamente o volume que a parte submersa ocupava.",
+     "conta": "V(derretida) = m/d(água) = V(sub)",
+     "porque": "Volume é massa dividida pela densidade. A massa m não muda ao derreter e passa a ter a densidade da água: a água nova ocupa exatamente o lugar da parte submersa. O nível fica constante, sentença II.",
      "tipo": "comparar"
     },
     {
-     "faz": "Acelere o elevador",
-     "conta": "d(água) × V(submerso) × (g + a) = m(gelo) × (g + a) → V(submerso) igual (V)",
-     "porque": "A gravidade efetiva aumenta igualmente no peso e no empuxo, e cancela.",
+     "faz": "Acelere o elevador para cima",
+     "conta": "d(água) × V(sub) × (g + a) = m × (g + a) → V(sub) = m/d(água)",
+     "porque": "Quando o elevador acelera para cima, tudo dentro dele pesa mais, como você sente nos pés: é como se a gravidade fosse g + a. Isso vale para o gelo e para a água deslocada, então (g + a) cancela.",
      "tipo": "comparar"
     },
     {
-     "faz": "Elimine as combinações",
-     "conta": "I e III caem (nível não muda) | IV cai (V(submerso) não muda)",
-     "porque": "Só sobram as sentenças II e V.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "II e V → alternativa E",
-     "porque": "Nos dois casos o nível da água permanece constante.",
+     "faz": "Compare com o elevador parado",
+     "conta": "V(sub) não muda",
+     "porque": "O gelo desloca o mesmo volume de água: o nível fica constante, sentença V. Juntando II e V, é a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — II e V: o nível permanece constante nos dois casos.",
    "checagem": "Teste um caso extremo no elevador: se a aceleração fosse enorme, o gelo ficaria \"mais pesado\", mas a água também, e o empuxo cresceria na mesma proporção. Como a razão entre peso e empuxo por volume não depende de g, a fração submersa só depende de d(gelo)/d(água).",
    "erradas": {
-    "A": "Não confere: I diz que o nível sobe com o derretimento, mas a água formada ocupa exatamente o volume submerso do gelo; IV também falha, pois g + a cancela.",
-    "B": "Não confere: IV diz que o nível sobe no elevador, mas g + a multiplica peso e empuxo igualmente e o volume submerso não muda.",
-    "C": "Não confere: III diz que o nível desce com o derretimento, mas a massa de água formada é igual à massa deslocada pelo gelo.",
-    "D": "Não confere: I diz que o nível sobe com o derretimento, mas a água formada ocupa exatamente o volume que o gelo deslocava."
+    "A": "Quem marca A soma a parte de fora do gelo ao nível e acha que o elevador empurra a água para cima. Mas a água do gelo ocupa só o volume submerso, e g + a cancela no peso e no empuxo.",
+    "B": "Quem marca B acerta o derretimento, mas pensa que o gelo \"mais pesado\" no elevador afunda mais. A água também fica mais pesada, o empuxo cresce igual e o volume submerso não muda.",
+    "C": "Quem marca C acerta o elevador, mas lembra que o gelo encolhe ao derreter e conclui que o nível desce. O que encolhe é a parte que estava fora da água: o volume final é igual ao submerso.",
+    "D": "Quem marca D acerta o elevador, mas soma a parte de fora do gelo ao nível. A água que se forma ocupa exatamente o volume que o gelo já deslocava: o nível não sobe."
    },
-   "armadilha": "Achar que o gelo para fora da água vai fazer o nível subir: a parte emersa só compensa o gelo ser menos denso.",
+   "armadilha": "Achar que o gelo que está fora da água fará o nível subir ao derreter (sentença I, alternativas A e D). A água formada só preenche o volume que já estava submerso.",
    "alerta": "",
    "essencial": {
     "pede": "O que acontece com o nível da água quando o gelo flutuante derrete e quando o copo sobe acelerado.",
@@ -465,28 +508,24 @@
   ],
   "quadro": [
    {
-    "linha": "V(submerso) = m(gelo)/d(água)",
-    "nota": "flutuação"
+    "linha": "E = d(água) × V(sub) × g",
+    "nota": "peso da água deslocada"
    },
    {
-    "linha": "V(água derretida) = m(gelo)/d(água)",
-    "nota": "mesma massa"
+    "linha": "E = P",
+    "nota": "o gelo flutua"
    },
    {
-    "linha": "V(água derretida) = V(submerso)",
+    "linha": "V(sub) = m/d(água)",
+    "nota": "volume dentro da água"
+   },
+   {
+    "linha": "V(derretida) = m/d(água) = V(sub)",
     "nota": "nível constante: II"
    },
    {
-    "linha": "(g + a) cancela",
-    "nota": "elevador"
-   },
-   {
-    "linha": "V(submerso) igual",
+    "linha": "V(sub) não muda",
     "nota": "nível constante: V"
-   },
-   {
-    "linha": "II e V",
-    "nota": "alternativa E"
    }
   ],
   "visual": null,
@@ -499,7 +538,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P692aff0b": {
   "n": "27",
@@ -915,38 +957,38 @@
    "passos": [
     {
      "faz": "Ache o giro que leva A em B",
-     "conta": "A = (−1/2, −1/2) → B = (1/2, −1/2) = (−y, x)",
-     "porque": "Girar (−1/2, −1/2) de 90° no sentido anti-horário dá (1/2, −1/2); pela simetria, esse giro vale em todo instante.",
+     "conta": "início: A = (−1/2, −1/2) | início: B = (1/2, −1/2) | depois: A = (x, y) | depois: B = (−y, x)",
+     "porque": "O lado mede 1 e o centro é a origem: cada vértice fica a 1/2 dos eixos. Como as quatro fazem o mesmo, formam sempre um quadrado, que gira e encolhe: B é A girado de 90° no sentido anti-horário, e esse giro leva (x, y) a (−y, x).",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva o vetor de A para B",
-     "conta": "AB = (−y − x, x − y)",
-     "porque": "Subtraia as coordenadas de A das de B.",
+     "conta": "AB = B − A = (−y − x, x − y)",
+     "porque": "O vetor que vai de A a B é a posição de B menos a de A, coordenada por coordenada.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a tangente",
      "conta": "tg = (x − y)/(−y − x) → tg = −(x − y)/(x + y)",
-     "porque": "A tangente do ângulo com o eixo x é a componente y dividida pela componente x.",
+     "porque": "A tangente do ângulo com o eixo x é a parte vertical do vetor dividida pela horizontal. O sinal menos do denominador, −(x + y), vai para a frente da fração.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com as alternativas",
-     "conta": "tg = −(x − y)/(x + y) → alternativa C",
-     "porque": "É exatamente a expressão da alternativa C.",
+     "faz": "Conclua",
+     "conta": "tangente pedida: −(x − y)/(x + y)",
+     "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — tg = −(x − y)/(x + y).",
    "checagem": "Teste com A sobre o eixo x positivo, em (x, 0): B está em (0, x), e AB aponta para cima e para a esquerda a 45°, com tg = −1; a fórmula dá −x/x = −1.",
    "erradas": {
-    "A": "Não confere: com A em (x, 0), x > 0, dá x/(2x + 1) > 0, mas AB está a 135° do eixo x, com tg = −1.",
-    "B": "Não confere: com A em (x, 0) dá −(1 + x)/x, menor que −1 para todo x > 0, e a tangente certa ali é −1.",
-    "D": "Não confere: com A em (x, 0) a expressão x/y − y/x divide por zero, mas a tangente de AB ali existe e vale −1.",
-    "E": "Não confere: com A em (x, 0) dá (1 + x)/(1 − x) > 0, mas a tangente certa ali é −1."
+    "A": "Testa só o início, (−1/2, −1/2), em que esta também dá 0, como o lado AB. Num ponto (x, 0) com x > 0, B está em (0, x) e a tangente é −1; esta daria x/(2x + 1), positivo.",
+    "B": "Testa só o início, (−1/2, −1/2), em que esta também dá 0, como o lado AB. Num ponto (x, 0) com x > 0, B está em (0, x) e a tangente é −1; esta daria −(1 + x)/x, menor que −1.",
+    "D": "Testa só o início, (−1/2, −1/2), em que esta também dá 0, como o lado AB. Num ponto (x, 0) com x > 0, B está em (0, x) e a tangente é −1; nesta, x/y dividiria por zero.",
+    "E": "Testa só o início, (−1/2, −1/2), em que esta também dá 0, como o lado AB. Num ponto (x, 0) com x > 0, B está em (0, x) e a tangente é −1; esta daria (1 + x)/(1 − x), que é positivo, pois x é menor que 1/2."
    },
-   "armadilha": "Querer resolver a curva de perseguição: a questão só pede a direção AB, que sai da simetria de rotação em uma linha.",
+   "armadilha": "Testar só a posição inicial e marcar A: ali todas as alternativas dão 0. Use a posição geral, (x, y).",
    "alerta": "",
    "essencial": {
     "pede": "A tangente do ângulo de AB com o eixo x quando A está em (x, y).",
@@ -962,20 +1004,36 @@
   ],
   "quadro": [
    {
-    "linha": "A(−1/2, −1/2) → B(1/2, −1/2)",
-    "nota": "B é A girado 90°"
+    "linha": "início: A = (−1/2, −1/2)",
+    "nota": "vértice na figura"
    },
    {
-    "linha": "B = (−y, x)",
-    "nota": "vale em todo instante"
+    "linha": "início: B = (1/2, −1/2)",
+    "nota": "A girado de 90°"
    },
    {
-    "linha": "AB = (−y − x, x − y)",
-    "nota": "B menos A"
+    "linha": "depois: A = (x, y)",
+    "nota": "ponto qualquer"
+   },
+   {
+    "linha": "depois: B = (−y, x)",
+    "nota": "o mesmo giro de 90°"
+   },
+   {
+    "linha": "AB = B − A = (−y − x, x − y)",
+    "nota": "posição de B menos a de A"
+   },
+   {
+    "linha": "tg = (x − y)/(−y − x)",
+    "nota": "vertical sobre horizontal"
    },
    {
     "linha": "tg = −(x − y)/(x + y)",
-    "nota": "componente y dividida pela x"
+    "nota": "sinal para a frente"
+   },
+   {
+    "linha": "tangente pedida: −(x − y)/(x + y)",
+    "nota": "resposta"
    }
   ],
   "visual": null,
@@ -993,7 +1051,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pe70050bf": {
   "n": "21",
@@ -1038,45 +1100,51 @@
    "pista": "Marque onde age o peso da barra e meça os dois braços a partir do apoio.",
    "passos": [
     {
-     "faz": "Meça os braços em relação ao apoio",
-     "conta": "gelo: 0,2C | centro da barra: 0,5C − 0,2C = 0,3C",
-     "porque": "O apoio está a 0,2C da ponta do gelo; o peso da barra uniforme age no ponto médio, a 0,5C da ponta.",
+     "faz": "Meça as distâncias até o apoio",
+     "conta": "gelo: 0,2C | meio da barra: 0,5C − 0,2C = 0,3C",
+     "porque": "Da figura: o apoio está a 0,2C da ponta do gelo. O peso de uma barra uniforme age no meio dela, a 0,5C da ponta.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache a massa de gelo que equilibra a barra",
-     "conta": "M·g·0,2C = m·g·0,3C → M = 1,5m",
-     "porque": "No instante em que a barra começa a girar, os dois momentos se igualam; g e C cancelam.",
+     "faz": "Iguale os momentos no início do giro",
+     "conta": "M × g × 0,2C = m × g × 0,3C → M × 0,2 = m × 0,3",
+     "porque": "Momento é o efeito de giro: força vezes distância ao apoio. A força é o peso, massa × g. M é o gelo que resta. A barra começa a girar quando o gelo deixa de vencê-la: aí os momentos são iguais. g e C cancelam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule quanto gelo derreteu",
-     "conta": "4m − 1,5m → 2,5m",
-     "porque": "Começa com 4m, que dá momento 0,8mC, maior que 0,3mC: por isso a ponta do gelo está no chão até derreter o suficiente.",
+     "faz": "Ache o gelo que resta",
+     "conta": "M = 0,3m/0,2 → M = 1,5m",
+     "porque": "O 0,2 que multiplica M passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale a energia do resistor ao calor de fusão",
-     "conta": "R·i²·t = 2,5m·Lf → t = (5m·Lf)/(2R·i²)",
-     "porque": "Todo o calor do resistor vai para fundir o gelo; 2,5 = 5/2.",
+     "faz": "Calcule o gelo derretido",
+     "conta": "4m − 1,5m = 2,5m",
+     "porque": "O enunciado diz que o gelo começa com 4m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "t = (5m·Lf)/(2R·i²) → alternativa C",
-     "porque": "É a expressão da letra C.",
+     "faz": "Iguale as energias",
+     "conta": "R × i² × t = 2,5m × Lf",
+     "porque": "Resistor de resistência R com corrente i solta energia R × i² por segundo; em t segundos, R × i² × t. Fundir gelo gasta massa × Lf (calor latente: energia por quilo derretido). Todo o calor vai para o gelo (enunciado).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole t",
+     "conta": "t = (2,5m × Lf)/(R × i²) → t = (5m × Lf)/(2R × i²)",
+     "porque": "R × i² passa dividindo. Multiplicando em cima e embaixo por 2, o 2,5 vira 5 e aparece o 2 embaixo. Alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — t = 5mLf/(2Ri²)",
    "checagem": "Substitua: com M = 1,5m o gelo dá 1,5m × 0,2C = 0,3mC, igual ao da barra, m × 0,3C. Pela unidade: m·Lf é energia (J) e R·i² é potência (W); J ÷ W = s.",
    "erradas": {
-    "A": "Não confere: derreteria só 0,5m; sobrariam 3,5m, com momento 0,7mC, ainda maior que 0,3mC da barra.",
-    "B": "Não confere: derreteria 3m; sobraria m, com momento 0,2mC, menor que 0,3mC: a barra já teria girado antes.",
-    "D": "Não confere: 5,5m de gelo derretido é mais que os 4m iniciais.",
-    "E": "Não confere: derreteria 2m; sobrariam 2m, com momento 0,4mC, ainda maior que 0,3mC."
+    "A": "Sai de somar em vez de subtrair a distância da barra: 0,5C + 0,2C = 0,7C. Aí M = 3,5m e derreteria só 0,5m. Do apoio ao meio da barra são 0,5C − 0,2C = 0,3C.",
+    "B": "Sai de achar que a gangorra vira quando o gelo tem a mesma massa da barra: 4m − m = 3m. As distâncias são diferentes (0,2C e 0,3C); o que se iguala é massa vezes distância.",
+    "D": "Sai de somar as massas em vez de subtrair: 4m + 1,5m = 5,5m. Não pode derreter mais gelo do que os 4m iniciais; o derretido é 4m − 1,5m = 2,5m.",
+    "E": "Sai de pôr o peso da barra no meio do pedaço direito, a 0,8C/2 = 0,4C do apoio. Aí M = 2m e derreteriam 2m. O peso age no meio da barra inteira, a 0,3C."
    },
-   "armadilha": "Pôr o peso da barra na ponta ou medir o braço a partir da ponta do gelo; o braço certo é 0,3C, do apoio até o meio da barra.",
+   "armadilha": "Pôr o peso da barra no meio do pedaço maior (0,4C) leva à letra E. Ele age no meio da barra inteira, a 0,3C do apoio.",
    "alerta": "O enunciado não diz a temperatura inicial do gelo; como as alternativas só têm Lf, a resolução considera o gelo já a 0 °C, e todo o calor vai para a fusão.",
    "essencial": {
     "pede": "O instante em que a gangorra começa a girar enquanto o gelo derrete.",
@@ -1092,24 +1160,28 @@
   ],
   "quadro": [
    {
-    "linha": "M·0,2C = m·0,3C",
-    "nota": "momentos iguais no início do giro"
+    "linha": "gelo: 0,2C | meio da barra: 0,5C − 0,2C = 0,3C",
+    "nota": "da figura"
    },
    {
-    "linha": "M = 1,5m",
-    "nota": "0,2C passa dividindo"
+    "linha": "M × g × 0,2C = m × g × 0,3C → M × 0,2 = m × 0,3",
+    "nota": "g e C cancelam"
    },
    {
-    "linha": "derretido = 4m − 1,5m = 2,5m",
-    "nota": "o que falta derreter"
+    "linha": "M = 0,3m/0,2 → M = 1,5m",
+    "nota": "o 0,2 passa dividindo"
    },
    {
-    "linha": "R·i²·t = 2,5m·Lf",
-    "nota": "energia do resistor = calor de fusão"
+    "linha": "4m − 1,5m = 2,5m",
+    "nota": "inicial − restante"
    },
    {
-    "linha": "t = (5m·Lf)/(2R·i²)",
-    "nota": "R·i² passa dividindo"
+    "linha": "R × i² × t = 2,5m × Lf",
+    "nota": "calor do resistor = calor da fusão"
+   },
+   {
+    "linha": "t = (2,5m × Lf)/(R × i²) → t = (5m × Lf)/(2R × i²)",
+    "nota": "2,5 = 5/2"
    }
   ],
   "visual": null,
@@ -1122,7 +1194,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf8042133": {
   "n": "22",
@@ -1160,36 +1235,42 @@
    "passos": [
     {
      "faz": "Conserve a quantidade de movimento",
-     "conta": "m·v = (m + 800m + 199m)·V → m·v = 1 000m·V → V = v/1000",
-     "porque": "O projetil se aloja no bloco: colisão perfeitamente inelástica, e a massa total é 1 000m.",
+     "conta": "m × v = (m + M_A + M_B) × V → m × v = (m + 800m + 199m) × V → m × v = 1000m × V → V = v/1000",
+     "porque": "Quantidade de movimento é massa vezes velocidade; no choque, só há forças entre os corpos, e o total não muda. O enunciado não diz, mas a alternativa A exige: o projetil fica preso em A, e os três saem juntos, com velocidade V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a desaceleração com Torricelli",
-     "conta": "0 = V² − 2·a·d → a = V²/(2·d) = v²/(2·10⁶·d)",
-     "porque": "Não há tempo no enunciado, e o conjunto para depois de percorrer d.",
+     "faz": "Ache a desaceleração",
+     "conta": "0 = V² − 2 × a × d → a = V²/(2 × d)",
+     "porque": "Outra leitura que a alternativa exige: o conjunto freia por igual e para em D, depois de andar d. Sem tempo no enunciado, usa-se Torricelli (velocidade final² = inicial² − 2 × a × d), com final zero; a é a desaceleração.",
      "tipo": "calcular"
     },
     {
-     "faz": "Imponha que B acompanhe a freada",
-     "conta": "μe·M_B·g ≥ M_B·a → μe ≥ a/g",
-     "porque": "A única força horizontal em B é o atrito estático de A; ele precisa dar a desaceleração a. A massa M_B cancela.",
+     "faz": "Troque V por v/1000",
+     "conta": "a = (v/1000)²/(2 × d) → a = v²/(2 × 10⁶ × d)",
+     "porque": "O quadrado vale para a fração toda: 1000² = 10⁶.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Faça B frear junto com A",
+     "conta": "µe × M_B × g = M_B × a → µe = a/g",
+     "porque": "Para frear, B precisa de força = massa × aceleração (2ª lei de Newton), e ela só vem do atrito com A. Sem deslizar, esse atrito vai até µe × peso de B (M_B × g). O menor µe que segura B é o que dá exatamente a força precisa. M_B aparece dos dois lados e cancela.",
      "tipo": "comparar"
     },
     {
-     "faz": "Substitua a desaceleração",
-     "conta": "μe mín = v²/(2·10⁶·g·d)",
-     "porque": "É o menor valor que ainda segura B junto com A.",
+     "faz": "Junte tudo",
+     "conta": "µe = v²/(2 × 10⁶ × g × d)",
+     "porque": "Dividir por g põe o g no denominador. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — μe mínimo = v²/(2·10⁶·g·d).",
    "checagem": "Unidades: v² dá m²/s² e g·d dá m²/s², então a razão é adimensional, como um coeficiente de atrito precisa ser. As alternativas com v sem quadrado têm unidade s/m e caem.",
    "erradas": {
-    "B": "Não confere: v/(2·10⁶·g·d) tem unidade s/m, e coeficiente de atrito não tem unidade.",
-    "C": "Sai de esquecer o 2 de Torricelli: a = V²/d leva a v²/(10⁶·g·d), o dobro do valor certo.",
-    "D": "Não confere: v/(3·10⁶·g·d) tem unidade s/m; um coeficiente de atrito é adimensional.",
-    "E": "Não confere: com V = v/1000 e Torricelli, o denominador é 2·10⁶·g·d; nenhuma etapa produz o fator 3."
+    "B": "Sai de elevar ao quadrado só o 1000 e deixar v/10⁶, quando (v/1000)² = v²/10⁶. A unidade denuncia: sem o quadrado no v, a conta não dá um número puro, como todo coeficiente de atrito.",
+    "C": "Sai de esquecer o 2 de Torricelli: a = V²/d leva a v²/(10⁶ × g × d), o dobro do valor certo.",
+    "D": "Junta dois enganos: v sem o quadrado, embora (v/1000)² = v²/10⁶, e um 3 no lugar do 2 de Torricelli. A unidade já elimina: o coeficiente de atrito não tem unidade.",
+    "E": "Não confere: o 3 teria de vir da contagem dos corpos (projetil, A e B), mas eles já entraram na massa 1000m. O número no denominador é o 2 de Torricelli: a = V²/(2 × d)."
    },
    "armadilha": "Esquecer o 2 de Torricelli (a = V²/(2d)) dobra o coeficiente e leva à alternativa C.",
    "alerta": "A questão supõe que o projetil fica alojado no bloco A e que o conjunto para em D com desaceleração constante; é a leitura usual de \"fazendo o conjunto se movimentar de uma distância d\".",
@@ -1207,19 +1288,27 @@
   ],
   "quadro": [
    {
-    "linha": "m·v = 1 000m·V → V = v/1000",
-    "nota": "colisão inelástica"
+    "linha": "m × v = 1000m × V",
+    "nota": "m + 800m + 199m"
    },
    {
-    "linha": "a = V²/(2·d) = v²/(2·10⁶·d)",
+    "linha": "V = v/1000",
+    "nota": "cancela m"
+   },
+   {
+    "linha": "a = V²/(2 × d)",
     "nota": "Torricelli até parar"
    },
    {
-    "linha": "μe·M_B·g = M_B·a → μe = a/g",
-    "nota": "M_B cancela"
+    "linha": "a = v²/(2 × 10⁶ × d)",
+    "nota": "V = v/1000"
    },
    {
-    "linha": "μe = v²/(2·10⁶·g·d)",
+    "linha": "µe = a/g",
+    "nota": "atrito freia B"
+   },
+   {
+    "linha": "µe = v²/(2 × 10⁶ × g × d)",
     "nota": "substitui a"
    }
   ],
@@ -1233,7 +1322,12 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P3a306d61": {
   "n": "16",
@@ -1274,45 +1368,57 @@
    "pista": "Separe o cubo em três regiões (ar, resina, liga) e calcule o volume de cada uma antes de pensar em empuxo.",
    "passos": [
     {
-     "faz": "Calcule o volume dos oito cubos de resina",
-     "conta": "8 × 4,5³ = 8 × 91,125 = 729 cm³",
-     "porque": "Juntos, os oito cubinhos formam o miolo de 9 cm de aresta: 9³ = 729 cm³.",
+     "faz": "Calcule o volume dos oito cubos",
+     "conta": "V(miolo) = 8 × 4,5³ = 8 × 91,125 = 729 cm³",
+     "porque": "Volume do cubo é a aresta elevada ao cubo. São oito cubos de 4,5 cm de aresta.",
      "tipo": "calcular"
     },
     {
-     "faz": "Separe resina, ar e liga",
-     "conta": "resina: 729 − 8 × 50,0 = 329 cm³ | liga: 1000 − 729 = 271 cm³",
-     "porque": "Cada cubinho tem 50 cm³ de ar, que não pesa; a liga é o que sobra do cubo de 10 cm depois de tirar o miolo.",
+     "faz": "Separe a resina",
+     "conta": "V(resina) = 729 − 8 × 50 = 329 cm³",
+     "porque": "Cada cubo tem 50 cm³ de ar, que não é resina.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Separe a liga metálica",
+     "conta": "V(liga) = 10³ − 729 = 271 cm³",
+     "porque": "A peça inteira tem 10 cm de aresta: 10³ = 1000 cm³. A liga é o que sobra fora do miolo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a massa total",
-     "conta": "m = 329 × 0,8 + 271 × 2,0 → m = 263,2 + 542 = 805,2 g",
-     "porque": "Massa é massa específica vezes volume, região por região; o ar entra com massa zero.",
+     "conta": "m = d(resina) × V(resina) + d(liga) × V(liga) | m = 0,8 × 329 + 2,0 × 271 = 263,2 + 542 = 805,2 g",
+     "porque": "Massa é massa específica (d) vezes volume. A massa do ar é desprezível perto das outras.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale à água deslocada",
-     "conta": "1,0 × 100 × L = 805,2 → L = 805,2/100 ≈ 8,05 cm",
-     "porque": "Flutuando, o empuxo iguala o peso; a base de 10 cm × 10 cm = 100 cm³ por centímetro submerso. O 100 passa dividindo.",
+     "faz": "Escreva o empuxo",
+     "conta": "E = d(água) × V(submerso) × g",
+     "porque": "Empuxo (E) é a força da água para cima. Vale o peso da água deslocada: massa específica (d) vezes volume submerso dá a massa dessa água, e vezes g dá o peso.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale o peso ao empuxo",
+     "conta": "m × g = d(água) × V(submerso) × g → m = d(água) × V(submerso)",
+     "porque": "A peça flutua parada: o peso, massa vezes g, é igual ao empuxo. O g cancela e ficam as massas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com as alternativas",
-     "conta": "L ≈ 8,05 cm → 8,1",
-     "porque": "8,05 arredonda para 8,1, a alternativa C.",
+     "faz": "Ache a altura submersa",
+     "conta": "805,2 = 1,0 × 10 × 10 × L → L = 805,2/100 ≈ 8,05 cm",
+     "porque": "O volume submerso é a base, 10 cm × 10 cm, vezes a altura L. O 100 passa dividindo. A alternativa mais próxima é 8,1 cm, a C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — L ≈ 8,1 cm.",
    "checagem": "Pela densidade média: 805,2 g em 1000 cm³ dá 0,805 g/cm³. Um corpo que flutua afunda a fração ρ_corpo/ρ_água da altura: 0,805 × 10 cm ≈ 8,05 cm. Confere.",
    "erradas": {
-    "A": "7,3 não confere: 100 × 7,3 = 730 g de água deslocada, menos que os 805,2 g do cubo; o cubo afundaria mais.",
+    "A": "Sai de trocar volume por massa: 729 cm³ é o miolo, e 729/100 ≈ 7,3. A massa vem da resina e da liga: 263,2 + 542 = 805,2 g, e 805,2/100 ≈ 8,05 cm.",
     "B": "7,7 não confere: deslocaria 770 g de água, ainda menos que os 805,2 g do cubo.",
     "D": "8,4 não confere: deslocaria 840 g de água, mais que os 805,2 g; o empuxo passaria do peso e o cubo subiria.",
     "E": "8,7 não confere: deslocaria 870 g, cerca de 65 g a mais que a massa do cubo; não há equilíbrio."
    },
-   "armadilha": "Esquecer as cavidades de ar e contar 729 cm³ de resina: a massa vira 1125,2 g e L passaria de 10 cm, ou seja, o cubo afundaria.",
+   "armadilha": "Usar o volume do miolo, 729 cm³, como se fosse a massa da peça: 729/100 ≈ 7,3 (alternativa A). É preciso somar a massa da resina, sem o ar, e a da liga.",
    "alerta": "",
    "essencial": {
     "pede": "A altura L submersa do cubo de 10 cm que flutua em água.",
@@ -1328,24 +1434,32 @@
   ],
   "quadro": [
    {
-    "linha": "V_resina+ar = 8 × 4,5³ = 729 cm³",
-    "nota": "miolo dos oito cubos"
+    "linha": "V(miolo) = 8 × 4,5³ = 8 × 91,125 = 729 cm³",
+    "nota": "oito cubos de resina"
    },
    {
-    "linha": "V_resina = 729 − 400 = 329 cm³",
+    "linha": "V(resina) = 729 − 8 × 50 = 329 cm³",
     "nota": "tira o ar"
    },
    {
-    "linha": "V_liga = 1000 − 729 = 271 cm³",
-    "nota": "casca de liga"
+    "linha": "V(liga) = 10³ − 729 = 271 cm³",
+    "nota": "camada de fora"
    },
    {
-    "linha": "m = 329 × 0,8 + 271 × 2,0 = 805,2 g",
-    "nota": "massa por região"
+    "linha": "m = 0,8 × 329 + 2,0 × 271 = 263,2 + 542 = 805,2 g",
+    "nota": "massa da peça"
    },
    {
-    "linha": "100 × L = 805,2 → L ≈ 8,05 cm",
-    "nota": "empuxo = peso; o 100 passa dividindo"
+    "linha": "E = d(água) × V(submerso) × g",
+    "nota": "peso da água deslocada"
+   },
+   {
+    "linha": "m = d(água) × V(submerso)",
+    "nota": "peso igual ao empuxo"
+   },
+   {
+    "linha": "L = 805,2/100 ≈ 8,05 cm",
+    "nota": "altura submersa"
    }
   ],
   "visual": null,
@@ -1358,7 +1472,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfcd78199": {
   "n": "20",
@@ -1544,7 +1661,7 @@
     {
      "faz": "Use o ângulo do cone para achar r",
      "conta": "r = h · tg 60° → r = 6,25 × 10⁻³ × 1,73 → r ≈ 0,0108 m",
-     "porque": "Na figura, θ fica entre a fibra inclinada e a linha do projétil: h é o cateto adjacente a θ e r o cateto oposto. Tangente = oposto/adjacente, e tg 60° = √3 ≈ 1,73.",
+     "porque": "Na figura, θ fica entre a fibra inclinada e a linha do projétil: h é o cateto adjacente a θ e r, o cateto oposto. Tangente = oposto/adjacente. O valor tg 60° = √3 ≈ 1,73 vem da tabela dos ângulos notáveis (30°, 45°, 60°).",
      "tipo": "calcular"
     },
     {
@@ -1558,7 +1675,7 @@
    "checagem": "O pulso transversal anda r em 5 × 10⁻⁵ s: 0,0108/(5 × 10⁻⁵) ≈ 216 m/s, bem menor que 2000 m/s, como o texto exige. A razão r/R ≈ 0,1 também bate com a figura, em que r é menor que R.",
    "erradas": {
     "A": "Troca a ordem: 0,1 é R e 0,01 é r, mas o enunciado pede primeiro r (transversal) e depois R (longitudinal).",
-    "B": "B sai de calcular R com a velocidade do projétil em vez da do pulso: 250 × 5 × 10⁻⁵ = 0,0125 m ≈ 0,01. R depende dos 2000 m/s do pulso longitudinal.",
+    "B": "Sai de calcular R com a velocidade do projétil em vez da do pulso: 250 × 5 × 10⁻⁵ = 0,0125 m ≈ 0,01. R depende dos 2000 m/s do pulso longitudinal.",
     "D": "Não confere: põe r = 0,1 maior que R = 0,001, mas o pulso transversal é mais lento que o longitudinal, então r tem de ser menor que R.",
     "E": "Não confere: r = h · tg 60° ≈ 0,0108 m, da ordem de 0,01, não 0,001; só R = 0,1 m bate."
    },
@@ -1606,6 +1723,7 @@
    "lote": "fis-0075"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

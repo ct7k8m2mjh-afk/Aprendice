@@ -41,39 +41,39 @@
    "pista": "Escreva as duas velocidades no mesmo ponto r e compare as fórmulas.",
    "passos": [
     {
-     "faz": "Calcule a velocidade na órbita",
-     "conta": "GMm/r² = mv²/r → v_orb = √(GM/r)",
-     "porque": "Na órbita circular, a gravidade é a força centrípeta.",
+     "faz": "Ache a velocidade na órbita",
+     "conta": "G × M × m/r² = m × v_orb²/r → v_orb² = G × M/r → v_orb = √(G × M/r)",
+     "porque": "Na órbita circular, a gravidade do planeta é a força para o centro que faz a curva (centrípeta). A massa m do satélite cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a velocidade de escape",
-     "conta": "mv²/2 = GMm/r → v_esc = √(2GM/r) = √2 × √(GM/r)",
-     "porque": "Para escapar, a energia cinética tem de anular a potencial gravitacional.",
+     "faz": "Ache a velocidade de escape",
+     "conta": "m × v_esc²/2 − G × M × m/r = 0 → v_esc² = 2 × G × M/r → v_esc = √2 × √(G × M/r)",
+     "porque": "Escapar é chegar muito longe do planeta quase parado: a energia total é zero. A cinética é m × v²/2 e a potencial da gravidade, −G × M × m/r. A massa m cancela de novo.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "v_esc − v_orb = (√2 − 1) × √(GM/r)",
-     "porque": "As duas têm o fator √(GM/r); ponha em evidência.",
+     "conta": "v_esc − v_orb = √2 × √(G × M/r) − √(G × M/r) → v_esc − v_orb = (√2 − 1) × √(G × M/r)",
+     "porque": "As duas têm o mesmo fator √(G × M/r): ponha em evidência.",
      "tipo": "calcular"
     },
     {
      "faz": "Use o valor dado",
-     "conta": "1,41 − 1 = 0,41 → 0,41√(GM/r)",
-     "porque": "O enunciado dá √2 ≈ 1,41: alternativa C.",
+     "conta": "v_esc − v_orb = (1,41 − 1) × √(G × M/r) → v_esc − v_orb = 0,41 × √(G × M/r)",
+     "porque": "√2 ≈ 1,41 é dado do enunciado. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a diferença é aproximadamente 0,41√(GM/r).",
    "checagem": "Pela energia: em órbita circular, a energia cinética é metade do módulo da potencial; para escapar, precisa ser igual a ele. Dobrar a energia cinética multiplica a velocidade por √2, e √2 − 1 ≈ 0,41.",
    "erradas": {
-    "A": "Não confere: 0,59 exigiria velocidade de escape de 1,59√(GM/r), e ela vale √2 × √(GM/r) ≈ 1,41√(GM/r).",
-    "B": "1,41 é a própria velocidade de escape, 1,41√(GM/r), e não a diferença.",
-    "D": "2,41 sai de somar as duas velocidades: 1,41 + 1 = 2,41.",
-    "E": "Não confere: 2,82 = 2 × 1,41 exigiria velocidade de escape de 3,82√(GM/r), e ela vale √(2GM/r) ≈ 1,41√(GM/r)."
+    "A": "Quem marca A erra os dois fatores: põe 2 no escape, sem a raiz, e √2 na órbita, 2 − 1,41 = 0,59. O escape é √2 × √(G × M/r) e a órbita, 1 × √(G × M/r): 1,41 − 1 = 0,41.",
+    "B": "Quem marca B para na velocidade de escape, 1,41 × √(G × M/r). A pergunta é a diferença: falta tirar a velocidade de órbita.",
+    "D": "Quem marca D soma as velocidades, 1,41 + 1 = 2,41. Diferença pede subtração: 1,41 − 1 = 0,41.",
+    "E": "Quem marca E dobra a velocidade de escape, 2 × 1,41 = 2,82, em vez de tirar a de órbita: 1,41 − 1 = 0,41."
    },
-   "armadilha": "Parar na velocidade de escape: a pergunta é a diferença entre ela e a velocidade orbital.",
+   "armadilha": "A pergunta é a diferença entre as duas velocidades. Quem para na de escape marca 1,41, a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "a diferença entre a velocidade de escape e a orbital, no mesmo raio r",
@@ -89,20 +89,20 @@
   ],
   "quadro": [
    {
-    "linha": "v_orb = √(GM/r)",
+    "linha": "G × M × m/r² = m × v_orb²/r → v_orb² = G × M/r → v_orb = √(G × M/r)",
     "nota": "gravidade = centrípeta"
    },
    {
-    "linha": "v_esc = √2 × √(GM/r)",
+    "linha": "m × v_esc²/2 − G × M × m/r = 0 → v_esc² = 2 × G × M/r → v_esc = √2 × √(G × M/r)",
     "nota": "energia total zero"
    },
    {
-    "linha": "v_esc − v_orb = (√2 − 1)√(GM/r)",
-    "nota": "evidência"
+    "linha": "v_esc − v_orb = √2 × √(G × M/r) − √(G × M/r) → v_esc − v_orb = (√2 − 1) × √(G × M/r)",
+    "nota": "fator comum"
    },
    {
-    "linha": "1,41 − 1 = 0,41",
-    "nota": "√2 dado"
+    "linha": "v_esc − v_orb = (1,41 − 1) × √(G × M/r) → v_esc − v_orb = 0,41 × √(G × M/r)",
+    "nota": "√2 ≈ 1,41"
    }
   ],
   "visual": null,
@@ -123,7 +123,11 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "fis-0054"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P4adb00e7": {
   "n": "16",
@@ -707,45 +711,51 @@
    "pista": "Escolha o ponto de giro que elimina as reações que você não quer calcular.",
    "passos": [
     {
-     "faz": "Calcule a força elétrica e o resultado em C",
-     "conta": "F = 5 × 4,6 = 23 N (para cima) | peso = 0,3 × 10 = 3 N → 23 − 3 = 20 N para cima",
-     "porque": "Carga negativa sofre força contrária ao campo; em C sobra 20 N para cima.",
+     "faz": "Calcule a força elétrica em C",
+     "conta": "F = |Q| × E → F = 5 × 4,6 → F = 23 N",
+     "porque": "A força elétrica é a carga vezes o campo (|Q| é a carga sem o sinal). O campo aponta para baixo, mas a carga é negativa: a força vai no sentido contrário, para cima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o peso da barra BC e onde age",
-     "conta": "P = 2,5 × 10 = 25 N, no meio de BC: braço 2 m",
-     "porque": "Barra uniforme: o peso age no ponto médio, a 2 m de B.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Some os momentos em relação a B",
-     "conta": "Ax × 3 = 20 × 4 − 25 × 2 → Ax × 3 = 30",
-     "porque": "Ax é horizontal e está a 3 m acima de B; as forças verticais em C e no meio de BC têm braços de 4 m e 2 m, com sentidos opostos.",
+     "faz": "Ache a força que sobra em C",
+     "conta": "F_C = F − M × g → F_C = 23 − 0,3 × 10 → F_C = 20 N",
+     "porque": "O peso da partícula, M × g, puxa 3 N para baixo (M = 0,3 kg e g = 10 m/s²). Sobram 20 N para cima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole a reação em A",
-     "conta": "Ax = 30/3 → Ax = 10 N",
-     "porque": "Como A só reage na direção x, o módulo da reação é o próprio Ax.",
+     "faz": "Ache o peso da barra BC",
+     "conta": "P = m × g → P = 2,5 × 10 → P = 25 N",
+     "porque": "Aqui m é a massa da barra, 2,5 kg. Como a barra é uniforme, o peso age no meio dela, a 4/2 = 2 m de B.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "|A| = 10 N → alternativa A",
-     "porque": "10 N é a alternativa A.",
+     "faz": "Iguale os momentos em B",
+     "conta": "R_A × 3 + P × 2 = F_C × 4",
+     "porque": "Momento é o efeito de giro: força vezes distância do ponto de giro à linha da força. Em B, as reações de B não giram nada. F_C gira a estrutura para cima; contra ela giram P e a reação R_A, horizontal, 3 m acima de B.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Substitua as forças",
+     "conta": "R_A × 3 + 25 × 2 = 20 × 4 → R_A × 3 = 80 − 50 → R_A × 3 = 30",
+     "porque": "O 50 passa subtraindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole a reação",
+     "conta": "R_A = 30/3 → R_A = 10 N",
+     "porque": "O 3 que multiplica passa dividindo. A só reage na horizontal, então a reação inteira é 10 N: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 10 N",
    "checagem": "Pelas forças: B tem Bx = 10 N (equilibra A na horizontal) e By = 25 − 20 = 5 N para cima. Momento em relação a A: Bx × 3 = 30; forças verticais: 20 × 4 − 25 × 2 = 30, e By em B (sob A) não tem braço. Fecha.",
    "erradas": {
-    "B": "Não confere: 17 N daria momento 17 × 3 = 51 N·m em B, e as cargas verticais dão 20 × 4 − 25 × 2 = 30 N·m.",
-    "C": "Não confere: 19 × 3 = 57 N·m, diferente dos 30 N·m das cargas verticais.",
-    "D": "Não confere: 21 × 3 = 63 N·m, diferente dos 30 N·m das cargas verticais.",
-    "E": "Sai de tomar a força elétrica pela reação: |Q|·E = 5 × 4,6 = 23 N é a força na partícula, não a reação em A."
+    "B": "Sai de contar só o peso da barra: (25 × 2)/3 ≈ 17 N. Falta a partícula em C, onde sobram 20 N para cima, a 4 m de B.",
+    "C": "Sai de esquecer a força elétrica e juntar os dois pesos no meio da barra: (28 × 2)/3 ≈ 19 N. A partícula está em C, a 4 m de B, e recebe 23 N para cima.",
+    "D": "Sai de esquecer a força elétrica: (25 × 2 + 3 × 4)/3 ≈ 21 N. A carga está num campo elétrico e recebe 23 N para cima, que mudam o resultado.",
+    "E": "Sai de parar na força elétrica: 5 × 4,6 = 23 N. Ela age na partícula, em C. A reação em A vem do equilíbrio dos giros em torno de B."
    },
-   "armadilha": "Pôr a força elétrica para baixo, junto com o campo; com Q negativa ela aponta para cima.",
+   "armadilha": "Esquecer a força elétrica e ficar só com os pesos leva a cerca de 21 N, letra D. A carga negativa recebe 23 N para cima, contra o campo.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo da reação horizontal no apoio A da estrutura triangular.",
@@ -761,19 +771,27 @@
   ],
   "quadro": [
    {
-    "linha": "F = |Q|·E = 5 × 4,6 = 23 N ↑",
-    "nota": "carga negativa: contra o campo"
+    "linha": "F = |Q| × E → F = 5 × 4,6 → F = 23 N",
+    "nota": "para cima: carga negativa"
    },
    {
-    "linha": "em C: 23 − 3 = 20 N ↑",
-    "nota": "descontar o peso da partícula"
+    "linha": "F_C = F − M × g → F_C = 23 − 0,3 × 10 → F_C = 20 N",
+    "nota": "desconta o peso da partícula"
    },
    {
-    "linha": "Ax × 3 = 20 × 4 − 25 × 2",
-    "nota": "momentos em relação a B"
+    "linha": "P = m × g → P = 2,5 × 10 → P = 25 N",
+    "nota": "age a 2 m de B"
    },
    {
-    "linha": "Ax × 3 = 30 → Ax = 10 N",
+    "linha": "R_A × 3 + P × 2 = F_C × 4",
+    "nota": "giro em torno de B"
+   },
+   {
+    "linha": "R_A × 3 + 25 × 2 = 20 × 4 → R_A × 3 = 80 − 50 → R_A × 3 = 30",
+    "nota": "o 50 passa subtraindo"
+   },
+   {
+    "linha": "R_A = 30/3 → R_A = 10 N",
     "nota": "o 3 passa dividindo"
    }
   ],
@@ -805,7 +823,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0727817f": {
   "n": "17",
@@ -846,45 +867,57 @@
    "pista": "Escreva o volume submerso como função da profundidade e use que o raio é igual à profundidade (ângulo reto no vértice).",
    "passos": [
     {
-     "faz": "Leia a geometria do cone",
-     "conta": "ângulo no vértice = 90° → r = y | V_sub(y) = (1/3) π y³",
-     "porque": "Com abertura de 90°, cada lado faz 45° com o eixo, e tg 45° = 1: o raio na altura y vale y.",
+     "faz": "Leia o cone na figura",
+     "conta": "r = h",
+     "porque": "O ângulo no vértice é reto: cada lado faz 45° com o eixo. Por isso, em qualquer altura, o raio é igual à altura medida desde o vértice.",
      "tipo": "localizar"
     },
     {
-     "faz": "Escreva o volume extra submerso",
-     "conta": "ΔV = (1/3) π (h + Δh)³ − (1/3) π h³ → ΔV = (1/3) π h³ [(1 + Δh/h)³ − 1]",
-     "porque": "O vértice afunda de h para h + Δh; o novo volume submerso é um cone maior.",
+     "faz": "Escreva o volume submerso",
+     "conta": "V = 1/3 × π × r² × h = 1/3 × π × h³",
+     "porque": "Volume do cone é um terço da área da base vezes a altura. Troque r por h.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a aproximação dada",
-     "conta": "(1 + Δh/h)³ ≈ 1 + 3Δh/h → ΔV ≈ (1/3) π h³ × 3Δh/h = π h² Δh",
-     "porque": "Como Δh ≪ h, vale (1 + α)³ ≈ 1 + 3α; o 3 cancela com o 1/3.",
+     "faz": "Escreva o volume a mais",
+     "conta": "ΔV = 1/3 × π × (h + Δh)³ − 1/3 × π × h³ → ΔV = 1/3 × π × h³ × ((1 + Δh/h)³ − 1)",
+     "porque": "O cone afunda Δh: a altura submersa vai de h para h + Δh. Ponha h³ em evidência para usar a aproximação dada.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale o empuxo extra ao peso da partícula",
-     "conta": "ρ π h² Δh = K ρ π h³ → Δh = K h",
-     "porque": "ρ, π e h² aparecem dos dois lados e se cancelam; g também sai.",
+     "faz": "Use a aproximação do enunciado",
+     "conta": "(1 + Δh/h)³ ≈ 1 + 3 × Δh/h",
+     "porque": "É (1 + α)ⁿ ≈ 1 + n × α, com α = Δh/h, que é bem pequeno, e n = 3.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Simplifique o volume",
+     "conta": "ΔV ≈ 1/3 × π × h³ × 3 × Δh/h = π × h² × Δh",
+     "porque": "O 1 cancela com o −1, o 3 cancela com o 1/3, e h³ dividido por h dá h².",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "Δh = K h",
-     "porque": "É a alternativa C.",
+     "faz": "Escreva o empuxo a mais",
+     "conta": "E(a mais) = ρ × ΔV × g",
+     "porque": "Empuxo é a força da água para cima, igual ao peso da água deslocada: massa específica (ρ) vezes volume dá a massa, e vezes g dá o peso. O cone deslocou ΔV a mais.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale ao peso da partícula",
+     "conta": "ρ × ΔV × g = m × g → ρ × ΔV = m | ρ × π × h² × Δh = K × ρ × π × h³ → Δh = K × h",
+     "porque": "O recipiente volta a flutuar parado: o empuxo a mais segura o peso a mais, o da partícula, com m = Kρπh³. O g cancela; depois, ρ, π e h². É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — Δh = Kh.",
    "checagem": "Por outro caminho: para Δh pequeno, o volume extra é quase um disco de raio h (área da linha d'água) e espessura Δh: π h² Δh. Pelas unidades, Kh é comprimento, como Δh deve ser.",
    "erradas": {
-    "A": "Kh/3 não confere: exigiria ΔV = 3π h² Δh, ou seja, uma linha d'água de área 3π h², que só ocorreria com raio √3 h; aqui o raio é h.",
+    "A": "Sai de esquecer o 1/3 do volume do cone: ΔV ficaria 3 × π × h² × Δh, e Δh = Kh/3. O 3 da aproximação cancela com esse 1/3.",
     "B": "Kh/6 não confere: corresponde a uma área de 6π h² na linha d'água, seis vezes maior que π h².",
     "D": "3Kh sai de esquecer o fator 3 da aproximação: ΔV = (1/3) π h² Δh, logo (1/3) ρ π h² Δh = K ρ π h³ e Δh = 3Kh.",
     "E": "2Kh não confere: exigiria área de (1/2) π h² na linha d'água, metade da área real π h²."
    },
-   "armadilha": "Usar (1 + α)³ ≈ 1 + α, esquecendo o expoente: some o 3, e a resposta triplica para 3Kh.",
+   "armadilha": "Esquecer o expoente 3 na aproximação, (1 + Δh/h)³ ≈ 1 + Δh/h: o 1/3 do cone não cancela, e a resposta vira 3Kh (alternativa D).",
    "alerta": "",
    "essencial": {
     "pede": "Quanto o cone afunda depois de receber a massa m = Kρπh³.",
@@ -900,24 +933,32 @@
   ],
   "quadro": [
    {
-    "linha": "V_sub = (1/3) π y³",
-    "nota": "r = y (ângulo reto)"
+    "linha": "r = h",
+    "nota": "raio igual à altura"
    },
    {
-    "linha": "ΔV = (1/3) π h³ [(1 + Δh/h)³ − 1]",
-    "nota": "cone maior menos o antigo"
+    "linha": "V = 1/3 × π × r² × h = 1/3 × π × h³",
+    "nota": "antes da partícula"
    },
    {
-    "linha": "ΔV ≈ (1/3) π h³ × 3Δh/h = π h² Δh",
-    "nota": "(1 + α)³ ≈ 1 + 3α"
+    "linha": "(1 + Δh/h)³ ≈ 1 + 3 × Δh/h",
+    "nota": "aproximação dada"
    },
    {
-    "linha": "ρ π h² Δh = K ρ π h³",
-    "nota": "empuxo extra = peso da partícula"
+    "linha": "ΔV ≈ 1/3 × π × h³ × 3 × Δh/h = π × h² × Δh",
+    "nota": "volume a mais"
    },
    {
-    "linha": "Δh = K h",
-    "nota": "cancela ρ, π e h²"
+    "linha": "E(a mais) = ρ × ΔV × g",
+    "nota": "peso da água deslocada"
+   },
+   {
+    "linha": "ρ × ΔV = m",
+    "nota": "empuxo a mais = peso a mais"
+   },
+   {
+    "linha": "Δh = K × h",
+    "nota": "quanto afunda"
    }
   ],
   "visual": null,
@@ -948,7 +989,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7a8c7dc8": {
   "n": "21",

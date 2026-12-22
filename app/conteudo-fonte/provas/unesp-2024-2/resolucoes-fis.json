@@ -25,27 +25,33 @@
    "pista": "Quanto vale a componente horizontal da velocidade de A? Compare com a velocidade de B.",
    "passos": [
     {
+     "faz": "Troque a colisão por uma soma de vetores",
+     "conta": "m × vA + m × vB = 2m × v → v = (vA + vB)/2",
+     "porque": "Quantidade de movimento (massa vezes velocidade) se conserva, porque não há atrito. As esferas são idênticas e grudam: a massa se cancela, e a direção de v é a da soma de vA e vB, feita como setas.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Decomponha vA",
-     "conta": "horizontal: 2vB × 0,50 = vB, para a direita | vertical: 2vB × 0,87 = 1,74vB, para cima",
-     "porque": "A se move para cima e para a direita, a 60° da horizontal.",
+     "conta": "vAx = vA × cos 60° → vAx = 2vB × 0,50 → vAx = vB | vAy = vA × sen 60° → vAy = 2vB × 0,87 → vAy = 1,74vB",
+     "porque": "Pela figura, A sobe para a direita a 60° da horizontal. Separe vA em duas partes: a encostada no ângulo (horizontal, x) usa cosseno, 0,50; a oposta a ele (vertical, y) usa seno, 0,87. O enunciado dá vA = 2vB.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as componentes horizontais",
-     "conta": "vB (de A, para a direita) − vB (de B, para a esquerda) = 0",
-     "porque": "As duas se anulam.",
+     "faz": "Some na horizontal",
+     "conta": "vAx − vB = vB − vB → vAx − vB = 0",
+     "porque": "A parte de A aponta para a direita e B vai para a esquerda, com o mesmo tamanho: elas se anulam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as componentes verticais",
-     "conta": "1,74vB + 0 = 1,74vB, para cima",
-     "porque": "B não tem componente vertical.",
+     "faz": "Some na vertical",
+     "conta": "vAy + 0 = 1,74vB",
+     "porque": "B só anda na horizontal, então não tem parte vertical. Sobra a de A, para cima.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "vetor vertical para cima → alternativa D",
-     "porque": "A quantidade de movimento total só tem componente vertical.",
+     "conta": "horizontal = 0 | vertical para cima",
+     "porque": "A seta de v é vertical e aponta para cima: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -53,11 +59,11 @@
    "checagem": "Módulo da velocidade final: a quantidade de movimento total m × 1,74vB se divide entre as duas massas: 1,74vB/2 = 0,87vB, para cima. Não há componente horizontal: descarta A, B e E; e o sentido é o da componente vertical de A, para cima: descarta C.",
    "erradas": {
     "A": "Quem marca A trata a colisão como se fosse em linha reta: 2vB para um lado menos vB para o outro sobra vB para a direita. Mas vA está inclinada 60°: na horizontal, tem só 2vB × 0,50 = vB, que anula vB.",
-    "B": "Inclinado para cima e para a direita seria a direção de A sozinha; a velocidade de B anula a componente horizontal.",
+    "B": "Quem marca B acha que o conjunto segue a esfera mais rápida, A. Mas B traz para a esquerda a mesma quantidade de movimento da parte horizontal de A: a horizontal se anula e sobra só a vertical.",
     "C": "Quem marca C anula certo as velocidades horizontais, mas erra o sentido da vertical. O 60° aparece abaixo da horizontal em P porque A vem de baixo: sua parte vertical, 2vB × 0,87 = 1,74vB, aponta para cima.",
-    "E": "Inclinado para baixo e para a direita não confere: não sobra componente horizontal, e a vertical é para cima."
+    "E": "Junta dois enganos: esquecer a esfera B, que anula a parte horizontal de A, e ler o 60° abaixo da horizontal como descida. A vem de baixo, então sobe em direção a P."
    },
-   "armadilha": "Achar que o conjunto segue a direção da esfera mais rápida: a direção final é a da soma vetorial.",
+   "armadilha": "Achar que o conjunto segue a direção da esfera mais rápida leva à alternativa B. A direção final é a da soma: a parte horizontal de A se anula com a velocidade de B.",
    "alerta": "",
    "essencial": {
     "pede": "O vetor velocidade das esferas unidas logo após a colisão.",
@@ -72,6 +78,10 @@
    }
   ],
   "quadro": [
+   {
+    "linha": "v = (vA + vB)/2",
+    "nota": "soma de setas"
+   },
    {
     "linha": "vAx = 2vB × 0,50",
     "nota": "vA × cos 60°"
@@ -89,20 +99,12 @@
     "nota": "para cima"
    },
    {
-    "linha": "Σvx = vB − vB",
-    "nota": "B para a esquerda"
-   },
-   {
-    "linha": "Σvx = 0",
+    "linha": "vAx − vB = 0",
     "nota": "horizontais se anulam"
    },
    {
-    "linha": "Σvy = 1,74vB + 0",
-    "nota": "B sem vertical"
-   },
-   {
-    "linha": "Σvy = 1,74vB",
-    "nota": "resultante para cima"
+    "linha": "vAy + 0 = 1,74vB",
+    "nota": "sobra a vertical"
    }
   ],
   "visual": null,
@@ -115,7 +117,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7b08d6fc": {
   "n": "77",
@@ -151,39 +156,39 @@
    "pista": "Nas duas situações o navio está em equilíbrio. O que aconteceu com o peso? Então o que aconteceu com o empuxo?",
    "passos": [
     {
-     "faz": "Use o equilíbrio",
-     "conta": "antes: E₁ = P(navio) | depois: E₂ = P(navio) + P(carga)",
-     "porque": "Flutuando em repouso, empuxo e peso se anulam.",
-     "tipo": "comparar"
+     "faz": "Escreva o empuxo",
+     "conta": "E = d(água) × V(submerso) × g",
+     "porque": "Empuxo (E) é a força da água para cima. Vale o peso da água deslocada: densidade vezes volume submerso dá a massa dessa água, e vezes g dá o peso.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva o equilíbrio do navio",
+     "conta": "E(antes) = P(navio) | E(depois) = P(navio) + P(carga)",
+     "porque": "O navio flutua parado: em cada situação, o empuxo é igual ao peso total (P).",
+     "tipo": "localizar"
     },
     {
      "faz": "Compare os empuxos",
-     "conta": "E₂ > E₁",
-     "porque": "O peso total aumentou com os contêineres.",
+     "conta": "E(depois) > E(antes)",
+     "porque": "Os contêineres aumentam o peso, então o empuxo tem de ser maior com a carga. Caem A, B, C e E.",
      "tipo": "comparar"
     },
     {
-     "faz": "Ligue ao volume submerso",
-     "conta": "E = d × V(submerso) × g → V(submerso) maior",
-     "porque": "A densidade da água do mar e g não mudaram.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "empuxo maior com o navio carregado, volume submerso maior → alternativa D",
-     "porque": "É o que a figura mostra.",
+     "faz": "Compare os volumes submersos",
+     "conta": "V(depois) > V(antes)",
+     "porque": "A densidade da água e g são as mesmas: o empuxo só cresce se o volume submerso crescer. É o que a figura mostra, com menos casco fora da água. Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — é mais intenso quando o navio está carregado, porque, nesse caso, o volume submerso do navio é maior.",
    "checagem": "Pela figura: depois de carregado, o casco aparece mais fundo na água. Mais volume dentro da água, mais água deslocada, mais empuxo, o que combina com o peso maior.",
    "erradas": {
-    "A": "Volume emerso menor quer dizer volume submerso maior, e isso aumenta o empuxo, não diminui.",
-    "B": "A densidade da água é a mesma, mas o empuxo também depende do volume submerso, que aumentou.",
-    "C": "O empuxo depende diretamente do volume submerso: E = d × V(submerso) × g.",
-    "E": "Flutuando, o empuxo é igual ao peso, e o peso é menor antes de carregar: o empuxo é menor antes, qualquer que seja a densidade do navio."
+    "A": "Quem marca A vê que sobra menos navio fora da água e acha que isso reduz o empuxo. É o contrário: menos volume fora quer dizer mais volume dentro, e mais empuxo.",
+    "B": "Quem marca B olha só a densidade da água, que não muda. O empuxo também depende do volume submerso, que aumentou com a carga.",
+    "C": "Quem marca C esquece o termo do volume: E = d(água) × V(submerso) × g. Mais volume submerso, mais empuxo.",
+    "E": "Quem marca E troca a densidade da água pela do navio. A que entra no empuxo é a da água. E o navio carregado, com mais massa no mesmo casco, é o mais denso dos dois."
    },
-   "armadilha": "A mesma água do mar nas duas situações não garante o mesmo empuxo: o volume submerso mudou.",
+   "armadilha": "Pensar que a mesma água do mar dá o mesmo empuxo e marcar B. A densidade é a mesma, mas o volume submerso mudou.",
    "alerta": "",
    "essencial": {
     "pede": "Como o empuxo sobre o navio muda entre as duas situações.",
@@ -199,24 +204,24 @@
   ],
   "quadro": [
    {
-    "linha": "E₁ = P(navio)",
-    "nota": "equilíbrio antes"
+    "linha": "E = d(água) × V(submerso) × g",
+    "nota": "peso da água deslocada"
    },
    {
-    "linha": "E₂ = P(navio) + P(carga)",
-    "nota": "equilíbrio depois"
+    "linha": "E(antes) = P(navio)",
+    "nota": "sem contêineres"
    },
    {
-    "linha": "E₂ > E₁",
+    "linha": "E(depois) = P(navio) + P(carga)",
+    "nota": "com contêineres"
+   },
+   {
+    "linha": "E(depois) > E(antes)",
     "nota": "peso total maior"
    },
    {
-    "linha": "E = d × V(submerso) × g",
-    "nota": "empuxo"
-   },
-   {
-    "linha": "V₂ > V₁",
-    "nota": "d e g fixos"
+    "linha": "V(depois) > V(antes)",
+    "nota": "o navio afunda mais"
    }
   ],
   "visual": null,
@@ -229,7 +234,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P65742fb1": {
   "n": "79",

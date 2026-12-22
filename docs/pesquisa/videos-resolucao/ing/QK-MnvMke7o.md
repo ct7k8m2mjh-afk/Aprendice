@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=QK-MnvMke7o | modelo: gemini-3.1-flash-lite | analisado em 2026-11-05 -->
 # CORREÇÃO INGLÊS ENEM 2025 
 
+> Nota de 22/12/2026: as cinco questões são as de Inglês do ENEM 2025, como diz o título (`app/conteudo-fonte/provas/enem-2025`), e não de 2024.
+
 - Canal: Escolha+ 
 - Link: https://www.youtube.com/watch?v=QK-MnvMke7o
 - Duração: 16 min

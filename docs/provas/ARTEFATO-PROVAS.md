@@ -46,7 +46,7 @@ A página tem a capacidade `db` e lê duas coleções do banco do artefato.
    abertas cujo ano coincide com uma prova do site — conferir à mão se é a mesma edição) e os lotes de escrita
    (`lote-01.json`…, até 50 escritas cada, com `if_version` nas linhas existentes). O script nunca escreve os campos do dono.
 5. Gravar com ArtifactData `action: batch` (um lote por chamada; dá para trocar `data` por `file_path` apontando para um
-   JSON por documento). Se um lote falhar por versão, reler o documento e refazer só aquela escrita.
+   JSON por documento). Se um lote falhar por versão, nada daquele lote é gravado (com `if_version`, o lote é tudo ou nada): reler o documento apontado no erro, pôr a versão nova na escrita dele e mandar o lote inteiro de novo.
 6. Conferir: listar de novo e comparar `prova`, `gabarito`, `baixei`, `baixeiEm`, `obs` com a leitura do passo 2
    (têm de estar iguais).
 7. A página só precisa ser republicada se o HTML mudar: `Artifact action: read` do link (base de qualquer

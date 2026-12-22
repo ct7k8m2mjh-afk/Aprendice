@@ -13,6 +13,7 @@ import { CartaoTeoriaView } from './Tema';
 import { CabMateria, FaixaTemas } from './Materia';
 import type { MateriaId } from '../dados/tipos';
 import { textoDegrau } from '../logica/escada';
+import { comFracoes } from '../ui/Fracao';
 import { useResumos } from '../dados/revisao';
 import { ResumoSubtemaView } from '../ui/revisao/ResumoSubtema';
 import { AvisoRegiao, FiltroRegiaoBotao, useRegiao } from '../ui/FiltroRegiao';
@@ -21,6 +22,13 @@ import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import type { Questao } from '../dados/tipos';
 
 /** Modo administrador (dono, 20/11/2026): questão escondida do aluno, na lista com a etiqueta "oculto para o aluno". */
+/** " · do básico ao avançado", só com os níveis que o conteúdo tem de verdade (varredura de 22/12/2026). */
+function faixaDeNiveis(l: Questao[]): string {
+  const tem = NIVEIS.filter((n) => l.some((q) => nivelDe(q.dif) === n.id)).map((n) => nomeNivel(n.id).toLowerCase());
+  if (!tem.length) return '';
+  return tem.length === 1 ? ` · nível ${tem[0]}` : ` · do ${tem[0]} ao ${tem[tem.length - 1]}`;
+}
+
 function DegrauOculto({ m, q }: { m: MateriaId; q: Questao }) {
   return (
     <li>
@@ -100,7 +108,7 @@ export function Escada() {
         {/* celular (proposta 5, aprovada pelo dono em 02/12/2026): a região vira um botão só, ao lado do título, que abre a
             lista das mesmas opções; no computador nada muda (os chips logo abaixo) */}
         {cel && <FiltroRegiaoBotao />}
-        <p className="sub num" data-gt-livre={cel ? '' : undefined}>{plural(l.length, 'questão real', 'questões reais')} · do básico ao avançado</p>
+        <p className="sub num" data-gt-livre={cel ? '' : undefined}>{plural(l.length, 'questão real', 'questões reais')}{faixaDeNiveis(l)}</p>
       </div>
       {/* computador: o mesmo botão de região do celular, logo abaixo do título (designer das matérias, 07/12/2026) */}
       {!cel && <div className="rg-linha"><FiltroRegiaoBotao /></div>}
@@ -111,8 +119,8 @@ export function Escada() {
       <div className="escada-acao folha" data-gt-livre={cel ? '' : undefined}>
         <div style={{ flex: 1 }}>
           <b>Treine sua evolução</b>
-          <p className="fraco" style={{ fontSize: 14, margin: '2px 0 8px' }}>Do básico ao avançado: você identifica em que nível tem mais dificuldade.</p>
-          <span className="num fraco" style={{ fontSize: 14 }}>{p.feitas} de {p.total} feitas · {p.certas} certas</span>
+          <p className="fraco" style={{ fontSize: 14, margin: '2px 0 8px' }}>Do mais fácil ao mais difícil: você identifica em que nível tem mais dificuldade.</p>
+          <span className="num fraco" style={{ fontSize: 14 }}>{p.feitas} de {p.total} feitas · {plural(p.certas, 'certa', 'certas')}</span>
           <Barra valor={p.feitas / p.total} rotulo="Progresso no conteúdo" />
         </div>
         {/* conteúdo terminado: o próximo passo é o conteúdo seguinte (no tema, depois no tema seguinte); refazer fica ao lado
@@ -204,7 +212,7 @@ export function Escada() {
                     <Link to={`/m/${m}/q/${q.id}?ctx=escada`} className={'degrau' + (ult ? (ult.ok ? ' ok' : ' err') : '') + (q.id === prox?.id ? ' prox' : '')}>
                       <span className="dg-n num" aria-label={ult ? (ult.ok ? 'Acertou' : 'Errou') : 'Não feita'}>{ult ? <Icone nome={ult.ok ? 'check' : 'fechar'} tam={16} /> : <i className="dg-ponto" />}</span>
                       <span className="dg-txt">
-                        <b>{tx.titulo}</b>
+                        <b>{comFracoes(tx.titulo)}</b>
                         {apoio && <small>{apoio}</small>}
                       </span>
                       <Icone nome="direita" />

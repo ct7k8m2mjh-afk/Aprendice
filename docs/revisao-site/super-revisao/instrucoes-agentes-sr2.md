@@ -1,5 +1,10 @@
 # Instruções dos agentes da super revisão (SR-2: Biologia, Química, Geografia)
 
+> Nota de 22/12/2026 (coordenação geral): **tela** só no computador, em 1280 e 1440 px, claro e escuro (regra do dono de
+> 13/12/2026; nada de 390); `app/scripts/prints.cjs` já usa só essas larguras. **Caminhos:** onde está
+> `/home/user/Aprendice`, leia a raiz do repositório nesta sessão (`git rev-parse --show-toplevel`). **Aluno leigo:** o texto
+> diz `haiku` no "Fluxo novo" e `sonnet` na seção do papel; qual vale está em aberto, e esta nota não muda o modelo.
+
 Base: `PROTOCOLO.md` (mesma pasta). Formato dos arquivos igual ao da SR-3 (`instrucoes-agentes.md`), para usar a mesma
 ferramenta: `python3 ferramentas/resolucoes/sr3.py lote <m> <sub> <k>` monta o lote em
 `docs/revisao-site/super-revisao/trabalho/<m>-<sub>-<k>.json` (+ `.aluno-questoes.json` e `.aluno-correcao.json`), e

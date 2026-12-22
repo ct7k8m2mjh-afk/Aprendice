@@ -45,7 +45,7 @@ export function juntaQuebrasDoPdf(t: string, materia?: string): string {
 export function perdeDestaque(tr: Transcricao | undefined): boolean {
   if (!tr) return false;
   const tudo = [...tr.enun.map((p) => p.t), ...Object.values(tr.alts || {})].join('\n');
-  return /\b(sublinhad|grifad)/i.test(tudo) && !/__[^_\n][^_\n]*__/.test(tudo);
+  return /\b(sublinhad|grifad|underlined\b)/i.test(tudo) && !/__[^_\n][^_\n]*__/.test(tudo);
 }
 
 /**

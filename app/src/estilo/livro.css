@@ -219,8 +219,8 @@
 .lv-mi .lv-lado{display:flex;min-width:0;min-height:0;position:relative}
 .lv-mi .lv-l-cima{grid-column:1/-1;grid-row:1;gap:12px}
 .lv-mi .lv-l-baixo{grid-column:1/-1;grid-row:3;gap:12px;flex-direction:row-reverse}
-.lv-mi .lv-l-dir{grid-column:3;grid-row:2;flex-direction:column;padding-top:4px}
-.lv-mi .lv-l-esq{grid-column:1;grid-row:2;flex-direction:column-reverse;padding-bottom:4px}
+.lv-mi .lv-l-dir{grid-column:3;grid-row:2;flex-direction:column;padding-block:4px}
+.lv-mi .lv-l-esq{grid-column:1;grid-row:2;flex-direction:column-reverse;padding-block:4px}
 .lv-mi .lv-terr{display:flex;min-width:0;min-height:0;flex:var(--peso) 1 0}
 .lv-mi .lv-l-cima .lv-terr,.lv-mi .lv-l-dir .lv-terr{flex-direction:column}
 .lv-mi .lv-l-baixo .lv-terr,.lv-mi .lv-l-esq .lv-terr{flex-direction:column-reverse}
@@ -334,8 +334,9 @@
 .lv-mi .lv-leg .lv-l-meio{background:color-mix(in srgb,var(--lv-p) 20%,var(--folha))}
 .lv-mi .lv-leg .lv-l-pp{width:8px;height:8px;border-radius:50%;background:var(--lv-p)}
 
-/* a carta do capítulo em foco */
-.lv-mi .lv-carta{position:relative;isolation:isolate;min-width:0;background:var(--folha);border:1.5px solid var(--tinta);border-radius:15px;padding-bottom:18px}
+/* a carta do capítulo em foco (o isolamento fica no centro: na própria carta, as folhas de trás apareciam na frente do papel dela; 22/12/2026) */
+.lv-mi .lv-centro{isolation:isolate}
+.lv-mi .lv-carta{position:relative;min-width:0;background:var(--folha);border:1.5px solid var(--tinta);border-radius:15px;padding-bottom:18px}
 .lv-mi .lv-carta::before,.lv-mi .lv-carta::after{content:'';position:absolute;inset:-1.5px;border:1.5px solid var(--tinta);border-radius:15px;background:var(--folha2);z-index:-1;transform:translate(5px,5px)}
 .lv-mi .lv-carta::after{z-index:-2;transform:translate(10px,10px);border-color:var(--borda2)}
 .lv-mi .lv-ct-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;height:38px;padding:0 18px;border-radius:13px 13px 0 0;background:var(--lv-ac);color:var(--lv-a-ink);font:600 14px/1 var(--fonte);white-space:nowrap}
@@ -352,7 +353,7 @@
 /* tópico da carta: marca de estado (estudado, onde parou) e o título */
 .lv-mi .lv-tp{display:flex;align-items:flex-start;gap:10px;width:100%;padding:0;border:0;background:none;text-align:left;font:500 15px/1.3 var(--fonte);color:var(--tinta);border-radius:6px;text-decoration:none}
 .lv-mi .lv-tp:hover .lv-tp-t{text-decoration:underline;text-decoration-color:var(--borda2);text-underline-offset:3px}
-.lv-mi .lv-tp-m{flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;border:1.8px solid var(--borda2);display:grid;place-items:center}
+.lv-mi .lv-tp-m{flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;border:1.8px solid var(--campo-borda);display:grid;place-items:center}
 .lv-mi .lv-tp-m svg{width:9px;height:9px;fill:none;stroke:var(--lv-p-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:none}
 .lv-mi .lv-tp.lv-feito .lv-tp-m{background:var(--lv-p);border-color:var(--lv-p)}.lv-mi .lv-tp.lv-feito .lv-tp-m svg{display:block}
 .lv-mi .lv-tp.lv-feito{color:var(--lapis)}

@@ -33,27 +33,21 @@
    "pista": "O que a área sob um gráfico de aceleração representa?",
    "passos": [
     {
-     "faz": "Ache a área do trapézio",
-     "conta": "Δv = (15 + 5)/2 × 4 = 40 m/s",
-     "porque": "Bases 15 s (de 0 a 15) e 5 s (de 5 a 10), altura 4 m/s².",
+     "faz": "Ache a velocidade final",
+     "conta": "v = ((base maior + base menor) × altura)/2 → v = ((15 + 5) × 4)/2 → v = 40 m/s",
+     "porque": "Em cada instante, aceleração vezes tempo dá um pedaço do ganho de velocidade; somados todos, dão a área sob o gráfico, mesmo quando a aceleração muda. As bases são 15 s (de 0 a 15) e 5 s (de 5 a 10); a altura, 4 m/s². O objeto parte do repouso: a área é a velocidade final.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta a massa",
-     "conta": "100 g = 0,1 kg",
-     "porque": "A energia em joules pede massa em kg.",
+     "conta": "m = 100/1000 → m = 0,1 kg",
+     "porque": "Para a energia sair em joule, a massa vai em kg: 1 kg tem 1000 g.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o trabalho",
-     "conta": "τ = 0,1 × 40²/2 = 80 J",
-     "porque": "Partindo do repouso, o trabalho da resultante é a energia cinética final.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "80 J",
-     "porque": "É a alternativa D.",
+     "faz": "Calcule o trabalho",
+     "conta": "τ = (m × v²)/2 → τ = (0,1 × 40²)/2 → τ = (0,1 × 1600)/2 → τ = 80 J",
+     "porque": "O trabalho (τ) da força resultante é a energia que ela dá ao objeto. Ele começa parado: o trabalho é toda a energia cinética final, de movimento, que vale (m × v²)/2. Alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -61,11 +55,11 @@
    "checagem": "Somando as três partes: triângulo 5 × 4/2 = 10, retângulo 5 × 4 = 20, triângulo 5 × 4/2 = 10; total 40 m/s, e 0,1 × 1600/2 = 80 J.",
    "erradas": {
     "A": "1,6 kJ sai de parar em v² = 40² = 1600, sem multiplicar por m/2.",
-    "B": "8 kJ não confere: com 0,1 kg, exigiria velocidade final de 400 m/s; a área do gráfico dá 40 m/s.",
-    "C": "40 J não confere: 40 é a velocidade final em m/s, não energia; com 0,1 kg, 40 J exigiria cerca de 28 m/s.",
-    "E": "400 J não confere: com 0,1 kg, exigiria velocidade final de cerca de 89 m/s; a área dá 40 m/s."
+    "B": "Sai de errar a conversão, tomando 100 g como 10 kg: (10 × 1600)/2 = 8000 J = 8 kJ. 100 g são 0,1 kg.",
+    "C": "Sai de parar na área do gráfico: 40 é a velocidade final, em m/s, não o trabalho. Falta fazer (0,1 × 40²)/2 = 80 J.",
+    "E": "Não confere: com os 40 m/s do gráfico, 400 J exigiria massa de 0,5 kg. Quem toma 100 g como 1 kg acha 800 J; 100 g são 0,1 kg, e o trabalho é 80 J."
    },
-   "armadilha": "Achar que precisa da distância percorrida: basta a área do a × t (a velocidade) e o teorema da energia cinética.",
+   "armadilha": "Parar na área do gráfico leva a 40, letra C. Ela é a velocidade, 40 m/s; o trabalho é (m × v²)/2.",
    "alerta": "",
    "essencial": {
     "pede": "o trabalho da resultante de 0 a 15 s",
@@ -81,16 +75,16 @@
   ],
   "quadro": [
    {
-    "linha": "(15 + 5)/2 × 4 = 40",
-    "nota": "m/s, área do trapézio"
+    "linha": "v = ((base maior + base menor) × altura)/2 → v = ((15 + 5) × 4)/2 → v = 40 m/s",
+    "nota": "área do trapézio"
    },
    {
-    "linha": "100 g = 0,1",
-    "nota": "kg"
+    "linha": "m = 100/1000 → m = 0,1 kg",
+    "nota": "g para kg"
    },
    {
-    "linha": "0,1 × 40²/2 = 80",
-    "nota": "J"
+    "linha": "τ = (m × v²)/2 → τ = (0,1 × 40²)/2 → τ = (0,1 × 1600)/2 → τ = 80 J",
+    "nota": "teorema da energia cinética"
    }
   ],
   "visual": null,
@@ -103,7 +97,12 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0051"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P9b3a89c6": {
   "n": "38",
@@ -143,39 +142,45 @@
    "pista": "Compare o empuxo com metade submersa e com o bloco todo submerso.",
    "passos": [
     {
-     "faz": "Use a Fig. 1",
-     "conta": "metade submersa: E₁ = P = mg",
-     "porque": "Flutuando em equilíbrio só com peso e empuxo, os dois se igualam.",
+     "faz": "Escreva o empuxo",
+     "conta": "E = d(água) × V(submerso) × g",
+     "porque": "Empuxo (E) é a força da água para cima. Vale o peso da água deslocada: densidade vezes volume submerso dá a massa dessa água, e vezes g dá o peso.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Use o equilíbrio da Fig. 1",
+     "conta": "E₁ = P = mg",
+     "porque": "Sem a força F, o bloco flutua parado: o empuxo E₁ é igual ao peso P, que é massa vezes g.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache o empuxo com o bloco todo submerso",
-     "conta": "V_sub dobra → E₂ = 2 × E₁ = 2mg",
-     "porque": "O empuxo é proporcional ao volume submerso.",
+     "conta": "E₂ = 2 × E₁ = 2mg",
+     "porque": "A água e g são os mesmos. Da metade para o bloco inteiro, o volume submerso dobra, e o empuxo também.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a resultante quando F some",
-     "conta": "F_R = 2mg − mg = mg, para cima",
-     "porque": "No primeiro instante, o bloco ainda está todo submerso.",
+     "faz": "Ache a resultante quando F some",
+     "conta": "R = E₂ − P | R = 2mg − mg = mg",
+     "porque": "No instante em que F deixa de atuar, o bloco ainda está todo submerso. Só restam o empuxo, para cima, e o peso, para baixo. O empuxo é maior: a resultante R é para cima.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a aceleração",
-     "conta": "a = mg/m = g, vertical, para cima → alternativa C",
-     "porque": "Segunda lei de Newton.",
+     "conta": "a = R/m | a = mg/m = g",
+     "porque": "A segunda lei de Newton diz que a força resultante é a massa vezes a aceleração, R = m × a; isole a. O m cancela: aceleração g, vertical e para cima, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — aceleração de módulo g, vertical e para cima.",
    "checagem": "Pela força F: no equilíbrio da Fig. 2, F + P = E₂, então F = 2mg − mg = mg. Tirar F deixa uma resultante de mesmo módulo e sentido oposto, mg para cima: a = g.",
    "erradas": {
-    "A": "Sai de trocar o sentido: a resultante é empuxo 2mg menos peso mg, que aponta para cima, não para baixo.",
+    "A": "Quem marca A pensa no bloco em queda livre, só com o peso. Todo submerso, ele recebe um empuxo de 2mg, o dobro do peso: a resultante é para cima.",
     "B": "Sai de achar que o equilíbrio continua. O equilíbrio dependia de F; sem ela, o empuxo 2mg vence o peso mg.",
-    "D": "Não confere: a = g/2 exigiria resultante mg/2, isto é, empuxo de 1,5 mg, o de três quartos do volume submerso, não do volume todo.",
-    "E": "Não confere: a resultante é para cima (empuxo 2mg maior que o peso mg) e vale mg, não mg/2."
+    "D": "Quem marca D acerta o sentido, mas leva para a aceleração o \"metade\" da Fig. 1. A resultante é 2mg − mg = mg, e a = mg/m = g.",
+    "E": "Quem marca E usa o \"metade\" da Fig. 1 como g/2 e ainda põe o peso como vencedor. O empuxo, 2mg, é maior que o peso, mg: o bloco acelera para cima com g."
    },
-   "armadilha": "Esquecer que o empuxo dobra quando o volume submerso dobra e achar que o bloco fica parado.",
+   "armadilha": "Achar que o bloco continua parado depois que F some (alternativa B). Era F que equilibrava o empuxo a mais.",
    "alerta": "",
    "essencial": {
     "pede": "A aceleração do bloco no instante em que a força que o mantinha submerso deixa de agir.",
@@ -191,20 +196,24 @@
   ],
   "quadro": [
    {
+    "linha": "E = d(água) × V(submerso) × g",
+    "nota": "peso da água deslocada"
+   },
+   {
     "linha": "E₁ = P = mg",
     "nota": "metade submersa"
    },
    {
-    "linha": "E₂ = 2 × mg = 2mg",
+    "linha": "E₂ = 2 × E₁ = 2mg",
     "nota": "todo submerso"
    },
    {
-    "linha": "F_R = 2mg − mg = mg",
+    "linha": "R = 2mg − mg = mg",
     "nota": "para cima"
    },
    {
     "linha": "a = mg/m = g",
-    "nota": "C"
+    "nota": "para cima"
    }
   ],
   "visual": null,
@@ -217,7 +226,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4999088b": {
   "n": "42",

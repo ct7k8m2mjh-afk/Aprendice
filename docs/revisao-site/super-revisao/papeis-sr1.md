@@ -1,5 +1,9 @@
 # Papéis da super revisão — instruções para os agentes (sessão SR-1)
 
+> Nota de 22/12/2026 (coordenação geral): **tela** só no computador, em 1280 e 1440 px, claro e escuro (regra do dono de
+> 13/12/2026; nada de 390). **Aluno leigo:** o texto diz `sonnet` na seção do papel e `haiku` no "Fluxo novo"; qual vale está
+> em aberto, e esta nota não muda o modelo.
+
 Base: `docs/revisao-site/super-revisao/PROTOCOLO.md`. Arquivos de trabalho em
 `docs/revisao-site/super-revisao/trabalho/` (fora do git), montados por `ferramentas/super-revisao/sr.py lote`.
 Palavras do dono: "a resolução tem que estar de uma forma que o aluno entenda e consiga refazer o exercício olhando

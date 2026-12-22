@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { composicaoRodada, descreveTreino } from '../logica/rodadaTreino';
+import { composicaoRodada, descreveTreino, semItensQueSairam } from '../logica/rodadaTreino';
 
 const DEST = join(__dirname, '..', '..', 'public', 'conteudo');
 const TODAS = ['bio', 'qui', 'mat', 'por', 'fis', 'geo', 'his', 'ing', 'fs'];
@@ -84,4 +84,24 @@ describe.skipIf(!temConteudo)('treino geral em todas as matérias', () => {
       }
     });
   }
+});
+
+describe('rodada salva com cartão que saiu do baralho (22/12/2026)', () => {
+  const itens = [{ k: 'q' as const, id: 'q1' }, { k: 'f' as const, id: 'velho' }, { k: 'c' as const, id: 'c1' }, { k: 'f' as const, id: 'f2' }, { k: 'c' as const, id: 'velha' }];
+  const existe = (id: string) => !id.startsWith('velh');
+  it('tira da rodada só o flashcard ou a frase que não existe mais e ainda não foi respondido', () => {
+    const s = { it: itens, i: 1, res: { q1: 'a' as const }, t0: 1 };
+    const n = semItensQueSairam(s, existe);
+    expect(n.it.map((x) => x.id)).toEqual(['q1', 'c1', 'f2']);
+    expect(n.i).toBe(1);
+    expect(n.res).toEqual({ q1: 'a' });
+  });
+  it('o que já foi respondido fica na conta da rodada', () => {
+    const s = { it: itens, i: 2, res: { q1: 'a' as const, velho: 'e' as const }, t0: 1 };
+    expect(semItensQueSairam(s, existe).it.map((x) => x.id)).toEqual(['q1', 'velho', 'c1', 'f2']);
+  });
+  it('sem nada para tirar, devolve a mesma rodada (não regrava à toa)', () => {
+    const s = { it: itens.filter((x) => existe(x.id)), i: 0, res: {}, t0: 1 };
+    expect(semItensQueSairam(s, existe)).toBe(s);
+  });
 });

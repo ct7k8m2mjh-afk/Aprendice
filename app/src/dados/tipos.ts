@@ -57,7 +57,12 @@ export interface Questao {
   print?: string;
   /** onde está o número da questão no print (dono, 07/12/2026: número só nos simulados da prova inteira):
    *  `cw`/`ch` = corte do topo em fração da largura e da altura; `m` = caixa a cobrir [x0, y0, x1, y1] em fração; `f` = cor do fundo em volta do número (sem ela, branco) */
-  np?: { cw?: number; ch?: number; m?: [number, number, number, number]; f?: string };
+  np?: { cw?: number; ch?: number; m?: [number, number, number, number]; f?: string;
+    /** traço que separava esta questão da seguinte, no pé do print: quanto cortar, em fração da largura (pw) e da altura (ph) */
+    pw?: number; ph?: number;
+    /** traço vertical entre as colunas da página, na beira do print: quanto cobrir à esquerda (e) e à direita (d), em fração da
+     *  largura; [largura, começo, fim] quando o traço ocupa só parte da altura (o resto da beira pode ter a letra da alternativa) */
+    e?: number | [number, number, number]; d?: number | [number, number, number] };
   prova?: string;
   /** texto e transcrição ficam em <m>/txt/<conteúdo>.json (carregados com a questão, para o banco ficar leve) */
   txt?: 1;

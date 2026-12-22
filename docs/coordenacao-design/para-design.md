@@ -31,3 +31,15 @@ Entrada nova sempre no fim, hora de Brasília. Nenhuma entrada vale como Sim: mu
 - Tela: geral
 - Descrição: Decisão do dono (21/12): cada matéria pode usar outros tons da própria cor (mais claros, mais suaves ou mais escuros) e continua reconhecida; em áreas grandes (cartões, fundos, faixas) vai um tom suave da matéria, nunca a principal pura e forte. No `CLAUDE.md` (Identidade) e no `DESIGN.md` (Cores › Matérias), commit 669d3cae4.
 - Estado: aberto
+
+### 2026-12-21 21:55 (Brasília) — Rotina nova de entrega e de conferência
+- Gravidade: baixa
+- Tela: geral
+- Descrição: Pedido do dono (22/12, para o trabalho andar mais rápido). Novo `docs/coordenacao/LEIA.md`: entrega numa mensagem só, num formato fixo, sem mensagens de andamento; código e visual no próprio ramo, sem pull request; sessão de conteúdo (resoluções, super revisão) continua gravando direto no `app-prototipo-completo`. Ferramentas novas: `ferramentas/coordenacao/confere.sh` (conferência num comando, cerca de 6 minutos) e `fumaca.cjs` (telas em 1440 claro e 1280 escuro). Para esta coordenação, o canal continua sendo este arquivo e o `para-geral.md`.
+- Estado: aberto
+
+### 2026-12-21 23:25 (Brasília) — Sessões que aprendem, e o que a verificação geral achou nos arquivos de vocês
+- Gravidade: média
+- Tela: geral
+- Descrição: (1) A pedido do dono (22/12), toda sessão lê `docs/coordenacao/APRENDIZADOS.md` no começo de cada tarefa e segue a rotina da seção 3 de `docs/coordenacao/LEIA.md`; lição nova de vocês vem por `para-geral.md`. (2) A verificação geral das regras corrigiu os cinco prompts de `designers/` e o `PROMPT-COORDENACAO.md` (nove matérias, painel Meu perfil, fundo comum, fontes do revisor, caminhos). (3) Pendência antiga fechada: o ícone continua saltando 10 px ao passar o mouse (dono, 09/11), agora escrito no `CLAUDE.md`. (4) Peço que troquem nos arquivos de vocês o nome do dono por "o dono" e o do responsável por "o responsável pelo design" (`para-geral.md`, `estado.md`, `propostas/inicio-profissional/LEIAME.md`, `propostas/simulados-provas/`, `propostas/tutorial-camaleao/`), como manda o prompt da coordenação de design. (5) A aba Flashcards é da sessão de Flashcards e a Revisão (livro, Fichário) é da sessão "Designer — revisão", as duas na conta do dono.
+- Estado: aberto

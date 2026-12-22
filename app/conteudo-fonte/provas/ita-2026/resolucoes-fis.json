@@ -38,45 +38,51 @@
    "pista": "Calcule a pressão que cada placa faz na água. A diferença de pressão vira diferença de altura.",
    "passos": [
     {
-     "faz": "Calcule a pressão de cada placa",
-     "conta": "m1: 0,2 × 10/0,01 = 200 Pa | m2: 0,1 × 10/0,04 = 25 Pa",
-     "porque": "Pressão é peso dividido pela área: 100 cm² = 0,01 m² e 400 cm² = 0,04 m².",
+     "faz": "Calcule a pressão da placa 1",
+     "conta": "p = (m × g)/A | p = (0,2 × 10)/0,01 = 200 Pa",
+     "porque": "Pressão é força por área, e a força é o peso, m × g. m1 = 200 g = 0,2 kg e A1 = 100 cm² = 0,01 m² (1 m² = 10 000 cm²). O enunciado não dá g; use 10 m/s².",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a pressão da placa 2",
+     "conta": "p = (0,1 × 10)/0,04 = 25 Pa",
+     "porque": "m2 = 100 g = 0,1 kg e A2 = 400 cm² = 0,04 m².",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale as pressões no fundo",
-     "conta": "200 + 10⁴ × h1 = 25 + 10⁴ × h2 → h2 − h1 = 175/10⁴ = 0,0175 m = 1,75 cm",
-     "porque": "Mesmo líquido, mesmo nível no fundo: mesma pressão. A placa mais pesada por área deixa a coluna dela mais baixa.",
+     "conta": "200 + 10 000 × h1 = 25 + 10 000 × h2",
+     "porque": "No mesmo líquido parado, a pressão no fundo é igual: em cada lado, a da placa mais a da água: densidade × gravidade × altura (lei de Stevin). 1 000 kg/m³ × 10 m/s² = 10 000; os dois são valores usuais, adotados.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ache a diferença das alturas",
+     "conta": "h2 − h1 = (200 − 25)/10000 = 0,0175 m",
+     "porque": "As alturas ficam de um lado e as pressões das placas do outro; o 10 000, que multiplica as alturas, passa dividindo. 0,0175 m = 1,75 cm: a água sob m2 fica 1,75 cm mais alta.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o volume total",
      "conta": "2 000 = 100 × 10 + 100 × h1 + 400 × (h1 + 1,75)",
-     "porque": "Tubo de conexão cheio (100 cm² × 10 cm) mais as duas colunas, em cm e cm³.",
-     "tipo": "calcular"
+     "porque": "2,00 L = 2 000 cm³: tubo de conexão (100 cm² × 10 cm) mais as duas colunas (área × altura), com h2 = h1 + 1,75 cm. O tubo conta cheio, como na figura: só assim sai a letra E.",
+     "tipo": "comparar"
     },
     {
      "faz": "Isole h1",
-     "conta": "500 × h1 = 2 000 − 1 000 − 700 = 300 → h1 = 0,60 cm",
-     "porque": "O que sobra depois do tubo e do excesso da coluna 2 se divide pelas duas áreas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "h1 = 0,60 cm",
-     "porque": "É a alternativa E.",
+     "conta": "2 000 = 1 700 + 500 × h1 → h1 = 300/500 = 0,60 cm",
+     "porque": "400 × 1,75 = 700, e 1 000 + 700 = 1 700. As duas parcelas com h1 somam 500 × h1. O 1 700 passa subtraindo e o 500, dividindo. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 0,60 cm.",
    "checagem": "Volta no volume: h1 = 0,60 cm e h2 = 2,35 cm dão 100 × 0,60 + 400 × 2,35 + 1 000 = 60 + 940 + 1 000 = 2 000 cm³. Fecha com os 2,00 L.",
    "erradas": {
-    "A": "A não confere: com h1 = 6,00 cm, h2 = 7,75 cm e o volume seria 600 + 3 100 + 1 000 = 4 700 cm³, não 2 000 cm³.",
-    "B": "B é a altura da coluna sob m2, h2 = 0,60 + 1,75 = 2,35 cm; a pergunta é a de m1.",
-    "C": "C é a diferença entre as alturas, h2 − h1 = 1,75 cm, e não a altura sob m1.",
-    "D": "D não confere: com h1 = 0,75 cm, h2 = 2,50 cm e o volume seria 75 + 1 000 + 1 000 = 2 075 cm³, não 2 000 cm³."
+    "A": "Sai de errar a vírgula na última divisão: 300/500 é 0,60, não 6,00. Com 6,00 cm, só a água das duas colunas já passaria dos 2 000 cm³.",
+    "B": "Sai de responder a altura da outra coluna, a de m2: h2 = 0,60 + 1,75 = 2,35 cm. A pergunta é a altura sob m1.",
+    "C": "Sai de parar na diferença entre as alturas, h2 − h1 = 1,75 cm. Falta usar o volume de 2 000 cm³ para achar h1.",
+    "D": "Sai de dividir os 300 cm³ só pela área da coluna 2: 300/400 = 0,75. Os 300 cm³ se espalham pelas duas áreas, 100 + 400 = 500: h1 = 0,60 cm."
    },
-   "armadilha": "Achar que a massa maior (m1) fica com a coluna mais alta: o que conta é a pressão (massa por área), e m1 faz 200 Pa contra 25 Pa de m2.",
+   "armadilha": "Parar na diferença entre as alturas, 1,75 cm, e marcar a C. Ela é h2 − h1; falta usar o volume para achar h1.",
    "alerta": "O gabarito supõe o tubo de conexão sempre cheio, com volume Ac × L0; as alturas obtidas ficam abaixo da altura que o tubo teria pela figura.",
    "essencial": {
     "pede": "a altura da água sob m1",
@@ -92,20 +98,36 @@
   ],
   "quadro": [
    {
-    "linha": "200 Pa | 25 Pa",
-    "nota": "placas: m g/A"
+    "linha": "p = (m × g)/A",
+    "nota": "peso dividido pela área"
    },
    {
-    "linha": "h2 − h1 = 175/10⁴ = 0,0175",
-    "nota": "m = 1,75 cm"
+    "linha": "p = (0,2 × 10)/0,01 = 200 Pa",
+    "nota": "placa 1"
    },
    {
-    "linha": "2 000 = 1 000 + 100 h1 + 400 (h1 + 1,75)",
-    "nota": "volume em cm³"
+    "linha": "p = (0,1 × 10)/0,04 = 25 Pa",
+    "nota": "placa 2"
    },
    {
-    "linha": "500 h1 = 300 → h1 = 0,60",
-    "nota": "cm"
+    "linha": "200 + 10 000 × h1 = 25 + 10 000 × h2",
+    "nota": "mesma pressão no fundo"
+   },
+   {
+    "linha": "h2 − h1 = (200 − 25)/10000 = 0,0175 m",
+    "nota": "1,75 cm"
+   },
+   {
+    "linha": "2 000 = 100 × 10 + 100 × h1 + 400 × (h1 + 1,75)",
+    "nota": "volume em cm³, tubo cheio"
+   },
+   {
+    "linha": "2 000 = 1 700 + 500 × h1",
+    "nota": "junta os termos"
+   },
+   {
+    "linha": "h1 = 300/500 = 0,60 cm",
+    "nota": "altura sob m1"
    }
   ],
   "visual": null,
@@ -118,7 +140,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0055"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P17cf9afa": {
   "n": "13",
@@ -194,10 +220,10 @@
    "resposta": "Alternativa B — I = CρAv.",
    "checagem": "Unidades: ρ·A·v = (C/m³) × m² × (m/s) = C/s = A. As outras combinações não dão ampère (por exemplo, ρA²v dá C·m²/s), então só a B é dimensionalmente possível.",
    "erradas": {
-    "A": "A não confere: ρA²v tem unidade (C/m³) × m⁴ × (m/s) = C·m²/s, que não é ampère.",
-    "C": "C não confere: ρAv² tem unidade (C/m³) × m² × (m²/s²) = C·m/s², que não é ampère.",
-    "D": "D não confere: ρv/A tem unidade ((C/m³) × (m/s))/m² = C/(m⁴·s), que não é ampère.",
-    "E": "E não confere: ρA/v tem unidade ((C/m³) × m²)/(m/s) = C·s/m², que não é ampère."
+    "A": "Não confere: ρA²v tem unidade (C/m³) × m⁴ × (m/s) = C·m²/s, que não é ampère.",
+    "C": "Não confere: ρAv² tem unidade (C/m³) × m² × (m²/s²) = C·m/s², que não é ampère.",
+    "D": "Não confere: ρv/A tem unidade ((C/m³) × (m/s))/m² = C/(m⁴·s), que não é ampère.",
+    "E": "Não confere: ρA/v tem unidade ((C/m³) × m²)/(m/s) = C·s/m², que não é ampère."
    },
    "armadilha": "As cinco alternativas usam as mesmas letras; quem não testa a unidade escolhe pela aparência.",
    "alerta": "",
@@ -541,45 +567,45 @@
    "pista": "Descubra primeiro quanto tempo a esfera leva para chegar ao solo; depois pense no que muda quando os dois corpos têm a mesma aceleração.",
    "passos": [
     {
-     "faz": "Ache o tempo de queda",
-     "conta": "H = g·t²/2 → t² = 2H/g",
-     "porque": "O encontro acontece quando a esfera toca o solo, depois de cair a altura H a partir do repouso.",
+     "faz": "Ache o tempo de queda da esfera",
+     "conta": "H = (g × t²)/2 → t² = (2 × H)/g",
+     "porque": "A esfera parte do repouso: a velocidade vai de zero a g × t, e a média, (g × t)/2, vezes o tempo t dá a queda. O encontro é quando ela toca o solo, depois de cair H.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use o movimento relativo",
-     "conta": "a(projétil) − a(esfera) = g − g = 0",
-     "porque": "Com a mesma aceleração, em relação à esfera o projétil faz movimento retilíneo uniforme com velocidade v.",
-     "tipo": "localizar"
+     "faz": "Compare o efeito da gravidade",
+     "conta": "queda da esfera = (g × t²)/2 | desvio do projétil = (g × t²)/2",
+     "porque": "Sem gravidade, a esfera ficaria parada e o projétil iria em linha reta com a velocidade v. A gravidade faz os dois descerem o mesmo tanto em cada instante. Então, visto da esfera, o projétil anda em linha reta, sempre com a velocidade v.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Meça a distância a percorrer",
-     "conta": "d² = D² + (H − h)²",
-     "porque": "O projétil precisa cobrir, em linha reta, a distância entre o canhão (altura h) e a posição inicial da esfera (altura H, a D na horizontal).",
+     "faz": "Meça a distância em linha reta",
+     "conta": "d² = (H − h)² + D²",
+     "porque": "d é a reta do canhão até a posição inicial da esfera: a hipotenusa de um triângulo com catetos D (horizontal) e H − h (diferença das alturas), dados do enunciado. É Pitágoras.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale e isole v",
-     "conta": "v²·t² = (H − h)² + D² → v² = (g/(2H))·((H − h)² + D²)",
-     "porque": "Distância = v·t; o t² = 2H/g entra no denominador e vira g/(2H).",
+     "faz": "Isole v²",
+     "conta": "d = v × t → d² = v² × t² → v² = d²/t² | v² = ((H − h)² + D²)/((2 × H)/g) → v² = (g/(2 × H)) × ((H − h)² + D²)",
+     "porque": "Visto da esfera, o projétil percorre d com velocidade constante v, no tempo t da queda. Ponha o d² e o t² já achados. Dividir por uma fração é multiplicar por ela invertida.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "v = √((g/(2H))·((H − h)² + D²)) → A",
-     "porque": "É a expressão da alternativa A.",
+     "faz": "Tire a raiz",
+     "conta": "v = √((g/(2 × H)) × ((H − h)² + D²))",
+     "porque": "A raiz de v² dá a velocidade de lançamento: alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — v = √((g/(2H))·((H − h)² + D²)).",
+   "resposta": "Alternativa A — v = √((g/(2 × H)) × ((H − h)² + D²)).",
    "checagem": "Por componentes: com v·cosθ·t = D e v·senθ·t = H − h (os g·t²/2 dos dois se cancelam na comparação de alturas), somar os quadrados dá v²·t² = D² + (H − h)². Exemplo numérico: H = 20 m, h = 5 m, D = 12 m, g = 10 m/s² dá t = 2 s e v ≈ 9,60 m/s; simulando o lançamento, o projétil chega a x = 12 m e y = 0 em t = 2 s.",
    "erradas": {
-    "B": "Sai de esquecer o 1/2 da queda livre: H = g·t² daria t² = H/g e v² = (g/H)·((H − h)² + D²).",
-    "C": "Sai de montar a distância com sinal de menos, (H − h)² − D², como se fosse um cateto; a distância é a hipotenusa, com soma dos quadrados.",
-    "D": "Junta dois erros: esquece o 1/2 da queda (g/H) e subtrai D² em vez de somar.",
-    "E": "Sai de passar o 2 para o lado errado: H = 2g·t² daria t² = H/(2g) e v² = (2g/H)·((H − h)² + D²)."
+    "B": "Sai de esquecer o 2 da queda livre: H = g × t² daria t² = H/g e v² = (g/H) × ((H − h)² + D²).",
+    "C": "Quem marca C acerta o tempo, mas subtrai D² em Pitágoras, como se a distância fosse um cateto. O canhão e a esfera estão nas pontas da hipotenusa: os quadrados se somam.",
+    "D": "Junta dois enganos: esquece o 2 da queda (H = g × t²) e subtrai D² em vez de somar em Pitágoras.",
+    "E": "Sai de passar o 2 para o lado errado: de H = (g × t²)/2 tira t² = H/(2 × g), e aí v² = ((2 × g)/H) × ((H − h)² + D²). O certo é t² = (2 × H)/g."
    },
-   "armadilha": "Tentar resolver por componentes com θ desconhecido; em relação à esfera a gravidade se cancela e o projétil anda em linha reta.",
+   "armadilha": "Marcar B: esquecer o 2 da queda e usar H = g × t². Partindo do repouso, a queda é (g × t²)/2.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade de lançamento para o projétil atingir a esfera no instante em que ela toca o solo.",
@@ -595,24 +621,32 @@
   ],
   "quadro": [
    {
-    "linha": "H = g·t²/2 → t² = 2H/g",
-    "nota": "tempo de queda da esfera"
+    "linha": "H = (g × t²)/2 → t² = (2 × H)/g",
+    "nota": "queda livre a partir do repouso"
    },
    {
-    "linha": "a relativa = g − g = 0",
-    "nota": "projétil em linha reta em relação à esfera"
+    "linha": "queda da esfera = (g × t²)/2",
+    "nota": "quanto a esfera desce"
    },
    {
-    "linha": "v²·t² = D² + (H − h)²",
-    "nota": "distância é a hipotenusa"
+    "linha": "desvio do projétil = (g × t²)/2",
+    "nota": "o projétil desce o mesmo tanto"
    },
    {
-    "linha": "v² = (D² + (H − h)²)/(2H/g)",
-    "nota": "substituir t²"
+    "linha": "d² = (H − h)² + D²",
+    "nota": "Pitágoras: do canhão à esfera"
    },
    {
-    "linha": "v = √((g/(2H))·((H − h)² + D²))",
-    "nota": "o 2H/g do denominador vira g/(2H)"
+    "linha": "d = v × t → d² = v² × t² → v² = d²/t²",
+    "nota": "linha reta com velocidade constante"
+   },
+   {
+    "linha": "v² = ((H − h)² + D²)/((2 × H)/g) → v² = (g/(2 × H)) × ((H − h)² + D²)",
+    "nota": "substitui d² e t²"
+   },
+   {
+    "linha": "v = √((g/(2 × H)) × ((H − h)² + D²))",
+    "nota": "raiz de v²"
    }
   ],
   "visual": null,
@@ -625,7 +659,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5b8f3493": {
   "n": "17",
@@ -670,39 +707,51 @@
    "pista": "A questão não dá k: use o fato de os dois chegarem juntos ao ponto mais baixo para descobrir k/m.",
    "passos": [
     {
-     "faz": "Iguale os períodos",
-     "conta": "T/4 da mola = T/4 do pêndulo → 2π · √(m/k) = 2π · √(ℓ/g) → k/m = g/ℓ",
-     "porque": "Os dois saem do repouso juntos e chegam juntos ao equilíbrio, e do extremo ao centro passa um quarto de período em cada um (o ângulo é pequeno, então o pêndulo também é um MHS).",
-     "tipo": "comparar"
+     "faz": "Iguale os tempos até a colisão",
+     "conta": "(1/4) × T da mola = (1/4) × T do pêndulo → 2π × √(m/k) = 2π × √(ℓ/g)",
+     "porque": "Os dois saem juntos do repouso e chegam juntos ao meio da oscilação: isso leva 1/4 do período T (o tempo de um vai e vem). Na mola de constante k (quanto ela é dura), T = 2π × √(m/k). No pêndulo de ângulo pequeno e fio de comprimento ℓ, T = 2π × √(ℓ/g).",
+     "tipo": "localizar"
     },
     {
-     "faz": "Velocidade da massa da mola",
-     "conta": "(1/2) · k · (x₁ − x₀)² = (1/2) · m · v² → v² = (k/m) · (x₁ − x₀)² → v² = (g/ℓ) · (x₁ − x₀)²",
-     "porque": "Sem atrito, toda a energia elástica vira cinética ao chegar ao comprimento natural; aqui entra k/m = g/ℓ.",
+     "faz": "Ache k/m",
+     "conta": "m/k = ℓ/g → k/m = g/ℓ",
+     "porque": "O 2π cancela e o quadrado tira as raízes. Inverta as duas frações. Isso resolve a falta do k no enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Velocidade do pêndulo",
-     "conta": "h = ℓ · (1 − cos θ) → m · g · ℓ · (1 − cos θ) = (1/2) · m · v² → v² = 2 · g · ℓ · (1 − cos θ)",
-     "porque": "O corpo do pêndulo desce a altura ℓ · (1 − cos θ) até a vertical, e essa energia potencial vira cinética.",
+     "faz": "Ache v² da massa da mola",
+     "conta": "(k × (x₁ − x₀)²)/2 = (m × v²)/2 → v² = (k/m) × (x₁ − x₀)² → v² = (g/ℓ) × (x₁ − x₀)²",
+     "porque": "A mola deformada de x₁ − x₀ guarda (k × deformação²)/2. Sem atrito, tudo vira energia do movimento, (massa × velocidade²)/2. Troque k/m por g/ℓ.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale as velocidades e isole cos θ",
-     "conta": "2 · g · ℓ · (1 − cos θ) = (g/ℓ) · (x₁ − x₀)² → 1 − cos θ = (x₁ − x₀)²/(2ℓ²) → cos θ = 1 − (x₁ − x₀)²/(2ℓ²)",
-     "porque": "O enunciado diz que as velocidades são iguais na colisão; g cancela e o ℓ do denominador se junta ao 2ℓ.",
+     "faz": "Ache quanto o pêndulo desce",
+     "conta": "h = ℓ − ℓ × cos θ = ℓ × (1 − cos θ)",
+     "porque": "No início, o corpo está ℓ × cos θ abaixo do teto (lado vizinho ao ângulo). Na vertical, está ℓ abaixo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache v² do pêndulo",
+     "conta": "m × g × h = (m × v²)/2 → v² = 2 × g × h → v² = 2 × g × ℓ × (1 − cos θ)",
+     "porque": "A energia da altura vira energia do movimento. O m cancela e o 2 passa multiplicando.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale os v² e isole cos θ",
+     "conta": "2 × g × ℓ × (1 − cos θ) = (g/ℓ) × (x₁ − x₀)² → 1 − cos θ = (x₁ − x₀)²/(2ℓ²) → cos θ = 1 − (x₁ − x₀)²/(2ℓ²)",
+     "porque": "O enunciado diz que as velocidades são iguais. O g cancela, e o 2ℓ passa dividindo: ℓ × 2ℓ = 2ℓ². É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — cos θ = 1 − (x₁ − x₀)²/(2ℓ²).",
    "checagem": "Ângulo pequeno: 1 − cos θ ≈ θ²/2, então o resultado dá θ² = (x₁ − x₀)²/ℓ², isto é, ℓ · θ = |x₁ − x₀|. A amplitude do pêndulo medida no arco é igual à amplitude da mola, o que tem de acontecer quando os dois têm o mesmo período e a mesma velocidade máxima (v máx = amplitude × 2π/T).",
    "erradas": {
-    "B": "Não confere: quando x₁ → x₀ (mola quase sem compressão), deveria dar θ → 0, mas sen θ → 1 daria θ = 90°.",
-    "C": "Não confere: falta o 2 de v² = 2 · g · ℓ · (1 − cos θ). No teste de ângulo pequeno, daria ℓ · θ = √2 · |x₁ − x₀|, amplitudes diferentes com mesmo período e mesma velocidade.",
-    "D": "Não confere: quando x₁ → x₀, o termo 2ℓ²/(x₁ − x₀)² cresce sem limite e sen θ ficaria muito abaixo de −1, o que é impossível.",
-    "E": "Não confere: a fração está invertida; quando x₁ → x₀, cos θ iria para −∞ em vez de tender a 1 (θ → 0)."
+    "B": "Quem marca B usa seno na altura: h = ℓ × (1 − sen θ). A parte vertical da corda é o lado vizinho a θ, ℓ × cos θ. Com a mola quase sem compressão daria θ = 90°, e deveria dar θ ≈ 0.",
+    "C": "Sai de esquecer o 1/2 da energia do movimento no pêndulo: v² = g × ℓ × (1 − cos θ) dá 1 − cos θ = (x₁ − x₀)²/ℓ². O certo é v² = 2 × g × h, e o 2 fica no denominador.",
+    "D": "Quem marca D troca o cosseno pelo seno e ainda inverte a fração ao isolar. Com mola quase sem compressão, 2ℓ²/(x₁ − x₀)² fica enorme e sen θ passaria de −1, o que não existe.",
+    "E": "Quem marca E inverte a fração ao isolar o cosseno e perde o 2. Quanto menos a mola é comprimida, menor deve ser θ; com ℓ² em cima aconteceria o contrário."
    },
-   "armadilha": "Travar por falta da constante k: ela sai do dado escondido de que os dois chegam juntos ao equilíbrio, o que iguala os períodos.",
+   "armadilha": "Esquecer o 2 de v² = 2 × g × h no pêndulo leva à letra C. E o k que falta sai do tempo: os dois chegam juntos, então k/m = g/ℓ.",
    "alerta": "",
    "essencial": {
     "pede": "A relação entre o ângulo inicial do pêndulo e os parâmetros do sistema.",
@@ -718,24 +767,28 @@
   ],
   "quadro": [
    {
-    "linha": "k/m = g/ℓ",
-    "nota": "mesmo período: chegam juntos"
+    "linha": "(1/4) × T da mola = (1/4) × T do pêndulo → 2π × √(m/k) = 2π × √(ℓ/g)",
+    "nota": "1/4 de vai e vem cada um"
    },
    {
-    "linha": "v² = (g/ℓ) · (x₁ − x₀)²",
-    "nota": "energia da mola"
+    "linha": "m/k = ℓ/g → k/m = g/ℓ",
+    "nota": "2π cancela; tira as raízes"
    },
    {
-    "linha": "v² = 2 · g · ℓ · (1 − cos θ)",
-    "nota": "energia do pêndulo"
+    "linha": "(k × (x₁ − x₀)²)/2 = (m × v²)/2 → v² = (k/m) × (x₁ − x₀)² → v² = (g/ℓ) × (x₁ − x₀)²",
+    "nota": "troca k/m por g/ℓ"
    },
    {
-    "linha": "1 − cos θ = (x₁ − x₀)²/(2ℓ²)",
-    "nota": "iguala e g cancela"
+    "linha": "h = ℓ − ℓ × cos θ = ℓ × (1 − cos θ)",
+    "nota": "teto até o corpo: ℓ × cos θ"
    },
    {
-    "linha": "cos θ = 1 − (x₁ − x₀)²/(2ℓ²)",
-    "nota": "alternativa A"
+    "linha": "m × g × h = (m × v²)/2 → v² = 2 × g × h → v² = 2 × g × ℓ × (1 − cos θ)",
+    "nota": "altura vira movimento"
+   },
+   {
+    "linha": "2 × g × ℓ × (1 − cos θ) = (g/ℓ) × (x₁ − x₀)² → 1 − cos θ = (x₁ − x₀)²/(2ℓ²) → cos θ = 1 − (x₁ − x₀)²/(2ℓ²)",
+    "nota": "velocidades iguais na colisão"
    }
   ],
   "visual": null,
@@ -748,7 +801,13 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pe4b1e3e4": {
   "n": "15",
@@ -789,45 +848,63 @@
    "pista": "Na subida, o ar e o peso apontam para baixo juntos: comece achando a desaceleração.",
    "passos": [
     {
-     "faz": "Calcule a altura máxima com o ar",
-     "conta": "a = 10 + 2/1 = 12 m/s² → H = 30²/(2·12) = 900/24 = 37,5 m",
-     "porque": "Na subida, peso e resistência do ar freiam o objeto juntos.",
+     "faz": "Iguale as energias na subida",
+     "conta": "(m × v₀²)/2 = m × g × H + f × H",
+     "porque": "O lançamento dá energia do movimento, (m × v₀²)/2. Na altura H o objeto para: ela virou energia da altura (massa × gravidade × altura), e o ar tirou força vezes distância (f × H).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a altura máxima",
+     "conta": "(1 × 30²)/2 = 1 × 10 × H + 2 × H → 450 = 12 × H → H = 450/12 = 37,5 m",
+     "porque": "m = 1 kg, v₀ = 30 m/s e f = 2 N são dados. O enunciado não dá g: usa-se o valor usual, 10 m/s².",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o que o ar dissipou e a energia de chegada",
-     "conta": "W_ar = 2·(37,5 + 37,5) = 150 J → Ec = 450 − 150 = 300 J",
-     "porque": "A resistência atua na subida e na descida; a energia inicial é m·v₀²/2 = 900/2 = 450 J.",
+     "faz": "Ache o que o ar tirou na ida e na volta",
+     "conta": "W do ar = f × 2H = 2 × 75 = 150 J",
+     "porque": "O ar freia nos dois sentidos: 37,5 m subindo e 37,5 m descendo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte o balanço de energia na compressão",
-     "conta": "300 + 10·x = 400·x² + 410·x → x² + x − 0,75 = 0 → x = 0,5 m",
-     "porque": "Durante a compressão o peso ainda realiza trabalho m·g·x; a energia vai para a mola (k·x²/2 = 400·x²) e para os 410 N dissipativos.",
+     "faz": "Ache a energia ao bater na plataforma",
+     "conta": "Ec = 450 − 150 = 300 J",
+     "porque": "De volta ao solo a altura é zero: o que sobrou dos 450 J é movimento. A plataforma quase não tem massa, e a batida não gasta energia.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale as energias na compressão",
+     "conta": "Ec + m × g × x = (k × x²)/2 + F × x",
+     "porque": "x é quanto a mola encolhe até parar. O objeto desce x, e o peso ainda entrega m × g × x. Tudo vai para a mola, (k × x²)/2, e para a força dissipativa F = 410 N, que tira F × x.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Substitua e arrume a equação",
+     "conta": "300 + 10 × x = 400 × x² + 410 × x → 400 × x² + 400 × x − 300 = 0 → x² + x − 0,75 = 0",
+     "porque": "k = 800 N/m, e 800/2 = 400. Passe tudo para um lado e divida por 400.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Resolva por Bhaskara",
+     "conta": "x = (−b ± √(b² − 4 × a × c))/(2 × a) | x = (−1 + √(1² + 4 × 0,75))/2 = (−1 + 2)/2 = 0,5 m",
+     "porque": "Bhaskara resolve a equação do 2º grau. Aqui a = 1, b = 1 e c = −0,75: como c é negativo, − 4 × a × c vira + 4 × 0,75. A outra raiz, −1,5, não serve: a compressão é positiva.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as energias dissipadas",
-     "conta": "W_apoios = 410·0,5 = 205 J → total = 150 + 205 = 355 J",
-     "porque": "Energia dissipada é a do ar mais a da força constante dos apoios ao longo da compressão.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Escolha o par 37,5 m e 355 J",
-     "conta": "H = 37,5 m | dissipada = 355 J",
-     "porque": "É o único par que combina a altura com ar e a soma das duas dissipações.",
+     "conta": "W dos apoios = 410 × 0,5 = 205 J | total = 150 + 205 = 355 J",
+     "porque": "Dissipada é a que o ar tirou mais a que os apoios tiraram. Com 37,5 m e 355 J, é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 37,5 m; 355 J.",
    "checagem": "Feche o balanço inteiro: energia disponível = 450 J do lançamento + 10·0,5 = 5 J do peso na compressão = 455 J. Destino: 100 J na mola (400·0,5²) + 355 J dissipados = 455 J.",
    "erradas": {
-    "A": "Os 45,0 m saem de ignorar o ar na subida: 30²/(2·10) = 45 m. Com o ar, a desaceleração é 12 m/s² e a altura é 37,5 m.",
-    "B": "Os 45,0 m saem de ignorar a resistência do ar: 30²/(2·10) = 45 m. A altura certa é 37,5 m, então o par já cai.",
+    "A": "Sai de ignorar o ar na altura, 30²/(2 × 10) = 45 m, e contar só a perda no ar, 2 × 90 = 180 J. Com o ar a altura é 37,5 m, e falta a perda na compressão.",
+    "B": "Sai de ignorar o ar na subida: 30²/(2 × 10) = 45 m. O certo é 450 = 12 × H, H = 37,5 m. Com 45 m, o ar tiraria 180 J e os apoios cerca de 189 J: 369 J, perto dos 376.",
     "C": "150 J é só o que o ar dissipou na subida e na descida; faltam os 205 J da força de 410 N na compressão.",
-    "E": "Não confere: 765 J é mais que toda a energia disponível, 450 J do lançamento mais 5 J do peso na compressão."
+    "E": "Sai de usar a outra raiz da equação sem o sinal, x = 1,5 m: 410 × 1,5 = 615 J e 150 + 615 = 765 J. É mais que os 450 J do lançamento. A compressão é a raiz positiva, 0,5 m."
    },
-   "armadilha": "Parar na energia dissipada pelo ar (150 J) ou esquecer que o peso continua realizando trabalho enquanto a mola é comprimida.",
+   "armadilha": "Parar no que o ar dissipou, 150 J, leva à letra C. Na compressão, a força de 410 N tira mais 410 × 0,5 = 205 J: o total é 355 J.",
    "alerta": "O enunciado não traz o valor de g; foi usado g = 10 m/s², o único que reproduz os 37,5 m das alternativas (com g = 9,8 m/s² a altura seria 38,1 m). A plataforma tem massa desprezível, então o impacto não dissipa energia.",
    "essencial": {
     "pede": "A altura máxima e a energia dissipada até a compressão máxima.",
@@ -843,28 +920,40 @@
   ],
   "quadro": [
    {
-    "linha": "a = g + f/m = 12 m/s²",
-    "nota": "subida: peso e ar juntos"
+    "linha": "(m × v₀²)/2 = m × g × H + f × H",
+    "nota": "movimento vira altura e perda no ar"
    },
    {
-    "linha": "H = 900/24 = 37,5 m",
-    "nota": "Torricelli"
+    "linha": "(1 × 30²)/2 = 1 × 10 × H + 2 × H → 450 = 12 × H → H = 450/12 = 37,5 m",
+    "nota": "g = 10 m/s², valor usual"
    },
    {
-    "linha": "Ec = 450 − 2·75 = 300 J",
-    "nota": "ar dissipa 150 J"
+    "linha": "W do ar = f × 2H = 2 × 75 = 150 J",
+    "nota": "37,5 m subindo e 37,5 m descendo"
    },
    {
-    "linha": "300 + 10·x = 400·x² + 410·x",
-    "nota": "balanço na compressão"
+    "linha": "Ec = 450 − 150 = 300 J",
+    "nota": "energia ao bater"
    },
    {
-    "linha": "x² + x − 0,75 = 0 → x = 0,5 m",
-    "nota": "divide por 400"
+    "linha": "Ec + m × g × x = (k × x²)/2 + F × x",
+    "nota": "mola e apoios recebem tudo"
    },
    {
-    "linha": "150 + 410·0,5 = 355 J",
-    "nota": "dissipação total"
+    "linha": "300 + 10 × x = 400 × x² + 410 × x → 400 × x² + 400 × x − 300 = 0 → x² + x − 0,75 = 0",
+    "nota": "divide tudo por 400"
+   },
+   {
+    "linha": "x = (−b ± √(b² − 4 × a × c))/(2 × a)",
+    "nota": "Bhaskara"
+   },
+   {
+    "linha": "x = (−1 + √(1² + 4 × 0,75))/2 = (−1 + 2)/2 = 0,5 m",
+    "nota": "raiz positiva"
+   },
+   {
+    "linha": "W dos apoios = 410 × 0,5 = 205 J | total = 150 + 205 = 355 J",
+    "nota": "ar + apoios"
    }
   ],
   "visual": null,
@@ -877,7 +966,12 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P602bdb09": {
   "n": "16",
@@ -919,38 +1013,50 @@
    "passos": [
     {
      "faz": "Ache o raio da órbita",
-     "conta": "r = a/√3 → r² = a²/3",
-     "porque": "O centro do triângulo equilátero fica a 2/3 da altura (a·√3/2) de cada vértice: (2/3)·(a·√3/2) = a/√3.",
+     "conta": "r = (2/3) × (a × √3/2) → r = (a × √3)/3 → r = a/√3 → r² = a²/3",
+     "porque": "A estrela está no centro do triângulo, e o raio r vai do centro a um vértice. No triângulo equilátero de lado a, a altura é a × √3/2, e o centro fica a 2/3 dela, contando do vértice.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as forças para o centro",
-     "conta": "F = G·M·m/(a²/3) + √3·G·m²/a² → F = (3GMm + √3Gm²)/a²",
-     "porque": "A estrela puxa direto para o centro; os dois planetas puxam a 30° da linha do centro, e a soma dá √3 vezes a atração de um deles.",
+     "faz": "Calcule a força da estrela",
+     "conta": "F_estrela = (G × M × m)/r² → F_estrela = (3 × G × M × m)/a²",
+     "porque": "É a lei da gravitação, com o r² do passo anterior: dividir por a²/3 é multiplicar por 3/a². Essa força aponta para o centro.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a força dos outros dois planetas",
+     "conta": "F_planetas = 2 × ((G × m²)/a²) × cos 30° → F_planetas = 2 × ((G × m²)/a²) × (√3/2) → F_planetas = (√3 × G × m²)/a²",
+     "porque": "Cada um está à distância a e puxa a 30° da linha que vai ao centro (metade dos 60° do triângulo). O cosseno, cos 30° = √3/2, dá a parte da força que aponta para o centro; as partes de lado se anulam.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à força centrípeta",
-     "conta": "m·ω²·a/√3 = (3GMm + √3Gm²)/a² → ω² = √3·(3GM + √3Gm)/a³ → ω² = 3G(√3M + m)/a³",
-     "porque": "O m do planeta cancela dos dois lados e o √3 do raio passa multiplicando.",
+     "conta": "m × ω² × r = F_estrela + F_planetas → (m × ω² × a)/√3 = (3 × G × M × m)/a² + (√3 × G × m²)/a²",
+     "porque": "Para girar em círculo, um corpo precisa de força total para o centro (centrípeta) igual a m × ω² × r. ω é a velocidade angular, o ângulo girado por tempo. Aqui r = a/√3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe para o período e marque",
-     "conta": "T = 2π/ω → T = 2π·a^(3/2)/√(3G(√3M + m))",
-     "porque": "O período é o inverso da velocidade angular vezes 2π. É a expressão da alternativa C.",
+     "faz": "Isole ω²",
+     "conta": "ω² = (√3 × (3 × G × M + √3 × G × m))/a³ → ω² = (3 × G × (√3 × M + m))/a³",
+     "porque": "O m do planeta cancela, o √3 passa multiplicando e o a passa dividindo. Depois, com √3 × √3 = 3, o 3 × G fica em evidência.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para o período",
+     "conta": "T = 2π/ω → T = (2π × a^(3/2))/√(3G(√3M + m))",
+     "porque": "Período (T) é o tempo de uma volta, 2π radianos, com velocidade angular ω. Tirando a raiz de ω², o a³ vira a^(3/2) e sobe para o numerador. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — T = 2π·a^(3/2)/√(3G(√3M + m)).",
+   "resposta": "Alternativa C — T = (2π × a^(3/2))/√(3G(√3M + m)).",
    "checagem": "Caso extremo m → 0: sobra ω² = 3√3·GM/a³ = GM/r³ com r = a/√3, que é a 3ª lei de Kepler para um planeta só. Com M → 0 sobra ω² = 3Gm/a³, o resultado conhecido de três corpos iguais girando juntos.",
    "erradas": {
-    "A": "Não confere no caso m → 0: daria ω² = 3GM/a³, e Kepler com r = a/√3 exige ω² = 3√3·GM/a³.",
-    "B": "Não confere no caso m → 0: daria ω² = GM/a³, que é Kepler com raio a; o raio da órbita é a/√3, não o lado do triângulo.",
-    "D": "Não confere no caso m → 0: daria ω² = 3GM/a³ em vez de 3√3·GM/a³; com M → 0 daria Gm/a³, um terço do valor certo.",
-    "E": "Não confere no caso m → 0: daria ω² = 9GM/a³, bem maior que os 3√3·GM/a³ de Kepler com r = a/√3."
+    "A": "Não confere. Para a estrela, a A equivale a ω² = 3GM/a³, que sai de usar o lado a como raio na força centrípeta. Mas o 8m não vem daí: os dois planetas somam (√3 × G × m²)/a². O raio certo é a/√3.",
+    "B": "Sai de usar o lado a como raio e como distância até a estrela, juntando as três massas m à dela: ω² = G(M + 3m)/a³. O raio é a/√3, e os outros dois planetas somam (√3 × G × m²)/a².",
+    "D": "Sai de dois enganos: usar o lado a como raio na força centrípeta e cos 60° = 1/2 no lugar de cos 30°. Aí ω² = G(3M + m)/a³. O certo é r = a/√3 e cos 30° = √3/2.",
+    "E": "Sai de esquecer a raiz e usar r = a/3 na força da estrela, (9 × G × M × m)/a², e o lado a como raio na força centrípeta: ω² = G(9M + √3m)/a³. O raio é a/√3, com r² = a²/3."
    },
-   "armadilha": "Usar o lado a como raio da órbita ou esquecer a atração entre os planetas: o raio é a/√3 e a força para o centro tem as duas partes.",
+   "armadilha": "Usar o lado a como raio da órbita: a B e a D saem daí. O raio é a distância do centro ao vértice, a/√3.",
    "alerta": "",
    "essencial": {
     "pede": "O período da órbita comum dos três planetas.",
@@ -967,23 +1073,31 @@
   "quadro": [
    {
     "linha": "r = a/√3",
-    "nota": "vértice ao centro"
+    "nota": "centro ao vértice"
    },
    {
-    "linha": "F = 3GMm/a² + √3Gm²/a²",
-    "nota": "estrela + dois planetas"
+    "linha": "F_estrela = (3 × G × M × m)/a²",
+    "nota": "r² = a²/3"
    },
    {
-    "linha": "m·ω²·a/√3 = F",
+    "linha": "F_planetas = (√3 × G × m²)/a²",
+    "nota": "cos 30° = √3/2"
+   },
+   {
+    "linha": "m × ω² × r = F_estrela + F_planetas",
     "nota": "força centrípeta"
    },
    {
-    "linha": "ω² = 3G(√3M + m)/a³",
-    "nota": "m cancela; √3 passa multiplicando"
+    "linha": "ω² = (3 × G × (√3 × M + m))/a³",
+    "nota": "√3 × √3 = 3"
    },
    {
-    "linha": "T = 2π·a^(3/2)/√(3G(√3M + m))",
-    "nota": "T = 2π/ω: alternativa C"
+    "linha": "T = 2π/ω",
+    "nota": "período"
+   },
+   {
+    "linha": "T = (2π × a^(3/2))/√(3G(√3M + m))",
+    "nota": "tira a raiz"
    }
   ],
   "visual": null,
@@ -996,7 +1110,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f316181": {
   "n": "20",
@@ -1558,10 +1675,10 @@
    "resposta": "Alternativa D — 0,03 e 0,02 cal/(g·°C).",
    "checagem": "Substitua no experimento 2: 200 × 0,03 × 230 + 200 × 0,02 × 155 = 1380 + 620 = 2000 cal. Fecha com o calor recebido.",
    "erradas": {
-    "A": "A não confere: soma 0,05, mas no experimento 2 dá 200 × 0,01 × 230 + 200 × 0,04 × 155 = 460 + 1240 = 1700 cal, não 2000.",
-    "B": "B sai de trocar as temperaturas de X e Y no experimento 2: 31000 cX + 46000 cY = 2000 dá cX = 0,02 e cY = 0,03.",
-    "C": "C não confere: soma 0,05, mas no experimento 2 dá 200 × 0,025 × 230 + 200 × 0,025 × 155 = 1150 + 775 = 1925 cal.",
-    "E": "E não confere: soma 0,05, mas no experimento 2 dá 200 × 0,04 × 230 + 200 × 0,01 × 155 = 1840 + 310 = 2150 cal."
+    "A": "Não confere: soma 0,05, mas no experimento 2 dá 200 × 0,01 × 230 + 200 × 0,04 × 155 = 460 + 1240 = 1700 cal, não 2000.",
+    "B": "Sai de trocar as temperaturas de X e Y no experimento 2: 31000 cX + 46000 cY = 2000 dá cX = 0,02 e cY = 0,03.",
+    "C": "Não confere: soma 0,05, mas no experimento 2 dá 200 × 0,025 × 230 + 200 × 0,025 × 155 = 1150 + 775 = 1925 cal.",
+    "E": "Não confere: soma 0,05, mas no experimento 2 dá 200 × 0,04 × 230 + 200 × 0,01 × 155 = 1840 + 310 = 2150 cal."
    },
    "armadilha": "Esquecer o recipiente (500 g, c = 0,1), que também recebe 250 cal, ou trocar as temperaturas iniciais de X e Y no experimento 2.",
    "alerta": "",

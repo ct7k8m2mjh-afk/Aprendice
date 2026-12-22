@@ -38,31 +38,31 @@
    "passos": [
     {
      "faz": "Converta o tempo",
-     "conta": "6 min = 6/60 h = 0,1 h",
-     "porque": "As velocidades estão em km/h.",
+     "conta": "t = 6/60 = 0,1 h",
+     "porque": "As velocidades estão em km/h, e 1 hora tem 60 minutos: divida os 6 minutos por 60.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a velocidade em relação ao solo",
-     "conta": "Leste: 20/0,1 = 200 km/h · Norte: 20/0,1 = 200 km/h · para cima: 1/0,1 = 10 km/h",
-     "porque": "Deslocamento dividido pelo tempo, em cada direção.",
+     "conta": "Leste: d/t = 20/0,1 = 200 km/h | Norte: d/t = 20/0,1 = 200 km/h | para cima: d/t = 1/0,1 = 10 km/h",
+     "porque": "Velocidade é distância dividida por tempo. As distâncias (20 km, 20 km e 1 km) estão no enunciado, e cada direção se calcula à parte.",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte o vento no Leste",
-     "conta": "200 − 30 = 170 km/h para Leste",
-     "porque": "O vento sopra a favor: o avião precisa de menos.",
+     "conta": "v(solo) = v(ar) + v(vento) → 200 = v(ar) + 30 → v(ar) = 200 − 30 = 170 km/h",
+     "porque": "v(ar) é o que o piloto estabelece. O vento de 30 km/h sopra para Leste, a favor: ele ajuda, e o avião precisa de menos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Desconte o vento no Norte e na vertical",
-     "conta": "Norte: 200 + 20 = 220 km/h · para cima: 10 + 1 = 11 km/h",
-     "porque": "O vento sopra contra (para Sul e para baixo): o avião precisa de mais.",
+     "faz": "Compense o vento no Norte e na subida",
+     "conta": "Norte: 200 = v(ar) − 20 → v(ar) = 200 + 20 = 220 km/h | para cima: 10 = v(ar) − 1 → v(ar) = 10 + 1 = 11 km/h",
+     "porque": "O vento sopra para o Sul (20 km/h) e para baixo (1 km/h), contra o avião, por isso entra com sinal de menos. O avião precisa de mais.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "170 km/h Leste, 220 km/h Norte, 11 km/h para cima",
+     "conta": "170 km/h para Leste, 220 km/h para Norte e 11 km/h para cima",
      "porque": "É a alternativa D.",
      "tipo": "concluir"
     }
@@ -70,12 +70,12 @@
    "resposta": "Alternativa D: em relação ao ar, o avião precisa de 170 km/h para Leste, 220 km/h para Norte e 11 km/h para cima.",
    "checagem": "Some de volta o vento: 170 + 30 = 200 (Leste); 220 − 20 = 200 (Norte); 11 − 1 = 10 (para cima). Em 0,1 h: 20 km, 20 km e 1 km.",
    "erradas": {
-    "A": "230, 180 e 9 saem de trocar os sinais do vento: 200 + 30, 200 − 20 e 10 − 1. E Sul e para baixo afastam o avião do destino.",
-    "B": "230 = 200 + 30, 180 = 200 − 20 e 9 = 10 − 1: o vento foi somado onde ajuda e subtraído onde atrapalha. É o contrário.",
-    "C": "200, 200 e 10 são as velocidades em relação ao solo, sem descontar o vento. E o sentido Oeste está errado: o destino fica a Leste.",
-    "E": "170 e 11 estão certos, mas 180 = 200 − 20: o vento para Sul atrapalha o avanço para Norte, então soma-se: 220."
+    "A": "Usa o vento ao contrário (200 + 30, 200 − 20 e 10 − 1) e ainda copia dele os sentidos Sul e para baixo. O destino fica a Norte e acima.",
+    "B": "Soma o vento em cada direção: 200 + 30, 200 − 20 e 10 − 1. Mas os 200, 200 e 10 já são o resultado com o vento; para achar a velocidade no ar, faz-se o contrário.",
+    "C": "Para a conta nas velocidades em relação ao solo, 200, 200 e 10, e ainda troca Leste por Oeste. Falta descontar o vento.",
+    "E": "Acerta Leste e subida, mas faz 200 − 20 = 180 no Norte. O vento para o Sul atrapalha o avanço para o Norte: soma-se, 220."
    },
-   "armadilha": "Tratar o vento do mesmo jeito nas três direções; ele ajuda no Leste e atrapalha no Norte e na subida.",
+   "armadilha": "Somar o vento às velocidades no solo (200 + 30, 200 − 20, 10 − 1) e marcar B. Esses 200, 200 e 10 já incluem o vento.",
    "alerta": "",
    "essencial": {
     "pede": "as componentes da velocidade do avião em relação ao ar",
@@ -91,28 +91,52 @@
   ],
   "quadro": [
    {
-    "linha": "6 min = 0,1 h",
-    "nota": "tempo"
+    "linha": "t = 6/60 = 0,1 h",
+    "nota": "minutos em horas"
    },
    {
-    "linha": "20/0,1 = 200 km/h",
-    "nota": "em relação ao solo, para Leste e para Norte"
+    "linha": "Leste: d/t = 20/0,1 = 200 km/h",
+    "nota": "solo, para Leste"
    },
    {
-    "linha": "1/0,1 = 10 km/h",
-    "nota": "em relação ao solo, para cima"
+    "linha": "Norte: d/t = 20/0,1 = 200 km/h",
+    "nota": "solo, para Norte"
    },
    {
-    "linha": "200 − 30 = 170 km/h",
-    "nota": "Leste: vento a favor"
+    "linha": "para cima: d/t = 1/0,1 = 10 km/h",
+    "nota": "solo, para cima"
    },
    {
-    "linha": "200 + 20 = 220 km/h",
-    "nota": "Norte: vento contra"
+    "linha": "v(solo) = v(ar) + v(vento)",
+    "nota": "solo = ar + vento"
    },
    {
-    "linha": "10 + 1 = 11 km/h",
-    "nota": "para cima: vento contra"
+    "linha": "200 = v(ar) + 30",
+    "nota": "vento a favor"
+   },
+   {
+    "linha": "v(ar) = 200 − 30 = 170 km/h",
+    "nota": "30 passa subtraindo"
+   },
+   {
+    "linha": "Norte: 200 = v(ar) − 20",
+    "nota": "vento contra"
+   },
+   {
+    "linha": "v(ar) = 200 + 20 = 220 km/h",
+    "nota": "20 passa somando"
+   },
+   {
+    "linha": "para cima: 10 = v(ar) − 1",
+    "nota": "vento contra"
+   },
+   {
+    "linha": "v(ar) = 10 + 1 = 11 km/h",
+    "nota": "1 passa somando"
+   },
+   {
+    "linha": "170 km/h para Leste, 220 km/h para Norte e 11 km/h para cima",
+    "nota": "as três componentes"
    }
   ],
   "visual": {
@@ -130,7 +154,10 @@
    ],
    "data": "2026-11-11",
    "lote": "fis-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2d892dfa": {
   "n": "118",
@@ -174,26 +201,26 @@
    "passos": [
     {
      "faz": "Escreva a pressão da pilha",
-     "conta": "P = ρ · g · h",
-     "porque": "Peso da pilha dividido pela área em que ela se apoia.",
+     "conta": "P = (m × g)/A",
+     "porque": "Pressão é força dividida por área. A força é o peso da pilha, massa vezes gravidade, e A é a área em que ela se apoia.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque a massa pela densidade",
+     "conta": "m = ρ × A × h | P = (ρ × A × h × g)/A → P = ρ × g × h",
+     "porque": "ρ (rô) é a densidade: massa dividida por volume. O volume da pilha é área vezes altura, A × h. O A cancela, por isso os 50 m² não entram.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a altura",
-     "conta": "h = P/(ρ · g)",
-     "porque": "A pressão máxima é 10⁴ Pa.",
+     "conta": "h = P/(ρ × g)",
+     "porque": "Em P = ρ × g × h, ρ e g multiplicam h, então passam dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua",
-     "conta": "h = 10 000/(1 250 × 10) = 0,80 m",
-     "porque": "1 250 × 10 = 12 500.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "0,80 m",
-     "porque": "É a alternativa C.",
+     "conta": "h = 10 000/(1 250 × 10) = 10 000/12 500 = 0,80 m",
+     "porque": "Do enunciado: a laje suporta até 10⁴ = 10 000 Pa, ρ = 1 250 kg/m³ e g = 10 m/s². É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -201,11 +228,11 @@
    "checagem": "Confira pelo peso: pilha de 0,80 m em 50 m² tem 40 m³ e 50 000 kg; peso 500 000 N; pressão 500 000 ÷ 50 = 10 000 Pa.",
    "erradas": {
     "A": "0,16 sai de dividir pela área em vez da gravidade: 10 000/(1 250 × 50). A pressão da pilha não depende da área: usa-se g = 10.",
-    "B": "0,50 m não confere: essa altura daria 1 250 × 10 × 0,50 = 6 250 Pa, abaixo do limite de 10 000 Pa.",
+    "B": "0,50 m não confere: a pressão seria 1 250 × 10 × 0,50 = 6 250 Pa. A laje aguenta, mas a pergunta é a altura máxima, e ainda há folga até 10 000 Pa.",
     "D": "1,60 m não confere: essa altura daria 1 250 × 10 × 1,60 = 20 000 Pa, o dobro do que a laje suporta.",
-    "E": "8,00 sai de esquecer a gravidade: 10 000/1 250. Falta dividir por g = 10."
+    "E": "8,00 sai de esquecer a gravidade: 10 000/1 250 = 8. Falta dividir por g = 10 m/s²: 8/10 = 0,80 m."
    },
-   "armadilha": "Usar os 50 m² na conta; a área aparece no peso e na pressão e se cancela.",
+   "armadilha": "Pôr os 50 m² na conta: 10 000/(1 250 × 50) = 0,16 (alternativa A). A área cancela; quem entra é o g = 10.",
    "alerta": "",
    "essencial": {
     "pede": "a altura máxima de empilhamento",
@@ -221,20 +248,28 @@
   ],
   "quadro": [
    {
-    "linha": "P = ρ · g · h",
+    "linha": "P = (m × g)/A",
+    "nota": "peso sobre área"
+   },
+   {
+    "linha": "m = ρ × A × h",
+    "nota": "densidade × volume"
+   },
+   {
+    "linha": "P = (ρ × A × h × g)/A",
+    "nota": "a área cancela"
+   },
+   {
+    "linha": "P = ρ × g × h",
     "nota": "pressão da pilha"
    },
    {
-    "linha": "h = P/(ρ · g)",
-    "nota": "isolando a altura"
+    "linha": "h = P/(ρ × g)",
+    "nota": "isola a altura"
    },
    {
-    "linha": "h = 10 000/(1 250 × 10)",
-    "nota": "substituindo"
-   },
-   {
-    "linha": "h = 0,80 m",
-    "nota": ""
+    "linha": "h = 10 000/(1 250 × 10) = 10 000/12 500 = 0,80 m",
+    "nota": "substitui"
    }
   ],
   "visual": {
@@ -254,6 +289,7 @@
    "lote": "fis-0001"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -1105,26 +1141,20 @@
    "passos": [
     {
      "faz": "Identifique o tipo de atrito",
-     "conta": "caixa em movimento o tempo todo → atrito cinético: f = μ · N",
-     "porque": "O enunciado garante que a caixa não para; o atrito estático, que se ajusta à força aplicada, não entra.",
+     "conta": "Fat = μ × N",
+     "porque": "O enunciado diz que a caixa não para. Deslizando, o atrito é o cinético: μ (coeficiente, a rugosidade) vezes N (normal, a força com que o plano apoia a caixa).",
      "tipo": "localizar"
     },
     {
      "faz": "Veja o que define a normal",
-     "conta": "força do trabalhador paralela ao plano → N = P · cos θ",
-     "porque": "Uma força paralela ao deslocamento não empurra a caixa contra o plano nem a levanta; a normal só equilibra a componente do peso perpendicular ao plano.",
+     "conta": "N = P × cos θ",
+     "porque": "A força do trabalhador é paralela ao plano: não aperta nem levanta a caixa. N só equilibra a parte do peso P perpendicular ao plano, que é peso × cosseno do ângulo θ.",
      "tipo": "comparar"
     },
     {
      "faz": "Junte as duas relações",
-     "conta": "f = μ · P · cos θ → μ, P e θ fixos → f constante",
-     "porque": "A rugosidade é a mesma, a caixa e o ângulo também; reduzir o puxão muda a aceleração, não o atrito.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Escolha o gráfico",
-     "conta": "gráfico horizontal do começo ao fim do plano → C",
-     "porque": "Só um gráfico mostra atrito constante no tempo; os outros sobem ou descem acompanhando a força aplicada.",
+     "conta": "Fat = μ × P × cos θ",
+     "porque": "A rugosidade, a caixa e a inclinação não mudam na subida. A força do trabalhador nem aparece na conta: o atrito fica constante, um gráfico horizontal. Alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1132,11 +1162,11 @@
    "checagem": "Caso extremo: se o trabalhador puxasse com muito mais força, a caixa só aceleraria mais; com f = μ · N, o atrito continuaria do mesmo tamanho, porque nada empurra a caixa mais contra o plano.",
    "erradas": {
     "A": "Quem marca A faz o atrito cair junto com o puxão. Mas, com a caixa deslizando, o atrito depende só da rugosidade, do peso e da inclinação, que não mudam. Nada o faz subir de novo.",
-    "B": "Atrito que sobe com o puxão forte e depois cai: trata o atrito cinético como estático, que acompanha a força aplicada.",
+    "B": "Quem marca B trata o atrito como se ele crescesse com o puxão forte e caísse quando a força diminui. Isso vale para a caixa parada; deslizando, o atrito é fixo.",
     "D": "Liga o atrito à redução da força do trabalhador: patamar e depois queda. O cinético não depende da força paralela aplicada.",
-    "E": "Atrito que sobe e depois cai junto com o puxão: de novo atrito acompanhando a força aplicada, o que só vale para o estático."
+    "E": "Quem marca E faz o atrito subir com o puxão forte e cair aos poucos com a redução da força. Com a caixa deslizando, a força do trabalhador não entra em μ × N."
    },
-   "armadilha": "A força do trabalhador muda, e o aluno faz o atrito mudar junto; mas, com a caixa deslizando, f = μ · N não depende do puxão.",
+   "armadilha": "Fazer o atrito cair porque o trabalhador reduz a força e marcar D. Com a caixa deslizando, o atrito não depende do puxão.",
    "alerta": "",
    "essencial": {
     "pede": "Como varia o atrito na caixa arrastada plano acima com força paralela que diminui.",
@@ -1152,16 +1182,16 @@
   ],
   "quadro": [
    {
-    "linha": "f = μ · N",
-    "nota": "atrito cinético: a caixa desliza"
+    "linha": "Fat = μ × N",
+    "nota": "atrito cinético"
    },
    {
-    "linha": "N = P · cos θ",
-    "nota": "força paralela não altera a normal"
+    "linha": "N = P × cos θ",
+    "nota": "a força paralela não entra"
    },
    {
-    "linha": "f = μ · P · cos θ = constante",
-    "nota": "μ, P e θ fixos no plano"
+    "linha": "Fat = μ × P × cos θ",
+    "nota": "nada muda na subida"
    }
   ],
   "visual": null,
@@ -1174,7 +1204,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5705176e": {
   "n": "130",

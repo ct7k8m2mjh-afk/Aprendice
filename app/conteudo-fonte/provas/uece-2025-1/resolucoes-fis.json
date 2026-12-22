@@ -157,38 +157,38 @@
    "pista": "Chame de h a altura máxima e escreva a energia na subida e na descida, cada uma com a sua perda.",
    "passos": [
     {
-     "faz": "Faça o balanço da subida",
-     "conta": "m × U²/2 = m × g × h + K × h = (mg + K) × h",
-     "porque": "A energia cinética inicial vira energia potencial e a parte dissipada na subida.",
+     "faz": "Escreva a energia perdida em cada trecho",
+     "conta": "subida: K × h | descida: K × h",
+     "porque": "A perda é proporcional à distância, com constante K: perda = K × distância. Chame de h a altura máxima: a partícula percorre h para subir e h para descer.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva o balanço da subida",
+     "conta": "(m × U²)/2 = m × g × h + K × h → (m × U²)/2 = (mg + K) × h",
+     "porque": "A energia do movimento na saída (cinética) vira energia da altura (potencial, m × g × h) mais a perda. h está nos dois termos: ponha h em evidência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Faça o balanço da descida",
-     "conta": "m × g × h = m × V²/2 + K × h → m × V²/2 = (mg − K) × h",
-     "porque": "A energia potencial do topo vira energia cinética e a parte dissipada na descida.",
+     "faz": "Escreva o balanço da descida",
+     "conta": "m × g × h = (m × V²)/2 + K × h → (m × V²)/2 = (mg − K) × h",
+     "porque": "A energia da altura vira energia do movimento na chegada mais a perda. K × h passa subtraindo, e h fica em evidência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida um pelo outro",
-     "conta": "(m × U²/2)/(m × V²/2) = ((mg + K) × h)/((mg − K) × h) → U²/V² = (mg + K)/(mg − K)",
-     "porque": "A massa, o 1/2 e a altura h se cancelam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "U²/V² = (mg + K)/(mg − K) → alternativa B",
-     "porque": "É a expressão da alternativa B.",
+     "faz": "Divida uma pela outra",
+     "conta": "U²/V² = (mg + K)/(mg − K)",
+     "porque": "Dividindo a subida pela descida, m, o 1/2 e h aparecem em cima e embaixo e se cancelam. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — (mg + K)/(mg − K)",
    "checagem": "Caso limite: sem resistência (K = 0) a razão vira mg/mg = 1, ou seja, U = V, como deve ser. Com K > 0 a razão é maior que 1: a partícula volta mais lenta.",
    "erradas": {
-    "A": "(mg + K)/(2mg) não confere: com K = 0 daria 1/2, isto é, V maior que U sem nenhuma força resistiva.",
-    "C": "2mg/K não confere: com K = 0 a razão iria ao infinito, mas sem resistência U = V e a razão é 1.",
-    "D": "(mg/K) + (K/mg) não confere: com K tendendo a zero a expressão cresce sem limite, e o certo é tender a 1."
+    "A": "Quem marca A esquece a perda na descida, (m × V²)/2 = m × g × h, e ainda perde o 1/2 de um dos lados. Teste com K = 0: daria 1/2, mas sem perda U = V e a razão é 1.",
+    "C": "Quem marca C compara a energia da altura com a perda, em vez de U² com V². Teste com K = 0 (sem perda): U = V e a razão tem de ser 1; 2mg/K nem existe.",
+    "D": "Quem marca D mistura as razões entre peso e perda, em vez de dividir a subida pela descida. Teste com K = 0 (sem perda): a razão tem de ser 1; mg/K nem existe."
    },
-   "armadilha": "Esquecer que a força resistiva tira energia nos dois trechos: K × h na subida e K × h na descida.",
+   "armadilha": "Descontar a perda só na subida e esquecer a da descida: some o K de baixo e se chega perto da alternativa A. A partícula perde K × h nos dois trechos.",
    "alerta": "",
    "essencial": {
     "pede": "A razão U²/V² entre os quadrados das velocidades de ida e de volta.",
@@ -204,24 +204,16 @@
   ],
   "quadro": [
    {
-    "linha": "m × U²/2 = m × g × h + K × h",
-    "nota": "balanço da subida"
+    "linha": "subida: K × h | descida: K × h",
+    "nota": "perde K × h em cada trecho"
    },
    {
-    "linha": "m × U²/2 = (mg + K) × h",
-    "nota": "põe h em evidência"
+    "linha": "(m × U²)/2 = m × g × h + K × h → (m × U²)/2 = (mg + K) × h",
+    "nota": "saída = altura + perda"
    },
    {
-    "linha": "m × g × h = m × V²/2 + K × h",
-    "nota": "balanço da descida"
-   },
-   {
-    "linha": "m × V²/2 = (mg − K) × h",
-    "nota": "isola a cinética"
-   },
-   {
-    "linha": "(m × U²/2)/(m × V²/2) = ((mg + K) × h)/((mg − K) × h)",
-    "nota": "divide as equações"
+    "linha": "m × g × h = (m × V²)/2 + K × h → (m × V²)/2 = (mg − K) × h",
+    "nota": "altura = chegada + perda"
    },
    {
     "linha": "U²/V² = (mg + K)/(mg − K)",
@@ -238,7 +230,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0010"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf1ced236": {
   "n": "41",
@@ -270,37 +265,37 @@
    "passos": [
     {
      "faz": "Julgue a I",
-     "conta": "repouso ou velocidade constante → resultante = 0",
-     "porque": "É o conteúdo da lei da inércia. I verdadeira.",
+     "conta": "repouso: a = 0 | velocidade constante em linha reta: a = 0 | R = m × a = 0",
+     "porque": "Equilíbrio estático é estar parado; dinâmico é andar em linha reta com velocidade constante. Nos dois a velocidade não muda: a aceleração a é zero e a resultante R, soma das forças, também. I verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Julgue a II",
-     "conta": "mesmo sentido: F1 + F2 | sentidos opostos: F1 − F2",
-     "porque": "O módulo da resultante muda com a orientação entre as forças. II falsa.",
+     "conta": "mesmo sentido: R = F1 + F2 | sentidos opostos: R = F1 − F2",
+     "porque": "Força tem direção e sentido, então a soma depende da orientação. Com 3 N e 4 N, a resultante é 7 N no mesmo sentido, 1 N em sentidos opostos e um valor entre os dois nos outros ângulos. II falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Julgue a III",
-     "conta": "ação em um corpo, reação em outro",
-     "porque": "Forças em corpos diferentes não se somam; e o par nunca atua no mesmo corpo. III falsa.",
+     "conta": "ação: A empurra B | reação: B empurra A",
+     "porque": "3ª lei de Newton: a ação age em um corpo e a reação, no outro. O par nunca está no mesmo corpo, por isso não se anula. III falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "só a I → alternativa A",
-     "porque": "É a única afirmação correta.",
+     "conta": "correta: só a I",
+     "porque": "É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — I.",
    "checagem": "Números para a II: forças de 3 N e 4 N dão 7 N no mesmo sentido, 1 N em sentidos opostos e 5 N quando perpendiculares. Três resultados diferentes.",
    "erradas": {
-    "B": "Inclui a II, que é falsa: a resultante de duas forças depende do ângulo entre elas (3 N e 4 N dão de 1 N a 7 N).",
-    "C": "Inclui a II e a III, as duas falsas, e exclui a I, que é verdadeira.",
-    "D": "A III é falsa: ação e reação atuam sempre em corpos diferentes e nunca se anulam; e a I, verdadeira, ficou fora."
+    "B": "Quem marca B aceita a II somando forças como números: 3 N e 4 N dariam sempre 7 N. Em sentidos opostos dão 1 N; a orientação muda o resultado.",
+    "C": "Quem marca C soma forças como números (II) e acha que ação e reação se cancelam por serem opostas (III). A soma depende da orientação, e o par age em corpos diferentes. A I é verdadeira.",
+    "D": "Quem marca D pensa que forças iguais e opostas sempre se anulam. Só se anulam forças no mesmo corpo, e ação e reação estão em corpos diferentes. A I, que é verdadeira, ficou de fora."
    },
-   "armadilha": "Somar módulos de forças como se fossem números: força é vetor.",
+   "armadilha": "Somar forças como se fossem números, aceitar a II e marcar B. Força tem direção e sentido.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações do professor estão corretas.",
@@ -316,24 +311,32 @@
   ],
   "quadro": [
    {
-    "linha": "I: repouso ou v constante → F(resultante) = 0",
-    "nota": "equilíbrio: resultante nula"
+    "linha": "repouso: a = 0",
+    "nota": "equilíbrio estático"
    },
    {
-    "linha": "II: mesmo sentido → R = F1 + F2",
-    "nota": "forças alinhadas"
+    "linha": "velocidade constante em linha reta: a = 0",
+    "nota": "equilíbrio dinâmico"
    },
    {
-    "linha": "II: sentidos opostos → R = F1 − F2",
-    "nota": "resultante muda"
+    "linha": "R = m × a = 0",
+    "nota": "resultante nula"
    },
    {
-    "linha": "III: ação no corpo 1, reação no corpo 2",
-    "nota": "corpos diferentes"
+    "linha": "mesmo sentido: R = F1 + F2",
+    "nota": "as forças se somam"
    },
    {
-    "linha": "III: corpos diferentes → não se anulam",
-    "nota": "par não se cancela"
+    "linha": "sentidos opostos: R = F1 − F2",
+    "nota": "uma desconta a outra (F1 maior)"
+   },
+   {
+    "linha": "ação: A empurra B",
+    "nota": "força em B"
+   },
+   {
+    "linha": "reação: B empurra A",
+    "nota": "força em A"
    }
   ],
   "visual": null,
@@ -346,7 +349,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0011"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf72d9766": {
   "n": "45",
@@ -378,37 +384,43 @@
    "passos": [
     {
      "faz": "Iguale os torques em torno de E",
-     "conta": "D × L = P × L/2 + (P/2) × X → D = P × (L + X)/(2L)",
-     "porque": "O peso age no meio; a força P/2, a X de E.",
+     "conta": "RD × L = P × (L/2) + (P/2) × X",
+     "porque": "RE e RD são as forças dos suportes E e D. Torque é o efeito de giro: força vezes a distância ao ponto de giro. Girando em E, RE não conta. O peso P age no meio, a L/2 de E; a força P/2, a X.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ache RD",
+     "conta": "RD × L = (P × L + P × X)/2 → RD = P × (L + X)/(2L)",
+     "porque": "As duas parcelas têm denominador 2 e se juntam; P fica em evidência. Depois, L passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a reação em E",
-     "conta": "E = 3P/2 − P × (L + X)/(2L) = P × (3L − L − X)/(2L) = P × (2L − X)/(2L)",
-     "porque": "As duas reações sustentam P + P/2.",
+     "faz": "Some as forças verticais",
+     "conta": "RE + RD = P + P/2 = 3P/2",
+     "porque": "A prancha está parada: os dois suportes, juntos, empurram para cima o mesmo que P e P/2 empurram para baixo.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ache RE",
+     "conta": "RE = 3P/2 − P × (L + X)/(2L) → RE = P × (3L − L − X)/(2L) → RE = P × (2L − X)/(2L)",
+     "porque": "RD passa subtraindo. Para juntar as frações, 3P/2 vira P × 3L/(2L), com o mesmo denominador.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida",
-     "conta": "E/D = (2L − X)/(L + X)",
-     "porque": "P e 2L se cancelam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "(2L − X)/(X + L) → alternativa D",
-     "porque": "É a razão pedida, de E para D.",
+     "faz": "Divida RE por RD",
+     "conta": "RE/RD = (2L − X)/(L + X)",
+     "porque": "A razão pedida é E dividido por D, nessa ordem. P e 2L aparecem nas duas e cancelam. É a alternativa D: X + L é o mesmo que L + X.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — (2L − X)/(X + L).",
    "checagem": "Teste com a força no meio (X = L/2): a razão dá (3L/2)/(3L/2) = 1, reações iguais, como exige a simetria. Com a força sobre E (X = 0): razão 2, pois E sustenta P/2 + P/2 = P e D sustenta P/2.",
    "erradas": {
-    "A": "(L − X)/L não confere: com X = L/2 daria 1/2, mas com a força no meio as reações são iguais (razão 1).",
-    "B": "Quem marca B acerta a reação em E, mas calcula D pelos torques em torno de E só com a força P/2: D × L = (P/2) × X. O peso P, no meio, também gira: D × L = P × L/2 + (P/2) × X.",
-    "C": "Quem marca C acerta D pelos torques, mas na soma das forças esquece a força P/2: E + D = P, e sai E = P(L − X)/(2L). As reações sustentam P + P/2 = 3P/2."
+    "A": "Quem marca A esquece o peso da prancha e acha RE × L = (P/2) × (L − X). Depois divide RE pela própria força P/2, e não por RD: sai (L − X)/L. Teste: com a força no meio, a razão teria de ser 1, e dá 1/2.",
+    "B": "Quem marca B acerta RE, mas calcula RD só com a força P/2: RD × L = (P/2) × X. O peso P, no meio da prancha, também gira: falta somar P × (L/2).",
+    "C": "Quem marca C acerta RD, mas na soma das forças esquece a força P/2: RE + RD = P, e sai RE = P × (L − X)/(2L). Os suportes seguram P + P/2 = 3P/2."
    },
-   "armadilha": "Esquecer o peso da própria prancha, que age no meio.",
+   "armadilha": "Esquecer o peso da prancha, que age no meio, ao calcular a força do suporte D leva à letra B.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre as reações nos suportes E e D.",
@@ -424,32 +436,24 @@
   ],
   "quadro": [
    {
-    "linha": "D × L = P × L/2 + (P/2) × X",
-    "nota": "torques em torno de E"
+    "linha": "RD × L = P × (L/2) + (P/2) × X",
+    "nota": "ponto de giro em E"
    },
    {
-    "linha": "D = P × (L + X)/(2L)",
-    "nota": "divide por L"
+    "linha": "RD × L = (P × L + P × X)/2 → RD = P × (L + X)/(2L)",
+    "nota": "L passa dividindo"
    },
    {
-    "linha": "E + D = 3P/2",
-    "nota": "soma das forças"
+    "linha": "RE + RD = P + P/2 = 3P/2",
+    "nota": "sobe = desce"
    },
    {
-    "linha": "E = 3P/2 − P × (L + X)/(2L)",
-    "nota": "isola E"
-   },
-   {
-    "linha": "E = P × (3L − L − X)/(2L)",
+    "linha": "RE = 3P/2 − P × (L + X)/(2L) → RE = P × (3L − L − X)/(2L) → RE = P × (2L − X)/(2L)",
     "nota": "mesmo denominador"
    },
    {
-    "linha": "E = P × (2L − X)/(2L)",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "E/D = (2L − X)/(L + X)",
-    "nota": "cancela P e 2L"
+    "linha": "RE/RD = (2L − X)/(L + X)",
+    "nota": "P e 2L cancelam"
    }
   ],
   "visual": null,
@@ -462,7 +466,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0013"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd2b4ad62": {
   "n": "46",
@@ -497,27 +504,27 @@
    "pista": "A que distância do centro da Terra está o fundo da mina? Como a gravidade varia com essa distância?",
    "passos": [
     {
-     "faz": "Escreva a gravidade na mina",
-     "conta": "g' = g × (1 − D/R)",
-     "porque": "Proporcional à distância ao centro, R − D.",
+     "faz": "Relacione a gravidade com a distância ao centro",
+     "conta": "g'/g = (R − D)/R",
+     "porque": "Dentro da Terra, só a esfera abaixo do ponto atrai. Com densidade uniforme, a massa dela cresce com o cubo da distância ao centro; dividida pelo quadrado (lei de Newton), sobra a própria distância. Ela vale R na superfície e R − D na mina.",
      "tipo": "localizar"
     },
     {
      "faz": "Use a condição do enunciado",
      "conta": "g = N × g' → g'/g = 1/N",
-     "porque": "g é N vezes maior que g'.",
+     "porque": "O enunciado pede g (superfície) N vezes maior que g' (mina). Dividindo os dois lados por g e por N, sai a razão.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale e isole D/R",
-     "conta": "1 − D/R = 1/N → D/R = 1 − 1/N = (N − 1)/N",
-     "porque": "Colocando no mesmo denominador.",
+     "faz": "Iguale as duas razões",
+     "conta": "(R − D)/R = 1/N → 1 − D/R = 1/N",
+     "porque": "Separe a fração: R/R = 1 e sobra D/R.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "D/R = (N − 1)/N → alternativa C",
-     "porque": "É a razão pedida.",
+     "faz": "Isole D/R",
+     "conta": "D/R = 1 − 1/N → D/R = N/N − 1/N → D/R = (N − 1)/N",
+     "porque": "O D/R passa somando para um lado e o 1/N passa subtraindo para o outro. Escreva 1 como N/N para juntar as frações. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -528,7 +535,7 @@
     "B": "Quem marca B inverte a condição e escreve g' = N × g. Aí 1 − D/R = N e D/R = 1 − N, negativo para N > 1. Pelo enunciado, a gravidade maior é a da superfície.",
     "D": "Quem marca D chega a 1 − D/R = 1/N e, ao isolar D/R, troca o sinal: escreve D/R = 1/N − 1 = (1 − N)/N, que é negativo. O certo é D/R = 1 − 1/N = (N − 1)/N."
    },
-   "armadilha": "Usar a fórmula de fora da Terra (g proporcional a 1/r²): dentro, com densidade uniforme, g é proporcional a r.",
+   "armadilha": "Trocar o sinal ao isolar D/R em 1 − D/R = 1/N dá (1 − N)/N, a alternativa D, que é negativa. Profundidade não pode ser negativa.",
    "alerta": "",
    "essencial": {
     "pede": "A razão D/R para a gravidade na superfície ser N vezes a da mina.",
@@ -544,12 +551,12 @@
   ],
   "quadro": [
    {
-    "linha": "g’ = g × (1 − D/R)",
-    "nota": "gravidade na mina"
+    "linha": "g'/g = (R − D)/R",
+    "nota": "proporcional à distância ao centro"
    },
    {
-    "linha": "g’/g = 1/N",
-    "nota": "g = N × g’"
+    "linha": "g'/g = 1/N",
+    "nota": "g = N × g'"
    },
    {
     "linha": "1 − D/R = 1/N",
@@ -574,7 +581,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0a16dd1b": {
   "n": "40",

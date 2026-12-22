@@ -1,6 +1,6 @@
 # Português — como resolver
 
-Destilado de 83 anotações de vídeos de 49 canais (cerca de 50 de gramática e interpretação e 33 de Literatura), conferidas contra as resoluções já aprovadas de `app-atual/por/res/`. Ficaram de fora 5 anotações sem resolução aproveitável: um vídeo de coaching, um de Geografia, um de Inglês, um debate sem questão e um de dicas gerais de exatas.
+Destilado de 83 anotações de vídeos, 81 de 48 canais identificados e 2 sem canal identificado (cerca de 50 de gramática e interpretação e 33 de Literatura), conferidas contra as resoluções já aprovadas de `app-atual/por/res/`. Ficaram de fora 5 anotações sem resolução aproveitável: um vídeo de coaching, um de Geografia, um de Inglês, um debate sem questão e um de dicas gerais de exatas.
 
 ## Subtemas que caem
 
@@ -11,8 +11,7 @@ Códigos e nomes do `nomesub` do app. **Muito cobrado** = aparece em quase toda 
 - P01.2 informação explícita × inferência — **muito cobrado** (o maior bloco do banco)
 - P01.3 título, fonte, data e paratexto como pista de leitura
 - P01.4 finalidade do texto e interlocutor — *cobrado*
-- P01.5 intertextualidade: citação, alusão, paráfrase e paródia (conteúdo novo, 20/11/2026)
-- (novo) funções da linguagem: referencial, emotiva, conativa, fática, metalinguística, poética — *cobrado* no ENEM
+- P01.5 intertextualidade: citação, alusão, paráfrase e paródia — *cobrado* (ENEM compara textos de épocas diferentes; conteúdo novo, 20/11/2026)
 
 **P02 Argumentação**
 - P02.1 tipos de argumento e como o autor sustenta a tese — *cobrado*
@@ -25,7 +24,7 @@ Códigos e nomes do `nomesub` do app. **Muito cobrado** = aparece em quase toda 
 - P03.2 gêneros jornalísticos: notícia, reportagem, editorial e crônica — *cobrado*
 - P03.3 charge, tirinha, cartaz e infográfico — **muito cobrado** no ENEM
 - P03.4 divulgação científica e texto digital
-- P03.5 funções da linguagem (conteúdo novo, 20/11/2026)
+- P03.5 funções da linguagem: referencial, emotiva, conativa, fática, metalinguística, poética — *cobrado* no ENEM (conteúdo novo, 20/11/2026)
 - P03.6 foco narrativo e tipos de narrador (conteúdo novo, 20/11/2026)
 
 **P04 Coesão e coerência**
@@ -33,7 +32,6 @@ Códigos e nomes do `nomesub` do app. **Muito cobrado** = aparece em quase toda 
 - P04.2 conjunções e relações lógicas — **muito cobrado**
 - P04.3 progressão temática, parágrafo e ordem das ideias
 - P04.4 ambiguidade, redundância e quebra de coerência
-- (novo) intertextualidade: paródia, paráfrase, citação e diálogo entre textos — *cobrado* (ENEM compara textos de épocas diferentes)
 
 **P05 Semântica e vocabulário**
 - P05.1 sentido da palavra no contexto e substituição sem mudar o sentido — **muito cobrado**
@@ -54,7 +52,6 @@ Códigos e nomes do `nomesub` do app. **Muito cobrado** = aparece em quase toda 
 - P07.3 verbo: tempo, modo, aspecto e flexão — *cobrado* (inclui formas nominais e efeito do imperativo)
 - P07.4 formação de palavras: derivação, composição e sentido do afixo — *cobrado*
 - P07.5 fonologia: fonemas, sílabas, encontros vocálicos e dígrafos (conteúdo novo, 20/11/2026)
-- (novo) acentuação gráfica e ortografia (cai em vestibulares próprios e militares, quase nunca no ENEM)
 
 **P08 Período simples**
 - P08.1 sujeito e predicado, inclusive sujeito oculto e oração sem sujeito
@@ -75,16 +72,15 @@ Códigos e nomes do `nomesub` do app. **Muito cobrado** = aparece em quase toda 
 - P10.3 colocação pronominal: próclise, mesóclise e ênclise
 - P10.4 pontuação: vírgula, ponto e vírgula, dois-pontos e travessão — *cobrado*
 - P10.5 vozes verbais e discurso direto, indireto e indireto livre — **muito cobrado** (reescrita "sem alterar o sentido")
-- P10.6 ortografia e acentuação gráfica (conteúdo novo, 20/11/2026)
+- P10.6 ortografia e acentuação gráfica (cai em vestibulares próprios e militares, quase nunca no ENEM; conteúdo novo, 20/11/2026)
 
 **P11 Literatura: do Barroco ao Simbolismo**
 - (novo) Quinhentismo: literatura de informação e de catequese (Carta de Caminha, cronistas)
-- (novo) Trovadorismo, Humanismo e Classicismo português (Camões), para questões de comparação
 - P11.1 Barroco e Arcadismo — *cobrado*
 - P11.2 Romantismo: poesia das três gerações e prosa — **muito cobrado**
 - P11.3 Realismo e Naturalismo, com Machado de Assis — **muito cobrado**
 - P11.4 Parnasianismo e Simbolismo — *cobrado*
-- P11.5 Trovadorismo, Humanismo e Classicismo (conteúdo novo, 20/11/2026)
+- P11.5 Trovadorismo, Humanismo e Classicismo português (Camões), para questões de comparação (conteúdo novo, 20/11/2026)
 
 **P12 Literatura: Pré-Modernismo em diante**
 - P12.1 Pré-Modernismo: Euclides da Cunha, Lima Barreto, Augusto dos Anjos — *cobrado*
@@ -149,7 +145,7 @@ Nunca use como checagem "soa bem ao ouvido". Isso aparece em vídeo de colocaç�
 - Armadilha: trava do enunciado ("explicitamente referidas") ignorada, e o aluno responde com o tema emocional do texto.
 - Distratores: extrapolação (vai além do que o texto autoriza); generalização ("a população", "sempre"); inversão de quem faz o quê; verdade do mundo que o texto não diz; tema do texto no lugar do que se perguntou (ver `res/P01.2.json`, a crônica da sopa).
 
-**3. Finalidade, interlocutor e funções da linguagem (P01.4, novo)**
+**3. Finalidade, interlocutor e funções da linguagem (P01.4, P03.5)**
 - Reconhecer: "a finalidade do texto", "o objetivo de [personagem/autor] ao usar...", "predomina a função", "o texto se dirige a".
 - Roteiro: perguntar quem fala, para quem e em que situação → olhar as marcas (imperativo e "você" = apelo ao leitor; 1ª pessoa e exclamação = emoção; texto que fala do próprio código = metalinguagem; "alô, está me ouvindo" = canal) → casar com a alternativa.
 - Ideia-chave: a escolha de registro ou de forma tem objetivo. Linguagem rebuscada numa reunião de pais serve para intimidar, não para esclarecer (Plataforma Memorize, questão da diretora).
@@ -176,7 +172,7 @@ Nunca use como checagem "soa bem ao ouvido". Isso aparece em vídeo de colocaç�
 - Ideia-chave: charge = tema da atualidade; cartum = tema universal; tirinha = personagens fixos e cotidiano (Curso Enem Gratuito). O humor de tirinha com criança costuma vir de leitura literal de expressão figurada (Professor Noslen, Mafalda e Calvin).
 - Armadilha: responder pelo que o personagem diz, e não pelo que a cena critica.
 - Distratores: leitura só do verbal; leitura só da imagem; crítica vizinha (preço em vez de agrotóxico); generalização da crítica.
-- No app: o primeiro passo `localizar` descreve a imagem em palavras ("quadro 1: o pai...; quadro 3: ..."), porque o aluno lê no celular e a figura pode ser pequena.
+- No app: o primeiro passo `localizar` descreve a imagem em palavras ("quadro 1: o pai...; quadro 3: ..."), porque o aluno lê na tela e a figura pode ser pequena.
 
 **7. Referência: a que se refere o pronome ou a expressão (P04.1)**
 - Reconhecer: "o termo X retoma", "refere-se a", "o pronome destacado substitui".
@@ -245,7 +241,7 @@ Nunca use como checagem "soa bem ao ouvido". Isso aparece em vídeo de colocaç�
 **15. Período composto: classificar a oração (P09.2, P09.3, P09.4)**
 - Reconhecer: "a oração destacada classifica-se", "expressa sentido de", "restritiva/explicativa".
 - Roteiro: achar o conectivo → se for "que", testar "o qual" (adjetiva) e "isso" (substantiva) → se adjetiva, ver a vírgula (restringe ou explica?) → se adverbial, perguntar a circunstância (causa, condição, concessão, consequência, finalidade, tempo, proporção).
-- Ideia-chave: "tão/tanto... que" é consecutiva; "para que" e "para + infinitivo" é finalidade; a adjetiva explicativa vem entre vírgulas e vale para todo o grupo, a restritiva não tem vírgula e separa um subgrupo.
+- Ideia-chave: "tão/tanto... que" é consecutiva; "para que" e "para + infinitivo" indicam finalidade; a adjetiva explicativa vem entre vírgulas e vale para todo o grupo, a restritiva não tem vírgula e separa um subgrupo.
 - Armadilha: adjetiva com e sem vírgula mudam o sentido ("Os alunos, que estudaram, passaram" diz que todos estudaram).
 - Distratores: confundir concessiva com adversativa; consecutiva com causal; integrante com relativo; ler o "para" de lugar ("para Belém") como finalidade (Professora Pamba).
 
@@ -329,7 +325,7 @@ O ENEM pergunta Literatura quase sempre como leitura de trecho; os vestibulares 
 - Distratores: efeito estético no lugar de efeito de sentido; elemento ausente (religioso, onírico) atribuído ao poema; forma descrita errado (chamar de soneto o que não tem 14 versos).
 - Conselho dos vídeos: não precisa saber o sentido de cada palavra de um poema difícil (Augusto dos Anjos); basta o campo semântico (carbono, verme, sangue podre = matéria e morte).
 
-**L6. Intertextualidade e paródia entre épocas (P11, P12, novo em P04)**
+**L6. Intertextualidade e paródia entre épocas (P11, P12, P01.5)**
 - Reconhecer: dois textos ("Texto I" e "Texto II"), um deles retomando o outro; "dialogam", "retoma", "parodia", "ambos".
 - Roteiro: ler o enunciado como premissa (Prof. Thiago Charme grifa "contextos históricos diversos, mesmo motivo poético") → dizer o que os dois têm em comum → dizer o que muda no segundo (tom, forma, crítica) → escolher a alternativa que contempla os dois textos.
 - Ideia-chave: paródia retoma para inverter ou criticar; paráfrase retoma para reafirmar. As "Canções do exílio" modernistas retomam Gonçalves Dias com ironia e com a cidade moderna.
@@ -424,20 +420,30 @@ Gabarito: A.
   "pista": "Para cada expressão, pergunte o que a ideia seguinte faz com a anterior: contraria, explica o motivo ou tira um resultado? Depois troque a expressão por 'mas', 'porque' ou 'portanto' e veja qual troca não muda o texto.",
   "passos": [
     {
+      "faz": "Leia o comando: são três relações, em ordem",
+      "conta": "'estabelecem, respectivamente, relações de'",
+      "onde": "Comando",
+      "porque": "São três expressões e três relações. 'Respectivamente' obriga a ordem das relações na alternativa a seguir a ordem das expressões no texto: 'no entanto', 'já que', 'Assim'.",
+      "tipo": "localizar"
+    },
+    {
       "faz": "Compare as ideias ligadas por 'no entanto'",
       "conta": "ampliou o horário 'para atender quem trabalha o dia inteiro' × 'As filas da manhã, no entanto, continuaram longas'",
+      "onde": "Texto · 1ª e 2ª frases",
       "porque": "A ampliação criava a expectativa de filas menores, e o que veio foi o contrário do esperado. Ideia que quebra a expectativa criada pela anterior é oposição.",
       "tipo": "localizar"
     },
     {
       "faz": "Troque 'já que' por 'porque'",
       "conta": "continuaram longas, porque muitos moradores não ficaram sabendo da mudança",
+      "onde": "Texto · 2ª frase",
       "porque": "A troca mantém o sentido: não saber da mudança é o motivo de as filas continuarem. 'Já que' funciona como bloco único de causa; o 'já' dentro dele não marca tempo.",
       "tipo": "comparar"
     },
     {
       "faz": "Veja o que 'Assim' retoma",
       "conta": "filas longas por falta de informação → 'Assim, a secretaria decidiu anunciar o novo horário nas rádios dos bairros'",
+      "onde": "Texto · 3ª frase",
       "porque": "No início do período, 'Assim' apresenta a decisão como resultado do problema descrito antes. Troque por 'Portanto' e o texto diz o mesmo: é conclusão.",
       "tipo": "comparar"
     },
@@ -450,7 +456,7 @@ Gabarito: A.
     {
       "faz": "Monte a resposta na ordem do texto",
       "conta": "no entanto = oposição; já que = causa; Assim = conclusão",
-      "porque": "O enunciado diz 'respectivamente': a ordem das relações na alternativa tem de seguir a ordem das expressões no texto.",
+      "porque": "A primeira ideia contraria o esperado, a segunda dá o motivo e a terceira tira um resultado: oposição, causa e conclusão, nessa ordem. É a A.",
       "tipo": "concluir"
     }
   ],

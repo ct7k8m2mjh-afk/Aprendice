@@ -109,7 +109,8 @@ function pecasTexto(r: Resolucao, materia?: string): Peca[] {
           <ol className="cor-passos" start={i + 1}>
             <li>
               {p.faz && <p className="cor-expl"><b>{comFracoes(textoCorrecao(p.faz), false, true)}</b></p>}
-              {p.conta && <Trecho conta={p.conta} materia={materia} />}
+              {/* citação que veio vazia dos dados (só as aspas) não desenha a caixa (varredura de 22/12/2026) */}
+              {/[^\s"“”'‘’]/.test(p.conta || '') && <Trecho conta={p.conta!} materia={materia} />}
               {p.porque && <p className="cor-expl">{txt(p.porque)}</p>}
             </li>
           </ol>
@@ -117,6 +118,12 @@ function pecasTexto(r: Resolucao, materia?: string): Peca[] {
       </div>
     ),
   }));
+}
+
+/** Primeira letra maiúscula quando a frase começa por palavra ("o enunciado…", "a tabela…", "calcular…"); variável e função
+ *  ("a > 3", "x + 2y", "log 8", "cos 2θ") ficam como estão (varredura de 22/12/2026). */
+export function comecoDeFrase(s: string): string {
+  return /^(?:[oae]s? (?:\d|[a-zà-ú]{3,})|(?!(?:sen|cos|tg|cotg|sec|arc|log|ln|lim|det|p[HK]|mol|mdc|mmc)\b)[a-zà-ú]{3,}[ ,])/.test(s) ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 }
 
 /** O trecho do passo (revisão de 20/11, N3): os itens separados nos dados por " | " (ou em lista com ";") ficam um por
@@ -160,7 +167,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
       {r.armadilha && (
         <div className="cor-pegadinha">
           <b>A pegadinha</b>
-          <p className="cor-expl">{txt(r.armadilha)}</p>
+          <p className="cor-expl">{txt(comecoDeFrase(r.armadilha))}</p>
         </div>
       )}
     </div>

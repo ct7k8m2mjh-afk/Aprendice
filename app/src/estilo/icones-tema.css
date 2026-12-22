@@ -1,8 +1,9 @@
 /* ---------- ícones de tema novos (comando 19 do dono, 06/11/2026; docs/icones/ONDE-USAR.md) ----------
    O objeto fica INTEIRO dentro de um círculo claro (o WebP já vem enquadrado: o objeto ocupa até 88% do raio).
    O tamanho do círculo é o tamanho do ícone em cada lugar (regras .ic3d de cada tela).
-   Mouse ou foco pelo teclado no link/botão em volta: o círculo cresce ~6% e sobe um pouco (animação curta).
-   "Reduzir movimento": só o destaque da borda. No toque não há efeito (hover só em aparelhos com mouse). */
+   Mouse ou foco pelo teclado no link/botão em volta: o ícone salta 10 px (com o mouse, 4 px nos filtros e listas) e
+   fica no alto, sem sombra (dono, 09/11/2026; as regras que valem estão no fim do arquivo).
+   "Reduzir movimento": sem animação. No toque não há efeito (hover só em aparelhos com mouse). */
 .ic-tema { display: grid; place-items: center; flex: none; border-radius: 50%; overflow: hidden;
   background: radial-gradient(circle at 50% 38%, var(--folha), color-mix(in srgb, var(--tinta) 6%, var(--folha)) 92%); /* neutro: dono, 22/11 (equilíbrio de cor) */
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tinta) 8%, transparent), 0 1px 2px rgba(20, 22, 30, .06), 0 6px 14px -8px rgba(20, 22, 30, .2);
@@ -41,6 +42,7 @@
 /* no escuro o ponto usa o tom de letra da matéria: --p de Matemática (#1F3FA6) dava 1,8:1 na folha (revisão 20/11, casca N7) */
 [data-theme='dark'] .ponto-sub { background: var(--t-texto); }
 .tp-enc .ponto-sub { align-self: start; margin-top: 7.7px; }            /* nome 18px x 1.3 */
+.tp-enc a:not(:has(.t > span)) .ponto-sub { align-self: center; margin-top: 0; } /* conteúdo sem frase: no meio da linha (22/12/2026) */
 .tp-enc .ponto-sub + .t { margin-left: -10px; }                         /* 8px até o nome (gap da grade 18) */
 .q-teo-rot .ponto-sub { margin-right: -2px; }
 .fc-faixa .ponto-sub { align-self: start; margin-top: calc((1.35em - 8px) / 2); }

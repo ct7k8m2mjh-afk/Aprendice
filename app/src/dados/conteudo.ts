@@ -1,6 +1,6 @@
 /**
- * Carregamento do conteúdo (somente leitura, embarcado no app — funciona sem internet).
- * App completo: arquivos em public/conteudo/<m>/ lidos sob demanda.
+ * Carregamento do conteúdo (somente leitura).
+ * Site completo: arquivos de public/conteudo/<m>/ baixados do site sob demanda.
  * Prévia de arquivo único (VITE_PREVIA): amostra embutida no próprio HTML.
  */
 import { useEffect, useState } from 'react';
@@ -23,7 +23,7 @@ interface PacotePrevia {
 let previa: PacotePrevia | null = null;
 async function pacote(): Promise<PacotePrevia> {
   if (!previa) {
-    // glob: o arquivo só existe quando a prévia é gerada (npm run previa); no app completo fica vazio
+    // glob: o arquivo só existe quando a prévia é gerada (npm run previa); no site completo fica vazio
     const mods = import.meta.glob('../previa/dados.json');
     const carrega = Object.values(mods)[0];
     previa = carrega ? ((await carrega()) as { default: PacotePrevia }).default : { materias: {} };

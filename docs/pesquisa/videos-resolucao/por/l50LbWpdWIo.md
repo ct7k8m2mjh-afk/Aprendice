@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=l50LbWpdWIo | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # ENEM - Questions about Realism
 
+> Nota de 22/12/2026: em *A causa secreta*, quem morre é Maria Luísa, mulher de Fortunato. Garcia beija o cadáver e chora, e quem sente prazer com a dor alheia é Fortunato, que observa da porta.
+
 - Canal: Aprender é Simples
 - Link: https://www.youtube.com/watch?v=l50LbWpdWIo
 - Duração: 14 min

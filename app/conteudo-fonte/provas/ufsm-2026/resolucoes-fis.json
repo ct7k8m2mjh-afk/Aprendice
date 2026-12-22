@@ -36,25 +36,25 @@
     {
      "faz": "Ache o raio",
      "conta": "R = 20/2 = 10 m",
-     "porque": "O enunciado dá o diâmetro do arco.",
+     "porque": "O enunciado dá o diâmetro, 20 m. O raio, que entra na fórmula, é a metade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha o coeficiente",
-     "conta": "sem derrapar → µe = 0,25",
-     "porque": "Enquanto o pneu não escorrega em relação ao chão, o atrito é estático.",
+     "faz": "Escolha o coeficiente de atrito",
+     "conta": "µ = 0,25",
+     "porque": "Sem derrapar, o pneu não escorrega no chão: vale o coeficiente estático, 0,25. O cinético, 0,16, é para quando já está escorregando.",
      "tipo": "localizar"
     },
     {
-     "faz": "Iguale centrípeta e atrito máximo",
-     "conta": "m × v²/10 = 0,25 × m × 10 → v² = 25",
-     "porque": "No limite, todo o atrito disponível vira força centrípeta; a massa cancela.",
+     "faz": "Iguale o atrito máximo à força centrípeta",
+     "conta": "µ × m × g = (m × v²)/R → v² = µ × g × R",
+     "porque": "Para virar é preciso uma força para o centro, a centrípeta (massa m, velocidade v, raio R). Na pista plana, só o atrito faz isso: no máximo, µ vezes o peso, m × g. Na velocidade máxima, as duas são iguais; m se cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "v = √25 = 5 m/s",
-     "porque": "É a alternativa B.",
+     "faz": "Substitua os valores",
+     "conta": "v² = 0,25 × 10 × 10 = 25 → v = √25 = 5 m/s",
+     "porque": "g = 10 m/s² está no enunciado e R = 10 m veio do primeiro passo. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -66,7 +66,7 @@
     "D": "Sai de usar o diâmetro como raio: √(0,25 × 10 × 20) = √50 = 5√2 m/s.",
     "E": "Sai de esquecer o coeficiente de atrito: √(10 × 10) = 10 m/s."
    },
-   "armadilha": "Usar o diâmetro de 20 m como raio, ou o coeficiente cinético quando o pneu não escorrega.",
+   "armadilha": "Usar o diâmetro de 20 m no lugar do raio: √(0,25 × 10 × 20) = 5√2 m/s, que leva a D.",
    "alerta": "",
    "essencial": {
     "pede": "a velocidade máxima na curva sem derrapar",
@@ -82,20 +82,28 @@
   ],
   "quadro": [
    {
-    "linha": "R = 20/2 = 10",
-    "nota": "m"
+    "linha": "R = 20/2 = 10 m",
+    "nota": "metade do diâmetro"
    },
    {
-    "linha": "v²/10 = 0,25 × 10",
-    "nota": "m cancela"
+    "linha": "µ = 0,25",
+    "nota": "coeficiente estático"
    },
    {
-    "linha": "v² = 25",
-    "nota": "m²/s²"
+    "linha": "µ × m × g = (m × v²)/R",
+    "nota": "no limite, são iguais"
    },
    {
-    "linha": "v = 5",
-    "nota": "m/s"
+    "linha": "v² = µ × g × R",
+    "nota": "cancela m"
+   },
+   {
+    "linha": "v² = 0,25 × 10 × 10 = 25",
+    "nota": "substitui"
+   },
+   {
+    "linha": "v = √25 = 5 m/s",
+    "nota": "tira a raiz"
    }
   ],
   "visual": null,
@@ -108,7 +116,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0050"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd95bf01c": {
   "n": "47",
@@ -152,21 +163,27 @@
    "pista": "Pergunte qual é a área em que a prancha toca a folha: a da prancha ou a da folha?",
    "passos": [
     {
+     "faz": "Escreva a pressão",
+     "conta": "p = F/(A contato)",
+     "porque": "Pressão (p) é a força (F) dividida pela área em que os dois corpos se tocam.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Ache a força",
      "conta": "F = m × g",
-     "porque": "A prancha está apenas apoiada; a força sobre a folha é o peso dela.",
-     "tipo": "calcular"
+     "porque": "A prancha está só apoiada: ela aperta a folha com o próprio peso, massa vezes gravidade.",
+     "tipo": "localizar"
     },
     {
      "faz": "Ache a área de contato",
      "conta": "A contato = A/2",
-     "porque": "A prancha cobre a folha toda, então elas se tocam só na face da folha, de área A/2.",
+     "porque": "A prancha tem face A, mas a folha tem só A/2, e a prancha a cobre toda. Eles se tocam só onde há folha.",
      "tipo": "localizar"
     },
     {
-     "faz": "Divida",
-     "conta": "p = mg/(A/2) = 2mg/A",
-     "porque": "Dividir por A/2 é multiplicar por 2/A.",
+     "faz": "Substitua",
+     "conta": "p = (mg)/(A/2) → p = mg × (2/A) → p = (2mg)/A",
+     "porque": "Dividir por A/2 é multiplicar pela fração invertida, 2/A. A espessura h do papel e a densidade d da madeira não entram: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -174,11 +191,11 @@
    "checagem": "Pelas unidades: mg é força (N) e A é área (m²), então 2mg/A sai em N/m², unidade de pressão. B (mgh) sai em joule, e E (dgh/A) sai em Pa/m²: não são pressão.",
    "erradas": {
     "A": "Sai de aplicar a pressão de coluna (d × g × altura) com a espessura do papel; h não é a altura da prancha.",
-    "B": "mgh é energia potencial (joule), não pressão.",
+    "B": "Quem marca B reconhece mgh, fórmula conhecida, mas ela é a da energia potencial, em joule. Pressão é o peso mg dividido pela área de contato.",
     "C": "Sai de usar a área A da prancha; o contato é só na folha, de área A/2.",
     "E": "Não confere pela unidade: d × g × h já é pressão, e dividir por A dá Pa/m²."
    },
-   "armadilha": "Usar a área da prancha (A) em vez da área de contato com a folha (A/2).",
+   "armadilha": "Usar a área da prancha (A) e marcar a C, mg/A. A prancha só toca a folha, que tem área A/2.",
    "alerta": "",
    "essencial": {
     "pede": "A pressão da prancha de massa m sobre a folha de área A/2.",
@@ -194,7 +211,7 @@
   ],
   "quadro": [
    {
-    "linha": "F = mg",
+    "linha": "F = m × g",
     "nota": "peso da prancha"
    },
    {
@@ -202,7 +219,15 @@
     "nota": "face da folha"
    },
    {
-    "linha": "p = mg/(A/2) = 2mg/A",
+    "linha": "p = (mg)/(A/2)",
+    "nota": "peso sobre área de contato"
+   },
+   {
+    "linha": "p = mg × (2/A)",
+    "nota": "inverte a fração"
+   },
+   {
+    "linha": "p = (2mg)/A",
     "nota": "pressão"
    }
   ],
@@ -216,7 +241,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0055"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5ee060ad": {
   "n": "59",
@@ -283,8 +311,8 @@
    "resposta": "Alternativa B — o líquido se espalha com maior ou menor rapidez sobre uma superfície plana.",
    "checagem": "Teste com o dia a dia: uma gota de mel e uma de água na mesa. A de água se espalha logo; a de mel quase não sai do lugar. A diferença é a viscosidade.",
    "erradas": {
-    "A": "A não confere: a rapidez da evaporação depende das forças intermoleculares e da temperatura (volatilidade), não da resistência do líquido a escoar.",
-    "C": "C não confere: passar de líquido a sólido depende de temperatura e de retirada de calor; a viscosidade não define essa mudança de estado.",
+    "A": "Não confere: a rapidez da evaporação depende das forças intermoleculares e da temperatura (volatilidade), não da resistência do líquido a escoar.",
+    "C": "Não confere: passar de líquido a sólido depende de temperatura e de retirada de calor; a viscosidade não define essa mudança de estado.",
     "D": "D descreve a tensão superficial: é ela que sustenta agulhas e insetos na superfície da água.",
     "E": "E descreve a capilaridade, ligada à tensão superficial e à adesão do líquido ao tubo, não à viscosidade."
    },
@@ -372,38 +400,38 @@
    "passos": [
     {
      "faz": "Julgue a primeira",
-     "conta": "elipse com o centro do Sol num foco → V",
-     "porque": "É a primeira lei de Kepler.",
+     "conta": "elipse com o Sol num foco: V",
+     "porque": "1ª lei de Kepler: a órbita é uma elipse e o Sol ocupa um dos focos, um ponto fora do centro. A afirmativa diz exatamente isso (o \"centro\" ali é o do Sol).",
      "tipo": "comparar"
     },
     {
      "faz": "Julgue a segunda",
-     "conta": "áreas iguais em tempos iguais → v_periélio > v_afélio → F",
-     "porque": "A lei das áreas está certa, mas a conclusão está invertida: perto do Sol o planeta é mais rápido.",
+     "conta": "v no periélio > v no afélio: F",
+     "porque": "Periélio é o ponto mais perto do Sol; afélio, o mais longe. A área varrida é como uma fatia de pizza: perto do Sol ela é curta e, para ter a mesma área, precisa ser mais larga. O arco é maior no mesmo tempo: a conclusão da afirmativa está invertida.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Julgue a terceira",
-     "conta": "T² ∝ R³ → R × 4 dá T × 4^(3/2) = T × 8 → F",
-     "porque": "Se fosse linear, quadruplicar a distância quadruplicaria o período; pela terceira lei, ele fica 8 vezes maior.",
-     "tipo": "eliminar"
+     "faz": "Teste a terceira com um raio 4 vezes maior",
+     "conta": "(T2/T1)² = (R2/R1)³ → (T2/T1)² = 4³ → (T2/T1)² = 64 → T2/T1 = 8",
+     "porque": "3ª lei: o quadrado do período (T) é proporcional ao cubo da distância média (R). Aumentar linearmente seria distância 4 vezes, período 4 vezes. Pela lei, dá 8 vezes: é falsa.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
+     "faz": "Monte a sequência",
      "conta": "V – F – F",
-     "porque": "Alternativa E.",
+     "porque": "Primeira verdadeira, segunda e terceira falsas: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — V – F – F.",
    "checagem": "Teste a terceira com Júpiter, a cerca de 5,2 UA do Sol: 5,2^(3/2) ≈ 11,9 anos, que é o período real dele, e não 5,2 anos, como daria uma relação linear.",
    "erradas": {
-    "A": "Marca a terceira como verdadeira, mas o período cresce com R^(3/2), não linearmente.",
-    "B": "Marca a segunda como verdadeira, mas a velocidade no periélio é maior, não menor, que no afélio.",
-    "C": "Marca a primeira como falsa, e ela é a primeira lei de Kepler; marca a terceira como verdadeira, e ela contraria a terceira lei.",
-    "D": "Marca a primeira como falsa e a segunda como verdadeira; é o contrário: a primeira está certa e a segunda inverte as velocidades."
+    "A": "Quem marca A lê \"o período aumenta com a distância\" e não repara em \"linearmente\". O período cresce mais que na proporção: distância 4 vezes maior dá período 8 vezes maior.",
+    "B": "Quem marca B aceita a segunda porque a lei das áreas está bem escrita. O erro está no fim: no periélio, perto do Sol, a velocidade é maior, não menor.",
+    "C": "Quem marca C lê \"cujo centro\" como centro da elipse e julga a primeira falsa. O texto fala do centro do Sol, que fica num foco. E a terceira é falsa: o aumento não é linear.",
+    "D": "Quem marca D julga a primeira falsa, lendo \"centro\" como o da elipse, e aceita a segunda por causa da lei das áreas. A primeira é a 1ª lei; a segunda inverte as velocidades."
    },
-   "armadilha": "Concordar com a segunda afirmativa porque a lei das áreas está bem enunciada: a conclusão sobre as velocidades vem invertida.",
+   "armadilha": "A segunda começa com a lei das áreas certa e termina com a conclusão invertida. Quem não lê até o fim marca V e cai na alternativa B.",
    "alerta": "A terceira afirmativa diz \"período de rotação\"; em torno do Sol, o termo adequado é período de revolução (translação). O sentido fica claro pelo contexto.",
    "essencial": {
     "pede": "Julgar três afirmativas sobre as leis de Kepler.",
@@ -419,20 +447,24 @@
   ],
   "quadro": [
    {
-    "linha": "1ª: elipse, Sol no foco → V",
+    "linha": "elipse com o Sol num foco: V",
     "nota": "1ª lei"
    },
    {
-    "linha": "2ª: v_periélio > v_afélio → F",
+    "linha": "v no periélio > v no afélio: F",
     "nota": "conclusão invertida"
    },
    {
-    "linha": "3ª: T ∝ R^(3/2) → F",
-    "nota": "não é linear"
+    "linha": "(T2/T1)² = (R2/R1)³",
+    "nota": "3ª lei"
+   },
+   {
+    "linha": "T2/T1 = 8",
+    "nota": "não é linear: F"
    },
    {
     "linha": "V – F – F",
-    "nota": "alternativa E"
+    "nota": "sequência"
    }
   ],
   "visual": null,
@@ -445,7 +477,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0054"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P38a82074": {
   "n": "56",
@@ -1041,39 +1077,45 @@
    "pista": "Antes de usar os 400 N, pergunte quanto dessa força é perpendicular ao antebraço.",
    "passos": [
     {
-     "faz": "Ache a parte útil da força do bíceps",
-     "conta": "F⊥ = 400 N × sen 150° → F⊥ = 400 × 0,5 = 200 N",
-     "porque": "A força do bíceps segue a direção do braço, a 150° do antebraço; só a componente perpendicular produz torque.",
+     "faz": "Ache a parte da força que gira o antebraço",
+     "conta": "F_y = F × sen 150° → F_y = 400 × 0,5 → F_y = 200 N",
+     "porque": "O bíceps puxa inclinado, a 150° do antebraço. Só a parte em ângulo reto com o antebraço, F_y, o gira; ela é o lado oposto ao ângulo e leva seno. O enunciado dá F = 400 N e sen 150° = 0,5.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o torque do bíceps",
-     "conta": "M_bíceps = 200 N × 0,05 m → M_bíceps = 10 N·m",
-     "porque": "O bíceps se prende a 5 cm do cotovelo; 5 cm = 0,05 m.",
+     "faz": "Ache o peso do antebraço com a mão",
+     "conta": "P = M × g → P = 2 × 10 → P = 20 N",
+     "porque": "M = 2 kg é a massa do antebraço com a mão, e g = 10 m/s². Como o conjunto é uma barra homogênea de 40 cm, o peso age no meio, a 20 cm do cotovelo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o torque do antebraço",
-     "conta": "P = 2 kg × 10 m/s² = 20 N → M_barra = 20 N × 0,20 m = 4 N·m",
-     "porque": "A barra é homogênea de 40 cm, então o peso dela age no meio, a 20 cm do cotovelo.",
+     "faz": "Iguale os torques no cotovelo",
+     "conta": "F_y × 5 = P × 20 + m × g × 30",
+     "porque": "Torque é o efeito de giro: força vezes distância ao ponto de giro. A força que age no cotovelo não gira nada. O bíceps, a 5 cm, gira para cima; os pesos do antebraço e da rocha (massa m, a 30 cm), para baixo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale os torques e isole a massa",
-     "conta": "10 = 4 + m × 10 × 0,30 → 3m = 10 − 4 = 6 → m = 6/3 = 2 kg",
-     "porque": "O bíceps gira para um lado; o peso da barra e o da rocha giram para o outro. No equilíbrio, os torques se igualam.",
+     "faz": "Substitua os valores",
+     "conta": "200 × 5 = 20 × 20 + m × 10 × 30 → 1000 = 400 + 300 × m",
+     "porque": "As distâncias podem ficar em centímetro, porque a unidade é a mesma em todos os termos.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole a massa",
+     "conta": "300 × m = 1000 − 400 → 300 × m = 600 → m = 600/300 → m = 2,0 kg",
+     "porque": "O 400 passa subtraindo e o 300 passa dividindo. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 2,0 kg.",
    "checagem": "Substitua de volta: rocha de 2 kg pesa 20 N e a 0,30 m dá 6 N·m; somado aos 4 N·m da barra, são 10 N·m, exatamente o torque dos 200 N úteis do bíceps a 0,05 m.",
    "erradas": {
-    "A": "Sai de pôr o peso da barra na ponta, a 40 cm, e não no meio: 10 = 20 × 0,40 + 3m → m = 2/3 ≈ 0,7 kg. A barra é homogênea: o peso age a 20 cm.",
-    "C": "4,0 kg não confere: a rocha faria 40 N × 0,30 m = 12 N·m, que sozinho já passa dos 10 N·m do bíceps.",
-    "D": "Sai de usar o cosseno em módulo no lugar do seno: 400 × 0,9 × 0,05 = 18 N·m → 3m = 18 − 4 → m ≈ 4,7 kg. A parte perpendicular ao antebraço é F · sen 150°.",
-    "E": "Sai de usar os 400 N inteiros como perpendiculares: 400 × 0,05 = 20 N·m → 3m = 20 − 4 = 16 → m ≈ 5,3 kg."
+    "A": "Sai de pôr o peso do antebraço na ponta, a 40 cm: 1000 = 20 × 40 + 300 × m dá m ≈ 0,7 kg. A barra é homogênea: o peso age no meio, a 20 cm do cotovelo.",
+    "C": "Não confere: a rocha faria 40 × 30 = 1200 N·cm, mais que os 1000 N·cm do bíceps. Quem esquece o peso do antebraço chega perto: 1000/300 ≈ 3,3 kg.",
+    "D": "Sai de trocar o seno pelo cosseno (0,9, sem o sinal): 400 × 0,9 × 5 = 1800, e 1800 = 400 + 300 × m dá m ≈ 4,7 kg. A parte que gira o antebraço leva seno.",
+    "E": "Sai de usar os 400 N inteiros: 400 × 5 = 2000, e 2000 = 400 + 300 × m dá m ≈ 5,3 kg. O bíceps puxa inclinado; só 200 N giram o antebraço."
    },
-   "armadilha": "Usar os 400 N inteiros no torque: o bíceps puxa inclinado, e só 400 × sen 150° = 200 N giram o antebraço.",
+   "armadilha": "Usar os 400 N inteiros no torque leva a 5,3 kg, letra E. O bíceps puxa inclinado, e só 400 × sen 150° = 200 N giram o antebraço.",
    "alerta": "",
    "essencial": {
     "pede": "A massa da rocha que mantém o antebraço em equilíbrio com o bíceps fazendo 400 N.",
@@ -1089,24 +1131,24 @@
   ],
   "quadro": [
    {
-    "linha": "F⊥ = 400 × sen 150° = 400 × 0,5 = 200 N",
-    "nota": "componente que gira"
+    "linha": "F_y = F × sen 150° → F_y = 400 × 0,5 → F_y = 200 N",
+    "nota": "parte que gira"
    },
    {
-    "linha": "200 × 0,05 = 20 × 0,20 + m × 10 × 0,30",
-    "nota": "torques no cotovelo"
+    "linha": "P = M × g → P = 2 × 10 → P = 20 N",
+    "nota": "age a 20 cm do cotovelo"
    },
    {
-    "linha": "10 = 4 + 3m",
-    "nota": "valores dos torques"
+    "linha": "F_y × 5 = P × 20 + m × g × 30",
+    "nota": "para cima = para baixo"
    },
    {
-    "linha": "3m = 10 − 4 = 6",
-    "nota": "o 4 passa subtraindo"
+    "linha": "200 × 5 = 20 × 20 + m × 10 × 30 → 1000 = 400 + 300 × m",
+    "nota": "distâncias em cm"
    },
    {
-    "linha": "m = 6/3 = 2 kg",
-    "nota": "o 3 passa dividindo"
+    "linha": "300 × m = 1000 − 400 → 300 × m = 600 → m = 600/300 → m = 2,0 kg",
+    "nota": "o 300 passa dividindo"
    }
   ],
   "visual": null,
@@ -1119,7 +1161,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P74cf0635": {
   "n": "15",
@@ -1152,45 +1197,45 @@
    "pista": "Faça uma conta por afirmativa; na II, compare energias, não velocidades.",
    "passos": [
     {
-     "faz": "Teste I: velocidade sem frenagem",
-     "conta": "v = √(2·10·5) = √100 = 10 m/s",
-     "porque": "Sem atritos, toda a energia potencial vira cinética. I está correta.",
+     "faz": "Teste a I: sem frenagem",
+     "conta": "m × g × h = (m × v²)/2 → v = √(2 × g × h) → v = √(2 × 10 × 5) → v = 10 m/s",
+     "porque": "Num sistema conservativo, a energia da altura (m × g × h) vira toda energia de movimento ((m × v²)/2). A massa cancela. A altura, 5 m, e g = 10 m/s² vêm do enunciado. I correta.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste II: fração de energia que sobra",
-     "conta": "E_ini = 60·10·5 = 3 000 J | E_fim = 60·1²/2 = 30 J → 30/3000 = 1 %",
-     "porque": "Tomando o solo como referência, a energia final é só cinética; sobra 1 %, não 10 %. II está errada.",
+     "faz": "Teste a II: energia no começo e no fim",
+     "conta": "E_inicial = m × g × h → E_inicial = 60 × 10 × 5 → E_inicial = 3 000 J | E_final = (m × v²)/2 → E_final = (60 × 1²)/2 → E_final = 30 J",
+     "porque": "Energia mecânica é a da altura somada à do movimento. No começo ela está parada a 5 m: só energia da altura. No solo, só energia de movimento, com 1 m/s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste III: impulso da resultante",
-     "conta": "I = 60·(1 − 0) = 60 kg·m/s",
-     "porque": "O impulso da força resultante é a variação da quantidade de movimento. III está correta.",
+     "faz": "Compare as energias",
+     "conta": "E_final/E_inicial = 30/3 000 → E_final/E_inicial = 0,01",
+     "porque": "0,01 é 1%, e não 10%. II errada.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Teste a III: impulso",
+     "conta": "Imp = m × Δv → Imp = 60 × (1 − 0) → Imp = 60 kg·m/s",
+     "porque": "O impulso (Imp) da resultante é massa vezes variação da velocidade. Ela parte do repouso e chega a 1 m/s. III correta.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste IV: força resultante média",
-     "conta": "F = 60/5 = 12 N",
-     "porque": "Força média é impulso dividido pelo tempo da descida. IV está correta.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Junte as corretas",
-     "conta": "corretas: I, III e IV",
-     "porque": "Só a II falhou.",
+     "faz": "Teste a IV: força média",
+     "conta": "F = Imp/Δt → F = 60/5 → F = 12 N",
+     "porque": "Força média é impulso dividido pelo tempo, os 5 s da descida. IV correta: ficam I, III e IV, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — apenas I, III e IV.",
    "checagem": "Confira a IV pela cinemática: aceleração média = (1 − 0)/5 = 0,2 m/s², e 60 kg × 0,2 m/s² = 12 N.",
    "erradas": {
-    "A": "Marca só a II, que é a única falsa: sobra 1 % da energia (30 J de 3 000 J).",
-    "B": "Exclui a IV, que está certa: (60 kg·m/s)/(5 s) = 12 N.",
-    "C": "Inclui a II, falsa, e exclui I e III, que estão certas.",
+    "A": "Quem marca A compara velocidades (1 m/s é 10% de 10 m/s) e aceita a II. Energia depende de v²: sobram 30 J de 3 000 J, 1%. E as contas confirmam I, III e IV.",
+    "B": "Quem marca B estranha os 12 N porque o peso é 600 N. Mas a resultante é o peso menos a força da corda, e por isso é pequena: 60/5 = 12 N. A IV está certa.",
+    "C": "Quem marca C aceita a II comparando velocidades (1/10); a energia vai com v², e sobra 1%. A I também vale: sem frenagem, v = √(2 × 10 × 5) = 10 m/s. E a III: 60 × 1 = 60 kg·m/s.",
     "E": "Inclui a II: os 10 % saem de comparar velocidades (1/10), mas a energia cinética vai com v², e (1/10)² = 1 %."
    },
-   "armadilha": "Velocidade final 10 vezes menor não é 10 % da energia: a energia cinética depende de v², então sobra 1 %.",
+   "armadilha": "A velocidade final é 10% de 10 m/s, e aceitar por isso a II leva à alternativa E. A energia depende de v²: (1/10)² = 1/100, ou seja, sobra 1%.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre a descida no rapel estão corretas.",
@@ -1206,19 +1251,19 @@
   ],
   "quadro": [
    {
-    "linha": "v = √(2·10·5) = 10 m/s",
+    "linha": "v = 10 m/s",
     "nota": "I correta"
    },
    {
-    "linha": "30/3000 = 1 %",
-    "nota": "II falsa"
+    "linha": "E_final/E_inicial = 0,01",
+    "nota": "II errada: 1%"
    },
    {
-    "linha": "I = 60·(1 − 0) = 60 kg·m/s",
+    "linha": "Imp = 60 kg·m/s",
     "nota": "III correta"
    },
    {
-    "linha": "F = 60/5 = 12 N",
+    "linha": "F = 12 N",
     "nota": "IV correta"
    }
   ],
@@ -1234,6 +1279,8 @@
    "lote": "fis-0073"
   },
   "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
    "2026-11-23"
   ]
  }

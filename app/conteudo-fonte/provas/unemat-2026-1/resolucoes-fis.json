@@ -52,7 +52,7 @@
    "resposta": "Alternativa B — 6 horas.",
    "checagem": "A 80 km/h, em 6 h o caminhão percorre 80 × 6 = 480 km, a distância até Sinop.",
    "erradas": {
-    "A": "A sai de tomar o horário de saída, 7 h da manhã, como a duração da viagem. A pergunta é o tempo dirigindo: 480/80 = 6 h.",
+    "A": "Sai de tomar o horário de saída, 7 h da manhã, como a duração da viagem. A pergunta é o tempo dirigindo: 480/80 = 6 h.",
     "C": "Não confere: em 8 h a 80 km/h ele rodaria 640 km.",
     "D": "Não confere: em 5 h a 80 km/h ele rodaria só 400 km."
    },
@@ -233,38 +233,38 @@
    "pista": "Escreva o dia em horas, porque as alternativas estão em watt-hora.",
    "passos": [
     {
-     "faz": "Passe o tempo para hora",
-     "conta": "1 dia = 24 h",
-     "porque": "As alternativas estão em GWh, então o tempo tem de estar em hora.",
-     "tipo": "calcular"
+     "faz": "Passe o dia para horas",
+     "conta": "t = 24 h",
+     "porque": "As alternativas estão em GWh (energia), que pede o tempo em hora.",
+     "tipo": "localizar"
     },
     {
      "faz": "Calcule a energia do dia",
-     "conta": "E = 210 MW × 24 h → E = 5040 MWh",
-     "porque": "Energia é potência vezes tempo; MW vezes hora dá MWh.",
+     "conta": "E = P × t → E = 210 × 24 → E = 5040 MWh",
+     "porque": "Potência é a energia fornecida por tempo; vezes as horas, dá a energia. MW vezes hora dá MWh.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta para GWh",
-     "conta": "5040 MWh = 5040/1000 GWh = 5,04 GWh",
-     "porque": "Cada GWh tem mil MWh.",
+     "conta": "E = 5040/1000 → E = 5,04 GWh",
+     "porque": "Giga é mil vezes mega, então se divide por 1000.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o valor mais próximo",
-     "conta": "5,04 GWh ≈ 5 GWh → alternativa C",
-     "porque": "A pergunta pede a energia que mais se aproxima, e 5 GWh está a apenas 0,04 GWh do resultado.",
+     "conta": "5,04 GWh ≈ 5 GWh",
+     "porque": "A pergunta pede o valor que mais se aproxima: 5 GWh, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — cerca de 5 GWh.",
    "checagem": "Pelo caminho inverso: 5 GWh = 5000 MWh; 5000 MWh ÷ 24 h ≈ 208 MW, perto dos 210 MW (200 + 10) da usina.",
    "erradas": {
-    "A": "4 GWh não confere: em 24 h isso exigiria 4000/24 ≈ 167 MW, menos que os 210 MW da usina.",
-    "B": "3 GWh não confere: exigiria 3000/24 = 125 MW de potência, bem abaixo de 210 MW.",
-    "D": "6 GWh não confere: exigiria 6000/24 = 250 MW, acima da potência instalada de 210 MW."
+    "A": "Sai de arredondar o dia para 20 horas: 210 × 20 = 4200 MWh, perto de 4 GWh. O dia tem 24 h: 210 × 24 = 5040 MWh, cerca de 5 GWh.",
+    "B": "Sai de contar só 12 horas de funcionamento: 210 × 12 = 2520 MWh, perto de 3 GWh. O dia inteiro tem 24 h: 5040 MWh, cerca de 5 GWh.",
+    "D": "Sai de arredondar 5,04 para cima. O valor que mais se aproxima é 5 GWh, a só 0,04 de distância; 6 GWh exigiriam 6000/24 = 250 MW, mais que os 210 MW da usina."
    },
-   "armadilha": "Esquecer que o dia tem 24 horas ou errar a passagem de MWh para GWh.",
+   "armadilha": "Arredondar 24 h para 20 h antes de multiplicar: 210 × 20 = 4200 MWh, perto de 4 GWh (A). Faça a conta com 24 h e arredonde só no fim.",
    "alerta": "",
    "essencial": {
     "pede": "A energia que a usina de 210 MW fornece em 24 h de funcionamento máximo.",
@@ -280,16 +280,32 @@
   ],
   "quadro": [
    {
-    "linha": "E = P × Δt",
-    "nota": "energia é potência vezes tempo"
+    "linha": "t = 24 h",
+    "nota": "1 dia"
    },
    {
-    "linha": "E = 210 MW × 24 h = 5040 MWh",
-    "nota": "um dia tem 24 h"
+    "linha": "E = P × t",
+    "nota": "potência vezes tempo"
    },
    {
-    "linha": "5040/1000 = 5,04 GWh ≈ 5 GWh",
-    "nota": "MWh para GWh"
+    "linha": "E = 210 × 24",
+    "nota": "210 MW do enunciado"
+   },
+   {
+    "linha": "E = 5040 MWh",
+    "nota": "energia do dia"
+   },
+   {
+    "linha": "E = 5040/1000",
+    "nota": "1 GWh = 1000 MWh"
+   },
+   {
+    "linha": "E = 5,04 GWh",
+    "nota": "energia em GWh"
+   },
+   {
+    "linha": "5,04 GWh ≈ 5 GWh",
+    "nota": "mais próximo"
    }
   ],
   "visual": null,
@@ -304,6 +320,7 @@
    "lote": "fis-0065"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  }

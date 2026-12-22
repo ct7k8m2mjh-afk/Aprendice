@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=8E_6gYbCuYk | modelo: gemini-3.1-flash-lite | analisado em 2026-11-05 -->
 # FAMEMA 2026 – Questão 16 
 
+> Nota de 22/12/2026: a questão é da Famema 2026, como diz o título (questão 16 em `app/conteudo-fonte/provas/famema-2026`, gabarito C, 48), e não de 2020.
+
 - Canal: Quero Matematica - Professor Fabio Kallas
 - Link: https://www.youtube.com/watch?v=8E_6gYbCuYk
 - Duração: 8 min

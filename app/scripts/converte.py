@@ -11,6 +11,7 @@ Uso:
   python3 scripts/converte.py --amostra  # amostra pequena embutida em src/previa/dados.json (prévia de arquivo único)
 """
 import base64, glob, json, os, re, shutil, sys, hashlib
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import icones_tema  # noqa: E402  (ícones de tema do dono: docs/icones/)
@@ -73,7 +74,47 @@ FIGURAS_REDESENHADAS = os.path.join(APP, 'conteudo-fonte', 'figuras-redesenhadas
 def figuras_corrigidas(m, mod, lst):
     for pasta in (FIGURAS_CORRIGIDAS, FIGURAS_REDESENHADAS):
         lst = _aplica_figuras(pasta, m, mod, lst)
+    if (m, mod) == ('mat', 'M11'):
+        return [dict(x, u=sem_faceta_solta(x['u'])) for x in lst]
+    if (m, mod) == ('qui', 'Q08'):
+        return [dict(x, u=traco_curto(x['u'])) if x.get('t') == 'Escala de pH com exemplos' else x for x in lst]
     return lst
+
+
+def traco_curto(u):
+    """escala de pH (22/12/2026): o traço de cada exemplo entrava na 1ª letra do rótulo ("HCl", "café"); acaba 6 pontos antes"""
+    pre = 'data:image/svg+xml;base64,'
+    svg = base64.b64decode(u[len(pre):]).decode('utf-8')
+    novo = re.sub(r'(M ([\d.]+) 132\.\d+ *\nL \2 )([\d.]+)', lambda a: a[1] + f'{float(a[3]) - 6:g}', svg)
+    return pre + base64.b64encode(novo.encode('utf-8')).decode('ascii')
+
+
+# Varredura de 22/12/2026: cilindro, cone, esfera e tronco são feitos de facetas coladas, do claro ao escuro. Na original, algumas
+# perderam o tom: ficaram na cor pura da matéria (#3F51D6: quadradinhos escuros soltos) ou no cinza-claro (#C9CEEA: a sombra vira um
+# buraco serrilhado). A primeira toma a cor da faceta anterior; a segunda, o tom mais escuro da própria figura.
+FACETA = re.compile(r'(<path\b[^>]*?\bstroke=")(#[0-9A-Fa-f]{6})("\s+stroke-width="0\.[78]"[^>]*?\bfill=")(#[0-9A-Fa-f]{6})(")')
+
+
+def sem_faceta_solta(u):
+    pre = 'data:image/svg+xml;base64,'
+    if not u.startswith(pre):
+        return u
+    svg = base64.b64decode(u[len(pre):]).decode('utf-8')
+    tons = [f[3] for f in FACETA.findall(svg) if f[1] == f[3] == f[3].lower()]
+    if len(tons) < 10:
+        return u
+    sombra = min(tons, key=lambda c: sum(int(c[i:i + 2], 16) * k for i, k in ((1, .3), (3, .59), (5, .11))))
+    antes = [tons[0]]
+
+    def troca(a):
+        if a[2] == a[4] and a[2] in ('#3F51D6', '#C9CEEA'):
+            cor = sombra if a[2] == '#C9CEEA' else antes[0]
+            return a[1] + cor + a[3] + cor + a[5]
+        if a[2] == a[4]:
+            antes[0] = a[2]
+        return a[0]
+    novo = FACETA.sub(troca, svg)
+    return u if novo == svg else pre + base64.b64encode(novo.encode('utf-8')).decode('ascii')
 
 
 def _aplica_figuras(pasta, m, mod, lst):
@@ -176,8 +217,10 @@ def ler(p):
 
 def gravar(p, obj):
     os.makedirs(os.path.dirname(p), exist_ok=True)
+    # json.dumps (escrito em C) e não json.dump (em Python, pedaço por pedaço): mesmo texto, cerca de 8x mais rápido
+    texto = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
     with open(p, 'w', encoding='utf-8') as f:
-        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+        f.write(texto)
 
 
 def neutro(x):
@@ -680,16 +723,19 @@ def copia_provas(provas=None):
     destino = os.path.join(DESTINO, 'provas')
     if os.path.isdir(destino):
         shutil.rmtree(destino)
-    indice = []
+    indice, copias = [], []
     for p in (provas if provas is not None else provas_fonte()):
         d = os.path.join(destino, p['id'])
         os.makedirs(os.path.join(d, 'q'), exist_ok=True)
         # todos os prints, inclusive os da anulada pelo Aprendice (a questão continua no banco, fora do ar, com o print)
-        for q in p['questoes']:
-            shutil.copy(os.path.join(FONTE_PROVAS, p['id'], q['print']), os.path.join(d, q['print']))
+        copias += [(os.path.join(FONTE_PROVAS, p['id'], q['print']), os.path.join(d, q['print'])) for q in p['questoes']]
         p = prova_publicada(p)
         gravar(os.path.join(d, 'prova.json'), p)
         indice.append(entrada_indice(p))
+    # são ~27 mil prints: copiados em paralelo (o tempo é todo do disco); erro em qualquer cópia para a conversão
+    with ThreadPoolExecutor(8) as ex:
+        for _ in ex.map(lambda par: shutil.copy(*par), copias, chunksize=64):
+            pass
     gravar(os.path.join(destino, 'indice.json'), indice)
     return {'provas': len(indice), 'questoes': sum(x['questoes'] for x in indice)}
 
@@ -1261,10 +1307,10 @@ def treino_geral_novas():
     """Treino geral das matérias novas (Física, Geografia, História, Inglês, Filosofia e Sociologia): só conteúdo já
     aprovado. Questões: ~40 questões reais de prova do banco, dos temas que mais caem (frequência no banco), níveis 1-6
     (metade básico, metade intermediário), preferindo as que têm resolução; escolha determinística (hash do id), sem
-    mudar id nenhum. Flashcards e frases para completar NÃO são gerados: os cartões da revisão (docs/revisao/<m>/) são
-    cartões de teoria (título, o que é, como identificar, exemplo, caderno, cuidado), sem pergunta curta nem resposta de
-    uma frase, e as linhas dos slides "fixe" são frases longas sem um termo curto para a lacuna; virar flashcard ou frase
-    exigiria escrever texto novo, que não passou pelas lentes (princípio 3). Roda depois de marca_resolvidas (usa cr)."""
+    mudar id nenhum. Os flashcards e as frases para completar não são feitos aqui: vêm prontos de
+    conteudo-fonte/materias/<m>.json (`flash` e `essencial.completar`), e converte_nova já os levou para o materia.json.
+    Os campos 'flashcards', 'frases' e 'obs' do relatório são de antes disso e não contam o que vem da fonte. Roda depois
+    de marca_resolvidas (usa cr)."""
     rel = {}
     for m in NOVAS:
         f = os.path.join(DESTINO, m, 'materia.json')
@@ -1356,7 +1402,7 @@ def marca_numero_print():
         banco = ler(f)
         muda = False
         for q in banco:
-            v = mapa.get(q.get('print') or '')
+            v = mapa.get(q.get('print') or f"{m}/prints/{q['id']}.webp")  # sem `print`: o do protótipo (res/ de app-atual)
             if v:
                 q['np'] = v
                 n += 1

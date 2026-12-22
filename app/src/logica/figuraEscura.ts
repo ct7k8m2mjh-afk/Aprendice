@@ -8,7 +8,10 @@
  *
  * Aqui se monta, a partir da mesma figura, a versão com a paleta escura que ela já tem (tira só as regras da clara), e
  * a tela mostra uma ou outra pelo tema do site. O tema claro continua a figura original, sem nenhuma mudança.
- * Figuras sem as duas paletas (Mat, Quí e os ícones de Bio) devolvem null: ficam como estão.
+ * Figuras de Mat, Quí e Por trazem só a paleta clara. Até 22/12/2026 ficavam como estavam; no escuro a letra escura com
+ * contorno branco (Mat) virava um borrão, o cinza (Quí) ficava abaixo de 4,5:1 e o painel (Por) continuava branco. Agora a
+ * versão escura sai trocando cada cor da paleta clara pelo par dela no escuro (`svgClaroNoEscuro`): mesmo desenho, mesmo
+ * matiz. As que não usam nenhuma dessas cores (ícones de Bio, moléculas) devolvem null: ficam como estão.
  *
  * Contraste (passada 3 N2): todo texto da versão escura fica ≥ 4,5:1 sobre o que está DE FATO atrás dele — o cartão ou a
  * forma colorida pintada embaixo (etiqueta, faixa, pirâmide). Para isso:
@@ -53,7 +56,10 @@ const sel = (c: string) => `text[fill="${c}" i],tspan[fill="${c}" i],text[style*
 const AJUSTE_ESCURO =
   Object.entries(TONS_ESCURO).map(([de, para]) => `${sel(de)}{fill:${para}!important}`).join('') +
   // texto cinza pela classe .s (a classe vale também para formas: só o texto muda)
-  `text.s,tspan.s{fill:${TONS_ESCURO['#9AA0BD']}}`;
+  `text.s,tspan.s{fill:${TONS_ESCURO['#9AA0BD']}}` +
+  // realce amarelo da ligação (carboidratos, proteína, triglicerídeo): cheio, a letra clara do átomo sumia (1,5:1); a 45%, 5:1.
+  // Só onde há a elipse amarela atrás da letra: no ATP e no ácido graxo a legenda diz "em amarelo", e a faixa ficava apagada
+  `svg:has(ellipse[style*="fill:#F5B83C" i]) [style*="fill:#F5B83C" i]{opacity:.45}`;
 
 function decodifica(u: string): string | null {
   if (!u.startsWith('data:image/svg+xml')) return null;
@@ -231,6 +237,8 @@ function corDoDegrade(g: Degrade, t: number): [string, number] {
 }
 export interface TextoFigura {
   texto: string; cor: string; forma: Forma | null; fundo: string; contraste: number;
+  /** onde começa a etiqueta <text>/<tspan> que dá a cor dele no SVG */
+  ini: number;
 }
 
 /** regras de classe do <style> (só ".x{fill:#…}") e a cor do texto padrão (svg{color}) */
@@ -271,7 +279,7 @@ export function fundosDosTextos(svg: string, cartao = CARTAO_BIO_ESCURO): TextoF
   };
   const formas: Forma[] = [];
   const res: TextoFigura[] = [];
-  type Ctx = { m: M; op: number; fill: string | null; oculto: boolean; tag: string; textoAt?: { x: number; y: number; fs: number; anc: string; base: string; cor: string } };
+  type Ctx = { m: M; op: number; fill: string | null; oculto: boolean; tag: string; textoAt?: { x: number; y: number; fs: number; anc: string; base: string; cor: string; ini: number } };
   const pilha: Ctx[] = [{ m: ID, op: 1, fill: null, oculto: false, tag: 'raiz' }];
   const corpo = svg.replace(/<style>[\s\S]*?<\/style>/g, (s) => ' '.repeat(s.length)); // mesmas posições
   const re = /<(\/?)([\w:-]+)\b([^>]*?)(\/?)>|([^<]+)/g;
@@ -300,7 +308,7 @@ export function fundosDosTextos(svg: string, cartao = CARTAO_BIO_ESCURO): TextoF
         const c = alta && t.cor === LETRA_ESCURA_FIG ? contrasteNaTela(t.cor, fundo) : contraste(t.cor, fundo);
         if (c < pior) { pior = c; fundoPior = fundo; formaPior = alta; }
       }
-      res.push({ texto: s, cor: t.cor, forma: formaPior, fundo: fundoPior, contraste: pior });
+      res.push({ texto: s, cor: t.cor, forma: formaPior, fundo: fundoPior, contraste: pior, ini: t.ini });
       continue;
     }
     const [, fecha, tag0, resto, auto] = m;
@@ -334,6 +342,7 @@ export function fundosDosTextos(svg: string, cartao = CARTAO_BIO_ESCURO): TextoF
         anc: a['text-anchor'] ?? p?.anc ?? 'start',
         base: a['dominant-baseline'] ?? p?.base ?? 'auto',
         cor: cor === 'none' ? 'none' : troca(cor),
+        ini: a.fillAttr || !p ? m.index : p.ini,
       };
     } else if (!oculto && /^(rect|circle|ellipse|polygon|path)$/.test(tag) && fill && fill !== 'none') {
       const alfa = op * (a['fill-opacity'] !== undefined ? parseFloat(a['fill-opacity']) : 1);
@@ -419,13 +428,90 @@ export function svgEscuro(svg: string, cartao = CARTAO_BIO_ESCURO): string | nul
   return reforcaEtiquetas(novo, cartao);
 }
 
+/** cor da paleta clara → par no escuro (o mesmo matiz, mais claro), para letra, linha e ponto */
+export const PAR_ESCURO: Record<string, string> = {
+  '#1E2440': '#E7E9F5', '#3B4055': '#C9CDE0', '#565C7C': '#A4AAC4', '#6B739F': '#A4AAC4', '#6E779C': '#A4AAC4', '#6D769F': '#A4AAC4', '#5D6382': '#A4AAC4',
+  '#3F51D6': '#8C9DFF', '#4E68FF': '#8C9DFF', '#2F3A8F': '#A1AFFF', '#3A4596': '#A1AFFF', '#6F42C9': '#B79BFF', '#6E5CF0': '#A99CFF',
+  '#17834C': '#4FC98A', '#1F8952': '#4FC98A', '#1A8953': '#4FC98A', '#0E7F78': '#45C7BE',
+  '#C42840': '#FF8093', '#EB1C3C': '#FF7288', '#9A6A06': '#E0AE45', '#A16E08': '#E0AE45', '#B5531B': '#F0955A',
+  '#238956': '#4FC98A', '#C15A25': '#F0955A', '#865FE6': '#B79BFF', // átomos das estruturas de Lewis
+};
+/** traço claro de grade e moldura: no escuro, discreto */
+const TRACO_ESCURO: Record<string, string> = { '#C9CEEA': '#3C435F', '#D3D8EA': '#3C435F' };
+
+/** face clara dos sólidos (o lado da sombra no papel branco): no escuro, um azul fechado */
+const FACE_ESCURA: Record<string, string> = { '#C9CEEA': '#4655B0' };
+
+/** Figura só com a paleta clara (Mat, Quí, Por) passada para o escuro. O branco vira a cor do cartão (contorno das letras
+ *  de Mat, painel de Por). Forma com a cor no estilo em linha (átomos e curvas de Quí) não muda: só a letra dela. */
+export function svgClaroNoEscuro(svg0: string, cartao: string): string | null {
+  // moléculas (Química): escritas com aspas simples, passavam sem troca, e o título ficava em 4:1. Nelas muda só a letra:
+  // as ligações já leem nos dois temas e a bolinha branca do hidrogênio é a cor dela (22/12/2026)
+  const molecula = /<svg[^>]*\sxmlns='/.test(svg0);
+  const svg = molecula ? svg0.replace(/(\s[\w:-]+)='([^'"]*)'/g, '$1="$2"') : svg0;
+  const passa = trocaPar(svg, cartao, new Map(), molecula);
+  if (!passa) return null;
+  // letra em cima de forma clara (as faces azuis dos sólidos): clareada, some. Ali ela vai na letra escura das etiquetas ou
+  // em branco, a que ler melhor, sem o contorno
+  const antes = fundosDosTextos(svg, cartao), depois = fundosDosTextos(passa, cartao), certa = new Map<number, string>();
+  if (antes.length !== depois.length) return passa;
+  depois.forEach((t, k) => {
+    if (antes[k].cor === '#FFFFFF' || t.contraste >= (t.forma ? 4.5 : 3.5)) return;
+    certa.set(antes[k].ini, [LETRA_ESCURA_FIG, '#FFFFFF'].reduce((x, y) => (contraste(y, t.fundo) > contraste(x, t.fundo) ? y : x)));
+    for (let i = k - 1; i >= 0; i--) if (antes[i].texto === t.texto && antes[i].cor === '#FFFFFF') { certa.set(antes[i].ini, 'none'); break; }
+  });
+  // letras da mesma cor, sobre formas, seguem juntas (tabela periódica: metade dos símbolos ficava branca e metade cinza)
+  const juntas = new Set(antes.filter((t, k) => certa.has(t.ini) && certa.get(t.ini) !== 'none' && depois[k].forma && depois[k].contraste >= 3.5).map((t) => t.cor));
+  depois.forEach((t, k) => {
+    if (!t.forma || certa.has(antes[k].ini) || !juntas.has(antes[k].cor)) return;
+    certa.set(antes[k].ini, [LETRA_ESCURA_FIG, '#FFFFFF'].reduce((x, y) => (contraste(y, t.fundo) > contraste(x, t.fundo) ? y : x)));
+  });
+  return certa.size ? trocaPar(svg, cartao, certa, molecula) : passa;
+}
+function trocaPar(svg: string, cartao: string, certa: Map<number, string>, soTexto = false): string | null {
+  let mudou = false;
+  // figura com painel próprio (Português): o painel branco vira escuro, então as formas com metade da força ou mais clareiam também
+  const painel = /<rect x="1" y="1"[^>]*rx="20" fill="#FFFFFF"/.test(svg);
+  const novo = svg.replace(/<([a-z]+)\b([^>]*)>/gi, (tudo, tag: string, a: string, pos: number) => {
+    if (/^(stop|image|svg|style)$/i.test(tag)) return tudo;
+    const fixa = certa.get(pos);
+    if (fixa) return `<${tag}${a.replace(/\b(fill|stroke)="(#[0-9A-F]{3,6})"/gi, `$1="${fixa}"`)}>`;
+    const texto = /^t(ext|span)$/i.test(tag);
+    if (soTexto && !texto) return tudo;
+    // preenchimento transparente (faces de sólidos, conjuntos, setores) fica na cor de origem: clareado, engolia a letra de cima
+    const forte = painel && !texto && [...a.matchAll(/\b(?:fill-)?opacity="([\d.]+)"/gi)].reduce((n, x) => n * +x[1], 1) >= 0.5;
+    const transp = !texto && !forte && /\b(fill-)?opacity=/i.test(a);
+    const at = transp ? atributos(a) : null;
+    // faceta de sólido: o traço é da cor da face e segue junto com ela
+    const faceta = !!at && /^path$/i.test(tag) && !!at.stroke && at.stroke === at.fill;
+    const cor = (c: string, onde: string) => {
+      const h = hex6(c);
+      // aresta escondida do sólido (tracejada), sobre a face clara: em branco; clareada como as outras linhas, ela sumia (1,2:1)
+      if (h === '#2F3A8F' && /stroke-dasharray="7 6"/.test(a)) { mudou = true; return '#FFFFFF'; }
+      if (transp && (onde === 'fill' || faceta) && h !== '#FFFFFF') return FACE_ESCURA[h] ?? c;
+      // face violeta ao lado de faces azuis (planificação do cubo, hexágono): o traço segue o das vizinhas
+      if (transp && onde === 'stroke' && h === '#3F51D6' && /^#6E5CF0$/i.test(at?.fill ?? '')) return c;
+      const p = h === '#FFFFFF' ? (texto && !/stroke="#fff/i.test(a) ? h : cartao) : PAR_ESCURO[h] ?? (onde === 'stroke' && !texto ? TRACO_ESCURO[h] : undefined) ?? c;
+      if (p !== h && p !== c) mudou = true;
+      return p;
+    };
+    let b = a.replace(/\b(fill|stroke)="(#[0-9A-F]{3,6})"/gi, (_, k: string, c: string) => `${k}="${cor(c, k.toLowerCase())}"`);
+    if (texto) b = b.replace(/style="([^"]*)"/i, (_, st: string) => `style="${st.replace(/(^|[;\s])fill:\s*(#[0-9A-F]{6})/gi, (x, i: string, c: string) => (hex6(c) === '#FFFFFF' ? x : `${i}fill: ${cor(c, 'fill')}`))}"`);
+    return `<${tag}${b}>`;
+  });
+  return mudou ? novo : null;
+}
+
+/** cor do cartão da figura no escuro, por matéria (.fig-teoria, var(--folha) de base.css: 5% da cor da matéria) */
+export const cartaoEscuro = (m?: string) => mistura((MATERIAS.find((x) => x.id === m) ?? MATERIAS.find((x) => x.id === 'bio')!).escuro.p, 0.05, '#121417');
+
 const cache = new Map<string, string | null>();
 
 /** data URI da figura com a paleta escura, ou null (a figura serve aos dois temas) */
-export function figuraEscura(u: string): string | null {
+export function figuraEscura(u: string, m?: string): string | null {
   if (cache.has(u)) return cache.get(u)!;
   const svg = decodifica(u);
-  const esc = svg && svg.includes(MEDIA_CLARO) ? svgEscuro(svg) : null;
+  const esc = !svg ? null : svg.includes(MEDIA_CLARO) ? svgEscuro(svg) : m === 'mat' || m === 'qui' || m === 'por' ? svgClaroNoEscuro(svg, cartaoEscuro(m)) : null;
   const r = esc ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(esc) : null;
   cache.set(u, r);
   return r;

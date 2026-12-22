@@ -136,37 +136,37 @@
    "passos": [
     {
      "faz": "Escolha o centro como ponto de giro",
-     "conta": "trabalhadores: F × L/2 (horário) e F × L/2 (anti-horário) → se cancelam",
-     "porque": "Forças iguais, braços iguais, sentidos de giro opostos: a soma dos dois torques é zero.",
+     "conta": "torque da esquerda = F × (L/2) | torque da direita = F × (L/2)",
+     "porque": "Torque é o efeito de giro: força vezes a distância ao ponto de giro. L é o comprimento da prancha. Os trabalhadores fazem forças iguais, a distâncias iguais do centro, uma de cada lado: os giros se cancelam.",
      "tipo": "localizar"
     },
     {
      "faz": "Decida o lado dos caixotes",
-     "conta": "caixotes do mesmo lado → torques no mesmo sentido → não fecha",
-     "porque": "Para a soma dos torques dos caixotes dar zero, um tem de girar a prancha num sentido e o outro no sentido oposto: lados opostos.",
+     "conta": "caixotes em lados opostos: giros contrários",
+     "porque": "Sobram só os pesos dos caixotes. Do mesmo lado, os dois girariam a prancha no mesmo sentido, e ela não ficaria parada.",
      "tipo": "eliminar"
     },
     {
      "faz": "Iguale os torques dos caixotes",
-     "conta": "36 × g × 1,0 = 30 × g × D",
-     "porque": "Os pesos são m × g; o g aparece dos dois lados e cancela.",
-     "tipo": "calcular"
+     "conta": "m1 × g × d1 = m2 × g × D → m1 × d1 = m2 × D",
+     "porque": "O peso é massa vezes gravidade, e g cancela. m1 é o caixote de 36 kg, a d1 = 1,0 m do centro; m2 é o de 30 kg.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Isole D",
-     "conta": "D = 36/30 = 1,2 m",
-     "porque": "O caixote mais leve precisa de braço maior para equilibrar o mais pesado. É a alternativa A.",
+     "faz": "Troque os valores e isole D",
+     "conta": "36 × 1,0 = 30 × D → D = 36/30 = 1,2 m",
+     "porque": "O 30 passa dividindo. O caixote mais leve fica mais longe do centro: 1,2 m, em lados opostos, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — D = 1,2 m, com os caixotes em lados opostos do centro.",
    "checagem": "Confira pelo equilíbrio das forças: cada trabalhador sustenta metade do peso total, (36 + 30)/2 = 33 kg × g. Tomando os torques em relação à ponta onde está um trabalhador, os dois caixotes em lados opostos a 1,0 m e 1,2 m do centro dão o mesmo resultado de 33 kg × g na outra ponta, qualquer que seja o comprimento da prancha.",
    "erradas": {
-    "B": "Não confere: do mesmo lado, os dois caixotes giram a prancha no mesmo sentido e os torques se somam; com os torques dos trabalhadores cancelados, a prancha giraria.",
-    "C": "Não confere: do mesmo lado os torques se somam; e 0,83 sai de inverter a razão, 30/36 ≈ 0,83, deixando o caixote leve com braço menor.",
-    "D": "Sai de inverter a razão: D = 30/36 ≈ 0,83 m dá 30 × 0,83 ≈ 25, não 36; o caixote mais leve precisa do braço maior."
+    "B": "Quem marca B acerta a distância, 36/30 = 1,2 m, mas não repara no sentido do giro. Do mesmo lado, os dois pesos giram a prancha para o mesmo lado, e ela não ficaria na horizontal.",
+    "C": "Quem marca C inverte a divisão, 30/36 ≈ 0,83 m, e ainda põe os caixotes do mesmo lado, onde os giros se somam. O mais leve precisa da distância maior, do lado oposto.",
+    "D": "Quem marca D acerta os lados opostos, mas inverte a divisão: 30/36 ≈ 0,83 m. Teste: 30 × 0,83 ≈ 25, e o outro lado tem 36 × 1,0 = 36. O mais leve precisa da distância maior."
    },
-   "armadilha": "Inverter a razão das massas: o caixote mais leve fica mais longe do centro, D = 36/30, não 30/36.",
+   "armadilha": "Inverter a divisão e fazer 30/36 ≈ 0,83 m leva à letra D. O caixote mais leve fica mais longe do centro.",
    "alerta": "",
    "essencial": {
     "pede": "a distância D do caixote de 30 kg ao centro e o lado em que ele fica",
@@ -182,16 +182,20 @@
   ],
   "quadro": [
    {
-    "linha": "F · L/2 − F · L/2 = 0",
-    "nota": "trabalhadores, em relação ao centro"
+    "linha": "torque da esquerda = F × (L/2) | torque da direita = F × (L/2)",
+    "nota": "trabalhadores se cancelam"
    },
    {
-    "linha": "36 · g · 1,0 = 30 · g · D",
-    "nota": "caixotes em lados opostos"
+    "linha": "caixotes em lados opostos: giros contrários",
+    "nota": "para não girar"
    },
    {
-    "linha": "D = 36/30 = 1,2",
-    "nota": "metros"
+    "linha": "m1 × g × d1 = m2 × g × D → m1 × d1 = m2 × D",
+    "nota": "g cancela"
+   },
+   {
+    "linha": "36 × 1,0 = 30 × D → D = 36/30 = 1,2 m",
+    "nota": "distância pedida"
    }
   ],
   "visual": null,
@@ -204,7 +208,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0050"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa6ee590f": {
   "n": "14",
@@ -243,38 +250,32 @@
    "pista": "Compare primeiro a força e o deslocamento nos dois casos; depois, o tempo que cada movimento leva.",
    "passos": [
     {
-     "faz": "Ache a força do atleta",
-     "conta": "velocidade constante → F = M × g nos dois casos",
-     "porque": "Sem aceleração, a resultante é nula: a força para cima equilibra o peso.",
+     "faz": "Ache a força para erguer",
+     "conta": "F = M × g",
+     "porque": "Com velocidade constante, o halter não acelera: a força só iguala o peso, que é a massa M vezes a gravidade g. Vale para os dois casos.",
      "tipo": "localizar"
     },
     {
      "faz": "Compare os trabalhos",
-     "conta": "W1 = M × g × A e W2 = M × g × A → W1 = W2",
-     "porque": "Mesma força e mesmo deslocamento dão o mesmo trabalho, qualquer que seja a velocidade.",
+     "conta": "W = F × A → W = M × g × A | W1 = W2",
+     "porque": "Trabalho (W) é a força vezes a distância percorrida, aqui a altura A. A velocidade não entra na conta.",
      "tipo": "comparar"
     },
     {
      "faz": "Compare as potências",
-     "conta": "P1 = M × g × v1 e P2 = M × g × v2; v2 > v1 → P1 < P2",
-     "porque": "Mais rápido, o mesmo trabalho é feito em menos tempo: a potência sobe.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "W1 = W2; P1 < P2",
-     "porque": "É a alternativa B.",
+     "conta": "P = W/t | P1 < P2",
+     "porque": "Potência é o trabalho dividido pelo tempo t. Com v2 maior, ele ergue a mesma altura em menos tempo: o mesmo W dividido por menos dá mais. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — W1 = W2 e P1 < P2.",
    "checagem": "Pelo tempo: o movimento 2 dura A/v2, menos que A/v1. O mesmo trabalho dividido por um tempo menor dá potência maior.",
    "erradas": {
-    "A": "Acerta o trabalho, mas iguala as potências: o movimento mais rápido faz o mesmo trabalho em menos tempo, então P2 > P1.",
-    "C": "Faz o trabalho depender da velocidade; com velocidade constante a força é sempre M × g e o deslocamento é A, então W1 = W2.",
-    "D": "Troca as duas conclusões: o trabalho é igual (mesma força, mesma altura) e a potência é que muda."
+    "A": "Sai de achar que trabalho igual dá potência igual. Falta o tempo: com v2 maior, o mesmo trabalho (W1 = W2) é feito em menos tempo, e P2 fica maior que P1.",
+    "C": "Sai de achar que ir mais rápido gasta mais trabalho. Com velocidade constante, a força é sempre M × g e a altura é A: W1 = W2.",
+    "D": "Troca as duas grandezas: pensa que a rapidez muda o trabalho e deixa a potência igual. Mesma força e mesma altura dão W1 = W2; o tempo menor é que aumenta a potência, P2."
    },
-   "armadilha": "Achar que fazer mais rápido exige mais trabalho: o trabalho é o mesmo; o que cresce é a potência.",
+   "armadilha": "Achar que erguer mais rápido exige mais trabalho e marcar a C. O trabalho é o mesmo; o que cresce é a potência, porque o tempo diminui.",
    "alerta": "",
    "essencial": {
     "pede": "Comparar trabalhos e potências ao erguer o mesmo halter à mesma altura com velocidades diferentes.",
@@ -291,19 +292,27 @@
   "quadro": [
    {
     "linha": "F = M × g",
-    "nota": "velocidade constante"
+    "nota": "igual ao peso"
    },
    {
-    "linha": "W1 = W2 = M × g × A",
+    "linha": "W = F × A",
+    "nota": "força vezes altura"
+   },
+   {
+    "linha": "W = M × g × A",
+    "nota": "não depende de v"
+   },
+   {
+    "linha": "W1 = W2",
     "nota": "mesma força, mesma altura"
    },
    {
-    "linha": "P = M × g × v",
-    "nota": "potência"
+    "linha": "P = W/t",
+    "nota": "trabalho por tempo"
    },
    {
-    "linha": "v2 > v1 → P1 < P2",
-    "nota": "compara"
+    "linha": "P1 < P2",
+    "nota": "v2 maior, tempo menor"
    }
   ],
   "visual": null,
@@ -316,7 +325,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0053"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P65ac1073": {
   "n": "16",
@@ -363,38 +376,38 @@
    "pista": "Pense nas duas pontas do empuxo: a água empurra a esfera, e a esfera empurra a água.",
    "passos": [
     {
-     "faz": "Equilíbrio da esfera fora da água",
+     "faz": "Equilibre a esfera fora da água",
      "conta": "T = P",
-     "porque": "Só o fio sustenta o peso.",
+     "porque": "Só o fio segura a esfera: a tensão T é igual ao peso P.",
      "tipo": "localizar"
     },
     {
-     "faz": "Equilíbrio da esfera submersa",
-     "conta": "T' + E = P → T' = P − E < T",
-     "porque": "Agora o empuxo ajuda a sustentar a esfera, e o fio faz menos força.",
-     "tipo": "calcular"
+     "faz": "Escreva o empuxo da água",
+     "conta": "E = d(água) × V × g",
+     "porque": "Empuxo (E) é a força da água para cima. Vale o peso da água deslocada: densidade vezes volume (V) da esfera, toda submersa, dá a massa dessa água, e vezes g dá o peso.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Aplique a 3ª lei na água",
-     "conta": "esfera empurra a água para baixo com E → L' = L + E > L",
-     "porque": "A reação ao empuxo atua na água e é transmitida ao fundo da cuba e à balança.",
+     "faz": "Equilibre a esfera submersa",
+     "conta": "T₂ + E = P → T₂ = P − E",
+     "porque": "Agora o empuxo ajuda o fio a segurar o peso. A nova tensão T₂ é menor que T: a tensão diminui.",
      "tipo": "comparar"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "T diminui e L aumenta → alternativa D",
-     "porque": "O que o fio deixa de sustentar passa a pesar sobre a balança.",
+     "faz": "Veja o que a balança sente",
+     "conta": "L₂ = L + E",
+     "porque": "Terceira lei de Newton: quem empurra é empurrado de volta com a mesma força. A água empurra a esfera para cima; a esfera empurra a água para baixo com E. Isso chega à balança: a leitura aumenta. Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — T diminui e L aumenta.",
    "checagem": "Olhe o conjunto todo: o peso total (esfera + água + cuba) é o mesmo e é sustentado por fio e balança juntos. Se o fio passa a fazer E a menos, a balança tem de fazer E a mais. As duas mudanças têm o mesmo tamanho e sentidos opostos.",
    "erradas": {
-    "A": "Não confere: a esfera empurra a água para baixo com a reação ao empuxo, então a leitura da balança sobe, não desce.",
-    "B": "Não confere: o empuxo para cima passa a sustentar parte do peso, então a tensão no fio cai, não sobe.",
-    "C": "Não confere: inverte os dois efeitos; o fio passa a fazer menos força e a balança recebe a reação ao empuxo."
+    "A": "Quem marca A acerta o fio, mas acha que o empuxo também alivia a balança. O empuxo age na esfera; na água age a reação, para baixo, e a leitura sobe.",
+    "B": "Quem marca B acerta a balança, mas pensa que a água pesa sobre a esfera e puxa mais o fio. No total, a água empurra a esfera para cima: T₂ = P − E.",
+    "C": "Quem marca C troca os dois efeitos. O empuxo ajuda o fio, que passa a fazer menos força, e a reação a ele empurra a água contra a balança, que marca mais."
    },
-   "armadilha": "Achar que a balança não muda porque a esfera não toca a cuba: a água transmite a reação ao empuxo.",
+   "armadilha": "Achar que a água só alivia, por causa do empuxo, e que tudo diminui (alternativa A). O que o fio deixa de segurar passa para a balança.",
    "alerta": "",
    "essencial": {
     "pede": "O que acontece com a tensão no fio e com a leitura da balança ao mergulhar a esfera.",
@@ -410,24 +423,20 @@
   ],
   "quadro": [
    {
-    "linha": "fora: T = P",
+    "linha": "T = P",
     "nota": "só o fio sustenta"
    },
    {
-    "linha": "dentro: T' = P − E",
-    "nota": "empuxo ajuda"
+    "linha": "E = d(água) × V × g",
+    "nota": "peso da água deslocada"
    },
    {
-    "linha": "T' < T",
-    "nota": "tensão diminui"
+    "linha": "T₂ = P − E",
+    "nota": "tensão menor"
    },
    {
-    "linha": "L' = L + E",
-    "nota": "reação ao empuxo"
-   },
-   {
-    "linha": "L' > L",
-    "nota": "alternativa D"
+    "linha": "L₂ = L + E",
+    "nota": "leitura maior"
    }
   ],
   "visual": null,
@@ -440,7 +449,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf27c4a52": {
   "n": "17",

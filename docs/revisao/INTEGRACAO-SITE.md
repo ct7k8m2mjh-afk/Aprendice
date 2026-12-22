@@ -8,7 +8,7 @@ Para quem vai levar a "revisão geral" para o site. Tudo aqui está em `docs/rev
 |---|---|---|---|---|
 | Português | `docs/revisao/por/geral.json` | 139 | PK (Gramática, 52), LK (Literatura, 38), IK (Interpretação, 27), RK (Produção de Texto, 22) | revisada completa, com 3 item(ns) "conferir" |
 | Matemática | `docs/revisao/mat/geral.json` | 112 | ids de subtema (M01.1 … M17.2) e G01 … G32 (complementos) | revisada completa |
-| Biologia | `docs/revisao/bio/geral.json` | 58 | BK01 … BK46, com sufixos de letra (BK09b, BK14a, BK21a–e, BK26a–b, BK45b) | revisada completa, com 2 item(ns) "conferir" |
+| Biologia | `docs/revisao/bio/geral.json` | 58 | BK01 … BK46, com sufixos de letra (BK09b, BK10b, BK14a–b, BK21a–e, BK26a–b, BK45b) | revisada completa, com 2 item(ns) "conferir" |
 | Física | `docs/revisao/fis/geral.json` | 50 | FK01 … FK42, com sufixos de letra (FK02b, FK05b, FK09b, FK11b, FK15b–c, FK21b, FK29b) | revisada completa |
 | Química | `docs/revisao/qui/geral.json` | 58 | QK01 … QK58 | revisada completa, com 1 item(ns) "conferir" |
 | Geografia | `docs/revisao/geo/geral.json` | 45 | GK01 … GK45 | revisada completa, com 2 item(ns) "conferir" |
@@ -16,7 +16,7 @@ Para quem vai levar a "revisão geral" para o site. Tudo aqui está em `docs/rev
 | Filosofia e Sociologia | `docs/revisao/fs/geral.json` | 86 | FK01 … FK38 (Filosofia) e SK01 … SK48 (Sociologia) | revisada completa, com 2 item(ns) "conferir" |
 | Inglês | `docs/revisao/ing/geral.json` | 49 | ids de subtema (I01.1 … I04.6); os 18 novos levam o id do subtema com letra (I02.2b, I02.2c…) | revisada e ampliada (31 tópicos do site + 18 novos) |
 
-Total: 654 tópicos em 9 arquivos. Nenhuma matéria ficou parcial.
+Total: 654 tópicos em 9 arquivos. Nenhuma matéria ficou parcial. (Números desta revisão, sem os tópicos criados nas auditorias de cobertura — `COBERTURA-GERAL.md` e `AUDITORIA-COBERTURA-*.md`. Com eles, hoje são 741 em 9 arquivos: Português 148, Matemática 113, Biologia 59, Física 55, Química 60, Geografia 76, História 72, Filosofia e Sociologia 109 e Inglês 49. Para conferir: `python3 docs/revisao/valida_geral.py`.)
 
 "Revisada completa" = os 100% dos tópicos passaram pelas 3 lentes (fatos → compreensão do aluno → fatos de novo no que mudou) e pelo validador. "Conferir" = dado que só existe no livro e não pôde ser checado em fonte pública; a lista fica no campo `lacunas` do próprio arquivo, em linhas que contêm `conferir:`.
 
@@ -37,7 +37,7 @@ Cada tópico tem exatamente estes campos, nesta ordem:
 | `id` | texto | Identificador fixo do tópico (ver regras abaixo). |
 | `capitulo` | texto | Capítulo ou frente; serve para agrupar. |
 | `titulo` | texto | Título do tópico. |
-| `subs` | lista de textos | Ids dos subtemas do site em que o tópico se encaixa (ex.: `F02.1`, `M05.2`, `I03.2`); o primeiro é o principal. É a ponte entre "revisar por subtema" e "revisar a matéria inteira": na tela do subtema, mostrar os tópicos da revisão geral que o citam em `subs`; no tópico da revisão geral, mostrar o nome dos subtemas com link. Preenchido em todas as matérias; fica vazio, de propósito, onde não há subtema correspondente no site (33 tópicos em Português, 9 em Geografia, 6 em História e 6 em Filosofia e Sociologia): esses tópicos aparecem só na revisão da matéria inteira. |
+| `subs` | lista de textos | Ids dos subtemas do site em que o tópico se encaixa (ex.: `F02.1`, `M05.2`, `I03.2`); o primeiro é o principal. É a ponte entre "revisar por subtema" e "revisar a matéria inteira": na tela do subtema, mostrar os tópicos da revisão geral que o citam em `subs`; no tópico da revisão geral, mostrar o nome dos subtemas com link. Preenchido em todas as matérias; fica vazio, de propósito, onde não há subtema correspondente no site (18 tópicos em Português, 1 em Geografia, 2 em História e 6 em Filosofia e Sociologia): esses tópicos aparecem só na revisão da matéria inteira. |
 | `busca` | lista de textos | Termos que levam ao tópico na busca: nomes técnicos, sinônimos, nomes populares, siglas, perguntas ("quando usar crase") e grafias erradas comuns ("báskara", "in media res"). Comparar sem diferenciar maiúsculas e acentos. Uma grafia errada pode estar aqui de propósito e não deve ser mostrada ao aluno como texto. |
 | `pontos` | lista de textos | O conteúdo: um ponto por item, do simples ao complexo. |
 | `pegadinha` | texto | O que a banca costuma fazer e como evitar. |
@@ -60,7 +60,7 @@ Diferenças entre matérias que o site precisa tratar:
 
 1. Os ids não mudaram e **não podem mudar**: são a chave para progresso, favoritos e revisão espaçada do aluno (princípio 7 do CLAUDE.md).
 2. Nenhum tópico foi apagado nem renumerado; a ordem da lista é a ordem de exibição.
-3. Os únicos tópicos criados nesta revisão são 18 de Inglês. Por decisão do dono, cada um leva o id do subtema em que se encaixa, com uma letra no fim (`I02.2b`, `I02.2c`), e fica logo depois do tópico desse subtema. Tópico novo, em qualquer matéria, segue essa regra: id do subtema + próxima letra livre, sem reaproveitar id.
+3. Os únicos tópicos criados nesta revisão são 18 de Inglês. Por decisão do dono, cada um leva o id do subtema em que se encaixa, com uma letra no fim (`I02.2b`, `I02.2c`), e fica logo depois do tópico desse subtema. Tópico novo, em qualquer matéria, segue essa regra: id do subtema + próxima letra livre, sem reaproveitar id. (Os 87 tópicos criados nas auditorias de cobertura não a seguiram: receberam o número seguinte do prefixo, como BK47 e GK46; os ids deles também não mudam. Atenção: em `fs`, o site separa Filosofia e Sociologia pelo prefixo FK ou SK, e um id sem esse prefixo não aparece em nenhuma das duas telas.)
 4. Os ids não são únicos entre arquivos. Use a matéria junto.
 5. `subs` aponta para ids de subtemas do site (os de `<matéria>/resumos.json` e, em Português e Biologia, os de `app-atual/<matéria>/dados.json`); o catálogo completo está em `SUBTEMAS.md` e `SUBTEMAS.json`; os que já estavam preenchidos não foram alterados. Em `fs`, um tópico de Filosofia pode apontar para subtema de Sociologia e vice-versa (ex.: Escola de Frankfurt).
 
@@ -74,8 +74,8 @@ O script confere JSON válido, ids únicos, campos na ordem do esquema, nenhum c
 
 ## 5. Imagens que faltam
 
-- Nenhum tópico da revisão geral tem imagem pronta (654 caixas). Enquanto a imagem não existir, o site mostra a caixa "EM CONSTRUÇÃO — " + `imagem.descricao` (em todas as matérias; ver 7a para onde salvar a imagem).
-- `docs/revisao/IMAGENS-PARA-GERAR.md` lista as imagens **por subtema** (ex.: `B01.1.png`, em `docs/imagens/<matéria>/`). Ela não cobre os tópicos da revisão geral, cujos ids são outros.
+- Nenhum tópico da revisão geral tem imagem pronta (741 tópicos; a pasta `docs/imagens/` ainda não existe). Enquanto a imagem não existir, nada aparece no lugar dela, em todas as matérias (revisão de 19/11/2026); a caixa "EM CONSTRUÇÃO... (o que será colocado: …)", decisão do dono de 10/11/2026, volta ao site só como proposta na página de aprovação (`DESIGN.md`, seção "Revisão geral da matéria"). Ver 7a para onde salvar a imagem.
+- `docs/revisao/IMAGENS-PARA-GERAR.md` lista as imagens **por subtema** (ex.: `B01.1.png`, em `docs/imagens/<matéria>/`). No fim, ela traz também tópicos da revisão geral (seções "Matemática — tópicos extras da revisão geral" e "(caderno Revisaí) — imagens que faltam"), mas não todos: faltam os 18 tópicos novos de Inglês (`I01.1b`, `I02.2b`…) e os criados nas auditorias de cobertura.
 - A lista por tópico da revisão geral está no fim deste arquivo (seção 8), gerada a partir de `imagem.descricao`. A descrição diz o que o livro mostrava; por direito autoral, a imagem do livro não é copiada: é refeita no padrão do site (princípios 10 e 12). As descrições antigas não foram alteradas.
 - Algumas descrições antigas ainda citam "questão resolvida" de uma prova. Essas questões saíram dos tópicos: ao produzir a imagem, não incluir a questão.
 - Atenção em `qui:QK18`: a descrição cita uma curva de solubilidade do NaOH; se o original a mostra decrescente, não reproduzir assim (ver `lacunas`).
@@ -83,7 +83,7 @@ O script confere JSON válido, ids únicos, campos na ordem do esquema, nenhum c
 ## 6. Decisões pendentes do dono
 
 - **Português** — As descrições de imagem de alguns tópicos ainda citam 'questão resolvida' (o campo imagem foi preservado). Ao produzir essas imagens, não incluir a questão: ela saiu do tópico.
-- **Matemática** — Matemática: o campo `imagem` não tem `falta_imagem` nem `aviso`, ao contrário das outras matérias. Não foi alterado (a regra é preservar o campo). Decidir se o site trata a ausência como "imagem ainda não feita" ou se o campo deve ser igualado.
+- **Matemática** — Matemática: o campo `imagem` não tem `falta_imagem` nem `aviso`, ao contrário das outras matérias. Não foi alterado (a regra é preservar o campo). Decidir se o site trata a ausência como "imagem ainda não feita" ou se o campo deve ser igualado. (Na integração, comando 37, o site passou a tratar a ausência como imagem ainda não feita: `geral_materia` em `app/scripts/revisao.py`; ver seção 2.)
 - **Matemática** — Matemática: o campo `lacunas` foi criado (não existia) para registrar a revisão, como nas outras matérias.
 - **Biologia** — BK12: decidir se o site mostra 32 ATP (contagem atual) ou também 36/38, usados por provas antigas.
 - **Química** — QK18: se a imagem do livro mostrar a curva do NaOH como decrescente, não reproduzir; decidir qual gráfico entra.
@@ -105,15 +105,17 @@ Decisões já tomadas pelo dono (12/11/2026):
 
 ## 7a. Como a revisão geral está no site (comando 37, 11/11/2026)
 
-- **Conversão**: `app/scripts/revisao.py` (`geral_materia`, chamado pelo `converte.py`) lê `docs/revisao/<m>/geral.json` e grava `app/public/conteudo/<m>/revisao/geral.json` só com `id, capitulo, titulo, subs, busca, pontos, pegadinha, imagem` (sem `lacunas`, `como_usar`, `base`). O índice `revisao/indice.json` ganha `geral: {n, imagens, partes}` (`partes` só em `fs`: Filosofia 38, Sociologia 48). Os JSON de `docs/revisao/` não são alterados.
+- **Conversão**: `app/scripts/revisao.py` (`geral_materia`, chamado pelo `converte.py`) lê `docs/revisao/<m>/geral.json` e grava `app/public/conteudo/<m>/revisao/geral.json` só com `id, capitulo, titulo, subs, busca, pontos, pegadinha, imagem` (sem `lacunas`, `como_usar`, `base`). O índice `revisao/indice.json` ganha `geral: {n, imagens, partes}` (`partes` só em `fs`: Filosofia 46, Sociologia 63). Os JSON de `docs/revisao/` não são alterados.
 - **Matemática abre no livro de revisão (13/12/2026)**: `/m/mat/geral` passou para `app/src/telas/RevisaoLivro.tsx` ("O livro com mapa e aula em passos"). Os tópicos de `geral.json` são o sumário do livro; o tópico com lição (`docs/revisao/mat/licoes/<id>.json`, formato em `docs/revisao/FORMATO-LICAO.md`) abre com mapa e paradas em passos, e os outros abrem com os pontos e a pegadinha de `geral.json`. `/m/mat/geral?t=<id>` leva a `/m/mat/geral/<id>`. Lido e marcado para rever continuam em `materias.mat.geral`; o progresso das lições fica em `materias.mat.livro`. As outras matérias seguem como descrito abaixo.
-- **Telas**: `/m/<m>/geral` (Matemática, Biologia, Física, Química, Geografia, História, Português, Inglês) e, em Filosofia e Sociologia, `/m/fs/geral/filosofia` (ids `FK…`) e `/m/fs/geral/sociologia` (ids `SK…`). Código: `app/src/telas/RevisaoGeral.tsx`, regras em `app/src/logica/revisaoGeral.ts`, estilo em `app/src/estilo/geral.css`. Entradas: atalho "Revisão geral" na página da matéria e aba "Revisão geral" na Revisão.
+- **Telas**: `/m/<m>/geral` (Matemática, Biologia, Física, Química, Geografia, História, Português, Inglês) e, em Filosofia e Sociologia, `/m/fs/geral/filosofia` (ids `FK…`) e `/m/fs/geral/sociologia` (ids `SK…`). Código: `app/src/telas/RevisaoGeral.tsx`, regras em `app/src/logica/revisaoGeral.ts`, estilo em `app/src/estilo/geral.css`. Entradas: aba "Revisão geral" na Revisão; na página da matéria, o atalho "Revisão geral" só aparece enquanto ela ainda não tem questões (com questões, a barra de atalhos saiu: dono, 12/12/2026 — `DESIGN.md`).
 - **Busca**: instantânea sobre `titulo`, `subs` (id e nome do subtema) e `busca[]`, sem diferenciar acento e maiúscula, aceitando pedaço de palavra; todas as palavras digitadas precisam aparecer. Os termos de `busca[]` nunca aparecem na tela.
-- **Imagem do tópico — convenção de nome** (a mesma pasta dos resumos): salve o PNG em `docs/imagens/<matéria>/<id do tópico>.png` (ex.: `docs/imagens/his/HK02.png`, `docs/imagens/fs/SK23.png`) e rode o conversor (`cd app && flock /tmp/converte.lock python3 scripts/converte.py`). Ele gera `revisao/geral/<id>.webp` (até 1200 px) e a imagem aparece no lugar do aviso, sem mexer em código. Em Matemática e Inglês o id do tópico é igual ao do subtema (`M04.2`, `I01.1`), então a mesma imagem serve ao resumo do subtema e ao tópico; para uma imagem só da revisão geral, use `docs/imagens/<matéria>/geral/<id>.png` (vale primeiro). Sem imagem, ou se ela não carregar, a caixa mostra **"EM CONSTRUÇÃO — " + `imagem.descricao`**.
+- **Imagem do tópico — convenção de nome** (a mesma pasta dos resumos): salve o PNG em `docs/imagens/<matéria>/<id do tópico>.png` (ex.: `docs/imagens/his/HK02.png`, `docs/imagens/fs/SK23.png`) e rode o conversor (`cd app && flock /tmp/converte.lock python3 scripts/converte.py`). Ele gera `revisao/geral/<id>.webp` (até 1200 px) e a imagem aparece no tópico, sem mexer em código. Em Matemática e Inglês o id do tópico é igual ao do subtema (`M04.2`, `I01.1`), então a mesma imagem serve ao resumo do subtema e ao tópico; para uma imagem só da revisão geral, use `docs/imagens/<matéria>/geral/<id>.png` (vale primeiro). Sem imagem, ou se ela não carregar, nada aparece no lugar dela (revisão de 19/11/2026; a caixa "EM CONSTRUÇÃO... (o que será colocado: …)", decisão do dono de 10/11/2026, volta ao site só como proposta na página de aprovação — `DESIGN.md`, seção "Revisão geral da matéria").
 - **Progresso do aluno**: lido e marcado para rever, por tópico, em `materias[<m>].geral[<id>]` do estado salvo (estado v8, migração `v7paraV8` em `app/src/estado/migracao.ts`; testes em `app/src/testes/revisaoGeral.test.ts`). Por isso os ids não podem mudar.
 - Problemas de conteúdo achados na integração: `docs/revisao/ERROS-GERAL.md`.
 
 ## 8. Lista de imagens por tópico da revisão geral
+
+(Lista desta revisão, com 654 tópicos. Faltam os 87 criados nas auditorias de cobertura: BK47; FK43–FK47 de Física; QK59–QK60; GK46–GK76; HK58–HK72; FK39–FK46 e SK49–SK63 de `fs`; IK28–IK35 e LK39; G33. A descrição de cada um está em `imagem.descricao` do `geral.json` da matéria.)
 
 ### Português (`por`) — 139 imagens
 
@@ -667,7 +669,7 @@ Decisões já tomadas pelo dono (12/11/2026):
 - `FK08` Teoria das ideias, alegoria da caverna e Demiurgo: Ilustração da alegoria da caverna e esquema da teoria das ideias (mundo sensível x mundo inteligível).
 - `FK09` Pensamento político de Platão: A República, classes e justiça: Esquema das três classes da República e das três partes da alma (razão, vontade e desejo).
 - `FK10` Aristóteles: relação com Platão, quatro causas, hilemorfismo, ato e potência: Detalhe de A Escola de Atenas (Rafael) com Platão apontando para o alto e Aristóteles com a palma para baixo; esquema das quatro causas da estátua.
-- `FK11` Ética aristotélica: eudaimonia, virtude e justo meio: Esquema do justo meio (coragem entre covardia e imprudência).
+- `FK11` Ética aristotélica: eudaimonia, virtude e justo meio: Esquema do justo meio (coragem entre a covardia, que é a falta, e a temeridade, que é o excesso).
 - `FK12` Política aristotélica: formas de governo, justiça e zoon politikon: Tabela das formas de governo de Aristóteles (número de governantes x forma justa e corrompida) e balança em equilíbrio, símbolo da justiça.
 - `FK13` Período helenístico e epicurismo: Mosaico de Alexandre (detalhe, c. 120 a.C., Nápoles) e busto de Epicuro.
 - `FK14` Estoicismo: Busto de bronze de Marco Aurélio (séc. II d.C.) e esquema comparando epicurismo e estoicismo.
@@ -724,7 +726,7 @@ Decisões já tomadas pelo dono (12/11/2026):
 - `SK27` Marx: valor-trabalho, mais-valia, alienação, ideologia, revolução e religião: Capas dos livros de O capital (1867) e esquema da mais-valia com os valores do exemplo.
 - `SK28` Apropriações da obra de Marx no século XX: Linha do tempo das revoluções socialistas (1917, 1949, 1959).
 - `SK29` Quadro-resumo: Durkheim, Weber e Marx: Mapa mental Teorias clássicas (Durkheim, Weber e Marx) com os conceitos de cada um.
-- `SK30` Antropologia, etnologia, evolucionismo, universalismo, Tylor e Morgan: Esquema dos três estágios de Tylor (selvageria, barbárie, civilização).
+- `SK30` Antropologia, etnologia, evolucionismo, universalismo, Tylor e Morgan: Esquema dos três estágios do evolucionismo cultural, adotados por Tylor e sistematizados por Morgan (selvageria, barbárie, civilização).
 - `SK31` Boas, Malinowski, Mauss e Lévi-Strauss: críticas ao evolucionismo: Foto de Malinowski com nativos das Ilhas Trobriand (1917–1918) e quadro dos autores da Antropologia.
 - `SK32` Sociologia acadêmica no Brasil: Foto de uma das primeiras universidades brasileiras ou de um centro de pesquisa social.
 - `SK33` Intérpretes do Brasil: Gilberto Freyre e Darcy Ribeiro: Capas de Casa-grande & senzala e de O povo brasileiro e retratos de Freyre e Darcy Ribeiro.

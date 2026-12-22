@@ -113,7 +113,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
           <div className="fl-capa-g">
             <div className="fl-capa-txt">
               <h1 id="fl-tit">Flashcards</h1>
-              <p>Pergunta curta, no estilo das questões discursivas, com resposta de uma palavra. Você escreve e o site corrige na hora: acento ou letra trocada contam como certo, com aviso.</p>
+              <p>Pergunta curta, no estilo das questões discursivas, com resposta de uma palavra. Você escreve e o site corrige na hora: acento faltando ou letra trocada contam como certos, com aviso.</p>
             </div>
             <div className="fl-resumo" aria-label="Seus cartões">
               <div className="ven"><b className="num">{venc}</b><span>para revisar hoje</span></div>
@@ -198,7 +198,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
         <BotaoTelaCheia />
       </div>
       <div className="q-corpo">
-        {c && <FlashcardView m={m} c={c} todos={todos} dic={mc.conteudo.dic} proximos={ids.slice(i + 1, i + 2).map(() => ({ m }))} resto={Math.max(0, ids.length - i - 2)}
+        {c && <FlashcardView m={m} c={c} todos={todos} dic={mc.conteudo.dic} proximos={ids.slice(i + 1, i + 4).map(() => ({ m }))} resto={Math.max(0, ids.length - i - 2)}
           aoNotar={(n, origem) => { notaFlash(m, c.id, n, origem); setRes((r) => ({ ...r, [c.id]: n })); setI((k) => k + 1); }} />}
       </div>
     </div>

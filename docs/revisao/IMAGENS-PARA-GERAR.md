@@ -1,6 +1,8 @@
 # Imagens para gerar (caixa de imagem de cada subtema)
 
-Cada linha diz o que ilustrar. Nome do arquivo: `<id do subtema>.png` (ex.: B01.1.png), salvo em `docs/imagens/<matéria>/` (ex.: `docs/imagens/bio/B01.1.png`); no próximo build ele substitui a caixa tracejada no site. Rótulos curtos em português, sem texto longo dentro da imagem.
+> Nota de 22/12/2026: em Química, 47 subtemas têm duas ou mais descrições abaixo, mas o site aceita um arquivo só por subtema e o mostra em todos os resumos dele (`resumos_materia`, em `app/scripts/revisao.py`). E mais de 100 tópicos criados depois na revisão geral não estão nesta lista: confira `imagem.descricao` em `docs/revisao/<matéria>/geral.json`.
+
+Cada linha diz o que ilustrar. Nome do arquivo: `<id do subtema>.png` (ex.: B01.1.png), salvo em `docs/imagens/<matéria>/` (ex.: `docs/imagens/bio/B01.1.png`); no próximo build ele passa a aparecer no site (hoje, sem a imagem, nada aparece no lugar dela). Rótulos curtos em português, sem texto longo dentro da imagem.
 
 
 ## Biologia
@@ -168,8 +170,8 @@ Cada linha diz o que ilustrar. Nome do arquivo: `<id do subtema>.png` (ex.: B01.
 
 - **Q11.1** Classificação do carbono: Uma cadeia com carbonos primário, secundário, terciário e quaternário marcados em cores, contando as ligações com outros carbonos.
 - **Q11.1** Classificação da cadeia: Quatro cadeias, aberta ou fechada, ramificada ou normal, saturada ou insaturada, homogênea ou heterogênea, cada uma com sua etiqueta.
-- **Q11.2** Nome: prefixo, infixo, sufixo: Uma cadeia com prefixos (met, et, prop, but), infixos (an, en, in) e sufixos de função (o, ol, al, ona, óico) montando um nome.
-- **Q11.2** Ramificações e numeração: Uma cadeia principal com ramificações numeradas a partir da ponta mais próxima da instauração ou da ramificação, e o nome montado.
+- **Q11.2** Nome: prefixo, infixo, sufixo: Uma cadeia com prefixos (met, et, prop, but), infixos (an, en, in) e sufixos de função (o, ol, al, ona, oico) montando um nome.
+- **Q11.2** Ramificações e numeração: Uma cadeia principal com ramificações numeradas a partir da ponta mais próxima da insaturação ou da ramificação, e o nome montado.
 - **Q11.3** Álcool, fenol e éter: Três moléculas, OH ligado a carbono saturado (álcool), OH no anel aromático (fenol) e oxigênio entre dois carbonos (éter), com o grupo funcional em destaque.
 - **Q11.3** Carbonila: aldeído a éster: Cinco moléculas com a carbonila destacada: aldeído, cetona, ácido carboxílico, éster e anidrido, com a posição da carbonila em cada.
 - **Q11.4** Amina e amida: Duas moléculas com N, amina (N ligado a carbono) e amida (N ligado à carbonila), o grupo funcional circulado em cada.
@@ -427,7 +429,7 @@ Cada linha diz o que ilustrar. Nome do arquivo: `<id do subtema>.png` (ex.: B01.
 - **H02.3** Império Bizantino e mundo islâmico: Mapa com Bizâncio e o mundo islâmico, Constantinopla com a Basílica de Santa Sofia e a expansão árabe a partir de Meca.
 - **H02.4** Reinos e impérios africanos: Mapa da África com Gana, Mali, Songai, Axum e Grande Zimbábue, cada um com a principal riqueza (ouro, sal, comércio).
 - **H02.5** Cruzadas, cidades e crise do séc. XIV: Cavaleiros partindo em cruzada, uma cidade medieval com mercado e a peste negra com ratos e carroça, em ordem cronológica.
-- **H02.6** Renascimento e humanismo: Um homem de Vitruvio em estilo renascentista, uma cúpula florentina e um livro impresso, ligados a humanismo e antropocentrismo.
+- **H02.6** Renascimento e humanismo: Um homem de Vitrúvio em estilo renascentista, uma cúpula florentina e um livro impresso, ligados a humanismo e antropocentrismo.
 - **H02.7** Reformas protestantes e Contrarreforma: Lutero afixando as 95 teses, um mapa da Europa dividido entre católicos e protestantes e o Concílio de Trento.
 - **H02.8** Estados nacionais, absolutismo e mercantilismo: Um rei absolutista com o Estado ao centro, um navio mercantilista com balança comercial favorável e uma moeda.
 - **H02.9** Expansão marítima europeia: Mapa das rotas portuguesas e espanholas, com caravelas, a bússola e as datas principais (Ceuta 1415, Cabo da Boa Esperança 1488, 1492, 1498, 1500).
@@ -811,7 +813,7 @@ _Base: livro Revisaí – Matemática (pp. 4–112 lidas)._
 - **M17.1** Raciocínio lógico e dedução: Diagramas de Venn para 'todo A é B', 'algum A é B' e 'nenhum A é B', com a negação de cada um escrita embaixo.
 - **M17.2** Algoritmos e sistemas de numeração: Divisão sucessiva por 2 do número 13, com os restos 1, 0, 1, 1 e a leitura de baixo para cima formando 1101.
 
-### Matemática — tópicos extras da revisão geral (arquivo <id>.png, ex.: G08.png)
+### Matemática — tópicos extras da revisão geral (arquivo `<id>.png`, ex.: `G08.png`)
 
 - **G30** Radiciação: propriedades e racionalização: Fração $\frac{1}{\sqrt3+\sqrt2}$ sendo multiplicada em cima e embaixo pelo conjugado, passo a passo.
 - **G02** Divisibilidade, primos, MMC e MDC (detalhe): Árvore de fatoração de 360 com os expoentes e a conta (3+1)(2+1)(1+1) = 24 divisores.
@@ -848,7 +850,7 @@ _Base: livro Revisaí – Matemática (pp. 4–112 lidas)._
 
 ## Biologia (caderno Revisaí) — imagens que faltam
 
-Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). Enviar como `<id>.png`.
+Hoje, sem a imagem, nada aparece no lugar dela no site (revisão de 19/11/2026; `DESIGN.md`, seção "Revisão geral da matéria"). Enviar como `<id>.png`.
 
 | id | título | imagem desejada |
 |---|---|---|
@@ -913,7 +915,7 @@ Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). E
 
 ## Física (caderno Revisaí) — imagens que faltam
 
-Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). Enviar como `<id>.png`.
+Hoje, sem a imagem, nada aparece no lugar dela no site (revisão de 19/11/2026; `DESIGN.md`, seção "Revisão geral da matéria"). Enviar como `<id>.png`.
 
 | id | título | imagem desejada |
 |---|---|---|
@@ -970,7 +972,7 @@ Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). E
 
 ## Química (caderno Revisaí) — imagens que faltam
 
-Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). Enviar como `<id>.png`.
+Hoje, sem a imagem, nada aparece no lugar dela no site (revisão de 19/11/2026; `DESIGN.md`, seção "Revisão geral da matéria"). Enviar como `<id>.png`.
 
 | id | título | imagem desejada |
 |---|---|---|
@@ -1035,7 +1037,7 @@ Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). E
 
 ## Geografia (caderno Revisaí) — imagens que faltam
 
-Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). Enviar como `<id>.png`.
+Hoje, sem a imagem, nada aparece no lugar dela no site (revisão de 19/11/2026; `DESIGN.md`, seção "Revisão geral da matéria"). Enviar como `<id>.png`.
 
 | id | título | imagem desejada |
 |---|---|---|
@@ -1087,7 +1089,7 @@ Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). E
 
 ## História (caderno Revisaí) — imagens que faltam
 
-Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). Enviar como `<id>.png`.
+Hoje, sem a imagem, nada aparece no lugar dela no site (revisão de 19/11/2026; `DESIGN.md`, seção "Revisão geral da matéria"). Enviar como `<id>.png`.
 
 | id | título | imagem desejada |
 |---|---|---|
@@ -1151,7 +1153,7 @@ Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). E
 
 ## Filosofia (caderno Revisaí) — imagens que faltam
 
-Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). Enviar como `<id>.png`.
+Hoje, sem a imagem, nada aparece no lugar dela no site (revisão de 19/11/2026; `DESIGN.md`, seção "Revisão geral da matéria"). Enviar como `<id>.png`.
 
 | id | título | imagem desejada |
 |---|---|---|
@@ -1165,7 +1167,7 @@ Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). E
 | FK08 | Teoria das ideias, alegoria da caverna e Demiurgo | Ilustração da alegoria da caverna e esquema da teoria das ideias (mundo sensível x mundo inteligível). |
 | FK09 | Pensamento político de Platão: A República, classes e justiça | Esquema das três classes da República e das três partes da alma (razão, vontade e desejo). |
 | FK10 | Aristóteles: relação com Platão, quatro causas, hilemorfismo, ato e potência | Detalhe de A Escola de Atenas (Rafael) com Platão apontando para o alto e Aristóteles com a palma para baixo; esquema das quatro causas da estátua. |
-| FK11 | Ética aristotélica: eudaimonia, virtude e justo meio | Esquema do justo meio (coragem entre covardia e imprudência). |
+| FK11 | Ética aristotélica: eudaimonia, virtude e justo meio | Esquema do justo meio (coragem entre a covardia, que é a falta, e a temeridade, que é o excesso). |
 | FK12 | Política aristotélica: formas de governo, justiça e zoon politikon | Tabela das formas de governo de Aristóteles (número de governantes x forma justa e corrompida) e balança em equilíbrio, símbolo da justiça. |
 | FK13 | Período helenístico e epicurismo | Mosaico de Alexandre (detalhe, c. 120 a.C., Nápoles) e busto de Epicuro. |
 | FK14 | Estoicismo | Busto de bronze de Marco Aurélio (séc. II d.C.) e esquema comparando epicurismo e estoicismo. |
@@ -1196,7 +1198,7 @@ Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). E
 
 ## Sociologia (caderno Revisaí) — imagens que faltam
 
-Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). Enviar como `<id>.png`.
+Hoje, sem a imagem, nada aparece no lugar dela no site (revisão de 19/11/2026; `DESIGN.md`, seção "Revisão geral da matéria"). Enviar como `<id>.png`.
 
 | id | título | imagem desejada |
 |---|---|---|
@@ -1229,7 +1231,7 @@ Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). E
 | SK27 | Marx: valor-trabalho, mais-valia, alienação, ideologia, revolução e religião | Capas dos livros de O capital (1867) e esquema da mais-valia com os valores do exemplo. |
 | SK28 | Apropriações da obra de Marx no século XX | Linha do tempo das revoluções socialistas (1917, 1949, 1959). |
 | SK29 | Quadro-resumo: Durkheim, Weber e Marx | Mapa mental Teorias clássicas (Durkheim, Weber e Marx) com os conceitos de cada um. |
-| SK30 | Antropologia, etnologia, evolucionismo, universalismo, Tylor e Morgan | Esquema dos três estágios de Tylor (selvageria, barbárie, civilização). |
+| SK30 | Antropologia, etnologia, evolucionismo, universalismo, Tylor e Morgan | Esquema dos três estágios do evolucionismo cultural, adotados por Tylor e sistematizados por Morgan (selvageria, barbárie, civilização). |
 | SK31 | Boas, Malinowski, Mauss e Lévi-Strauss: críticas ao evolucionismo | Foto de Malinowski com nativos das Ilhas Trobriand (1917–1918) e quadro dos autores da Antropologia. |
 | SK32 | Sociologia acadêmica no Brasil | Foto de uma das primeiras universidades brasileiras ou de um centro de pesquisa social. |
 | SK33 | Intérpretes do Brasil: Gilberto Freyre e Darcy Ribeiro | Capas de Casa-grande & senzala e de O povo brasileiro e retratos de Freyre e Darcy Ribeiro. |
@@ -1251,7 +1253,7 @@ Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). E
 
 ## Português (caderno Revisaí) — imagens que faltam
 
-Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). Enviar como `<id>.png`.
+Hoje, sem a imagem, nada aparece no lugar dela no site (revisão de 19/11/2026; `DESIGN.md`, seção "Revisão geral da matéria"). Enviar como `<id>.png`.
 
 | id | título | imagem desejada |
 |---|---|---|
@@ -1293,12 +1295,12 @@ Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). E
 | PK36 | Concordância nominal: adjetivo com dois ou mais substantivos e predicativo | Quadro do livro: adjetivo posposto aos substantivos conforme gênero e número. |
 | PK37 | Concordância nominal: casos de dúvida (mesmo, anexo, obrigado, meio, bastante, é proibido) e silepse | Quadros do livro de casos de dúvida; questão resolvida UFMS 2018. |
 | PK38 | Regência verbal: verbos que geram dúvida, pronome relativo e complemento comum | Quadro do livro: verbos com dúvidas de regência e suas preposições. |
-| PK39 | Regência nominal e questão resolvida (Acafe-SC 2023) | Quadro do livro: regências de substantivos e adjetivos; questão resolvida Acafe-SC 2023. |
+| PK39 | Regência nominal: a preposição que cada nome pede | Quadro do livro: regências de substantivos e adjetivos; questão resolvida Acafe-SC 2023. |
 | PK40 | Crase: conceito e uso obrigatório | Quadro do livro: usos obrigatórios da crase com exemplos. |
 | PK41 | Crase: uso proibido | Quadro do livro: usos proibidos da crase. |
-| PK42 | Crase facultativa, casos especiais (casa, terra, distância) e contextos ambíguos; questão EEAR 2023 | Quadros do livro: casos especiais e contextos ambíguos; questão resolvida EEAR-SP 2023. |
+| PK42 | Crase facultativa, casos especiais (casa, terra, distância) e contextos ambíguos | Quadros do livro: casos especiais e contextos ambíguos; questão resolvida EEAR-SP 2023. |
 | PK43 | Colocação pronominal: próclise e palavras atrativas | Quadro do livro: casos de próclise com exemplos. |
-| PK44 | Mesóclise, ênclise e colocação nas locuções verbais; questão resolvida | Esquemas do livro: colocação do pronome em locuções verbais com infinitivo, gerúndio e particípio. |
+| PK44 | Mesóclise, ênclise e colocação nas locuções verbais | Esquemas do livro: colocação do pronome em locuções verbais com infinitivo, gerúndio e particípio. |
 | PK45 | Ortografia: grafias dos sons /ʒ/, /ʃ/, /s/ e /z/ | Quadro do livro: grafias possíveis para cada som com exemplos. |
 | PK46 | Emprego do hífen (prefixos e palavras compostas) | Quadro do livro: regras do hífen por critérios ortográficos e fonéticos. |
 | PK47 | Homônimos e parônimos | Quadro do livro: parônimos que mais geram dúvidas. |
@@ -1330,14 +1332,14 @@ Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). E
 | LK21 | Fernando Pessoa: poesia ortônima e heterônimos (Caeiro, Reis, Campos) | Poemas 'Autopsicografia' e 'Poema em linha reta' reproduzidos no livro; capa de Mensagem (1934); mapa mental de Pessoa. |
 | LK22 | Modernismo no Brasil: Semana de 1922 e primeira geração (Mário, Oswald, Bandeira) | Fotografia do almoço em homenagem a Paulo Prado (1924); trechos de Macunaíma e do Manifesto Antropófago; entrevista de Bandeira sobre 'Os sapos'. |
 | LK23 | Segunda geração modernista (1930) e Carlos Drummond de Andrade (três fases) | Capas e folha de rosto das primeiras edições de Alguma poesia, A rosa do povo e Claro enigma; esquema das três fases. |
-| LK24 | Poesia da segunda geração: Cecília Meireles, Vinicius de Moraes, Jorge de Lima e Murilo Mendes; questão Fuvest 2018 | Poema 'Essa negra Fulô' (Jorge de Lima) reproduzido no livro; questão resolvida da Fuvest 2018. |
+| LK24 | Poesia da segunda geração: Cecília Meireles, Vinicius de Moraes, Jorge de Lima e Murilo Mendes | Poema 'Essa negra Fulô' (Jorge de Lima) reproduzido no livro; questão resolvida da Fuvest 2018. |
 | LK25 | Romance de 30: Rachel de Queiroz, Jorge Amado, Graciliano Ramos, José Lins do Rego e Erico Verissimo | Mapa do livro de autores do romance de 30. |
 | LK26 | Terceira geração (1945): Clarice Lispector e João Cabral de Melo Neto | Quadros-resumo da terceira geração. |
-| LK27 | Guimarães Rosa: regionalismo universalista, neologismos e obras principais; questão Unimontes 2024 | Capa da primeira edição de Grande sertão: veredas (1956); esquema de obras e características. |
+| LK27 | Guimarães Rosa: regionalismo universalista, neologismos e obras principais | Capa da primeira edição de Grande sertão: veredas (1956); esquema de obras e características. |
 | LK28 | Concretismo, Neoconcretismo e Ferreira Gullar | Fotografia de Augusto de Campos, Décio Pignatari e Haroldo de Campos (1996). |
 | LK29 | Narrativas contemporâneas: urbanas, realismo insólito, Hatoum e Bernardo Carvalho | Foto de Milton Hatoum (Folhapress). |
 | LK30 | Literatura escrita por mulheres: Geração Mimeógrafo, Ana Cristina Cesar, Adélia Prado, Lygia, Sophia | Mimeógrafo e capas de livros do período. |
-| LK31 | Literatura afrodescendente: Carolina Maria de Jesus, Conceição Evaristo, Ana Maria Gonçalves e outros; questão Fuvest 2024 | Poema 'Tempo de nos aquilombar' (Conceição Evaristo) reproduzido no livro. |
+| LK31 | Literatura afrodescendente: Carolina Maria de Jesus, Conceição Evaristo, Ana Maria Gonçalves e outros | Poema 'Tempo de nos aquilombar' (Conceição Evaristo) reproduzido no livro. |
 | LK32 | Literatura marginalizada ou periférica: Ferréz, Cooperifa, Racionais, slam | Foto de sarau e capas das obras citadas. |
 | LK33 | Literaturas africanas de língua portuguesa: contexto e quatro momentos | Mapa mental das literaturas africanas. |
 | LK34 | Literatura moçambicana: fases colonial, nacionalista e pós-colonial | Mapa de autores moçambicanos. |
@@ -1354,23 +1356,23 @@ Cada item aparece no site como EM CONSTRUÇÃO... (o que será colocado: ...). E
 | IK07 | Figuras sonoras: assonância, aliteração, onomatopeia, cacofonia e paronomásia | Quadrinho de paronomásia e mapa mental das figuras sintáticas e sonoras. |
 | IK08 | Texto narrativo: foco narrativo, tempo e quebras da progressão temporal | Tirinha de Andre Dahmer; linha do tempo linear × não linear. |
 | IK09 | Texto descritivo, injuntivo e prescritivo | Tirinha de Adão Iturrusgarai sobre velocidade. |
-| IK10 | Texto dissertativo: argumentativo × expositivo e desenvolvimento dedutivo × indutivo (+ questão FCMSCSP 2020) | Mapa mental da tipologia textual. |
+| IK10 | Texto dissertativo: argumentativo × expositivo e desenvolvimento dedutivo × indutivo | Mapa mental da tipologia textual. |
 | IK11 | Discurso direto e indireto e a conversão entre eles | Quadro de conversão entre discursos. |
-| IK12 | Discurso indireto livre (+ questão ITA-SP 2022) | Mapa mental 'Discurso textual'. |
+| IK12 | Discurso indireto livre | Mapa mental 'Discurso textual'. |
 | IK13 | Gêneros textuais: características composicionais e esferas jornalística e propagandística | Quadro de gêneros textuais. |
-| IK14 | Gêneros da esfera digital: divulgação científica, podcast e memes (+ questão Enem Digital 2020) | Peça publicitária da questão; mapa mental dos gêneros textuais. |
+| IK14 | Gêneros da esfera digital: divulgação científica, podcast e memes | Peça publicitária da questão; mapa mental dos gêneros textuais. |
 | IK15 | Funções da linguagem: elementos da comunicação, emotiva e apelativa (conativa) | Esquema do circuito de comunicação com as seis funções. |
-| IK16 | Funções fática, poética, referencial e metalinguística (+ questão Enem Digital 2020) | Poema concreto 'Anti-ruído', peça publicitária da urna eletrônica e mapa mental das funções. |
+| IK16 | Funções fática, poética, referencial e metalinguística | Poema concreto 'Anti-ruído', peça publicitária da urna eletrônica e mapa mental das funções. |
 | IK17 | Coesão textual: relações de progressão e conectores subordinativos | Tabela de conectores subordinativos. |
 | IK18 | Conectores coordenativos e coesão por remissão (anafórica) | Tabela de conectores coordenativos. |
 | IK19 | Coesão por antecipação (catafórica) | Quadro das três relações de coesão. |
 | IK20 | Ambiguidade semântica: polissemia, duplo sentido e homonímia | Imagem pato/coelho, tirinha da Mafalda e quadro de homofonias. |
 | IK21 | Ambiguidade sintática: qualificador, pronome e elipse | Mapa mental 'Ambiguidade textual'. |
 | IK22 | Intertextualidade explícita: citação e epígrafe | Quadro 'Relações explícitas e implícitas'. |
-| IK23 | Intertextualidade implícita: alusão, paráfrase e paródia (+ questão UFU-MG) | Cartaz 'We Can Do It!' e a paródia 'Yes I Cat!'; comparação 'Canção do Exílio' x Hino Nacional. |
-| IK24 | Paráfrase × paródia na prática (+ questão Unicamp 2024) e quadro das intertextualidades implícitas | Textos 1 (miojo) e 2 (Canção do Exílio) da questão; mapa de intertextualidade. |
+| IK23 | Intertextualidade implícita: alusão, paráfrase e paródia | Cartaz 'We Can Do It!' e a paródia 'Yes I Cat!'; comparação 'Canção do Exílio' x Hino Nacional. |
+| IK24 | Paráfrase × paródia na prática e quadro das intertextualidades implícitas | Textos 1 (miojo) e 2 (Canção do Exílio) da questão; mapa de intertextualidade. |
 | IK25 | Tipos de variação linguística: geográfica, histórica, situacional e social | Mapa 'Variação linguística' e linha de mudança de 'Virgem Maria' a 'iti malia'. |
-| IK26 | Preconceito linguístico (+ questão Fuvest 2022) | Quadro de variação linguística com balões de gírias. |
+| IK26 | Preconceito linguístico | Quadro de variação linguística com balões de gírias. |
 | IK27 | Tipos de questão: paráfrase, inferência, síntese analítica e síntese comparativa | Mapa mental 'Tipos de questão'. |
 | RK01 | Formato da prova e as 5 competências da redação do Enem | Esquema do caderno de prova e das 5 competências. |
 | RK02 | Estrutura da redação Enem: 4 parágrafos, tese e conclusão | Esquema macro e microestrutura da redação. |

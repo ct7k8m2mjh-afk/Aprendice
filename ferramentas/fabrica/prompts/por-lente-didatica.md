@@ -13,7 +13,7 @@
 
 Você recebe UMA questão real de prova (dados em JSON + o **print**) e a resolução já conferida nos
 FATOS. Os fatos estão certos: **não mude fato, número, citação, letra nem resposta.** A sua função
-é fazer o aluno de 17 anos APRENDER lendo isso no celular.
+é fazer o aluno de 17 anos APRENDER lendo isso.
 
 Se você achar um erro de fato, NÃO corrija: escreva em `alertas_de_fato` e deixe para a lente de fatos.
 
@@ -100,7 +100,7 @@ mencione o gabarito.
 
 ## `caminhos` é o OUTRO jeito de resolver, não o mesmo
 O campo `caminhos` existe para guardar um caminho **diferente** do que está nos `passos` — o segundo
-jeito de chegar à resposta, que o aluno vê. Se a ideia escrita ali é a mesma dos passos com outras
+jeito de chegar à resposta (fica nos dados; a correção mostra só os 4 blocos). Se a ideia escrita ali é a mesma dos passos com outras
 palavras ("eliminação pela afirmativa IV", quando os passos já eliminaram pela IV), o campo não
 serve: ou se escreve um caminho de verdade diferente (teste de substituição, contraprova pelo
 contexto, montar a figura concorrente e ver que não encaixa, partir da alternativa certa e inverter),

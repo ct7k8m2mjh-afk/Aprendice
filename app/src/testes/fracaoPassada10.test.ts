@@ -1,20 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { montaRoteiro } from '../logica/motorConta';
 import type { Resolucao } from '../dados/tipos';
+import exemplos from './exemplos/fracaoPassada10.json';
 
-/* Revisão de 21/11/2026, 10ª passada, C1 e C2 (questao-correcao-10.md), com as resoluções de verdade dos dados */
-const DEST = join(__dirname, '..', '..', 'public', 'conteudo');
-const tem = existsSync(join(DEST, 'mat', 'res'));
-const cache = new Map<string, Resolucao>();
+/* Revisão de 21/11/2026, 10ª passada, C1 e C2 (questao-correcao-10.md). Os exemplos são resoluções de verdade, congeladas em
+   exemplos/fracaoPassada10.json: o teste confere o motor, e não o texto do dia (as sessões de conteúdo reescrevem as resoluções, e
+   antes cada revisão quebrava este arquivo). As resoluções vivas, todas, são conferidas em motorContaTodas1..4.test.ts. */
+const EXEMPLOS = exemplos as unknown as Record<string, Resolucao>;
 function res(m: string, id: string): Resolucao {
-  if (!cache.size) for (const mm of ['mat', 'qui', 'bio', 'fis']) {
-    const dir = join(DEST, mm, 'res');
-    for (const f of readdirSync(dir)) for (const [k, r] of Object.entries<Resolucao>(JSON.parse(readFileSync(join(dir, f), 'utf-8')))) cache.set(`${mm} ${k}`, r);
-  }
-  const r = cache.get(`${m} ${id}`);
-  if (!r) throw new Error(`${m} ${id}`);
+  const r = EXEMPLOS[`${m} ${id}`];
+  if (!r) throw new Error(`${m} ${id} não está em exemplos/fracaoPassada10.json`);
   return r;
 }
 const porPasso = (m: string, id: string) => {
@@ -23,7 +18,7 @@ const porPasso = (m: string, id: string) => {
 };
 const tudo = (m: string, id: string) => porPasso(m, id).flat();
 
-describe.skipIf(!tem)('C1: linha do quadro que repete a conta não entra de novo', () => {
+describe('C1: linha do quadro que repete a conta não entra de novo', () => {
   it('mat Pf994201f: número arredondado ("0,0256" e "0,02564"), a nota vai para a conta', () => {
     const ps = porPasso('mat', 'Pf994201f');
     expect(ps[1]).toEqual(['(4,40 − 4,29)/4,29 = 0,11/4,29 ≈ 0,02564 → 2,56 % «dividir pela base»']);
@@ -77,7 +72,7 @@ describe.skipIf(!tem)('C1: linha do quadro que repete a conta não entra de novo
   });
 });
 
-describe.skipIf(!tem)('C2: linha do quadro no passo certo, nunca depois da conclusão', () => {
+describe('C2: linha do quadro no passo certo, nunca depois da conclusão', () => {
   it('mat P5be7ca9e: "j(1) = 0 → j(2) = −1" vai para o passo do "j decrescente"; "|x| ≥ 0 …" para a afirmação C', () => {
     // a super revisão de Mat (SR-1) refez a resolução sem as linhas soltas do quadro: "j decrescente" fica no passo das afirmações de D, nada depois da conclusão
     const ps = porPasso('mat', 'P5be7ca9e');
@@ -121,7 +116,7 @@ describe.skipIf(!tem)('C2: linha do quadro no passo certo, nunca depois da concl
   });
 });
 
-describe.skipIf(!tem)('passadas anteriores continuam (Z, A1–A5, B1–B3)', () => {
+describe('passadas anteriores continuam (Z, A1–A5, B1–B3)', () => {
   it('A1: mat P476c4b22 sem linha repetida', () => {
     // a super revisão de Mat M03.1 (lote 6, 01/12/2026) refez o passo 1 numa conta só; continua sem linha repetida
     const l = porPasso('mat', 'P476c4b22')[0];

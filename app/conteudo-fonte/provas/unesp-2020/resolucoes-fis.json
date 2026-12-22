@@ -27,14 +27,14 @@
    "passos": [
     {
      "faz": "Calcule os retângulos",
-     "conta": "1,8 × 0,4 = 0,72 m · 1,8 × 0,2 = 0,36 m",
-     "porque": "Trechos de 0 a 0,4 s e de 0,8 a 1,0 s, a 1,8 m/s.",
+     "conta": "1,8 × 0,4 = 0,72 m | 1,8 × 0,2 = 0,36 m",
+     "porque": "Em v × t, a área sob a curva é a distância, porque velocidade × tempo dá distância. De 0 a 0,4 s e de 0,8 a 1,0 s a linha fica em 1,8 m/s (eixo v): retângulos de base 0,4 s e 0,2 s e altura 1,8 m/s.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule os triângulos",
-     "conta": "1,8 × 0,2/2 = 0,18 m, duas vezes",
-     "porque": "Queda até zero e retomada, de 0,4 a 0,8 s.",
+     "conta": "(1,8 × 0,2)/2 = 0,18 m, duas vezes",
+     "porque": "De 0,4 a 0,6 s a velocidade cai de 1,8 a 0 e de 0,6 a 0,8 s volta a 1,8 m/s. As curvas são quase retas: cada trecho vira um triângulo de base 0,2 s e altura 1,8 m/s, com área = (base × altura)/2. A aproximação serve porque a questão pede um valor \"em torno de\".",
      "tipo": "calcular"
     },
     {
@@ -60,11 +60,11 @@
    "checagem": "A velocidade média no ciclo é 1,44 m/s. Os 36 m levam 36/1,44 = 25 s, e cada ciclo dura 1 s: 25 ciclos.",
    "erradas": {
     "A": "20 sai de usar 1,8 m por ciclo, como se a velocidade fosse 1,8 m/s o tempo todo: 36/1,8 = 20.",
-    "B": "35 não confere: cada ciclo teria cerca de 1,03 m, e a área sob o gráfico dá cerca de 1,44 m.",
+    "B": "35 fica perto de quem esquece os dois triângulos: 0,72 + 0,36 = 1,08 m por ciclo e 36/1,08 ≈ 33. A queda e a volta da velocidade também somam distância: 1,44 m por ciclo.",
     "C": "15 não confere: cada ciclo teria 2,4 m, mais que os 1,8 m percorridos na velocidade máxima durante 1 s.",
-    "D": "30 não confere: cada ciclo teria 1,2 m, e a área sob o gráfico dá cerca de 1,44 m."
+    "D": "30 fica perto de quem conta só um dos dois triângulos: 0,72 + 0,36 + 0,18 = 1,26 m por ciclo e 36/1,26 ≈ 29. São dois, a queda e a volta da velocidade: 1,44 m por ciclo."
    },
-   "armadilha": "Tomar 1,8 m/s como velocidade do ciclo inteiro: no meio do ciclo, a velocidade cai até zero.",
+   "armadilha": "Tomar 1,8 m/s como velocidade do ciclo inteiro e marcar A (36/1,8 = 20): no meio do ciclo, a velocidade cai até zero.",
    "alerta": "",
    "essencial": {
     "pede": "o número de braçadas em 36 m",
@@ -80,20 +80,20 @@
   ],
   "quadro": [
    {
-    "linha": "1,8 × 0,4 = 0,72",
-    "nota": "metros"
+    "linha": "1,8 × 0,4 = 0,72 m",
+    "nota": "retângulo de 0 a 0,4 s"
    },
    {
-    "linha": "1,8 × 0,2 = 0,36",
-    "nota": "metros"
+    "linha": "1,8 × 0,2 = 0,36 m",
+    "nota": "retângulo de 0,8 a 1,0 s"
    },
    {
-    "linha": "1,8 × 0,2/2 = 0,18",
-    "nota": "metros, duas vezes"
+    "linha": "(1,8 × 0,2)/2 = 0,18 m, duas vezes",
+    "nota": "triângulos de 0,4 a 0,8 s"
    },
    {
-    "linha": "0,72 + 0,36 + 0,18 + 0,18 = 1,44",
-    "nota": "metros por ciclo"
+    "linha": "0,72 + 0,36 + 0,18 + 0,18 = 1,44 m",
+    "nota": "por ciclo"
    },
    {
     "linha": "36/1,44 = 25",
@@ -115,7 +115,11 @@
    ],
    "data": "2026-11-11",
    "lote": "fis-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P78979201": {
   "n": "77",
@@ -542,45 +546,45 @@
    "pista": "Ache a altura do trecho A e a altura no ponto x = 5π/4 usando a própria função da pista.",
    "passos": [
     {
-     "faz": "Ache a altura nos dois pontos",
-     "conta": "y_A = cos 0 = 1 m | y = cos(5π/4) → y = −√2/2 = −1,4/2 = −0,7 m",
-     "porque": "A pista é o gráfico de y = cos(x); 5π/4 está no terceiro quadrante, onde o cosseno é negativo.",
+     "faz": "Ache a altura do trecho A",
+     "conta": "y_A = cos 0 = 1 m",
+     "porque": "A pista é o gráfico de y = cos(x), dado no enunciado. O trecho A termina em x = 0.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a altura no ponto pedido",
+     "conta": "y = cos(5π/4) = −√2/2 = −1,4/2 = −0,7 m",
+     "porque": "5π/4 é π mais π/4 (225°): o cosseno tem o valor do de 45°, √2/2, com sinal de menos. O enunciado dá √2 = 1,4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o desnível",
-     "conta": "Δh = 1 − (−0,7) → Δh = 1,7 m",
-     "porque": "O carrinho desce do nível 1 m até 0,7 m abaixo do eixo x.",
+     "faz": "Calcule quanto ele desce",
+     "conta": "Δh = 1 − (−0,7) = 1,7 m",
+     "porque": "Vai de 1 m acima do eixo x até 0,7 m abaixo dele.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conserve a energia mecânica",
-     "conta": "v² = 4² + 2 · 10 · 1,7 → v² = 16 + 34 → v² = 50",
-     "porque": "Sem atrito, a cinética ganha é a potencial perdida; a massa aparece dos dois lados e se cancela.",
-     "tipo": "calcular"
+     "faz": "Conserve a energia",
+     "conta": "(m × v²)/2 = (m × v_A²)/2 + m × g × Δh → v² = v_A² + 2 × g × Δh",
+     "porque": "Sem atrito, a energia do movimento, (massa × velocidade²)/2, cresce o que a da altura perde, m × g × Δh. Multiplique tudo por 2; a massa m cancela.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Tire a raiz",
-     "conta": "v = √50 = 5 · √2 → v = 5 · 1,4 = 7 m/s",
-     "porque": "50 = 25 · 2, e a questão dá √2 = 1,4.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "v = 7 m/s",
-     "porque": "É a alternativa E.",
+     "faz": "Substitua e tire a raiz",
+     "conta": "v² = 4² + 2 × 10 × 1,7 = 16 + 34 = 50 → v = √50 = 5 × √2 = 5 × 1,4 = 7 m/s",
+     "porque": "v_A = 4 m/s e g = 10 m/s² são dados. Como 50 = 25 × 2, a raiz é 5√2. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 7 m/s.",
    "checagem": "Por plausibilidade: no fundo do vale (x = π, y = −1) o desnível é 2 m e v² = 16 + 40 = 56, v ≈ 7,5 m/s. Em x = 5π/4 o carrinho já subiu um pouco, então a velocidade tem de ser um pouco menor que 7,5 m/s: 7 m/s confere.",
    "erradas": {
-    "A": "Não confere: 10 m/s exigiria v² − 16 = 84, ou seja, um desnível de 4,2 m; a pista só desce de y = 1 a y = −1, no máximo 2 m.",
+    "A": "10 m/s é a opção de quem soma velocidades em vez de energias: 4 + √34 ≈ 4 + 5,8 = 9,8 m/s. O que se soma são os quadrados: v² = 16 + 34 = 50.",
     "B": "Não confere: 9 m/s exigiria desnível de (81 − 16)/20 = 3,25 m, maior que a descida máxima da pista, 2 m.",
-    "C": "Sai de medir o desnível só até o eixo x (Δh = 1 m): v² = 16 + 2 · 10 · 1 = 36, v = 6 m/s. O ponto está 0,7 m abaixo do eixo.",
+    "C": "Sai de medir a descida só até o eixo x (Δh = 1 m): v² = 16 + 2 × 10 × 1 = 36, v = 6 m/s. O ponto está 0,7 m abaixo do eixo.",
     "D": "Sai de usar cos(5π/4) = −√2 em vez de −√2/2: Δh = 1 + 1,4 = 2,4 m e v² = 16 + 48 = 64, v = 8 m/s. O cosseno nunca passa de 1 em módulo."
    },
-   "armadilha": "Contar a altura a partir do eixo x e esquecer o 1 m do trecho A, ou perder o sinal negativo do cosseno em 5π/4.",
+   "armadilha": "Medir a descida só até o eixo x, 1 m, leva a 6 m/s, letra C. Em 5π/4 o cosseno é negativo: o ponto está 0,7 m abaixo do eixo, e a descida é 1,7 m.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade do carrinho em x = 5π/4.",
@@ -600,20 +604,20 @@
     "nota": "altura do trecho A"
    },
    {
-    "linha": "y = cos(5π/4) = −√2/2 = −0,7 m",
-    "nota": "altura no ponto pedido"
+    "linha": "y = cos(5π/4) = −√2/2 = −1,4/2 = −0,7 m",
+    "nota": "cosseno negativo em 5π/4"
    },
    {
     "linha": "Δh = 1 − (−0,7) = 1,7 m",
-    "nota": "desnível"
+    "nota": "quanto o carrinho desce"
    },
    {
-    "linha": "v² = 4² + 2 · 10 · 1,7 = 50",
-    "nota": "energia conservada"
+    "linha": "(m × v²)/2 = (m × v_A²)/2 + m × g × Δh → v² = v_A² + 2 × g × Δh",
+    "nota": "m cancela"
    },
    {
-    "linha": "v = 5 · √2 = 5 · 1,4 = 7 m/s",
-    "nota": "tirar a raiz"
+    "linha": "v² = 4² + 2 × 10 × 1,7 = 16 + 34 = 50 → v = √50 = 5 × √2 = 5 × 1,4 = 7 m/s",
+    "nota": "v_A = 4 m/s"
    }
   ],
   "visual": null,
@@ -626,6 +630,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

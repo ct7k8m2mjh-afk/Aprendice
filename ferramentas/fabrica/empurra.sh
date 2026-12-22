@@ -62,13 +62,35 @@ resolve() {
   fi
 }
 
+# em arvore separada (git worktree) .git e um arquivo, nao uma pasta: quem sabe
+# onde fica o estado do rebase e o proprio git
+em_rebase() {
+  [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ]
+}
+
+# o push envia o ramo $BR e o rebase mexe no ramo atual: tem de ser o mesmo.
+# No meio de um rebase o git fica sem ramo atual, e o nome esta em head-name.
+atual=$(git branch --show-current)
+for d in rebase-merge rebase-apply; do
+  [ -n "$atual" ] || atual=$(sed 's#^refs/heads/##' "$(git rev-parse --git-path "$d/head-name")" 2>/dev/null)
+done
+[ "$atual" = "$BR" ] || { echo "parei: esta arvore esta no ramo '$atual', e este script so envia o $BR"; exit 1; }
+
 for tentativa in 1 2 3 4; do
-  if git push origin "$BR" 2>&1 | tee /tmp/empurra.log | tail -1; then
-    grep -q 'rejected\|fetch first\|non-fast-forward' /tmp/empurra.log || { echo "enviado (tentativa $tentativa)"; exit 0; }
+  saida=$(LC_ALL=C git push origin "$BR" 2>&1); cod=$?
+  if [ "$cod" -eq 0 ]; then
+    echo "$saida" | tail -1
+    echo "enviado (tentativa $tentativa)"; exit 0
+  fi
+  # so a recusa (outra sessao enviou antes) se resolve trazendo o que chegou;
+  # rede, senha ou ramo inexistente: para e mostra a mensagem do git
+  if ! echo "$saida" | grep -q '\[rejected\]\|fetch first\|non-fast-forward\|cannot lock ref'; then
+    echo "$saida"
+    echo "parei: o git push falhou (codigo $cod); envio nao confirmado"; exit 1
   fi
   echo "--- recusado; trazendo o que chegou (tentativa $tentativa) ---"
   git pull --rebase --autostash origin "$BR" >/dev/null 2>&1
-  while [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; do
+  while em_rebase; do
     resolve || { echo "parei: resolva a mao e rode de novo"; exit 1; }
     fora=$(git diff --name-only)
     [ -n "$fora" ] && git stash push -m "refeitos por lote.py (outras materias/partes)" -- $fora >/dev/null

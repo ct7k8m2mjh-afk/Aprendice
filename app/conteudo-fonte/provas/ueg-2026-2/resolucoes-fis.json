@@ -136,38 +136,32 @@
    "passos": [
     {
      "faz": "Interprete a janela",
-     "conta": "na janela: vy = 0 | vx = 7 m/s",
-     "porque": "Velocidade horizontal significa topo da trajetória, e a horizontal não muda no voo.",
+     "conta": "na janela: vy = 0 | na janela: vx = 7 m/s",
+     "porque": "A pedra entra na horizontal: ali a parte vertical da velocidade, vy, é zero, e é o ponto mais alto. Os 7 m/s são a parte horizontal, vx, que não muda no voo porque a gravidade só age na vertical.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache a vertical inicial",
-     "conta": "13² = 7² + vy² → vy² = 169 − 49 = 120",
-     "porque": "O módulo inicial é a hipotenusa das duas componentes.",
+     "faz": "Ache a parte vertical na saída",
+     "conta": "v₀² = vx² + v₀y² → v₀y² = v₀² − vx² | v₀y² = 13² − 7² → v₀y² = 169 − 49 → v₀y² = 120",
+     "porque": "A velocidade de saída, v₀ = 13 m/s, é a hipotenusa das partes horizontal e vertical, que são perpendiculares (Pitágoras). v₀y é a vertical na saída. Basta o quadrado, que a próxima fórmula usa.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique Torricelli na vertical",
-     "conta": "0 = 120 − 2·10·h → h = 120/20 = 6 m",
-     "porque": "A componente vertical cai de √120 m/s a zero com desaceleração g.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "h = 6,00 m → D",
-     "porque": "É a altura da janela em relação ao solo.",
+     "conta": "vy² = v₀y² − 2 × g × h → 0 = v₀y² − 2 × g × h → h = (v₀y²)/(2 × g) | h = 120/(2 × 10) → h = 6,00 m",
+     "porque": "Torricelli liga velocidade e altura h sem usar o tempo, que não foi dado. O sinal é de menos porque a gravidade, g = 10 m/s² (enunciado), freia a subida; na janela vy = 0. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 6,00 m.",
    "checagem": "Pela energia: m·13²/2 = m·7²/2 + m·10·h → 84,5 = 24,5 + 10h → h = 6 m. A energia cinética que sumiu (da componente vertical) virou altura.",
    "erradas": {
-    "A": "Não confere: com h = 4 m, vy² = 2·10·4 = 80 e o módulo inicial seria √(80 + 49) = √129 ≈ 11,4 m/s, não 13 m/s.",
-    "B": "Sai de subtrair as velocidades antes de elevar ao quadrado: (13 − 7)²/20 = 36/20 = 1,80 m. As componentes se somam em quadrados.",
-    "C": "Sai de esquecer o 2 de Torricelli: 120/10 = 12,0 m.",
+    "A": "Não confere: para subir só 4 m, v₀y² seria 2 × 10 × 4 = 80, e a saída, √(80 + 49) ≈ 11,4 m/s, não 13. O engano que chega perto é usar os 7 m/s para subir e esquecer o 2: 49/10 = 4,9 m.",
+    "B": "Sai de subtrair as velocidades antes de elevar ao quadrado: (13 − 7)²/20 = 36/20 = 1,80 m. Em Pitágoras subtraem-se os quadrados: 169 − 49 = 120.",
+    "C": "Sai de esquecer o 2 de Torricelli: 120/10 = 12,0 m. A altura é (v₀y²)/(2 × g) = 120/20 = 6,00 m.",
     "E": "Sai de usar o módulo inteiro como vertical: 13²/20 = 169/20 = 8,45 m, ignorando a componente horizontal."
    },
-   "armadilha": "Tratar os 13 m/s como velocidade vertical: parte dela é horizontal e não serve para subir.",
+   "armadilha": "Marcar E: usar os 13 m/s inteiros para subir, 169/20 = 8,45 m. Parte dessa velocidade é horizontal e não faz a pedra subir.",
    "alerta": "",
    "essencial": {
     "pede": "A altura da janela por onde a pedra entra horizontalmente a 7 m/s, lançada a 13 m/s do solo.",
@@ -183,20 +177,28 @@
   ],
   "quadro": [
    {
-    "linha": "na janela: vy = 0, vx = 7 m/s",
-    "nota": "topo da trajetória"
+    "linha": "na janela: vy = 0",
+    "nota": "ponto mais alto"
    },
    {
-    "linha": "13² = 7² + vy² → vy² = 169 − 49 = 120",
-    "nota": "Pitágoras nas componentes"
+    "linha": "na janela: vx = 7 m/s",
+    "nota": "horizontal: não muda no voo"
    },
    {
-    "linha": "0 = 120 − 2·10·h",
-    "nota": "Torricelli na vertical"
+    "linha": "v₀² = vx² + v₀y² → v₀y² = v₀² − vx²",
+    "nota": "Pitágoras com as duas partes"
    },
    {
-    "linha": "h = 120/20 = 6 m",
-    "nota": "o 20 passa dividindo"
+    "linha": "v₀y² = 13² − 7² → v₀y² = 169 − 49 → v₀y² = 120",
+    "nota": "vertical na saída, ao quadrado"
+   },
+   {
+    "linha": "vy² = v₀y² − 2 × g × h → 0 = v₀y² − 2 × g × h → h = (v₀y²)/(2 × g)",
+    "nota": "Torricelli: na janela, vertical zero"
+   },
+   {
+    "linha": "h = 120/(2 × 10) → h = 6,00 m",
+    "nota": "altura da janela"
    }
   ],
   "visual": null,
@@ -209,7 +211,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P959c9fa9": {
   "n": "29",

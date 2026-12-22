@@ -189,10 +189,10 @@
    "resposta": "Alternativa D — o tempo médio para formar um pixel é de cerca de 0,18 ms.",
    "checagem": "Pela ordem de grandeza: o som em tecido mole anda perto de 1,5 km/s, e 0,28 m a 1 500 m/s leva cerca de 2 décimos de milésimo de segundo, ou 0,2 ms. Conferindo o tempo de ida: 0,14/1 540 ≈ 0,09 ms, exatamente a metade.",
    "erradas": {
-    "A": "A sai de contar só a ida: (0,14 m)/(1 540 m/s) ≈ 0,09 ms. O pixel depende do eco, que percorre o caminho duas vezes.",
-    "B": "B não confere: 0,27 ms exigiria o som percorrer 0,42 m a 1 540 m/s, três vezes a distância sonda–feto; o eco faz só ida e volta.",
-    "C": "C não confere: além de 0,27 exigir três vezes a distância, μs é mil vezes menor que ms.",
-    "E": "E sai do número certo com o prefixo errado: 1,82 × 10⁻⁴ s é 0,18 ms (10⁻³ s), não 0,18 μs (10⁻⁶ s)."
+    "A": "Sai de contar só a ida: (0,14 m)/(1 540 m/s) ≈ 0,09 ms. O pixel depende do eco, que percorre o caminho duas vezes.",
+    "B": "Não confere: 0,27 ms exigiria o som percorrer 0,42 m a 1 540 m/s, três vezes a distância sonda–feto; o eco faz só ida e volta.",
+    "C": "Não confere: além de 0,27 exigir três vezes a distância, μs é mil vezes menor que ms.",
+    "E": "Sai do número certo com o prefixo errado: 1,82 × 10⁻⁴ s é 0,18 ms (10⁻³ s), não 0,18 μs (10⁻⁶ s)."
    },
    "armadilha": "Usar só a distância de ida: o eco vai até o feto e volta, então o caminho é 2 × 140 mm.",
    "alerta": "",
@@ -417,39 +417,51 @@
    "pista": "Decomponha a tração em vertical e horizontal e divida uma equação pela outra.",
    "passos": [
     {
-     "faz": "Decomponha a tração",
-     "conta": "T · cosθ = m · g | T · senθ = m · v²/R",
-     "porque": "Na vertical a esfera não sobe nem desce; na horizontal, a componente da tração aponta para o centro e é a força centrípeta.",
+     "faz": "Separe a tração em duas partes",
+     "conta": "parte vertical = T × cos θ | parte horizontal = T × sen θ",
+     "porque": "T é a tração, a força do fio. θ é o ângulo do fio com a vertical: a parte ao lado do ângulo usa o cosseno, e a outra, o seno.",
      "tipo": "localizar"
     },
     {
-     "faz": "Divida as equações",
-     "conta": "(T · senθ)/(T · cosθ) = (m · v²/R)/(m · g) → tgθ = v²/(g · R) → v² = g · R · tgθ",
-     "porque": "T e m se cancelam, por isso a resposta não depende da massa.",
+     "faz": "Escreva uma equação para cada direção",
+     "conta": "T × cos θ = m × g | T × sen θ = (m × v²)/R",
+     "porque": "Na vertical a esfera não sobe nem desce: a tração segura o peso, m × g. Na horizontal, a tração é a força centrípeta, para o centro do círculo: massa vezes velocidade ao quadrado, dividido pelo raio R (figura).",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva o período",
-     "conta": "período = 2πR/v → período = 2πR/√(g · R · tgθ)",
-     "porque": "Em uma volta a esfera percorre o comprimento do círculo, 2πR, com velocidade constante v.",
+     "faz": "Divida a segunda pela primeira",
+     "conta": "(T × sen θ)/(T × cos θ) = (m × v²)/(R × m × g) → tg θ = v²/(R × g)",
+     "porque": "Dividir elimina T e m, que não aparecem nas alternativas; o m × g que divide vai para baixo, junto do R. E sen θ/cos θ é a tangente (tg ou tan).",
      "tipo": "calcular"
     },
     {
-     "faz": "Simplifique e ligue à letra",
-     "conta": "2πR/√(g · R · tgθ) → 2π · √(R/(g · tgθ))",
-     "porque": "R = √(R²), e √(R²)/√R = √R; é a alternativa C, com o expoente 1/2 no lugar da raiz.",
+     "faz": "Isole a velocidade",
+     "conta": "v² = R × g × tg θ → v = √(R × g × tg θ)",
+     "porque": "R × g passa multiplicando; depois, tire a raiz para sair de v² para v.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva o tempo de uma volta",
+     "conta": "t = (2 × π × R)/v → t = (2 × π × R)/√(R × g × tg θ)",
+     "porque": "Tempo é distância dividida por velocidade. Em uma volta, a esfera anda o comprimento do círculo, 2 × π × R.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Simplifique",
+     "conta": "t = 2 × π × √(R²/(R × g × tg θ)) → t = 2 × π × √(R/(g × tg θ))",
+     "porque": "R é a raiz de R²: ele entra na raiz como R², e um R se cancela. O expoente 1/2 das alternativas é a raiz quadrada: alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — 2π · [R/(g · tgθ)]^(1/2).",
-   "checagem": "Unidade: R/g está em m ÷ (m/s²) = s², e tgθ não tem unidade; a raiz dá segundo, unidade de tempo. Caso extremo: θ perto de 90° deixa tgθ enorme e o período muito curto, a esfera tem de girar muito rápido para o fio ficar quase horizontal.",
+   "resposta": "Alternativa C — 2π × √(R/(g × tg θ)); o expoente 1/2 é a raiz quadrada.",
+   "checagem": "Unidade: R/g está em m/(m/s²) = s², e tg θ não tem unidade; a raiz dá segundo, unidade de tempo. Caso extremo: com θ perto de 90°, tg θ fica enorme e o tempo da volta, muito curto: a esfera precisa girar muito rápido para o fio ficar quase horizontal.",
    "erradas": {
-    "A": "Não confere: com expoente 1/3, a unidade fica s^(2/3), que não é tempo; e o equilíbrio usa tgθ, não cosθ.",
-    "B": "Usa L e sen θ no lugar de R e tg θ (e 2R no lugar de 2π). Não confere pela unidade: 2R vezes √(L/(g · senθ)) dá metro vezes segundo, não segundo.",
-    "D": "Troca 2π por 2L e tira a raiz de R/(g · tgθ). Não confere pela unidade: 2L · R/(g · tgθ) dá metro vezes s², não segundo.",
-    "E": "Sai de esquecer a raiz: 2π · R/(g · tgθ) tem unidade s², não s. O certo é 2π · √(R/(g · tgθ))."
+    "A": "Quem marca A usa o cosseno no lugar da tangente e a raiz cúbica (1/3). A velocidade aparece ao quadrado, então a raiz é quadrada (1/2), e a divisão das equações dá a tangente.",
+    "B": "Quem marca B usa o fio L e o seno porque L aparece no enunciado. O círculo tem raio R, e a volta mede 2πR. Além disso, 2R × √(L/(g × sen θ)) daria metro vezes segundo, não tempo.",
+    "D": "Quem marca D põe o fio L no lugar de π e esquece a raiz. A volta mede 2πR, não 2L, e v sai de v² com raiz quadrada.",
+    "E": "Sai de esquecer a raiz: 2πR/(g × tg θ) tem unidade s², não s. O certo é 2π × √(R/(g × tg θ))."
    },
-   "armadilha": "O enunciado fala do comprimento L, mas o período sai em função do raio R do círculo; e a raiz quadrada é fácil de perder ao simplificar.",
+   "armadilha": "Esquecer a raiz ao passar de v² para v e marcar E: 2πR/(g × tg θ) tem unidade de s², não de tempo.",
    "alerta": "O enunciado escreve tanθ (forma inglesa de tgθ) e só a figura indica o raio R usado nas alternativas.",
    "essencial": {
     "pede": "O período do pêndulo cônico em função de R, g e θ.",
@@ -465,20 +477,52 @@
   ],
   "quadro": [
    {
-    "linha": "T · cosθ = m · g | T · senθ = m · v²/R",
-    "nota": "componentes da tração"
+    "linha": "parte vertical = T × cos θ",
+    "nota": "segura o peso"
    },
    {
-    "linha": "tgθ = v²/(g · R) → v² = g · R · tgθ",
-    "nota": "dividir: T e m se cancelam"
+    "linha": "parte horizontal = T × sen θ",
+    "nota": "aponta para o centro"
    },
    {
-    "linha": "período = 2πR/√(g · R · tgθ)",
-    "nota": "volta dividida pela velocidade"
+    "linha": "T × cos θ = m × g",
+    "nota": "vertical em equilíbrio"
    },
    {
-    "linha": "período = 2π · √(R/(g · tgθ))",
-    "nota": "alternativa C"
+    "linha": "T × sen θ = (m × v²)/R",
+    "nota": "força centrípeta"
+   },
+   {
+    "linha": "(T × sen θ)/(T × cos θ) = (m × v²)/(R × m × g)",
+    "nota": "divide as duas"
+   },
+   {
+    "linha": "tg θ = v²/(R × g)",
+    "nota": "cancela T e m"
+   },
+   {
+    "linha": "v² = R × g × tg θ",
+    "nota": "isola v²"
+   },
+   {
+    "linha": "v = √(R × g × tg θ)",
+    "nota": "tira a raiz"
+   },
+   {
+    "linha": "t = (2 × π × R)/v",
+    "nota": "distância/velocidade"
+   },
+   {
+    "linha": "t = (2 × π × R)/√(R × g × tg θ)",
+    "nota": "substitui v"
+   },
+   {
+    "linha": "t = 2 × π × √(R²/(R × g × tg θ))",
+    "nota": "R entra na raiz"
+   },
+   {
+    "linha": "t = 2 × π × √(R/(g × tg θ))",
+    "nota": "cancela um R"
    }
   ],
   "visual": null,
@@ -491,7 +535,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P26bddfd1": {
   "n": "16",

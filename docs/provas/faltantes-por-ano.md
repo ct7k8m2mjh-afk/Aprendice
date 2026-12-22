@@ -55,8 +55,9 @@ Total: 22 provas, 1.527 questões; 922 sem gabarito publicado (todas com a letra
 - **Unifesp Medicina 2020, 2021, 2023, 2024 e 2025** (prova 1 objetiva, Português e Inglês) entraram em 12/11/2026 pela
   cópia do Curso Objetivo (`unifesp-2020` … `unifesp-2025`); com 2022 e 2026, a Unifesp fica completa de 2020 a 2026.
 
-Regras (CLAUDE.md, princípios 1, 2 e 10): só entra prova com caderno + gabarito oficial DEFINITIVO, só questões de
-múltipla escolha; anuladas ficam fora; a origem de cada arquivo fica registrada no `prova.json` (campo `origem`).
+Regras (CLAUDE.md, princípios 1, 2 e 10): só entra prova com caderno, e só questões de múltipla escolha; com gabarito oficial
+definitivo, entra normalmente; sem gabarito publicado, ou só com o preliminar, entra fora do ar até ganhar o gabarito do
+Aprendice (regra de 11/11/2026, no alto deste arquivo); anuladas ficam fora; a origem de cada arquivo fica registrada no `prova.json` (campo `origem`).
 
 ## Grupo C (UECE, UEPG, Unioeste, Unimontes, UVA, UEMG, UNEB, EMESCAM, Bahiana, UESB) — 11/11/2026
 
@@ -132,8 +133,8 @@ o arquivo de onde veio cada PDF fica no campo `origem` do `prova.json`.
 | Unicamp | `unicamp-2021` (Biológicas), `unicamp-2021-exh` (Exatas/Humanas), `unicamp-2022` a `unicamp-2027` (1ª fase, prova Q), `unicamp-indigena-2021`, `unicamp-indigena-2022` | 672 |
 | UERJ | `uerj-2021`, `uerj-2022`, `uerj-2023` (Exame Único), `uerj-2025-1`, `uerj-2025-2`, `uerj-2026-1`, `uerj-2026-2`, `uerj-2027-1` (Exames de Qualificação) | 479 |
 | Santa Casa | `santacasa-2021`, `santacasa-2022` (Medicina, Conhecimentos Gerais), `santacasa-2022-demais` (Enfermagem e demais cursos) | 220 |
-| Einstein | 2020–2026 completos (Prova I objetiva) | 2020, 2022 (Medicina, Enfermagem e Fisioterapia), 2024, 2025 e 2026 entraram em 12/11/2026 pela cópia do Curso Objetivo. |
-| FMJ | 2020, 2023 | 2024, 2025 e 2026 entraram em 12/11/2026 (Prova II, cópia do Curso Objetivo). 2020 e 2023: o Objetivo só tem FMJ a partir de 2024; baixar à mão. |
+| Einstein | `einstein-2021`, `einstein-2023` (Prova I), `einstein-2021-2-enf`, `einstein-2022-2-enf` (Enfermagem) | 200 |
+| FMJ | `fmj-2021`, `fmj-2022` (Prova II) | 120 |
 | São Camilo | `saocamilo-2021-2`, `saocamilo-2022-2` (Prova II) | 80 |
 | Anhembi Morumbi | `anhembi-2022` (Medicina, Prova II) | 40 |
 
@@ -149,9 +150,9 @@ já publicado — integrada.
 | Unicamp | 2020 | Link do Brasil Escola quebrado (404). Robots.txt da Comvest proíbe acesso automático: baixar à mão (1ª fase 2020, prova Q, e o gabarito). |
 | UERJ | 2020, 2024 | 2020: os dois links (Exames de Qualificação e Discursivo) quebrados. 2024: o pacote só traz o 1º Exame de Qualificação com gabarito **preliminar**; falta o gabarito definitivo do 1º EQ e o 2º EQ inteiro (caderno + gabarito). |
 | Santa Casa (FCMSCSP) | — | Todos os anos de 2020 a 2027 no site (Medicina, Conhecimentos Gerais). 2023 e 2025: Drive do dono + gabarito do Objetivo; 2020 (2º dia; 12 e 73 anuladas, pelo gabarito versão 3 do Drive), 2024, 2026 e 2027: cópia do Curso Objetivo (12/11/2026). Em 2021, a prova dos demais cursos veio só com o gabarito (sem caderno). |
-| Einstein | 2020, 2024, 2025, 2026 (e Medicina 2022) | 2020: link quebrado. 2022: só a Enfermagem 2022/2 nos links (falta a Prova I de Medicina/2022). 2024–2026: não estão nos links. |
+| Einstein | — | 2020–2026 completos (Prova I objetiva): 2020, 2022 (Medicina, Enfermagem e Fisioterapia), 2024, 2025 e 2026 entraram em 12/11/2026 pela cópia do Curso Objetivo. |
 | Famema | 2023 | 2020, 2021, 2024, 2025 e 2026 entraram em 12/11/2026 (Prova II, cópia do Curso Objetivo; 2024 sem as anuladas 15 e 16). 2022 entrou em 12/11/2026 (`famema-2022`, banca FGV, Prova II tipo 1, caderno do Drive do dono): o gabarito **definitivo** foi achado na página oficial da FGV (só a q4 anulada; demais iguais ao preliminar). 2023: o Objetivo só tem a resolução, sem o caderno da Prova II; no Drive do dono há só o gabarito versão 1. |
-| FMJ | 2020, 2023, 2024, 2025, 2026 | 2020: link quebrado. 2023–2026: não estão nos links. |
+| FMJ | — | 2020–2026 completos (Prova II objetiva): 2024, 2025 e 2026 entraram em 12/11/2026 (cópia do Curso Objetivo); 2020 e 2023, em 27/11/2026 (Drive do dono). |
 | São Camilo | 2020, 2023, 2025, 2026 (e 1º semestre de 2021 e 2022) | 2020: link quebrado. Os links só têm o 2º semestre de 2021 e 2022; 2024/2 já estava no site. |
 | Anhembi Morumbi | 2020, 2021, 2023, 2024, 2025, 2026 | 2020: link quebrado. Os links só têm a Medicina 2022. |
 

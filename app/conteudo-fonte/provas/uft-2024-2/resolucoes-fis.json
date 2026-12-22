@@ -150,25 +150,25 @@
    "passos": [
     {
      "faz": "Ache o tempo do trajeto",
-     "conta": "t = 600/1,0 = 600 s",
-     "porque": "A presa anda 600 m a 1,0 m/s, e a onça gasta o mesmo tempo, segundo o enunciado.",
+     "conta": "t = d/v(presa) = 600/1,0 = 600 s",
+     "porque": "Tempo é distância dividida por velocidade. Pela figura, a linha B fica a 600 m da A; a presa corre a 1,0 m/s. O enunciado diz que a onça gasta o mesmo tempo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a velocidade da onça em relação à terra",
-     "conta": "v(onça, terra) = 600/600 = 1,0 m/s, de A para B",
-     "porque": "Mesma distância no mesmo tempo dá a mesma velocidade em relação à terra.",
+     "conta": "v(terra) = d/t = 600/600 = 1,0 m/s",
+     "porque": "A onça também avança 600 m, de A para B, nos mesmos 600 s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Desconte a correnteza contrária",
-     "conta": "1,0 = v(onça, rio) − 0,5 → v(onça, rio) = 1,0 + 0,5 = 1,5 m/s",
-     "porque": "A água leva a onça 0,5 m/s para trás a cada segundo; ela precisa nadar esse tanto a mais para avançar 1,0 m/s em relação à margem.",
+     "faz": "Desconte a correnteza",
+     "conta": "v(terra) = v(onça, rio) − v(rio) → 1,0 = v(onça, rio) − 0,5 → v(onça, rio) = 1,0 + 0,5 = 1,5 m/s",
+     "porque": "A água corre a 0,5 m/s de B para A, contra a onça, e a leva para trás. O que ela nada, menos a correnteza, é o que avança. O 0,5 que subtraía passa somando.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "v(onça, rio) = 1,5 m/s",
+     "conta": "1,5 m/s em relação ao rio",
      "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
@@ -176,11 +176,11 @@
    "resposta": "Alternativa C — 1,5 m/s.",
    "checagem": "Substitua de volta: nadando 1,5 m/s contra uma correnteza de 0,5 m/s, a onça avança 1,5 − 0,5 = 1,0 m/s em relação à margem e cobre 600 m em 600 s, o mesmo tempo da presa.",
    "erradas": {
-    "A": "Sai de tomar a correnteza como a favor da onça: 1,0 − 0,5 = 0,5 m/s. A água corre de B para A, contra ela, então a onça precisa nadar mais rápido, não mais devagar.",
-    "B": "1,0 m/s é a velocidade da onça em relação à terra, igual à da presa; a pergunta pede em relação ao rio, que desconta a correnteza.",
-    "D": "Não confere: nadando 2,0 m/s contra a correnteza, a onça avançaria 1,5 m/s em relação à terra e chegaria em 600/1,5 = 400 s, antes da presa."
+    "A": "Toma a correnteza como a favor: 1,0 − 0,5 = 0,5 m/s. A água corre de B para A, contra a onça, então ela precisa nadar mais rápido.",
+    "B": "Para a conta na velocidade em relação à terra, 1,0 m/s, igual à da presa. A pergunta é em relação ao rio: falta somar os 0,5 m/s que a água tira.",
+    "D": "Soma a correnteza duas vezes: 1,0 + 0,5 + 0,5 = 2,0 m/s. Uma vez basta: 1,5 − 0,5 já dá o 1,0 m/s em relação à terra."
    },
-   "armadilha": "A pergunta pede a velocidade em relação ao rio, não em relação à terra: a correnteza contrária precisa ser somada.",
+   "armadilha": "Parar em 1,0 m/s, a velocidade em relação à terra, e marcar B. A pergunta é em relação ao rio.",
    "alerta": "",
    "essencial": {
     "pede": "a velocidade da onça em relação à água do rio",
@@ -196,20 +196,28 @@
   ],
   "quadro": [
    {
-    "linha": "t = 600/1,0 = 600 s",
-    "nota": "tempo da presa"
+    "linha": "t = d/v(presa) = 600/1,0 = 600 s",
+    "nota": "tempo da presa e da onça"
    },
    {
-    "linha": "v(onça, terra) = 600/600 = 1,0 m/s",
-    "nota": "mesmo tempo, mesma distância"
+    "linha": "v(terra) = d/t = 600/600 = 1,0 m/s",
+    "nota": "mesma distância e mesmo tempo"
+   },
+   {
+    "linha": "v(terra) = v(onça, rio) − v(rio)",
+    "nota": "correnteza contra: desconta"
    },
    {
     "linha": "1,0 = v(onça, rio) − 0,5",
-    "nota": "correnteza contra"
+    "nota": "valores do enunciado"
    },
    {
-    "linha": "v(onça, rio) = 1,5 m/s",
-    "nota": "resposta"
+    "linha": "v(onça, rio) = 1,0 + 0,5 = 1,5 m/s",
+    "nota": "0,5 passa somando"
+   },
+   {
+    "linha": "1,5 m/s em relação ao rio",
+    "nota": "velocidade pedida"
    }
   ],
   "visual": null,
@@ -222,7 +230,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0048"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5af1766d": {
   "n": "53",
@@ -263,25 +274,25 @@
    "passos": [
     {
      "faz": "Compare os tempos de queda",
-     "conta": "mesma altura, mesmo g → t1 = t2",
-     "porque": "O tempo de queda vem só do movimento vertical, que não depende da massa. Isso derruba B.",
+     "conta": "h = (g × t²)/2 → t² = (2 × h)/g | t₁ = t₂",
+     "porque": "Solto na horizontal, o objeto cai a partir do repouso: a velocidade de queda vai de 0 a g × t, e a média, (g × t)/2, vezes t dá a altura h. A massa não aparece: mesma h e mesmo g dão o mesmo tempo. B cai.",
      "tipo": "eliminar"
     },
     {
      "faz": "Compare as velocidades horizontais",
-     "conta": "x1 = x2 e t1 = t2 → vx1 = vx2",
-     "porque": "Alcance é velocidade horizontal vezes tempo; com alcances e tempos iguais, as velocidades são iguais.",
+     "conta": "x = vx × t → vx = x/t | vx₁ = vx₂",
+     "porque": "Na horizontal a velocidade vx é constante: distância é velocidade vezes tempo. Os dois caem no mesmo ponto (mesmo x, do texto) no mesmo tempo.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste A e D pelo giro",
-     "conta": "mesmo cordão (mesmo R) e mesma v → mesma velocidade angular; Fc2 = 400 × v²/R = 2 × Fc1",
-     "porque": "Com raio e velocidade iguais, ω = v/R é igual; já a força centrípeta dobra, porque a massa dobrou.",
+     "conta": "ω = v/R | ω₁ = ω₂ | Fc = (m × v²)/R | Fc₂ = 2 × Fc₁",
+     "porque": "ω é a velocidade angular (quanto gira por segundo): a velocidade v da soltura dividida pelo raio R. As velocidades são iguais (passo 2) e o cordão é o mesmo, com o mesmo R: ω não muda, e A cai. A força centrípeta Fc, que puxa para o centro e faz girar, cresce com a massa m: 400 g é o dobro de 200 g, e D cai.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "vx1 = vx2",
+     "conta": "velocidades horizontais iguais",
      "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
@@ -289,11 +300,11 @@
    "resposta": "Alternativa C — as velocidades horizontais dos dois projéteis são iguais.",
    "checagem": "Pelo giro: mesmo cordão e mesma maneira de girar significam mesmo raio e mesma velocidade; ao soltar, cada objeto sai com essa velocidade, na horizontal, porque o ângulo de lançamento é zero. Chega-se à mesma conclusão sem usar o ponto de queda.",
    "erradas": {
-    "A": "A não confere: o cordão é o mesmo (mesmo raio) e a velocidade de saída é a mesma, então ω = v/R é igual nos dois.",
-    "B": "B não confere: os dois caem da mesma altura, e o tempo de queda não depende da massa.",
-    "D": "D sai de esquecer a massa na força centrípeta: com Fc = m × v²/R, o objeto de 400 g precisa do dobro da força do de 200 g."
+    "A": "Quem marca A pensa que o dobro da massa pede o dobro do giro. O raio é o mesmo (mesmo cordão) e a velocidade de saída também, porque caem no mesmo ponto: ω = v/R é igual.",
+    "B": "Quem marca B pensa que o mais pesado cai mais rápido. Sem ar, a massa não entra no tempo de queda: da mesma altura, os dois levam o mesmo tempo.",
+    "D": "Quem marca D vê o mesmo giro e esquece a massa. Com Fc = (m × v²)/R, o objeto de 400 g precisa do dobro da força do de 200 g."
    },
-   "armadilha": "Achar que o objeto mais pesado cai mais rápido ou que, por ter o dobro da massa, gira com outra velocidade.",
+   "armadilha": "Marcar B: achar que o objeto mais pesado cai mais rápido. O tempo de queda só depende da altura e de g.",
    "alerta": "",
    "essencial": {
     "pede": "qual afirmação sobre os dois objetos, de 200 g e 400 g, está correta",
@@ -309,20 +320,36 @@
   ],
   "quadro": [
    {
-    "linha": "t1 = t2",
+    "linha": "h = (g × t²)/2 → t² = (2 × h)/g",
+    "nota": "a massa não aparece"
+   },
+   {
+    "linha": "t₁ = t₂",
     "nota": "mesma altura"
    },
    {
-    "linha": "x1 = x2",
-    "nota": "mesmo ponto"
+    "linha": "x = vx × t → vx = x/t",
+    "nota": "distância é velocidade vezes tempo"
    },
    {
-    "linha": "vx = x/t → vx1 = vx2",
-    "nota": "alternativa C"
+    "linha": "vx₁ = vx₂",
+    "nota": "mesmo ponto, mesmo tempo"
    },
    {
-    "linha": "Fc2 = 2 × Fc1",
-    "nota": "massa dobrou"
+    "linha": "ω = v/R",
+    "nota": "velocidade angular"
+   },
+   {
+    "linha": "ω₁ = ω₂",
+    "nota": "mesmo cordão, mesma v"
+   },
+   {
+    "linha": "Fc = (m × v²)/R",
+    "nota": "força que puxa para o centro"
+   },
+   {
+    "linha": "Fc₂ = 2 × Fc₁",
+    "nota": "400 g é o dobro de 200 g"
    }
   ],
   "visual": null,
@@ -335,7 +362,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0047"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P3788ba43": {
   "n": "59",
@@ -367,43 +398,37 @@
    "passos": [
     {
      "faz": "Ache a frente nos dois desenhos",
-     "conta": "seta para cima: frente | \"+\": motor 1 | \"X\": motores 4 e 1",
-     "porque": "Na configuração em X, os dois motores de cima ficam do lado da frente.",
+     "conta": "frente no \"+\": motor 1 | frente no \"X\": motores 1 e 4",
+     "porque": "A seta tracejada aponta para cima no desenho, então a frente é o lado de cima.",
      "tipo": "localizar"
     },
     {
-     "faz": "Diga a inclinação necessária",
-     "conta": "frente desce → sustentação inclina para a frente",
-     "porque": "Inclinada, a sustentação ganha componente horizontal que empurra o drone para a frente.",
+     "faz": "Veja o que faz o drone avançar",
+     "conta": "frente mais baixa: a força das hélices aponta para cima e para a frente",
+     "porque": "A sustentação é a força das hélices, perpendicular ao drone. Com ele na horizontal, ela só segura o peso. Com a frente abaixada, uma parte dela empurra para a frente.",
      "tipo": "localizar"
     },
     {
-     "faz": "Crie o torque de inclinação",
+     "faz": "Abaixe a frente",
      "conta": "sustentação na frente < sustentação atrás",
-     "porque": "Com menos força na frente, o torque das hélices de trás vence e a frente abaixa.",
+     "porque": "O drone gira em torno do centro. Se a força da frente fica menor, a de trás vence esse giro (torque) e a frente desce.",
      "tipo": "comparar"
     },
     {
-     "faz": "Descarte o que não inclina",
-     "conta": "reduzir 1 e 3 juntos ou os quatro → só desce, não inclina",
-     "porque": "Reduções simétricas em relação ao centro não criam torque para a frente.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "\"+\": motor 1 | \"X\": motores 1 e 4 → alternativa A",
-     "porque": "São os motores do lado da frente em cada configuração.",
+     "faz": "Escolha quem reduz",
+     "conta": "reduzir no \"+\": motor 1 | reduzir no \"X\": motores 1 e 4",
+     "porque": "O enunciado diz que hélice mais lenta faz menos força. Reduzem só os motores da frente: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — Configuração \"+\": motor 1. Configuração \"X\": motores 1 e 4.",
    "checagem": "Faça o caso oposto: reduzindo os motores de trás (3 no \"+\"; 2 e 3 no \"X\"), a traseira abaixa e a sustentação inclina para trás: o drone recua. A frente tem de ser o lado que abaixa.",
    "erradas": {
-    "B": "Reduz os motores de trás (3; 2 e 3): a traseira abaixa e o drone vai para trás.",
-    "C": "No \"+\", reduzir 1 e 3 diminui frente e trás igualmente: não cria torque para inclinar. No \"X\", 2 e 3 são os de trás.",
-    "D": "Reduzir 1 e 3 no \"+\" ou os quatro no \"X\" é simétrico: o drone só perde sustentação e desce, sem inclinar."
+    "B": "Quem marca B acha que os motores de trás precisam ficar mais fracos. Com menos força atrás, a traseira abaixa e o drone vai para trás.",
+    "C": "Quem marca C escolhe no \"+\" os motores alinhados com a seta, 1 e 3. Reduzir frente e trás juntos não inclina o drone. E, no \"X\", 2 e 3 são os de trás.",
+    "D": "Quem marca D acha que basta reduzir motores para sair do lugar. Reduzir 1 e 3 no \"+\", ou os quatro no \"X\", tira força por igual: o drone desce sem inclinar."
    },
-   "armadilha": "Achar que basta reduzir motores para andar: o que move para a frente é a inclinação, que só aparece com redução assimétrica na frente.",
+   "armadilha": "Reduzir frente e trás juntos leva à letra D: o drone só desce. Para avançar, ele precisa inclinar, e isso pede menos força só na frente.",
    "alerta": "",
    "essencial": {
     "pede": "Quais motores reduzir para o drone sair do pairado e ir para a frente, nas configurações \"+\" e \"X\".",
@@ -419,20 +444,20 @@
   ],
   "quadro": [
    {
-    "linha": "frente: \"+\" → 1 | \"X\" → 1 e 4",
-    "nota": "pela seta"
+    "linha": "frente no \"+\": motor 1 | frente no \"X\": motores 1 e 4",
+    "nota": "lado da seta"
    },
    {
-    "linha": "sustentação na frente < atrás",
-    "nota": "torque abaixa a frente"
+    "linha": "frente mais baixa: a força das hélices aponta para cima e para a frente",
+    "nota": "drone inclinado"
    },
    {
-    "linha": "sustentação inclinada → componente para a frente",
-    "nota": "o drone avança"
+    "linha": "sustentação na frente < sustentação atrás",
+    "nota": "a frente desce"
    },
    {
-    "linha": "alternativa A",
-    "nota": "reduz só os da frente"
+    "linha": "reduzir no \"+\": motor 1 | reduzir no \"X\": motores 1 e 4",
+    "nota": "só os da frente"
    }
   ],
   "visual": null,
@@ -445,7 +470,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0051"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P25636110": {
   "n": "54",
@@ -480,25 +508,25 @@
    "pista": "Pergunte primeiro quais pontos estão ligados pelo mesmo ar sem nada no meio.",
    "passos": [
     {
-     "faz": "Ligue A e B",
-     "conta": "balão aberto: A e B no mesmo ar → PA = PB",
-     "porque": "Nada separa o interior do balão do ar de fora; parado, o ar tem a mesma pressão.",
+     "faz": "Compare A e B",
+     "conta": "PA = PB",
+     "porque": "O balão está aberto no bocal: o ar de dentro (B) é o mesmo ar de fora (A). Com o ar parado, a pressão é a mesma; se fosse diferente, o ar entraria ou sairia.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Veja o que empurra a borracha",
+     "conta": "PB = PC + puxão da borracha",
+     "porque": "O ar de dentro (B) empurra a borracha para fora. O ar da garrafa (C) e a própria borracha, que esticada quer encolher, apertam para dentro. “Puxão” é a força desse elástico dividida pela área: por isso soma como pressão. A borracha está parada: os dois lados se equilibram.",
      "tipo": "localizar"
     },
     {
      "faz": "Compare B e C",
-     "conta": "borracha esticada puxa para dentro → PB > PC",
-     "porque": "Para a parede do balão ficar parada, a pressão de dentro tem de vencer a de fora mais a tensão da borracha.",
+     "conta": "PB > PC",
+     "porque": "PB equilibra sozinha a pressão de C mais o puxão da borracha, então é maior que PC. Com o furo tampado, o balão tenta encolher, o ar preso na garrafa ganha espaço e se espalha: a pressão dele cai.",
      "tipo": "comparar"
     },
     {
-     "faz": "Junte as duas relações",
-     "conta": "PA = PB > PC",
-     "porque": "As duas comparações formam a ordem completa.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
+     "faz": "Junte as duas comparações",
      "conta": "PA = PB > PC",
      "porque": "É a alternativa A.",
      "tipo": "concluir"
@@ -507,11 +535,11 @@
    "resposta": "Alternativa A — PA = PB > PC.",
    "checagem": "Pense no que acontece ao tirar a rolha: o ar de fora entra na garrafa, PC sobe até a atmosférica, a pressão de dentro e de fora do balão ficam iguais, e a borracha o esvazia. Logo, com a rolha, PC era menor.",
    "erradas": {
-    "B": "Não confere: com PC maior que PB, o ar da garrafa espremeria o balão e ele murcharia, mas o balão continua inflado.",
-    "C": "Não confere: A e B estão no mesmo ar, ligados pelo bocal aberto; não há diferença de pressão entre eles em equilíbrio.",
-    "D": "Não confere: PA maior que PB faria ar entrar no balão até as pressões se igualarem; em equilíbrio, PA = PB."
+    "B": "Quem marca B imagina o ar da garrafa espremido pelo balão. Se PC fosse maior que PB, esse ar e a borracha empurrariam para dentro e o balão murcharia, mas ele continua inflado.",
+    "C": "Quem marca C pensa numa bexiga amarrada, com pressão interna maior que a de fora. Aqui o bocal está aberto: A e B têm o mesmo ar, PA = PB. E PC é a menor, não a maior.",
+    "D": "Quem marca D acerta que PC é a menor, mas imagina a pressão caindo também de A para B. O bocal aberto liga os dois: se PA fosse maior, o ar entraria até igualar."
    },
-   "armadilha": "Achar que o balão aberto tem pressão interna diferente da de fora: é a garrafa (C) que fica com pressão menor.",
+   "armadilha": "Pensar numa bexiga amarrada, com pressão interna maior que a de fora, leva à alternativa C. Aqui o bocal está aberto: PA = PB, e é a garrafa que fica com pressão menor.",
    "alerta": "",
    "essencial": {
     "pede": "A ordem das pressões fora do bocal, dentro do balão e na garrafa.",
@@ -531,8 +559,8 @@
     "nota": "mesmo ar, bocal aberto"
    },
    {
-    "linha": "PB > PC",
-    "nota": "balão inflado"
+    "linha": "PB = PC + puxão da borracha",
+    "nota": "borracha parada"
    },
    {
     "linha": "PA = PB > PC",
@@ -549,7 +577,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P9b0f304a": {
   "n": "58",
@@ -842,9 +874,9 @@
    "resposta": "Alternativa B — EI = EIII e EII > EIII: os campos no centro do paralelogramo e do quadrado são iguais (nulos), e o do triângulo é maior.",
    "checagem": "Caso extremo no triângulo: aproxime muito os dois vértices da base, deixando o triângulo bem alto. As duas cargas da base passam a agir quase como uma carga 2Q, e o centro geométrico fica a 1/3 da altura, mais perto da base: o campo de 2Q ali, a 1/3 da altura, vence o de Q, a 2/3 da altura. O campo resultante não é zero.",
    "erradas": {
-    "A": "A sai de tratar o triângulo isósceles como equilátero: só no equilátero os três campos, a 120° um do outro, se anulam no centro.",
-    "C": "C não confere: no paralelogramo, os vértices opostos estão à mesma distância do centro, então E_I = 0 = E_III, e não E_I > E_III.",
-    "D": "D não confere: E_I e E_III são ambos nulos, então E_I < E_III é impossível, e E_II não é zero no isósceles da figura."
+    "A": "Sai de tratar o triângulo isósceles como equilátero: só no equilátero os três campos, a 120° um do outro, se anulam no centro.",
+    "C": "Não confere: no paralelogramo, os vértices opostos estão à mesma distância do centro, então E_I = 0 = E_III, e não E_I > E_III.",
+    "D": "Não confere: E_I e E_III são ambos nulos, então E_I < E_III é impossível, e E_II não é zero no isósceles da figura."
    },
    "armadilha": "Achar que só o quadrado tem campo nulo no centro: o paralelogramo inclinado também tem, porque as diagonais se cortam no meio.",
    "alerta": "A resposta depende de o triângulo II ser isósceles e não equilátero, como diz o enunciado e como a figura mostra (altura maior que a de um equilátero). Se ele fosse equilátero, o campo no centro também seria nulo.",

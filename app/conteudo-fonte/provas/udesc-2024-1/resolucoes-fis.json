@@ -139,26 +139,26 @@
    "passos": [
     {
      "faz": "Escreva a massa total",
-     "conta": "M + M/5 = 6M/5",
-     "porque": "O módulo traseiro tem um quinto da massa da parte dianteira.",
+     "conta": "m_total = M + M/5 → m_total = 6M/5",
+     "porque": "M é a massa da parte dianteira. O enunciado diz que o módulo traseiro tem um quinto dela: M/5.",
      "tipo": "calcular"
     },
     {
      "faz": "Conserve a quantidade de movimento",
-     "conta": "(6M/5) × v = M × v nova + (M/5) × 0",
-     "porque": "O módulo traseiro fica com velocidade zero.",
+     "conta": "(6M/5) × v = M × v' + (M/5) × 0",
+     "porque": "Quantidade de movimento é massa vezes velocidade. A explosão só tem forças internas ao foguete, então o total não muda. Antes, tudo anda a v; depois, a dianteira anda a v' e o módulo traseiro para (velocidade 0).",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva",
-     "conta": "v nova = 6v/5 = 1,2 × v",
-     "porque": "M se cancela.",
+     "faz": "Isole v'",
+     "conta": "(6M/5) × v = M × v' → v' = 6v/5 → v' = 1,2 × v",
+     "porque": "A parcela do módulo parado vale zero, e o M aparece dos dois lados e se cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "aumento de 20% → alternativa B",
-     "porque": "1,2 vez a velocidade original.",
+     "faz": "Calcule o aumento",
+     "conta": "aumento = (v' − v)/v → aumento = (1,2 × v − v)/v → aumento = 0,2 = 20%",
+     "porque": "Aumento percentual é o ganho de velocidade dividido pela velocidade inicial v. O v se cancela: 1,2 − 1 = 0,2. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -166,11 +166,11 @@
    "checagem": "Com números: M = 5 t, m = 1 t, v = 100 m/s. Antes: 6 × 100 = 600; depois: 5 × v nova = 600 → v nova = 120 m/s, 20% a mais.",
    "erradas": {
     "A": "Quem marca A toma o módulo traseiro como um quinto da massa total: 5m × v = 4m × v', e a velocidade nova v' = 1,25v. O enunciado diz um quinto da parte dianteira: massa total 6M/5.",
-    "C": "50% não confere: exigiria módulo traseiro com metade da massa da parte dianteira; ele tem 1/5.",
-    "D": "75% não confere: exigiria módulo traseiro com 3/4 da massa da parte dianteira; ele tem 1/5.",
+    "C": "Não confere: 50% exigiria um módulo traseiro com metade da massa da parte dianteira. O enunciado dá 1/5, e o ganho é igual a essa fração: 20%.",
+    "D": "Não confere: 75% exigiria um módulo traseiro com 3/4 da massa da parte dianteira. O enunciado dá 1/5, e o ganho é igual a essa fração: 20%.",
     "E": "Quem marca E conserva a energia cinética: (6M/5)v² = M·v'², com v' a velocidade nova; v' ≈ 1,095v, cerca de 10%. Numa explosão a energia cinética muda; o que se conserva é a quantidade de movimento."
    },
-   "armadilha": "Tomar um quinto como fração da massa total: o enunciado diz um quinto da massa da parte dianteira.",
+   "armadilha": "Tomar um quinto como fração da massa total dá v' = 1,25 × v e leva à alternativa A. O enunciado diz um quinto da massa da parte dianteira.",
    "alerta": "",
    "essencial": {
     "pede": "O aumento percentual da velocidade da parte dianteira.",
@@ -186,7 +186,7 @@
   ],
   "quadro": [
    {
-    "linha": "m(total) = M + M/5 = 6M/5",
+    "linha": "m_total = 6M/5",
     "nota": "soma as massas"
    },
    {
@@ -194,19 +194,15 @@
     "nota": "conserva a quantidade de movimento"
    },
    {
-    "linha": "(6M/5) × v = M × v'",
-    "nota": "módulo traseiro para"
-   },
-   {
     "linha": "v' = 6v/5",
-    "nota": "divide por M"
+    "nota": "cancela M"
    },
    {
     "linha": "v' = 1,2 × v",
-    "nota": "escreve em decimal"
+    "nota": "em decimal"
    },
    {
-    "linha": "aumento = 1,2 − 1 = 0,2 = 20%",
+    "linha": "aumento = 0,2 = 20%",
     "nota": "compara com v"
    }
   ],
@@ -220,7 +216,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc1f4ce63": {
   "n": "53",
@@ -249,39 +248,45 @@
    "pista": "O satélite B está mais perto da Terra. Para ele, aceleração, velocidade e período são maiores ou menores que os de A?",
    "passos": [
     {
-     "faz": "Julgue I e III",
-     "conta": "B mais próximo → aceleração maior (I) e velocidade maior (III)",
-     "porque": "Ambas crescem quando o raio diminui. Verdadeiras.",
+     "faz": "Compare os raios das órbitas",
+     "conta": "rB < rA",
+     "porque": "r é a distância ao centro da Terra. B está a uma altura menor, então o raio dele é menor.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Julgue a I",
+     "conta": "a = G × M/r² | aB > aA: I verdadeira",
+     "porque": "A aceleração centrípeta (para o centro) é a da gravidade: a força G × M × m/r² dividida pela massa m do satélite. M é a massa da Terra. Com r menor embaixo, a é maior.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue II e V",
-     "conta": "altura fixa → velocidade radial nula (II) | movimento circular → direções mudam (V)",
-     "porque": "Verdadeiras.",
+     "faz": "Julgue a III",
+     "conta": "v²/r = G × M/r² → v² = G × M/r | vB > vA: III verdadeira",
+     "porque": "v²/r é a aceleração de quem faz curva, igual à do passo anterior. De novo, r menor embaixo dá v maior.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue IV",
-     "conta": "B mais próximo → período menor",
-     "porque": "A afirmativa diz 'maior'. Falsa.",
+     "faz": "Julgue a IV",
+     "conta": "T = 2π × r/v | TB < TA: IV falsa",
+     "porque": "T é o tempo de uma volta: caminho 2π × r dividido pela velocidade. B tem caminho menor e é mais rápido: gasta menos tempo, não mais.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conclua",
-     "conta": "verdadeiras: I, II, III e V → alternativa E",
-     "porque": "É a combinação da alternativa E.",
+     "faz": "Julgue II e V",
+     "conta": "r constante: velocidade radial = 0 | v e a mudam de direção",
+     "porque": "Velocidade radial é a de se aproximar ou se afastar do centro; com altura fixa, é zero (II verdadeira). Na curva, v é sempre tangente e a aponta para o centro: as setas giram (V verdadeira). Certas: I, II, III e V, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — somente as afirmativas I, II, III e V são verdadeiras.",
    "checagem": "Exemplo: a Estação Espacial (400 km de altitude) dá uma volta em cerca de 1,5 h, e um satélite geoestacionário (36 000 km) leva 24 h. O mais baixo tem período menor: IV é falsa.",
    "erradas": {
-    "A": "A IV é falsa: o satélite mais baixo completa a volta em menos tempo.",
-    "B": "Deixa de fora a V, que é verdadeira: velocidade e aceleração mudam de direção ao longo da órbita.",
-    "C": "Deixa de fora I e II, que são verdadeiras.",
-    "D": "Inclui a IV, que é falsa, e deixa de fora I, II e V, verdadeiras."
+    "A": "Quem marca A aceita a IV: órbita mais baixa, mais tempo. É o contrário: B tem caminho menor e anda mais depressa, então dá a volta em menos tempo.",
+    "B": "Quem marca B lê \"velocidade constante\" no enunciado e julga a V falsa. Só o valor é constante; a direção da velocidade e a da aceleração mudam o tempo todo na curva.",
+    "C": "Quem marca C reconhece III e V, mas não a I (a = G × M/r² é maior com r menor) nem a II: com altura fixa, o satélite não se aproxima nem se afasta do centro, e a velocidade radial é zero.",
+    "D": "Quem marca D pensa que o mais rápido também demora mais. T = 2π × r/v: B tem r menor e v maior, então T é menor. E faltam I, II e V, verdadeiras."
    },
-   "armadilha": "Achar que velocidade constante em módulo significa velocidade constante como vetor: a direção muda sempre.",
+   "armadilha": "\"Velocidades constantes\" vale só para o valor. Quem acha que a direção também não muda julga a V falsa e marca a B.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre os satélites A e B são verdadeiras.",
@@ -301,24 +306,36 @@
     "nota": "B está mais baixo"
    },
    {
-    "linha": "a = G × M/r² → aB > aA",
-    "nota": "I verdadeira"
+    "linha": "a = G × M/r²",
+    "nota": "gravidade/massa"
    },
    {
-    "linha": "v = √(G × M/r) → vB > vA",
-    "nota": "III verdadeira"
+    "linha": "aB > aA: I verdadeira",
+    "nota": "r menor"
    },
    {
-    "linha": "r constante → v radial = 0",
-    "nota": "II verdadeira"
+    "linha": "v²/r = G × M/r² → v² = G × M/r",
+    "nota": "aceleração na curva"
    },
    {
-    "linha": "T² ∝ r³ → TB < TA",
-    "nota": "IV falsa"
+    "linha": "vB > vA: III verdadeira",
+    "nota": "r menor"
    },
    {
-    "linha": "movimento circular → direção de v e de a muda",
-    "nota": "V verdadeira"
+    "linha": "T = 2π × r/v",
+    "nota": "tempo de uma volta"
+   },
+   {
+    "linha": "TB < TA: IV falsa",
+    "nota": "B é mais rápido"
+   },
+   {
+    "linha": "r constante: velocidade radial = 0",
+    "nota": "altura fixa"
+   },
+   {
+    "linha": "v e a mudam de direção",
+    "nota": "movimento circular"
    }
   ],
   "visual": null,
@@ -331,7 +348,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdb47aeaa": {
   "n": "55",
@@ -369,26 +389,26 @@
    "passos": [
     {
      "faz": "Escreva o empuxo",
-     "conta": "E = d × (V/2) × g = dVg/2",
-     "porque": "Só metade do volume está imersa.",
+     "conta": "E = d × V(imerso) × g | E = d × V/2 × g = dVg/2",
+     "porque": "Empuxo (E) é a força do líquido para cima, igual ao peso do líquido deslocado: densidade vezes volume dá a massa, e vezes g dá o peso. Só metade do bloco está imersa: V(imerso) = V/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o equilíbrio",
      "conta": "k × x + dVg/2 = mg",
-     "porque": "Mola e empuxo para cima; peso para baixo.",
-     "tipo": "comparar"
+     "porque": "O bloco está parado: as forças para cima somam o peso mg. Uma delas é o empuxo. A outra é a da mola, k × x (lei de Hooke): quanto maior a deformação x, maior a força; k é a constante da mola.",
+     "tipo": "localizar"
     },
     {
      "faz": "Isole x",
-     "conta": "x = (mg − dVg/2)/k = (2mg − dVg)/(2k)",
-     "porque": "Multiplicando numerador e denominador por 2.",
+     "conta": "k × x = mg − dVg/2 → x = (mg − dVg/2)/k",
+     "porque": "O empuxo passa subtraindo e o k passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "(2mg − dVg)/(2k) → alternativa E",
-     "porque": "Deformação da mola.",
+     "faz": "Tire a fração de cima",
+     "conta": "x = (2mg − dVg)/(2k)",
+     "porque": "Multiplique em cima e embaixo por 2 para ficar como nas alternativas. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -396,11 +416,11 @@
    "checagem": "Casos-limite: sem líquido (d = 0), x = 2mg/(2k) = mg/k, a mola segura o peso todo. Se o bloco flutuasse sozinho com metade imersa (dVg/2 = mg), x = 0: a mola não precisaria fazer força. A fórmula dá os dois resultados.",
    "erradas": {
     "A": "(mg − dVg)/k calcula o empuxo com o volume inteiro V, mas só V/2 está imerso.",
-    "B": "(mg − 2dVg)/k dobra o empuxo em vez de dividir por 2.",
-    "C": "(2mg + dVg)/(2k) soma o empuxo ao peso, como se o líquido puxasse o bloco para baixo.",
-    "D": "(mg + dVg)/k soma o empuxo ao peso e ainda usa o volume inteiro."
+    "B": "Quem marca B vê o 2 da metade e multiplica em vez de dividir: 2dVg. Metade do volume dá metade do empuxo, dVg/2.",
+    "C": "Quem marca C acerta o V/2, mas soma o empuxo ao peso. O líquido empurra o bloco para cima e alivia a mola: o sinal é de menos.",
+    "D": "Quem marca D comete dois enganos: soma o empuxo ao peso, em vez de subtrair, e usa o volume inteiro V, em vez de V/2."
    },
-   "armadilha": "O V da resposta é o volume total do bloco; o empuxo usa só a metade imersa, e daí vem o 2 do denominador.",
+   "armadilha": "Usar o volume inteiro no empuxo e marcar A, (mg − dVg)/k. Só metade do bloco está no líquido.",
    "alerta": "",
    "essencial": {
     "pede": "A deformação x da mola.",
@@ -416,24 +436,24 @@
   ],
   "quadro": [
    {
-    "linha": "E = d × (V/2) × g = dVg/2",
-    "nota": "empuxo com V/2 imerso"
+    "linha": "E = d × V(imerso) × g",
+    "nota": "peso do líquido deslocado"
+   },
+   {
+    "linha": "E = d × V/2 × g = dVg/2",
+    "nota": "só V/2 imerso"
    },
    {
     "linha": "k × x + dVg/2 = mg",
-    "nota": "equilíbrio"
-   },
-   {
-    "linha": "k × x = mg − dVg/2",
-    "nota": "passa o empuxo"
+    "nota": "para cima = para baixo"
    },
    {
     "linha": "x = (mg − dVg/2)/k",
-    "nota": "divide por k"
+    "nota": "isola x"
    },
    {
     "linha": "x = (2mg − dVg)/(2k)",
-    "nota": "multiplica por 2/2"
+    "nota": "deformação da mola"
    }
   ],
   "visual": null,
@@ -446,7 +466,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7a1aca1d": {
   "n": "61",
@@ -1154,39 +1177,33 @@
    "pista": "No ângulo θe o bloco ainda não deslizou: que equilíbrio vale ali, e quanto vale o atrito nesse instante?",
    "passos": [
     {
-     "faz": "Escreva a normal no plano inclinado",
-     "conta": "N = m · g · cos θe",
-     "porque": "Perpendicular ao plano não há movimento: a normal equilibra só a componente m · g · cos θe do peso.",
+     "faz": "Equilibre as forças perpendiculares ao plano",
+     "conta": "N = m × g × cos θe",
+     "porque": "N, a normal, é a força com que o plano apoia o bloco. Ela só equilibra a parte do peso (m × g) que aperta o bloco no plano: com o ângulo medido a partir da horizontal, peso × cosseno.",
      "tipo": "calcular"
     },
     {
-     "faz": "Atrito máximo igual à componente do peso",
-     "conta": "μe · N = m · g · sen θe",
-     "porque": "Em θe o bloco está prestes a deslizar: o atrito estático chegou ao teto μe · N e ainda equilibra a componente ao longo do plano.",
+     "faz": "Equilibre as forças ao longo do plano",
+     "conta": "μe × N = m × g × sen θe",
+     "porque": "A parte do peso ao longo do plano, peso × seno, puxa para baixo; o atrito segura. Prestes a deslizar, o atrito estático está no máximo: μe (coeficiente) × N.",
      "tipo": "calcular"
     },
     {
-     "faz": "Substitua N e isole μe",
-     "conta": "μe · m · g · cos θe = m · g · sen θe → μe = sen θe/cos θe = tan θe",
-     "porque": "m · g cancela e o cos θe que multiplica μe passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue a relação à alternativa",
-     "conta": "μe = tan θe → alternativa A",
-     "porque": "Basta medir o ângulo de início do deslizamento para conhecer μe.",
+     "faz": "Troque N e isole μe",
+     "conta": "μe × m × g × cos θe = m × g × sen θe → μe × cos θe = sen θe → μe = (sen θe)/(cos θe) = tan θe",
+     "porque": "m × g está dos dois lados e se cancela; cos θe passa dividindo. Seno/cosseno é a tangente. Alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — μe = tan θe.",
    "checagem": "Ordem de grandeza: para θe = 45°, tan 45° = 1, e μe = 1 significa atrito máximo igual à normal; nesse ângulo as duas componentes do peso são iguais, então fecha. Para ângulos pequenos, μe pequeno: superfície lisa escorrega cedo.",
    "erradas": {
-    "B": "Sai de trocar seno e cosseno nas componentes do peso: μe · m · g · sen θe = m · g · cos θe dá cot θe. A componente ao longo do plano é a do seno.",
-    "C": "Sai de igualar o atrito máximo ao peso inteiro: μe · m · g · cos θe = m · g dá 1/cos θe = sec θe. O atrito equilibra só m · g · sen θe.",
-    "D": "Sai de trocar as componentes e ainda igualar ao peso inteiro: μe · m · g · sen θe = m · g dá 1/sen θe = csc θe.",
-    "E": "Sai de pôr a normal igual ao peso e o cosseno ao longo do plano: μe · mg = mg · cos θe. Ao longo do plano vale o seno."
+    "B": "Sai de trocar seno e cosseno nas componentes do peso: μe × m × g × sen θe = m × g × cos θe dá cot θe. A componente ao longo do plano é a do seno.",
+    "C": "Sai de igualar o atrito máximo ao peso inteiro: μe × m × g × cos θe = m × g dá 1/cos θe = sec θe. O atrito equilibra só m × g × sen θe.",
+    "D": "Sai de trocar as componentes e ainda igualar ao peso inteiro: μe × m × g × sen θe = m × g dá 1/sen θe = csc θe.",
+    "E": "Sai de pôr a normal igual ao peso e o cosseno ao longo do plano: μe × mg = mg × cos θe. Ao longo do plano vale o seno."
    },
-   "armadilha": "Trocar seno e cosseno nas componentes do peso: ao longo do plano é sen θ, perpendicular é cos θ.",
+   "armadilha": "Trocar seno e cosseno nas partes do peso e marcar B (cot θe). Ao longo do plano é o seno; perpendicular a ele, o cosseno.",
    "alerta": "",
    "essencial": {
     "pede": "O coeficiente de atrito estático em função do ângulo θe em que o bloco começa a deslizar.",
@@ -1202,20 +1219,16 @@
   ],
   "quadro": [
    {
-    "linha": "N = m · g · cos θe",
-    "nota": "equilíbrio perpendicular"
+    "linha": "N = m × g × cos θe",
+    "nota": "apoio do plano"
    },
    {
-    "linha": "μe · N = m · g · sen θe",
-    "nota": "atrito no máximo"
+    "linha": "μe × N = m × g × sen θe",
+    "nota": "atrito máximo segura o bloco"
    },
    {
-    "linha": "μe · m · g · cos θe = m · g · sen θe",
-    "nota": "substituir N"
-   },
-   {
-    "linha": "μe = sen θe/cos θe = tan θe",
-    "nota": "m · g cancela"
+    "linha": "μe × m × g × cos θe = m × g × sen θe → μe × cos θe = sen θe → μe = (sen θe)/(cos θe) = tan θe",
+    "nota": "m × g cancela"
    }
   ],
   "visual": null,
@@ -1228,7 +1241,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa10c738c": {
   "n": "59",
@@ -1390,44 +1406,44 @@
    "passos": [
     {
      "faz": "Ache a velocidade no início do trecho final",
-     "conta": "2 = v₀ · 0,1 + (10 × 0,1²)/2 → 2 = 0,1 · v₀ + 0,05 → v₀ = 1,95/0,1 = 19,5 m/s",
-     "porque": "No trecho de 2 m o vaso já entra com velocidade e continua acelerando; a função horária com t = 0,1 s dá essa velocidade de entrada.",
+     "conta": "d = v₀ × t + (g × t²)/2 | 2 = v₀ × 0,1 + (10 × 0,1²)/2 → 2 = 0,1 × v₀ + 0,05 → 0,1 × v₀ = 1,95 → v₀ = 1,95/0,1 → v₀ = 19,5 m/s",
+     "porque": "Na queda, a distância d é o que o vaso andaria sem acelerar (v₀ × t) mais o ganho da gravidade, (g × t²)/2. Os últimos d = 2 m duram t = 0,1 s (enunciado) e g = 10 m/s² (gravidade; o enunciado não dá, a prova usa esse valor). v₀ é a velocidade ao entrar nesse trecho.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a altura caída até ali",
-     "conta": "19,5² = 2 × 10 × h₁ → h₁ = 380,25/20 ≈ 19 m",
-     "porque": "Do repouso até 19,5 m/s não há tempo no enunciado: Torricelli resolve.",
+     "conta": "v₀² = 2 × g × h₁ → h₁ = v₀²/(2 × g) | h₁ = 19,5²/(2 × 10) → h₁ = 380,25/20 → h₁ ≈ 19 m",
+     "porque": "Torricelli liga velocidade e distância sem usar o tempo, que aqui não foi dado. O vaso partiu do repouso e chegou a v₀ = 19,5 m/s; h₁ é o que ele caiu até ali.",
      "tipo": "calcular"
     },
     {
      "faz": "Some o trecho final",
-     "conta": "H = 19 + 2 = 21 m",
-     "porque": "A queda total é o que caiu antes da câmera mais os 2 m filmados.",
+     "conta": "H = h₁ + 2 → H = 19 + 2 → H = 21 m",
+     "porque": "A queda total H é o que o vaso caiu antes da filmagem (h₁) mais os 2 m filmados.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os vãos de 3 m",
-     "conta": "21/3 = 7 vãos",
-     "porque": "Cada andar acrescenta 3 m entre janelas consecutivas.",
+     "conta": "n = H/3 → n = 21/3 → n = 7 vãos",
+     "porque": "Janelas de andares seguidos ficam a 3 m uma da outra (enunciado): n é quantas vezes esses 3 m cabem na queda.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta vãos em andar",
-     "conta": "7 pavimentos = térreo + 6 andares → 6º andar",
-     "porque": "Na contagem da banca, a janela do térreo fica a 3 m do solo, a do 1º andar a 6 m, …, a do 6º andar a 21 m: os 21 m são a janela do 6º andar (ver alerta).",
+     "conta": "térreo: 3 m | 1º andar: 6 m | 6º andar: 3 + 6 × 3 = 21 m",
+     "porque": "O enunciado não diz a que altura fica a janela do térreo. A letra oficial (D) sai com a hipótese de que ela está a 3 m do solo: o 1º vão vai do solo ao térreo e os outros 6 levam ao 6º andar. Com essa janela no nível do chão, seria o 7º.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — o vaso caiu do sexto andar.",
    "checagem": "Substitua de volta: caindo 21 m, o tempo total é √(2 × 21/10) ≈ 2,05 s, e até 19 m são ≈ 1,95 s. A diferença é 0,1 s, exatamente o tempo que a câmera registrou para os últimos 2 m.",
    "erradas": {
-    "A": "Põe a janela do térreo no nível do chão, e aí 21 m seria o 7º andar. Na contagem da banca, a do térreo fica a 3 m e a do 6º andar a 21 m (ver alerta).",
-    "B": "Quem marca B para na altura caída até o início do trecho filmado, 19 m, e esquece de somar os 2 m finais: cabem 6 vãos de 3 m, o 5º andar. A altura total é 21 m.",
-    "C": "Não confere: o 4º andar fica a 15 m; os últimos 2 m levariam cerca de 0,12 s, mais que o 0,1 s filmado.",
-    "E": "Não confere: o 3º andar fica a 12 m; os últimos 2 m levariam cerca de 0,135 s, bem mais que 0,1 s."
+    "A": "7º andar sai de contar os 7 vãos (21/3) a partir de uma janela do térreo no nível do chão. O enunciado não fixa essa altura; o gabarito oficial vale com ela a 3 m do solo, e então 21 m é o 6º andar.",
+    "B": "Quem marca B para nos 19 m caídos até o início da filmagem: 19/3 ≈ 6,3, só 6 vãos completos, o térreo mais 5 andares. Faltam os 2 m filmados: 21 m, 7 vãos.",
+    "C": "Quem marca C tira os 2 m filmados em vez de somar: 19 − 2 = 17 m, e 17/3 ≈ 5,7, só 5 vãos completos, o térreo mais 4 andares. Os 2 m se somam: 19 + 2 = 21 m, 7 vãos.",
+    "E": "Não confere: com a janela do térreo a 3 m, a do 3º andar fica a 3 + 3 × 3 = 12 m, e os últimos 2 m levariam cerca de 0,135 s, bem mais que 0,1 s."
    },
-   "armadilha": "Tratar 2 m em 0,1 s como se o vaso começasse do repouso nesse trecho: ele já entra a 19,5 m/s.",
+   "armadilha": "Marcar B: 19 m é só a queda até o início da filmagem. Faltam os 2 m filmados, que levam a 21 m.",
    "alerta": "A conta não está em disputa (H ≈ 21 m, 7 vãos de 3 m), mas a contagem dos andares depende de convenção que o enunciado não fixa. Na contagem da banca, a janela do térreo fica a 3 m do solo, a do 1º andar a 6 m, …, a do 6º andar a 21 m. Pondo a janela do térreo no nível do chão, 21 m seria o 7º andar (A). O gabarito pós-recursos manteve D. Vale o gabarito oficial.",
    "essencial": {
     "pede": "De que andar caiu um vaso que percorre os últimos 2 m em 0,1 s, com janelas a cada 3 m.",
@@ -1443,24 +1459,36 @@
   ],
   "quadro": [
    {
-    "linha": "2 = v₀ · 0,1 + (10 × 0,1²)/2",
+    "linha": "d = v₀ × t + (g × t²)/2",
+    "nota": "d: trecho; v₀: velocidade ao entrar nele"
+   },
+   {
+    "linha": "2 = v₀ × 0,1 + (10 × 0,1²)/2 → 2 = 0,1 × v₀ + 0,05 → 0,1 × v₀ = 1,95 → v₀ = 1,95/0,1 → v₀ = 19,5 m/s",
     "nota": "trecho final: 2 m em 0,1 s"
    },
    {
-    "linha": "2 − 0,05 = 0,1 · v₀ → v₀ = 1,95/0,1 = 19,5 m/s",
-    "nota": "o 0,05 passa subtraindo; o 0,1 passa dividindo"
+    "linha": "v₀² = 2 × g × h₁ → h₁ = v₀²/(2 × g)",
+    "nota": "Torricelli, a partir do repouso"
    },
    {
-    "linha": "h₁ = 19,5²/(2 × 10) = 380,25/20 ≈ 19 m",
-    "nota": "Torricelli desde o repouso"
+    "linha": "h₁ = 19,5²/(2 × 10) → h₁ = 380,25/20 → h₁ ≈ 19 m",
+    "nota": "queda antes da filmagem"
    },
    {
-    "linha": "H = 19 + 2 = 21 m",
+    "linha": "H = h₁ + 2 → H = 19 + 2 → H = 21 m",
     "nota": "soma o trecho filmado"
    },
    {
-    "linha": "21/3 = 7 pavimentos → térreo + 6 andares",
-    "nota": "6º andar: alternativa D"
+    "linha": "n = H/3 → n = 21/3 → n = 7 vãos",
+    "nota": "n: número de vãos de 3 m"
+   },
+   {
+    "linha": "térreo: 3 m",
+    "nota": "hipótese: janela do térreo a 3 m do solo"
+   },
+   {
+    "linha": "6º andar: 3 + 6 × 3 = 21 m",
+    "nota": "3 m do térreo mais 6 vãos"
    }
   ],
   "visual": null,
@@ -1482,6 +1510,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-pend-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

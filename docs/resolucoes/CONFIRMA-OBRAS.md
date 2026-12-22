@@ -23,7 +23,7 @@ baixa, marca a obra), mas um palpite não atendido vai ao ar **com cara de fato*
    pelo critério do próprio texto do print. Fato sem certeza não entra — nem nas `erradas`.
 5. Devolve a lista do que confirmou (com a fonte) e do que não confirmou (com o que fez no lugar).
 
-**Dois cuidados que a prática mostrou:**
+**Cuidados que a prática mostrou:**
 - Em questão cujo print traz só o comando e as alternativas, a resolução tem de avisar o aluno, com
   todas as letras, que o dado vem da obra e não da prova — senão ele procura no print o que não está
   lá e conclui que entendeu errado.

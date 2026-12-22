@@ -37,27 +37,27 @@
    "pista": "Meça a altura de B e a de A em relação ao centro C.",
    "passos": [
     {
+     "faz": "Ligue energia cinética e altura",
+     "conta": "|∆Ec| = m × g × ∆h",
+     "porque": "Sem atrito nem ar, o que a esfera perde de energia do movimento (cinética, Ec) ao subir de A a B ela ganha de energia da altura (potencial). ∆ é variação; as barras pedem o valor sem sinal.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Ache a altura de B acima do centro",
-     "conta": "h_B = R × sen 45° = R√2/2",
-     "porque": "B está a uma distância R de C, numa linha que faz 45° com a horizontal.",
+     "conta": "sen 45° = altura/R → altura = R × sen 45° → altura = R√2/2",
+     "porque": "No triângulo de C até B, R é a hipotenusa, e a altura é o lado oposto aos 45° da figura. Seno é oposto dividido por hipotenusa. sen 45° = √2/2 é valor de tabela (ângulo notável).",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a altura de A abaixo do centro",
-     "conta": "h_A = R × sen 45° = R√2/2 (abaixo)",
-     "porque": "A está na mesma linha, do outro lado de C: o segmento AB é um diâmetro.",
+     "faz": "Ache o desnível entre A e B",
+     "conta": "∆h = R√2/2 + R√2/2 → ∆h = R√2",
+     "porque": "A está na mesma linha, do outro lado de C: fica essa mesma distância abaixo do centro. Some as duas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as duas alturas",
-     "conta": "Δh = R√2/2 + R√2/2 = R√2",
-     "porque": "Uma altura fica acima do centro e a outra abaixo, então a diferença entre A e B é a soma.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Converta em energia cinética",
-     "conta": "|ΔEc| = m × g × R√2",
-     "porque": "A energia mecânica se conserva: a cinética perdida na subida de A até B é a potencial ganha.",
+     "faz": "Substitua",
+     "conta": "|∆Ec| = m × g × R√2",
+     "porque": "Troque ∆h por R√2 na primeira expressão. Alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -65,11 +65,11 @@
    "checagem": "Teste de limite: se o diâmetro AB fosse vertical (90°), Δh seria 2R; se fosse horizontal (0°), Δh seria 0. A 45°, Δh = 2R × sen 45° = R√2 ≈ 1,41R, entre 0 e 2R, como deve ser.",
    "erradas": {
     "A": "Quem marca A divide o diâmetro AB = 2R por sen 45° em vez de multiplicar: 2R/(√2/2) = 2√2 R. Mas AB é a hipotenusa: a altura é 2R × sen 45° = R√2.",
-    "B": "Não confere: daria Δh = 4√2 R ≈ 5,7R, quase três vezes o diâmetro do loop.",
-    "D": "Não confere: Δh = R√2/4 ≈ 0,35R, menor até que a altura de B sobre o centro (R√2/2 ≈ 0,71R).",
+    "B": "4 × m × g × R√2 não confere: pediria um desnível de 4R√2 ≈ 5,7R, e o loop inteiro tem altura 2R. O desnível de A a B é R√2 ≈ 1,4R.",
+    "D": "Quem marca D usa só a altura de B sobre o centro, R√2/2, e ainda põe o 1/2 da energia cinética: dá R√2/4. Faltou a parte de A, e m × g × ∆h não tem 1/2.",
     "E": "Sai de usar só a altura de B sobre o centro, R√2/2, esquecendo que A está a mesma distância abaixo do centro."
    },
-   "armadilha": "Medir só a altura de B acima do centro e esquecer que A fica abaixo dele: a diferença de altura é o dobro.",
+   "armadilha": "Medir só a altura de B acima do centro, R√2/2, e marcar a E. A fica a mesma distância abaixo do centro: o desnível é o dobro.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo da variação de energia cinética entre A e B, sem atrito.",
@@ -85,20 +85,20 @@
   ],
   "quadro": [
    {
-    "linha": "h_B = R × sen 45° = R√2/2",
+    "linha": "|∆Ec| = m × g × ∆h",
+    "nota": "cinética perdida = altura ganha"
+   },
+   {
+    "linha": "sen 45° = altura/R → altura = R × sen 45° → altura = R√2/2",
     "nota": "B acima de C"
    },
    {
-    "linha": "h_A = R√2/2 abaixo de C",
-    "nota": "A abaixo de C"
+    "linha": "∆h = R√2/2 + R√2/2 → ∆h = R√2",
+    "nota": "abaixo + acima do centro"
    },
    {
-    "linha": "Δh = R√2/2 + R√2/2 = R√2",
-    "nota": "soma das alturas"
-   },
-   {
-    "linha": "|ΔEc| = m × g × Δh = m × g × R√2",
-    "nota": "conservação da energia"
+    "linha": "|∆Ec| = m × g × R√2",
+    "nota": "variação da energia cinética"
    }
   ],
   "visual": null,
@@ -111,7 +111,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Peba14f2d": {
   "n": "37",

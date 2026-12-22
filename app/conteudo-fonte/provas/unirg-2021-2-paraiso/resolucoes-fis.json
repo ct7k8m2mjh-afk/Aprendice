@@ -59,7 +59,7 @@
    "checagem": "Em eV: 3,0 × 10⁻¹⁹/1,6 × 10⁻¹⁹ ≈ 1,9 eV, valor típico da luz vermelha (1240/660 ≈ 1,88 eV).",
    "erradas": {
     "A": "Sai de multiplicar h por λ em vez de dividir e esquecer c: 6,6 × 10⁻³⁴ × 6,6 × 10⁻⁷ ≈ 4,4 × 10⁻⁴⁰.",
-    "B": "B sai de multiplicar por λ em vez de dividir: 6,6 × 10⁻³⁴ × 3,0 × 10⁸ × 6,6 × 10⁻⁷ ≈ 1,3 × 10⁻³¹ J. A energia é (h × c)/λ: λ fica embaixo.",
+    "B": "Sai de multiplicar por λ em vez de dividir: 6,6 × 10⁻³⁴ × 3,0 × 10⁸ × 6,6 × 10⁻⁷ ≈ 1,3 × 10⁻³¹ J. A energia é (h × c)/λ: λ fica embaixo.",
     "C": "Não confere: 2,2 × 10⁻²⁶ J não sai de (h × c)/λ; nem h × c sem dividir por λ (6,6 × 10⁻³⁴ × 3 × 10⁸ ≈ 2,0 × 10⁻²⁵) dá esse valor."
    },
    "armadilha": "Multiplicar por λ em vez de dividir: 6,6 × 10⁻³⁴ × 3,0 × 10⁸ × 6,6 × 10⁻⁷ ≈ 1,3 × 10⁻³¹ J leva a B. λ fica embaixo, dividindo.",
@@ -148,43 +148,43 @@
    "passos": [
     {
      "faz": "Converta a velocidade",
-     "conta": "252/3,6 = 70 m/s",
-     "porque": "O tempo está em segundos; a velocidade precisa estar em m/s para a aceleração sair em m/s².",
+     "conta": "v = 252/3,6 = 70 m/s",
+     "porque": "1 m/s é 3,6 km/h: divida por 3,6. O tempo está em segundos, então a velocidade tem de estar em m/s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a aceleração",
-     "conta": "a = 70/28 = 2,5 m/s²",
-     "porque": "Parte do repouso, então Δv = 70 m/s em 28 s.",
+     "faz": "Calcule a aceleração média",
+     "conta": "a = Δv/Δt = (70 − 0)/28 = 2,5 m/s²",
+     "porque": "Aceleração é a variação da velocidade, Δv, dividida pelo tempo, Δt. O avião parte do repouso (0) e leva 28,0 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta a massa",
-     "conta": "100 t = 100 000 kg",
-     "porque": "Newton é kg × m/s².",
+     "conta": "m = 100 × 1 000 = 100 000 kg",
+     "porque": "O texto fala em mais de 100 toneladas; a conta usa 100. Uma tonelada tem 1 000 kg, e o newton pede quilograma.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a 2ª lei",
-     "conta": "F = 100 000 × 2,5 = 250 000 N = 250 kN",
-     "porque": "A resultante média é massa vezes aceleração média.",
+     "conta": "F = m × a = 100 000 × 2,5 = 250 000 N",
+     "porque": "2ª lei de Newton: a força resultante é massa vezes aceleração.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "250 kN",
-     "porque": "É a alternativa B.",
+     "faz": "Passe para quilonewton",
+     "conta": "F = 250 000/1 000 = 250 kN",
+     "porque": "1 kN são 1 000 N. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 250 kN.",
    "checagem": "Pelo impulso: F × Δt = m × Δv → F = 100 000 × 70/28 = 250 000 N.",
    "erradas": {
-    "A": "40,0 kN não confere: com 100 000 kg daria a = 0,4 m/s², e em 28 s o avião chegaria só a 11,2 m/s, cerca de 40 km/h.",
-    "C": "900 kN sai de não converter km/h: 252/28 = 9 e 100 000 × 9 = 900 000 N.",
-    "D": "196 kN não confere: exigiria a = 1,96 m/s², e em 28 s o avião chegaria a cerca de 198 km/h, não a 252 km/h."
+    "A": "Quem marca A divide a massa pela aceleração: 100/2,5 = 40. Força é massa vezes aceleração: 100 000 × 2,5 = 250 000 N.",
+    "C": "Quem marca C não converte km/h: 252/28 = 9 e 100 000 × 9 = 900 000 N, ou 900 kN. Em m/s, a velocidade é 252/3,6 = 70.",
+    "D": "196 kN não confere: exigiria a = 1,96 m/s², e a aceleração é 70/28 = 2,5. O 196 aparece em 70 × 28 = 1 960, para quem multiplica velocidade e tempo em vez de dividir."
    },
-   "armadilha": "Dividir 252 por 28 sem converter km/h para m/s.",
+   "armadilha": "Dividir 252 por 28 sem converter km/h em m/s, achar 900 kN e marcar C.",
    "alerta": "O texto diz \"mais de 100 toneladas\"; a banca usa 100 t como a massa da carga.",
    "essencial": {
     "pede": "a força resultante média sobre 100 t de carga na decolagem",
@@ -200,20 +200,24 @@
   ],
   "quadro": [
    {
-    "linha": "252/3,6 = 70",
-    "nota": "m/s"
+    "linha": "v = 252/3,6 = 70 m/s",
+    "nota": "km/h em m/s"
    },
    {
-    "linha": "a = 70/28 = 2,5",
-    "nota": "m/s²"
+    "linha": "a = Δv/Δt = (70 − 0)/28 = 2,5 m/s²",
+    "nota": "variação da velocidade pelo tempo"
    },
    {
-    "linha": "m = 100 000",
-    "nota": "kg"
+    "linha": "m = 100 × 1 000 = 100 000 kg",
+    "nota": "toneladas em quilogramas"
    },
    {
-    "linha": "F = 100 000 × 2,5 = 250 000",
-    "nota": "N = 250 kN"
+    "linha": "F = m × a = 100 000 × 2,5 = 250 000 N",
+    "nota": "2ª lei de Newton"
+   },
+   {
+    "linha": "F = 250 000/1 000 = 250 kN",
+    "nota": "newton em quilonewton"
    }
   ],
   "visual": null,
@@ -228,6 +232,7 @@
    "lote": "fis-0048"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]
@@ -262,43 +267,37 @@
    "passos": [
     {
      "faz": "Localize o que se pede",
-     "conta": "\"outra forma\" de energia, \"após ele estar em repouso\"",
-     "porque": "A energia cinética do projétil deixou de ser movimento: pergunta-se no que ela virou.",
+     "conta": "“50% da energia cinética permanecem nele, sob outra forma”",
+     "porque": "Energia cinética é a do movimento. O projétil parou, então ela mudou de forma. A pergunta é: que forma?",
      "tipo": "localizar"
     },
     {
-     "faz": "Descarte a energia potencial",
-     "conta": "projétil desce dentro do tanque",
-     "porque": "O disparo é \"inclinado para baixo\": ele não ganha altura, então não ganha energia potencial gravitacional.",
+     "faz": "Descarte a energia da altura",
+     "conta": "disparo “de forma inclinada para baixo”",
+     "porque": "Energia potencial gravitacional aumenta quando o corpo sobe. O projétil desce, então não ganhou essa energia. Isso elimina A.",
      "tipo": "eliminar"
     },
     {
      "faz": "Descarte o ímã",
-     "conta": "chumbo não é ferromagnético",
-     "porque": "O chumbo não vira ímã permanente, e frear um projétil não cria magnetização.",
+     "conta": "projétil de chumbo",
+     "porque": "O chumbo não é ferromagnético, isto é, não vira ímã como o ferro. Isso elimina B.",
      "tipo": "eliminar"
     },
     {
      "faz": "Identifique a transformação",
      "conta": "energia cinética → energia térmica",
-     "porque": "O atrito com o líquido e a deformação do chumbo convertem o movimento em agitação das partículas: a temperatura sobe.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "energia térmica, temperatura maior",
-     "porque": "É a alternativa C.",
+     "porque": "O líquido freia o projétil por atrito, e o chumbo se deforma. As partículas dele passam a vibrar mais. Energia térmica é a energia dessa vibração: quanto maior, maior a temperatura. Alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a energia se converteu em energia térmica, aumentando a temperatura do projétil.",
    "checagem": "Situação parecida do dia a dia: a pastilha de freio de um carro esquenta ao parar o carro; a energia cinética virou energia térmica do mesmo jeito.",
    "erradas": {
-    "A": "Não confere: o disparo é para baixo, dentro do tanque; o projétil não ganha altura, então não ganha energia potencial gravitacional.",
-    "B": "Não confere: o chumbo não é material ferromagnético e não vira ímã permanente por ser freado.",
-    "D": "Não confere: movimento browniano é o movimento aleatório de partículas suspensas num fluido, não um modo de a energia sumir dentro de um sólido; a energia continua no projétil, como agitação térmica."
+    "A": "Quem marca A lembra da troca entre energia cinética e potencial. Ela ocorre quando o corpo sobe; aqui o disparo é para baixo, e o projétil não ganha altura.",
+    "B": "Quem marca B associa metal a ímã. O chumbo não é ferromagnético, e frear um projétil não o transforma em ímã permanente.",
+    "D": "Quem marca D liga \"movimento das moléculas\" a calor. Mas movimento browniano é o de partículas suspensas num líquido ou gás, não num sólido; e a energia não sumiu: ficou no chumbo como energia térmica."
    },
-   "armadilha": "Achar que a energia some quando o corpo para: ela muda de forma, e no atrito vira energia térmica.",
+   "armadilha": "Saber que o calor tem a ver com agitação das partículas e marcar a D pelo termo \"movimento browniano\". Esse nome vale para partículas suspensas em líquido ou gás; no chumbo, o que aumenta é a energia térmica (C).",
    "alerta": "",
    "essencial": {
     "pede": "em que forma está a energia que ficou no projétil parado",
@@ -314,16 +313,20 @@
   ],
   "quadro": [
    {
-    "linha": "E cinética antes > 0",
-    "nota": "projétil em movimento"
+    "linha": "“50% da energia cinética permanecem nele, sob outra forma”",
+    "nota": "trecho do enunciado"
    },
    {
-    "linha": "E cinética depois = 0",
-    "nota": "projétil parado"
+    "linha": "disparo “de forma inclinada para baixo”",
+    "nota": "elimina A"
    },
    {
-    "linha": "E cinética → E térmica",
-    "nota": "temperatura sobe"
+    "linha": "projétil de chumbo",
+    "nota": "elimina B"
+   },
+   {
+    "linha": "energia cinética → energia térmica",
+    "nota": "a temperatura do projétil sobe"
    }
   ],
   "visual": null,
@@ -336,7 +339,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0052"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe888f65f": {
   "n": "35",
@@ -513,9 +519,9 @@
    "resposta": "Alternativa A — 15,0 kV.",
    "checagem": "Faça o caminho de volta: 15,0 kV ÷ 0,12 m = 125 000 V/m = 125 kN/C, exatamente o campo do enunciado. E na ordem de grandeza, um tubo de TV com dezenas de quilovolts é compatível com as \"altas tensões\" do texto.",
    "erradas": {
-    "B": "B sai de converter 12 cm em 0,012 m (dividir por 1 000 em vez de 100): 125 000 × 0,012 = 1 500 V = 1,50 kV.",
-    "C": "C sai de dividir em vez de multiplicar: 125/0,12 ≈ 1 042, lido como 1,04 kV. Campo dividido por distância nem dá volts.",
-    "D": "D sai de ler kN/C como MN/C: 125 000 000 × 0,12 = 15 000 000 V = 15,0 MV, mil vezes o valor certo."
+    "B": "Sai de converter 12 cm em 0,012 m (dividir por 1 000 em vez de 100): 125 000 × 0,012 = 1 500 V = 1,50 kV.",
+    "C": "Sai de dividir em vez de multiplicar: 125/0,12 ≈ 1 042, lido como 1,04 kV. Campo dividido por distância nem dá volts.",
+    "D": "Sai de ler kN/C como MN/C: 125 000 000 × 0,12 = 15 000 000 V = 15,0 MV, mil vezes o valor certo."
    },
    "armadilha": "As duas conversões (k = 1 000 e cm → m dividindo por 100) decidem a letra: cada erro de prefixo muda a resposta por um fator de 10 ou de 1 000.",
    "alerta": "",

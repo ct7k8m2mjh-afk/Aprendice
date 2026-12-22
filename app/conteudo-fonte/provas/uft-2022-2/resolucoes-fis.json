@@ -49,7 +49,7 @@
    "resposta": "Alternativa D — o caminhão-cegonha precisa de dois segundos para atravessar completamente a ponte.",
    "checagem": "Divida em duas fases: em 1 s a frente chega ao fim da ponte (23 m); em mais 1 s a traseira, que estava 23 m atrás, também sai. Total: 2 s.",
    "erradas": {
-    "A": "A sai de inverter a divisão: 23/46 = 0,5 s. Tempo é distância sobre velocidade: 46/23 = 2 s.",
+    "A": "Sai de inverter a divisão: 23/46 = 0,5 s. Tempo é distância sobre velocidade: 46/23 = 2 s.",
     "B": "Sai de tratar o caminhão como ponto: 23/23 = 1 s é só a frente cruzando a ponte; a traseira ainda está sobre ela.",
     "C": "Não confere: em 1,5 s o caminhão anda 34,5 m, e a traseira ainda não saiu da ponte (precisa de 46 m)."
    },
@@ -131,37 +131,37 @@
    "passos": [
     {
      "faz": "Escreva a condição de segurança",
-     "conta": "T < 3P/4 = 0,75 P",
-     "porque": "Qualquer montagem em que um trecho tenha tensão igual a P arrebenta, porque P é maior que 0,75 P.",
+     "conta": "T < 3P/4 | 3P/4 = 0,75 P",
+     "porque": "T é a tensão, a força na corda. Tensão de ruptura é a maior que ela aguenta: o enunciado dá 3P/4, com P o peso do conjunto. Se T passar disso, a corda arrebenta.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste A, B e D",
-     "conta": "A: um trecho → T = P | B e D: polias presas na viga, um trecho chega à plataforma → T = P",
-     "porque": "Polia fixa só desvia a corda. Se um único trecho segura a plataforma, ele carrega o peso inteiro.",
+     "conta": "A, B e D: T = P",
+     "porque": "Em equilíbrio, a força para cima é igual ao peso. Nas três, um só trecho de corda segura a plataforma. Em B e D, as polias presas na viga só mudam a direção da corda. P passa de 0,75 P: arrebenta.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste C",
-     "conta": "C: dois trechos sobem da plataforma até a polia → 2T = P → T = P/2 = 0,5 P",
-     "porque": "A mesma corda passa pela polia e as duas pontas puxam a plataforma; a tensão é a mesma nos dois trechos e cada um leva metade.",
+     "conta": "T + T = P → 2T = P → T = P/2",
+     "porque": "Dois trechos chegam à plataforma, um de cada lado da polia. São a mesma corda ideal, então a tensão T é igual nos dois. Juntos, seguram P.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com a ruptura",
      "conta": "0,5 P < 0,75 P",
-     "porque": "Só em C a tensão fica abaixo da ruptura. É a configuração segura.",
+     "porque": "P/2 é 0,5 P, menos que os 0,75 P que a corda aguenta. Só a montagem C é segura: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a plataforma presa pelas duas pontas de uma corda que passa por uma polia: cada trecho suporta P/2.",
    "checagem": "Confira pela folga: em C sobra 0,75 P − 0,5 P = 0,25 P de margem em cada trecho. Nas outras, cada trecho precisaria de 1,0 P, que passa da ruptura em 0,25 P.",
    "erradas": {
-    "A": "Não confere: uma corda só, sem polia, segura a plataforma com T = P, e P > 3P/4. A corda arrebenta.",
-    "B": "Não confere: a polia presa na viga só muda a direção da corda. O trecho que chega à plataforma continua com T = P, acima de 3P/4.",
-    "D": "Não confere: as duas polias estão presas na viga, e a plataforma pende de um único trecho de corda. A tensão é P, acima de 3P/4. Mais polias não ajudam se nenhuma divide o peso."
+    "A": "Quem marca A não compara a tensão com o limite da corda. Um trecho só segura o peso inteiro, T = P, mais que os 0,75 P que a corda aguenta.",
+    "B": "Quem marca B acha que a polia já reduz a força. Presa na viga, ela só muda a direção da corda: um trecho segura a plataforma, T = P, acima de 0,75 P.",
+    "D": "Quem marca D acha que duas polias dividem o peso. As duas estão presas na viga, e um só trecho chega à plataforma: T = P, acima de 0,75 P."
    },
-   "armadilha": "Achar que qualquer polia reduz a força: polia presa só muda a direção; o que divide o peso é o número de trechos que sustentam a carga.",
+   "armadilha": "Achar que mais polias reduzem a força e marcar D. Polia presa na viga só muda a direção da corda; conte os trechos que chegam à plataforma.",
    "alerta": "",
    "essencial": {
     "pede": "Qual montagem mantém a tensão da corda abaixo de 3P/4.",
@@ -177,20 +177,32 @@
   ],
   "quadro": [
    {
-    "linha": "T máx = 3P/4 = 0,75 P",
-    "nota": "ruptura"
+    "linha": "T < 3P/4",
+    "nota": "para não arrebentar"
    },
    {
-    "linha": "A, B, D: T = P",
+    "linha": "3P/4 = 0,75 P",
+    "nota": "limite da corda"
+   },
+   {
+    "linha": "A, B e D: T = P",
     "nota": "um trecho segura tudo"
    },
    {
-    "linha": "C: 2T = P → T = P/2",
-    "nota": "dois trechos"
+    "linha": "T + T = P",
+    "nota": "dois trechos para cima"
+   },
+   {
+    "linha": "2T = P",
+    "nota": "soma dos trechos"
+   },
+   {
+    "linha": "T = P/2",
+    "nota": "metade em cada um"
    },
    {
     "linha": "0,5 P < 0,75 P",
-    "nota": "só C é seguro"
+    "nota": "só C é segura"
    }
   ],
   "visual": null,
@@ -203,7 +215,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0049"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe5d524a3": {
   "n": "53",
@@ -233,38 +248,32 @@
    "pista": "Olhe só o que entra na fórmula de U no instante em que a bola é solta. A rampa aparece em algum lugar dela?",
    "passos": [
     {
-     "faz": "Localize os dados",
-     "conta": "h = 10 m nas quatro situações",
-     "porque": "Na figura, as quatro bolas estão à mesma altura de 10 m e partem do repouso.",
+     "faz": "Leia as alturas na figura",
+     "conta": "h₁ = h₂ = h₃ = h₄ = 10 m",
+     "porque": "As quatro setas marcam 10 m do chão até a bola, no instante em que ela é solta.",
      "tipo": "localizar"
     },
     {
-     "faz": "Aplique a fórmula",
-     "conta": "U = m × g × 10 nas quatro",
-     "porque": "Mesma bola, mesmo g, mesma altura: o produto é o mesmo.",
+     "faz": "Aplique a fórmula da energia",
+     "conta": "U = m × g × h → U = m × g × 10",
+     "porque": "Energia potencial gravitacional (U) é a energia guardada por estar no alto: massa vezes gravidade (g) vezes altura. A bola é a mesma e g também: U tem o mesmo valor nos quatro casos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Descarte o caminho",
-     "conta": "forma da rampa não entra em U",
-     "porque": "A energia potencial depende da posição, não do trajeto que vem depois.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "U1 = U2 = U3 = U4",
-     "porque": "É a alternativa D.",
+     "faz": "Compare as quatro",
+     "conta": "U₁ = U₂ = U₃ = U₄",
+     "porque": "A forma da rampa não aparece na fórmula: ela só muda o caminho da descida, que vem depois. Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — U1 = U2 = U3 = U4.",
    "checagem": "Pela conservação da energia: sem atrito, as quatro bolas chegariam ao chão com a mesma velocidade, √(2 × 10 × 10) ≈ 14 m/s; isso só acontece porque partem com a mesma energia.",
    "erradas": {
-    "A": "U1 > U2 = U3 = U4 trata a queda livre como diferente das rampas; a altura é a mesma, 10 m, em todas.",
-    "B": "U1 > U2 = U3 > U4 faz a energia depender da forma da rampa; a rampa não entra em m × g × h.",
-    "C": "U1 = U2 > U3 = U4 separa rampas retas e curvas; o formato do caminho não muda a energia de partida."
+    "A": "Quem marca A acha que a bola sem rampa, por cair direto, guarda mais energia. No instante em que é solta só conta a altura, e ela é 10 m nas quatro.",
+    "B": "Quem marca B ordena as situações pela inclinação do caminho, da queda livre à rampa que termina quase deitada. O caminho não entra em U = m × g × h; a altura é a mesma.",
+    "C": "Quem marca C acha que rampa curva guarda menos energia que caminho reto. A curva só muda a descida; a altura de partida é 10 m nas quatro."
    },
-   "armadilha": "Achar que a rampa (ou a forma dela) muda a energia potencial no instante da largada.",
+   "armadilha": "Achar que a bola em queda livre tem mais energia que as das rampas, o que leva à alternativa A. No instante da largada só conta a altura.",
    "alerta": "",
    "essencial": {
     "pede": "comparar a energia potencial das quatro bolas no instante em que são soltas",
@@ -280,16 +289,16 @@
   ],
   "quadro": [
    {
-    "linha": "U = m × g × h",
-    "nota": "fórmula"
+    "linha": "h₁ = h₂ = h₃ = h₄ = 10 m",
+    "nota": "altura de cada bola na figura"
    },
    {
-    "linha": "h = 10 m nas quatro",
-    "nota": "figura"
+    "linha": "U = m × g × h → U = m × g × 10",
+    "nota": "massa × gravidade × altura"
    },
    {
-    "linha": "U1 = U2 = U3 = U4",
-    "nota": "mesma energia"
+    "linha": "U₁ = U₂ = U₃ = U₄",
+    "nota": "a rampa não entra na fórmula"
    }
   ],
   "visual": null,
@@ -302,7 +311,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0052"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P746c133e": {
   "n": "56",
@@ -338,43 +350,37 @@
    "passos": [
     {
      "faz": "Desenhe a parte de dentro",
-     "conta": "0 ≤ d ≤ R: F ∝ d → reta saindo de F = 0 no centro",
-     "porque": "Força diretamente proporcional à distância dá reta pela origem.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Desenhe a parte de fora",
-     "conta": "d > R: F ∝ 1/d² → curva descendo, cada vez mais achatada",
-     "porque": "Dobrar a distância divide a força por 4; ela cai rápido perto de R e devagar longe.",
+     "conta": "0 ≤ d ≤ R: F = k × d",
+     "porque": "O enunciado diz que, dentro do planeta, a força é diretamente proporcional à distância ao centro (k é um número fixo). Em d = 0, F = 0; no dobro da distância, o dobro da força. Isso é uma reta que sai da origem.",
      "tipo": "localizar"
     },
     {
      "faz": "Elimine pela parte de dentro",
-     "conta": "A: reta crescente; B: patamar; D: curva crescente",
-     "porque": "B não começa em zero e D é curva, não reta; ficam A e C.",
+     "conta": "B: já começa alta | D: sobe em curva",
+     "porque": "A força tem de sair do zero e subir em linha reta até d = R. Caem B e D; ficam A e C.",
      "tipo": "eliminar"
+    },
+    {
+     "faz": "Desenhe a parte de fora",
+     "conta": "d > R: F = c/d²",
+     "porque": "O enunciado diz que, fora, a força é inversamente proporcional ao quadrado da distância (c é outro número fixo). No dobro da distância, a força cai para um quarto: cai rápido no começo e devagar depois. Isso é uma curva.",
+     "tipo": "localizar"
     },
     {
      "faz": "Elimine pela parte de fora",
-     "conta": "A: patamar depois de R; C: curva descendo",
-     "porque": "Depois de R a força tem de diminuir, e A fica constante.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "C: reta crescente até R, curva descendente depois",
-     "porque": "É a alternativa C.",
+     "conta": "A: fica constante | C: desce em curva",
+     "porque": "Depois de R a força tem de diminuir, e em A ela não diminui. Resta a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — reta crescente do centro até R e, depois de R, curva que decresce com o inverso do quadrado da distância.",
    "checagem": "Teste valores: em d = R/2 a força é a metade da máxima (reta); em d = 2R é um quarto da máxima (inverso do quadrado). Só o gráfico C mostra o ponto da metade subindo antes de R e o decaimento curvo depois.",
    "erradas": {
-    "A": "Não confere: depois de R o gráfico fica constante, mas fora do planeta a força cai com o quadrado da distância.",
-    "B": "Não confere: dentro do planeta o gráfico é um patamar, mas a força começa em zero no centro e cresce com a distância.",
-    "D": "Não confere: dentro é uma curva (força crescendo mais que a distância) e fora é uma reta descendo; o texto pede reta dentro e queda com 1/d² fora."
+    "A": "Quem marca A acerta a reta de dentro, mas acha que, fora do planeta, a força para de mudar. O texto diz que ela cai com o quadrado da distância: em d = 2R já é um quarto.",
+    "B": "Quem marca B acerta a curva de fora, mas acha que dentro do planeta a força é sempre a mesma. O texto diz que ela é proporcional a d: no centro é zero.",
+    "D": "Quem marca D acerta o pico em R, mas troca as formas: põe curva dentro e reta fora. Proporcional a d é reta; inverso do quadrado é curva."
    },
-   "armadilha": "Trocar as formas: a reta é a parte de dentro (F ∝ d) e a curva é a parte de fora (F ∝ 1/d²).",
+   "armadilha": "O gráfico D também tem o pico em R, mas com as formas trocadas: curva dentro e reta fora. Confira as duas partes do gráfico, não só o pico, para não cair na alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "o gráfico da força gravitacional em função da distância ao centro",
@@ -390,16 +396,16 @@
   ],
   "quadro": [
    {
-    "linha": "0 ≤ d ≤ R: F ∝ d",
+    "linha": "0 ≤ d ≤ R: F = k × d",
     "nota": "reta pela origem"
    },
    {
-    "linha": "d > R: F ∝ 1/d²",
-    "nota": "curva que se achata"
+    "linha": "d > R: F = c/d²",
+    "nota": "curva que desce"
    },
    {
-    "linha": "máximo em d = R",
-    "nota": "encontro das duas partes"
+    "linha": "C: desce em curva",
+    "nota": "gráfico certo"
    }
   ],
   "visual": null,
@@ -412,7 +418,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0054"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa56736cc": {
   "n": "60",
@@ -585,9 +594,9 @@
    "resposta": "Alternativa D — f_E = f_R, f_E > f_R e f_E < f_R.",
    "checagem": "Confira pela figura: em III as linhas tracejadas estão bem juntas (λ menor, f maior) e em II estão mais abertas que as contínuas (λ maior, f menor); em I os espaçamentos são iguais.",
    "erradas": {
-    "A": "A inverte II e III: põe f_E < f_R quando o peixe foge e f_E > f_R quando ele se aproxima, trocando o sentido do Doppler.",
+    "A": "Inverte II e III: põe f_E < f_R quando o peixe foge e f_E > f_R quando ele se aproxima, trocando o sentido do Doppler.",
     "B": "B erra a situação I: com boto e parede parados não há Doppler, então f_E = f_R, não f_E < f_R.",
-    "C": "C acerta I e II, mas erra III: com o peixe vindo ao encontro do boto, o eco volta mais agudo, f_R > f_E."
+    "C": "Acerta I e II, mas erra III: com o peixe vindo ao encontro do boto, o eco volta mais agudo, f_R > f_E."
    },
    "armadilha": "Associar aproximação com frequência menor: é o contrário, aproximar comprime as frentes e aumenta a frequência.",
    "alerta": "O enunciado não dá as velocidades: em II, boto e peixe vão para o mesmo lado. A leitura da banca vem da figura, que desenha as frentes refletidas mais espaçadas, ou seja, o peixe se afastando do boto; o gabarito definitivo é D.",
@@ -689,9 +698,9 @@
    "resposta": "Alternativa B — o campo é nulo de 0 até R e, a partir de R, cai em curva (com 1/d²).",
    "checagem": "Teste por pontos: em d = 2R o campo deve ser 1/4 do valor junto à superfície, e em d = 3R, 1/9. Uma reta não passa por esses valores; a curva do gráfico B sim. E no centro, por simetria, as forças das cargas da casca se anulam.",
    "erradas": {
-    "A": "A sai de confundir campo com potencial: o potencial é que fica constante dentro do condutor e cai com 1/d fora. O campo dentro é zero.",
-    "C": "C não confere: põe campo constante dentro (deveria ser zero) e queda em reta fora, que chegaria a zero a uma distância finita; o campo k × Q/d² nunca zera.",
-    "D": "D acerta o zero dentro, mas desenha campo crescendo com a distância fora. Pela k × Q/d², o campo diminui quando d aumenta."
+    "A": "Sai de confundir campo com potencial: o potencial é que fica constante dentro do condutor e cai com 1/d fora. O campo dentro é zero.",
+    "C": "Não confere: põe campo constante dentro (deveria ser zero) e queda em reta fora, que chegaria a zero a uma distância finita; o campo k × Q/d² nunca zera.",
+    "D": "Acerta o zero dentro, mas desenha campo crescendo com a distância fora. Pela k × Q/d², o campo diminui quando d aumenta."
    },
    "armadilha": "O gráfico A é o do potencial: quem troca campo por potencial marca a figura com patamar constante no interior.",
    "alerta": "",
@@ -1009,43 +1018,43 @@
    "passos": [
     {
      "faz": "Julgue a afirmativa I",
-     "conta": "vento, sol, biomassa → renováveis → I: V",
-     "porque": "Vento e sol se renovam sempre, e a biomassa se repõe com novo plantio.",
+     "conta": "vento, sol e biomassa: renováveis",
+     "porque": "Renovável é a fonte que a natureza repõe em pouco tempo. Vento e sol não acabam, e a biomassa (matéria de plantas) nasce de novo.",
      "tipo": "comparar"
     },
     {
      "faz": "Julgue a afirmativa II",
-     "conta": "fissão → calor → vapor → turbina, sem combustão → II: V",
-     "porque": "A geração nuclear não queima combustível, por isso não emite gás de efeito estufa na operação.",
+     "conta": "usina nuclear: calor sem queima",
+     "porque": "O calor vem da quebra de núcleos de urânio, a fissão. Sem queima, a usina não solta gás carbônico ao gerar energia.",
      "tipo": "comparar"
     },
     {
      "faz": "Julgue a afirmativa III",
-     "conta": "calor interno da Terra → contínuo → renovável → III: F",
-     "porque": "O calor do interior da Terra é reposto continuamente; a geotérmica é classificada como renovável.",
+     "conta": "geotérmica: calor de dentro da Terra | esse calor se repõe",
+     "porque": "O interior da Terra continua quente e repõe o calor usado. Por isso ela é renovável, ao contrário do que diz a III.",
      "tipo": "eliminar"
     },
     {
      "faz": "Julgue a afirmativa IV",
-     "conta": "bagaço e palha (celulose) → etanol de 2ª geração → IV: V",
-     "porque": "O etanol de segunda geração é justamente o que se faz com o resíduo da biomassa.",
+     "conta": "bagaço e palha → etanol",
+     "porque": "O etanol de segunda geração é feito da celulose que sobra das plantas, isto é, da biomassa residual.",
      "tipo": "comparar"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "I: V | II: V | III: F | IV: V",
-     "porque": "As corretas são I, II e IV: alternativa B.",
+     "faz": "Conclua",
+     "conta": "corretas: I, II e IV",
+     "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — apenas as afirmativas I, II e IV estão corretas.",
    "checagem": "Confira pela eliminação: III é falsa, então C (que tem III) cai; A e D deixam de fora uma afirmativa verdadeira (A deixa I, D deixa IV). Só B tem as três verdadeiras.",
    "erradas": {
-    "A": "A deixa de fora a afirmativa I, que é verdadeira: vento, sol e biomassa são fontes renováveis.",
-    "C": "C inclui a III, que é falsa: o calor do interior da Terra é reposto continuamente, e a geotérmica é renovável. E deixa de fora a II, verdadeira.",
-    "D": "D deixa de fora a afirmativa IV, que é verdadeira: o etanol de segunda geração vem da celulose de resíduos da biomassa."
+    "A": "Quem marca A estranha a biomassa na lista da I, porque ela é queimada. Mas renovável é o que se repõe, e a planta cresce de novo: a I é verdadeira, como a II e a IV.",
+    "C": "Quem marca C aceita a III, achando que o calor de dentro da Terra acaba como o petróleo. Ele se repõe: a geotérmica é renovável. E recusa a II, que é verdadeira: a usina nuclear não queima nada.",
+    "D": "Quem marca D não conhece o etanol de segunda geração e recusa a IV. Ele é feito da celulose de sobras como bagaço e palha, que são biomassa residual: a IV é verdadeira."
    },
-   "armadilha": "Achar que a geotérmica é não renovável por vir \"de dentro da Terra\", como o petróleo: o calor interno se repõe continuamente.",
+   "armadilha": "Achar que a geotérmica não se renova por vir \"de dentro da Terra\", como o petróleo, e aceitar a III: leva à C. O calor da Terra se repõe.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre fontes de energia estão corretas.",
@@ -1061,23 +1070,27 @@
   ],
   "quadro": [
    {
-    "linha": "I: vento, sol, biomassa → renováveis",
-    "nota": "verdadeira"
+    "linha": "vento, sol e biomassa: renováveis",
+    "nota": "I verdadeira"
    },
    {
-    "linha": "II: fissão sem combustão → sem CO2 na geração",
-    "nota": "verdadeira"
+    "linha": "usina nuclear: calor sem queima",
+    "nota": "II verdadeira"
    },
    {
-    "linha": "III: calor da Terra → renovável",
-    "nota": "falsa"
+    "linha": "geotérmica: calor de dentro da Terra",
+    "nota": "o que é"
    },
    {
-    "linha": "IV: resíduo de biomassa → etanol 2G",
-    "nota": "verdadeira"
+    "linha": "esse calor se repõe",
+    "nota": "III falsa"
    },
    {
-    "linha": "I, II e IV",
+    "linha": "bagaço e palha → etanol",
+    "nota": "IV verdadeira"
+   },
+   {
+    "linha": "corretas: I, II e IV",
     "nota": "alternativa B"
    }
   ],
@@ -1091,6 +1104,9 @@
    ],
    "data": "2026-11-20",
    "lote": "fis-pend-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=m2tBzHIuy1c | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # SOLVING ENGLISH questions for Enem 2024! 
 
+> Nota de 22/12/2026: a Questão 1 (tela "70% deleted") é a questão 03 do ENEM 2024, gabarito A. 2017 é só a data de acesso da fonte impressa na prova.
+
 - Canal: vaicairnoenem
 - Link: https://www.youtube.com/watch?v=m2tBzHIuy1c
 - Duração: 13 min

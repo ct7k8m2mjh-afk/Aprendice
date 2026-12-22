@@ -30,26 +30,20 @@
    "passos": [
     {
      "faz": "Leia a figura",
-     "conta": "fio 1 perpendicular ao fio 2",
-     "porque": "O quadradinho no encontro dos fios indica 90°.",
+     "conta": "ângulo entre os fios 1 e 2 = 90°",
+     "porque": "O quadradinho com ponto no encontro dos fios indica ângulo reto.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte o triângulo de forças",
      "conta": "T1² + T2² = P²",
-     "porque": "A soma vetorial das trações tem o módulo do peso; com trações perpendiculares, vale Pitágoras.",
+     "porque": "O semáforo está parado: as trações (forças dos fios), somadas, têm de dar uma força para cima igual ao peso P. Somar forças que formam 90° é achar a hipotenusa: T1 e T2 são os catetos, e vale Pitágoras.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare",
-     "conta": "T1 < P e T2 < P",
-     "porque": "Em triângulo retângulo, cada cateto é menor que a hipotenusa.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "T1 < P → alternativa E",
-     "porque": "É a única alternativa compatível.",
+     "faz": "Compare T1 com P",
+     "conta": "T1² = P² − T2² → T1² < P² → T1 < P",
+     "porque": "T2 não é zero, então T1² é P² menos alguma coisa: fica menor. O mesmo vale para T2, o que derruba A e B. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -61,7 +55,7 @@
     "C": "Quem marca C vê que o fio 1, mais perto da vertical, puxa mais que o fio 2 e acha que passa do peso. T1 é cateto e P é a hipotenusa: T1 < P.",
     "D": "Quem marca D acha que o fio 1 segura sozinho o peso todo. Os dois fios dividem o peso: como são perpendiculares, as trações são catetos e P é a hipotenusa. Logo T1 < P."
    },
-   "armadilha": "Achar que cada fio sustenta o peso inteiro, ou somar as trações como números.",
+   "armadilha": "Achar que o fio 1, por estar mais perto da vertical, segura o peso inteiro e marcar T1 = P (D). Os dois fios dividem o peso.",
    "alerta": "",
    "essencial": {
     "pede": "A relação entre as trações e o peso do semáforo.",
@@ -77,12 +71,12 @@
   ],
   "quadro": [
    {
-    "linha": "ângulo entre fio 1 e fio 2 = 90°",
-    "nota": "lê a figura"
+    "linha": "ângulo entre os fios 1 e 2 = 90°",
+    "nota": "lê na figura"
    },
    {
     "linha": "T1² + T2² = P²",
-    "nota": "Pitágoras"
+    "nota": "Pitágoras com as forças"
    },
    {
     "linha": "T1² = P² − T2²",
@@ -90,11 +84,11 @@
    },
    {
     "linha": "T1² < P²",
-    "nota": "T2 > 0"
+    "nota": "tira um valor positivo"
    },
    {
     "linha": "T1 < P",
-    "nota": "tira a raiz"
+    "nota": "cateto menor que a hipotenusa"
    }
   ],
   "visual": null,
@@ -107,7 +101,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0013"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P65fa3c68": {
   "n": "54",
@@ -135,38 +132,38 @@
    "passos": [
     {
      "faz": "Compare as energias mecânicas",
-     "conta": "Emec em A = Emec em B",
-     "porque": "Sem atrito nem resistência do ar, ela se conserva. Caem B e C.",
+     "conta": "Emec(A) = Emec(B)",
+     "porque": "Energia mecânica é a soma da cinética (do movimento) com a potencial (da altura). O enunciado despreza atrito e ar: nada se perde, e a soma é a mesma nos dois pontos. Isso elimina B e C.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Compare as alturas",
+     "conta": "Epot(A) > Epot(B)",
+     "porque": "Na figura, A está mais alto que B, e a energia potencial cresce com a altura. Isso elimina A.",
      "tipo": "eliminar"
     },
     {
      "faz": "Compare as energias cinéticas",
-     "conta": "A: zero (repouso) | B: maior que zero (em movimento)",
-     "porque": "A esfera passa por B sem perder contato com o trilho, logo com velocidade.",
+     "conta": "Ecin(A) = 0 | Ecin(B) > 0",
+     "porque": "Em A a esfera é abandonada do repouso: velocidade zero. Em B, a energia potencial que ela perdeu na descida virou movimento.",
      "tipo": "comparar"
     },
     {
-     "faz": "Compare as energias potenciais",
-     "conta": "Epot em A > Epot em B",
-     "porque": "Se a cinética aumentou e a mecânica é igual, a potencial diminuiu: A está mais alto. Cai a A.",
-     "tipo": "eliminar"
-    },
-    {
      "faz": "Conclua",
-     "conta": "Ecin em A < Ecin em B → alternativa D",
-     "porque": "É a relação da alternativa D.",
+     "conta": "Ecin(A) < Ecin(B)",
+     "porque": "Zero é menor que qualquer valor positivo. Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a energia cinética em A é menor que a energia cinética em B.",
    "checagem": "Pela figura: A fica acima de B. Ao descer de A até a altura de B, a esfera perde energia potencial e ganha a mesma quantidade em energia cinética.",
    "erradas": {
-    "A": "É o contrário: A está mais alto que B, então a energia potencial em A é maior.",
-    "B": "Sem atrito e sem resistência do ar, a energia mecânica é igual nos dois pontos.",
-    "C": "Sem atrito e sem resistência do ar, a energia mecânica é igual nos dois pontos.",
-    "E": "Em A a esfera está em repouso (energia cinética zero); em B ela está em movimento."
+    "A": "Quem marca A vê que B é \"o ponto mais alto do looping\" e acha que é o mais alto de tudo. Na figura, A está acima de B: a energia potencial em A é maior.",
+    "B": "Quem marca B pensa que a esfera ganha energia ao ganhar velocidade. Ela só troca potencial por cinética; sem atrito e sem ar, a energia mecânica é igual em A e B.",
+    "C": "Quem marca C pensa que a esfera perde energia pelo caminho, como num trilho real. O enunciado despreza o atrito e o ar: a energia mecânica é igual em A e B.",
+    "E": "Quem marca E associa ponto mais alto a mais energia cinética, ou pensa que a esfera quase para no looping. Em A ela está em repouso (cinética zero); em B está em movimento."
    },
-   "armadilha": "Achar que no ponto mais alto do looping a esfera está parada: ela precisa de velocidade para não perder contato com o trilho.",
+   "armadilha": "Ler que B é o ponto mais alto do looping e achar que ele está acima de A: isso leva à alternativa A. Na figura, A está mais alto.",
    "alerta": "",
    "essencial": {
     "pede": "A relação correta entre as energias da esfera em A e em B.",
@@ -183,23 +180,19 @@
   "quadro": [
    {
     "linha": "Emec(A) = Emec(B)",
-    "nota": "sem atrito nem ar"
-   },
-   {
-    "linha": "Ecin(A) = 0",
-    "nota": "abandonada do repouso"
-   },
-   {
-    "linha": "Ecin(B) > 0",
-    "nota": "passa por B em movimento"
+    "nota": "sem perdas: elimina B e C"
    },
    {
     "linha": "Epot(A) > Epot(B)",
-    "nota": "A está mais alto"
+    "nota": "A está mais alto: elimina A"
+   },
+   {
+    "linha": "Ecin(A) = 0 | Ecin(B) > 0",
+    "nota": "repouso em A, movimento em B"
    },
    {
     "linha": "Ecin(A) < Ecin(B)",
-    "nota": "compara as cinéticas"
+    "nota": "a relação pedida"
    }
   ],
   "visual": null,
@@ -212,7 +205,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0014"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P256340d1": {
   "n": "53",
@@ -239,20 +235,26 @@
    "pista": "Em cada colisão, há força de fora agindo sobre o sistema indicado?",
    "passos": [
     {
+     "faz": "Escreva o que muda o movimento total",
+     "conta": "impulso externo = Q_depois − Q_antes",
+     "porque": "Quantidade de movimento (Q) é massa vezes velocidade; impulso é força vezes tempo. As forças entre os dois corpos do sistema se cancelam (ação e reação): só o impulso de uma força externa, vinda de fora do sistema, muda o total.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Analise a primeira colisão",
-     "conta": "a mão segura o taco → há força externa → não se conserva",
-     "porque": "A mão não faz parte do sistema taco + bola branca. Caem B e C.",
+     "conta": "impulso da mão ≠ 0 | Q_depois ≠ Q_antes",
+     "porque": "O sistema é taco + bola branca. A mão está fora dele e, pelo enunciado, faz a força que mantém o taco parado. Caem B e C.",
      "tipo": "eliminar"
     },
     {
      "faz": "Analise a segunda colisão",
-     "conta": "resultante externa nula → conserva-se",
-     "porque": "É a condição da conservação. Caem D e E.",
+     "conta": "0 = Q_depois − Q_antes → Q_depois = Q_antes",
+     "porque": "O enunciado diz que a resultante das forças externas às duas bolas é nula: sem força externa, o total não muda. Caem D e E.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "só na segunda colisão a quantidade de movimento se conservou → alternativa A",
+     "conta": "só na 2ª colisão: Q conservada",
      "porque": "É o que afirma a alternativa A.",
      "tipo": "concluir"
     }
@@ -260,12 +262,12 @@
    "resposta": "Alternativa A — na segunda colisão, a quantidade de movimento do sistema bola branca + bola vermelha se conservou.",
    "checagem": "Na primeira colisão dá para ver a mudança: antes, o taco se move e a bola está parada; depois, o taco está parado e a bola se move. Com massas diferentes, só por coincidência as quantidades de movimento seriam iguais; quem absorve a diferença é a mão.",
    "erradas": {
-    "B": "Na primeira colisão a mão do jogador aplica uma força externa ao sistema taco + bola branca.",
-    "C": "Só na segunda colisão a resultante externa é nula; na primeira há a força da mão.",
-    "D": "Na segunda colisão a resultante externa é nula, e a quantidade de movimento se conserva.",
-    "E": "Com resultante externa nula, a quantidade de movimento do sistema não aumenta nem diminui."
+    "B": "Quem marca B pensa só na força entre taco e bola, que é interna. Falta a mão: ela está fora do sistema taco + bola branca e segura o taco, então muda a quantidade de movimento total.",
+    "C": "Quem marca C usa a regra \"em colisão, a quantidade de movimento sempre se conserva\". Ela só vale sem resultante externa: é o caso da segunda, mas na primeira há a força da mão.",
+    "D": "Quem marca D acerta a primeira colisão e estende a conclusão à segunda. Mas entre as bolas o enunciado diz que a resultante externa é nula: ali a quantidade de movimento se conserva.",
+    "E": "Quem marca E olha só a bola vermelha, que ganha movimento. A branca perde a mesma quantidade: no sistema das duas, o total não muda."
    },
-   "armadilha": "Achar que a quantidade de movimento se conserva em toda colisão: isso depende de não haver força externa relevante no sistema escolhido.",
+   "armadilha": "Achar que a quantidade de movimento se conserva em toda colisão leva à alternativa C. Na primeira, a mão é uma força externa ao sistema taco + bola.",
    "alerta": "",
    "essencial": {
     "pede": "O que se pode afirmar sobre as duas colisões.",
@@ -281,20 +283,20 @@
   ],
   "quadro": [
    {
-    "linha": "1ª: F(externa) = F(mão) ≠ 0",
-    "nota": "a mão segura o taco"
+    "linha": "impulso externo = Q_depois − Q_antes",
+    "nota": "só força de fora muda Q"
    },
    {
-    "linha": "1ª: ΔQ(taco + bola) ≠ 0",
+    "linha": "impulso da mão ≠ 0",
+    "nota": "1ª colisão"
+   },
+   {
+    "linha": "Q_depois ≠ Q_antes",
     "nota": "não se conserva"
    },
    {
-    "linha": "2ª: F(externa) = 0",
-    "nota": "dado do enunciado"
-   },
-   {
-    "linha": "2ª: ΔQ(branca + vermelha) = 0",
-    "nota": "conserva-se"
+    "linha": "Q_depois = Q_antes",
+    "nota": "2ª colisão: conserva-se"
    }
   ],
   "visual": null,
@@ -307,7 +309,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P96ce55de": {
   "n": "56",
@@ -482,45 +487,45 @@
    "pista": "Quais forças agem na cortiça e para onde aponta cada uma?",
    "passos": [
     {
+     "faz": "Monte o equilíbrio",
+     "conta": "E = d(água) × V × g | E = P + T",
+     "porque": "O empuxo (E) é a força da água para cima: o peso da água deslocada (densidade × volume × gravidade). Para baixo puxam o peso (P) e a mola do dinamômetro (T), presa ao fundo. A cortiça está parada: os lados se igualam.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Calcule o peso",
-     "conta": "P = 0,06 × 10 = 0,6 N",
-     "porque": "P = m × g.",
+     "conta": "P = m × g | P = 0,06 × 10 = 0,6 N",
+     "porque": "Peso é massa × gravidade; 0,06 kg e 10 m/s² são do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o empuxo",
      "conta": "E = 0,6 + 2,4 = 3,0 N",
-     "porque": "Peso e dinamômetro puxam para baixo; o empuxo equilibra os dois.",
+     "porque": "2,4 N é a leitura do dinamômetro: a força T.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o volume",
-     "conta": "3,0 = 1000 × V × 10 → V = 3,0/10 000 = 0,0003 m³",
-     "porque": "Toda imersa: o volume deslocado é o da cortiça.",
+     "conta": "3,0 = 1000 × V × 10 → V = 3,0/(1000 × 10) = 0,0003 m³",
+     "porque": "Ponha os dados na fórmula do empuxo: a água tem 10³ = 1000 kg/m³. O que multiplica V passa dividindo. Toda imersa, a cortiça desloca o próprio volume V.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a densidade",
-     "conta": "d = 0,06/0,0003 = 200 kg/m³",
-     "porque": "Massa dividida pelo volume.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "200 kg/m³ → alternativa C",
-     "porque": "Densidade da cortiça.",
+     "conta": "d = m/V | d = 0,06/0,0003 = 200 kg/m³",
+     "porque": "Densidade é massa sobre volume. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — 200 kg/m3.",
+   "resposta": "Alternativa C — 200 kg/m³.",
    "checagem": "Pela razão entre peso e empuxo: o peso (0,6 N) é 1/5 do empuxo (3,0 N). Como os dois usam o mesmo volume e o mesmo g, a densidade da cortiça é 1/5 da densidade da água: 1000/5 = 200 kg/m³.",
    "erradas": {
-    "A": "Com 100 kg/m³ o volume seria 0,0006 m³ e o empuxo, 6 N: o dinamômetro marcaria 6 − 0,6 = 5,4 N, não 2,4 N.",
-    "B": "Com 300 kg/m³ o volume seria 0,0002 m³ e o empuxo, 2 N: o dinamômetro marcaria 1,4 N, não 2,4 N.",
-    "D": "Com 150 kg/m³ o volume seria 0,0004 m³ e o empuxo, 4 N: o dinamômetro marcaria 3,4 N, não 2,4 N.",
+    "A": "Não confere: com 100 kg/m³ o volume seria 0,06/100 = 0,0006 m³ e o empuxo, 6 N. O dinamômetro marcaria 6 − 0,6 = 5,4 N, não 2,4 N.",
+    "B": "Quem marca B chega perto ao subtrair o peso em vez de somar: 2,4 − 0,6 = 1,8 N dá 0,00018 m³ e 0,06/0,00018 ≈ 333 kg/m³. O empuxo segura o peso e a mola: 0,6 + 2,4 = 3,0 N.",
+    "D": "Não confere: com 150 kg/m³ o volume seria 0,06/150 = 0,0004 m³ e o empuxo, 4 N. O dinamômetro marcaria 4 − 0,6 = 3,4 N, não 2,4 N.",
     "E": "250 kg/m³ sai de tomar o empuxo como 2,4 N, a leitura do dinamômetro, esquecendo de somar o peso: 0,06/0,00024 = 250."
    },
-   "armadilha": "O dinamômetro não mede o empuxo: mede o que sobra do empuxo depois de descontado o peso.",
+   "armadilha": "Tomar os 2,4 N do dinamômetro como o empuxo: isso dá 0,06/0,00024 = 250 kg/m³, a alternativa E. O empuxo segura também o peso: 0,6 + 2,4 = 3,0 N.",
    "alerta": "",
    "essencial": {
     "pede": "A densidade da cortiça.",
@@ -536,44 +541,28 @@
   ],
   "quadro": [
    {
-    "linha": "P = 0,06 × 10",
-    "nota": "P = m × g"
-   },
-   {
-    "linha": "P = 0,6 N",
-    "nota": "multiplica"
+    "linha": "E = d(água) × V × g",
+    "nota": "peso da água deslocada"
    },
    {
     "linha": "E = P + T",
-    "nota": "equilíbrio da cortiça"
+    "nota": "cortiça parada"
    },
    {
-    "linha": "E = 0,6 N + 2,4 N",
-    "nota": "substitui"
+    "linha": "P = 0,06 × 10 = 0,6 N",
+    "nota": "peso"
    },
    {
-    "linha": "E = 3,0 N",
-    "nota": "soma"
+    "linha": "E = 0,6 + 2,4 = 3,0 N",
+    "nota": "empuxo"
    },
    {
-    "linha": "3,0 = 1000 × V × 10",
-    "nota": "E = d(água) × V × g"
+    "linha": "3,0 = 1000 × V × 10 → V = 3,0/(1000 × 10) = 0,0003 m³",
+    "nota": "volume da cortiça"
    },
    {
-    "linha": "V = 3,0/10 000",
-    "nota": "isola V"
-   },
-   {
-    "linha": "V = 0,0003 m³",
-    "nota": "divide"
-   },
-   {
-    "linha": "d = 0,06/0,0003",
-    "nota": "d = m/V"
-   },
-   {
-    "linha": "d = 200 kg/m³",
-    "nota": "divide"
+    "linha": "d = 0,06/0,0003 = 200 kg/m³",
+    "nota": "densidade"
    }
   ],
   "visual": null,
@@ -586,7 +575,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P3ee5e3b2": {
   "n": "57",
@@ -929,37 +922,37 @@
     {
      "faz": "Defina a velocidade inicial do tijolo",
      "conta": "y₀ = 4 m | v₀ = +1 m/s (para cima) | g = 10 m/s²",
-     "porque": "O tijolo subia junto com a pilha; ao se soltar, conserva essa velocidade, como uma pedra solta de um elevador subindo.",
+     "porque": "y₀ é a altura inicial, v₀ a velocidade inicial e g a gravidade; os três valores vêm do enunciado. O tijolo subia junto com a pilha: nada o freia de repente ao se soltar, e ele ainda tem essa velocidade para cima.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a posição e iguale ao solo",
-     "conta": "y = 4 + 1 · t − 5 · t² → 0 = 4 + t − 5t² → 5t² − t − 4 = 0",
-     "porque": "Tocar o solo é y = 0; a equação vale para a subida e para a descida juntas.",
+     "conta": "y = y₀ + v₀ × t − (g × t²)/2 | y = 4 + 1 × t − (10 × t²)/2 → y = 4 + t − 5t² | 0 = 4 + t − 5t² → 5t² − t − 4 = 0",
+     "porque": "É a altura y no instante t com aceleração constante: v₀ × t entra com mais, porque é para cima; a gravidade, com menos, porque puxa para baixo. Vale para a subida e a descida juntas. Tocar o solo é y = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva a equação do 2º grau",
-     "conta": "Δ = (−1)² − 4 · 5 · (−4) = 81 → t = (1 + 9)/10 → t = 1,0 s",
-     "porque": "A outra raiz, t = (1 − 9)/10 = −0,8 s, é negativa e não tem sentido físico.",
+     "conta": "Δ = b² − 4 × a × c | Δ = (−1)² − 4 × 5 × (−4) → Δ = 1 + 80 → Δ = 81 | t = (−b + √Δ)/(2 × a) | t = (1 + 9)/10 → t = 1,0 s",
+     "porque": "Bhaskara em 5t² − t − 4 = 0: a = 5, b = −1 e c = −4. A raiz de 81 é 9. A outra solução, (1 − 9)/10 = −0,8 s, é negativa e não serve para tempo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o tempo à alternativa",
      "conta": "t = 1,0 s",
-     "porque": "É o intervalo entre soltar-se a 4 m e tocar o solo.",
+     "porque": "É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1,0 s.",
    "checagem": "Por etapas: a subida dura 1/10 = 0,1 s e eleva o tijolo 1²/20 = 0,05 m, até 4,05 m. A queda do repouso de 4,05 m dura √(2 × 4,05/10) = √0,81 = 0,9 s. Total: 0,1 + 0,9 = 1,0 s.",
    "erradas": {
-    "B": "Não confere: em t = 0,6 s o tijolo ainda está a 4 + 0,6 − 5 × 0,36 = 2,8 m do solo.",
+    "B": "0,6 s não confere: nesse instante o tijolo ainda está a 4 + 0,6 − 5 × 0,6² = 2,8 m do solo. Nem jogado para baixo ele chegaria tão cedo: levaria 0,8 s.",
     "C": "Sai de pôr a velocidade inicial para baixo: 5t² + t − 4 = 0 dá t = (−1 + 9)/10 = 0,8 s. Mas a pilha subia, então o tijolo parte com 1 m/s para cima.",
     "D": "Sai de dividir a altura pela gravidade: 4/10 = 0,4 s. Em t = 0,4 s o tijolo ainda está a 4 + 0,4 − 5 × 0,16 = 3,6 m de altura.",
     "E": "Não confere: em t = 1,2 s a equação daria 4 + 1,2 − 5 × 1,44 = −2,0 m, abaixo do solo; o tijolo já tinha chegado em 1,0 s."
    },
-   "armadilha": "O tijolo não parte do repouso nem para baixo: ele sai com a velocidade da pilha, 1 m/s para cima, e quem troca o sentido cai em 0,8 s.",
+   "armadilha": "Marcar C: pôr a velocidade de 1 m/s para baixo dá 0,8 s. A pilha subia, então o tijolo sai com 1 m/s para cima e leva 1,0 s.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo de queda de um tijolo que se solta a 4 m de uma pilha subindo a 1 m/s.",
@@ -975,20 +968,44 @@
   ],
   "quadro": [
    {
-    "linha": "y = 4 + 1 · t − 5 · t²",
-    "nota": "origem no solo, para cima positivo"
+    "linha": "y₀ = 4 m",
+    "nota": "altura inicial"
+   },
+   {
+    "linha": "v₀ = +1 m/s (para cima)",
+    "nota": "a mesma da pilha"
+   },
+   {
+    "linha": "g = 10 m/s²",
+    "nota": "gravidade"
+   },
+   {
+    "linha": "y = y₀ + v₀ × t − (g × t²)/2",
+    "nota": "altura no instante t"
+   },
+   {
+    "linha": "y = 4 + 1 × t − (10 × t²)/2 → y = 4 + t − 5t²",
+    "nota": "substitui os dados"
    },
    {
     "linha": "0 = 4 + t − 5t² → 5t² − t − 4 = 0",
-    "nota": "tocar o solo: y = 0"
+    "nota": "no solo, y = 0"
    },
    {
-    "linha": "Δ = 1 + 80 = 81",
-    "nota": "discriminante"
+    "linha": "Δ = b² − 4 × a × c",
+    "nota": "a = 5, b = −1, c = −4"
    },
    {
-    "linha": "t = (1 + 9)/10 = 1,0 s",
+    "linha": "Δ = (−1)² − 4 × 5 × (−4) → Δ = 1 + 80 → Δ = 81",
+    "nota": "dentro da raiz"
+   },
+   {
+    "linha": "t = (−b + √Δ)/(2 × a)",
     "nota": "raiz positiva"
+   },
+   {
+    "linha": "t = (1 + 9)/10 → t = 1,0 s",
+    "nota": "√81 = 9"
    }
   ],
   "visual": null,
@@ -1001,7 +1018,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd73e285b": {
   "n": "59",

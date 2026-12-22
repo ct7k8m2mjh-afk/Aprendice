@@ -34,20 +34,14 @@
    "passos": [
     {
      "faz": "Converta a deformação",
-     "conta": "(37,5 cm)/100 = 0,375 m",
-     "porque": "k está em N/m; com x em metro, a força sai em newton.",
+     "conta": "x = 37,5/100 → x = 0,375 m",
+     "porque": "x é quanto a tira esticou além do tamanho natural: 37,5 cm no enunciado. A constante está em N/m, então x precisa estar em metro; 1 m tem 100 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a lei de Hooke",
-     "conta": "F = 200 × 0,375 = 75 N",
-     "porque": "A força da tira é proporcional à deformação.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "F = 75 N",
-     "porque": "É a alternativa C, em newton, a unidade do SI pedida.",
+     "conta": "F = k × x → F = 200 × 0,375 → F = 75 N",
+     "porque": "O enunciado diz que a tira obedece à lei de Hooke: a força F é a constante elástica k (200 N/m) vezes a deformação. O metro se cancela e sobra newton. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -59,12 +53,12 @@
     "D": "75 kgf é o peso de 75 kg, cerca de 735 N; o número 75 está certo, mas a unidade é newton, e kgf nem é do SI pedido.",
     "E": "Sai de converter 37,5 cm como 0,0375 m: 200 × 0,0375 = 7,5 N."
    },
-   "armadilha": "Multiplicar k em N/m pela deformação ainda em centímetros.",
+   "armadilha": "Multiplicar 200 N/m por 37,5 ainda em centímetros, 200 × 37,5 = 7500 N, e marcar A.",
    "alerta": "",
    "essencial": {
     "pede": "a força da tira esticada 37,5 cm",
     "chave": "F = 200 × 0,375 = 75 N",
-    "cuidado": "cm ÷ 100 = m; resposta em newton"
+    "cuidado": "Divida os centímetros por 100 para ter metros; responda em newton."
    }
   },
   "caminhos": [
@@ -75,12 +69,24 @@
   ],
   "quadro": [
    {
-    "linha": "37,5 cm = 0,375 m",
-    "nota": "converter"
+    "linha": "x = 37,5/100",
+    "nota": "centímetro para metro"
    },
    {
-    "linha": "F = 200 × 0,375 = 75",
-    "nota": "N"
+    "linha": "x = 0,375 m",
+    "nota": "deformação"
+   },
+   {
+    "linha": "F = k × x",
+    "nota": "lei de Hooke"
+   },
+   {
+    "linha": "F = 200 × 0,375",
+    "nota": "k do enunciado"
+   },
+   {
+    "linha": "F = 75 N",
+    "nota": "força da tira"
    }
   ],
   "visual": null,
@@ -95,6 +101,7 @@
    "lote": "fis-0050"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -152,39 +159,39 @@
    "pista": "Compare a pressão do ar que chega pelo tubo com a pressão da água no peito: as duas têm a parte atmosférica em comum.",
    "passos": [
     {
-     "faz": "Veja o que cada lado sente",
-     "conta": "pulmões: p(atm) | peito: p(atm) + d × g × h",
-     "porque": "O tubo leva ar da superfície, na pressão atmosférica; a água soma a pressão da coluna acima do mergulhador.",
+     "faz": "Compare a pressão dentro e fora do peito",
+     "conta": "dentro: p atm | fora: p atm + d × g × h",
+     "porque": "O tubo traz o ar da superfície: nos pulmões a pressão é a atmosférica (p atm). Por fora, a água soma a dela, que é densidade (d) × gravidade (g) × profundidade (h): lei de Stevin.",
      "tipo": "localizar"
     },
     {
-     "faz": "Passe 0,1 atm para pascal",
-     "conta": "Δp = 0,1 × 101 325 Pa ≈ 10133 Pa",
-     "porque": "Densidade e gravidade estão no SI, então a pressão também precisa estar em pascal.",
+     "faz": "Tire uma da outra",
+     "conta": "Δp = d × g × h",
+     "porque": "p atm aparece dos dois lados e cancela. A diferença que o mergulhador sente é só a da água.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Passe o limite para pascal",
+     "conta": "Δp = 0,1 × 101 325 ≈ 10 133 Pa",
+     "porque": "O limite, 0,1 atm, é do enunciado. Atenção ao erro da prova: ela imprimiu 1 atm como \"101,325 Pa\"; o certo é 101 325 Pa.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a profundidade",
-     "conta": "h = Δp/(d × g) = 10133/(1030 × 9,8) ≈ 1,0 m",
-     "porque": "A parte atmosférica cancela na diferença; sobra só a coluna de água.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "h ≈ 1 m → alternativa D",
-     "porque": "Abaixo de cerca de 1 m a diferença passa de 0,1 atm e o mergulhador não consegue mais puxar o ar.",
+     "conta": "h = Δp/(d × g) | h = 10133/(1030 × 9,8) ≈ 1,0 m",
+     "porque": "d e g multiplicam h, então passam dividindo; g = 9,8 m/s². Outro erro da prova: o texto dá a densidade como se fosse do tubo, mas 1,03 × 10³ = 1030 kg/m³ é a da água do mar. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a profundidade máxima é de cerca de 1 m; mais fundo, a diferença de pressão entre os pulmões e o exterior passa de 0,1 atm.",
    "checagem": "Pela proporção que o próprio enunciado dá: 10 m de água valem 1 atm, então 0,1 atm vale 10 m × 0,1 = 1 m. Bate com a conta pela fórmula (≈ 1,0 m).",
    "erradas": {
-    "A": "Não confere: pela lei de Stevin a pressão cresce com a profundidade; a 1 m a água já soma cerca de 10 000 Pa.",
+    "A": "Quem marca A pensa que, pelo tubo, o ar chega igual em qualquer lugar. O ar chega igual, mas a água aperta o peito cada vez mais: a pressão cresce com a profundidade.",
     "B": "Sai de usar a diferença de 1 atm em vez de 0,1 atm: 10 m de água equivalem a 1 atm, dez vezes o limite de respiração.",
-    "C": "Não confere: perto da superfície a diferença é menor que 0,1 atm (a 0,5 m, cerca de 0,05 atm), e respirar pelo tubo é possível.",
+    "C": "Quem marca C pensa que a água, mais densa que o ar, sempre impede a respiração. Perto da superfície não impede: a 0,5 m a diferença é cerca de 0,05 atm, abaixo do limite.",
     "E": "Sai de confundir com 760 mmHg, a coluna de mercúrio de 1 atm. Em água, a 0,76 m a diferença é 1030 × 9,8 × 0,76 ≈ 7 671 Pa ≈ 0,076 atm, menor que 0,1 atm."
    },
-   "armadilha": "Usar 10 m (1 atm) como limite, quando o limite que o enunciado dá é 0,1 atm, dez vezes menor.",
+   "armadilha": "Usar os 10 m que o texto dá e marcar a B. Eles valem 1 atm; o limite é 0,1 atm, dez vezes menor: 1 m.",
    "alerta": "Dois deslizes de digitação na prova: a pressão atmosférica aparece como \"101,325 Pa\", mas o valor correto é 101 325 Pa; e a densidade 1,03.10³ kg/m³ é a da água do mar, embora o texto a atribua ao tubo. A resolução usa 101 325 Pa e a densidade como sendo da água.",
    "essencial": {
     "pede": "A maior profundidade em que um mergulhador ainda respira por um tubo, com diferença máxima de 0,1 atm.",
@@ -200,7 +207,19 @@
   ],
   "quadro": [
    {
-    "linha": "Δp = 0,1 × 101 325 ≈ 10133 Pa",
+    "linha": "dentro: p atm",
+    "nota": "ar que vem pelo tubo"
+   },
+   {
+    "linha": "fora: p atm + d × g × h",
+    "nota": "ar + água"
+   },
+   {
+    "linha": "Δp = d × g × h",
+    "nota": "p atm cancela"
+   },
+   {
+    "linha": "Δp = 0,1 × 101 325 ≈ 10 133 Pa",
     "nota": "limite em pascal"
    },
    {
@@ -208,12 +227,8 @@
     "nota": "isola a profundidade"
    },
    {
-    "linha": "h = 10133/(1030 × 9,8)",
-    "nota": "substitui"
-   },
-   {
-    "linha": "h ≈ 1,0 m",
-    "nota": "alternativa D"
+    "linha": "h = 10133/(1030 × 9,8) ≈ 1,0 m",
+    "nota": "profundidade máxima"
    }
   ],
   "visual": null,
@@ -226,7 +241,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd2095514": {
   "n": "55",
@@ -748,43 +766,43 @@
     {
      "faz": "Calcule a aceleração",
      "conta": "a = F/m → a = 16,0/4,0 → a = 4 m/s²",
-     "porque": "Sem atrito, a força aplicada é a resultante.",
+     "porque": "Sem atrito, a força de 16,0 N é a resultante. Pela 2ª lei de Newton, aceleração é resultante sobre massa, 4,0 kg.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta a velocidade inicial",
      "conta": "v0 = 18,0/3,6 → v0 = 5,0 m/s",
-     "porque": "As respostas estão em m/s.",
+     "porque": "v0 é a velocidade inicial. As respostas estão em m/s; de km/h para m/s divide-se por 3,6, porque 1 km são 1000 m e 1 h são 3600 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a velocidade final",
-     "conta": "v = 5,0 + 4·5,0 → v = 25 m/s",
-     "porque": "Em 5,0 s a velocidade aumenta 4 m/s a cada segundo.",
+     "conta": "v = v0 + a × t → v = 5,0 + 4 × 5,0 → v = 25 m/s",
+     "porque": "A força é constante, então a aceleração também: a cada segundo a velocidade cresce 4 m/s, durante t = 5,0 s, a partir dos 5,0 m/s iniciais.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o espaço percorrido",
-     "conta": "s = 5,0·5,0 + 4·5,0²/2 → s = 25 + 50 → s = 75 m",
-     "porque": "Parte vem da velocidade inicial (25 m), parte da aceleração (50 m).",
+     "conta": "s = v0 × t + (a × t²)/2 → s = 5,0 × 5,0 + (4 × 5,0²)/2 → s = 25 + 50 → s = 75 m",
+     "porque": "É a fórmula da distância com aceleração constante. O primeiro termo é o que o corpo andaria só com a velocidade inicial; o segundo é o ganho da aceleração.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com as alternativas",
-     "conta": "4 m/s², 25 m/s, 75 m → alternativa A",
-     "porque": "Os três valores batem com A.",
+     "conta": "4 m/s², 25 m/s, 75 m",
+     "porque": "Os três valores batem com a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 4 m/s², 25 m/s e 75 m.",
    "checagem": "Pela velocidade média: (5 + 25)/2 = 15 m/s durante 5,0 s dá 15 × 5 = 75 m. Pela equação de Torricelli: 25² = 5² + 2·4·s → s = 600/8 = 75 m.",
    "erradas": {
-    "B": "Não confere: a = 16,0/4,0 = 4 m/s², não 2; com a = 2 m/s² e v0 = 5 m/s, v = 15 m/s, não 30.",
-    "C": "Não confere: 15 m/s é a velocidade média, não a final, e 200 m não sai de 5·5 + 4·25/2 = 75 m.",
-    "D": "Os 18 m/s são os 18,0 km/h do enunciado sem converter (18,0 km/h = 5,0 m/s) e sem somar a·t. Além disso, a = 16,0/4,0 = 4 m/s², não 3.",
-    "E": "A velocidade sai de esquecer v0: v = 4 × 5,0 = 20 m/s; os 200 m não conferem, pois mesmo sem v0 o espaço seria 4·5,0²/2 = 50 m."
+    "B": "Não confere: a = 16,0/4,0 = 4 m/s² e, mesmo com 2 m/s², a velocidade seria 5 + 2 × 5 = 15 m/s, não 30. O engano que chega perto é levar o 1/2 da fórmula do espaço para a aceleração: 4/2 = 2.",
+    "C": "Quem marca C acerta a aceleração, mas dá a velocidade média, (5 + 25)/2 = 15 m/s, no lugar da final, 5 + 4 × 5 = 25 m/s. Os 200 m não conferem: 15 × 5 = 75 m.",
+    "D": "Quem marca D copia os 18,0 km/h como se fossem 18 m/s, sem converter (são 5,0 m/s) e sem somar a × t = 20 m/s. Os 3 m/s² não conferem: 16,0/4,0 = 4 m/s².",
+    "E": "Quem marca E esquece a velocidade inicial: 4 × 5,0 = 20 m/s. Faltou somar os 5,0 m/s. Os 200 m não conferem: 25 + 50 = 75 m."
    },
-   "armadilha": "Esquecer de converter 18,0 km/h para 5,0 m/s ou simplesmente ignorar a velocidade inicial.",
+   "armadilha": "Ignorar a velocidade inicial e marcar E: 4 × 5,0 = 20 m/s é só o ganho; somando os 5,0 m/s que o corpo já tinha, dá 25 m/s.",
    "alerta": "",
    "essencial": {
     "pede": "A aceleração, a velocidade final e o espaço percorrido em 5,0 s.",
@@ -800,20 +818,56 @@
   ],
   "quadro": [
    {
-    "linha": "a = 16,0/4,0 = 4 m/s²",
+    "linha": "a = F/m",
     "nota": "2ª lei de Newton"
    },
    {
-    "linha": "v0 = 18,0/3,6 = 5,0 m/s",
+    "linha": "a = 16,0/4,0",
+    "nota": "substitui"
+   },
+   {
+    "linha": "a = 4 m/s²",
+    "nota": "divide"
+   },
+   {
+    "linha": "v0 = 18,0/3,6",
     "nota": "km/h para m/s"
    },
    {
-    "linha": "v = 5,0 + 4·5,0 = 25 m/s",
-    "nota": "função da velocidade"
+    "linha": "v0 = 5,0 m/s",
+    "nota": "divide"
    },
    {
-    "linha": "s = 5,0·5,0 + 4·5,0²/2 = 75 m",
-    "nota": "função horária do espaço"
+    "linha": "v = v0 + a × t",
+    "nota": "aceleração constante"
+   },
+   {
+    "linha": "v = 5,0 + 4 × 5,0",
+    "nota": "substitui"
+   },
+   {
+    "linha": "v = 25 m/s",
+    "nota": "soma"
+   },
+   {
+    "linha": "s = v0 × t + (a × t²)/2",
+    "nota": "distância com aceleração"
+   },
+   {
+    "linha": "s = 5,0 × 5,0 + (4 × 5,0²)/2",
+    "nota": "substitui"
+   },
+   {
+    "linha": "s = 25 + 50",
+    "nota": "calcula cada termo"
+   },
+   {
+    "linha": "s = 75 m",
+    "nota": "soma"
+   },
+   {
+    "linha": "4 m/s², 25 m/s, 75 m",
+    "nota": "resposta"
    }
   ],
   "visual": null,
@@ -831,7 +885,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdd78a2dc": {
   "n": "59",

@@ -716,39 +716,39 @@
    "pista": "Iguale as pressões nos dois êmbolos antes de olhar as fórmulas das alternativas.",
    "passos": [
     {
-     "faz": "Escolha o enunciado certo do princípio",
-     "conta": "transmitida integralmente | a todas as partes do fluido e às paredes",
-     "porque": "A diz 'não integralmente', B diz 'parcialmente' e D exclui as paredes: as três erram o princípio.",
+     "faz": "Confira o princípio de Pascal",
+     "conta": "transmitida integralmente | a todo o fluido e às paredes",
+     "porque": "O princípio diz que a pressão aplicada a um fluido fechado chega inteira a todas as partes dele e às paredes. A diz \"não integralmente\", B diz \"parcialmente\" e D deixa as paredes de fora: sobram C e E.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Iguale as pressões nos êmbolos",
-     "conta": "(m · g)/Ae = (k · x)/As",
-     "porque": "Na entrada, o peso do bloco; na saída, a força da mola comprimida. A pressão é a mesma dos dois lados.",
+     "faz": "Escreva a força em cada êmbolo",
+     "conta": "Fe = m × g | Fs = k × x",
+     "porque": "Na entrada, a força é o peso do bloco: massa vezes gravidade. Na saída, é a força da mola: constante elástica k vezes a compressão x (lei de Hooke). A prova usa x na fórmula sem apresentá-lo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale as pressões",
+     "conta": "Fe/Ae = Fs/As → (m × g)/Ae = (k × x)/As",
+     "porque": "Pressão é força dividida por área, e é a mesma nos dois êmbolos.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a massa",
-     "conta": "(m · g)/Ae = (k · x)/As → m · g = (k · x · Ae)/As → m = (k · x)/g · Ae/As",
-     "porque": "O Ae que divide passa multiplicando; depois o g que multiplica passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Compare com C e E",
-     "conta": "C: m = (g/(k·x)) · (Ae/As) | E: m = ((k·x)/g) · (Ae/As)",
-     "porque": "As duas têm o princípio certo; só E tem a fórmula da conta.",
+     "conta": "m × g = (k × x × Ae)/As → m = ((k × x)/g) × (Ae/As)",
+     "porque": "O Ae que divide passa multiplicando; o g que multiplica passa dividindo. Entre C e E, só a E traz essa fórmula.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa E — a pressão é transmitida integralmente a todo o fluido e às paredes; portanto m = ((k·x)/g) · (Ae/As).",
+   "resposta": "Alternativa E — a pressão é transmitida integralmente a todo o fluido e às paredes; portanto m = ((k × x)/g) × (Ae/As).",
    "checagem": "Pela unidade: k·x é força (N) e g é m/s², então (k·x)/g dá kg; Ae/As é adimensional. E pelo sentido: se Ae < As, um bloco leve basta para segurar uma força grande, e m fica menor que k·x/g, como Ae/As < 1 indica.",
    "erradas": {
-    "A": "Erra o princípio ('não é transmitida integralmente') e inverte as áreas: m = ((k·x)/g) · (As/Ae).",
-    "B": "Diz que a pressão é transmitida 'parcialmente', o contrário de Pascal; e usa As/Ae, a razão invertida.",
-    "C": "O princípio está certo, mas a fórmula está de cabeça para baixo: g/(k·x) tem unidade de 1/kg, não de massa.",
-    "D": "Diz 'somente a todas as partes do fluido', excluindo as paredes, e inverte a razão das áreas (As/Ae)."
+    "A": "Quem marca A troca o princípio: a pressão é, sim, transmitida integralmente. A fórmula também inverte as áreas: o certo é Ae/As, porque Ae passa multiplicando.",
+    "B": "Quem marca B imagina que a pressão se perde pelo caminho. No fluido fechado ela chega inteira. A fórmula também inverte as áreas: o certo é Ae/As.",
+    "C": "O princípio está certo, mas a fórmula inverte (k × x)/g. Em m × g = (k × x × Ae)/As, é o g que passa dividindo, e k × x fica em cima: mola mais comprimida pede bloco mais pesado.",
+    "D": "Quem marca D esquece que o fluido também empurra as paredes: a pressão chega a elas. A palavra \"somente\" torna a frase errada, e a fórmula inverte as áreas: o certo é Ae/As."
    },
-   "armadilha": "Acertar o texto do princípio e não conferir a fórmula: C tem o enunciado correto, mas a expressão invertida.",
+   "armadilha": "Conferir só o texto do princípio leva à alternativa C: ele está certo, mas a fórmula traz g/(k × x), invertida. O certo é (k × x)/g.",
    "alerta": "",
    "essencial": {
     "pede": "O enunciado correto do princípio de Pascal e a massa do bloco que comprime a mola no macaco hidráulico.",
@@ -764,16 +764,20 @@
   ],
   "quadro": [
    {
-    "linha": "(m · g)/Ae = (k · x)/As",
+    "linha": "Fe = m × g",
+    "nota": "peso do bloco"
+   },
+   {
+    "linha": "Fs = k × x",
+    "nota": "força da mola"
+   },
+   {
+    "linha": "(m × g)/Ae = (k × x)/As",
     "nota": "pressões iguais (Pascal)"
    },
    {
-    "linha": "m · g = (k · x · Ae)/As",
-    "nota": "o Ae passa multiplicando"
-   },
-   {
-    "linha": "m = ((k · x)/g) · (Ae/As)",
-    "nota": "o g passa dividindo"
+    "linha": "m = ((k × x)/g) × (Ae/As)",
+    "nota": "isola a massa"
    }
   ],
   "visual": null,
@@ -786,6 +790,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

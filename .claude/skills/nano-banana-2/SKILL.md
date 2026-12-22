@@ -20,15 +20,15 @@ O Higgsfield voltou a ser permitido para gerar imagens ("liberado O USO DE HIGGS
 - por este script;
 - pelo conector Higgsfield (modelo `nano_banana_2`).
 
-Em 21/12/2026 a API do Gemini dava 403 por cobrança na conta do Google.
+Em 21/12/2026 a API do Gemini deu 403 por cobrança na conta do Google, e por isso o dono liberou o Higgsfield. No mesmo dia a conta voltou e o dono mandou trocar para ela ("Troca para o Google"): o caminho preferido é este script; o Higgsfield continua permitido.
 
 ## Chave
 A chave do Gemini é um **segredo de rede** do ambiente (host `generativelanguage.googleapis.com`, cabeçalho
 `x-goog-api-key`), cadastrado pelo dono nas configurações do ambiente. Nunca peça a chave no chat nem a grave em
-arquivo ou variável. Se o script responder 401/403, avise o dono que a chave não está cadastrada.
+arquivo ou variável. Se o script responder 401/403, leia a mensagem de erro que ele mostra: sem chave cadastrada, avise o dono; o 403 também pode ser cobrança na conta do Google (foi o caso em 21/12/2026).
 
 ## Regras do Aprendice (CLAUDE.md)
-- **Imagem gerada é proposta visual:** vai para a página de aprovação e só entra no site com o Sim do dono
+- **Imagem gerada é proposta visual:** vai para a página de aprovação e só entra no site com o Aprovo do dono
   (decisão do dono, 11/11/2026; página de 02/12/2026).
 - **Princípio 8:** nada de emoji nem visual "de IA" genérico; siga as cores do `DESIGN.md` e de
   `docs/cores/paleta.json` (cor de cada matéria; fundo no tom da superfície onde a imagem vai: véu da matéria dentro dela, creme fora, ou transparente; nunca branco nem preto) e o estilo dos ícones

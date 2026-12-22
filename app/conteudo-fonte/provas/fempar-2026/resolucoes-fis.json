@@ -37,13 +37,13 @@
     {
      "faz": "Ache k",
      "conta": "8 = −1 + k(0 − 3)² → 9k = 9 → k = 1",
-     "porque": "Substitua o ponto inicial.",
+     "porque": "A curva é uma parábola (aceleração constante) com ponto mais baixo em t = 3 s e s = −1 m. Por isso s = −1 + k(t − 3)²: em t = 3 o parêntese zera e s = −1. O número k sai de outro ponto do gráfico: em t = 0, s = 8 m.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a aceleração",
-     "conta": "a = 2k = 2 m/s²",
-     "porque": "Em s = s₀ + v₀t + (a/2)t², o coeficiente de t² é a/2.",
+     "conta": "a = 2k → a = 2 × 1 → a = 2 m/s²",
+     "porque": "Com aceleração constante, s = s₀ + v₀t + (a × t²)/2: o número que multiplica t² é a/2. Em −1 + k(t − 3)², quem multiplica t² é k; então k = a/2 e a = 2k.",
      "tipo": "calcular"
     },
     {
@@ -61,7 +61,7 @@
     "D": "Não confere: com a = 4 m/s², partindo de 8 m e parando em 3 s, a posição mínima seria 8 − 18 = −10 m, não −1 m.",
     "E": "6 m/s é o módulo da velocidade inicial, não a aceleração."
    },
-   "armadilha": "Tomar o coeficiente de t² como a aceleração, esquecendo que ele vale a/2.",
+   "armadilha": "Tomar o coeficiente de t² como a aceleração e marcar 1 m/s², a A: ele vale a/2, então a = 2 × 1 = 2 m/s².",
    "alerta": "",
    "essencial": {
     "pede": "O módulo da aceleração pela parábola s × t.",
@@ -77,7 +77,7 @@
   ],
   "quadro": [
    {
-    "linha": "8 = −1 + k × 9",
+    "linha": "8 = −1 + k(0 − 3)²",
     "nota": "ponto em t = 0"
    },
    {
@@ -85,8 +85,8 @@
     "nota": "coeficiente"
    },
    {
-    "linha": "a = 2 × 1 = 2",
-    "nota": "m/s²"
+    "linha": "a = 2 m/s²",
+    "nota": "aceleração"
    }
   ],
   "visual": null,
@@ -99,7 +99,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0046"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pc9573006": {
   "n": "62",
@@ -140,38 +144,38 @@
    "passos": [
     {
      "faz": "Ache a força que move o sistema",
-     "conta": "força externa = peso de m3 = m3 · g",
-     "porque": "Na mesa, o peso de m1 e m2 é anulado pela normal, e não há atrito. Só o peso do bloco pendurado fica sem par.",
+     "conta": "F = m3 · g",
+     "porque": "F é o peso do bloco pendurado: massa vezes gravidade. Na figura, m1 e m2 estão na mesa, que segura o peso deles, e não há atrito. Só o peso de m3 puxa o conjunto.",
      "tipo": "localizar"
     },
     {
      "faz": "Some a massa que é acelerada",
-     "conta": "massa total = m1 + m2 + m3",
-     "porque": "O fio obriga os três blocos a andar juntos, inclusive o pendurado, que também acelera.",
+     "conta": "M = m1 + m2 + m3",
+     "porque": "O fio obriga os três blocos a andar juntos. O pendurado também acelera, então entra na soma.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a segunda lei ao conjunto",
-     "conta": "m3 · g = (m1 + m2 + m3) · a → a = (m3 · g)/(m1 + m2 + m3)",
-     "porque": "Força resultante é massa vezes aceleração. As trações não entram porque são internas ao conjunto.",
+     "conta": "F = M · a → m3 · g = (m1 + m2 + m3) · a → a = (m3 · g)/(m1 + m2 + m3)",
+     "porque": "2ª lei de Newton: força é massa vezes aceleração. As trações (forças do fio) ficam de fora: puxam um bloco para a frente e outro para trás, e se anulam no conjunto.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
      "conta": "a = m3/(m1 + m2 + m3) · g",
-     "porque": "É a expressão da alternativa A.",
+     "porque": "É a mesma expressão, com o g escrito fora da fração: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — a aceleração é m3/(m1 + m2 + m3) · g.",
    "checagem": "Teste casos extremos. Se m1 e m2 fossem quase zero, a ficaria m3 · g/m3 = g: o bloco cairia livre, como deve ser. Se m3 fosse muito pequeno, a ficaria perto de zero. A expressão nunca passa de g, como esperado para um bloco que puxa outros.",
    "erradas": {
-    "B": "Sai de esquecer que o próprio m3 também é acelerado: dividir m3 · g só por m1 + m2. Com m1 e m2 tendendo a zero, isso daria aceleração infinita.",
-    "C": "Não confere: é a razão invertida da B. Com m3 muito maior que m1 + m2, a aceleração iria a zero, quando o bloco deveria cair quase livre.",
-    "D": "Não confere: (m1 + m2 + m3)/m3 é sempre maior que 1, então a passaria de g. Um bloco pendurado puxando outros não acelera mais que em queda livre.",
+    "B": "Quem marca B divide o peso de m3 só pelas massas da mesa, m1 + m2. O bloco pendurado também acelera: a massa total inclui m3.",
+    "C": "Quem marca C esquece m3 na massa total e ainda inverte a fração: põe a massa da mesa em cima. A força (peso de m3) fica no numerador; a massa total, embaixo.",
+    "D": "Quem marca D acha as duas massas certas, mas inverte a fração. Assim a aceleração passaria de g, e um bloco que puxa outros não cai mais rápido que em queda livre.",
     "E": "m3 · g é o peso do bloco pendurado, uma força em newtons, não uma aceleração. É a força que move o sistema, e ainda falta dividir pela massa total."
    },
-   "armadilha": "Dividir o peso de m3 só pelas massas da mesa: o bloco pendurado também precisa ser acelerado.",
+   "armadilha": "Dividir o peso de m3 só pelas massas da mesa, m1 + m2, e marcar B. O bloco pendurado também é acelerado.",
    "alerta": "",
    "essencial": {
     "pede": "A aceleração do conjunto de três blocos ligados por fio, com um pendurado.",
@@ -188,19 +192,27 @@
   "quadro": [
    {
     "linha": "F = m3 · g",
-    "nota": "só o peso pendurado move o sistema"
+    "nota": "só o peso pendurado puxa"
    },
    {
     "linha": "M = m1 + m2 + m3",
     "nota": "massa que acelera"
    },
    {
+    "linha": "F = M · a",
+    "nota": "2ª lei de Newton"
+   },
+   {
     "linha": "m3 · g = (m1 + m2 + m3) · a",
-    "nota": "segunda lei no conjunto"
+    "nota": "substitui F e M"
    },
    {
     "linha": "a = (m3 · g)/(m1 + m2 + m3)",
     "nota": "isola a"
+   },
+   {
+    "linha": "a = m3/(m1 + m2 + m3) · g",
+    "nota": "forma da alternativa A"
    }
   ],
   "visual": null,
@@ -213,7 +225,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0049"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3e1d3149": {
   "n": "70",
@@ -250,27 +265,33 @@
    "pista": "Comece pela polia: qual é a tração no fio horizontal que chega ao nó?",
    "passos": [
     {
-     "faz": "Ache a tração no fio horizontal",
-     "conta": "tração horizontal = mB × g",
-     "porque": "B está parado, e a polia ideal só muda a direção do fio: a tração que sobe de B chega inteira ao nó.",
+     "faz": "Ache a tração do fio horizontal",
+     "conta": "T1 = mB × g",
+     "porque": "Tração é a força com que o fio puxa. B está parado: T1 é igual ao peso dele, massa vezes gravidade g. A polia ideal só muda a direção, e a mesma T1 chega ao nó, o ponto onde os três fios se encontram.",
      "tipo": "localizar"
     },
     {
      "faz": "Decomponha o fio inclinado",
-     "conta": "horizontal: T × cos 30° | vertical: T × sen 30°",
-     "porque": "O ângulo de 30° é com o teto, que é horizontal; por isso o cosseno fica na horizontal.",
+     "conta": "parte horizontal = T × cos 30° | parte vertical = T × sen 30°",
+     "porque": "T é a tração do fio inclinado. Os 30° são com o teto, que é horizontal: a parte horizontal, encostada no ângulo, leva o cosseno, e a vertical, o seno.",
      "tipo": "localizar"
     },
     {
-     "faz": "Equilibre o nó nas duas direções",
+     "faz": "Equilibre o nó",
      "conta": "T × cos 30° = mB × g | T × sen 30° = mA × g",
-     "porque": "A parte horizontal equilibra o fio que vai à polia; a vertical sustenta o bloco A.",
+     "porque": "O nó está parado, então as forças nele se cancelam em cada direção: a parte horizontal de T iguala T1, e a vertical iguala o peso de A.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Divida uma equação pela outra",
+     "conta": "(mA × g)/(mB × g) = (T × sen 30°)/(T × cos 30°) → mA/mB = sen 30°/cos 30°",
+     "porque": "A pergunta é mA/mB, então a equação de A fica em cima. Dividindo, g e T cancelam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida e conclua",
-     "conta": "mA/mB = sen 30°/cos 30° = tg 30° = (1/2)/(√3/2) = √3/3",
-     "porque": "T e g cancelam na divisão. É a alternativa B.",
+     "faz": "Ponha os valores",
+     "conta": "mA/mB = (1/2)/(√3/2) = 1/√3 = √3/3",
+     "porque": "sen 30° = 1/2 e cos 30° = √3/2. Multiplicando em cima e embaixo por √3, a raiz sai do denominador. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -282,7 +303,7 @@
     "D": "Sai de usar o cosseno no lugar da tangente: cos 30° = √3/2 compara a parte horizontal com a tração inteira, não com o peso de A.",
     "E": "Sai de inverter a razão: √3 = 1/tg 30° é mB/mA, e a pergunta pede mA/mB."
    },
-   "armadilha": "Inverter a razão ou trocar a tangente pelo seno ou pelo cosseno: a pergunta é mA/mB e a divisão das duas equações dá tg 30°.",
+   "armadilha": "Dividir na ordem errada, mB/mA, dá √3, letra E. A pergunta é mA/mB: a massa de A fica em cima.",
    "alerta": "",
    "essencial": {
     "pede": "a razão mA/mB entre as massas dos blocos em equilíbrio",
@@ -298,20 +319,24 @@
   ],
   "quadro": [
    {
-    "linha": "tração horizontal = mB · g",
-    "nota": "polia ideal"
+    "linha": "T1 = mB × g",
+    "nota": "peso de B"
    },
    {
-    "linha": "T · cos 30° = mB · g",
-    "nota": "horizontal"
+    "linha": "parte horizontal = T × cos 30° | parte vertical = T × sen 30°",
+    "nota": "30° com a horizontal"
    },
    {
-    "linha": "T · sen 30° = mA · g",
-    "nota": "vertical"
+    "linha": "T × cos 30° = mB × g | T × sen 30° = mA × g",
+    "nota": "nó parado"
    },
    {
-    "linha": "mA/mB = tg 30° = √3/3",
-    "nota": "dividindo"
+    "linha": "(mA × g)/(mB × g) = (T × sen 30°)/(T × cos 30°) → mA/mB = sen 30°/cos 30°",
+    "nota": "g e T cancelam"
+   },
+   {
+    "linha": "mA/mB = (1/2)/(√3/2) = 1/√3 = √3/3",
+    "nota": "tangente de 30°"
    }
   ],
   "visual": null,
@@ -324,7 +349,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0050"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P87d4e5bc": {
   "n": "64",
@@ -364,27 +392,27 @@
    "pista": "Antes de mexer com energia, descubra com que velocidade o par sai, usando a grandeza que se conserva em qualquer choque.",
    "passos": [
     {
-     "faz": "Conserve a quantidade de movimento",
-     "conta": "m × v0 = 3m × v → v = v0/3",
-     "porque": "Sem atrito, a quantidade de movimento antes do choque é igual à de depois; o par tem massa 3m.",
+     "faz": "Ache a velocidade do conjunto",
+     "conta": "m × v0 = (m + 2m) × v → m × v0 = 3m × v → v = v0/3",
+     "porque": "Quantidade de movimento (Q) é massa vezes velocidade. No choque só há forças entre as partículas, e o total não muda. Antes, só a de massa m anda, com v0; depois, as duas juntas somam 3m e têm velocidade v.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a energia antes",
      "conta": "E0 = m × v0²/2",
-     "porque": "Antes, só a partícula de massa m se move.",
+     "porque": "Energia cinética é massa vezes velocidade ao quadrado, sobre 2. Antes, só a partícula de massa m se move.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a energia depois",
-     "conta": "E = 3m × (v0/3)²/2 = 3m × v0²/18 = m × v0²/6",
-     "porque": "Depois, a massa 3m se move com v0/3; o quadrado da velocidade divide por 9.",
+     "conta": "E = 3m × v²/2 → E = 3m × (v0/3)²/2 → E = 3m × v0²/18 → E = m × v0²/6",
+     "porque": "Depois, a massa é 3m e a velocidade é v0/3. Ao quadrado, o 3 vira 9, e 9 × 2 = 18.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida e conclua",
-     "conta": "E/E0 = (m × v0²/6)/(m × v0²/2) = 2/6 = 1/3",
-     "porque": "A massa e v0 cancelam; sobra 1/3, alternativa D.",
+     "faz": "Divida as duas energias",
+     "conta": "E/E0 = (m × v0²/6)/(m × v0²/2) → E/E0 = 2/6 → E/E0 = 1/3",
+     "porque": "Dividir por uma fração é multiplicar pela inversa; m × v0² cancela. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -396,7 +424,7 @@
     "C": "Sai de tratar as massas como iguais: m × v0 = 2m × v dá v = v0/2 e E/E0 = 1/2. A segunda massa é 2m.",
     "E": "Sai de fazer só (v/v0)² = (1/3)² = 1/9, esquecendo que a massa que se move triplicou."
    },
-   "armadilha": "Elevar 1/3 ao quadrado e parar em 1/9: a massa em movimento também mudou, de m para 3m.",
+   "armadilha": "Elevar 1/3 ao quadrado e parar em 1/9 leva à alternativa E: a massa em movimento também mudou, de m para 3m.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre a energia cinética depois e antes de um choque em que as partículas grudam.",
@@ -424,12 +452,20 @@
     "nota": "antes"
    },
    {
-    "linha": "E = 3m × (v0/3)²/2 = m × v0²/6",
+    "linha": "E = 3m × (v0/3)²/2",
     "nota": "depois"
    },
    {
-    "linha": "E/E0 = (1/6)/(1/2) = 1/3",
-    "nota": "alternativa D"
+    "linha": "E = m × v0²/6",
+    "nota": ""
+   },
+   {
+    "linha": "E/E0 = 2/6",
+    "nota": "m × v0² cancela"
+   },
+   {
+    "linha": "E/E0 = 1/3",
+    "nota": ""
    }
   ],
   "visual": null,
@@ -442,7 +478,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0054"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdda17fc0": {
   "n": "63",
@@ -507,38 +546,44 @@
    "passos": [
     {
      "faz": "Calcule o volume do bloco",
-     "conta": "V = 20 cm² × 50 cm = 1000 cm³",
-     "porque": "Paralelepípedo: área da base vezes altura.",
+     "conta": "V = A × h | V = 20 × 50 = 1000 cm³",
+     "porque": "Volume do paralelepípedo é a área da base (A) vezes a altura (h), as duas do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o volume submerso a mais",
-     "conta": "ΔV = (4/5 − 1/2) × 1000 = 3/10 × 1000 = 300 cm³ = 3 × 10⁻⁴ m³",
-     "porque": "A força fez submergir uma fração a mais do bloco; 1 m³ = 10⁶ cm³.",
+     "faz": "Escreva o empuxo",
+     "conta": "E = d(água) × V(sub) × g",
+     "porque": "Empuxo (E) é a força da água para cima. Vale o peso da água que o bloco tira do lugar: densidade vezes volume submerso dá a massa dessa água, e vezes g dá o peso.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache o peso pela flutuação",
+     "conta": "V₁ = 1/2 × 1000 = 500 cm³ = 5 × 10⁻⁴ m³ | P = E₁ = 1000 × 5 × 10⁻⁴ × 10 = 5 N",
+     "porque": "Sem a força, o bloco flutua parado com metade submersa: o peso P é igual ao empuxo. Para sair em newtons, 1 g/cm³ vira 1000 kg/m³ e o volume vai em m³ (divida por 10⁶).",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale F ao empuxo extra",
-     "conta": "F = d(água) × ΔV × g = 1000 × 3 × 10⁻⁴ × 10 = 3 N",
-     "porque": "O peso não mudou; todo o empuxo novo é contrabalançado pela força.",
+     "faz": "Calcule o empuxo com a força",
+     "conta": "V₂ = 4/5 × 1000 = 800 cm³ = 8 × 10⁻⁴ m³ | E₂ = 1000 × 8 × 10⁻⁴ × 10 = 8 N",
+     "porque": "Agora 4/5 do bloco estão dentro da água: a mesma fórmula, com o volume submerso novo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "F = 3 N → alternativa B",
-     "porque": "É a intensidade da força aplicada.",
+     "faz": "Equilibre as forças",
+     "conta": "E₂ = P + F → F = E₂ − P | F = 8 − 5 = 3 N",
+     "porque": "O empuxo aponta para cima; o peso e a força F, para baixo. O bloco está parado: os dois lados se igualam. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3 N.",
    "checagem": "Faça pelas forças inteiras: o peso é o empuxo de 500 cm³ de água, 0,5 kg × 10 = 5 N; com 800 cm³ submersos o empuxo vira 0,8 kg × 10 = 8 N. A força é a diferença: 8 − 5 = 3 N.",
    "erradas": {
-    "A": "Sai de usar a parte que ficou fora da água: (1 − 4/5) × 1000 = 200 cm³ → 0,2 kg × 10 = 2 N.",
-    "C": "Não confere: 4 N de empuxo extra exigiriam 400 cm³ a mais, ou 9/10 do bloco submerso, e não 4/5.",
-    "D": "Sai de dar o peso do bloco: metade submersa, 500 cm³ de água → 0,5 kg × 10 = 5 N.",
-    "E": "Sai de dar o empuxo total final, 800 cm³ → 0,8 kg × 10 = 8 N, sem descontar o peso."
+    "A": "Sai de usar a parte que ficou fora da água: 1/5 × 1000 = 200 cm³, ou 0,2 kg de água, e 0,2 × 10 = 2 N. A força depende do que afundou a mais, não do que sobrou fora.",
+    "C": "Sai de multiplicar o peso pela fração submersa: 4/5 × 5 = 4 N. O 4/5 é a fração do volume do bloco, e serve para achar o empuxo: 8 N.",
+    "D": "5 N é o peso do bloco, igual ao empuxo antes da força. A força é o que o empuxo novo tem a mais: 8 − 5 = 3 N.",
+    "E": "8 N é o empuxo com 4/5 submersos. Faltou descontar o peso, que também puxa para baixo: 8 − 5 = 3 N."
    },
-   "armadilha": "Dar o empuxo total (8 N) ou o peso (5 N): a força é só a diferença entre eles.",
+   "armadilha": "Parar no empuxo e marcar 8 N (alternativa E). O peso de 5 N já empurra o bloco para baixo; a força só completa o que falta.",
    "alerta": "",
    "essencial": {
     "pede": "A força vertical que leva o bloco de 1/2 para 4/5 do volume submerso.",
@@ -558,20 +603,28 @@
     "nota": "volume do bloco"
    },
    {
-    "linha": "ΔV = (4/5 − 1/2) × 1000",
-    "nota": "fração a mais"
+    "linha": "E = d(água) × V(sub) × g",
+    "nota": "peso da água deslocada"
    },
    {
-    "linha": "ΔV = 300 cm³ = 3 × 10⁻⁴ m³",
-    "nota": "em m³"
+    "linha": "V₁ = 1/2 × 1000 = 500 cm³ = 5 × 10⁻⁴ m³",
+    "nota": "metade submersa"
    },
    {
-    "linha": "F = 1000 × 3 × 10⁻⁴ × 10",
-    "nota": "empuxo extra"
+    "linha": "P = E₁ = 1000 × 5 × 10⁻⁴ × 10 = 5 N",
+    "nota": "peso do bloco"
    },
    {
-    "linha": "F = 3 N",
-    "nota": "alternativa B"
+    "linha": "V₂ = 4/5 × 1000 = 800 cm³ = 8 × 10⁻⁴ m³",
+    "nota": "4/5 submersos"
+   },
+   {
+    "linha": "E₂ = 1000 × 8 × 10⁻⁴ × 10 = 8 N",
+    "nota": "novo empuxo"
+   },
+   {
+    "linha": "F = 8 − 5 = 3 N",
+    "nota": "força aplicada"
    }
   ],
   "visual": null,
@@ -584,7 +637,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2f09810d": {
   "n": "66",

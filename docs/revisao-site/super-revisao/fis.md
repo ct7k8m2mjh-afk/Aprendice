@@ -22,9 +22,83 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F01.5 | 61 | 240 | 219 | 57 | 27 de 60 (1ª); 2ª: letras certas em todas; faltas restantes = contas intermediárias e leis gerais (leigo-limite) | Pf32f80b2 (discutível, avaliar anulação); P621070f0 e P4bd9fa8f (confirmados com ressalva) |
 | F01.6 | 24 | 96 | 81 | 23 | 2 de 24 (1ª); 2ª: letras certas em todas, 16 de 22 só com a resolução; o resto é a ferramenta (α, β viram símbolo de letra) ou outro conteúdo | 0 suspeito |
 | F02.1 | 84 | 278 | 269 | 75 | 50 de 84 (1ª); 2ª: letras certas em todas, 20 de 34 só com a resolução | P677fca9e e P2236c0ac confirmados |
+| F02.2 | 48 | 155 | 152 | 44 | 15 de 48 (1ª); 2ª: letras certas em todas, 28 de 33 só com a resolução; P38572747 leigo-limite (teste de alternativas) | P38572747 e Pd7d43de1 (conferem com o preliminar); Pea759879 confirmado com ressalva |
+| F02.3 | 43 | 245 | 238 | 42 | 2 de 43 (1ª); 2ª: letras certas em todas, 25 de 41 só com a resolução; o resto teve 3ª correção ou é lei geral (leigo-limite) | 0 suspeito |
+| F02.4 | 23 | 246 | 240 | 23 | 3 de 23 (1ª); 2ª: letras certas em todas, 15 de 20 só com a resolução; o resto já está explicado no passo (leigo-limite) | Ped0dc1fd e Ped1f3d2d com ressalva (letra oficial mantida) |
+| F02.5 | 46 | 525 | 496 | 46 | 4 de 46 (1ª); 2ª: letras certas em todas, 11 de 42 só com a resolução; o resto pede a demonstração de lei geral (Torricelli, seno e cosseno), leigo-limite | Pcfc0006a (avaliar anulação); P73d3c393 (preliminar confirmado) |
+| F02.6 | 48 | 474 | 461 | 48 | 30 de 48 (1ª); 2ª: letras certas em todas, 5 de 18 só com a resolução; o resto pede a origem de lei geral (v = ω × r, v²/r, 2πr), leigo-limite, ou teve 3ª correção | P6b7b7c37 com ressalva (letra oficial mantida) |
+| F02.7 | 28 | 278 | 275 | 28 | 7 de 28 (1ª); 2ª: letras certas em todas, 17 de 21 só com a resolução | 0 suspeito; P411dadef confirmado (imprecisões do enunciado no alerta) |
+| F03.1 | 62 | 691 | 687 | 62 | 6 de 62 (1ª); 2ª: letras certas em todas, 44 de 56 só com a resolução; 10 das 12 restantes tiveram 3ª correção | 0 suspeito; Pfbe39950 confirmado com ressalva |
+| F03.2 | 47 | 339 | 337 | 47 | 10 de 47 (1ª); 2ª: letras certas em todas, 32 de 37 só com a resolução; as 5 restantes tiveram 3ª correção | 0 suspeito |
+| F03.3 | 54 | 458 | 456 | 54 | 8 de 54 (1ª); 2ª: letras certas em todas, 41 de 46 só com a resolução; 3 das 5 restantes tiveram 3ª correção | Pcf8a74a9 com ressalva; Pa17874c9 depende do gabarito definitivo da URCA 2027.1; P89992279 (preliminar, confere) |
+| F03.4 | 15 | 130 | 129 | 15 | 0 de 15 (1ª); 2ª: letras certas em todas, 12 de 15 só com a resolução; 2 das 3 restantes tiveram 3ª correção | P00f118ba com ressalva (oficial C mantida) |
+| F03.5 | 33 | 270 | 266 | 33 | 1 de 33 (1ª); 2ª: letras certas em todas, 29 de 32 só com a resolução; 2 das 3 restantes tiveram 3ª correção | 0 suspeito |
+| F03.6 | 50 | 430 | 427 | 50 | 2 de 50 (1ª); 2ª: letras certas em todas, 43 de 48 só com a resolução; 3 das 5 restantes tiveram correção depois | Pf3199817 com ressalva; Pb540af3d e P5e3c2b4d (preliminares, conferem) |
+| F04.1 | 46 | 351 | 345 | 46 | 1 de 46 (1ª); 2ª: letras certas em todas, 32 de 45 só com a resolução; 7 das 13 restantes tiveram 3ª correção, o resto é hipótese que o enunciado não dá (direção da força, valor de g), dita no passo | Pb7a742d3 com ressalva; Pdfed097c (preliminar, confere) |
+| F04.2 | 26 | 179 | 175 | 26 | 10 de 26 (1ª); 2ª: letras certas em todas, 12 de 16 só com a resolução; o resto é dado que o enunciado não traz (g, bola parada, molas relaxadas), dito no passo | 0 suspeito |
+| F04.3 | 76 | 507 | 500 | 76 | 37 de 76 (1ª); 2ª: letras certas em todas, 30 de 39 só com a resolução; 3 das 9 restantes tiveram 3ª correção, o resto é valor de tabela ou leitura da banca | P999381f0 com ressalva; P0e5038b6, Pc5f97dfa e P535281aa (preliminares, conferem) |
+| F04.4 | 39 | 256 | 256 | 39 | 19 de 39 (1ª); 2ª: letras certas em todas, 17 de 20 só com a resolução; as 3 restantes tiveram 3ª correção | todas conferem |
+| F04.5 | 12 | 89 | 89 | 12 | 9 de 12 (1ª); 2ª: letras certas em todas, 2 de 3 só com a resolução; a restante teve 3ª correção | Pf6d08e44 (ITA 2022, B) depende de valores usuais que a prova não dá (c, distância Terra-Sol, sol em metade do dia); confere |
+| F05.1 | 30 | 207 | 205 | 30 | 12 de 30 (1ª); 2ª: letras certas em todas, 15 de 18 só com a resolução; 2 tiveram 3ª correção, e em Pd28be92f o dado que falta está na questão anterior da prova | Pea6efa87 (preliminar, confere); Pd28be92f com print sem a massa do gato; P710ce698 (Acafe 2025) lê o ECG como corrente |
+| F05.2 | 25 | 197 | 197 | 25 | 15 de 25 (1ª); 2ª: letras certas em todas, 6 de 10 só com a resolução; as 4 restantes tiveram 3ª correção | todas conferem; P43ae5aef, Pc0cd74da e Pf8042133 dependem da leitura do enunciado, dita nos passos |
+| F05.3 | 27 | 206 | 204 | 27 | 14 de 27 (1ª); 2ª: letras certas em todas, 7 de 13 só com a resolução; 4 das 6 restantes tiveram 3ª correção; P55ae323d e P8963dd0f dependem de dado que a prova não dá, dito no passo | todas conferem; P55ae323d (ITA 2025) supõe o segundo carrinho parado; P8963dd0f supõe a bola de basquete muito mais pesada |
+| F05.4 | 6 | 46 | 46 | 6 | 1 de 6 (1ª); 2ª: 5 de 5 só com a resolução | todas conferem |
+| F06.1 | 14 | 114 | 113 | 14 | 5 de 14 (1ª); 2ª: letras certas em todas, 1 de 9 só com a resolução; 7 das 8 restantes tiveram 3ª correção (por que a área igual pede arco maior) | todas conferem |
+| F06.2 | 32 | 280 | 271 | 32 | 14 de 32 (1ª); 2ª: letras certas em todas, 9 de 18 só com a resolução; o resto é constante conhecida, lei geral ou defeito do enunciado, dito no passo | Peeafb65b com defeito no enunciado (oficial B mantida, com aviso) |
+| F06.3 | 22 | 187 | 185 | 22 | 8 de 22 (1ª); 2ª: letras certas em todas, 10 de 14 só com a resolução; 2 das 4 restantes tiveram 3ª correção, as outras usam valor conhecido que a prova não dá, dito no passo | todas conferem; P5ed062ee (ITA 2024) com ressalva; P886c06eb difere 1% da banca |
+| F06.4 | 19 | 161 | 160 | 19 | 8 de 19 (1ª); 2ª: letras certas em todas, 8 de 11 só com a resolução; 2 das 3 restantes tiveram 3ª correção; em Pae731d37 é leitura da banca | P614466eb (Unicentro 2024, D) e Pae731d37 com ressalva, ditas nos passos |
+| F07.1 | 26 | 218 | 215 | 26 | 9 de 26 (1ª, uma letra errada, Pde125d63); 2ª: letras certas em todas, 11 de 17 só com a resolução; 5 das 6 restantes tiveram 3ª correção | todas conferem; P6035f079 (URCA 2023.2, E) com ressalva |
+| F07.3 | 4 | 24 | 24 | 4 | 0 de 4 (1ª); 2ª: 4 de 4 só com a resolução | todas conferem |
+| F07.2 | 46 | 332 | 329 | 46 | 1 de 46 (1ª); 2ª: letras certas em todas, 35 de 45 só com a resolução; 8 das 10 restantes tiveram 3ª correção, as outras usam constantes que a prova não dá, dito no passo | todas conferem; P2ea9b0c5 (ITA 2026) exige o tubo de conexão cheio, visto na figura |
 
 ## Para a coordenação
 
+- **Gabarito com ressalva, avaliar** Peeafb65b (PUC Minas 2021/2 Medicina q40, F06.2; oficial B, 200 N): o enunciado põe o corpo a
+  "2R a partir da superfície" (3R do centro, cerca de 89 N, sem alternativa); os 200 N só saem com 2R contado do centro. O texto ainda diz
+  que g cai "inversamente à distância" e o gráfico cai com o quadrado. Dois professores apontaram o defeito; não achamos errata (pucminas.br
+  bloqueado aqui). A letra B fica, com o aviso num passo que o aluno vê.
+- **Gabarito com ressalva** P614466eb (Unicentro 2024 Física 2, F06.4; oficial D, do edital definitivo): a III (Lua em órbita circular com a Terra
+  no centro) só vale como hipótese do método de Aristarco; o 1º professor marcou A, o 2º marcou D. A letra fica e o passo da III diz isso.
+  Ao rever, conferir a linha "Física 2" no PDF do edital (site bloqueado aqui).
+- **Gabarito com ressalva** P5ed062ee (ITA 2024 q4, F06.3; B): o enunciado não dá velocidade de escape nem raio; dois professores chegam a 0,98.
+- **Gabarito com ressalva** P6035f079 (URCA 2023.2 q5, F07.1; E): exige volume constante (casca rígida), que a prova não diz; dois professores: E.
+- **Gabarito com ressalva** P999381f0 (UFSM 2025 q9, F04.3; oficial A): a IV só é verdadeira se "trabalho" for a energia total
+  gasta; I, II e III são falsas, e A é a única alternativa possível. A leitura vai no passo.
+- **Gabarito com ressalva** Pb7a742d3 (UERR 2024 q38, F04.1; oficial C, certa): a A ("a variação da energia cinética é constante")
+  também se defende ao pé da letra, porque a variação é zero em todo o trecho. C mantida; a resolução explica a troca.
+- **Erro de física corrigido (informação)** P806713a7 (Fuvest 2026, colher na xícara, F03.6): a imagem 1 é equilíbrio instável, não
+  indiferente, e na 3 o apoio é a asa da xícara. Dois professores, sozinhos, chegaram a isso pelas fotos ampliadas; a
+  letra E não muda. Sem resolução publicada para comparar (site do Objetivo bloqueado nesta sessão).
+- **Gabarito com ressalva** Pf3199817 (Unicentro 2027 q45, F03.6; oficial C): com 45°, a D, lida como soma de números, também
+  dá o peso. C mantida; o alerta registra.
+- **Preliminares conferidos** Pea6efa87 (UFRR 2025, F05.1, D), P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
+- **PROVA INTEIRA A CONFERIR: URCA 2027.1 (`urca-2027-1`)**: a banca publicou o gabarito definitivo em 13/11/2026 (há questões
+  "NULA" no 1º dia), e o `prova.json` ainda usa o preliminar. Os PDFs não abrem nesta sessão (rede bloqueada):
+  https://cdn.blog.estrategiavestibulares.com.br/vestibulares/wp-content/uploads/2026/11/Gabarito-Oficial-1o-dia.pdf e
+  https://www.urca.br/cev/processo-seletivo-2027-1/. Trocar as letras que mudaram e tirar as anuladas. Em Física, conferir
+  primeiro Pa17874c9 (q3, F03.3): dois professores marcaram C, a letra preliminar, com ressalva (D sairia no limite do
+  escorregamento).
+- **Gabarito com ressalva** Pcf8a74a9 (Unitins 2024 q1, F03.3; oficial B, mantido no definitivo): os dados se contradizem (45°
+  com catetos de 3 m e 4 m); B só sai com 45° e rampa de 5 m. Pela altura, v ≈ 7,7 m/s, fora das alternativas. Dois
+  professores marcaram B só por isso.
+- **Gabarito com ressalva** P00f118ba (UEL 2023 q20, F03.4; oficial C, 20 000 N, mantido no definitivo): C é a tração no elástico
+  (lei de Hooke, leitura da justificativa da banca); a força total sobre o avião é a D. Dois professores, sozinhos,
+  marcaram D. A resolução mantém C e explica a diferença.
+- **Gabarito com ressalva** P6b7b7c37 (UEL 2020 q50, F02.6; oficial C): vale se, na II, "aceleração linear" for a
+  tangencial (nula no MCU) e se a IV supuser velocidade linear fixa (a = v²/r). Um professor marcou C com certeza média;
+  o outro, sozinho, marcou E. A resolução mantém C e diz as duas leituras. Site da UEL bloqueado nesta sessão.
+- **Gabarito discutível — avaliar anulação** Pcfc0006a (PUC-Rio 2025, F02.5, canhão e bolinha; oficial E, 26 m/s): a menor
+  velocidade que leva a bolinha à borda (5 m acima, a 24 m) é √(g × (H + √(H² + d²))) ≈ 17,2 m/s, que não está nas
+  alternativas; com 19 m/s (C) ela já chega. 26 só vale se a borda for o ponto mais alto da trajetória, condição que o
+  enunciado não traz. Dois professores, sozinhos, chegaram a isso. Site da PUC-Rio bloqueado nesta sessão.
+- **Preliminar confirmado** P73d3c393 (UECE 2025.2, F02.5): dois professores, sozinhos, marcaram C, a letra preliminar.
+- **Gabarito com ressalva** Ped0dc1fd (UDESC 2024.1, F02.4, queda diante da janela; oficial D, 6º andar, mantido no
+  definitivo): a conta (21 m, 7 vãos de 3 m) é certa, mas D só sai com a janela do térreo a 3 m do solo, o que o
+  enunciado não diz; com ela no nível do chão seria o 7º andar (A). Dois professores, sozinhos, marcaram A. A resolução
+  mantém D e diz a hipótese no passo.
+- **Gabarito com ressalva** Ped1f3d2d (ACAFE verão 2026, F02.4; oficial A, 8,3 m/s): A vale para distância
+  percorrida/tempo (25/3); pela definição usual, Δs/Δt, seria 15/3 = 5,0 m/s (B). Dois professores, sozinhos, marcaram
+  B. A resolução mantém A e diz qual definição a banca usa. Prova comentada da Acafe bloqueada nesta sessão.
 - **Gabarito discutível — avaliar anulação** Pf32f80b2 (UPE 2021 SSA3 q72, F01.5, aniquilação elétron-pósitron; oficial E,
   1,2 × 10⁻² Å): E só sai pondo toda a energia do par (2·m·c²) num único fóton, λ = h/(2·m·c) ≈ 0,0121 Å, o que fere a
   conservação da quantidade de movimento (um par lento gera dois fótons). O correto, λ = h/(m·c) ≈ 0,0243 Å, não está
@@ -56,6 +130,51 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   explica a leitura da banca.
 
 ## Texto da questão para a coordenação (DADO)
+- **PRINT ENTREGA A RESPOSTA** P98c3728a (Acafe 2026 inverno q29, F03.2): a alternativa B, a certa, está em negrito e com
+  os traços de fração em vermelho (o recorte veio da prova comentada). Recortar do caderno comum, sem comentário. Busca
+  por vermelho nos prints das 12 provas da Acafe: só esta (negrito sem vermelho não foi procurado).
+- PRINT, F03.2 (baixa, dá para resolver): P7e12eb0b (Unitins 2025/2 q4) com as alternativas noutra caixa e o topo do "A)"
+  encostado na borda; P8285e5e2 (Cederj 2020.1 q21) corta o índice "L" da D; Pd37dd3e5 (Santa Casa 2022 q49) traz um
+  pedaço do cabeçalho da questão seguinte; P2aace0af (UVA 2026.1 q39) inclui a caixa de rascunho; P15a8a17e (Unitins
+  2023/1 q3) emendado com leve desalinhamento; P6fa4dff4 e P47fd047c com restos da margem à esquerda.
+- PRINT, F03.3 (baixa, dá para resolver): P3f4d1d52 (ENEM 2025 q108) com restos da coluna vizinha à esquerda; P1f01dbea (UEG
+  2024/2 q30) com pedaço de desenho no rodapé; Pe0573ef8 (UFU 2025 q19) corte rente à D; P6514169d (UFT 2023/2 q56) com
+  a palavra "frenagem" cortada na figura.
+- PRINT P86489a44 (ITA 2025 q17, F03.6): cortado embaixo, o "8" da alternativa D (3L/8) aparece pela metade; recortar de novo.
+  Pb135b1d0 (Unitins 2023/2 q3) traz um resto do selo da questão seguinte (baixa).
+- PRINT, F04.2 (baixa): Pe95eb0ed (UFPR 2026 q11) com uma linha cortada e duplicada no topo; P40f21c58 (PUC Minas 2022/2 q40)
+  com o número da página no meio. Pf53c5ee1 (UFSM 2024 q18) diz "mesmas hipóteses" da q17 (g = 9,81 m/s²), que o print não
+  mostra: falta o texto-base.
+- PRINT P4a412374 (UFU 2023 q22, F04.3): corta ao meio a linha da alternativa D; recortar de novo.
+- PRINT P60369b64 (UFT 2022/2 q55, F03.2): a figura D está cortada embaixo (falta o chão); dá para resolver.
+- **PRINT SEM DADO ESSENCIAL** Pd28be92f (UFSM 2024 q19, F05.1): falta a massa do gato (3,20 kg, dada na q18), e sem ela o
+  aluno não resolve; a figura das prateleiras também está partida. Juntar o texto-base das q17 e q18 ao print.
+- PRINT P764fce23 (UNEMAT, F06.1/F06.2): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
+- PRINT com sobra que não atrapalha: Pbe492471 (Unitins 2022), P639d94cc (ENEM 2024), Pb8074628 (PUC Minas), P78558614 (PUC-SP 2026).
+- DADO, F07.4: texto extraído ruim, print certo: P75b4cf6a e P7db14eb1 ("Dado" colado na E), Pc4941ba7 (rótulos da figura na D),
+  Pdb47aeaa, Pe59e67a2 e Pefc7ba21 (fórmulas embaralhadas), P036abe46 (setas de vetor perdidas: pelo texto a letra parece A; o certo é B).
+- DADO, F07.2 e F07.3: texto extraído ruim, print certo: P5bd0176c (frações de B, D e E), P79e085fd (faltam fórmulas), Pbfd8c979 (D),
+  P465a0f75 (E), P8e9a3e2d (E), P935c76f8 (caracteres estranhos), Pfe95ab06 e Pad8fe9e4 (alternativas vazias).
+- DADO, F07.1: alternativas extraídas com sobra ou sem expoente, print certo: Pdd1af251 (D "0,88 41"), Pdaf523bc (D, "43" no fim),
+  P606559b0 e P780f62ad (sem expoente), P4e43cb4c e Pa516b46a (símbolos quebrados).
+- DADO, F06.2: alternativas extraídas embaralhadas ou com número errado, print certo: P16f8559e, P1eb72652, Pd09ea612, P602bdb09, Pa02b1056,
+  Pe75e787b; "31" colado na D em Peeafb65b e P3db0ae9a.
+- PRINT P5a880439 (Fatec 2022/2 q17, F03.1): os quadrinhos estão cortados na metade direita da página; a pergunta é
+  justamente sobre o segundo quadrinho (dá para ver o foguete, mas não o título inteiro). Conferir também a q16, que usa
+  o mesmo texto-base. Recortar de novo na largura toda da página.
+- PRINT P6388b9ba (UFSM 2024 q20, F03.1): a figura das prateleiras foi cortada em duas metades e empilhada (P3 e P2 em cima,
+  P1 e o piso embaixo). As q17 e q18 (Pf53c5ee1, F04.2) têm o mesmo defeito, conferido; a
+  q19 usa a mesma figura. Recortar de novo na largura toda.
+- DADO, F05.1: alternativas com sujeira de extração (o print está certo): P14c3bce4 ("0,018 42"), P9ba4fbd1 ("820000 04"),
+  Pe5c9b7f8 (texto do gráfico na D); expoente perdido em P2d7a0e01, P2c8cee73, Pe0952415 e P83c5ec22.
+- DADO, F03.4 e F03.5: texto extraído com alternativas embaralhadas ou vazias, com o print certo: P11abcab4, Pffb58cfd,
+  P41dcc9b8, P206d268e, Pf07d2d68, Pa7bc9d31, P6756e1cf, Pf7419061 e Pc861023e (esta com uma alternativa de outra questão).
+- DADO, F04.1 (o print está certo): P3c97ee28 (PUC-Rio 2020) perdeu o sinal da A (é −30); Pc77cdf2e (UFT 2023) perdeu o sinal das
+  quatro alternativas e trocou 0,6 kg por "6,0"; P82cae791 (Fuvest 2021) e P5a7c4172 (UERR 2023) com texto embaralhado;
+  Pb12d59bc, Pae9cf5c7 e Pa37e854b com sinais ou fórmulas truncados.
+- DADO P11eeab1b (UDESC 2025.2 q52, F04.2): o texto da prova perdeu o expoente, "3,5 x 10 J"; no print é 3,5 × 10⁶ J.
+- DADO P72ec84a0 (UDESC 2024.2, F02.6): no texto da prova, a afirmativa II diz "800/71"; no print é 800/π (a leitura
+  automática trocou π por 71), e os números romanos I, II e III saíram "Il" e "|". O aluno vê o print, que está certo.
 - DADO Pee71c40f (F02.1): no print as letras das alternativas estão trocadas ((A) 72,3; (A) 166,5; (B) 70,2; (D) 70,1); a
   ordem usada no site só é explicada no alerta, que o aluno não vê. A resolução vai dizer, no passo certo, qual
   alternativa é qual.
@@ -77,8 +196,33 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - F02.1 (P1c86b29f, Pee71c40f, Pd1c1df71, P091885ce; 390 e 1280 px, claro e escuro): sem erro de console, rolagem
   lateral, corte ou animação travada. Só baixa: a unidade aparece duas vezes (na conta e como rótulo ao lado), o caso
   (c) do motor que a SR-1 já levou à coordenação.
+- F02.2–F02.3 (Pbf755804, Pb8e04e8b, P9b349357, Pbef97dca, P5a38d1cc, P49a919f9; 1440 claro e 1280 escuro): sem erro de
+  console, rolagem lateral, corte ou animação travada. Só baixas, de código: seta pendurada no fim da linha quando a conta
+  quebra (Pbf755804, passo 4); o X do cabeçalho desce quando há o aviso "Gabarito do Aprendice" (P9b349357, Pbef97dca);
+  fração encostada no título do passo (P9b349357, passo 4); fração larga no texto do porquê vai sozinha para outra linha
+  (P5a38d1cc, passo 2); a palavra "se" sai na letra à mão no meio de texto comum (P5a38d1cc, passo 1).
+- F02.4–F02.7 (P20517bb8, Pe9716302, Pde134f32, P5d472222, P0de0270a, Ped0dc1fd; 1440 claro e 1280 escuro): sem erro de
+  console, rolagem lateral ou animação travada. De código: fração dentro de fração na linha da resposta certa sai com letra
+  de uns 7 px, ilegível (P0de0270a; média; contornada no texto desta questão); conta larga deixa o "v" sozinho numa
+  linha em 1440 px (P0de0270a, passo 4; baixa); a rolagem automática da folha corta linhas pela metade na borda de cima
+  (Pe9716302 passo 4, Pde134f32 passo 5) e, no quadro final de P20517bb8, a última linha fica cortada embaixo (baixa).
+- Para quem confere tela: depois do `converte.py`, reiniciar o vite; o servidor antigo devolve HTML no lugar dos arquivos
+  novos e a correção aparece como "em revisão".
+- F03.1–F03.5 (P8a70f9d5, P34d3dead, P597dab55, P95e35cfe, P00f118ba, Pd2e87147; 1440 claro e 1280 escuro): sem erro de
+  console, rolagem lateral ou animação travada. De código, confirmado na captura:
+  **(média) o motor risca termo que não se cancela**, em P34d3dead: no passo 1, "f = µ × M × g = 0,1 × 200 × 10" sai com o 0,1
+  e o 10 riscados; no passo 2, o T da equação do bloco já aparece riscado, mas só some na soma do passo 3 (e o T da carga
+  não é riscado). O aluno aprende que esses termos "somem". Ver a detecção automática de cancelamento do motor.
+  Baixas: P8a70f9d5 (passo 3 diz que T e M cancelam, e o quadro não risca); raiz desenhada como "√ 3", sem a barra em cima
+  e com espaço (P00f118ba, P95e35cfe); unidade com duas letras diferentes, "voltas" e "rad" de forma e "/s" à mão (Pd2e87147).
 
 ## Ferramenta
+- Aluno leigo (22/12), de F03.1 em diante: a demonstração de lei geral (Torricelli, 2ª lei, seno e cosseno) deixa de contar
+  como falta quando a resolução escreve a fórmula em letras e diz o que é cada letra e por que se usa. Até F02.7 essas
+  faltas foram registradas como "leigo-limite".
+- `sr.py aplica` com `SEM_MARCA=1` (22/12): correção em massa não marca a questão como super revisada.
+- 22/12: 601 explicações de alternativas erradas começavam repetindo a letra que a tela já mostra ("B sai de..."); a letra
+  saiu ("Sai de...").
 - `sr.py leigo` (03/12): as letras também vazavam em listas antes de ":" ("A e B: … | C: … | E: …"); corrigido junto
   com as correções da SR-5 e SR-6. Refeitos os leigos das questões que tinham letra à vista: P3cf125ad (passou) e
   Pea99d824.
@@ -88,5 +232,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F02.2. As 3ª correções de F02.1 (P677fca9e, Pc6c1048f, Pbdac7c2b, P844d3aa9, P1482ab62) vão ao professor novo de F02.2.
+## CONTINUAR DE: F07.4 (corretor nos lotes 3 a 5, professor novo nos lotes 1 e 2), F07.5 e F08.1 (professor e leigo); tela de F03.6 a F04.5 em andamento
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

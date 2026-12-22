@@ -117,8 +117,9 @@
    "antes": {
     "texto": "Em curva plana, o atrito entre pneus e asfalto é a força que aponta para o centro. No limite de não derrapar, o atrito máximo iguala a força centrípeta. A massa cancela. O cuidado está na velocidade: converta km/h para m/s.",
     "formulas": [
-     "µ × m × g = m × v²/R → µ = v²/(R × g)",
-     "km/h ÷ 3,6 = m/s"
+     "µ × m × g = (m × v²)/R",
+     "µ = v²/(R × g)",
+     "velocidade em m/s = (velocidade em km/h)/3,6"
     ],
     "simbolos": [
      [
@@ -135,37 +136,37 @@
    "passos": [
     {
      "faz": "Converta a velocidade",
-     "conta": "108/3,6 = 30 m/s",
-     "porque": "O raio está em metro e g em m/s².",
+     "conta": "v = 108/3,6 = 30 m/s",
+     "porque": "O raio está em metro e g em m/s², então a velocidade precisa estar em m/s. 1 m/s é igual a 3,6 km/h.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale atrito e força centrípeta",
-     "conta": "µ × m × g = m × v²/R → µ = v²/(R × g)",
-     "porque": "No limite, o atrito máximo é exatamente a força centrípeta necessária.",
+     "faz": "Escreva as duas forças",
+     "conta": "atrito máximo = µ × m × g | força centrípeta = (m × v²)/R",
+     "porque": "Para virar, o carro de massa m precisa de uma força para o centro, a centrípeta (velocidade v, raio R). Na pista plana, só o atrito faz isso: no máximo, o coeficiente µ vezes a força do chão, aqui igual ao peso, m × g.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale e isole o coeficiente",
+     "conta": "µ × m × g = (m × v²)/R → µ = v²/(R × g)",
+     "porque": "No limite de não derrapar, o atrito máximo é igual à força necessária. A massa m está dos dois lados e se cancela; g passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule",
+     "faz": "Substitua os valores",
      "conta": "µ = 30²/(120 × 10) = 900/1200 = 0,75",
-     "porque": "O coeficiente não tem unidade.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "µ = 0,75 → alternativa B",
-     "porque": "É o coeficiente necessário.",
+     "porque": "R = 120 m e g = 10 m/s² estão no enunciado; v = 30 m/s veio do primeiro passo. As unidades se cancelam: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 0,75",
    "checagem": "De volta: com µ = 0,75, a velocidade máxima é √(0,75 × 10 × 120) = √900 = 30 m/s = 108 km/h.",
    "erradas": {
-    "A": "0,09 sai de não elevar a velocidade ao quadrado (108/1200): a força centrípeta usa v², com v em m/s.",
-    "C": "Quem marca 0,9 divide 108 por 120: usa a velocidade em km/h, sem elevar ao quadrado e sem dividir pelo g. O certo é µ = v²/(R·g), com v = 30 m/s.",
-    "D": "0,075 é dez vezes menor que o valor certo: 900/1200 = 0,75."
+    "A": "0,09 sai de usar 108 km/h sem converter e sem elevar ao quadrado: 108/(120 × 10). A fórmula pede v² com v em m/s: 30²/1200 = 0,75.",
+    "C": "Quem marca 0,9 divide 108 por 120: usa a velocidade em km/h, sem elevar ao quadrado e sem dividir por g. O certo é µ = v²/(R × g), com v = 30 m/s.",
+    "D": "0,075 sai de um zero a mais na divisão: 900/12 000. O denominador é 120 × 10 = 1200, e 900/1200 = 0,75."
    },
-   "armadilha": "Usar 108 km/h direto na fórmula, sem converter para m/s.",
+   "armadilha": "Dividir direto os números do enunciado, 108/120 = 0,9, e marcar C. Falta converter para m/s, elevar ao quadrado e dividir também por g.",
    "alerta": "",
    "essencial": {
     "pede": "O coeficiente de atrito para o carro não derrapar na curva.",
@@ -181,32 +182,28 @@
   ],
   "quadro": [
    {
-    "linha": "v = 108/3,6",
-    "nota": "converte para m/s"
+    "linha": "v = 108/3,6 = 30 m/s",
+    "nota": "km/h para m/s"
    },
    {
-    "linha": "v = 30 m/s",
-    "nota": "velocidade do carro"
+    "linha": "atrito máximo = µ × m × g",
+    "nota": "força dos pneus"
    },
    {
-    "linha": "µ × m × g = m × v²/R",
-    "nota": "atrito = centrípeta"
+    "linha": "força centrípeta = (m × v²)/R",
+    "nota": "força para virar"
+   },
+   {
+    "linha": "µ × m × g = (m × v²)/R",
+    "nota": "no limite, são iguais"
    },
    {
     "linha": "µ = v²/(R × g)",
     "nota": "cancela m"
    },
    {
-    "linha": "µ = 30²/(120 × 10)",
+    "linha": "µ = 30²/(120 × 10) = 900/1200 = 0,75",
     "nota": "substitui"
-   },
-   {
-    "linha": "µ = 900/1200",
-    "nota": "calcula"
-   },
-   {
-    "linha": "µ = 0,75",
-    "nota": "coeficiente necessário"
    }
   ],
   "visual": null,
@@ -227,7 +224,10 @@
    "fontes_web": [],
    "data": "2026-11-12",
    "lote": "fis-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc135d40c": {
   "n": "30",
@@ -254,32 +254,32 @@
    "pista": "Quem está mais perto do centro da Terra: um ponto no polo ou um ponto no Equador?",
    "passos": [
     {
+     "faz": "Iguale o peso à força gravitacional",
+     "conta": "m × g = G × M × m/d² → g = G × M/d²",
+     "porque": "É o que o enunciado sugere. M é a massa da Terra, d é a distância até o centro dela e G, uma constante. A massa m do objeto cancela.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Ordene as distâncias ao centro",
-     "conta": "polos < médio < Equador",
-     "porque": "A Terra é achatada nos polos.",
+     "conta": "d(polos) < d(médio) < d(Equador)",
+     "porque": "A Terra é achatada nos polos (enunciado): lá a superfície está mais perto do centro. No Equador está mais longe, e o raio médio fica entre os dois.",
      "tipo": "localizar"
     },
     {
      "faz": "Inverta a ordem para g",
-     "conta": "g (polos) > g (médio) > g (Equador)",
-     "porque": "g é inversamente proporcional ao quadrado da distância.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "g (polos) > g (médio) > g (Equador) → alternativa D",
-     "porque": "É a ordem da alternativa D.",
+     "conta": "g(polos) > g(médio) > g(Equador)",
+     "porque": "G e M são os mesmos. Como d² está embaixo, distância menor dá g maior. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — g (polos) > g (médio) > g (Equador).",
    "checagem": "Com valores medidos: g ≈ 9,83 m/s² nos polos e ≈ 9,78 m/s² no Equador; o valor médio adotado, 9,81 m/s², fica entre os dois.",
    "erradas": {
-    "A": "Põe o valor médio como o menor de todos; ele corresponde ao raio médio, que fica entre o polar e o equatorial.",
-    "B": "Põe o valor médio como o maior de todos; ele corresponde ao raio médio, que fica entre o polar e o equatorial.",
-    "C": "Inverte a ordem: no Equador a distância ao centro é a maior, e g é o menor."
+    "A": "Quem marca A acerta que g é maior nos polos que no Equador, mas põe o médio por último. O raio médio está entre o dos polos e o do Equador, e o g médio também fica no meio.",
+    "B": "Quem marca B toma o g médio como o maior por ser o valor de referência. Média fica sempre entre o menor e o maior: g(polos) > g(médio) > g(Equador).",
+    "C": "Quem marca C pensa que raio maior dá g maior. Em g = G × M/d² a distância divide: no Equador, mais longe do centro, g é o menor."
    },
-   "armadilha": "Pensar que raio maior dá g maior: g cai com o quadrado da distância ao centro.",
+   "armadilha": "Pensar que raio maior dá g maior leva à alternativa C. A distância ao centro divide, e ao quadrado: mais longe, g menor.",
    "alerta": "",
    "essencial": {
     "pede": "A ordem dos valores de g nos polos, no Equador e com o raio médio.",
@@ -295,12 +295,12 @@
   ],
   "quadro": [
    {
-    "linha": "d(polos) < d(médio) < d(Equador)",
-    "nota": "Terra achatada nos polos"
+    "linha": "g = G × M/d²",
+    "nota": "cancela m"
    },
    {
-    "linha": "g = G × M/d²",
-    "nota": "g cai com d²"
+    "linha": "d(polos) < d(médio) < d(Equador)",
+    "nota": "achatada nos polos"
    },
    {
     "linha": "g(polos) > g(médio) > g(Equador)",
@@ -327,7 +327,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6ff5955a": {
   "n": "34",

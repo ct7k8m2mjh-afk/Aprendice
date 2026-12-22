@@ -154,19 +154,19 @@
    "passos": [
     {
      "faz": "Escolha o ângulo",
-     "conta": "θ = 45° → sen 90° = 1 → R = v²/g",
-     "porque": "É o ângulo de maior alcance: exige a menor velocidade.",
+     "conta": "R = (v² × sen(2θ))/g | sen(2 × 45°) = sen 90° = 1 | R = v²/g",
+     "porque": "R é o alcance: velocidade horizontal, v × cos θ, vezes tempo de voo, (2 × v × sen θ)/g, com 2 × sen θ × cos θ = sen(2θ). Para chegar a R com a menor velocidade, o seno deve ser o maior possível, 1, no ângulo θ = 45°.",
      "tipo": "localizar"
     },
     {
      "faz": "Isole v",
-     "conta": "v = √(9,807 × 12,63) ≈ √123,9 ≈ 11,1 m/s",
-     "porque": "Raiz de g vezes o alcance.",
+     "conta": "v² = g × R → v = √(g × R) | v = √(9,807 × 12,63) → v ≈ √123,9 → v ≈ 11,1 m/s",
+     "porque": "O g que divide passa multiplicando. R = 12,63 m é o recorde e g = 9,807 m/s² vem do enunciado. Como 11² = 121, a raiz é pouco mais de 11.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "≈ 11 m/s",
+     "conta": "11 m/s",
      "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
@@ -174,11 +174,11 @@
    "resposta": "Alternativa C — cerca de 11 m/s.",
    "checagem": "Volte: a 11,1 m/s e 45°, R = 11,1²/9,807 ≈ 12,6 m, o recorde.",
    "erradas": {
-    "A": "Não confere: a 5 m/s, o alcance máximo seria 5²/9,807 ≈ 2,5 m.",
-    "B": "Não confere: a 8 m/s, o alcance máximo seria 8²/9,807 ≈ 6,5 m.",
-    "D": "Sai de usar R = v²/(2g), com um 2 que não existe: v = √(2 × 9,807 × 12,63) ≈ 15,7 ≈ 16 m/s."
+    "A": "5 aparece ao pôr 2 no lugar de g: √(2 × 12,63) ≈ 5,0. A 5 m/s, o maior alcance seria 5²/9,807 ≈ 2,5 m, longe dos 12,63 m.",
+    "B": "Sai de usar R = (2 × v²)/g, com o 2 da fórmula sem o seno e o cosseno: v = √((9,807 × 12,63)/2) ≈ 7,9. A 45°, 2 × sen θ × cos θ vale 1, não 2.",
+    "D": "Sai de usar R = v²/(2 × g), que é a altura de um lançamento vertical: v = √(2 × 9,807 × 12,63) ≈ 15,7 m/s. O alcance a 45° é v²/g."
    },
-   "armadilha": "Esquecer que a velocidade mínima corresponde ao ângulo de 45°, ou usar uma fórmula de alcance com o 2 trocado.",
+   "armadilha": "Marcar D: pôr um 2 que não existe, R = v²/(2 × g), a fórmula da altura num lançamento vertical. Daria cerca de 16 m/s.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade mínima para passar de 12,63 m.",
@@ -194,16 +194,24 @@
   ],
   "quadro": [
    {
+    "linha": "R = (v² × sen(2θ))/g",
+    "nota": "velocidade horizontal vezes tempo de voo"
+   },
+   {
+    "linha": "sen(2 × 45°) = sen 90° = 1",
+    "nota": "maior valor do seno, em θ = 45°"
+   },
+   {
     "linha": "R = v²/g",
-    "nota": "a 45°"
+    "nota": "menor velocidade para o alcance R"
    },
    {
-    "linha": "v = √(9,807 × 12,63)",
-    "nota": "isolando"
+    "linha": "v² = g × R → v = √(g × R)",
+    "nota": "isola v"
    },
    {
-    "linha": "v ≈ 11,1",
-    "nota": "m/s"
+    "linha": "v = √(9,807 × 12,63) → v ≈ √123,9 → v ≈ 11,1 m/s",
+    "nota": "R = 12,63 m, o recorde"
    }
   ],
   "visual": null,
@@ -216,7 +224,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0046"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P79d80329": {
   "n": "42",
@@ -504,38 +515,44 @@
    "pista": "Converta o raio para metro e a densidade para kg/m³ antes de calcular o volume.",
    "passos": [
     {
+     "faz": "Escreva o maior empuxo possível",
+     "conta": "E = d(água) × V × g",
+     "porque": "Empuxo (E) é a força da água para cima, igual ao peso da água deslocada: densidade vezes volume dá a massa, e vezes g dá o peso. O maior empuxo é com Saturno todo submerso: V é o volume dele.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a condição para boiar",
+     "conta": "m(máxima) × g = d(água) × V × g → m(máxima) = d(água) × V",
+     "porque": "Para boiar, o peso pode ser, no máximo, igual ao maior empuxo. O g cancela: no limite, a densidade de Saturno é igual à da água.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Converta os dados",
-     "conta": "R = 58 000 km = 5,8 × 10⁷ m | d = 1 kg/L = 1 000 kg/m³",
-     "porque": "Com raio em metro, o volume sai em m³, que casa com kg/m³.",
+     "conta": "R = 58 000 km = 5,8 × 10⁷ m | d(água) = 1 kg/L = 1000 kg/m³",
+     "porque": "1 km = 1000 m e 1 m³ = 1000 L. Com o raio em metro, o volume sai em m³ e combina com kg/m³.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume da esfera",
-     "conta": "V = (4 · 3,14 · (5,8 × 10⁷)³)/3 → V = (4 · 3,14 · 195,112 × 10²¹)/3 → V ≈ 8,17 × 10²³ m³",
-     "porque": "5,8³ = 195,112 e (10⁷)³ = 10²¹; depois multiplica por 4 · 3,14 e divide por 3.",
+     "conta": "V = (4 × π × R³)/3 | V = (4 × 3,14 × 195 × 10²¹)/3 ≈ 8,16 × 10²³ m³",
+     "porque": "É a fórmula do volume da esfera. 5,8³ ≈ 195 e (10⁷)³ = 10²¹.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a massa máxima",
-     "conta": "m = 1 000 · 8,17 × 10²³ → m ≈ 8,17 × 10²⁶ kg",
-     "porque": "No limite de boiar, a densidade de Saturno é igual à da água.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "m ≈ 8,17 × 10²⁶ kg → alternativa B (8,1 · 10²⁶)",
-     "porque": "É a alternativa com a mesma potência de dez e o mesmo começo de algarismos.",
+     "conta": "m(máxima) = 1000 × 8,16 × 10²³ ≈ 8,2 × 10²⁶ kg",
+     "porque": "Use a densidade da água e o volume de Saturno. A alternativa mais próxima é 8,1 × 10²⁶ kg, que é a B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 8,1 · 10²⁶ kg (no máximo)",
    "checagem": "Ordem de grandeza: R ≈ 6 × 10⁷ m dá R³ ≈ 2 × 10²³ m³; vezes 4 (≈ 4π/3) dá ≈ 8 × 10²³ m³; vezes 10³ kg/m³ dá ≈ 8 × 10²⁶ kg.",
    "erradas": {
-    "A": "É metade da massa máxima (8,17/2 ≈ 4,1 · 10²⁶): corresponderia a densidade 0,5 kg/L, mas a questão pede o máximo, com densidade igual à da água.",
-    "C": "Sai de esquecer o 3 no denominador do volume (V = 4πR³/3): 1 000 · 4 · 3,14 · (5,8 × 10⁷)³ ≈ 2,45 · 10²⁷ kg.",
-    "D": "Não confere: 6,4 · 10²⁷ kg é cerca de 7,8 vezes o máximo, densidade de quase 7,8 kg/L, e Saturno afundaria."
+    "A": "4,0 × 10²⁶ não confere: é metade da massa máxima, e daria a Saturno densidade de cerca de 0,5 kg/L. Ele boiaria, mas a questão pede o máximo, com 1 kg/L.",
+    "C": "Sai de esquecer o 3 que divide no volume da esfera: 1000 × 4 × 3,14 × 195 × 10²¹ ≈ 2,4 × 10²⁷ kg. Dividindo por 3, dá cerca de 8,2 × 10²⁶ kg.",
+    "D": "Sai de usar o diâmetro no lugar do raio: o dobro do raio, ao cubo, dá 2³ = 8 vezes o volume, e 8 × 8,16 × 10²⁶ ≈ 6,5 × 10²⁷ kg, perto do valor da D."
    },
-   "armadilha": "Esquecer o divisor 3 no volume da esfera, (4 · π · R³)/3, ou errar a potência de dez de (10⁷)³ = 10²¹.",
+   "armadilha": "Esquecer de dividir por 3 no volume da esfera e marcar 2,4 × 10²⁷ (alternativa C). O volume é (4 × π × R³)/3.",
    "alerta": "",
    "essencial": {
     "pede": "A massa máxima de Saturno para que ele boiasse num lago, com raio de 58 mil km e água de 1 kg/L.",
@@ -551,20 +568,28 @@
   ],
   "quadro": [
    {
-    "linha": "R = 5,8 × 10⁷ m",
-    "nota": "58 000 km × 10³"
+    "linha": "E = d(água) × V × g",
+    "nota": "peso da água deslocada"
    },
    {
-    "linha": "V = (4 · 3,14 · (5,8 × 10⁷)³)/3",
-    "nota": "volume da esfera"
+    "linha": "m(máxima) = d(água) × V",
+    "nota": "no limite de boiar"
    },
    {
-    "linha": "V ≈ 8,17 × 10²³ m³",
-    "nota": "5,8³ = 195,112; (10⁷)³ = 10²¹"
+    "linha": "R = 58 000 km = 5,8 × 10⁷ m",
+    "nota": "raio em metro"
    },
    {
-    "linha": "m = 1 000 · 8,17 × 10²³ ≈ 8,17 × 10²⁶ kg",
-    "nota": "densidade máxima = a da água"
+    "linha": "d(água) = 1 kg/L = 1000 kg/m³",
+    "nota": "densidade em kg/m³"
+   },
+   {
+    "linha": "V = (4 × 3,14 × 195 × 10²¹)/3 ≈ 8,16 × 10²³ m³",
+    "nota": "volume de Saturno"
+   },
+   {
+    "linha": "m(máxima) = 1000 × 8,16 × 10²³ ≈ 8,2 × 10²⁶ kg",
+    "nota": "massa máxima"
    }
   ],
   "visual": null,
@@ -577,6 +602,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

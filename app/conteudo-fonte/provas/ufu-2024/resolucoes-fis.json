@@ -243,27 +243,27 @@
    "pista": "Calcule o atrito no bloco e o peso da carga; depois escreva uma equação para cada corpo.",
    "passos": [
     {
-     "faz": "Calcule as forças conhecidas",
-     "conta": "peso da carga: 50 × 10 = 500 N | atrito: 0,1 × 200 × 10 = 200 N",
-     "porque": "A normal do bloco no piso horizontal é o peso dele, 2 000 N.",
+     "faz": "Calcule o peso da carga e o atrito",
+     "conta": "P = m × g = 50 × 10 = 500 N | f = µ × M × g = 0,1 × 200 × 10 = 200 N",
+     "porque": "O peso da carga (m = 50 kg) puxa o cabo. O atrito f segura o bloco (M = 200 kg): é o coeficiente µ = 0,1 vezes a força do bloco sobre o piso, que é o peso dele.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva a 2ª lei para cada corpo",
+     "conta": "carga: P − T = m × a → 500 − T = 50 × a | bloco: T − f = M × a → T − 200 = 200 × a",
+     "porque": "Força resultante = massa × aceleração. T é a tração, a força do cabo. A carga desce: peso menos T. O bloco vai para a frente: T menos atrito. O cabo liga os dois, então a é a mesma.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as duas equações",
-     "conta": "(500 − T) + (T − 200) = (50 + 200) × a → 300 = 250 × a → a = 1,2 m/s²",
-     "porque": "A tração aparece com sinais opostos e se cancela.",
+     "conta": "500 − 200 = (50 + 200) × a → 300 = 250 × a → a = 300/250 = 1,2 m/s²",
+     "porque": "Uma tem −T e a outra +T: na soma, T some e sobra só a.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a tração pela carga",
-     "conta": "500 − T = 50 × 1,2 = 60 → T = 440 N",
-     "porque": "Como a carga acelera para baixo, a tração é menor que o peso.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "T = 440 N → alternativa C",
-     "porque": "É a tração no cabo.",
+     "faz": "Volte à equação da carga",
+     "conta": "500 − T = 50 × 1,2 → 500 − T = 60 → T = 500 − 60 = 440 N",
+     "porque": "Com a conhecida, sobra só T. Deu menos que 500 N, como deve ser: a carga acelera para baixo. Alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -274,7 +274,7 @@
     "B": "560 N sai de somar em vez de subtrair: 500 + 60. A carga acelera para baixo, então a tração é menor que o peso.",
     "D": "Quem marca D divide o peso da carga por 2, como se a roldana repartisse o esforço: 500/2 = 250 N. Essa roldana é fixa: só muda a direção do cabo. A tração sai da 2ª lei de Newton aplicada à carga e ao bloco."
    },
-   "armadilha": "Igualar a tração ao peso da carga: isso só vale em equilíbrio.",
+   "armadilha": "Igualar a tração ao peso da carga e marcar 500 N (A). Isso só vale se a carga não acelera.",
    "alerta": "",
    "essencial": {
     "pede": "A tração no cabo enquanto a carga desce acelerando.",
@@ -290,35 +290,39 @@
   ],
   "quadro": [
    {
-    "linha": "P = 50 × 10",
+    "linha": "P = m × g = 50 × 10 = 500 N",
     "nota": "peso da carga"
    },
    {
-    "linha": "P = 500 N",
-    "nota": "calcula"
-   },
-   {
-    "linha": "fat = 0,1 × 200 × 10",
-    "nota": "µ × M × g"
-   },
-   {
-    "linha": "fat = 200 N",
+    "linha": "f = µ × M × g = 0,1 × 200 × 10 = 200 N",
     "nota": "atrito no bloco"
    },
    {
-    "linha": "(500 − T) + (T − 200) = (50 + 200) × a",
-    "nota": "soma as equações"
+    "linha": "carga: P − T = m × a",
+    "nota": "2ª lei na carga"
    },
    {
-    "linha": "300 = 250 × a",
+    "linha": "500 − T = 50 × a",
+    "nota": "substitui"
+   },
+   {
+    "linha": "bloco: T − f = M × a",
+    "nota": "2ª lei no bloco"
+   },
+   {
+    "linha": "T − 200 = 200 × a",
+    "nota": "substitui"
+   },
+   {
+    "linha": "500 − 200 = (50 + 200) × a",
     "nota": "T se cancela"
    },
    {
-    "linha": "a = 300/250",
-    "nota": "isola a"
+    "linha": "300 = 250 × a",
+    "nota": "soma"
    },
    {
-    "linha": "a = 1,2 m/s²",
+    "linha": "a = 300/250 = 1,2 m/s²",
     "nota": "aceleração"
    },
    {
@@ -330,11 +334,7 @@
     "nota": "multiplica"
    },
    {
-    "linha": "T = 500 − 60",
-    "nota": "isola T"
-   },
-   {
-    "linha": "T = 440 N",
+    "linha": "T = 500 − 60 = 440 N",
     "nota": "tração no cabo"
    }
   ],
@@ -348,7 +348,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0011"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pfb15e495": {
   "n": "18",
@@ -380,38 +384,38 @@
    "pista": "Converta a força para newtons antes de calcular o trabalho.",
    "passos": [
     {
-     "faz": "Converta a força",
-     "conta": "75 × 9,8 = 735 N",
-     "porque": "1 kgf = 9,8 N.",
+     "faz": "Passe a carga para newton",
+     "conta": "F = 75 × 9,8 → F = 735 N",
+     "porque": "A carga de 75 kgf é um peso, ou seja, uma força. O watt sai de newton, metro e segundo, e o enunciado dá 1 kgf = 9,8 N.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o trabalho",
-     "conta": "735 × 1 = 735 J",
-     "porque": "Carga erguida a 1 metro.",
+     "faz": "Calcule o trabalho de erguer",
+     "conta": "E = F × h → E = 735 × 1 → E = 735 J",
+     "porque": "Trabalho é a energia gasta para erguer a carga: a força vezes a altura h. O enunciado dá h = 1 m. Newton vezes metro dá joule (J).",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo tempo",
-     "conta": "735/1 = 735 W",
-     "porque": "O trabalho é feito em 1 segundo.",
+     "conta": "P = E/t → P = 735/1 → P = 735 W",
+     "porque": "Potência é a energia gasta por segundo; o cavalo leva t = 1 s. Joule por segundo é watt.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "1 cv ≈ 735 W → alternativa A",
-     "porque": "É a potência atribuída a um cavalo.",
+     "conta": "1 cv ≈ 735 W",
+     "porque": "1 cv é a potência desse cavalo: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 735 W",
    "checagem": "Decompondo: 75 × 9,8 = 75 × 10 − 75 × 0,2 = 750 − 15 = 735.",
    "erradas": {
-    "B": "980 W é o que daria uma carga de 100 kgf (100 × 9,8); a carga é de 75 kgf.",
+    "B": "Sai de tomar a carga como 100 kgf: 100 × 9,8 = 980. O enunciado diz 75 kgf, e 75 × 9,8 = 735 W.",
     "C": "75 W usa a força em kgf sem converter para newtons.",
-    "D": "98 W é o que daria uma carga de 10 kgf (10 × 9,8); a carga é de 75 kgf."
+    "D": "Sai de tomar a carga como 10 kgf: 10 × 9,8 = 98. O cavalo ergue 75 kgf: 75 × 9,8 = 735 W."
    },
-   "armadilha": "Deixar a força em kgf: watt é joule por segundo, e joule exige newton.",
+   "armadilha": "Fazer a conta com os 75 kgf sem converter: dá 75 e leva à C. O watt exige a força em newton: 75 × 9,8 = 735.",
    "alerta": "",
    "essencial": {
     "pede": "O valor em watts de 1 cv.",
@@ -428,27 +432,35 @@
   "quadro": [
    {
     "linha": "F = 75 × 9,8",
-    "nota": "converte kgf em N"
+    "nota": "carga em newton"
    },
    {
     "linha": "F = 735 N",
-    "nota": "força"
+    "nota": "força para erguer"
    },
    {
-    "linha": "W = 735 × 1",
-    "nota": "força × altura"
+    "linha": "E = F × h",
+    "nota": "energia para erguer"
    },
    {
-    "linha": "W = 735 J",
+    "linha": "E = 735 × 1",
+    "nota": "altura de 1 m"
+   },
+   {
+    "linha": "E = 735 J",
     "nota": "trabalho"
    },
    {
+    "linha": "P = E/t",
+    "nota": "potência"
+   },
+   {
     "linha": "P = 735/1",
-    "nota": "trabalho sobre tempo"
+    "nota": "tempo de 1 s"
    },
    {
     "linha": "P = 735 W",
-    "nota": "potência"
+    "nota": "potência do cavalo"
    }
   ],
   "visual": null,
@@ -461,7 +473,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0015"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P08b42422": {
   "n": "23",

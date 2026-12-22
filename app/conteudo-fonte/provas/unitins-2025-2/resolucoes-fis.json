@@ -48,7 +48,7 @@
     "A": "Não confere: a 12 km/h, cada km leva 60/12 = 5 min, não 4 min.",
     "C": "Não confere: a 20 km/h, cada km leva 60/20 = 3 min.",
     "D": "Não confere: a 24 km/h, cada km leva 60/24 = 2,5 min.",
-    "E": "E sai de subtrair: 60 − 4 = 56. Em 60 minutos cabem 60/4 = 15 trechos de 4 min, isto é, 15 km."
+    "E": "Sai de subtrair: 60 − 4 = 56. Em 60 minutos cabem 60/4 = 15 trechos de 4 min, isto é, 15 km."
    },
    "armadilha": "Fazer 60 − 4 = 56 (E) em vez de 60/4: o pace diz quantos minutos leva cada km; em 60 min cabem 60/4 = 15 km.",
    "alerta": "",
@@ -236,26 +236,20 @@
    "passos": [
     {
      "faz": "Calcule o peso da carga",
-     "conta": "P = 80 × 10 = 800 N",
-     "porque": "O peso é a força que puxa a carga para baixo; a tração tem de vencê-lo.",
+     "conta": "P = m × g = 80 × 10 = 800 N",
+     "porque": "Peso é a força que puxa a carga para baixo: massa (80 kg) vezes gravidade (10 m/s²), do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva a segunda lei na carga",
-     "conta": "T − 800 = 80 × 1",
-     "porque": "Na carga atuam a tração, para cima, e o peso, para baixo. A resultante, para cima, é massa vezes aceleração.",
+     "faz": "Escreva a 2ª lei na carga",
+     "conta": "T − P = m × a → T − 800 = 80 × 1",
+     "porque": "T é a tração, a força do fio, para cima. Força resultante = massa × aceleração. A carga sobe acelerando a 1 m/s² (enunciado): T vence o peso, então é T − P.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a tração",
      "conta": "T = 800 + 80 = 880 N",
-     "porque": "Além de segurar o peso, o cabo precisa dar os 80 N que aceleram a carga.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "T = 880 N",
-     "porque": "É a alternativa A.",
+     "porque": "O fio segura o peso (800 N) e ainda dá os 80 N que aceleram a carga. A polia só muda a direção do fio. Alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -263,11 +257,11 @@
    "checagem": "Pense no que o cabo sente como um peso aparente: subir acelerando a 1 m/s² é como se a gravidade fosse 10 + 1 = 11 m/s². Então T = 80 × 11 = 880 N, o mesmo valor.",
    "erradas": {
     "B": "Sai de trocar o sentido da aceleração: T = 80 × (10 − 1) = 720 N. Isso seria a carga descendo acelerada ou subindo freando.",
-    "C": "Não confere: 72 N é muito menor que o peso de 800 N. Com essa tração, a carga cairia em vez de subir.",
+    "C": "Quem marca C subtrai a aceleração da gravidade, 10 − 1 = 9, e ainda perde um zero: 80 × 9 = 720, não 72. Subindo e acelerando, soma-se: 80 × 11 = 880 N.",
     "D": "Sai de calcular só m · a = 80 × 1 = 80 N, a parte que acelera, esquecendo que o cabo também sustenta o peso.",
-    "E": "Não confere: 160 N é menor que o peso de 800 N, e a resultante seria para baixo; a carga não subiria."
+    "E": "Quem marca E soma a massa com m × a: 80 + 80 = 160. Massa não é força: some o peso, 80 × 10 = 800 N, com os 80 N."
    },
-   "armadilha": "Esquecer o peso e calcular só m · a, ou subtrair a aceleração da gravidade quando a carga sobe acelerando.",
+   "armadilha": "Calcular só m × a = 80 × 1 = 80 N e marcar D. O fio também sustenta o peso, 800 N.",
    "alerta": "",
    "essencial": {
     "pede": "A tração no cabo que ergue 80 kg com aceleração de 1 m/s² para cima.",
@@ -283,16 +277,20 @@
   ],
   "quadro": [
    {
-    "linha": "P = 80 × 10 = 800",
-    "nota": "N"
+    "linha": "P = m × g = 80 × 10 = 800 N",
+    "nota": "peso da carga"
+   },
+   {
+    "linha": "T − P = m × a",
+    "nota": "2ª lei de Newton"
    },
    {
     "linha": "T − 800 = 80 × 1",
-    "nota": "segunda lei"
+    "nota": "substitui"
    },
    {
-    "linha": "T = 880",
-    "nota": "N"
+    "linha": "T = 800 + 80 = 880 N",
+    "nota": "tração no fio"
    }
   ],
   "visual": null,
@@ -305,7 +303,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0049"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P292017dc": {
   "n": "3",
@@ -344,26 +345,26 @@
    "passos": [
     {
      "faz": "Converta a velocidade",
-     "conta": "36/3,6 = 10 m/s",
-     "porque": "O raio está em metros, então a velocidade tem de estar em m/s.",
+     "conta": "v = 36/3,6 = 10 m/s",
+     "porque": "O raio está em metros, então v tem de estar em m/s. 1 km/h é 1 000 m em 3 600 s, por isso se divide por 3,6.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação I",
-     "conta": "ω = 10/20 = 0,5 rad/s",
-     "porque": "Velocidade angular é a linear dividida pelo raio. I é verdadeira.",
+     "conta": "v = ω × R → ω = v/R → ω = 10/20 = 0,5 rad/s",
+     "porque": "ω, a velocidade angular, é o ângulo girado por segundo, em radianos. A cada radiano o carro anda um arco do tamanho do raio R, por isso v = ω × R. O R passa dividindo; v = 10 m/s (passo 1) e R = 20 m (enunciado). A I é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação II",
-     "conta": "f = 0,5/(2 × 3) = 1/12 Hz",
-     "porque": "A frequência é ω dividido por 2π, com π = 3. II é verdadeira.",
+     "conta": "ω = 2π × f → f = ω/(2π) → f = 0,5/(2 × 3) = 0,5/6 = 1/12 Hz",
+     "porque": "Cada volta tem 2π radianos, então f voltas por segundo dão 2π × f radianos por segundo. Com π = 3 (enunciado) e ω = 0,5, a II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação III",
-     "conta": "C = 2 × 3 × 20 = 120 m → 420/120 = 3,5",
-     "porque": "O carro deu 3,5 voltas. III é verdadeira.",
+     "conta": "C = 2π × R → C = 2 × 3 × 20 = 120 m | 420/120 = 3,5",
+     "porque": "C é o comprimento da rotatória, a circunferência de raio 20 m. O carro percorreu 420 m: cabem 3,5 comprimentos. A III é verdadeira.",
      "tipo": "calcular"
     },
     {
@@ -376,12 +377,12 @@
    "resposta": "Alternativa E — I, II e III.",
    "checagem": "Pelo período: uma volta de 120 m a 10 m/s leva 12 s, então f = 1/12 Hz (II) e ω = 2π/12 = 6/12 = 0,5 rad/s (I).",
    "erradas": {
-    "A": "Deixa de fora II e III, que também são verdadeiras: f = 1/12 Hz e 420/120 = 3,5 voltas.",
-    "B": "Deixa de fora I e II, que também são verdadeiras: ω = 10/20 = 0,5 rad/s e f = 0,5/6 = 1/12 Hz.",
-    "C": "Deixa de fora a II, também verdadeira: f = ω/(2π) = 0,5/6 = 1/12 Hz.",
-    "D": "Deixa de fora a I, também verdadeira: ω = v/R = 10/20 = 0,5 rad/s, com v em m/s."
+    "A": "Sai de acertar a I e errar as outras: na II, tomar o período (12 s por volta) como frequência; na III, usar π × R = 60 m como uma volta, o que dá 7 voltas. A frequência é 1/12 Hz e a volta é 2π × R = 120 m: 420/120 = 3,5.",
+    "B": "Sai de usar 36 km/h sem converter: ω = 36/20 = 1,8 rad/s e f = 1,8/6 = 0,3 Hz fazem a I e a II parecerem falsas. Com v = 10 m/s, ω = 0,5 rad/s e f = 1/12 Hz.",
+    "C": "Sai de confundir frequência com período na II: 12 s é o tempo de uma volta (120/10). A frequência é o inverso, 1/12 de volta por segundo, ou 1/12 Hz: a II também é verdadeira.",
+    "D": "Sai de inverter a divisão na I: R/v = 20/10 = 2, em vez de ω = v/R = 10/20 = 0,5 rad/s. A I também é verdadeira."
    },
-   "armadilha": "Usar 36 km/h direto na conta: ω = 36/20 = 1,8 rad/s faz a I parecer falsa.",
+   "armadilha": "Usar 36 km/h direto na conta: ω = 36/20 = 1,8 rad/s e f = 1,8/6 = 0,3 Hz fazem a I e a II parecerem falsas e levam à B.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre o carro na rotatória são verdadeiras.",
@@ -397,24 +398,24 @@
   ],
   "quadro": [
    {
-    "linha": "36/3,6 = 10",
-    "nota": "m/s"
+    "linha": "v = 36/3,6 = 10 m/s",
+    "nota": "km/h para m/s"
    },
    {
-    "linha": "ω = 10/20 = 0,5",
-    "nota": "rad/s: I certa"
+    "linha": "ω = 10/20 = 0,5 rad/s",
+    "nota": "I certa"
    },
    {
-    "linha": "f = 0,5/6 = 1/12",
-    "nota": "Hz: II certa"
+    "linha": "f = 0,5/(2 × 3) = 0,5/6 = 1/12 Hz",
+    "nota": "II certa"
    },
    {
-    "linha": "2 × 3 × 20 = 120",
-    "nota": "m por volta"
+    "linha": "C = 2 × 3 × 20 = 120 m",
+    "nota": "uma volta"
    },
    {
     "linha": "420/120 = 3,5",
-    "nota": "voltas: III certa"
+    "nota": "III certa"
    }
   ],
   "visual": null,
@@ -429,6 +430,7 @@
    "lote": "fis-0047"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]

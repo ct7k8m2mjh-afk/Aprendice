@@ -1,7 +1,7 @@
 /* ===================== estrutura (casca) =====================
    SISTEMA do protótipo (app-atual/design/shell.html), comando 16 do dono:
    menu lateral de 244 px (> 1180 px), trilho de ícones de 64 px (641 a 1180 px), barra de abas embaixo (<= 640 px);
-   barra do topo de 61 px (57 px no celular) com a busca à esquerda; cores do site (papel, verde da marca, cor de cada matéria). */
+   barra do topo de 61 px (57 px no celular) com a busca à esquerda; cores do site (papel, tinta da marca, cor de cada matéria). */
 .casca { min-height: 100dvh; display: grid; grid-template-columns: var(--lado) minmax(0, 1fr); }
 .casca.menu-fechado { grid-template-columns: var(--lado-trilho) minmax(0, 1fr); }
 .casca.foco { grid-template-columns: minmax(0, 1fr); }
@@ -36,7 +36,7 @@
   .item-nav.mat.ativo:hover { background: var(--s); color: var(--t-texto); }
 }
 /* matérias e Estudo (Casca.tsx, .lado-rolo): as nove matérias visíveis, sem o grupo "Outras matérias" (pedido do dono,
-   27/11/2026). Numa tela baixa só esta parte rola por dentro; logo, meta da semana e Configurações ficam sempre à vista.
+   27/11/2026). Numa tela baixa só esta parte rola por dentro; logo e Configurações ficam sempre à vista.
    O respiro de 3 px (desfeito pela margem) deixa o anel de foco inteiro; a barra de rolagem fica escondida, como no menu,
    e as pontas esmaecem enquanto há itens escondidos acima ou abaixo */
 .lado-rolo { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin: -3px; padding: 3px;
@@ -54,7 +54,7 @@
 /* a onda verde e o pontilhado do rodapé do menu saíram (dono, 02/12/2026) */
 .lado-rolo, .lado .rodape, .lado .marca, .lado .grupo { position: relative; z-index: 1; }
 
-/* dentro de uma matéria (.casca.m-<id>, Casca.tsx) o site inteiro assume a cor dela: menu e abas do celular usam os tons da paleta da matéria no lugar do verde da marca */
+/* dentro de uma matéria (.casca.m-<id>, Casca.tsx) o site inteiro assume a cor dela: menu e abas do celular usam os tons da paleta da matéria no lugar da tinta da marca */
 .casca.em-materia { --verde: var(--p); --verde-forte: var(--c); --verde-claro: var(--p); --verde-t: var(--t); --verde-ink: var(--p-ink);
   --verde-suave: var(--s); --verde-trilho: var(--linha); --verde-borda: color-mix(in srgb, var(--p) 30%, var(--linha)); --verde-nav: var(--t);
   --onda1: color-mix(in srgb, var(--p) 13%, transparent); --onda2: color-mix(in srgb, var(--p) 26%, transparent); }
@@ -126,6 +126,8 @@
 .tema-seg button { display: flex; align-items: center; gap: 6px; border: 0; background: none; padding: 6px 11px; border-radius: 7px; color: var(--lapis); font-weight: 500; font-size: 14px; line-height: 17px; }
 .tema-seg button .ic { width: 17px; height: 17px; }
 .tema-seg button[aria-pressed='true'] { background: var(--folha); color: var(--tinta); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+/* no escuro a pílula marcada em --folha sumia (1,03:1): um tom acima (varredura de 22/12/2026) */
+[data-theme='dark'] .tema-seg button[aria-pressed='true'], [data-theme='dark'] .sm2-seg button[aria-pressed='true'] { background: color-mix(in srgb, var(--tinta) 16%, var(--folha)); }
 .tema-seg button:hover { color: var(--tinta); }
 /* celular e tablet: o tema é o do aparelho; sem seletor (dono, 27/11/2026; TEMA_DO_APARELHO em ui/Casca.tsx) */
 @media (max-width: 640px), (hover: none) and (pointer: coarse) { .tema-seg, .cfg-tema-escolha { display: none !important; } .cfg-tema-aparelho { display: block !important; } }
@@ -221,6 +223,9 @@
 /* barra de progresso como na paleta: trilho neutro, preenchimento na cor principal da matéria */
 .barra { height: 6px; border-radius: 6px; background: var(--linha); overflow: hidden; }
 .barra > i { display: block; height: 100%; background: var(--p); border-radius: 6px; transition: width .4s var(--curva); }
+/* no escuro as cores fechadas (Matemática, História, Inglês, Geografia) ficavam abaixo de 3:1: a barra usa o tom claro da
+   matéria, o mesmo do ponto ao lado (varredura de 22/12/2026) */
+[data-theme='dark'] .barra > i { background: var(--c); }
 
 .etq { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 8px; background: var(--malha); color: var(--lapis); white-space: nowrap; }
 .etq.cor { background: var(--sv); color: var(--t-texto); }
@@ -343,7 +348,7 @@ a.chip, a.chip:hover { text-decoration: none; }
   background: linear-gradient(180deg, #3A342E 0%, var(--marca) 100%); color: #FCFAF5;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 1px 0 #14110E, 0 2px 4px -2px rgba(0, 0, 0, .3);
   }
-.lado .item-nav.nav-destaque { font-weight: 700; margin: 2px 0 6px; }
+.lado .item-nav.nav-destaque { font-weight: 700; } /* sem margem própria: o menu descia 8 px só no Início (varredura de 22/12/2026) */
 .lado .item-nav.nav-destaque .ic { stroke-width: 2.2; filter: none; }
 /* Início aberto: sem a tecla preta, só o cinza bem fraco do item ativo (tinta 7%, igual às outras abas), com letra 700
    (dono, 21/12/2026: "desfaça este preto no botão, deixe um cinza bem fraquinho, só para dar destaque").

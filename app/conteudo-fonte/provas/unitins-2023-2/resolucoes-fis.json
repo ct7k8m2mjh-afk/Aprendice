@@ -135,32 +135,32 @@
    "passos": [
     {
      "faz": "Escolha o ponto de giro",
-     "conta": "apoio da direita (a 5,0 m do outro)",
-     "porque": "É em torno dele que a plataforma tomba quando Bruno passa para fora.",
+     "conta": "ponto de giro: apoio da direita",
+     "porque": "Se Bruno for longe demais, a plataforma tomba em torno desse apoio, o mais perto dele.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a distância de Artur a esse apoio",
-     "conta": "5,0 − 2,5 = 2,5 m",
-     "porque": "Artur está no meio dos apoios, a 2,5 m de cada um.",
+     "conta": "d_A = 5,0 − 2,5 → d_A = 2,5 m",
+     "porque": "Pela figura, os apoios estão a 5,0 m um do outro, e Artur está a 2,5 m do da esquerda.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale os torques no limite",
-     "conta": "100 × g × 2,5 = 80 × g × d",
-     "porque": "No limite, o apoio da esquerda não faz força e só os dois pesos fazem torque; g aparece dos dois lados e se cancela.",
+     "conta": "m_A × g × d_A = m_B × g × d → m_A × d_A = m_B × d",
+     "porque": "Torque é o efeito de giro: força (aqui o peso, m × g) vezes distância ao ponto de giro. No limite de tombar, a plataforma quase descola do apoio da esquerda, que já não faz força: os torques opostos dos dois homens se igualam. O g cancela.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Substitua as massas",
+     "conta": "100 × 2,5 = 80 × d → 250 = 80 × d",
+     "porque": "Da figura: Artur tem 100 kg e Bruno, 80 kg.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole d",
-     "conta": "d = 250/80 = 3,125 m",
-     "porque": "Divida o torque de Artur pela massa de Bruno.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "d ≈ 3,1 m → alternativa A",
-     "porque": "Mais longe que isso, o torque de Bruno vence e a plataforma tomba.",
+     "conta": "d = 250/80 → d = 3,125 m",
+     "porque": "O 80 que multiplica d passa dividindo. Arredondando, 3,1 m: alternativa A. Mais longe que isso, a plataforma tomba.",
      "tipo": "concluir"
     }
    ],
@@ -168,11 +168,11 @@
    "checagem": "Teste os vizinhos: em d = 3,6 m, Bruno faz 80 × 3,6 = 288, mais que os 250 de Artur, e a plataforma tomba. Em d = 3,1 m, 80 × 3,1 = 248, ainda abaixo de 250: fica estável.",
    "erradas": {
     "B": "Sai de achar que Bruno pode ir só até onde Artur está do apoio, 2,5 m, como se as massas fossem iguais. Bruno é mais leve e pode ir mais longe.",
-    "C": "Não confere: 80 × 3,6 = 288, maior que 100 × 2,5 = 250; a plataforma tomba antes.",
-    "D": "Sai de inverter as massas: 80 × 2,5/100 = 2,0 m.",
-    "E": "Não confere como máximo: 80 × 2,8 = 224, abaixo de 250; é seguro, mas Bruno ainda pode ir até 3,1 m."
+    "C": "Não confere: em 3,6 m, Bruno faz 80 × 3,6 = 288, mais que os 100 × 2,5 = 250 de Artur, e a plataforma tomba. Bruno, mais leve, passa mesmo de 2,5 m, mas só até 3,1 m.",
+    "D": "Sai de trocar as massas de lado: 100 × d = 80 × 2,5, que dá d = 2,0 m. Cada massa multiplica a sua própria distância; Bruno, mais leve, pode ir mais longe que 2,5 m.",
+    "E": "Sai de usar os 5,0 m entre os apoios como distância entre os dois homens: d = (5,0 × 100)/180 ≈ 2,8 m. O dado certo é outro: Artur está a 2,5 m do apoio da direita."
    },
-   "armadilha": "Pôr o ponto de giro no meio da plataforma: quando ela tomba, gira em torno do apoio mais próximo de Bruno.",
+   "armadilha": "Trocar as massas de lado leva a 2,0 m, letra D. Cada massa multiplica a distância da própria pessoa ao apoio da direita.",
    "alerta": "",
    "essencial": {
     "pede": "Até que distância além do apoio Bruno (80 kg) pode ir com Artur (100 kg) no meio dos apoios.",
@@ -189,19 +189,23 @@
   "quadro": [
    {
     "linha": "ponto de giro: apoio da direita",
-    "nota": "onde tomba"
+    "nota": "onde a plataforma tomba"
    },
    {
-    "linha": "braço de Artur = 5,0 − 2,5 = 2,5 m",
-    "nota": "distância"
+    "linha": "d_A = 5,0 − 2,5 → d_A = 2,5 m",
+    "nota": "Artur até o ponto de giro"
    },
    {
-    "linha": "100 × 2,5 = 80 × d",
-    "nota": "torques iguais no limite"
+    "linha": "m_A × g × d_A = m_B × g × d → m_A × d_A = m_B × d",
+    "nota": "o g cancela"
    },
    {
-    "linha": "d = 250/80 = 3,125 ≈ 3,1 m",
-    "nota": "isola d"
+    "linha": "100 × 2,5 = 80 × d → 250 = 80 × d",
+    "nota": "massas da figura"
+   },
+   {
+    "linha": "d = 250/80 → d = 3,125 m",
+    "nota": "o 80 passa dividindo"
    }
   ],
   "visual": null,
@@ -214,7 +218,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0051"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P085a9696": {
   "n": "5",
@@ -422,7 +429,7 @@
     "A": "Não confere: o centro de M6 fica a cerca de 158 km de beta, mas o sinal de beta indica 300 km; e a 552 km de alpha, não 400 km.",
     "B": "Não confere: o centro de J3 fica a cerca de 604 km de gamma, três vezes os 200 km indicados pelo tempo de gamma.",
     "C": "Não confere: o centro de J5 fica a cerca de 430 km de gamma, mais que o dobro dos 200 km medidos.",
-    "D": "D sai de parar em K6, vizinho de K7: do centro de K6 até gamma são √(1,5² + 2,5²) ≈ 2,9 quadrículos, cerca de 290 km, e o sinal de gamma indica 200 km. Em K7 a distância cai para cerca de 210 km."
+    "D": "Sai de parar em K6, vizinho de K7: do centro de K6 até gamma são √(1,5² + 2,5²) ≈ 2,9 quadrículos, cerca de 290 km, e o sinal de gamma indica 200 km. Em K7 a distância cai para cerca de 210 km."
    },
    "armadilha": "Parar em K6, vizinho de K7: de K6 até gamma são cerca de 2,9 quadrículos (290 km), e o sinal de gamma indica 200 km; só K7 fica a cerca de 200, 300 e 400 km dos três.",
    "alerta": "A figura não marca as coordenadas exatas dos satélites; pela grade, eles ficam nos cruzamentos das linhas (alpha entre G e H, linha 5/6; beta entre L e M, linha 4/5; gamma entre L e M, linha 8/9). As distâncias foram medidas a partir desses pontos.",

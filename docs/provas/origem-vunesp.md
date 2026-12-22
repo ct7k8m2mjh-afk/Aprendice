@@ -29,8 +29,7 @@ sem dizer sob qual licença; o print fiel no site reproduz a página do caderno.
 ## Tabela
 
 Tipo de fonte: **cópia de cursinho** = PDF oficial da Vunesp hospedado no site do cursinho (página de resolução
-comentada do Curso Objetivo); **cópia de portal** = PDF oficial hospedado por portal de notícias de vestibular
-(Estratégia Vestibulares). Nenhum gabarito foi tirado de resolução de cursinho: todos são o PDF oficial da Vunesp.
+comentada do Curso Objetivo). Nenhum gabarito foi tirado de resolução de cursinho: todos são o PDF oficial da Vunesp.
 
 | Prova (id) | Ano | Onde achou o caderno | Onde achou o gabarito | Tipo de fonte |
 |---|---|---|---|---|
@@ -46,7 +45,6 @@ comentada do Curso Objetivo); **cópia de portal** = PDF oficial hospedado por p
 | Unesp 2025/2, 1ª fase – meio de ano (`unesp-2025-2`) | 2025 | …/unesp/2025_2/1fase/UNESP2025_2_1fase_prova.pdf | …/unesp/2025_2/1fase/UNESP2025_2_1fase_gabarito.pdf (oficial, VNSP2408) | cópia de cursinho (Objetivo) |
 | Unesp 2026, 1ª fase (`unesp-2026`) | 2026 | …/unesp/2026/1fase/UNESP2026_1fase_prova.pdf | …/unesp/2026/1fase/UNESP2026_1fase_gabarito.pdf (oficial, VNSP2504) | cópia de cursinho (Objetivo) |
 | Unesp 2026/2, 1ª fase – meio de ano (`unesp-2026-2`) | 2026 | …/unesp/2026_2/1fase/UNESP2026_2_1fase_prova.pdf | …/unesp/2026_2/1fase/UNESP2026_2_1fase_gabarito.pdf (oficial, VNSP2513) | cópia de cursinho (Objetivo) |
-
 | Famerp 2020, Conhecimentos Gerais (`famerp-2020`) | 2020 | …/famerp/2020/1dia/famerp2020_1dia_prova.pdf | …/famerp/2020/1dia/famerp2020_1dia_gabarito.pdf (oficial, FMRP1901) | cópia de cursinho (Objetivo) |
 | Famerp 2021, Conhecimentos Gerais (`famerp-2021`) | 2021 | …/famerp/2021/1dia/famerp2021_1dia_prova.pdf | …/famerp/2021/1dia/famerp2021_1dia_gabarito.pdf (oficial, FMRP2001) | cópia de cursinho (Objetivo) |
 | Famerp 2022, Conhecimentos Gerais (`famerp-2022`) | 2022 | …/famerp/2022/1dia/famerp2022_1dia_prova.pdf | …/famerp/2022/1dia/famerp2022_1dia_gabarito.pdf (oficial, FMRP2101) | cópia de cursinho (Objetivo) |
@@ -54,6 +52,7 @@ comentada do Curso Objetivo); **cópia de portal** = PDF oficial hospedado por p
 | Famerp 2024, Conhecimentos Gerais (`famerp-2024`) | 2024 | …/famerp/2024/1dia/famerp2024_1dia_prova.pdf | …/famerp/2024/1dia/famerp2024_1dia_gabarito.pdf (oficial, FMRP2301) | cópia de cursinho (Objetivo) |
 | Famerp 2025, Conhecimentos Gerais (`famerp-2025`) | 2025 | …/famerp/2025/1dia/famerp2025_1dia_prova.pdf | …/famerp/2025/1dia/famerp2025_1dia_gabarito.pdf (oficial, FMRP2401) | cópia de cursinho (Objetivo) |
 | Famerp 2026, Conhecimentos Gerais (`famerp-2026`) | 2026 | …/famerp/2026/1dia/famerp2026_1dia_prova.pdf | …/famerp/2026/1dia/famerp2026_1dia_gabarito.pdf (oficial, FMRP2501) | cópia de cursinho (Objetivo) |
+| São Camilo 2024/2, Prova II (`saocamilo-2024-2`) | 2024 | …/saocamilo/2024_2/saocamilo2024_2_prova_II.pdf | …/saocamilo/2024_2/saocamilo2024_2_gabarito.pdf (oficial, CUSC2302) | cópia de cursinho (Objetivo) |
 
 ## Provas acrescentadas em 12/11/2026 (Santa Casa, Famema, FMJ, Einstein, Unifesp)
 
@@ -62,7 +61,9 @@ Mesma regra de conferência: código do concurso igual no caderno e no gabarito,
 | Prova (id) | Ano | Onde achou o caderno | Onde achou o gabarito | Tipo de fonte |
 |---|---|---|---|---|
 | Santa Casa 2020, Conhecimentos Gerais, 2º dia (`santacasa-2020`) | 2020 | …/santacasa/2020/2dia/santacasa2020_2dia_prova.pdf | …/santacasa/2020/2dia/santacasa2020_2dia_gabarito.pdf (oficial, FAVC1902, versão 1); anuladas 12 e 73 pelo gabarito versão 3 do Drive do dono | cópia de cursinho (Objetivo) |
+| Santa Casa 2023, Conhecimentos Gerais (`santacasa-2023`; configuração em `provas_santacasa.py`) | 2023 | Drive do dono, idêntico (mesmo md5) a …/santacasa/2023/1dia/santacasa2023_1dia_prova.pdf | …/santacasa/2023/1dia/santacasa2023_gabarito.pdf (oficial, FAVC2201, versão 1) | cópia de cursinho (Objetivo) |
 | Santa Casa 2024, Conhecimentos Gerais (`santacasa-2024`) | 2024 | …/santacasa/2024/1dia/santacasa2024_1dia_prova.pdf | …/santacasa/2024/1dia/santacasa2024_gabarito.pdf (oficial, FAVC2301) | cópia de cursinho (Objetivo) |
+| Santa Casa 2025, Conhecimentos Gerais (`santacasa-2025`; configuração em `provas_santacasa.py`) | 2025 | …/santacasa/2025/1dia/santacasa2025_1dia_prova.pdf (versão 1) | …/santacasa/2025/1dia/santacasa2025_gabarito.pdf (oficial, FAVC2401, versão 1) | cópia de cursinho (Objetivo) |
 | Santa Casa 2026, Conhecimentos Gerais (`santacasa-2026`) | 2026 | …/santacasa/2026/1dia/santacasa2026_1dia_prova.pdf | …/santacasa/2026/1dia/santacasa2026_gabarito.pdf (oficial, FAVC2501) | cópia de cursinho (Objetivo) |
 | Santa Casa 2027, Conhecimentos Gerais (`santacasa-2027`) | 2027 | …/santacasa/2027/1dia/santacasa2027_1dia_prova.pdf | …/santacasa/2027/1dia/santacasa2027_gabarito.pdf (oficial, FAVC2601) | cópia de cursinho (Objetivo) |
 | Famema 2020, Prova II (`famema-2020`) | 2020 | …/famema/2020/famema2020_prova.pdf (pp. 13–23) | …/famema/2020/famema2020_gabarito.pdf (oficial, FMMA1903) | cópia de cursinho (Objetivo) |
@@ -100,7 +101,7 @@ ficam aqui para o download à mão). Todos os links do Objetivo seguem o padrão
 | Santa Casa (FCMSCSP) | Objetivo: 2020 (2º dia = 80 objetivas + gabarito), 2021–2027 (1º dia = 80 objetivas + gabarito) | |
 | Sírio-Libanês | Objetivo: 2025/2, 2026, 2027 (`…_prova_II.pdf` = 40 objetivas + gabarito) | Prova I discursiva fica fora. |
 | FMJ | Objetivo: 2024–2027 (`fmj<ano>_prova_II.pdf` = objetivas: 60 em 2024, 40 depois + gabarito) | Só a parte objetiva. |
-| Famema | Objetivo: 2020, 2021, 2025, 2026 (o `famema<ano>_prova.pdf` traz Prova I e Prova II; gabarito da Prova II) | 2024: o PDF do Objetivo repete a Prova I (falta a II); 2023: só a resolução no Objetivo; 2022 foi da FGV (não Vunesp). |
+| Famema | Objetivo: 2020, 2021, 2025, 2026 (o `famema<ano>_prova.pdf` traz Prova I e Prova II; gabarito da Prova II) | 2024: o PDF do Objetivo repete a Prova I, e a Prova II fica nas pp. 25–37 (entrou em 12/11/2026, ver a tabela acima); 2023: só a resolução no Objetivo; 2022 foi da FGV (não Vunesp). |
 | UEA | Qconcursos (arquivo público): Vestibular 2024/acesso 2025 Conhecimentos Gerais `arquivos.qconcursos.com/prova/arquivo_prova/132690/vunesp-2024-uea-vestibular-conhecimentos-gerais-prova.pdf`; gabarito acesso 2026 `…/arquivo_gabarito/153668/vunesp-2025-uea-vestibular-conhecimentos-gerais-gabarito.pdf` | Estratégia tem 2025–2027, mas o robots.txt proíbe PDF. |
 | FACISB | Só no Estratégia (2025; robots.txt proíbe PDF) | Não usado. |
 | São Camilo (outros anos) | Qconcursos só 2019/2 e 2020/1 (antes de 2020 ou na fronteira); Objetivo só 2024/2 (já no site) | |

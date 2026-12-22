@@ -39,14 +39,14 @@
     },
     {
      "faz": "Some as áreas de t₁ a t₃",
-     "conta": "+vₘ(t₂ − t₁)/2 − vₘ(t₃ − t₂)/2 = 0",
-     "porque": "Os dois triângulos são iguais e de sinais opostos.",
+     "conta": "+(vₘ(t₂ − t₁))/2 − (vₘ(t₃ − t₂))/2 = 0",
+     "porque": "No gráfico v × t, a área é o deslocamento, porque velocidade × tempo dá distância: positiva acima do eixo, negativa abaixo. Os dois triângulos têm a mesma base (t₂ é o ponto médio) e a mesma altura vₘ: a partícula vai e volta a mesma distância.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a posição em t₃",
-     "conta": "x(t₃) = vₘ · t₁/2 + 0 = vₘ · t₁/2",
-     "porque": "Sobra só o triângulo de 0 a t₁.",
+     "conta": "x(t₃) = (vₘ · t₁)/2 + 0 → x(t₃) = (vₘ · t₁)/2",
+     "porque": "Em t = 0 a partícula estava na origem (enunciado). A posição final é a soma das áreas: o triângulo de 0 a t₁ (base t₁, altura vₘ) mais zero, de t₁ a t₃.",
      "tipo": "calcular"
     },
     {
@@ -63,7 +63,7 @@
     "B": "Em t₁ a velocidade ainda é positiva (é o máximo); o sentido só inverte em t₂, quando v = 0.",
     "D": "A primeira reta é menos inclinada que a segunda (sobe vₘ em t₁, enquanto a segunda desce 2vₘ em t₃ − t₁, que é menor que t₁): a aceleração de 0 a t₁ é menor em módulo."
    },
-   "armadilha": "Achar que a partícula inverte o sentido quando a velocidade começa a diminuir (t₁), e não quando ela zera (t₂).",
+   "armadilha": "Achar que a partícula inverte o sentido quando a velocidade começa a diminuir, em t₁, e marcar B: ela só inverte quando a velocidade zera, em t₂.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre a posição da partícula.",
@@ -79,15 +79,15 @@
   ],
   "quadro": [
    {
-    "linha": "x(t₁) = vₘ · t₁/2",
-    "nota": "área de 0 a t₁"
+    "linha": "v = 0 em t₂, ponto médio de t₁ e t₃",
+    "nota": "inversão do sentido"
    },
    {
-    "linha": "+vₘ(t₂ − t₁)/2 − vₘ(t₃ − t₂)/2 = 0",
+    "linha": "+(vₘ(t₂ − t₁))/2 − (vₘ(t₃ − t₂))/2 = 0",
     "nota": "áreas que se cancelam"
    },
    {
-    "linha": "x(t₃) = vₘ · t₁/2",
+    "linha": "x(t₃) = (vₘ · t₁)/2",
     "nota": "posição final"
    }
   ],
@@ -101,7 +101,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0046"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P4fe09f6f": {
   "n": "28",
@@ -136,33 +140,27 @@
    "pista": "Primeiro descubra quanto a esfera desceu do ponto A até o ponto B.",
    "passos": [
     {
-     "faz": "Ache a queda de A até B",
-     "conta": "queda = L − L/2 = L/2",
-     "porque": "A está na altura de O; B está na altura do obstáculo, que fica L/2 abaixo de O.",
+     "faz": "Ache quanto a esfera desce de A até B",
+     "conta": "queda = L/2",
+     "porque": "A figura mostra A na altura de O e B na altura do obstáculo, que fica L/2 abaixo de O.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule v² em B",
-     "conta": "m × g × L/2 = m × v²/2 → v² = g × L",
-     "porque": "A energia potencial perdida vira cinética; m cancela.",
-     "tipo": "calcular"
+     "faz": "Iguale as energias",
+     "conta": "m × g × L/2 = (m × v²)/2 → g × L = v²",
+     "porque": "A esfera parte do repouso: a energia da altura perdida (massa × gravidade × queda) vira energia do movimento, (massa × velocidade²)/2. O m e o 2 cancelam.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Escreva a resultante centrípeta em B",
-     "conta": "T = m × v²/(L/2)",
-     "porque": "Com o fio horizontal, o peso é perpendicular ao fio e não entra; o raio agora é L/2.",
-     "tipo": "calcular"
+     "faz": "Veja que força puxa para o centro em B",
+     "conta": "T = (m × v²)/r",
+     "porque": "Para girar num círculo de raio r é preciso uma força para o centro, a centrípeta, que vale (m × v²)/r. Em B o fio está na horizontal: só a tensão T aponta para o centro; o peso é vertical e não entra.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Substitua",
-     "conta": "T = m × g × L/(L/2) = 2 × m × g",
-     "porque": "L cancela.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "T = 2mg",
-     "porque": "É a alternativa B.",
+     "faz": "Substitua v² e o raio",
+     "conta": "T = (m × g × L)/(L/2) → T = 2 × m × g",
+     "porque": "v² = g × L, da energia. O fio agora gira em torno do obstáculo: r = L/2. Dividir por L/2 é multiplicar por 2/L, e o L cancela. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -170,10 +168,10 @@
    "checagem": "Com números: L = 1 m, g = 10 m/s² e m = 1 kg. De A até B a esfera desce 0,5 m: v² = 2 × 10 × 0,5 = 10, e T = 1 × 10/0,5 = 20 N, que é 2mg (mg = 10 N).",
    "erradas": {
     "A": "1 mg sai de usar o raio L em vez de L/2: T = m × g × L/L = mg.",
-    "C": "3 mg sai de usar a tensão do ponto mais baixo do primeiro arco, T = mg + m × 2gL/L = 3mg, que não é o ponto B.",
+    "C": "Sai de somar o peso, como no ponto mais baixo: T = 2mg + mg = 3mg. Em B o fio está na horizontal e o peso é vertical: ele não puxa para o centro nem muda a tensão.",
     "D": "4 mg sai de usar em B a velocidade do ponto mais baixo, v² = 2gL: T = m × 2gL/(L/2) = 4mg; de lá até B a esfera sobe L/2 e perde velocidade."
    },
-   "armadilha": "Esquecer que o raio muda para L/2 depois do obstáculo, ou somar o peso numa posição em que ele não aponta para o centro.",
+   "armadilha": "Usar o raio antigo, L, leva a 1 mg, letra A. Depois do obstáculo o fio gira com raio L/2, e a tensão dobra.",
    "alerta": "",
    "essencial": {
     "pede": "a tensão no fio no ponto B",
@@ -189,24 +187,20 @@
   ],
   "quadro": [
    {
-    "linha": "queda = L − L/2 = L/2",
-    "nota": "de A até B"
+    "linha": "queda = L/2",
+    "nota": "B está L/2 abaixo de A"
    },
    {
-    "linha": "m × g × L/2 = m × v²/2",
-    "nota": "energia"
+    "linha": "m × g × L/2 = (m × v²)/2 → g × L = v²",
+    "nota": "altura vira movimento"
    },
    {
-    "linha": "v² = g × L",
-    "nota": "em B"
+    "linha": "T = (m × v²)/r",
+    "nota": "só o fio puxa para o centro"
    },
    {
-    "linha": "T = m × v²/(L/2)",
-    "nota": "centrípeta"
-   },
-   {
-    "linha": "T = 2 × m × g",
-    "nota": "L cancela"
+    "linha": "T = (m × g × L)/(L/2) → T = 2 × m × g",
+    "nota": "raio L/2 depois do obstáculo"
    }
   ],
   "visual": null,
@@ -219,7 +213,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0052"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfcbe7326": {
   "n": "29",
@@ -293,8 +290,8 @@
    "checagem": "Confira pelas temperaturas: como VB > VA com a mesma pressão, TB > TA, então ΔU > 0; com W > 0 também, Q = ΔU + W é positivo. Isso derruba B e confirma que o processo não é um ciclo nem uma isobárica simples.",
    "erradas": {
     "A": "A vale só para o caminho reto a pressão constante. Aqui a curva sobe muito acima de p0, e a área sob ela é bem maior que p0·(VB − VA).",
-    "B": "B não confere: pressões iguais não zeram o calor. Com VB > VA, TB > TA, então ΔU > 0, e o trabalho também é positivo: Q = ΔU + W > 0.",
-    "C": "C inverte a conclusão da equação de estado: com a mesma pressão, T é proporcional a V; como VB > VA, TB > TA."
+    "B": "Não confere: pressões iguais não zeram o calor. Com VB > VA, TB > TA, então ΔU > 0, e o trabalho também é positivo: Q = ΔU + W > 0.",
+    "C": "Inverte a conclusão da equação de estado: com a mesma pressão, T é proporcional a V; como VB > VA, TB > TA."
    },
    "armadilha": "Achar que pressões inicial e final iguais fazem o processo valer como uma isobárica: o trabalho depende do caminho inteiro, não só das pontas.",
    "alerta": "",
@@ -636,9 +633,9 @@
    "resposta": "Alternativa B — o segmento 2, apontando para baixo.",
    "checagem": "Separe as cargas em duas partes: 2q, −q, q, −2q = (q, −q, q, −q) + (q, 0, 0, −q). Na primeira parte, cargas iguais alternadas: q (↘) com q (↖) e −q (↗) com −q (↙) se anulam. Sobra a segunda: q no canto superior esquerdo dá E₀ ↘ e −q no inferior esquerdo dá E₀ ↙, que somam para baixo. Mesmo resultado.",
    "erradas": {
-    "A": "A sai de pensar só nas cargas de cima: 2q empurra para a direita e −q puxa para a direita. Faltou somar as de baixo, que cancelam essa parte horizontal.",
-    "C": "C não confere: a componente horizontal resultante é zero, então o campo não pode apontar para a esquerda.",
-    "D": "D sai de inverter o sentido do campo das cargas (positiva atraindo, negativa repelindo): todos os vetores mudam de sentido e a soma aponta para cima."
+    "A": "Sai de pensar só nas cargas de cima: 2q empurra para a direita e −q puxa para a direita. Faltou somar as de baixo, que cancelam essa parte horizontal.",
+    "C": "Não confere: a componente horizontal resultante é zero, então o campo não pode apontar para a esquerda.",
+    "D": "Sai de inverter o sentido do campo das cargas (positiva atraindo, negativa repelindo): todos os vetores mudam de sentido e a soma aponta para cima."
    },
    "armadilha": "Trocar o sentido do campo: ele se afasta da carga positiva e aponta para a negativa; quem inverte isso marca o segmento 4.",
    "alerta": "",

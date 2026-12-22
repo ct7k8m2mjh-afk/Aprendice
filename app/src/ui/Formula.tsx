@@ -92,7 +92,7 @@ export function TextoMat({ t: t0, prosa = false }: { t: string; prosa?: boolean 
   const t = semFracaoUnicode(t0);
   if (!t.includes('$')) return <>{comFracoes(t)}</>;
   const partes = t.split(/\$([^$]+)\$/);
-  return <>{partes.map((p, i) => (i % 2 ? <Formula key={i} tex={p} bloco={false} prosa={prosa} className={prosa ? undefined : 'fm-em-linha'} /> : <Fragment key={i}>{comFracoes(p)}</Fragment>))}</>;
+  return <>{partes.map((p, i) => (i % 2 ? <Formula key={i} tex={p} bloco={false} prosa={prosa} className={prosa ? undefined : 'fm-em-linha' + (/^[.,;:!?)]/.test(partes[i + 1] || '') ? ' cola' : '')} /> : <Fragment key={i}>{comFracoes(p)}</Fragment>))}</>;
 }
 
 /** O texto parece LaTeX (vem de uma revisão) e não texto simples do protótipo? */

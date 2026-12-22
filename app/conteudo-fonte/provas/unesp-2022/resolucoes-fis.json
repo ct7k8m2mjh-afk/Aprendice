@@ -34,30 +34,30 @@
    "passos": [
     {
      "faz": "Escreva a distância",
-     "conta": "Vmáx × (T₁ + T₂)/2",
-     "porque": "Área do triângulo sob o gráfico.",
+     "conta": "d = (Vmáx × (T₁ + T₂))/2",
+     "porque": "Em v × t, a área sob a linha é a distância, porque velocidade × tempo dá distância. Aqui é um triângulo: base T₁ + T₂ (eixo do tempo) e altura Vmáx (o pico do gráfico).",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo tempo total",
-     "conta": "[Vmáx × (T₁ + T₂)/2]/(T₁ + T₂) = Vmáx/2",
-     "porque": "O tempo total se cancela.",
+     "conta": "vm = (Vmáx × (T₁ + T₂))/(2 × (T₁ + T₂)) → vm = Vmáx/2",
+     "porque": "Velocidade média = distância total/tempo total. O tempo total é T₁ + T₂, que está em cima e embaixo e se cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva Vmáx",
-     "conta": "Vmáx = a₁ × T₁",
-     "porque": "Parte do repouso com aceleração a₁.",
+     "conta": "a₁ = Vmáx/T₁ → Vmáx = a₁ × T₁",
+     "porque": "Em v × t, a inclinação é a aceleração, porque a = Δv/Δt. No 1º trecho a velocidade sobe de 0 (repouso) a Vmáx em T₁: a₁ = Vmáx/T₁.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "a₁ × T₁/2",
-     "porque": "É a alternativa D.",
+     "conta": "vm = (a₁ × T₁)/2",
+     "porque": "Em vm = Vmáx/2, troque Vmáx por a₁ × T₁ (passo 3). É a alternativa D.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa D: a velocidade escalar média foi a₁ × T₁/2.",
+   "resposta": "Alternativa D: a velocidade escalar média foi (a₁ × T₁)/2.",
    "checagem": "Com números: a₁ = 2 m/s², T₁ = 5 s, T₂ = 15 s. Vmáx = 10 m/s; distância = 10 × 20/2 = 100 m; média = 100/20 = 5 m/s = 2 × 5/2.",
    "erradas": {
     "A": "Quem marca A lembra que a média e a máxima diferem por um fator 2, mas põe o 2 do lado errado: escreve média = 2 × Vmáx = 2 × a₁ × T₁. No triângulo, a média é a metade da máxima.",
@@ -94,7 +94,7 @@
    },
    {
     "linha": "Vmáx = a₁ × T₁",
-    "nota": "parte do repouso"
+    "nota": "inclinação do 1º trecho"
    },
    {
     "linha": "vm = (a₁ × T₁)/2",
@@ -116,7 +116,11 @@
    ],
    "data": "2026-11-11",
    "lote": "fis-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pf1178400": {
   "n": "79",
@@ -501,26 +505,32 @@
    "passos": [
     {
      "faz": "Leia as alturas na figura",
-     "conta": "h₁ = 1,8 m (repouso) | h₃ = 1,6 m (topo do voo)",
-     "porque": "São os dois pontos que interessam: onde a energia é conhecida e onde se pede a velocidade.",
+     "conta": "h₁ = 1,8 m | h₃ = 1,6 m",
+     "porque": "h₁ é a altura do ponto 1, de onde a esfera sai parada; h₃ é a do ponto 3, o mais alto do voo.",
      "tipo": "localizar"
     },
     {
-     "faz": "Iguale as energias e cancele a massa",
-     "conta": "m · g · 1,8 = m · g · 1,6 + (m · v₃²)/2 → v₃² = 2 · g · (1,8 − 1,6)",
-     "porque": "Sem atrito, a energia potencial perdida entre 1 e 3 vira energia cinética; m aparece em todos os termos e se cancela.",
+     "faz": "Iguale as energias em 1 e em 3",
+     "conta": "m × g × h₁ = m × g × h₃ + (m × v²)/2",
+     "porque": "Sem atrito, a energia se conserva. Em 1 só há energia da altura (massa × gravidade × altura). Em 3 há a da altura mais a do movimento, (massa × velocidade²)/2.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Isole v²",
+     "conta": "g × h₁ = g × h₃ + v²/2 → v²/2 = g × (h₁ − h₃) → v² = 2 × g × (h₁ − h₃)",
+     "porque": "A massa está em todos os termos e cancela. g × h₃ passa subtraindo, e o 2 passa multiplicando.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a velocidade no ponto 3",
-     "conta": "v₃² = 2 · 10 · 0,2 → v₃² = 4 → v₃ = 2,0 m/s",
-     "porque": "A esfera desceu só 0,2 m em relação à partida: essa queda é o que sobra de energia cinética.",
+     "faz": "Substitua os valores",
+     "conta": "v² = 2 × 10 × (1,8 − 1,6) = 2 × 10 × 0,2 = 4 → v = 2,0 m/s",
+     "porque": "g = 10 m/s² vem do enunciado. A queda que conta é só a diferença de 0,2 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Identifique a componente horizontal",
-     "conta": "topo: vy = 0 → vx = v₃ = 2,0 m/s",
-     "porque": "No ponto mais alto a velocidade vertical se anula; a horizontal é constante no voo e é toda a velocidade ali.",
+     "faz": "Veja o que sobra no topo do voo",
+     "conta": "no ponto 3: velocidade vertical = 0 | velocidade horizontal = v = 2,0 m/s",
+     "porque": "No ponto mais alto a esfera para de subir e ainda não desce: toda a velocidade é horizontal. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -529,10 +539,10 @@
    "erradas": {
     "A": "Não confere: com 1,0 m/s no topo, v² = 1 exigiria queda de 1/20 = 0,05 m, e o ponto 3 estaria a 1,75 m, não a 1,6 m.",
     "B": "Sai de usar a altura de partida como velocidade: 1,8 m vira 1,8 m/s. Com 1,8 m/s no topo, a queda seria 1,8²/20 ≈ 0,16 m, e o ponto 3 ficaria a 1,64 m, não a 1,6 m.",
-    "D": "Não confere: com 1,5 m/s no topo, a queda seria 1,5²/20 ≈ 0,11 m, e o ponto 3 ficaria a cerca de 1,69 m, não a 1,6 m.",
+    "D": "1,5 m/s é a opção mais próxima de quem esquece o 1/2 da energia do movimento: 10 × 0,2 = v² dá v = √2 ≈ 1,4 m/s. O certo é v²/2 = 2, v² = 4.",
     "E": "Não confere: com 2,5 m/s no topo, a queda seria 2,5²/20 ≈ 0,31 m, e o ponto 3 ficaria a cerca de 1,49 m, abaixo dos 1,6 m da figura."
    },
-   "armadilha": "Achar que no topo da trajetória a velocidade é zero: só a componente vertical se anula; a horizontal é toda a velocidade ali.",
+   "armadilha": "Esquecer o 1/2 da energia do movimento dá v² = 2 e v ≈ 1,4 m/s, perto da letra D. O certo é v²/2 = 2, v² = 4 e v = 2,0 m/s.",
    "alerta": "",
    "essencial": {
     "pede": "A componente horizontal da velocidade no ponto mais alto do voo da esfera.",
@@ -548,20 +558,24 @@
   ],
   "quadro": [
    {
-    "linha": "m · g · 1,8 = m · g · 1,6 + (m · v²)/2",
-    "nota": "energia em 1 = energia em 3"
+    "linha": "h₁ = 1,8 m | h₃ = 1,6 m",
+    "nota": "alturas da figura"
    },
    {
-    "linha": "v² = 2 · g · (1,8 − 1,6)",
-    "nota": "massa cancelada, v² isolado"
+    "linha": "m × g × h₁ = m × g × h₃ + (m × v²)/2",
+    "nota": "só há altura em 1"
    },
    {
-    "linha": "v² = 2 · 10 · 0,2 = 4 → v = 2,0 m/s",
-    "nota": "contas"
+    "linha": "g × h₁ = g × h₃ + v²/2 → v²/2 = g × (h₁ − h₃) → v² = 2 × g × (h₁ − h₃)",
+    "nota": "m cancela"
    },
    {
-    "linha": "vy = 0 → vx = 2,0 m/s",
-    "nota": "no topo só resta a horizontal"
+    "linha": "v² = 2 × 10 × (1,8 − 1,6) = 2 × 10 × 0,2 = 4 → v = 2,0 m/s",
+    "nota": "queda de 0,2 m"
+   },
+   {
+    "linha": "no ponto 3: velocidade vertical = 0 | velocidade horizontal = v = 2,0 m/s",
+    "nota": "no topo, só a horizontal"
    }
   ],
   "visual": null,
@@ -574,7 +588,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P17e4c008": {
   "n": "77",
@@ -619,45 +637,39 @@
    "pista": "Desenhe o triângulo formado pelo fio, pelo raio e pela vertical: falta qual lado?",
    "passos": [
     {
-     "faz": "Ache a altura do cone por Pitágoras",
-     "conta": "h² = 65² − 60² → h² = 4 225 − 3 600 = 625 → h = 25 cm",
-     "porque": "O fio é a hipotenusa; o raio é o cateto horizontal e a altura, o vertical (triângulo 5-12-13 multiplicado por 5).",
+     "faz": "Ache a altura do triângulo",
+     "conta": "h² = 65² − 60² = 4225 − 3600 = 625 → h = 25 cm",
+     "porque": "O fio (65 cm), o raio (60 cm) e a vertical do braço formam um triângulo retângulo. O fio é o lado maior, então vale Pitágoras: 65² = 60² + h².",
      "tipo": "calcular"
     },
     {
-     "faz": "Anote o cosseno do ângulo com a vertical",
-     "conta": "cos α = h/L → cos α = 25/65 = 5/13",
-     "porque": "A componente vertical da tração é T · cos α, com α medido a partir da vertical.",
+     "faz": "Ache o cosseno do ângulo do fio",
+     "conta": "cos α = 25/65 = 5/13",
+     "porque": "α é o ângulo do fio com a vertical. O cosseno é o lado vertical (25 cm) dividido pelo fio (65 cm), e ele dá a parte vertical da força do fio.",
      "tipo": "calcular"
     },
     {
      "faz": "Equilibre a vertical",
-     "conta": "T · 5/13 = m · g → T · 5/13 = 0,5 · 10 = 5 N",
-     "porque": "A esfera não sobe nem desce; a massa de 500 g vira 0,5 kg.",
+     "conta": "T × cos α = m × g → T × 5/13 = 0,5 × 10 = 5",
+     "porque": "A esfera gira em um plano horizontal, sem subir nem descer: a parte vertical da tração T segura o peso, massa vezes g. A massa de 500 g vale 0,5 kg, e g = 10 m/s².",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a tração",
-     "conta": "T = 5 · 13/5 → T = 13 N",
-     "porque": "O 5/13 que multiplica T passa para o outro lado invertido.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "T = 13 N → alternativa C",
-     "porque": "A tração no fio vale 13 N.",
+     "conta": "T = (5 × 13)/5 = 13 N",
+     "porque": "O 13 que divide passa multiplicando, e o 5 passa dividindo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 13 N.",
    "checagem": "A componente horizontal fica T · 60/65 = 13 · 12/13 = 12 N, e o triângulo de forças (5 N, 12 N, 13 N) é o mesmo 5-12-13 do triângulo do fio (25, 60, 65 cm). Fecha.",
    "erradas": {
-    "A": "Sai de somar o peso à tração: 13 + 5 = 18 N. O peso já é equilibrado pela componente vertical da tração, T · 5/13 = 5 N; não se soma de novo.",
-    "B": "Sai de calcular só a componente horizontal da tração (a resultante centrípeta): 13 · 12/13 = 12 N. A tração é o fio inteiro, 13 N.",
-    "D": "15 N não confere: a componente vertical seria 15 · 5/13 ≈ 5,8 N, diferente do peso de 5 N.",
-    "E": "Sai de subtrair o peso da tração: 13 − 5 = 8 N. O peso é equilibrado pela componente vertical, T · 5/13 = 5 N; a tração no fio é a inteira, 13 N."
+    "A": "Sai de somar o peso à tração: 13 + 5 = 18 N. O peso já é equilibrado pela parte vertical da tração, 13 × 5/13 = 5 N; não se soma de novo.",
+    "B": "Sai de calcular só a parte horizontal da tração, a força centrípeta: 13 × 60/65 = 12 N. A tração inteira do fio é 13 N.",
+    "D": "Não confere: com 15 N, a parte vertical da tração seria 15 × 5/13 ≈ 5,8 N, mais que o peso de 5 N, e a esfera subiria. O valor que equilibra o peso é 13 N.",
+    "E": "Sai de subtrair o peso da tração: 13 − 5 = 8 N. O peso é equilibrado pela parte vertical, 13 × 5/13 = 5 N; a tração inteira do fio é 13 N."
    },
-   "armadilha": "Responder com a força centrípeta (12 N), que é só a componente horizontal da tração.",
+   "armadilha": "Responder com a parte horizontal da tração, a força centrípeta, 13 × 60/65 = 12 N, e marcar B. A pergunta é a tração inteira do fio.",
    "alerta": "",
    "essencial": {
     "pede": "A tração no fio de 65 cm de uma esfera de 500 g girando num círculo horizontal de raio 60 cm.",
@@ -673,20 +685,28 @@
   ],
   "quadro": [
    {
-    "linha": "h² = 65² − 60² = 625 → h = 25 cm",
-    "nota": "Pitágoras no triângulo do fio"
+    "linha": "h² = 65² − 60² = 4225 − 3600 = 625",
+    "nota": "Pitágoras"
    },
    {
-    "linha": "T · cos α = m · g",
-    "nota": "equilíbrio na vertical"
+    "linha": "h = 25 cm",
+    "nota": "altura do triângulo"
    },
    {
-    "linha": "T · 25/65 = 0,5 · 10",
-    "nota": "cos α = h/L"
+    "linha": "cos α = 25/65 = 5/13",
+    "nota": "vertical sobre o fio"
    },
    {
-    "linha": "T = 5 · 65/25 = 13 N",
-    "nota": "25/65 passa invertido"
+    "linha": "T × cos α = m × g",
+    "nota": "vertical em equilíbrio"
+   },
+   {
+    "linha": "T × 5/13 = 0,5 × 10 = 5",
+    "nota": "substitui"
+   },
+   {
+    "linha": "T = (5 × 13)/5 = 13 N",
+    "nota": "isola T"
    }
   ],
   "visual": null,
@@ -699,7 +719,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3fa1e39c": {
   "n": "82",

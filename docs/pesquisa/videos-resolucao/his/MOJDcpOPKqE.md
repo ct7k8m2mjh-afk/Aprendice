@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=MOJDcpOPKqE | modelo: gemini-3.1-flash-lite | analisado em 2026-11-05 -->
 # ILUMINISMO (parte 3/3) 
 
+> Nota de 22/12/2026: o Antigo Regime é a ordem política e social da própria Idade Moderna; a Revolução Francesa (1789) marca a passagem para a Idade Contemporânea. A frase "transição do Antigo Regime para a Idade Moderna", abaixo, está errada.
+
 - Canal: Curso Margel
 - Link: https://www.youtube.com/watch?v=MOJDcpOPKqE
 - Duração: 15 min

@@ -59,6 +59,9 @@ html.grade-texto .tema-cab h1 { display: block; }
 html.grade-texto .titulo-pag > h1:has(+ .sub) { flex-basis: 100%; }
 /* o caixote vazio fica com o texto centrado, mas em passos inteiros (quando é a própria coluna, o topo da coluna manda) */
 html.grade-texto .vazio:not(.conteudo) { padding: var(--gt-passo) 20px; }
+/* dentro de um bloco com cartão o texto centrado não segue a grade: sem o recuo do título, o vazio de cima ficava o dobro do de baixo (22/12/2026) */
+html.grade-texto .tp-bloco.vazio :is(h3, p) { padding-top: 0 !important; margin-bottom: 0 !important; }
+html.grade-texto .tp-bloco.vazio h3 + p { margin-top: 20px; }
 html.grade-texto .conteudo.vazio { padding-left: var(--pag-x); padding-right: var(--pag-x); padding-bottom: var(--gt-passo); }
 html.grade-texto .vazio .btn { margin-top: var(--gt-meio); }
 

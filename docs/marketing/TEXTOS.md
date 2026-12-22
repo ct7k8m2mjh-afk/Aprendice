@@ -1,5 +1,7 @@
 # Inventário de textos da interface
 
+> Nota de 22/12/2026: não aplicar T160 nem manter T417 ("resposta em uma frase"): desde 16/12/2026 a resposta do flashcard é uma palavra ou palavra composta (`CLAUDE.md`, Identidade, Flashcard), e a aba Flashcards já diz isso.
+
 Redator publicitário, 20/11/2026; atualizado em 21/11/2026 com o código até o commit 4ed1a00b (página não encontrada, excluir conta, capa própria do Treino geral, ordem da Revisão no celular, "x de y" no lugar de "x/y"). Itens novos: T885–T906, cada um na seção da sua tela. Ramo `app-prototipo-completo`, código em `app/src` (sem `testes/`). Régua: `docs/marketing/GUIA-DE-VOZ.md`.
 
 **Como ler.** "texto atual" é a string do código, literal, para achar com busca; trechos variáveis aparecem como no

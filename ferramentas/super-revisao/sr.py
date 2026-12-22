@@ -233,7 +233,8 @@ def cmd_aplica(fp, simula=False):
                     raiz = c.split('.')[0]
                     alvo = reg if raiz in FORA else reg['resolucao']
                     antes[qid][c] = troca(alvo, c, v)
-                reg.setdefault('super_revisao', []).append('2026-11-23')
+                if not os.environ.get('SEM_MARCA'):  # correção em massa não conta como super revisão
+                    reg.setdefault('super_revisao', []).append('2026-11-23')
             else:
                 # resolução antiga: a camada guarda o registro inteiro corrigido (o converte.py troca pelo dele)
                 if qid not in d:
@@ -336,6 +337,8 @@ def cmd_leigo(lote, so=None):
         def tira_lista(t):
             t = re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+(' + LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + LET + r')*)',
                        lambda x: x.group(1) + ' ' + troca(x.group(2)), t)
+            # "A é correta", "E é falsa": veredito de alternativa, mesmo quando a questão usa letras como rótulo
+            t = re.sub(LET + r'(?=\s+(?:é|está)\s+(?:correta|falsa|errada|verdadeira|certa|incorreta)\b)', lambda y: mapa[y.group(0)], t)
             if rotulo:
                 return t
             t = re.sub(LISTA, lambda x: troca(x.group(0)), t)

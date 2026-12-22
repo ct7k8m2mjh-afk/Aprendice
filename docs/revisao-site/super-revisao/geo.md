@@ -15,7 +15,8 @@ por conteúdo.
 Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
 conta 1 (corrigidos lote a lote).
 
-CONTINUAR DE: G02.4 (lote 1 no corretor, lote 2 no professor); G01.1 a G02.3 feitos; leigo agora sempre em sonnet (coordenação, 03/12); críticos de tela feitos até G01.3 (falta G01.4–G02.3).
+ORDEM DO DONO (22/12): "realize todas sem parar e depois publique": terminar todos os conteúdos de Geografia (até G13.2) sem pedir confirmação e então publicar no ar.
+CONTINUAR DE: G06 a G09 no fluxo automático (ferramentas/super-revisao/fluxo-geo); depois G10 a G13, na ordem; por fim auditar 100% de G01.1 a G03.6 (feitos antes da auditoria total), telas de todas as questões (varre.cjs, só computador) e publicar por ordem do dono. estado.py diz o que falta de cada lote.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -30,10 +31,33 @@ CONTINUAR DE: G02.4 (lote 1 no corretor, lote 2 no professor); G01.1 a G02.3 fei
 | G02.1 | 17 | 2 | 37 | 0/12/19 | 2 gabarito discutível (P7c3d1af6, Pca41f424; com a coordenação para o dono) | 13 / 2 (+2 leigo-limite, alternativa certa imprecisa: P7c3d1af6 "acima de 6 000 ºC"; Pca41f424 litosfera sem o topo do manto) |
 | G02.2 | 56 | 4 | 148 | 9/59/79 | — (P16abe17c D com certeza média; alerta já registra) | 39 / 16 (+1 leigo-limite: P0d656121, aceito pela coordenação em 03/12) |
 | G02.3 | 35 | 3 | 123 | 8/27/58 | — (Pdf903d58 C com certeza média; a banca trata a bauxita como sedimentar) | 33 / 2 |
+| G02.4 | 55 | 4 | 202 | 7/57/103 | — (P58f8d037 A com certeza média; o alerta registra) | 50 / 5 |
+| G02.5 | 30 | 2 | 189 | 11/109/76 | — (Pc6512b1e B com certeza média: a E é discutível) | 28 / 2 |
+| G02.6 | 43 | 3 | 307 | 48/99/88 | — | 37 / 6 (em P71dc0341 a falha é a máscara do teste) |
+| G03.1 | 37 | 3 | 258 | 5/84/129 | — (P963cbeda C com certeza média dos dois professores, às cegas) | 35 / 2 |
+| G03.2 | 47 | 3 | 272 | 19/96/108 | — | 46 / 1 |
+| G03.3 | 23 | 2 | 157 | 8/53/61 | P355297ff D discutível (dois professores marcaram B às cegas); alerta explica | 22 / 1 |
+| G03.4 | 11 | 1 | 104 | 23/20/33 | P077a472a B discutível (dois marcaram C às cegas); alerta explica | 10 / 1 |
+| G03.5 | 32 | 2 | 206 | 14/65/92 | — | 30 / 2 |
+| G03.6 | 50 | 4 | 353 | 20/123/109 | Pb8514046 B discutível (dois marcaram C às cegas); alerta explica | 47 / 3 (Pb60cb8d1: leigo-limite, a alternativa certa da prova lista CO e SO2 entre os gases principais) |
+| G04.1 | 37 | 3 | 248 | 10/106/91 | — | 36 / 1 |
+| G04.2 | 29 | 2 | 175 | 7/87/67 | — | 27 / 2 |
+| G04.3 | 8 | 1 | 56 | 0/19/21 | — | 8 / 0 |
+| G04.4 | 21 | 2 | 179 | 16/49/74 | — | 20 / 1 |
+| G04.5 | 16 | 1 | 125 | 0/43/44 | Pd4c8ba61 C mantida; a região citada é imprecisa (a área fica além das 200 milhas), alerta explica | 15 / 1 |
+| G05.1 | 60 | 4 | 343 | 13/114/135 | — (Pd7ff9c98 E: o 1º professor marcou D às cegas, o 2º confirmou a E) | 58 / 2 |
+| G05.2 | 15 | 1 | 84 | 9/35/37 | — | 14 / 1 |
+| G05.3 | 23 | 2 | 140 | 5/59/74 | — | 18 / 5 (P61b0a5dd: leigo-limite, máscara do teste escondeu o nome do país) |
+| G05.4 | 60 | 4 | 337 | 21/130/146 | — | 55 / 5 |
 
 ## Gabaritos para a coordenação
+- Discutíveis, com o oficial mantido e explicado no alerta: P355297ff (UNIRG 2026 q43, D), P077a472a (FMABC 2023 q35, B), Pb8514046 (Unitins 2025/2 q24, B), P7c3d1af6 (São Camilo 2023, A) e Pca41f424 (C), Pd4c8ba61 (UEA 2027, C).
 
 ## Texto da questão para a coordenação (DADO)
+- G02.6 (22/12): Pfb08161b (UFU 2023 q30) com o print cortado na última linha da alternativa D e o texto da D também sem o fim; P18c4344c com transcrição ilegível (OCR, D ilegível, sem campo de alternativas); Pf68c5b54 sem as lacunas "________" no comando.
+- G02.5 (22/12): P49a54d3a com "brasilescola.uol.com.br" (crédito da figura) colado na alternativa E; P97932ec3 sem as lacunas; P03aa13ff com alternativas fora de ordem; P54082a4c sem campo de alternativas; P5f9260fc com número 126 no site e 06 na prova.
+Lista completa, questão por questão, em `geo-achados.jsonl` (linhas com `"papel": "dados"`); a pasta trabalho/ não vai para o repositório.
+- G02.4 (22/12, trabalho/geo-G02.4-{1,2,3,4}.dados.json): número da questão no site diferente do caderno em P90f23c41 (97 × 47), Pc8e4ae26 (127 × 07), P364ff9d8 (26 × 05), P20bba7bf (89 × 29) e P6a2ed6b7 (79 × 19), parece numeração em sequência; alternativas coladas no enunciado em Pc53f75e7 e P16514a88; P20bba7bf com "i" solto no fim da E; o resto é OCR e hífen de quebra.
 - G01.5–G01.6: P81e90aee (texto de apoio uma palavra por linha); P429ffc1d (marca-d'água), Pd6a88abb (lixo de OCR), P19a8ff3e (rótulos de eixo soltos); P8f65633e, P70c0ff2f, Pdae6f7cd, P67b9c6d2 (texto colado na alternativa D); P40909f45 (mapa lido como letras; prova numera 44, cadastro 94); Pd85eb625 (alternativas da transcrição deslocadas; no site aparece só o print); P9533d95d (texto da prova é de outra questão, alternativas vazias); P8ec8e857 (alternativa C termina em "dinâmico. o.").
 - G01.4: P1e1d1033 (Fuvest 2021 q14: texto é lixo de OCR, sem alternativas); P3b234e43 ("Questão 36" colado no fim da E); P75210926 ("gran- des" na B).
 - P5164f742 (G01.3, URCA): "Bras´ılia" e hífens do PDF; Pf6a0fc35 (G01.3, UEMG): alternativa D com o texto do mapa colado ("Berlim Rio de Janeiro São Paulo Nova").
@@ -42,6 +66,12 @@ CONTINUAR DE: G02.4 (lote 1 no corretor, lote 2 no professor); G01.1 a G02.3 fei
 - P7733f2cb (G01.1, UERR): texto da prova começa com lixo de OCR ("e / Questão 20 / <UERR225001A05E2636>").
 
 ## Para a coordenação
+- ACHADO VISUAL PARA O ATELIÊ (22/12, vale para o site todo; não alterado aqui): na correção em 1440 px, os pontos de página (`.pg-pontos`) ficam no centro e o botão da direita (`.pg-pe .btn`, "Ver a resolução", "Próxima questão") encosta neles; com 7 partes ou mais o último ponto some debaixo do botão. Ver em `#/m/geo/q/P777cec7c`, respondendo B. Em 1280 px não acontece.
+- Tela G02.4–G02.6 (22/12, 10 questões, 1280 e 1440 px, claro e escuro): os 4 blocos certos, sem erro no console, sem rolagem lateral, sem marca crua, frações empilhadas. Na teoria em cartões de G02 há "→" e "×" soltos no texto ("crosta → manto…", "erosão × sedimentação").
+- Enxugamento (22/12): 32 resoluções de G01.1 a G02.3 tinham passado de 420 palavras visíveis nas rodadas do leigo haiku. Reescritas em cerca de 325 palavras (170 correções, 3 lotes geo-enxuto), conferidas por professor novo; leigo sonnet acertou as 32 (em P471370ae a falha apontada é a máscara do teste). Vale medir o mesmo nas outras matérias.
+- Tela G01.4–G02.3 (22/12, 14 questões, 1280 e 1440 px, claro e escuro): os 4 blocos certos, sem erro no console, sem rolagem lateral, sem marca crua. Revisão por conteúdo (G01.4 a G02.3) e essencial (G01, G02) seguem "em preparação"; a linha Fonte do print é cortada com reticências quando longa (o texto inteiro está na aba Fonte). Print alto "abre rolado" conferido à mão: não procede, abre no início e é legível.
+- Marcas `**` e `~~` na resolução (22/12): o site só converte essas marcas no texto da prova; em passos, erradas, resposta e armadilha saem cruas. Geografia limpa (13 questões). No build de 22/12 restam: por 10 questões, bio 7, ing 2, fs 1.
+- Gabarito preliminar (22/12): P35967412 (A), Pd0dc35db (B) e P71971982 (B) resolvidas às cegas por especialista sem acesso a letra nenhuma; batem com o preliminar.
 - P3a2ed006 (Unespar 2023 q46, G01.2): a escala gráfica não traz medida; a redução só sai estimando o tamanho da barra no papel (a resolução usa a folha de cerca de 21 cm). O haiku não aceita a estimativa; a prova sonnet acertou. Leigo-limite (depende de medida da figura).
 - Tela G01.1–G01.2 (03/12, trabalho/geo-G01.1-G01.2.tela.json): (1) "5 000 cm / 1 250" com milhar por espaço quebrava a fração empilhada; conteúdo de Geo corrigido (ponto de milhar, 15 campos), o motor pode tratar "d ddd" como um número; (2) Revisão mostra "Questões 0 / Conteúdos 0" ao lado de "4 questões voltam". Enviados à coordenação.
 - Leigo-limite G01.1 (revisto a pedido da coordenação, 03/12): as 10 marcadas antes voltaram à correção nos passos em que o haiku travou (localizar ponto pelas coordenadas, o que fazer com os dados de voo, por que as outras não servem); 2 passaram com o haiku. As 8 restantes (P045279bf, P3af906c1, P4c6fa416, P2346bc9c, Pc668b928, Pcf48cf9d, Pb6a86179, P37a9146c) e P818d9658 (refeita após o vazamento de letra do leigo.py) só falham porque o haiku pede a origem de fatos de atlas que a resolução já dá; a prova sonnet acertou todas. A coordenação aceitou "leigo-limite (dado de atlas)" com duas condições: o fato escrito no passo em que é usado, com o valor exato, e dito como dado que a prova espera que o aluno saiba ou leia no mapa. Conferido nas 9: 1 já cumpria, 8 corrigidas (23 campos; valores conferidos pelo professor novo, trópicos em 23°26′).

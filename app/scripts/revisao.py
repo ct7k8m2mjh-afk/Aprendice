@@ -53,8 +53,10 @@ def ler(p):
 
 def gravar(p, obj):
     os.makedirs(os.path.dirname(p), exist_ok=True)
+    # mesmo motivo do converte.py: json.dumps é bem mais rápido e dá o mesmo texto
+    texto = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
     with open(p, 'w', encoding='utf-8') as f:
-        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+        f.write(texto)
 
 
 def nome_foto(arquivo):

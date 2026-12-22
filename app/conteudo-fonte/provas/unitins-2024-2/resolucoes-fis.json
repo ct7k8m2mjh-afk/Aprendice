@@ -137,20 +137,20 @@
    "passos": [
     {
      "faz": "Julgue I",
-     "conta": "0 a 5 s: |v| vai de 10 a 0 → retardado",
-     "porque": "I falsa.",
+     "conta": "|v|: 10 → 0 m/s, de 0 a 5 s",
+     "porque": "No eixo v, a reta começa em −10 m/s (t = 0) e chega a 0 em t = 5 s. Acelerado é quando o módulo |v| (o valor sem o sinal) aumenta; retardado, quando diminui. Aqui ele cai: movimento retardado. I falsa.",
      "tipo": "comparar"
     },
     {
      "faz": "Julgue II",
      "conta": "v = 0 em 5 s e troca de sinal",
-     "porque": "A partícula para e muda de sentido: II verdadeira.",
+     "porque": "A reta cruza o eixo do tempo em t = 5 s: a velocidade é negativa antes e positiva depois. A partícula para e muda de sentido: II verdadeira.",
      "tipo": "localizar"
     },
     {
      "faz": "Julgue III",
-     "conta": "a = (10 − (−10))/10 = 2 m/s²",
-     "porque": "Inclinação da reta: III verdadeira.",
+     "conta": "a = (10 − (−10))/(10 − 0) = 20/10 = 2 m/s²",
+     "porque": "Aceleração é quanto a velocidade muda por segundo, a = Δv/Δt; em v × t isso é a inclinação da reta. Pontos lidos: (0 s; −10 m/s) e (10 s; 10 m/s). III verdadeira.",
      "tipo": "calcular"
     },
     {
@@ -163,12 +163,12 @@
    "resposta": "Alternativa B — II e III.",
    "checagem": "Depois de 5 s, v e a são positivos: movimento acelerado. Antes, v negativa e a positiva: retardado. A troca acontece onde v = 0.",
    "erradas": {
-    "A": "Deixa de fora II, verdadeira: em 5 s a velocidade troca de sinal.",
-    "C": "Inclui I, falsa: de 0 a 5 s o módulo da velocidade diminui, então o movimento é retardado.",
-    "D": "Fica só com I, que é falsa, e exclui II e III.",
-    "E": "Deixa de fora III, verdadeira: a = 20/10 = 2 m/s²."
+    "A": "Quem marca A vê v = 0 em 5 s e acha que a partícula só para, sem mudar de sentido. Mas a velocidade é negativa antes de 5 s e positiva depois: ela volta. II é verdadeira.",
+    "C": "Quem marca C vê a aceleração positiva e aceita I como movimento acelerado. Mas de 0 a 5 s a velocidade é negativa e |v| cai de 10 para 0: movimento retardado, I falsa.",
+    "D": "Quem marca D vê a aceleração positiva e conclui que o movimento é acelerado desde o início. Mas de 0 a 5 s |v| cai de 10 para 0: é retardado. E II e III, verdadeiras, ficam de fora.",
+    "E": "Sai de calcular a aceleração com Δv = 10 m/s (só de 0 a 10 m/s) em 10 s: a = 1 m/s², e descartar III. A reta vai de −10 a 10 m/s: Δv = 20 m/s, a = 20/10 = 2 m/s²."
    },
-   "armadilha": "Achar que aceleração positiva sempre significa movimento acelerado, ignorando o sinal da velocidade.",
+   "armadilha": "Achar que aceleração positiva sempre dá movimento acelerado e incluir I, marcando C: de 0 a 5 s a velocidade é negativa e |v| cai de 10 para 0, movimento retardado.",
    "alerta": "",
    "essencial": {
     "pede": "Quais proposições sobre o gráfico v × t são corretas.",
@@ -184,16 +184,16 @@
   ],
   "quadro": [
    {
-    "linha": "|v|: 10 → 0",
-    "nota": "0 a 5 s, retardado"
+    "linha": "|v|: 10 → 0 m/s, de 0 a 5 s",
+    "nota": "retardado"
    },
    {
-    "linha": "v = 0 em 5 s",
+    "linha": "v = 0 em 5 s e troca de sinal",
     "nota": "inversão"
    },
    {
-    "linha": "a = (10 − (−10))/10 = 2",
-    "nota": "m/s²"
+    "linha": "a = (10 − (−10))/(10 − 0) = 20/10 = 2 m/s²",
+    "nota": "inclinação da reta"
    }
   ],
   "visual": null,
@@ -206,7 +206,12 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0046"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pe81374db": {
   "n": "3",
@@ -244,33 +249,27 @@
    "pista": "Veja na figura com que reta o ângulo α é medido antes de escolher seno ou cosseno.",
    "passos": [
     {
-     "faz": "Decomponha a força",
-     "conta": "Fx = 200 × 0,8 = 160 N | Fy = 200 × 0,6 = 120 N (para baixo)",
-     "porque": "Com α medido a partir da vertical, o cosseno fica com a componente vertical e o seno com a horizontal.",
+     "faz": "Separe a força F em duas",
+     "conta": "Fx = F × sen α → Fx = 200 × 0,8 → Fx = 160 N | Fy = F × cos α → Fy = 200 × 0,6 → Fy = 120 N",
+     "porque": "Na figura, α é medido a partir da vertical. A parte encostada no ângulo, a vertical, leva o cosseno; a outra, a horizontal, leva o seno.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a normal",
-     "conta": "N = 4 × 10 + 120 = 160 N",
-     "porque": "A força empurra o bloco contra o chão, então o chão tem de equilibrar o peso e a componente vertical juntos.",
+     "conta": "N = m × g + Fy → N = 4 × 10 + 120 → N = 160 N",
+     "porque": "N, a normal, é a força com que o chão apoia o bloco. F empurra o bloco para baixo, então o chão segura o peso, m × g, e mais Fy.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o atrito",
-     "conta": "atrito = 0,5 × 160 = 80 N",
-     "porque": "O atrito cinético é µ vezes a normal, e a normal aumentou por causa de Fy.",
+     "conta": "Fat = μ × N → Fat = 0,5 × 160 → Fat = 80 N",
+     "porque": "O atrito é o coeficiente de atrito, μ = 0,5, vezes a normal. Os 160 N de Fx passam dos 80 N: o bloco desliza.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a 2ª lei na horizontal",
-     "conta": "a = (160 − 80)/4 = 20 m/s²",
-     "porque": "A resultante horizontal é Fx menos o atrito, dividida pela massa.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "a = 20 m/s²",
-     "porque": "É a alternativa A.",
+     "faz": "Ache a aceleração",
+     "conta": "Fx − Fat = m × a → 160 − 80 = 4 × a → a = 80/4 → a = 20 m/s²",
+     "porque": "2ª lei de Newton: força resultante = massa × aceleração. Na horizontal, Fx empurra e o atrito segura. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -278,11 +277,11 @@
    "checagem": "Fx = 160 N supera o atrito máximo de 80 N, então o bloco de fato se move; e a resultante 4 × 20 = 80 N é exatamente 160 − 80.",
    "erradas": {
     "B": "Sai de subtrair o peso da componente vertical: N = 120 − 40 = 80 N, atrito 40 N, a = (160 − 40)/4 = 30 m/s².",
-    "C": "Não confere: a = 10 m/s² exigiria resultante 4 × 10 = 40 N, mas a resultante horizontal é 160 − 80 = 80 N.",
+    "C": "Quem marca C desconta a parte vertical da horizontal: (160 − 120)/4 = 10. Mas Fy aponta para baixo, não contra o movimento; o que se desconta é o atrito, 80 N.",
     "D": "Sai de esquecer o atrito: 160/4 = 40 m/s².",
     "E": "Sai de usar a normal igual ao peso: atrito 0,5 × 40 = 20 N, a = (160 − 20)/4 = 35 m/s²."
    },
-   "armadilha": "Tomar a normal igual ao peso: a força empurra o bloco contra o chão e aumenta a normal de 40 N para 160 N.",
+   "armadilha": "Tomar a normal igual ao peso, 40 N: o atrito daria 20 N, a = (160 − 20)/4 = 35, e leva à E. F aperta o bloco contra o chão, e a normal é 160 N.",
    "alerta": "",
    "essencial": {
     "pede": "a aceleração do bloco",
@@ -298,24 +297,68 @@
   ],
   "quadro": [
    {
-    "linha": "Fx = 200 × 0,8 = 160",
-    "nota": "N"
+    "linha": "Fx = F × sen α",
+    "nota": "parte horizontal"
    },
    {
-    "linha": "Fy = 200 × 0,6 = 120",
-    "nota": "N, para baixo"
+    "linha": "Fx = 200 × 0,8",
+    "nota": "valores do enunciado"
    },
    {
-    "linha": "N = 40 + 120 = 160",
-    "nota": "N"
+    "linha": "Fx = 160 N",
+    "nota": "para o lado"
    },
    {
-    "linha": "atrito = 0,5 × 160 = 80",
-    "nota": "N"
+    "linha": "Fy = F × cos α",
+    "nota": "parte vertical"
    },
    {
-    "linha": "a = (160 − 80)/4 = 20",
-    "nota": "m/s²"
+    "linha": "Fy = 200 × 0,6",
+    "nota": "valores do enunciado"
+   },
+   {
+    "linha": "Fy = 120 N",
+    "nota": "para baixo"
+   },
+   {
+    "linha": "N = m × g + Fy",
+    "nota": "equilíbrio na vertical"
+   },
+   {
+    "linha": "N = 4 × 10 + 120",
+    "nota": "4 kg e g = 10 m/s²"
+   },
+   {
+    "linha": "N = 160 N",
+    "nota": "força do chão"
+   },
+   {
+    "linha": "Fat = μ × N",
+    "nota": "força de atrito"
+   },
+   {
+    "linha": "Fat = 0,5 × 160",
+    "nota": "μ do enunciado"
+   },
+   {
+    "linha": "Fat = 80 N",
+    "nota": "contra o movimento"
+   },
+   {
+    "linha": "Fx − Fat = m × a",
+    "nota": "2ª lei de Newton"
+   },
+   {
+    "linha": "160 − 80 = 4 × a",
+    "nota": "troca os valores"
+   },
+   {
+    "linha": "a = 80/4",
+    "nota": "4 passa dividindo"
+   },
+   {
+    "linha": "a = 20 m/s²",
+    "nota": "aceleração"
    }
   ],
   "visual": null,
@@ -328,7 +371,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0050"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9e586c92": {
   "n": "5",

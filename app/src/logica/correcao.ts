@@ -6,14 +6,17 @@
  * Antes dela vem a grafia (grafia.ts, dono 16/12/2026): resposta certa com acento, hífen ou letra errada conta como certa,
  * com aviso; resposta aparentada (campo quase do cartão) vale "Foi quase"; a palavra digitada que é outro termo da
  * matéria (sulfito por sulfato, mitose por meiose) dá "errado".
+ * Tolerar grafia, nunca palavra diferente (revisão dos 559 cartões, 22/12/2026): a palavra que só diz a categoria ("lei",
+ * "ciclo") e a que já está na pergunta não aproximam da resposta; "não" e "menos" soltos não são resposta; fórmula é
+ * comparada inteira; "é ..." e "o nome é ..." na frente não atrapalham.
  * No cartão de resposta curta (uma palavra, palavra composta ou número com unidade) o comentário é só o veredito
  * ("Você acertou.", "Foi quase.", "Você errou.") ou o aviso da grafia: a tela mostra o veredito em cima da resposta certa,
  * sem explicação (dono, 16/12/2026).
  */
 import type { Completar, Flashcard } from '../dados/tipos';
-import { comparaGrafia, criaVocab, materiaDoVocab, mesmaPalavra, noVocab, outrosTermos, type Grafia, type Vocab } from './grafia';
+import { comparaGrafia, criaVocab, materiaDoVocab, mesmaPalavra, noVocab, outrosTermos, sufixoTrocado, type Grafia, type Vocab } from './grafia';
 import { antonimos, NEGACOES, OPOSTO, PARES } from './prefixos';
-import { MATERIAS_COM_IRMAS } from './palavrasIrmas';
+import { fimMuda, MATERIAS_COM_IRMAS } from './palavrasIrmas';
 
 /** prefixos de sentido oposto: a lista mora em prefixos.ts e continua exportada daqui */
 export { NEGACOES, OPOSTO, PARES };
@@ -94,6 +97,38 @@ export function mesmoNum(a: Num, b: Num): boolean {
 
 const contemNums = (alvo: Num[], resp: Num[]) => alvo.every((x) => resp.some((y) => mesmoNum(x, y)));
 
+/** fórmula química sem índice subscrito nem marcas de escrita ("H₂SO₄", "H_2SO_4" → "H2SO4"), em maiúsculas */
+function formulaLimpa(t: string): string {
+  return t.trim().replace(/[₀-₉]/g, (d) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d))).replace(/[_{}^\s]/g, '').toUpperCase();
+}
+/** A resposta é o fim de uma fórmula aceita, faltando o começo: "SO4" para "H2SO4" (o ânion sem o hidrogênio), "HCO3"
+ *  para "NaHCO3". Só vale para forma aceita que é fórmula com índice (tem número e só símbolos de elemento), com pelo
+ *  menos 3 caracteres digitados e metade da fórmula, começando num símbolo de elemento. O começo da fórmula não entra
+ *  ("H2S" para "H2SO4" é outro ácido), nem outra fórmula inteira ("H2SO3"). */
+export function formulaPelaMetade(resp: string, formas: string[]): boolean {
+  const r = formulaLimpa(resp);
+  if (r.length < 3 || !/^[A-Z0-9()]+$/.test(r) || !/[A-Z]/.test(r)) return false;
+  return formas.some((f) => {
+    const cru = f.trim().replace(/[₀-₉]/g, (d) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d))).replace(/[_{}^\s]/g, '');
+    if (!/\d/.test(cru) || !/^(?:[A-Z][a-z]?\d*|[()]\d*)+$/.test(cru)) return false;
+    const x = cru.toUpperCase(), i = x.length - r.length;
+    return i > 0 && r.length * 2 >= x.length && x.endsWith(r) && /[A-Z(]/.test(cru[i]);
+  });
+}
+
+/** Fórmula química com índice ou ligação ("H₂SO₄", "CH₂=CH₂", "CH₃COO−Na⁺"), numa escrita só: sem índice subscrito, espaço,
+ *  marca de escrita nem o traço de ligação simples (CH₃–OH = CH₃OH), em maiúsculas; null se a forma não é fórmula. */
+const SOBRESCRITO: Record<string, string> = { '⁺': '+', '⁻': '-', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+function formulaCrua(t: string): string {
+  return String(t || '').trim().replace(/[₀-₉]/g, (d) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d))).replace(/ₙ/g, 'n').replace(/[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (d) => SOBRESCRITO[d])
+    .replace(/[‐‑–—−]/g, '-').replace(/[_{}^\s]/g, '');
+}
+const mesmaFormula = (x: string) => x.replace(/-(?=[A-Z([])/gi, '').toUpperCase();
+export function ehFormula(t: string): boolean {
+  const cru = formulaCrua(t);
+  return /[A-Z]/.test(cru) && /\d|[-=≡]/.test(cru) && /^(?:[A-Z][a-z]?\d*|[()[\]]\d*|[-=≡+·])+n?$/.test(cru);
+}
+
 export function norm(s: string): string {
   s = String(s || '').replace(/[º°]/g, ' graus ').replace(/π/g, ' pi ').replace(/√/g, ' raiz ').replace(/(^|[\s([])-(?=[\dπ√(])/g, '$1 menos ');
   return s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -151,6 +186,38 @@ function negadasNaOracao(s: string): Set<string> {
  *  "ausência de" */
 const NEGA_FORMA = /^(nao|n|noa|nunca|nem|jamais|sem)$/;
 const temNegacao = (s: string) => { const n = norm(s); return n.split(' ').some((x) => NEGA_FORMA.test(x)) || /\b(falta|ausencia) de\b/.test(n); };
+
+/** Palavras que, sozinhas, não dizem nada: "não" e "menos" soltos davam "certo" em "A menos que" (22/12/2026) */
+const VAZIAS = new Set('nao n noa nunca nem jamais sem menos mais ou se e que a o as os de do da dos das por para ate ser so mesmo'.split(' '));
+/** A resposta só tem palavras vazias e não é uma forma do cartão: não é resposta. Vale a forma sem o "que" do fim ("a não
+ *  ser" para "a não ser que") ou com ele a mais ("até que" para "Até"). A forma inteira já deu certo antes, na grafia. */
+function soVazias(resp: string, formas: string[]): boolean {
+  const nr = norm(resp), w = nr.split(' ').filter(Boolean);
+  if (!w.length || !w.every((x) => VAZIAS.has(x))) return false;
+  return !formas.some((f) => { const nf = norm(f); return nf === nr || nf + ' que' === nr || (w.length > 1 && nf === nr + ' que'); });
+}
+/** Palavras que abrem muitos nomes ("lei de...", "ciclo de...", "segunda lei..."): dizem a categoria, não qual é. Sozinhas,
+ *  ou com outro nome ("lei de Newton" onde o quase é "lei de Faraday"), não aproximam da resposta (22/12/2026). A lista vale
+ *  sempre; as palavras comuns de cada matéria somam a ela, contadas nos próprios cartões e no dicionário (criaCorretor). */
+const GENERICAS = new RegExp('^(' + ('leis?|ciclos?|cadeias?|solucao|solucoes|sistemas?|formulas?|equacao|equacoes|relacao|relacoes|teoremas?|principios?|constantes?|'
+  + 'velocidades?|forcas?|energias?|cartas?|artigos?|politicas?|poder|poderes|revolucao|revolucoes|tratados?|guerras?|meios?|acidos?|movimentos?|efeitos?|processos?|'
+  + 'periodos?|numeros?|funcao|funcoes|taxas?|graus?|teorias?|metodos?|conferencias?|planos?|estados?|'
+  + 'primeir[oa]s?|segund[oa]s?|terceir[oa]s?|quart[oa]s?') + ')$');
+/** a palavra digitada é a certa muito mal escrita ("boeilee" por "Boyle"): mais da metade igual, com a mesma primeira
+ *  letra; com outra primeira letra, só um tropeço ("rebs", "rKebs" por "Krebs"). Fórmula e número (também o romano, "Pedro I" e "Pedro II") não entram. */
+const ROMANO = /^[ivxlcdm]+$/;
+function parecida(w: string, k: string, folga = 0.45): boolean {
+  if (w.length < 2 || k.length < 3 || /\d/.test(w + k) || (ROMANO.test(w) && ROMANO.test(k))) return false;
+  const D = Array.from({ length: w.length + 1 }, (_x, i) => Array.from({ length: k.length + 1 }, (_y, j) => (i ? (j ? 0 : i) : j)));
+  for (let i = 1; i <= w.length; i++) for (let j = 1; j <= k.length; j++) {
+    D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (w[i - 1] === k[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && w[i - 1] === k[j - 2] && w[i - 2] === k[j - 1]) D[i][j] = Math.min(D[i][j], D[i - 2][j - 2] + 1);
+  }
+  const d = D[w.length][k.length];
+  return d <= 1 || (w[0] === k[0] && d <= folga * Math.max(w.length, k.length));
+}
+/** as mesmas letras, com o espaço no lugar errado ("funçã olinear") */
+const semEspaco = (x: string) => norm(x).replace(/ /g, '');
 
 /** outros: duas palavras que são termos diferentes da matéria (vocabulário da grafia) não casam por aproximação */
 function casa(w: string, set: Record<string, 1>, outros?: (x: string, y: string) => boolean): boolean {
@@ -250,6 +317,14 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
   const outros = (x: string, y: string) => outrosTermos(vocab, x, y);
   const pt = mat === 'por';
 
+  // palavras comuns da matéria: a primeira palavra de três ou mais nomes diferentes nos cartões e no dicionário ("retículo
+  // liso", "retículo rugoso", "retículo sarcoplasmático"). Contar nos dados acompanha os cartões novos sem mexer aqui.
+  const abre = new Map<string, Set<string>>();
+  const conta = (x?: string) => { const w = toks(x || ''); if (w.length > 1 && w[0].length >= 4) { const l = abre.get(w[0]); if (l) l.add(w[1]); else abre.set(w[0], new Set([w[1]])); } };
+  cartoes.forEach((c) => { if (cartaoCurto(c)) [c.verso, ...(c.aceita || []), ...(c.quase || [])].forEach(conta); });
+  (dic || []).forEach((d) => [d.termo, ...(d.formas || [])].forEach(conta));
+  const generica = (w: string) => GENERICAS.test(w) || (abre.get(w)?.size || 0) >= 3;
+
   function cobre(frase: string, set: Record<string, 1>, comIgual?: boolean) {
     const guarda = /[<>=≠≥≤^/+·×0-9]/.test(frase), t = toks(frase, guarda, comIgual);
     let tot = 0, ok = 0;
@@ -269,7 +344,22 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     return x;
   }
 
+  // "é hemólise", "o nome é lei de Lenz": o que abre a frase não é parte da resposta (antes, o "é" contava como palavra a mais
+  // e a resposta certa dava "errado"; 22/12/2026). Só vale quando melhora: "foi realizado" pode ser a forma do cartão. Em
+  // Português o verbo sozinho pode ser a resposta ("É proibida"): lá só sai a abertura inteira ("o nome é").
+  const ABRE = pt ? /^\s*(?:o nome|a resposta)\s+(?:é|eh|e)\s+(?=\S)/i
+    : /^\s*(?:(?:o nome|a resposta|isso|chama-se|chamam-se|se chama|se chamam)\s+)?(?:(?:é|eh|são|foi|foram)\s+)?(?=\S)/i;
+  const ORDEM: Record<Veredito, number> = { errado: 0, quase: 1, certo: 2 };
   return function corrige(c: Flashcard, resp: string): Correcao {
+    const r = corrigeUma(c, resp);
+    if (r.veredito === 'certo' || !cartaoCurto(c)) return r;
+    const semAbre = String(resp || '').replace(ABRE, '');
+    if (!semAbre || semAbre === resp || semAbre === String(resp).trim()) return r;
+    const r2 = corrigeUma(c, semAbre);
+    return ORDEM[r2.veredito] > ORDEM[r.veredito] ? r2 : r;
+  };
+
+  function corrigeUma(c: Flashcard, resp: string): Correcao {
     const curto = cartaoCurto(c);
     // no cartão de resposta curta, cada forma aceita é uma resposta inteira; nos outros (os cartões antigos, de frase ou
     // de várias ideias), a forma aceita cobre só uma ideia essencial e continua com a correção de sempre
@@ -277,11 +367,24 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     // 1) a resposta certa, igual ou com a grafia tolerada (acento, hífen, letra): certo, com o aviso
     const g = comparaGrafia(resp, alvos, vocab, pt ? { foco: c.essencial && c.essencial.length ? c.essencial : [c.verso] } : undefined);
     if (g.casa !== 'nao') return certoGrafia(g.grafia);
+    if (curto) {
+      // 1b) fórmula química: comparada inteira ("CH₂ = CH₂", "ch3oh")
+      const fr = mesmaFormula(formulaCrua(resp));
+      if (fr && alvos.some((a) => ehFormula(a) && mesmaFormula(formulaCrua(a)) === fr)) return certoGrafia();
+      // 1c) só palavras vazias ("não", "menos", "ou não"): não é resposta, salvo quando é o próprio quase do cartão
+      if (soVazias(resp, alvos)) {
+        const v: Veredito = (c.quase || []).some((q) => norm(q) === norm(resp)) ? 'quase' : 'errado';
+        return { veredito: v, faltou: [], comentario: RESPOSTA_CURTA[v] };
+      }
+    }
     // 2) resposta aparentada (quase do cartão): "Foi quase"
     if (ehQuase(c, resp)) return { veredito: 'quase', faltou: [], comentario: RESPOSTA_CURTA.quase };
+    // 2b) fórmula química pela metade ("SO4" para "H₂SO₄": é o íon sulfato, não o ácido): "Foi quase", nunca "certo"
+    if (curto && formulaPelaMetade(resp, alvos)) return { veredito: 'quase', faltou: [], comentario: RESPOSTA_CURTA.quase };
     // 3) a palavra digitada é outro termo da matéria (trava da grafia): no cartão curto é "errado", sem passar pela
-    //    aproximação da correção antiga (citocina por citosina, éteres por éster)
-    if (curto && g.trava) return { veredito: 'errado', faltou: [], comentario: RESPOSTA_CURTA.errado };
+    //    aproximação da correção antiga (citocina por citosina, éteres por éster); o tropeço de uma letra num nome
+    //    composto ("Lei dos sens"), que não é termo nenhum, vale "Foi quase"
+    if (curto && g.trava) { const v: Veredito = malEscrita(resp, alvos, true) ? 'quase' : 'errado'; return { veredito: v, faltou: [], comentario: RESPOSTA_CURTA[v] }; }
     // 4) a correção de sempre
     const r = corrigeIdeias(c, resp, curto);
     if (curto) {
@@ -289,6 +392,9 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
       // Português: a grafia recusou o acento (sobra, troca, ou falta onde o acento é a gramática: "tem" por "têm", "a" por
       // "à"); a correção de ideias, que ignora acento, não pode devolver "certo" (conferência, 16/12/2026)
       if (pt && f.veredito === 'certo' && acentoRecusado(resp, alvos)) return { veredito: 'errado', faltou: [], comentario: RESPOSTA_CURTA.errado };
+      // a forma certa mal escrita além da tolerância, num nome composto em que outra palavra veio certa ("Reforma
+      // garária", "Médiag eométrica"): "Foi quase", mesmo quando a palavra que veio certa é só a categoria
+      if (f.veredito === 'errado' && malEscrita(resp, alvos)) return { veredito: 'quase', faltou: [], comentario: RESPOSTA_CURTA.quase };
       return f;
     }
     if (r.veredito === 'certo' && pt && flexaoErrada(resp, [c.verso, ...(c.essencial || []), ...(c.aceita || [])])) {
@@ -300,7 +406,7 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
       if (g2.casa === 'grafia' && g2.grafia && g2.grafia.tipos.length) return { ...r, grafia: g2.grafia };
     }
     return r;
-  };
+  }
 
   /** as formas do cartão curto, com o verbo de estado trocado ("fica igual" também vale "permanece igual") */
   function formasCurtas(c: Flashcard): string[] {
@@ -312,9 +418,28 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     return out;
   }
 
+  /** o mesmo nome composto, palavra por palavra, com pelo menos uma igual e as outras com um tropeço; outro termo da matéria,
+   *  oposto, antônimo ou sufixo de nomenclatura trocado não é tropeço. Também vale com o espaço fora do lugar ("Médiag
+   *  eométrica"). justo: só uma letra, em palavra que não é do vocabulário. Em Português, a letra que muda pode ser o próprio
+   *  conteúdo do cartão: não entra. */
+  function malEscrita(resp: string, formas: string[], justo = false): boolean {
+    if (pt || nums(resp).length) return false;
+    const R = toks(resp);
+    const tropeco = (w: string, k: string) => !outros(w, k) && !oposto(w, k) && !antonimos(w, k) && !sufixoTrocado(k, w) && !fimMuda(w, k)
+      && !(justo && noVocab(vocab, w)) && parecida(w, k, justo ? 0 : 0.3);
+    return formas.some((f) => {
+      const F = toks(f);
+      if (F.length < 2) return false;
+      if (semEspaco(f) === semEspaco(resp)) return true;
+      return R.length === F.length && R.some((w, i) => estrito(w, F[i])) && R.every((w, i) => estrito(w, F[i]) || tropeco(w, F[i]));
+    });
+  }
+
   /** "Foi quase": a resposta é uma forma quase (com a grafia tolerada), o mesmo número (pelo valor) e unidade de uma forma
    *  quase, ou tem as palavras de uma forma quase com uma a mais, a menos ou trocada ("respiração", "respiração aeróbica",
-   *  "fazer a respiração celular" para o quase "respiração celular") */
+   *  "fazer a respiração celular" para o quase "respiração celular"). A palavra comum que abre a forma ("lei", "ciclo") não
+   *  é a principal: com outro nome ("lei de Newton" para o quase "lei de Faraday") é outra resposta; o nome próprio dela
+   *  basta ("Krebs" para "ciclo de Krebs"). */
   function ehQuase(c: Flashcard, resp: string): boolean {
     const quase = (c.quase || []).filter(Boolean);
     if (!quase.length) return false;
@@ -324,19 +449,25 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
       return quase.some((q) => { const nq = nums(q); return nq.length === nR.length && contemNums(nq, nR) && unidadesBatem(resp, [q], c); });
     }
     if (temNegacao(resp) && !quase.some(temNegacao)) return false;
+    const daPergunta = toks(c.frente);
     const R = toks(resp).filter((w) => !ENCHE.has(w)), certas = toks([c.verso, ...(c.aceita || []), ...(c.essencial || [])].join(' '));
     if (!R.length) return false;
+    // só repetir palavras da pergunta ("Que linfócitos") não aproxima
+    const soPergunta = !pt && R.every((x) => daPergunta.some((k) => estrito(x, k)));
     return quase.some((q) => {
       const Q = toks(q);
       if (!Q.length) return false;
       const sobra = R.filter((x) => !Q.some((y) => estrito(x, y))), falta = Q.filter((y) => !R.some((x) => estrito(x, y)));
       // a mais: a resposta tem a forma quase e até 2 palavras, que não são a resposta certa ("produção de energia pela
       // respiração celular" é certo, não quase)
-      if (!falta.length && sobra.length <= 2 && !sobra.some((x) => certas.some((y) => estrito(x, y)))) return true;
-      // a menos: parte da forma quase, com a palavra principal dela ("respiração")
-      if (!sobra.length && R.some((x) => estrito(x, Q[0]))) return true;
+      if (semEspaco(q) === semEspaco(resp)) return true;
+      const comum = generica(Q[0]), proprias = comum && Q.length === 2 ? nomesProprios(q).filter((x) => x.length >= 3 && !daPergunta.some((k) => estrito(x, k))) : [];
+      if (!falta.length && sobra.length <= 2 && (!sobra.length || !Q.every(generica)) && !sobra.some((x) => certas.some((y) => estrito(x, y)))) return true;
+      // a menos: parte da forma quase, com a palavra principal dela ("respiração", "retículo")
+      if (!sobra.length && !soPergunta && R.some((x) => (GENERICAS.test(Q[0]) ? proprias.some((k) => estrito(x, k)) : estrito(x, Q[0])))) return true;
       // trocada: a palavra principal e uma palavra diferente ("respiração aeróbica")
-      return Q.length >= 2 && R.some((x) => estrito(x, Q[0])) && sobra.length <= 1 && falta.length <= 1 && !sobra.some((x) => certas.some((y) => estrito(x, y)));
+      if (comum && sobra.length && sobra.length === falta.length && sobra.length < Q.length) return sobra.every((x, i) => parecida(x, falta[i], 0.3));
+      return !comum && Q.length >= 2 && R.some((x) => estrito(x, Q[0])) && sobra.length <= 1 && falta.length <= 1 && !sobra.some((x) => certas.some((y) => estrito(x, y)));
     });
   }
 
@@ -382,13 +513,27 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     const permitidas = toks(c.frente).concat(...(c.quase || []).map((q) => toks(q)));
     const tokF = toks(formas.join(' '), true, qi);
     const R = toks(resp, true, qi ? 'sempre' : false).filter((w) => !NEGA_FORMA.test(w) && !negadasR.has(w) && !ENCHE.has(w) && !CONTA.has(w));
-    let casou = false;
+    // palavra que só diz a categoria ("lei", "energia") não conta como parte da resposta; se uma forma do cartão é só ela
+    // ("Escala", "Tempo"), conta. As comuns só nesta matéria ("retículo", "linfócitos") contam: são resposta incompleta.
+    const soComum = formas.map((f) => toks(f, true, qi)).filter((t) => t.every((x) => GENERICAS.test(x)));
+    const pesa = (w: string) => !GENERICAS.test(w) || soComum.some((t) => t.some((k) => estrito(w, k)));
+    const daPergunta = pt ? [] : toks(c.frente);
+    let casou = false, comum = false, disse = false;
     const fora: string[] = [];
     R.forEach((w) => {
-      if (tokF.some((k) => estrito(w, k))) { casou = true; return; }
-      if (!permitidas.some((k) => estrito(w, k))) fora.push(w);
+      const nova = !daPergunta.some((k) => estrito(w, k));
+      if (tokF.some((k) => estrito(w, k))) { if (pesa(w)) { casou = true; if (nova) disse = true; } else comum = true; return; }
+      if (!permitidas.some((k) => estrito(w, k))) fora.push(w); else if (nova && !GENERICAS.test(w)) disse = true;
     });
-    if (!fora.length) return fim(v);
+    if (!fora.length) {
+      // só a categoria ou palavras da própria pergunta ("Que lei", "energia de"): não chega a "Foi quase". Uma forma do
+      // cartão inteira dentro da resposta ("o nome é Escala") não é isso
+      const inteira = formas.some((f) => { const t = toks(f, false, qi); return t.length > 0 && t.every((k) => R.some((w) => estrito(w, k))); });
+      return fim(v === 'quase' && R.length && !disse && !inteira ? 'errado' : v);
+    }
+    // com outro nome depois da categoria ("lei de Coulomb" para "Lei de Boyle"), só aproxima se for o nome mal escrito, ou
+    // a forma certa com o espaço fora do lugar
+    if (!casou && ((comum && fora.some((w) => tokF.some((k) => !GENERICAS.test(k) && parecida(w, k)))) || formas.some((f) => semEspaco(f) === semEspaco(resp)))) casou = true;
     // outro termo conhecido (que não é a mesma palavra da resposta em outro gênero ou número), oposto, antônimo, letra ou
     // número solto: é outra resposta
     const forte = fora.some((w) => w.length <= 3 || /^\d/.test(w) || tokF.some((k) => oposto(w, k) || antonimos(w, k))
@@ -406,8 +551,11 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     seq.forEach((w) => { set[w] = 1; });
     let sc = ess.map((x) => cobre(x, set, qi));
     const contra = ess.concat(c.aceita || []).some((x) => invertida(x, seq));
+    // fórmula em pedaços ("CH₂=CH₂" vira "ch2 igual ch2") não é comparada palavra a palavra: "CH2" cobria tudo (22/12/2026)
+    const formulaInteira = mesmaFormula(formulaCrua(resp));
+    const emPedacos = (a: string) => curto && ehFormula(a) && norm(a).includes(' ') && !formulaInteira.includes(mesmaFormula(formulaCrua(a)));
     (c.aceita || []).forEach((a) => {
-      if (cobre(a, set, qi) < 0.75) return;
+      if (emPedacos(a) || cobre(a, set, qi) < 0.75) return;
       const ta = toks(a, false, qi);
       let melhor = -1, mv = 0;
       ess.forEach((x, i) => { const tx: Record<string, 1> = {}; toks(x, false, qi).forEach((w) => { tx[w] = 1; }); const o = ta.filter((w) => casa(w, tx, outros)).length; if (o > mv) { mv = o; melhor = i; } });
@@ -474,6 +622,9 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     return { veredito: v, faltou, comentario };
   }
 }
+
+/** nomes próprios dentro de uma forma do cartão, sem o começo dela: "ciclo de Krebs" -> krebs; "Lei de Terras" -> terras */
+function nomesProprios(q: string): string[] { return q.split(/\s+/).slice(1).filter((w) => /^\p{Lu}/u.test(w)).flatMap((w) => toks(w)); }
 
 /** Português: a resposta traz uma palavra da resposta-modelo em outra flexão ("vendida" por "vendidas", "aprovada" por
  *  "aprovado", "seje" por "seja", "funcione" por "funciona"): concordância e modo verbal são o conteúdo do cartão */

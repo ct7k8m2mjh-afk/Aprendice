@@ -35,6 +35,8 @@ describe('sublinhado da prova', () => {
   it('fala do termo sublinhado sem a marcação: só o print mostra', () => {
     expect(perdeDestaque(tr('Em “não trai a sua existência”, o termo sublinhado pode ser substituído por:'))).toBe(true);
     expect(perdeDestaque(tr('A palavra grifada no texto indica'))).toBe(true);
+    expect(perdeDestaque(tr('The underlined word in the text means'))).toBe(true);
+    expect(perdeDestaque(tr('The __underlined__ word in the text means'))).toBe(false);
   });
   it('com a marcação, ou sem falar de sublinhado, a transcrição basta', () => {
     expect(perdeDestaque(tr('Em “não __trai__ a sua existência”, o termo sublinhado pode ser substituído por:'))).toBe(false);

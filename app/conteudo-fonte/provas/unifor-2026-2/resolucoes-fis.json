@@ -38,45 +38,51 @@
    "pista": "Comece pela área do painel em metro quadrado e pela massa da carruagem lotada: quantas pessoas viajam nela?",
    "passos": [
     {
-     "faz": "Calcule a potência útil do painel",
-     "conta": "100 cm × 150 cm = 1,0 m × 1,5 m = 1,5 m² → 5000 W/m² × 1,5 m² = 7500 W → 0,20 × 7500 = 1500 W",
-     "porque": "O fluxo está por metro quadrado, então a área tem de estar em m². Só 20 % da potência que chega vira potência útil.",
+     "faz": "Ache a área da cobertura",
+     "conta": "A = 1,0 × 1,5 → A = 1,5 m²",
+     "porque": "A cobertura tem 100 cm por 150 cm. O sol é dado por metro quadrado, então as medidas vão em metro.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some a massa da carruagem lotada",
-     "conta": "200 kg + 3 × 80 kg = 440 kg",
-     "porque": "Lotação máxima é o condutor e os dois passageiros: três pessoas de 80 kg além da carruagem.",
+     "faz": "Ache a potência útil",
+     "conta": "P = η × I × A → P = 0,20 × 5000 × 1,5 → P = 1500 W",
+     "porque": "Cada m² recebe I = 5000 W, e só 20% disso (o rendimento η) vira energia elétrica.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a massa com lotação máxima",
+     "conta": "m = 200 + 3 × 80 → m = 440 kg",
+     "porque": "São três pessoas de 80 kg, mais os 200 kg da carruagem.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe a velocidade para m/s",
-     "conta": "(10 km/h)/3,6 = 25/9 m/s ≈ 2,78 m/s",
-     "porque": "Com massa em kg e velocidade em m/s, a energia sai em joules, a mesma unidade do watt vezes segundo.",
+     "conta": "v = 10/3,6 → v ≈ 2,78 m/s",
+     "porque": "Para a energia sair em joule, a velocidade vai em m/s: divide-se por 3,6, porque 1 km = 1000 m e 1 h = 3600 s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia cinética final",
-     "conta": "Ec = 440 × (25/9)²/2 = (440 × 625)/162 ≈ 1697,5 J",
-     "porque": "Partindo do repouso, toda a energia cinética final veio do painel.",
+     "faz": "Ache a energia de movimento",
+     "conta": "Ec = (m × v²)/2 → Ec = (440 × 2,78²)/2 → Ec ≈ 1700 J",
+     "porque": "Energia de movimento, a cinética (Ec), é massa m vezes velocidade v ao quadrado, dividido por 2. A carruagem parte do repouso: toda essa energia vem do painel.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida a energia pela potência útil",
-     "conta": "t = (1697,5 J)/(1500 W) ≈ 1,13 s ≈ 1,1 s",
-     "porque": "Potência é energia por segundo: 1500 J a cada segundo levam cerca de 1,1 s para somar 1697,5 J.",
+     "faz": "Ache o tempo",
+     "conta": "P = Ec/t → t = Ec/P → t = 1700/1500 → t ≈ 1,1 s",
+     "porque": "Potência é energia por tempo, e sem perdas toda ela vira movimento. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — cerca de 1,1 s.",
    "checagem": "Substitua de volta: em 1,1 s o painel entrega 1500 × 1,1 = 1650 J, praticamente os 1697,5 J que a carruagem precisa. Qualquer outra alternativa dá energia muito longe disso.",
    "erradas": {
-    "B": "11 s não confere: em 11 s o painel entregaria 1500 × 11 = 16500 J, quase dez vezes os 1697,5 J necessários.",
-    "C": "3,2 s não confere: seriam 1500 × 3,2 = 4800 J, quase o triplo da energia cinética de 1697,5 J.",
-    "D": "32 s não confere: seriam 1500 × 32 = 48000 J, cerca de 28 vezes a energia cinética de 1697,5 J.",
-    "E": "0,32 s não confere: seriam só 1500 × 0,32 = 480 J, bem menos que os 1697,5 J necessários."
+    "B": "Não confere: em 11 s o painel daria 1500 × 11 = 16 500 J, quase dez vezes os 1700 J necessários. Chega perto quem deixa a velocidade em km/h: 22 000/1500 ≈ 15 s.",
+    "C": "Não confere: em 3,2 s o painel daria 1500 × 3,2 = 4800 J, quase o triplo dos 1700 J necessários. Chega perto quem esquece de dividir por 2 na energia: 3400/1500 ≈ 2,3 s.",
+    "D": "Não confere: em 32 s o painel daria 1500 × 32 = 48 000 J, e bastam 1700 J. Chega perto quem deixa a velocidade em km/h e esquece de dividir por 2: (440 × 10²)/1500 ≈ 29 s.",
+    "E": "Não confere: em 0,32 s o painel daria 1500 × 0,32 = 480 J, menos que os 1700 J. Chega perto quem esquece os 20% e usa 7500 W: 1700/7500 ≈ 0,23 s."
    },
-   "armadilha": "Usar a velocidade em km/h ou a área em cm² direto na conta: sem converter para m/s e m², a energia e a potência saem em unidades que não combinam.",
+   "armadilha": "Deixar a velocidade em km/h: (440 × 10²)/2 = 22 000 J e 22 000/1500 ≈ 15 s, que empurra para a B, 11 s. Com 2,78 m/s, o tempo é 1,1 s.",
    "alerta": "5000 W/m² é cerca de 5 vezes o fluxo solar típico na superfície (cerca de 1000 W/m²); vale o dado do enunciado.",
    "essencial": {
     "pede": "O tempo para a carruagem lotada sair do repouso e chegar a 10 km/h.",
@@ -92,27 +98,67 @@
   ],
   "quadro": [
    {
-    "linha": "1,0 m × 1,5 m = 1,5 m²",
-    "nota": "área do painel"
+    "linha": "A = 1,0 × 1,5",
+    "nota": "100 cm e 150 cm em metros"
    },
    {
-    "linha": "0,20 × 5000 × 1,5 = 1500 W",
-    "nota": "potência útil"
+    "linha": "A = 1,5 m²",
+    "nota": "área"
    },
    {
-    "linha": "200 + 3 × 80 = 440 kg",
-    "nota": "carruagem lotada"
+    "linha": "P = η × I × A",
+    "nota": "rendimento, fluxo e área"
    },
    {
-    "linha": "10/3,6 = 25/9 ≈ 2,78 m/s",
-    "nota": "velocidade em m/s"
+    "linha": "P = 0,20 × 5000 × 1,5",
+    "nota": "20% de 5000 W por m²"
    },
    {
-    "linha": "Ec = (440 × 625)/162 ≈ 1697,5 J",
+    "linha": "P = 1500 W",
+    "nota": "potência gerada"
+   },
+   {
+    "linha": "m = 200 + 3 × 80",
+    "nota": "condutor e dois passageiros"
+   },
+   {
+    "linha": "m = 440 kg",
+    "nota": "massa total"
+   },
+   {
+    "linha": "v = 10/3,6",
+    "nota": "km/h para m/s"
+   },
+   {
+    "linha": "v ≈ 2,78 m/s",
+    "nota": "velocidade final"
+   },
+   {
+    "linha": "Ec = (m × v²)/2",
     "nota": "energia cinética"
    },
    {
-    "linha": "t = 1697,5/1500 ≈ 1,1 s",
+    "linha": "Ec = (440 × 2,78²)/2",
+    "nota": "substitui"
+   },
+   {
+    "linha": "Ec ≈ 1700 J",
+    "nota": "energia necessária"
+   },
+   {
+    "linha": "P = Ec/t",
+    "nota": "energia por tempo"
+   },
+   {
+    "linha": "t = Ec/P",
+    "nota": "isola o tempo"
+   },
+   {
+    "linha": "t = 1700/1500",
+    "nota": "1500 J por segundo"
+   },
+   {
+    "linha": "t ≈ 1,1 s",
     "nota": "tempo"
    }
   ],
@@ -128,6 +174,8 @@
    "lote": "fis-0053"
   },
   "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]
@@ -162,39 +210,39 @@
    "pista": "Coloque as cinco etapas em ordem no tempo e pergunte, em cada uma, qual força ou condição a torna possível.",
    "passos": [
     {
-     "faz": "Julgue I e II",
-     "conta": "estado denso e quente → expansão | resfriamento → núcleos de H e He",
-     "porque": "É o núcleo do modelo do Big Bang; os núcleos só se mantêm unidos quando a temperatura cai. Verdadeiras.",
+     "faz": "Julgue a I",
+     "conta": "I, começo denso e quente, em expansão: verdadeira",
+     "porque": "É a ideia central do Big Bang: o Universo começou muito comprimido e quente, e se expande até hoje.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue III",
-     "conta": "elétrons + núcleos → átomos, centenas de milhares de anos depois",
-     "porque": "Só com o Universo mais frio os elétrons ficam presos aos núcleos. Verdadeira.",
+     "faz": "Julgue a II",
+     "conta": "II, esfriou: formam-se os núcleos de hidrogênio e hélio: verdadeira",
+     "porque": "Com calor demais, as partículas se chocam com tanta força que nenhum núcleo se mantém. Quando a temperatura cai, prótons e nêutrons ficam juntos.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue IV e V",
-     "conta": "estrelas: colapso gravitacional de H e He | galáxias: também pela gravidade",
-     "porque": "A IV está certa; a V erra ao dizer que as galáxias se formam independentemente da gravidade, que é justamente o que as reúne.",
-     "tipo": "eliminar"
+     "faz": "Julgue a III",
+     "conta": "III, esfriou mais: elétrons se prendem aos núcleos: verdadeira",
+     "porque": "Núcleo com elétrons é o átomo. Antes, com o calor, os elétrons eram arrancados logo que se prendiam. Só cerca de 380 mil anos após o início eles ficaram presos: são as \"centenas de milhares\" de anos da afirmação.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Junte as verdadeiras",
-     "conta": "I, II, III e IV",
-     "porque": "É a alternativa E.",
+     "faz": "Julgue a IV e a V",
+     "conta": "IV, estrelas pela gravidade: verdadeira | V, galáxias sem a gravidade: falsa",
+     "porque": "Colapso gravitacional é a nuvem de gás se contrair pela própria gravidade. No começo quase só havia hidrogênio e hélio: nuvens deles viraram as primeiras estrelas. A gravidade também reúne as galáxias, então a V erra. Certas: I, II, III e IV, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — estão corretas I, II, III e IV.",
    "checagem": "Procure a palavra que denuncia a falsa: \"independente da ação da gravidade\" na V. Sem gravidade, nada reuniria estrelas e matéria numa galáxia, nem formaria as próprias estrelas da IV.",
    "erradas": {
-    "A": "Deixa de fora a I, a III e a IV, que descrevem o modelo do Big Bang: estado denso e quente, átomos depois do resfriamento, estrelas pelo colapso gravitacional.",
-    "B": "Deixa de fora a II e a IV: os núcleos leves se formam com o resfriamento, e as estrelas nascem do colapso gravitacional.",
-    "C": "Deixa de fora a II e a III: os núcleos de hidrogênio e hélio e, depois, os átomos se formam conforme o Universo esfria.",
-    "D": "Deixa de fora a I, que é a base do modelo: o Universo começa num estado extremamente denso e quente e segue em expansão."
+    "A": "Quem marca A reconhece só os elementos leves do começo. A I é a própria ideia do Big Bang, e a III e a IV contam o que vem depois: átomos e estrelas.",
+    "B": "Quem marca B pensa que os núcleos leves já existiam desde o início e que estrelas nascem de outro modo. Os núcleos só se mantêm quando esfria (II), e a gravidade contrai o gás em estrelas (IV).",
+    "C": "Quem marca C sabe o começo e as estrelas, mas não as etapas do meio: primeiro os núcleos de hidrogênio e hélio (II), depois os átomos, com os elétrons presos (III).",
+    "D": "Quem marca D desconfia do \"teria se originado\" da I. É só modo de falar de uma teoria: o começo denso e quente, seguido de expansão, é o que o Big Bang afirma."
    },
-   "armadilha": "Aceitar a V por soar organizada: a gravidade é a força que forma estrelas e galáxias.",
+   "armadilha": "O \"teria se originado\" faz a I parecer duvidosa, e quem a descarta marca a D. Ela é a própria ideia do Big Bang.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre a origem do Universo estão corretas.",
@@ -210,16 +258,24 @@
   ],
   "quadro": [
    {
-    "linha": "denso e quente → expansão",
-    "nota": "I"
+    "linha": "I, começo denso e quente, em expansão: verdadeira",
+    "nota": "o próprio Big Bang"
    },
    {
-    "linha": "resfriamento → núcleos de H e He → átomos",
-    "nota": "II e III"
+    "linha": "II, esfriou: formam-se os núcleos de hidrogênio e hélio: verdadeira",
+    "nota": "primeiros minutos"
    },
    {
-    "linha": "gravidade → estrelas → galáxias",
-    "nota": "IV certa, V falsa"
+    "linha": "III, esfriou mais: elétrons se prendem aos núcleos: verdadeira",
+    "nota": "cerca de 380 mil anos"
+   },
+   {
+    "linha": "IV, estrelas pela gravidade: verdadeira",
+    "nota": "nuvem se contrai"
+   },
+   {
+    "linha": "V, galáxias sem a gravidade: falsa",
+    "nota": "a gravidade reúne"
    }
   ],
   "visual": null,
@@ -232,7 +288,12 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0055"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P3cf0b5f5": {
   "n": "20",
@@ -277,38 +338,38 @@
    "passos": [
     {
      "faz": "Olhe a face de baixo",
-     "conta": "sem película de água entre boia e piso → nenhuma seta para cima",
-     "porque": "A água só empurra onde toca; ali a boia está colada ao piso.",
+     "conta": "face de baixo: sem água, sem força",
+     "porque": "As setas são os empurrões da água, e ela só empurra onde toca. O enunciado diz que não há água entre a boia e o piso. Sem empurrão por baixo não há empuxo, a força da água para cima.",
      "tipo": "localizar"
     },
     {
      "faz": "Olhe a face de cima",
-     "conta": "água em cima → setas para baixo",
-     "porque": "A água acima da boia a empurra contra o fundo.",
+     "conta": "face de cima: setas para baixo",
+     "porque": "A água que está acima aperta a boia contra o fundo.",
      "tipo": "localizar"
     },
     {
-     "faz": "Olhe as faces laterais",
-     "conta": "mais fundo → p maior → setas laterais maiores embaixo",
-     "porque": "Pela lei de Stevin, a pressão aumenta com a profundidade, então a seta de baixo é a mais longa.",
+     "faz": "Olhe os lados",
+     "conta": "laterais: p = d(água) × g × h",
+     "porque": "Lei de Stevin: a pressão da água (p) é densidade × gravidade × profundidade (h). Mais fundo, h maior: o empurrão cresce, e a seta de baixo é a mais longa.",
      "tipo": "comparar"
     },
     {
-     "faz": "Elimine e conclua",
-     "conta": "A e E: setas para cima | B: laterais iguais | D: laterais diminuem → resta C",
-     "porque": "Só a figura C tem setas para baixo, nenhuma para cima e laterais crescendo com a profundidade.",
+     "faz": "Elimine as figuras",
+     "conta": "A e E: setas para cima | B: laterais iguais | D: laterais diminuem",
+     "porque": "Nenhuma combina com os três pontos. Sobra a C: setas para baixo em cima, nada embaixo e laterais que crescem com a profundidade.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — setas para baixo na face de cima, nenhuma seta na face de baixo e setas laterais que crescem com a profundidade.",
    "checagem": "Pelo resultado: as forças laterais se anulam (lado esquerdo e direito iguais), e só sobram as de cima para baixo. A água empurra a boia contra o fundo, o que explica por que um corpo colado ao fundo sem água por baixo não sobe ao ser solto.",
    "erradas": {
-    "A": "Não confere: mostra setas para cima na face de baixo, mas não há água entre a boia e o piso, e as laterais aparecem iguais em todas as alturas.",
-    "B": "Não confere: as setas laterais têm o mesmo tamanho em todas as alturas, mas a pressão cresce com a profundidade.",
-    "D": "Não confere: as setas laterais diminuem para baixo, o contrário da lei de Stevin.",
-    "E": "Não confere: mostra setas grandes para cima na face de baixo, que não tem água em contato, e laterais diminuindo para baixo."
+    "A": "Quem marca A desenha o empuxo por hábito, com setas para cima. Sem água entre a boia e o piso, nada empurra por baixo. E as laterais deviam crescer com a profundidade.",
+    "B": "Quem marca B acerta que nada empurra por baixo, mas pensa que a água aperta igual em qualquer altura. A pressão cresce com a profundidade: a seta de baixo é a maior.",
+    "D": "Quem marca D sabe que as laterais mudam, mas inverte: a pressão é maior no fundo, então as setas crescem para baixo.",
+    "E": "Quem marca E pensa no empuxo de um corpo cercado de água, com setas grandes por baixo. Aqui não há água sob a boia, e as laterais ainda diminuem para baixo, ao contrário do certo."
    },
-   "armadilha": "Desenhar o empuxo por hábito: sem água sob a face de baixo, não há força para cima.",
+   "armadilha": "Desenhar por hábito o empuxo (força da água para cima) e marcar a A ou a E. Sem água sob a face de baixo, nada empurra a boia para cima.",
    "alerta": "",
    "essencial": {
     "pede": "Quais forças de pressão da água atuam numa boia colada ao fundo, sem água por baixo, no instante em que é solta.",
@@ -324,20 +385,28 @@
   ],
   "quadro": [
    {
-    "linha": "face de baixo: sem água → sem força",
+    "linha": "face de baixo: sem água, sem força",
     "nota": "boia colada ao piso"
    },
    {
-    "linha": "face de cima: força para baixo",
+    "linha": "face de cima: setas para baixo",
     "nota": "água acima da boia"
    },
    {
-    "linha": "laterais: p = p(sup) + d × g × h",
+    "linha": "laterais: p = d(água) × g × h",
     "nota": "cresce para baixo"
    },
    {
-    "linha": "figura C",
-    "nota": "alternativa C"
+    "linha": "A e E: setas para cima",
+    "nota": "não há água embaixo"
+   },
+   {
+    "linha": "B: laterais iguais",
+    "nota": "falta crescer"
+   },
+   {
+    "linha": "D: laterais diminuem",
+    "nota": "está ao contrário"
    }
   ],
   "visual": null,
@@ -350,7 +419,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9feff0c4": {
   "n": "18",
@@ -391,39 +463,45 @@
    "pista": "Desenhe só peso e normal; a parte horizontal da normal é que aponta para o centro.",
    "passos": [
     {
-     "faz": "Monte as forças na curva",
-     "conta": "N·sen θ = m·v²/R | N·cos θ = m·g",
-     "porque": "Sem atrito, a normal inclinada é a única força com componente para o centro da curva.",
+     "faz": "Separe a força da pista em duas partes",
+     "conta": "parte vertical = N × cos θ | parte horizontal = N × sen θ",
+     "porque": "A normal N é a força da pista sobre o caminhão, perpendicular a ela. Se a pista inclina θ, N também inclina θ em relação à vertical. Sem atrito, só a parte horizontal de N aponta para o centro da curva.",
      "tipo": "localizar"
     },
     {
-     "faz": "Divida uma equação pela outra",
-     "conta": "(N·sen θ)/(N·cos θ) = (m·v²/R)/(m·g) → tg θ = v²/(R·g)",
-     "porque": "N e m cancelam: a velocidade da curva não depende da massa do caminhão.",
+     "faz": "Escreva uma equação para cada direção",
+     "conta": "N × cos θ = m × g | N × sen θ = (m × v²)/R",
+     "porque": "Na vertical o caminhão não sobe nem desce: N segura o peso, m × g. Na horizontal, N é a força centrípeta, que faz a curva: massa vezes velocidade ao quadrado, dividido pelo raio.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a velocidade",
-     "conta": "v² = 250 × 10 × 0,25 → v² = 625 → v = 25 m/s",
-     "porque": "Isole v² multiplicando R·g pela tangente dada.",
+     "faz": "Divida a segunda pela primeira",
+     "conta": "(N × sen θ)/(N × cos θ) = (m × v²)/(R × m × g) → tg θ = v²/(R × g)",
+     "porque": "Dividir elimina N e a massa m, que o enunciado não dá; o m × g que divide vai para baixo, junto do R. E sen θ/cos θ é a tangente de θ.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta para km/h e compare",
-     "conta": "25 m/s × 3,6 → 90 km/h",
-     "porque": "O limite da curva é exatamente 90 km/h, a velocidade de Arthur: ele consegue fazer a curva sem depender do atrito.",
+     "faz": "Isole v² e substitua",
+     "conta": "v² = R × g × tg θ → v² = 250 × 10 × 0,25 = 625 → v = √625 = 25 m/s",
+     "porque": "R × g passa multiplicando. R = 250 m, g = 10 m/s² e tg θ = 0,25 estão no enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Converta e compare",
+     "conta": "v = 25 × 3,6 = 90 km/h",
+     "porque": "1 m/s é igual a 3,6 km/h. É a velocidade em que a curva se faz sem depender do atrito, e é justamente a de Arthur, 90 km/h. Ele consegue: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — Ele conseguirá, pois o limite de velocidade da pista é de 90 km/h.",
    "checagem": "Volte com 90 km/h = 25 m/s: a centrípeta pede v²/R = 625/250 = 2,5 m/s², e g·tg θ = 10 × 0,25 = 2,5 m/s². As duas acelerações batem, então 90 km/h é a velocidade da curva.",
    "erradas": {
-    "B": "Não confere: √(250 × 10 × 0,25) = 25 m/s = 90 km/h, não 110 km/h.",
+    "B": "Quem marca B pega do texto o limite de 110 km/h, que é o de automóveis em pista dupla. O limite desta curva sai da conta: √(250 × 10 × 0,25) = 25 m/s = 90 km/h.",
     "C": "Não confere: 80 km/h ≈ 22,2 m/s exigiria tg θ ≈ 0,198, e a tangente dada é 0,25.",
     "D": "Não confere: 72 km/h = 20 m/s exigiria tg θ = 0,16, não 0,25.",
     "E": "Não confere: 120 km/h ≈ 33,3 m/s exigiria tg θ ≈ 0,44; com 0,25 o limite é 90 km/h."
    },
-   "armadilha": "Esquecer de converter 25 m/s para km/h (× 3,6) e comparar 25 com 90 diretamente.",
+   "armadilha": "Usar o limite de 110 km/h citado no texto e marcar B. Aquele é da lei de trânsito; o desta curva depende do raio e da inclinação: 90 km/h.",
    "alerta": "",
    "essencial": {
     "pede": "Se o caminhão a 90 km/h faz a curva inclinada de raio 250 m sem depender do atrito.",
@@ -439,20 +517,44 @@
   ],
   "quadro": [
    {
-    "linha": "tg θ = v²/(R·g)",
-    "nota": "normal dá a centrípeta e equilibra o peso"
+    "linha": "parte vertical = N × cos θ",
+    "nota": "segura o peso"
    },
    {
-    "linha": "v² = R·g·tg θ",
-    "nota": "R·g passa multiplicando"
+    "linha": "parte horizontal = N × sen θ",
+    "nota": "aponta para o centro"
+   },
+   {
+    "linha": "N × cos θ = m × g",
+    "nota": "vertical em equilíbrio"
+   },
+   {
+    "linha": "N × sen θ = (m × v²)/R",
+    "nota": "força centrípeta"
+   },
+   {
+    "linha": "(N × sen θ)/(N × cos θ) = (m × v²)/(R × m × g)",
+    "nota": "divide as duas"
+   },
+   {
+    "linha": "tg θ = v²/(R × g)",
+    "nota": "cancela N e m"
+   },
+   {
+    "linha": "v² = R × g × tg θ",
+    "nota": "isola v²"
    },
    {
     "linha": "v² = 250 × 10 × 0,25 = 625",
-    "nota": "substituir os dados"
+    "nota": "substitui"
    },
    {
-    "linha": "v = 25 m/s = 90 km/h",
-    "nota": "raiz e conversão × 3,6"
+    "linha": "v = √625 = 25 m/s",
+    "nota": "tira a raiz"
+   },
+   {
+    "linha": "v = 25 × 3,6 = 90 km/h",
+    "nota": "m/s para km/h"
    }
   ],
   "visual": null,
@@ -465,7 +567,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P924deffb": {
   "n": "19",

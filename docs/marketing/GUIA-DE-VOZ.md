@@ -27,7 +27,7 @@ Inventário completo e propostas: `docs/marketing/TEXTOS.md`.
 | **faixa de temas** | a faixa no topo da matéria |
 | **conteúdo** | o subtema (é onde aparece a quantidade de questões; nunca na matéria nem no tema) |
 | **dica** | ajuda antes de responder (tecla H). Não usar "pista" para o aluno. |
-| **provas-alvo**, **Hoje**, **Escudo TRI**, **Revisão geral**, **Revisão essencial**, **revisão em slides** | nomes das funções, como estão |
+| **provas-alvo**, **Hoje**, **Escudo TRI**, **Revisão geral**, **Revisão essencial**, **revisão em slides** | nomes das funções, como estão (a aba Hoje, com o Escudo TRI, foi arquivada pelo dono em 29/11/2026: saiu do menu e `/hoje` leva ao Início) |
 
 ## Palavras que não usamos
 "desbloqueie", "jornada", "potencial", "revolucione", "transforme", "seu próximo avanço", "turbine", "domine o ENEM",

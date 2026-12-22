@@ -33,36 +33,36 @@
     {
      "faz": "Leia a condição",
      "conta": "passageiro sempre em repouso no carro",
-     "porque": "Ele não pode ser jogado para lado nenhum em nenhum momento.",
+     "porque": "Ele não pode ser jogado para a frente, para trás nem para o lado em nenhum momento.",
      "tipo": "localizar"
     },
     {
      "faz": "Lembre quando isso acontece",
      "conta": "aceleração do carro = 0",
-     "porque": "Qualquer aceleração do carro empurra o passageiro, por inércia, em relação ao banco.",
+     "porque": "O corpo tende a manter a velocidade que tem (inércia). Se a velocidade do carro muda, isto é, se ele acelera, o passageiro é jogado em relação ao banco. Então ela não pode mudar.",
      "tipo": "localizar"
     },
     {
-     "faz": "Separe as duas mudanças",
-     "conta": "freia/acelera → muda o módulo | curva → muda a direção",
-     "porque": "As duas são aceleração e as duas tiram o passageiro do repouso no carro.",
+     "faz": "Veja o que muda a velocidade",
+     "conta": "frear ou acelerar: muda o módulo | fazer curva: muda a direção",
+     "porque": "Módulo é o valor que o velocímetro marca. A velocidade também tem direção: na curva ela muda, mesmo com o velocímetro parado.",
      "tipo": "comparar"
     },
     {
      "faz": "Ache a alternativa que proíbe as duas",
-     "conta": "sem curvas e sem mudar o módulo",
-     "porque": "É a única que exige linha reta com velocidade constante.",
+     "conta": "sem curvas e com módulo constante",
+     "porque": "É linha reta com velocidade constante: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — se o carro não fizesse curvas nem mudasse o módulo da sua velocidade em relação à Terra.",
    "checagem": "Teste de quem viaja: num trecho reto, sem frear nem acelerar, um copo no painel fica parado; numa curva ou numa freada, ele escorrega.",
    "erradas": {
-    "A": "Mudança de velocidade constante é aceleração constante e diferente de zero: o passageiro seria empurrado o tempo todo em relação ao banco.",
-    "C": "Mudar 'pouco' o módulo ainda é acelerar: qualquer mudança tira o passageiro do repouso, e a questão pede 'sempre'.",
-    "D": "Deixa o carro fazer curvas para os lados: na curva a direção da velocidade muda e o passageiro é jogado para fora da curva. A B, ao proibir qualquer curva, já cobre o que a D proíbe."
+    "A": "Lê a palavra constante e pensa em velocidade constante. Mas é a mudança que seria constante: o carro aceleraria sempre, e o passageiro seria empurrado o tempo todo.",
+    "C": "Acha que uma mudança pequena não faz diferença. Qualquer freada ou arrancada, mesmo leve, tira o passageiro do repouso, e a questão pede sempre.",
+    "D": "Lembra dos morros e do velocímetro, mas esquece as curvas para os lados: nelas a direção muda e o passageiro é jogado para fora. A B proíbe qualquer curva."
    },
-   "armadilha": "Esquecer que fazer curva também é acelerar, mesmo com o velocímetro parado.",
+   "armadilha": "Esquecer que fazer curva também muda a velocidade, mesmo com o velocímetro parado, e marcar D.",
    "alerta": "",
    "essencial": {
     "pede": "A condição para o passageiro ficar sempre em repouso em relação ao carro.",
@@ -78,16 +78,24 @@
   ],
   "quadro": [
    {
-    "linha": "a = 0",
-    "nota": "condição de repouso no carro"
+    "linha": "passageiro sempre em repouso no carro",
+    "nota": "condição pedida"
    },
    {
-    "linha": "módulo constante + direção constante",
-    "nota": "linha reta, sem frear"
+    "linha": "aceleração do carro = 0",
+    "nota": "velocidade não pode mudar"
    },
    {
-    "linha": "B",
-    "nota": "proíbe as duas mudanças"
+    "linha": "frear ou acelerar: muda o módulo",
+    "nota": "valor do velocímetro"
+   },
+   {
+    "linha": "fazer curva: muda a direção",
+    "nota": "mesmo com velocímetro parado"
+   },
+   {
+    "linha": "sem curvas e com módulo constante",
+    "nota": "linha reta, velocidade constante"
    }
   ],
   "visual": null,
@@ -100,7 +108,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0047"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3db0ae9a": {
   "n": "40",
@@ -135,26 +146,20 @@
    "passos": [
     {
      "faz": "Situe o ponto",
-     "conta": "r = 2R > R → fora da Terra",
-     "porque": "Dois raios do centro é além da superfície; vale a regra de fora.",
+     "conta": "r = 2R | 2R > R: ponto fora da Terra",
+     "porque": "r é a distância ao centro, o eixo \"Distância\" do gráfico; a superfície fica em R. O ponto 2R está fora: vale a segunda regra do texto, campo inversamente proporcional ao quadrado da distância ao centro.",
      "tipo": "localizar"
     },
     {
-     "faz": "Escreva a razão das distâncias",
-     "conta": "r/R = 2R/R = 2",
-     "porque": "A superfície é a referência conhecida: distância R e campo 10 N/kg.",
+     "faz": "Compare com a superfície",
+     "conta": "g(2R)/g(R) = (R/(2R))² → g(2R)/g(R) = (1/2)² → g(2R)/g(R) = 1/4",
+     "porque": "g é o campo gravitacional. \"Inversamente\" quer dizer que a razão das distâncias entra invertida; \"ao quadrado\", que ela é elevada a 2. O R de cima cancela com o de baixo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique o inverso do quadrado",
-     "conta": "g = 10/2² = 10/4 = 2,5 N/kg",
-     "porque": "Distância duas vezes maior divide o campo por 2², isto é, por 4.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "g(2R) = 2,5 N/kg",
-     "porque": "É a alternativa A.",
+     "faz": "Calcule o campo em 2R",
+     "conta": "g(2R) = (1/4) × 10 → g(2R) = 2,5 N/kg",
+     "porque": "g(R) = 10 N/kg é o campo na superfície, dado no enunciado. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -162,10 +167,10 @@
    "checagem": "Pela lei da gravitação: g = GM/r². Com r = 2R, g = GM/(4R²) = (GM/R²)/4 = 10/4 = 2,5 N/kg.",
    "erradas": {
     "B": "5,0 sai de dividir só pela distância, 10/2 = 5, esquecendo o quadrado que o texto dá para fora do planeta.",
-    "C": "10 é o campo na superfície; em 2R o ponto está mais longe do centro, e o campo é menor.",
+    "C": "Quem marca C acha que o campo continua em 10 N/kg fora da Terra. Esse é o valor na superfície; no gráfico, depois de R a curva cai.",
     "D": "20 sai de usar a regra de dentro do planeta (campo proporcional à distância), 10 × 2 = 20; ela só vale até a superfície."
    },
-   "armadilha": "Dividir por 2 em vez de por 2²: fora do planeta o campo cai com o quadrado da distância.",
+   "armadilha": "Fora do planeta o campo cai com o quadrado da distância: o dobro da distância divide por 2² = 4. Quem divide só por 2 acha 5,0 e marca a B.",
    "alerta": "",
    "essencial": {
     "pede": "o campo gravitacional a 2 raios terrestres do centro",
@@ -181,16 +186,24 @@
   ],
   "quadro": [
    {
-    "linha": "r/R = 2",
-    "nota": "ponto fora da Terra"
+    "linha": "r = 2R",
+    "nota": "fora da Terra"
    },
    {
-    "linha": "g = 10/2²",
+    "linha": "g(2R)/g(R) = (R/(2R))²",
     "nota": "inverso do quadrado"
    },
    {
-    "linha": "g = 10/4 = 2,5",
-    "nota": "N/kg"
+    "linha": "g(2R)/g(R) = 1/4",
+    "nota": "o R cancela"
+   },
+   {
+    "linha": "g(2R) = (1/4) × 10",
+    "nota": "g(R) = 10 N/kg"
+   },
+   {
+    "linha": "g(2R) = 2,5 N/kg",
+    "nota": "campo em 2R"
    }
   ],
   "visual": null,
@@ -203,7 +216,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0054"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P3cb18e13": {
   "n": "38",

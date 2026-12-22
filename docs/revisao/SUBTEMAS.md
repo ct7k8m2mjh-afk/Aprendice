@@ -6,7 +6,7 @@ Catálogo gerado dos arquivos da pasta. Serve para organizar o conteúdo para o 
 - **Temas e subtemas sem arquivo por tema**: subtemas que existem no site ou em `resumos.json`, mas ainda não têm arquivo `<TEMA>.json` nesta pasta (Química Q02–Q05 e Q08–Q12, Matemática, Biologia B03, B05–B08, B10 e B12, Português).
 - **Tópicos da revisão geral** (`geral.json`): id, capítulo e título de cada tópico, com o campo `subs`: os subtemas em que o tópico se encaixa (o primeiro é o principal).
 
-Atualizado em 12/11/2026 pelo revisor: o mapeamento tópico → subtema está feito em todas as matérias. Onde a coluna `subs` traz "—", não há subtema correspondente no site e, por decisão do dono, o tópico aparece só na revisão geral da matéria (não se criam subtemas novos).
+Atualizado em 12/11/2026 pelo revisor: o mapeamento tópico → subtema está feito em todas as matérias. (Retrato de 12/11/2026. Não traz os 87 tópicos criados nas auditorias de cobertura, as ligações `subs` que mudaram em 30 tópicos nem os subtemas G01, G02, G13, H05.8–H05.11 e H08, que hoje aparecem em `subs`. A fonte atual é o `geral.json` de cada matéria.) Onde a coluna `subs` traz "—", não há subtema correspondente no site e, por decisão do dono, o tópico aparece só na revisão geral da matéria (não se criam subtemas novos).
 
 
 ## Português (`por`)

@@ -1,15 +1,15 @@
 ---
 name: resolucao-exercicios
-description: Como escrever, revisar ou corrigir resoluções comentadas de questões de vestibular e ENEM no APRENDICE, em Português, Matemática, Inglês, Física, Química, Biologia, Geografia ou História. Use sempre que for gerar ou revisar o conteúdo de `res/<sub>.json` (antes, pista, passos, resposta, checagem, erradas, armadilha, alerta, essencial), escrever prompts da fábrica de resoluções ou de Questões Aprendice, montar a lista de subtemas de uma matéria nova, ou avaliar se uma resolução está no padrão.
+description: Como escrever, revisar ou corrigir resoluções comentadas de questões de vestibular e ENEM no APRENDICE, em Português, Matemática, Inglês, Física, Química, Biologia, Geografia, História ou Filosofia e Sociologia. Use sempre que for gerar ou revisar o conteúdo de `res/<sub>.json` (antes, pista, passos, resposta, checagem, erradas, armadilha, alerta, essencial), escrever prompts da fábrica de resoluções ou de Questões Aprendice, montar a lista de subtemas de uma matéria nova, ou avaliar se uma resolução está no padrão.
 ---
 
 # Resolução de exercícios no APRENDICE
 
 Este guia junta duas fontes:
-1. **O padrão que já está no app.** São 2.916 resoluções em `app-atual/*/res/*.json`, revisadas em lentes. Ele manda no formato.
-2. **Como os bons professores resolvem em vídeo.** São 433 resoluções de canais de vestibular, cerca de 50 por matéria (83 em Português, que inclui Literatura), analisadas em 05/11/2026; as anotações de cada vídeo estão em `docs/pesquisa/videos-resolucao/`. As anotações foram geradas por IA a partir dos vídeos e algumas têm erros de conta ou de fato. Os guias por matéria já descartaram essas anotações e as listam. Nunca use uma anotação como fonte de fato sem conferir. Elas mandam no método: a ordem de raciocínio, o que destacar e onde o aluno erra.
+1. **O padrão que já está no app.** São 2.956 resoluções em `app-atual/*/res/*.json`, revisadas em lentes. Ele manda no formato.
+2. **Como os bons professores resolvem em vídeo.** São 433 resoluções de canais de vestibular, cerca de 50 por matéria (83 em Português, que inclui Literatura), analisadas em 05/11/2026; as anotações de cada vídeo estão em `docs/pesquisa/videos-resolucao/`. As anotações foram geradas por IA a partir dos vídeos e algumas têm erros de conta ou de fato. Os guias por matéria já descartaram essas anotações e as listam; as que foram achadas depois trazem uma "Nota de 22/12/2026" no topo da própria anotação. Nunca use uma anotação como fonte de fato sem conferir. Elas mandam no método: a ordem de raciocínio, o que destacar e onde o aluno erra.
 
-Quando as duas fontes divergem, vale o formato do app, porque o aluno lê no celular e não assiste a uma aula.
+Quando as duas fontes divergem, vale o formato do app, porque o aluno lê na tela e não assiste a uma aula.
 
 Os arquivos por matéria ficam em `materias/`. Leia o da matéria antes de escrever:
 
@@ -24,8 +24,10 @@ Os arquivos por matéria ficam em `materias/`. Leia o da matéria antes de escre
 | História | `materias/historia.md` |
 | Geografia | `materias/geografia.md` |
 
+Filosofia e Sociologia não têm guia aqui: valem as regras gerais desta skill e os especialistas `ferramentas/fabrica/agentes/especialistas/fil.md` e `soc.md`.
+
 Cada arquivo traz:
-- os subtemas que caem, com os que mais caem primeiro;
+- os subtemas que caem, com os que mais caem primeiro (na maioria dos guias, as marcas de frequência saíram do ENEM e de vestibulares de Medicina; como o site é para qualquer curso, a prioridade vem do raio-x da prova-alvo, princípio 4 do `CLAUDE.md`, e não delas);
 - os tipos de questão de cada subtema e o roteiro de resolução de cada tipo;
 - os distratores típicos (para o campo `erradas`);
 - as armadilhas recorrentes e um exemplo comentado.
@@ -38,11 +40,11 @@ Os bons professores dos vídeos fazem exatamente isso. Os fracos pulam o começo
 
 ## Campo a campo (`res/<sub>.json`)
 
-Escreva para um aluno que **errou** a questão e está lendo no celular. Use frases curtas, voz ativa, 2ª pessoa ("Converta", "Repare") e nenhum jargão sem explicação.
+Escreva para um aluno que **errou** a questão e está lendo na tela. Use frases curtas, voz ativa, 2ª pessoa ("Converta", "Repare") e nenhum jargão sem explicação.
 
 ### `antes`: o mínimo para começar
 - `texto`: de 2 a 5 frases com a ideia que destrava a questão, e não um resumo do capítulo. Quando a questão esconde o trabalho real numa conversão, numa palavra ou num gráfico, diga isso aqui ("O enunciado dá o volume em mL de propósito: essa conversão é o trabalho real da questão").
-- `formulas`: de 1 a 4 linhas, só o que vai ser usado nos passos, escrito como a regra é dita em aula ("C = m ÷ V, logo m = C × V"). Nas matérias sem fórmula, entram as regras em forma de linha ("hipotônico: entra água, o volume sobe").
+- `formulas`: de 1 a 4 linhas, só o que vai ser usado nos passos, escrito como a regra é dita em aula ("C = m/V, logo m = C × V"; a fração vai como `a/b`, que o site empilha). Nas matérias sem fórmula, entram as regras em forma de linha ("hipotônico: entra água, o volume sobe").
 - `simbolos`: pares `[termo, explicação curta]` para todo símbolo, sigla ou palavra técnica que aparece na resolução e que um aluno do 2º ano pode não saber.
 
 ### `pista`: por onde começar, sem entregar
@@ -57,7 +59,7 @@ Escreva para um aluno que **errou** a questão e está lendo no celular. Use fra
 - `tipo`: sempre preencher, com um destes: `localizar` (achar no texto, figura ou gráfico), `calcular`, `comparar`, `eliminar` (descartar alternativa ou hipótese), `concluir`. Cerca de 2.500 passos antigos estão sem tipo; ao revisar, complete.
 - Normalmente são de 3 a 6 passos. O último é `concluir` e liga o resultado à letra.
 - A ordem é a do raciocínio, não a do enunciado. Antes de executar, sempre vem o passo que traduz o que é pedido, quando ele não é óbvio.
-- As matérias de leitura (Português, Inglês, História, Geografia) seguem o mesmo esquema. A `conta` vira o trecho do texto entre aspas ou a informação localizada, e o `porque` explica o que o trecho prova.
+- As matérias de leitura (Português, Inglês, História, Geografia, Filosofia e Sociologia) seguem o mesmo esquema. A `conta` vira o trecho do texto entre aspas ou a informação localizada, e o `porque` explica o que o trecho prova.
 
 ### `resposta`
 "Alternativa X — " seguida do conteúdo da alternativa em linguagem de gente (com unidade, quando houver).

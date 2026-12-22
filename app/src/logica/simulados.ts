@@ -23,7 +23,7 @@ export function tempoPorQuestao(p: Pick<ProvaCompleta, 'duracao_horas' | 'total_
   if (p.duracao_horas && p.total_oficial) return Math.round((p.duracao_horas * 3600) / p.total_oficial);
   const c = provaPorId(p.catalogoId);
   const h = c?.formato?.duracao_horas, n = c?.formato?.questoes_objetivas;
-  if (h && n) return Math.round((h * 3600) / n);
+  if (typeof h === 'number' && n) return Math.round((h * 3600) / n);
   return 180;
 }
 

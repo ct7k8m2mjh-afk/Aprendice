@@ -71,6 +71,6 @@
 
 ## Etapas
 1. **Ajuste do protótipo do Fichário** (R8 e R9), com revisão independente até não sobrar diferença alta nem média.
-2. **Teste de entendimento da lição do ciclo** (`docs/revisao/mat/licoes/M10.4.json`, R10). O mesmo texto é atualizado no kit do protótipo (`prototipo/kit/conteudo.js`), porque o teste do site compara os dois palavra por palavra.
+2. **Teste de entendimento da lição do ciclo** (`docs/revisao/mat/licoes/M10.4.json`, R10). O mesmo texto é atualizado no kit do protótipo (`docs/revisao-site/atelie/revisao-livro/prototipo/kit/conteudo.js`), porque o teste do site compara os dois palavra por palavra.
 3. **Página de aprovação:** o Fichário aprovado e o Fichário ajustado lado a lado, no claro e no escuro.
 4. **Montagem no site:** o livro (`app/src/ui/revisao-livro/`, `app/src/estilo/livro.css`) passa a ser o Fichário. Depois vêm o revisor independente, o Lighthouse e a publicação, quando a Vercel voltar.

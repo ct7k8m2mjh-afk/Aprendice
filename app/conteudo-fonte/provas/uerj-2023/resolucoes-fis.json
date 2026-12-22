@@ -26,14 +26,14 @@
    "passos": [
     {
      "faz": "Leia os extremos",
-     "conta": "t = 0: 4 m/s · t = 15 s: 24 m/s",
-     "porque": "Valores do gráfico.",
+     "conta": "t = 0: v = 4 m/s | t = 15 s: v = 24 m/s",
+     "porque": "Valores lidos no gráfico: a reta corta o eixo v em 4 m/s e passa por 24 m/s em t = 15 s.",
      "tipo": "localizar"
     },
     {
      "faz": "Faça a média",
      "conta": "(4 + 24)/2 = 14 m/s",
-     "porque": "Vale porque a variação é linear.",
+     "porque": "Velocidade média é a distância total dividida pelo tempo. Com a velocidade variando em linha reta, ela é a média entre a inicial e a final; é o mesmo que a área do trapézio sob a reta (a distância, porque velocidade × tempo dá distância), ((4 + 24) × 15)/2 = 210 m, dividida por 15 s.",
      "tipo": "calcular"
     },
     {
@@ -47,10 +47,10 @@
    "checagem": "Aceleração: (24 − 4)/15 = 4/3 m/s². Na metade do tempo, 7,5 s, a velocidade é 4 + 4/3 × 7,5 = 14 m/s.",
    "erradas": {
     "A": "7 não confere: em 15 s o automóvel andaria 105 m, e a área sob a reta dá 210 m.",
-    "B": "11 não confere: em 15 s o automóvel andaria 165 m, e a área sob a reta dá 210 m.",
+    "B": "11 não confere: daria 11 × 15 = 165 m em 15 s, e a área sob a reta dá 210 m. Chega perto quem esquece que a reta parte de 4 m/s: (0 + 24)/2 = 12 m/s.",
     "D": "18 não confere: em 15 s o automóvel andaria 270 m, e a área sob a reta dá 210 m."
    },
-   "armadilha": "Esquecer que a reta não parte da origem: a velocidade inicial é 4 m/s, não zero.",
+   "armadilha": "Esquecer que a reta não parte da origem e fazer (0 + 24)/2 = 12 m/s, perto da B (11): a velocidade em t = 0 é 4 m/s, e a média é (4 + 24)/2 = 14 m/s.",
    "alerta": "",
    "essencial": {
     "pede": "a velocidade média de 0 a 15 s",
@@ -85,7 +85,10 @@
    ],
    "data": "2026-11-11",
    "lote": "fis-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P93b85b11": {
   "n": "38",
@@ -118,37 +121,43 @@
    "passos": [
     {
      "faz": "Leia as forças na imagem II",
-     "conta": "x: 160 N para um lado, 40 N para o outro | y: 90 N",
-     "porque": "A vista de cima mostra cada força sobre um eixo.",
+     "conta": "eixo x: 160 N para a direita e 40 N para a esquerda | eixo y: 90 N para baixo",
+     "porque": "A imagem II mostra o carrinho visto de cima, com cada força sobre um eixo.",
      "tipo": "localizar"
     },
     {
-     "faz": "Some na direção x",
+     "faz": "Some no eixo x",
      "conta": "Rx = 160 − 40 = 120 N",
-     "porque": "As duas têm sentidos opostos: sobra a diferença, no sentido da maior.",
+     "porque": "Rx é a resultante (soma das forças) no eixo x. As duas forças têm sentidos contrários: uma desconta da outra.",
      "tipo": "calcular"
     },
     {
-     "faz": "Combine com a direção y",
-     "conta": "R² = 120² + 90² = 14 400 + 8 100 = 22 500 → R = 150 N",
-     "porque": "As partes x e y são perpendiculares. É o triângulo 3-4-5 multiplicado por 30.",
+     "faz": "Combine com o eixo y",
+     "conta": "R² = Rx² + Ry² → R² = 120² + 90² = 22 500 → R = √22 500 = 150 N",
+     "porque": "Ry são os 90 N do eixo y. Forças perpendiculares formam um triângulo retângulo, e a resultante R é a hipotenusa: use Pitágoras.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a aceleração",
-     "conta": "a = 150/100 = 1,5 m/s² → alternativa C",
-     "porque": "2ª lei de Newton, com a massa de 100 kg do recipiente.",
+     "faz": "Aplique a 2ª lei",
+     "conta": "R = m × a → a = R/m = 150/100 = 1,5 m/s²",
+     "porque": "2ª lei de Newton: resultante é massa vezes aceleração. O m que multiplicava passa dividindo. Os 100 kg estão no enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "a = 1,5 m/s²",
+     "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1,5",
    "checagem": "A resultante tem de ser maior que cada parte (120 N e 90 N) e menor que a soma delas (210 N): 150 N está nessa faixa, e 1,5 m/s² fica entre 1,2 e 2,1.",
    "erradas": {
-    "A": "2,9 sai de somar os três módulos, como se as forças tivessem a mesma direção e sentido: (40 + 90 + 160)/100 = 2,9.",
-    "B": "2,4 não confere: exigiria resultante de 240 N, maior que 120 + 90 = 210 N, o máximo possível com essas partes.",
-    "D": "1,3 não confere: exigiria resultante de 130 N; com partes de 120 N e 90 N perpendiculares, Pitágoras dá 150 N."
+    "A": "Quem marca A soma as três forças como números: (40 + 90 + 160)/100 = 2,9. Forças opostas se descontam, e as perpendiculares se juntam por Pitágoras.",
+    "B": "2,4 não confere: pediria 240 N, mais que o máximo possível, 120 + 90 = 210 N. O engano comum que chega perto é somar 120 e 90 direto: 210/100 = 2,1. São perpendiculares: use Pitágoras.",
+    "D": "Quem marca D soma só as duas forças menores e esquece a de 160 N: (40 + 90)/100 = 1,3. As três agem ao mesmo tempo."
    },
-   "armadilha": "Somar os módulos direto: forças em direções diferentes se somam como vetores.",
+   "armadilha": "Somar as três forças como números, 290/100 = 2,9, e marcar A. Força tem direção e sentido.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo da aceleração do recipiente.",
@@ -164,40 +173,36 @@
   ],
   "quadro": [
    {
-    "linha": "Rx = 160 − 40",
-    "nota": "sentidos opostos"
+    "linha": "eixo x: 160 N para a direita e 40 N para a esquerda",
+    "nota": "forças opostas"
    },
    {
-    "linha": "Rx = 120 N",
-    "nota": "resultante em x"
+    "linha": "eixo y: 90 N para baixo",
+    "nota": "perpendicular às outras"
    },
    {
-    "linha": "R² = 120² + 90²",
+    "linha": "Rx = 160 − 40 = 120 N",
+    "nota": "sentidos contrários"
+   },
+   {
+    "linha": "R² = Rx² + Ry²",
     "nota": "Pitágoras"
    },
    {
-    "linha": "R² = 14 400 + 8 100",
-    "nota": "eleva ao quadrado"
+    "linha": "R² = 120² + 90² = 22 500",
+    "nota": "quadrados somados"
    },
    {
-    "linha": "R² = 22 500",
-    "nota": "soma"
+    "linha": "R = √22 500 = 150 N",
+    "nota": "raiz quadrada"
    },
    {
-    "linha": "R = √22 500",
-    "nota": "raiz"
+    "linha": "R = m × a",
+    "nota": "2ª lei de Newton"
    },
    {
-    "linha": "R = 150 N",
-    "nota": "resultante"
-   },
-   {
-    "linha": "a = 150/100",
-    "nota": "resultante sobre massa"
-   },
-   {
-    "linha": "a = 1,5 m/s²",
-    "nota": "aceleração"
+    "linha": "a = R/m = 150/100 = 1,5 m/s²",
+    "nota": "resultante pela massa"
    }
   ],
   "visual": null,
@@ -210,7 +215,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0010"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pacaa656c": {
   "n": "39",
@@ -239,26 +247,26 @@
    "passos": [
     {
      "faz": "Calcule a energia no topo",
-     "conta": "30 × 10 × 2,0 = 600 J",
-     "porque": "Energia potencial em relação ao ponto mais baixo.",
+     "conta": "Ep = m × g × h → Ep = 30 × 10 × 2 → Ep = 600 J",
+     "porque": "No topo, considere a criança parada: só tem energia da altura (potencial), massa × gravidade × altura. Os valores vêm do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o que sobra",
-     "conta": "100% − 60% = 40% → 0,40 × 600 = 240 J",
-     "porque": "A perda é de 60%.",
+     "conta": "100% − 60% = 40% | 0,40 × 600 = 240 J",
+     "porque": "O enunciado diz que 60% se perde na descida: sobram 40%.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a velocidade",
-     "conta": "(30 × v²)/2 = 240 → v² = 16",
-     "porque": "A energia que sobra é toda cinética no ponto mais baixo.",
+     "faz": "Iguale à energia do movimento",
+     "conta": "Ec = (m × v²)/2 → 240 = (30 × v²)/2 → 240 = 15 × v²",
+     "porque": "No ponto mais baixo a altura é zero: o que sobrou é todo energia do movimento (cinética, Ec).",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "v = √16 = 4,0 m/s → alternativa A",
-     "porque": "É a velocidade no ponto mais baixo.",
+     "faz": "Isole v",
+     "conta": "v² = 240/15 → v² = 16 → v = 4 m/s",
+     "porque": "15 multiplica v²: passa dividindo. A raiz de 16 é 4. Alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -266,10 +274,10 @@
    "checagem": "Sem massa: v² = 0,40 × 2 × g × h = 0,40 × 2 × 10 × 2,0 = 16, e v = 4,0 m/s.",
    "erradas": {
     "B": "Quem marca B acha que 60% da energia sobra, mas 60% se perde. Com 360 J dos 600 J, v ao quadrado = 2 × 360/30 = 24, e v fica perto de 4,9 m/s, arredondado para 5,0. Sobram só 40%.",
-    "C": "7,0 não confere: daria energia cinética de (30 × 49)/2 = 735 J, mais que os 600 J do topo.",
-    "D": "8,0 não confere: daria energia cinética de (30 × 64)/2 = 960 J, mais que os 600 J do topo."
+    "C": "Quem marca C esquece a perda: com os 600 J, v² = 2 × 10 × 2 = 40 e v ≈ 6,3 m/s, mais perto de 7,0. Com 60% de perda, v² = 16 e v = 4,0 m/s.",
+    "D": "Quem marca D acha v² = 16 e divide por 2 em vez de tirar a raiz: 16/2 = 8. A raiz é o número que, vezes ele mesmo, dá 16: v = 4,0 m/s."
    },
-   "armadilha": "Usar os 60% como a energia que sobra: 60% é o que se perde.",
+   "armadilha": "Usar os 60% como a energia que sobra: isso dá v perto de 4,9 m/s e leva à alternativa B. 60% é o que se perde; sobram 40%.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade da criança no ponto mais baixo do escorrega.",
@@ -285,44 +293,20 @@
   ],
   "quadro": [
    {
-    "linha": "Ep = 30 × 10 × 2,0",
-    "nota": "m × g × h"
+    "linha": "Ep = m × g × h → Ep = 30 × 10 × 2 → Ep = 600 J",
+    "nota": "energia no início"
    },
    {
-    "linha": "Ep = 600 J",
-    "nota": "energia no topo"
+    "linha": "100% − 60% = 40% | 0,40 × 600 = 240 J",
+    "nota": "energia no fim"
    },
    {
-    "linha": "Ec = 0,40 × 600",
-    "nota": "sobram 40%"
-   },
-   {
-    "linha": "Ec = 240 J",
+    "linha": "Ec = (m × v²)/2 → 240 = (30 × v²)/2 → 240 = 15 × v²",
     "nota": "energia cinética"
    },
    {
-    "linha": "(30 × v²)/2 = 240",
-    "nota": "iguala à cinética"
-   },
-   {
-    "linha": "30 × v² = 480",
-    "nota": "multiplica por 2"
-   },
-   {
-    "linha": "v² = 480/30",
-    "nota": "divide por 30"
-   },
-   {
-    "linha": "v² = 16",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "v = √16",
-    "nota": "raiz"
-   },
-   {
-    "linha": "v = 4,0 m/s",
-    "nota": "velocidade no ponto mais baixo"
+    "linha": "v² = 240/15 → v² = 16 → v = 4 m/s",
+    "nota": "velocidade embaixo"
    }
   ],
   "visual": null,
@@ -335,7 +319,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0014"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4382cb72": {
   "n": "33",

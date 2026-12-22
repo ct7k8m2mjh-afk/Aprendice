@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Letra, MateriaId, Questao } from '../dados/tipos';
 import { avisoGabarito, ehQuestaoAprendice, numeroQuestao, origemGabarito } from '../dados/tipos';
 import { creditoProva } from '../logica/creditoProva';
 import { rotuloNumero, useNumeroDaProva } from '../logica/numeroProva';
 import { origemDoLink } from '../logica/origemLink';
 import { blocosDoParagrafo, juntaQuebrasDoPdf, perdeDestaque } from '../logica/transcricao';
+import { textoDoPrint } from '../logica/textoDoPrint';
 import { materiaDoCodigo } from '../logica/fracao';
 import { urlPrint } from '../dados/conteudo';
 import { Icone } from './Icone';
@@ -13,8 +14,9 @@ import { defineTelaCheia, useTelaCheia } from './telaCheia';
 const LETRAS: Letra[] = ['A', 'B', 'C', 'D', 'E'];
 
 /** Texto alternativo do print: o enunciado transcrito e as alternativas (princípio 1: o texto serve para acessibilidade e busca). */
-export function textoAlternativo(q: Questao) {
-  return [q.enun, ...LETRAS.filter((l) => q.alts[l]).map((l) => `${l}) ${q.alts[l]}`)].join('\n');
+export function textoAlternativo(q: Questao, comNumero = false) {
+  const enun = textoDoPrint(q.enun, { numero: q.n, comNumero, materia: materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub) });
+  return [enun, ...LETRAS.filter((l) => q.alts[l]).map((l) => `${l}) ${q.alts[l]}`)].join('\n');
 }
 
 /** Lupa: a imagem ampliada sobre um véu escuro (print da questão; figura da teoria, dono 23/11/2026, com `figura`). */
@@ -33,24 +35,31 @@ export function Lupa({ src, alt, aoFechar, figura = false, np }: { src: string; 
   );
 }
 
-/** Imagem do print. Fora dos simulados da prova inteira o número da questão some do print (dono, 07/12/2026):
- *  `np.cw`/`np.ch` cortam o cabeçalho do topo ("QUESTÃO 146"); `np.m` cobre só o número com o papel da página.
- *  A imagem original não muda (no simulado ela aparece inteira). */
+/** Imagem do print. Fora dos simulados da prova inteira o número da questão some do print (dono, 07/12/2026) e, com ele, os
+ *  traços da página da prova que sobraram na beira (varredura de 22/12/2026):
+ *  - `np.cw`/`np.ch` cortam o cabeçalho do topo ("QUESTÃO 146"); `np.pw`/`np.ph`, o traço do pé, que separava da seguinte;
+ *  - `np.m` cobre só o número com o papel da página; `np.e`/`np.d` cobrem o traço entre as colunas, nos lados.
+ *  A imagem original não muda (no simulado ela aparece inteira). `data-fora`: quanto da altura saiu, em fração da largura. */
 export function ImgPrint({ src, alt, np, lupa = false }: { src: string; alt: string; np?: Questao['np']; lupa?: boolean }) {
-  if (!np || (!np.m && !np.cw)) return <img src={src} alt={alt} />;
-  if (np.m) {
-    const [x0, y0, x1, y1] = np.m;
-    return (
-      <span className="np-caixa">
-        <img src={src} alt={alt} />
-        <i className="np-tampa" style={{ left: `${x0 * 100}%`, top: `${y0 * 100}%`, width: `${(x1 - x0) * 100}%`, height: `${(y1 - y0) * 100}%`, ...(np.f ? { background: np.f } : {}) }} aria-hidden />
-      </span>
-    );
-  }
-  // corte do topo: na tela a altura some de verdade (margem negativa em fração da largura); na lupa, recorte
-  return lupa
-    ? <img src={src} alt={alt} style={{ clipPath: `inset(${(np.ch || 0) * 100}% 0 0 0)` }} />
-    : <span className="np-corte"><img src={src} alt={alt} style={{ marginTop: `${-(np.cw || 0) * 100}%` }} /></span>;
+  if (!np || !(np.m || np.cw || np.pw || np.e || np.d)) return <img src={src} alt={alt} />;
+  const pct = (v = 0) => (v ? `${v * 100}%` : '0');
+  const corta = !!(np.cw || np.pw);
+  // na tela a altura some de verdade (margem negativa em fração da largura); na lupa, recorte
+  const estilo: CSSProperties | undefined = !corta ? undefined
+    : lupa ? { clipPath: `inset(${pct(np.ch)} 0 ${pct(np.ph)} 0)` } : { marginTop: pct(-(np.cw || 0)), marginBottom: pct(-(np.pw || 0)) };
+  const tampas: CSSProperties[] = [];
+  if (np.m) tampas.push({ left: pct(np.m[0]), top: pct(np.m[1]), width: pct(np.m[2] - np.m[0]), height: pct(np.m[3] - np.m[1]), ...(np.f ? { background: np.f } : {}) });
+  const lado = (v: NonNullable<typeof np.e>, onde: CSSProperties) => { const [l, y0, y1] = Array.isArray(v) ? v : [v, 0, 1]; tampas.push({ ...onde, top: pct(y0), width: pct(l), height: pct(y1 - y0) }); };
+  if (np.e) lado(np.e, { left: 0 });
+  if (np.d) lado(np.d, { right: 0 });
+  const caixa = (
+    <span className="np-caixa" style={estilo}>
+      <img src={src} alt={alt} data-fora={(np.cw || 0) + (np.pw || 0)} />
+      {tampas.map((t, i) => <i key={i} className="np-tampa" style={t} aria-hidden />)}
+    </span>
+  );
+  // respiro de 6 px onde o cabeçalho saiu: sem ele a 1ª linha encostava na beira e o canto redondo comia a ponta da letra
+  return corta && !lupa ? <span className={'np-corte' + (np.cw ? ' np-topo' : '')}>{caixa}</span> : caixa;
 }
 
 /** Texto com a marcação da transcrição: **negrito**, ~~itálico~~, __sublinhado__ e quebras de linha. */
@@ -98,7 +107,7 @@ function EnunciadoTexto({ q }: { q: Questao }) {
  *  - nunca passa de 1,3x o tamanho natural (1,05x quando a escala da letra foi medida): um print estreito não vira letra gigante;
  *  - senão fica na largura da coluna e a linha A–E + Confirmar fica presa ao pé da tela.
  *  A largura vai em --q-pw no cartão: o print fica centrado e a linha da resposta acompanha a largura dele. */
-/** Distância entre as linhas do texto do print, em pixels naturais (0 se não der para medir). Os prints vêm de fontes com
+/** Distância entre as linhas do texto do print, em pixels naturais (0 se não der para medir; -1 se a medida não é confiável). Os prints vêm de fontes com
  *  escalas muito diferentes (scan com ~28 px por linha, cadernos com ~10 px); com ela o print é mostrado numa escala em que
  *  a letra fica perto do mesmo tamanho em qualquer fonte. Mediana da distância entre os inícios de linhas escuras. */
 const PASSO = new Map<string, number>();
@@ -115,19 +124,28 @@ function passoDasLinhas(img: HTMLImageElement): number {
       if (cx) {
         cx.drawImage(img, 0, 0, W, H);
         const px = cx.getImageData(0, 0, W, H).data, minimo = Math.max(3, W * 0.012);
-        const inicios: number[] = [], alturas: number[] = [];
+        const inicios: number[] = [], alturas: number[] = [], faixas: [number, number][] = [];
         let naLinha = false, y0 = 0;
         for (let y = 0; y < H; y++) {
           let escuros = 0;
           for (let x = 0; x < W; x += 2) { const o = (y * W + x) * 4; if (px[o] * 0.299 + px[o + 1] * 0.587 + px[o + 2] * 0.114 < 150) escuros += 2; }
           if (escuros >= minimo && !naLinha) { naLinha = true; y0 = y; inicios.push(y); }
-          else if (escuros < minimo && naLinha) { naLinha = false; alturas.push(y - y0); }
+          else if (escuros < minimo && naLinha) { naLinha = false; alturas.push(y - y0); faixas.push([y0, y - y0]); }
         }
         if (inicios.length >= 4) {
           alturas.sort((a, b) => a - b);
           const hMed = alturas[alturas.length >> 1] || 1;
           const difs = inicios.slice(1).map((v, i) => v - inicios[i]).filter((v) => v > hMed * 1.05 && v < hMed * 2.6).sort((a, b) => a - b);
           if (difs.length >= 3) passo = (difs[difs.length >> 1] * nW) / W;
+          // letra que parece miúda pode ser só conta: expoente, índice e barra de fração contam como linha e encurtam a
+          // distância. Sem as faixas baixas, a medida tem de continuar perto; senão não vale
+          // (-1: a letra pode ser miúda mesmo, e o piso do print é maior; o teto volta a 1,3x)
+          if (passo && passo < 19) {
+            const teto = alturas[Math.floor(alturas.length * 0.75)] * 0.55, altas = faixas.filter((f) => f[1] >= teto);
+            const h2 = altas.map((f) => f[1]).sort((a, b) => a - b)[altas.length >> 1] || 1;
+            const d2 = altas.slice(1).map((f, i) => f[0] - altas[i][0]).filter((v) => v > h2 * 1.05 && v < h2 * 2.6).sort((a, b) => a - b);
+            if (passo < 8 || (d2.length >= 3 && (d2[d2.length >> 1] * nW) / W > passo * 1.15)) passo = -1;
+          }
         }
       }
     }
@@ -157,10 +175,10 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       respMax = Math.max(respMax, resp ? resp.offsetHeight : 0);
       const pe = pr.querySelector<HTMLElement>('.q-print-pe');
       const topo = pr.getBoundingClientRect().top + scrollY;
-      const baixo = (resp && !lado ? respMax + 14 : 0) + (pe ? pe.offsetHeight : 0) + (lado ? 24 : 8);
+      const baixo = (resp && !lado ? respMax + 14 : 0) + (pe ? pe.offsetHeight : 0) + (lado ? 24 : 8) + (pr.querySelector('.np-topo') ? 6 : 0);
       // largura "natural" na escala de letra comum (linha de ~25 px); com escala medida, o teto é 1,05x em vez de 1,3x
-      const passo = passoDasLinhas(img), esc = passo ? Math.max(0.55, Math.min(1.9, 25 / passo)) : 1;
-      const nw = img.naturalWidth * esc, ar = img.naturalWidth / img.naturalHeight;
+      const passo = passoDasLinhas(img), esc = passo > 0 ? Math.max(0.55, Math.min(1.9, 25 / passo)) : 1;
+      const nw = img.naturalWidth * esc, ar = 1 / Math.max(0.05, img.naturalHeight / img.naturalWidth - (Number(img.dataset.fora) || 0));   // sem o que foi cortado do topo e do pé (np)
       // questão em duas colunas sem rolagem da página (.q-fixa, dono 02/12/2026): o limite é o pé do cartão, não o da
       // tela, e o que vem depois do print no enunciado ("Ver em texto") também tem de caber
       const fixa = !lado && !!cartao.closest('.q-fixa');
@@ -170,10 +188,16 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       const cabe = (chao - topo - baixo) * ar, alvo = Math.min(col, (esc !== 1 ? 1.05 : 1.3) * nw);
       // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela, mas
       // nunca abaixo de 40% da escala de leitura (a letra continua do tamanho do texto do site) (letra ainda legível); só o que não cabe nem assim fica para rolar.
-      const piso = Math.min(alvo, (lado ? 0.3 : 0.4) * nw);
+      // letra sem medida confiável (22/12/2026): 50%, porque em 12 prints de letra miúda os 40% deixavam as linhas a 8 px
+      const piso = Math.min(alvo, (lado ? 0.3 : passo < 0 ? 0.5 : 0.4) * nw);
       const pw = Math.max(320, Math.round(Math.min(alvo, Math.max(piso, cabe))));
       if (pw >= col - 1) { tira(); return; }
       if (!atual || Math.abs(pw - atual) > 24) { atual = pw; cartao.style.setProperty('--q-pw', pw + 'px'); }   // sem tremer por poucos pixels
+      // cartão que só rola por causa do respiro do topo (print já na largura mínima): fica sem o respiro
+      if (fixa && pr.querySelector('.np-topo')) {
+        const rola = cartao.scrollHeight - cartao.clientHeight + (pr.classList.contains('sem-respiro') ? 6 : 0);
+        pr.classList.toggle('sem-respiro', rola > 0 && rola <= 6);
+      }
     };
     ajusta();
     img.addEventListener('load', ajusta);
@@ -221,10 +245,10 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
   const [prEl, setPrEl] = useState<HTMLDivElement | null>(null);
   useEffect(() => setOriginal(soNoPrint), [q.id, soNoPrint]);
   useLarguraPrint(prEl, src);
-  const alt = textoAlternativo(q);
   const aprendice = ehQuestaoAprendice(q);
-  // o número da questão dentro do print só aparece no simulado da prova inteira (dono, 07/12/2026)
+  // o número da questão dentro do print (e no texto dele) só aparece no simulado da prova inteira (dono, 07/12/2026)
   const comNumero = useNumeroDaProva();
+  const alt = useMemo(() => textoAlternativo(q, comNumero), [q, comNumero]);
   const npTela = comNumero ? undefined : q.np;
   // a linha da fonte embaixo do texto (sem print à vista); com o print, ela fica no pé dele
   const linhaTexto = !semFonte && !fonteEmBaixo && !aprendice ? <LinhaFonte q={q} /> : null;
@@ -269,7 +293,7 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
       {src && !q.transcricao && (
         <button className="q-ver-txt" onClick={() => setTxt(!txt)} aria-expanded={txt}><Icone nome="arquivo" tam={15} /> {txt ? 'Esconder texto' : 'Ver em texto'}</button>
       )}
-      {src && txt && <div className="q-texto" style={{ whiteSpace: 'pre-line' }}>{alt}</div>}
+      {src && txt && !q.transcricao && <div className="q-texto" style={{ whiteSpace: 'pre-line' }}>{alt}</div>}
       {lupa && src && <Lupa src={src} alt={alt} aoFechar={() => setLupa(false)} np={npTela} />}
     </div>
   );

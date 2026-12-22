@@ -1,5 +1,7 @@
 # Coordenação das sessões de resolução
 
+> Nota de 22/12/2026: registro da coordenação das resoluções, de 13/11 a 01/12/2026 (com acréscimos até 21/12), com seções de épocas diferentes que se contradizem. Para trabalhar hoje valem o `CLAUDE.md` e `docs/coordenacao/LEIA.md` (quem faz o quê, entrega e publicação). Não siga daqui sem conferir: ids de sessões, ambientes e tarefas agendadas (a "COORDENADORA ATUAL" é de 13/11, e o ambiente de "Abrir sessão" não existe na conta aberta em 20/11); o vigia com `git fetch` a cada 2 minutos; e a "Rodada da conferência (a cada 3 horas)", substituída por "RODADA (a cada despertar)". O "prompt da seção abaixo" para trocar de coordenadora não existe neste arquivo.
+
 Arquivo de passagem entre coordenadoras. Leia inteiro antes de agir. Atualize no fim de cada ação o que mudou.
 Sistema refeito em 13/11/2026 a pedido do dono (lote maior, nenhuma sessão parada, nada de pedir permissão,
 coordenação só ativa quando há tarefa, economizar o limite semanal melhorando o método).
@@ -50,14 +52,14 @@ MATÉRIAS DIVIDIDAS (19/11 17h29; 19h05 Português em 4 partes — partes.json):
 partes" do PROMPT-SESSAO-RESOLUCOES.md). A sessão sem --parte é a parte 1.
 1. `git pull -q --rebase --autostash origin app-prototipo-completo`.
 2. Caixa: `git log --since=<última rodada> --format=%h -- docs/resolucoes/caixa/` e ler só os blocos novos.
-   FIM → abrir a sessão nova da matéria (prompt-padrão). ACABOU → abrir Geografia no lugar. PENDENCIAS → anotar em
+   FIM → abrir a sessão nova da matéria (prompt-padrão). ACABOU → a vaga vai para outra matéria que ainda tenha questões (caixa/LEIA.md). PENDENCIAS → anotar em
    "Pendências a tratar" e tratar com UM agente (worktree próprio), não na conversa.
 3. Sessões vivas: `python3 ferramentas/resolucoes/vez.py <m>` para cada matéria da tabela. LIVRE com sessão marcada como
    trabalhando = a sessão caiu ou parou → abrir nova (a anterior: anotar para o dono arquivar).
 4. Publicação a cada 500 resolvidas a mais que publicacao.json: build em segundo plano (converte+tsc+vitest), verde →
    antes de publicar, ler o `git log` de app/src e app/public desde a última publicação de produção; se houver commit
    visual sem id de proposta aprovada, não publicar e escrever em docs/coordenacao-design/para-design.md; senão,
-   create_deployment (dados na seção Publicação) e ENCERRAR a vez; na rodada seguinte conferir a contagem no site e
+   create_deployment (dados no passo 5 da seção "Rodada da conferência") e ENCERRAR a vez; na rodada seguinte conferir a contagem no site e
    registrar.
 5. Painel: só a cada 1.000 resolvidas a mais (seção Painel); nesse momento ler também as respostas do dono (ArtifactData
    list `respostas`), cumprir e gravar o retorno.
@@ -199,6 +201,7 @@ sessão de Português: ler o AVISO PILOTO FÁBRICA e levar o resultado ao dono, 
 | Pendentes Inglês (prints) | — | ACABOU (19/11 ~20h15). |
 | Pendentes Bio/Quí/Mat/Fís | — | ACABOU (19/11 ~20h15). |
 | Pendentes Geo/His/FS | — | ACABOU (19/11 ~20h15). |
+
 "ANULAR" (53, docs/resolucoes/anular-para-o-dono.md): DONO 19/11 ~19h45 decidiu: vão ao site como "Questão indisponível" (print visível, sem responder nem corrigir; fora de treinos e simulados). Agente implementando; não reabrir.
 Caídas pelo limite em 13/11 (o dono pode arquivar): Mat session_01PveEKWKTewFDUJvA5Y5s91, Fís session_01PveEKXXFLhp4ro4vnf1rh7,
 Quí session_01PveEKZxREDvirT6VTx5nKy, Geo session_01PveEKaHNFQdko42Ddhy3XZ, Bio session_01PveEKaPh1PAjF3bRbuJ5fG, Por session_01PveEKY3G8XPW7thJLdH3jL.
@@ -228,6 +231,7 @@ Filosofia e Sociologia, História, "Resoluções ENEM e vestibular", Química 3)
 
 ## Pendências a tratar
 - Física (FIM 13/11 05h29): print P8de70adc (fim das linhas cortado, °F); P9615ec2a (UERR q44: conferir no caderno se é esta a questão 44 do gabarito; se for, resolver com C e alerta); texto P42642b2d (0,2 kg → 2,0 kg pelo print).
+
 Prints, reclassificações e gabaritos que chegaram das sessões e ainda não foram tratados. Restos de 13/11: gabaritos da
 UFRR (editais 93/25-CPV e 97/24-CPV; site deu 503) — Pdfed097c, P4e8b41b9, P523fcc4a, P802620a5, P1b018f21, Pdfefb95a,
 Pb2ea6273, Pdc6fdc40, P91b7dbde, P6e4b0c62, Pf34120b0; IME 2024 q36 (P1f92eb26) errata E a confirmar (resolução pronta em
@@ -251,7 +255,7 @@ pelo id). Questão que muda de matéria sai dos `pendentes` do registro antigo p
   Português P73a24ac0→B05.4, P7b12298d→B12.5, Pd8a099e2→S04.1, P2e17d217→S07.2 (P82bbfc0a já em outra-materia.json).
   UECE: Ped354672→B08.5, P46105cc7 e P6f6cf8da→B03.3, P4a88f3b0→B07.2, P77bfc70e→S04.4.
   Prints refeitos: P8a7424bc, P2d41428f (transcrição retirada: tem fórmula), P039ae129.
-- O "~~texto~~" na entrada das sessões é a marcação de ITÁLICO do site (QuestaoCartao.tsx a mostra em itálico; regra
+- O "`~~texto~~`" na entrada das sessões é a marcação de ITÁLICO do site (QuestaoCartao.tsx a mostra em itálico; regra
   já no PROMPT-SESSAO-RESOLUCOES.md). Não há erro de extração: Pa582852a, Pd28a6e90, P1daa8136, Pff5a68fe, P0bf82481,
   P2ea30ef7 e Pa2383034 estão certos no site.
 - UFRR 2025/2026: links do gabarito oficial pós-recursos achados (editais 97/24 e 93/25, anotados na `nota` das provas),
@@ -267,13 +271,13 @@ tratar cada mensagem. Na rodada, ler também a caixa.
 1. `git pull --rebase --autostash origin app-prototipo-completo`.
 2. Contar os lotes de cada sessão (commits com o id dela: `git log --since=<criação> --format=%b | grep -c <id>`).
    Lote começado não se interrompe (dono, 13/11): a sessão só para quando termina os lotes que já abriu. Por isso o
-   limite vem no prompt (gravados + abertos < 10 para abrir outro). Na rodada, quem tiver gravados + abertos >= 10 (ou
+   limite vem no prompt (4 lotes de 50 por sessão; dono, 19/11). Na rodada, quem já tiver 4 lotes entre gravados e abertos (ou
    contexto > 40%): a sessão para sozinha ao gravar o 4º lote (passo 9 do PROMPT-SESSAO-RESOLUCOES) e escreve FIM na caixa.
    Não esperar a sessão pedir (dono, 13/11: Física chegou a 21 lotes sem troca).
    Para cada sessão trabalhando: get_session. Parada com matéria ainda por fazer → abrir sessão nova com o prompt-padrão (nunca
    send_message; ver 'Como trabalha'). Falha por limite
    ou créditos → anotar em docs/resolucoes/conferencia.md e avisar o dono uma vez. Pedido de aprovação sem resposta →
-   avisar o dono uma vez. Pediu TROCA → abrir a sessão nova (acima).
+   avisar o dono uma vez. FIM na caixa → abrir a sessão nova (acima).
 3. Prints: questões pendentes por print (docs/resolucoes/lotes-<m>.md) que não estejam em docs/provas/prints-refeitos.md
    → `python3 ferramentas/ingestao/refaz_print.py <prova> <n> ... --previa`, conferir a imagem, gravar, commit, avisar a
    sessão da matéria.
@@ -314,7 +318,7 @@ depois `python3 ferramentas/resolucoes/painel_falta.py` e publique docs/resoluco
 `url` = o link acima, de outra conversa; read antes).
 
 ## Publicação
-ATUAL: ver "Estado 20/11 22h UTC" acima e publicacao.json (no ar: dpl_Ho7ikk..., 62c4b05e). O texto abaixo é antigo.
+ATUAL: ver docs/resolucoes/publicacao.json (`ultima` e o fim de `historico`). O texto abaixo é antigo.
 Disparada 20/11 02h14 (pedido do dono): dpl_AX9c2qaAryjD2UwyHYL8SNSukrX4 (commit dd870bf8, 874 testes verdes, 26.549 local; inclui fundo, indisponível, pacotes A–D, classificação). Conferir no site e registrar. Falta ainda: privacidade do perfil (F1), F2, F3 → publicar de novo.
 Última no ar: dpl_HVBmf5cTNEmUBmpDrfzbnPijjmF8 (commit 178ab0a4, 19/11 20h33, conferido no site 20h24): 26.300 resoluções. Próxima: com o 'Questão indisponível' (depois da 2ª revisão visual) e/ou quando a fábrica de Português acabar.
 Contagem: `com_resolucao` de https://aprendice.vercel.app/conteudo/relatorio.json (ou do relatório local do converte).
@@ -327,10 +331,12 @@ Sessões (3 de trabalho + coordenação):
 - SR-1 session_01Tq253YUmxRPmEZ2FtgkVRH: mat → fis → fs
 - SR-2 session_01Tq253WeYmtSmdQzbwAuQSt: bio → qui → geo
 - SR-3 session_01Tq253Y1YcZkNgdHHM8CNt3: por → his → ing
+
 Andamento por matéria em docs/revisao-site/super-revisao/<m>.md ("CONTINUAR DE:"). Sessão que parar: abrir outra
 com o mesmo prompt (retoma pelo <m>.md). Publicar no ar ao fim de cada matéria.
 Painel de decisões do dono (com campo para ele responder): https://claude.ai/artifact/Ti1PkT4uARbRh3h8y2BPqs
 (ler com ArtifactData, coleção "decisoes"; ao aplicar, gravar lido:true e resposta).
+
 - PENDENTE DA COORDENAÇÃO (SR-3, 23/11): questão de texto compartilhado aparece SEM o texto-base (Pa65cc39c PUC-Campinas 2027 q2, P65667e3b UFT 2024 q14, P7ee3116 Fatec 2019). Varredura em todas as matérias + refazer print (ferramentas/ingestao/refaz_print.py). Detalhes em super-revisao/por.md (papel "dados").
 - Decisões do dono no painel (23/11): itens 1, 4, 8, 9, 10 sim (agente aplicando); 11 nada a fazer; 3 = São Camilo fica com questão e resposta (nenhuma sai); 2, 5, 6, 7 sem resposta.
 
@@ -339,7 +345,7 @@ Painel de decisões do dono (com campo para ele responder): https://claude.ai/ar
 Uma sessão só para o dono pedir correções visuais, de escrita e de design: prompt `docs/resolucoes/PROMPT-SESSAO-ATELIE.md`,
 registro `docs/revisao-site/atelie/REGISTRO.md`. Conta como uma das 4 sessões. De 27/11 a 09/12 houve uma sessão Ateliê. Desde
 09/12 as correções visuais são da Coordenação de design (`docs/coordenacao-design/`), e o que muda pixel só vai ao ar com o
-Sim do dono na página de aprovação.
+Sim do dono na página de aprovação. Desde 21/12 (dono): problema visual sem sessão responsável identificada vai para a sessão "Ateliê — correções visuais", que corrige e leva à página de aprovação.
 
 ### Pedidos do dono vindos do Ateliê
 (o Ateliê escreve aqui o que é da coordenação: resoluções, gabaritos, classificação, provas)

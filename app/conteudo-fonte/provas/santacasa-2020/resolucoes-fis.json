@@ -154,32 +154,32 @@
    "passos": [
     {
      "faz": "Decomponha a velocidade",
-     "conta": "v₀x = 10 × 0,60 = 6 m/s | v₀y = 10 × 0,80 = 8 m/s",
-     "porque": "Componentes horizontal e vertical.",
+     "conta": "v₀x = v₀ × cos θ | v₀x = 10 × 0,60 → v₀x = 6 m/s | v₀y = v₀ × sen θ | v₀y = 10 × 0,80 → v₀y = 8 m/s",
+     "porque": "A velocidade inclinada equivale a uma horizontal (junto ao ângulo: cosseno) e uma vertical (oposta ao ângulo: seno). Os valores vêm do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a equação vertical",
-     "conta": "−4 = 8t − 5t² → 5t² − 8t − 4 = 0",
-     "porque": "A pedra termina 4 m abaixo do ponto de saída.",
+     "conta": "y = v₀y × t − (g × t²)/2 | −4 = 8 × t − (10 × t²)/2 → −4 = 8 × t − 5 × t² → 5 × t² − 8 × t − 4 = 0",
+     "porque": "y é a altura em relação à mão: o que a velocidade faz subir, v₀y × t, menos o que a gravidade faz cair, (g × t²)/2, com g = 10 m/s². Na água, y = −4 m, porque o lago fica 4,0 m abaixo da mão.",
      "tipo": "localizar"
     },
     {
      "faz": "Resolva",
-     "conta": "t = (8 + √(64 + 80))/10 = (8 + 12)/10 = 2 s",
-     "porque": "Só a raiz positiva serve.",
+     "conta": "t = (−b + √(b² − 4 × a × c))/(2 × a) | t = (8 + √(64 + 80))/10 → t = (8 + 12)/10 → t = 2 s",
+     "porque": "É uma equação do 2º grau: usa-se Bhaskara, com a = 5, b = −8 e c = −4 (−b = 8). A outra raiz, com o sinal menos, dá tempo negativo e não serve.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule D",
-     "conta": "D = 6 × 2 = 12,0 m",
-     "porque": "Movimento uniforme na horizontal.",
+     "conta": "D = v₀x × t | D = 6 × 2 → D = 12,0 m",
+     "porque": "Na horizontal nenhuma força age: a pedra avança a 6 m/s constantes durante os 2 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "12,0 m → alternativa D",
-     "porque": "Deslocamento horizontal.",
+     "conta": "12,0 m",
+     "porque": "É o deslocamento horizontal até a água: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -187,11 +187,11 @@
    "checagem": "Por etapas: a pedra sobe por 8/10 = 0,8 s e ganha 8²/20 = 3,2 m; cai então de 7,2 m, o que leva √(2 × 7,2/10) = 1,2 s. Total: 2 s; D = 6 × 2 = 12 m.",
    "erradas": {
     "A": "9,6 m é o alcance até voltar à altura da mão (6 × 1,6 s): falta o trecho em que a pedra desce os 4,0 m até a água.",
-    "B": "11,4 m pediria tempo de voo de 1,9 s, e nesse instante a pedra ainda está 8 × 1,9 − 5 × 1,9² ≈ −2,9 m, acima da água.",
-    "C": "9,0 m pediria tempo de voo de 1,5 s, e nesse instante a pedra ainda está acima do ponto de lançamento.",
-    "E": "13,6 m pediria tempo de voo de cerca de 2,27 s, e a pedra chega à água em 2 s."
+    "B": "Não confere: 11,4/6 = 1,9 s, e nesse instante a pedra está cerca de 2,9 m abaixo da mão, ainda no ar. Chega perto quem para a conta antes de ela descer os 4,0 m.",
+    "C": "Sai de tratar o lançamento como horizontal: cair 4,0 m do repouso leva √((2 × 4,0)/10) ≈ 0,9 s, e 10 × 0,9 = 9,0 m. A pedra foi lançada para cima e avança só a 6 m/s.",
+    "E": "Sai de somar a altura ao alcance: 9,6 + 4,0 = 13,6 m. Os 4,0 m são na vertical; o que eles acrescentam é tempo de queda, 0,4 s, ou seja, 6 × 0,4 = 2,4 m."
    },
-   "armadilha": "A pedra não cai no mesmo nível de onde saiu: a fórmula do alcance em terreno plano dá só 9,6 m.",
+   "armadilha": "Marcar A: usar só o tempo de subir e voltar à altura da mão, 1,6 s, que dá 9,6 m. A pedra ainda desce 4,0 m até a água.",
    "alerta": "",
    "essencial": {
     "pede": "O deslocamento horizontal até a pedra atingir o lago.",
@@ -207,36 +207,44 @@
   ],
   "quadro": [
    {
-    "linha": "v₀x = 10 × 0,60 = 6 m/s",
-    "nota": "componente horizontal"
+    "linha": "v₀x = v₀ × cos θ",
+    "nota": "parte horizontal: cosseno"
    },
    {
-    "linha": "v₀y = 10 × 0,80 = 8 m/s",
-    "nota": "componente vertical"
+    "linha": "v₀x = 10 × 0,60 → v₀x = 6 m/s",
+    "nota": "não muda no voo"
    },
    {
-    "linha": "−4 = 8t − 5t²",
-    "nota": "equação vertical"
+    "linha": "v₀y = v₀ × sen θ",
+    "nota": "parte vertical: seno"
    },
    {
-    "linha": "5t² − 8t − 4 = 0",
-    "nota": "passa tudo para um lado"
+    "linha": "v₀y = 10 × 0,80 → v₀y = 8 m/s",
+    "nota": "na saída"
    },
    {
-    "linha": "t = (8 + √(64 + 80))/10",
+    "linha": "y = v₀y × t − (g × t²)/2",
+    "nota": "subida menos queda"
+   },
+   {
+    "linha": "−4 = 8 × t − (10 × t²)/2 → −4 = 8 × t − 5 × t² → 5 × t² − 8 × t − 4 = 0",
+    "nota": "na água, y = −4 m"
+   },
+   {
+    "linha": "t = (−b + √(b² − 4 × a × c))/(2 × a)",
     "nota": "Bhaskara"
    },
    {
-    "linha": "t = (8 + 12)/10",
-    "nota": "√144 = 12"
+    "linha": "t = (8 + √(64 + 80))/10 → t = (8 + 12)/10 → t = 2 s",
+    "nota": "só a raiz positiva serve"
    },
    {
-    "linha": "t = 2 s",
-    "nota": "tempo de voo"
+    "linha": "D = v₀x × t",
+    "nota": "constante na horizontal"
    },
    {
-    "linha": "D = 6 × 2 = 12,0 m",
-    "nota": "movimento uniforme"
+    "linha": "D = 6 × 2 → D = 12,0 m",
+    "nota": "deslocamento até a água"
    }
   ],
   "visual": null,
@@ -249,7 +257,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pad8771b7": {
   "n": "61",
@@ -281,33 +292,39 @@
    "pista": "A cada volta, a roda de 27 cm avança mais ou menos que a de 30 cm? Em que proporção?",
    "passos": [
     {
-     "faz": "Monte a proporção",
-     "conta": "v(real)/90 = 27/30",
-     "porque": "Mesma frequência de rotação.",
+     "faz": "Escreva a velocidade pela roda",
+     "conta": "v = 2π × R × f",
+     "porque": "A cada volta, o carro avança o contorno da roda, 2π × R, em que R é o raio. Com f voltas por tempo, essa é a velocidade v. O velocímetro conta f e faz a conta com R = 30 cm.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule",
-     "conta": "v(real) = 90 × 0,9 = 81 km/h",
-     "porque": "27/30 = 0,9.",
+     "faz": "Compare a velocidade real com a do painel",
+     "conta": "v(real)/v(painel) = (2π × 27 × f)/(2π × 30 × f) = 27/30 = 0,9",
+     "porque": "As rodas do carro têm 27 cm, mas o painel usa 30 cm. A contagem f é a mesma nas duas contas: 2π e f se cancelam e sobra a razão dos raios.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Calcule a velocidade real",
+     "conta": "v(real)/90 = 0,9 → v(real) = 90 × 0,9 = 81 km/h",
+     "porque": "O painel indica 90 km/h, do enunciado. O 90 que divide passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "81 km/h → alternativa C",
-     "porque": "Velocidade real do automóvel.",
+     "conta": "81 km/h, menos que o indicado",
+     "porque": "A roda menor avança menos a cada volta. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 81 km/h.",
    "checagem": "Pela distância por volta: a roda calibrada avança 2π × 0,30 m por volta e a real, 2π × 0,27 m: 10% a menos. A velocidade real é 10% menor que a indicada: 90 − 9 = 81 km/h.",
    "erradas": {
-    "A": "93 é 90 + 3: soma a diferença dos raios em centímetros, que não tem relação com km/h.",
-    "B": "87 é 90 − 3: subtrai a diferença dos raios em centímetros; a relação é de proporção, não de diferença.",
-    "D": "99 é 90 × 1,1: aumenta 10% em vez de diminuir; roda menor avança menos.",
-    "E": "72 é 90 × 0,8: diminui 20%, e o raio é só 10% menor."
+    "A": "Quem marca A soma a diferença dos raios à velocidade: 30 − 27 = 3 e 90 + 3 = 93. Centímetros não se somam a km/h: a relação é de proporção.",
+    "B": "Quem marca B percebe que o carro anda mais devagar, mas tira a diferença dos raios: 90 − 3 = 87. O raio é 10% menor, e a velocidade também: 90 − 9 = 81.",
+    "D": "Quem marca D pensa que a roda menor gira mais e deixa o carro mais rápido: aumenta 10%, 90 + 9 = 99. As voltas contadas são as mesmas, e cada uma avança menos.",
+    "E": "Quem marca E desconta os 10% duas vezes: 90 − 9 − 9 = 72. O raio é 10% menor, e a velocidade cai só 10%."
    },
-   "armadilha": "Roda menor dá mais voltas para a mesma distância: com a mesma contagem de voltas, o carro está mais lento do que o painel mostra.",
+   "armadilha": "Pensar que roda menor deixa o carro mais rápido, somar 10% e marcar D, 99 km/h. Com a mesma contagem de voltas, ela avança menos.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade real do automóvel.",
@@ -323,20 +340,20 @@
   ],
   "quadro": [
    {
-    "linha": "v(real)/90 = 27/30",
-    "nota": "mesma frequência"
+    "linha": "v = 2π × R × f",
+    "nota": "avanço por volta vezes voltas por tempo"
    },
    {
-    "linha": "v(real) = 90 × 27/30",
-    "nota": "isola v(real)"
+    "linha": "v(real)/v(painel) = (2π × 27 × f)/(2π × 30 × f) = 27/30 = 0,9",
+    "nota": "mesma contagem de voltas"
    },
    {
-    "linha": "v(real) = 90 × 0,9",
-    "nota": "27/30 = 0,9"
+    "linha": "v(real)/90 = 0,9 → v(real) = 90 × 0,9 = 81 km/h",
+    "nota": "isola a velocidade real"
    },
    {
-    "linha": "v(real) = 81 km/h",
-    "nota": "velocidade real"
+    "linha": "81 km/h, menos que o indicado",
+    "nota": "roda menor avança menos"
    }
   ],
   "visual": null,
@@ -349,7 +366,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd8ba4e2d": {
   "n": "63",
@@ -387,38 +407,32 @@
    "passos": [
     {
      "faz": "Ache a normal",
-     "conta": "N = m × 2,0",
-     "porque": "Única força horizontal sobre o quadro.",
+     "conta": "N = m × ah → N = m × 2,0",
+     "porque": "N, a normal, é a força da parede no quadro. A parede empurra o quadro para a frente, junto com o trem: N é horizontal. 2ª lei de Newton: força = massa × aceleração.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o atrito",
-     "conta": "0,3 × 2,0 × m = 0,6 × m",
-     "porque": "Atrito dinâmico, para cima.",
+     "conta": "Fat = μ × N → Fat = 0,3 × m × 2,0 → Fat = 0,6 × m",
+     "porque": "O atrito é o coeficiente de atrito, μ = 0,3, vezes a normal. O quadro desliza para baixo, então o atrito aponta para cima. A massa m não foi dada: deixe a letra.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a segunda lei na vertical",
-     "conta": "m × a = m × 10 − 0,6 × m → a = 9,4 m/s²",
-     "porque": "A massa cancela.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "9,4 m/s² → alternativa B",
-     "porque": "Aceleração vertical do quadro.",
+     "faz": "Use a 2ª lei na vertical",
+     "conta": "m × g − Fat = m × a → m × 10 − 0,6 × m = m × a → 10 − 0,6 = a → a = 9,4 m/s²",
+     "porque": "Na vertical, o peso, m × g, puxa para baixo e o atrito segura. A massa está em todos os termos: cancela. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — 9,4 m/s2.",
+   "resposta": "Alternativa B — 9,4 m/s².",
    "checagem": "Com um quadro de 1 kg: normal de 2 N, atrito de 0,6 N, peso de 10 N. Resultante vertical: 9,4 N para baixo; aceleração 9,4 m/s². Um pouco menor que g, porque o atrito freia a queda.",
    "erradas": {
-    "A": "6,8 m/s² pediria um atrito de 3,2 N por kg, e ele vale 0,6 N por kg.",
-    "C": "4,0 m/s² pediria um atrito de 6 N por kg: dez vezes o valor certo, 0,6 N por kg.",
-    "D": "9,8 m/s² é o valor usual de g; aqui g = 10 m/s², e o atrito desconta 0,6 m/s².",
-    "E": "12 m/s² é 10 + 2: soma a aceleração horizontal do vagão à gravidade, mas elas são perpendiculares, e a queda não pode superar g."
+    "A": "Quem marca A usa a normal igual ao peso: o atrito tiraria 0,3 × 10 = 3 m/s² e sobrariam 7 m/s², perto de 6,8. A normal é a força da parede, m × 2,0, e o atrito tira só 0,6 m/s².",
+    "C": "Quem marca C multiplica por g a mais no atrito: 0,3 × 2,0 × 10 = 6, e 10 − 6 = 4,0. A normal já é m × 2,0: o atrito tira só 0,3 × 2,0 = 0,6 m/s².",
+    "D": "Quem marca D pensa em queda livre e usa o g de sempre, 9,8 m/s². Aqui o enunciado dá g = 10 m/s², e a parede ainda segura com atrito, que tira 0,6 m/s².",
+    "E": "Quem marca E soma as duas acelerações: 10 + 2 = 12. Elas são perpendiculares, e o atrito segura o quadro: ele cai com menos que g, não com mais."
    },
-   "armadilha": "A normal aqui não é o peso: é a força horizontal que a parede faz para acelerar o quadro, m × ah.",
+   "armadilha": "Usar a normal igual ao peso: o atrito tiraria 0,3 × 10 = 3 m/s², sobrariam 7, e isso leva à A. Na parede, a normal é horizontal: m × 2,0.",
    "alerta": "",
    "essencial": {
     "pede": "A aceleração vertical do quadro enquanto desliza.",
@@ -434,24 +448,36 @@
   ],
   "quadro": [
    {
+    "linha": "N = m × ah",
+    "nota": "2ª lei na horizontal"
+   },
+   {
     "linha": "N = m × 2,0",
-    "nota": "normal horizontal"
+    "nota": "ah do enunciado"
    },
    {
-    "linha": "fat = 0,3 × 2,0 × m",
-    "nota": "μ × N"
+    "linha": "Fat = μ × N",
+    "nota": "força de atrito"
    },
    {
-    "linha": "fat = 0,6 × m",
-    "nota": "atrito para cima"
+    "linha": "Fat = 0,3 × m × 2,0",
+    "nota": "μ do enunciado"
    },
    {
-    "linha": "m × a = m × 10 − 0,6 × m",
-    "nota": "2ª lei na vertical"
+    "linha": "Fat = 0,6 × m",
+    "nota": "para cima"
    },
    {
-    "linha": "a = 10 − 0,6",
-    "nota": "cancela m"
+    "linha": "m × g − Fat = m × a",
+    "nota": "peso menos atrito"
+   },
+   {
+    "linha": "m × 10 − 0,6 × m = m × a",
+    "nota": "troca g e Fat"
+   },
+   {
+    "linha": "10 − 0,6 = a",
+    "nota": "m cancela"
    },
    {
     "linha": "a = 9,4 m/s²",
@@ -468,7 +494,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pf2c6d1ad": {
   "n": "64",
@@ -504,27 +534,27 @@
    "pista": "Calcule a velocidade com que a esfera chega ao solo e a velocidade com que ela sai dele.",
    "passos": [
     {
+     "faz": "Ligue altura e velocidade",
+     "conta": "m × g × h = (m × v²)/2 → v² = 2 × g × h → v = √(2 × g × h)",
+     "porque": "Sem resistência do ar, a energia da altura (m × g × h, com h a altura e g a gravidade) vira energia do movimento ((m × v²)/2). A massa cancela, e a raiz deixa a velocidade sozinha.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Calcule a velocidade de chegada",
-     "conta": "v₁ = √(2 × 10 × 1,25) = √25 = 5 m/s (para baixo)",
-     "porque": "Queda a partir do repouso, sem resistência do ar.",
+     "conta": "v₁ = √(2 × 10 × 1,25) → v₁ = √25 → v₁ = 5 m/s",
+     "porque": "A esfera cai de 1,25 m, com g = 10 m/s², valores do enunciado. Ela chega ao solo para baixo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a velocidade de saída",
-     "conta": "v₂ = √(2 × 10 × 0,80) = √16 = 4 m/s (para cima)",
-     "porque": "Ela sobe até 0,80 m, então saiu do solo com a velocidade que leva até essa altura.",
+     "conta": "v₂ = √(2 × 10 × 0,80) → v₂ = √16 → v₂ = 4 m/s",
+     "porque": "A mesma relação vale na subida: ela sai do solo com a velocidade que a leva até 0,80 m. Agora para cima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a variação da quantidade de movimento",
-     "conta": "I = 0,010 × (+4) − 0,010 × (−5) = 0,04 + 0,05 = 0,09 N · s",
-     "porque": "Com o sentido para cima positivo, a velocidade de chegada é negativa; trocar de sentido soma os módulos. A massa é 10 g = 0,010 kg.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "|I| = 0,09 N · s",
-     "porque": "É a alternativa E.",
+     "faz": "Calcule o impulso",
+     "conta": "I = m × v₂ − m × (−v₁) → I = 0,010 × 4 + 0,010 × 5 → I = 0,04 + 0,05 → I = 0,09 N·s",
+     "porque": "O impulso (I) é a variação da quantidade de movimento (massa vezes velocidade): final menos inicial. Com o sentido para cima positivo, a chegada é −5 m/s, e menos com menos soma. A massa é 10/1000 = 0,010 kg. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -534,9 +564,9 @@
     "A": "Sai de considerar só a chegada: 0,010 × 5 = 0,05 N · s. O solo também precisa lançar a esfera para cima.",
     "B": "Sai de considerar só a saída: 0,010 × 4 = 0,04 N · s. Faltou anular primeiro a quantidade de movimento de chegada.",
     "C": "0,07 N · s não confere: nem a soma (0,09) nem a diferença (0,01) das quantidades de movimento 0,05 e 0,04 dá esse valor.",
-    "D": "Quem marca D usa só a altura perdida: v = raiz(2 x 10 x 0,45) = 3 m/s, e I = 0,010 x 3 = 0,03 N · s. A velocidade troca de sentido no choque: some 0,05 e 0,04."
+    "D": "Quem marca D usa só a altura perdida, 1,25 − 0,80 = 0,45 m: v = √(2 × 10 × 0,45) = 3 m/s e I = 0,010 × 3 = 0,03 N·s. A velocidade troca de sentido no choque: some 0,05 e 0,04."
    },
-   "armadilha": "Subtrair os módulos (0,05 − 0,04) como se as velocidades tivessem o mesmo sentido: a esfera inverte o sentido, e os módulos se somam.",
+   "armadilha": "Usar só a chegada, 0,010 × 5 = 0,05, leva à alternativa A. O solo para a esfera (0,05) e ainda a lança para cima (0,04): os dois se somam.",
    "alerta": "",
    "essencial": {
     "pede": "O impulso que o solo dá numa esfera que cai de 1,25 m e volta a 0,80 m.",
@@ -552,20 +582,24 @@
   ],
   "quadro": [
    {
-    "linha": "v₁ = √(2 × 10 × 1,25) = 5 m/s",
+    "linha": "v = √(2 × g × h)",
+    "nota": "energia da altura vira movimento"
+   },
+   {
+    "linha": "v₁ = 5 m/s",
     "nota": "chegada, para baixo"
    },
    {
-    "linha": "v₂ = √(2 × 10 × 0,80) = 4 m/s",
+    "linha": "v₂ = 4 m/s",
     "nota": "saída, para cima"
    },
    {
-    "linha": "I = 0,010 × 4 − 0,010 × (−5)",
-    "nota": "Q final − Q inicial"
+    "linha": "I = 0,04 + 0,05",
+    "nota": "sentidos opostos somam"
    },
    {
-    "linha": "I = 0,04 + 0,05 = 0,09 N · s",
-    "nota": "módulos somam"
+    "linha": "I = 0,09 N·s",
+    "nota": "impulso"
    }
   ],
   "visual": null,
@@ -578,7 +612,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf099f249": {
   "n": "65",

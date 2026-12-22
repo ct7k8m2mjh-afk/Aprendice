@@ -9,8 +9,8 @@ Decisão do dono em 02/11/2026. Questões copiadas de sites didáticos não pode
 | Origem | Prova publicada por uma banca | Escrita pela fábrica (API) |
 | Como aparece | Print fiel da questão original (questão só de texto: texto copiado da prova oficial, CLAUDE.md princípio 1) | Texto e figura próprios, no visual do site |
 | Selo | Banca, ano e número (ex.: "Fuvest 2023 · Q12") | "Questão Aprendice"; nunca nome de banca. Pode dizer "tema que caiu na Fuvest 2023" |
-| Gabarito | Só o publicado (oficial ou resolução reconhecida) | Duas resoluções independentes que concordam, mais as contas conferidas por código |
-| Simulado (prova inteira por instituição e ano) | Sim | Não |
+| Gabarito | O publicado (oficial ou resolução reconhecida); sem ele, o gabarito do Aprendice: dois especialistas, às cegas, na mesma letra, com aviso ao aluno (CLAUDE.md, princípio 2; dono, 11/11/2026) | Duas resoluções independentes que concordam, mais as contas conferidas por código |
+| Simulado (prova inteira por instituição e ano, ou por conteúdo) | Sim | Não |
 | Níveis (Treine sua evolução), treino geral, revisão | Sim | Sim |
 
 ## Escopo da troca (banco em 02/11/2026)
@@ -30,7 +30,7 @@ Por site: Brasil Escola 587, Mundo Educação 197 (os dois são da mesma empresa
 ## Situação (comando 21, 06/11/2026)
 
 - As 788 questões de site **saíram do site**: o conversor (`app/scripts/converte.py`) não as leva ao banco; continuam só em `app-atual/`.
-- Triagem feita (`app/scripts/triagem_site.py` → `docs/provas/triagem-questoes-site.json` e `.md`): 9 viraram questão de prova (já no site, no mesmo conteúdo), 45 têm prova oficial a baixar, 734 esperam Questão Aprendice. A contagem por conteúdo está no `.md`.
+- Triagem feita (`app/scripts/triagem_site.py` → `docs/provas/triagem-questoes-site.json` e `.md`): 16 viraram questão de prova (já no site), 28 têm prova oficial a baixar, 744 esperam Questão Aprendice (números atuais do `.md`; em 06/11 eram 9, 45 e 734). A contagem por conteúdo está no `.md`.
 - Progresso do aluno: migração v3 em `app/src/estado/migracao.ts` (tabela gerada `app/src/dados/questoesRetiradas.ts`). Com questão de prova equivalente, o histórico vai para ela; sem equivalente, fica no id antigo e continua contando no desempenho e na revisão do conteúdo. Quando a Questão Aprendice chegar, a tabela ganha o destino e o mesmo passo leva o histórico.
 - Duplicatas entre o banco antigo e as provas: fica o id antigo, mas o que aparece (print, texto, número, link) é o da prova oficial.
 
@@ -43,14 +43,14 @@ Por site: Brasil Escola 587, Mundo Educação 197 (os dois são da mesma empresa
    - O gerador recebe só o conceito, o conteúdo, a dificuldade e o estilo da prova-alvo (do raio-x). **Ele não recebe o texto da questão do site**, para não sair uma paráfrase.
    - A questão nova tem contexto, números, texto e alternativas próprios.
 3. **Distratores com origem.** Cada alternativa errada nasce de um erro típico do aluno, que vai para o campo `erradas` da resolução (princípio "Errar ensina").
-4. **Resolução** no mesmo formato de `res/<sub>.json`, mostrada na correção em 4 blocos e com resolução animada (CLAUDE.md, "Como o site ensina").
+4. **Resolução** no mesmo formato de `res/<sub>.json`, mostrada na correção em 4 blocos, com resolução animada em Biologia, Química, Matemática e Física e resolução em texto nas demais matérias (CLAUDE.md, "Como o site ensina").
 5. **Revisão em lentes.**
    - Lente A resolve sem ver o gabarito.
    - Lente B resolve sem ver nem a A nem o gabarito.
    - As duas e o gabarito precisam bater. Contas são refeitas por código.
    - Depois vêm a lente de utilidade, clareza e estilo de prova, e por fim a lente de fatos de novo em tudo que mudou.
    - Divergência vai para a fila de exceção, que o Claude Code olha uma a uma.
-6. **Conferência no site:** questão e resolução renderizadas nos temas claro e escuro, em 390, 768, 1280 e 1440 px (CLAUDE.md, princípio 9).
+6. **Conferência no site:** questão e resolução renderizadas nos temas claro e escuro, em 1280 e 1440 px (390 e 768 voltam quando o dono retomar o celular — CLAUDE.md, princípio 9 e regra "Só computador, por enquanto").
 
 ## Figuras
 
@@ -75,7 +75,7 @@ Nunca colar texto protegido, nem trecho de matéria jornalística recente.
   - `tipo: "aprendice"`;
   - `escola: "Aprendice"`;
   - `inspiracao` (opcional, ex.: "tema que caiu na Fuvest 2023"), que nunca vira selo de banca.
-- O id da questão de site removida não some: um mapa `substitui` (id novo → id antigo) leva o histórico do aluno, ou seja, erros, revisão espaçada e "continue de onde parou", para a questão nova do mesmo conteúdo e nível.
+- O id da questão de site removida não some: a tabela de retiradas (`app/src/dados/questoesRetiradas.ts`: id antigo → destino, aplicada pela migração v3 em `app/src/estado/migracao.ts`) leva o histórico do aluno, ou seja, erros, revisão espaçada e "continue de onde parou", para a questão nova do mesmo conteúdo e nível.
 - Na interface:
   - nenhum print, foto, logo, link ou nome de site didático;
   - o selo "Questão Aprendice" fica visível;

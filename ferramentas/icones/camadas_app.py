@@ -1,5 +1,8 @@
 """Leva um ícone construído em camadas (foto3d/camadas/<ID>/) para o app (src/assets/ic3d/<ID>/).
 
+APOSENTADO: o site não usa mais ícones em camadas nem animação de ícone (CLAUDE.md, princípio 8, 05/11/2026), e a pasta
+app/src/assets/ic3d não existe mais. Mantido só como registro; não rode (recriaria a pasta, que nada no site lê).
+
 Uso: python3 ferramentas/icones/camadas_app.py <ID> [<ID> ...]
 Todas as camadas são recortadas com a MESMA caixa (continuam alinhadas), salvas em WebP e descritas em camadas.json
 (ordem do fundo para a frente e o centro de cada peça, usado na animação de "afastar do centro").

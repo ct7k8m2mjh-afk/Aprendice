@@ -480,51 +480,51 @@
    "pista": "Pare o trapézio: descreva o movimento do objeto visto de dentro dele e veja o que precisa acontecer quando o objeto atinge a altura L.",
    "passos": [
     {
-     "faz": "Passe para o referencial do trapézio",
-     "conta": "v_rel = (v·cos α − u ; v·sen α) | início: (h ; 0)",
-     "porque": "Com o trapézio parado, a face inclinada é um segmento fixo que sai do vértice (0 ; 0) com inclinação β até a altura L.",
+     "faz": "Veja tudo de cima do trapézio",
+     "conta": "horizontal: v × cos α − u | vertical: v × sen α",
+     "porque": "Assim ele fica parado e só o objeto se move. A parte horizontal de v é vizinha ao ângulo α (cosseno) e perde u, a velocidade do trapézio; a vertical é oposta a α (seno).",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache onde o objeto chega à altura L",
-     "conta": "t = L/(v·sen α) → x = h + (v·cos α − u)·L/(v·sen α)",
-     "porque": "A trajetória relativa é reta; acima de L não existe trapézio, então só importa onde ela cruza essa altura.",
+     "faz": "Ache onde o objeto está na altura L",
+     "conta": "t = L/(v × sen α) | x(objeto) = h + (v × cos α − u) × t",
+     "porque": "L é a altura do trapézio. t é o tempo de subir L: distância sobre velocidade vertical. x é medido a partir do vértice de baixo da face inclinada, e o objeto começa em h.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a condição de escapar",
-     "conta": "h + (v·cos α − u)·L/(v·sen α) ≥ L·cos β/sen β",
-     "porque": "O objeto precisa passar à direita do canto de cima da face, que fica em x = L/tg β.",
+     "conta": "x(canto) = L × cos β/sen β | h + (v × cos α − u) × L/(v × sen α) ≥ L × cos β/sen β",
+     "porque": "Acima de L não há trapézio. Visto dele, o caminho é reto: basta o objeto chegar à altura L à direita do canto de cima. A face sobe L com inclinação β: tg β = L/x(canto), e tg β = sen β/cos β.",
      "tipo": "comparar"
     },
     {
-     "faz": "Isole v",
-     "conta": "v·h·sen α/L + v·cos α − u ≥ v·sen α·cos β/sen β → v·(cos α − sen α·cos β/sen β + h·sen α/L) ≥ u",
-     "porque": "Multiplique tudo por v·sen α/L (positivo) e junte os termos com v.",
+     "faz": "Junte os termos com v",
+     "conta": "v × h × sen α/L + v × cos α − u ≥ v × sen α × cos β/sen β → v × (cos α − sen α × cos β/sen β + h × sen α/L) ≥ u",
+     "porque": "Multiplique tudo por v × sen α/L, que é positivo, para tirar o v do denominador. Depois passe u para a direita e ponha v em evidência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Simplifique o parêntese",
-     "conta": "cos α − sen α·cos β/sen β → (sen β·cos α − cos β·sen α)/sen β → sen(β − α)/sen β",
-     "porque": "O numerador é o seno da diferença.",
+     "faz": "Simplifique os dois primeiros termos",
+     "conta": "cos α − sen α × cos β/sen β → (sen β × cos α − sen α × cos β)/sen β → sen(β − α)/sen β",
+     "porque": "Ponha tudo sobre sen β. O numerador é a fórmula do seno da diferença: sen(β − α) = sen β × cos α − sen α × cos β.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva o mínimo e conclua",
-     "conta": "v_min = u/(sen(β − α)/sen β + h·sen α/L) → alternativa A",
-     "porque": "É a expressão da alternativa A.",
+     "faz": "Isole o menor v",
+     "conta": "v = u/(sen(β − α)/sen β + h × sen α/L)",
+     "porque": "O menor v é o que torna os dois lados iguais: o parêntese passa dividindo. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — v mínimo = u/(sen(β − α)/sen β + h·sen α/L).",
+   "resposta": "Alternativa A: a menor v é u dividido pela soma de sen(β − α)/sen β com h × sen α/L.",
    "checagem": "Caso extremo h = 0: v_min = u·sen β/sen(β − α), que é a lei dos senos no triângulo de velocidades com a velocidade relativa saindo exatamente na direção β. Com h muito grande, v_min ≈ u·L/(h·sen α): o tempo de subir L, L/(v·sen α), fica igual ao tempo de o trapézio andar h, h/u.",
    "erradas": {
-    "B": "Lembra o termo certo com β medido da vertical, cos(α + β)/cos β. Com α = 20°, β = 50°, h = 2L, dá ≈ 0,63u, abaixo do mínimo exato ≈ 0,75u.",
-    "C": "Lembra o termo certo com sen β no lugar de sen(β − α), sem o α. Com h = 0 dá v = u, e a velocidade relativa horizontal u·cos α − u fica negativa: o objeto é atingido.",
-    "D": "Não confere: com h = 0 dá u·sen β/sen(β + α), menor que o mínimo u·sen β/sen(β − α); com α = 20°, β = 50°, ≈ 0,82u contra ≈ 1,53u.",
-    "E": "Não confere: com h = 0 dá u/cos α, que só zera a velocidade relativa horizontal; o objeto sobe na vertical a partir do vértice e a face, inclinada para a direita (β < π/2), o alcança."
+    "B": "Mede β a partir da vertical, troca sen β por cos β e chega a cos(α + β). Na figura, β é medido a partir do chão. Com α = 20°, β = 50° e h = 2L, dá 0,63u, menos que os 0,75u necessários.",
+    "C": "Esquece o α no seno da diferença e escreve sen β. Teste com h = 0: daria v = u, e o avanço horizontal, u × cos α, seria menor que u: o trapézio alcança o objeto.",
+    "D": "Troca o sinal da fórmula e usa sen(β + α). Com h = 0, α = 20° e β = 50°, dá 0,82u, bem menos que o mínimo de 1,53u: o objeto seria atingido.",
+    "E": "Esquece que o canto de cima está à frente do vértice de baixo. Com h = 0 dá u/cos α: o objeto só acompanha o vértice de baixo e é atingido pela face, que avança por cima dele."
    },
-   "armadilha": "Pensar só em correr mais que o trapézio na horizontal (v·cos α > u): o objeto também sobe, e basta passar acima do canto da face inclinada antes de ser alcançado.",
+   "armadilha": "Trocar o sinal na fórmula do seno da diferença, usar sen(β + α) e marcar D.",
    "alerta": "",
    "essencial": {
     "pede": "O menor v para o objeto não ser atingido pela face inclinada do trapézio.",
@@ -540,28 +540,52 @@
   ],
   "quadro": [
    {
-    "linha": "v_rel = (v·cos α − u ; v·sen α)",
-    "nota": "referencial do trapézio"
+    "linha": "horizontal: v × cos α − u",
+    "nota": "parte horizontal, menos u"
    },
    {
-    "linha": "x = h + (v·cos α − u)·L/(v·sen α)",
-    "nota": "posição ao chegar à altura L"
+    "linha": "vertical: v × sen α",
+    "nota": "parte vertical"
    },
    {
-    "linha": "x ≥ L·cos β/sen β",
+    "linha": "t = L/(v × sen α)",
+    "nota": "tempo de subir L"
+   },
+   {
+    "linha": "x(objeto) = h + (v × cos α − u) × t",
+    "nota": "posição nessa altura"
+   },
+   {
+    "linha": "x(canto) = L × cos β/sen β",
+    "nota": "canto de cima da face"
+   },
+   {
+    "linha": "h + (v × cos α − u) × L/(v × sen α) ≥ L × cos β/sen β",
     "nota": "passar à direita do canto"
    },
    {
-    "linha": "v·(cos α − sen α·cos β/sen β + h·sen α/L) ≥ u",
-    "nota": "multiplicar por v·sen α/L"
+    "linha": "v × h × sen α/L + v × cos α − u ≥ v × sen α × cos β/sen β",
+    "nota": "multiplica por v × sen α/L"
    },
    {
-    "linha": "cos α − sen α·cos β/sen β = sen(β − α)/sen β",
+    "linha": "v × (cos α − sen α × cos β/sen β + h × sen α/L) ≥ u",
+    "nota": "v em evidência"
+   },
+   {
+    "linha": "cos α − sen α × cos β/sen β",
+    "nota": "termos a simplificar"
+   },
+   {
+    "linha": "(sen β × cos α − sen α × cos β)/sen β",
+    "nota": "mesmo denominador"
+   },
+   {
+    "linha": "sen(β − α)/sen β",
     "nota": "seno da diferença"
    },
    {
-    "linha": "v_min = u/(sen(β − α)/sen β + h·sen α/L)",
-    "nota": "isolar v"
+    "linha": "v = u/(sen(β − α)/sen β + h × sen α/L)",
+    "nota": "menor velocidade"
    }
   ],
   "visual": null,
@@ -587,7 +611,11 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P5e3c2b4d": {
   "n": "23",
@@ -628,45 +656,63 @@
    "pista": "Ache primeiro a reação em B pelos momentos em A; ela é vertical e o braço é L.",
    "passos": [
     {
-     "faz": "Escreva a força do objeto na rampa",
-     "conta": "N = mg·cos α → componentes: horizontal mg·cos α·sen α | vertical mg·cos²α para baixo",
-     "porque": "Sem atrito só há normal; perpendicular à rampa e apontando para dentro dela.",
+     "faz": "Ache a força do objeto na rampa",
+     "conta": "N = m × g × cos α",
+     "porque": "Sem atrito, o objeto só aperta a rampa em ângulo reto com ela: é a normal N. Ele não sai da rampa, então N iguala a parte do peso m × g perpendicular à rampa, que leva cos α.",
      "tipo": "calcular"
     },
     {
-     "faz": "Momentos em relação a A",
-     "conta": "B·L = mg·cos α × L/(2cos α) → B = mg/2",
-     "porque": "A normal é perpendicular à rampa, então o braço é a meia-rampa L/(2cos α); o cos α cancela.",
+     "faz": "Ache a distância de A ao objeto",
+     "conta": "comprimento da rampa = L/cos α | distância ao meio = L/(2cos α)",
+     "porque": "L é a parte horizontal da rampa: cos α = L/comprimento. O objeto está no meio, à metade do comprimento. N faz ângulo reto com a rampa, por isso a distância dela até A se mede ao longo da rampa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Equilíbrio horizontal e vertical",
-     "conta": "Ax = mg·cos α·sen α | Ay = mg·cos²α − mg/2",
-     "porque": "B só é vertical, então A segura toda a componente horizontal; na vertical, A completa o que B não segura.",
+     "faz": "Iguale os momentos em A",
+     "conta": "R_B × L = N × L/(2cos α) → R_B × L = (m × g × cos α × L)/(2cos α) → R_B = (m × g)/2",
+     "porque": "Momento é o efeito de giro: força vezes distância ao ponto de giro. Em A, a reação de A não gira nada. R_B, a reação de B, é vertical e está a L de A. Parada, os giros se igualam; L e cos α cancelam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o módulo",
-     "conta": "|A|² = (mg)²·[cos²α·sen²α + (cos²α − 1/2)²] → |A|² = (mg)²·(1/4) → |A| = mg/2",
-     "porque": "Expandindo: cos²α·sen²α + cos⁴α − cos²α + 1/4 = cos²α(sen²α + cos²α) − cos²α + 1/4 = 1/4.",
+     "faz": "Separe N em duas partes",
+     "conta": "horizontal: m × g × cos α × sen α | vertical: m × g × cos² α",
+     "porque": "N é inclinada e faz com a vertical o mesmo ângulo α da rampa: a parte vertical, para baixo, leva cos α, e a horizontal leva sen α. Cada um multiplica N = m × g × cos α.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "|A| = (1/2)·mg → alternativa B",
-     "porque": "O módulo não depende de α.",
+     "faz": "Ache as partes da reação em A",
+     "conta": "A_x = m × g × cos α × sen α | A_y = m × g × cos² α − (m × g)/2",
+     "porque": "A_x e A_y são as partes horizontal e vertical da reação em A. B só faz força vertical: A segura sozinho toda a horizontal. Na vertical, A segura o que falta depois de R_B.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Junte as partes",
+     "conta": "R_A² = A_x² + A_y² → R_A² = (m × g)² × (cos² α × sen² α + cos⁴ α − cos² α + 1/4)",
+     "porque": "As partes fazem ângulo reto: Pitágoras. O (m × g)² sai em evidência, e (cos² α − 1/2)² = cos⁴ α − cos² α + 1/4.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Simplifique",
+     "conta": "cos² α × sen² α + cos⁴ α − cos² α + 1/4 → cos² α × (sen² α + cos² α) − cos² α + 1/4 → cos² α − cos² α + 1/4 → 1/4",
+     "porque": "É o que está entre parênteses. Nos dois primeiros termos, cos² α sai em evidência. Como sen² α + cos² α = 1, sobra cos² α, que cancela com − cos² α.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire a raiz",
+     "conta": "R_A² = (m × g)² × 1/4 → R_A = (m × g)/2",
+     "porque": "A raiz de 1/4 é 1/2. O resultado não depende do ângulo: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — (1/2)·mg",
    "checagem": "Caso extremo: com α = 0 a rampa é horizontal, o objeto no meio aperta com mg, e cada apoio segura mg/2. Com α = 60°: Ax ≈ 0,433mg e Ay = −0,25mg, e √(0,433² + 0,25²) = 0,5. Mesmo resultado.",
    "erradas": {
-    "A": "Não confere: em α = 60° daria ≈ 0,683mg, mas as componentes de A dão √(0,433² + 0,25²)·mg = 0,5mg.",
-    "C": "Não confere: em α = 60° daria ≈ 0,198mg, e o módulo certo é 0,5mg para todo α.",
-    "D": "Não confere: em α = 60° daria ≈ 0,165mg, e o módulo certo é 0,5mg para todo α.",
-    "E": "Sai de dividir a normal igualmente entre os apoios: N/2 = (1/2)·mg·cos α. Mas B só aceita força vertical, e a reação em A fica com toda a componente horizontal."
+    "A": "Quem marca A soma as duas partes do peso, m × g × cos α e m × g × sen α, e divide por 2. Sem atrito, a parte com sen α não aperta a rampa; e partes em ângulo reto não se somam direto.",
+    "C": "Não confere: em α = 60°, C daria cerca de 0,20 × m × g, e o certo é 0,50 × m × g. Quem marca C parte da metade da normal e reduz a parte horizontal, como se B segurasse um pouco dela.",
+    "D": "Não confere: em α = 60°, D daria cerca de 0,17 × m × g, e o certo é 0,50 × m × g. Quem marca D parte da metade da normal e divide a parte horizontal por 2, como se B a segurasse também.",
+    "E": "Sai de dividir a normal ao meio entre os apoios: N/2 = (m × g × cos α)/2. Mas B só faz força vertical, e A fica com toda a parte horizontal."
    },
-   "armadilha": "Achar que cada apoio segura metade da normal; como B só reage na vertical, A recebe outra parcela e o módulo vira mg/2.",
+   "armadilha": "Dividir a normal ao meio entre os apoios leva a (m × g × cos α)/2, letra E. B só faz força vertical, então A segura sozinho toda a parte horizontal.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo da reação em A quando o objeto passa pelo meio da rampa sem atrito.",
@@ -682,24 +728,36 @@
   ],
   "quadro": [
    {
-    "linha": "N = mg·cos α",
-    "nota": "normal do objeto na rampa, sem atrito"
+    "linha": "N = m × g × cos α",
+    "nota": "só a normal, sem atrito"
    },
    {
-    "linha": "B·L = mg·cos α·L/(2cos α) → B = mg/2",
-    "nota": "momentos em A"
+    "linha": "comprimento da rampa = L/cos α | distância ao meio = L/(2cos α)",
+    "nota": "metade da rampa"
    },
    {
-    "linha": "Ax = mg·cos α·sen α | Ay = mg·cos²α − mg/2",
-    "nota": "equilíbrio de forças"
+    "linha": "R_B × L = N × L/(2cos α) → R_B × L = (m × g × cos α × L)/(2cos α) → R_B = (m × g)/2",
+    "nota": "L e cos α cancelam"
    },
    {
-    "linha": "|A|² = (mg)²·[cos²α·sen²α + (cos²α − 1/2)²]",
-    "nota": "Pitágoras nas componentes"
+    "linha": "horizontal: m × g × cos α × sen α | vertical: m × g × cos² α",
+    "nota": "componentes de N"
    },
    {
-    "linha": "|A|² = (mg)²/4 → |A| = mg/2",
-    "nota": "a expressão entre colchetes vale 1/4"
+    "linha": "A_x = m × g × cos α × sen α | A_y = m × g × cos² α − (m × g)/2",
+    "nota": "o que B não segura"
+   },
+   {
+    "linha": "R_A² = A_x² + A_y² → R_A² = (m × g)² × (cos² α × sen² α + cos⁴ α − cos² α + 1/4)",
+    "nota": "Pitágoras"
+   },
+   {
+    "linha": "cos² α × sen² α + cos⁴ α − cos² α + 1/4 → cos² α × (sen² α + cos² α) − cos² α + 1/4 → cos² α − cos² α + 1/4 → 1/4",
+    "nota": "sen² α + cos² α = 1"
+   },
+   {
+    "linha": "R_A² = (m × g)² × 1/4 → R_A = (m × g)/2",
+    "nota": "raiz de 1/4 = 1/2"
    }
   ],
   "visual": null,
@@ -730,7 +788,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pc5f97dfa": {
   "n": "16",
@@ -767,45 +829,51 @@
    "pista": "Compare a velocidade da borda do disco A com a da borda do disco E antes de pensar em energia.",
    "passos": [
     {
-     "faz": "Ligue as velocidades pelas engrenagens",
-     "conta": "ωB = ωA × r/(2r) = ωA/2 = ωC → ωD = ωC × r/(3r) = ωA/6 = ωE",
-     "porque": "A-B e C-D são engrenados (mesma velocidade de borda); B-C e D-E são concêntricos (mesma ω).",
+     "faz": "Compare as velocidades nas engrenagens",
+     "conta": "borda de A = borda de B = v | borda de C = borda de D",
+     "porque": "Discos engrenados se tocam sem deslizar: as bordas têm a mesma velocidade. Chame de v a da borda de A, que é também a da partícula m.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Passe pelos discos de mesmo centro",
+     "conta": "borda de C = v × r/(2r) = v/2 | borda de E = (v/2) × r/(3r) = v/6",
+     "porque": "Discos presos no mesmo centro dão a volta juntos: a borda de raio menor anda menos, na proporção dos raios. Pela figura, B tem 2r e C tem r; D tem 3r e E tem r.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare as velocidades das partículas",
-     "conta": "v_m = ωA × r ; v_2m = ωE × r = ωA r/6 → v_m = 6 × v_2m",
-     "porque": "Cada fio anda com a velocidade da borda do seu disco, os dois de raio r.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Descubra quem desce",
-     "conta": "se 2m desce s, m sobe 6s: ΔU = −2mgs + 6mgs = +4mgs (impossível) → 2m sobe s, m desce 6s: ΔU = −4mgs",
-     "porque": "Pelos sentidos de giro (A horário → B, C anti-horário → D, E horário), quando m sobe, 2m desce, e vice-versa. O sistema só parte do repouso no sentido que perde energia potencial.",
+     "faz": "Compare as duas partículas",
+     "conta": "velocidade de m = 6 × velocidade de 2m",
+     "porque": "A partícula 2m anda com a borda de E, a v/6. Quando 2m anda uma distância s, m anda 6s.",
      "tipo": "comparar"
     },
     {
-     "faz": "Iguale as energias",
-     "conta": "4mgs = m(6u)²/2 + 2m u²/2 = 19 m u² e u² = 2as → 4mgs = 38 m a s",
-     "porque": "A energia potencial perdida vira cinética das duas partículas; os discos não têm massa.",
-     "tipo": "calcular"
+     "faz": "Descubra quem desce",
+     "conta": "m desce 6s: perde 6 × m × g × s | 2m sobe s: ganha 2 × m × g × s",
+     "porque": "Discos que se tocam giram em sentidos opostos. Se m desce, A gira no anti-horário, B e C no horário, D e E no anti-horário: o fio de 2m, à direita de E, sobe. A energia da altura é massa × g × altura. Do repouso, o sistema vai para onde ela diminui: m desce, 2m sobe.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Isole a aceleração",
-     "conta": "a = 4g/38 = 2g/19, para cima (2m sobe, enrolando o fio)",
-     "porque": "O s e o m cancelam; a partícula maior sobe porque a menor, mesmo mais leve, desce 6 vezes mais.",
+     "faz": "Iguale à energia do movimento",
+     "conta": "6 × m × g × s − 2 × m × g × s = (m × (6u)²)/2 + (2m × u²)/2 → 4 × m × g × s = 19 × m × u²",
+     "porque": "u é a velocidade de 2m, e a de m é 6u. Cada partícula tem (massa × velocidade²)/2: 36/2 + 2/2 = 18 + 1 = 19. Os discos não têm massa.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque u² e isole a aceleração",
+     "conta": "u² = 2 × a × s | 4 × m × g × s = 19 × m × 2 × a × s → 4 × g = 38 × a → a = 4g/38 = 2g/19",
+     "porque": "Do repouso, com aceleração constante, u² = 2 × a × s (Torricelli). O m e o s cancelam. 2m sobe, enrolando o fio: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2/19 g, de baixo para cima (enrolando o fio).",
    "checagem": "Por torques equivalentes: a força efetiva no lado de 2m é 6 × mg − 2mg = 4mg (o peso de m vale 6 vezes mais pela redução das engrenagens), e a massa efetiva é 2m + 36m = 38m: a = 4mg/(38m) = 2g/19, com 2m subindo.",
    "erradas": {
-    "B": "Tem o módulo certo, mas o sentido trocado: se 2m descesse s, m subiria 6s e a energia potencial aumentaria em 4mgs, o que não acontece a partir do repouso.",
-    "C": "Sai de somar as energias potenciais (2mgs + 6mgs = 8mgs): 8mgs = 38 m a s → a = 4g/19. Uma sobe enquanto a outra desce: o saldo é 6mgs − 2mgs = 4mgs.",
-    "D": "Não confere: 4/11 g exigiria outra relação de velocidades; com v_m = 6 v_2m a massa efetiva é 38m e o resultado é 2/19 g.",
-    "E": "Não confere: o sentido está certo, mas 4/11 g não sai da relação 6 entre as velocidades; a conta dá 4mg/(38m) = 2g/19."
+    "B": "Acerta o módulo, mas supõe que a mais pesada desce. Se 2m descesse s, m subiria 6s: a energia de altura aumentaria 6mgs − 2mgs = 4mgs, o que não acontece a partir do repouso.",
+    "C": "Sai de escrever u² = a × s, sem o 2: 4 × g = 19 × a dá 4g/19. Partindo do repouso, u² = 2 × a × s, e a = 4g/38 = 2g/19.",
+    "D": "Tem dois enganos. O módulo sai de usar a razão 6 nas distâncias, mas 3 nas velocidades: 4 × g = (9 + 2) × a. E o sentido supõe que a mais pesada desce; m, que anda 6 vezes mais, é que desce.",
+    "E": "Acerta o sentido, mas usa a razão 6 nas distâncias e só 3 (de D para E) nas velocidades: 4 × g = (9 + 2) × a dá 4g/11. A razão é 6 nas duas: 4 × g = (36 + 2) × a."
    },
-   "armadilha": "Achar que a partícula mais pesada (2m) desce: pela redução das engrenagens, a menor desce 6 vezes mais e vence, puxando 2m para cima.",
+   "armadilha": "Achar que a partícula mais pesada tem de descer leva à letra B, com o módulo certo e o sentido errado. A leve anda 6 vezes mais: ela desce e puxa a pesada para cima.",
    "alerta": "",
    "essencial": {
     "pede": "Módulo e sentido da aceleração da partícula 2m presa ao trem de engrenagens.",
@@ -821,24 +889,28 @@
   ],
   "quadro": [
    {
-    "linha": "ωB = ωA/2 = ωC ; ωD = ωE = ωA/6",
-    "nota": "engrenados: mesma velocidade de borda"
+    "linha": "borda de A = borda de B = v | borda de C = borda de D",
+    "nota": "bordas que se tocam"
    },
    {
-    "linha": "v_m = 6 × v_2m",
-    "nota": "bordas de raio r em A e E"
+    "linha": "borda de C = v × r/(2r) = v/2 | borda de E = (v/2) × r/(3r) = v/6",
+    "nota": "mesmo centro: proporção dos raios"
    },
    {
-    "linha": "ΔU = −6mgs + 2mgs = −4mgs",
-    "nota": "m desce 6s, 2m sobe s"
+    "linha": "velocidade de m = 6 × velocidade de 2m",
+    "nota": "6 vezes mais rápida"
    },
    {
-    "linha": "4mgs = m(6u)²/2 + 2m u²/2 = 19 m u²",
-    "nota": "energia cinética das partículas"
+    "linha": "m desce 6s: perde 6 × m × g × s | 2m sobe s: ganha 2 × m × g × s",
+    "nota": "saldo: perde 4 × m × g × s"
    },
    {
-    "linha": "4mgs = 19 m × 2as → a = 4g/38 = 2g/19",
-    "nota": "u² = 2as; o s e o m cancelam"
+    "linha": "6 × m × g × s − 2 × m × g × s = (m × (6u)²)/2 + (2m × u²)/2 → 4 × m × g × s = 19 × m × u²",
+    "nota": "18 + 1 = 19"
+   },
+   {
+    "linha": "u² = 2 × a × s | 4 × m × g × s = 19 × m × 2 × a × s → 4 × g = 38 × a → a = 4g/38 = 2g/19",
+    "nota": "2m sobe"
    }
   ],
   "visual": null,
@@ -859,7 +931,11 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P0729a463": {
   "n": "26",
@@ -900,39 +976,45 @@
    "pista": "Descubra os pontos da elipse mais perto e mais longe de (C, 0).",
    "passos": [
     {
-     "faz": "Reconheça a elipse e o foco",
-     "conta": "x²/A² + y²/B² = 1 | planeta em (C, 0), C = √(A² − B²)",
-     "porque": "Elevando x/A = cos(ωt) e y/B = sen(ωt) ao quadrado e somando, sai a elipse; o ponto (C, 0) é o seu foco.",
+     "faz": "Reconheça a órbita",
+     "conta": "x/A = cos(ωt) | y/B = sen(ωt) | x²/A² + y²/B² = 1",
+     "porque": "cos² + sen² = 1, e a soma dos quadrados dá a equação de uma elipse (círculo achatado) de semieixos A, na horizontal, e B. O planeta está em (C, 0): é o foco da elipse, a uma distância C do centro.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache as distâncias extremas",
-     "conta": "r_min = A − C (em x = A) | r_máx = A + C (em x = −A)",
-     "porque": "Os extremos do eixo maior são o ponto mais próximo e o mais distante do foco.",
+     "faz": "Ache a menor e a maior distância",
+     "conta": "r_min = A − C | r_max = A + C",
+     "porque": "Numa elipse, com o planeta no foco, os pontos mais perto e mais longe dele são as duas pontas do eixo maior: x = A e x = −A. O planeta está em x = C: da ponta x = A são A − C; da outra, A + C.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a energia e subtraia",
+     "conta": "U = −G × M × m/r | ΔU = −G × M × m/(A + C) − (−G × M × m/(A − C)) → ΔU = G × M × m × (1/(A − C) − 1/(A + C))",
+     "porque": "U é a energia potencial da gravidade, resultado que se usa pronto; r é a distância ao planeta. Ela é negativa: longe do planeta fica mais perto de zero, e por isso é maior em r_max.",
      "tipo": "calcular"
     },
     {
-     "faz": "Subtraia as energias",
-     "conta": "ΔU = −GMm/(A + C) − (−GMm/(A − C)) → ΔU = GMm·(1/(A − C) − 1/(A + C)) → ΔU = GMm·2C/(A² − C²)",
-     "porque": "A maior energia é a do ponto mais distante (menos negativa); o mínimo comum das frações é (A − C)(A + C).",
+     "faz": "Junte as frações",
+     "conta": "ΔU = G × M × m × ((A + C) − (A − C))/((A − C) × (A + C)) → ΔU = G × M × m × 2C/(A² − C²)",
+     "porque": "Denominador comum: (A − C) × (A + C) = A² − C². Em cima, A cancela e sobra C + C = 2C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Troque A² − C² por B² e marque",
-     "conta": "A² − C² = B² → ΔU = 2CGmM/B²",
-     "porque": "Pela definição de C, A² − C² = B². É a expressão da alternativa D.",
+     "faz": "Troque A² − C² por B²",
+     "conta": "C² = A² − B² → A² − C² = B² | ΔU = 2 × C × G × M × m/B²",
+     "porque": "C = √(A² − B²) é dado do enunciado. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 2 CGmM/B².",
    "checagem": "Com A = 5, B = 3 e C = 4: 1/(5 − 4) − 1/(5 + 4) = 1 − 1/9 = 8/9, e 2·4/3² = 8/9. Bate. Caso extremo: órbita circular (A = B, C = 0) dá diferença zero, como deve ser.",
    "erradas": {
-    "A": "Sai de somar em vez de subtrair: GMm·(1/(A − C) + 1/(A + C)) = 2AGmM/B². A diferença das energias pede a subtração.",
-    "B": "Não confere: é a metade da diferença certa; com A = 5, B = 3 e C = 4 daria 4/9, e a conta direta dá 8/9.",
-    "C": "Não confere: o produto (A − C)(A + C) vale B², não A²; com A = 5, B = 3, C = 4 daria 8/25 em vez de 8/9.",
-    "E": "Não confere: com A = 5, B = 3 e C = 4 daria 5/16, e a conta direta dá 8/9; no caso circular (C = 0) ela nem existe, quando a diferença tem de ser zero."
+    "A": "Quem marca A soma as frações em vez de subtrair: 1/(A − C) + 1/(A + C) = 2A/B². Pede-se a diferença das energias, e sobra 2C em cima.",
+    "B": "Quem marca B perde um C ao tirar o parêntese: (A + C) − (A − C) = A + C − A + C = 2C, não C. O sinal de menos troca o sinal do −C.",
+    "C": "Quem marca C acha 2C em cima, mas põe A² embaixo. O produto (A − C) × (A + C) é A² − C², que vale B².",
+    "E": "Não confere: numa órbita circular (A = B, C = 0) a distância não muda e a diferença tem de ser zero, mas A × G × M × m/C² nem existe com C = 0. O C fica em cima, não embaixo."
    },
-   "armadilha": "Pôr o planeta no centro da elipse: ele está no foco (C, 0), e é isso que torna as distâncias A − C e A + C diferentes.",
+   "armadilha": "Atenção ao sinal: (A + C) − (A − C) = 2C. Quem perde um dos C marca a B, metade do valor certo.",
    "alerta": "O enunciado chama de 'modelo unidimensional' um movimento descrito por x(t) e y(t), que é plano; isso não muda a conta.",
    "essencial": {
     "pede": "A diferença entre a maior e a menor energia potencial do satélite na órbita elíptica.",
@@ -948,20 +1030,36 @@
   ],
   "quadro": [
    {
-    "linha": "r_min = A − C | r_máx = A + C",
-    "nota": "extremos do eixo maior"
+    "linha": "x²/A² + y²/B² = 1",
+    "nota": "cos² + sen² = 1"
    },
    {
-    "linha": "ΔU = GMm·(1/(A − C) − 1/(A + C))",
+    "linha": "r_min = A − C",
+    "nota": "mais perto"
+   },
+   {
+    "linha": "r_max = A + C",
+    "nota": "mais longe"
+   },
+   {
+    "linha": "U = −G × M × m/r",
+    "nota": "energia potencial"
+   },
+   {
+    "linha": "ΔU = −G × M × m/(A + C) − (−G × M × m/(A − C)) → ΔU = G × M × m × (1/(A − C) − 1/(A + C))",
     "nota": "maior menos menor"
    },
    {
-    "linha": "ΔU = GMm·2C/(A² − C²)",
-    "nota": "mínimo comum"
+    "linha": "ΔU = G × M × m × ((A + C) − (A − C))/((A − C) × (A + C)) → ΔU = G × M × m × 2C/(A² − C²)",
+    "nota": "denominador comum"
    },
    {
-    "linha": "ΔU = 2CGmM/B²",
-    "nota": "A² − C² = B²: alternativa D"
+    "linha": "C² = A² − B² → A² − C² = B²",
+    "nota": "dado do enunciado"
+   },
+   {
+    "linha": "ΔU = 2 × C × G × M × m/B²",
+    "nota": "troca pelo B²"
    }
   ],
   "visual": null,
@@ -982,7 +1080,11 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P5d71170c": {
   "n": "18",
@@ -1152,45 +1254,69 @@
    "pista": "Trabalhe em metros (L = 0,2 m) e escreva a área do triângulo submerso só em função da altura h.",
    "passos": [
     {
+     "faz": "Calcule a área das chapas",
+     "conta": "A = 2 × 6L × L + 2 × (√3/4) × L² | A = 12 × 0,04 + 1,7/2 × 0,04 = 0,48 + 0,034 = 0,514 m²",
+     "porque": "São duas chapas de 6L por L e dois triângulos equiláteros de lado L, cada um com área (√3/4) × L². L = 20 cm = 0,2 m, então L² = 0,04 m². 2 × √3/4 = √3/2, e a prova dá √3 ≈ 1,7. A chapa de cima não pesa.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Calcule a massa das chapas",
-     "conta": "área = 2 × 6L × L + 2 × (√3/4) L² → área = 12 × 0,04 + (1,7/2) × 0,04 = 0,48 + 0,034 = 0,514 m² | m = 8 × 0,514 = 4,112 kg",
-     "porque": "São duas chapas retangulares 6L × L e duas triangulares de lado L; a superior tem massa desprezível.",
+     "conta": "m(chapas) = 8 × 0,514 = 4,112 kg",
+     "porque": "A massa específica superficial diz quantos kg tem cada m² de chapa: 8 kg/m². Multiplique pela área.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a massa da carga",
-     "conta": "m_c = 240 × (0,5 × 0,2)³ = 240 × 0,001 = 0,24 kg",
-     "porque": "A carga é um cubo de aresta 0,1 m; massa é densidade vezes volume.",
+     "conta": "m(carga) = 240 × 0,1³ = 0,24 kg",
+     "porque": "Massa é massa específica vezes volume. A carga é um cubo de aresta 0,5 × 0,2 = 0,1 m.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva a área submersa",
+     "conta": "lado = 2h/√3 | A(sub) = 1/2 × (2h/√3) × h = h²/√3",
+     "porque": "A parte dentro da água também é um triângulo equilátero, de altura h. Num equilátero, altura = lado × √3/2, então o lado é 2h/√3. Área é metade da base vezes a altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o volume submerso",
-     "conta": "área do triângulo = (1/2) × (2h/√3) × h = h²/√3 → V_sub = 6 × 0,2 × h²/√3 = (6/(5√3)) h² ≈ 0,68 h²",
-     "porque": "A parte submersa é um triângulo equilátero menor, semelhante à seção; altura h dá lado 2h/√3.",
+     "conta": "V(sub) = 6L × h²/√3 = 1,2 × h²/√3 ≈ 0,68 × h²",
+     "porque": "Volume do prisma é a área da seção vezes o comprimento, 6L = 6 × 0,2 = 1,2 m. O 0,68 é o valor dado na prova: 1,2/√3 = 6/(5√3).",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale à massa total e isole h",
-     "conta": "1000 × 0,68 h² = 4,112 + 0,24 → 680 h² = 4,352 → h² = 4,352/680 = 0,0064 → h = 0,08 m",
-     "porque": "Flutuando, empuxo = peso; o 680 que multiplica h² passa dividindo, e a raiz de 0,0064 é 0,08.",
+     "faz": "Escreva o empuxo",
+     "conta": "E = d(água) × V(sub) × g",
+     "porque": "Empuxo (E) é a força da água para cima. Vale o peso da água deslocada: densidade vezes volume submerso dá a massa dessa água, e vezes g dá o peso.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale o empuxo ao peso",
+     "conta": "d(água) × V(sub) × g = (m(chapas) + m(carga)) × g → d(água) × V(sub) = m(chapas) + m(carga)",
+     "porque": "A estrutura flutua parada: o empuxo é igual ao peso total. O g cancela e ficam as massas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta e conclua",
-     "conta": "0,08 m = 8 cm",
-     "porque": "A pergunta pede centímetros: é a alternativa A.",
+     "faz": "Substitua os valores",
+     "conta": "1000 × 0,68 × h² = 4,112 + 0,24 → 680 × h² = 4,352",
+     "porque": "A água tem 1000 kg/m³, do enunciado; o volume submerso é 0,68 × h².",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole h",
+     "conta": "h² = 4,352/680 = 0,0064 → h = 0,08 m",
+     "porque": "O 680 passa dividindo, e a raiz de 0,0064 é 0,08. São 8 cm: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — h ≈ 8 cm.",
    "checagem": "Substitua h = 0,08 m: 680 × 0,08² = 680 × 0,0064 = 4,352 kg de água deslocada, igual à massa total. Com √3 exato em tudo (sem o 0,68), h ≈ 7,9 cm, que também arredonda para 8.",
    "erradas": {
-    "B": "10 não confere: 680 × 0,10² = 6,8 kg de água deslocada, bem mais que os 4,35 kg da estrutura.",
-    "C": "12 não confere: 680 × 0,12² ≈ 9,8 kg deslocados, mais que o dobro da massa da estrutura.",
+    "B": "Sai de somar a massa da chapa superior, 8 × 6 × 0,04 = 1,92 kg: 6,272/680 ≈ 0,0092, e h ≈ 9,6 cm. O enunciado diz que ela tem massa desprezível.",
+    "C": "12 não confere: deslocaria 680 × 0,12² ≈ 9,8 kg de água, contra 4,352 kg da estrutura. Quem usa duas vezes o 1/2 da área do triângulo acha 4,352/340 = 0,0128, e h ≈ 11,3 cm, também errado.",
     "D": "14 não confere: 680 × 0,14² ≈ 13,3 kg deslocados, cerca de três vezes a massa da estrutura.",
     "E": "16 não confere: 680 × 0,16² ≈ 17,4 kg deslocados, quatro vezes a massa da estrutura."
    },
-   "armadilha": "Tratar a parte submersa como retângulo (largura fixa L): no prisma com vértice para baixo, a largura molhada cresce com h, e o volume é proporcional a h², não a h.",
+   "armadilha": "Contar também a chapa de cima, que o enunciado manda desprezar: 8 × 0,24 = 1,92 kg a mais, e h ≈ 9,6 cm, perto de 10 (alternativa B).",
    "alerta": "",
    "essencial": {
     "pede": "A profundidade h que a estrutura afunda na água.",
@@ -1206,24 +1332,40 @@
   ],
   "quadro": [
    {
-    "linha": "m_chapas = 8 × (0,48 + 0,034) = 4,112 kg",
-    "nota": "duas retangulares + duas triangulares"
+    "linha": "A = 12 × 0,04 + 1,7/2 × 0,04 = 0,48 + 0,034 = 0,514 m²",
+    "nota": "quatro chapas"
    },
    {
-    "linha": "m_carga = 240 × 0,1³ = 0,24 kg",
+    "linha": "m(chapas) = 8 × 0,514 = 4,112 kg",
+    "nota": "massa das chapas"
+   },
+   {
+    "linha": "m(carga) = 240 × 0,1³ = 0,24 kg",
     "nota": "cubo de 0,1 m"
    },
    {
-    "linha": "V_sub = 6L × h²/√3 = 0,68 h²",
-    "nota": "triângulo submerso de altura h"
+    "linha": "A(sub) = 1/2 × (2h/√3) × h = h²/√3",
+    "nota": "triângulo de altura h"
    },
    {
-    "linha": "680 h² = 4,352",
-    "nota": "empuxo = peso"
+    "linha": "V(sub) = 6L × h²/√3 = 1,2 × h²/√3 ≈ 0,68 × h²",
+    "nota": "comprimento 6L"
    },
    {
-    "linha": "h² = 4,352/680 = 0,0064 → h = 0,08 m",
-    "nota": "o 680 passa dividindo; raiz"
+    "linha": "E = d(água) × V(sub) × g",
+    "nota": "peso da água deslocada"
+   },
+   {
+    "linha": "d(água) × V(sub) = m(chapas) + m(carga)",
+    "nota": "flutuação"
+   },
+   {
+    "linha": "680 × h² = 4,352",
+    "nota": "massa total"
+   },
+   {
+    "linha": "h = 0,08 m",
+    "nota": "0,08 m = 8 cm"
    }
   ],
   "visual": null,
@@ -1254,7 +1396,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P4cea0727": {
   "n": "28",

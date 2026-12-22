@@ -164,7 +164,7 @@
    "erradas": {
     "A": "Não confere: com t = 0 e Δt = 1 s, dá 1 m/s, mas a partícula anda 4 m em 1 s.",
     "B": "Não confere: com t = 0 e Δt = 1 s, dá 2 m/s, não os 4 m/s reais.",
-    "C": "C sai de tomar o 4 como aceleração (v = 4t): a média de 4t e 4(t + Δt) é 4t + 2Δt. Pela definição, ΔS/Δt = 8t + 4Δt.",
+    "C": "Sai de tomar o 4 como aceleração (v = 4t): a média de 4t e 4(t + Δt) é 4t + 2Δt. Pela definição, ΔS/Δt = 8t + 4Δt.",
     "D": "Não confere: com t = 0 e Δt = 1 s dá 2 m/s, mas a partícula anda 4 m em 1 s (Vmed = 4 m/s)."
    },
    "armadilha": "Tomar o 4 de S = 4t² como aceleração: com v = 4t, a média de 4t e 4(t + Δt) dá 4t + 2Δt (C). Em S = at²/2, o 4 é a metade da aceleração; a conta certa é [S(t + Δt) − S(t)]/Δt = 8t + 4Δt.",
@@ -275,7 +275,7 @@
     "B": "Não confere: com 11,5 m, v² = 2 × 4 × 11,5 = 92, e v ≈ 9,6 m/s, não 10 m/s.",
     "C": "Não confere: com 10,5 m, v² = 84 e v ≈ 9,2 m/s.",
     "D": "Não confere: com 9,5 m, v² = 76 e v ≈ 8,7 m/s.",
-    "E": "E sai de parar em 100 = 8 × Δs e tomar o 8 (que é 2 × 4) como o deslocamento. Falta dividir: Δs = 100/8 = 12,5 m; com 8 m, v² seria 64 e v = 8 m/s."
+    "E": "Sai de parar em 100 = 8 × Δs e tomar o 8 (que é 2 × 4) como o deslocamento. Falta dividir: Δs = 100/8 = 12,5 m; com 8 m, v² seria 64 e v = 8 m/s."
    },
    "armadilha": "Parar em 100 = 8 × Δs e marcar 8 m (alternativa E): o 8 é 2 × 4 e ainda multiplica Δs; falta dividir, Δs = 100/8 = 12,5 m.",
    "alerta": "",
@@ -363,45 +363,39 @@
    "pista": "Comece pela vertical: quanto vale a normal quando F empurra a pedra para baixo?",
    "passos": [
     {
-     "faz": "Equilibre a vertical",
-     "conta": "N = P + F sen θ",
-     "porque": "Peso e F sen θ apontam para baixo; a normal sozinha os equilibra.",
+     "faz": "Separe a força F em duas",
+     "conta": "horizontal: F × cos θ | vertical: F × sen θ",
+     "porque": "F está inclinada: empurra para a frente e para baixo. A figura já mostra as duas partes; θ é medido a partir da horizontal, por isso ela leva o cosseno.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a normal",
+     "conta": "N = P + F × sen θ",
+     "porque": "N, a normal, é a força com que o piso apoia a pedra. Ela segura o peso P e também a parte de F que aperta a pedra contra o chão.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o limite do movimento",
-     "conta": "F cos θ = μ × (P + F sen θ)",
-     "porque": "A pedra está a ponto de deslizar quando a componente horizontal iguala o atrito estático máximo.",
+     "conta": "F × cos θ = μ × N → F × cos θ = μ × (P + F × sen θ)",
+     "porque": "A pedra começa a andar quando o empurrão para a frente iguala o atrito estático máximo, μ × N. μ é o coeficiente de atrito, dado no enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os termos com F",
-     "conta": "F cos θ − μ F sen θ = μP → F × (cos θ − μ sen θ) = μP",
-     "porque": "Põe-se F em evidência para isolá-lo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Isole F",
-     "conta": "F = μP/(cos θ − μ sen θ)",
-     "porque": "Divide-se pelos parênteses.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "F = μP/(cos θ − μ sen θ)",
-     "porque": "É a alternativa C.",
+     "conta": "F × cos θ = μ × P + μ × F × sen θ → F × cos θ − μ × F × sen θ = μ × P → F × (cos θ − μ × sen θ) = μ × P → F = (μ × P)/(cos θ − μ × sen θ)",
+     "porque": "Distribua o μ: F aparece dos dois lados. Leve os termos com F para o mesmo lado, ponha F em evidência e divida pelos parênteses. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — F = μP/(cos θ − μ sen θ).",
    "checagem": "Caso extremo: com θ = 0 (força horizontal), sen θ = 0 e cos θ = 1, e a fórmula dá F = μP, o resultado conhecido para empurrar na horizontal.",
    "erradas": {
-    "A": "A não confere: com θ = 0 dá F = 0, como se bastasse força nula para mover a pedra.",
-    "B": "B não confere: com θ = 0 dá F = P, sem depender do atrito; falta o μ multiplicando o peso.",
-    "D": "D não confere: com θ = 0 dá μ/P, que tem unidade de 1/newton, e não de força.",
-    "E": "E não confere: com θ = 0, tan θ = 0 e a fórmula dá força infinita."
+    "A": "Quem marca A multiplica o peso por sen θ, como se a pedra estivesse numa rampa. O piso é horizontal: o peso entra inteiro. Teste θ = 0: a A daria F = 0, sem esforço nenhum.",
+    "B": "Quem marca B multiplica o peso por cos θ, como numa rampa, e perde o μ. Teste θ = 0: a B daria F = P, sem depender do atrito; o certo é μ × P.",
+    "D": "Quem marca D monta a equação, mas troca P e cos θ de lugar ao isolar F. Teste θ = 0: a D daria μ/P, que nem é uma força; o certo é μ × P.",
+    "E": "Quem marca E tenta juntar seno e cosseno numa tangente, mas cos θ − μ × sen θ não é tan θ. Teste θ = 0: tan θ = 0, e a força seria infinita; o certo é μ × P."
    },
-   "armadilha": "Usar N = P: a componente vertical de F, para baixo, aumenta a normal.",
+   "armadilha": "Tratar o piso como rampa, pôr P × cos θ e marcar B. O piso é horizontal: o peso entra inteiro, e quem se divide em duas partes é F.",
    "alerta": "",
    "essencial": {
     "pede": "a força mínima para começar a mover a pedra",
@@ -417,20 +411,40 @@
   ],
   "quadro": [
    {
-    "linha": "N = P + F sen θ",
-    "nota": "vertical"
+    "linha": "horizontal: F × cos θ",
+    "nota": "empurra para a frente"
    },
    {
-    "linha": "F cos θ = μ(P + F sen θ)",
-    "nota": "limite do movimento"
+    "linha": "vertical: F × sen θ",
+    "nota": "empurra para baixo"
    },
    {
-    "linha": "F(cos θ − μ sen θ) = μP",
+    "linha": "N = P + F × sen θ",
+    "nota": "equilíbrio na vertical"
+   },
+   {
+    "linha": "F × cos θ = μ × N",
+    "nota": "empurrão = atrito máximo"
+   },
+   {
+    "linha": "F × cos θ = μ × (P + F × sen θ)",
+    "nota": "troca N"
+   },
+   {
+    "linha": "F × cos θ = μ × P + μ × F × sen θ",
+    "nota": "distribui μ"
+   },
+   {
+    "linha": "F × cos θ − μ × F × sen θ = μ × P",
+    "nota": "F de um lado só"
+   },
+   {
+    "linha": "F × (cos θ − μ × sen θ) = μ × P",
     "nota": "F em evidência"
    },
    {
-    "linha": "F = μP/(cos θ − μ sen θ)",
-    "nota": "isolou F"
+    "linha": "F = (μ × P)/(cos θ − μ × sen θ)",
+    "nota": "isola F"
    }
   ],
   "visual": null,
@@ -443,7 +457,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0048"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4035d1a9": {
   "n": "4",
@@ -488,45 +505,45 @@
    "pista": "Decomponha a normal em uma parte vertical e uma horizontal e pergunte qual delas equilibra o peso e qual aponta para o centro.",
    "passos": [
     {
-     "faz": "Decomponha a normal",
-     "conta": "vertical: N × cos θ | horizontal: N × sen θ",
-     "porque": "Na figura, a normal faz ângulo θ com o eixo vertical z, por isso o cosseno fica na vertical e o seno na horizontal.",
+     "faz": "Separe a força normal em duas partes",
+     "conta": "parte vertical = N × cos θ | parte horizontal = N × sen θ",
+     "porque": "A normal N (n na figura) é a força da pista sobre o carro. Ela faz o ângulo θ com a vertical z: a parte ao lado do ângulo usa o cosseno, e a outra, o seno.",
      "tipo": "localizar"
     },
     {
-     "faz": "Equilibre o peso na vertical",
+     "faz": "Equilibre a vertical",
      "conta": "N × cos θ = m × g",
-     "porque": "O carro não sobe nem desce: a resultante vertical é zero.",
+     "porque": "O carro não sobe nem desce. A parte vertical da normal segura o peso (Fg na figura), que é a massa m vezes a gravidade g.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale a horizontal à centrípeta",
-     "conta": "N × sen θ = m × v²/r",
-     "porque": "Sem atrito, a única força com parte apontando para o centro é a normal; essa parte é a resultante centrípeta.",
+     "faz": "Iguale a horizontal à força centrípeta",
+     "conta": "N × sen θ = (m × v²)/r",
+     "porque": "Para virar, é preciso uma força para o centro do círculo, a centrípeta, (m × v²)/r, com v a velocidade e r o raio. Sem atrito, quem faz essa força é a parte horizontal da normal, como diz o enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida uma equação pela outra",
-     "conta": "(N × sen θ)/(N × cos θ) = (m × v²/r)/(m × g) → tg θ = v²/(r × g)",
-     "porque": "A divisão cancela N e m, que o enunciado não dá.",
+     "faz": "Divida a segunda equação pela primeira",
+     "conta": "(N × sen θ)/(N × cos θ) = (m × v²)/(r × m × g) → tg θ = v²/(r × g)",
+     "porque": "Dividir elimina N e m, que o enunciado não dá; o m × g que divide vai para baixo, junto do r. E sen θ/cos θ é a tangente de θ (tg ou tan).",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole v",
+     "faz": "Isole a velocidade",
      "conta": "v² = r × g × tg θ → v = √(r × g × tg θ)",
-     "porque": "A equação dá v ao quadrado; a velocidade é a raiz. É a alternativa B.",
+     "porque": "r × g passa multiplicando; depois, tire a raiz para sair de v² para v. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — v = √(r · g · tg θ).",
+   "resposta": "Alternativa B — v = √(r × g × tg θ).",
    "checagem": "Confira os casos extremos: com θ = 0 (pista plana), tg θ = 0 e v = 0, o que faz sentido, porque sem atrito e sem inclinação o carro não consegue fazer curva nenhuma. A unidade também fecha: m × m/s² = m²/s², cuja raiz é m/s.",
    "erradas": {
-    "A": "Sai de parar em v² = r · g · tg θ e esquecer a raiz: r · g · tg θ tem unidade m²/s², é o quadrado da velocidade.",
-    "C": "m · g · tg θ é a força centrípeta (N · sen θ com N = m · g/cos θ), medida em newtons, não uma velocidade.",
-    "D": "Não confere: r · g · sen θ tem unidade m²/s² (velocidade ao quadrado), e o seno só sairia se a normal valesse m · g, o que não ocorre na pista inclinada.",
-    "E": "Não confere: com θ = 0 (pista plana, sem atrito) daria v = √(r · g), diferente de zero, mas nesse caso o carro não faz curva nenhuma."
+    "A": "Sai de parar em v² = r × g × tg θ e esquecer a raiz: r × g × tg θ tem unidade m²/s², é o quadrado da velocidade.",
+    "C": "m × g × tg θ é a força centrípeta (N × sen θ, com N = (m × g)/cos θ), medida em newtons, não uma velocidade.",
+    "D": "Quem marca D toma a normal igual ao peso, o que daria v² = r × g × sen θ, e ainda esquece a raiz. Na pista inclinada, só a parte vertical da normal é igual ao peso.",
+    "E": "Quem marca E lembra da raiz, mas põe o cosseno no lugar da tangente. Teste com θ = 0 (pista plana): daria v = √(r × g), e sem atrito nem inclinação o carro não faz curva."
    },
-   "armadilha": "Esquecer a raiz: as equações dão v², e a alternativa A é exatamente v² sem a raiz.",
+   "armadilha": "Parar em v² = r × g × tg θ e marcar A. A pergunta é v: falta tirar a raiz.",
    "alerta": "",
    "essencial": {
     "pede": "a velocidade com que o carro faz a curva inclinada sem depender do atrito",
@@ -542,20 +559,36 @@
   ],
   "quadro": [
    {
-    "linha": "N · cos θ = m · g",
-    "nota": "vertical equilibrada"
+    "linha": "parte vertical = N × cos θ",
+    "nota": "segura o peso"
    },
    {
-    "linha": "N · sen θ = m · v²/r",
-    "nota": "horizontal é a centrípeta"
+    "linha": "parte horizontal = N × sen θ",
+    "nota": "aponta para o centro"
    },
    {
-    "linha": "tg θ = v²/(r · g)",
-    "nota": "dividindo as duas"
+    "linha": "N × cos θ = m × g",
+    "nota": "vertical em equilíbrio"
    },
    {
-    "linha": "v = √(r · g · tg θ)",
-    "nota": "raiz"
+    "linha": "N × sen θ = (m × v²)/r",
+    "nota": "força centrípeta"
+   },
+   {
+    "linha": "(N × sen θ)/(N × cos θ) = (m × v²)/(r × m × g)",
+    "nota": "divide as duas"
+   },
+   {
+    "linha": "tg θ = v²/(r × g)",
+    "nota": "cancela N e m"
+   },
+   {
+    "linha": "v² = r × g × tg θ",
+    "nota": "isola v²"
+   },
+   {
+    "linha": "v = √(r × g × tg θ)",
+    "nota": "tira a raiz"
    }
   ],
   "visual": null,
@@ -568,7 +601,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0050"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5bd0176c": {
   "n": "6",
@@ -629,38 +665,32 @@
    "passos": [
     {
      "faz": "Escreva a pressão nos dois pontos",
-     "conta": "p1 = p atm + d × g × h1 | p2 = p atm + d × g × h2",
-     "porque": "A pressão total é a da atmosfera mais a da coluna acima do ponto.",
+     "conta": "p1 = p_atm + d × g × h1 | p2 = p_atm + d × g × h2",
+     "porque": "O tanque é aberto: a pressão total é a da atmosfera (p_atm) mais a da coluna de líquido acima do ponto, que é densidade (d) vezes gravidade (g) vezes profundidade (h).",
      "tipo": "localizar"
     },
     {
-     "faz": "Subtraia as duas",
-     "conta": "p1 − p2 = d × g × (h1 − h2)",
-     "porque": "A pressão atmosférica cancela na subtração.",
+     "faz": "Subtraia uma da outra",
+     "conta": "p1 − p2 = d × g × h1 − d × g × h2 → p1 − p2 = d × g × (h1 − h2)",
+     "porque": "O enunciado não dá p_atm; como ela é igual nos dois pontos, some na subtração. Depois, d × g fica em evidência.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole g",
      "conta": "g = (p1 − p2)/[(h1 − h2) × d]",
-     "porque": "Divida os dois lados por d × (h1 − h2).",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "g = (p1 − p2)/[(h1 − h2)d]",
-     "porque": "É a alternativa E.",
+     "porque": "O g está multiplicado por d e por (h1 − h2), então os dois passam dividindo. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — g = (p1 − p2)/[(h1 − h2)d].",
    "checagem": "Confira pela unidade: Pa dividido por (m × kg/m³) dá (kg/(m × s²))/(kg/m²) = m/s², unidade de aceleração. Confira também o sinal: o ponto mais fundo tem pressão maior, então p1 − p2 e h1 − h2 têm o mesmo sinal, e g sai positivo.",
    "erradas": {
-    "A": "Não confere pela unidade: pressão vezes densidade dá Pa × kg/m³, que não é m/s²; falta dividir pela diferença de profundidade.",
-    "B": "Não confere pela unidade: (p2 − p1)/d dá Pa/(kg/m³) = m²/s², não m/s²; falta dividir por (h2 − h1).",
-    "C": "Não confere pela unidade: profundidade vezes densidade dá kg/m², não m/s²; a pressão nem aparece.",
-    "D": "Não confere: subtrai densidade de profundidade (h1 − d), grandezas de unidades diferentes que não se somam nem se subtraem."
+    "A": "Quem marca A multiplica por d em vez de dividir e esquece as profundidades. Em p1 − p2 = d × g × (h1 − h2), o d multiplica g, então passa dividindo, junto com (h1 − h2).",
+    "B": "Quem marca B divide a diferença de pressão só pela densidade: isso dá g × (h2 − h1), não g. Falta dividir também pela diferença de profundidade.",
+    "C": "Quem marca C usa o que multiplica g como se fosse o próprio g. (h1 − h2) × d é o que divide a diferença de pressão; as pressões nem aparecem nessa alternativa.",
+    "D": "Não confere: (h1 − d)/(p2 × d) subtrai densidade de profundidade, grandezas de unidades diferentes, que não se subtraem. O engano é misturar as letras: só se subtrai pressão de pressão e profundidade de profundidade."
    },
-   "armadilha": "Achar que a pressão atmosférica, que o enunciado não dá, impede a conta: ela cancela na diferença.",
+   "armadilha": "Dividir a diferença de pressão só por d leva à alternativa B: falta dividir também pela diferença de profundidade, (h1 − h2).",
    "alerta": "",
    "essencial": {
     "pede": "A expressão de g a partir das pressões e profundidades de dois pontos.",
@@ -676,19 +706,19 @@
   ],
   "quadro": [
    {
-    "linha": "p1 = p atm + d × g × h1",
+    "linha": "p1 = p_atm + d × g × h1",
     "nota": "ponto 1"
    },
    {
-    "linha": "p2 = p atm + d × g × h2",
+    "linha": "p2 = p_atm + d × g × h2",
     "nota": "ponto 2"
    },
    {
     "linha": "p1 − p2 = d × g × (h1 − h2)",
-    "nota": "p atm cancela"
+    "nota": "p_atm some"
    },
    {
-    "linha": "g = (p1 − p2)/[(h1 − h2)d]",
+    "linha": "g = (p1 − p2)/[(h1 − h2) × d]",
     "nota": "isola g"
    }
   ],
@@ -704,6 +734,7 @@
    "lote": "fis-0056"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -1101,10 +1132,10 @@
    "resposta": "Alternativa B — d = √(k/F) · q₀/2.",
    "checagem": "Substitua de volta: com d = √(k/F) · q₀/2, d² = k · q₀²/(4F), e k · q₀²/d² = k · q₀² · 4F/(k · q₀²) = 4F, a força dada. Teste numérico com k = 2, F = 3 e q₀ = 5: d ≈ 2,04, e k · q₀²/d² dá 4F = 12.",
    "erradas": {
-    "A": "A não confere: k · q₀/F nem tem raiz; na unidade dá (N · m²/C²) · C/N = m²/C, que não é distância.",
-    "C": "C não confere: 4 · k · F · q₀ multiplica tudo, quando a força deveria dividir; a unidade nem é metro.",
-    "D": "D sai de não tirar a raiz do 4: com d = √(k/F) · q₀/4, a força seria k · q₀²/d² = 16F, e não 4F.",
-    "E": "E não confere: com distância zero, k · q₀²/d² não teria valor finito, e a força dada é 4F."
+    "A": "Não confere: k · q₀/F nem tem raiz; na unidade dá (N · m²/C²) · C/N = m²/C, que não é distância.",
+    "C": "Não confere: 4 · k · F · q₀ multiplica tudo, quando a força deveria dividir; a unidade nem é metro.",
+    "D": "Sai de não tirar a raiz do 4: com d = √(k/F) · q₀/4, a força seria k · q₀²/d² = 16F, e não 4F.",
+    "E": "Não confere: com distância zero, k · q₀²/d² não teria valor finito, e a força dada é 4F."
    },
    "armadilha": "Esquecer de tirar a raiz do 4 junto com a de q₀²: a raiz de 4 é 2, e quem deixa o 4 cai na D.",
    "alerta": "",

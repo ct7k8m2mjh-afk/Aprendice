@@ -68,10 +68,17 @@ export function feedbackNiveis(d: DesempenhoNivel[]): string | null {
   if (!com.length) return null;
   const trava = com.find((x) => x.acerto! < 0.6);
   if (!trava) {
-    const falta = d.find((x) => x.total > 0 && x.feitas < MIN_FEEDBACK);
-    return falta
-      ? `Bom desempenho no nível atual. Avance para o nível ${nomeNivel(falta.nivel).toLowerCase()}.`
-      : 'Bom desempenho em todos os níveis. Mantenha a revisão dos erros em dia.';
+    // só manda avançar para um nível ACIMA do que ele já faz bem (varredura de 22/12/2026: dizia "Avance para o nível
+    // básico" a quem estava no intermediário) e só fala em "todos os níveis" quando os três têm respostas suficientes
+    const ordem = (x: DesempenhoNivel) => NIVEIS.findIndex((n) => n.id === x.nivel);
+    const atual = Math.max(...com.map(ordem));
+    const faltam = d.filter((x) => x.feitas < Math.min(MIN_FEEDBACK, x.total));   // nível de 1 ou 2 questões já feitas não falta
+    const acima = faltam.find((x) => ordem(x) > atual);
+    if (acima) return `Bom desempenho no nível atual. Avance para o nível ${nomeNivel(acima.nivel).toLowerCase()}.`;
+    if (faltam.length) return `Bom desempenho no nível atual. Faça também as do nível ${nomeNivel(faltam[0].nivel).toLowerCase()}, que ainda têm poucas respostas suas.`;
+    return com.length === NIVEIS.length
+      ? 'Bom desempenho em todos os níveis. Mantenha a revisão dos erros em dia.'
+      : 'Bom desempenho até aqui. Mantenha a revisão dos erros em dia.';
   }
   const pct = Math.round(trava.acerto! * 100);
   const antes = com.filter((x) => x !== trava && NIVEIS.findIndex((n) => n.id === x.nivel) < NIVEIS.findIndex((n) => n.id === trava.nivel));

@@ -15,7 +15,8 @@ Para o site, cada PNG vira <id>.webp leve, pronto para ficar INTEIRO dentro do c
 Uso direto (conferência): python3 scripts/icones_tema.py <saida>  -> grava os WebP e uma prancha.
 No fluxo normal, scripts/converte.py chama icones_materia(m).
 """
-import os, re, sys
+import hashlib, os, re, sys
+from concurrent.futures import ProcessPoolExecutor
 from io import BytesIO
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -104,7 +105,40 @@ def enquadra(img, lado=LADO):
     return tela
 
 
+# Ícone pronto guardado entre uma conversão e outra (são 106, uns 2 s cada, e quase nunca mudam). O nome do arquivo guardado
+# é o resumo do PNG, deste programa e das versões das bibliotecas: mudou qualquer um deles, o ícone é refeito.
+GUARDADOS = os.environ.get('CACHE_ICONES') or os.path.join(os.path.dirname(AQUI), 'node_modules', '.cache', 'icones-tema')
+
+
+def _guardado(caminho):
+    import numpy, scipy
+    from PIL import Image, features
+    h = hashlib.sha256()
+    for p in (caminho, os.path.abspath(__file__)):
+        with open(p, 'rb') as f:
+            h.update(hashlib.sha256(f.read()).digest())
+    h.update(repr((Image.__version__, features.version('webp'), numpy.__version__, scipy.__version__)).encode())
+    return os.path.join(GUARDADOS, h.hexdigest() + '.webp')
+
+
 def webp(caminho):
+    alvo = _guardado(caminho)
+    if os.path.exists(alvo):
+        with open(alvo, 'rb') as f:
+            return f.read()
+    dados = _webp(caminho)
+    try:
+        os.makedirs(GUARDADOS, exist_ok=True)
+        temp = f'{alvo}.{os.getpid()}'  # grava à parte e troca de nome: outra conversão nunca lê arquivo pela metade
+        with open(temp, 'wb') as f:
+            f.write(dados)
+        os.replace(temp, alvo)
+    except OSError:
+        pass  # sem lugar para guardar: só refaz na próxima
+    return dados
+
+
+def _webp(caminho):
     img = enquadra(limpa(caminho))
     b = BytesIO()
     img.save(b, 'WEBP', quality=QUALIDADE, alpha_quality=100, method=6)
@@ -113,7 +147,14 @@ def webp(caminho):
 
 def icones_materia(m):
     """{id do tema: bytes do WebP} gerados SÓ a partir de docs/icones/ (vazio se a matéria não tem ícones novos)."""
-    return {k: webp(p) for k, p in arquivos_materia(m).items()}
+    arqs = arquivos_materia(m)
+    faltam = [p for p in arqs.values() if not os.path.exists(_guardado(p))]
+    if len(faltam) > 1 and (os.cpu_count() or 1) > 1:
+        with ProcessPoolExecutor(min(len(faltam), os.cpu_count())) as ex:
+            feitos = dict(zip(faltam, ex.map(webp, faltam)))
+    else:
+        feitos = {}
+    return {k: feitos.get(p) or webp(p) for k, p in arqs.items()}
 
 
 if __name__ == '__main__':
