@@ -55,6 +55,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F08.1 | 33 | 241 | 240 | 33 | 25 de 33 (1ª); 2ª: 8 de 8 só com a resolução | todas conferem; P8de70adc com texto cortado no site (urgente) |
 | F08.2 | 43 | 378 | 376 | 43 | 9 de 43 (1ª); 2ª: letras certas em todas, 28 de 34 só com a resolução; 4 das 6 restantes tiveram 3ª correção; P776be270 (polegada) e P6272d008 (parte de 0 °C) dependem de dado que a prova não dá, dito no passo | todas conferem; P6272d008, Pebba8947 e Pa3b82fbd com imprecisão da prova, dita no passo |
 | F08.3 | 102 | 848 | 840 | 102 | 31 de 102 (1ª); 2ª: letras certas em todas, 57 de 71 só com a resolução; 7 das 14 restantes tiveram 3ª correção, as outras usam valor conhecido ou leitura da banca, dito no passo | todas conferem; P210886d9 com ressalva; Pca5f62a3 (B) conferida; P6d5868c2 e P55d984ca (preliminares, conferem) |
+| F08.4 | 47 | 392 | 389 | 47 | 7 de 47 (1ª); 2ª: 39 de 40 letras certas, 35 só com a resolução; 4 das 5 restantes tiveram 3ª correção; em P215e58ff o leigo marcou B, contra a oficial A (gabarito contestado) | P215e58ff (UFRR 2024 q32) CONTESTADO, o dono decide; as demais conferem; P42642b2d só tem preliminar (C), confere |
 
 ## Para a coordenação
 
@@ -82,7 +83,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   A frase de Carla (variação de temperatura inversa ao calor específico) é falsa nesse experimento: água e recipiente partem juntos de 80 °C,
   variam o mesmo tanto e têm calores específicos diferentes. Só valeria com calor e massa iguais. Uma resolução publicada também indica B e
   registra que o preliminar da banca é A (visto só no resumo da busca: ricardobastos.com.br). Conferir a letra da 32 no PDF do definitivo
-  (site bloqueado aqui). A letra não foi mudada; a explicação diz em que leitura a banca aceitou a frase. Pela regra de 13 e 19/11/2026,
+  (site bloqueado aqui). A letra não foi mudada; a explicação diz em que leitura a banca aceitou a frase.
+  Mesmo com o aviso, o aluno leigo marcou B na 2ª tentativa: sem justificativa física para a A, o texto não leva à letra oficial. Pela regra de 13 e 19/11/2026,
   é candidata a "Questão indisponível" ou "anulada pelo Aprendice" (listas em `app/conteudo-fonte/`); não entrei nas listas: cada caso é decisão do dono.
 - **GABARITO CONTESTADO, O DONO DECIDE** P78bf7103 (Unicamp Indígena 2022 q19, F08.5; oficial D, acima da vela por condução): dois professores, sozinhos,
   chegam à A (acima, por convecção), com certeza alta: ar quente que sobe é convecção, e o ar conduz mal. A D acerta a posição e erra o processo; só
@@ -279,5 +281,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F08.4 (2ª rodada do leigo), F08.5 (corretor), F08.6 (professor e leigo); tela de F04 em diante depois do rebuild
+## CONTINUAR DE: F08.5 (2ª rodada do leigo e professor novo), F08.6 (professor e leigo); tela de F05 em diante depois do rebuild
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
