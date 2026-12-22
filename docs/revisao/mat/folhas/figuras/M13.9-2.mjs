@@ -10,5 +10,5 @@ export const desenho = (H) => {
     if (s) o += circulo(X(n, k), Y(n), 18, s === 2 ? 'f-b1' : 'f-tri') ;
     o += `<text class="f-t t-m${s ? ' t-semh' : ''}"${s === 2 ? ' style="fill:var(--folha)"' : ''} x="${X(n, k)}" y="${Y(n) + 7}" text-anchor="middle">${v}</text>`;
   }); });
-  return o + (H >= 300 ? texto(320, H - 7, '4 + 6 = 10: cada número soma os dois de cima', { c: 'p' }) : '');
+  return o + (H >= 300 ? texto(320, H - 7, '4 + 6 = 10: a soma dos dois de cima', { c: 'p' }) : '');
 };
