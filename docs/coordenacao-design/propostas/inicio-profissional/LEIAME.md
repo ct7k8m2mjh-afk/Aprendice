@@ -4,6 +4,61 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), nas primeiras propostas da página (a mais nova em cima),
 com antes e depois, claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
+## Rodada 18: ajustes finos (22/12/2026, 20:15)
+O Aaron fechou a base ("Vamos manter então essa base que a gente já tem construída... a ideia final de como vai ser a
+tela de início vai ser assim. Agora a gente tem que só fazer ajustes finos") e pediu oito ajustes. Feitos só na opção
+2, tema claro, 1440 e 1280, por cima da rodada 17 (`fonte-rodada-18/`: `r18.css` + `r18.js` + `r18.py`).
+
+1. **Cartão da prova** ("esse card de início tá muito feio... uma barra de pesquisar... melhor esse texto"): título
+   novo em três opções (`?prova18=1|2|3`, `mudaProva18`): "Comece pela sua prova" (padrão), "Para qual prova você
+   estuda?", "Escolha a sua prova"; campo de busca (caixa de combinação acessível: setas, Enter, Esc, toque; busca sem
+   acento por nome, universidade ou cidade; no máximo 5 resultados; "Não achamos essa prova. Tente o nome da
+   universidade ou da cidade."); sete atalhos em pílula. Catálogo de 19 provas escolhido por mim, a confirmar com o
+   banco. Prova fora das seis que a página já conhecia entra por uma aba criada na hora.
+2. **Canhoto lima** ("muda esse texto não tá bom"): "O que mais cai na sua prova vem primeiro.", em Inter Tight 23 px
+   escuro (antes era um texto pequeno, difícil de ler).
+3. **Boas-vindas** ("mais chamativo, mais bonito... o mascote camaleão que o Josué fez"): faixa mais alta (168 px no
+   1440, 150 no 1280), degradê lima, título de 36 px, botão escuro em tecla e o camaleão do Josué animado (parado,
+   piscando e olhando em volta), saindo por cima do cartão. Arquivos tirados de `docs/mascote/animacao/` do ramo
+   `claude/compassionate-galileo-r6foxn` e reduzidos por programa: `inicio/pista/cm-ola.webp` (640 px, 12 quadros por
+   segundo, 1,4 MB; `enc3.py`) e `cm-ola-parado.webp` (para "reduzir movimento"). Nenhuma imagem gerada.
+4. **Meta da semana** ("um quadrado preto, como estava antes... botões mais bonitos"): o degradê escuro da rodada 14
+   (`#3B352C`, `#2B2722`, `#221F1A`) com letras claras; 50, 100, 150 e 200 em teclas grandes com borda de baixo, que
+   afundam ao tocar; a meta atual aparece apertada, em lima; número da meta em lima, barra e colunas dos dias claras.
+5. **Meus resultados** ("um quadrado branco, que não tem nada acontecendo... o mascote... um degradê"): degradê lima
+   no canto do cartão e, enquanto não há simulado, o camaleão da pista com o balão "Bora correr?" (decorativo, some
+   quando há bandeiras). Leitura minha do "quadrado branco": o cabeçalho claro do cartão; não pus um segundo mascote.
+6. **Acabamento do cartão da prova** ("quadrado em cima e redondo embaixo"): sem prova não há abas, então os quatro
+   cantos de fora ficam com 24 px; com a prova o cartão volta à forma de pasta com a aba.
+7. **21st.dev como apoio** (só estrutura e comportamento, busca grátis; nada copiado, tudo construído com o CSS do
+   projeto): campo de busca com sugestões — Suggestive Search, https://21st.dev/@user_hardp/components/suggestive-search;
+   Autocomplete, https://21st.dev/@cubby-ui/components/autocomplete; Component Search,
+   https://21st.dev/@uiable/components/component-search; pílulas de sugestão — Suggestions,
+   https://21st.dev/@serafimcloud/components/suggestions; opções em cartão — Radio Card,
+   https://21st.dev/@mahmoudilyan/components/radio-card, e Radio Group, https://21st.dev/@originui/components/radio-group;
+   teclas que afundam — Press Depth, https://21st.dev/@ddoemonn/components/press-depth, e Tactile 3D Button,
+   https://21st.dev/@bidyut10/components/three-d-button; faixa de boas-vindas com ilustração — Welcome Banner,
+   https://21st.dev/@uiable/components/welcome-banner.
+8. **Cartões fechados do plano** ("ele fica comido... A sombra tá comendo na borda"): medido na rodada 17, o cartão
+   fechado tinha 121 a 127 px e a sombra do objeto (144% da largura do objeto) encostava na borda, que corta o que
+   passa. Agora 148 px (1440) e 132 px (1280), objeto de 78 e 70 px, e o "Adicionar" mais estreito para compensar.
+
+Conferido: `t18.cjs` (329 verificações em 1440, 1280 e no artefato com toque, incluindo axe) e `reg16.cjs` (156),
+todas passando; prints vistos nas duas larguras; revisão independente: feita (nenhum defeito grave; 3 médios e 9 leves, todos corrigidos: a tela pulava ao abrir, a lista vazia da busca, o camaleão em baixa resolução e pouco fluido, entre outros). Não conferido: Safari do iPad de
+verdade, Lighthouse (é protótipo no artefato, não é o site) e tema escuro (fora por ordem do Aaron).
+
+Correções vindas da revisão independente: alturas finais reservadas no CSS (o salto de layout ao abrir caiu de 0,187
+para 0,08, o mesmo da rodada 17); busca sem resultado mostra a frase fora da lista (axe); camaleão reexportado mais
+largo e mais fluido; o rótulo "Sua prova" sai enquanto não há prova (o título já diz); "Escolher a prova" leva o foco
+ao campo de busca; o foco só segue para os anos quando a escolha veio do teclado; "rio" traz UERJ e IME primeiro; ao
+lado de cada prova aparece sempre a cidade e o estado. Já vinham de antes e ficaram: os anos da prova com 42 px de
+altura (abaixo de 44) e o nome acessível do botão de busca do topo.
+
+Para o Josué decidir: o mascote (ainda proposta) nas boas-vindas e na pista; boas-vindas mais altas que o Continue;
+Meta escura; botões em tecla, diferentes do botão liso do site; catálogo de provas da busca; textos novos; no site,
+trocar o WebP animado pelo vídeo leve do mascote. Conflito já registrado que continua: sombra nos ícones do plano
+(DESIGN.md, 09/11: "Sem sombra em nenhum ícone"; o Aaron mandou ter sombra).
+
 ## Rodada 17: primeiro acesso (22/12/2026, 17:55)
 O Aaron respondeu "certo" à rodada 16 e pediu, pelas palavras dele: "o continue de onde parou, ele só é para aparecer
 quando a gente inicia alguma matéria... pode ter alguma mensagem escrita, comece seus estudos... considere você um
