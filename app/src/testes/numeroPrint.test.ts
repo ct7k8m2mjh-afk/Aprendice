@@ -43,6 +43,9 @@ describe('"Ver em texto" embaixo do print (varredura de 22/12/2026)', () => {
     expect(textoDoPrint(t, { numero: 165, materia: 'mat' })).toBe('Para melhorar o fluxo de ônibus em uma avenida que tem dois semáforos, a prefeitura reduzirá o tempo.\n(A) 1,35.\n(B) 3,00.');
     expect(textoDoPrint('12. O texto fala de um norte-\namericano que chamava-\nse João, na Argenti-\nna.', { numero: 12, materia: 'his' })).toBe('O texto fala de um norte-\namericano que chamava-\nse João, na Argentina.');
     expect(textoDoPrint('12. O texto', { numero: 12, comNumero: true })).toBe('12. O texto');
+    // o sinal do fator Rh e a palavra composta partida na linha continuam com o hífen
+    expect(textoDoPrint('homem tipo AB Rh-\npoderão ser do tipo AB Rh-.', { numero: 26, materia: 'bio' })).toBe('homem tipo AB Rh-\npoderão ser do tipo AB Rh-.');
+    expect(textoDoPrint('a relação patrão-\nempregado e o tro-\nco', { numero: 26, materia: 'his' })).toBe('a relação patrão-\nempregado e o troco');
     expect(textoDoPrint('1.000 pessoas foram ouvidas', { numero: 1 })).toBe('1.000 pessoas foram ouvidas');
   });
   it('verso de poema continua em linhas', () => {

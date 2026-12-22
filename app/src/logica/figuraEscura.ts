@@ -489,6 +489,8 @@ function trocaPar(svg: string, cartao: string, certa: Map<number, string>, soTex
       // aresta escondida do sólido (tracejada), sobre a face clara: em branco; clareada como as outras linhas, ela sumia (1,2:1)
       if (h === '#2F3A8F' && /stroke-dasharray="7 6"/.test(a)) { mudou = true; return '#FFFFFF'; }
       if (transp && (onde === 'fill' || faceta) && h !== '#FFFFFF') return FACE_ESCURA[h] ?? c;
+      // face violeta ao lado de faces azuis (planificação do cubo, hexágono): o traço segue o das vizinhas
+      if (transp && onde === 'stroke' && h === '#3F51D6' && /^#6E5CF0$/i.test(at?.fill ?? '')) return c;
       const p = h === '#FFFFFF' ? (texto && !/stroke="#fff/i.test(a) ? h : cartao) : PAR_ESCURO[h] ?? (onde === 'stroke' && !texto ? TRACO_ESCURO[h] : undefined) ?? c;
       if (p !== h && p !== c) mudou = true;
       return p;

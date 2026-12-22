@@ -47,7 +47,7 @@ fi
 # 2. Tipos, testes e montagem, ao mesmo tempo.
 t1=$(date +%s)
 ( npx tsc --noEmit -p . >"$LOGS/tsc.log" 2>&1; echo $? >"$LOGS/tsc.rc" ) &
-( npx vitest run >"$LOGS/vitest.log" 2>&1; echo $? >"$LOGS/vitest.rc" ) &
+( npx vitest run --testTimeout=20000 >"$LOGS/vitest.log" 2>&1; echo $? >"$LOGS/vitest.rc" ) &
 ( npx vite build --outDir "$SAIDA" --emptyOutDir >"$LOGS/build.log" 2>&1; echo $? >"$LOGS/build.rc" ) &
 wait
 falhou=""

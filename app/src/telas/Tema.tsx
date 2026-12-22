@@ -147,6 +147,9 @@ const FIGURA_DO_CARTAO: Record<string, string> = {
   'Análise sintática de uma oração em árvore (sujeito, predicado, complementos, adjuntos)': 'Sujeito simples, composto e oculto',
   'Termos essenciais, integrantes e acessórios da oração': 'Complemento nominal × adjunto',
   'Linha do tempo das escolas literárias (Trovadorismo ao Contemporâneo), proporcional': 'Barroco',
+  'Árvore de 3 lançamentos de moeda: 8 resultados equiprováveis': 'Probabilidade simples',
+  'Leitura: explícito, pressuposto, subentendido; tema, tese e argumento': 'Sentido implícito',
+  'Lei de Lavoisier: combustão do metano': 'Balanceamento por tentativa',
 };
 
 /** Figuras de cada cartão: até 2 do conteúdo dele, e cada figura uma vez só no tema (revisão de 19/11/2026, item 9:
