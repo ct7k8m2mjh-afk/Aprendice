@@ -45,7 +45,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   letra E não muda. Sem resolução publicada para comparar (site do Objetivo bloqueado nesta sessão).
 - **Gabarito com ressalva** Pf3199817 (Unicentro 2027 q45, F03.6; oficial C): com 45°, a D, lida como soma de números, também
   dá o peso. C mantida; o alerta registra.
-- **Preliminares conferidos** Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
+- **Preliminares conferidos** P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
 - **PROVA INTEIRA A CONFERIR: URCA 2027.1 (`urca-2027-1`)**: a banca publicou o gabarito definitivo em 13/11/2026 (há questões
   "NULA" no 1º dia), e o `prova.json` ainda usa o preliminar. Os PDFs não abrem nesta sessão (rede bloqueada):
   https://cdn.blog.estrategiavestibulares.com.br/vestibulares/wp-content/uploads/2026/11/Gabarito-Oficial-1o-dia.pdf e
