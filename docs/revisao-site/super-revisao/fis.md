@@ -86,7 +86,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   letra E não muda. Sem resolução publicada para comparar (site do Objetivo bloqueado nesta sessão).
 - **Gabarito com ressalva** Pf3199817 (Unicentro 2027 q45, F03.6; oficial C): com 45°, a D, lida como soma de números, também
   dá o peso. C mantida; o alerta registra.
-- **Preliminares conferidos** Pea6efa87 (UFRR 2025, F05.1, D), P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
+- **Preliminares conferidos** P6d5868c2 (F08.3, C), P55d984ca (F08.3, A), Pea6efa87 (UFRR 2025, F05.1, D), P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
 - **PROVA INTEIRA A CONFERIR: URCA 2027.1 (`urca-2027-1`)**: a banca publicou o gabarito definitivo em 13/11/2026 (há questões
   "NULA" no 1º dia), e o `prova.json` ainda usa o preliminar. Os PDFs não abrem nesta sessão (rede bloqueada):
   https://cdn.blog.estrategiavestibulares.com.br/vestibulares/wp-content/uploads/2026/11/Gabarito-Oficial-1o-dia.pdf e
@@ -167,6 +167,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - PRINT P764fce23 (UNEMAT, F06.1) e Pbf47f189 (FCM-MG, F08.3): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
 - PRINT P802465a0 (F08.3): corte embaixo, a linha da alternativa E (45 °C) aparece pela metade; dá para ler, recortar de novo.
 - PRINT com sobra que não atrapalha: Pbe492471 (Unitins 2022), P639d94cc (ENEM 2024), Pb8074628 (PUC Minas), P78558614 (PUC-SP 2026).
+- DADO, F08.3: alternativas extraídas com sobra, print certo: P519d1b0d (D virou "25"), Pad835247 (E com os "Dados"), P5697d0ea (E termina em "p p"),
+  P924deffb (E termina em "Questão 19"), Pd9b1a6af (D "340MJ", o certo é 3,40 MJ). PRINT com raspão leve: P519d1b0d e Pa143e1af.
 - DADO, F07.4: texto extraído ruim, print certo: P75b4cf6a e P7db14eb1 ("Dado" colado na E), Pc4941ba7 (rótulos da figura na D),
   Pdb47aeaa, Pe59e67a2 e Pefc7ba21 (fórmulas embaralhadas), P036abe46 (setas de vetor perdidas: pelo texto a letra parece A; o certo é B).
 - DADO, F07.2 e F07.3: texto extraído ruim, print certo: P5bd0176c (frações de B, D e E), P79e085fd (faltam fórmulas), Pbfd8c979 (D),
