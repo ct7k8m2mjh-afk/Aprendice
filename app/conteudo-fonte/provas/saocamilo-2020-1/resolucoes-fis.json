@@ -391,49 +391,43 @@
    "pista": "Qual lado vence: o peso de A ou a componente do peso de B e C ao longo do plano?",
    "passos": [
     {
-     "faz": "Compare as forças",
-     "conta": "peso de A: 5 × 10 = 50 N | ao longo do plano: (3 + 2) × 10 × 0,5 = 25 N",
-     "porque": "A vence; o sistema anda com A descendo.",
+     "faz": "Compare as forças que puxam",
+     "conta": "P_A = m_A × g = 5 × 10 = 50 N | Q = (m_B + m_C) × g × sen θ = (3 + 2) × 10 × 0,5 = 25 N",
+     "porque": "P_A é o peso de A. Q é a parte do peso de B e C que puxa rampa abaixo: decompondo o peso (hipotenusa), é o cateto oposto a θ, peso × sen θ (0,5 no enunciado). Como 50 > 25, A desce.",
      "tipo": "comparar"
     },
     {
      "faz": "Ache a aceleração",
-     "conta": "a = (50 − 25)/(5 + 3 + 2) → a = 25/10 = 2,5 m/s²",
-     "porque": "Resultante dividida pela massa total.",
+     "conta": "a = (P_A − Q)/(m_A + m_B + m_C) = (50 − 25)/(5 + 3 + 2) = 25/10 = 2,5 m/s²",
+     "porque": "2ª lei de Newton: força = massa × aceleração, então a = força/massa. A força que sobra, 50 − 25, move os três blocos juntos.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o bloco C",
-     "conta": "T − P_C sen θ = m_C × a → T − 2 × 10 × 0,5 = 2 × 2,5",
-     "porque": "O fio BC é a única força que puxa C plano acima.",
+     "conta": "T − m_C × g × sen θ = m_C × a → T − 2 × 10 × 0,5 = 2 × 2,5 → T − 10 = 5",
+     "porque": "T é a tração, a força do fio entre B e C: puxa C rampa acima. Contra ela age a parte do peso de C (2 kg). C sobe acelerando: T vence.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "T − 10 = 5 → T = 15 N",
-     "porque": "Soma 10 dos dois lados.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "T_BC = 15,0 N",
-     "porque": "É a alternativa A.",
+     "conta": "T = 5 + 10 = 15 N",
+     "porque": "O 10 passa para o outro lado somando. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 15,0 N.",
    "checagem": "Pelo outro lado: a tração no fio AB, isolando A, é 50 − 5 × 2,5 = 37,5 N. Isolando B: 37,5 − T_BC − 3 × 10 × 0,5 = 3 × 2,5 → T_BC = 37,5 − 15 − 7,5 = 15 N. Confere.",
    "erradas": {
-    "B": "2,5 é o valor da aceleração (m/s²), não de uma força.",
-    "C": "25 N é a força resultante sobre o sistema inteiro, não a tração no fio BC.",
-    "D": "37,5 N é a tração no fio que liga A a B, não B a C.",
-    "E": "10 N é só P_C sen θ: seria a tração com o sistema em equilíbrio, sem a parcela m_C × a."
+    "B": "Quem marca B para na aceleração: 25/10 = 2,5 m/s². Falta usá-la no bloco C para achar a força do fio.",
+    "C": "Quem marca C para na força que sobra no conjunto: 50 − 25 = 25 N. Ela move os três blocos; o fio entre B e C puxa só o C.",
+    "D": "Quem marca D isola o bloco A: 50 − T = 5 × 2,5 dá T = 37,5 N. Essa é a tração no fio entre A e B; a pergunta é o fio entre B e C.",
+    "E": "Quem marca E trata o bloco C como parado: 2 × 10 × 0,5 = 10 N. Ele sobe acelerando, e faltam os 2 × 2,5 = 5 N."
    },
-   "armadilha": "Calcular a tração como se o sistema estivesse parado (10 N), esquecendo que ele acelera.",
+   "armadilha": "Fazer a conta como se tudo estivesse parado, 2 × 10 × 0,5 = 10 N, e marcar E. O bloco C sobe acelerando: somam-se 2 × 2,5 = 5 N.",
    "alerta": "A prova dá cos θ = 0,9 junto com sen θ = 0,5, valores que não formam um ângulo real (com sen θ = 0,5, cos θ ≈ 0,87). Sem atrito, o cosseno não entra na conta, e a resposta não muda.",
    "essencial": {
     "pede": "A tração no fio entre B e C.",
-    "chave": "a = 25 ÷ 10 = 2,5 m/s²; T = 2 × 10 × 0,5 + 2 × 2,5 = 15 N.",
+    "chave": "a = 25/10 = 2,5 m/s²; T = 2 × 10 × 0,5 + 2 × 2,5 = 15 N.",
     "cuidado": "Aceleração pelo sistema; força interna isolando um bloco."
    }
   },
@@ -445,48 +439,32 @@
   ],
   "quadro": [
    {
-    "linha": "P(A) = 5 × 10",
-    "nota": "peso de A"
+    "linha": "P_A = m_A × g = 5 × 10 = 50 N",
+    "nota": "peso de A, puxa o fio"
    },
    {
-    "linha": "P(A) = 50 N",
-    "nota": "puxa o sistema"
+    "linha": "Q = (m_B + m_C) × g × sen θ = (3 + 2) × 10 × 0,5 = 25 N",
+    "nota": "B e C puxam rampa abaixo"
    },
    {
-    "linha": "P(B+C) × sen θ = (3 + 2) × 10 × 0,5",
-    "nota": "componente no plano"
+    "linha": "a = (P_A − Q)/(m_A + m_B + m_C) = (50 − 25)/(5 + 3 + 2) = 25/10 = 2,5 m/s²",
+    "nota": "aceleração dos três"
    },
    {
-    "linha": "P(B+C) × sen θ = 25 N",
-    "nota": "segura o sistema"
-   },
-   {
-    "linha": "a = (50 − 25)/(5 + 3 + 2)",
-    "nota": "resultante pela massa total"
-   },
-   {
-    "linha": "a = 25/10",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "a = 2,5 m/s²",
-    "nota": "aceleração"
+    "linha": "T − m_C × g × sen θ = m_C × a",
+    "nota": "2ª lei no bloco C"
    },
    {
     "linha": "T − 2 × 10 × 0,5 = 2 × 2,5",
-    "nota": "isola o bloco C"
+    "nota": "substitui"
    },
    {
     "linha": "T − 10 = 5",
     "nota": "calcula"
    },
    {
-    "linha": "T = 5 + 10",
-    "nota": "passa 10 somando"
-   },
-   {
-    "linha": "T = 15 N",
-    "nota": "tração BC"
+    "linha": "T = 5 + 10 = 15 N",
+    "nota": "tração entre B e C"
    }
   ],
   "visual": null,
@@ -499,7 +477,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P38612d97": {
   "n": "45",

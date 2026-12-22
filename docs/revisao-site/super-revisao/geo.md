@@ -15,7 +15,8 @@ por conteúdo.
 Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
 conta 1 (corrigidos lote a lote).
 
-CONTINUAR DE: G03.1 (lote 1 fechado, lote 2 no corretor, lote 3 no professor); G01.1 a G02.6 feitos; leigo sempre em sonnet (coordenação, 03/12; sessão da coordenação arquivada em 09/12); telas conferidas até G02.3, G02.4 a G02.6 no próximo crítico; só computador (dono, 13/12). Tamanho: até cerca de 320 palavras visíveis por questão, 380 com muitas contas. Fato escrito de memória pelo corretor é confirmado em fonte pelo professor novo.
+ORDEM DO DONO (22/12): "realize todas sem parar e depois publique": terminar todos os conteúdos de Geografia (até G13.2) sem pedir confirmação e então publicar no ar.
+CONTINUAR DE: G03.2 (3 lotes: 1 no segundo professor; 2 e 3 preparados); G01.1 a G03.1 feitos; leigo sempre em sonnet (coordenação, 03/12; sessão da coordenação arquivada em 09/12); telas conferidas até G02.3, G02.4 a G02.6 no crítico; só computador (dono, 13/12). Tamanho: até cerca de 320 palavras visíveis por questão, 380 com muitas contas. Fato escrito de memória pelo corretor é confirmado em fonte pelo professor novo.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -33,6 +34,7 @@ CONTINUAR DE: G03.1 (lote 1 fechado, lote 2 no corretor, lote 3 no professor); G
 | G02.4 | 55 | 4 | 202 | 7/57/103 | — (P58f8d037 A com certeza média; o alerta registra) | 50 / 5 |
 | G02.5 | 30 | 2 | 189 | 11/109/76 | — (Pc6512b1e B com certeza média: a E é discutível) | 28 / 2 |
 | G02.6 | 43 | 3 | 307 | 48/99/88 | — | 37 / 6 (em P71dc0341 a falha é a máscara do teste) |
+| G03.1 | 37 | 3 | 258 | 5/84/129 | — (P963cbeda C com certeza média dos dois professores, às cegas) | 35 / 2 |
 
 ## Gabaritos para a coordenação
 

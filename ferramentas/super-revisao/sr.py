@@ -337,6 +337,8 @@ def cmd_leigo(lote, so=None):
         def tira_lista(t):
             t = re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+(' + LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + LET + r')*)',
                        lambda x: x.group(1) + ' ' + troca(x.group(2)), t)
+            # "A é correta", "E é falsa": veredito de alternativa, mesmo quando a questão usa letras como rótulo
+            t = re.sub(LET + r'(?=\s+(?:é|está)\s+(?:correta|falsa|errada|verdadeira|certa|incorreta)\b)', lambda y: mapa[y.group(0)], t)
             if rotulo:
                 return t
             t = re.sub(LISTA, lambda x: troca(x.group(0)), t)
