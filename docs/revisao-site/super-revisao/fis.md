@@ -154,6 +154,14 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   IV), lendo a IV ("c² indica o quanto de energia está associada a uma quantidade de massa") como correta. A leitura da
   banca (quem diz a energia é m·c², não c² sozinho) se sustenta; vale o definitivo. A resolução explica a leitura.
   (urca.br bloqueado nesta sessão: o documento de recursos não foi reaberto aqui.)
+- **Print a recortar** Pcd6a9794 (UFU 2023 q19, F08.8): base cortada, a alternativa D (a correta) aparece pela metade.
+- **Transcrição** P55dfb6e8 (UECE 2024.2, F08.8): "T**1**" e "T**2**" gravados com negrito no lugar do índice (T₁, T₂);
+  quebra de linha sobrando em "com / temperaturas".
+- **Gabarito com ressalva** P193cf99a (PUC Minas 2026, F08.8; oficial B): os 30% do enunciado passam do limite de Carnot
+  entre 110 °C e 20 °C (23,5%); a letra não muda.
+- **Gabarito com ressalva** P4e91097e (ITA 2020 q15, F08.8; oficial E): dois professores às cegas marcaram C, tratando M1 como
+  máquina real (T < 225 K, I correta). A E se sustenta porque os dados só garantem T ≤ 225 K e o enunciado não diz que a
+  máquina é real nem ideal. Letra mantida; a resolução tem de mostrar as duas leituras. O dono pode decidir diferente.
 - **Gabarito com ressalva** P0e87de45 (F08.7; oficial B): pela área p × V o trabalho isotérmico seria cerca de 1074 cal, não
   os 2500 cal do enunciado; a B é a única com 32 L e trabalho igual ao calor dado. Aviso no último passo.
 - **Gabarito com ressalva** Pe1bf4a77 (Unifor 2025/1 q17, F08.7; oficial A): de 300 K a 900 K o gás ideal ganharia no mínimo
