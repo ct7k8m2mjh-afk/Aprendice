@@ -12,14 +12,32 @@ html.r15 .in2.pz.nv :is(.nv-cont-faixa, .bp-caixa9, .pv-cartao, .bq-cartao, .d14
 html.r15 .in2.pz.nv :is(.bp-caixa9, .pv-cartao, .bq-cartao, .d14-caixa) { border: 1px solid var(--cartao-borda); background: var(--folha); }
 html.r15 .in2.pz.nv .nv-cont-faixa { border-color: color-mix(in srgb, var(--c) 20%, var(--folha)); }
 
-/* ---------- 2. os títulos: os do site, sem enfeite ---------- */
-html.r15 .in2.pz.nv :is(h2, h3).tt { display: block; margin: 0; font: 800 32px/1.15 var(--titulo); letter-spacing: -0.022em; word-spacing: .04em; color: var(--tinta); }
-html.r15 .in2.pz.nv :is(h2, h3).tt::before, html.r15 .in2.pz.nv .tt .t2::before { content: none; }
-html.r15 .in2.pz.nv .tt .t2 { padding: 0; color: inherit; font-weight: inherit; white-space: normal; }
-html.r15 .in2.pz.nv #nv-cont-t { font-size: 25px; }
-/* título de caixa estreita: o do "Meu progresso" da matéria (.mp-tit), com o fio embaixo */
-html.r15 .in2.pz.nv .mp-tit { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--linha); font: 700 17px/1.2 var(--fonte); letter-spacing: -0.005em; color: var(--tinta); }
-html.r15 .in2.pz.nv .mp-tit .t2 { color: inherit; font-weight: inherit; }
+/* ---------- 2. os títulos ---------- */
+/* Padrão (ordem do Aaron, 22/12: "tracinho verde na última palavra"): o marca-texto da rodada 14, com o objeto 3D ao lado
+   e a pincelada lima atrás da última parte, em todos os títulos. As regras de base são as de html[data-tit='marca']. */
+html.r15[data-tit='marca'] .in2.pz.nv :is(h2, h3).tt { margin: 0; color: var(--tinta); }
+html.r15[data-tit='marca'] .in2.pz.nv .pc15-cab h3.tt { display: flex; align-items: center; flex-wrap: wrap; }
+html.r15[data-tit='marca'] .in2.pz.nv .pv-cab p { margin-top: 12px !important; }
+html.r15[data-tit='marca'] .in2.pz.nv .m15 .tt { --ic: url('pro/alvo.webp'); }
+html.r15[data-tit='marca'] .in2.pz.nv .p15 .tt { --ic: url('pro/barras.webp'); }
+/* nas caixas estreitas o título é um pouco menor, sem o fio */
+html.r15[data-tit='marca'] .in2.pz.nv :is(h2, h3).tt.mp-tit { margin: 0 0 14px -4px; padding: 0; border: 0; font-size: 24px; flex-wrap: nowrap; }
+html.r15[data-tit='marca'] .in2.pz.nv .tt.mp-tit::before { width: 46px; height: 46px; margin: -6px .1em -6px -2px; }
+/* "Sua preparação / para a Unesp": duas linhas ao lado do objeto, a marca na de baixo */
+html.r15[data-tit='marca'] .in2.pz.nv .p15 .tt.mp-tit { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: .3em; row-gap: 0; margin-bottom: 6px; }
+html.r15[data-tit='marca'] .in2.pz.nv .p15 .tt.mp-tit::before { grid-row: 1 / span 2; margin: 0 0 0 -2px; }
+html.r15[data-tit='marca'] .in2.pz.nv .p15 .tt.mp-tit .t2 { justify-self: start; margin-left: -.1em; }
+/* Flashcards: a palavra inteira leva a marca */
+html.r15[data-tit='marca'] .grande-tit.tt { display: flex; align-items: center; column-gap: .2em; font: 800 30px/1.1 var(--titulo); letter-spacing: -.035em; white-space: nowrap; --ic: url('pro/fichas.webp'); }
+html.r15[data-tit='marca'] .grande-tit.tt::before { margin: -10px 0 -10px -6px; }
+html.r15[data-tit='marca'] .grande-p { margin-top: 14px; }
+
+/* O jeito liso do site (o da primeira versão da rodada 15) continua à mão em ?tit=app */
+html.r15[data-tit='app'] .in2.pz.nv :is(h2, h3).tt { display: block; margin: 0; font: 800 32px/1.15 var(--titulo); letter-spacing: -0.022em; word-spacing: .04em; color: var(--tinta); }
+html.r15[data-tit='app'] .in2.pz.nv :is(h2, h3).tt::before, html.r15[data-tit='app'] .in2.pz.nv .tt .t2::before, html.r15[data-tit='app'] .grande-tit.tt::before { content: none; }
+html.r15[data-tit='app'] .in2.pz.nv .tt .t2 { padding: 0; color: inherit; font-weight: inherit; white-space: normal; }
+html.r15[data-tit='app'] .in2.pz.nv #nv-cont-t { font-size: 25px; }
+html.r15[data-tit='app'] .in2.pz.nv :is(h2, h3).tt.mp-tit { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--linha); font: 700 17px/1.2 var(--fonte); letter-spacing: -0.005em; color: var(--tinta); }
 
 /* ---------- 3. os botões: lisos, como o .btn do site ---------- */
 html.r15 .in2.pz.nv :is(.nv-cont, .op, .d14) .pz-tecla { --k: var(--p); --k-tx: #FFFFFF; height: auto; min-height: 46px; padding: 0 20px; border-radius: var(--r-ctl); background: var(--k); color: var(--k-tx);
@@ -191,7 +209,12 @@ html.r15 .in2.pz.nv .pz-seg button { height: 44px; }
 
 /* ---------- 7. 1280 px ---------- */
 @media (max-width: 1439px) {
-  html.r15 .in2.pz.nv :is(h2, h3).tt, html.r15 .grande-tit { font-size: 25px; }
+  html.r15[data-tit='app'] .in2.pz.nv :is(h2, h3).tt:not(.mp-tit), html.r15 .grande-tit { font-size: 25px; }
+  html.r15[data-tit='marca'] .in2.pz.nv :is(h2, h3).tt:not(.mp-tit):not(#nv-cont-t), html.r15[data-tit='marca'] .grande-tit.tt { font-size: 26px; }
+  html.r15[data-tit='marca'] .in2.pz.nv #nv-cont-t { font-size: 23px; }
+  html.r15[data-tit='marca'] .in2.pz.nv :is(h2, h3).tt.mp-tit { font-size: 22px; }
+  html.r15[data-tit='marca'] .in2.pz.nv .tt:not(.mp-tit)::before, html.r15[data-tit='marca'] .grande-tit.tt::before { width: 48px; height: 48px; }
+  html.r15[data-tit='marca'] .in2.pz.nv .tt.mp-tit::before { width: 42px; height: 42px; }
   html.r15 .fp-frente { font-size: 15px; }
   html.r15 .grande-txt { flex-basis: 196px; }
   html.r15 .in2.pz.nv .pc15 .bp-corpo { grid-template-columns: 124px minmax(0, 1fr); gap: 20px; padding: 0 22px 0 20px; }

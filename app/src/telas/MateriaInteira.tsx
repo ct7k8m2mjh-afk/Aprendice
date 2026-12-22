@@ -14,7 +14,7 @@ import { Marcado, Tabuleiro } from '../ui/revisao-livro/Tabuleiro';
 import { RevisaoGeralTela } from './RevisaoGeral';
 import '../estilo/livro.css';
 
-/** As paradas de cada tópico com lição em passos (para saber se a lição está toda em "Entendi"). */
+/** As paradas de cada tópico com lição em passos (para saber se a lição está toda lida). */
 function useParadas(m: MateriaId, ids: readonly string[] | undefined): Record<string, string[]> | null {
   const chave = (ids || []).join('|');
   const [x, setX] = useState<{ k: string; p: Record<string, string[]> } | null>(null);
@@ -31,7 +31,7 @@ function useParadas(m: MateriaId, ids: readonly string[] | undefined): Record<st
 /**
  * A MATÉRIA INTEIRA (/m/mat/geral/materia): o tabuleiro aprovado pelo dono em 13/12/2026 (`rev-mapa-materia`, "Tabuleiro").
  * Capítulos e tópicos = o índice da revisão (o mesmo do sumário do livro), agrupados em áreas por logica/materiaInteira.ts;
- * progresso real do aluno (lido no resumo, paradas em "Entendi"); a casa atual é a do último tópico aberto no livro.
+ * progresso real do aluno (lido no resumo, paradas lidas); a casa atual é a do último tópico aberto no livro.
  * Tela inteira por cima da casca, como o livro; a migalha "Revisão" volta ao site.
  */
 export function MateriaInteiraTela() {

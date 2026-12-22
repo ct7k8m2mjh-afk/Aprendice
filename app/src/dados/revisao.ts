@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react';
 import type { CartaoTeoria, MateriaId } from './tipos';
 import type { RevisaoGeral } from '../logica/revisaoGeral';
+import type { FolhasTopico } from '../logica/folha';
 import type { Licao } from '../logica/revisaoLivro';
 
 const PREVIA = import.meta.env.VITE_PREVIA === '1';
@@ -77,7 +78,9 @@ export interface IndiceRevisao { materia: MateriaId; obra?: string; temas: Recor
    *  em Filosofia e Sociologia, quantos tópicos em cada parte */
   geral?: { n: number; imagens?: number; partes?: Record<string, number> };
   /** revisão em livro: ids dos tópicos da revisão geral que já têm a lição completa (revisao/licoes/<id>.json) */
-  licoes?: string[] }
+  licoes?: string[];
+  /** revisão em livro: ids dos tópicos que têm a folha organizada (revisao/folhas/<id>.json) */
+  folhas?: string[] }
 
 const VAZIO: IndiceRevisao = { materia: 'fis', temas: {} };
 const cacheIndice = new Map<MateriaId, Promise<IndiceRevisao>>();
@@ -229,4 +232,34 @@ export function useLicao(m: MateriaId | null | undefined, id: string | null | un
   }, [m, id]);
   if (!k) return null;
   return x && x.k === k ? x.l : undefined;
+}
+
+const cacheFolhas = new Map<string, Promise<FolhasTopico | null>>();
+/** As folhas de um tópico da revisão geral (docs/revisao/<m>/folhas/<id>.json; logica/folha.ts): só busca quando o índice
+ *  diz que existem. null = o tópico ainda não tem folha. */
+export function carregaFolhas(m: MateriaId, id: string): Promise<FolhasTopico | null> {
+  const k = m + '/' + id;
+  let p = cacheFolhas.get(k);
+  if (!p) {
+    p = carregaIndiceRevisao(m).then((ind) => (ind.folhas?.includes(id) && !PREVIA
+      ? fetch(BASE + m + '/revisao/folhas/' + encodeURIComponent(id) + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      : null));
+    // sem internet na hora: não guarda a falha, para a próxima tentativa buscar de novo
+    p.then((f) => { if (!f) cacheFolhas.delete(k); });
+    cacheFolhas.set(k, p);
+  }
+  return p;
+}
+/** undefined = carregando; null = o tópico não tem folha */
+export function useFolhas(m: MateriaId | null | undefined, id: string | null | undefined): FolhasTopico | null | undefined {
+  const [x, setX] = useState<{ k: string; f: FolhasTopico | null } | undefined>(undefined);
+  const k = m && id ? m + '/' + id : '';
+  useEffect(() => {
+    if (!m || !id) return;
+    let vivo = true;
+    carregaFolhas(m, id).then((f) => { if (vivo) setX({ k: m + '/' + id, f }); });
+    return () => { vivo = false; };
+  }, [m, id]);
+  if (!k) return null;
+  return x && x.k === k ? x.f : undefined;
 }

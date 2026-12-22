@@ -354,11 +354,20 @@ def ids_geral_de(m):
     return {t.get('id') for t in ler(f).get('topicos', [])}
 
 
+PARTES_FOLHA = ('titulo', 'ideia', 'regra', 'fig', 'exemplo', 'cuidado')
+
+
+def confere_folha(f, onde):
+    """O mínimo para não levar folha quebrada ao site (a conferência completa é o teste app/src/testes/folha.test.ts)."""
+    falta = [k for k in PARTES_FOLHA if not f.get(k)]
+    if falta:
+        raise ErroRevisao(f'{onde}: falta {", ".join(falta)}')
+
+
 def licoes_materia(m, saida, ids_geral=None):
-    """Revisão em livro (estrutura aprovada pelo dono em 13/12/2026): docs/revisao/<m>/licoes/<id>.json ->
-    public/conteudo/<m>/revisao/licoes/<id>.json. Uma lição por tópico da revisão geral (o id é o do tópico em geral.json);
-    formato em docs/revisao/FORMATO-LICAO.md. Aqui só o mínimo para não levar arquivo quebrado ao site (a conferência
-    completa, com as cenas da figura, é o teste app/src/testes/revisaoLivro.test.ts). Devolve os ids, em ordem."""
+    """Lições do livro de revisão: docs/revisao/<m>/licoes/<id>.json -> public/conteudo/<m>/revisao/licoes/<id>.json. O id é
+    o do tópico em geral.json; cada parada é uma folha organizada (dono, 22/12/2026); formato em
+    docs/revisao/FORMATO-LICAO.md. Devolve os ids, em ordem."""
     pasta = os.path.join(FONTE, m, 'licoes')
     if not os.path.isdir(pasta):
         return []
@@ -366,7 +375,7 @@ def licoes_materia(m, saida, ids_geral=None):
     for a in sorted(f for f in os.listdir(pasta) if f.endswith('.json')):
         onde = f'docs/revisao/{m}/licoes/{a}'
         d = ler(os.path.join(pasta, a))
-        falta = [k for k in ('id', 'capitulo', 'titulo', 'resumo', 'figura', 'blocos', 'confira') if not d.get(k)]
+        falta = [k for k in ('id', 'capitulo', 'titulo', 'resumo', 'grupos', 'blocos', 'confira') if not d.get(k)]
         if falta:
             raise ErroRevisao(f'{onde}: falta {", ".join(falta)}')
         if d['id'] != a[:-5]:
@@ -375,11 +384,11 @@ def licoes_materia(m, saida, ids_geral=None):
             raise ErroRevisao(f'{onde}: {d["id"]} não é um tópico de docs/revisao/{m}/geral.json')
         blocos = set()
         for i, b in enumerate(d['blocos']):
-            falta = [k for k in ('id', 'titulo', 'pergunta', 'texto', 'cena', 'guarde') if not b.get(k)]
-            if falta:
-                raise ErroRevisao(f'{onde}: bloco {i + 1} sem {", ".join(falta)}')
+            if not b.get('id') or not b.get('pergunta'):
+                raise ErroRevisao(f'{onde}: parada {i + 1} sem id ou sem pergunta')
+            confere_folha(b, f'{onde}: parada {i + 1}')
             if b['id'] in blocos:
-                raise ErroRevisao(f'{onde}: id de bloco repetido ({b["id"]})')
+                raise ErroRevisao(f'{onde}: id de parada repetido ({b["id"]})')
             blocos.add(b['id'])
         for i, q in enumerate(d['confira']):
             alts = q.get('alts') or []
@@ -388,6 +397,29 @@ def licoes_materia(m, saida, ids_geral=None):
                 raise ErroRevisao(f'{onde}: pergunta {i + 1} do Confira incompleta (p, alts, certa, porque, bloco)')
         d['materia'] = m
         gravar(os.path.join(saida, 'licoes', d['id'] + '.json'), d)
+        ids.append(d['id'])
+    return ids
+
+
+def folhas_materia(m, saida, ids_geral=None):
+    """Folhas dos tópicos sem lição: docs/revisao/<m>/folhas/<id>.json -> public/conteudo/<m>/revisao/folhas/<id>.json.
+    De uma a três páginas duplas por tópico, com as mesmas partes das paradas. Devolve os ids, em ordem."""
+    pasta = os.path.join(FONTE, m, 'folhas')
+    if not os.path.isdir(pasta):
+        return []
+    ids = []
+    for a in sorted(f for f in os.listdir(pasta) if f.endswith('.json')):
+        onde = f'docs/revisao/{m}/folhas/{a}'
+        d = ler(os.path.join(pasta, a))
+        if d.get('id') != a[:-5]:
+            raise ErroRevisao(f'{onde}: o id ({d.get("id")}) tem de ser o nome do arquivo')
+        if ids_geral is not None and d['id'] not in ids_geral:
+            raise ErroRevisao(f'{onde}: {d["id"]} não é um tópico de docs/revisao/{m}/geral.json')
+        if not 1 <= len(d.get('folhas') or []) <= 3:
+            raise ErroRevisao(f'{onde}: de 1 a 3 páginas duplas')
+        for i, f in enumerate(d['folhas']):
+            confere_folha(f, f'{onde}: página {i + 1}')
+        gravar(os.path.join(saida, 'folhas', d['id'] + '.json'), {'id': d['id'], 'folhas': d['folhas']})
         ids.append(d['id'])
     return ids
 
@@ -421,6 +453,9 @@ def converte(materias=None):
         licoes = licoes_materia(m, saida, ids_geral_de(m))
         if licoes:
             indice['licoes'] = licoes
+        folhas = folhas_materia(m, saida, ids_geral_de(m))
+        if folhas:
+            indice['folhas'] = folhas
         temas = {}
         fotos = 0
         for a in arqs:
@@ -447,7 +482,7 @@ def converte(materias=None):
         cartoes = alimenta_teoria(m, temas)
         rel[m] = {'temas': len(temas), 'slides': sum(sum(t['subs'].values()) for t in indice['temas'].values()),
                   'fotos': fotos, 'cartoes_teoria': cartoes, 'resumos': n_res, 'imagens_resumo': n_img,
-                  'geral': (geral or {}).get('n', 0), 'imagens_geral': (geral or {}).get('imagens', 0), 'licoes': len(licoes)}
+                  'geral': (geral or {}).get('n', 0), 'imagens_geral': (geral or {}).get('imagens', 0), 'licoes': len(licoes), 'folhas': len(folhas)}
     return rel
 
 

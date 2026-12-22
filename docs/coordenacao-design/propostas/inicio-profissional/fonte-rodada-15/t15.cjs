@@ -125,7 +125,13 @@ const escolhe = async (p, im) => {
     t('a Meta antiga (escura) não aparece no Início', await p.$eval('.op > .op-sec.bd', (x) => getComputedStyle(x).display === 'none'));
     const est = await p.evaluate(() => { const c = (s) => getComputedStyle(document.querySelector(s)); return { raio: [c('.pc15').borderRadius, c('.grande-item').borderRadius, c('.m15').borderRadius, c('.pv-cartao').borderRadius, c('.p15 .bq-cartao').borderRadius, c('.nv-cont-faixa').borderRadius], tit: c('#bp-t').fontFamily.split(',')[0] + ' ' + c('#bp-t').fontWeight + ' ' + c('#bp-t').fontSize, tg: c('.grande-tit').fontSize, botao: c('.nv-cont .pz-tecla').borderRadius + ' ' + c('.nv-cont .pz-tecla').minHeight }; });
     t('todas as caixas com o canto de 18 px do site', est.raio.every((r) => r === '18px'), est.raio);
-    t('título de bloco como no site (Inter Tight 800, 32 px em 1440 e 25 px em 1280)', est.tit === `"Inter Tight" 800 ${W >= 1440 ? 32 : 25}px` && est.tg === `${W >= 1440 ? 32 : 25}px`, est);
+    t('título de bloco em Inter Tight 800 (30 px em 1440, 26 px em 1280)', est.tit === `"Inter Tight" 800 ${W >= 1440 ? 30 : 26}px` && est.tg === `${W >= 1440 ? 30 : 26}px`, est);
+    // os títulos com o marca-texto (ordem do Aaron): pincelada lima atrás da última parte e o objeto ao lado, em todos
+    const mk = await p.evaluate(() => ['#bp-t', '.fl15 .grande-tit', '#bm15-t', '#pv-t', '#bq-t'].map((s) => { const h = document.querySelector(s), t2 = h.querySelector('.t2'); const a = getComputedStyle(t2, '::before'), o = getComputedStyle(h, '::before'); const r = h.getBoundingClientRect(), c = h.closest('.bp-caixa9, .grande-item, .m15, .pv-cartao, .bq-cartao').getBoundingClientRect(); return { s, marca: /C9E43B/i.test(a.backgroundImage), obj: /webp/.test(o.backgroundImage) && parseFloat(o.width) >= 42, cabe: r.right <= c.right - 8 && t2.getBoundingClientRect().right <= c.right - 8, linhas: Math.round(r.height) }; }));
+    t('os cinco títulos têm a marca lima na última parte', mk.every((x) => x.marca), mk);
+    t('os cinco títulos têm o objeto 3D ao lado', mk.every((x) => x.obj), mk);
+    t('nenhum título vaza da caixa', mk.every((x) => x.cabe), mk);
+    t('Continue de onde parou também leva a marca', await p.$eval('#nv-cont-t .t2', (x) => /C9E43B/i.test(getComputedStyle(x, '::before').backgroundImage)));
     t('botão liso do site (canto de 11 px, 46 px de altura)', est.botao === '11px 46px', est.botao);
 
     /* ---------- 4. todo botão leva a algum lugar ---------- */

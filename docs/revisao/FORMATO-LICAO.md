@@ -1,121 +1,91 @@
-# Formato da lição da revisão em livro (`docs/revisao/<matéria>/licoes/<id>.json`)
+# Formato das folhas do livro de revisão
 
-A revisão em livro ("O livro com mapa e aula em passos", aprovada pelo dono em 13/12/2026) mostra um capítulo do livro por tópico da revisão geral. O tópico que tem **lição** abre com mapa do capítulo, paradas lidas em passos, Confira e Folha de véspera; o tópico sem lição abre numa página dupla simples, com o que já está em `geral.json`.
+Vale para toda página do livro de revisão (Matemática primeiro). O desenho foi aprovado pelo dono em 22/12/2026 (`rev-fichario-organizado`); o porquê de cada parte está em `docs/revisao-site/atelie/revisao-livro/fichario/ORGANIZACAO.md`.
 
-Uma lição é um arquivo JSON por tópico. O nome do arquivo e o campo `id` são o **id do tópico em `docs/revisao/<matéria>/geral.json`** (ex.: `M10.4.json`). Esse id e os ids das paradas são a chave do progresso do aluno: **não mudam** (princípio 7).
+O dono recusou as versões anteriores porque estavam **confusas**: "ESTUDE COMO ORGANIZER TODO O CONTEUDO ANTES DE FAZER O DESING". E pediu: "voce precisa ter certeza que a revisao sera entendida pelo usuario". Por isso toda página tem **as mesmas partes, na mesma ordem**, e só o que ensina.
 
-Primeira lição: `docs/revisao/mat/licoes/M10.4.json` (Ciclo trigonométrico e arcos), levada do protótipo aprovado sem mudar o texto (conferido pela lente de fatos em 12/12/2026; o teste `app/src/testes/revisaoLivro.test.ts` compara palavra por palavra com `docs/revisao-site/atelie/revisao-livro/prototipo/kit/conteudo.js`).
+## Onde ficam os arquivos
+| O que | Arquivo |
+|---|---|
+| Tópico (uma a três páginas duplas) | `docs/revisao/mat/folhas/<ID>.json` |
+| A figura de cada página | `docs/revisao/mat/folhas/figuras/<ID>.mjs` (2.ª página: `<ID>-2.mjs`; 3.ª: `<ID>-3.mjs`) |
+| Lição com mapa, paradas e Confira | `docs/revisao/mat/licoes/<ID>.json` |
 
-## Como o texto é escrito
+O `<ID>` é o do tópico em `docs/revisao/mat/geral.json` e **não muda**: é a chave do progresso do aluno (princípio 7).
 
-Vale para todo campo de texto (título, pergunta, parágrafos, fórmula, células da tabela, exemplo, guarde, cuidado, Confira):
+## A página dupla: `{ "id": "M01.1", "folhas": [ FOLHA, … ] }`
+À esquerda o aluno **entende**; à direita ele **usa**.
 
-- **Matemática entre `$…$`**, no mesmo LaTeX das revisões do site (`app/src/logica/latex.ts`): fração **sempre** `\frac{a}{b}` (o site empilha: numerador, barra, denominador) e raiz `\sqrt{x}`. Dentro das chaves vai o texto como se lê: `$\frac{π}{180°}$`, `$\frac{\sqrt{3}}{2}$`, `$\frac{cateto adjacente}{hipotenusa}$`. Nunca "3/5" nem "3 ÷ 5" na linha (a validação recusa "número/número" fora de `$…$`).
-- **Negrito entre `**…**`**: `um **giro**: um ponto que anda…`.
-- Sem HTML. Sinal de menos é "−" (U+2212), grau é "°", espaço de milhar é o espaço fino sem quebra (U+202F), como no resto do site.
-- Só a fração e a raiz vão entre `$…$`; o resto da conta é texto: `210° · $\frac{π}{180°}$`, `cos² x = 1 − $\frac{9}{25}$ = $\frac{16}{25}$`.
-
-Para o leitor de tela e para a busca, a fração é lida "a sobre b" e a raiz "raiz de x".
-
-## Estrutura
-
-```
-{
- "id": "M10.4",                      // id do tópico em geral.json (= nome do arquivo)
- "materia": "mat",
- "capitulo": "Trigonometria",
- "titulo": "Ciclo trigonométrico e arcos",
- "resumo": "uma ou duas frases: o que o capítulo ensina (aparece como dica do subtítulo do mapa)",
- "resumo_curto": "uma linha para o mapa (opcional; sem ele o mapa mostra o resumo)",
- "figura": "ciclo",                  // nome da figura animada no registro de figuras (ver abaixo)
- "antes":  [ {"id": "M10.1", "titulo": "..."} ],   // tópicos para ler antes (opcional; abrem no livro)
- "depois": [ {"id": "M10.5", "titulo": "..."} ],   // tópicos para ler depois (opcional)
- "na_prova": { "total": 68, "texto": "frase com a contagem e os anos", "provas": ["Unicamp", "UERJ"] },   // opcional
- "blocos": [ <PARADA>, ... ],        // as paradas do capítulo, na ordem do caminho (o mapa foi desenhado com 10)
- "confira": [ <PERGUNTA>, ... ]      // "Confira se entendeu": pelo menos uma
-}
-```
-
-### PARADA
-
-```
-{
- "id": "radiano",                    // curto, sem espaço; único na lição; NÃO muda depois de publicado
- "titulo": "Grau e radiano",         // aparece no mapa (1 a 3 linhas de até ~20 letras) e no alto da página
- "pergunta": "O que é 1 radiano, e por que π rad vale 180°?",   // o que o aluno se pergunta; aparece sozinha, antes do texto
- "texto": [ "parágrafo 1", "parágrafo 2", ... ],                // um parágrafo por clique (2 a 4)
- "cena": "radiano",                  // cena da figura nesta parada (tem de existir na figura)
- "mov": [ [[0, 300], [57.3, 1400]], null, ... ],   // opcional: o que a figura faz quando cada parágrafo entra
- "formula": "π rad = 180°",          // opcional: o quadro da fórmula, sob a figura
- "formula_em": 2,                    // opcional: parágrafo (a contar do zero) em que a fórmula chega; padrão 0
- "tabela": <TABELA>,                 // opcional
- "exemplo": <EXEMPLO>,               // opcional: escrito à mão no caderno, uma passagem por clique
- "guarde": "π rad = 180°. O resto sai por regra de três.",      // a frase para levar (fecho e Folha de véspera)
- "guarde_forte": ["π rad = 180°"],   // opcional: trechos do guarde em negrito na Folha de véspera (têm de estar no guarde)
- "cuidado": "a pegadinha (opcional)"
-}
-```
-
-**Movimento da figura** (`mov`, e `mov` de cada passagem do exemplo): lista de `[valor, milissegundos]`, tocados em sequência. O valor é o que a figura sabe mostrar; na figura `ciclo` é o **ângulo em graus** (pode passar de 360 ou ser negativo). `mov` da parada tem um item por parágrafo; `null` toca a cena do começo.
-
-### TABELA
-
-```
-{
- "cab": ["graus", "30°", "45°"],     // a primeira coluna é a do rótulo
- "lin": [ ["radianos", "$\\frac{π}{6}$", "$\\frac{π}{4}$"] ],   // toda linha com o mesmo número de células do cabeçalho
- "em": 2,                            // opcional: parágrafo em que a tabela chega; padrão 0
- "valores": [30, 45],                // opcional: valor da figura que cada coluna mostra ao ser clicada (um por coluna)
- "acende": "quadrante",              // opcional: a coluna acesa acompanha o quadrante da figura (padrão: o valor)
- "linha_por_paragrafo": true         // opcional: as linhas aparecem uma a cada parágrafo
-}
-```
-Célula só com `+` ou `−` sai como sinal (o negativo na cor de erro). Linha cujo rótulo é `cos` leva a cor do cosseno da figura.
-
-### EXEMPLO
-
-```
-{
- "enunciado": "Escreva 210° em radianos.",
- "passos": [
-   { "faz": "Multiplique por π sobre 180°.", "conta": "210° · $\\frac{π}{180°}$", "mov": [[210, 1200]] },
-   { "faz": "Simplifique 210 e 180 por 30.", "conta": "$\\frac{210π}{180}$ = $\\frac{7π}{6}$",
-     "risca": { "seg": 0, "itens": [["210", "7", "cima"], ["180", "6", "baixo"]] } }
- ],
- "resposta": "210° = $\\frac{7π}{6}$ rad"
-}
-```
-- `faz`: o que fazer, em palavras (página esquerda). `conta`: a conta daquela passagem (caderno, letra à mão). A conta é escrita **um pedaço por igualdade**: os pedaços são separados por `" = "`.
-- `risca` (opcional): o que é riscado depois de escrito. `seg` é o pedaço da conta (a contar do zero); cada item é `[trecho, o que fica no lugar, "cima" | "baixo" | "", ocorrência]`: o trecho é riscado e o valor novo aparece em cima ou embaixo, na caneta de correção (valor vazio = só o risco). `"antes": {"passo": 0, "seg": 1, "t": "3 · 360° +"}` risca um trecho de uma passagem **anterior** antes de esta ser escrita. Se o trecho não for achado, a conta só não ganha o risco.
-
-### PERGUNTA do Confira
-
-```
-{ "p": "Quanto vale 210° em radianos?", "alts": ["$\\frac{5π}{6}$", "$\\frac{7π}{6}$", "$\\frac{7π}{3}$", "$\\frac{4π}{3}$"],
-  "certa": 1, "porque": "210° · $\\frac{π}{180°}$ = $\\frac{7π}{6}$.", "bloco": "radiano" }
-```
-De 2 a 4 alternativas, **uma certa só** (`certa` é a posição, a contar do zero; alternativas repetidas são recusadas). `porque` aparece na hora. `bloco` é o id da parada de onde a pergunta vem (o aluno pode reler dali).
-
-## Figuras animadas
-
-A lição pede a figura pelo nome (`figura`) e, em cada parada, a `cena`. Os motores ficam em `app/src/ui/revisao-livro/figuras/` atrás de um registro (`registro.ts`); para um tópico ganhar a sua figura, escreve-se o motor (interface em `tipos.ts`) e acrescenta-se uma linha no registro, sem mexer em tela nenhuma.
-
-| Figura | Cenas | Valor do movimento |
+| Campo | O que é | Limite |
 |---|---|---|
-| `ciclo` (`figuras/ciclo.ts`) | `giro`, `radiano`, `arco`, `quadrantes`, `coordenadas`, `sinais`, `notaveis`, `reducao`, `voltas`, `pitagoras` (e `livre`, usada em "Mexer na figura") | ângulo em graus |
+| `titulo` | o nome do assunto | cabe em uma linha (até uns 32 caracteres; o título do tópico, se couber) |
+| `ideia` | lista de 1 ou 2 frases curtas: o que é e para que serve | até 4 linhas no total |
+| `regra` | a única caixa azul: `conta` (fórmula à mão), **ou** `txt` (frase para guardar), **ou** `tabela`; e `nota` opcional (o que é cada letra) | 1 fórmula, ou 1 frase, ou 1 tabela |
+| `fig` | a ideia desenhada (ver "A figura") | 1 |
+| `porque` | opcional: `{ "tit": "Por quê", "txt": ["…"], "conta": "…" }`: de onde vem a regra, em palavras | até 3 linhas |
+| `tabela` | opcional: os casos da regra: `{ "tit", "cab": [], "lin": [[]], "sem1", "txt", "larga" }` | até 4 linhas |
+| `exemplo` | `{ "p": "pergunta", "passos": [ { "faz": "…", "conta": "…" } ] }` | 2 a 5 passos |
+| `mais` | opcional: `[ { "tit": "…", "txt": "…" } ]`: um caso que cai em prova | 1 ou 2, até 2 linhas cada |
+| `cuidado` | o erro que mais acontece, em uma frase (o site escreve "Cuidado:" antes) | 1 a 2 linhas |
 
-## Do arquivo ao site
+Use `porque` **ou** `tabela` na direita (os dois só se couber). `regra.alta: true` quando a fórmula tem fração com raiz ou duas alturas. `regra.lembrete` (nas paradas de uma lição e nos tópicos: aparece também no painel Véspera): a condição da regra em poucas palavras, que vai ao lado da conta na Folha de véspera. Em tabelas: a 1.ª célula de cada linha é o nome dela (com `sem1: true`, não é); `txt: true` para células em texto; `larga: true` para contas compridas; na tabela dentro da `regra`, `cab` pode faltar e a `nota` vai embaixo dela.
 
-- `app/scripts/revisao.py` (`licoes_materia`, chamado pelo `converte.py`) confere o mínimo (campos obrigatórios, id igual ao nome do arquivo e existente em `geral.json`, ids de parada únicos, Confira completo) e grava `app/public/conteudo/<m>/revisao/licoes/<id>.json`. O índice `revisao/indice.json` ganha `licoes: ["M10.4", ...]`: o site só busca a lição que existe, e o sumário do livro marca esses tópicos com "lição completa, em passos".
-- A conferência completa é `validaLicao` (`app/src/logica/revisaoLivro.ts`), rodada sobre todos os arquivos pelo teste `app/src/testes/revisaoLivro.test.ts`: campos de cada parada, cenas que existem na figura, movimentos bem formados, tabela retangular, fração nunca em linha, Confira com uma certa só.
-- Para ver no site local: `cd app && python3 scripts/revisao.py <matéria>` (ou o `converte.py` inteiro) e abrir `/m/<matéria>/geral/<id>`. Hoje só Matemática abre no livro (`MATERIAS_COM_LIVRO` em `logica/revisaoLivro.ts`); as outras matérias continuam na tela de tópicos.
+**Tópico grande demais para uma página:** divida em duas (no máximo três) páginas duplas, cada uma com um assunto e título próprio. Nunca aperte. O título da 1.ª página pode ser o do tópico; o da 2.ª diz do que ela trata.
 
-## Progresso do aluno
+## Como escrever
+Para um aluno que está vendo o assunto **pela primeira vez** ou que esqueceu tudo:
+1. **Português simples, frase curta, fala direta** ("Some tudo e divida pela quantidade"). Nada de "note que", "basta", "é fácil ver", "analogamente".
+2. **Toda palavra nova é explicada na primeira vez que aparece**, na mesma frase, e vai em `**negrito**`. Toda letra da fórmula é explicada na `nota`.
+3. **A regra vem antes do exemplo, e o exemplo usa a regra da página**, com números pequenos que dão conta redonda.
+4. **O exemplo não salta nenhuma passagem.** O `faz` diz o que fazer e por quê; a `conta` mostra. Se tira raiz, a raiz aparece; se passa para o outro lado, a linha antes e a depois aparecem.
+5. **O que é passo não fica no "Cuidado"**: quem lê com pressa pula o aviso.
+6. **A figura, o exemplo e a regra conversam**: mesmos números ou mesmas letras quando der.
+7. **Só o que ensina.** Nada de "cai na prova", ano, contagem, dica de estudo, pergunta ao aluno ("entendeu?"), convite para treinar, link.
+8. **Não perca conteúdo**: todos os `pontos` e a `pegadinha` do tópico em `geral.json` têm de estar na página (reescritos). Se um ponto está errado ou incompleto, corrija e avise no relatório. Pode acrescentar o que a prova cobra e falta, se couber.
+9. **Zero erro.** Toda conta é conferida por programa. Condições não se omitem (a ≠ 0, x > 0, "só no triângulo retângulo", ângulo em radianos…).
+10. Sem emoji, sem travessão no meio da frase, sem fração na linha ("3/5"), sem "÷" onde cabe fração.
 
-Fica no estado do aluno, em `materias[<m>].livro` (campo novo e opcional; a versão do estado não mudou): por tópico, o estado de cada parada (`ok` = Entendi, `dep` = voltar depois), a parada onde ele parou (a fita "parei aqui") e o passo onde estava nela (`parei.p`, opcional: é ali que a parada reabre), as respostas do Confira, os trechos que ele marcou com marca-texto (por parágrafo) e o palpite que escreveu em cada pergunta. Cada parte guarda o momento da mudança; ao juntar dois aparelhos fica a mais recente. "Lido" e "marcado para rever" dos tópicos sem lição continuam em `materias[<m>].geral`, como na revisão geral.
+## Marcas do texto
+Valem em todo campo:
+- `$…$` conta em LaTeX: fração `$\frac{a}{b}$` (o site empilha), raiz `$\sqrt{x}$`, expoente `$x^{n}$`, índice `$a_{n}$`. Ponha entre `$…$` **frações, raízes, expoentes e índices com letra**; o resto da conta é texto normal: `x = $\frac{3}{9}$ = $\frac{1}{3}$`. Espaço dos dois lados de `=`, `+`, `−`, `·`. "²" e "³" podem ir direto: `x² − 5x`. Dentro de `$…$`, escreva "−" e "·" como sinais mesmo.
+- `[r:…]` a **resposta** do exemplo, marcada num tom suave. Todo exemplo tem ao menos uma; só a resposta final (ou cada resposta, se a pergunta pede várias).
+- `[n:…]` trecho que não pode quebrar no fim da linha: use em toda conta curta no meio de uma frase: `[n:x = 3]`, `[n:Δ > 0]`.
+- `**…**` negrito (palavra nova; no máximo 3 por página). `\n` quebra de linha (só em `faz`, `conta` e `regra.txt`).
+- `[cos:…]` terracota e `[sen:…]` azul: para ligar uma palavra ou parte da conta à mesma cor na figura (nos assuntos sem seno e cosseno também servem: por exemplo, catetos em terracota e hipotenusa em azul). Use pouco.
+- `[m:1|2;3|4]` matriz, `[d:1|2;3|4]` determinante, `[b:5;2]` número binomial (5 sobre 2).
+- Menos é "−" (U+2212), grau é "°", vezes é "·", decimal com vírgula, milhar com espaço (`1 110`), reais `R$` se escreve `R\u0024`: **use "reais"** (o cifrão abre conta).
+- Aspas do português “ ”. Conjuntos: `$\mathbb{R}$` só em conta à mão; em frase, escreva "números reais".
 
-No tabuleiro "A matéria inteira" (`/m/mat/geral/materia`), um tópico com lição conta como estudado quando todas as paradas estão em "Entendi" (ou quando foi marcado como lido no resumo); com pelo menos uma parada entendida, o capítulo aparece como começado. Nenhum campo novo no estado.
+## A figura
+Desenho próprio, em `figuras/<ID>.mjs`, com as peças de `figuras/ferramentas.mjs` (leia as notas dele). O arquivo exporta:
+```js
+import { W, texto, seg, area, ponto, pauta } from './ferramentas.mjs';
+export const desc = 'Frase que descreve a figura para quem não vê.';
+export const alturas = [390, 300];   // múltiplos de 30, da maior para a menor; entra a maior que couber
+export const desenho = (H) => { /* devolve o SVG para a altura H */ return ''; };
+```
+Depois: `node app/scripts/figuras_folha.mjs <ID>` (põe o desenho no JSON).
+- A figura **mostra a ideia**, não enfeita: o aluno tem de entender a regra só de olhar para ela.
+- Largura 668; o miolo vai de x = 44 a x = 596 e o meio é x = 320. Eixos, bases e topos caem na pauta (`pauta(y)`); os nomes sentam nela (`texto` já faz isso).
+- Poucos nomes, perto do que nomeiam, letra `'m'` nos principais. Duas cores no máximo: azul da matéria e terracota. Nada de sombra, gradiente ou 3D falso; em sólidos, as arestas de trás são tracejadas (`f-pj`).
+- Proporções verdadeiras: 30° é 30°, a reta passa onde diz, a coluna 6 é o dobro da 3. Calcule as coordenadas; não chute.
+- Alturas: a maior entre 270 e 420, a menor que ainda se lê bem (180 a 300). A folha esquerda tem espaço para cerca de 645px no total (título 60, cada linha de texto 30, caixa da regra 45 a 250).
 
-## Antes de publicar uma lição
+## Conferir (obrigatório antes de entregar)
+```
+cd app
+node scripts/figuras_folha.mjs M01.2
+SITE=http://localhost:5198 node scripts/confere_folhas.cjs --fotos <pasta> M01.2
+```
+O programa mede em 1440×900, 1280×800 e 1366×657: o que passa da folha, o que sai da caixa ou da pauta, nomes da figura cobertos. Tem de dizer `TUDO CERTO`. Depois **abra as fotos e olhe**: alinhado, nada coberto, sem vazio grande, figura clara. Se sobrarem mais de 150px à esquerda, aumente a figura (mais uma altura em `alturas`).
 
-Uma lição é material de estudo: passa pelas lentes do princípio 3 (fatos contra a fonte; utilidade, tamanho e estilo de prova; fatos de novo no que mudou) antes de ir ao ar. Pendências de conteúdo conhecidas do capítulo M10.4: `docs/revisao-site/atelie/revisao-livro/LEIA.md`.
+## A lição com paradas (`licoes/<ID>.json`)
+```
+{ "id", "materia", "capitulo", "titulo", "resumo": "Aqui você aprende a …", "antes": [{id, titulo}], "depois": [{id, titulo}],
+  "grupos": [ { "titulo": "Medir o ângulo", "paradas": ["porque", "radiano"] } ],
+  "blocos": [ { "id": "radiano", "pergunta": "O que é 1 radiano, e por que π rad vale 180°?", …FOLHA } ],
+  "confira": [ { "p", "alts": [2 a 4], "certa": 1, "porque", "bloco": "radiano", "lugar": 4 } ] }
+```
+O `id` de cada parada **não muda** (progresso do aluno). No Confira, `lugar` é o número onde a resposta fica guardada: não muda quando a pergunta troca de posição, e pergunta nova ou com outro enunciado ganha um número que nenhuma teve. `pergunta` aparece em "Errei uma questão: o que rever?". Os grupos trazem todas as paradas, na ordem. Primeira lição: `M10.4.json` (Ciclo trigonométrico, 11 paradas); nela as figuras são desenhadas pelo próprio site (`app/src/ui/revisao-livro/folha/figura.ts`), para o aluno arrastar o ponto P.
+
+`python3 app/scripts/revisao.py mat` leva tudo para `app/public/conteudo/`. O teste `app/src/testes/folha.test.ts` confere todos os arquivos.
