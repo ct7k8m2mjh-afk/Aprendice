@@ -107,6 +107,8 @@ it('conta comprida só passa de linha antes de "=", "≈" ou seta, sem perder fr
   expect(h('Lei dos senos: a/sen A = b/sen B = c/sen C = 2R').match(/class="mt-p"/g)).toHaveLength(1);
   expect(h('A = 6π.')).toMatch(/class="mt cola"/);
   expect(h('O volume é (1/2)³ = 1/8 do volume')).not.toMatch(/cola/);
+  expect(h('reta x = k, vertical')).not.toMatch(/cola/);
+  expect(h('Use π (π = 3) no fim')).toMatch(/<span class="nq">\(<span class="mt/);
 });
 
 it('"o =CH₂" é ligação dupla, não conta com o artigo', () => { expect(contas('e o =CH₂ vira CO₂')).toEqual([]); });

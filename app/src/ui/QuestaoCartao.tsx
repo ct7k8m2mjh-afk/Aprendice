@@ -193,6 +193,11 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       const pw = Math.max(320, Math.round(Math.min(alvo, Math.max(piso, cabe))));
       if (pw >= col - 1) { tira(); return; }
       if (!atual || Math.abs(pw - atual) > 24) { atual = pw; cartao.style.setProperty('--q-pw', pw + 'px'); }   // sem tremer por poucos pixels
+      // cartão que só rola por causa do respiro do topo (print já na largura mínima): fica sem o respiro
+      if (fixa && pr.querySelector('.np-topo')) {
+        const rola = cartao.scrollHeight - cartao.clientHeight + (pr.classList.contains('sem-respiro') ? 6 : 0);
+        pr.classList.toggle('sem-respiro', rola > 0 && rola <= 6);
+      }
     };
     ajusta();
     img.addEventListener('load', ajusta);
