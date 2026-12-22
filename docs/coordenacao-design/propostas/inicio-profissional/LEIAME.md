@@ -24,9 +24,13 @@ O que mudou (só opção 2, tema claro, 1440 e 1280), por cima da rodada 16:
   clara (papel) ou escura (a cor da aba da prova), `mudaPlano17('clara'|'escura')`.
 - **Meta da semana criada na caixa:** convite "Quantas questões você quer resolver por semana?" com 50, 100, 150 e
   200; criada, mostra 0 de N, o ritmo por dia e o botão "Mudar" (reabre a escolha, com "Cancelar").
-- **Preparação só com a prova:** sem prova o bloco não existe na tela e "Meus resultados" ocupa a linha inteira
-  (texto à esquerda, pista à direita, sem bandeiras de nota, botão "Fazer o primeiro simulado"). Com a prova, a
-  Preparação entra com 0 de 72 temas e "Por onde começar" (as três matérias com mais temas).
+- **Preparação com mensagem de início** (ajuste das 18:22; o Aaron viu a primeira versão, em que o bloco sumia, e
+  mandou: "Não remova da tela totalmente, substituiria por uma mensagem de início, para começarmos"): sem prova o
+  bloco fica na tela, com a rosca apagada, a frase "Escolha a prova e veja aqui os temas que mais caem nela." e o
+  botão "Escolher a prova" (`.p15.vazia17`, `.pe17-p`, `.pe17-bt`); "Meus resultados" fica ao lado, sem bandeiras,
+  e o botão "Fazer o primeiro simulado" só entra depois da prova (uma chamada por vez). Com a prova, a Preparação
+  mostra 0 de 72 temas e "Por onde começar" (as três matérias com mais temas). A forma anterior (sem o bloco, e os
+  resultados na linha inteira) continua em `?prep17=some` / `mudaPrep17('some')`, só para comparar.
 - **Já estudando** (`?aluno=ativo`): a tela da rodada 16, com a cápsula e o "Mudar" na meta.
 - Telas de passagem coerentes: Configurações mostra a meta e a prova escolhidas; Simulados sem notas inventadas
   para quem ainda não fez nenhum.
@@ -35,8 +39,16 @@ Para o Josué decidir: a meta criada e mudada no Início (hoje vem do cadastro; 
 prova escolhida no Início; os blocos que só aparecem com o uso; "esticar" lido como "ocupa a linha inteira enquanto
 a Preparação não está".
 
-Conferência: `t17.cjs` (202 testes: 1440, 1280 e a página do artefato em iPad deitado, em pé e computador, com
+Conferência: `t17.cjs` (232 testes: 1440, 1280 e a página do artefato em iPad deitado, em pé e computador, com
 toque) e `reg16.cjs` (156 testes da rodada 16 sobre o estado "já estudando"), todos passando; prints em 1440 e 1280.
+Revisor independente (`revisor-design`): 1 grave, 5 médios, 5 leves. Corrigidos: foco invisível do botão de pausa na
+cápsula escura (contorno lima) e o brilho branco dele; camaleão na chegada com "reduzir movimento" (agora na
+largada); "Escolher a matéria" que ficava na tela com o plano montado (sai) e focava a Revisão (foca a primeira
+matéria); três chamadas para a prova (ficou uma); caixa da meta mudando de altura (302 e 295 px fixos); vão entre a
+cápsula e os cartões (12 px nas duas larguras); boas-vindas mais alta que o Continue (133 px as duas); provas com
+46 px (44, como pede o toque); botões da meta quase brancos (papel da casa); 2 px cortados no fim da prévia.
+Ficou como está: com a cápsula (56 px), a tela de quem já estuda desce 8 px abaixo do plano em relação à rodada 16;
+o texto 3 das boas-vindas tem duas frases (é uma das opções para o Aaron escolher).
 Não conferido: Safari de iPad de verdade (só Chromium com toque), Lighthouse e tema escuro (fora por ordem do Aaron).
 Fontes em `fonte-rodada-17/`: `r17.css`, `r17.js`, `r17.py`, `r17_comparacao.py`, `r17_indice.py`, `t17.cjs`,
 `reg16.cjs`, `ver17.cjs`, `inicio-pro17.html`.

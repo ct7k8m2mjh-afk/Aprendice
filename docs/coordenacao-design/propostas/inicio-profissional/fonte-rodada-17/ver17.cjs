@@ -10,6 +10,7 @@ const U = 'http://127.0.0.1:8951/inicio/pro17.html?jeito=a';
   const abre = async (extra = '') => { const p = await b.newPage({ viewport: { width: L, height: Math.round(L * 900 / 1440) } }); p.on('pageerror', (e) => erros.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/404/.test(m.text()) && erros.push(m.text())); await p.goto(U + extra, { waitUntil: 'load' }); await p.waitForTimeout(1800); return p; };
   let p = await abre();
   await p.screenshot({ path: `${R}a-novo-${L}.png`, fullPage: true });
+  await p.locator('.r15-l2').screenshot({ path: `${R}g-prep-vazia-${L}.png` });
   // escolhe a prova, cria a meta, monta o plano, começa uma tarefa e volta
   await p.locator('.sp17-lista button', { hasText: 'ENEM' }).click(); await p.waitForTimeout(500);
   await p.locator('.mt17-op[data-n="150"]').click(); await p.waitForTimeout(500);
