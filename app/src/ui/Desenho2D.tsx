@@ -78,7 +78,7 @@ export function useDesenho2D(id: string | null): Desenho2DDados | null | undefin
 }
 
 /** O desenho, centrado na faixa: revelado pela caneta ao entrar, ou pronto e parado (movimento reduzido). */
-export function Desenho2D({ dados, alt, anima, semente = '' }: { dados: Desenho2DDados; alt?: string; anima: boolean; semente?: string }) {
+export function Desenho2D({ dados, alt, anima, semente = '', inicio = PENA_INICIO, dur = PENA_DUR }: { dados: Desenho2DDados; alt?: string; anima: boolean; semente?: string; inicio?: number; dur?: number }) {
   const id = 'fcard-pena-' + useId().replace(/[^a-zA-Z0-9]/g, '');
   // com a abertura do site (ui/Abertura.tsx) na frente, a caneta espera ela sair para começar (senão desenharia escondida)
   const [espera, setEspera] = useState(() => anima && typeof document !== 'undefined' && !!document.querySelector('.abertura'));
@@ -90,13 +90,13 @@ export function Desenho2D({ dados, alt, anima, semente = '' }: { dados: Desenho2
     const t = setTimeout(() => setEspera(false), 5000);
     return () => { mo.disconnect(); clearTimeout(t); };
   }, [espera]);
-  // terminada a passada da caneta, a máscara sai: fica a imagem inteira, sem nenhum filtro por cima
+  // terminada a passada da caneta, a máscara sai: fica a imagem inteira (no tema escuro, com o contorno claro do CSS)
   const [pronto, setPronto] = useState(!anima);
   useEffect(() => {
     if (!anima || espera || pronto) return;
-    const t = setTimeout(() => setPronto(true), (PENA_INICIO + PENA_DUR) * 1000 + 120);
+    const t = setTimeout(() => setPronto(true), (inicio + dur) * 1000 + 120);
     return () => clearTimeout(t);
-  }, [anima, espera, pronto]);
+  }, [anima, espera, pronto, inicio, dur]);
   const { w, h } = dados;
   const pena = useMemo(() => caminhoPena(w, h, semente), [w, h, semente]);
   const mascara = anima && !pronto;
@@ -113,7 +113,7 @@ export function Desenho2D({ dados, alt, anima, semente = '' }: { dados: Desenho2
           </filter>
           <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={w} height={h}>
             <path className="fcard-d2-pena" d={pena.d} pathLength={1} fill="none" stroke="#fff" strokeWidth={pena.largura} strokeLinecap="round" strokeLinejoin="round"
-              filter={`url(#${id}-f)`} style={{ '--pena-a': PENA_INICIO + 's', '--pena-t': PENA_DUR + 's' } as CSSProperties} />
+              filter={`url(#${id}-f)`} style={{ '--pena-a': inicio + 's', '--pena-t': dur + 's' } as CSSProperties} />
           </mask>
         </defs>
       )}

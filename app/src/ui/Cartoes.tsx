@@ -426,7 +426,7 @@ export function ajustaFaixa(art: HTMLElement) {
  *  desenho 2D do cartão (sem fundo, direto sobre a cor do cartão; na entrada, revelado por uma caneta). Cartão sem
  *  nenhum dos dois (ou a imagem do desenho falhou): nada, e a pergunta fica sozinha (nunca uma faixa vazia nem a arte
  *  da matéria). Na correção, nada (a resposta é o foco). */
-function Palco({ m, c }: { m: MateriaId; c: Flashcard }) {
+function Palco({ m, c, rapido, parado }: { m: MateriaId; c: Flashcard; /** proposta fc: a caneta passa em 0,5 s */ rapido?: boolean; /** proposta fc, na correção: o desenho já pronto, sem a caneta */ parado?: boolean }) {
   const fig = c.img && !EH_PREVIA ? urlFlashImg(m, c.img) : null;
   const d2 = fig ? undefined : DESENHOS_2D[c.id];
   const dados2 = useDesenho2D(d2 ? c.id : null);
@@ -440,7 +440,7 @@ function Palco({ m, c }: { m: MateriaId; c: Flashcard }) {
   if (!d2 || dados2 === null) return null;
   return (
     <figure className="fcard-faixa fcard-2d" aria-hidden={!dados2 || undefined}>
-      {dados2 && <Desenho2D key={dados2.src} dados={dados2} alt={d2.alt} anima={!reduzMovimento()} semente={c.id} />}
+      {dados2 && <Desenho2D key={dados2.src} dados={dados2} alt={d2.alt} anima={!parado && !reduzMovimento()} semente={c.id} {...(rapido ? { inicio: 0.05, dur: 0.5 } : {})} />}
     </figure>
   );
 }
@@ -680,19 +680,31 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
   // o cartão num tom suave da cor da matéria, um para cada tema (aprovado pelo dono em 21/12/2026, com o nome da matéria
   // no canto; logica/corCartao.ts, corSuave); o CSS (.fcard-tom) escolhe o do tema aberto
   const principal = principalSuave(m, p.principal);
-  const estiloCm = { ...varsCm(corSuave(principal, p.fundoClaro, p.fundoEscuro, 'claro', 'claro', m), '-c'), ...varsCm(corSuave(principal, p.fundoClaro, p.fundoEscuro, 'claro', 'escuro', m), '-e') } as CSSProperties;
-  if (prop.caixa) {
+  // proposta fc (22/12/2026): o cartão novo, num tom mais forte, já com a caixa de resposta
+  const nv = prop.fc, caixa = prop.caixa || !!nv, tom = nv ? 'forte' : 'claro';
+  const estiloCm = { ...varsCm(corSuave(principal, p.fundoClaro, p.fundoEscuro, tom, 'claro', m), '-c'), ...varsCm(corSuave(principal, p.fundoClaro, p.fundoEscuro, tom, 'escuro', m), '-e') } as CSSProperties;
+  if (caixa) {
     const bt = botaoNaFolha(principal);
     Object.assign(estiloCm, { '--fc-cx-bg-c': bt.c.bg, '--fc-cx-tx-c': bt.c.tx, '--fc-cx-bg-e': bt.e.bg, '--fc-cx-tx-e': bt.e.tx });
   }
   const palavra = <p ref={palRef} className={'fcard-pal fcard-pal-' + tam} lang="pt-BR"><span className="fcard-pal-in"><PalavraCerta texto={certa} grafia={grafia} /></span></p>;
   const prox0 = proximos.length ? infoMateria(proximos[0].m) : undefined;
+  // proposta leque (22/12/2026): as cartas de trás, na cor (tom forte) da matéria de cada um dos próximos 3 cartões
+  const leque = nv && prop.leque ? proximos.slice(0, 3).map((x) => {
+    const pi = (infoMateria(x.m) || MATERIAS[0]).paleta, pp = principalSuave(x.m, pi.principal);
+    return { '--k-c': corSuave(pp, pi.fundoClaro, pi.fundoEscuro, 'forte', 'claro', x.m).fundo, '--k-e': corSuave(pp, pi.fundoClaro, pi.fundoEscuro, 'forte', 'escuro', x.m).fundo } as CSSProperties;
+  }) : [];
 
   return (
     <div className={'fcard-area' + (saindo ? ' fcard-saindo' : '')}>
-      <div className={'fcard-mesa' + (proximos.length ? '' : ' fcard-sem-pilha')}>
+      <div className={'fcard-mesa' + (proximos.length ? '' : ' fcard-sem-pilha') + (nv && prop.leque ? ' fcard-mesa-leque' : '')}>
+        {leque.length > 0 && (
+          <div key={'lq-' + c.id} className={'fcard-leque' + (chegada === 'sobe' ? ' fcard-leque-anda' : '')} aria-hidden>
+            {leque.map((st, k) => <i key={k} className={'fcard-lq fcard-lq-' + (k + 1)} style={st} />)}
+          </div>
+        )}
         <article ref={art} aria-labelledby={'fcard-p-' + c.id}
-          className={'fcard fcard-tom fcard-com-nome' + (prop.contorno ? ' fcard-contorno' : '') + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
+          className={'fcard fcard-tom fcard-com-nome' + (nv ? ' fcard-n fcard-n-' + nv + (c.frente.length > 95 ? ' fcard-n-longa' : '') : '') + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
           style={estiloCm}
           onAnimationEnd={(e) => { if (saindo && e.target === e.currentTarget) nota1(); }}>
           <i className="fcard-fio" aria-hidden />
@@ -704,9 +716,9 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
             <div className="fcard-topo">
               {/* key: um cartão novo ganha um h2 novo (ajustaPergunta põe <br> no texto deste) */}
               <h2 key={c.id} className="fcard-perg" id={'fcard-p-' + c.id}>{comFracoes(c.frente)}</h2>
-              <Palco m={m} c={c} />
+              <Palco m={m} c={c} rapido={!!nv} />
             </div>
-            {prop.caixa ? (
+            {caixa ? (
               // proposta de 21/12/2026 (chave caixa=1), modelo do dono: "Sua resposta", campo grande, "Enviar resposta" na cor
               // da matéria, "Pedir pista" (a primeira letra e o tamanho) e "Ver gabarito" à direita, numa folha clara
               <div className="fcard-baixo fcard-caixa">
@@ -737,6 +749,9 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
             </div>
             )}
           </>) : (<>
+            {/* proposta fc (pedido do dono em 22/12/2026: "poderia aparecer o lisossomo desenhado na resposta"): o desenho
+                continua no quadro, já pronto, ao lado do resultado */}
+            {nv && <Palco m={m} c={c} parado />}
             <section className="fcard-res">
               <h2 className="sr" id={'fcard-p-' + c.id}>{c.frente}</h2>
               <div className="fcard-reslin">

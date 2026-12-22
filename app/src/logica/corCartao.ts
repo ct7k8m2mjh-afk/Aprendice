@@ -176,7 +176,7 @@ export function corDoCartao(principal: string, fundoClaro: string, fundoEscuro: 
  * resultado; muda com o tema: no claro, um tom claro da matéria com letra tinta; no escuro, um tom fundo dela com letra
  * creme. A claridade e o croma de cada tom estão em SUAVE; o nome da matéria apagado no alto, em nomeDe.
  * ------------------------------------------------------------------------------------------------------------------ */
-export type TomCartao = 'claro' | 'medio';
+export type TomCartao = 'claro' | 'medio' | 'forte';
 export type TemaCartao = 'claro' | 'escuro';
 /**
  * O fundo do cartão suave sai do MATIZ da matéria (OKLCH), não de uma mistura com o creme: a mistura apagava a cor
@@ -189,6 +189,8 @@ export type TemaCartao = 'claro' | 'escuro';
 export const SUAVE: Record<TomCartao, Record<TemaCartao, { L: number; k: number; max: number }>> = {
   claro: { claro: { L: 0.896, k: 0.9, max: 0.16 }, escuro: { L: 0.31, k: 0.6, max: 0.1 } },
   medio: { claro: { L: 0.85, k: 0.65, max: 0.12 }, escuro: { L: 0.38, k: 0.6, max: 0.11 } },
+  // PROPOSTA de 22/12/2026 (chave fc): tom mais forte, para o cartão não se fundir com o fundo da página
+  forte: { claro: { L: 0.83, k: 1.15, max: 0.2 }, escuro: { L: 0.41, k: 0.85, max: 0.135 } },
 };
 /** o contraste mínimo do texto do cartão suave ("texto com maior contraste", dono, 21/12/2026: AAA e um pouco mais) */
 export const TEXTO_SUAVE = 7.5;
@@ -210,6 +212,13 @@ export const AJUSTE_SUAVE: Record<string, { principal?: string; matiz?: number; 
   bio: { matiz: 124, cartaoClaro: '#C8EE71' },
   fis: { claro: { L: 0.86, H: 62 } },
   his: { claro: { C: 0.05, H: 70 } },
+};
+/** PROPOSTA de 22/12/2026 (tom forte): o lima da Biologia um pouco menos ácido; a História no couro (menos croma, mais
+ *  amarela) e a Física no laranja, para as duas não ficarem no mesmo pêssego nem no mesmo marrom. */
+export const AJUSTE_FORTE: Record<string, Partial<Record<TemaCartao, { L?: number; C?: number; H?: number }>>> = {
+  bio: { claro: { L: 0.855, C: 0.172 } },
+  his: { claro: { L: 0.8, C: 0.07, H: 72 }, escuro: { C: 0.05, H: 72 } },
+  fis: { claro: { C: 0.15, H: 52 }, escuro: { C: 0.125, H: 48 } },
 };
 /** a principal da matéria no cartão suave (a da paleta, ou a do ajuste do dono) */
 export function principalSuave(m: string, principal: string): string { return AJUSTE_SUAVE[m]?.principal ?? principal; }
@@ -261,7 +270,8 @@ export function corSuave(principal: string, fundoClaro: string, fundoEscuro: str
   const H = AJUSTE_SUAVE[m]?.matiz ?? H0;
   const s = SUAVE[tom][tema];
   const aj = tom === 'claro' && claro ? AJUSTE_SUAVE[m] : undefined;
-  let fundo = aj?.cartaoClaro ?? oklch(aj?.claro?.L ?? s.L, aj?.claro?.C ?? Math.min(C0 * s.k, s.max), aj?.claro?.H ?? H);
+  const af = tom === 'forte' ? AJUSTE_FORTE[m]?.[tema] : undefined;
+  let fundo = aj?.cartaoClaro ?? oklch(af?.L ?? aj?.claro?.L ?? s.L, af?.C ?? aj?.claro?.C ?? Math.min(C0 * s.k, s.max), af?.H ?? aj?.claro?.H ?? H);
   // o texto (tinta no claro, creme no escuro) com folga de contraste: o cartão clareia ou escurece um pouco se precisar
   for (let n = 0; n < 40 && contraste(claro ? TINTA : CREME, fundo) < TEXTO_SUAVE; n++) fundo = oklch(lch(fundo)[0] + (claro ? 0.005 : -0.005), lch(fundo)[1], H);
   return montaSuave(k, principal, fundoEscuro, fundo, claro, H);

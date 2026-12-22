@@ -171,7 +171,7 @@ export function FlashcardsGeral() {
         <i className="fcard-sep" aria-hidden>·</i><span>{nomeFiltro(escolhidasDisp, disponiveis)}</span>
       </p>
       {c && mc ? (
-        <FlashcardView m={it.m} c={c} todos={todos} dic={mc.dic} proximos={fila.slice(i + 1, i + 2).map((x) => ({ m: x.m }))} resto={Math.max(0, total - i - 2)}
+        <FlashcardView m={it.m} c={c} todos={todos} dic={mc.dic} proximos={fila.slice(i + 1, i + 4).map((x) => ({ m: x.m }))} resto={Math.max(0, total - i - 2)}
           aoNotar={(n, origem) => { notaFlash(it.m, c.id, n, origem); avanca(n); }} />
       ) : (
         <div className="vazio"><p>Este cartão não está mais disponível.</p><button type="button" className="btn sec" onClick={() => setRodada((r) => (r ? { ...r, i: r.i + 1 } : r))}>Pular</button></div>
