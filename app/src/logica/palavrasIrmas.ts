@@ -106,6 +106,26 @@ export const PALAVRAS_COMUNS = ('este esta esse essa isso isto aquele aquela aqu
   + 'pelas sobre entre mais menos muito muita pouco pouca tudo nada todo toda cada outro outra mesmo mesma ainda sempre nunca agora antes '
   + 'depois assim tambem porque pois entao logo apenas seus suas nosso nossa dele dela deles delas qual qualquer').split(' ');
 
+/** Palavras em que trocar o fim (o/a/e) dá OUTRA palavra, não a concordância da mesma: "menina" não é erro de digitação de
+ *  "Meninos", nem "modo" de "Moda" (revisão dos 559 cartões, 22/12/2026). Vale quando a resposta é essa palavra sozinha (ou
+ *  com artigo); no meio de um nome composto, a troca é escorregão de concordância e continua tolerada, com aviso. No
+ *  singular e sem acento; o plural entra sozinho. Adjetivos (endotérmica/endotérmico) não entram: é a mesma palavra. */
+const FIM_MUDA = [
+  // pessoas e bichos
+  'menino menina', 'garoto garota', 'moco moca', 'aluno aluna', 'filho filha', 'neto neta', 'tio tia', 'primo prima', 'sobrinho sobrinha',
+  'sogro sogra', 'amigo amiga', 'noivo noiva', 'namorado namorada', 'gato gata', 'cachorro cachorra', 'lobo loba', 'pato pata', 'juizo juiza',
+  // coisas e conceitos
+  'amido amida', 'amonio amonia', 'banco banca', 'barro barra', 'bolo bola', 'bolso bolsa', 'bordo borda', 'cano cana', 'cargo carga',
+  'caso casa', 'colo cola', 'conto conta', 'copo copa', 'corte corta', 'cubo cuba', 'cunho cunha', 'custo custa',
+  'foco foca', 'fosso fossa', 'fruto fruta', 'grado grade', 'juro jura', 'lenho lenha', 'linho linha', 'luto luta', 'manto manta',
+  'marco marca', 'mato mata', 'medio media', 'modo moda', 'monte monta', 'musico musica', 'ovo ova', 'palmo palma', 'parto parte',
+  'pasto pasta', 'poco poca', 'ponto ponta ponte', 'porto porta', 'prato prata', 'punho punha', 'quadro quadra', 'raio raia', 'ramo rama',
+  'rolo rola', 'saco saca', 'selo sela', 'seno sena', 'solo sola', 'soro sora', 'termo terma', 'tiro tira', 'troco troca', 'tubo tuba',
+  'turno turna', 'veio veia', 'velo vela', 'verbo verba', 'vinho vinha', 'visto vista',
+].map((g) => new Set(g.split(' ')));
+/** x e y (sem acento, no singular) são palavras diferentes que só mudam no fim */
+export function fimMuda(x: string, y: string): boolean { return x !== y && FIM_MUDA.some((g) => g.has(x) && g.has(y)); }
+
 /** palavras-irmãs da matéria (todas as linhas juntas), mais os parônimos comuns do português (também em Inglês, onde
  *  muitas respostas são em português) */
 export function irmasDe(materia?: string): string[] {

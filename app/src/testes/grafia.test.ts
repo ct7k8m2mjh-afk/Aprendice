@@ -1,5 +1,5 @@
 // Flashcard (decisões do dono, 16/12/2026): resposta certa sem acento, com acento trocado, sem hífen ou com uma letra
-// errada conta como certa, com aviso curto e o trecho errado pintado de vermelho na palavra certa (logica/grafia.ts);
+// errada conta como certa, com aviso curto e o trecho errado marcado num tom da matéria na palavra certa (logica/grafia.ts);
 // resposta aparentada (campo quase) vale "Foi quase"; as travas não deixam passar outra palavra da matéria (mitose por
 // meiose, hipertônico por hipotônico). Também as 3 falhas antigas do corretor (milhar, "igual", negação) e a varredura
 // dos cartões reais. Revisão de 16/12/2026 (dois revisores): um teste por achado, no fim do arquivo.

@@ -95,16 +95,15 @@ export function CompletarView(p: Parameters<typeof CompletarCartao>[0]) {
 }
 
 /* ============================================================================================================
-   O cartão do flashcard (modelo "Camadas", aprovado pelo dono em 16/12/2026), na cor da matéria dele, em tons dela
-   (18/12/2026; logica/corCartao.ts). Cartão liso, com o texto CENTRALIZADO (20/12/2026). Na frente, a pergunta em linhas
-   equilibradas (sem palavra sozinha na última; ajustaPergunta) e, embaixo dela, centralizado e menor, o desenho 2D do
-   cartão (sem fundo, revelado por uma caneta; ui/Desenho2D.tsx) ou, no cartão com imagem, a figura da pergunta; cartão
-   sem desenho, só a pergunta. Na faixa de baixo (um tom mais fundo da matéria), o campo de uma linha, Corrigir e Não sei.
-   Na correção o desenho e a figura saem: o resultado com cor (verde, âmbar ou vermelho: faixa do alto, anel e círculo do
-   ícone), a palavra certa grande, "Revise este conteúdo" (quando não acertou) e "Curtiu este cartão?" na faixa de baixo;
-   à direita da palavra certa, dentro do cartão, o botão do próximo (círculo com a seta desenhada, aprovado em
-   18/12/2026) com "Volta …" embaixo. Fora do cartão: a linha "Próximo: <matéria>" e "+N cartões". Classes com o prefixo
-   fcard- (flashcard.css).
+   O cartão do flashcard (cartão novo, aprovado pelo dono em 22/12/2026), num tom forte da matéria dele (logica/corCartao.ts).
+   Cartão liso. À esquerda, o quadro do desenho 2D (revelado por uma caneta; ui/Desenho2D.tsx) ou da figura da pergunta. À
+   direita, na frente, a pergunta em linhas equilibradas (sem palavra sozinha na última; ajustaPergunta) e a caixa de
+   resposta, que não muda de lugar: o campo de uma linha, Enviar resposta, Pedir pista e Ver gabarito. Na correção o
+   desenho fica onde está e, no lado direito, entram o resultado com cor (verde, âmbar ou vermelho no anel e no ícone), a
+   palavra certa grande com a letra que faltou num tom da matéria, "Revise este conteúdo" (quando não acertou), o botão do
+   próximo (círculo com a seta desenhada) com quando o cartão volta, e "Curtiu este cartão?". Atrás, até 3 cartas em leque,
+   na cor das próximas matérias. A contagem fica na barra do pé da tela (telas/FlashcardsGeral.tsx). Medidas no DESIGN.md;
+   classes com o prefixo fcard- (flashcard.css).
    ============================================================================================================ */
 
 const VEREDITO_TXT: Record<Veredito, string> = { certo: 'Você acertou', quase: 'Foi quase', errado: 'Você errou' };
@@ -157,7 +156,7 @@ export function tamanhoPalavra(t: string): 'g' | 'm' | 'p' | 'pp' | 'frase' {
 
 /* Medidas da palavra certa, em px × --fk (1,2 em 1440; 1,06 em 1280): teto = o tamanho aprovado para palavra curta
    (100 → 120 px em 1440, 106 em 1280); piso legível; em duas linhas, no máximo DUAS_MAX (as duas linhas juntas ficam
-   pouco mais altas que uma palavra curta, e "Discordo da correção" aberto ainda cabe em 800 px). */
+   pouco mais altas que uma palavra curta, e a correção inteira cabe em 800 px). */
 const PAL_TETO = 100, PAL_PISO = 40, PAL_DUAS_MAX = 56, PAL_DUAS_SE = 44;
 /** Ajusta a palavra certa à largura do cartão: mede a largura do texto numa linha (offsetWidth não sofre com a animação
  *  de entrada) e escala a fonte para preencher a largura, até o teto. Várias palavras que numa linha ficariam pequenas
@@ -480,12 +479,11 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
   const [naoSei, setNaoSei] = useState(false);
   /** proposta caixa=1: a pista ("Começa com H · 8 letras") já foi pedida neste cartão */
   const [pista, setPista] = useState(false);
-  const [nota, setNota] = useState<Nota | null>(null);
   const [saindo, setSaindo] = useState(false);
   const [chegada, setChegada] = useState<'entra' | 'sobe'>('entra');
   // cartão novo (o mesmo componente, outro cartão): tudo volta à frente, e ele sobe da pilha
   if (visto !== c.id) {
-    setVisto(c.id); setResp(''); setFase('pergunta'); setCor(null); setNaoSei(false); setNota(null); setSaindo(false); setChegada('sobe'); setPista(false);
+    setVisto(c.id); setResp(''); setFase('pergunta'); setCor(null); setNaoSei(false); setSaindo(false); setChegada('sobe'); setPista(false);
   }
   const inp = useRef<HTMLInputElement>(null);
   const prox = useRef<HTMLButtonElement>(null);
@@ -505,8 +503,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
 
   const v: Veredito = naoSei || !cor ? 'errado' : cor.veredito;
   const notaDa = NOTA_DO[v];
-  const notaFinal = nota || notaDa;
-  const origem = nota && nota !== notaDa ? 'discordo' : naoSei ? 'nao-sei' : 'local';
+  const origem = naoSei ? 'nao-sei' : 'local';
   const grafia = cor?.grafia && cor.grafia.tipos.length ? cor.grafia : undefined;
   const certa = grafia ? grafia.certa : c.verso;
   const rec = s.flash[c.id];
@@ -648,7 +645,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     return () => { vivo = false; ro?.disconnect(); removeEventListener('resize', rz); };
   }, [fase, c.id]);
 
-  const nota1 = () => { if (notou.current) return; notou.current = true; aoNotar(notaFinal, origem); };
+  const nota1 = () => { if (notou.current) return; notou.current = true; aoNotar(notaDa, origem); };
   // "Próximo cartão": o respondido sai e só no fim dele o próximo sobe da pilha (nunca dois textos juntos)
   const proximo = () => {
     if (fase !== 'verso' || saindo) return;
@@ -661,7 +658,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     return () => clearTimeout(t);
   }, [saindo]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // teclado na correção: Enter fora de botão vai ao próximo (o "Discordo da correção" saiu, pedido do dono em 17/12/2026)
+  // teclado na correção: Enter fora de botão vai ao próximo
   useEffect(() => {
     if (fase !== 'verso') return;
     const f = (e: KeyboardEvent) => {
@@ -773,7 +770,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
                       <g className="fcard-px-seta"><path className="fcard-px-haste" d="M20.5 32H43" pathLength={1} /><path className="fcard-px-ponta" d="M34 23l9 9-9 9" pathLength={1} /></g>
                     </svg>
                   </button>
-                  <p className="fcard-pxv">{maiuscula(volta(notaFinal))}</p>
+                  <p className="fcard-pxv">{maiuscula(volta(notaDa))}</p>
                 </div>
               </div>
               {v !== 'certo' && (
