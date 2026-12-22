@@ -81,7 +81,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   A frase de Carla (variação de temperatura inversa ao calor específico) é falsa nesse experimento: água e recipiente partem juntos de 80 °C,
   variam o mesmo tanto e têm calores específicos diferentes. Só valeria com calor e massa iguais. Uma resolução publicada também indica B e
   registra que o preliminar da banca é A (visto só no resumo da busca: ricardobastos.com.br). Conferir a letra da 32 no PDF do definitivo
-  (site bloqueado aqui). A letra não foi mudada; a explicação diz em que leitura a banca aceitou a frase. Opções: manter com aviso ou tirar do ar.
+  (site bloqueado aqui). A letra não foi mudada; a explicação diz em que leitura a banca aceitou a frase. Pela regra de 13 e 19/11/2026,
+  é candidata a "Questão indisponível" ou "anulada pelo Aprendice" (listas em `app/conteudo-fonte/`); não entrei nas listas: cada caso é decisão do dono.
 - **CONFERIR, OUTRA MATÉRIA** P2258b08b (UFRR 2024 q2, Português; gravada E): uma notícia do Estratégia diria que a questão 2 foi anulada por
   decisão judicial depois do definitivo. Só vimos o resumo da busca, e outra busca não achou a menção: é indício, não confirmação.
   https://vestibulares.estrategia.com/portal/noticias/ufrr-2024-gabarito-definitivo-e-retificado-por-decisao-judicial/
