@@ -154,6 +154,12 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   IV), lendo a IV ("c² indica o quanto de energia está associada a uma quantidade de massa") como correta. A leitura da
   banca (quem diz a energia é m·c², não c² sozinho) se sustenta; vale o definitivo. A resolução explica a leitura.
   (urca.br bloqueado nesta sessão: o documento de recursos não foi reaberto aqui.)
+- **Gabarito com ressalva** P0e87de45 (F08.7; oficial B): pela área p × V o trabalho isotérmico seria cerca de 1074 cal, não
+  os 2500 cal do enunciado; a B é a única com 32 L e trabalho igual ao calor dado. Aviso no último passo.
+- **Gabarito com ressalva** Pe1bf4a77 (Unifor 2025/1 q17, F08.7; oficial A): de 300 K a 900 K o gás ideal ganharia no mínimo
+  2400 kJ, não 560 kJ; a A vale pelo balanço de trabalhos que a banca pede. Aviso no último passo.
+- **Gabarito com ressalva** P1be3a71f (F08.7; oficial C): a frase da E também é verdadeira, mas vale para qualquer
+  transformação; só a C descreve a forma adiabática do texto.
 - **Gabarito confirmado com ressalva** Pdaa444fc (UEG 2024, F01.4): oficial D (2,03 anos, tempo do astronauta); as
   alternativas dizem "anos terrestres" e o tempo na Terra (4,67 anos) é a B. Segundo professor confirmou D com certeza
   alta; a resolução deixa claro que "anos terrestres" é só a unidade.
