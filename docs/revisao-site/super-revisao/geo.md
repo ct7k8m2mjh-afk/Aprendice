@@ -16,7 +16,7 @@ Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresp
 conta 1 (corrigidos lote a lote).
 
 ORDEM DO DONO (22/12): "realize todas sem parar e depois publique": terminar todos os conteúdos de Geografia (até G13.2) sem pedir confirmação e então publicar no ar.
-CONTINUAR DE: G03.2 (3 lotes: 1 no segundo professor; 2 e 3 preparados); G01.1 a G03.1 feitos; leigo sempre em sonnet (coordenação, 03/12; sessão da coordenação arquivada em 09/12); telas conferidas até G02.3, G02.4 a G02.6 no crítico; só computador (dono, 13/12). Tamanho: até cerca de 320 palavras visíveis por questão, 380 com muitas contas. Fato escrito de memória pelo corretor é confirmado em fonte pelo professor novo.
+CONTINUAR DE: G04 e G05 no fluxo automático (ferramentas/super-revisao/fluxo-geo); G01.1 a G03.6 feitos; depois G06 a G13, na ordem; por fim auditar 100% de G01.1 a G03.6 (feitos antes da auditoria total), telas do que falta (só computador) e publicar por ordem do dono. estado.py diz o que falta em cada lote.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -35,8 +35,14 @@ CONTINUAR DE: G03.2 (3 lotes: 1 no segundo professor; 2 e 3 preparados); G01.1 a
 | G02.5 | 30 | 2 | 189 | 11/109/76 | — (Pc6512b1e B com certeza média: a E é discutível) | 28 / 2 |
 | G02.6 | 43 | 3 | 307 | 48/99/88 | — | 37 / 6 (em P71dc0341 a falha é a máscara do teste) |
 | G03.1 | 37 | 3 | 258 | 5/84/129 | — (P963cbeda C com certeza média dos dois professores, às cegas) | 35 / 2 |
+| G03.2 | 47 | 3 | 272 | 19/96/108 | — | 46 / 1 |
+| G03.3 | 23 | 2 | 157 | 8/53/61 | P355297ff D discutível (dois professores marcaram B às cegas); alerta explica | 22 / 1 |
+| G03.4 | 11 | 1 | 104 | 23/20/33 | P077a472a B discutível (dois marcaram C às cegas); alerta explica | 10 / 1 |
+| G03.5 | 32 | 2 | 206 | 14/65/92 | — | 30 / 2 |
+| G03.6 | 50 | 4 | 353 | 20/123/109 | Pb8514046 B discutível (dois marcaram C às cegas); alerta explica | 47 / 3 (Pb60cb8d1: leigo-limite, a alternativa certa da prova lista CO e SO2 entre os gases principais) |
 
 ## Gabaritos para a coordenação
+- Discutíveis, com o oficial mantido e explicado no alerta: P355297ff (UNIRG 2026 q43, D), P077a472a (FMABC 2023 q35, B), Pb8514046 (Unitins 2025/2 q24, B), P7c3d1af6 (São Camilo 2023, A) e Pca41f424 (C).
 
 ## Texto da questão para a coordenação (DADO)
 - G02.6 (22/12): Pfb08161b (UFU 2023 q30) com o print cortado na última linha da alternativa D e o texto da D também sem o fim; P18c4344c com transcrição ilegível (OCR, D ilegível, sem campo de alternativas); Pf68c5b54 sem as lacunas "________" no comando.
