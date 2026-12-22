@@ -58,6 +58,8 @@
 - Saem o cabeçalho de três quadros, o número antes do título, as etiquetas ("Figura", "Ficha de fórmulas", "Guarde", "Exemplo, à mão") e a lista "A seguir neste capítulo". O que não couber vai para outra folha; nunca se aperta.
 - Continuam valendo a pauta (todo texto na linha) e o limite de 5 pautas vazias seguidas.
 
+**Revisão do molde (22/12/2026):** o revisor independente achou 5 diferenças altas, 11 médias e 11 baixas (`prototipo/m2c/REVISAO.md`), todas tratadas; pauta conferida em 1440×900, 1280×800 e 1366×657. A lente de fatos pediu três acertos, já feitos: "com o MMC, a conta **pode** ficar menor" (também em `docs/revisao/mat/geral.json` e `resumos.json`, onde a fórmula com bd chamava bd de MMC); "**No 1.º quadrante**, o raio é a hipotenusa"; e "≈" nos valores arredondados da figura (vale levar o "≈" para a figura do site).
+
 **Estado:** molde de 5 telas em `prototipo/m2c/` (`index.html?t=licao|topico|mapa|abre|exemplo|licao8`), na página de aprovação como `rev-fichario-respiro`. Falta, depois do Aprovo:
 1. reescrever as 10 paradas nesse formato, com lente de fatos e teste de entendimento;
 2. acertar a janela baixa (1366×657), onde o tópico e o mapa ainda não cabem;

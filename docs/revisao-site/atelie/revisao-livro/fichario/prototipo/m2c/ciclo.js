@@ -76,18 +76,18 @@
   // "catXY" e "catCS": os nomes dos catetos (L24); "senEixo": o seno também no eixo vertical (L28); "alfa": arco de α e "espelho" (L41)
   const FLAGS = { giro: { arco: 1, semRad: 1 }, radiano: { arco: 1, rad1: 1 }, arco: { arco: 1, compr: 1 },
     quadrantes: { quad: 1, arco: 1, pontas: 1, rotA: 'A(1, 0)', xy: 1 },
-    coordenadas: { proj: 1, tri: 1, arco: 1, vals: 1, eixos: 1, rotA: 'A', catXY: 1, senEixo: 1 },
+    coordenadas: { proj: 1, tri: 1, arco: 1, vals: 1, eixos: 1, catXY: 1, senEixo: 1 },
     sinais: { proj: 1, quad: 1, sinal: 1, vals: 1, eixos: 1, rotA: 'A', semRad: 1 }, notaveis: { proj: 1, not: 1, vals: 1, eixos: 1, rotA: 'A' },
-    reducao: { proj: 1, esp: 1, vals: 1, arco: 1, eixos: 1, rotA: 'A', alfa: 1 }, voltas: { arco: 1, voltas: 1, vals: 1, proj: 1, eixos: 1, rotA: 'A' },
-    pitagoras: { tri: 1, proj: 1, pit: 1, vals: 1, eixos: 1, rotA: 'A', catCS: 1 }, livre: { proj: 1, arco: 1, vals: 1, tri: 1, eixos: 1, rotA: 'A' } };
+    reducao: { proj: 1, esp: 1, vals: 1, arco: 1, eixos: 1, alfa: 1 }, voltas: { arco: 1, voltas: 1, vals: 1, proj: 1, eixos: 1, rotA: 'A' },
+    pitagoras: { tri: 1, proj: 1, pit: 1, vals: 1, eixos: 1, rotA: 'A', catCS: 1 }, mapa: { proj: 1, vals: 1, eixos: 1 }, livre: { proj: 1, arco: 1, vals: 1, tri: 1, eixos: 1, rotA: 'A' } };
   // pitagoras para em 143,13°, o ângulo do 2.º quadrante em que sen = 3/5 (o do exemplo da relação fundamental: L52)
   // rodada 3 (a lição nova): o giro termina em 150°, o ângulo do texto (parada 1, mov[2]: volta para A e gira até 150°); nos sinais,
   // o ponto do 4.º quadrante passou de 320° para 300° (parada 6: o nome "4.º" não fica sob o ponto)
-  const ROT = { giro: [[0, 0], [150, 1600], [210, 1100], [330, 1200], [0, 0], [150, 900]], radiano: [[0, 0], [57.3, 1800]], arco: [[0, 0], [120, 1800]], quadrantes: [[20, 0], [110, 900], [200, 900], [290, 900]], coordenadas: [[0, 0], [50, 1400]], sinais: [[40, 0], [140, 1000], [220, 1000], [300, 1000]], notaveis: [[0, 0], [30, 800], [45, 700], [60, 700]], reducao: [[30, 0], [150, 1300], [210, 1100], [300, 1300]], voltas: [[0, 0], [1110, 4200]], pitagoras: [[0, 0], [143.13, 1800]], livre: [[40, 0]] };
+  const ROT = { giro: [[0, 0], [150, 1600], [210, 1100], [330, 1200], [0, 0], [150, 900]], radiano: [[0, 0], [57.3, 1800]], arco: [[0, 0], [120, 1800]], quadrantes: [[20, 0], [110, 900], [200, 900], [290, 900]], coordenadas: [[0, 0], [50, 1400]], mapa: [[0, 0], [50, 1400]], sinais: [[40, 0], [140, 1000], [220, 1000], [300, 1000]], notaveis: [[0, 0], [30, 800], [45, 700], [60, 700]], reducao: [[30, 0], [150, 1300], [210, 1100], [300, 1300]], voltas: [[0, 0], [1110, 4200]], pitagoras: [[0, 0], [143.13, 1800]], livre: [[40, 0]] };
   // quantas linhas de leitura cada cena pede, no mínimo, embaixo da figura grande (a reserva mede a mais comprida e pode pedir mais)
   const LINHAS_LEG = { sinais: 2, pitagoras: 2, reducao: 2, voltas: 2 };
   // e ao lado da figura pequena (uma leitura por linha; as compridas quebram em duas)
-  const LINHAS_LADO = { giro: 1, radiano: 3, arco: 2, quadrantes: 1, coordenadas: 3, sinais: 4, notaveis: 3, reducao: 4, voltas: 5, pitagoras: 5, livre: 3 };
+  const LINHAS_LADO = { giro: 1, radiano: 3, arco: 2, quadrantes: 1, coordenadas: 3, mapa: 3, sinais: 4, notaveis: 3, reducao: 4, voltas: 5, pitagoras: 5, livre: 3 };
   const NOTAVEIS = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330];
 
   function cria(el, op = {}) {
@@ -320,7 +320,7 @@
         sh(seta, comSeta); }
       // L13: na folha do exemplo, o arco de 1 rad (e a legenda dele) não aparece
       arcoR.setAttribute('d', arcD(180 / Math.PI, R)); arcoR.style.display = f.rad1 && !op.exemplo ? '' : 'none';
-      [lcos, lsen, pj1, pj2].forEach((e) => sh(e, f.proj));
+      [lcos, lsen, pj1, pj2].forEach((e) => sh(e, f.proj)); if (f.tri) sh(pj1, false); /* com o triângulo, o cateto já está pintado: sem tracejado por cima */
       lcos.setAttribute('x1', C); lcos.setAttribute('y1', CY); lcos.setAttribute('x2', x); lcos.setAttribute('y2', CY);
       lsen.setAttribute('x1', f.tri ? x : C); lsen.setAttribute('y1', CY); lsen.setAttribute('x2', f.tri ? x : C); lsen.setAttribute('y2', y);
       // L28: com o triângulo, o seno também fica no eixo vertical, de 0 até y, com o tracejado de P até o eixo
@@ -407,7 +407,7 @@
       const g = Math.round(ang), e = exato(g), pi = emPi(g), gt = txtAng(ang), g360 = ((g % 360) + 360) % 360, num = (v) => (Math.abs(v) < 0.0005 ? 0 : v).toFixed(2).replace('.', ',').replace('-', '−');
       const sg = (v) => Math.abs(v) < 0.0005 ? '0' : v > 0 ? '+' : '−';
       // uma leitura por item; ao lado da figura pequena, as compridas quebram entre os dois pedaços (nunca dentro deles)
-      const hs = f.pit ? [] : [`<span class="c-ang"><b class="nw">${gt.replace('\u2009', '<span class="mil">\u2009</span>')}°</b>${pi && !f.semRad ? `<span class="c-eq"> = </span>${fr(pi)} rad` : ''}</span>`];
+      const hs = f.pit ? [] : [`<span class="c-ang"><b class="nw">${gt.replace('\u2009', '<span class="mil">\u2009</span>')}°</b>${pi && !f.semRad && !op.so ? `<span class="c-eq"> = </span>${fr(pi)} rad` : ''}</span>`];
       if (f.rad1 && !op.exemplo) hs.push(`<span>${nw('arco destacado = 1 raio')} ${nw(`= <b>1 rad</b> ${APROX} 57,3°`)}</span>`);
       if (f.compr) { const vr = rad(Math.abs(ang)), piA = Number.isInteger(ang) && g !== 0 ? emPi(Math.abs(g)) : null, un = Math.abs(vr - 1) < 0.005 ? 'raio' : 'raios';
         // L19: com π exato, a fração de π junto do decimal
@@ -417,14 +417,16 @@
           const L = de === 1 ? `${nu === 1 ? '' : nu}π` : fr(`${nu === 1 ? '' : nu}π/${de}`);
           hs.push(`<span>${nw(`com raio ${op.raioEx.r} ${op.raioEx.un}:`)} ${nw(`<b>${L} ${op.raioEx.un}</b>`)}</span>`); } }
       if (f.voltas) { const k = Math.floor(g / 360); hs.push(g < 0 ? `<span>${nw('termina no mesmo ponto')} ${nw(`que <b>${g360}°</b>`)}</span>` : `<span>${nw(`${k} ${k === 1 ? 'volta inteira' : 'voltas inteiras'}`)} ${nw(`+ <b>${g360}°</b>`)}</span>`); }
-      if (comEsp) hs.push(`<span>${f.alfa ? 'α (ângulo espelho)' : 'ângulo espelho'}: <b>${Math.round(al)}°</b></span>`);
+      if (comEsp) hs.push(`<span>${op.so ? 'espelho' : f.alfa ? 'α (ângulo espelho)' : 'ângulo espelho'}: <b>${Math.round(al)}°</b></span>`);
       // ao lado da figura pequena, cos e sen vêm logo depois do ângulo e numa linha só (as frações não ficam uma sobre a outra:
       // B13); se a coluna for estreita, a linha quebra entre os dois. A última linha da leitura fica sem fração (não encosta na ficha)
       // L52: na relação fundamental, o quinto exato sai também em fração (cos = −0,80 = −4/5)
       const val = (v, ex0) => (ex0 ? fr(ex0) : num(v) + (f.pit && quinto(v) ? `<span class="c-eq2"> = </span>${fr(quinto(v))}` : ''));
-      const lCos = f.sinal ? `<span class="c-cos">cos <b>(${sg(c)})</b></span>` : `<span class="c-cos">cos = <b>${val(c, e && e[0])}</b></span>`,
-        lSen = f.sinal ? `<span class="c-sen">sen <b>(${sg(s)})</b></span>` : `<span class="c-sen">sen = <b>${val(s, e && e[1])}</b></span>`;
-      if (f.vals) { if (lado) hs.splice(1, 0, `<span class="c-cs">${lSen} ${lCos}</span>`); else hs.push(lSen, lCos); }
+      // valor arredondado leva "≈"; "=" só no exato
+      const ig = (v, ex0) => (ex0 || Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 ? '=' : APROX);
+      const lCos = f.sinal ? `<span class="c-cos">cos <b>(${sg(c)})</b></span>` : `<span class="c-cos">cos ${ig(c, e && e[0])} <b>${val(c, e && e[0])}</b></span>`,
+        lSen = f.sinal ? `<span class="c-sen">sen <b>(${sg(s)})</b></span>` : `<span class="c-sen">sen ${ig(s, e && e[1])} <b>${val(s, e && e[1])}</b></span>`;
+      if (f.vals) { if (lado) hs.splice(1, 0, `<span class="c-cs">${lSen} ${lCos}</span>`); else { const so = op.so && op.so[g360]; if (so !== 'cos') hs.push(lSen); if (so !== 'sen') hs.push(lCos); } }
       if (f.sinal) hs.push(`<span>tg: <b>${Math.abs(c) < 0.0005 ? 'não existe' : sg(s / c)}</b></span>`);
       if (f.pit) hs.push(`<span>${nw('sen² + cos²')} ${nw(`= ${num(s * s)} + ${num(c * c)} = <b>1</b>`)}</span>`);
       leg.innerHTML = lado ? hs.map((h) => `<div class="l">${h}</div>`).join('') : hs.join('');

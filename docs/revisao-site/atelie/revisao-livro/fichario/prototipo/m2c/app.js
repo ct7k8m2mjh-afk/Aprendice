@@ -585,65 +585,76 @@
     return `<div class="tab" style="--cols:${cols}"><div class="tab-lin cabz">${t.cab.map((c) => l(s('t-eti', c))).join('')}</div>${t.lin.map((r) => `<div class="tab-lin">${r.map((c, i) => (i ? l(mao(String(c))) : l(s('t-eti', c)))).join('')}</div>`).join('')}</div>`;
   }
 
-  /* ================= MOLDE "RESPIRO" (22/12/2026): as telas do jeito novo ================= */
+  /* ================= MOLDE "RESPIRO" (22/12/2026): as telas do jeito novo (R11) ================= */
   const F_ = window.F, R_ = window.R;
-  const K = (h, c = '') => l(s('r-k ' + c, texto(h))), A = (h) => `<p class="l r-a">${texto(h)}</p>`, V = (n = 1) => '<div class="v1"></div>'.repeat(n);
-  const Mo = (h, c = '') => l(`<span class="mao r-m ${c}">${glifos(h)}</span>`);
-  const T_ = (h, c = '') => V() + l(s('r-t ' + c, h)), G = () => '<div class="v1 gap"></div>';
-  const cx = (h, lv, c = '') => `<div class="r-cx ${c}">${lv ? `<button class="r-lv" data-livre data-vespera="${lv}" aria-label="Levar para a véspera" title="Levar para a véspera">${IC.levar}</button>` : ''}${h}</div>`;
+  const V = (n = 1) => '<div class="r-v"></div>'.repeat(n), G = () => '<div class="r-v gap"></div>';
+  const K = (h, c = '') => l(s('r-k ' + c, texto(h))), A = (h, c = '') => `<p class="l r-a ${c}">${texto(h)}</p>`;
+  const Mo = (h, c = '') => l(`<span class="mao r-m ${c}">${glifos(h)}</span>`, 'r-ml');
+  // o nome e a conta na mesma linha, a conta sempre na mesma coluna
+  const KM = (k, m, c = '') => l(`${s('r-k', k)}<span class="mao r-m ${c}">${glifos(m)}</span>`, 'r-km');
+  const T_ = (h, c = '') => V() + l(s('r-t ' + c, h));
+  // a caixa do mais importante; "Levar para a véspera" escrito, pequeno, no canto
+  const cx = (h, lv, c = '') => `<div class="r-cx ${c}">${lv ? `<button class="r-lv" data-livre data-vespera="${lv}">${IC.levar}Levar para a véspera</button>` : ''}${V()}${h}</div>`;
   const pe = (ac) => `<div class="enche"></div><footer class="pe"><div class="acoes" data-livre>${ac}</div></footer>`;
-  const fig_ = () => `<div class="fig-c rel"><button class="r-tocar" data-livre id="tocar">Tocar de novo</button><div id="fig"></div></div>`;
+  const fig_ = (c = '') => `<div class="fig-c rel ${c}"><button class="r-tocar" data-livre id="tocar">Tocar de novo</button><div id="fig"></div></div>`;
   const ir = (t) => `<button class="bt-ir" data-parado>${t}${IC.seta}</button>`;
   const figura = (i, cena, op, folhaB, angEx) => ({ cena, folhaB: !!folhaB, chave: 'm' + i + cena, angEx: angEx == null ? null : angEx, op: op || {}, mov: null });
+  // a barra das frações, só com o que a conta usa: 1/2, 1/3 e a soma (o meio do texto no meio dos quadrinhos)
+  function barraSoma(W) {
+    const xb = 96, wr = 150, wb = Math.floor((W - xb - wr) / 12) * 12, cw = wb / 12, xr = xb + wb + 18, Y = (j) => 16 + 64 * j, alt = 30;
+    const lin = (j, f) => Array.from({ length: 12 }, (_, k) => { const c = f(k); return `<rect class="fb-cel ${c || 'vz'}" x="${xb + k * cw + 1}" y="${Y(j)}" width="${cw - 2}" height="${alt}" rx="3"/>` + (c === 'c2' ? `<path class="fb-ris" d="M${xb + k * cw + 7} ${Y(j) + alt - 7} l${cw - 14} -${alt - 14}"/>` : ''); }).join('');
+    const fra = (x, j, a, b) => { const m = Y(j) + alt / 2; return `<g data-frac><text class="fb-n g" x="${x}" y="${m - 6}">${a}</text><path class="fb-bar" d="M${x - 10} ${m}h20"/><text class="fb-n g" x="${x}" y="${m + 18}">${b}</text></g>`; };
+    const mais = (x, j) => `<text class="fb-n g" x="${x}" y="${Y(j) + alt / 2 + 6}">+</text>`;
+    const t = (j, h) => `<text class="fb-t" x="${xr}" y="${Y(j) + alt / 2 + 5}">${h}</text>`;
+    return `<svg data-livre width="${W}" height="${PA * 6}" viewBox="0 0 ${W} ${PA * 6}" role="img" aria-label="Uma barra de 12 partes iguais: 1/2 são 6 partes, 1/3 são 4 partes e a soma são 10 partes, isto é, 5/6."><style>.fb-ris{fill:none;stroke:var(--folha);stroke-width:1.8;stroke-linecap:round;opacity:.9}.fb-n.g{font-size:17px}</style>
+      ${fra(xb - 22, 0, 1, 2)}${lin(0, (k) => (k < 6 ? 'c1' : ''))}${t(0, '6 de 12 partes')}
+      ${fra(xb - 22, 1, 1, 3)}${lin(1, (k) => (k < 4 ? 'c2' : ''))}${t(1, '4 de 12 partes')}
+      ${fra(xb - 72, 2, 1, 2)}${mais(xb - 47, 2)}${fra(xb - 22, 2, 1, 3)}${lin(2, (k) => (k < 6 ? 'c1' : k < 10 ? 'c2' : ''))}${t(2, '10 de 12 partes')}</svg>`;
+  }
   function molde() {
     const t = q.get('t') || 'topico', ch = (i) => TOP_LICAO + ':' + LI.blocos[i].id;
     if (t === 'licao') return { area: 'a3', abas: abasLicao(4), figura: figura(4, 'coordenadas', { angs: [50] }),
-      esq: T_('Seno e cosseno são coordenadas') + V()
-        + cx(V() + Mo('P = (cos θ, sen θ)', 'g') + A('O cosseno vem primeiro.'), ch(4)) + G()
+      esq: T_('Seno e cosseno são coordenadas') + G()
+        + cx(Mo('P = (cos θ, sen θ)', 'g') + A('O cosseno vem primeiro.'), ch(4)) + G()
         + K('Cosseno: eixo deitado', 'cos') + A('É o x do ponto P.') + G()
-        + K('Seno: eixo em pé', 'sen') + A('É o y do ponto P.') + G()
-        + K('Por quê?') + A(`No triângulo da figura, a hipotenusa é o raio, que mede 1. Então cos θ = ${F_('x', 1)} = x e sen θ = ${F_('y', 1)} = y.`)
-        + '<div class="enche"></div>',
-      dir: fig_() + V() + K('Tangente: seno dividido por cosseno') + A(`tg θ = ${F_('sen θ', 'cos θ')}. Não existe em 90° e em 270°, onde o cosseno é 0.`) + V() + pe(ir('Próxima: O sinal em cada quadrante')) };
-    if (t === 'exemplo') { const p = (c, a) => `<div class="r-p">${Mo(c)}${A(a)}</div>`;
-      return { area: 'a3', abas: abasLicao(7), figura: figura(7, 'reducao', { exemplo: true, angs: [150, 210, 300] }, true, 300),
+        + K('Seno: eixo em pé', 'sen') + A('É o y do ponto P.') + '<div class="enche"></div>',
+      dir: fig_() + V() + K('Por quê?') + A(`No 1.º quadrante, o raio é a hipotenusa e mede 1. O cosseno é o cateto encostado em θ dividido por ela: ${F_('x', 1)} = x. O seno é o cateto de frente para θ dividido por ela: ${F_('y', 1)} = y.`) + V() + pe(ir('Continuar')) };
+    if (t === 'exemplo') { const p = (c, a) => Mo(c) + A(a);
+      return { area: 'a3', abas: abasLicao(7), figura: figura(7, 'reducao', { exemplo: true, angs: [150, 210, 300], so: { 150: 'sen', 210: 'cos', 300: 'sen' } }, true, 300),
       esq: V() + l(s('r-q', 'Calcule sen 150°, cos 210° e sen 300°')) + G()
         + p(`sen 150° = sen 30° = ${F_(1, 2)}`, '2.º quadrante. Espelho: 180° − 150° = 30°. Seno positivo.') + G()
         + p(`cos 210° = −cos 30° = −${F_(R_(3), 2)}`, '3.º quadrante. Espelho: 210° − 180° = 30°. Cosseno negativo.') + G()
-        + p(`sen 300° = −sen 60° = −${F_(R_(3), 2)}`, '4.º quadrante. Espelho: 360° − 300° = 60°. Seno negativo.')
-        + '<div class="enche"></div>',
-      dir: fig_() + V() + cx(V() + K('Cuidado: o espelho vai até o eixo deitado') + A('Meça até 180° ou 360°, nunca até 90° ou 270°.'), null, 'err') + V() + pe(ir('Próxima: Arcos de mais de uma volta')) }; }
+        + p(`sen 300° = −sen 60° = −${F_(R_(3), 2)}`, '4.º quadrante. Espelho: 360° − 300° = 60°. Seno negativo.') + '<div class="enche"></div>',
+      dir: fig_('r-enx') + V() + cx(K('Cuidado: meça até o eixo deitado') + A('Até 180° ou 360°, nunca até 90° ou 270°.'), null, 'err') + V() + pe(ir('Próxima: Arcos de mais de uma volta')) }; }
     if (t === 'licao8') { const q3 = (a, b) => `${l(s('r-a', a))}${Mo(b, 'p')}`;
-      return { area: 'a3', abas: abasLicao(7), figura: figura(7, 'reducao', { angs: [150, 210, 300] }),
-      esq: T_('Redução ao 1.º quadrante') + V()
-        + cx(V() + l(s('r-q', 'Valor do ângulo espelho,')) + l(s('r-q', 'sinal do quadrante.')) + '<div class="meia"></div>', ch(7)) + G()
-        + K('1. Ache o espelho α') + A('O menor ângulo entre o raio de P e o eixo deitado.') + G() + `<div class="r-3">${q3('2.º quadrante', 'α = 180° − θ')}${q3('3.º quadrante', 'α = θ − 180°')}${q3('4.º quadrante', 'α = 360° − θ')}</div>` + G()
-        + K('2. Ponha o sinal') + A('O que o seno, o cosseno ou a tangente tem no quadrante de P.')
-        + '<div class="enche"></div>',
-      dir: fig_() + V() + K('Por que funciona') + A('P e o espelho ficam às mesmas distâncias dos eixos. Só o sinal pode mudar.') + V() + pe(ir('Continuar')) }; }
+      return { area: 'a3', abas: abasLicao(7), figura: figura(7, 'reducao', { angs: [150, 210, 300], so: { 150: 'sen', 210: 'cos', 300: 'sen' } }),
+      esq: T_('Redução ao 1.º quadrante') + G()
+        + cx(l(s('r-q', 'Valor do ângulo espelho,')) + l(s('r-q', 'sinal do quadrante.')), ch(7)) + G()
+        + K('1. Ache o ângulo espelho α') + A('O menor ângulo entre o raio de P e o eixo deitado, com θ de 0° a 360°.') + V() + `<div class="r-3">${q3('2.º quadrante', 'α = 180° − θ')}${q3('3.º quadrante', 'α = θ − 180°')}${q3('4.º quadrante', 'α = 360° − θ')}</div>` + G()
+        + K('2. Ponha o sinal') + A('O que o seno, o cosseno ou a tangente tem no quadrante de P.') + '<div class="enche"></div>',
+      dir: fig_('r-enx') + V() + K('Por que funciona') + A('P e o ponto espelho ficam às mesmas distâncias dos eixos. Só o sinal pode mudar.', 'bal') + V() + pe(ir('Continuar')) }; }
     if (t === 'abre') return { area: 'a3', abas: abasLicao(0), figura: figura(0, 'giro', { angs: [0, 150] }),
-      esq: V() + l(s('r-s', 'Por que existe o ciclo')) + V() + cx(V() + ['No triângulo retângulo,', 'o ângulo vai só até 90°.', 'Como existe sen 150°?'].map((x) => '<div class="r-g2" data-livre>' + l(s('r-qg', x)) + '</div>').join('') + '<div style="height:16px"></div>') + V(2)
-        + l(`<label class="r-s" for="palp">O que você acha?</label>`) + `<div class="palp-c">${IC.lapis}<textarea class="palp" id="palp" data-livre rows="3" style="--n:3" placeholder="Escreva se quiser."></textarea></div>` + '<div class="enche"></div>',
-      dir: fig_() + V() + pe(ir('Ver a resposta')) };
-    if (t === 'mapa') { const vez = 4;
-      const nos = LI.blocos.map((b, i) => `<a class="no${i < vez ? ' ok' : ''}${i === vez ? ' vez' : ''}" href="#" style="--bx:0px"><i class="bola"></i>${l(s('t-non', i + 1))}${l(s(i === vez ? 'r-k' : 't-nom', b.titulo), 'sem-quebra')}${l('')}</a>${i === vez ? A(b.pergunta).replace('class="l', 'style="padding-left:78px" class="l') + V() : ''}`).join('');
-      return { area: 'a3', abas: abasLicao('mapa'),
-      esq: T_('Ciclo trigonométrico e arcos') + V() + `<nav class="cam r-cam" aria-label="As paradas do capítulo">${nos.replace('<a class="no vez"', V() + '<a class="no vez"')}</nav>` + pe(ir('Continuar na parada 5')), figura: figura(20, 'coordenadas', { angs: [50] }),
-      dir: `<div class="fig-c rel r-semleg"><div id="fig"></div></div>` + cx(V() + l(s('r-q m', 'Seno e cosseno de qualquer ângulo,')) + l(s('r-q m', 'em uma circunferência de raio 1')) + '<div class="meia"></div>') + V()
-        + l(s('r-s', 'Antes, você precisa saber')) + `<div class="r-2">${LI.antes.map((x, i) => l(`<a href="#" class="r-a r-lk" data-parado>${x.titulo}</a>`, i ? '' : 'r-tudo')).join('')}</div>` + V()
-        + `<div class="enche"></div><footer class="pe"><div class="acoes" data-livre><button class="bt-2" data-parado>${IC.duvida}Errei uma questão</button></div></footer>` }; }
-    const T = D.topico, pt = (m, a) => `${m}${a ? A(a) : ''}${G()}`;
+      esq: T_('Por que existe o ciclo') + G()
+        + cx(l(s('r-q', 'No triângulo retângulo, o ângulo')) + l(s('r-q', 'vai só até 90°. Como existe')) + l(s('r-q', 'sen 150°?'))) + G()
+        + l(`<label class="r-k" for="palp">O que você acha?</label>`) + `<div class="palp-c">${IC.lapis}<textarea class="palp" id="palp" data-livre rows="6" style="--n:6" placeholder="Escreva se quiser."></textarea></div>` + '<div class="enche"></div>',
+      dir: V(3) + fig_() + V() + pe(ir('Ver a resposta')) };
+    if (t === 'mapa') { const vez = 4, A2 = [0, 1, 2, 3, 4, 5].map((k) => LI.antes[k]);
+      const nos = LI.blocos.map((b, i) => `${i === vez ? V() : ''}<a class="no${i < vez ? ' ok' : ''}${i === vez ? ' vez' : ''}" href="#" style="--bx:0px"><i class="bola"></i>${l(s('t-non', i + 1))}${l(s(i === vez ? 'r-k' : 't-nom', b.titulo), 'sem-quebra')}${l('')}</a>${i === vez ? A(b.pergunta, 'rec') + V() : ''}`).join('');
+      return { area: 'a3', abas: abasLicao('mapa'), figura: figura(20, 'mapa', { angs: [50] }),
+      esq: T_('Ciclo trigonométrico e arcos') + G() + `<nav class="cam r-cam" aria-label="As paradas do capítulo">${nos}</nav>` + pe(ir('Continuar na parada 5')),
+      dir: `<div class="fig-c rel r-semleg"><div id="fig"></div></div>` + cx(l(s('r-q m', 'Seno e cosseno de qualquer ângulo,')) + l(s('r-q m', 'em uma circunferência de raio 1'))) + V()
+        + l(s('r-s', 'Antes, você precisa saber')) + `<div class="r-2">${A2.map((x) => l(`<a href="#" class="r-lk" data-parado>${x.titulo}</a>`)).join('')}</div>` + V()
+        + `<div class="enche"></div><footer class="pe"><div class="acoes" data-livre><button class="bt-2 r-op" data-parado>${IC.duvida}Errei uma questão: o que rever?</button></div></footer>` }; }
+    const T = D.topico, X = window.LICAO_ICO;
     return { area: 'a1', abas: T.vizinhos.map((x, i) => ({ rot: i + 1, dica: x.titulo, atual: x.id === T.id, parado: x.id !== T.id })),
       esq: T_('Frações e decimais', 'mm') + V()
-        + pt(Mo(`${F_('a', 'b')} + ${F_('c', 'd')} = ${F_('ad + bc', 'bd')}`), 'Some com denominador comum (MMC).', 1)
-        + pt(K('Multiplicar'), 'Numerador com numerador, denominador com denominador.')
-        + pt(K('Dividir'), 'Repita a primeira e multiplique pelo inverso da segunda.')
-        + pt(Mo(`<span class="sobre">0,3</span> = ${F_(1, 3)}`).replace('<span class="sobre">0,3</span>', '0,<span class="sobre">3</span>'), 'Dízima periódica é racional.', 1)
-        + pt(Mo(`${F_(1, 4)} = 0,25 = 25%`), 'Fração, decimal e porcentagem são o mesmo número.', 1).replace(/<div class="v1 gap"><\/div>$/, '')
-        + '<div class="enche"></div>',
-      dir: `<div class="figura" id="figBarra" style="height:${PA * 6}px"></div>` + V()
-        + cx(V() + l(s('r-k', 'Cuidado: não some denominadores')) + V() + Mo(`${F_(1, 2)} + ${F_(1, 3)} ≠ ${F_(2, 5)}`) + A(`O certo é ${F_(5, 6)}.`) + '<div class="meia"></div>', T.id, 'err')
-        + `<div class="enche"></div><footer class="pe"><div class="acoes" data-livre><button class="bt-ir" data-lido>Marcar como lido</button><button class="bt-2" data-rever>Marcar para rever</button></div></footer>` };
+        + cx(V() + KM('Somar', `${F_('a', 'b')} + ${F_('c', 'd')} = ${F_('ad + bc', 'bd')}`, 'gg') + A('O denominador bd sempre serve. Com o MMC, a conta pode ficar menor.'), T.id) + G()
+        + KM('Multiplicar', `${F_('a', 'b')} · ${F_('c', 'd')} = ${F_('ac', 'bd')}`) + A('Numerador com numerador, denominador com denominador.') + G()
+        + KM('Dividir', `${F_('a', 'b')} ÷ ${F_('c', 'd')} = ${F_('a', 'b')} · ${F_('d', 'c')}`) + A('Repita a primeira e multiplique pelo inverso da segunda.') + '<div class="enche"></div>',
+      dir: `<div class="figura" id="figSoma" style="height:${PA * 6}px"></div>`
+        + cx(K('Cuidado: não some denominadores') + V() + Mo(`${F_(1, 2)} + ${F_(1, 3)} ≠ ${F_(2, 5)}`) + A(`O certo é ${F_(5, 6)}, as 10 de 12 partes da figura.`), null, 'err') + G()
+        + `<div class="r-22"><div>${K('Dízima vira fração')}${V()}${Mo(`0,<span class="sobre">3</span> = ${F_(1, 3)}`)}</div><div>${K('O mesmo número')}${V()}${Mo(`${F_(1, 4)} = 0,25 = 25%`)}</div></div>` + V()
+        + pe(ir('Próximo: Potências e radicais')) };
   }
 
   /* ---------------- montagem ---------------- */
@@ -681,7 +692,9 @@
       const F = ff.getBoundingClientRect(); if (r.width <= B.left - 12 - F.left) ff.style.paddingRight = Math.ceil(F.right - B.left + 12) + 'px'; else ff.style.textAlign = 'left'; });
     // mapa na janela baixa: a explicação de "Errei uma questão" só fica na linha se couber inteira; senão vira dica do botão
     const ex = $('.errei-l .el-ex', raiz); if (ex && ex.scrollWidth > ex.clientWidth + 1) { ex.classList.add('fora'); $('.errei-l button', raiz).title = ex.textContent.trim(); }
-    $$('.folha', raiz).forEach((f) => { const en = $('.enche', f), gs = $$('.gap', f); if (!en || !gs.length) return; for (let v2 = 0; v2 < 2; v2++) for (const g of gs) { if (en.getBoundingClientRect().height < 32 * 2.5) return; g.style.height = g.offsetHeight + 32 + 'px'; } });
+    // o que sobra vira espaço entre as ideias, sempre igual em todas elas
+    $$('.folha', raiz).forEach((f) => { const en = $('.enche', f), gs = $$('.gap', f); if (!en || !gs.length) return; for (let v2 = 0; v2 < 2; v2++) { if (en.getBoundingClientRect().height < 32 * (gs.length + .5)) return; gs.forEach((g) => { g.style.height = g.offsetHeight + 32 + 'px'; }); } });
+    const fs2 = $('#figSoma'); if (fs2) fs2.innerHTML = barraSoma(fs2.clientWidth);
     // caminho do mapa: uma linha em zigue-zague por trás das bolas; o trecho já feito vai na cor da matéria
     const cam = $('#camSvg'); if (cam) { const nos = $$('.cam .no'), c = nos.map((no) => [parseFloat(no.style.getPropertyValue('--bx')) + 15, no.offsetTop + 17]); let d = '';
       nos.forEach((no, i) => { if (i) d += `<path class="${nos[i - 1].classList.contains('ok') && (no.classList.contains('ok') || no.classList.contains('vez')) ? 'ok' : ''}" d="M${c[i - 1][0]} ${c[i - 1][1]}L${c[i][0]} ${c[i][1]}"/>`; }); cam.innerHTML = d; }
