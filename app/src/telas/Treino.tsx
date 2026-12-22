@@ -4,7 +4,7 @@ import { EH_PREVIA, urlPrint, useMateria, useQuestaoComTexto, useResolucoes, typ
 import { materia as infoMateria } from '../dados/materias';
 import { atualiza, pegaEstado, useEstado } from '../estado/loja';
 import { feitaHoje, flashVencido } from '../logica/revisao';
-import { RODADA, composicaoRodada } from '../logica/rodadaTreino';
+import { RODADA, composicaoRodada, semItensQueSairam } from '../logica/rodadaTreino';
 import { Carregando, cap, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
@@ -155,6 +155,13 @@ export function Treino() {
     chegada.current = false;
     if (comecou && ses.i >= ses.it.length) atualiza((x) => ({ ...x, treino: { ...x.treino, [m]: montaTreino(mc) } }));
   }, [mc, ses, comecou, m]);
+  // rodada salva antes de um cartão sair do baralho: o item some da rodada (logica/rodadaTreino.ts), a tela não abre vazia
+  useEffect(() => {
+    if (!mc || !ses) return;
+    const ids = new Set([...mc.conteudo.flash, ...mc.conteudo.flashImg, ...mc.conteudo.essencial.completar].map((c) => c.id));
+    const limpa = semItensQueSairam(ses, (id) => ids.has(id));
+    if (limpa !== ses) atualiza((x) => ({ ...x, treino: { ...x.treino, [m]: limpa } }));
+  }, [mc, ses, m]);
   if (semTreino) return <Navigate to={`/m/${m}`} replace />;
   if (!mc || !ses) return <div className="conteudo"><Carregando /></div>;
   const info = infoMateria(m)!;

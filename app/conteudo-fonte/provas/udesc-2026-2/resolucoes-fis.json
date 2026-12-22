@@ -1098,26 +1098,26 @@
    "passos": [
     {
      "faz": "Iguale as duas atrações",
-     "conta": "G × 81M_L × m/x² = G × M_L × m/(D − x)² → 81/x² = 1/(D − x)²",
-     "porque": "Resultante nula: as forças da Terra e da Lua têm o mesmo módulo; G, M_L e a massa da nave se cancelam.",
+     "conta": "G × M_T × m/x² = G × M_L × m/(D − x)² → M_T/x² = M_L/(D − x)²",
+     "porque": "Resultante nula: Terra (T) e Lua (L) puxam a nave para lados opostos com forças iguais, G × (produto das massas)/(distância)². A nave está a x da Terra e a D − x da Lua. G e a massa m da nave cancelam.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Use a razão das massas",
+     "conta": "81 × M_L/x² = M_L/(D − x)² → 81/x² = 1/(D − x)²",
+     "porque": "O enunciado dá M_T = 81 × M_L, e o M_L cancela dos dois lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz dos dois lados",
-     "conta": "81/x² = 1/(D − x)² → 9/x = 1/(D − x)",
-     "porque": "Todas as distâncias são positivas, então basta a raiz positiva: √81 = 9.",
+     "conta": "√(81/x²) = √(1/(D − x)²) → 9/x = 1/(D − x)",
+     "porque": "A raiz desfaz os quadrados: √81 = 9. As distâncias são positivas, então basta a raiz positiva.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole x",
-     "conta": "9 × (D − x) = x → 9D = 10x → x = 0,9D",
-     "porque": "Multiplicação cruzada; os 9x passam para o outro lado somando com x.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "x = 0,90D → alternativa C",
-     "porque": "A nave fica a 90% do caminho, bem mais perto da Lua, porque a Lua tem massa muito menor.",
+     "conta": "9 × (D − x) = x → 9D − 9x = x → 9D = 10x → x = 9D/10 → x = 0,90D",
+     "porque": "Multiplicação cruzada; o −9x passa somando e o 10 passa dividindo. A nave fica a 90% do caminho, mais perto da Lua, que puxa menos. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1125,11 +1125,11 @@
    "checagem": "Substitua de volta: com x = 0,9D, a distância à Lua é 0,1D. A razão das forças fica 81 × (0,1)²/(0,9)² = 0,81/0,81 = 1, ou seja, forças iguais.",
    "erradas": {
     "A": "Sai de pôr o equilíbrio no meio do caminho, como se as massas fossem iguais; em 0,5D a Terra puxa 81 vezes mais que a Lua.",
-    "B": "Não confere: em 0,75D, F_T/F_L = 81 × 0,25²/0,75² = 9; a Terra ainda puxa nove vezes mais que a Lua.",
+    "B": "0,75D sai de tirar a raiz duas vezes: √81 = 9 e √9 = 3, com x/(D − x) = 3. A raiz é uma só, porque a distância está ao quadrado: x/(D − x) = 9 dá x = 0,90D.",
     "D": "Sai de esquecer o quadrado das distâncias: x/(D − x) = 81 dá x = 81D/82 ≈ 0,99D. Com o quadrado, a razão das distâncias é √81 = 9.",
     "E": "0,10D é a distância da nave à Lua (D − x), não ao centro da Terra, que é o x pedido."
    },
-   "armadilha": "Distância entra ao quadrado: a razão das distâncias é √81 = 9, não 81; e x é medido a partir da Terra.",
+   "armadilha": "As distâncias entram ao quadrado: a razão entre elas é √81 = 9, e não 81. Quem usa 81 acha x ≈ 0,99D e marca a D.",
    "alerta": "",
    "essencial": {
     "pede": "A distância x da nave ao centro da Terra onde a força gravitacional resultante se anula, com M_T = 81 M_L.",
@@ -1145,20 +1145,28 @@
   ],
   "quadro": [
    {
-    "linha": "81M_L/x² = M_L/(D − x)²",
-    "nota": "forças iguais; G e m cancelam"
+    "linha": "G × M_T × m/x² = G × M_L × m/(D − x)²",
+    "nota": "forças iguais"
+   },
+   {
+    "linha": "81/x² = 1/(D − x)²",
+    "nota": "M_T = 81 × M_L"
    },
    {
     "linha": "9/x = 1/(D − x)",
     "nota": "raiz dos dois lados"
    },
    {
-    "linha": "9D − 9x = x",
+    "linha": "9 × (D − x) = x",
     "nota": "multiplicação cruzada"
    },
    {
-    "linha": "10x = 9D → x = 0,9D",
-    "nota": "isolar x"
+    "linha": "9D = 10x",
+    "nota": "junta os x"
+   },
+   {
+    "linha": "x = 0,90D",
+    "nota": "distância à Terra"
    }
   ],
   "visual": null,
@@ -1171,7 +1179,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc0f508ae": {
   "n": "59",

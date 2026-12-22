@@ -1,7 +1,7 @@
 // Teste de fumaça no navegador: entra com a conta de demonstração e abre cada tela pedida em 1440 claro e 1280 escuro
 // (só computador), ao mesmo tempo. Para cada tela: erros no console, rolagem lateral e um print.
 //   node ferramentas/coordenacao/fumaca.cjs <endereço do site> <pasta dos prints> <rota> [rota…]
-//   ex.: node ferramentas/coordenacao/fumaca.cjs http://127.0.0.1:4830/ /tmp/prints '#/inicio' '#/flashcards?carta=bio-d001'
+//   ex.: node ferramentas/coordenacao/fumaca.cjs http://127.0.0.1:4830/ /tmp/prints '#/' '#/flashcards?carta=bio-d001'
 // Rota com "=>texto" no fim digita o texto no primeiro campo e aperta Enter antes do print (ex.: '#/flashcards?carta=qui-d002=>SO4').
 // Sai com 1 se alguma tela teve erro ou rolagem lateral. ESPERA=ms muda a espera antes do print (padrão 2500).
 const { chromium } = require('playwright');
@@ -44,11 +44,13 @@ require('fs').mkdirSync(pasta, { recursive: true });
       if (await campo.count()) { await campo.fill(digita); await p.keyboard.press('Enter'); await p.waitForTimeout(ESPERA); } else semCampo = true;
     }
     const lateral = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-    const veredito = (await p.locator('body').innerText()).match(/Você acertou|Você errou|Foi quase/)?.[0] || '';
+    const texto = await p.locator('body').innerText();
+    const veredito = texto.match(/Você acertou|Você errou|Foi quase/)?.[0] || '';
+    const perdida = /Página não encontrada/i.test(texto); // rota que não existe não é tela conferida
     const arq = `${pasta}/${String(i + 1).padStart(2, '0')}-${w}-${tema}.png`;
     await p.screenshot({ path: arq });
-    if (erros.length || lateral || semCampo) ruim = true;
-    linhas.push(`${r} | ${w} ${tema} | erros=${erros.length ? erros.join(' ; ') : 0} | rolagem lateral=${lateral ? 'SIM' : 'não'}${semCampo ? ' | SEM CAMPO PARA DIGITAR' : ''}${veredito ? ' | ' + veredito : ''} | ${arq}`);
+    if (erros.length || lateral || semCampo || perdida) ruim = true;
+    linhas.push(`${r} | ${w} ${tema} | erros=${erros.length ? erros.join(' ; ') : 0} | rolagem lateral=${lateral ? 'SIM' : 'não'}${semCampo ? ' | SEM CAMPO PARA DIGITAR' : ''}${perdida ? ' | PÁGINA NÃO ENCONTRADA' : ''}${veredito ? ' | ' + veredito : ''} | ${arq}`);
     await ctx.close();
   }
   // até 6 telas ao mesmo tempo

@@ -16,7 +16,7 @@ Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresp
 conta 1 (corrigidos lote a lote).
 
 ORDEM DO DONO (22/12): "realize todas sem parar e depois publique": terminar todos os conteúdos de Geografia (até G13.2) sem pedir confirmação e então publicar no ar.
-CONTINUAR DE: G04 e G05 no fluxo automático (ferramentas/super-revisao/fluxo-geo); G01.1 a G03.6 feitos; depois G06 a G13, na ordem; por fim auditar 100% de G01.1 a G03.6 (feitos antes da auditoria total), telas de G03 em diante (só computador) e publicar por ordem do dono. estado.py diz o que falta em cada lote.
+CONTINUAR DE: G06 a G09 no fluxo automático (ferramentas/super-revisao/fluxo-geo); depois G10 a G13, na ordem; por fim auditar 100% de G01.1 a G03.6 (feitos antes da auditoria total), telas de todas as questões (varre.cjs, só computador) e publicar por ordem do dono. estado.py diz o que falta de cada lote.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -40,9 +40,18 @@ CONTINUAR DE: G04 e G05 no fluxo automático (ferramentas/super-revisao/fluxo-ge
 | G03.4 | 11 | 1 | 104 | 23/20/33 | P077a472a B discutível (dois marcaram C às cegas); alerta explica | 10 / 1 |
 | G03.5 | 32 | 2 | 206 | 14/65/92 | — | 30 / 2 |
 | G03.6 | 50 | 4 | 353 | 20/123/109 | Pb8514046 B discutível (dois marcaram C às cegas); alerta explica | 47 / 3 (Pb60cb8d1: leigo-limite, a alternativa certa da prova lista CO e SO2 entre os gases principais) |
+| G04.1 | 37 | 3 | 248 | 10/106/91 | — | 36 / 1 |
+| G04.2 | 29 | 2 | 175 | 7/87/67 | — | 27 / 2 |
+| G04.3 | 8 | 1 | 56 | 0/19/21 | — | 8 / 0 |
+| G04.4 | 21 | 2 | 179 | 16/49/74 | — | 20 / 1 |
+| G04.5 | 16 | 1 | 125 | 0/43/44 | Pd4c8ba61 C mantida; a região citada é imprecisa (a área fica além das 200 milhas), alerta explica | 15 / 1 |
+| G05.1 | 60 | 4 | 343 | 13/114/135 | — (Pd7ff9c98 E: o 1º professor marcou D às cegas, o 2º confirmou a E) | 58 / 2 |
+| G05.2 | 15 | 1 | 84 | 9/35/37 | — | 14 / 1 |
+| G05.3 | 23 | 2 | 140 | 5/59/74 | — | 18 / 5 (P61b0a5dd: leigo-limite, máscara do teste escondeu o nome do país) |
+| G05.4 | 60 | 4 | 337 | 21/130/146 | — | 55 / 5 |
 
 ## Gabaritos para a coordenação
-- Discutíveis, com o oficial mantido e explicado no alerta: P355297ff (UNIRG 2026 q43, D), P077a472a (FMABC 2023 q35, B), Pb8514046 (Unitins 2025/2 q24, B), P7c3d1af6 (São Camilo 2023, A) e Pca41f424 (C).
+- Discutíveis, com o oficial mantido e explicado no alerta: P355297ff (UNIRG 2026 q43, D), P077a472a (FMABC 2023 q35, B), Pb8514046 (Unitins 2025/2 q24, B), P7c3d1af6 (São Camilo 2023, A) e Pca41f424 (C), Pd4c8ba61 (UEA 2027, C).
 
 ## Texto da questão para a coordenação (DADO)
 - G02.6 (22/12): Pfb08161b (UFU 2023 q30) com o print cortado na última linha da alternativa D e o texto da D também sem o fim; P18c4344c com transcrição ilegível (OCR, D ilegível, sem campo de alternativas); Pf68c5b54 sem as lacunas "________" no comando.

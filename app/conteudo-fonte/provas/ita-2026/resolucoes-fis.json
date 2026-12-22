@@ -38,45 +38,51 @@
    "pista": "Calcule a pressão que cada placa faz na água. A diferença de pressão vira diferença de altura.",
    "passos": [
     {
-     "faz": "Calcule a pressão de cada placa",
-     "conta": "m1: 0,2 × 10/0,01 = 200 Pa | m2: 0,1 × 10/0,04 = 25 Pa",
-     "porque": "Pressão é peso dividido pela área: 100 cm² = 0,01 m² e 400 cm² = 0,04 m².",
+     "faz": "Calcule a pressão da placa 1",
+     "conta": "p = (m × g)/A | p = (0,2 × 10)/0,01 = 200 Pa",
+     "porque": "Pressão é força por área, e a força é o peso, m × g. m1 = 200 g = 0,2 kg e A1 = 100 cm² = 0,01 m² (1 m² = 10 000 cm²). O enunciado não dá g; use 10 m/s².",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a pressão da placa 2",
+     "conta": "p = (0,1 × 10)/0,04 = 25 Pa",
+     "porque": "m2 = 100 g = 0,1 kg e A2 = 400 cm² = 0,04 m².",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale as pressões no fundo",
-     "conta": "200 + 10⁴ × h1 = 25 + 10⁴ × h2 → h2 − h1 = 175/10⁴ = 0,0175 m = 1,75 cm",
-     "porque": "Mesmo líquido, mesmo nível no fundo: mesma pressão. A placa mais pesada por área deixa a coluna dela mais baixa.",
+     "conta": "200 + 10 000 × h1 = 25 + 10 000 × h2",
+     "porque": "No mesmo líquido parado, a pressão no fundo é igual: em cada lado, a da placa mais a da água: densidade × gravidade × altura (lei de Stevin). 1 000 kg/m³ × 10 m/s² = 10 000; os dois são valores usuais, adotados.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ache a diferença das alturas",
+     "conta": "h2 − h1 = (200 − 25)/10000 = 0,0175 m",
+     "porque": "As alturas ficam de um lado e as pressões das placas do outro; o 10 000, que multiplica as alturas, passa dividindo. 0,0175 m = 1,75 cm: a água sob m2 fica 1,75 cm mais alta.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o volume total",
      "conta": "2 000 = 100 × 10 + 100 × h1 + 400 × (h1 + 1,75)",
-     "porque": "Tubo de conexão cheio (100 cm² × 10 cm) mais as duas colunas, em cm e cm³.",
-     "tipo": "calcular"
+     "porque": "2,00 L = 2 000 cm³: tubo de conexão (100 cm² × 10 cm) mais as duas colunas (área × altura), com h2 = h1 + 1,75 cm. O tubo conta cheio, como na figura: só assim sai a letra E.",
+     "tipo": "comparar"
     },
     {
      "faz": "Isole h1",
-     "conta": "500 × h1 = 2 000 − 1 000 − 700 = 300 → h1 = 0,60 cm",
-     "porque": "O que sobra depois do tubo e do excesso da coluna 2 se divide pelas duas áreas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "h1 = 0,60 cm",
-     "porque": "É a alternativa E.",
+     "conta": "2 000 = 1 700 + 500 × h1 → h1 = 300/500 = 0,60 cm",
+     "porque": "400 × 1,75 = 700, e 1 000 + 700 = 1 700. As duas parcelas com h1 somam 500 × h1. O 1 700 passa subtraindo e o 500, dividindo. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 0,60 cm.",
    "checagem": "Volta no volume: h1 = 0,60 cm e h2 = 2,35 cm dão 100 × 0,60 + 400 × 2,35 + 1 000 = 60 + 940 + 1 000 = 2 000 cm³. Fecha com os 2,00 L.",
    "erradas": {
-    "A": "Não confere: com h1 = 6,00 cm, h2 = 7,75 cm e o volume seria 600 + 3 100 + 1 000 = 4 700 cm³, não 2 000 cm³.",
-    "B": "B é a altura da coluna sob m2, h2 = 0,60 + 1,75 = 2,35 cm; a pergunta é a de m1.",
-    "C": "C é a diferença entre as alturas, h2 − h1 = 1,75 cm, e não a altura sob m1.",
-    "D": "Não confere: com h1 = 0,75 cm, h2 = 2,50 cm e o volume seria 75 + 1 000 + 1 000 = 2 075 cm³, não 2 000 cm³."
+    "A": "Sai de errar a vírgula na última divisão: 300/500 é 0,60, não 6,00. Com 6,00 cm, só a água das duas colunas já passaria dos 2 000 cm³.",
+    "B": "Sai de responder a altura da outra coluna, a de m2: h2 = 0,60 + 1,75 = 2,35 cm. A pergunta é a altura sob m1.",
+    "C": "Sai de parar na diferença entre as alturas, h2 − h1 = 1,75 cm. Falta usar o volume de 2 000 cm³ para achar h1.",
+    "D": "Sai de dividir os 300 cm³ só pela área da coluna 2: 300/400 = 0,75. Os 300 cm³ se espalham pelas duas áreas, 100 + 400 = 500: h1 = 0,60 cm."
    },
-   "armadilha": "Achar que a massa maior (m1) fica com a coluna mais alta: o que conta é a pressão (massa por área), e m1 faz 200 Pa contra 25 Pa de m2.",
+   "armadilha": "Parar na diferença entre as alturas, 1,75 cm, e marcar a C. Ela é h2 − h1; falta usar o volume para achar h1.",
    "alerta": "O gabarito supõe o tubo de conexão sempre cheio, com volume Ac × L0; as alturas obtidas ficam abaixo da altura que o tubo teria pela figura.",
    "essencial": {
     "pede": "a altura da água sob m1",
@@ -92,20 +98,36 @@
   ],
   "quadro": [
    {
-    "linha": "200 Pa | 25 Pa",
-    "nota": "placas: m g/A"
+    "linha": "p = (m × g)/A",
+    "nota": "peso dividido pela área"
    },
    {
-    "linha": "h2 − h1 = 175/10⁴ = 0,0175",
-    "nota": "m = 1,75 cm"
+    "linha": "p = (0,2 × 10)/0,01 = 200 Pa",
+    "nota": "placa 1"
    },
    {
-    "linha": "2 000 = 1 000 + 100 h1 + 400 (h1 + 1,75)",
-    "nota": "volume em cm³"
+    "linha": "p = (0,1 × 10)/0,04 = 25 Pa",
+    "nota": "placa 2"
    },
    {
-    "linha": "500 h1 = 300 → h1 = 0,60",
-    "nota": "cm"
+    "linha": "200 + 10 000 × h1 = 25 + 10 000 × h2",
+    "nota": "mesma pressão no fundo"
+   },
+   {
+    "linha": "h2 − h1 = (200 − 25)/10000 = 0,0175 m",
+    "nota": "1,75 cm"
+   },
+   {
+    "linha": "2 000 = 100 × 10 + 100 × h1 + 400 × (h1 + 1,75)",
+    "nota": "volume em cm³, tubo cheio"
+   },
+   {
+    "linha": "2 000 = 1 700 + 500 × h1",
+    "nota": "junta os termos"
+   },
+   {
+    "linha": "h1 = 300/500 = 0,60 cm",
+    "nota": "altura sob m1"
    }
   ],
   "visual": null,
@@ -118,7 +140,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0055"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P17cf9afa": {
   "n": "13",
@@ -683,7 +709,7 @@
     {
      "faz": "Iguale os tempos até a colisão",
      "conta": "(1/4) × T da mola = (1/4) × T do pêndulo → 2π × √(m/k) = 2π × √(ℓ/g)",
-     "porque": "Os dois saem juntos do repouso e chegam juntos ao meio da oscilação: isso leva 1/4 do período T (o tempo de um vai e vem). As fórmulas de T são as do sistema massa-mola e do pêndulo de ângulo pequeno.",
+     "porque": "Os dois saem juntos do repouso e chegam juntos ao meio da oscilação: isso leva 1/4 do período T (o tempo de um vai e vem). Na mola de constante k (quanto ela é dura), T = 2π × √(m/k). No pêndulo de ângulo pequeno e fio de comprimento ℓ, T = 2π × √(ℓ/g).",
      "tipo": "localizar"
     },
     {
@@ -778,6 +804,8 @@
   },
   "super_revisao": [
    "2026-11-23",
+   "2026-11-23",
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -857,8 +885,8 @@
     },
     {
      "faz": "Resolva por Bhaskara",
-     "conta": "x = (−1 + √(1² + 4 × 0,75))/2 = (−1 + 2)/2 = 0,5 m",
-     "porque": "Equação do 2º grau com a = 1, b = 1 e c = −0,75. A outra raiz, −1,5, não serve: a compressão é positiva.",
+     "conta": "x = (−b ± √(b² − 4 × a × c))/(2 × a) | x = (−1 + √(1² + 4 × 0,75))/2 = (−1 + 2)/2 = 0,5 m",
+     "porque": "Bhaskara resolve a equação do 2º grau. Aqui a = 1, b = 1 e c = −0,75: como c é negativo, − 4 × a × c vira + 4 × 0,75. A outra raiz, −1,5, não serve: a compressão é positiva.",
      "tipo": "calcular"
     },
     {
@@ -916,6 +944,10 @@
     "nota": "divide tudo por 400"
    },
    {
+    "linha": "x = (−b ± √(b² − 4 × a × c))/(2 × a)",
+    "nota": "Bhaskara"
+   },
+   {
     "linha": "x = (−1 + √(1² + 4 × 0,75))/2 = (−1 + 2)/2 = 0,5 m",
     "nota": "raiz positiva"
    },
@@ -936,6 +968,8 @@
    "lote": "fis-0073"
   },
   "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -979,38 +1013,50 @@
    "passos": [
     {
      "faz": "Ache o raio da órbita",
-     "conta": "r = a/√3 → r² = a²/3",
-     "porque": "O centro do triângulo equilátero fica a 2/3 da altura (a·√3/2) de cada vértice: (2/3)·(a·√3/2) = a/√3.",
+     "conta": "r = (2/3) × (a × √3/2) → r = (a × √3)/3 → r = a/√3 → r² = a²/3",
+     "porque": "A estrela está no centro do triângulo, e o raio r vai do centro a um vértice. No triângulo equilátero de lado a, a altura é a × √3/2, e o centro fica a 2/3 dela, contando do vértice.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as forças para o centro",
-     "conta": "F = G·M·m/(a²/3) + √3·G·m²/a² → F = (3GMm + √3Gm²)/a²",
-     "porque": "A estrela puxa direto para o centro; os dois planetas puxam a 30° da linha do centro, e a soma dá √3 vezes a atração de um deles.",
+     "faz": "Calcule a força da estrela",
+     "conta": "F_estrela = (G × M × m)/r² → F_estrela = (3 × G × M × m)/a²",
+     "porque": "É a lei da gravitação, com o r² do passo anterior: dividir por a²/3 é multiplicar por 3/a². Essa força aponta para o centro.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a força dos outros dois planetas",
+     "conta": "F_planetas = 2 × ((G × m²)/a²) × cos 30° → F_planetas = 2 × ((G × m²)/a²) × (√3/2) → F_planetas = (√3 × G × m²)/a²",
+     "porque": "Cada um está à distância a e puxa a 30° da linha que vai ao centro (metade dos 60° do triângulo). O cosseno, cos 30° = √3/2, dá a parte da força que aponta para o centro; as partes de lado se anulam.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à força centrípeta",
-     "conta": "m·ω²·a/√3 = (3GMm + √3Gm²)/a² → ω² = √3·(3GM + √3Gm)/a³ → ω² = 3G(√3M + m)/a³",
-     "porque": "O m do planeta cancela dos dois lados e o √3 do raio passa multiplicando.",
+     "conta": "m × ω² × r = F_estrela + F_planetas → (m × ω² × a)/√3 = (3 × G × M × m)/a² + (√3 × G × m²)/a²",
+     "porque": "Para girar em círculo, um corpo precisa de força total para o centro (centrípeta) igual a m × ω² × r. ω é a velocidade angular, o ângulo girado por tempo. Aqui r = a/√3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe para o período e marque",
-     "conta": "T = 2π/ω → T = 2π·a^(3/2)/√(3G(√3M + m))",
-     "porque": "O período é o inverso da velocidade angular vezes 2π. É a expressão da alternativa C.",
+     "faz": "Isole ω²",
+     "conta": "ω² = (√3 × (3 × G × M + √3 × G × m))/a³ → ω² = (3 × G × (√3 × M + m))/a³",
+     "porque": "O m do planeta cancela, o √3 passa multiplicando e o a passa dividindo. Depois, com √3 × √3 = 3, o 3 × G fica em evidência.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para o período",
+     "conta": "T = 2π/ω → T = (2π × a^(3/2))/√(3G(√3M + m))",
+     "porque": "Período (T) é o tempo de uma volta, 2π radianos, com velocidade angular ω. Tirando a raiz de ω², o a³ vira a^(3/2) e sobe para o numerador. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — T = 2π·a^(3/2)/√(3G(√3M + m)).",
+   "resposta": "Alternativa C — T = (2π × a^(3/2))/√(3G(√3M + m)).",
    "checagem": "Caso extremo m → 0: sobra ω² = 3√3·GM/a³ = GM/r³ com r = a/√3, que é a 3ª lei de Kepler para um planeta só. Com M → 0 sobra ω² = 3Gm/a³, o resultado conhecido de três corpos iguais girando juntos.",
    "erradas": {
-    "A": "Não confere no caso m → 0: daria ω² = 3GM/a³, e Kepler com r = a/√3 exige ω² = 3√3·GM/a³.",
-    "B": "Não confere no caso m → 0: daria ω² = GM/a³, que é Kepler com raio a; o raio da órbita é a/√3, não o lado do triângulo.",
-    "D": "Não confere no caso m → 0: daria ω² = 3GM/a³ em vez de 3√3·GM/a³; com M → 0 daria Gm/a³, um terço do valor certo.",
-    "E": "Não confere no caso m → 0: daria ω² = 9GM/a³, bem maior que os 3√3·GM/a³ de Kepler com r = a/√3."
+    "A": "Não confere. Para a estrela, a A equivale a ω² = 3GM/a³, que sai de usar o lado a como raio na força centrípeta. Mas o 8m não vem daí: os dois planetas somam (√3 × G × m²)/a². O raio certo é a/√3.",
+    "B": "Sai de usar o lado a como raio e como distância até a estrela, juntando as três massas m à dela: ω² = G(M + 3m)/a³. O raio é a/√3, e os outros dois planetas somam (√3 × G × m²)/a².",
+    "D": "Sai de dois enganos: usar o lado a como raio na força centrípeta e cos 60° = 1/2 no lugar de cos 30°. Aí ω² = G(3M + m)/a³. O certo é r = a/√3 e cos 30° = √3/2.",
+    "E": "Sai de esquecer a raiz e usar r = a/3 na força da estrela, (9 × G × M × m)/a², e o lado a como raio na força centrípeta: ω² = G(9M + √3m)/a³. O raio é a/√3, com r² = a²/3."
    },
-   "armadilha": "Usar o lado a como raio da órbita ou esquecer a atração entre os planetas: o raio é a/√3 e a força para o centro tem as duas partes.",
+   "armadilha": "Usar o lado a como raio da órbita: a B e a D saem daí. O raio é a distância do centro ao vértice, a/√3.",
    "alerta": "",
    "essencial": {
     "pede": "O período da órbita comum dos três planetas.",
@@ -1027,23 +1073,31 @@
   "quadro": [
    {
     "linha": "r = a/√3",
-    "nota": "vértice ao centro"
+    "nota": "centro ao vértice"
    },
    {
-    "linha": "F = 3GMm/a² + √3Gm²/a²",
-    "nota": "estrela + dois planetas"
+    "linha": "F_estrela = (3 × G × M × m)/a²",
+    "nota": "r² = a²/3"
    },
    {
-    "linha": "m·ω²·a/√3 = F",
+    "linha": "F_planetas = (√3 × G × m²)/a²",
+    "nota": "cos 30° = √3/2"
+   },
+   {
+    "linha": "m × ω² × r = F_estrela + F_planetas",
     "nota": "força centrípeta"
    },
    {
-    "linha": "ω² = 3G(√3M + m)/a³",
-    "nota": "m cancela; √3 passa multiplicando"
+    "linha": "ω² = (3 × G × (√3 × M + m))/a³",
+    "nota": "√3 × √3 = 3"
    },
    {
-    "linha": "T = 2π·a^(3/2)/√(3G(√3M + m))",
-    "nota": "T = 2π/ω: alternativa C"
+    "linha": "T = 2π/ω",
+    "nota": "período"
+   },
+   {
+    "linha": "T = (2π × a^(3/2))/√(3G(√3M + m))",
+    "nota": "tira a raiz"
    }
   ],
   "visual": null,
@@ -1056,7 +1110,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f316181": {
   "n": "20",

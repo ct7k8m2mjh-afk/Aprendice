@@ -519,33 +519,33 @@
    "pista": "Primeiro descubra a velocidade do conjunto logo depois do impacto, sem usar energia nessa etapa.",
    "passos": [
     {
-     "faz": "Converta a massa",
-     "conta": "40 g = 0,04 kg",
-     "porque": "As outras grandezas estão no SI.",
+     "faz": "Converta a massa do projétil",
+     "conta": "m = 40 g → m = 40/1000 kg → m = 0,04 kg",
+     "porque": "O resto dos dados está em kg, m/s e N/m. 1 kg = 1000 g.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conserve a quantidade de movimento",
-     "conta": "0,04 × 101 = 4,04 × V → V = 1 m/s",
-     "porque": "Na colisão em que os corpos ficam juntos, só a quantidade de movimento se conserva.",
+     "faz": "Conserve a quantidade de movimento no choque",
+     "conta": "m × v = (m + M) × V → 0,04 × 101 = 4,04 × V → V = 4,04/4,04 → V = 1 m/s",
+     "porque": "Quantidade de movimento (Q) é massa vezes velocidade. No choque, as forças são só entre projétil e bloco: o total não muda. A energia não serve: parte se perde. Antes, só o projétil anda, a 101 m/s; depois, os dois juntos: 0,04 + 4,0 = 4,04 kg.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia do conjunto",
-     "conta": "4,04 × 1²/2 = 2,02 J",
-     "porque": "Essa é a energia que vai para a mola.",
+     "faz": "Conserve a energia na compressão da mola",
+     "conta": "(m + M) × V²/2 = k × x²/2 → (m + M) × V² = k × x²",
+     "porque": "Depois do choque não há atrito: a energia cinética do conjunto vira energia elástica da mola (k × x²/2). Na deformação máxima x, o conjunto para, e toda a energia está na mola.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale à energia da mola",
-     "conta": "404 × x²/2 = 2,02 → x² = 0,01 → x = 0,1 m",
-     "porque": "Sem atrito, a energia cinética vira toda elástica na compressão máxima.",
+     "faz": "Substitua e isole x",
+     "conta": "4,04 × 1² = 404 × x² → x² = 4,04/404 → x² = 0,01 → x = 0,1 m",
+     "porque": "k = 404 N/m é a constante da mola, do enunciado. A raiz de 0,01 é 0,1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "x = 0,1 m = 10 cm",
-     "porque": "É a alternativa E.",
+     "faz": "Passe para centímetro",
+     "conta": "x = 0,1 × 100 → x = 10 cm",
+     "porque": "1 m = 100 cm. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -554,10 +554,10 @@
    "erradas": {
     "A": "25 cm não confere: a mola guardaria 404 × 0,25²/2 ≈ 12,6 J, mas o conjunto só tem 2,02 J.",
     "B": "20 cm não confere: a mola guardaria 404 × 0,20²/2 ≈ 8,1 J, mas o conjunto só tem 2,02 J.",
-    "C": "15 cm não confere: a mola guardaria 404 × 0,15²/2 ≈ 4,5 J, mas o conjunto só tem 2,02 J.",
+    "C": "Quem chega perto de C escreve a energia cinética sem o 1/2: 4,04 × 1² = 404 × x²/2 dá x² = 0,02 e x ≈ 14 cm. Com o 1/2 nas duas energias, x² = 0,01 e x = 10 cm.",
     "D": "12 cm não confere: a mola guardaria 404 × 0,12²/2 ≈ 2,9 J, mas o conjunto só tem 2,02 J."
    },
-   "armadilha": "Conservar a energia cinética na colisão: com 0,04 × 101²/2 ≈ 204 J, a deformação daria cerca de 1 m.",
+   "armadilha": "Esquecer o 1/2 da energia cinética dá cerca de 14 cm e empurra para a alternativa C, 15 cm. As duas energias, a cinética e a da mola, têm o 1/2.",
    "alerta": "",
    "essencial": {
     "pede": "a deformação máxima da mola depois que o projétil se aloja no bloco",
@@ -573,24 +573,40 @@
   ],
   "quadro": [
    {
+    "linha": "m = 0,04 kg",
+    "nota": "40 g"
+   },
+   {
+    "linha": "m × v = (m + M) × V",
+    "nota": "choque"
+   },
+   {
     "linha": "0,04 × 101 = 4,04 × V",
-    "nota": "quantidade de movimento"
+    "nota": ""
    },
    {
-    "linha": "V = 1",
-    "nota": "m/s"
+    "linha": "V = 1 m/s",
+    "nota": "os dois juntos"
    },
    {
-    "linha": "4,04 × 1²/2 = 2,02",
-    "nota": "J"
+    "linha": "(m + M) × V²/2 = k × x²/2",
+    "nota": "compressão da mola"
    },
    {
-    "linha": "404 × x²/2 = 2,02",
-    "nota": "energia na mola"
+    "linha": "4,04 × 1² = 404 × x²",
+    "nota": ""
    },
    {
-    "linha": "x² = 0,01 → x = 0,1",
-    "nota": "m = 10 cm"
+    "linha": "x² = 0,01",
+    "nota": ""
+   },
+   {
+    "linha": "x = 0,1 m",
+    "nota": ""
+   },
+   {
+    "linha": "x = 10 cm",
+    "nota": ""
    }
   ],
   "visual": null,
@@ -603,7 +619,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0052"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P88eb56d2": {
   "n": "66",

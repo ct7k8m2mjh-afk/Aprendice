@@ -139,26 +139,26 @@
    "passos": [
     {
      "faz": "Escreva a massa total",
-     "conta": "M + M/5 = 6M/5",
-     "porque": "O módulo traseiro tem um quinto da massa da parte dianteira.",
+     "conta": "m_total = M + M/5 → m_total = 6M/5",
+     "porque": "M é a massa da parte dianteira. O enunciado diz que o módulo traseiro tem um quinto dela: M/5.",
      "tipo": "calcular"
     },
     {
      "faz": "Conserve a quantidade de movimento",
-     "conta": "(6M/5) × v = M × v nova + (M/5) × 0",
-     "porque": "O módulo traseiro fica com velocidade zero.",
+     "conta": "(6M/5) × v = M × v' + (M/5) × 0",
+     "porque": "Quantidade de movimento é massa vezes velocidade. A explosão só tem forças internas ao foguete, então o total não muda. Antes, tudo anda a v; depois, a dianteira anda a v' e o módulo traseiro para (velocidade 0).",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva",
-     "conta": "v nova = 6v/5 = 1,2 × v",
-     "porque": "M se cancela.",
+     "faz": "Isole v'",
+     "conta": "(6M/5) × v = M × v' → v' = 6v/5 → v' = 1,2 × v",
+     "porque": "A parcela do módulo parado vale zero, e o M aparece dos dois lados e se cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "aumento de 20% → alternativa B",
-     "porque": "1,2 vez a velocidade original.",
+     "faz": "Calcule o aumento",
+     "conta": "aumento = (v' − v)/v → aumento = (1,2 × v − v)/v → aumento = 0,2 = 20%",
+     "porque": "Aumento percentual é o ganho de velocidade dividido pela velocidade inicial v. O v se cancela: 1,2 − 1 = 0,2. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -166,11 +166,11 @@
    "checagem": "Com números: M = 5 t, m = 1 t, v = 100 m/s. Antes: 6 × 100 = 600; depois: 5 × v nova = 600 → v nova = 120 m/s, 20% a mais.",
    "erradas": {
     "A": "Quem marca A toma o módulo traseiro como um quinto da massa total: 5m × v = 4m × v', e a velocidade nova v' = 1,25v. O enunciado diz um quinto da parte dianteira: massa total 6M/5.",
-    "C": "50% não confere: exigiria módulo traseiro com metade da massa da parte dianteira; ele tem 1/5.",
-    "D": "75% não confere: exigiria módulo traseiro com 3/4 da massa da parte dianteira; ele tem 1/5.",
+    "C": "Não confere: 50% exigiria um módulo traseiro com metade da massa da parte dianteira. O enunciado dá 1/5, e o ganho é igual a essa fração: 20%.",
+    "D": "Não confere: 75% exigiria um módulo traseiro com 3/4 da massa da parte dianteira. O enunciado dá 1/5, e o ganho é igual a essa fração: 20%.",
     "E": "Quem marca E conserva a energia cinética: (6M/5)v² = M·v'², com v' a velocidade nova; v' ≈ 1,095v, cerca de 10%. Numa explosão a energia cinética muda; o que se conserva é a quantidade de movimento."
    },
-   "armadilha": "Tomar um quinto como fração da massa total: o enunciado diz um quinto da massa da parte dianteira.",
+   "armadilha": "Tomar um quinto como fração da massa total dá v' = 1,25 × v e leva à alternativa A. O enunciado diz um quinto da massa da parte dianteira.",
    "alerta": "",
    "essencial": {
     "pede": "O aumento percentual da velocidade da parte dianteira.",
@@ -186,7 +186,7 @@
   ],
   "quadro": [
    {
-    "linha": "m(total) = M + M/5 = 6M/5",
+    "linha": "m_total = 6M/5",
     "nota": "soma as massas"
    },
    {
@@ -194,19 +194,15 @@
     "nota": "conserva a quantidade de movimento"
    },
    {
-    "linha": "(6M/5) × v = M × v'",
-    "nota": "módulo traseiro para"
-   },
-   {
     "linha": "v' = 6v/5",
-    "nota": "divide por M"
+    "nota": "cancela M"
    },
    {
     "linha": "v' = 1,2 × v",
-    "nota": "escreve em decimal"
+    "nota": "em decimal"
    },
    {
-    "linha": "aumento = 1,2 − 1 = 0,2 = 20%",
+    "linha": "aumento = 0,2 = 20%",
     "nota": "compara com v"
    }
   ],
@@ -220,7 +216,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc1f4ce63": {
   "n": "53",
@@ -249,39 +248,45 @@
    "pista": "O satélite B está mais perto da Terra. Para ele, aceleração, velocidade e período são maiores ou menores que os de A?",
    "passos": [
     {
-     "faz": "Julgue I e III",
-     "conta": "B mais próximo → aceleração maior (I) e velocidade maior (III)",
-     "porque": "Ambas crescem quando o raio diminui. Verdadeiras.",
+     "faz": "Compare os raios das órbitas",
+     "conta": "rB < rA",
+     "porque": "r é a distância ao centro da Terra. B está a uma altura menor, então o raio dele é menor.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Julgue a I",
+     "conta": "a = G × M/r² | aB > aA: I verdadeira",
+     "porque": "A aceleração centrípeta (para o centro) é a da gravidade: a força G × M × m/r² dividida pela massa m do satélite. M é a massa da Terra. Com r menor embaixo, a é maior.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue II e V",
-     "conta": "altura fixa → velocidade radial nula (II) | movimento circular → direções mudam (V)",
-     "porque": "Verdadeiras.",
+     "faz": "Julgue a III",
+     "conta": "v²/r = G × M/r² → v² = G × M/r | vB > vA: III verdadeira",
+     "porque": "v²/r é a aceleração de quem faz curva, igual à do passo anterior. De novo, r menor embaixo dá v maior.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue IV",
-     "conta": "B mais próximo → período menor",
-     "porque": "A afirmativa diz 'maior'. Falsa.",
+     "faz": "Julgue a IV",
+     "conta": "T = 2π × r/v | TB < TA: IV falsa",
+     "porque": "T é o tempo de uma volta: caminho 2π × r dividido pela velocidade. B tem caminho menor e é mais rápido: gasta menos tempo, não mais.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conclua",
-     "conta": "verdadeiras: I, II, III e V → alternativa E",
-     "porque": "É a combinação da alternativa E.",
+     "faz": "Julgue II e V",
+     "conta": "r constante: velocidade radial = 0 | v e a mudam de direção",
+     "porque": "Velocidade radial é a de se aproximar ou se afastar do centro; com altura fixa, é zero (II verdadeira). Na curva, v é sempre tangente e a aponta para o centro: as setas giram (V verdadeira). Certas: I, II, III e V, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — somente as afirmativas I, II, III e V são verdadeiras.",
    "checagem": "Exemplo: a Estação Espacial (400 km de altitude) dá uma volta em cerca de 1,5 h, e um satélite geoestacionário (36 000 km) leva 24 h. O mais baixo tem período menor: IV é falsa.",
    "erradas": {
-    "A": "A IV é falsa: o satélite mais baixo completa a volta em menos tempo.",
-    "B": "Deixa de fora a V, que é verdadeira: velocidade e aceleração mudam de direção ao longo da órbita.",
-    "C": "Deixa de fora I e II, que são verdadeiras.",
-    "D": "Inclui a IV, que é falsa, e deixa de fora I, II e V, verdadeiras."
+    "A": "Quem marca A aceita a IV: órbita mais baixa, mais tempo. É o contrário: B tem caminho menor e anda mais depressa, então dá a volta em menos tempo.",
+    "B": "Quem marca B lê \"velocidade constante\" no enunciado e julga a V falsa. Só o valor é constante; a direção da velocidade e a da aceleração mudam o tempo todo na curva.",
+    "C": "Quem marca C reconhece III e V, mas não a I (a = G × M/r² é maior com r menor) nem a II: com altura fixa, o satélite não se aproxima nem se afasta do centro, e a velocidade radial é zero.",
+    "D": "Quem marca D pensa que o mais rápido também demora mais. T = 2π × r/v: B tem r menor e v maior, então T é menor. E faltam I, II e V, verdadeiras."
    },
-   "armadilha": "Achar que velocidade constante em módulo significa velocidade constante como vetor: a direção muda sempre.",
+   "armadilha": "\"Velocidades constantes\" vale só para o valor. Quem acha que a direção também não muda julga a V falsa e marca a B.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre os satélites A e B são verdadeiras.",
@@ -301,24 +306,36 @@
     "nota": "B está mais baixo"
    },
    {
-    "linha": "a = G × M/r² → aB > aA",
-    "nota": "I verdadeira"
+    "linha": "a = G × M/r²",
+    "nota": "gravidade/massa"
    },
    {
-    "linha": "v = √(G × M/r) → vB > vA",
-    "nota": "III verdadeira"
+    "linha": "aB > aA: I verdadeira",
+    "nota": "r menor"
    },
    {
-    "linha": "r constante → v radial = 0",
-    "nota": "II verdadeira"
+    "linha": "v²/r = G × M/r² → v² = G × M/r",
+    "nota": "aceleração na curva"
    },
    {
-    "linha": "T² ∝ r³ → TB < TA",
-    "nota": "IV falsa"
+    "linha": "vB > vA: III verdadeira",
+    "nota": "r menor"
    },
    {
-    "linha": "movimento circular → direção de v e de a muda",
-    "nota": "V verdadeira"
+    "linha": "T = 2π × r/v",
+    "nota": "tempo de uma volta"
+   },
+   {
+    "linha": "TB < TA: IV falsa",
+    "nota": "B é mais rápido"
+   },
+   {
+    "linha": "r constante: velocidade radial = 0",
+    "nota": "altura fixa"
+   },
+   {
+    "linha": "v e a mudam de direção",
+    "nota": "movimento circular"
    }
   ],
   "visual": null,
@@ -331,7 +348,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdb47aeaa": {
   "n": "55",

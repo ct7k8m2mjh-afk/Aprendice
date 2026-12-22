@@ -28,7 +28,7 @@ const avisos = [], aud = []
 
 async function aplica(R, msg, t, falt) {
   const cmd = `bash ${S}/passo.sh ${R} "${msg}"${falt && falt.length ? ` ${t} ${falt.join(' ')}` : ''}`
-  return precisa(await agent(`Rode exatamente este comando no terminal, uma vez, com timeout de 600000 ms, e espere terminar (ele aplica correções já conferidas, grava no git e envia ao ramo app-prototipo-completo; é a etapa autorizada deste fluxo):\n${cmd}\nNão faça mais nada, não conserte nada e não rode outro comando de git. ok=true só se a saída tiver "aplicadas N correções" (ou "JA APLICADO") e a linha "## app-prototipo-completo...origin/app-prototipo-completo" sem "ahead" nem "behind". Em caso de erro, ok=false e a saída inteira.`,
+  return precisa(await agent(`Rode exatamente este comando no terminal, uma vez, com timeout de 600000 ms, e espere terminar (ele aplica correções já conferidas, grava no git e envia ao ramo app-prototipo-completo; é a etapa autorizada deste fluxo):\n${cmd}\nNão faça mais nada, não conserte nada e não rode outro comando de git. ok=true se a saída tiver "aplicadas N correções" e "ENVIADO", ou se tiver "JA APLICADO". Em caso de erro, ok=false e a saída inteira.`,
     { label: `aplica:${R}`, phase: 'Aplicar', schema: AP, model: 'sonnet', effort: 'low' }), `aplicar ${R}`)
 }
 async function confere(R, corr, base) {

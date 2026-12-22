@@ -41,39 +41,45 @@
    "pista": "Qual é a energia mecânica de um corpo em trajetória parabólica? E de um corpo em órbita elíptica?",
    "passos": [
     {
-     "faz": "Escreva a velocidade na parábola",
-     "conta": "vp²/2 − GM/d = 0 → vp² = 2GM/d",
-     "porque": "Trajetória parabólica tem energia mecânica nula: é o limite entre ficar preso e escapar.",
+     "faz": "Escreva a energia por quilo de satélite",
+     "conta": "E/m = v²/2 − G × M/d",
+     "porque": "A energia liga velocidade e distância. v²/2 é a cinética por quilo; −G × M/d é a potencial da gravidade por quilo, resultado que se usa pronto. G é uma constante, M a massa do planeta e d, a distância do enunciado.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Aplique à parábola",
+     "conta": "vp²/2 − G × M/d = 0 → vp²/2 = G × M/d → vp² = 2 × G × M/d",
+     "porque": "Trajetória parabólica é o limite entre ficar preso e escapar: a energia total vale zero.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva a velocidade na elipse",
-     "conta": "ve²/2 − GM/d = −GM/(2a) → ve² = GM × (2/d − 1/a)",
-     "porque": "Numa órbita elíptica, a energia mecânica por unidade de massa é −GM/(2a); a posição é a mesma, distância d.",
+     "faz": "Aplique à elipse",
+     "conta": "ve²/2 − G × M/d = −G × M/(2a) → ve²/2 = G × M/d − G × M/(2a) → ve² = G × M × (2/d − 1/a)",
+     "porque": "Na órbita elíptica, a energia por quilo vale −G × M/(2a), em que a é o semieixo maior: é um resultado da gravitação que se usa pronto. O satélite ainda está à distância d.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida os quadrados",
-     "conta": "ve²/vp² = (2/d − 1/a)/(2/d) = 1 − d/(2a)",
-     "porque": "GM cancela; dividir 1/a por 2/d dá d/(2a).",
+     "faz": "Divida um quadrado pelo outro",
+     "conta": "ve²/vp² = (2/d − 1/a)/(2/d) → ve²/vp² = 1 − d/(2a)",
+     "porque": "G × M cancela. Divida cada parte por 2/d: a primeira dá 1; a segunda, (1/a) × (d/2) = d/(2a).",
      "tipo": "calcular"
     },
     {
-     "faz": "Tire a raiz e conclua",
+     "faz": "Tire a raiz",
      "conta": "ve/vp = √(1 − d/(2a))",
-     "porque": "É a expressão da alternativa C.",
+     "porque": "A questão pede a razão das velocidades, não dos quadrados. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — ve/vp = √(1 − d/(2a)).",
    "checagem": "Caso particular: órbita circular de raio d (a = d) tem v = √(GM/d), e vp = √(2GM/d); a razão é 1/√2 ≈ 0,707. A expressão dá √(1 − 1/2) ≈ 0,707. Bate. E com a muito grande a razão tende a 1, como deve (a elipse vira parábola).",
    "erradas": {
-    "A": "Não confere: com a muito grande, a elipse se aproxima da parábola e a razão deveria tender a 1; a expressão dá √(−1/2), que nem existe.",
-    "B": "Não confere: com a muito grande a razão deveria tender a 1, e √(d/(2a)) tende a zero.",
-    "D": "Não confere: dá ve maior que vp, mas a órbita elíptica é presa ao planeta e tem energia menor que a parabólica no mesmo ponto, então ve < vp.",
-    "E": "Sai de escrever a energia da elipse com 2/a no lugar de 1/a: ve² = GM × (2/d − 2/a) dá √(1 − d/a). No teste do círculo (a = d) daria zero, mas a velocidade circular não é nula."
+    "A": "Quem marca A confere só no círculo (a = d), em que a expressão dá √(1/2), o valor certo. Mas, com o semieixo a muito maior que d, a razão deveria ir a 1 (quase parábola), e ali ela dá raiz de número negativo.",
+    "B": "Quem marca B guarda o termo d/(2a) e perde o 1 da divisão. Com o semieixo a muito maior que d, a elipse quase vira a parábola e a razão deveria ir a 1, mas √(d/(2a)) vai a zero.",
+    "D": "Quem marca D erra o sinal e usa energia +G × M/(2a) na elipse. Satélite preso tem energia negativa: ele precisa ser mais lento que na parábola, e o termo d/(2a) é subtraído.",
+    "E": "Sai de escrever a energia da elipse como −G × M/a, sem o 2: ve² = G × M × (2/d − 2/a) dá √(1 − d/a). No teste do círculo (a = d) daria zero, mas a velocidade circular não é nula."
    },
-   "armadilha": "Errar a energia da órbita elíptica: ela é −GM/(2a) por unidade de massa, com o 2 multiplicando o semieixo.",
+   "armadilha": "A energia da elipse é −G × M/(2a), com o 2. Quem escreve −G × M/a acha √(1 − d/a) e marca a E.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre as velocidades na órbita elíptica e na trajetória parabólica, no mesmo ponto à distância d.",
@@ -89,24 +95,24 @@
   ],
   "quadro": [
    {
-    "linha": "vp² = 2GM/d",
-    "nota": "parábola: energia zero"
+    "linha": "E/m = v²/2 − G × M/d",
+    "nota": "cinética + potencial"
    },
    {
-    "linha": "ve² = GM × (2/d − 1/a)",
-    "nota": "elipse: energia −GM/(2a)"
+    "linha": "vp²/2 − G × M/d = 0 → vp²/2 = G × M/d → vp² = 2 × G × M/d",
+    "nota": "energia zero"
    },
    {
-    "linha": "ve²/vp² = (2/d − 1/a)/(2/d)",
-    "nota": "GM cancela"
+    "linha": "ve²/2 − G × M/d = −G × M/(2a) → ve²/2 = G × M/d − G × M/(2a) → ve² = G × M × (2/d − 1/a)",
+    "nota": "energia da elipse"
    },
    {
-    "linha": "= 1 − d/(2a)",
-    "nota": "simplifica"
+    "linha": "ve²/vp² = (2/d − 1/a)/(2/d) → ve²/vp² = 1 − d/(2a)",
+    "nota": "G × M cancela"
    },
    {
     "linha": "ve/vp = √(1 − d/(2a))",
-    "nota": "alternativa C"
+    "nota": "razão pedida"
    }
   ],
   "visual": null,
@@ -119,7 +125,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0054"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P7b7c681c": {
   "n": "4",

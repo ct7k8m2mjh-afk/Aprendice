@@ -98,6 +98,9 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
   site no ar.
 - Prévia local do site montado: `cd app && npx vite preview --outDir <pasta> --port 4830 --host 127.0.0.1`.
 - O teste do motor da resolução animada em todas as resoluções roda em 4 partes (`motorContaTodas1..4.test.ts`).
+- **Página de aprovação:** a resposta do dono pode trazer imagem (dono, 22/12/2026: "quero poder ficar imagem aqui"). O documento em
+  `respostas` traz `imgs` com os ids; para ver, ler o artefato com `path` igual ao id. Pode vir só imagem, sem texto. Ao republicar,
+  não passar `capabilities` (a página declara `db` e `assets`).
 
 ## 5. Publicar (passo a passo da coordenação)
 

@@ -362,20 +362,20 @@
    "pista": "As duas potências não estão na mesma unidade. Converta a que está em caloria.",
    "passos": [
     {
-     "faz": "Converta a potência fornecida",
-     "conta": "500 cal/s × 4,0 J/cal = 2000 J/s = 2000 W",
-     "porque": "Para comparar com 800 W, a potência do vapor tem de estar em watt.",
+     "faz": "Passe a potência do vapor para watt",
+     "conta": "P(vapor) = 500 × 4 → P(vapor) = 2000 W",
+     "porque": "O vapor recebe 500 cal por segundo, e cada caloria vale 4 J (dado). Joule por segundo é watt, a unidade dos 800 W.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o rendimento",
-     "conta": "η = 800/2000 = 0,40 = 40%",
-     "porque": "Útil sobre fornecida.",
+     "faz": "Divida a útil pela fornecida",
+     "conta": "η = P(útil)/P(vapor) → η = 800/2000 → η = 0,40",
+     "porque": "Rendimento (η) é a parte da energia fornecida que vira trabalho útil.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "40%",
+     "faz": "Passe para porcentagem",
+     "conta": "0,40 × 100% = 40%",
      "porque": "É a alternativa D.",
      "tipo": "concluir"
     }
@@ -383,11 +383,11 @@
    "resposta": "Alternativa D — 40%.",
    "checagem": "Pela perda: dos 2 000 W, 2000 − 800 = 1 200 W se perdem, que são 60%; 100% − 60% = 40%.",
    "erradas": {
-    "A": "25% não confere: com 800 W úteis, exigiria 3 200 W fornecidos, isto é, 800 cal/s, e o vapor recebe 500 cal/s.",
+    "A": "Sai de 500/2000 = 25%, mas 500 cal/s e 2000 W são a mesma potência, a que o vapor recebe. A útil é a da turbina, 800 W: 800/2000 = 40%.",
     "B": "30% não confere: 30% de 2 000 W são 600 W, e a turbina entrega 800 W.",
     "C": "35% não confere: 35% de 2 000 W são 700 W, e a turbina entrega 800 W."
    },
-   "armadilha": "Dividir 800 por 500 sem converter: caloria e joule não são a mesma unidade, e o resultado passaria de 100%.",
+   "armadilha": "Pôr as 500 cal/s no lugar da potência útil: 500/2000 = 25%, a A. A potência útil é a da turbina, 800 W; 500 cal/s e 2000 W são a mesma entrada.",
    "alerta": "",
    "essencial": {
     "pede": "O rendimento de uma usina que recebe 500 cal/s e entrega 800 W.",
@@ -403,16 +403,28 @@
   ],
   "quadro": [
    {
-    "linha": "500 × 4,0 = 2000 W",
-    "nota": "cal/s em J/s"
+    "linha": "P(vapor) = 500 × 4",
+    "nota": "1 cal = 4 J"
    },
    {
-    "linha": "η = 800/2000 = 0,40",
-    "nota": "útil/fornecida"
+    "linha": "P(vapor) = 2000 W",
+    "nota": "potência fornecida"
    },
    {
-    "linha": "0,40 = 40%",
-    "nota": "porcentagem"
+    "linha": "η = P(útil)/P(vapor)",
+    "nota": "rendimento"
+   },
+   {
+    "linha": "η = 800/2000",
+    "nota": "800 W na turbina"
+   },
+   {
+    "linha": "η = 0,40",
+    "nota": "divide"
+   },
+   {
+    "linha": "0,40 × 100% = 40%",
+    "nota": "em porcentagem"
    }
   ],
   "visual": null,
@@ -425,7 +437,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0053"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f20c9cf": {
   "n": "40",
@@ -472,27 +487,27 @@
    "pista": "Passe densidade e profundidade para o SI antes de usar a fórmula.",
    "passos": [
     {
-     "faz": "Converta os dados para o SI",
-     "conta": "d = 1,02 g/cm³ = 1020 kg/m³ | h = 3 km = 3000 m",
-     "porque": "Com kg/m³, m/s² e m, a pressão sai direto em pascal.",
+     "faz": "Converta a densidade",
+     "conta": "d = 1,02 × 1000 = 1020 kg/m³",
+     "porque": "Para a pressão sair em pascal, a densidade vai em kg/m³: 1 g/cm³ = 1000 kg/m³.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a pressão da coluna de água",
-     "conta": "d × g × h = 1020 × 10 × 3000 = 3,06 × 10⁷ Pa",
-     "porque": "É o peso da água acima das criaturas dividido pela área.",
+     "faz": "Converta a profundidade",
+     "conta": "h = 3 × 1000 = 3000 m",
+     "porque": "1 km = 1000 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some a pressão atmosférica",
-     "conta": "p = 3,06 × 10⁷ + 0,01 × 10⁷ = 3,07 × 10⁷ Pa",
-     "porque": "O ar também pesa sobre a superfície do mar; 1,0 × 10⁵ Pa é 0,01 × 10⁷ Pa.",
+     "faz": "Calcule a pressão da água",
+     "conta": "p água = d × g × h | p água = 1020 × 10 × 3000 = 3,06 × 10⁷ Pa",
+     "porque": "Lei de Stevin: a pressão de um líquido parado é densidade (d) × gravidade (g) × profundidade (h), o peso da água acima. g = 10 m/s² é do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "p = 3,07 × 10⁷ Pa → alternativa C",
-     "porque": "A pergunta é a pressão a que as criaturas estão submetidas, a total.",
+     "faz": "Some a pressão do ar",
+     "conta": "p = p água + p atm | p = 3,06 × 10⁷ + 0,01 × 10⁷ = 3,07 × 10⁷ Pa",
+     "porque": "O ar também aperta a superfície do mar. p atm é do enunciado (a prova imprimiu N/m³; o certo é N/m², que é Pa). Para somar, iguale as potências: 1,0 × 10⁵ = 0,01 × 10⁷. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -500,10 +515,10 @@
    "checagem": "Pela regra de bolso: cada 10 m de água valem cerca de 1 atm (10⁵ Pa). Com d = 1020 kg/m³, cada 10 m dão 1,02 × 10⁵ Pa; 300 trechos de 10 m dão 306 × 10⁵ Pa, e o ar acrescenta mais 1 × 10⁵: 307 × 10⁵ = 3,07 × 10⁷ Pa.",
    "erradas": {
     "A": "Não confere: a coluna de água sozinha já dá 3,06 × 10⁷ Pa, e a pressão total não pode ser menor que ela.",
-    "B": "Não confere: 3,04 × 10⁷ Pa é menor que os 3,06 × 10⁷ Pa da coluna de água sozinha.",
-    "D": "Não confere: 3,08 × 10⁷ Pa exigiria 2,0 × 10⁵ Pa na superfície, o dobro da pressão atmosférica dada."
+    "B": "Não confere: só a água já dá 3,06 × 10⁷ Pa, mais que isso. Quem subtrai a pressão do ar em vez de somar chega perto: 3,05 × 10⁷ Pa.",
+    "D": "Sai de somar a pressão atmosférica duas vezes: 3,06 × 10⁷ + 0,02 × 10⁷ = 3,08 × 10⁷ Pa. O ar entra uma vez só, com 0,01 × 10⁷ Pa."
    },
-   "armadilha": "Esquecer a pressão atmosférica ou não converter g/cm³ para kg/m³ desmonta o resultado; aqui as alternativas diferem só na segunda casa.",
+   "armadilha": "Errar a soma com a atmosfera, que só muda a segunda casa. Contar o ar duas vezes dá 3,08 × 10⁷ Pa, a alternativa D; ele entra uma vez: 1,0 × 10⁵ = 0,01 × 10⁷.",
    "alerta": "A unidade da pressão atmosférica está impressa como N/m³; o correto é N/m² (pascal). A resolução usa 1,0 × 10⁵ Pa.",
    "essencial": {
     "pede": "A pressão total sobre as criaturas a 3 km de profundidade.",
@@ -519,24 +534,28 @@
   ],
   "quadro": [
    {
-    "linha": "d = 1020 kg/m³ | h = 3000 m",
-    "nota": "dados no SI"
+    "linha": "d = 1,02 × 1000 = 1020 kg/m³",
+    "nota": "densidade no SI"
    },
    {
-    "linha": "d × g × h = 1020 × 10 × 3000",
-    "nota": "coluna de água"
+    "linha": "h = 3 × 1000 = 3000 m",
+    "nota": "profundidade no SI"
    },
    {
-    "linha": "d × g × h = 3,06 × 10⁷ Pa",
-    "nota": "resultado da coluna"
+    "linha": "p água = d × g × h",
+    "nota": "lei de Stevin"
    },
    {
-    "linha": "p = 3,06 × 10⁷ + 0,01 × 10⁷",
-    "nota": "soma o ar"
+    "linha": "p água = 1020 × 10 × 3000 = 3,06 × 10⁷ Pa",
+    "nota": "só a água"
    },
    {
-    "linha": "p = 3,07 × 10⁷ Pa",
-    "nota": "alternativa C"
+    "linha": "p = p água + p atm",
+    "nota": "pressão total"
+   },
+   {
+    "linha": "p = 3,06 × 10⁷ + 0,01 × 10⁷ = 3,07 × 10⁷ Pa",
+    "nota": "água + ar"
    }
   ],
   "visual": null,
@@ -549,7 +568,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P837f8ac8": {
   "n": "41",

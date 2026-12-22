@@ -36,9 +36,30 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F03.6 | 50 | 430 | 427 | 50 | 2 de 50 (1ª); 2ª: letras certas em todas, 43 de 48 só com a resolução; 3 das 5 restantes tiveram correção depois | Pf3199817 com ressalva; Pb540af3d e P5e3c2b4d (preliminares, conferem) |
 | F04.1 | 46 | 351 | 345 | 46 | 1 de 46 (1ª); 2ª: letras certas em todas, 32 de 45 só com a resolução; 7 das 13 restantes tiveram 3ª correção, o resto é hipótese que o enunciado não dá (direção da força, valor de g), dita no passo | Pb7a742d3 com ressalva; Pdfed097c (preliminar, confere) |
 | F04.2 | 26 | 179 | 175 | 26 | 10 de 26 (1ª); 2ª: letras certas em todas, 12 de 16 só com a resolução; o resto é dado que o enunciado não traz (g, bola parada, molas relaxadas), dito no passo | 0 suspeito |
+| F04.3 | 76 | 507 | 500 | 76 | 37 de 76 (1ª); 2ª: letras certas em todas, 30 de 39 só com a resolução; 3 das 9 restantes tiveram 3ª correção, o resto é valor de tabela ou leitura da banca | P999381f0 com ressalva; P0e5038b6, Pc5f97dfa e P535281aa (preliminares, conferem) |
+| F04.4 | 39 | 256 | 256 | 39 | 19 de 39 (1ª); 2ª: letras certas em todas, 17 de 20 só com a resolução; as 3 restantes tiveram 3ª correção | todas conferem |
+| F04.5 | 12 | 89 | 89 | 12 | 9 de 12 (1ª); 2ª: letras certas em todas, 2 de 3 só com a resolução; a restante teve 3ª correção | Pf6d08e44 (ITA 2022, B) depende de valores usuais que a prova não dá (c, distância Terra-Sol, sol em metade do dia); confere |
+| F05.1 | 30 | 207 | 205 | 30 | 12 de 30 (1ª); 2ª: letras certas em todas, 15 de 18 só com a resolução; 2 tiveram 3ª correção, e em Pd28be92f o dado que falta está na questão anterior da prova | Pea6efa87 (preliminar, confere); Pd28be92f com print sem a massa do gato; P710ce698 (Acafe 2025) lê o ECG como corrente |
+| F05.2 | 25 | 197 | 197 | 25 | 15 de 25 (1ª); 2ª: letras certas em todas, 6 de 10 só com a resolução; as 4 restantes tiveram 3ª correção | todas conferem; P43ae5aef, Pc0cd74da e Pf8042133 dependem da leitura do enunciado, dita nos passos |
+| F05.3 | 27 | 206 | 204 | 27 | 14 de 27 (1ª); 2ª: letras certas em todas, 7 de 13 só com a resolução; 4 das 6 restantes tiveram 3ª correção; P55ae323d e P8963dd0f dependem de dado que a prova não dá, dito no passo | todas conferem; P55ae323d (ITA 2025) supõe o segundo carrinho parado; P8963dd0f supõe a bola de basquete muito mais pesada |
+| F05.4 | 6 | 46 | 46 | 6 | 1 de 6 (1ª); 2ª: 5 de 5 só com a resolução | todas conferem |
+| F06.1 | 14 | 114 | 113 | 14 | 5 de 14 (1ª); 2ª: letras certas em todas, 1 de 9 só com a resolução; 7 das 8 restantes tiveram 3ª correção (por que a área igual pede arco maior) | todas conferem |
+| F06.2 | 32 | 280 | 271 | 32 | 14 de 32 (1ª); 2ª: letras certas em todas, 9 de 18 só com a resolução; o resto é constante conhecida, lei geral ou defeito do enunciado, dito no passo | Peeafb65b com defeito no enunciado (oficial B mantida, com aviso) |
+| F06.3 | 22 | 187 | 185 | 22 | 8 de 22 (1ª); 2ª: letras certas em todas, 10 de 14 só com a resolução; 2 das 4 restantes tiveram 3ª correção, as outras usam valor conhecido que a prova não dá, dito no passo | todas conferem; P5ed062ee (ITA 2024) com ressalva; P886c06eb difere 1% da banca |
+| F06.4 | 19 | 161 | 160 | 19 | 8 de 19 (1ª); 2ª: letras certas em todas, 8 de 11 só com a resolução; 2 das 3 restantes tiveram 3ª correção; em Pae731d37 é leitura da banca | P614466eb (Unicentro 2024, D) e Pae731d37 com ressalva, ditas nos passos |
+| F07.1 | 26 | 218 | 215 | 26 | 9 de 26 (1ª, uma letra errada, Pde125d63); 2ª: letras certas em todas, 11 de 17 só com a resolução; 5 das 6 restantes tiveram 3ª correção | todas conferem; P6035f079 (URCA 2023.2, E) com ressalva |
 
 ## Para a coordenação
 
+- **Gabarito com ressalva, avaliar** Peeafb65b (PUC Minas 2021/2 Medicina q40, F06.2; oficial B, 200 N): o enunciado põe o corpo a
+  "2R a partir da superfície" (3R do centro, cerca de 89 N, sem alternativa); os 200 N só saem com 2R contado do centro. O texto ainda diz
+  que g cai "inversamente à distância" e o gráfico cai com o quadrado. Dois professores apontaram o defeito; não achamos errata (pucminas.br
+  bloqueado aqui). A letra B fica, com o aviso num passo que o aluno vê.
+- **Gabarito com ressalva** P614466eb (Unicentro 2024 Física 2, F06.4; oficial D, do edital definitivo): a III (Lua em órbita circular com a Terra
+  no centro) só vale como hipótese do método de Aristarco; o 1º professor marcou A, o 2º marcou D. A letra fica e o passo da III diz isso.
+  Ao rever, conferir a linha "Física 2" no PDF do edital (site bloqueado aqui).
+- **Gabarito com ressalva** P5ed062ee (ITA 2024 q4, F06.3; B): o enunciado não dá velocidade de escape nem raio; dois professores chegam a 0,98.
+- **Gabarito com ressalva** P6035f079 (URCA 2023.2 q5, F07.1; E): exige volume constante (casca rígida), que a prova não diz; dois professores: E.
 - **Gabarito com ressalva** P999381f0 (UFSM 2025 q9, F04.3; oficial A): a IV só é verdadeira se "trabalho" for a energia total
   gasta; I, II e III são falsas, e A é a única alternativa possível. A leitura vai no passo.
 - **Gabarito com ressalva** Pb7a742d3 (UERR 2024 q38, F04.1; oficial C, certa): a A ("a variação da energia cinética é constante")
@@ -48,7 +69,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   letra E não muda. Sem resolução publicada para comparar (site do Objetivo bloqueado nesta sessão).
 - **Gabarito com ressalva** Pf3199817 (Unicentro 2027 q45, F03.6; oficial C): com 45°, a D, lida como soma de números, também
   dá o peso. C mantida; o alerta registra.
-- **Preliminares conferidos** P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
+- **Preliminares conferidos** Pea6efa87 (UFRR 2025, F05.1, D), P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
 - **PROVA INTEIRA A CONFERIR: URCA 2027.1 (`urca-2027-1`)**: a banca publicou o gabarito definitivo em 13/11/2026 (há questões
   "NULA" no 1º dia), e o `prova.json` ainda usa o preliminar. Os PDFs não abrem nesta sessão (rede bloqueada):
   https://cdn.blog.estrategiavestibulares.com.br/vestibulares/wp-content/uploads/2026/11/Gabarito-Oficial-1o-dia.pdf e
@@ -124,12 +145,26 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   mostra: falta o texto-base.
 - PRINT P4a412374 (UFU 2023 q22, F04.3): corta ao meio a linha da alternativa D; recortar de novo.
 - PRINT P60369b64 (UFT 2022/2 q55, F03.2): a figura D está cortada embaixo (falta o chão); dá para resolver.
+- **PRINT SEM DADO ESSENCIAL** Pd28be92f (UFSM 2024 q19, F05.1): falta a massa do gato (3,20 kg, dada na q18), e sem ela o
+  aluno não resolve; a figura das prateleiras também está partida. Juntar o texto-base das q17 e q18 ao print.
+- PRINT P764fce23 (UNEMAT, F06.1/F06.2): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
+- PRINT com sobra que não atrapalha: Pbe492471 (Unitins 2022), P639d94cc (ENEM 2024), Pb8074628 (PUC Minas), P78558614 (PUC-SP 2026).
+- DADO, F07.4: texto extraído ruim, print certo: P75b4cf6a e P7db14eb1 ("Dado" colado na E), Pc4941ba7 (rótulos da figura na D),
+  Pdb47aeaa, Pe59e67a2 e Pefc7ba21 (fórmulas embaralhadas), P036abe46 (setas de vetor perdidas: pelo texto a letra parece A; o certo é B).
+- DADO, F07.2 e F07.3: texto extraído ruim, print certo: P5bd0176c (frações de B, D e E), P79e085fd (faltam fórmulas), Pbfd8c979 (D),
+  P465a0f75 (E), P8e9a3e2d (E), P935c76f8 (caracteres estranhos), Pfe95ab06 e Pad8fe9e4 (alternativas vazias).
+- DADO, F07.1: alternativas extraídas com sobra ou sem expoente, print certo: Pdd1af251 (D "0,88 41"), Pdaf523bc (D, "43" no fim),
+  P606559b0 e P780f62ad (sem expoente), P4e43cb4c e Pa516b46a (símbolos quebrados).
+- DADO, F06.2: alternativas extraídas embaralhadas ou com número errado, print certo: P16f8559e, P1eb72652, Pd09ea612, P602bdb09, Pa02b1056,
+  Pe75e787b; "31" colado na D em Peeafb65b e P3db0ae9a.
 - PRINT P5a880439 (Fatec 2022/2 q17, F03.1): os quadrinhos estão cortados na metade direita da página; a pergunta é
   justamente sobre o segundo quadrinho (dá para ver o foguete, mas não o título inteiro). Conferir também a q16, que usa
   o mesmo texto-base. Recortar de novo na largura toda da página.
 - PRINT P6388b9ba (UFSM 2024 q20, F03.1): a figura das prateleiras foi cortada em duas metades e empilhada (P3 e P2 em cima,
   P1 e o piso embaixo). As q17 e q18 (Pf53c5ee1, F04.2) têm o mesmo defeito, conferido; a
   q19 usa a mesma figura. Recortar de novo na largura toda.
+- DADO, F05.1: alternativas com sujeira de extração (o print está certo): P14c3bce4 ("0,018 42"), P9ba4fbd1 ("820000 04"),
+  Pe5c9b7f8 (texto do gráfico na D); expoente perdido em P2d7a0e01, P2c8cee73, Pe0952415 e P83c5ec22.
 - DADO, F03.4 e F03.5: texto extraído com alternativas embaralhadas ou vazias, com o print certo: P11abcab4, Pffb58cfd,
   P41dcc9b8, P206d268e, Pf07d2d68, Pa7bc9d31, P6756e1cf, Pf7419061 e Pc861023e (esta com uma alternativa de outra questão).
 - DADO, F04.1 (o print está certo): P3c97ee28 (PUC-Rio 2020) perdeu o sinal da A (é −30); Pc77cdf2e (UFT 2023) perdeu o sinal das
@@ -195,5 +230,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F04.3 (corretor nos 6 lotes), F04.4 e F04.5 (professor); tela de F03.6 a F04.5 depois.
+## CONTINUAR DE: F07.2 (professor novo e 2ª rodada do leigo), F07.3 (2ª rodada do leigo), F07.4 (professor e leigo); tela de F03.6 a F04.5 em andamento
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

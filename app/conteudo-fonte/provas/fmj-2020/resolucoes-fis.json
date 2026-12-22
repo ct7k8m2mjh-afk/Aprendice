@@ -977,45 +977,45 @@
    "pista": "Monte uma tabela com as quatro peças depois da colisão, com Q_x e Q_y de cada uma; preste atenção na peça que desce.",
    "passos": [
     {
-     "faz": "Decomponha cada fragmento",
-     "conta": "m(V, θ): 0,6mV | 0,8mV ; 3m(V, α): 2,4mV | 1,8mV ; m(2,6V): 2,6mV | 0 ; m(V, α para baixo): 0,8mV | −0,6mV",
-     "porque": "Cada par é Q_x | Q_y. Ângulos medidos da horizontal: cosseno na horizontal, seno na vertical. A última peça desce, então o Q_y dela é negativo.",
+     "faz": "Conserve em cada direção",
+     "conta": "4m × V_A = Q_x | 2m × V_B = Q_y",
+     "porque": "Quantidade de movimento (Q) é massa vezes velocidade. Na colisão só há forças entre os astros, então o total não muda, em cada direção. Antes, só A anda na horizontal (x) e só B na vertical (y).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Some as partes horizontais",
+     "conta": "Q_x = m × V × cos θ + 3m × V × cos α + m × 2,6V + m × V × cos α → Q_x = 0,6mV + 2,4mV + 2,6mV + 0,8mV → Q_x = 6,4mV",
+     "porque": "Os ângulos são com a horizontal, por isso a parte horizontal usa cosseno: cos θ = 0,6 e cos α = 0,8. As quatro peças vão para a direita.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as componentes horizontais",
-     "conta": "Q_x = 0,6 + 2,4 + 2,6 + 0,8 = 6,4 mV",
-     "porque": "Todas as peças andam para a direita.",
+     "faz": "Ache V_A",
+     "conta": "4m × V_A = 6,4mV → V_A = 6,4V/4 → V_A = 1,6V",
+     "porque": "O m se cancela e o 4 passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale ao Q_x de antes",
-     "conta": "4m × V_A = 6,4mV → V_A = 6,4V/4 = 1,6V",
-     "porque": "Antes, só A se movia na horizontal. O 4m passa dividindo.",
+     "faz": "Some as partes verticais",
+     "conta": "Q_y = m × V × sen θ + 3m × V × sen α − m × V × sen α → Q_y = 0,8mV + 1,8mV − 0,6mV → Q_y = 2,0mV",
+     "porque": "A parte vertical usa seno: sen θ = 0,8 e sen α = 0,6. A peça de baixo desce, por isso o sinal de menos; a de 2,6V só anda na horizontal.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as componentes verticais",
-     "conta": "Q_y = 0,8 + 1,8 − 0,6 = 2,0 mV",
-     "porque": "Duas peças sobem, uma desce, uma é só horizontal.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Iguale ao Q_y de antes",
-     "conta": "2m × V_B = 2,0mV → V_B = 2,0V/2 = 1,0V",
-     "porque": "Antes, só B se movia na vertical. O 2m passa dividindo.",
+     "faz": "Ache V_B",
+     "conta": "2m × V_B = 2,0mV → V_B = 2,0V/2 → V_B = 1,0V",
+     "porque": "O m se cancela e o 2 passa dividindo. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — V_A = 1,6V e V_B = 1,0V.",
    "checagem": "Some os vetores ponta com cauda em vez de usar a tabela: as setas de Q dos quatro fragmentos levam da origem a um ponto 6,4mV à direita e 2,0mV acima. Esse ponto tem de ser a soma de 4m·V_A (só horizontal) com 2m·V_B (só vertical): 4m × 1,6V = 6,4mV e 2m × 1,0V = 2,0mV. As massas também fecham: 4m + 2m = 6m antes e m + 3m + m + m = 6m depois.",
    "erradas": {
-    "A": "Não confere: com V_A = 2,4V, A teria Q_x = 4m × 2,4V = 9,6mV, mas a soma horizontal dos fragmentos é 6,4mV.",
-    "C": "Acerta V_A, mas não fecha na vertical: 2m × 0,8V = 1,6mV, e a soma vertical dos fragmentos é 0,8 + 1,8 − 0,6 = 2,0mV.",
-    "D": "Não confere: 4m × 2,4V = 9,6mV e 2m × 1,2V = 2,4mV, nenhum dos dois bate com 6,4mV e 2,0mV.",
-    "E": "Não confere: 4m × 0,8V = 3,2mV na horizontal, metade dos 6,4mV que os fragmentos carregam."
+    "A": "Acerta V_B, mas usa em V_A o 2,4 da peça 3m sozinha (3 × 0,8). É preciso somar as quatro peças, 6,4mV, e dividir pela massa de A: 6,4/4 = 1,6V.",
+    "C": "Acerta V_A, mas para V_B usa só o sen θ = 0,8 da primeira peça. Faltam as outras: 0,8 + 1,8 − 0,6 = 2,0mV, que dividido por 2m dá 1,0V.",
+    "D": "Usa só a peça 3m: 3 × 0,8 = 2,4, e 2,4/2 = 1,2 para B. São quatro peças, e em cada direção: 6,4/4 = 1,6V na horizontal e 2,0/2 = 1,0V na vertical.",
+    "E": "O 0,8V de A sai de esquecer as duas peças com ângulo α: (0,6 + 2,6)/4 = 0,8. O de B, de usar só o sen θ = 0,8 da primeira peça. Somando todas: 6,4/4 = 1,6V e 2,0/2 = 1,0V."
    },
-   "armadilha": "O fragmento que sai para baixo tem Q_y negativo: somá-lo como positivo dá 3,2mV e V_B = 1,6V, que não está nas alternativas e faz o aluno duvidar da conta.",
+   "armadilha": "Na vertical, usar só a primeira peça (0,8) leva à alternativa C. Some todas, com menos na que desce: 0,8 + 1,8 − 0,6 = 2,0mV, e divida por 2m.",
    "alerta": "",
    "essencial": {
     "pede": "As velocidades de A e de B antes da colisão, a partir dos quatro fragmentos.",
@@ -1031,24 +1031,32 @@
   ],
   "quadro": [
    {
-    "linha": "Q_x: 4m·V_A = m·V·0,6 + 3m·V·0,8 + m·2,6V + m·V·0,8",
-    "nota": "horizontal antes = depois"
+    "linha": "4m × V_A = Q_x | 2m × V_B = Q_y",
+    "nota": "antes = depois em cada direção"
    },
    {
-    "linha": "4m·V_A = 6,4mV",
-    "nota": "somar as componentes"
+    "linha": "Q_x = 0,6mV + 2,4mV + 2,6mV + 0,8mV",
+    "nota": "cossenos"
    },
    {
-    "linha": "V_A = 6,4V/4 = 1,6V",
-    "nota": "o 4m passa dividindo"
+    "linha": "Q_x = 6,4mV",
+    "nota": "horizontal"
    },
    {
-    "linha": "Q_y: 2m·V_B = m·V·0,8 + 3m·V·0,6 − m·V·0,6",
-    "nota": "vertical antes = depois; a peça de baixo entra negativa"
+    "linha": "V_A = 1,6V",
+    "nota": "divide por 4m"
    },
    {
-    "linha": "2m·V_B = 2,0mV → V_B = 1,0V",
-    "nota": "o 2m passa dividindo"
+    "linha": "Q_y = 0,8mV + 1,8mV − 0,6mV",
+    "nota": "senos; a última desce"
+   },
+   {
+    "linha": "Q_y = 2,0mV",
+    "nota": "vertical"
+   },
+   {
+    "linha": "V_B = 1,0V",
+    "nota": "divide por 2m"
    }
   ],
   "visual": null,
@@ -1061,7 +1069,10 @@
    ],
    "data": "2026-11-27",
    "lote": "fis-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9ebd8504": {
   "n": "60",

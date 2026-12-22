@@ -25,7 +25,9 @@
  * (d) primeira letra diferente, salvo h inicial e as trocas de som c/s, s/z, x/ch, g/j (vale também na 2ª palavra de
  *     uma resposta juntada: "eritroblastosebetal" não é "Eritroblastose fetal");
  * (e) sufixo de nomenclatura trocado: -ato/-ito/-eto, -ano/-eno/-ino, -ol/-al/-il/-ona, -ase/-ose/-ise, -topo/-tono/-baro,
- *     -ico/-oso ("sulfito" não é "sulfato", "lactose" não é "lactase").
+ *     -ico/-oso ("sulfito" não é "sulfato", "lactose" não é "lactase");
+ * (f) fim da palavra que muda a palavra, na resposta de uma palavra só: "menina" não é "Meninos", "modo" não é "Moda"
+ *     (fimMuda, palavrasIrmas.ts; 22/12/2026). A concordância da mesma palavra ("endotérmico") continua tolerada.
  * Por matéria (16/12/2026, revisão): em Português a flexão e o acento são o conteúdo ("haviam" por "havia", "àquele" por
  * "aquele", "por que" por "porque"): só vale faltar acento (na palavra de até 4 letras, fora de à, é, têm, pôr... quando
  * são o foco do cartão: "Sao vendidas" vale, "Eles tem" não; acentoPtOk), erro de letra só fora das duas últimas letras, sem
@@ -35,7 +37,7 @@
  * "Algo muito fácil") seguem as regras do português.
  */
 import { NEGACOES, PARES } from './prefixos';
-import { irmasDe, PALAVRAS_COMUNS } from './palavrasIrmas';
+import { fimMuda, irmasDe, PALAVRAS_COMUNS } from './palavrasIrmas';
 
 /** 'espaco': o espaço entre duas palavras faltou (n = 1, sobre o espaço da certa) ou sobrou (n = 0, onde entrou) */
 export type TipoMarca = 'acento' | 'faltou' | 'trocou' | 'sobrou' | 'hifen' | 'espaco';
@@ -326,7 +328,7 @@ function prefixoOposto(a: string, r: string, custo: number, som: boolean): boole
 /** trava (e): sufixos de nomenclatura que mudam o composto ou o conceito (sulfato x sulfito, metanol x metanal, alcano x
  *  alceno, lactase x lactose, isótopo x isótono, sulfúrico x sulfuroso) */
 const FAMILIAS: string[][] = [['ato', 'ito', 'eto'], ['ano', 'eno', 'ino'], ['ol', 'al', 'il', 'ona'], ['ase', 'ose', 'ise'], ['topo', 'tono', 'baro'], ['ico', 'oso']];
-function sufixoTrocado(a: string, r: string): boolean {
+export function sufixoTrocado(a: string, r: string): boolean {
   const [x0, y0] = a.endsWith('s') && r.endsWith('s') ? [a.slice(0, -1), r.slice(0, -1)] : [a, r];
   for (const f of FAMILIAS) {
     const sa = f.find((s) => x0.endsWith(s)), sr = f.find((s) => y0.endsWith(s));
@@ -398,8 +400,8 @@ function travaVocab(vb: VocabDentro, a: string, r: string, R: Le[], custo: numbe
   return false;
 }
 
-/** varias: a forma certa tem duas palavras ou mais ("São vendidas", "Nós vamos"); foco: palavras do essencial do cartão */
-interface Ctx { vocab?: VocabDentro; aceitas: Set<string>; modo: Modo; travou: boolean; varias?: boolean; foco?: Set<string> }
+/** varias: a forma certa tem duas palavras ou mais ("São vendidas", "Nós vamos"); sozinha: tem uma palavra de conteúdo só; foco: palavras do essencial do cartão */
+interface Ctx { vocab?: VocabDentro; aceitas: Set<string>; modo: Modo; travou: boolean; varias?: boolean; sozinha?: boolean; foco?: Set<string> }
 
 /** Português: palavras curtas que, sem o acento, são outra palavra e em que o acento é a gramática (crase, verbo, a forma
  *  tônica): "a" por "à", "tem" por "têm", "e" por "é", "por" por "pôr" */
@@ -431,13 +433,15 @@ const pareceplural = (b: string) => b.length >= 6 && /[aeo]s$/.test(b);
 /** compara uma palavra da certa com uma da digitada; null = não casa (fora da tolerância ou numa trava).
  *  frase: a forma certa é uma frase (5 palavras de conteúdo ou mais): aí até uma letra por palavra, sem plural. */
 function comparaPalavra(a: Tok, r: Tok, ctx: Ctx, frase: boolean): Comp | null {
+  if (ctx.sozinha && a.b !== r.b && singulares(a.b).some((x) => singulares(r.b).some((y) => fimMuda(x, y)))) { ctx.travou = true; return null; } // (f)
   const base = comparaUma(a, r, ctx, frase);
   if ((base && base.custo === 0) || frase || ctx.modo === 'pt' || a.propria || a.exata || r.exata) return base;
   // singular e plural ("Auxina" e "auxinas", "Telômeros" e "telomero", "Íon" e "íons"): casa, e o -s não é erro de grafia;
   // o acento que faltou continua avisado ("depressao" por "depressões", "cidadao" por "cidadãos"). Custa um nada a mais
   // (PLURAL), para que a forma do cartão no mesmo número da digitada ganhe: "Depressao" casa com "Depressão" (Faltou o
   // acento), não com a forma aceita "depressões" sem aviso (conferência dos cartões de uma palavra, 16/12/2026)
-  if (pluralEspecial(a.b, r.b) || pluralEspecial(r.b, a.b)) return { custo: PLURAL, ops: acentoNoPlural(a, r) };
+  // ("mais" não é o plural de "mal": palavra comum do português não entra aqui, 22/12/2026)
+  if (!PALAVRAS_COMUNS.includes(r.b) && (pluralEspecial(a.b, r.b) || pluralEspecial(r.b, a.b))) return { custo: PLURAL, ops: acentoNoPlural(a, r) };
   let melhor = base;
   const tenta = (c: Comp | null) => { if (c && (!melhor || c.custo + PLURAL < melhor.custo)) melhor = { custo: c.custo + PLURAL, ops: c.ops }; };
   if (r.b.endsWith('s') && !a.b.endsWith('s')) {
@@ -531,6 +535,7 @@ function casaFrase(A: Tok[], R: Tok[], ctx: Ctx): Casamento | null {
   if (!contR || Math.abs(contA - contR) > 2) return null;
   const frase = contA >= 5, pt = ctx.modo === 'pt';
   ctx.varias = n >= 2;
+  ctx.sozinha = contA === 1;
   const pulaA = !pt && contA > 0;
   interface Passo { custo: number; pulos: number; de: number; via: number; comp?: Comp }
   const T: (Passo | undefined)[] = new Array((n + 1) * (m + 1));

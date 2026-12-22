@@ -364,28 +364,28 @@
    "pista": "Se a velocidade cai pela metade na colisão, o que acontece com a altura alcançada, que depende de v²?",
    "passos": [
     {
-     "faz": "Calcule a velocidade antes da colisão",
-     "conta": "v² = 2 × g × h",
-     "porque": "Conservação da energia na descida.",
+     "faz": "Ache a velocidade antes do choque",
+     "conta": "m × g × h = m × v²/2 → g × h = v²/2 → v² = 2 × g × h",
+     "porque": "Na descida, a energia de altura (m × g × h) vira energia do movimento, a cinética (m × v²/2). h é a altura do enunciado, v é a velocidade ao bater e g é a gravidade, que cancela no fim.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conserve a quantidade de movimento",
-     "conta": "m × v = 2m × v depois → v depois = v/2",
-     "porque": "As esferas ficam unidas; massas iguais.",
+     "faz": "Conserve a quantidade de movimento no choque",
+     "conta": "m × v = 2m × V → V = v/2",
+     "porque": "Quantidade de movimento (Q) é massa vezes velocidade. No choque, as forças são só entre as bolinhas, e o total não muda. A energia não serve: ao grudar, parte se perde. Antes, só a 1 anda (m); depois, as duas juntas (2m), com velocidade V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a altura da subida",
-     "conta": "altura = (v/2)²/(2 × g) = (v²/4)/(2 × g) = (2 × g × h/4)/(2 × g) = h/4",
-     "porque": "Conservação da energia na subida do conjunto.",
+     "faz": "Conserve a energia na subida",
+     "conta": "2m × V²/2 = 2m × g × H → V²/2 = g × H → H = V²/(2 × g)",
+     "porque": "Depois do choque nada mais se perde: a energia cinética do conjunto vira energia de altura. H é a altura pedida.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "h/4 → alternativa B",
-     "porque": "Metade da velocidade, um quarto da altura.",
-     "tipo": "concluir"
+     "faz": "Substitua V e v²",
+     "conta": "H = (v/2)²/(2 × g) → H = v²/(8 × g) → H = (2 × g × h)/(8 × g) → H = h/4",
+     "porque": "V = v/2 veio do choque e v² = 2 × g × h veio da descida. Metade da velocidade dá um quarto da altura: alternativa B.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa B — h/4",
@@ -393,10 +393,10 @@
    "erradas": {
     "A": "Quem marca A divide por 2 duas vezes por causa da massa dobrada. A quantidade de movimento já dá v/2. Como a altura depende de v², isso dá h/4. Dividir de novo leva a h/8.",
     "C": "h/3 não confere: exigiria velocidade depois da colisão de v/√3 ≈ 0,58 v, e a conservação da quantidade de movimento dá v/2.",
-    "D": "Quem marca D conserva a energia na colisão: m × g × h = 2m × g × h' dá h/2. Com as esferas grudadas, parte da energia se perde. Na colisão, só a quantidade de movimento se conserva.",
-    "E": "h é a altura do caso elástico, em que só a esfera 2 sobe; com as duas unidas, a velocidade cai à metade."
+    "D": "Quem marca D conserva a energia no choque: m × g × h = 2m × g × H dá H = h/2. Com as bolinhas grudadas, parte da energia se perde; no choque, só a quantidade de movimento se conserva.",
+    "E": "Quem marca E repete o resultado do choque elástico, em que só a bolinha 2 sobe até h. Com a goma, as duas saem juntas com metade da velocidade, e a altura cai para h/4."
    },
-   "armadilha": "Conservar a energia mecânica através da colisão e chegar a h/2: quando os corpos grudam, parte da energia é dissipada.",
+   "armadilha": "Conservar a energia no choque dá h/2, a alternativa D. Quando os corpos grudam, parte da energia se perde.",
    "alerta": "",
    "essencial": {
     "pede": "A altura alcançada pelas duas bolinhas unidas.",
@@ -416,27 +416,31 @@
     "nota": "descida"
    },
    {
-    "linha": "m × v = 2m × v'",
-    "nota": "conserva a quantidade de movimento"
+    "linha": "m × v = 2m × V",
+    "nota": "choque: conserva Q"
    },
    {
-    "linha": "v' = v/2",
+    "linha": "V = v/2",
     "nota": "massas iguais"
    },
    {
-    "linha": "h' = (v/2)²/(2 × g)",
+    "linha": "H = V²/(2 × g)",
     "nota": "subida do conjunto"
    },
    {
-    "linha": "h' = (v²/4)/(2 × g)",
+    "linha": "H = (v/2)²/(2 × g)",
+    "nota": "troca V"
+   },
+   {
+    "linha": "H = v²/(8 × g)",
     "nota": "eleva ao quadrado"
    },
    {
-    "linha": "h' = (2 × g × h/4)/(2 × g)",
-    "nota": "substitui v²"
+    "linha": "H = (2 × g × h)/(8 × g)",
+    "nota": "troca v²"
    },
    {
-    "linha": "h' = h/4",
+    "linha": "H = h/4",
     "nota": "cancela 2 × g"
    }
   ],
@@ -450,7 +454,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P76d3c5e1": {
   "n": "73",
@@ -695,39 +702,33 @@
    "pista": "Repare no que o Webb e a Terra têm em comum segundo o enunciado e use a fórmula de F que a prova deu, em vez de somar atrações.",
    "passos": [
     {
-     "faz": "Identifique o que é igual nas duas órbitas",
-     "conta": "T_W = T_T → ω_W = ω_T = ω",
-     "porque": "Segundo o texto, no ponto de Lagrange o objeto orbita o Sol 'com o mesmo período de translação que a Terra'; período igual dá ω igual.",
+     "faz": "Veja o que é igual nas duas órbitas",
+     "conta": "ω = 2π/T | T_W = T_T | ω_W = ω_T",
+     "porque": "Velocidade angular (ω) é o ângulo girado por tempo: uma volta (2π) no período T. O texto diz que no ponto de Lagrange o objeto tem o mesmo período da Terra; então ω também é o mesmo.",
      "tipo": "localizar"
     },
     {
-     "faz": "Escreva a resultante de cada corpo",
+     "faz": "Escreva a força em cada corpo",
      "conta": "F_T = m_T × ω² × R_T | F_W = m_W × ω² × R_W",
-     "porque": "A força gravitacional resultante sobre cada corpo é exatamente o que mantém a sua órbita circular em torno do Sol; o raio é medido a partir do Sol.",
+     "porque": "É a fórmula do enunciado, F = m × ω² × R. m é a massa de quem gira e R, o raio da órbita, medido desde o Sol: na figura, R_T e R_W.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e cancele ω²",
      "conta": "F_W/F_T = (m_W × ω² × R_W)/(m_T × ω² × R_T) → F_W/F_T = (m_W × R_W)/(m_T × R_T)",
-     "porque": "O ω² aparece em cima e embaixo e se cancela; sobra a razão das massas vezes a razão dos raios.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Compare com as alternativas",
-     "conta": "F_W/F_T = (m_W × R_W)/(m_T × R_T) → alternativa C",
-     "porque": "Só C tem a massa de cada corpo com o raio da própria órbita.",
+     "porque": "ω² é igual em cima e embaixo e cancela. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — F_W/F_T = (m_W × R_W)/(m_T × R_T).",
    "checagem": "Teste um caso particular: se o Webb tivesse a massa da Terra e estivesse na órbita da Terra (m_W = m_T, R_W = R_T), as forças seriam iguais e a razão daria 1. A expressão C dá 1; A também daria, mas falha em R_W maior: com o raio maior e o mesmo ω, a força por massa tem de crescer, e em A ela diminui.",
    "erradas": {
-    "A": "Inverte os raios: com o mesmo ω, a força cresce com R (F = mω²R), então R_W fica em cima, não embaixo.",
-    "B": "Sai de pôr as massas que atraem (Terra e Sol) no lugar da massa do Webb; em F = mω²R, m é a massa do próprio corpo que orbita, m_W.",
+    "A": "Quem marca A lembra que a gravidade enfraquece com a distância e põe R_W embaixo. Mas a força pedida é a resultante, F = m × ω² × R: com o mesmo ω, raio maior pede força maior.",
+    "B": "Sai de pôr as massas que atraem (Terra e Sol) no lugar da massa do Webb. Em F = m × ω² × R, m é a massa do corpo que orbita: m_W.",
     "D": "Sai de usar R_W − R_T, a distância do Webb à Terra, como raio; o raio da órbita é medido a partir do Sol, centro do movimento.",
-    "E": "Inverte as massas (m_T em cima, m_W embaixo) e ainda usa R_W − R_T, a distância à Terra, em vez do raio da órbita em torno do Sol."
+    "E": "Sai de trocar as massas de lugar (m_T em cima, m_W embaixo) e ainda usar R_W − R_T, a distância do Webb à Terra. A razão é F_W sobre F_T, então m_W fica em cima, e o raio é medido desde o Sol."
    },
-   "armadilha": "O raio em F = mω²R é o da órbita em torno do Sol, não a distância entre o Webb e a Terra.",
+   "armadilha": "R é o raio da órbita, medido desde o Sol. Quem usa a distância entre o Webb e a Terra, R_W − R_T, marca a D.",
    "alerta": "",
    "essencial": {
     "pede": "A razão F_W/F_T entre as forças gravitacionais resultantes no Webb e na Terra.",
@@ -743,16 +744,28 @@
   ],
   "quadro": [
    {
-    "linha": "ω_W = ω_T = ω",
-    "nota": "mesmo período de translação"
+    "linha": "ω = 2π/T",
+    "nota": "uma volta por período"
    },
    {
-    "linha": "F_W/F_T = (m_W × ω² × R_W)/(m_T × ω² × R_T)",
-    "nota": "montar a razão"
+    "linha": "T_W = T_T",
+    "nota": "dito no texto"
    },
    {
-    "linha": "F_W/F_T = (m_W × R_W)/(m_T × R_T)",
-    "nota": "ω² se cancela"
+    "linha": "ω_W = ω_T",
+    "nota": "mesmo ω"
+   },
+   {
+    "linha": "F_T = m_T × ω² × R_T",
+    "nota": "Terra"
+   },
+   {
+    "linha": "F_W = m_W × ω² × R_W",
+    "nota": "Webb"
+   },
+   {
+    "linha": "F_W/F_T = (m_W × ω² × R_W)/(m_T × ω² × R_T) → F_W/F_T = (m_W × R_W)/(m_T × R_T)",
+    "nota": "ω² cancela"
    }
   ],
   "visual": null,
@@ -765,7 +778,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P307c77aa": {
   "n": "72",

@@ -236,26 +236,20 @@
    "passos": [
     {
      "faz": "Leia a placa",
-     "conta": "potência mecânica: 0,75 kW | rendimento: 83,0%",
-     "porque": "São os dois valores em destaque.",
+     "conta": "P = 0,75 kW | η = 83% = 0,83",
+     "porque": "São os dois valores no destaque amarelo. Rendimento (η) é a parte da energia elétrica que vira movimento.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a energia mecânica",
-     "conta": "0,750 × 40 = 30 kJ",
-     "porque": "0,750 kJ a cada segundo, durante 40 s.",
+     "conta": "E(mec) = P × t → E(mec) = 0,75 × 40 → E(mec) = 30 kJ",
+     "porque": "O motor fornece 0,75 kJ a cada segundo e funciona por 40 s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida pelo rendimento",
-     "conta": "30/0,83 ≈ 36,1 kJ",
-     "porque": "Energia elétrica = energia mecânica/rendimento.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "aproximadamente 36 kJ → alternativa E",
-     "porque": "É a energia elétrica consumida.",
+     "faz": "Ache a energia elétrica",
+     "conta": "η = E(mec)/E(elét) → E(elét) = E(mec)/η → E(elét) = 30/0,83 → E(elét) ≈ 36 kJ",
+     "porque": "O enunciado define o rendimento como energia mecânica sobre elétrica. A elétrica tem de dar mais que 30 kJ, porque parte se perde. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -267,7 +261,7 @@
     "C": "48 kJ não confere: 83% de 48 kJ são cerca de 39,8 kJ, e o motor fornece 30 kJ.",
     "D": "54 kJ não confere: 83% de 54 kJ são cerca de 44,8 kJ, e o motor fornece 30 kJ."
    },
-   "armadilha": "Multiplicar pelo rendimento (30 × 0,83 ≈ 25 kJ) em vez de dividir: a energia consumida é sempre maior que a útil.",
+   "armadilha": "Parar na energia mecânica, 0,75 × 40 = 30 kJ, e marcar a A. A pergunta é a energia elétrica consumida, que é maior: 30/0,83 ≈ 36 kJ.",
    "alerta": "",
    "essencial": {
     "pede": "A energia elétrica consumida pelo motor em 40 s.",
@@ -283,24 +277,40 @@
   ],
   "quadro": [
    {
-    "linha": "E(mec) = 0,750 × 40",
-    "nota": "potência × tempo"
+    "linha": "P = 0,75 kW",
+    "nota": "potência mecânica"
+   },
+   {
+    "linha": "η = 83% = 0,83",
+    "nota": "rendimento"
+   },
+   {
+    "linha": "E(mec) = P × t",
+    "nota": "potência vezes tempo"
+   },
+   {
+    "linha": "E(mec) = 0,75 × 40",
+    "nota": "40 s ligado"
    },
    {
     "linha": "E(mec) = 30 kJ",
     "nota": "energia mecânica"
    },
    {
-    "linha": "E(elét) = 30/0,83",
-    "nota": "divide pelo rendimento"
+    "linha": "η = E(mec)/E(elét)",
+    "nota": "útil sobre consumida"
    },
    {
-    "linha": "E(elét) ≈ 36,1 kJ",
-    "nota": "energia elétrica"
+    "linha": "E(elét) = E(mec)/η",
+    "nota": "isola a consumida"
+   },
+   {
+    "linha": "E(elét) = 30/0,83",
+    "nota": "substitui"
    },
    {
     "linha": "E(elét) ≈ 36 kJ",
-    "nota": "arredonda"
+    "nota": "energia elétrica"
    }
   ],
   "visual": null,
@@ -313,7 +323,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0015"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb024470f": {
   "n": "62",
@@ -340,33 +353,33 @@
    "pista": "Que tipo de energia tem o vento? O que a usina entrega à rede?",
    "passos": [
     {
-     "faz": "Identifique a energia de entrada",
-     "conta": "vento = ar em movimento → energia mecânica (cinética)",
-     "porque": "É o que faz as pás girarem.",
+     "faz": "Veja que energia chega",
+     "conta": "vento: ar em movimento | movimento: energia mecânica",
+     "porque": "A foto mostra turbinas de vento. Energia mecânica é a energia ligada ao movimento, e o vento empurra as pás.",
      "tipo": "localizar"
     },
     {
-     "faz": "Identifique a energia de saída",
-     "conta": "usina de geração → energia elétrica",
-     "porque": "O gerador converte o giro em eletricidade.",
+     "faz": "Veja que energia sai",
+     "conta": "as pás giram o gerador | o gerador produz energia elétrica",
+     "porque": "Gerador é a máquina que transforma giro em eletricidade. É para isso que a usina existe.",
      "tipo": "localizar"
     },
     {
      "faz": "Conclua",
-     "conta": "mecânica em elétrica → alternativa D",
-     "porque": "É a transformação da alternativa D.",
+     "conta": "energia mecânica → energia elétrica",
+     "porque": "A mecânica do vento vira elétrica: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — mecânica em energia elétrica.",
    "checagem": "Por eliminação: o produto de uma usina é energia elétrica (ficam D e E); e não há reação química nem combustível em um aerogerador (cai a E).",
    "erradas": {
-    "A": "Térmica em mecânica é o que faz uma máquina a vapor; na eólica não há fonte de calor, e o objetivo é obter energia elétrica.",
-    "B": "Não há combustível nem reação química em uma usina eólica.",
-    "C": "Transformar energia mecânica em térmica é o que o atrito faz; é uma perda, não o objetivo da usina.",
-    "E": "Química em elétrica é o que faz uma pilha ou bateria; a eólica parte do movimento do ar."
+    "A": "Quem marca A fica só no giro das pás e esquece o gerador. O vento não entra como calor (térmica): a usina recebe movimento (mecânica) e entrega energia elétrica.",
+    "B": "Quem marca B pensa em usina que queima combustível, cuja energia é química. Na eólica nada é queimado: o vento já chega com movimento, e o que sai é energia elétrica.",
+    "C": "Quem marca C acerta a entrada, energia mecânica, mas erra a saída. Mecânica virando térmica é o que o atrito faz: é perda, não o objetivo da usina, que é a eletricidade.",
+    "E": "Quem marca E acerta a saída, energia elétrica, mas pensa em pilha ou combustível na entrada. Na eólica não há reação química: quem entra é o movimento do ar."
    },
-   "armadilha": "Parar na metade do caminho (vento girando as pás) e esquecer que o produto final é energia elétrica.",
+   "armadilha": "Trocar o final da cadeia e marcar a C, mecânica em térmica. Calor é só a perda por atrito; o objetivo da usina é a eletricidade.",
    "alerta": "",
    "essencial": {
     "pede": "A transformação de energia que é objetivo da usina eólica.",
@@ -382,15 +395,23 @@
   ],
   "quadro": [
    {
-    "linha": "vento = ar em movimento → energia mecânica",
+    "linha": "vento: ar em movimento",
+    "nota": "o que move a usina"
+   },
+   {
+    "linha": "movimento: energia mecânica",
     "nota": "energia de entrada"
    },
    {
-    "linha": "gerador → energia elétrica",
+    "linha": "as pás giram o gerador",
+    "nota": "giro"
+   },
+   {
+    "linha": "o gerador produz energia elétrica",
     "nota": "energia de saída"
    },
    {
-    "linha": "mecânica → elétrica",
+    "linha": "energia mecânica → energia elétrica",
     "nota": "transformação da usina"
    }
   ],
@@ -404,7 +425,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0015"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pc54e525b": {
   "n": "64",
@@ -436,39 +461,33 @@
    "pista": "Em qual dos dois pontos o asteroide está mais perto do Sol? O que isso faz com a força e com a velocidade?",
    "passos": [
     {
-     "faz": "Compare as distâncias",
-     "conta": "periélio: mais perto | afélio: mais longe",
-     "porque": "Definições dadas no enunciado.",
+     "faz": "Compare as distâncias ao Sol",
+     "conta": "dP < dA",
+     "porque": "O enunciado define: periélio (P) é o ponto mais próximo do Sol e afélio (A), o mais afastado. Chame de d a distância até o Sol.",
      "tipo": "localizar"
     },
     {
      "faz": "Compare as forças",
-     "conta": "distância menor → FP > FA",
-     "porque": "A força é inversamente proporcional ao quadrado da distância.",
+     "conta": "F = G × M × m/d² | FP > FA",
+     "porque": "É a lei da gravitação: M é a massa do Sol, m a do asteroide e G uma constante. As três não mudam na órbita; só d muda. Como d² está embaixo, distância menor dá força maior.",
      "tipo": "comparar"
     },
     {
      "faz": "Compare as velocidades",
-     "conta": "mais perto do Sol → vP > vA",
-     "porque": "Lei das áreas.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "FP > FA e vP > vA → alternativa A",
-     "porque": "É a combinação da alternativa A.",
+     "conta": "vP > vA",
+     "porque": "2ª lei de Kepler: a linha Sol-asteroide varre áreas iguais em tempos iguais. A área é como uma fatia de pizza: perto do Sol a fatia é curta e, para ter a mesma área, precisa ser mais larga. O arco é maior no mesmo tempo: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — FP > FA e vP > vA",
    "checagem": "Pela energia mecânica, que se conserva na órbita: no periélio a energia potencial é menor, então a cinética é maior. Confirma vP > vA.",
    "erradas": {
-    "B": "A força não é igual nos dois pontos: ela depende da distância ao Sol, que muda.",
-    "C": "Inverte as duas: no periélio o asteroide está mais perto, com força maior e velocidade maior.",
-    "D": "Só em órbita circular força e velocidade teriam módulos constantes; a órbita é uma elipse de grande excentricidade.",
-    "E": "A força está certa, mas a velocidade não é constante em órbita elíptica: é maior no periélio."
+    "B": "Quem marca B acerta a velocidade, mas acha que a força é sempre a mesma porque as massas não mudam. A distância muda, e F = G × M × m/d²: mais perto, força maior.",
+    "C": "Quem marca C troca os nomes e lê periélio como o ponto mais afastado. O enunciado diz que ele é o mais próximo do Sol: lá a força e a velocidade são maiores.",
+    "D": "Quem marca D trata a órbita como um círculo, em que distância, força e velocidade não mudam. A figura mostra uma elipse bem alongada: a distância ao Sol muda muito.",
+    "E": "Quem marca E acerta a força, mas supõe velocidade constante. Pela lei das áreas, perto do Sol o asteroide percorre um arco maior no mesmo tempo: vP > vA."
    },
-   "armadilha": "Tratar a órbita elíptica como circular, com velocidade de módulo constante.",
+   "armadilha": "Achar que a velocidade é a mesma na órbita toda, como num círculo, leva à alternativa E. Em órbita elíptica, o astro é mais rápido perto do Sol.",
    "alerta": "",
    "essencial": {
     "pede": "A relação entre forças e velocidades no periélio e no afélio.",
@@ -484,11 +503,11 @@
   ],
   "quadro": [
    {
-    "linha": "rP < rA",
+    "linha": "dP < dA",
     "nota": "periélio mais perto"
    },
    {
-    "linha": "F ∝ 1/r²",
+    "linha": "F = G × M × m/d²",
     "nota": "lei da gravitação"
    },
    {
@@ -496,7 +515,7 @@
     "nota": "distância menor"
    },
    {
-    "linha": "rP < rA → vP > vA",
+    "linha": "vP > vA",
     "nota": "lei das áreas"
    }
   ],
@@ -510,7 +529,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P8f2284fa": {
   "n": "67",
@@ -539,32 +562,32 @@
    "passos": [
     {
      "faz": "Relacione cor e temperatura",
-     "conta": "vermelho → amarelo → branco → azul, com temperatura crescente",
-     "porque": "Vale para qualquer corpo incandescente.",
+     "conta": "T(vermelha) < T(amarela) < T(branca) < T(azul)",
+     "porque": "Todo corpo muito quente brilha, e a cor do brilho depende da temperatura, como um ferro no fogo: primeiro fica vermelho, depois amarelo, quase branco. T é a temperatura da superfície, de onde sai a luz que vemos.",
      "tipo": "localizar"
     },
     {
-     "faz": "Descarte as demais",
-     "conta": "o brilho visto depende também do tamanho e da distância; estrelas de mesma cor podem ter volumes e massas muito diferentes; a composição química exige analisar o espectro",
-     "porque": "Só a cor não basta para nenhuma delas.",
+     "faz": "Teste brilho, volume e massa",
+     "conta": "mesma cor, tamanhos e massas diferentes",
+     "porque": "Antares é vermelha e gigante; as anãs vermelhas têm a mesma cor e são pequenas. O brilho que vemos ainda depende da distância. Caem A, C e E.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conclua",
-     "conta": "temperatura da superfície → alternativa B",
-     "porque": "É o que a cor permite estimar.",
+     "faz": "Teste a composição química",
+     "conta": "composição: linhas do espectro, não a cor geral",
+     "porque": "Para saber os elementos, a luz é separada em todas as suas cores (o espectro), e cada elemento deixa marcas próprias. Só a cor geral não basta: cai a D e fica a B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — a temperatura de sua superfície.",
    "checagem": "Com as estrelas citadas: Antares (avermelhada) é a mais fria; Capella (amarelada) é intermediária, parecida com o Sol; Sirius (branco-azulada) e Rigel (azulada) são as mais quentes.",
    "erradas": {
-    "A": "O brilho visto depende também do tamanho da estrela e da distância até nós, não só da cor.",
+    "A": "Quem marca A liga cor a brilho. O brilho que vemos depende também do tamanho e da distância: uma estrela azul muito longe pode parecer mais fraca que uma vermelha próxima.",
     "C": "Quem marca C liga a cor ao tamanho da estrela. A cor depende só da temperatura da superfície: Antares, avermelhada, é enorme, e as anãs vermelhas, da mesma cor, são pequenas.",
-    "D": "A composição química é obtida das linhas do espectro da luz, não da cor geral.",
-    "E": "A massa é obtida do movimento orbital em sistemas duplos; estrelas de mesma cor podem ter massas muito diferentes."
+    "D": "Quem marca D lembra que a luz revela a composição. Revela, mas pelas linhas do espectro, com a luz decomposta; a pergunta diz \"exclusivamente por meio da cor\".",
+    "E": "Quem marca E pensa em estrelas azuis, que costumam ter muita massa. Mas a cor sozinha não garante: há anãs brancas branco-azuladas e de massa pequena. A cor indica a temperatura."
    },
-   "armadilha": "Achar que estrela vermelha é a mais quente: vermelho indica a superfície mais fria.",
+   "armadilha": "A luz da estrela também revela a composição química, e isso puxa para a D. Mas é preciso analisar o espectro; só a cor dá a temperatura.",
    "alerta": "",
    "essencial": {
     "pede": "O que a cor de uma estrela permite estimar.",
@@ -580,20 +603,8 @@
   ],
   "quadro": [
    {
-    "linha": "vermelho → amarelo → branco → azul: T crescente",
-    "nota": "cor e temperatura"
-   },
-   {
-    "linha": "brilho, volume, massa: cor não basta",
-    "nota": "descarta A, C e E"
-   },
-   {
-    "linha": "composição: exige o espectro",
-    "nota": "descarta D"
-   },
-   {
-    "linha": "cor → T(superfície)",
-    "nota": "o que a cor estima"
+    "linha": "T(vermelha) < T(amarela) < T(branca) < T(azul)",
+    "nota": "mais azul, mais quente"
    }
   ],
   "visual": null,
@@ -606,7 +617,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P171e2d7e": {
   "n": "66",

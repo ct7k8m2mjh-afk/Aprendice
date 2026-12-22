@@ -29,27 +29,21 @@
    "pista": "Repare no eixo horizontal: é tempo. Que grandeza é força vezes tempo?",
    "passos": [
     {
-     "faz": "Calcule o impulso em T1",
-     "conta": "F × T1",
-     "porque": "Retângulo de altura F e base T1.",
+     "faz": "Ligue o gráfico à velocidade",
+     "conta": "impulso total = M × v",
+     "porque": "O eixo horizontal é tempo, e força vezes tempo é impulso. O impulso da resultante é a variação da quantidade de movimento (massa vezes velocidade). Como o veículo parte do repouso, ela vale M × v.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o impulso em cada trecho",
+     "conta": "I1 = F × T1 | I2 = 2F × T2",
+     "porque": "A força é constante em cada trecho, então o impulso é força vezes tempo: a área do retângulo. O gráfico mostra F durante T1 e 2F durante T2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o impulso em T2",
-     "conta": "2F × T2",
-     "porque": "Retângulo de altura 2F e base T2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Some e iguale a M × v",
-     "conta": "F × T1 + 2F × T2 = M × v → v = F(T1 + 2T2)/M",
-     "porque": "O impulso total é a quantidade de movimento adquirida.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "v = F(T1 + 2T2)/M → alternativa B",
-     "porque": "É a expressão da alternativa B.",
+     "faz": "Some e isole v",
+     "conta": "F × T1 + 2F × T2 = M × v → F × (T1 + 2T2) = M × v → v = (F × (T1 + 2T2))/M",
+     "porque": "O F aparece nas duas parcelas e vai para a frente dos parênteses; o M multiplica v e passa dividindo. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -57,11 +51,11 @@
    "checagem": "Por etapas: em T1 a aceleração é F/M e a velocidade chega a F × T1/M; em T2 a aceleração é 2F/M e a velocidade ganha mais 2F × T2/M. A soma é a mesma expressão.",
    "erradas": {
     "A": "F(T1 + T2)/M usa a força F nos dois intervalos; em T2 a força é 2F.",
-    "C": "F(T1 + T2)/(2M) não confere: com T2 = 0 daria F × T1/(2M), mas uma força F por T1 dá F × T1/M.",
+    "C": "Quem marca C usa a força F nos dois trechos e ainda divide por 2, como se a área fosse de triângulo. São retângulos: F × T1 e 2F × T2, sem o 1/2.",
     "D": "F(2T1 + T2)/M troca os intervalos: põe a força dobrada em T1; no gráfico ela é 2F em T2.",
-    "E": "F(3T1 + T2)/(2M) não confere: com T2 = 0 daria 3F × T1/(2M), mas uma força F por T1 dá F × T1/M."
+    "E": "Não confere: com T2 = 0 daria 3F × T1/(2M), e uma força F durante T1 dá F × T1/M. O 3F/2 aparece em quem tira a média das forças, (F + 2F)/2; cada força vale só no seu trecho."
    },
-   "armadilha": "Tratar a área como trabalho: com tempo no eixo, a área é impulso.",
+   "armadilha": "Usar a mesma força F nos dois trechos leva à alternativa A. No gráfico, durante T2 a força é o dobro: a segunda parcela é 2F × T2.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade do veículo no fim de T1 + T2.",
@@ -77,24 +71,20 @@
   ],
   "quadro": [
    {
-    "linha": "I1 = F × T1",
-    "nota": "impulso em T1"
+    "linha": "impulso total = M × v",
+    "nota": "parte do repouso"
    },
    {
-    "linha": "I2 = 2F × T2",
-    "nota": "impulso em T2"
+    "linha": "I1 = F × T1 | I2 = 2F × T2",
+    "nota": "áreas dos retângulos"
    },
    {
     "linha": "F × T1 + 2F × T2 = M × v",
-    "nota": "impulso = M × v"
+    "nota": "soma dos impulsos"
    },
    {
-    "linha": "F(T1 + 2T2) = M × v",
-    "nota": "põe F em evidência"
-   },
-   {
-    "linha": "v = F(T1 + 2T2)/M",
-    "nota": "divide por M"
+    "linha": "v = (F × (T1 + 2T2))/M",
+    "nota": "isola v"
    }
   ],
   "visual": null,
@@ -107,7 +97,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0013"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P851536bd": {
   "n": "80",
@@ -458,39 +451,45 @@
    "pista": "Antes de usar a fórmula, transforme cada dado em quilograma e metro: as massas vêm em 'vezes o Sol' e 'vezes Júpiter', e a distância vem em UA.",
    "passos": [
     {
-     "faz": "Monte as duas massas em kg",
-     "conta": "M = 0,025 × 2 × 10³⁰ kg → M = 5 × 10²⁸ kg | m = 5 × 2 × 10²⁷ kg → m = 1 × 10²⁸ kg",
-     "porque": "A prova dá as massas em comparação com o Sol e com Júpiter; a fórmula pede quilograma.",
+     "faz": "Escreva a lei da gravitação",
+     "conta": "F = (G × M × m)/d²",
+     "porque": "A questão pede a força de atração entre dois corpos: é a lei da gravitação universal. G é a constante dada na prova, M é a massa da estrela, m a do exoplaneta e d, a distância entre eles.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Passe as duas massas para kg",
+     "conta": "M = 0,025 × 2 × 10³⁰ → M = 5 × 10²⁸ kg | m = 5 × 2 × 10²⁷ → m = 1 × 10²⁸ kg",
+     "porque": "A estrela tem 0,025 da massa do Sol (2 × 10³⁰ kg); o exoplaneta, 5 vezes a de Júpiter (2 × 10²⁷ kg). Tudo vem do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta a distância para metro",
-     "conta": "d = 40 × 1,5 × 10¹¹ m → d = 6 × 10¹² m → d² = 3,6 × 10²⁵ m²",
-     "porque": "G está em N·m²/kg², então a distância tem de estar em metro. Eleve ao quadrado o 6 e a potência: 6² = 36 e (10¹²)² = 10²⁴.",
+     "faz": "Passe a distância para metro",
+     "conta": "d = 40 × 1,5 × 10¹¹ → d = 6 × 10¹² m → d² = 3,6 × 10²⁵ m²",
+     "porque": "São 40 UA, e 1 UA = 1,5 × 10¹¹ m. Eleve ao quadrado o 6 e a potência: 6² = 36 e (10¹²)² = 10²⁴; 36 × 10²⁴ = 3,6 × 10²⁵.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique G pelas massas",
-     "conta": "G × M × m = 6 × 10⁻¹¹ × 5 × 10²⁸ × 1 × 10²⁸ → G × M × m = 3 × 10⁴⁶",
-     "porque": "Números e potências em separado: 6 × 5 × 1 = 30 e 10⁻¹¹⁺²⁸⁺²⁸ = 10⁴⁵, logo 30 × 10⁴⁵ = 3 × 10⁴⁶.",
+     "conta": "G × M × m = 6 × 10⁻¹¹ × 5 × 10²⁸ × 1 × 10²⁸ → G × M × m = 30 × 10⁴⁵ → G × M × m = 3 × 10⁴⁶",
+     "porque": "É a parte de cima da fração. Números: 6 × 5 × 1 = 30. Expoentes: −11 + 28 + 28 = 45.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida por d²",
-     "conta": "F = (3 × 10⁴⁶)/(3,6 × 10²⁵) → F ≈ 0,83 × 10²¹ N → F ≈ 8,3 × 10²⁰ N",
-     "porque": "3/3,6 ≈ 0,83 e 10⁴⁶/10²⁵ = 10²¹; passando a vírgula, 8,3 × 10²⁰ N.",
+     "conta": "F = (3 × 10⁴⁶)/(3,6 × 10²⁵) → F ≈ 0,83 × 10²¹ → F ≈ 8,3 × 10²⁰ N",
+     "porque": "3/3,6 ≈ 0,83 e 46 − 25 = 21. Andando a vírgula uma casa, 0,83 × 10²¹ = 8,3 × 10²⁰. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — cerca de 8,3 × 10²⁰ N.",
    "checagem": "Confira pela ordem de grandeza: o numerador 3 × 10⁴⁶ tem mantissa menor que a do denominador 3,6 × 10²⁵, então o resultado fica abaixo de 10²¹ N. Só A e B ficam nessa faixa, e 3/3,6 ≈ 0,83 escolhe 8,3.",
    "erradas": {
-    "B": "Não confere: com os dados, (3 × 10⁴⁶)/(3,6 × 10²⁵) ≈ 8,3 × 10²⁰ N; 5,0 × 10²⁰ N é só 0,6 desse valor e exigiria d² = 6 × 10²⁵ m², que não sai de 40 UA.",
+    "B": "Não confere: quem esquece de elevar o 6 ao quadrado acha 3 × 10⁴⁶/(6 × 10²⁴) = 5,0 × 10²¹ N, o mesmo 5,0 da B, mas com outra potência. Com 6² = 36, F ≈ 8,3 × 10²⁰ N.",
     "C": "Quem marca C dobra o 6 em vez de elevá-lo ao quadrado: faz 6 × 2 = 12, não 36. Aí a distância ao quadrado vira 1,2 × 10²⁵ m², e a força, 3 × 10⁴⁶/(1,2 × 10²⁵) = 2,5 × 10²¹ N. O certo é 3,6 × 10²⁵ m².",
-    "D": "Não confere: 3,6 × 10²¹ N é cerca de 4,3 vezes o valor certo; nenhum dos dados da prova, montado em kg e metro, leva a ele.",
-    "E": "Não confere: 4,4 × 10²¹ N é cerca de 5,3 vezes o valor certo; com G = 6 × 10⁻¹¹, M = 5 × 10²⁸ kg, m = 10²⁸ kg e d = 6 × 10¹² m, a força é 8,3 × 10²⁰ N."
+    "D": "O 3,6 é o número de d² = 3,6 × 10²⁵ m², a parte de baixo da fração, e não o da força. Falta dividir: 3 × 10⁴⁶/(3,6 × 10²⁵) ≈ 8,3 × 10²⁰ N.",
+    "E": "Não confere. O engano que chega mais perto é esquecer de elevar o 6 ao quadrado: 3 × 10⁴⁶/(6 × 10²⁴) = 5,0 × 10²¹ N, e não 4,4 × 10²¹. Com 6² = 36, F ≈ 8,3 × 10²⁰ N."
    },
-   "armadilha": "Esquecer de elevar a distância ao quadrado ou deixá-la em UA estraga a potência de dez: d² = (6 × 10¹²)² = 3,6 × 10²⁵ m².",
+   "armadilha": "Elevar ao quadrado não é dobrar: 6² = 36, e não 12. Quem usa 12 fica com d² = 1,2 × 10²⁵ m² e marca a C, 2,5 × 10²¹ N.",
    "alerta": "",
    "essencial": {
     "pede": "A força de atração gravitacional entre o exoplaneta e a estrela, a 40 UA um do outro.",
@@ -506,24 +505,32 @@
   ],
   "quadro": [
    {
-    "linha": "M = 0,025 × 2 × 10³⁰ = 5 × 10²⁸ kg",
-    "nota": "massa da estrela"
+    "linha": "F = (G × M × m)/d²",
+    "nota": "lei da gravitação"
    },
    {
-    "linha": "m = 5 × 2 × 10²⁷ = 1 × 10²⁸ kg",
-    "nota": "massa do exoplaneta"
+    "linha": "M = 5 × 10²⁸ kg",
+    "nota": "estrela"
    },
    {
-    "linha": "d = 40 × 1,5 × 10¹¹ = 6 × 10¹² m → d² = 3,6 × 10²⁵ m²",
-    "nota": "distância em metro, ao quadrado"
+    "linha": "m = 1 × 10²⁸ kg",
+    "nota": "exoplaneta"
    },
    {
-    "linha": "F = (6 × 10⁻¹¹ × 5 × 10²⁸ × 10²⁸)/(3,6 × 10²⁵)",
-    "nota": "substituir na lei da gravitação"
+    "linha": "d² = 3,6 × 10²⁵ m²",
+    "nota": "6² = 36"
    },
    {
-    "linha": "F = (3 × 10⁴⁶)/(3,6 × 10²⁵) ≈ 8,3 × 10²⁰ N",
-    "nota": "dividir números e potências"
+    "linha": "G × M × m = 3 × 10⁴⁶",
+    "nota": "parte de cima"
+   },
+   {
+    "linha": "F = (3 × 10⁴⁶)/(3,6 × 10²⁵)",
+    "nota": "divide por d²"
+   },
+   {
+    "linha": "F ≈ 8,3 × 10²⁰ N",
+    "nota": "força"
    }
   ],
   "visual": null,
@@ -538,6 +545,7 @@
    "lote": "fis-0069"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

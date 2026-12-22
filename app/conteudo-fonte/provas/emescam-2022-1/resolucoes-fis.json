@@ -32,33 +32,27 @@
    "pista": "Ache a altura total de soro que iguala a pressão arterial. A pergunta é quanto falta subir a partir dos 50 cm.",
    "passos": [
     {
-     "faz": "Converta a pressão arterial",
-     "conta": "p = 13,6 × 10³ × 10 × 0,09 = 12 240 Pa",
-     "porque": "9,0 cmHg é a pressão de uma coluna de 0,09 m de mercúrio.",
+     "faz": "Passe a pressão da artéria para pascal",
+     "conta": "p = d × g × h | p = 13,6 × 10³ × 10 × 0,09 = 12 240 Pa",
+     "porque": "9,0 cmHg é a pressão no fundo de uma coluna de mercúrio de 9,0 cm = 0,09 m. A pressão de uma coluna é densidade (d) × gravidade (g) × altura (h): lei de Stevin. A densidade do mercúrio e g estão no enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a altura de soro equivalente",
-     "conta": "h = 12240/(1,0 × 10³ × 10) = 1,224 m",
-     "porque": "Acima disso, a pressão do soro passa a da artéria.",
+     "faz": "Ache a altura de soro que faz a mesma pressão",
+     "conta": "h = p/(d × g) | h = 12240/(1,0 × 10³ × 10) = 1,224 m",
+     "porque": "É a mesma fórmula com h isolado, agora com a densidade do soro. O soro só entra se empurrar pelo menos tanto quanto o sangue: a bolsa tem de ficar a 1,224 m do braço ou mais.",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte a altura em que a bolsa já está",
      "conta": "1,224 − 0,50 = 0,724 m",
-     "porque": "A pergunta é a elevação a partir da posição inicial.",
+     "porque": "A bolsa começou a 50 cm = 0,50 m, e a pergunta é a elevação em relação a essa posição.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com as alternativas",
-     "conta": "0,56 m < 0,724 m < 0,75 m",
-     "porque": "Subir 0,56 m não basta; 0,75 m é o menor valor listado que basta.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "elevação mínima entre as alternativas: 0,75 m",
-     "porque": "É a alternativa B.",
+     "conta": "0,56 < 0,724 < 0,75",
+     "porque": "0,724 m não está na lista. Subir 0,56 m não basta; 0,75 m é o menor valor da lista que basta. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -66,10 +60,10 @@
    "checagem": "Pela razão das densidades: o soro é 13,6 vezes menos denso que o mercúrio, então 9 cm de mercúrio equivalem a 9 × 13,6 = 122,4 cm de soro. A bolsa já está a 50 cm; faltam 72,4 cm.",
    "erradas": {
     "A": "Não confere: subindo 0,56 m a bolsa fica a 1,06 m, e a coluna dá 10 600 Pa, menos que os 12 240 Pa da artéria.",
-    "C": "Não confere como elevação: subir 1,23 m deixaria a bolsa a 1,73 m, bem acima dos 1,224 m necessários; 1,23 m está perto da altura total da coluna, que não desconta os 0,50 m iniciais.",
-    "D": "Não confere: 1,36 m é mais que a altura total necessária, 1,224 m; não é a menor elevação."
+    "C": "Sai de parar na altura total da bolsa: 1,224 m, perto de 1,23 m. Faltou descontar os 0,50 m em que ela já estava: 1,224 − 0,50 = 0,724 m.",
+    "D": "1,36 m é a altura de soro que equilibra 10 cmHg (13,6 × 0,10 = 1,36), e ainda sem descontar os 0,50 m. A pressão é 9,0 cmHg: 1,224 m no total, 0,724 m a subir."
    },
-   "armadilha": "Responder a altura total da coluna (1,22 m) quando a pergunta é quanto a bolsa precisa SUBIR a partir dos 50 cm.",
+   "armadilha": "Parar na altura total da coluna, 1,224 m, e marcar a C (1,23 m). A pergunta é quanto a bolsa sobe a partir dos 50 cm.",
    "alerta": "A conta exata dá 0,724 m, valor que não está entre as alternativas. A alternativa B (0,75 m) é a menor elevação listada que faz o soro entrar; 0,56 m não basta.",
    "essencial": {
     "pede": "quanto a bolsa precisa subir para o soro entrar na artéria",
@@ -85,20 +79,28 @@
   ],
   "quadro": [
    {
-    "linha": "13,6 × 10³ × 10 × 0,09 = 12 240",
-    "nota": "Pa, pressão arterial"
+    "linha": "p = d × g × h",
+    "nota": "lei de Stevin"
    },
    {
-    "linha": "12240/(1,0 × 10³ × 10) = 1,224",
-    "nota": "m de soro"
+    "linha": "p = 13,6 × 10³ × 10 × 0,09 = 12 240 Pa",
+    "nota": "pressão da artéria"
    },
    {
-    "linha": "1,224 − 0,50 = 0,724",
-    "nota": "m a subir"
+    "linha": "h = p/(d × g)",
+    "nota": "isola h"
+   },
+   {
+    "linha": "h = 12240/(1,0 × 10³ × 10) = 1,224 m",
+    "nota": "altura total da bolsa"
+   },
+   {
+    "linha": "1,224 − 0,50 = 0,724 m",
+    "nota": "quanto subir"
    },
    {
     "linha": "0,56 < 0,724 < 0,75",
-    "nota": "menor alternativa que basta"
+    "nota": "menor valor que basta"
    }
   ],
   "visual": null,
@@ -119,7 +121,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "fis-0055"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P707f333f": {
   "n": "36",

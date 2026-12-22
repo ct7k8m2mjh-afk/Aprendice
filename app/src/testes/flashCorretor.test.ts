@@ -2,7 +2,7 @@
  * Corretor dos flashcards de uma palavra (conferência do cartão aprovado com o conteúdo do PR #17, 16/12/2026).
  * Os cartões abaixo são cópias do essencial dos cartões reais do ramo flash-1palavra (app/conteudo-fonte/flash/<m>.json
  * e materias/<m>.json), fixos aqui para o teste não depender do conteúdo. Regra do dono: a resposta certa sem acento ou
- * com letra errada CONTA como certa, com o aviso ("Faltou o acento.", "Erro de digitação.") e a marca em vermelho, na
+ * com letra errada CONTA como certa, com o aviso ("Faltou o acento.", "Erro de digitação.") e a marca num tom da matéria, na
  * resposta certa (o verso); a grafia acentuada que o cartão declara certa não leva aviso; número e π valem pelo valor.
  */
 import { describe, expect, it } from 'vitest';

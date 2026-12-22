@@ -388,33 +388,33 @@
    "pista": "A distância ao centro dobrou. O que acontece com uma grandeza que depende de 1/r²?",
    "passos": [
     {
-     "faz": "Escreva a aceleração na órbita",
-     "conta": "G × M/(2R)² = G × M/(4R²)",
-     "porque": "Distância ao centro igual a 2R.",
+     "faz": "Escreva a gravidade em letras",
+     "conta": "g = G × M/R² | g_sat = G × M/(2R)²",
+     "porque": "É a força da gravitação, G × M × m/d², dividida pela massa m do corpo atraído. G é uma constante, M é a massa da Terra e d, a distância ao centro: R na superfície e, pelo enunciado, 2R na órbita.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Eleve 2R ao quadrado",
+     "conta": "g_sat = G × M/(4R²)",
+     "porque": "O quadrado vale para o 2 e para o R: (2R)² = 4R².",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com a superfície",
-     "conta": "G × M/(4R²) = (G × M/R²)/4 = g/4",
-     "porque": "g = G × M/R².",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "g/4 → alternativa A",
-     "porque": "Aceleração gravitacional sobre o satélite.",
+     "faz": "Troque G × M/R² por g",
+     "conta": "g_sat = (1/4) × (G × M/R²) → g_sat = g/4",
+     "porque": "G × M/R² é a gravidade g da superfície, do primeiro passo. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — g/4",
    "checagem": "Com g = 10 m/s²: a uma distância 2R do centro, a aceleração é 10/4 = 2,5 m/s². Não é zero: é ela que mantém o satélite em órbita.",
    "erradas": {
-    "B": "g/2 seria o resultado se a aceleração caísse com a distância, e não com o quadrado dela.",
-    "C": "g só vale na superfície; a 2R do centro a atração é mais fraca.",
+    "B": "Sai de dividir a aceleração por 2, como se ela caísse só com a distância. Ela cai com o quadrado da distância: 2² = 4, e o certo é g/4.",
+    "C": "Quem marca C trata g como um valor fixo, igual em qualquer lugar. Mas g é o valor na superfície (r = R); no dobro da distância ao centro a atração é mais fraca: g/4.",
     "D": "Quem marca D trata a aceleração como diretamente proporcional ao raio: raio 2 vezes maior, aceleração 2 vezes maior. Na gravitação a distância fica no denominador e ao quadrado: g/2² = g/4.",
-    "E": "4g inverte a relação: a aceleração é dividida por 4, não multiplicada."
+    "E": "Quem marca E lembra do quadrado (2² = 4), mas multiplica em vez de dividir. A distância fica no denominador: mais longe, aceleração menor, g/4."
    },
-   "armadilha": "Esquecer o quadrado e responder g/2.",
+   "armadilha": "A distância entra ao quadrado: quem divide só por 2 marca a B (g/2), mas dobrar a distância divide a aceleração por 2² = 4.",
    "alerta": "",
    "essencial": {
     "pede": "A aceleração gravitacional sobre o satélite em órbita de raio 2R.",
@@ -430,19 +430,19 @@
   ],
   "quadro": [
    {
-    "linha": "g(órbita) = G × M/(2R)²",
-    "nota": "r = 2R"
+    "linha": "g = G × M/R²",
+    "nota": "na superfície"
    },
    {
-    "linha": "g(órbita) = G × M/(4R²)",
-    "nota": "eleva ao quadrado"
+    "linha": "g_sat = G × M/(2R)²",
+    "nota": "na órbita"
    },
    {
-    "linha": "g(órbita) = (G × M/R²)/4",
-    "nota": "separa o 4"
+    "linha": "g_sat = G × M/(4R²)",
+    "nota": "2² = 4"
    },
    {
-    "linha": "g(órbita) = g/4",
+    "linha": "g_sat = g/4",
     "nota": "G × M/R² = g"
    }
   ],
@@ -456,7 +456,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P36e40b31": {
   "n": "60",
@@ -1295,27 +1298,21 @@
    "pista": "Calcule a quantidade de movimento antes do choque e lembre qual massa se move depois.",
    "passos": [
     {
-     "faz": "Calcule a quantidade de movimento antes",
-     "conta": "Q = 2 × 15 + 3 × 0 → Q = 30 kg·m/s",
-     "porque": "Só a caixa de 2 kg se move; a de 3 kg está em repouso.",
-     "tipo": "calcular"
+     "faz": "Conserve a quantidade de movimento",
+     "conta": "m1 × v1 + m2 × v2 = (m1 + m2) × Vf",
+     "porque": "Quantidade de movimento é massa vezes velocidade. Sem atrito, as caixas só trocam forças entre si, e o total não muda. Depois do choque elas ficam grudadas: uma massa só, com velocidade Vf.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Iguale à do conjunto depois",
-     "conta": "30 = (2 + 3) × Vf → 30 = 5 × Vf",
-     "porque": "As caixas ficam aderidas e se movem juntas, com 5 kg.",
+     "faz": "Substitua os valores",
+     "conta": "2 × 15 + 3 × 0 = (2 + 3) × Vf → 30 = 5 × Vf",
+     "porque": "A caixa de 2 kg vem a 15 m/s; a de 3 kg está parada (velocidade 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Isole Vf",
-     "conta": "5 × Vf = 30 → Vf = 30/5 → Vf = 6 m/s",
-     "porque": "O 5 que multiplica Vf passa para o outro lado dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "Vf = 6,0 m/s",
-     "porque": "É a velocidade comum do conjunto.",
+     "conta": "Vf = 30/5 → Vf = 6 m/s",
+     "porque": "O 5 multiplica Vf e passa dividindo. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1323,11 +1320,11 @@
    "checagem": "Substitua: 5 × 6 = 30 kg·m/s depois, igual aos 2 × 15 = 30 kg·m/s antes. E 6 m/s fica abaixo de 15 m/s, como esperado quando a massa em movimento aumenta.",
    "erradas": {
     "B": "Sai de dividir a velocidade pela metade, como se as massas fossem iguais: 15/2 = 7,5 m/s. As massas são 2 kg e 3 kg.",
-    "C": "8,0 m/s não confere: daria 5 × 8 = 40 kg·m/s depois, mais que os 30 kg·m/s de antes.",
+    "C": "Não confere: 5 × 8 = 40 kg·m/s depois, mais que os 30 de antes. Fica acima até da metade de 15 (7,5 m/s), que só valeria se as massas fossem iguais; aqui a caixa parada é a mais pesada.",
     "D": "Sai de dividir a velocidade pela massa total, sem multiplicar pela massa da caixa que se move: 15/5 = 3 m/s.",
     "E": "Quem marca E acha que, ao grudarem, as caixas param, porque a colisão perde energia. Perde energia cinética, mas a quantidade de movimento se conserva: 30 kg·m/s antes e depois."
    },
-   "armadilha": "Esquecer de multiplicar pela massa da caixa que se move (15/5 = 3 m/s) ou dividir pela metade como se as massas fossem iguais.",
+   "armadilha": "Dividir 15 por 2, como se as massas fossem iguais, leva à alternativa B. As massas são 2 kg e 3 kg: 30/5 = 6 m/s.",
    "alerta": "",
    "essencial": {
     "pede": "a velocidade do conjunto depois que as caixas ficam aderidas",
@@ -1344,15 +1341,19 @@
   "quadro": [
    {
     "linha": "2 × 15 + 3 × 0 = (2 + 3) × Vf",
-    "nota": "Q antes = Q depois"
+    "nota": "antes = depois"
    },
    {
     "linha": "30 = 5 × Vf",
-    "nota": "somar as massas"
+    "nota": "soma as massas"
    },
    {
-    "linha": "Vf = 30/5 = 6 m/s",
+    "linha": "Vf = 30/5",
     "nota": "o 5 passa dividindo"
+   },
+   {
+    "linha": "Vf = 6 m/s",
+    "nota": "velocidade do conjunto"
    }
   ],
   "visual": null,
@@ -1365,7 +1366,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P24c4b7aa": {
   "n": "61",

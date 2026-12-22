@@ -801,37 +801,43 @@
    "passos": [
     {
      "faz": "Localize as duas posições",
-     "conta": "início: r = R | fim: r = R + R = 2R",
-     "porque": "O texto fala em atingir “uma altura R acima da superfície da Terra, que tem raio R”: a altura soma-se ao raio.",
+     "conta": "início: r = R | fim: r = R + R → fim: r = 2R",
+     "porque": "r é a distância ao centro da Terra. Na superfície, vale o raio R; o enunciado dá uma altura também igual a R, que se soma ao raio.",
      "tipo": "localizar"
     },
     {
-     "faz": "Monte a variação da energia potencial",
-     "conta": "ΔEp = −G·M·m/(2R) − (−G·M·m/R) → ΔEp = G·M·m/R − G·M·m/(2R) = G·M·m/(2R)",
-     "porque": "Valor final menos inicial; o sinal de menos do inicial vira mais, e 1/R − 1/(2R) = 1/(2R).",
+     "faz": "Escreva a energia potencial",
+     "conta": "Ep = −G × M × m/r",
+     "porque": "mgh só serve quando g quase não muda, e aqui g cai muito na subida. Esta é a energia da gravitação: G é constante, M é a massa da Terra. O zero fica muito longe da Terra; mais perto, a energia é menor que zero: daí o menos.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Faça final menos inicial",
+     "conta": "ΔEp = −G × M × m/(2R) − (−G × M × m/R) → ΔEp = (2 × G × M × m)/(2R) − (G × M × m)/(2R) → ΔEp = (G × M × m)/(2R)",
+     "porque": "Variação (Δ) é o valor final (r = 2R) menos o inicial (r = R). Menos com menos dá mais. Multiplicando em cima e embaixo por 2, a segunda fração fica com o mesmo denominador 2R.",
      "tipo": "calcular"
     },
     {
-     "faz": "Troque G·M por g·R²",
-     "conta": "ΔEp = (g·R²·m)/(2R) → ΔEp = R·g·m/2",
-     "porque": "A questão dá a gravidade na superfície, g = G·M/R²; um R do R² cancela com o R de baixo.",
+     "faz": "Troque G × M pelo que a questão dá",
+     "conta": "m × g = G × M × m/R² → g = G × M/R² → G × M = g × R²",
+     "porque": "As alternativas usam g, não G nem M. Na superfície, o peso m × g é a força da gravitação; o m cancela, e o R² passa multiplicando.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "ΔEp = Rgm/2 → alternativa A",
-     "porque": "A variação é positiva porque a pessoa se afasta da Terra e ganha energia potencial.",
+     "faz": "Substitua e simplifique",
+     "conta": "ΔEp = (g × R² × m)/(2R) → ΔEp = Rgm/2",
+     "porque": "Um R de cima cancela com o R de baixo. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — Rgm/2.",
    "checagem": "Confira pelos limites: se g ficasse constante na subida, a variação seria m·g·R; como a gravidade enfraquece com a altura (vale g/4 em r = 2R), a variação real tem de ficar entre m·(g/4)·R e m·g·R. Rgm/2 está nessa faixa; 2Rgm e 4Rgm passam do teto, e Rgm/4 fica no piso, que só valeria se g já fosse g/4 desde a superfície.",
    "erradas": {
-    "B": "Sai de usar mgh com a gravidade lá em cima: em r = 2R, g vale g/4, e m·(g/4)·R = Rgm/4. Mas a gravidade só chega a g/4 no fim da subida.",
+    "B": "Sai de usar mgh com a gravidade lá em cima: em r = 2R, g vale g/4, e m × (g/4) × R = Rgm/4. Mas a gravidade só chega a g/4 no fim da subida.",
     "C": "Sai de usar mgh com h = 2R, a distância final ao centro, no lugar da altura subida R; e mgh nem vale com g variando tanto.",
-    "D": "Não confere: 4Rgm é quatro vezes m·g·R, o que se teria com g constante; como a gravidade só diminui com a altura, a variação tem de ser menor que m·g·R."
+    "D": "4Rgm sai de achar que a gravidade fica 4 vezes maior no dobro da distância, em vez de 4 vezes menor: m × (4g) × R. A gravidade diminui na subida, então a variação é menor que m × g × R."
    },
-   "armadilha": "Com altura do tamanho do raio da Terra, mgh não serve: a gravidade enfraquece na subida e é preciso usar Ep = −GMm/r.",
+   "armadilha": "Usar mgh numa subida do tamanho do raio da Terra: com h = 2R sai a C (2Rgm), e com o g lá de cima, g/4, sai a B (Rgm/4). Como g muda na subida, use Ep = −G × M × m/r.",
    "alerta": "",
    "essencial": {
     "pede": "A variação da energia potencial de uma pessoa de massa m que sobe da superfície até a altura R.",
@@ -847,20 +853,28 @@
   ],
   "quadro": [
    {
-    "linha": "r inicial = R; r final = 2R",
-    "nota": "posições medidas do centro"
+    "linha": "Ep = −G × M × m/r",
+    "nota": "r até o centro"
    },
    {
-    "linha": "ΔEp = −GMm/(2R) − (−GMm/R)",
+    "linha": "ΔEp = −G × M × m/(2R) − (−G × M × m/R)",
     "nota": "final menos inicial"
    },
    {
-    "linha": "ΔEp = GMm/(2R)",
-    "nota": "1/R − 1/(2R) = 1/(2R)"
+    "linha": "ΔEp = (G × M × m)/(2R)",
+    "nota": "subtrai"
    },
    {
-    "linha": "ΔEp = (gR²m)/(2R) = Rgm/2",
-    "nota": "GM = gR², um R cancela"
+    "linha": "G × M = g × R²",
+    "nota": "gravidade na superfície"
+   },
+   {
+    "linha": "ΔEp = (g × R² × m)/(2R)",
+    "nota": "troca G × M"
+   },
+   {
+    "linha": "ΔEp = Rgm/2",
+    "nota": "um R cancela"
    }
   ],
   "visual": null,
@@ -873,7 +887,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P06332372": {
   "n": "62",

@@ -344,27 +344,21 @@
    "pista": "Se entra a energia E na caldeira, quanto sai dela? E quanto disso sai da turbina?",
    "passos": [
     {
-     "faz": "Acompanhe a energia na caldeira",
-     "conta": "entra E → sai ηC × E",
-     "porque": "A caldeira aproveita a fração ηC.",
+     "faz": "Escreva o que é rendimento",
+     "conta": "η = E(sai)/E(entra) → E(sai) = η × E(entra)",
+     "porque": "Rendimento (η) é a fração da energia que entra e é aproveitada. Por isso a energia que sai é η vezes a que entra.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Siga a energia etapa por etapa",
+     "conta": "caldeira: sai ηC × E | turbina: sai ηT × ηC × E | gerador: sai ηG × ηT × ηC × E",
+     "porque": "Chame de E a energia que entra na caldeira. Cada etapa recebe só o que a anterior entregou, como mostra o esquema.",
      "tipo": "calcular"
     },
     {
-     "faz": "Acompanhe na turbina e no gerador",
-     "conta": "turbina: ηT × ηC × E → gerador: ηG × ηT × ηC × E",
-     "porque": "Cada etapa aproveita uma fração do que recebeu.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Divida a saída pela entrada",
-     "conta": "ηP = (ηC × ηT × ηG × E)/E = ηC × ηT × ηG",
-     "porque": "Definição de rendimento.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "ηP = ηC · ηT · ηG → alternativa D",
-     "porque": "O rendimento total é o produto.",
+     "faz": "Divida o que sai pelo que entra",
+     "conta": "ηP = (ηC × ηT × ηG × E)/E → ηP = ηC × ηT × ηG",
+     "porque": "O rendimento total usa a mesma definição: a energia que sai do gerador sobre a que entrou na caldeira. O E cancela. Na prova, o ponto (·) é o sinal de vezes: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -373,10 +367,10 @@
    "erradas": {
     "A": "Quem marca A tira a média dos rendimentos, como se cada etapa valesse um terço. Mas cada etapa aproveita só parte do que a anterior entregou: com 0,9, 0,5 e 0,8, sobra 0,9 × 0,5 × 0,8 = 0,36, não 2,2/3 ≈ 0,73.",
     "B": "Quem marca B soma os rendimentos e ainda multiplica pelo número de etapas, como se mais etapas trouxessem mais energia. Cada etapa perde parte do que recebe; com 0,9, 0,5 e 0,8, o resultado chega a 6,6, acima de 1.",
-    "C": "Quem marca C acerta o produto, mas divide por 3 por reflexo de média, como se fosse preciso repartir entre as etapas. O produto já é a fração final da energia que sai: ηP = ηC · ηT · ηG.",
+    "C": "Sai de achar o produto certo e ainda dividir por 3, como numa média. O produto já é a fração final da energia que sai: ηP = ηC × ηT × ηG.",
     "E": "Quem marca E soma os rendimentos como se cada etapa acrescentasse energia. Cada etapa perde parte do que recebe, e as frações que sobram se multiplicam. Com 0,9, 0,5 e 0,8, a soma chega a 2,2, mais que 100%."
    },
-   "armadilha": "Somar ou tirar a média dos rendimentos: em etapas em sequência, os rendimentos se multiplicam.",
+   "armadilha": "Somar os rendimentos (E) ou tirar a média deles (A). Cada etapa aproveita uma fração do que recebeu: fração de fração é multiplicação.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão do rendimento total do processo.",
@@ -392,24 +386,32 @@
   ],
   "quadro": [
    {
-    "linha": "E(caldeira) = ηC × E",
-    "nota": "caldeira aproveita ηC"
+    "linha": "η = E(sai)/E(entra)",
+    "nota": "definição"
    },
    {
-    "linha": "E(turbina) = ηT × ηC × E",
-    "nota": "turbina aproveita ηT"
+    "linha": "E(sai) = η × E(entra)",
+    "nota": "isola a energia que sai"
    },
    {
-    "linha": "E(gerador) = ηG × ηT × ηC × E",
-    "nota": "gerador aproveita ηG"
+    "linha": "caldeira: sai ηC × E",
+    "nota": "recebe E"
+   },
+   {
+    "linha": "turbina: sai ηT × ηC × E",
+    "nota": "recebe o que saiu da caldeira"
+   },
+   {
+    "linha": "gerador: sai ηG × ηT × ηC × E",
+    "nota": "recebe o que saiu da turbina"
    },
    {
     "linha": "ηP = (ηC × ηT × ηG × E)/E",
-    "nota": "saída pela entrada"
+    "nota": "saída final sobre E"
    },
    {
-    "linha": "ηP = ηC · ηT · ηG",
-    "nota": "cancela E"
+    "linha": "ηP = ηC × ηT × ηG",
+    "nota": "E cancela"
    }
   ],
   "visual": null,
@@ -422,7 +424,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0015"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P2e3fd58f": {
   "n": "21",
@@ -544,33 +550,33 @@
    "pista": "O período de um satélite depende da massa dele ou da distância ao planeta?",
    "passos": [
     {
+     "faz": "Escolha a lei que liga período e distância",
+     "conta": "T²/R³ = constante",
+     "porque": "3ª lei de Kepler: para todos os corpos que giram em torno do mesmo astro (aqui, Júpiter), T²/R³ dá o mesmo valor. T é o período, tempo de uma volta; R, a distância até Júpiter. T maior exige R maior.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Descarte as alternativas sobre massa",
-     "conta": "período não depende da massa do satélite",
-     "porque": "Caem A, D e E.",
+     "conta": "a massa do satélite não entra em T²/R³",
+     "porque": "A constante depende só da massa de Júpiter. Com os períodos não dá para saber a massa de nenhum satélite: caem A, D e E.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ordene pelos períodos",
-     "conta": "Io: 1,8 | Europa: 3,6 | Ganimedes: 7,2 | Calisto: 16,7 dias",
-     "porque": "Maior período, maior distância.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Calisto é o mais distante → alternativa C",
-     "porque": "Tem o maior período.",
+     "faz": "Ordene os períodos da tabela",
+     "conta": "1,8 < 3,6 < 7,2 < 16,7 dias",
+     "porque": "Na ordem: Io, Europa, Ganimedes e Calisto. As distâncias a Júpiter seguem a mesma ordem. Io é o mais próximo, e a B cai; Calisto, com 16,7 dias, é o mais distante: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — Calisto é o mais distante de Júpiter.",
    "checagem": "Pela outra ponta: Io tem o menor período (1,8 dia), logo é o mais próximo de Júpiter, o que descarta a B.",
    "erradas": {
-    "A": "O período não informa a massa do satélite; o período de Ganimedes ser o quádruplo do de Io não diz nada sobre as massas.",
-    "B": "Io tem o menor período: é o mais próximo de Júpiter, não o mais distante.",
-    "D": "O período não informa a massa do satélite.",
-    "E": "O período não informa a massa; o período de Ganimedes ser o dobro do de Europa não diz nada sobre as massas."
+    "A": "Quem marca A lê a tabela como se período medisse massa. Além disso, 7,2/1,8 = 4, e não 2. O período depende da distância a Júpiter, não da massa do satélite.",
+    "B": "Quem marca B pensa que o mais distante dá a volta em menos tempo. É o contrário: pela 3ª lei, menor período é menor distância. Io, com 1,8 dia, é o mais próximo.",
+    "D": "Quem marca D liga o menor período (1,8 dia) à maior massa, como se o mais pesado girasse mais rápido. A massa do satélite não entra na 3ª lei.",
+    "E": "Quem marca E vê que 7,2 é o dobro de 3,6 e passa essa razão para as massas. O dobro é do período; a tabela não informa massa."
    },
-   "armadilha": "Ler a proporção entre os períodos como proporção entre as massas.",
+   "armadilha": "Ganimedes tem o dobro do período de Europa (7,2 e 3,6 dias), e isso puxa para a alternativa E. Período fala de distância, não de massa.",
    "alerta": "",
    "essencial": {
     "pede": "O que se conclui dos períodos dos quatro satélites.",
@@ -590,20 +596,8 @@
     "nota": "3ª lei de Kepler"
    },
    {
-    "linha": "T independe de m(satélite)",
-    "nota": "descarta A, D e E"
-   },
-   {
     "linha": "1,8 < 3,6 < 7,2 < 16,7 dias",
-    "nota": "ordena os períodos"
-   },
-   {
-    "linha": "T maior → R maior",
-    "nota": "mais longe, mais lento"
-   },
-   {
-    "linha": "R(Calisto) é o maior",
-    "nota": "maior período"
+    "nota": "Calisto: maior T, maior R"
    }
   ],
   "visual": null,
@@ -616,7 +610,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7f8891a0": {
   "n": "19",
@@ -645,32 +642,32 @@
    "passos": [
     {
      "faz": "Leia a descrição",
-     "conta": "gravidade tão intensa que nada escapa, nem a luz",
-     "porque": "É a definição de buraco negro.",
+     "conta": "núcleo com mais de 3 massas do Sol | gravidade tão forte que nem a luz escapa",
+     "porque": "O enunciado descreve o que sobra depois da explosão de uma estrela muito grande. Com tanta massa, nada segura o núcleo: ele se contrai sem parar.",
      "tipo": "localizar"
     },
     {
-     "faz": "Descarte as demais",
-     "conta": "supernova é a explosão | estrela de nêutrons e anã branca emitem luz | anã marrom é um astro que não chegou a ser estrela",
-     "porque": "Nenhuma prende a luz.",
-     "tipo": "eliminar"
+     "faz": "Dê o nome",
+     "conta": "região de onde nem a luz sai: buraco negro",
+     "porque": "Se a luz não sai, a região não brilha: por isso \"negro\". É a alternativa E.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Conclua",
-     "conta": "buraco negro → alternativa E",
-     "porque": "Núcleo com mais de 3 massas solares.",
-     "tipo": "concluir"
+     "faz": "Confira as outras",
+     "conta": "supernova: a explosão | estrela de nêutrons e anã branca: restos que ainda emitem luz | anã marrom: nem chegou a ser estrela",
+     "porque": "A estrela de nêutrons sobra de núcleos menores, comprimidos até virar nêutrons. A anã branca é o fim de estrelas como o Sol. Nenhuma prende a luz.",
+     "tipo": "eliminar"
     }
    ],
    "resposta": "Alternativa E — buraco negro.",
    "checagem": "Pelo nome: 'negro' porque não emite nem deixa sair luz; 'buraco' porque o que entra não volta.",
    "erradas": {
-    "A": "A estrela de nêutrons é o resto de núcleos com massa abaixo desse limite; é muito densa, mas a luz escapa dela.",
-    "B": "Supernova é a explosão da estrela, não a região que sobra depois.",
-    "C": "Anã branca é o estágio final de estrelas de massa pequena, como o Sol; ela brilha.",
-    "D": "Anã marrom é um astro com massa insuficiente para sustentar a fusão do hidrogênio; não é resto de explosão."
+    "A": "Quem marca A lembra que estrela de nêutrons também é um núcleo muito denso que sobra da explosão. Mas ela vem de núcleos com menos de cerca de 3 massas do Sol, e a luz consegue sair dela.",
+    "B": "Quem marca B para na palavra \"explodem\". Supernova é a explosão; a pergunta é a região formada pelo núcleo que sobra depois dela.",
+    "C": "Quem marca C lembra que a anã branca é um resto de estrela. Ela é o fim de estrelas de massa pequena, como o Sol, e brilha; aqui a estrela é de grande massa.",
+    "D": "Quem marca D associa \"marrom\" a algo escuro. Anã marrom é um astro que não juntou massa para funcionar como estrela; não sobra de explosão nem prende a luz."
    },
-   "armadilha": "Confundir a explosão (supernova) com o que sobra dela.",
+   "armadilha": "A palavra \"explodem\" puxa para supernova, a B. Ela é a explosão; a pergunta é o que o núcleo forma depois.",
    "alerta": "",
    "essencial": {
     "pede": "O nome da região de onde nem a luz escapa.",
@@ -686,24 +683,8 @@
   ],
   "quadro": [
    {
-    "linha": "m(núcleo) > 3 × M(Sol)",
-    "nota": "núcleo que resta"
-   },
-   {
-    "linha": "luz presa → buraco negro",
-    "nota": "definição"
-   },
-   {
-    "linha": "estrela de nêutrons, anã branca: emitem luz",
-    "nota": "descarta A e C"
-   },
-   {
-    "linha": "supernova = explosão",
-    "nota": "descarta B"
-   },
-   {
-    "linha": "anã marrom: não chegou a estrela",
-    "nota": "descarta D"
+    "linha": "região de onde nem a luz sai: buraco negro",
+    "nota": "sem luz: negro"
    }
   ],
   "visual": null,
@@ -716,7 +697,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5a8e1671": {
   "n": "16",

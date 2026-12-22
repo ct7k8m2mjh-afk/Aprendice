@@ -1261,39 +1261,45 @@
    "pista": "Escreva a velocidade do bloco em relação à cunha: ela tem a direção do plano inclinado.",
    "passos": [
     {
-     "faz": "Conserve a quantidade de movimento horizontal",
-     "conta": "m·vx + M·Vc = 0 → Vc = −m·vx/M",
-     "porque": "Não há força horizontal externa e o sistema parte do repouso; a cunha recua em sentido oposto ao do bloco.",
+     "faz": "Conserve o movimento horizontal",
+     "conta": "m × vx = M × Vc → Vc = (m × vx)/M",
+     "porque": "Quantidade de movimento é massa vezes velocidade. Sem atrito com o solo, nada empurra bloco + cunha na horizontal: o total continua zero. Vistos do solo, o bloco vai para a direita com vx, e a cunha recua para a esquerda com Vc.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use a direção da velocidade relativa",
-     "conta": "|vy|/(vx − Vc) = tan α",
-     "porque": "Em relação à cunha, o bloco desliza ao longo do plano, inclinado de α em relação à horizontal.",
+     "faz": "Olhe o bloco a partir da cunha",
+     "conta": "tan α = vy/(vx + Vc)",
+     "porque": "Tangente é a parte vertical dividida pela horizontal. O bloco fica sempre encostado na cunha: visto dela, desce ao longo do plano, inclinado de α. Como ela recua, ele se afasta na horizontal com vx + Vc; vy é a velocidade de descida.",
      "tipo": "localizar"
     },
     {
      "faz": "Substitua Vc",
-     "conta": "vx − Vc = vx + m·vx/M = vx·(1 + m/M) → |vy| = vx·(1 + m/M)·tan α",
-     "porque": "A velocidade relativa horizontal é maior que a absoluta, porque a cunha anda para trás.",
+     "conta": "vx + Vc = vx + (m × vx)/M → vx + Vc = vx × (1 + m/M)",
+     "porque": "Coloque vx em evidência: ele aparece nas duas parcelas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida pela componente horizontal",
-     "conta": "tan β = |vy|/vx = (1 + m/M)·tan α",
-     "porque": "β é o ângulo da velocidade do bloco com o eixo x, visto do solo.",
+     "faz": "Isole vy",
+     "conta": "vy = (vx + Vc) × tan α → vy = vx × (1 + m/M) × tan α",
+     "porque": "O que dividia passa multiplicando; depois se usa a soma do passo anterior.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a tangente pedida",
+     "conta": "tan β = vy/vx → tan β = (1 + m/M) × tan α",
+     "porque": "β é o ângulo da velocidade do bloco com o eixo x, vista do solo: vertical sobre horizontal. O vx se cancela. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — (1 + m/M)·tan α.",
    "checagem": "Caso extremo: se a cunha for muito pesada (M ≫ m), ela não se move e o bloco desce ao longo do plano, com tangente tan α; a fórmula dá (1 + 0)·tan α. Se m = M, a tangente dobra: 2·tan α.",
    "erradas": {
-    "A": "Não confere: com m ≫ M a cunha é empurrada sem resistência e o bloco cai quase na vertical (tangente enorme), mas M/(m + M)·tan α tende a zero.",
-    "C": "Sai de supor a cunha parada: tan α só vale quando M é muito maior que m; aqui a cunha recua.",
-    "D": "Não confere: teste m = 3M; o certo dá (1 + 3)·tan α = 4·tan α, e esta alternativa dá √4·tan α = 2·tan α.",
-    "E": "Não confere: teste m = 3M; o certo dá 4·tan α, e esta alternativa dá (1 + √3)·tan α ≈ 2,73·tan α."
+    "A": "É o inverso do fator certo: M/(m + M) = 1/(1 + m/M). Sai de achar que o recuo da cunha deixa a velocidade do bloco menos inclinada. O recuo diminui a parte horizontal: a inclinação aumenta.",
+    "C": "Sai de supor a cunha parada, com o bloco descendo na direção do plano. Sem atrito com o solo, a cunha recua, e vista do solo a velocidade do bloco fica mais inclinada que α.",
+    "D": "Não confere: a raiz só apareceria numa conta com v², como a de energia. Aqui se usa m × vx = M × Vc, sem quadrado: o fator é 1 + m/M, sem raiz.",
+    "E": "Sai de achar Vc = √(m/M) × vx, igualando energias cinéticas de bloco e cunha. O que é igual é a quantidade de movimento: Vc = (m/M) × vx, sem raiz."
    },
-   "armadilha": "A velocidade do bloco não tem a direção do plano: isso só vale em relação à cunha, que recua; vista do solo, ela é mais inclinada que α.",
+   "armadilha": "Achar que a velocidade do bloco segue o plano leva à alternativa C. Isso só vale vista da cunha, que recua; vista do solo, a velocidade é mais inclinada que α.",
    "alerta": "",
    "essencial": {
     "pede": "A tangente do ângulo da velocidade do bloco com a horizontal.",
@@ -1309,19 +1315,27 @@
   ],
   "quadro": [
    {
-    "linha": "m·vx + M·Vc = 0 → Vc = −m·vx/M",
-    "nota": "quantidade de movimento horizontal"
+    "linha": "m × vx = M × Vc",
+    "nota": "movimento horizontal total zero"
    },
    {
-    "linha": "|vy| = (vx − Vc)·tan α",
-    "nota": "relativa ao longo do plano"
+    "linha": "Vc = (m × vx)/M",
+    "nota": "isola Vc"
    },
    {
-    "linha": "|vy| = vx·(1 + m/M)·tan α",
+    "linha": "tan α = vy/(vx + Vc)",
+    "nota": "visto da cunha"
+   },
+   {
+    "linha": "vx + Vc = vx × (1 + m/M)",
     "nota": "substitui Vc"
    },
    {
-    "linha": "tan β = (1 + m/M)·tan α",
+    "linha": "vy = vx × (1 + m/M) × tan α",
+    "nota": "isola vy"
+   },
+   {
+    "linha": "tan β = (1 + m/M) × tan α",
     "nota": "divide por vx"
    }
   ],
@@ -1335,7 +1349,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pecbe72a5": {
   "n": "20",

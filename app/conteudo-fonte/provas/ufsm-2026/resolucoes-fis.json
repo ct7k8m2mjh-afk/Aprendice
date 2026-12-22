@@ -163,21 +163,27 @@
    "pista": "Pergunte qual é a área em que a prancha toca a folha: a da prancha ou a da folha?",
    "passos": [
     {
+     "faz": "Escreva a pressão",
+     "conta": "p = F/(A contato)",
+     "porque": "Pressão (p) é a força (F) dividida pela área em que os dois corpos se tocam.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Ache a força",
      "conta": "F = m × g",
-     "porque": "A prancha está apenas apoiada; a força sobre a folha é o peso dela.",
-     "tipo": "calcular"
+     "porque": "A prancha está só apoiada: ela aperta a folha com o próprio peso, massa vezes gravidade.",
+     "tipo": "localizar"
     },
     {
      "faz": "Ache a área de contato",
      "conta": "A contato = A/2",
-     "porque": "A prancha cobre a folha toda, então elas se tocam só na face da folha, de área A/2.",
+     "porque": "A prancha tem face A, mas a folha tem só A/2, e a prancha a cobre toda. Eles se tocam só onde há folha.",
      "tipo": "localizar"
     },
     {
-     "faz": "Divida",
-     "conta": "p = mg/(A/2) = 2mg/A",
-     "porque": "Dividir por A/2 é multiplicar por 2/A.",
+     "faz": "Substitua",
+     "conta": "p = (mg)/(A/2) → p = mg × (2/A) → p = (2mg)/A",
+     "porque": "Dividir por A/2 é multiplicar pela fração invertida, 2/A. A espessura h do papel e a densidade d da madeira não entram: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -185,11 +191,11 @@
    "checagem": "Pelas unidades: mg é força (N) e A é área (m²), então 2mg/A sai em N/m², unidade de pressão. B (mgh) sai em joule, e E (dgh/A) sai em Pa/m²: não são pressão.",
    "erradas": {
     "A": "Sai de aplicar a pressão de coluna (d × g × altura) com a espessura do papel; h não é a altura da prancha.",
-    "B": "mgh é energia potencial (joule), não pressão.",
+    "B": "Quem marca B reconhece mgh, fórmula conhecida, mas ela é a da energia potencial, em joule. Pressão é o peso mg dividido pela área de contato.",
     "C": "Sai de usar a área A da prancha; o contato é só na folha, de área A/2.",
     "E": "Não confere pela unidade: d × g × h já é pressão, e dividir por A dá Pa/m²."
    },
-   "armadilha": "Usar a área da prancha (A) em vez da área de contato com a folha (A/2).",
+   "armadilha": "Usar a área da prancha (A) e marcar a C, mg/A. A prancha só toca a folha, que tem área A/2.",
    "alerta": "",
    "essencial": {
     "pede": "A pressão da prancha de massa m sobre a folha de área A/2.",
@@ -205,7 +211,7 @@
   ],
   "quadro": [
    {
-    "linha": "F = mg",
+    "linha": "F = m × g",
     "nota": "peso da prancha"
    },
    {
@@ -213,7 +219,15 @@
     "nota": "face da folha"
    },
    {
-    "linha": "p = mg/(A/2) = 2mg/A",
+    "linha": "p = (mg)/(A/2)",
+    "nota": "peso sobre área de contato"
+   },
+   {
+    "linha": "p = mg × (2/A)",
+    "nota": "inverte a fração"
+   },
+   {
+    "linha": "p = (2mg)/A",
     "nota": "pressão"
    }
   ],
@@ -227,7 +241,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0055"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5ee060ad": {
   "n": "59",
@@ -383,38 +400,38 @@
    "passos": [
     {
      "faz": "Julgue a primeira",
-     "conta": "elipse com o centro do Sol num foco → V",
-     "porque": "É a primeira lei de Kepler.",
+     "conta": "elipse com o Sol num foco: V",
+     "porque": "1ª lei de Kepler: a órbita é uma elipse e o Sol ocupa um dos focos, um ponto fora do centro. A afirmativa diz exatamente isso (o \"centro\" ali é o do Sol).",
      "tipo": "comparar"
     },
     {
      "faz": "Julgue a segunda",
-     "conta": "áreas iguais em tempos iguais → v_periélio > v_afélio → F",
-     "porque": "A lei das áreas está certa, mas a conclusão está invertida: perto do Sol o planeta é mais rápido.",
+     "conta": "v no periélio > v no afélio: F",
+     "porque": "Periélio é o ponto mais perto do Sol; afélio, o mais longe. A área varrida é como uma fatia de pizza: perto do Sol ela é curta e, para ter a mesma área, precisa ser mais larga. O arco é maior no mesmo tempo: a conclusão da afirmativa está invertida.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Julgue a terceira",
-     "conta": "T² ∝ R³ → R × 4 dá T × 4^(3/2) = T × 8 → F",
-     "porque": "Se fosse linear, quadruplicar a distância quadruplicaria o período; pela terceira lei, ele fica 8 vezes maior.",
-     "tipo": "eliminar"
+     "faz": "Teste a terceira com um raio 4 vezes maior",
+     "conta": "(T2/T1)² = (R2/R1)³ → (T2/T1)² = 4³ → (T2/T1)² = 64 → T2/T1 = 8",
+     "porque": "3ª lei: o quadrado do período (T) é proporcional ao cubo da distância média (R). Aumentar linearmente seria distância 4 vezes, período 4 vezes. Pela lei, dá 8 vezes: é falsa.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
+     "faz": "Monte a sequência",
      "conta": "V – F – F",
-     "porque": "Alternativa E.",
+     "porque": "Primeira verdadeira, segunda e terceira falsas: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — V – F – F.",
    "checagem": "Teste a terceira com Júpiter, a cerca de 5,2 UA do Sol: 5,2^(3/2) ≈ 11,9 anos, que é o período real dele, e não 5,2 anos, como daria uma relação linear.",
    "erradas": {
-    "A": "Marca a terceira como verdadeira, mas o período cresce com R^(3/2), não linearmente.",
-    "B": "Marca a segunda como verdadeira, mas a velocidade no periélio é maior, não menor, que no afélio.",
-    "C": "Marca a primeira como falsa, e ela é a primeira lei de Kepler; marca a terceira como verdadeira, e ela contraria a terceira lei.",
-    "D": "Marca a primeira como falsa e a segunda como verdadeira; é o contrário: a primeira está certa e a segunda inverte as velocidades."
+    "A": "Quem marca A lê \"o período aumenta com a distância\" e não repara em \"linearmente\". O período cresce mais que na proporção: distância 4 vezes maior dá período 8 vezes maior.",
+    "B": "Quem marca B aceita a segunda porque a lei das áreas está bem escrita. O erro está no fim: no periélio, perto do Sol, a velocidade é maior, não menor.",
+    "C": "Quem marca C lê \"cujo centro\" como centro da elipse e julga a primeira falsa. O texto fala do centro do Sol, que fica num foco. E a terceira é falsa: o aumento não é linear.",
+    "D": "Quem marca D julga a primeira falsa, lendo \"centro\" como o da elipse, e aceita a segunda por causa da lei das áreas. A primeira é a 1ª lei; a segunda inverte as velocidades."
    },
-   "armadilha": "Concordar com a segunda afirmativa porque a lei das áreas está bem enunciada: a conclusão sobre as velocidades vem invertida.",
+   "armadilha": "A segunda começa com a lei das áreas certa e termina com a conclusão invertida. Quem não lê até o fim marca V e cai na alternativa B.",
    "alerta": "A terceira afirmativa diz \"período de rotação\"; em torno do Sol, o termo adequado é período de revolução (translação). O sentido fica claro pelo contexto.",
    "essencial": {
     "pede": "Julgar três afirmativas sobre as leis de Kepler.",
@@ -430,20 +447,24 @@
   ],
   "quadro": [
    {
-    "linha": "1ª: elipse, Sol no foco → V",
+    "linha": "elipse com o Sol num foco: V",
     "nota": "1ª lei"
    },
    {
-    "linha": "2ª: v_periélio > v_afélio → F",
+    "linha": "v no periélio > v no afélio: F",
     "nota": "conclusão invertida"
    },
    {
-    "linha": "3ª: T ∝ R^(3/2) → F",
-    "nota": "não é linear"
+    "linha": "(T2/T1)² = (R2/R1)³",
+    "nota": "3ª lei"
+   },
+   {
+    "linha": "T2/T1 = 8",
+    "nota": "não é linear: F"
    },
    {
     "linha": "V – F – F",
-    "nota": "alternativa E"
+    "nota": "sequência"
    }
   ],
   "visual": null,
@@ -456,7 +477,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0054"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P38a82074": {
   "n": "56",
@@ -1172,45 +1197,45 @@
    "pista": "Faça uma conta por afirmativa; na II, compare energias, não velocidades.",
    "passos": [
     {
-     "faz": "Teste I: velocidade sem frenagem",
-     "conta": "v = √(2·10·5) = √100 = 10 m/s",
-     "porque": "Sem atritos, toda a energia potencial vira cinética. I está correta.",
+     "faz": "Teste a I: sem frenagem",
+     "conta": "m × g × h = (m × v²)/2 → v = √(2 × g × h) → v = √(2 × 10 × 5) → v = 10 m/s",
+     "porque": "Num sistema conservativo, a energia da altura (m × g × h) vira toda energia de movimento ((m × v²)/2). A massa cancela. A altura, 5 m, e g = 10 m/s² vêm do enunciado. I correta.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste II: fração de energia que sobra",
-     "conta": "E_ini = 60·10·5 = 3 000 J | E_fim = 60·1²/2 = 30 J → 30/3000 = 1 %",
-     "porque": "Tomando o solo como referência, a energia final é só cinética; sobra 1 %, não 10 %. II está errada.",
+     "faz": "Teste a II: energia no começo e no fim",
+     "conta": "E_inicial = m × g × h → E_inicial = 60 × 10 × 5 → E_inicial = 3 000 J | E_final = (m × v²)/2 → E_final = (60 × 1²)/2 → E_final = 30 J",
+     "porque": "Energia mecânica é a da altura somada à do movimento. No começo ela está parada a 5 m: só energia da altura. No solo, só energia de movimento, com 1 m/s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste III: impulso da resultante",
-     "conta": "I = 60·(1 − 0) = 60 kg·m/s",
-     "porque": "O impulso da força resultante é a variação da quantidade de movimento. III está correta.",
+     "faz": "Compare as energias",
+     "conta": "E_final/E_inicial = 30/3 000 → E_final/E_inicial = 0,01",
+     "porque": "0,01 é 1%, e não 10%. II errada.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Teste a III: impulso",
+     "conta": "Imp = m × Δv → Imp = 60 × (1 − 0) → Imp = 60 kg·m/s",
+     "porque": "O impulso (Imp) da resultante é massa vezes variação da velocidade. Ela parte do repouso e chega a 1 m/s. III correta.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste IV: força resultante média",
-     "conta": "F = 60/5 = 12 N",
-     "porque": "Força média é impulso dividido pelo tempo da descida. IV está correta.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Junte as corretas",
-     "conta": "corretas: I, III e IV",
-     "porque": "Só a II falhou.",
+     "faz": "Teste a IV: força média",
+     "conta": "F = Imp/Δt → F = 60/5 → F = 12 N",
+     "porque": "Força média é impulso dividido pelo tempo, os 5 s da descida. IV correta: ficam I, III e IV, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — apenas I, III e IV.",
    "checagem": "Confira a IV pela cinemática: aceleração média = (1 − 0)/5 = 0,2 m/s², e 60 kg × 0,2 m/s² = 12 N.",
    "erradas": {
-    "A": "Marca só a II, que é a única falsa: sobra 1 % da energia (30 J de 3 000 J).",
-    "B": "Exclui a IV, que está certa: (60 kg·m/s)/(5 s) = 12 N.",
-    "C": "Inclui a II, falsa, e exclui I e III, que estão certas.",
+    "A": "Quem marca A compara velocidades (1 m/s é 10% de 10 m/s) e aceita a II. Energia depende de v²: sobram 30 J de 3 000 J, 1%. E as contas confirmam I, III e IV.",
+    "B": "Quem marca B estranha os 12 N porque o peso é 600 N. Mas a resultante é o peso menos a força da corda, e por isso é pequena: 60/5 = 12 N. A IV está certa.",
+    "C": "Quem marca C aceita a II comparando velocidades (1/10); a energia vai com v², e sobra 1%. A I também vale: sem frenagem, v = √(2 × 10 × 5) = 10 m/s. E a III: 60 × 1 = 60 kg·m/s.",
     "E": "Inclui a II: os 10 % saem de comparar velocidades (1/10), mas a energia cinética vai com v², e (1/10)² = 1 %."
    },
-   "armadilha": "Velocidade final 10 vezes menor não é 10 % da energia: a energia cinética depende de v², então sobra 1 %.",
+   "armadilha": "A velocidade final é 10% de 10 m/s, e aceitar por isso a II leva à alternativa E. A energia depende de v²: (1/10)² = 1/100, ou seja, sobra 1%.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre a descida no rapel estão corretas.",
@@ -1226,19 +1251,19 @@
   ],
   "quadro": [
    {
-    "linha": "v = √(2·10·5) = 10 m/s",
+    "linha": "v = 10 m/s",
     "nota": "I correta"
    },
    {
-    "linha": "30/3000 = 1 %",
-    "nota": "II falsa"
+    "linha": "E_final/E_inicial = 0,01",
+    "nota": "II errada: 1%"
    },
    {
-    "linha": "I = 60·(1 − 0) = 60 kg·m/s",
+    "linha": "Imp = 60 kg·m/s",
     "nota": "III correta"
    },
    {
-    "linha": "F = 60/5 = 12 N",
+    "linha": "F = 12 N",
     "nota": "IV correta"
    }
   ],
@@ -1254,6 +1279,8 @@
    "lote": "fis-0073"
   },
   "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
    "2026-11-23"
   ]
  }

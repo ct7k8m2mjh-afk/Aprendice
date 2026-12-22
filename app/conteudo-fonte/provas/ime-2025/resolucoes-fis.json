@@ -976,39 +976,45 @@
    "pista": "Descubra os pontos da elipse mais perto e mais longe de (C, 0).",
    "passos": [
     {
-     "faz": "Reconheça a elipse e o foco",
-     "conta": "x²/A² + y²/B² = 1 | planeta em (C, 0), C = √(A² − B²)",
-     "porque": "Elevando x/A = cos(ωt) e y/B = sen(ωt) ao quadrado e somando, sai a elipse; o ponto (C, 0) é o seu foco.",
+     "faz": "Reconheça a órbita",
+     "conta": "x/A = cos(ωt) | y/B = sen(ωt) | x²/A² + y²/B² = 1",
+     "porque": "cos² + sen² = 1, e a soma dos quadrados dá a equação de uma elipse (círculo achatado) de semieixos A, na horizontal, e B. O planeta está em (C, 0): é o foco da elipse, a uma distância C do centro.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache as distâncias extremas",
-     "conta": "r_min = A − C (em x = A) | r_máx = A + C (em x = −A)",
-     "porque": "Os extremos do eixo maior são o ponto mais próximo e o mais distante do foco.",
+     "faz": "Ache a menor e a maior distância",
+     "conta": "r_min = A − C | r_max = A + C",
+     "porque": "Numa elipse, com o planeta no foco, os pontos mais perto e mais longe dele são as duas pontas do eixo maior: x = A e x = −A. O planeta está em x = C: da ponta x = A são A − C; da outra, A + C.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a energia e subtraia",
+     "conta": "U = −G × M × m/r | ΔU = −G × M × m/(A + C) − (−G × M × m/(A − C)) → ΔU = G × M × m × (1/(A − C) − 1/(A + C))",
+     "porque": "U é a energia potencial da gravidade, resultado que se usa pronto; r é a distância ao planeta. Ela é negativa: longe do planeta fica mais perto de zero, e por isso é maior em r_max.",
      "tipo": "calcular"
     },
     {
-     "faz": "Subtraia as energias",
-     "conta": "ΔU = −GMm/(A + C) − (−GMm/(A − C)) → ΔU = GMm·(1/(A − C) − 1/(A + C)) → ΔU = GMm·2C/(A² − C²)",
-     "porque": "A maior energia é a do ponto mais distante (menos negativa); o mínimo comum das frações é (A − C)(A + C).",
+     "faz": "Junte as frações",
+     "conta": "ΔU = G × M × m × ((A + C) − (A − C))/((A − C) × (A + C)) → ΔU = G × M × m × 2C/(A² − C²)",
+     "porque": "Denominador comum: (A − C) × (A + C) = A² − C². Em cima, A cancela e sobra C + C = 2C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Troque A² − C² por B² e marque",
-     "conta": "A² − C² = B² → ΔU = 2CGmM/B²",
-     "porque": "Pela definição de C, A² − C² = B². É a expressão da alternativa D.",
+     "faz": "Troque A² − C² por B²",
+     "conta": "C² = A² − B² → A² − C² = B² | ΔU = 2 × C × G × M × m/B²",
+     "porque": "C = √(A² − B²) é dado do enunciado. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 2 CGmM/B².",
    "checagem": "Com A = 5, B = 3 e C = 4: 1/(5 − 4) − 1/(5 + 4) = 1 − 1/9 = 8/9, e 2·4/3² = 8/9. Bate. Caso extremo: órbita circular (A = B, C = 0) dá diferença zero, como deve ser.",
    "erradas": {
-    "A": "Sai de somar em vez de subtrair: GMm·(1/(A − C) + 1/(A + C)) = 2AGmM/B². A diferença das energias pede a subtração.",
-    "B": "Não confere: é a metade da diferença certa; com A = 5, B = 3 e C = 4 daria 4/9, e a conta direta dá 8/9.",
-    "C": "Não confere: o produto (A − C)(A + C) vale B², não A²; com A = 5, B = 3, C = 4 daria 8/25 em vez de 8/9.",
-    "E": "Não confere: com A = 5, B = 3 e C = 4 daria 5/16, e a conta direta dá 8/9; no caso circular (C = 0) ela nem existe, quando a diferença tem de ser zero."
+    "A": "Quem marca A soma as frações em vez de subtrair: 1/(A − C) + 1/(A + C) = 2A/B². Pede-se a diferença das energias, e sobra 2C em cima.",
+    "B": "Quem marca B perde um C ao tirar o parêntese: (A + C) − (A − C) = A + C − A + C = 2C, não C. O sinal de menos troca o sinal do −C.",
+    "C": "Quem marca C acha 2C em cima, mas põe A² embaixo. O produto (A − C) × (A + C) é A² − C², que vale B².",
+    "E": "Não confere: numa órbita circular (A = B, C = 0) a distância não muda e a diferença tem de ser zero, mas A × G × M × m/C² nem existe com C = 0. O C fica em cima, não embaixo."
    },
-   "armadilha": "Pôr o planeta no centro da elipse: ele está no foco (C, 0), e é isso que torna as distâncias A − C e A + C diferentes.",
+   "armadilha": "Atenção ao sinal: (A + C) − (A − C) = 2C. Quem perde um dos C marca a B, metade do valor certo.",
    "alerta": "O enunciado chama de 'modelo unidimensional' um movimento descrito por x(t) e y(t), que é plano; isso não muda a conta.",
    "essencial": {
     "pede": "A diferença entre a maior e a menor energia potencial do satélite na órbita elíptica.",
@@ -1024,20 +1030,36 @@
   ],
   "quadro": [
    {
-    "linha": "r_min = A − C | r_máx = A + C",
-    "nota": "extremos do eixo maior"
+    "linha": "x²/A² + y²/B² = 1",
+    "nota": "cos² + sen² = 1"
    },
    {
-    "linha": "ΔU = GMm·(1/(A − C) − 1/(A + C))",
+    "linha": "r_min = A − C",
+    "nota": "mais perto"
+   },
+   {
+    "linha": "r_max = A + C",
+    "nota": "mais longe"
+   },
+   {
+    "linha": "U = −G × M × m/r",
+    "nota": "energia potencial"
+   },
+   {
+    "linha": "ΔU = −G × M × m/(A + C) − (−G × M × m/(A − C)) → ΔU = G × M × m × (1/(A − C) − 1/(A + C))",
     "nota": "maior menos menor"
    },
    {
-    "linha": "ΔU = GMm·2C/(A² − C²)",
-    "nota": "mínimo comum"
+    "linha": "ΔU = G × M × m × ((A + C) − (A − C))/((A − C) × (A + C)) → ΔU = G × M × m × 2C/(A² − C²)",
+    "nota": "denominador comum"
    },
    {
-    "linha": "ΔU = 2CGmM/B²",
-    "nota": "A² − C² = B²: alternativa D"
+    "linha": "C² = A² − B² → A² − C² = B²",
+    "nota": "dado do enunciado"
+   },
+   {
+    "linha": "ΔU = 2 × C × G × M × m/B²",
+    "nota": "troca pelo B²"
    }
   ],
   "visual": null,
@@ -1058,7 +1080,11 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P5d71170c": {
   "n": "18",

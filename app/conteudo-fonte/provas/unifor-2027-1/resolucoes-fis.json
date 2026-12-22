@@ -394,27 +394,33 @@
    "pista": "Calcule quanto de quantidade de movimento o boneco perde; depois iguale à área do triângulo.",
    "passos": [
     {
-     "faz": "Calcule a variação da quantidade de movimento",
-     "conta": "I = 80·(15 − 0) = 1 200 N·s",
-     "porque": "Os sistemas de retenção fazem o boneco ir de 15 m/s até parar.",
+     "faz": "Calcule o impulso",
+     "conta": "I = m × Δv → I = 80 × 15 → I = 1 200 N·s",
+     "porque": "O impulso (I) que para o boneco é massa vezes variação da velocidade. Ele vai de 15 m/s a zero; a massa é 80 kg. Tudo vem do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia a base do triângulo",
-     "conta": "base: 0 a 80 ms = 0,08 s",
-     "porque": "Depois de 80 ms a força é zero; o trecho até 100 ms não acrescenta área.",
+     "conta": "Δt = 80/1000 → Δt = 0,08 s",
+     "porque": "No gráfico, a força vai de 0 a 80 ms; depois é zero. Milissegundo é milésimo de segundo.",
      "tipo": "localizar"
     },
     {
-     "faz": "Iguale a área ao impulso",
-     "conta": "1 200 = (0,08·Fmáx)/2 → Fmáx = (2·1200)/0,08 = 30 000 N",
-     "porque": "O 2 do triângulo passa multiplicando e o 0,08 passa dividindo.",
+     "faz": "Troque impulso por área",
+     "conta": "I = (Δt × Fmáx)/2",
+     "porque": "Impulso é força vezes tempo. Como a força muda, somam-se todos os pedacinhos de força vezes tempo: isso é a área sob o gráfico. Aqui é um triângulo: base Δt, altura Fmáx.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Isole Fmáx",
+     "conta": "1 200 = (0,08 × Fmáx)/2 → Fmáx = (2 × 1 200)/0,08 → Fmáx = 30 000 N",
+     "porque": "O 2 que divide passa multiplicando, e o 0,08 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta para kN",
-     "conta": "30 000 N = 30 kN",
-     "porque": "1 kN = 1 000 N.",
+     "faz": "Passe para kN",
+     "conta": "Fmáx = 30 000/1000 → Fmáx = 30 kN",
+     "porque": "1 kN = 1000 N. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -422,11 +428,11 @@
    "checagem": "A força média é 1200/0,08 = 15 kN; num triângulo, o pico é o dobro da média: 30 kN.",
    "erradas": {
     "A": "Sai de tratar a área como retângulo, sem o 1/2 do triângulo: 1200/0,08 = 15 000 N = 15 kN, que é a força média.",
-    "B": "Não confere: com pico de 20 kN, a área seria 0,08·20000/2 = 800 N·s, menos que os 1 200 N·s necessários.",
-    "C": "Não confere: com pico de 25 kN, a área seria 0,08·25000/2 = 1 000 N·s, não 1 200 N·s.",
-    "E": "Não confere: com pico de 45 kN, a área seria 0,08·45000/2 = 1 800 N·s, mais que a quantidade de movimento do boneco."
+    "B": "20 kN não confere: com esse pico, a área seria (0,08 × 20 000)/2 = 800 N·s, menos que os 1 200 N·s necessários para parar o boneco.",
+    "C": "Chega perto de C quem usa como base os 100 ms do eixo: (2 × 1 200)/0,10 = 24 000 N, cerca de 25 kN. A força já é zero em 80 ms: a base é 0,08 s.",
+    "E": "45 kN não confere: com esse pico, a área seria (0,08 × 45 000)/2 = 1 800 N·s, mais que os 1 200 N·s necessários para parar o boneco."
    },
-   "armadilha": "Esquecer o 1/2 da área do triângulo dá a força média (15 kN), não a máxima.",
+   "armadilha": "Esquecer o 1/2 do triângulo dá 1 200/0,08 = 15 000 N, a força média, e leva à alternativa A. O pico é o dobro: 30 kN.",
    "alerta": "",
    "essencial": {
     "pede": "O pico da força dos sistemas de retenção.",
@@ -442,20 +448,20 @@
   ],
   "quadro": [
    {
-    "linha": "I = 80·15 = 1 200 N·s",
-    "nota": "variação da quantidade de movimento"
+    "linha": "I = 1 200 N·s",
+    "nota": "m × Δv"
    },
    {
-    "linha": "1 200 = (0,08·Fmáx)/2",
+    "linha": "I = (Δt × Fmáx)/2",
     "nota": "área do triângulo"
    },
    {
-    "linha": "Fmáx = (2·1200)/0,08",
+    "linha": "Fmáx = (2 × 1 200)/0,08",
     "nota": "isola Fmáx"
    },
    {
-    "linha": "Fmáx = 30 000 N = 30 kN",
-    "nota": "converte"
+    "linha": "Fmáx = 30 kN",
+    "nota": "força máxima"
    }
   ],
   "visual": null,
@@ -468,7 +474,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pecd60126": {
   "n": "17",

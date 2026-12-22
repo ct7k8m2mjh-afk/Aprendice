@@ -393,38 +393,38 @@
    "pista": "Durante o choque, quem faz as forças que importam: a estrada ou os próprios veículos um no outro?",
    "passos": [
     {
-     "faz": "Fixe o intervalo pedido",
-     "conta": "“antes e logo após a colisão”",
-     "porque": "O arrasto posterior, até parar, não entra: a pergunta é sobre o instante do choque.",
-     "tipo": "localizar"
-    },
-    {
      "faz": "Calcule a quantidade de movimento antes",
-     "conta": "Q antes = 2M × 20 + M × 0 = 40M",
-     "porque": "O carro estava parado; só o veículo de carga se movia.",
+     "conta": "Q_antes = 2M × 20 + M × 0 → Q_antes = 40M",
+     "porque": "Quantidade de movimento (Q) é massa vezes velocidade. O veículo de carga tem massa 2M e vem a 20 m/s; o carro, de massa M, está parado (velocidade 0).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a velocidade logo depois",
-     "conta": "40M = 3M × v → v = 40/3 ≈ 13,3 m/s → Q depois = 3M × 40/3 = 40M",
-     "porque": "Os dois seguem juntos; no choque, só forças internas importam, e a quantidade de movimento se mantém.",
+     "faz": "Conserve no choque",
+     "conta": "Q_depois = Q_antes → Q_depois = 40M",
+     "porque": "A pergunta é sobre logo antes e logo após o choque. Nesse instante, as forças que importam são as de um veículo no outro, internas ao sistema: elas não mudam o total. O arrasto até parar vem depois.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ache a velocidade do conjunto",
+     "conta": "(2M + M) × v = 40M → v = 40M/(3M) → v = 40/3 m/s",
+     "porque": "Os dois seguem juntos, com massa 3M: 40/3 é cerca de 13,3 m/s. A massa em movimento aumenta, a velocidade cai, e o produto continua 40M. Caem A e C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "Q antes = Q depois = 40M",
-     "porque": "São iguais, apesar de as massas serem diferentes: alternativa B.",
+     "faz": "Confira a energia cinética",
+     "conta": "Ec_antes = (2M × 20²)/2 → Ec_antes = 400M | Ec_depois = (3M × (40/3)²)/2 → Ec_depois ≈ 267M",
+     "porque": "Energia cinética é massa vezes velocidade ao quadrado, dividido por 2. Ela diminui, porque parte amassa os veículos: a razão dada em D está errada. Sobra a alternativa B: totais iguais, mesmo com massas diferentes.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — são iguais, mesmo as massas do carro e do veículo sendo diferentes.",
    "checagem": "Teste a alternativa D com os números: a energia cinética antes é 2M × 20²/2 = 400M, e logo depois 3M × (40/3)²/2 ≈ 266,7M. A energia cai um terço, mas a quantidade de movimento fica em 40M.",
    "erradas": {
-    "A": "A massa do conjunto ser 3M não muda o total: a velocidade cai para 40/3 m/s e 3M × 40/3 = 40M, o mesmo valor de antes.",
-    "C": "Massas diferentes não impedem a conservação: o total depende da soma de m × v, que se mantém em 40M.",
+    "A": "Quem marca A vê a massa em movimento subir de 2M para 3M e acha que o total muda. Só que a velocidade cai de 20 para 40/3 m/s: 3M × 40/3 = 40M, o mesmo de antes.",
+    "C": "Quem marca C acha que só há conservação com massas iguais. O que se conserva é a soma de massa × velocidade: 2M × 20 = 40M antes e 3M × 40/3 = 40M depois.",
     "D": "Acerta que são iguais, mas a razão está errada: a energia cinética cai de 400M para cerca de 266,7M, porque os veículos seguem juntos."
    },
-   "armadilha": "Justificar a conservação da quantidade de movimento pela energia: na colisão em que os corpos seguem juntos, a energia cinética diminui.",
+   "armadilha": "Justificar pela energia leva à alternativa D. Quando os veículos seguem juntos, a energia cinética diminui; o que se conserva é a quantidade de movimento.",
    "alerta": "",
    "essencial": {
     "pede": "Comparar a quantidade de movimento total antes e logo após a colisão.",
@@ -440,20 +440,20 @@
   ],
   "quadro": [
    {
-    "linha": "Q antes = 2M × 20 + M × 0 = 40M",
-    "nota": "só o caminhão se move"
+    "linha": "Q_antes = 40M",
+    "nota": "só o veículo de carga anda"
    },
    {
-    "linha": "40M = 3M × v → v = 40/3 m/s",
-    "nota": "seguem juntos"
+    "linha": "Q_depois = 40M",
+    "nota": "forças internas"
    },
    {
-    "linha": "Q depois = 3M × 40/3 = 40M",
-    "nota": "igual"
+    "linha": "v = 40/3 m/s",
+    "nota": "massa 3M"
    },
    {
-    "linha": "Ec: 400M → 266,7M",
-    "nota": "energia não se conserva"
+    "linha": "Ec_antes = 400M | Ec_depois ≈ 267M",
+    "nota": "energia diminui: D cai"
    }
   ],
   "visual": null,
@@ -466,7 +466,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0053"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1d84e2c9": {
   "n": "14",
