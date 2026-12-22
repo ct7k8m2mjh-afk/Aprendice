@@ -102,6 +102,8 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
   `respostas` traz `imgs` com os ids; para ver, ler o artefato com `path` igual ao id. Pode vir só imagem, sem texto. Ao republicar,
   não passar `capabilities` (a página declara `db` e `assets`). Ela mostra só as 3 últimas da lista: **no máximo 3 propostas sem
   resposta ao mesmo tempo** (com 4, a mais antiga some para o dono). Página cheia: espere uma resposta ou combine com a coordenação.
+  A página guarda no máximo 512 arquivos (chegou ao limite em 22/12/2026; tirei 140 imagens antigas sem proposta). Se a publicação falhar
+  com "manifest exceeds 512 entries", mande junto, com `null`, imagens que nenhuma proposta da lista usa mais.
 
 ## 5. Publicar (passo a passo da coordenação)
 
