@@ -755,3 +755,287 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-22 | ufrr-2026 | 69 | Pcadfda91 | 575x792 | 1000x1418 | 26: 26,546,290,746; 26: 298,36,562,211 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47796, porque o editais.ufrr.br não respondeu) |
 | 2026-12-22 | unifor-2026-2 | 29 | P4ce35657 | 983x1446 | 1000x2508 | 23: 312,83,572,735 |
 | 2026-12-22 | unitins-2025-1 | 15 | P0ef1d70b | 1000x934 | 1000x938 | 7: 306,667,556,802; 8: 38,36,288,136 |
+| 2026-12-22 | ufpr-2020 | 3 | P16ea29fd | 1000x286 | 1000x303 | alto: a primeira linha estava cortada, completada pelo PDF |
+| 2026-12-22 | acafe-2022-verao | 28 | Pbbeb215d | 1000x264 | 1001x309 | refeito do PDF, com o texto de apoio: página 20 |
+| 2026-12-22 | acafe-2025-inverno | 28 | P352f33c8 | 828x219 | 828x231 | alto: a primeira linha estava cortada, completada pelo PDF |
+| 2026-12-22 | acafe-2025-verao | 2 | P28e29367 | 1000x248 | 1000x918 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | acafe-2025-verao | 3 | P4ee0576c | 990x151 | 1000x821 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | acafe-2025-verao | 7 | P6dce8124 | 928x157 | 1000x827 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | acafe-2025-verao | 21 | Pdca57eca | 1000x153 | 1000x695 | texto de apoio do print da q20 + print da questão |
+| 2026-12-22 | cederj-2020-1 | 21 | P8285e5e2 | 508x219 | 508x228 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | cederj-2022-2 | 4 | P0d58fef5 | 490x292 | 522x1575 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | cederj-2022-2 | 25 | Pb1c95b28 | 491x754 | 491x768 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | cederj-2022-2 | 40 | P6272cc3b | 490x279 | 490x293 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | cederj-2023-1 | 22 | P49f71b15 | 549x729 | 549x740 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | cederj-2023-2 | 4 | P14981036 | 490x350 | 526x1844 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | cederj-2023-2 | 5 | Pd2f7861c | 494x259 | 526x1753 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | cederj-2023-2 | 42 | Pdcf50cad | 491x828 | 491x842 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | cederj-2024-1 | 13 | P59bafcae | 493x475 | 493x487 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | cederj-2025-2 | 5 | P928637e3 | 488x350 | 517x1587 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | cederj-2026-1 | 31 | P245cbf2d | 490x186 | 490x200 | alto: a primeira linha estava cortada, completada pelo PDF |
+| 2026-12-22 | cmmg-2026-2 | 9 | Pba03e219 | 1000x689 | 1000x705 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | cmmg-2026-2 | 29 | Pc1ec65ff | 1000x433 | 1000x449 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | cmmg-2026-2 | 49 | P2d900e47 | 1000x743 | 1000x766 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | cmmg-2026-2 | 55 | Pecbe827d | 1000x1473 | 1000x1488 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | einstein-2021 | 16 | Pe1042862 | 548x827 | 548x843 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 14 | P9c348b45 | 583x825 | 551x836 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 33 | P9ee8e6eb | 527x616 | 527x627 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 36 | P9c0bfb8d | 1000x659 | 944x670 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 41 | Pb338d3a7 | 564x800 | 530x810 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 42 | Pad9540ac | 583x1407 | 551x1417 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 47 | P6f1df1a7 | 525x478 | 525x488 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 59 | P073ec71c | 564x494 | 529x504 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 65 | P5096037a | 583x512 | 551x522 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 72 | P88ca12c0 | 583x568 | 550x579 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 79 | P43ffad01 | 1000x302 | 973x312 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 81 | P17364bdd | 564x498 | 529x509 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 85 | P67aecd1f | 525x615 | 525x627 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 97 | P9a5ca403 | 583x495 | 549x505 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | enem-2024 | 99 | P23805b89 | 525x472 | 525x485 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | fema-2020 | 20 | P4d83284f | 737x178 | 1000x675 | texto de apoio do print da q19 + print da questão |
+| 2026-12-22 | fema-2020 | 21 | P150be599 | 1000x173 | 1000x670 | texto de apoio do print da q19 + print da questão |
+| 2026-12-22 | fuvest-2021 | 82 | Pec5fe3c1 | 555x2381 | 555x1288 | pé: saiu o enunciado das questões 83 e 84 |
+| 2026-12-22 | fuvest-2021 | 83 | Pd096fa40 | 542x241 | 555x1340 | enunciado que estava no pé do print da q82 + print da questão |
+| 2026-12-22 | ita-2021 | 45 | P17c82bb3 | 1000x114 | 1000x124 | alto: a primeira linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ita-2025 | 17 | P86489a44 | 1000x861 | 1000x875 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ita-2025 | 38 | Pe887e055 | 1000x402 | 1000x1111 | texto de apoio do print da q37 + print da questão |
+| 2026-12-22 | ita-2025 | 39 | P05985b89 | 1000x403 | 1000x1112 | texto de apoio do print da q37 + print da questão |
+| 2026-12-22 | ita-2025 | 42 | Pc231b72c | 1000x510 | 1000x1627 | texto de apoio do print da q40 + print da questão |
+| 2026-12-22 | ita-2025 | 44 | P7f2ab61d | 1000x398 | 1000x1150 | texto de apoio do print da q43 + print da questão |
+| 2026-12-22 | mackenzie-2026-1 | 29 | Pc0d88f5d | 1000x605 | 1000x615 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | mackenzie-2026-2 | 2 | P08ca5187 | 1000x2238 | 1000x2250 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | mackenzie-2026-2 | 15 | Pd94452f6 | 1000x307 | 1000x318 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | mackenzie-2027-1 | 11 | P0d3347d3 | 1000x433 | 1000x1440 | texto de apoio do print de outra questão do mesmo texto + print da questão |
+| 2026-12-22 | mackenzie-2027-1 | 49 | P17558d33 | 1000x1442 | 1000x1452 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | puccampinas-2021 | 30 | Pca820089 | 1000x206 | 1001x215 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | puccampinas-2021 | 32 | P97355a6e | 1000x230 | 1001x246 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | puccampinas-2023 | 21 | Pae7e88e1 | 1000x266 | 1000x610 | texto de apoio do print da q20 + print da questão |
+| 2026-12-22 | puccampinas-2025 | 25 | Pba9549df | 1000x322 | 1000x328 | alto: a primeira linha estava cortada, completada pelo PDF |
+| 2026-12-22 | puccampinas-2027 | 2 | Pa65cc39c | 1000x153 | 1000x658 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | puccampinas-2027 | 3 | P293f6de3 | 1000x154 | 1000x659 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | puccampinas-2027 | 4 | Paa49885f | 1000x199 | 1000x704 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | puccampinas-2027 | 5 | P6272e674 | 840x165 | 1000x678 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | puccampinas-2027 | 6 | Pf3e1c010 | 1000x153 | 1000x658 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | puccampinas-2027 | 7 | Pf86bdc46 | 1000x147 | 1000x652 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | puccampinas-2027 | 8 | Pcd85d98a | 1000x197 | 1000x702 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | puccampinas-2027 | 16 | P91941880 | 507x174 | 1000x788 | texto de apoio do print da q15 + print da questão |
+| 2026-12-22 | puccampinas-2027 | 17 | P474a411a | 1000x238 | 1000x843 | texto de apoio do print da q15 + print da questão |
+| 2026-12-22 | puccampinas-2027 | 18 | Pb8f8d9ee | 1000x281 | 1000x886 | texto de apoio do print da q15 + print da questão |
+| 2026-12-22 | puccampinas-2027 | 20 | Pc04834dd | 1000x282 | 1000x972 | texto de apoio do print da q19 + print da questão |
+| 2026-12-22 | puccampinas-2027 | 21 | P0495ba7f | 1000x245 | 1000x902 | texto de apoio do print da q19 + print da questão |
+| 2026-12-22 | pucminas-2023-1 | 7 | P3421f363 | 1000x4307 | 1000x3028 | pé: saiu a Parte II do texto, das questões 8 a 12 |
+| 2026-12-22 | santacasa-2022 | 4 | Pcbe83f90 | 548x352 | 548x884 | texto de apoio do print da q3 + print da questão |
+| 2026-12-22 | santacasa-2022 | 5 | P4e6d88d4 | 548x376 | 548x908 | texto de apoio do print da q3 + print da questão |
+| 2026-12-22 | santacasa-2022 | 6 | P83c1b212 | 548x464 | 548x996 | texto de apoio do print da q3 + print da questão |
+| 2026-12-22 | udesc-2020-1 | 7 | P4fa53fa7 | 993x293 | 993x306 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2020-1 | 33 | P76d62aa0 | 993x284 | 993x1355 | texto de apoio do print da q32 + print da questão |
+| 2026-12-22 | udesc-2020-1 | 34 | P49ea17ab | 993x463 | 993x1534 | texto de apoio do print da q32 + print da questão |
+| 2026-12-22 | udesc-2020-1 | 35 | Pe5b4512d | 993x496 | 993x1567 | texto de apoio do print de outra questão do mesmo texto + print da questão |
+| 2026-12-22 | udesc-2020-1 | 45 | P71f75092 | 998x1380 | 998x1394 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2020-1 | 95 | Pdbbe4704 | 993x466 | 993x478 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2023-2 | 36 | P0ed25cb6 | 993x450 | 998x1349 | texto de apoio do print da q34 + print da questão (última linha completada pelo PDF) |
+| 2026-12-22 | udesc-2023-2 | 38 | P6590c34a | 993x645 | 998x1100 | texto de apoio do print da q37 + print da questão |
+| 2026-12-22 | udesc-2024-1 | 64 | P621070f0 | 1000x1944 | 1000x565 | pé: saiu o formulário de Física |
+| 2026-12-22 | udesc-2024-1 | 78 | P6a029805 | 986x1546 | 986x488 | pé: saiu a tabela periódica e o título da prova seguinte |
+| 2026-12-22 | udesc-2024-2 | 35 | Pf0fcfc0b | 958x368 | 958x1470 | texto de apoio do print da q34 + print da questão |
+| 2026-12-22 | udesc-2024-2 | 47 | Pa1849a7c | 958x546 | 958x1338 | texto de apoio do print da q46 + print da questão |
+| 2026-12-22 | udesc-2024-2 | 78 | P2d222dbc | 959x1801 | 959x398 | pé: saiu a tabela periódica e o título da prova seguinte |
+| 2026-12-22 | udesc-2025-1 | 32 | Pd2a1071b | 964x350 | 964x1313 | texto de apoio do print de outra questão do mesmo texto + print da questão |
+| 2026-12-22 | udesc-2025-1 | 33 | Pb35bd16d | 964x547 | 964x1510 | texto de apoio do print de outra questão do mesmo texto + print da questão |
+| 2026-12-22 | udesc-2025-1 | 36 | P358c6172 | 964x306 | 964x799 | texto de apoio do print de outra questão do mesmo texto + print da questão |
+| 2026-12-22 | udesc-2025-1 | 41 | P809468ab | 964x647 | 964x1234 | texto de apoio do print da q40 + print da questão |
+| 2026-12-22 | udesc-2025-1 | 55 | Pb899e1ed | 974x677 | 974x686 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2025-1 | 66 | Pb1fe7509 | 973x500 | 973x511 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2025-2 | 31 | P7fb59ce4 | 1000x273 | 1000x1254 | texto de apoio do print de outra questão do mesmo texto + print da questão |
+| 2026-12-22 | udesc-2025-2 | 34 | P076236de | 1000x574 | 1000x584 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2025-2 | 43 | P8e2d0066 | 1000x1204 | 1000x1214 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2025-2 | 62 | Pd5853aa0 | 1000x496 | 1000x508 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2025-2 | 99 | Pbf3a02d0 | 1000x1212 | 1000x1226 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 2 | P49ff7162 | 1000x673 | 1000x688 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 9 | P20a37d79 | 1000x662 | 1000x677 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 17 | Pb9cf68f5 | 1000x1227 | 1000x1243 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 20 | P1d2a3e55 | 1000x1227 | 1000x1241 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 24 | P7913b2f2 | 1000x509 | 1000x522 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 26 | P13bdeb55 | 1000x420 | 1000x435 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 30 | P49a7544a | 1000x903 | 1000x919 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 32 | P98844031 | 1000x859 | 1000x872 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 36 | P1bb5f2d0 | 1000x574 | 1000x590 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 43 | P0230c11c | 1000x740 | 1000x753 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 50 | Pb69ba479 | 1000x723 | 1000x739 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 53 | Pf75d4bd5 | 1000x225 | 1000x240 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 56 | P64c5d0eb | 1000x254 | 1000x269 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 62 | P802465a0 | 1000x280 | 1000x296 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 73 | Pce865637 | 1000x329 | 1000x343 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 75 | P03fb8197 | 1000x502 | 1000x517 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 80 | P9254c381 | 1000x442 | 1000x455 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 83 | Pf9e56f0e | 1000x381 | 1000x397 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-1 | 91 | P2a09fb48 | 1000x543 | 1000x557 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2026-2 | 94 | P7c926878 | 1000x525 | 1000x534 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | uece-2021-1-f2 | 56 | Pfd932bf8 | 480x344 | 480x358 | alto: a primeira linha estava cortada, completada pelo PDF |
+| 2026-12-22 | uece-2022-1 | 17 | P41b96343 | 492x263 | 492x274 | alto: a primeira linha estava cortada, completada pelo PDF |
+| 2026-12-22 | uece-2025-2 | 19 | P313c0327 | 541x213 | 541x232 | alto: a primeira linha estava cortada, completada pelo PDF |
+| 2026-12-22 | uece-2025-2 | 78 | Pcbb2a2aa | 511x164 | 533x2748 | refeito do PDF, com o texto de apoio: página 19, 20 |
+| 2026-12-22 | uece-2025-2 | 79 | Pe4d0db1b | 511x186 | 533x2770 | refeito do PDF, com o texto de apoio: página 19, 20 |
+| 2026-12-22 | uece-2025-2 | 80 | Pfe6f376c | 512x186 | 533x2770 | refeito do PDF, com o texto de apoio: página 19, 20 |
+| 2026-12-22 | uece-2025-2 | 81 | P2a5d9564 | 525x186 | 533x2770 | refeito do PDF, com o texto de apoio: página 19, 20 |
+| 2026-12-22 | uece-2025-2 | 83 | P47d12c7d | 497x140 | 533x2724 | refeito do PDF, com o texto de apoio: página 19, 20 |
+| 2026-12-22 | uece-2025-2 | 84 | Pc8920343 | 514x187 | 533x2771 | refeito do PDF, com o texto de apoio: página 19, 20 |
+| 2026-12-22 | uece-2025-2 | 85 | P09cadc2b | 525x169 | 533x2753 | refeito do PDF, com o texto de apoio: página 19, 20 |
+| 2026-12-22 | uece-2026-1 | 78 | P52d5be57 | 497x169 | 533x2323 | refeito do PDF, com o texto de apoio: página 18, 19 |
+| 2026-12-22 | uece-2026-1 | 79 | P45b10618 | 515x169 | 533x2323 | refeito do PDF, com o texto de apoio: página 18, 19 |
+| 2026-12-22 | uece-2026-1 | 80 | P8e288415 | 511x192 | 533x2346 | refeito do PDF, com o texto de apoio: página 18, 19 |
+| 2026-12-22 | uece-2026-1 | 81 | P6ca01ffd | 524x168 | 533x2322 | refeito do PDF, com o texto de apoio: página 18, 19 |
+| 2026-12-22 | uece-2026-1 | 82 | P2924ee9f | 495x168 | 533x2322 | refeito do PDF, com o texto de apoio: página 18, 19 |
+| 2026-12-22 | uece-2026-1 | 83 | Pcf4bf745 | 523x168 | 533x2322 | refeito do PDF, com o texto de apoio: página 18, 19 |
+| 2026-12-22 | uece-2026-1 | 84 | P523134b9 | 515x165 | 533x2319 | refeito do PDF, com o texto de apoio: página 18, 19 |
+| 2026-12-22 | ueg-2022-2 | 11 | P0b64d9e8 | 1000x2866 | 1000x2627 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | ueg-2023-2 | 45 | Pe50a66b1 | 1000x348 | 1000x358 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ueg-2024-2 | 2 | P4a4e7bff | 1000x704 | 1000x713 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ueg-2024-2 | 10 | P0aaed1c4 | 1000x671 | 1000x733 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | ueg-2024-2 | 11 | Peefa95fe | 1000x267 | 1000x223 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | ueg-2024-2 | 45 | Pf4bbcef6 | 1000x201 | 1000x211 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ueg-2025-1 | 10 | Pefe45cb8 | 1000x699 | 1000x758 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | ueg-2025-1 | 11 | Pa5ffd05f | 1000x1098 | 1000x1099 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | ueg-2026-2 | 7 | Pacca10dc | 1000x181 | 1000x1294 | texto de apoio do print da q5 + print da questão |
+| 2026-12-22 | ueg-2026-2 | 8 | P1ba934c0 | 777x185 | 1000x1298 | texto de apoio do print da q5 + print da questão |
+| 2026-12-22 | ueg-medicina-2024-2 | 32 | P470d7863 | 1000x417 | 1000x427 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ueg-medicina-2024-2 | 44 | P359762c4 | 1000x600 | 1000x610 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ueg-medicina-2024-2 | 49 | Pd193c09c | 1000x471 | 1000x481 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ueg-medicina-2024-2 | 52 | P623e0663 | 1000x544 | 1000x554 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ueg-medicina-2024-2 | 57 | Pc904ef2f | 1000x414 | 1000x425 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | uel-2021 | 4 | P6f0116f2 | 1000x1259 | 1000x993 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | uel-2021 | 5 | Pac7567d4 | 1000x1382 | 1000x1042 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | uel-2022 | 39 | Pf95343fa | 1000x1058 | 1000x780 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | uel-2022 | 40 | Pf811f664 | 1000x1224 | 1000x931 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | uel-2024 | 18 | P59e186dc | 596x2179 | 596x1392 | pé: saiu o texto da questão seguinte |
+| 2026-12-22 | uel-2024 | 19 | P265168eb | 604x801 | 565x1610 | refeito do PDF, com o texto de apoio: página 9 |
+| 2026-12-22 | uel-2024 | 20 | P4793720d | 578x825 | 565x1630 | refeito do PDF, com o texto de apoio: página 9 |
+| 2026-12-22 | uel-2025 | 3 | P34dd03a4 | 608x3213 | 608x1357 | pé: saiu o texto da questão seguinte |
+| 2026-12-22 | uema-paes-2020 | 13 | P2a798bcf | 1000x682 | 1000x666 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | uema-paes-2020 | 14 | P01682f52 | 1000x686 | 1000x671 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | uema-paes-2021 | 9 | Pe3636adf | 1000x284 | 1001x1347 | refeito do PDF, com o texto de apoio |
+| 2026-12-22 | uema-paes-2021 | 10 | P415f0b80 | 1000x231 | 1001x1291 | refeito do PDF, com o texto de apoio |
+| 2026-12-22 | uema-paes-2021 | 12 | Pc019f662 | 1000x258 | 1000x1190 | texto de apoio do print da q11 + print da questão |
+| 2026-12-22 | uema-paes-2021 | 18 | Pe9cc7515 | 1000x1156 | 1000x1136 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | uema-paes-2021 | 53 | Pe3f188ad | 1000x295 | 1001x1303 | refeito do PDF, com o texto de apoio |
+| 2026-12-22 | uema-paes-2021 | 54 | Pdb725a03 | 1000x293 | 1001x1299 | refeito do PDF, com o texto de apoio |
+| 2026-12-22 | uema-paes-2021 | 56 | Pd50acc6f | 1000x294 | 1000x1446 | texto de apoio do print da q55 + print da questão |
+| 2026-12-22 | uema-paes-2021 | 69 | Pe383d131 | 1000x921 | 1000x936 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | uema-paes-2022 | 2 | P9eac9f9e | 1000x273 | 1000x961 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | uema-paes-2022 | 3 | P709f8088 | 1000x372 | 1000x1040 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | uema-paes-2022 | 13 | P0959d706 | 1000x876 | 1000x866 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | uema-paes-2022 | 14 | Pf23d181b | 1000x836 | 1000x841 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | uema-paes-2022 | 16 | Pbd105de7 | 1000x255 | 1001x976 | refeito do PDF, com o texto de apoio: página 10 |
+| 2026-12-22 | uema-paes-2022 | 18 | P9abff0e2 | 671x295 | 1000x913 | texto de apoio do print de outra questão do mesmo texto + print da questão |
+| 2026-12-22 | uema-paes-2022 | 20 | P9f252a34 | 1000x338 | 1000x1385 | texto de apoio do print de outra questão do mesmo texto + print da questão |
+| 2026-12-22 | uema-paes-2022 | 39 | Pa9343b9c | 1000x783 | 1000x791 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | uema-paes-2022 | 47 | P86c52b8a | 1000x792 | 1000x799 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | uema-paes-2022 | 50 | P7bcf09fe | 1000x827 | 1000x834 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | uema-paes-2022 | 52 | P7f6fa922 | 1000x947 | 1000x955 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | uema-paes-2024 | 1 | P746e7068 | 1000x1148 | 1001x1170 | refeito do PDF, com o texto de apoio |
+| 2026-12-22 | uema-paes-2024 | 2 | P6b791c1d | 1000x1128 | 1001x1161 | refeito do PDF, com o texto de apoio |
+| 2026-12-22 | uema-paes-2024 | 4 | Pbdf66d29 | 1000x1034 | 1000x1701 | texto de apoio do print da q3 + print da questão |
+| 2026-12-22 | uema-paes-2024 | 15 | Pb4377de5 | 1000x985 | 1000x1004 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | uema-paes-2024 | 16 | P5ccce71c | 1000x237 | 1001x946 | refeito do PDF, com o texto de apoio |
+| 2026-12-22 | uema-paes-2024 | 17 | Paba1ff99 | 1000x249 | 1001x961 | refeito do PDF, com o texto de apoio |
+| 2026-12-22 | uema-paes-2024 | 19 | Pab875f4b | 1000x251 | 1000x907 | texto de apoio do print da q18 + print da questão |
+| 2026-12-22 | uema-paes-2024 | 27 | P36ffc3fd | 1000x955 | 1000x965 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | uema-paes-2024 | 30 | Pe55cd33f | 1000x578 | 1000x589 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | uema-paes-2024 | 34 | Pd121a480 | 1000x405 | 1000x422 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | uema-paes-2024 | 38 | Pcaf5dd89 | 1000x909 | 1000x918 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | uema-paes-2026 | 16 | P3ade0003 | 783x287 | 1001x953 | refeito do PDF, com o texto de apoio: página 9 |
+| 2026-12-22 | uema-paes-2026 | 17 | P231398ed | 916x280 | 1001x960 | refeito do PDF, com o texto de apoio: página 9 |
+| 2026-12-22 | uema-paes-2026 | 23 | P346a7226 | 1000x767 | 1000x785 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | uerj-2020-1 | 9 | P9f56d2a2 | 1000x2820 | 1000x1512 | pé: saiu o texto da questão seguinte |
+| 2026-12-22 | uerj-2020-1 | 10 | P28637ef0 | 1000x284 | 1001x1597 | refeito do PDF, com o texto de apoio: página 8, 9 |
+| 2026-12-22 | uerj-2020-1 | 11 | P276c2ea3 | 1000x337 | 1001x1648 | refeito do PDF, com o texto de apoio: página 8, 9 |
+| 2026-12-22 | uerj-2020-1 | 12 | P384bbd43 | 1000x620 | 1001x1544 | refeito do PDF, com o texto de apoio: página 8, 9 |
+| 2026-12-22 | uerj-2020-1 | 13 | P8d051273 | 810x213 | 1001x578 | refeito do PDF, com o texto de apoio: página 10 |
+| 2026-12-22 | uerj-2020-1 | 14 | P789b2ec7 | 1000x181 | 1001x552 | refeito do PDF, com o texto de apoio: página 10 |
+| 2026-12-22 | uerj-2020-1 | 15 | Pf8427473 | 1000x401 | 1001x610 | refeito do PDF, com o texto de apoio: página 10 |
+| 2026-12-22 | uerj-2020-1 | 16 | P312fc838 | 1000x670 | 1001x907 | refeito do PDF, com o texto de apoio: página 10, 11 |
+| 2026-12-22 | uerj-2020-1 | 17 | P53571bbe | 1000x195 | 1001x892 | refeito do PDF, com o texto de apoio: página 10, 11 |
+| 2026-12-22 | uerj-2020-1 | 18 | P506f37e1 | 1000x1095 | 1001x456 | refeito do PDF, com o texto de apoio: página 10, 11 |
+| 2026-12-22 | uerj-2020-1 | 19 | P4e69fe38 | 1000x196 | 1001x1159 | refeito do PDF, com o texto de apoio: página 10, 12 |
+| 2026-12-22 | uerj-2020-1 | 20 | P2623c973 | 684x183 | 1001x1131 | refeito do PDF, com o texto de apoio: página 10, 12, 13 |
+| 2026-12-22 | uerj-2020-1 | 21 | P7839a9e8 | 1000x196 | 1001x1159 | refeito do PDF, com o texto de apoio: página 10, 12, 13 |
+| 2026-12-22 | uerj-2020-1 | 22 | Pe6a8c1cb | 986x220 | 1001x1164 | refeito do PDF, com o texto de apoio: página 10, 12, 13 |
+| 2026-12-22 | ufjf-pism3-2024 | 9 | P8ce7e755 | 1000x283 | 1000x944 | texto de apoio do print da q10 + print da questão |
+| 2026-12-22 | ufjf-pism3-2025 | 2 | P7b7772ae | 533x681 | 544x5058 | refeito do PDF, com o texto de apoio: página 3, 4, 5 |
+| 2026-12-22 | ufjf-pism3-2025 | 4 | Pd557d698 | 553x3349 | 544x3271 | refeito do PDF, com o texto de apoio: página 5, 6 |
+| 2026-12-22 | ufjf-pism3-2025 | 5 | Pedde3b3b | 553x8340 | 544x10548 | refeito do PDF, com o texto de apoio: página 3, 4, 5, 6, 7 |
+| 2026-12-22 | ufjf-pism3-2025 | 7 | Pb3cab0df | 553x1110 | 544x1803 | refeito do PDF, com o texto de apoio: página 8 |
+| 2026-12-22 | ufjf-pism3-2025 | 8 | Pacec9208 | 553x2697 | 544x2095 | pé: saiu a figura da questão seguinte |
+| 2026-12-22 | ufjf-pism3-2025 | 9 | P875a491e | 553x939 | 544x1439 | refeito do PDF, com o texto de apoio: página 9 |
+| 2026-12-22 | ufjf-pism3-2025 | 10 | Pd95ca86f | 553x2974 | 544x2122 | refeito do PDF, com o texto de apoio: página 10 |
+| 2026-12-22 | ufpr-2026 | 10 | P93c13118 | 1000x649 | 1000x649 | aviso de Física inteiro (a 2ª linha saía cortada ao meio) |
+| 2026-12-22 | ufpr-2026 | 11 | Pe95eb0ed | 1000x649 | 1000x649 | aviso de Física inteiro (a 2ª linha saía cortada ao meio) |
+| 2026-12-22 | ufpr-2026 | 12 | Pb9f4321d | 1000x648 | 1000x648 | aviso de Física inteiro (a 2ª linha saía cortada ao meio) |
+| 2026-12-22 | ufpr-2026 | 13 | Pcae2365e | 1000x211 | 1000x255 | aviso de Física inteiro (a 2ª linha saía cortada ao meio) |
+| 2026-12-22 | ufpr-2026 | 14 | P4c3fa40b | 1000x375 | 1000x419 | aviso de Física inteiro (a 2ª linha saía cortada ao meio) |
+| 2026-12-22 | ufpr-2026 | 17 | P88bd7a2c | 1000x216 | 1000x260 | aviso de Física inteiro (a 2ª linha saía cortada ao meio) |
+| 2026-12-22 | ufpr-2026 | 18 | P71d93e9f | 1000x418 | 1000x462 | aviso de Física inteiro (a 2ª linha saía cortada ao meio) |
+| 2026-12-22 | ufrr-2021 | 69 | P53c8d762 | 574x484 | 574x1003 | texto de apoio do print de outra questão do mesmo texto + print da questão |
+| 2026-12-22 | ufrr-2024 | 71 | P9e4fe442 | 574x889 | 574x2497 | texto de apoio do print da q70 + print da questão |
+| 2026-12-22 | ufrr-2026 | 65 | P315368d9 | 556x600 | 556x1941 | texto de apoio do print da q64 + print da questão |
+| 2026-12-22 | ufrr-2026 | 66 | P6b2fc5e3 | 556x294 | 556x1635 | texto de apoio do print da q64 + print da questão |
+| 2026-12-22 | ufrr-2026 | 72 | Pffee7437 | 556x566 | 556x1245 | texto de apoio do print da q71 + print da questão |
+| 2026-12-22 | uft-2024-1 | 14 | P65667e3b | 543x379 | 589x2531 | refeito do PDF, com o texto de apoio: página 5, 6 |
+| 2026-12-22 | uft-2024-2 | 41 | P5c392293 | 594x2788 | 594x2569 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | uft-ead-2022-2 | 20 | Pe278e26e | 589x203 | 589x226 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2020 | 18 | Pb7f80e05 | 1000x303 | 1000x314 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2020 | 48 | Pf2aab3c7 | 1000x713 | 1000x724 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2021 | 1 | Pec9adc80 | 1000x259 | 1000x270 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2021 | 8 | P6b3f87b0 | 1000x468 | 1000x479 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2021 | 9 | P02af7159 | 1000x318 | 1000x332 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2021 | 19 | Pba4f52d5 | 1000x470 | 1000x481 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2021 | 73 | P49c26b0d | 1000x654 | 1000x674 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2021 | 78 | P687ffb27 | 1000x359 | 1000x381 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2022 | 22 | Pa143e1af | 1000x234 | 1000x245 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2023 | 13 | P6d6f1f62 | 1000x470 | 1000x492 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2023 | 19 | Pcd6a9794 | 1000x635 | 1000x650 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2023 | 22 | P4a412374 | 1000x562 | 1000x585 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2023 | 30 | Pfb08161b | 1000x787 | 1000x810 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2023 | 77 | Pcec4dea1 | 1000x261 | 1000x284 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2024 | 14 | P2a428257 | 1000x601 | 1000x612 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2024 | 55 | Pc19f3a68 | 1000x264 | 1000x275 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2024 | 86 | Pe2f11039 | 1000x443 | 1000x464 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | ufu-2025 | 19 | Pe0573ef8 | 1000x724 | 1000x735 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | unemat-2022-2 | 10 | Pe7806670 | 579x1027 | 579x845 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | unemat-2022-2 | 26 | P12561f55 | 579x1494 | 579x1309 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | unemat-2022-2 | 27 | P71a2c99e | 587x1497 | 587x913 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | unemat-2023 | 4 | P965bae21 | 587x2642 | 587x2194 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | unemat-2024-1 | 26 | Pdaf43568 | 579x1164 | 554x1655 | refeito do PDF, com o texto de apoio: página 12 |
+| 2026-12-22 | unemat-2024-1 | 27 | Pe5c2001b | 587x1026 | 554x1560 | refeito do PDF, com o texto de apoio: página 12, 13 |
+| 2026-12-22 | unemat-2025-1 | 35 | Pa7a4b948 | 574x3117 | 574x2671 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | unespar-2023 | 1 | P4ace9dcd | 936x311 | 1001x675 | refeito do PDF, com o texto de apoio: página 6 |
+| 2026-12-22 | unespar-2023 | 3 | P62ca9403 | 1000x510 | 980x1887 | refeito do PDF, com o texto de apoio: página 7, 8 |
+| 2026-12-22 | unespar-2023 | 4 | Pe92ce2de | 1000x391 | 980x1739 | refeito do PDF, com o texto de apoio: página 7, 8 |
+| 2026-12-22 | unespar-2024 | 17 | Pfeeca942 | 1000x409 | 1000x976 | texto de apoio do print da q16 + print da questão |
+| 2026-12-22 | unespar-2024 | 37 | P5a11c0e9 | 1000x1117 | 1000x929 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | unicamp-2021 | 9 | Pe306c4d1 | 542x380 | 542x938 | texto de apoio do print da q8 + print da questão |
+| 2026-12-22 | unicamp-2021-exh | 11 | Pc21e37cd | 542x363 | 542x1105 | texto de apoio do print da q10 + print da questão |
+| 2026-12-22 | unicamp-2021-exh | 38 | Pccd3758f | 542x455 | 542x465 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | unicamp-2021-exh | 72 | Pd854c762 | 576x667 | 576x680 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | unicamp-2024 | 2 | Pbc8edbd4 | 542x348 | 543x718 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | unicamp-2024 | 26 | P4637efd0 | 545x1289 | 545x1304 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | unicamp-indigena-2022 | 12 | Pce3c1f38 | 542x358 | 551x903 | texto de apoio do print da q11 + print da questão |
+| 2026-12-22 | unioeste-2022 | 33 | P9432fbb0 | 594x2296 | 594x2102 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | unirg-2022-1-paraiso | 4 | P01d5b29c | 513x262 | 1000x976 | texto de apoio do print da q1 + print da questão |
+| 2026-12-22 | unirg-2026-2 | 21 | P7e3a78a1 | 1000x1032 | 1000x801 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | unitins-2022-2 | 40 | P2484bfc9 | 1000x5246 | 1000x5049 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | unitins-2025-2 | 42 | P56bd4868 | 551x389 | 551x733 | texto de apoio do print da q41 + print da questão |
+| 2026-12-22 | upe-ssa3-2022 | 11 | P8a9696a9 | 1000x1668 | 1000x1675 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | upe-ssa3-2022 | 12 | Pc086241b | 1000x1675 | 1000x1632 | texto de apoio do print da  + print da questão |
+| 2026-12-22 | upe-ssa3-2023 | 10 | Pe195e941 | 1000x686 | 1000x1810 | texto de apoio do print da q9 + print da questão |
+| 2026-12-22 | upe-ssa3-2024 | 7 | P59e81ce0 | 1000x556 | 1000x3411 | texto de apoio do print da q4 e da q5 + print da questão |
+| 2026-12-22 | upe-ssa3-2024 | 30 | P375ae251 | 1000x682 | 1000x693 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | upe-ssa3-2024 | 51 | P107b40e5 | 1000x1558 | 1000x1576 | linha ou caixa partida na virada de página, refeita pelo PDF |
+| 2026-12-22 | upe-ssa3-2024 | 61 | Pe28a5b82 | 1000x609 | 1000x638 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | urca-2024-2 | 63 | Pf61514a6 | 563x1628 | 563x1015 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | urca-2025-1 | 5 | P1fe9a918 | 563x1100 | 563x495 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | urca-2025-1 | 66 | Pb73503e2 | 565x3802 | 565x3538 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | urca-2026-1 | 94 | P81a8a946 | 552x925 | 562x1469 | texto de apoio do print da q93 + print da questão |
+| 2026-12-22 | urca-2026-1 | 96 | P61659fe2 | 552x843 | 563x1377 | texto de apoio do print da q95 + print da questão |
+| 2026-12-22 | urca-2026-1 | 99 | P0f8a047b | 552x729 | 562x1249 | texto de apoio do print da q98 + print da questão |
+| 2026-12-22 | urca-2026-1 | 100 | Pe98ee5d0 | 533x759 | 562x1279 | texto de apoio do print da q98 + print da questão |

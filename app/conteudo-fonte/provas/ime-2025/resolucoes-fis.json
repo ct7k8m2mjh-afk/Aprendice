@@ -46,45 +46,45 @@
    "pista": "Antes de calcular o fluxo, some as resistências da parede e do isolante: o calor tem de passar pelas duas.",
    "passos": [
     {
-     "faz": "Calcule a resistência de cada camada",
-     "conta": "parede: 0,15 m/3 = 0,05 | isolante: 0,004 m/0,02 = 0,2 (m²·°C/W)",
-     "porque": "Espessuras em metro, porque a condutividade está em W/(m·°C). O isolante fino resiste quatro vezes mais que a parede grossa.",
+     "faz": "Escreva a lei da condução em camadas",
+     "conta": "Φ = k × A × ΔT/L → Φ = A × ΔT/R | R = L₁/k₁ + L₂/k₂",
+     "porque": "Na condução, o calor atravessa o sólido sem a matéria se deslocar. Φ é o calor por segundo; A, a área; L, a espessura; k, a condutividade (facilidade de conduzir). R = L/k é a resistência da camada. O calor cruza parede e isolante, então as resistências somam.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a resistência total",
+     "conta": "R = 0,15/3 + 0,004/0,02 → R = 0,05 + 0,2 = 0,25 m²·°C/W",
+     "porque": "15 cm = 0,15 m e 4 mm = 0,004 m, porque k está em W/(m · °C). O isolante, mesmo fino, resiste 4 vezes mais que a parede.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as resistências em série",
-     "conta": "R_total = 0,05 + 0,2 = 0,25 m²·°C/W",
-     "porque": "O mesmo calor atravessa as duas camadas, uma depois da outra.",
+     "faz": "Calcule o fluxo de calor",
+     "conta": "A = 2 × 0,84 = 1,68 m² | Φ = 1,68 × (295 − 45)/0,25 = 1,68 × 1 000 = 1 680 W",
+     "porque": "ΔT é a diferença entre as faces de fora do conjunto: 295 °C do lado da chama e 45 °C na face livre do isolante.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o fluxo pela parede inteira",
-     "conta": "Φ = (295 − 45)/0,25 × (2 × 0,84) = 1 000 × 1,68 = 1 680 W",
-     "porque": "ΔT entre as faces extremas dividido pela resistência dá o fluxo por m²; vezes a área dá o fluxo total.",
+     "faz": "Ache a energia em uma hora",
+     "conta": "E = Φ × t → E = 1 680 × 3 600 = 6 048 000 J",
+     "porque": "Watt é joule por segundo, e uma hora tem 60 × 60 = 3 600 s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe para energia em uma hora",
-     "conta": "E = 1 680 W × 3 600 s = 6 048 000 J",
-     "porque": "Watt é joule por segundo, e uma hora tem 3 600 s.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Divida pelo calor latente",
-     "conta": "m = 6 048 000 J/336 J/g = 18 000 g = 18 kg",
-     "porque": "Q = m·L_f; o J cancela e sobra grama, que vira quilo dividindo por 1 000.",
+     "faz": "Ache a massa de gelo",
+     "conta": "E = m × L_f → m = E/L_f | m = 6 048 000/336 = 18 000 g = 18 kg",
+     "porque": "L_f = 336 J/g é o calor que derrete 1 g de gelo. A massa máxima é a que usa toda a energia que atravessou a parede. São 18 kg: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 18 kg de gelo.",
    "checagem": "Confira pela temperatura da junção: o fluxo por m² é 1 000 W/m², então a queda na parede é 1 000 × 0,05 = 50 °C e no isolante 1 000 × 0,2 = 200 °C. 295 − 50 − 200 = 45 °C, exatamente a temperatura dada na face livre.",
    "erradas": {
-    "A": "1,5 kg não confere: com o fluxo de 1 680 W, fundir só 1,5 kg (504 000 J) levaria 300 s, ou seja, 5 minutos, não uma hora.",
-    "B": "Sai da conta certa com a vírgula deslocada: 18 000 g lidos como 1,8 kg. (18 000 g)/1 000 = 18 kg.",
-    "C": "15 kg não confere: daria 5 040 000 J, um fluxo de 1 400 W, que pede R_total = 0,3, e a soma das camadas é 0,05 + 0,2 = 0,25.",
-    "E": "20 kg não confere: exigiria 6 720 000 J em uma hora, fluxo de 1 867 W, maior do que as duas camadas em série deixam passar (1 680 W)."
+    "A": "Não confere: com 1 680 W, derreter 1 500 g (504 000 J) levaria só 300 s, 5 minutos, e não uma hora. Fica perto do 1,8 de quem erra a passagem de grama para quilo.",
+    "B": "Sai da conta certa com a vírgula deslocada: 18 000 g lidos como 1,8 kg. Cada quilo tem 1 000 g, então 18 000/1 000 = 18 kg.",
+    "C": "Não confere: 15 kg pedem 5 040 000 J em uma hora, fluxo de 1 400 W e R = 420/1 400 = 0,3. Só daria isso com o dobro da resistência da parede: 0,1 + 0,2. A soma certa é 0,05 + 0,2 = 0,25.",
+    "E": "Vem de esquecer a parede e usar só o isolante: 1,68 × 250/0,2 = 2 100 W, que derreteriam 22,5 kg, e marcar o valor mais próximo. Com as duas camadas, R = 0,25 e a massa é 18 kg."
    },
-   "armadilha": "Calcular o fluxo só pelo isolante (ou só pela parede): o calor atravessa as duas camadas, e as resistências somam.",
+   "armadilha": "Usar só o isolante, R = 0,2, dá 22,5 kg e empurra para a E, o valor mais próximo. O calor cruza as duas camadas, então as resistências somam: 0,05 + 0,2 = 0,25.",
    "alerta": "",
    "essencial": {
     "pede": "A massa de gelo fundida em 1 h pela energia que atravessa parede e isolante.",
@@ -100,20 +100,36 @@
   ],
   "quadro": [
    {
-    "linha": "R = 0,15/3 + 0,004/0,02 = 0,05 + 0,2 = 0,25",
-    "nota": "camadas em série"
+    "linha": "Φ = k × A × ΔT/L → Φ = A × ΔT/R",
+    "nota": "lei da condução"
    },
    {
-    "linha": "Φ = (295 − 45)/0,25 × 1,68 = 1 000 × 1,68 = 1 680 W",
-    "nota": "(ΔT/R) × área"
+    "linha": "R = L₁/k₁ + L₂/k₂",
+    "nota": "camadas em sequência"
    },
    {
-    "linha": "E = 1 680 × 3 600 = 6 048 000 J",
-    "nota": "1 h = 3 600 s"
+    "linha": "R = 0,15/3 + 0,004/0,02 → R = 0,05 + 0,2 = 0,25 m²·°C/W",
+    "nota": "parede + isolante"
+   },
+   {
+    "linha": "A = 2 × 0,84 = 1,68 m²",
+    "nota": "área da parede"
+   },
+   {
+    "linha": "Φ = 1,68 × (295 − 45)/0,25 = 1,68 × 1 000 = 1 680 W",
+    "nota": "calor por segundo"
+   },
+   {
+    "linha": "E = Φ × t → E = 1 680 × 3 600 = 6 048 000 J",
+    "nota": "t = 3 600 s"
+   },
+   {
+    "linha": "E = m × L_f → m = E/L_f",
+    "nota": "calor de fusão"
    },
    {
     "linha": "m = 6 048 000/336 = 18 000 g = 18 kg",
-    "nota": "Q = m·L"
+    "nota": "massa derretida"
    }
   ],
   "visual": null,
@@ -142,6 +158,7 @@
    "lote": "fis-0058"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]
@@ -1125,32 +1142,26 @@
    "passos": [
     {
      "faz": "Ache a pressão inicial do gás",
-     "conta": "desnível: 7 − 5 = 2 cm → p₁ = 70 + 2 = 72 cmHg",
-     "porque": "O mercúrio do ramo aberto está 2 cm acima do mercúrio do lado do gás; por Stevin, o gás aguenta a atmosfera mais essa coluna.",
+     "conta": "p₁ = p_atm + desnível → p₁ = 70 + (7 − 5) → p₁ = 72 cmHg",
+     "porque": "No nível 5, os dois lados do mercúrio têm a mesma pressão. No lado aberto, ela é a da atmosfera (70, enunciado) mais a dos 2 cm de mercúrio que há acima, até o 7. Em cmHg, cada cm de mercúrio soma 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Leia os comprimentos da coluna de gás",
+     "faz": "Leia o comprimento do gás",
      "conta": "L₁ = 50 − 5 = 45 cm | L₂ = 50 − 10 = 40 cm",
-     "porque": "O gás vai da graduação 50 (topo fechado) até o mercúrio: 5 na Figura 1 e 10 na Figura 2.",
+     "porque": "O gás vai do topo fechado, na graduação 50, até o mercúrio: 5 na Figura 1 e 10 na Figura 2.",
      "tipo": "localizar"
     },
     {
-     "faz": "Aplique Boyle",
-     "conta": "72 · 45 = p₂ · 40 → p₂ = (72 · 45)/40 → p₂ = 81 cmHg",
-     "porque": "A temperatura ficou constante e não houve vazamento: o produto pressão × volume se conserva, e o volume é proporcional ao comprimento.",
+     "faz": "Ache a nova pressão do gás",
+     "conta": "p₁ × L₁ = p₂ × L₂ → 72 × 45 = p₂ × 40 → p₂ = (72 × 45)/40 → p₂ = 81 cmHg",
+     "porque": "Em p × V = n × R × T, a temperatura T é constante e nenhum gás vaza (n fixo): pressão × volume não muda (lei de Boyle). O tubo tem a mesma largura, então o comprimento L substitui o volume V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Volte a Stevin para achar x",
-     "conta": "81 = 70 + (x − 10) → x − 10 = 11 → x = 21 cm",
-     "porque": "Na Figura 2 o desnível de mercúrio é x − 10, e ele precisa equilibrar a diferença entre a pressão do gás e a atmosférica.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "x = 21 cm → alternativa D",
-     "porque": "É o único valor que satisfaz Boyle e Stevin ao mesmo tempo.",
+     "faz": "Volte ao desnível para achar x",
+     "conta": "p₂ = p_atm + (x − 10) → 81 = 70 + (x − 10) → x − 10 = 11 → x = 21 cm",
+     "porque": "Na Figura 2, o lado aberto está em x e o lado do gás em 10. O 70 passa subtraindo e o 10, somando. Alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1158,11 +1169,11 @@
    "checagem": "Substitua de volta: com x = 21, o desnível é 11 cm e p₂ = 81 cmHg; 81 × 40 = 3 240 e 72 × 45 = 3 240. O produto p·L fecha igual nas duas figuras.",
    "erradas": {
     "A": "Sai de usar 50 cm (a graduação do topo) como coluna inicial de gás e 40 cm como final: 72 · 50/40 = 90 cmHg, desnível 20 cm, x = 30.",
-    "B": "Não confere: com x = 15 o desnível é 5 cm, p₂ = 75 cmHg, e 75 × 40 = 3 000, diferente de 72 × 45 = 3 240.",
-    "C": "Não confere: com x = 42 o desnível é 32 cm, p₂ = 102 cmHg, e 102 × 40 = 4 080, muito acima de 3 240.",
-    "E": "x = 10 deixaria os dois ramos no mesmo nível, com o gás em 70 cmHg; mas o gás foi comprimido de 45 para 40 cm, então sua pressão subiu acima de 72 cmHg."
+    "B": "x = 15 sai de achar que o novo desnível são os 5 cm que o mercúrio subiu do lado do gás (de 5 para 10). O desnível vem da pressão: 81 − 70 = 11 cm, e x = 10 + 11.",
+    "C": "x = 42 não confere: daria desnível de 42 − 10 = 32 cm e o gás a 70 + 32 = 102 cmHg. Pela lei de Boyle, espremer o gás de 45 para 40 cm leva a pressão só a 81 cmHg.",
+    "E": "x = 10 sai de achar que os dois lados ficam no mesmo nível. Aí o gás estaria a 70 cmHg, mas ele foi espremido e a pressão subiu para 81 cmHg: o lado aberto fica 11 cm mais alto."
    },
-   "armadilha": "Tomar a graduação do topo (50) como comprimento da coluna de gás: o gás começa na graduação 5 (Figura 1) e 10 (Figura 2), então L₁ = 45 cm e L₂ = 40 cm.",
+   "armadilha": "Tomar a graduação do topo, 50, como comprimento inicial do gás: 72 × 50/40 = 90 cmHg, desnível de 20 cm e x = 30 (A). O gás vai de 50 até 5: são 45 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A graduação x do mercúrio no ramo aberto depois de se acrescentar mercúrio ao manômetro.",
@@ -1178,24 +1189,24 @@
   ],
   "quadro": [
    {
-    "linha": "p₁ = 70 + (7 − 5) = 72 cmHg",
-    "nota": "Stevin na Figura 1"
+    "linha": "p₁ = p_atm + desnível → p₁ = 70 + (7 − 5) → p₁ = 72 cmHg",
+    "nota": "Figura 1: atmosfera + mercúrio"
    },
    {
-    "linha": "72 · 45 = p₂ · 40",
-    "nota": "Boyle com L₁ = 45 e L₂ = 40"
+    "linha": "L₁ = 50 − 5 = 45 cm",
+    "nota": "Figura 1"
    },
    {
-    "linha": "p₂ = (72 · 45)/40 = 81 cmHg",
-    "nota": "o 40 passa dividindo"
+    "linha": "L₂ = 50 − 10 = 40 cm",
+    "nota": "Figura 2"
    },
    {
-    "linha": "81 = 70 + (x − 10)",
-    "nota": "Stevin na Figura 2"
+    "linha": "p₁ × L₁ = p₂ × L₂ → 72 × 45 = p₂ × 40 → p₂ = (72 × 45)/40 → p₂ = 81 cmHg",
+    "nota": "lei de Boyle"
    },
    {
-    "linha": "x = 21 cm",
-    "nota": "o 70 passa subtraindo e o −10 passa somando"
+    "linha": "p₂ = p_atm + (x − 10) → 81 = 70 + (x − 10) → x − 10 = 11 → x = 21 cm",
+    "nota": "Figura 2: atmosfera + mercúrio"
    }
   ],
   "visual": null,
@@ -1216,7 +1227,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd59979ac": {
   "n": "20",

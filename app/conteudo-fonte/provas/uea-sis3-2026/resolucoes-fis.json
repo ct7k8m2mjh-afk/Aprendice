@@ -493,39 +493,39 @@
    "pista": "Para cada ponto, ache a imagem em cada espelho e veja se a reta de O até ela passa pelo espelho.",
    "passos": [
     {
-     "faz": "Monte as coordenadas na grade",
-     "conta": "O (2;2) | espelho de cima: y = 6, de x = 2 a 4 | espelho da esquerda: x = 0, de y = 1 a 3 | P (1;4), Q (5;5), R (5;3), S (4;1), T (1;1)",
-     "porque": "Origem no canto de baixo à esquerda, uma unidade por casa.",
+     "faz": "Leia as posições na grade",
+     "conta": "espelho de cima: de x = 2 a x = 4 | espelho da esquerda: de y = 1 a y = 3",
+     "porque": "Conte em casas a partir do canto de baixo, à esquerda: x para a direita, y para cima. Os pontos (x; y): O (2; 2), P (1; 4), Q (5; 5), R (5; 3), S (4; 1) e T (1; 1).",
      "tipo": "localizar"
     },
     {
-     "faz": "Teste o espelho de cima",
-     "conta": "a reta de O até a imagem cruza y = 6 em: P 1,3 | Q 4,4 | R 3,7 | S 2,9 | T 1,6 → só R e S caem entre 2 e 4",
-     "porque": "Imagem no espelho de cima: (x; 12 − y).",
+     "faz": "Ache onde o raio bate no espelho de cima",
+     "conta": "c = 2 + (x − 2) × 4/(4 + p)",
+     "porque": "c é a marca do espelho onde o raio bate. O olho vê a imagem, que fica p casas atrás do espelho se o ponto está p casas à frente. O está a 4 casas do espelho de cima: até ele, a reta anda a fração 4/(4 + p) do desvio x − 2.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Teste os pontos no espelho de cima",
+     "conta": "P: 2 − 1 × 4/6 ≈ 1,3 | Q: 2 + 3 × 4/5 = 4,4 | R: 2 + 3 × 4/7 ≈ 3,7 | S: 2 + 2 × 4/9 ≈ 2,9 | T: 2 − 1 × 4/9 ≈ 1,6",
+     "porque": "A distância p de cada ponto ao espelho de cima (y = 6) é: P 2, Q 1, R 3, S 5 e T 5. Só R e S caem entre 2 e 4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste o espelho da esquerda",
-     "conta": "a reta cruza x = 0 em: P 3,3 | Q 2,9 | R 2,3 | S 1,7 | T 1,3 → Q, R, S e T caem entre 1 e 3",
-     "porque": "Imagem no espelho da esquerda: (−x; y).",
+     "faz": "Teste R e S no espelho da esquerda",
+     "conta": "c = 2 + (y − 2) × 2/(2 + p) | R: 2 + 1 × 2/7 ≈ 2,3 | S: 2 − 1 × 2/6 ≈ 1,7",
+     "porque": "A ideia é a mesma, agora com y: O está a 2 casas desse espelho, R a 5 e S a 4. Os dois caem entre 1 e 3: R e S são vistos nos dois espelhos. Alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Fique com os que passam nos dois",
-     "conta": "R e S",
-     "porque": "É a alternativa D.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — R e S.",
    "checagem": "Confira R no espelho de cima pelos ângulos: O está 4 casas abaixo do espelho e R 3; a horizontal entre eles (3 casas) se divide na razão 4 : 3, e o ponto de reflexão fica em x ≈ 2 + 3 × 4/7 ≈ 3,7, dentro do espelho (de 2 a 4).",
    "erradas": {
-    "A": "Não confere: P não aparece em nenhum dos espelhos (as retas caem fora), e Q só aparece no espelho da esquerda.",
-    "B": "Não confere: P não aparece em nenhum espelho, e T aparece só no espelho da esquerda.",
+    "A": "Sai de escolher os pontos mais próximos do espelho de cima. Mas a reta de O até a imagem de P passa na marca 1,3 e a de Q, na 4,4: fora do espelho (de 2 a 4).",
+    "B": "Sai de escolher os pontos mais próximos do espelho da esquerda. Nele, T aparece, mas P não: a reta passa na marca 3,3, e o espelho vai de 1 a 3. No de cima, nenhum dos dois aparece.",
     "C": "Quem marca C testou só o espelho da esquerda, onde Q e R aparecem. No de cima, a reta de O até a imagem de Q passa na marca 4,4, fora do espelho (de 2 a 4).",
     "E": "Quem marca E testou só o espelho da esquerda, onde S e T aparecem. No de cima, a reta de O até a imagem de T passa na marca 1,6, fora do espelho (de 2 a 4)."
    },
-   "armadilha": "Testar só um dos espelhos: o enunciado pede os pontos vistos em AMBOS.",
+   "armadilha": "Testar só o espelho da esquerda, onde Q, R, S e T aparecem: isso leva a Q e R (letra C) ou a S e T (letra E). Nos dois espelhos, só R e S.",
    "alerta": "",
    "essencial": {
     "pede": "Os pontos que o observador vê nos dois espelhos ao mesmo tempo.",
@@ -541,16 +541,28 @@
   ],
   "quadro": [
    {
-    "linha": "de cima: imagem (x; 12 − y)",
-    "nota": "R e S"
+    "linha": "c = 2 + (x − 2) × 4/(4 + p)",
+    "nota": "onde o raio bate no espelho de cima"
    },
    {
-    "linha": "da esquerda: imagem (−x; y)",
-    "nota": "Q, R, S, T"
+    "linha": "R: 2 + 3 × 4/7 ≈ 3,7",
+    "nota": "entre 2 e 4: visto em cima"
    },
    {
-    "linha": "nos dois: R e S",
-    "nota": "D"
+    "linha": "S: 2 + 2 × 4/9 ≈ 2,9",
+    "nota": "entre 2 e 4: visto em cima"
+   },
+   {
+    "linha": "c = 2 + (y − 2) × 2/(2 + p)",
+    "nota": "onde bate no espelho da esquerda"
+   },
+   {
+    "linha": "R: 2 + 1 × 2/7 ≈ 2,3",
+    "nota": "entre 1 e 3: visto à esquerda"
+   },
+   {
+    "linha": "S: 2 − 1 × 2/6 ≈ 1,7",
+    "nota": "entre 1 e 3: visto à esquerda"
    }
   ],
   "visual": null,
@@ -563,7 +575,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7d5f3129": {
   "n": "46",

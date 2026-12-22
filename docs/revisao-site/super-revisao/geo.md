@@ -16,7 +16,8 @@ Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresp
 conta 1 (corrigidos lote a lote).
 
 ORDEM DO DONO (22/12): "realize todas sem parar e depois publique": terminar todos os conteúdos de Geografia (até G13.2) sem pedir confirmação e então publicar no ar.
-CONTINUAR DE: G06 a G09 no fluxo automático (ferramentas/super-revisao/fluxo-geo); depois G10 a G13, na ordem; por fim auditar 100% de G01.1 a G03.6 (feitos antes da auditoria total), telas de todas as questões (varre.cjs, só computador) e publicar por ordem do dono. estado.py diz o que falta de cada lote.
+PAUSADA em 22/12/2026 por ordem do dono ("Pausar super revisão agora"): não retomar sem ele mandar. 1.856 de 2.684 questões fechadas; nada ficou aplicado pela metade; nada disto foi publicado ainda.
+CONTINUAR DE: G10.2 (professor e aluno já leram G10.2 e parte de G10.3, em trabalho/, que se perde se a máquina for trocada; estado.py diz o que há), depois G10.3 a G13, na ordem; por fim (1) auditar 100% de G01.1 a G03.6, (2) conferir fatos em fonte de G06.3 a G07.2, G08.2 e G07.4 a G10.1, (3) conferir e aplicar as 7 correções de texto alto demais em geo-altura-pendente.json, (4) telas de todas as questões (varre.cjs, 1280 e 1440), (5) publicar. No máximo 17 lotes por vez, por causa das 200 buscas por turno.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -49,9 +50,33 @@ CONTINUAR DE: G06 a G09 no fluxo automático (ferramentas/super-revisao/fluxo-ge
 | G05.2 | 15 | 1 | 84 | 9/35/37 | — | 14 / 1 |
 | G05.3 | 23 | 2 | 140 | 5/59/74 | — | 18 / 5 (P61b0a5dd: leigo-limite, máscara do teste escondeu o nome do país) |
 | G05.4 | 60 | 4 | 337 | 21/130/146 | — | 55 / 5 |
+| G06.1 | 36 | 3 | 214 | 7/69/102 | P8968ace3 C discutível (oficial mantida, alerta explica) | 35 / 1 |
+| G06.2 | 56 | 4 | 386 | 21/124/155 | P049cc1d2 E discutível (oficial mantida, alerta explica) | 55 / 1 |
+| G06.3 | 62 | 4 | 353 | 46/123/127 | P2ab6f5de A e Pcbd6ccdb E discutíveis (oficial mantida, alerta explica) | 58 / 4 |
+| G06.4 | 22 | 2 | 98 | 7/24/57 | — | 21 / 1 |
+| G06.5 | 25 | 2 | 162 | 26/57/74 | — | 24 / 1 |
+| G06.6 | 26 | 2 | 189 | 11/63/77 | — | 26 / 0 |
+| G07.1 | 40 | 3 | 221 | 0/93/95 | P6cbbac45 B discutível (oficial mantida, alerta explica) | 38 / 2 |
+| G07.2 | 34 | 3 | 174 | 5/72/92 | P04bcb0e4 C discutível (oficial mantida, alerta explica) | 29 / 5 |
+| G07.3 | 32 | 2 | 169 | 10/56/63 | Pdee25eed B e Pf2f395bf B discutíveis (oficial mantida, alerta explica) | 30 / 2 |
+| G07.4 | 70 | 5 | 401 | 39/156/168 | P003f65f8 D e Pa85a142d A discutíveis (oficial mantida, alerta explica) | 62 / 8 |
+| G07.5 | 35 | 3 | 238 | 7/62/114 | Pd45143b0 A discutível (oficial mantida, alerta explica) | 33 / 2 |
+| G08.1 | 21 | 2 | 155 | 7/45/54 | P1177d57f B discutível (oficial mantida, alerta explica) | 19 / 2 |
+| G08.2 | 18 | 2 | 107 | 2/46/43 | — | 17 / 1 |
+| G08.3 | 72 | 5 | 483 | 40/176/192 | P2ec6c1a3 A discutível (oficial mantida, alerta explica) | 67 / 5 |
+| G08.4 | 27 | 2 | 147 | 7/60/52 | P2ccc6710 A discutível (oficial mantida, alerta explica) | 23 / 4 |
+| G08.5 | 23 | 2 | 171 | 10/72/60 | P035f3269 A discutível (oficial mantida, alerta explica) | 22 / 1 |
+| G08.6 | 15 | 1 | 63 | 14/11/37 | P1638399d A discutível (oficial mantida, alerta explica) | 14 / 1 |
+| G09.1 | 25 | 2 | 164 | 14/52/70 | — | 25 / 0 |
+| G09.2 | 10 | 1 | 62 | 2/20/23 | — | 10 / 0 |
+| G09.3 | 42 | 3 | 324 | 24/69/136 | — | 40 / 2 |
+| G09.4 | 27 | 2 | 193 | 6/70/80 | — | 26 / 1 |
+| G09.5 | 34 | 3 | 241 | 12/70/117 | Pd40bb8e7 B discutível (oficial mantida, alerta explica) | 33 / 1 |
+| G09.6 | 41 | 3 | 281 | 22/73/127 | Pf99bdc98 E discutível (oficial mantida, alerta explica) | 41 / 0 |
+| G10.1 | 115 | 8 | 755 | 29/247/331 | Peec6f587 C e Pe9cc7515 C discutíveis (oficial mantida, alerta explica) | 109 / 6 |
 
 ## Gabaritos para a coordenação
-- Discutíveis, com o oficial mantido e explicado no alerta: P355297ff (UNIRG 2026 q43, D), P077a472a (FMABC 2023 q35, B), Pb8514046 (Unitins 2025/2 q24, B), P7c3d1af6 (São Camilo 2023, A), Pca41f424 (C), Pd4c8ba61 (UEA 2027, C), P8968ace3 (São Camilo 2020/1 q13, C), P049cc1d2 (UDESC 2025/1 q46 da prova, 96 no site, E; dois marcaram A às cegas com certeza alta, a mais frágil da lista; gabarito pós-recursos não achado na web), P2ab6f5de (UFPR 2020 q72, A), Pcbd6ccdb (UPE SSA3 2024, E), P6cbbac45 (UPE SSA3 2021, B), P1177d57f (UECE 2026/1 q38, B) e P2ec6c1a3 (UPE SSA3 2023, A).
+- Discutíveis, com o oficial mantido e explicado no alerta: P355297ff (UNIRG 2026 q43, D), P077a472a (FMABC 2023 q35, B), Pb8514046 (Unitins 2025/2 q24, B), P7c3d1af6 (São Camilo 2023, A), Pca41f424 (C), Pd4c8ba61 (UEA 2027, C), P8968ace3 (São Camilo 2020/1 q13, C), P049cc1d2 (UDESC 2025/1 q46 da prova, 96 no site, E; dois marcaram A às cegas com certeza alta, a mais frágil da lista; gabarito pós-recursos não achado na web), P2ab6f5de (UFPR 2020 q72, A), Pcbd6ccdb (UPE SSA3 2024, E), P6cbbac45 (UPE SSA3 2021, B), P1177d57f (UECE 2026/1 q38, B) P2ec6c1a3 (UPE SSA3 2023, A), P04bcb0e4 (UFPR 2025 q44, C), Pdee25eed (UDESC 2024/1 q92, B), Pf2f395bf (FMABC 2024 q36, B), P003f65f8 (Cederj 2023/2 q20, D), Pa85a142d (Unitins 2020/1 q23, A), Pd45143b0 (UEMA 2026 q29, A), P2ccc6710 (PUC Minas 2025/1 q17, A), P035f3269 (UEL 2024 q48, A; a afirmativa III é aceita em linguagem comum) e P1638399d (Fuvest 2027 q44, A; comando mal casado com a alternativa), Pd40bb8e7 (Santa Casa 2026 q37, B), Pf99bdc98 (E; o enunciado não dá o critério e dois marcaram C), Peec6f587 (C) e Pe9cc7515 (UEMA 2021 q18, C).
 
 ## Texto da questão para a coordenação (DADO)
 - G02.6 (22/12): Pfb08161b (UFU 2023 q30) com o print cortado na última linha da alternativa D e o texto da D também sem o fim; P18c4344c com transcrição ilegível (OCR, D ilegível, sem campo de alternativas); Pf68c5b54 sem as lacunas "________" no comando.

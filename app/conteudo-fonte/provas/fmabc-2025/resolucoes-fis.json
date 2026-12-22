@@ -387,39 +387,45 @@
    "pista": "Calcule quanto calor cada grama de gelo precisa para virar água a 0 °C.",
    "passos": [
     {
+     "faz": "Escreva as duas fórmulas do calor",
+     "conta": "Q = m × c × ΔT | Q = m × L",
+     "porque": "Q é o calor trocado, m a massa, c o calor específico (calor para 1 g mudar 1 °C) e ΔT a variação de temperatura. Para derreter, a temperatura não muda e vale a segunda: L é o calor latente, que derrete 1 g.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Calcule o calor que a água cede",
-     "conta": "Q = 450 × 1 × 20 = 9000 cal",
-     "porque": "A água vai de 20 °C para 0 °C.",
+     "conta": "Q = 450 × 1 × (20 − 0) → Q = 9000 cal",
+     "porque": "São 450 g de água, com c = 1 cal/(g × °C), que esfriam de 20 °C até 0 °C, a temperatura final pedida.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor por grama de gelo",
-     "conta": "0,5 × 20 + 80 = 10 + 80 = 90 cal/g",
-     "porque": "Cada grama sobe de −20 °C a 0 °C (calor sensível) e depois derrete (calor latente).",
+     "faz": "Calcule o que 1 g de gelo recebe",
+     "conta": "esquentar 1 g: 0,5 × 20 = 10 cal | derreter 1 g: 80 cal | total: 10 + 80 = 90 cal",
+     "porque": "O gelo primeiro sobe de −20 °C a 0 °C (20 °C, com c do gelo = 0,5) e depois derrete, com L = 80 cal/g. Os valores estão na tabela.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a massa de gelo",
-     "conta": "m_gelo = 9000/90 = 100 g",
-     "porque": "O calor cedido pela água é todo usado pelo gelo.",
+     "conta": "90 × m = 9000 → m = 9000/90 = 100 g",
+     "porque": "Recipiente isolado, nada se perde para fora: o calor que a água cede é o que o gelo recebe, 90 cal em cada um dos m gramas. O 90 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a água final",
      "conta": "450 + 100 = 550 g",
-     "porque": "Todo o gelo virou água a 0 °C e se juntou à água inicial.",
+     "porque": "A questão pede toda a água líquida no fim: a que já estava lá e a que veio do gelo. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 550 g.",
    "checagem": "Substitua de volta: 100 g de gelo pedem 100 × 0,5 × 20 = 1000 cal para chegar a 0 °C e 100 × 80 = 8000 cal para derreter, total 9000 cal, exatamente o que os 450 g de água cedem.",
    "erradas": {
-    "A": "Não confere: seriam 75 g de gelo, que pedem 75 × 90 = 6750 cal, e a água cede 9000 cal.",
-    "B": "Não confere: seriam 125 g de gelo, que pedem 125 × 90 = 11250 cal, mais que os 9000 cal que a água cede.",
-    "C": "Não confere: seriam 150 g de gelo, que pedem 150 × 90 = 13500 cal, mais que os 9000 cal que a água cede.",
-    "E": "Não confere: seriam 175 g de gelo, que pedem 175 × 90 = 15750 cal, quase o dobro dos 9000 cal que a água cede."
+    "A": "525 g não confere: seriam 75 g de gelo, que só recebem 75 × 90 = 6750 cal dos 9000 cal cedidos, e a água não chegaria a 0 °C. O engano é pôr gelo de menos.",
+    "B": "Chega perto quem subtrai o aquecimento do gelo: 9000/(80 − 10) ≈ 129 g, e 450 + 129 = 579 g. As duas etapas gastam calor, então somam: 90 cal por grama e 100 g de gelo.",
+    "C": "Sai de usar no gelo o c da água (1 × 20 = 20) e ainda subtrair: 9000/(80 − 20) = 150 g, e 450 + 150 = 600 g. O c do gelo é 0,5, e as duas etapas se somam.",
+    "E": "625 g não confere: seriam 175 g de gelo, que pedem 175 × 90 = 15750 cal, bem mais que os 9000 cal cedidos. O engano é pôr gelo demais: sobraria gelo, e a pessoa quer só água líquida."
    },
-   "armadilha": "Esquecer o calor para levar o gelo de −20 °C a 0 °C, ou responder só a massa de gelo em vez da água total.",
+   "armadilha": "Subtrair o aquecimento do gelo em vez de somar: 9000/(80 − 10) ≈ 129 g, e 450 + 129 = 579 g, perto da B. O gelo recebe calor nas duas etapas: 10 + 80 = 90 cal por grama.",
    "alerta": "",
    "essencial": {
     "pede": "A massa de água líquida a 0 °C no fim, misturando gelo a −20 °C com 450 g de água a 20 °C.",
@@ -435,20 +441,44 @@
   ],
   "quadro": [
    {
-    "linha": "Q_água = 450 × 1 × 20 = 9000 cal",
-    "nota": "água cede"
+    "linha": "Q = m × c × ΔT",
+    "nota": "muda a temperatura"
    },
    {
-    "linha": "por grama de gelo: 0,5 × 20 + 80 = 90 cal",
-    "nota": "aquece e derrete"
+    "linha": "Q = m × L",
+    "nota": "derrete"
    },
    {
-    "linha": "m_gelo = 9000/90 = 100 g",
-    "nota": "balanço"
+    "linha": "Q = 450 × 1 × (20 − 0)",
+    "nota": "água de 20 °C a 0 °C"
+   },
+   {
+    "linha": "Q = 9000 cal",
+    "nota": "calor cedido"
+   },
+   {
+    "linha": "esquentar 1 g: 0,5 × 20 = 10 cal",
+    "nota": "de −20 °C a 0 °C"
+   },
+   {
+    "linha": "derreter 1 g: 80 cal",
+    "nota": "calor latente dado"
+   },
+   {
+    "linha": "total: 10 + 80 = 90 cal",
+    "nota": "por grama de gelo"
+   },
+   {
+    "linha": "90 × m = 9000",
+    "nota": "recebido = cedido"
+   },
+   {
+    "linha": "m = 9000/90 = 100 g",
+    "nota": "massa de gelo"
    },
    {
     "linha": "450 + 100 = 550 g",
-    "nota": "água final"
+    "nota": "água inicial + gelo derretido"
    }
   ],
   "visual": null,
@@ -461,7 +491,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdb7908b8": {
   "n": "57",
@@ -492,33 +525,39 @@
    "pista": "Meça as distâncias a partir da lanterna, não da esfera.",
    "passos": [
     {
-     "faz": "Some as distâncias até a parede",
-     "conta": "30 + 90 = 120 cm",
-     "porque": "O vértice do cone é a lanterna.",
+     "faz": "Veja os triângulos semelhantes",
+     "conta": "d/D = L/a",
+     "porque": "A luz anda em linha reta: os raios saem da lanterna, passam rente à esfera e vão até a parede. Formam dois triângulos com a mesma ponta e os mesmos ângulos. Neles, diâmetro e distância à lanterna crescem na mesma proporção.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Separe os dados",
+     "conta": "D = 10 cm | a = 30 cm",
+     "porque": "D é o diâmetro da esfera (enunciado) e a, a distância da lanterna à esfera (figura). Na parede, d é o diâmetro da sombra e L, a distância até a lanterna.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a distância até a parede",
+     "conta": "L = 30 + 90 → L = 120 cm",
+     "porque": "São 30 cm da lanterna à esfera e mais 90 cm da esfera à parede (figura).",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a semelhança",
-     "conta": "d/10 = 120/30 = 4",
-     "porque": "Diâmetros proporcionais às distâncias à lanterna.",
+     "faz": "Calcule o diâmetro da sombra",
+     "conta": "d/10 = 120/30 → d/10 = 4 → d = 4 × 10 → d = 40 cm",
+     "porque": "A parede está 4 vezes mais longe que a esfera; a sombra é 4 vezes maior. Alternativa C.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Calcule d",
-     "conta": "d = 4 × 10 = 40 cm",
-     "porque": "É a alternativa C.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 40 cm.",
    "checagem": "A parede está 4 vezes mais longe da lanterna que a esfera (120/30), então a sombra tem 4 vezes o diâmetro da esfera: 40 cm.",
    "erradas": {
-    "A": "Não confere: 60 cm exigiria a parede a 6 × 30 = 180 cm da lanterna, mas ela está a 120 cm.",
+    "A": "Junta dois enganos: toma 10 cm como raio (diâmetro 20 cm) e usa 90 cm no lugar de 120 cm: 20 × 90/30 = 60 cm. O diâmetro é 10 cm e a parede está a 120 cm da lanterna.",
     "B": "Quem marca B toma os 10 cm por raio. A parede está 4 vezes mais longe da lanterna que a esfera (120 cm e 30 cm): sombra de raio 40 cm, diâmetro 80 cm. Mas 10 cm é o diâmetro.",
-    "D": "Não confere: 50 cm exigiria a parede a 150 cm da lanterna, mas ela está a 120 cm.",
-    "E": "Não confere: 75 cm exigiria a parede a 225 cm da lanterna, mas ela está a 120 cm."
+    "D": "Acha a sombra certa, 40 cm, e ainda soma os 10 cm da esfera: 50 cm. A conta 4 × 10 já dá o diâmetro inteiro da sombra.",
+    "E": "Não confere: 75 cm é 7,5 vezes a esfera, e a parede teria de estar a 7,5 × 30 = 225 cm da lanterna; ela está a 120 cm. O engano mais perto, tomar 10 cm como raio, dá 80 cm."
    },
-   "armadilha": "Usar 90 cm (distância esfera–parede) no lugar de 120 cm (lanterna–parede): com 90/30 sairia 30 cm.",
+   "armadilha": "Tomar os 10 cm como raio da esfera e marcar B (80 cm). O enunciado diz diâmetro: 10 cm já é a largura inteira.",
    "alerta": "",
    "essencial": {
     "pede": "O diâmetro da sombra da esfera na parede.",
@@ -534,16 +573,16 @@
   ],
   "quadro": [
    {
-    "linha": "30 + 90 = 120 cm",
-    "nota": "lanterna → parede"
+    "linha": "d/D = L/a",
+    "nota": "triângulos semelhantes"
    },
    {
-    "linha": "d/10 = 120/30",
-    "nota": "semelhança"
+    "linha": "L = 120 cm",
+    "nota": "lanterna até a parede"
    },
    {
     "linha": "d = 40 cm",
-    "nota": "diâmetro"
+    "nota": "diâmetro da sombra"
    }
   ],
   "visual": null,
@@ -556,7 +595,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0027"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paf31f95b": {
   "n": "58",

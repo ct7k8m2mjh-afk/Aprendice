@@ -537,38 +537,32 @@
    "passos": [
     {
      "faz": "Leia os estados no gráfico",
-     "conta": "A: P = 20 MPa, V = 50 m³ | B: P = 60 MPa, V = 150 m³",
-     "porque": "As linhas tracejadas levam cada ponto aos eixos.",
+     "conta": "A: P = 20 MPa, V = 50 m³, T = 50 K | B: P = 60 MPa, V = 150 m³, T = ?",
+     "porque": "As linhas tracejadas levam cada ponto aos eixos. A temperatura de A vem do enunciado, já em kelvin, a escala que começa no zero absoluto e a única em que a lei dos gases vale.",
      "tipo": "localizar"
     },
     {
-     "faz": "Monte a lei geral dos gases",
-     "conta": "20 × 50/50 = 60 × 150/TB",
-     "porque": "A massa de gás é a mesma, então P·V/T vale o mesmo em A e em B.",
+     "faz": "Escolha a lei e isole TB",
+     "conta": "(PA × VA)/TA = (PB × VB)/TB → TB = (PB × VB × TA)/(PA × VA)",
+     "porque": "Pela lei dos gases ideais, P × V = n × R × T. A massa de gás é a mesma (n fixo) e R é constante, então (P × V)/T não muda, seja qual for a forma da curva.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole TB",
-     "conta": "20 = 9000/TB → TB = 9000/20 → TB = 450 K",
-     "porque": "TB passa multiplicando e o 20 passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao valor",
-     "conta": "TB = 450 K → alternativa C",
-     "porque": "É a única temperatura que mantém P·V/T igual nos dois pontos.",
+     "faz": "Substitua e calcule",
+     "conta": "TB = (60 × 150 × 50)/(20 × 50) → TB = (60 × 150)/20 → TB = 9000/20 → TB = 450 K",
+     "porque": "O 50 de cima se cancela com o de baixo. MPa e m³ também se cancelam, por isso não é preciso converter. Alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — TB = 450 K.",
    "checagem": "Por proporção: a pressão triplicou (20 → 60) e o volume triplicou (50 → 150), então a temperatura fica 3 × 3 = 9 vezes maior: 9 × 50 K = 450 K.",
    "erradas": {
-    "A": "Não confere: com TB = 100 K, P·V/T em B daria 9000/100 = 90, e em A vale 20 × 50/50 = 20.",
+    "A": "100 K não confere: seria só o dobro de 50 K. A pressão triplica e o volume triplica, então a temperatura fica 3 × 3 = 9 vezes maior.",
     "B": "Quem marca B soma os efeitos: a pressão triplica (T vai a 150 K) e o volume triplica (mais 150 K), dando 300 K. Os fatores se multiplicam: 50 × 3 × 3 = 450 K.",
-    "D": "Não confere: com TB = 600 K, P·V/T em B daria 9000/600 = 15, diferente dos 20 de A.",
-    "E": "Não confere: com TB = 900 K, P·V/T em B daria 9000/900 = 10, metade dos 20 de A."
+    "D": "600 K não confere: seria 12 vezes os 50 K. Pelo gráfico, a pressão triplica (20 para 60) e o volume triplica (50 para 150): a temperatura fica 9 vezes maior.",
+    "E": "900 K não confere: seria 18 vezes os 50 K, o dobro do certo. Os fatores são só dois, 3 da pressão e 3 do volume: 3 × 3 = 9, e 50 × 9 = 450 K."
    },
-   "armadilha": "Considerar só uma das variações: a pressão e o volume triplicam juntos, e cada uma multiplica a temperatura por 3.",
+   "armadilha": "Somar os efeitos em vez de multiplicar: pressão 3 vezes e volume 3 vezes viram 3 + 3 = 6, e 50 × 6 = 300 K (B). O certo é 3 × 3 = 9, e 50 × 9 = 450 K.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura do gás no ponto B do diagrama P × V.",
@@ -584,20 +578,20 @@
   ],
   "quadro": [
    {
-    "linha": "20 × 50/50 = 60 × 150/TB",
-    "nota": "P·V/T igual em A e B"
+    "linha": "A: P = 20 MPa, V = 50 m³, T = 50 K",
+    "nota": "ponto A"
    },
    {
-    "linha": "20 = 9000/TB",
-    "nota": "efetuar os produtos"
+    "linha": "B: P = 60 MPa, V = 150 m³, T = ?",
+    "nota": "ponto B"
    },
    {
-    "linha": "TB = 9000/20",
-    "nota": "TB passa multiplicando, o 20 dividindo"
+    "linha": "(PA × VA)/TA = (PB × VB)/TB → TB = (PB × VB × TA)/(PA × VA)",
+    "nota": "lei geral dos gases"
    },
    {
-    "linha": "TB = 450 K",
-    "nota": "resultado"
+    "linha": "TB = (60 × 150 × 50)/(20 × 50) → TB = (60 × 150)/20 → TB = 9000/20 → TB = 450 K",
+    "nota": "o 50 se cancela"
    }
   ],
   "visual": null,
@@ -610,7 +604,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbef97dca": {
   "n": "45",

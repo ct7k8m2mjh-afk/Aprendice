@@ -1063,39 +1063,39 @@
    "pista": "Antes de usar PV = nRT, pergunte: o gás empurrou alguma coisa ao se expandir?",
    "passos": [
     {
-     "faz": "Anote calor e trabalho",
-     "conta": "Q = 0 (isolado) | W = 0 (expande para o vácuo)",
-     "porque": "Trabalho exige força contra o que resiste; no vácuo não há pressão externa contra o gás.",
+     "faz": "Veja se há calor",
+     "conta": "Q = 0",
+     "porque": "Q é o calor que entra no gás. O recipiente é isolado, e o enunciado diz que não há troca de calor.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Veja se há trabalho",
+     "conta": "W = 0",
+     "porque": "W é o trabalho que o gás faz, que só existe quando ele empurra algo. Na região B há vácuo: nada resiste ao gás.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique a 1ª lei",
      "conta": "ΔU = Q − W → ΔU = 0 − 0 → ΔU = 0",
-     "porque": "Sem energia entrando ou saindo, a energia interna não muda.",
+     "porque": "A energia interna (U) muda com o calor que entra menos o trabalho que o gás faz. Sem nenhum dos dois, ela não muda.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para a temperatura",
-     "conta": "gás ideal: ΔU = 0 → T_final = T_A",
-     "porque": "A energia interna do gás ideal depende só da temperatura.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque",
-     "conta": "T_final = T_A",
-     "porque": "O volume triplicou e a pressão caiu, mas a temperatura ficou a mesma: alternativa C.",
+     "conta": "T final = T_A",
+     "porque": "No gás ideal, a energia interna é a agitação das moléculas, e a temperatura mede essa agitação. Mesma energia, mesma temperatura. O que cai é a pressão, pois o gás ocupa mais espaço. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a temperatura final é T_A.",
    "checagem": "Confira com PV = nRT: o volume vai de V_A para 3V_A e a pressão cai para p_A/3; o produto pV não muda, então T não muda. Tudo consistente.",
    "erradas": {
-    "A": "T_A/3 é o fator da pressão, não da temperatura: p_A·V_A/(3V_A) = p_A/3. A temperatura fica igual.",
-    "B": "Sai de usar a razão V_A/V_B = 1/2 como se T caísse com o volume; o gás ocupa 3V_A e, sem calor nem trabalho, T não muda.",
-    "D": "Sai de supor T proporcional ao volume (como numa isobárica) com V_B/V_A = 2; a pressão não fica constante aqui.",
-    "E": "Sai de supor pressão constante: T ∝ V com V indo de V_A para 3V_A daria 3T_A. Na expansão livre a pressão cai."
+    "A": "Sai de ver o volume passar de V_A para 3V_A e dividir a temperatura por 3. O que cai a um terço é a pressão. Sem calor nem trabalho, a temperatura não muda.",
+    "B": "Sai de usar V_A/V_B = 1/2 e achar que a temperatura cai na mesma razão. O gás ocupa as duas partes e, sem calor nem trabalho, a temperatura não muda.",
+    "D": "Sai de usar V_B/V_A = 2 e fazer a temperatura crescer com o volume. Isso só vale com pressão constante, e aqui a pressão cai.",
+    "E": "Sai de ver o volume passar de V_A para 3V_A e triplicar a temperatura. Temperatura proporcional ao volume só vale com pressão constante; aqui a pressão cai a um terço."
    },
-   "armadilha": "Achar que todo gás que se expande esfria: isso vale na expansão adiabática contra um êmbolo, não na expansão para o vácuo, onde W = 0.",
+   "armadilha": "Achar que todo gás que se expande esfria e marcar A ou B. Ele só esfria se gastar energia empurrando algo; no vácuo não há o que empurrar.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura final de um gás ideal que se expande livremente para o vácuo num recipiente isolado.",
@@ -1111,16 +1111,20 @@
   ],
   "quadro": [
    {
-    "linha": "Q = 0 | W = 0",
-    "nota": "isolado e expansão no vácuo"
+    "linha": "Q = 0",
+    "nota": "isolado"
    },
    {
-    "linha": "ΔU = 0 − 0 = 0",
+    "linha": "W = 0",
+    "nota": "expansão no vácuo"
+   },
+   {
+    "linha": "ΔU = Q − W → ΔU = 0 − 0 → ΔU = 0",
     "nota": "1ª lei"
    },
    {
-    "linha": "T_final = T_A",
-    "nota": "gás ideal: U só depende de T"
+    "linha": "T final = T_A",
+    "nota": "U só depende de T"
    }
   ],
   "visual": null,
@@ -1133,7 +1137,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paa98b026": {
   "n": "9",
@@ -1767,44 +1774,44 @@
    "passos": [
     {
      "faz": "Teste I",
-     "conta": "fechado e reversível: Q ≠ 0 → ΔS = Q/T ≠ 0 → errada",
-     "porque": "Uma expansão isotérmica reversível de um gás em sistema fechado recebe calor e aumenta a entropia; constante só se for adiabático.",
-     "tipo": "eliminar"
+     "conta": "ΔS = Q/T",
+     "porque": "Entropia (S) mede a desordem. Em processo reversível, com temperatura (T) constante, ela muda se há calor (Q). Sistema fechado não troca matéria, mas pode trocar calor. I diz que S fica constante: errada.",
+     "tipo": "comparar"
     },
     {
      "faz": "Teste II",
-     "conta": "ciclo: estado final = estado inicial → ΔS = 0 → certa",
-     "porque": "Entropia é função de estado; no fim do ciclo de Carnot o sistema volta ao estado de partida.",
-     "tipo": "eliminar"
+     "conta": "ciclo de Carnot completo: ΔS = 0",
+     "porque": "A entropia depende só do estado, e no fim do ciclo o sistema volta ao estado inicial. II está certa.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Escreva a 1ª lei",
+     "conta": "ΔU = Q − W",
+     "porque": "A variação da energia interna (U) é o calor recebido menos o trabalho feito pelo gás (W). Serve para III e IV.",
+     "tipo": "localizar"
     },
     {
      "faz": "Teste III",
-     "conta": "isotérmica: ΔU = 0 | adiabática: ΔU = −W ≠ 0 → |ΔU| adiabática > 0 → certa",
-     "porque": "No gás ideal, U depende só de T: fixa na isotérmica, cai na expansão adiabática.",
-     "tipo": "eliminar"
+     "conta": "isotérmica: ΔU = 0 | adiabática: ΔU = 0 − W → ΔU = −W",
+     "porque": "No gás ideal, U é só a energia do movimento das partículas, que a temperatura mede: na isotérmica, U não muda. Na adiabática Q = 0, e o gás se expande gastando U. A variação é maior nela: III está certa.",
+     "tipo": "comparar"
     },
     {
      "faz": "Teste IV",
-     "conta": "Q = 0 → ΔU = −W → certa",
-     "porque": "Num caminho adiabático entre dois estados, o trabalho mede exatamente a variação de energia interna.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Junte as erradas",
-     "conta": "errada: só I",
-     "porque": "II, III e IV são verdadeiras. É a alternativa A.",
+     "conta": "trabalho adiabático: |ΔU| = |W|",
+     "porque": "Sem calor, toda a variação de energia interna aparece como trabalho; medir W é medir ΔU. IV está certa. A questão pede a errada: só I, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — apenas a afirmação I está errada.",
    "checagem": "Contraexemplo de I: aqueça devagar um gás em recipiente rígido e fechado; o processo pode ser reversível, o gás recebe calor e ΔS > 0. Se I fosse verdade, nenhum aquecimento reversível mudaria a entropia.",
    "erradas": {
-    "B": "B inclui II e IV, que são verdadeiras: entropia é função de estado (zero no ciclo) e o trabalho adiabático mede ΔU.",
-    "C": "C inclui II e III, que são verdadeiras, e deixa de fora I, que é falsa.",
-    "D": "D marca III, que é verdadeira: na isotérmica do gás ideal ΔU = 0 e na adiabática ΔU = −W ≠ 0; e deixa de fora I.",
-    "E": "E marca IV, que é verdadeira (Q = 0 → ΔU = −W), e deixa de fora I, que é falsa."
+    "B": "Quem marca B acerta I, mas acha que a entropia muda no ciclo e que só o calor mede energia interna. No fim do ciclo S volta ao valor inicial (II), e sem calor ΔU = −W (IV).",
+    "C": "Quem marca C acha que trocar calor no ciclo muda a entropia do sistema (II) e que as duas expansões gastam igual (III). O ciclo volta ao início, e na isotérmica ΔU = 0. Faltou ver o erro da I.",
+    "D": "Quem marca D pensa que, sem receber calor, a energia interna não muda. É o contrário: na adiabática o gás faz trabalho com a própria energia; na isotérmica ΔU = 0. III está certa.",
+    "E": "Quem marca E liga energia interna só a calor. Pela 1ª lei, ΔU = Q − W: sem calor, o trabalho mede toda a variação. IV está certa; a errada é a I."
    },
-   "armadilha": "Confundir sistema fechado com sistema isolado: reversível só garante entropia constante se não houver troca de calor.",
+   "armadilha": "Ler \"fechado\" como \"isolado\": a I parece certa e se procura o erro em outra, como a III (D). Fechado não troca matéria, mas troca calor.",
    "alerta": "",
    "essencial": {
     "pede": "Quais proposições sobre entropia e energia interna estão erradas.",
@@ -1820,20 +1827,20 @@
   ],
   "quadro": [
    {
-    "linha": "fechado: Q ≠ 0 → ΔS = Q/T ≠ 0",
-    "nota": "I errada"
+    "linha": "ΔS = Q/T",
+    "nota": "I errada: fechado troca calor"
    },
    {
-    "linha": "ciclo → ΔS = 0",
-    "nota": "II certa: função de estado"
+    "linha": "ciclo de Carnot completo: ΔS = 0",
+    "nota": "II certa"
    },
    {
-    "linha": "isotérmica ΔU = 0 ; adiabática ΔU = −W",
+    "linha": "isotérmica: ΔU = 0",
     "nota": "III certa"
    },
    {
-    "linha": "Q = 0 → ΔU = −W",
-    "nota": "IV certa"
+    "linha": "ΔU = −W",
+    "nota": "III e IV certas"
    }
   ],
   "visual": null,
@@ -1846,6 +1853,9 @@
    ],
    "data": "2026-11-20",
    "lote": "fis-pend-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

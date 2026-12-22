@@ -128,33 +128,33 @@
    "pista": "Chame de x a água fervente; quanto sobra para a água da torneira?",
    "passos": [
     {
-     "faz": "Monte as porções",
+     "faz": "Dê nome às porções",
      "conta": "fervente: x litros, de 100 °C a 40 °C | torneira: 20 − x litros, de 20 °C a 40 °C",
-     "porque": "Total de 20 L.",
+     "porque": "x é o que se pede: a água do caldeirão. As duas porções somam 20 L, então a torneira fornece o resto, 20 − x. As temperaturas estão no enunciado.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a fórmula do calor",
+     "conta": "Q = m × c × ΔT",
+     "porque": "Q é o calor trocado, m a massa, c o calor específico (calor para 1 kg mudar 1 °C) e ΔT a variação de temperatura. Tudo é água: c é igual, e 1 litro tem 1 kg, então os litros entram no lugar de m.",
      "tipo": "localizar"
     },
     {
      "faz": "Iguale calor perdido e ganho",
      "conta": "x × (100 − 40) = (20 − x) × (40 − 20) → 60x = 20 × (20 − x)",
-     "porque": "Mesmo c dos dois lados: ele cancela.",
+     "porque": "Só as duas porções trocam calor, nada se perde para fora: o que a água fervente cede é o que a da torneira recebe. O c se cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Distribua",
-     "conta": "60x = 20 × (20 − x) → 60x = 400 − 20x",
-     "porque": "20 × 20 = 400 e 20 × x = 20x.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Passe o 20x somando",
+     "faz": "Resolva para x",
      "conta": "60x = 400 − 20x → 80x = 400",
-     "porque": "Junta os termos com x de um lado.",
+     "porque": "20 × 20 = 400. O −20x passa somando: 60x + 20x = 80x.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "80x = 400 → x = 400/80 = 5,0 litros",
-     "porque": "É a alternativa B.",
+     "conta": "x = 400/80 → x = 5,0 L",
+     "porque": "O 80 passa dividindo. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -162,11 +162,11 @@
    "checagem": "Média ponderada: (5 × 100 + 15 × 20)/20 = (500 + 300)/20 = 40 °C. Bate com a temperatura desejada.",
    "erradas": {
     "A": "Quem marca A trata a água da torneira como se estivesse a 0 °C: 60x = 40 × (20 − x) leva a 8 L. Ela já está a 20 °C e só esquenta 20 °C.",
-    "C": "Com 7,5 L a 100 °C e 12,5 L a 20 °C, daria (750 + 250)/20 = 50 °C.",
-    "D": "Com 4,5 L a 100 °C e 15,5 L a 20 °C, daria (450 + 310)/20 = 38 °C.",
-    "E": "Com 3 L a 100 °C e 17 L a 20 °C, daria (300 + 340)/20 = 32 °C."
+    "C": "Chega perto quem supõe 20 L da torneira, e não 20 − x: 60x = 20 × 20 dá 6,7 L. Os 20 L são o total da mistura. Com 7,5 L ferventes, ela ficaria a 50 °C.",
+    "D": "4,5 L não confere: com 15,5 L da torneira, a mistura ficaria a (4,5 × 100 + 15,5 × 20)/20 = 38 °C. O engano é estimar sem igualar os calores.",
+    "E": "Sai de fazer 60/20 = 3 e ler como litros. O 3 é a proporção: são 3 partes da torneira para 1 fervente, 4 partes em 20 L, e 20/4 = 5 L."
    },
-   "armadilha": "Dividir os 20 L pela proporção das temperaturas sem montar o equilíbrio (por exemplo, 20 × 40/100 = 8 L).",
+   "armadilha": "Tratar a água da torneira como se estivesse a 0 °C: 60x = 40 × (20 − x) dá x = 8 L, a A. Ela já está a 20 °C e só esquenta 20 °C.",
    "alerta": "",
    "essencial": {
     "pede": "A quantidade de água fervente na mistura de 20 L a 40 °C.",
@@ -182,28 +182,36 @@
   ],
   "quadro": [
    {
+    "linha": "fervente: x litros, de 100 °C a 40 °C",
+    "nota": "esfria"
+   },
+   {
+    "linha": "torneira: 20 − x litros, de 20 °C a 40 °C",
+    "nota": "esquenta"
+   },
+   {
+    "linha": "Q = m × c × ΔT",
+    "nota": "calor que muda a temperatura"
+   },
+   {
     "linha": "x × (100 − 40) = (20 − x) × (40 − 20)",
-    "nota": "calor perdido = ganho"
+    "nota": "perdido = ganho"
    },
    {
     "linha": "60x = 20 × (20 − x)",
-    "nota": "calcula os parênteses"
+    "nota": "calcula as variações"
    },
    {
     "linha": "60x = 400 − 20x",
     "nota": "distribui"
    },
    {
-    "linha": "60x + 20x = 400",
+    "linha": "80x = 400",
     "nota": "passa 20x somando"
    },
    {
-    "linha": "80x = 400",
-    "nota": "junta os x"
-   },
-   {
     "linha": "x = 400/80",
-    "nota": "divide por 80"
+    "nota": "isola x"
    },
    {
     "linha": "x = 5,0 L",
@@ -220,7 +228,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P78e7f0e7": {
   "n": "33",
@@ -365,43 +376,43 @@
    "pista": "Monte a proporção: diâmetro dividido por distância, no Sol e na imagem.",
    "passos": [
     {
-     "faz": "Monte a proporção",
-     "conta": "d_img/0,5 m = (1,4 × 10⁹ m)/(1,5 × 10¹¹ m)",
-     "porque": "Triângulos semelhantes.",
-     "tipo": "comparar"
+     "faz": "Veja os triângulos semelhantes",
+     "conta": "d/f = D/L",
+     "porque": "A luz anda em linha reta, e os raios das bordas do Sol se cruzam no furo. De um lado, o Sol: diâmetro D a uma distância L. Do outro, a imagem: diâmetro d a uma distância f do furo. Os triângulos têm os mesmos ângulos: diâmetro/distância é igual.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Isole d_img",
-     "conta": "d_img = 0,5 × 1,4 × 10⁹/(1,5 × 10¹¹) → d_img ≈ 4,67 × 10⁻³ m",
-     "porque": "Multiplique pelos 0,5 m.",
+     "faz": "Separe os dados em metro",
+     "conta": "f = 50 cm → f = 0,5 m | D = 1,4 × 10⁹ m | L = 1,5 × 10¹¹ m",
+     "porque": "f é a distância entre as folhas; L, a do Sol à Terra (enunciado). As medidas do Sol estão em metro, então f também vai para metro.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Substitua e isole d",
+     "conta": "d/0,5 = (1,4 × 10⁹)/(1,5 × 10¹¹) → d = (0,5 × 1,4 × 10⁹)/(1,5 × 10¹¹) → d = (0,7 × 10⁹)/(1,5 × 10¹¹)",
+     "porque": "O 0,5 passa multiplicando.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe para mm",
-     "conta": "4,67 × 10⁻³ m = 4,7 mm",
-     "porque": "1 mm = 10⁻³ m.",
+     "faz": "Faça a divisão",
+     "conta": "d ≈ 0,467 × 10⁻² m → d ≈ 4,67 × 10⁻³ m → d ≈ 4,7 mm",
+     "porque": "0,7/1,5 é cerca de 0,467, e 10⁹/10¹¹ = 10⁻² (subtraia os expoentes). Cada 10⁻³ m é 1 mm. Alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "d_img ≈ 4,7 mm",
-     "porque": "É a alternativa D.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 4,7 mm.",
-   "checagem": "O Sol fica cerca de 107 vezes mais longe do que mede (1,5 × 10¹¹ ÷ 1,4 × 10⁹ ≈ 107). A imagem também: 500 mm ÷ 107 ≈ 4,7 mm.",
+   "checagem": "O Sol fica cerca de 107 vezes mais longe do que mede: (1,5 × 10¹¹)/(1,4 × 10⁹) ≈ 107. A imagem também: 500/107 ≈ 4,7 mm.",
    "erradas": {
-    "A": "5,2 mm não confere: daria um Sol de (5,2 × 10⁻³ × 1,5 × 10¹¹)/0,5 ≈ 1,56 × 10⁹ m.",
-    "B": "6,6 mm não confere: daria um Sol de cerca de 1,98 × 10⁹ m.",
-    "C": "3,4 mm não confere: daria um Sol de cerca de 1,02 × 10⁹ m.",
-    "E": "8,1 mm não confere: daria um Sol de cerca de 2,43 × 10⁹ m."
+    "A": "Troca 1,4 e 1,5 de lugar: 0,5 × 1,5/1,4 é cerca de 0,54, e 0,54 × 10⁻² m são 5,4 mm, perto de 5,2 mm. O certo é 0,5 × 1,4/1,5, cerca de 0,467: 0,467 × 10⁻² m são 4,7 mm.",
+    "B": "Não confere: com imagem de 6,6 mm, o Sol teria (6,6 × 10⁻³ × 1,5 × 10¹¹)/0,5 = 1,98 × 10⁹ m, e o enunciado dá 1,4 × 10⁹ m.",
+    "C": "Esquece o 1,4 do diâmetro do Sol: 0,5/1,5 é cerca de 0,33, e 0,33 × 10⁻² m são 3,3 mm, perto de 3,4 mm. Com o 1,4, 0,5 × 1,4/1,5 é cerca de 0,467: 4,7 mm.",
+    "E": "Não confere: com imagem de 8,1 mm, o Sol teria (8,1 × 10⁻³ × 1,5 × 10¹¹)/0,5 = 2,43 × 10⁹ m, e o enunciado dá 1,4 × 10⁹ m."
    },
-   "armadilha": "Errar a potência de dez ao dividir 10⁹ por 10¹¹.",
+   "armadilha": "Trocar 1,4 e 1,5 de lugar e marcar A: 0,5 × 1,5/1,4 é cerca de 0,54, e 0,54 × 10⁻² m são 5,4 mm, perto de 5,2 mm. O diâmetro do Sol, 1,4, fica em cima.",
    "alerta": "",
    "essencial": {
     "pede": "O diâmetro da imagem do Sol a 50 cm do furo.",
-    "chave": "d = 0,5 × 1,4 × 10⁹ ÷ 1,5 × 10¹¹ ≈ 4,7 × 10⁻³ m = 4,7 mm.",
+    "chave": "d = (0,5 × 1,4 × 10⁹)/(1,5 × 10¹¹) ≈ 4,7 × 10⁻³ m = 4,7 mm.",
     "cuidado": "Semelhança: diâmetro/distância igual nos dois triângulos."
    }
   },
@@ -413,20 +424,16 @@
   ],
   "quadro": [
    {
-    "linha": "d/(0,5 m) = (1,4 × 10⁹ m)/(1,5 × 10¹¹ m)",
+    "linha": "d/f = D/L",
     "nota": "triângulos semelhantes"
    },
    {
-    "linha": "d = (0,5 × 1,4 × 10⁹)/(1,5 × 10¹¹) m",
-    "nota": "multiplica por 0,5"
-   },
-   {
-    "linha": "d ≈ 4,67 × 10⁻³ m",
-    "nota": "calcula"
+    "linha": "f = 0,5 m",
+    "nota": "distância entre as folhas"
    },
    {
     "linha": "d ≈ 4,7 mm",
-    "nota": "converte para mm"
+    "nota": "imagem do Sol"
    }
   ],
   "visual": null,
@@ -441,6 +448,8 @@
    "lote": "fis-0009"
   },
   "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
    "2026-11-23"
   ]
  },

@@ -338,32 +338,32 @@
    "passos": [
     {
      "faz": "Converta as temperaturas",
-     "conta": "27 °C → 300 K | G₁: 300 + 100 = 400 K | G₂: 300 − 100 = 200 K",
-     "porque": "A lei dos gases só vale com temperatura absoluta; variar 100 °C é variar 100 K.",
+     "conta": "T = 27 + 273 = 300 K | G₁: 300 + 100 = 400 K | G₂: 300 − 100 = 200 K",
+     "porque": "A lei dos gases só vale em kelvin, a escala que começa no zero absoluto: some 273 aos °C. Variar 100 °C é o mesmo que variar 100 K.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique Charles em G₁",
-     "conta": "V/300 = V₁/400 → V₁ = 400V/300 = 4V/3",
-     "porque": "Pressão constante: o volume é proporcional à temperatura absoluta.",
+     "faz": "Escreva a lei da pressão constante",
+     "conta": "V_i/T_i = V_f/T_f",
+     "porque": "Na lei dos gases, p × V = n × R × T. Aqui a pressão p é constante (isobárica, enunciado), a quantidade de gás n de cada lado não muda e R é constante. Então V/T não muda, do início (i) ao fim (f).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Aplique a lei em G₁",
+     "conta": "V/300 = V₁/400 → V₁ = (400V)/300 → V₁ = 4V/3",
+     "porque": "O volume inicial é V. O 400 que dividia passa multiplicando.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique Charles em G₂",
-     "conta": "V/300 = V₂/200 → V₂ = 200V/300 = 2V/3",
-     "porque": "G₂ esfria e encolhe na mesma proporção.",
+     "faz": "Aplique a lei em G₂",
+     "conta": "V/300 = V₂/200 → V₂ = (200V)/300 → V₂ = 2V/3",
+     "porque": "G₂ esfria e encolhe. Ele perde V/3, o mesmo que G₁ ganha: o total continua 2V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Confira e ache o deslocamento",
-     "conta": "ΔV = 4V/3 − V = V/3 → S·x = V/3 → x = V/(3S)",
-     "porque": "G₁ ganha V/3 e G₂ perde V/3: o total 4V/3 + 2V/3 = 2V se mantém, e esse volume é o que o êmbolo varre no tubo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "x = V/(3S)",
-     "porque": "É a alternativa D.",
+     "faz": "Ache o deslocamento",
+     "conta": "S · x = 4V/3 − V → S · x = V/3 → x = V/(3S)",
+     "porque": "O volume que G₁ ganha é o pedaço de tubo que o êmbolo varre. Esse pedaço é um cilindro: volume = área da base S vezes comprimento x. S passa dividindo. Alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -371,11 +371,11 @@
    "checagem": "Os recipientes são rígidos, então o volume total dos dois gases tem de ficar 2V: 4V/3 + 2V/3 = 2V. O ganho de G₁ (V/3) é igual à perda de G₂ (V/3), e as duas contas dão o mesmo deslocamento.",
    "erradas": {
     "A": "Sai de somar o ganho de G₁ e a perda de G₂ como se fossem dois deslocamentos: V/3 + V/3 = 2V/3, logo 2V/(3S). O êmbolo varre esse volume uma vez só.",
-    "B": "Não confere: x·S = 3V/2 faria G₁ chegar a V + 3V/2 = 5V/2, mais que o volume total 2V dos dois gases.",
-    "C": "Não confere: x·S = V/2 exigiria que G₁ fosse de 300 K a 450 K (aumento de 150 °C), não de 100 °C.",
-    "E": "Não confere: x·S = V/6 exigiria que G₁ fosse de 300 K a 350 K (aumento de 50 °C), não de 100 °C."
+    "B": "3V/(2S) sai de inverter as temperaturas de G₂, V · 300/200 = 3V/2, e tomar esse volume como o deslocado. G₂ esfria e encolhe: V · 200/300 = 2V/3, uma perda de V/3.",
+    "C": "V/(2S) sai de dividir a variação de 100 K pela temperatura final de G₂: 100/200 = 1/2. A fração é sobre a temperatura inicial: 100/300 = 1/3.",
+    "E": "V/(6S) sai de repartir V/3 entre os dois gases: V/3 dividido por 2 dá V/6. Não se reparte: G₁ ganha V/3 inteiro, e é esse o volume que o êmbolo varre."
    },
-   "armadilha": "Usar a temperatura em Celsius (27 °C → 127 °C) na lei dos gases; o certo é 300 K → 400 K.",
+   "armadilha": "Somar o que G₁ ganha com o que G₂ perde, V/3 + V/3 = 2V/3, e marcar 2V/(3S) (A). É o mesmo espaço do tubo: o êmbolo o varre uma vez só, e x = V/(3S).",
    "alerta": "",
    "essencial": {
     "pede": "O deslocamento do êmbolo depois que um gás aquece 100 °C e o outro esfria 100 °C à mesma pressão.",
@@ -391,20 +391,32 @@
   ],
   "quadro": [
    {
-    "linha": "27 °C → 300 K; G₁ → 400 K; G₂ → 200 K",
-    "nota": "kelvin"
+    "linha": "T = 27 + 273 = 300 K",
+    "nota": "início"
    },
    {
-    "linha": "V₁ = V·400/300 = 4V/3",
-    "nota": "Charles em G₁"
+    "linha": "G₁: 300 + 100 = 400 K",
+    "nota": "G₁ aquece"
    },
    {
-    "linha": "V₂ = V·200/300 = 2V/3",
-    "nota": "Charles em G₂"
+    "linha": "G₂: 300 − 100 = 200 K",
+    "nota": "G₂ esfria"
    },
    {
-    "linha": "S·x = 4V/3 − V = V/3 → x = V/(3S)",
-    "nota": "alternativa D"
+    "linha": "V_i/T_i = V_f/T_f",
+    "nota": "isobárica: V/T não muda"
+   },
+   {
+    "linha": "V/300 = V₁/400 → V₁ = (400V)/300 → V₁ = 4V/3",
+    "nota": "G₁ aumenta"
+   },
+   {
+    "linha": "V/300 = V₂/200 → V₂ = (200V)/300 → V₂ = 2V/3",
+    "nota": "G₂ diminui"
+   },
+   {
+    "linha": "S · x = 4V/3 − V → S · x = V/3 → x = V/(3S)",
+    "nota": "volume varrido no tubo"
    }
   ],
   "visual": null,
@@ -435,7 +447,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf2d7c301": {
   "n": "24",
@@ -1181,10 +1196,10 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "O espelho AB tem yA = yB em todo instante, então é horizontal: está na reta y = −5 − 2t. O movimento dele em x é ao longo do próprio plano e não muda a imagem. A imagem de S é o simétrico em relação a essa reta: mesma abscissa, e y_imagem = 2·y_espelho − y_S. Derivando, a velocidade da imagem fica em função de t, e basta achar o máximo.",
+    "texto": "O espelho AB tem y_A = y_B em todo instante, então é horizontal: está na reta y = −5 − 2t. O movimento dele em x é ao longo do próprio plano e não muda a imagem. A imagem de S é o simétrico em relação a essa reta: mesmo x, e y_I = 2 × y_E − y_S. Ela desce com o dobro da velocidade do espelho e ainda repete, espelhado, o giro de S.",
     "formulas": [
-     "x_I = x_S; y_I = 2·y_E − y_S",
-     "|v| = √(vx² + vy²)"
+     "y_I = 2 × y_E − y_S",
+     "v = (comprimento da volta)/(tempo da volta)"
     ],
     "simbolos": [
      [
@@ -1209,38 +1224,38 @@
    "passos": [
     {
      "faz": "Localize o espelho",
-     "conta": "yA = yB = −5 − 2t → espelho na reta y_E = −5 − 2t",
-     "porque": "Como as duas pontas têm a mesma ordenada, o espelho é horizontal; ele só desce (−2 m/s) e desliza em x (o que não muda a imagem).",
+     "conta": "y_A = y_B | y_E = −5 − 2t",
+     "porque": "As duas pontas têm sempre a mesma altura y (enunciado): o espelho é horizontal, na altura y_E, e desce 2 m a cada segundo (o termo −2t). O movimento em x é ao longo do próprio espelho e não muda a imagem.",
      "tipo": "localizar"
     },
     {
-     "faz": "Escreva a posição da imagem",
-     "conta": "x_I = sen t | y_I = 2(−5 − 2t) − cos t → y_I = −10 − 4t − cos t",
-     "porque": "No espelho plano a imagem é simétrica: mesma abscissa e a mesma distância do outro lado da reta.",
+     "faz": "Veja quanto a imagem desce",
+     "conta": "y_I = 2 × y_E − y_S → y_I = 2 × (−5 − 2t) − y_S → y_I = −10 − 4t − y_S",
+     "porque": "O espelho está no meio entre a partícula e a imagem: y_E = (y_S + y_I)/2, e daí sai y_I. O −4t mostra que o espelho leva a imagem para baixo a 4 m/s, o dobro da velocidade dele.",
      "tipo": "calcular"
     },
     {
-     "faz": "Derive para obter a velocidade",
-     "conta": "vx = cos t | vy = −4 + sen t → |v|² = cos² t + 16 − 8 sen t + sen² t → |v|² = 17 − 8 sen t",
-     "porque": "cos² t + sen² t = 1 junta os termos e deixa a velocidade dependendo só de sen t.",
+     "faz": "Ache a velocidade da partícula",
+     "conta": "x_S² + y_S² = sen² t + cos² t = 1 | v_S = (2π × 1)/(2π) → v_S = 1 m/s",
+     "porque": "S está sempre a 1 m da origem: gira num círculo de raio 1 m. O seno e o cosseno se repetem a cada 2π s, o tempo de uma volta. A velocidade é o comprimento da volta, 2π × 1 m, dividido por esse tempo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o máximo e marque",
-     "conta": "sen t = −1 → |v|² = 17 + 8 → |v|² = 25 → |v| = 5 m/s",
-     "porque": "O máximo ocorre em sen t = −1 (por exemplo t = 3π/2 s, que é t > 0).",
-     "tipo": "concluir"
+     "faz": "Junte os dois movimentos da imagem",
+     "conta": "v = 4 + 1 → v = 5 m/s",
+     "porque": "A imagem desce a 4 m/s e, ao mesmo tempo, repete o giro de S a 1 m/s, espelhado. A cada volta, o giro aponta uma vez para baixo: aí as velocidades se somam. Nos outros instantes elas apontam para lados diferentes, e o total é menor. Alternativa D.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa D — 5 m/s.",
    "checagem": "Por composição: o espelho descendo a 2 m/s faz a imagem descer a 4 m/s, e a imagem da partícula tem velocidade de módulo 1 (movimento circular refletido). O maior módulo possível é 4 + 1 = 5, quando as duas apontam para baixo; o menor, 4 − 1 = 3.",
    "erradas": {
-    "A": "3 m/s é a menor velocidade da imagem: com sen t = 1, |v|² = 17 − 8 = 9. A pergunta é a maior.",
-    "B": "Sai de somar as velocidades como se fossem sempre perpendiculares: √(4² + 1²) = √17, valor de |v| só quando sen t = 0.",
+    "A": "É a menor velocidade da imagem: quando o giro de 1 m/s aponta para cima, contra a descida de 4 m/s, sobra 4 − 1 = 3 m/s. A pergunta é a maior.",
+    "B": "Sai de juntar por Pitágoras a descida de 4 m/s da imagem com a velocidade de 1 m/s da partícula: √(4² + 1²) = √17. Isso só vale quando elas são perpendiculares. No máximo, as duas apontam para baixo: 4 + 1 = 5 m/s.",
     "C": "Sai de dobrar e somar os módulos das velocidades do espelho (√5) e da partícula (1): 2(1 + √5). Só a componente do espelho perpendicular a ele (2 m/s) conta, e a partícula não é dobrada.",
-    "E": "Sai de dobrar a velocidade inteira do espelho, 2·√(1² + 2²) = 2√5, incluindo o deslizamento em x, que não altera a imagem."
+    "E": "Sai de dobrar a velocidade inteira do espelho, 2 × √(1² + 2²) = 2√5, incluindo o movimento em x, que não muda a imagem. Só a descida de 2 m/s conta em dobro."
    },
-   "armadilha": "Usar a velocidade inteira do espelho: o deslizamento ao longo do próprio plano (em x) não muda a imagem; só a descida de 2 m/s conta, e em dobro.",
+   "armadilha": "Dobrar a velocidade inteira do espelho, 2 × √(1² + 2²) = 2√5 (letra E). O movimento em x é ao longo do espelho e não muda a imagem; só a descida de 2 m/s conta em dobro.",
    "alerta": "",
    "essencial": {
     "pede": "A maior velocidade escalar da imagem de S num espelho plano que se move.",
@@ -1257,23 +1272,19 @@
   "quadro": [
    {
     "linha": "y_E = −5 − 2t",
-    "nota": "yA = yB: espelho horizontal descendo"
+    "nota": "o espelho desce 2 m/s"
    },
    {
-    "linha": "I = (sen t, −10 − 4t − cos t)",
-    "nota": "simétrico de S em relação ao espelho"
+    "linha": "y_I = −10 − 4t − y_S",
+    "nota": "a imagem desce 4 m/s com ele"
    },
    {
-    "linha": "v = (cos t, −4 + sen t)",
-    "nota": "derivada da posição"
+    "linha": "v_S = 1 m/s",
+    "nota": "giro da partícula, repetido pela imagem"
    },
    {
-    "linha": "|v|² = 17 − 8 sen t",
-    "nota": "cos² t + sen² t = 1"
-   },
-   {
-    "linha": "sen t = −1 → |v| = √25 = 5 m/s",
-    "nota": "máximo: alternativa D"
+    "linha": "v = 5 m/s",
+    "nota": "giro para baixo, junto da descida"
    }
   ],
   "visual": null,
@@ -1294,7 +1305,12 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P17ada06f": {
   "n": "27",

@@ -384,26 +384,26 @@
    "passos": [
     {
      "faz": "Defina as cores",
-     "conta": "branco reflete o verde → verde | preto absorve → preto",
-     "porque": "Branco reflete todas as cores que recebe; recebe só verde.",
+     "conta": "branco sob luz verde: aparece verde | preto sob luz verde: aparece preto",
+     "porque": "A cor que vemos é a luz que o objeto reflete. O branco reflete toda luz que recebe, e aqui só recebe verde. O preto absorve tudo e não devolve luz. Saem A e B, que falam em branco.",
      "tipo": "localizar"
     },
     {
-     "faz": "Teste as imagens possíveis",
-     "conta": "objeto além de C → real, invertida, menor",
-     "porque": "É possível ter imagem invertida e menor.",
+     "faz": "Teste a imagem virtual",
+     "conta": "objeto entre o foco e o espelho: imagem virtual, direita e maior",
+     "porque": "Foco é o ponto onde o côncavo junta os raios paralelos. Com o objeto mais perto que isso, os raios refletidos se afastam; só os prolongamentos se cruzam, atrás do espelho e mais longe do eixo: imagem virtual e maior. Sai D, que diz menor.",
      "tipo": "comparar"
     },
     {
-     "faz": "Descarte as outras",
-     "conta": "A, B: cores erradas (não há branco sob luz verde) | D: virtual do côncavo é sempre maior",
-     "porque": "Só C combina cor e imagem.",
-     "tipo": "eliminar"
+     "faz": "Teste a imagem invertida e menor",
+     "conta": "objeto além do centro de curvatura: imagem invertida e menor",
+     "porque": "O centro de curvatura fica ao dobro da distância focal. Com o objeto além dele, os raios se cruzam na frente do espelho, mais perto dele que o objeto. Imagem mais perto que o objeto é menor. Esse caso é possível.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Conclua",
-     "conta": "pode ser invertida, menor, preto e verde",
-     "porque": "É a alternativa C.",
+     "faz": "Junte cor e tamanho",
+     "conta": "pode ser invertida, menor, nas cores preto e verde",
+     "porque": "É o que diz a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -414,7 +414,7 @@
     "B": "Quem marca B acerta a posição e a inversão no centro de curvatura, mas acha que o branco continua branco sob luz verde. O branco reflete o verde que recebe e aparece verde.",
     "D": "Quem marca D lembra que um espelho pode dar imagem virtual e menor, mas isso é do convexo. No côncavo, a imagem virtual (objeto entre o foco e o espelho) é sempre maior."
    },
-   "armadilha": "Achar que o branco continua branco sob luz verde: ele só pode refletir a luz que recebe.",
+   "armadilha": "Achar que o branco continua branco sob luz verde, o que leva à alternativa B: ele só pode refletir a luz que recebe, a verde.",
    "alerta": "",
    "essencial": {
     "pede": "A imagem de um cilindro preto e um branco num espelho côncavo sob luz verde.",
@@ -430,16 +430,12 @@
   ],
   "quadro": [
    {
-    "linha": "branco → verde ; preto → preto",
-    "nota": "luz verde"
+    "linha": "branco sob luz verde: aparece verde",
+    "nota": "cor"
    },
    {
-    "linha": "p além de C → invertida, menor",
-    "nota": "côncavo"
-   },
-   {
-    "linha": "C",
-    "nota": "conclusão"
+    "linha": "objeto além do centro de curvatura: imagem invertida e menor",
+    "nota": "tamanho"
    }
   ],
   "visual": null,
@@ -452,7 +448,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P57b15a52": {
   "n": "44",
@@ -558,55 +557,73 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Para manter a sala a 20 °C, todo o calor do aquecedor (2000 W) sai pela janela. Pela lei de Fourier, Φ = k × A × ΔT/e. Converta a potência em cal/s: 2000 W = 2000/4 = 500 cal/s.",
+    "texto": "Para manter a sala a 20 °C, todo o calor do aquecedor (2000 W) sai pela janela. Pela lei de Fourier, Φ = (k × A × ΔT)/L. Converta a potência em cal/s: 2000 W = 2000/4 = 500 cal/s.",
     "formulas": [
-     "Φ = k × A × ΔT/e",
+     "Φ = (k × A × ΔT)/L",
      "1 cal = 4 J"
     ],
     "simbolos": [
      [
       "k",
-      "0,2 cal/(s·°C·m)"
+      "condutividade térmica do vidro: 0,2 cal/(s × °C × m)"
      ],
      [
       "A",
-      "1 m²"
+      "área da janela: 1 m²"
      ],
      [
-      "e",
-      "10 mm = 0,01 m"
+      "L",
+      "espessura do vidro: 10 mm = 0,01 m"
      ]
     ]
    },
    "pista": "Converta 2000 W em cal/s e a espessura em metros.",
    "passos": [
     {
-     "faz": "Fluxo",
-     "conta": "Φ = 2000/4 = 500 cal/s",
-     "porque": "1 cal = 4 J.",
+     "faz": "Iguale o calor que entra ao que sai",
+     "conta": "calor que sai pela janela por segundo: Φ = 2000 W",
+     "porque": "A sala fica a 20 °C sem esquentar nem esfriar, então a janela perde o mesmo que o aquecedor fornece. Φ é o fluxo: calor que passa por segundo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a lei da condução",
+     "conta": "Φ = (k × A × ΔT)/L",
+     "porque": "Condução é o calor que passa de partícula em partícula, aqui pelo vidro. k é a condutividade térmica (quão bem ele conduz); A, a área; L, a espessura; ΔT, a diferença entre dentro e fora. Vidro mais grosso deixa passar menos.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Passe o fluxo para cal/s",
+     "conta": "2000 W = 2000 J/s | Φ = 2000/4 = 500 cal/s",
+     "porque": "Joule (J) e caloria (cal) são unidades de energia; watt (W) é joule por segundo. A condutividade foi dada em cal, e 1 cal = 4 J: divida por 4. As unidades têm de ser iguais.",
      "tipo": "calcular"
     },
     {
-     "faz": "ΔT",
-     "conta": "500 = 0,2 × 1 × ΔT/0,01 → ΔT = 25 °C",
-     "porque": "Fourier.",
+     "faz": "Passe a espessura para metro",
+     "conta": "L = 10 mm = 0,01 m",
+     "porque": "A condutividade usa metro, e 1 m tem 1000 mm.",
      "tipo": "calcular"
     },
     {
-     "faz": "Temperatura externa",
-     "conta": "20 − 25 = −5 °C",
-     "porque": "É a alternativa A.",
+     "faz": "Isole ΔT e substitua",
+     "conta": "ΔT = (Φ × L)/(k × A) → ΔT = (500 × 0,01)/(0,2 × 1) → ΔT = 5/0,2 = 25 °C",
+     "porque": "L passa multiplicando; k e A passam dividindo. k = 0,2 e A = 1 m² vêm do enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a temperatura de fora",
+     "conta": "T = 20 − 25 = −5 °C",
+     "porque": "O calor sai da sala, então fora está 25 °C mais frio que os 20 °C de dentro. Alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — −5.",
    "checagem": "De volta: com ΔT = 25 °C, Φ = 0,2 × 1 × 25/0,01 = 500 cal/s = 2000 W, exatamente a potência do aquecedor.",
    "erradas": {
-    "B": "Não confere: −20 °C daria ΔT = 40 °C e Φ = 800 cal/s = 3200 W.",
-    "C": "Não confere: −15 °C daria ΔT = 35 °C e 2800 W.",
-    "D": "Não confere: −30 °C daria ΔT = 50 °C e 4000 W."
+    "B": "Não confere: −20 °C é só o oposto dos 20 °C da sala. Com ela, ΔT seria 40 °C e a janela perderia 800 cal/s = 3200 W, mais que os 2000 W do aquecedor.",
+    "C": "Não confere: com −15 °C, ΔT seria 35 °C e a janela perderia 700 cal/s = 2800 W, mais que os 2000 W do aquecedor. Quem chega perto sabe que fora é abaixo de zero, mas não calcula o ΔT, que é 25 °C.",
+    "D": "Quem marca D costuma esquecer de passar 2000 W para cal/s, acha −80 °C e escolhe a mais baixa. Com −30 °C, a janela perderia 1000 cal/s = 4000 W, o dobro do aquecedor."
    },
-   "armadilha": "Esquecer de converter a espessura para metros.",
+   "armadilha": "Misturar joule com caloria: usar 2000 direto dá ΔT = 100 °C e −80 °C, que nem aparece, e a tentação é marcar a mais baixa, a D. Passe 2000 W para 500 cal/s.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura externa.",
@@ -622,16 +639,24 @@
   ],
   "quadro": [
    {
-    "linha": "Φ = 500 cal/s",
-    "nota": "converte"
+    "linha": "Φ = (k × A × ΔT)/L",
+    "nota": "lei da condução"
    },
    {
-    "linha": "ΔT = 500 × 0,01/0,2 = 25 °C",
-    "nota": "Fourier"
+    "linha": "Φ = 2000/4 = 500 cal/s",
+    "nota": "fluxo em cal/s"
    },
    {
-    "linha": "20 − 25 = −5 °C",
-    "nota": "A"
+    "linha": "L = 10 mm = 0,01 m",
+    "nota": "espessura em metro"
+   },
+   {
+    "linha": "ΔT = (Φ × L)/(k × A) → ΔT = (500 × 0,01)/(0,2 × 1) → ΔT = 5/0,2 = 25 °C",
+    "nota": "dentro menos fora"
+   },
+   {
+    "linha": "T = 20 − 25 = −5 °C",
+    "nota": "temperatura de fora"
    }
   ],
   "visual": null,
@@ -644,7 +669,12 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pbc629837": {
   "n": "45",

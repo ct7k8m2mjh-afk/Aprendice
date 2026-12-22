@@ -694,39 +694,39 @@
    "pista": "Escreva a razão entre a intensidade nova e a antiga e veja o que cancela.",
    "passos": [
     {
-     "faz": "Monte a razão entre as intensidades",
-     "conta": "I₂/I₁ = (e·σ·(T/3)⁴)/(e·σ·T⁴)",
-     "porque": "Na razão, e e σ cancelam, e sobra só o efeito da mudança de temperatura.",
+     "faz": "Escreva a lei antes e depois",
+     "conta": "I = e × σ × T⁴ | I₂ = e × σ × (T/3)⁴",
+     "porque": "A lei vem do enunciado: I é a intensidade da luz; T, a temperatura absoluta (em kelvin). A emissividade (e) e a constante de Stefan (σ) não mudam. I₂ é a intensidade nova: só T vira T/3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Eleve o fator à quarta",
+     "faz": "Eleve T/3 à quarta potência",
      "conta": "(T/3)⁴ = T⁴/3⁴ = T⁴/81",
-     "porque": "A potência vale para o numerador e para o denominador da fração.",
+     "porque": "A potência vale para o T e para o 3: 3 × 3 × 3 × 3 = 81.",
      "tipo": "calcular"
     },
     {
-     "faz": "Cancele o T⁴",
-     "conta": "I₂/I₁ = (T⁴/81)/T⁴ = 1/81 → I₂ = I/81",
-     "porque": "O T⁴ de cima e o de baixo se cancelam, sobrando só o número.",
+     "faz": "Troque de volta por I",
+     "conta": "I₂ = (e × σ × T⁴)/81 = I/81",
+     "porque": "A parte e × σ × T⁴ é a própria intensidade I do começo. Sobra só a divisão por 81.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "I passa para I/81",
-     "porque": "É a alternativa E.",
+     "faz": "Conclua",
+     "conta": "I₂ = I/81",
+     "porque": "A intensidade fica 81 vezes menor: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — I/81.",
    "checagem": "Desfaça a mudança: se a temperatura voltar de T/3 para T (triplicar), a intensidade tem de multiplicar por 3⁴ = 81. De I/81 vezes 81, volta exatamente I.",
    "erradas": {
-    "A": "Não confere: a temperatura diminuiu, então a intensidade tem de diminuir; 2I seria um aumento.",
-    "B": "Não confere: I/2 corresponderia a dividir T⁴ por 2, e (T/3)⁴ divide por 81.",
-    "C": "Inverte o sentido: 3I seria para a temperatura subindo, e ela caiu para um terço.",
+    "A": "Não confere: nenhuma conta com o 3 dá 2I. Quem chega perto acha que a intensidade aumenta, mas a temperatura caiu, então I tem de diminuir.",
+    "B": "Não confere: nenhuma conta com o 3 dá I/2. Quem chega perto sabe que I diminui, mas não usa a lei: com T/3, a quarta potência divide por 3⁴ = 81.",
+    "C": "3I sai de multiplicar por 3 em vez de dividir, e ainda sem a quarta potência. A temperatura caiu para um terço, então a intensidade diminui: I/81.",
     "D": "Sai de tratar I como proporcional a T, sem a quarta potência: T/3 dá I/3."
    },
-   "armadilha": "Dividir a intensidade só por 3, esquecendo que a quarta potência eleva o 3 a 81.",
+   "armadilha": "Dividir a intensidade só por 3, esquecendo a quarta potência, e marcar a D. O 3 também é elevado à quarta: 3⁴ = 81.",
    "alerta": "",
    "essencial": {
     "pede": "A intensidade irradiada quando a temperatura absoluta cai para um terço.",
@@ -742,16 +742,20 @@
   ],
   "quadro": [
    {
-    "linha": "I₂/I₁ = (T/3)⁴/T⁴",
-    "nota": "razão; e e σ cancelam"
+    "linha": "I = e × σ × T⁴",
+    "nota": "lei do enunciado"
    },
    {
-    "linha": "(T/3)⁴ = T⁴/81",
-    "nota": "potência no 3 também"
+    "linha": "I₂ = e × σ × (T/3)⁴",
+    "nota": "temperatura nova"
    },
    {
-    "linha": "I₂/I₁ = 1/81 → I₂ = I/81",
-    "nota": "alternativa E"
+    "linha": "(T/3)⁴ = T⁴/3⁴ = T⁴/81",
+    "nota": "a potência pega o 3"
+   },
+   {
+    "linha": "I₂ = (e × σ × T⁴)/81 = I/81",
+    "nota": "resposta"
    }
   ],
   "visual": null,
@@ -764,7 +768,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P26e21fe0": {
   "n": "6",
@@ -800,27 +808,33 @@
    "pista": "Primeiro descubra a pressão total a 1 m de profundidade; o volume vem depois.",
    "passos": [
     {
+     "faz": "Separe os dados",
+     "conta": "fora da água: P₁ = 1 atm e V₁ = 1 L | a 1 m: P₂ = ?",
+     "porque": "Na superfície só há a pressão atmosférica, 1 atm. O balão tem 1 litro de ar.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Calcule a pressão a 1 m",
-     "conta": "P₂ = 1 atm + 0,1 atm × 1 → P₂ = 1,1 atm",
-     "porque": "Na água, a pressão é a atmosférica mais a da coluna de água acima do balão.",
+     "conta": "P₂ = 1 + 0,1 → P₂ = 1,1 atm",
+     "porque": "Cada metro de água soma 0,1 atm à pressão do ar, que continua empurrando a água. A borracha do balão cede: ele encolhe até o ar de dentro ficar praticamente com a pressão de fora.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a lei de Boyle",
-     "conta": "1 atm × 1 L = 1,1 atm × V₂",
-     "porque": "A temperatura é a mesma, então o produto P × V do ar no balão se conserva.",
+     "faz": "Veja o que se conserva",
+     "conta": "P × V = n × R × T → P₁ × V₁ = P₂ × V₂",
+     "porque": "É a equação do gás ideal: P é a pressão, V o volume, n a quantidade de gás (mols), R uma constante e T a temperatura em kelvin, contada do zero absoluto. n, R e T não mudam, então o produto P × V também não.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole o novo volume",
-     "conta": "1,1 × V₂ = 1 → V₂ = 1/1,1 ≈ 0,91 L",
-     "porque": "O 1,1 que multiplica V₂ passa dividindo. O resultado é cerca de 0,9 L.",
+     "faz": "Troque pelos valores e isole V₂",
+     "conta": "1 × 1 = 1,1 × V₂ → V₂ = 1/1,1 → V₂ ≈ 0,91 L",
+     "porque": "O 1,1 estava multiplicando e passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha a alternativa",
-     "conta": "V₂ ≈ 0,91 L → 0,9 L",
-     "porque": "O enunciado fala em pressão que varia \"cerca de\" 0,1 atm por metro; o valor mais próximo é 0,9 litro, alternativa C.",
+     "faz": "Escolha a mais próxima",
+     "conta": "V₂ ≈ 0,9 litro",
+     "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -828,11 +842,11 @@
    "checagem": "Ordem de grandeza: a pressão subiu 10%, então o volume tem de cair um pouco menos de 10% (1 ÷ 1,1 ≈ 0,91). Só a alternativa C fica nessa faixa.",
    "erradas": {
     "A": "Sai de achar que, sem mudar a temperatura, o volume não muda; mas a pressão subiu para 1,1 atm, e com T fixa P × V é que se conserva.",
-    "B": "Não confere: um volume maior exigiria pressão menor que 1 atm, e na água a pressão só aumenta com a profundidade.",
-    "D": "Não confere: 0,8 L exigiria P₂ = 1/0,8 = 1,25 atm, o que corresponde a 2,5 m de profundidade, não 1 m.",
-    "E": "Sai de usar 1 atm por metro em vez de 0,1: P₂ = 2 atm → V₂ = 1/2 = 0,5 L. Pelo dado da questão, 2 atm só a 10 m de profundidade."
+    "B": "Quem marca B acha que, com pressão maior, o volume também cresce. Com a temperatura parada é o contrário: a água aperta o balão e ele diminui.",
+    "D": "0,8 não confere: exigiria uma pressão de 1/0,8 = 1,25 atm, que só existe a 2,5 m de profundidade. A 1 m são 1,1 atm, e o volume é 1/1,1, cerca de 0,9 litro.",
+    "E": "Sai de usar 1 atm por metro em vez de 0,1: a pressão daria 1 + 1 = 2 atm, e o volume, 1/2 = 0,5 L. Pelo dado da questão, 2 atm só a 10 m de profundidade."
    },
-   "armadilha": "Esquecer a pressão atmosférica ou trocar 0,1 atm por 1 atm por metro.",
+   "armadilha": "Somar 1 atm por metro, em vez de 0,1, e marcar E: a pressão daria 2 atm e o volume, 0,5 litro. A 1 m são só 0,1 atm a mais.",
    "alerta": "",
    "essencial": {
     "pede": "O volume de um balão de 1 L levado a 1 m de profundidade, à mesma temperatura.",
@@ -848,20 +862,20 @@
   ],
   "quadro": [
    {
-    "linha": "P₂ = 1 + 0,1 × 1 = 1,1 atm",
-    "nota": "pressão a 1 m"
+    "linha": "P₂ = 1,1 atm",
+    "nota": "ar mais 1 m de água"
+   },
+   {
+    "linha": "P₁ × V₁ = P₂ × V₂",
+    "nota": "T constante"
    },
    {
     "linha": "1 × 1 = 1,1 × V₂",
-    "nota": "Boyle: P × V constante"
+    "nota": "valores"
    },
    {
-    "linha": "V₂ = 1/1,1 ≈ 0,91 L",
-    "nota": "1,1 passa dividindo"
-   },
-   {
-    "linha": "V₂ ≈ 0,9 L",
-    "nota": "alternativa C"
+    "linha": "V₂ ≈ 0,91 L",
+    "nota": "cerca de 0,9 litro"
    }
   ],
   "visual": null,
@@ -874,7 +888,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf6a8623e": {
   "n": "11",
@@ -1466,33 +1483,33 @@
    "pista": "Separe quantas são imagens de verdade: o objeto foi incluído na contagem.",
    "passos": [
     {
-     "faz": "Tire o objeto da contagem",
-     "conta": "7 (com o objeto) → N = 7 − 1 → N = 6 imagens",
-     "porque": "A fórmula conta só as imagens; o enunciado incluiu o objeto nas 7.",
+     "faz": "Escreva a relação entre ângulo e imagens",
+     "conta": "N = 360°/α − 1",
+     "porque": "α é o ângulo entre os espelhos e N, o número de imagens. Em volta da aresta cabem 360°/α fatias iguais ao vão entre os espelhos: uma tem o objeto (o −1), e cada uma das outras tem uma imagem.",
      "tipo": "localizar"
     },
     {
-     "faz": "Aplique a fórmula da associação",
-     "conta": "6 = 360°/α − 1 → 360°/α = 7 → α = 360°/7",
-     "porque": "O 1 passa somando, e α vai para o outro lado dividindo.",
+     "faz": "Tire o objeto da contagem",
+     "conta": "N = 7 − 1 → N = 6",
+     "porque": "O enunciado dá 7 contando com o objeto. A fórmula conta só as imagens.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule e marque",
-     "conta": "α = 360°/7 → α ≈ 51,4° → aproximadamente 51°",
-     "porque": "360/7 não é inteiro, por isso a alternativa usa \"aproximadamente\".",
-     "tipo": "concluir"
+     "faz": "Isole α",
+     "conta": "6 = 360°/α − 1 → 360°/α = 7 → α = 360°/7 → α ≈ 51,4°",
+     "porque": "O 1 passa somando; depois α e 7 trocam de lugar. A divisão não é exata, por isso a alternativa diz \"aproximadamente 51°\". Alternativa A.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa A — aproximadamente 51°.",
    "checagem": "Substitua de volta: 360°/51,4° ≈ 7, e 7 − 1 = 6 imagens; com o objeto, 7 figuras vistas.",
    "erradas": {
-    "B": "72° dá 360/72 − 1 = 4 imagens, 5 com o objeto, não 7.",
-    "C": "60° dá 360/60 − 1 = 5 imagens; sai de igualar 360/α a 6 (tirar o objeto duas vezes).",
-    "D": "45° sai de tratar 7 como só imagens: 360/α − 1 = 7 → α = 45°. Mas o objeto já está nas 7.",
-    "E": "40° dá 360/40 − 1 = 8 imagens, 9 figuras com o objeto, não 7."
+    "B": "Sai de tirar 1 duas vezes: 7 − 2 = 5, e 360°/5 = 72°. O objeto sai da conta uma vez só: com 72° seriam 4 imagens, 5 figuras com o objeto, não 7.",
+    "C": "Sai de igualar 360°/α a 6, o número de imagens sem o objeto, esquecendo o −1 da fórmula: 360°/6 = 60°. O certo é 360°/α = 6 + 1 = 7.",
+    "D": "Sai de tratar as 7 como só imagens: 360°/α − 1 = 7, 360°/α = 8 e α = 45°. Mas o objeto já está nas 7.",
+    "E": "Sai de somar o objeto em vez de tirar: N = 7 + 1 = 8, 360°/α = 9 e α = 40°. As 7 já incluem o objeto: N = 7 − 1 = 6."
    },
-   "armadilha": "Pôr 7 direto na fórmula: as 7 incluem o objeto, então N = 6 e 360°/α = 7.",
+   "armadilha": "Pôr 7 direto na fórmula: 360°/α − 1 = 7 dá α = 45° (letra D). As 7 já incluem o objeto: são 6 imagens, e 360°/α = 7.",
    "alerta": "",
    "essencial": {
     "pede": "O ângulo entre dois espelhos que formam 7 figuras contando o objeto.",
@@ -1508,20 +1525,20 @@
   ],
   "quadro": [
    {
-    "linha": "N = 7 − 1 = 6",
-    "nota": "tira o objeto da contagem"
+    "linha": "N = 360°/α − 1",
+    "nota": "fatias em volta da aresta, menos a do objeto"
    },
    {
-    "linha": "6 = 360°/α − 1",
-    "nota": "fórmula da associação"
+    "linha": "N = 6",
+    "nota": "só as imagens"
    },
    {
     "linha": "360°/α = 7",
     "nota": "o 1 passa somando"
    },
    {
-    "linha": "α = 360°/7 ≈ 51,4°",
-    "nota": "alternativa A"
+    "linha": "α ≈ 51,4°",
+    "nota": "aproximadamente 51°"
    }
   ],
   "visual": null,
@@ -1534,6 +1551,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

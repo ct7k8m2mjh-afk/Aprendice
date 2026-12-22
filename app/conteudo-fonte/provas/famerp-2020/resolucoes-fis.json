@@ -541,33 +541,45 @@
    "pista": "Quantos mols a câmara terá no fim? Quantos ela já tinha?",
    "passos": [
     {
-     "faz": "Ache o número de mols final",
-     "conta": "P final = 2,8 × P inicial → n final = 2,8 × n₀",
-     "porque": "Pressão proporcional ao número de mols.",
+     "faz": "Veja o que não muda",
+     "conta": "volume V: fixo | temperatura T: constante",
+     "porque": "O enunciado diz que o volume da câmara não se altera e que a temperatura não varia. O que muda é a quantidade de ar.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Isole a pressão",
+     "conta": "P × V = n × R × T → P = ((R × T)/V) × n",
+     "porque": "É a equação do gás ideal: P é a pressão, V o volume, n a quantidade de gás (mols), R uma constante e T a temperatura em kelvin, contada do zero absoluto. Com R, T e V fixos, P é um número fixo vezes n.",
      "tipo": "calcular"
     },
     {
-     "faz": "Subtraia o que já havia",
-     "conta": "2,8 × n₀ − n₀ = 1,8 × n₀",
-     "porque": "A câmara já continha n₀.",
+     "faz": "Ache os mols no fim",
+     "conta": "P final = 2,8 × P inicial | n final = 2,8 × n₀",
+     "porque": "O 2,8 está no enunciado. Se a pressão fica 2,8 vezes maior, os mols também ficam. No início eram n₀.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Desconte o que já havia",
+     "conta": "injetado = 2,8 × n₀ − n₀ → injetado = 1,8 × n₀",
+     "porque": "A pergunta é quanto se injeta. Dos 2,8 × n₀, uma parte (1 × n₀) já estava na câmara.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "1,8n₀ → alternativa A",
-     "porque": "Quantidade a injetar.",
+     "conta": "injetado = 1,8 × n₀",
+     "porque": "É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1,8n₀.",
    "checagem": "Com números: se a câmara tem 100 mol a 1 atm, precisa de 280 mol para chegar a 2,8 atm; injetam-se 180 mol, 1,8 vez a quantidade inicial.",
    "erradas": {
-    "B": "3,8n₀ soma o que já havia em vez de subtrair (2,8 + 1).",
-    "C": "1,4n₀ é metade de 2,8n₀; o que se injeta é 2,8n₀ − n₀.",
-    "D": "0,9n₀ é metade do valor correto, 1,8n₀.",
-    "E": "2,4n₀ não confere: a pressão final seria (1 + 2,4) = 3,4 vezes a inicial, e não 2,8."
+    "B": "3,8 sai de somar o que já havia: 2,8 + 1. O 2,8n₀ é o total no fim, e n₀ já está dentro dele; é preciso subtrair.",
+    "C": "1,4 sai de dividir 2,8 por 2, como se metade do ar final já estivesse na câmara. O que já estava é n₀: 2,8n₀ − n₀ = 1,8n₀.",
+    "D": "0,9 sai de achar 1,8 e ainda dividir por 2. Não há por que dividir: 1,8n₀ já é tudo o que falta injetar.",
+    "E": "2,4 não confere: com o n₀ inicial, a câmara ficaria com 3,4n₀ e a pressão seria 3,4 vezes a atmosférica, não 2,8. Quem chega perto esquece de descontar n₀ inteiro."
    },
-   "armadilha": "Responder 2,8n₀, o total final, em vez do que precisa ser injetado.",
+   "armadilha": "Somar n₀ em vez de descontar e marcar B (3,8n₀). O total no fim é 2,8n₀ e n₀ já estava lá: falta injetar 1,8n₀.",
    "alerta": "",
    "essencial": {
     "pede": "O número de mols a injetar na câmara.",
@@ -583,20 +595,20 @@
   ],
   "quadro": [
    {
-    "linha": "P(final) = 2,8 × P₀",
-    "nota": "pressão final"
+    "linha": "P = ((R × T)/V) × n",
+    "nota": "V e T fixos"
    },
    {
-    "linha": "n(final) = 2,8 × n₀",
-    "nota": "n proporcional a P"
+    "linha": "n final = 2,8 × n₀",
+    "nota": "mesma proporção da pressão"
    },
    {
-    "linha": "Δn = 2,8n₀ − n₀",
-    "nota": "subtrai o que havia"
+    "linha": "injetado = 2,8 × n₀ − n₀",
+    "nota": "tira o que já havia"
    },
    {
-    "linha": "Δn = 1,8n₀",
-    "nota": "quantidade injetada"
+    "linha": "injetado = 1,8 × n₀",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -609,7 +621,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf1cb21be": {
   "n": "66",
@@ -641,33 +656,39 @@
    "pista": "Calcule primeiro o calor que o recipiente recebe: ali estão todos os dados.",
    "passos": [
     {
-     "faz": "Calcule o calor do recipiente",
-     "conta": "Q = 0,42 × 900 × (70 − 20) = 0,42 × 900 × 50 = 18900 J",
-     "porque": "Alumínio de 420 g = 0,42 kg sobe 50 °C.",
+     "faz": "Escreva a regra da troca de calor",
+     "conta": "Q = m × c × ΔT | Q cedido = Q recebido",
+     "porque": "Só a temperatura muda. O calor Q é a massa m vezes o calor específico c (calor para 1 kg variar 1 °C) vezes a variação de temperatura ΔT. Nada se perde para fora: o que a água cede, o recipiente recebe.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o calor que o recipiente recebe",
+     "conta": "ΔT = 70 − 20 = 50 °C | Q = 0,42 × 900 × 50 = 18900 J",
+     "porque": "O alumínio vai de 20 °C a 70 °C. Como c está em J por kg, passe a massa para kg: 420/1000 = 0,42. O 900 é o 9,0 × 10² do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale ao calor cedido pela água",
-     "conta": "m × 4200 × (80 − 70) = 18900 → m × 42000 = 18900",
-     "porque": "A água esfria 10 °C.",
+     "faz": "Iguale ao calor que a água cede",
+     "conta": "ΔT = 80 − 70 = 10 °C | m × 4200 × 10 = 18900 → m × 42000 = 18900",
+     "porque": "A água cai de 80 °C para 70 °C. O 4200 é o 4,2 × 10³ do enunciado, e m é a massa procurada, em kg.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a massa",
-     "conta": "m = 18900/42000 = 0,45 kg = 450 g",
-     "porque": "É a alternativa B.",
+     "conta": "m = 18900/42000 = 0,45 kg | 0,45 × 1000 = 450 g",
+     "porque": "O 42000 multiplica m, então passa dividindo. As alternativas estão em gramas, e 1 kg tem 1000 g. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 450 g.",
    "checagem": "Substitua de volta: 0,45 × 4200 × 10 = 18900 J, igual ao que o alumínio recebeu.",
    "erradas": {
-    "A": "220 g não confere: 0,22 × 4200 × 10 = 9240 J, menos da metade dos 18900 J que o recipiente recebe.",
-    "C": "330 g não confere: 0,33 × 4200 × 10 = 13860 J, menos que os 18900 J do recipiente.",
-    "D": "520 g não confere: 0,52 × 4200 × 10 = 21840 J, mais que os 18900 J do recipiente.",
-    "E": "280 g não confere: 0,28 × 4200 × 10 = 11760 J, menos que os 18900 J do recipiente."
+    "A": "220 g não confere: a água cederia 0,22 × 4200 × 10 = 9240 J, e o recipiente recebe 18900 J. Usar 50 °C também para a água dá só 90 g, e empurra para a menor alternativa.",
+    "C": "330 g não confere: a água cederia 0,33 × 4200 × 10 = 13860 J, menos que os 18900 J. Água tem calor específico maior, mas aqui varia só 10 °C contra 50 °C do alumínio; por isso a massa passa de 420 g.",
+    "D": "520 g não confere: a água cederia 0,52 × 4200 × 10 = 21840 J, mais que os 18900 J. Chega perto quem faz o alumínio subir 80 − 20 = 60 °C: 22680/42000 = 0,54 kg.",
+    "E": "280 g não confere: a água cederia 0,28 × 4200 × 10 = 11760 J, menos que os 18900 J. Com tão pouca água, o equilíbrio ficaria abaixo de 70 °C."
    },
-   "armadilha": "Usar a mesma variação de temperatura para os dois: a água cai 10 °C, o alumínio sobe 50 °C.",
+   "armadilha": "Para o alumínio, usar 80 − 20 = 60 °C no lugar de 50 °C: a massa daria 0,54 kg, perto de 520 g (D). Ele para nos 70 °C do equilíbrio.",
    "alerta": "",
    "essencial": {
     "pede": "A massa de água a 80 °C que leva o recipiente de 420 g de alumínio a 70 °C.",
@@ -683,16 +704,40 @@
   ],
   "quadro": [
    {
-    "linha": "Q_Al = 0,42 × 900 × 50 = 18900 J",
+    "linha": "Q = m × c × ΔT",
+    "nota": "calor para mudar a temperatura"
+   },
+   {
+    "linha": "Q cedido = Q recebido",
+    "nota": "nada se perde"
+   },
+   {
+    "linha": "ΔT = 70 − 20 = 50 °C",
+    "nota": "alumínio esquenta"
+   },
+   {
+    "linha": "Q = 0,42 × 900 × 50 = 18900 J",
     "nota": "recipiente recebe"
+   },
+   {
+    "linha": "ΔT = 80 − 70 = 10 °C",
+    "nota": "água esfria"
    },
    {
     "linha": "m × 4200 × 10 = 18900",
     "nota": "água cede"
    },
    {
-    "linha": "m = 18900/42000 = 0,45 kg = 450 g",
-    "nota": "massa"
+    "linha": "m × 42000 = 18900",
+    "nota": "4200 × 10"
+   },
+   {
+    "linha": "m = 18900/42000 = 0,45 kg",
+    "nota": "massa de água"
+   },
+   {
+    "linha": "0,45 × 1000 = 450 g",
+    "nota": "de kg para g"
    }
   ],
   "visual": null,
@@ -705,7 +750,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd218d854": {
   "n": "67",
@@ -736,22 +784,22 @@
    "pista": "Num espelho convexo, a posição do objeto muda o tipo de imagem?",
    "passos": [
     {
+     "tipo": "localizar",
      "faz": "Identifique o espelho",
-     "conta": "visor convexo → espelho convexo",
-     "porque": "O próprio enunciado diz que a superfície é convexa.",
-     "tipo": "localizar"
+     "conta": "visor: espelho convexo",
+     "porque": "O enunciado diz que a superfície é convexa, isto é, curvada para fora, como as costas de uma colher."
     },
     {
-     "faz": "Lembre a regra do convexo",
-     "conta": "objeto real em qualquer posição → imagem virtual, direita e menor",
-     "porque": "Os raios refletidos sempre divergem.",
-     "tipo": "comparar"
+     "tipo": "comparar",
+     "faz": "Veja o que ele faz com os raios",
+     "conta": "raios refletidos se afastam: imagem virtual",
+     "porque": "Como os raios se afastam, não se cruzam na frente do espelho. Só os prolongamentos se cruzam, atrás dele: é a imagem virtual."
     },
     {
-     "faz": "Conclua",
-     "conta": "virtual e independe da posição do objeto",
-     "porque": "É a alternativa B.",
-     "tipo": "concluir"
+     "tipo": "concluir",
+     "faz": "Veja se a posição do objeto importa",
+     "conta": "qualquer posição do objeto: imagem virtual, direita e menor",
+     "porque": "O convexo afasta os raios de um objeto perto ou longe, então o tipo de imagem não muda. Virtual e independe da posição: alternativa B."
     }
    ],
    "resposta": "Alternativa B — virtual e independe da localização do objeto.",
@@ -762,7 +810,7 @@
     "D": "Quem marca D acha que a imagem é real por aparecer na foto e põe o objeto entre foco e espelho, caso do côncavo, que dá imagem virtual e maior. Convexo nunca dá imagem real.",
     "E": "Quem marca E acerta que a posição do objeto não importa, mas acha que a imagem é real porque foi fotografada. A câmera registra imagem virtual; no espelho convexo ela é sempre virtual."
    },
-   "armadilha": "Usar as regras do espelho côncavo (que dependem da posição) para o convexo.",
+   "armadilha": "Usar no convexo a regra do côncavo, em que a imagem só é virtual com o objeto entre o foco e o espelho (alternativa C). No convexo ela é sempre virtual.",
    "alerta": "",
    "essencial": {
     "pede": "O tipo de imagem formada pelo visor convexo do capacete.",
@@ -778,16 +826,12 @@
   ],
   "quadro": [
    {
-    "linha": "visor = espelho convexo",
-    "nota": "dado"
+    "linha": "raios refletidos se afastam: imagem virtual",
+    "nota": "convexo"
    },
    {
-    "linha": "convexo → virtual, direita, menor",
+    "linha": "qualquer posição do objeto: imagem virtual, direita e menor",
     "nota": "regra"
-   },
-   {
-    "linha": "B",
-    "nota": "independe da posição"
    }
   ],
   "visual": null,
@@ -800,7 +844,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0027"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P374c0a7a": {
   "n": "68",

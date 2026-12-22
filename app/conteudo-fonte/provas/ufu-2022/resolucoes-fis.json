@@ -237,27 +237,39 @@
    "pista": "Em cada alternativa, cancele a grandeza fixa da equação e veja o que sobra.",
    "passos": [
     {
-     "faz": "Teste o isobárico",
-     "conta": "P₁ = P₂ → V₁/T₁ = V₂/T₂ → V proporcional a T",
-     "porque": "Temperatura e volume diretamente proporcionais: C correta.",
-     "tipo": "comparar"
+     "faz": "Parta da equação do enunciado",
+     "conta": "(P₁ × V₁)/T₁ = (P₂ × V₂)/T₂",
+     "porque": "Para a mesma quantidade de gás, (P × V)/T não muda: P é a pressão, V o volume e T a temperatura em kelvin, contada do zero absoluto. A grandeza constante no processo é igual dos dois lados e cancela; o que sobra mostra a proporção.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Teste o isotérmico e o isométrico",
-     "conta": "T fixo: P₁V₁ = P₂V₂ (inversa) | V fixo: P₁/T₁ = P₂/T₂ (direta)",
-     "porque": "B diz \"diretamente\" e D diz \"inversamente\": as duas invertem.",
+     "faz": "Teste a C: isobárico, P constante",
+     "conta": "V₁/T₁ = V₂/T₂",
+     "porque": "Com P₁ = P₂, a pressão cancela. V/T não muda: se T dobra, V dobra. São diretamente proporcionais, como diz a C.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a B: isotérmico, T constante",
+     "conta": "P₁ × V₁ = P₂ × V₂",
+     "porque": "O produto não muda: se V dobra, P cai à metade. É proporção inversa; a B diz direta.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste o adiabático",
-     "conta": "sem grandeza fixa entre P, V e T → a equação sozinha não dá T inversamente proporcional a V",
-     "porque": "No adiabático as três variam; a relação simples da A não sai dessa equação.",
+     "faz": "Teste a D: isométrico, V constante",
+     "conta": "P₁/T₁ = P₂/T₂",
+     "porque": "A divisão P/T não muda: se T dobra, P dobra. É proporção direta; a D diz inversa.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Teste a A: adiabático",
+     "conta": "P, V e T mudam: nada cancela",
+     "porque": "Adiabático é sem troca de calor: P, V e T variam. Para T ser inversa a V, T × V teria de ser fixo. A equação só garante (P × V)/T fixo, e aqui P também muda.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "isobárico: T diretamente proporcional a V",
-     "porque": "É a alternativa C.",
+     "conta": "isobárico: V₁/T₁ = V₂/T₂",
+     "porque": "Temperatura e volume são diretamente proporcionais: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -265,10 +277,10 @@
    "checagem": "Exemplo do dia a dia: um balão de festa, à pressão ambiente, encolhe no congelador e volta a encher no calor. Volume e temperatura andam juntos quando a pressão é a mesma.",
    "erradas": {
     "A": "Quem marca A vê, na expansão adiabática, o volume subir e a temperatura cair, e chama isso de proporção inversa. Mas a pressão também muda, e T × V não fica constante.",
-    "B": "Inverte a relação: com T fixo, P × V é constante, então a pressão é inversamente proporcional ao volume.",
-    "D": "Inverte a relação: com V fixo, P/T é constante, então a pressão é diretamente proporcional à temperatura."
+    "B": "Quem marca B vê P e V do mesmo lado da equação e pensa que crescem juntos. Com T fixa, o produto P × V não muda: se um cresce, o outro diminui.",
+    "D": "Quem marca D vê o T embaixo da fração e pensa em proporção inversa. Mas P/T é constante: para a divisão não mudar, P e T têm de crescer juntos."
    },
-   "armadilha": "Trocar direta por inversa: no isotérmico P e V são inversos; no isométrico P e T são diretos.",
+   "armadilha": "Trocar direta por inversa e marcar B ou D. Divisão constante (P/T) é proporção direta; produto constante (P × V) é inversa.",
    "alerta": "",
    "essencial": {
     "pede": "O que a equação P₁V₁/T₁ = P₂V₂/T₂ implica em cada processo.",
@@ -284,20 +296,20 @@
   ],
   "quadro": [
    {
-    "linha": "P fixo → V₁/T₁ = V₂/T₂",
-    "nota": "isobárico"
+    "linha": "V₁/T₁ = V₂/T₂",
+    "nota": "isobárico: direta (C certa)"
    },
    {
-    "linha": "T fixo → P₁V₁ = P₂V₂",
-    "nota": "inversa"
+    "linha": "P₁ × V₁ = P₂ × V₂",
+    "nota": "isotérmico: inversa (B cai)"
    },
    {
-    "linha": "V fixo → P₁/T₁ = P₂/T₂",
-    "nota": "direta"
+    "linha": "P₁/T₁ = P₂/T₂",
+    "nota": "isométrico: direta (D cai)"
    },
    {
-    "linha": "C",
-    "nota": "conclusão"
+    "linha": "P, V e T mudam: nada cancela",
+    "nota": "adiabático (A cai)"
    }
   ],
   "visual": null,
@@ -310,7 +322,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0025"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P347cddea": {
   "n": "18",
@@ -445,37 +460,31 @@
    "passos": [
     {
      "faz": "Calcule o calor que a água recebe",
-     "conta": "Q = 10 000 · 4 200 · 10 → Q = 4,2 · 10⁸ J",
-     "porque": "Cada litro de água tem cerca de 1 kg, então são 10 000 kg aquecidos em 10 °C.",
+     "conta": "Q = m × c × ΔT → Q = 10 000 × 4200 × 10 = 4,2 × 10⁸ J",
+     "porque": "A água só esquenta (calor sensível): massa m vezes c, o calor para 1 kg subir 1 °C (4200 J), vezes a variação ΔT. A prova dá litros; é preciso lembrar que 1 litro de água tem cerca de 1 kg. São 10 000 kg.",
      "tipo": "calcular"
     },
     {
-     "faz": "Desconte a eficiência",
-     "conta": "0,7 · E = 4,2 · 10⁸ → E = (4,2 · 10⁸)/0,7 → E = 6 · 10⁸ J",
-     "porque": "Só 70% da energia da lenha vira calor na água; o 0,7 passa dividindo e a energia necessária fica maior.",
+     "faz": "Ache a energia que a lenha precisa liberar",
+     "conta": "0,7 × E = Q → E = Q/0,7 = (4,2 × 10⁸)/0,7 = 6 × 10⁸ J",
+     "porque": "Eficiência de 70% quer dizer que só 0,7 da energia E da lenha chega à água. O 0,7 passa dividindo, e E fica maior que Q.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta em massa de lenha",
-     "conta": "m = (6 · 10⁸)/(14,3 · 10⁶) → m ≈ 42 kg",
-     "porque": "Cada quilo de lenha libera 14,3 · 10⁶ J.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "m ≈ 42 kg",
-     "porque": "É a alternativa A.",
+     "faz": "Passe a energia para quilos de lenha",
+     "conta": "M = E/(14,3 × 10⁶) = (6 × 10⁸)/(14,3 × 10⁶) ≈ 42 kg",
+     "porque": "M é a massa de lenha. Cada quilo libera 14,3 MJ, e mega vale 10⁶: divide-se a energia total pela de cada quilo. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — cerca de 42 kg de lenha.",
    "checagem": "Por outro caminho: cada quilo de lenha entrega à água 0,7 · 14,3 = 10,01 MJ, cerca de 10 MJ. A água precisa de 420 MJ, então são 420 ÷ 10 = 42 kg.",
    "erradas": {
-    "B": "Quem marca B desconta a eficiência duas vezes: (4,2 · 10^8)/(0,7 · 0,7 · 14,3 · 10^6) ≈ 60 kg. O 0,7 entra uma vez só, e a conta fica em cerca de 42 kg.",
-    "C": "Sai de usar a perda (30%) no lugar da eficiência: (4,2 · 10⁸)/(0,3 · 14,3 · 10⁶) ≈ 98 kg, perto de 100 kg. A caldeira aproveita 70%, não 30%.",
-    "D": "Não confere: 24 kg entregariam à água 0,7 · 24 · 14,3 MJ ≈ 240 MJ, menos que os 420 MJ necessários."
+    "B": "Sai de descontar a eficiência duas vezes: (4,2 × 10⁸)/(0,7 × 0,7 × 14,3 × 10⁶) ≈ 60 kg. O 0,7 entra uma vez só, e a conta fica em cerca de 42 kg.",
+    "C": "Sai de usar a perda, 30%, no lugar da eficiência: (4,2 × 10⁸)/(0,3 × 14,3 × 10⁶) ≈ 98 kg, perto de 100 kg. A caldeira aproveita 70%, não 30%.",
+    "D": "24 kg fica perto do engano de multiplicar por 0,7 em vez de dividir: (0,7 × 4,2 × 10⁸)/(14,3 × 10⁶) ≈ 21 kg. Como parte da energia se perde, é preciso queimar mais lenha, não menos."
    },
-   "armadilha": "Multiplicar por 0,7 em vez de dividir: a lenha precisa liberar mais energia do que a água recebe, não menos.",
+   "armadilha": "Multiplicar por 0,7 em vez de dividir: (0,7 × 4,2 × 10⁸)/(14,3 × 10⁶) ≈ 21 kg, perto da D (24 kg). A lenha precisa liberar mais do que a água recebe.",
    "alerta": "",
    "essencial": {
     "pede": "A massa de lenha para aquecer 10 000 L de água em 10 °C numa caldeira de 70%.",
@@ -491,20 +500,24 @@
   ],
   "quadro": [
    {
-    "linha": "Q = 10 000 · 4 200 · 10 = 4,2 · 10⁸ J",
-    "nota": "calor que a água recebe"
+    "linha": "Q = m × c × ΔT",
+    "nota": "calor que muda a temperatura"
    },
    {
-    "linha": "0,7 · E = 4,2 · 10⁸",
-    "nota": "só 70% chega à água"
+    "linha": "Q = 10 000 × 4200 × 10 = 4,2 × 10⁸ J",
+    "nota": "calor necessário"
    },
    {
-    "linha": "E = (4,2 · 10⁸)/0,7 = 6 · 10⁸ J",
-    "nota": "o 0,7 passa dividindo"
+    "linha": "0,7 × E = Q",
+    "nota": "parte que chega à água"
    },
    {
-    "linha": "m = (6 · 10⁸)/(14,3 · 10⁶) ≈ 42 kg",
-    "nota": "energia em massa de lenha"
+    "linha": "E = Q/0,7 = (4,2 × 10⁸)/0,7 = 6 × 10⁸ J",
+    "nota": "energia da lenha"
+   },
+   {
+    "linha": "M = E/(14,3 × 10⁶) = (6 × 10⁸)/(14,3 × 10⁶) ≈ 42 kg",
+    "nota": "massa de lenha"
    }
   ],
   "visual": null,
@@ -517,7 +530,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2509ef8d": {
   "n": "21",

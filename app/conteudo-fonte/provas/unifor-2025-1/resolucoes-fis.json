@@ -295,39 +295,45 @@
    "pista": "O óleo foi dado em metros cúbicos: transforme em massa antes de usar o calor específico.",
    "passos": [
     {
-     "faz": "Converta o óleo em massa",
-     "conta": "m = d · V → m = 870 · 0,6 → m = 522 kg",
-     "porque": "O calor específico do óleo está por quilograma, então o volume precisa virar massa.",
+     "faz": "Ache a massa do óleo",
+     "conta": "m = d × V → m = 870 × 0,6 = 522 kg",
+     "porque": "O calor específico do óleo é por quilograma, mas o enunciado dá o volume V. A densidade d é a massa de cada m³ (870 kg): multiplique pelo volume.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor recebido",
-     "conta": "Q = (522 · 1800 + 190) · (54 − 24) → Q = 939790 · 30 → Q = 28193700 J",
-     "porque": "O óleo e o calorímetro sobem juntos de 24 °C para 54 °C; uma variação em K é igual à variação em °C.",
+     "faz": "Calcule o calor que o óleo recebe",
+     "conta": "ΔT = 54 − 24 = 30 °C | Q = m × c × ΔT → Q_óleo = 522 × 1800 × 30 = 28188000 J",
+     "porque": "Só a temperatura muda: massa m vezes calor específico c (calor para 1 kg variar 1 grau) vezes variação ΔT. Variar 30 °C é o mesmo que variar 30 K, então não precisa converter.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale ao calor cedido pela peça",
-     "conta": "100 · 480 · (T₀ − 54) = 28193700 → 48000 · (T₀ − 54) = 28193700 → T₀ − 54 = 28193700/48000 ≈ 587,4",
-     "porque": "A peça (100 000 g = 100 kg) cede exatamente esse calor ao esfriar até 54 °C; o 48 000 passa dividindo.",
+     "faz": "Some o calor que o calorímetro recebe",
+     "conta": "Q = C × ΔT → Q_cal = 190 × 30 = 5700 J | total: 28188000 + 5700 = 28193700 J",
+     "porque": "O calorímetro é o recipiente do óleo e sobe os mesmos 30 °C. Capacidade térmica C é o calor para ele inteiro variar 1 grau: 190 J, do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os 54 °C e marque a faixa",
+     "faz": "Iguale ao calor que a peça cede",
+     "conta": "m = 100000/1000 = 100 kg | 100 × 480 × (T₀ − 54) = 28193700 → 48000 × (T₀ − 54) = 28193700 → T₀ − 54 = 28193700/48000 ≈ 587,4",
+     "porque": "Sem perdas para fora, a peça cede o que óleo e calorímetro recebem. Ela vai da temperatura inicial T₀ até 54 °C, junto com o óleo. Divida os gramas por 1000 para ter kg. O 48000 passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some os 54 °C",
      "conta": "T₀ ≈ 587,4 + 54 → T₀ ≈ 641,4 °C",
-     "porque": "O 54 passa para o outro lado somando. 641 °C fica entre 601 °C e 700 °C.",
+     "porque": "O 54 passa somando. O valor fica entre 601 °C e 700 °C: é a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — entre 601 °C e 700 °C (cerca de 641 °C).",
    "checagem": "Teste os limites da faixa: se a peça entrasse a 600 °C cederia 48 000 · 546 = 26 208 000 J, pouco; a 700 °C cederia 48 000 · 646 = 31 008 000 J, demais. Os 28 193 700 J ficam entre os dois.",
    "erradas": {
-    "A": "201 °C a 300 °C não confere: mesmo a 300 °C a peça cederia só 48 000 · 246 = 11 808 000 J, menos da metade dos 28 193 700 J recebidos.",
-    "B": "301 °C a 400 °C não confere: a 400 °C a peça cederia 48 000 · 346 = 16 608 000 J, bem abaixo dos 28 193 700 J.",
-    "C": "401 °C a 500 °C não confere: a 500 °C seriam 48 000 · 446 = 21 408 000 J, ainda menos que o calor recebido.",
+    "A": "201 °C a 300 °C não confere: mesmo a 300 °C a peça cederia só 48000 × 246 = 11808000 J, menos da metade dos 28193700 J. É pouco para aquecer 522 kg de óleo em 30 °C.",
+    "B": "301 °C a 400 °C não confere: a 400 °C a peça cederia 48000 × 346 = 16608000 J, e são precisos 28193700 J. O óleo tem 5 vezes a massa da peça e calor específico quase 4 vezes maior.",
+    "C": "401 °C a 500 °C não confere: a 500 °C a peça cederia 48000 × 446 = 21408000 J, menos que os 28193700 J. Para isso ela precisa cair cerca de 587 °C, e a queda aqui seria só de 446 °C.",
     "D": "Sai de parar na variação: ΔT = 28 193 700/48 000 ≈ 587 °C é a queda de temperatura da peça; faltou somar os 54 °C finais."
    },
-   "armadilha": "Confundir a variação de temperatura da peça (≈ 587 °C) com a temperatura inicial dela: a peça terminou a 54 °C, e esse valor tem de ser somado.",
+   "armadilha": "Parar na variação de temperatura da peça, cerca de 587 °C, e marcar D. A peça terminou a 54 °C, então a inicial é 587 + 54 ≈ 641 °C.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura com que a peça de aço entrou no calorímetro.",
@@ -343,28 +349,60 @@
   ],
   "quadro": [
    {
-    "linha": "m_óleo = 870 · 0,6 = 522 kg",
-    "nota": "volume vira massa"
+    "linha": "m = d × V",
+    "nota": "massa pela densidade"
    },
    {
-    "linha": "Q = (522 · 1800 + 190) · 30",
-    "nota": "óleo + calorímetro de 24 a 54 °C"
+    "linha": "m = 870 × 0,6 = 522 kg",
+    "nota": "óleo"
    },
    {
-    "linha": "Q = 28193700 J",
+    "linha": "ΔT = 54 − 24 = 30 °C",
+    "nota": "óleo esquenta"
+   },
+   {
+    "linha": "Q = m × c × ΔT",
+    "nota": "mudar a temperatura"
+   },
+   {
+    "linha": "Q_óleo = 522 × 1800 × 30 = 28188000 J",
+    "nota": "óleo recebe"
+   },
+   {
+    "linha": "Q = C × ΔT",
+    "nota": "com a capacidade térmica"
+   },
+   {
+    "linha": "Q_cal = 190 × 30 = 5700 J",
+    "nota": "calorímetro recebe"
+   },
+   {
+    "linha": "total: 28188000 + 5700 = 28193700 J",
     "nota": "calor recebido"
    },
    {
-    "linha": "48000 · (T₀ − 54) = 28193700",
-    "nota": "calor cedido pela peça"
+    "linha": "m = 100000/1000 = 100 kg",
+    "nota": "massa da peça"
    },
    {
-    "linha": "T₀ − 54 ≈ 587,4",
-    "nota": "o 48 000 passa dividindo"
+    "linha": "100 × 480 × (T₀ − 54) = 28193700",
+    "nota": "cedido = recebido"
+   },
+   {
+    "linha": "48000 × (T₀ − 54) = 28193700",
+    "nota": "100 × 480"
+   },
+   {
+    "linha": "T₀ − 54 = 28193700/48000 ≈ 587,4",
+    "nota": "queda da peça"
+   },
+   {
+    "linha": "T₀ ≈ 587,4 + 54",
+    "nota": "o 54 passa somando"
    },
    {
     "linha": "T₀ ≈ 641,4 °C",
-    "nota": "o 54 passa somando: alternativa E"
+    "nota": "temperatura inicial"
    }
   ],
   "visual": null,
@@ -377,7 +415,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe1bf4a77": {
   "n": "17",
@@ -420,39 +461,51 @@
    "passos": [
     {
      "faz": "Passe as temperaturas para kelvin",
-     "conta": "27 °C → 300 K | 627 °C → 900 K",
-     "porque": "A lei de Charles só funciona com temperatura absoluta.",
+     "conta": "T₁ = 27 + 273 = 300 K | T₂ = 627 + 273 = 900 K",
+     "porque": "A lei dos gases só vale com temperatura absoluta, em kelvin: soma-se 273.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o volume final",
-     "conta": "V₂ = V₁·T₂/T₁ → V₂ = 4 m³ × 900/300 → V₂ = 12 m³",
-     "porque": "A pressão fica fixa, então o volume cresce na mesma razão da temperatura absoluta.",
+     "conta": "V₁/T₁ = V₂/T₂ → 4/300 = V₂/900 → V₂ = (4 × 900)/300 → V₂ = 12 m³",
+     "porque": "Pela lei do gás ideal, p × V = n × R × T. A pressão (p), a quantidade de gás (n) e R não mudam, então V/T também não muda. Os 4 m³ vêm do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule os dois trabalhos",
-     "conta": "W_exp = 200 kPa × (12 − 4) m³ = 1 600 kJ | W_pás = 0,6 kWh × 3 600 = 2 160 kJ",
-     "porque": "O gás empurra o pistão (energia sai); as pás agitam o gás (energia entra).",
+     "faz": "Ache o trabalho que sai",
+     "conta": "W do gás = p × ΔV → W do gás = 200 × (12 − 4) → W do gás = 1600 kJ",
+     "porque": "O gás se expande e empurra o pistão. Com pressão constante, o trabalho é pressão vezes variação de volume, a área do retângulo no gráfico p × V. kPa vezes m³ dá kJ.",
      "tipo": "calcular"
     },
     {
-     "faz": "Faça o balanço da 1ª lei",
-     "conta": "ΔU = W_pás − W_exp → ΔU = 2 160 − 1 600 → ΔU = +560 kJ",
-     "porque": "Sem calor, a energia interna sobe pelo que as pás deram e cai pelo que o gás gastou empurrando o pistão.",
+     "faz": "Ache o trabalho que entra",
+     "conta": "W das pás = 0,6 × 3600 → W das pás = 2160 kJ",
+     "porque": "As pás agitam o gás e dão energia a ele. 1 kWh é 1 kW (1 kJ por segundo) durante 1 hora (3600 s), ou seja, 3600 kJ.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Faça o balanço de energia",
+     "conta": "ΔU = Q − W → ΔU = 0 − (1600 − 2160) → ΔU = +560 kJ",
+     "porque": "A energia interna (U) muda com o calor que entra (Q) menos o trabalho que o gás faz (W). Adiabático é sem calor: Q = 0. No saldo, W é o que o gás faz menos o que recebe das pás. Alternativa A.",
+     "tipo": "concluir"
+    },
+    {
+     "faz": "Saiba que os dados não combinam",
+     "conta": "ΔU mínimo = (3/2) × p × ΔV → ΔU mínimo = 1,5 × 1600 → ΔU mínimo = 2400 kJ",
+     "porque": "Aquecido com pressão constante, um gás ideal ganha no mínimo 3/2 de p × ΔV (caso do gás de um átomo só, como o hélio). Seriam 2400 kJ, não 560: a prova errou nos dados. Ela pede só o balanço entre os dois trabalhos, e nele a A é a certa.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — a energia interna aumenta 560 kJ.",
    "checagem": "O sinal confere: a temperatura subiu de 300 K para 900 K, e a energia interna de gás ideal só sobe quando a temperatura sobe, então ΔU tem de ser positivo.",
    "erradas": {
-    "B": "Sai de trocar o sinal do balanço: 1 600 − 2 160 = −560 kJ. Mas a temperatura subiu, então a energia interna aumentou.",
-    "C": "É só o trabalho de expansão, 200 × 8 = 1 600 kJ, com sinal trocado e sem o trabalho das pás.",
-    "D": "É o trabalho de expansão, −1 600 kJ, sem somar os 2 160 kJ que as pás deram ao gás.",
-    "E": "É só o trabalho das pás, 0,6 × 3 600 = 2 160 kJ; faltou descontar os 1 600 kJ que o gás gastou empurrando o pistão."
+    "B": "Sai de trocar o sinal do balanço: 1600 − 2160 = −560 kJ. Mas a temperatura subiu, então a energia interna aumentou.",
+    "C": "Sai de calcular só o trabalho do gás sobre o pistão, 200 × 8 = 1600 kJ, e tomá-lo como energia ganha. Ele é energia que sai, e faltou a que entra pelas pás.",
+    "D": "Sai de usar ΔU = −W só com o trabalho sobre o pistão: −1600 kJ. Faltou somar os 2160 kJ que as pás deram ao gás.",
+    "E": "Sai de contar só o trabalho das pás, 0,6 × 3600 = 2160 kJ. Faltou descontar os 1600 kJ que o gás gastou empurrando o pistão."
    },
-   "armadilha": "Esquecer que o gás também realiza trabalho ao se expandir: parte da energia das pás sai empurrando o pistão.",
-   "alerta": "",
+   "armadilha": "Esquecer que o gás gasta energia ao empurrar o pistão e marcar E (+2160). Dos 2160 kJ que entram, 1600 kJ saem como trabalho.",
+   "alerta": "Os dados do enunciado se contradizem: num gás ideal que vai de 300 K a 900 K com p × ΔV = 1600 kJ, a energia interna subiria pelo menos (3/2) × 1600 = 2400 kJ (gás monoatômico), e não 560 kJ. A banca espera o balanço da 1ª lei com os trabalhos dados, ΔU = 2160 − 1600 = 560 kJ, e vale o gabarito oficial, A.",
    "essencial": {
     "pede": "A variação da energia interna de um gás num cilindro adiabático, a pressão constante, agitado por pás.",
     "chave": "V₂ = 12 m³, W_exp = 1 600 kJ, W_pás = 2 160 kJ, ΔU = 2 160 − 1 600 = 560 kJ.",
@@ -467,20 +520,28 @@
   ],
   "quadro": [
    {
-    "linha": "V₂ = 4 × 900/300 = 12 m³",
-    "nota": "Charles, T em kelvin"
+    "linha": "T₁ = 27 + 273 = 300 K",
+    "nota": "início"
    },
    {
-    "linha": "W_exp = 200 × 8 = 1 600 kJ",
-    "nota": "kPa·m³ = kJ"
+    "linha": "T₂ = 627 + 273 = 900 K",
+    "nota": "fim"
    },
    {
-    "linha": "W_pás = 0,6 × 3 600 = 2 160 kJ",
-    "nota": "kWh para kJ"
+    "linha": "V₁/T₁ = V₂/T₂ → 4/300 = V₂/900 → V₂ = (4 × 900)/300 → V₂ = 12 m³",
+    "nota": "pressão constante"
    },
    {
-    "linha": "ΔU = 2 160 − 1 600 = +560 kJ",
-    "nota": "alternativa A"
+    "linha": "W do gás = p × ΔV → W do gás = 200 × (12 − 4) → W do gás = 1600 kJ",
+    "nota": "energia que sai"
+   },
+   {
+    "linha": "W das pás = 0,6 × 3600 → W das pás = 2160 kJ",
+    "nota": "energia que entra"
+   },
+   {
+    "linha": "ΔU = Q − W → ΔU = 0 − (1600 − 2160) → ΔU = +560 kJ",
+    "nota": "1ª lei, sem calor"
    }
   ],
   "visual": null,
@@ -493,7 +554,13 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pa902c913": {
   "n": "19",

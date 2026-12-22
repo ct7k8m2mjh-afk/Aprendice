@@ -613,27 +613,27 @@
    "pista": "Escreva a razão entre a intensidade nova e a antiga: o que cancela?",
    "passos": [
     {
-     "faz": "Monte a razão entre as intensidades",
-     "conta": "I₂/I₁ = (e·σ·(3T)⁴)/(e·σ·T⁴)",
-     "porque": "Comparar por razão faz e, σ e T sumirem, e sobra só o fator que a temperatura mudou.",
+     "faz": "Escreva a lei antes e depois",
+     "conta": "I = e × σ × T⁴ | I₂ = e × σ × (3T)⁴",
+     "porque": "A lei vem do enunciado, que imprime T4, mas é T⁴ (\"quarta potência\"). I é a intensidade da luz; T, a temperatura absoluta. A emissividade (e) e a constante de Stefan (σ) não mudam. I₂ é a intensidade nova: só T vira 3T.",
      "tipo": "calcular"
     },
     {
-     "faz": "Cancele o que se repete",
-     "conta": "I₂/I₁ = (3T)⁴/T⁴ = 3⁴·T⁴/T⁴ = 3⁴",
-     "porque": "e e σ são os mesmos no corpo, e o T⁴ de cima cancela com o de baixo.",
+     "faz": "Eleve 3T à quarta potência",
+     "conta": "(3T)⁴ = 3⁴ × T⁴ = 81 × T⁴",
+     "porque": "A potência vale para o 3 e para o T: 3 × 3 × 3 × 3 = 81.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a potência",
-     "conta": "3⁴ = 3 × 3 × 3 × 3 = 81 → I₂ = 81I",
-     "porque": "A quarta potência vale para o fator 3 inteiro, não só para o T.",
+     "faz": "Troque de volta por I",
+     "conta": "I₂ = 81 × e × σ × T⁴ = 81 × I",
+     "porque": "A parte e × σ × T⁴ é a própria intensidade I do começo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "I passa para 81I",
-     "porque": "É a alternativa D.",
+     "faz": "Conclua",
+     "conta": "I₂ = 81I",
+     "porque": "A intensidade fica 81 vezes maior: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -641,11 +641,11 @@
    "checagem": "Faça em duas etapas: dobrando T, I fica 2⁴ = 16 vezes maior; triplicando, 3⁴ = 81. E 81 = 9², como (3²)² mostra: quadrado de 3 é 9 e quadrado de 9 é 81.",
    "erradas": {
     "A": "Sai de tratar I como proporcional a T, sem a quarta potência: 3 × I = 3I.",
-    "B": "Sai de confundir o expoente 4 com o fator: escreveu 4I em vez de 3⁴·I.",
+    "B": "4I sai de usar o expoente 4 como se ele multiplicasse a intensidade: 4 × I. Mas elevar à quarta é usar o 3 como fator quatro vezes: 3 × 3 × 3 × 3 = 81.",
     "C": "80I é o aumento, não a intensidade final: 81I − I = 80I.",
     "E": "Sai de somar o aumento à intensidade nova: 81I + I = 82I; a intensidade final já é 81I."
    },
-   "armadilha": "Esquecer de elevar o fator 3 à quarta potência e responder 3I.",
+   "armadilha": "Triplicar só a intensidade, esquecendo a quarta potência, e marcar a A. O 3 também é elevado à quarta: 3⁴ = 81.",
    "alerta": "",
    "essencial": {
     "pede": "A nova intensidade irradiada quando a temperatura absoluta triplica.",
@@ -661,16 +661,20 @@
   ],
   "quadro": [
    {
-    "linha": "I₂/I₁ = (3T)⁴/T⁴",
-    "nota": "razão; e e σ cancelam"
+    "linha": "I = e × σ × T⁴",
+    "nota": "lei do enunciado"
    },
    {
-    "linha": "= 3⁴·T⁴/T⁴ = 3⁴",
-    "nota": "T⁴ cancela"
+    "linha": "I₂ = e × σ × (3T)⁴",
+    "nota": "temperatura nova"
    },
    {
-    "linha": "3⁴ = 81 → I₂ = 81I",
-    "nota": "alternativa D"
+    "linha": "(3T)⁴ = 3⁴ × T⁴ = 81 × T⁴",
+    "nota": "a potência pega o 3"
+   },
+   {
+    "linha": "I₂ = 81 × e × σ × T⁴ = 81 × I",
+    "nota": "resposta"
    }
   ],
   "visual": null,
@@ -683,7 +687,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P5f6c65c1": {
   "n": "10",
@@ -719,38 +727,32 @@
    "passos": [
     {
      "faz": "Anote os dados",
-     "conta": "W: 100 J | Q_q: 250 J | Q_f: ?",
-     "porque": "O trabalho entra no refrigerador e os 250 J são entregues ao exterior.",
+     "conta": "W = 100 J | Q_q = 250 J | Q_f = ?",
+     "porque": "W é o trabalho que o refrigerador consome; Q_q, o calor entregue ao ambiente exterior; Q_f, o calor retirado de dentro, que se pede.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte o balanço de energia",
-     "conta": "Q_q = W + Q_f → 250 = 100 + Q_f",
-     "porque": "Em um ciclo o gás volta ao estado inicial; a energia que entra (W e Q_f) é igual à que sai (Q_q).",
-     "tipo": "calcular"
+     "conta": "Q_q = Q_f + W",
+     "porque": "Em um ciclo o gás volta ao estado inicial e não guarda energia. Tudo que entra (calor de dentro e trabalho) sai como calor para fora.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Isole o calor retirado",
-     "conta": "Q_f = 250 − 100 → Q_f = 150 J",
-     "porque": "O 100 passa para o outro lado subtraindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Q_f = 150 J → A",
-     "porque": "É a energia retirada do interior por ciclo.",
+     "faz": "Substitua e isole o calor retirado",
+     "conta": "250 = Q_f + 100 → Q_f = 250 − 100 → Q_f = 150 J",
+     "porque": "O 100 passa para o outro lado subtraindo. Alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 150J, retirados do interior por ciclo.",
    "checagem": "Desempenho do refrigerador: Q_f/W = 150/100 = 1,5, valor positivo e plausível; e 150 + 100 = 250 J fecha com o que sai para o ambiente.",
    "erradas": {
-    "B": "Não confere: 200 + 100 = 300 J, diferente dos 250 J entregues ao exterior.",
-    "C": "Não confere: 300 + 100 = 400 J; e 300 J retirados já seriam mais que os 250 J entregues, o que viola a conservação de energia.",
-    "D": "Não confere: 400 + 100 = 500 J, o dobro dos 250 J entregues ao exterior.",
-    "E": "Não confere: 500 + 100 = 600 J, muito acima dos 250 J entregues ao exterior."
+    "B": "Não confere: quem marca 200 J sabe que o calor retirado é menor que o entregue, mas desconta só 50 J. O trabalho é 100 J: 250 − 100 = 150 J.",
+    "C": "Não confere: quem soma o trabalho em vez de subtrair acha 250 + 100 = 350 J, que não está na lista, e cai num valor próximo, como 300 J. O calor retirado é menor que os 250 J entregues.",
+    "D": "Não confere: quem soma o trabalho acha 250 + 100 = 350 J e cai num valor próximo, como 400 J. Os 250 J já incluem o trabalho: 250 − 100 = 150 J.",
+    "E": "Não confere: 500 J é o dobro dos 250 J. O refrigerador não pode retirar de dentro mais calor do que entrega fora: 250 J já é o calor retirado mais 100 J de trabalho."
    },
-   "armadilha": "Somar trabalho e calor entregue (250 + 100); o calor entregue já inclui o trabalho, então se subtrai.",
+   "armadilha": "Somar em vez de subtrair: 250 + 100 = 350 J nem está na lista e empurra para C ou D. Os 250 J entregues já incluem os 100 J de trabalho.",
    "alerta": "",
    "essencial": {
     "pede": "O calor retirado do interior por ciclo, sabendo o trabalho e o calor entregue ao exterior.",
@@ -766,16 +768,16 @@
   ],
   "quadro": [
    {
-    "linha": "Q_q = W + Q_f",
-    "nota": "conservação no ciclo"
+    "linha": "Q_q = Q_f + W",
+    "nota": "o que sai = o que entra"
    },
    {
-    "linha": "250 = 100 + Q_f",
-    "nota": "substitui"
+    "linha": "250 = Q_f + 100",
+    "nota": "troca pelos valores"
    },
    {
-    "linha": "Q_f = 250 − 100 = 150 J",
-    "nota": "100 passa subtraindo"
+    "linha": "Q_f = 150 J",
+    "nota": "calor retirado"
    }
   ],
   "visual": null,
@@ -788,7 +790,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdaf20593": {
   "n": "15",
@@ -1287,39 +1292,33 @@
    "pista": "Veja quais grandezas de PV = nRT o enunciado mantém fixas antes de fazer qualquer conta.",
    "passos": [
     {
-     "faz": "Separe o que fica fixo",
-     "conta": "V: fixo | P: fixa | n: 3 mol → 2 mol",
-     "porque": "O recipiente não muda de tamanho e o enunciado diz que a pressão não se altera; sai 1 mol, sobram 2 mol.",
+     "faz": "Conte os mols antes e depois",
+     "conta": "n₁ = 3 mol | n₂ = 3 − 1 = 2 mol",
+     "porque": "Havia 3 mols e 1 saiu pelo vazamento (enunciado). O que conta é o gás que ficou.",
      "tipo": "localizar"
     },
     {
-     "faz": "Iguale n·T antes e depois",
-     "conta": "P·V = n·R·T → n₁·T₁ = n₂·T₂ → 3·T = 2·T₂",
-     "porque": "Com P, V e R fixos, o produto n·T é o mesmo nos dois instantes.",
+     "faz": "Veja o que não muda",
+     "conta": "P · V = n · R · T → n₁ · T₁ = n₂ · T₂",
+     "porque": "É a lei dos gases ideais, com n em mols e T em kelvin, a escala que começa no zero absoluto. A pressão P não se altera (enunciado), o volume V é o do recipiente e R é constante. Então n · T também não muda.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole a temperatura final",
-     "conta": "2·T₂ = 3·T → T₂ = 3T/2 → T₂ = 1,5T",
-     "porque": "O 2 que multiplica T₂ passa dividindo para o outro lado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à letra",
-     "conta": "T₂ = 1,5T",
-     "porque": "Menos gás ocupando o mesmo volume com a mesma pressão exige moléculas mais agitadas, isto é, temperatura maior: 1,5T é a alternativa C.",
+     "faz": "Substitua e isole T₂",
+     "conta": "3 · T = 2 · T₂ → T₂ = (3T)/2 → T₂ = 1,5T",
+     "porque": "A temperatura inicial é T. O 2 passa dividindo. Com menos partículas, a pressão só se mantém se elas baterem com mais força, isto é, com temperatura maior: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a temperatura sobe para 1,5T.",
    "checagem": "Substitua de volta: antes n·T = 3·T; depois n·T = 2·1,5T = 3T. O produto se manteve, como exige P e V fixos.",
    "erradas": {
-    "A": "4T não confere: depois do vazamento n·T seria 2·4T = 8T, e o produto tinha de continuar 3T.",
-    "B": "3T não confere: 2·3T = 6T, o dobro de 3T; a pressão teria de dobrar.",
-    "D": "5T não confere: 2·5T = 10T, longe dos 3T que P e V fixos exigem.",
-    "E": "2,5T não confere: 2·2,5T = 5T ≠ 3T; a pressão subiria."
+    "A": "4T sai de somar 3 + 1, como se o mol que vazou tivesse entrado. A relação é de razão, entre os mols de antes e os que ficaram: 3/2 = 1,5. Para dar 4T, só poderia sobrar 0,75 mol.",
+    "B": "3T sai de usar o mol que vazou no lugar dos que ficaram: 3 · T = 1 · T₂. Dentro do recipiente ficam 2 mols: 3 · T = 2 · T₂, e T₂ = 1,5T.",
+    "D": "5T sai de somar os mols de antes e os de depois, 3 + 2 = 5. Eles não se somam: o produto n · T é que não muda, 3 · T = 2 · T₂, e isso dá a razão 3/2 = 1,5.",
+    "E": "2,5T sai de somar o resultado à temperatura inicial, T + 1,5T. O 1,5T já é a temperatura final, e não o aumento, que é de 0,5T."
    },
-   "armadilha": "Achar que a temperatura sobe 'um pouco' sem montar a conta: o fator é exatamente 3/2, a razão entre os mols antes e depois.",
+   "armadilha": "Usar o mol que saiu no lugar dos que ficaram: 3 · T = 1 · T₂ dá 3T (B). No recipiente sobram 3 − 1 = 2 mols, e a temperatura vai a 1,5T.",
    "alerta": "",
    "essencial": {
     "pede": "A nova temperatura de um gás que perde 1 de 3 mols a pressão e volume constantes.",
@@ -1335,16 +1334,20 @@
   ],
   "quadro": [
    {
-    "linha": "3·T = 2·T₂",
-    "nota": "n·T antes = n·T depois"
+    "linha": "n₁ = 3 mol",
+    "nota": "antes"
    },
    {
-    "linha": "T₂ = 3T/2",
+    "linha": "n₂ = 3 − 1 = 2 mol",
+    "nota": "depois"
+   },
+   {
+    "linha": "P · V = n · R · T → n₁ · T₁ = n₂ · T₂",
+    "nota": "P, V e R fixos"
+   },
+   {
+    "linha": "3 · T = 2 · T₂ → T₂ = (3T)/2 → T₂ = 1,5T",
     "nota": "o 2 passa dividindo"
-   },
-   {
-    "linha": "T₂ = 1,5T",
-    "nota": "alternativa C"
    }
   ],
   "visual": null,
@@ -1357,6 +1360,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

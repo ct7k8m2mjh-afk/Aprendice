@@ -258,27 +258,27 @@
    "pista": "Primeiro descubra a que temperatura a água ferve a 0,65 bar usando os dois valores de pressão de vapor do enunciado.",
    "passos": [
     {
-     "faz": "Ache a temperatura de ebulição",
-     "conta": "θ = 85 + (0,65 − 0,60)/(0,70 − 0,60) · 5 → θ = 85 + 0,5 · 5 → θ = 87,5 °C",
-     "porque": "A água ferve quando a pressão de vapor iguala a pressão externa de 0,65 bar, que fica no meio entre 0,60 e 0,70 bar; interpolando em linha reta, no meio entre 85 e 90 °C.",
+     "faz": "Ache a temperatura em que a água ferve",
+     "conta": "(0,60 + 0,70)/2 = 0,65 bar | θ = (85 + 90)/2 = 87,5 °C",
+     "porque": "A água ferve quando a pressão do seu vapor iguala a pressão externa, 0,65 bar. Esse valor está no meio dos dois da nota; a questão supõe que a temperatura também está no meio, entre 85 °C e 90 °C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor para aquecer",
-     "conta": "Q₁ = m · c · Δθ → Q₁ = 1000 · 1 · (87,5 − 30) → Q₁ = 57 500 cal",
-     "porque": "Antes de vaporizar, a água precisa chegar à temperatura de ebulição.",
+     "faz": "Calcule o calor para esquentar",
+     "conta": "Q₁ = m × c × Δθ → Q₁ = 1000 × 1 × (87,5 − 30) = 57 500 cal",
+     "porque": "Até ferver, só a temperatura muda (calor sensível): massa m (1000 g) vezes c, o calor para 1 g subir 1 °C (1 cal, da nota), vezes a variação Δθ, a partir dos 30 °C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor para vaporizar",
-     "conta": "Q₂ = m · L → Q₂ = 1000 · 600 → Q₂ = 600 000 cal",
-     "porque": "Na ebulição a temperatura fica em 87,5 °C e todo o calor vai para a mudança de fase.",
+     "faz": "Calcule o calor para virar vapor",
+     "conta": "Q₂ = m × L → Q₂ = 1000 × 600 = 600 000 cal",
+     "porque": "Fervendo, a temperatura não muda, só o estado (calor latente): massa m vezes L, o calor de cada grama para virar vapor, 600 cal/g, da nota.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as duas etapas",
-     "conta": "Q = 57 500 + 600 000 → Q = 657 500 cal = 6,575 × 10⁵ cal",
-     "porque": "A energia total é a soma do calor sensível com o latente.",
+     "conta": "Q = Q₁ + Q₂ = 57 500 + 600 000 = 657 500 cal → Q = 6,575 × 10⁵ cal",
+     "porque": "A água passa pelas duas etapas. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -287,9 +287,9 @@
    "erradas": {
     "A": "87,5 é a temperatura de ebulição em °C, não a energia em calorias: parou no primeiro passo.",
     "B": "Sai de contar só a vaporização: 1000 × 600 = 600 000 cal. Faltou aquecer a água de 30 °C até 87,5 °C.",
-    "D": "Não confere: o aquecimento sozinho dá 57 500 cal = 0,575 × 10⁵, e a soma com o latente dá 6,575 × 10⁵; 0,65 × 10⁵ não sai de nenhuma das etapas."
+    "D": "Não confere: só esquentar a água já pede 57 500 cal = 0,575 × 10⁵, e ainda falta formar o vapor, que pede 6 × 10⁵. O 0,65 repete o número da pressão, em bar, que não é energia."
    },
-   "armadilha": "Contar só o calor latente; a água começa a 30 °C e precisa ser aquecida até a temperatura de ebulição.",
+   "armadilha": "Contar só o calor que forma vapor: 1000 × 600 = 600 000 cal, a alternativa B. A água está a 30 °C e antes precisa esquentar até ferver.",
    "alerta": "A questão supõe que a pressão de vapor varia em linha reta entre 85 °C e 90 °C para chegar a 87,5 °C; é a leitura que o enunciado permite com os dois dados.",
    "essencial": {
     "pede": "O calor para evaporar 1000 g de água inicialmente a 30 °C sob 0,65 bar.",
@@ -305,20 +305,36 @@
   ],
   "quadro": [
    {
-    "linha": "θ = 85 + (0,05/0,10) · 5 = 87,5 °C",
-    "nota": "ebulição a 0,65 bar"
+    "linha": "(0,60 + 0,70)/2 = 0,65 bar",
+    "nota": "meio entre as pressões"
    },
    {
-    "linha": "Q₁ = 1000 · 1 · (87,5 − 30) = 57 500 cal",
-    "nota": "aquecer"
+    "linha": "θ = (85 + 90)/2 = 87,5 °C",
+    "nota": "meio entre as temperaturas"
    },
    {
-    "linha": "Q₂ = 1000 · 600 = 600 000 cal",
-    "nota": "vaporizar"
+    "linha": "Q₁ = m × c × Δθ",
+    "nota": "calor que muda a temperatura"
    },
    {
-    "linha": "Q = 657 500 = 6,575 × 10⁵ cal",
-    "nota": "soma"
+    "linha": "Q₁ = 1000 × 1 × (87,5 − 30) = 57 500 cal",
+    "nota": "de 30 a 87,5 °C"
+   },
+   {
+    "linha": "Q₂ = m × L",
+    "nota": "calor que muda o estado"
+   },
+   {
+    "linha": "Q₂ = 1000 × 600 = 600 000 cal",
+    "nota": "vaporização"
+   },
+   {
+    "linha": "Q = Q₁ + Q₂ = 57 500 + 600 000 = 657 500 cal",
+    "nota": "calor total"
+   },
+   {
+    "linha": "Q = 6,575 × 10⁵ cal",
+    "nota": "em potência de dez"
    }
   ],
   "visual": null,
@@ -345,7 +361,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7fb43b58": {
   "n": "29",
@@ -377,19 +396,13 @@
     {
      "faz": "Localize o comando",
      "conta": "f = 25 cm | pede R",
-     "porque": "O trecho sobre sistemas estigmáticos é contexto; o dado útil é a distância focal.",
+     "porque": "O trecho sobre sistemas estigmáticos é contexto. O dado útil é a distância focal f, e a pergunta é o raio de curvatura R.",
      "tipo": "localizar"
     },
     {
-     "faz": "Aplique a relação foco-raio",
-     "conta": "R = 2f → R = 2 × 25 → R = 50 cm",
-     "porque": "O foco fica no ponto médio entre o vértice e o centro de curvatura.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "R = 50 cm",
-     "porque": "O raio de curvatura é 50 cm: alternativa A.",
+     "faz": "Aplique a relação entre foco e raio",
+     "conta": "f = R/2 → R = 2 × f → R = 2 × 25 → R = 50 cm",
+     "porque": "O foco fica no meio do caminho entre o espelho e o centro de curvatura, então a distância focal é metade do raio. O 2 que divide passa multiplicando. Alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -400,7 +413,7 @@
     "C": "40 cm não confere: R = 40 cm daria f = 20 cm, não 25 cm.",
     "D": "20 cm não confere: R = 20 cm daria f = 10 cm, não 25 cm."
    },
-   "armadilha": "Dividir em vez de multiplicar: o raio é o dobro do foco, não a metade.",
+   "armadilha": "Tomar o raio igual à distância focal e marcar 25 cm (alternativa B): o raio é o dobro.",
    "alerta": "",
    "essencial": {
     "pede": "O raio de curvatura de um espelho esférico de distância focal 25 cm.",
@@ -417,14 +430,10 @@
   "quadro": [
    {
     "linha": "f = R/2",
-    "nota": "foco no meio entre V e C"
+    "nota": "foco no meio do raio"
    },
    {
-    "linha": "R = 2f",
-    "nota": "multiplica os dois lados por 2"
-   },
-   {
-    "linha": "R = 2 × 25 = 50 cm",
+    "linha": "R = 2 × 25",
     "nota": "substitui f"
    }
   ],
@@ -446,7 +455,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "fis-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfbfd31a7": {
   "n": "27",

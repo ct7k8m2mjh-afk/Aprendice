@@ -267,38 +267,32 @@
    "passos": [
     {
      "faz": "Calcule as capacidades térmicas",
-     "conta": "ferro: 0,01 × 0,1 = 0,001 cal/°C | água: 1,00 × 1,0 = 1 cal/°C",
-     "porque": "A água tem capacidade mil vezes maior.",
+     "conta": "C = m × c | C_ferro = 0,01 × 0,1 = 0,001 cal/°C | C_água = 1,00 × 1,0 = 1 cal/°C",
+     "porque": "Capacidade térmica C é o calor para o corpo inteiro variar 1 °C: massa m vezes calor específico c (calor para 1 g variar 1 °C), os dois do enunciado. A da água é mil vezes maior.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale os calores",
-     "conta": "0,001 × (1500 − T) = 1 × (T − 25)",
-     "porque": "O ferro cede o que a água recebe.",
+     "faz": "Iguale o calor cedido ao recebido",
+     "conta": "Q = C × ΔT | 0,001 × (1500 − T) = 1 × (T − 25)",
+     "porque": "O calor Q é C vezes a variação ΔT. T é a temperatura final dos dois: o ferro cai de 1500 °C, e a água sobe de 25 °C. Nada se perde para fora: a água recebe o que o ferro cede.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva para T",
-     "conta": "1,5 − 0,001T = T − 25 → 1,001T = 26,5 → T ≈ 26,5 °C",
-     "porque": "Junte os termos com T.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "T ≈ 26,5 °C",
-     "porque": "É a alternativa E.",
+     "conta": "1,5 − 0,001T = T − 25 → 1,5 + 25 = T + 0,001T → 26,5 = 1,001T → T = 26,5/1,001 ≈ 26,5 °C",
+     "porque": "Os termos com T vão para um lado e os números para o outro, trocando de sinal; o 1,001 passa dividindo. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — aproximadamente 26,5 °C.",
    "checagem": "Estimativa: as fagulhas cedem no máximo 0,001 × 1500 = 1,5 cal; isso aquece 1 g de água em no máximo 1,5 °C. De 25 °C, a água vai a cerca de 26,5 °C.",
    "erradas": {
-    "A": "34,6 °C não confere: a água receberia 9,6 cal, e as fagulhas só podem ceder cerca de 1,5 cal.",
-    "B": "92,4 °C não confere: a água receberia 67,4 cal, cerca de 45 vezes o que as fagulhas podem ceder (1,5 cal).",
-    "C": "68,0 °C não confere: a água receberia 43 cal, e as fagulhas cedem cerca de 1,4 cal.",
-    "D": "50,2 °C não confere: a água receberia 25,2 cal, e as fagulhas cedem cerca de 1,4 cal."
+    "A": "34,6 °C não confere: a água receberia 9,6 cal, e as fagulhas só cedem cerca de 1,5 cal. Chega perto quem esquece o calor específico do ferro: (0,01 × 1500 + 25)/1,01 ≈ 39,6 °C.",
+    "B": "Quem marca B se guia pelos 1500 °C e espera um grande aquecimento. A água receberia 67,4 cal, cerca de 48 vezes o que as fagulhas cederiam (0,001 × 1407,6 ≈ 1,4 cal).",
+    "C": "68,0 °C não confere: a água receberia 43 cal, e as fagulhas cedem cerca de 1,4 cal. Temperatura alta não é o mesmo que muito calor: a massa de ferro é só 0,01 g.",
+    "D": "50,2 °C não confere: a água receberia 25,2 cal, e as fagulhas cedem cerca de 1,4 cal. Parece razoável para quem esquece as massas: há 100 vezes mais água que ferro."
    },
-   "armadilha": "Achar que a temperatura alta das fagulhas aquece muito a água: com massa minúscula, o calor que elas guardam é pequeno.",
+   "armadilha": "Olhar só os 1500 °C e escolher uma temperatura alta, como 92,4 °C (B). A massa de ferro é tão pequena que ele cede cerca de 1,5 cal, e a água sobe só 1,5 °C.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura de equilíbrio de 0,01 g de ferro a 1 500 °C com 1 g de água a 25 °C.",
@@ -314,16 +308,36 @@
   ],
   "quadro": [
    {
+    "linha": "C = m × c",
+    "nota": "calor por °C"
+   },
+   {
     "linha": "C_ferro = 0,01 × 0,1 = 0,001 cal/°C",
     "nota": "fagulhas"
+   },
+   {
+    "linha": "C_água = 1,00 × 1,0 = 1 cal/°C",
+    "nota": "água da colher"
+   },
+   {
+    "linha": "Q = C × ΔT",
+    "nota": "calor trocado"
    },
    {
     "linha": "0,001 × (1500 − T) = 1 × (T − 25)",
     "nota": "cedido = recebido"
    },
    {
-    "linha": "1,5 + 25 = 1,001T",
+    "linha": "1,5 − 0,001T = T − 25",
+    "nota": "multiplica os parênteses"
+   },
+   {
+    "linha": "1,5 + 25 = T + 0,001T",
     "nota": "junta os termos"
+   },
+   {
+    "linha": "26,5 = 1,001T",
+    "nota": "soma"
    },
    {
     "linha": "T = 26,5/1,001 ≈ 26,5 °C",
@@ -340,7 +354,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P46f73853": {
   "n": "39",
@@ -372,33 +389,39 @@
    "pista": "Siga o raio que sai da borda de baixo da fonte e passa pela borda de cima da abertura.",
    "passos": [
     {
-     "faz": "Ache a inclinação do raio extremo",
-     "conta": "sobe D em 2,0 m → D/2 por metro",
-     "porque": "Da borda de baixo da fonte (−D/2) à borda de cima da abertura (+D/2).",
+     "faz": "Ache onde os raios se cruzam",
+     "conta": "cruzamento: meio do tubo",
+     "porque": "A fonte ocupa todo o fundo do tubo, então tem o mesmo diâmetro D da abertura. A borda da mancha vem do raio que sai de baixo da fonte e passa pelo alto da abertura, e do raio simétrico. Eles se cruzam no meio (figura).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache as distâncias ao cruzamento",
+     "conta": "a = 2,0/2 → a = 1,0 m | b = 1,0 + 9,0 → b = 10 m",
+     "porque": "a vai do cruzamento à abertura: metade do tubo de 2,0 m. b vai até o pano: mais os 9,0 m da figura.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache onde ele chega no pano",
-     "conta": "+D/2 + 9,0 × D/2 = 5D (acima do eixo)",
-     "porque": "A abertura está a 9,0 m do pano.",
-     "tipo": "calcular"
+     "faz": "Monte a proporção",
+     "conta": "D/a = M/b",
+     "porque": "A luz anda em linha reta: até a abertura (largura D) e até o pano (mancha de largura M), os raios formam dois triângulos com a mesma ponta e os mesmos ângulos. Largura/distância é igual.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Iguale ao diâmetro iluminado",
-     "conta": "2 × 5D = 2,0 m → D = 0,20 m = 20 cm",
-     "porque": "Por simetria, a borda de baixo fica em −5D. É a alternativa C.",
-     "tipo": "concluir"
+     "faz": "Calcule D",
+     "conta": "D/1,0 = 2,0/10 → D = 1,0 × 2,0/10 → D = 0,20 m → D = 20 cm",
+     "porque": "A mancha mede M = 2,0 m (enunciado). O 1,0 passa multiplicando; 1 m tem 100 cm. Alternativa C.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa C — 20 cm.",
    "checagem": "Pela semelhança direta: os raios extremos se cruzam no meio do tubo (a 1,0 m do fundo). Desse ponto até o pano há 1,0 + 9,0 = 10 m, e até a abertura 1,0 m; então a mancha é 10 vezes a abertura: 2,0 m = 10 D → D = 20 cm.",
    "erradas": {
-    "A": "Não confere: com D = 15 cm, a mancha teria 10 × 0,15 = 1,5 m, não 2,0 m.",
-    "B": "Não confere: com D = 35 cm, a mancha teria 3,5 m, não 2,0 m.",
-    "D": "Quem marca D cruza os raios no meio do tubo, mas conta 9 − 1 = 8 m até o pano: D = 2,0 m/8 = 25 cm. São 9 + 1 = 10 m.",
-    "E": "Não confere: com D = 30 cm, a mancha teria 3,0 m, não 2,0 m."
+    "A": "Não confere: a mancha é 10 vezes a abertura (10 m contra 1,0 m até o cruzamento). Com D = 15 cm, ela teria 10 × 0,15 = 1,5 m, e o enunciado dá 2,0 m.",
+    "B": "Trata a fonte como um ponto no fundo do tubo: D/2,0 = 2,0/11, e D dá cerca de 36 cm, perto de 35 cm. Mas a fonte ocupa todo o fundo, e os raios da borda se cruzam no meio do tubo.",
+    "D": "Quem marca D cruza os raios no meio do tubo, mas conta 9,0 − 1,0 = 8,0 m até o pano: D/1,0 = 2,0/8,0, e D = 0,25 m = 25 cm. O cruzamento fica atrás da abertura: são 9,0 + 1,0 = 10 m.",
+    "E": "Não confere: a mancha é 10 vezes a abertura (10 m contra 1,0 m até o cruzamento). Com D = 30 cm, ela teria 10 × 0,30 = 3,0 m, e o enunciado dá 2,0 m."
    },
-   "armadilha": "Medir a semelhança a partir do fundo do tubo: os raios extremos se cruzam no meio dele.",
+   "armadilha": "Pôr a ponta do triângulo no fundo do tubo e marcar B (35 cm): 2,0 × 2,0/11 é cerca de 0,36 m. Os raios se cruzam no meio do tubo.",
    "alerta": "",
    "essencial": {
     "pede": "O diâmetro D da abertura do canhão de luz.",
@@ -414,16 +437,24 @@
   ],
   "quadro": [
    {
-    "linha": "inclinação = D/2 por metro",
-    "nota": "raio extremo"
+    "linha": "cruzamento: meio do tubo",
+    "nota": "fonte e abertura iguais"
    },
    {
-    "linha": "altura no pano = D/2 + 9 × D/2 = 5D",
-    "nota": "11 m do fundo"
+    "linha": "a = 1,0 m",
+    "nota": "cruzamento até a abertura"
    },
    {
-    "linha": "10D = 2,0 m → D = 0,20 m",
-    "nota": "diâmetro"
+    "linha": "b = 10 m",
+    "nota": "cruzamento até o pano"
+   },
+   {
+    "linha": "D/a = M/b",
+    "nota": "triângulos semelhantes"
+   },
+   {
+    "linha": "D = 20 cm",
+    "nota": "abertura"
    }
   ],
   "visual": null,
@@ -436,7 +467,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0027"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Paf1cd952": {
   "n": "40",

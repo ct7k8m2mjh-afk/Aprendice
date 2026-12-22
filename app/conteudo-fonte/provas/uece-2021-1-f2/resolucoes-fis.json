@@ -398,13 +398,13 @@
     {
      "faz": "Veja o que a pressão faz com o gelo",
      "conta": "gelo com pressão maior: temperatura de fusão menor",
-     "porque": "Temperatura de fusão é aquela em que o sólido derrete. O gelo encolhe ao virar água, e apertá-lo favorece o estado que ocupa menos espaço, o líquido. Na maioria das substâncias é o contrário.",
+     "porque": "Temperatura de fusão é aquela em que o sólido derrete. O gelo ocupa mais espaço que a água dele: por isso boia. Apertar atrapalha o estado que ocupa mais espaço e ajuda o outro, o líquido: o gelo derrete mais frio. Na maioria das substâncias é o contrário.",
      "tipo": "localizar"
     },
     {
      "faz": "Ligue as duas ideias ao deslizamento",
      "conta": "sob o bloco: gelo derrete abaixo de 0 °C",
-     "porque": "Forma-se uma película de água entre o bloco e o gelo, e o atrito diminui. A causa é a fusão mais baixa por aumento da pressão: alternativa A.",
+     "porque": "Forma-se uma película de água entre o bloco e o gelo. Ela impede que as asperezas dos dois se prendam, e o atrito diminui. A causa é a fusão mais baixa por aumento da pressão: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -459,6 +459,7 @@
    "lote": "fis-0012"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -1565,20 +1566,38 @@
    "pista": "Converta as temperaturas para kelvin antes de usar a equação.",
    "passos": [
     {
-     "faz": "Converta",
-     "conta": "T₁ = −23 + 273 = 250 K ; T₂ = −13 + 273 = 260 K",
-     "porque": "Escala absoluta.",
+     "faz": "Separe os dados",
+     "conta": "fundo: P₁ = 5 atm, V₁ = 10 cm³, −23 °C | perto da superfície: P₂ = 1 atm, −13 °C",
+     "porque": "Falta o volume V₂ perto da superfície. O gás da bolha é o mesmo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Passe as temperaturas para kelvin",
+     "conta": "T₁ = −23 + 273 → T₁ = 250 K | T₂ = −13 + 273 → T₂ = 260 K",
+     "porque": "T vai em kelvin, a escala que começa no zero absoluto: só nela P × V cresce na mesma proporção de T. De °C para K, some 273.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a equação",
-     "conta": "5 × 10/250 = 1 × V₂/260",
-     "porque": "Lei geral dos gases.",
+     "faz": "Escreva a lei geral dos gases",
+     "conta": "(P × V)/T = n × R | (P₁ × V₁)/T₁ = (P₂ × V₂)/T₂",
+     "porque": "Vem da equação do gás ideal, P × V = n × R × T: P é a pressão, V o volume, n a quantidade de gás (mols) e R uma constante. O gás da bolha é o mesmo, então (P × V)/T não muda.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Troque pelos valores",
+     "conta": "(5 × 10)/250 = (1 × V₂)/260",
+     "porque": "Pressão em atm e volume em cm³ podem ficar assim: são as mesmas unidades dos dois lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole V₂",
-     "conta": "V₂ = 50 × 260/250 = 52 cm³",
+     "conta": "V₂ = (50 × 260)/250 → V₂ = 52 cm³",
+     "porque": "O 260 passa multiplicando.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "V₂ = 52 cm³",
      "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
@@ -1586,11 +1605,11 @@
    "resposta": "Alternativa C — 52.",
    "checagem": "Por etapas: só a pressão cair de 5 para 1 atm multiplica o volume por 5 (50 cm³); o aquecimento de 250 para 260 K multiplica por 260/250 = 1,04: 50 × 1,04 = 52 cm³.",
    "erradas": {
-    "A": "Não confere: 45 cm³ seria menor que os 50 cm³ que a queda de pressão sozinha já produz, e a temperatura sobe.",
-    "B": "Sai de usar as temperaturas em Celsius: 5 × 10/(−23) = V₂/(−13) → V₂ ≈ 28 cm³.",
-    "D": "Não confere: 36 cm³ é menor que os 50 cm³ da expansão só pela pressão."
+    "A": "45 é menor que 50, o volume que a queda de pressão sozinha já dá (5 × 10). Quem marca A acha que −13 °C é mais frio que −23 °C e diminui o volume. É mais quente: (50 × 260)/250 = 52.",
+    "B": "Sai de usar as temperaturas em Celsius: (5 × 10)/(−23) = V₂/(−13), que dá V₂ = (50 × 13)/23, cerca de 28 cm³. A lei dos gases só vale em kelvin.",
+    "D": "36 não confere: a pressão cai de 5 para 1 atm, e isso sozinho já multiplica o volume por 5, dando 50 cm³. Como o gás ainda esquenta, o volume passa de 50."
    },
-   "armadilha": "Usar a temperatura em graus Celsius na equação dos gases.",
+   "armadilha": "Usar as temperaturas em graus Celsius: (50 × 13)/23 dá cerca de 28 cm³, alternativa B. A lei dos gases só vale em kelvin.",
    "alerta": "",
    "essencial": {
     "pede": "O volume da bolha perto da superfície.",
@@ -1606,16 +1625,24 @@
   ],
   "quadro": [
    {
-    "linha": "T₁ = 250 K ; T₂ = 260 K",
-    "nota": "kelvin"
+    "linha": "T₁ = 250 K",
+    "nota": "fundo"
    },
    {
-    "linha": "5 × 10/250 = 1 × V₂/260",
+    "linha": "T₂ = 260 K",
+    "nota": "perto da superfície"
+   },
+   {
+    "linha": "(P₁ × V₁)/T₁ = (P₂ × V₂)/T₂",
     "nota": "lei geral"
    },
    {
-    "linha": "V₂ = 50 × 260/250 = 52 cm³",
-    "nota": "volume"
+    "linha": "(5 × 10)/250 = (1 × V₂)/260",
+    "nota": "valores"
+   },
+   {
+    "linha": "V₂ = 52 cm³",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -1628,7 +1655,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pfd05f890": {
   "n": "100",

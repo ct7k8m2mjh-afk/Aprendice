@@ -10,15 +10,36 @@ didática. Zero erro: só escreva o que você assinaria embaixo como fato consol
 
 {{PADRAO_CARTOES}}
 
+## Pergunta bem estruturada, para quem vai prestar vestibular (dono, 22/12/2026)
+Pedido do dono: "as perguntas precisam ser melhores estruturadas, é obrigado a saber que o site é indicado para
+estudantes para vestibulares, então as perguntas precisam ser para estes usuários de acordo com o que necessitam saber
+para ser aprovados nas universidades". O critério completo, com exemplos de ruim e bom, está em
+`fabrica_saida/conteudo/flash-perguntas/CRITERIO.md` e vale para todo cartão (regras R1 a R12):
+- R1 uma ideia por pergunta; R2 frase completa, no registro de prova ("Que hormônio…?", "Como se chama…?"), nunca
+  telegráfica nem rótulo seguido de dois-pontos; R3 o termo técnico como a banca usa, sem gíria de cursinho.
+- R4 pede o que a prova pede (nome do conceito, processo, estrutura, substância, lei, teorema, causa ou consequência,
+  autor de conceito central, fato histórico estruturante); nunca curiosidade, dica de estudo ou conhecimento geral
+  fora da matéria. Teste: existe questão real (mapa de discursivas ou banco de provas) em que saber o termo decide a
+  resposta? Se não, o fato não vira cartão. Índice do banco: `ferramentas/fabrica/flash_perguntas_banco.py`.
+- R5 nível de quem vai prestar a prova: nem óbvio, nem de faculdade. R6 a pergunta não entrega a resposta (nem a de
+  outro cartão da matéria). R7 uma só resposta certa: se "direita", "produtos" e "sentido direto" servem, reescreva.
+- R8 resposta de uma palavra ou palavra composta; R9 teórico, sem conta nem montagem de estrutura; R10 curta (até ~90
+  caracteres; Português até 150); R11 com o contexto que a prova dá; R12 português correto, sem frase truncada.
+- `aceita` e `quase` em resposta de fórmula ou símbolo: o nome e a fórmula inteira valem como certos (`aceita`); o íon
+  ou a fórmula pela metade é `quase` (ex.: "ácido sulfúrico" e "H2SO4" certos; "SO4" é quase). Fórmula molecular que
+  tem isômeros não identifica o composto: é `quase`. Em `quase` nunca entra o oposto, o erro grosseiro, nem o `verso`
+  de outro cartão. `essencial` com uma só palavra genérica faz resposta incompleta valer como certa: não use.
+- Depois de mexer numa pergunta, confira se `erro_comum`, `aceita` e `quase` ainda falam da pergunta nova.
+
 ## Regras desta encomenda (decisões do dono, valem acima do padrão)
 - Só conteúdo teórico para decorar (dono, 17/12/2026): NUNCA conta, problema ou raciocínio lógico para resolver, e
   nunca fração, expressão ou número de conta como resposta (o aluno digita no teclado). Em Mat, Fís e Quí, pergunte o
   nome do conceito, fórmula, lei ou propriedade (ex.: lado do triângulo retângulo → Pitágoras).
 - Objetivo do flashcard (dono, 16/12/2026): ajudar o aluno a MEMORIZAR o conteúdo. Por isso, textos curtos: pergunta o
   mais curta possível, resposta de uma palavra ou palavra composta, `erro_comum` e apoio também curtos.
-- Flashcard: pergunta curta no estilo das questões discursivas (a pergunta pede para FAZER ou EXPLICAR algo que a
-  prova cobra, não o nome de um conceito de manual), feita com cuidado para que a resposta seja UMA PALAVRA ou UMA PALAVRA
-  COMPOSTA (ex.: Hemólise, Auxina, Bomba de sódio-potássio; ou um número/símbolo; dono, 16/12/2026). Pergunta curta,
+- Flashcard: pergunta curta no estilo das questões discursivas (a pergunta pede o NOME que a prova cobra:
+  conceito, processo, estrutura, lei, fórmula; nunca metalinguagem que a prova não pede: extrapolação, dêitico…), feita com cuidado para que a resposta seja UMA PALAVRA ou UMA PALAVRA
+  COMPOSTA (ex.: Hemólise, Auxina, Bomba de sódio-potássio; dono, 16/12/2026). Pergunta curta,
   direta e SEM AMBIGUIDADE: quem sabe tem certeza da resposta; nunca uma resposta que serviria para várias perguntas.
   Referência: as questões discursivas dos vestibulares (docs/pesquisa/mapa_discursivas.md), sobretudo em Quí e Bio. Frente até ~90 caracteres; verso: a palavra. Uma só resposta certa
   possível; formas equivalentes vão em `aceita`.
@@ -48,13 +69,13 @@ didática. Zero erro: só escreva o que você assinaria embaixo como fato consol
 - Notação: expoente com "^" ("10^-3"), índice com "_" ("v_0"). Unidades do SI com espaço ("20 m/s" é velocidade, não
   fração: unidade composta pode ficar com barra).
 - Sem emoji. Português do Brasil, frases curtas, voz ativa. Inglês: a pergunta pode trazer uma palavra ou frase curta em
-  inglês (autoral), mas a pergunta e a resposta são em português; a frase de completar pode ser em inglês quando a lacuna
+  inglês (autoral), mas a pergunta e a resposta são em português (salvo quando a palavra inglesa é o que se decora: must, going to, simple past); a frase de completar pode ser em inglês quando a lacuna
   é de vocabulário/gramática em inglês.
 - Nada de enunciado de prova copiado ou parafraseado de perto.
-- `essencial`: 1 a 3 termos que a resposta do aluno precisa conter (a correção automática procura esses termos).
+- `essencial`: um item só: o verso, ou a palavra que sozinha já é a resposta completa (a correção automática procura
+  esse termo; "liso" ou "angular" soltos não são resposta).
   `aceita`: TODAS as formas equivalentes CERTAS que um aluno que sabe escreveria (dono, 16/12/2026: "ampliar o
-  vocabulário"): sinônimo, sigla e nome por extenso, plural, nome alternativo, número escrito de outro jeito (2,5 kWh /
-  2500 Wh). Não precisa listar a grafia sem acento nem com erro de digitação: o corretor do site já aceita e avisa.
+  vocabulário"): sinônimo, sigla e nome por extenso, plural, nome alternativo (rim e rins; TSH e hormônio tireoestimulante). Não precisa listar a grafia sem acento nem com erro de digitação: o corretor do site já aceita e avisa.
   `quase` (dono, 16/12/2026): 2 a 5 respostas APARENTADAS, ERRADAS para esta pergunta, que mostram que o aluno chegou
   perto (ex.: "Qual a principal função da mitocôndria?" → certa: produção de energia / ATP; quase: respiração
   celular). O cartão responde "Foi quase". Nunca ponha em `quase` uma resposta certa (essa vai em `aceita`) nem o erro

@@ -474,39 +474,39 @@
    "pista": "Converta 27 °C e 227 °C para kelvin e calcule o rendimento de Carnot antes de julgar as proposições.",
    "passos": [
     {
-     "faz": "Converta as temperaturas para kelvin",
-     "conta": "T fria = 27 + 273 = 300 K | T quente = 227 + 273 = 500 K",
-     "porque": "As relações de Carnot só valem com temperatura absoluta.",
+     "faz": "Converta para kelvin",
+     "conta": "T_f = 27 + 273 → T_f = 300 K | T_q = 227 + 273 → T_q = 500 K",
+     "porque": "T_f é a fonte fria e T_q, a quente. A razão entre temperaturas só vale em kelvin, que é °C + 273.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o rendimento máximo",
-     "conta": "η = 1 − 300/500 → η = 1 − 0,6 → η = 0,4 = 40%",
-     "porque": "Esse é o rendimento da máquina de Carnot, o teto entre essas fontes. Logo I é falsa e II é verdadeira: o rendimento é menor que 70%.",
+     "faz": "Escreva o rendimento em letras",
+     "conta": "η = 1 − Q_f/Q_q → η = 1 − T_f/T_q",
+     "porque": "Rendimento (η) é a parte do calor recebido (Q_q) que não é rejeitada (Q_f). No ciclo de Carnot, Q_f/Q_q é igual a T_f/T_q.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Julgue I e II",
+     "conta": "η = 1 − 300/500 → η = 1 − 0,6 → η = 0,4",
+     "porque": "O rendimento é 40%. I diz que o máximo é 70%: falsa. II diz que é menor que 70%: verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor rejeitado (III)",
-     "conta": "Q fria = 1200 × 300/500 → Q fria = 1200 × 0,6 → Q fria = 720 J",
-     "porque": "Na máquina de Carnot, a razão entre os calores é a razão entre as temperaturas; equivalente a W = 0,4 × 1200 = 480 J e 1200 − 480 = 720 J. III é verdadeira.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue às proposições corretas",
-     "conta": "II e III → alternativa D",
-     "porque": "I é falsa; II e III são verdadeiras.",
+     "faz": "Julgue III",
+     "conta": "Q_f/Q_q = T_f/T_q → Q_f/1200 = 0,6 → Q_f = 1200 × 0,6 → Q_f = 720 J",
+     "porque": "É a mesma razão, 300/500 = 0,6. O 1200 passa multiplicando. III é verdadeira: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — II e III.",
    "checagem": "Feche o balanço de energia: trabalho + calor rejeitado = 480 J + 720 J = 1200 J, exatamente o calor recebido. E 480/1200 = 0,4, o mesmo rendimento de Carnot.",
    "erradas": {
-    "A": "I é falsa: o rendimento máximo entre 300 K e 500 K é 1 − 300/500 = 40%, não 70%.",
-    "B": "II é verdadeira, mas III também é: 1200 × 300/500 = 720 J. Marcar só II deixa uma correta de fora.",
-    "C": "III é verdadeira, mas II também é: 70% supera o teto de 40%, então o engenheiro está errado.",
-    "E": "Inclui I, que é falsa (o máximo é 40%), e I e II se contradizem: não dá para o máximo ser 70% e o rendimento ser menor que 70%."
+    "A": "Quem marca A usa °C: 1 − 27/227 ≈ 88%, e os 70% parecem caber. Em kelvin, o rendimento é 1 − 300/500 = 40%: I é falsa.",
+    "B": "Quem marca B acha 0,4 × 1200 = 480 J e rejeita a III. Mas 480 J é o trabalho; o calor liberado é o resto, 1200 − 480 = 720 J.",
+    "C": "Quem marca C calcula os 720 J, mas não compara o rendimento com os 70% do engenheiro. Ele é 1 − 300/500 = 40%: a II também é verdadeira.",
+    "E": "Quem marca E aceita os 70% da I porque estão no enunciado. Eles são só a afirmação do engenheiro: o cálculo dá 40%. E faltou a III: 1200 × 0,6 = 720 J."
    },
-   "armadilha": "Fazer o rendimento com as temperaturas em Celsius (1 − 27/227 ≈ 88%) e achar 70% plausível.",
+   "armadilha": "Usar °C: 1 − 27/227 ≈ 88% faz os 70% parecerem possíveis e leva à alternativa A. Em kelvin, o rendimento é 40%.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar três proposições sobre uma máquina de Carnot entre 27 °C e 227 °C.",
@@ -522,19 +522,15 @@
   ],
   "quadro": [
    {
-    "linha": "T fria = 27 + 273 = 300 K; T quente = 227 + 273 = 500 K",
-    "nota": "converte para kelvin"
+    "linha": "η = 0,4",
+    "nota": "40%: I falsa, II verdadeira"
    },
    {
-    "linha": "η = 1 − 300/500 = 1 − 0,6 = 0,4 = 40%",
-    "nota": "rendimento máximo: I falsa, II verdadeira"
+    "linha": "Q_f/Q_q = T_f/T_q",
+    "nota": "ciclo de Carnot"
    },
    {
-    "linha": "Q fria = 1200 × 300/500",
-    "nota": "razão dos calores = razão das temperaturas"
-   },
-   {
-    "linha": "Q fria = 1200 × 0,6 = 720 J",
+    "linha": "Q_f = 720 J",
     "nota": "III verdadeira"
    }
   ],
@@ -548,6 +544,9 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -4,8 +4,7 @@
  * e, quando há fração ou símbolo desenhado, com pedaço faltando. Os dados não mudam; muda o que aparece:
  * - o número some fora do simulado da prova inteira, como no print (dono, 07/12/2026);
  * - quebra no meio da frase vira espaço; palavra partida volta a ser uma só. Na dúvida (norte-americano, chamá-la) fica como na prova;
- * - texto que perdeu fração, potência, símbolo ou letra da figura: `textoIncompleto` já reconhece, mas ninguém usa ainda. Tirar
- *   o botão dessas questões muda a tela e espera a resposta do dono (proposta "ver-em-texto-certo", 22/12/2026).
+ * - texto que perdeu fração, potência, símbolo ou letra da figura não é oferecido (princípio 3): fica só o print, que está completo.
  */
 const LETRA = 'a-zà-öø-ÿ';
 /** O hífen é da palavra, não da quebra de linha: verbo + pronome e compostos. Na dúvida não junta: fica como está na prova.
@@ -43,7 +42,8 @@ function semNumeracao(t: string, materia?: string): string {
 const PEDE_NUMERO = /(?:^|[\s(])(?:e|a|ao|à|às|and|to|de|n[º°o]\.?|quest(?:ão|ões|oes|ao)|questions?|itens|item|textos?)$/i;
 
 export function textoDoPrint(bruto: string, { numero, comNumero = false, materia }: { numero?: string | number; comNumero?: boolean; materia?: string } = {}): string {
-  let t = bruto.replace(/\r/g, '').replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  let t = bruto.replace(/\r/g, '').replace(/[\u000e\u0010]/g, '–').replace(/[\u0000-\u0008\u000b\u000c\u000f\u0011-\u001f\u0080-\u009f]/g, ' ')   // travessão e marcas invisíveis da prova
+    .replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   t = t.replace(/^.*?([A-Z]{3,}\s?\d{4})(?:\s?\1){2,}.*$/gm, '').trim();   // marca d'água da página
   t = semNumeracao(t, materia)
     .replace(/(^|[^-\wà-ÿ])([a-zà-ÿ]*f[il]) (?=[a-zà-ÿ]{2})/gi, (m, a: string, b: string) => (/^(?:wifi|bfi|safi|molefi|sci-?fi|hi-?fi)$/i.test(b) ? m : a + b))   // "confi ssão"
@@ -102,6 +102,8 @@ export function semNumeroDaQuestao(texto: string, n: number): string {
 /** O texto do PDF perdeu alguma coisa que só o print mostra (fração, potência, índice, símbolo, letra de figura)? */
 export function textoIncompleto(bruto: string, materia?: string): boolean {
   if (/[\ue000-\uf8ff\ufffd]/.test(bruto)) return true;                       // símbolo sem equivalente em texto
+  // PDF com letra embaralhada (PUC-SP 2024: "-v0-u-|-vŊ") ou sinal de conta perdido: vem com caractere invisível no lugar
+  if (/[\u0018-\u001f]/.test(bruto) || (bruto.match(/[\u0002-\u0006\u0008\u0080-\u009f]/g) || []).length >= 3) return true;
   const ls = bruto.split('\n').map((x) => x.trim()).filter(Boolean);
   if (ls.slice(1).some((x) => /^[.,;:](\s|$)/.test(x))) return true;          // a frase continua depois de uma fração que sumiu
   if (/[×x·.]\s?10\s?[-–−]?\s?\d/.test(bruto)) return true;                      // potência que desceu para a linha: "2 × 10–24", "10 · 1010"

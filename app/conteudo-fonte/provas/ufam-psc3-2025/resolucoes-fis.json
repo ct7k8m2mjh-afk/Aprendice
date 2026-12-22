@@ -151,39 +151,39 @@
    "pista": "Não tente achar o comprimento e a temperatura separados: procure o produto L₀ · Δθ.",
    "passos": [
     {
-     "faz": "Isole L₀ · Δθ na dilatação",
-     "conta": "ΔL = L₀ · α · Δθ → L₀ · Δθ = ΔL/α → L₀ · Δθ = 4,0/(23 × 10⁻⁶) mm·°C",
-     "porque": "Os dois valores que faltam aparecem só multiplicados, e é esse produto que o calor usa.",
+     "faz": "Escreva o calor da barra",
+     "conta": "Q = m × c × Δθ | m = λ × L₀ | Q = λ × L₀ × c × Δθ",
+     "porque": "A barra só esquenta (calor sensível): massa m vezes c, o calor para 1 g subir 1 °C, vezes a variação de temperatura Δθ. A massa é a densidade linear λ (gramas em cada milímetro) vezes o comprimento inicial L₀.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Use a dilatação para achar o que falta",
+     "conta": "ΔL = L₀ × α × Δθ → L₀ × Δθ = ΔL/α",
+     "porque": "A prova não dá L₀ nem Δθ, mas dá ΔL. Ao esquentar, a barra cresce: ΔL é L₀ vezes α (quanto cada milímetro cresce por grau) vezes Δθ. O α passa dividindo, e sobra o produto que o calor pede.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva o calor com a densidade linear",
-     "conta": "Q = m · c · Δθ → Q = λ · L₀ · c · Δθ → Q = λ · c · (L₀ · Δθ)",
-     "porque": "A massa da barra é a massa por milímetro vezes o número de milímetros.",
+     "faz": "Junte as duas fórmulas",
+     "conta": "Q = (λ × c × ΔL)/α",
+     "porque": "No lugar de L₀ × Δθ entra ΔL/α. Agora só há valores do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "Q = 2,3 × 10⁻² · 0,22 · 4,0/(23 × 10⁻⁶) → Q = 2,3 × 10⁻² · 0,22 · 1,739 × 10⁵ → Q = 880 cal",
-     "porque": "Com λ em g/mm e ΔL em mm, o milímetro cancela e sobra g·°C, que vezes c em cal/g·°C dá caloria.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Q = 880 cal",
-     "porque": "É o valor da alternativa D.",
+     "conta": "λ/α = (2,3 × 10⁻²)/(23 × 10⁻⁶) = 1000 | Q = 1000 × 0,22 × 4,0 = 880 cal",
+     "porque": "λ = 2,3 × 10⁻² g/mm, α = 23 × 10⁻⁶ por °C, c = 0,22 e ΔL = 4,0 mm. Os milímetros se cancelam. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 880 cal.",
    "checagem": "Simplifique antes de multiplicar: 2,3 × 10⁻²/(23 × 10⁻⁶) = 1000, então Q = 1000 × 0,22 × 4 = 880 cal, o mesmo valor.",
    "erradas": {
-    "A": "Não confere: 440 cal é a metade de 880; nenhuma das grandezas λ, c, ΔL ou α entra pela metade na conta.",
-    "B": "Sai de passar ΔL para 0,4 cm e manter λ em g/mm: 2,3 × 10⁻² · 0,22 · 0,4/(23 × 10⁻⁶) = 88 cal. As unidades de λ e ΔL precisam ser as mesmas.",
-    "C": "Não confere: 220 cal é um quarto de 880; substituir os dados dados não gera esse fator.",
-    "E": "Não confere: 1320 cal é 1,5 × 880; nenhum dado da questão traz esse fator."
+    "A": "Não confere: 440 cal pediria uma dilatação de 2,0 mm, pois 1000 × 0,22 × 2,0 = 440. O enunciado dá 4,0 mm.",
+    "B": "Sai de passar ΔL para 0,4 cm e manter λ em g/mm: (2,3 × 10⁻² × 0,22 × 0,4)/(23 × 10⁻⁶) = 88 cal. λ e ΔL precisam usar a mesma unidade de comprimento.",
+    "C": "Sai de esquecer a variação de comprimento: 1000 × 0,22 = 220 cal. Falta multiplicar pelos 4,0 mm: 220 × 4,0 = 880 cal.",
+    "E": "Não confere: 1320 cal pediria uma dilatação de 6,0 mm, pois 1000 × 0,22 × 6,0 = 1320. O enunciado dá 4,0 mm."
    },
-   "armadilha": "Procurar o comprimento e a temperatura separados; o enunciado só permite achar o produto L₀ · Δθ.",
+   "armadilha": "Esquecer de multiplicar pelos 4,0 mm da dilatação: 1000 × 0,22 = 220 cal, a alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "O calor absorvido por uma barra de alumínio que dilatou 4,0 mm.",
@@ -199,20 +199,36 @@
   ],
   "quadro": [
    {
-    "linha": "ΔL = L₀ · α · Δθ → L₀ · Δθ = ΔL/α",
-    "nota": "isola o produto"
+    "linha": "Q = m × c × Δθ",
+    "nota": "calor que muda a temperatura"
    },
    {
-    "linha": "Q = λ · L₀ · c · Δθ = λ · c · ΔL/α",
-    "nota": "m = λ · L₀"
+    "linha": "m = λ × L₀",
+    "nota": "massa pela densidade linear"
    },
    {
-    "linha": "Q = 2,3 × 10⁻² · 0,22 · 4/(23 × 10⁻⁶)",
-    "nota": "substitui"
+    "linha": "Q = λ × L₀ × c × Δθ",
+    "nota": "troca m por λ × L₀"
    },
    {
-    "linha": "Q = 1000 · 0,22 · 4 = 880 cal",
-    "nota": "λ/α = 1000"
+    "linha": "ΔL = L₀ × α × Δθ",
+    "nota": "dilatação linear"
+   },
+   {
+    "linha": "L₀ × Δθ = ΔL/α",
+    "nota": "o produto que falta"
+   },
+   {
+    "linha": "Q = (λ × c × ΔL)/α",
+    "nota": "L₀ × Δθ virou ΔL/α"
+   },
+   {
+    "linha": "λ/α = (2,3 × 10⁻²)/(23 × 10⁻⁶) = 1000",
+    "nota": "divide primeiro λ por α"
+   },
+   {
+    "linha": "Q = 1000 × 0,22 × 4,0 = 880 cal",
+    "nota": "calor em calorias"
    }
   ],
   "visual": null,
@@ -225,7 +241,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc7370d4b": {
   "n": "43",
@@ -238,7 +257,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "O raio de luz é um modelo da óptica geométrica. Ele funciona quando as aberturas e obstáculos são muito maiores que o comprimento de onda, porque aí a difração é desprezível. Dentro dele valem três princípios: propagação retilínea no meio homogêneo, independência dos raios e reversibilidade. Num material de índice n, a luz anda com v = c ÷ n.",
+    "texto": "O raio de luz é um modelo da óptica geométrica. Ele funciona quando as aberturas e obstáculos são muito maiores que o comprimento de onda, porque aí a difração é desprezível. Dentro dele valem três princípios: propagação retilínea no meio homogêneo, independência dos raios e reversibilidade. Num material de índice n, a luz anda com v = c/n.",
     "formulas": [
      "v = c/n",
      "validade: abertura ≫ λ (difração desprezível)"
@@ -265,39 +284,45 @@
    "pista": "Julgue cada afirmativa pelos princípios da óptica geométrica e pela condição em que a difração some.",
    "passos": [
     {
-     "faz": "Julgue a afirmativa I",
-     "conta": "abertura ≫ λ → difração desprezível → raio vale",
-     "porque": "Se a abertura fosse comparável a λ, a luz se espalharia (difração) e a ideia de linha reta falharia. I é verdadeira.",
+     "faz": "Julgue a I",
+     "conta": "I: vale para aberturas muito maiores que o comprimento de onda: verdadeira",
+     "porque": "Comprimento de onda é o tamanho de cada onda da luz, menor que um milésimo de milímetro. Numa abertura desse tamanho, a luz se espalha ao passar (difração) e deixa de seguir reta. Em aberturas muito maiores, isso não se nota.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue a afirmativa II",
-     "conta": "meio transparente homogêneo → linha reta, v = c/n",
-     "porque": "É o princípio da propagação retilínea, e a velocidade no meio é c dividido pelo índice de refração. II é verdadeira.",
+     "faz": "Julgue a II",
+     "conta": "II: linha reta com v = c/n: verdadeira",
+     "porque": "Num material transparente e igual em todos os pontos, a luz segue reta. O índice de refração n diz quantas vezes ela é mais lenta ali do que no vácuo; por isso c, a velocidade no vácuo, é dividido por n.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue as afirmativas III e IV",
-     "conta": "raios que se cruzam → seguem sem se desviar; sem matéria → seguem indefinidamente",
-     "porque": "III é o princípio da independência dos raios. IV: no modelo, o raio só muda (reflete, refrata, é absorvido) ao interagir com a matéria. Ambas verdadeiras.",
+     "faz": "Julgue a III",
+     "conta": "III: raios não interagem entre si: verdadeira",
+     "porque": "Raios que se cruzam não se desviam: cada um segue o seu caminho.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Julgue a IV",
+     "conta": "IV: o raio segue até encontrar matéria: verdadeira",
+     "porque": "No modelo, o raio só para ou muda de rumo quando a matéria o reflete, desvia ou absorve.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "I V, II V, III V, IV V → todas",
-     "porque": "Nenhuma afirmativa contraria o modelo.",
+     "conta": "I, II, III e IV: todas verdadeiras",
+     "porque": "Alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — Todas as afirmativas são verdadeiras.",
    "checagem": "Exemplo do dia a dia: dois feixes de lanterna que se cruzam no escuro continuam cada um no seu caminho (III), e a sombra nítida de um objeto grande só existe porque ele é enorme perto de λ (I).",
    "erradas": {
-    "A": "Exclui IV, mas um raio só muda de rumo ou se extingue quando interage com a matéria; IV é verdadeira.",
-    "B": "Exclui III, mas raios que se cruzam não interagem: é o princípio da independência dos raios.",
-    "C": "Exclui II, mas a propagação retilínea com v = c/n vale em meio transparente homogêneo.",
-    "D": "Exclui I, mas é justamente a condição de validade: abertura muito maior que λ, sem difração apreciável."
+    "A": "Acha que a luz se gasta com a distância e recusa a IV. No vácuo, nada tira energia do raio: ele segue até encontrar matéria. É assim que vemos estrelas distantes.",
+    "B": "Imagina que raios que se cruzam batem um no outro e recusa a III. Dois feixes de lanterna se cruzam, e cada um segue o seu caminho.",
+    "C": "Recusa a II por faltar \"homogêneo\", ou por achar que a luz anda sempre a c. Num só material ela segue reta, com v = c/n, menor que c.",
+    "D": "Acha que o raio vale para qualquer abertura e recusa a I. Numa abertura do tamanho do comprimento de onda, a luz se espalha (difração) e o modelo falha."
    },
-   "armadilha": "Achar que alguma afirmativa é falsa só por ser 'teórica' demais: as quatro são os princípios do próprio modelo.",
+   "armadilha": "Recusar a II porque ela não diz \"homogêneo\" e marcar C. A banca fala do caso usual: um só material, igual em todos os pontos.",
    "alerta": "A afirmativa II não diz 'homogêneo', mas fala de linhas retas dentro de um material transparente; a banca considerou o meio homogêneo, como é usual no modelo.",
    "essencial": {
     "pede": "Quais afirmações sobre o modelo de raios luminosos são verdadeiras.",
@@ -313,20 +338,20 @@
   ],
   "quadro": [
    {
-    "linha": "I: abertura ≫ λ → sem difração → V",
-    "nota": "condição de validade"
+    "linha": "I: vale para aberturas muito maiores que o comprimento de onda: verdadeira",
+    "nota": "sem difração visível"
    },
    {
-    "linha": "II: v = c/n, linha reta → V",
-    "nota": "propagação retilínea"
+    "linha": "II: linha reta com v = c/n: verdadeira",
+    "nota": "mais lenta que no vácuo"
    },
    {
-    "linha": "III: raios se cruzam sem interagir → V",
-    "nota": "independência"
+    "linha": "III: raios não interagem entre si: verdadeira",
+    "nota": "raios independentes"
    },
    {
-    "linha": "IV: segue até interagir com matéria → V",
-    "nota": "todas verdadeiras"
+    "linha": "IV: o raio segue até encontrar matéria: verdadeira",
+    "nota": "só muda com matéria"
    }
   ],
   "visual": null,
@@ -339,7 +364,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6baaf53d": {
   "n": "44",

@@ -341,27 +341,27 @@
    "pista": "Calcule primeiro o calor que o alumínio perde ao ir de 50 °C a 15 °C; ele tem de ir para a água e para o calorímetro.",
    "passos": [
     {
-     "faz": "Calcule o calor cedido pelo alumínio",
-     "conta": "Q_Al = 60 × 0,2 × (50 − 15) → 60 × 0,2 × 35 → Q_Al = 420 cal",
-     "porque": "O bloco esfria de 50 °C até o equilíbrio a 15 °C.",
+     "faz": "Calcule o calor que o alumínio cede",
+     "conta": "Q = m × c × ΔT → Q_Al = 60 × 0,2 × (50 − 15) = 420 cal",
+     "porque": "Só a temperatura muda: massa m vezes calor específico c (calor para 1 g variar 1 °C) vezes variação ΔT. O bloco sai da estufa a 50 °C e termina no equilíbrio, 15 °C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor recebido pela água",
-     "conta": "Q_água = 60 × 1 × (15 − 10) → Q_água = 300 cal",
-     "porque": "A água sobe de 10 °C a 15 °C.",
+     "faz": "Calcule o calor que a água recebe",
+     "conta": "Q_água = 60 × 1 × (15 − 10) = 300 cal",
+     "porque": "A mesma fórmula, com os 60 g de água e c = 1. Ela sobe de 10 °C a 15 °C.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva o calor que o calorímetro recebe",
+     "conta": "Q = C × ΔT → Q_cal = C × (15 − 10) = 5C",
+     "porque": "O calorímetro é o recipiente da mistura. Ele estava a 10 °C com a água e também sobe 5 °C. Capacidade térmica C, o que se pede, é o calor para ele inteiro variar 1 °C.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale e isole C",
-     "conta": "420 = 300 + C × 5 → C × 5 = 120 → C = 120/5 → C = 24 cal/°C",
-     "porque": "O resto do calor do alumínio foi para o calorímetro, que também subiu 5 °C; o 300 passa subtraindo e o 5 passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao valor",
-     "conta": "C = 24 cal/°C → alternativa C",
-     "porque": "É a capacidade térmica que fecha o balanço de calor.",
+     "conta": "420 = 300 + 5C → 420 − 300 = 5C → C = 120/5 = 24 cal/°C",
+     "porque": "Nada se perde para fora: o calor que o alumínio cede é a soma do que a água e o calorímetro recebem. O 300 passa subtraindo e o 5 passa dividindo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -369,10 +369,10 @@
    "checagem": "Pelo equivalente em água: 24 cal/°C equivale a 24 g de água. A água efetiva vira 60 + 24 = 84 g, e 84 × 5 = 420 cal, exatamente o calor que o alumínio cedeu.",
    "erradas": {
     "A": "Sai de calcular a capacidade térmica do bloco de alumínio, não a do calorímetro: 60 × 0,2 = 12 cal/°C.",
-    "B": "Não confere: com C = 20 cal/°C, água e calorímetro receberiam 300 + 20 × 5 = 400 cal, menos que as 420 cal cedidas pelo alumínio.",
-    "D": "Não confere: com C = 6 cal/°C, água e calorímetro receberiam 300 + 6 × 5 = 330 cal, bem menos que as 420 cal cedidas."
+    "B": "20 cal/°C não confere: água e calorímetro receberiam 300 + 20 × 5 = 400 cal, e o alumínio cede 420. Faltariam 20 cal; o que sobra para o calorímetro é 420 − 300 = 120 cal.",
+    "D": "6 cal/°C não confere: o calorímetro receberia só 6 × 5 = 30 cal, como se quase todo o calor fosse para a água. Ela recebe 300 das 420 cal; sobram 120 cal para ele."
    },
-   "armadilha": "Esquecer que o calorímetro esquenta junto com a água: sem ele, o balanço 420 = 300 não fecha, e é essa diferença de 120 cal que dá C.",
+   "armadilha": "Calcular a capacidade térmica do corpo errado: 60 × 0,2 = 12 cal/°C é a do bloco de alumínio (A). A pergunta é sobre o calorímetro.",
    "alerta": "",
    "essencial": {
     "pede": "A capacidade térmica do calorímetro.",
@@ -388,20 +388,36 @@
   ],
   "quadro": [
    {
-    "linha": "60 × 0,2 × 35 = 60 × 1 × 5 + C × 5",
-    "nota": "calor cedido = calor recebido"
+    "linha": "Q = m × c × ΔT",
+    "nota": "mudar a temperatura"
+   },
+   {
+    "linha": "Q_Al = 60 × 0,2 × (50 − 15) = 420 cal",
+    "nota": "alumínio cede"
+   },
+   {
+    "linha": "Q_água = 60 × 1 × (15 − 10) = 300 cal",
+    "nota": "água recebe"
+   },
+   {
+    "linha": "Q = C × ΔT",
+    "nota": "com a capacidade térmica"
+   },
+   {
+    "linha": "Q_cal = C × (15 − 10) = 5C",
+    "nota": "calorímetro recebe"
    },
    {
     "linha": "420 = 300 + 5C",
-    "nota": "multiplicar"
+    "nota": "cedido = recebido"
    },
    {
-    "linha": "5C = 120",
-    "nota": "o 300 passa subtraindo"
+    "linha": "420 − 300 = 5C",
+    "nota": "isola o calorímetro"
    },
    {
     "linha": "C = 120/5 = 24 cal/°C",
-    "nota": "o 5 passa dividindo"
+    "nota": "capacidade térmica"
    }
   ],
   "visual": null,
@@ -414,7 +430,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa6cba0ae": {
   "n": "38",

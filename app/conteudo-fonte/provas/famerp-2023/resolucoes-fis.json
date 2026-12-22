@@ -708,33 +708,39 @@
    "pista": "Calcule quanto calor os 10 kg de gelo precisam para derreter.",
    "passos": [
     {
-     "faz": "Calcule o calor da fusão",
-     "conta": "Q = 10000 × 80 = 800000 cal",
-     "porque": "10 kg = 10 000 g de gelo, todo derretido a 0 °C.",
+     "faz": "Calcule o calor que derrete o gelo",
+     "conta": "m = 10 × 1000 = 10000 g | Q = m × L → Q = 10000 × 80 = 800000 cal",
+     "porque": "O gelo já está a 0 °C e só derrete, sem esquentar: massa m vezes calor latente L, o calor para derreter 1 g (80 cal, do enunciado). Como L é por grama, passe os 10 kg para gramas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida pelas garrafas",
-     "conta": "800000/20 = 40000 cal por garrafa",
-     "porque": "Cada garrafa cede a mesma parte.",
+     "faz": "Escreva o calor das garrafas",
+     "conta": "ΔT = 25 − 0 = 25 °C | Q = 20 × C × ΔT",
+     "porque": "Capacidade térmica C é o calor para uma garrafa variar 1 °C. Para variar ΔT, cada uma troca C × ΔT. São 20 garrafas, que vão de 25 °C a 0 °C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida pela variação de temperatura",
-     "conta": "C = 40000/25 = 1600 cal/°C",
-     "porque": "Cada garrafa esfria de 25 °C para 0 °C.",
+     "faz": "Iguale os dois calores",
+     "conta": "20 × C × 25 = 800000 → 500 × C = 800000",
+     "porque": "Atenção à redação da prova: ela diz que o gelo cede calor, mas ele recebe; quem cede são as garrafas, mais quentes. Nada se perde para fora, então os dois calores são iguais.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole a capacidade térmica",
+     "conta": "C = 800000/500 = 1600 cal/°C",
+     "porque": "O 500 multiplica C, então passa dividindo. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 1 600 cal/°C.",
    "checagem": "Substitua de volta: 20 garrafas × 1600 cal/°C × 25 °C = 800000 cal, exatamente o que 10 kg de gelo precisam para derreter.",
    "erradas": {
-    "A": "1 200 cal/°C não confere: as 20 garrafas cederiam 20 × 1200 × 25 = 600000 cal, menos que os 800000 cal da fusão.",
-    "B": "3 200 cal/°C não confere: as garrafas cederiam 1,6 × 10⁶ cal, o dobro do que o gelo precisa.",
+    "A": "1 200 cal/°C não confere: as 20 garrafas cederiam 20 × 1200 × 25 = 600000 cal, que derretem só 600000/80 = 7500 g de gelo. O enunciado diz que os 10 kg derretem.",
+    "B": "Sai de usar o 10 (os kg de gelo) no lugar do número de garrafas: 800000/(10 × 25) = 3200 cal/°C. As garrafas são 20.",
     "C": "Sai de não dividir pelas 20 garrafas: 800000/25 = 32000 cal/°C é a capacidade térmica do conjunto todo.",
     "E": "Sai de não dividir pela variação de temperatura: 800000/20 = 40000 cal é o calor cedido por garrafa, não a capacidade térmica."
    },
-   "armadilha": "Esquecer de dividir pelo número de garrafas ou pela variação de 25 °C.",
+   "armadilha": "Esquecer de dividir pelas 20 garrafas: 800000/25 = 32000 cal/°C (C) é a capacidade de todas juntas, e a pergunta é sobre cada uma.",
    "alerta": "",
    "essencial": {
     "pede": "A capacidade térmica de cada garrafa, sabendo que 10 kg de gelo gelam 20 garrafas de 25 °C para 0 °C.",
@@ -750,16 +756,36 @@
   ],
   "quadro": [
    {
-    "linha": "Q = 10000 × 80 = 800000 cal",
-    "nota": "fusão do gelo"
+    "linha": "m = 10 × 1000 = 10000 g",
+    "nota": "10 kg em gramas"
    },
    {
-    "linha": "800000 = 20 × C × 25",
-    "nota": "garrafas cedem"
+    "linha": "Q = m × L",
+    "nota": "calor para derreter"
+   },
+   {
+    "linha": "Q = 10000 × 80 = 800000 cal",
+    "nota": "gelo recebe"
+   },
+   {
+    "linha": "ΔT = 25 − 0 = 25 °C",
+    "nota": "garrafas esfriam"
+   },
+   {
+    "linha": "Q = 20 × C × ΔT",
+    "nota": "20 garrafas"
+   },
+   {
+    "linha": "20 × C × 25 = 800000",
+    "nota": "cedido = recebido"
+   },
+   {
+    "linha": "500 × C = 800000",
+    "nota": "20 × 25"
    },
    {
     "linha": "C = 800000/500 = 1600 cal/°C",
-    "nota": "por garrafa"
+    "nota": "uma garrafa"
    }
   ],
   "visual": null,
@@ -772,7 +798,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5e1a148e": {
   "n": "67",
