@@ -28,6 +28,9 @@ describe('conta no meio do texto: inteira na mesma letra', () => {
     ['Queima: CO + ½ O₂ → CO₂, exotérmica', 'CO + ½ O₂ → CO₂'],
     ['Velocidade: v = k[A]ᵃ[B]ᵇ.', 'v = k[A]ᵃ[B]ᵇ'],
     ['Raízes de |2x − 1| = 5: duas', '|2x − 1| = 5'],
+    ['Aparecem sen 2x, (sen x + cos x)², ou cosseno', '(sen x + cos x)²'],
+    ['Então sen 2x = 2 · sen x · cos x', 'sen 2x = 2 · sen x · cos x'],
+    ['Logo log 12 = 2 log 2 + log 3 ≈ 1,08.', 'log 12 = 2 log 2 + log 3 ≈ 1,08'],
   ])('%s', (texto, conta) => expect(contas(texto)).toContain(conta));
   it('fração, unidade e ano sozinhos continuam no texto', () => {
     for (const s of ['a 80 km/h na pista', 'a safra de 1998/99', 'metade, ou seja, a/b']) expect(contas(s)).toEqual([]);
@@ -63,6 +66,10 @@ describe('recado da escada', () => {
     expect(feedbackNiveis([nivel('basico', 0, 0, null), nivel('intermediario', 9, 4, 1), nivel('avancado', 0, 0, null)])).not.toMatch(/todos os níveis/);
     expect(feedbackNiveis([nivel('basico', 3, 3, 1), nivel('intermediario', 9, 4, 1), nivel('avancado', 5, 3, 1)])).toMatch(/todos os níveis/);
   });
+  it('não pede mais questões de um nível de 1 ou 2 que já acabou', () => {
+    expect(feedbackNiveis([nivel('basico', 2, 2, 1), nivel('intermediario', 9, 4, 1), nivel('avancado', 0, 0, null)])).not.toMatch(/básico/);
+    expect(feedbackNiveis([nivel('basico', 2, 1, 1), nivel('intermediario', 9, 4, 1), nivel('avancado', 0, 0, null)])).toMatch(/básico/);
+  });
 });
 
 it('duração da prova escrita como hora', () => {
@@ -73,6 +80,7 @@ it('duração da prova escrita como hora', () => {
 it('caderno: valor curto depois de dois-pontos não vai para outra linha', () => {
   expect(pontosDaFrase('N e P: 3; C e Si: 4')).not.toContain('3;');
   expect(pontosDaFrase('corrente ou contato: v igual; mesmo eixo: ω igual')[0]).toBe('corrente ou contato: v igual;');
+  expect(pontosDaFrase('quantitativa (anos 1950): modelos; crítica (anos 1970): Milton Santos, Lacoste')).toEqual(['quantitativa (anos 1950): modelos;', 'crítica (anos 1970): Milton Santos, Lacoste']);
 });
 
 it('figura da teoria vai para o cartão que fala dela', () => {
@@ -81,9 +89,24 @@ it('figura da teoria vai para o cartão que fala dela', () => {
   const r = figurasPorCartao([cartao('Carboidratos', 'Amido, glicogênio e celulose são polissacarídeos.'), cartao('Lipídios', 'Triglicerídeos têm glicerol e ácidos graxos.')],
     [fig('Formação do triglicerídeo: glicerol + 3 ácidos graxos'), fig('Polissacarídeos: amilose, glicogênio e celulose')]);
   expect(r.map((l) => l.map((f) => f.t.split(':')[0]))).toEqual([['Polissacarídeos'], ['Formação do triglicerídeo']]);
+  // devolução da coordenação (22/12): a figura que sobra ocupa a vaga de outro cartão que também fala dela; a lista à mão vence;
+  // sem palavra em comum, fica de fora
+  const c2 = [{ sub: 'B02.2', titulo: 'pH e pOH', oque: 'Medem a acidez.' }, { sub: 'B02.2', titulo: 'Hidrólise de sais', oque: 'Sal em água muda o meio; a curva mostra.' }];
+  const r2 = figurasPorCartao(c2, [fig('Escala de pH com exemplos'), fig('Curva A'), fig('Curva B'), fig('Fluxograma')]);
+  expect(r2.map((l) => l.map((f) => f.t))).toEqual([['Escala de pH com exemplos'], ['Curva A', 'Curva B']]);
 });
 
 it('pegadinha: palavra começa com maiúscula, variável e função não mudam', () => {
   expect(comecoDeFrase('o enunciado só diz')).toBe('O enunciado só diz'); expect(comecoDeFrase('calcular 1,05 V e parar')).toBe('Calcular 1,05 V e parar');
   for (const s of ['a > 3 não deixa', 'x + 2y = 16', 'log 8 não é 0,3', 'cos 2θ é', 'c e d mudam', 'h é o tempo', 'k é o raio']) expect(comecoDeFrase(s)).toBe(s);
 });
+
+it('conta comprida só passa de linha antes de "=", "≈" ou seta, sem perder fração; a pontuação encosta na conta', () => {
+  const h = (t: string) => renderToStaticMarkup(createElement('p', null, comContasMarcadas(t)));
+  expect(h('Q = 500 × 1 × 10 = 5 000 cal ≈ 21 kJ').match(/class="mt-p"/g)).toHaveLength(3);
+  expect(h('Lei dos senos: a/sen A = b/sen B = c/sen C = 2R').match(/class="mt-p"/g)).toHaveLength(1);
+  expect(h('A = 6π.')).toMatch(/class="mt cola"/);
+  expect(h('O volume é (1/2)³ = 1/8 do volume')).not.toMatch(/cola/);
+});
+
+it('"o =CH₂" é ligação dupla, não conta com o artigo', () => { expect(contas('e o =CH₂ vira CO₂')).toEqual([]); });

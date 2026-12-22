@@ -57,8 +57,9 @@ const AJUSTE_ESCURO =
   Object.entries(TONS_ESCURO).map(([de, para]) => `${sel(de)}{fill:${para}!important}`).join('') +
   // texto cinza pela classe .s (a classe vale também para formas: só o texto muda)
   `text.s,tspan.s{fill:${TONS_ESCURO['#9AA0BD']}}` +
-  // realce amarelo da ligação (carboidratos, proteína, triglicerídeo): cheio, a letra clara do átomo sumia (1,5:1); a 45%, 5:1
-  `[style*="fill:#F5B83C" i]{opacity:.45}`;
+  // realce amarelo da ligação (carboidratos, proteína, triglicerídeo): cheio, a letra clara do átomo sumia (1,5:1); a 45%, 5:1.
+  // Só onde há a elipse amarela atrás da letra: no ATP e no ácido graxo a legenda diz "em amarelo", e a faixa ficava apagada
+  `svg:has(ellipse[style*="fill:#F5B83C" i]) [style*="fill:#F5B83C" i]{opacity:.45}`;
 
 function decodifica(u: string): string | null {
   if (!u.startsWith('data:image/svg+xml')) return null;
@@ -469,6 +470,8 @@ export function svgClaroNoEscuro(svg0: string, cartao: string): string | null {
 }
 function trocaPar(svg: string, cartao: string, certa: Map<number, string>, soTexto = false): string | null {
   let mudou = false;
+  // figura com painel próprio (Português): o painel branco vira escuro, então as formas com metade da força ou mais clareiam também
+  const painel = /<rect x="1" y="1"[^>]*rx="20" fill="#FFFFFF"/.test(svg);
   const novo = svg.replace(/<([a-z]+)\b([^>]*)>/gi, (tudo, tag: string, a: string, pos: number) => {
     if (/^(stop|image|svg|style)$/i.test(tag)) return tudo;
     const fixa = certa.get(pos);
@@ -476,12 +479,15 @@ function trocaPar(svg: string, cartao: string, certa: Map<number, string>, soTex
     const texto = /^t(ext|span)$/i.test(tag);
     if (soTexto && !texto) return tudo;
     // preenchimento transparente (faces de sólidos, conjuntos, setores) fica na cor de origem: clareado, engolia a letra de cima
-    const transp = !texto && /\b(fill-)?opacity=/i.test(a);
+    const forte = painel && !texto && [...a.matchAll(/\b(?:fill-)?opacity="([\d.]+)"/gi)].reduce((n, x) => n * +x[1], 1) >= 0.5;
+    const transp = !texto && !forte && /\b(fill-)?opacity=/i.test(a);
     const at = transp ? atributos(a) : null;
     // faceta de sólido: o traço é da cor da face e segue junto com ela
     const faceta = !!at && /^path$/i.test(tag) && !!at.stroke && at.stroke === at.fill;
     const cor = (c: string, onde: string) => {
       const h = hex6(c);
+      // aresta escondida do sólido (tracejada), sobre a face clara: em branco; clareada como as outras linhas, ela sumia (1,2:1)
+      if (h === '#2F3A8F' && /stroke-dasharray="7 6"/.test(a)) { mudou = true; return '#FFFFFF'; }
       if (transp && (onde === 'fill' || faceta) && h !== '#FFFFFF') return FACE_ESCURA[h] ?? c;
       const p = h === '#FFFFFF' ? (texto && !/stroke="#fff/i.test(a) ? h : cartao) : PAR_ESCURO[h] ?? (onde === 'stroke' && !texto ? TRACO_ESCURO[h] : undefined) ?? c;
       if (p !== h && p !== c) mudou = true;
@@ -494,8 +500,8 @@ function trocaPar(svg: string, cartao: string, certa: Map<number, string>, soTex
   return mudou ? novo : null;
 }
 
-/** cor do cartão da figura no escuro, por matéria (.fig-teoria, var(--folha)) */
-export const cartaoEscuro = (m?: string) => mistura((MATERIAS.find((x) => x.id === m) ?? MATERIAS.find((x) => x.id === 'bio')!).escuro.p, 0.11, '#121417');
+/** cor do cartão da figura no escuro, por matéria (.fig-teoria, var(--folha) de base.css: 5% da cor da matéria) */
+export const cartaoEscuro = (m?: string) => mistura((MATERIAS.find((x) => x.id === m) ?? MATERIAS.find((x) => x.id === 'bio')!).escuro.p, 0.05, '#121417');
 
 const cache = new Map<string, string | null>();
 

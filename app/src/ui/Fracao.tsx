@@ -42,14 +42,17 @@ const COLCHETE = `(?:\\[(?![^\\[\\]]*[a-zà-ÿ]{3})[^\\[\\]\\n;:?]{1,28}\\]${MIU
 // módulo ("|2x − 1| = 5"): colado nas barras, para não pegar barra que separa itens
 const MODULO = '\\|(?! )(?![^|]*[A-Za-zÀ-ÿ]{4})[^|\\n;:?]{1,20}(?<! )\\|';
 const RAIZ = `√(?:${NUMERO}|[A-Za-z]|${DENTRO})`;
-const LETRA = `(?:(?:sen|cos|tg|√)[²³]?|log(?:[₀-₉]+|_[A-Za-z0-9]+)?)(?:${DENTRO}|${COLCHETE}| (?:${NUMERO}°?|[A-Za-zα-ω])${NAO_LETRA})|(?:[A-Z][₀-₉]){2,3}|${CURTA}[ΔΣ√]?[A-Za-zα-ωΩΔλℓ]{1,2}°?${MIUDO}(?:'(?=\\s?[+−·=×÷)]))?(?:${DENTRO}|${COLCHETE}|${RAIZ})?`;
-const TOK = `[−+√]?(?:…|${DENTRO}(?:${DENTRO}|[A-Za-z]${NAO_LETRA})?|${COLCHETE}|${MODULO}|${LETRA}|${NUMERO}(?:${RAIZ}|${UNIDADE}|${DENTRO}|[A-Za-zα-ω]{0,2}${MIUDO}(?:${DENTRO}|${UNIDADE}|${RAIZ})?)…?|R\\$ ?${NUMERO})`;
+const LETRA = `(?:(?:sen|cos|tg|√)[²³]?|log(?:[₀-₉]+|_[A-Za-z0-9]+)?)(?:${DENTRO}|${COLCHETE}| (?:${NUMERO}°?[a-zα-ω]?|[A-Za-zα-ω])${NAO_LETRA})|(?:[A-Z][₀-₉]){2,3}|${CURTA}[ΔΣ√]?[A-Za-zα-ωΩΔλℓ]{1,2}°?${MIUDO}(?:'(?=\\s?[+−·=×÷)]))?(?:${DENTRO}|${COLCHETE}|${RAIZ})?`;
+const TOK = `[−+√]?(?:…|${DENTRO}(?:${DENTRO}|[A-Za-z]${NAO_LETRA})?|${COLCHETE}|${MODULO}|${LETRA}|${NUMERO} (?:sen|cos|tg|log)(?:[²³]|[₀-₉]+)? (?:${NUMERO}°?[a-zα-ω]?|[A-Za-zα-ω])${NAO_LETRA}|${NUMERO}(?:${RAIZ}|${UNIDADE}|${DENTRO}|[A-Za-zα-ω]{0,2}${MIUDO}(?:${DENTRO}|${UNIDADE}|${RAIZ})?)…?|R\\$ ?${NUMERO})`;
 /* reação química inteira ("CH₄ + 2 O₂ → CO₂ + 2 H₂O"): dos dois lados da seta só há fórmulas, com coeficiente, carga e estado */
 const SUBST = '(?:(?:\\d{1,2}|[½⅓¼⅔¾]|\\d/\\d) )?(?:[A-Z][a-z]?[₀-₉]*|e(?=⁻)|\\((?:[A-Z][a-z]?[₀-₉]*)+\\)[₀-₉]*|(?<=[A-Za-z₀-₉])[=–≡](?=[A-Z]))+[⁰¹²³⁴-⁹⁺⁻]*(?:\\((?:g|l|s|aq|v)\\))?';
 const RE_REACAO = `(?:${SUBST}(?: \\+ ${SUBST})* ?(?:→|⇌) ?${SUBST}(?: \\+ ${SUBST})*)`;
 // sinal com espaço dos dois lados ou de nenhum: em "10 L e −73 °C" o menos é do número, não liga "e" a "73"
-const SINAL = `(?: ${OPF} |${OPF}| ?[=≈≠≤≥<>] ?)`;
-const RE_EXPR = new RegExp(`(?<![\\wÀ-ÿ/]|\\+ )${RE_REACAO}(?![\\wÀ-ÿ₀-₉⁰-⁹⁺⁻–])|(?<![\\wÀ-ÿ/])(?:${TOK}(?:${SINAL}${TOK})+|Δ[A-Za-z]*|(?:\\d*π)?(?!m[²³])[A-Za-z][²³ⁿ](?:/\\d+)?)(?![\\wÀ-ÿ$⁺⁻])`, 'gu');
+// e " =CH₂" depois de palavra é a ligação dupla da estrutura
+const SINAL = `(?: ${OPF} |${OPF}|[=≈≠≤≥<>] ?| [=≈≠≤≥<>](?![A-Z\\s]))`;
+// parêntese só de conta com expoente ou sob a raiz ("(sen x + cos x)²", "√(a + b)"), sozinho na frase
+const SO_CONTA = '\\((?![^()]*[A-Za-zÀ-ÿ]{4})[^()\\n;:?]{3,28}\\)', PAR_EXP = `(?:${SO_CONTA}[²³ⁿ]|√${SO_CONTA})`;
+const RE_EXPR = new RegExp(`(?<![\\wÀ-ÿ/]|\\+ )${RE_REACAO}(?![\\wÀ-ÿ₀-₉⁰-⁹⁺⁻–])|(?<![\\wÀ-ÿ/])(?:${TOK}(?:${SINAL}${TOK})+|${PAR_EXP}|Δ[A-Za-z]*|(?:\\d*π)?(?!m[²³])[A-Za-z][²³ⁿ](?:/\\d+)?)(?![\\wÀ-ÿ$⁺⁻])`, 'gu');
 /** expressão matemática dentro de uma frase: precisa de um operador entre termos curtos, ou de um Δ, ou de "x²" */
 export function partesExpressao(s: string): { v: string; conta: boolean }[] {
   const out: { v: string; conta: boolean }[] = [];
@@ -84,8 +87,16 @@ function TextoComContas({ texto, titulo }: { texto: string; titulo?: boolean }) 
   if (partes.some((p) => p.conta) && frs(texto).join('\n') !== partes.flatMap((p) => frs(p.v)).join('\n')) {
     return <>{desenhaFracoes(texto, materia, false, titulo, false, maiusc)}</>;
   }
+  const quantas = (v: string) => partesFracao(v, materia, false, titulo).filter((f) => f.t !== 'txt').length;
+  // as passagens da conta comprida ("Q = 500 × 1 × 10", "= 5 000 cal"; a letra do começo não fica sozinha); se separar mudar alguma fração ("a/sen A = b/sen B"), ela fica inteira
+  const passagens = (v: string) => { const l = v.split(/(?<!^.{1,4}) (?=[=≈→⇌] )/); return quantas(v) === l.reduce((n, x) => n + quantas(x), 0) ? l : [v]; };
+  const desenha = (v: string) => desenhaFracoes(v.replace(SENO, '$1\u00a0'), materia, false, titulo, true, maiusc);
   return <>{partes.map((p, i) => (p.conta
-    ? <span key={i} className={'mt' + (p.v.length > 26 ? ' mt-longa' : '') + (partesFracao(p.v, materia, false, titulo).at(-1)?.t === 'frac' ? ' mt-frac' : '')}><NaMao.Provider value>{desenhaFracoes(p.v.replace(SENO, '$1\u00a0'), materia, false, titulo, true, maiusc)}</NaMao.Provider></span>
+    // conta comprida passa para a linha de baixo só antes de "=", "≈" ou seta: cada passagem fica inteira (22/12/2026).
+    // "cola": seguida de pontuação, sem folga antes dela
+    ? <span key={i} className={'mt' + (p.v.length > 26 ? ' mt-longa' : '') + (/^[.,;:!?)]/.test(partes[i + 1]?.v || '') ? ' cola' : '')}><NaMao.Provider value>{p.v.length > 26
+      ? passagens(p.v).map((q, j) => <Fragment key={j}>{j > 0 && ' '}<span className="mt-p">{desenha(q)}</span></Fragment>)
+      : desenha(p.v)}</NaMao.Provider></span>
     : <Fragment key={i}>{desenhaFracoes(p.v, materia, false, titulo, false, maiusc)}</Fragment>))}</>;
 }
 /** texto com as contas marcadas (título e texto do cartão de teoria) */

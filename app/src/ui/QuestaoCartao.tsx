@@ -106,7 +106,7 @@ function EnunciadoTexto({ q }: { q: Questao }) {
  *  - nunca passa de 1,3x o tamanho natural (1,05x quando a escala da letra foi medida): um print estreito não vira letra gigante;
  *  - senão fica na largura da coluna e a linha A–E + Confirmar fica presa ao pé da tela.
  *  A largura vai em --q-pw no cartão: o print fica centrado e a linha da resposta acompanha a largura dele. */
-/** Distância entre as linhas do texto do print, em pixels naturais (0 se não der para medir). Os prints vêm de fontes com
+/** Distância entre as linhas do texto do print, em pixels naturais (0 se não der para medir; -1 se a medida não é confiável). Os prints vêm de fontes com
  *  escalas muito diferentes (scan com ~28 px por linha, cadernos com ~10 px); com ela o print é mostrado numa escala em que
  *  a letra fica perto do mesmo tamanho em qualquer fonte. Mediana da distância entre os inícios de linhas escuras. */
 const PASSO = new Map<string, number>();
@@ -137,12 +137,13 @@ function passoDasLinhas(img: HTMLImageElement): number {
           const difs = inicios.slice(1).map((v, i) => v - inicios[i]).filter((v) => v > hMed * 1.05 && v < hMed * 2.6).sort((a, b) => a - b);
           if (difs.length >= 3) passo = (difs[difs.length >> 1] * nW) / W;
           // letra que parece miúda pode ser só conta: expoente, índice e barra de fração contam como linha e encurtam a
-          // distância. Sem as faixas baixas, a medida tem de continuar perto; senão não vale (e o teto volta a 1,3x)
+          // distância. Sem as faixas baixas, a medida tem de continuar perto; senão não vale
+          // (-1: a letra pode ser miúda mesmo, e o piso do print é maior; o teto volta a 1,3x)
           if (passo && passo < 19) {
             const teto = alturas[Math.floor(alturas.length * 0.75)] * 0.55, altas = faixas.filter((f) => f[1] >= teto);
             const h2 = altas.map((f) => f[1]).sort((a, b) => a - b)[altas.length >> 1] || 1;
             const d2 = altas.slice(1).map((f, i) => f[0] - altas[i][0]).filter((v) => v > h2 * 1.05 && v < h2 * 2.6).sort((a, b) => a - b);
-            if (passo < 8 || (d2.length >= 3 && (d2[d2.length >> 1] * nW) / W > passo * 1.15)) passo = 0;
+            if (passo < 8 || (d2.length >= 3 && (d2[d2.length >> 1] * nW) / W > passo * 1.15)) passo = -1;
           }
         }
       }
@@ -175,7 +176,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       const topo = pr.getBoundingClientRect().top + scrollY;
       const baixo = (resp && !lado ? respMax + 14 : 0) + (pe ? pe.offsetHeight : 0) + (lado ? 24 : 8);
       // largura "natural" na escala de letra comum (linha de ~25 px); com escala medida, o teto é 1,05x em vez de 1,3x
-      const passo = passoDasLinhas(img), esc = passo ? Math.max(0.55, Math.min(1.9, 25 / passo)) : 1;
+      const passo = passoDasLinhas(img), esc = passo > 0 ? Math.max(0.55, Math.min(1.9, 25 / passo)) : 1;
       const nw = img.naturalWidth * esc, ar = 1 / Math.max(0.05, img.naturalHeight / img.naturalWidth - (Number(img.dataset.fora) || 0));   // sem o que foi cortado do topo e do pé (np)
       // questão em duas colunas sem rolagem da página (.q-fixa, dono 02/12/2026): o limite é o pé do cartão, não o da
       // tela, e o que vem depois do print no enunciado ("Ver em texto") também tem de caber
@@ -186,7 +187,8 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       const cabe = (chao - topo - baixo) * ar, alvo = Math.min(col, (esc !== 1 ? 1.05 : 1.3) * nw);
       // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela, mas
       // nunca abaixo de 40% da escala de leitura (a letra continua do tamanho do texto do site) (letra ainda legível); só o que não cabe nem assim fica para rolar.
-      const piso = Math.min(alvo, (lado ? 0.3 : 0.4) * nw);
+      // letra sem medida confiável (22/12/2026): 50%, porque em 12 prints de letra miúda os 40% deixavam as linhas a 8 px
+      const piso = Math.min(alvo, (lado ? 0.3 : passo < 0 ? 0.5 : 0.4) * nw);
       const pw = Math.max(320, Math.round(Math.min(alvo, Math.max(piso, cabe))));
       if (pw >= col - 1) { tira(); return; }
       if (!atual || Math.abs(pw - atual) > 24) { atual = pw; cartao.style.setProperty('--q-pw', pw + 'px'); }   // sem tremer por poucos pixels

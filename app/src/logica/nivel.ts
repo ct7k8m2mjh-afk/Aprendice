@@ -72,7 +72,7 @@ export function feedbackNiveis(d: DesempenhoNivel[]): string | null {
     // básico" a quem estava no intermediário) e só fala em "todos os níveis" quando os três têm respostas suficientes
     const ordem = (x: DesempenhoNivel) => NIVEIS.findIndex((n) => n.id === x.nivel);
     const atual = Math.max(...com.map(ordem));
-    const faltam = d.filter((x) => x.total > 0 && x.feitas < MIN_FEEDBACK);
+    const faltam = d.filter((x) => x.feitas < Math.min(MIN_FEEDBACK, x.total));   // nível de 1 ou 2 questões já feitas não falta
     const acima = faltam.find((x) => ordem(x) > atual);
     if (acima) return `Bom desempenho no nível atual. Avance para o nível ${nomeNivel(acima.nivel).toLowerCase()}.`;
     if (faltam.length) return `Bom desempenho no nível atual. Faça também as do nível ${nomeNivel(faltam[0].nivel).toLowerCase()}, que ainda têm poucas respostas suas.`;

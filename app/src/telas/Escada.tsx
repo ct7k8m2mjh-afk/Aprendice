@@ -119,7 +119,7 @@ export function Escada() {
       <div className="escada-acao folha" data-gt-livre={cel ? '' : undefined}>
         <div style={{ flex: 1 }}>
           <b>Treine sua evolução</b>
-          <p className="fraco" style={{ fontSize: 14, margin: '2px 0 8px' }}>Do básico ao avançado: você identifica em que nível tem mais dificuldade.</p>
+          <p className="fraco" style={{ fontSize: 14, margin: '2px 0 8px' }}>Do mais fácil ao mais difícil: você identifica em que nível tem mais dificuldade.</p>
           <span className="num fraco" style={{ fontSize: 14 }}>{p.feitas} de {p.total} feitas · {plural(p.certas, 'certa', 'certas')}</span>
           <Barra valor={p.feitas / p.total} rotulo="Progresso no conteúdo" />
         </div>

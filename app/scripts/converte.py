@@ -74,7 +74,35 @@ FIGURAS_REDESENHADAS = os.path.join(APP, 'conteudo-fonte', 'figuras-redesenhadas
 def figuras_corrigidas(m, mod, lst):
     for pasta in (FIGURAS_CORRIGIDAS, FIGURAS_REDESENHADAS):
         lst = _aplica_figuras(pasta, m, mod, lst)
-    return lst
+    return [dict(x, u=sem_faceta_solta(x['u'])) for x in lst] if (m, mod) == ('mat', 'M11') else lst
+
+
+# Varredura de 22/12/2026: cilindro, cone, esfera e tronco são feitos de facetas coladas, do claro ao escuro. Na original, algumas
+# perderam o tom: ficaram na cor pura da matéria (#3F51D6: quadradinhos escuros soltos) ou no cinza-claro (#C9CEEA: a sombra vira um
+# buraco serrilhado). A primeira toma a cor da faceta anterior; a segunda, o tom mais escuro da própria figura.
+FACETA = re.compile(r'(<path\b[^>]*?\bstroke=")(#[0-9A-Fa-f]{6})("\s+stroke-width="0\.[78]"[^>]*?\bfill=")(#[0-9A-Fa-f]{6})(")')
+
+
+def sem_faceta_solta(u):
+    pre = 'data:image/svg+xml;base64,'
+    if not u.startswith(pre):
+        return u
+    svg = base64.b64decode(u[len(pre):]).decode('utf-8')
+    tons = [f[3] for f in FACETA.findall(svg) if f[1] == f[3] == f[3].lower()]
+    if len(tons) < 10:
+        return u
+    sombra = min(tons, key=lambda c: sum(int(c[i:i + 2], 16) * k for i, k in ((1, .3), (3, .59), (5, .11))))
+    antes = [tons[0]]
+
+    def troca(a):
+        if a[2] == a[4] and a[2] in ('#3F51D6', '#C9CEEA'):
+            cor = sombra if a[2] == '#C9CEEA' else antes[0]
+            return a[1] + cor + a[3] + cor + a[5]
+        if a[2] == a[4]:
+            antes[0] = a[2]
+        return a[0]
+    novo = FACETA.sub(troca, svg)
+    return u if novo == svg else pre + base64.b64encode(novo.encode('utf-8')).decode('ascii')
 
 
 def _aplica_figuras(pasta, m, mod, lst):

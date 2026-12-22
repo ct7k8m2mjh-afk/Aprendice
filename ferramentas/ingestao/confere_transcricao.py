@@ -10,7 +10,10 @@ Rodar depois de incluir prova nova. Nasceu da varredura de 22/12/2026, que achou
   referência primeira linha da referência à esquerda e o resto à direita;
   comando    comando da questão grudado no fim da referência;
   número     número de página ou da questão solto no texto;
-  potência   "3·108 m/s" no lugar de 3·10⁸ m/s, "log2 x".
+  potência   "3·108 m/s" no lugar de 3·10⁸ m/s, "log2 x";
+  marca      ** ou ~~ sem par no parágrafo (o negrito do comando ficou no fim da referência);
+  código     algarismos colados num colchete ou repetidos ("200320032003[vivos"): código de espaço gravado como número.
+As alternativas passam pelas regras de número, potência, marca e código.
 """
 import glob
 import json
@@ -34,6 +37,22 @@ def verso(t):
     return len(linhas) >= 2 and linhas[len(linhas) // 2] < 56
 
 
+def do_trecho(onde, t, cru):
+    """o que vale para qualquer pedaço de texto, do enunciado ou das alternativas"""
+    saida = []
+    if re.fullmatch(r'\d{1,3}\.?|\d{1,3} ?/ ?\d{1,3}', t) and onde.startswith('parágrafo') or re.search(r'(?:^|\n)\d{1,3} / \d{1,3}$', t):
+        saida.append(('número', f'{onde}: {t[-40:]}'))
+    if re.search(r'[·×]\s?10[–−-]?\d{1,2}(?![\d,.%])|\blog\d', t):
+        saida.append(('potência', re.search(r'.{0,20}(?:[·×]\s?10[–−-]?\d{1,2}|\blog\d).{0,15}', t).group(0)))
+    for m in ('**', '~~'):
+        if cru.count(m) % 2:
+            saida.append(('marca', f'{onde}: {cru[:30]} … {cru[-30:]}'))
+    m = re.search(r'\d{3,}\[[^\d\]].{0,20}|(\d{4})\1{1,}(?!\d).{0,20}', t)
+    if m and 'http' not in t[max(0, m.start() - 200):m.end()]:
+        saida.append(('código', f'{onde}: {m.group(0)}'))
+    return saida
+
+
 def suspeitas(q):
     ps = [(p.get('a'), limpo(p['t']), p['t']) for p in q['transcricao']['enun']]
     saida = []
@@ -42,10 +61,7 @@ def suspeitas(q):
             saida.append(('buraco', ps[i - 1][1][-40:] + ' ¶ ' + t[:30]))
         if re.search(r'(?<=[a-zà-ú]) \.(?=\s|$)|(?<=[a-zà-ú])  +(?=[a-zà-ú,])', t):
             saida.append(('buraco', re.search(r'.{0,40}(?: \.(?=\s|$)|  +(?=[a-zà-ú,])).{0,20}', t).group(0)))
-        if re.fullmatch(r'\d{1,3}\.?|\d{1,3} ?/ ?\d{1,3}', t):
-            saida.append(('número', f'parágrafo {i}: {t}'))
-        if re.search(r'[·×]\s?10[–−-]?\d{1,2}(?![\d,.%])|\blog\d', t):
-            saida.append(('potência', re.search(r'.{0,20}(?:[·×]\s?10[–−-]?\d{1,2}|\blog\d).{0,15}', t).group(0)))
+        saida += do_trecho(f'parágrafo {i}', t, cru)
         m = re.search(r'(?:[Aa]daptad[oa]\.?\)?\.?|\d{4}\)?\.?)\s+((?:[A-ZÀ-Ú][a-zà-ú]*|É) [a-zà-ú][^\n]{28,})$', t.split('\n')[-1])
         if m and (a == 'd' or 'Disponível' in t or 'Acesso em' in t) and not re.search(r'Disponível|Acess|https?|São Paulo|Rio de|\bIn:|Editora|Tradu|\d{4}\.?\)?$', m.group(1)):
             saida.append(('comando', m.group(1)[:60]))
@@ -57,10 +73,13 @@ def suspeitas(q):
         if a == 'e' and b == 'e' and len(ult) >= 38 and not FIM.search(t) and not ITEM.match(u) and not verso(cru) and not verso(ps[i + 1][2]) \
                 and (re.match(r'[a-zà-ú(]', u) or LIGA.search(t)):
             saida.append(('frase', ult[-40:] + ' ¶ ' + u[:30]))
-        if a == 'e' and b == 'd' and not FIM.search(t) and (aberto or re.match(r'[a-zà-ú]', u)):
+        if a == 'e' and t.startswith('(') and t.count('(') > t.count(')') and len(t) > 12 or \
+                a in 'ec' and b == 'd' and (aberto or not FIM.search(t) and re.match(r'[a-zà-ú]', u)):
             saida.append(('referência', ult[-40:] + ' ¶ ' + u[:30]))
         if a == 'd' and t.startswith('(') and t.count('(') > t.count(')'):
             saida.append(('referência', ult[-40:] + ' ¶ ' + u[:30]))
+    for letra, cru in (q['transcricao'].get('alts') or {}).items():
+        saida += do_trecho(f'alternativa {letra}', limpo(cru), cru)
     return saida
 
 

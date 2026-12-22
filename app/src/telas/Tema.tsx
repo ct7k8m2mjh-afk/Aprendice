@@ -116,6 +116,37 @@ const FIGURA_DO_CARTAO: Record<string, string> = {
   'Função modular deslocada f(x) = |x − 2| − 1': 'Módulo',
   'Soma 1 + 2 + … + 10 = 55 como metade de um retângulo 10 × 11': 'Soma da PA',
   'Crescimento exponencial: N(t) = 1000·2^(t/20)': 'Função exponencial',
+  // devolução da coordenação (22/12/2026): figuras do próprio assunto do cartão que a regra das palavras deixava de fora
+  'Escala de pH com exemplos': 'pH e pOH',
+  'CFC-12 (diclorodifluorometano)': 'Camada de ozônio',
+  'Cone circular reto: raio r, altura h e geratriz g': 'Pirâmides e cones',
+  'Paralelepípedo retângulo: dimensões a, b, c e diagonal d': 'Prismas',
+  'Conversão de 13 para a base 2 por divisões sucessivas': 'Bases e algoritmos',
+  'Curva normal: 68,27% a ±1σ, 95,45% a ±2σ, 99,73% a ±3σ': 'Desvio padrão',
+  'Plano de Argand-Gauss: z = 3 + 4i, módulo 5 e argumento θ': 'Números complexos',
+  'Célula animal (eucarionte) com organelas rotuladas': 'Comparação entre células',
+  'Principais hormônios humanos: glândula, hormônio e efeito': 'Tireoide, adrenais e cálcio',
+  'Ciclo do HIV (retrovírus) no linfócito T CD4': 'Infecções sexualmente transmissíveis',
+  'Verminoses: agente e via de entrada': 'Nematoides parasitas',
+  'Sistema digestório: tubo digestório e glândulas anexas (esquema frontal)': 'Digestão química',
+  'Vilosidade intestinal: capilares, vaso quilífero e microvilosidades': 'Absorção, fígado e pâncreas',
+  'Sistema urinário: rins, ureteres, bexiga e uretra': 'Néfron e formação da urina',
+  'Néfron: filtração, reabsorção, secreção; ação do ADH e da aldosterona': 'Néfron e formação da urina',
+  'Rim': 'ADH e aldosterona',
+  'Sistemas reprodutores feminino e masculino (esquema)': 'Ciclo menstrual',
+  'Relações ecológicas: efeitos (+, −, 0) e exemplos': 'Relações harmônicas',
+  'Resposta imune primária × secundária (memória imunológica)': 'Saneamento e vacinação',
+  'Bacteriófago: ciclo lítico e ciclo lisogênico': 'Vírus',
+  'Cladograma dos vertebrados com novidades evolutivas': 'Vertebrados',
+  'Cinco reinos, hierarquia taxonômica e nomenclatura binomial': 'Classificação e cladogramas',
+  'Ácido fosforoso (H₃PO₃): diácido': 'Nome dos ácidos',
+  'Gráfico de f(x) = sen x': 'Funções trigonométricas',
+  'Média, mediana e moda num gráfico de frequências': 'Média aritmética',
+  'Estrutura do texto dissertativo-argumentativo (4 parágrafos)': 'Tipos de argumento',
+  'Gêneros jornalísticos, pirâmide invertida e gêneros multimodais': 'Notícia',
+  'Análise sintática de uma oração em árvore (sujeito, predicado, complementos, adjuntos)': 'Sujeito simples, composto e oculto',
+  'Termos essenciais, integrantes e acessórios da oração': 'Complemento nominal × adjunto',
+  'Linha do tempo das escolas literárias (Trovadorismo ao Contemporâneo), proporcional': 'Barroco',
 };
 
 /** Figuras de cada cartão: até 2 do conteúdo dele, e cada figura uma vez só no tema (revisão de 19/11/2026, item 9:
@@ -130,11 +161,15 @@ export function figurasPorCartao(cartoes: Pick<CartaoTeoria, 'sub' | 'titulo' | 
   const pares = unicas.flatMap((f, k) => {
     const l = cartoes.map((_, i) => i).filter((i) => f.subs.includes(cartoes[i].sub)).map((i) => ({ k, i, n: nota(f, i) }));
     const topo = Math.max(...l.map((x) => x.n));
-    // o cartão que mais fala dela; outro cartão do conteúdo só se o título também tratar dela; sem outro cartão, é dele
-    return l.length === 1 ? l : l.filter((x) => x.n > 0 && (x.n === topo || x.n >= 4));
+    // primeiro o cartão que mais fala dela (ou outro que a tenha no título); sem outro cartão, é dele
+    return l.map((x) => ({ ...x, certo: l.length === 1 || (x.n > 0 && (x.n === topo || x.n >= 4)) }));
   }).sort((x, y) => y.n - x.n || x.k - y.k || x.i - y.i);
   const out: number[][] = cartoes.map(() => []), usadas = new Set<number>();
-  for (const { k, i } of pares) if (!usadas.has(k) && out[i].length < 2) { usadas.add(k); out[i].push(k); }
+  const poe = ({ k, i }: { k: number; i: number }) => { if (!usadas.has(k) && out[i].length < 2) { usadas.add(k); out[i].push(k); } };
+  pares.filter((x) => x.certo).forEach(poe);
+  // depois, a que ficou de fora entra numa vaga de cartão que também fala dela. Sem palavra em comum, não entra: seria a
+  // figura no cartão errado
+  pares.filter((x) => x.n > 0).forEach(poe);
   return out.map((l) => l.sort((x, y) => x - y).map((k) => unicas[k]));
 }
 

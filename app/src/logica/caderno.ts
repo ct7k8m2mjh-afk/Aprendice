@@ -16,6 +16,10 @@ const palavras = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.tes
 export function pontosDaFrase(linha: string): string[] {
   const out: string[] = [];
   let ini = 0, prof = 0;
+  // numa lista de "nome: valor", ou todos os valores vão para a linha de baixo ou nenhum: "quantitativa (anos 1950): modelos;"
+  // numa linha só e "crítica (anos 1970):" partido em duas pareciam coisas diferentes (22/12/2026)
+  const lista = linha.split(/;\s/).map((x) => x.split(/:\s/)).filter((x) => x.length === 2 && palavras(x[0]) >= 3);
+  const valorCurto = lista.length > 1 && lista.some((x) => palavras(x[1]) < 3);
   const corta = (fim: number, prox: number) => {
     const a = linha.slice(ini, fim).trim();
     if (a) out.push(a);
@@ -29,7 +33,7 @@ export function pontosDaFrase(linha: string): string[] {
     const resto = linha.slice(i + 1);
     const antes = linha.slice(ini, i);
     if (c === ';' && /^\s/.test(resto) && palavras(resto) >= 2) corta(i + 1, i + 1);
-    else if (c === ':' && /^\s/.test(resto) && palavras(antes) >= 3 && palavras(resto) >= 3 && palavras(resto.split(';')[0]) >= 3) corta(i + 1, i + 1);
+    else if (c === ':' && !valorCurto && /^\s/.test(resto) && palavras(antes) >= 3 && palavras(resto) >= 3 && palavras(resto.split(';')[0]) >= 3) corta(i + 1, i + 1);
     else if ((c === '→' || c === '⇒') && /\s$/.test(antes) && palavras(antes) >= 4 && palavras(resto) >= 1 && !/[→⇒]/.test(linha.slice(ini, i) + resto)) corta(i, i);
   }
   corta(linha.length, linha.length);

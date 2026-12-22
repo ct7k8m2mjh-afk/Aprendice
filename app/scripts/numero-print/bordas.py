@@ -3,6 +3,7 @@
 
     python3 app/scripts/numero-print/bordas.py app 0/4 parte0.json      (0/4 a 3/4; dá para rodar duas partes ao mesmo tempo)
     python3 app/scripts/numero-print/bordas.py app --junta parte0.json parte1.json ...
+    python3 app/scripts/numero-print/bordas.py app --junta      (só aplica o acertos.json, prints conferidos a olho)
 
 - topo: traço que ficou embaixo do cabeçalho com o número -> o corte (`cw`, `ch`) desce até passar dele; onde havia só a
   tampa do número (`m`), o corte toma o lugar dela;
@@ -11,7 +12,7 @@
   o traço não vai de cima a baixo, [largura, começo, fim], os dois últimos em fração da altura.
 
 Só conta traço fino e solto no branco. Moldura, tabela e figura da questão ficam (o traço delas encosta no conteúdo).
-Rodar depois de `cabecalho.py --junta`, quando entrar prova nova. O site esconde o pedaço (`ImgPrint`); a imagem não muda.
+Rodar depois de `cabecalho.py --junta`, quando entrar prova nova, e conferir com `confere_escondido.py`. O site esconde o pedaço (`ImgPrint`); a imagem não muda.
 """
 import glob
 import json
@@ -61,14 +62,14 @@ def emoldura(t, y, desce):
     return False
 
 
-def topo(t, sem_caixa, inteiro, claro, y0):
+def topo(t, sem_caixa, inteiro, claro, y0, uel=False):
     """linha em que o corte do topo deve parar, ou None. `t`: sem o número; `sem_caixa`: sem o número e sem a caixinha em
     volta dele; `inteiro`: o print como é; `claro`: idem, com o traço claro (para reconhecer moldura)"""
     achado = None
-    # o lado de baixo da caixinha do número, que o corte antigo deixou (UEL)
+    # o lado de baixo da caixinha do número, que o corte antigo deixou (só na UEL: nas outras provas é o alto de um quadro)
     n = t[y0:y0 + 8].sum(1)
     risco = [y for y in range(6) if n[y] >= .07 * t.shape[1] and corrida(t[y0 + y]) * t.shape[1] > .97 * n[y]]
-    if risco and risco[-1] - risco[0] <= 2 and n[risco[-1] + 1] < .3 * n[risco[-1]]:
+    if uel and risco and risco[-1] - risco[0] <= 2 and n[risco[-1] + 1] < .3 * n[risco[-1]]:
         y0 = achado = y0 + risco[-1] + 1
     for _ in range(3):
         b = bandas(sem_caixa[y0:y0 + 150].mean(1), .004)
@@ -157,7 +158,13 @@ def lado(t):
         else:
             grupos.append([])
     linha = max(grupos, key=len)
-    return (b + 2, linha[0], linha[-1] + 1) if linha else None
+    if not linha:
+        return None
+    # as duas pontas encostam em linha deitada: é o lado de um quadro da questão, não o risco da página
+    ponta = lambda y: max(corrida(r[a:]) for r in t[max(0, y - 6):y + 7]) > .5
+    if linha[0] > 8 and linha[-1] < alt - 9 and ponta(linha[0]) and ponta(linha[-1]):
+        return None
+    return b + 2, linha[0], linha[-1] + 1
 
 
 def folha(t, y0, fim):
@@ -204,7 +211,7 @@ def mede(arq, v):
         sem_caixa = t.copy()
         sem_caixa[max(0, int(y0 * alt) - 16):int(y1 * alt) + 16, max(0, int(x0 * larg) - 40):int(x1 * larg) + 60] = False
     y = int(round(v.get('cw', 0) * larg))
-    corte = topo(t, sem_caixa, inteiro, claro, y)
+    corte = topo(t, sem_caixa, inteiro, claro, y, '/uel-' in arq)
     if not corte and 'm' in v and '/enem-2020' in arq:      # "enem2020enem2020" até a margem, ao lado do número
         b = bandas(t[:90].mean(1), .004)
         if len(b) > 1 and b[0][0] <= 6 and b[0][1] - b[0][0] <= 22 and b[1][0] - b[0][1] >= 3:
@@ -243,16 +250,20 @@ def main():
             json.dump(achados, f)
         print(len(achados), 'print(s) com traço na beira')
         return
-    for v in mapa.values():
-        for c in ('pw', 'ph', 'e', 'd'):
-            v.pop(c, None)
+    if sys.argv[3:]:      # sem partes (`--junta` sozinho): só aplica o acertos.json
+        for v in mapa.values():
+            for c in ('pw', 'ph', 'e', 'd'):
+                v.pop(c, None)
     for parte in sys.argv[3:]:
         with open(parte, encoding='utf-8') as f:
             for k, v in json.load(f).items():
                 atual = mapa.setdefault(k, {})
                 atual.update(v)
-                if 'cw' in v and 'm' in atual and atual['m'][3] <= v['ch'] + .01:      # o corte já leva o número embora
+                if 'cw' in v and 'm' in atual and atual['m'][3] <= v['ch']:      # o corte já leva o número inteiro embora
                     atual.pop('m', None), atual.pop('f', None)
+    # prints conferidos a olho: o valor final deles vence o programa (null = nada a esconder)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'acertos.json'), encoding='utf-8') as f:
+        mapa.update(json.load(f))
     mapa = {k: mapa[k] for k in sorted(mapa) if mapa[k]}
     with open(destino, 'w', encoding='utf-8') as f:
         f.write(json.dumps(mapa, ensure_ascii=False, separators=(',', ':')) + ('\n' if bruto.endswith('\n') else ''))

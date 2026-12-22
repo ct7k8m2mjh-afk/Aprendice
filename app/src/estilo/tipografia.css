@@ -232,11 +232,12 @@ ul.caderno > li.texto .fm-prosa .fm-linha { padding: 0; }
    "Precisa diferenciar o formato da escrita quando provém de fórmulas do texto anterior ou a seguir." A conta vem marcada
    (.mt, ui/Fracao.tsx: comContasMarcadas) na letra à mão do caderno, na tinta do caderno, e não quebra no meio. */
 .mt { white-space: nowrap; font-family: var(--mao); font-weight: 600; font-size: 1.3em; line-height: 0; letter-spacing: 0; color: var(--cad-tinta); padding: 0 .12em 0 .06em; }
-/* conta comprida ("4 · 25 000 000 cm = 100 000 000 cm = 1 000 km") pode passar para a linha de baixo, só nos espaços (22/12/2026) */
+/* conta comprida ("4 · 25 000 000 cm = 100 000 000 cm = 1 000 km") pode passar para a linha de baixo, só antes de "=", "≈" ou seta (22/12/2026) */
 .mt-longa { white-space: normal; line-height: 1.15; }
+.mt-longa .mt-p { white-space: nowrap; }
 .mt .frac { font-size: .82em; }
-.mt-frac { padding-right: 0; }
-.mt-frac > .frac:last-child { margin-right: 0; } /* a pontuação encosta na fração, sem parecer um espaço (22/12/2026) */
+.mt.cola { padding-right: 0; }
+.mt.cola > .frac:last-child, .mt.cola > .mt-p:last-child > .frac:last-child { margin-right: 0; } /* a pontuação encosta na conta, sem parecer um espaço (22/12/2026) */
 
 /* ===================== índice e expoente claramente menores que a letra (dono, 27/11/2026) =====================
    "O caractere que será substituído por algum valor deve ser maior que o caractere que é usado embaixo dele como sigla."

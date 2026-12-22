@@ -8,32 +8,58 @@
  *   o botão dessas questões muda a tela e espera a resposta do dono (proposta "ver-em-texto-certo", 22/12/2026).
  */
 const LETRA = 'a-zà-öø-ÿ';
-/** o hífen é da palavra, não da quebra: verbo + pronome e compostos comuns nas provas (medido nos 26 mil textos do banco) */
-const PRONOME = /^(se|me|lhes?|l[oa]s?|que|graduação|chave|american[oa]s?|brasileir[oa]s?|estar|sucedid[oa]s?|direita|esquerda|oeste|leste|feira|prima)$/;
-const PREFIXO = /^(.|pós|pré|bem|mal|norte|sul|centro|afro|anti|recém|latino|ibero|luso|anglo|franco|greco|judaico|vice|meia|meio|mato|grã|grão|micro|não|sócio|social|econômico|político|histórico|primeir[oa]|segund[oa]|terç[ao]|quart[ao]|quinta|sexta|guarda|porta|beija|cana|matérias?|cidades|palavra|água|obra|alto|baixo|ácido)$/;
-const EX = /^(presidente|ministr|governador|prefeit|alun|marido|mulher|colônia|escrav|combatente|diretor|jogador|funcionári)/;
+/** O hífen é da palavra, não da quebra de linha: verbo + pronome e compostos. Na dúvida não junta: fica como está na prova.
+ *  As listas saíram da leitura de todas as 26 mil quebras do banco (scripts/confere-ver-em-texto.ts mostra o que elas não cobrem). */
+const PRONOME = /^(se|me|lhes?|l[oa]s?|[oa]s?|que|graduação|chave|american[oa]s?|brasileir[oa]s?|estar|sucedid[oa]s?|direita|esquerda|oeste|leste|feira|prima)$/;
+const PREFIXO = /^(.|pós|pré|pró|bem|mal|norte|sul|centro|afro|anti|recém|latino|ibero|luso|anglo|franco|greco|judaico|vice|meia|meio|mato|grã|grão|micro|não|sócio|social|econômico|político|histórico|étnico|técnico|científico|artístico|físico|mítico|lírico|simbólico|linguístico|teórico|socrático|democrático|agrário|urbano|côncavo|arbóreo|alcalinos?|estados?|países|células?|cromátides|carbono|eu|íon|primeir[oa]|segund[oa]|terç[ao]|quart[ao]|quinta|sexta|guarda|porta|beija|cana|matérias?|cidades|palavra|água|obra|alto|baixo|ácido)$/;
+const EX = /^(presidente|ministr|governador|prefeit|alun|marido|mulher|colônia|escrav|combatente|diretor|jogador|funcionári|mágico|namorad|tenentista)/;
+const COMPOSTO = new RegExp('^(?:' + [
+  'amarel[oa]-(?:alaranjad|clar|escur)', 'marrom-(?:clar|escur)', 'verdes?-(?:clar|escur)', 'claro-escuro', 'ar-condicionado', 'ação-reação', 'aldeído-cetona', 'americano-', 'auto-obs', 'autora?-personagem',
+  'narrador(?:a|es)?-(?:personage|protagonist)', 'baixos-relevos', 'bate-fundos', 'cartões-postais', 'casa-camisa', 'cirúrgicas-perf', 'cobra-verde', 'compreensão-', 'conceitos-mestres', 'conselheiro-mor',
+  'contra-(?:arg|ele)', 'creatina-fosfato', 'crônicas-', 'custo-benefício', 'córnea-', 'dipolo-dipolo', 'espaço-t', 'extra-ama', 'formas-objetos', 'fruto-tec', 'galinhas-verdes', 'galináceos-', 'gama-amino', 'gatos-pingados',
+  'gavião-carr', 'geo-história', 'gesto-visual', 'glicólico-', 'hidróxi-', 'hipotálamo-', 'indo-austr', 'inseto-inseto', 'inter-(?:regiona|agência)', 'inverno-verão', 'know-how', 'lesa-humanidade', 'leste-', 'licença-', 'livre-(?:arbítrio|docência)',
+  'lobo-', 'longas?-metrage', 'lulas?-gigante', 'magmático-', 'mais-trabalho', 'maneiro-pau', 'mapas?-múndi', 'marca-passo', 'maré-vermelha', 'massa-mola', 'meias-', 'meta-análise', 'metóxi-', 'mil-réis', 'mosca-branca', 'mão-cheia', 'nabo-', 'nacional-soc',
+  'norma-padrão', 'núcleo-', 'objeto-arte', 'onda-partícula', 'para-subst', 'pau-cravo', 'plano-conv', 'pombo-pass', 'prontos?-socorro', 'quebra-cabeça', 'raposas-', 'representativo-', 'rodas?-gigante', 'rã-touro', 'sapo-tan', 'sobre-exp',
+  'sociais-virt', 'ses-membros', 'stico-', 'sociedade-natureza', 'solução-padrão', 'supra-', 'tanto-tanto', 'terc-', 'terceiro-', 'toca-discos', 'tsé-', 'ultra-nac', 'vaga-lume', 'vale-transp', 'varicela-', 'velame-', 'vestes-', 'vida-morte', 'vira-lata', 'zum-zum',
+].join('|') + ')');
+/** pronome que também é fim de palavra ("me-nos", "independentemen-te"): só depois de verbo ("baseando-nos", "abandonou-te") */
+const VERBO_PRONOME = /(?:(?:ndo|ou|mo|ete)-nos|(?:ndo|ou|ei|igo)-te|(?:am|em)-n[oa]s?)$/;
 const ENDERECO = /https?:|www\.|\.(com|org|gov|net|html?)\b/i;
+/** pedaço de endereço da internet ou de composto comprido, sem "http" na mesma linha ("noticias/queimadas-na-" + "amazonia-…") */
+const emEndereco = (fim: string, comeco: string) => /[/_\d]|\.\S/.test(fim) || /[-/_\d]|\.[^\s)"”]/.test(comeco);
+
+/** Numeração das linhas do texto, na margem (5, 10, 15… de três em três ou uma a uma): sai. Tabela, eixo de gráfico e
+ *  qualquer outra fila de números ficam: são dado da questão. Só nas matérias de leitura e só com a conta certinha. */
+function semNumeracao(t: string, materia?: string): string {
+  if (!/^(por|ing|fs)$/.test(materia || '')) return t;
+  return t.replace(/(?:^\d{1,3}\n+){4,}/gm, (b) => {
+    const n = b.trim().split(/\n+/).map(Number), l = n[0] === 1 && n[1] === 5 ? n.slice(1) : n, passo = l[1] - l[0];
+    const seguida = l.every((v, i) => i === 0 || v - l[i - 1] === passo);
+    return seguida && ((passo === 5 && l[0] % 5 === 0 && l[0] > 0 && l.length >= 4) || (passo === 3 && l[0] % 3 === 0 && l[0] > 0 && l.length >= 5) || (passo === 1 && l.length >= 10)) ? '' : b;
+  });
+}
+
+/** a frase de cima pede um número ("responda às questões 13 e" / "14.", "para responder a QUESTÃO" / "21."): ele fica */
+const PEDE_NUMERO = /(?:^|[\s(])(?:e|a|ao|à|às|and|to|de|n[º°o]\.?|quest(?:ão|ões|oes|ao)|questions?|itens|item|textos?)$/i;
 
 export function textoDoPrint(bruto: string, { numero, comNumero = false, materia }: { numero?: string | number; comNumero?: boolean; materia?: string } = {}): string {
   let t = bruto.replace(/\r/g, '').replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   t = t.replace(/^.*?([A-Z]{3,}\s?\d{4})(?:\s?\1){2,}.*$/gm, '').trim();   // marca d'água da página
-  t = t.replace(/(?:^\d{1,3}\n+){3,}/gm, '')                                      // numeração das linhas do texto, na margem
-    .replace(/(^|[^-\wà-ÿ])([a-zà-ÿ]*f[il]) (?=[a-zà-ÿ]{2})/gi, (m, a: string, b: string) => (/^wifi$/i.test(b) ? m : a + b))   // "confi ssão"
+  t = semNumeracao(t, materia)
+    .replace(/(^|[^-\wà-ÿ])([a-zà-ÿ]*f[il]) (?=[a-zà-ÿ]{2})/gi, (m, a: string, b: string) => (/^(?:wifi|bfi|safi|molefi|sci-?fi|hi-?fi)$/i.test(b) ? m : a + b))   // "confi ssão"
     .replace(/(?<!\bm)([aiu]çã) o(?![a-zà-ÿ])/g, '$1o');                           // "consolidaçã o"
-  if (!comNumero) {
-    t = t.replace(/^quest[ãa]o\s*(?:n[º°o]\.?)?\s*0*\d{1,3}\s*[.:)–-]?$\n?/gim, '');
-    const n = Number(String(numero ?? '').match(/\d+/)?.[0]) || 0;
-    if (n) t = t.replace(new RegExp(`^(?:quest[ãa]o\\s*(?:n[º°o]\\.?)?\\s*)?0*${n}\\s*(?:[.)–:-](?=\\s|["“(A-ZÀ-Ú])|(?=\\n))\\s*`, 'im'), (m, onde: number) => (onde < 200 ? '' : m));
-    t = t.replace(/^quest[ãa]o\s*(?:n[º°o]\.?)?\s*0*\d{1,3}\s*[.:)–-]?\s+/i, '').replace(/^\d{1,3}\s?(?:[.)–-]\s+(?=["“(A-ZÀ-Ú])|\n)/, '').trim();
-  }
+  if (!comNumero) t = semNumeroDaQuestao(t, Number(String(numero ?? '').match(/\d+/)?.[0]) || 0);
   const verso = materia === 'por' || materia === 'ing', minimo = verso ? 60 : 30;
   const ls = t.split('\n');
   let out = ls[0] || '';
   for (let i = 1; i < ls.length; i++) {
     const a = ls[i - 1], b = ls[i];
-    const partida = a.match(new RegExp(`(?:^|[^${LETRA}])([${LETRA}]+)-$`, 'i')), resto = b.match(new RegExp(`^([${LETRA}]+)`));
-    if (partida && resto && materia !== 'ing' && !ENDERECO.test(a) && !ENDERECO.test(b)
-      && !PRONOME.test(resto[1]) && !PREFIXO.test(partida[1].toLowerCase()) && !(/^ex$/i.test(partida[1]) && EX.test(resto[1]))) { out = out.slice(0, -1) + b; continue; }
+    // o pedaço que já tem hífen antes ("mestre-de-", "técnico-científico-") ou que está num endereço não junta
+    const partida = a.match(new RegExp(`(?:^|[^-${LETRA}])([${LETRA}]+)-$`, 'i')), resto = b.match(new RegExp(`^([${LETRA}]+)`));
+    if (partida && resto && materia !== 'ing' && !ENDERECO.test(a) && !ENDERECO.test(b) && !emEndereco(a.split(' ').pop() || '', b.split(' ')[0])) {
+      const p = partida[1].toLowerCase(), par = p + '-' + resto[1];
+      if (!PRONOME.test(resto[1]) && !PREFIXO.test(p) && !COMPOSTO.test(par) && !VERBO_PRONOME.test(par) && !(p === 'ex' && EX.test(resto[1]))) { out = out.slice(0, -1) + b; continue; }
+    }
     // letra da alternativa sozinha na linha: "(A)" e, embaixo, o texto dela
     if (/^\(?[A-Ea-e]\s?[).]( \()?$/.test(a) && b && !/^\(?[A-Ea-e]\s?[).]/.test(b)) { out += ' ' + b; ls[i] = b === '(' ? a + ' (' : b; continue; }
     // linha justificada que o PDF entregou uma palavra por vez
@@ -42,6 +68,35 @@ export function textoDoPrint(bruto: string, { numero, comNumero = false, materia
     out += (segue ? ' ' : '\n') + b;
   }
   return out;
+}
+
+/** O número da questão some fora do simulado da prova inteira (dono, 07/12/2026). Tira só o que é número de questão: a linha
+ *  "QUESTÃO 12", o "12." ou "12)" que abre o texto e, quando ele não abre (texto de apoio antes), o número igual ao da questão
+ *  no começo de uma linha seguida de frase. Dado do enunciado igual ao número ("raio / 7.") fica. */
+export function semNumeroDaQuestao(texto: string, n: number): string {
+  // "questão" em qualquer caixa, mas a frase que vem depois do número tem de começar com maiúscula, aspas ou parêntese
+  const QUESTAO = '[Qq][Uu][Ee][Ss][Tt][ÃãAaIi][Oo][Nn]?\\s*(?:[Nn][º°o]\\.?)?\\s*', FRASE = '["“‘(\\[A-ZÀ-Ú]';
+  const pedido = (t: string, onde: number) => PEDE_NUMERO.test(t.slice(0, onde).trimEnd());
+  let t = texto, tirou = false;
+  t = t.replace(new RegExp(`^(?:${QUESTAO}\\d{1,3}|\\d{1,3}ª ${QUESTAO.replace(/\\s\*$/, '')})[ ]*[.:)–-]?[ ]*$\\n?`, 'gm'), (m, onde: number, tudo: string) => {
+    if (pedido(tudo, onde)) return m;
+    tirou = true; return '';
+  });
+  if (n) {
+    t = t.replace(new RegExp(`^0*${n}[ ]*(?:[.)–:-](?=\\s|${FRASE})\\s*|\\n\\s*(?=(?:[–—-][ ]?)?${FRASE}))`, 'm'), (m, onde: number, tudo: string) => {
+      if (onde && (tirou || onde >= 200 || pedido(tudo, onde))) return m;
+      tirou = true; return '';
+    });
+    // "Questão 20. No contexto…", no começo ou depois do texto de apoio
+    t = t.replace(new RegExp(`^${QUESTAO}0*${n}[ ]*[.:)–-]\\s+(?=${FRASE})`, 'gm'), (m, onde: number, tudo: string) => {
+      if (pedido(tudo, onde)) return m;
+      tirou = true; return '';
+    });
+  }
+  t = t.replace(new RegExp(`^${QUESTAO}\\d{1,3}[ ]*[.:)–-]?\\s+`), () => { tirou = true; return ''; });
+  // provas em que a numeração recomeça: outro número abre o texto. Se ele abre uma lista ("1 –", "2 –"), fica
+  if (!tirou) t = t.replace(new RegExp(`^(\\d{1,3})(?:[ ]?[.)–-]\\s+|\\n\\s*)(?=${FRASE})`), (m, k: string) => (new RegExp(`^0*${+k + 1}\\s?[.)–-]\\s`, 'm').test(t) ? m : ''));
+  return t.trim();
 }
 
 /** O texto do PDF perdeu alguma coisa que só o print mostra (fração, potência, índice, símbolo, letra de figura)? */

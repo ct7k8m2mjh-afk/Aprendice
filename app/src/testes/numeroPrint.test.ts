@@ -49,6 +49,43 @@ describe('"Ver em texto" embaixo do print (varredura de 22/12/2026)', () => {
     const p = 'Cai a cinta a Vênus bela,\nsem cautela recostada;\ne turbada entre os pesares';
     expect(textoDoPrint(p, { numero: 3, materia: 'por' })).toBe(p);
   });
+  // devolução da coordenação (22/12/2026): a limpeza apagava dado da questão. Exemplos congelados; o banco inteiro se confere
+  // com scripts/confere-ver-em-texto.ts
+  it('tabela e eixo de gráfico ficam; só a numeração das linhas do texto sai', () => {
+    const quadro = 'Gasto calórico (cal/h)\n248\n764\n356\n492\nO dia da semana em que se gasta mais é';
+    expect(textoDoPrint(quadro, { numero: 166, materia: 'mat' })).toBe(quadro);
+    expect(textoDoPrint('Mesada do filho\n120\n700\n400\nNo início do ano', { numero: 167, materia: 'mat' })).toContain('120\n700\n400');
+    expect(textoDoPrint('Altura\n5\n10\n15\n20\n25\nTempo', { numero: 3, materia: 'fis' })).toContain('5\n10\n15\n20\n25');
+    expect(textoDoPrint('Vendas\n12\n47\n30\n8\nAno', { numero: 3, materia: 'por' })).toContain('12\n47\n30\n8');
+    expect(textoDoPrint('TEXTO 1\n1\n5\n10\n15\n20\nThe Oscars', { numero: 3, materia: 'ing' })).toBe('TEXTO 1\nThe Oscars');
+    const linhas = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0')).join('\n');
+    expect(textoDoPrint(`TEXTO\n${linhas}\nEra uma vez`, { numero: 40, materia: 'por' })).toBe('TEXTO\nEra uma vez');
+    expect(textoDoPrint('Observe:\n1\n2\n3\n4\nEra uma vez', { numero: 40, materia: 'por' })).toContain('1\n2\n3\n4');
+  });
+  it('dado do enunciado igual ao número da questão fica', () => {
+    expect(textoDoPrint('Questão 07\nUma circunferência tem centro em O\ne\nraio\n7. Uma segunda circunferência', { numero: 7, materia: 'mat' })).toContain('raio\n7. Uma segunda');
+    expect(textoDoPrint('7\nConsidere o número irracional\n17\n7\nE =', { numero: 17, materia: 'mat' })).toBe('Considere o número irracional\n17\n7\nE =');
+    expect(textoDoPrint('QUESTÃO 28\nSabendo-se que\n18\n,1\n028\n,1', { numero: 28, materia: 'mat' })).toContain('028');
+    expect(textoDoPrint('Disponível em: https://a.com\n14\n– O teu Amigo Pintor foi pro inferno.', { numero: 14, materia: 'por' })).toBe('Disponível em: https://a.com\n– O teu Amigo Pintor foi pro inferno.');
+    expect(textoDoPrint('Eles eram\n1\nconsiderados', { numero: 1, materia: 'por' })).toContain('1');
+    expect(textoDoPrint('Questão 29.\n1 – O Arena conta a história\n2 – História de gente negra', { numero: 29, materia: 'his' })).toBe('1 – O Arena conta a história\n2 – História de gente negra');
+  });
+  it('a instrução não fica pela metade', () => {
+    expect(textoDoPrint('Atente para o post, para responder às questões 13 e\n14.\nAnálise do discurso', { numero: 14, materia: 'por' })).toContain('questões 13 e\n14.');
+    expect(textoDoPrint('Leia a tirinha para responder a QUESTÃO\n21.\nQUESTÃO 21\nConsiderando a tirinha', { numero: 21, materia: 'ing' })).toBe('Leia a tirinha para responder a QUESTÃO\n21.\nConsiderando a tirinha');
+    expect(textoDoPrint('observe a pintura, para responder à\nQUESTÃO 10.\nCessaram os choros.', { numero: 10, materia: 'por' })).toContain('QUESTÃO 10.');
+    expect(textoDoPrint('para responder às questões 20 e 21.\nNhô Augusto falou.\nQuestão 20. No contexto, a palavra', { numero: 20, materia: 'por' })).toBe('para responder às questões 20 e 21.\nNhô Augusto falou.\nNo contexto, a palavra');
+  });
+  it('palavra com hífen de verdade não cola; palavra partida volta a ser uma', () => {
+    const f = (t: string) => textoDoPrint(t, { numero: 1, materia: 'bio' });
+    for (const [a, b] of [['norma', 'padrão'], ['livre', 'arbítrio'], ['eu', 'lírico'], ['célula', 'tronco'], ['mapa', 'múndi'], ['impedindo', 'o'], ['Baseando', 'nos'], ['mestre-de', 'açúcar'], ['dipolo', 'dipolo'], ['científico', 'informacional'], ['solução', 'padrão'], ['íon', 'sódio']]) expect(f(`${a}-\n${b} x`)).toBe(`${a}-\n${b} x`);
+    expect(f('veja em noticias/usinas-nucleares-na-\nucrania.html')).toContain('na-\nucrania');
+    for (const [a, b] of [['me', 'nos'], ['inteira', 'mente'], ['independentemen', 'te'], ['america', 'nos'], ['redu', 'zirá'], ['normali', 'zação'], ['ex', 'clua'], ['técni', 'cos']]) expect(f(`${a}-\n${b} x`)).toBe(`${a}${b} x`);
+    expect(textoDoPrint('A BFI funding e Molefi Kete; a confi ssão', { numero: 1, materia: 'por' })).toBe('A BFI funding e Molefi Kete; a confissão');
+  });
+  it('cabeçalho em inglês ("QUESTION 66") também sai', () => {
+    expect(textoDoPrint('QUESTION 66\nIn which of the following alternatives', { numero: 66, materia: 'ing' })).toBe('In which of the following alternatives');
+  });
   it('texto que perdeu fração ou símbolo não é oferecido', () => {
     expect(textoIncompleto('a probabilidade de que ele escreva com a mão esquerda é\n. O número de alunos', 'mat')).toBe(true);
     expect(textoIncompleto('obtendo 15\n60\n. A partir daí', 'mat')).toBe(true);

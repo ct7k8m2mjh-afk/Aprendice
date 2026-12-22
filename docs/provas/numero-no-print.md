@@ -26,7 +26,16 @@ A 2ª passada só aceitava número igual ao `n` da questão. Continuavam com o n
 1. `python3 app/scripts/numero-print/modelos.py app saida.json` acha o número pelo desenho do cabeçalho de cada prova, sem ler; `modelos.py app --junta saida.json` põe no mapa.
 2. `python3 app/scripts/numero-print/bordas.py app 0/4 parte0.json` (até 3/4; duas partes por vez) acha os traços soltos na beira; `bordas.py app --junta parte0.json …` põe no mapa. Moldura, tabela e figura da questão ficam: o traço delas encosta no conteúdo (IME, UDESC e UERJ trazem a questão ou o texto num quadro: os lados não se mexem). Rodar sempre depois do passo 1.
 3. Conferir como vai aparecer (cortes e tampas aplicados), um print de cada prova pelo menos.
+4. `python3 app/scripts/numero-print/confere_escondido.py app parte0.jsonl 0/4` (até 3/4, ao mesmo tempo) e depois `--resumo parte*.jsonl`: ver "Conferência em todos os prints", abaixo.
 
 Campos novos do mapa: `pw`/`ph` (corte do pé), `e`/`d` (faixa coberta nos lados), todos em fração do print; quando o traço lateral ocupa só parte da altura, `e`/`d` vêm como [largura, começo, fim], para a tampa não cobrir a letra da alternativa na outra parte (URCA). `cw`/`ch` e `m` podem vir juntos.
 
 Resultado: 23.133 prints no mapa (14.111 cortes e 8.942 tampas; 4.080 com traço na beira tratado). Uns 240 prints soltos foram resolvidos um a um. Saíram 6 tampas da UFT que escondiam o número dentro da instrução ("QUESTÕES de 01 a 03"). Conferidos a olho cerca de 2.300 prints. Continuam aparecendo: o número dentro da instrução e o número no meio do print de texto compartilhado (menos UERJ e UNICENTRO, onde ele também some).
+
+## Conferência em todos os prints (22/12/2026)
+A conferência por amostra deixou passar 87 prints com defeito: enunciado cortado em 5 da UEL, colchete da matriz (ITA 2026 nº 7), linha de campo da figura (CEDERJ 2026-2 nº 16), instrução da FATEC, lados e topo de quadros e o número cortado ao meio. Desde então:
+- **`acertos.json`**: valores conferidos a olho, print por print (`null` = print sem corte nenhum). O `bordas.py app --junta` aplica este arquivo por último, então rodar os programas de novo não desfaz a correção.
+- **`confere_escondido.py`**: lê (Tesseract) o que o site esconde em **todos** os prints do mapa e procura palavra que não seja do cabeçalho, letra partida pela linha do corte, figura ou letra sob a tampa do lado, lado de quadro ou colchete. O `--resumo` lista só o que precisa de olho. A primeira leitura leva cerca de 1 hora; as seguintes leem só o que mudou.
+- `bordas.py`: a regra do risco da caixa do número vale só para a UEL; a tampa do número só sai quando o corte cobre ele inteiro; traço com as duas pontas em linha deitada é lado de quadro e fica.
+
+Resultado: 23.084 prints no mapa (14.067 cortes e 8.942 tampas). Nenhuma palavra do enunciado escondida: os 250 avisos do programa foram olhados um a um (são o cabeçalho, o risco e a margem da página). Limites conhecidos: o número continua dentro da instrução ("questões 40 e 41"); os prints da UEMA 2026 nº 4, 5 e 23 vieram com meia linha repetida do PDF e os da São Camilo 2014 nº 35, com borrão (refazer o print, não o mapa).
