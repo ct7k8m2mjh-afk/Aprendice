@@ -53,6 +53,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F07.4 | 69 | 554 | 551 | 69 | 21 de 69 (1ª); 2ª: letras certas em todas, 42 de 48 só com a resolução; 4 das 6 restantes tiveram 3ª correção | todas conferem; Pb899e1ed (UDESC 2025) depende de g = 10 m/s², dito no passo |
 | F07.5 | 9 | 84 | 84 | 9 | 5 de 9 (1ª); 2ª: letras certas em todas, 2 de 4 só com a resolução; as 2 restantes tiveram 3ª correção | todas conferem; Pd64fa892 (UEL 2020, E) com ressalva |
 | F08.1 | 33 | 241 | 240 | 33 | 25 de 33 (1ª); 2ª: 8 de 8 só com a resolução | todas conferem; P8de70adc com texto cortado no site (urgente) |
+| F08.2 | 43 | 378 | 376 | 43 | 9 de 43 (1ª); 2ª: letras certas em todas, 28 de 34 só com a resolução; 4 das 6 restantes tiveram 3ª correção; P776be270 (polegada) e P6272d008 (parte de 0 °C) dependem de dado que a prova não dá, dito no passo | todas conferem; P6272d008, Pebba8947 e Pa3b82fbd com imprecisão da prova, dita no passo |
 
 ## Para a coordenação
 
@@ -253,5 +254,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F08.2 (2ª rodada do leigo), F08.3 (corretor nos lotes 1 a 4, professor e leigo nos lotes 5 a 7)
+## CONTINUAR DE: F08.3 (lotes 1 e 2: professor novo; 3 e 4: 2ª rodada do leigo; 5 a 7: professor), F08.4 (professor e leigo)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
