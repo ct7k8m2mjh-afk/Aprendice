@@ -71,6 +71,9 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   Pdaa641db (bio) e P0df47dd7 (his), que podem só ter o texto-base em outro lugar.
 - **Gabarito com ressalva** Pd64fa892 (UEL 2020 q58, F07.5; oficial E): dois professores chegam à E por eliminação; a prova pede os princípios
   do tubo de Pitot e nenhuma alternativa cita Bernoulli, o principal.
+- **Gabarito conferido** Pca5f62a3 (UEA 2027 Exatas q16, F08.3; oficial B): dois professores marcaram E às cegas e, revendo, B é a mais correta: calor
+  específico e calor latente são do material; a capacidade térmica (m × c) é do corpo. A letra vem do PDF de gabarito da Vunesp.
+- **Gabarito com ressalva** P210886d9 (PUC Minas 2022/2 q27, F08.3; D): "a ebulição é um processo de resfriamento" só vale para o líquido que fica; dois professores: D.
 - **Gabarito com ressalva** P999381f0 (UFSM 2025 q9, F04.3; oficial A): a IV só é verdadeira se "trabalho" for a energia total
   gasta; I, II e III são falsas, e A é a única alternativa possível. A leitura vai no passo.
 - **Gabarito com ressalva** Pb7a742d3 (UERR 2024 q38, F04.1; oficial C, certa): a A ("a variação da energia cinética é constante")
