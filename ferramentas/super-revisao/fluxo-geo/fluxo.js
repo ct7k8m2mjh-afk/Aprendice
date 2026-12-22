@@ -86,7 +86,7 @@ async function lote(e) {
 async function auditoria(e) {
   const L = e.lote, R = `${L}aud`
   if (e.auditado) return
-  const a = precisa(await agent(`Rode primeiro: python3 ${S}/audita.py ${L}\nDepois: ` + molde('p_auditor.txt', { LOTE: L }) + BUSCA(4) + fim(`corr ${R}`), { label: `auditor:${L}`, phase: 'Auditoria', schema: CORR }), `auditoria ${L}`)
+  const a = precisa(await agent(`Rode primeiro: python3 ${S}/audita.py ${L}\nDepois: ` + molde('p_auditor.txt', { LOTE: L }) + BUSCA(4) + '\nVocê é a última barreira: liste os fatos externos do lote (data, número, ranking, lei, lugar, "maior", "primeiro") e confirme na web os 3 ou 4 mais arriscados; não encerre sem buscar se houver fato externo que não esteja na prova.' + fim(`corr ${R}`), { label: `auditor:${L}`, phase: 'Auditoria', schema: CORR }), `auditoria ${L}`)
   if (a.gabarito_suspeito.length) avisos.push(`${L}: auditor suspeita do gabarito em ${a.gabarito_suspeito.join(', ')}`)
   if (a.n) { const k = await confere(R, a, R); if (k.erro_grave) avisos.push(`${R}: ${k.erro_grave}`); await aplica(R, `Super revisão geo ${e.sub} lote ${L.split('-').pop()}: achados da auditoria`) }
   aud.push({ lote: L, achados: a.n, resumo: a.resumo })

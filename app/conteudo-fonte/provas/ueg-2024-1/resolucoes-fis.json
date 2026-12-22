@@ -371,45 +371,39 @@
    "pista": "Para cada par de vizinhos, pergunte: na altura média entre os dois existe uma janela no prédio da frente?",
    "passos": [
     {
-     "faz": "Localize os espelhos no desenho",
-     "conta": "janelas em frente: na altura de A, B, C, D e E | entre andares: parede",
-     "porque": "As janelas escuras do prédio em frente ficam alinhadas com os andares, e não entre eles.",
+     "faz": "Numere os andares",
+     "conta": "Alice 5 | Beto 4 | Cláudia 3 | Daniel 2 | Eliane 1",
+     "porque": "No desenho, as janelas da frente (os espelhos) estão na altura de cada andar. Entre um andar e outro há parede, que não serve de espelho.",
      "tipo": "localizar"
     },
     {
-     "faz": "Aplique a regra da altura média",
-     "conta": "A e C: (5 + 3)/2 = 4 → janela de B | A e B: (5 + 4)/2 = 4,5 → parede",
-     "porque": "Ângulos iguais e espelho vertical: a reflexão acontece no meio da altura; só há imagem se ali houver janela.",
+     "faz": "Ache a altura onde o raio bate",
+     "conta": "h = (h₁ + h₂)/2",
+     "porque": "h₁ e h₂ são os andares das duas pessoas. O raio chega e sai com o mesmo ângulo, e as duas estão à mesma distância do prédio da frente: ele bate no meio da altura entre elas.",
      "tipo": "comparar"
     },
     {
-     "faz": "Separe quem pode se ver",
-     "conta": "diferença par de andares: A, C, E entre si | B e D entre si | diferença ímpar: não se veem",
-     "porque": "Altura média inteira só quando a diferença de andares é par.",
-     "tipo": "comparar"
+     "faz": "Teste Alice com cada vizinho",
+     "conta": "Alice e Beto: (5 + 4)/2 = 4,5 | Alice e Cláudia: (5 + 3)/2 = 4 | Alice e Daniel: (5 + 2)/2 = 3,5 | Alice e Eliane: (5 + 1)/2 = 3",
+     "porque": "Número inteiro cai numa janela: um vê o outro. Número com 0,5 cai na parede: não se veem. Alice vê Cláudia e Eliane, e não vê Beto nem Daniel.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Elimine as alternativas",
-     "conta": "A, B, D falham: B e D não veem A, C, E | C falha: Alice vê Eliane, não vê Beto",
-     "porque": "Alice (5º) e Eliane (1º) têm média 3, na janela de C.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Alice, Cláudia e Eliane se veem; não veem Beto nem Daniel",
-     "porque": "É a alternativa E.",
-     "tipo": "concluir"
+     "faz": "Teste Cláudia e Eliane",
+     "conta": "Cláudia e Eliane: (3 + 1)/2 = 2 | Cláudia e Beto: (3 + 4)/2 = 3,5 | Cláudia e Daniel: (3 + 2)/2 = 2,5 | Eliane e Beto: (1 + 4)/2 = 2,5 | Eliane e Daniel: (1 + 2)/2 = 1,5",
+     "porque": "As duas se veem, e nenhuma vê Beto nem Daniel. Alternativa E.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa E — Alice, Cláudia e Eliane podem se ver mutuamente, mas não podem ver Beto e Daniel.",
    "checagem": "Pelas imagens: cada pessoa forma, no espelho, uma imagem simétrica atrás da janela; Alice vê a imagem de Eliane pela janela de C (no meio) e a de Cláudia pela janela de B; para ver Beto precisaria de espelho entre o 5º e o 4º andar, onde há parede.",
    "erradas": {
-    "A": "Não confere: Beto (4º) e Alice (5º) têm média 4,5, sem janela; Beto também não vê Cláudia nem Eliane.",
-    "B": "Não confere: pares de andares vizinhos, como Alice e Beto, refletem na parede entre os andares.",
-    "C": "Inverte o que acontece: Alice não vê Beto (média 4,5, parede) e vê Eliane (média 3, janela de C).",
+    "A": "Sai de achar que quem mora no meio do prédio vê todo mundo. Mas entre Beto (4º) e Alice (5º) o raio bateria em 4,5, na parede. Beto só vê Daniel.",
+    "B": "Sai de tratar o prédio da frente como um espelho inteiro. Só as janelas refletem: entre vizinhos, como Alice e Beto, o raio bate na parede entre os andares.",
+    "C": "Sai de achar que só se vê quem mora perto, até dois andares. Alice não vê Beto (4,5, parede) e vê Eliane, a mais distante: o raio bate na altura 3, na janela do 3º andar do prédio da frente.",
     "D": "Inverte a regra: vizinhos imediatos são justamente os que não se veem, porque a média cai entre os andares."
    },
-   "armadilha": "Pensar que vizinhos de andar são os mais fáceis de ver, quando a reflexão deles cairia na parede entre as janelas.",
+   "armadilha": "Achar que o vizinho de cima e o de baixo são os mais fáceis de ver (letra D). O raio entre eles bate a meia altura, na parede entre as janelas.",
    "alerta": "",
    "essencial": {
     "pede": "Quem consegue ver quem usando as janelas da frente como espelho.",
@@ -425,24 +419,24 @@
   ],
   "quadro": [
    {
-    "linha": "i = r → ponto de reflexão na altura média",
-    "nota": "lei da reflexão"
+    "linha": "h = (h₁ + h₂)/2",
+    "nota": "o raio bate a meia altura"
    },
    {
-    "linha": "A e C: (5 + 3)/2 = 4 → janela",
-    "nota": "se veem"
+    "linha": "Alice e Beto: (5 + 4)/2 = 4,5",
+    "nota": "parede: não se veem"
    },
    {
-    "linha": "A e E: (5 + 1)/2 = 3 → janela",
-    "nota": "se veem"
+    "linha": "Alice e Cláudia: (5 + 3)/2 = 4",
+    "nota": "janela: se veem"
    },
    {
-    "linha": "A e B: (5 + 4)/2 = 4,5 → parede",
-    "nota": "não se veem"
+    "linha": "Alice e Eliane: (5 + 1)/2 = 3",
+    "nota": "janela: se veem"
    },
    {
-    "linha": "B e D: (4 + 2)/2 = 3 → janela",
-    "nota": "se veem, mas só entre si"
+    "linha": "Cláudia e Eliane: (3 + 1)/2 = 2",
+    "nota": "janela: se veem"
    }
   ],
   "visual": {
@@ -459,6 +453,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }
