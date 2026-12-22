@@ -112,12 +112,16 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   a palavra "frenagem" cortada na figura.
 - PRINT P86489a44 (ITA 2025 q17, F03.6): cortado embaixo, o "8" da alternativa D (3L/8) aparece pela metade; recortar de novo.
   Pb135b1d0 (Unitins 2023/2 q3) traz um resto do selo da questão seguinte (baixa).
+- PRINT, F04.2 (baixa): Pe95eb0ed (UFPR 2026 q11) com uma linha cortada e duplicada no topo; P40f21c58 (PUC Minas 2022/2 q40)
+  com o número da página no meio. Pf53c5ee1 (UFSM 2024 q18) diz "mesmas hipóteses" da q17 (g = 9,81 m/s²), que o print não
+  mostra: falta o texto-base.
 - PRINT P60369b64 (UFT 2022/2 q55, F03.2): a figura D está cortada embaixo (falta o chão); dá para resolver.
 - PRINT P5a880439 (Fatec 2022/2 q17, F03.1): os quadrinhos estão cortados na metade direita da página; a pergunta é
   justamente sobre o segundo quadrinho (dá para ver o foguete, mas não o título inteiro). Conferir também a q16, que usa
   o mesmo texto-base. Recortar de novo na largura toda da página.
 - PRINT P6388b9ba (UFSM 2024 q20, F03.1): a figura das prateleiras foi cortada em duas metades e empilhada (P3 e P2 em cima,
-  P1 e o piso embaixo). Conferir também as q17, q18 e q19, que usam a mesma figura. Recortar de novo na largura toda.
+  P1 e o piso embaixo). As q17 e q18 (Pf53c5ee1, F04.2) têm o mesmo defeito, conferido; a
+  q19 usa a mesma figura. Recortar de novo na largura toda.
 - DADO, F03.4 e F03.5: texto extraído com alternativas embaralhadas ou vazias, com o print certo: P11abcab4, Pffb58cfd,
   P41dcc9b8, P206d268e, Pf07d2d68, Pa7bc9d31, P6756e1cf, Pf7419061 e Pc861023e (esta com uma alternativa de outra questão).
 - DADO, F04.1 (o print está certo): P3c97ee28 (PUC-Rio 2020) perdeu o sinal da A (é −30); Pc77cdf2e (UFT 2023) perdeu o sinal das
