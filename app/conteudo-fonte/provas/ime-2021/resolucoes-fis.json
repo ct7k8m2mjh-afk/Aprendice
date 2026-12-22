@@ -1224,36 +1224,42 @@
    "passos": [
     {
      "faz": "Conserve a quantidade de movimento",
-     "conta": "m·v = (m + 800m + 199m)·V → m·v = 1 000m·V → V = v/1000",
-     "porque": "O projetil se aloja no bloco: colisão perfeitamente inelástica, e a massa total é 1 000m.",
+     "conta": "m × v = (m + M_A + M_B) × V → m × v = (m + 800m + 199m) × V → m × v = 1000m × V → V = v/1000",
+     "porque": "Quantidade de movimento é massa vezes velocidade; no choque, só há forças entre os corpos, e o total não muda. O enunciado não diz, mas a alternativa A exige: o projetil fica preso em A, e os três saem juntos, com velocidade V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a desaceleração com Torricelli",
-     "conta": "0 = V² − 2·a·d → a = V²/(2·d) = v²/(2·10⁶·d)",
-     "porque": "Não há tempo no enunciado, e o conjunto para depois de percorrer d.",
+     "faz": "Ache a desaceleração",
+     "conta": "0 = V² − 2 × a × d → a = V²/(2 × d)",
+     "porque": "Outra leitura que a alternativa exige: o conjunto freia por igual e para em D, depois de andar d. Sem tempo no enunciado, usa-se Torricelli (velocidade final² = inicial² − 2 × a × d), com final zero; a é a desaceleração.",
      "tipo": "calcular"
     },
     {
-     "faz": "Imponha que B acompanhe a freada",
-     "conta": "μe·M_B·g ≥ M_B·a → μe ≥ a/g",
-     "porque": "A única força horizontal em B é o atrito estático de A; ele precisa dar a desaceleração a. A massa M_B cancela.",
+     "faz": "Troque V por v/1000",
+     "conta": "a = (v/1000)²/(2 × d) → a = v²/(2 × 10⁶ × d)",
+     "porque": "O quadrado vale para a fração toda: 1000² = 10⁶.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Faça B frear junto com A",
+     "conta": "µe × M_B × g = M_B × a → µe = a/g",
+     "porque": "Para frear, B precisa de força = massa × aceleração (2ª lei de Newton). Ela só pode vir do atrito de A, que vale no máximo µe × peso de B (M_B × g). No µe mínimo, as duas são iguais. M_B se cancela.",
      "tipo": "comparar"
     },
     {
-     "faz": "Substitua a desaceleração",
-     "conta": "μe mín = v²/(2·10⁶·g·d)",
-     "porque": "É o menor valor que ainda segura B junto com A.",
+     "faz": "Junte tudo",
+     "conta": "µe = v²/(2 × 10⁶ × g × d)",
+     "porque": "Dividir por g põe o g no denominador. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — μe mínimo = v²/(2·10⁶·g·d).",
    "checagem": "Unidades: v² dá m²/s² e g·d dá m²/s², então a razão é adimensional, como um coeficiente de atrito precisa ser. As alternativas com v sem quadrado têm unidade s/m e caem.",
    "erradas": {
-    "B": "Não confere: v/(2·10⁶·g·d) tem unidade s/m, e coeficiente de atrito não tem unidade.",
-    "C": "Sai de esquecer o 2 de Torricelli: a = V²/d leva a v²/(10⁶·g·d), o dobro do valor certo.",
-    "D": "Não confere: v/(3·10⁶·g·d) tem unidade s/m; um coeficiente de atrito é adimensional.",
-    "E": "Não confere: com V = v/1000 e Torricelli, o denominador é 2·10⁶·g·d; nenhuma etapa produz o fator 3."
+    "B": "Sai de elevar ao quadrado só o 1000 e deixar v/10⁶, quando (v/1000)² = v²/10⁶. A unidade denuncia: sem o quadrado no v, a conta não dá um número puro, como todo coeficiente de atrito.",
+    "C": "Sai de esquecer o 2 de Torricelli: a = V²/d leva a v²/(10⁶ × g × d), o dobro do valor certo.",
+    "D": "Junta dois enganos: v sem o quadrado, embora (v/1000)² = v²/10⁶, e um 3 no lugar do 2 de Torricelli. A unidade já elimina: o coeficiente de atrito não tem unidade.",
+    "E": "Não confere: o 3 teria de vir da contagem dos corpos (projetil, A e B), mas eles já entraram na massa 1000m. O número no denominador é o 2 de Torricelli: a = V²/(2 × d)."
    },
    "armadilha": "Esquecer o 2 de Torricelli (a = V²/(2d)) dobra o coeficiente e leva à alternativa C.",
    "alerta": "A questão supõe que o projetil fica alojado no bloco A e que o conjunto para em D com desaceleração constante; é a leitura usual de \"fazendo o conjunto se movimentar de uma distância d\".",
@@ -1271,19 +1277,27 @@
   ],
   "quadro": [
    {
-    "linha": "m·v = 1 000m·V → V = v/1000",
-    "nota": "colisão inelástica"
+    "linha": "m × v = 1000m × V",
+    "nota": "m + 800m + 199m"
    },
    {
-    "linha": "a = V²/(2·d) = v²/(2·10⁶·d)",
+    "linha": "V = v/1000",
+    "nota": "cancela m"
+   },
+   {
+    "linha": "a = V²/(2 × d)",
     "nota": "Torricelli até parar"
    },
    {
-    "linha": "μe·M_B·g = M_B·a → μe = a/g",
-    "nota": "M_B cancela"
+    "linha": "a = v²/(2 × 10⁶ × d)",
+    "nota": "V = v/1000"
    },
    {
-    "linha": "μe = v²/(2·10⁶·g·d)",
+    "linha": "µe = a/g",
+    "nota": "atrito freia B"
+   },
+   {
+    "linha": "µe = v²/(2 × 10⁶ × g × d)",
     "nota": "substitui a"
    }
   ],
@@ -1297,7 +1311,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3a306d61": {
   "n": "16",
