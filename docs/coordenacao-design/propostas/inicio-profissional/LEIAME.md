@@ -4,6 +4,73 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), nas primeiras propostas da página (a mais nova em cima),
 com antes e depois, claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
+## Rodada 17: primeiro acesso (22/12/2026, 17:55)
+O Aaron respondeu "certo" à rodada 16 e pediu, pelas palavras dele: "o continue de onde parou, ele só é para aparecer
+quando a gente inicia alguma matéria... pode ter alguma mensagem escrita, comece seus estudos... considere você um
+profissional de copywriting do mais alto nível... Em plano de hoje... esse plano de hoje escrito, o texto, ele ainda
+fica perdido ali... Talvez você pode colocar ele dentro de uma caixinha, um círculozinho... A meta da semana, eu
+preciso que você pense uma forma da gente montar essa meta da semana quando a gente quiser... Sua preparação para a
+Unesp, isso só deve aparecer quando eu escolher a prova... e meus resultados, eu acho que você pode esticar a tela.
+Então, tem algumas coisas que vão aparecer na tela só quando eu começar a fazer."
+
+O que mudou (só opção 2, tema claro, 1440 e 1280), por cima da rodada 16:
+- **Primeiro acesso** (`?aluno=novo`, o padrão): o cartão de cima pergunta "Qual prova você vai fazer?" com sete
+  provas (ENEM, Unesp, Fuvest, Unicamp, UFRGS, UFMG, UnB); o canhoto lima diz para que serve a escolha.
+- **Boas-vindas no lugar do Continue:** cartão `.nv-cont.bv17` com a folha de respostas 3D (objeto que já existia),
+  título, uma frase e o botão "Escolher a matéria", que leva ao plano. Três textos para o Aaron escolher
+  (`mudaTexto17(1|2|3)`): "Boas-vindas ao Aprendice", "Comece seus estudos", "Sua aprovação começa por uma questão".
+  O "Continue de onde parou" só aparece depois que o aluno clica em "Começar" num cartão do plano.
+- **Título do Plano de hoje numa cápsula** (`.pc15-cab`): os livros, o título, a contagem e a pausa numa peça só,
+  clara (papel) ou escura (a cor da aba da prova), `mudaPlano17('clara'|'escura')`.
+- **Meta da semana criada na caixa:** convite "Quantas questões você quer resolver por semana?" com 50, 100, 150 e
+  200; criada, mostra 0 de N, o ritmo por dia e o botão "Mudar" (reabre a escolha, com "Cancelar").
+- **Preparação só com a prova:** sem prova o bloco não existe na tela e "Meus resultados" ocupa a linha inteira
+  (texto à esquerda, pista à direita, sem bandeiras de nota, botão "Fazer o primeiro simulado"). Com a prova, a
+  Preparação entra com 0 de 72 temas e "Por onde começar" (as três matérias com mais temas).
+- **Já estudando** (`?aluno=ativo`): a tela da rodada 16, com a cápsula e o "Mudar" na meta.
+- Telas de passagem coerentes: Configurações mostra a meta e a prova escolhidas; Simulados sem notas inventadas
+  para quem ainda não fez nenhum.
+
+Para o Josué decidir: a meta criada e mudada no Início (hoje vem do cadastro; os valores são suposição minha); a
+prova escolhida no Início; os blocos que só aparecem com o uso; "esticar" lido como "ocupa a linha inteira enquanto
+a Preparação não está".
+
+Conferência: `t17.cjs` (202 testes: 1440, 1280 e a página do artefato em iPad deitado, em pé e computador, com
+toque) e `reg16.cjs` (156 testes da rodada 16 sobre o estado "já estudando"), todos passando; prints em 1440 e 1280.
+Não conferido: Safari de iPad de verdade (só Chromium com toque), Lighthouse e tema escuro (fora por ordem do Aaron).
+Fontes em `fonte-rodada-17/`: `r17.css`, `r17.js`, `r17.py`, `r17_comparacao.py`, `r17_indice.py`, `t17.cjs`,
+`reg16.cjs`, `ver17.cjs`, `inicio-pro17.html`.
+
+## Rodada 16: títulos variados e plano sem caixa (22/12/2026, 16:59)
+O Aaron viu a rodada 15 (com os títulos no marca-texto) e pediu, pelas palavras dele: "os títulos com um ícone e esse
+negócio verde embaixo está muito repetitivo. Eu quero que você dê uma variada... Do flashcards pode tirar. Da meta da
+semana pode deixar. A preparação da Unesp pode tirar. E meus resultados também pode tirar esse ícone. Sobre o plano de
+hoje, tava mais legal como tava antes, só com os quadrados passando, sem ele estar dentro de uma caixa... tá dando
+muita impressão de tela de login da Apple... O retângulo de biologia, quando ele está fechado, está muito grande...
+o site está comendo no final, eu não consigo arrastar até o final para ver 100% tudo."
+
+O que mudou (só opção 2, tema claro, 1440 e 1280), por cima da rodada 15:
+- **Plano de hoje sem caixa:** `.bp-caixa9.pc15` sem fundo, borda, sombra nem barra dos lados; os cartões ficam sobre
+  o papel, com o canto de 18 px e a sombra do cartão do site. Fileira de 272 px (era 320); cartão fechado com 127 px
+  no 1440 e 121 no 1280 (`--bp-g: 6` e `4.8`; menos que isso o nome da matéria em 24 px não cabe).
+- **Títulos variados:** Plano de hoje e "O que você vai estudar hoje?" com os livros e a marca lima; Continue de onde
+  parou só com a marca; Flashcards liso; Meta da semana com o alvo e "da semana" em `--lapis`; Meus resultados sem
+  objeto, com a marca virando um traço fino embaixo de "resultados"; Sua preparação / para a Unesp em duas linhas, a
+  de baixo em `--lapis`.
+- **Prévia de página inteira:** os quadros da comparação têm a altura do conteúdo (sem rolagem por dentro) e o quadro
+  do artefato acompanha; quem rola é só a página do artefato. Ao abrir outra tela (Simulados, passagem), a página vai
+  para o alto da janela e, na volta, retorna ao ponto anterior. O menu lateral fica com a altura de uma tela.
+  Motivo: com a janela de 1440 x 900 rolando dentro da página, no toque o fim ficava fora de alcance.
+
+Arquivos (em `fonte-rodada-16/`): `r16.css`, `r16.py` (monta `inicio/pro16.html` a partir de `pro15.html`),
+`r16_indice.py` (seção `inicio-r16` no topo do artefato), `inicio-pro16.html` (comparação), `t16.cjs` (202 testes,
+com iPad deitado, em pé e computador, com toque), `fim16.cjs` e `ipad16.cjs` (prints). Resposta do Aaron em
+`prototipos/inicio-op2-16`. Nada foi ao site; só entra com o Sim do Josué.
+
+Revisor independente (22/12, 17:20): 1 grave, 2 médios e 4 leves, todos tratados. Grave: ao trocar de tela ou usar os
+botões de cima, a barra presa do artefato cobria o alto da prévia; o ponto de chegada agora desconta a altura dela.
+Sem Lighthouse (prévia no artefato) e sem Safari de iPad de verdade (o toque foi conferido no Chromium).
+
 ## Rodada 15: o Início com a cara do resto do site (22/12/2026, 13:32)
 As rodadas 10 a 14 foram feitas pela sessão Designer Início (registro em `../../estado/inicio.md`). O Aaron viu a 14
 e pediu, pelas palavras dele: "mantenha a opção que tinha do plano de estudos onde ficava alternando... isso aparece

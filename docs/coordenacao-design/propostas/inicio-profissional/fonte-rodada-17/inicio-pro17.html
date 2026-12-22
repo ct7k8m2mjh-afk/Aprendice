@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aba Início: primeiro acesso</title>
+<meta name="claude:search" content="Comparação da aba Início de um site de estudos para vestibular, rodada 17: a tela de quem acabou de entrar. No lugar de Continue de onde parou aparece uma mensagem de boas-vindas; o cartão de cima pergunta qual prova o aluno vai fazer; a meta da semana é criada na própria caixa; a Preparação só aparece com a prova escolhida e, sem ela, Meus resultados ocupa a linha inteira; o título Plano de hoje fica numa cápsula. Com botões para ver o primeiro acesso ou o aluno que já estuda, a cápsula clara ou escura e três textos de boas-vindas.">
+<style>
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; src: url('fontes/inter-tight-latin-wght-normal.woff2') format('woff2-variations'); }
+  @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; src: url('fontes/familjen-grotesk-latin-wght-normal.woff2') format('woff2-variations'); }
+  :root { --fundo: #F3EEE4; --cartao: #FCFAF5; --linha: #E4DDD0; --texto: #2B2722; --suave: #6A6358; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: transparent; color: var(--texto); font: 15px/1.45 'Familjen Grotesk', system-ui, sans-serif; }
+  .topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 14px; margin-bottom: 12px; }
+  .topo > div { display: flex; flex-wrap: wrap; gap: 10px; }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; border: 1px solid var(--linha); background: var(--cartao); }
+  .seg button { min-height: 44px; border: 0; background: none; color: var(--suave); font: 600 15px/1 'Familjen Grotesk', system-ui, sans-serif; padding: 9px 14px; border-radius: 99px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--texto); color: var(--fundo); }
+  .seg-teste button { font-weight: 700; }
+  .seg-teste button[aria-pressed="true"] { background: #B6D312; color: #17181C; }
+  .seg button:focus-visible { outline: 3px solid #5F6F05; outline-offset: 2px; }
+  .lado { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .lado.so-depois { grid-template-columns: 1fr; }
+  .lado.so-depois .col-antes { display: none; }
+  .col h3 { margin: 0 0 8px; font: 800 17px/1.2 'Inter Tight', system-ui, sans-serif; letter-spacing: -.02em; }
+  .col h3 small { font: 400 15px 'Familjen Grotesk', system-ui, sans-serif; color: var(--suave); margin-left: 6px; letter-spacing: 0; }
+  .palco { position: relative; overflow: hidden; border: 1px solid var(--linha); border-radius: 14px; background: var(--fundo); }
+  .palco iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; touch-action: manipulation; }
+  .nota { margin: 0 0 12px; font-size: 15px; color: var(--suave); }
+</style>
+</head>
+<body>
+  <div class="topo">
+    <div>
+      <div class="seg seg-teste" id="aluno" role="group" aria-label="Qual aluno mostrar"><button type="button" data-a="novo" aria-pressed="true">Primeiro acesso</button><button type="button" data-a="ativo" aria-pressed="false">Já estudando</button></div>
+      <div class="seg" id="plano" role="group" aria-label="Título do Plano de hoje"><button type="button" data-c="clara" aria-pressed="true">Cápsula clara</button><button type="button" data-c="escura" aria-pressed="false">Cápsula escura</button></div>
+      <div class="seg" id="texto" role="group" aria-label="Texto de boas-vindas"><button type="button" data-t="1" aria-pressed="true">Texto 1</button><button type="button" data-t="2" aria-pressed="false">Texto 2</button><button type="button" data-t="3" aria-pressed="false">Texto 3</button></div>
+      <div class="seg" id="acoes"><button type="button" id="bt-zero">Recomeçar</button></div>
+    </div>
+    <div>
+      <div class="seg" id="vista" role="group" aria-label="O que mostrar"><button type="button" data-v="depois" aria-pressed="true">Só o depois</button><button type="button" data-v="lado" aria-pressed="false">Antes e depois</button></div>
+      <div class="seg" id="larg" role="group" aria-label="Largura da tela"><button type="button" data-w="1440" aria-pressed="true">1440</button><button type="button" data-w="1280" aria-pressed="false">1280</button></div>
+    </div>
+  </div>
+  <p class="nota" id="nota">Toque em tudo: escolha a prova, crie a meta, monte o plano e comece uma tarefa para ver cada bloco aparecer.</p>
+  <div class="lado so-depois" id="lado">
+    <div class="col col-antes"><h3>Antes<small>como você viu por último</small></h3><div class="palco"><iframe id="antes" src="inicio/pro16.html?jeito=a" title="Aba Início como você viu por último" scrolling="no"></iframe></div></div>
+    <div class="col"><h3>Depois<small>a tela de quem acabou de entrar</small></h3><div class="palco"><iframe id="depois" src="inicio/pro17.html?jeito=a&amp;aluno=novo" title="Aba Início: primeiro acesso" scrolling="no"></iframe></div></div>
+  </div>
+<script>
+  const antes = document.getElementById('antes'), depois = document.getElementById('depois'), lado = document.getElementById('lado');
+  const quadros = [antes, depois];
+  let larg = 1440, aluno = 'novo', plano = 'clara', texto = '1';
+  // Cada quadro tem a largura da tela do computador e a altura da página inteira: não existe rolagem de dentro,
+  // quem rola é a página do artefato. (Na rodada 15 a janela rolava por dentro e, no toque, o fim ficava fora do alcance.)
+  const TELA = () => Math.round(larg * 900 / 1440);
+  const alturaDe = (f) => {
+    try {
+      const d = f.contentDocument, c = d.querySelector('.conteudo-wrap');
+      if (!c) return f.offsetHeight || TELA();
+      // o fim do conteúdo não depende da altura da janela (medido: 1762 no Início, 1243 nos Simulados, 490 na passagem)
+      return Math.max(TELA(), Math.ceil(c.getBoundingClientRect().bottom + f.contentWindow.scrollY));
+    } catch (e) { return f.offsetHeight || TELA(); }
+  };
+  let ultima = '';
+  const ajusta = () => {
+    quadros.forEach((f) => {
+      const palco = f.parentElement; palco.style.maxWidth = (larg + 2) + 'px';
+      const w = palco.clientWidth; if (!w) return;
+      const s = Math.min(1, w / larg), h = alturaDe(f);
+      f.style.width = larg + 'px'; f.style.height = h + 'px'; f.style.transform = 'scale(' + s + ')'; palco.style.height = Math.ceil(h * s) + 'px';
+    });
+    const agora = document.body.getBoundingClientRect().height + '|' + document.body.clientWidth;
+    // só dá por avisado quando a página de fora já estava pronta para ouvir
+    if (agora !== ultima) { try { if (parent === window) ultima = agora; else if (parent.aoAlturaOp17) { parent.aoAlturaOp17(); ultima = agora; } } catch (e) { ultima = agora; } }
+  };
+  const marca = (id, attr, v) => document.querySelectorAll('#' + id + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset[attr] === v)));
+  const grupo = (id, attr, ao) => document.querySelectorAll('#' + id + ' button').forEach((b) => b.addEventListener('click', () => { marca(id, attr, b.dataset[attr]); ao(b.dataset[attr]); }));
+  grupo('larg', 'w', (v) => { larg = +v; ajusta(); setTimeout(ajusta, 500); });
+  grupo('vista', 'v', (v) => { lado.classList.toggle('so-depois', v === 'depois'); ajusta(); setTimeout(ajusta, 500); });
+  // leva a página do artefato até um ponto da tela de dentro (y medido na página de dentro)
+  const mostra = (y) => {
+    const s = depois.getBoundingClientRect().width / depois.offsetWidth, topo = depois.parentElement.getBoundingClientRect().top + y * s;
+    try { if (parent !== window && parent.aoPontoOp17) { parent.aoPontoOp17(topo); return; } } catch (e) { /* aberta sozinha */ }
+    scrollTo(0, Math.max(0, topo + scrollY - 12));
+  };
+  // a página de dentro pede para a página ir até um bloco dela (o botão das boas-vindas, o do primeiro simulado)
+  window.irPara17 = (y) => mostra(Math.max(0, y));
+  const endereco = () => 'inicio/pro17.html?jeito=a&aluno=' + aluno + '&plano17=' + plano + '&texto17=' + texto;
+  const recomeca = () => { depois.src = endereco(); };
+  // qual aluno: quem acabou de entrar ou quem já estuda (a tela da rodada 16, com a cápsula e o botão de mudar a meta)
+  window.mostraAluno17 = (v) => { aluno = v === 'ativo' ? 'ativo' : 'novo'; marca('aluno', 'a', aluno); recomeca(); };
+  // o título do plano e o texto de boas-vindas trocam na hora; a página de fora também chama isto
+  window.mostraPlano17 = (v) => { plano = v === 'escura' ? 'escura' : 'clara'; marca('plano', 'c', plano); try { depois.contentWindow.mudaPlano17(plano); } catch (e) { recomeca(); } };
+  window.mostraTexto17 = (v) => { texto = ['1', '2', '3'].includes(String(v)) ? String(v) : '1'; marca('texto', 't', texto); try { depois.contentWindow.mudaTexto17(texto); } catch (e) { recomeca(); } };
+  grupo('aluno', 'a', (v) => window.mostraAluno17(v));
+  grupo('plano', 'c', (v) => window.mostraPlano17(v));
+  grupo('texto', 't', (v) => window.mostraTexto17(v));
+  document.getElementById('bt-zero').addEventListener('click', recomeca);
+  // a página de dentro avisa quando muda de altura (plano montado, cartão tirado) e quando troca de tela
+  window.ajustaQuadros = () => { ajusta(); setTimeout(ajusta, 350); };
+  let yVolta = null;
+  window.aoRota14 = (rota) => {
+    ajusta(); setTimeout(ajusta, 350);
+    // outra tela começa no alto: leva a página até o topo da janela; ao voltar ao Início, devolve onde o aluno estava
+    let fora = null; try { if (parent !== window && parent.aoRotaOp17) fora = parent; } catch (e) { fora = null; }
+    const topo = depois.parentElement.getBoundingClientRect().top;
+    if (fora) { fora.aoRotaOp17(rota, topo); return; }
+    if (rota) { if (yVolta == null) yVolta = scrollY; scrollTo(0, Math.max(0, topo + scrollY - 12)); }
+    else if (yVolta != null) { const y = yVolta; yVolta = null; scrollTo(0, y); }
+  };
+  quadros.forEach((f) => f.addEventListener('load', () => { ajusta(); setTimeout(ajusta, 400); setTimeout(ajusta, 1200); }));
+  addEventListener('resize', ajusta);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta);
+  try { new ResizeObserver(ajusta).observe(document.querySelector('.topo')); } catch (e) { /* sem o observador, o relógio abaixo resolve */ }
+  setInterval(ajusta, 1200);
+  ajusta();
+</script>
+</body>
+</html>
