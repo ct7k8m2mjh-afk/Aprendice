@@ -222,6 +222,8 @@ def main():
     if sys.argv[3] == '--junta':
         for parte in sys.argv[5:]:
             for p, v in json.load(open(parte)).items():
+                if p == '_vistos':
+                    continue
                 atual[p] = {k: x for k, x in v.items() if not k.startswith('_')}
         json.dump(atual, open(sys.argv[4], 'w'), separators=(',', ':'), sort_keys=True)
         print(len(atual)); return

@@ -709,3 +709,5 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-22 | unitins-2023-2 | 48 | P24e9d602 | 1000x803 | 1000x803 | 25: 37,332,558,336; 25: 37,37,558,451 |
 | 2026-12-22 | unitins-2025-1 | 49 | Pa1fbd112 | 1000x671 | 1000x673 | 26: 37,288,558,292; 26: 37,34,558,381 (o risco da moldura da folha 26 saiu só na hora de recortar, porque raspava o til de "QUESTÃO") |
 | 2026-12-22 | unioeste-2021 | 15 | Pa9e70302 | 529x868 | 1000x1686 | 7: 26,664,281,812; 7: 318,31,573,313 |
+| 2026-12-22 | várias | 484 questões | (Fatec, PUC-Rio, Unitins, Unifor, UFSM, Unimontes, UFPR, UERR, CEDERJ e outras) | print partido ao meio ou com sobra da página | refeito do PDF oficial | cada um tem a sua linha acima; conferido por outro agente e, no topo, em folhas. O mapa do número (`numero-print.json`) foi recalculado para eles |
+| 2026-12-22 | pucrio-2023, pucrio-2026, unimontes-paes3-2020 | 52; 55; 26 | Paaa8cf01, Padecf8e5, P00e04bae | transcrição | — | frase e alternativas partidas pelo recorte antigo; na Unimontes 26 a transcrição saiu, porque faltavam a instrução e a capa do jornal: a questão abre no print |

@@ -109,14 +109,17 @@ def texto_dos_trechos(doc, segs):
     for i, r in segs:
         pagina = doc[i]  # guardada: o OCR precisa da página viva
         t = pagina.get_text('text', clip=r).strip()
-        if not t:
+        if not t and not pagina.get_text().strip():      # só na página que é toda imagem: num trecho em branco o OCR repetia a página
             try:
                 tp = pagina.get_textpage_ocr(language='por', dpi=220, full=True)
                 t = pagina.get_text('text', clip=r, textpage=tp).strip()
             except Exception:
                 t = ''
         partes.append(t)
-    return '\n'.join(partes).strip()
+    t = '\n'.join(partes)
+    # hífen invisível do PDF: a palavra partida volta a ser uma, na linha de cima; "►" é a marca da resposta de alguns gabaritos
+    t = re.sub('\xad\\s*\\n?\\s*(\\S+)[ ]?', r'\1\n', t)
+    return t.replace('►', '').strip()
 
 
 def render(doc, segs):

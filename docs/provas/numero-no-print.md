@@ -26,7 +26,8 @@ A 2ª passada só aceitava número igual ao `n` da questão. Continuavam com o n
 1. `python3 app/scripts/numero-print/modelos.py app saida.json` acha o número pelo desenho do cabeçalho de cada prova, sem ler; `modelos.py app --junta saida.json` põe no mapa.
 2. `python3 app/scripts/numero-print/bordas.py app 0/4 parte0.json` (até 3/4; duas partes por vez) acha os traços soltos na beira; `bordas.py app --junta parte0.json …` põe no mapa. Moldura, tabela e figura da questão ficam: o traço delas encosta no conteúdo (IME, UDESC e UERJ trazem a questão ou o texto num quadro: os lados não se mexem). Rodar sempre depois do passo 1.
 3. Conferir como vai aparecer (cortes e tampas aplicados), um print de cada prova pelo menos.
-4. `python3 app/scripts/numero-print/confere_escondido.py app parte0.jsonl 0/4` (até 3/4, ao mesmo tempo) e depois `--resumo parte*.jsonl`: ver "Conferência em todos os prints", abaixo.
+4. `python3 app/scripts/numero-print/sobras.py app --acha sobras.json`, conferir e `--junta sobras.json`: ver "Sobras nos lados", abaixo. Depois, `bordas.py app --junta` (sem partes) para os acertos à mão valerem por último.
+5. `python3 app/scripts/numero-print/confere_escondido.py app parte0.jsonl 0/4` (até 3/4, ao mesmo tempo) e depois `--resumo parte*.jsonl`: ver "Conferência em todos os prints", abaixo.
 
 Campos novos do mapa: `pw`/`ph` (corte do pé), `e`/`d` (faixa coberta nos lados), todos em fração do print; quando o traço lateral ocupa só parte da altura, `e`/`d` vêm como [largura, começo, fim], para a tampa não cobrir a letra da alternativa na outra parte (URCA). `cw`/`ch` e `m` podem vir juntos.
 
@@ -38,4 +39,9 @@ A conferência por amostra deixou passar 87 prints com defeito: enunciado cortad
 - **`confere_escondido.py`**: lê (Tesseract) o que o site esconde em **todos** os prints do mapa e procura palavra que não seja do cabeçalho, letra partida pela linha do corte, figura ou letra sob a tampa do lado, lado de quadro ou colchete. O `--resumo` lista só o que precisa de olho. A primeira leitura leva cerca de 1 hora; as seguintes leem só o que mudou.
 - `bordas.py`: a regra do risco da caixa do número vale só para a UEL; a tampa do número só sai quando o corte cobre ele inteiro; traço com as duas pontas em linha deitada é lado de quadro e fica.
 
-Resultado: 23.084 prints no mapa (14.067 cortes e 8.942 tampas). Nenhuma palavra do enunciado escondida: os 250 avisos do programa foram olhados um a um (são o cabeçalho, o risco e a margem da página). Limites conhecidos: o número continua dentro da instrução ("questões 40 e 41"); os prints da UEMA 2026 nº 4, 5 e 23 vieram com meia linha repetida do PDF e os da São Camilo 2014 nº 35, com borrão (refazer o print, não o mapa).
+Resultado da primeira leitura: 23.084 prints no mapa (14.067 cortes e 8.942 tampas). Nenhuma palavra do enunciado escondida: os 250 avisos do programa foram olhados um a um (são o cabeçalho, o risco e a margem da página). Limites conhecidos: o número continua dentro da instrução ("questões 40 e 41"); os prints da UEMA 2026 nº 4, 5 e 23 vieram com meia linha repetida do PDF e os da São Camilo 2014 nº 35, com borrão (refazer o print, não o mapa).
+
+## Prints refeitos e sobras nos lados (22/12/2026, 2ª entrega)
+- **Prints partidos ao meio**: 484 questões foram recortadas de novo do PDF oficial (`docs/provas/prints-refeitos.md`). Print refeito muda de tamanho, então a entrada dele no mapa tem de ser recalculada: `ocr.py` → `classifica.py` → `cabecalho.py` → `modelos.py` → `bordas.py` só para esses prints (numa pasta com links para eles), folha com todos e acerto à mão do que sobrar.
+- **Sobras nos lados** (`sobras.py`): o `bordas.py` só via o risco que ocupa quase o print todo. Este acha o risco em pedaços (print montado de duas partes) e as letras da coluna vizinha cortadas na beira, que aparecem no mesmo lugar em 4 prints ou mais da prova: 656 prints.
+- Ficam, por enquanto: a moldura da página em parte da Unitins e da UFRR, os quadros da própria questão (UERJ, UDESC, UNIRG, IME), a faixa creme da PUC-SP, e o número que aparece no meio do print, depois do texto compartilhado.
