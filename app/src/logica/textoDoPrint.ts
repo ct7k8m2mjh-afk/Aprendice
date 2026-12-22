@@ -44,6 +44,10 @@ function semNumeracao(t: string, materia?: string): string {
  *  figura ficam como estão. */
 const LIGA = /^(?:[aoeàéy]|[ao]s|às?|aos?|d[aeo]s?|em|n[ao]s?|que|com|como|para|por|pel[ao]s?|um|uns|umas?|não|se|ou|the|of|to|and|in|is|are|that|for|on|with|by|an)$/;
 const PALAVRA_SO = new RegExp(`^(?!\\(?(?:[A-E]|[a-e]|[IVX]{1,5})[).]$)\\S*[${LETRA}]\\S*$`, 'i');
+/** letra minúscula sozinha que não é palavra é letra de figura ou de alternativa ("c / b / a / e / d", "j / p / p") */
+const SOLTA = /^[b-df-hj-np-wz]$/;
+/** começo de frase com artigo ou "É" em maiúscula: "A / filosofia / africana", "Os / vocábulos" */
+const ABRE = /^(?:[AO]s?|É) [a-zà-ÿ]{3}/;
 /** ponto final seguido de maiúscula e hífen no fim da palavra ficam na quebra (a regra do hífen decide depois) */
 const cola = (a: string, b: string) => !/-$/.test(a) && !(/(?:[^\p{Lu}.]|\.\.)[.!?:][”"’)]?$/u.test(a) && /^[“"‘(]?\p{Lu}/u.test(b));
 const mesmaFrase = (a: string, b: string) => cola(a, b) && new RegExp(`[${LETRA},]$`, 'i').test(a) && new RegExp(`^[${LETRA}]`).test(b)
@@ -52,13 +56,21 @@ function semPalavraPorLinha(ls: string[]): string[] {
   const out: string[] = [], comprida = (x: string) => x.split(' ').length >= 4;
   for (let i = 0; i < ls.length; i++) {
     let j = i;
-    while (j < ls.length && PALAVRA_SO.test(ls[j]) && !ENDERECO.test(ls[j])) j++;
+    while (j < ls.length && PALAVRA_SO.test(ls[j]) && !SOLTA.test(ls[j]) && !ENDERECO.test(ls[j])) j++;
     const p = ls.slice(i, j), cima = out[out.length - 1] || '', baixo = ls[j] || '', longas = p.filter((x) => x.replace(/[^\p{L}]/gu, '').length >= 5).length;
     const frase = p.length >= 4 && longas > 0 && p.filter((x) => /[,;]$/.test(x)).length <= p.length / 2
-      && ((longas > 1 && p.slice(1).some((x) => LIGA.test(x))) || (comprida(cima) && mesmaFrase(cima, p[0])) || (comprida(baixo) && mesmaFrase(p[p.length - 1], baixo)));
+      && ((longas > 1 && (p.slice(1).some((x) => LIGA.test(x)) || ABRE.test(p[0] + ' ' + p[1]))) || (comprida(cima) && mesmaFrase(cima, p[0])) || (comprida(baixo) && mesmaFrase(p[p.length - 1], baixo)));
     if (!frase) { out.push(...ls.slice(i, Math.max(j, i + 1))); i = Math.max(j, i + 1) - 1; continue; }
     if (out.length && mesmaFrase(cima, p[0])) out[out.length - 1] += ' ' + p.shift(); else out.push(p.shift()!);
-    for (const x of p) { if (cola(out[out.length - 1], x)) out[out.length - 1] += ' ' + x; else out.push(x); }
+    // depois de um ponto final, o resto só é frase se tiver palavra de ligação, vírgula, pontuação no fim ou seguir na linha de
+    // baixo: "estruturais." fecha o enunciado; "Pilus / Ribossomo / Cápsula", logo abaixo, são rótulos da figura
+    const ehFrase = (f: string[]) => f.some((x) => LIGA.test(x) || /[,;]$/.test(x)) || (f.length > 1 && ABRE.test(f[0] + ' ' + f[1]))
+      || /[.:!?”"’)-]$/.test(f[f.length - 1]) || mesmaFrase(f[f.length - 1], baixo);
+    for (let k = 0, junta = true; k < p.length; k++) {
+      if (junta && cola(out[out.length - 1], p[k])) { out[out.length - 1] += ' ' + p[k]; continue; }
+      if (junta) junta = ehFrase(p.slice(k));
+      out.push(p[k]);
+    }
     if (j < ls.length && mesmaFrase(out[out.length - 1], baixo)) { out[out.length - 1] += ' ' + baixo; j++; }
     i = j - 1;
   }

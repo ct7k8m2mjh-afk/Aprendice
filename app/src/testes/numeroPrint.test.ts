@@ -65,6 +65,19 @@ describe('"Ver em texto" embaixo do print (varredura de 22/12/2026)', () => {
     for (const t of ['Complete:\nA. into,\nby,\ninto,\nfrom,\nonto,\nof,\nfor', 'Complete:\nB. fast\nhard\ngood\nseldom\nsimple\nquite', 'Observe:\nMORE\nTHAN\nOF\nADULTS', 'Observe:\no,\ne,\ne\na\no\na.', 'Assinale\nA) conformidade.\nB) ironia.\nC) humor.\nD) crítica.'])
       expect(textoDoPrint(t, { materia: 'ing' })).toBe(t);
   });
+  it('rótulo de figura e alternativa em coluna, logo abaixo da frase, continuam um por linha', () => {
+    // UEA 2026 q1, UFSM 2023 q86 e PUC-SP 2025 q32
+    expect(textoDoPrint('A figura ilustra uma célula bacteriana e seus componentes\nestruturais.\nPilus\nRibossomo\nCápsula\nParede\ncelular\nFlagelo\nNucleoide (DNA)', { materia: 'bio' }))
+      .toBe('A figura ilustra uma célula bacteriana e seus componentes estruturais.\nPilus\nRibossomo\nCápsula\nParede celular\nFlagelo\nNucleoide (DNA)');
+    for (const t of ['I’ve been searching for it\neverywhere” referem-se a\njar.\nlabel.\nmyself.\nhappiness.\neverywhere.\nc\nb\na\ne\nd', 'E) desmerecedora da situação do país\nconquistador.\nj\np\np'])
+      expect(textoDoPrint(t, { materia: 'ing' })).toBe(t);
+  });
+  it('frase que começa por artigo, sem palavra de ligação no meio, também volta a ser uma linha', () => {
+    // UEG 2021/1 q5 e UFAM 2021 q10
+    expect(textoDoPrint('A\nfilosofia\nafricana\ntraz\nencantamento.\nÉ\nvital tornar', { materia: 'fs' })).toBe('A filosofia africana traz encantamento.\nÉ vital tornar');
+    expect(textoDoPrint('( ) Os\ngrandes\nnomes\nrepresentativos\ndas\nVanguardas\nsão:\nPablo\nPicasso;\nVladimir\nMaiakóvski; Filippo Tommaso Marinetti', { materia: 'por' }))
+      .toContain('das Vanguardas são:\nPablo Picasso; Vladimir\nMaiakóvski');
+  });
   it('verso de poema continua em linhas', () => {
     const p = 'Cai a cinta a Vênus bela,\nsem cautela recostada;\ne turbada entre os pesares';
     expect(textoDoPrint(p, { numero: 3, materia: 'por' })).toBe(p);

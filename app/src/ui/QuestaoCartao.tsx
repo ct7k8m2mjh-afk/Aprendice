@@ -65,6 +65,11 @@ export function ImgPrint({ src, alt, np, lupa = false }: { src: string; alt: str
   return corta && !lupa ? <span className={'np-corte' + (np.cw ? ' np-topo' : '')}>{caixa}</span> : caixa;
 }
 
+/** "doctor´s", "D´Água": a prova usou o acento agudo solto no lugar do apóstrofo. O sinal fica o da prova; sai só a folga que a
+ *  fonte dá dos dois lados dele (parecia "doctor ´ s"), e a linha não quebra antes dele (\u2060). */
+const juntaAgudo = (p: string): ReactNode => p.includes('´')
+  ? p.split(/(?<=\p{L})´(?=\p{L}|$)/u).flatMap((x, i) => (i ? [<span key={i} className="tr-agudo">{'\u2060´'}</span>, x] : [x])) : p;
+
 /** Texto com a marcação da transcrição: **negrito**, ~~itálico~~, __sublinhado__ e quebras de linha. */
 export function TextoBanca({ t }: { t: string }) {
   // "__" só marca quando cola numa palavra ("__trai__"); linha de lacuna ("_____") fica como está
@@ -77,7 +82,7 @@ export function TextoBanca({ t }: { t: string }) {
     if (p === '__') { sub = !sub; return; }
     if (p === '\n') { out.push(<br key={i} />); return; }
     if (!p) return;
-    let n: ReactNode = p;
+    let n: ReactNode = juntaAgudo(p);
     if (sub) n = <u key={'u' + i}>{n}</u>;
     if (ita) n = <i key={'i' + i}>{n}</i>;
     if (neg) n = <b key={'b' + i}>{n}</b>;

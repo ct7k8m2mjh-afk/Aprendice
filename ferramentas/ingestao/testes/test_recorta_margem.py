@@ -74,6 +74,24 @@ def test_alternativas_lado_a_lado_nao_sao_degrau():
     assert R.fora_do_prumo(doc, segs, lugares, im.width) == 0
 
 
+def test_pagina_larga_mede_na_escala_do_print():
+    """O print com mais de LARG_MAX px sai reduzido: o desvio vale na escala dele, não na da página cheia."""
+    def desvio(pt):
+        doc = pymupdf.open()
+        pg = doc.new_page(width=620, height=300)
+        pg.draw_line((15, 50), (605, 50))   # ocupa a largura toda: cerca de 1230 px antes de reduzir
+        for k, l in enumerate('ABCDE'):
+            pg.insert_text((40 + (pt if l == 'E' else 0), 80 + 16 * k), f'{l}) alternativa {k}', fontsize=11)
+        segs, lugares = [(0, pymupdf.Rect(10, 40, 610, 160))], {}
+        R._MOLDURAS.clear()
+        im = R.render(doc, segs, lugares=lugares)
+        assert im.width == R.LARG_MAX < lugares['largura']
+        return R.fora_do_prumo(doc, segs, lugares, im.width), lugares['largura'] / im.width
+    assert desvio(5.2)[0] == 0   # 10,8 px na página, 8,8 no print: abaixo de 1%
+    px, esc = desvio(15)
+    assert abs(px - 15 * E_ / esc) <= 1
+
+
 def test_so_a_moldura_da_coluna_sai():
     """Círculo, elipse, trapézio, paralelogramo, losango e quadro dentro da coluna são da questão."""
     figuras = {

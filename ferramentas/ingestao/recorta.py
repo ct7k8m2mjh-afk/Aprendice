@@ -1248,11 +1248,13 @@ def apagaveis(pdf, cfg):
 def fora_do_prumo(pdf, segs, lugares, largura, n_alts=5):
     """Quanto (em px) as letras das alternativas de uma mesma coluna saem do prumo no print, se passar de 1% da largura; 0 se
     estão na mesma margem ou não foram achadas no texto. `lugares`: {pedaço: x do PDF, em pontos, que caiu na borda esquerda
-    do print} (render). A letra sozinha fora da margem salta aos olhos e pode ser a certa (Unitins, 22/12/2026)."""
+    do print, 'largura': px antes de reduzir} (render); `largura`: a do print pronto. A letra sozinha fora da margem salta aos
+    olhos e pode ser a certa (Unitins, 22/12/2026)."""
     rot = rotulos(pdf, segs, n_alts)
     if not rot or any(v[0] not in lugares for v in rot.values()):
         return 0
-    ls = sorted(((v[1] - lugares[v[0]]) * DPI / 72, v[0], v[2], k) for k, v in rot.items())
+    escala = DPI / 72 * largura / lugares.get('largura', largura)   # página larga sai reduzida (LARG_MAX): mede na escala do print
+    ls = sorted(((v[1] - lugares[v[0]]) * escala, v[0], v[2], k) for k, v in rot.items())
     pior, ini = 0, 0
     for k in range(1, len(ls) + 1):
         if k == len(ls) or ls[k][0] - ls[k - 1][0] > 0.15 * largura:   # salto grande: alternativas lado a lado, outra coluna
@@ -1267,7 +1269,7 @@ def render(pdf, segs, marcas=None, coloridos=None, apagar=None, certas=(), lugar
     """Print dos pedaços `segs`, empilhados. `certas`: faixas (faixa_certa) das questões que aparecem no print; a cor do
     gabarito só é tirada dentro delas. Os pedaços ficam na margem comum da coluna quando a moldura dela foi tirada (Unitins):
     alinhados cada um pela própria tinta, a alternativa sozinha no alto da outra coluna saía do prumo. `lugares` (dicionário
-    vazio): recebe, de cada pedaço, o x do PDF que ficou na borda esquerda do print (fora_do_prumo)."""
+    vazio): recebe, de cada pedaço, o x do PDF que ficou na borda esquerda do print, e a largura antes de reduzir (fora_do_prumo)."""
     imgs, recuos, bordas = [], [], []
     for k_, (p, r) in enumerate(segs):
         if r.height < 8:
@@ -1324,6 +1326,8 @@ def render(pdf, segs, marcas=None, coloridos=None, apagar=None, certas=(), lugar
     for i, d_ in zip(imgs, dx):
         out.paste(i, (d_, y))
         y += i.height + gap
+    if lugares is not None:
+        lugares['largura'] = out.width
     if out.width > LARG_MAX:
         out = out.resize((LARG_MAX, round(out.height * LARG_MAX / out.width)), Image.LANCZOS)
     return out
