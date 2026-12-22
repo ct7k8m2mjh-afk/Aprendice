@@ -32,8 +32,8 @@ para ser aprovados nas universidades". O critério completo, com exemplos de rui
 
 Para cada item, confira e melhore (menor mudança possível):
 - Objetivo: o aluno MEMORIZAR o conteúdo (dono, 16/12/2026). Texto longo atrapalha: corte tudo que não ajuda a lembrar.
-- Frente curta (até ~90 caracteres), uma ideia, pergunta aberta e precisa; pede para FAZER ou EXPLICAR o que a prova
-  cobra, não o nome de um conceito de manual. Verso: UMA PALAVRA ou UMA PALAVRA COMPOSTA (ou um número/símbolo; dono, 16/12/2026). Pergunta ambígua (a
+- Frente curta (até ~90 caracteres), uma ideia, pergunta aberta e precisa; pede o NOME que a prova cobra (conceito,
+  processo, estrutura, lei, fórmula), nunca metalinguagem que a prova não pede (extrapolação, dêitico…). Verso: UMA PALAVRA ou UMA PALAVRA COMPOSTA (dono, 16/12/2026). Pergunta ambígua (a
   resposta serviria para outra pergunta, ou quem sabe pode hesitar entre duas): reescreva até ficar uma só; se a
   resposta não cabe numa palavra, reescreva a pergunta até caber.
 - Frase de completar: até ~120 caracteres, uma lacuna "___" com o termo que a prova cobra; só uma resposta possível.

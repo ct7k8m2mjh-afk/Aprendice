@@ -1,7 +1,7 @@
 """Índice do banco de questões reais por matéria, para a revisão das perguntas dos flashcards (22/12/2026).
 
 Uso: python3 ferramentas/fabrica/flash_perguntas_banco.py <pasta_de_saida>
-Gera, para cada matéria: <m>.tsv (prova, número, tema, conteúdo, começo do texto da questão) e <m>-freq.txt
+Gera, para cada matéria: <m>.tsv (prova, número, tema, conteúdo, texto da questão) e <m>-freq.txt
 (quantas questões do banco há em cada conteúdo). Serve para o escritor e as lentes verem o que a prova cobra e com
 que palavras. A saída é grande e não entra no repositório.
 """
@@ -20,7 +20,7 @@ for f in sorted(glob.glob(os.path.join(RAIZ, 'app/conteudo-fonte/provas/*/prova.
         t = q.get('transcricao') or q.get('texto') or ''
         if not isinstance(t, str):
             t = json.dumps(t, ensure_ascii=False)
-        por_materia[m].append((d['id'], q.get('n'), q.get('tema'), q.get('conteudo'), ' '.join(t.split())[:900]))
+        por_materia[m].append((d['id'], q.get('n'), q.get('tema'), q.get('conteudo'), ' '.join(t.split())))
 for m, linhas in por_materia.items():
     nomes = {}
     p = os.path.join(RAIZ, f'app/conteudo-fonte/materias/{m}.json')

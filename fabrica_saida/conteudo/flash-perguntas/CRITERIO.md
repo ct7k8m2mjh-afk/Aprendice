@@ -43,7 +43,7 @@ pontos.
 
 **R3. Termo técnico como a banca usa.** O nome que aparece nas provas e nos livros adotados (crossing-over ou
 permutação; ligação de hidrogênio; quantidade de movimento; exclusivo metropolitano). Sem gíria de cursinho, sem
-apelido, sem palavra rara que a prova não usa. A pergunta dá a definição ou a situação com as palavras da prova, e a
+apelido que a prova não usa, sem palavra rara que a prova não usa. A pergunta dá a definição ou a situação com as palavras da prova, e a
 resposta é o termo.
 
 **R4. Pede o que a prova pede.** O cartão cobra um destes: nome do conceito, processo, estrutura, substância, lei,
@@ -53,6 +53,9 @@ pede de cor), nunca dica de estudo ("onde costuma estar a ideia principal?") e n
 matéria (ex.: IMC num cartão de Matemática).
 - Teste: "Consigo apontar uma questão real (do mapa ou do banco) em que saber este termo decide a resposta?" Se não,
   o fato sai (classe c).
+- Duas provas valem, iguais para tirar e para pôr um cartão: (1) o termo aparece em questão real; ou (2) é o nome da
+  lei, da fórmula, do teorema ou do conceito necessário para resolver um tipo de questão frequente (citar o conteúdo e
+  a contagem). Em Mat, Fís e Quí, zero ocorrência do nome no banco não basta para tirar o cartão.
 
 **R5. Nível de quem vai prestar a prova.** Nem óbvio (o aluno acerta sem estudar: "Que astro fica entre o Sol e a
 Terra no eclipse solar?"; "O que significa funny?") nem de faculdade (detalhe que só aparece em curso superior).
@@ -63,28 +66,39 @@ pergunta ("Que ligação une átomos…? Ligação covalente" é aceitável porq
 resposta; "Como se chama a equação exponencial com incógnita no expoente?" não). Também não entrega por eliminação
 óbvia nem por pista gramatical que só serve a uma palavra.
 
+A regra vale para todas as formas de `aceita`, não só para o verso.
+
 **R7. Uma só resposta possível.** Quem sabe tem certeza. A pergunta fecha a categoria ("Que hormônio…", "Que
 organela…", "Que lei…") e traz o detalhe que exclui o vizinho (outro nível de detalhe, outro exemplo, outro termo
 aparentado). Teste do leitor cego: um professor que lê só a pergunta dá a mesma resposta, sem "depende".
 A mesma resposta não serve a dois cartões da matéria.
 
 **R8. Resposta de uma palavra ou palavra composta**, digitável no teclado: sem fração, sem expressão, sem número de
-conta. Sigla só quando a prova usa a sigla (TSH, IDH, CLT).
+conta. Sigla só quando a prova usa a sigla (TSH, IDH, CLT). Resposta genérica ou de duas opções (direita/esquerda,
+aumenta/diminui, zero, constante, quantidade) não é resposta de cartão. Em Inglês a resposta é em português, salvo
+quando a palavra inglesa é o que se decora (must, going to, simple past).
 
 **R9. Teórico, para decorar.** Nada que exija conta, montar cruzamento, resolver problema ou raciocínio em etapas.
 Em Mat, Fís e Quí: o nome do conceito, da lei, da fórmula, da propriedade, da grandeza, da unidade. Pergunta que pede
 o resultado de um caso particular ("chance de filha daltônica?", "que posição têm as retas y = 3x + 1 e y = 3x − 5?")
-vira pergunta sobre o conceito geral, ou o fato é trocado.
+vira pergunta sobre o conceito geral, ou o fato é trocado; caso particular só fica quando a resposta é um termo que
+vale fora dele. Em Português vale a forma que a norma fixa (este → aquele, haver impessoal, embora + subjuntivo,
+assistir a, é proibida a); transformar uma frase (voz, discurso) é exercício: o cartão pede o nome da voz ou do
+discurso.
 
 **R10. Curta.** Frente até cerca de 90 caracteres (Português pode chegar a 150 quando cita uma frase de exemplo).
 Sem oração intercalada que não ajuda a decidir a resposta. Cada palavra da pergunta ou fecha a resposta ou sai.
+90 é teto, não alvo: a pergunta reescrita não fica mais longa que a original, salvo quando o acréscimo elimina uma
+segunda resposta ou uma entrega. O R10 vence o R11. Flashcard não tem lacuna "___".
 
 **R11. Contexto de prova quando ajuda a fixar.** A banca quase sempre parte de uma situação (hemácia em água
 destilada, barbitúricos e fígado, anel de Malpighi, naftalina no armário). A situação clássica das provas na pergunta
 é boa, desde que continue uma frase só e não crie segunda resposta.
 
 **R12. Português do Brasil correto e simples.** Voz ativa, sem emoji, sem aspas desnecessárias, símbolos e fórmulas
-escritos como a prova escreve (H₂SO₄, Na⁺, ΔH).
+escritos como a prova escreve (H₂SO₄, Na⁺, ΔH). Nada de enunciado de prova copiado ou parafraseado de perto.
+
+**Cartão de imagem.** A pergunta confere com a figura e não a torna dispensável.
 
 ## 4. O que cobrar em cada matéria (prioridade)
 
@@ -120,13 +134,16 @@ escritos como a prova escreve (H₂SO₄, Na⁺, ΔH).
 
 - **(a) Fica como está.** Cumpre R1 a R12.
 - **(b) Reescrever só a pergunta.** O fato e a resposta são o que a prova cobra, mas a redação falha em alguma regra
-  (R1, R2, R3, R6, R7, R10, R11, R12). Mesmo fato, mesma resposta: o desenho do cartão continua valendo.
+  (R1, R2, R3, R6, R7, R9, R10, R11, R12). Mesmo fato, mesma resposta: o desenho do cartão continua valendo.
 - **(c) Trocar o fato.** O que o cartão pergunta não é o que a prova cobra (R4, R5), ou exige conta (R9), ou não há
   como chegar a uma só resposta de uma palavra (R7, R8). Entra no lugar outro conteúdo do mesmo tema, com a indicação
-  das provas em que aparece. O id não muda; o desenho entra em `desenhos-a-refazer.json`.
+  das provas em que aparece. **Resposta nova leva id novo**, nunca reaproveitando número já usado; o antigo sai do
+  conteúdo e a troca vai para `ids-trocados.json`. Se o desenho não servir, entra em `desenhos-a-refazer.json`.
 
 Na dúvida entre (a) e (b): se a pergunta nova não for claramente melhor para o aluno, fica (a). Na dúvida entre (b) e
-(c): prefira (b), porque preserva o desenho. Mudar por mudar não é melhoria.
+(c): (b) só quando o fato e a resposta são o que a prova cobra e cumprem R8 e R9. O desenho não decide. Mudar por mudar não é melhoria.
+O (b) também passa pela lente de fatos. Peso do cartão novo = frequência do conteúdo no banco; conteúdo com muitas
+questões e nenhum cartão tem prioridade nas trocas.
 
 ## 6. Campos `aceita` e `quase`
 
@@ -136,6 +153,9 @@ Na dúvida entre (a) e (b): se a pergunta nova não for claramente melhor para o
 - `quase`: resposta aparentada e **errada ou incompleta**: o íon no lugar do composto (SO₄ ou sulfato para ácido
   sulfúrico), a fórmula pela metade, o termo vizinho (isóbaros para isótopos), o grupo no lugar do exemplo.
 - Nunca uma resposta certa em `quase`; nunca o erro grosseiro ou o oposto em `quase`.
+- `essencial`: um item só, e palavra solta só quando ela sozinha já é a resposta completa ("Que lei…?" → cossenos).
+  Se não é ("liso", "eixo", "angular"), o essencial é o verso inteiro. Palavra solta que responde vai também em `aceita`.
+- Depois de mexer, teste no corretor também o erro que o cartão quer pegar: ele não pode dar "certo".
 - Toda resposta com fórmula ou símbolo é conferida no corretor do site (`app/scripts/confere_flash.ts`).
 
 ## 7. Lentes (princípio 3)

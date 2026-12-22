@@ -37,9 +37,9 @@ para ser aprovados nas universidades". O critério completo, com exemplos de rui
   nome do conceito, fórmula, lei ou propriedade (ex.: lado do triângulo retângulo → Pitágoras).
 - Objetivo do flashcard (dono, 16/12/2026): ajudar o aluno a MEMORIZAR o conteúdo. Por isso, textos curtos: pergunta o
   mais curta possível, resposta de uma palavra ou palavra composta, `erro_comum` e apoio também curtos.
-- Flashcard: pergunta curta no estilo das questões discursivas (a pergunta pede para FAZER ou EXPLICAR algo que a
-  prova cobra, não o nome de um conceito de manual), feita com cuidado para que a resposta seja UMA PALAVRA ou UMA PALAVRA
-  COMPOSTA (ex.: Hemólise, Auxina, Bomba de sódio-potássio; ou um número/símbolo; dono, 16/12/2026). Pergunta curta,
+- Flashcard: pergunta curta no estilo das questões discursivas (a pergunta pede o NOME que a prova cobra:
+  conceito, processo, estrutura, lei, fórmula; nunca metalinguagem que a prova não pede: extrapolação, dêitico…), feita com cuidado para que a resposta seja UMA PALAVRA ou UMA PALAVRA
+  COMPOSTA (ex.: Hemólise, Auxina, Bomba de sódio-potássio; dono, 16/12/2026). Pergunta curta,
   direta e SEM AMBIGUIDADE: quem sabe tem certeza da resposta; nunca uma resposta que serviria para várias perguntas.
   Referência: as questões discursivas dos vestibulares (docs/pesquisa/mapa_discursivas.md), sobretudo em Quí e Bio. Frente até ~90 caracteres; verso: a palavra. Uma só resposta certa
   possível; formas equivalentes vão em `aceita`.
@@ -69,13 +69,13 @@ para ser aprovados nas universidades". O critério completo, com exemplos de rui
 - Notação: expoente com "^" ("10^-3"), índice com "_" ("v_0"). Unidades do SI com espaço ("20 m/s" é velocidade, não
   fração: unidade composta pode ficar com barra).
 - Sem emoji. Português do Brasil, frases curtas, voz ativa. Inglês: a pergunta pode trazer uma palavra ou frase curta em
-  inglês (autoral), mas a pergunta e a resposta são em português; a frase de completar pode ser em inglês quando a lacuna
+  inglês (autoral), mas a pergunta e a resposta são em português (salvo quando a palavra inglesa é o que se decora: must, going to, simple past); a frase de completar pode ser em inglês quando a lacuna
   é de vocabulário/gramática em inglês.
 - Nada de enunciado de prova copiado ou parafraseado de perto.
-- `essencial`: 1 a 3 termos que a resposta do aluno precisa conter (a correção automática procura esses termos).
+- `essencial`: um item só: o verso, ou a palavra que sozinha já é a resposta completa (a correção automática procura
+  esse termo; "liso" ou "angular" soltos não são resposta).
   `aceita`: TODAS as formas equivalentes CERTAS que um aluno que sabe escreveria (dono, 16/12/2026: "ampliar o
-  vocabulário"): sinônimo, sigla e nome por extenso, plural, nome alternativo, número escrito de outro jeito (2,5 kWh /
-  2500 Wh). Não precisa listar a grafia sem acento nem com erro de digitação: o corretor do site já aceita e avisa.
+  vocabulário"): sinônimo, sigla e nome por extenso, plural, nome alternativo (rim e rins; TSH e hormônio tireoestimulante). Não precisa listar a grafia sem acento nem com erro de digitação: o corretor do site já aceita e avisa.
   `quase` (dono, 16/12/2026): 2 a 5 respostas APARENTADAS, ERRADAS para esta pergunta, que mostram que o aluno chegou
   perto (ex.: "Qual a principal função da mitocôndria?" → certa: produção de energia / ATP; quase: respiração
   celular). O cartão responde "Foi quase". Nunca ponha em `quase` uma resposta certa (essa vai em `aceita`) nem o erro

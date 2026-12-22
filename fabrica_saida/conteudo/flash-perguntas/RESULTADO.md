@@ -271,3 +271,66 @@ Só a pergunta reescrita (8):
 - `ing-d065` (**Must**) — antes: Que modal expressa dedução quase certa, como em ‘She ___ be tired’? · depois: Que modal completa a dedução quase certa em ‘She worked all night; she ___ be tired’?
 - `ing-d067` (**Simple past**) — antes: Que tempo verbal se usa para ação concluída com ‘yesterday’? · depois: Que tempo verbal indica ação concluída em frases com ‘yesterday’?
 
+
+# Rodada da revisão independente (22/12/2026)
+
+A coordenação revisou a entrega no corretor do site (`REVISAO-COORDENACAO.md`, 108 pontos). 121 cartões mudaram; 13 trocaram de resposta e têm id novo. Onde esta parte difere da de cima, vale esta.
+
+## Resposta trocada (id novo)
+
+- `qui-d039` → `qui-d065` — antes: Na síntese N₂ + 3 H₂ ⇌ 2 NH₃, para que lado o equilíbrio se desloca ao retirar NH₃? → **Direita** · depois: Que princípio prevê para que lado o equilíbrio se desloca quando ele é perturbado? → **Princípio de Le Chatelier** · desenho antigo serve
+- `qui-d055` → `qui-d066` — antes: Que parte da molécula torna o octan-1-ol quase insolúvel em água? → **Cadeia apolar** · depois: Que nome recebe a parte da molécula que repele a água, como a cadeia do octan-1-ol? → **Hidrofóbica** · desenho antigo serve
+- `fis-d036` → `fis-d075` — antes: O que acontece com o diâmetro do furo de uma chapa metálica quando ela é aquecida? → **Aumenta** · depois: Que fenômeno faz aumentar o furo de uma chapa metálica quando ela é aquecida? → **Dilatação térmica** · desenho antigo serve
+- `fis-d065` → `fis-d076` — antes: Quantos polos magnéticos tem cada metade de um ímã partido ao meio? → **Dois** · depois: Que propriedade explica por que um ímã partido ao meio vira dois ímãs completos? → **Inseparabilidade dos polos** · desenho antigo serve
+- `ing-d060` → `ing-d092` — antes: Em ‘He lost, which surprised everyone’, o que surpreendeu a todos? → **Derrota** · depois: Em ‘Anna, whose car broke down, took a bus’, que pronome relativo traduz ‘whose’? → **Cujo** · desenho antigo não serve
+- `ing-d064` → `ing-d093` — antes: Qual o comparativo de superioridade de ‘big’? → **Bigger** · depois: Em ‘My dog is bigger than yours’, que grau do adjetivo ‘bigger’ expressa? → **Comparativo** · desenho antigo serve
+- `por-d010` → `por-d064` — antes: Na voz passiva analítica, como fica o verbo de “A comissão aprovou o projeto”? → **Foi aprovado** · depois: Que tipo de voz passiva há em “O projeto foi aprovado pela comissão”? → **Passiva analítica** · desenho antigo serve
+- `por-d011` → `por-d065` — antes: Na voz ativa, como fica o verbo de “As vacinas serão distribuídas pelo governo”? → **Distribuirá** · depois: Que função tem “pelo governo” em “As vacinas serão distribuídas pelo governo”? → **Agente da passiva** · desenho antigo serve
+- `por-d012` → `por-d066` — antes: Na voz passiva analítica, como fica o verbo de “Vendem-se casas na praia”? → **São vendidas** · depois: Que tipo de voz passiva há em “Vendem-se casas na praia”? → **Passiva sintética** · desenho antigo serve
+- `por-d013` → `por-d067` — antes: No discurso indireto, como fica “estou” em “— Eu estou cansada — disse Ana”? → **Estava** · depois: Que tipo de discurso há em “Ana disse que estava cansada”? → **Discurso indireto** · desenho antigo serve
+- `por-d015` → `por-d068` — antes: No discurso direto, como fica “voltaria” em “O médico disse que ele mesmo voltaria logo”? → **Voltarei** · depois: Que tipo de discurso há em “— Voltarei logo — disse o médico”? → **Discurso direto** · desenho antigo serve
+- `por-d030` → `por-d069` — antes: Que termos a vírgula separa indevidamente em “Os alunos do terceiro ano, fizeram a prova”? → **Sujeito e verbo** · depois: Que termo a vírgula separa indevidamente do verbo em “Os alunos do terceiro ano, fizeram a prova”? → **Sujeito** · desenho antigo serve
+- `por-d038` → `por-d070` — antes: Que tema barroco expressa “Depois da Luz se segue a noite escura” (Gregório de Matos)? → **Fugacidade** · depois: A que escola literária pertence o verso “Depois da Luz se segue a noite escura”, de Gregório de Matos? → **Barroco** · desenho antigo serve
+
+## Só a pergunta mudou
+
+- `bio-d061` (**Glicólise**) — antes: Que etapa da respiração celular quebra a glicose em piruvato, no citosol? · depois: Que etapa da respiração celular ocorre no citosol e produz piruvato?
+- `bio-d036` (**Glicosúria**) — antes: Como se chama a presença de glicose na urina, comum no diabetes descontrolado? · depois: Como se chama a presença de açúcar na urina, comum no diabetes descontrolado?
+- `bio-i05` (**Átrio direito**) — antes: Qual estrutura é indicada pelo número 1? · depois: Que câmara do coração é indicada pelo número 1?
+- `bio-i06` (**Artéria aorta**) — antes: Qual estrutura é indicada pelo número 1? · depois: Que vaso ligado ao coração é indicado pelo número 1?
+- `bio-i07` (**Veia cava superior**) — antes: Qual estrutura é indicada pelo número 1? · depois: Que vaso ligado ao coração é indicado pelo número 1?
+- `bio-i08` (**Ventrículo esquerdo**) — antes: Qual estrutura é indicada pelo número 1? · depois: Que câmara do coração é indicada pelo número 1?
+- `bio-i09` (**Fígado**) — antes: Qual estrutura é indicada pelo número 1? · depois: Que órgão é indicado pelo número 1?
+- `bio-i10` (**Vesícula biliar**) — antes: Qual estrutura é indicada pelo número 1? · depois: Que órgão é indicado pelo número 1?
+- `bio-i11` (**Estômago**) — antes: Qual estrutura é indicada pelo número 1? · depois: Que órgão é indicado pelo número 1?
+- `bio-i12` (**Pâncreas**) — antes: Qual estrutura é indicada pelo número 1? · depois: Que órgão é indicado pelo número 1?
+- `mat-d028` (**Média geométrica**) — antes: A altura relativa à hipotenusa é que média das projeções dos catetos? · depois: Que média das projeções dos catetos é igual à altura relativa à hipotenusa?
+- `mat-d066` (**Relações de Girard**) — antes: Que relações ligam os coeficientes de uma equação à soma e ao produto de suas raízes? · depois: Que relações ligam os coeficientes de uma equação polinomial à soma e ao produto das raízes?
+- `por-d040` (**Mal do século**) — antes: Que nome recebe o tédio com desejo de morte da 2ª geração romântica, como em “Se eu morresse amanhã”? · depois: Que expressão nomeia o pessimismo e o desejo de morte da 2ª geração romântica, como em “Se eu morresse amanhã”?
+- `por-d041` (**Abolicionismo**) — antes: Que causa Castro Alves defende em “O navio negreiro”, ao bradar “Senhor Deus dos desgraçados!”? · depois: Que causa Castro Alves defende no poema “O navio negreiro”?
+- `por-d047` (**Oralidade**) — antes: Que traço modernista Oswald valoriza em “Para dizerem milho dizem mio / Para melhor dizem mió”? · depois: Como se chama a presença de marcas da fala no texto escrito, como “mio” por “milho” num poema de Oswald?
+- `qui-d005` (**Angular**) — antes: Qual a geometria da molécula de H₂S? · depois: Qual é a geometria da molécula de H₂S?
+- `qui-d006` (**Trigonal plana**) — antes: Qual a geometria da molécula de BF₃? · depois: Qual é a geometria da molécula de BF₃?
+- `qui-d032` (**Lei de Dalton**) — antes: Que lei diz que a pressão de uma mistura gasosa é a soma das pressões parciais? · depois: Que lei soma a pressão que cada gás exerceria sozinho para dar a pressão total da mistura?
+- `qui-d057` (**Etanoato de sódio**) — antes: Que sal se forma na saponificação do etanoato de etila com NaOH? · depois: Que sal se forma na saponificação do éster CH₃COOCH₂CH₃ com NaOH?
+- `qui-d060` (**Eteno**) — antes: Qual é o monômero do polímero de fórmula (–CH₂–CH₂–)ₙ, usado em sacolas plásticas? · depois: Que alceno é o monômero do plástico mais usado em sacolas de supermercado?
+- `qui-i06` (**Balão volumétrico**) — antes: Que vidraria, usada para preparar soluções de volume exato, é indicada pelo número 1? · depois: Que vidraria, usada para preparar soluções de concentração exata, é indicada pelo número 1?
+- `fis-d056` (**Primeira lei de Ohm**) — antes: Que lei diz que a tensão num resistor é proporcional à corrente, à temperatura constante? · depois: Que lei diz que, à temperatura constante, a tensão num resistor é proporcional à corrente?
+- `fs-d069` (**Alteridade**) — antes: Que conceito da antropologia designa o reconhecimento do outro como diferente de si? · depois: Como a Antropologia chama a condição de ser outro, diferente de quem observa?
+- `fs-d062` (**Sociedade em rede**) — antes: Como Manuel Castells chama a sociedade estruturada pelas tecnologias de informação? · depois: Como Manuel Castells chama a sociedade interligada globalmente pelas tecnologias digitais?
+- `geo-d009` (**Intraplaca**) — antes: Que posição na placa tectônica explica os poucos terremotos fortes no Brasil? · depois: Que tipo de sismo ocorre longe das bordas tectônicas, como quase todos os do Brasil?
+- `geo-d024` (**Taiga**) — antes: Que formação vegetal de coníferas domina as áreas frias do Hemisfério Norte? · depois: Que formação vegetal, de pinheiros e abetos, domina as áreas frias do Hemisfério Norte?
+- `geo-d035` (**Metropolização**) — antes: Que processo faz uma grande cidade concentrar população e polarizar os municípios vizinhos? · depois: Que processo torna uma grande cidade o polo de serviços e empregos dos municípios vizinhos?
+- `geo-d036` (**Mecanização**) — antes: Que processo trocou trabalhadores por tratores e colheitadeiras e impulsionou o êxodo rural? · depois: Que processo trocou trabalhadores do campo por máquinas e impulsionou o êxodo rural?
+- `geo-d044` (**Hidrelétrica**) — antes: Qual a principal fonte da matriz elétrica brasileira? · depois: Qual é a principal fonte da matriz elétrica brasileira?
+- `his-d017` (**Exclusivo metropolitano**) — antes: Que regra obrigava a colônia a comerciar só com a metrópole? · depois: Que regra mercantilista proibia os colonos de comerciar com outros países?
+- `his-d024` (**Eusébio de Queirós**) — antes: Que nome recebeu a lei de 1850 que extinguiu de fato o tráfico de africanos para o Brasil? · depois: Que lei de 1850 acabou de fato com o tráfico de africanos escravizados para o Brasil?
+- `his-d040` (**Constituição Cidadã**) — antes: Por que nome ficou conhecida a Constituição de 1988, pela ampliação de direitos que trouxe? · depois: Que nome ganhou a Constituição de 1988 por ampliar direitos e garantias?
+- `his-d042` (**Revolução Constitucionalista**) — antes: Que levante armado paulista de 1932 enfrentou o Governo Provisório de Vargas? · depois: Por que nome ficou conhecida a Revolução de 1932, levante de São Paulo contra Vargas?
+- `ing-d022` (**Por exemplo**) — antes: Em ‘Some fruits, for instance oranges, are sour’, o que significa ‘for instance’? · depois: Em ‘Some fruits are sour; for instance, green apples’, o que significa ‘for instance’?
+- `ing-d059` (**Meninos**) — antes: Em ‘The boys met the girl, but they left without her’, a quem ‘they’ se refere? · depois: Em ‘The boys met Anna, but they left without her’, a quem ‘they’ se refere?
+- `ing-d065` (**Must**) — antes: Que modal completa a dedução quase certa em ‘She worked all night; she ___ be tired’? · depois: Que modal do inglês indica dedução quase certa, como em “ela deve estar cansada”?
+
+## Só as respostas aceitas, as de "Foi quase", o essencial ou a fonte (72)
+
+`bio-d002`, `bio-d005`, `bio-d011`, `bio-d017`, `bio-d022`, `bio-d026`, `bio-d045`, `bio-d050`, `bio-d051`, `bio-d052`, `bio-d057`, `bio-d059`, `bio-i02`, `bio-i15`, `mat-d006`, `mat-d016`, `mat-d030`, `mat-d031`, `mat-d032`, `mat-d033`, `mat-d035`, `mat-d037`, `mat-d064`, `mat-d043`, `mat-d045`, `mat-d046`, `mat-d065`, `mat-d053`, `mat-d058`, `por-d021`, `por-d062`, `por-d035`, `por-d036`, `por-d048`, `por-d054`, `qui-d002`, `qui-d014`, `qui-d063`, `qui-d026`, `qui-d030`, `qui-d064`, `qui-d044`, `qui-d047`, `qui-i03`, `fis-d007`, `fis-d012`, `fis-d014`, `fis-d070`, `fis-d071`, `fis-d039`, `fis-d073`, `fs-d005`, `fs-d033`, `fs-d068`, `fs-d070`, `geo-d003`, `geo-d006`, `his-d071`, `his-d031`, `his-d033`, `his-d074`, `his-d059`, `ing-d071`, `ing-d072`, `ing-d073`, `ing-d075`, `ing-d018`, `ing-d077`, `ing-d082`, `ing-d083`, `ing-d086`, `ing-d089`
