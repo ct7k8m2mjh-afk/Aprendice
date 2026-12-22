@@ -38,6 +38,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 
 ## Para a coordenação
 
+- **Gabarito com ressalva** P999381f0 (UFSM 2025 q9, F04.3; oficial A): a IV só é verdadeira se "trabalho" for a energia total
+  gasta; I, II e III são falsas, e A é a única alternativa possível. A leitura vai no passo.
 - **Gabarito com ressalva** Pb7a742d3 (UERR 2024 q38, F04.1; oficial C, certa): a A ("a variação da energia cinética é constante")
   também se defende ao pé da letra, porque a variação é zero em todo o trecho. C mantida; a resolução explica a troca.
 - **Erro de física corrigido (informação)** P806713a7 (Fuvest 2026, colher na xícara, F03.6): a imagem 1 é equilíbrio instável, não
@@ -45,7 +47,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   letra E não muda. Sem resolução publicada para comparar (site do Objetivo bloqueado nesta sessão).
 - **Gabarito com ressalva** Pf3199817 (Unicentro 2027 q45, F03.6; oficial C): com 45°, a D, lida como soma de números, também
   dá o peso. C mantida; o alerta registra.
-- **Preliminares conferidos** P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
+- **Preliminares conferidos** P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
 - **PROVA INTEIRA A CONFERIR: URCA 2027.1 (`urca-2027-1`)**: a banca publicou o gabarito definitivo em 13/11/2026 (há questões
   "NULA" no 1º dia), e o `prova.json` ainda usa o preliminar. Os PDFs não abrem nesta sessão (rede bloqueada):
   https://cdn.blog.estrategiavestibulares.com.br/vestibulares/wp-content/uploads/2026/11/Gabarito-Oficial-1o-dia.pdf e
@@ -119,6 +121,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - PRINT, F04.2 (baixa): Pe95eb0ed (UFPR 2026 q11) com uma linha cortada e duplicada no topo; P40f21c58 (PUC Minas 2022/2 q40)
   com o número da página no meio. Pf53c5ee1 (UFSM 2024 q18) diz "mesmas hipóteses" da q17 (g = 9,81 m/s²), que o print não
   mostra: falta o texto-base.
+- PRINT P4a412374 (UFU 2023 q22, F04.3): corta ao meio a linha da alternativa D; recortar de novo.
 - PRINT P60369b64 (UFT 2022/2 q55, F03.2): a figura D está cortada embaixo (falta o chão); dá para resolver.
 - PRINT P5a880439 (Fatec 2022/2 q17, F03.1): os quadrinhos estão cortados na metade direita da página; a pergunta é
   justamente sobre o segundo quadrinho (dá para ver o foguete, mas não o título inteiro). Conferir também a q16, que usa
