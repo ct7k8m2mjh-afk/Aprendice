@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { EH_PREVIA, MATERIAS_COM_CONTEUDO, useConteudoMaterias } from '../dados/conteudo';
 import { MATERIAS_MENU, materia as infoMateria } from '../dados/materias';
@@ -17,8 +17,8 @@ import { alterna, ehTodas, marcadasIniciais, mudouEscolha, naOrdem } from '../lo
 /**
  * Aba Flashcards (cartão aprovado pelo dono em 16/12/2026, modelo "Camadas"): abre direto no cartão, com os cartões
  * vencidos e novos de todas as matérias (ou das escolhidas em "Escolha sua matéria"), na mesma agenda da sessão por
- * matéria. Em cima: o título, "Escolha sua matéria" (com destaque calmo só na primeira visita), a tela cheia e a faixa
- * fina com o progresso; embaixo do cartão, a linha "Próximo: <matéria>" e "+N cartões".
+ * matéria. Em cima: o título, "Escolha sua matéria" (com destaque calmo só na primeira visita) e a tela cheia; no pé da
+ * janela, encostada na borda de baixo, a barra com o progresso, o próximo e "+N cartões" (dono, 22/12/2026).
  */
 
 type Rodada = { k: string; fila: ItemRodada[]; i: number; res: Record<string, Nota> };
@@ -83,6 +83,14 @@ export function FlashcardsGeral() {
   const entendi = () => { setPrimeira(false); marcaViuEscolha(); };
   const [menu, setMenu] = useState(false);
   const telaCheia = useTelaCheia();
+  // onde a coluna da aba começa na página: com isso ela ocupa a altura da janela e a barra do pé encosta na borda de baixo
+  const col = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const mede = () => { const e = col.current; if (e) e.style.setProperty('--fcard-topo', Math.round(e.getBoundingClientRect().top + scrollY) + 'px'); };
+    mede();
+    addEventListener('resize', mede);
+    return () => removeEventListener('resize', mede);
+  });
 
   const novaRodada = () => {
     try { sessionStorage.removeItem(CHAVE_RODADA); } catch { /* sem armazenamento */ }
@@ -161,21 +169,27 @@ export function FlashcardsGeral() {
   const todos = cartoesDe[it.m] || [];
   const c = todos.find((x) => x.id === it.id);
   const avanca = (n: Nota) => setRodada((r) => (r ? { ...r, i: r.i + 1, res: { ...r.res, [it.id]: n } } : r));
+  const prox = fila[i + 1] ? infoMateria(fila[i + 1].m) : undefined;
+  const resto = Math.max(0, total - i - 2);
   return (
-    <div className="conteudo fcard-tela"><div className="fcard-col">
+    <div className="conteudo fcard-tela"><div className="fcard-col" ref={col}>
       {cab}
-      <p className="fcard-info num">
-        <Icone nome="cartas" />
-        <span>Cartão <b>{i + 1}</b> de {total}</span>
-        <i className="fcard-prog" role="progressbar" aria-label="Progresso da rodada" aria-valuemin={0} aria-valuemax={total} aria-valuenow={i + 1}><i style={{ width: `${((i + 1) / total) * 100}%` }} /></i>
-        <i className="fcard-sep" aria-hidden>·</i><span>{nomeFiltro(escolhidasDisp, disponiveis)}</span>
-      </p>
       {c && mc ? (
-        <FlashcardView m={it.m} c={c} todos={todos} dic={mc.dic} proximos={fila.slice(i + 1, i + 2).map((x) => ({ m: x.m }))} resto={Math.max(0, total - i - 2)}
+        <FlashcardView m={it.m} c={c} todos={todos} dic={mc.dic} proximos={fila.slice(i + 1, i + 4).map((x) => ({ m: x.m }))} resto={resto} semLinha
           aoNotar={(n, origem) => { notaFlash(it.m, c.id, n, origem); avanca(n); }} />
       ) : (
         <div className="vazio"><p>Este cartão não está mais disponível.</p><button type="button" className="btn sec" onClick={() => setRodada((r) => (r ? { ...r, i: r.i + 1 } : r))}>Pular</button></div>
       )}
+      {/* a barra do pé da tela (dono, 22/12/2026: "deixe a informação da quantidade de cartão embaixo dos flashcards na
+          horizontal encostando na linha do pc no horizonte"); o próximo e o "+N" já são lidos dentro do cartão */}
+      <p className="fcard-info fcard-pe num">
+        <Icone nome="cartas" />
+        <span>Cartão <b>{i + 1}</b> de {total}</span>
+        <i className="fcard-prog" role="progressbar" aria-label="Progresso da rodada" aria-valuemin={0} aria-valuemax={total} aria-valuenow={i + 1}><i style={{ width: `${((i + 1) / total) * 100}%` }} /></i>
+        <i className="fcard-sep" aria-hidden>·</i><span>{nomeFiltro(escolhidasDisp, disponiveis)}</span>
+        {prox && <span className="fcard-pe-prox" aria-hidden style={{ '--k': prox.paleta.principal } as CSSProperties}><i />Próximo: <b>{prox.nome}</b></span>}
+        {resto > 0 && <span className="fcard-pe-mais" aria-hidden>+{resto} {resto === 1 ? 'cartão' : 'cartões'}</span>}
+      </p>
     </div></div>
   );
 }
