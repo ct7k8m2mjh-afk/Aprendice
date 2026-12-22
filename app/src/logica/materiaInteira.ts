@@ -29,9 +29,9 @@ export const AREAS_MAT: readonly AreaDef[] = [
   { nome: 'Números e álgebra', casas: [{ nome: 'Conjuntos numéricos' }, { nome: 'Radiciação' }, { nome: 'Teoria elementar dos conjuntos' }, { nome: 'Expressões numéricas e algébricas' }, { nome: 'Matemática financeira' }, { nome: 'Lógica e sistemas de numeração' }] },
   { nome: 'Funções', casas: [{ nome: 'Introdução às funções' }, { nome: 'Equações e sistemas' }, { nome: 'Funções' }, { nome: 'Exponenciais e logaritmos' }, { nome: 'Sequências numéricas' }] },
   { nome: 'Geometria plana e trigonometria', casas: [{ nome: 'Introdução à Geometria plana' }, { nome: 'Triângulos' }, { nome: 'Áreas e polígonos' }, { nome: 'Trigonometria' }, { nome: 'Razão de divisão de segmento' }, { nome: 'Isometrias' }] },
-  { nome: 'Geometria espacial e analítica', casas: [{ nome: 'Geometria espacial' }, { nome: 'Geometria posicional e poliedros' }, { nome: 'Corpos redondos' }, { nome: 'Geometria analítica' }, { nome: 'Cônicas' }] },
-  { nome: 'Contagem e estatística', casas: [{ nome: 'Análise combinatória e probabilidade' }, { nome: 'Probabilidade' }, { nome: 'Análise combinatória' }, { nome: 'Estatística' }] },
-  { nome: 'Álgebra avançada', casas: [{ nome: 'Álgebra linear' }, { nome: 'Polinômios e números complexos' }, { nome: 'Equações polinomiais' }, { nome: 'Polinômios' }] },
+  { nome: 'Geometria espacial e analítica', casas: [{ nome: 'Geometria espacial' }, { nome: 'Geometria posicional e poliedros' }, { nome: 'Pirâmide regular e inscrições' }, { nome: 'Geometria analítica' }, { nome: 'Cônicas' }] },
+  { nome: 'Contagem e estatística', casas: [{ nome: 'Análise combinatória' }, { nome: 'Fatorial e binômio de Newton' }, { nome: 'Probabilidade' }, { nome: 'Estatística' }] },
+  { nome: 'Álgebra avançada', casas: [{ nome: 'Álgebra linear' }, { nome: 'Polinômios' }, { nome: 'Equações polinomiais' }, { nome: 'Números complexos' }] },
 ];
 
 /** Matérias que têm "a matéria inteira" no livro, com as áreas de cada uma. */

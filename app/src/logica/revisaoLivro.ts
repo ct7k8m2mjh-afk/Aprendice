@@ -506,10 +506,9 @@ export function rotaLivro(m: MateriaId, topico?: string | null, o: { p?: string;
 }
 export const rotaSumario = (m: MateriaId): string => `/m/${m}/geral/sumario`;
 
-/** O tópico que abre ao entrar no livro: o último aberto (se ainda existe), senão o primeiro com a lição completa,
- *  senão nenhum (abre o sumário). */
-export function topicoInicial(p: ProgressoLivro | undefined, existe: (id: string) => boolean, comLicao: string[]): string | null {
+/** O tópico que abre ao entrar no livro: o último aberto (se ainda existe), senão o primeiro na ordem de estudo,
+ *  senão nenhum (abre o sumário). `ids` = os tópicos do índice, em ordem. */
+export function topicoInicial(p: ProgressoLivro | undefined, ids: readonly string[]): string | null {
   const u = base(p).ult?.id;
-  if (u && existe(u)) return u;
-  return comLicao.find(existe) || null;
+  return u && ids.includes(u) ? u : ids[0] || null;
 }

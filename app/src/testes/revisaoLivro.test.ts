@@ -264,12 +264,12 @@ describe('progresso do aluno no livro (materias.<m>.livro)', () => {
     expect(normalizaLivro(null)).toEqual({ t: {} });
     expect(normalizaLivro('texto')).toEqual({ t: {} });
   });
-  it('ao entrar no livro: o último tópico aberto, senão o primeiro com lição, senão o sumário', () => {
-    const existe = (id: string) => geralMat.topicos.some((t) => t.id === id);
-    expect(topicoInicial(undefined, existe, ['M10.4'])).toBe('M10.4');
-    expect(topicoInicial({ t: {}, ult: { id: 'M01.2', ts: 1 } }, existe, ['M10.4'])).toBe('M01.2');
-    expect(topicoInicial({ t: {}, ult: { id: 'apagado', ts: 1 } }, existe, ['M10.4'])).toBe('M10.4');
-    expect(topicoInicial(undefined, existe, [])).toBeNull();
+  it('ao entrar no livro: o último tópico aberto, senão o primeiro na ordem de estudo, senão o sumário', () => {
+    const ids = geralMat.topicos.map((t) => t.id);
+    expect(topicoInicial(undefined, ids)).toBe('M01.1');
+    expect(topicoInicial({ t: {}, ult: { id: 'M10.4', ts: 1 } }, ids)).toBe('M10.4');
+    expect(topicoInicial({ t: {}, ult: { id: 'apagado', ts: 1 } }, ids)).toBe('M01.1');
+    expect(topicoInicial(undefined, [])).toBeNull();
   });
 });
 

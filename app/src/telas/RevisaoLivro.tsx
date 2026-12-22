@@ -60,7 +60,7 @@ export function RevisaoLivroTela() {
   const caps: Capitulo[] = useMemo(() => (dados ? agrupaPorCapitulo(dados.topicos) : []), [dados]);
   const topicos = useMemo(() => caps.flatMap((c) => c.topicos), [caps]);
   const porId = useMemo(() => new Map(topicos.map((t) => [t.id, t])), [topicos]);
-  const existe = useCallback((id: string) => porId.has(id), [porId]);
+  const ids = useMemo(() => topicos.map((t) => t.id), [topicos]);
   const comLicao = useMemo(() => new Set(ind?.licoes || []), [ind]);
 
   const rl = useCallback((t: string, o: Parameters<typeof rotaLivro>[2] = {}) => rotaLivro(m, t, o), [m]);
@@ -76,7 +76,7 @@ export function RevisaoLivroTela() {
   const noSumario = parte === 'sumario';
   const topico = parte && !noSumario ? porId.get(parte) || null : null;
   // o capítulo aberto: o da rota ou, no sumário, o último que o aluno abriu
-  const idAberto = topico?.id || (dados && ind ? topicoInicial(est.livro, existe, ind.licoes || []) : null);
+  const idAberto = topico?.id || topicoInicial(est.livro, ids);
   const aberto = idAberto ? porId.get(idAberto) || null : null;
   const licao = useLicao(m, idAberto && comLicao.has(idAberto) ? idAberto : null);
   const folhas = useFolhas(m, topico && !comLicao.has(topico.id) ? topico.id : null);
@@ -265,7 +265,7 @@ export function RevisaoLivroTela() {
   if (!parte) {
     // /m/mat/geral: o tópico pedido por ?t= (endereço antigo da revisão geral), onde o aluno parou, ou o sumário
     const t = qs.get('t');
-    const id = t && existe(t) ? t : topicoInicial(est.livro, existe, ind.licoes || []);
+    const id = t && porId.has(t) ? t : topicoInicial(est.livro, ids);
     return <Navigate to={id ? rl(id) : rs} replace />;
   }
   if (!noSumario && !topico) return <Navigate to={rs} replace />;
@@ -382,7 +382,7 @@ export function RevisaoLivroTela() {
               <h1 id="lv-sum-tit">Sumário do livro</h1>
               <div className="lv-sum-lado">
                 <p className="lv-sum-conta" aria-live="polite">
-                  {!toks.length ? <><b>{caps.length} capítulos</b> e <b>{nTop} tópicos</b>, na ordem do livro.</> : null}
+                  {!toks.length ? <><b>{caps.length} capítulos</b> e <b>{nTop} tópicos</b>, na ordem de estudo.</> : null}
                   {toks.length > 0 && (achTop.length > 0 || achPar.length > 0) && (() => {
                     const cs = new Set(achTop.map((x) => x.ci)).size;
                     return <><b>{achTop.length} {achTop.length === 1 ? 'tópico' : 'tópicos'}</b> em {cs} {cs === 1 ? 'capítulo' : 'capítulos'}{achPar.length > 0 && <> e <b>{achPar.length} {achPar.length === 1 ? 'parada' : 'paradas'}</b> do capítulo aberto</>}.</>;
@@ -402,12 +402,12 @@ export function RevisaoLivroTela() {
                 const itens = c.topicos.map((t: TopicoGeral) => {
                   const a = sumAchados ? sumAchados.find((x) => x.t === t) : { vias: [] as string[] };
                   if (!a) return null;
-                  const abre = t.id === aberto?.id, completa = comLicao.has(t.id);
+                  const abre = t.id === aberto?.id;
                   return (
                     <li key={t.id}>
-                      <Link className={k('top', abre && 'abre', completa && 'completa')} to={rl(t.id)}>
+                      <Link className={k('top', abre && 'abre')} to={rl(t.id)}>
                         <span className="lv-tt"><Marcado t={t.titulo} toks={toks} /></span>
-                        {(abre || completa) && <span className="lv-selo">{[completa && 'lição completa', abre && 'aberto agora'].filter(Boolean).join(' · ')}</span>}
+                        {abre && <span className="lv-selo">aberto agora</span>}
                         {a.vias.length > 0 && <span className="lv-via">busca: {a.vias.map((v, j) => <Fragment key={v}>{j > 0 && ', '}<Marcado t={v} toks={toks} /></Fragment>)}</span>}
                       </Link>
                     </li>
