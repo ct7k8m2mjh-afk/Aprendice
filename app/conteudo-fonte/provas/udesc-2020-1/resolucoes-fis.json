@@ -654,27 +654,33 @@
    "pista": "Quanto a mola foi comprimida pela força F? Quanta energia ela guardou?",
    "passos": [
     {
-     "faz": "Ache a compressão",
+     "faz": "Ache a compressão da mola",
      "conta": "F = k × x → x = F/k",
-     "porque": "Lei de Hooke.",
+     "porque": "A força que comprime uma mola é k vezes x (lei de Hooke): k é a constante, a dureza da mola; x é quanto ela encolheu. k multiplica x: passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia elástica",
-     "conta": "(k × x²)/2 = (k × F²/k²)/2 = F²/(2k)",
-     "porque": "Substituindo x = F/k.",
+     "faz": "Escreva a energia guardada na mola",
+     "conta": "E = (k × x²)/2",
+     "porque": "É a energia elástica, a da mola deformada. O 1/2 aparece porque a força cresce de zero até F durante a compressão.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque x por F/k",
+     "conta": "E = (k × F²/k²)/2 → E = F²/(2k)",
+     "porque": "x não é dado do problema; F e k são. O k de cima cancela um dos dois k de baixo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale à energia gravitacional",
-     "conta": "F²/(2k) = m × g × h → h = F²/(2kmg)",
-     "porque": "Sem perdas; a pedra parte e chega em repouso.",
-     "tipo": "calcular"
+     "faz": "Iguale à energia da altura",
+     "conta": "F²/(2k) = m × g × h",
+     "porque": "A pedra sai parada e, no ponto mais alto, para de novo. Sem perdas, a energia da mola vira toda energia da altura (potencial, m × g × h), com h contada da posição comprimida.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Conclua",
-     "conta": "h = F²/(2kmg) → alternativa C",
-     "porque": "É a expressão da alternativa C.",
+     "faz": "Isole h",
+     "conta": "h = F²/(2kmg)",
+     "porque": "m × g multiplica h: passa dividindo, junto do 2k. Alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -682,11 +688,11 @@
    "checagem": "Com números: F = 100 N, k = 1000 N/m, m = 1 kg, g = 10 m/s². x = 0,1 m; energia = (1000 × 0,01)/2 = 5 J; h = 5/10 = 0,5 m. Pela fórmula: 10 000/(2 × 1000 × 10) = 0,5 m.",
    "erradas": {
     "A": "Quem marca A monta F²/(2k) = mgh, mas, ao isolar h, leva o 2 para o numerador: h = 2F²/(kmg). O 2 divide a energia elástica e continua dividindo: h = F²/(2kmg).",
-    "B": "Quem marca B calcula a energia da mola como F · x = F²/k, como se a força fosse constante. A força da mola cai de F a zero; a energia é k · x²/2 = F²/(2k).",
-    "D": "(mg)²/(2kF) daria 0,0005 m no teste numérico, e o certo é 0,5 m: troca F por mg.",
-    "E": "(mg)²/(kF) daria 0,001 m no teste numérico, e o certo é 0,5 m: troca F por mg."
+    "B": "Quem marca B calcula a energia da mola como F × x = F²/k, como se a força fosse sempre F. Ela cresce de zero a F: a energia é a metade, F²/(2k).",
+    "D": "Quem marca D troca os papéis de F e do peso mg: faz x = mg/k e iguala (mg)²/(2k) a F × h, que dá (mg)²/(2kF). Quem comprime a mola é F; o peso entra na altura, mgh.",
+    "E": "Quem marca E troca os papéis de F e do peso mg e ainda esquece o 1/2 da energia da mola: (mg)²/k = F × h. Quem comprime a mola é F; o peso entra na altura, mgh."
    },
-   "armadilha": "Esquecer a divisão por 2 na energia potencial elástica.",
+   "armadilha": "Esquecer o 1/2 da energia da mola, (k × x²)/2: isso leva a F²/(kmg), a alternativa B.",
    "alerta": "A alternativa do gabarito considera que a mola é comprimida só pela força F (x = F/k), sem somar o peso da pedra.",
    "essencial": {
     "pede": "A altura h atingida pela pedra.",
@@ -702,32 +708,24 @@
   ],
   "quadro": [
    {
-    "linha": "F = k × x",
-    "nota": "Lei de Hooke"
+    "linha": "F = k × x → x = F/k",
+    "nota": "lei de Hooke"
    },
    {
-    "linha": "x = F/k",
-    "nota": "isola x"
-   },
-   {
-    "linha": "E_el = (k × x²)/2",
+    "linha": "E = (k × x²)/2",
     "nota": "energia elástica"
    },
    {
-    "linha": "E_el = (k × (F/k)²)/2",
-    "nota": "substitui x = F/k"
-   },
-   {
-    "linha": "E_el = F²/(2k)",
+    "linha": "E = (k × F²/k²)/2 → E = F²/(2k)",
     "nota": "simplifica k"
    },
    {
     "linha": "F²/(2k) = m × g × h",
-    "nota": "vira energia gravitacional"
+    "nota": "mola vira altura"
    },
    {
     "linha": "h = F²/(2kmg)",
-    "nota": "isola h"
+    "nota": "altura pedida"
    }
   ],
   "visual": null,
@@ -740,7 +738,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0015"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4af879f0": {
   "n": "57",

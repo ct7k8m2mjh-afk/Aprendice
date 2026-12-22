@@ -157,38 +157,38 @@
    "pista": "Chame de h a altura máxima e escreva a energia na subida e na descida, cada uma com a sua perda.",
    "passos": [
     {
-     "faz": "Faça o balanço da subida",
-     "conta": "m × U²/2 = m × g × h + K × h = (mg + K) × h",
-     "porque": "A energia cinética inicial vira energia potencial e a parte dissipada na subida.",
+     "faz": "Escreva a energia perdida em cada trecho",
+     "conta": "subida: K × h | descida: K × h",
+     "porque": "A perda é proporcional à distância, com constante K: perda = K × distância. Chame de h a altura máxima: a partícula percorre h para subir e h para descer.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva o balanço da subida",
+     "conta": "(m × U²)/2 = m × g × h + K × h → (m × U²)/2 = (mg + K) × h",
+     "porque": "A energia do movimento na saída (cinética) vira energia da altura (potencial, m × g × h) mais a perda. h está nos dois termos: ponha h em evidência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Faça o balanço da descida",
-     "conta": "m × g × h = m × V²/2 + K × h → m × V²/2 = (mg − K) × h",
-     "porque": "A energia potencial do topo vira energia cinética e a parte dissipada na descida.",
+     "faz": "Escreva o balanço da descida",
+     "conta": "m × g × h = (m × V²)/2 + K × h → (m × V²)/2 = (mg − K) × h",
+     "porque": "A energia da altura vira energia do movimento na chegada mais a perda. K × h passa subtraindo, e h fica em evidência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida um pelo outro",
-     "conta": "(m × U²/2)/(m × V²/2) = ((mg + K) × h)/((mg − K) × h) → U²/V² = (mg + K)/(mg − K)",
-     "porque": "A massa, o 1/2 e a altura h se cancelam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "U²/V² = (mg + K)/(mg − K) → alternativa B",
-     "porque": "É a expressão da alternativa B.",
+     "faz": "Divida uma pela outra",
+     "conta": "U²/V² = (mg + K)/(mg − K)",
+     "porque": "Dividindo a subida pela descida, m, o 1/2 e h aparecem em cima e embaixo e se cancelam. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — (mg + K)/(mg − K)",
    "checagem": "Caso limite: sem resistência (K = 0) a razão vira mg/mg = 1, ou seja, U = V, como deve ser. Com K > 0 a razão é maior que 1: a partícula volta mais lenta.",
    "erradas": {
-    "A": "(mg + K)/(2mg) não confere: com K = 0 daria 1/2, isto é, V maior que U sem nenhuma força resistiva.",
-    "C": "2mg/K não confere: com K = 0 a razão iria ao infinito, mas sem resistência U = V e a razão é 1.",
-    "D": "(mg/K) + (K/mg) não confere: com K tendendo a zero a expressão cresce sem limite, e o certo é tender a 1."
+    "A": "Quem marca A esquece a perda na descida, (m × V²)/2 = m × g × h, e ainda perde o 1/2 de um dos lados. Teste com K = 0: daria 1/2, mas sem perda U = V e a razão é 1.",
+    "C": "Quem marca C compara a energia da altura com a perda, em vez de U² com V². Teste com K = 0 (sem perda): U = V e a razão tem de ser 1; 2mg/K nem existe.",
+    "D": "Quem marca D mistura as razões entre peso e perda, em vez de dividir a subida pela descida. Teste com K = 0 (sem perda): a razão tem de ser 1; mg/K nem existe."
    },
-   "armadilha": "Esquecer que a força resistiva tira energia nos dois trechos: K × h na subida e K × h na descida.",
+   "armadilha": "Descontar a perda só na subida e esquecer a da descida: some o K de baixo e se chega perto da alternativa A. A partícula perde K × h nos dois trechos.",
    "alerta": "",
    "essencial": {
     "pede": "A razão U²/V² entre os quadrados das velocidades de ida e de volta.",
@@ -204,24 +204,16 @@
   ],
   "quadro": [
    {
-    "linha": "m × U²/2 = m × g × h + K × h",
-    "nota": "balanço da subida"
+    "linha": "subida: K × h | descida: K × h",
+    "nota": "perde K × h em cada trecho"
    },
    {
-    "linha": "m × U²/2 = (mg + K) × h",
-    "nota": "põe h em evidência"
+    "linha": "(m × U²)/2 = m × g × h + K × h → (m × U²)/2 = (mg + K) × h",
+    "nota": "saída = altura + perda"
    },
    {
-    "linha": "m × g × h = m × V²/2 + K × h",
-    "nota": "balanço da descida"
-   },
-   {
-    "linha": "m × V²/2 = (mg − K) × h",
-    "nota": "isola a cinética"
-   },
-   {
-    "linha": "(m × U²/2)/(m × V²/2) = ((mg + K) × h)/((mg − K) × h)",
-    "nota": "divide as equações"
+    "linha": "m × g × h = (m × V²)/2 + K × h → (m × V²)/2 = (mg − K) × h",
+    "nota": "altura = chegada + perda"
    },
    {
     "linha": "U²/V² = (mg + K)/(mg − K)",
@@ -238,7 +230,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0010"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf1ced236": {
   "n": "41",
