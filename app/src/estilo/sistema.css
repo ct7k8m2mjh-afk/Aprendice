@@ -132,7 +132,8 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .lupa-np { position: relative; display: inline-block; line-height: 0; max-width: min(1200px, 100%); }
 .lupa-np .np-caixa { display: inline-block; }
 .lupa-np img { max-width: 100%; max-height: calc(100dvh - 32px); background: #fff; border-radius: 8px; box-shadow: var(--sombra-alta); cursor: zoom-out; }
-.q-print-pe { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px 8px; border-top: 1px dashed #DAD5C8; background: #FBFAF7; font-weight: 600; font-size: 13px; letter-spacing: .02em; color: #5F5B50; }
+/* print estreito: a fonte que não cabe ao lado de "Ampliar" desce para a linha de baixo, na largura toda (22/12/2026) */
+.q-print-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 7px 10px 8px; border-top: 1px dashed #DAD5C8; background: #FBFAF7; font-weight: 600; font-size: 13px; letter-spacing: .02em; color: #5F5B50; }
 .q-print .q-amplia { position: static; opacity: 1; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid #DAD5C8; border-radius: 999px; background: #F1EEE6; color: #3E3A31; font: inherit; }
 .q-print .q-amplia:hover { background: #E9E5DA; }
 /* no escuro o pé segue o cartão, como o quadro (DESIGN.md; varredura de 05/12/2026: ficava uma faixa creme clara) */
@@ -140,7 +141,7 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 [data-theme='dark'] .q-print .q-amplia { background: var(--folha2); border-color: var(--linha); color: var(--tinta); }
 [data-theme='dark'] .q-print .q-amplia:hover { background: color-mix(in srgb, var(--tinta) 10%, var(--folha)); }
 /* a linha única da fonte (dono, 02/12/2026): no pé do print, ou logo embaixo da questão quando ela é só de texto */
-.q-print-fonte { display: inline-flex; align-items: center; gap: 4px; min-width: 0; color: inherit; white-space: nowrap; }
+.q-print-fonte { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; color: inherit; white-space: nowrap; }
 .q-print-fonte .q-lf-r { flex: none; font-weight: 500; }
 .q-print-fonte .q-lf-prova { display: inline-flex; align-items: center; gap: 5px; min-width: 0; color: inherit; text-decoration: none; }
 /* o nome corta com reticências por dentro; o link fica sem "overflow" para a área de toque de 44 px não ser cortada (N8) */
@@ -313,15 +314,16 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .pg-pagina.cheia > .pg-peca { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 @keyframes pg-entra { from { opacity: 0; transform: translateX(10px); } }
 @media (prefers-reduced-motion: reduce) { .pg-pagina { animation: none; } }
-.pg-pe { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linha); }
+.pg-pe { flex: none; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: center; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linha); }
 .pg-pe > :first-child { justify-self: start; }
 .pg-pe > :last-child { justify-self: end; }
 /* mesma altura e cantos do "Próxima questão" do cartão da questão, para os dois pés alinharem */
 .pg-pe .btn { min-height: 54px; padding: 0 20px; border-radius: 13px; white-space: nowrap; box-shadow: none; }
-.pg-pontos { grid-column: 2; display: flex; align-items: center; justify-self: center; } /* 6 partes: as bolinhas nunca ficam embaixo do botão (22/12/2026) */
-.pg-ponto { width: 16px; height: 32px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+/* as bolinhas ficam no meio e nunca embaixo do botão: com 6 ou 7 partes e "Próxima questão", elas se juntam um pouco (22/12/2026) */
+.pg-pontos { grid-column: 2; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.pg-ponto { width: 16px; min-width: 10px; height: 32px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
 .pg-ponto::before { content: ''; width: 8px; height: 8px; border-radius: 4px; background: var(--borda2); transition: width .2s var(--curva), background-color .2s; }
-.pg-ponto.atual { width: 26px; }
+.pg-ponto.atual { flex: none; width: 26px; }
 .pg-ponto.atual::before { width: 18px; background: var(--c); }
 .pg-ponto:focus-visible { outline: 2px solid var(--c); outline-offset: -4px; border-radius: 8px; }
 /* resolução animada encaixada: a folha do caderno ocupa o que sobra; os passos viram folhas (ui/ResolucaoAnimada.tsx) */

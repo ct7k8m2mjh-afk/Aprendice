@@ -6,7 +6,8 @@ import { duracaoEscrita } from '../dados/provas';
 import { pontosDaFrase } from '../logica/caderno';
 import { feedbackNiveis, type DesempenhoNivel } from '../logica/nivel';
 import { figurasPorCartao } from '../telas/Tema';
-import { comFracoes, partesExpressao } from '../ui/Fracao';
+import { comContasMarcadas, comFracoes, partesExpressao } from '../ui/Fracao';
+import { svgClaroNoEscuro } from '../logica/figuraEscura';
 import { comecoDeFrase } from '../ui/Resolucao';
 import type { Figura } from '../dados/tipos';
 
@@ -19,10 +20,29 @@ describe('conta no meio do texto: inteira na mesma letra', () => {
     ['Use d = m/V para achar', 'd = m/V'],
     ['Queima: CH₄ + 2 O₂ → CO₂ + 2 H₂O, exotérmica', 'CH₄ + 2 O₂ → CO₂ + 2 H₂O'],
     ['Logo f(x) = 3x + 1.', 'f(x) = 3x + 1'],
+    ['De lado 4: A = 16√3/4 = 4√3.', 'A = 16√3/4 = 4√3'],
+    ['Vértice: xᵥ = −40/(2 · (−1)) = 20 unidades', 'xᵥ = −40/(2 · (−1)) = 20'],
+    ['Num campo uniforme de 5·10⁴ N/C, uma carga', '5·10⁴ N/C'],
+    ['Daniell: E°(Cu²⁺/Cu) = +0,34 V.', 'E°(Cu²⁺/Cu) = +0,34 V'],
+    ['No cátodo, Cu²⁺ + 2 e⁻ → Cu.', 'Cu²⁺ + 2 e⁻ → Cu'],
+    ['Queima: CO + ½ O₂ → CO₂, exotérmica', 'CO + ½ O₂ → CO₂'],
+    ['Velocidade: v = k[A]ᵃ[B]ᵇ.', 'v = k[A]ᵃ[B]ᵇ'],
+    ['Raízes de |2x − 1| = 5: duas', '|2x − 1| = 5'],
   ])('%s', (texto, conta) => expect(contas(texto)).toContain(conta));
   it('fração, unidade e ano sozinhos continuam no texto', () => {
     for (const s of ['a 80 km/h na pista', 'a safra de 1998/99', 'metade, ou seja, a/b']) expect(contas(s)).toEqual([]);
   });
+});
+
+it('separar a conta não muda fração, e nome de composto não é conta', () => {
+  const fr = (t: string) => [...renderToStaticMarkup(createElement('p', null, comContasMarcadas(t))).matchAll(/data-p="n">(.*?)<\/span><span class="sr">/g)].length;
+  expect(fr('A = 16√3/4 = 4√3')).toBe(1); expect(fr('A = 6 · 4√3/4 = 6√3')).toBe(1); expect(fr('campo de 5·10⁴ N/C')).toBe(0);
+  expect(contas('Propeno: prop (3 C) + en (dupla) + o')).toEqual([]); expect(contas('íons Na⁺, F⁻ e O²⁻ têm 10 elétrons')).toEqual([]);
+});
+
+it('molécula no escuro: clareia o título e não mexe nos átomos', () => {
+  const r = svgClaroNoEscuro("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><circle cx='5' cy='5' r='2' fill='#FFFFFF'/><text x='5' y='9' font-size='1' fill='#6E779C'>Água</text></svg>", '#1C151D')!;
+  expect(r).toContain('fill="#FFFFFF"'); expect(r).not.toContain('#6E779C');
 });
 
 describe('número, escala, potência, unidade e sufixo não quebram no meio', () => {

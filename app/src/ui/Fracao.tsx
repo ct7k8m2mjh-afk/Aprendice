@@ -30,21 +30,26 @@ const OP = '[×=+−·÷<>≤≥≠≈]', OPF = '[×=+−·÷<>≤≥≠≈/]';
    só de conta ("(x − 1)²") faz parte dela. A fração no meio da conta ("d = m/V") também vai na letra dela, empilhada; a
    fração sozinha ("a/b"), sem outro sinal, continua no texto. Palavra curta ("ou", "em", "de") não é letra de conta. */
 const ESP = '[ \\u00a0\\u202f\\u2009]';
-const MIUDO = '(?:[₀-₉⁰-⁹²³¹ⁿ⁻⁺ᵃ-ᶻᵥ]+|\\^(?:\\([^()\\n]{1,14}\\)|[−-]?[\\dA-Za-z]+(?:,\\d+)?)|_(?:\\{[^{}\\n]{1,14}\\}|[A-Za-z0-9]{1,4}))*';
+const MIUDO = '(?:[₀-₉⁰-⁹²³¹ⁿ⁻⁺ᵃ-ᶻᵥˣʸ]+|\\^(?:\\([^()\\n]{1,14}\\)|[−-]?[\\dA-Za-z]+(?:,\\d+)?)|_(?:\\{[^{}\\n]{1,14}\\}|[A-Za-z0-9]{1,4}))*';
 const NAO_LETRA = '(?![A-Za-zÀ-ÿ\\d])';
 const UN1 = '(?:°C|(?:k|c|m|d|M|G|h|µ|μ|n)?(?:m|g|L|J|W|V|A|N|Pa|Hz|mol|cal|C)|h|min|s|K|atm|rad)(?:[²³]|⁻[¹²³])?';
 const UNIDADE = `(?:%|°(?!C)|${ESP}?${UN1}(?:[/·]${UN1})*${NAO_LETRA})`;
 const NUMERO = `(?:\\d{1,3}(?:${ESP}\\d{3})+(?!\\d)|\\d+)(?:,\\d+)?`;
-const CURTA = '(?!(?:ou|em|de|do|da|no|na|os|as|se|ao|um|eu|me|te|já|só|já)(?![A-Za-zÀ-ÿ]))';
-const DENTRO = `\\((?![^()]*[A-Za-zÀ-ÿ]{4})[^()\\n;:?]{1,28}\\)${MIUDO}`;
-const LETRA = `(?:sen|cos|tg|log|√)[²³]?(?:${DENTRO}| (?:${NUMERO}°?|[A-Za-zα-ω])${NAO_LETRA})|${CURTA}[ΔΣ√]?[A-Za-zα-ωΩΔλ]{1,2}${MIUDO}(?:'(?=\\s?[+−·=×÷)]))?(?:${DENTRO})?`;
-const TOK = `[−+√]?(?:…|${DENTRO}(?:${DENTRO})?|${LETRA}|${NUMERO}(?:${UNIDADE}|${DENTRO}|[A-Za-zα-ω]{0,2}${MIUDO}(?:${DENTRO})?)|R\\$ ?${NUMERO})`;
+const CURTA = '(?!(?:ou|em|de|do|da|no|na|os|as|se|ao|um|eu|me|te|já|só|já|en|in|an|ol|al|il)(?![A-Za-zÀ-ÿ]))';
+// um parêntese dentro do outro também é da conta ("−40/(2 · (−1))"); o colchete é a concentração ("[H⁺]", "k[A]ᵃ[B]ᵇ")
+const DENTRO = `\\((?![^()]*[A-Za-zÀ-ÿ]{4})(?:[^()\\n;:?]|\\([^()\\n;:?]{1,14}\\)){1,28}\\)${MIUDO}`;
+const COLCHETE = `(?:\\[(?![^\\[\\]]*[a-zà-ÿ]{3})[^\\[\\]\\n;:?]{1,28}\\]${MIUDO})+`;
+// módulo ("|2x − 1| = 5"): colado nas barras, para não pegar barra que separa itens
+const MODULO = '\\|(?! )(?![^|]*[A-Za-zÀ-ÿ]{4})[^|\\n;:?]{1,20}(?<! )\\|';
+const RAIZ = `√(?:${NUMERO}|[A-Za-z]|${DENTRO})`;
+const LETRA = `(?:(?:sen|cos|tg|√)[²³]?|log(?:[₀-₉]+|_[A-Za-z0-9]+)?)(?:${DENTRO}|${COLCHETE}| (?:${NUMERO}°?|[A-Za-zα-ω])${NAO_LETRA})|(?:[A-Z][₀-₉]){2,3}|${CURTA}[ΔΣ√]?[A-Za-zα-ωΩΔλℓ]{1,2}°?${MIUDO}(?:'(?=\\s?[+−·=×÷)]))?(?:${DENTRO}|${COLCHETE}|${RAIZ})?`;
+const TOK = `[−+√]?(?:…|${DENTRO}(?:${DENTRO}|[A-Za-z]${NAO_LETRA})?|${COLCHETE}|${MODULO}|${LETRA}|${NUMERO}(?:${RAIZ}|${UNIDADE}|${DENTRO}|[A-Za-zα-ω]{0,2}${MIUDO}(?:${DENTRO}|${UNIDADE}|${RAIZ})?)…?|R\\$ ?${NUMERO})`;
 /* reação química inteira ("CH₄ + 2 O₂ → CO₂ + 2 H₂O"): dos dois lados da seta só há fórmulas, com coeficiente, carga e estado */
-const SUBST = '(?:\\d{1,2} )?(?:[A-Z][a-z]?[₀-₉]*|\\((?:[A-Z][a-z]?[₀-₉]*)+\\)[₀-₉]*|(?<=[A-Za-z₀-₉])[=–≡](?=[A-Z]))+[⁰¹²³⁴-⁹⁺⁻]*(?:\\((?:g|l|s|aq|v)\\))?';
+const SUBST = '(?:(?:\\d{1,2}|[½⅓¼⅔¾]|\\d/\\d) )?(?:[A-Z][a-z]?[₀-₉]*|e(?=⁻)|\\((?:[A-Z][a-z]?[₀-₉]*)+\\)[₀-₉]*|(?<=[A-Za-z₀-₉])[=–≡](?=[A-Z]))+[⁰¹²³⁴-⁹⁺⁻]*(?:\\((?:g|l|s|aq|v)\\))?';
 const RE_REACAO = `(?:${SUBST}(?: \\+ ${SUBST})* ?(?:→|⇌) ?${SUBST}(?: \\+ ${SUBST})*)`;
 // sinal com espaço dos dois lados ou de nenhum: em "10 L e −73 °C" o menos é do número, não liga "e" a "73"
 const SINAL = `(?: ${OPF} |${OPF}| ?[=≈≠≤≥<>] ?)`;
-const RE_EXPR = new RegExp(`(?<![\\wÀ-ÿ/]|\\+ )${RE_REACAO}(?![\\wÀ-ÿ₀-₉⁰-⁹⁺⁻–])|(?<![\\wÀ-ÿ/])(?:${TOK}(?:${SINAL}${TOK})+|Δ[A-Za-z]*|(?!m[²³])[A-Za-z][²³ⁿ])(?![\\wÀ-ÿ$])`, 'gu');
+const RE_EXPR = new RegExp(`(?<![\\wÀ-ÿ/]|\\+ )${RE_REACAO}(?![\\wÀ-ÿ₀-₉⁰-⁹⁺⁻–])|(?<![\\wÀ-ÿ/])(?:${TOK}(?:${SINAL}${TOK})+|Δ[A-Za-z]*|(?:\\d*π)?(?!m[²³])[A-Za-z][²³ⁿ](?:/\\d+)?)(?![\\wÀ-ÿ$⁺⁻])`, 'gu');
 /** expressão matemática dentro de uma frase: precisa de um operador entre termos curtos, ou de um Δ, ou de "x²" */
 export function partesExpressao(s: string): { v: string; conta: boolean }[] {
   const out: { v: string; conta: boolean }[] = [];
@@ -54,8 +59,8 @@ export function partesExpressao(s: string): { v: string; conta: boolean }[] {
     // conta precisa de uma letra ou de um sinal ("2 + 3" entre números também é conta); palavra sozinha não é
     // e só "/" não basta: "a/b", "km/h" e "1998/99" ficam no texto
     // ligação dupla de uma estrutura ("O=O", "CH₂=CH–CH₃") não é igualdade
-    if (/^[A-Z][A-Za-z₀-₉]*=[A-Z][A-Za-z₀-₉]*$/.test(m[0])) continue;
-    if (!/[→⇌]/.test(m[0]) && !new RegExp(OP).test(m[0]) && !/^(?:Δ|[A-Za-z][²³ⁿ]$)/.test(m[0])) continue;
+    if (/^[A-Z(][A-Za-z₀-₉()]*(?:=[A-Z(][A-Za-z₀-₉()]*)+$/.test(m[0])) continue;
+    if (!/[→⇌]/.test(m[0]) && !new RegExp(OP).test(m[0]) && !/^(?:Δ|(?:\d*π)?[A-Za-z][²³ⁿ](?:\/\d+)?$)/.test(m[0])) continue;
     if (m.index > ult) out.push({ v: s.slice(ult, m.index), conta: false });
     out.push({ v: m[0], conta: true });
     ult = m.index + m[0].length;
@@ -65,14 +70,22 @@ export function partesExpressao(s: string): { v: string; conta: boolean }[] {
 }
 /** texto do cartão com as contas na letra à mão: a conta é separada ANTES das frações, dos índices e dos expoentes, para ir
  *  inteira na mesma letra (antes "d = m/V" ficava metade em cada letra) */
+// "sen 30°" não se parte no fim da linha (fora de fração, que já não quebra)
+const SENO = /(?<![/÷]\s?)\b(sen|cos|tg) (?=[\d,]+°(?!\s*[/÷]))/g;
 const SEM_CONTA = new Set(['por', 'ing', 'his']);
 function TextoComContas({ texto, titulo }: { texto: string; titulo?: boolean }) {
   const materia = useContext(MateriaDoTexto);
   const maiusc = useContext(IndiceMaiusculo) || materia === 'fis';
   // matéria de texto não tem conta: "UK × US" e "sujeito + verbo" ficam na letra da frase
   if (materia && SEM_CONTA.has(materia)) return <>{desenhaFracoes(texto, materia, false, titulo, false, maiusc)}</>;
-  return <>{partesExpressao(texto).map((p, i) => (p.conta
-    ? <span key={i} className={'mt' + (p.v.length > 26 ? ' mt-longa' : '')}><NaMao.Provider value>{desenhaFracoes(p.v, materia, false, titulo, true, maiusc)}</NaMao.Provider></span>
+  const partes = partesExpressao(texto);
+  // trava: separar a conta não pode mudar nenhuma fração ("16√3/4" não vira 16√(3/4), "N/C" depois do número é unidade)
+  const frs = (v: string) => partesFracao(v, materia, false, titulo).flatMap((f) => (f.t === 'frac' ? [f.n + '|' + f.d] : f.t === 'nuc' ? [f.a + '!' + f.z] : []));
+  if (partes.some((p) => p.conta) && frs(texto).join('\n') !== partes.flatMap((p) => frs(p.v)).join('\n')) {
+    return <>{desenhaFracoes(texto, materia, false, titulo, false, maiusc)}</>;
+  }
+  return <>{partes.map((p, i) => (p.conta
+    ? <span key={i} className={'mt' + (p.v.length > 26 ? ' mt-longa' : '') + (partesFracao(p.v, materia, false, titulo).at(-1)?.t === 'frac' ? ' mt-frac' : '')}><NaMao.Provider value>{desenhaFracoes(p.v.replace(SENO, '$1\u00a0'), materia, false, titulo, true, maiusc)}</NaMao.Provider></span>
     : <Fragment key={i}>{desenhaFracoes(p.v, materia, false, titulo, false, maiusc)}</Fragment>))}</>;
 }
 /** texto com as contas marcadas (título e texto do cartão de teoria) */

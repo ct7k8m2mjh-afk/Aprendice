@@ -433,6 +433,7 @@ export const PAR_ESCURO: Record<string, string> = {
   '#3F51D6': '#8C9DFF', '#4E68FF': '#8C9DFF', '#2F3A8F': '#A1AFFF', '#3A4596': '#A1AFFF', '#6F42C9': '#B79BFF', '#6E5CF0': '#A99CFF',
   '#17834C': '#4FC98A', '#1F8952': '#4FC98A', '#1A8953': '#4FC98A', '#0E7F78': '#45C7BE',
   '#C42840': '#FF8093', '#EB1C3C': '#FF7288', '#9A6A06': '#E0AE45', '#A16E08': '#E0AE45', '#B5531B': '#F0955A',
+  '#238956': '#4FC98A', '#C15A25': '#F0955A', '#865FE6': '#B79BFF', // átomos das estruturas de Lewis
 };
 /** traço claro de grade e moldura: no escuro, discreto */
 const TRACO_ESCURO: Record<string, string> = { '#C9CEEA': '#3C435F', '#D3D8EA': '#3C435F' };
@@ -442,27 +443,38 @@ const FACE_ESCURA: Record<string, string> = { '#C9CEEA': '#4655B0' };
 
 /** Figura só com a paleta clara (Mat, Quí, Por) passada para o escuro. O branco vira a cor do cartão (contorno das letras
  *  de Mat, painel de Por). Forma com a cor no estilo em linha (átomos e curvas de Quí) não muda: só a letra dela. */
-export function svgClaroNoEscuro(svg: string, cartao: string): string | null {
-  const passa = trocaPar(svg, cartao, new Map());
+export function svgClaroNoEscuro(svg0: string, cartao: string): string | null {
+  // moléculas (Química): escritas com aspas simples, passavam sem troca, e o título ficava em 4:1. Nelas muda só a letra:
+  // as ligações já leem nos dois temas e a bolinha branca do hidrogênio é a cor dela (22/12/2026)
+  const molecula = /<svg[^>]*\sxmlns='/.test(svg0);
+  const svg = molecula ? svg0.replace(/(\s[\w:-]+)='([^'"]*)'/g, '$1="$2"') : svg0;
+  const passa = trocaPar(svg, cartao, new Map(), molecula);
   if (!passa) return null;
   // letra em cima de forma clara (as faces azuis dos sólidos): clareada, some. Ali ela vai na letra escura das etiquetas ou
   // em branco, a que ler melhor, sem o contorno
   const antes = fundosDosTextos(svg, cartao), depois = fundosDosTextos(passa, cartao), certa = new Map<number, string>();
   if (antes.length !== depois.length) return passa;
   depois.forEach((t, k) => {
-    if (antes[k].cor === '#FFFFFF' || t.contraste >= 3.5) return;
+    if (antes[k].cor === '#FFFFFF' || t.contraste >= (t.forma ? 4.5 : 3.5)) return;
     certa.set(antes[k].ini, [LETRA_ESCURA_FIG, '#FFFFFF'].reduce((x, y) => (contraste(y, t.fundo) > contraste(x, t.fundo) ? y : x)));
     for (let i = k - 1; i >= 0; i--) if (antes[i].texto === t.texto && antes[i].cor === '#FFFFFF') { certa.set(antes[i].ini, 'none'); break; }
   });
-  return certa.size ? trocaPar(svg, cartao, certa) : passa;
+  // letras da mesma cor, sobre formas, seguem juntas (tabela periódica: metade dos símbolos ficava branca e metade cinza)
+  const juntas = new Set(antes.filter((t, k) => certa.has(t.ini) && certa.get(t.ini) !== 'none' && depois[k].forma && depois[k].contraste >= 3.5).map((t) => t.cor));
+  depois.forEach((t, k) => {
+    if (!t.forma || certa.has(antes[k].ini) || !juntas.has(antes[k].cor)) return;
+    certa.set(antes[k].ini, [LETRA_ESCURA_FIG, '#FFFFFF'].reduce((x, y) => (contraste(y, t.fundo) > contraste(x, t.fundo) ? y : x)));
+  });
+  return certa.size ? trocaPar(svg, cartao, certa, molecula) : passa;
 }
-function trocaPar(svg: string, cartao: string, certa: Map<number, string>): string | null {
+function trocaPar(svg: string, cartao: string, certa: Map<number, string>, soTexto = false): string | null {
   let mudou = false;
   const novo = svg.replace(/<([a-z]+)\b([^>]*)>/gi, (tudo, tag: string, a: string, pos: number) => {
     if (/^(stop|image|svg|style)$/i.test(tag)) return tudo;
     const fixa = certa.get(pos);
     if (fixa) return `<${tag}${a.replace(/\b(fill|stroke)="(#[0-9A-F]{3,6})"/gi, `$1="${fixa}"`)}>`;
     const texto = /^t(ext|span)$/i.test(tag);
+    if (soTexto && !texto) return tudo;
     // preenchimento transparente (faces de sólidos, conjuntos, setores) fica na cor de origem: clareado, engolia a letra de cima
     const transp = !texto && /\b(fill-)?opacity=/i.test(a);
     const at = transp ? atributos(a) : null;

@@ -171,7 +171,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela, mas
       // nunca abaixo de 40% da escala de leitura (a letra continua do tamanho do texto do site) (letra ainda legível); só o que não cabe nem assim fica para rolar.
       const piso = Math.min(alvo, (lado ? 0.3 : 0.4) * nw);
-      const pw = Math.max(280, Math.round(Math.min(alvo, Math.max(piso, cabe))));
+      const pw = Math.max(320, Math.round(Math.min(alvo, Math.max(piso, cabe))));
       if (pw >= col - 1) { tira(); return; }
       if (!atual || Math.abs(pw - atual) > 24) { atual = pw; cartao.style.setProperty('--q-pw', pw + 'px'); }   // sem tremer por poucos pixels
     };
