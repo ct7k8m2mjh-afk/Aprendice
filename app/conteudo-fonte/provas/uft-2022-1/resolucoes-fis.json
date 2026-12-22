@@ -261,38 +261,32 @@
    "pista": "A energia útil é só 30% do que o biogás fornece. E o kWh e o kJ precisam virar a mesma unidade.",
    "passos": [
     {
-     "faz": "Converta a energia útil para joule",
-     "conta": "5000 kWh × 3,6 × 10⁶ J/kWh = 1,8 × 10¹⁰ J",
-     "porque": "O poder calorífico está em kJ por m³; kWh e kJ precisam ficar na mesma unidade.",
+     "faz": "Passe a energia gerada para joule",
+     "conta": "E(útil) = 5000 × 3,6 × 10⁶ → E(útil) = 1,8 × 10¹⁰ J",
+     "porque": "O biogás é dado em kJ, então o kWh vira joule: 1 kWh é 1000 W durante 3600 s, ou 3,6 × 10⁶ J.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a energia que o biogás fornece",
-     "conta": "1,8 × 10¹⁰/0,30 = 6,0 × 10¹⁰ J",
-     "porque": "Só 30% vira energia útil; a energia de entrada é maior que a de saída.",
+     "faz": "Ache a energia que o biogás deve dar",
+     "conta": "η = E(útil)/E(biogás) → E(biogás) = E(útil)/η → E(biogás) = (1,8 × 10¹⁰)/0,30 → E(biogás) = 6 × 10¹⁰ J",
+     "porque": "Eficiência (η) é a parte da energia do biogás que vira eletricidade. Só 30% vira, então o biogás precisa dar mais.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pela energia de cada m³",
-     "conta": "6,0 × 10¹⁰/(5 × 10⁶) = 1,2 × 10⁴ m³",
-     "porque": "Cada m³ de biogás libera 5 000 kJ = 5 × 10⁶ J.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1,2 × 10⁴ m³",
-     "porque": "É a alternativa D.",
+     "conta": "V = (6 × 10¹⁰)/(5 × 10⁶) → V = 1,2 × 10⁴ m³",
+     "porque": "Cada m³ dá 5000 kJ, que são 5 × 10⁶ J. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 1,2 × 10⁴ m³ de biogás.",
    "checagem": "Ao contrário: 1,2 × 10⁴ m³ × 5 × 10⁶ J = 6 × 10¹⁰ J; 30% disso são 1,8 × 10¹⁰ J, que divididos por 3,6 × 10⁶ dão 5 000 kWh.",
    "erradas": {
-    "A": "1,0 × 10³ m³ não confere: forneceria 5 × 10⁹ J; com 30%, 1,5 × 10⁹ J, cerca de 417 kWh, longe de 5 000 kWh.",
+    "A": "Sai de multiplicar pela eficiência em vez de dividir: 3,6 × 10³ × 0,30 ≈ 1,1 × 10³, perto de 1,0 × 10³. Como 70% se perdem, o volume aumenta: 3600/0,30 = 12 000 m³.",
     "B": "3,6 × 10³ sai de ignorar o rendimento: 1,8 × 10¹⁰/(5 × 10⁶) = 3,6 × 10³ m³, como se o motor aproveitasse 100%.",
     "C": "8,1 × 10³ m³ não confere: forneceria 4,05 × 10¹⁰ J; com 30%, 1,215 × 10¹⁰ J, cerca de 3 375 kWh, menos que 5 000 kWh."
    },
-   "armadilha": "Esquecer o rendimento: com 30%, o biogás precisa fornecer mais energia que a útil, não a mesma.",
+   "armadilha": "Esquecer a eficiência de 30%: (1,8 × 10¹⁰)/(5 × 10⁶) = 3,6 × 10³ m³, a B. O motor aproveita só parte, então precisa de mais biogás.",
    "alerta": "",
    "essencial": {
     "pede": "O volume de biogás (5 000 kJ por m³) para um motor de 30% gerar 5 000 kWh.",
@@ -308,16 +302,36 @@
   ],
   "quadro": [
    {
-    "linha": "5000 × 3,6 × 10⁶ = 1,8 × 10¹⁰ J",
-    "nota": "kWh em joule"
+    "linha": "E(útil) = 5000 × 3,6 × 10⁶",
+    "nota": "1 kWh = 3,6 × 10⁶ J"
    },
    {
-    "linha": "1,8 × 10¹⁰/0,30 = 6,0 × 10¹⁰ J",
-    "nota": "divide pelo rendimento"
+    "linha": "E(útil) = 1,8 × 10¹⁰ J",
+    "nota": "energia elétrica do mês"
    },
    {
-    "linha": "6,0 × 10¹⁰/(5 × 10⁶) = 1,2 × 10⁴ m³",
-    "nota": "divide pela energia de 1 m³"
+    "linha": "η = E(útil)/E(biogás)",
+    "nota": "eficiência"
+   },
+   {
+    "linha": "E(biogás) = E(útil)/η",
+    "nota": "isola a do biogás"
+   },
+   {
+    "linha": "E(biogás) = (1,8 × 10¹⁰)/0,30",
+    "nota": "30% = 0,30"
+   },
+   {
+    "linha": "E(biogás) = 6 × 10¹⁰ J",
+    "nota": "energia de entrada"
+   },
+   {
+    "linha": "V = (6 × 10¹⁰)/(5 × 10⁶)",
+    "nota": "5000 kJ por m³"
+   },
+   {
+    "linha": "V = 1,2 × 10⁴ m³",
+    "nota": "volume de biogás"
    }
   ],
   "visual": null,
@@ -330,7 +344,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0053"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb8bdd8e5": {
   "n": "55",

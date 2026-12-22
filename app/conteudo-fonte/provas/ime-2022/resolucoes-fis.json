@@ -211,39 +211,51 @@
    "pista": "Some todas as massas que o carrinho carrega antes de calcular o atrito.",
    "passos": [
     {
-     "faz": "Calcule o atrito sobre o sistema inteiro",
-     "conta": "m = 6 + 4 + 2 = 12 kg → Fat = 0,2 × 12 × 10 = 24 N",
-     "porque": "O carrinho leva a bateria e a lâmpada; o piso empurra para cima o peso de tudo.",
+     "faz": "Some as massas",
+     "conta": "m = 6 + 4 + 2 → m = 12 kg",
+     "porque": "O carrinho carrega a bateria e a lâmpada, então o piso sente o peso de tudo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o atrito",
+     "conta": "Fat = μ × m × g → Fat = 0,2 × 12 × 10 → Fat = 24 N",
+     "porque": "O atrito é o coeficiente μ (dado: 0,2) vezes a força que aperta o carrinho contra o piso. Em piso plano, essa força é o peso inteiro, m × g, com g = 10 m/s².",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a potência do motor",
-     "conta": "P = 24 N × 0,5 m/s = 12 W",
-     "porque": "Com velocidade constante, a força do motor iguala o atrito; potência é força vezes velocidade.",
+     "conta": "P(motor) = F × v → P(motor) = 24 × 0,5 → P(motor) = 12 W",
+     "porque": "Com velocidade constante, o motor faz uma força igual ao atrito. Potência é essa força vezes a velocidade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some a lâmpada e ache a corrente",
-     "conta": "Ptotal = 12 + 96 = 108 W → i = 108/24 = 4,5 A",
-     "porque": "A bateria alimenta os dois; P = U × i dá a corrente.",
+     "faz": "Some a potência da lâmpada",
+     "conta": "P = 12 + 96 → P = 108 W",
+     "porque": "A bateria alimenta o motor e a lâmpada ao mesmo tempo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a corrente da bateria",
+     "conta": "P = U × i → i = P/U → i = 108/24 → i = 4,5 A",
+     "porque": "Na eletricidade, potência é a tensão U vezes a corrente i, em ampère (A).",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pelo tempo",
-     "conta": "90 min = 1,5 h → 4,5 A × 1,5 h = 6,75 Ah = 6750 mAh",
-     "porque": "Capacidade é a carga total: corrente vezes tempo, em ampère-hora.",
+     "conta": "Q = i × t → Q = 4,5 × 1,5 → Q = 6,75 Ah → Q = 6750 mAh",
+     "porque": "Capacidade (Q) é a corrente vezes o tempo que ela dura, em hora. São 90 minutos, e 1 h tem 60: 90/60 = 1,5 h. 1 Ah = 1000 mAh. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 6750 mAh.",
    "checagem": "Pela energia: 108 W × 1,5 h = 162 Wh; 162 Wh/24 V = 6,75 Ah = 6750 mAh.",
    "erradas": {
-    "A": "6370 mAh não confere: daria 6,37 × 24 = 152,9 Wh em 1,5 h, cerca de 101,9 W, que não é nenhuma das somas de potência possíveis.",
+    "A": "Não confere: exigiria 6,37/1,5 ≈ 4,25 A e cerca de 102 W. Chega perto quem usa só a massa do carrinho, 6 kg: 6375 mAh, a B. A massa certa é 12 kg.",
     "B": "6375 sai de usar só a massa do carrinho, 6 kg: atrito 12 N, 6 W; (6 + 96)/24 × 1,5 = 6,375 Ah.",
     "C": "6500 sai de esquecer a massa da bateria, 6 + 2 = 8 kg: atrito 16 N, 8 W; (8 + 96)/24 × 1,5 = 6,5 Ah.",
     "D": "6625 sai de esquecer a massa da lâmpada, 6 + 4 = 10 kg: atrito 20 N, 10 W; (10 + 96)/24 × 1,5 = 6,625 Ah."
    },
-   "armadilha": "O atrito age sobre a massa total; deixar de fora a bateria ou a lâmpada dá as alternativas B, C e D.",
+   "armadilha": "Usar só a massa do carrinho, 6 kg, no atrito: dá 6375, a B. O carrinho leva também a bateria (sem ela, C) e a lâmpada (sem ela, D).",
    "alerta": "",
    "essencial": {
     "pede": "A capacidade mínima, em mAh, de uma bateria de 24 V que move um carrinho de 12 kg contra o atrito e acende uma lâmpada de 96 W por 90 min.",
@@ -259,24 +271,76 @@
   ],
   "quadro": [
    {
-    "linha": "Fat = 0,2 × 12 × 10 = 24 N",
+    "linha": "m = 6 + 4 + 2",
+    "nota": "carrinho, bateria e lâmpada"
+   },
+   {
+    "linha": "m = 12 kg",
     "nota": "massa total"
    },
    {
-    "linha": "P = 24 × 0,5 = 12 W",
-    "nota": "motor"
+    "linha": "Fat = μ × m × g",
+    "nota": "piso plano"
    },
    {
-    "linha": "12 + 96 = 108 W",
-    "nota": "soma a lâmpada"
+    "linha": "Fat = 0,2 × 12 × 10",
+    "nota": "coeficiente 0,2"
    },
    {
-    "linha": "i = 108/24 = 4,5 A",
+    "linha": "Fat = 24 N",
+    "nota": "força de atrito"
+   },
+   {
+    "linha": "P(motor) = F × v",
+    "nota": "força vezes velocidade"
+   },
+   {
+    "linha": "P(motor) = 24 × 0,5",
+    "nota": "0,5 m/s"
+   },
+   {
+    "linha": "P(motor) = 12 W",
+    "nota": "gasto para andar"
+   },
+   {
+    "linha": "P = 12 + 96",
+    "nota": "lâmpada de 96 W"
+   },
+   {
+    "linha": "P = 108 W",
+    "nota": "potência total"
+   },
+   {
+    "linha": "P = U × i",
+    "nota": "tensão vezes corrente"
+   },
+   {
+    "linha": "i = P/U",
+    "nota": "isola a corrente"
+   },
+   {
+    "linha": "i = 108/24",
+    "nota": "bateria de 24 V"
+   },
+   {
+    "linha": "i = 4,5 A",
     "nota": "corrente"
    },
    {
-    "linha": "4,5 × 1,5 = 6,75 Ah = 6750 mAh",
+    "linha": "Q = i × t",
+    "nota": "corrente vezes tempo"
+   },
+   {
+    "linha": "Q = 4,5 × 1,5",
+    "nota": "90 min = 1,5 h"
+   },
+   {
+    "linha": "Q = 6,75 Ah",
     "nota": "capacidade"
+   },
+   {
+    "linha": "Q = 6750 mAh",
+    "nota": "1 Ah = 1000 mAh"
    }
   ],
   "visual": null,
@@ -289,7 +353,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0053"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4040a568": {
   "n": "28",

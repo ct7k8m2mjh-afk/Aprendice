@@ -26,33 +26,39 @@
    "pista": "Quantos quilômetros o veículo percorre e quantos litros de gasolina isso consome?",
    "passos": [
     {
-     "faz": "Calcule a distância e o volume",
-     "conta": "50 × 2 = 100 km → 100/10 = 10 L",
-     "porque": "10 km por litro.",
+     "faz": "Ache a distância da viagem",
+     "conta": "d = v × t → d = 50 × 2 → d = 100 km",
+     "porque": "A 50 km/h, o carro anda 50 km a cada hora: em 2 h, distância é velocidade vezes tempo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a massa de gasolina",
-     "conta": "10 × 0,7 = 7 kg",
-     "porque": "Densidade de 0,7 kg/L.",
+     "faz": "Ache o volume de gasolina",
+     "conta": "V = 100/10 → V = 10 L",
+     "porque": "O carro anda 10 km com cada litro.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia liberada e a parte útil",
-     "conta": "7 × 4 × 10⁷ = 2,8 × 10⁸ J → 1%: 2,8 × 10⁶ J",
-     "porque": "Só 1% move o motorista.",
+     "faz": "Passe o volume para massa",
+     "conta": "m(gasolina) = 0,7 × 10 → m(gasolina) = 7 kg",
+     "porque": "A energia da gasolina é dada por quilograma. Densidade é a massa de cada litro, 0,7 kg: massa é densidade vezes volume.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale à energia potencial",
-     "conta": "70 × 10 × h = 2,8 × 10⁶ → h = 2,8 × 10⁶/700 = 4000 m",
-     "porque": "Motorista de 70 kg.",
+     "faz": "Ache a energia liberada",
+     "conta": "E = 7 × 4 × 10⁷ → E = 2,8 × 10⁸ J",
+     "porque": "Cada quilograma libera 4 × 10⁷ J, e foram queimados 7 kg.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "h = 4 000 m → alternativa D",
-     "porque": "É a altura pedida.",
+     "faz": "Fique com 1% dela",
+     "conta": "E(útil) = 0,01 × 2,8 × 10⁸ → E(útil) = 2,8 × 10⁶ J",
+     "porque": "Só 1% da energia é usado para mover o motorista.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale à energia de altura",
+     "conta": "m × g × h = E(útil) → 70 × 10 × h = 2,8 × 10⁶ → h = (2,8 × 10⁶)/700 → h = 4000 m",
+     "porque": "O enunciado manda transformar essa energia em potencial gravitacional, a de estar no alto: massa m do motorista (70 kg) vezes g = 10 m/s² vezes altura h. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -60,11 +66,11 @@
    "checagem": "De volta: erguer 70 kg a 4000 m exige 70 × 10 × 4000 = 2,8 × 10⁶ J, que é 1% de 2,8 × 10⁸ J, a energia de 7 kg de gasolina.",
    "erradas": {
     "A": "1 200 m não confere: exigiria 70 × 10 × 1200 = 8,4 × 10⁵ J, e a energia disponível é 2,8 × 10⁶ J.",
-    "B": "6 300 m não confere: exigiria 70 × 10 × 6300 = 4,41 × 10⁶ J, mais que os 2,8 × 10⁶ J disponíveis.",
-    "C": "4 900 m não confere: exigiria 70 × 10 × 4900 = 3,43 × 10⁶ J, mais que os 2,8 × 10⁶ J disponíveis.",
-    "E": "700 m não confere: exigiria 70 × 10 × 700 = 4,9 × 10⁵ J, e a energia disponível é 2,8 × 10⁶ J."
+    "B": "Não confere: exigiria 70 × 10 × 6300 = 4,41 × 10⁶ J, e só há 2,8 × 10⁶ J. Chega perto quem trata 10 L como 10 kg de gasolina: cerca de 5700 m. São 7 kg.",
+    "C": "Não confere: exigiria 70 × 10 × 4900 = 3,43 × 10⁶ J, e só há 2,8 × 10⁶ J. O número aparece em 7 × 700, a massa de gasolina vezes o peso do motorista, conta que não dá altura.",
+    "E": "Sai de parar em 70 × 10 = 700, que é o peso do motorista em newton, não a altura. Falta dividir a energia por ele: (2,8 × 10⁶)/700 = 4000 m."
    },
-   "armadilha": "Usar os 10 litros como se fossem 10 kg: a energia de combustão é dada por quilograma, e 10 L pesam 7 kg.",
+   "armadilha": "Usar os 10 litros como 10 kg: a altura daria (4 × 10⁶)/700 ≈ 5700 m, que empurra para a B, 6 300 m. São 7 kg, pela densidade.",
    "alerta": "",
    "essencial": {
     "pede": "A altura que o motorista atingiria com 1% da energia da gasolina.",
@@ -80,8 +86,12 @@
   ],
   "quadro": [
    {
+    "linha": "d = v × t",
+    "nota": "velocidade média vezes tempo"
+   },
+   {
     "linha": "d = 50 × 2",
-    "nota": "velocidade × tempo"
+    "nota": "50 km/h por 2 h"
    },
    {
     "linha": "d = 100 km",
@@ -93,43 +103,47 @@
    },
    {
     "linha": "V = 10 L",
-    "nota": "volume gasto"
+    "nota": "gasolina gasta"
    },
    {
-    "linha": "m = 10 × 0,7",
-    "nota": "densidade 0,7 kg/L"
+    "linha": "m(gasolina) = 0,7 × 10",
+    "nota": "0,7 kg em cada litro"
    },
    {
-    "linha": "m = 7 kg",
+    "linha": "m(gasolina) = 7 kg",
     "nota": "massa de gasolina"
    },
    {
     "linha": "E = 7 × 4 × 10⁷",
-    "nota": "energia liberada"
+    "nota": "4 × 10⁷ J por kg"
    },
    {
     "linha": "E = 2,8 × 10⁸ J",
-    "nota": "multiplica"
+    "nota": "energia da combustão"
    },
    {
     "linha": "E(útil) = 0,01 × 2,8 × 10⁸",
-    "nota": "1% da energia"
+    "nota": "1% = 0,01"
    },
    {
     "linha": "E(útil) = 2,8 × 10⁶ J",
-    "nota": "multiplica"
+    "nota": "move o motorista"
+   },
+   {
+    "linha": "m × g × h = E(útil)",
+    "nota": "energia potencial"
    },
    {
     "linha": "70 × 10 × h = 2,8 × 10⁶",
-    "nota": "iguala à potencial"
+    "nota": "motorista de 70 kg"
    },
    {
-    "linha": "h = 2,8 × 10⁶/700",
-    "nota": "isola h"
+    "linha": "h = (2,8 × 10⁶)/700",
+    "nota": "700 passa dividindo"
    },
    {
     "linha": "h = 4000 m",
-    "nota": "divide"
+    "nota": "altura"
    }
   ],
   "visual": null,
@@ -142,7 +156,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0015"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9f95718e": {
   "n": "77",

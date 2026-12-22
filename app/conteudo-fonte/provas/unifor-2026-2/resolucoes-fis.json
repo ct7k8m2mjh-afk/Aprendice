@@ -38,45 +38,51 @@
    "pista": "Comece pela área do painel em metro quadrado e pela massa da carruagem lotada: quantas pessoas viajam nela?",
    "passos": [
     {
-     "faz": "Calcule a potência útil do painel",
-     "conta": "100 cm × 150 cm = 1,0 m × 1,5 m = 1,5 m² → 5000 W/m² × 1,5 m² = 7500 W → 0,20 × 7500 = 1500 W",
-     "porque": "O fluxo está por metro quadrado, então a área tem de estar em m². Só 20 % da potência que chega vira potência útil.",
+     "faz": "Ache a área da cobertura",
+     "conta": "A = 1,0 × 1,5 → A = 1,5 m²",
+     "porque": "A cobertura tem 100 cm por 150 cm. O sol é dado por metro quadrado, então as medidas vão em metro.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some a massa da carruagem lotada",
-     "conta": "200 kg + 3 × 80 kg = 440 kg",
-     "porque": "Lotação máxima é o condutor e os dois passageiros: três pessoas de 80 kg além da carruagem.",
+     "faz": "Ache a potência útil",
+     "conta": "P = η × I × A → P = 0,20 × 5000 × 1,5 → P = 1500 W",
+     "porque": "Cada m² recebe I = 5000 W, e só 20% disso (o rendimento η) vira energia elétrica.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a massa com lotação máxima",
+     "conta": "m = 200 + 3 × 80 → m = 440 kg",
+     "porque": "São três pessoas de 80 kg, mais os 200 kg da carruagem.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe a velocidade para m/s",
-     "conta": "(10 km/h)/3,6 = 25/9 m/s ≈ 2,78 m/s",
-     "porque": "Com massa em kg e velocidade em m/s, a energia sai em joules, a mesma unidade do watt vezes segundo.",
+     "conta": "v = 10/3,6 → v ≈ 2,78 m/s",
+     "porque": "Para a energia sair em joule, a velocidade vai em m/s: divide-se por 3,6, porque 1 km = 1000 m e 1 h = 3600 s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia cinética final",
-     "conta": "Ec = 440 × (25/9)²/2 = (440 × 625)/162 ≈ 1697,5 J",
-     "porque": "Partindo do repouso, toda a energia cinética final veio do painel.",
+     "faz": "Ache a energia de movimento",
+     "conta": "Ec = (m × v²)/2 → Ec = (440 × 2,78²)/2 → Ec ≈ 1700 J",
+     "porque": "Energia de movimento, a cinética (Ec), é massa m vezes velocidade v ao quadrado, dividido por 2. A carruagem parte do repouso: toda essa energia vem do painel.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida a energia pela potência útil",
-     "conta": "t = (1697,5 J)/(1500 W) ≈ 1,13 s ≈ 1,1 s",
-     "porque": "Potência é energia por segundo: 1500 J a cada segundo levam cerca de 1,1 s para somar 1697,5 J.",
+     "faz": "Ache o tempo",
+     "conta": "P = Ec/t → t = Ec/P → t = 1700/1500 → t ≈ 1,1 s",
+     "porque": "Potência é energia por tempo, e sem perdas toda ela vira movimento. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — cerca de 1,1 s.",
    "checagem": "Substitua de volta: em 1,1 s o painel entrega 1500 × 1,1 = 1650 J, praticamente os 1697,5 J que a carruagem precisa. Qualquer outra alternativa dá energia muito longe disso.",
    "erradas": {
-    "B": "11 s não confere: em 11 s o painel entregaria 1500 × 11 = 16500 J, quase dez vezes os 1697,5 J necessários.",
-    "C": "3,2 s não confere: seriam 1500 × 3,2 = 4800 J, quase o triplo da energia cinética de 1697,5 J.",
-    "D": "32 s não confere: seriam 1500 × 32 = 48000 J, cerca de 28 vezes a energia cinética de 1697,5 J.",
-    "E": "0,32 s não confere: seriam só 1500 × 0,32 = 480 J, bem menos que os 1697,5 J necessários."
+    "B": "Não confere: em 11 s o painel daria 1500 × 11 = 16 500 J, quase dez vezes os 1700 J necessários. Chega perto quem deixa a velocidade em km/h: 22 000/1500 ≈ 15 s.",
+    "C": "Não confere: em 3,2 s o painel daria 1500 × 3,2 = 4800 J, quase o triplo dos 1700 J necessários. Chega perto quem esquece de dividir por 2 na energia: 3400/1500 ≈ 2,3 s.",
+    "D": "Não confere: em 32 s o painel daria 1500 × 32 = 48 000 J, cerca de 28 vezes os 1700 J que a carruagem precisa ganhar.",
+    "E": "Não confere: em 0,32 s o painel daria 1500 × 0,32 = 480 J, menos que os 1700 J. Chega perto quem esquece os 20% e usa 7500 W: 1700/7500 ≈ 0,23 s."
    },
-   "armadilha": "Usar a velocidade em km/h ou a área em cm² direto na conta: sem converter para m/s e m², a energia e a potência saem em unidades que não combinam.",
+   "armadilha": "Deixar a velocidade em km/h: (440 × 10²)/2 = 22 000 J e 22 000/1500 ≈ 15 s, que empurra para a B, 11 s. Com 2,78 m/s, o tempo é 1,1 s.",
    "alerta": "5000 W/m² é cerca de 5 vezes o fluxo solar típico na superfície (cerca de 1000 W/m²); vale o dado do enunciado.",
    "essencial": {
     "pede": "O tempo para a carruagem lotada sair do repouso e chegar a 10 km/h.",
@@ -92,27 +98,67 @@
   ],
   "quadro": [
    {
-    "linha": "1,0 m × 1,5 m = 1,5 m²",
-    "nota": "área do painel"
+    "linha": "A = 1,0 × 1,5",
+    "nota": "100 cm e 150 cm em metros"
    },
    {
-    "linha": "0,20 × 5000 × 1,5 = 1500 W",
-    "nota": "potência útil"
+    "linha": "A = 1,5 m²",
+    "nota": "área"
    },
    {
-    "linha": "200 + 3 × 80 = 440 kg",
-    "nota": "carruagem lotada"
+    "linha": "P = η × I × A",
+    "nota": "rendimento, fluxo e área"
    },
    {
-    "linha": "10/3,6 = 25/9 ≈ 2,78 m/s",
-    "nota": "velocidade em m/s"
+    "linha": "P = 0,20 × 5000 × 1,5",
+    "nota": "20% de 5000 W por m²"
    },
    {
-    "linha": "Ec = (440 × 625)/162 ≈ 1697,5 J",
+    "linha": "P = 1500 W",
+    "nota": "potência gerada"
+   },
+   {
+    "linha": "m = 200 + 3 × 80",
+    "nota": "condutor e dois passageiros"
+   },
+   {
+    "linha": "m = 440 kg",
+    "nota": "massa total"
+   },
+   {
+    "linha": "v = 10/3,6",
+    "nota": "km/h para m/s"
+   },
+   {
+    "linha": "v ≈ 2,78 m/s",
+    "nota": "velocidade final"
+   },
+   {
+    "linha": "Ec = (m × v²)/2",
     "nota": "energia cinética"
    },
    {
-    "linha": "t = 1697,5/1500 ≈ 1,1 s",
+    "linha": "Ec = (440 × 2,78²)/2",
+    "nota": "substitui"
+   },
+   {
+    "linha": "Ec ≈ 1700 J",
+    "nota": "energia necessária"
+   },
+   {
+    "linha": "P = Ec/t",
+    "nota": "energia por tempo"
+   },
+   {
+    "linha": "t = Ec/P",
+    "nota": "isola o tempo"
+   },
+   {
+    "linha": "t = 1700/1500",
+    "nota": "1500 J por segundo"
+   },
+   {
+    "linha": "t ≈ 1,1 s",
     "nota": "tempo"
    }
   ],
@@ -128,6 +174,7 @@
    "lote": "fis-0053"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]

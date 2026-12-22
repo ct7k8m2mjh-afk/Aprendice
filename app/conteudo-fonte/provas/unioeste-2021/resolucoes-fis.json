@@ -254,26 +254,26 @@
    "passos": [
     {
      "faz": "Ache o consumo por dia",
-     "conta": "(216 kWh)/30 = 7,2 kWh por dia",
-     "porque": "O painel trabalha por dia de sol, então é mais simples comparar dia com dia.",
+     "conta": "E(casa) = 216/30 → E(casa) = 7,2 kWh",
+     "porque": "O sol é dado em horas por dia, então o consumo do mês também vai para um dia.",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte a perda do painel",
-     "conta": "300 W × 0,80 = 240 W = 0,24 kW",
-     "porque": "Perder 20 % significa aproveitar 80 % da potência.",
+     "conta": "P = 0,80 × 300 → P = 240 W → P = 0,24 kW",
+     "porque": "O painel tem 300 W e perde 20%: sobram 100% − 20% = 80%, que é 0,80. Em kW, a energia sai em kWh.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia de um painel por dia",
-     "conta": "0,24 kW × 6 h = 1,44 kWh",
-     "porque": "Energia é potência vezes tempo; kW vezes hora dá kWh, a unidade do consumo.",
+     "faz": "Ache a energia de um painel por dia",
+     "conta": "E(painel) = P × t → E(painel) = 0,24 × 6 → E(painel) = 1,44 kWh",
+     "porque": "Energia é potência vezes tempo, e há 6 horas de insolação (sol) por dia.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida e conclua",
-     "conta": "7,2/1,44 = 5 painéis",
-     "porque": "Cinco painéis geram exatamente o necessário; é o número mínimo.",
+     "faz": "Divida para achar os painéis",
+     "conta": "n = E(casa)/E(painel) → n = 7,2/1,44 → n = 5",
+     "porque": "Quantas vezes a energia de um painel cabe no consumo da casa? Dá 5 exatos: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -285,7 +285,7 @@
     "D": "12 não confere: 12 × 1,44 × 30 = 518,4 kWh, muito acima de 216 kWh.",
     "E": "Sai de usar os 20 % como a parte aproveitada: 300 × 0,20 × 6 = 0,36 kWh por dia; 7,2/0,36 = 20. A perda é de 20 %; aproveitam-se 80 %."
    },
-   "armadilha": "Ler “perda de 20 %” como rendimento de 20 %: o painel aproveita 80 %, não 20 %.",
+   "armadilha": "Ler \"perda de 20%\" como se o painel aproveitasse 20%: a conta dá 20 painéis, a E. Perder 20% é aproveitar 80%.",
    "alerta": "",
    "essencial": {
     "pede": "O número mínimo de painéis para 216 kWh por mês.",
@@ -301,20 +301,48 @@
   ],
   "quadro": [
    {
-    "linha": "216/30 = 7,2 kWh",
+    "linha": "E(casa) = 216/30",
+    "nota": "216 kWh em 30 dias"
+   },
+   {
+    "linha": "E(casa) = 7,2 kWh",
     "nota": "consumo por dia"
    },
    {
-    "linha": "300 × 0,80 = 240 W",
+    "linha": "P = 0,80 × 300",
+    "nota": "aproveita 80%"
+   },
+   {
+    "linha": "P = 240 W",
     "nota": "potência útil"
    },
    {
-    "linha": "0,24 kW × 6 h = 1,44 kWh",
-    "nota": "um painel por dia"
+    "linha": "P = 0,24 kW",
+    "nota": "1 kW = 1000 W"
    },
    {
-    "linha": "7,2/1,44 = 5",
-    "nota": "painéis"
+    "linha": "E(painel) = P × t",
+    "nota": "potência vezes tempo"
+   },
+   {
+    "linha": "E(painel) = 0,24 × 6",
+    "nota": "6 h de sol"
+   },
+   {
+    "linha": "E(painel) = 1,44 kWh",
+    "nota": "energia por dia"
+   },
+   {
+    "linha": "n = E(casa)/E(painel)",
+    "nota": "quantos cabem"
+   },
+   {
+    "linha": "n = 7,2/1,44",
+    "nota": "substitui"
+   },
+   {
+    "linha": "n = 5",
+    "nota": "número de painéis"
    }
   ],
   "visual": null,
@@ -329,6 +357,7 @@
    "lote": "fis-0053"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]
