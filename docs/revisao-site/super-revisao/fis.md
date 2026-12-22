@@ -131,6 +131,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - DADO, F04.1 (o print está certo): P3c97ee28 (PUC-Rio 2020) perdeu o sinal da A (é −30); Pc77cdf2e (UFT 2023) perdeu o sinal das
   quatro alternativas e trocou 0,6 kg por "6,0"; P82cae791 (Fuvest 2021) e P5a7c4172 (UERR 2023) com texto embaralhado;
   Pb12d59bc, Pae9cf5c7 e Pa37e854b com sinais ou fórmulas truncados.
+- DADO P11eeab1b (UDESC 2025.2 q52, F04.2): o texto da prova perdeu o expoente, "3,5 x 10 J"; no print é 3,5 × 10⁶ J.
 - DADO P72ec84a0 (UDESC 2024.2, F02.6): no texto da prova, a afirmativa II diz "800/71"; no print é 800/π (a leitura
   automática trocou π por 71), e os números romanos I, II e III saíram "Il" e "|". O aluno vê o print, que está certo.
 - DADO Pee71c40f (F02.1): no print as letras das alternativas estão trocadas ((A) 72,3; (A) 166,5; (B) 70,2; (D) 70,1); a
