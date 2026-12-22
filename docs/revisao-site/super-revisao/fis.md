@@ -61,6 +61,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F08.7 | 56 | 448 | 446 | 56 | 4 de 56 (1ª); 2ª: letras certas em todas, 47 de 52 só com a resolução; 3 das 5 restantes tiveram 3ª correção; P6c5e303f (gás monoatômico que a prova não diz) e P44ac83a0 (1 atm, valor a saber) ficam no limite, dito no passo | todas conferem; P0e87de45, Pe1bf4a77 e P1be3a71f com ressalva; P04e4e918 (preliminar, confere) |
 | F08.8 | 33 | 213 | 207 | 33 | 14 de 33 (1ª); 2ª: 18 de 19 letras certas, 11 só com a resolução; Paeaa0a83 (sentido da seta) errada na 2ª, refeita e certa na 3ª; 5 das 8 tiveram 3ª correção, as outras 3 usam lei geral ou trecho escondido pela ferramenta | todas mantidas; P4e91097e (ITA 2020 q15) com ressalva: dois professores marcaram C; P193cf99a com ressalva |
 | F09.1 | 28 | 210 | 207 | 28 | 8 de 28 (1ª); 2ª: letras certas em todas, 17 de 20 só com a resolução; as 3 restantes tiveram 3ª correção | todas conferem; P2df8bfb5 com ressalva |
+| F09.2 | 21 | 122 | 119 | 21 | 8 de 21 (1ª); 2ª: letras certas em todas, 10 de 13 só com a resolução; 2 das 3 restantes tiveram 3ª correção; P1fc9ddce depende de seguir o desenho da sala, dito no passo | todas conferem; P1fc9ddce confirmada por segundo professor; P4164d3e5 (preliminar, confere) |
 
 ## Para a coordenação
 
@@ -323,5 +324,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F09.2 (professor novo), F09.3 (professor e leigo); tela de F05 em diante
+## CONTINUAR DE: F09.3 (corretor), F09.4 (professor e leigo); tela de F05 em diante
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
