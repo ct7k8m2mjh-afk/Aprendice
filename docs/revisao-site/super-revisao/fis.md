@@ -149,6 +149,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   aluno não resolve; a figura das prateleiras também está partida. Juntar o texto-base das q17 e q18 ao print.
 - PRINT P764fce23 (UNEMAT, F06.1/F06.2): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
 - PRINT com sobra que não atrapalha: Pbe492471 (Unitins 2022), P639d94cc (ENEM 2024), Pb8074628 (PUC Minas), P78558614 (PUC-SP 2026).
+- DADO, F07.4: texto extraído ruim, print certo: P75b4cf6a e P7db14eb1 ("Dado" colado na E), Pc4941ba7 (rótulos da figura na D),
+  Pdb47aeaa, Pe59e67a2 e Pefc7ba21 (fórmulas embaralhadas), P036abe46 (setas de vetor perdidas: pelo texto a letra parece A; o certo é B).
 - DADO, F07.2 e F07.3: texto extraído ruim, print certo: P5bd0176c (frações de B, D e E), P79e085fd (faltam fórmulas), Pbfd8c979 (D),
   P465a0f75 (E), P8e9a3e2d (E), P935c76f8 (caracteres estranhos), Pfe95ab06 e Pad8fe9e4 (alternativas vazias).
 - DADO, F07.1: alternativas extraídas com sobra ou sem expoente, print certo: Pdd1af251 (D "0,88 41"), Pdaf523bc (D, "43" no fim),
