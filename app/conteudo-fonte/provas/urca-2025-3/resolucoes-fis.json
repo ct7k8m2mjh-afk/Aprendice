@@ -505,45 +505,45 @@
    "pista": "Decomponha a normal em uma parte vertical e uma horizontal e pergunte qual delas equilibra o peso e qual aponta para o centro.",
    "passos": [
     {
-     "faz": "Decomponha a normal",
-     "conta": "vertical: N × cos θ | horizontal: N × sen θ",
-     "porque": "Na figura, a normal faz ângulo θ com o eixo vertical z, por isso o cosseno fica na vertical e o seno na horizontal.",
+     "faz": "Separe a força normal em duas partes",
+     "conta": "parte vertical = N × cos θ | parte horizontal = N × sen θ",
+     "porque": "A normal N (n na figura) é a força da pista sobre o carro. Ela faz o ângulo θ com a vertical z: a parte ao lado do ângulo usa o cosseno, e a outra, o seno.",
      "tipo": "localizar"
     },
     {
-     "faz": "Equilibre o peso na vertical",
+     "faz": "Equilibre a vertical",
      "conta": "N × cos θ = m × g",
-     "porque": "O carro não sobe nem desce: a resultante vertical é zero.",
+     "porque": "O carro não sobe nem desce. A parte vertical da normal segura o peso (Fg na figura), que é a massa m vezes a gravidade g.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale a horizontal à centrípeta",
-     "conta": "N × sen θ = m × v²/r",
-     "porque": "Sem atrito, a única força com parte apontando para o centro é a normal; essa parte é a resultante centrípeta.",
+     "faz": "Iguale a horizontal à força centrípeta",
+     "conta": "N × sen θ = (m × v²)/r",
+     "porque": "Para virar, é preciso uma força para o centro do círculo, a centrípeta, (m × v²)/r, com v a velocidade e r o raio. Sem atrito, quem faz essa força é a parte horizontal da normal, como diz o enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida uma equação pela outra",
-     "conta": "(N × sen θ)/(N × cos θ) = (m × v²/r)/(m × g) → tg θ = v²/(r × g)",
-     "porque": "A divisão cancela N e m, que o enunciado não dá.",
+     "faz": "Divida a segunda equação pela primeira",
+     "conta": "(N × sen θ)/(N × cos θ) = (m × v²)/(r × m × g) → tg θ = v²/(r × g)",
+     "porque": "Dividir elimina N e m, que o enunciado não dá; o m × g que divide vai para baixo, junto do r. E sen θ/cos θ é a tangente de θ (tg ou tan).",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole v",
+     "faz": "Isole a velocidade",
      "conta": "v² = r × g × tg θ → v = √(r × g × tg θ)",
-     "porque": "A equação dá v ao quadrado; a velocidade é a raiz. É a alternativa B.",
+     "porque": "r × g passa multiplicando; depois, tire a raiz para sair de v² para v. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — v = √(r · g · tg θ).",
+   "resposta": "Alternativa B — v = √(r × g × tg θ).",
    "checagem": "Confira os casos extremos: com θ = 0 (pista plana), tg θ = 0 e v = 0, o que faz sentido, porque sem atrito e sem inclinação o carro não consegue fazer curva nenhuma. A unidade também fecha: m × m/s² = m²/s², cuja raiz é m/s.",
    "erradas": {
-    "A": "Sai de parar em v² = r · g · tg θ e esquecer a raiz: r · g · tg θ tem unidade m²/s², é o quadrado da velocidade.",
-    "C": "m · g · tg θ é a força centrípeta (N · sen θ com N = m · g/cos θ), medida em newtons, não uma velocidade.",
-    "D": "Não confere: r · g · sen θ tem unidade m²/s² (velocidade ao quadrado), e o seno só sairia se a normal valesse m · g, o que não ocorre na pista inclinada.",
-    "E": "Não confere: com θ = 0 (pista plana, sem atrito) daria v = √(r · g), diferente de zero, mas nesse caso o carro não faz curva nenhuma."
+    "A": "Sai de parar em v² = r × g × tg θ e esquecer a raiz: r × g × tg θ tem unidade m²/s², é o quadrado da velocidade.",
+    "C": "m × g × tg θ é a força centrípeta (N × sen θ, com N = (m × g)/cos θ), medida em newtons, não uma velocidade.",
+    "D": "Quem marca D toma a normal igual ao peso, o que daria v² = r × g × sen θ, e ainda esquece a raiz. Na pista inclinada, só a parte vertical da normal é igual ao peso.",
+    "E": "Quem marca E lembra da raiz, mas põe o cosseno no lugar da tangente. Teste com θ = 0 (pista plana): daria v = √(r × g), e sem atrito nem inclinação o carro não faz curva."
    },
-   "armadilha": "Esquecer a raiz: as equações dão v², e a alternativa A é exatamente v² sem a raiz.",
+   "armadilha": "Parar em v² = r × g × tg θ e marcar A. A pergunta é v: falta tirar a raiz.",
    "alerta": "",
    "essencial": {
     "pede": "a velocidade com que o carro faz a curva inclinada sem depender do atrito",
@@ -559,20 +559,36 @@
   ],
   "quadro": [
    {
-    "linha": "N · cos θ = m · g",
-    "nota": "vertical equilibrada"
+    "linha": "parte vertical = N × cos θ",
+    "nota": "segura o peso"
    },
    {
-    "linha": "N · sen θ = m · v²/r",
-    "nota": "horizontal é a centrípeta"
+    "linha": "parte horizontal = N × sen θ",
+    "nota": "aponta para o centro"
    },
    {
-    "linha": "tg θ = v²/(r · g)",
-    "nota": "dividindo as duas"
+    "linha": "N × cos θ = m × g",
+    "nota": "vertical em equilíbrio"
    },
    {
-    "linha": "v = √(r · g · tg θ)",
-    "nota": "raiz"
+    "linha": "N × sen θ = (m × v²)/r",
+    "nota": "força centrípeta"
+   },
+   {
+    "linha": "(N × sen θ)/(N × cos θ) = (m × v²)/(r × m × g)",
+    "nota": "divide as duas"
+   },
+   {
+    "linha": "tg θ = v²/(r × g)",
+    "nota": "cancela N e m"
+   },
+   {
+    "linha": "v² = r × g × tg θ",
+    "nota": "isola v²"
+   },
+   {
+    "linha": "v = √(r × g × tg θ)",
+    "nota": "tira a raiz"
    }
   ],
   "visual": null,
@@ -585,7 +601,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0050"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5bd0176c": {
   "n": "6",
