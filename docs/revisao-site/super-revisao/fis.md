@@ -27,6 +27,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F02.4 | 23 | 246 | 240 | 23 | 3 de 23 (1ª); 2ª: letras certas em todas, 15 de 20 só com a resolução; o resto já está explicado no passo (leigo-limite) | Ped0dc1fd e Ped1f3d2d com ressalva (letra oficial mantida) |
 | F02.5 | 46 | 525 | 496 | 46 | 4 de 46 (1ª); 2ª: letras certas em todas, 11 de 42 só com a resolução; o resto pede a demonstração de lei geral (Torricelli, seno e cosseno), leigo-limite | Pcfc0006a (avaliar anulação); P73d3c393 (preliminar confirmado) |
 | F02.6 | 48 | 474 | 461 | 48 | 30 de 48 (1ª); 2ª: letras certas em todas, 5 de 18 só com a resolução; o resto pede a origem de lei geral (v = ω × r, v²/r, 2πr), leigo-limite, ou teve 3ª correção | P6b7b7c37 com ressalva (letra oficial mantida) |
+| F02.7 | 28 | 278 | 275 | 28 | 7 de 28 (1ª); 2ª: letras certas em todas, 17 de 21 só com a resolução | 0 suspeito; P411dadef confirmado (imprecisões do enunciado no alerta) |
 
 ## Para a coordenação
 
@@ -126,5 +127,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F02.7 (professor novo e leigo), F03.1 (professor); tela de F02.4 a F02.7 depois de remontar.
+## CONTINUAR DE: F03.1 (corretor nos lotes 1 a 3, professor novo nos 4 e 5) e F03.2 (professor); tela de F02.4 a F02.7 em andamento.
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
