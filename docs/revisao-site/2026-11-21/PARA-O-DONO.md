@@ -1,5 +1,7 @@
 # Para o dono decidir (revisão final, 21/11/2026)
 
+> Nota de 22/12/2026: registro de 21/11; quase tudo já foi respondido pelo dono. Em 23/11, os itens 1, 4, 8, 9 e 10 foram aprovados e aplicados, e as questões do item 3 ficam no site (`docs/resolucoes/COORDENACAO.md`, "Decisões do dono no painel"). Em 02/12, a faixa do item 2 não entrou e as divisões do item 11 passaram a empilhar (`DESIGN.md`, decisões d02 e d11), e a figura do item 7 foi redesenhada (`app/scripts/figura_glicose.py`, decisão d07). Sem resposta registrada: 5 (gabaritos definitivos, ainda pendentes) e 6 (tons no escuro, já aplicados). Proposta visual nova vai só pela página de aprovação e só no computador (`CLAUDE.md`, "Página de aprovação" e "Só computador, por enquanto").
+
 Mudanças visuais novas sugeridas pelos revisores. Nada disto foi aplicado.
 
 1. **Resultado do simulado por conteúdo na cor da matéria** (questao-correcao N8). Hoje a tela de montar o simulado
