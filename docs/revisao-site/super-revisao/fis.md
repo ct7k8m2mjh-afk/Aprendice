@@ -158,7 +158,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - PRINT P60369b64 (UFT 2022/2 q55, F03.2): a figura D está cortada embaixo (falta o chão); dá para resolver.
 - **PRINT SEM DADO ESSENCIAL** Pd28be92f (UFSM 2024 q19, F05.1): falta a massa do gato (3,20 kg, dada na q18), e sem ela o
   aluno não resolve; a figura das prateleiras também está partida. Juntar o texto-base das q17 e q18 ao print.
-- PRINT P764fce23 (UNEMAT, F06.1/F06.2): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
+- PRINT P764fce23 (UNEMAT, F06.1) e Pbf47f189 (FCM-MG, F08.3): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
 - PRINT com sobra que não atrapalha: Pbe492471 (Unitins 2022), P639d94cc (ENEM 2024), Pb8074628 (PUC Minas), P78558614 (PUC-SP 2026).
 - DADO, F07.4: texto extraído ruim, print certo: P75b4cf6a e P7db14eb1 ("Dado" colado na E), Pc4941ba7 (rótulos da figura na D),
   Pdb47aeaa, Pe59e67a2 e Pefc7ba21 (fórmulas embaralhadas), P036abe46 (setas de vetor perdidas: pelo texto a letra parece A; o certo é B).
@@ -168,6 +168,12 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   P606559b0 e P780f62ad (sem expoente), P4e43cb4c e Pa516b46a (símbolos quebrados).
 - DADO, F06.2: alternativas extraídas embaralhadas ou com número errado, print certo: P16f8559e, P1eb72652, Pd09ea612, P602bdb09, Pa02b1056,
   Pe75e787b; "31" colado na D em Peeafb65b e P3db0ae9a.
+- TELA, F03.6 a F04.5 (29 questões, claro e escuro, 1280 e 1440): nada grave. CÓDIGO, média: (1) P24553b9c passo 2, o motor risca o 0,1 e o 10
+  em "0,1 × 2 × 10 = 2 N", como se cancelassem (mesmo defeito de P34d3dead); (2) número com separador de milhar ou número e unidade quebram em
+  duas linhas a 1440 px ("2 | 580", "22 | 000 J", "1 000 000 | J"; Pf688b0f1, P1e680265, P2acbabe0, Pb7f80e05): usar espaço que não quebra.
+  CÓDIGO, baixa: vírgula sozinha no começo da linha depois de fração (P630e88c6); barras de módulo inclinadas na letra à mão, parecem divisão
+  (P630e88c6); notas cinzas das contas coladas numa lista de fragmentos (P891d270f, P1e680265); nota que repete em fração miúda a igualdade do
+  texto (P86489a44 passo 8, P4bf65a1d passo 6). DADO corrigido: "o /2" em erradas e a nota de P806713a7.
 - PRINT P5a880439 (Fatec 2022/2 q17, F03.1): os quadrinhos estão cortados na metade direita da página; a pergunta é
   justamente sobre o segundo quadrinho (dá para ver o foguete, mas não o título inteiro). Conferir também a q16, que usa
   o mesmo texto-base. Recortar de novo na largura toda da página.
