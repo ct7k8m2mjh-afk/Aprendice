@@ -249,6 +249,14 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   P606559b0 e P780f62ad (sem expoente), P4e43cb4c e Pa516b46a (símbolos quebrados).
 - DADO, F06.2: alternativas extraídas embaralhadas ou com número errado, print certo: P16f8559e, P1eb72652, Pd09ea612, P602bdb09, Pa02b1056,
   Pe75e787b; "31" colado na D em Peeafb65b e P3db0ae9a.
+- TELA, F05.1 a F08.5 (36 questões, claro 1440 e escuro 1280; todas abertas, com a animação rodada até o fim e o estado final de
+  cada passo olhado; os quadros do meio não, e o corte no pé da folha medido por programa só no claro 1440). CÓDIGO, ALTA: a folha
+  do caderno esconde o que passa dela e a roda do mouse não rola: em P30a69130 a última linha do passo 4 ficava cortada no fim, a 1440
+  (texto encurtado para caber; o defeito do código continua para qualquer passo comprido). Média: em Pfa0cd764 o risco do "V cancela" cai na
+  linha do passo 3; o motor risca termos que não se cancelam em P30a69130 (2M × 20²) e P0228b265 (1²). Baixa: "(", ")", "." ou ","
+  separados da fração na quebra de linha (Pd227a6f5, P602bdb09, P97b333b3, Pd59979ac); frações de linhas seguidas se encostam
+  (P602bdb09, alternativa A, 1280); hífen vira sinal de menos na conta; −8/6 fica apagado depois da animação (Pc5279542, 1280).
+  Capturas em scratchpad tela-F05-08/. DADO corrigido: Pafefa5c8 (rótulos θ₂ e θ₃), Pdbde9dc5 (fração dentro de fração e hífen).
 - TELA, F03.6 a F04.5 (29 questões, claro 1440 e escuro 1280; parte dos blocos e quadros olhada por amostra ou só no claro): nada grave. CÓDIGO, média: (1) P24553b9c passo 2, o motor risca o 0,1 e o 10
   em "0,1 × 2 × 10 = 2 N", como se cancelassem (mesmo defeito de P34d3dead); (2) número com separador de milhar ou número e unidade quebram em
   duas linhas a 1440 px ("2 | 580", "22 | 000 J", "1 000 000 | J"; Pf688b0f1, P1e680265, P2acbabe0, Pb7f80e05): usar espaço que não quebra.
@@ -328,5 +336,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F09.3 (corretor), F09.4 (professor e leigo); tela de F05 em diante
+## CONTINUAR DE: F09.3 (corretor), F09.4 (professor e leigo); rebuild, checa.py e tela de F08.6 em diante
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
