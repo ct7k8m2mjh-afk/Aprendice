@@ -553,45 +553,45 @@
    "pista": "Trate a esfera com cavidade como esfera cheia menos uma esfera menor de massa negativa e ache quanto o centro de massa desce.",
    "passos": [
     {
-     "faz": "Compare as massas pelos volumes",
-     "conta": "esfera cheia: R³ | cavidade: (R/2)³ = R³/8 → sólido: R³ − R³/8 = 7R³/8",
-     "porque": "Com densidade uniforme, a massa é proporcional ao volume, e o volume da esfera vai com o cubo do raio.",
+     "faz": "Compare as massas",
+     "conta": "M cheia: R³ | M retirada: (R/2)³ = R³/8 | M que sobra: R³ − R³/8 = 7R³/8",
+     "porque": "O material é homogêneo, então a massa é proporcional ao volume, e o volume da esfera varia com o cubo do raio. A cavidade tem raio R/2. O fator (4/3) × π cancela depois.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ache o centro de massa",
+     "conta": "(7R³/8) × d = (R³/8) × (R/2) → 7 × d = R/2 → d = R/14",
+     "porque": "Centro de massa (CM) é o ponto de equilíbrio do corpo. A esfera cheia se equilibra no centro: a parte retirada, com centro R/2 acima dele, equilibrava o que sobra. Então o CM fica a uma distância d abaixo do centro.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o deslocamento do centro de massa",
-     "conta": "d = ((R³/8)·(R/2))/(7R³/8) → d = R/14 abaixo do centro",
-     "porque": "O centro da cavidade está R/2 acima do centro da esfera; tirar essa massa empurra o CM para baixo na razão das massas.",
+     "faz": "Calcule a queda",
+     "conta": "queda = 15R − 2R → queda = 13R",
+     "porque": "A esfera cai sem girar, então todos os pontos descem o mesmo. O ápice A está a 15R; quando a esfera toca o solo, A fica a 2R (o diâmetro).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a queda do centro de massa",
-     "conta": "antes: 14R − R/14 | no contato: R − R/14 → queda = 13R",
-     "porque": "O ápice A está a 15R, então o centro da esfera está a 14R; ao tocar o solo, o centro está a R. O CM cai o mesmo que o centro.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Aplique a restituição na subida",
-     "conta": "v' = 0,8·v → h' = 0,8²·13R = 0,64·13R = 8,32R",
-     "porque": "A altura é proporcional a v²: com 80 % da velocidade, sobem 64 % da queda.",
+     "faz": "Calcule a subida",
+     "conta": "v² = 2 × g × queda | v'² = 2 × g × h' | h'/queda = (v'/v)² → h'/(13R) = 0,8² → h' = 0,64 × 13R → h' = 8,32R",
+     "porque": "Torricelli vale na queda e na subida (h'); dividindo, 2 × g (gravidade) cancela. Coeficiente de restituição, 0,80, é a velocidade de volta v' dividida pela de chegada v. O CM está na vertical do ponto de contato: a esfera não gira.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a altura do CM no contato",
-     "conta": "H_CM = (R − R/14) + 8,32R ≈ 0,93R + 8,32R ≈ 9,25R ≈ 9,3R",
-     "porque": "A subida começa com o CM a 13R/14 do solo, não do chão.",
+     "conta": "altura = (R − R/14) + 8,32R → altura ≈ 0,93R + 8,32R → altura ≈ 9,25R",
+     "porque": "No contato, o centro da esfera está a R do solo, e o CM, R/14 abaixo dele. É daí que ele sobe. A conta dá cerca de 9,25R; o enunciado pede valor aproximado, e a alternativa mais próxima é a C, 9,3R.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — cerca de 9,3R.",
+   "resposta": "Alternativa C — cerca de 9,3R (a conta dá 9,25R, e esta é a alternativa mais próxima).",
    "checagem": "Ordem de grandeza: sem a cavidade, o centro de massa ficaria no centro, a queda seria 13R e a altura final 8,32R + R = 9,32R. A cavidade só muda R/14 ≈ 0,07R, e as alternativas estão separadas de 0,8R: dá 9,3R de qualquer jeito.",
    "erradas": {
     "A": "Não confere: 7,7R é menor que os 8,32R que o CM sobe a partir do ponto de contato, sem nem somar a altura inicial de 0,93R.",
-    "B": "Não confere: 8,32R é só a subida; somando a altura do CM no contato (0,93R) chega-se a 9,25R, e 8,5R não sai de nenhuma das duas.",
-    "D": "Não confere: 10,1R exigiria subida de 9,17R, ou seja, 0,705 da queda de 13R; com e = 0,8 a fração é 0,64.",
-    "E": "Não confere: 10,9R exigiria subida de 9,97R, 0,767 da queda; nem e (0,8) nem e² (0,64) dão essa fração."
+    "B": "Quem marca B para na subida, 0,8² × 13R = 8,32R, e escolhe o valor mais próximo. Falta somar a altura do CM no contato com o solo, 0,93R: o total é 9,25R.",
+    "D": "Quem chega perto de D aplica 0,8 direto na altura: 0,8 × 13R = 10,4R. A restituição vale para a velocidade; na altura entra o quadrado, 0,64, e a subida é 8,32R.",
+    "E": "Quem chega perto de E aplica 0,8 direto na altura e soma a altura do contato: 10,4R + 0,93R ≈ 11,3R. A restituição vale para a velocidade; na altura entra 0,8² = 0,64, e o total é 9,25R."
    },
-   "armadilha": "A restituição age na velocidade, não na altura: a subida é e² = 0,64 da queda, e ela é medida a partir do CM no contato, a 13R/14 do solo.",
+   "armadilha": "Parar na subida, 8,32R, empurra para a alternativa B. A altura pedida é a do centro de massa, que já estava a 0,93R do solo no contato.",
    "alerta": "",
    "essencial": {
     "pede": "A altura máxima do centro de massa depois do quique.",
@@ -607,24 +607,40 @@
   ],
   "quadro": [
    {
-    "linha": "massa sólida ∝ R³ − R³/8 = 7R³/8",
-    "nota": "volumes"
+    "linha": "M que sobra: R³ − R³/8 = 7R³/8",
+    "nota": "proporcional ao volume"
    },
    {
-    "linha": "d = ((R³/8)·(R/2))/(7R³/8) = R/14",
-    "nota": "CM desce R/14"
+    "linha": "(7R³/8) × d = (R³/8) × (R/2)",
+    "nota": "equilíbrio em torno do centro"
    },
    {
-    "linha": "queda = (14R − R/14) − (R − R/14) = 13R",
-    "nota": "o desvio do CM cancela"
+    "linha": "d = R/14",
+    "nota": "CM abaixo do centro"
    },
    {
-    "linha": "h' = 0,8²·13R = 8,32R",
-    "nota": "restituição: altura com e²"
+    "linha": "queda = 13R",
+    "nota": ""
    },
    {
-    "linha": "H_CM = 13R/14 + 8,32R ≈ 9,25R",
-    "nota": "soma a altura no contato"
+    "linha": "h'/queda = (v'/v)²",
+    "nota": "altura varia com v²"
+   },
+   {
+    "linha": "h' = 0,64 × 13R",
+    "nota": "0,8² = 0,64"
+   },
+   {
+    "linha": "h' = 8,32R",
+    "nota": "subida"
+   },
+   {
+    "linha": "altura = (R − R/14) + 8,32R",
+    "nota": "parte do contato"
+   },
+   {
+    "linha": "altura ≈ 9,25R",
+    "nota": "a mais próxima é 9,3R"
    }
   ],
   "visual": null,
@@ -637,7 +653,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P35980c5d": {
   "n": "2",

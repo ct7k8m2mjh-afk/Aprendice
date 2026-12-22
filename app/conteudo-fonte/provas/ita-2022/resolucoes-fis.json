@@ -689,32 +689,32 @@
    "passos": [
     {
      "faz": "Escreva as velocidades antes do choque",
-     "conta": "para cima positivo: vA = −2u | vB = +u",
-     "porque": "A cai e B sobe; A tem o dobro da velocidade de B, em sentido oposto.",
+     "conta": "vA = −2u | vB = u",
+     "porque": "Chame de u a velocidade de B no choque e adote para cima como positivo. A cai com o dobro da velocidade de B: −2u.",
      "tipo": "localizar"
     },
     {
      "faz": "Conserve a quantidade de movimento",
-     "conta": "m(−2u) + 3m(u) = m vA' + 3m vB' → vA' + 3 vB' = u",
-     "porque": "No choque, o peso tem efeito desprezível; a massa m cancela.",
+     "conta": "m × vA + 3m × vB = m × vA' + 3m × vB' → −2u + 3u = vA' + 3 × vB' → u = vA' + 3 × vB'",
+     "porque": "No choque, muito rápido, as forças entre as bolas dominam, e a soma de massa vezes velocidade não muda. As massas m e 3m são do enunciado; m cancela. A linha (') marca as velocidades de depois.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use a restituição",
-     "conta": "aproximação: u − (−2u) = 3u → afastamento: vA' − vB' = 0,5 × 3u = 1,5u",
-     "porque": "A está acima de B, então depois do choque A tem de ir mais para cima que B.",
+     "faz": "Use o coeficiente de restituição",
+     "conta": "e = (vA' − vB')/(vB − vA) → 0,5 = (vA' − vB')/(3u) → vA' − vB' = 1,5u",
+     "porque": "O coeficiente de restituição e é a velocidade com que as bolas se afastam dividida pela velocidade com que se aproximavam. A aproximação é vB − vA = u − (−2u) = 3u. A está em cima, então se afasta para cima: vA' − vB'.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o sistema",
-     "conta": "vB' + 1,5u + 3 vB' = u → 4 vB' = −0,5u → vB' = −u/8 | vA' = −u/8 + 1,5u = 11u/8",
-     "porque": "Substitua vA' da restituição na equação da quantidade de movimento.",
+     "conta": "u = (vB' + 1,5u) + 3 × vB' → 4 × vB' = −0,5u → vB' = −u/8 | vA' = −u/8 + 1,5u = 11u/8",
+     "porque": "Da restituição, vA' = vB' + 1,5u: troque na equação do passo 2 e depois volte para achar vA'.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "|vA'/vB'| = (11u/8)/(u/8) = 11",
-     "porque": "É a alternativa D.",
+     "faz": "Calcule a razão",
+     "conta": "razão = (11u/8)/(u/8) → razão = 11",
+     "porque": "O módulo tira os sinais, e u/8 cancela. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -723,10 +723,10 @@
    "erradas": {
     "A": "0 não confere: com vA' = 0, a quantidade de movimento dá vB' = u/3 para cima, e B atravessaria A; o afastamento seria negativo.",
     "B": "1 sai de e = 0 (choque perfeitamente inelástico): as bolas seguiriam juntas com u/4. Mas e = 0,5.",
-    "C": "5 sai de e = 1 (choque elástico): vA' = 2,5u e vB' = −0,5u. Mas e = 0,5.",
+    "C": "Quem marca C subtrai as velocidades sem o sinal: aproximação 2u − u = u e afastamento 0,5u, o que dá vA' = 5u/8 e vB' = u/8, razão 5. As bolas vêm em sentidos opostos: a aproximação é 3u.",
     "E": "13 não confere: com vA' = 13 |vB'|, a quantidade de movimento dá vB' = −u/10 e vA' = 13u/10; o afastamento seria 1,4u, e não 0,5 × 3u = 1,5u."
    },
-   "armadilha": "Usar as velocidades sem sinal: a aproximação é a soma 2u + u = 3u, porque as bolas vêm em sentidos opostos.",
+   "armadilha": "Calcular a aproximação como 2u − u = u leva à razão 5, a alternativa C. As bolas vêm em sentidos opostos, então a aproximação é 2u + u = 3u.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre os módulos das velocidades de A e de B logo após o choque.",
@@ -742,24 +742,36 @@
   ],
   "quadro": [
    {
-    "linha": "−2u + 3u = vA' + 3 vB'",
-    "nota": "quantidade de movimento (m cancela)"
+    "linha": "vA = −2u",
+    "nota": "A cai"
    },
    {
-    "linha": "vA' − vB' = 0,5 × 3u = 1,5u",
-    "nota": "restituição"
+    "linha": "vB = u",
+    "nota": "B sobe"
    },
    {
-    "linha": "4 vB' = −0,5u → vB' = −u/8",
-    "nota": "substituir vA'"
+    "linha": "u = vA' + 3 × vB'",
+    "nota": "conserva Q"
    },
    {
-    "linha": "vA' = 11u/8",
-    "nota": "voltar na restituição"
+    "linha": "vA' − vB' = 1,5u",
+    "nota": "e = 0,5"
    },
    {
-    "linha": "|vA'/vB'| = 11",
-    "nota": "razão"
+    "linha": "4 × vB' = −0,5u",
+    "nota": "junta as duas"
+   },
+   {
+    "linha": "vB' = −u/8",
+    "nota": ""
+   },
+   {
+    "linha": "vA' = −u/8 + 1,5u = 11u/8",
+    "nota": ""
+   },
+   {
+    "linha": "razão = 11",
+    "nota": ""
    }
   ],
   "visual": null,
@@ -772,7 +784,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd09ea612": {
   "n": "5",
@@ -1174,27 +1189,33 @@
    "pista": "Pergunte até quando a parede empurra o carrinho 2M; depois disso, o que acontece com a velocidade do centro de massa?",
    "passos": [
     {
-     "faz": "Tire k do período das massas livres",
-     "conta": "μ = (M · 2M)/(3M) = 2M/3 → T = 2π·√(2M/(3k)) → k = 8π²M/(3T²)",
-     "porque": "Duas massas ligadas só pela mola oscilam como uma massa só, igual à massa reduzida, presa a uma parede.",
+     "faz": "Escreva a massa reduzida",
+     "conta": "μ = (M × 2M)/(M + 2M) → μ = 2M²/(3M) → μ = 2M/3",
+     "porque": "Dois carrinhos ligados só por uma mola oscilam como um corpo só, de massa μ, preso a uma parede. Essa massa, chamada reduzida, é o produto das massas dividido pela soma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a velocidade de M na saída da parede",
-     "conta": "(1/2)·k·l² = (1/2)·M·v₀² → v₀ = l·√(k/M) → v₀ = l·√(8π²/(3T²)) → v₀ = √(8/3) · πl/T",
-     "porque": "Até a mola relaxar, 2M fica parado na parede e toda a energia elástica vai para M.",
+     "faz": "Tire k do período",
+     "conta": "T = 2π × √(μ/k) → T² = 4π² × μ/k → k = 4π² × μ/T² → k = 8π² × M/(3T²)",
+     "porque": "É o período de um corpo de massa μ preso a uma mola de constante k, a rigidez da mola. T é dado para os carrinhos livres, por isso vale μ = 2M/3.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a velocidade de M quando a mola relaxa",
+     "conta": "k × l²/2 = M × v²/2 → v² = k × l²/M → v² = 8π² × l²/(3T²) → v = √(8/3) × π × l/T",
+     "porque": "A mola comprimida empurra 2M contra a parede, e ele fica parado. Toda a energia guardada na mola (k × l²/2) vira energia do movimento de M (M × v²/2). l é a compressão do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a velocidade do centro de massa",
-     "conta": "v_cm = (M·v₀ + 2M·0)/(3M) → v_cm = v₀/3 → v_cm = √(8/3)/3 · πl/T → v_cm = √(8/27) · πl/T",
-     "porque": "Nesse instante v_cm é a maior: antes a parede ainda acelerava o sistema; depois, sem força externa, ela não muda mais.",
+     "conta": "v_cm = (M × v + 2M × 0)/(M + 2M) → v_cm = v/3",
+     "porque": "Centro de massa é o ponto de equilíbrio do conjunto; sua velocidade é a média das velocidades, pesada pelas massas. Este é o maior valor: até aqui a parede empurrava o sistema; depois ele se solta, sem força externa, e v_cm não muda mais.",
      "tipo": "calcular"
     },
     {
-     "faz": "Marque a alternativa",
-     "conta": "v_cm máx = √(8/27) × πl/T",
-     "porque": "O 3 que divide entra na raiz como 9: √(8/3)/3 = √(8/27).",
+     "faz": "Substitua v",
+     "conta": "v_cm = √(8/3) × π × l/(3T) → v_cm = √(8/27) × π × l/T",
+     "porque": "O 3 entra na raiz como 9: 3 × 9 = 27. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1202,11 +1223,11 @@
    "checagem": "Unidade: l/T é metro por segundo, e √(8/27) e π são números puros, então o resultado é uma velocidade. Ordem: √(8/27) ≈ 0,544, e √(8/3) ≈ 1,633 é exatamente 3 vezes maior, como deve ser entre a velocidade de M e a do centro de massa de um sistema de massa 3M.",
    "erradas": {
     "A": "Supõe que o centro de massa não se move por falta de força externa. Mas a parede empurra o carrinho 2M enquanto a mola está comprimida, e isso acelera o centro de massa.",
-    "B": "Sai de usar T como se fosse o período de M sozinho, k = 4π²M/T², e dar a velocidade de M: v₀ = l·√(k/M) = 2πl/T. Faltam a massa reduzida e a divisão por 3.",
-    "C": "Sai de calcular k com M no lugar da massa reduzida (k = 4π²M/T²) e depois dividir por 3: v₀/3 = 2πl/(3T).",
-    "D": "É a velocidade do carrinho M quando a mola relaxa, v₀ = √(8/3)·πl/T. A pergunta é a do centro de massa, que é v₀/3."
+    "B": "Quem marca B usa a massa M no período, k = 4π² × M/T², e responde a velocidade de M: v = 2π × l/T. Nos carrinhos livres vale a massa reduzida 2M/3, e o centro de massa anda a v/3.",
+    "C": "Quem marca C divide por 3 certo, mas tira k do período com a massa M sozinha: v = 2π × l/T e v/3 = 2π × l/(3T). Com os dois carrinhos livres, a massa do período é 2M/3.",
+    "D": "Quem marca D para na velocidade do carrinho M quando a mola relaxa, v = √(8/3) × π × l/T. A pergunta é a do centro de massa: 2M ainda está parado, e v_cm = v/3."
    },
-   "armadilha": "Responder a velocidade do carrinho M em vez da do centro de massa, ou calcular k como se T fosse o período de uma massa só.",
+   "armadilha": "Responder a velocidade do carrinho M, e não a do centro de massa, leva à alternativa D. Com 2M ainda parado, o centro de massa anda a um terço dela.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade máxima do centro de massa dos dois carrinhos depois que M é liberado.",
@@ -1222,24 +1243,32 @@
   ],
   "quadro": [
    {
-    "linha": "μ = (M · 2M)/(3M) = 2M/3",
+    "linha": "μ = 2M/3",
     "nota": "massa reduzida"
    },
    {
-    "linha": "k = 4π²μ/T² = 8π²M/(3T²)",
-    "nota": "k isolado do período"
+    "linha": "T = 2π × √(μ/k)",
+    "nota": "carrinhos livres"
    },
    {
-    "linha": "v₀ = l·√(k/M) = √(8/3) · πl/T",
-    "nota": "energia da mola toda em M"
+    "linha": "k = 8π² × M/(3T²)",
+    "nota": ""
    },
    {
-    "linha": "v_cm = v₀/3",
-    "nota": "2M ainda parado, massa total 3M"
+    "linha": "k × l²/2 = M × v²/2",
+    "nota": "2M parado na parede"
    },
    {
-    "linha": "v_cm = √(8/27) · πl/T",
-    "nota": "o 3 entra na raiz como 9"
+    "linha": "v = √(8/3) × π × l/T",
+    "nota": "mola relaxada"
+   },
+   {
+    "linha": "v_cm = v/3",
+    "nota": "massa total 3M"
+   },
+   {
+    "linha": "v_cm = √(8/27) × π × l/T",
+    "nota": ""
    }
   ],
   "visual": null,
@@ -1252,7 +1281,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5c68b498": {
   "n": "13",

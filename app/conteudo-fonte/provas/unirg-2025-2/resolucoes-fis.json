@@ -148,37 +148,37 @@
    "passos": [
     {
      "faz": "Conserve a quantidade de movimento",
-     "conta": "12 = vA + vB",
-     "porque": "As massas são iguais e cancelam; a soma das velocidades depois tem de dar 12 m/s.",
+     "conta": "m × v = m × vA + m × vB → v = vA + vB → 12 = vA + vB",
+     "porque": "Quantidade de movimento (Q) é massa vezes velocidade. Só há forças entre os robôs, e o total não muda. v = 12 m/s é a velocidade de A antes (B estava parado); vA e vB são as de depois. As massas iguais cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Conserve a energia cinética",
-     "conta": "12² = vA² + vB² → 144 = vA² + vB²",
-     "porque": "Choque perfeitamente elástico: a energia cinética total não muda; m/2 cancela.",
+     "conta": "m × v²/2 = m × vA²/2 + m × vB²/2 → v² = vA² + vB² → 144 = vA² + vB²",
+     "porque": "O enunciado diz colisão perfeitamente elástica: nela a energia cinética (m × v²/2) total também não muda. O m/2 cancela e 12² = 144.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva o sistema",
-     "conta": "vB = 12 − vA → vA² + (12 − vA)² = 144 → 2vA² − 24vA = 0 → vA = 0 e vB = 12",
-     "porque": "A outra raiz, vA = 12 e vB = 0, é a situação antes do choque, com A atravessando B.",
+     "faz": "Junte as duas equações",
+     "conta": "144 = vA² + (12 − vA)² → 144 = 2vA² − 24vA + 144 → 0 = 2vA × (vA − 12)",
+     "porque": "Da primeira equação, vB = 12 − vA. Troque na segunda: (12 − vA)² = 144 − 24vA + vA².",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "A: 0 m/s | B: 12 m/s",
-     "porque": "As velocidades se trocam. Alternativa A.",
+     "faz": "Escolha a solução",
+     "conta": "vA = 0 m/s | vB = 12 − 0 = 12 m/s",
+     "porque": "O produto é zero com vA = 0 ou vA = 12. Com vA = 12, nada teria mudado: é a situação antes do choque. Então A para e B sai a 12 m/s, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — Depois do choque, o robô A fica parado (0 m/s) e o robô B sai a 12 m/s.",
    "checagem": "Substitua: quantidade de movimento 0 + 12 = 12 e energia 0² + 12² = 144, iguais às de antes. Bate.",
    "erradas": {
-    "B": "Sai de tratar o choque como perfeitamente inelástico, os dois juntos a 6 m/s: a quantidade de movimento fecha (6 + 6 = 12), mas a energia cai de 144 para 6² + 6² = 72.",
-    "C": "Não confere: A seguiria a 12 m/s com B parado à frente, ou seja, A atravessaria B. É a situação de antes do choque.",
-    "D": "Não confere: a quantidade de movimento fecha (8 + 4 = 12), mas a energia seria 8² + 4² = 80, menor que 144; o choque não seria elástico."
+    "B": "Quem marca B faz os robôs saírem juntos: 12/2 = 6 m/s. A quantidade de movimento fecha (6 + 6 = 12), mas a soma dos v² cai de 12² = 144 para 6² + 6² = 72, e no choque elástico ela não cai.",
+    "C": "Quem marca C acha que A segue como se nada houvesse. Mas B está parado à frente: para A continuar a 12 m/s, teria de atravessar B. Esses são os valores de antes do choque.",
+    "D": "Quem marca D reparte os 12 m/s entre os dois. A soma fecha (8 + 4 = 12), mas 8² + 4² = 80 é menor que 12² = 144: perderia energia, e o choque é elástico."
    },
-   "armadilha": "Marcar 6 m/s para cada um: isso conserva a quantidade de movimento, mas joga fora metade da energia, o que um choque elástico não faz.",
+   "armadilha": "Marcar 6 m/s para cada um (alternativa B) conserva a quantidade de movimento, mas perde metade da energia cinética, e o choque elástico não perde.",
    "alerta": "",
    "essencial": {
     "pede": "As velocidades de dois robôs de mesma massa depois de um choque frontal elástico, um deles parado.",
@@ -202,12 +202,20 @@
     "nota": "conserva a energia"
    },
    {
-    "linha": "2vA² − 24vA = 0",
-    "nota": "substitui vB = 12 − vA"
+    "linha": "144 = vA² + (12 − vA)²",
+    "nota": "troca vB"
    },
    {
-    "linha": "vA = 0 → vB = 12",
-    "nota": "alternativa A"
+    "linha": "0 = 2vA × (vA − 12)",
+    "nota": "põe em evidência"
+   },
+   {
+    "linha": "vA = 0 m/s",
+    "nota": "A para"
+   },
+   {
+    "linha": "vB = 12 − 0 = 12 m/s",
+    "nota": "B sai com a velocidade de A"
    }
   ],
   "visual": null,
@@ -220,7 +228,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0054"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb3b00fc7": {
   "n": "27",
