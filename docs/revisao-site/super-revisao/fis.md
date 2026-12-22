@@ -24,9 +24,15 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F02.1 | 84 | 278 | 269 | 75 | 50 de 84 (1ª); 2ª: letras certas em todas, 20 de 34 só com a resolução | P677fca9e e P2236c0ac confirmados |
 | F02.2 | 48 | 155 | 152 | 44 | 15 de 48 (1ª); 2ª: letras certas em todas, 28 de 33 só com a resolução; P38572747 leigo-limite (teste de alternativas) | P38572747 e Pd7d43de1 (conferem com o preliminar); Pea759879 confirmado com ressalva |
 | F02.3 | 43 | 245 | 238 | 42 | 2 de 43 (1ª); 2ª: letras certas em todas, 25 de 41 só com a resolução; o resto teve 3ª correção ou é lei geral (leigo-limite) | 0 suspeito |
+| F02.4 | 23 | 246 | 240 | 23 | 3 de 23 (1ª); 2ª: letras certas em todas, 15 de 20 só com a resolução; o resto já está explicado no passo (leigo-limite) | Ped0dc1fd e Ped1f3d2d com ressalva (letra oficial mantida) |
 
 ## Para a coordenação
 
+- **Gabarito discutível — avaliar anulação** Pcfc0006a (PUC-Rio 2025, F02.5, canhão e bolinha; oficial E, 26 m/s): a menor
+  velocidade que leva a bolinha à borda (5 m acima, a 24 m) é √(g × (H + √(H² + d²))) ≈ 17,2 m/s, que não está nas
+  alternativas; com 19 m/s (C) ela já chega. 26 só vale se a borda for o ponto mais alto da trajetória, condição que o
+  enunciado não traz. Dois professores, sozinhos, chegaram a isso. Site da PUC-Rio bloqueado nesta sessão.
+- **Preliminar confirmado** P73d3c393 (UECE 2025.2, F02.5): dois professores, sozinhos, marcaram C, a letra preliminar.
 - **Gabarito com ressalva** Ped0dc1fd (UDESC 2024.1, F02.4, queda diante da janela; oficial D, 6º andar, mantido no
   definitivo): a conta (21 m, 7 vãos de 3 m) é certa, mas D só sai com a janela do térreo a 3 m do solo, o que o
   enunciado não diz; com ela no nível do chão seria o 7º andar (A). Dois professores, sozinhos, marcaram A. A resolução
@@ -97,5 +103,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F02.4 (corretor em andamento; tela de F02.2 e F02.3 em andamento).
+## CONTINUAR DE: F02.5 (correção em andamento) e F02.6 (professor e leigo em andamento).
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
