@@ -829,45 +829,51 @@
    "pista": "Compare a velocidade da borda do disco A com a da borda do disco E antes de pensar em energia.",
    "passos": [
     {
-     "faz": "Ligue as velocidades pelas engrenagens",
-     "conta": "ωB = ωA × r/(2r) = ωA/2 = ωC → ωD = ωC × r/(3r) = ωA/6 = ωE",
-     "porque": "A-B e C-D são engrenados (mesma velocidade de borda); B-C e D-E são concêntricos (mesma ω).",
+     "faz": "Compare as velocidades nas engrenagens",
+     "conta": "borda de A = borda de B = v | borda de C = borda de D",
+     "porque": "Discos engrenados se tocam sem deslizar: as bordas têm a mesma velocidade. Chame de v a da borda de A, que é também a da partícula m.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Passe pelos discos de mesmo centro",
+     "conta": "borda de C = v × r/(2r) = v/2 | borda de E = (v/2) × r/(3r) = v/6",
+     "porque": "Discos presos no mesmo centro dão a volta juntos: a borda de raio menor anda menos, na proporção dos raios. Pela figura, B tem 2r e C tem r; D tem 3r e E tem r.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare as velocidades das partículas",
-     "conta": "v_m = ωA × r ; v_2m = ωE × r = ωA r/6 → v_m = 6 × v_2m",
-     "porque": "Cada fio anda com a velocidade da borda do seu disco, os dois de raio r.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Descubra quem desce",
-     "conta": "se 2m desce s, m sobe 6s: ΔU = −2mgs + 6mgs = +4mgs (impossível) → 2m sobe s, m desce 6s: ΔU = −4mgs",
-     "porque": "Pelos sentidos de giro (A horário → B, C anti-horário → D, E horário), quando m sobe, 2m desce, e vice-versa. O sistema só parte do repouso no sentido que perde energia potencial.",
+     "faz": "Compare as duas partículas",
+     "conta": "velocidade de m = 6 × velocidade de 2m",
+     "porque": "A partícula 2m anda com a borda de E, a v/6. Quando 2m anda uma distância s, m anda 6s.",
      "tipo": "comparar"
     },
     {
-     "faz": "Iguale as energias",
-     "conta": "4mgs = m(6u)²/2 + 2m u²/2 = 19 m u² e u² = 2as → 4mgs = 38 m a s",
-     "porque": "A energia potencial perdida vira cinética das duas partículas; os discos não têm massa.",
-     "tipo": "calcular"
+     "faz": "Descubra quem desce",
+     "conta": "m desce 6s: perde 6 × m × g × s | 2m sobe s: ganha 2 × m × g × s",
+     "porque": "A energia da altura é massa × g × altura. Pelos sentidos de giro, uma sobe quando a outra desce. Do repouso, o sistema vai para onde perde energia de altura: m desce, 2m sobe.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Isole a aceleração",
-     "conta": "a = 4g/38 = 2g/19, para cima (2m sobe, enrolando o fio)",
-     "porque": "O s e o m cancelam; a partícula maior sobe porque a menor, mesmo mais leve, desce 6 vezes mais.",
+     "faz": "Iguale à energia do movimento",
+     "conta": "6 × m × g × s − 2 × m × g × s = (m × (6u)²)/2 + (2m × u²)/2 → 4 × m × g × s = 19 × m × u²",
+     "porque": "u é a velocidade de 2m, e a de m é 6u. Cada partícula tem (massa × velocidade²)/2: 36/2 + 2/2 = 18 + 1 = 19. Os discos não têm massa.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque u² e isole a aceleração",
+     "conta": "u² = 2 × a × s → 4 × m × g × s = 38 × m × a × s → a = 4g/38 = 2g/19",
+     "porque": "Do repouso, com aceleração constante, u² = 2 × a × s (Torricelli). O m e o s cancelam. 2m sobe, enrolando o fio: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2/19 g, de baixo para cima (enrolando o fio).",
    "checagem": "Por torques equivalentes: a força efetiva no lado de 2m é 6 × mg − 2mg = 4mg (o peso de m vale 6 vezes mais pela redução das engrenagens), e a massa efetiva é 2m + 36m = 38m: a = 4mg/(38m) = 2g/19, com 2m subindo.",
    "erradas": {
-    "B": "Tem o módulo certo, mas o sentido trocado: se 2m descesse s, m subiria 6s e a energia potencial aumentaria em 4mgs, o que não acontece a partir do repouso.",
-    "C": "Sai de somar as energias potenciais (2mgs + 6mgs = 8mgs): 8mgs = 38 m a s → a = 4g/19. Uma sobe enquanto a outra desce: o saldo é 6mgs − 2mgs = 4mgs.",
-    "D": "Não confere: 4/11 g exigiria outra relação de velocidades; com v_m = 6 v_2m a massa efetiva é 38m e o resultado é 2/19 g.",
-    "E": "Não confere: o sentido está certo, mas 4/11 g não sai da relação 6 entre as velocidades; a conta dá 4mg/(38m) = 2g/19."
+    "B": "Acerta o módulo, mas supõe que a mais pesada desce. Se 2m descesse s, m subiria 6s: a energia de altura aumentaria 6mgs − 2mgs = 4mgs, o que não acontece a partir do repouso.",
+    "C": "Sai de escrever u² = a × s, sem o 2: 4 × g = 19 × a dá 4g/19. Partindo do repouso, u² = 2 × a × s, e a = 4g/38 = 2g/19.",
+    "D": "Tem dois enganos. O módulo sai de usar a razão 6 nas distâncias, mas 3 nas velocidades: 4 × g = (9 + 2) × a. E o sentido supõe que a mais pesada desce; m, que anda 6 vezes mais, é que desce.",
+    "E": "Acerta o sentido, mas usa a razão 6 nas distâncias e só 3 (de D para E) nas velocidades: 4 × g = (9 + 2) × a dá 4g/11. A razão é 6 nas duas: 4 × g = (36 + 2) × a."
    },
-   "armadilha": "Achar que a partícula mais pesada (2m) desce: pela redução das engrenagens, a menor desce 6 vezes mais e vence, puxando 2m para cima.",
+   "armadilha": "Achar que a partícula mais pesada tem de descer leva à letra B, com o módulo certo e o sentido errado. A leve anda 6 vezes mais: ela desce e puxa a pesada para cima.",
    "alerta": "",
    "essencial": {
     "pede": "Módulo e sentido da aceleração da partícula 2m presa ao trem de engrenagens.",
@@ -883,24 +889,28 @@
   ],
   "quadro": [
    {
-    "linha": "ωB = ωA/2 = ωC ; ωD = ωE = ωA/6",
-    "nota": "engrenados: mesma velocidade de borda"
+    "linha": "borda de A = borda de B = v | borda de C = borda de D",
+    "nota": "bordas que se tocam"
    },
    {
-    "linha": "v_m = 6 × v_2m",
-    "nota": "bordas de raio r em A e E"
+    "linha": "borda de C = v × r/(2r) = v/2 | borda de E = (v/2) × r/(3r) = v/6",
+    "nota": "mesmo centro: proporção dos raios"
    },
    {
-    "linha": "ΔU = −6mgs + 2mgs = −4mgs",
-    "nota": "m desce 6s, 2m sobe s"
+    "linha": "velocidade de m = 6 × velocidade de 2m",
+    "nota": "6 vezes mais rápida"
    },
    {
-    "linha": "4mgs = m(6u)²/2 + 2m u²/2 = 19 m u²",
-    "nota": "energia cinética das partículas"
+    "linha": "m desce 6s: perde 6 × m × g × s | 2m sobe s: ganha 2 × m × g × s",
+    "nota": "saldo: perde 4 × m × g × s"
    },
    {
-    "linha": "4mgs = 19 m × 2as → a = 4g/38 = 2g/19",
-    "nota": "u² = 2as; o s e o m cancelam"
+    "linha": "6 × m × g × s − 2 × m × g × s = (m × (6u)²)/2 + (2m × u²)/2 → 4 × m × g × s = 19 × m × u²",
+    "nota": "18 + 1 = 19"
+   },
+   {
+    "linha": "u² = 2 × a × s → 4 × m × g × s = 38 × m × a × s → a = 4g/38 = 2g/19",
+    "nota": "2m sobe"
    }
   ],
   "visual": null,
@@ -921,7 +931,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0729a463": {
   "n": "26",

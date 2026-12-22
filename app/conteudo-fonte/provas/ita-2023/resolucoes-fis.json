@@ -521,45 +521,57 @@
    "pista": "Veja onde a mola tem o comprimento natural: ali a energia é mínima.",
    "passos": [
     {
-     "faz": "Ache os extremos da energia",
-     "conta": "A: ℓ = L − R → U = (1/2)kR² | B: ℓ = L + R → U = (1/2)kR²",
-     "porque": "ℓ vai de L − R a L + R; nos dois extremos a deformação é R, a maior possível: são máximos de U, equilíbrios instáveis.",
+     "faz": "Escreva a energia da mola",
+     "conta": "U = (k × (ℓ − L)²)/2",
+     "porque": "ℓ é o comprimento da mola em cada posição, e ℓ − L é quanto ela está deformada. O disco fica em equilíbrio onde U é máxima (instável: foge ao menor toque) ou mínima (estável: volta).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache os máximos de U",
+     "conta": "A: ℓ = L − R, U = (k × R²)/2 | B: ℓ = L + R, U = (k × R²)/2",
+     "porque": "Pela figura, A é o ponto mais perto da parede e B o mais longe. Nos dois a deformação vale R, a maior possível: são equilíbrios instáveis, com a mesma energia.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache os mínimos",
-     "conta": "ℓ = L → L² = L² + R² − 2LR·cos θ → cos θ = R/(2L)",
-     "porque": "Como R < L, cos θ < 1/2, então θ fica entre 60° e 90°; há dois desses pontos (um de cada lado), estáveis. A afirmação 1 é falsa: são quatro equilíbrios.",
+     "faz": "Ache os mínimos de U",
+     "conta": "L² = L² + R² − 2 × L × R × cos θ → 2 × L × R × cos θ = R² → cos θ = R/(2L)",
+     "porque": "U é zero quando ℓ = L (mola relaxada). θ é o ângulo entre OA e o raio até a ponta da mola, e a lei dos cossenos liga os lados L, R e ℓ do triângulo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Julgue a afirmação 1",
+     "conta": "equilíbrios: A, B e dois pontos com cos θ = R/(2L)",
+     "porque": "Há um ponto de mola relaxada de cada lado da reta AB, ambos estáveis. São quatro equilíbrios, não dois: a 1 é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Julgue 2 e 4 pela energia",
-     "conta": "E inicial = (1/2)kR² + energia do impulso > U máx = (1/2)kR²",
-     "porque": "Partindo de A, que já é o máximo de U, qualquer impulso deixa a energia acima de todo ponto; o disco nunca para. A 2 é verdadeira e a 4 é falsa: massa e k mudam só a rapidez.",
+     "faz": "Julgue as afirmações 2 e 4",
+     "conta": "energia após o toque = (k × R²)/2 + Ec > (k × R²)/2",
+     "porque": "O disco sai de A, onde U já é máxima. Com o toque ganha energia de movimento (Ec): nenhum ponto consegue pará-lo, e ele dá voltas sem fim. A 2 é verdadeira. Massa e k só mudam a rapidez: a 4 é falsa.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue 8",
-     "conta": "estável: cos θ = R/(2L) < 1/2 → θ > 60° | θ < 30° → não é estável",
-     "porque": "Os equilíbrios estáveis estão acima de 60°, então ponto com ângulo menor que 30° nunca é estável. A 8 é verdadeira.",
+     "faz": "Julgue a afirmação 8",
+     "conta": "R < L: cos θ = R/(2L) < 1/2 | θ > 60°",
+     "porque": "O cosseno de 60° é 1/2, e quanto menor o cosseno, maior o ângulo. Os pontos estáveis ficam acima de 60°: abaixo de 30° nunca. A 8 é verdadeira.",
      "tipo": "eliminar"
     },
     {
      "faz": "Some as verdadeiras",
-     "conta": "2 + 8 = 10 → alternativa E",
-     "porque": "Só 2 e 8 são verdadeiras.",
+     "conta": "2 + 8 = 10",
+     "porque": "É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 10 (afirmações 2 e 8)",
    "checagem": "Teste com L = 1 e R = 0,5: U vale 0,125k em 0° e em 180°, 0,072k em 30°, 0,009k em 60° e zero em θ ≈ 75,5°, onde cos θ = 0,25. A energia tem máximos em A e B e mínimos perto de 75°, como previsto.",
    "erradas": {
-    "A": "Soma só a 2: deixa de fora a 8, que é verdadeira (os pontos estáveis ficam acima de 60°).",
+    "A": "Quem marca A rejeita a 8, achando que pode haver ponto estável perto de A. Os estáveis têm cos θ = R/(2L) < 1/2, ou seja, ficam além de 60°.",
     "B": "Soma 1 + 2: a 1 é falsa, porque além de A e B há dois pontos estáveis onde a mola tem o comprimento natural.",
     "C": "Soma 1 + 4: as duas são falsas; partindo do máximo de energia, o disco completa voltas para qualquer massa e qualquer k.",
-    "D": "Soma só a 8: deixa de fora a 2, que é verdadeira (a energia fica sempre acima do máximo de U)."
+    "D": "Quem marca D rejeita a 2, achando que a mola pode frear o disco em B. Em B a energia da mola é igual à de A, de onde ele saiu: sobra a energia do toque, e ele passa."
    },
-   "armadilha": "Achar que A e B são os únicos equilíbrios; a mola relaxada (ℓ = L) gera dois pontos estáveis entre 60° e 90°.",
+   "armadilha": "Achar que A e B são os únicos equilíbrios faz aceitar a 1 e leva à letra B (1 + 2 = 3). A mola relaxada (ℓ = L) dá mais dois pontos, estáveis.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre equilíbrio e movimento do disco preso à mola são verdadeiras.",
@@ -575,20 +587,32 @@
   ],
   "quadro": [
    {
-    "linha": "U = (1/2)k(ℓ − L)²",
-    "nota": "energia da mola"
+    "linha": "U = (k × (ℓ − L)²)/2",
+    "nota": "ℓ é o comprimento da mola"
    },
    {
-    "linha": "A e B: |ℓ − L| = R → U = (1/2)kR²",
-    "nota": "máximos: instáveis"
+    "linha": "A: ℓ = L − R, U = (k × R²)/2 | B: ℓ = L + R, U = (k × R²)/2",
+    "nota": "deformação máxima, R"
    },
    {
-    "linha": "ℓ = L → cos θ = R/(2L) < 1/2",
-    "nota": "mínimos: estáveis, θ entre 60° e 90°"
+    "linha": "L² = L² + R² − 2 × L × R × cos θ → 2 × L × R × cos θ = R² → cos θ = R/(2L)",
+    "nota": "mola relaxada: ℓ = L"
    },
    {
-    "linha": "verdadeiras: 2 e 8 → 2 + 8 = 10",
-    "nota": "somar"
+    "linha": "equilíbrios: A, B e dois pontos com cos θ = R/(2L)",
+    "nota": "1 falsa: são quatro"
+   },
+   {
+    "linha": "energia após o toque = (k × R²)/2 + Ec > (k × R²)/2",
+    "nota": "2 verdadeira, 4 falsa"
+   },
+   {
+    "linha": "R < L: cos θ = R/(2L) < 1/2 | θ > 60°",
+    "nota": "8 verdadeira"
+   },
+   {
+    "linha": "2 + 8 = 10",
+    "nota": "soma pedida"
    }
   ],
   "visual": null,
@@ -601,7 +625,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4bf65a1d": {
   "n": "4",
@@ -646,45 +673,51 @@
    "pista": "Comece pelo ponto mais baixo da curva: desenhe as duas forças verticais que atuam ali e descubra v₀² em função de F.",
    "passos": [
     {
-     "faz": "Ache v₀² pelas forças no ponto mais baixo",
-     "conta": "F − m·g = m·v₀²/R → v₀² = F·R/m − g·R",
-     "porque": "No fundo da curva, a resultante aponta para o centro (para cima) e vale m·v²/R; ela é a força do tubo menos o peso.",
+     "faz": "Escreva as forças no início da curva",
+     "conta": "F − m × g = (m × v₀²)/R",
+     "porque": "No fundo da curva o tubo empurra para cima (F) e o peso puxa para baixo. Para fazer a curva de raio R, a força que sobra aponta para o centro e vale (m × v₀²)/R: é a centrípeta. v₀ é a velocidade ali.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Isole m × v₀²",
+     "conta": "m × v₀² = F × R − m × g × R",
+     "porque": "O R passa multiplicando os dois termos. Guarde assim: é o dobro da energia do movimento.",
      "tipo": "calcular"
     },
     {
-     "faz": "Suba meia volta: o corpo ganha 2R de altura",
-     "conta": "v₁² = v₀² − 2·g·(2R) → v₁² = F·R/m − 5·g·R",
-     "porque": "Sem atrito, energia cinética vira potencial; meia volta eleva o corpo de um diâmetro, 2R.",
+     "faz": "Ache a energia ao entrar no fluido",
+     "conta": "Ec = (m × v₀²)/2 − m × g × (2R + h) → Ec = (F × R − m × g × R)/2 − 2 × m × g × R − m × g × h → Ec = (F × R − 5 × m × g × R)/2 − m × g × h",
+     "porque": "Ec é a energia do movimento. Pela figura, o corpo sobe 2R na meia volta e mais h até o fluido, e subir gasta m × g × altura. No trecho reto nada muda.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia cinética ao entrar no fluido",
-     "conta": "Ec = m·v₁²/2 − m·g·h → Ec = (F·R − 5·m·g·R)/2 − m·g·h",
-     "porque": "O trecho reto é uniforme; depois o corpo sobe h até a entrada do fluido, perdendo m·g·h de energia cinética.",
+     "faz": "Desconte o terço perdido no fluido",
+     "conta": "m × g × (H − h) = Ec − Ec/3 = (2/3) × Ec",
+     "porque": "O enunciado diz que o atrito do fluido tira um terço de Ec. O resto vira altura, de h até H, onde o corpo para.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Substitua Ec e divida por m × g",
+     "conta": "H − h = (F × R − 5 × m × g × R)/(3 × m × g) − (2/3) × h → H − h = (F × R)/(3 × m × g) − 5R/3 − (2/3) × h",
+     "porque": "2/3 vezes 1/2 dá 1/3. Depois divida cada termo por m × g.",
      "tipo": "calcular"
     },
     {
-     "faz": "Desconte o terço dissipado no fluido",
-     "conta": "m·g·(H − h) = Ec − Ec/3 → m·g·(H − h) = (2/3)·Ec",
-     "porque": "Um terço da energia cinética de entrada é gasto pelo atrito viscoso; os dois terços restantes viram a subida H − h.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Isole H e compare com as alternativas",
-     "conta": "H = h + (F·R − 5·m·g·R)/(3·m·g) − (2/3)·h → H = (1/3)·(h − 5R + F·R/(m·g))",
-     "porque": "Distribuindo o 2/3: o termo em h fica h − 2h/3 = h/3, e a fração (F·R − 5mgR)/2 vezes 2/3 dá (F·R − 5mgR)/3.",
+     "faz": "Isole H",
+     "conta": "H = h − (2/3) × h − 5R/3 + (F × R)/(3 × m × g) → H = (1/3) × (h − 5R + FR/(mg))",
+     "porque": "O h passa somando: h − 2h/3 = h/3. O 1/3 é comum a todos os termos. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — H = (1/3)·(h − 5R + F·R/(m·g)).",
+   "resposta": "Alternativa C — H = (1/3) × (h − 5R + (F × R)/(m × g)).",
    "checagem": "Teste com números: m = 1 kg, g = 10 m/s², R = 1 m, F = 100 N, h = 2 m. Então v₀² = 90, v₁² = 50, Ec = 25 − 20 = 5 J e a subida no fluido é (2/3)·5/10 = 1/3 m, logo H = 2,333 m. A fórmula dá (1/3)·(2 − 5 + 10) = 7/3 = 2,333 m.",
    "erradas": {
-    "A": "Sai de tomar F como a resultante centrípeta, esquecendo o peso: v₀² = F·R/m leva a (1/3)·(h − 4R + F·R/(m·g)).",
-    "B": "Sai de trocar as frações: supor que só 1/3 da energia cinética sobra para subir. Fica H = h + Ec/(3mg) = (1/6)·(4h − 5R + F·R/(m·g)).",
-    "D": "Não confere: o coeficiente 1/6 em F·R/(m·g) exige que só 1/3 da Ec vire altura, mas então o termo em h seria 4h/6, não 2h/6.",
-    "E": "Não confere: com 1/6 em F·R/(m·g), o termo em h teria de ser 4h/6 e o de R, −5R/6; a alternativa traz h/6 e −2R/6."
+    "A": "Sai de tomar F como a resultante centrípeta, esquecendo o peso: v₀² = (F × R)/m leva a (1/3) × (h − 4R + (F × R)/(m × g)).",
+    "B": "Sai de trocar as frações: supor que só 1/3 da energia cinética sobra para subir. Fica H = h + Ec/(3mg) = (1/6) × (4h − 5R + (F × R)/(m × g)).",
+    "D": "O −3R sai de contar que a meia volta sobe só R, e não 2R; o 1/6, de deixar só 1/3 da energia para subir. Mesmo assim não confere: o termo em h seria 4h, não 2h.",
+    "E": "Não confere: com 1/6 em (F × R)/(m × g), o termo em h teria de ser 4h/6 e o de R, −5R/6; a alternativa traz h/6 e −2R/6."
    },
-   "armadilha": "A força do tubo no ponto mais baixo não é a força centrípeta: a resultante é F − m·g, e quem esquece o peso cai no −4R da alternativa A.",
+   "armadilha": "Tomar F como a força centrípeta, esquecendo o peso, leva ao −4R da letra A. No fundo da curva a força que sobra é F − m × g.",
    "alerta": "",
    "essencial": {
     "pede": "A altura máxima H em função de F, m, g, R e h.",
@@ -700,28 +733,28 @@
   ],
   "quadro": [
    {
-    "linha": "F − m·g = m·v₀²/R",
-    "nota": "forças no fundo da curva"
+    "linha": "F − m × g = (m × v₀²)/R",
+    "nota": "força que sobra, para o centro"
    },
    {
-    "linha": "v₀² = F·R/m − g·R",
-    "nota": "isola v₀²"
+    "linha": "m × v₀² = F × R − m × g × R",
+    "nota": "R passa multiplicando"
    },
    {
-    "linha": "v₁² = v₀² − 4·g·R",
-    "nota": "meia volta: sobe 2R"
+    "linha": "Ec = (m × v₀²)/2 − m × g × (2R + h) → Ec = (F × R − m × g × R)/2 − 2 × m × g × R − m × g × h → Ec = (F × R − 5 × m × g × R)/2 − m × g × h",
+    "nota": "sobe 2R + h"
    },
    {
-    "linha": "Ec = m·v₁²/2 − m·g·h",
-    "nota": "sobe h até o fluido"
+    "linha": "m × g × (H − h) = Ec − Ec/3 = (2/3) × Ec",
+    "nota": "sobram dois terços"
    },
    {
-    "linha": "m·g·(H − h) = (2/3)·Ec",
-    "nota": "1/3 da Ec se dissipa"
+    "linha": "H − h = (F × R − 5 × m × g × R)/(3 × m × g) − (2/3) × h → H − h = (F × R)/(3 × m × g) − 5R/3 − (2/3) × h",
+    "nota": "divide por m × g"
    },
    {
-    "linha": "H = (1/3)·(h − 5R + F·R/(m·g))",
-    "nota": "isola H"
+    "linha": "H = h − (2/3) × h − 5R/3 + (F × R)/(3 × m × g) → H = (1/3) × (h − 5R + FR/(mg))",
+    "nota": "h − 2h/3 = h/3"
    }
   ],
   "visual": null,
@@ -734,7 +767,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfe95ab06": {
   "n": "5",

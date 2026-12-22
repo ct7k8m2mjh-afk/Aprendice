@@ -764,26 +764,38 @@
    "passos": [
     {
      "faz": "Ache a força que puxa a partícula",
-     "conta": "placa + embaixo → E para cima | carga −Q → força elétrica para baixo → F = mg + EQ",
-     "porque": "Carga negativa sente força contra o campo; peso e força elétrica apontam para baixo e se somam.",
+     "conta": "F = m × g + E × Q",
+     "porque": "A placa é positiva e a carga é negativa: elas se atraem, e a força elétrica, de valor E × Q (campo vezes carga), é para baixo. O peso m × g também: as duas se somam.",
      "tipo": "localizar"
     },
     {
-     "faz": "Some as energias cinéticas",
-     "conta": "Ec = m v²/2 + m v²/2 + 2m v²/2 → Ec = (4m) v²/2",
-     "porque": "As roldanas se tocam e giram sem deslizar: a borda de cada anel anda com a mesma velocidade v do fio, e todos os pontos de um anel têm essa velocidade.",
+     "faz": "Compare as velocidades",
+     "conta": "borda da menor = borda da maior = partícula = v",
+     "porque": "As roldanas se tocam e giram juntas, sem deslizar, e o fio anda com a borda da menor. Toda a massa de cada anel está na borda, então ela toda anda com velocidade v.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Some as energias do movimento",
+     "conta": "Ec = (m × v²)/2 + (m × v²)/2 + (2m × v²)/2 → Ec = (4m × v²)/2",
+     "porque": "Cada corpo tem (massa × v²)/2. São a partícula (m), a roldana menor (m) e a maior (2m): 4m ao todo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale trabalho e energia",
-     "conta": "(mg + EQ) × d = (4m) v²/2 e v² = 2ad → (mg + EQ) d = 4m a d",
-     "porque": "A partícula desce d com aceleração constante a a partir do repouso.",
+     "faz": "Iguale a energia recebida à do movimento",
+     "conta": "F × d = (4m × v²)/2",
+     "porque": "A força F, ao descer uma distância d, entrega F × d de energia. Sem atrito, tudo vira movimento.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque v² pela aceleração",
+     "conta": "v² = 2 × a × d → F × d = (4m × 2 × a × d)/2 → F = 4m × a",
+     "porque": "Partindo do repouso com aceleração constante a, vale v² = 2 × a × d (Torricelli). O 2 e o d cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a aceleração",
-     "conta": "a = (mg + EQ)/(4m)",
-     "porque": "O d cancela; a massa efetiva é a soma de todas as massas que andam a v.",
+     "conta": "a = F/(4m) → a = (mg + EQ)/(4m)",
+     "porque": "Troque F por m × g + E × Q. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -793,9 +805,9 @@
     "A": "Sai de esquecer a roldana maior: massa efetiva m + m = 2m → a = (mg + EQ)/(2m). Ela gira junto, à mesma velocidade de borda.",
     "C": "Não confere: 3/4 de (mg + EQ)/m exigiria massa efetiva 4m/3, menor que a soma m + m + 2m = 4m que se move à velocidade v.",
     "D": "Não confere: 9/4 de (mg + EQ)/m seria uma aceleração maior que a da partícula sozinha, sem roldana nenhuma para arrastar.",
-    "E": "Não confere: massa efetiva 8m pediria o dobro das massas que de fato se movem; os três corpos somam 4m, todos à mesma velocidade v."
+    "E": "Sai de esquecer o 1/2 da energia do movimento: F × d = 4m × v², com v² = 2 × a × d, dá a = F/(8m). Cada corpo tem (massa × v²)/2."
    },
-   "armadilha": "Achar que o campo empurra a partícula para cima porque aponta para cima: a carga é negativa, então a força elétrica é para baixo e soma com o peso.",
+   "armadilha": "Esquecer que a roldana maior também gira leva a 2m no denominador, letra A. As três massas andam a v: m + m + 2m = 4m.",
    "alerta": "",
    "essencial": {
     "pede": "A aceleração inicial da partícula ligada às duas roldanas em anel.",
@@ -811,20 +823,28 @@
   ],
   "quadro": [
    {
-    "linha": "F = mg + EQ",
+    "linha": "F = m × g + E × Q",
     "nota": "peso e força elétrica para baixo"
    },
    {
-    "linha": "Ec = (m + m + 2m) v²/2 = 4m v²/2",
-    "nota": "todos a velocidade v"
+    "linha": "borda da menor = borda da maior = partícula = v",
+    "nota": "todos andam com v"
    },
    {
-    "linha": "(mg + EQ) d = 4m × (2ad)/2",
-    "nota": "v² = 2ad"
+    "linha": "Ec = (m × v²)/2 + (m × v²)/2 + (2m × v²)/2 → Ec = (4m × v²)/2",
+    "nota": "m + m + 2m = 4m"
    },
    {
-    "linha": "a = (mg + EQ)/(4m)",
-    "nota": "o d cancela e o 4m passa dividindo"
+    "linha": "F × d = (4m × v²)/2",
+    "nota": "força × distância vira movimento"
+   },
+   {
+    "linha": "v² = 2 × a × d → F × d = (4m × 2 × a × d)/2 → F = 4m × a",
+    "nota": "v² = 2 × a × d"
+   },
+   {
+    "linha": "a = F/(4m) → a = (mg + EQ)/(4m)",
+    "nota": "troca F"
    }
   ],
   "visual": null,
@@ -837,7 +857,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcd744f65": {
   "n": "23",

@@ -1058,32 +1058,50 @@
    "passos": [
     {
      "faz": "Junte as duas molas",
-     "conta": "k_eq = k + k = 2k",
-     "porque": "Molas paralelas esticam o mesmo tanto e somam as forças.",
+     "conta": "k do par = k + k = 2k",
+     "porque": "Molas lado a lado esticam o mesmo tanto, e as forças se somam: agem como uma só, de constante 2k.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a amplitude pela energia",
-     "conta": "m v²/2 = 2k A²/2 → A² = m v²/(2k) → A = v√(m/(2k))",
-     "porque": "Medida a partir do equilíbrio, a energia da oscilação é toda cinética no início e toda elástica no ponto mais baixo.",
+     "faz": "Veja a situação quando o motor trava",
+     "conta": "força das molas = m × g",
+     "porque": "Com velocidade constante, as forças se equilibram: as molas já puxam com m × g. O cabo para, mas o bloco segue descendo com v e estica as molas mais um tanto A.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale as energias",
+     "conta": "(m × v²)/2 = (2k × A²)/2",
+     "porque": "Contando a partir do equilíbrio, o peso já está compensado pelas molas. A energia do movimento, (massa × velocidade²)/2, vira energia elástica do par, (constante × esticamento²)/2, até o bloco parar embaixo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Isole A",
+     "conta": "m × v² = 2k × A² → A² = (m × v²)/(2k) → A = √((m × v²)/(2k))",
+     "porque": "O 2 de baixo cancela dos dois lados, o 2k passa dividindo, e a raiz desfaz o quadrado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a força máxima das molas",
-     "conta": "T_máx = mg + 2k × v√(m/(2k)) → T_máx = mg + v√(2km) = mg + √(2kmv²)",
-     "porque": "No equilíbrio as molas já fazem mg; no ponto mais baixo somam 2k × A a mais. O cabo segura as molas e sente essa força.",
+     "faz": "Calcule a força a mais",
+     "conta": "2k × A = √((2k)² × (m × v²)/(2k)) = √(2kmv²)",
+     "porque": "Força da mola é constante vezes esticamento. O 2k entra na raiz ao quadrado, e um deles cancela com o de baixo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some para achar a tração máxima",
+     "conta": "T máxima = mg + √(2kmv²)",
+     "porque": "O cabo segura as molas: sente os m × g do equilíbrio mais a força extra no ponto mais baixo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — mg + √(2kmv²).",
    "checagem": "Caso extremo: com v = 0 o motor travar não muda nada e a tração fica mg; a expressão C dá mg + 0 = mg. As alternativas A e B dariam 2mg, o que é falso.",
    "erradas": {
-    "A": "Não confere: com v = 0 daria mg + √((mg)²) = 2mg, mas o bloco parado continuaria só com tração mg.",
-    "B": "Não confere: com v = 0 também daria 2mg, quando a tração deveria continuar mg.",
+    "A": "Sai de supor que as molas estavam relaxadas quando o motor travou: aí o peso entra na energia e aparece (mg)² na raiz. Elas já sustentavam o bloco. Teste: com v = 0 daria 2mg, e a tração é mg.",
+    "B": "Junta dois enganos: supõe as molas relaxadas quando o motor travou, o que põe (mg)² na raiz, e usa uma mola só, k em vez de 2k. Com v = 0 daria 2mg, e a tração é mg.",
     "D": "Sai de usar uma mola só na energia (A = v√(m/k)) e as duas na força: 2k × v√(m/k) = √(4kmv²).",
     "E": "Sai de usar uma mola só em tudo: k × v√(m/k) = √(kmv²). As duas molas trabalham em paralelo, constante 2k."
    },
-   "armadilha": "Esquecer que as molas estão em paralelo: a constante que guarda a energia e que dá a força é 2k, não k.",
+   "armadilha": "Usar uma mola só, k em vez de 2k, leva a mg + √(kmv²), letra E. As duas esticam juntas: a constante do par é 2k, na energia e na força.",
    "alerta": "",
    "essencial": {
     "pede": "A tração máxima no cabo quando o motor trava com o bloco descendo a v constante.",
@@ -1099,20 +1117,28 @@
   ],
   "quadro": [
    {
-    "linha": "k_eq = 2k",
-    "nota": "molas em paralelo"
+    "linha": "k do par = k + k = 2k",
+    "nota": "molas lado a lado se somam"
    },
    {
-    "linha": "m v²/2 = 2k A²/2 → A = v√(m/(2k))",
-    "nota": "energia cinética vira elástica"
+    "linha": "força das molas = m × g",
+    "nota": "equilíbrio com velocidade v"
    },
    {
-    "linha": "T_máx = mg + 2k × v√(m/(2k))",
-    "nota": "força das molas no ponto mais baixo"
+    "linha": "(m × v²)/2 = (2k × A²)/2",
+    "nota": "movimento vira energia das molas"
    },
    {
-    "linha": "T_máx = mg + √(2kmv²)",
-    "nota": "simplificar 2k × √(m/(2k)) = √(2km)"
+    "linha": "m × v² = 2k × A² → A² = (m × v²)/(2k) → A = √((m × v²)/(2k))",
+    "nota": "A é o esticamento a mais"
+   },
+   {
+    "linha": "2k × A = √((2k)² × (m × v²)/(2k)) = √(2kmv²)",
+    "nota": "constante × esticamento"
+   },
+   {
+    "linha": "T máxima = mg + √(2kmv²)",
+    "nota": "equilíbrio + força a mais"
    }
   ],
   "visual": null,
@@ -1125,7 +1151,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P81d2150c": {
   "n": "8",
