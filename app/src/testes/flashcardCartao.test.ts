@@ -191,11 +191,20 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
     act(() => seta().click());
     expect(notas).toEqual([['q', 'local']]);
   });
-  it('Pedir pista mostra a primeira letra e o tamanho, sem corrigir; campo vazio não envia', () => {
+  it('Pedir pista: um traço por letra, sem escrever nada da resposta e sem corrigir; campo vazio não envia', () => {
     act(() => botao('Enviar resposta').click());
     expect(el.querySelector('.fcard-corr')).toBeNull();
+    expect(el.querySelector('.fcard-forca')).toBeNull();
     act(() => botao('Pedir pista').click());
-    expect(el.querySelector('.fcard-cx-pista')?.textContent).toMatch(/^Começa com H · \d+ letras$/);
+    expect(el.querySelectorAll('.fcard-forca i').length).toBe(8); // Hemólise
+    expect(el.querySelector('.fcard-forca')?.textContent).toBe('');
+    expect(el.querySelector('.fcard')!.className).toMatch(/\bfcard-com-pista\b/);
+    // o botão diz que a pista foi usada; quem usa leitor de tela ouve a conta das letras; o foco volta ao campo
+    expect(botao('Pista usada').disabled).toBe(true);
+    expect(el.querySelector('.fcard-caixa [role="status"]')?.textContent).toBe('Pista: a palavra tem 8 letras.');
+    expect(document.activeElement).toBe(el.querySelector('.fcard-linha'));
+    // movimento reduzido: sem a cena da lâmpada, os traços já prontos
+    expect(el.querySelector('.fcard-cena')).toBeNull();
     expect(el.querySelector('.fcard-corr')).toBeNull();
     expect(notas).toEqual([]);
   });

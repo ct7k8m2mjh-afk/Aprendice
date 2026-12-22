@@ -257,7 +257,7 @@
    deixe os botões menores e textos também") e de novo com mais espaço entre a cor do cartão e "Sua resposta" (22 em cima,
    antes 13; "agora deixe um pequeno maior espaço"): a caixa de resposta do modelo do dono, numa folha clara embaixo da pergunta:
    "Sua resposta", o campo grande, "Enviar resposta" na cor da matéria (apagado enquanto o campo está vazio), "Pedir pista"
-   (a primeira letra e o tamanho, logicaCorCartao.pistaDe) e "Ver gabarito" à direita. Cores do botão: botaoNaFolha. */
+   (um traço por letra, ui/PistaForca.tsx) e "Ver gabarito" à direita. Cores do botão: botaoNaFolha. */
 .fcard-baixo.fcard-caixa { display: block; padding: calc(22px * var(--fk)) calc(36px * var(--fk)) calc(14px * var(--fk)); background: var(--folha); color: var(--tinta);
   --fc-cx-bg: var(--fc-cx-bg-c); --fc-cx-tx: var(--fc-cx-tx-c); }
 [data-theme='dark'] .fcard-baixo.fcard-caixa { --fc-cx-bg: var(--fc-cx-bg-e); --fc-cx-tx: var(--fc-cx-tx-e); }
@@ -277,7 +277,9 @@
 .fcard-cx-pista, .fcard-cx-gab { display: inline-flex; align-items: center; gap: calc(5px * var(--fk)); padding: 0; border: 0; background: none; cursor: pointer;
   font: 500 calc(12.5px * var(--fk))/1 var(--fonte); color: var(--tinta); border-radius: 6px; }
 .fcard-cx-pista .ic { color: var(--lapis); width: calc(13px * var(--fk)); height: calc(13px * var(--fk)); }
-.fcard-cx-pista:disabled { cursor: default; font-weight: 600; }
+.fcard-cx-pista:disabled { cursor: default; color: var(--lapis); }
+/* a lâmpada saiu do botão (a pista foi usada): fica só a marca dela, apagada, e o texto não anda */
+.fcard-cx-pista:disabled .ic { opacity: .38; }
 .fcard-cx-gab { margin-left: auto; color: var(--lapis); }
 @media (hover: hover) and (pointer: fine) { .fcard-cx-gab:hover, .fcard-cx-pista:not(:disabled):hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; } }
 .fcard-cx-enviar:focus-visible, .fcard-cx-pista:focus-visible, .fcard-cx-gab:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
@@ -410,6 +412,23 @@
 .fcard-n.fcard-frente:not(:has(.fcard-faixa)) { grid-template-columns: minmax(0, 1fr); min-height: 0; }
 .fcard-n.fcard-frente:not(:has(.fcard-faixa)) :is(.fcard-nome, .fcard-perg, .fcard-caixa) { grid-column: 1; }
 .fcard-n.fcard-frente:not(:has(.fcard-faixa)) .fcard-perg { text-align: center; padding-top: calc(52px * var(--fk)); padding-bottom: calc(44px * var(--fk)); font-size: calc(42px * var(--fk)); }
+/* a pista em tracinhos, como no jogo da forca (pedido do dono, 22/12/2026; ui/PistaForca.tsx): a pergunta sobe um pouco
+   (--fc-sobe, medido) e, entre ela e a caixa, um traço por letra, alinhado com a pergunta. Fora da conta de altura do
+   cartão (position: absolute): a caixa de resposta não sai do lugar. A cena da lâmpada fica por cima de tudo e some. */
+.fcard-n.fcard-com-pista .fcard-perg { transform: translateY(var(--fc-sobe, 0)); transition: transform 460ms var(--fcard-ease); }
+.fcard-forca { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; grid-column: 2 / 3; grid-row: 1 / 2; display: grid; row-gap: calc(21.5px * var(--fk)); padding: 0 calc(22px * var(--fk)); pointer-events: none; }
+.fcard-fl { display: flex; gap: var(--fw); }
+.fcard-fp { display: flex; gap: var(--fv); }
+.fcard-fp.fcard-fj { margin-left: calc(var(--fv) - var(--fw)); }
+.fcard-fp i { flex: none; width: var(--ft); height: calc(4.5px * var(--fk)); border-radius: calc(1.5px * var(--fk)); background: var(--fc-tx); }
+.fcard-fp b { flex: none; width: var(--fh); height: calc(4px * var(--fk)); margin-top: calc(-10px * var(--fk)); border-radius: calc(1.5px * var(--fk)); background: var(--fc-tx); transition: opacity 160ms var(--fcard-ease); }
+.fcard-forca-vem :is(i, b) { opacity: 0; transition: none; }
+/* no tema escuro, o mesmo fio creme em volta das ilustrações do cartão (dono, 21/12/2026) */
+.fpl-fio { display: none; }
+[data-theme='dark'] .fpl-fio { display: inline; }
+.fcard-cena { display: none; position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+.fcard-n.fcard-frente:not(:has(.fcard-faixa)) .fcard-forca { grid-column: 1 / 2; }
+.fcard-n.fcard-frente:not(:has(.fcard-faixa)) .fcard-fl { justify-content: center; }
 /* a correção no cartão novo (dono, 22/12/2026: "poderia aparecer o lisossomo desenhado na resposta"): o desenho continua
    no quadro da esquerda; à direita o resultado, a palavra certa e o botão do próximo, e embaixo "Curtiu este cartão?" no
    lugar da caixa de resposta. Tudo entra em cerca de 0,9 s (antes 1,5 s). */

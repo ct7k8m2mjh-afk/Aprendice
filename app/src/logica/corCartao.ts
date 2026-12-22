@@ -345,12 +345,3 @@ export function botaoNaFolha(principal: string): { c: { bg: string; tx: string }
   for (let n = 0; n < 40 && Math.max(contraste(CREME, bgE), contraste(TINTA, bgE)) < ALVO_TEXTO; n++) bgE = mistura('#FFFFFF', 0.06, bgE);
   return { c: { bg: bgC, tx: CREME }, e: { bg: bgE, tx: letraSobre(bgE) } };
 }
-/** "Pedir pista" (proposta caixa=1): a primeira letra e o tamanho da resposta, sem entregar a palavra. */
-export function pistaDe(verso: string): string {
-  const v = verso.trim();
-  const palavras = v.split(/\s+/).filter(Boolean);
-  const primeira = (v.match(/\p{L}|\p{N}/u)?.[0] || v.charAt(0)).toUpperCase();
-  if (palavras.length > 1) return `Começa com ${primeira} · ${palavras.length} palavras`;
-  const n = [...v].filter((ch) => /\p{L}/u.test(ch)).length;
-  return `Começa com ${primeira} · ${n} letras`;
-}

@@ -9,7 +9,9 @@ import { EH_PREVIA, urlFlashImg } from '../dados/conteudo';
 import { MATERIAS, materia as infoMateria } from '../dados/materias';
 import { DESENHOS_2D } from '../dados/ilustracoesFlash';
 import { Desenho2D, useDesenho2D } from './Desenho2D';
-import { botaoNaFolha, corSuave, pistaDe, principalSuave, type CorCartao } from '../logica/corCartao';
+import { botaoNaFolha, corSuave, principalSuave, type CorCartao } from '../logica/corCartao';
+import { pistaFalada } from '../logica/pistaForca';
+import { PistaForca, type OrigemPista } from './PistaForca';
 import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { partesFracao } from '../logica/fracao';
@@ -456,6 +458,14 @@ function IconeResultado({ v }: { v: Veredito }) {
 
 const reduzMovimento = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** O centro do ícone da lâmpada no botão "Pedir pista", a partir do canto do cartão: é dali que ela sobe. */
+function origemDaPista(b: HTMLElement): OrigemPista | null {
+  const ic = b.querySelector('.ic'), art = b.closest('.fcard');
+  if (!ic || !art) return null;
+  const r = ic.getBoundingClientRect(), a = art.getBoundingClientRect();
+  return r.width ? { x: r.left - a.left + r.width / 2, y: r.top - a.top + r.height / 2, alt: r.height } : null;
+}
+
 /** Flashcard: pergunta curta, resposta de uma palavra; o site corrige na hora (aceita acento ou letra trocada, com aviso)
  *  e o aluno pode discordar da nota. */
 function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, rotuloProximo = 'Próximo cartão', semLinha = false }: {
@@ -477,13 +487,14 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
   const [fase, setFase] = useState<'pergunta' | 'verso'>('pergunta');
   const [cor, setCor] = useState<Correcao | null>(null);
   const [naoSei, setNaoSei] = useState(false);
-  /** proposta caixa=1: a pista ("Começa com H · 8 letras") já foi pedida neste cartão */
-  const [pista, setPista] = useState(false);
+  /** a pista (um traço por letra, ui/PistaForca.tsx) já foi pedida neste cartão; guarda de onde a lâmpada sai (o ícone do
+   *  botão "Pedir pista") */
+  const [pista, setPista] = useState<{ origem: OrigemPista | null } | null>(null);
   const [saindo, setSaindo] = useState(false);
   const [chegada, setChegada] = useState<'entra' | 'sobe'>('entra');
   // cartão novo (o mesmo componente, outro cartão): tudo volta à frente, e ele sobe da pilha
   if (visto !== c.id) {
-    setVisto(c.id); setResp(''); setFase('pergunta'); setCor(null); setNaoSei(false); setSaindo(false); setChegada('sobe'); setPista(false);
+    setVisto(c.id); setResp(''); setFase('pergunta'); setCor(null); setNaoSei(false); setSaindo(false); setChegada('sobe'); setPista(null);
   }
   const inp = useRef<HTMLInputElement>(null);
   const prox = useRef<HTMLButtonElement>(null);
@@ -711,7 +722,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
           </div>
         )}
         <article ref={art} aria-labelledby={'fcard-p-' + c.id}
-          className={'fcard fcard-tom fcard-com-nome fcard-n' + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
+          className={'fcard fcard-tom fcard-com-nome fcard-n' + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente' + (pista ? ' fcard-com-pista' : '')) + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
           style={estiloCm}
           onAnimationEnd={(e) => { if (saindo && e.target === e.currentTarget) nota1(); }}>
           <i className="fcard-fio" aria-hidden />
@@ -725,8 +736,9 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
               <h2 key={c.id} className="fcard-perg" id={'fcard-p-' + c.id}>{comFracoes(c.frente)}</h2>
               <Palco m={m} c={c} />
             </div>
+            {pista && <PistaForca key={'pt-' + c.id} verso={c.verso} semente={c.id} origem={pista.origem} anima={!!pista.origem && !reduzMovimento()} />}
             {/* a caixa de resposta do modelo do dono (aprovada em 22/12/2026): "Sua resposta", o campo, "Enviar resposta" na cor
-                da matéria, "Pedir pista" (a primeira letra e o tamanho) e "Ver gabarito" à direita */}
+                da matéria, "Pedir pista" (um traço por letra, embaixo da pergunta) e "Ver gabarito" à direita */}
             <div className="fcard-baixo fcard-caixa">
               <label className="fcard-cx-rot" htmlFor={'fcard-r-' + c.id}>Sua resposta</label>
               <span className="sr" id={'fcard-dk-' + c.id}>Em uma palavra. Enter envia.</span>
@@ -736,9 +748,10 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); corrigir(); } }} />
               <div className="fcard-cx-acoes">
                 <button type="button" className={'fcard-cx-enviar' + (resp.trim() ? '' : ' fcard-cx-vazio')} aria-disabled={!resp.trim()} aria-keyshortcuts="Enter" onClick={() => corrigir()}>Enviar resposta</button>
-                <button type="button" className="fcard-cx-pista" aria-live="polite" disabled={pista} onClick={() => { setPista(true); inp.current?.focus(); }}>
-                  <Icone nome="lampada" tam={16} />{pista ? pistaDe(c.verso) : 'Pedir pista'}
+                <button type="button" className="fcard-cx-pista" disabled={!!pista} onClick={(e) => { setPista({ origem: origemDaPista(e.currentTarget) }); inp.current?.focus({ preventScroll: true }); }}>
+                  <Icone nome="lampada" tam={16} />{pista ? 'Pista usada' : 'Pedir pista'}
                 </button>
+                <span className="sr" role="status">{pista ? pistaFalada(c.verso) : ''}</span>
                 <button type="button" className="fcard-cx-gab" onClick={() => corrigir(true)}>Ver gabarito</button>
               </div>
             </div>
