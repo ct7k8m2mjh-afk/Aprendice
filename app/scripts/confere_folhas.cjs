@@ -7,7 +7,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const RAIZ = path.join(__dirname, '../../docs/revisao/mat'), URL0 = process.env.SITE || 'http://localhost:5199';
 const arg = process.argv.slice(2), op = (n, d) => { const i = arg.indexOf('--' + n); if (i < 0) return d; const v = arg[i + 1]; arg.splice(i, 2); return v; };
-const fotos = op('fotos', ''), tema = op('tema', 'claro'), telas = op('telas', '1440x900,1280x800,1366x657').split(',').map((x) => x.split('x').map(Number));
+const fotos = op('fotos', ''), tema = op('tema', 'claro'), telas = op('telas', '1440x900,1280x800,1366x657,1440x789,1366x768,1280x720,1920x945').split(',').map((x) => x.split('x').map(Number));
 const ler = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const temLicao = fs.readdirSync(path.join(RAIZ, 'licoes')).map((f) => f.slice(0, -5)), temFolha = fs.readdirSync(path.join(RAIZ, 'folhas')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
 const ids = arg.includes('todas') ? [...temLicao, ...temFolha] : arg;

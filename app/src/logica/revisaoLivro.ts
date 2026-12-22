@@ -433,6 +433,8 @@ export interface VistaLicao {
   marcas: Record<string, [number, number][]>;
   /** de onde vem cada marca mostrada, na mesma ordem de `marcas`: o parágrafo e a posição na lista salva (para apagar a certa) */
   origem: Record<string, { pi: number; n: number }[]>;
+  /** trechos salvos que não têm lugar no texto de hoje (a lição foi reescrita), por parada: aparecem na Folha de véspera */
+  soltas: Record<string, string[]>;
 }
 
 /** todas as posições de `trecho` em `t`, sempre em palavras inteiras ("as" não é achado dentro de "Passe") */
@@ -450,18 +452,27 @@ function ocorrencias(t: string, trecho: string): number[] {
  *  mesmo parágrafo, 20 em outro. O que é mais curto só aparece no lugar exato onde foi marcado. */
 const MUDA_NO_PARAGRAFO = 9, MUDA_DE_PARAGRAFO = 20;
 
+/** A parada "inverso" do ciclo (M10.4) saiu de dentro da parada "reducao" em 22/12/2026: quem já tinha lido a antiga não perde o
+ *  "estudado" (princípio 7). Quem lê a "reducao" depois dessa hora ainda tem a "inverso" pela frente. */
+const INVERSO_SAIU = Date.UTC(2026, 11, 22, 21);
+export function estDaLicao(topico: string, pl: ProgressoLicao | undefined): NonNullable<ProgressoLicao['est']> {
+  const est = pl?.est || {}, r = est.reducao;
+  return topico === 'M10.4' && r && !est.inverso && r.ts < INVERSO_SAIU ? { ...est, inverso: r } : est;
+}
+
 export function vistaDaLicao(p: ProgressoLivro | undefined, l: Licao): VistaLicao {
   const pl = base(p).t[l.id] || {};
   const ids = new Set(l.blocos.map((b) => b.id));
   const est: Record<string, EstadoParada> = {}, lida: Record<string, boolean> = {};
-  for (const [id, v] of Object.entries(pl.est || {})) if (ids.has(id)) { est[id] = v.e; lida[id] = true; }
+  for (const [id, v] of Object.entries(estDaLicao(l.id, pl))) if (ids.has(id)) { est[id] = v.e; lida[id] = true; }
   const parei = pl.parei && ids.has(pl.parei.id) ? pl.parei.id : null;
   const quiz = l.confira.map((q, i) => { const r = pl.quiz?.r[lugarConfira(q, i)]; return typeof r === 'number' && r < q.alts.length ? r : null; });
   // marca-texto: o trecho guardado tem de estar no texto atual. Se o texto mudou, a marca vai para onde o trecho está:
   // no mesmo parágrafo (quando aparece ali uma vez só) ou, se saiu dele, em outro parágrafo da mesma parada (quando
   // aparece uma vez só em todos os outros). Sem lugar certo, ela deixa de aparecer, sem ser apagada do que está salvo
-  const marcas: VistaLicao['marcas'] = {}, origem: VistaLicao['origem'] = {};
+  const marcas: VistaLicao['marcas'] = {}, origem: VistaLicao['origem'] = {}, soltas: VistaLicao['soltas'] = {};
   for (const b of l.blocos) {
+    const solta = (x: string) => { if (x) (soltas[b.id] ||= []).push(x); };
     const puros = paragrafosDaFolha(b).map(textoFolha), postas: { s: number; e: number; pi: number; n: number }[][] = puros.map(() => []);
     for (const [k, m] of Object.entries(pl.marcas || {})) {
       const c = k.lastIndexOf(':'), pi = +k.slice(c + 1);
@@ -469,12 +480,12 @@ export function vistaDaLicao(p: ProgressoLivro | undefined, l: Licao): VistaLica
       const t = puros[pi] ?? '';
       m.f.forEach(([s, e, trecho], n) => {
         if (trecho && t.slice(s, e) === trecho) { postas[pi].push({ s, e, pi, n }); return; }
-        if (trecho.length < MUDA_NO_PARAGRAFO) return;
+        if (trecho.length < MUDA_NO_PARAGRAFO) { solta(trecho); return; }
         const aqui = ocorrencias(t, trecho);
         if (aqui.length === 1) { postas[pi].push({ s: aqui[0], e: aqui[0] + trecho.length, pi, n }); return; }
-        if (aqui.length > 1 || trecho.length < MUDA_DE_PARAGRAFO) return;
+        if (aqui.length > 1 || trecho.length < MUDA_DE_PARAGRAFO) { solta(trecho); return; }
         const fora = puros.flatMap((u, pj) => (pj === pi ? [] : ocorrencias(u, trecho).map((i): [number, number] => [pj, i])));
-        if (fora.length === 1) postas[fora[0][0]].push({ s: fora[0][1], e: fora[0][1] + trecho.length, pi, n });
+        if (fora.length === 1) postas[fora[0][0]].push({ s: fora[0][1], e: fora[0][1] + trecho.length, pi, n }); else solta(trecho);
       });
     }
     postas.forEach((fs, pj) => {
@@ -484,7 +495,7 @@ export function vistaDaLicao(p: ProgressoLivro | undefined, l: Licao): VistaLica
       origem[chaveMarca(b.id, pj)] = fs.map((x) => ({ pi: x.pi, n: x.n }));
     });
   }
-  return { est, lida, parei, quiz, marcas, origem };
+  return { est, lida, parei, quiz, marcas, origem, soltas };
 }
 
 /** Os trechos que o aluno marcou numa parada, na ordem do texto (para a Folha de véspera). */

@@ -23,9 +23,11 @@ export function T({ t, mao, faixas, toks, c, tag: Tag = 'span', ...resto }: { t:
 /* ---------- a mesa ---------- */
 const TOPO = 56, MARGEM = 28, PE = 30, LADO = 32, ABAS = 62, FOLHA_W = 668, FOLHA_H = 700, ZOOM_MAX = 1.25;
 export interface Mesa { k: number; Wf: number; Hf: number; vez: number }
-/** a escala do livro e o tamanho da folha, na medida em que ela é desenhada */
+/** a escala do livro e o tamanho da folha, na medida em que ela é desenhada. A folha estreita (668) quebra mais linhas e precisa de
+ *  772 de altura; a de 700 só serve com 819 de largura. As abas crescem com o livro, e o lugar delas também */
 export function medidasDaMesa(w: number, h: number): Omit<Mesa, 'vez'> {
-  const W = Math.max(600, w - LADO - ABAS), H = Math.max(380, h - TOPO - MARGEM - PE), k = Math.min(ZOOM_MAX, W / 2 / FOLHA_W, H / FOLHA_H);
+  const W = Math.max(600, w - LADO - Math.max(ABAS, (w - LADO) * ABAS / (2 * FOLHA_W + ABAS))), H = Math.max(380, h - TOPO - MARGEM - PE);
+  const k = Math.min(ZOOM_MAX, Math.max(Math.min(W / 2 / FOLHA_W, H / 772), Math.min(W / 2 / 819, H / FOLHA_H)));
   return { k, Wf: Math.floor(W / 2 / k), Hf: Math.floor(H / k) };
 }
 /** acompanha a janela; quando as letras chegam, a folha é medida de novo */

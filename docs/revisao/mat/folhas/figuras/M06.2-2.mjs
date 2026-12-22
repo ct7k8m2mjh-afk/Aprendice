@@ -6,7 +6,7 @@ export const desenho = (H) => {
   const o0 = p.Y(0);
   return p.eixos + p.curva((x) => 2 ** x, -1.6, 2.7, 'f-arco', 200)
     + seg(p.X(-1.6), p.Y(4), p.X(3.6), p.Y(4), 'f-pj') + seg(p.X(2), p.Y(4), p.X(2), o0, 'f-pj') + seg(p.X(-1.6), p.Y(-1), p.X(3.6), p.Y(-1), 'f-cos').replace('class="f-cos"', 'class="f-cos" style="stroke-width:3"')
-    + ponto(p.X(2), p.Y(4), 'f-P', 8) + p.marcaX(2, 'x = 2', { c: 'm p' }) + texto(p.X(-0.14), p.Y(4) - 9, 'y = 4', { c: 'm', a: 'end', solto: true })
+    + ponto(p.X(2), p.Y(4), 'f-P', 8) + (ey === 45 ? p.marcaX(2, 'x = 2', { c: 'm p' }) : texto(p.X(2) + 12, o0 - 9, 'x = 2', { c: 'm p', a: 'start', solto: true })) + texto(p.X(-0.14), p.Y(4) - 9, 'y = 4', { c: 'm', a: 'end', solto: true })
     + texto(p.X(2) + 34, p.Y(4) + 28, 'corta a curva: serve', { c: 'p', a: 'start', solto: true })
     + texto(p.X(-0.14), p.Y(-1) - 9, 'y = −1', { c: 'm cos', a: 'end', solto: true }) + texto(340, p.Y(-1) + 32, 'nunca encontra a curva: não serve', { c: 'cos' });
 };

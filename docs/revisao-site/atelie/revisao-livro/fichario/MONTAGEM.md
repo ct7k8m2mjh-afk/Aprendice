@@ -19,6 +19,6 @@ O desenho aprovado pelo dono em 22/12/2026 (`rev-fichario-organizado`; molde em 
 - **O molde manda.** As 11 paradas, o mapa e os 4 tópicos do molde são iguais a ele, medidos nas três janelas.
 - **O que se mexe:** no ciclo, o ponto P chega andando até o ângulo e o aluno pode arrastá-lo. Não muda nada do que se vê com a página parada.
 - **Saiu da tela, e continua salvo:** o palpite escrito antes da explicação, o passo onde o aluno estava e o "marcado para rever" dos tópicos de Matemática. Nenhum dado do aluno é apagado.
-- **Marca-texto:** vale nos parágrafos da página nova. Marca feita no texto antigo só aparece se o trecho ainda existir; se não, fica guardada.
+- **Marca-texto:** vale nos parágrafos da página nova. Marca feita no texto antigo aparece no lugar se o trecho ainda existir; se não, aparece na Folha de véspera, na parada dela (`soltas`, 22/12/2026).
 - **Lido:** a parada e o tópico ficam lidos quando o aluno segue adiante.
 - **Confira e Folha de véspera** não estavam no molde: foram para a página de aprovação (`rev-confira-vespera`).

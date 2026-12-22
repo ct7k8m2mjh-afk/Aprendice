@@ -98,7 +98,7 @@ export function RevisaoLivroTela() {
   const pUrl = qs.get('p') || 'mapa';
   const iSpread = spreads.length ? Math.max(0, spreads.findIndex((x) => x.id === pUrl)) : 0;
   const sp = spreads[iSpread];
-  const vista: VistaLicao = useMemo(() => (licao ? vistaDaLicao(est.livro, licao) : { est: {}, lida: {}, parei: null, quiz: [], marcas: {}, origem: {} }), [est.livro, licao]);
+  const vista: VistaLicao = useMemo(() => (licao ? vistaDaLicao(est.livro, licao) : { est: {}, lida: {}, parei: null, quiz: [], marcas: {}, origem: {}, soltas: {} }), [est.livro, licao]);
 
   useTitulo(noSumario ? 'Sumário do livro · Revisão de Matemática' : !topico ? 'Revisão de Matemática' : sp && sp.id !== 'mapa' ? `${sp.titulo} · ${topico.titulo} · Revisão de Matemática` : `${topico.titulo} · Revisão de Matemática`);
 

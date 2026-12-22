@@ -13,7 +13,7 @@
  */
 import type { MateriaId } from '../dados/tipos';
 import type { Capitulo, ProgressoGeral, TopicoGeral } from './revisaoGeral';
-import { nrm, temTok, tokens, type ProgressoLivro } from './revisaoLivro';
+import { estDaLicao, nrm, temTok, tokens, type ProgressoLivro } from './revisaoLivro';
 
 /* ============================================================ áreas (dado de interface) */
 
@@ -104,8 +104,8 @@ export function progressoTopico(id: string, geral: ProgressoGeral | undefined, l
   const pl = livro?.t?.[id];
   let lidas = 0;
   if (paradas && paradas.length && pl?.est) {
-    const zerado = pl.zerado || 0;
-    for (const p of paradas) { const e = pl.est[p]; if (e && (e.e === 'ok' || e.e === 'dep') && e.ts > zerado) lidas++; }
+    const zerado = pl.zerado || 0, est = estDaLicao(id, pl);
+    for (const p of paradas) { const e = est[p]; if (e && (e.e === 'ok' || e.e === 'dep') && e.ts > zerado) lidas++; }
   }
   const licaoCompleta = !!paradas && paradas.length > 0 && lidas === paradas.length;
   const feito = lido || licaoCompleta;

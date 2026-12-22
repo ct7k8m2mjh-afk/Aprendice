@@ -20,8 +20,10 @@ export function Vespera() {
   // quantas pautas cada parada ocupa; com uma linha em branco entre elas em cada folha onde couber (o título e o pé ocupam o
   // resto). O trecho marcado aparece em até 2 linhas; se o aluno marcou tanto que não cabe, em
   // 1, e depois só os primeiros de cada parada, com o aviso de que há mais lá
-  const LETRAS = 58, linhas = (x: { s: number; e: number }, max: number) => Math.min(max, Math.ceil((x.e - x.s) / LETRAS));
-  const pautas = (b: BlocoLicao, max: number, qtos: number) => { const r = b.regra; return 1 + (r.conta ? (r.alta ? 2 : 1) : 0) + (r.txt ? r.txt.split('\n').length : 0) + (r.tabela ? (r.tabela.cab?.length ? 1 : 0) + r.tabela.lin.reduce((a, l) => a + (l.some((x) => x.includes('\\frac')) ? 2 : 1), 0) : 0) + trechosMarcados(vista, b).slice(0, qtos).reduce((a, x) => a + linhas(x, max), 0); };
+  const LETRAS = 58, linhas = (x: string, max: number) => Math.min(max, Math.ceil(x.length / LETRAS));
+  /** o que o aluno marcou na parada: os trechos do texto de hoje e os que ele marcou num texto que mudou */
+  const marcadosDe = (b: BlocoLicao) => { const pars = paragrafosDaFolha(b); return [...trechosMarcados(vista, b).map((x) => textoFolha(pars[x.pi]).slice(x.s, x.e)), ...(vista.soltas[b.id] || [])]; };
+  const pautas = (b: BlocoLicao, max: number, qtos: number) => { const r = b.regra; return 1 + (r.conta ? (r.alta ? 2 : 1) : 0) + (r.txt ? r.txt.split('\n').length : 0) + (r.tabela ? (r.tabela.cab?.length ? 1 : 0) + r.tabela.lin.reduce((a, l) => a + (l.some((x) => x.includes('\\frac')) ? 2 : 1), 0) : 0) + marcadosDe(b).slice(0, qtos).reduce((a, x) => a + linhas(x, max), 0); };
   const cabeE = Math.floor((M.Hf - 110) / 30), cabeD = Math.floor((M.Hf - 98) / 30);
   const divide = (ve: number, vd: number, max: number, qtos: number) => {
     const alt = B.map((b) => pautas(b, max, qtos)), soma = (a: number, z: number, v: number) => alt.slice(a, z).reduce((x, y) => x + y + v, 0) - v;
@@ -30,14 +32,20 @@ export function Vespera() {
     return m;
   };
   const modos: [number, number, number, number][] = [[1, 1, 2, 99], [0, 1, 2, 99], [1, 0, 2, 99], [0, 0, 2, 99], [0, 0, 1, 99], [0, 0, 1, 2], [0, 0, 1, 1]];
-  const [ve, vd, max, qtos] = modos.find((x) => divide(...x) > 0) || [0, 0, 1, 0], corte = divide(ve, vd, max, qtos) || Math.ceil(B.length / 2);
+  const achou = modos.find((x) => divide(...x) > 0), [ve, vd, max, qtos] = achou || [0, 0, 1, 0], corte = divide(ve, vd, max, qtos) || Math.ceil(B.length / 2);
+  // nem uma marca de cada parada coube: entram as que couberem, na ordem das paradas, em cada folha
+  const quantas = new Map(B.map((b) => [b.id, qtos]));
+  if (!achou) for (const [a, z, cabe] of [[0, corte, cabeE], [corte, B.length, cabeD]]) {
+    let folga = cabe - B.slice(a, z).reduce((s, b) => s + pautas(b, 1, 0), 0);
+    for (const b of B.slice(a, z)) if (folga > 0 && marcadosDe(b).length) { quantas.set(b.id, 1); folga--; }
+  }
   const item = (b: BlocoLicao) => {
-    const i = B.indexOf(b), pars = paragrafosDaFolha(b), marcados = trechosMarcados(vista, b), mais = marcados.length - qtos;
+    const i = B.indexOf(b), marcados = marcadosDe(b), q = quantas.get(b.id)!, mais = marcados.length - q;
     return (
       <li key={b.id}>
         <Link to={Lv.rotaParada(i)}><i>{i + 1}</i><span>{textoFolha(b.titulo)}{mais > 0 && ` (mais ${mais} ${mais === 1 ? 'marca' : 'marcas'})`}</span></Link>
         <RegraCurta r={b.regra} />
-        {marcados.slice(0, qtos).map((x) => <div className={kf('vm', max < 2 && 'curto')} key={`${x.pi}:${x.s}`}><mark>{textoFolha(pars[x.pi]).slice(x.s, x.e)}</mark></div>)}
+        {marcados.slice(0, q).map((x, j) => <div className={kf('vm', max < 2 && 'curto')} key={j}><mark>{x}</mark></div>)}
       </li>
     );
   };
