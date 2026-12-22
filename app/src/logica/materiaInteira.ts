@@ -4,7 +4,8 @@
  * docs/revisao-site/atelie/revisao-livro/prototipo-tabuleiro/). Regras puras aqui (testadas em materiaInteira.test.ts):
  * - os capítulos do índice da revisão (os mesmos do sumário do livro, `agrupaPorCapitulo` de geral.json) entram nas
  *   6 áreas do tabuleiro, cada um exatamente uma vez; as áreas são só rótulo de interface, não conteúdo novo;
- * - os nomes quase iguais do índice viram uma casa só ("Função do 1.º e 2.º grau" entra em "Função do 1.º e do 2.º grau");
+ * - o índice está na ordem de estudo e na mesma sequência das áreas e casas daqui (22/12/2026): o sumário, o "Próximo" do
+ *   livro e o tabuleiro contam a mesma história; capítulos de nome quase igual podem virar uma casa só com `une`;
  * - o progresso vem do estado do aluno, sem campo novo: um tópico está estudado quando foi marcado como lido no resumo
  *   (EstadoMateria.geral) ou, se tem lição em passos, quando todas as paradas estão lidas (EstadoMateria.livro);
  * - "Você está aqui" = o capítulo do último tópico aberto no livro (ProgressoLivro.ult); sem histórico, o primeiro;
@@ -26,7 +27,7 @@ export interface AreaDef { nome: string; casas: CasaDef[] }
  */
 export const AREAS_MAT: readonly AreaDef[] = [
   { nome: 'Números e álgebra', casas: [{ nome: 'Conjuntos numéricos' }, { nome: 'Radiciação' }, { nome: 'Teoria elementar dos conjuntos' }, { nome: 'Expressões numéricas e algébricas' }, { nome: 'Matemática financeira' }, { nome: 'Lógica e sistemas de numeração' }] },
-  { nome: 'Funções', casas: [{ nome: 'Introdução às funções' }, { nome: 'Função do 1.º e do 2.º grau', une: ['Função do 1.º e 2.º grau'] }, { nome: 'Funções' }, { nome: 'Exponenciais e logaritmos', une: ['Exponencial e logaritmo'] }, { nome: 'Sequências numéricas' }] },
+  { nome: 'Funções', casas: [{ nome: 'Introdução às funções' }, { nome: 'Equações e sistemas' }, { nome: 'Funções' }, { nome: 'Exponenciais e logaritmos' }, { nome: 'Sequências numéricas' }] },
   { nome: 'Geometria plana e trigonometria', casas: [{ nome: 'Introdução à Geometria plana' }, { nome: 'Triângulos' }, { nome: 'Áreas e polígonos' }, { nome: 'Trigonometria' }, { nome: 'Razão de divisão de segmento' }, { nome: 'Isometrias' }] },
   { nome: 'Geometria espacial e analítica', casas: [{ nome: 'Geometria espacial' }, { nome: 'Geometria posicional e poliedros' }, { nome: 'Corpos redondos' }, { nome: 'Geometria analítica' }, { nome: 'Cônicas' }] },
   { nome: 'Contagem e estatística', casas: [{ nome: 'Análise combinatória e probabilidade' }, { nome: 'Probabilidade' }, { nome: 'Análise combinatória' }, { nome: 'Estatística' }] },
