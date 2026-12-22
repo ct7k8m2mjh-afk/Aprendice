@@ -20,6 +20,7 @@ import { useIndiceRevisao, useResumos } from '../dados/revisao';
 import { ResumoSubtemaView } from '../ui/revisao/ResumoSubtema';
 import { emDias } from '../logica/revisao';
 import { legendaFigura } from '../logica/legendaFigura';
+import { norm } from '../logica/correcao';
 import { figuraEscura } from '../logica/figuraEscura';
 import type { EstadoMateria } from '../estado/tipos';
 import { AvisoRegiao, FiltroRegiaoBotao, FiltroRegiaoChips, useRegiao } from '../ui/FiltroRegiao';
@@ -51,7 +52,7 @@ export function CartaoTeoriaView({ c, figs }: { c: CartaoTeoria; figs?: Figura[]
       {c.cuidado && <p className="cuidado"><Icone nome="info" tam={16} /> <span><b>Cuidado: </b>{comNegrito(c.cuidado, true)}</span></p>}
       {figs && figs.map((f, i) => {
         // figura com paleta própria para o escuro (Bio): uma imagem por tema, trocada pelo botão Dia/Noite (matérias-2 R3)
-        const esc = figuraEscura(f.u);
+        const esc = figuraEscura(f.u, materiaDoCodigo(c.sub));
         // toque na figura abre a lupa do print da questão, com a imagem do tema em uso (dono, 23/11/2026)
         const abre = () => setLupa({ src: esc && document.documentElement.dataset.theme === 'dark' ? esc : f.u, alt: f.t });
         return (
@@ -92,15 +93,49 @@ export function TeoriaModulo({ m, mod }: { m: MateriaId; mod: Modulo }) {
   );
 }
 
+/** O título da figura não diz de que cartão ela é: aqui, à mão (o resto sai pelo texto, em figurasPorCartao). */
+const FIGURA_DO_CARTAO: Record<string, string> = {
+  'Vitaminas (carências) e sais minerais (funções)': 'Vitaminas e carências',
+  'Equilíbrio químico: concentração × tempo (A ⇄ B)': 'Expressão de Kc',
+  'Equilíbrio dinâmico: velocidades direta e inversa × tempo': 'Expressão de Kc',
+  'Deslocamento de equilíbrio por adição de reagente (A ⇄ B)': 'Le Chatelier: concentração',
+  'Monóxido de carbono (CO)': 'Óxidos: classificação',
+  'Trióxido de enxofre (SO₃)': 'Óxidos: classificação',
+  'Estrutura de Lewis: Água (H₂O)': 'Covalente: quantas ligações',
+  'Estrutura de Lewis: Amônia (NH₃)': 'Covalente: quantas ligações',
+  'Estrutura de Lewis: Dióxido de carbono (CO₂)': 'Ligações sigma e pi',
+  'Estrutura de Lewis: Ácido cianídrico (HCN)': 'Ligações sigma e pi',
+  'Água (H₂O)': 'Geometria pelas nuvens',
+  'Metano (CH₄)': 'Geometria pelas nuvens',
+  'Etanoato de sódio (sal de ácido carboxílico)': 'Hidrólise de sais',
+  'cis-but-2-eno (Z)': 'Isomeria geométrica',
+  'trans-but-2-eno (E)': 'Isomeria geométrica',
+  'Ácido 2-hidroxipropanoico (ácido lático): álcool + ácido': 'Carbono quiral e isomeria óptica',
+  'Ácido lático: par de enantiômeros': 'Carbono quiral e isomeria óptica',
+  'Função f(x) = |x² − 4| (reflexão da parte negativa)': 'Módulo',
+  'Função modular deslocada f(x) = |x − 2| − 1': 'Módulo',
+  'Soma 1 + 2 + … + 10 = 55 como metade de um retângulo 10 × 11': 'Soma da PA',
+  'Crescimento exponencial: N(t) = 1000·2^(t/20)': 'Função exponencial',
+};
+
 /** Figuras de cada cartão: até 2 do conteúdo dele, e cada figura uma vez só no tema (revisão de 19/11/2026, item 9:
- *  a mesma figura não se repete em cartões vizinhos do mesmo conteúdo). */
-export function figurasPorCartao(cartoes: Pick<CartaoTeoria, 'sub'>[], figs: Figura[]): Figura[][] {
-  const usadas = new Set<string>();
-  return cartoes.map((c) => {
-    const l = figs.filter((f) => f.subs.includes(c.sub) && !usadas.has(f.u)).slice(0, 2);
-    for (const f of l) usadas.add(f.u);
-    return l;
-  });
+ *  a mesma figura não se repete em cartões vizinhos do mesmo conteúdo).
+ *  Quando o conteúdo tem mais de um cartão ("Carboidratos" e "Lipídios"), a figura vai para o cartão que fala dela: antes
+ *  iam na ordem do arquivo, e "Carboidratos" mostrava a membrana (varredura de 22/12/2026). */
+export function figurasPorCartao(cartoes: Pick<CartaoTeoria, 'sub' | 'titulo' | 'oque' | 'identificar' | 'exemplo' | 'caderno'>[], figs: Figura[]): Figura[][] {
+  const raizes = (t: string) => new Set((norm(t).match(/[a-z]{4,}/g) || []).map((w) => w.slice(0, 6)));
+  const doCartao = cartoes.map((c) => ({ tit: raizes(c.titulo || ''), txt: raizes([c.oque, c.identificar, c.exemplo, ...(c.caderno || [])].filter(Boolean).join(' ')) }));
+  const nota = (f: Figura, i: number) => (FIGURA_DO_CARTAO[f.t] === cartoes[i].titulo ? 100 : 0) + [...raizes(f.t || '')].reduce((n, w, k) => n + (doCartao[i].tit.has(w) ? 4 + 2 / (k + 1) : doCartao[i].txt.has(w) ? 1 : 0), 0);
+  const unicas = figs.filter((f, k) => figs.findIndex((g) => g.u === f.u) === k);
+  const pares = unicas.flatMap((f, k) => {
+    const l = cartoes.map((_, i) => i).filter((i) => f.subs.includes(cartoes[i].sub)).map((i) => ({ k, i, n: nota(f, i) }));
+    const topo = Math.max(...l.map((x) => x.n));
+    // o cartão que mais fala dela; outro cartão do conteúdo só se o título também tratar dela; sem outro cartão, é dele
+    return l.length === 1 ? l : l.filter((x) => x.n > 0 && (x.n === topo || x.n >= 4));
+  }).sort((x, y) => y.n - x.n || x.k - y.k || x.i - y.i);
+  const out: number[][] = cartoes.map(() => []), usadas = new Set<number>();
+  for (const { k, i } of pares) if (!usadas.has(k) && out[i].length < 2) { usadas.add(k); out[i].push(k); }
+  return out.map((l) => l.sort((x, y) => x - y).map((k) => unicas[k]));
 }
 
 /** Primeira frase do cartão de teoria do conteúdo: o resumo de uma linha em "O que você vai encontrar". */
@@ -230,7 +265,7 @@ export function Tema() {
           )}
           {subsResumo.length > 0 && !nEss && (
             <section className="tp-bloco rs-tema" aria-labelledby="tp-rs-tit">
-              <h2 id="tp-rs-tit" className="tp-h">Resumo de cada conteúdo <small className="num">{plural(subsResumo.length, 'conteúdo', 'conteúdos')}</small></h2>
+              <h2 id="tp-rs-tit" className="tp-h">Resumo de cada conteúdo <small className="num">{plural(subsResumo.reduce((n, x) => n + resumos![x.id].length, 0), 'resumo', 'resumos')}</small></h2>
               <div className="rs-grade">{subsResumo.flatMap((x) => resumos![x.id].map((r, k) => <ResumoSubtemaView key={x.id + k} m={m} r={r} compacto />))}</div>
             </section>
           )}
@@ -264,7 +299,7 @@ export function Tema() {
                 <li key={sub.id}>
                   <Link to={`/m/${m}/escada/${sub.id}`}>
                     <i className="ponto-sub" aria-hidden />
-                    <span className="t"><b>{comContasMarcadas(cap(sub.nome), true)}</b>{frase && <span>{comContasMarcadas(frase)}</span>}{rg.conj && porSubR.get(sub.id)?.reserva && <span className="tp-outras">Sem questões {deFiltro(rg.filtro, rg.minhas)}: estas são de outras regiões</span>}</span>
+                    <span className="t"><b>{comContasMarcadas(cap(sub.nome), true)}</b>{frase && <span>{comContasMarcadas(frase)}</span>}{rg.conj && porSubR.get(sub.id)?.reserva && <span className="tp-outras">Sem questões {deFiltro(rg.filtro, rg.minhas)}: {l.length === 1 ? 'esta é de outra região' : 'estas são de outras regiões'}</span>}</span>
                     <span className="p"><span className="num">{pe.feitas} de {pe.total}</span><Barra valor={pe.total ? pe.feitas / pe.total : 0} rotulo={`Progresso em ${sub.nome}`} /></span>
                     <Icone nome="direita" className="tp-seta" />
                   </Link>

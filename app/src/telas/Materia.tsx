@@ -20,6 +20,7 @@ import type { Letra, MateriaId } from '../dados/tipos';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { previasFlash } from '../logica/previasFlash';
 import { comFracoes } from '../ui/Fracao';
+import { cap } from '../ui/comum';
 import type { EstadoMateria } from '../estado/tipos';
 import { composicaoRodada, descreveTreino } from '../logica/rodadaTreino';
 import { AtalhosGeral } from './RevisaoGeral';
@@ -263,7 +264,7 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
   const [anima] = useState(() => !vazio && podeAnimar(mc.id)); // o bloco ganha key por matéria: troca de matéria remonta
   useEffect(() => { if (anima) marcaAnimado(mc.id); }, [anima, mc.id]);
 
-  const sub = qf ? nomeSub.get(qf.sub) || qf.sub : '';
+  const sub = qf ? cap(nomeSub.get(qf.sub) || qf.sub) : '';
   const letras = qf ? LETRAS_ALT.filter((l) => l in qf.alts) : [];
   const fileira = letras.length ? letras : LETRAS_ALT;
   const letra = erroFolha?.letra; // null: em branco no simulado; undefined: nenhuma letra a mostrar
@@ -278,7 +279,7 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
   const principal = vazio ? 'Nenhum erro na revisão'
     : cheio ? (er.hoje === 1 ? '1 questão volta hoje' : `${er.hoje} questões voltam hoje`)
       : `Em dia: a próxima volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`;
-  const apoio = vazio ? `Com ${SAIDA} acertos em dias diferentes, a questão sai`
+  const apoio = vazio ? `Com ${SAIDA} acertos em dias diferentes, a questão sai da revisão`
     : `${er.emRevisao} em revisão` + (er.superadas > 0 ? ` · ${er.superadas} ${er.superadas === 1 ? 'já superada' : 'já superadas'}` : '');
   // o número do fundo: quantas questões erradas estão na revisão (o mesmo "N em revisão" do pé)
   const numero = er.emRevisao;

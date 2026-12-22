@@ -5,7 +5,8 @@
  *
  * Onde começa um ponto novo (fora de parênteses e colchetes):
  * - depois de ";";
- * - depois de ":" quando o que vem antes já é uma frase (3 palavras ou mais), não um rótulo curto ("inversa:", "Na mitose:");
+ * - depois de ":" quando o que vem antes já é uma frase (3 palavras ou mais), não um rótulo curto ("inversa:", "Na mitose:"),
+ *   e o que vem depois não é só um valor ("N e P: 3; C e Si: 4" fica junto; varredura de 22/12/2026);
  * - antes de "→" ou "⇒" que trazem a consequência (o trecho antes tem 4 palavras ou mais; "A → B" curto e uma cadeia
  *   "ribossomo → retículo → Golgi" ficam juntos).
  * O texto não muda: só onde a linha quebra.
@@ -28,7 +29,7 @@ export function pontosDaFrase(linha: string): string[] {
     const resto = linha.slice(i + 1);
     const antes = linha.slice(ini, i);
     if (c === ';' && /^\s/.test(resto) && palavras(resto) >= 2) corta(i + 1, i + 1);
-    else if (c === ':' && /^\s/.test(resto) && palavras(antes) >= 3 && palavras(resto) >= 3) corta(i + 1, i + 1);
+    else if (c === ':' && /^\s/.test(resto) && palavras(antes) >= 3 && palavras(resto) >= 3 && palavras(resto.split(';')[0]) >= 3) corta(i + 1, i + 1);
     else if ((c === '→' || c === '⇒') && /\s$/.test(antes) && palavras(antes) >= 4 && palavras(resto) >= 1 && !/[→⇒]/.test(linha.slice(ini, i) + resto)) corta(i, i);
   }
   corta(linha.length, linha.length);

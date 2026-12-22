@@ -1362,7 +1362,7 @@ def marca_numero_print():
         banco = ler(f)
         muda = False
         for q in banco:
-            v = mapa.get(q.get('print') or '')
+            v = mapa.get(q.get('print') or f"{m}/prints/{q['id']}.webp")  # sem `print`: o do protótipo (res/ de app-atual)
             if v:
                 q['np'] = v
                 n += 1

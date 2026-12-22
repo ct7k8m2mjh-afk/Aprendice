@@ -160,7 +160,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       const baixo = (resp && !lado ? respMax + 14 : 0) + (pe ? pe.offsetHeight : 0) + (lado ? 24 : 8);
       // largura "natural" na escala de letra comum (linha de ~25 px); com escala medida, o teto é 1,05x em vez de 1,3x
       const passo = passoDasLinhas(img), esc = passo ? Math.max(0.55, Math.min(1.9, 25 / passo)) : 1;
-      const nw = img.naturalWidth * esc, ar = img.naturalWidth / img.naturalHeight;
+      const nw = img.naturalWidth * esc, ar = 1 / Math.max(0.05, img.naturalHeight / img.naturalWidth + (parseFloat(img.style.marginTop) || 0) / 100);   // sem o cabeçalho cortado (np.cw)
       // questão em duas colunas sem rolagem da página (.q-fixa, dono 02/12/2026): o limite é o pé do cartão, não o da
       // tela, e o que vem depois do print no enunciado ("Ver em texto") também tem de caber
       const fixa = !lado && !!cartao.closest('.q-fixa');
@@ -171,7 +171,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela, mas
       // nunca abaixo de 40% da escala de leitura (a letra continua do tamanho do texto do site) (letra ainda legível); só o que não cabe nem assim fica para rolar.
       const piso = Math.min(alvo, (lado ? 0.3 : 0.4) * nw);
-      const pw = Math.max(320, Math.round(Math.min(alvo, Math.max(piso, cabe))));
+      const pw = Math.max(280, Math.round(Math.min(alvo, Math.max(piso, cabe))));
       if (pw >= col - 1) { tira(); return; }
       if (!atual || Math.abs(pw - atual) > 24) { atual = pw; cartao.style.setProperty('--q-pw', pw + 'px'); }   // sem tremer por poucos pixels
     };

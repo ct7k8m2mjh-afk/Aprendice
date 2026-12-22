@@ -24,10 +24,27 @@ const NaMao = createContext(false);
 /* Conta dentro de texto e de título (dono, 27/11/2026, opção B): "o usuário não consegue distinguir o que é conta e o
    que é texto". A expressão ("s × t", "v = λ · f", "ax² + bx + c = 0", "Δs", "Δ ≥ 0") vai num <span class="mt"> na letra à
    mão do caderno (Caveat, tinta do caderno; tipografia.css), com os sinais desenhados, e não quebra no meio. */
-const MarcaConta = createContext(false);
-const OP = '[×=+−·÷<>≤≥≠≈]';
-const TOK = '(?:[ΔΣ√]?[A-Za-zα-ωΩΔλ]{1,2}[₀-₉⁰-⁹²³¹ⁿ]*|\\d+(?:,\\d+)?[A-Za-zα-ω]{0,2}[⁰-⁹²³¹ⁿ]*)';
-const RE_EXPR = new RegExp(`(?<![\\wÀ-ÿ])(?:${TOK}(?: ?${OP} ?${TOK})+|Δ[A-Za-z]*|[A-Za-z][²³ⁿ])(?![\\wÀ-ÿ])`, 'gu');
+const OP = '[×=+−·÷<>≤≥≠≈]', OPF = '[×=+−·÷<>≤≥≠≈/]';
+/* Varredura de 22/12/2026: a conta não pode mudar de letra no meio. O número leva os espaços de milhar ("25 000 000") e a
+   unidade que o segue ("500 mL", "0,8 g/cm³", "4 cm"); a letra leva o parêntese da função ("f(x)", "g(3)"), e um parêntese
+   só de conta ("(x − 1)²") faz parte dela. A fração no meio da conta ("d = m/V") também vai na letra dela, empilhada; a
+   fração sozinha ("a/b"), sem outro sinal, continua no texto. Palavra curta ("ou", "em", "de") não é letra de conta. */
+const ESP = '[ \\u00a0\\u202f\\u2009]';
+const MIUDO = '(?:[₀-₉⁰-⁹²³¹ⁿ⁻⁺ᵃ-ᶻᵥ]+|\\^(?:\\([^()\\n]{1,14}\\)|[−-]?[\\dA-Za-z]+(?:,\\d+)?)|_(?:\\{[^{}\\n]{1,14}\\}|[A-Za-z0-9]{1,4}))*';
+const NAO_LETRA = '(?![A-Za-zÀ-ÿ\\d])';
+const UN1 = '(?:°C|(?:k|c|m|d|M|G|h|µ|μ|n)?(?:m|g|L|J|W|V|A|N|Pa|Hz|mol|cal|C)|h|min|s|K|atm|rad)(?:[²³]|⁻[¹²³])?';
+const UNIDADE = `(?:%|°(?!C)|${ESP}?${UN1}(?:[/·]${UN1})*${NAO_LETRA})`;
+const NUMERO = `(?:\\d{1,3}(?:${ESP}\\d{3})+(?!\\d)|\\d+)(?:,\\d+)?`;
+const CURTA = '(?!(?:ou|em|de|do|da|no|na|os|as|se|ao|um|eu|me|te|já|só|já)(?![A-Za-zÀ-ÿ]))';
+const DENTRO = `\\((?![^()]*[A-Za-zÀ-ÿ]{4})[^()\\n;:?]{1,28}\\)${MIUDO}`;
+const LETRA = `(?:sen|cos|tg|log|√)[²³]?(?:${DENTRO}| (?:${NUMERO}°?|[A-Za-zα-ω])${NAO_LETRA})|${CURTA}[ΔΣ√]?[A-Za-zα-ωΩΔλ]{1,2}${MIUDO}(?:'(?=\\s?[+−·=×÷)]))?(?:${DENTRO})?`;
+const TOK = `[−+√]?(?:…|${DENTRO}(?:${DENTRO})?|${LETRA}|${NUMERO}(?:${UNIDADE}|${DENTRO}|[A-Za-zα-ω]{0,2}${MIUDO}(?:${DENTRO})?)|R\\$ ?${NUMERO})`;
+/* reação química inteira ("CH₄ + 2 O₂ → CO₂ + 2 H₂O"): dos dois lados da seta só há fórmulas, com coeficiente, carga e estado */
+const SUBST = '(?:\\d{1,2} )?(?:[A-Z][a-z]?[₀-₉]*|\\((?:[A-Z][a-z]?[₀-₉]*)+\\)[₀-₉]*|(?<=[A-Za-z₀-₉])[=–≡](?=[A-Z]))+[⁰¹²³⁴-⁹⁺⁻]*(?:\\((?:g|l|s|aq|v)\\))?';
+const RE_REACAO = `(?:${SUBST}(?: \\+ ${SUBST})* ?(?:→|⇌) ?${SUBST}(?: \\+ ${SUBST})*)`;
+// sinal com espaço dos dois lados ou de nenhum: em "10 L e −73 °C" o menos é do número, não liga "e" a "73"
+const SINAL = `(?: ${OPF} |${OPF}| ?[=≈≠≤≥<>] ?)`;
+const RE_EXPR = new RegExp(`(?<![\\wÀ-ÿ/]|\\+ )${RE_REACAO}(?![\\wÀ-ÿ₀-₉⁰-⁹⁺⁻–])|(?<![\\wÀ-ÿ/])(?:${TOK}(?:${SINAL}${TOK})+|Δ[A-Za-z]*|(?!m[²³])[A-Za-z][²³ⁿ])(?![\\wÀ-ÿ$])`, 'gu');
 /** expressão matemática dentro de uma frase: precisa de um operador entre termos curtos, ou de um Δ, ou de "x²" */
 export function partesExpressao(s: string): { v: string; conta: boolean }[] {
   const out: { v: string; conta: boolean }[] = [];
@@ -35,7 +52,10 @@ export function partesExpressao(s: string): { v: string; conta: boolean }[] {
   RE_EXPR.lastIndex = 0;
   for (let m = RE_EXPR.exec(s); m; m = RE_EXPR.exec(s)) {
     // conta precisa de uma letra ou de um sinal ("2 + 3" entre números também é conta); palavra sozinha não é
-    if (!/[A-Za-zα-ωΔ]/.test(m[0]) && !new RegExp(OP).test(m[0])) continue;
+    // e só "/" não basta: "a/b", "km/h" e "1998/99" ficam no texto
+    // ligação dupla de uma estrutura ("O=O", "CH₂=CH–CH₃") não é igualdade
+    if (/^[A-Z][A-Za-z₀-₉]*=[A-Z][A-Za-z₀-₉]*$/.test(m[0])) continue;
+    if (!/[→⇌]/.test(m[0]) && !new RegExp(OP).test(m[0]) && !/^(?:Δ|[A-Za-z][²³ⁿ]$)/.test(m[0])) continue;
     if (m.index > ult) out.push({ v: s.slice(ult, m.index), conta: false });
     out.push({ v: m[0], conta: true });
     ult = m.index + m[0].length;
@@ -43,16 +63,21 @@ export function partesExpressao(s: string): { v: string; conta: boolean }[] {
   if (ult < s.length) out.push({ v: s.slice(ult), conta: false });
   return out;
 }
-function marcaContas(s: string, k: string): ReactNode {
-  const ps = partesExpressao(s);
-  if (!ps.some((p) => p.conta)) return miudos(s, k);
-  return ps.map((p, i) => (p.conta
-    ? <span key={`${k}${i}`} className="mt">{trechoMao(p.v, `${k}${i}m`)}</span>
-    : <Fragment key={`${k}${i}`}>{miudos(p.v, `${k}${i}t`)}</Fragment>));
+/** texto do cartão com as contas na letra à mão: a conta é separada ANTES das frações, dos índices e dos expoentes, para ir
+ *  inteira na mesma letra (antes "d = m/V" ficava metade em cada letra) */
+const SEM_CONTA = new Set(['por', 'ing', 'his']);
+function TextoComContas({ texto, titulo }: { texto: string; titulo?: boolean }) {
+  const materia = useContext(MateriaDoTexto);
+  const maiusc = useContext(IndiceMaiusculo) || materia === 'fis';
+  // matéria de texto não tem conta: "UK × US" e "sujeito + verbo" ficam na letra da frase
+  if (materia && SEM_CONTA.has(materia)) return <>{desenhaFracoes(texto, materia, false, titulo, false, maiusc)}</>;
+  return <>{partesExpressao(texto).map((p, i) => (p.conta
+    ? <span key={i} className={'mt' + (p.v.length > 26 ? ' mt-longa' : '')}><NaMao.Provider value>{desenhaFracoes(p.v, materia, false, titulo, true, maiusc)}</NaMao.Provider></span>
+    : <Fragment key={i}>{desenhaFracoes(p.v, materia, false, titulo, false, maiusc)}</Fragment>))}</>;
 }
 /** texto com as contas marcadas (título e texto do cartão de teoria) */
 export function comContasMarcadas(texto: string, titulo = false): ReactNode {
-  return <MarcaConta.Provider value><TextoComFracoes texto={texto} titulo={titulo} /></MarcaConta.Provider>;
+  return <TextoComContas texto={texto} titulo={titulo} />;
 }
 /** Matéria do texto mostrado (revisão de 21/11/2026, dados R1): nas matérias de texto (Português, História, Geografia,
  *  Filosofia e Sociologia, Inglês) a barra entre números fora de conta é data, lei ou período, não fração. A tela da
@@ -66,14 +91,14 @@ export const IndiceMaiusculo = createContext(false);
 function TextoComFracoes({ texto, inteira, titulo }: { texto: string; inteira?: boolean; titulo?: boolean }) {
   const materia = useContext(MateriaDoTexto);
   const maiusc = useContext(IndiceMaiusculo) || materia === 'fis';
-  return <>{desenhaFracoes(texto, materia, inteira, titulo, useContext(NaMao), useContext(MarcaConta), maiusc)}</>;
+  return <>{desenhaFracoes(texto, materia, inteira, titulo, useContext(NaMao), maiusc)}</>;
 }
 
 /** `titulo`: o texto é o título do passo (passada 10 C3: "Calcule T/V em cada ponto" empilha) */
-function desenhaFracoes(texto: string, materia?: string, inteira = false, titulo = false, mao = false, marca = false, maiusc = false): ReactNode {
+function desenhaFracoes(texto: string, materia?: string, inteira = false, titulo = false, mao = false, maiusc = false): ReactNode {
   const partes = partesFracao(texto, materia, inteira, titulo);
-  if (partes.length === 1 && partes[0].t === 'txt') return comNotacao(texto, mao, marca, maiusc);
-  return partes.map((p, i) => p.t === 'txt' ? <Fragment key={i}>{comNotacao(p.v, mao, marca, maiusc)}</Fragment> : p.t === 'nuc' ? (
+  if (partes.length === 1 && partes[0].t === 'txt') return comNotacao(texto, mao, maiusc);
+  return partes.map((p, i) => p.t === 'txt' ? <Fragment key={i}>{comNotacao(p.v, mao, maiusc)}</Fragment> : p.t === 'nuc' ? (
     // nuclídeo: número de massa em cima e número atômico embaixo, à esquerda do símbolo, sem barra
     <span key={i} className="nuc">
       <span className="nuc-a">{p.a}</span><span className="sr">/</span><span className="nuc-z">{p.z}</span><span className="sr"> </span>
@@ -97,11 +122,11 @@ export function Fracao({ p, n, d, className = 'frac', props }: {
   return (
     <span className={className} {...props}>
       {p.pn && <span className="sr">(</span>}
-      <span className="frac-n" data-p="n">{n ?? <MarcaConta.Provider value={false}><TextoComFracoes texto={p.n} inteira /></MarcaConta.Provider>}</span>
+      <span className="frac-n" data-p="n">{n ?? <TextoComFracoes texto={p.n} inteira />}</span>
       {p.pn && <span className="sr">)</span>}
       <span className="sr">{p.sep ?? '/'}</span>
       {p.pd && <span className="sr">(</span>}
-      <span className="frac-d" data-p="d">{d ?? <MarcaConta.Provider value={false}><TextoComFracoes texto={p.d} inteira /></MarcaConta.Provider>}</span>
+      <span className="frac-d" data-p="d">{d ?? <TextoComFracoes texto={p.d} inteira />}</span>
       {p.pd && <span className="sr">)</span>}
     </span>
   );
@@ -109,11 +134,11 @@ export function Fracao({ p, n, d, className = 'frac', props }: {
 
 /** expoente, índice e fórmula química (o sinal escrito fica escondido). Fração dentro do expoente ou do índice
  *  ("(½)^(t/6)", "2^(t/20)", "log₁/₂ x") também sai empilhada, pequena (revisão de 21/11/2026, matérias-2 R1). */
-export function comNotacao(s: string, mao = false, marca = false, maiusc = false): ReactNode {
+export function comNotacao(s: string, mao = false, maiusc = false): ReactNode {
   const ps = partesNotacao(s, maiusc);
-  if (ps.length === 1 && ps[0].t === 'txt') return comFracaoMiuda(s, mao, marca);
+  if (ps.length === 1 && ps[0].t === 'txt') return comFracaoMiuda(s, mao);
   return ps.map((p, i) => {
-    if (p.t === 'txt') return <Fragment key={i}>{comFracaoMiuda(p.v, mao, marca)}</Fragment>;
+    if (p.t === 'txt') return <Fragment key={i}>{comFracaoMiuda(p.v, mao)}</Fragment>;
     const temFrac = p.v.includes('/') && partesFracao(p.v).some((x) => x.t === 'frac');
     const v = temFrac ? comFracoes(p.v, false, false, mao) : mao ? trechoMao(p.v, `n${i}`) : p.v;
     const cls = temFrac ? ' nt-frac' : '';
@@ -134,8 +159,8 @@ const algarismos = (x: string) => [...x].map((c) => String(Math.max(SUBS.indexOf
 
 /** "₁/₂" vira índice com a fração empilhada. O texto do documento continua o dos dados ("₁/₂", escondido para leitor
  *  de tela, copiar e colar e testes); os algarismos desenhados vêm do CSS (atributo data-v), fora do texto. */
-function comFracaoMiuda(s: string, mao = false, marca = false): ReactNode {
-  if (!/[₀-₉⁰-⁹¹²³]\/[₀-₉⁰-⁹¹²³]/.test(s)) return semQuebraNaRelacao(s, mao, marca);
+function comFracaoMiuda(s: string, mao = false): ReactNode {
+  if (!/[₀-₉⁰-⁹¹²³]\/[₀-₉⁰-⁹¹²³]/.test(s)) return semQuebraNaRelacao(s, mao);
   const out: ReactNode[] = [];
   let ult = 0;
   RE_FRAC_MIUDA.lastIndex = 0;
@@ -160,11 +185,16 @@ function comFracaoMiuda(s: string, mao = false, marca = false): ReactNode {
 
 /** Relação curta ("q < 0", "Q > 0", "x ≤ 2", "v = 0") não quebra no meio da linha (revisão de 21/11/2026, 4ª passada T4:
  *  "q <" ficava no fim de uma linha e o "0" ia para a seguinte). O texto não muda: só um <span> que não quebra. */
-const RE_RELACAO = /(?<![^\s(])([^\s()]{1,8}) ([<>=≤≥≠≈]) ([^\s()]{1,8})(?=$|[\s,;.:)])/g;
-function semQuebraNaRelacao(s: string, mao = false, marca = false): ReactNode {
-  const tx = (x: string, k: string): ReactNode => (mao ? <Fragment key={k}>{trechoMao(x, k)}</Fragment> : marca ? <Fragment key={k}>{marcaContas(x, k)}</Fragment> : <Fragment key={k}>{miudos(x, k)}</Fragment>);
-  // com a conta marcada, a expressão inteira já não quebra no meio (CSS .mt): a regra da relação curta fica de fora
-  if (marca || !/ [<>=≤≥≠≈] /.test(s)) return tx(s, 'm');
+/* Também não quebram (varredura de 22/12/2026: "100 / 000 cm", "1 : 25 / 000", "3,8 × / 10⁻²⁴", "0,8 / m", "- / ion"): número com
+   espaço de milhar, escala, potência de dez, número com a unidade e sufixo com hífen. */
+const UNID_TX = '(?:km|cm|mm|m|kg|mg|g|mL|L|mol|kJ|J|kcal|cal|N|W|V|A|kPa|Pa|atm|Hz|K|°C|h|min|s)[²³]?(?![A-Za-zÀ-ÿ\\d])';
+const RE_RELACAO = new RegExp('(?<![^\\s(])([^\\s()]{1,8}) ([<>=≤≥≠≈]) ([^\\s()]{1,8})(?=$|[\\s,;.:)])'
+  + `|(?<![\\d,.])(?:\\d+ : )?\\d{1,3}(?: \\d{3})+(?!\\d)(?: ${UNID_TX})?|(?<![\\d,.])\\d+ : \\d+|\\d+(?:,\\d+)? × 10(?!\\d)|(?<![\\d,.])\\d+(?:,\\d+)? ${UNID_TX}`
+  + '|(?<![^\\s(,;+/])-[a-zà-ÿ]{2,}', 'g');
+const TEM_JUNTO = /[<>=≤≥≠≈×:]|\d \S|-[a-zà-ÿ]/;
+function semQuebraNaRelacao(s: string, mao = false): ReactNode {
+  const tx = (x: string, k: string): ReactNode => (mao ? <Fragment key={k}>{trechoMao(x, k)}</Fragment> : <Fragment key={k}>{miudos(x, k)}</Fragment>);
+  if (!TEM_JUNTO.test(s)) return tx(s, 'm');
   const out: ReactNode[] = [];
   let ult = 0;
   RE_RELACAO.lastIndex = 0;

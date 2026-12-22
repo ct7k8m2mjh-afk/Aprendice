@@ -25,7 +25,8 @@
 .fm-sobre { position: relative; display: inline-block; }
 .fm-sobre-t { position: absolute; left: 50%; top: -.5em; transform: translateX(-50%); font-size: .55em; line-height: 1; }
 /* fórmula dentro de texto (caderno dos cartões das revisões) */
-.fm-em-linha { font-size: 1.32em; line-height: 1.1; color: var(--cad-tinta); }
+/* a Caveat inclina para a direita: sem a folga, a última letra encostava na palavra ou na vírgula seguinte ("H₂O;", "n − 1ligações"; 22/12/2026) */
+.fm-em-linha { font-size: 1.32em; line-height: 1.1; color: var(--cad-tinta); margin-right: .14em; }
 .caderno li.com-fm { line-height: 1.75; }
 .caderno li .fm:not(.fm-em-linha) { font-size: 1em; }
 
@@ -386,6 +387,7 @@ span.fm:not(.fm-bloco) .fm-linha + .fm-linha { margin-left: 1em; }
 .rs-pontos { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .rs-pontos li { position: relative; padding-left: 16px; font: 400 var(--fs-texto)/1.55 var(--fonte); overflow-wrap: anywhere; }
 .rs-pontos li::before { content: ''; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--p); }
+[data-theme='dark'] :is(.rs-pontos, .es-pontos) li::before { background: var(--c); }
 .rs-pontos .fm-em-linha { font-size: 1.25em; }
 .rs-formula { font-size: var(--fs-mao); }
 .rs-fig { margin: 0; min-width: 0; }

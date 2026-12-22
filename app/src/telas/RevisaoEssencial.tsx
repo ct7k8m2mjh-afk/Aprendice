@@ -292,7 +292,7 @@ export function EssencialMateria() {
           <p>Por tema: o que mais cai, o mapa mental, uma tela por conteúdo, uma Questão Aprendice e a ligação com outras matérias.</p>
         </div>
       </section>
-      {!temas.length ? <section className="tp-bloco vazio"><h3>Em preparação</h3><p>A revisão essencial chega tema a tema, depois de aprovada pela banca do Aprendice.</p></section> : (
+      {!temas.length ? <section className="tp-bloco vazio"><h3 data-gt-livre="">Em preparação</h3><p data-gt-livre="">A revisão essencial chega tema a tema, depois de aprovada pela banca do Aprendice.</p></section> : (
         <section className="tp-bloco" aria-labelledby="es-mat-temas">
         <h2 id="es-mat-temas" className="tp-h">Temas</h2>
         <ul className="tp-enc es-lista">

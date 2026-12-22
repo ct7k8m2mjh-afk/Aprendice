@@ -83,7 +83,7 @@ export function Anel({ valor, tam = 44, espessura = 5, children }: { valor: numb
   return (
     <span style={{ position: 'relative', width: tam, height: tam, display: 'inline-grid', placeItems: 'center', flex: 'none' } as CSSProperties}>
       <svg width={tam} height={tam} viewBox={`0 0 ${tam} ${tam}`} aria-hidden style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)' }}>
-        <circle cx={tam / 2} cy={tam / 2} r={r} fill="none" stroke="var(--malha)" strokeWidth={espessura} />
+        <circle cx={tam / 2} cy={tam / 2} r={r} fill="none" stroke="color-mix(in srgb, var(--c) 18%, transparent)" strokeWidth={espessura} />
         <circle cx={tam / 2} cy={tam / 2} r={r} fill="none" stroke="var(--c)" strokeWidth={espessura} strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - v)} style={{ transition: 'stroke-dashoffset .5s var(--curva)' }} />
       </svg>

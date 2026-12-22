@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ALVO_TELA, CARTAO_BIO_ESCURO, LETRA_ESCURA_FIG, TONS_ESCURO, contrasteNaTela, figuraEscura, fundosDosTextos, svgEscuro } from '../logica/figuraEscura';
+import { ALVO_TELA, CARTAO_BIO_ESCURO, LETRA_ESCURA_FIG, TONS_ESCURO, contrasteNaTela, cartaoEscuro, figuraEscura, fundosDosTextos, svgClaroNoEscuro, svgEscuro } from '../logica/figuraEscura';
 import { contraste, mistura } from '../logica/contraste';
 import { MATERIAS } from '../dados/materias';
 
@@ -27,8 +27,21 @@ describe('figuras de Bio no tema escuro (matérias-2 R3)', () => {
     expect(svgEscuro('<svg><text fill="#1E2440">x</text></svg>')).toBeNull();
   });
 
-  it.skipIf(!existsSync(ARQ('mat')))('Mat e Quí não ganham versão escura (já servem aos dois temas)', () => {
-    for (const m of ['mat', 'qui']) for (const f of figuras(m)) expect(figuraEscura(f.u), f.t).toBeNull();
+  // varredura de 22/12/2026: "já servem aos dois temas" não era verdade (letra escura com contorno branco sobre o cartão escuro)
+  it.skipIf(!existsSync(ARQ('mat')))('Mat, Quí e Por: toda letra trocada na versão escura fica legível sobre o que está atrás (3,5:1 nas letras grandes; 4,5:1 no cartão)', () => {
+    const baixas: string[] = [];
+    for (const m of ['mat', 'qui', 'por']) for (const f of figuras(m)) {
+      const esc = svgClaroNoEscuro(decodifica(f.u), cartaoEscuro(m));
+      if (!esc) continue;
+      // o contorno (na cor do cartão) não é letra; branco e cor por classe já eram assim no claro
+      for (const t of fundosDosTextos(esc, cartaoEscuro(m))) if (![cartaoEscuro(m).toUpperCase(), '#FFFFFF', '#000000'].includes(t.cor) && t.contraste < (t.forma ? 3.5 : 4.5)) baixas.push(`${m} | ${f.t} | ${t.texto} | ${t.cor} em ${t.fundo} ${t.contraste.toFixed(2)}`);
+    }
+    expect(baixas).toEqual([]);
+  });
+  it('a troca de cores não mexe no desenho', () => {
+    const svg = '<svg><rect fill="#FFFFFF" stroke="#D3D8EA"/><text x="1" fill="#FFFFFF" stroke="#FFFFFF">a</text><text x="1" fill="#1E2440">a</text><path d="M0 0" style="fill: #6E779C"/></svg>';
+    expect(svgClaroNoEscuro(svg, '#101010')).toBe('<svg><rect fill="#101010" stroke="#3C435F"/><text x="1" fill="#101010" stroke="#101010">a</text><text x="1" fill="#E7E9F5">a</text><path d="M0 0" style="fill: #6E779C"/></svg>');
+    expect(svgClaroNoEscuro('<svg><path fill="#ABCDEF"/></svg>', '#101010')).toBeNull();
   });
 
   it('o contraste é medido contra a forma pintada atrás do texto, não só contra o cartão', () => {

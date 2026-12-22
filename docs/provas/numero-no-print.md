@@ -9,3 +9,13 @@ Como foi feito (refazer quando entrarem provas novas):
 4. O `converte.py` leva o mapa ao banco (`np`); o site esconde fora do simulado (`ImgPrint`).
 
 Resultado em 07/12/2026: 26.984 prints lidos; 6.940 cortes e 9.569 tampas; 10.475 sem número detectado (ficam como estão).
+
+## 2ª passada (varredura de 22/12/2026)
+A leitura do topo inteiro deixava escapar cabeçalho em branco sobre cor (Famema, Fatec, FMABC, UFSM), número sozinho na linha (Fuvest 2023 a 2027, PUC-Rio, UEL) e os prints antigos do protótipo (Objetivo: número grande com um traço embaixo). Nos cabeçalhos coloridos (Einstein, UEA, Famerp) a tampa deixava uma tarja vazia.
+
+`app/scripts/numero-print/cabecalho.py` acha a faixa do cabeçalho pela imagem, lê só ela (normal e com as cores invertidas) e corta no branco logo abaixo. Rodar em partes e juntar:
+1. `python3 app/scripts/numero-print/cabecalho.py app app/conteudo-fonte/provas/numero-print.json parte0.json 0/4` (0/4 a 3/4 ao mesmo tempo, com `OMP_THREAD_LIMIT=1`; retoma de onde parou).
+2. O mesmo com `--prototipo` para os prints das questões sem o campo `print` (`public/conteudo/<m>/prints`; chave `<m>/prints/<id>.webp`, que o `converte.py` também aplica).
+3. Conferir as faixas que serão cortadas (nenhuma linha do enunciado) e juntar: `python3 app/scripts/numero-print/cabecalho.py app <mapa> --junta <mapa> parte0.json parte1.json …`.
+
+Resultado: 20.117 prints no mapa (11.595 cortes e 8.522 tampas); tarjas vazias caíram de 1.366 para 109. Conferidas a olho as 4.865 faixas novas. Continuam aparecendo, por não serem o número da questão no topo: instrução ("responda às questões 29 e 30"), número no meio de print de texto compartilhado e a UERJ.

@@ -3,7 +3,7 @@ import { faixasDeAnos } from '../logica/anos';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useMemo } from 'react';
 import { useTodasMaterias } from '../dados/conteudo';
-import { CATALOGO, PROVAS_EM_PREPARO, REGIOES, campoLegivel, escolasComQuestoes, provaPorId } from '../dados/provas';
+import { CATALOGO, PROVAS_EM_PREPARO, REGIOES, campoLegivel, duracaoEscrita, escolasComQuestoes, provaPorId } from '../dados/provas';
 import { useIndiceProvas } from '../dados/provasCompletas';
 import { atualiza, useEstado } from '../estado/loja';
 import { norm } from '../logica/correcao';
@@ -69,7 +69,7 @@ export function Provas() {
                 <small>{p.instituicao}</small>
                 <small className="fraco">{[p.cidade, p.uf, p.banca && 'banca ' + p.banca].filter(Boolean).join(' · ')}</small>
                 <div className="cp-pe">
-                  <span className="etq">{p.rede === 'publica' ? 'Pública' : p.rede === 'privada' ? 'Privada' : 'Rede a verificar'}</span>
+                  {(p.rede === 'publica' || p.rede === 'privada') && <span className="etq">{p.rede === 'publica' ? 'Pública' : 'Privada'}</span>}
                   {anosSim.get(p.id)
                     ? <span className="etq num cp-anos" title="Anos disponíveis como simulado">{anosSim.get(p.id)}</span>
                     : <span className="etq">{nQ.get(p.id) ? `${nQ.get(p.id)} questões` : 'questões em preparação'}</span>}
@@ -101,7 +101,7 @@ export function ProvaDetalhe() {
   const linhas: [string, string | number | null | undefined][] = [
     ['Banca', p.banca], ['Rede', p.rede === 'publica' ? 'Pública' : p.rede === 'privada' ? 'Privada' : null],
     ['Ingresso', p.ingresso.map((x) => INGRESSO[x] || x).join(', ')], ['Fases', f?.fases], ['Questões objetivas', f?.questoes_objetivas],
-    ['Discursivas', typeof f?.discursivas === 'number' ? f.discursivas : f?.discursivas], ['Duração', f?.duracao_horas ? `${f.duracao_horas} h` : null], ['Dias de prova', f?.dias],
+    ['Discursivas', typeof f?.discursivas === 'number' ? f.discursivas : f?.discursivas], ['Duração', duracaoEscrita(f?.duracao_horas)], ['Dias de prova', f?.dias],
     ['Matérias', f?.materias?.join(', ')],
   ];
   return (

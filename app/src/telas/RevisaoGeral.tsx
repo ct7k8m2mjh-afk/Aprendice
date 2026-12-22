@@ -120,7 +120,7 @@ export function RevisaoGeralTela() {
         <div className="rg-capa-g">
           <div className="rg-capa-txt">
             <h1 id="rg-h1">Revisão geral{m === 'fs' ? ` de ${nome}` : ''}</h1>
-            <p className="rg-apoio">A matéria inteira em tópicos curtos, do mais simples ao mais complexo: o essencial, a pegadinha da banca e uma imagem por tópico.</p>
+            <p className="rg-apoio">A matéria inteira em tópicos curtos, do mais simples ao mais complexo: o essencial e a pegadinha da banca.</p>
             {n > 0 && <p className="tp-stat num"><b>{lidos}</b> de {n} {n === 1 ? 'tópico lido' : 'tópicos lidos'} · <b>{marcados}</b> {marcados === 1 ? 'marcado' : 'marcados'} para rever</p>}
           </div>
           {m === 'fs' && (
@@ -166,7 +166,8 @@ export function RevisaoGeralTela() {
               <div id="rg-lista">
                 {grupos.map((c) => (
                   <div key={c.capitulo} className="rg-cap">
-                    {c.capitulo && <h3 className="rg-cap-t">{c.capitulo}</h3>}
+                    {/* o travessão fica no fim da linha, nunca no começo da de baixo */}
+                    {c.capitulo && <h3 className="rg-cap-t">{c.capitulo.replace(/ ([–—]) /g, '\u00a0$1 ')}</h3>}
                     <ul className="rg-lista">
                       {c.topicos.map((t) => {
                         const v = g?.[t.id];

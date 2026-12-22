@@ -19,7 +19,7 @@ export interface ProvaCatalogo {
   ingresso: string[];
   formato: {
     fases?: number | null; questoes_objetivas?: number | null; discursivas?: string | number | null;
-    duracao_horas?: number | null; dias?: number | null; materias?: string[] | null; observacao?: string | null;
+    duracao_horas?: number | string | null; dias?: number | null; materias?: string[] | null; observacao?: string | null;
   } | null;
   site: string | null;
   provas_anteriores: string | null;
@@ -30,6 +30,14 @@ export interface ProvaCatalogo {
 
 /** O ENEM tem um nome só no site inteiro, "ENEM" (banca e sigla "Inep", como nas questões e nos simulados; revisão de 20/11/2026, casca N13; 21/11, casca N6)
  *  (revisão de 19/11/2026, casca 13). */
+/** Duração escrita como o aluno lê: 5 → "5 h", 4.5 → "4 h 30", "5,5 (1º dia) / 5 (2º dia)" → "5 h 30 (1º dia) e 5 h (2º dia)". */
+export function duracaoEscrita(v: number | string | null | undefined): string | null {
+  if (!v) return null;
+  const horas = (x: number) => { const m = Math.round(x * 60); return m % 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : `${m / 60} h`; };
+  if (typeof v === 'number') return horas(v);
+  return v.split(' / ').map((x) => x.replace(/^(\d+(?:[.,]\d+)?)(?=\s|$)/, (n) => horas(Number(n.replace(',', '.'))))).join(' e ');
+}
+
 export const CATALOGO: ProvaCatalogo[] = (catalogoBruto as { provas: ProvaCatalogo[] }).provas
   .map((p) => (p.id === 'enem' ? { ...p, prova: 'ENEM', sigla: 'Inep', banca: 'Inep' } : p));
 /** Regiões de prática (pedido do dono, 09/11/2026): São Paulo separado do Sudeste. Ids e regras em logica/regiao.ts. */

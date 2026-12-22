@@ -122,6 +122,7 @@
 /* ===================== PALETA sobre as peças da tela de questão (sistema.css) =====================
    Barra de progresso na cor principal; seleção e abas nos tons de texto e de fundo suave da paleta. */
 .q-barq .p i { background: var(--p); }
+[data-theme='dark'] .q-barq .p i { background: var(--c); }
 .q-abas button[aria-selected='true']::after { background: var(--t); }
 .q-bolhas .alt.sel { border-color: var(--t-texto); background: var(--s); color: var(--t-texto); box-shadow: 0 0 0 3px color-mix(in srgb, var(--p) 16%, transparent); }
 /* depois de responder, a letra marcada fica verde (certa) ou vermelha (errada), com o sinal no canto como no protótipo
@@ -141,9 +142,10 @@
 
 /* ===================== guia sobre as peças de layout novas (revisão do comando 18) =====================
    tela do tema e capa dos flashcards, títulos de seção das folhas, faixa compacta e grupos dos simulados */
-.tp-capa h1 { font-family: var(--fonte); font-weight: 700; font-size: var(--fs-tela); line-height: 1.15; letter-spacing: -0.02em; }
+/* títulos de tela e de bloco em Inter Tight (dono, 02/12/2026): aqui ainda estavam na letra da interface (22/12/2026) */
+.tp-capa h1 { font-family: var(--titulo); font-weight: 800; font-size: var(--fs-tela); line-height: 1.15; letter-spacing: -0.022em; }
 .btn.tp-comecar { font-family: var(--fonte); font-weight: 600; font-size: var(--fs-botao); line-height: 1; }
-.tp-h, .sim-grupo-cab h2 { font-family: var(--fonte); font-weight: 700; font-size: var(--fs-secao); line-height: 1.2; }
+.tp-h, .sim-grupo-cab h2 { font-family: var(--titulo); font-weight: 700; font-size: var(--fs-secao); line-height: 1.2; }
 .tp-enc .t b, .faixa-temas.compacta .ft-nome { font-family: var(--fonte); font-weight: 600; font-size: var(--fs-tema); line-height: 1.3; }
 /* informação secundária das peças novas (flashcards, simulados, contadores da capa do treino) */
 .fc-tecla, .fc-faixa-nm span, .fl-tema .t small, .sim-txt > span, .sim-grupo-cab p, .tg-n > small {
@@ -213,11 +215,26 @@ ul.caderno li:not(.texto) .frac:not(:is(sup, sub, .frac) .frac) > .frac-d { box-
    uma pauta vazia no meio da frase; a linha continua sentada na pauta */
 ul.caderno li.texto .frac:not(:is(sup, sub, .frac) .frac) { font-size: .78em; line-height: 1.02; vertical-align: middle; margin-block: -.6em; }
 ul.caderno li.texto .fm-raiz-v { padding-top: 0; }
+/* varredura de 22/12/2026: a frase com fórmula à mão no meio (Física) e a lista em prosa (História, Inglês, Geografia, Filosofia)
+   não tinham pauta, e a prosa saía em tinta preta; a linha com fração ocupa duas pautas, para o expoente de uma não
+   encostar no denominador da outra */
+ul.caderno > li.texto.com-fm, ul.caderno > li.texto .fm-prosa .fm-linha { position: relative; --pb: var(--cad-b); --plh: var(--tx-lh); }
+ul.caderno > li.texto.com-fm::after, ul.caderno > li.texto .fm-prosa .fm-linha::after { content: ''; position: absolute; z-index: -1; inset: 0 -16px 0 -34px; pointer-events: none;
+  background-image: linear-gradient(transparent var(--pb), color-mix(in srgb, var(--cad-tinta) 14%, transparent) var(--pb),
+    color-mix(in srgb, var(--cad-tinta) 14%, transparent) calc(var(--pb) + 1px), transparent calc(var(--pb) + 1px));
+  background-size: 100% var(--plh); background-repeat: repeat; }
+ul.caderno > li.texto.com-fm { padding: 0; margin: 5px 0 7px; }
+ul.caderno > li.texto.com-fm:has(.fm .frac) { line-height: calc(2 * var(--tx-lh)); --pb: calc(var(--tx-lh) + var(--fs-texto) * .40); --plh: calc(2 * var(--tx-lh)); }
+ul.caderno > li.texto .fm-prosa { display: block; color: var(--cad-tinta); line-height: var(--tx-lh); }
+ul.caderno > li.texto .fm-prosa .fm-linha { padding: 0; }
 
 /* ===================== conta dentro de texto e de título (dono, 27/11/2026, opção B) =====================
    "Precisa diferenciar o formato da escrita quando provém de fórmulas do texto anterior ou a seguir." A conta vem marcada
    (.mt, ui/Fracao.tsx: comContasMarcadas) na letra à mão do caderno, na tinta do caderno, e não quebra no meio. */
-.mt { white-space: nowrap; font-family: var(--mao); font-weight: 600; font-size: 1.3em; line-height: 0; letter-spacing: 0; color: var(--cad-tinta); padding: 0 .06em; }
+.mt { white-space: nowrap; font-family: var(--mao); font-weight: 600; font-size: 1.3em; line-height: 0; letter-spacing: 0; color: var(--cad-tinta); padding: 0 .12em 0 .06em; }
+/* conta comprida ("4 · 25 000 000 cm = 100 000 000 cm = 1 000 km") pode passar para a linha de baixo, só nos espaços (22/12/2026) */
+.mt-longa { white-space: normal; line-height: 1.15; }
+.mt .frac { font-size: .82em; }
 
 /* ===================== índice e expoente claramente menores que a letra (dono, 27/11/2026) =====================
    "O caractere que será substituído por algum valor deve ser maior que o caractere que é usado embaixo dele como sigla."

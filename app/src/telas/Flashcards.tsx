@@ -113,7 +113,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
           <div className="fl-capa-g">
             <div className="fl-capa-txt">
               <h1 id="fl-tit">Flashcards</h1>
-              <p>Pergunta curta, no estilo das questões discursivas, com resposta de uma palavra. Você escreve e o site corrige na hora: acento ou letra trocada contam como certo, com aviso.</p>
+              <p>Pergunta curta, no estilo das questões discursivas, com resposta de uma palavra. Você escreve e o site corrige na hora: acento faltando ou letra trocada contam como certos, com aviso.</p>
             </div>
             <div className="fl-resumo" aria-label="Seus cartões">
               <div className="ven"><b className="num">{venc}</b><span>para revisar hoje</span></div>
