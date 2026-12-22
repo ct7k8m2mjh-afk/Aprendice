@@ -775,9 +775,9 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-22 | cederj-2026-1 | 31 | P245cbf2d | 490x186 | 490x200 | alto: a primeira linha estava cortada, completada pelo PDF |
 | 2026-12-22 | cmmg-2026-2 | 9 | Pba03e219 | 1000x689 | 1000x705 | pé: a última linha estava cortada, completada pelo PDF |
 | 2026-12-22 | cmmg-2026-2 | 29 | Pc1ec65ff | 1000x433 | 1000x449 | pé: a última linha estava cortada, completada pelo PDF |
-| 2026-12-22 | cmmg-2026-2 | 49 | P2d900e47 | 1000x743 | 1000x763 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | cmmg-2026-2 | 49 | P2d900e47 | 1000x743 | 1000x766 | pé: a última linha estava cortada, completada pelo PDF |
 | 2026-12-22 | cmmg-2026-2 | 55 | Pecbe827d | 1000x1473 | 1000x1488 | pé: a última linha estava cortada, completada pelo PDF |
-| 2026-12-22 | einstein-2021 | 16 | Pe1042862 | 548x827 | 548x840 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | einstein-2021 | 16 | Pe1042862 | 548x827 | 548x843 | pé: a última linha estava cortada, completada pelo PDF |
 | 2026-12-22 | enem-2024 | 14 | P9c348b45 | 583x825 | 551x836 | pé: a última linha estava cortada, completada pelo PDF |
 | 2026-12-22 | enem-2024 | 33 | P9ee8e6eb | 527x616 | 527x627 | pé: a última linha estava cortada, completada pelo PDF |
 | 2026-12-22 | enem-2024 | 36 | P9c0bfb8d | 1000x659 | 944x670 | pé: a última linha estava cortada, completada pelo PDF |
@@ -803,7 +803,7 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-22 | ita-2025 | 42 | Pc231b72c | 1000x510 | 1000x1627 | texto de apoio do print da q40 + print da questão |
 | 2026-12-22 | ita-2025 | 44 | P7f2ab61d | 1000x398 | 1000x1150 | texto de apoio do print da q43 + print da questão |
 | 2026-12-22 | mackenzie-2026-1 | 29 | Pc0d88f5d | 1000x605 | 1000x615 | pé: a última linha estava cortada, completada pelo PDF |
-| 2026-12-22 | mackenzie-2026-2 | 2 | P08ca5187 | 1000x2238 | 1000x2248 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | mackenzie-2026-2 | 2 | P08ca5187 | 1000x2238 | 1000x2250 | pé: a última linha estava cortada, completada pelo PDF |
 | 2026-12-22 | mackenzie-2026-2 | 15 | Pd94452f6 | 1000x307 | 1000x318 | pé: a última linha estava cortada, completada pelo PDF |
 | 2026-12-22 | mackenzie-2027-1 | 11 | P0d3347d3 | 1000x433 | 1000x1440 | texto de apoio do print de outra questão do mesmo texto + print da questão |
 | 2026-12-22 | mackenzie-2027-1 | 49 | P17558d33 | 1000x1442 | 1000x1452 | pé: a última linha estava cortada, completada pelo PDF |
@@ -833,7 +833,7 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-22 | udesc-2020-1 | 35 | Pe5b4512d | 993x496 | 993x1567 | texto de apoio do print de outra questão do mesmo texto + print da questão |
 | 2026-12-22 | udesc-2020-1 | 45 | P71f75092 | 998x1380 | 998x1394 | pé: a última linha estava cortada, completada pelo PDF |
 | 2026-12-22 | udesc-2020-1 | 95 | Pdbbe4704 | 993x466 | 993x478 | pé: a última linha estava cortada, completada pelo PDF |
-| 2026-12-22 | udesc-2023-2 | 36 | P0ed25cb6 | 993x450 | 993x462 | pé: a última linha estava cortada, completada pelo PDF |
+| 2026-12-22 | udesc-2023-2 | 36 | P0ed25cb6 | 993x450 | 998x1349 | texto de apoio do print da q34 + print da questão (última linha completada pelo PDF) |
 | 2026-12-22 | udesc-2023-2 | 38 | P6590c34a | 993x645 | 998x1100 | texto de apoio do print da q37 + print da questão |
 | 2026-12-22 | udesc-2024-1 | 64 | P621070f0 | 1000x1944 | 1000x565 | pé: saiu o formulário de Física |
 | 2026-12-22 | udesc-2024-1 | 78 | P6a029805 | 986x1546 | 986x488 | pé: saiu a tabela periódica e o título da prova seguinte |
