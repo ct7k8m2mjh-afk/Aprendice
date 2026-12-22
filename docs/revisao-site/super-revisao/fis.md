@@ -133,6 +133,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - PRINT P6388b9ba (UFSM 2024 q20, F03.1): a figura das prateleiras foi cortada em duas metades e empilhada (P3 e P2 em cima,
   P1 e o piso embaixo). As q17 e q18 (Pf53c5ee1, F04.2) têm o mesmo defeito, conferido; a
   q19 usa a mesma figura. Recortar de novo na largura toda.
+- DADO, F05.1: alternativas com sujeira de extração (o print está certo): P14c3bce4 ("0,018 42"), P9ba4fbd1 ("820000 04"),
+  Pe5c9b7f8 (texto do gráfico na D); expoente perdido em P2d7a0e01, P2c8cee73, Pe0952415 e P83c5ec22.
 - DADO, F03.4 e F03.5: texto extraído com alternativas embaralhadas ou vazias, com o print certo: P11abcab4, Pffb58cfd,
   P41dcc9b8, P206d268e, Pf07d2d68, Pa7bc9d31, P6756e1cf, Pf7419061 e Pc861023e (esta com uma alternativa de outra questão).
 - DADO, F04.1 (o print está certo): P3c97ee28 (PUC-Rio 2020) perdeu o sinal da A (é −30); Pc77cdf2e (UFT 2023) perdeu o sinal das
