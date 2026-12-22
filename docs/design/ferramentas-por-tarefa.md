@@ -6,7 +6,13 @@ Regra do dono: "precisa ser usado os dois [Chrome DevTools e Nano Banana]. Faça
 - o plugin (`.claude/skills/nano-banana-2/`, API do Gemini);
 - o conector Higgsfield (modelo `nano_banana_2`).
 
-Em 21/12/2026 a API do Gemini recusava gerar imagens por um problema de cobrança na conta do Google (erro 403), e por isso o dono liberou o Higgsfield. No mesmo dia a conta do Google voltou e o dono mandou trocar para ela ("Troca para o Google"). O caminho preferido é o plugin; o Higgsfield continua permitido.
+Em 21/12/2026 a API do Gemini recusava gerar imagens por um problema de cobrança na conta do Google (erro 403), e por isso o dono liberou o Higgsfield. No mesmo dia a conta do Google voltou e o dono mandou trocar para ela ("Troca para o Google"). O caminho preferido é o plugin; o Higgsfield continua permitido. Em 22/12/2026 o plugin parou de novo, agora por falta de crédito pré-pago na conta do Google (erro 402): até ele recarregar, só o Higgsfield gera.
+
+**Gastar pouco ao gerar (dono, 22/12/2026):** "não dá para ficar gastando créditos refazendo coisas mínimas". Em lote:
+1. Primeiro, reaproveitar desenho que já existe e serve.
+2. Testar 4 ou 5 imagens bem diferentes entre si, com gente, com objeto e com cena larga, e só depois mandar o resto. O que falhar no teste falharia no lote inteiro.
+3. Escrever no pedido o que mais deu errado até aqui: rosto com olhos, nariz e boca (a frase "sem rosto nas coisas" apagou o rosto das pessoas); margem larga nos quatro lados; formato quadrado, com as partes uma em cima da outra em vez de lado a lado; fundo liso, sem moldura, céu ou painel; a cor do fundo proibida em roupa e objeto.
+4. Defeito pequeno (cor de uma peça, linha a mais, posição das partes) se acerta por programa, sem gerar de novo. Gerar outra vez só quando a cena está errada.
 
 Antes de cada tarefa visual, a sessão escolhe a ferramenta por esta tabela e diz em uma linha qual usou e por quê. Na dúvida, testa duas e fica com a que respeita melhor a identidade (cores, fontes, A do logo, giz lima). Base: testes com arquivos reais em 13/12/2026 (página "Ferramentas de design").
 
