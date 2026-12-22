@@ -77,6 +77,10 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   explica a leitura da banca.
 
 ## Texto da questão para a coordenação (DADO)
+- **PRINT ENTREGA A RESPOSTA** P98c3728a (Acafe 2026 inverno q29, F03.2): a alternativa B, a certa, está em negrito e com
+  os traços de fração em vermelho (o recorte veio da prova comentada). Recortar do caderno comum, sem comentário. Busca
+  por vermelho nos prints das 12 provas da Acafe: só esta (negrito sem vermelho não foi procurado).
+- PRINT P60369b64 (UFT 2022/2 q55, F03.2): a figura D está cortada embaixo (falta o chão); dá para resolver.
 - PRINT P5a880439 (Fatec 2022/2 q17, F03.1): os quadrinhos estão cortados na metade direita da página; a pergunta é
   justamente sobre o segundo quadrinho (dá para ver o foguete, mas não o título inteiro). Conferir também a q16, que usa
   o mesmo texto-base. Recortar de novo na largura toda da página.
