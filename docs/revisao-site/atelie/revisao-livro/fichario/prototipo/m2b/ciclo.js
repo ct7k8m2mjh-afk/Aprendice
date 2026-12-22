@@ -39,6 +39,11 @@
 //   "ponto espelho" no ponto e "α (ângulo espelho)" na leitura, sem a linha entre P e o espelho;
 // - R49: mais de uma volta é desenhada em espiral (cada volta um pouco maior); R55: na folha do exemplo da relação
 //   fundamental, a leitura não mostra os graus e os catetos mostram o tamanho sem sinal (0,80 e 0,60).
+// Rodada 5 (revisor/AJUSTE-RELATORIO-4.md e a 3.ª rodada do teste com alunos):
+// - M1: com a leitura ao lado, o ponto espelho se chama "espelho" e fica a 24px da leitura, no mínimo; M2: o θ volta a aparecer
+//   (até 30px do arquinho quando não há lugar mais perto); M3: na figura pequena com quadrantes, "cos" longe de "A";
+// - a leitura na ordem da tabela: sen, cos, tg; o "P" também nos notáveis (o fio de chamada sob ele some); a cena da relação
+//   fundamental não mostra os graus em nenhuma folha; "L" colado no arco e "r" no raio (na figura pequena, só "r").
 // Os rótulos novos sentam numa linha da pauta e só aparecem onde não encostam em nada (traço, ponto, outro rótulo); a
 // leitura embaixo da figura reserva as linhas da mais comprida entre os ângulos da cena, para a folha não pular.
 (function () {
@@ -123,7 +128,7 @@
     // ângulos notáveis. Cada nome fica numa linha da pauta, ao lado do próprio ponto, fora do círculo, sem encostar em outro
     // ponto nem em outro rótulo. Figura grande (n ≥ 4): os 16. Média (n = 3): os eixos e o 1.º quadrante, numa coluna com
     // fio de chamada (não cabem três linhas junto aos pontos de 30°, 45° e 60°). Pequena (n = 2): só os eixos.
-    const gNot = mk('g', { class: 'c-not' }, svg);
+    const gNot = mk('g', { class: 'c-not' }, svg), chamas = [], chamEl = [];
     const ponto = (a) => [C + R * Math.cos(rad(a)), CY - R * Math.sin(rad(a))];
     // R38: só os pontos que a parada 7 ensina (30°, 45°, 60° e os dos eixos); os outros quadrantes ficam sem bolinha
     const PONTOS_NOT = [0, 30, 45, 60, 90, 180, 270];
@@ -140,11 +145,11 @@
       fixo(0, n + 1, C + meia(Y(n + 1)) + 7, 'start'); fixo(180, n + 1, C - meia(Y(n + 1)) - 7, 'end');
       if (n === 3) {
         // coluna à direita: 60°, 45° e 30° nas três linhas de cima, cada um ligado ao seu ponto por um fio fino
-        const xc = C + R + 12;
+        const xc = C + R + 12; // os fios entram em chamas (o "P" não encosta neles)
         [[60, 0], [45, 1], [30, 2]].forEach(([a, j]) => {
-          const [px, py] = ponto(a), w = larg(a + '°'); tx(xc, Y(j), a + '°', 'c-n', 'start', gNot); reg(j, xc, xc + w);
+          const [px, py] = ponto(a), w = larg(a + '°'), tN = tx(xc, Y(j), a + '°', 'c-n', 'start', gNot); reg(j, xc, xc + w);
           const ux = Math.cos(rad(a)), uy = -Math.sin(rad(a));
-          mk('path', { class: 'c-cham', d: `M${(px + ux * 5).toFixed(1)} ${(py + uy * 5).toFixed(1)}L${xc - 4} ${Y(j) - 5}` }, gNot);
+          const fio = mk('path', { class: 'c-cham', d: `M${(px + ux * 5).toFixed(1)} ${(py + uy * 5).toFixed(1)}L${xc - 4} ${Y(j) - 5}` }, gNot); chamas.push([px + ux * 5, py + uy * 5, xc - 4, Y(j) - 5]); chamEl.push([fio, tN]);
         });
       } else if (n >= 4) {
         const caixa = (a, j) => { // onde o nome de a fica na linha j (ou null)
@@ -174,6 +179,9 @@
         });
       }
     }
+    // rodada 5: a cena dos notáveis também tem o "P" (a dica manda arrastar o ponto P); ele não encosta nos nomes dos ângulos
+    for (const t of gNot.querySelectorAll('text')) { const w = larg(t.textContent), x = +t.getAttribute('x'), anc = t.getAttribute('text-anchor') || 'start', j = Math.round((+t.getAttribute('y') - BASE) / PA);
+      fixos.push({ e: t, g: gNot, bx: cxFixa(x, j, w, anc) }); }
     // um nome de ângulo ou de quadrante que fica sob o ponto P (ao arrastar) esmaece, em vez de ficar coberto pela metade (B15)
     const rotAng = [...gNot.querySelectorAll('text'), ...qRot, ...gPontas.querySelectorAll('text'), ...gXY.querySelectorAll('text')], cxRot = new Map();
     const caixaRot = (t) => { if (t.classList.contains('c-mutavel')) { try { const bb = t.getBBox(); return bb && bb.width ? bb : null; } catch (_) { return null; } } if (cxRot.has(t)) return cxRot.get(t); let bb = null; try { bb = t.getBBox(); } catch (_) {} if (bb && bb.width) { cxRot.set(t, bb); return bb; } return null; };
@@ -190,7 +198,7 @@
     // rótulos novos que andam com o ponto (L24, L41): nomes dos catetos, θ, α e "espelho"
     // rodada 4: "y" na barra do eixo vertical (R29), "1 raio" (R10), "L" e "r" (R12)
     const tY2 = tx(0, 0, 'y', 'c-n c-cat c-cat-sen'), t1r = tx(0, 0, '1 raio', 'c-n c-r1'), tL = tx(0, 0, 'L', 'c-n c-L'), tRr = tx(0, 0, 'r', 'c-n');
-    const tCatH = tx(0, 0, 'x', 'c-n c-cat c-cat-cos', 'middle'), tCatV = tx(0, 0, 'y', 'c-n c-cat c-cat-sen'), tTh = tx(0, 0, 'θ', 'c-n c-gr'), tAl = tx(0, 0, 'α', 'c-n c-gr'), tEsp = tx(0, 0, 'ponto espelho', 'c-n');
+    const tCatH = tx(0, 0, 'x', 'c-n c-cat c-cat-cos', 'middle'), tCatV = tx(0, 0, 'y', 'c-n c-cat c-cat-sen'), tTh = tx(0, 0, 'θ', 'c-n c-gr'), tAl = tx(0, 0, 'α', 'c-n c-gr'), tEsp = tx(0, 0, lado ? 'espelho' : 'ponto espelho', 'c-n'), nomeEsp = lado ? 'espelho' : 'ponto espelho';
     const wMemo = {}, wDe = (t, cl) => (wMemo[t + '|' + (cl || '')] ??= larg(t, cl));
     const wTx = { 'x': larg('x'), 'y': larg('y'), 'ponto espelho': larg('ponto espelho'), '1 raio': larg('1 raio', 'c-n c-r1'), 'L': larg('L', 'c-n c-L'), 'cos': larg('cos'), 'sen': larg('sen'), 'θ': larg('θ', 'c-n c-gr'), 'α': larg('α', 'c-n c-gr'), 'espelho': larg('espelho'), 'P': larg('P', 'c-rp'), '1': larg('1', 'c-um') };
     // leituras: linhas de texto da folha
@@ -225,9 +233,10 @@
       return true;
     }
     // a caixa de um rótulo; θ e α (15px) sobem e descem um pouco mais que os de 13px
-    const caixaTxt = (x, j, w, anc, alto) => { const bx = cxFixa(x, j, w, anc); if (alto) { bx.y0 -= 3; bx.y1 += 2; } return bx; };
+    // rodada 5: "r" (letra sem haste) ocupa só a parte de baixo da linha: a caixa dele começa 4px mais abaixo
+    const caixaTxt = (x, j, w, anc, alto, semHaste) => { const bx = cxFixa(x, j, w, anc); if (alto) { bx.y0 -= 3; bx.y1 += 2; } if (semHaste) bx.y0 += 4; return bx; };
     // põe o rótulo t na primeira posição livre da lista [x, j, anc]; sem lugar, ele some
-    function poe(t, w, posicoes, alto) { for (const [x, j, anc] of posicoes) { if (j < 0 || j > 2 * n) continue; const bx = caixaTxt(x, j, w, anc, alto); if (!livreAqui(bx)) continue;
+    function poe(t, w, posicoes, alto, semHaste) { for (const [x, j, anc] of posicoes) { if (j < 0 || j > 2 * n) continue; const bx = caixaTxt(x, j, w, anc, alto, semHaste); if (!livreAqui(bx)) continue;
         t.setAttribute('x', x); t.setAttribute('y', Y(j)); t.setAttribute('text-anchor', anc); t.style.display = ''; cena0.caixas.push(bx); return true; }
       t.style.display = 'none'; return false; }
     // rótulo dentro de um ângulo (setor de a1 a a2, em graus, a1 < a2), fora do raio rMin, nas linhas js: procura ao longo da linha,
@@ -249,7 +258,7 @@
       // (a linha de baixo tem o 0°) e na figura pequena com os nomes dos quadrantes, ele fica no eixo e o "cos" vai mais longe
       const aEmbaixo = f.eixos && !f.not && !(f.quad && n <= 2), xA = aEmbaixo ? C + R + 6 : C + R + 9, jA = aEmbaixo ? n + 1 : n;
       tA.setAttribute('x', xA); tA.setAttribute('y', Y(jA));
-      { const xc = f.not ? C + R + 9 + wA.A + 26 : C + R + 30; tCos.setAttribute('x', xc); const kc = fixos.find((o) => o.e === tCos); if (kc) kc.bx = cxFixa(xc, n, wTx.cos, 'start'); }
+      { const xc = f.not || (f.quad && n <= 2) ? C + R + 9 + wA.A + 26 : C + R + 30; tCos.setAttribute('x', xc); const kc = fixos.find((o) => o.e === tCos); if (kc) kc.bx = cxFixa(xc, n, wTx.cos, 'start'); }
       { const xs = f.not ? C + 18 : C + 8; tSen.setAttribute('x', xs); const ks = fixos.find((o) => o.e === tSen); if (ks) ks.bx = cxFixa(xs, 0, wTx.sen, 'start'); }
       sh(gXY, f.xy);
       { const k = fixos.find((o) => o.e === tA); const bx = cxFixa(xA, jA, wA[f.rotA || 'A'], 'start'); if (k) k.bx = bx; else fixos.push({ e: tA, bx }); }
@@ -258,25 +267,30 @@
       // nome de um quadrante quando os nomes estão à vista: das linhas permitidas, fica a que deixa o "P" mais perto do ponto.
       // Também não encosta num rótulo fixo à vista (as pontas dos eixos, "A(1, 0)")
       { const cima = s >= 0, j0 = Math.round(((cima ? y - 11 : y + 22) - BASE) / PA);
-        const pos = (j, d0) => { let d = d0; if (j === 0 && d > 0 && x - C < 46) d = -1; if (j === 0 && d < 0 && C - x < 12) d = -1;
+        const pos = (j, d0, livre) => { let d = d0; if (!livre && j === 0 && d > 0 && x - C < 46) d = -1; if (!livre && j === 0 && d < 0 && C - x < 12) d = -1;
           const yb = Y(j), fora = C + d * (meia(yb) + 8); let xr = x + d * 13; xr = d > 0 ? Math.max(xr, fora) : Math.min(xr, fora);
           return { j, d, xr, dist: Math.hypot(xr + d * 5 - x, yb - 6 - y) }; };
-        const bate = (p) => { const bx = cxFixa(p.xr, p.j, wTx.P, p.d > 0 ? 'start' : 'end'); return fixos.some((fx) => fx.e.style.display !== 'none' && (!fx.g || fx.g.style.display !== 'none') && sobrepoe(bx, fx.bx, 2)); };
+        const bate = (p) => { const bx = cxFixa(p.xr, p.j, wTx.P, p.d > 0 ? 'start' : 'end'); return fixos.some((fx) => fx.e.style.display !== 'none' && (!fx.g || fx.g.style.display !== 'none') && sobrepoe(bx, fx.bx, 2)) || (f.not && chamas.some((sg) => segCruza(bx, sg, 2))); };
         let melhor = null;
         for (let j = j0 - 2; j <= j0 + 2; j++) {
           if (j < 0 || j > 2 * n) continue; const d0 = c >= 0 ? 1 : -1;
-          if (j === n && d0 > 0) continue; if (j === n && f.not) continue; if (f.quad && (j === 1 || j === 2 * n - 1)) continue;
-          const p = pos(j, d0); if (j === n && Math.abs(s) > .5) continue; if (bate(p)) continue;
-          if (!melhor || p.dist < melhor.dist - .01) melhor = p;
+          if (j === n && d0 > 0) continue; if (f.quad && (j === 1 || j === 2 * n - 1)) continue;
+          if (j === n && Math.abs(s) > .5) continue;
+          // rodada 5: na linha de cima, o "P" também pode ficar do lado do ponto, se não encostar em nada (nos notáveis, o "sen" fica
+          // mais longe e deixa lugar)
+          for (const p of j === 0 && f.not ? [pos(j, d0), pos(j, d0, true)] : [pos(j, d0)]) { if (bate(p)) continue; if (!melhor || p.dist < melhor.dist - .01) melhor = p; }
         }
         if (!melhor) melhor = pos(Math.max(0, Math.min(2 * n, j0 === n ? (cima ? n - 1 : n + 1) : j0)), c >= 0 ? 1 : -1);
-        rotP.setAttribute('x', melhor.xr); rotP.setAttribute('y', Y(melhor.j)); rotP.setAttribute('text-anchor', melhor.d > 0 ? 'start' : 'end'); rotP.style.display = f.not ? 'none' : '';
-        if (!f.not) cena0.caixas.push(cxFixa(melhor.xr, melhor.j, wTx.P, melhor.d > 0 ? 'start' : 'end')); }
+        rotP.setAttribute('x', melhor.xr); rotP.setAttribute('y', Y(melhor.j)); rotP.setAttribute('text-anchor', melhor.d > 0 ? 'start' : 'end'); rotP.style.display = '';
+        cena0.caixas.push(cxFixa(melhor.xr, melhor.j, wTx.P, melhor.d > 0 ? 'start' : 'end')); }
       // um nome que fica sob o ponto P, ou sob o "P" quando ele não acha outra linha (pontas dos eixos na figura pequena), esmaece
-      { const m0 = rP + 2, cxP = cena0.caixas[0]; for (const t of rotAng) { const bb = caixaRot(t); t.classList.toggle('sob-p', !!bb && ((x + m0 > bb.x && x - m0 < bb.x + bb.width && y + m0 > bb.y && y - m0 < bb.y + bb.height)
+      // rodada 5: na figura média dos notáveis, sem lugar livre para o "P", o fio de chamada que fica sob ele some e o nome do
+      // fio esmaece (como um nome sob o ponto)
+      const fioSob = new Set(); if (f.not) chamEl.forEach(([fio, tN], k) => { const sob = !!cena0.caixas[0] && segCruza(cena0.caixas[0], chamas[k], 2); fio.classList.toggle('sob-p', sob); if (sob) fioSob.add(tN); });
+      { const m0 = rP + 2, cxP = cena0.caixas[0]; for (const t of rotAng) { const bb = caixaRot(t); t.classList.toggle('sob-p', fioSob.has(t) || !!bb && ((x + m0 > bb.x && x - m0 < bb.x + bb.width && y + m0 > bb.y && y - m0 < bb.y + bb.height)
         // R20: o sinal de um eixo (+ ou −) que fica sob o raio também esmaece
         || (t.parentNode === gXY && segCruza({ x0: bb.x, x1: bb.x + bb.width, y0: bb.y, y1: bb.y + bb.height }, [C, CY, x, y], 2))
-        || (!!cxP && t.parentNode === gPontas && cxP.x0 < bb.x + bb.width && cxP.x1 > bb.x && cxP.y0 < bb.y + bb.height && cxP.y1 > bb.y))); } }
+        || (!!cxP && (t.parentNode === gPontas || t.parentNode === gNot) && cxP.x0 < bb.x + bb.width && cxP.x1 > bb.x && cxP.y0 < bb.y + bb.height && cxP.y1 > bb.y))); } }
       raio.setAttribute('x1', C); raio.setAttribute('y1', CY); raio.setAttribute('x2', x); raio.setAttribute('y2', y); cena0.segs.push([C, CY, x, y]);
       // os eixos: nenhum rótulo novo atravessa um deles
       cena0.segs.push([C - R - 24, CY, C + R + 24, CY], [C, Y(0) - 15, C, CY + R + 11]);
@@ -333,11 +347,13 @@
         if (f.catXY && Math.abs(ang) > 0.5) { // θ dentro do ângulo, fora do arquinho e da seta
           const a1t = ang >= 0 ? 0 : Math.max(ang, -90), a2t = ang >= 0 ? Math.min(Math.abs(ang) >= 360 ? 90 : ang, 90) : 0, cimaT = ang >= 0;
           // B3: dentro do ângulo, junto do arquinho; senão logo depois da ponta da seta; sem lugar perto do arco, o θ não aparece
-          if (!poeNoSetor(tTh, wTx['θ'], a1t, a2t, rArco() + 7, cimaT ? [n - 1, n - 2, n - 3] : [n + 1, n + 2, n + 3], rArco() + 22)) {
+          // rodada 5 (M2): sem lugar a 22px nem depois da seta, ainda dentro do ângulo, a até 30px do arquinho
+          const jsT = cimaT ? [n - 1, n - 2, n - 3] : [n + 1, n + 2, n + 3];
+          if (!poeNoSetor(tTh, wTx['θ'], a1t, a2t, rArco() + 7, jsT, rArco() + 22)) {
             const sgT = ang < 0 ? -1 : 1, pos = [];
             for (const da of [16, 26, 36]) for (const rr of [rArco() + 8, rArco() + 16]) { const a = rad(ang + sgT * da), px = C + rr * Math.cos(a), py = CY - rr * Math.sin(a), j = Math.round((py + 5 - BASE) / PA);
               if (j !== n) pos.push([px, j, 'middle']); }
-            poe(tTh, wTx['θ'], pos, true); }
+            if (!poe(tTh, wTx['θ'], pos, true)) poeNoSetor(tTh, wTx['θ'], a1t, a2t, rArco() + 7, jsT, rArco() + 30); }
         } else sh(tTh, false);
         if (catOn) { // nomes dos catetos: o deitado embaixo (ou em cima) do meio dele; o em pé ao lado, dentro do triângulo se couber
           const nAbs = (v) => Math.abs(v).toFixed(2).replace('.', ','), tH = f.catCS ? (op.exemplo ? nAbs(c) : 'cos') : 'x', tV = f.catCS ? (op.exemplo ? nAbs(s) : 'sen') : 'y';
@@ -356,23 +372,35 @@
           js.sort((a, b) => Math.abs(Y(a) - 5 - (lo + hi) / 2) - Math.abs(Y(b) - 5 - (lo + hi) / 2)); const pos = []; for (const j of js) pos.push([C - 7, j, 'end'], [C + 7, j, 'start']); poe(tY2, wTx.y, pos);
         } else sh(tY2, false);
         // R10 e R12: o nome do raio (do centro até P) e do arco, perto do meio deles, numa linha da pauta
-        const noRaio = (t, w) => { const pos = [], nr = [-s, -c]; for (const D of [12, 18, 26]) for (const sd of [1, -1]) for (const k of [.5, .4, .6, .3, .7]) { const px = C + R * c * k + sd * D * nr[0], py = CY - R * s * k + sd * D * nr[1], j = Math.round((py + 5 - BASE) / PA); if (j === n) continue; pos.push([px, j, 'middle']); } return poe(t, w, pos); };
+        const noRaio = (t, w, semHaste) => { const pos = [], nr = [-s, -c]; for (const D of semHaste ? [7, 10, 12, 18] : [12, 18, 26]) for (const sd of [1, -1]) for (const k of [.5, .4, .6, .3, .7]) { const px = C + R * c * k + sd * D * nr[0], py = CY - R * s * k + sd * D * nr[1], j = Math.round((py + 5 - BASE) / PA); if (j === n) continue; pos.push([px, j, 'middle']); } return poe(t, w, pos, false, semHaste); };
         if (f.rad1 && !op.exemplo) noRaio(t1r, wTx['1 raio']); else sh(t1r, false);
-        if (f.compr && Math.abs(ang) >= 20) { const rTx = op.raioEx ? `r = ${op.raioEx.r} ${op.raioEx.un}` : 'r'; if (tRr.textContent !== rTx) tRr.textContent = rTx; noRaio(tRr, wDe(rTx));
-          const pos = []; for (const k of [.5, .4, .6, .3, .7]) for (const D of [12, 20]) { const a = rad(ang * k), px = C + (R + D) * Math.cos(a), py = CY - (R + D) * Math.sin(a), j = Math.round((py + 5 - BASE) / PA); if (j !== n) pos.push([px, j, Math.cos(a) >= 0 ? 'start' : 'end']); }
-          poe(tL, wTx.L, pos);
+        if (f.compr && Math.abs(ang) >= 20) {
+          // rodada 5 (B3 e alunos): o "L" fica colado no arco, do lado de fora, numa linha da pauta que o arco cruza (a mais perto do
+          // meio do arco); o nome do raio vem depois. Na figura pequena, sem lugar para "r = 6 cm", fica só "r"
+          const dentroArco = (aa) => (ang >= 0 ? aa <= ang + 1e-6 : aa >= 360 + ang - 1e-6), aM = ((ang / 2) % 360 + 360) % 360, pos = [];
+          for (let j = 0; j <= 2 * n; j++) { if (j === n) continue; const dy = CY - (Y(j) - 5); if (Math.abs(dy) >= R - 2) continue; const a0 = Math.asin(dy / R) * 180 / Math.PI;
+            for (const a of [a0, 180 - a0]) { const aa = ((a % 360) + 360) % 360; if (!dentroArco(aa)) continue; const d = Math.cos(rad(aa)) >= 0 ? 1 : -1, m = meia(Y(j));
+              for (const g of [6, 9, 13]) pos.push({ x: C + d * (m + g), j, anc: d > 0 ? 'start' : 'end', custo: Math.abs(aa - aM) + 2 * g }); } }
+          // perto do alto do arco (a linha de cima não corta o círculo): logo acima dele
+          if (dentroArco(90)) for (const g of [4, 8]) pos.push({ x: C + 8, j: Math.max(0, Math.round((CY - R - g - BASE) / PA)), anc: 'start', custo: Math.abs(90 - aM) + 20 + g });
+          pos.sort((p1, p2) => p1.custo - p2.custo); poe(tL, wTx.L, pos.map((q) => [q.x, q.j, q.anc]));
+          const rTx = op.raioEx ? `r = ${op.raioEx.r} ${op.raioEx.un}` : 'r'; if (tRr.textContent !== rTx) tRr.textContent = rTx;
+          if (!noRaio(tRr, wDe(rTx), rTx === 'r') && rTx !== 'r') { tRr.textContent = 'r'; noRaio(tRr, wDe('r'), true); }
         } else { sh(tRr, false); sh(tL, false); }
         if (comAl) { const cimaA = q === 1, js = cimaA ? [n - 1, n - 2] : [n + 1, n + 2];
           poeNoSetor(tAl, wTx['α'], a1, a2, rAl + 5, js);
         } else sh(tAl, false);
         if (comEsp) { // "espelho": ao lado do ponto espelho, fora do círculo, na linha mais perto dele
           const js = []; for (let j = 0; j <= 2 * n; j++) js.push(j); js.sort((a, b) => Math.abs(Y(a) - 5 - ey) - Math.abs(Y(b) - 5 - ey));
-          poe(tEsp, wTx['ponto espelho'], js.slice(0, 3).map((j) => [Math.max(ex + 12, C + meia(Y(j)) + 7), j, 'start']));
+          // rodada 5 (M1): com a leitura ao lado, o nome curto ("espelho"), e ele termina a 24px da leitura, no mínimo (não se lê
+          // "espelho cos = ½", com os valores do P)
+          const wE = wTx[nomeEsp], xMax = lado ? W - 14 - wE : Infinity;
+          poe(tEsp, wE, js.slice(0, 3).map((j) => [Math.max(ex + 12, C + meia(Y(j)) + 7), j, 'start']).filter(([x0]) => x0 <= xMax));
         } else sh(tEsp, false); }
       const g = Math.round(ang), e = exato(g), pi = emPi(g), gt = txtAng(ang), g360 = ((g % 360) + 360) % 360, num = (v) => (Math.abs(v) < 0.0005 ? 0 : v).toFixed(2).replace('.', ',').replace('-', '−');
       const sg = (v) => Math.abs(v) < 0.0005 ? '0' : v > 0 ? '+' : '−';
       // uma leitura por item; ao lado da figura pequena, as compridas quebram entre os dois pedaços (nunca dentro deles)
-      const hs = f.pit && op.exemplo ? [] : [`<span class="c-ang"><b class="nw">${gt.replace('\u2009', '<span class="mil">\u2009</span>')}°</b>${pi && !f.semRad ? `<span class="c-eq"> = </span>${fr(pi)} rad` : ''}</span>`];
+      const hs = f.pit ? [] : [`<span class="c-ang"><b class="nw">${gt.replace('\u2009', '<span class="mil">\u2009</span>')}°</b>${pi && !f.semRad ? `<span class="c-eq"> = </span>${fr(pi)} rad` : ''}</span>`];
       if (f.rad1 && !op.exemplo) hs.push(`<span>${nw('arco destacado = 1 raio')} ${nw(`= <b>1 rad</b> ${APROX} 57,3°`)}</span>`);
       if (f.compr) { const vr = rad(Math.abs(ang)), piA = Number.isInteger(ang) && g !== 0 ? emPi(Math.abs(g)) : null, un = Math.abs(vr - 1) < 0.005 ? 'raio' : 'raios';
         // L19: com π exato, a fração de π junto do decimal
@@ -389,7 +417,7 @@
       const val = (v, ex0) => (ex0 ? fr(ex0) : num(v) + (f.pit && quinto(v) ? `<span class="c-eq2"> = </span>${fr(quinto(v))}` : ''));
       const lCos = f.sinal ? `<span class="c-cos">cos <b>(${sg(c)})</b></span>` : `<span class="c-cos">cos = <b>${val(c, e && e[0])}</b></span>`,
         lSen = f.sinal ? `<span class="c-sen">sen <b>(${sg(s)})</b></span>` : `<span class="c-sen">sen = <b>${val(s, e && e[1])}</b></span>`;
-      if (f.vals) { if (lado) hs.splice(1, 0, `<span class="c-cs">${lCos} ${lSen}</span>`); else hs.push(lCos, lSen); }
+      if (f.vals) { if (lado) hs.splice(1, 0, `<span class="c-cs">${lSen} ${lCos}</span>`); else hs.push(lSen, lCos); }
       if (f.sinal) hs.push(`<span>tg: <b>${Math.abs(c) < 0.0005 ? 'não existe' : sg(s / c)}</b></span>`);
       if (f.pit) hs.push(`<span>${nw('sen² + cos²')} ${nw(`= ${num(s * s)} + ${num(c * c)} = <b>1</b>`)}</span>`);
       leg.innerHTML = lado ? hs.map((h) => `<div class="l">${h}</div>`).join('') : hs.join('');
@@ -399,7 +427,7 @@
         for (const li of leg.children) { const r = li.getBoundingClientRect(); if (!r.height) continue; const j0 = Math.round((r.top - t0) / PA), j1 = j0 + Math.round(r.height / PA) - 1;
           if (j0 > n) break; if (j1 < n) continue;
           const pula = document.createElement('div'); pula.className = 'l c-pula'; pula.setAttribute('aria-hidden', 'true'); pula.style.minHeight = (n + 1 - j0) * PA + 'px'; leg.insertBefore(pula, li); break; } }
-      P.setAttribute('aria-valuemin', '0'); P.setAttribute('aria-valuemax', '360'); P.setAttribute('aria-valuenow', String(g360)); P.setAttribute('aria-valuetext', `${gt} graus, cosseno ${num(c)}, seno ${num(s)}`);
+      P.setAttribute('aria-valuemin', '0'); P.setAttribute('aria-valuemax', '360'); P.setAttribute('aria-valuenow', String(g360)); P.setAttribute('aria-valuetext', `${gt} graus, seno ${num(s)}, cosseno ${num(c)}`);
       ouv.forEach((fn) => fn({ graus: g, cos: c, sen: s, quadrante: noEixo ? 0 : q + 1, cena: cenaAt }));
     }
     // a leitura reserva as linhas da mais comprida entre os ângulos que a cena usa (o roteiro, os do exemplo e os notáveis, onde o

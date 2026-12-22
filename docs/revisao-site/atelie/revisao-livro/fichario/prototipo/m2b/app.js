@@ -27,6 +27,11 @@
 //   se a ficha encostaria nos botões; M5, R31 e B2: nenhuma conta parte no fim da linha (XP);
 // - os pré-requisitos de cada parada, na folha onde ela os usa (ANTES_DE, R35 e R53); o risco das contas do exemplo (R32);
 //   a parada 8 com 5 parágrafos; a dica da figura nas paradas 1 a 4 (R4). O que mudou: AJUSTE.md, "Rodada 4".
+// Rodada 5 (revisor/AJUSTE-RELATORIO-4.md, o texto final da lição e a 3.ª rodada do teste com alunos):
+// - M4: a parada 7 traz sempre "Dividir" (M01.1) e √a · √b (M01.2), na folha do texto (ANTES_OBRIG; se não couber, a explicação
+//   se divide em A e C); B7: a função e o ângulo ("cos 210°") não se partem; B8: "Escrever de novo" refaz o risco também no
+//   passo da vez; na folha do texto, o começo da explicação não anda (o crescimento pelo vazio vale só na folha do exemplo).
+//   O que mudou: AJUSTE.md, "Rodada 5".
 (() => {
   'use strict';
   const D = window.DADOS_REAIS, LI = window.LICAO, PA = 32;
@@ -87,12 +92,16 @@
   // por 6, no exemplo. Parada 7: a soma com denominador comum e √a · √b (racionalizar 1 sobre √3). Parada 10: Pitágoras e as
   // ternas (√16 = 4 e √25 = 5) na folha do texto, onde cabem; no exemplo, passar termos trocando o sinal (isolar cos² x) e,
   // se couber, dividir (seno por cosseno)
+  // rodada 5 (M4 e alunos): a parada 7 divide frações (1/2 dividido por √3/2) e racionaliza (1/√3 = √3/3): a caixa traz "Dividir"
+  // (M01.1) e √a · √b (M01.2), sempre, na folha do texto (ANTES_OBRIG). Se não couber junto do texto, a explicação se divide
+  // em folha A e folha C (corteDe)
+  const ANTES_OBRIG = new Set(['notaveis']);
   const ANTES_DE = {
     porque: { A: ['M10.1'] },
     radiano: { A: [['M08.3', [0]]], B: [['M01.1', [1]]] },
     arco: { B: [['M01.1', [1]]] },
     sencos: { A: ['M10.1'] },
-    notaveis: { A: [['M01.1', [0]], ['M01.2', [3]], { opc: true, e: 'M10.1' }] },
+    notaveis: { A: [['M01.1', [2]], ['M01.2', [3]]] },
     fundamental: { A: [['M09.1', [0, 2]]], B: [['M04.1', [1]], { opc: true, e: ['M01.1', [2], [0]] }] },
   };
 
@@ -139,11 +148,13 @@
   // "=", nunca depois (.xp.longa, ver arremata). Frações e raízes entram na conta como um caractere só, para serem achadas
   const XP = (() => {
     const N = '(?:\\d+(?:,\\d+)?(?:\u202F\\d{3})*(?:°|π)?|\\d*kπ|π)', V = '(?:[a-zA-Zθαπ](?![a-zA-Zà-úθα]))', FN = '(?:sen|cos|tg)²?',
-      AT = `[\\uE000-\\uE0FF]`, PAR = '\\((?:[^()\\uE100-\\uE1FF]){1,32}\\)²?', PAL = '(?:[a-zà-ú]+²)',
+      AT = `[\\uE000-\\uE0FF]`, PAR = '\\((?:[^()\\uE100-\\uE8FF]){1,32}\\)²?', PAL = '(?:[a-zà-ú]+²)',
       UN = '(?: (?:rad|cm|raios?))?',
       ATOM = `(?:−?(?:${FN} (?:${N}|${V}|${AT})|${PAR}|${AT}|${N}|${V}|${PAL})²?${UN})`,
       OP = ' (?:=|\\+|−|·|≈|≠|<|≤|>|≥) ';
     const EXPR = new RegExp(`(?:(?:e|ou) )?${ATOM}(?:${OP}${ATOM})+|−${AT}`, 'g');
+    // rodada 5 (B7): fora de uma conta, a função e o ângulo também ficam juntos ("cos 210°", "sen x")
+    const FNA = new RegExp(`(?<![a-zà-ú])${FN} (?:${N}|${V}|${AT})`, 'g');
     return (h) => {
       // frações e raízes (spans aninhados) viram um caractere só; as outras marcas viram barreiras
       const at = [], bar = []; let t = '';
@@ -154,10 +165,12 @@
           at.push(h.slice(i, j)); t += String.fromCharCode(0xE000 + at.length - 1); i = j; continue; }
         if (h[i] === '<') { const j = h.indexOf('>', i) + 1; bar.push(h.slice(i, j)); t += String.fromCharCode(0xE100 + bar.length - 1); i = j; continue; }
         t += h[i++]; }
-      const volta = (x) => x.replace(/[\uE000-\uE0FF]/g, (c) => at[c.charCodeAt(0) - 0xE000]).replace(/[\uE100-\uE1FF]/g, (c) => bar[c.charCodeAt(0) - 0xE100]);
+      // as barreiras primeiro (uma conta já protegida também vira barreira, e ela leva frações e raízes dentro)
+      const volta = (x) => x.replace(/[\uE100-\uE8FF]/g, (c) => bar[c.charCodeAt(0) - 0xE100]).replace(/[\uE000-\uE0FF]/g, (c) => at[c.charCodeAt(0) - 0xE000]);
       t = t.replace(EXPR, (m) => { const pe = m.match(/^(?:e|ou) /), pre = pe ? pe[0] : '', corpo = m.slice(pre.length);
         const partes = corpo.split(' = ').map((x, k) => `<span class="xc">${k ? '= ' : ''}${x}</span>`);
-        return `<span class="xp">${pre}${partes.join(' ')}</span>`; });
+        bar.push(`<span class="xp">${pre}${partes.join(' ')}</span>`); return String.fromCharCode(0xE100 + bar.length - 1); });
+      t = t.replace(FNA, (m) => `<span class="nw">${m}</span>`);
       return volta(t);
     };
   })();
@@ -311,8 +324,8 @@
     return l(s('t-antt', ANTES[id].titulo), 'ant-t') + (so && ANTES[id].lista ? antesLista(id, so, mais, pri, 0, nome + '-' + id) : antesPontos(id, pri, 0, nome + '-' + id)); };
   // rodada 4: os pontos de cada folha da parada (A, a do texto; B, a do exemplo). Nomes diferentes nas duas folhas
   function blAntes(b, pri, folha) {
-    const ids = (ANTES_DE[b.id] || {})[folha]; if (!ids || !ids.length) return ''; const nome = folha === 'B' ? 'antes-ex' : 'antes';
-    return `<div class="opc pre ant" data-bloco="${nome}" data-pri="${pri}"><div class="v1" data-respiro></div>${l(s('t-rot', 'Antes você precisa saber'))}${ids.map((e) => antesItem(e, pri + 6, nome)).join('')}</div>`;
+    const ids = (ANTES_DE[b.id] || {})[folha]; if (!ids || !ids.length) return ''; const nome = folha === 'B' ? 'antes-ex' : 'antes', obrig = folha === 'A' && ANTES_OBRIG.has(b.id);
+    return `<div class="${obrig ? '' : 'opc '}pre ant"${obrig ? ' data-obrig' : ''} data-bloco="${nome}" data-pri="${pri}"><div class="v1" data-respiro></div>${l(s('t-rot', 'Antes você precisa saber'))}${ids.map((e) => antesItem(e, pri + 6, nome)).join('')}</div>`;
   }
   // ficha de fórmulas (ou de valores) de uma parada, presa pelo clipe, com "Levar para a véspera"
   function fichaForm(b) {
@@ -671,6 +684,8 @@
     const pri = (e) => +(e.dataset.pri || 5), porPri = (a, b) => pri(a) - pri(b);
     const figEl = $('#fig', cont);
     $$('.folga,.opc,.sep-pre', cont).forEach((e) => { e.style.display = 'none'; });
+    // rodada 5: o bloco de antes que é obrigatório (parada 7) fica sempre, com a pauta em branco que o separa do texto
+    if ($('.pre[data-obrig]', cont) && $('.sep-pre', cont)) $('.sep-pre', cont).style.display = '';
     // uma ficha nunca termina colada no pé (M12). Se a parte fixa da folha termina numa ficha, a figura e os blocos opcionais só
     // crescem ou entram se ainda sobrar a pauta em branco antes do pé
     const ehCaixa = (e) => !!e && (e.matches('.ficha') || (!!e.lastElementChild && e.lastElementChild.matches('.ficha')));
@@ -722,7 +737,7 @@
       if (grupo.classList.contains('pts')) { if (livre >= +grupo.dataset.folga2) grupo.classList.add('n2'); else if (livre >= parte) grupo.classList.add('n1'); } }
     const caiu = new Set();
     // os blocos de antes da explicação (.pre) trazem junto a pauta em branco que os separa do texto (.sep-pre), uma só para todos
-    const sep = $('.sep-pre', cont), algumPre = () => $$('.opc.pre', cont).some((x) => x.style.display !== 'none');
+    const sep = $('.sep-pre', cont), algumPre = () => $$('.opc.pre, .pre[data-obrig]', cont).some((x) => x.style.display !== 'none');
     const fixa = cont.dataset.fixa != null ? cont.dataset.fixa.split(',') : null;
     for (const e of $$('.opc', cont).sort(porPri)) { if (e.dataset.cadeia && caiu.has(e.dataset.cadeia)) continue; if (fixa && e.closest('.pre') && e.dataset.bloco && !fixa.includes(e.dataset.bloco)) continue; e.style.display = '';
       const comSep = sep && e.classList.contains('pre') && sep.style.display === 'none'; if (comSep) sep.style.display = '';
@@ -764,8 +779,12 @@
       const inicio = $('.txt', cont) || $('.ex-passo', cont), acima = (e) => !!inicio && !!(inicio.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING);
       const vis = (e) => e.offsetParent && e.offsetHeight && !e.closest('.ficha') && !(fixa && (e.closest('.opc.pre, .sep-pre, .sep-c') || acima(e)));
       const grupos = [$$('.v1[data-respiro]', cont).filter(vis), $$('.v1', cont).filter((e) => vis(e) && !e.hasAttribute('data-respiro'))];
+      // rodada 5: no passo a passo (o começo da explicação não anda), uma pauta em branco abaixo dele pode chegar a 5, para o fim da
+      // folha não ficar com mais vazio que isso (folha C da parada 7, no fim, em 1280)
+      const teto = fixa ? 5 : 4;
       for (let k = 0; sobra() > 4 && k < 60; k++) {
-        const e = grupos.map((g) => g.filter((x) => x.offsetHeight < 4 * PA).sort((a, b) => a.offsetHeight - b.offsetHeight)[0]).find(Boolean);
+        const e = grupos.map((g) => g.filter((x) => x.offsetHeight < 4 * PA).sort((a, b) => a.offsetHeight - b.offsetHeight)[0]).find(Boolean)
+          || (teto > 4 && grupos.map((g) => g.filter((x) => x.offsetHeight < teto * PA).sort((a, b) => a.offsetHeight - b.offsetHeight)[0]).find(Boolean));
         if (!e) break; e.style.height = (e.offsetHeight + PA) + 'px';
       }
       // a regra do vazio vale mais (nunca mais de 5 pautas vazias seguidas): nos passos do exemplo antes do fim da parada, que
@@ -780,7 +799,8 @@
           if (pai.getBoundingClientRect().top > ub - 2) return 0; }
         return Math.max(0, Math.round(u.getBoundingClientRect().height / PA) - 1);
       };
-      if (fixa && sobra() + ocultoFim() > 4) {
+      // (rodada 5: só na folha do exemplo; na do texto, o começo da explicação não anda)
+      if (fixa && $('.ex-passo', cont) && sobra() + ocultoFim() > 4) {
         // primeiro entra uma pauta em branco que tinha ficado de fora; depois as que estão à vista crescem, uma de cada vez
         for (const e of $$('.v1.folga', cont).filter((x) => x.style.display === 'none' && !x.dataset.par && !x.closest('.ficha') && acima(x) && (!x.parentElement.closest('.opc') || x.parentElement.closest('.opc').style.display !== 'none'))) {
           if (sobra() + ocultoFim() <= 4) break; e.style.display = ''; if (sobra() < 0) e.style.display = 'none';
@@ -833,7 +853,8 @@
       else { const st = !v.tudo && v.tela === 'parada' ? roteiro(b)[v.passo] : null; if (st && st.t === 'texto' && MOV[b.id] && MOV[b.id][st.k]) fig.toca(MOV[b.id][st.k]); else fig.cena(fig.cenaAtual()); } return; }
     if (a.id === 'reescreve') { const fi = a.closest('.ficha'); $$('.ficha .conta, .ficha .resp').forEach((el, k) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = `escreve .7s ${k * .45}s steps(24,end) both`; const li = el.closest('.ex-l'); if (li) li.style.setProperty('--d0', k * .45 + 's'); });
       // o risco volta a ser feito depois de cada conta (R32)
-      if (fi) { fi.classList.remove('reesc'); void fi.offsetWidth; fi.classList.add('reesc'); } return; }
+      // rodada 5 (B8): a linha que acabou de ser escrita perde o "novo" (a animação do risco tem o mesmo nome e não recomeçava)
+      if (fi) { $$('.novo', fi).forEach((x) => x.classList.remove('novo')); fi.classList.remove('reesc'); void fi.offsetWidth; fi.classList.add('reesc'); } return; }
     if (a.classList.contains('mais')) { const r = a.parentElement.querySelector('.rola'); r.scrollBy({ top: PA * 5, behavior: reduz() ? 'auto' : 'smooth' }); return; }
     if (a.dataset.ir !== undefined) { guardaPalpite(); return a.dataset.ir === 'mapa' ? vai({ tela: 'mapa' }) : vai({ tela: 'parada', i: +a.dataset.ir, passo: 0, tudo: false }); }
     if (a.dataset.vespera) return levar(a);

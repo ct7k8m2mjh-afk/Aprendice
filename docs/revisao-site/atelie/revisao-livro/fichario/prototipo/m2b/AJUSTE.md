@@ -508,3 +508,153 @@ Cada parada mostra os pontos que ela usa, na folha onde a conta está. Os pontos
   - `longa.cjs`: as contas mais largas que a linha;
   - `testes-r4.js`;
   - `ed4*.py`.
+
+# Rodada 5 (22/12/2026): revisão 4, texto final e 3.ª rodada do teste
+
+O que esta rodada fez, nesta ordem:
+1. pôs o texto final da lição;
+2. corrigiu o que a revisão independente da rodada 4 achou (`revisor/AJUSTE-RELATORIO-4.md`): M1 a M4, B2, B4, B5, B7, B8 e o B3 onde coube;
+3. corrigiu o que os três alunos da 3.ª rodada do teste apontaram nas fotos de 1440.
+
+Antes de começar, apaguei as pastas antigas de capturas e fotos de conferência que estavam em `tmp/`. Nenhuma cópia nova de captura foi guardada.
+
+## 1. O texto final
+
+- `../comum/conteudo.js` é uma cópia exata de `../entendimento/conteudo-novo.js`, conferida com `cmp`. A versão da rodada 4 está em `tmp/antes-r5/conteudo-r4.js`.
+- Mudaram parágrafos das paradas 2, 4, 5, 7, 8 e 9.
+- Nenhuma parada mudou o número de parágrafos ou de passos do exemplo. Os movimentos (`mov`) e os riscos (`risca`) continuam iguais aos do site (`M10.4.json`).
+- **Folha C** (a continuação do texto):
+  - em 1280, nas paradas 7 e 8;
+  - em 1366, nas paradas 5, 7 e 8;
+  - em 1440, em nenhuma.
+  - A parada 7 passou a ter folha C por causa da caixa obrigatória (M4).
+
+## 2. A revisão independente da rodada 4
+
+| Item | O que mudou |
+|---|---|
+| M1 | Com a leitura ao lado da figura, o ponto se chama "espelho" (antes, "ponto espelho") e termina a 24 px da leitura, no mínimo. Medido: de 26 a 30 px. Em 1440, o nome agora aparece em todos os passos do exemplo. Em 1280 e 1366, ele ainda some nos dois primeiros passos (150° e 210°), por falta de lugar na figura pequena; a leitura diz o ângulo espelho. |
+| M2 | O θ volta à figura da parada 5 em 1366, em todas as telas. Ele tenta primeiro a 22 px do arquinho, depois logo após a ponta da seta e, por último, a até 30 px do arquinho. |
+| M3 | Na figura pequena com quadrantes (parada 6 em 1366), o "cos" vai mais para a ponta, como nos notáveis. "A" e "cos" ficam a 26 px. |
+| M4 | A parada 7 traz sempre, na folha do texto, "Dividir: repita a primeira e multiplique pelo inverso da segunda" (M01.1) e √a · √b (M01.2), nas três larguras e nos dois modos. Em 1280 e 1366, para caber junto do texto que usa a conta, a explicação se divide: o 1.º parágrafo fica na folha A, com a caixa; o 2.º vai para a folha C. A soma de frações saiu da caixa. |
+| B2 | "1 raio" e "L" saem na cor deles (a regra agora vai com as duas classes, `.c-n.c-r1` e `.c-n.c-L`). O peso de x e y nos eixos também voltou. |
+| B3 | O "L" fica colado no arco, do lado de fora, a 12 px. O "r" aparece no raio também na figura pequena da folha do exemplo, onde não cabe "r = 6 cm"; a leitura diz "com raio 6 cm". Onde não coube: ver a seção 4. |
+| B4 | Ver os alunos, parada 10 (seção 3). |
+| B5 | A letra à mão dos pré-requisitos tem folga para o texto ao lado: "a ≥ 0 e b ≥ 0" e "(a hipotenusa)". Medido: 4 px. |
+| B7 | A função fica junto do ângulo também fora de uma conta: "cos 210°", "sen x". Nenhuma linha termina em "sen", "cos" ou "tg". |
+| B8 | "Escrever de novo" no passo da vez refaz o risco e o valor novo depois da conta, como nos outros passos. |
+
+Também mudou: no passo a passo, a folha do texto não ganha pauta em branco acima da explicação. Esse crescimento, pela regra do vazio, agora vale só na folha do exemplo. Na folha C da parada 7, no fim, uma pauta em branco abaixo do texto pode chegar a 5. Assim, o texto não anda e o fim da folha não passa de 5 pautas vazias.
+
+Não foram mexidos, porque não estavam no pedido: o B1 (o revisor considerou aceitável) e o B6 (a parada 8 cheia em 1440). O B1 está na seção 5.
+
+## 3. O que os alunos apontaram (fotos de 1440)
+
+| Item | O que mudou |
+|---|---|
+| Paradas 6 e 7: legenda na ordem cos, sen | Em todas as cenas, a leitura da figura vem na ordem da tabela: sen, cos, tg. Exemplos: "300° sen (−) cos (+) tg: −" e "sen = √3/2 cos = 1/2". O leitor de tela também ouve o seno primeiro. |
+| Parada 7: o ponto sem a letra P | O ponto tem o "P" também na cena dos notáveis. Na figura média (3 pautas), onde os nomes 60°, 45° e 30° ficam numa coluna com fio de chamada, o "P" pode ir para a linha de cima, ao lado do ponto. Se não houver lugar livre, o fio que fica sob ele some e o nome do fio esmaece. |
+| Parada 3, folha do exemplo: "L" solto e "r" sumido | O "L" fica colado no arco e o "r" fica no raio (B3). |
+| Parada 10: "143,1°" sem explicação | A cena da relação fundamental não mostra mais o ângulo em nenhuma folha. Ficam os valores: "sen = 0,60 = 3/5 cos = −0,80 = −4/5 sen² + cos² = 0,36 + 0,64 = 1". Das duas saídas propostas, esta não pede texto novo. |
+| Parada 7: o ponto que a conta usa | Ver o M4: "Dividir" e √a · √b. |
+
+## 4. "Antes você precisa saber": o que ficou de fora
+
+O texto da lição tem prioridade. Na parada 7, os pontos são obrigatórios: entram nas três larguras, nos dois modos. "Tudo" quer dizer os pontos pedidos, sem os que entram "só se couber".
+
+| Parada | 1440×900 | 1280×800 | 1366×657 |
+|---|---|---|---|
+| 1 | Seção inteira: sem os pontos extras. Passo a passo: tudo | Seção inteira: nada. Passo a passo: tudo | Seção inteira: nada. Passo a passo: sem os pontos extras |
+| 2 | Tudo | Seção inteira: só a folha do exemplo, sem C = 2πr. Passo a passo: tudo | Igual a 1280 |
+| 3 | Tudo | Nada | Nada |
+| 5 | Seção inteira: nada. Passo a passo: tudo | Seção inteira: nada. Passo a passo: sem os pontos extras | Seção inteira: nada. Passo a passo: tudo |
+| 7 | Tudo | Tudo, com folha C | Tudo, com folha C |
+| 10 | Tudo | Só as ternas. "Passe termos trocando o sinal" fica de fora | Igual a 1280 |
+
+Em relação à rodada 4, o texto final das paradas 2 e 5 ficou maior em 1280. Por isso, ali, C = 2πr (seção inteira da parada 2) e a caixa da seção inteira da parada 5 saíram.
+
+**Na figura, ainda falta lugar para:**
+- "1 raio": na seção inteira da parada 2, em 1280 e 1366. A figura é de 3 pautas e não há 37 px livres junto do raio. A leitura diz "arco destacado = 1 raio".
+- "espelho": nos dois primeiros passos do exemplo da parada 8, em 1280 e 1366.
+- "r = 6 cm": na figura pequena, fica só "r".
+- "0,80" e "0,60" nos catetos: na figura pequena do exemplo da parada 10. A leitura traz esses valores.
+- A figura inteira:
+  - na folha do exemplo da parada 3, em 1366, por causa das pautas do risco;
+  - na folha do exemplo da parada 8, em 1366 (M3 da rodada 4).
+- O θ, ao arrastar:
+  - ele some nas faixas n = 4: de 14° a 26° e de 38° a 48°; n = 5: de 11° a 20° e em 43°; n = 6: de 9° a 16°;
+  - em poucos graus, ele fica a até 38 px do arquinho: em n = 4, de 49° a 53°, em 57° e de 72° a 74°; em n = 5, de 44° a 49°.
+
+## 5. Conferência
+
+- **Pauta**
+  - `../comum/confere-pauta.cjs`: "Tudo na pauta".
+  - `tmp/pauta-todas-r3.cjs`: 552 telas e desvio máximo de 0,00 px.
+- **Vazio** (`vazio.cjs`): 285 telas por tema, no claro e no escuro, nas três larguras. O maior vazio é de 5 pautas. Nenhuma folha rola e nada fica cortado.
+- **Arrasto do P** (`tmp/estresse.cjs`): 11 520 posições e 0 problemas.
+- **Contraste:** todo texto com 4,5:1 ou mais, nas 10 telas. **B4:** nenhuma fórmula encosta no botão.
+- **Testes** (`testa2.cjs`): 89 OK, "Tudo certo.", sem erro no console. Os testes novos:
+  - M1, M2, M3 e M4 (este nas três larguras, na seção inteira e em todos os passos);
+  - a ordem sen, cos, tg em todas as cenas com valores;
+  - o "P" na parada 7;
+  - a parada 10 sem graus;
+  - o "L" junto do arco e o "r" no raio;
+  - B2, B5, B7 e B8.
+- **B1:** no passo a passo, o exemplo sobe no fim:
+  - 3 pautas: em 1440 na parada 8, em 1280 na parada 8 e em 1366 na parada 8;
+  - 2 pautas: em 1440 na parada 9 e em 1280 na parada 2;
+  - 1 pauta: em 1366 na parada 2.
+- **Scripts do revisor** (`revisor/a4/`), copiados para `tmp/r5rev/` para não gravar por cima das provas dele:
+  - `rotulo-leitura`: "espelho" a 26–30 px da leitura;
+  - `medidas4`:
+    - θ na parada 5 em todas as telas;
+    - "A" e "cos" a 26 px;
+    - "1 raio" e "L" na cor deles;
+  - `L-arco`: o "L" a 12 px do arco e o "r" à vista em todas as telas com figura;
+  - `faixas`: nenhum rótulo encosta em nada, de grau em grau, também o "P" dos notáveis;
+  - `theta`: ver a seção 4;
+  - `quebras4`: nenhuma conta partida em 1440 e 1280. Em 1366, só a leitura da parada 2, que quebra antes do "=" ("arco destacado = 1 raio" e, embaixo, "= 1 rad ≈ 57,3°"). Já era assim na rodada 4, e a quebra antes do "=" é permitida;
+  - `respiro` e `ficha-pe`: iguais à rodada 4;
+  - `varre3` (6 rodadas):
+    - nenhum texto proibido;
+    - nada rola nem fica cortado;
+    - nenhuma fração deitada;
+    - pauta 0,00 px e vazio máximo de 5;
+    - o contraste mínimo e o "5" sobre o botão do tópico em 1366 são os mesmos da rodada 4;
+  - `axe-foco`: 0 violações nas 36 telas. Todas têm foco com contorno, menos a caixa do palpite, que usa uma linha de foco própria. Igual à rodada 4.
+- **Capturas**
+  - Refeitas em `capturas/` (12) e `capturas/extras/` (7). Olhei cada uma.
+- **Fotos para o teste**, em `../entendimento/telas4/`:
+  - tiradas por `tira-telas4.cjs`, em 1440×900, no tema claro, na seção inteira;
+  - `mapa.png` e `p1.png` a `p10.png` (folha A);
+  - `p2b`, `p3b`, `p8b`, `p9b` e `p10b.png` (folha do exemplo);
+  - `pN-fim-exemplo.png`, com os riscos à vista;
+  - em 1440 nenhuma parada tem folha C.
+
+## 6. Fica para o dono
+
+- Tudo desta rodada muda o que o aluno vê e precisa do Aprovo do dono antes de ir ao site.
+- **A ordem sen, cos.** A leitura da figura agora vem na ordem da tabela, sen e depois cos. O texto da parada 5 continua dizendo P = (cos θ, sen θ), com o cosseno primeiro, porque é a ordem das coordenadas.
+- **Parada 10.** O ângulo saiu da leitura, em vez de virar "x ≈ 143,1°".
+- **B1 e B6** ficaram como estavam (seção 2).
+- **O que não coube** está na seção 4.
+
+## 7. Arquivos
+
+- **Alterados:**
+  - `app.js`;
+  - `ciclo.js`;
+  - `estilo.css`;
+  - `testa2.cjs`: os testes da rodada 5 e o R35 com "Dividir";
+  - `tmp/prereq.cjs`: conta também a caixa obrigatória.
+- **Novo:** `tira-telas4.cjs`.
+- **Fora de `m2b/`:**
+  - `../comum/conteudo.js`: a cópia do texto final;
+  - `../entendimento/telas4/`: as fotos.
+- **Cópias de antes:** `tmp/antes-r5/`, com o código e o texto da rodada 4.
+- **Scripts de apoio:**
+  - `tmp/r5rev/`: os scripts do revisor e os resultados;
+  - `tmp/cadeia-a5.sh` e `tmp/cadeia-b5.sh`: a conferência inteira;
+  - `tmp/rot5.cjs`, `tmp/recorte.cjs`, `tmp/dbg5.cjs` e `tmp/b8.cjs`;
+  - `tmp/ed5*.py`;
+  - `tmp/testes-r5.js`.

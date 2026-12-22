@@ -24,7 +24,7 @@
         texto: [
           'O <b>grau</b> divide a volta em 360 partes. O <b>radiano</b> mede o ângulo pelo caminho andado: 1 radiano é o ângulo, no centro, que abre um arco (pedaço da circunferência) do mesmo comprimento do raio.',
           'A volta inteira mede 2π · r (r é o raio), isto é, 2π raios; cada raio de arco vale 1 rad, então a volta (360°) vale 2π rad, e meia volta (180°), π rad.',
-          `Para converter, use sempre <b>π rad = 180°</b>. De grau para radiano, multiplique por ${F('π', '180°')} (o π vai em cima). De radiano para grau, troque π por 180° (3π vira 3 · 180°); sem π, multiplique por ${F('180°', 'π')}, com π ≈ 3,14 (≈ é aproximadamente): 1 rad ≈ ${F('180°', '3,14')} ≈ 57,3°.`],
+          `Para converter, use sempre <b>π rad = 180°</b>. De grau para radiano, multiplique por ${F('π', '180°')} (o π vai em cima). De radiano para grau, troque π por 180° (3π vira 3 · 180°). Se a medida não tem π, como 1 rad, multiplique por ${F('180°', 'π')}, com π ≈ 3,14 (≈ é aproximadamente): 1 rad ≈ 57,3°.`],
         formula: `π rad = 180°`,
         tabela: { cab: ['graus', '30°', '45°', '60°', '90°', '180°', '270°', '360°'], lin: [['radianos', F('π', 6), F('π', 4), F('π', 3), F('π', 2), 'π', F('3π', 2), '2π']] },
         exemplo: { enunciado: 'Escreva 210° em radianos.', passos: [
@@ -46,14 +46,14 @@
       { id: 'ciclo', titulo: 'Como o ciclo é montado', pergunta: 'Onde começa o arco e para que lado ele gira?',
         texto: [
           'O ciclo é uma circunferência de <b>raio 1</b> com centro na origem (0, 0) do plano cartesiano: o x é positivo à direita da origem e negativo à esquerda; o y é positivo acima e negativo abaixo.',
-          'Todo arco começa no ponto <b>A(1, 0)</b>: 1 para a direita, 0 para cima. Girando no sentido <b>anti-horário</b> (o contrário do giro dos ponteiros do relógio), o arco é positivo; no sentido horário, negativo (−60° para no 4.º quadrante).',
+          'Todo arco começa no ponto <b>A(1, 0)</b>: 1 para a direita, 0 para cima. Girando no sentido <b>anti-horário</b> (o contrário do giro dos ponteiros do relógio), o arco é positivo; no sentido horário, negativo (−60° termina no 4.º quadrante).',
           'Os eixos dividem o ciclo em quatro <b>quadrantes</b>; os pontos de 0° (o mesmo de 360°), 90°, 180° e 270° ficam sobre os eixos, fora dos quadrantes. No sentido anti-horário, a partir do de cima à direita: 1.º entre 0° e 90°, 2.º entre 90° e 180°, 3.º entre 180° e 270°, 4.º entre 270° e 360°.'],
         cena: 'quadrantes', guarde: 'Raio 1, saída em A(1, 0), anti-horário é positivo.' },
       { id: 'sencos', titulo: 'Seno e cosseno são coordenadas', pergunta: 'Onde eu leio o seno e o cosseno no ciclo?',
         texto: [
           'Marque o ponto P = (x, y) onde termina o arco de ângulo θ. No 1.º quadrante, desça uma linha de P até o eixo horizontal: forma-se um triângulo retângulo de hipotenusa 1 (o raio), com o cateto deitado medindo x e o cateto em pé medindo y.',
           `Nesse triângulo, com θ no centro, cos θ = ${F('cateto adjacente', 'hipotenusa')} = ${F('x', 1)} = x, e sen θ = ${F('cateto oposto', 'hipotenusa')} = ${F('y', 1)} = y.`,
-          'Então <b>P = (cos θ, sen θ)</b>: o cosseno vem primeiro e é lido no eixo horizontal, o deitado (é o x); o seno, no vertical, o em pé (é o y). Nos outros quadrantes, o triângulo dá o tamanho, e a coordenada de P dá o sinal. Como o ponto nunca sai do ciclo, seno e cosseno ficam sempre entre −1 e 1.',
+          'Então <b>P = (cos θ, sen θ)</b>: o cosseno vem primeiro e é lido no eixo horizontal, o deitado (é o x); o seno, no vertical, o em pé (é o y). Nos outros quadrantes também é assim, com o sinal da coordenada de P. Como o ponto nunca sai do ciclo, seno e cosseno ficam sempre entre −1 e 1.',
           `A tangente é a divisão das duas: tg θ = ${F('sen θ', 'cos θ')}. Ela não existe quando cos θ = 0 (não se divide por zero): em 90° e em 270°, P está no eixo vertical, onde x = 0.`],
         formula: 'P = (cos θ, sen θ)',
         cena: 'coordenadas', guarde: 'Cosseno no eixo deitado, seno no eixo em pé.' },
@@ -66,17 +66,17 @@
         cena: 'sinais', guarde: 'Seno: em cima é positivo. Cosseno: à direita é positivo.' },
       { id: 'notaveis', titulo: 'Os ângulos que você precisa saber de cor', pergunta: 'Quais valores a prova espera que eu saiba sem calcular?',
         texto: [
-          `Três ângulos do 1.º quadrante resolvem quase tudo: 30°, 45° e 60°. Na tabela, o valor do seno sobe de 30° para 60°; o cosseno tem os mesmos valores, de trás para a frente. A tangente é o seno dividido pelo cosseno: em 30°, dá ${F(1, R(3))}, o mesmo que ${F(R(3), 3)} (multiplique em cima e embaixo por ${R(3)}).`,
+          `Três ângulos do 1.º quadrante resolvem quase tudo: 30°, 45° e 60°. Na tabela, o valor do seno sobe de 30° para 60°; o cosseno tem os mesmos valores, de trás para a frente. A tangente é o seno dividido pelo cosseno: em 30°, ${F(1, 2)} dividido por ${F(R(3), 2)} dá ${F(1, 2)} · ${F(2, R(3))} = ${F(1, R(3))}, o mesmo que ${F(R(3), 3)} (multiplique em cima e embaixo por ${R(3)}).`,
           'Nos eixos, leia direto as coordenadas (cos, sen): 0° é (1, 0), 90° é (0, 1), 180° é (−1, 0) e 270° é (0, −1).'],
         tabela: { cab: ['', '30°', '45°', '60°'], lin: [['sen', F(1, 2), F(R(2), 2), F(R(3), 2)], ['cos', F(R(3), 2), F(R(2), 2), F(1, 2)], ['tg', F(R(3), 3), '1', R(3)]] },
         cena: 'notaveis', guarde: `Seno de 30°, 45° e 60°: ${F(1, 2)}, ${F(R(2), 2)}, ${F(R(3), 2)}. Cosseno: a mesma lista de trás para a frente.` },
       { id: 'reducao', titulo: 'Redução ao 1.º quadrante', pergunta: 'Como calcular sen 150° ou cos 210° sem decorar mais nada?',
         texto: [
-          'Todo ponto fora dos eixos tem um "espelho" no 1.º quadrante: o ponto refletido no eixo vertical (P no 2.º), no horizontal (no 4.º) ou pelo centro (no 3.º). O valor é o da mesma função no ângulo espelho (sen 150° = sen 30°), e o sinal é o dessa função no quadrante de P (tabela da parada 6).',
-          'Para o ângulo θ dado, o ângulo espelho α (alfa) é o menor ângulo entre a linha do centro até P e o eixo horizontal: no 2.º quadrante, α = 180° − θ; no 3.º, α = θ − 180° (aqui θ vem primeiro); no 4.º, α = 360° − θ.',
-          'Receita em dois passos: <b>1)</b> ache o ângulo espelho; <b>2)</b> ponha o sinal da função no quadrante do ponto P (o de θ). Ela vale também para a tangente.',
-          'Caminho inverso (do valor para o ângulo): o sinal diz os quadrantes possíveis, e o valor sem o sinal dá α na linha da mesma função, na tabela da parada 7 (seno ou cosseno 0, 1 ou −1: ponto num eixo, no fim da parada 7). O ângulo é o próprio α no 1.º quadrante, 180° − α no 2.º, 180° + α no 3.º e 360° − α no 4.º.',
-          `Exemplo: cos θ = −${F(R(2), 2)}; na linha do cosseno, α = 45°; o cosseno é negativo no 2.º e no 3.º, então, na primeira volta, θ = 180° − 45° = 135° ou 180° + 45° = 225°. Em radianos, faça a conta em graus e converta no fim (parada 2): ${F('3π', 4)} e ${F('5π', 4)}. Arco acima de 360° ou negativo: antes, tire as voltas (parada 9).`],
+          'Todo ponto fora dos eixos tem um "espelho" no 1.º quadrante, com as mesmas distâncias aos eixos. Sem contar o sinal, os dois têm o mesmo seno, o mesmo cosseno e a mesma tangente: para sen 150°, use sen 30°. O sinal é o que cada um tem no quadrante de P (tabela da parada 6).',
+          'Para um ângulo θ entre 0° e 360°, o ângulo espelho α (alfa) é o menor ângulo entre a linha do centro até P e o eixo horizontal: no 2.º quadrante, α = 180° − θ; no 3.º, α = θ − 180° (aqui θ vem primeiro); no 4.º, α = 360° − θ.',
+          'Receita em dois passos: <b>1)</b> ache o ângulo espelho; <b>2)</b> ponha o sinal que o seno, o cosseno ou a tangente tem no quadrante de P.',
+          'Caminho inverso (do valor para o ângulo): o sinal diz os quadrantes possíveis. Tire o sinal e ache α na tabela da parada 7, na linha do que a prova deu: seno, cosseno ou tangente. O ângulo é o próprio α no 1.º quadrante, 180° − α no 2.º, 180° + α no 3.º e 360° − α no 4.º. Se o seno ou o cosseno for 0, 1 ou −1, o ponto fica sobre um eixo: use as coordenadas do fim da parada 7 (cos θ = −1 dá θ = 180°).',
+          `Exemplo: cos θ = −${F(R(2), 2)}. Na linha do cosseno, α = 45°. O cosseno é negativo no 2.º e no 3.º; então, na primeira volta, θ = 180° − 45° = 135° ou θ = 180° + 45° = 225°. Se a prova pedir radianos, converta no fim (parada 2): ${F('3π', 4)} e ${F('5π', 4)}.`],
         exemplo: { enunciado: 'Calcule sen 150°, cos 210° e sen 300°.', passos: [
           { faz: '150° está no 2.º quadrante: espelho 180° − 150° = 30°; seno positivo.', conta: `sen 150° = sen 30° = ${F(1, 2)}` },
           { faz: '210° está no 3.º quadrante: espelho 210° − 180° = 30°; cosseno negativo.', conta: `cos 210° = −cos 30° = −${F(R(3), 2)}` },
@@ -86,8 +86,8 @@
       { id: 'congruos', titulo: 'Arcos de mais de uma volta', pergunta: 'Como calcular sen 1 110°?',
         texto: [
           'Dar uma volta inteira devolve o ponto ao mesmo lugar. Arcos que terminam no mesmo ponto são <b>côngruos</b> e têm o mesmo seno, cosseno e tangente (quando ela existe). Todos eles se escrevem θ + k · 360° (em radianos, θ + 2kπ), com k inteiro (0, 1, 2, … ou −1, −2, …): k conta as voltas somadas (se negativo, as tiradas).',
-          `O arco equivalente de 0° até antes de 360° se chama <b>1.ª determinação positiva</b>: é o <b>resto da divisão por 360°</b>, o que sobra ao tirar as voltas inteiras que cabem. Em radianos, tire múltiplos de 2π: ${F('17π', 4)} = ${F('16π', 4)} + ${F('π', 4)} = 4π + ${F('π', 4)}, e 4π = 2 · 2π, que são 2 voltas: sobra ${F('π', 4)}.`,
-          'Arco negativo: some 360° até ficar positivo. Por exemplo, −45° + 360° = 315°: os dois terminam no mesmo ponto.'],
+          `O arco equivalente de 0° até antes de 360° se chama <b>1.ª determinação positiva</b>: é o <b>resto da divisão por 360°</b>, o que sobra ao tirar as voltas inteiras que cabem. Em radianos, escreva a volta com o mesmo denominador: em ${F('17π', 4)}, a volta é 2π = ${F('8π', 4)}; cabem 2 voltas (${F('16π', 4)}) e sobra ${F('π', 4)}.`,
+          'Arco negativo: some 360° até ficar positivo. Por exemplo, −45° + 360° = 315°: os dois terminam no mesmo ponto. Se o arco que sobrou estiver no 2.º, no 3.º ou no 4.º quadrante, use o ângulo espelho (parada 8).'],
         formula: 'θ + k · 360°  (k inteiro)',
         exemplo: { enunciado: 'Calcule sen 1 110°.', passos: [
           { faz: 'Veja quantas voltas inteiras cabem em 1 110°: 3 · 360° = 1 080° (4 · 360° = 1 440° já passa).', conta: '1 110° = 3 · 360° + 30°' },

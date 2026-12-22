@@ -294,8 +294,8 @@ const PROIBIDO = [/Revisado em/i, /Cai na prova/i, /entendi em/i, /voltar depois
   { await vai('t=parada&p=7&passo=0', 1440, 900); const t7 = await q.textContent('.folha.esq');
     await vai('t=parada&p=10&tudo=1', 1440, 900); const t10 = await q.textContent('.folha.esq'); await vai('t=parada&p=10&tudo=1&f=B', 1440, 900); const t10b = await q.textContent('.folha.esq');
     await vai('t=parada&p=2&tudo=1', 1440, 900); const t2 = await q.textContent('.folha.esq');
-    ok(/some com denominador comum \(MMC\)/.test(t7) && /Potências e radicais/.test(t7) && /Ternas: 3-4-5, 5-12-13, 8-15-17/.test(t10) && /Passe termos trocando o sinal; o que multiplica passa dividindo/.test(t10b) && /Comprimento:/.test(t2),
-      'R35 e R53: parada 7 com a soma com denominador comum e √a · √b; parada 10 com as ternas (folha do texto) e "passe termos trocando o sinal" (folha do exemplo); parada 2 com C = 2πr (1440×900)'); }
+    ok(/Dividir: repita a primeira e multiplique pelo inverso da segunda/.test(t7) && /Potências e radicais/.test(t7) && /Ternas: 3-4-5, 5-12-13, 8-15-17/.test(t10) && /Passe termos trocando o sinal; o que multiplica passa dividindo/.test(t10b) && /Comprimento:/.test(t2),
+      'R35 e R53: parada 7 com "Dividir" e √a · √b (rodada 5); parada 10 com as ternas (folha do texto) e "passe termos trocando o sinal" (folha do exemplo); parada 2 com C = 2πr (1440×900)'); }
 
   // figura (problemas-2.json): leituras e rótulos novos
   { await vai('t=parada&p=1&tudo=1', 1440, 900); const g1 = await q.textContent('#fig .c-leg');
@@ -304,6 +304,79 @@ const PROIBIDO = [/Revisado em/i, /Cai na prova/i, /entendi em/i, /voltar depois
     await vai('t=parada&p=8&tudo=1', 1440, 900); const g8 = await q.textContent('#fig .c-leg'); const liga = await q.evaluate(() => { const l = document.querySelector('#fig .c-liga'); return l && l.style.display !== 'none'; });
     ok(!/rad/.test(g1) && /150°/.test(g1) && /cos\s*\(\+\)/.test(g6) && /sen\s*\(−\)/.test(g6) && !/rad|=/.test(g6.replace(/tg:.*/, '')) && !/143/.test(g10) && /−0,80/.test(g10) && /α \(ângulo espelho\)/.test(g8) && !liga,
       'R2, R33, R55 e R44: giro só com os graus; sinais só com os sinais; exemplo da relação fundamental sem os graus; "α (ângulo espelho)" e sem a linha entre P e o espelho'); }
+
+  // ---------------- rodada 5 ----------------
+  // M1: na folha do exemplo da parada 8, o nome do ponto espelho não fica colado na leitura (a 24px dela, no mínimo)
+  { const ruins = [];
+    for (const [w, h] of [[1440, 900], [1280, 800], [1366, 657]]) for (const t of ['t=parada&p=8&tudo=1&f=B', 't=parada&p=8&passo=7', 't=parada&p=8&passo=8', 't=parada&p=8&passo=9']) { await vai(t, w, h);
+      const r = await q.evaluate(() => { const svg = document.querySelector('#fig svg'), leg = document.querySelector('#fig .c-leg'); if (!svg || !document.querySelector('#fig .lado, #fig.lado, .ciclo.lado')) return null;
+        const e = [...svg.querySelectorAll('text')].find((x) => /espelho/.test(x.textContent) && x.style.display !== 'none'); if (!e) return 'sem nome';
+        const a = e.getBoundingClientRect(); let d = 1e9; for (const li of leg.children) { const b = li.getBoundingClientRect(); if (!b.height || b.bottom < a.top || b.top > a.bottom) continue; const sp = li.querySelector('span'); const x0 = sp ? sp.getBoundingClientRect().left : b.left; d = Math.min(d, x0 - a.right); } return [e.textContent, Math.round(d)]; });
+      if (r && r !== 'sem nome' && (r[1] < 24 || r[0] !== 'espelho')) ruins.push(`${w}x${h} ${t}: ${JSON.stringify(r)}`); }
+    ok(!ruins.length, 'M1: na parada 8, ao lado da leitura, o nome é "espelho" e fica a 24px dela, no mínimo' + (ruins.length ? ': ' + ruins.slice(0, 4).join(' | ') : '')); }
+  // M2: o θ aparece na figura parada da parada 5, nas três larguras
+  { const ruins = [];
+    for (const [w, h] of [[1440, 900], [1280, 800], [1366, 657]]) for (const t of ['t=parada&p=5&tudo=1', 't=parada&p=5&tudo=1&f=C', 't=parada&p=5&passo=5']) { await vai(t, w, h);
+      const r = await q.evaluate(() => { const e = [...document.querySelectorAll('#fig svg text')].find((x) => x.textContent === 'θ'); return !!e && e.style.display !== 'none'; }); if (!r) ruins.push(`${w}x${h} ${t}`); }
+    ok(!ruins.length, 'M2: o θ aparece na figura da parada 5 (seção inteira e fim do passo a passo), nas três larguras' + (ruins.length ? ': ' + ruins.join(' | ') : '')); }
+  // M3: "A" e "cos" não se leem juntos (parada 6 e 7, três larguras): na mesma linha, a 20px um do outro, no mínimo
+  { const ruins = [];
+    for (const [w, h] of [[1440, 900], [1280, 800], [1366, 657]]) for (const t of ['t=parada&p=6&tudo=1', 't=parada&p=6&passo=4', 't=parada&p=7&tudo=1', 't=parada&p=8&tudo=1']) { await vai(t, w, h);
+      const r = await q.evaluate(() => { const ts = [...document.querySelectorAll('#fig svg text')].filter((x) => x.style.display !== 'none'); const a = ts.find((x) => x.textContent === 'A'), c = ts.find((x) => x.textContent === 'cos' && x.classList.contains('c-t')); if (!a || !c) return null;
+        const ra = a.getBoundingClientRect(), rc = c.getBoundingClientRect(); return Math.abs(+a.getAttribute('y') - +c.getAttribute('y')) > 1 ? 99 : Math.round(rc.left - ra.right); });
+      if (r != null && r < 20) ruins.push(`${w}x${h} ${t}: ${r}px`); }
+    ok(!ruins.length, 'M3: "A" e "cos" nunca ficam colados na mesma linha (20px no mínimo), nas três larguras' + (ruins.length ? ': ' + ruins.join(' | ') : '')); }
+  // M4 e alunos: a parada 7 mostra "Dividir" (M01.1) e √a · √b (M01.2) na mesma folha do texto que os usa, nas três larguras e nos dois modos
+  { const ruins = [];
+    for (const [w, h] of [[1440, 900], [1280, 800], [1366, 657]]) { const telas = ['t=parada&p=7&tudo=1']; for (let k = 0; k < PASSOS[6]; k++) telas.push(`t=parada&p=7&passo=${k}`);
+      for (const t of telas) { await vai(t, w, h);
+        const r = await q.evaluate(() => { const e = document.querySelector('.folha.esq'), txt = e.textContent, usa = /dividido por/.test(txt), perg = !!e.querySelector('.perg-g');
+          const caixa = [...e.querySelectorAll('.ant')].find((x) => x.offsetParent && getComputedStyle(x).display !== 'none'), ct = caixa ? caixa.textContent : '';
+          return { usa, perg, div: /Dividir: repita a primeira e multiplique pelo inverso da segunda/.test(ct), raiz: /Potências e radicais/.test(ct) && /com a\s*≥\s*0 e b\s*≥\s*0/.test(ct.replace(/\s+/g, ' ')), soma: /some com denominador comum/.test(ct) }; });
+        if ((r.usa || r.perg) && (!r.div || !r.raiz || r.soma)) ruins.push(`${w}x${h} ${t}: ${JSON.stringify(r)}`); } }
+    ok(!ruins.length, 'M4: na parada 7, "Dividir" e √a · √b ficam na folha do texto que os usa (e na pergunta), nas três larguras, na seção inteira e no passo a passo; a soma saiu' + (ruins.length ? ': ' + ruins.slice(0, 4).join(' | ') : '')); }
+  // alunos: a leitura da figura na ordem da tabela (sen, cos, tg), em todas as cenas que mostram os valores
+  { const ruins = [];
+    for (const [w, h] of [[1440, 900], [1366, 657]]) for (const t of ['p=5&tudo=1', 'p=6&tudo=1', 'p=7&tudo=1', 'p=8&tudo=1', 'p=8&tudo=1&f=B', 'p=9&tudo=1', 'p=9&tudo=1&f=B', 'p=10&tudo=1', 'p=10&tudo=1&f=B']) { await vai('t=parada&' + t, w, h); if (!(await q.$('#fig .c-leg'))) continue;
+      const g = (await q.textContent('#fig .c-leg')).replace(/\s+/g, ' '); const iS = g.search(/sen\b/), iC = g.search(/cos\b/), iT = g.search(/tg\b/);
+      if (iS < 0 || iC < 0 || iS > iC || (iT >= 0 && iT < iC)) ruins.push(`${w}x${h} ${t}: ${g.slice(0, 60)}`); }
+    ok(!ruins.length, 'Alunos: a leitura da figura vem na ordem sen, cos, tg, como a tabela, em todas as cenas com valores' + (ruins.length ? ': ' + ruins.slice(0, 4).join(' | ') : '')); }
+  // alunos: o ponto da parada 7 tem a letra P; a parada 10 não mostra o ângulo solto (143,1°)
+  { const ruins = [];
+    for (const [w, h] of [[1440, 900], [1280, 800], [1366, 657]]) { await vai('t=parada&p=7&tudo=1', w, h);
+      const p7 = await q.evaluate(() => { const e = document.querySelector('#fig svg .c-rp'); return !!e && e.style.display !== 'none' && e.textContent === 'P'; }); if (!p7) ruins.push(`${w}x${h} p7 sem P`);
+      for (const t of ['t=parada&p=10&tudo=1', 't=parada&p=10&tudo=1&f=B', 't=parada&p=10&passo=3']) { await vai(t, w, h); const g = (await q.$('#fig .c-leg')) ? await q.textContent('#fig .c-leg') : ''; if (/°/.test(g)) ruins.push(`${w}x${h} ${t}: ${g.slice(0, 40)}`); } }
+    ok(!ruins.length, 'Alunos: a parada 7 tem o "P" no ponto; a parada 10 não mostra os graus em nenhuma folha' + (ruins.length ? ': ' + ruins.join(' | ') : '')); }
+  // alunos (parada 3, folha do exemplo) e B3: "L" junto do arco (a 14px dele, no máximo) e "r" no raio
+  { const ruins = [];
+    for (const [w, h] of [[1440, 900], [1280, 800]]) for (const t of ['t=parada&p=3&tudo=1', 't=parada&p=3&tudo=1&f=B']) { await vai(t, w, h);
+      const r = await q.evaluate(() => { const svg = document.querySelector('#fig svg'); if (!svg) return 'sem figura'; const ts = [...svg.querySelectorAll('text')].filter((x) => x.style.display !== 'none');
+        const L = ts.find((x) => x.textContent === 'L'), rr = ts.find((x) => /^r( = .*)?$/.test(x.textContent)); if (!L || !rr) return { L: !!L, r: !!rr };
+        const arco = svg.querySelector('.c-arco.c-grosso'), b = L.getBBox(); let d = 1e9; const len = arco.getTotalLength();
+        for (let s0 = 0; s0 <= len; s0 += 1) { const p0 = arco.getPointAtLength(s0); const dx = Math.max(b.x - p0.x, 0, p0.x - b.x - b.width), dy = Math.max(b.y - p0.y, 0, p0.y - b.y - b.height); d = Math.min(d, Math.hypot(dx, dy)); }
+        return { d: Math.round(d - 3) }; });
+      if (typeof r === 'string' || r.L === false || r.r === false || r.d > 14) ruins.push(`${w}x${h} ${t}: ${JSON.stringify(r)}`); }
+    ok(!ruins.length, 'Alunos e B3: na parada 3 (texto e exemplo), o "L" fica junto do arco (até 14px do traço) e o "r" no raio' + (ruins.length ? ': ' + ruins.join(' | ') : '')); }
+  // B2: "1 raio" e "L" na cor deles (não no cinza dos outros nomes)
+  { await vai('t=parada&p=2&tudo=1', 1440, 900); const c2 = await q.evaluate(() => { const t = [...document.querySelectorAll('#fig svg text')].find((x) => x.textContent === '1 raio'), o = document.querySelector('#fig svg text.c-n:not(.c-r1):not(.c-L)'); return t && o ? [getComputedStyle(t).fill, getComputedStyle(o).fill] : null; });
+    await vai('t=parada&p=3&tudo=1', 1440, 900); const c3 = await q.evaluate(() => { const t = [...document.querySelectorAll('#fig svg text')].find((x) => x.textContent === 'L'); return t ? [getComputedStyle(t).fill, getComputedStyle(t).fontWeight] : null; });
+    ok(!!c2 && c2[0] !== c2[1] && !!c3 && +c3[1] >= 700, 'B2: "1 raio" e "L" saem na cor deles, não no cinza dos outros nomes (' + JSON.stringify([c2, c3]) + ')'); }
+  // B5: a letra à mão dos pré-requisitos não cola no texto ao lado ("a ≥ 0 e b ≥ 0", "(a hipotenusa)")
+  { await vai('t=parada&p=7&tudo=1', 1440, 900); const g = await q.evaluate(() => { const ms = [...document.querySelectorAll('.ant-pm p.l .mao, .ant-p .mao')].filter((m) => m.offsetParent); return ms.map((m) => { const n = m.nextSibling; if (!n || n.nodeType !== 3 || !n.nodeValue.trim()) return 99; const r = document.createRange(); r.setStart(n, 0); r.setEnd(n, Math.min(2, n.nodeValue.length)); return Math.round(r.getBoundingClientRect().left - m.getBoundingClientRect().right); }); });
+    ok(g.length > 0 && g.every((x) => x >= 2), 'B5: a letra à mão dos pré-requisitos fica a 2px ou mais do texto ao lado (' + g.join(', ') + ')'); }
+  // B7: "cos 210°" (e toda função com o ângulo) não se parte no fim da linha
+  { const ruins = [];
+    for (const [w, h] of [[1440, 900], [1280, 800], [1366, 657]]) for (let i = 1; i <= 10; i++) for (const t of [`t=parada&p=${i}&passo=0`, `t=parada&p=${i}&tudo=1`, `t=parada&p=${i}&tudo=1&f=C`, `t=parada&p=${i}&tudo=1&f=B`]) { await vai(t, w, h);
+      const r = await q.evaluate(() => { const out = []; const tw = document.createTreeWalker(document.querySelector('.folha.esq'), NodeFilter.SHOW_TEXT); let n;
+        while ((n = tw.nextNode())) { const re = /(?<![a-zà-ú])(sen|cos|tg)²? /g; let m; while ((m = re.exec(n.nodeValue))) { const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, Math.min(n.nodeValue.length, m.index + m[0].length + 1)); const rs = [...rg.getClientRects()].filter((x) => x.width); if (rs.length > 1 && Math.abs(rs[0].top - rs[rs.length - 1].top) > 8) out.push(n.nodeValue.slice(m.index, m.index + 12)); } }
+        return out; });
+      for (const x of r) ruins.push(`${w}x${h} ${t}: "${x}"`); }
+    ok(!ruins.length, 'B7: nenhuma função (sen, cos, tg) fica no fim da linha separada do ângulo, nas três larguras' + (ruins.length ? ': ' + ruins.slice(0, 4).join(' | ') : '')); }
+  // B8: "Escrever de novo" no passo que acabou de ser escrito refaz o risco depois da conta
+  { const c3 = await b.newContext({ viewport: { width: 1440, height: 900 } }), q3 = await c3.newPage(); await q3.goto('file://' + __dirname + '/index.html?t=parada&p=3&passo=3'); await q3.evaluate(() => document.fonts.ready); await q3.waitForTimeout(500);
+    await q3.click('[data-continuar]').catch(() => q3.keyboard.press('Enter')); await q3.waitForTimeout(2800); await q3.click('#reescreve'); await q3.waitForTimeout(80);
+    const r = await q3.evaluate(() => { const novo = document.querySelectorAll('.ficha .novo').length; const an = document.getAnimations().filter((a) => a.animationName === 'risca' || a.animationName === 'rv'); return { novo, n: an.length, ok: an.length > 0 && an.every((a) => a.currentTime < 400 || a.playState === 'running') }; });
+    await c3.close(); ok(r.novo === 0 && r.ok, 'B8: "Escrever de novo" no passo da vez recomeça o risco e o valor novo, depois da conta (' + JSON.stringify(r) + ')'); }
   await ctx2.close();
 
   ok(!erros.length, 'nenhum erro no console' + (erros.length ? ': ' + erros.slice(0, 3).join(' | ') : ''));
