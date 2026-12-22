@@ -6,7 +6,7 @@ import type { MateriaId } from '../dados/tipos';
 import { atualizaMateria, useMateriaEstado } from '../estado/loja';
 import { agrupaPorCapitulo, alternaLido, alternaMarcado, type Capitulo, type TopicoGeral } from '../logica/revisaoGeral';
 import {
-  abreParada, abreTopico, achaParadas, achaTopicos, apagaMarca, guardaPalpite, marcaParada, marcaTrecho, realca, refazConfira, respondeConfira, restauraLicao, rotaLivro, rotaSumario,
+  abreParada, abreTopico, achaParadas, achaTopicos, apagaMarca, chaveMarca, guardaPalpite, marcaParada, marcaTrecho, realca, refazConfira, respondeConfira, restauraLicao, rotaLivro, rotaSumario,
   spreadsDaLicao, temLivro, tokens, topicoInicial, vistaDaLicao, zeraLicao, type AchadoParada, type ProgressoLicao, type Spread, type VistaLicao,
 } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
@@ -95,7 +95,7 @@ export function RevisaoLivroTela() {
   const pUrl = qs.get('p') || 'mapa';
   const iSpread = spreads.length ? Math.max(0, spreads.findIndex((x) => x.id === pUrl)) : 0;
   const sp = spreads[iSpread];
-  const vista: VistaLicao = useMemo(() => (licao ? vistaDaLicao(est.livro, licao) : { est: {}, parei: null, pareiPasso: 0, quiz: [], marcas: {}, palpites: {} }), [est.livro, licao]);
+  const vista: VistaLicao = useMemo(() => (licao ? vistaDaLicao(est.livro, licao) : { est: {}, lida: {}, parei: null, pareiPasso: 0, quiz: [], marcas: {}, origem: {}, palpites: {} }), [est.livro, licao]);
 
   useTitulo(noSumario ? 'Sumário do livro · Revisão de Matemática' : !topico ? 'Revisão de Matemática' : sp && sp.id !== 'mapa' ? `${sp.titulo} · ${topico.titulo} · Revisão de Matemática` : `${topico.titulo} · Revisão de Matemática`);
 
@@ -192,7 +192,7 @@ export function RevisaoLivroTela() {
       refaz: () => atualizaMateria(m, (x) => ({ ...x, livro: refazConfira(x.livro, id, licao.confira.length) })),
       zera: () => atualizaMateria(m, (x) => { antesDeZerar.current = x.livro?.t[id]; return { ...x, livro: zeraLicao(x.livro, id) }; }),
       marcaTexto: (bloco, pi, par, s, e) => atualizaMateria(m, (x) => ({ ...x, livro: marcaTrecho(x.livro, id, bloco, pi, par, s, e) })),
-      apagaMarca: (bloco, pi, n) => atualizaMateria(m, (x) => ({ ...x, livro: apagaMarca(x.livro, id, bloco, pi, n) })),
+      apagaMarca: (bloco, pi, n) => { const o = vista.origem[chaveMarca(bloco, pi)]?.[n]; if (o) atualizaMateria(m, (x) => ({ ...x, livro: apagaMarca(x.livro, id, bloco, o.pi, o.n) })); },
       guardaPasso: (bloco, p) => {
         passos.current[id + '|' + bloco] = p;
         atualizaMateria(m, (x) => { const novo = abreParada(x.livro, id, bloco, Date.now(), p); return novo === x.livro ? x : { ...x, livro: novo }; });

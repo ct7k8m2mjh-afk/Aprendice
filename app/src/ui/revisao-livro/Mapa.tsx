@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { contaParadas, curva, dCurva, meioDaCurva, proximaParada, temProgresso, type Pt } from '../../logica/revisaoLivro';
+import { contaLidas, curva, dCurva, meioDaCurva, proximaParada, temProgresso, type Pt } from '../../logica/revisaoLivro';
 import { Bandeira, baixa, IcoDuvida, k, PaginaDupla, reduz, Seta, useGanchos, useLivro, usePapel } from './comum';
 
 /** o caminho do mapa só é desenhado (animado) na primeira vez que cada capítulo abre nesta visita */
@@ -31,7 +31,7 @@ export function Mapa({ onZerou }: { onZerou: () => void }) {
   const prox = proximaParada(vista, licao);
   const iReler = reler ? B.findIndex((b) => b.id === reler) : -1;
   const pad = iReler >= 0 ? iReler : rota !== null ? rota : prox;
-  const { ok, dep } = contaParadas(vista, licao);
+  const ok = contaLidas(vista, licao), dep = 0;
 
   const abre = (i: number) => L.ir(i === N ? 'confira' : 's' + (i + 1));
 

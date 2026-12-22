@@ -6,7 +6,7 @@
  *   6 áreas do tabuleiro, cada um exatamente uma vez; as áreas são só rótulo de interface, não conteúdo novo;
  * - os nomes quase iguais do índice viram uma casa só ("Função do 1.º e 2.º grau" entra em "Função do 1.º e do 2.º grau");
  * - o progresso vem do estado do aluno, sem campo novo: um tópico está estudado quando foi marcado como lido no resumo
- *   (EstadoMateria.geral) ou, se tem lição em passos, quando todas as paradas estão em "Entendi" (EstadoMateria.livro);
+ *   (EstadoMateria.geral) ou, se tem lição em passos, quando todas as paradas estão lidas (EstadoMateria.livro);
  * - "Você está aqui" = o capítulo do último tópico aberto no livro (ProgressoLivro.ult); sem histórico, o primeiro;
  * - a busca acha capítulos e tópicos sem diferenciar acento, por palavra inteira ou começo de palavra.
  */
@@ -96,18 +96,19 @@ export interface MateriaInteira {
   total: { casas: number; topicos: number; feitos: number; completos: number };
 }
 
-/** O que o aluno já fez em um tópico: estudado (lido, ou lição com todas as paradas em "Entendi") e começado. */
+/** O que o aluno já fez em um tópico: estudado (lido, ou lição com todas as paradas lidas) e começado. Parada lida = a
+ *  que tem estado salvo: 'ok' ou, do tempo em que o livro perguntava, 'dep' (R9, dono, 21/12/2026). */
 export function progressoTopico(id: string, geral: ProgressoGeral | undefined, livro: ProgressoLivro | undefined, paradas?: readonly string[]): { feito: boolean; comecado: boolean } {
   const lido = !!geral?.[id]?.lido;
   const pl = livro?.t?.[id];
-  let entendidas = 0;
+  let lidas = 0;
   if (paradas && paradas.length && pl?.est) {
     const zerado = pl.zerado || 0;
-    for (const p of paradas) { const e = pl.est[p]; if (e && e.e === 'ok' && e.ts > zerado) entendidas++; }
+    for (const p of paradas) { const e = pl.est[p]; if (e && (e.e === 'ok' || e.e === 'dep') && e.ts > zerado) lidas++; }
   }
-  const licaoCompleta = !!paradas && paradas.length > 0 && entendidas === paradas.length;
+  const licaoCompleta = !!paradas && paradas.length > 0 && lidas === paradas.length;
   const feito = lido || licaoCompleta;
-  return { feito, comecado: feito || entendidas > 0 };
+  return { feito, comecado: feito || lidas > 0 };
 }
 
 export function estadoCasa(topicos: readonly { feito: boolean; comecado: boolean }[]): EstadoCasa {

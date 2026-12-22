@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { contaParadas, rotaLivro, trechosMarcados, type BlocoLicao } from '../../logica/revisaoLivro';
+import { rotaLivro, trechosMarcados, type BlocoLicao } from '../../logica/revisaoLivro';
 import { Bandeira, k, PaginaDupla, useGanchos, useLivro } from './comum';
 import { TextoLicao } from './TextoLicao';
 
@@ -10,7 +10,7 @@ import { TextoLicao } from './TextoLicao';
 export function Vespera({ n: nSpread, existe }: { n: number; existe: (id: string) => boolean }) {
   const L = useLivro();
   const { licao, vista } = L, B = licao.blocos;
-  const { dep } = contaParadas(vista, licao);
+  const dep = 0;
   const ordem = [...B.filter((b) => vista.est[b.id] === 'dep'), ...B.filter((b) => vista.est[b.id] !== 'dep')];
   useGanchos({ avanca: () => false }, L.ganchos);
   const item = (b: BlocoLicao) => {

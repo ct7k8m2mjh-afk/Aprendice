@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { chaveMarca, miniOnda, nrm, ondaD, palavrasInteiras, PALPITE_MAX, passosDaParada, rotuloAvanca, textoPuro, type BlocoLicao, type Mov, type PassoParada, type Spread, type TabelaLicao } from '../../logica/revisaoLivro';
+import { chaveMarca, miniOnda, nrm, ondaD, palavrasInteiras, PALPITE_MAX, passosDaParada, textoPuro, type BlocoLicao, type Mov, type PassoParada, type Spread, type TabelaLicao } from '../../logica/revisaoLivro';
 import { criaCaderno, type MotorCaderno } from './caderno';
 import { IcoCuidado, k, PaginaDupla, reduz, Seta, SetaE, TeclaDir, useGanchos, useLivro, usePapel, type OpcAbre } from './comum';
 import { figura } from './figuras/registro';
@@ -53,7 +53,7 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
   const papel = usePapel();
   const b = s.bloco as BlocoLicao, n = s.n as number, ex = b.exemplo, N = L.licao.blocos.length;
   const PASSOS = useMemo(() => passosDaParada(b), [b]);
-  const ULTP = PASSOS.length - 1, P_E0 = PASSOS.findIndex((x) => x.t === 'e0');
+  const ULTP = PASSOS.length - 1, P_E0 = PASSOS.findIndex((x) => x.t === 'e');
   const tipo = figura(L.licao.figura);
 
   const [st, setSt] = useState<Est>(() => {
@@ -65,9 +65,9 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
   const { p: kp, tudo, ajuda, livre } = st;
   const passo: PassoParada = PASSOS[kp];
   const fase = passo.t === 'q' || passo.t === 'p' ? 'texto' : passo.t === 'f' ? 'fecho' : 'ex';
-  const lado = tudo ? !!ex : passo.t === 'e0' || passo.t === 'e';
+  const lado = tudo ? !!ex : passo.t === 'e';
   const pi = tudo ? 99 : passo.t === 'p' ? passo.i : passo.t === 'q' ? -1 : 99;
-  const ei = passo.t === 'e' ? passo.i : passo.t === 'e0' ? -1 : 99;
+  const ei = passo.t === 'e' ? passo.i : 99;
 
   const scRef = useRef<HTMLElement>(null), rdRef = useRef<HTMLDivElement>(null), figCRef = useRef<HTMLDivElement>(null), motorRef = useRef<HTMLDivElement>(null);
   const cadRef = useRef<HTMLDivElement>(null), acoesRef = useRef<HTMLDivElement>(null);
@@ -142,7 +142,7 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
       if (anim && !livre && f) {
         if (passo.t === 'q') f.toca();
         else if (passo.t === 'p') { const m = (b.mov || [])[passo.i]; if (m) f.rota(m); else f.toca(); }
-        else if (passo.t === 'f' || passo.t === 'e0') f.cena(b.cena, true);
+        else if (passo.t === 'f') f.cena(b.cena, true);
         else if (passo.t === 'e' && ex && !ex.passos[passo.i].mov) {
           // passagem sem movimento próprio: a figura fica onde a passagem anterior a deixou
           const ant = ex.passos.slice(0, passo.i).map((x) => x.mov).filter(Boolean).pop();
@@ -151,7 +151,7 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
       }
     }
     if (anim) {
-      L.fala(passo.t === 'q' ? b.pergunta : passo.t === 'p' ? textoPuro(b.texto[passo.i]) : passo.t === 'e0' ? 'Exemplo. ' + textoPuro(ex!.enunciado)
+      L.fala(passo.t === 'q' ? b.pergunta : passo.t === 'p' ? textoPuro(b.texto[passo.i])
         : passo.t === 'e' ? `Passo ${passo.i + 1}. ${textoPuro(ex!.passos[passo.i].faz)} ${textoPuro(ex!.passos[passo.i].conta)}` : `Guarde: ${textoPuro(b.guarde)}`);
     }
     // na chegada a medida é feita duas vezes: a figura se acerta primeiro com o caderno ainda na altura cheia e depois
@@ -263,7 +263,7 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
         </div>
       </div>
     ) : <>{btEntendi}<button className="lv-bt-2 lv-alto" type="button" onClick={aindaNao}>Ainda não</button>{tecla}</>;
-  } else acoes = <><button className="lv-bt-ir" type="button" onClick={() => avanca(1)}>{rotuloAvanca(PASSOS[kp + 1])}<Seta /></button>{kp === 0 && tecla}</>;
+  } else acoes = <><button className="lv-bt-ir" type="button" onClick={() => avanca(1)}>Continuar<Seta /></button>{kp === 0 && tecla}</>;
 
   const classePar = (i: number) => (i > pi ? 'fut' : i === pi ? 'atual' : i === pi - 1 ? 'ant' : 'velho');
   const classeFaz = (i: number) => (i > ei ? 'fut' : i === ei ? 'atual' : i === ei - 1 ? 'ant' : 'velho');
@@ -302,7 +302,7 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
                 <ol className="lv-ex-faz">
                   {ex.passos.map((p, i) => {
                     const c = classeFaz(i);
-                    return <li key={i} className={k(c)} onClick={() => { if (c === 'ant' || c === 'velho') vai(P_E0 + 1 + i); }}><span className="lv-n" aria-hidden="true">{i + 1}</span><span><TextoLicao t={p.faz} marca={mk} /></span></li>;
+                    return <li key={i} className={k(c)} onClick={() => { if (c === 'ant' || c === 'velho') vai(P_E0 + i); }}><span className="lv-n" aria-hidden="true">{i + 1}</span><span><TextoLicao t={p.faz} marca={mk} /></span></li>;
                   })}
                 </ol>
               </div>

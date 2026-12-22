@@ -83,7 +83,7 @@ describe('união dos nomes quase iguais do índice', () => {
 
 describe('progresso por casa (estado do aluno, sem campo novo)', () => {
   const ts = 1_800_000_000_000;
-  it('tópico estudado: lido no resumo, ou lição com todas as paradas em "Entendi"', () => {
+  it('tópico estudado: lido no resumo, ou lição com todas as paradas lidas ("Entendi" e "Ainda não" de antes contam como lida)', () => {
     const geral: ProgressoGeral = { 'M01.1': { lido: ts, ts }, 'M01.2': { marc: true, ts } };
     expect(progressoTopico('M01.1', geral, undefined)).toEqual({ feito: true, comecado: true });
     expect(progressoTopico('M01.2', geral, undefined)).toEqual({ feito: false, comecado: false }); // marcado para rever não é estudado
@@ -91,8 +91,11 @@ describe('progresso por casa (estado do aluno, sem campo novo)', () => {
     expect(progressoTopico('M10.4', {}, todas, PARADAS['M10.4'])).toEqual({ feito: true, comecado: true });
     const parte: ProgressoLivro = { t: { 'M10.4': { est: { porque: { e: 'ok', ts }, radiano: { e: 'dep', ts } } } } };
     expect(progressoTopico('M10.4', {}, parte, PARADAS['M10.4'])).toEqual({ feito: false, comecado: true });
+    // R9 (dono, 21/12/2026): o que estava salvo como "Ainda não" ('dep') é lido como parada lida
     const soDep: ProgressoLivro = { t: { 'M10.4': { est: { radiano: { e: 'dep', ts } } } } };
-    expect(progressoTopico('M10.4', {}, soDep, PARADAS['M10.4'])).toEqual({ feito: false, comecado: false });
+    expect(progressoTopico('M10.4', {}, soDep, PARADAS['M10.4'])).toEqual({ feito: false, comecado: true });
+    const todasMisturadas: ProgressoLivro = { t: { 'M10.4': { est: Object.fromEntries(PARADAS['M10.4'].map((id, i) => [id, { e: i % 2 ? 'dep' as const : 'ok' as const, ts }])) } } };
+    expect(progressoTopico('M10.4', {}, todasMisturadas, PARADAS['M10.4'])).toEqual({ feito: true, comecado: true });
     // paradas anteriores ao "Zerar o progresso" não contam
     const zerado: ProgressoLivro = { t: { 'M10.4': { est: { porque: { e: 'ok', ts } }, zerado: ts + 1 } } };
     expect(progressoTopico('M10.4', {}, zerado, PARADAS['M10.4'])).toEqual({ feito: false, comecado: false });
