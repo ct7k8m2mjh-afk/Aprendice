@@ -58,7 +58,8 @@ export function ImgPrint({ src, alt, np, lupa = false }: { src: string; alt: str
       {tampas.map((t, i) => <i key={i} className="np-tampa" style={t} aria-hidden />)}
     </span>
   );
-  return corta && !lupa ? <span className="np-corte">{caixa}</span> : caixa;
+  // respiro de 6 px onde o cabeçalho saiu: sem ele a 1ª linha encostava na beira e o canto redondo comia a ponta da letra
+  return corta && !lupa ? <span className={'np-corte' + (np.cw ? ' np-topo' : '')}>{caixa}</span> : caixa;
 }
 
 /** Texto com a marcação da transcrição: **negrito**, ~~itálico~~, __sublinhado__ e quebras de linha. */
@@ -174,7 +175,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       respMax = Math.max(respMax, resp ? resp.offsetHeight : 0);
       const pe = pr.querySelector<HTMLElement>('.q-print-pe');
       const topo = pr.getBoundingClientRect().top + scrollY;
-      const baixo = (resp && !lado ? respMax + 14 : 0) + (pe ? pe.offsetHeight : 0) + (lado ? 24 : 8);
+      const baixo = (resp && !lado ? respMax + 14 : 0) + (pe ? pe.offsetHeight : 0) + (lado ? 24 : 8) + (pr.querySelector('.np-topo') ? 6 : 0);
       // largura "natural" na escala de letra comum (linha de ~25 px); com escala medida, o teto é 1,05x em vez de 1,3x
       const passo = passoDasLinhas(img), esc = passo > 0 ? Math.max(0.55, Math.min(1.9, 25 / passo)) : 1;
       const nw = img.naturalWidth * esc, ar = 1 / Math.max(0.05, img.naturalHeight / img.naturalWidth - (Number(img.dataset.fora) || 0));   // sem o que foi cortado do topo e do pé (np)
