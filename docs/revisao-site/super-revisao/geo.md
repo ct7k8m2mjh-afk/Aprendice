@@ -15,7 +15,7 @@ por conteúdo.
 Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
 conta 1 (corrigidos lote a lote).
 
-CONTINUAR DE: G02.5 (lote 1 no corretor, lote 2 por abrir); G01.1 a G02.4 feitos; leigo sempre em sonnet (coordenação, 03/12); telas de G01.4 a G02.3 no crítico (22/12), falta G02.4 em diante; só computador (dono, 13/12).
+CONTINUAR DE: G02.6 (lote 1 no corretor, 2 e 3 preparados); rodada de enxugamento de 32 questões longas (geo-enxuto-1..3, meta de 300 palavras); G01.1 a G02.5 feitos; leigo sempre em sonnet (coordenação, 03/12; sessão da coordenação arquivada em 09/12); telas de G01.4 a G02.3 no crítico (22/12), falta G02.4 em diante; só computador (dono, 13/12).
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -31,6 +31,7 @@ CONTINUAR DE: G02.5 (lote 1 no corretor, lote 2 por abrir); G01.1 a G02.4 feitos
 | G02.2 | 56 | 4 | 148 | 9/59/79 | — (P16abe17c D com certeza média; alerta já registra) | 39 / 16 (+1 leigo-limite: P0d656121, aceito pela coordenação em 03/12) |
 | G02.3 | 35 | 3 | 123 | 8/27/58 | — (Pdf903d58 C com certeza média; a banca trata a bauxita como sedimentar) | 33 / 2 |
 | G02.4 | 55 | 4 | 202 | 7/57/103 | — (P58f8d037 A com certeza média; o alerta registra) | 50 / 5 |
+| G02.5 | 30 | 2 | 189 | 11/109/76 | — (Pc6512b1e B com certeza média: a E é discutível) | 28 / 2 |
 
 ## Gabaritos para a coordenação
 
