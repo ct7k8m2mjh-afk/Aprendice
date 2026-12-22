@@ -189,7 +189,7 @@ export type TemaCartao = 'claro' | 'escuro';
 export const SUAVE: Record<TomCartao, Record<TemaCartao, { L: number; k: number; max: number }>> = {
   claro: { claro: { L: 0.896, k: 0.9, max: 0.16 }, escuro: { L: 0.31, k: 0.6, max: 0.1 } },
   medio: { claro: { L: 0.85, k: 0.65, max: 0.12 }, escuro: { L: 0.38, k: 0.6, max: 0.11 } },
-  // PROPOSTA de 22/12/2026 (chave fc): tom mais forte, para o cartão não se fundir com o fundo da página
+  // o tom do cartão novo (aprovado pelo dono em 22/12/2026): mais forte, para o cartão não se fundir com o fundo da página
   forte: { claro: { L: 0.83, k: 1.15, max: 0.2 }, escuro: { L: 0.41, k: 0.85, max: 0.135 } },
 };
 /** o contraste mínimo do texto do cartão suave ("texto com maior contraste", dono, 21/12/2026: AAA e um pouco mais) */
@@ -213,12 +213,14 @@ export const AJUSTE_SUAVE: Record<string, { principal?: string; matiz?: number; 
   fis: { claro: { L: 0.86, H: 62 } },
   his: { claro: { C: 0.05, H: 70 } },
 };
-/** PROPOSTA de 22/12/2026 (tom forte): o lima da Biologia um pouco menos ácido; a História no couro (menos croma, mais
+/** Tom forte do cartão novo (aprovado em 22/12/2026): o lima da Biologia um pouco menos ácido; a História no couro (menos croma, mais
  *  amarela) e a Física no laranja, para as duas não ficarem no mesmo pêssego nem no mesmo marrom. */
 export const AJUSTE_FORTE: Record<string, Partial<Record<TemaCartao, { L?: number; C?: number; H?: number }>>> = {
   bio: { claro: { L: 0.855, C: 0.172 } },
   his: { claro: { L: 0.8, C: 0.07, H: 72 }, escuro: { C: 0.05, H: 72 } },
   fis: { claro: { C: 0.15, H: 52 }, escuro: { C: 0.125, H: 48 } },
+  // o ouro de Filosofia e Sociologia um passo mais claro e suave que a principal (#E8B616), para não ser a cor pura em área grande
+  fs: { claro: { L: 0.875, C: 0.14 } },
 };
 /** a principal da matéria no cartão suave (a da paleta, ou a do ajuste do dono) */
 export function principalSuave(m: string, principal: string): string { return AJUSTE_SUAVE[m]?.principal ?? principal; }

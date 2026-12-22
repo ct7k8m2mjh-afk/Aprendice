@@ -7,14 +7,15 @@ import { urlDesenho2D } from '../dados/ilustracoesFlash';
    20/12/2026, opção A: embaixo da pergunta, centralizado e menor; na correção ele sai). É o WebP com transparência de
    dados/ilustracoesFlash.ts (DESENHOS_2D), sem mancha, papel, painel, brilho ou caixa. Ao entrar, uma "caneta" larga e
    irregular varre o desenho em zigue-zague, de cima para baixo (uma máscara SVG: o traço da máscara é desenhado por
-   stroke-dashoffset, ~1,6 s) e o desenho aparece por onde ela passa. Com movimento reduzido e depois da entrada: o
+   stroke-dashoffset, 0,5 s) e o desenho aparece por onde ela passa. Com movimento reduzido e depois da entrada: o
    desenho pronto, sem máscara. Estilo: flashcard.css.
    ============================================================================================================ */
 
 export interface Desenho2DDados { src: string; w: number; h: number }
 
-export const PENA_INICIO = 0.15; // s: o cartão termina de entrar
-export const PENA_DUR = 1.6; // s: a caneta passa pelo desenho inteiro
+// tempos aprovados pelo dono em 22/12/2026 ("a animação está muito lenta": antes 0,15 s e 1,6 s)
+export const PENA_INICIO = 0.05; // s: o cartão termina de entrar
+export const PENA_DUR = 0.5; // s: a caneta passa pelo desenho inteiro
 
 /** O traço da caneta que revela o desenho: passadas em zigue-zague, de cima para baixo, cada uma levemente inclinada e
  *  ondulada (sempre a mesma para o mesmo desenho), largas o bastante para se sobreporem e cobrirem tudo no fim.
@@ -78,7 +79,8 @@ export function useDesenho2D(id: string | null): Desenho2DDados | null | undefin
 }
 
 /** O desenho, centrado na faixa: revelado pela caneta ao entrar, ou pronto e parado (movimento reduzido). */
-export function Desenho2D({ dados, alt, anima, semente = '', inicio = PENA_INICIO, dur = PENA_DUR }: { dados: Desenho2DDados; alt?: string; anima: boolean; semente?: string; inicio?: number; dur?: number }) {
+export function Desenho2D({ dados, alt, anima, semente = '' }: { dados: Desenho2DDados; alt?: string; anima: boolean; semente?: string }) {
+  const inicio = PENA_INICIO, dur = PENA_DUR;
   const id = 'fcard-pena-' + useId().replace(/[^a-zA-Z0-9]/g, '');
   // com a abertura do site (ui/Abertura.tsx) na frente, a caneta espera ela sair para começar (senão desenharia escondida)
   const [espera, setEspera] = useState(() => anima && typeof document !== 'undefined' && !!document.querySelector('.abertura'));
@@ -100,10 +102,29 @@ export function Desenho2D({ dados, alt, anima, semente = '', inicio = PENA_INICI
   const { w, h } = dados;
   const pena = useMemo(() => caminhoPena(w, h, semente), [w, h, semente]);
   const mascara = anima && !pronto;
+  // o contorno claro do tema escuro (aprovado em 21/12/2026; o CSS liga o filtro só no escuro): um fio só do lado de FORA
+  // do desenho, com a mesma grossura na tela em todos (cerca de 1,3 px; a medida do filtro é na escala do arquivo, e os
+  // arquivos têm tamanhos diferentes). Conta como desenho tudo com mais de 1/6 de opacidade, para o fio não entrar nas
+  // partes meio transparentes (pele, cabelo e roupas ficavam cor de creme com a sombra de antes).
+  const raio = +(1.3 / Math.min(440 / w, 436 / h)).toFixed(2);
   const passo = h / pena.passadas;
   return (
     <svg className={'fcard-d2' + (mascara ? ' fcard-d2-anima' : '') + (mascara && espera ? ' fcard-d2-espera' : '')} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid meet"
       role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : true} focusable="false">
+      <defs>
+        <filter id="fcard-contorno" x="-4%" y="-6%" width="108%" height="112%" colorInterpolationFilters="sRGB">
+          {/* a mancha do desenho, alisada (sombra e brilho suaves têm ruído: sem alisar, o fio saía picotado) */}
+          <feGaussianBlur in="SourceAlpha" stdDeviation={+(raio * 0.6).toFixed(2)} result="s" />
+          <feComponentTransfer in="s" result="a"><feFuncA type="discrete" tableValues="0 1 1 1 1 1" /></feComponentTransfer>
+          <feMorphology in="a" operator="dilate" radius={raio} result="d" />
+          {/* o fio fica só fora de tudo o que tem tinta (mais de 1/12 de opacidade), colado na borda do desenho */}
+          <feComponentTransfer in="SourceAlpha" result="t"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1 1 1" /></feComponentTransfer>
+          <feComposite in="d" in2="t" operator="out" result="anel" />
+          <feFlood className="fcard-d2-fio" result="cor" />
+          <feComposite in="cor" in2="anel" operator="in" result="fio" />
+          <feMerge><feMergeNode in="fio" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
       {mascara && (
         <defs>
           {/* a borda do traço, irregular como a de um pincel seco */}
