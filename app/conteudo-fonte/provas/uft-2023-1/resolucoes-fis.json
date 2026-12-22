@@ -246,38 +246,50 @@
    "pista": "Passe a densidade do ar para kg/m³ antes de calcular o empuxo.",
    "passos": [
     {
+     "faz": "Escreva o empuxo do ar",
+     "conta": "E = ρ(ar) × V × g = m(ar) × g",
+     "porque": "Empuxo (E) é a força do ar para cima. Vale o peso do ar que o balão tira do lugar: densidade (ρ) vezes volume (V) dá a massa desse ar, e vezes g dá o peso.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva o equilíbrio do balão",
+     "conta": "E = P(sonda) + P(gás)",
+     "porque": "O balão fica parado: o empuxo segura tudo o que pesa. Pesam a sonda pendurada e o gás de dentro; a massa do balão é desprezível.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque as forças por massas",
+     "conta": "m(ar) × g = (10 + m(gás)) × g → m(ar) = 10 + m(gás)",
+     "porque": "Peso é massa vezes g, e o g cancela dos dois lados. Os 10 kg são da sonda.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Calcule a massa de ar deslocada",
-     "conta": "13,0 g/m³ × 1 000 m³ = 13 000 g = 13 kg",
-     "porque": "O empuxo é o peso desse ar.",
+     "conta": "m(ar) = ρ(ar) × V | m(ar) = 13,0 × 1000 = 13 000 g = 13 kg",
+     "porque": "Massa é densidade vezes volume: o ar tem 13,0 g/m³ e o balão ocupa 1000 m³. São dados do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale empuxo e peso total",
-     "conta": "13 kg × 10 = (10 kg + m_gás) × 10 → 13 = 10 + m_gás",
-     "porque": "O g cancela dos dois lados.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ache a massa de gás",
-     "conta": "m_gás = 13 − 10 = 3 kg = 3 000 g",
-     "porque": "Só 3 kg de gás cabem para o balão ficar parado.",
+     "faz": "Ache a massa do gás",
+     "conta": "m(gás) = 13 − 10 = 3 kg = 3000 g",
+     "porque": "O 10 passa subtraindo. A tabela está em gramas, então volte para gramas.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a densidade do gás",
-     "conta": "ρ_gás = 3000 g/1000 m³ = 3,0 g/m³ → gás 2 → alternativa B",
-     "porque": "Na tabela, 3,0 g/m³ é o gás 2.",
+     "conta": "ρ(gás) = m(gás)/V | ρ(gás) = 3000/1000 = 3,0 g/m³",
+     "porque": "Densidade (ρ) é massa dividida por volume, e o gás enche os 1000 m³ do balão. Na tabela, 3,0 g/m³ é o gás 2: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — o gás 2, de 3,0 g/m³.",
    "checagem": "Em forças: empuxo 13 kg × 10 = 130 N; peso da sonda 100 N; gás 2 pesa 3 kg × 10 = 30 N; 100 + 30 = 130 N. Fecha.",
    "erradas": {
-    "A": "Não confere: com o gás 1 (1,5 kg de gás) o peso total é 115 N, menor que o empuxo de 130 N; o balão subiria.",
-    "C": "Sai de achar que o gás só precisa ter a densidade do ar. Com 13 kg de gás o peso seria 230 N, maior que 130 N, e o balão desceria: faltou contar a sonda.",
-    "D": "Não confere: com o gás 4 (23 kg de gás) o peso total é 330 N, muito maior que o empuxo de 130 N; o balão cairia."
+    "A": "Quem marca A pensa que o gás mais leve é sempre o melhor. Com ele, o peso seria (10 + 1,5) × 10 = 115 N, menor que o empuxo de 130 N: o balão subiria em vez de ficar parado.",
+    "C": "Sai de igualar o gás ao ar e esquecer a sonda. Com 13 kg de gás, o peso seria (10 + 13) × 10 = 230 N, maior que o empuxo de 130 N: o balão desceria.",
+    "D": "Sai de somar a massa da sonda em vez de subtrair: 13 + 10 = 23 kg de gás. O peso total seria (10 + 23) × 10 = 330 N, bem maior que o empuxo de 130 N."
    },
-   "armadilha": "Esquecer o peso da sonda e escolher o gás de mesma densidade do ar.",
+   "armadilha": "Esquecer o peso da sonda e escolher o gás de mesma densidade do ar, 13,0 g/m³ (alternativa C).",
    "alerta": "",
    "essencial": {
     "pede": "A densidade do gás que mantém o balão com a sonda parado a 30 km.",
@@ -293,20 +305,28 @@
   ],
   "quadro": [
    {
-    "linha": "m_ar = 13 × 1 000 = 13 000 g = 13 kg",
+    "linha": "E = ρ(ar) × V × g = m(ar) × g",
+    "nota": "peso do ar deslocado"
+   },
+   {
+    "linha": "E = P(sonda) + P(gás)",
+    "nota": "balão parado"
+   },
+   {
+    "linha": "m(ar) = 10 + m(gás)",
+    "nota": "o g cancela"
+   },
+   {
+    "linha": "m(ar) = 13,0 × 1000 = 13 000 g = 13 kg",
     "nota": "ar deslocado"
    },
    {
-    "linha": "13 = 10 + m_gás",
-    "nota": "E = P"
+    "linha": "m(gás) = 13 − 10 = 3 kg = 3000 g",
+    "nota": "massa do gás"
    },
    {
-    "linha": "m_gás = 3 kg = 3 000 g",
-    "nota": "gás"
-   },
-   {
-    "linha": "ρ = 3000/1000 = 3,0 g/m³",
-    "nota": "gás 2 → B"
+    "linha": "ρ(gás) = 3000/1000 = 3,0 g/m³",
+    "nota": "densidade do gás"
    }
   ],
   "visual": null,
@@ -319,7 +339,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pc5279542": {
   "n": "55",

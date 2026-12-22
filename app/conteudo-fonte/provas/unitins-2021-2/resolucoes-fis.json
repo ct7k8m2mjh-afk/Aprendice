@@ -378,39 +378,45 @@
    "pista": "Substitua o peso medido por peso real menos empuxo na fórmula do enunciado.",
    "passos": [
     {
-     "faz": "Simplifique o erro relativo",
-     "conta": "E_relativo = (P − (P − E))/P → E_relativo = E/P",
-     "porque": "O peso medido é o real menos o empuxo; os P do numerador se cancelam.",
+     "faz": "Escreva o empuxo do ar",
+     "conta": "E = ρ(ar) × V × g",
+     "porque": "O ar também empurra para cima o que está dentro dele: é o empuxo (E). Vale o peso do ar deslocado: densidade (ρ) vezes volume V do material dá a massa desse ar, e vezes g dá o peso.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva o peso medido",
+     "conta": "P(medido) = P − E",
+     "porque": "P é o peso real. Como o empuxo segura uma parte, a balança marca menos.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ponha na fórmula do erro",
+     "conta": "erro = (P − (P − E))/P = E/P",
+     "porque": "É a fórmula do enunciado (E relativo): peso real menos peso medido, dividido pelo peso real. Os P de cima se cancelam e sobra o empuxo dividido pelo peso.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva em densidades",
-     "conta": "E/P = (ρ_ar V g)/(ρ V g) → E/P = ρ_ar/ρ",
-     "porque": "Empuxo e peso têm o mesmo V e o mesmo g, que se cancelam.",
+     "faz": "Escreva com as densidades",
+     "conta": "E/P = (ρ(ar) × V × g)/(ρ × V × g) = ρ(ar)/ρ",
+     "porque": "O peso do material é a massa, ρ × V, vezes g, sendo ρ a densidade dele. V e g são os mesmos em cima e embaixo e cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Imponha o limite de 2%",
-     "conta": "ρ_ar/ρ ≤ 0,02 → ρ ≥ ρ_ar/0,02 = 50 ρ_ar",
-     "porque": "Para desprezar o empuxo, o erro não pode passar de 2%; ρ passa multiplicando e o 0,02 passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "ρ_mínima = 50 ρ_ar",
-     "porque": "É a alternativa E: cinquenta vezes maior ou igual à densidade do ar.",
+     "conta": "ρ(ar)/ρ ≤ 0,02 → ρ ≥ ρ(ar)/0,02 = 50 × ρ(ar)",
+     "porque": "O erro pode ser, no máximo, 2% = 0,02. O ρ passa multiplicando e o 0,02 passa dividindo; 1/0,02 = 50. A densidade mínima é 50 vezes a do ar: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — densidade cinquenta vezes maior (ou igual a cinquenta vezes) a densidade do ar.",
    "checagem": "Substitua ρ = 50 ρ_ar: o empuxo é 1/50 do peso, ou seja, 2% exatos, o limite permitido. Qualquer material mais denso dá erro menor.",
    "erradas": {
-    "A": "Material mais leve que o ar (1/30 da densidade dele) nem fica na balança; o erro seria ρ_ar/ρ = 30, ou 3000%.",
-    "B": "Com ρ = ρ_ar, o empuxo é igual ao peso: o erro é 100% e o material não registra peso algum.",
-    "C": "Cinco vezes menor que o ar dá erro de ρ_ar/ρ = 5, ou 500%, e o material subiria no ar.",
-    "D": "Com ρ = 8 ρ_ar, o erro é 1/8 = 12,5%, bem acima dos 2% permitidos."
+    "A": "Quem marca A inverte a razão e procura um material mais leve que o ar. Aí o empuxo seria 30 vezes o peso: o material subiria, em vez de ser pesado.",
+    "B": "Quem marca B pensa que basta igualar as densidades. Mas aí o empuxo é igual ao peso: a balança marcaria zero, e o erro seria de 100%.",
+    "C": "Quem marca C inverte a razão: material menos denso que o ar tem empuxo maior que o peso, com erro de 5 = 500%. Para erro pequeno, ele deve ser bem mais denso.",
+    "D": "Quem marca D acerta que o material deve ser mais denso, mas 8 vezes é pouco: o erro seria 1/8 = 12,5%, acima dos 2%. É preciso 1/0,02 = 50 vezes."
    },
-   "armadilha": "Inverter a razão e pensar que o material precisa ser menos denso que o ar: quanto mais denso o material, menor o peso relativo do empuxo.",
+   "armadilha": "Pensar que o material precisa ser mais leve que o ar e marcar A ou C. É o contrário: quanto mais denso o material, menos o empuxo pesa no erro.",
    "alerta": "",
    "essencial": {
     "pede": "A densidade mínima para desprezar o empuxo do ar com erro de até 2%.",
@@ -426,20 +432,24 @@
   ],
   "quadro": [
    {
-    "linha": "E_rel = (P − (P − E))/P = E/P",
-    "nota": "peso medido = P − E"
+    "linha": "E = ρ(ar) × V × g",
+    "nota": "peso do ar deslocado"
    },
    {
-    "linha": "E/P = ρ_ar/ρ",
-    "nota": "cancela V e g"
+    "linha": "P(medido) = P − E",
+    "nota": "a balança marca menos"
    },
    {
-    "linha": "ρ_ar/ρ ≤ 0,02",
-    "nota": "limite de 2%"
+    "linha": "erro = (P − (P − E))/P = E/P",
+    "nota": "erro relativo"
    },
    {
-    "linha": "ρ ≥ ρ_ar/0,02 = 50 ρ_ar",
-    "nota": "isola ρ"
+    "linha": "E/P = (ρ(ar) × V × g)/(ρ × V × g) = ρ(ar)/ρ",
+    "nota": "V e g cancelam"
+   },
+   {
+    "linha": "ρ ≥ ρ(ar)/0,02 = 50 × ρ(ar)",
+    "nota": "densidade mínima"
    }
   ],
   "visual": null,
@@ -452,7 +462,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7d3a8733": {
   "n": "27",
