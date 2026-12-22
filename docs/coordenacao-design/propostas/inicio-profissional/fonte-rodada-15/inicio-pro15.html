@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aba Início: com a cara do resto do site</title>
+<meta name="claude:search" content="Comparação da aba Início de um site de estudos para vestibular, rodada 15: antes, a tela da rodada 14; depois, o plano de hoje volta a alternar os cartões dentro de uma caixa menor, Flashcards e Meta da semana ficam na mesma linha, Meus resultados e Sua preparação ficam na mesma linha, e as caixas, os títulos e os botões usam as medidas do resto do site. Dá para testar a pista de corrida dentro da caixa ou solta sobre o fundo, trocar de largura (1440 e 1280) e comparar com o antes. É uma prévia de design, não o site.">
+<style>
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; src: url('fontes/inter-tight-latin-wght-normal.woff2') format('woff2-variations'); }
+  @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; src: url('fontes/familjen-grotesk-latin-wght-normal.woff2') format('woff2-variations'); }
+  :root { --fundo: #F3EEE4; --cartao: #FCFAF5; --linha: #E4DDD0; --texto: #2B2722; --suave: #6A6358; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: transparent; color: var(--texto); font: 15px/1.45 'Familjen Grotesk', system-ui, sans-serif; }
+  .topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 14px; margin-bottom: 12px; }
+  .topo > div { display: flex; flex-wrap: wrap; gap: 10px; }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; border: 1px solid var(--linha); background: var(--cartao); }
+  .seg button { min-height: 44px; border: 0; background: none; color: var(--suave); font: 600 15px/1 'Familjen Grotesk', system-ui, sans-serif; padding: 9px 14px; border-radius: 99px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--texto); color: var(--fundo); }
+  .seg-teste button { font-weight: 700; }
+  .seg-teste button[aria-pressed="true"] { background: #B6D312; color: #17181C; }
+  .seg button:focus-visible { outline: 3px solid #5F6F05; outline-offset: 2px; }
+  .lado { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .lado.so-depois { grid-template-columns: 1fr; }
+  .lado.so-depois .col-antes { display: none; }
+  .col h3 { margin: 0 0 8px; font: 800 17px/1.2 'Inter Tight', system-ui, sans-serif; letter-spacing: -.02em; }
+  .col h3 small { font: 400 15px 'Familjen Grotesk', system-ui, sans-serif; color: var(--suave); margin-left: 6px; letter-spacing: 0; }
+  .palco { position: relative; overflow: hidden; border: 1px solid var(--linha); border-radius: 14px; background: var(--fundo); }
+  .palco iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; touch-action: manipulation; }
+  .nota { margin: 0 0 12px; font-size: 15px; color: var(--suave); }
+</style>
+</head>
+<body>
+  <div class="topo">
+    <div>
+      <div class="seg seg-teste" id="pista" role="group" aria-label="Meus resultados: a pista na caixa ou solta"><button type="button" data-p="caixa" aria-pressed="true">Pista na caixa</button><button type="button" data-p="solta" aria-pressed="false">Pista solta no fundo (teste)</button></div>
+      <div class="seg" id="acoes"><button type="button" id="bt-inicio" aria-pressed="false">Voltar ao Início</button><button type="button" id="bt-denovo" aria-pressed="false">Ver a corrida de novo</button></div>
+    </div>
+    <div>
+      <div class="seg" id="vista" role="group" aria-label="O que mostrar"><button type="button" data-v="depois" aria-pressed="true">Só o depois</button><button type="button" data-v="lado" aria-pressed="false">Antes e depois</button></div>
+      <div class="seg" id="larg" role="group" aria-label="Largura da tela"><button type="button" data-w="1440" aria-pressed="true">1440</button><button type="button" data-w="1280" aria-pressed="false">1280</button></div>
+    </div>
+  </div>
+  <p class="nota" id="nota">A janela tem o tamanho da tela do computador: role dentro dela. Escolha uma matéria e um tema em “O que você vai estudar hoje?” para ver os cartões do plano alternando.</p>
+  <div class="lado so-depois" id="lado">
+    <div class="col col-antes"><h3>Antes<small>como você viu por último</small></h3><div class="palco"><iframe id="antes" src="inicio/pro14.html?jeito=a&tit=marca" title="Aba Início como você viu por último"></iframe></div></div>
+    <div class="col"><h3>Depois<small>com a cara do resto do site</small></h3><div class="palco"><iframe id="depois" src="inicio/pro15.html?jeito=a" title="Aba Início: plano alternando, flashcards e caixas como no resto do site"></iframe></div></div>
+  </div>
+<script>
+  const antes = document.getElementById('antes'), depois = document.getElementById('depois'), lado = document.getElementById('lado');
+  const quadros = [antes, depois];
+  let larg = 1440, pista = 'caixa';
+  // a janela tem a proporção da tela do computador (1440 x 900 ou 1280 x 800) e rola por dentro
+  const ajusta = () => {
+    quadros.forEach((f) => {
+      const palco = f.parentElement; palco.style.maxWidth = (larg + 2) + 'px';
+      const w = palco.clientWidth; if (!w) return;
+      const s = Math.min(1, w / larg), h = Math.round(larg * 900 / 1440);
+      f.style.width = larg + 'px'; f.style.height = h + 'px'; f.style.transform = 'scale(' + s + ')'; palco.style.height = Math.ceil(h * s) + 'px';
+    });
+    try { parent.aoAlturaOp15 && parent.aoAlturaOp15(); } catch (e) { /* aberta sozinha */ }
+  };
+  const marca = (id, attr, v) => document.querySelectorAll('#' + id + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset[attr] === v)));
+  const grupo = (id, attr, ao) => document.querySelectorAll('#' + id + ' button').forEach((b) => b.addEventListener('click', () => { marca(id, attr, b.dataset[attr]); ao(b.dataset[attr]); }));
+  grupo('larg', 'w', (v) => { larg = +v; ajusta(); setTimeout(ajusta, 500); });
+  grupo('vista', 'v', (v) => { lado.classList.toggle('so-depois', v === 'depois'); ajusta(); setTimeout(ajusta, 500); });
+  // o teste da pista: dentro da caixa ou recortada, solta sobre o fundo; a página de fora também chama isto
+  window.mostraPista15 = (v) => {
+    pista = v === 'solta' ? 'solta' : 'caixa'; marca('pista', 'p', pista);
+    try { const jan = depois.contentWindow; jan.mudaPista15(pista); jan.vai14(''); depois.contentDocument.querySelector('.pv').scrollIntoView({ block: 'center' }); } catch (e) { depois.src = 'inicio/pro15.html?jeito=a&pista15=' + pista; }
+  };
+  grupo('pista', 'p', (v) => window.mostraPista15(v));
+  document.getElementById('bt-inicio').addEventListener('click', () => { try { depois.contentWindow.vai14(''); depois.contentWindow.scrollTo(0, 0); } catch (e) { /* quadro ainda abrindo */ } });
+  document.getElementById('bt-denovo').addEventListener('click', () => { try { const jan = depois.contentWindow; jan.vai14(''); depois.contentDocument.querySelector('.pv').scrollIntoView({ block: 'center' }); jan.__pista.corre(); } catch (e) { /* quadro ainda abrindo */ } });
+  window.ajustaQuadros = () => {};
+  quadros.forEach((f) => f.addEventListener('load', () => { setTimeout(ajusta, 300); }));
+  addEventListener('resize', ajusta);
+  ajusta(); setTimeout(ajusta, 800);
+</script>
+</body>
+</html>

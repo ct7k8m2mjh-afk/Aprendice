@@ -727,38 +727,32 @@
    "passos": [
     {
      "faz": "Anote os dados",
-     "conta": "W: 100 J | Q_q: 250 J | Q_f: ?",
-     "porque": "O trabalho entra no refrigerador e os 250 J são entregues ao exterior.",
+     "conta": "W = 100 J | Q_q = 250 J | Q_f = ?",
+     "porque": "W é o trabalho que o refrigerador consome; Q_q, o calor entregue ao ambiente exterior; Q_f, o calor retirado de dentro, que se pede.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte o balanço de energia",
-     "conta": "Q_q = W + Q_f → 250 = 100 + Q_f",
-     "porque": "Em um ciclo o gás volta ao estado inicial; a energia que entra (W e Q_f) é igual à que sai (Q_q).",
-     "tipo": "calcular"
+     "conta": "Q_q = Q_f + W",
+     "porque": "Em um ciclo o gás volta ao estado inicial e não guarda energia. Tudo que entra (calor de dentro e trabalho) sai como calor para fora.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Isole o calor retirado",
-     "conta": "Q_f = 250 − 100 → Q_f = 150 J",
-     "porque": "O 100 passa para o outro lado subtraindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Q_f = 150 J → A",
-     "porque": "É a energia retirada do interior por ciclo.",
+     "faz": "Substitua e isole o calor retirado",
+     "conta": "250 = Q_f + 100 → Q_f = 250 − 100 → Q_f = 150 J",
+     "porque": "O 100 passa para o outro lado subtraindo. Alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 150J, retirados do interior por ciclo.",
    "checagem": "Desempenho do refrigerador: Q_f/W = 150/100 = 1,5, valor positivo e plausível; e 150 + 100 = 250 J fecha com o que sai para o ambiente.",
    "erradas": {
-    "B": "Não confere: 200 + 100 = 300 J, diferente dos 250 J entregues ao exterior.",
-    "C": "Não confere: 300 + 100 = 400 J; e 300 J retirados já seriam mais que os 250 J entregues, o que viola a conservação de energia.",
-    "D": "Não confere: 400 + 100 = 500 J, o dobro dos 250 J entregues ao exterior.",
-    "E": "Não confere: 500 + 100 = 600 J, muito acima dos 250 J entregues ao exterior."
+    "B": "Não confere: quem marca 200 J sabe que o calor retirado é menor que o entregue, mas desconta só 50 J. O trabalho é 100 J: 250 − 100 = 150 J.",
+    "C": "Não confere: quem soma o trabalho em vez de subtrair acha 250 + 100 = 350 J, que não está na lista, e cai num valor próximo, como 300 J. O calor retirado é menor que os 250 J entregues.",
+    "D": "Não confere: quem soma o trabalho acha 250 + 100 = 350 J e cai num valor próximo, como 400 J. Os 250 J já incluem o trabalho: 250 − 100 = 150 J.",
+    "E": "Não confere: 500 J é o dobro dos 250 J. O refrigerador não pode retirar de dentro mais calor do que entrega fora: 250 J já é o calor retirado mais 100 J de trabalho."
    },
-   "armadilha": "Somar trabalho e calor entregue (250 + 100); o calor entregue já inclui o trabalho, então se subtrai.",
+   "armadilha": "Somar em vez de subtrair: 250 + 100 = 350 J nem está na lista e empurra para C ou D. Os 250 J entregues já incluem os 100 J de trabalho.",
    "alerta": "",
    "essencial": {
     "pede": "O calor retirado do interior por ciclo, sabendo o trabalho e o calor entregue ao exterior.",
@@ -774,16 +768,16 @@
   ],
   "quadro": [
    {
-    "linha": "Q_q = W + Q_f",
-    "nota": "conservação no ciclo"
+    "linha": "Q_q = Q_f + W",
+    "nota": "o que sai = o que entra"
    },
    {
-    "linha": "250 = 100 + Q_f",
-    "nota": "substitui"
+    "linha": "250 = Q_f + 100",
+    "nota": "troca pelos valores"
    },
    {
-    "linha": "Q_f = 250 − 100 = 150 J",
-    "nota": "100 passa subtraindo"
+    "linha": "Q_f = 150 J",
+    "nota": "calor retirado"
    }
   ],
   "visual": null,
@@ -796,7 +790,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdaf20593": {
   "n": "15",

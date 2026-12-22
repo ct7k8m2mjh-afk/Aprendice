@@ -57,8 +57,17 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F08.3 | 102 | 848 | 840 | 102 | 31 de 102 (1ª); 2ª: letras certas em todas, 57 de 71 só com a resolução; 7 das 14 restantes tiveram 3ª correção, as outras usam valor conhecido ou leitura da banca, dito no passo | todas conferem; P210886d9 com ressalva; Pca5f62a3 (B) conferida; P6d5868c2 e P55d984ca (preliminares, conferem) |
 | F08.4 | 47 | 392 | 389 | 47 | 7 de 47 (1ª); 2ª: 39 de 40 letras certas, 35 só com a resolução; 4 das 5 restantes tiveram 3ª correção; em P215e58ff o leigo marcou B, contra a oficial A (gabarito contestado) | P215e58ff (UFRR 2024 q32) CONTESTADO, o dono decide; as demais conferem; P42642b2d só tem preliminar (C), confere |
 | F08.5 | 49 | 398 | 391 | 49 | 35 de 49 (1ª); 2ª: 13 de 14 letras certas, 6 só com a resolução; 6 das 8 restantes tiveram 3ª correção; em P78bf7103 o leigo marcou A, contra a oficial D (gabarito contestado) | P78bf7103 (Unicamp Indígena 2022 q19) CONTESTADO, o dono decide; P7af99cc3 e P1fe9a918 com ressalva; P707f333f e P9cfdd21a (preliminares, conferem) |
+| F08.6 | 66 | 497 | 490 | 66 | 2 de 66 (1ª); 2ª: letras certas em todas, 58 de 64 só com a resolução; 3 das 6 restantes tiveram 3ª correção; Pa2da1a43 (premissa impossível) e Pc845e935 (constante que a prova não dá) ficam no limite, dito no passo; P03da1d67 usa lei geral explicada no passo | Pa2da1a43 (UNIRG 2022/2 q26) CONTESTADO, o dono decide; as demais conferem; P6b504a3e e P5d71170c (preliminares, conferem) |
+| F08.7 | 56 | 448 | 446 | 56 | 4 de 56 (1ª); 2ª: letras certas em todas, 47 de 52 só com a resolução; 3 das 5 restantes tiveram 3ª correção; P6c5e303f (gás monoatômico que a prova não diz) e P44ac83a0 (1 atm, valor a saber) ficam no limite, dito no passo | todas conferem; P0e87de45, Pe1bf4a77 e P1be3a71f com ressalva; P04e4e918 (preliminar, confere) |
+| F08.8 | 33 | 213 | 207 | 33 | 14 de 33 (1ª); 2ª: 18 de 19 letras certas, 11 só com a resolução; Paeaa0a83 (sentido da seta) errada na 2ª, refeita e certa na 3ª; 5 das 8 tiveram 3ª correção, as outras 3 usam lei geral ou trecho escondido pela ferramenta | todas mantidas; P4e91097e (ITA 2020 q15) com ressalva: dois professores marcaram C; P193cf99a com ressalva |
+| F09.1 | 28 | 210 | 207 | 28 | 8 de 28 (1ª); 2ª: letras certas em todas, 17 de 20 só com a resolução; as 3 restantes tiveram 3ª correção | todas conferem; P2df8bfb5 com ressalva |
+| F09.2 | 21 | 122 | 119 | 21 | 8 de 21 (1ª); 2ª: letras certas em todas, 10 de 13 só com a resolução; 2 das 3 restantes tiveram 3ª correção; P1fc9ddce depende de seguir o desenho da sala, dito no passo | todas conferem; P1fc9ddce confirmada por segundo professor; P4164d3e5 (preliminar, confere) |
 
 ## Para a coordenação
+
+- **ORDEM DO DONO, 22/12/2026, todas as matérias:** "Pause TODAS AS SUPER REVISÕES, DE TODAS AS MATÉRIAS, FALA ISSO PRO SEU SUPERIOR".
+  A coordenadora original está arquivada; a ordem foi passada direto às sessões de Geografia (SR-6) e Inglês (SR-8). Não abrir nem
+  retomar super revisão de nenhuma matéria até o dono mandar.
 
 - **Gabarito com ressalva, avaliar** Peeafb65b (PUC Minas 2021/2 Medicina q40, F06.2; oficial B, 200 N): o enunciado põe o corpo a
   "2R a partir da superfície" (3R do centro, cerca de 89 N, sem alternativa); os 200 N só saem com 2R contado do centro. O texto ainda diz
@@ -153,6 +162,34 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   IV), lendo a IV ("c² indica o quanto de energia está associada a uma quantidade de massa") como correta. A leitura da
   banca (quem diz a energia é m·c², não c² sozinho) se sustenta; vale o definitivo. A resolução explica a leitura.
   (urca.br bloqueado nesta sessão: o documento de recursos não foi reaberto aqui.)
+- **Print a recortar** Pcd6a9794 (UFU 2023 q19, F08.8): base cortada, a alternativa D (a correta) aparece pela metade.
+- **Transcrição** P55dfb6e8 (UECE 2024.2, F08.8): "T**1**" e "T**2**" gravados com negrito no lugar do índice (T₁, T₂);
+  quebra de linha sobrando em "com / temperaturas".
+- **Gabarito com ressalva** P193cf99a (PUC Minas 2026, F08.8; oficial B): os 30% do enunciado passam do limite de Carnot
+  entre 110 °C e 20 °C (23,5%); a letra não muda.
+- **Transcrição** P9312c3cf (Fatec 2020, F09.1): a alternativa E traz grudados o texto de apoio e o "37"; Pb806c4e7 (UECE
+  2024, F09.1): a alternativa D traz grudada a nota "H é a distância...".
+- **Transcrição** (F09.4; prints certos): P171eff8f (Fatec 2025) a 1ª lacuna sai "sofrem ()", sem o traço; falta o √ do índice em P8caf995d (√3), Pe8167324 (√2) e P3e48cf43 (√2);
+  texto e alternativas embaralhados em P3e48cf43 e Pdd874c02; alternativas vazias em P8e7cdb06, P3e48cf43 e P861dfd20; sobra na
+  alternativa E de Pc00d6225 ("Dado: índice..."), Pbcbb3398 ("#####") e Pecd60126 ("Questão 17"); n₁ e n₂ trocados por
+  caracteres estranhos em Pbcbb3398.
+- **Transcrição** (F09.3; prints certos): P3491c2fd (UFT 2023) frações das alternativas embaralhadas (A = R/2, B = R, C = 3R/2,
+  D = 2R) e prova mostra "QUESTÃO 24", registro 56 (conferir numeração); P63e205aa (Unesp 2022) alternativas A a D vazias e E
+  com letras soltas; P4ce2dde7 (Unesp 2026) faltam o v e os valores 8/11 m e 20/29 m; P5220faad (ENEM 2024) alternativas dentro
+  do texto, campo vazio e "ENEM2024..." repetido no fim.
+- **Transcrição** (F09.2): P3ee5e3b2 (FMABC) perdeu a fração x/y em "o valor da razão é"; Pdbc0a62d (UERR) tem os θ quebrados
+  (e a figura da própria prova traz "30 ºC" no lugar de 30°); P5266e32b (PUCPR) tem V_L e V_M soltos. Os prints estão certos.
+- **Gabarito com ressalva** P2df8bfb5 (UEA SIS 2027, F09.1; oficial D): a prova não diz de que lado se olha o fundo da câmara
+  (por trás dá D, por dentro daria C). Dito no 1º passo.
+- **Gabarito com ressalva** P4e91097e (ITA 2020 q15, F08.8; oficial E): dois professores às cegas marcaram C, tratando M1 como
+  máquina real (T < 225 K, I correta). A E se sustenta porque os dados só garantem T ≤ 225 K e o enunciado não diz que a
+  máquina é real nem ideal. Letra mantida; a resolução tem de mostrar as duas leituras. O dono pode decidir diferente.
+- **Gabarito com ressalva** P0e87de45 (F08.7; oficial B): pela área p × V o trabalho isotérmico seria cerca de 1074 cal, não
+  os 2500 cal do enunciado; a B é a única com 32 L e trabalho igual ao calor dado. Aviso no último passo.
+- **Gabarito com ressalva** Pe1bf4a77 (Unifor 2025/1 q17, F08.7; oficial A): de 300 K a 900 K o gás ideal ganharia no mínimo
+  2400 kJ, não 560 kJ; a A vale pelo balanço de trabalhos que a banca pede. Aviso no último passo.
+- **Gabarito com ressalva** P1be3a71f (F08.7; oficial C): a frase da E também é verdadeira, mas vale para qualquer
+  transformação; só a C descreve a forma adiabática do texto.
 - **Gabarito confirmado com ressalva** Pdaa444fc (UEG 2024, F01.4): oficial D (2,03 anos, tempo do astronauta); as
   alternativas dizem "anos terrestres" e o tempo na Terra (4,67 anos) é a B. Segundo professor confirmou D com certeza
   alta; a resolução deixa claro que "anos terrestres" é só a unidade.
@@ -216,6 +253,14 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   P606559b0 e P780f62ad (sem expoente), P4e43cb4c e Pa516b46a (símbolos quebrados).
 - DADO, F06.2: alternativas extraídas embaralhadas ou com número errado, print certo: P16f8559e, P1eb72652, Pd09ea612, P602bdb09, Pa02b1056,
   Pe75e787b; "31" colado na D em Peeafb65b e P3db0ae9a.
+- TELA, F05.1 a F08.5 (36 questões, claro 1440 e escuro 1280; todas abertas, com a animação rodada até o fim e o estado final de
+  cada passo olhado; os quadros do meio não, e o corte no pé da folha medido por programa só no claro 1440). CÓDIGO, ALTA: a folha
+  do caderno esconde o que passa dela e a roda do mouse não rola: em P30a69130 a última linha do passo 4 ficava cortada no fim, a 1440
+  (texto encurtado para caber; o defeito do código continua para qualquer passo comprido). Média: em Pfa0cd764 o risco do "V cancela" cai na
+  linha do passo 3; o motor risca termos que não se cancelam em P30a69130 (2M × 20²) e P0228b265 (1²). Baixa: "(", ")", "." ou ","
+  separados da fração na quebra de linha (Pd227a6f5, P602bdb09, P97b333b3, Pd59979ac); frações de linhas seguidas se encostam
+  (P602bdb09, alternativa A, 1280); hífen vira sinal de menos na conta; −8/6 fica apagado depois da animação (Pc5279542, 1280).
+  Capturas em scratchpad tela-F05-08/. DADO corrigido: Pafefa5c8 (rótulos θ₂ e θ₃), Pdbde9dc5 (fração dentro de fração e hífen).
 - TELA, F03.6 a F04.5 (29 questões, claro 1440 e escuro 1280; parte dos blocos e quadros olhada por amostra ou só no claro): nada grave. CÓDIGO, média: (1) P24553b9c passo 2, o motor risca o 0,1 e o 10
   em "0,1 × 2 × 10 = 2 N", como se cancelassem (mesmo defeito de P34d3dead); (2) número com separador de milhar ou número e unidade quebram em
   duas linhas a 1440 px ("2 | 580", "22 | 000 J", "1 000 000 | J"; Pf688b0f1, P1e680265, P2acbabe0, Pb7f80e05): usar espaço que não quebra.
@@ -295,5 +340,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F08.6 (corretor), F08.7 (professor e leigo); rebuild, checa.py e tela de F05 em diante
+## CONTINUAR DE: PAUSADA por ordem do dono (22/12/2026). Só retomar quando ele mandar.
+Na retomada: F09.3 (patches e ajustes gravados; falta a 2ª rodada do leigo, 30 questões), F09.4 (patches prontos em `pausa-fis/`, NÃO
+aplicados; aplicar e passar ao professor novo), F09.5 (professor e leigo prontos em `pausa-fis/`; falta o corretor); depois rebuild,
+checa.py e tela de F08.6 em diante.
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

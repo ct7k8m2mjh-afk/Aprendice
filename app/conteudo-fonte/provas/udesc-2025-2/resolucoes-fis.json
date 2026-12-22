@@ -708,13 +708,13 @@
     },
     {
      "faz": "Julgue a II",
-     "conta": "II: colisão elástica não perde energia: falsa",
+     "conta": "II: diz que a energia diminui no choque: falsa",
      "porque": "Colisão perfeitamente elástica é a que conserva a energia cinética (a energia do movimento). O enunciado diz que as colisões são assim, então nada vira calor.",
      "tipo": "eliminar"
     },
     {
      "faz": "Julgue a III",
-     "conta": "III: só a energia média é fixada por T: falsa",
+     "conta": "III: diz que todas aceleram por igual: falsa",
      "porque": "Na fórmula do enunciado, Ec = (3/2) × k × T, k é uma constante. Ela dá só a energia média: os choques ao acaso deixam umas moléculas rápidas e outras lentas, e elas não aceleram por igual.",
      "tipo": "eliminar"
     },
@@ -765,11 +765,11 @@
     "nota": "movimento caótico"
    },
    {
-    "linha": "II: colisão elástica não perde energia: falsa",
+    "linha": "II: diz que a energia diminui no choque: falsa",
     "nota": "dado do enunciado"
    },
    {
-    "linha": "III: só a energia média é fixada por T: falsa",
+    "linha": "III: diz que todas aceleram por igual: falsa",
     "nota": "média não é cada uma"
    },
    {
@@ -793,6 +793,7 @@
    "lote": "fis-0026"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -827,32 +828,32 @@
    "passos": [
     {
      "faz": "Converta para kelvin",
-     "conta": "T₂ = 18 + 273 = 291 K | T₁ = 115 + 273 = 388 K",
-     "porque": "A fórmula de Carnot só vale com temperaturas absolutas.",
+     "conta": "T_f = 18 + 273 → T_f = 291 K | T_q = 115 + 273 → T_q = 388 K",
+     "porque": "T_f é a fonte fria e T_q, a quente. A razão entre temperaturas só vale em kelvin, que é °C + 273.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a razão",
-     "conta": "T₂/T₁ = 291/388 = 0,75",
-     "porque": "291 = 3 × 97 e 388 = 4 × 97.",
-     "tipo": "calcular"
+     "faz": "Escreva o rendimento em letras",
+     "conta": "η = 1 − Q_f/Q_q → η = 1 − T_f/T_q",
+     "porque": "Rendimento (η) é a parte do calor recebido (Q_q) que não é rejeitada (Q_f). No ciclo de Carnot, Q_f/Q_q é igual a T_f/T_q.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Calcule o rendimento",
-     "conta": "η = 1 − 0,75 = 0,25 = 25%",
-     "porque": "É a alternativa E.",
+     "faz": "Calcule",
+     "conta": "η = 1 − 291/388 → η = 1 − 0,75 → η = 0,25",
+     "porque": "291 = 3 × 97 e 388 = 4 × 97, então a razão é 3/4 = 0,75. 0,25 é 25%: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 25%.",
    "checagem": "Pela diferença: η = (T₁ − T₂)/T₁ = (388 − 291)/388 = 97/388 = 1/4 = 25%.",
    "erradas": {
-    "A": "Sai de responder a razão T₂/T₁ = 291/388 = 75% em vez de 1 − T₂/T₁.",
-    "B": "Não confere: 50% exigiria T₂ = T₁/2 = 194 K, mas a fonte fria está a 291 K.",
-    "C": "Não confere: 6,5% exigiria T₂/T₁ = 0,935, mas 291/388 = 0,75.",
-    "D": "Não confere: 93% exigiria T₂/T₁ = 0,07; nem com as temperaturas em °C (1 − 18/115 ≈ 84%) se chega a isso."
+    "A": "Sai de parar na razão 291/388 = 0,75. Essa é a parte do calor rejeitada para a fonte fria; o rendimento é o que falta para 1: 25%.",
+    "B": "Não confere: 50% exigiria fonte fria com metade da temperatura da quente, 388/2 = 194 K. Ela está a 291 K, três quartos da quente.",
+    "C": "Não confere: rendimento tão baixo só com fontes quase à mesma temperatura, razão 0,935. Aqui a razão é 291/388 = 0,75.",
+    "D": "Não confere: quem usa °C acha 1 − 18/115 ≈ 84%, e 93% é o valor mais próximo da lista. Em kelvin, 1 − 291/388 = 25%."
    },
-   "armadilha": "Usar °C na fórmula de Carnot, ou responder T₂/T₁ em vez de 1 − T₂/T₁.",
+   "armadilha": "Parar na razão 291/388 = 75% e marcar A. Essa é a parte rejeitada; o rendimento é 1 − 0,75 = 25%.",
    "alerta": "",
    "essencial": {
     "pede": "O rendimento de Carnot entre 18 °C e 115 °C.",
@@ -868,16 +869,16 @@
   ],
   "quadro": [
    {
-    "linha": "T₂ = 291 K ; T₁ = 388 K",
-    "nota": "kelvin"
+    "linha": "η = 1 − T_f/T_q",
+    "nota": "Carnot, em kelvin"
    },
    {
-    "linha": "T₂/T₁ = 291/388 = 0,75",
-    "nota": "razão"
+    "linha": "η = 1 − 291/388",
+    "nota": "troca pelos valores"
    },
    {
-    "linha": "η = 1 − 0,75 = 25%",
-    "nota": "rendimento"
+    "linha": "η = 0,25",
+    "nota": "25%"
    }
   ],
   "visual": null,
@@ -890,7 +891,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0027"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf2611fd6": {
   "n": "63",

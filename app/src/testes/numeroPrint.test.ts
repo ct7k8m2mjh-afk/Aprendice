@@ -101,5 +101,10 @@ describe('"Ver em texto" embaixo do print (varredura de 22/12/2026)', () => {
     expect(textoIncompleto('uma área de 20 m2', 'fis')).toBe(true);
     expect(textoIncompleto('uma área de 20 km2', 'geo')).toBe(false);
     expect(textoIncompleto('Leia o texto.\n(A) um\n(B) dois', 'mat')).toBe(false);
+    // letra embaralhada (PUC-SP 2024) e sinal perdido; o travessão invisível volta a ser travessão (PUC-Campinas 2026)
+    expect(textoIncompleto('-v0-u-|-vŊ\u0002;l࢛v\u0002ķ-1oul-\u0086uuol7o', 'bio')).toBe(true);
+    expect(textoIncompleto('2,4 \u001f 1033', 'bio')).toBe(true);
+    expect(textoIncompleto('o sono \u0010 ou a falta \u0010 pode', 'ing')).toBe(false);
+    expect(textoDoPrint('o sono \u0010 ou a falta de \u0010 pode ter sono')).toBe('o sono – ou a falta de – pode ter sono');
   });
 });

@@ -1530,39 +1530,39 @@
    "pista": "Pergunte onde a geladeira joga calor fora e o que acontece com essa troca se o ar em volta estiver mais quente.",
    "passos": [
     {
-     "faz": "Localize onde a geladeira libera calor",
-     "conta": "interior → Q_frio → refrigerante → compressor (W) → condensador → Q_quente → ar externo",
-     "porque": "O calor retirado de dentro tem de ser entregue ao ar de fora pelo condensador. É ali que a instalação perto do fogão ou do sol atrapalha.",
+     "faz": "Veja o que a geladeira faz com o calor",
+     "conta": "Q_quente = Q_frio + W",
+     "porque": "Ela tira calor de dentro (Q_frio) e joga fora (Q_quente), somado ao trabalho (W) do compressor, o motor que comprime o gás refrigerante e gasta a energia elétrica.",
      "tipo": "localizar"
     },
     {
-     "faz": "Compare o ar frio com o ar quente",
-     "conta": "ar externo mais quente → diferença condensador − ar menor → menos calor sai por segundo",
-     "porque": "O calor flui do mais quente para o mais frio, e o fluxo cai quando a diferença de temperatura diminui.",
+     "faz": "Ache onde o calor sai",
+     "conta": "condensador: o gás perde calor para o ar e vira líquido",
+     "porque": "É a grade atrás da geladeira. Virar líquido (liquefação) exige perder calor.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ponha ar quente em volta",
+     "conta": "ar mais quente: sai menos calor por segundo",
+     "porque": "O calor passa do mais quente para o mais frio. Quanto menor a diferença de temperatura, mais devagar ele passa.",
      "tipo": "comparar"
     },
     {
-     "faz": "Veja a consequência no refrigerante",
-     "conta": "refrigerante perde calor com dificuldade → liquefaz com dificuldade → compressor eleva mais a pressão e a temperatura (mais W)",
-     "porque": "Para o gás voltar a ser líquido, ele precisa perder calor. Com o ar quente, o compressor tem de comprimir mais (ou funcionar por mais tempo), e esse trabalho é a energia elétrica gasta.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue ao consumo e à alternativa",
-     "conta": "mais W do compressor → mais energia elétrica → alternativa D",
-     "porque": "O único componente que consome energia é o compressor; a alternativa que liga a liquefação no condensador ao trabalho dele explica o aumento do consumo.",
+     "faz": "Veja quem compensa",
+     "conta": "compressor: mais trabalho para liquefazer o gás",
+     "porque": "Comprimir é dar trabalho ao gás: a energia dele aumenta e ele esquenta. Mais comprimido, fica mais quente que o ar, volta a perder calor e vira líquido. Esse trabalho extra é energia elétrica gasta: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a liquefação do refrigerante no condensador exige mais trabalho do compressor.",
    "checagem": "Pense no caso extremo: se o ar em volta estivesse na mesma temperatura do condensador, nenhum calor sairia e o gás não se liquefaria. Quanto mais perto desse extremo, mais o compressor precisa trabalhar, coerente com a recomendação dos manuais.",
    "erradas": {
-    "A": "A alternativa culpa a condução e não explica o gasto. O condensador cede calor ao ar sobretudo por convecção e irradiação, e o consumo vem do trabalho extra do compressor, que A não cita.",
-    "B": "Inverte o efeito: com o ar mais quente, o refrigerante no condensador esfria mais devagar, não mais rapidamente.",
-    "C": "O interior é isolado e o termostato mantém a temperatura programada; o que muda é o esforço do compressor para mantê-la. O consumo não aumenta por o interior esquentar significativamente.",
-    "E": "Não responde ao porquê do consumo: o que gasta energia é o compressor, e E fala só das correntes de ar, sem ligar ao trabalho exigido para liquefazer o refrigerante."
+    "A": "Quem marca A percebe que o calor sai com mais dificuldade, mas para na condução. O condensador cede calor ao ar sobretudo por convecção e irradiação, e A não diz quem gasta mais energia: o compressor.",
+    "B": "Quem marca B inverte o efeito do ar quente. Com menos diferença de temperatura, o refrigerante esfria mais devagar no condensador, e não mais rapidamente.",
+    "C": "Quem marca C pensa que o calor do fogão entra e esquenta os alimentos. O interior é isolado e o termostato mantém a temperatura; o que cresce é o trabalho do compressor.",
+    "E": "Quem marca E pensa no ar parado atrás da geladeira. Mas a recomendação é sobre calor, não sobre espaço para o ar circular, e E não explica o gasto: quem consome energia é o compressor."
    },
-   "armadilha": "Achar que a geladeira gasta mais porque o calor de fora entra nela, quando o problema é ela não conseguir jogar fora o calor no condensador.",
+   "armadilha": "Achar que a geladeira gasta mais porque o calor entra e esquenta o interior, e marcar C. A dificuldade é jogar o calor fora, no condensador.",
    "alerta": "",
    "essencial": {
     "pede": "Por que a geladeira instalada perto de fontes de calor consome mais energia.",
@@ -1579,19 +1579,15 @@
   "quadro": [
    {
     "linha": "Q_quente = Q_frio + W",
-    "nota": "o calor jogado fora inclui o trabalho do compressor"
+    "nota": "calor jogado fora"
    },
    {
-    "linha": "ar mais quente → (T_condensador − T_ar) menor",
-    "nota": "a diferença de temperatura cai"
+    "linha": "ar mais quente: sai menos calor por segundo",
+    "nota": "troca difícil no condensador"
    },
    {
-    "linha": "menos calor sai → liquefação difícil",
-    "nota": "o refrigerante não esfria o bastante"
-   },
-   {
-    "linha": "compressor: W maior → consumo maior",
-    "nota": "resposta D"
+    "linha": "compressor: mais trabalho para liquefazer o gás",
+    "nota": "mais consumo"
    }
   ],
   "visual": null,
@@ -1609,7 +1605,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P0c1828f0": {
   "n": "130",

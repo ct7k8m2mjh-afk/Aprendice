@@ -102,6 +102,8 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
   `respostas` traz `imgs` com os ids; para ver, ler o artefato com `path` igual ao id. Pode vir só imagem, sem texto. Ao republicar,
   não passar `capabilities` (a página declara `db` e `assets`). Ela mostra só as 3 últimas da lista: **no máximo 3 propostas sem
   resposta ao mesmo tempo** (com 4, a mais antiga some para o dono). Página cheia: espere uma resposta ou combine com a coordenação.
+  A página guarda no máximo 512 arquivos (chegou ao limite em 22/12/2026; tirei 140 imagens antigas sem proposta). Se a publicação falhar
+  com "manifest exceeds 512 entries", mande junto, com `null`, imagens que nenhuma proposta da lista usa mais.
 
 ## 5. Publicar (passo a passo da coordenação)
 
@@ -117,6 +119,8 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
    `outputDirectory` `dist`, `nodeVersion` `22.x`, `sourceFilesOutsideRootDirectory` `true`. A montagem leva de 7 a 10
    minutos. Na Vercel só esse ramo monta: os outros são cancelados sozinhos, e a `main` falha sozinha (não tem a pasta
    `app`). Não ligar `VITE_CONTAS_REAIS` na Vercel.
+   Se o ambiente abrir um pedido de permissão, ele some quando chega mensagem de outra sessão: peça com o dono presente, sem mandar
+   mensagem a ninguém enquanto espera. Em 22/12/2026 ele liberou essa ferramenta no conector da Vercel.
 6. Esperar o site no ar trocar de versão (o nome do arquivo `assets/index-….js` muda) e só então rodar `fumaca.cjs`
    contra `https://aprendice.vercel.app/`.
 7. Registrar em `docs/resolucoes/publicacao.json`, passar a lição da entrega ao `APRENDIZADOS.md`, avisar a sessão que entregou e

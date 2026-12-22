@@ -497,38 +497,44 @@
    "passos": [
     {
      "faz": "Leia as etapas no gráfico",
-     "conta": "1→2 isotérmica (T1) | 2→3 adiabática | 3→4 isotérmica (T2) | 4→1 adiabática",
-     "porque": "O gráfico marca cada trecho e mostra 1-2 sobre a linha T1 e 3-4 sobre a linha T2.",
+     "conta": "1-2 e 3-4: isotérmicas | 2-3 e 4-1: adiabáticas",
+     "porque": "Isotérmica: temperatura constante, com troca de calor. Adiabática: sem troca de calor, e a temperatura muda.",
      "tipo": "localizar"
     },
     {
-     "faz": "Descarte as isotérmicas com temperatura variando",
-     "conta": "isotérmica → T constante → A e C caem",
-     "porque": "A diz que em 1-2 o gás cede calor e esfria; C diz que na compressão isotérmica a temperatura sobe. Isotérmica não muda a temperatura (e em 1-2 o gás recebe calor da fonte quente).",
+     "faz": "Teste A e C",
+     "conta": "isotérmica: a temperatura não muda",
+     "porque": "A diz que ela diminui; C, que aumenta: falsas. Em 1-2 o gás recebe calor da fonte quente e fica em T₁; em 3-4 cede à fonte fria e fica em T₂.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Descarte as que trocam calor na adiabática",
-     "conta": "adiabática → Q = 0 → B cai",
-     "porque": "B atribui a expansão 2-3 a troca de calor e diz que o gás esquenta; na adiabática não há troca de calor e, na expansão, o gás esfria (de T1 para T2).",
+     "faz": "Teste B",
+     "conta": "2-3: sem troca de calor, esfria de T₁ para T₂",
+     "porque": "B diz que há troca de calor e que o gás esquenta: falsa. Ele se expande gastando a própria energia.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Confira a compressão adiabática 4-1",
-     "conta": "Q = 0 → ΔU = −W > 0 → T2 → T1",
-     "porque": "Na compressão o trabalho é feito sobre o gás; sem troca de calor, essa energia aumenta a energia interna e a temperatura sobe de T2 para T1, ponto 1.",
+     "faz": "Teste E",
+     "conta": "trabalho do ciclo = área dentro da curva",
+     "porque": "Trabalho é a área sob a curva. A ida, por cima, tem mais área que a volta, por baixo; a diferença é a área de dentro. E diz que o trabalho é nulo: falsa.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Confira D, o trecho 4-1",
+     "conta": "ΔU = Q − W → ΔU = 0 − W → ΔU = −W",
+     "porque": "A variação da energia interna (U) é o calor (Q) menos o trabalho do gás (W). Sem calor, Q = 0; na compressão W é negativo, e ΔU fica positiva. O gás esquenta de T₂ para T₁: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — Na compressão adiabática 4-1, o gás não troca calor com o meio e a temperatura sobe de T2 para T1.",
    "checagem": "No gráfico, o ponto 4 está sobre a isoterma T2 e o ponto 1 sobre a isoterma T1, que fica mais alta no diagrama: ir de 4 para 1 é passar da temperatura fria para a quente.",
    "erradas": {
-    "A": "Em 1-2 o gás está em contato com a fonte quente e recebe calor; sendo isotérmica, a temperatura fica constante em T1.",
-    "B": "Na adiabática 2-3 não há troca de calor, e a expansão faz a temperatura cair de T1 para T2, não subir.",
-    "C": "A compressão isotérmica é 3-4, não 3-2; nela o gás cede calor à fonte fria e a temperatura fica constante em T2.",
-    "E": "O trabalho no ciclo não é nulo: é a área dentro da curva fechada, positiva no sentido horário 1-2-3-4. É assim que a máquina produz trabalho."
+    "A": "Quem marca A pensa que o gás esfria sempre que se expande. Em 1-2 ele recebe calor da fonte quente enquanto se expande, e a temperatura fica em T₁.",
+    "B": "Quem marca B acha que toda mudança de temperatura vem de troca de calor. Na adiabática não há troca; ao se expandir, o gás gasta a própria energia e esfria de T₁ para T₂.",
+    "C": "Quem marca C acha que comprimir sempre esquenta. Na isotérmica 3-4 o gás cede calor à fonte fria e fica em T₂. E o trecho nem é 3-2: é 3-4.",
+    "E": "Quem marca E acha que, voltando ao ponto 1, tudo se anula. Só a energia interna volta; o trabalho é a área do ciclo. E o gás não está isolado: troca calor com as duas fontes."
    },
-   "armadilha": "Confundir isotérmica (temperatura fixa, troca calor) com adiabática (sem troca de calor, temperatura muda).",
+   "armadilha": "Achar que comprimir sempre esquenta e marcar C. Na compressão isotérmica o gás cede calor e a temperatura não muda; ela só sobe na adiabática, 4-1.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre as etapas do ciclo de Carnot.",
@@ -544,20 +550,20 @@
   ],
   "quadro": [
    {
-    "linha": "1→2 e 3→4: isotérmicas → T constante",
-    "nota": "elimina A e C"
+    "linha": "1-2 e 3-4: isotérmicas",
+    "nota": "temperatura constante"
    },
    {
-    "linha": "2→3: adiabática → Q = 0, expande → T cai",
-    "nota": "elimina B"
+    "linha": "2-3: sem troca de calor, esfria de T₁ para T₂",
+    "nota": "B falsa"
    },
    {
-    "linha": "4→1: Q = 0 → ΔU = −W, com W < 0 → ΔU > 0",
-    "nota": "compressão sem troca de calor"
+    "linha": "trabalho do ciclo = área dentro da curva",
+    "nota": "E falsa"
    },
    {
-    "linha": "T2 → T1",
-    "nota": "a temperatura sobe: alternativa D"
+    "linha": "ΔU = −W",
+    "nota": "em 4-1, W < 0: o gás esquenta"
    }
   ],
   "visual": null,
@@ -570,7 +576,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe7a86c01": {
   "n": "47",

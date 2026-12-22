@@ -524,32 +524,38 @@
    "passos": [
     {
      "faz": "Converta as temperaturas para kelvin",
-     "conta": "T_q = 127 + 273 = 400 K | T_f = 27 + 273 = 300 K",
-     "porque": "A fórmula de Carnot usa temperatura absoluta; em Celsius a razão sai errada.",
+     "conta": "T_q = 127 + 273 → T_q = 400 K | T_f = 27 + 273 → T_f = 300 K",
+     "porque": "T_q é a fonte quente (o vapor, 127 °C); T_f, a fonte fria (o ambiente, 27 °C). A razão entre temperaturas só vale em kelvin, que é °C + 273.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique o rendimento de Carnot",
+     "faz": "Escreva o rendimento em letras",
+     "conta": "η = W/Q_q → η = (Q_q − Q_f)/Q_q → η = 1 − Q_f/Q_q",
+     "porque": "Rendimento (η) é a parte do calor recebido (Q_q) que vira trabalho (W). O trabalho é o que sobra depois de rejeitar Q_f para a fonte fria.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque calores por temperaturas",
+     "conta": "η = 1 − T_f/T_q",
+     "porque": "Máquina reversível é a de Carnot, a de maior rendimento possível. Só nela Q_f/Q_q é igual a T_f/T_q.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule",
      "conta": "η = 1 − 300/400 → η = 1 − 0,75 → η = 0,25",
-     "porque": "Reversível entre essas duas fontes é o ciclo de Carnot, o de rendimento máximo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Passe para porcentagem",
-     "conta": "0,25 × 100 = 25%",
-     "porque": "A pergunta pede o rendimento em %.",
+     "porque": "A usina rejeita no mínimo 75% do calor e aproveita no máximo 25%. Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 25%.",
    "checagem": "Pelo calor: para cada 400 J recebidos, a fonte fria recebe pelo menos 300 J (Q_f/Q_q = T_f/T_q), sobrando no máximo 100 J de trabalho; 100/400 = 25%.",
    "erradas": {
-    "A": "Rendimento de 100% exigiria fonte fria a 0 K; a 2ª lei proíbe converter todo o calor em trabalho.",
+    "A": "Quem marca A lê \"reversível\" ou \"rendimento máximo\" como máquina perfeita. Mesmo a melhor máquina rejeita calor para a fonte fria: aqui, 300/400 = 75% do que recebe.",
     "B": "Sai de usar Celsius: 1 − 27/127 = 0,787 ≈ 79%. A fórmula exige kelvin.",
     "C": "Sai de calcular só a razão T_f/T_q = 300/400 = 75%, esquecendo de subtrair de 1: essa é a fração rejeitada, não o rendimento.",
     "E": "Sai da razão em Celsius sem subtrair de 1: 27/127 ≈ 0,21 = 21%."
    },
-   "armadilha": "Usar as temperaturas em graus Celsius na fórmula de Carnot, o que leva a 79%.",
+   "armadilha": "Usar as temperaturas em °C: 1 − 27/127 dá 79% e leva à alternativa B. Na fórmula de Carnot, só kelvin.",
    "alerta": "",
    "essencial": {
     "pede": "O rendimento máximo de uma usina operando entre 127 °C e 27 °C.",
@@ -565,16 +571,16 @@
   ],
   "quadro": [
    {
-    "linha": "127 + 273 = 400 K | 27 + 273 = 300 K",
-    "nota": "para kelvin"
+    "linha": "η = 1 − T_f/T_q",
+    "nota": "Carnot, em kelvin"
    },
    {
     "linha": "η = 1 − 300/400",
-    "nota": "Carnot"
+    "nota": "troca pelos valores"
    },
    {
-    "linha": "η = 1 − 0,75 = 0,25 = 25%",
-    "nota": "alternativa D"
+    "linha": "η = 0,25",
+    "nota": "25%"
    }
   ],
   "visual": null,
@@ -587,7 +593,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7dfa8be2": {
   "n": "67",
@@ -1193,39 +1202,39 @@
    "pista": "Para cada afirmativa, pergunte qual lei ela usa e se a lei diz exatamente aquilo.",
    "passos": [
     {
-     "faz": "Julgue a afirmativa da lei zero",
-     "conta": "equilíbrio térmico → mesma T; U depende também da massa e do material → F",
-     "porque": "Um balde e uma xícara de água à mesma temperatura têm energias internas muito diferentes.",
+     "faz": "Julgue a 1ª afirmativa",
+     "conta": "1ª: diz que as energias internas são iguais: F",
+     "porque": "A lei zero fala só de temperatura. A energia interna depende também da quantidade e do tipo de matéria: um balde e uma xícara de água a 20 °C têm energias diferentes.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Julgue o sinal do trabalho",
-     "conta": "ΔU = Q − W: W é do gás; compressão → ΔV < 0 → W < 0 → V",
-     "porque": "Na compressão é a vizinhança que realiza trabalho sobre o gás, então o trabalho do gás é negativo.",
+     "faz": "Julgue a 2ª afirmativa",
+     "conta": "compressão: ΔV < 0 | W < 0",
+     "porque": "Na 1ª lei do enunciado, ΔU = Q − W, Q é o calor que entra e W é o trabalho feito pelo gás. Comprimido, o gás não empurra: é empurrado, e o trabalho dele é negativo. É V.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue a afirmativa da entropia",
-     "conta": "isolado + irreversível → ΔS > 0 → V",
-     "porque": "É o enunciado da 2ª lei para sistemas isolados: a entropia final é maior que a inicial.",
+     "faz": "Julgue a 3ª afirmativa",
+     "conta": "isolado e irreversível: a entropia aumenta",
+     "porque": "Entropia mede o quanto a energia e a matéria estão espalhadas. Irreversível é o processo que não se desfaz sozinho, como um gás que se espalha. Pela 2ª lei, num sistema isolado, ele sempre aumenta a entropia. É V.",
      "tipo": "comparar"
     },
     {
      "faz": "Monte a sequência",
      "conta": "F – V – V",
-     "porque": "É a sequência da alternativa C.",
+     "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — F – V – V.",
    "checagem": "Confira a primeira por um caso: 1 kg e 10 kg de água a 20 °C estão em equilíbrio térmico (mesma temperatura), mas o de 10 kg tem dez vezes mais energia interna. A ordem 'energia igual, portanto temperatura igual' está invertida.",
    "erradas": {
-    "A": "Marca a segunda como falsa, mas com ΔU = Q − W o W é o trabalho do gás, negativo na compressão: a segunda é verdadeira.",
-    "B": "Marca a terceira como falsa, mas num sistema isolado um processo irreversível sempre aumenta a entropia.",
-    "D": "Considera a primeira verdadeira e a terceira falsa: a lei zero garante temperatura igual, não energia interna igual, e a entropia aumenta.",
-    "E": "Considera a primeira verdadeira e a segunda falsa: equilíbrio térmico não iguala energia interna, e o trabalho do gás comprimido é negativo."
+    "A": "Sai de pensar no trabalho feito sobre o gás, que é positivo na compressão. Em ΔU = Q − W, W é o trabalho feito pelo gás: negativo na compressão. A 2ª é verdadeira.",
+    "B": "Sai de pensar que, num gás isolado, nada pode mudar. A energia fica igual, mas a entropia aumenta em todo processo irreversível. A 3ª é verdadeira.",
+    "D": "Sai de trocar energia interna por temperatura na 1ª e achar que isolar o gás impede a entropia de aumentar. Só a temperatura se iguala, e a entropia aumenta.",
+    "E": "Sai de aceitar energias internas iguais no equilíbrio e usar o trabalho feito sobre o gás. Só a temperatura se iguala, e W é o trabalho do gás, negativo na compressão."
    },
-   "armadilha": "A primeira afirmativa parece certa porque termina em 'temperaturas iguais', mas justifica isso com energias internas iguais, o que a lei zero não diz.",
+   "armadilha": "Aceitar a 1ª afirmativa porque ela termina em \"temperaturas iguais\" e marcar D ou E. A lei zero não diz que as energias internas são iguais.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar três afirmativas sobre lei zero, 1ª lei e 2ª lei.",
@@ -1241,16 +1250,20 @@
   ],
   "quadro": [
    {
-    "linha": "lei zero: mesma T, não mesma U",
-    "nota": "1ª afirmativa: F"
+    "linha": "1ª: diz que as energias internas são iguais: F",
+    "nota": "iguais são as temperaturas"
    },
    {
-    "linha": "compressão: ΔV < 0 → W < 0",
-    "nota": "2ª afirmativa: V"
+    "linha": "compressão: ΔV < 0",
+    "nota": "o volume diminui"
    },
    {
-    "linha": "isolado irreversível: ΔS > 0",
-    "nota": "3ª afirmativa: V"
+    "linha": "W < 0",
+    "nota": "2ª: V"
+   },
+   {
+    "linha": "isolado e irreversível: a entropia aumenta",
+    "nota": "3ª: V"
    }
   ],
   "visual": null,
@@ -1263,6 +1276,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

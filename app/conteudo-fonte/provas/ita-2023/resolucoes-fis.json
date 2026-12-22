@@ -953,44 +953,50 @@
    "passos": [
     {
      "faz": "Ache a pressão inicial do gás",
-     "conta": "p_i·A = P_atm·A + m·g → p_i = (A·P_atm + m·g)/A",
-     "porque": "Parado, o gás sustenta o ar de cima e o peso do êmbolo.",
+     "conta": "p_i × A = P_atm × A + m × g → p_i = (P_atm × A + m × g)/A",
+     "porque": "Pressão vezes área é força. Com tudo parado, a força do gás para cima equilibra a do ar mais o peso do êmbolo (m × g).",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a pressão final com a aceleração",
-     "conta": "p_f·A − P_atm·A − m·g = m·(g/10) → p_f = (A·P_atm + 1,1·m·g)/A",
-     "porque": "Para o êmbolo acelerar para cima junto com o recipiente, a força do gás tem de superar o ar e o peso pela parcela m·a.",
+     "faz": "Escreva a força com aceleração",
+     "conta": "F = m × a | p_f × A − P_atm × A − m × g = m × (g/10)",
+     "porque": "É a 2ª lei de Newton no êmbolo: a força que sobra para cima (F) é massa vezes aceleração (a). O enunciado dá a aceleração, g/10 para cima.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a pressão final do gás",
+     "conta": "p_f × A = P_atm × A + 1,1 × m × g → p_f = (P_atm × A + 1,1 × m × g)/A",
+     "porque": "O ar e o peso passam somando, e m × g + 0,1 × m × g = 1,1 × m × g.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a adiabática reversível",
-     "conta": "p_i·V_i^(5/3) = p_f·V_f^(5/3) → V_f = V_i·(p_i/p_f)^(3/5)",
-     "porque": "Elevar os dois lados a 3/5 desfaz o expoente 5/3 do volume.",
+     "faz": "Use a lei da transformação isentrópica",
+     "conta": "p_i × V_i^(5/3) = p_f × V_f^(5/3) → V_f^(5/3) = V_i^(5/3) × (p_i/p_f) → V_f = V_i × (p_i/p_f)^(3/5)",
+     "porque": "Isentrópica é reversível e sem troca de calor (Q = 0). Vale a lei p × V^γ constante, que se decora. γ é a razão dos calores específicos; no gás monoatômico, (5/2)/(3/2) = 5/3. Elevar os dois lados a 3/5 desfaz o 5/3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o deslocamento",
-     "conta": "Δx = (V_i − V_f)/A → Δx = (V_i/A)·[1 − ((A·P_atm + m·g)/(A·P_atm + 1,1·m·g))^(3/5)]",
-     "porque": "O volume perdido é a área vezes o quanto o êmbolo desceu; os A das pressões se cancelam na razão.",
+     "faz": "Ache o deslocamento",
+     "conta": "Δx = (V_i − V_f)/A → Δx = (V_i/A) × [1 − (p_i/p_f)^(3/5)]",
+     "porque": "O volume que o gás perdeu é a área do êmbolo vezes o quanto ele desceu.",
      "tipo": "calcular"
     },
     {
-     "faz": "Marque",
-     "conta": "expoente 3/5 e razão (AP_atm + mg)/(AP_atm + 1,1mg)",
-     "porque": "É a expressão da alternativa E.",
+     "faz": "Escreva a razão das pressões",
+     "conta": "p_i/p_f = (P_atm × A + m × g)/(P_atm × A + 1,1 × m × g)",
+     "porque": "As duas pressões estão divididas por A, que cancela. Com essa razão e o expoente 3/5, é a alternativa E.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa E — Δx = (V_i/A)·[1 − ((A·P_atm + m·g)/(A·P_atm + 1,1·m·g))^(3/5)].",
+   "resposta": "Alternativa E — Δx = (V_i/A) × [1 − ((P_atm × A + m × g)/(P_atm × A + 1,1 × m × g))^(3/5)].",
    "checagem": "Teste com números: P_atm = 10⁵ Pa, A = 0,01 m², m = 10 kg, g = 10 m/s², V_i = 1 L. A pressão sobe de 1,10 × 10⁵ para 1,11 × 10⁵ Pa e a fórmula dá Δx ≈ 0,54 mm, perto da estimativa linear (3/5)·(V_i/A)·(0,1mg)/(AP_atm + 1,1mg) ≈ 0,54 mm. E sem aceleração a razão vira 1 e Δx = 0, como deve.",
    "erradas": {
-    "A": "Não confere: é 5,5 vezes a estimativa linear da adiabática, 3V_i/A · mg/(50P_atmA + 55mg); no teste numérico dá ≈ 2,97 mm contra 0,54 mm.",
-    "B": "Sai de usar o expoente γ = 5/3 em vez de 1/γ = 3/5 ao isolar V_f: de p·V^γ constante sai V_f/V_i = (p_i/p_f)^(1/γ).",
-    "C": "Não confere: é 11 vezes a estimativa linear da adiabática, 3V_i/A · mg/(50P_atmA + 55mg); no teste numérico dá ≈ 5,95 mm.",
-    "D": "Sai de tratar a compressão como isotérmica: V_f = V_i·p_i/p_f dá Δx = (V_i/A)·0,1mg/(AP_atm + 1,1mg). Isentrópica pede o expoente 3/5."
+    "A": "Não confere: é a metade da C, que já parte da parcela errada, 1,1 × m × g no lugar do aumento de 0,1 × m × g. Nenhuma passagem da conta traz esse 2 no denominador.",
+    "B": "Sai de deixar o expoente 5/3 ao isolar V_f. O 5/3 está no volume: para tirá-lo, eleva-se tudo a 3/5, e a razão das pressões fica com 3/5.",
+    "C": "Sai de uma conta aproximada com a parcela errada: (3/5) × (V_i/A) × (1,1 × m × g)/(P_atm × A + 1,1 × m × g). O que comprime o gás é só o aumento, 0,1 × m × g.",
+    "D": "Sai de tratar a temperatura como constante: V_f = V_i × (p_i/p_f), sem expoente. Pela 1ª lei (ΔU = Q − W), sem calor e comprimido, o gás esquenta: a razão leva o expoente 3/5."
    },
-   "armadilha": "Inverter o expoente: em pV^γ constante, o volume vai com (p_i/p_f) elevado a 1/γ = 3/5, não a γ = 5/3.",
+   "armadilha": "Deixar o expoente 5/3 na razão das pressões e marcar B. O 5/3 está no volume; para isolar o volume, ele vira 3/5.",
    "alerta": "",
    "essencial": {
     "pede": "O deslocamento do êmbolo quando o sistema passa a acelerar para cima com g/10, com o gás sofrendo transformação isentrópica.",
@@ -1006,20 +1012,32 @@
   ],
   "quadro": [
    {
-    "linha": "p_i = (AP_atm + mg)/A",
+    "linha": "p_i × A = P_atm × A + m × g → p_i = (P_atm × A + m × g)/A",
     "nota": "êmbolo parado"
    },
    {
-    "linha": "p_f = (AP_atm + 1,1mg)/A",
-    "nota": "gravidade efetiva 1,1g"
+    "linha": "F = m × a",
+    "nota": "2ª lei de Newton"
    },
    {
-    "linha": "V_f = V_i·(p_i/p_f)^(3/5)",
-    "nota": "pV^(5/3) constante"
+    "linha": "p_f × A − P_atm × A − m × g = m × (g/10)",
+    "nota": "êmbolo acelerado"
    },
    {
-    "linha": "Δx = (V_i/A)·[1 − (p_i/p_f)^(3/5)]",
-    "nota": "alternativa E"
+    "linha": "p_f × A = P_atm × A + 1,1 × m × g → p_f = (P_atm × A + 1,1 × m × g)/A",
+    "nota": "peso vira 1,1 × m × g"
+   },
+   {
+    "linha": "p_i × V_i^(5/3) = p_f × V_f^(5/3) → V_f^(5/3) = V_i^(5/3) × (p_i/p_f) → V_f = V_i × (p_i/p_f)^(3/5)",
+    "nota": "p × V^(5/3) constante"
+   },
+   {
+    "linha": "Δx = (V_i − V_f)/A → Δx = (V_i/A) × [1 − (p_i/p_f)^(3/5)]",
+    "nota": "volume perdido sobre a área"
+   },
+   {
+    "linha": "p_i/p_f = (P_atm × A + m × g)/(P_atm × A + 1,1 × m × g)",
+    "nota": "o A cancela"
    }
   ],
   "visual": null,
@@ -1032,7 +1050,12 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pc8ee8a58": {
   "n": "9",
