@@ -159,6 +159,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - **PRINT SEM DADO ESSENCIAL** Pd28be92f (UFSM 2024 q19, F05.1): falta a massa do gato (3,20 kg, dada na q18), e sem ela o
   aluno não resolve; a figura das prateleiras também está partida. Juntar o texto-base das q17 e q18 ao print.
 - PRINT P764fce23 (UNEMAT, F06.1) e Pbf47f189 (FCM-MG, F08.3): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
+- PRINT P802465a0 (F08.3): corte embaixo, a linha da alternativa E (45 °C) aparece pela metade; dá para ler, recortar de novo.
 - PRINT com sobra que não atrapalha: Pbe492471 (Unitins 2022), P639d94cc (ENEM 2024), Pb8074628 (PUC Minas), P78558614 (PUC-SP 2026).
 - DADO, F07.4: texto extraído ruim, print certo: P75b4cf6a e P7db14eb1 ("Dado" colado na E), Pc4941ba7 (rótulos da figura na D),
   Pdb47aeaa, Pe59e67a2 e Pefc7ba21 (fórmulas embaralhadas), P036abe46 (setas de vetor perdidas: pelo texto a letra parece A; o certo é B).
