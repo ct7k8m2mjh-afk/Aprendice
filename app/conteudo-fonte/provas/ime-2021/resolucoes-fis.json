@@ -169,7 +169,7 @@
     {
      "faz": "Ache a altura do triângulo",
      "conta": "h = (AB × AC)/BC = (3 × 4)/5 = 2,4 m",
-     "porque": "Os lados 3, 4 e 5 formam um triângulo com ângulo reto em A. Nele, a altura até o maior lado é o produto dos outros dois dividido por ele. É a altura de B e de C em relação ao pino A.",
+     "porque": "Os lados 3, 4 e 5 formam um triângulo com ângulo reto em A. A área é a mesma pelos dois caminhos: (AB × AC)/2 = (BC × h)/2. Daí sai h, a altura de B e de C em relação ao pino A.",
      "tipo": "calcular"
     },
     {
@@ -273,6 +273,7 @@
    "lote": "fis-0050"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -1087,45 +1088,51 @@
    "pista": "Marque onde age o peso da barra e meça os dois braços a partir do apoio.",
    "passos": [
     {
-     "faz": "Meça os braços em relação ao apoio",
-     "conta": "gelo: 0,2C | centro da barra: 0,5C − 0,2C = 0,3C",
-     "porque": "O apoio está a 0,2C da ponta do gelo; o peso da barra uniforme age no ponto médio, a 0,5C da ponta.",
+     "faz": "Meça as distâncias até o apoio",
+     "conta": "gelo: 0,2C | meio da barra: 0,5C − 0,2C = 0,3C",
+     "porque": "Da figura: o apoio está a 0,2C da ponta do gelo. O peso de uma barra uniforme age no meio dela, a 0,5C da ponta.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache a massa de gelo que equilibra a barra",
-     "conta": "M·g·0,2C = m·g·0,3C → M = 1,5m",
-     "porque": "No instante em que a barra começa a girar, os dois momentos se igualam; g e C cancelam.",
+     "faz": "Iguale os momentos no início do giro",
+     "conta": "M × g × 0,2C = m × g × 0,3C → M × 0,2 = m × 0,3",
+     "porque": "Momento é o efeito de giro: força vezes distância ao apoio. A força é o peso, massa × g. M é o gelo que resta. A barra começa a girar quando o gelo deixa de vencê-la: aí os momentos são iguais. g e C cancelam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule quanto gelo derreteu",
-     "conta": "4m − 1,5m → 2,5m",
-     "porque": "Começa com 4m, que dá momento 0,8mC, maior que 0,3mC: por isso a ponta do gelo está no chão até derreter o suficiente.",
+     "faz": "Ache o gelo que resta",
+     "conta": "M = 0,3m/0,2 → M = 1,5m",
+     "porque": "O 0,2 que multiplica M passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale a energia do resistor ao calor de fusão",
-     "conta": "R·i²·t = 2,5m·Lf → t = (5m·Lf)/(2R·i²)",
-     "porque": "Todo o calor do resistor vai para fundir o gelo; 2,5 = 5/2.",
+     "faz": "Calcule o gelo derretido",
+     "conta": "4m − 1,5m = 2,5m",
+     "porque": "O enunciado diz que o gelo começa com 4m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "t = (5m·Lf)/(2R·i²) → alternativa C",
-     "porque": "É a expressão da letra C.",
+     "faz": "Iguale as energias",
+     "conta": "R × i² × t = 2,5m × Lf",
+     "porque": "Resistor de resistência R com corrente i solta energia R × i² por segundo; em t segundos, R × i² × t. Fundir gelo gasta massa × Lf (calor latente: energia por quilo derretido). Todo o calor vai para o gelo (enunciado).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole t",
+     "conta": "t = (2,5m × Lf)/(R × i²) → t = (5m × Lf)/(2R × i²)",
+     "porque": "R × i² passa dividindo. Multiplicando em cima e embaixo por 2, o 2,5 vira 5 e aparece o 2 embaixo. Alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — t = 5mLf/(2Ri²)",
    "checagem": "Substitua: com M = 1,5m o gelo dá 1,5m × 0,2C = 0,3mC, igual ao da barra, m × 0,3C. Pela unidade: m·Lf é energia (J) e R·i² é potência (W); J ÷ W = s.",
    "erradas": {
-    "A": "Não confere: derreteria só 0,5m; sobrariam 3,5m, com momento 0,7mC, ainda maior que 0,3mC da barra.",
-    "B": "Não confere: derreteria 3m; sobraria m, com momento 0,2mC, menor que 0,3mC: a barra já teria girado antes.",
-    "D": "Não confere: 5,5m de gelo derretido é mais que os 4m iniciais.",
-    "E": "Não confere: derreteria 2m; sobrariam 2m, com momento 0,4mC, ainda maior que 0,3mC."
+    "A": "Sai de somar em vez de subtrair a distância da barra: 0,5C + 0,2C = 0,7C. Aí M = 3,5m e derreteria só 0,5m. Do apoio ao meio da barra são 0,5C − 0,2C = 0,3C.",
+    "B": "Sai de achar que a gangorra vira quando o gelo tem a mesma massa da barra: 4m − m = 3m. As distâncias são diferentes (0,2C e 0,3C); o que se iguala é massa vezes distância.",
+    "D": "Sai de somar as massas em vez de subtrair: 4m + 1,5m = 5,5m. Não pode derreter mais gelo do que os 4m iniciais; o derretido é 4m − 1,5m = 2,5m.",
+    "E": "Sai de pôr o peso da barra no meio do pedaço direito, a 0,8C/2 = 0,4C do apoio. Aí M = 2m e derreteriam 2m. O peso age no meio da barra inteira, a 0,3C."
    },
-   "armadilha": "Pôr o peso da barra na ponta ou medir o braço a partir da ponta do gelo; o braço certo é 0,3C, do apoio até o meio da barra.",
+   "armadilha": "Pôr o peso da barra no meio do pedaço maior (0,4C) leva à letra E. Ele age no meio da barra inteira, a 0,3C do apoio.",
    "alerta": "O enunciado não diz a temperatura inicial do gelo; como as alternativas só têm Lf, a resolução considera o gelo já a 0 °C, e todo o calor vai para a fusão.",
    "essencial": {
     "pede": "O instante em que a gangorra começa a girar enquanto o gelo derrete.",
@@ -1141,24 +1148,28 @@
   ],
   "quadro": [
    {
-    "linha": "M·0,2C = m·0,3C",
-    "nota": "momentos iguais no início do giro"
+    "linha": "gelo: 0,2C | meio da barra: 0,5C − 0,2C = 0,3C",
+    "nota": "da figura"
    },
    {
-    "linha": "M = 1,5m",
-    "nota": "0,2C passa dividindo"
+    "linha": "M × g × 0,2C = m × g × 0,3C → M × 0,2 = m × 0,3",
+    "nota": "g e C cancelam"
    },
    {
-    "linha": "derretido = 4m − 1,5m = 2,5m",
-    "nota": "o que falta derreter"
+    "linha": "M = 0,3m/0,2 → M = 1,5m",
+    "nota": "o 0,2 passa dividindo"
    },
    {
-    "linha": "R·i²·t = 2,5m·Lf",
-    "nota": "energia do resistor = calor de fusão"
+    "linha": "4m − 1,5m = 2,5m",
+    "nota": "inicial − restante"
    },
    {
-    "linha": "t = (5m·Lf)/(2R·i²)",
-    "nota": "R·i² passa dividindo"
+    "linha": "R × i² × t = 2,5m × Lf",
+    "nota": "calor do resistor = calor da fusão"
+   },
+   {
+    "linha": "t = (2,5m × Lf)/(R × i²) → t = (5m × Lf)/(2R × i²)",
+    "nota": "2,5 = 5/2"
    }
   ],
   "visual": null,
@@ -1171,7 +1182,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf8042133": {
   "n": "22",

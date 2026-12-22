@@ -1052,39 +1052,45 @@
    "pista": "Antes de usar os 400 N, pergunte quanto dessa força é perpendicular ao antebraço.",
    "passos": [
     {
-     "faz": "Ache a parte útil da força do bíceps",
-     "conta": "F⊥ = 400 N × sen 150° → F⊥ = 400 × 0,5 = 200 N",
-     "porque": "A força do bíceps segue a direção do braço, a 150° do antebraço; só a componente perpendicular produz torque.",
+     "faz": "Ache a parte da força que gira o antebraço",
+     "conta": "F_y = F × sen 150° → F_y = 400 × 0,5 → F_y = 200 N",
+     "porque": "O bíceps puxa inclinado, a 150° do antebraço. Só a parte em ângulo reto com o antebraço, F_y, o gira; ela é o lado oposto ao ângulo e leva seno. O enunciado dá F = 400 N e sen 150° = 0,5.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o torque do bíceps",
-     "conta": "M_bíceps = 200 N × 0,05 m → M_bíceps = 10 N·m",
-     "porque": "O bíceps se prende a 5 cm do cotovelo; 5 cm = 0,05 m.",
+     "faz": "Ache o peso do antebraço com a mão",
+     "conta": "P = M × g → P = 2 × 10 → P = 20 N",
+     "porque": "M = 2 kg é a massa do antebraço com a mão, e g = 10 m/s². Como o conjunto é uma barra homogênea de 40 cm, o peso age no meio, a 20 cm do cotovelo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o torque do antebraço",
-     "conta": "P = 2 kg × 10 m/s² = 20 N → M_barra = 20 N × 0,20 m = 4 N·m",
-     "porque": "A barra é homogênea de 40 cm, então o peso dela age no meio, a 20 cm do cotovelo.",
+     "faz": "Iguale os torques no cotovelo",
+     "conta": "F_y × 5 = P × 20 + m × g × 30",
+     "porque": "Torque é o efeito de giro: força vezes distância ao ponto de giro. A força que age no cotovelo não gira nada. O bíceps, a 5 cm, gira para cima; os pesos do antebraço e da rocha (massa m, a 30 cm), para baixo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale os torques e isole a massa",
-     "conta": "10 = 4 + m × 10 × 0,30 → 3m = 10 − 4 = 6 → m = 6/3 = 2 kg",
-     "porque": "O bíceps gira para um lado; o peso da barra e o da rocha giram para o outro. No equilíbrio, os torques se igualam.",
+     "faz": "Substitua os valores",
+     "conta": "200 × 5 = 20 × 20 + m × 10 × 30 → 1000 = 400 + 300 × m",
+     "porque": "As distâncias podem ficar em centímetro, porque a unidade é a mesma em todos os termos.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole a massa",
+     "conta": "300 × m = 1000 − 400 → 300 × m = 600 → m = 600/300 → m = 2,0 kg",
+     "porque": "O 400 passa subtraindo e o 300 passa dividindo. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 2,0 kg.",
    "checagem": "Substitua de volta: rocha de 2 kg pesa 20 N e a 0,30 m dá 6 N·m; somado aos 4 N·m da barra, são 10 N·m, exatamente o torque dos 200 N úteis do bíceps a 0,05 m.",
    "erradas": {
-    "A": "Sai de pôr o peso da barra na ponta, a 40 cm, e não no meio: 10 = 20 × 0,40 + 3m → m = 2/3 ≈ 0,7 kg. A barra é homogênea: o peso age a 20 cm.",
-    "C": "4,0 kg não confere: a rocha faria 40 N × 0,30 m = 12 N·m, que sozinho já passa dos 10 N·m do bíceps.",
-    "D": "Sai de usar o cosseno em módulo no lugar do seno: 400 × 0,9 × 0,05 = 18 N·m → 3m = 18 − 4 → m ≈ 4,7 kg. A parte perpendicular ao antebraço é F · sen 150°.",
-    "E": "Sai de usar os 400 N inteiros como perpendiculares: 400 × 0,05 = 20 N·m → 3m = 20 − 4 = 16 → m ≈ 5,3 kg."
+    "A": "Sai de pôr o peso do antebraço na ponta, a 40 cm: 1000 = 20 × 40 + 300 × m dá m ≈ 0,7 kg. A barra é homogênea: o peso age no meio, a 20 cm do cotovelo.",
+    "C": "Não confere: a rocha faria 40 × 30 = 1200 N·cm, mais que os 1000 N·cm do bíceps. Quem esquece o peso do antebraço chega perto: 1000/300 ≈ 3,3 kg.",
+    "D": "Sai de trocar o seno pelo cosseno (0,9, sem o sinal): 400 × 0,9 × 5 = 1800, e 1800 = 400 + 300 × m dá m ≈ 4,7 kg. A parte que gira o antebraço leva seno.",
+    "E": "Sai de usar os 400 N inteiros: 400 × 5 = 2000, e 2000 = 400 + 300 × m dá m ≈ 5,3 kg. O bíceps puxa inclinado; só 200 N giram o antebraço."
    },
-   "armadilha": "Usar os 400 N inteiros no torque: o bíceps puxa inclinado, e só 400 × sen 150° = 200 N giram o antebraço.",
+   "armadilha": "Usar os 400 N inteiros no torque leva a 5,3 kg, letra E. O bíceps puxa inclinado, e só 400 × sen 150° = 200 N giram o antebraço.",
    "alerta": "",
    "essencial": {
     "pede": "A massa da rocha que mantém o antebraço em equilíbrio com o bíceps fazendo 400 N.",
@@ -1100,24 +1106,24 @@
   ],
   "quadro": [
    {
-    "linha": "F⊥ = 400 × sen 150° = 400 × 0,5 = 200 N",
-    "nota": "componente que gira"
+    "linha": "F_y = F × sen 150° → F_y = 400 × 0,5 → F_y = 200 N",
+    "nota": "parte que gira"
    },
    {
-    "linha": "200 × 0,05 = 20 × 0,20 + m × 10 × 0,30",
-    "nota": "torques no cotovelo"
+    "linha": "P = M × g → P = 2 × 10 → P = 20 N",
+    "nota": "age a 20 cm do cotovelo"
    },
    {
-    "linha": "10 = 4 + 3m",
-    "nota": "valores dos torques"
+    "linha": "F_y × 5 = P × 20 + m × g × 30",
+    "nota": "para cima = para baixo"
    },
    {
-    "linha": "3m = 10 − 4 = 6",
-    "nota": "o 4 passa subtraindo"
+    "linha": "200 × 5 = 20 × 20 + m × 10 × 30 → 1000 = 400 + 300 × m",
+    "nota": "distâncias em cm"
    },
    {
-    "linha": "m = 6/3 = 2 kg",
-    "nota": "o 3 passa dividindo"
+    "linha": "300 × m = 1000 − 400 → 300 × m = 600 → m = 600/300 → m = 2,0 kg",
+    "nota": "o 300 passa dividindo"
    }
   ],
   "visual": null,
@@ -1130,7 +1136,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P74cf0635": {
   "n": "15",

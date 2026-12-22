@@ -247,39 +247,39 @@
    "pista": "Descubra primeiro qual braço total os 400 N precisam para dar 500 N·m; só depois procure a alavanca na tabela.",
    "passos": [
     {
-     "faz": "Calcule o braço total necessário",
-     "conta": "400 × b = 500 → b = 500/400 → b = 1,25 m",
-     "porque": "Com a força fixa, o braço é o que falta para atingir o torque mínimo.",
+     "faz": "Escreva o torque",
+     "conta": "torque = F × b",
+     "porque": "Torque é o efeito de giro: força vezes o braço b, a distância do parafuso até a mão, que empurra em ângulo reto com o cabo. A força é fixa, então o que se ajusta é o braço.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache o braço total",
+     "conta": "500 = 400 × b → b = 500/400 → b = 1,25 m",
+     "porque": "Do enunciado: torque mínimo de 500 N·m e força de 400 N. O 400 que multiplica b passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta o cabo da chave para metro",
-     "conta": "25 cm → 0,25 m",
-     "porque": "A tabela das alavancas está em metro.",
+     "faz": "Passe a chave para metro",
+     "conta": "25/100 = 0,25 m",
+     "porque": "A figura dá 25 cm de cabo, e a tabela está em metro. 1 m tem 100 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte o cabo da chave",
-     "conta": "1,25 − 0,25 → 1,00 m de alavanca",
-     "porque": "A alavanca acoplada prolonga o cabo: os dois comprimentos se somam no braço.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Localize na tabela",
-     "conta": "alavanca IV: 1,00 m → alternativa D",
-     "porque": "Com ela, 400 × (0,25 + 1,00) = 500 N·m, exatamente o torque que deixa a chave em equilíbrio com o parafuso.",
+     "conta": "alavanca = 1,25 − 0,25 → alavanca = 1,00 m",
+     "porque": "A alavanca acoplada prolonga o cabo: cabo e alavanca juntos formam o braço de 1,25 m. Na tabela, 1,00 m é a alavanca IV: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — com a alavanca IV, de 1,00 m.",
    "checagem": "Substitua de volta: 400 N × 1,25 m = 500 N·m. A alavanca III daria 400 × 1,00 = 400 N·m (pouco) e a V, 400 × 1,50 = 600 N·m (passa do valor de equilíbrio).",
    "erradas": {
-    "A": "Com a alavanca I: 400 × (0,25 + 0,25) = 200 N·m, menos da metade dos 500 N·m.",
-    "B": "Com a alavanca II: 400 × (0,25 + 0,50) = 300 N·m, abaixo dos 500 N·m.",
-    "C": "Com a alavanca III: 400 × (0,25 + 0,75) = 400 N·m, ainda abaixo dos 500 N·m.",
+    "A": "Sai de tratar os 400 N como 400 N·m de torque: faltariam 100 N·m, e 100/400 = 0,25 m. Força não é torque: com a alavanca I, o torque é 400 × (0,25 + 0,25) = 200 N·m.",
+    "B": "Não confere: 0,50 m lembra os 500 N·m, mas falta dividir pela força. Com a alavanca II, o braço é 0,25 + 0,50 = 0,75 m e o torque, 300 N·m.",
+    "C": "Sai de descontar o cabo da chave duas vezes: 1,25 − 0,25 − 0,25 = 0,75 m. Com a alavanca III, o braço é 1,00 m e o torque, 400 N·m, menos que 500.",
     "E": "Sai de achar o braço de 1,25 m e esquecer o cabo de 25 cm da chave: com a V o braço vira 1,50 m e o torque, 600 N·m."
    },
-   "armadilha": "Os 1,25 m são o braço total: o cabo de 25 cm da chave já conta, então a alavanca precisa ter só 1,00 m.",
+   "armadilha": "Achar 1,25 m e procurar direto na tabela leva à alavanca V, letra E. Os 0,25 m do cabo da chave já fazem parte desse braço.",
    "alerta": "A questão supõe que a alavanca prolonga o cabo de 25 cm da chave, de modo que o braço total é a soma dos dois. As outras medidas da figura (9 cm, 2,66 cm, 2,45 cm, 1,43 cm) não entram na conta.",
    "essencial": {
     "pede": "Qual alavanca, acoplada à chave, dá o torque de 500 N·m com força de 400 N.",
@@ -295,16 +295,20 @@
   ],
   "quadro": [
    {
-    "linha": "400 × b = 500",
-    "nota": "torque = força × braço"
+    "linha": "torque = F × b",
+    "nota": "força × distância"
    },
    {
-    "linha": "b = 500/400 = 1,25 m",
+    "linha": "500 = 400 × b → b = 500/400 → b = 1,25 m",
     "nota": "o 400 passa dividindo"
    },
    {
-    "linha": "alavanca = 1,25 − 0,25 = 1,00 m",
-    "nota": "descontar o cabo de 25 cm da chave"
+    "linha": "25/100 = 0,25 m",
+    "nota": "cm para m"
+   },
+   {
+    "linha": "alavanca = 1,25 − 0,25 → alavanca = 1,00 m",
+    "nota": "o cabo já faz parte do braço"
    }
   ],
   "visual": null,
@@ -317,7 +321,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2a28cd0d": {
   "n": "11",
