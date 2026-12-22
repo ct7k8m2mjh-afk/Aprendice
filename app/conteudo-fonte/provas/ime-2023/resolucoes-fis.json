@@ -133,11 +133,11 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Uma parede conduz calor como um resistor conduz corrente: cada camada tem uma resistência térmica L/(k·A), e camadas encostadas ficam em série, somando as resistências. Como a diferença de temperatura nas faces externas é a mesma nas duas situações, o fluxo só cai porque a resistência total subiu. Fluxo 0,4 vezes menor quer dizer resistência 2,5 vezes maior.",
+    "texto": "Uma parede conduz calor como um resistor conduz corrente: cada camada tem uma resistência térmica L/(k × A), e camadas encostadas ficam em série, somando as resistências. Como a diferença de temperatura nas faces externas é a mesma nas duas situações, o fluxo só cai porque a resistência total subiu. Fluxo igual a 0,4 do original quer dizer resistência 2,5 vezes a original.",
     "formulas": [
-     "Φ = ΔT/R (fluxo = diferença de temperatura ÷ resistência térmica)",
-     "R = L/(k·A)",
-     "em série: R_total = R_parede + R_película"
+     "Φ = ΔT/R (fluxo = diferença de temperatura sobre a resistência térmica)",
+     "R = L/(k × A)",
+     "em série: R₂ = R₁ + R_p"
     ],
     "simbolos": [
      [
@@ -146,56 +146,52 @@
      ],
      [
       "R",
-      "resistência térmica de uma camada"
+      "resistência térmica de uma camada (R₁: parede; R_p: película)"
      ],
      [
       "L",
-      "espessura da camada"
+      "espessura da camada (L₁: parede; L_p: película)"
      ],
      [
       "k",
-      "condutividade térmica do material"
+      "condutividade térmica do material (k₁: parede; k_p: película)"
      ],
      [
       "A",
       "área da parede"
-     ],
-     [
-      "k_p, k_w",
-      "condutividade da película e da parede"
      ]
     ]
    },
    "pista": "Com a mesma diferença de temperatura, compare as resistências térmicas das duas situações em vez de mexer com temperaturas.",
    "passos": [
     {
-     "faz": "Traduza a razão de fluxos em resistências",
-     "conta": "Φ₂/Φ₁ = 0,4 com o mesmo ΔT → R₁/R₂ = 0,4 → R₂ = 2,5 R₁",
-     "porque": "Φ = ΔT/R; com ΔT igual nas duas situações, o fluxo é inversamente proporcional à resistência total.",
+     "faz": "Defina a resistência térmica",
+     "conta": "Φ = k × A × ΔT/L → Φ = ΔT/R | R = L/(k × A)",
+     "porque": "É a lei da condução, o calor que atravessa um sólido sem a matéria se deslocar. Φ é o calor por segundo; k, a condutividade (facilidade de conduzir); A, a área; L, a espessura. R, a resistência térmica, é maior na camada grossa e na que conduz mal.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Compare as duas situações",
+     "conta": "Φ₂/Φ₁ = R₁/R₂ = 0,4 → R₂ = R₁/0,4 = 2,5 × R₁",
+     "porque": "1 é a parede sozinha; 2, a parede com a película. O 0,4 é a razão dada. ΔT é a diferença de temperatura entre as faces de fora, e a igualdade do enunciado diz que ela é a mesma: menos fluxo, só com mais resistência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Descubra a resistência da película",
-     "conta": "R₂ = R_w + R_p = 2,5 R_w → R_p = 2,5 R_w − R_w = 1,5 R_w",
-     "porque": "Parede e película estão em série, então as resistências somam; tirando a da parede, sobra a da película.",
+     "faz": "Ache a resistência da película",
+     "conta": "R₂ = R₁ + R_p → R_p = 2,5 × R₁ − R₁ = 1,5 × R₁",
+     "porque": "Na situação 2, o calor cruza a parede e depois a película, então as resistências somam. A parede continua com a mesma R₁; o que sobra é da película (R_p).",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva cada resistência com L/(k·A)",
-     "conta": "L_p/(k_p·A) = 1,5 × L_w/(k_w·A) → k_p/k_w = L_p/(1,5 × L_w)",
-     "porque": "A área é a mesma nas duas camadas e cancela; isolando a razão das condutividades, ela depende só das espessuras.",
+     "faz": "Troque R por L/(k × A)",
+     "conta": "L_p/(k_p × A) = 1,5 × L₁/(k₁ × A) → k_p/k₁ = L_p/(1,5 × L₁)",
+     "porque": "k₁ e L₁ são da parede; k_p e L_p, da película. A área é a mesma e cancela; depois, isole a razão pedida, película sobre parede.",
      "tipo": "calcular"
     },
     {
-     "faz": "Substitua as espessuras em centímetro",
-     "conta": "k_p/k_w = 0,6 cm/(1,5 × 10 cm) = 0,6/15 = 0,04",
-     "porque": "6 mm = 0,6 cm; as duas espessuras precisam estar na mesma unidade para a razão sair sem unidade.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "k_p/k_w = 0,04",
-     "porque": "A película conduz 25 vezes menos que a parede, o que faz sentido para um isolante.",
+     "faz": "Substitua as espessuras",
+     "conta": "k_p/k₁ = 0,6/(1,5 × 10) = 0,6/15 = 0,04",
+     "porque": "A parede tem 10 cm e a película, 6 mm = 0,6 cm: as duas em cm, para a unidade cancelar. A película conduz 25 vezes menos que a parede. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -203,11 +199,11 @@
    "checagem": "Teste com números: tome k_w = 1 e A = 1. R_w = 0,10 e, com k_p = 0,04, R_p = 0,006/0,04 = 0,15. Total = 0,25, e 0,10/0,25 = 0,4: o fluxo cai exatamente para 0,4 do original.",
    "erradas": {
     "B": "Sai de dividir só as espessuras, 0,6 cm/10 cm = 0,06, esquecendo que a película precisa ter 1,5 vez a resistência da parede.",
-    "C": "0,40 é a razão entre os fluxos dada no enunciado, não a razão entre condutividades.",
-    "D": "Não confere: com k_p/k_w = 0,6, R_p = 0,006/0,6 = 0,01 contra R_w = 0,10, e o fluxo cairia só para 0,10/0,11 ≈ 0,91, não 0,4.",
-    "E": "Não confere: com k_p/k_w = 0,8, R_p = 0,0075 e o fluxo cairia para 0,10/0,1075 ≈ 0,93 do original, longe de 0,4."
+    "C": "Quem marca C usa o 0,4 do enunciado como resposta. Esse número compara os fluxos de calor (com e sem película), não as condutividades dos materiais.",
+    "D": "Sai de 1 − 0,4 = 0,6, que é a parte do fluxo que deixou de passar, não uma razão entre condutividades. Com k_p/k₁ = 0,6, o fluxo ficaria em 0,10/(0,10 + 0,01) ≈ 0,91 do original, não em 0,4.",
+    "E": "Sai de dobrar o 0,4 dado, o que nenhuma relação da questão pede. Com k_p/k₁ = 0,8, o fluxo ficaria em 0,10/(0,10 + 0,0075) ≈ 0,93 do original, longe de 0,4."
    },
-   "armadilha": "A película não fica com toda a resistência: ela soma 1,5 R à resistência da parede (2,5 R no total), e quem usa 2,5 ou só a razão das espessuras erra.",
+   "armadilha": "Dividir só as espessuras, 0,6/10 = 0,06, leva à B: a película não tem a mesma resistência da parede, tem 1,5 vez, e esse 1,5 também divide: 0,6/(1,5 × 10) = 0,04.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre a condutividade da película e a da parede para que o fluxo caia a 0,4 com o mesmo ΔT.",
@@ -223,19 +219,27 @@
   ],
   "quadro": [
    {
-    "linha": "Φ₂/Φ₁ = R₁/R₂ = 0,4 → R₂ = 2,5 R_w",
+    "linha": "Φ = k × A × ΔT/L → Φ = ΔT/R",
+    "nota": "lei de Fourier"
+   },
+   {
+    "linha": "R = L/(k × A)",
+    "nota": "resistência da camada"
+   },
+   {
+    "linha": "Φ₂/Φ₁ = R₁/R₂ = 0,4 → R₂ = R₁/0,4 = 2,5 × R₁",
     "nota": "mesmo ΔT"
    },
    {
-    "linha": "R_p = 2,5 R_w − R_w = 1,5 R_w",
-    "nota": "série: tira a parede"
+    "linha": "R₂ = R₁ + R_p → R_p = 2,5 × R₁ − R₁ = 1,5 × R₁",
+    "nota": "tira a parede"
    },
    {
-    "linha": "L_p/k_p = 1,5 L_w/k_w → k_p/k_w = L_p/(1,5 L_w)",
+    "linha": "L_p/(k_p × A) = 1,5 × L₁/(k₁ × A) → k_p/k₁ = L_p/(1,5 × L₁)",
     "nota": "A cancela"
    },
    {
-    "linha": "k_p/k_w = 0,6/(1,5 × 10) = 0,04",
+    "linha": "k_p/k₁ = 0,6/(1,5 × 10) = 0,6/15 = 0,04",
     "nota": "6 mm = 0,6 cm"
    }
   ],
@@ -249,7 +253,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P45a9181f": {
   "n": "28",
