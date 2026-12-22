@@ -93,6 +93,11 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - **Gabarito com ressalva** P7af99cc3 (Acafe 2025 Inverno q35, F08.5; oficial C): a V (soro frio, convecção) é discutível e se choca com a IV; o 1º
   professor marcou C, com certeza média, e o 2º, D, com certeza baixa a média. A C vale lendo a V só como a troca no contato.
 - **Gabarito com ressalva** P1fe9a918 (URCA 2025.1 q5, F08.5; B): dois professores: B; a prova diz "final da manhã" onde caberia o começo dela.
+- **ENUNCIADO COM PREMISSA IMPOSSÍVEL, O DONO DECIDE** Pa2da1a43 (UNIRG 2022/2 q26, F08.6; oficial A, 5%): dois professores chegam à A só tratando o vapor como
+  gás de quantidade fixa (393/373). Com água fervendo, a pressão de vapor a 120 °C é cerca de 1,96 atm (96% a mais), sem alternativa; e "CNTP" é 0 °C,
+  em que a água não ferve. Candidata a "anulada pelo Aprendice" ou "Questão indisponível". Antes, conferir o gabarito definitivo da UnirG por tipo de
+  prova: o resumo da busca sugere uma anulação no item 26 do tipo 3, sem confirmar que é esta (indício fraco; site bloqueado aqui):
+  https://www.unirg.edu.br/arquivos/documentos/Vestibular/2022-2G/UNIRG%20-%20GURUPI%2020222%20%20GabaritosDefinitivos-FORMATADO%2024%2005%202022%20.pdf
 - **CONFERIR, OUTRA MATÉRIA** P2258b08b (UFRR 2024 q2, Português; gravada E): uma notícia do Estratégia diria que a questão 2 foi anulada por
   decisão judicial depois do definitivo. Só vimos o resumo da busca, e outra busca não achou a menção: é indício, não confirmação.
   https://vestibulares.estrategia.com/portal/noticias/ufrr-2024-gabarito-definitivo-e-retificado-por-decisao-judicial/
@@ -188,6 +193,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - PRINT P764fce23 (UNEMAT, F06.1) e Pbf47f189 (FCM-MG, F08.3): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
 - PRINT P802465a0 (F08.3): corte embaixo, a linha da alternativa E (45 °C) aparece pela metade; dá para ler, recortar de novo.
 - PRINT com sobra que não atrapalha: Pbe492471 (Unitins 2022), P639d94cc (ENEM 2024), Pb8074628 (PUC Minas), P78558614 (PUC-SP 2026).
+- DADO, F08.6 (texto que o aluno lê, só arrumação): P5ac100c7: "Com base nesse modelo…" e "Assinale a alternativa correta." coladas no parágrafo anterior.
 - DADO, F08.6: texto de busca/acessibilidade com falha, print certo: Pe3edc282 (alternativas vazias), Pfac558a1 (faltam densidade, g e a razão pedida),
   Pd61b29a7 (enunciado depois das alternativas), P164ac45d (expoentes perdidos), Pf6049394, P8ef6dbbc e P2ab1243e (frações quebradas).
 - DADO, F08.5: P67004c26 (UFJF 2025): a prova não traz o comando e imprime σ = 5,7 sem o 10⁻⁸ (erro da banca, dito na resolução); Pb436a7cf: D extraída
