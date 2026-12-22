@@ -1,30 +1,28 @@
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as TeclaReact } from 'react';
-import { TextoMat } from '../ui/Formula';
 import { materia as infoMateria } from '../dados/materias';
-import { useGeral, useIndiceRevisao, useLicao } from '../dados/revisao';
+import { carregaFolhas, useFolhas, useGeral, useIndiceRevisao, useLicao } from '../dados/revisao';
 import type { MateriaId } from '../dados/tipos';
 import { atualizaMateria, useMateriaEstado } from '../estado/loja';
-import { agrupaPorCapitulo, alternaLido, alternaMarcado, type Capitulo, type TopicoGeral } from '../logica/revisaoGeral';
+import { agrupaPorCapitulo, alternaLido, type Capitulo, type TopicoGeral } from '../logica/revisaoGeral';
+import { textoFolha, type FolhasTopico, type RegraFolha } from '../logica/folha';
 import {
-  abreParada, abreTopico, achaParadas, achaTopicos, apagaMarca, chaveMarca, fichasVespera, guardaPalpite, levaVespera, marcaLida, marcaTrecho, realca, refazConfira, respondeConfira, rotaLivro, rotaSumario,
-  spreadsDaLicao, temLivro, textoPuro, tokens, topicoInicial, vistaDaLicao, type AchadoParada, type Spread, type VistaLicao,
+  abreParada, abreTopico, achaParadas, achaTopicos, apagaMarca, chaveMarca, fichasVespera, levaVespera, marcaLida, marcaTrecho, realca, refazConfira, respondeConfira, rotaLivro, rotaSumario,
+  spreadsDaLicao, temLivro, tokens, topicoInicial, vistaDaLicao, type AchadoParada, type Spread, type VistaLicao,
 } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
 import { Carregando, useTitulo } from '../ui/comum';
 import { Confira } from '../ui/revisao-livro/Confira';
-import { IcoSep, k, Livro, reduz, Seta, SetaE, useCobreCasca, type Ganchos, type LivroCtx, type OpcAbre, type PopMarca } from '../ui/revisao-livro/comum';
-import type { Ferr } from '../ui/revisao-livro/fichario/pecas';
-import { Html, htmlLicao, htmlMao } from '../ui/revisao-livro/fichario/texto';
+import { IcoSep, k, Livro, reduz, Seta, SetaE, useCobreCasca, type Ferr, type Ganchos, type LivroCtx, type PopMarca } from '../ui/revisao-livro/comum';
 import { Mapa } from '../ui/revisao-livro/Mapa';
 import { Parada } from '../ui/revisao-livro/Parada';
-import { Resumo } from '../ui/revisao-livro/Resumo';
-import { Vespera } from '../ui/revisao-livro/Vespera';
+import { Topico } from '../ui/revisao-livro/Topico';
+import { RegraCurta, Vespera } from '../ui/revisao-livro/Vespera';
 import { RevisaoGeralTela } from './RevisaoGeral';
 import { MateriaInteiraTela } from './MateriaInteira';
 import { agrupaEmAreas, areasDe, rotaMateria } from '../logica/materiaInteira';
 import '../estilo/livro.css';
-import '../estilo/fichario.css';
+import '../estilo/folha.css';
 
 /** A revisão geral de cada matéria: Matemática abre no livro; as outras continuam na tela de tópicos, sem mudança. */
 export function RevisaoGeralRota() {
@@ -39,15 +37,14 @@ const LIMITE_BAIXA = 720;
 interface Aviso { texto: string; botao?: string; acao?: () => void; n: number }
 
 /**
- * REVISÃO EM LIVRO (Matemática; estrutura aprovada pelo dono em 13/12/2026, "O livro com mapa e aula em passos"; desenho
- * do Fichário aprovado em 21/12/2026, com as regras R8 e R9: docs/revisao-site/atelie/revisao-livro/fichario/PLANO.md).
- * Rotas: /m/mat/geral (abre onde o aluno parou) · /m/mat/geral/<tópico> (mapa do capítulo; ?p=s2 abre a parada 2,
- * ?p=confira, ?p=vespera; &passo=3 ou &passo=tudo, e &f=B ou &f=C para a folha; ?duvida=1 abre "Errei uma questão") ·
+ * REVISÃO EM LIVRO (Matemática; folhas organizadas aprovadas pelo dono em 22/12/2026, `rev-fichario-organizado`; o porquê em
+ * docs/revisao-site/atelie/revisao-livro/fichario/ORGANIZACAO.md).
+ * Rotas: /m/mat/geral (abre onde o aluno parou) · /m/mat/geral/<tópico> (?p=2: a segunda página dupla) ·
+ * /m/mat/geral/M10.4 (mapa do capítulo; ?p=s2 abre a parada 2, ?p=confira, ?p=vespera; ?duvida=1 abre "Errei uma questão") ·
  * /m/mat/geral/sumario (?q=).
- * Tópico com lição (docs/revisao/mat/licoes/<id>.json): mapa, paradas em passos, Confira e Folha de véspera.
- * Tópico sem lição: as duas folhas com o resumo da revisão geral. O progresso fica no estado do aluno
- * (materias.mat.livro; lido e marcado para rever continuam em materias.mat.geral).
- * A tela ocupa a janela inteira; a migalha "Revisão" volta ao site.
+ * Tópico com lição (docs/revisao/mat/licoes/<id>.json): mapa, paradas, Confira e Folha de véspera. Os outros: as folhas de
+ * docs/revisao/mat/folhas/<id>.json, com as mesmas partes. O progresso fica no estado do aluno (materias.mat.livro; o lido
+ * dos tópicos continua em materias.mat.geral). A tela ocupa a janela inteira; a migalha "Revisão" volta ao site.
  */
 export function RevisaoLivroTela() {
   const { m, parte } = useParams() as { m: MateriaId; parte?: string };
@@ -82,6 +79,7 @@ export function RevisaoLivroTela() {
   const idAberto = topico?.id || (dados && ind ? topicoInicial(est.livro, existe, ind.licoes || []) : null);
   const aberto = idAberto ? porId.get(idAberto) || null : null;
   const licao = useLicao(m, idAberto && comLicao.has(idAberto) ? idAberto : null);
+  const folhas = useFolhas(m, topico && !comLicao.has(topico.id) ? topico.id : null);
 
   const [q, setQ] = useState(() => qs.get('q') || '');
   const [resAberto, setResAberto] = useState(false);
@@ -90,8 +88,6 @@ export function RevisaoLivroTela() {
   const [aviso, setAviso] = useState<Aviso | null>(null);
   const [voz, setVoz] = useState('');
   const [pop, setPop] = useState<PopMarca | null>(null);
-  const [rotas, setRotas] = useState<{ id: string; rota: number | null; reler: string | null }>({ id: '', rota: null, reler: null });
-  const rota = rotas.id === idAberto ? rotas.rota : null, reler = rotas.id === idAberto ? rotas.reler : null;
   const buscaRef = useRef<HTMLInputElement>(null), resRef = useRef<HTMLDivElement>(null), mainRef = useRef<HTMLDivElement>(null);
   const [vespAberta, setVespAberta] = useState(false);
   const btVespRef = useRef<HTMLButtonElement>(null);
@@ -102,17 +98,15 @@ export function RevisaoLivroTela() {
   const pUrl = qs.get('p') || 'mapa';
   const iSpread = spreads.length ? Math.max(0, spreads.findIndex((x) => x.id === pUrl)) : 0;
   const sp = spreads[iSpread];
-  const vista: VistaLicao = useMemo(() => (licao ? vistaDaLicao(est.livro, licao) : { est: {}, lida: {}, parei: null, pareiPasso: 0, quiz: [], marcas: {}, origem: {}, palpites: {} }), [est.livro, licao]);
+  const vista: VistaLicao = useMemo(() => (licao ? vistaDaLicao(est.livro, licao) : { est: {}, lida: {}, parei: null, quiz: [], marcas: {}, origem: {} }), [est.livro, licao]);
 
   useTitulo(noSumario ? 'Sumário do livro · Revisão de Matemática' : !topico ? 'Revisão de Matemática' : sp && sp.id !== 'mapa' ? `${sp.titulo} · ${topico.titulo} · Revisão de Matemática` : `${topico.titulo} · Revisão de Matemática`);
 
   /* ---------- a folha mostrada ---------- */
-  const passoUrl = qs.get('passo'), folhaUrl = qs.get('f');
-  const chave = topico ? `${topico.id}|${sp ? sp.id : 'resumo'}|${passoUrl || ''}|${folhaUrl || ''}|${(loc.state as { n?: number } | null)?.n || ''}` : '';
-  const opcAtual: OpcAbre = useMemo(() => {
-    const st = (loc.state || {}) as OpcAbre;
-    return { ...(passoUrl === 'tudo' ? { tudo: true } : passoUrl && /^\d+$/.test(passoUrl) ? { passo: +passoUrl } : {}), ...(folhaUrl ? { folha: folhaUrl } : {}), ...(st.onde ? { onde: st.onde } : {}), ...(st.marca ? { marca: st.marca } : {}) };
-  }, [chave]); // eslint-disable-line react-hooks/exhaustive-deps
+  const iFolha = folhas ? Math.max(0, Math.min(folhas.folhas.length - 1, (parseInt(pUrl, 10) || 1) - 1)) : 0;
+  const chave = topico ? `${topico.id}|${sp ? sp.id : iFolha}` : '';
+  /** palavras da busca que trouxeram o aluno até aqui: aparecem destacadas na folha */
+  const marca = ((loc.state || {}) as { marca?: string[] }).marca;
 
   /* ---------- progresso: o último tópico aberto e a parada onde o aluno parou ---------- */
   useEffect(() => {
@@ -125,15 +119,14 @@ export function RevisaoLivroTela() {
   }, [m, topico, sp]);
 
   /* ---------- navegação ---------- */
-  const ir = useCallback((spread: string, opc?: OpcAbre) => {
-    if (!idAberto) return;
-    const estado = opc && (opc.onde || opc.marca) ? { onde: opc.onde, marca: opc.marca, n: Date.now() } : undefined;
-    nav(rl(idAberto, { p: spread, ...(opc?.tudo ? { passo: 'tudo' as const } : opc?.passo != null ? { passo: opc.passo } : {}) }), { state: estado });
+  const ir = useCallback((spread: string, toksAchados?: string[]) => {
+    if (idAberto) nav(rl(idAberto, { p: spread }), { state: toksAchados ? { marca: toksAchados } : undefined });
   }, [rl, idAberto, nav]);
+  /** Page Down e Page Up: a página dupla seguinte ou a anterior; nos tópicos, o tópico vizinho */
   const passoPag = useCallback((d: 1 | -1) => {
     if (!topico) return;
     if (spreads.length) { const n = Math.max(0, Math.min(spreads.length - 1, iSpread + d)); if (n !== iSpread) ir(spreads[n].id); return; }
-    const i = topicos.indexOf(topico), viz = topicos[i + d];
+    const viz = topicos[topicos.indexOf(topico) + d];
     if (viz) nav(rl(viz.id));
   }, [topico, spreads, iSpread, ir, topicos, nav, rl]);
   const avanca = (d: 1 | -1) => { if (ganchos.current?.avanca?.(d)) return; if (spreads.length) passoPag(d); };
@@ -141,12 +134,7 @@ export function RevisaoLivroTela() {
   /* ---------- "Errei uma questão" ---------- */
   const abreDuvida = useCallback(() => { focoAntes.current = document.activeElement as HTMLElement | null; setDuvida(true); }, []);
   const fechaDuvida = () => { setDuvida(false); const f = focoAntes.current; if (f && f.isConnected) f.focus(); };
-  const escolheDuvida = (i: number) => {
-    if (!licao || !idAberto) return;
-    setRotas({ id: idAberto, rota: i, reler: null }); setDuvida(false);
-    if (noSumario || sp?.id !== 'mapa') ir('mapa');
-    setVoz(`Caminho aceso até a parada ${i + 1}: ${licao.blocos[i].titulo}.`);
-  };
+  const escolheDuvida = (i: number) => { setDuvida(false); ir('s' + (i + 1)); };
   useEffect(() => { if (duvida) modalRef.current?.querySelector<HTMLButtonElement>('.lv-dv')?.focus(); }, [duvida]);
   // ?duvida=1 abre a pergunta "Qual é a sua dúvida?" por cima do mapa
   const pediuDuvida = qs.get('duvida') === '1';
@@ -158,23 +146,23 @@ export function RevisaoLivroTela() {
     const vesp = new Set(fichas);
     return {
       vesp,
-      topico: (id) => { const t = porId.get(id); return t ? { titulo: t.titulo, pontos: t.pontos } : null; },
-      levar: (ch, bt) => {
-        const entra = !vesp.has(ch), ficha = bt.closest<HTMLElement>('.lv-ficha'), alvo = btVespRef.current?.querySelector('b');
+      levar: (ch) => {
+        const entra = !vesp.has(ch), alvo = btVespRef.current?.querySelector('b');
         atualizaMateria(m, (x) => { const novo = levaVespera(x.livro, ch, entra); return novo === x.livro ? x : { ...x, livro: novo }; });
-        // a ficha "vai" para o contador do topo (com "reduzir movimento", só o aviso)
-        if (entra && ficha && alvo && !reduz()) {
-          ficha.classList.remove('lv-vai'); void ficha.offsetWidth; ficha.classList.add('lv-vai');
-          const a = ficha.getBoundingClientRect(), z = alvo.getBoundingClientRect(), g = document.createElement('div');
-          g.className = 'lv-voa'; g.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;transform-origin:0 0`;
-          (mainRef.current?.parentElement || document.body).appendChild(g);
-          requestAnimationFrame(() => { g.style.transform = `translate(${z.left - a.left}px,${z.top - a.top}px) scale(${z.width / a.width},${z.height / a.height})`; g.style.opacity = '.2'; });
-          setTimeout(() => { g.remove(); alvo.classList.remove('lv-pula'); void (alvo as HTMLElement).offsetWidth; alvo.classList.add('lv-pula'); }, 620);
-        }
-        setAviso({ texto: entra ? 'A ficha foi para a Folha de véspera.' : 'A ficha saiu da Folha de véspera.', n: Date.now() });
+        if (entra && alvo && !reduz()) { alvo.classList.remove('lv-pula'); void (alvo as HTMLElement).offsetWidth; alvo.classList.add('lv-pula'); }
+        setVoz(entra ? 'A regra desta página foi para a véspera.' : 'A regra desta página saiu da véspera.');
       },
     };
-  }, [fichas, porId, m]);
+  }, [fichas, m]);
+  // o que a lista da véspera mostra: a regra de cada parada ou tópico levado (as folhas chegam quando a lista abre)
+  const [regras, setRegras] = useState<Record<string, FolhasTopico | null>>({});
+  useEffect(() => {
+    if (!vespAberta) return;
+    let vivo = true;
+    const faltam = [...new Set(fichas.map((c) => c.split(':')[0]))].filter((id) => !(id in regras) && !comLicao.has(id));
+    if (faltam.length) Promise.all(faltam.map((id) => carregaFolhas(m, id).then((f) => [id, f] as const))).then((xs) => { if (vivo) setRegras((a) => ({ ...a, ...Object.fromEntries(xs) })); });
+    return () => { vivo = false; };
+  }, [vespAberta, fichas, regras, comLicao, m]);
   /** tom da área do capítulo nas abas (as 6 áreas do tabuleiro) */
   const areaDe = useMemo(() => {
     const defs = areasDe(m), mapa = new Map<string, number>();
@@ -183,33 +171,21 @@ export function RevisaoLivroTela() {
   }, [m, caps]);
 
   /* ---------- progresso do capítulo ---------- */
-  // o passo onde o aluno estava em cada parada (enquanto o livro está aberto): voltar do mapa reabre ali
-  const passos = useRef<Record<string, number>>({});
   const ctx: LivroCtx | null = useMemo(() => {
     if (!licao || !idAberto || !info) return null;
     const id = idAberto;
     return {
-      m, materia: info.nome, area: areaDe(licao.capitulo), licao, spreads: spreadsDaLicao(licao), vista, rota, reler,
-      defineRota: (r) => setRotas((a) => ({ id, rota: r, reler: a.id === id ? a.reler : null })),
-      defineReler: (b) => setRotas((a) => ({ id, rota: a.id === id ? a.rota : null, reler: b })),
-      ir, abreDuvida,
+      m, area: areaDe(licao.capitulo), licao, spreads: spreadsDaLicao(licao), vista, ir: (s) => ir(s), rotaParada: (i) => rl(id, { p: 's' + (i + 1) }), abreDuvida,
       marcaLida: (bloco) => atualizaMateria(m, (x) => { const novo = marcaLida(x.livro, id, bloco); return novo === x.livro ? x : { ...x, livro: novo }; }),
       responde: (i, j) => atualizaMateria(m, (x) => ({ ...x, livro: respondeConfira(x.livro, id, licao.confira.length, i, j) })),
       refaz: () => atualizaMateria(m, (x) => ({ ...x, livro: refazConfira(x.livro, id, licao.confira.length) })),
       marcaTexto: (bloco, pi, par, s, e) => atualizaMateria(m, (x) => ({ ...x, livro: marcaTrecho(x.livro, id, bloco, pi, par, s, e) })),
       // a marca mostrada pode ter vindo de outro parágrafo (o texto da lição mudou): apaga a que está salva
       apagaMarca: (bloco, pi, n) => { const o = vista.origem[chaveMarca(bloco, pi)]?.[n]; if (o) atualizaMateria(m, (x) => ({ ...x, livro: apagaMarca(x.livro, id, bloco, o.pi, o.n) })); },
-      guardaPasso: (bloco, p) => {
-        passos.current[id + '|' + bloco] = p;
-        atualizaMateria(m, (x) => { const novo = abreParada(x.livro, id, bloco, Date.now(), p); return novo === x.livro ? x : { ...x, livro: novo }; });
-      },
-      passoDe: (bloco) => passos.current[id + '|' + bloco] ?? (vista.parei === bloco ? vista.pareiPasso : 0),
-      guardaPalpite: (bloco, texto) => atualizaMateria(m, (x) => { const novo = guardaPalpite(x.livro, id, bloco, texto); return novo === x.livro ? x : { ...x, livro: novo }; }),
-      mostraPop: setPop,
-      fala: setVoz, ganchos, ferr,
+      mostraPop: setPop, fala: setVoz, ganchos, ferr,
       rotaTopico: (t) => (porId.has(t) ? rl(t) : null),
     };
-  }, [m, info, licao, idAberto, vista, rota, reler, ir, abreDuvida, ferr, areaDe, porId, rl]);
+  }, [m, info, licao, idAberto, vista, ir, abreDuvida, ferr, areaDe, porId, rl]);
   useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(null), aviso.botao ? 6500 : 2600); return () => clearTimeout(t); }, [aviso]);
 
   /* ---------- busca ---------- */
@@ -217,7 +193,7 @@ export function RevisaoLivroTela() {
   const achTop = useMemo(() => achaTopicos(caps, toks), [caps, toks]);
   const achPar: AchadoParada[] = useMemo(() => (licao ? achaParadas(licao, toks) : []), [licao, toks]);
   const topsOrd = useMemo(() => [...achTop].sort((a, b) => b.peso - a.peso || a.ci - b.ci), [achTop]);
-  const abreAchado = (x: AchadoParada) => ir('s' + (x.i + 1), { onde: x.onde, marca: toks });
+  const abreAchado = (x: AchadoParada) => ir('s' + (x.i + 1), toks);
   const fechaRes = () => { setResAberto(false); setResSel(-1); };
   const itensRes = () => [...(resRef.current?.querySelectorAll<HTMLElement>('.lv-res-i,.lv-res-pe') || [])];
   const moveRes = (d: number) => { const its = itensRes(); if (!its.length) return; const n = (resSel + d + its.length) % its.length; setResSel(n); its[n].scrollIntoView({ block: 'nearest' }); };
@@ -252,15 +228,6 @@ export function RevisaoLivroTela() {
       return;
     }
     if (noSumario || !topico || emCampo || duvida) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      // folha que rola por dentro (janela muito baixa): as setas para baixo e para cima rolam a folha, uma pauta por vez
-      const d = e.key === 'ArrowDown' ? 1 : -1;
-      const pode = (x: HTMLElement) => (d > 0 ? x.scrollTop + x.clientHeight < x.scrollHeight - 1 : x.scrollTop > 0);
-      const rolam = [...(mainRef.current?.querySelectorAll<HTMLElement>('.lv-folha.lv-rolando > .lv-rola') || [])];
-      const alvo = rolam.find((x) => x.contains(al)) || rolam.find(pode);
-      if (alvo) { e.preventDefault(); alvo.scrollBy({ top: d * 64, behavior: reduz() ? 'auto' : 'smooth' }); }
-      return;
-    }
     const emBotao = !!al.matches?.('button,a,[role=button],summary');
     if (e.key === 'ArrowRight') { e.preventDefault(); avanca(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); avanca(-1); }
@@ -297,25 +264,18 @@ export function RevisaoLivroTela() {
     return <Navigate to={id ? rl(id) : rs} replace />;
   }
   if (!noSumario && !topico) return <Navigate to={rs} replace />;
-  if (topico && comLicao.has(topico.id) && licao === undefined) return <div className="conteudo"><Carregando /></div>;
+  if (topico && (comLicao.has(topico.id) ? licao === undefined : folhas === undefined)) return <div className="conteudo"><Carregando /></div>;
 
   const temLicao = !!(topico && licao && licao.id === topico.id && ctx);
-  const desenha = (s: Spread, opc: OpcAbre, chv: string) => (
-    s.bloco ? <Parada key={chv} s={s} opc={opc} />
-      : s.id === 'mapa' ? <Mapa key={chv} />
-        : s.id === 'confira' ? <Confira key={chv} />
-          : <Vespera key={chv} />
-  );
+  const desenha = (s: Spread) => (s.bloco ? <Parada key={s.id} s={s} marca={marca} /> : s.id === 'mapa' ? <Mapa key="mapa" /> : s.id === 'confira' ? <Confira key="confira" /> : <Vespera key="vespera" />);
   const nTop = topicos.length;
-  /** a ficha da véspera pelo que ela mostra: a fórmula e o "Guarde" da parada, ou o "Cuidado" do tópico */
-  const fichaInfo = (ch: string) => {
+  /** uma linha da lista da véspera: o nome da parada (ou do tópico) e a regra dela */
+  const fichaInfo = (ch: string): { rot: string; para: string; regras: RegraFolha[] } | null => {
     const c = ch.indexOf(':'), tid = c < 0 ? ch : ch.slice(0, c), bid = c < 0 ? '' : ch.slice(c + 1), t = porId.get(tid);
     if (!t) return null;
-    if (!bid) return { rot: `${t.titulo} · cuidado`, corpo: <span className="lv-v-g"><TextoMat t={t.pegadinha} /></span>, para: rl(tid) };
-    const i = licao && licao.id === tid ? licao.blocos.findIndex((b) => b.id === bid) : -1, b = i >= 0 ? licao!.blocos[i] : null;
-    if (!b) return { rot: t.titulo, corpo: null, para: rl(tid) };
-    return { rot: `Parada ${i + 1} · ${textoPuro(b.titulo)}`, para: rl(tid, { p: 's' + (i + 1) }),
-      corpo: <>{b.formula && <Html c="lv-v-f" h={htmlMao(b.formula)} />}<Html c="lv-v-g" h={htmlLicao(b.guarde)} /></> };
+    if (!bid) return { rot: t.titulo, para: rl(tid), regras: (regras[tid]?.folhas || (topico?.id === tid && folhas ? folhas.folhas : [])).map((f) => f.regra) };
+    const i = licao && licao.id === tid ? licao.blocos.findIndex((b) => b.id === bid) : -1;
+    return i < 0 ? { rot: t.titulo, para: rl(tid), regras: [] } : { rot: `Parada ${i + 1} · ${textoFolha(licao!.blocos[i].titulo)}`, para: rl(tid, { p: 's' + (i + 1) }), regras: [licao!.blocos[i].regra] };
   };
   const temResultados = resAberto && toks.length > 0 && !noSumario;
   const sumAchados = toks.length ? achTop : null;
@@ -378,7 +338,7 @@ export function RevisaoLivroTela() {
             : <Link className="lv-bt" to={rs}>Sumário do livro</Link>}
           {!noSumario && (
             <button type="button" className="lv-bt lv-bt-vesp" ref={btVespRef} aria-expanded={vespAberta} aria-controls="lv-vesp-pop"
-              aria-label={`Fichas da Folha de véspera: ${fichas.length} ${fichas.length === 1 ? 'ficha' : 'fichas'}`} onClick={() => setVespAberta((a) => !a)}>
+              aria-label={`Folha de véspera: ${fichas.length} ${fichas.length === 1 ? 'regra' : 'regras'}`} onClick={() => setVespAberta((a) => !a)}>
               Véspera <b className={k(!fichas.length && 'zero')}>{fichas.length}</b>
             </button>
           )}
@@ -386,13 +346,13 @@ export function RevisaoLivroTela() {
           {vespAberta && (
             <div className="lv-vesp-pop" id="lv-vesp-pop">
               <h3>Folha de véspera</h3>
-              <p>As fichas que você escolheu para a última leitura antes da prova.</p>
+              <p>As regras que você escolheu para a última leitura antes da prova.</p>
               {fichas.length ? (
                 <ul>{fichas.map((ch) => { const f = fichaInfo(ch); return f && (
-                  <li key={ch}><small><Link to={f.para}>{f.rot}</Link></small>{f.corpo}
+                  <li key={ch}><small><Link to={f.para}>{f.rot}</Link></small><div className="fo-mesa fo-mini">{f.regras.map((r, j) => <RegraCurta r={r} key={j} />)}</div>
                     <button type="button" onClick={() => atualizaMateria(m, (x) => ({ ...x, livro: levaVespera(x.livro, ch, false) }))}>Tirar</button></li>
                 ); })}</ul>
-              ) : <div className="lv-vazio">Nenhuma ficha ainda. Use "Levar para a véspera" numa ficha.</div>}
+              ) : <div className="lv-vazio">Nada aqui ainda. Use "Levar para a véspera" no pé de uma página.</div>}
             </div>
           )}
         </div>
@@ -403,12 +363,11 @@ export function RevisaoLivroTela() {
         {!noSumario && topico && (
           <section className="lv-vFich" aria-label={`Fichário aberto no capítulo ${topico.titulo}`}>
             {temLicao
-              ? <Livro.Provider value={ctx}>{desenha(sp, opcAtual, chave)}</Livro.Provider>
-              : (() => { const ic = caps.findIndex((c) => c.topicos.includes(topico)), cap = caps[ic]?.topicos || [topico], viz = caps[ic + 1] || caps[ic - 1]; return (
-                <Resumo key={topico.id} m={m} materia={info.nome} area={areaDe(topico.capitulo)} t={topico} cap={cap} outros={viz ? { rotulo: `${caps[ic + 1] ? 'Próximo capítulo' : 'Capítulo anterior'}: ${viz.capitulo}`, topicos: viz.topicos } : null} ferr={ferr} aoAbrir={(id) => nav(rl(id))}
-                  lido={!!est.geral?.[topico.id]?.lido} marc={!!est.geral?.[topico.id]?.marc}
-                  onLido={() => atualizaMateria(m, (x) => ({ ...x, geral: alternaLido(x.geral, topico.id) }))}
-                  onMarc={() => atualizaMateria(m, (x) => ({ ...x, geral: alternaMarcado(x.geral, topico.id) }))} />
+              ? <Livro.Provider value={ctx}>{desenha(sp)}</Livro.Provider>
+              : folhas && (() => { const cap = caps.find((c) => c.topicos.includes(topico))?.topicos || [topico]; return (
+                <Topico key={topico.id} t={topico} folhas={folhas} i={iFolha} cap={cap} area={areaDe(topico.capitulo)} proximo={topicos[topicos.indexOf(topico) + 1] || null} ferr={ferr} ganchos={ganchos} marca={marca}
+                  ir={(id) => nav(id ? rl(id) : rs)} irFolha={(i) => nav(rl(topico.id, i ? { p: String(i + 1) } : {}))}
+                  aoLer={() => { if (!est.geral?.[topico.id]?.lido) atualizaMateria(m, (x) => ({ ...x, geral: alternaLido(x.geral, topico.id) })); }} />
               ); })()}
           </section>
         )}
@@ -444,7 +403,7 @@ export function RevisaoLivroTela() {
                     <li key={t.id}>
                       <Link className={k('top', abre && 'abre', completa && 'completa')} to={rl(t.id)}>
                         <span className="lv-tt"><Marcado t={t.titulo} toks={toks} /></span>
-                        {(abre || completa) && <span className="lv-selo">{[completa && 'lição completa, em passos', abre && 'aberto agora'].filter(Boolean).join(' · ')}</span>}
+                        {(abre || completa) && <span className="lv-selo">{[completa && 'lição completa', abre && 'aberto agora'].filter(Boolean).join(' · ')}</span>}
                         {a.vias.length > 0 && <span className="lv-via">busca: {a.vias.map((v, j) => <Fragment key={v}>{j > 0 && ', '}<Marcado t={v} toks={toks} /></Fragment>)}</span>}
                       </Link>
                     </li>
@@ -478,7 +437,7 @@ export function RevisaoLivroTela() {
           }}>
           <div className="lv-cx-duvida" role="dialog" aria-modal="true" aria-labelledby="lv-duv-tit" ref={modalRef}>
             <div className="lv-cx-cab">
-              <div><h2 id="lv-duv-tit">Qual é a sua dúvida?</h2><p>Escolha a pergunta mais parecida. O mapa acende o caminho até a resposta.</p></div>
+              <div><h2 id="lv-duv-tit">Qual é a sua dúvida?</h2><p>Escolha a pergunta mais parecida. O livro abre na parada que responde.</p></div>
               <button type="button" className="lv-bt" onClick={fechaDuvida}>Fechar</button>
             </div>
             <ol>{licao.blocos.map((b, i) => <li key={b.id}><button className="lv-dv" type="button" onClick={() => escolheDuvida(i)}><span className="lv-n">{i + 1}</span><span>{b.pergunta}</span><Seta /></button></li>)}</ol>

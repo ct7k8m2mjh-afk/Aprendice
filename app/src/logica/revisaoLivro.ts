@@ -1,18 +1,15 @@
 /**
- * REVISÃO EM LIVRO (estrutura aprovada pelo dono em 13/12/2026: "O livro com mapa e aula em passos").
+ * REVISÃO EM LIVRO (folhas organizadas, aprovadas pelo dono em 22/12/2026: `rev-fichario-organizado`).
  * Regras puras da tela `telas/RevisaoLivro.tsx`, testadas em `testes/revisaoLivro.test.ts`:
- * - o formato da lição (docs/revisao/FORMATO-LICAO.md; um JSON por tópico em docs/revisao/<m>/licoes/<id>.json);
- * - o texto da lição: negrito entre `**…**` e matemática entre `$…$` (o mesmo LaTeX das revisões, logica/latex.ts),
- *   com a fração SEMPRE empilhada;
- * - os passos de cada parada (pergunta, um parágrafo por vez, exemplo passo a passo, fecho) e a folha onde cada um fica
- *   (Fichário, 22/12/2026: folha A do texto, folha C de continuação, folha B do exemplo);
+ * - a lição de um tópico: as paradas (cada uma é uma folha de logica/folha.ts), os grupos do mapa e o Confira
+ *   (formato em docs/revisao/FORMATO-LICAO.md; um JSON por lição em docs/revisao/<m>/licoes/<id>.json);
  * - a busca do livro (palavra inteira ou começo de palavra: "seno" não acha "cosseno");
- * - o progresso do aluno (EstadoMateria.livro: campo novo e opcional; nada do que existia muda de formato). R9 (dono,
- *   21/12/2026): o livro não pergunta se o aluno entendeu; a parada fica "lida" quando ele chega ao fim dela, e o que
+ * - o progresso do aluno (EstadoMateria.livro: campo opcional; nada do que existia muda de formato). R9 (dono,
+ *   21/12/2026): o livro não pergunta se o aluno entendeu; a parada fica "lida" quando ele segue adiante, e o que
  *   estava salvo como "Entendi" ('ok') ou "Ainda não" ('dep') é lido como lida, sem mexer no que está salvo.
  * Os ids de tópico e de parada não mudam: são a chave do progresso (princípio 7).
  */
-import { analisaLatex, type NoMat } from './latex';
+import { camposDaFolha, paragrafosDaFolha, textoFolha, validaFolha, type Folha } from './folha';
 import type { MateriaId } from '../dados/tipos';
 import type { Capitulo, TopicoGeral } from './revisaoGeral';
 
@@ -24,60 +21,19 @@ export function temLivro(m: string | undefined | null): boolean { return !!m && 
 
 /* ============================================================ formato da lição */
 
-/** Movimento da figura: lista de [valor, milissegundos]. Na figura "ciclo" o valor é o ângulo em graus. */
-export type Mov = [number, number][];
-
-/** O que é riscado numa passagem da conta: `itens` = [trecho, o que fica no lugar, 'cima' | 'baixo' | '', ocorrência]
- *  dentro do pedaço `seg` da própria conta (os pedaços são separados por " = "); `antes` risca um trecho de uma
- *  passagem anterior antes de esta ser escrita. Se o trecho não for achado, a conta só não ganha o risco. */
-export interface Risca {
-  seg?: number;
-  itens?: [string, string, 'cima' | 'baixo' | '', number?][];
-  antes?: { passo: number; seg: number; t: string };
-}
-export interface PassoExemplo { faz: string; conta: string; mov?: Mov | null; risca?: Risca }
-export interface ExemploLicao { enunciado: string; passos: PassoExemplo[]; resposta: string }
-export interface TabelaLicao {
-  cab: string[];
-  /** a primeira célula de cada linha é o rótulo */
-  lin: string[][];
-  /** parágrafo (a contar do zero) em que a tabela chega à página */
-  em?: number;
-  /** valor da figura que cada coluna mostra ao ser clicada (uma por coluna, sem a do rótulo) */
-  valores?: number[];
-  /** a coluna acesa acompanha o valor da figura (padrão) ou o quadrante */
-  acende?: 'valor' | 'quadrante';
-  /** as linhas aparecem uma a cada parágrafo */
-  linha_por_paragrafo?: boolean;
-}
-export interface BlocoLicao {
-  id: string;
-  titulo: string;
-  pergunta: string;
-  texto: string[];
-  cena: string;
-  /** o que a figura faz quando cada parágrafo entra (um por parágrafo; null = toca a cena) */
-  mov?: (Mov | null)[];
-  formula?: string;
-  formula_em?: number;
-  tabela?: TabelaLicao;
-  exemplo?: ExemploLicao;
-  guarde: string;
-  /** trechos do "Guarde" em negrito na Folha de véspera */
-  guarde_forte?: string[];
-  cuidado?: string;
-}
-export interface PerguntaConfira { p: string; alts: string[]; certa: number; porque: string; bloco: string }
+/** Uma parada da lição: a folha organizada (logica/folha.ts) com o id, que não muda, e a pergunta de "Errei uma questão". */
+export interface BlocoLicao extends Folha { id: string; pergunta: string }
+export interface PerguntaConfira { p: string; alts: string[]; certa: number; porque: string; /** a parada de onde ela vem */ bloco: string }
 export interface RefTopico { id: string; titulo: string }
 export interface Licao {
   id: string;
   materia: MateriaId;
   capitulo: string;
   titulo: string;
+  /** o que o aluno aprende aqui, em uma frase (mapa) */
   resumo: string;
-  resumo_curto?: string;
-  /** nome da figura no registro (ui/revisao-livro/figuras/registro.ts) */
-  figura: string;
+  /** as paradas em grupos, na ordem em que se estuda */
+  grupos: { titulo: string; paradas: string[] }[];
   antes?: RefTopico[];
   depois?: RefTopico[];
   na_prova?: { total: number; texto: string; provas: string[] };
@@ -86,51 +42,24 @@ export interface Licao {
 }
 
 const txt = (x: unknown): x is string => typeof x === 'string' && x.trim().length > 0;
-const ehMov = (x: unknown): boolean => Array.isArray(x) && x.every((p) => Array.isArray(p) && p.length === 2 && p.every((n) => typeof n === 'number' && Number.isFinite(n)));
 
-/**
- * Confere uma lição. Devolve a lista de erros (vazia = válida). `cenasDe` diz as cenas que a figura registrada tem
- * (null = figura que não existe no registro).
- */
-export function validaLicao(l: unknown, cenasDe: (figura: string) => readonly string[] | null): string[] {
+/** Confere uma lição. Devolve a lista de erros (vazia = válida). `figuras` = os desenhos que o site sabe fazer. */
+export function validaLicao(l: unknown, figuras?: readonly string[]): string[] {
   const er: string[] = [];
   const o = l as Partial<Licao> | null;
   if (!o || typeof o !== 'object') return ['a lição não é um objeto'];
-  for (const k of ['id', 'materia', 'capitulo', 'titulo', 'resumo', 'figura'] as const) if (!txt(o[k])) er.push(`falta "${k}"`);
-  const cenas = txt(o.figura) ? cenasDe(o.figura) : null;
-  if (txt(o.figura) && !cenas) er.push(`figura "${o.figura}" não está no registro de figuras`);
+  for (const k of ['id', 'materia', 'capitulo', 'titulo', 'resumo'] as const) if (!txt(o[k])) er.push(`falta "${k}"`);
   if (!Array.isArray(o.blocos) || !o.blocos.length) er.push('falta "blocos"');
   const ids = new Set<string>();
   (Array.isArray(o.blocos) ? o.blocos : []).forEach((b, i) => {
-    const onde = `bloco ${i + 1}${b && txt(b.id) ? ` (${b.id})` : ''}`;
+    const onde = `parada ${i + 1}${b && txt(b.id) ? ` (${b.id})` : ''}`;
     if (!b || typeof b !== 'object') { er.push(`${onde}: não é um objeto`); return; }
-    for (const k of ['id', 'titulo', 'pergunta', 'cena', 'guarde'] as const) if (!txt(b[k])) er.push(`${onde}: falta "${k}"`);
+    for (const k of ['id', 'pergunta'] as const) if (!txt(b[k])) er.push(`${onde}: falta "${k}"`);
     if (txt(b.id)) { if (ids.has(b.id)) er.push(`${onde}: id repetido`); ids.add(b.id); }
-    if (!Array.isArray(b.texto) || !b.texto.length || !b.texto.every(txt)) er.push(`${onde}: "texto" precisa de pelo menos um parágrafo`);
-    if (cenas && txt(b.cena) && !cenas.includes(b.cena)) er.push(`${onde}: cena "${b.cena}" não existe na figura "${o.figura}"`);
-    if (b.mov !== undefined) {
-      if (!Array.isArray(b.mov) || b.mov.length > (b.texto?.length || 0) || !b.mov.every((m) => m === null || ehMov(m))) er.push(`${onde}: "mov" tem de ser uma lista de movimentos (ou null), no máximo um por parágrafo`);
-    }
-    if (b.formula !== undefined && !txt(b.formula)) er.push(`${onde}: "formula" vazia`);
-    if (b.cuidado !== undefined && !txt(b.cuidado)) er.push(`${onde}: "cuidado" vazio`);
-    if (b.guarde_forte && txt(b.guarde)) for (const f of b.guarde_forte) if (!textoPuro(b.guarde).includes(f)) er.push(`${onde}: "guarde_forte" traz "${f}", que não está no "guarde"`);
-    if (b.tabela) {
-      const t = b.tabela;
-      if (!Array.isArray(t.cab) || t.cab.length < 2) er.push(`${onde}: tabela sem cabeçalho`);
-      else if (!Array.isArray(t.lin) || !t.lin.length || !t.lin.every((x) => Array.isArray(x) && x.length === t.cab.length)) er.push(`${onde}: toda linha da tabela precisa ter ${t.cab.length} células`);
-      if (t.valores && Array.isArray(t.cab) && t.valores.length !== t.cab.length - 1) er.push(`${onde}: "valores" da tabela precisa de um número por coluna`);
-    }
-    if (b.exemplo) {
-      const e = b.exemplo;
-      if (!txt(e.enunciado) || !txt(e.resposta)) er.push(`${onde}: exemplo sem enunciado ou sem resposta`);
-      if (!Array.isArray(e.passos) || !e.passos.length) er.push(`${onde}: exemplo sem passos`);
-      else e.passos.forEach((p, k) => {
-        if (!p || !txt(p.faz) || !txt(p.conta)) er.push(`${onde}: passo ${k + 1} do exemplo precisa de "faz" e "conta"`);
-        if (p && p.mov != null && !ehMov(p.mov)) er.push(`${onde}: passo ${k + 1} do exemplo com "mov" inválido`);
-        if (p && txt(p.conta) && /\d\s*\/\s*\d/.test(p.conta.replace(/\$[^$]*\$/g, ''))) er.push(`${onde}: passo ${k + 1} do exemplo com fração em linha (use \\frac entre $…$)`);
-      });
-    }
+    er.push(...validaFolha(b, onde, figuras));
   });
+  const nos = (Array.isArray(o.grupos) ? o.grupos : []).flatMap((g) => g?.paradas || []);
+  if (nos.join('|') !== (o.blocos || []).map((b) => b?.id).join('|')) er.push('os "grupos" têm de trazer todas as paradas, uma vez cada, na ordem delas');
   if (!Array.isArray(o.confira) || !o.confira.length) er.push('falta "confira"');
   (Array.isArray(o.confira) ? o.confira : []).forEach((q, i) => {
     const onde = `confira ${i + 1}`;
@@ -138,55 +67,14 @@ export function validaLicao(l: unknown, cenasDe: (figura: string) => readonly st
     if (!Array.isArray(q.alts) || q.alts.length < 2 || q.alts.length > 4 || !q.alts.every(txt)) er.push(`${onde}: de 2 a 4 alternativas`);
     else {
       if (!Number.isInteger(q.certa) || q.certa < 0 || q.certa >= q.alts.length) er.push(`${onde}: "certa" tem de ser a posição de uma alternativa`);
-      if (new Set(q.alts.map(textoPuro)).size !== q.alts.length) er.push(`${onde}: alternativas repetidas (só uma pode estar certa)`);
+      if (new Set(q.alts.map(textoFolha)).size !== q.alts.length) er.push(`${onde}: alternativas repetidas (só uma pode estar certa)`);
     }
     if (!ids.has(q.bloco)) er.push(`${onde}: "bloco" (${q.bloco}) não é o id de uma parada`);
   });
   return er;
 }
 
-/* ============================================================ texto da lição */
-
-export type ParteTexto = { t: 'txt'; v: string; forte: boolean } | { t: 'mat'; nos: NoMat[]; forte: boolean };
-
-/** Separa o texto da lição em pedaços: texto comum, negrito (`**…**`) e matemática (`$…$`, LaTeX das revisões). */
-export function partesTexto(s: string): ParteTexto[] {
-  const out: ParteTexto[] = [];
-  let forte = false;
-  for (const p of String(s).split(/(\*\*|\$[^$]+\$)/)) {
-    if (!p) continue;
-    if (p === '**') { forte = !forte; continue; }
-    if (p.length > 2 && p[0] === '$' && p[p.length - 1] === '$') { out.push({ t: 'mat', nos: analisaLatex(p.slice(1, -1)).flat(), forte }); continue; }
-    out.push({ t: 'txt', v: p, forte });
-  }
-  return out;
-}
-
-/** matemática em texto corrido: a fração vira "a sobre b" e a raiz "raiz de x" (busca e leitor de tela) */
-export function matPura(nos: NoMat[]): string {
-  return nos.map((n): string => {
-    switch (n.t) {
-      case 'txt': return n.v;
-      case 'frac': return `${matPura(n.n)} sobre ${matPura(n.d)}`;
-      case 'raiz': return `raiz de ${matPura(n.v)}`;
-      case 'sup': case 'sub': case 'vet': return matPura(n.v);
-      case 'sobre': return matPura(n.v);
-      case 'esp': return ' ';
-    }
-  }).join('');
-}
-
-/** O texto da lição sem marcação, como se lê em voz alta. */
-export function textoPuro(s: string): string {
-  return partesTexto(s).map((p) => (p.t === 'txt' ? p.v : matPura(p.nos))).join('');
-}
-
-/** Os pedaços de uma conta, um por igualdade: "a = b = c" vira ["a", "= b", "= c"] (cada um é escrito de uma vez). */
-export function fatiasDaConta(conta: string): string[] {
-  return conta.split(' = ').map((x, k) => (k ? '= ' + x : x));
-}
-
-/* ============================================================ páginas duplas e passos */
+/* ============================================================ páginas duplas */
 
 export interface Spread { id: string; aba: string; titulo: string; bloco?: BlocoLicao; n?: number }
 
@@ -198,75 +86,6 @@ export function spreadsDaLicao(l: Licao): Spread[] {
     { id: 'confira', aba: 'Confira', titulo: 'Confira' },
     { id: 'vespera', aba: 'Véspera', titulo: 'Folha de véspera' },
   ];
-}
-
-/** Um passo da parada: a pergunta, um parágrafo, uma passagem do exemplo, o fecho. */
-export type PassoParada = { t: 'q' } | { t: 'p'; i: number } | { t: 'e'; i: number } | { t: 'f' };
-
-export function passosDaParada(b: BlocoLicao): PassoParada[] {
-  return [
-    { t: 'q' },
-    ...b.texto.map((_, i): PassoParada => ({ t: 'p', i })),
-    ...(b.exemplo ? b.exemplo.passos.map((_, i): PassoParada => ({ t: 'e', i })) : []),
-    { t: 'f' },
-  ];
-}
-
-/** As folhas de uma parada no Fichário: A (a pergunta e o texto), C (a continuação do texto, quando ele não cabe
- *  inteiro na folha A) e B (o exemplo resolvido). */
-export type FolhaParada = 'A' | 'C' | 'B';
-export type PassoRoteiro = PassoParada & { f: FolhaParada };
-
-/** `corte` = quantos parágrafos ficam na folha A (medido na tela; sem ele, todos). */
-const corteValido = (b: BlocoLicao, corte?: number): number => Math.max(1, Math.min(b.texto.length, corte ?? b.texto.length));
-
-/** Os passos da parada com a folha de cada um. O fecho ("Guarde") fica na folha do exemplo; sem exemplo, na última
- *  folha de texto. */
-export function roteiroDaParada(b: BlocoLicao, corte?: number): PassoRoteiro[] {
-  const k = corteValido(b, corte), n = b.texto.length;
-  return passosDaParada(b).map((p): PassoRoteiro => ({
-    ...p,
-    f: p.t === 'q' ? 'A' : p.t === 'p' ? (p.i < k ? 'A' : 'C') : p.t === 'e' ? 'B' : b.exemplo ? 'B' : k < n ? 'C' : 'A',
-  }));
-}
-
-/** As folhas da parada, na ordem da seção inteira: A, C (se o texto continua) e B (se há exemplo). */
-export function folhasDaParada(b: BlocoLicao, corte?: number): FolhaParada[] {
-  return ['A', ...(corteValido(b, corte) < b.texto.length ? ['C' as const] : []), ...(b.exemplo ? ['B' as const] : [])];
-}
-
-/* ============================================================ geometria do caminho (mapa, miniatura e Confira) */
-
-export interface Pt { x: number; y: number }
-export type Curva = [Pt, Pt, Pt, Pt];
-
-export function curva(P: Pt[], i: number): Curva {
-  const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2, k = 1 / 6;
-  return [p1, { x: p1.x + (p2.x - p0.x) * k, y: p1.y + (p2.y - p0.y) * k }, { x: p2.x - (p3.x - p1.x) * k, y: p2.y - (p3.y - p1.y) * k }, p2];
-}
-const f1 = (v: number) => v.toFixed(1);
-export function dCurva(c: Curva): string {
-  return `M${f1(c[0].x)},${f1(c[0].y)} C${f1(c[1].x)},${f1(c[1].y)} ${f1(c[2].x)},${f1(c[2].y)} ${f1(c[3].x)},${f1(c[3].y)}`;
-}
-export function ondaD(P: Pt[]): string {
-  let d = '';
-  for (let i = 0; i < P.length - 1; i++) {
-    const c = curva(P, i);
-    d += (i ? '' : `M${f1(c[0].x)},${f1(c[0].y)}`) + ` C${f1(c[1].x)},${f1(c[1].y)} ${f1(c[2].x)},${f1(c[2].y)} ${f1(c[3].x)},${f1(c[3].y)}`;
-  }
-  return d;
-}
-export function miniOnda(n: number, w: number, h: number, borda: number): Pt[] {
-  return Array.from({ length: n }, (_, i) => ({ x: n > 1 ? borda + i * (w - 2 * borda) / (n - 1) : w / 2, y: i % 2 ? borda : h - borda }));
-}
-/** ponto do meio de uma curva e o ângulo da tangente ali (a seta do caminho) */
-export function meioDaCurva(c: Curva): { x: number; y: number; a: number } {
-  const t = .5, u = 1 - t;
-  const x = u * u * u * c[0].x + 3 * u * u * t * c[1].x + 3 * u * t * t * c[2].x + t * t * t * c[3].x;
-  const y = u * u * u * c[0].y + 3 * u * u * t * c[1].y + 3 * u * t * t * c[2].y + t * t * t * c[3].y;
-  const dx = 3 * u * u * (c[1].x - c[0].x) + 6 * u * t * (c[2].x - c[1].x) + 3 * t * t * (c[3].x - c[2].x);
-  const dy = 3 * u * u * (c[1].y - c[0].y) + 6 * u * t * (c[2].y - c[1].y) + 3 * t * t * (c[3].y - c[2].y);
-  return { x, y, a: Math.atan2(dy, dx) * 180 / Math.PI };
 }
 
 /* ============================================================ busca (palavra inteira ou começo de palavra) */
@@ -335,29 +154,18 @@ export function achaTopicos(caps: Capitulo[], toks: string[]): AchadoTopico[] {
   return out;
 }
 
-export interface AchadoParada { b: BlocoLicao; i: number; trecho: string; onde: PassoParada }
+export interface AchadoParada { b: BlocoLicao; i: number; trecho: string }
 
-/** Dentro da lição: a parada e o passo onde a palavra aparece, para abrir já nele. */
+/** Dentro da lição: as paradas em que todas as palavras aparecem, com o trecho onde a primeira foi achada. */
 export function achaParadas(l: Licao, toks: string[]): AchadoParada[] {
   if (!toks.length) return [];
   const out: AchadoParada[] = [];
   l.blocos.forEach((b, i) => {
-    const ex = b.exemplo;
-    const campos: [PassoParada, string][] = [
-      [{ t: 'q' }, b.titulo], [{ t: 'q' }, b.pergunta],
-      ...b.texto.map((x, j): [PassoParada, string] => [{ t: 'p', i: j }, x]),
-      ...(ex ? [[{ t: 'e', i: 0 }, ex.enunciado] as [PassoParada, string], ...ex.passos.map((p, j): [PassoParada, string] => [{ t: 'e', i: j }, p.faz])] : []),
-      [{ t: 'f' }, b.guarde], [{ t: 'f' }, b.cuidado || ''], [{ t: 'f' }, b.formula || ''],
-    ];
-    const cs = campos.map(([onde, x]) => { const t = textoPuro(x); return { onde, txt: t, n: nrm(t) }; });
+    const cs = [b.pergunta, ...camposDaFolha(b)].map((x) => { const t = textoFolha(x); return { txt: t, n: nrm(t) }; });
     if (!toks.every((k) => cs.some((c) => temTok(c.n, k)))) return;
-    const c = cs.find((x) => temTok(x.n, toks[0]))!;
-    let trecho = b.pergunta;
-    if (c.onde.t !== 'q') {
-      const p = achaTok(c.n, toks[0]), a = Math.max(0, p - 44);
-      trecho = (a ? '…' : '') + c.txt.slice(a, p + 70).trim() + (p + 70 < c.txt.length ? '…' : '');
-    }
-    out.push({ b, i, trecho, onde: c.onde });
+    const c = cs.find((x) => temTok(x.n, toks[0]))!, p = achaTok(c.n, toks[0]), a = Math.max(0, p - 44);
+    const trecho = c === cs[0] ? c.txt : (a ? '…' : '') + c.txt.slice(a, p + 70).trim() + (p + 70 < c.txt.length ? '…' : '');
+    out.push({ b, i, trecho });
   });
   return out;
 }
@@ -373,17 +181,18 @@ export type EstadoParada = 'ok' | 'dep';
  *  `zerado` = momento em que o aluno apagou o progresso do capítulo (o que é anterior a ele não volta). */
 export interface ProgressoLicao {
   est?: Record<string, { e: EstadoParada; ts: number }>;
-  /** a parada onde o aluno parou e, nela, o passo (a contar do zero) onde ele estava: é ali que ela reabre */
+  /** a parada onde o aluno parou (`p`, o passo dentro dela, vem de antes de 22/12/2026 e continua guardado) */
   parei?: { id: string; ts: number; p?: number };
   quiz?: { r: (number | null)[]; ts: number };
   zerado?: number;
   /** marca-texto do aluno (extra aprovado pelo dono em 13/12/2026): por parágrafo ("<parada>:<nº do parágrafo>"), os
    *  trechos marcados e o momento da última mudança. São anotações, não progresso: "zerar o progresso" não as apaga. */
   marcas?: Record<string, { f: Faixa[]; ts: number }>;
-  /** o palpite que o aluno escreveu na pergunta de cada parada (extra aprovado em 13/12/2026), por id da parada */
+  /** o palpite que o aluno escreveu na pergunta de cada parada (até 22/12/2026). A folha organizada não tem mais a
+   *  pergunta de abertura; o que foi escrito continua guardado */
   palpites?: Record<string, { t: string; ts: number }>;
 }
-/** Trecho marcado: começo e fim no texto corrido do parágrafo (`textoPuro`) e o próprio trecho, para reencontrá-lo se
+/** Trecho marcado: começo e fim no texto corrido do parágrafo (`textoFolha`) e o próprio trecho, para reencontrá-lo se
  *  o texto da lição for corrigido depois. */
 export type Faixa = [number, number, string];
 export const PALPITE_MAX = 240;
@@ -492,14 +301,11 @@ export function abreTopico(p: ProgressoLivro | undefined, topico: string, agora 
   return { ...b, ult: { id: topico, ts: agora } };
 }
 
-/** O aluno abriu uma parada (ou andou um passo nela): a fita "parei aqui" vai para ela e o passo fica guardado, para a
- *  parada reabrir onde ele estava. Sem `passo`, o passo já guardado dessa parada continua. Sem mudança, devolve o mesmo objeto. */
-export function abreParada(p: ProgressoLivro | undefined, topico: string, bloco: string, agora = Date.now(), passo?: number): ProgressoLivro {
+/** O aluno abriu uma parada: a marca "parou aqui" vai para ela. Sem mudança, devolve o mesmo objeto. */
+export function abreParada(p: ProgressoLivro | undefined, topico: string, bloco: string, agora = Date.now()): ProgressoLivro {
   const b = base(p);
-  const at = b.t[topico]?.parei, mesma = at?.id === bloco;
-  const np = passo !== undefined ? (passo > 0 ? passo : undefined) : mesma ? at!.p : undefined;
-  if (mesma && at!.p === np && b.ult?.id === topico && p === b) return b;
-  return { ...comLicao(b, topico, (l) => ({ ...l, parei: { id: bloco, ts: agora, ...(np ? { p: np } : {}) } })), ult: { id: topico, ts: agora } };
+  if (b.t[topico]?.parei?.id === bloco && b.ult?.id === topico && p === b) return b;
+  return { ...comLicao(b, topico, (l) => ({ ...l, parei: { id: bloco, ts: agora } })), ult: { id: topico, ts: agora } };
 }
 
 /** Grava o estado de uma parada. O livro não pergunta mais se o aluno entendeu (R9): a tela usa `marcaLida`. */
@@ -601,67 +407,16 @@ export function apagaMarca(p: ProgressoLivro | undefined, topico: string, bloco:
     return { ...l, marcas: { ...(l.marcas || {}), [k]: { f: at.f.filter((_, i) => i !== n), ts: agora } } };
   });
 }
-/** Guarda o palpite escrito na pergunta de uma parada (texto vazio apaga). Não é corrigido. */
-export function guardaPalpite(p: ProgressoLivro | undefined, topico: string, bloco: string, texto: string, agora = Date.now()): ProgressoLivro {
-  const t = texto.replace(/\s+/g, ' ').trim().slice(0, PALPITE_MAX);
-  const b0 = base(p);
-  if ((b0.t[topico]?.palpites?.[bloco]?.t || '') === t) return b0;
-  return comLicao(p, topico, (l) => ({ ...l, palpites: { ...(l.palpites || {}), [bloco]: { t, ts: agora } } }));
-}
-
-/**
- * Tópico sem lição: quantos pontos do resumo ficam na página esquerda (o resto vai para a direita, antes de "Cuidado"
- * e dos botões). `itens` = altura de cada ponto; `cabeE` e `cabeD` = o que cada página já tem além dos pontos (cabeçalho;
- * "Cuidado", imagem e botões); `vao` = espaço entre a lista e o que vem depois dela, na direita.
- * Escolhe a divisão que cabe nas duas páginas mais perto da metade (como a Folha de véspera: metade e o resto). Se
- * nenhuma couber, `cabe` vem falso e o corte é o que menos transborda.
- */
-export function divideResumo(itens: number[], o: { cabeE: number; cabeD: number; vao: number; altE: number; altD: number }): { corte: number; cabe: boolean } {
-  const n = itens.length, meio = Math.ceil(n / 2);
-  if (!n) return { corte: 0, cabe: o.cabeE <= o.altE + .5 && o.cabeD <= o.altD + .5 };
-  let melhor = { corte: meio, sobra: Infinity, dist: Infinity };
-  for (let c = 1; c <= n; c++) {
-    const e = o.cabeE + itens.slice(0, c).reduce((a, x) => a + x, 0);
-    const d = o.cabeD + (c < n ? itens.slice(c).reduce((a, x) => a + x, 0) + o.vao : 0);
-    const sobra = Math.max(0, e - o.altE - .5) + Math.max(0, d - o.altD - .5), dist = Math.abs(c - meio);
-    if (sobra < melhor.sobra - .01 || (Math.abs(sobra - melhor.sobra) <= .01 && dist < melhor.dist)) melhor = { corte: c, sobra, dist };
-  }
-  return { corte: melhor.corte, cabe: melhor.sobra === 0 };
-}
-
-/**
- * Fichário: quantos itens de uma lista (os pontos do tópico, as paradas da Folha de véspera) ficam na folha esquerda; o
- * resto continua na direita. `alt` = altura de cada item, em pautas; `livreE` e `livreD` = pautas livres em cada folha.
- * `cheia`: a esquerda recebe o máximo que cabe (a direita tem a figura); senão, metade e o resto. Só vale divisão em que
- * as duas folhas cabem; se nenhuma couber, a esquerda fica cheia e a direita leva o que sobra (a folha rola por dentro).
- */
-export function divideItens(alt: number[], livreE: number, livreD: number, cheia = false): number {
-  const n = alt.length, soma = (a: number, b: number) => alt.slice(a, b).reduce((x, y) => x + y, 0);
-  const cabem: number[] = [];
-  for (let c = 0; c <= n; c++) if (soma(0, c) <= livreE && soma(c, n) <= livreD) cabem.push(c);
-  if (cabem.length) {
-    if (cheia) return cabem[cabem.length - 1];
-    const meio = Math.ceil(n / 2);
-    return cabem.reduce((m, c) => (Math.abs(c - meio) < Math.abs(m - meio) || (Math.abs(c - meio) === Math.abs(m - meio) && c > m) ? c : m));
-  }
-  let c = n;
-  while (c > 0 && soma(0, c) > livreE) c--;
-  return c;
-}
 
 /** O progresso de um capítulo como a tela usa: só as paradas que existem na lição, e o Confira do tamanho certo. */
 export interface VistaLicao {
   est: Record<string, EstadoParada>; parei: string | null; quiz: (number | null)[];
   /** paradas lidas (R9): tudo o que tem estado salvo, 'ok' ou 'dep' */
   lida: Record<string, boolean>;
-  /** passo (a contar do zero) onde o aluno estava na parada em que parou */
-  pareiPasso: number;
   /** trechos marcados por parágrafo ("<parada>:<nº>"), já conferidos com o texto atual da lição */
   marcas: Record<string, [number, number][]>;
   /** de onde vem cada marca mostrada, na mesma ordem de `marcas`: o parágrafo e a posição na lista salva (para apagar a certa) */
   origem: Record<string, { pi: number; n: number }[]>;
-  /** palpite escrito em cada parada */
-  palpites: Record<string, string>;
 }
 
 /** todas as posições de `trecho` em `t`, sempre em palavras inteiras ("as" não é achado dentro de "Passe") */
@@ -691,7 +446,7 @@ export function vistaDaLicao(p: ProgressoLivro | undefined, l: Licao): VistaLica
   // aparece uma vez só em todos os outros). Sem lugar certo, ela deixa de aparecer, sem ser apagada do que está salvo
   const marcas: VistaLicao['marcas'] = {}, origem: VistaLicao['origem'] = {};
   for (const b of l.blocos) {
-    const puros = b.texto.map(textoPuro), postas: { s: number; e: number; pi: number; n: number }[][] = puros.map(() => []);
+    const puros = paragrafosDaFolha(b).map(textoFolha), postas: { s: number; e: number; pi: number; n: number }[][] = puros.map(() => []);
     for (const [k, m] of Object.entries(pl.marcas || {})) {
       const c = k.lastIndexOf(':'), pi = +k.slice(c + 1);
       if (c < 0 || k.slice(0, c) !== b.id || !Number.isInteger(pi) || pi < 0) continue;
@@ -713,14 +468,12 @@ export function vistaDaLicao(p: ProgressoLivro | undefined, l: Licao): VistaLica
       origem[chaveMarca(b.id, pj)] = fs.map((x) => ({ pi: x.pi, n: x.n }));
     });
   }
-  const palpites: Record<string, string> = {};
-  for (const [id, v] of Object.entries(pl.palpites || {})) if (ids.has(id) && v.t) palpites[id] = v.t;
-  return { est, lida, parei, pareiPasso: parei ? pl.parei!.p || 0 : 0, quiz, marcas, origem, palpites };
+  return { est, lida, parei, quiz, marcas, origem };
 }
 
 /** Os trechos que o aluno marcou numa parada, na ordem do texto (para a Folha de véspera). */
 export function trechosMarcados(v: VistaLicao, b: BlocoLicao): { pi: number; s: number; e: number }[] {
-  return b.texto.flatMap((_, pi) => (v.marcas[chaveMarca(b.id, pi)] || []).map(([s, e]) => ({ pi, s, e })));
+  return paragrafosDaFolha(b).flatMap((_, pi) => (v.marcas[chaveMarca(b.id, pi)] || []).map(([s, e]) => ({ pi, s, e })));
 }
 export const totalMarcas = (v: VistaLicao): number => Object.values(v.marcas).reduce((a, x) => a + x.length, 0);
 
@@ -744,10 +497,9 @@ export const temProgresso = (v: VistaLicao): boolean => Object.keys(v.lida).leng
 /* ============================================================ endereços */
 
 /** Endereço de um tópico do livro, de uma página dupla dele e, se pedido, do passo. */
-export function rotaLivro(m: MateriaId, topico?: string | null, o: { p?: string; passo?: number | 'tudo'; duvida?: boolean } = {}): string {
+export function rotaLivro(m: MateriaId, topico?: string | null, o: { p?: string; duvida?: boolean } = {}): string {
   const q = new URLSearchParams();
   if (o.p && o.p !== 'mapa') q.set('p', o.p);
-  if (o.passo !== undefined) q.set('passo', String(o.passo));
   if (o.duvida) q.set('duvida', '1');
   const s = q.toString();
   return `/m/${m}/geral${topico ? '/' + encodeURIComponent(topico) : ''}${s ? '?' + s : ''}`;

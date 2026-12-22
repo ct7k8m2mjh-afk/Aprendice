@@ -1,7 +1,7 @@
 /**
- * Revisão em livro (Matemática; estrutura aprovada pelo dono em 13/12/2026): o formato da lição, o texto sem mudança em
- * relação ao que a lente de fatos conferiu, a busca por palavra inteira, o progresso do aluno (campo novo e opcional do
- * estado, sem mudar nada do que existia) e as outras matérias na tela de antes.
+ * Revisão em livro (Matemática; folhas organizadas aprovadas pelo dono em 22/12/2026): a lição (paradas, grupos e Confira), a
+ * busca por palavra inteira, o progresso do aluno (campo opcional do estado, sem mudar nada do que existia) e as outras
+ * matérias na tela de antes. O texto e os dados das folhas são conferidos em folha.test.ts.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
@@ -9,17 +9,15 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import vm from 'node:vm';
 import {
-  abreParada, abreTopico, achaParadas, achaTok, achaTopicos, apagaMarca, chaveFicha, chaveMarca, contaLidas, divideItens, divideResumo, fatiasDaConta, fichasVespera, folhasDaParada, guardaPalpite, levaVespera, marcaLida,
-  marcaParada, marcaTrecho, mesclaLivro, normalizaLivro, palavrasInteiras, partesTexto, passosDaParada, proximaParada, realca, refazConfira,
-  respondeConfira, restauraLicao, roteiroDaParada, rotaLivro, rotaSumario, spreadsDaLicao, temLivro, temProgresso, textoPuro, tokens, topicoInicial, totalMarcas,
-  trechosMarcados, validaLicao, vistaDaLicao, zeraLicao, PALPITE_MAX, type Licao, type ProgressoLivro,
+  abreParada, abreTopico, achaParadas, achaTok, achaTopicos, apagaMarca, chaveFicha, chaveMarca, contaLidas, fichasVespera, levaVespera, marcaLida,
+  marcaParada, marcaTrecho, mesclaLivro, normalizaLivro, palavrasInteiras, PALPITE_MAX, proximaParada, realca, refazConfira,
+  respondeConfira, restauraLicao, rotaLivro, rotaSumario, spreadsDaLicao, temLivro, temProgresso, tokens, topicoInicial, totalMarcas,
+  trechosMarcados, validaLicao, vistaDaLicao, zeraLicao, type BlocoLicao, type Licao, type ProgressoLivro,
 } from '../logica/revisaoLivro';
+import { camposDaFolha, paragrafosDaFolha, textoFolha } from '../logica/folha';
 import { agrupaPorCapitulo, type RevisaoGeral } from '../logica/revisaoGeral';
-import { cenasDaFigura, FIGURAS } from '../ui/revisao-livro/figuras/registro';
-import { APOIO } from '../ui/revisao-livro/fichario/apoio';
-import { CICLO, exato, emPi } from '../ui/revisao-livro/figuras/ciclo';
+import { FIGURAS_VIVAS } from '../ui/revisao-livro/folha/figura';
 import { mesclaMateria, migraEstado, VERSAO_ATUAL } from '../estado/migracao';
 import { estadoDaNuvem, mesclaEstados, paraNuvem } from '../estado/mescla';
 import { estadoMateriaVazio, estadoVazio, type Estado } from '../estado/tipos';
@@ -44,178 +42,41 @@ const LICOES: { m: string; arq: string; l: Licao }[] = readdirSync(REV).flatMap(
 const M104 = LICOES.find((x) => x.l.id === 'M10.4')!.l;
 const geralMat = ler<RevisaoGeral>(join(REV, 'mat/geral.json'));
 
+/** troca os parágrafos de uma parada (o último é o do "Cuidado") */
+const poe = (b: BlocoLicao, ts: string[]) => { b.ideia = ts.slice(0, -1); delete b.porque; delete b.mais; b.cuidado = ts[ts.length - 1]; };
+
 describe('formato da lição (docs/revisao/FORMATO-LICAO.md)', () => {
-  it('há pelo menos a lição do ciclo trigonométrico (M10.4), com 10 paradas e 4 perguntas', () => {
-    expect(M104).toBeTruthy();
-    expect(M104.blocos).toHaveLength(10);
+  it('a lição do ciclo trigonométrico: 11 paradas em 3 grupos e 4 perguntas; os ids de antes não mudaram', () => {
+    expect(M104.blocos.map((b) => b.id)).toEqual(['porque', 'radiano', 'arco', 'ciclo', 'sencos', 'sinais', 'notaveis', 'reducao', 'inverso', 'congruos', 'fundamental']);
+    expect(M104.grupos.map((g) => g.paradas.length)).toEqual([3, 4, 4]);
     expect(M104.confira).toHaveLength(4);
   });
-  it('toda lição é válida: campos obrigatórios, cenas que existem na figura, Confira com uma certa só', () => {
+  it('toda lição é válida: as partes de cada folha, os grupos e o Confira com uma certa só', () => {
     for (const { m, arq, l } of LICOES) {
-      expect(validaLicao(l, cenasDaFigura), `${m}/${arq}`).toEqual([]);
+      expect(validaLicao(l, FIGURAS_VIVAS), `${m}/${arq}`).toEqual([]);
       expect(l.id + '.json', `${m}/${arq}`).toBe(arq);
       expect(l.materia).toBe(m);
-      // o id da lição é o de um tópico da revisão geral da matéria (é a chave do progresso)
-      expect(ler<RevisaoGeral>(join(REV, m, 'geral.json')).topicos.some((t) => t.id === l.id), `${m}/${arq}`).toBe(true);
-      for (const q of l.confira) {
-        expect(q.alts.filter((_, j) => j === q.certa)).toHaveLength(1);
-        expect(new Set(q.alts.map(textoPuro)).size).toBe(q.alts.length);
-        expect(l.blocos.some((b) => b.id === q.bloco)).toBe(true);
-      }
+      // o id da lição é o de um tópico da revisão geral da matéria (é a chave do progresso), e os vizinhos existem
+      const ids = ler<RevisaoGeral>(join(REV, m, 'geral.json')).topicos.map((t) => t.id);
+      expect(ids, `${m}/${arq}`).toContain(l.id);
+      for (const x of [...(l.antes || []), ...(l.depois || [])]) expect(ids, x.id).toContain(x.id);
     }
   });
   it('a validação pega o que está errado', () => {
-    const copia = (): Licao => JSON.parse(JSON.stringify(M104));
-    const erros = (f: (l: Licao) => void) => { const l = copia(); f(l); return validaLicao(l, cenasDaFigura).join(' | '); };
-    expect(erros((l) => { l.figura = 'nao-existe'; })).toContain('não está no registro de figuras');
-    expect(erros((l) => { l.blocos[0].cena = 'cena-inventada'; })).toContain('cena "cena-inventada" não existe');
-    expect(erros((l) => { (l.blocos[1] as unknown as Record<string, unknown>).guarde = ''; })).toContain('falta "guarde"');
-    expect(erros((l) => { l.blocos[2].texto = []; })).toContain('pelo menos um parágrafo');
-    expect(erros((l) => { l.blocos[1].id = l.blocos[0].id; })).toContain('id repetido');
-    expect(erros((l) => { l.confira[0].certa = 9; })).toContain('"certa" tem de ser a posição de uma alternativa');
-    expect(erros((l) => { l.confira[0].alts[0] = l.confira[0].alts[1]; })).toContain('alternativas repetidas');
-    expect(erros((l) => { l.confira[0].bloco = 'outro'; })).toContain('não é o id de uma parada');
-    expect(erros((l) => { l.blocos[1].exemplo!.passos[0].conta = '210 · 3/5'; })).toContain('fração em linha');
-    expect(erros((l) => { l.blocos[1].tabela!.lin[0].pop(); })).toContain('toda linha da tabela');
-    expect(erros((l) => { l.blocos[0].guarde_forte = ['trecho que não está lá']; })).toContain('guarde_forte');
-    expect(validaLicao(null, cenasDaFigura)).toEqual(['a lição não é um objeto']);
+    const muda = (f: (l: Licao) => void) => { const l: Licao = JSON.parse(JSON.stringify(M104)); f(l); return validaLicao(l, FIGURAS_VIVAS).join(' | '); };
+    expect(muda((l) => { l.blocos[1].id = 'porque'; })).toContain('id repetido');
+    expect(muda((l) => { l.blocos[2].ideia = []; })).toContain('"ideia"');
+    expect(muda((l) => { l.blocos[0].fig = { tipo: 'foto' }; })).toContain('não existe');
+    expect(muda((l) => { l.grupos[0].paradas.reverse(); })).toContain('grupos');
+    expect(muda((l) => { l.confira[0].certa = 9; })).toContain('"certa"');
+    expect(muda((l) => { l.confira[0].alts[0] = l.confira[0].alts[1]; })).toContain('repetidas');
+    expect(muda((l) => { l.confira[0].bloco = 'x'; })).toContain('não é o id de uma parada');
   });
-  it('fração sempre empilhada: nenhum "a/b" em linha, em nenhum texto de nenhuma lição', () => {
-    const textos = (x: unknown): string[] => (typeof x === 'string' ? [x] : Array.isArray(x) ? x.flatMap(textos) : x && typeof x === 'object' ? Object.values(x).flatMap(textos) : []);
-    for (const { l } of LICOES) for (const t of textos(l)) {
-      expect(/\d\s*\/\s*\d/.test(t.replace(/\$[^$]*\$/g, '')), t).toBe(false);
-      // o que vai entre $…$ é sempre fração ou raiz (o resto é texto)
-      for (const p of partesTexto(t)) if (p.t === 'mat') expect(p.nos.some((n) => n.t === 'frac' || n.t === 'raiz'), t).toBe(true);
-    }
-  });
-  it('o registro de figuras tem o ciclo, com as cenas que a lição usa e a cena livre', () => {
-    expect(Object.keys(FIGURAS)).toContain('ciclo');
-    expect(cenasDaFigura('nao-existe')).toBeNull();
-    const cenas = cenasDaFigura('ciclo')!;
-    for (const b of M104.blocos) expect(cenas).toContain(b.cena);
-    expect(cenas).toContain(FIGURAS.ciclo.cenaLivre);
-  });
-  it('a figura do ciclo dá os valores exatos dos ângulos notáveis', () => {
-    expect(exato(30)).toEqual(['√3/2', '1/2']);
-    expect(exato(150)).toEqual(['−√3/2', '1/2']);
-    expect(exato(210)).toEqual(['−√3/2', '−1/2']);
-    expect(exato(300)).toEqual(['1/2', '−√3/2']);
-    expect(exato(1110)).toEqual(['√3/2', '1/2']); // 3 voltas + 30°
-    expect(exato(90)).toEqual(['0', '1']);
-    expect(exato(37)).toBeNull();
-    expect(emPi(210)).toBe('7π/6');
-    expect(emPi(57)).toBeNull();
-  });
-});
-
-describe('o conteúdo é o que a lente de fatos conferiu (protótipo aprovado, kit/conteudo.js)', () => {
-  // lê o conteúdo do protótipo com a fração e a raiz por extenso ("a sobre b", "raiz de x") e compara palavra por palavra
-  const src = readFileSync(join(RAIZ, 'docs/revisao-site/atelie/revisao-livro/prototipo/kit/conteudo.js'), 'utf-8')
-    .replace(/const F = [^\n]+\n/, () => 'const F = (a, b) => a + " sobre " + b;\n')
-    .replace(/const R = [^\n]+\n/, () => 'const R = (x) => "raiz de " + x;\n');
-  const w: { LICAO?: Record<string, unknown> } = {};
-  vm.runInNewContext(src, { window: w });
-  const P = w.LICAO as unknown as { titulo: string; resumo: string; capitulo: string; blocos: Record<string, unknown>[]; confira: Record<string, unknown>[]; naProva: unknown; antes: unknown; depois: unknown };
-  const limpo = (s: unknown) => String(s).replace(/<\/?b>/g, '');
-  it('título, resumo, capítulo, "na prova" e capítulos vizinhos', () => {
-    expect(M104.titulo).toBe(P.titulo);
-    expect(M104.resumo).toBe(P.resumo);
-    expect(M104.capitulo).toBe(P.capitulo);
-    expect(M104.na_prova).toEqual(P.naProva);
-    expect(M104.antes).toEqual(P.antes);
-    expect(M104.depois).toEqual(P.depois);
-  });
-  it('as 10 paradas: título, pergunta, cada parágrafo, fórmula, tabela, exemplo, guarde e cuidado', () => {
-    expect(M104.blocos.map((b) => b.id)).toEqual(P.blocos.map((b) => b.id));
-    M104.blocos.forEach((b, i) => {
-      const p = P.blocos[i] as { titulo: string; pergunta: string; texto: string[]; formula?: string; cena: string; guarde: string; cuidado?: string;
-        tabela?: { cab: unknown[]; lin: unknown[][] }; exemplo?: { enunciado: string; passos: { faz: string; conta: string }[]; resposta: string } };
-      expect(b.titulo).toBe(p.titulo);
-      expect(b.pergunta).toBe(p.pergunta);
-      expect(b.cena).toBe(p.cena);
-      expect(b.texto.map(textoPuro)).toEqual(p.texto.map(limpo));
-      expect(b.formula ? textoPuro(b.formula) : undefined).toBe(p.formula ? limpo(p.formula) : undefined);
-      expect(textoPuro(b.guarde)).toBe(limpo(p.guarde));
-      expect(b.cuidado ? textoPuro(b.cuidado) : undefined).toBe(p.cuidado ? limpo(p.cuidado) : undefined);
-      expect(!!b.tabela).toBe(!!p.tabela);
-      if (b.tabela && p.tabela) {
-        expect(b.tabela.cab.map(textoPuro)).toEqual(p.tabela.cab.map(limpo));
-        expect(b.tabela.lin.map((l) => l.map(textoPuro))).toEqual(p.tabela.lin.map((l) => l.map(limpo)));
-      }
-      expect(!!b.exemplo).toBe(!!p.exemplo);
-      if (b.exemplo && p.exemplo) {
-        expect(textoPuro(b.exemplo.enunciado)).toBe(limpo(p.exemplo.enunciado));
-        expect(textoPuro(b.exemplo.resposta)).toBe(limpo(p.exemplo.resposta));
-        expect(b.exemplo.passos.map((x) => [textoPuro(x.faz), textoPuro(x.conta)])).toEqual(p.exemplo.passos.map((x) => [limpo(x.faz), limpo(x.conta)]));
-      }
-    });
-  });
-  it('o negrito está nos mesmos trechos', () => {
-    const fortes = (t: string) => partesTexto(t).filter((x) => x.forte).map((x) => (x.t === 'txt' ? x.v : '')).join('|');
-    M104.blocos.forEach((b, i) => b.texto.forEach((t, j) => {
-      const orig = [...String((P.blocos[i] as { texto: string[] }).texto[j]).matchAll(/<b>(.*?)<\/b>/g)].map((x) => x[1]).join('|');
-      expect(fortes(t)).toBe(orig);
-    }));
-  });
-  it('o Confira: perguntas, alternativas, a certa, o porquê e a parada de onde vem', () => {
-    M104.confira.forEach((q, i) => {
-      const p = P.confira[i] as { p: string; alts: unknown[]; certa: number; porque: string; bloco: string };
-      expect(textoPuro(q.p)).toBe(limpo(p.p));
-      expect(q.alts.map(textoPuro)).toEqual(p.alts.map(limpo));
-      expect(q.certa).toBe(p.certa);
-      expect(textoPuro(q.porque)).toBe(limpo(p.porque));
-      expect(q.bloco).toBe(p.bloco);
-    });
-  });
-});
-
-describe('texto da lição e passos da parada', () => {
-  it('separa texto, negrito e matemática; a fração e a raiz ficam por extenso para o leitor de tela', () => {
-    const ps = partesTexto('Use **π rad = 180°** e multiplique por $\\frac{π}{180°}$.');
-    expect(ps.map((p) => p.t)).toEqual(['txt', 'txt', 'txt', 'mat', 'txt']);
-    expect(ps[1]).toMatchObject({ t: 'txt', v: 'π rad = 180°', forte: true });
-    expect(ps[3].t === 'mat' && ps[3].nos[0].t).toBe('frac');
-    expect(textoPuro('sen 60° = $\\frac{\\sqrt{3}}{2}$')).toBe('sen 60° = raiz de 3 sobre 2');
-    expect(textoPuro('**giro**: um ponto')).toBe('giro: um ponto');
-  });
-  it('a conta é escrita um pedaço por igualdade', () => {
-    expect(fatiasDaConta('$\\frac{210π}{180}$ = $\\frac{7π}{6}$')).toEqual(['$\\frac{210π}{180}$', '= $\\frac{7π}{6}$']);
-    expect(fatiasDaConta('210° · $\\frac{π}{180°}$')).toHaveLength(1);
-  });
-  it('parada: pergunta, um parágrafo por vez, exemplo passo a passo, fecho', () => {
-    const rad = M104.blocos[1]; // Grau e radiano: 3 parágrafos e exemplo de 2 passos
-    const ps = passosDaParada(rad);
-    expect(ps.map((p) => p.t).join(' ')).toBe('q p p p e e f');
-    expect(passosDaParada(M104.blocos[0]).map((p) => p.t).join(' ')).toBe('q p p p f'); // sem exemplo
-  });
-  it('Fichário: cada passo tem a sua folha (A, o texto; C, a continuação; B, o exemplo) e o "Guarde" fecha a última', () => {
-    const rad = M104.blocos[1], red = M104.blocos[7], ciclo = M104.blocos[3];
-    // o texto cabe na folha A: a pergunta e o texto na A, o exemplo e o fecho na B
-    expect(roteiroDaParada(rad).map((p) => p.f).join('')).toBe('AAAABBB');
-    expect(folhasDaParada(rad)).toEqual(['A', 'B']);
-    // parada 8 (5 parágrafos): só 2 cabem na folha A; os outros 3 vão para a C, antes do exemplo
-    expect(red.texto).toHaveLength(5);
-    expect(roteiroDaParada(red, 2).map((p) => p.t + p.f).join(' ')).toBe('qA pA pA pC pC pC eB eB eB fB');
-    expect(folhasDaParada(red, 2)).toEqual(['A', 'C', 'B']);
-    // sem exemplo: o fecho fica na última folha de texto
-    expect(roteiroDaParada(ciclo).map((p) => p.f).join('')).toBe('AAAAA');
-    expect(roteiroDaParada(ciclo, 2).map((p) => p.f).join('')).toBe('AAACC');
-    expect(folhasDaParada(ciclo, 2)).toEqual(['A', 'C']);
-    // corte fora do intervalo não deixa a folha A sem texto nem inventa folha
-    expect(folhasDaParada(ciclo, 0)).toEqual(['A', 'C']);
-    expect(folhasDaParada(ciclo, 99)).toEqual(['A']);
-  });
-  it('páginas duplas: mapa, uma por parada, Confira e Folha de véspera', () => {
-    const s = spreadsDaLicao(M104);
-    expect(s.map((x) => x.id)).toEqual(['mapa', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 'confira', 'vespera']);
-    expect(s[2].bloco?.id).toBe('radiano');
-    expect(s[11].titulo).toBe('Confira'); // o mesmo nome da aba e do botão (R8)
-  });
-  it('endereços', () => {
-    expect(rotaLivro('mat', 'M10.4')).toBe('/m/mat/geral/M10.4');
+  it('páginas duplas e endereços', () => {
+    expect(spreadsDaLicao(M104).map((x) => x.id)).toEqual(['mapa', ...M104.blocos.map((_, i) => 's' + (i + 1)), 'confira', 'vespera']);
     expect(rotaLivro('mat', 'M10.4', { p: 'mapa' })).toBe('/m/mat/geral/M10.4');
-    expect(rotaLivro('mat', 'M10.4', { p: 's2', passo: 3 })).toBe('/m/mat/geral/M10.4?p=s2&passo=3');
-    expect(rotaLivro('mat', 'M10.4', { p: 's3', passo: 'tudo' })).toBe('/m/mat/geral/M10.4?p=s3&passo=tudo');
+    expect(rotaLivro('mat', 'M10.4', { p: 's2' })).toBe('/m/mat/geral/M10.4?p=s2');
+    expect(rotaLivro('mat', 'M10.4', { duvida: true })).toBe('/m/mat/geral/M10.4?duvida=1');
     expect(rotaLivro('mat')).toBe('/m/mat/geral');
     expect(rotaSumario('mat')).toBe('/m/mat/geral/sumario');
   });
@@ -235,7 +96,7 @@ describe('busca do livro: palavra inteira ou começo de palavra', () => {
     const ach = achaParadas(M104, tokens('seno'));
     expect(ach.length).toBeGreaterThan(0);
     for (const a of ach) {
-      const campos = [a.b.titulo, a.b.pergunta, ...a.b.texto, a.b.guarde, a.b.cuidado || '', a.b.formula || '', a.b.exemplo?.enunciado || '', ...(a.b.exemplo?.passos.map((p) => p.faz) || [])].map(textoPuro).join(' ');
+      const campos = [a.b.pergunta, ...camposDaFolha(a.b)].map(textoFolha).join(' ');
       expect(/(^|[^a-zà-ú0-9])seno/i.test(campos), a.b.id).toBe(true);
     }
     // a parada "Grau e radiano" fala de radiano e não tem a palavra seno
@@ -243,10 +104,9 @@ describe('busca do livro: palavra inteira ou começo de palavra', () => {
     expect(achaParadas(M104, tokens('radiano')).map((a) => a.b.id)).toContain('radiano');
     expect(achaParadas(M104, [])).toEqual([]);
   });
-  it('abre a parada já no passo onde a palavra aparece', () => {
+  it('mostra o trecho onde a palavra está', () => {
     const a = achaParadas(M104, tokens('pêndulo'))[0];
     expect(a.b.id).toBe('arco');
-    expect(a.onde).toEqual({ t: 'e', i: 0 });
     expect(a.trecho.toLowerCase()).toContain('pêndulo');
   });
   it('no livro inteiro (113 tópicos reais): título pesa mais; todas as palavras têm de aparecer', () => {
@@ -295,8 +155,8 @@ describe('progresso do aluno no livro (materias.<m>.livro)', () => {
     p = marcaLida(p, T, 'radiano', 13);
     expect(proximaParada(vistaDaLicao(p, M104), M104)).toBe(2);
     for (const b of M104.blocos) p = marcaLida(p, T, b.id, 20);
-    expect(proximaParada(vistaDaLicao(p, M104), M104)).toBe(10); // tudo lido: a chegada
-    expect(contaLidas(vistaDaLicao(p, M104), M104)).toBe(10);
+    expect(proximaParada(vistaDaLicao(p, M104), M104)).toBe(11); // tudo lido: a chegada
+    expect(contaLidas(vistaDaLicao(p, M104), M104)).toBe(11);
     // chegar de novo ao fim de uma parada já lida não regrava nada
     expect(marcaLida(p, T, 'porque', 99)).toBe(p);
     expect(p.t[T].est!.porque).toEqual({ e: 'ok', ts: 10 });
@@ -364,15 +224,15 @@ describe('progresso do aluno no livro (materias.<m>.livro)', () => {
     let p = marcaParada(undefined, T, 'porque', 'ok', 10);
     p = abreParada(p, T, 'radiano', 11);
     p = respondeConfira(p, T, 4, 0, 1, 12);
-    p = guardaPalpite(p, T, 'porque', 'é um giro', 13);
-    p = marcaTrecho(p, T, 'porque', 0, textoPuro(M104.blocos[0].texto[0]), 3, 12, 14);
+    p = { ...p, t: { ...p.t, [T]: { ...p.t[T], palpites: { porque: { t: 'é um giro', ts: 13 } } } } };
+    p = marcaTrecho(p, T, 'porque', 0, textoFolha(paragrafosDaFolha(M104.blocos[0])[0]), 3, 12, 14);
     const antes = p.t[T];
     const z = zeraLicao(p, T, 50);
     const vz = vistaDaLicao(z, M104);
     expect(vz.est).toEqual({});
     expect(vz.parei).toBeNull();
     expect(vz.quiz).toEqual([null, null, null, null]);
-    expect(vz.palpites).toEqual({ porque: 'é um giro' });
+    expect(z.t[T].palpites).toEqual({ porque: { t: 'é um giro', ts: 13 } });
     expect(totalMarcas(vz)).toBe(1);
     const r = restauraLicao(z, T, antes, 60);
     const vr = vistaDaLicao(r, M104);
@@ -413,27 +273,8 @@ describe('progresso do aluno no livro (materias.<m>.livro)', () => {
   });
 });
 
-describe('Confira no Fichário: o movimento da figura mostra a resposta de cada pergunta', () => {
-  const c = APOIO['M10.4'].confira!, Q = M104.confira, fim = (i: number) => c.mov[i][c.mov[i].length - 1][0];
-  const certa = (i: number) => textoPuro(Q[i].alts[Q[i].certa]);
-  const pi = (g: number) => textoPuro('$' + emPi(g)!.replace(/^(.+)\/(.+)$/, '\\frac{$1}{$2}') + '$');
-  it('um movimento por pergunta, e uma cena que não mostra valores antes da resposta', () => {
-    expect(c.mov).toHaveLength(Q.length);
-    expect(c.cena).toBe('giro');
-    expect(CICLO.cenas).toContain(c.cena);
-  });
-  it('210° em radianos; sen 150°; 1 000°; cos x = −1/2 na primeira volta', () => {
-    expect(textoPuro(Q[0].p)).toContain('210°'); expect(fim(0)).toBe(210); expect(pi(210)).toBe(certa(0));
-    expect(textoPuro(Q[1].p)).toContain('sen 150°'); expect(fim(1)).toBe(150); expect(textoPuro('$\\frac{1}{2}$')).toBe(certa(1)); expect(exato(150)![1]).toBe('1/2');
-    expect(Q[2].p.replace(/\s/g, ' ')).toContain('1 000°'); expect(fim(2)).toBe(1000); expect(`${1000 % 360}°`).toBe(certa(2));
-    const paradas = c.mov[3].filter((m, i, a) => i > 0 && a[i - 1][0] === m[0]).map((m) => m[0]).concat(fim(3));
-    expect(paradas).toEqual([120, 240]); expect(paradas.map((g) => exato(g)![0])).toEqual(['−1/2', '−1/2']);
-    expect(paradas.map(pi).join(' e ')).toBe(certa(3));
-  });
-});
-
 describe('marca-texto do aluno e palpite (extras aprovados em 13/12/2026)', () => {
-  const T = 'M10.4', par = textoPuro(M104.blocos[1].texto[2]); // "Para converter, use sempre π rad = 180°. …"
+  const T = 'M10.4', par = textoFolha(paragrafosDaFolha(M104.blocos[1])[1]); // "1 radiano é o ângulo que pega um arco …"
   it('a marca pega palavras inteiras e ignora o espaço das pontas', () => {
     expect(palavrasInteiras('Para converter, use sempre', 6, 10)).toEqual([5, 14]); // "onve" -> "converter"
     expect(palavrasInteiras('Para converter, use sempre', 4, 15)).toEqual([5, 15]); // " converter," -> "converter,"
@@ -442,87 +283,42 @@ describe('marca-texto do aluno e palpite (extras aprovados em 13/12/2026)', () =
     expect(palavrasInteiras('abc', 2, 2)).toBeNull();
   });
   it('marcar, juntar marcas que se tocam e apagar uma', () => {
-    let p = marcaTrecho(undefined, T, 'radiano', 2, par, 6, 10, 10);
-    expect(p.t[T].marcas![chaveMarca('radiano', 2)].f).toEqual([[5, 14, 'converter']]);
-    p = marcaTrecho(p, T, 'radiano', 2, par, 12, 22, 11); // toca a primeira: vira uma só
-    const f = p.t[T].marcas!['radiano:2'].f;
+    let p = marcaTrecho(undefined, T, 'radiano', 1, par, 3, 8, 10);
+    expect(p.t[T].marcas![chaveMarca('radiano', 1)].f).toEqual([[2, 9, 'radiano']]);
+    p = marcaTrecho(p, T, 'radiano', 1, par, 7, 22, 11); // toca a primeira: vira uma só
+    const f = p.t[T].marcas!['radiano:1'].f;
     expect(f).toHaveLength(1);
     expect(f[0][2]).toBe(par.slice(f[0][0], f[0][1]));
-    p = marcaTrecho(p, T, 'radiano', 2, par, par.length - 6, par.length, 12);
-    expect(p.t[T].marcas!['radiano:2'].f).toHaveLength(2);
+    p = marcaTrecho(p, T, 'radiano', 1, par, par.length - 6, par.length, 12);
+    expect(p.t[T].marcas!['radiano:1'].f).toHaveLength(2);
     const v = vistaDaLicao(p, M104);
     expect(totalMarcas(v)).toBe(2);
-    expect(trechosMarcados(v, M104.blocos[1]).map((x) => x.pi)).toEqual([2, 2]);
+    expect(trechosMarcados(v, M104.blocos[1]).map((x) => x.pi)).toEqual([1, 1]);
     expect(trechosMarcados(v, M104.blocos[0])).toEqual([]);
-    p = apagaMarca(p, T, 'radiano', 2, 0, 13);
+    p = apagaMarca(p, T, 'radiano', 1, 0, 13);
     expect(totalMarcas(vistaDaLicao(p, M104))).toBe(1);
   });
-  it('tópico sem lição: os pontos se dividem pelas duas páginas sem cortar nenhum', () => {
-    const o = { cabeE: 200, cabeD: 180, vao: 22, altE: 600, altD: 600 };
-    // cabe de qualquer jeito: metade e o resto (como a Folha de véspera)
-    expect(divideResumo([80, 80, 80, 80, 80], o)).toEqual({ corte: 3, cabe: true });
-    expect(divideResumo([80, 80, 80, 80], o)).toEqual({ corte: 2, cabe: true });
-    // a metade não cabe na esquerda (cabeçalho alto): um ponto a menos nela
-    expect(divideResumo([150, 150, 150, 60, 60, 60], o)).toEqual({ corte: 2, cabe: true });
-    // a direita não comporta o resto ("Cuidado" comprido): mais pontos na esquerda
-    expect(divideResumo([80, 80, 80, 80, 80, 80], { ...o, cabeD: 420 })).toEqual({ corte: 5, cabe: true });
-    // tudo na esquerda quando só assim cabe; e, se nada cabe, avisa (a tela aperta o texto) com o corte que menos transborda
-    expect(divideResumo([100, 100, 100], { ...o, cabeD: 590 })).toEqual({ corte: 3, cabe: true });
-    const r = divideResumo([300, 300, 300, 300], o);
-    expect(r.cabe).toBe(false);
-    expect(r.corte).toBe(2);
-    expect(divideResumo([], o)).toEqual({ corte: 0, cabe: true });
-  });
-  it('Fichário: a lista que não cabe numa folha continua na outra, sem cortar nenhum item', () => {
-    // sem figura à direita: metade e o resto
-    expect(divideItens([1, 1, 1, 1, 1], 15, 10)).toBe(3);
-    expect(divideItens([2, 2, 2, 2], 15, 10)).toBe(2);
-    // com figura à direita: a esquerda recebe tudo o que cabe
-    expect(divideItens([2, 2, 2, 2, 2], 15, 4, true)).toBe(5);
-    expect(divideItens([4, 4, 4, 4, 4], 15, 9, true)).toBe(3);
-    // a metade não cabe na esquerda: um a menos nela; a direita não comporta o resto: mais na esquerda
-    expect(divideItens([6, 6, 6, 2, 2, 2], 15, 12)).toBe(2);
-    expect(divideItens([2, 2, 2, 2, 2, 2], 15, 3)).toBe(5);
-    // nada cabe nas duas: a esquerda fica cheia e a direita leva o que sobra
-    expect(divideItens([8, 8, 8, 8], 15, 5)).toBe(1);
-    expect(divideItens([], 15, 10)).toBe(0);
-  });
-  it('a parada guarda o passo onde o aluno estava: voltar do mapa reabre ali, e o fim da parada (passo 0) recomeça', () => {
-    let p = abreParada(undefined, T, 'radiano', 10);
-    expect(vistaDaLicao(p, M104).pareiPasso).toBe(0);
-    p = abreParada(p, T, 'radiano', 11, 3);
-    expect(p.t[T].parei).toEqual({ id: 'radiano', ts: 11, p: 3 });
-    expect(vistaDaLicao(p, M104)).toMatchObject({ parei: 'radiano', pareiPasso: 3 });
-    // abrir a mesma parada de novo, sem dizer o passo (voltou do mapa), não perde o passo nem regrava nada
-    expect(abreParada(p, T, 'radiano', 12)).toBe(p);
-    expect(abreParada(p, T, 'radiano', 12, 3)).toBe(p);
-    // o passo viaja na sincronização (vale o registro mais recente) e resiste a dado estragado
-    expect(vistaDaLicao(mesclaLivro(p, abreParada(undefined, T, 'radiano', 5, 1))!, M104).pareiPasso).toBe(3);
-    expect(normalizaLivro({ t: { [T]: { parei: { id: 'radiano', ts: 9, p: 'x' } } } })!.t[T].parei).toEqual({ id: 'radiano', ts: 9 });
-    // seguir para a próxima guarda o passo 0; outra parada começa do início
-    expect(vistaDaLicao(abreParada(p, T, 'radiano', 13, 0), M104).pareiPasso).toBe(0);
-    const q = abreParada(p, T, 'arco', 14);
-    expect(q.t[T].parei).toEqual({ id: 'arco', ts: 14 });
-    // apagar o progresso e desfazer devolve a parada e o passo
-    const z = restauraLicao(zeraLicao(p, T, 20), T, p.t[T], 21);
-    expect(z.t[T].parei).toEqual({ id: 'radiano', ts: 21, p: 3 });
+  it('o passo que estava salvo na parada (até 22/12/2026) continua guardado', () => {
+    const p: ProgressoLivro = { t: { [T]: { parei: { id: 'radiano', ts: 11, p: 3 } } } };
+    expect(normalizaLivro(p)).toEqual(p);
+    expect(vistaDaLicao(p, M104).parei).toBe('radiano');
   });
   it('se o texto da lição mudar, a marca acompanha o trecho ou deixa de aparecer (o que está salvo fica)', () => {
-    const p = marcaTrecho(undefined, T, 'radiano', 2, par, 6, 10, 10);
+    const p = marcaTrecho(undefined, T, 'radiano', 1, par, 2, 20, 10);
     const mudada: Licao = JSON.parse(JSON.stringify(M104));
-    mudada.blocos[1].texto = ['Um texto novo.', 'Outro texto novo.', 'Atenção: ' + M104.blocos[1].texto[2]];
-    expect(vistaDaLicao(p, mudada).marcas['radiano:2']).toEqual([[14, 23]]);
-    mudada.blocos[1].texto[2] = 'Outro texto.';
+    poe(mudada.blocos[1], ['Um texto novo.', 'Atenção: ' + paragrafosDaFolha(M104.blocos[1])[1], 'Fim.']);
+    expect(vistaDaLicao(p, mudada).marcas['radiano:1']).toEqual([[11, 29]]);
+    mudada.blocos[1].ideia[1] = 'Outro texto.';
     expect(vistaDaLicao(p, mudada).marcas).toEqual({});
-    expect(p.t[T].marcas!['radiano:2'].f).toHaveLength(1);
+    expect(p.t[T].marcas!['radiano:1'].f).toHaveLength(1);
   });
   describe('marca-texto quando a lição é reescrita (Fichário, 22/12/2026): o trecho é procurado na parada inteira', () => {
     // uma parada de 4 parágrafos, como a 8 era, com uma marca em cada um dos dois últimos
     const velha: Licao = JSON.parse(JSON.stringify(M104));
-    velha.blocos[7].texto = ['Todo ponto fora dos eixos tem um espelho.', 'O ângulo espelho é o menor ângulo até o eixo horizontal.', 'Receita em dois passos: ache o espelho e ponha o sinal.', 'Caminho inverso: o sinal diz os quadrantes possíveis.'];
-    const P = velha.blocos[7].texto.map(textoPuro);
+    poe(velha.blocos[7], ['Todo ponto fora dos eixos tem um espelho.', 'O ângulo espelho é o menor ângulo até o eixo horizontal.', 'Receita em dois passos: ache o espelho e ponha o sinal.', 'Caminho inverso: o sinal diz os quadrantes possíveis.']);
+    const P = paragrafosDaFolha(velha.blocos[7]).map(textoFolha);
     const marca = (pi: number, trecho: string, base?: ProgressoLivro, ts = 10) => { const i = P[pi].indexOf(trecho); return marcaTrecho(base, T, 'reducao', pi, P[pi], i, i + trecho.length, ts); };
-    const nova = (texto: string[]): Licao => { const l: Licao = JSON.parse(JSON.stringify(velha)); l.blocos[7].texto = texto; return l; };
+    const nova = (texto: string[]): Licao => { const l: Licao = JSON.parse(JSON.stringify(velha)); poe(l.blocos[7], texto); return l; };
 
     it('o trecho que passou para outro parágrafo da mesma parada é marcado lá (quando aparece uma vez só)', () => {
       const p = marca(3, 'sinal diz os quadrantes');
@@ -530,7 +326,7 @@ describe('marca-texto do aluno e palpite (extras aprovados em 13/12/2026)', () =
       // o parágrafo 4 virou dois: a regra ficou no 4.º (com outras palavras) e a frase marcada foi para o 5.º
       const l = nova([P[0], P[1], P[2], 'Caminho inverso, do valor para o ângulo.', 'Lembre: o sinal diz os quadrantes possíveis, e a tabela diz o ângulo.']);
       const v = vistaDaLicao(p, l);
-      const i = textoPuro(l.blocos[7].texto[4]).indexOf('sinal diz os quadrantes');
+      const i = textoFolha(paragrafosDaFolha(l.blocos[7])[4]).indexOf('sinal diz os quadrantes');
       expect(v.marcas).toEqual({ 'reducao:4': [[i, i + 'sinal diz os quadrantes'.length]] });
       expect(v.origem['reducao:4']).toEqual([{ pi: 3, n: 0 }]);
       expect(trechosMarcados(v, l.blocos[7])).toEqual([{ pi: 4, s: i, e: i + 23 }]);
@@ -545,7 +341,7 @@ describe('marca-texto do aluno e palpite (extras aprovados em 13/12/2026)', () =
     it('o parágrafo guardado manda: se o trecho ainda está nele, a marca não sai de lá', () => {
       const p = marca(2, 'ache o espelho');
       const l = nova([P[0], 'Primeiro, ache o espelho.', 'Receita nova: antes de tudo, ache o espelho e só depois ponha o sinal.', P[3], 'Fim.']);
-      const j = textoPuro(l.blocos[7].texto[2]).indexOf('ache o espelho');
+      const j = textoFolha(paragrafosDaFolha(l.blocos[7])[2]).indexOf('ache o espelho');
       expect(vistaDaLicao(p, l).marcas).toEqual({ 'reducao:2': [[j, j + 14]] });
       // duas vezes no próprio parágrafo: deixa de aparecer, mesmo que apareça uma vez em outro
       const l2 = nova([P[0], 'Primeiro, ache o espelho.', 'Para sen, ache o espelho; para cos, ache o espelho.', P[3]]);
@@ -566,7 +362,7 @@ describe('marca-texto do aluno e palpite (extras aprovados em 13/12/2026)', () =
     it('o trecho nunca é procurado em outra parada', () => {
       const p = marca(3, 'sinal diz os quadrantes');
       const l = nova(['a', 'b', 'c', 'd']);
-      l.blocos[8].texto[0] = 'O sinal diz os quadrantes, em outra parada.';
+      l.blocos[8].ideia[0] = 'O sinal diz os quadrantes, em outra parada.';
       expect(vistaDaLicao(p, l).marcas).toEqual({});
     });
     it('apagar uma marca que mudou de parágrafo apaga a marca certa do que está salvo', () => {
@@ -584,7 +380,7 @@ describe('marca-texto do aluno e palpite (extras aprovados em 13/12/2026)', () =
     it('marcar um trecho novo não regrava as marcas antigas que o texto de hoje não tem mais naquele lugar', () => {
       const p = marca(3, 'sinal diz os quadrantes');
       const l = nova([P[0], P[1], P[2], 'Caminho inverso, do valor para o ângulo. O sinal ajuda.', 'Lembre: o sinal diz os quadrantes possíveis.']);
-      const t3 = textoPuro(l.blocos[7].texto[3]);
+      const t3 = textoFolha(paragrafosDaFolha(l.blocos[7])[3]);
       const q = marcaTrecho(p, T, 'reducao', 3, t3, 0, 15, 30);
       // a antiga continua como foi gravada; a nova entra ao lado dela
       expect(q.t[T].marcas!['reducao:3'].f).toEqual([p.t[T].marcas!['reducao:3'].f[0], [0, 15, 'Caminho inverso']]);
@@ -601,49 +397,34 @@ describe('marca-texto do aluno e palpite (extras aprovados em 13/12/2026)', () =
       expect(vistaDaLicao(marca(3, 'Caminho inverso'), nova([P[0], P[1], P[2], 'Texto novo.', 'Caminho inverso.'])).marcas).toEqual({});
       expect(vistaDaLicao(marca(3, 'Caminho inverso'), nova([P[0], P[1], P[2], 'Agora, o Caminho inverso.', 'Fim.'])).marcas).toEqual({ 'reducao:3': [[9, 24]] });
     });
-    it('marcas feitas no texto que estava no ar (parada 8 com 4 parágrafos) aparecem no lugar certo da lição de hoje, ou ficam guardadas', () => {
-      const AR = ['Todo ponto fora dos eixos tem um "espelho" no 1.º quadrante (nos livros: arco correspondente no 1.º quadrante), com as mesmas distâncias aos eixos. O valor é o do ângulo espelho; o sinal é o do quadrante onde o ponto está.',
-        'O ângulo espelho α é o menor ângulo entre o raio e o eixo horizontal: no 2.º quadrante, α = 180° − θ; no 3.º, α = θ − 180°; no 4.º, α = 360° − θ.',
-        'Receita em dois passos: **1)** ache o ângulo espelho; **2)** ponha o sinal do quadrante. Ela vale também para a tangente.',
-        'O caminho de volta usa as mesmas contas: se o espelho é α, o ângulo é 180° − α no 2.º quadrante, 180° + α no 3.º e 360° − α no 4.º. Em radianos, troque 180° por π e 360° por 2π. Se o arco passar de 360° ou for negativo, primeiro tire as voltas (próxima parte).'].map(textoPuro);
-      const casos: [number, string, number | null][] = [
-        [0, 'mesmas distâncias aos eixos', 0], [1, 'no 2.º quadrante, α = 180° − θ', 1], [2, 'ache o ângulo espelho', 2],
-        [3, 'O caminho de volta', null], [3, 'troque 180° por π', null], [3, 'as mesmas', null], [3, 'primeiro', null], [0, 'arco correspondente no 1.º quadrante', null],
-      ];
-      const B = M104.blocos[7];
-      for (const [pi, trecho, onde] of casos) {
-        const i = AR[pi].indexOf(trecho), p = marcaTrecho(undefined, T, 'reducao', pi, AR[pi], i, i + trecho.length, 10), salvo = JSON.stringify(p);
-        expect(p.t[T].marcas![`reducao:${pi}`].f[0][2]).toBe(trecho);
-        const v = vistaDaLicao(p, M104);
-        expect(trechosMarcados(v, B).map((x) => [x.pi, textoPuro(B.texto[x.pi]).slice(x.s, x.e)]), trecho).toEqual(onde == null ? [] : [[onde, trecho]]);
+    it('marcas feitas no texto de antes das folhas organizadas não caem no lugar errado e continuam salvas', () => {
+      const AR = 'Todo ponto fora dos eixos tem um "espelho" no 1.º quadrante, com as mesmas distâncias aos eixos. O valor é o do ângulo espelho.';
+      for (const trecho of ['mesmas distâncias aos eixos', 'O valor', 'ponto fora dos eixos tem um "espelho"']) {
+        const i = AR.indexOf(trecho), p = marcaTrecho(undefined, T, 'reducao', 0, AR, i, i + trecho.length, 10), salvo = JSON.stringify(p);
+        expect(vistaDaLicao(p, M104).marcas, trecho).toEqual({});
         expect(JSON.stringify(p)).toBe(salvo);
       }
     });
-    it('a lição de hoje: a parada 8 tem 5 parágrafos, e uma marca feita em cada um aparece no seu', () => {
-      const B = M104.blocos[7];
-      expect(B.id).toBe('reducao');
-      expect(B.texto).toHaveLength(5);
-      let p: ProgressoLivro | undefined;
-      B.texto.forEach((t, pi) => { const x = textoPuro(t); p = marcaTrecho(p, T, 'reducao', pi, x, 0, 12, 10 + pi); });
-      const v = vistaDaLicao(p, M104);
-      expect(Object.keys(v.marcas).sort()).toEqual(['reducao:0', 'reducao:1', 'reducao:2', 'reducao:3', 'reducao:4']);
-      expect(trechosMarcados(v, B).map((x) => x.pi)).toEqual([0, 1, 2, 3, 4]);
+    it('uma marca feita em cada parágrafo de cada parada aparece no seu', () => {
+      for (const B of M104.blocos) {
+        let p: ProgressoLivro | undefined;
+        const ps = paragrafosDaFolha(B).map(textoFolha);
+        ps.forEach((x, pi) => { p = marcaTrecho(p, T, B.id, pi, x, 0, 12, 10 + pi); });
+        expect(trechosMarcados(vistaDaLicao(p, M104), B).map((x) => x.pi), B.id).toEqual(ps.map((_, i) => i));
+      }
     });
   });
   it('apagar num aparelho vale no outro (a mudança mais recente do parágrafo)', () => {
-    const a = marcaTrecho(undefined, T, 'radiano', 2, par, 6, 10, 10);
-    const b = apagaMarca(a, T, 'radiano', 2, 0, 20);
+    const a = marcaTrecho(undefined, T, 'radiano', 1, par, 6, 10, 10);
+    const b = apagaMarca(a, T, 'radiano', 1, 0, 20);
     expect(totalMarcas(vistaDaLicao(mesclaLivro(a, b), M104))).toBe(0);
     expect(totalMarcas(vistaDaLicao(mesclaLivro(b, a), M104))).toBe(0);
   });
-  it('palpite: guardado como o aluno escreveu (sem espaços sobrando, com limite); vazio apaga', () => {
-    let p = guardaPalpite(undefined, T, 'radiano', '  É o ângulo de um arco   do tamanho do raio ', 10);
-    expect(vistaDaLicao(p, M104).palpites).toEqual({ radiano: 'É o ângulo de um arco do tamanho do raio' });
-    expect(guardaPalpite(p, T, 'radiano', 'É o ângulo de um arco do tamanho do raio', 11)).toBe(p);
-    p = guardaPalpite(p, T, 'radiano', 'x'.repeat(999), 12);
-    expect(vistaDaLicao(p, M104).palpites.radiano).toHaveLength(PALPITE_MAX);
-    p = guardaPalpite(p, T, 'radiano', '   ', 13);
-    expect(vistaDaLicao(p, M104).palpites).toEqual({});
+  it('o palpite escrito até 22/12/2026 continua salvo e viaja entre os aparelhos', () => {
+    const a: ProgressoLivro = { t: { [T]: { palpites: { radiano: { t: 'é o ângulo do raio', ts: 10 } } } } };
+    expect(normalizaLivro(a)).toEqual(a);
+    expect(mesclaLivro(a, marcaLida(undefined, T, 'porque', 5)).t[T].palpites).toEqual(a.t[T].palpites);
+    expect(normalizaLivro({ t: { [T]: { palpites: { radiano: { t: 'x'.repeat(999), ts: 12 } } } } }).t[T].palpites!.radiano.t).toHaveLength(PALPITE_MAX);
   });
 });
 
@@ -680,7 +461,7 @@ describe('estado do aluno: campo novo e opcional, nada do que existia muda (prin
   });
   it('vai à nuvem e volta com o resto do progresso', () => {
     const e = antigo();
-    e.materias.mat = { ...e.materias.mat!, livro: guardaPalpite(marcaParada(undefined, 'M10.4', 'porque', 'ok', 10), 'M10.4', 'porque', 'um giro', 11) };
+    e.materias.mat = { ...e.materias.mat!, livro: { t: { 'M10.4': { est: { porque: { e: 'ok', ts: 10 } }, palpites: { porque: { t: 'um giro', ts: 11 } } } } } };
     const nuvem = JSON.parse(JSON.stringify(paraNuvem(e)));
     const volta = estadoDaNuvem(nuvem)!;
     expect(volta.materias.mat!.livro).toEqual(e.materias.mat!.livro);

@@ -1,0 +1,95 @@
+/**
+ * As folhas do livro de revisão (aprovadas pelo dono em 22/12/2026): toda página tem as mesmas partes, a fração nunca vai na
+ * linha, a resposta do exemplo vem marcada, a figura é só desenho e cabe na pauta. Confere todos os arquivos de docs/revisao.
+ */
+import { describe, expect, it } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { analisaFolha, camposDaFolha, paragrafosDaFolha, textoFolha, validaFolha, type Folha, type FolhasTopico } from '../logica/folha';
+import type { Licao } from '../logica/revisaoLivro';
+import type { RevisaoGeral } from '../logica/revisaoGeral';
+import { FIGURAS_VIVAS, svgDaFigura } from '../ui/revisao-livro/folha/figura';
+import { htmlFolha } from '../ui/revisao-livro/folha/html';
+import { nomeCurto } from '../ui/revisao-livro/Topico';
+
+const REV = join(resolve(__dirname, '../../..'), 'docs/revisao');
+const ler = <T,>(p: string): T => JSON.parse(readFileSync(p, 'utf-8'));
+const pasta = join(REV, 'mat/folhas');
+const TOPICOS = readdirSync(pasta).filter((f) => f.endsWith('.json')).map((f) => ({ arq: f, d: ler<FolhasTopico>(join(pasta, f)) }));
+const LICOES = readdirSync(join(REV, 'mat/licoes')).map((f) => ler<Licao>(join(REV, 'mat/licoes', f)));
+const FOLHAS: [string, Folha][] = [...TOPICOS.flatMap(({ d }) => d.folhas.map((f, i): [string, Folha] => [`${d.id}${i ? '-' + (i + 1) : ''}`, f])), ...LICOES.flatMap((l) => l.blocos.map((b): [string, Folha] => [`${l.id}:${b.id}`, b]))];
+const geral = ler<RevisaoGeral>(join(REV, 'mat/geral.json')).topicos;
+/** o texto que o navegador lê no HTML (textContent) */
+const corrido = (h: string) => h.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+describe('os arquivos das folhas (docs/revisao/FORMATO-LICAO.md)', () => {
+  it('todo tópico da revisão de Matemática tem folha ou lição, e nenhum arquivo sobra', () => {
+    const tem = new Set([...TOPICOS.map((x) => x.d.id), ...LICOES.map((l) => l.id)]);
+    expect(geral.filter((t) => !tem.has(t.id)).map((t) => t.id)).toEqual([]);
+    for (const { arq, d } of TOPICOS) {
+      expect(d.id + '.json').toBe(arq);
+      expect(geral.some((t) => t.id === d.id), arq).toBe(true);
+      expect(d.folhas.length, arq).toBeGreaterThanOrEqual(1);
+      expect(d.folhas.length, arq).toBeLessThanOrEqual(3);
+    }
+  });
+  it.each(FOLHAS)('%s: as mesmas partes, na mesma ordem, sem fração na linha e com a resposta marcada', (id, f) => {
+    expect(validaFolha(f, id, FIGURAS_VIVAS)).toEqual([]);
+    const tudo = camposDaFolha(f).map(textoFolha).join('\n');
+    expect(tudo).not.toMatch(/entendeu|na prova|\bdicas?\b|\bbasta\b|note que|é fácil/i);
+    expect(tudo).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(tudo).not.toMatch(/ — /);
+  });
+  it('o texto corrido do HTML é o mesmo de textoFolha: as posições do marca-texto valem', () => {
+    for (const [id, f] of FOLHAS) for (const p of paragrafosDaFolha(f)) expect(corrido(htmlFolha(p)).replace(/\u2009|\u202F|\u00A0/g, ' '), id).toBe(textoFolha(p).replace(/\u2009|\u202F|\u00A0/g, ' '));
+  });
+  it('a figura pronta está de acordo com o arquivo que a desenha', () => {
+    const r = spawnSync(process.execPath, [join(__dirname, '../../scripts/figuras_folha.mjs'), '--confere'], { encoding: 'utf-8' });
+    expect(r.stdout + r.stderr).toBe('');
+  });
+});
+
+describe('texto com marcas', () => {
+  it('conta, negrito, cor, resposta, matriz e trecho que não quebra', () => {
+    expect(textoFolha('**giro**: tg θ = $\\frac{sen θ}{cos θ}$')).toBe('giro: tg θ = sen θ sobre cos θ');
+    expect(textoFolha('x = [r:−$\\frac{\\sqrt{3}}{2}$]')).toBe('x = −raiz de 3 sobre 2');
+    expect(textoFolha('[d:1|2;3|4]')).toBe('1 2; 3 4');
+    expect(analisaFolha('intervalo [0, 2] e ]1, 3[')).toEqual([{ t: 'txt', v: 'intervalo [0, 2] e ]1, 3[' }]);
+    expect(htmlFolha('[r:$\\frac{1}{2}$]', { mao: true })).toContain('<u class="fo-r"><span class="fo-fr">');
+    expect(htmlFolha('a < b & c')).toBe('a &lt; b &amp; c');
+    expect(htmlFolha('sen 1 110°')).toContain('<span class="fo-nw">1\u2009110</span>');
+  });
+  it('o marca-texto pinta a fração inteira, e não um pedaço dela', () => {
+    const t = 'vale $\\frac{1}{2}$ aqui', p = textoFolha(t), i = p.indexOf('sobre');
+    expect(htmlFolha(t, { faixas: [[i, i + 5]] })).toContain('class="fo-fr lv-mt" data-f="0"');
+    expect(htmlFolha(t, { faixas: [[0, 4]] })).toContain('<mark class="lv-mt" data-f="0">vale</mark>');
+  });
+  it('a validação recusa fração na linha, marca aberta, HTML e figura com peça estranha', () => {
+    const boa = FOLHAS[0][1], muda = (f: (x: Folha) => void) => { const x: Folha = JSON.parse(JSON.stringify(boa)); f(x); return validaFolha(x, 'f', FIGURAS_VIVAS).join(' | '); };
+    expect(muda((x) => { x.cuidado = 'Some 3/5 e 1/2.'; })).toContain('fração');
+    expect(muda((x) => { x.cuidado = 'Veja [n:x = 3.'; })).toContain('sem fechar');
+    expect(muda((x) => { x.cuidado = 'Veja <b>x</b>.'; })).toContain('HTML');
+    expect(muda((x) => { x.exemplo.passos.forEach((p) => { p.conta = p.conta.replace(/\[r:/g, '[n:'); }); })).toContain('resposta');
+    expect(muda((x) => { x.fig = { tipo: 'svg', desc: 'x', svgs: [{ alt: 300, svg: '<script>1</script>' }] }; })).toContain('não é de desenho');
+    expect(muda((x) => { x.fig = { tipo: 'svg', desc: 'x', svgs: [{ alt: 310, svg: '<path d=""/>' }] }; })).toContain('pauta');
+  });
+});
+
+describe('figura do ciclo', () => {
+  it('P fica no ângulo certo, também depois de arrastado', () => {
+    const f = { tipo: 'ciclo', ang: 60, proj: true, tri: true, rotAng: 'θ', um: true, gira: true };
+    const P = (s: string) => /class="f-P" cx="([\d.]+)" cy="([\d.]+)"/.exec(s)!.slice(1).map(Number);
+    const [cx, cy] = [334, 235], [x, y] = P(svgDaFigura(f, 668, 450)), R = Math.hypot(x - cx, y - cy);
+    expect(Math.atan2(cy - y, x - cx) * 180 / Math.PI).toBeCloseTo(60, 0);
+    const [x2, y2] = P(svgDaFigura(f, 668, 450, 210));
+    expect(Math.hypot(x2 - cx, y2 - cy)).toBeCloseTo(R, 0);
+    expect(Math.atan2(cy - y2, x2 - cx) * 180 / Math.PI + 360).toBeCloseTo(210, 0);
+  });
+});
+
+it('o nome do próximo tópico cabe no botão', () => {
+  expect(nomeCurto('Teorema de Tales', 'x')).toBe('Teorema de Tales');
+  expect(nomeCurto('Determinantes: propriedades, Laplace, Chió e Vandermonde', 'Determinantes')).toBe('Propriedades');
+  for (const [i, t] of geral.entries()) if (i) expect(nomeCurto(t.titulo, geral[i - 1].titulo).length, t.titulo).toBeLessThanOrEqual(34);
+});

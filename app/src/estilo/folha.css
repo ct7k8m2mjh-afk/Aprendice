@@ -1,0 +1,308 @@
+/* FOLHA ORGANIZADA: as páginas do livro de revisão (aprovadas pelo dono em 22/12/2026, `rev-fichario-organizado`).
+   Tela: telas/RevisaoLivro.tsx · peças: ui/revisao-livro/folha/ · dados: logica/folha.ts · o porquê das partes e das medidas:
+   docs/revisao-site/atelie/revisao-livro/fichario/ORGANIZACAO.md.
+   Uma unidade só: a linha do caderno (30px, letra de 21px). O livro inteiro é desenhado nessa medida e encolhe por igual na
+   janela baixa (zoom), então a folha tem sempre a mesma arrumação. Os textos começam 2px depois da pauta; os fios das tabelas
+   e dos passos caem em cima dela.
+   Todas as classes levam fo- e ficam dentro de .lv; as peças da figura levam f- e t-, dentro de .fo-figura. Só computador. */
+.lv{
+  --lv-capa:color-mix(in srgb,var(--lv-p) 22%,var(--folha));--lv-capa-borda:color-mix(in srgb,var(--lv-p) 44%,var(--folha));
+  --lv-a1:#141F63;--lv-a2:#1B2F8F;--lv-a3:#1F3FA6;--lv-a4:#2454C4;--lv-a5:#2B66DA;--lv-a6:#1A6CBF;--lv-a-ink:#FFFFFF;
+  --lv-pauta-cor:color-mix(in srgb,var(--tinta) 12%,var(--folha));
+  --lv-fio:color-mix(in srgb,var(--tinta) 26%,var(--folha));
+  --lv-caixa:color-mix(in srgb,var(--tinta) 42%,var(--folha));
+  --lv-furo:color-mix(in srgb,var(--lv-p) 46%,#0A0B0E);--lv-furo-borda:color-mix(in srgb,var(--tinta) 30%,var(--folha));
+  --lv-metal-1:#F3F5F9;--lv-metal-2:#C9CFDA;--lv-metal-3:#99A1B1;--lv-metal-4:#596072;
+}
+[data-theme='dark'] .lv{
+  --lv-capa:color-mix(in srgb,var(--lv-p) 34%,#0A0B0E);--lv-capa-borda:color-mix(in srgb,var(--lv-p) 50%,#0A0B0E);
+  --lv-a1:#C3D0FD;--lv-a2:#A6BAFA;--lv-a3:#8AA6F8;--lv-a4:#6B93F6;--lv-a5:#5C8AEC;--lv-a6:#58A2EE;--lv-a-ink:#0C0D10;
+  --lv-fio:color-mix(in srgb,var(--tinta) 22%,var(--folha));
+  --lv-caixa:color-mix(in srgb,var(--tinta) 40%,var(--folha));
+  --lv-furo:color-mix(in srgb,var(--lv-p) 22%,#0A0B0E);--lv-furo-borda:color-mix(in srgb,var(--tinta) 26%,var(--folha));
+  --lv-metal-1:#D3D8E2;--lv-metal-2:#9199AB;--lv-metal-3:#697183;--lv-metal-4:#2B303C;
+}
+
+/* ---------- topo do livro: a coluna dos botões tem largura fixa (cabe "A matéria inteira", "Sumário do livro", "Véspera" e
+   Dia/Noite) e a busca tem largura fixa por janela; assim a busca fica no mesmo lugar no tópico, no mapa e nas paradas.
+   O tabuleiro (.lv-mi) continua com o topo dele. ---------- */
+.lv:not(.lv-mi) .lv-topo{grid-template-columns:minmax(0,1fr) var(--busca-w,400px) var(--ferr-w,472px);gap:24px}
+.lv:not(.lv-mi) .lv-topo>*{min-width:0}
+.lv:not(.lv-mi) .lv-ferr{position:relative;min-width:0}
+.lv:not(.lv-mi) .lv-bt{gap:8px}
+.lv:not(.lv-mi) .lv-bt-tema{min-width:64px;justify-content:center}
+.lv:not(.lv-mi) .lv-busca input{text-overflow:ellipsis}
+.lv:not(.lv-mi) .lv-busca input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+@media (max-width:1399px){.lv:not(.lv-mi) .lv-topo{--busca-w:356px}}
+@media (max-width:1319px){
+  .lv:not(.lv-mi) .lv-topo{--busca-w:310px;--ferr-w:452px;gap:20px}
+  .lv:not(.lv-mi) .lv-trilha{gap:8px}.lv:not(.lv-mi) .lv-topo .lv-bt{padding:0 12px}.lv:not(.lv-mi) .lv-ferr{gap:6px}
+  .lv:not(.lv-mi) .lv-busca input{padding:0 32px 0 34px}.lv:not(.lv-mi) .lv-busca>svg{left:10px}.lv:not(.lv-mi) .lv-busca kbd{right:8px}
+}
+/* o contador da véspera e a lista das regras que o aluno levou */
+.lv .lv-bt-vesp b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--lv-p);color:var(--lv-p-ink);font:800 13.5px/1 var(--titulo);font-variant-numeric:tabular-nums}
+.lv .lv-bt-vesp b.lv-zero{background:var(--lv-toque2);color:var(--lapis)}
+.lv .lv-bt-vesp b.lv-pula{animation:lv-f-pula .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes lv-f-pula{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
+.lv .lv-vesp-pop{position:absolute;right:72px;top:48px;width:432px;max-height:min(70vh,560px);overflow:auto;background:var(--folha);border:1px solid var(--borda2);border-radius:12px;padding:16px 18px 14px;z-index:40;box-shadow:0 1px 2px rgba(10,11,14,.08)}
+.lv .lv-vesp-pop h3{margin:0 0 2px;font:800 19px/1.2 var(--titulo);letter-spacing:-.02em}
+.lv .lv-vesp-pop p{margin:0 0 10px;font-size:14.5px;line-height:1.4;color:var(--lapis)}
+.lv .lv-vesp-pop ul{list-style:none;margin:0;padding:0}
+.lv .lv-vesp-pop li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--linha)}
+.lv .lv-vesp-pop li small{grid-column:1;font:600 12.5px/1.2 var(--fonte);letter-spacing:.06em;text-transform:uppercase;color:var(--lapis)}
+.lv .lv-vesp-pop li small a{text-decoration:none}.lv .lv-vesp-pop li small a:hover{text-decoration:underline;text-underline-offset:3px}
+.lv .lv-vesp-pop li button{grid-column:2;grid-row:1 / span 3;height:30px;padding:0 10px;border:1px solid var(--borda2);border-radius:8px;background:none;font:600 13.5px var(--fonte);color:var(--lapis)}
+.lv .lv-vesp-pop li button:hover{border-color:var(--tinta);color:var(--tinta)}
+.lv .lv-vesp-pop .lv-vazio{padding:10px 0 4px;border-top:1px solid var(--linha);font-size:15px;color:var(--lapis)}
+/* balão do marca-texto: junto do trecho selecionado (passar) ou da marca clicada (apagar) */
+.lv .lv-pop{position:fixed;z-index:85;transform:translate(-50%,-100%);margin-top:-9px}
+.lv .lv-pop button{height:34px;padding:0 14px 0 11px;border:0;border-radius:17px;background:var(--tinta);color:var(--papel);font:600 14px/1 var(--fonte);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.lv .lv-pop button::before{content:'';width:12px;height:12px;border-radius:3px;background:var(--lv-lima)}
+.lv .lv-pop.lv-apagar button::before{background:transparent;border:2px solid var(--lv-lima)}
+.lv .lv-vFich{position:absolute;inset:0}
+
+/* ============================== as folhas ============================== */
+.lv .fo-mesa{position:absolute;inset:0;font:21px/30px var(--fonte);-webkit-font-smoothing:antialiased}
+.lv .fo-mesa b{font-weight:700}
+.lv .fo-fich{position:absolute;left:32px;top:28px}
+/* capa do fichário: tom suave da matéria, nunca a principal forte numa área grande (dono, 21/12/2026) */
+.lv .fo-capa{position:absolute;left:-9px;top:-8px;width:calc(2*var(--Wf) + 19px);height:calc(var(--H) + 17px);background:var(--lv-capa);border:1px solid var(--lv-capa-borda);border-radius:11px}
+.lv .fo-folha{position:absolute;top:0;width:var(--Wf);height:var(--H);display:flex;flex-direction:column;background-color:var(--folha);background-image:linear-gradient(to bottom,var(--lv-pauta-cor) 1px,transparent 1px);background-size:100% 30px;background-position:0 57px;background-repeat:repeat-y;padding:32px 0 14px}
+.lv .fo-folha::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:var(--folha)}
+.lv .fo-folha>*{position:relative}
+.lv .fo-folha.fo-esq{left:0;border-radius:3px 0 0 3px;padding-left:44px;padding-right:72px}
+.lv .fo-folha.fo-dir{left:calc(var(--Wf) + 1px);border-radius:0 3px 3px 0;padding-left:72px;padding-right:44px}
+.lv .fo-fio{position:absolute;left:var(--Wf);top:0;width:1px;height:var(--H);background:var(--lv-fio)}
+.lv .fo-argolas{position:absolute;left:calc(var(--Wf) - 35.5px);top:0;width:72px;height:var(--H);z-index:6;pointer-events:none;overflow:visible}
+.lv .fo-ag-furo{fill:var(--lv-furo);stroke:var(--lv-furo-borda);stroke-width:1}
+.lv .fo-ag-c{fill:none;stroke-linecap:round}
+.lv .fo-ag-c.fo-c4{stroke:var(--lv-metal-4);stroke-width:8.6}
+.lv .fo-ag-c.fo-c2{stroke:var(--lv-metal-2);stroke-width:6.6}
+.lv .fo-ag-c.fo-c3{stroke:var(--lv-metal-3);stroke-width:1.8}
+.lv .fo-ag-c.fo-c1{stroke:var(--lv-metal-1);stroke-width:2.2}
+.lv .fo-divs{position:absolute;left:calc(2*var(--Wf) + 11px);top:14px;bottom:14px;width:38px;display:flex;flex-direction:column;gap:3px;--ar:var(--lv-a3)}
+.lv .fo-divs.fo-a1{--ar:var(--lv-a1)}
+.lv .fo-divs.fo-a2{--ar:var(--lv-a2)}
+.lv .fo-divs.fo-a3{--ar:var(--lv-a3)}
+.lv .fo-divs.fo-a4{--ar:var(--lv-a4)}
+.lv .fo-divs.fo-a5{--ar:var(--lv-a5)}
+.lv .fo-divs.fo-a6{--ar:var(--lv-a6)}
+.lv .fo-div{position:relative;flex:1 1 0;min-height:24px;max-height:42px;width:36px;padding:0;border:1px solid color-mix(in srgb,var(--ar) 34%,var(--folha));border-left:0;border-radius:0 9px 9px 0;background:color-mix(in srgb,var(--ar) 9%,var(--folha));color:color-mix(in srgb,var(--ar) 82%,var(--tinta));font:700 15px/1 var(--titulo);font-variant-numeric:tabular-nums;transition:width .16s,background .16s}
+.lv .fo-div.fo-txt{flex:0 0 auto;max-height:none;padding:11px 0}
+.lv .fo-div.fo-txt>span:first-child{writing-mode:vertical-rl;font:600 13.5px/1 var(--fonte)}
+.lv .fo-div:hover{width:41px;background:color-mix(in srgb,var(--ar) 16%,var(--folha))}
+.lv .fo-div.fo-ok{background:color-mix(in srgb,var(--ar) 24%,var(--folha));border-color:color-mix(in srgb,var(--ar) 50%,var(--folha))}
+.lv .fo-div[aria-current="true"]{width:64px;margin-left:-24px;padding-left:14px;border:1px solid var(--ar);border-radius:8px 9px 9px 8px;background:var(--ar);color:var(--lv-a-ink);z-index:7}
+.lv .fo-div[aria-current="true"]:hover{width:64px;background:var(--ar)}
+.lv .fo-div .fo-dica{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--tinta);color:var(--papel);font:600 13.5px/1.2 var(--fonte);writing-mode:horizontal-tb;padding:7px 11px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:9}
+.lv .fo-div:hover .fo-dica,.lv .fo-div:focus-visible .fo-dica{opacity:1}
+.lv .fo-div[aria-current="true"] .fo-dica{opacity:0}
+.lv .fo-div-sep{flex:none;height:8px}
+.lv .fo-cos{color:var(--lv-cos)}
+.lv .fo-sen{color:var(--lv-sen)}
+
+/* ---- as partes da folha ----
+   Tudo anda na grade da pauta (30px): o texto senta na linha; caixas, tabelas e passos do exemplo começam, dividem e acabam nela. */
+.lv .fo-folha h1{margin:0 0 30px;font:800 36px/30px var(--titulo);letter-spacing:-.026em;white-space:nowrap;height:30px;position:relative;top:-5px}
+.lv .fo-folha h2{margin:0;font:700 22px/30px var(--titulo);letter-spacing:-.014em;color:var(--lv-p)}
+.lv .fo-folha p{margin:0;text-wrap:pretty}
+.lv .fo-sec{margin-top:30px}
+.lv .fo-sec:first-child{margin-top:0}
+.lv .fo-nw{white-space:nowrap;display:inline-block}
+
+/* a regra: a única caixa azul da folha */
+.lv .fo-regra{margin:30px -14px 0;padding:0 14px;position:relative;isolation:isolate}
+.lv .fo-regra::before{content:"";position:absolute;inset:-12px 0 -10px;z-index:-1;border-radius:12px;background:color-mix(in srgb,var(--lv-p) 10%,var(--folha))}
+.lv .fo-regra .fo-t{font:700 25px/30px var(--titulo);letter-spacing:-.022em}
+.lv .fo-regra .fo-g{font:700 40px/30px var(--lv-mao);color:var(--cad-tinta);white-space:nowrap;position:relative}
+.lv .fo-regra.fo-mao{margin-top:30px}
+.lv .fo-regra.fo-mao::before{inset:-15px 0 -9px}
+.lv .fo-regra.fo-mao .fo-g{height:30px;top:-1px}
+.lv .fo-regra.fo-mao:has(.fo-n){margin-top:38px}
+.lv .fo-regra.fo-mao:has(.fo-n)::before{inset:-23px 0 -8px}
+.lv .fo-regra.fo-mao:has(.fo-n) .fo-g{height:22px;top:-12px}
+.lv .fo-regra.fo-mao.fo-alta .fo-g{height:82px;line-height:82px;top:-8px}
+.lv .fo-regra .fo-n{font-size:18px;line-height:30px;color:var(--lapis)}
+
+/* o exemplo: à esquerda o que fazer, à direita a conta; a coluna da conta é a mesma em todos os passos */
+.lv .fo-ex{margin:10px -14px 5px;background:var(--folha);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lv-p) 26%,var(--folha));border-radius:12px;padding:0 14px}
+.lv .fo-ex .fo-q{font:600 21px/30px var(--fonte);padding:7.5px 0;min-height:45px;text-wrap:pretty}
+.lv .fo-ex ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:26px minmax(184px,256px) minmax(max-content,1fr);column-gap:11px}
+.lv .fo-ex li{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;height:60px;box-shadow:inset 0 1px 0 var(--linha)}
+.lv .fo-ex li>i{font:800 15px/24px var(--titulo);width:24px;height:24px;border-radius:12px;text-align:center;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha));color:var(--lv-p)}
+.lv .fo-ex li>span{font-size:18px;line-height:23px;text-wrap:pretty}
+.lv .fo-conta{font:600 28.5px/30px var(--lv-mao);color:var(--cad-tinta);white-space:nowrap}
+
+/* a resposta: marcada num tom suave da matéria */
+.lv .fo-folha u.fo-r{text-decoration:none;display:inline-block;background:color-mix(in srgb,var(--lv-p) 15%,var(--folha));border-radius:7px;padding:0 7px;margin:0 -3px 0 1px;line-height:28px;vertical-align:baseline}
+.lv .fo-folha u.fo-r:has(.fo-fr){padding:0 3px 0 4px}
+
+/* fração, raiz e letras gregas da conta à mão */
+.lv .fo-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;line-height:1;position:relative;top:-.05em}
+.lv .fo-fr>i{font-style:normal;font-size:.78em;line-height:1.04;padding:0 .18em;white-space:nowrap}
+.lv .fo-fr>i:last-child{border-top:1.7px solid currentColor;padding-top:.06em;min-width:100%;text-align:center}
+.lv .fo-folha p .fo-fr,.lv .fo-ex .fo-q .fo-fr,.lv .fo-ex li>span .fo-fr,.lv .fo-cuid .fo-fr,.lv .fo-n .fo-fr{font-weight:600;font-size:.94em;margin:-8px .14em;top:-.04em}
+.lv .fo-rz{display:inline-block;position:relative;padding:.06em .04em 0 .56em;line-height:1}
+.lv .fo-rz::before{content:"";position:absolute;left:.02em;top:.05em;bottom:.06em;width:.56em;background:currentColor;clip-path:polygon(0 58%,24% 46%,50% 82%,88% 0,100% 0,56% 100%,42% 100%,18% 60%,4% 66%)}
+.lv .fo-rz::after{content:"";position:absolute;left:.52em;right:0;top:.05em;border-top:1.6px solid currentColor}
+.lv .fo-gl{display:inline;height:.62em;width:auto;vertical-align:baseline;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible;margin:0 .04em}
+
+/* tabelas: cada linha tem uma ou duas pautas, e os fios caem em cima da pauta */
+.lv .fo-folha table{border-collapse:separate;border-spacing:0;width:100%}
+.lv .fo-tab,.lv .fo-regra.fo-quadro{margin:-5px -14px 5px;background:var(--folha);box-shadow:inset 0 0 0 1.5px var(--borda2);border-radius:12px;padding:0}
+.lv .fo-sec>h2+.fo-tab,.lv .fo-sec>p+.fo-tab{margin-top:25px}
+.lv .fo-regra.fo-quadro{margin-top:25px;background:color-mix(in srgb,var(--lv-p) 10%,var(--folha));box-shadow:none;--linha:color-mix(in srgb,var(--lv-p) 20%,var(--folha))}
+.lv .fo-regra.fo-quadro::before{content:none}
+.lv .fo-folha th,.lv .fo-folha td{padding:0 8px;height:30px;line-height:29px;text-align:center;font-weight:400;border-left:1px solid var(--linha);border-top:1px solid var(--linha);white-space:nowrap}
+.lv .fo-folha tr>:first-child{border-left:0;text-align:left;padding-left:14px}
+.lv .fo-folha tr:first-child>*{border-top:0}
+.lv .fo-folha thead+tbody tr:first-child>*{border-top:1px solid var(--linha)}
+.lv .fo-sem1 tr>:first-child{text-align:center;padding-left:8px}
+.lv .fo-folha tr.fo-alta>*{height:60px}
+.lv .fo-folha th{font:600 16.5px/29px var(--fonte);color:var(--lapis)}
+.lv .fo-folha tbody th{font:700 19px/29px var(--titulo);color:var(--tinta)}
+.lv .fo-folha tbody td{font:600 27px/29px var(--lv-mao);color:var(--cad-tinta)}
+.lv .fo-folha td.fo-sinal{font:800 26px/29px var(--titulo)}
+.lv .fo-quadro tbody td{font-size:31px}
+.lv .fo-larga tbody td{font-size:30px;padding:0 1px}
+.lv .fo-txt tbody td{font:400 19px/29px var(--fonte);color:var(--tinta)}
+.lv .fo-regra.fo-txt tbody td{text-align:left;padding-left:14px}
+.lv .fo-regra.fo-quadro.fo-txt{background:none}
+.lv .fo-regra.fo-quadro.fo-txt::before{content:"";inset:-8px 0}
+.lv .fo-linha-conta{font-size:31px;line-height:60px;height:60px;padding-left:14px}
+
+/* cuidado: o erro mais comum */
+.lv .fo-cuid{z-index:1;margin:30px -14px 0;padding:0 14px;font-size:20px;line-height:30px;position:relative;isolation:isolate;text-wrap:pretty}
+.lv .fo-cuid::before{content:"";position:absolute;inset:-7px 0 -7px;z-index:-1;border-radius:12px;background:color-mix(in srgb,var(--errado) 9%,var(--folha))}
+.lv .fo-cuid b{color:var(--errado)}
+
+/* a figura é desenhada em cima da pauta, com os nomes sentados nela */
+.lv .fo-figura{margin:30px -72px 0 -44px;display:flex;justify-content:center;flex:none}
+.lv .fo-figura svg{display:block;overflow:visible}
+.lv .fo-figura.fo-topo0{margin:-30px -44px 0 -72px}
+.lv .fo-pe{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:18px;background:var(--folha);margin-left:-72px;margin-right:-44px;padding-left:72px;margin-bottom:-14px;padding-bottom:14px}
+.lv .fo-bt-ir{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 22px;border:0;border-radius:11px;background:var(--lv-p);color:var(--lv-p-ink);font:700 18px var(--fonte)}
+.lv .fo-bt-ir svg{width:8px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lv .fo-bt-2{border:0;background:none;padding:6px 4px;font:600 16.5px var(--fonte);color:var(--lapis)}
+.lv .fo-bt-2:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
+
+/* mapa */
+.lv .fo-grupo{margin-top:30px}
+.lv .fo-grupo a{display:grid;grid-template-columns:34px 1fr;align-items:center;height:30px;text-decoration:none;white-space:nowrap}
+.lv .fo-grupo a>i{font:700 15px/21px var(--titulo);width:24px;height:24px;border-radius:12px;text-align:center;border:1.5px solid var(--campo-borda);background:var(--folha)}
+.lv .fo-grupo a.fo-ok>i{background:var(--lv-p);border-color:var(--lv-p);color:var(--lv-p-ink)}
+.lv .fo-grupo a.fo-vez{font-weight:700}
+.lv .fo-grupo a.fo-vez>i{border-color:var(--lv-p);color:var(--lv-p);box-shadow:0 0 0 3px var(--lv-lima)}
+.lv .fo-lk{color:var(--lv-p);text-decoration:none;font-weight:500}
+.lv .fo-lk:hover{text-decoration:underline;text-underline-offset:4px}
+.lv .fo-duas{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 40px}
+.lv .fo-duas a{height:30px;white-space:nowrap}
+
+/* janela baixa: a tabela com título encosta nele, e os textos pequenos crescem para continuar legíveis */
+.lv .fo-baixa .fo-sec>h2+.fo-tab,.lv .fo-baixa .fo-sec>p+.fo-tab{margin-top:2px;margin-bottom:-2px}
+.lv .fo-baixa .fo-bt-2,.lv .fo-baixa thead th,.lv .fo-baixa .fo-regra .fo-n{font-size:18.5px}
+.lv .fo-baixa .fo-pe{padding-top:4px;padding-bottom:8px}
+.lv .fo-baixa .fo-bt-ir{height:44px}
+
+/* figura */
+.lv .fo-figura .f-ax{stroke:var(--campo-borda);stroke-width:1.6}
+.lv .fo-figura .f-c{fill:none;stroke:var(--tinta);stroke-width:2.4}
+.lv .fo-figura .f-r{stroke:var(--tinta);stroke-width:2.4;stroke-linecap:round}
+.lv .fo-figura .f-pj{stroke:var(--lapis);stroke-width:1.5;stroke-dasharray:4 5}
+.lv .fo-figura .f-cos{stroke:var(--lv-cos);stroke-width:6;stroke-linecap:round}
+.lv .fo-figura .f-sen{stroke:var(--lv-sen);stroke-width:6;stroke-linecap:round}
+.lv .fo-figura .f-tri{fill:color-mix(in srgb,var(--lv-p) 11%,var(--folha))}
+.lv .fo-figura .f-arco{fill:none;stroke:var(--lv-p);stroke-width:3;stroke-linecap:round}
+.lv .fo-figura .f-arco.f-g{stroke-width:7}
+.lv .fo-figura .f-seta{fill:var(--lv-p)}
+.lv .fo-figura .f-P{fill:var(--lv-p)}
+.lv .fo-figura .f-A{fill:var(--tinta)}
+.lv .fo-figura .f-esp{fill:var(--folha);stroke:var(--lapis);stroke-width:2.4}
+.lv .fo-figura .f-t{font:600 18px var(--fonte);fill:var(--tinta);paint-order:stroke;stroke:var(--folha);stroke-width:7px;stroke-linejoin:round}
+.lv .fo-figura .f-t.t-m{font:700 21px var(--titulo)}
+.lv .fo-figura .f-t.t-cos{fill:var(--lv-cos)}
+.lv .fo-figura .f-t.t-sen{fill:var(--lv-sen)}
+.lv .fo-figura .f-t.t-p{fill:var(--lv-p)}
+.lv .fo-figura .f-t.t-l{fill:var(--lapis)}
+.lv .fo-figura .f-t.t-semh{stroke:none}
+/* área terracota clara, linhas grossas sem preenchimento e ponta do eixo (figuras dos tópicos) */
+.lv .fo-figura .f-tc{fill:color-mix(in srgb,var(--lv-cos) 16%,var(--folha))}
+.lv .fo-figura .f-setax{fill:var(--campo-borda)}
+.lv .fo-figura .f-q{fill:color-mix(in srgb,var(--lv-p) 8%,transparent)}
+.lv .fo-figura .f-b1{fill:var(--lv-p)}
+.lv .fo-figura .f-b2{fill:var(--lv-cos)}
+.lv .fo-figura .f-b0{fill:var(--folha);stroke:var(--lv-caixa)}
+
+/* expoente, índice, matriz, determinante e número binomial */
+.lv .fo-mesa sup,.lv .fo-mesa sub{font-size:.62em;line-height:0;position:relative;vertical-align:baseline;margin-left:.04em}
+.lv .fo-mesa sup{top:-.56em}
+.lv .fo-mesa sub{top:.22em}
+.lv .fo-mz{display:inline-grid;grid-template-columns:repeat(var(--n),auto);gap:0 .5em;vertical-align:middle;position:relative;top:-.06em;padding:0 .34em;margin:0 .1em;font-size:.86em;line-height:1.08;text-align:center}
+.lv .fo-mz>i{font-style:normal}
+.lv .fo-mz::before,.lv .fo-mz::after{content:"";position:absolute;top:0;bottom:0;width:.2em;border:0 solid currentColor}
+.lv .fo-mz::before{left:0;border-left-width:1.8px}
+.lv .fo-mz::after{right:0;border-right-width:1.8px}
+.lv .fo-mz-m::before,.lv .fo-mz-m::after{border-top-width:1.8px;border-bottom-width:1.8px}
+.lv .fo-mz-b::before{border-radius:60% 0 0 60% / 50% 0 0 50%;width:.3em}
+.lv .fo-mz-b::after{border-radius:0 60% 60% 0 / 0 50% 50% 0;width:.3em}
+.lv .fo-mesa .mao-g{height:1em;margin:-.22em 0 -.14em;vertical-align:-.02em}
+/* o marca-texto do aluno e as palavras da busca */
+.lv .fo-mesa mark{color:inherit;background:var(--lv-marca);border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lv .fo-mesa mark.lv-mt{cursor:pointer}
+.lv .fo-mesa .lv-mt:not(mark){background:var(--lv-marca);border-radius:3px;cursor:pointer}
+/* o ponto P que o aluno arrasta */
+.lv .fo-figura svg.fo-gira{cursor:grab;touch-action:none}
+.lv .fo-figura svg.fo-gira:active{cursor:grabbing}
+.lv .fo-figura .f-alvo{fill:transparent}
+.lv .fo-figura .f-alvo:focus-visible{outline:0;stroke:var(--tinta);stroke-width:2}
+.lv .fo-bt-2 svg{width:12px;height:12px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* a folha nova encaixa com um movimento curto */
+@keyframes fo-entra{from{opacity:.25;transform:translateX(9px)}to{opacity:1;transform:none}}
+.lv .fo-troca .fo-folha>*{animation:fo-entra .26s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.lv .fo-troca .fo-folha>*{animation:none}}
+
+/* ---------- Confira: cada pergunta no desenho do exemplo; as alternativas em duas colunas; embaixo, o lugar do porquê ---------- */
+.lv .fo-perg+.fo-perg{margin-top:30px}
+.lv .fo-esq .fo-perg:first-of-type{margin-top:-5px}
+.lv .fo-alts{overflow:hidden}
+.lv .fo-grade{display:grid;grid-template-columns:1fr 1fr;margin:0 -14px}
+.lv .fo-grade>button{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:center;height:60px;padding:0 14px;border:0;background:none;text-align:left;box-shadow:inset 0 1px 0 var(--linha)}
+.lv .fo-grade>button:nth-child(even){border-left:1px solid var(--linha)}
+.lv .fo-grade>button:hover:not(:disabled){background:color-mix(in srgb,var(--lv-p) 7%,var(--folha))}
+.lv .fo-grade>button:focus-visible{outline-offset:-4px;border-radius:10px}
+.lv .fo-grade>button:disabled{cursor:default}
+.lv .fo-grade>button>i{font:800 16px/28px var(--titulo);width:28px;height:28px;border-radius:14px;text-align:center;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha));color:var(--lv-p)}
+.lv .fo-grade>.fo-e-certa{background:color-mix(in srgb,var(--certo) 12%,var(--folha))}
+.lv .fo-grade>.fo-e-certa>i{background:var(--certo);color:var(--folha)}
+.lv .fo-grade>.fo-e-errada{background:color-mix(in srgb,var(--errado) 10%,var(--folha))}
+.lv .fo-grade>.fo-e-errada>i{background:var(--errado);color:var(--folha)}
+.lv .fo-grade>.fo-e-outra .fo-conta{color:var(--lapis)}
+.lv .fo-folha p.fo-pq{min-height:90px}
+.lv .fo-pq .fo-c-certo{color:var(--certo)}
+.lv .fo-pq .fo-c-errado{color:var(--errado)}
+.lv .fo-pq .fo-lk{border:0;background:none;padding:0;font-weight:600;white-space:nowrap}
+
+/* ---------- Folha de véspera: o número e o nome da parada numa linha, a regra na de baixo ---------- */
+.lv .fo-vesp{list-style:none;margin:0;padding:0}
+.lv .fo-vesp a{display:grid;grid-template-columns:34px 1fr;align-items:center;height:30px;text-decoration:none;font-size:18px;color:var(--lapis)}
+.lv .fo-vesp a:hover span{text-decoration:underline;text-underline-offset:4px}
+.lv .fo-vesp a>i{font:700 14px/22px var(--titulo);width:22px;height:22px;border-radius:11px;text-align:center;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha));color:var(--lv-p)}
+.lv .fo-vesp li>:not(a){margin-left:34px}
+.lv .fo-vt{font:700 21px/30px var(--titulo);letter-spacing:-.016em;color:var(--tinta)}
+.lv .fo-vc{display:flex;align-items:baseline;gap:16px;height:30px}
+.lv .fo-vl{font-size:18px;color:var(--lapis)}
+.lv .fo-vesp .fo-conta{font-size:31px;font-weight:700}
+.lv .fo-vesp.fo-solto li+li{margin-top:30px}
+.lv .fo-vesp .fo-tab{margin:-5px 0 5px 34px}
+.lv .fo-grupo a:hover span{text-decoration:underline;text-underline-offset:4px}
+.lv .fo-vm{font-size:18px;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* a lista da véspera, no topo */
+.lv .fo-mini{position:static;font-size:16px;line-height:24px;grid-column:1;min-width:0;overflow:hidden}
+.lv .fo-mini .fo-conta{font-size:23px;line-height:30px}
+.lv .fo-mini .fo-vt{font-size:16.5px;line-height:23px}
+.lv .fo-mini .fo-tab{margin:4px 0 0;overflow:hidden}
+.lv .fo-mini table{border-collapse:separate;border-spacing:0;width:100%}
+.lv .fo-mini th,.lv .fo-mini td{padding:3px 6px;text-align:left;font-weight:500;border-top:1px solid var(--linha);font-size:15px;line-height:20px}
+.lv .fo-mini td{font:600 19px/24px var(--lv-mao);color:var(--cad-tinta)}
+.lv .fo-mini .fo-txt td{font:500 15px/20px var(--fonte);color:var(--tinta)}
+.lv .fo-mini tr:first-child>*{border-top:0}

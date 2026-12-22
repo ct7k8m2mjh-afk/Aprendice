@@ -1,9 +1,10 @@
 import { createContext, useContext, useEffect, type MutableRefObject } from 'react';
 import type { MateriaId } from '../../dados/tipos';
-import type { Licao, PassoParada, Spread, VistaLicao } from '../../logica/revisaoLivro';
-import type { Ferr } from './fichario/pecas';
+import { textoFolha } from '../../logica/folha';
+import type { Licao, Spread, VistaLicao } from '../../logica/revisaoLivro';
+import type { Aba } from './folha/Caderno';
 
-/** nomes de classe da revisão em livro: todos levam o prefixo lv- (estilo/livro.css e estilo/fichario.css) */
+/** nomes de classe da revisão em livro: todos levam o prefixo lv- (estilo/livro.css); os das folhas, fo- (estilo/folha.css) */
 export function k(...nomes: (string | false | null | undefined)[]): string {
   return nomes.filter(Boolean).map((n) => (n as string).split(' ').filter(Boolean).map((x) => 'lv-' + x).join(' ')).join(' ');
 }
@@ -17,54 +18,50 @@ export const IcoSep = () => <svg className="lv-sep" viewBox="0 0 8 14" aria-hidd
 
 /** O que a folha aberta sabe fazer com o teclado (a moldura do livro chama). */
 export interface Ganchos {
-  /** → (1) e ← (-1): um passo dentro da folha; false = não há passo */
+  /** → (1) e ← (-1): a página de depois ou a de antes; false = não há */
   avanca?: (d: 1 | -1) => boolean;
   enter?: () => void;
   /** outras teclas (A a D no Confira; M com um trecho selecionado); true = usou a tecla */
   tecla?: (e: KeyboardEvent) => boolean;
 }
 
-/** Como abrir uma página dupla: já num passo, com a seção inteira (e a folha dela), ou no passo onde a busca achou a palavra. */
-export interface OpcAbre { passo?: number; tudo?: boolean; folha?: string; onde?: PassoParada; marca?: string[] }
+/** "Levar para a véspera": as regras que o aluno escolheu para a última leitura */
+export interface Ferr { vesp: ReadonlySet<string>; levar: (chave: string) => void }
 
 export interface LivroCtx {
   m: MateriaId;
-  /** nome da matéria no cabeçalho da folha */
-  materia: string;
   /** tom da área do capítulo nas abas (1 a 6) */
   area: number;
   licao: Licao;
   spreads: Spread[];
   vista: VistaLicao;
-  /** caminho da dúvida ("Errei uma questão"): posição da parada onde ela se resolve */
-  rota: number | null;
-  /** parada a reler (veio do Confira): id */
-  reler: string | null;
-  defineRota: (r: number | null) => void;
-  defineReler: (id: string | null) => void;
-  ir: (spread: string, opc?: OpcAbre) => void;
+  ir: (spread: string) => void;
+  /** endereço da parada na posição `i` (a contar do zero) */
+  rotaParada: (i: number) => string;
   abreDuvida: () => void;
-  /** R9: o aluno chegou ao fim da parada (nada se pergunta) */
+  /** R9: o aluno seguiu adiante (nada se pergunta) */
   marcaLida: (bloco: string) => void;
   responde: (i: number, j: number) => void;
   refaz: () => void;
   /** marca-texto do aluno: passa no trecho [s, e) do parágrafo `pi` (texto corrido em `par`) ou apaga a marca `n` */
   marcaTexto: (bloco: string, pi: number, par: string, s: number, e: number) => void;
   apagaMarca: (bloco: string, pi: number, n: number) => void;
-  /** o passo onde o aluno está na parada (a contar do zero): fica guardado para ela reabrir ali */
-  guardaPasso: (bloco: string, p: number) => void;
-  passoDe: (bloco: string) => number;
-  /** o palpite que o aluno escreveu na pergunta da parada */
-  guardaPalpite: (bloco: string, texto: string) => void;
   /** balão do marca-texto, junto do trecho selecionado ou da marca clicada */
   mostraPop: (p: PopMarca | null | ((atual: PopMarca | null) => PopMarca | null)) => void;
   /** texto para o leitor de tela (região viva) */
   fala: (t: string) => void;
-  /** as fichas da véspera e os tópicos de antes */
   ferr: Ferr;
   /** endereço de outro tópico do livro (null se ele não existe) */
   rotaTopico: (id: string) => string | null;
   ganchos: MutableRefObject<Ganchos | null>;
+}
+
+/** as abas de uma lição: mapa, uma por parada, Confira e Véspera */
+export function abasDaLicao(Lv: LivroCtx, atual: string): Aba[] {
+  return Lv.spreads.map((sp, j) => ({
+    rot: sp.aba, dica: sp.bloco ? textoFolha(sp.titulo) : undefined, txt: !sp.bloco, atual: sp.id === atual, lida: !!sp.bloco && !!Lv.vista.lida[sp.bloco.id],
+    sepAntes: j === 1 || j === Lv.spreads.length - 2, ir: () => Lv.ir(sp.id),
+  }));
 }
 
 /** Balão do marca-texto: onde aparece (meio do trecho, em cima), o que diz e o que faz. */
