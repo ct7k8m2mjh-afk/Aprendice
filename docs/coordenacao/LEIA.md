@@ -100,7 +100,8 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
 - O teste do motor da resolução animada em todas as resoluções roda em 4 partes (`motorContaTodas1..4.test.ts`).
 - **Página de aprovação:** a resposta do dono pode trazer imagem (dono, 22/12/2026: "quero poder ficar imagem aqui"). O documento em
   `respostas` traz `imgs` com os ids; para ver, ler o artefato com `path` igual ao id. Pode vir só imagem, sem texto. Ao republicar,
-  não passar `capabilities` (a página declara `db` e `assets`).
+  não passar `capabilities` (a página declara `db` e `assets`). Ela mostra só as 3 últimas da lista: **no máximo 3 propostas sem
+  resposta ao mesmo tempo** (com 4, a mais antiga some para o dono). Página cheia: espere uma resposta ou combine com a coordenação.
 
 ## 5. Publicar (passo a passo da coordenação)
 
