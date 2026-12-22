@@ -19,3 +19,5 @@ A leitura do topo inteiro deixava escapar cabeçalho em branco sobre cor (Famema
 3. Conferir as faixas que serão cortadas (nenhuma linha do enunciado) e juntar: `python3 app/scripts/numero-print/cabecalho.py app <mapa> --junta <mapa> parte0.json parte1.json …`.
 
 Resultado: 20.117 prints no mapa (11.595 cortes e 8.522 tampas); tarjas vazias caíram de 1.366 para 109. Conferidas a olho as 4.865 faixas novas. Continuam aparecendo, por não serem o número da questão no topo: instrução ("responda às questões 29 e 30"), número no meio de print de texto compartilhado e a UERJ.
+
+Traço que sobrava (22/12/2026): em 303 prints da Einstein e da UEA o corte parava em cima do traço colorido do cabeçalho, que ficava solto no topo da questão. `python3 app/scripts/numero-print/traco.py app --grava` desce o corte até o branco embaixo dele; rodar depois do passo 3 quando entrar prova nova dessas bancas.
