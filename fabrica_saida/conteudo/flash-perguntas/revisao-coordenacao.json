@@ -317,7 +317,7 @@
   "gravidade": "corrigir",
   "texto_atual": "",
   "porque": "app/scripts/confere_flash.ts não mudou. Rodei nos 559 entregues: lista vazia nas 9 matérias, enquanto a minha varredura acha 42 palavras soltas do essencial e mais 72 palavras soltas das formas aceitas dando \"Você acertou\", além dos casos de qui-d060 e mat-d037.",
-  "o_que_fazer": "Acrescentar ao confere_flash.ts: (1) essencial com no máximo um item; (2) cada palavra do essencial, sozinha, só dá certo se for o verso ou estiver em aceita; (3) aviso para palavra solta de forma aceita que dá certo; (4) fórmula pela metade não dá certo; (5) id repetido ou aposentado. Rodar no lote depois de aplicar os itens 101 a 142. Minha varredura pode servir de base: /tmp/claude-0/s/693918806323/scratchpad/rev-fp/entrega/varre.ts."
+  "o_que_fazer": "Acrescentar ao confere_flash.ts: (1) essencial com no máximo um item; (2) cada palavra do essencial, sozinha, só dá certo se for o verso ou estiver em aceita; (3) aviso para palavra solta de forma aceita que dá certo; (4) fórmula pela metade não dá certo; (5) id repetido ou aposentado. Rodar no lote depois de aplicar os itens 101 a 142. Minha varredura pode servir de base: (rascunho da revisão)"
  },
  {
   "grupo": "codigo-e-cegas",
@@ -487,7 +487,7 @@
   "gravidade": "corrigir",
   "texto_atual": "",
   "porque": "Continua. Com os cartões entregues dão Foi quase: bio-d010 \"cadeia alimentar\", \"ciclo da ureia\", \"ciclo de Calvin\"; fis-d064 \"lei de Coulomb\", \"lei de Ohm\", \"lei de Kepler\"; qui-d037 \"solução\", \"solução saturada\", \"ácido forte\"; mat-d056 \"fórmula de Heron\", \"fórmula de Euler\"; qui-d030 \"lei de Coulomb\"; fis-d017 \"constante de Planck\". A causa são as regras \"a menos\" e \"trocada\" do ehQuase, que tratam palavra genérica (lei, ciclo, cadeia) como palavra principal.",
-  "o_que_fazer": "Em app/src/logica/correcao.ts, criar const GENERICAS = /^(leis?|ciclos?|cadeias?|solucao|solucoes|sistemas?|formulas?|equacao|relacao|relacoes|teorema|principio|constante|velocidade|forca|carta|artigo|politicas?|poder|revolucao|tratado|guerra|meio|acidos?)$/ e, em ehQuase, logo antes da regra \"a menos\", pôr: if (GENERICAS.test(Q[0]) && Q.length >= 2) return false; . Testei numa cópia: os erros acima passam a errado, os quase listados continuam quase, conferência com 0 problemas nas 9 matérias e os 213 testes dos seis arquivos de teste do corretor e dos flashcards passam. No qui-d030, trocar também essencial para [\"Boyle\"] (sem isso \"lei de Coulomb\" segue quase). Cópia testada: /tmp/claude-0/s/693918806323/scratchpad/rev-fp/entrega/correcao_patch.ts."
+  "o_que_fazer": "Em app/src/logica/correcao.ts, criar const GENERICAS = /^(leis?|ciclos?|cadeias?|solucao|solucoes|sistemas?|formulas?|equacao|relacao|relacoes|teorema|principio|constante|velocidade|forca|carta|artigo|politicas?|poder|revolucao|tratado|guerra|meio|acidos?)$/ e, em ehQuase, logo antes da regra \"a menos\", pôr: if (GENERICAS.test(Q[0]) && Q.length >= 2) return false; . Testei numa cópia: os erros acima passam a errado, os quase listados continuam quase, conferência com 0 problemas nas 9 matérias e os 213 testes dos seis arquivos de teste do corretor e dos flashcards passam. No qui-d030, trocar também essencial para [\"Boyle\"] (sem isso \"lei de Coulomb\" segue quase). Cópia testada: (rascunho da revisão)"
  },
  {
   "grupo": "fatos",
@@ -846,7 +846,7 @@
   "gravidade": "sugestao",
   "texto_atual": "",
   "porque": "Fora do pedido, mas é o mesmo defeito: em 72 casos uma palavra solta de uma forma de aceita dá \"Você acertou\". Quase todos são inofensivos (seno, homólogas, bacias, curda). Além dos já tratados (por-d021, por-d035, ing-d013, ing-d015, ing-d018, ing-d036, ing-d051), só dois têm sentido errado: ing-d024 (whether → Se), em que \"não\" dá certo, e ing-d006 (according to → Segundo), em que \"visão\" dá certo. Ambos pouco prováveis.",
-  "o_que_fazer": "ing-d024: acrescentar \"não\" em quase (testado: → quase; \"se\" e \"se ou não\" seguem certos). ing-d006: não se resolve pelos dados; fica para a lógica do corretor. Lista completa em /tmp/claude-0/s/693918806323/scratchpad/rev-fp/entrega/varre.txt."
+  "o_que_fazer": "ing-d024: acrescentar \"não\" em quase (testado: → quase; \"se\" e \"se ou não\" seguem certos). ing-d006: não se resolve pelos dados; fica para a lógica do corretor. Lista completa em revisao-varredura.txt."
  },
  {
   "grupo": "fatos",
