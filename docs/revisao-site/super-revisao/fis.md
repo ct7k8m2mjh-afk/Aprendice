@@ -76,6 +76,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   explica a leitura da banca.
 
 ## Texto da questão para a coordenação (DADO)
+- DADO P72ec84a0 (UDESC 2024.2, F02.6): no texto da prova, a afirmativa II diz "800/71"; no print é 800/π (a leitura
+  automática trocou π por 71), e os números romanos I, II e III saíram "Il" e "|". O aluno vê o print, que está certo.
 - DADO Pee71c40f (F02.1): no print as letras das alternativas estão trocadas ((A) 72,3; (A) 166,5; (B) 70,2; (D) 70,1); a
   ordem usada no site só é explicada no alerta, que o aluno não vê. A resolução vai dizer, no passo certo, qual
   alternativa é qual.
