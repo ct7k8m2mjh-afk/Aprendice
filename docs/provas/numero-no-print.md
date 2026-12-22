@@ -44,4 +44,25 @@ Resultado da primeira leitura: 23.084 prints no mapa (14.067 cortes e 8.942 tamp
 ## Prints refeitos e sobras nos lados (22/12/2026, 2ª entrega)
 - **Prints partidos ao meio**: 484 questões foram recortadas de novo do PDF oficial (`docs/provas/prints-refeitos.md`). Print refeito muda de tamanho, então a entrada dele no mapa tem de ser recalculada: `ocr.py` → `classifica.py` → `cabecalho.py` → `modelos.py` → `bordas.py` só para esses prints (numa pasta com links para eles), folha com todos e acerto à mão do que sobrar.
 - **Sobras nos lados** (`sobras.py`): o `bordas.py` só via o risco que ocupa quase o print todo. Este acha o risco em pedaços (print montado de duas partes) e as letras da coluna vizinha cortadas na beira, que aparecem no mesmo lugar em 4 prints ou mais da prova: 656 prints.
-- Ficam, por enquanto: a moldura da página em parte da Unitins e da UFRR, os quadros da própria questão (UERJ, UDESC, UNIRG, IME), a faixa creme da PUC-SP, e o número que aparece no meio do print, depois do texto compartilhado.
+- Ficam, por enquanto: a moldura da página em parte da Unitins e da UFRR, os quadros da própria questão (UERJ, UDESC, UNIRG, IME) e a faixa creme da PUC-SP. O número no meio do print foi resolvido na 3ª rodada, abaixo.
+
+## Número no meio do print e emendas (22/12/2026, 3ª rodada)
+Pedido da coordenação geral: 69 prints com risco da coluna vizinha e cerca de 170 com o número depois do texto de apoio. Procurando em todos os prints, eram bem mais: 1.176 com sobra e 5.400 com o número no meio.
+
+1. `python3 app/scripts/numero-print/emendas.py app --acha emendas.json` e `--junta emendas.json`: o que sobrou no meio do print montado de dois pedaços (risco entre as colunas de um lado só, risco deitado do pé da página, letras da coluna vizinha). O rodapé da página ("14 / 27", "Vestibular UEL 2021") e o papel em branco depois do último risco viram corte do pé.
+2. `python3 app/scripts/numero-print/meio.py app --le parte0.jsonl 0/3` (até 2/3 ao mesmo tempo, `OMP_THREAD_LIMIT=1`; cerca de 1 hora; retoma de onde parou), depois `--acha meio.json parte*.jsonl` e `--junta meio.json`: o número depois do texto de apoio. Acha pelo desenho do cabeçalho da própria prova (etiquetas coloridas) e, quando não há etiqueta, pela leitura. O que sai com "duvida" no motivo é número solto no texto ("18 cm", linha 20) ou caso raro: olhar um a um antes de juntar.
+3. `python3 app/scripts/numero-print/materia.py app`: a linha da matéria no topo da CMMG.
+4. `python3 app/scripts/numero-print/moldura.py app --acha moldura.json` e `emendas.py app --junta moldura.json`: o quadro que a folha desenha em volta de cada coluna (UFRR, Unemat, Unitins), o risco de ponta a ponta no meio do print (CMMG, PUCPR) e o fim da folha depois da última linha (risco, vazio, logotipo, título da matéria seguinte). Vale só para as provas listadas no programa; as figuras, tabelas e quadros que chegam perto da beira estão na lista `FICA`, vistos um a um. Prova nova com moldura: pôr na lista, gerar as folhas e olhar antes de juntar.
+5. `bordas.py app --junta` sem partes, para os acertos à mão valerem por último.
+6. `confere_escondido.py` (lê o que some) e `confere_tampas.py` (mede, em meio minuto: palavra do enunciado sob a tampa do número e tinta sob a tampa extra).
+7. **Olhar as folhas com outro par de olhos.** Barra de fração, linha de tabela, base de figura e lado de quadro são riscos retos: nenhum programa distingue do risco da página. A primeira revisão independente achou 70 tampas em cima deles, que os programas deram como certas.
+
+Campo novo do mapa: `x`, lista de tampas brancas `[x0, y0, x1, y1]` em fração do print, além da tampa do número (`m`). O site desenha as duas do mesmo jeito.
+
+Quatro conferências que valem repetir quando entrar prova nova:
+- **Questões irmãs** (mesmo texto de apoio): a parte de cima tem de ser igual até o número. Foi assim que apareceu a UEG 2025-2 nº 13 com metade da foto.
+- **Faixa repetida na emenda**: as linhas logo acima de um branco aparecem de novo logo abaixo dele. Restavam 13: Unitins 2024-2 nº 31 a 40, Fatec 2025-2 nº 56 e 57 e UEG 2025-2 nº 12, refeitas do PDF.
+- **Meia folha vazia**: print em que nenhuma linha de texto passa do meio da largura foi recortado com a coluna vizinha em branco, e o texto aparece com metade do tamanho. Eram 18, refeitos do PDF (Fatec 2020-1, UFSM 2023 e 2026, Unifor 2026-2, Unitins 2025 e 2026-2).
+- **Primeira palavra do enunciado**: a tampa do número ia até a palavra colada nele ("Questão 7. No", "19. A"). Eram 18 (ITA, UFJF, UFAM, UPE, Unitins 2021-1), várias já no ar.
+
+Resultado: 27.742 prints no mapa (14.431 cortes do alto, 14.423 tampas do número, 3.302 cortes do pé e 1.541 prints com tampa extra). Continua aparecendo, de propósito, o número dentro da instrução ("Leia o texto para responder às questões 56 e 57").
