@@ -43,6 +43,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F05.2 | 25 | 197 | 197 | 25 | 15 de 25 (1ª); 2ª: letras certas em todas, 6 de 10 só com a resolução; as 4 restantes tiveram 3ª correção | todas conferem; P43ae5aef, Pc0cd74da e Pf8042133 dependem da leitura do enunciado, dita nos passos |
 | F05.3 | 27 | 206 | 204 | 27 | 14 de 27 (1ª); 2ª: letras certas em todas, 7 de 13 só com a resolução; 4 das 6 restantes tiveram 3ª correção; P55ae323d e P8963dd0f dependem de dado que a prova não dá, dito no passo | todas conferem; P55ae323d (ITA 2025) supõe o segundo carrinho parado; P8963dd0f supõe a bola de basquete muito mais pesada |
 | F05.4 | 6 | 46 | 46 | 6 | 1 de 6 (1ª); 2ª: 5 de 5 só com a resolução | todas conferem |
+| F06.1 | 14 | 114 | 113 | 14 | 5 de 14 (1ª); 2ª: letras certas em todas, 1 de 9 só com a resolução; 7 das 8 restantes tiveram 3ª correção (por que a área igual pede arco maior) | todas conferem |
+| F06.2 | 32 | 280 | 271 | 32 | 14 de 32 (1ª); 2ª: letras certas em todas, 9 de 18 só com a resolução; o resto é constante conhecida, lei geral ou defeito do enunciado, dito no passo | Peeafb65b com defeito no enunciado (oficial B mantida, com aviso) |
 
 ## Para a coordenação
 
@@ -221,5 +223,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F06.1 e F06.2 (2ª rodada do leigo), F06.3, F06.4 e F07.1 (corretor), F07.2 e F07.3 (professor e leigo); tela de F03.6 a F04.5 em andamento
+## CONTINUAR DE: F06.3, F06.4 e F07.1 (corretor), F07.2 e F07.3 (professor e leigo); tela de F03.6 a F04.5 em andamento
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
