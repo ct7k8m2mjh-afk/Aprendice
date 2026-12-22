@@ -589,7 +589,7 @@
   const F_ = window.F, R_ = window.R;
   const V = (n = 1) => '<div class="r-v"></div>'.repeat(n), G = () => '<div class="r-v gap"></div>';
   const K = (h, c = '') => l(s('r-k ' + c, texto(h))), A = (h, c = '') => `<p class="l r-a ${c}">${texto(h)}</p>`;
-  const Mo = (h, c = '') => l(`<span class="mao r-m ${c}">${glifos(h)}</span>`, 'r-ml');
+  const Mo = (h, c = '') => l(`<span class="mao r-m ${c}">${glifos(h.replace(/° /g, '°<i class="r-g"></i> ').replace(/−(?=<span class="fr)/g, '−<i class="r-g"></i>'))}</span>`, 'r-ml');
   // o nome e a conta na mesma linha, a conta sempre na mesma coluna
   const KM = (k, m, c = '') => l(`${s('r-k', k)}<span class="mao r-m ${c}">${glifos(m)}</span>`, 'r-km');
   const T_ = (h, c = '') => V() + l(s('r-t ' + c, h));
