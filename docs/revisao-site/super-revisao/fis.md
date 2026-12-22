@@ -57,6 +57,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F08.3 | 102 | 848 | 840 | 102 | 31 de 102 (1ª); 2ª: letras certas em todas, 57 de 71 só com a resolução; 7 das 14 restantes tiveram 3ª correção, as outras usam valor conhecido ou leitura da banca, dito no passo | todas conferem; P210886d9 com ressalva; Pca5f62a3 (B) conferida; P6d5868c2 e P55d984ca (preliminares, conferem) |
 | F08.4 | 47 | 392 | 389 | 47 | 7 de 47 (1ª); 2ª: 39 de 40 letras certas, 35 só com a resolução; 4 das 5 restantes tiveram 3ª correção; em P215e58ff o leigo marcou B, contra a oficial A (gabarito contestado) | P215e58ff (UFRR 2024 q32) CONTESTADO, o dono decide; as demais conferem; P42642b2d só tem preliminar (C), confere |
 | F08.5 | 49 | 398 | 391 | 49 | 35 de 49 (1ª); 2ª: 13 de 14 letras certas, 6 só com a resolução; 6 das 8 restantes tiveram 3ª correção; em P78bf7103 o leigo marcou A, contra a oficial D (gabarito contestado) | P78bf7103 (Unicamp Indígena 2022 q19) CONTESTADO, o dono decide; P7af99cc3 e P1fe9a918 com ressalva; P707f333f e P9cfdd21a (preliminares, conferem) |
+| F08.6 | 66 | 497 | 490 | 66 | 2 de 66 (1ª); 2ª: letras certas em todas, 58 de 64 só com a resolução; 3 das 6 restantes tiveram 3ª correção; Pa2da1a43 (premissa impossível) e Pc845e935 (constante que a prova não dá) ficam no limite, dito no passo; P03da1d67 usa lei geral explicada no passo | Pa2da1a43 (UNIRG 2022/2 q26) CONTESTADO, o dono decide; as demais conferem; P6b504a3e e P5d71170c (preliminares, conferem) |
 
 ## Para a coordenação
 
@@ -295,5 +296,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F08.6 (corretor), F08.7 (professor e leigo); rebuild, checa.py e tela de F05 em diante
+## CONTINUAR DE: F08.7 (lotes 1-2 corrigidos; 3-4 no corretor), F08.8 (professor e leigo); tela de F05 em diante
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
