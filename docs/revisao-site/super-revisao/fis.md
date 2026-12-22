@@ -85,6 +85,9 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   encostado na borda; P8285e5e2 (Cederj 2020.1 q21) corta o índice "L" da D; Pd37dd3e5 (Santa Casa 2022 q49) traz um
   pedaço do cabeçalho da questão seguinte; P2aace0af (UVA 2026.1 q39) inclui a caixa de rascunho; P15a8a17e (Unitins
   2023/1 q3) emendado com leve desalinhamento; P6fa4dff4 e P47fd047c com restos da margem à esquerda.
+- PRINT, F03.3 (baixa, dá para resolver): P3f4d1d52 (ENEM 2025 q108) com restos da coluna vizinha à esquerda; P1f01dbea (UEG
+  2024/2 q30) com pedaço de desenho no rodapé; Pe0573ef8 (UFU 2025 q19) corte rente à D; P6514169d (UFT 2023/2 q56) com
+  a palavra "frenagem" cortada na figura.
 - PRINT P60369b64 (UFT 2022/2 q55, F03.2): a figura D está cortada embaixo (falta o chão); dá para resolver.
 - PRINT P5a880439 (Fatec 2022/2 q17, F03.1): os quadrinhos estão cortados na metade direita da página; a pergunta é
   justamente sobre o segundo quadrinho (dá para ver o foguete, mas não o título inteiro). Conferir também a q16, que usa
@@ -119,6 +122,13 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   quebra (Pbf755804, passo 4); o X do cabeçalho desce quando há o aviso "Gabarito do Aprendice" (P9b349357, Pbef97dca);
   fração encostada no título do passo (P9b349357, passo 4); fração larga no texto do porquê vai sozinha para outra linha
   (P5a38d1cc, passo 2); a palavra "se" sai na letra à mão no meio de texto comum (P5a38d1cc, passo 1).
+- F02.4–F02.7 (P20517bb8, Pe9716302, Pde134f32, P5d472222, P0de0270a, Ped0dc1fd; 1440 claro e 1280 escuro): sem erro de
+  console, rolagem lateral ou animação travada. De código: fração dentro de fração na linha da resposta certa sai com letra
+  de uns 7 px, ilegível (P0de0270a; média; contornada no texto desta questão); conta larga deixa o "v" sozinho numa
+  linha em 1440 px (P0de0270a, passo 4; baixa); a rolagem automática da folha corta linhas pela metade na borda de cima
+  (Pe9716302 passo 4, Pde134f32 passo 5) e, no quadro final de P20517bb8, a última linha fica cortada embaixo (baixa).
+- Para quem confere tela: depois do `converte.py`, reiniciar o vite; o servidor antigo devolve HTML no lugar dos arquivos
+  novos e a correção aparece como "em revisão".
 
 ## Ferramenta
 - Aluno leigo (22/12), de F03.1 em diante: a demonstração de lei geral (Torricelli, 2ª lei, seno e cosseno) deixa de contar
