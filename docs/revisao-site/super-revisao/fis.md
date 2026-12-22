@@ -48,6 +48,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F06.3 | 22 | 187 | 185 | 22 | 8 de 22 (1ª); 2ª: letras certas em todas, 10 de 14 só com a resolução; 2 das 4 restantes tiveram 3ª correção, as outras usam valor conhecido que a prova não dá, dito no passo | todas conferem; P5ed062ee (ITA 2024) com ressalva; P886c06eb difere 1% da banca |
 | F06.4 | 19 | 161 | 160 | 19 | 8 de 19 (1ª); 2ª: letras certas em todas, 8 de 11 só com a resolução; 2 das 3 restantes tiveram 3ª correção; em Pae731d37 é leitura da banca | P614466eb (Unicentro 2024, D) e Pae731d37 com ressalva, ditas nos passos |
 | F07.1 | 26 | 218 | 215 | 26 | 9 de 26 (1ª, uma letra errada, Pde125d63); 2ª: letras certas em todas, 11 de 17 só com a resolução; 5 das 6 restantes tiveram 3ª correção | todas conferem; P6035f079 (URCA 2023.2, E) com ressalva |
+| F07.3 | 4 | 24 | 24 | 4 | 0 de 4 (1ª); 2ª: 4 de 4 só com a resolução | todas conferem |
 
 ## Para a coordenação
 
@@ -230,5 +231,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F07.2 (professor novo e 2ª rodada do leigo), F07.3 (2ª rodada do leigo), F07.4 (professor e leigo); tela de F03.6 a F04.5 em andamento
+## CONTINUAR DE: F07.2 (2ª rodada do leigo nos lotes 1 e 2), F07.4 (corretor), F07.5 e F08.1 (professor e leigo); tela de F03.6 a F04.5 em andamento
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
