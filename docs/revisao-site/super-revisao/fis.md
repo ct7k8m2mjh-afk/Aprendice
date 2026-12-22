@@ -32,6 +32,18 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 
 ## Para a coordenação
 
+- **PROVA INTEIRA A CONFERIR: URCA 2027.1 (`urca-2027-1`)**: a banca publicou o gabarito definitivo em 13/11/2026 (há questões
+  "NULA" no 1º dia), e o `prova.json` ainda usa o preliminar. Os PDFs não abrem nesta sessão (rede bloqueada):
+  https://cdn.blog.estrategiavestibulares.com.br/vestibulares/wp-content/uploads/2026/11/Gabarito-Oficial-1o-dia.pdf e
+  https://www.urca.br/cev/processo-seletivo-2027-1/. Trocar as letras que mudaram e tirar as anuladas. Em Física, conferir
+  primeiro Pa17874c9 (q3, F03.3): dois professores marcaram C, a letra preliminar, com ressalva (D sairia no limite do
+  escorregamento).
+- **Gabarito com ressalva** Pcf8a74a9 (Unitins 2024 q1, F03.3; oficial B, mantido no definitivo): os dados se contradizem (45°
+  com catetos de 3 m e 4 m); B só sai com 45° e rampa de 5 m. Pela altura, v ≈ 7,7 m/s, fora das alternativas. Dois
+  professores marcaram B só por isso.
+- **Gabarito com ressalva** P00f118ba (UEL 2023 q20, F03.4; oficial C, 20 000 N, mantido no definitivo): C é a tração no elástico
+  (lei de Hooke, leitura da justificativa da banca); a força total sobre o avião é a D. Dois professores, sozinhos,
+  marcaram D. A resolução mantém C e explica a diferença.
 - **Gabarito com ressalva** P6b7b7c37 (UEL 2020 q50, F02.6; oficial C): vale se, na II, "aceleração linear" for a
   tangencial (nula no MCU) e se a IV supuser velocidade linear fixa (a = v²/r). Um professor marcou C com certeza média;
   o outro, sozinho, marcou E. A resolução mantém C e diz as duas leituras. Site da UEL bloqueado nesta sessão.
