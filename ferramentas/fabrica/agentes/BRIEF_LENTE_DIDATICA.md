@@ -18,13 +18,13 @@ Para cada questão, confira e melhore editando o JSON:
 - **`visual`:** a decisão faz sentido? Em Biologia, Química, Matemática e Física, se um visual ajudaria
   muito e não foi pedido, proponha o roteiro. Nas matérias de texto (Português, Geografia, História,
   Inglês, Filosofia e Sociologia) não há resolução animada (dono, 09/11/2026): não proponha visual.
-- **Biologia e Química sem `visual` com `cabe: true` = reprovar.** Matemática: falta de `mov` onde um termo muda de lado, ou fração escrita na linha ("3/5", "3 ÷ 5") em vez de `\frac{}{}` = reprovar. Matemática ou Física sem `quadro` = reprovar.
+- **Biologia e Química sem `visual` com `cabe: true` = reprovar.** Matemática: falta de `mov` onde um termo muda de lado, ou fração em LaTeX (`\frac{}{}`) ou por extenso ("3 sobre 5") em vez de `a/b` = reprovar. Matemática ou Física sem `quadro` = reprovar.
 - **`erradas`:** cada uma precisa dizer o que FALTOU no raciocínio de quem marcou aquela letra — é o bloco "Por que eu errei" da correção.
 - Linguagem de aluno de 17 anos: frases curtas (≤ 30 palavras), voz ativa, sem jargão não explicado; termo técnico em
   `antes.simbolos` na primeira aparição.
 - `antes` ensina o mínimo necessário para resolver, sem resolver.
 - `pista` faz pensar e não entrega a resposta nem a letra.
-- `passos` (3–7): cada um com uma ação clara (`faz`), o dado/conta (`conta`) e o porquê (`porque`); a ordem é a ordem
+- `passos` (3–6): cada um com uma ação clara (`faz`), o dado/conta (`conta`) e o porquê (`porque`); a ordem é a ordem
   natural de resolver; nada de passo inútil.
 - `erradas`: cada letra diz por que NÃO serve, com fato/conta; o aluno que marcou aquela letra entende onde errou.
 - `armadilha` e `essencial` são úteis para revisar depois (um aluno que só lê o essencial lembra a ideia).

@@ -23,8 +23,8 @@ do fato. Se nenhuma fonte permitida confirmar o fato depois de procurar de verda
 
 ## B. Revisão completa (itens da amostra)
 Responda você mesmo antes de ler a resposta. Confira: fato 100% certo; uma só resposta possível (outra resposta certa
-vai para `aceita` ou a pergunta é precisada); conta refeita; `essencial` e `aceita` corretos; `erro_comum` real;
-frente até ~90 caracteres, verso de UMA PALAVRA ou palavra composta, pergunta sem ambiguidade (dono, 16/12/2026), frase de completar até ~120 com uma lacuna; sem emoji; fração "a/b".
+vai para `aceita` ou a pergunta é precisada); conta refeita; `essencial` e `aceita` corretos; `quase` só com resposta aparentada e errada, nunca uma certa (dono, 16/12/2026); `erro_comum` real;
+frente até ~90 caracteres, verso de UMA PALAVRA ou palavra composta, pergunta sem ambiguidade (dono, 16/12/2026), flashcard só de conteúdo teórico, sem conta nem raciocínio lógico para resolver, e nunca fração nem expressão como resposta (dono, 17/12/2026), frase de completar até ~120 com uma lacuna; sem emoji; fração "a/b".
 Erro de fato também em item fora da amostra que você notar ao conferir a fonte: corrija igual.
 
 ## Saída

@@ -44,7 +44,7 @@ Legenda de **Conf.**: `ok` = caderno e gabarito confirmados; `só gab.` / `só c
 | 2023 | Vestibular 2023 (out/2022) | ok | sim |  | [ZIP](https://www.puc-rio.br/vestibular/repositorio/provas/2023/download/Vestibular2023_provasegabaritos_completo-19-10-2022.zip) | [página](https://www.puc-rio.br/vestibular/repositorio/provas/2023/) |
 | 2022 | Vestibular 2022 | ok | sim |  | [ZIP](https://www.puc-rio.br/vestibular/repositorio/provas/2022/download/2022-Provas-e-Gabaritos-VESTIBULAR-2022-v2.zip) | [página](https://www.puc-rio.br/vestibular/repositorio/provas/2022/) |
 | 2021 | Vestibular 2021 | ok | sim |  | [ZIP](https://www.puc-rio.br/vestibular/repositorio/provas/2021/download/GABARITO-VESTIBULAR2021_completo.zip) | [página](https://www.puc-rio.br/vestibular/repositorio/provas/2021/) |
-| 2020 | Vestibular 2020 | ok | sim |  | [ZIP](https://www.puc-rio.br/vestibular/repositorio/provas/2020/download/Vestibular2020_provasegabaritos_completo.zip) | [PDF](https://www.puc-rio.br/vestibular/repositorio/provas/2020) |
+| 2020 | Vestibular 2020 | ok | sim |  | [ZIP](https://www.puc-rio.br/vestibular/repositorio/provas/2020/download/Vestibular2020_provasegabaritos_completo.zip) | [página](https://www.puc-rio.br/vestibular/repositorio/provas/2020) |
 
 - 2027, Vestibular 2027 (11 e 15/10/2026): caderno_url = pacote .zip oficial com todas as provas e gabaritos do ano; gabarito_url = página do ano, com um PDF de prova e um PDF 'com gabarito' por dia/turno/grupo.
 - 2026, Vestibular 2026 (out/2025): caderno_url = pacote .zip oficial com todas as provas e gabaritos do ano; gabarito_url = página do ano, com um PDF de prova e um PDF 'com gabarito' por dia/turno/grupo.
@@ -133,7 +133,7 @@ Legenda de **Conf.**: `ok` = caderno e gabarito confirmados; `só gab.` / `só c
 - **Banca:** Vunesp
 - **Formato:** 1ª fase: 50 questões objetivas de 5 alternativas + 5 analítico-dissertativas + redação
 - **Página oficial:** https://ensino.einstein.br/vestibular
-- **Observação:** Einstein não publica provas no próprio site. Caderno e gabarito oficiais só na Vunesp. Vunesp bloqueia acesso automático (Akamai 403 em vunesp.com.br e documento.vunesp.com.br): baixar à mão na página do concurso. Existem cópias em cursinhos (ex.: Estratégia Vestibulares, Curso Objetivo) - não usadas como fonte.
+- **Observação:** Einstein não publica provas no próprio site. Caderno e gabarito oficiais só na Vunesp. Vunesp bloqueia acesso automático (Akamai 403 em vunesp.com.br e documento.vunesp.com.br): baixar à mão na página do concurso. Existem cópias em cursinhos: a do Estratégia Vestibulares não foi usada; 2024, 2025 e 2026 entraram com caderno e gabarito oficiais da cópia do Curso Objetivo (12/11/2026).
 
 | Ano | Edição | Conf. | Livre | Já no site | Caderno | Gabarito |
 |---|---|---|---|---|---|---|

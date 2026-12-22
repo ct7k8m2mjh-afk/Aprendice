@@ -59,7 +59,7 @@ Gerado em 06/11/2026. Fonte completa (com todos os links): `docs/provas/inventar
   - 2025 · EA CFOAV/CFOINT/CFOINF 2026 (prova em 2025): sem caderno, sem gabarito oficial — não confirmado · baixar à mão
   - 2026 · EA CFOAV/CFOINT/CFOINF 2027 (prova em 2026): sem caderno, sem gabarito oficial — não confirmado · baixar à mão
 
-### Cederj — Consórcio Cederj (Fundação Cecierj — UERJ, UFRJ, UFF, UNIRIO, UFRRJ, UENF, CEFET/RJ, UFRRJ)
+### Cederj — Consórcio Cederj (Fundação Cecierj — UERJ, UFRJ, UFF, UNIRIO, UFRRJ, UENF, CEFET/RJ)
 
 - **Processo:** Vestibular Cederj (semestral, cursos de graduação a distância). **Banca:** Fundação Cecierj / Consórcio Cederj (inscrições via Prova e Comprova).
 - **Formato:** Prova única: 45 questões de múltipla escolha, 4 alternativas (A–D), uma correta — Português/Literatura, Língua Estrangeira (Inglês ou Espanhol), Biologia, Física, Matemática, Química, Geografia e História — + Redação (até 25 linhas). Peso das matérias varia por curso.

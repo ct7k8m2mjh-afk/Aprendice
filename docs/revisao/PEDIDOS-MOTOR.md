@@ -24,8 +24,8 @@ o lado da revisão pronto; quando o motor atender, basta trocar a ligação indi
 ## 2. Índice com letras sem forma Unicode na conta (`f_{cat}`, `v_y`, `f_{roda}`) — ATENDIDO
 - 06/11/2026: o tokenizador aceita `v_{mín}` inteiro e `latexParaMotor` escreve todo índice como `_{…}`; o motor desce o
   índice na mesma letra à mão (logica/notacao.ts). Os exemplos de F02.5 e F02.6 passaram a ir ao motor.
-- **Hoje:** `latexParaMotor` (`app/src/logica/latex.ts`) devolve `null` quando a conta tem índice que não existe em
-  Unicode (c, d, y...). O slide mostra então os passos com `Formula` (fração empilhada, índice em `<sub>`), um passo de
+- **Antes de 06/11/2026 (pedido original):** `latexParaMotor` (`app/src/logica/latex.ts`) devolvia `null` quando a conta tinha índice que não existe em
+  Unicode (c, d, y...). O slide mostrava então os passos com `Formula` (fração empilhada, índice em `<sub>`), um passo de
   cada vez, sem os termos se moverem. Casos em F02: exemplo de F02.5 (`v_y`) e de F02.6 (`f_{cat}`, `f_{roda}`).
 - **Pedido:** o tokenizador do motor aceitar índice escrito como `f_{cat}` (ou `f_cat`) e desenhá-lo em `<sub>`.
 - **Ligar:** em `latexParaMotor`, trocar o `ok.v = false` do índice sem Unicode por `_{...}`.

@@ -7,11 +7,11 @@ Fonte: PV Língua Inglesa L1 (10 capítulos) e L2 (6 capítulos), lidos inteiros
 | Tema | Situação | Slides |
 |---|---|---|
 | I04 Tempos verbais | aprovado (06/11/2026) | 54 |
+| I02 Vocabulário | aprovado (06/11/2026) | 45 |
+| I03 Gramática | aprovado (06/11/2026) | 86 |
+| I01 Leitura e interpretação de textos | aprovado (06/11/2026) | 86 |
 
 Observações para a integração:
 - Linhas do tempo animadas na cor de Inglês são o visual principal dos tempos verbais (roteiro em `visual.movimento`).
 - Exemplos de questão nos slides são novos; se forem ao ar como questão, entram como "Questão Aprendice".
 - `pendencias` traz propostas de conteúdo novo (sem id criado): decisão do dono.
-| I02 Vocabulário | aprovado (06/11/2026) | 45 |
-| I03 Gramática | aprovado (06/11/2026) | 86 |
-| I01 Leitura e interpretação de textos | aprovado (06/11/2026) | 86 |

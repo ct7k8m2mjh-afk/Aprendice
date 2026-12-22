@@ -100,7 +100,7 @@ mencione o gabarito.
 
 ## `caminhos` é o OUTRO jeito de resolver, não o mesmo
 O campo `caminhos` existe para guardar um caminho **diferente** do que está nos `passos` — o segundo
-jeito de chegar à resposta, que o aluno vê. Se a ideia escrita ali é a mesma dos passos com outras
+jeito de chegar à resposta (fica nos dados; a correção mostra só os 4 blocos). Se a ideia escrita ali é a mesma dos passos com outras
 palavras ("eliminação pela afirmativa IV", quando os passos já eliminaram pela IV), o campo não
 serve: ou se escreve um caminho de verdade diferente (teste de substituição, contraprova pelo
 contexto, montar a figura concorrente e ver que não encaixa, partir da alternativa certa e inverter),

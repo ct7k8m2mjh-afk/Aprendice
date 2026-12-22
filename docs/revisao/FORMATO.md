@@ -6,7 +6,7 @@ Uso no site: aba de revisão do tema, ciclo de 5 tempos (`docs/estrategia-revisa
 ## Estrutura (um arquivo por tema, JSON UTF-8)
 ```
 {
- "id": "F02", "nome": "<nome do tema como em conteudos-site.txt>",
+ "id": "F02", "nome": "<nome do tema como em ferramentas/fabrica/agentes/TAXONOMIA.md>",
  "resumo": "3 a 4 frases: a ideia que liga o tema e o que a banca faz com ele",
  "formulas": ["linhas curtas do caderno: fórmula ou regra, com \\frac{}{} para fração"],
  "erro": "o erro que mais derruba neste tema, em 1 a 2 frases",

@@ -36,7 +36,7 @@ O site já pergunta "certeza / acho / chute". Agora isso decide a fila:
 - Quando o aluno marca uma letra, o equívoco dela entra na agenda; na volta, o site traz OUTRA questão real que cobra o mesmo equívoco, e o slide `pegadinha` correspondente (feedback elaborado e transferência: Pan & Rickard 2018; Metcalfe 2017).
 
 ### 5. Escudo TRI (ENEM) e regra por prova
-- Para quem tem o ENEM como alvo: fila "garanta o básico" — os erros em questões fáceis (dificuldade 1–4) vêm primeiro (fase 3: tela Hoje e `logica/hoje.ts`); indicador por conteúdo "básico garantido"; alerta de **incoerência** quando o aluno acerta a difícil e erra a fácil do mesmo conteúdo (coerência pedagógica do Inep: mesmos 5 acertos, 480 × 310 pontos).
+- Para quem tem o ENEM como alvo: fila "garanta o básico" — os erros em questões fáceis (dificuldade 1–4) vêm primeiro (fase 3: tela Hoje e `app/src/logica/hoje.ts`); indicador por conteúdo "básico garantido"; alerta de **incoerência** quando o aluno acerta a difícil e erra a fácil do mesmo conteúdo (coerência pedagógica do Inep: mesmos 5 acertos, 480 × 310 pontos).
 - Nos simulados ENEM: dica de ordem de resolução (fáceis primeiro) e "não deixe em branco".
 - Para vestibulares sem TRI (Fuvest, Unicamp, Unesp, medicinas...): a regra muda conforme o raio-x daquela prova (peso dos temas, discursivas, formato).
 
@@ -46,12 +46,12 @@ O site já pergunta "certeza / acho / chute". Agora isso decide a fila:
 - A lista de gêmeos é feita pelos especialistas da banca de cada matéria, a partir das pegadinhas das revisões.
 
 ### 7. Prioridade = prova-alvo × fraqueza × risco de esquecer
-A tela "Hoje" monta a sessão do dia (15–40 min, o aluno escolhe) ordenando por:
+A tela "Hoje" (aba arquivada pelo dono em 29/11/2026: saiu do menu e do botão da Revisão, e `/hoje` leva ao Início; o código e a regra continuam em `app/src/logica/hoje.ts` — `DESIGN.md`, "Hoje e Escudo TRI") monta a sessão do dia (15–40 min, o aluno escolhe) ordenando por:
 `peso do conteúdo nas provas-alvo do aluno (raio-x)` × `fraqueza (erros, certeza errada, nível travado)` × `risco de esquecer até a prova (pilar 2)`.
 O treino imita o formato da prova-alvo (Yang 2021: o efeito cresce quando o treino se parece com a prova).
 
 ### 8. Painel de domínio real
-Nada de "% assistido" ou "cartões vistos". Por conteúdo: **domínio comprovado** (acertos espaçados em questões diferentes), **nível onde trava** (1–10), **previsão para o dia da prova** e **calibração**. Mostra também o "básico garantido" do pilar 5.
+Nada de "% assistido" ou "cartões vistos". Por conteúdo: **domínio comprovado** (acertos espaçados em questões diferentes), **nível onde trava** (básico, intermediário ou avançado), **previsão para o dia da prova** e **calibração**. Mostra também o "básico garantido" do pilar 5.
 
 ### 9. Resolução que esmaece com o domínio
 A resolução animada (um único motor) ganha 3 modos que avançam sozinhos: **assistir** → **completar o passo que falta** (o motor esconde um passo e o aluno escolhe/escreve) → **resolver sozinho** (só confere). O aluno que já domina pula a animação (exemplos resolvidos e esmaecimento: Renkl & Atkinson 2003; reversão de especialização: Kalyuga 2003).
@@ -75,4 +75,4 @@ A resolução animada (um único motor) ganha 3 modos que avançam sozinhos: **a
 4. **Equívocos e gêmeos** (pilares 4 e 6), à medida que a fábrica marca os distratores e a banca fecha as listas.
 5. **Esmaecimento, modo véspera, hábito e tutor** (pilares 9 e 10).
 
-Cada fase segue o padrão do CLAUDE.md: sistema de design do protótipo, 390/768/1280/1440 claro e escuro, agente separado revisando, testes, publicar.
+Cada fase segue o padrão do CLAUDE.md: sistema de design do protótipo, 1280/1440 claro e escuro (390/768 voltam quando o dono retomar o celular — regra "Só computador, por enquanto", 13/12/2026), agente separado revisando, testes, publicar.
