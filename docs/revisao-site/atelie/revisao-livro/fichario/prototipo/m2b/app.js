@@ -176,7 +176,9 @@
   })();
   // par de coordenadas, como (−1, 0) ou (cos θ, sen θ), também não se parte
   const semQuebraPar = (h) => String(h).replace(/\([^()<>]{1,16}, [^()<>]{1,16}\)(?![^<]*>)/g, (m) => `<span class="nw">${m}</span>`);
-  const texto = (h) => sinais(semQuebraPar(XP(String(h))));
+  // rodada 6: o número de um passo no meio do parágrafo ("1)") não fica sozinho no fim da linha: vai junto da primeira palavra
+  const numPasso = (h) => String(h).replace(/<b>\d\)<\/b> [^\s<]+/g, (m) => `<span class="nw">${m}</span>`);
+  const texto = (h) => sinais(semQuebraPar(XP(numPasso(h))));
   const mao = (h) => `<span class="mao">${glifos(h)}</span>`;
   // a conta do exemplo à mão em pedaços, um por igualdade (como no site: "a = b = c" vira "a", "= b", "= c"), para o risco achar
   // o número dentro do pedaço certo

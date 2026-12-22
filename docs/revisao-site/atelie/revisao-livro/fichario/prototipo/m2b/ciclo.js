@@ -270,7 +270,7 @@
         const pos = (j, d0, livre) => { let d = d0; if (!livre && j === 0 && d > 0 && x - C < 46) d = -1; if (!livre && j === 0 && d < 0 && C - x < 12) d = -1;
           const yb = Y(j), fora = C + d * (meia(yb) + 8); let xr = x + d * 13; xr = d > 0 ? Math.max(xr, fora) : Math.min(xr, fora);
           return { j, d, xr, dist: Math.hypot(xr + d * 5 - x, yb - 6 - y) }; };
-        const bate = (p) => { const bx = cxFixa(p.xr, p.j, wTx.P, p.d > 0 ? 'start' : 'end'); return fixos.some((fx) => fx.e.style.display !== 'none' && (!fx.g || fx.g.style.display !== 'none') && sobrepoe(bx, fx.bx, 2)) || (f.not && chamas.some((sg) => segCruza(bx, sg, 2))); };
+        const bate = (p) => { const bx = cxFixa(p.xr, p.j, wTx.P, p.d > 0 ? 'start' : 'end'); return fixos.some((fx) => fx.e.style.display !== 'none' && (!fx.g || fx.g.style.display !== 'none') && sobrepoe(bx, fx.bx, 2)) || (f.not && (chamas.some((sg) => segCruza(bx, sg, 2)) || (p.j === 0 && p.d > 0 && bx.x0 < C + 18 + wTx.sen + 24))); };
         let melhor = null;
         for (let j = j0 - 2; j <= j0 + 2; j++) {
           if (j < 0 || j > 2 * n) continue; const d0 = c >= 0 ? 1 : -1;
@@ -280,6 +280,13 @@
           // mais longe e deixa lugar)
           for (const p of j === 0 && f.not ? [pos(j, d0), pos(j, d0, true)] : [pos(j, d0)]) { if (bate(p)) continue; if (!melhor || p.dist < melhor.dist - .01) melhor = p; }
         }
+        // rodada 6: nos notáveis, o "P" pede 24px do "sen" na linha de cima (lia-se "sen P"). Sem lugar do lado de fora, ele fica
+        // dentro do círculo, abaixo do ponto e à direita do tracejado, sem encostar em nenhum traço
+        if (!melhor && f.not && c > 0 && s > 0) {
+          const trs = [[C, CY, x, y], [x, CY, x, y], [x, y, C, y], [C, CY, C + R, CY], [C, CY, C, CY - R]];
+          for (let j = Math.ceil((y - BASE) / PA); j < n; j++) for (const dx of [8, 11, 14]) { const p = { j, d: 1, xr: x + dx }, bx = cxFixa(p.xr, j, wTx.P, 'start');
+            if (dMax(bx) > R - 4 || Math.hypot(Math.max(bx.x0 - x, 0, x - bx.x1), Math.max(bx.y0 - y, 0, y - bx.y1)) < rP + 2 || trs.some((t) => segCruza(bx, t, 3))) continue;
+            p.dist = Math.hypot(p.xr + 5 - x, Y(j) - 6 - y); if (!melhor || p.dist < melhor.dist - .01) melhor = p; } }
         if (!melhor) melhor = pos(Math.max(0, Math.min(2 * n, j0 === n ? (cima ? n - 1 : n + 1) : j0)), c >= 0 ? 1 : -1);
         rotP.setAttribute('x', melhor.xr); rotP.setAttribute('y', Y(melhor.j)); rotP.setAttribute('text-anchor', melhor.d > 0 ? 'start' : 'end'); rotP.style.display = '';
         cena0.caixas.push(cxFixa(melhor.xr, melhor.j, wTx.P, melhor.d > 0 ? 'start' : 'end')); }

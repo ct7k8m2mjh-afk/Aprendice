@@ -658,3 +658,12 @@ Em relação à rodada 4, o texto final das paradas 2 e 5 ficou maior em 1280. P
   - `tmp/rot5.cjs`, `tmp/recorte.cjs`, `tmp/dbg5.cjs` e `tmp/b8.cjs`;
   - `tmp/ed5*.py`;
   - `tmp/testes-r5.js`.
+
+# Rodada 6 (22/12/2026): revisão 5 e texto da 5.ª rodada do teste
+
+- **M1 da revisão 5:** na leitura ao lado da figura, a folga de 12px passou do "cos" para o "sen", que agora vem primeiro ("√3/2" encostava em "cos").
+- **M2 da revisão 5:** nos notáveis (parada 7), o "P" pede 24px do "sen" na linha de cima. Sem lugar do lado de fora, ele fica dentro do círculo, abaixo do ponto e à direita do tracejado (lia-se "sen P").
+- **B2 da revisão 5:** o número do passo no meio do parágrafo ("1)", "2)", "3)") vai junto da primeira palavra.
+- **Texto:** paradas 2, 4, 5, 7, 8 e 9, conforme o teste de entendimento (4.ª e 5.ª rodadas). Na parada 9 nada é riscado no exemplo.
+- **Ficaram:** B1, B3, B4, B5 e B6 da revisão 5 (`revisor/AJUSTE-RELATORIO-5.md`).
+- **Conferência:** vazio e corte nas três janelas, claro e escuro: máximo de 5 pautas, nenhuma folha rola. Pauta 0,00 px. Arrasto do P: 11 520 posições, 0 problemas.
