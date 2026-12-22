@@ -1008,39 +1008,39 @@
    "pista": "Antes de olhar as alternativas, calcule o maior rendimento que a 2ª lei permite entre 300 K e 1000 K.",
    "passos": [
     {
-     "faz": "Anote as temperaturas das fontes",
-     "conta": "T fria: 300 K | T quente: 1000 K | η afirmado: 80%",
-     "porque": "As temperaturas já estão em kelvin, que é a escala exigida na fórmula de Carnot; não há conversão a fazer.",
+     "faz": "Anote os dados",
+     "conta": "T_f = 300 K | T_q = 1000 K | rendimento afirmado: 80%",
+     "porque": "T_f é a fonte fria e T_q, a quente. Já estão em kelvin, a escala que a fórmula pede.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule o rendimento de Carnot",
-     "conta": "η máx = 1 − 300/1000 → η máx = 1 − 0,3 → η máx = 0,7 = 70%",
-     "porque": "A máquina de Carnot é a mais eficiente possível entre essas duas fontes; o rendimento dela é o teto para qualquer máquina real.",
+     "faz": "Escreva o maior rendimento possível",
+     "conta": "η = 1 − Q_f/Q_q → η = 1 − T_f/T_q",
+     "porque": "Rendimento (η) é a parte do calor recebido (Q_q) que não é rejeitada (Q_f). A máquina de Carnot é a melhor possível entre duas fontes, e nela Q_f/Q_q é igual a T_f/T_q.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o teto",
+     "conta": "η = 1 − 300/1000 → η = 1 − 0,3 → η = 0,7",
+     "porque": "Nenhuma máquina entre essas fontes passa de 70%.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com o valor afirmado",
-     "conta": "80% > 70% → impossível",
-     "porque": "Um rendimento acima do de Carnot contraria a 2ª lei da termodinâmica; por isso a afirmação do inventor não pode ser verdadeira.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "impossível, teto de 70% → alternativa A",
-     "porque": "Só a alternativa A diz que é impossível e dá o teto correto de 70%.",
+     "faz": "Compare com o que o inventor diz",
+     "conta": "80% > 70%: impossível",
+     "porque": "Pela 2ª lei, nada supera o rendimento de Carnot. Alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — É impossível, pois o rendimento máximo para essas temperaturas é de 70%.",
    "checagem": "Pense no calor: a cada 1000 J tirados da fonte quente, Carnot rejeita no mínimo 1000 × 300/1000 = 300 J para a fonte fria, sobrando no máximo 700 J de trabalho. Para render 80%, a máquina teria de rejeitar só 200 J, menos que o mínimo.",
    "erradas": {
-    "B": "Não confere: 1 − 300/1000 = 0,70, não 0,85; com o teto real de 70%, os 80% são impossíveis.",
-    "C": "Não confere: 95% exigiria T fria/T quente = 0,05, ou seja, fonte fria a 50 K. Com 300 K, o teto é 70%.",
-    "D": "Não confere: 81% não sai de 1 − 300/1000 = 0,70. Com o teto correto, 80% fica acima do permitido.",
-    "E": "Rendimento de 100% significaria transformar todo o calor em trabalho, sem rejeitar nada à fonte fria: é exatamente o que a 2ª lei proíbe."
+    "B": "Quem marca B aceita os 80% como possíveis e escolhe um teto acima deles, sem calcular. O teto é 1 − 300/1000 = 70%, não 85%.",
+    "C": "Quem marca C aceita os 80% e escolhe um teto folgado, sem calcular. Para o teto ser 95%, a fonte fria teria de estar a 50 K; a 300 K, ele é 70%.",
+    "D": "Quem marca D acha que os 80% cabem por pouco, num teto de 81%. A conta não dá isso: 1 − 300/1000 = 70%.",
+    "E": "Quem marca E pensa que o limite de toda máquina é 100%. A 2ª lei proíbe transformar todo o calor em trabalho; com essas fontes, o limite é 70%."
    },
-   "armadilha": "Achar que 80% é um rendimento 'razoável' sem calcular o teto de Carnot, que aqui é só 70%.",
+   "armadilha": "Achar que qualquer rendimento abaixo de 100% é possível e marcar E. O teto não é 100%: é o de Carnot, aqui 70%.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar se uma máquina entre 300 K e 1000 K pode ter rendimento de 80%.",
@@ -1056,20 +1056,16 @@
   ],
   "quadro": [
    {
-    "linha": "η máx = 1 − T fria/T quente",
-    "nota": "teto de Carnot, em kelvin"
+    "linha": "η = 1 − T_f/T_q",
+    "nota": "teto de Carnot"
    },
    {
-    "linha": "η máx = 1 − 300/1000",
-    "nota": "substitui as temperaturas"
+    "linha": "η = 0,7",
+    "nota": "70%"
    },
    {
-    "linha": "η máx = 1 − 0,3 = 0,7 = 70%",
-    "nota": "faz a divisão e a subtração"
-   },
-   {
-    "linha": "80% > 70% → impossível",
-    "nota": "compara com o valor do inventor"
+    "linha": "80% > 70%: impossível",
+    "nota": "compara"
    }
   ],
   "visual": null,
@@ -1082,7 +1078,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P203d9b91": {
   "n": "10",

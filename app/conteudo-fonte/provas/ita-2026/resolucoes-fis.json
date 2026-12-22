@@ -315,45 +315,51 @@
    "pista": "Antes de multiplicar 1 000 W pelas horas, pergunte quanto de energia elétrica o refrigerador mais eficiente possível gasta para retirar esse calor.",
    "passos": [
     {
-     "faz": "Some o calor gerado pelas pessoas",
-     "conta": "10 funcionários × 100 W = 1 000 W",
-     "porque": "É esse calor por segundo que o aparelho tem de retirar; ele age apenas sobre o calor das pessoas.",
+     "faz": "Some o calor das pessoas",
+     "conta": "Q_f por segundo = 10 × 100 → Q_f por segundo = 1 000 W",
+     "porque": "São 10 funcionários com 100 W cada. É o calor que o aparelho tira da sala a cada segundo (W é joule por segundo).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a eficiência de Carnot em kelvin",
-     "conta": "Tf = 17 + 273 = 290 K | Tq = 37 + 273 = 310 K → e = 290/(310 − 290) = 290/20 = 14,5",
-     "porque": "Máxima eficiência é a do ciclo de Carnot, que só depende das temperaturas absolutas das duas fontes.",
+     "faz": "Escreva a eficiência em letras",
+     "conta": "e = Q_f/W → e = Q_f/(Q_q − Q_f) → e = T_f/(T_q − T_f)",
+     "porque": "Eficiência (e) é o calor retirado da sala (Q_f) por joule de trabalho elétrico (W). O calor jogado fora (Q_q) é Q_f + W, então W = Q_q − Q_f. Na eficiência máxima, a de Carnot, os calores são proporcionais às temperaturas em kelvin.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a eficiência",
+     "conta": "T_f = 17 + 273 → T_f = 290 K | T_q = 37 + 273 → T_q = 310 K | e = 290/(310 − 290) → e = 290/20 → e = 14,5",
+     "porque": "T_f é a sala e T_q, o lado de fora. Cada joule elétrico retira 14,5 J de calor.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a potência elétrica do aparelho",
-     "conta": "P = (1 000 W)/14,5 → P ≈ 69 W",
-     "porque": "Cada joule de energia elétrica retira 14,5 J de calor, então a potência elétrica é o calor por segundo dividido por 14,5.",
+     "faz": "Ache a potência elétrica",
+     "conta": "P = (Q_f por segundo)/e → P = 1 000/14,5 → P ≈ 69 W",
+     "porque": "Se cada joule elétrico retira 14,5 J de calor, para retirar 1 000 J por segundo bastam 1 000/14,5 joules elétricos. Em kW: 69/1 000 = 0,069.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule as horas e a energia",
-     "conta": "Δt = 8 h × 5 dias × 4 semanas = 160 h → E = 0,069 kW × 160 h ≈ 11,0 kWh",
-     "porque": "O escritório funciona só de segunda a sexta, 8 horas por dia; a potência vai em kW para a energia sair em kWh.",
+     "faz": "Conte as horas",
+     "conta": "Δt = 8 × 5 × 4 → Δt = 160 h",
+     "porque": "8 horas por dia, 5 dias por semana (segunda a sexta), 4 semanas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Multiplique pela tarifa",
-     "conta": "11,0 kWh × R$ 0,91 ≈ R$ 10,04",
-     "porque": "O kWh cancela com o 'por kWh' da tarifa e sobra o valor em reais, cerca de R$ 10.",
+     "faz": "Ache a energia e o custo",
+     "conta": "E = P × Δt → E = 0,069 × 160 → E ≈ 11 kWh | custo = 11 × 0,91 → custo ≈ R$ 10",
+     "porque": "Potência em kW vezes horas dá kWh, a unidade da tarifa de R$ 0,91. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — cerca de R$ 10,00.",
    "checagem": "Pelo custo por hora: 69 W ≈ 0,069 kW; em 1 h, 0,069 kWh × R$ 0,91 ≈ R$ 0,063. Em 160 h, 160 × 0,063 ≈ R$ 10. O mesmo valor por outro caminho.",
    "erradas": {
-    "A": "R$ 8,00 não confere: exigiria 8/0,91 ≈ 8,8 kWh em 160 h, ou seja, cerca de 55 W, menos que o mínimo de Carnot (69 W); nenhum aparelho real gasta menos que isso.",
+    "A": "Sai de contar 4 dias por semana em vez de 5 (de segunda a sexta, contando os dois extremos): 0,069 × 8 × 4 × 4 ≈ 8,8 kWh, e 8,8 × 0,91 ≈ R$ 8.",
     "C": "Sai de contar 7 dias por semana: 69 W × 8 h × 7 × 4 = 15,4 kWh, e 15,4 × 0,91 ≈ R$ 14. O escritório funciona de segunda a sexta.",
     "D": "Sai de usar as temperaturas em °C como rendimento de máquina: 1 000 W × 20/37 ≈ 540 W; 540 W × 160 h ≈ 86,5 kWh, e 86,5 × 0,91 ≈ R$ 79.",
     "E": "Sai de usar a eficiência com °C: 17/20 = 0,85, então 1 000/0,85 ≈ 1 176 W; 1 176 W × 160 h ≈ 188 kWh, e 188 × 0,91 ≈ R$ 171."
    },
-   "armadilha": "Temperatura em Celsius na fórmula de Carnot: com 17 e 37 a eficiência parece menor que 1 e a conta explode para R$ 170.",
+   "armadilha": "Pôr 17 e 37 em °C na fórmula: 17/20 = 0,85, a eficiência fica menor que 1 e o custo vai a cerca de R$ 170, alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "O custo de 4 semanas de um ar-condicionado ideal que retira 1 000 W de calor, entre 17 °C e 37 °C, a R$ 0,91 por kWh.",
@@ -369,27 +375,27 @@
   ],
   "quadro": [
    {
-    "linha": "Q/t = 10 × 100 W = 1 000 W",
-    "nota": "calor das pessoas"
+    "linha": "e = T_f/(T_q − T_f)",
+    "nota": "Carnot, em kelvin"
    },
    {
-    "linha": "e = 290/(310 − 290) = 14,5",
-    "nota": "Carnot em kelvin"
+    "linha": "e = 14,5",
+    "nota": "calor por joule elétrico"
    },
    {
-    "linha": "P = (1 000 W)/14,5 ≈ 69 W",
+    "linha": "P ≈ 69 W",
     "nota": "potência elétrica"
    },
    {
-    "linha": "Δt = 8 × 5 × 4 = 160 h",
+    "linha": "Δt = 160 h",
     "nota": "só dias úteis"
    },
    {
-    "linha": "E = 0,069 kW × 160 h ≈ 11,0 kWh",
+    "linha": "E ≈ 11 kWh",
     "nota": "energia"
    },
    {
-    "linha": "11,0 × 0,91 ≈ R$ 10",
+    "linha": "custo ≈ R$ 10",
     "nota": "vezes a tarifa"
    }
   ],
@@ -405,6 +411,7 @@
    "lote": "fis-0065"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]

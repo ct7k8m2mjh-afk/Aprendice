@@ -1564,44 +1564,44 @@
    "passos": [
     {
      "faz": "Converta para kelvin",
-     "conta": "727 °C → 1000 K | 27 °C → 300 K",
-     "porque": "As relações de Carnot só valem com temperatura absoluta.",
+     "conta": "T_q = 727 + 273 → T_q = 1000 K | T_f = 27 + 273 → T_f = 300 K",
+     "porque": "São as fontes quente e fria do motor. A fonte quente do refrigerador também está a 27 °C: T_quente = 300 K. As razões de Carnot só valem em kelvin.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a potência do motor",
-     "conta": "P = (1 − 300/1000) × 800 → P = 0,7 × 800 → P = 560 kJ/min",
-     "porque": "Os 800 kJ/min são o calor trocado com a fonte quente do motor, e o rendimento de Carnot é 0,7.",
+     "faz": "Ache a potência do motor",
+     "conta": "P = η × Q → P = (1 − T_f/T_q) × Q → P = (1 − 300/1000) × 800 → P = 0,7 × 800 → P = 560 kJ/min",
+     "porque": "Ciclo reversível tem o rendimento (η) de Carnot, a parte do calor recebido que não é rejeitada: 1 − T_f/T_q. Q = 800 é o calor que sai da fonte quente para o motor; 70% viram trabalho.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o calor retirado da fonte fria",
-     "conta": "Q_frio = Q_quente − P → Q_frio = 5040 − 560 → Q_frio = 4480 kJ/min",
-     "porque": "O refrigerador entrega à fonte quente tudo o que tirou da fria mais o trabalho recebido.",
+     "conta": "Q_quente = Q_frio + P → Q_frio = 5040 − 560 → Q_frio = 4480 kJ/min",
+     "porque": "O refrigerador joga na fonte quente tudo o que tira da fria mais o trabalho recebido do motor.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use a razão dos calores",
-     "conta": "T_frio = 300 × 4480/5040 → T_frio = 800/3 K",
-     "porque": "No ciclo reversível Q_frio/Q_quente = T_frio/T_quente.",
+     "faz": "Use a razão de Carnot no refrigerador",
+     "conta": "T_frio/T_quente = Q_frio/Q_quente → T_frio/300 = 4480/5040 → T_frio/300 = 8/9 → T_frio = 800/3 K",
+     "porque": "No ciclo reversível, os calores são proporcionais às temperaturas. Divida 4480 e 5040 por 560. O 300 passa multiplicando.",
      "tipo": "calcular"
     },
     {
-     "faz": "Volte para Celsius e marque",
-     "conta": "800/3 − 273 = −19/3 °C",
-     "porque": "É a alternativa D, cerca de −6,3 °C.",
+     "faz": "Volte para °C",
+     "conta": "T = 800/3 − 273 → T = (800 − 819)/3 → T = −19/3 °C",
+     "porque": "273 = 819/3. Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a fonte fria do refrigerador está a −19/3 °C.",
    "checagem": "Confira pelo coeficiente de desempenho: Q_frio/P = 4480/560 = 8, e o de Carnot com T_frio = 800/3 K é (800/3)/(300 − 800/3) = 8. Fecha.",
    "erradas": {
-    "A": "−1/3 °C não confere: dá T_frio = 818/3 K, e o desempenho de Carnot seria (818/3)/(300 − 818/3) ≈ 9,98, não os 4480/560 = 8 exigidos.",
-    "B": "9/2 °C não confere: T_frio = 277,5 K dá desempenho 277,5/22,5 ≈ 12,3, e o ciclo pede 8.",
-    "C": "22/3 °C não confere: T_frio = 841/3 K dá desempenho ≈ 14,3, e o ciclo pede 8.",
-    "E": "−5/2 °C não confere: T_frio = 270,5 K dá desempenho 270,5/29,5 ≈ 9,17, e o ciclo pede 8."
+    "A": "Não confere: −1/3 °C são cerca de 272,7 K, e 5040 × 272,7/300 ≈ 4581 kJ/min saindo da fonte fria. O balanço dá 5040 − 560 = 4480 kJ/min.",
+    "B": "Não confere: 9/2 °C são 277,5 K, e 5040 × 277,5/300 = 4662 kJ/min saindo da fonte fria. O balanço dá 5040 − 560 = 4480 kJ/min.",
+    "C": "Quem usa a parte rejeitada (0,3) como rendimento acha P = 240, Q_frio = 4800 e 300 × 4800/5040 ≈ 286 K, uns 13 °C; 22/3 °C é o valor mais próximo. O rendimento é 0,7.",
+    "E": "Quem toma 5040 como o calor retirado da fonte fria acha 5040 + 560 = 5600 e 300 × 5040/5600 = 270 K, ou −3 °C; −5/2 °C é o valor mais próximo. Os 5040 já incluem o trabalho."
    },
-   "armadilha": "Usar a temperatura em °C nas razões de Carnot, ou tomar os 5 040 kJ/min como o calor retirado da fonte fria: eles são o calor entregue à fonte quente, que já inclui o trabalho.",
+   "armadilha": "Tomar 5040 kJ/min como o calor tirado da fonte fria: dá −3 °C e empurra para E, −5/2 °C. Os 5040 vão para a fonte quente e já incluem o trabalho.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura da fonte fria do refrigerador reversível acionado pelo motor de Carnot.",
@@ -1617,20 +1617,20 @@
   ],
   "quadro": [
    {
-    "linha": "P = (1 − 300/1000) × 800 = 560",
-    "nota": "potência do motor, kJ/min"
+    "linha": "P = 560 kJ/min",
+    "nota": "potência do motor"
    },
    {
-    "linha": "Q_frio = 5040 − 560 = 4480",
-    "nota": "balanço do refrigerador"
+    "linha": "Q_frio = 4480 kJ/min",
+    "nota": "calor da fonte fria"
    },
    {
-    "linha": "T_frio = 300 × 4480/5040 = 800/3 K",
-    "nota": "Q/T igual no reversível"
+    "linha": "T_frio = 800/3 K",
+    "nota": "razão de Carnot"
    },
    {
-    "linha": "800/3 − 273 = −19/3 °C",
-    "nota": "alternativa D"
+    "linha": "T = −19/3 °C",
+    "nota": "volta para °C"
    }
   ],
   "visual": null,
@@ -1643,7 +1643,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P02295bbf": {
   "n": "30",
