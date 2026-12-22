@@ -967,39 +967,39 @@
    "pista": "Escreva a equação de estado no início e no fim e subtraia uma da outra.",
    "passos": [
     {
-     "faz": "Escreva os dois estados",
-     "conta": "P₀V₀ = nRT₀ e P₀(V₀ + ΔV) = nR(T₀ + ΔT)",
-     "porque": "Pressão e número de mols são os mesmos no começo e no fim.",
+     "faz": "Escreva a equação no início e no fim",
+     "conta": "P₀ · V₀ = n · R · T₀ | P₀ · (V₀ + ΔV) = n · R · (T₀ + ΔT)",
+     "porque": "É PV = nRT, do enunciado, nos dois estados: P é a pressão, V o volume, n os mols, R uma constante e T a temperatura absoluta (kelvin, contada do zero absoluto). Isobárico: P₀ não muda, e n e R também não.",
      "tipo": "calcular"
     },
     {
-     "faz": "Subtraia as equações",
-     "conta": "P₀(V₀ + ΔV) − P₀V₀ = nR(T₀ + ΔT) − nRT₀ → P₀ · ΔV = nR · ΔT",
-     "porque": "Os termos P₀V₀ e nRT₀ se cancelam, sobrando só as variações.",
+     "faz": "Subtraia a primeira da segunda",
+     "conta": "P₀ · ΔV = n · R · ΔT",
+     "porque": "A conta do fim, aberta, é P₀ · V₀ + P₀ · ΔV = n · R · T₀ + n · R · ΔT. P₀ · V₀ e n · R · T₀ são iguais (conta do início) e somem na subtração. Sobram só as variações.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida pela equação inicial",
-     "conta": "(P₀ · ΔV)/(P₀V₀) = (nR · ΔT)/(nRT₀) → ΔV/V₀ = ΔT/T₀",
-     "porque": "P₀ cancela em cima e embaixo à esquerda; nR cancela à direita.",
+     "faz": "Divida pela equação do início",
+     "conta": "(P₀ · ΔV)/(P₀ · V₀) = (n · R · ΔT)/(n · R · T₀) → ΔV/V₀ = ΔT/T₀",
+     "porque": "Dividir faz aparecer ΔV/V₀, que está na fórmula de γ. P₀ se cancela de um lado e n · R do outro.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o coeficiente",
-     "conta": "ΔV/V₀ = ΔT/T₀ → γ = ΔV/(V₀ · ΔT) = 1/T₀",
-     "porque": "Dividindo os dois lados por ΔT, sobra 1/T₀: alternativa A.",
+     "conta": "γ = ΔV/(V₀ · ΔT) → γ = 1/T₀",
+     "porque": "A fórmula de γ é a do enunciado. Dividindo ΔV/V₀ = ΔT/T₀ por ΔT, o lado direito vira 1/T₀: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — γ = 1/T₀.",
    "checagem": "Com números: T₀ = 300 K, ΔT = 30 K (10% a mais) faz o volume crescer 10%, ΔV/V₀ = 0,1; γ = 0,1 ÷ 30 = 1/300 = 1/T₀.",
    "erradas": {
-    "B": "Não confere: γ = 2/T₀ significaria volume crescendo 20% quando T cresce 10%, mas a pressão constante exige V proporcional a T.",
-    "C": "Não confere: com T₀ = 300 K e ΔT = 30 K, daria ΔV/V₀ = 30%, o triplo do que a lei V/T constante permite.",
-    "D": "Não confere: daria ΔV/V₀ = 4 × ΔT/T₀, mas V e T crescem na mesma proporção a pressão constante.",
-    "E": "Não confere: daria ΔV/V₀ = 5 × ΔT/T₀; no isobárico, ΔV/V₀ = ΔT/T₀, sem fator multiplicando."
+    "B": "2/T₀ sai de levar para o gás o 2 da dilatação de superfícies (β = 2α). Aqui γ é dado pela fórmula do enunciado, e ΔV/V₀ = ΔT/T₀ dá só 1/T₀.",
+    "C": "3/T₀ sai de levar para o gás o 3 da dilatação dos sólidos (γ = 3α). Teste: com T₀ = 300 K e ΔT = 30 K, daria volume 30% maior, e a pressão constante dá só 10%.",
+    "D": "4/T₀ não confere: com T₀ = 300 K e ΔT = 30 K, o volume cresceria 40%. A pressão constante, V e T crescem na mesma proporção: 10%.",
+    "E": "5/T₀ não confere: com T₀ = 300 K e ΔT = 30 K, o volume cresceria 50%. A pressão constante, V e T crescem na mesma proporção: 10%."
    },
-   "armadilha": "Achar que o coeficiente é um número fixo do gás sem relação com T₀; ele depende da temperatura inicial.",
+   "armadilha": "Lembrar da dilatação dos sólidos, em que o coeficiente volumétrico é o triplo do linear, e marcar 3/T₀ (C). Aqui γ já é definido com o volume, e ΔV/V₀ = ΔT/T₀ não tem fator nenhum.",
    "alerta": "",
    "essencial": {
     "pede": "O coeficiente de dilatação médio de um gás ideal em processo isobárico.",
@@ -1015,20 +1015,24 @@
   ],
   "quadro": [
    {
-    "linha": "P₀ · ΔV = nR · ΔT",
+    "linha": "P₀ · V₀ = n · R · T₀",
+    "nota": "início"
+   },
+   {
+    "linha": "P₀ · (V₀ + ΔV) = n · R · (T₀ + ΔT)",
+    "nota": "fim"
+   },
+   {
+    "linha": "P₀ · ΔV = n · R · ΔT",
     "nota": "fim menos início"
    },
    {
-    "linha": "P₀ · V₀ = nR · T₀",
-    "nota": "estado inicial"
+    "linha": "(P₀ · ΔV)/(P₀ · V₀) = (n · R · ΔT)/(n · R · T₀) → ΔV/V₀ = ΔT/T₀",
+    "nota": "P₀, n e R se cancelam"
    },
    {
-    "linha": "ΔV/V₀ = ΔT/T₀",
-    "nota": "divide uma pela outra; P₀ e nR cancelam"
-   },
-   {
-    "linha": "γ = ΔV/(V₀ · ΔT) = 1/T₀",
-    "nota": "alternativa A"
+    "linha": "γ = ΔV/(V₀ · ΔT) → γ = 1/T₀",
+    "nota": "fórmula do enunciado"
    }
   ],
   "visual": null,
@@ -1041,7 +1045,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7bae293a": {
   "n": "14",

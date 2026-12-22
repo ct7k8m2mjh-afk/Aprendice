@@ -486,37 +486,37 @@
    "passos": [
     {
      "faz": "Leia os pontos no gráfico",
-     "conta": "A: 50 kPa e 2,0 cm³ | B: 100 kPa e 2,0 cm³ | C: 100 kPa e 8,0 cm³",
-     "porque": "A → B é vertical (volume fixo) e B → C é horizontal (pressão fixa).",
+     "conta": "A: p = 50 kPa, V = 2,0 cm³ | B: p = 100 kPa, V = 2,0 cm³ | C: p = 100 kPa, V = 8,0 cm³",
+     "porque": "De A para B a linha é vertical: volume fixo. De B para C é horizontal: pressão fixa.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule p·V em cada ponto",
-     "conta": "A: 50 × 2,0 = 100 | B: 100 × 2,0 = 200 | C: 100 × 8,0 = 800 (kPa·cm³)",
-     "porque": "Com 1 mol fixo, a temperatura é proporcional a esse produto.",
+     "faz": "Ligue a temperatura ao gráfico",
+     "conta": "p · V = n · R · T",
+     "porque": "É a lei dos gases ideais: p é a pressão, V o volume, n os mols, R uma constante e T a temperatura em kelvin, contada do zero absoluto. Com n = 1 mol fixo, T é proporcional a p · V. Basta comparar esse produto.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule p · V em cada ponto",
+     "conta": "A: 50 · 2,0 = 100 | B: 100 · 2,0 = 200 | C: 100 · 8,0 = 800",
+     "porque": "Todos em kPa · cm³, a mesma unidade: dá para comparar sem converter.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare as temperaturas",
-     "conta": "T_A : T_B : T_C = 100 : 200 : 800 → T_B = 2·T_A e T_C = 8·T_A",
-     "porque": "De A para B a temperatura dobra; de B para C ela quadruplica.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Teste as alternativas",
-     "conta": "A → B: T sobe (A certa) | B → C: T sobe (B falsa) | T_C ≠ T_A (C falsa) | T varia (D falsa)",
-     "porque": "Só a afirmação de que a temperatura aumenta de A para B sobrevive.",
+     "conta": "T_B = 2 · T_A | T_C = 4 · T_B = 8 · T_A",
+     "porque": "A temperatura sobe de A para B (alternativa A) e sobe de novo de B para C. Por isso B, C e D são falsas.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — de A para B a temperatura do gás aumenta.",
    "checagem": "Pense na transformação: A → B é aquecimento a volume constante (a pressão só sobe se as moléculas ficam mais agitadas). B → C é expansão a pressão constante, que exige aquecer o gás: pela lei de Charles, V quadruplicou, então T quadruplicou.",
    "erradas": {
-    "B": "Em B → C a pressão fica fixa e o volume vai de 2,0 para 8,0 cm³: p·V sobe de 200 para 800, então a temperatura aumenta, não diminui.",
-    "C": "p·V em C é 800 e em A é 100: T_C = 8·T_A. Seriam iguais só se A e C estivessem na mesma isoterma (mesmo p·V).",
-    "D": "p·V muda de 100 para 200 e depois para 800: a temperatura sobe nas duas etapas; nenhum trecho do gráfico é isoterma."
+    "B": "Sai de achar que todo gás esfria quando se expande. Aqui a pressão fica em 100 kPa e o volume vai de 2,0 para 8,0 cm³: p · V vai de 200 para 800, e a temperatura aumenta.",
+    "C": "Sai de achar que a subida da pressão e a do volume se compensam. As duas aumentam p · V, que vai de 100 em A para 800 em C: a temperatura em C é 8 vezes a de A.",
+    "D": "Sai de confundir pressão ou volume constante com temperatura constante. Em A → B só o volume é fixo e em B → C só a pressão; p · V passa de 100 para 200 e 800, e T sobe."
    },
-   "armadilha": "Achar que a temperatura só muda onde o volume muda: no trecho vertical A → B a pressão dobra a volume fixo, e isso também dobra a temperatura.",
+   "armadilha": "Achar que a temperatura não muda porque em cada trecho uma grandeza fica fixa, e marcar D. O que fixa a temperatura é o produto p · V, e ele cresce nos dois trechos: 100, 200, 800.",
    "alerta": "Os números do gráfico (kPa e cm³ para 1 mol) dariam temperaturas de centésimos de kelvin (T_A = pV/R ≈ 0,012 K), irreais para um gás ideal. Isso não afeta a resposta, que depende só da comparação entre os produtos p·V.",
    "essencial": {
     "pede": "Qual afirmação sobre a temperatura nos processos A → B → C do diagrama pV está correta.",
@@ -532,16 +532,40 @@
   ],
   "quadro": [
    {
-    "linha": "A: 50 × 2,0 = 100",
-    "nota": "p·V em A"
+    "linha": "A: p = 50 kPa, V = 2,0 cm³",
+    "nota": "ponto A"
    },
    {
-    "linha": "B: 100 × 2,0 = 200",
-    "nota": "T dobra de A para B"
+    "linha": "B: p = 100 kPa, V = 2,0 cm³",
+    "nota": "ponto B"
    },
    {
-    "linha": "C: 100 × 8,0 = 800",
-    "nota": "T quadruplica de B para C"
+    "linha": "C: p = 100 kPa, V = 8,0 cm³",
+    "nota": "ponto C"
+   },
+   {
+    "linha": "p · V = n · R · T",
+    "nota": "T acompanha p · V"
+   },
+   {
+    "linha": "A: 50 · 2,0 = 100",
+    "nota": "menor T"
+   },
+   {
+    "linha": "B: 100 · 2,0 = 200",
+    "nota": "o dobro de A"
+   },
+   {
+    "linha": "C: 100 · 8,0 = 800",
+    "nota": "8 vezes A"
+   },
+   {
+    "linha": "T_B = 2 · T_A",
+    "nota": "200 é o dobro de 100"
+   },
+   {
+    "linha": "T_C = 4 · T_B = 8 · T_A",
+    "nota": "800 é 4 vezes 200"
    }
   ],
   "visual": null,
@@ -554,7 +578,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd371a032": {
   "n": "34",

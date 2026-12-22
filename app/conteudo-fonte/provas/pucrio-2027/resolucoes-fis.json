@@ -620,38 +620,38 @@
    "passos": [
     {
      "faz": "Anote os estados",
-     "conta": "A: V = 1,0 m³ | T = 300 K | P = 100 kPa → B: V = 1,0 m³ | T = 150 K → C: V = 2,0 m³ | T = ?",
-     "porque": "B tem o volume de A (isovolumétrico) e C tem a pressão de B (isobárico).",
+     "conta": "A: V = 1,0 m³, T = 300 K | B: V = 1,0 m³, T = 150 K | C: V = 2,0 m³, T = ?",
+     "porque": "Valores do enunciado. De A para B o processo é isovolumétrico (volume constante), por isso B tem o volume de A.",
      "tipo": "localizar"
     },
     {
-     "faz": "Use a isobárica de B para C",
-     "conta": "VB/TB = VC/TC → TC = TB·(VC/VB) = 150 × 2,0/1,0 = 300 K",
-     "porque": "Com a pressão fixa, o volume dobrou, e a temperatura absoluta dobra junto.",
+     "faz": "Escreva a lei de B para C",
+     "conta": "VB/TB = VC/TC → TC = TB × (VC/VB)",
+     "porque": "Na lei dos gases, P × V = n × R × T. De B para C a pressão P é constante (isobárica), e a quantidade de gás n e a constante R também. Então V/T não muda. TC passa multiplicando.",
      "tipo": "calcular"
     },
     {
-     "faz": "Confirme pela isotérmica de C para A",
-     "conta": "C → A isotérmico → TC = TA = 300 K",
-     "porque": "O processo que leva C a A mantém a temperatura; então C já estava a 300 K.",
-     "tipo": "comparar"
+     "faz": "Substitua os valores",
+     "conta": "TC = 150 × (2,0/1,0) → TC = 300 K",
+     "porque": "O volume dobrou, então a temperatura dobra. Isso só vale em kelvin, a escala que começa no zero absoluto; as temperaturas do enunciado já estão nela.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "TC = 300 K → alternativa E",
-     "porque": "Os dois caminhos chegam ao mesmo valor.",
+     "faz": "Confirme pela volta de C para A",
+     "conta": "TC = TA = 300 K",
+     "porque": "A volta é isotérmica, isto é, com temperatura constante: C e A têm a mesma temperatura. Os dois caminhos dão a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 300 K.",
    "checagem": "Confira as pressões: na isovolumétrica, a temperatura caiu à metade, então PB = 50 kPa. Em C, P·V = 50 kPa × 2,0 m³ = 100 kPa·m³, igual a PA·VA = 100 kPa × 1,0 m³. P·V igual em A e C é exatamente o que uma isotérmica exige.",
    "erradas": {
-    "A": "Não confere: C volta a A por uma isotérmica, então TC tem de ser igual a TA = 300 K; 100 K não é.",
+    "A": "100 é o número da pressão de A (100 kPa), não uma temperatura. De B para C o volume dobra com a pressão fixa, e T vai de 150 K para 300 K.",
     "B": "Sai de achar que a temperatura não muda de B para C. Na isobárica, o volume dobra e a temperatura dobra: 150 K vira 300 K.",
-    "C": "Não confere: a isotérmica C → A exige TC = TA = 300 K, e 200 K não é.",
-    "D": "Não confere: a isotérmica C → A exige TC = TA = 300 K, e 250 K não é."
+    "C": "200 sai de multiplicar dois números do enunciado, 100 (pressão de A, em kPa) por 2,0 (volume de C). Isso é pressão vezes volume, não temperatura. De B para C, o volume dobra e a temperatura também: 150 × 2 = 300 K.",
+    "D": "250 sai de somar dois números do enunciado, 150 (TB) + 100 (pressão de A, em kPa), mas kelvin não se soma com kPa. Com a pressão fixa, o volume dobra e a temperatura também: 150 × 2 = 300 K."
    },
-   "armadilha": "Confundir a isobárica de B para C com um processo de temperatura constante e marcar os 150 K de B.",
+   "armadilha": "Achar que de B para C a temperatura não muda e marcar 150 K (B). Nesse trecho o que não muda é a pressão; o volume dobra e a temperatura dobra junto.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura do gás no estado C do ciclo.",
@@ -667,20 +667,28 @@
   ],
   "quadro": [
    {
-    "linha": "B → C: P constante → VB/TB = VC/TC",
-    "nota": "isobárica"
+    "linha": "A: V = 1,0 m³, T = 300 K",
+    "nota": "início"
    },
    {
-    "linha": "TC = TB·(VC/VB)",
-    "nota": "TB passa multiplicando"
+    "linha": "B: V = 1,0 m³, T = 150 K",
+    "nota": "mesmo volume de A"
    },
    {
-    "linha": "TC = 150 × 2,0/1,0 = 300 K",
+    "linha": "C: V = 2,0 m³, T = ?",
+    "nota": "o que se pede"
+   },
+   {
+    "linha": "VB/TB = VC/TC → TC = TB × (VC/VB)",
+    "nota": "isobárica: V/T não muda"
+   },
+   {
+    "linha": "TC = 150 × (2,0/1,0) → TC = 300 K",
     "nota": "volume dobra, T dobra"
    },
    {
-    "linha": "C → A isotérmica → TC = TA = 300 K",
-    "nota": "confere → E"
+    "linha": "TC = TA = 300 K",
+    "nota": "isotérmica: T não muda"
    }
   ],
   "visual": null,
@@ -693,7 +701,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P10c82eda": {
   "n": "26",

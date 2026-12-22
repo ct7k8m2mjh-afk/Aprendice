@@ -1641,39 +1641,39 @@
    "pista": "Escreva a equação de Clapeyron no estado inicial e a da variação, e divida uma pela outra.",
    "passos": [
     {
-     "faz": "Escreva Clapeyron no início e na variação",
-     "conta": "P · V₁ = n · R · T₁ | P · ΔV = n · R · ΔT",
-     "porque": "Com P constante, o aumento de volume ΔV corresponde ao aumento de temperatura ΔT pela mesma equação.",
-     "tipo": "localizar"
+     "faz": "Escreva a equação no início e no fim",
+     "conta": "P · V₁ = n · R · T₁ | P · (V₁ + ΔV) = n · R · (T₁ + ΔT)",
+     "porque": "É a lei dos gases ideais nos dois estados: P é a pressão, V o volume, n os mols, R uma constante e T a temperatura absoluta (kelvin, contada do zero absoluto). P é constante (enunciado), e n e R também.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Divida uma equação pela outra",
+     "faz": "Subtraia a primeira da segunda",
+     "conta": "P · ΔV = n · R · ΔT",
+     "porque": "A conta do fim, aberta, é P · V₁ + P · ΔV = n · R · T₁ + n · R · ΔT. P · V₁ e n · R · T₁ são iguais (conta do início) e somem na subtração. Sobram só as variações.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Divida pela equação do início",
      "conta": "(P · ΔV)/(P · V₁) = (n · R · ΔT)/(n · R · T₁) → ΔV/V₁ = ΔT/T₁",
-     "porque": "P, n e R aparecem em cima e embaixo e se cancelam.",
+     "porque": "Dividir faz aparecer ΔV/V₁, que está na fórmula de γ. P, n e R ficam em cima e embaixo e se cancelam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole o coeficiente",
-     "conta": "ΔV/V₁ = ΔT/T₁ → ΔV/(V₁ · ΔT) = 1/T₁ → γ = 1/T₁",
-     "porque": "O ΔT passa para o outro lado dividindo, e o lado esquerdo vira a definição de γ.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a expressão",
-     "conta": "γ = 1/T₁",
-     "porque": "É a alternativa A.",
+     "faz": "Monte o coeficiente",
+     "conta": "γ = ΔV/(V₁ · ΔT) → γ = 1/T₁",
+     "porque": "A fórmula de γ é a do enunciado. Dividindo ΔV/V₁ = ΔT/T₁ por ΔT, o lado direito vira 1/T₁: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — γ = 1/T₁.",
    "checagem": "Teste com números: um gás a 300 K que esquenta 30 K sob pressão constante aumenta o volume em 30/300 = 10 %; γ = 0,10/30 = 1/300 K⁻¹ = 1/T₁. Na unidade, γ fica em K⁻¹, como 1/T₁.",
    "erradas": {
-    "B": "1/T₂ não confere: usar a temperatura final no denominador dá 30/(330 · 30) = 1/330 no teste com 300 K → 330 K, mas o volume cresceu 10 %, o que exige 1/300.",
-    "C": "2/T₂ não confere: no teste com 300 K → 330 K daria 2/330, quase o dobro do coeficiente real 1/300.",
-    "D": "3/T₁ não confere: o fator 3 lembra γ = 3α dos sólidos, mas aqui não há coeficiente linear; daria variação de 30 % no teste, e não 10 %.",
-    "E": "n/T₁ não confere: o número de mols se cancela na divisão das equações; γ não depende da quantidade de gás."
+    "B": "1/T₂ sai de dividir pelo estado final. A fórmula de γ no enunciado usa V₁, o volume inicial, então a temperatura que sobra é a inicial, T₁.",
+    "C": "2/T₂ não confere: de 300 K para 330 K, daria (2/330) × 30 ≈ 18% de aumento no volume. A pressão constante, volume e temperatura crescem na mesma proporção: 10%.",
+    "D": "3/T₁ sai de levar para o gás o 3 da dilatação dos sólidos (γ = 3α). Aqui γ é dado pela fórmula do enunciado, e ΔV/V₁ = ΔT/T₁ não tem fator nenhum.",
+    "E": "n/T₁ sai de esquecer que n aparece nas duas equações. Na divisão, n fica em cima e embaixo e se cancela: γ não depende da quantidade de gás."
    },
-   "armadilha": "Achar que a quantidade de gás (n) ou a constante R ficam na resposta: na divisão entre as equações, n, R e P se cancelam.",
+   "armadilha": "Deixar o número de mols na resposta e marcar n/T₁ (E). O n multiplica dos dois lados e se cancela na divisão: γ só depende da temperatura inicial.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão do coeficiente de dilatação efetivo de um gás ideal a pressão constante.",
@@ -1690,19 +1690,23 @@
   "quadro": [
    {
     "linha": "P · V₁ = n · R · T₁",
-    "nota": "estado inicial"
+    "nota": "início"
+   },
+   {
+    "linha": "P · (V₁ + ΔV) = n · R · (T₁ + ΔT)",
+    "nota": "fim"
    },
    {
     "linha": "P · ΔV = n · R · ΔT",
-    "nota": "variação a pressão constante"
+    "nota": "fim menos início"
    },
    {
-    "linha": "ΔV/V₁ = ΔT/T₁",
-    "nota": "divide: P, n e R cancelam"
+    "linha": "(P · ΔV)/(P · V₁) = (n · R · ΔT)/(n · R · T₁) → ΔV/V₁ = ΔT/T₁",
+    "nota": "P, n e R se cancelam"
    },
    {
-    "linha": "γ = ΔV/(V₁ · ΔT) = 1/T₁",
-    "nota": "o ΔT passa dividindo: alternativa A"
+    "linha": "γ = ΔV/(V₁ · ΔT) → γ = 1/T₁",
+    "nota": "fórmula do enunciado"
    }
   ],
   "visual": null,
@@ -1715,6 +1719,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
