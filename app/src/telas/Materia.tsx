@@ -226,7 +226,7 @@ export function Materia() {
           <Link to={`/m/${m}/flashcards`} className="grande-item">
             <span className="grande-txt">
               <b className="grande-tit">Flashcards</b>
-              <span className="grande-p">Responda com suas palavras e memorize cada conteúdo.</span>
+              <span className="grande-p">Responda com uma palavra e memorize cada conteúdo.</span>
               <span className="grande-pe">
                 <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>
                 <span className="grande-num">{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : plural(r.flashNovos, 'cartão novo', 'cartões novos')}</span>
