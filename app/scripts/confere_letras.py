@@ -11,9 +11,9 @@ def cmap(*nomes):
 MAO = cmap('caveat-latin-wght-normal.woff2', 'caveat-latin-ext-wght-normal.woff2')
 GREGO = {c for c in cmap('inter-tight-greek-wght-normal.woff2') if 0x370 <= c <= 0x3FF}
 TXT = cmap('familjen-grotesk-latin-wght-normal.woff2', 'familjen-grotesk-latin-ext-wght-normal.woff2') | GREGO
-GT = {ord(c) for c in '≤≥∞≈≠∩∪∈∉⇔∅⊂ℕℤℚ𝕀ℝℂ'}  # desenhados também no texto (GT, em folha/html.ts)
-TXT |= GT
-TIT = GT | cmap('inter-tight-latin-wght-normal.woff2', 'inter-tight-latin-ext-wght-normal.woff2') | GREGO
+SINAIS = cmap('inter-tight-sinais-wght-normal.woff2', 'noto-sans-math-sinais.woff2')
+TXT |= SINAIS
+TIT = SINAIS | cmap('inter-tight-latin-wght-normal.woff2', 'inter-tight-latin-ext-wght-normal.woff2') | GREGO
 src = open(os.path.join(AQUI, '..', 'src', 'ui', 'maoGlifos.tsx')).read() + open(os.path.join(AQUI, '..', 'src', 'ui', 'revisao-livro', 'folha', 'html.ts')).read()
 DESENHADOS = {ord(c) for c in re.findall(r"^\s*'(.)': [\[{]", src, re.M)} | {ord(c) for c in re.findall(r"'(.)': \[", src)}
 sys.path.insert(0, AQUI)
@@ -41,7 +41,7 @@ def folha(onde, f):
     for x in f['ideia'] + [f['cuidado'], f['exemplo']['p']] + [p['faz'] for p in f['exemplo']['passos']] + (f.get('porque') or {}).get('txt', []) + [m['txt'] for m in f.get('mais') or []]: ve(onde, x, TXT, 'texto')
     for p in f['exemplo']['passos']: ve(onde, p['conta'], mao, 'conta')
     for s in f['fig'].get('svgs', []):
-        for x in re.findall(r'<text[^>]*>([^<]*)', s['svg']): ve(onde, x.replace('&lt;', '<').replace('&amp;', '&'), (TXT | TIT) - GT, 'figura')
+        for x in re.findall(r'<text[^>]*>([^<]*)', s['svg']): ve(onde, x.replace('&lt;', '<').replace('&amp;', '&'), TXT | TIT, 'figura')
 for a in sorted(glob.glob(os.path.join(RAIZ, 'docs/revisao/mat/folhas/*.json'))):
     d = json.load(open(a))
     for i, f in enumerate(d['folhas']): folha(f"{d['id']}{'-%d' % (i + 1) if i else ''}", f)

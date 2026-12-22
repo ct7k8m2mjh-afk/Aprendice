@@ -144,8 +144,8 @@ export function camposDaFolha(f: Folha): string[] {
   return [f.titulo, ...f.ideia, f.regra.conta || '', f.regra.txt || '', f.regra.nota || '', f.regra.lembrete || '', ...tab(f.regra.tabela), f.porque?.tit || '', ...(f.porque?.txt || []), f.porque?.conta || '',
     ...tab(f.tabela), f.exemplo.p, ...f.exemplo.passos.flatMap((p) => [p.faz, p.conta]), ...(f.mais || []).flatMap((m) => [m.tit, m.txt]), f.cuidado].filter(Boolean);
 }
-/** "Não some os denominadores" vira "não some..." depois de "Cuidado:" (siglas e contas ficam como estão). */
-export const minuscula = (s: string): string => (/^[A-ZÀ-Ú](?![A-ZÀ-Ú])/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+/** "Não some os denominadores" vira "não some..." depois de "Cuidado:". Letra de conta ("A − B", "P(A)") e sigla ficam. */
+export const minuscula = (s: string): string => s.replace(/^[A-ZÀ-Ú](?=[a-zà-ú])|^[AOEÀÉ](?= [a-zà-ú]{2})/, (c) => c.toLowerCase());
 
 /* ============================================================ conferência dos dados */
 

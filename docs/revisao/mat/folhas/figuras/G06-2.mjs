@@ -1,0 +1,14 @@
+import { texto, seg, caminho } from './ferramentas.mjs';
+export const desc = 'Três gráficos. O primeiro sobe sempre: estritamente crescente. O segundo sobe, para um trecho e sobe de novo: crescente. O terceiro é uma reta deitada: constante.';
+export const alturas = [270, 240, 210];
+export const desenho = (H) => {
+  const y0 = H - 95, t = 14, h = y0 - t, w = 150, L = 192;
+  const X = (k, u) => 56 + k * L + u * w, Y = (v) => y0 - v * h, casos = [['sobe sempre', 'estritamente crescente'], ['sobe e para', 'crescente'], ['fica igual', 'constante']];
+  return casos.map(([a, b], k) => {
+    let o = seg(X(k, -0.06), y0, X(k, 1.02), y0, 'f-ax') + seg(X(k, 0), y0 + 8, X(k, 0), t - 4, 'f-ax');
+    if (k === 0) { let d = ''; for (let i = 0; i <= 30; i++) { const u = i / 30; d += (i ? 'L' : 'M') + X(k, 0.06 + 0.88 * u).toFixed(1) + ' ' + Y(0.08 + 0.35 * u + 0.5 * u * u).toFixed(1); } o += caminho(d, 'f-sen'); }
+    if (k === 1) o += seg(X(k, 0.06), Y(0.1), X(k, 0.36), Y(0.46), 'f-sen') + seg(X(k, 0.36), Y(0.46), X(k, 0.66), Y(0.46), 'f-cos') + seg(X(k, 0.66), Y(0.46), X(k, 0.95), Y(0.92), 'f-sen') + texto(X(k, 0.62), Y(0.46) + 28, 'parado', { c: 'cos', solto: true });
+    if (k === 2) o += seg(X(k, 0.06), Y(0.5), X(k, 0.95), Y(0.5), 'f-cos');
+    return o + texto(X(k, 0.48), y0 + 28, a) + texto(X(k, 0.48), y0 + 58, b, { c: 'p' });
+  }).join('');
+};

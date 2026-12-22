@@ -27,15 +27,9 @@ const GL: Record<string, [string, string]> = {
   '⇔': ['0 0 22 17', 'M5.4 5.4 1.8 9.8l3.6 4.4M16.4 5.4 20 9.8l-3.6 4.4M4 8.2h14M4 11.4h14'],
   'ℕ': ['0 0 14 17', 'M2.4 15.4V3.2h1.8l7 10.6V3.2M5 5.2v10.2'], 'ℤ': ['0 0 14 17', 'M2.4 3.2h9.4L4.4 15.4h7.8M9 3.2 1.8 15.4h3'],
   'ℚ': ['0 0 17 17', 'M8 3c-7.6 0-7.6 12.2 0 12.2S15.6 3 8 3ZM5.4 3.9v10.4M9.6 12.6l3.6 3.8'], 'ℂ': ['0 0 14 17', 'M12 4.8C7.6 1 1.6 3.6 1.6 9.2S7.6 17.4 12 13.6M4.8 4v10.4'],
-  '𝕀': ['0 0 9 17', 'M2.2 3.2h4.6M2.2 15.4h4.6M3.4 3.2v12.2M5.7 3.2v12.2'],
+  '𝕀': ['0 0 9 17', 'M2.2 3.2h4.6M2.2 15.4h4.6M3.4 3.2v12.2M5.7 3.2v12.2'], '∘': ['0 0 9 17', 'M4.5 7.4a2.5 2.5 0 1 0 .01 0Z'],
+  '≡': ['0 0 13 17', 'M1.8 6h9.4M1.8 10.2h9.4M1.8 14.4h9.4'], '⊢': ['0 0 13 17', 'M2.2 4v11.4M2.2 9.7h9'],
   '⟂': ['0 0 14 17', 'M7 3.4v11.8M1.8 15.2h10.4'], '⊥': ['0 0 14 17', 'M7 3.4v11.8M1.8 15.2h10.4'],
-};
-/** no texto corrido, os sinais que a Familjen Grotesk não tem saem desenhados com o traço dela, em vez de vir de outra letra */
-const GT: Record<string, [string, string]> = {
-  '≤': ['0 0 12 17', 'M10.4 3.4 1.8 7.8l8.6 4.4M1.8 15.6h8.6'], '≥': ['0 0 12 17', 'M1.8 3.4l8.6 4.4-8.6 4.4M1.8 15.6h8.6'],
-  '∞': ['0 0 21 17', 'M10.5 10C8.4 6.8 7 6 5.4 6a4 4 0 0 0 0 8c1.6 0 3-.8 5.1-4s3.5-4 5.1-4a4 4 0 0 1 0 8c-1.6 0-3-.8-5.1-4Z'],
-  '≈': GL['≈'], '≠': GL['≠'], '∩': GL['∩'], '∪': GL['∪'], '∈': GL['∈'], '∉': GL['∉'], '⇔': GL['⇔'], '∅': GL['∅'], '⊂': GL['⊂'],
-  'ℕ': GL['ℕ'], 'ℤ': GL['ℤ'], 'ℚ': GL['ℚ'], '𝕀': GL['𝕀'], 'ℝ': GL['ℝ'], 'ℂ': GL['ℂ'],
 };
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -50,11 +44,8 @@ export interface OpHtml {
 interface Pos { p: number; o: OpHtml }
 
 function letras(v: string, d: Pos): string {
+  if (!d.o.mao) return esc(v);
   let out = '';
-  if (!d.o.mao) {
-    for (const ch of v) { const g = GT[ch]; out += g ? `<svg class="fo-gl fo-gt${/[ℕℤℚ𝕀ℝℂ]/u.test(ch) ? ' fo-gc' : ''}" viewBox="${g[0]}" aria-hidden="true"><path d="${g[1]}"/></svg><span class="sr">${ch}</span>` : esc(ch); }
-    return out;
-  }
   for (const ch of v) {
     const g = GL[ch], h = !g ? GLIFOS_MAO[ch] : undefined;
     if (g) out += `<svg class="fo-gl" viewBox="${g[0]}" aria-hidden="true"><path d="${g[1]}"/></svg><span class="sr">${ch}</span>`;

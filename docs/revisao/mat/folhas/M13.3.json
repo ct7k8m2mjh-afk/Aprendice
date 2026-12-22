@@ -1,0 +1,174 @@
+{
+ "id": "M13.3",
+ "folhas": [
+  {
+   "titulo": "Combinações",
+   "ideia": [
+    "Combinação conta **grupos**: escolher algumas pessoas ou coisas, sem fila e sem cargo.",
+    "Trocar a ordem dá o mesmo grupo. É assim com comissão, time e pontos."
+   ],
+   "regra": {
+    "conta": "$C_{n,p}$ = [b:n;p] = $\\frac{n!}{p! · (n − p)!}$",
+    "alta": true,
+    "nota": "n é o total; p, quantos entram no grupo. O parêntese é outro jeito de escrever a combinação."
+   },
+   "porque": {
+    "tit": "Por que dividir por p!",
+    "txt": [
+     "O arranjo conta o mesmo trio em [n:3! = 6] ordens. A combinação divide por 6, para o trio valer uma vez só."
+    ]
+   },
+   "exemplo": {
+    "p": "De 6 alunos, 3 vão formar uma comissão. Quantas comissões são possíveis?",
+    "passos": [
+     {
+      "faz": "A ordem não importa: é combinação, com n = 6 e p = 3.",
+      "conta": "$C_{6,3}$ = $\\frac{6!}{3! · 3!}$"
+     },
+     {
+      "faz": "Abra o 6! até o 3! e corte um 3!.",
+      "conta": "$\\frac{6 · 5 · 4 · 3!}{3! · 3!}$ = $\\frac{6 · 5 · 4}{3 · 2 · 1}$"
+     },
+     {
+      "faz": "Calcule.",
+      "conta": "$\\frac{120}{6}$ = [r:20 comissões]"
+     }
+    ]
+   },
+   "mais": [
+    {
+     "tit": "Escolher quem fica fora",
+     "txt": "Escolher 8 de 10 é o mesmo que deixar 2 fora: [n:$C_{10,8}$ = $C_{10,2}$ = 45]."
+    }
+   ],
+   "cuidado": "Se trocar a ordem muda o resultado, como em presidente e vice, é arranjo.",
+   "fig": {
+    "tipo": "svg",
+    "desc": "Seis bolas numeradas, com a 1, a 3 e a 6 escolhidas. As 6 ordens desse trio aparecem riscadas, menos uma: todas contam como um grupo só.",
+    "svgs": [
+     {
+      "alt": 360,
+      "svg": "<circle class=\"f-b1\" cx=\"95\" cy=\"50\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--folha)\" x=\"95\" y=\"58\" text-anchor=\"middle\">1</text><circle class=\"f-esp\" cx=\"185\" cy=\"50\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--tinta)\" x=\"185\" y=\"58\" text-anchor=\"middle\">2</text><circle class=\"f-b1\" cx=\"275\" cy=\"50\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--folha)\" x=\"275\" y=\"58\" text-anchor=\"middle\">3</text><circle class=\"f-esp\" cx=\"365\" cy=\"50\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--tinta)\" x=\"365\" y=\"58\" text-anchor=\"middle\">4</text><circle class=\"f-esp\" cx=\"455\" cy=\"50\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--tinta)\" x=\"455\" y=\"58\" text-anchor=\"middle\">5</text><circle class=\"f-b1\" cx=\"545\" cy=\"50\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--folha)\" x=\"545\" y=\"58\" text-anchor=\"middle\">6</text><rect class=\"f-b1\" x=\"73\" y=\"145\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--folha)\" x=\"144\" y=\"173\" text-anchor=\"middle\">1   3   6</text><rect class=\"f-b0\" x=\"249\" y=\"145\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"320\" y=\"173\" text-anchor=\"middle\">1   6   3</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"279\" y1=\"178\" x2=\"361\" y2=\"152\"/><rect class=\"f-b0\" x=\"425\" y=\"145\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"496\" y=\"173\" text-anchor=\"middle\">3   1   6</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"455\" y1=\"178\" x2=\"537\" y2=\"152\"/><rect class=\"f-b0\" x=\"73\" y=\"205\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"144\" y=\"233\" text-anchor=\"middle\">3   6   1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"103\" y1=\"238\" x2=\"185\" y2=\"212\"/><rect class=\"f-b0\" x=\"249\" y=\"205\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"320\" y=\"233\" text-anchor=\"middle\">6   1   3</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"279\" y1=\"238\" x2=\"361\" y2=\"212\"/><rect class=\"f-b0\" x=\"425\" y=\"205\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"496\" y=\"233\" text-anchor=\"middle\">6   3   1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"455\" y1=\"238\" x2=\"537\" y2=\"212\"/><text class=\"f-t t-cos\" x=\"320\" y=\"323\" text-anchor=\"middle\">6 ordens do mesmo trio</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"353\" text-anchor=\"middle\">contam 1 grupo só</text>"
+     },
+     {
+      "alt": 300,
+      "svg": "<circle class=\"f-b1\" cx=\"95\" cy=\"40\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--folha)\" x=\"95\" y=\"48\" text-anchor=\"middle\">1</text><circle class=\"f-esp\" cx=\"185\" cy=\"40\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--tinta)\" x=\"185\" y=\"48\" text-anchor=\"middle\">2</text><circle class=\"f-b1\" cx=\"275\" cy=\"40\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--folha)\" x=\"275\" y=\"48\" text-anchor=\"middle\">3</text><circle class=\"f-esp\" cx=\"365\" cy=\"40\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--tinta)\" x=\"365\" y=\"48\" text-anchor=\"middle\">4</text><circle class=\"f-esp\" cx=\"455\" cy=\"40\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--tinta)\" x=\"455\" y=\"48\" text-anchor=\"middle\">5</text><circle class=\"f-b1\" cx=\"545\" cy=\"40\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--folha)\" x=\"545\" y=\"48\" text-anchor=\"middle\">6</text><rect class=\"f-b1\" x=\"73\" y=\"115\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--folha)\" x=\"144\" y=\"143\" text-anchor=\"middle\">1   3   6</text><rect class=\"f-b0\" x=\"249\" y=\"115\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"320\" y=\"143\" text-anchor=\"middle\">1   6   3</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"279\" y1=\"148\" x2=\"361\" y2=\"122\"/><rect class=\"f-b0\" x=\"425\" y=\"115\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"496\" y=\"143\" text-anchor=\"middle\">3   1   6</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"455\" y1=\"148\" x2=\"537\" y2=\"122\"/><rect class=\"f-b0\" x=\"73\" y=\"175\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"144\" y=\"203\" text-anchor=\"middle\">3   6   1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"103\" y1=\"208\" x2=\"185\" y2=\"182\"/><rect class=\"f-b0\" x=\"249\" y=\"175\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"320\" y=\"203\" text-anchor=\"middle\">6   1   3</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"279\" y1=\"208\" x2=\"361\" y2=\"182\"/><rect class=\"f-b0\" x=\"425\" y=\"175\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"496\" y=\"203\" text-anchor=\"middle\">6   3   1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"455\" y1=\"208\" x2=\"537\" y2=\"182\"/><text class=\"f-t t-cos\" x=\"320\" y=\"263\" text-anchor=\"middle\">6 ordens do mesmo trio</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"293\" text-anchor=\"middle\">contam 1 grupo só</text>"
+     },
+     {
+      "alt": 270,
+      "svg": "<circle class=\"f-b1\" cx=\"95\" cy=\"40\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--folha)\" x=\"95\" y=\"48\" text-anchor=\"middle\">1</text><circle class=\"f-esp\" cx=\"185\" cy=\"40\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--tinta)\" x=\"185\" y=\"48\" text-anchor=\"middle\">2</text><circle class=\"f-b1\" cx=\"275\" cy=\"40\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--folha)\" x=\"275\" y=\"48\" text-anchor=\"middle\">3</text><circle class=\"f-esp\" cx=\"365\" cy=\"40\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--tinta)\" x=\"365\" y=\"48\" text-anchor=\"middle\">4</text><circle class=\"f-esp\" cx=\"455\" cy=\"40\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--tinta)\" x=\"455\" y=\"48\" text-anchor=\"middle\">5</text><circle class=\"f-b1\" cx=\"545\" cy=\"40\" r=\"27\"/><text class=\"f-t t-m t-semh\" style=\"font-size:24px;fill:var(--folha)\" x=\"545\" y=\"48\" text-anchor=\"middle\">6</text><rect class=\"f-b1\" x=\"73\" y=\"105\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--folha)\" x=\"144\" y=\"133\" text-anchor=\"middle\">1   3   6</text><rect class=\"f-b0\" x=\"249\" y=\"105\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"320\" y=\"133\" text-anchor=\"middle\">1   6   3</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"279\" y1=\"138\" x2=\"361\" y2=\"112\"/><rect class=\"f-b0\" x=\"425\" y=\"105\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"496\" y=\"133\" text-anchor=\"middle\">3   1   6</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"455\" y1=\"138\" x2=\"537\" y2=\"112\"/><rect class=\"f-b0\" x=\"73\" y=\"157\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"144\" y=\"185\" text-anchor=\"middle\">3   6   1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"103\" y1=\"190\" x2=\"185\" y2=\"164\"/><rect class=\"f-b0\" x=\"249\" y=\"157\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"320\" y=\"185\" text-anchor=\"middle\">6   1   3</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"279\" y1=\"190\" x2=\"361\" y2=\"164\"/><rect class=\"f-b0\" x=\"425\" y=\"157\" width=\"142\" height=\"40\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:22px;fill:var(--lapis)\" x=\"496\" y=\"185\" text-anchor=\"middle\">6   3   1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:2.4\" x1=\"455\" y1=\"190\" x2=\"537\" y2=\"164\"/><text class=\"f-t t-cos\" x=\"320\" y=\"233\" text-anchor=\"middle\">6 ordens do mesmo trio</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"263\" text-anchor=\"middle\">contam 1 grupo só</text>"
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Total menos os casos ruins",
+   "ideia": [
+    "Às vezes é mais curto contar o que não serve. Conte tudo e depois tire os casos ruins."
+   ],
+   "regra": {
+    "txt": "Os que servem = total − casos ruins"
+   },
+   "exemplo": {
+    "p": "Há 7 pontos, e 4 deles estão na mesma reta. Quantos triângulos têm os vértices nesses pontos?",
+    "passos": [
+     {
+      "faz": "Total: 3 pontos entre os 7, sem ordem.",
+      "conta": "$C_{7,3}$ = $\\frac{7 · 6 · 5}{3 · 2 · 1}$ = 35"
+     },
+     {
+      "faz": "Casos ruins: 3 pontos entre os 4 da reta. Eles não formam triângulo.",
+      "conta": "$C_{4,3}$ = $\\frac{4 · 3 · 2}{3 · 2 · 1}$ = 4"
+     },
+     {
+      "faz": "Tire os ruins do total.",
+      "conta": "35 − 4 = [r:31 triângulos]"
+     }
+    ]
+   },
+   "mais": [
+    {
+     "tit": "Pelo menos um",
+     "txt": "Grupo de 3 entre 5 mulheres e 4 homens, com pelo menos 1 mulher: tire os grupos só de homens. [n:$C_{9,3}$ − $C_{4,3}$ = 84 − 4 = 80]."
+    }
+   ],
+   "cuidado": "O contrário de “pelo menos uma mulher” é “nenhuma mulher”, e não “só uma”.",
+   "fig": {
+    "tipo": "svg",
+    "desc": "Sete pontos: quatro na mesma reta e três fora dela. Dois pontos da reta e um de fora formam triângulo. Três pontos da reta não formam.",
+    "svgs": [
+     {
+      "alt": 420,
+      "svg": "<polygon class=\"f-tri\" points=\"100,295 220,295 300,40\"/><line class=\"f-r\" x1=\"100\" y1=\"295\" x2=\"300\" y2=\"40\"/><line class=\"f-r\" x1=\"220\" y1=\"295\" x2=\"300\" y2=\"40\"/><line class=\"f-ax\" x1=\"56\" y1=\"295\" x2=\"584\" y2=\"295\"/><line class=\"f-r\" x1=\"100\" y1=\"295\" x2=\"220\" y2=\"295\"/><line class=\"f-cos\" x1=\"220\" y1=\"295\" x2=\"540\" y2=\"295\"/><circle class=\"f-A\" cx=\"100\" cy=\"295\" r=\"8\"/><circle class=\"f-A\" cx=\"220\" cy=\"295\" r=\"8\"/><circle class=\"f-A\" cx=\"390\" cy=\"295\" r=\"8\"/><circle class=\"f-A\" cx=\"540\" cy=\"295\" r=\"8\"/><circle class=\"f-P\" cx=\"110\" cy=\"100\" r=\"8\"/><circle class=\"f-P\" cx=\"300\" cy=\"40\" r=\"8\"/><circle class=\"f-P\" cx=\"505\" cy=\"120\" r=\"8\"/><text class=\"f-t t-m t-p\" x=\"292\" y=\"173\" text-anchor=\"start\">forma triângulo</text><text class=\"f-t t-m t-cos\" x=\"380\" y=\"323\" text-anchor=\"middle\">3 na mesma reta: não forma</text><text class=\"f-t t-l\" x=\"320\" y=\"413\" text-anchor=\"middle\">4 pontos na reta e 3 fora dela</text>"
+     },
+     {
+      "alt": 390,
+      "svg": "<polygon class=\"f-tri\" points=\"100,295 220,295 300,40\"/><line class=\"f-r\" x1=\"100\" y1=\"295\" x2=\"300\" y2=\"40\"/><line class=\"f-r\" x1=\"220\" y1=\"295\" x2=\"300\" y2=\"40\"/><line class=\"f-ax\" x1=\"56\" y1=\"295\" x2=\"584\" y2=\"295\"/><line class=\"f-r\" x1=\"100\" y1=\"295\" x2=\"220\" y2=\"295\"/><line class=\"f-cos\" x1=\"220\" y1=\"295\" x2=\"540\" y2=\"295\"/><circle class=\"f-A\" cx=\"100\" cy=\"295\" r=\"8\"/><circle class=\"f-A\" cx=\"220\" cy=\"295\" r=\"8\"/><circle class=\"f-A\" cx=\"390\" cy=\"295\" r=\"8\"/><circle class=\"f-A\" cx=\"540\" cy=\"295\" r=\"8\"/><circle class=\"f-P\" cx=\"110\" cy=\"100\" r=\"8\"/><circle class=\"f-P\" cx=\"300\" cy=\"40\" r=\"8\"/><circle class=\"f-P\" cx=\"505\" cy=\"120\" r=\"8\"/><text class=\"f-t t-m t-p\" x=\"292\" y=\"173\" text-anchor=\"start\">forma triângulo</text><text class=\"f-t t-m t-cos\" x=\"380\" y=\"323\" text-anchor=\"middle\">3 na mesma reta: não forma</text><text class=\"f-t t-l\" x=\"320\" y=\"383\" text-anchor=\"middle\">4 pontos na reta e 3 fora dela</text>"
+     },
+     {
+      "alt": 330,
+      "svg": "<polygon class=\"f-tri\" points=\"100,235 220,235 300,40\"/><line class=\"f-r\" x1=\"100\" y1=\"235\" x2=\"300\" y2=\"40\"/><line class=\"f-r\" x1=\"220\" y1=\"235\" x2=\"300\" y2=\"40\"/><line class=\"f-ax\" x1=\"56\" y1=\"235\" x2=\"584\" y2=\"235\"/><line class=\"f-r\" x1=\"100\" y1=\"235\" x2=\"220\" y2=\"235\"/><line class=\"f-cos\" x1=\"220\" y1=\"235\" x2=\"540\" y2=\"235\"/><circle class=\"f-A\" cx=\"100\" cy=\"235\" r=\"8\"/><circle class=\"f-A\" cx=\"220\" cy=\"235\" r=\"8\"/><circle class=\"f-A\" cx=\"390\" cy=\"235\" r=\"8\"/><circle class=\"f-A\" cx=\"540\" cy=\"235\" r=\"8\"/><circle class=\"f-P\" cx=\"110\" cy=\"85.9\" r=\"8\"/><circle class=\"f-P\" cx=\"300\" cy=\"40\" r=\"8\"/><circle class=\"f-P\" cx=\"505\" cy=\"101.2\" r=\"8\"/><text class=\"f-t t-m t-p\" x=\"292\" y=\"143\" text-anchor=\"start\">forma triângulo</text><text class=\"f-t t-m t-cos\" x=\"380\" y=\"263\" text-anchor=\"middle\">3 na mesma reta: não forma</text><text class=\"f-t t-l\" x=\"320\" y=\"323\" text-anchor=\"middle\">4 pontos na reta e 3 fora dela</text>"
+     },
+     {
+      "alt": 270,
+      "svg": "<polygon class=\"f-tri\" points=\"100,175 220,175 300,40\"/><line class=\"f-r\" x1=\"100\" y1=\"175\" x2=\"300\" y2=\"40\"/><line class=\"f-r\" x1=\"220\" y1=\"175\" x2=\"300\" y2=\"40\"/><line class=\"f-ax\" x1=\"56\" y1=\"175\" x2=\"584\" y2=\"175\"/><line class=\"f-r\" x1=\"100\" y1=\"175\" x2=\"220\" y2=\"175\"/><line class=\"f-cos\" x1=\"220\" y1=\"175\" x2=\"540\" y2=\"175\"/><circle class=\"f-A\" cx=\"100\" cy=\"175\" r=\"8\"/><circle class=\"f-A\" cx=\"220\" cy=\"175\" r=\"8\"/><circle class=\"f-A\" cx=\"390\" cy=\"175\" r=\"8\"/><circle class=\"f-A\" cx=\"540\" cy=\"175\" r=\"8\"/><circle class=\"f-P\" cx=\"110\" cy=\"71.8\" r=\"8\"/><circle class=\"f-P\" cx=\"300\" cy=\"40\" r=\"8\"/><circle class=\"f-P\" cx=\"505\" cy=\"82.4\" r=\"8\"/><text class=\"f-t t-m t-p\" x=\"292\" y=\"113\" text-anchor=\"start\">forma triângulo</text><text class=\"f-t t-m t-cos\" x=\"380\" y=\"203\" text-anchor=\"middle\">3 na mesma reta: não forma</text><text class=\"f-t t-l\" x=\"320\" y=\"263\" text-anchor=\"middle\">4 pontos na reta e 3 fora dela</text>"
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Combinação com repetição",
+   "ideia": [
+    "Você escolhe itens de alguns tipos e pode repetir o tipo. Itens do mesmo tipo são iguais.",
+    "Só importa **quantos de cada tipo** você leva."
+   ],
+   "regra": {
+    "conta": "$CR_{n,p}$ = [b:n + p − 1;p]",
+    "alta": true,
+    "nota": "n é a quantidade de tipos; p é quantos itens você leva."
+   },
+   "porque": {
+    "tit": "Por quê",
+    "txt": [
+     "Cada folha é uma bolinha, e uma divisória separa uma cor da outra. 5 cores pedem 4 divisórias. São [n:3 + 4 = 7] lugares, e você escolhe 3 para as bolinhas."
+    ]
+   },
+   "exemplo": {
+    "p": "Uma loja vende folhas de 5 cores. De quantos jeitos dá para levar 3 folhas, podendo repetir a cor?",
+    "passos": [
+     {
+      "faz": "Os tipos são as cores; os itens são as folhas.",
+      "conta": "n = 5 e p = 3"
+     },
+     {
+      "faz": "Ponha na fórmula.",
+      "conta": "$CR_{5,3}$ = [b:5 + 3 − 1;3] = [b:7;3]"
+     },
+     {
+      "faz": "Calcule como uma combinação comum.",
+      "conta": "$\\frac{7 · 6 · 5}{3 · 2 · 1}$ = $\\frac{210}{6}$ = [r:35 jeitos]"
+     }
+    ]
+   },
+   "cuidado": "Não troque n e p. Aqui p pode ser maior que n: 8 balas de 3 sabores são [n:$C_{10,8}$ = 45] jeitos.",
+   "fig": {
+    "tipo": "svg",
+    "desc": "Três folhas e cinco cores: cada folha é uma bolinha e quatro divisórias separam as cores. No primeiro desenho saem 2 folhas da cor 1 e 1 da cor 3. No segundo, uma da cor 2, uma da cor 4 e uma da cor 5.",
+    "svgs": [
+     {
+      "alt": 330,
+      "svg": "<text class=\"f-t t-l\" x=\"112\" y=\"23\" text-anchor=\"middle\">cor 1</text><text class=\"f-t t-l\" x=\"216\" y=\"23\" text-anchor=\"middle\">cor 2</text><text class=\"f-t t-l\" x=\"320\" y=\"23\" text-anchor=\"middle\">cor 3</text><text class=\"f-t t-l\" x=\"424\" y=\"23\" text-anchor=\"middle\">cor 4</text><text class=\"f-t t-l\" x=\"528\" y=\"23\" text-anchor=\"middle\">cor 5</text><circle class=\"f-P\" cx=\"94\" cy=\"65\" r=\"14\"/><circle class=\"f-P\" cx=\"130\" cy=\"65\" r=\"14\"/><circle class=\"f-P\" cx=\"320\" cy=\"65\" r=\"14\"/><line class=\"f-cos\" x1=\"164\" y1=\"43\" x2=\"164\" y2=\"87\"/><line class=\"f-cos\" x1=\"268\" y1=\"43\" x2=\"268\" y2=\"87\"/><line class=\"f-cos\" x1=\"372\" y1=\"43\" x2=\"372\" y2=\"87\"/><line class=\"f-cos\" x1=\"476\" y1=\"43\" x2=\"476\" y2=\"87\"/><text class=\"f-t t-m\" x=\"320\" y=\"113\" text-anchor=\"middle\">2 da cor 1 e 1 da cor 3</text><circle class=\"f-P\" cx=\"216\" cy=\"215\" r=\"14\"/><circle class=\"f-P\" cx=\"424\" cy=\"215\" r=\"14\"/><circle class=\"f-P\" cx=\"528\" cy=\"215\" r=\"14\"/><line class=\"f-cos\" x1=\"164\" y1=\"193\" x2=\"164\" y2=\"237\"/><line class=\"f-cos\" x1=\"268\" y1=\"193\" x2=\"268\" y2=\"237\"/><line class=\"f-cos\" x1=\"372\" y1=\"193\" x2=\"372\" y2=\"237\"/><line class=\"f-cos\" x1=\"476\" y1=\"193\" x2=\"476\" y2=\"237\"/><text class=\"f-t t-m\" x=\"320\" y=\"263\" text-anchor=\"middle\">1 da cor 2, 1 da cor 4 e 1 da cor 5</text><text class=\"f-t t-m\" x=\"320\" y=\"323\" text-anchor=\"middle\">7 lugares: <tspan style=\"fill:var(--lv-p)\">3 bolinhas</tspan> e <tspan style=\"fill:var(--lv-cos)\">4 divisórias</tspan></text>"
+     },
+     {
+      "alt": 300,
+      "svg": "<text class=\"f-t t-l\" x=\"112\" y=\"23\" text-anchor=\"middle\">cor 1</text><text class=\"f-t t-l\" x=\"216\" y=\"23\" text-anchor=\"middle\">cor 2</text><text class=\"f-t t-l\" x=\"320\" y=\"23\" text-anchor=\"middle\">cor 3</text><text class=\"f-t t-l\" x=\"424\" y=\"23\" text-anchor=\"middle\">cor 4</text><text class=\"f-t t-l\" x=\"528\" y=\"23\" text-anchor=\"middle\">cor 5</text><circle class=\"f-P\" cx=\"94\" cy=\"65\" r=\"14\"/><circle class=\"f-P\" cx=\"130\" cy=\"65\" r=\"14\"/><circle class=\"f-P\" cx=\"320\" cy=\"65\" r=\"14\"/><line class=\"f-cos\" x1=\"164\" y1=\"43\" x2=\"164\" y2=\"87\"/><line class=\"f-cos\" x1=\"268\" y1=\"43\" x2=\"268\" y2=\"87\"/><line class=\"f-cos\" x1=\"372\" y1=\"43\" x2=\"372\" y2=\"87\"/><line class=\"f-cos\" x1=\"476\" y1=\"43\" x2=\"476\" y2=\"87\"/><text class=\"f-t t-m\" x=\"320\" y=\"113\" text-anchor=\"middle\">2 da cor 1 e 1 da cor 3</text><circle class=\"f-P\" cx=\"216\" cy=\"185\" r=\"14\"/><circle class=\"f-P\" cx=\"424\" cy=\"185\" r=\"14\"/><circle class=\"f-P\" cx=\"528\" cy=\"185\" r=\"14\"/><line class=\"f-cos\" x1=\"164\" y1=\"163\" x2=\"164\" y2=\"207\"/><line class=\"f-cos\" x1=\"268\" y1=\"163\" x2=\"268\" y2=\"207\"/><line class=\"f-cos\" x1=\"372\" y1=\"163\" x2=\"372\" y2=\"207\"/><line class=\"f-cos\" x1=\"476\" y1=\"163\" x2=\"476\" y2=\"207\"/><text class=\"f-t t-m\" x=\"320\" y=\"233\" text-anchor=\"middle\">1 da cor 2, 1 da cor 4 e 1 da cor 5</text><text class=\"f-t t-m\" x=\"320\" y=\"293\" text-anchor=\"middle\">7 lugares: <tspan style=\"fill:var(--lv-p)\">3 bolinhas</tspan> e <tspan style=\"fill:var(--lv-cos)\">4 divisórias</tspan></text>"
+     },
+     {
+      "alt": 240,
+      "svg": "<text class=\"f-t t-l\" x=\"112\" y=\"23\" text-anchor=\"middle\">cor 1</text><text class=\"f-t t-l\" x=\"216\" y=\"23\" text-anchor=\"middle\">cor 2</text><text class=\"f-t t-l\" x=\"320\" y=\"23\" text-anchor=\"middle\">cor 3</text><text class=\"f-t t-l\" x=\"424\" y=\"23\" text-anchor=\"middle\">cor 4</text><text class=\"f-t t-l\" x=\"528\" y=\"23\" text-anchor=\"middle\">cor 5</text><circle class=\"f-P\" cx=\"94\" cy=\"65\" r=\"14\"/><circle class=\"f-P\" cx=\"130\" cy=\"65\" r=\"14\"/><circle class=\"f-P\" cx=\"320\" cy=\"65\" r=\"14\"/><line class=\"f-cos\" x1=\"164\" y1=\"43\" x2=\"164\" y2=\"87\"/><line class=\"f-cos\" x1=\"268\" y1=\"43\" x2=\"268\" y2=\"87\"/><line class=\"f-cos\" x1=\"372\" y1=\"43\" x2=\"372\" y2=\"87\"/><line class=\"f-cos\" x1=\"476\" y1=\"43\" x2=\"476\" y2=\"87\"/><text class=\"f-t t-m\" x=\"320\" y=\"113\" text-anchor=\"middle\">2 da cor 1 e 1 da cor 3</text><circle class=\"f-P\" cx=\"216\" cy=\"155\" r=\"14\"/><circle class=\"f-P\" cx=\"424\" cy=\"155\" r=\"14\"/><circle class=\"f-P\" cx=\"528\" cy=\"155\" r=\"14\"/><line class=\"f-cos\" x1=\"164\" y1=\"133\" x2=\"164\" y2=\"177\"/><line class=\"f-cos\" x1=\"268\" y1=\"133\" x2=\"268\" y2=\"177\"/><line class=\"f-cos\" x1=\"372\" y1=\"133\" x2=\"372\" y2=\"177\"/><line class=\"f-cos\" x1=\"476\" y1=\"133\" x2=\"476\" y2=\"177\"/><text class=\"f-t t-m\" x=\"320\" y=\"203\" text-anchor=\"middle\">1 da cor 2, 1 da cor 4 e 1 da cor 5</text>"
+     }
+    ]
+   }
+  }
+ ]
+}

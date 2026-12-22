@@ -7,13 +7,11 @@ import { Caderno, useMesa, type Aba } from './folha/Caderno';
 
 /** letras que cabem no botão, ao lado de "Levar para a véspera" */
 const CABE = 26;
-/** O nome do próximo tópico no botão: o comprido fica só com a parte antes dos dois-pontos (ou da 1.ª vírgula); se essa
- *  parte é o nome do tópico de agora, com a de depois. Vazio quando nem assim cabe. */
+/** O nome do próximo tópico no botão: do comprido fica só a parte antes dos dois-pontos. Vazio quando nem assim cabe (ou
+ *  quando essa parte é o nome do tópico de agora): o botão diz "Próximo tópico". */
 export function nomeCurto(t: string, atual: string): string {
-  if (t.length <= CABE) return t;
-  const [a, b] = t.split(': '), corta = (x: string) => (x.length <= CABE ? x : x.split(/, | — /)[0]);
-  const n = b && a === atual ? corta(b.charAt(0).toUpperCase() + b.slice(1)) : corta(a);
-  return n.length <= CABE ? n : '';
+  const n = t.length <= CABE ? t : t.split(/: | — /)[0];
+  return n.length <= CABE && n !== atual ? n : '';
 }
 
 /**

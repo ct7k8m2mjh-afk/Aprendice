@@ -1,0 +1,220 @@
+{
+ "id": "M13.2",
+ "folhas": [
+  {
+   "titulo": "Arranjos e permutações",
+   "ideia": [
+    "As duas contam **filas**: trocar a ordem dá um resultado diferente.",
+    "O sinal ! é o **fatorial**: [n:4! = 4 · 3 · 2 · 1 = 24]. E [n:0! = 1]."
+   ],
+   "regra": {
+    "tabela": {
+     "cab": [
+      "",
+      "quem entra",
+      "a conta"
+     ],
+     "lin": [
+      [
+       "Permutação",
+       "todos os n",
+       "$P_{n}$ = n!"
+      ],
+      [
+       "Arranjo",
+       "só p dos n",
+       "$A_{n,p}$ = $\\frac{n!}{(n − p)!}$"
+      ]
+     ]
+    }
+   },
+   "porque": {
+    "tit": "Por que dividir",
+    "txt": [
+     "O n! põe todos na fila. Dividir por (n − p)! tira quem ficou fora. Se p = n, ninguém fica fora: [n:$A_{n,n}$ = $P_{n}$]."
+    ]
+   },
+   "exemplo": {
+    "p": "São 8 nadadores na final. De quantos jeitos o pódio de 3 lugares pode ficar?",
+    "passos": [
+     {
+      "faz": "Só 3 dos 8 entram, e a ordem importa: é arranjo.",
+      "conta": "n = 8 e p = 3"
+     },
+     {
+      "faz": "Ponha na fórmula.",
+      "conta": "$A_{8,3}$ = $\\frac{8!}{(8 − 3)!}$ = $\\frac{8!}{5!}$"
+     },
+     {
+      "faz": "Abra o 8! até chegar no 5! e corte o 5!.",
+      "conta": "$\\frac{8 · 7 · 6 · 5!}{5!}$ = 8 · 7 · 6"
+     },
+     {
+      "faz": "Multiplique.",
+      "conta": "8 · 7 · 6 = [r:336 pódios]"
+     }
+    ]
+   },
+   "cuidado": "Não divida os números antes de abrir: [n:$\\frac{8!}{4!}$ não é 2!]. É [n:8 · 7 · 6 · 5 = 1 680].",
+   "fig": {
+    "tipo": "svg",
+    "desc": "Pódio com 5 corredores: 5 opções para o 1.º lugar, 4 para o 2.º e 3 para o 3.º. O 2 · 1 de quem fica fora aparece em cima e embaixo da fração e se corta. Sobram 5 · 4 · 3 = 60.",
+    "svgs": [
+     {
+      "alt": 390,
+      "svg": "<text class=\"f-t t-m t-p\" x=\"108\" y=\"53\" text-anchor=\"middle\">1.º lugar</text><text class=\"f-t t-m t-p\" x=\"214\" y=\"53\" text-anchor=\"middle\">2.º lugar</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"53\" text-anchor=\"middle\">3.º lugar</text><text class=\"f-t t-m t-cos\" x=\"479\" y=\"53\" text-anchor=\"middle\">ficam fora</text><rect class=\"f-b1\" x=\"64\" y=\"85\" width=\"88\" height=\"75\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--folha)\" x=\"108\" y=\"133.5\" text-anchor=\"middle\">5</text><rect class=\"f-b1\" x=\"170\" y=\"85\" width=\"88\" height=\"75\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--folha)\" x=\"214\" y=\"133.5\" text-anchor=\"middle\">4</text><rect class=\"f-b1\" x=\"276\" y=\"85\" width=\"88\" height=\"75\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--folha)\" x=\"320\" y=\"133.5\" text-anchor=\"middle\">3</text><rect class=\"f-b0\" x=\"382\" y=\"85\" width=\"88\" height=\"75\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"426\" y=\"133.5\" text-anchor=\"middle\">2</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"398\" y1=\"150\" x2=\"454\" y2=\"95\"/><rect class=\"f-b0\" x=\"488\" y=\"85\" width=\"88\" height=\"75\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"532\" y=\"133.5\" text-anchor=\"middle\">1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"504\" y1=\"150\" x2=\"560\" y2=\"95\"/><line class=\"f-r\" x1=\"58\" y1=\"175\" x2=\"582\" y2=\"175\"/><rect class=\"f-b0\" x=\"382\" y=\"190\" width=\"88\" height=\"75\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"426\" y=\"238.5\" text-anchor=\"middle\">2</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"398\" y1=\"255\" x2=\"454\" y2=\"200\"/><rect class=\"f-b0\" x=\"488\" y=\"190\" width=\"88\" height=\"75\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"532\" y=\"238.5\" text-anchor=\"middle\">1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"504\" y1=\"255\" x2=\"560\" y2=\"200\"/><text class=\"f-t\" x=\"214\" y=\"233\" text-anchor=\"middle\">corte o que se repete</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"353\" text-anchor=\"middle\">5 · 4 · 3 = 60 pódios</text>"
+     },
+     {
+      "alt": 330,
+      "svg": "<text class=\"f-t t-m t-p\" x=\"108\" y=\"53\" text-anchor=\"middle\">1.º lugar</text><text class=\"f-t t-m t-p\" x=\"214\" y=\"53\" text-anchor=\"middle\">2.º lugar</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"53\" text-anchor=\"middle\">3.º lugar</text><text class=\"f-t t-m t-cos\" x=\"479\" y=\"53\" text-anchor=\"middle\">ficam fora</text><rect class=\"f-b1\" x=\"64\" y=\"85\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--folha)\" x=\"108\" y=\"126\" text-anchor=\"middle\">5</text><rect class=\"f-b1\" x=\"170\" y=\"85\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--folha)\" x=\"214\" y=\"126\" text-anchor=\"middle\">4</text><rect class=\"f-b1\" x=\"276\" y=\"85\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--folha)\" x=\"320\" y=\"126\" text-anchor=\"middle\">3</text><rect class=\"f-b0\" x=\"382\" y=\"85\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"426\" y=\"126\" text-anchor=\"middle\">2</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"398\" y1=\"135\" x2=\"454\" y2=\"95\"/><rect class=\"f-b0\" x=\"488\" y=\"85\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"532\" y=\"126\" text-anchor=\"middle\">1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"504\" y1=\"135\" x2=\"560\" y2=\"95\"/><line class=\"f-r\" x1=\"58\" y1=\"160\" x2=\"582\" y2=\"160\"/><rect class=\"f-b0\" x=\"382\" y=\"175\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"426\" y=\"216\" text-anchor=\"middle\">2</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"398\" y1=\"225\" x2=\"454\" y2=\"185\"/><rect class=\"f-b0\" x=\"488\" y=\"175\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"532\" y=\"216\" text-anchor=\"middle\">1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"504\" y1=\"225\" x2=\"560\" y2=\"185\"/><text class=\"f-t\" x=\"214\" y=\"203\" text-anchor=\"middle\">corte o que se repete</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"293\" text-anchor=\"middle\">5 · 4 · 3 = 60 pódios</text>"
+     },
+     {
+      "alt": 300,
+      "svg": "<text class=\"f-t t-m t-p\" x=\"108\" y=\"23\" text-anchor=\"middle\">1.º lugar</text><text class=\"f-t t-m t-p\" x=\"214\" y=\"23\" text-anchor=\"middle\">2.º lugar</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"23\" text-anchor=\"middle\">3.º lugar</text><text class=\"f-t t-m t-cos\" x=\"479\" y=\"23\" text-anchor=\"middle\">ficam fora</text><rect class=\"f-b1\" x=\"64\" y=\"55\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--folha)\" x=\"108\" y=\"96\" text-anchor=\"middle\">5</text><rect class=\"f-b1\" x=\"170\" y=\"55\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--folha)\" x=\"214\" y=\"96\" text-anchor=\"middle\">4</text><rect class=\"f-b1\" x=\"276\" y=\"55\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--folha)\" x=\"320\" y=\"96\" text-anchor=\"middle\">3</text><rect class=\"f-b0\" x=\"382\" y=\"55\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"426\" y=\"96\" text-anchor=\"middle\">2</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"398\" y1=\"105\" x2=\"454\" y2=\"65\"/><rect class=\"f-b0\" x=\"488\" y=\"55\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"532\" y=\"96\" text-anchor=\"middle\">1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"504\" y1=\"105\" x2=\"560\" y2=\"65\"/><line class=\"f-r\" x1=\"58\" y1=\"130\" x2=\"582\" y2=\"130\"/><rect class=\"f-b0\" x=\"382\" y=\"145\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"426\" y=\"186\" text-anchor=\"middle\">2</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"398\" y1=\"195\" x2=\"454\" y2=\"155\"/><rect class=\"f-b0\" x=\"488\" y=\"145\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"532\" y=\"186\" text-anchor=\"middle\">1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"504\" y1=\"195\" x2=\"560\" y2=\"155\"/><text class=\"f-t\" x=\"214\" y=\"173\" text-anchor=\"middle\">corte o que se repete</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"293\" text-anchor=\"middle\">5 · 4 · 3 = 60 pódios</text>"
+     },
+     {
+      "alt": 270,
+      "svg": "<text class=\"f-t t-m t-p\" x=\"108\" y=\"23\" text-anchor=\"middle\">1.º lugar</text><text class=\"f-t t-m t-p\" x=\"214\" y=\"23\" text-anchor=\"middle\">2.º lugar</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"23\" text-anchor=\"middle\">3.º lugar</text><text class=\"f-t t-m t-cos\" x=\"479\" y=\"23\" text-anchor=\"middle\">ficam fora</text><rect class=\"f-b1\" x=\"64\" y=\"55\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--folha)\" x=\"108\" y=\"96\" text-anchor=\"middle\">5</text><rect class=\"f-b1\" x=\"170\" y=\"55\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--folha)\" x=\"214\" y=\"96\" text-anchor=\"middle\">4</text><rect class=\"f-b1\" x=\"276\" y=\"55\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--folha)\" x=\"320\" y=\"96\" text-anchor=\"middle\">3</text><rect class=\"f-b0\" x=\"382\" y=\"55\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"426\" y=\"96\" text-anchor=\"middle\">2</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"398\" y1=\"105\" x2=\"454\" y2=\"65\"/><rect class=\"f-b0\" x=\"488\" y=\"55\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"532\" y=\"96\" text-anchor=\"middle\">1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"504\" y1=\"105\" x2=\"560\" y2=\"65\"/><line class=\"f-r\" x1=\"58\" y1=\"130\" x2=\"582\" y2=\"130\"/><rect class=\"f-b0\" x=\"382\" y=\"145\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"426\" y=\"186\" text-anchor=\"middle\">2</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"398\" y1=\"195\" x2=\"454\" y2=\"155\"/><rect class=\"f-b0\" x=\"488\" y=\"145\" width=\"88\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:32px;fill:var(--tinta)\" x=\"532\" y=\"186\" text-anchor=\"middle\">1</text><line class=\"f-r\" style=\"stroke:var(--lv-cos);stroke-width:3.5\" x1=\"504\" y1=\"195\" x2=\"560\" y2=\"155\"/><text class=\"f-t\" x=\"214\" y=\"173\" text-anchor=\"middle\">corte o que se repete</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"263\" text-anchor=\"middle\">5 · 4 · 3 = 60 pódios</text>"
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Letras repetidas e roda",
+   "ideia": [
+    "**Anagrama** é uma troca na ordem das letras de uma palavra, mesmo sem sentido.",
+    "Com letra repetida, divida: a e b dizem quantas vezes cada uma aparece. Na roda, girar não muda nada."
+   ],
+   "regra": {
+    "tabela": {
+     "lin": [
+      [
+       "Com repetição",
+       "$P_{n}^{a,b}$ = $\\frac{n!}{a! · b!}$"
+      ],
+      [
+       "Em roda (circular)",
+       "$PC_{n}$ = (n − 1)!"
+      ]
+     ]
+    }
+   },
+   "exemplo": {
+    "p": "Quantos anagramas tem a palavra BANANA?",
+    "passos": [
+     {
+      "faz": "São 6 letras: 3 A, 2 N e 1 B.",
+      "conta": "n = 6, a = 3, b = 2"
+     },
+     {
+      "faz": "Divida pelo fatorial de cada letra repetida.",
+      "conta": "P = $\\frac{6!}{3! · 2!}$ = $\\frac{720}{6 · 2}$"
+     },
+     {
+      "faz": "Calcule.",
+      "conta": "P = $\\frac{720}{12}$ = [r:60 anagramas]"
+     }
+    ]
+   },
+   "mais": [
+    {
+     "tit": "Em volta da mesa",
+     "txt": "4 pessoas em volta de uma mesa: [n:(4 − 1)! = 3! = 6] rodas."
+    },
+    {
+     "tit": "Quem fica junto vira um bloco",
+     "txt": "5 pessoas na fila, com Ana e Bia juntas: 4! ordens do bloco com os outros, vezes 2! trocas dentro do bloco: [n:24 · 2 = 48]."
+    }
+   ],
+   "cuidado": "O (n − 1)! só vale na roda, que não tem começo. Na fila, use n!.",
+   "fig": {
+    "tipo": "svg",
+    "desc": "Mesa redonda com A, B, C e D. Quando todos giram um lugar, a roda continua a mesma. Na fila, A B C D e D A B C são duas filas diferentes.",
+    "svgs": [
+     {
+      "alt": 390,
+      "svg": "<circle class=\"f-tri\" cx=\"156\" cy=\"145\" r=\"46\"/><circle class=\"f-c\" cx=\"156\" cy=\"145\" r=\"46\"/><circle class=\"f-b1\" cx=\"156\" cy=\"65\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"156\" y=\"72\" text-anchor=\"middle\">A</text><circle class=\"f-esp\" cx=\"236\" cy=\"145\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"236\" y=\"152\" text-anchor=\"middle\">B</text><circle class=\"f-esp\" cx=\"156\" cy=\"225\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"156\" y=\"232\" text-anchor=\"middle\">C</text><circle class=\"f-esp\" cx=\"76\" cy=\"145\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"76\" y=\"152\" text-anchor=\"middle\">D</text><circle class=\"f-tri\" cx=\"484\" cy=\"145\" r=\"46\"/><circle class=\"f-c\" cx=\"484\" cy=\"145\" r=\"46\"/><circle class=\"f-esp\" cx=\"484\" cy=\"65\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"484\" y=\"72\" text-anchor=\"middle\">D</text><circle class=\"f-b1\" cx=\"564\" cy=\"145\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"564\" y=\"152\" text-anchor=\"middle\">A</text><circle class=\"f-esp\" cx=\"484\" cy=\"225\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"484\" y=\"232\" text-anchor=\"middle\">B</text><circle class=\"f-esp\" cx=\"404\" cy=\"145\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"404\" y=\"152\" text-anchor=\"middle\">C</text><path class=\"f-arco\" d=\"M193.6 41.6L200.7 44.5L207.6 47.9L214.3 51.7L220.7 56L226.7 60.7L232.4 65.9L237.7 71.4L242.7 77.3L247.2 83.5L251.3 90L254.9 96.8\" style=\"fill:none\"/><polygon class=\"f-seta\" points=\"262,113.9 261.4,99.6 252.5,103.2\"/><text class=\"f-t t-m t-p\" x=\"320\" y=\"153\" text-anchor=\"middle\">a mesma</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"179\" text-anchor=\"middle\">roda</text><rect class=\"f-b1\" x=\"63\" y=\"285\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"84\" y=\"313\" text-anchor=\"middle\">A</text><rect class=\"f-b0\" x=\"111\" y=\"285\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"132\" y=\"313\" text-anchor=\"middle\">B</text><rect class=\"f-b0\" x=\"159\" y=\"285\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"180\" y=\"313\" text-anchor=\"middle\">C</text><rect class=\"f-b0\" x=\"207\" y=\"285\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"228\" y=\"313\" text-anchor=\"middle\">D</text><rect class=\"f-b0\" x=\"391\" y=\"285\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"412\" y=\"313\" text-anchor=\"middle\">D</text><rect class=\"f-b1\" x=\"439\" y=\"285\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"460\" y=\"313\" text-anchor=\"middle\">A</text><rect class=\"f-b0\" x=\"487\" y=\"285\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"508\" y=\"313\" text-anchor=\"middle\">B</text><rect class=\"f-b0\" x=\"535\" y=\"285\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"556\" y=\"313\" text-anchor=\"middle\">C</text><text class=\"f-t t-m t-cos\" x=\"320\" y=\"313\" text-anchor=\"middle\">outra fila</text><text class=\"f-t\" x=\"320\" y=\"353\" text-anchor=\"middle\">A saiu do 1.º lugar</text>"
+     },
+     {
+      "alt": 330,
+      "svg": "<circle class=\"f-tri\" cx=\"156\" cy=\"115\" r=\"38\"/><circle class=\"f-c\" cx=\"156\" cy=\"115\" r=\"38\"/><circle class=\"f-b1\" cx=\"156\" cy=\"43\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"156\" y=\"50\" text-anchor=\"middle\">A</text><circle class=\"f-esp\" cx=\"228\" cy=\"115\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"228\" y=\"122\" text-anchor=\"middle\">B</text><circle class=\"f-esp\" cx=\"156\" cy=\"187\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"156\" y=\"194\" text-anchor=\"middle\">C</text><circle class=\"f-esp\" cx=\"84\" cy=\"115\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"84\" y=\"122\" text-anchor=\"middle\">D</text><circle class=\"f-tri\" cx=\"484\" cy=\"115\" r=\"38\"/><circle class=\"f-c\" cx=\"484\" cy=\"115\" r=\"38\"/><circle class=\"f-esp\" cx=\"484\" cy=\"43\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"484\" y=\"50\" text-anchor=\"middle\">D</text><circle class=\"f-b1\" cx=\"556\" cy=\"115\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"556\" y=\"122\" text-anchor=\"middle\">A</text><circle class=\"f-esp\" cx=\"484\" cy=\"187\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"484\" y=\"194\" text-anchor=\"middle\">B</text><circle class=\"f-esp\" cx=\"412\" cy=\"115\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"412\" y=\"122\" text-anchor=\"middle\">C</text><path class=\"f-arco\" d=\"M190.9 19.2L197.5 21.8L203.9 24.9L210.1 28.5L216 32.5L221.6 36.9L226.9 41.6L231.8 46.7L236.4 52.2L240.6 58L244.3 64L247.7 70.3\" style=\"fill:none\"/><polygon class=\"f-seta\" points=\"254.5,86.6 253.9,72.4 245,76\"/><text class=\"f-t t-m t-p\" x=\"320\" y=\"123\" text-anchor=\"middle\">a mesma</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"149\" text-anchor=\"middle\">roda</text><rect class=\"f-b1\" x=\"63\" y=\"225\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"84\" y=\"253\" text-anchor=\"middle\">A</text><rect class=\"f-b0\" x=\"111\" y=\"225\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"132\" y=\"253\" text-anchor=\"middle\">B</text><rect class=\"f-b0\" x=\"159\" y=\"225\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"180\" y=\"253\" text-anchor=\"middle\">C</text><rect class=\"f-b0\" x=\"207\" y=\"225\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"228\" y=\"253\" text-anchor=\"middle\">D</text><rect class=\"f-b0\" x=\"391\" y=\"225\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"412\" y=\"253\" text-anchor=\"middle\">D</text><rect class=\"f-b1\" x=\"439\" y=\"225\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"460\" y=\"253\" text-anchor=\"middle\">A</text><rect class=\"f-b0\" x=\"487\" y=\"225\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"508\" y=\"253\" text-anchor=\"middle\">B</text><rect class=\"f-b0\" x=\"535\" y=\"225\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"556\" y=\"253\" text-anchor=\"middle\">C</text><text class=\"f-t t-m t-cos\" x=\"320\" y=\"253\" text-anchor=\"middle\">outra fila</text><text class=\"f-t\" x=\"320\" y=\"293\" text-anchor=\"middle\">A saiu do 1.º lugar</text>"
+     },
+     {
+      "alt": 300,
+      "svg": "<circle class=\"f-tri\" cx=\"156\" cy=\"100\" r=\"28\"/><circle class=\"f-c\" cx=\"156\" cy=\"100\" r=\"28\"/><circle class=\"f-b1\" cx=\"156\" cy=\"38\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"156\" y=\"45\" text-anchor=\"middle\">A</text><circle class=\"f-esp\" cx=\"218\" cy=\"100\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"218\" y=\"107\" text-anchor=\"middle\">B</text><circle class=\"f-esp\" cx=\"156\" cy=\"162\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"156\" y=\"169\" text-anchor=\"middle\">C</text><circle class=\"f-esp\" cx=\"94\" cy=\"100\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"94\" y=\"107\" text-anchor=\"middle\">D</text><circle class=\"f-tri\" cx=\"484\" cy=\"100\" r=\"28\"/><circle class=\"f-c\" cx=\"484\" cy=\"100\" r=\"28\"/><circle class=\"f-esp\" cx=\"484\" cy=\"38\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"484\" y=\"45\" text-anchor=\"middle\">D</text><circle class=\"f-b1\" cx=\"546\" cy=\"100\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"546\" y=\"107\" text-anchor=\"middle\">A</text><circle class=\"f-esp\" cx=\"484\" cy=\"162\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"484\" y=\"169\" text-anchor=\"middle\">B</text><circle class=\"f-esp\" cx=\"422\" cy=\"100\" r=\"21\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"422\" y=\"107\" text-anchor=\"middle\">C</text><path class=\"f-arco\" d=\"M187.5 13.5L193.4 16L199.2 18.8L204.8 22L210.1 25.6L215.1 29.5L219.9 33.8L224.4 38.4L228.5 43.4L232.3 48.6L235.7 54L238.7 59.7\" style=\"fill:none\"/><polygon class=\"f-seta\" points=\"245.1,75 244.5,60.8 235.6,64.4\"/><text class=\"f-t t-m t-p\" x=\"320\" y=\"108\" text-anchor=\"middle\">a mesma</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"134\" text-anchor=\"middle\">roda</text><rect class=\"f-b1\" x=\"63\" y=\"195\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"84\" y=\"223\" text-anchor=\"middle\">A</text><rect class=\"f-b0\" x=\"111\" y=\"195\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"132\" y=\"223\" text-anchor=\"middle\">B</text><rect class=\"f-b0\" x=\"159\" y=\"195\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"180\" y=\"223\" text-anchor=\"middle\">C</text><rect class=\"f-b0\" x=\"207\" y=\"195\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"228\" y=\"223\" text-anchor=\"middle\">D</text><rect class=\"f-b0\" x=\"391\" y=\"195\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"412\" y=\"223\" text-anchor=\"middle\">D</text><rect class=\"f-b1\" x=\"439\" y=\"195\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"460\" y=\"223\" text-anchor=\"middle\">A</text><rect class=\"f-b0\" x=\"487\" y=\"195\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"508\" y=\"223\" text-anchor=\"middle\">B</text><rect class=\"f-b0\" x=\"535\" y=\"195\" width=\"42\" height=\"42\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"556\" y=\"223\" text-anchor=\"middle\">C</text><text class=\"f-t t-m t-cos\" x=\"320\" y=\"223\" text-anchor=\"middle\">outra fila</text><text class=\"f-t\" x=\"320\" y=\"263\" text-anchor=\"middle\">A saiu do 1.º lugar</text>"
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Ninguém no próprio lugar",
+   "ideia": [
+    "É a **permutação caótica**: todos trocam de lugar e ninguém fica no seu. Acontece no amigo secreto em que ninguém tira o próprio nome."
+   ],
+   "regra": {
+    "conta": "$D_{n}$ = n! · (1 − $\\frac{1}{1!}$ + $\\frac{1}{2!}$ − $\\frac{1}{3!}$ + …)",
+    "alta": true,
+    "nota": "n é quantos trocam. Os sinais se alternam, e a conta para em $\\frac{1}{n!}$."
+   },
+   "tabela": {
+    "tit": "Valores prontos",
+    "cab": [
+     "n",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "lin": [
+     [
+      "$D_{n}$",
+      "1",
+      "2",
+      "9",
+      "44"
+     ]
+    ]
+   },
+   "exemplo": {
+    "p": "4 amigos sorteiam os nomes entre si. De quantos jeitos ninguém tira o próprio nome?",
+    "passos": [
+     {
+      "faz": "Troque n por 4. A última fração tem 4! embaixo.",
+      "conta": "4! · (1 − $\\frac{1}{1!}$ + $\\frac{1}{2!}$ − $\\frac{1}{3!}$ + $\\frac{1}{4!}$)"
+     },
+     {
+      "faz": "Calcule cada fatorial.",
+      "conta": "24 · (1 − 1 + $\\frac{1}{2}$ − $\\frac{1}{6}$ + $\\frac{1}{24}$)"
+     },
+     {
+      "faz": "Multiplique cada parcela por 24.",
+      "conta": "24 − 24 + 12 − 4 + 1"
+     },
+     {
+      "faz": "Some.",
+      "conta": "$D_{4}$ = [r:9 jeitos]"
+     }
+    ]
+   },
+   "cuidado": "“Ninguém no lugar” não é o contrário de “todos no lugar”. O contrário de todos é pelo menos um fora.",
+   "fig": {
+    "tipo": "svg",
+    "desc": "As 6 ordens das letras A, B e C. Em quatro delas alguma letra fica no próprio lugar. Só em B C A e em C A B nenhuma letra fica no lugar dela.",
+    "svgs": [
+     {
+      "alt": 360,
+      "svg": "<text class=\"f-t t-l\" x=\"77\" y=\"23\" text-anchor=\"middle\">A</text><rect class=\"f-b2\" x=\"54\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"77\" y=\"67\" text-anchor=\"middle\">A</text><text class=\"f-t t-l\" x=\"128\" y=\"23\" text-anchor=\"middle\">B</text><rect class=\"f-b2\" x=\"105\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"128\" y=\"67\" text-anchor=\"middle\">B</text><text class=\"f-t t-l\" x=\"179\" y=\"23\" text-anchor=\"middle\">C</text><rect class=\"f-b2\" x=\"156\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"179\" y=\"67\" text-anchor=\"middle\">C</text><text class=\"f-t t-cos\" x=\"128\" y=\"113\" text-anchor=\"middle\">todas no lugar</text><text class=\"f-t t-l\" x=\"269\" y=\"23\" text-anchor=\"middle\">A</text><rect class=\"f-b0\" x=\"246\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"269\" y=\"67\" text-anchor=\"middle\">B</text><text class=\"f-t t-l\" x=\"320\" y=\"23\" text-anchor=\"middle\">B</text><rect class=\"f-b0\" x=\"297\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"320\" y=\"67\" text-anchor=\"middle\">A</text><text class=\"f-t t-l\" x=\"371\" y=\"23\" text-anchor=\"middle\">C</text><rect class=\"f-b2\" x=\"348\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"371\" y=\"67\" text-anchor=\"middle\">C</text><text class=\"f-t t-cos\" x=\"320\" y=\"113\" text-anchor=\"middle\">C no lugar</text><text class=\"f-t t-l\" x=\"461\" y=\"23\" text-anchor=\"middle\">A</text><rect class=\"f-b1\" x=\"438\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"461\" y=\"67\" text-anchor=\"middle\">B</text><text class=\"f-t t-l\" x=\"512\" y=\"23\" text-anchor=\"middle\">B</text><rect class=\"f-b1\" x=\"489\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"512\" y=\"67\" text-anchor=\"middle\">C</text><text class=\"f-t t-l\" x=\"563\" y=\"23\" text-anchor=\"middle\">C</text><rect class=\"f-b1\" x=\"540\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"563\" y=\"67\" text-anchor=\"middle\">A</text><text class=\"f-t t-p\" x=\"512\" y=\"113\" text-anchor=\"middle\">nenhuma no lugar</text><text class=\"f-t t-l\" x=\"77\" y=\"173\" text-anchor=\"middle\">A</text><rect class=\"f-b2\" x=\"54\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"77\" y=\"217\" text-anchor=\"middle\">A</text><text class=\"f-t t-l\" x=\"128\" y=\"173\" text-anchor=\"middle\">B</text><rect class=\"f-b0\" x=\"105\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"128\" y=\"217\" text-anchor=\"middle\">C</text><text class=\"f-t t-l\" x=\"179\" y=\"173\" text-anchor=\"middle\">C</text><rect class=\"f-b0\" x=\"156\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"179\" y=\"217\" text-anchor=\"middle\">B</text><text class=\"f-t t-cos\" x=\"128\" y=\"263\" text-anchor=\"middle\">A no lugar</text><text class=\"f-t t-l\" x=\"269\" y=\"173\" text-anchor=\"middle\">A</text><rect class=\"f-b0\" x=\"246\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"269\" y=\"217\" text-anchor=\"middle\">C</text><text class=\"f-t t-l\" x=\"320\" y=\"173\" text-anchor=\"middle\">B</text><rect class=\"f-b2\" x=\"297\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"320\" y=\"217\" text-anchor=\"middle\">B</text><text class=\"f-t t-l\" x=\"371\" y=\"173\" text-anchor=\"middle\">C</text><rect class=\"f-b0\" x=\"348\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"371\" y=\"217\" text-anchor=\"middle\">A</text><text class=\"f-t t-cos\" x=\"320\" y=\"263\" text-anchor=\"middle\">B no lugar</text><text class=\"f-t t-l\" x=\"461\" y=\"173\" text-anchor=\"middle\">A</text><rect class=\"f-b1\" x=\"438\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"461\" y=\"217\" text-anchor=\"middle\">C</text><text class=\"f-t t-l\" x=\"512\" y=\"173\" text-anchor=\"middle\">B</text><rect class=\"f-b1\" x=\"489\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"512\" y=\"217\" text-anchor=\"middle\">A</text><text class=\"f-t t-l\" x=\"563\" y=\"173\" text-anchor=\"middle\">C</text><rect class=\"f-b1\" x=\"540\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"563\" y=\"217\" text-anchor=\"middle\">B</text><text class=\"f-t t-p\" x=\"512\" y=\"263\" text-anchor=\"middle\">nenhuma no lugar</text><text class=\"f-t t-l\" x=\"320\" y=\"353\" text-anchor=\"middle\">em cinza, o lugar de cada letra</text>"
+     },
+     {
+      "alt": 330,
+      "svg": "<text class=\"f-t t-l\" x=\"77\" y=\"23\" text-anchor=\"middle\">A</text><rect class=\"f-b2\" x=\"54\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"77\" y=\"67\" text-anchor=\"middle\">A</text><text class=\"f-t t-l\" x=\"128\" y=\"23\" text-anchor=\"middle\">B</text><rect class=\"f-b2\" x=\"105\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"128\" y=\"67\" text-anchor=\"middle\">B</text><text class=\"f-t t-l\" x=\"179\" y=\"23\" text-anchor=\"middle\">C</text><rect class=\"f-b2\" x=\"156\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"179\" y=\"67\" text-anchor=\"middle\">C</text><text class=\"f-t t-cos\" x=\"128\" y=\"113\" text-anchor=\"middle\">todas no lugar</text><text class=\"f-t t-l\" x=\"269\" y=\"23\" text-anchor=\"middle\">A</text><rect class=\"f-b0\" x=\"246\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"269\" y=\"67\" text-anchor=\"middle\">B</text><text class=\"f-t t-l\" x=\"320\" y=\"23\" text-anchor=\"middle\">B</text><rect class=\"f-b0\" x=\"297\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"320\" y=\"67\" text-anchor=\"middle\">A</text><text class=\"f-t t-l\" x=\"371\" y=\"23\" text-anchor=\"middle\">C</text><rect class=\"f-b2\" x=\"348\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"371\" y=\"67\" text-anchor=\"middle\">C</text><text class=\"f-t t-cos\" x=\"320\" y=\"113\" text-anchor=\"middle\">C no lugar</text><text class=\"f-t t-l\" x=\"461\" y=\"23\" text-anchor=\"middle\">A</text><rect class=\"f-b1\" x=\"438\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"461\" y=\"67\" text-anchor=\"middle\">B</text><text class=\"f-t t-l\" x=\"512\" y=\"23\" text-anchor=\"middle\">B</text><rect class=\"f-b1\" x=\"489\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"512\" y=\"67\" text-anchor=\"middle\">C</text><text class=\"f-t t-l\" x=\"563\" y=\"23\" text-anchor=\"middle\">C</text><rect class=\"f-b1\" x=\"540\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"563\" y=\"67\" text-anchor=\"middle\">A</text><text class=\"f-t t-p\" x=\"512\" y=\"113\" text-anchor=\"middle\">nenhuma no lugar</text><text class=\"f-t t-l\" x=\"77\" y=\"173\" text-anchor=\"middle\">A</text><rect class=\"f-b2\" x=\"54\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"77\" y=\"217\" text-anchor=\"middle\">A</text><text class=\"f-t t-l\" x=\"128\" y=\"173\" text-anchor=\"middle\">B</text><rect class=\"f-b0\" x=\"105\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"128\" y=\"217\" text-anchor=\"middle\">C</text><text class=\"f-t t-l\" x=\"179\" y=\"173\" text-anchor=\"middle\">C</text><rect class=\"f-b0\" x=\"156\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"179\" y=\"217\" text-anchor=\"middle\">B</text><text class=\"f-t t-cos\" x=\"128\" y=\"263\" text-anchor=\"middle\">A no lugar</text><text class=\"f-t t-l\" x=\"269\" y=\"173\" text-anchor=\"middle\">A</text><rect class=\"f-b0\" x=\"246\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"269\" y=\"217\" text-anchor=\"middle\">C</text><text class=\"f-t t-l\" x=\"320\" y=\"173\" text-anchor=\"middle\">B</text><rect class=\"f-b2\" x=\"297\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"320\" y=\"217\" text-anchor=\"middle\">B</text><text class=\"f-t t-l\" x=\"371\" y=\"173\" text-anchor=\"middle\">C</text><rect class=\"f-b0\" x=\"348\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"371\" y=\"217\" text-anchor=\"middle\">A</text><text class=\"f-t t-cos\" x=\"320\" y=\"263\" text-anchor=\"middle\">B no lugar</text><text class=\"f-t t-l\" x=\"461\" y=\"173\" text-anchor=\"middle\">A</text><rect class=\"f-b1\" x=\"438\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"461\" y=\"217\" text-anchor=\"middle\">C</text><text class=\"f-t t-l\" x=\"512\" y=\"173\" text-anchor=\"middle\">B</text><rect class=\"f-b1\" x=\"489\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"512\" y=\"217\" text-anchor=\"middle\">A</text><text class=\"f-t t-l\" x=\"563\" y=\"173\" text-anchor=\"middle\">C</text><rect class=\"f-b1\" x=\"540\" y=\"185\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"563\" y=\"217\" text-anchor=\"middle\">B</text><text class=\"f-t t-p\" x=\"512\" y=\"263\" text-anchor=\"middle\">nenhuma no lugar</text><text class=\"f-t t-l\" x=\"320\" y=\"323\" text-anchor=\"middle\">em cinza, o lugar de cada letra</text>"
+     },
+     {
+      "alt": 270,
+      "svg": "<text class=\"f-t t-l\" x=\"77\" y=\"23\" text-anchor=\"middle\">A</text><rect class=\"f-b2\" x=\"54\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"77\" y=\"67\" text-anchor=\"middle\">A</text><text class=\"f-t t-l\" x=\"128\" y=\"23\" text-anchor=\"middle\">B</text><rect class=\"f-b2\" x=\"105\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"128\" y=\"67\" text-anchor=\"middle\">B</text><text class=\"f-t t-l\" x=\"179\" y=\"23\" text-anchor=\"middle\">C</text><rect class=\"f-b2\" x=\"156\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"179\" y=\"67\" text-anchor=\"middle\">C</text><text class=\"f-t t-cos\" x=\"128\" y=\"113\" text-anchor=\"middle\">todas no lugar</text><text class=\"f-t t-l\" x=\"269\" y=\"23\" text-anchor=\"middle\">A</text><rect class=\"f-b0\" x=\"246\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"269\" y=\"67\" text-anchor=\"middle\">B</text><text class=\"f-t t-l\" x=\"320\" y=\"23\" text-anchor=\"middle\">B</text><rect class=\"f-b0\" x=\"297\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"320\" y=\"67\" text-anchor=\"middle\">A</text><text class=\"f-t t-l\" x=\"371\" y=\"23\" text-anchor=\"middle\">C</text><rect class=\"f-b2\" x=\"348\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"371\" y=\"67\" text-anchor=\"middle\">C</text><text class=\"f-t t-cos\" x=\"320\" y=\"113\" text-anchor=\"middle\">C no lugar</text><text class=\"f-t t-l\" x=\"461\" y=\"23\" text-anchor=\"middle\">A</text><rect class=\"f-b1\" x=\"438\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"461\" y=\"67\" text-anchor=\"middle\">B</text><text class=\"f-t t-l\" x=\"512\" y=\"23\" text-anchor=\"middle\">B</text><rect class=\"f-b1\" x=\"489\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"512\" y=\"67\" text-anchor=\"middle\">C</text><text class=\"f-t t-l\" x=\"563\" y=\"23\" text-anchor=\"middle\">C</text><rect class=\"f-b1\" x=\"540\" y=\"35\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"563\" y=\"67\" text-anchor=\"middle\">A</text><text class=\"f-t t-p\" x=\"512\" y=\"113\" text-anchor=\"middle\">nenhuma no lugar</text><text class=\"f-t t-l\" x=\"77\" y=\"143\" text-anchor=\"middle\">A</text><rect class=\"f-b2\" x=\"54\" y=\"155\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"77\" y=\"187\" text-anchor=\"middle\">A</text><text class=\"f-t t-l\" x=\"128\" y=\"143\" text-anchor=\"middle\">B</text><rect class=\"f-b0\" x=\"105\" y=\"155\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"128\" y=\"187\" text-anchor=\"middle\">C</text><text class=\"f-t t-l\" x=\"179\" y=\"143\" text-anchor=\"middle\">C</text><rect class=\"f-b0\" x=\"156\" y=\"155\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"179\" y=\"187\" text-anchor=\"middle\">B</text><text class=\"f-t t-cos\" x=\"128\" y=\"233\" text-anchor=\"middle\">A no lugar</text><text class=\"f-t t-l\" x=\"269\" y=\"143\" text-anchor=\"middle\">A</text><rect class=\"f-b0\" x=\"246\" y=\"155\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"269\" y=\"187\" text-anchor=\"middle\">C</text><text class=\"f-t t-l\" x=\"320\" y=\"143\" text-anchor=\"middle\">B</text><rect class=\"f-b2\" x=\"297\" y=\"155\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"320\" y=\"187\" text-anchor=\"middle\">B</text><text class=\"f-t t-l\" x=\"371\" y=\"143\" text-anchor=\"middle\">C</text><rect class=\"f-b0\" x=\"348\" y=\"155\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"371\" y=\"187\" text-anchor=\"middle\">A</text><text class=\"f-t t-cos\" x=\"320\" y=\"233\" text-anchor=\"middle\">B no lugar</text><text class=\"f-t t-l\" x=\"461\" y=\"143\" text-anchor=\"middle\">A</text><rect class=\"f-b1\" x=\"438\" y=\"155\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"461\" y=\"187\" text-anchor=\"middle\">C</text><text class=\"f-t t-l\" x=\"512\" y=\"143\" text-anchor=\"middle\">B</text><rect class=\"f-b1\" x=\"489\" y=\"155\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"512\" y=\"187\" text-anchor=\"middle\">A</text><text class=\"f-t t-l\" x=\"563\" y=\"143\" text-anchor=\"middle\">C</text><rect class=\"f-b1\" x=\"540\" y=\"155\" width=\"46\" height=\"48\" rx=\"6\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"563\" y=\"187\" text-anchor=\"middle\">B</text><text class=\"f-t t-p\" x=\"512\" y=\"233\" text-anchor=\"middle\">nenhuma no lugar</text>"
+     }
+    ]
+   }
+  }
+ ]
+}

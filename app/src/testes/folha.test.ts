@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { analisaFolha, camposDaFolha, paragrafosDaFolha, textoFolha, validaFolha, type Folha, type FolhasTopico } from '../logica/folha';
+import { analisaFolha, camposDaFolha, minuscula, paragrafosDaFolha, textoFolha, validaFolha, type Folha, type FolhasTopico } from '../logica/folha';
 import type { Licao } from '../logica/revisaoLivro';
 import type { RevisaoGeral } from '../logica/revisaoGeral';
 import { FIGURAS_VIVAS, svgDaFigura } from '../ui/revisao-livro/folha/figura';
@@ -37,7 +37,7 @@ describe('os arquivos das folhas (docs/revisao/FORMATO-LICAO.md)', () => {
   it.each(FOLHAS)('%s: as mesmas partes, na mesma ordem, sem fração na linha e com a resposta marcada', (id, f) => {
     expect(validaFolha(f, id, FIGURAS_VIVAS)).toEqual([]);
     const tudo = camposDaFolha(f).map(textoFolha).join('\n');
-    expect(tudo).not.toMatch(/entendeu|na prova|\bdicas?\b|\bbasta\b|note que|é fácil/i);
+    expect(tudo).not.toMatch(/entendeu|na prova|(?<!\p{L})dicas?(?!\p{L})|\bbasta\b|note que|é fácil/iu);
     expect(tudo).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(tudo).not.toMatch(/ — /);
   });
@@ -58,7 +58,7 @@ describe('texto com marcas', () => {
     expect(analisaFolha('intervalo [0, 2] e ]1, 3[')).toEqual([{ t: 'txt', v: 'intervalo [0, 2] e ]1, 3[' }]);
     expect(htmlFolha('[r:$\\frac{1}{2}$]', { mao: true })).toContain('<u class="fo-r"><span class="fo-fr">');
     expect(htmlFolha('o agudo ([n:menor que 90°]).')).toBe('o agudo <span class="fo-nw">(<span class="fo-nw">menor que 90°</span>).</span>');
-    expect(htmlFolha('x ≤ 3')).toContain('<span class="sr">≤</span>');
+    expect(htmlFolha('x ≤ 3', { mao: true })).toContain('<span class="sr">≤</span>');
     expect(htmlFolha('a < b & c')).toBe('a &lt; b &amp; c');
     expect(htmlFolha('sen 1 110°')).toContain('<span class="fo-nw">1\u2009110</span>');
   });
@@ -90,8 +90,13 @@ describe('figura do ciclo', () => {
   });
 });
 
+it('depois de "Cuidado:" a frase segue em minúscula, e a letra de conta não muda', () => {
+  expect(['Não some.', 'O giro começa.', 'A mediana divide.', 'A − B é outro conjunto.', 'Em x² = 3x', 'P(A) vai até 1.', 'MMC não é MDC.'].map(minuscula)).toEqual(['não some.', 'o giro começa.', 'a mediana divide.', 'A − B é outro conjunto.', 'em x² = 3x', 'P(A) vai até 1.', 'MMC não é MDC.']);
+});
+
 it('o nome do próximo tópico cabe no botão', () => {
   expect(nomeCurto('Teorema de Tales', 'x')).toBe('Teorema de Tales');
-  expect(nomeCurto('Determinantes: propriedades, Laplace, Chió e Vandermonde', 'Determinantes')).toBe('Propriedades');
+  expect(nomeCurto('Determinantes: propriedades, Laplace, Chió e Vandermonde', 'Determinantes')).toBe('');
+  expect(nomeCurto('Isometrias: translação, rotação e reflexões', 'x')).toBe('Isometrias');
   for (const [i, t] of geral.entries()) if (i) expect(nomeCurto(t.titulo, geral[i - 1].titulo).length, t.titulo).toBeLessThanOrEqual(26);
 });
