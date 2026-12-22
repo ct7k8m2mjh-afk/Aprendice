@@ -602,38 +602,38 @@
    "passos": [
     {
      "faz": "Ligue a manivela à engrenagem A",
-     "conta": "fA = fM = 2,4 Hz",
-     "porque": "A manivela M está presa à engrenagem A e gira junto com ela.",
+     "conta": "f_A = f_M = 2,4 Hz",
+     "porque": "A manivela M está presa à engrenagem A e gira junto com ela; 2,4 Hz (voltas por segundo) vem do enunciado.",
      "tipo": "localizar"
     },
     {
      "faz": "Iguale as velocidades nos dentes",
-     "conta": "fA·RA = fB·RB",
-     "porque": "Os dentes de A e de B se encaixam; a borda das duas anda a mesma distância no mesmo tempo.",
+     "conta": "v_A = v_B → 2π × R_A × f_A = 2π × R_B × f_B → R_A × f_A = R_B × f_B",
+     "porque": "Os dentes se encaixam, então as duas bordas andam com a mesma velocidade. Cada volta percorre 2π × raio, e f é o número de voltas por segundo. O 2π cancela.",
      "tipo": "comparar"
     },
     {
-     "faz": "Isole fB e use RA = 3RB",
-     "conta": "fB = fA·RA/RB → fB = 2,4 × 3RB/RB → fB = 2,4 × 3 = 7,2 Hz",
-     "porque": "O RB de cima cancela com o de baixo; a engrenagem três vezes menor gira três vezes mais.",
+     "faz": "Isole f_B e use R_A = 3 × R_B",
+     "conta": "f_B = (R_A × f_A)/R_B → f_B = (3 × R_B × 2,4)/R_B → f_B = 3 × 2,4 = 7,2 Hz",
+     "porque": "O R_B que multiplica passa dividindo. O raio de A é o triplo do de B (enunciado), e o R_B cancela: a engrenagem três vezes menor gira três vezes mais.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para o cesto",
-     "conta": "fR = fB = 7,2 Hz",
-     "porque": "B e a roda R giram presas ao mesmo eixo, e R é fixa no cesto.",
+     "conta": "f_cesto = f_B = 7,2 Hz",
+     "porque": "B e a roda R giram presas ao mesmo eixo, e a roda é fixa no cesto: mesmas voltas por segundo. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — o cesto gira a 7,2 Hz.",
    "checagem": "Conte dentes: se A tem três vezes o raio de B, tem três vezes o número de dentes; uma volta de A empurra o número de dentes de três voltas de B. Em 2,4 voltas por segundo de A, B dá 3 × 2,4 = 7,2 voltas por segundo.",
    "erradas": {
-    "B": "3,6 Hz não confere: daria fB/fA = 1,5, mas a razão das frequências é a razão inversa dos raios, RA/RB = 3.",
-    "C": "4,8 Hz não confere: daria fB/fA = 2, o que exigiria o raio de A ser o dobro do de B, e ele é o triplo.",
-    "D": "6,0 Hz não confere: daria fB/fA = 2,5, e a razão dos raios é 3.",
-    "E": "10,8 Hz não confere: daria fB/fA = 4,5, e a razão dos raios é 3; como B e R estão no mesmo eixo, o cesto não muda de frequência em relação a B."
+    "B": "B sai de misturar raio com diâmetro: comparar o raio de A (3 × R_B) com o diâmetro de B (2 × R_B) dá 3/2, e 2,4 × 3/2 = 3,6 Hz. Raio com raio, a razão é 3: 2,4 × 3 = 7,2 Hz.",
+    "C": "C sai de usar a diferença dos raios em vez da razão: 3 × R_B − R_B = 2 × R_B, e 2,4 × 2 = 4,8 Hz. O que conta é quantas vezes A é maior que B: 3 vezes, 2,4 × 3 = 7,2 Hz.",
+    "D": "D não confere: 6,0/2,4 = 2,5, e a razão dos raios é 3. O engano que chega perto é somar o 3 em vez de multiplicar (2,4 + 3 = 5,4). O certo é 2,4 × 3 = 7,2 Hz.",
+    "E": "E não confere: 10,8 = 7,2 × 1,5, e nada no mecanismo multiplica por 1,5. O engano que chega perto é achar que a roda R, maior, ainda aumenta a frequência depois de B. As duas estão no mesmo eixo e dão as mesmas voltas por segundo: 7,2 Hz."
    },
-   "armadilha": "Achar que a roda R, por ser grande, gira mais devagar que B: no mesmo eixo a frequência é a mesma; e quem inverte a razão divide por 3 em vez de multiplicar.",
+   "armadilha": "Misturar raio com diâmetro: comparar o raio de A (3 × R_B) com o diâmetro de B (2 × R_B) dá 2,4 × 3/2 = 3,6 Hz e leva à B.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência do cesto quando a manivela gira a 2,4 Hz e o raio de A é o triplo do de B.",
@@ -649,24 +649,16 @@
   ],
   "quadro": [
    {
-    "linha": "fA·RA = fB·RB",
-    "nota": "dentes acoplados: mesma velocidade linear"
+    "linha": "R_A × f_A = R_B × f_B",
+    "nota": "dentes encaixados: mesma velocidade na borda"
    },
    {
-    "linha": "fB = fA·RA/RB",
-    "nota": "RB passa dividindo"
-   },
-   {
-    "linha": "fB = 2,4 × 3RB/RB",
-    "nota": "RA = 3RB; o RB se cancela"
-   },
-   {
-    "linha": "fB = 7,2 Hz",
+    "linha": "f_B = 3 × 2,4 = 7,2 Hz",
     "nota": "a menor gira mais"
    },
    {
-    "linha": "fcesto = fB = 7,2 Hz",
-    "nota": "mesmo eixo, mesma frequência"
+    "linha": "f_cesto = f_B = 7,2 Hz",
+    "nota": "mesmo eixo"
    }
   ],
   "visual": {
@@ -688,6 +680,9 @@
    ],
    "data": "2026-11-20",
    "lote": "fis-pend-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
