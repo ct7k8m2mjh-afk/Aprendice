@@ -25,7 +25,17 @@ const GL: Record<string, [string, string]> = {
   'ℝ': ['0 0 14 17', 'M2.2 15.2V3h4.4c6 0 6 6.4 0 6.4H2.2M7 9.4l4.8 5.8M4.6 3v12.2'],
   '∠': ['0 0 14 17', 'M11.4 5 2 15h10.4'],
   '⇔': ['0 0 22 17', 'M5.4 5.4 1.8 9.8l3.6 4.4M16.4 5.4 20 9.8l-3.6 4.4M4 8.2h14M4 11.4h14'],
+  'ℕ': ['0 0 14 17', 'M2.4 15.4V3.2h1.8l7 10.6V3.2M5 5.2v10.2'], 'ℤ': ['0 0 14 17', 'M2.4 3.2h9.4L4.4 15.4h7.8M9 3.2 1.8 15.4h3'],
+  'ℚ': ['0 0 17 17', 'M8 3c-7.6 0-7.6 12.2 0 12.2S15.6 3 8 3ZM5.4 3.9v10.4M9.6 12.6l3.6 3.8'], 'ℂ': ['0 0 14 17', 'M12 4.8C7.6 1 1.6 3.6 1.6 9.2S7.6 17.4 12 13.6M4.8 4v10.4'],
+  '𝕀': ['0 0 9 17', 'M2.2 3.2h4.6M2.2 15.4h4.6M3.4 3.2v12.2M5.7 3.2v12.2'],
   '⟂': ['0 0 14 17', 'M7 3.4v11.8M1.8 15.2h10.4'], '⊥': ['0 0 14 17', 'M7 3.4v11.8M1.8 15.2h10.4'],
+};
+/** no texto corrido, os sinais que a Familjen Grotesk não tem saem desenhados com o traço dela, em vez de vir de outra letra */
+const GT: Record<string, [string, string]> = {
+  '≤': ['0 0 12 17', 'M10.4 3.4 1.8 7.8l8.6 4.4M1.8 15.6h8.6'], '≥': ['0 0 12 17', 'M1.8 3.4l8.6 4.4-8.6 4.4M1.8 15.6h8.6'],
+  '∞': ['0 0 21 17', 'M10.5 10C8.4 6.8 7 6 5.4 6a4 4 0 0 0 0 8c1.6 0 3-.8 5.1-4s3.5-4 5.1-4a4 4 0 0 1 0 8c-1.6 0-3-.8-5.1-4Z'],
+  '≈': GL['≈'], '≠': GL['≠'], '∩': GL['∩'], '∪': GL['∪'], '∈': GL['∈'], '∉': GL['∉'], '⇔': GL['⇔'], '∅': GL['∅'], '⊂': GL['⊂'],
+  'ℕ': GL['ℕ'], 'ℤ': GL['ℤ'], 'ℚ': GL['ℚ'], '𝕀': GL['𝕀'], 'ℝ': GL['ℝ'], 'ℂ': GL['ℂ'],
 };
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -40,8 +50,11 @@ export interface OpHtml {
 interface Pos { p: number; o: OpHtml }
 
 function letras(v: string, d: Pos): string {
-  if (!d.o.mao) return esc(v);
   let out = '';
+  if (!d.o.mao) {
+    for (const ch of v) { const g = GT[ch]; out += g ? `<svg class="fo-gl fo-gt${/[ℕℤℚ𝕀ℝℂ]/u.test(ch) ? ' fo-gc' : ''}" viewBox="${g[0]}" aria-hidden="true"><path d="${g[1]}"/></svg><span class="sr">${ch}</span>` : esc(ch); }
+    return out;
+  }
   for (const ch of v) {
     const g = GL[ch], h = !g ? GLIFOS_MAO[ch] : undefined;
     if (g) out += `<svg class="fo-gl" viewBox="${g[0]}" aria-hidden="true"><path d="${g[1]}"/></svg><span class="sr">${ch}</span>`;
@@ -90,9 +103,27 @@ function mat(ns: NoMat[], d: Pos): string {
     }
   }).join('');
 }
-function nos(ns: NoFolha[], d: Pos): string {
-  return ns.map((n): string => {
+/** o parêntese que abre e a pontuação que fecha ficam na mesma linha da conta que não quebra */
+type NoColado = NoFolha | { t: 'cola'; f: NoFolha[] };
+function cola(ns: NoFolha[]): NoColado[] {
+  const inteiro = (n: NoFolha | undefined) => !!n && (n.t === 'mat' || (n.t === 'marca' && n.m === 'n'));
+  if (!ns.some(inteiro)) return ns;
+  const out: NoColado[] = [];
+  for (let i = 0; i < ns.length; i++) {
+    const n = ns[i];
+    if (!inteiro(n)) { out.push(n); continue; }
+    const f: NoFolha[] = [n], ant = out[out.length - 1], dep = ns[i + 1];
+    const a = ant?.t === 'txt' ? /[(“"]$/.exec(ant.v) : null, b = dep?.t === 'txt' ? /^[.,;:!?)”"]+/.exec(dep.v) : null;
+    if (a && ant?.t === 'txt') { out[out.length - 1] = { t: 'txt', v: ant.v.slice(0, -1) }; f.unshift({ t: 'txt', v: a[0] }); }
+    if (b && dep?.t === 'txt') { ns = [...ns.slice(0, i + 1), { t: 'txt', v: dep.v.slice(b[0].length) }, ...ns.slice(i + 2)]; f.push({ t: 'txt', v: b[0] }); }
+    out.push(f.length > 1 ? { t: 'cola', f } : n);
+  }
+  return out;
+}
+function nos(ns: NoFolha[], d: Pos, colar = true): string {
+  return (d.o.mao || !colar ? ns : cola(ns)).map((n): string => {
     switch (n.t) {
+      case 'cola': return `<span class="fo-nw">${nos(n.f, d, false)}</span>`;
       case 'txt': return texto(n.v, d);
       case 'mat': return d.o.mao ? mat(n.nos, d) : `<span class="fo-nw">${mat(n.nos, d)}</span>`;
       case 'b': return `<b>${nos(n.f, d)}</b>`;

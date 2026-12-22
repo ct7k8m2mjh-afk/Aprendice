@@ -57,6 +57,8 @@ describe('texto com marcas', () => {
     expect(textoFolha('[d:1|2;3|4]')).toBe('1 2; 3 4');
     expect(analisaFolha('intervalo [0, 2] e ]1, 3[')).toEqual([{ t: 'txt', v: 'intervalo [0, 2] e ]1, 3[' }]);
     expect(htmlFolha('[r:$\\frac{1}{2}$]', { mao: true })).toContain('<u class="fo-r"><span class="fo-fr">');
+    expect(htmlFolha('o agudo ([n:menor que 90°]).')).toBe('o agudo <span class="fo-nw">(<span class="fo-nw">menor que 90°</span>).</span>');
+    expect(htmlFolha('x ≤ 3')).toContain('<span class="sr">≤</span>');
     expect(htmlFolha('a < b & c')).toBe('a &lt; b &amp; c');
     expect(htmlFolha('sen 1 110°')).toContain('<span class="fo-nw">1\u2009110</span>');
   });
@@ -91,5 +93,5 @@ describe('figura do ciclo', () => {
 it('o nome do próximo tópico cabe no botão', () => {
   expect(nomeCurto('Teorema de Tales', 'x')).toBe('Teorema de Tales');
   expect(nomeCurto('Determinantes: propriedades, Laplace, Chió e Vandermonde', 'Determinantes')).toBe('Propriedades');
-  for (const [i, t] of geral.entries()) if (i) expect(nomeCurto(t.titulo, geral[i - 1].titulo).length, t.titulo).toBeLessThanOrEqual(34);
+  for (const [i, t] of geral.entries()) if (i) expect(nomeCurto(t.titulo, geral[i - 1].titulo).length, t.titulo).toBeLessThanOrEqual(26);
 });

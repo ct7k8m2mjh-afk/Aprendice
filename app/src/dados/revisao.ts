@@ -244,6 +244,8 @@ export function carregaFolhas(m: MateriaId, id: string): Promise<FolhasTopico | 
     p = carregaIndiceRevisao(m).then((ind) => (ind.folhas?.includes(id) && !PREVIA
       ? fetch(BASE + m + '/revisao/folhas/' + encodeURIComponent(id) + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
       : null));
+    // sem internet na hora: não guarda a falha, para a próxima tentativa buscar de novo
+    p.then((f) => { if (!f) cacheFolhas.delete(k); });
     cacheFolhas.set(k, p);
   }
   return p;

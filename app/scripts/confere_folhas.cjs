@@ -20,6 +20,7 @@ function mede() {
   for (const f of fich.querySelectorAll('.fo-folha')) {
     if (f.scrollHeight > f.clientHeight + 1) P.push(`passa da folha ${f.classList.contains('fo-esq') ? 'esquerda' : 'direita'}: ${f.scrollHeight - f.clientHeight}px a mais`);
     const pe = f.querySelector('.fo-pe');
+    if (pe && pe.lastElementChild && pe.lastElementChild.getBoundingClientRect().right > f.getBoundingClientRect().right - 20 * k) P.push('os botões do pé não cabem');
     if (pe) { const ant = pe.previousElementSibling; if (ant && !ant.classList.contains('fo-figura') && ant.getBoundingClientRect().bottom > pe.getBoundingClientRect().top + 3 * k) P.push('o texto encosta nos botões do pé'); }
     const topo = (e) => (e.getBoundingClientRect().top - f.getBoundingClientRect().top) / k;
     for (const [s, al] of [['p,h2,.fo-cuid,.fo-duas a,.fo-grupo a,.fo-figura', 2], [baixa ? '.fo-ex li' : '.fo-ex li,.fo-tab tr,.fo-regra.fo-quadro tr', 27]]) for (const e of f.querySelectorAll(s)) { const d = ((topo(e) - al) % 30 + 30) % 30; if (d > 1.3 && d < 28.7) P.push(`fora da pauta (${d.toFixed(1)}): ${nome(e)}`); }
