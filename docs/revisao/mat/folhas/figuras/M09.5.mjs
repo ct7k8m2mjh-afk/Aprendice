@@ -9,7 +9,7 @@ const setor = (cx, cy, r, a, b, azul) => {
   return areaLivre(`M${cx} ${cy}L${p(a)}${arc}Z`, azul ? 'f-tri' : 'f-tc') + `<path class="${azul ? 'f-arco' : 'f-cos'}" style="fill:none;stroke-width:3" d="M${p(a)}${arc}"/>`;
 };
 export const desenho = (H) => {
-  const grande = H >= 300, yr = H >= 330 ? 115 : 85, ys = H >= 360 ? 265 : yr + (H >= 270 ? (H >= 300 ? 150 : 120) : 90), yf = H - 15;
+  const grande = H >= 300, yr = H >= 330 ? 115 : 85, ys = H >= 360 ? 265 : yr + (H >= 270 ? 120 : 90), yf = H - 15;
   const R = grande ? 50 : 40, cot = 1 / Math.tan(rad(G)), ym = (yr + ys) / 2, X = (y) => 196 + (ym - y) * cot;
   let o = '';
   [[yr, 1], [ys, 5]].forEach(([y, k]) => {

@@ -1,6 +1,6 @@
 import { texto, seg, area, ponto, pauta } from './ferramentas.mjs';
 export const desc = 'À esquerda, um triângulo com M e N no meio de dois lados: MN é paralela ao lado a e mede a metade dele. À direita, um trapézio de bases B e b, com a base média MN; as duas diagonais cortam essa base média nos pontos P e Q.';
-export const alturas = [300, 270, 240];
+export const alturas = [300, 270, 240, 210];
 export const desenho = (H) => {
   const y0 = pauta(H - 35), h = Math.min(210, y0 - 34), y1 = y0 - h, ym = y0 - h / 2, md = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
   const A = [138, y1], B = [50, y0], C = [264, y0], M = md(A, B), N = md(A, C);

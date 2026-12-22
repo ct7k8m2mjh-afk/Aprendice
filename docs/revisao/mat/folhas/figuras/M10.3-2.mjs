@@ -1,5 +1,5 @@
 import { texto, seg, area, areaLivre, arco, pauta } from './ferramentas.mjs';
-export const desc = 'Triângulo de lados 3, 5 e 7. O ângulo A, entre os lados 3 e 5, é maior que 90 graus e fica em frente ao lado 7, o maior. Do outro lado da reta de baixo, o ângulo que falta para 180 graus é o espelho, de 60 graus.';
+export const desc = 'Triângulo de lados 3, 5 e 7. O ângulo A, entre os lados 3 e 5, é maior que 90 graus e fica em frente ao lado 7, o maior. Do outro lado da reta de baixo, ficam os 60 graus que faltam para 180.';
 export const alturas = [330, 300, 270, 240, 210];
 const rad = (g) => g * Math.PI / 180, n = (x) => Math.round(x * 10) / 10;
 /** fatia de a até b graus, com a borda na cor */
@@ -21,5 +21,5 @@ export const desenho = (H) => {
     + texto(m[0], m[1], '?', { c: 'm p semh', solto: true }) + texto(A[0], y0 + 28, 'A', { c: 'm p' })
     + texto(x0 + 1.5 * u, y0 + 28, 'b = 3', { c: 'm cos' }) + texto((A[0] + B[0]) / 2 + 16, (A[1] + B[1]) / 2 + 2, 'c = 5', { c: 'm cos', a: 'start', solto: true })
     + texto((B[0] + C[0]) / 2 - 14, (B[1] + C[1]) / 2 - 12, 'a = 7', { c: 'm sen', a: 'end', solto: true })
-    + texto(A[0] + (r + 22) * Math.cos(rad(26)), y0 - (r + 22) * Math.sin(rad(26)) + 5, 'espelho: 60°', { c: 'l', a: 'start', solto: true });
+    + texto(A[0] + (r + 22) * Math.cos(rad(26)), y0 - (r + 22) * Math.sin(rad(26)) + 5, 'faltam 60°', { c: 'l', a: 'start', solto: true });
 };

@@ -1,5 +1,5 @@
 import { texto, seg, areaLivre, circulo, ponto, arco } from './ferramentas.mjs';
-export const desc = 'Circunferência de centro O com o arco AB de 100 graus em destaque. O ângulo central AOB mede 100 graus; o ângulo inscrito APB, com a ponta na circunferência, mede 50 graus. O ângulo entre a tangente em A e a corda AB também mede 50 graus.';
+export const desc = 'Circunferência de centro O com o arco AB de 100 graus em destaque. O ângulo central AOB mede 100 graus; o ângulo inscrito APB, com a ponta na circunferência, mede 50 graus. Em traço fino, a tangente em A e a corda AB: o ângulo entre elas também mede 50 graus.';
 export const alturas = [420, 390, 360, 330, 300];
 const rad = (g) => g * Math.PI / 180, n = (x) => Math.round(x * 10) / 10;
 const cunha = (cx, cy, r, a, b, azul) => {
@@ -13,6 +13,9 @@ export const desenho = (H) => {
   const dir = (Q, S) => Math.atan2(Q[1] - S[1], S[0] - Q[0]) * 180 / Math.PI;
   const pa = dir(P, A) + 360, pb = dir(P, B) + 360;
   let o = cunha(cx, cy, 44, 220, 320, false) + cunha(P[0], P[1], 62, pa, pb, true);
+  // a tangente em A (faz 50° com a corda AB) e a corda, em traço discreto
+  const tan = (t) => [A[0] + t * Math.cos(rad(-50)), A[1] - t * Math.sin(rad(-50))], fim = tan((cy + R + 8 - A[1]) / Math.sin(rad(50)));
+  o += seg(...tan(-R * .45), ...fim, 'f-ax') + seg(...A, ...B, 'f-pj') + arco(A[0], A[1], 34, -50, 0, 'f-ax') + texto(A[0] + 48, A[1] + 25, '50°', { c: 'l', solto: true }) + texto(fim[0] - 12, fim[1] + 4, 'tangente em A', { c: 'l', a: 'end', solto: true });
   o += circulo(cx, cy, R) + arco(cx, cy, R, 220, 320, 'f-arco f-g');
   o += grosso(P[0], P[1], A[0], A[1]) + grosso(P[0], P[1], B[0], B[1]) + grosso(cx, cy, A[0], A[1], 1) + grosso(cx, cy, B[0], B[1], 1);
   o += ponto(cx, cy, 'f-A', 5) + ponto(...A, 'f-A', 6) + ponto(...B, 'f-A', 6) + ponto(...P, 'f-P', 7);

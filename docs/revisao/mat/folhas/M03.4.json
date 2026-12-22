@@ -11,18 +11,14 @@
     "nota": "M é o montante, o valor final; C é o capital, o valor do começo; i é a taxa em decimal; t é o tempo, na mesma unidade da taxa."
    },
    "exemplo": {
-    "p": "1 000 reais ficam 3 meses a juros compostos de 10% ao mês. Qual é o montante?",
+    "p": "Quanto viram 1 000 reais em 3 meses, a juros compostos de 10% ao mês?",
     "passos": [
      {
-      "faz": "Escreva a taxa em decimal e some 1.",
-      "conta": "1 + 0,10 = 1,10"
+      "faz": "Ponha na fórmula, com a taxa em decimal.",
+      "conta": "M = 1 000 · $(1 + 0,10)^{3}$"
      },
      {
-      "faz": "Ponha na fórmula. O tempo é [n:t = 3] meses.",
-      "conta": "M = 1 000 · $(1,10)^{3}$"
-     },
-     {
-      "faz": "Faça a potência: [n:1,10 · 1,10 · 1,10.]",
+      "faz": "Some primeiro. Depois, faça a potência: [n:1,10 · 1,10 · 1,10.]",
       "conta": "$(1,10)^{3}$ = 1,331"
      },
      {
@@ -34,10 +30,14 @@
    "mais": [
     {
      "tit": "Quando a potência é grande",
-     "txt": "A questão dá o valor pronto. Com [n:$(1,01)^{12}$ ≈ 1,1268], 5 000 reais viram [n:5 000 · 1,1268 = 5 634 reais]."
+     "txt": "A questão dá o valor pronto. A 1% ao mês por 12 meses, [n:$(1,01)^{12}$ ≈ 1,1268]: são 12,68%, e não 12%."
+    },
+    {
+     "tit": "Taxa ao ano e só 6 meses",
+     "txt": "6 meses são meio ano: [n:t = $\\frac{1}{2}$]. Expoente $\\frac{1}{2}$ é raiz quadrada: a 44% ao ano, [n:$\\sqrt{1,44}$ = 1,20], ou 20%."
     }
    ],
-   "cuidado": "Nos compostos, 1% ao mês não dá 12% ao ano. Em 12 meses, o fator 1,1268 quer dizer 12,68%.",
+   "cuidado": "Não divida a taxa: 44% ao ano não são 22% em 6 meses.",
    "fig": {
     "tipo": "svg",
     "desc": "Cem reais a 10 por cento ao mês em juros compostos: 100, 110, 121, 133,10 e 146,41. Os juros de cada mês são maiores que os do mês anterior.",
@@ -96,18 +96,18 @@
       [
        "Gráfico",
        "reta",
-       "curva que sobe mais"
+       "curva exponencial"
       ]
      ],
      "txt": true
     }
    },
    "exemplo": {
-    "p": "1 000 reais ficam 2 anos a 10% ao ano. Quanto os compostos rendem a mais que os simples?",
+    "p": "1 000 reais, 2 anos, 10% ao ano: quanto a mais rendem os compostos?",
     "passos": [
      {
-      "faz": "Simples: [n:M = C · (1 + i · t).]",
-      "conta": "1 000 · (1 + 0,10 · 2)\n= 1 200"
+      "faz": "Simples: [n:M = C · (1 + i · t).] Antes, 0,10 · 2 = 0,20.",
+      "conta": "1 000 · (1 + 0,20) = 1 200"
      },
      {
       "faz": "Compostos: M = C · $(1 + i)^{t}$.",
@@ -122,7 +122,11 @@
    "mais": [
     {
      "tit": "O nome de cada sequência",
-     "txt": "Soma sempre o mesmo valor: **progressão aritmética** (PA). Multiplica sempre pelo mesmo fator: **progressão geométrica** (PG)."
+     "txt": "Somar o mesmo valor é **progressão aritmética** (PA). Multiplicar pelo mesmo fator é **progressão geométrica** (PG)."
+    },
+    {
+     "tit": "Comparar duas taxas",
+     "txt": "Use o mesmo tempo: 10% por semestre são [n:$(1,10)^{2}$ = 1,21] em 1 ano, ou 21%."
     }
    ],
    "cuidado": "Leia qual é o tipo. “Juros sobre juros” e “capitalização composta” pedem a conta dos compostos.",

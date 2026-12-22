@@ -31,7 +31,8 @@ export function Topico({ t, folhas, i, cap, area, proximo, ferr, ganchos, ir, ir
   const volta = () => { if (i > 0) irFolha(i - 1); else if (pos > 0) ir(cap[pos - 1].id); };
   useGanchos({ avanca: (d) => { if (d > 0) segue(); else volta(); return true; }, enter: segue }, ganchos);
   const { esq, dir } = aula({ f, M, toks: marca, pe: <PeAula rotulo={!ultima ? (depois.length <= CABE ? `Continuar: ${depois}` : 'Continuar') : !proximo ? 'Voltar ao sumário' : nome ? `Próximo: ${nome}` : 'Próximo tópico'} ir={segue} naVespera={ferr.vesp.has(chave)} levar={() => ferr.levar(chave)} /> });
-  const abas: Aba[] = cap.map((x, j) => ({ rot: String(j + 1), dica: x.titulo, atual: x.id === t.id, ir: () => ir(x.id) }));
+  // capítulo de um tópico só: uma aba "1" sozinha não leva a lugar nenhum
+  const abas: Aba[] = cap.length < 2 ? [] : cap.map((x, j) => ({ rot: String(j + 1), dica: x.titulo, atual: x.id === t.id, ir: () => ir(x.id) }));
   return <Caderno M={M} area={area} rotuloAbas="Tópicos do capítulo" abas={abas} troca={`${t.id}|${i}`} esq={esq} dir={dir} />;
 }
 
