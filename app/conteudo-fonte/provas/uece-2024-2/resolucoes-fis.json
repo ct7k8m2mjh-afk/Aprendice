@@ -271,38 +271,44 @@
    "pista": "Qual é a aceleração da esfera dentro da água? E fora dela?",
    "passos": [
     {
+     "faz": "Escreva as forças na água",
+     "conta": "E = Y × V × g | P = X × V × g",
+     "porque": "O empuxo (E, força para cima) é o peso da água deslocada: densidade da água (Y) × volume da esfera (V) × g. O peso (P) é massa × g, e a massa é densidade da esfera (X) × V.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Ache a aceleração na água",
-     "conta": "Y × V × g − X × V × g = X × V × a → a = (Y/X − 1) × g",
-     "porque": "Resultante = empuxo − peso; a massa é X × V.",
+     "conta": "E − P = m × a → Y × V × g − X × V × g = X × V × a → a = (Y/X − 1) × g",
+     "porque": "2ª lei de Newton: a força que sobra é massa × aceleração. Divida tudo por X × V: o volume cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a velocidade na superfície",
-     "conta": "v² = 2 × (Y/X − 1) × g × h",
-     "porque": "Parte do repouso e percorre h.",
+     "conta": "v² = 2 × a × h → v² = 2 × (Y/X − 1) × g × h",
+     "porque": "Torricelli liga a velocidade (v) à distância, sem usar o tempo: v² = v₀² + 2 × a × distância. Vale porque a aceleração é constante. A esfera sai do repouso (v₀ = 0) e percorre h.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a altura no ar",
-     "conta": "v² = 2 × g × H → H = (Y/X − 1) × h",
-     "porque": "No ar ela desacelera com g até parar.",
+     "faz": "Escreva a subida no ar",
+     "conta": "v² = 2 × g × H",
+     "porque": "No ar só age o peso: a esfera freia com g até parar na altura H. É Torricelli de novo, com velocidade final zero.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "(Y/X − 1)h → alternativa D",
-     "porque": "Altura acima da superfície.",
+     "faz": "Iguale as duas",
+     "conta": "2 × g × H = 2 × (Y/X − 1) × g × h → H = (Y/X − 1) × h",
+     "porque": "A velocidade ao sair da água é a mesma do início do salto. O 2 e o g cancelam: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — (Y/X‒1)h.",
    "checagem": "Por trabalho e energia, do repouso no fundo ao repouso no topo: o empuxo trabalha Y × V × g × h (só dentro da água) e o peso trabalha −X × V × g × (h + H) no percurso todo. Soma zero: Y × h = X × (h + H) → H = (Y/X − 1) × h.",
    "erradas": {
-    "A": "(Y/X + 1)h soma o peso ao empuxo na aceleração, como se os dois apontassem para cima.",
-    "B": "hY/X considera só o empuxo dentro da água e esquece que o peso também age ali.",
-    "C": "Quem marca C soma peso e empuxo e divide pela massa de água deslocada (Y·V), não pela massa da esfera: a = (1 + X/Y)g, e H = (X/Y + 1)h. A resultante é empuxo menos peso, sobre X·V."
+    "A": "Sai de somar o peso ao empuxo, como se os dois empurrassem para cima: a = (Y/X + 1) × g. O peso puxa para baixo: a força que sobra é empuxo menos peso.",
+    "B": "Sai de usar só o empuxo dentro da água: a = (Y/X) × g. O peso continua agindo ali e tira 1 da conta: (Y/X − 1).",
+    "C": "Sai de dois enganos: somar peso e empuxo e dividir pela massa de água, Y × V, em vez da massa da esfera, X × V. O certo é empuxo menos peso, sobre X × V."
    },
-   "armadilha": "Dentro da água o peso continua agindo: a aceleração vem de empuxo menos peso, não só do empuxo.",
+   "armadilha": "Esquecer que o peso também age dentro da água e marcar a B, hY/X. A aceleração vem de empuxo menos peso, e daí sai o \"− 1\".",
    "alerta": "",
    "essencial": {
     "pede": "A altura H que a esfera atinge acima da superfície.",
@@ -318,15 +324,19 @@
   ],
   "quadro": [
    {
-    "linha": "Y × V × g − X × V × g = X × V × a",
-    "nota": "empuxo − peso = m × a"
+    "linha": "E = Y × V × g",
+    "nota": "empuxo"
    },
    {
-    "linha": "a = (Y/X − 1) × g",
-    "nota": "divide por X × V"
+    "linha": "P = X × V × g",
+    "nota": "peso"
    },
    {
-    "linha": "v² = 2 × (Y/X − 1) × g × h",
+    "linha": "E − P = m × a → Y × V × g − X × V × g = X × V × a → a = (Y/X − 1) × g",
+    "nota": "2ª lei de Newton"
+   },
+   {
+    "linha": "v² = 2 × a × h → v² = 2 × (Y/X − 1) × g × h",
     "nota": "Torricelli na água"
    },
    {
@@ -334,12 +344,8 @@
     "nota": "Torricelli no ar"
    },
    {
-    "linha": "2 × g × H = 2 × (Y/X − 1) × g × h",
-    "nota": "iguala os v²"
-   },
-   {
-    "linha": "H = (Y/X − 1) × h",
-    "nota": "cancela 2g"
+    "linha": "2 × g × H = 2 × (Y/X − 1) × g × h → H = (Y/X − 1) × h",
+    "nota": "2 e g cancelam"
    }
   ],
   "visual": null,
@@ -352,7 +358,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P55dfb6e8": {
   "n": "43",
