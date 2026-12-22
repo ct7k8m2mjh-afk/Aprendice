@@ -56,7 +56,9 @@ const sel = (c: string) => `text[fill="${c}" i],tspan[fill="${c}" i],text[style*
 const AJUSTE_ESCURO =
   Object.entries(TONS_ESCURO).map(([de, para]) => `${sel(de)}{fill:${para}!important}`).join('') +
   // texto cinza pela classe .s (a classe vale também para formas: só o texto muda)
-  `text.s,tspan.s{fill:${TONS_ESCURO['#9AA0BD']}}`;
+  `text.s,tspan.s{fill:${TONS_ESCURO['#9AA0BD']}}` +
+  // realce amarelo da ligação (carboidratos, proteína, triglicerídeo): cheio, a letra clara do átomo sumia (1,5:1); a 45%, 5:1
+  `[style*="fill:#F5B83C" i]{opacity:.45}`;
 
 function decodifica(u: string): string | null {
   if (!u.startsWith('data:image/svg+xml')) return null;

@@ -170,7 +170,7 @@ export function FiltroRegiaoBotao({ aoMudar }: { aoMudar?: (f: FiltroRegiao) => 
   return (
     <div className="rg-menu" data-gt-fora="" ref={raiz} onBlur={(ev) => { if (aberto && !raiz.current?.contains(ev.relatedTarget as Node | null)) fecha(false); }}>
       <button ref={botao} type="button" className="chip rg-bt" aria-haspopup="listbox" aria-expanded={aberto} aria-controls="rg-lista"
-        aria-label={`Região das questões: ${rotulo}`} onClick={() => (aberto ? fecha() : setAberto(true))} onKeyDown={abreComTecla}>
+        aria-label={`Região: ${rotulo}`} onClick={() => (aberto ? fecha() : setAberto(true))} onKeyDown={abreComTecla}>
         Região: <b>{rotulo}</b><Icone nome={aberto ? 'cima' : 'baixo'} tam={16} />
       </button>
       {aberto && (
