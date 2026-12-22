@@ -16,7 +16,7 @@ Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresp
 conta 1 (corrigidos lote a lote).
 
 ORDEM DO DONO (22/12): "realize todas sem parar e depois publique": terminar todos os conteúdos de Geografia (até G13.2) sem pedir confirmação e então publicar no ar.
-CONTINUAR DE: G04 e G05 no fluxo automático (ferramentas/super-revisao/fluxo-geo); G01.1 a G03.6 feitos; depois G06 a G13, na ordem; por fim auditar 100% de G01.1 a G03.6 (feitos antes da auditoria total), telas do que falta (só computador) e publicar por ordem do dono. estado.py diz o que falta em cada lote.
+CONTINUAR DE: G04 e G05 no fluxo automático (ferramentas/super-revisao/fluxo-geo); G01.1 a G03.6 feitos; depois G06 a G13, na ordem; por fim auditar 100% de G01.1 a G03.6 (feitos antes da auditoria total), telas de G03 em diante (só computador) e publicar por ordem do dono. estado.py diz o que falta em cada lote.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -57,6 +57,8 @@ Lista completa, questão por questão, em `geo-achados.jsonl` (linhas com `"pape
 - P7733f2cb (G01.1, UERR): texto da prova começa com lixo de OCR ("e / Questão 20 / <UERR225001A05E2636>").
 
 ## Para a coordenação
+- ACHADO VISUAL PARA O ATELIÊ (22/12, vale para o site todo; não alterado aqui): na correção em 1440 px, os pontos de página (`.pg-pontos`) ficam no centro e o botão da direita (`.pg-pe .btn`, "Ver a resolução", "Próxima questão") encosta neles; com 7 partes ou mais o último ponto some debaixo do botão. Ver em `#/m/geo/q/P777cec7c`, respondendo B. Em 1280 px não acontece.
+- Tela G02.4–G02.6 (22/12, 10 questões, 1280 e 1440 px, claro e escuro): os 4 blocos certos, sem erro no console, sem rolagem lateral, sem marca crua, frações empilhadas. Na teoria em cartões de G02 há "→" e "×" soltos no texto ("crosta → manto…", "erosão × sedimentação").
 - Enxugamento (22/12): 32 resoluções de G01.1 a G02.3 tinham passado de 420 palavras visíveis nas rodadas do leigo haiku. Reescritas em cerca de 325 palavras (170 correções, 3 lotes geo-enxuto), conferidas por professor novo; leigo sonnet acertou as 32 (em P471370ae a falha apontada é a máscara do teste). Vale medir o mesmo nas outras matérias.
 - Tela G01.4–G02.3 (22/12, 14 questões, 1280 e 1440 px, claro e escuro): os 4 blocos certos, sem erro no console, sem rolagem lateral, sem marca crua. Revisão por conteúdo (G01.4 a G02.3) e essencial (G01, G02) seguem "em preparação"; a linha Fonte do print é cortada com reticências quando longa (o texto inteiro está na aba Fonte). Print alto "abre rolado" conferido à mão: não procede, abre no início e é legível.
 - Marcas `**` e `~~` na resolução (22/12): o site só converte essas marcas no texto da prova; em passos, erradas, resposta e armadilha saem cruas. Geografia limpa (13 questões). No build de 22/12 restam: por 10 questões, bio 7, ing 2, fs 1.
