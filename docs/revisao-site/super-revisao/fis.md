@@ -31,6 +31,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F03.1 | 62 | 691 | 687 | 62 | 6 de 62 (1ª); 2ª: letras certas em todas, 44 de 56 só com a resolução; 10 das 12 restantes tiveram 3ª correção | 0 suspeito; Pfbe39950 confirmado com ressalva |
 | F03.2 | 47 | 339 | 337 | 47 | 10 de 47 (1ª); 2ª: letras certas em todas, 32 de 37 só com a resolução; as 5 restantes tiveram 3ª correção | 0 suspeito |
 | F03.3 | 54 | 458 | 456 | 54 | 8 de 54 (1ª); 2ª: letras certas em todas, 41 de 46 só com a resolução; 3 das 5 restantes tiveram 3ª correção | Pcf8a74a9 com ressalva; Pa17874c9 depende do gabarito definitivo da URCA 2027.1; P89992279 (preliminar, confere) |
+| F03.4 | 15 | 130 | 129 | 15 | 0 de 15 (1ª); 2ª: letras certas em todas, 12 de 15 só com a resolução; 2 das 3 restantes tiveram 3ª correção | P00f118ba com ressalva (oficial C mantida) |
 
 ## Para a coordenação
 
@@ -162,5 +163,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F03.4 (leigo novo), F03.5 (professor novo) e F03.6 (professor); tela de F03.1 a F03.5 depois.
+## CONTINUAR DE: F03.5 (professor novo) e F03.6 (corretor nos lotes 1 e 2, professor nos 3 e 4); tela de F03.1 a F03.5 depois. P806713a7 (F03.6) espera o segundo professor.
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
