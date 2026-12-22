@@ -499,28 +499,28 @@
    "pista": "Para cada ponto, imagine a reta do olho até a imagem dele, atrás do espelho.",
    "passos": [
     {
-     "faz": "Monte as coordenadas na grade",
-     "conta": "espelho de x = 2 a x = 10 | O em (6; 6 abaixo) | P (1;1), Q (3;1), R (11;1), S (9;3), T (12;3) abaixo do espelho",
-     "porque": "Unidades de uma casa da grade.",
+     "faz": "Leia as posições na grade",
+     "conta": "espelho: de x = 2 a x = 10 | O: x = 6, p = 6",
+     "porque": "Conte em casas: x a partir da esquerda da grade, p para baixo a partir do espelho. Os outros pontos (x; p): P (1; 1), Q (3; 1), R (11; 1), S (9; 3) e T (12; 3).",
      "tipo": "localizar"
     },
     {
-     "faz": "Teste P, R e T",
-     "conta": "P: a reta cruza o espelho em x ≈ 1,7 (fora dele) | R: cruza em x ≈ 10,3 (fora) | T: cruza na borda (x = 10), e o trecho espelho → olho passa pelo obstáculo da direita",
-     "porque": "Esses três pontos não são vistos.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Teste Q e S",
-     "conta": "Q: cruza em x ≈ 3,4 | S: cruza em x = 8, e nenhum trecho passa por obstáculo",
-     "porque": "Os dois raios chegam livres ao olho.",
+     "faz": "Escreva onde o raio bate no espelho",
+     "conta": "c = 6 + (x − 6) × 6/(6 + p)",
+     "porque": "c é a marca do espelho onde o raio bate. O olho vê a imagem do ponto, que fica p casas atrás do espelho. A reta do olho até ela sobe 6 casas até o espelho e mais p até a imagem; até o espelho, anda a fração 6/(6 + p) do desvio x − 6.",
      "tipo": "comparar"
     },
     {
-     "faz": "Conclua",
-     "conta": "visíveis: Q e S",
-     "porque": "É a alternativa C.",
-     "tipo": "concluir"
+     "faz": "Calcule para cada ponto",
+     "conta": "P: 6 − 5 × 6/7 ≈ 1,7 | Q: 6 − 3 × 6/7 ≈ 3,4 | R: 6 + 5 × 6/7 ≈ 10,3 | S: 6 + 3 × 6/9 = 8 | T: 6 + 6 × 6/9 = 10",
+     "porque": "Em P, por exemplo, x − 6 = −5 e 6 + p = 7. O espelho vai de 2 a 10: P (1,7) e R (10,3) caem fora dele e não são vistos. T cai na borda.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Veja os obstáculos no caminho",
+     "conta": "T: raio bloqueado | Q e S: raio livre",
+     "porque": "Do ponto 10 até O, o raio de T chega ao alto do obstáculo da direita em x ≈ 7,3, e o obstáculo começa em 7: ele barra o raio. O de Q passa à direita do obstáculo da esquerda, e o de S, à esquerda do da direita. Alternativa C.",
+     "tipo": "eliminar"
     }
    ],
    "resposta": "Alternativa C — Q e S.",
@@ -531,7 +531,7 @@
     "D": "Quem marca D aceita R e T sem traçar o raio. O de R bateria além da ponta direita do espelho. O de T reflete bem na borda e, na volta ao olho, passa pelo obstáculo da direita.",
     "E": "Quem marca E aceita a fileira colada ao espelho (P, Q e R) e descarta S. Mas os raios de P e R bateriam fora do espelho; já S reflete e chega ao olho sem obstáculo."
    },
-   "armadilha": "Esquecer que o raio precisa bater DENTRO do espelho e não pode atravessar os obstáculos.",
+   "armadilha": "Aceitar R e T só porque estão perto do espelho (letra D). O raio de R bateria fora do espelho, e o de T é barrado pelo obstáculo da direita.",
    "alerta": "",
    "essencial": {
     "pede": "Quais pontos o observador vê pelo espelho, com obstáculos no caminho.",
@@ -547,16 +547,24 @@
   ],
   "quadro": [
    {
-    "linha": "imagem do ponto: simétrica atrás de E",
-    "nota": "método"
+    "linha": "c = 6 + (x − 6) × 6/(6 + p)",
+    "nota": "onde o raio bate no espelho"
    },
    {
-    "linha": "P, R: reta fora do espelho ; T: bloqueado",
-    "nota": "não vistos"
+    "linha": "P: 6 − 5 × 6/7 ≈ 1,7",
+    "nota": "fora do espelho"
    },
    {
-    "linha": "Q, S: reta dentro de E, sem obstáculo",
-    "nota": "vistos"
+    "linha": "R: 6 + 5 × 6/7 ≈ 10,3",
+    "nota": "fora do espelho"
+   },
+   {
+    "linha": "T: raio bloqueado",
+    "nota": "obstáculo da direita"
+   },
+   {
+    "linha": "Q e S: raio livre",
+    "nota": "pontos vistos"
    }
   ],
   "visual": null,
@@ -569,7 +577,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8cc643dd": {
   "n": "46",

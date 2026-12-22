@@ -1196,9 +1196,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "O espelho AB tem yA = yB em todo instante, então é horizontal: está na reta y = −5 − 2t. O movimento dele em x é ao longo do próprio plano e não muda a imagem. A imagem de S é o simétrico em relação a essa reta: mesma abscissa, e y_imagem = 2·y_espelho − y_S. Derivando, a velocidade da imagem fica em função de t, e basta achar o máximo.",
+    "texto": "O espelho AB tem yA = yB em todo instante, então é horizontal: está na reta y = −5 − 2t. O movimento dele em x é ao longo do próprio plano e não muda a imagem. A imagem de S é o simétrico em relação a essa reta: mesma abscissa, e y_I = 2 × y_E − y_S. Derivando, a velocidade da imagem fica em função de t, e basta achar o máximo.",
     "formulas": [
-     "x_I = x_S; y_I = 2·y_E − y_S",
+     "x_I = x_S; y_I = 2 × y_E − y_S",
      "|v| = √(vx² + vy²)"
     ],
     "simbolos": [
@@ -1224,38 +1224,44 @@
    "passos": [
     {
      "faz": "Localize o espelho",
-     "conta": "yA = yB = −5 − 2t → espelho na reta y_E = −5 − 2t",
-     "porque": "Como as duas pontas têm a mesma ordenada, o espelho é horizontal; ele só desce (−2 m/s) e desliza em x (o que não muda a imagem).",
+     "conta": "y_A = y_B | y_E = −5 − 2t",
+     "porque": "As duas pontas têm sempre a mesma altura y (enunciado), então o espelho é horizontal, na altura y_E. O movimento em x é ao longo do próprio espelho e não muda a imagem.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a posição da imagem",
-     "conta": "x_I = sen t | y_I = 2(−5 − 2t) − cos t → y_I = −10 − 4t − cos t",
-     "porque": "No espelho plano a imagem é simétrica: mesma abscissa e a mesma distância do outro lado da reta.",
+     "conta": "x_I = sen t | y_I = 2 × y_E − y_S → y_I = 2 × (−5 − 2t) − cos t → y_I = −10 − 4t − cos t",
+     "porque": "A imagem fica na mesma vertical de S. O espelho está no meio entre as duas alturas: y_E = (y_S + y_I)/2, e daí sai y_I. Do enunciado, x_S = sen t e y_S = cos t.",
      "tipo": "calcular"
     },
     {
-     "faz": "Derive para obter a velocidade",
-     "conta": "vx = cos t | vy = −4 + sen t → |v|² = cos² t + 16 − 8 sen t + sen² t → |v|² = 17 − 8 sen t",
-     "porque": "cos² t + sen² t = 1 junta os termos e deixa a velocidade dependendo só de sen t.",
+     "faz": "Derive para achar as velocidades",
+     "conta": "vx = cos t | vy = −4 + sen t",
+     "porque": "A derivada mede quanto a posição muda a cada instante: é a velocidade. A derivada de sen t é cos t, a de −4t é −4 e a de −cos t é sen t; a de −10, que não muda, é zero.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o máximo e marque",
-     "conta": "sen t = −1 → |v|² = 17 + 8 → |v|² = 25 → |v| = 5 m/s",
-     "porque": "O máximo ocorre em sen t = −1 (por exemplo t = 3π/2 s, que é t > 0).",
-     "tipo": "concluir"
+     "faz": "Junte as duas velocidades",
+     "conta": "v² = vx² + vy² → v² = cos² t + (−4 + sen t)² → v² = cos² t + 16 − 8 sen t + sen² t → v² = 17 − 8 sen t",
+     "porque": "vx e vy são perpendiculares: vale Pitágoras. Como cos² t + sen² t = 1, sobra 1 + 16 = 17.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o maior valor",
+     "conta": "v² = 17 − 8 × (−1) → v² = 25 → v = 5 m/s",
+     "porque": "O termo −8 sen t é maior quando sen t é o menor possível, e o seno vai de −1 a 1: use −1. Alternativa D.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa D — 5 m/s.",
    "checagem": "Por composição: o espelho descendo a 2 m/s faz a imagem descer a 4 m/s, e a imagem da partícula tem velocidade de módulo 1 (movimento circular refletido). O maior módulo possível é 4 + 1 = 5, quando as duas apontam para baixo; o menor, 4 − 1 = 3.",
    "erradas": {
-    "A": "3 m/s é a menor velocidade da imagem: com sen t = 1, |v|² = 17 − 8 = 9. A pergunta é a maior.",
-    "B": "Sai de somar as velocidades como se fossem sempre perpendiculares: √(4² + 1²) = √17, valor de |v| só quando sen t = 0.",
+    "A": "É a menor velocidade da imagem: com sen t = 1, v² = 17 − 8 = 9 e v = 3 m/s. A pergunta é a maior.",
+    "B": "Sai de juntar por Pitágoras a descida de 4 m/s da imagem com a velocidade de 1 m/s da partícula: √(4² + 1²) = √17. Isso só vale quando elas são perpendiculares. No máximo, as duas apontam para baixo: 4 + 1 = 5 m/s.",
     "C": "Sai de dobrar e somar os módulos das velocidades do espelho (√5) e da partícula (1): 2(1 + √5). Só a componente do espelho perpendicular a ele (2 m/s) conta, e a partícula não é dobrada.",
-    "E": "Sai de dobrar a velocidade inteira do espelho, 2·√(1² + 2²) = 2√5, incluindo o deslizamento em x, que não altera a imagem."
+    "E": "Sai de dobrar a velocidade inteira do espelho, 2 × √(1² + 2²) = 2√5, incluindo o movimento em x, que não muda a imagem. Só a descida de 2 m/s conta em dobro."
    },
-   "armadilha": "Usar a velocidade inteira do espelho: o deslizamento ao longo do próprio plano (em x) não muda a imagem; só a descida de 2 m/s conta, e em dobro.",
+   "armadilha": "Dobrar a velocidade inteira do espelho, 2 × √(1² + 2²) = 2√5 (letra E). O movimento em x é ao longo do espelho e não muda a imagem; só a descida de 2 m/s conta em dobro.",
    "alerta": "",
    "essencial": {
     "pede": "A maior velocidade escalar da imagem de S num espelho plano que se move.",
@@ -1272,23 +1278,23 @@
   "quadro": [
    {
     "linha": "y_E = −5 − 2t",
-    "nota": "yA = yB: espelho horizontal descendo"
+    "nota": "altura do espelho"
    },
    {
-    "linha": "I = (sen t, −10 − 4t − cos t)",
-    "nota": "simétrico de S em relação ao espelho"
+    "linha": "y_I = −10 − 4t − cos t",
+    "nota": "altura da imagem"
    },
    {
-    "linha": "v = (cos t, −4 + sen t)",
-    "nota": "derivada da posição"
+    "linha": "vy = −4 + sen t",
+    "nota": "derivada da altura"
    },
    {
-    "linha": "|v|² = 17 − 8 sen t",
-    "nota": "cos² t + sen² t = 1"
+    "linha": "v² = 17 − 8 sen t",
+    "nota": "Pitágoras e cos² t + sen² t = 1"
    },
    {
-    "linha": "sen t = −1 → |v| = √25 = 5 m/s",
-    "nota": "máximo: alternativa D"
+    "linha": "v = 5 m/s",
+    "nota": "com sen t = −1"
    }
   ],
   "visual": null,
@@ -1309,7 +1315,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P17ada06f": {
   "n": "27",
