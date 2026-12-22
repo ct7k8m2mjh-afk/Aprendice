@@ -11,6 +11,7 @@ Uso:
   python3 scripts/converte.py --amostra  # amostra pequena embutida em src/previa/dados.json (prévia de arquivo único)
 """
 import base64, glob, json, os, re, shutil, sys, hashlib
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import icones_tema  # noqa: E402  (ícones de tema do dono: docs/icones/)
@@ -176,8 +177,10 @@ def ler(p):
 
 def gravar(p, obj):
     os.makedirs(os.path.dirname(p), exist_ok=True)
+    # json.dumps (escrito em C) e não json.dump (em Python, pedaço por pedaço): mesmo texto, cerca de 8x mais rápido
+    texto = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
     with open(p, 'w', encoding='utf-8') as f:
-        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+        f.write(texto)
 
 
 def neutro(x):
@@ -680,16 +683,19 @@ def copia_provas(provas=None):
     destino = os.path.join(DESTINO, 'provas')
     if os.path.isdir(destino):
         shutil.rmtree(destino)
-    indice = []
+    indice, copias = [], []
     for p in (provas if provas is not None else provas_fonte()):
         d = os.path.join(destino, p['id'])
         os.makedirs(os.path.join(d, 'q'), exist_ok=True)
         # todos os prints, inclusive os da anulada pelo Aprendice (a questão continua no banco, fora do ar, com o print)
-        for q in p['questoes']:
-            shutil.copy(os.path.join(FONTE_PROVAS, p['id'], q['print']), os.path.join(d, q['print']))
+        copias += [(os.path.join(FONTE_PROVAS, p['id'], q['print']), os.path.join(d, q['print'])) for q in p['questoes']]
         p = prova_publicada(p)
         gravar(os.path.join(d, 'prova.json'), p)
         indice.append(entrada_indice(p))
+    # são ~27 mil prints: copiados em paralelo (o tempo é todo do disco); erro em qualquer cópia para a conversão
+    with ThreadPoolExecutor(8) as ex:
+        for _ in ex.map(lambda par: shutil.copy(*par), copias, chunksize=64):
+            pass
     gravar(os.path.join(destino, 'indice.json'), indice)
     return {'provas': len(indice), 'questoes': sum(x['questoes'] for x in indice)}
 
