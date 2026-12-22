@@ -15,7 +15,7 @@ por conteúdo.
 Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
 conta 1 (corrigidos lote a lote).
 
-CONTINUAR DE: G02.6 (lote 1 fechado, lote 2 no corretor, lote 3 no professor); G01.1 a G02.5 feitos; leigo sempre em sonnet (coordenação, 03/12; sessão da coordenação arquivada em 09/12); telas conferidas até G02.3, falta G02.4 em diante; só computador (dono, 13/12). Tamanho: até cerca de 320 palavras visíveis por questão, 380 com muitas contas.
+CONTINUAR DE: G03.2 (3 lotes: 1 no segundo professor; 2 e 3 preparados); G01.1 a G03.1 feitos; leigo sempre em sonnet (coordenação, 03/12; sessão da coordenação arquivada em 09/12); telas conferidas até G02.3, G02.4 a G02.6 no crítico; só computador (dono, 13/12). Tamanho: até cerca de 320 palavras visíveis por questão, 380 com muitas contas. Fato escrito de memória pelo corretor é confirmado em fonte pelo professor novo.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -32,10 +32,14 @@ CONTINUAR DE: G02.6 (lote 1 fechado, lote 2 no corretor, lote 3 no professor); G
 | G02.3 | 35 | 3 | 123 | 8/27/58 | — (Pdf903d58 C com certeza média; a banca trata a bauxita como sedimentar) | 33 / 2 |
 | G02.4 | 55 | 4 | 202 | 7/57/103 | — (P58f8d037 A com certeza média; o alerta registra) | 50 / 5 |
 | G02.5 | 30 | 2 | 189 | 11/109/76 | — (Pc6512b1e B com certeza média: a E é discutível) | 28 / 2 |
+| G02.6 | 43 | 3 | 307 | 48/99/88 | — | 37 / 6 (em P71dc0341 a falha é a máscara do teste) |
+| G03.1 | 37 | 3 | 258 | 5/84/129 | — (P963cbeda C com certeza média dos dois professores, às cegas) | 35 / 2 |
 
 ## Gabaritos para a coordenação
 
 ## Texto da questão para a coordenação (DADO)
+- G02.6 (22/12): Pfb08161b (UFU 2023 q30) com o print cortado na última linha da alternativa D e o texto da D também sem o fim; P18c4344c com transcrição ilegível (OCR, D ilegível, sem campo de alternativas); Pf68c5b54 sem as lacunas "________" no comando.
+- G02.5 (22/12): P49a54d3a com "brasilescola.uol.com.br" (crédito da figura) colado na alternativa E; P97932ec3 sem as lacunas; P03aa13ff com alternativas fora de ordem; P54082a4c sem campo de alternativas; P5f9260fc com número 126 no site e 06 na prova.
 Lista completa, questão por questão, em `geo-achados.jsonl` (linhas com `"papel": "dados"`); a pasta trabalho/ não vai para o repositório.
 - G02.4 (22/12, trabalho/geo-G02.4-{1,2,3,4}.dados.json): número da questão no site diferente do caderno em P90f23c41 (97 × 47), Pc8e4ae26 (127 × 07), P364ff9d8 (26 × 05), P20bba7bf (89 × 29) e P6a2ed6b7 (79 × 19), parece numeração em sequência; alternativas coladas no enunciado em Pc53f75e7 e P16514a88; P20bba7bf com "i" solto no fim da E; o resto é OCR e hífen de quebra.
 - G01.5–G01.6: P81e90aee (texto de apoio uma palavra por linha); P429ffc1d (marca-d'água), Pd6a88abb (lixo de OCR), P19a8ff3e (rótulos de eixo soltos); P8f65633e, P70c0ff2f, Pdae6f7cd, P67b9c6d2 (texto colado na alternativa D); P40909f45 (mapa lido como letras; prova numera 44, cadastro 94); Pd85eb625 (alternativas da transcrição deslocadas; no site aparece só o print); P9533d95d (texto da prova é de outra questão, alternativas vazias); P8ec8e857 (alternativa C termina em "dinâmico. o.").

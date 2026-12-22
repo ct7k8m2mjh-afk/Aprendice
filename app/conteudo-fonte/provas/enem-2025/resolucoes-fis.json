@@ -38,31 +38,31 @@
    "passos": [
     {
      "faz": "Converta o tempo",
-     "conta": "6 min = 6/60 h = 0,1 h",
-     "porque": "As velocidades estão em km/h.",
+     "conta": "t = 6/60 = 0,1 h",
+     "porque": "As velocidades estão em km/h, e 1 hora tem 60 minutos: divida os 6 minutos por 60.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a velocidade em relação ao solo",
-     "conta": "Leste: 20/0,1 = 200 km/h · Norte: 20/0,1 = 200 km/h · para cima: 1/0,1 = 10 km/h",
-     "porque": "Deslocamento dividido pelo tempo, em cada direção.",
+     "conta": "Leste: d/t = 20/0,1 = 200 km/h | Norte: d/t = 20/0,1 = 200 km/h | para cima: d/t = 1/0,1 = 10 km/h",
+     "porque": "Velocidade é distância dividida por tempo. As distâncias (20 km, 20 km e 1 km) estão no enunciado, e cada direção se calcula à parte.",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte o vento no Leste",
-     "conta": "200 − 30 = 170 km/h para Leste",
-     "porque": "O vento sopra a favor: o avião precisa de menos.",
+     "conta": "v(solo) = v(ar) + v(vento) → 200 = v(ar) + 30 → v(ar) = 200 − 30 = 170 km/h",
+     "porque": "v(ar) é o que o piloto estabelece. O vento de 30 km/h sopra para Leste, a favor: ele ajuda, e o avião precisa de menos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Desconte o vento no Norte e na vertical",
-     "conta": "Norte: 200 + 20 = 220 km/h · para cima: 10 + 1 = 11 km/h",
-     "porque": "O vento sopra contra (para Sul e para baixo): o avião precisa de mais.",
+     "faz": "Compense o vento no Norte e na subida",
+     "conta": "Norte: 200 = v(ar) − 20 → v(ar) = 200 + 20 = 220 km/h | para cima: 10 = v(ar) − 1 → v(ar) = 10 + 1 = 11 km/h",
+     "porque": "O vento sopra para o Sul (20 km/h) e para baixo (1 km/h), contra o avião, por isso entra com sinal de menos. O avião precisa de mais.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "170 km/h Leste, 220 km/h Norte, 11 km/h para cima",
+     "conta": "170 km/h para Leste, 220 km/h para Norte e 11 km/h para cima",
      "porque": "É a alternativa D.",
      "tipo": "concluir"
     }
@@ -70,12 +70,12 @@
    "resposta": "Alternativa D: em relação ao ar, o avião precisa de 170 km/h para Leste, 220 km/h para Norte e 11 km/h para cima.",
    "checagem": "Some de volta o vento: 170 + 30 = 200 (Leste); 220 − 20 = 200 (Norte); 11 − 1 = 10 (para cima). Em 0,1 h: 20 km, 20 km e 1 km.",
    "erradas": {
-    "A": "230, 180 e 9 saem de trocar os sinais do vento: 200 + 30, 200 − 20 e 10 − 1. E Sul e para baixo afastam o avião do destino.",
-    "B": "230 = 200 + 30, 180 = 200 − 20 e 9 = 10 − 1: o vento foi somado onde ajuda e subtraído onde atrapalha. É o contrário.",
-    "C": "200, 200 e 10 são as velocidades em relação ao solo, sem descontar o vento. E o sentido Oeste está errado: o destino fica a Leste.",
-    "E": "170 e 11 estão certos, mas 180 = 200 − 20: o vento para Sul atrapalha o avanço para Norte, então soma-se: 220."
+    "A": "Usa o vento ao contrário (200 + 30, 200 − 20 e 10 − 1) e ainda copia dele os sentidos Sul e para baixo. O destino fica a Norte e acima.",
+    "B": "Soma o vento em cada direção: 200 + 30, 200 − 20 e 10 − 1. Mas os 200, 200 e 10 já são o resultado com o vento; para achar a velocidade no ar, faz-se o contrário.",
+    "C": "Para a conta nas velocidades em relação ao solo, 200, 200 e 10, e ainda troca Leste por Oeste. Falta descontar o vento.",
+    "E": "Acerta Leste e subida, mas faz 200 − 20 = 180 no Norte. O vento para o Sul atrapalha o avanço para o Norte: soma-se, 220."
    },
-   "armadilha": "Tratar o vento do mesmo jeito nas três direções; ele ajuda no Leste e atrapalha no Norte e na subida.",
+   "armadilha": "Somar o vento às velocidades no solo (200 + 30, 200 − 20, 10 − 1) e marcar B. Esses 200, 200 e 10 já incluem o vento.",
    "alerta": "",
    "essencial": {
     "pede": "as componentes da velocidade do avião em relação ao ar",
@@ -91,28 +91,52 @@
   ],
   "quadro": [
    {
-    "linha": "6 min = 0,1 h",
-    "nota": "tempo"
+    "linha": "t = 6/60 = 0,1 h",
+    "nota": "minutos em horas"
    },
    {
-    "linha": "20/0,1 = 200 km/h",
-    "nota": "em relação ao solo, para Leste e para Norte"
+    "linha": "Leste: d/t = 20/0,1 = 200 km/h",
+    "nota": "solo, para Leste"
    },
    {
-    "linha": "1/0,1 = 10 km/h",
-    "nota": "em relação ao solo, para cima"
+    "linha": "Norte: d/t = 20/0,1 = 200 km/h",
+    "nota": "solo, para Norte"
    },
    {
-    "linha": "200 − 30 = 170 km/h",
-    "nota": "Leste: vento a favor"
+    "linha": "para cima: d/t = 1/0,1 = 10 km/h",
+    "nota": "solo, para cima"
    },
    {
-    "linha": "200 + 20 = 220 km/h",
-    "nota": "Norte: vento contra"
+    "linha": "v(solo) = v(ar) + v(vento)",
+    "nota": "solo = ar + vento"
    },
    {
-    "linha": "10 + 1 = 11 km/h",
-    "nota": "para cima: vento contra"
+    "linha": "200 = v(ar) + 30",
+    "nota": "vento a favor"
+   },
+   {
+    "linha": "v(ar) = 200 − 30 = 170 km/h",
+    "nota": "30 passa subtraindo"
+   },
+   {
+    "linha": "Norte: 200 = v(ar) − 20",
+    "nota": "vento contra"
+   },
+   {
+    "linha": "v(ar) = 200 + 20 = 220 km/h",
+    "nota": "20 passa somando"
+   },
+   {
+    "linha": "para cima: 10 = v(ar) − 1",
+    "nota": "vento contra"
+   },
+   {
+    "linha": "v(ar) = 10 + 1 = 11 km/h",
+    "nota": "1 passa somando"
+   },
+   {
+    "linha": "170 km/h para Leste, 220 km/h para Norte e 11 km/h para cima",
+    "nota": "as três componentes"
    }
   ],
   "visual": {
@@ -130,7 +154,10 @@
    ],
    "data": "2026-11-11",
    "lote": "fis-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2d892dfa": {
   "n": "118",

@@ -186,9 +186,9 @@
    "resposta": "Alternativa C: 360 rpm.",
    "checagem": "Pelo tempo: entre dois quadros passa 1/24 s. A 360 rpm, uma volta dura 60/360 = 1/6 s, e 1/4 de volta dura 1/24 s: exatamente o intervalo entre quadros.",
    "erradas": {
-    "A": "A não confere: 1 000/60 ≈ 16,7 voltas por segundo dão 16,7/24 ≈ 0,69 volta por quadro, e a imagem só se repete em múltiplos de 1/4 (0,25; 0,50; 0,75). O engano que chega perto é exigir 3/4 de volta por quadro (1 080 rpm).",
-    "B": "B não confere: 1 200/60 = 20 voltas por segundo dão 20/24 = 5/6 de volta por quadro, que não é múltiplo de 1/4. O engano que chega perto é exigir a volta inteira por quadro: 24 × 60 = 1 440 rpm. Com 4 pás iguais, basta 1/4 de volta.",
-    "D": "D sai de ler \"frequência mínima\" e marcar o menor número da lista. Teste: 300/60 = 5 voltas por segundo, e 5/24 de volta por quadro é menos que 1/4: cada pá não chega ao lugar da vizinha."
+    "A": "Não confere: 1 000/60 ≈ 16,7 voltas por segundo dão 16,7/24 ≈ 0,69 volta por quadro, e a imagem só se repete em múltiplos de 1/4 (0,25; 0,50; 0,75). O engano que chega perto é exigir 3/4 de volta por quadro (1 080 rpm).",
+    "B": "Não confere: 1 200/60 = 20 voltas por segundo dão 20/24 = 5/6 de volta por quadro, que não é múltiplo de 1/4. O engano que chega perto é exigir a volta inteira por quadro: 24 × 60 = 1 440 rpm. Com 4 pás iguais, basta 1/4 de volta.",
+    "D": "Sai de ler \"frequência mínima\" e marcar o menor número da lista. Teste: 300/60 = 5 voltas por segundo, e 5/24 de volta por quadro é menos que 1/4: cada pá não chega ao lugar da vizinha."
    },
    "armadilha": "Ler “frequência mínima” e marcar o menor valor da lista, 300 rpm (D), sem testar: a 300 rpm o rotor gira 5/24 de volta por quadro, menos que 1/4.",
    "alerta": "",
@@ -260,38 +260,38 @@
    "pista": "Qual é a distância entre dois ônibus seguidos? Escreva-a de dois jeitos.",
    "passos": [
     {
-     "faz": "Escreva a distância pela partida",
-     "conta": "distância = v × 9",
-     "porque": "Quando um ônibus sai, o anterior já andou 9 min à velocidade v.",
+     "faz": "Escreva a distância entre os ônibus",
+     "conta": "d = v × 9",
+     "porque": "Quando um ônibus sai do terminal, o anterior já andou 9 minutos com a velocidade v. Distância é velocidade vezes tempo. Todos têm a mesma velocidade, então d não muda.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva a distância pelo ciclista",
-     "conta": "distância = (v − 20) × 18",
-     "porque": "Depois que um ônibus passa pelo ciclista, o seguinte leva 18 min para tirar a diferença, aproximando-se a v − 20.",
+     "faz": "Escreva a mesma distância vista pelo ciclista",
+     "conta": "d = (v − 20) × 18",
+     "porque": "Quando um ônibus passa pelo ciclista, o seguinte está a uma distância d atrás. Os dois vão no mesmo sentido, e o ciclista anda a 20 km/h: o ônibus só se aproxima com v − 20. Ele leva 18 minutos.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale e resolva",
-     "conta": "9v = 18(v − 20) → v = 2(v − 20) → v = 2v − 40 → v = 40 km/h",
-     "porque": "É a mesma distância. Os minutos aparecem dos dois lados e se cancelam.",
+     "conta": "v × 9 = (v − 20) × 18 → v = 2 × (v − 20) → v = 2v − 40 → v = 40 km/h",
+     "porque": "É a mesma distância. Divida os dois lados por 9; depois o 2 multiplica o v e o 20. Os minutos estão dos dois lados, por isso não é preciso converter.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "40 km/h → alternativa D",
-     "porque": "É a velocidade do ônibus.",
+     "conta": "ônibus a 40 km/h",
+     "porque": "É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 40",
    "checagem": "A 40 km/h, os ônibus ficam a 40 × 9/60 = 6 km um do outro. O ciclista vê cada um chegar a 40 − 20 = 20 km/h: 6/20 = 0,3 h = 18 min. Fecha.",
    "erradas": {
-    "A": "30 não confere: distância entre ônibus de 30 × 9/60 = 4,5 km, vencida a 10 km/h em 0,45 h = 27 min, não 18.",
-    "B": "Quem marca B erra a distributiva: de v = 2(v − 20), escreve v = 2v − 20 e chega a v = 20. O certo é v = 2v − 40, logo v = 40 km/h.",
-    "C": "60 não confere: distância de 60 × 9/60 = 9 km, vencida a 40 km/h em 0,225 h = 13,5 min, não 18."
+    "A": "Inverte a razão dos tempos: faz v − 20 = 20 × 9/18 = 10 e chega a 30. A metade é em relação a v, não aos 20 do ciclista: v − 20 = v/2.",
+    "B": "Erra ao distribuir: de v = 2 × (v − 20) passa a v = 2v − 20 e acha 20. O 2 multiplica também o 20: 2v − 40.",
+    "C": "Acha 40 e ainda soma os 20 do ciclista. Mas v já é a velocidade em relação ao solo; em relação ao ciclista, ela seria 40 − 20."
    },
-   "armadilha": "Usar a velocidade do ônibus em relação ao solo no lugar da velocidade em relação ao ciclista.",
+   "armadilha": "Esquecer de multiplicar o 20 por 2, escrever v = 2v − 20 e marcar B.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade dos ônibus.",
@@ -308,31 +308,31 @@
   "quadro": [
    {
     "linha": "d = v × 9",
-    "nota": "distância pela partida"
+    "nota": "o que um ônibus anda em 9 min"
    },
    {
     "linha": "d = (v − 20) × 18",
-    "nota": "distância pelo ciclista"
+    "nota": "velocidade de aproximação"
    },
    {
-    "linha": "9v = 18(v − 20)",
-    "nota": "iguala"
+    "linha": "v × 9 = (v − 20) × 18",
+    "nota": "iguala as distâncias"
    },
    {
-    "linha": "v = 2(v − 20)",
+    "linha": "v = 2 × (v − 20)",
     "nota": "divide por 9"
    },
    {
     "linha": "v = 2v − 40",
-    "nota": "distribui"
-   },
-   {
-    "linha": "40 = 2v − v",
-    "nota": "junta os v"
+    "nota": "distribui o 2"
    },
    {
     "linha": "v = 40 km/h",
-    "nota": "resolve"
+    "nota": "junta os v"
+   },
+   {
+    "linha": "ônibus a 40 km/h",
+    "nota": "velocidade pedida"
    }
   ],
   "visual": null,
@@ -345,7 +345,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0010"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe46969ef": {
   "n": "93",

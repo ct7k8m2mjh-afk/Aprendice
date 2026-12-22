@@ -40,44 +40,44 @@
    "passos": [
     {
      "faz": "Ache a velocidade na falha",
-     "conta": "h = v(máx) × Δt/2 → 9 = v(máx) × 6/2 → v(máx) = 3 m/s",
-     "porque": "A velocidade sobe em linha reta de 0 até v(máx) e desce em linha reta até 0: o v × t é um triângulo, e a área é a altura.",
+     "conta": "h = (Δt × v)/2 → 9 = (6 × v)/2 → v = 3 m/s",
+     "porque": "v é a velocidade na hora da falha. Ela sobe em linha reta de 0 a v e depois cai até 0: o gráfico v × t é um triângulo de base Δt = 6 s e altura v. A área dele é a distância percorrida, h = 9 m.",
      "tipo": "calcular"
     },
     {
      "faz": "Separe as duas etapas",
-     "conta": "t2 = 3/10 = 0,3 s | t1 = 6 − 0,3 = 5,7 s",
-     "porque": "Depois da falha só o peso atua e o drone freia a g = 10 m/s²; o resto do tempo é a etapa acelerada.",
+     "conta": "t2 = v/g = 3/10 = 0,3 s | t1 = Δt − t2 = 6 − 0,3 = 5,7 s",
+     "porque": "t2 é o tempo depois da falha: só o peso age, e a velocidade cai 10 m/s a cada segundo (g = 10 m/s²). t1 é o tempo com os motores ligados, o que sobra dos 6 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a aceleração com os motores",
-     "conta": "a = 3/5,7 = 10/19 m/s²",
-     "porque": "Partindo do repouso, ganhou 3 m/s em 5,7 s.",
+     "conta": "a = v/t1 → a = 3/5,7 = 30/57 = 10/19 m/s²",
+     "porque": "Aceleração é ganho de velocidade sobre tempo: de 0 a 3 m/s em 5,7 s. Deixe em fração, porque o 19 vai cancelar com a massa.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a força de cada motor",
-     "conta": "4F = m × (g + a) = 0,19 × (10 + 10/19) = 0,19 × 200/19 = 2,0 N → F = 2,0/4 = 0,5 N",
-     "porque": "A resultante para cima é 4F menos o peso; a massa vai em kg, 190 g = 0,19 kg.",
+     "conta": "4F − m × g = m × a → 4F = m × (g + a) → 4F = 0,19 × (10 + 10/19) → 4F = 0,19 × (200/19) → 4F = 2,0 N → F = 2,0/4 = 0,5 N",
+     "porque": "2ª lei de Newton: a resultante é a força dos quatro motores, para cima, menos o peso m × g, para baixo. A massa vai em kg: 190/1000 = 0,19 kg.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache ω e conclua",
-     "conta": "ω² = 0,5/(5 × 10⁻⁷) = 1 × 10⁶ → ω = 1 × 10³ rad/s",
-     "porque": "Isole ω² em F = CT × ω² e tire a raiz. É a alternativa C.",
+     "conta": "F = CT × ω² → ω² = F/CT → ω² = 0,5/(5 × 10⁻⁷) → ω² = 1 × 10⁶ → ω = 1 × 10³ rad/s",
+     "porque": "A fórmula e CT = 5 × 10⁻⁷ vêm do enunciado; ω é a velocidade angular, a rapidez do giro. Para sair do quadrado, tire a raiz. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1 × 10³ rad/s.",
    "checagem": "Some as alturas das etapas: acelerando, 3 × 5,7/2 = 8,55 m; freando, 3 × 0,3/2 = 0,45 m; total 9 m, como o enunciado dá.",
    "erradas": {
-    "A": "Não confere: com ω = 4 × 10³ rad/s cada motor faria 5 × 10⁻⁷ × 16 × 10⁶ = 8 N, total 32 N contra um peso de 1,9 N, aceleração de mais de 150 m/s².",
+    "A": "Quem marca A erra duas vezes: põe os 2,0 N num motor só, o que dá ω² = 2,0/(5 × 10⁻⁷) = 4 × 10⁶, e tira a raiz só do 10⁶, deixando o 4. A força por motor é 0,5 N.",
     "B": "1 × 10⁶ é ω², não ω: faltou tirar a raiz quadrada no último passo.",
     "D": "Sai de pôr a força total num motor só: ω² = 2,0/(5 × 10⁻⁷) = 4 × 10⁶, ω = 2 × 10³. Os 2,0 N se dividem pelos quatro motores.",
-    "E": "Não confere: com ω = 2 × 10⁶ rad/s cada motor faria 5 × 10⁻⁷ × 4 × 10¹² = 2 × 10⁶ N, absurdo para um drone de 190 g."
+    "E": "Quem marca E põe os 2,0 N num motor só, chega a ω² = 4 × 10⁶ e tira a raiz só do 4, deixando 10⁶. A raiz vale para o número todo, e cada motor faz 0,5 N."
    },
-   "armadilha": "Duas armadilhas no fim: a força total é a dos quatro motores juntos, e F = CT × ω² dá ω², não ω.",
+   "armadilha": "Pôr os 2,0 N num motor só e marcar D: a força se divide pelos quatro motores, 0,5 N em cada um.",
    "alerta": "",
    "essencial": {
     "pede": "a velocidade angular de cada propulsor logo antes da falha",
@@ -93,28 +93,76 @@
   ],
   "quadro": [
    {
-    "linha": "9 = v(máx) × 6/2 → v(máx) = 3 m/s",
+    "linha": "h = (Δt × v)/2",
     "nota": "área do triângulo"
    },
    {
-    "linha": "t2 = 3/10 = 0,3 s; t1 = 5,7 s",
-    "nota": "freada a g"
+    "linha": "9 = (6 × v)/2",
+    "nota": "substitui h e Δt"
    },
    {
-    "linha": "a = 3/5,7 = 10/19 m/s²",
-    "nota": "etapa com motores"
+    "linha": "v = 3 m/s",
+    "nota": "isola v"
    },
    {
-    "linha": "4F = 0,19 × (10 + 10/19) = 2,0 N",
-    "nota": "segunda lei"
+    "linha": "t2 = v/g = 3/10 = 0,3 s",
+    "nota": "só o peso freia"
    },
    {
-    "linha": "F = 0,5 N",
-    "nota": "cada motor"
+    "linha": "t1 = Δt − t2 = 6 − 0,3 = 5,7 s",
+    "nota": "resto do tempo"
    },
    {
-    "linha": "ω² = 0,5/(5 × 10⁻⁷) = 10⁶ → ω = 10³ rad/s",
-    "nota": "raiz"
+    "linha": "a = v/t1",
+    "nota": "ganho de velocidade sobre tempo"
+   },
+   {
+    "linha": "a = 3/5,7 = 30/57 = 10/19 m/s²",
+    "nota": "motores ligados"
+   },
+   {
+    "linha": "4F − m × g = m × a",
+    "nota": "2ª lei: motores menos peso"
+   },
+   {
+    "linha": "4F = m × (g + a)",
+    "nota": "isola 4F, m em evidência"
+   },
+   {
+    "linha": "4F = 0,19 × (10 + 10/19)",
+    "nota": "substitui"
+   },
+   {
+    "linha": "4F = 0,19 × (200/19)",
+    "nota": "soma os parênteses"
+   },
+   {
+    "linha": "4F = 2,0 N",
+    "nota": "multiplica"
+   },
+   {
+    "linha": "F = 2,0/4 = 0,5 N",
+    "nota": "divide pelos 4 motores"
+   },
+   {
+    "linha": "F = CT × ω²",
+    "nota": "fórmula do enunciado"
+   },
+   {
+    "linha": "ω² = F/CT",
+    "nota": "isola ω²"
+   },
+   {
+    "linha": "ω² = 0,5/(5 × 10⁻⁷)",
+    "nota": "substitui"
+   },
+   {
+    "linha": "ω² = 1 × 10⁶",
+    "nota": "divide"
+   },
+   {
+    "linha": "ω = 1 × 10³ rad/s",
+    "nota": "tira a raiz"
    }
   ],
   "visual": null,
@@ -127,7 +175,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0048"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P88810cdf": {
   "n": "23",
