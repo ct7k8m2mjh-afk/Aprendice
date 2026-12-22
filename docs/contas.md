@@ -63,14 +63,14 @@ O site tem login real (e-mail e senha) e o progresso de cada aluno fica salvo na
   "oculto para o aluno" e o motivo; abrem pelo endereço direto com a mesma etiqueta (sem gabarito, abrem só para
   consulta). Conteúdo cujas questões estão todas escondidas abre com a etiqueta na lista do tema.
 - Continuam fora dos treinos, simulados, revisão e contagens (as contagens são as do aluno).
-- O Perfil mostra "Administrador".
+- O painel do nome (no topo) mostra a etiqueta "Admin" ao lado do e-mail.
 - É só exibição de conteúdo público do site; nenhum dado de aluno depende do modo administrador.
 
 ### Como o dono entra como administrador
 1. Abra o site e toque em **Criar conta**.
 2. Use o seu e-mail de administrador (o que foi combinado) e uma senha.
 3. Abra o link de confirmação que chega por e-mail e entre com o e-mail e a senha.
-4. Ao confirmar o e-mail, a conta vira administradora. O Perfil mostra "Administrador".
+4. Ao confirmar o e-mail, a conta vira administradora. O painel do nome (clique no nome, no topo) mostra a etiqueta "Admin".
 
 Para tornar outra pessoa administradora: no painel do Supabase, SQL Editor,
 `update public.perfis set papel = 'admin' where id = (select id from auth.users where email = '<e-mail>');`

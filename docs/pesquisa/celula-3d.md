@@ -1,5 +1,7 @@
 # Célula animal em 3D: como ela é, como modelar e o que animar
 
+**Nota (22/12/2026):** esta pesquisa é de 03/11/2026, anterior a duas decisões do dono: os ícones não têm animação (05/11/2026) e os ícones aprovados em `docs/icones/<matéria>/` são os únicos ícones de tema do site (06/11/2026). Onde o texto abaixo recomenda outra coisa, vale o `CLAUDE.md`, princípio 8. As cenas 3D de `app/src/ui/icones3d/` (inclusive `celula.js`) e o `docs/pesquisa/animacao-dos-icones.md`, citados aqui, não existem mais no repositório.
+
 Pesquisa feita em 03/11/2026 para responder ao dono: **em vez de subir a referência, entender o que ela mostra.** Três perguntas:
 1. Como uma célula animal é construída e montada (forma, tamanho e posição de cada peça).
 2. Como criar essa célula em 3D (como os profissionais fazem, e como levar isso para o three.js).
@@ -315,7 +317,7 @@ Ver seção 6.2. Peças móveis separadas desde a modelagem: 2 vesículas (prel�
 - [ ] Mitocôndrias com dupla membrana visível no corte; nada pulsa
 - [ ] Borda da membrana fina (não parece parede celular)
 - [ ] Animação: ordem RER → *cis* → *trans* → membrana; fusão, não travessia; termina parada; ≤2,5 s
-- [ ] Render conferido em claro, escuro e 390 px
+- [ ] Render conferido em claro e escuro, em 1280 e 1440 px (390 px volta quando o dono retomar o celular)
 
 ---
 

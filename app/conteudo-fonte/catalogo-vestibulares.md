@@ -8,7 +8,7 @@ Gerado em 2026-11-01. Fonte de dados: `catalogo-vestibulares.json`. Legenda: ✔
 |---|---|---|---|---|---|---|---|
 | Enem | Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP) | — | publica | Inep | enem_sisu, enem_nota | ✔ | provas_anteriores (página oficial de provas e gabaritos do Inep não confirmada) |
 
-## Sudeste (31)
+## Sudeste (32)
 
 | Prova | Instituição | UF | Rede | Banca | Ingresso | Verif. | A verificar |
 |---|---|---|---|---|---|---|---|
@@ -40,6 +40,7 @@ Gerado em 2026-11-01. Fonte de dados: `catalogo-vestibulares.json`. Legenda: ✔
 | Vestibular Mackenzie | Universidade Presbiteriana Mackenzie (Mackenzie) | SP | privada | Mackenzie | vestibular_proprio, enem_nota | ✖ | questoes_objetivas; duracao_horas |
 | Vestibular Unificado FGV | Fundação Getulio Vargas (FGV) | SP | privada | FGV | vestibular_proprio, enem_nota | ✖ | questoes_objetivas por curso; duracao_horas |
 | Vestibular Mauá | Centro Universitário do Instituto Mauá de Tecnologia (Mauá) | SP | privada | Instituto Mauá de Tecnologia | vestibular_proprio, enem_nota | ✖ | questoes_objetivas; duracao_horas |
+| Concurso de Admissão IME (Formação e Graduação) | Instituto Militar de Engenharia (IME) | RJ | publica | IME | vestibular_proprio | ✖ | provas_anteriores |
 | Vestibular Medicina Anhembi Morumbi | Universidade Anhembi Morumbi (Anhembi Morumbi) | SP | privada | Vunesp | vestibular_proprio | ✖ | formato do ciclo atual (edital); discursivas; duracao_horas; materias |
 | Processo Seletivo Fema | Fundação Educacional do Município de Assis (Fema) | SP | publica | Fema | vestibular_proprio | ✖ | rede (fundação pública municipal que cobra mensalidade: conferir a classificação no e-MEC); formato do ciclo atual (edital) |
 | Vestibular UEMG | Universidade do Estado de Minas Gerais (UEMG) | MG | publica | UEMG / Instituto AOCP | vestibular_proprio | ✖ | formato do ciclo atual (edital); banca do ciclo atual |
@@ -82,7 +83,7 @@ Gerado em 2026-11-01. Fonte de dados: `catalogo-vestibulares.json`. Legenda: ✔
 | Processo Seletivo Unificado URCA | Universidade Regional do Cariri (URCA) | CE | publica | CEV-URCA | vestibular_proprio | ✖ | duracao_horas |
 | Vestibular UVA | Universidade Estadual Vale do Acaraú (UVA) | CE | publica | CEPS-UVA | vestibular_proprio | ✖ | questoes_objetivas; duracao_horas |
 
-## Norte (7)
+## Norte (8)
 
 | Prova | Instituição | UF | Rede | Banca | Ingresso | Verif. | A verificar |
 |---|---|---|---|---|---|---|---|
@@ -93,6 +94,7 @@ Gerado em 2026-11-01. Fonte de dados: `catalogo-vestibulares.json`. Legenda: ✔
 | Vestibular UFT / Sisu | Universidade Federal do Tocantins (UFT) | TO | publica | Copese-UFT | vestibular_proprio, enem_nota, enem_sisu | ✖ | formato completo; edital 2027; provas_anteriores |
 | Vestibular UNIRG | Universidade de Gurupi (UNIRG) | TO | publica | UNIRG | vestibular_proprio | ✖ | questoes_objetivas; duracao_horas; materias |
 | Vestibular Unitins | Universidade Estadual do Tocantins (Unitins) | TO | publica | Unitins | vestibular_proprio, enem_sisu | ✖ | questoes_objetivas; duracao_horas; materias |
+| Vestibular UFRR (Prova Integral) / PSS | Universidade Federal de Roraima (UFRR) | RR | publica | CPV/UFRR | vestibular_proprio, seriado, enem_sisu | ✖ | duracao_horas |
 
 ## Centro-Oeste (6)
 

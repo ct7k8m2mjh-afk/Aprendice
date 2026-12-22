@@ -1,11 +1,11 @@
 # Física — como resolver
-Destilado de 50 resoluções em vídeo de 35 canais (49 resoluções de questões e 1 aula expositiva), conferidas contra a teoria e contra o formato das 2.916 resoluções que já estão no app.
+Destilado de 50 resoluções em vídeo (34 canais identificados e 1 vídeo sem canal; 49 resoluções de questões e 1 aula expositiva), conferidas contra a teoria e contra o formato das resoluções que já estão no app.
 
 ## Subtemas que caem
 
 **Ids oficiais: `ferramentas/fabrica/agentes/TAXONOMIA.md` (06/11/2026).** Os códigos desta seção são a proposta antiga, anterior aos temas do site, e não coincidem com os ids em uso; para classificar questão, use sempre os ids da TAXONOMIA. A lista abaixo continua valendo como guia do que mais cai e dos roteiros.
 
-**Isto é uma proposta.** O app ainda não tem Física. Os códigos seguem o formato das outras matérias (módulo `F01`, conteúdo `F01.1`) e devem ser aprovados antes de virar `nomesub` no `dados.json`. A marca **(muito cobrado)** é qualitativa: vem do que aparece com frequência no ENEM e nos vestibulares de Medicina (Fuvest, Unicamp, Unesp, Santa Casa, Einstein, UEL, federais), não de contagem.
+**Esta lista é uma proposta antiga**, escrita quando o app ainda não tinha Física. Hoje a matéria está no site, com os temas e conteúdos de `app/conteudo-fonte/materias/fis.json`. Os códigos abaixo seguem o formato das outras matérias (módulo `F01`, conteúdo `F01.1`); para os ids em uso, vale o aviso acima. A marca **(muito cobrado)** é qualitativa: vem do que aparece com frequência no ENEM e nos vestibulares de Medicina (Fuvest, Unicamp, Unesp, Santa Casa, Einstein, UEL, federais), não de contagem.
 
 **F01 Cinemática**
 - F01.1 grandezas, unidades, prefixos e ordem de grandeza **(muito cobrado)**: entra como passo em quase toda questão
@@ -121,7 +121,7 @@ O roteiro que os melhores professores dos vídeos têm em comum, já traduzido p
 **Pontos de atenção específicos de Física**
 
 - **Constantes e dados:** use o g, o π, o sen e o cos que o enunciado der (g = 10 m/s², π = 3 são comuns). Se o enunciado não der, diga no `antes` qual valor foi adotado. Se a prova esconde um dado na tabela de constantes da capa, avise no `alerta`, como no exemplo de Química de `Q04.3`.
-- **Notação no celular:** escreva as fórmulas em linha, com × e ÷, potências em sobrescrito Unicode (10⁻³, m²) e frações por extenso ("v² ÷ R"). Não use LaTeX. Letras gregas (λ, θ, Δ, η, µ) entram em `simbolos`.
+- **Notação:** escreva as fórmulas em linha, com ×, potências em sobrescrito Unicode (10⁻³, m²) e frações como `a/b` ("v²/R"), que o site empilha; nunca escreva fração com "÷". Não use LaTeX. Letras gregas (λ, θ, Δ, η, µ) entram em `simbolos`.
 - **Respostas literais** (expressão em letras, como na Fuvest): os passos mantêm as letras até o fim, e a `checagem` testa a expressão com números simples ou por unidade.
 - **Questões de afirmativas** (I, II, III ou somatória): um passo `eliminar` ou `comparar` por afirmativa. Nas `erradas`, cada letra diz qual afirmativa ela inclui ou exclui indevidamente e por quê.
 - **Questões de gráfico ou figura** (de alternativa gráfica): a `conta` descreve em palavras o que a alternativa mostra ("patamar e depois reta descendo"). Nunca diga só "o gráfico C".
@@ -306,7 +306,7 @@ O roteiro que os melhores professores dos vídeos têm em comum, já traduzido p
 **O que não copiar**
 - Marcar a letra sem comentar as erradas. É o padrão em quase metade dos vídeos (Exatas é legal, Física Resolve, Prof. Carlos Leandro, Questões de Vestibular, FisicaInterativa.Com). No app, `erradas` é obrigatório.
 - Não conferir. Muitos vídeos terminam ao bater com o gabarito. Bater com o gabarito não é checagem.
-- Revisão teórica longa antes da questão, de 2 a 7 minutos em alguns vídeos (NA, Prof. Eduardo Cavalcanti, Professor Boaro). No app, a teoria cabe no `antes` em até 5 frases.
+- Revisão teórica longa antes da questão, de 2 a 7 minutos em alguns vídeos (um sem canal identificado, Prof. Eduardo Cavalcanti, Professor Boaro). No app, a teoria cabe no `antes` em até 5 frases.
 - Aproximar para "encaixar" no gabarito sem dizer. Exemplo: 975 kg viram "aproximadamente 1 000 litros" sem justificativa. Se arredondar, mostre que a alternativa mais próxima é a única plausível.
 - Valores trigonométricos errados: há vídeo que usa cos 30° = 0,8 (o certo é ≈ 0,87). Use sempre o valor que o enunciado der; se não der, use o exato.
 - Ignorar o sinal "porque em módulo não importa". Explique que o sinal decide o sentido do vetor.

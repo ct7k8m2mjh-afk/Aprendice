@@ -17,7 +17,7 @@ Arquivos: `docs/icones/<matéria>/<id do tema>-<nome>.png`. O id no nome é o `m
 
 Ícones com ressalva (usar o atual até o dono mandar nova versão): ver comando 23 em `docs/comandos-do-dono.md`.
 
-**No site (comando 23 feito):** as nove matérias usam só estes ícones de tema (`app/scripts/icones_tema.py` gera `public/conteudo/<m>/ic/<id>.webp` e `app/src/dados/iconesTema.ts`; Filosofia e Sociologia é a matéria `fs`, pasta `filosofia-sociologia/`). G03-clima: o véu quase transparente do quadro (alfa até 29) é apagado no WebP (alfa até 32 vira 0). H07: o capacete sozinho. Os recortes antigos de tema das pranchas (`app/conteudo-fonte/materias/ic/<m>/`) e o código que os gerava foram excluídos; as pranchas continuam como fonte do ícone da matéria.
+**No site (comando 23 feito):** as nove matérias usam só estes ícones de tema (`app/scripts/icones_tema.py` gera `public/conteudo/<m>/ic/<id>.webp` e `app/src/dados/iconesTema.ts`; Filosofia e Sociologia é a matéria `fs`, pasta `filosofia-sociologia/`). G03-clima: o véu quase transparente do quadro (alfa até 29) é apagado no WebP (alfa até 32 vira 0). H07: o capacete sozinho. Os recortes antigos de tema das pranchas (`app/conteudo-fonte/materias/ic/<m>/`) e o código que os gerava foram excluídos; as pranchas ficam guardadas em `app/conteudo-fonte/materias/ic/pranchas/`, sem uso no site (o ícone da matéria vem das peças das capas, comando 32).
 Visual (ver `exemplo-faixa-de-temas.png`, só o visual, não a ordem): o objeto fica INTEIRO DENTRO de um círculo claro; sem sombra; ao passar o mouse ou focar pelo teclado, o círculo com o ícone salta 10 px para cima e fica no alto enquanto o mouse estiver em cima (dono, 09/11/2026; com "reduzir movimento", não se move). No toque não há efeito: abre o tema.
 
 ## Recebem o ícone do tema (círculo)
@@ -35,11 +35,11 @@ Onde aparece um subtema, no lugar do ícone vai um **pontinho na cor principal d
 | Lista de conteúdos dentro do tema | `telas/Tema.tsx` `.tp-enc` (64 px) | trocar o ícone pelo ponto; ficam ponto, nome, frase, progresso |
 | Título da escada | `telas/Escada.tsx` h1 (44 px) | tirar o ícone (o título já tem a cor da matéria) |
 | "Teoria desta questão" e conteúdos relacionados | `telas/Questao.tsx`, `telas/Treino.tsx` (34 px) | ponto |
-| Faixa do cartão de flashcard | `ui/Cartoes.tsx` (34 px) | ponto |
+| Cartão de flashcard | `ui/Cartoes.tsx` | sem faixa de subtema: cartão liso (dono, 16/12/2026), só com o nome da matéria pequeno no canto (21/12/2026) |
 | Resultados da busca (conteúdos) | `telas/Busca.tsx` (32 px) | ponto |
-| "Continue de onde parou" no Início | `telas/Inicio.tsx` | a arte da matéria (das peças das capas; sem ícone de subtema) |
+| "Continue de onde parou" no Início | `telas/Inicio.tsx` | não existe mais: o Início foi redesenhado em 01–02/12/2026 |
 
-O ícone da MATÉRIA (cartões "Suas matérias", "Hora de revisar" e "Continue de onde parou" do Início, lista de matérias, desempenho: `IluMateria`/`CirculoMateria`) vem, desde o comando 32 (06/11/2026), das peças das capas do dono (`docs/capas/<matéria>/`, ver `docs/capas/LEIA.md`); os ícones de traço do menu continuam. Comando 32: não há ícones de tema novos além dos que já estão em `docs/icones/` (sem acesso ao Drive na sessão; considerado completo).
+O ícone da MATÉRIA (lista de matérias e boas-vindas: `IluMateria`/`CirculoMateria`; os cartões "Suas matérias", "Hora de revisar" e "Continue de onde parou" do Início não existem mais desde o redesenho de 01–02/12/2026, e a aba Desempenho saiu em 02/12/2026) vem, desde o comando 32 (06/11/2026), das peças das capas do dono (`docs/capas/<matéria>/`, ver `docs/capas/LEIA.md`); os ícones de traço do menu continuam. Comando 32: não há ícones de tema novos além dos que já estão em `docs/icones/` (sem acesso ao Drive na sessão; considerado completo).
 ## Salvar os novos e excluir os antigos (dono, 06/11/2026)
 - Os PNG de `docs/icones/<matéria>/` são a fonte oficial: o conversor (`app/scripts/converte.py`) passa a gerar os ícones de tema dessa matéria SÓ a partir deles (`<id>.webp`).
 - Excluir do site os ícones antigos dessa matéria: os de tema e todos os de subtema que vinham do protótipo (`app-atual/.../ic.json`) ou das pranchas (`app/conteudo-fonte/materias/ic/`), e o código que só servia a eles. Autorização expressa do dono, sem perguntar.

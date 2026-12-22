@@ -1,5 +1,7 @@
 # Como cada flashcard de uma palavra é feito e conferido (amostra 16/12/2026)
 
+> Nota de 22/12/2026: este é o método da amostra de 16/12/2026. Desde 17/12/2026 o flashcard é só de conteúdo teórico, para decorar: nada de conta ou problema para resolver, e nunca fração nem expressão como resposta; em Matemática, Física e Química pergunta-se o nome do conceito, da fórmula, da lei ou da propriedade. A regra que vale hoje está no `CLAUDE.md` (Identidade, item Flashcard).
+
 Amostra: 10 cartões de Física e 10 de História, escolhidos nos temas que mais caem no banco (Fís: Eletricidade 4,
 Termologia 3, Cinemática 2, Ondas 1; His: República 4, Colônia 2, Idade Média 2, Guerra Fria 2), começando pelos
 de maior peso. Resultado: `final.json` (20 cartões refeitos, 1 trocado por outro do mesmo conteúdo, 0 removidos).

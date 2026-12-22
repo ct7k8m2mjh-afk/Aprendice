@@ -32,21 +32,21 @@ de questões REAIS de provas (o aluno vê o print fiel da prova). Público: alun
    curta do que foi feito. O site escreve as linhas à mão, em sequência, e **move os termos na tela** (CLAUDE.md,
    "Como o site ensina"): em cada linha, `mov` diz o que se move — o x que atravessa o igual e troca de sinal, o número
    que passa multiplicando/dividindo, os números da fração que viajam na multiplicação cruzada, o que é cancelado
-   (riscado). **Fração sempre empilhada:** escreva `\frac{numerador}{denominador}` no `quadro` e em qualquer texto;
-   nunca "3/5" nem "3 ÷ 5" na mesma linha. Física sem conta (conceitual): o `quadro` mostra a relação usada e o
+   (riscado). **Fração sempre empilhada na tela:** nos dados, escreva `a/b` ou `(expressão)/(expressão)` no `quadro` e em qualquer texto (o site empilha sozinho);
+   nunca `\frac{}{}` (a correção do site não lê LaTeX) nem "3 sobre 5" por extenso. Física sem conta (conceitual): o `quadro` mostra a relação usada e o
    raciocínio em linhas ("F = m·a → a dobra se F dobra"); Matemática e Física nunca ficam sem `quadro` (dono, 13/11/2026).
-9. **O que o aluno vê na correção** (4 blocos, nesta ordem): "Por que eu errei" (vem de `erradas[letra marcada]`:
+8. **O que o aluno vê na correção** (4 blocos, nesta ordem): "Por que eu errei" (vem de `erradas[letra marcada]`:
    escreva cada uma como o que FALTOU no raciocínio de quem marcou), "Resposta correta + a pegadinha" (`resposta` +
    `armadilha`), "Resolução animada" (`quadro`/`visual`; animada só em Biologia, Química, Matemática e Física — nas outras matérias a resolução é texto passo a passo, decisão do dono 09/11/2026) e "Por que as outras estão erradas" (`erradas`). Capriche
    nesses campos; os demais continuam nos dados, mas não aparecem na correção.
-8. **Didático e curto.** Frases de até 30 palavras. Termo técnico explicado na primeira vez (`antes.simbolos`).
+9. **Didático e curto.** Frases de até 30 palavras. Termo técnico explicado na primeira vez (`antes.simbolos`).
    A `pista` ajuda a pensar e NÃO entrega a resposta nem cita a letra.
 
 ## Formato (JSON, um objeto por questão)
 ```json
 {
   "n": 5, "id": "P1a5d57dd",
-  "materia": "por",                      // bio qui mat por fis geo his fil soc ing
+  "materia": "por",                      // bio qui mat por fis geo his fs ing (fs = Filosofia e Sociologia)
   "tema": "P01", "conteudo": "P01.2",    // ids de TAXONOMIA.md (conteudo pode ser null)
   "nivel": 4,                            // 1–10 (1–3 básico, 4–6 intermediário, 7–10 avançado), pelo raciocínio exigido; no ENEM, pela dificuldade oficial do INEP (TRI), em docs/provas/nivel-tri.md
   "conceito": "uma linha: o que a questão cobra",
@@ -61,7 +61,7 @@ de questões REAIS de provas (o aluno vê o print fiel da prova). Público: alun
     "checagem": "como conferir rapidamente que está certo",
     "erradas": { "A": "…", "B": "…", "C": "…", "E": "…" },
     "armadilha": "o erro mais comum nessa questão, em uma frase",
-    "alerta": "",                          // só se o enunciado tiver erro/ambiguidade real; senão vazio
+    "alerta": "",                          // só se o enunciado tiver erro/ambiguidade real ou se a sua resposta divergiu do gabarito oficial (regra 1); senão vazio
     "essencial": { "pede": "o que a questão pede", "chave": "a ideia que resolve", "cuidado": "onde se erra" }
   },
   "caminhos": [ { "nome": "eliminação", "ideia": "outra maneira de chegar à resposta, em 1–2 frases" } ],
@@ -70,12 +70,12 @@ de questões REAIS de provas (o aluno vê o print fiel da prova). Público: alun
     { "linha": "2x = 11 − 3", "nota": "passe o 3 para o outro lado, trocando o sinal", "destaque": "− 3",
       "mov": [ { "termo": "+ 3", "de": "esquerda", "para": "direita", "vira": "− 3", "como": "atravessa o igual" } ] },
     { "linha": "2x = 8", "nota": "faça a conta: 11 − 3 = 8" },
-    { "linha": "x = \\frac{8}{2}", "nota": "o 2 que multiplica passa dividindo", "mov": [ { "termo": "2", "de": "esquerda", "para": "denominador", "vira": "2", "como": "passa dividindo" } ] },
+    { "linha": "x = 8/2", "nota": "o 2 que multiplica passa dividindo", "mov": [ { "termo": "2", "de": "esquerda", "para": "denominador", "vira": "2", "como": "passa dividindo" } ] },
     { "linha": "x = 4", "nota": "divida 8 por 2" }
   ],
   "visual": { "cabe": false, "porque": "…", "tipo": "nenhum|diagrama|grafico|fluxo|figura|linha-do-tempo", "roteiro": "se cabe: o que aparece, quadro a quadro" },
   "fontes": []                           // URLs consultadas para fatos (vazio se tudo vem da questão)
 }
 ```
-3 a 7 passos. Em Português/Literatura/Inglês, `conta` pode citar o trecho do texto; em Inglês, traduza o trecho citado.
+3 a 6 passos. Em Português/Literatura/Inglês, `conta` pode citar o trecho do texto; em Inglês, traduza o trecho citado.
 Questões anuladas não vêm na lista.

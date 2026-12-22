@@ -78,7 +78,7 @@ Se o trecho da prova basta, `depende_da_obra: false`.
 - `passos`: de 3 a 6. `faz` no imperativo (até ~8 palavras); `conta` é **o trecho da prova entre
   aspas** (cópia literal, pode cortar com `[...]`) ou a informação localizada — pode ser `""`;
   `porque` em 1 ou 2 frases diz o que o trecho prova; `tipo` é um de
-  `localizar`, `calcular`, `comparar`, `eliminar`, `concluir`. O ÚLTIMO passo é `concluir`.
+  `localizar`, `comparar`, `eliminar`, `concluir` (em Português não há `calcular`). O ÚLTIMO passo é `concluir`.
 - `resposta`: começa por "Alternativa <a sua letra> — " e reproduz o conteúdo da alternativa em
   linguagem de gente (pode simplificar, sem mudar o sentido).
 - `checagem`: confere por OUTRO caminho (segunda marca no texto, teste de substituição, caso
@@ -114,7 +114,7 @@ Se o trecho da prova basta, `depende_da_obra: false`.
     da questão está. Se você acha que a questão está no conteúdo errado, **diga em `reclass`**.
   A conferência achou 15 questões assim em 50, quase todas por descuido: o código era o do assunto
   do texto de apoio (literatura, porque o texto era de um romance) e não o do que a questão cobra.
-- `fontes`: só o que você consultou de fato. Lista vazia se tudo vem da questão.
+- `fontes`: sempre lista vazia `[]` (esta etapa não abre a web; quem confere o lote acrescenta as fontes que abriu).
 - `caminhos`: opcional em Português; se houver um segundo jeito bom de chegar à resposta, uma linha.
 
 ## Você NÃO tem acesso à web (regra absoluta)
@@ -167,7 +167,7 @@ mencione o gabarito.
 
 ## `caminhos` é o OUTRO jeito de resolver, não o mesmo
 O campo `caminhos` existe para guardar um caminho **diferente** do que está nos `passos` — o segundo
-jeito de chegar à resposta, que o aluno vê. Se a ideia escrita ali é a mesma dos passos com outras
+jeito de chegar à resposta (fica nos dados; a correção mostra só os 4 blocos). Se a ideia escrita ali é a mesma dos passos com outras
 palavras ("eliminação pela afirmativa IV", quando os passos já eliminaram pela IV), o campo não
 serve: ou se escreve um caminho de verdade diferente (teste de substituição, contraprova pelo
 contexto, montar a figura concorrente e ver que não encaixa, partir da alternativa certa e inverter),

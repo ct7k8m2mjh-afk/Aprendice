@@ -50,6 +50,6 @@ Convenção: “ano” é o **ano de ingresso** (ex.: Fuvest 2026 = prova aplica
 ## Avisos para o dono
 
 - **Direitos:** a UFRGS vende os conjuntos de provas 2022–2026 (“Aquisição de Provas” da Coperse). Antes de usar essas provas no site, a decisão é sua.
-- **Fuvest 2027:** os links gravados em `app/conteudo-fonte/provas/fuvest-2027/prova.json` (`/arquivos/vestibular/…`) agora dão erro 404. Os links atuais estão no JSON (`/wp-content/uploads/fuvest2027-fase1-prova-V1.pdf` e `…-gabarito-retificado.pdf`).
+- **Fuvest 2027:** os links gravados em `app/conteudo-fonte/provas/fuvest-2027/prova.json` (`/arquivos/vestibular/…`) agora dão erro 404. Os links atuais estão no JSON (`/wp-content/uploads/fuvest2027-fase1-prova-V1.pdf` e `…-gabarito-retificado.pdf`). (Resolvido: o `prova.json` já aponta para os links atuais.)
 - **UECE:** a CEV publica em PDF só o gabarito preliminar. Para usar uma prova, é preciso aplicar as anulações e alterações do Comunicado de recursos (princípio 2: gabarito só de fonte publicada).
 - **UFPR:** o gabarito definitivo é o próprio caderno com a resposta marcada (►). O símbolo precisa ser apagado do print, como já é feito no projeto.

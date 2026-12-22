@@ -36,25 +36,25 @@ Questões reais de prova com fonte e gabarito publicado (sem ele, o gabarito do 
 - Situação (16/12/2026): site publicado em https://aprendice.vercel.app (decisão do dono). Contas de verdade e progresso na nuvem prontos no código desde 20/11/2026; no ar, só ligam com `VITE_CONTAS_REAIS=1`, que o dono autoriza (antes disso, login de demonstração; dono, 21/11/2026; `docs/contas.md`).
 - Vocabulário fixo (CLAUDE.md): nível (básico, intermediário, avançado), Treine sua evolução, treino geral, simulado (prova inteira ou por conteúdo), flashcard, faixa de temas.
 - Ids de questão e de cartão nunca mudam; mudança de formato exige migração.
-- Matérias: Biologia, Química, Matemática, Português (com conteúdo); Física, História, Geografia, Inglês, Filosofia e Sociologia (uma matéria só, desde o comando 18; com questões de prova da ingestão das instituições e treino geral). Redação não é matéria do site.
+- Matérias: Biologia, Química, Matemática, Português (com conteúdo); Física, História, Geografia, Inglês, Filosofia e Sociologia (uma matéria só, desde o comando 18; com questões de prova da ingestão das instituições, flashcards, frases para completar e treino geral). Redação não é matéria do site.
 
 ## Brand Commitments
 
 - Nome APRENDICE; logo, ícone e cores oficiais em `docs/identidade-visual/` (cópia da pasta IDENTIDADE VISUAL do Drive; dono, 13/12/2026).
-- Cores por matéria: paleta aprovada em `docs/cores/paleta.json` (aplicada no site): Biologia verde-folha, Química magenta, Matemática azul-marinho vivo, Português roxo, Física laranja, História marrom cor de couro, Geografia azul-petróleo, Inglês vermelho-cereja, Filosofia e Sociologia amarelo-ouro.
-- Sem emoji, sem visual "de IA". Ícones sem animação, trocáveis quando o dono mandar, sempre no lugar e enquadramento do sistema.
+- Cores por matéria: paleta aprovada em `docs/cores/paleta.json` (aplicada no site): Biologia verde-folha, Química magenta, Matemática azul-marinho vivo, Português roxo, Física laranja, História marrom cor de couro, Geografia azul-petróleo, Inglês vermelho-cereja, Filosofia e Sociologia amarelo-ouro. Cada matéria pode usar outros tons da própria cor (mais claros, mais suaves ou mais escuros, do mesmo matiz); em áreas grandes (fundos, faixas), um tom suave, e não a cor principal pura e forte (dono, 21/12/2026); o cartão do flashcard usa um tom mais forte que o suave (dono, 22/12/2026).
+- Sem emoji, sem visual "de IA". Ícones sem animação (exceto o salto de 10 px ao passar o mouse; dono, 09/11/2026), trocáveis quando o dono mandar, sempre no lugar e enquadramento do sistema.
 - Sistema de design = o protótipo `app-atual/` (grade, alinhamento, fontes, medidas; CLAUDE.md princípio 8).
 - Tema claro padrão e escuro.
 
 ## Evidence on Hand
 
-- 2.261 questões reais no protótipo (Bio 507, Quí 569, Mat 650, Por 535) com print, fonte e gabarito; resoluções revisadas; teoria; 240 flashcards; 160 frases; dicionário (`app-atual/`).
+- 2.261 questões no protótipo (Bio 507, Quí 569, Mat 650, Por 535) com print, fonte e gabarito: 1.473 de prova e 788 de sites didáticos, que não aparecem no site (dono, 05/11/2026); resoluções revisadas; teoria; 240 flashcards; 160 frases; dicionário (`app-atual/`).
 - Provas completas em importação (ENEM, Fuvest, UFPR, UPE e outras do inventário de 82 instituições). Nenhum depoimento, número de usuários ou parceria: não inventar.
 
 ## Product Principles
 
 1. A prova manda: prioridade vem das provas-alvo do aluno.
-2. Errar ensina: a correção começa por "por que eu errei", mostra a pegadinha, anima a resolução e explica as outras alternativas (CLAUDE.md, "Como o site ensina").
+2. Errar ensina: a correção começa por "por que eu errei", mostra a pegadinha, traz a resolução animada (Biologia, Química, Matemática e Física) ou em texto passo a passo (demais matérias) e explica as outras alternativas (CLAUDE.md, "Como o site ensina").
 3. Rotina sem atrito: retomar, pausar, teclado, revisão espaçada.
 4. Nunca perder progresso.
 5. Zero erro em material de estudo; resoluções e teoria com fonte; flashcards e frases sem fonte no cartão (criação do Aprendice), com cada fato conferido pela lente de fatos (dono, 16/12/2026).

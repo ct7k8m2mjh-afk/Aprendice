@@ -1,6 +1,6 @@
 # Química — como resolver
 
-Destilado de 50 resoluções e aulas em vídeo de 35 canais de Química (anotações em `docs/pesquisa/videos-resolucao/qui/`), conferidas contra o padrão das resoluções já aprovadas em `app-atual/qui/res/`.
+Destilado de 50 resoluções e aulas em vídeo, 49 de 34 canais identificados e 1 sem canal identificado (anotações em `docs/pesquisa/videos-resolucao/qui/`), conferidas contra o padrão das resoluções já aprovadas em `app-atual/qui/res/`.
 
 ## Subtemas que caem
 
@@ -175,7 +175,7 @@ O que os melhores professores dos vídeos fazem em comum, já no formato do APRE
 ### 9. Ka, Kc e grau de ionização (quadro início-reage-equilíbrio)
 - **Reconhecer:** concentração inicial e α, ou Ka e concentração, ou quantidades no equilíbrio.
 - **Roteiro:** montar o quadro início / reage / equilíbrio (Curso Dominantes Online) → preencher com α ou x → escrever K (produtos ÷ reagentes, sólidos e solvente fora) → resolver; se α < 5%, aproximar C − x ≈ C.
-- **Ideia-chave:** quem tem maior Ka, a mesma concentração, tem mais H+.
+- **Ideia-chave:** quem tem maior Ka, à mesma concentração, tem mais H+.
 - **Armadilha:** α em porcentagem (0,5% = 0,005); expoente igual ao coeficiente na expressão de K.
 - **Distratores:** α usado como 0,5; K com sólido incluído; concentração inicial tomada como de equilíbrio.
 

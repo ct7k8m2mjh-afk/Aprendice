@@ -487,39 +487,39 @@
    "pista": "A aceleração muda ao longo do caminho; olhe para a área do gráfico, não para um valor único de a.",
    "passos": [
     {
-     "faz": "Calcule a área sob o gráfico até o centro",
-     "conta": "área = (R × g₀)/2 → área = (g₀·R)/2",
-     "porque": "De d = 0 a d = R o gráfico forma um triângulo de base R e altura g₀.",
+     "faz": "Veja o que a área do gráfico dá",
+     "conta": "área sob a × d = v²/2",
+     "porque": "Força vezes distância é a energia que o objeto ganha: m × a × d vira (massa × velocidade²)/2. A massa cancela e fica a × d = v²/2. Como a muda no caminho, a soma dos a × d é a área do gráfico.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a área até o centro",
+     "conta": "área = (R × g₀)/2",
+     "porque": "De d = 0 a d = R o gráfico é um triângulo: base R, altura g₀, e área é base vezes altura sobre 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale a área à variação de v²/2",
-     "conta": "v²/2 − 0 = (g₀·R)/2 → v² = g₀·R",
-     "porque": "Multiplicar a aceleração pelo deslocamento dá trabalho por quilograma, que vira energia cinética por quilograma; parte do repouso, v₀ = 0.",
+     "faz": "Iguale e isole v²",
+     "conta": "v²/2 = (R × g₀)/2 → v² = g₀ × R",
+     "porque": "O objeto parte do repouso, então toda a área vira v²/2. O 2 cancela dos dois lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz",
-     "conta": "v² = g₀·R → v = √(g₀·R)",
-     "porque": "A massa não aparece: na energia cinética e no trabalho do peso ela cancela.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao resultado",
-     "conta": "v = √(g₀·R) → alternativa A",
-     "porque": "É a única expressão com unidade de velocidade que bate com a área do triângulo.",
+     "conta": "v = √(g₀ × R)",
+     "porque": "A raiz desfaz o quadrado. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — v = √(g₀·R)",
+   "resposta": "Alternativa A — v = √(g₀ × R)",
    "checagem": "Pela unidade: g₀·R tem m/s² × m = m²/s², e a raiz dá m/s, velocidade. Pelo valor: com aceleração média g₀/2 ao longo de R, Torricelli dá v² = 2 × (g₀/2) × R = g₀·R, o mesmo resultado.",
    "erradas": {
-    "B": "m·g₀·R tem unidade de energia (kg·m²/s²), não de velocidade; além disso a massa cancela no problema.",
-    "C": "Sai de usar a aceleração constante g₀ durante toda a descida: v² = 2·g₀·R. Mas a aceleração cai até zero, então a área é a metade.",
-    "D": "Não confere pela unidade: dentro da raiz há massa (kg·m²/s²), e a raiz não dá m/s.",
-    "E": "(g₀·R)/2 é a área do gráfico, que vale v²/2; faltou multiplicar por 2 e tirar a raiz (a unidade é m²/s², não m/s)."
+    "B": "Sai de usar a energia da altura, m × g₀ × R, como resposta. Isso é energia, em joules; a pergunta é a velocidade, e a massa cancela.",
+    "C": "Sai de usar a aceleração constante g₀ durante toda a descida: v² = 2 × g₀ × R. Mas a aceleração cai até zero, então a área é a metade.",
+    "D": "Sai de tirar a raiz da energia que o objeto ganha, (m × g₀ × R)/2. Falta igualá-la a (m × v²)/2: a massa e o 2 cancelam, e fica v² = g₀ × R.",
+    "E": "(g₀ × R)/2 é a área do gráfico, que vale v²/2; faltou multiplicar por 2 e tirar a raiz (a unidade é m²/s², não m/s)."
    },
-   "armadilha": "Usar Torricelli com g₀ constante, que dá √(2·g₀·R), quando a aceleração diminui até zero no centro.",
+   "armadilha": "Usar g₀ o caminho todo, como numa queda comum, leva a √(2 × g₀ × R), letra C. A aceleração cai até zero: a área é um triângulo, metade do retângulo.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade no centro da Terra de um objeto que cai num túnel com aceleração decrescendo linearmente.",
@@ -535,20 +535,20 @@
   ],
   "quadro": [
    {
+    "linha": "área sob a × d = v²/2",
+    "nota": "a massa cancela"
+   },
+   {
     "linha": "área = (R × g₀)/2",
-    "nota": "triângulo de base R e altura g₀"
+    "nota": "triângulo do gráfico"
    },
    {
-    "linha": "v²/2 = (g₀·R)/2",
-    "nota": "área = variação de v²/2, com v₀ = 0"
+    "linha": "v²/2 = (R × g₀)/2 → v² = g₀ × R",
+    "nota": "o 2 cancela"
    },
    {
-    "linha": "v² = g₀·R",
-    "nota": "o 2 que divide passa multiplicando"
-   },
-   {
-    "linha": "v = √(g₀·R)",
-    "nota": "raiz dos dois lados"
+    "linha": "v = √(g₀ × R)",
+    "nota": "a raiz desfaz o quadrado"
    }
   ],
   "visual": null,
@@ -561,7 +561,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf76c7b9d": {
   "n": "39",

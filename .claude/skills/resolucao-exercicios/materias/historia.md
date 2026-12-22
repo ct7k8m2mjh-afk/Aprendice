@@ -6,7 +6,7 @@ Guia destilado de 50 anotações de vídeos de resolução, de 28 canais identif
 
 **Ids oficiais: `ferramentas/fabrica/agentes/TAXONOMIA.md` (06/11/2026).** Os códigos desta seção são a proposta antiga, anterior aos temas do site, e não coincidem com os ids em uso; para classificar questão, use sempre os ids da TAXONOMIA. A lista abaixo continua valendo como guia do que mais cai e dos roteiros.
 
-**Proposta de taxonomia.** O app ainda não tem História. Os códigos abaixo seguem o formato das outras matérias (`nomesub`: módulo H01, conteúdo H01.1) e ainda precisam de aprovação antes de virar `dados.json`. Marcação: **[++]** muito cobrado; **[+]** cobrado com frequência; sem marca, cai menos ou só em provas específicas.
+**Proposta antiga de taxonomia**, escrita quando o app ainda não tinha História. Hoje a matéria está no site, com os temas e conteúdos de `app/conteudo-fonte/materias/his.json`. Os códigos abaixo seguem o formato das outras matérias (`nomesub`: módulo H01, conteúdo H01.1); para os ids em uso, vale o aviso acima. Marcação: **[++]** muito cobrado; **[+]** cobrado com frequência; sem marca, cai menos ou só em provas específicas.
 
 Panorama: o ENEM cobra História quase sempre a partir de uma fonte (texto de época, texto de historiador, imagem, letra de música, dado) e pede contexto, processo e interpretação; data decorada raramente basta. Vestibulares próprios (Fuvest, Unicamp, Unesp, UFRGS, UFSC, UERJ, faculdades de Medicina privadas) somam a isso questões de conteúdo direto, afirmativas I–IV, V/F, somatória e "assinale a incorreta".
 
@@ -160,7 +160,7 @@ Regras de redação específicas de História:
 ### 5. Letra de música, poema ou obra de arte como fonte política
 - **Reconhecer:** canção, peça ou filme ligado à ditadura, à Era Vargas ou à escravidão.
 - **Roteiro:** data e autor da obra (`localizar`) → verso que contém a metáfora (`localizar`) → o que a metáfora critica (`concluir`) → relação com o mecanismo do regime, como censura ou exílio (`comparar`).
-- **Ideia-chave:** obra cultural de período autoritário costuma falar por metáfora porque havia censura. Trate isso como hipótese e confirme no verso (o canal NA, sobre a ditadura, dá a regra de que "o tom muito provavelmente vai ser crítico").
+- **Ideia-chave:** obra cultural de período autoritário costuma falar por metáfora porque havia censura. Trate isso como hipótese e confirme no verso (um vídeo sem canal identificado, sobre a ditadura, dá a regra de que "o tom muito provavelmente vai ser crítico").
 - **Armadilha:** ler a metáfora literalmente.
 - **Distratores típicos:** apoio ao regime; tema afetivo ou pessoal sem dimensão política; associação da obra ao episódio errado.
 

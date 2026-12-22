@@ -28,13 +28,13 @@ nunca use send_message; nunca mostre a chave.
 - Perguntas bem estruturadas, para quem vai prestar vestibular (dono, 22/12/2026): siga `fabrica_saida/conteudo/flash-perguntas/CRITERIO.md` (regras R1 a R12).
 - Para cada matéria: 60 flashcards e 40 frases para completar, no MESMO formato e nos mesmos arquivos-fonte dos que já existem em
   bio/qui/mat/por (descubra onde o converte lê `flash` e `essencial.completar`), cobrindo os temas que MAIS caem (raio-x/frequência
-  pelo banco de questões da matéria). Flashcard: pergunta curta no estilo das discursivas, resposta de UMA PALAVRA ou palavra composta, sem ambiguidade, com base nas discursivas (dono, 16/12/2026), sem fonte no cartão (dono, 16/12/2026; a lente de fatos confere em
+  pelo banco de questões da matéria). Flashcard: pergunta curta no estilo das discursivas, resposta de UMA PALAVRA ou palavra composta, sem ambiguidade, com base nas discursivas (dono, 16/12/2026), só conteúdo teórico para decorar, sem conta, problema ou raciocínio lógico e nunca com fração ou expressão como resposta (dono, 17/12/2026), sem fonte no cartão (dono, 16/12/2026; a lente de fatos confere em
   material confiável: prova oficial com link, livro/edição, site institucional) — NUNCA site didático (Brasil Escola, Mundo Educação, Prepara Enem,
   InfoEscola, Toda Matéria). Fração sempre empilhada (formato que o site empilha). Sem emoji.
 - Lentes: especialista escreve → lente de fatos (outro modelo, chamada separada) confere cada afirmação e a fonte → lente didática →
   lente de fatos de novo no que mudou. Sua conferência (Claude Code, agentes): 20% por amostra, 100% das fontes abertas na web.
 
-**3. Parte 2 — "Por que eu errei" fraco**
+**3. Parte 2 — "Por que eu errei" fraco** (substituída em 20/11/2026: o dono decidiu "ignora API, faça aqui no Claude"; a parte 2 passou a ser feita por agentes do Claude Code, sem a API, pelo roteiro `docs/resolucoes/PROMPT-ERRADAS-CLAUDE.md`)
 - Fracos = textos de `erradas` que só testam a letra ("não confere", "não bate", "não fecha", "daria …", "dá …") em vez de dizer o que
   faltou no raciocínio de quem marcou aquela letra. Contagem de 19/11: 6.347 questões (Mat 2.231, Fís 1.709, Quí 1.235, Geo 482,
   Bio 455, Por 186, Ing 28, His 12, Filo/Soc 9). Ordem: ENEM primeiro, depois provas-alvo (lista ALVO em ferramentas/resolucoes/lote.py),

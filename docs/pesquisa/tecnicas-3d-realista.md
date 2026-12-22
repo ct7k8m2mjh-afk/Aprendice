@@ -1,5 +1,7 @@
 # Ícones 3D com cara de ilustração: técnicas para chegar perto da referência
 
+**Nota (22/12/2026):** esta pesquisa é de 03/11/2026, anterior a estas decisões do dono: os ícones não têm animação (05/11/2026); os ícones aprovados em `docs/icones/<matéria>/` são os únicos ícones de tema do site (06/11/2026); o trabalho no celular está parado (13/12/2026); ilustrações e imagens novas saem do Nano Banana 2, pelo plugin ou pelo Higgsfield (21/12/2026). Onde o texto abaixo recomenda outra coisa, vale o `CLAUDE.md` (princípios 8 e 9 e regra "Só computador, por enquanto"). Não existem mais no repositório: `app/src/ui/icones3d/` (nem o three.js no `app/package.json`), `COMO_CONSTRUIR.md`, `docs/pesquisa/animacao-dos-icones.md` e `docs/ciencia-dos-icones.md`. O `camadas_app.py` está em `ferramentas/icones/`.
+
 Pesquisa feita em 03/11/2026 para responder ao dono: **como misturar 3D com desenho pintado ("desenhar e depois aplicar no 3D") para que os ícones em tempo real fiquem iguais às referências aprovadas**, que hoje recebem nota 60/100 por parecerem "computação gráfica chapada".
 
 Escopo: navegador, muitos ícones pequenos na mesma tela, fidelidade a uma imagem de referência dada, máquina de produção **só com CPU** (4 núcleos, 15 GB, sem GPU), Python 3 + Node 22, Blender `bpy` 5.2.3 instalado, `torch` 2.15 (CPU), `onnxruntime` 1.29 e `opencv` 5.0 já instalados (conferido nesta máquina). As cenas atuais estão em `app/src/ui/icones3d/` (three.js 0.160, materiais Standard/Physical/Basic com `CanvasTexture`, `RoomEnvironment` e sombras em tempo real).
@@ -47,7 +49,7 @@ Uma observação honesta antes de investir: a pasta `app-atual/design/icones_rea
 - Projeção em perspectiva sobre malha com poucos polígonos distorce; o manual do Blender manda subdividir [5][4].
 - A geometria precisa casar com a referência quase ao pixel (alinhamento manual por ícone).
 
-**Veredito.** Ótima como **fonte de textura** para superfícies quase planas (mapa, capas, rótulo da pilha), feita uma vez no Blender e depois assada na UV normal (seção 3.1, passo 3). Ruim como técnica de tempo real para objetos que giram.
+**Veredito.** Ótima como **fonte de textura** para superfícies quase planas (mapa, capas, rótulo da pilha), feita uma vez no Blender e depois assada na UV normal (seção 4, passo 3). Ruim como técnica de tempo real para objetos que giram.
 
 ### 2.2 Bake: calcular a luz no Blender e levar para o navegador
 
@@ -58,7 +60,7 @@ Uma observação honesta antes de investir: a pasta `app-atual/design/icones_rea
 - Um bake *Combined* precisa ter pelo menos uma contribuição de luz ligada, senão sai preto [11].
 - glTF não tem campo de *lightmap*. Duas saídas aceitas: (a) assar luz **dentro da cor base** e exportar como material *unlit* (`KHR_materials_unlit`, ou converter depois com o comando `unlit` do gltf-transform), mostrando com `MeshBasicMaterial` [7][8]; (b) exportar a luz no canal emissivo/segunda UV e montar `lightMap` no three.js [8][9].
 - No three.js ≥ r151, cada textura escolhe sua UV por `texture.channel` (0 = `uv`, 1 = `uv1`…); o `GLTFLoader` **não** liga sozinho `aoMap`/`lightMap` à segunda UV — é preciso definir o canal à mão [12].
-- Limite conhecido: `MeshBasicMaterial` não tem brilho especular; superfícies brilhantes ficam foscas [9]. Por isso a receita da seção 3.1 separa **difuso assado** (não depende do ângulo de visão) de **brilho ao vivo** (depende).
+- Limite conhecido: `MeshBasicMaterial` não tem brilho especular; superfícies brilhantes ficam foscas [9]. Por isso a receita da seção 4 separa **difuso assado** (não depende do ângulo de visão) de **brilho ao vivo** (depende).
 
 **Truque para ter os dois.** Em `MeshStandardMaterial`/`MeshPhysicalMaterial`: `color = preto`, `emissive = branco`, `emissiveMap = difuso assado`, `roughness`/`clearcoat` do material real e `scene.environment` = `RoomEnvironment` por PMREM. A cor e a sombra vêm 100% do bake; o reflexo do estúdio se move de verdade quando o ícone inclina. Custo: um material Standard sem luzes nem sombras em tempo real (as luzes e o `shadowMap` podem ser desligados). Isto é dedução minha a partir de como o material soma emissivo + especular, não receita de fonte; validar numa cena antes de padronizar.
 
@@ -172,7 +174,7 @@ Tudo roda nesta máquina, sem GPU. Passos por ícone `<ID>`:
    // sem luzes e sem shadowMap: a luz já está na textura
    ```
    Para a lâmpada: `material.onBeforeCompile` ou um `ShaderMaterial` simples que mistura `bake_apagada` e `bake_acesa` por `uAceso` (0→1) na animação.
-8. **Conferir**: render lado a lado (referência × PNG Cycles × captura do navegador em claro, escuro e 390 px), nota por critério como em `COMO_CONSTRUIR.md`. Meta de peso: GLB ≤ 150 KB por ícone (estimativa razoável para 512 px WebP + malha meshopt).
+8. **Conferir**: render lado a lado (referência × PNG Cycles × captura do navegador em claro e escuro, em 1280 e 1440 px), nota por critério como em `COMO_CONSTRUIR.md`. Meta de peso: GLB ≤ 150 KB por ícone (estimativa razoável para 512 px WebP + malha meshopt).
 
 ## 5. Pipeline concreto da opção 2 (2,5D)
 

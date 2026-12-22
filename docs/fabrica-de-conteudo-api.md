@@ -3,24 +3,24 @@
 ## Divisão de trabalho
 | Quem | O que faz | Quem paga |
 |---|---|---|
-| **Claude Code** (conversa com o dono) | Planeja, escreve o app, escreve e roda os programas da fábrica, confere amostras, integra o que foi aprovado, decide | Limite do plano do dono |
+| **Claude Code** (conversa com o dono) | Planeja, escreve o site, escreve e roda os programas da fábrica, confere amostras, integra o que foi aprovado, decide | Limite do plano do dono |
 | **API do Claude** (chave do Console, rodando dentro dos programas da fábrica) | Trabalho repetitivo em volume: classificar, rascunhar, revisar em lentes | Créditos mensais da API (organização do Console vinculada ao plano) |
 
 Créditos mensais cobrem: Messages API, **Message Batches API**, Playground, Agent SDK e `claude -p` rodando com chave de API da organização vinculada. Não cobrem o Claude Code interativo. Créditos não acumulam: o que sobra no mês se perde, então vale ter lotes prontos para rodar. Fonte: https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans
 
-## Linha de produção (cada etapa é um lote; nada entra no app sem passar por todas)
+## Linha de produção (cada etapa é um lote; nada entra no site sem passar por todas)
 1. **Ingestão** (sem IA): baixar provas públicas, recortar prints, extrair texto, ler o gabarito publicado. Respeitar robots.txt; registrar a origem de cada print (o dono decide sobre direitos de uso).
 2. **Classificação** — modelo rápido (`claude-haiku-5-5`), Batches: matéria, módulo/conteúdo (taxonomia do `dados.json`), dificuldade 1–10 (no ENEM, a do INEP/TRI, `docs/provas/nivel-tri.md`), conceito em uma linha, se tem figura.
 3. **Resolução (rascunho)** — `claude-sonnet-5-5`, Batches: campos `antes, pista, passos, resposta, checagem, erradas (origem de cada distrator), armadilha, essencial`. O modelo resolve **antes** de ver o gabarito; se divergir do gabarito publicado, procure na web errata, gabarito definitivo e resoluções publicadas. Vale o gabarito oficial: entenda e explique no `alerta` por que ele é o certo. A questão só sai com anulação confirmada pela banca ou como "Questão anulada pelo Aprendice" (gabarito que contradiz fatos ou contas, ou enunciado com erro), decisões do dono de 12/11 e 13/11/2026; fica pendente só o que não se resolver assim. Nunca ajuste a resolução ao gabarito sem explicar.
 4. **Lente 1 — fatos** — `claude-opus-5-5`, outro prompt, sem ver o raciocínio do rascunho: refaz a questão, confere cada afirmação e número, aponta correções exatas.
 5. **Lente 2 — utilidade e clareza** — `claude-opus-5-5`, prompt diferente: linguagem de aluno, pista que não entrega, distratores honestos.
 6. **Lente 1 de novo** em tudo que mudou.
-7. **Conferência do Claude Code**: amostra aleatória (ex.: 10% de cada lote + 100% da fila de exceção), testes automáticos (campos, tamanho, JSON), visualização no app. Só então integra.
+7. **Conferência do Claude Code**: amostra aleatória (ex.: 10% de cada lote + 100% da fila de exceção), testes automáticos (campos, tamanho, JSON), visualização no site. Só então integra.
 
 O mesmo esquema vale para flashcards e frases (padrão em `docs/pesquisa/padrao_cartoes.md`) e para raio-x de provas novas.
 
 ## Regras da fábrica
-- Pasta sugerida: `ferramentas/fabrica/` (scripts) e `fabrica_saida/<lote>/` (resultados, fora do app até aprovação).
+- Pastas: `ferramentas/fabrica/` (scripts) e `fabrica_saida/resolucoes/<lote>/`, `fabrica_saida/conteudo/<lote>/` e `fabrica_saida/classificacao/<lote>/` (resultados, fora do site até aprovação).
 - **Orçamento**: cada lote declara o teto em dólares antes de rodar; o script estima o custo, para se passar do teto e registra o gasto real em `fabrica_saida/gastos.csv`. No Console, definir também limite de gasto da organização.
 - Preferir **Batches** (metade do preço, resposta em até 24 h) para tudo que não é urgente; Messages para testes e para o que for urgente.
 - Prompts versionados em arquivo (`ferramentas/fabrica/prompts/*.md`), testados primeiro pela própria sessão num lote pequeno de casos difíceis.
@@ -68,5 +68,5 @@ Por isso cada lote tem uma etapa própria de confirmação das obras, em agente 
 roda junto com a conferência: `docs/resolucoes/CONFIRMA-OBRAS.md`. O que se confirma entra em
 `fontes`; o que não se confirma **sai da resolução**.
 
-## Depois, no app público
-As funções de IA do app (correção de flashcard, "explique de outro jeito", dúvida sobre a questão) também usam a API, mas com **orçamento próprio pago** e limites por usuário — os créditos mensais do plano são para desenvolvimento e produção de conteúdo, e param no teto do mês.
+## Depois, no site público
+As funções de IA do site (correção de flashcard, "explique de outro jeito", dúvida sobre a questão) também usam a API, mas com **orçamento próprio pago** e limites por usuário — os créditos mensais do plano são para desenvolvimento e produção de conteúdo, e param no teto do mês.

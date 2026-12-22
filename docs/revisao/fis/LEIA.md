@@ -22,4 +22,4 @@ Fonte: PV Física L1–L4 (Poliedro), 39 capítulos lidos inteiros; fichamentos 
 Observações para a integração:
 - `visual.movimento` é o roteiro da animação (ordem do que entra e se move); `passos[].mov` diz como os termos se movem na conta (motor único).
 - Slide `fixe`: 3 linhas em `texto`, separadas por "\n" (no ciclo de 5 tempos viram 3 lacunas).
-- Alguns visuais pedem "uma cena depois da outra" no celular (390 px).
+- Alguns visuais pedem "uma cena depois da outra" no celular (390 px) (suspenso enquanto valer a regra "Só computador, por enquanto", do dono, 13/12/2026).

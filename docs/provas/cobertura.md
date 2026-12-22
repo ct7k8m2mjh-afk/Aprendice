@@ -1,5 +1,7 @@
 # Cobertura das provas por instituição (2020–2026)
 
+> **Regra nova (dono, 11/11/2026, princípio 2):** prova sem gabarito publicado, ou só com o preliminar, agora pode entrar: cada questão fica fora do ar até ganhar o gabarito do Aprendice (dois especialistas, às cegas, na mesma letra; e a do preliminar, se houver). Anulada continua fora. As notas abaixo que deixam prova de fora por ter só gabarito preliminar são o registro de antes da regra.
+
 Atualizado em 09/11/2026 (lote 2, rodada 6); grupo A dos links do dono (Unicamp, UERJ, Santa Casa, Einstein, FMJ, São Camilo, Anhembi) em 11/11/2026; Unesp e Famerp em 10/11/2026 (cópias públicas da Vunesp, `origem-vunesp.md`). Meta do dono: provas de 2020 a 2026 de cada instituição (privadas
 incluídas); onde não houver, no mínimo 3 anos; anos anteriores a 2020 não entram. Só múltipla escolha (certo/errado e
 somatória ficam fora). Instituições: `inventario-publicas-1.json` (28), `inventario-publicas-2.json` (27) e
@@ -66,10 +68,10 @@ mínimo; **abaixo** = 1 ou 2 anos; **nenhum** = nada integrado. A última coluna
 | Sigla | Instituição | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 | Anos | Provas | Questões | Meta | Situação / por que falta |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | AFA | Academia da Força Aérea | — | — | — | — | — | — | — | 0 | 0 | 0 | nenhum | fab.mil.br atrás de Cloudflare (desafio): baixar à mão. |
-| Cederj | Consórcio Cederj (Fundação Cecierj — UERJ, UFRJ, UFF, UNIRIO, UFRRJ, UENF, CEFET/RJ, UFRRJ) | ✓ | ✓ | ✓2 | ✓2 | ✓2 | ✓2 | ✓2 | 7 | 12 | 553 | completa | 2020.2 e 2021.1 só em imagem/texto corrompido (OCR com numeração perdida): fora. |
+| Cederj | Consórcio Cederj (Fundação Cecierj — UERJ, UFRJ, UFF, UNIRIO, UFRRJ, UENF, CEFET/RJ) | ✓ | ✓ | ✓2 | ✓2 | ✓2 | ✓2 | ✓2 | 7 | 12 | 553 | completa | 2020.2 e 2021.1 só em imagem/texto corrompido (OCR com numeração perdida): fora. |
 | EFOMM | Escola de Formação de Oficiais da Marinha Mercante | — | — | — | — | — | — | — | 0 | 0 | 0 | nenhum | marinha.mil.br atrás de Cloudflare: baixar à mão. |
 | EN | Escola Naval | — | — | — | — | — | — | — | 0 | 0 | 0 | nenhum | marinha.mil.br atrás de Cloudflare: baixar à mão. |
-| Fema | Fundação Educacional do Município de Assis | ✓ | ✓ | — | — | — | — | — | 2 | 2 | 50 | abaixo | Cursos gerais 2021–2022 (25 questões). Medicina 2023+ pela Vunesp (403): baixar à mão. |
+| Fema | Fundação Educacional do Município de Assis | — | ✓ | ✓ | — | — | — | — | 2 | 2 | 50 | abaixo | Cursos gerais 2021–2022 (25 questões). Medicina 2023+ pela Vunesp (403): baixar à mão. |
 | FMJ | Faculdade de Medicina de Jundiaí | — | ✓ | ✓ | — | — | — | — | 2 | 2 | 120 | abaixo | Prova II (objetiva) 2021 e 2022 dos links do dono; 2020 link quebrado; 2023–2026 não estão nos links (Vunesp bloqueia acesso automático). |
 | FURG | Universidade Federal do Rio Grande | — | — | — | — | — | — | — | 0 | 0 | 0 | nenhum | Sem prova própria de 2020 a 2026 (ingresso por Sisu). |
 | IME | Instituto Militar de Engenharia | — | — | — | — | — | — | — | 0 | 0 | 0 | nenhum | Site não serve os PDFs a acesso automático (redireciona): baixar à mão. |
