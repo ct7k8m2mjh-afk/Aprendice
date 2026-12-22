@@ -31,26 +31,26 @@
    "passos": [
     {
      "faz": "Localize os fusos no mapa",
-     "conta": "régua da base do mapa: Rio/São Paulo: 3 à esquerda do UTC (−3) | Berlim: 1 à direita (+1) | Nova Iorque: 5 à esquerda (−5)",
-     "porque": "Dado de mapa: as setas apontam a faixa de cada cidade na régua numerada. UTC é a hora de Greenwich (meridiano 0°); o número diz quantas horas o relógio está atrás (à esquerda, oeste) ou à frente (à direita, leste). Leste é adiantado porque a Terra gira de oeste para leste e o Sol chega lá antes.",
+     "conta": "régua da base do mapa: Rio/São Paulo: −3 | Berlim: +1 | Nova Iorque: −5",
+     "porque": "As setas apontam a faixa de cada cidade na régua. O número diz a diferença, em horas, para a hora de Greenwich (UTC). A régua não traz sinal: à esquerda da linha UTC, a oeste, o relógio está atrás (−); à direita, a leste, está à frente (+).",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a chegada a Berlim",
      "conta": "terça 10h + 12h = 22h (hora do Rio) | diferença: 3 + 1 = 4 h | 22h + 4h = 26h, logo quarta, 2h (Berlim)",
-     "porque": "Cada partida é na hora local da cidade de onde ele sai. Rio (−3) e Berlim (+1) estão em lados opostos de Greenwich: as distâncias se somam, 4 h, e Berlim, a leste, está adiantada. 26h passou de 24h: tire 24 e avance um dia. A chegada é na quarta, o 1º dia de permanência.",
+     "porque": "Rio e Berlim estão em lados opostos de Greenwich: as distâncias se somam. Berlim, a leste, está adiantada: some as 4 h. Passou de 24h: tire 24 e avance um dia.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a chegada a Nova Iorque",
      "conta": "quarta (1º), quinta (2º), sexta (3º): sai sexta 10h | 10h + 10h = 20h (Berlim) | diferença: 1 + 5 = 6 h | 20h − 6h = 14h de sexta (Nova Iorque)",
-     "porque": "No 3º dia (sexta) ele parte. Berlim (+1) e Nova Iorque (−5) estão em lados opostos de Greenwich: 1 + 5 = 6 h. Nova Iorque fica a oeste, com o relógio atrasado, por isso as 6 h saem subtraindo.",
+     "porque": "O dia da chegada já conta como o 1º. Lados opostos de novo: some as distâncias. Nova Iorque, a oeste, está atrasada: subtraia as 6 h.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a chegada a São Paulo",
      "conta": "sexta (1º), sábado (2º), domingo (3º), segunda (4º): sai segunda 10h | 10h + 9h = 19h (Nova Iorque) | diferença: 5 − 3 = 2 h | 19h + 2h = 21h de segunda (São Paulo)",
-     "porque": "No 4º dia (segunda) ele parte. Nova Iorque (−5) e São Paulo (−3) estão do mesmo lado de Greenwich: 5 − 3 = 2 h. São Paulo fica a leste, adiantada, por isso as 2 h entram somando.",
+     "porque": "Mesmo lado de Greenwich: subtraia as distâncias. São Paulo, a leste, está adiantada: some as 2 h.",
      "tipo": "calcular"
     },
     {
@@ -63,11 +63,11 @@
    "resposta": "Alternativa D — às 14h de sexta-feira em Nova Iorque e às 21h de segunda-feira em São Paulo.",
    "checagem": "Refaça a última chegada por UTC: segunda 10h em Nova Iorque (−5) = 15h UTC; mais 9 h = 24h UTC, ou seja, 0h de terça; São Paulo (−3): 0h − 3h = 21h de segunda.",
    "erradas": {
-    "A": "A erra as duas: 15h sai de descontar só 5 h (o número do fuso de Nova Iorque), 20h − 5h, esquecendo o +1 de Berlim; e 18h de segunda não confere, pois a hora em São Paulo é 19h + 2h = 21h.",
-    "B": "B acerta Nova Iorque (14h), mas 20h de segunda supõe só 1 h entre Nova Iorque (−5) e São Paulo (−3), que estão separadas por 2 h.",
-    "C": "C erra as duas: 15h sai de 20h − 5h, esquecendo o +1 de Berlim; e 19h é só a soma do voo (10h + 9h), a hora de Nova Iorque, sem o fuso."
+    "A": "A erra as duas: 15h sai de 20h − 5h, esquecendo o +1 de Berlim; e 18h não confere, pois em São Paulo são 19h + 2h = 21h.",
+    "B": "B acerta Nova Iorque, mas 20h supõe só 1 h entre Nova Iorque (−5) e São Paulo (−3), que estão separadas por 2 h.",
+    "C": "C erra as duas: 15h sai de 20h − 5h, esquecendo o +1 de Berlim; e 19h é a hora de Nova Iorque (10h + 9h), sem o fuso."
    },
-   "armadilha": "Calcular a diferença Berlim–Nova Iorque só com o número 5, esquecendo que Berlim está 1 h à frente de Greenwich: são 6 h.",
+   "armadilha": "Descontar só 5 h entre Berlim e Nova Iorque e marcar A ou C (15h): Berlim está 1 h à frente de Greenwich, então são 6 h.",
    "alerta": "",
    "essencial": {
     "pede": "As horas locais de desembarque em Nova Iorque e em São Paulo.",
