@@ -634,38 +634,44 @@
    "pista": "Calcule a área do trapézio e depois decida o sinal da velocidade de chegada.",
    "passos": [
     {
-     "faz": "Calcule o impulso pela área",
-     "conta": "I = ((0,4 + 0,2)/2)·10 = 3 N·s",
-     "porque": "O gráfico é um trapézio: base maior de 0 a 0,4 s, base menor de 0,1 a 0,3 s, altura 10 N.",
+     "faz": "Troque impulso por área",
+     "conta": "I = ((B + b) × h)/2",
+     "porque": "Impulso (I) é força vezes tempo; com força que varia, é a área sob o gráfico. Aqui é um trapézio: B e b são as bases, h é a altura.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a área",
+     "conta": "I = ((0,4 + 0,2) × 10)/2 → I = 6/2 → I = 3 N·s",
+     "porque": "No gráfico, a base maior vai de 0 a 0,4 s; a menor, de 0,1 a 0,3 s, dura 0,2 s; a altura é a força máxima, 10 N.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta a massa",
-     "conta": "(60 g)/1000 = 0,06 kg",
-     "porque": "Impulso em N·s pede massa em quilograma.",
+     "conta": "m = 60/1000 → m = 0,06 kg",
+     "porque": "Com impulso em N·s, a massa vai em quilogramas; 1 kg = 1000 g.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique o teorema do impulso com sinal",
-     "conta": "3 = 0,06·(v − (−20)) → v + 20 = 50 → v = 30 m/s",
-     "porque": "Positivo é o sentido da força (o da volta); a bola chega no sentido contrário, então v₀ = −20 m/s.",
+     "faz": "Ligue impulso e velocidade",
+     "conta": "I = m × (v − v₀) → 3 = 0,06 × (v − (−20)) → 3 = 0,06 × (v + 20)",
+     "porque": "O impulso é massa vezes variação da velocidade. Positivo é o sentido da volta; a bola chega ao contrário, então v₀ = −20 m/s, e menos com menos soma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue ao módulo pedido",
-     "conta": "|v| = 30 m/s",
-     "porque": "O impulso primeiro zera os 20 m/s e depois dá mais 30 m/s no sentido oposto.",
+     "faz": "Isole v",
+     "conta": "v + 20 = 3/0,06 → v + 20 = 50 → v = 50 − 20 → v = 30 m/s",
+     "porque": "O 0,06 passa dividindo e o 20 passa subtraindo. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 30 m/s.",
    "checagem": "Divida a área: dois triângulos de 0,5·0,1·10 = 0,5 N·s e um retângulo de 0,2·10 = 2 N·s somam 3 N·s. Para parar a bola gastam-se 0,06·20 = 1,2 N·s; sobram 1,8 N·s, que dão 1,8/0,06 = 30 m/s.",
    "erradas": {
-    "A": "Sai de supor que a bola volta com a mesma rapidez; para isso o impulso teria de ser 0,06·40 = 2,4 N·s, e o gráfico dá 3 N·s.",
-    "C": "Não confere: 60 m/s exigiria I = 0,06·(60 + 20) = 4,8 N·s, mas a área do gráfico é 3 N·s.",
+    "A": "Sai de supor que a bola volta com a mesma rapidez com que chegou. Para isso o impulso teria de ser 0,06 × 40 = 2,4 N·s, e a área do gráfico dá 3 N·s.",
+    "C": "60 m/s não confere: exigiria impulso de 0,06 × (60 + 20) = 4,8 N·s. Nem o retângulo inteiro do gráfico, 0,4 × 10 = 4 N·s, chega a tanto; a área do trapézio é 3 N·s.",
     "D": "Sai de somar a variação de velocidade sem trocar o sinal: 20 + 50 = 70 m/s, como se a bola continuasse no mesmo sentido."
    },
-   "armadilha": "A velocidade inicial tem sentido oposto ao da força: o impulso de 3 N·s produz Δv = 50 m/s, mas 20 m/s são gastos só para parar a bola.",
+   "armadilha": "Somar em vez de descontar a chegada, 50 + 20 = 70 m/s, leva à alternativa D. Dos 50 m/s de variação, 20 só param a bola; sobram 30 m/s na volta.",
    "alerta": "",
    "essencial": {
     "pede": "A rapidez da bola logo depois da raquetada.",
@@ -681,20 +687,24 @@
   ],
   "quadro": [
    {
-    "linha": "I = ((0,4 + 0,2)/2)·10 = 3 N·s",
+    "linha": "I = ((B + b) × h)/2",
     "nota": "área do trapézio"
    },
    {
-    "linha": "3 = 0,06·(v + 20)",
-    "nota": "teorema do impulso, v₀ = −20"
+    "linha": "I = 3 N·s",
+    "nota": "impulso"
    },
    {
-    "linha": "v + 20 = 3/0,06 = 50",
-    "nota": "o 0,06 passa dividindo"
+    "linha": "3 = 0,06 × (v + 20)",
+    "nota": "v₀ = −20 m/s"
+   },
+   {
+    "linha": "v + 20 = 50",
+    "nota": "0,06 passa dividindo"
    },
    {
     "linha": "v = 30 m/s",
-    "nota": "o 20 passa subtraindo"
+    "nota": "velocidade de volta"
    }
   ],
   "visual": null,
@@ -709,6 +719,7 @@
    "lote": "fis-0073"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
