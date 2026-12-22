@@ -633,37 +633,49 @@
    "passos": [
     {
      "faz": "Equilibre as forças",
-     "conta": "normal do piso = m × g | atrito = normal da parede",
-     "porque": "Vertical e horizontal, separadamente.",
+     "conta": "N1 = m × g | fat = N2",
+     "porque": "Normal é a força com que uma superfície empurra: N1 é a do piso, para cima, e N2, a da parede, para o lado. O peso é m × g. O atrito do piso, fat, impede o pé de escorregar. A parede é lisa: sem atrito.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale os torques no pé",
+     "conta": "N2 × L × sen θ = m × g × (L/2) × cos θ",
+     "porque": "Torque é o efeito de giro: força vezes a distância da sua linha ao pé. N2 é horizontal: a distância é a altura do topo, L × sen θ. O peso age no meio: (L/2) × cos θ. N1 e fat, no pé, não giram.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Isole N2",
+     "conta": "N2 = (m × g × cos θ)/(2 × sen θ) = (m × g)/(2 × tg θ)",
+     "porque": "L cancela, e sen θ/cos θ é a tangente, tg θ.",
      "tipo": "calcular"
     },
     {
-     "faz": "Equilibre os torques no pé",
-     "conta": "N da parede × L × sen θ = m × g × (L/2) × cos θ → N da parede = m × g/(2 × tg θ)",
-     "porque": "No pé, a normal do piso e o atrito não giram a escada.",
+     "faz": "Use o atrito máximo",
+     "conta": "fat = µ × N1 = 0,5 × m × g",
+     "porque": "No ângulo mínimo, a escada está quase escorregando: o atrito está no maior valor, o coeficiente µ (0,5, do enunciado) vezes a normal do piso.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale fat e N2",
+     "conta": "0,5 × m × g = (m × g)/(2 × tg θ) → tg θ = 1/(2 × 0,5) = 1",
+     "porque": "Do primeiro passo, fat = N2. m × g cancela, tg θ passa multiplicando e o 0,5, dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Imponha o atrito máximo",
-     "conta": "m × g/(2 × tg θ) = 0,5 × m × g → tg θ = 1",
-     "porque": "No ângulo mínimo, o atrito necessário é o máximo disponível.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "tg θ = 1 → θ = 45° → alternativa B",
-     "porque": "Abaixo disso a escada escorrega.",
+     "faz": "Ache o ângulo",
+     "conta": "θ = 45°",
+     "porque": "O ângulo cuja tangente vale 1 é 45°. Com ângulo menor, a escada precisaria de mais atrito do que o piso dá. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 45º.",
    "checagem": "Com ângulo menor, a tangente diminui e o atrito necessário, m × g/(2 × tg θ), aumenta, passando do máximo. Por exemplo, a 30° seria preciso 0,87 × m × g, mais que os 0,5 × m × g disponíveis.",
    "erradas": {
-    "A": "60º é seguro (o atrito necessário seria cerca de 0,29 × m × g), mas não é o ângulo mínimo.",
-    "C": "75º é seguro, mas não é o ângulo mínimo; a escada já se sustenta a partir de 45°.",
-    "D": "30º não confere: o atrito necessário seria m × g/(2 × tg 30°) ≈ 0,87 × m × g, maior que o máximo de 0,5 × m × g."
+    "A": "Quem marca A esquece que o peso age no meio e usa L inteiro: tg θ = 1/0,5 = 2, ângulo de uns 63°, e escolhe 60°. Com L/2, tg θ = 1. A 60° a escada fica firme, mas não é o ângulo mínimo.",
+    "C": "Quem marca C escolhe o ângulo mais seguro, com a escada quase em pé. A pergunta é o mínimo: a partir de 45° ela já não escorrega.",
+    "D": "Quem marca D usa tg θ = µ = 0,5, regra do bloco no plano inclinado, que dá uns 27°, e escolhe 30°. Na escada, a 30° o atrito teria de ser cerca de 0,87 × m × g, e o máximo é 0,5 × m × g."
    },
-   "armadilha": "Usar tg θ = µ (resultado do plano inclinado): na escada a relação é tg θ = 1/(2µ).",
+   "armadilha": "Usar tg θ = µ = 0,5, regra do plano inclinado, dá uns 27° e leva à letra D. Na escada, tg θ = 1/(2µ).",
    "alerta": "",
    "essencial": {
     "pede": "O ângulo mínimo entre a escada e o piso.",
@@ -679,40 +691,28 @@
   ],
   "quadro": [
    {
-    "linha": "N(piso) = m × g",
-    "nota": "equilíbrio vertical"
+    "linha": "N1 = m × g | fat = N2",
+    "nota": "vertical e horizontal"
    },
    {
-    "linha": "Fat = N(parede)",
-    "nota": "equilíbrio horizontal"
+    "linha": "N2 × L × sen θ = m × g × (L/2) × cos θ",
+    "nota": "ponto de giro no pé"
    },
    {
-    "linha": "N(parede) × L × sen θ = m × g × (L/2) × cos θ",
-    "nota": "torques no pé"
+    "linha": "N2 = (m × g × cos θ)/(2 × sen θ) = (m × g)/(2 × tg θ)",
+    "nota": "L cancela"
    },
    {
-    "linha": "N(parede) = m × g/(2 × tg θ)",
-    "nota": "isola N(parede)"
+    "linha": "fat = µ × N1 = 0,5 × m × g",
+    "nota": "quase escorregando"
    },
    {
-    "linha": "m × g/(2 × tg θ) = 0,5 × m × g",
-    "nota": "atrito máximo"
-   },
-   {
-    "linha": "1/(2 × tg θ) = 0,5",
-    "nota": "cancela m × g"
-   },
-   {
-    "linha": "tg θ = 1/(2 × 0,5)",
-    "nota": "isola tg θ"
-   },
-   {
-    "linha": "tg θ = 1",
-    "nota": "calcula"
+    "linha": "0,5 × m × g = (m × g)/(2 × tg θ) → tg θ = 1/(2 × 0,5) = 1",
+    "nota": "m × g cancela"
    },
    {
     "linha": "θ = 45°",
-    "nota": "arco tangente"
+    "nota": "ângulo mínimo"
    }
   ],
   "visual": null,
@@ -725,7 +725,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0013"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P25ddc96a": {
   "n": "92",
