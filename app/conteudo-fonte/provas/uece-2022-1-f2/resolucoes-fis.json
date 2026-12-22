@@ -950,26 +950,26 @@
    "passos": [
     {
      "faz": "Converta 122 °F",
-     "conta": "(122 − 32)/1,8 = 90/1,8 = 50 °C",
-     "porque": "Temperatura em Ghadamés.",
+     "conta": "C = (F − 32)/1,8 → C = (122 − 32)/1,8 → C = 90/1,8 = 50 °C",
+     "porque": "C é a temperatura em Celsius e F, em Fahrenheit. Só se subtraem temperaturas na mesma escala. Do gelo (0 °C e 32 °F) à água fervendo (100 °C e 212 °F) são 180 °F para 100 °C, ou 1,8 °F por °C: tire 32 e divida por 1,8.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a diferença em Celsius",
-     "conta": "50 − (−65) = 115 °C",
-     "porque": "Menos com menos vira soma.",
+     "conta": "ΔT = 50 − (−65) → ΔT = 50 + 65 = 115 °C",
+     "porque": "ΔT é a diferença de temperatura. O −65 °C é o valor de Oymyakon; tirar um número negativo é somar.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para kelvin",
-     "conta": "115 °C de diferença = 115 K",
-     "porque": "Graus de mesmo tamanho.",
+     "conta": "ΔT = 115 K",
+     "porque": "O kelvin tem o mesmo tamanho do grau Celsius. Numa diferença, o 273 da conversão se cancela, então o número é o mesmo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "115 → alternativa A",
-     "porque": "Módulo da diferença em kelvin.",
+     "conta": "diferença de 115 °C = diferença de 115 K",
+     "porque": "É o valor da alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -980,7 +980,7 @@
     "C": "187 é 122 + 65: soma os números sem converter Fahrenheit para Celsius.",
     "D": "57 é 122 − 65: subtrai os números sem converter e sem considerar o sinal negativo."
    },
-   "armadilha": "Os dois dados estão em escalas diferentes: 122 e 65 não podem ser combinados antes da conversão.",
+   "armadilha": "Os dois dados estão em escalas diferentes. Quem junta 122 + 65 = 187 sem converter cai na C; antes, passe 122 °F para 50 °C.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo da diferença de temperatura entre as cidades, em kelvin.",
@@ -997,22 +997,18 @@
   "quadro": [
    {
     "linha": "C = (122 − 32)/1,8",
-    "nota": "converte para Celsius"
+    "nota": "de Fahrenheit para Celsius"
    },
    {
-    "linha": "C = 90/1,8",
-    "nota": "tira 32"
-   },
-   {
-    "linha": "C = 50 °C",
-    "nota": "divide"
+    "linha": "C = 90/1,8 = 50 °C",
+    "nota": "Ghadamés em Celsius"
    },
    {
     "linha": "ΔT = 50 − (−65)",
     "nota": "diferença"
    },
    {
-    "linha": "ΔT = 115 °C",
+    "linha": "ΔT = 50 + 65 = 115 °C",
     "nota": "menos com menos"
    },
    {
@@ -1030,7 +1026,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P68411f55": {
   "n": "95",
@@ -1067,26 +1067,26 @@
    "passos": [
     {
      "faz": "Calcule o gás queimado em 30 min",
-     "conta": "0,2 kg/h × 0,5 h = 0,1 kg",
-     "porque": "O consumo dado é por hora; o aquecimento dura meia hora.",
+     "conta": "m gás = 0,2 × 0,5 = 0,1 kg",
+     "porque": "O consumo é de 0,2 kg por hora, e 30 min são 0,5 h.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia útil",
-     "conta": "0,1 × 11000 = 1100 kcal → 0,8 × 1100 = 880 kcal",
-     "porque": "Só 80% da energia da chama vai para a água.",
+     "faz": "Calcule o calor que chega à água",
+     "conta": "E = m gás × 11 000 = 0,1 × 11 000 = 1 100 kcal | Q = 0,8 × E = 0,8 × 1 100 = 880 kcal",
+     "porque": "E é a energia da queima: cada kg de gás dá 11 000 kcal. Só 80% dela, 0,8, vira calor Q na água.",
      "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva o calor da água e isole a massa",
+     "conta": "Q = m × c × ΔT → m = Q/(c × ΔT)",
+     "porque": "A água só muda de temperatura. Q é o calor; m, a massa de água; c, o calor específico (o calor que 1 kg pede para subir 1 °C); ΔT, a variação de temperatura.",
+     "tipo": "localizar"
     },
     {
      "faz": "Calcule a massa de água",
-     "conta": "m = 880000 cal/(1 × 50) = 17600 g = 17,6 kg",
-     "porque": "Com c = 1 cal/g °C, cada grama pede 50 cal para subir 50 °C.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "17,6 kg",
-     "porque": "É a alternativa A.",
+     "conta": "m = 880/(1 × 50) = 17,6 kg",
+     "porque": "1 cal/(g·°C) é o mesmo que 1 kcal/(kg·°C), porque 1 kcal são 1 000 cal e 1 kg são 1 000 g. Com Q em kcal, a massa sai em kg. Os 50 °C são do enunciado. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1097,7 +1097,7 @@
     "C": "Sai de usar 1 hora em vez de 30 min: 0,2 × 11000 × 0,8 = 1760 kcal, e 1760/50 = 35,2 kg.",
     "D": "Sai de usar 1 hora e esquecer os 80%: 0,2 × 11000 = 2200 kcal, e 2200/50 = 44 kg."
    },
-   "armadilha": "Usar o consumo de 1 hora (0,2 kg) em vez do de 30 minutos (0,1 kg), ou esquecer o rendimento de 80%.",
+   "armadilha": "Esquecer os 80%: 1 100/50 = 22 kg, a alternativa B. Usar o gás de 1 hora em vez de 30 min dobra o resultado: 35,2 kg, a C.",
    "alerta": "",
    "essencial": {
     "pede": "A massa de água aquecida em 50 °C após 30 min de chama com 80% de aproveitamento.",
@@ -1113,20 +1113,28 @@
   ],
   "quadro": [
    {
-    "linha": "gás = 0,2 × 0,5 = 0,1 kg",
-    "nota": "30 min de consumo"
+    "linha": "m gás = 0,2 × 0,5 = 0,1 kg",
+    "nota": "consumo vezes tempo"
    },
    {
-    "linha": "E = 0,1 × 11000 = 1100 kcal",
-    "nota": "energia da queima"
+    "linha": "E = m gás × 11 000 = 0,1 × 11 000 = 1 100 kcal",
+    "nota": "energia do gás"
    },
    {
-    "linha": "E útil = 0,8 × 1100 = 880 kcal",
-    "nota": "rendimento"
+    "linha": "Q = 0,8 × E = 0,8 × 1 100 = 880 kcal",
+    "nota": "80% vai para a água"
    },
    {
-    "linha": "m = 880000/(1 × 50) = 17600 g = 17,6 kg",
-    "nota": "massa de água"
+    "linha": "Q = m × c × ΔT",
+    "nota": "calor que muda a temperatura"
+   },
+   {
+    "linha": "m = Q/(c × ΔT)",
+    "nota": "isola m"
+   },
+   {
+    "linha": "m = 880/(1 × 50) = 17,6 kg",
+    "nota": "massa em kg"
    }
   ],
   "visual": null,
@@ -1139,7 +1147,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P155e3c55": {
   "n": "100",

@@ -498,38 +498,44 @@
    "passos": [
     {
      "faz": "Leia os trechos no gráfico",
-     "conta": "aquecimento: 20 °C → 120 °C de 0 a 4,0 min | patamar: 120 °C de 4,0 a 12,0 min",
-     "porque": "A rampa é o líquido esquentando; o patamar é a vaporização.",
+     "conta": "0 a 4,0 min: sobe de 20 °C a 120 °C, ΔT = 100 °C | 4,0 a 12,0 min: fica em 120 °C",
+     "porque": "No trecho inclinado, o líquido esquenta. No trecho horizontal ele recebe calor sem esquentar: esse calor está mudando o estado, de líquido para vapor (vaporização).",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache a massa pelo aquecimento",
-     "conta": "2,5 × 10⁴ × 4 = 1,0 × 10⁵ J = m × 2,0 × 10³ × 100 → m = 0,5 kg",
-     "porque": "Em 4 min a fonte deu 1,0 × 10⁵ J, que elevaram o líquido em 100 °C.",
+     "faz": "Ache o calor do aquecimento",
+     "conta": "Q₁ = 2,5 × 10⁴ × 4 = 1,0 × 10⁵ J",
+     "porque": "O enunciado dá 2,5 × 10⁴ J por minuto. Em 4 min, multiplique: calor por minuto × minutos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor do patamar",
-     "conta": "Q = 2,5 × 10⁴ × 8 = 2,0 × 10⁵ J",
-     "porque": "O patamar dura 12 − 4 = 8 min.",
+     "faz": "Ache a massa",
+     "conta": "Q₁ = m × c × ΔT → m = Q₁/(c × ΔT) | m = 1,0 × 10⁵/(2,0 × 10³ × 100) = 0,5 kg",
+     "porque": "Esse calor só esquenta o líquido, é calor sensível: massa (m) × calor específico (c, o calor que aquece 1 kg em 1 °C) × variação de temperatura (ΔT). c = 2,0 × 10³ J/(kg·°C) vem do enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o calor da vaporização",
+     "conta": "Q₂ = 2,5 × 10⁴ × (12 − 4) = 2,5 × 10⁴ × 8 = 2,0 × 10⁵ J",
+     "porque": "O trecho horizontal vai de 4 a 12 min: são 8 min de fonte ligada, todos gastos na vaporização.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o calor latente",
-     "conta": "L = 2,0 × 10⁵/0,5 = 4,0 × 10⁵ J/kg",
-     "porque": "Q = m × L.",
+     "conta": "Q₂ = m × L → L = Q₂/m | L = 2,0 × 10⁵/0,5 = 4,0 × 10⁵ J/kg",
+     "porque": "Na mudança de estado a temperatura não varia, então a fórmula é a do calor latente. L é o calor que vaporiza cada quilo. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 4,0 × 10⁵ J/kg.",
    "checagem": "Sem achar a massa: o patamar dura o dobro da rampa, então m × L = 2 × m × c × ΔT, e L = 2 × 2,0 × 10³ × 100 = 4,0 × 10⁵ J/kg.",
    "erradas": {
-    "A": "Não confere: com m = 0,5 kg, vaporizar exigiria 1,0 × 10⁶ J, que a fonte só daria em 40 min, e o patamar dura 8 min.",
-    "C": "Quem marca C esquece o aquecimento de 100 °C ao achar a massa: 1,0 × 10^5/(2,0 × 10^3) = 50 kg e L = 2,0 × 10^5/50 = 4,0 × 10^3 J/kg. A massa é 0,5 kg.",
-    "D": "Não confere: com m = 0,5 kg, vaporizar exigiria 3,25 × 10⁴ J, pouco mais que 1 min de fonte; o patamar dura 8 min.",
-    "E": "Não confere: com m = 0,5 kg, vaporizar exigiria 1,0 × 10⁴ J, menos de 1 min de fonte; o patamar dura 8 min."
+    "A": "2,0 × 10⁶ sai de dois enganos: parar no calor da vaporização, 2,0 × 10⁵ J, sem dividir pela massa, e errar a potência de dez. Dividindo por 0,5 kg: 4,0 × 10⁵ J/kg.",
+    "C": "Quem marca C esquece a variação de 100 °C ao achar a massa: 1,0 × 10⁵/(2,0 × 10³) = 50 kg, e L = 2,0 × 10⁵/50 = 4,0 × 10³ J/kg. Com os 100 °C, a massa é 0,5 kg.",
+    "D": "Não confere: com m = 0,5 kg, vaporizar exigiria 3,25 × 10⁴ J, pouco mais que 1 min de fonte; o trecho horizontal do gráfico dura 8 min.",
+    "E": "2,0 × 10⁴ sai de dois enganos: parar no calor da vaporização, 2,0 × 10⁵ J, sem dividir pela massa, e perder uma potência de dez. Dividindo por 0,5 kg: 4,0 × 10⁵ J/kg."
    },
-   "armadilha": "Pensar que falta a massa: ela sai do trecho de aquecimento do líquido.",
+   "armadilha": "A massa não é dada: ela sai do trecho em que o líquido esquenta. Quem esquece ali os 100 °C de variação acha 50 kg e marca C.",
    "alerta": "",
    "essencial": {
     "pede": "O calor latente de vaporização pelo gráfico de temperatura × tempo.",
@@ -545,24 +551,36 @@
   ],
   "quadro": [
    {
-    "linha": "rampa: 2,5 × 10⁴ × 4 = 1,0 × 10⁵ J",
-    "nota": "calor do aquecimento"
+    "linha": "0 a 4,0 min: sobe de 20 °C a 120 °C, ΔT = 100 °C",
+    "nota": "líquido esquenta"
    },
    {
-    "linha": "1,0 × 10⁵ = m × 2,0 × 10³ × 100",
-    "nota": "Q = m c ΔT"
+    "linha": "4,0 a 12,0 min: fica em 120 °C",
+    "nota": "vaporização"
    },
    {
-    "linha": "m = 0,5 kg",
+    "linha": "Q₁ = 2,5 × 10⁴ × 4 = 1,0 × 10⁵ J",
+    "nota": "4 min de fonte"
+   },
+   {
+    "linha": "Q₁ = m × c × ΔT → m = Q₁/(c × ΔT)",
+    "nota": "calor sensível"
+   },
+   {
+    "linha": "m = 1,0 × 10⁵/(2,0 × 10³ × 100) = 0,5 kg",
     "nota": "massa"
    },
    {
-    "linha": "patamar: 2,5 × 10⁴ × 8 = 2,0 × 10⁵ J",
-    "nota": "calor da vaporização"
+    "linha": "Q₂ = 2,5 × 10⁴ × (12 − 4) = 2,5 × 10⁴ × 8 = 2,0 × 10⁵ J",
+    "nota": "8 min de fonte"
+   },
+   {
+    "linha": "Q₂ = m × L → L = Q₂/m",
+    "nota": "calor latente"
    },
    {
     "linha": "L = 2,0 × 10⁵/0,5 = 4,0 × 10⁵ J/kg",
-    "nota": "Q = m L"
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -575,7 +593,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pca19482b": {
   "n": "55",

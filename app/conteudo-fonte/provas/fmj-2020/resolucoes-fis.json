@@ -398,39 +398,45 @@
    "pista": "Calcule o Δθ de cada dia antes de comparar.",
    "passos": [
     {
+     "faz": "Escreva o calor da água em letras",
+     "conta": "Q = massa × c × Δθ",
+     "porque": "A água só muda de temperatura. Q é o calor; c, o calor específico (o calor que cada unidade de massa pede para subir 1 °C); Δθ, a variação de temperatura.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Passe do calor para a potência",
+     "conta": "P = m × c × Δθ",
+     "porque": "Potência P é calor por unidade de tempo. Aqui m já é a massa que passa por unidade de tempo: com ela no lugar da massa, o calor vira potência.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Ache as variações de temperatura",
-     "conta": "verão: ΔθV = 35 − 25 = 10 °C | inverno: ΔθI = 35 − 15 = 20 °C",
+     "conta": "verão: Δθ = 35 − 25 = 10 °C | inverno: Δθ = 35 − 15 = 20 °C",
      "porque": "A água sai a 35 °C nos dois dias; muda a temperatura de entrada.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a razão das potências",
-     "conta": "PI/PV = (0,80 m · c · 20)/(m · c · 10)",
-     "porque": "A potência é vazão × c × Δθ; m e c aparecem em cima e embaixo.",
+     "faz": "Divida a potência do inverno pela do verão",
+     "conta": "PI/PV = (0,80 × m × c × 20)/(m × c × 10)",
+     "porque": "No inverno passa 0,80 m. m e c aparecem em cima e embaixo e se cancelam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Cancele e calcule",
-     "conta": "PI/PV = (0,80 · 20)/10 → PI/PV = 16/10 = 1,6",
-     "porque": "m e c se cancelam; sobra 0,80 × 2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "PI = 1,6 PV",
-     "porque": "É a alternativa D.",
+     "faz": "Calcule",
+     "conta": "PI/PV = (0,80 × 20)/10 = 1,6",
+     "porque": "A potência do inverno é 1,6 vez a do verão: PI = 1,6 PV, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 1,6 PV.",
    "checagem": "Por fatores: o Δθ dobra (de 10 para 20 °C), o que dobraria a potência; a vazão cai para 0,8, o que a multiplica por 0,8. Juntos: 2 × 0,8 = 1,6.",
    "erradas": {
-    "A": "Não confere: 1,2 exigiria Δθ de 1,2/0,8 × 10 = 15 °C no inverno, e ele é 35 − 15 = 20 °C.",
-    "B": "Não confere: 3,2 = 0,8 × 4 exigiria o Δθ quadruplicar, e ele só dobra (de 10 para 20 °C).",
+    "A": "Sai de subtrair a vazão em vez de multiplicar: 2,0 − 0,80 = 1,2. Vazão e Δθ se multiplicam na potência: 0,80 × 2,0 = 1,6.",
+    "B": "Sai de contar o dobro duas vezes: 0,80 × 2 × 2 = 3,2. O Δθ passa de 10 °C para 20 °C, dobra uma vez só.",
     "C": "Sai de considerar só o Δθ que dobrou (20/10 = 2) e esquecer que a vazão caiu para 0,80 m.",
-    "E": "Não confere: 8,0 exigiria um Δθ dez vezes maior com a vazão de 0,8; o Δθ só dobra."
+    "E": "Sai de multiplicar 0,80 pelos 10 °C de diferença entre as entradas (25 − 15): 0,80 × 10 = 8,0. O que entra é a razão entre os Δθ, 20/10 = 2."
    },
-   "armadilha": "Esquecer que a vazão menor reduz a potência, ficando só com o Δθ que dobrou.",
+   "armadilha": "Ver que o Δθ dobrou e parar em 2,0 PV, a alternativa C. A vazão também mudou, para 0,80 m: 2,0 × 0,80 = 1,6.",
    "alerta": "",
    "essencial": {
     "pede": "A potência do chuveiro no inverno em função da do verão.",
@@ -446,20 +452,28 @@
   ],
   "quadro": [
    {
-    "linha": "ΔθV = 35 − 25 = 10",
-    "nota": "°C no verão"
+    "linha": "Q = massa × c × Δθ",
+    "nota": "calor que muda a temperatura"
    },
    {
-    "linha": "ΔθI = 35 − 15 = 20",
-    "nota": "°C no inverno"
+    "linha": "P = m × c × Δθ",
+    "nota": "calor por unidade de tempo"
    },
    {
-    "linha": "PI/PV = (0,80 · 20)/10",
+    "linha": "verão: Δθ = 35 − 25 = 10 °C",
+    "nota": "saída menos entrada"
+   },
+   {
+    "linha": "inverno: Δθ = 35 − 15 = 20 °C",
+    "nota": "saída menos entrada"
+   },
+   {
+    "linha": "PI/PV = (0,80 × m × c × 20)/(m × c × 10)",
+    "nota": "inverno sobre verão"
+   },
+   {
+    "linha": "PI/PV = (0,80 × 20)/10 = 1,6",
     "nota": "m e c se cancelam"
-   },
-   {
-    "linha": "PI/PV = 1,6",
-    "nota": "PI = 1,6 PV"
    }
   ],
   "visual": null,
@@ -472,7 +486,10 @@
    ],
    "data": "2026-11-27",
    "lote": "fis-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P26a26c2d": {
   "n": "56",

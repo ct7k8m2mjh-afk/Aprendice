@@ -50,6 +50,10 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F07.1 | 26 | 218 | 215 | 26 | 9 de 26 (1ª, uma letra errada, Pde125d63); 2ª: letras certas em todas, 11 de 17 só com a resolução; 5 das 6 restantes tiveram 3ª correção | todas conferem; P6035f079 (URCA 2023.2, E) com ressalva |
 | F07.3 | 4 | 24 | 24 | 4 | 0 de 4 (1ª); 2ª: 4 de 4 só com a resolução | todas conferem |
 | F07.2 | 46 | 332 | 329 | 46 | 1 de 46 (1ª); 2ª: letras certas em todas, 35 de 45 só com a resolução; 8 das 10 restantes tiveram 3ª correção, as outras usam constantes que a prova não dá, dito no passo | todas conferem; P2ea9b0c5 (ITA 2026) exige o tubo de conexão cheio, visto na figura |
+| F07.4 | 69 | 554 | 551 | 69 | 21 de 69 (1ª); 2ª: letras certas em todas, 42 de 48 só com a resolução; 4 das 6 restantes tiveram 3ª correção | todas conferem; Pb899e1ed (UDESC 2025) depende de g = 10 m/s², dito no passo |
+| F07.5 | 9 | 84 | 84 | 9 | 5 de 9 (1ª); 2ª: letras certas em todas, 2 de 4 só com a resolução; as 2 restantes tiveram 3ª correção | todas conferem; Pd64fa892 (UEL 2020, E) com ressalva |
+| F08.1 | 33 | 241 | 240 | 33 | 25 de 33 (1ª); 2ª: 8 de 8 só com a resolução | todas conferem; P8de70adc com texto cortado no site (urgente) |
+| F08.2 | 43 | 378 | 376 | 43 | 9 de 43 (1ª); 2ª: letras certas em todas, 28 de 34 só com a resolução; 4 das 6 restantes tiveram 3ª correção; P776be270 (polegada) e P6272d008 (parte de 0 °C) dependem de dado que a prova não dá, dito no passo | todas conferem; P6272d008, Pebba8947 e Pa3b82fbd com imprecisão da prova, dita no passo |
 
 ## Para a coordenação
 
@@ -62,6 +66,17 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   Ao rever, conferir a linha "Física 2" no PDF do edital (site bloqueado aqui).
 - **Gabarito com ressalva** P5ed062ee (ITA 2024 q4, F06.3; B): o enunciado não dá velocidade de escape nem raio; dois professores chegam a 0,98.
 - **Gabarito com ressalva** P6035f079 (URCA 2023.2 q5, F07.1; E): exige volume constante (casca rígida), que a prova não diz; dois professores: E.
+- **URGENTE, TEXTO QUE O ALUNO VÊ, CORTADO** P8de70adc (Fatec 2025/1 q26, F08.1): a `transcricao` perdeu o fim das linhas e o dado
+  "95°F"; sem ele a questão não se resolve. O `texto` e o print estão certos. Correto: "Nos Estados Unidos, uma criança está doente e sua mãe
+  mede a temperatura. A temperatura registrada é de 95°F. Sabendo que a temperatura corporal normal em Celsius é aproximadamente 37°C, a
+  temperatura da criança em graus Celsius é". Não estava em `transcricoes.md`. Varredura de `texto` contra `transcricao` nas 7.331 com
+  transcrição: em Física é a única com falta grande; em outras matérias vale olhar P4e69fe38, P72c63bdf, P8d051273, Pa2e9bbe6, P31dcd8ee (por),
+  Pdaa641db (bio) e P0df47dd7 (his), que podem só ter o texto-base em outro lugar.
+- **Gabarito com ressalva** Pd64fa892 (UEL 2020 q58, F07.5; oficial E): dois professores chegam à E por eliminação; a prova pede os princípios
+  do tubo de Pitot e nenhuma alternativa cita Bernoulli, o principal.
+- **Gabarito conferido** Pca5f62a3 (UEA 2027 Exatas q16, F08.3; oficial B): dois professores marcaram E às cegas e, revendo, B é a mais correta: calor
+  específico e calor latente são do material; a capacidade térmica (m × c) é do corpo. A letra vem do PDF de gabarito da Vunesp.
+- **Gabarito com ressalva** P210886d9 (PUC Minas 2022/2 q27, F08.3; D): "a ebulição é um processo de resfriamento" só vale para o líquido que fica; dois professores: D.
 - **Gabarito com ressalva** P999381f0 (UFSM 2025 q9, F04.3; oficial A): a IV só é verdadeira se "trabalho" for a energia total
   gasta; I, II e III são falsas, e A é a única alternativa possível. A leitura vai no passo.
 - **Gabarito com ressalva** Pb7a742d3 (UERR 2024 q38, F04.1; oficial C, certa): a A ("a variação da energia cinética é constante")
@@ -71,7 +86,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   letra E não muda. Sem resolução publicada para comparar (site do Objetivo bloqueado nesta sessão).
 - **Gabarito com ressalva** Pf3199817 (Unicentro 2027 q45, F03.6; oficial C): com 45°, a D, lida como soma de números, também
   dá o peso. C mantida; o alerta registra.
-- **Preliminares conferidos** Pea6efa87 (UFRR 2025, F05.1, D), P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
+- **Preliminares conferidos** P6d5868c2 (F08.3, C), P55d984ca (F08.3, A), Pea6efa87 (UFRR 2025, F05.1, D), P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
 - **PROVA INTEIRA A CONFERIR: URCA 2027.1 (`urca-2027-1`)**: a banca publicou o gabarito definitivo em 13/11/2026 (há questões
   "NULA" no 1º dia), e o `prova.json` ainda usa o preliminar. Os PDFs não abrem nesta sessão (rede bloqueada):
   https://cdn.blog.estrategiavestibulares.com.br/vestibulares/wp-content/uploads/2026/11/Gabarito-Oficial-1o-dia.pdf e
@@ -149,8 +164,11 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - PRINT P60369b64 (UFT 2022/2 q55, F03.2): a figura D está cortada embaixo (falta o chão); dá para resolver.
 - **PRINT SEM DADO ESSENCIAL** Pd28be92f (UFSM 2024 q19, F05.1): falta a massa do gato (3,20 kg, dada na q18), e sem ela o
   aluno não resolve; a figura das prateleiras também está partida. Juntar o texto-base das q17 e q18 ao print.
-- PRINT P764fce23 (UNEMAT, F06.1/F06.2): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
+- PRINT P764fce23 (UNEMAT, F06.1) e Pbf47f189 (FCM-MG, F08.3): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
+- PRINT P802465a0 (F08.3): corte embaixo, a linha da alternativa E (45 °C) aparece pela metade; dá para ler, recortar de novo.
 - PRINT com sobra que não atrapalha: Pbe492471 (Unitins 2022), P639d94cc (ENEM 2024), Pb8074628 (PUC Minas), P78558614 (PUC-SP 2026).
+- DADO, F08.3: alternativas extraídas com sobra, print certo: P519d1b0d (D virou "25"), Pad835247 (E com os "Dados"), P5697d0ea (E termina em "p p"),
+  P924deffb (E termina em "Questão 19"), Pd9b1a6af (D "340MJ", o certo é 3,40 MJ). PRINT com raspão leve: P519d1b0d e Pa143e1af.
 - DADO, F07.4: texto extraído ruim, print certo: P75b4cf6a e P7db14eb1 ("Dado" colado na E), Pc4941ba7 (rótulos da figura na D),
   Pdb47aeaa, Pe59e67a2 e Pefc7ba21 (fórmulas embaralhadas), P036abe46 (setas de vetor perdidas: pelo texto a letra parece A; o certo é B).
 - DADO, F07.2 e F07.3: texto extraído ruim, print certo: P5bd0176c (frações de B, D e E), P79e085fd (faltam fórmulas), Pbfd8c979 (D),
@@ -159,6 +177,12 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   P606559b0 e P780f62ad (sem expoente), P4e43cb4c e Pa516b46a (símbolos quebrados).
 - DADO, F06.2: alternativas extraídas embaralhadas ou com número errado, print certo: P16f8559e, P1eb72652, Pd09ea612, P602bdb09, Pa02b1056,
   Pe75e787b; "31" colado na D em Peeafb65b e P3db0ae9a.
+- TELA, F03.6 a F04.5 (29 questões, claro 1440 e escuro 1280; parte dos blocos e quadros olhada por amostra ou só no claro): nada grave. CÓDIGO, média: (1) P24553b9c passo 2, o motor risca o 0,1 e o 10
+  em "0,1 × 2 × 10 = 2 N", como se cancelassem (mesmo defeito de P34d3dead); (2) número com separador de milhar ou número e unidade quebram em
+  duas linhas a 1440 px ("2 | 580", "22 | 000 J", "1 000 000 | J"; Pf688b0f1, P1e680265, P2acbabe0, Pb7f80e05): usar espaço que não quebra.
+  CÓDIGO, baixa: vírgula sozinha no começo da linha depois de fração (P630e88c6); barras de módulo inclinadas na letra à mão, parecem divisão
+  (P630e88c6); notas cinzas das contas coladas numa lista de fragmentos (P891d270f, P1e680265); nota que repete em fração miúda a igualdade do
+  texto (P86489a44 passo 8, P4bf65a1d passo 6). DADO corrigido: "o /2" em erradas e a nota de P806713a7.
 - PRINT P5a880439 (Fatec 2022/2 q17, F03.1): os quadrinhos estão cortados na metade direita da página; a pergunta é
   justamente sobre o segundo quadrinho (dá para ver o foguete, mas não o título inteiro). Conferir também a q16, que usa
   o mesmo texto-base. Recortar de novo na largura toda da página.
@@ -232,5 +256,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F07.4 (corretor nos lotes 3 a 5, professor novo nos lotes 1 e 2), F07.5 e F08.1 (professor e leigo); tela de F03.6 a F04.5 em andamento
+## CONTINUAR DE: F08.3 (lotes 1 e 2: professor novo; 3 e 4: 2ª rodada do leigo; 5 a 7: professor), F08.4 (professor e leigo)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

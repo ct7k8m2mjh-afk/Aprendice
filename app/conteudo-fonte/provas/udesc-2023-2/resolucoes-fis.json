@@ -586,28 +586,28 @@
    "pista": "Como fica a frase 'a segunda fica 1% maior que a primeira' usando os comprimentos iniciais?",
    "passos": [
     {
-     "faz": "Escreva a condição final",
-     "conta": "L₀₂ × (1 + α₂ΔT) = 1,01 × L₀₁ × (1 + α₁ΔT)",
-     "porque": "L₂ = 1,01 × L₁.",
+     "faz": "Passe as frases para contas",
+     "conta": "no início: L₀₁ = 1,01 × L₀₂ | no fim: L₂ = 1,01 × L₁",
+     "porque": "1% maior é o valor inteiro mais 0,01 dele: multiplicar por 1,01. No início, a barra 1 (L₀₁) é maior que a barra 2 (L₀₂). Depois de aquecidas, a barra 2 (L₂) é a maior.",
      "tipo": "localizar"
     },
     {
-     "faz": "Use a condição inicial",
-     "conta": "L₀₂ × (1 + α₂ΔT) = 1,01 × 1,01 × L₀₂ × (1 + α₁ΔT)",
-     "porque": "L₀₁ = 1,01 × L₀₂.",
+     "faz": "Escreva o comprimento final",
+     "conta": "L = L₀ + L₀ × α × ΔT → L = L₀ × (1 + α × ΔT)",
+     "porque": "O comprimento final (L) é o inicial (L₀) mais a dilatação, que é L₀ × coeficiente (α) × variação de temperatura (ΔT). Com L₀ em evidência aparece 1 + α × ΔT, que é justamente o que a razão pedida usa.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque na condição final",
+     "conta": "L₀₂ × (1 + α₂ΔT) = 1,01 × L₀₁ × (1 + α₁ΔT) → L₀₂ × (1 + α₂ΔT) = 1,01 × 1,01 × L₀₂ × (1 + α₁ΔT)",
+     "porque": "Primeiro escreva L₂ e L₁ pela fórmula. Depois troque L₀₁ por 1,01 × L₀₂, para ficar um só comprimento.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole a razão",
+     "faz": "Forme a razão pedida",
      "conta": "(1 + α₂ΔT)/(1 + α₁ΔT) = 1,01 × 1,01 = 1,01²",
-     "porque": "L₀₂ cancela.",
+     "porque": "L₀₂ está dos dois lados e se cancela; 1 + α₁ΔT passa dividindo. É a alternativa E.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "1,01² → alternativa E",
-     "porque": "Valor da razão.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 1,01²",
@@ -616,9 +616,9 @@
     "A": "1,1² = 1,21 trata 1% como 0,1; 1% a mais é multiplicar por 1,01.",
     "B": "1,01 conta só uma das duas diferenças de 1%: a barra 2 precisa tirar o atraso inicial e ainda passar 1%.",
     "C": "1,1 trata 1% como 0,1 e conta só uma das diferenças.",
-    "D": "Razão 1 significaria fatores de dilatação iguais; aí a barra 1 continuaria 1% maior."
+    "D": "Quem marca D achou que as duas diferenças de 1% se anulam. Razão 1 quer dizer que as barras cresceram na mesma proporção, e aí a barra 1 continuaria a maior."
    },
-   "armadilha": "São dois 'um por cento': o que a barra 2 tinha de desvantagem e o que ela passa a ter de vantagem.",
+   "armadilha": "Contar só um dos dois \"1%\" leva à B (1,01). A barra 2 precisa tirar o 1% que tinha a menos e ainda ficar 1% maior: o fator 1,01 entra duas vezes.",
    "alerta": "A razão pedida e as alternativas com expoente (1,1² e 1,01²) foram lidas no print.",
    "essencial": {
     "pede": "O valor da razão (1 + α₂ΔT)/(1 + α₁ΔT).",
@@ -634,24 +634,32 @@
   ],
   "quadro": [
    {
-    "linha": "L₂ = 1,01 × L₁",
-    "nota": "condição final"
+    "linha": "no início: L₀₁ = 1,01 × L₀₂",
+    "nota": "a barra 1 é 1% maior"
+   },
+   {
+    "linha": "no fim: L₂ = 1,01 × L₁",
+    "nota": "a barra 2 é 1% maior"
+   },
+   {
+    "linha": "L = L₀ + L₀ × α × ΔT",
+    "nota": "inicial mais dilatação"
+   },
+   {
+    "linha": "L = L₀ × (1 + α × ΔT)",
+    "nota": "L₀ em evidência"
    },
    {
     "linha": "L₀₂ × (1 + α₂ΔT) = 1,01 × L₀₁ × (1 + α₁ΔT)",
-    "nota": "escreve L = L₀(1 + αΔT)"
+    "nota": "L₂ = 1,01 × L₁"
    },
    {
     "linha": "L₀₂ × (1 + α₂ΔT) = 1,01 × 1,01 × L₀₂ × (1 + α₁ΔT)",
-    "nota": "substitui L₀₁ = 1,01 × L₀₂"
+    "nota": "L₀₁ = 1,01 × L₀₂"
    },
    {
-    "linha": "(1 + α₂ΔT)/(1 + α₁ΔT) = 1,01 × 1,01",
-    "nota": "cancela L₀₂"
-   },
-   {
-    "linha": "(1 + α₂ΔT)/(1 + α₁ΔT) = 1,01²",
-    "nota": "escreve como potência"
+    "linha": "(1 + α₂ΔT)/(1 + α₁ΔT) = 1,01 × 1,01 = 1,01²",
+    "nota": "cancela L₀₂ e divide"
    }
   ],
   "visual": null,
@@ -664,7 +672,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0021"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe5b6f7ff": {
   "n": "58",

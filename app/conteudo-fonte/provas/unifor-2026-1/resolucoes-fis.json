@@ -587,39 +587,45 @@
    "pista": "Escreva o comprimento de cada lâmina como raio vezes ângulo e subtraia um do outro.",
    "passos": [
     {
-     "faz": "Escreva cada comprimento aquecido como um arco",
-     "conta": "L₀·(1 + α₁·ΔT) = (R + e)·θ | L₀·(1 + α₂·ΔT) = R·θ",
-     "porque": "As lâminas coladas giram o mesmo ângulo θ; os centros delas estão a uma distância e um do outro, com a lâmina 1 por fora.",
+     "faz": "Junte as duas relações que resolvem",
+     "conta": "comprimento aquecido: L = L₀ × (1 + α × ΔT) | comprimento do arco: L = raio × θ",
+     "porque": "A primeira é a dilatação linear: comprimento inicial (L₀) mais o aumento, L₀ × coeficiente (α) × variação de temperatura (ΔT). A segunda vale para todo arco de círculo: o ângulo θ, em radianos, é justamente o arco dividido pelo raio.",
      "tipo": "localizar"
     },
     {
-     "faz": "Subtraia as duas equações",
-     "conta": "L₀·(α₁ − α₂)·ΔT = e·θ",
-     "porque": "O L₀ comum some na subtração e sobra a diferença de alongamentos.",
+     "faz": "Escreva cada lâmina como um arco",
+     "conta": "lâmina 1: L₀ × (1 + α₁ × ΔT) = (R + e) × θ | lâmina 2: L₀ × (1 + α₂ × ΔT) = R × θ",
+     "porque": "Coladas, elas têm o mesmo ângulo θ. A 1 dilata mais (α₁ > α₂) e fica por fora, onde o arco é mais comprido. R vai até o meio da 2; dali ao meio da 1 há meia espessura de cada lâmina: e/2 + e/2 = e.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Subtraia uma da outra",
+     "conta": "L₀ × (α₁ − α₂) × ΔT = e × θ",
+     "porque": "L₀ e R × θ aparecem nas duas e somem na subtração. Sobra a diferença entre os comprimentos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Troque θ pelo arco da lâmina de dentro",
-     "conta": "θ = L₀·(1 + α₂·ΔT)/R ≈ L₀/R → L₀·(α₁ − α₂)·ΔT = e·L₀/R",
-     "porque": "α₂·ΔT é muito menor que 1, então o comprimento da lâmina quase não muda frente a L₀.",
+     "faz": "Troque o ângulo",
+     "conta": "θ ≈ L₀/R | L₀ × (α₁ − α₂) × ΔT = e × L₀/R",
+     "porque": "Da lâmina 2, θ é o comprimento dela dividido por R. A dilatação é minúscula perto de L₀, então use só L₀ nesse lugar.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole R",
-     "conta": "R = e/((α₁ − α₂)·ΔT) → R = e·[(α₁ − α₂)·ΔT]⁻¹",
-     "porque": "O L₀ cancela dos dois lados: o raio só depende da espessura e da diferença de dilatação.",
-     "tipo": "concluir"
+     "conta": "(α₁ − α₂) × ΔT = e/R → R = e/((α₁ − α₂) × ΔT) → R = e × [(α₁ − α₂) × ΔT]⁻¹",
+     "porque": "L₀ se cancela. R sobe multiplicando, e (α₁ − α₂) × ΔT passa dividindo. O expoente −1 é outro jeito de escrever \"dividido por\". É a alternativa A.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa A — R = e·[(α₁ − α₂)·ΔT]⁻¹.",
    "checagem": "Caso extremo: se α₁ = α₂, as lâminas crescem igual, não há curvatura e o raio vai ao infinito; a fórmula dá divisão por zero, como deve. Unidade: (α·ΔT) é adimensional, então R sai em unidade de comprimento, a de e.",
    "erradas": {
-    "B": "Sai de somar os coeficientes: a curvatura vem da diferença de dilatação; com α₁ = α₂ a lâmina não curvaria, mas a fórmula daria um raio finito.",
-    "C": "Sai de inverter a ordem: com α₁ > α₂, (α₂ − α₁) é negativo e daria raio negativo.",
-    "D": "Sai de usar L₀ no lugar de e: o L₀ cancela na conta, e a distância que converte comprimentos em ângulo é a espessura.",
-    "E": "Não confere: troca e por L₀ e ainda soma os coeficientes; com α₁ = α₂ daria raio finito sem curvatura nenhuma."
+    "B": "Quem marca B somou os coeficientes. O que curva a lâmina é a diferença entre as dilatações: com α₁ = α₂ ela ficaria reta, e essa fórmula ainda daria uma curva.",
+    "C": "Quem marca C subtraiu na ordem trocada. Como α₁ > α₂, a conta α₂ − α₁ é negativa, e o raio sairia negativo. É a lâmina de fora (1) menos a de dentro (2).",
+    "D": "Quem marca D não cancelou o L₀. Ele aparece na diferença dos comprimentos e no ângulo (θ ≈ L₀/R); o que sobra em cima é a espessura e.",
+    "E": "Quem marca E juntou dois enganos: somou os coeficientes em vez de subtrair e pôs L₀ no lugar da espessura. O L₀ se cancela, e a curva nasce da diferença α₁ − α₂."
    },
-   "armadilha": "Achar que o comprimento L₀ entra no raio: ele cancela, e o que conta é a espessura e.",
+   "armadilha": "Achar que o raio depende do comprimento da lâmina leva à D, com L₀ no lugar de e. O L₀ aparece dos dois lados e se cancela; sobra a espessura.",
    "alerta": "",
    "essencial": {
     "pede": "O raio de curvatura de uma lâmina bimetálica aquecida de ΔT.",
@@ -635,24 +641,44 @@
   ],
   "quadro": [
    {
-    "linha": "L₀·(1 + α₁·ΔT) = (R + e)·θ",
-    "nota": "lâmina 1, por fora"
+    "linha": "comprimento aquecido: L = L₀ × (1 + α × ΔT)",
+    "nota": "dilatação linear"
    },
    {
-    "linha": "L₀·(1 + α₂·ΔT) = R·θ",
-    "nota": "lâmina 2, por dentro"
+    "linha": "comprimento do arco: L = raio × θ",
+    "nota": "arco de círculo"
    },
    {
-    "linha": "L₀·(α₁ − α₂)·ΔT = e·θ",
-    "nota": "subtrai as duas"
+    "linha": "lâmina 1: L₀ × (1 + α₁ × ΔT) = (R + e) × θ",
+    "nota": "por fora, raio R + e"
    },
    {
-    "linha": "θ ≈ L₀/R → L₀·(α₁ − α₂)·ΔT = e·L₀/R",
-    "nota": "troca θ, α₂ΔT ≪ 1"
+    "linha": "lâmina 2: L₀ × (1 + α₂ × ΔT) = R × θ",
+    "nota": "por dentro, raio R"
    },
    {
-    "linha": "R = e/((α₁ − α₂)·ΔT)",
-    "nota": "L₀ cancela"
+    "linha": "L₀ × (α₁ − α₂) × ΔT = e × θ",
+    "nota": "lâmina 1 menos lâmina 2"
+   },
+   {
+    "linha": "θ ≈ L₀/R",
+    "nota": "comprimento quase igual a L₀"
+   },
+   {
+    "linha": "L₀ × (α₁ − α₂) × ΔT = e × L₀/R",
+    "nota": "troca θ"
+   },
+   {
+    "linha": "(α₁ − α₂) × ΔT = e/R",
+    "nota": "cancela L₀"
+   },
+   {
+    "linha": "R = e/((α₁ − α₂) × ΔT)",
+    "nota": "R passa multiplicando"
+   },
+   {
+    "linha": "R = e × [(α₁ − α₂) × ΔT]⁻¹",
+    "nota": "como na alternativa"
    }
   ],
   "visual": null,
@@ -670,6 +696,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
