@@ -147,38 +147,38 @@
    "passos": [
     {
      "faz": "Decomponha",
-     "conta": "vx = 16 × 0,6 = 9,6 m/s | vy₀ = 16 × 0,8 = 12,8 m/s",
-     "porque": "Seno para a vertical, cosseno para a horizontal.",
+     "conta": "vx = v₀ × cos 53° | vx = 16 × 0,6 → vx = 9,6 m/s | v₀y = v₀ × sen 53° | v₀y = 16 × 0,8 → v₀y = 12,8 m/s",
+     "porque": "A velocidade inclinada equivale a uma horizontal (vx, lado junto ao ângulo: cosseno) e uma vertical (v₀y, lado oposto: seno). v₀ = 16 m/s, o seno e o cosseno vêm do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Atualize a vertical",
-     "conta": "vy = 12,8 − 10 × 1 = 2,8 m/s",
-     "porque": "A gravidade tira 10 m/s por segundo.",
+     "conta": "vy = v₀y − g × t | vy = 12,8 − 10 × 1 → vy = 2,8 m/s",
+     "porque": "Na subida, a gravidade puxa para baixo e tira g = 10 m/s da velocidade vertical a cada segundo; passou t = 1 s. Na horizontal não há força, e vx continua 9,6 m/s.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o módulo",
-     "conta": "|v| = √(9,6² + 2,8²) = √(92,16 + 7,84) = √100 = 10 m/s",
-     "porque": "Pitágoras com as componentes.",
+     "conta": "v² = vx² + vy² | v² = 9,6² + 2,8² → v² = 92,16 + 7,84 → v² = 100 → v = 10 m/s",
+     "porque": "vx e vy são perpendiculares, como os catetos de um triângulo retângulo; a velocidade total v é a hipotenusa (Pitágoras).",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
      "conta": "10 m/s",
-     "porque": "É a alternativa C.",
+     "porque": "É o módulo (o valor) da velocidade após 1 s: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 10 m/s.",
    "checagem": "Pela energia: v² = v₀² − 2gh, com h = 12,8 × 1 − 5 × 1 = 7,8 m; 256 − 156 = 100, v = 10 m/s.",
    "erradas": {
-    "A": "Não confere: 6 m/s é menor que a componente horizontal, 9,6 m/s, que nunca muda; o módulo não pode ser menor que ela.",
-    "B": "Não confere: 8 m/s também fica abaixo dos 9,6 m/s da componente horizontal.",
+    "A": "Sai de tirar a gravidade da velocidade inteira: 16 − 10 × 1 = 6. A gravidade só freia a parte vertical; a horizontal, 9,6 m/s, não muda.",
+    "B": "Sai de calcular a altura em vez da velocidade: 12,8 × 1 − (10 × 1²)/2 = 7,8, perto de 8. Isso são metros. A velocidade não pode ser menor que a parte horizontal, 9,6 m/s.",
     "D": "Sai de somar as componentes sem Pitágoras: 9,6 + 2,8 = 12,4 ≈ 12; componentes perpendiculares se juntam por Pitágoras.",
-    "E": "16 m/s é a velocidade inicial; depois de 1 s subindo, o módulo diminuiu."
+    "E": "Quem marca E pensa que a velocidade não muda sem ar, ou junta as componentes iniciais: √(9,6² + 12,8²) = 16. Em 1 s a gravidade baixou a vertical de 12,8 para 2,8 m/s."
    },
-   "armadilha": "Somar as componentes direto em vez de usar Pitágoras, ou esquecer que a vertical diminui com o tempo.",
+   "armadilha": "Somar as componentes direto: 9,6 + 2,8 = 12,4, perto de 12 (alternativa D). Elas são perpendiculares e se juntam por Pitágoras.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo da velocidade após 1 s.",
@@ -194,16 +194,36 @@
   ],
   "quadro": [
    {
-    "linha": "vx = 16 × 0,6 = 9,6",
-    "nota": "m/s"
+    "linha": "vx = v₀ × cos 53°",
+    "nota": "parte horizontal: cosseno"
    },
    {
-    "linha": "vy = 16 × 0,8 − 10 = 2,8",
-    "nota": "m/s"
+    "linha": "vx = 16 × 0,6 → vx = 9,6 m/s",
+    "nota": "não muda no voo"
    },
    {
-    "linha": "|v| = √(9,6² + 2,8²) = √100 = 10",
-    "nota": "m/s"
+    "linha": "v₀y = v₀ × sen 53°",
+    "nota": "parte vertical: seno"
+   },
+   {
+    "linha": "v₀y = 16 × 0,8 → v₀y = 12,8 m/s",
+    "nota": "no lançamento"
+   },
+   {
+    "linha": "vy = v₀y − g × t",
+    "nota": "a gravidade freia a subida"
+   },
+   {
+    "linha": "vy = 12,8 − 10 × 1 → vy = 2,8 m/s",
+    "nota": "depois de 1 s"
+   },
+   {
+    "linha": "v² = vx² + vy²",
+    "nota": "Pitágoras: vx e vy são perpendiculares"
+   },
+   {
+    "linha": "v² = 9,6² + 2,8² → v² = 92,16 + 7,84 → v² = 100 → v = 10 m/s",
+    "nota": "velocidade após 1 s"
    }
   ],
   "visual": null,
@@ -216,7 +236,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0046"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa1e7ee30": {
   "n": "63",

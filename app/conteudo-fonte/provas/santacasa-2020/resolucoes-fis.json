@@ -154,32 +154,32 @@
    "passos": [
     {
      "faz": "Decomponha a velocidade",
-     "conta": "v₀x = 10 × 0,60 = 6 m/s | v₀y = 10 × 0,80 = 8 m/s",
-     "porque": "Componentes horizontal e vertical.",
+     "conta": "v₀x = v₀ × cos θ | v₀x = 10 × 0,60 → v₀x = 6 m/s | v₀y = v₀ × sen θ | v₀y = 10 × 0,80 → v₀y = 8 m/s",
+     "porque": "A velocidade inclinada equivale a uma horizontal (junto ao ângulo: cosseno) e uma vertical (oposta ao ângulo: seno). Os valores vêm do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a equação vertical",
-     "conta": "−4 = 8t − 5t² → 5t² − 8t − 4 = 0",
-     "porque": "A pedra termina 4 m abaixo do ponto de saída.",
+     "conta": "y = v₀y × t − (g × t²)/2 | −4 = 8 × t − (10 × t²)/2 → −4 = 8 × t − 5 × t² → 5 × t² − 8 × t − 4 = 0",
+     "porque": "y é a altura em relação à mão: o que a velocidade faz subir, v₀y × t, menos o que a gravidade faz cair, (g × t²)/2, com g = 10 m/s². Na água, y = −4 m, porque o lago fica 4,0 m abaixo da mão.",
      "tipo": "localizar"
     },
     {
      "faz": "Resolva",
-     "conta": "t = (8 + √(64 + 80))/10 = (8 + 12)/10 = 2 s",
-     "porque": "Só a raiz positiva serve.",
+     "conta": "t = (−b + √(b² − 4 × a × c))/(2 × a) | t = (8 + √(64 + 80))/10 → t = (8 + 12)/10 → t = 2 s",
+     "porque": "É uma equação do 2º grau: usa-se Bhaskara, com a = 5, b = −8 e c = −4 (−b = 8). A outra raiz, com o sinal menos, dá tempo negativo e não serve.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule D",
-     "conta": "D = 6 × 2 = 12,0 m",
-     "porque": "Movimento uniforme na horizontal.",
+     "conta": "D = v₀x × t | D = 6 × 2 → D = 12,0 m",
+     "porque": "Na horizontal nenhuma força age: a pedra avança a 6 m/s constantes durante os 2 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "12,0 m → alternativa D",
-     "porque": "Deslocamento horizontal.",
+     "conta": "12,0 m",
+     "porque": "É o deslocamento horizontal até a água: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -187,11 +187,11 @@
    "checagem": "Por etapas: a pedra sobe por 8/10 = 0,8 s e ganha 8²/20 = 3,2 m; cai então de 7,2 m, o que leva √(2 × 7,2/10) = 1,2 s. Total: 2 s; D = 6 × 2 = 12 m.",
    "erradas": {
     "A": "9,6 m é o alcance até voltar à altura da mão (6 × 1,6 s): falta o trecho em que a pedra desce os 4,0 m até a água.",
-    "B": "11,4 m pediria tempo de voo de 1,9 s, e nesse instante a pedra ainda está 8 × 1,9 − 5 × 1,9² ≈ −2,9 m, acima da água.",
-    "C": "9,0 m pediria tempo de voo de 1,5 s, e nesse instante a pedra ainda está acima do ponto de lançamento.",
-    "E": "13,6 m pediria tempo de voo de cerca de 2,27 s, e a pedra chega à água em 2 s."
+    "B": "Não confere: 11,4/6 = 1,9 s, e nesse instante a pedra está cerca de 2,9 m abaixo da mão, ainda no ar. Chega perto quem para a conta antes de ela descer os 4,0 m.",
+    "C": "Sai de tratar o lançamento como horizontal: cair 4,0 m do repouso leva √((2 × 4,0)/10) ≈ 0,9 s, e 10 × 0,9 = 9,0 m. A pedra foi lançada para cima e avança só a 6 m/s.",
+    "E": "Sai de somar a altura ao alcance: 9,6 + 4,0 = 13,6 m. Os 4,0 m são na vertical; o que eles acrescentam é tempo de queda, 0,4 s, ou seja, 6 × 0,4 = 2,4 m."
    },
-   "armadilha": "A pedra não cai no mesmo nível de onde saiu: a fórmula do alcance em terreno plano dá só 9,6 m.",
+   "armadilha": "Marcar A: usar só o tempo de subir e voltar à altura da mão, 1,6 s, que dá 9,6 m. A pedra ainda desce 4,0 m até a água.",
    "alerta": "",
    "essencial": {
     "pede": "O deslocamento horizontal até a pedra atingir o lago.",
@@ -207,36 +207,44 @@
   ],
   "quadro": [
    {
-    "linha": "v₀x = 10 × 0,60 = 6 m/s",
-    "nota": "componente horizontal"
+    "linha": "v₀x = v₀ × cos θ",
+    "nota": "parte horizontal: cosseno"
    },
    {
-    "linha": "v₀y = 10 × 0,80 = 8 m/s",
-    "nota": "componente vertical"
+    "linha": "v₀x = 10 × 0,60 → v₀x = 6 m/s",
+    "nota": "não muda no voo"
    },
    {
-    "linha": "−4 = 8t − 5t²",
-    "nota": "equação vertical"
+    "linha": "v₀y = v₀ × sen θ",
+    "nota": "parte vertical: seno"
    },
    {
-    "linha": "5t² − 8t − 4 = 0",
-    "nota": "passa tudo para um lado"
+    "linha": "v₀y = 10 × 0,80 → v₀y = 8 m/s",
+    "nota": "na saída"
    },
    {
-    "linha": "t = (8 + √(64 + 80))/10",
+    "linha": "y = v₀y × t − (g × t²)/2",
+    "nota": "subida menos queda"
+   },
+   {
+    "linha": "−4 = 8 × t − (10 × t²)/2 → −4 = 8 × t − 5 × t² → 5 × t² − 8 × t − 4 = 0",
+    "nota": "na água, y = −4 m"
+   },
+   {
+    "linha": "t = (−b + √(b² − 4 × a × c))/(2 × a)",
     "nota": "Bhaskara"
    },
    {
-    "linha": "t = (8 + 12)/10",
-    "nota": "√144 = 12"
+    "linha": "t = (8 + √(64 + 80))/10 → t = (8 + 12)/10 → t = 2 s",
+    "nota": "só a raiz positiva serve"
    },
    {
-    "linha": "t = 2 s",
-    "nota": "tempo de voo"
+    "linha": "D = v₀x × t",
+    "nota": "constante na horizontal"
    },
    {
-    "linha": "D = 6 × 2 = 12,0 m",
-    "nota": "movimento uniforme"
+    "linha": "D = 6 × 2 → D = 12,0 m",
+    "nota": "deslocamento até a água"
    }
   ],
   "visual": null,
@@ -249,7 +257,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pad8771b7": {
   "n": "61",

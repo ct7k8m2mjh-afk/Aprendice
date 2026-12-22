@@ -150,44 +150,50 @@
    "pista": "Troque θ por 90° − θ em cada fórmula: o seno vira cosseno.",
    "passos": [
     {
-     "faz": "Compare os alcances",
-     "conta": "sen(2 × (90° − θ)) = sen(180° − 2θ) = sen(2θ)",
-     "porque": "Os alcances são iguais. A alternativa A cai.",
+     "faz": "Compare os tempos de voo",
+     "conta": "foguete 1: t₁ = (2 × v × sen θ)/g | foguete 2: t₂ = (2 × v × cos θ)/g",
+     "porque": "A parte vertical da velocidade de lançamento v é v × sen θ. A gravidade tira g dela por segundo: a subida dura (v × sen θ)/g, e a descida, o mesmo, por isso o 2. O foguete 2 sai com 90° − θ (complementares somam 90°), e sen(90° − θ) = cos θ. Fora de 45°, os tempos são diferentes: B cai.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Compare os tempos de voo",
-     "conta": "foguete 1: 2v × sen θ/g | foguete 2: 2v × cos θ/g",
-     "porque": "Um tempo usa o seno, o outro o cosseno; são diferentes (fora de 45°). B cai.",
+     "faz": "Compare os alcances",
+     "conta": "alcance = v × cos θ × t₁ → alcance = (v² × 2 × sen θ × cos θ)/g | foguete 2: (v² × 2 × cos θ × sen θ)/g",
+     "porque": "O alcance é a velocidade horizontal, v × cos θ, constante, vezes o tempo de voo. No foguete 2, seno e cosseno só trocam de lugar: o produto é o mesmo, e os alcances são iguais. A cai.",
      "tipo": "eliminar"
     },
     {
      "faz": "Compare a energia no topo",
-     "conta": "no topo: velocidade = v × cos θ",
-     "porque": "Ângulo maior, cosseno menor, velocidade menor no topo e energia cinética menor. C cai.",
+     "conta": "no topo: Ec = (m × (v × cos θ)²)/2",
+     "porque": "Energia cinética Ec é metade da massa m vezes a velocidade ao quadrado. No topo a velocidade vertical é zero e sobra a horizontal, v × cos θ. Ângulo maior tem cosseno menor, e Ec menor. C cai.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Some as alturas máximas",
-     "conta": "v² × sen²θ/(2g) + v² × cos²θ/(2g) = v²/(2g)",
-     "porque": "sen²θ + cos²θ = 1: o ângulo desaparece da soma.",
+     "faz": "Ache a altura máxima",
+     "conta": "vy² = (v × sen θ)² − 2 × g × H | 0 = v² × sen²θ − 2 × g × H → 2 × g × H = v² × sen²θ → H = (v² × sen²θ)/(2 × g)",
+     "porque": "Torricelli liga velocidade e altura sem o tempo. Na altura máxima H, a velocidade vertical vy é zero.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some as duas alturas",
+     "conta": "H₁ + H₂ = (v² × sen²θ)/(2 × g) + (v² × cos²θ)/(2 × g) → H₁ + H₂ = (v² × (sen²θ + cos²θ))/(2 × g) → H₁ + H₂ = v²/(2 × g)",
+     "porque": "No foguete 2 o seno vira cosseno. Para qualquer ângulo, sen²θ + cos²θ = 1 (Pitágoras no triângulo de hipotenusa 1): o θ some.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "soma = v²/(2g), sem θ → alternativa D",
-     "porque": "A soma só depende da velocidade de lançamento e de g.",
+     "conta": "soma das alturas: só depende de v e de g",
+     "porque": "O ângulo de lançamento não aparece: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a soma das alturas máximas atingidas pelos foguetes independe dos ângulos de lançamento.",
    "checagem": "Teste com 30° e 60°: sen² 30° = 1/4 e sen² 60° = 3/4, soma 1. Com 0° e 90°: 0 + 1 = 1. A soma das alturas é sempre v²/(2g), a altura de um lançamento vertical.",
    "erradas": {
-    "A": "Quem marca A supõe que ângulos diferentes levam a alcances diferentes. O alcance depende de sen(2θ), e sen(2·(90° − θ)) = sen(180° − 2θ) = sen(2θ): complementares caem no mesmo ponto.",
-    "B": "Quem marca B estende o alcance igual ao tempo: se caem no mesmo ponto, ficariam o mesmo tempo no ar. Mas o tempo é 2v·sen θ/g; o foguete de ângulo maior sobe mais e fica mais tempo.",
-    "C": "Inverte: no topo só resta a velocidade horizontal v × cos θ, que é menor para o ângulo maior; a energia cinética ali é menor."
+    "A": "Quem marca A supõe que ângulos diferentes levam a alcances diferentes. O alcance é (v² × 2 × sen θ × cos θ)/g, e nos ângulos complementares seno e cosseno só trocam de lugar: os foguetes caem no mesmo ponto.",
+    "B": "Quem marca B estende o alcance igual ao tempo. Mas o tempo é (2 × v × sen θ)/g: o foguete de ângulo maior sobe mais e fica mais tempo no ar, só que avança mais devagar.",
+    "C": "Quem marca C pensa que quem sobe mais tem mais energia cinética no alto. No topo só resta a velocidade horizontal, v × cos θ, menor para o ângulo maior: a energia cinética ali é menor."
    },
-   "armadilha": "Lembrar que os alcances são iguais e concluir que tudo é igual: tempo e altura mudam.",
+   "armadilha": "Marcar B: como os alcances são iguais, concluir que o tempo no ar também é. O foguete de ângulo maior sobe mais e fica mais tempo no ar.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre os dois lançamentos.",
@@ -203,35 +209,35 @@
   ],
   "quadro": [
    {
-    "linha": "sen(2 × (90° − θ)) = sen(180° − 2θ)",
-    "nota": "alcance do segundo"
+    "linha": "foguete 1: t₁ = (2 × v × sen θ)/g",
+    "nota": "ângulo θ"
    },
    {
-    "linha": "sen(180° − 2θ) = sen(2θ)",
-    "nota": "alcances iguais"
+    "linha": "foguete 2: t₂ = (2 × v × cos θ)/g",
+    "nota": "ângulo 90° − θ"
    },
    {
-    "linha": "t₁/t₂ = (2v × sen θ/g)/(2v × cos θ/g)",
-    "nota": "compara os tempos"
+    "linha": "alcance = v × cos θ × t₁ → alcance = (v² × 2 × sen θ × cos θ)/g",
+    "nota": "velocidade horizontal vezes tempo"
    },
    {
-    "linha": "t₁/t₂ = tg θ",
-    "nota": "tempos dependem de θ"
+    "linha": "foguete 2: (v² × 2 × cos θ × sen θ)/g",
+    "nota": "mesmo produto, mesmo alcance"
    },
    {
-    "linha": "v(topo,1) = v × cos θ; v(topo,2) = v × sen θ",
-    "nota": "maior ângulo, menor velocidade"
+    "linha": "no topo: Ec = (m × (v × cos θ)²)/2",
+    "nota": "só resta a velocidade horizontal"
    },
    {
-    "linha": "H₁ + H₂ = v² × sen²θ/(2g) + v² × cos²θ/(2g)",
-    "nota": "soma das alturas"
+    "linha": "vy² = (v × sen θ)² − 2 × g × H",
+    "nota": "Torricelli na vertical"
    },
    {
-    "linha": "H₁ + H₂ = v² × (sen²θ + cos²θ)/(2g)",
-    "nota": "põe em evidência"
+    "linha": "0 = v² × sen²θ − 2 × g × H → 2 × g × H = v² × sen²θ → H = (v² × sen²θ)/(2 × g)",
+    "nota": "no topo, vy = 0"
    },
    {
-    "linha": "H₁ + H₂ = v²/(2g)",
+    "linha": "H₁ + H₂ = (v² × sen²θ)/(2 × g) + (v² × cos²θ)/(2 × g) → H₁ + H₂ = (v² × (sen²θ + cos²θ))/(2 × g) → H₁ + H₂ = v²/(2 × g)",
     "nota": "sen²θ + cos²θ = 1"
    }
   ],
@@ -245,7 +251,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0010"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pee6d64c2": {
   "n": "42",
