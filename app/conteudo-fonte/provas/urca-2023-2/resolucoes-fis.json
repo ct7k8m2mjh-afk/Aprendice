@@ -1024,33 +1024,27 @@
    "pista": "Separe o que o carro anda antes de o freio ser acionado do que ele anda freando.",
    "passos": [
     {
-     "faz": "Calcule o trecho do tempo de reação",
-     "conta": "d_r = 20 × 0,4 → d_r = 8,0 m",
-     "porque": "Até o freio ser acionado, o carro segue a 20 m/s, em movimento uniforme.",
+     "faz": "Calcule o trecho antes de frear",
+     "conta": "d₁ = v × t = 20 × 0,4 = 8,0 m",
+     "porque": "Durante o tempo de reação (0,4 s), o motorista ainda não freou: o carro segue a 20 m/s, e distância = velocidade × tempo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a desaceleração do atrito",
-     "conta": "a = μ × g → a = 0,5 × 9,8 → a = 4,9 m/s²",
-     "porque": "Com as rodas deslizando na pista plana, a força de atrito vale μ × m × g, e a desaceleração, μ × g.",
+     "faz": "Ache a desaceleração",
+     "conta": "m × a = μ × m × g → a = μ × g = 0,5 × 9,8 = 4,9 m/s²",
+     "porque": "Freando, só o atrito segura o carro: coeficiente × normal, e na pista plana a normal é o peso. A massa se cancela. O enunciado dá g = 9,8 m/s².",
      "tipo": "calcular"
     },
     {
-     "faz": "Use Torricelli na frenagem",
-     "conta": "0² = 20² − 2 × 4,9 × d_f → d_f = 400/9,8 → d_f ≈ 40,8 m",
-     "porque": "O carro vai de 20 m/s a zero; sem o tempo, Torricelli dá a distância direto.",
+     "faz": "Calcule a distância de frenagem",
+     "conta": "v² = v₀² − 2 × a × d₂ → 0 = 20² − 2 × 4,9 × d₂ → 9,8d₂ = 400 → d₂ = 400/9,8 ≈ 40,8 m",
+     "porque": "A equação de Torricelli liga as velocidades final (v) e inicial (v₀) à desaceleração a e à distância d₂, sem o tempo da frenagem, que não foi dado. O sinal é menos porque o carro freia: vai de 20 m/s a zero.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some e compare com 45 m",
-     "conta": "d = 8,0 + 40,8 → d ≈ 48,8 m > 45 m",
-     "porque": "A distância total de parada passa da posição da pessoa.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "atropela | d ≈ 48,8 m",
-     "porque": "É a alternativa C.",
+     "faz": "Some e compare",
+     "conta": "d = d₁ + d₂ = 8,0 + 40,8 = 48,8 m | 48,8 m > 45 m",
+     "porque": "A pessoa está a 45 m, e o carro só para depois disso: atropela. Alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1058,11 +1052,11 @@
    "checagem": "Pelo tempo: a frenagem dura 20/4,9 ≈ 4,08 s, com velocidade média de 10 m/s, o que dá 10 × 4,08 ≈ 40,8 m de frenagem; com os 8,0 m da reação, 48,8 m.",
    "erradas": {
     "A": "Sai de usar só a distância de frenagem, 400/9,8 ≈ 40,8 m, esquecendo os 8,0 m percorridos durante o tempo de reação.",
-    "B": "Não confere: 8,0 m de reação + 40,8 m de frenagem = 48,8 m; para dar 60,0 m a frenagem teria de ser 52 m, com desaceleração de cerca de 3,8 m/s², e não 4,9 m/s².",
-    "D": "Não confere: 70,0 m exigiriam 62 m de frenagem, com desaceleração de cerca de 3,2 m/s², diferente de μ × g = 4,9 m/s².",
-    "E": "Não é física: o estado de quem atravessa a rua não muda a distância de que o carro precisa para parar."
+    "B": "Quem marca B supõe 1 s de reação e g = 10 m/s²: 20 + 400/10 = 60 m. O enunciado dá 0,4 s de reação (8,0 m) e g = 9,8 m/s²: 48,8 m.",
+    "D": "70,0 m não confere: com 8,0 m de reação, a frenagem teria de ser de 62 m, e o atrito para o carro em 40,8 m. Mesmo quem conta 1 s de reação (20 m) chega só a 60,8 m.",
+    "E": "Quem marca E se prende à história e não faz a conta. O estado de quem atravessa não muda a distância de parada, que é 8,0 + 40,8 = 48,8 m."
    },
-   "armadilha": "Esquecer que, durante o tempo de reação, o carro continua a 20 m/s sem frear.",
+   "armadilha": "Esquecer o que o carro anda no tempo de reação, achar 40,8 m e marcar A. São 8,0 m a mais, sem frear.",
    "alerta": "",
    "essencial": {
     "pede": "se o carro atropela a pessoa a 45 m e qual a distância total de parada",
@@ -1078,20 +1072,24 @@
   ],
   "quadro": [
    {
-    "linha": "d_r = 20 × 0,4 = 8,0 m",
-    "nota": "tempo de reação, MU"
+    "linha": "d₁ = v × t = 20 × 0,4 = 8,0 m",
+    "nota": "tempo de reação"
    },
    {
-    "linha": "a = 0,5 × 9,8 = 4,9 m/s²",
-    "nota": "a = μ × g"
+    "linha": "m × a = μ × m × g → a = μ × g = 0,5 × 9,8 = 4,9 m/s²",
+    "nota": "o atrito freia"
    },
    {
-    "linha": "d_f = 20²/(2 × 4,9) = 400/9,8 ≈ 40,8 m",
-    "nota": "Torricelli"
+    "linha": "v² = v₀² − 2 × a × d₂ → 0 = 20² − 2 × 4,9 × d₂ → 9,8d₂ = 400 → d₂ = 400/9,8 ≈ 40,8 m",
+    "nota": "frenagem"
    },
    {
-    "linha": "d = 8,0 + 40,8 ≈ 48,8 m > 45 m",
-    "nota": "atropela"
+    "linha": "d = d₁ + d₂ = 8,0 + 40,8 = 48,8 m",
+    "nota": "distância total"
+   },
+   {
+    "linha": "48,8 m > 45 m",
+    "nota": "passa da pessoa"
    }
   ],
   "visual": null,
@@ -1104,7 +1102,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7b572098": {
   "n": "2",
@@ -1146,38 +1147,38 @@
    "passos": [
     {
      "faz": "Ache o atrito máximo em A",
-     "conta": "Fat_máx = μe · m_A · g → Fat_máx = 0,5 · 50 · g → Fat_máx = 25 · g",
-     "porque": "A está numa superfície horizontal, então a normal é o peso de A; o fio horizontal não muda a normal.",
+     "conta": "Fat = μe × mA × g = 0,5 × 50 × g = 25 × g",
+     "porque": "O bloco A só não desliza enquanto o fio o puxa com força até o atrito máximo, coeficiente μe (0,5) × normal. Na mesa horizontal, a normal é o peso mA × g. Deixe g em letra: ele vai se cancelar.",
      "tipo": "calcular"
     },
     {
-     "faz": "Equilibre o nó",
-     "conta": "T · sen 30° = m_B · g | T · cos 30° = T_A → T_A = m_B · g · (cos 30°)/(sen 30°) → T_A = √3 · m_B · g",
-     "porque": "A parte vertical do fio inclinado segura B; a horizontal é igual à tração que puxa A. Dividir uma equação pela outra elimina T.",
+     "faz": "Equilibre a vertical no nó",
+     "conta": "T × sen 30° = mB × g → T × (1/2) = mB × g → T = 2 × mB × g",
+     "porque": "No nó, onde os três fios se unem, as forças se cancelam. T é a tração (força) do fio inclinado, o único que puxa para cima: sua parte vertical, com seno, sustenta o peso de B.",
      "tipo": "calcular"
     },
     {
-     "faz": "Imponha o limite do escorregamento",
-     "conta": "√3 · m_B · g = 25 · g → m_B = 25/√3 → m_B ≈ 14,4 kg",
-     "porque": "O maior m_B é o que leva a tração exatamente ao atrito máximo; g cancela dos dois lados.",
+     "faz": "Equilibre a horizontal no nó",
+     "conta": "TA = T × cos 30° = 2 × mB × g × (√3/2) = √3 × mB × g",
+     "porque": "TA é a força do fio que puxa A. Ela iguala a parte horizontal do fio inclinado, com cosseno (√3/2).",
      "tipo": "calcular"
     },
     {
-     "faz": "Marque",
-     "conta": "m_B ≈ 14,4 kg",
-     "porque": "Acima disso a tração passa do atrito máximo e A começa a deslizar.",
+     "faz": "Iguale ao atrito máximo",
+     "conta": "√3 × mB × g = 25 × g → √3 × mB = 25 → mB = 25/√3 ≈ 14,4 kg",
+     "porque": "No maior mB possível, a força que puxa A é igual ao atrito máximo. g se cancela; √3 ≈ 1,73. Alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 14,4 kg.",
    "checagem": "Substitua: com g = 10 m/s², T_A = √3 · 14,4 · 10 ≈ 249 N, logo abaixo do atrito máximo 0,5 · 500 = 250 N. Com qualquer outra alternativa, que é maior, a tração passa de 250 N.",
    "erradas": {
-    "A": "Não confere: com 23,4 kg, T_A = √3 · 23,4 · 10 ≈ 405 N, acima dos 250 N de atrito máximo; A deslizaria.",
-    "B": "Não confere: com 33,4 kg, T_A ≈ 579 N, mais que o dobro dos 250 N que o atrito segura.",
-    "D": "Não confere: com 53,3 kg, T_A ≈ 923 N, muito acima dos 250 N; é maior até que o peso de A.",
-    "E": "Não confere: com 44,4 kg, T_A ≈ 769 N, acima dos 250 N do atrito máximo."
+    "A": "Quem marca A acha que o fio puxa A com o peso de B: mB = 0,5 × 50 = 25 kg, e escolhe o valor mais perto. Com o fio a 30°, o puxão é √3 vezes o peso de B: 25/√3 ≈ 14,4 kg.",
+    "B": "Quem marca B esquece o coeficiente de atrito: 50/√3 ≈ 28,9 kg, e escolhe o valor mais perto. O atrito segura só 0,5 do peso de A: 25/√3 ≈ 14,4 kg.",
+    "D": "Quem marca D pensa que B pode ter mais ou menos a massa de A, 50 kg. O atrito segura só metade do peso de A, e o fio inclinado ainda aumenta o puxão.",
+    "E": "Quem marca E troca seno e cosseno e multiplica por √3: 25 × √3 ≈ 43,3 kg, perto de 44,4. O certo é dividir: 25/√3 ≈ 14,4 kg."
    },
-   "armadilha": "Achar que a tração no fio de A é igual ao peso de B: com o fio a 30°, ela é √3 vezes o peso de B, por isso B tem de ser bem leve.",
+   "armadilha": "Achar que o fio puxa A com o peso de B: daria 25 kg, e você marcaria A (23,4). Com o fio a 30°, o puxão é √3 vezes o peso de B.",
    "alerta": "",
    "essencial": {
     "pede": "A maior massa de B que não faz A deslizar.",
@@ -1193,20 +1194,20 @@
   ],
   "quadro": [
    {
-    "linha": "Fat_máx = 0,5 · 50 · g = 25 · g",
-    "nota": "atrito estático máximo em A"
+    "linha": "Fat = μe × mA × g = 0,5 × 50 × g = 25 × g",
+    "nota": "atrito máximo em A"
    },
    {
-    "linha": "T_A = m_B · g · (cos 30°)/(sen 30°)",
-    "nota": "equilíbrio do nó"
+    "linha": "T × sen 30° = mB × g → T × (1/2) = mB × g → T = 2 × mB × g",
+    "nota": "o fio inclinado sustenta B"
    },
    {
-    "linha": "√3 · m_B · g = 25 · g",
-    "nota": "limite do escorregamento"
+    "linha": "TA = T × cos 30° = 2 × mB × g × (√3/2) = √3 × mB × g",
+    "nota": "força que puxa A"
    },
    {
-    "linha": "m_B = 25/√3 ≈ 14,4 kg",
-    "nota": "g cancela: alternativa C"
+    "linha": "√3 × mB × g = 25 × g → √3 × mB = 25 → mB = 25/√3 ≈ 14,4 kg",
+    "nota": "limite antes de deslizar"
    }
   ],
   "visual": null,
@@ -1219,7 +1220,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P790f0397": {
   "n": "13",

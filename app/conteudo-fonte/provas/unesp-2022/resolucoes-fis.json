@@ -623,45 +623,39 @@
    "pista": "Desenhe o triângulo formado pelo fio, pelo raio e pela vertical: falta qual lado?",
    "passos": [
     {
-     "faz": "Ache a altura do cone por Pitágoras",
-     "conta": "h² = 65² − 60² → h² = 4 225 − 3 600 = 625 → h = 25 cm",
-     "porque": "O fio é a hipotenusa; o raio é o cateto horizontal e a altura, o vertical (triângulo 5-12-13 multiplicado por 5).",
+     "faz": "Ache a altura do triângulo",
+     "conta": "h² = 65² − 60² = 4225 − 3600 = 625 → h = 25 cm",
+     "porque": "O fio (65 cm), o raio (60 cm) e a vertical do braço formam um triângulo retângulo. O fio é o lado maior, então vale Pitágoras: 65² = 60² + h².",
      "tipo": "calcular"
     },
     {
-     "faz": "Anote o cosseno do ângulo com a vertical",
-     "conta": "cos α = h/L → cos α = 25/65 = 5/13",
-     "porque": "A componente vertical da tração é T · cos α, com α medido a partir da vertical.",
+     "faz": "Ache o cosseno do ângulo do fio",
+     "conta": "cos α = 25/65 = 5/13",
+     "porque": "α é o ângulo do fio com a vertical. O cosseno é o lado vertical (25 cm) dividido pelo fio (65 cm), e ele dá a parte vertical da força do fio.",
      "tipo": "calcular"
     },
     {
      "faz": "Equilibre a vertical",
-     "conta": "T · 5/13 = m · g → T · 5/13 = 0,5 · 10 = 5 N",
-     "porque": "A esfera não sobe nem desce; a massa de 500 g vira 0,5 kg.",
+     "conta": "T × cos α = m × g → T × 5/13 = 0,5 × 10 = 5",
+     "porque": "A esfera gira em um plano horizontal, sem subir nem descer: a parte vertical da tração T segura o peso, massa vezes g. A massa de 500 g vale 0,5 kg, e g = 10 m/s².",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a tração",
-     "conta": "T = 5 · 13/5 → T = 13 N",
-     "porque": "O 5/13 que multiplica T passa para o outro lado invertido.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "T = 13 N → alternativa C",
-     "porque": "A tração no fio vale 13 N.",
+     "conta": "T = (5 × 13)/5 = 13 N",
+     "porque": "O 13 que divide passa multiplicando, e o 5 passa dividindo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 13 N.",
    "checagem": "A componente horizontal fica T · 60/65 = 13 · 12/13 = 12 N, e o triângulo de forças (5 N, 12 N, 13 N) é o mesmo 5-12-13 do triângulo do fio (25, 60, 65 cm). Fecha.",
    "erradas": {
-    "A": "Sai de somar o peso à tração: 13 + 5 = 18 N. O peso já é equilibrado pela componente vertical da tração, T · 5/13 = 5 N; não se soma de novo.",
-    "B": "Sai de calcular só a componente horizontal da tração (a resultante centrípeta): 13 · 12/13 = 12 N. A tração é o fio inteiro, 13 N.",
-    "D": "15 N não confere: a componente vertical seria 15 · 5/13 ≈ 5,8 N, diferente do peso de 5 N.",
-    "E": "Sai de subtrair o peso da tração: 13 − 5 = 8 N. O peso é equilibrado pela componente vertical, T · 5/13 = 5 N; a tração no fio é a inteira, 13 N."
+    "A": "Sai de somar o peso à tração: 13 + 5 = 18 N. O peso já é equilibrado pela parte vertical da tração, 13 × 5/13 = 5 N; não se soma de novo.",
+    "B": "Sai de calcular só a parte horizontal da tração, a força centrípeta: 13 × 60/65 = 12 N. A tração inteira do fio é 13 N.",
+    "D": "Não confere: com 15 N, a parte vertical da tração seria 15 × 5/13 ≈ 5,8 N, mais que o peso de 5 N, e a esfera subiria. O valor que equilibra o peso é 13 N.",
+    "E": "Sai de subtrair o peso da tração: 13 − 5 = 8 N. O peso é equilibrado pela parte vertical, 13 × 5/13 = 5 N; a tração inteira do fio é 13 N."
    },
-   "armadilha": "Responder com a força centrípeta (12 N), que é só a componente horizontal da tração.",
+   "armadilha": "Responder com a parte horizontal da tração, a força centrípeta, 13 × 60/65 = 12 N, e marcar B. A pergunta é a tração inteira do fio.",
    "alerta": "",
    "essencial": {
     "pede": "A tração no fio de 65 cm de uma esfera de 500 g girando num círculo horizontal de raio 60 cm.",
@@ -677,20 +671,28 @@
   ],
   "quadro": [
    {
-    "linha": "h² = 65² − 60² = 625 → h = 25 cm",
-    "nota": "Pitágoras no triângulo do fio"
+    "linha": "h² = 65² − 60² = 4225 − 3600 = 625",
+    "nota": "Pitágoras"
    },
    {
-    "linha": "T · cos α = m · g",
-    "nota": "equilíbrio na vertical"
+    "linha": "h = 25 cm",
+    "nota": "altura do triângulo"
    },
    {
-    "linha": "T · 25/65 = 0,5 · 10",
-    "nota": "cos α = h/L"
+    "linha": "cos α = 25/65 = 5/13",
+    "nota": "vertical sobre o fio"
    },
    {
-    "linha": "T = 5 · 65/25 = 13 N",
-    "nota": "25/65 passa invertido"
+    "linha": "T × cos α = m × g",
+    "nota": "vertical em equilíbrio"
+   },
+   {
+    "linha": "T × 5/13 = 0,5 × 10 = 5",
+    "nota": "substitui"
+   },
+   {
+    "linha": "T = (5 × 13)/5 = 13 N",
+    "nota": "isola T"
    }
   ],
   "visual": null,
@@ -703,7 +705,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3fa1e39c": {
   "n": "82",

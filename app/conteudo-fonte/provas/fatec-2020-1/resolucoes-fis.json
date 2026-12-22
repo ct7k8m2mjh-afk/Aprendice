@@ -457,9 +457,9 @@
    "antes": {
     "texto": "A conta é uma só, F = m · v²/R, mas cada dado vem numa unidade diferente: tonelada, km/h e km. O trabalho real da questão está nas três conversões para o SI (kg, m/s e m), porque o resultado tem de sair em newtons.",
     "formulas": [
-     "F = m · a_c = m · v²/R",
-     "km/h → m/s: ÷ 3,6",
-     "1 t = 1 000 kg; 1 km = 1 000 m"
+     "Fc = m × ac = (m × v²)/R",
+     "v em m/s = (v em km/h)/3,6",
+     "1 t = 1000 kg; 1 km = 1000 m"
     ],
     "simbolos": [
      [
@@ -475,27 +475,27 @@
    "pista": "Antes de usar a fórmula, passe massa, velocidade e raio para kg, m/s e m.",
    "passos": [
     {
-     "faz": "Converta os dados para o SI",
-     "conta": "m = 100 t → 1 · 10⁵ kg | v = (28 800 km/h)/3,6 → 8 000 m/s | R = 100 km → 1 · 10⁵ m",
-     "porque": "Newton é kg · m/s²; misturar km/h ou km dá um número sem sentido.",
+     "faz": "Converta os dados",
+     "conta": "m = 100 t = 100 000 kg = 10⁵ kg | R = 100 km = 100 000 m = 10⁵ m | v = 28 800/3,6 = 8000 m/s = 8 × 10³ m/s",
+     "porque": "A resposta em newtons pede kg, metro e segundo. 1 t tem 1000 kg, 1 km tem 1000 m e 1 m/s é igual a 3,6 km/h. O raio do círculo é o cabo, 100 km.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule v²",
-     "conta": "v² = (8 · 10³)² → v² = 64 · 10⁶ → v² = 6,4 · 10⁷ m²/s²",
-     "porque": "A velocidade entra ao quadrado; resolva a potência de 10 em separado.",
+     "faz": "Escreva a força",
+     "conta": "Fc = m × ac = (m × v²)/R",
+     "porque": "Força é massa vezes aceleração. Na curva, a aceleração que aponta para o centro é a centrípeta, ac = v²/R, dada na caixa \"Lembre-se\" da prova.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Substitua os valores",
+     "conta": "Fc = (10⁵ × (8 × 10³)²)/10⁵ = (8 × 10³)² = 64 × 10⁶ N",
+     "porque": "A massa e o raio têm o mesmo número, 10⁵, e se cancelam. No quadrado, 8² = 64 e (10³)² = 10⁶.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique F = m · v²/R",
-     "conta": "F = (10⁵ · 6,4 · 10⁷)/10⁵ → F = 6,4 · 10⁷ N",
-     "porque": "A massa (10⁵ kg) e o raio (10⁵ m) têm a mesma potência e se cancelam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque",
-     "conta": "F = 6,4 · 10⁷ N",
-     "porque": "É o valor da alternativa A.",
+     "faz": "Escreva com um algarismo antes da vírgula",
+     "conta": "Fc = 64 × 10⁶ = 6,4 × 10⁷ N",
+     "porque": "64 é 6,4 × 10, então o expoente sobe 1. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -505,14 +505,14 @@
     "B": "Não confere: com m = 10⁵ kg e v = 8 000 m/s, 6,4 × 10⁵ N exigiria R = 10⁷ m (10 000 km), e o cabo tem 100 km.",
     "C": "Não confere: 6,4 × 10³ N exigiria R = 10⁹ m, dez mil vezes o comprimento do cabo.",
     "D": "Não confere: com a velocidade em km/h sem converter, a conta dá 8,3 × 10⁸ N, não 8,3 × 10⁴; em m/s dá 6,4 × 10⁷ N.",
-    "E": "Não confere: com km/h sem converter dá 8,3 × 10⁸ N, e no SI dá 6,4 × 10⁷ N; 8,3 × 10⁶ não sai de nenhuma das duas."
+    "E": "Quem marca E usa 28 800 km/h sem converter, chega a 8,3 × 10⁸ e procura o 8,3 com expoente mais próximo. Em m/s, 28 800/3,6 = 8000, e a força é 6,4 × 10⁷ N."
    },
-   "armadilha": "Usar 28 800 km/h direto na fórmula: o 8,3 de D e E lembra 28,8², mas mesmo sem converter a conta dá 8,3 × 10⁸ N; no SI, 6,4 × 10⁷ N.",
+   "armadilha": "Usar 28 800 km/h sem converter: a conta começa com 8,3 e leva a E. Dividindo por 3,6, são 8000 m/s, e o número passa a ser 6,4.",
    "alerta": "",
    "essencial": {
     "pede": "A força centrípeta no cabo que prende a espaçonave ao asteroide.",
     "chave": "F = 10⁵ kg · (8 000 m/s)²/10⁵ m = 6,4 × 10⁷ N.",
-    "cuidado": "Converter t → kg, km/h → m/s (÷ 3,6) e km → m antes da conta."
+    "cuidado": "Passar t para kg, km/h para m/s (dividindo por 3,6) e km para m antes da conta."
    }
   },
   "caminhos": [
@@ -523,20 +523,28 @@
   ],
   "quadro": [
    {
-    "linha": "v = 28 800/3,6 = 8 000 m/s",
+    "linha": "m = 100 t = 100 000 kg = 10⁵ kg",
+    "nota": "massa"
+   },
+   {
+    "linha": "R = 100 km = 100 000 m = 10⁵ m",
+    "nota": "raio é o cabo"
+   },
+   {
+    "linha": "v = 28 800/3,6 = 8000 m/s = 8 × 10³ m/s",
     "nota": "km/h para m/s"
    },
    {
-    "linha": "F = (10⁵ · (8 · 10³)²)/10⁵",
-    "nota": "m em kg, R em m"
+    "linha": "Fc = m × ac = (m × v²)/R",
+    "nota": "força centrípeta"
    },
    {
-    "linha": "F = (8 · 10³)²",
-    "nota": "10⁵ cancela com 10⁵"
+    "linha": "Fc = (10⁵ × (8 × 10³)²)/10⁵ = (8 × 10³)² = 64 × 10⁶ N",
+    "nota": "10⁵ se cancela"
    },
    {
-    "linha": "F = 6,4 · 10⁷ N",
-    "nota": "alternativa A"
+    "linha": "Fc = 64 × 10⁶ = 6,4 × 10⁷ N",
+    "nota": "notação científica"
    }
   ],
   "visual": null,
@@ -551,6 +559,7 @@
    "lote": "fis-0073"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]

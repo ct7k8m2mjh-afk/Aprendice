@@ -167,39 +167,57 @@
    "pista": "Ponha A na origem e ache as posições horizontais de B e C e a altura de BC usando o triângulo 3-4-5.",
    "passos": [
     {
-     "faz": "Monte as coordenadas",
-     "conta": "altura = (3 × 4)/5 = 2,4 m | B: x = −√(3² − 2,4²) = −1,8 m | C: x = +√(4² − 2,4²) = +3,2 m",
-     "porque": "O triângulo é retângulo em A (3² + 4² = 5²), e a altura relativa à hipotenusa é o produto dos catetos dividido por ela.",
+     "faz": "Ache a altura do triângulo",
+     "conta": "h = (AB × AC)/BC = (3 × 4)/5 = 2,4 m",
+     "porque": "Os lados 3, 4 e 5 formam um triângulo com ângulo reto em A. A área é a mesma pelos dois caminhos: (AB × AC)/2 = (BC × h)/2. Daí sai h. Na figura, B e C ficam no alto, os dois à altura h acima do pino A.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os torques dos pesos em A",
-     "conta": "3μ × (−0,9) + 4μ × 1,6 + 5μ × 0,7 = −2,7μ + 6,4μ + 3,5μ = 7,2μ (× g, em N·m)",
-     "porque": "Cada barra pesa μ × comprimento × g, aplicado no meio: AB em −0,9 m, AC em 1,6 m, BC em (−1,8 + 3,2)/2 = 0,7 m. O total positivo, à direita, gira no sentido horário.",
+     "faz": "Ache B e C na horizontal",
+     "conta": "B: √(3² − 2,4²) = 1,8 m à esquerda de A | C: √(4² − 2,4²) = 3,2 m à direita de A",
+     "porque": "É Pitágoras: cada barra inclinada é o maior lado de um triângulo com um lado na vertical, a altura 2,4 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale ao torque da força horizontal",
-     "conta": "F × 2,4 = 7,2μg → F = 7,2μg/2,4 = 3μg",
-     "porque": "A força horizontal aplicada em B ou C tem braço igual à altura, 2,4 m.",
+     "faz": "Ache o meio de cada barra",
+     "conta": "AB: 1,8/2 = 0,9 m à esquerda | AC: 3,2/2 = 1,6 m à direita | BC: (3,2 − 1,8)/2 = 0,7 m à direita",
+     "porque": "O peso de uma barra uniforme age no meio dela. As distâncias são medidas na horizontal, a partir de A.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva o peso de cada barra",
+     "conta": "AB: 3 × µ × g | AC: 4 × µ × g | BC: 5 × µ × g",
+     "porque": "µ é a massa de cada metro de barra. A massa é µ vezes o comprimento, e o peso é a massa vezes g.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Some os torques dos pesos",
+     "conta": "4µg × 1,6 + 5µg × 0,7 − 3µg × 0,9 = 6,4µg + 3,5µg − 2,7µg = 7,2µg",
+     "porque": "Torque é o efeito de giro: força vezes a distância ao pino A. Os pesos à direita giram no sentido horário; o de AB, à esquerda, no contrário, e por isso é subtraído. Sobra giro horário.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale ao torque da força",
+     "conta": "F × h = 7,2µg → F = 7,2µg/2,4 = 3µg",
+     "porque": "B e C estão à mesma altura, então uma força horizontal em qualquer um deles tem distância h = 2,4 m até A.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o sentido",
-     "conta": "no topo, força para a esquerda (←) → giro anti-horário",
-     "porque": "Os pesos giram para a direita (horário); uma força horizontal no alto do triângulo apontando para a esquerda gira no sentido oposto. A única alternativa com 3μg e ← é a B.",
+     "conta": "força no alto, para a esquerda (←): giro anti-horário",
+     "porque": "Na figura, o pino A está embaixo e B e C, no alto. Os pesos tombam o triângulo para a direita (giro horário). Para impedir, a força leva o alto para a esquerda. Com 3µg e sentido ←, só existe a alternativa B, com a força aplicada em B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — módulo 3μg, aplicada em B, para a esquerda.",
    "checagem": "Confira pelo centro de massa: a massa total é 12μ, e a posição horizontal do centro de massa é 7,2μ/12μ = 0,6 m à direita de A. Peso total 12μg com braço 0,6 m dá 7,2μg, igual a 3μg × 2,4 m.",
    "erradas": {
-    "A": "Não confere: para a direita, a força somaria seu giro ao dos pesos (ambos horários), e 6μg × 2,4 = 14,4μg é o dobro do torque dos pesos.",
-    "C": "Módulo certo, sentido trocado: para a direita, a força gira no mesmo sentido horário dos pesos e o triângulo tomba.",
-    "D": "Módulo certo, sentido trocado: em C a força tem o mesmo braço de 2,4 m, mas para a direita gira no mesmo sentido dos pesos.",
-    "E": "Não confere: o sentido está certo, mas 6μg × 2,4 = 14,4μg é o dobro dos 7,2μg dos pesos; o triângulo giraria para a esquerda."
+    "A": "Quem marca A esquece de dividir por 2 para achar o meio de cada barra (usa 1,8, 3,2 e 1,4 m): o torque dobra, 14,4µg, e F = 6µg. E ainda erra o sentido: para a direita, a força gira igual aos pesos.",
+    "C": "Quem marca C acha o módulo certo, 3µg, mas aponta a força para o lado em que há mais peso. Para a direita, no alto, ela gira no sentido horário, igual aos pesos, e o triângulo tomba.",
+    "D": "Quem marca D acha 3µg e percebe que em C a distância até A é a mesma, 2,4 m, mas erra o sentido. Para a direita, a força ajuda os pesos a tombar o triângulo.",
+    "E": "Quem marca E acerta o sentido, mas esquece de dividir por 2 para achar o meio de cada barra (usa 1,8, 3,2 e 1,4 m): o torque dobra, 14,4µg, e F = 14,4µg/2,4 = 6µg."
    },
-   "armadilha": "Errar o sentido: os pesos ficam mais à direita do pino, e a força no alto tem de puxar para a esquerda.",
+   "armadilha": "Acertar 3µg e apontar a força para a direita leva às letras C ou D. Os pesos já giram no sentido horário; a força tem de puxar para a esquerda.",
    "alerta": "",
    "essencial": {
     "pede": "o módulo, o ponto de aplicação e o sentido da força horizontal que equilibra o triângulo apoiado em A",
@@ -215,24 +233,32 @@
   ],
   "quadro": [
    {
-    "linha": "h = 3 · 4/5 = 2,4",
-    "nota": "altura de BC"
+    "linha": "h = (AB × AC)/BC = (3 × 4)/5 = 2,4 m",
+    "nota": "altura de B e de C"
    },
    {
-    "linha": "xB = −1,8 | xC = 3,2",
-    "nota": "posições"
+    "linha": "B: √(3² − 2,4²) = 1,8 m à esquerda de A | C: √(4² − 2,4²) = 3,2 m à direita de A",
+    "nota": "por Pitágoras"
    },
    {
-    "linha": "3μ · (−0,9) + 4μ · 1,6 + 5μ · 0,7 = 7,2μ",
-    "nota": "torque dos pesos dividido por g"
+    "linha": "AB: 1,8/2 = 0,9 m à esquerda | AC: 3,2/2 = 1,6 m à direita | BC: (3,2 − 1,8)/2 = 0,7 m à direita",
+    "nota": "onde age cada peso"
    },
    {
-    "linha": "F · 2,4 = 7,2μg",
-    "nota": "torques iguais"
+    "linha": "AB: 3 × µ × g | AC: 4 × µ × g | BC: 5 × µ × g",
+    "nota": "µ × comprimento × g"
    },
    {
-    "linha": "F = 3μg, ←",
-    "nota": "módulo e sentido"
+    "linha": "4µg × 1,6 + 5µg × 0,7 − 3µg × 0,9 = 6,4µg + 3,5µg − 2,7µg = 7,2µg",
+    "nota": "giro horário"
+   },
+   {
+    "linha": "F × h = 7,2µg → F = 7,2µg/2,4 = 3µg",
+    "nota": "módulo da força"
+   },
+   {
+    "linha": "força no alto, para a esquerda (←): giro anti-horário",
+    "nota": "contra os pesos"
    }
   ],
   "visual": null,
@@ -245,7 +271,12 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0050"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Paf65533f": {
   "n": "29",
@@ -1058,45 +1089,51 @@
    "pista": "Marque onde age o peso da barra e meça os dois braços a partir do apoio.",
    "passos": [
     {
-     "faz": "Meça os braços em relação ao apoio",
-     "conta": "gelo: 0,2C | centro da barra: 0,5C − 0,2C = 0,3C",
-     "porque": "O apoio está a 0,2C da ponta do gelo; o peso da barra uniforme age no ponto médio, a 0,5C da ponta.",
+     "faz": "Meça as distâncias até o apoio",
+     "conta": "gelo: 0,2C | meio da barra: 0,5C − 0,2C = 0,3C",
+     "porque": "Da figura: o apoio está a 0,2C da ponta do gelo. O peso de uma barra uniforme age no meio dela, a 0,5C da ponta.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache a massa de gelo que equilibra a barra",
-     "conta": "M·g·0,2C = m·g·0,3C → M = 1,5m",
-     "porque": "No instante em que a barra começa a girar, os dois momentos se igualam; g e C cancelam.",
+     "faz": "Iguale os momentos no início do giro",
+     "conta": "M × g × 0,2C = m × g × 0,3C → M × 0,2 = m × 0,3",
+     "porque": "Momento é o efeito de giro: força vezes distância ao apoio. A força é o peso, massa × g. M é o gelo que resta. A barra começa a girar quando o gelo deixa de vencê-la: aí os momentos são iguais. g e C cancelam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule quanto gelo derreteu",
-     "conta": "4m − 1,5m → 2,5m",
-     "porque": "Começa com 4m, que dá momento 0,8mC, maior que 0,3mC: por isso a ponta do gelo está no chão até derreter o suficiente.",
+     "faz": "Ache o gelo que resta",
+     "conta": "M = 0,3m/0,2 → M = 1,5m",
+     "porque": "O 0,2 que multiplica M passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale a energia do resistor ao calor de fusão",
-     "conta": "R·i²·t = 2,5m·Lf → t = (5m·Lf)/(2R·i²)",
-     "porque": "Todo o calor do resistor vai para fundir o gelo; 2,5 = 5/2.",
+     "faz": "Calcule o gelo derretido",
+     "conta": "4m − 1,5m = 2,5m",
+     "porque": "O enunciado diz que o gelo começa com 4m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "t = (5m·Lf)/(2R·i²) → alternativa C",
-     "porque": "É a expressão da letra C.",
+     "faz": "Iguale as energias",
+     "conta": "R × i² × t = 2,5m × Lf",
+     "porque": "Resistor de resistência R com corrente i solta energia R × i² por segundo; em t segundos, R × i² × t. Fundir gelo gasta massa × Lf (calor latente: energia por quilo derretido). Todo o calor vai para o gelo (enunciado).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole t",
+     "conta": "t = (2,5m × Lf)/(R × i²) → t = (5m × Lf)/(2R × i²)",
+     "porque": "R × i² passa dividindo. Multiplicando em cima e embaixo por 2, o 2,5 vira 5 e aparece o 2 embaixo. Alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — t = 5mLf/(2Ri²)",
    "checagem": "Substitua: com M = 1,5m o gelo dá 1,5m × 0,2C = 0,3mC, igual ao da barra, m × 0,3C. Pela unidade: m·Lf é energia (J) e R·i² é potência (W); J ÷ W = s.",
    "erradas": {
-    "A": "Não confere: derreteria só 0,5m; sobrariam 3,5m, com momento 0,7mC, ainda maior que 0,3mC da barra.",
-    "B": "Não confere: derreteria 3m; sobraria m, com momento 0,2mC, menor que 0,3mC: a barra já teria girado antes.",
-    "D": "Não confere: 5,5m de gelo derretido é mais que os 4m iniciais.",
-    "E": "Não confere: derreteria 2m; sobrariam 2m, com momento 0,4mC, ainda maior que 0,3mC."
+    "A": "Sai de somar em vez de subtrair a distância da barra: 0,5C + 0,2C = 0,7C. Aí M = 3,5m e derreteria só 0,5m. Do apoio ao meio da barra são 0,5C − 0,2C = 0,3C.",
+    "B": "Sai de achar que a gangorra vira quando o gelo tem a mesma massa da barra: 4m − m = 3m. As distâncias são diferentes (0,2C e 0,3C); o que se iguala é massa vezes distância.",
+    "D": "Sai de somar as massas em vez de subtrair: 4m + 1,5m = 5,5m. Não pode derreter mais gelo do que os 4m iniciais; o derretido é 4m − 1,5m = 2,5m.",
+    "E": "Sai de pôr o peso da barra no meio do pedaço direito, a 0,8C/2 = 0,4C do apoio. Aí M = 2m e derreteriam 2m. O peso age no meio da barra inteira, a 0,3C."
    },
-   "armadilha": "Pôr o peso da barra na ponta ou medir o braço a partir da ponta do gelo; o braço certo é 0,3C, do apoio até o meio da barra.",
+   "armadilha": "Pôr o peso da barra no meio do pedaço maior (0,4C) leva à letra E. Ele age no meio da barra inteira, a 0,3C do apoio.",
    "alerta": "O enunciado não diz a temperatura inicial do gelo; como as alternativas só têm Lf, a resolução considera o gelo já a 0 °C, e todo o calor vai para a fusão.",
    "essencial": {
     "pede": "O instante em que a gangorra começa a girar enquanto o gelo derrete.",
@@ -1112,24 +1149,28 @@
   ],
   "quadro": [
    {
-    "linha": "M·0,2C = m·0,3C",
-    "nota": "momentos iguais no início do giro"
+    "linha": "gelo: 0,2C | meio da barra: 0,5C − 0,2C = 0,3C",
+    "nota": "da figura"
    },
    {
-    "linha": "M = 1,5m",
-    "nota": "0,2C passa dividindo"
+    "linha": "M × g × 0,2C = m × g × 0,3C → M × 0,2 = m × 0,3",
+    "nota": "g e C cancelam"
    },
    {
-    "linha": "derretido = 4m − 1,5m = 2,5m",
-    "nota": "o que falta derreter"
+    "linha": "M = 0,3m/0,2 → M = 1,5m",
+    "nota": "o 0,2 passa dividindo"
    },
    {
-    "linha": "R·i²·t = 2,5m·Lf",
-    "nota": "energia do resistor = calor de fusão"
+    "linha": "4m − 1,5m = 2,5m",
+    "nota": "inicial − restante"
    },
    {
-    "linha": "t = (5m·Lf)/(2R·i²)",
-    "nota": "R·i² passa dividindo"
+    "linha": "R × i² × t = 2,5m × Lf",
+    "nota": "calor do resistor = calor da fusão"
+   },
+   {
+    "linha": "t = (2,5m × Lf)/(R × i²) → t = (5m × Lf)/(2R × i²)",
+    "nota": "2,5 = 5/2"
    }
   ],
   "visual": null,
@@ -1142,7 +1183,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf8042133": {
   "n": "22",

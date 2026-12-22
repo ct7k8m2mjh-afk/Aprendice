@@ -272,38 +272,44 @@
    "passos": [
     {
      "faz": "Escreva a 1ª pesagem",
-     "conta": "M × x = m₁ × y → M = m₁ × y/x",
-     "porque": "M está no prato da esquerda (braço x) e m₁ no da direita (braço y).",
+     "conta": "M × x = m₁ × y",
+     "porque": "Torque é o efeito de giro: peso vezes a distância ao apoio (braço). Com a balança parada, é igual dos dois lados; a gravidade cancela e ficam as massas. Na figura, M está no braço x e m₁, no braço y.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a 2ª pesagem",
-     "conta": "m₂ × x = M × y → M = m₂ × x/y",
-     "porque": "Agora M está à direita (braço y) e m₂ à esquerda (braço x).",
+     "conta": "M × y = m₂ × x",
+     "porque": "Os braços não mudam; as massas trocam de prato. Agora M está no braço y e m₂, no braço x.",
      "tipo": "localizar"
     },
     {
-     "faz": "Multiplique as duas expressões de M",
-     "conta": "M × M = (m₁ × y/x) × (m₂ × x/y) → M² = m₁ × m₂",
-     "porque": "As razões y/x e x/y se cancelam: o golpe do feirante some da conta.",
+     "faz": "Multiplique as duas equações",
+     "conta": "(M × x) × (M × y) = (m₁ × y) × (m₂ × x)",
+     "porque": "x e y não são conhecidos. Multiplicando lado com lado, x e y aparecem dos dois lados e podem ser cancelados.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Cancele os braços",
+     "conta": "M² = m₁ × m₂",
+     "porque": "x × y sai dos dois lados: o truque do feirante some da conta.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz",
      "conta": "M = √(m₁ × m₂)",
-     "porque": "É a média geométrica das duas leituras, alternativa E.",
+     "porque": "A raiz desfaz o quadrado. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa E — M = √(m₁ · m₂).",
+   "resposta": "Alternativa E — M = √(m₁ × m₂).",
    "checagem": "Teste com números: braços x = 1 e y = 2 e M = 1 kg. A 1ª pesagem dá m₁ = M × x/y = 0,5 kg; a 2ª dá m₂ = M × y/x = 2 kg. √(0,5 × 2) = 1 kg, a massa certa. A média (0,5 + 2)/2 = 1,25 kg erraria.",
    "erradas": {
     "A": "A média aritmética só acerta se x = y. Com x = 1, y = 2 e M = 1 kg: m₁ = 0,5 e m₂ = 2, e (0,5 + 2)/2 = 1,25 kg, não 1 kg.",
-    "B": "Não confere nem na unidade: √(m₁ + m₂) tem unidade de raiz de massa. No teste x = 1, y = 2, M = 1 kg, dá √2,5 ≈ 1,58.",
-    "C": "Não confere: se a balança fosse honesta (m₁ = m₂ = M), daria √2 × M. No teste com M = 1 kg, dá √4,25 ≈ 2,06.",
-    "D": "Quem marca D tira a raiz da média dos quadrados das duas leituras (média quadrática). Ela dá M quando a balança é honesta, mas no teste x = 1, y = 2 e M = 1 kg dá cerca de 1,46 kg. Faltou montar o equilíbrio das duas pesagens: M·x = m₁·y e M·y = m₂·x. Multiplicando as duas, M² = m₁·m₂, então M = √(m₁·m₂)."
+    "B": "Quem marca B lembra que há uma raiz, mas soma as leituras em vez de multiplicar. Teste com x = 1, y = 2 e M = 1 kg: m₁ = 0,5 e m₂ = 2, e √(0,5 + 2) ≈ 1,58, não 1.",
+    "C": "Quem marca C usa a forma de Pitágoras, que não tem relação com a balança. Se ela fosse honesta, m₁ = m₂ = M, e a conta daria √2 × M, mais que a massa certa.",
+    "D": "Quem marca D faz uma média com quadrados, que acerta só na balança honesta. Com x = 1, y = 2 e M = 1 kg, m₁ = 0,5 e m₂ = 2, e ela dá cerca de 1,46 kg. O que cancela os braços é multiplicar as pesagens."
    },
-   "armadilha": "Achar que a média aritmética das duas leituras corrige o golpe: ela só funciona com braços iguais.",
+   "armadilha": "Fazer a média comum das duas leituras leva à letra A. Ela só acerta com braços iguais; aqui as pesagens se multiplicam.",
    "alerta": "",
    "essencial": {
     "pede": "A massa verdadeira pela dupla pesagem numa balança de braços desiguais.",
@@ -320,23 +326,23 @@
   "quadro": [
    {
     "linha": "M × x = m₁ × y",
-    "nota": "1ª pesagem"
+    "nota": "M à esquerda"
    },
    {
-    "linha": "m₂ × x = M × y",
-    "nota": "2ª pesagem"
+    "linha": "M × y = m₂ × x",
+    "nota": "M à direita"
    },
    {
-    "linha": "M = m₁ × y/x ; M = m₂ × x/y",
-    "nota": "isola M nas duas"
+    "linha": "(M × x) × (M × y) = (m₁ × y) × (m₂ × x)",
+    "nota": "lado com lado"
    },
    {
     "linha": "M² = m₁ × m₂",
-    "nota": "multiplica: x e y cancelam"
+    "nota": "x e y cancelam"
    },
    {
     "linha": "M = √(m₁ × m₂)",
-    "nota": "raiz"
+    "nota": "massa verdadeira"
    }
   ],
   "visual": null,
@@ -349,7 +355,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pe9706408": {
   "n": "39",

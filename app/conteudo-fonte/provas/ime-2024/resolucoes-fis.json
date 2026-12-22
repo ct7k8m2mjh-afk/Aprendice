@@ -707,45 +707,51 @@
    "pista": "Escolha o ponto de giro que elimina as reações que você não quer calcular.",
    "passos": [
     {
-     "faz": "Calcule a força elétrica e o resultado em C",
-     "conta": "F = 5 × 4,6 = 23 N (para cima) | peso = 0,3 × 10 = 3 N → 23 − 3 = 20 N para cima",
-     "porque": "Carga negativa sofre força contrária ao campo; em C sobra 20 N para cima.",
+     "faz": "Calcule a força elétrica em C",
+     "conta": "F = |Q| × E → F = 5 × 4,6 → F = 23 N",
+     "porque": "A força elétrica é a carga vezes o campo (|Q| é a carga sem o sinal). O campo aponta para baixo, mas a carga é negativa: a força vai no sentido contrário, para cima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o peso da barra BC e onde age",
-     "conta": "P = 2,5 × 10 = 25 N, no meio de BC: braço 2 m",
-     "porque": "Barra uniforme: o peso age no ponto médio, a 2 m de B.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Some os momentos em relação a B",
-     "conta": "Ax × 3 = 20 × 4 − 25 × 2 → Ax × 3 = 30",
-     "porque": "Ax é horizontal e está a 3 m acima de B; as forças verticais em C e no meio de BC têm braços de 4 m e 2 m, com sentidos opostos.",
+     "faz": "Ache a força que sobra em C",
+     "conta": "F_C = F − M × g → F_C = 23 − 0,3 × 10 → F_C = 20 N",
+     "porque": "O peso da partícula, M × g, puxa 3 N para baixo (M = 0,3 kg e g = 10 m/s²). Sobram 20 N para cima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole a reação em A",
-     "conta": "Ax = 30/3 → Ax = 10 N",
-     "porque": "Como A só reage na direção x, o módulo da reação é o próprio Ax.",
+     "faz": "Ache o peso da barra BC",
+     "conta": "P = m × g → P = 2,5 × 10 → P = 25 N",
+     "porque": "Aqui m é a massa da barra, 2,5 kg. Como a barra é uniforme, o peso age no meio dela, a 4/2 = 2 m de B.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "|A| = 10 N → alternativa A",
-     "porque": "10 N é a alternativa A.",
+     "faz": "Iguale os momentos em B",
+     "conta": "R_A × 3 + P × 2 = F_C × 4",
+     "porque": "Momento é o efeito de giro: força vezes distância do ponto de giro à linha da força. Em B, as reações de B não giram nada. F_C gira a estrutura para cima; contra ela giram P e a reação R_A, horizontal, 3 m acima de B.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Substitua as forças",
+     "conta": "R_A × 3 + 25 × 2 = 20 × 4 → R_A × 3 = 80 − 50 → R_A × 3 = 30",
+     "porque": "O 50 passa subtraindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole a reação",
+     "conta": "R_A = 30/3 → R_A = 10 N",
+     "porque": "O 3 que multiplica passa dividindo. A só reage na horizontal, então a reação inteira é 10 N: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 10 N",
    "checagem": "Pelas forças: B tem Bx = 10 N (equilibra A na horizontal) e By = 25 − 20 = 5 N para cima. Momento em relação a A: Bx × 3 = 30; forças verticais: 20 × 4 − 25 × 2 = 30, e By em B (sob A) não tem braço. Fecha.",
    "erradas": {
-    "B": "Não confere: 17 N daria momento 17 × 3 = 51 N·m em B, e as cargas verticais dão 20 × 4 − 25 × 2 = 30 N·m.",
-    "C": "Não confere: 19 × 3 = 57 N·m, diferente dos 30 N·m das cargas verticais.",
-    "D": "Não confere: 21 × 3 = 63 N·m, diferente dos 30 N·m das cargas verticais.",
-    "E": "Sai de tomar a força elétrica pela reação: |Q|·E = 5 × 4,6 = 23 N é a força na partícula, não a reação em A."
+    "B": "Sai de contar só o peso da barra: (25 × 2)/3 ≈ 17 N. Falta a partícula em C, onde sobram 20 N para cima, a 4 m de B.",
+    "C": "Sai de esquecer a força elétrica e juntar os dois pesos no meio da barra: (28 × 2)/3 ≈ 19 N. A partícula está em C, a 4 m de B, e recebe 23 N para cima.",
+    "D": "Sai de esquecer a força elétrica: (25 × 2 + 3 × 4)/3 ≈ 21 N. A carga está num campo elétrico e recebe 23 N para cima, que mudam o resultado.",
+    "E": "Sai de parar na força elétrica: 5 × 4,6 = 23 N. Ela age na partícula, em C. A reação em A vem do equilíbrio dos giros em torno de B."
    },
-   "armadilha": "Pôr a força elétrica para baixo, junto com o campo; com Q negativa ela aponta para cima.",
+   "armadilha": "Esquecer a força elétrica e ficar só com os pesos leva a cerca de 21 N, letra D. A carga negativa recebe 23 N para cima, contra o campo.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo da reação horizontal no apoio A da estrutura triangular.",
@@ -761,19 +767,27 @@
   ],
   "quadro": [
    {
-    "linha": "F = |Q|·E = 5 × 4,6 = 23 N ↑",
-    "nota": "carga negativa: contra o campo"
+    "linha": "F = |Q| × E → F = 5 × 4,6 → F = 23 N",
+    "nota": "para cima: carga negativa"
    },
    {
-    "linha": "em C: 23 − 3 = 20 N ↑",
-    "nota": "descontar o peso da partícula"
+    "linha": "F_C = F − M × g → F_C = 23 − 0,3 × 10 → F_C = 20 N",
+    "nota": "desconta o peso da partícula"
    },
    {
-    "linha": "Ax × 3 = 20 × 4 − 25 × 2",
-    "nota": "momentos em relação a B"
+    "linha": "P = m × g → P = 2,5 × 10 → P = 25 N",
+    "nota": "age a 2 m de B"
    },
    {
-    "linha": "Ax × 3 = 30 → Ax = 10 N",
+    "linha": "R_A × 3 + P × 2 = F_C × 4",
+    "nota": "giro em torno de B"
+   },
+   {
+    "linha": "R_A × 3 + 25 × 2 = 20 × 4 → R_A × 3 = 80 − 50 → R_A × 3 = 30",
+    "nota": "o 50 passa subtraindo"
+   },
+   {
+    "linha": "R_A = 30/3 → R_A = 10 N",
     "nota": "o 3 passa dividindo"
    }
   ],
@@ -805,7 +819,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0727817f": {
   "n": "17",
