@@ -1755,24 +1755,40 @@ def marcas_de_resposta(pdf, glifo):
 
 
 def realinha(im, clip, marcas, escala):
-    """Move a letra e o texto da alternativa marcada para o mesmo alinhamento das outras (mesmos pixels)."""
+    """Move a letra e o texto da alternativa marcada para o mesmo alinhamento das outras (mesmos pontos). Anda só a tinta da
+    própria linha: a perna do "p", do "g" ou do "ç" da linha de cima, que entra na faixa, fica onde está (22/12/2026: em 7
+    questões da UFPR ela saía cortada, porque a faixa inteira era apagada)."""
+    import numpy as np
+    from scipy import ndimage
+    orig = np.asarray(im.convert('RGB'))
+    sai = orig.copy()
     for y0, y1, xl, xc, al, ac in marcas:
         if y1 < clip.y0 or y0 > clip.y1:
             continue
         top = max(0, round((y0 - clip.y0) * escala) - 1)
         bot = min(im.height, round((y1 - clip.y0) * escala) + 1)
         px = lambda x: round((x - clip.x0) * escala)
-        pecas = []
-        if xc is not None and ac is not None:
-            pecas.append((px(xl) - 2, px(xc) - 2, px(al) - 2))           # "D)"
-            pecas.append((px(xc) - 2, im.width, px(ac) - 2))              # texto da alternativa
-        else:
-            pecas.append((px(xl) - 2, im.width, px(al) - 2))
-        cortes = [(im.crop((a, top, b, bot)), destino) for a, b, destino in pecas if b > a > 0]
-        im.paste((255, 255, 255), (min(px(al), px(xl)) - 3, top, im.width, bot))
-        for faixa, destino in cortes:
-            im.paste(faixa, (max(0, destino), top))
-    return im
+        folga = bot - top
+        e0, e1 = max(0, top - folga), min(im.height, bot + folga)
+        lab, n = ndimage.label(orig[e0:e1].min(2) < 252, structure=np.ones((3, 3)))
+        andam = []
+        for i, (sy, sx) in enumerate(ndimage.find_objects(lab), 1):
+            c = e0 + (sy.start + sy.stop) / 2
+            if not (top <= c < bot) or sx.stop <= px(xl) - 2:
+                continue                                  # tinta de outra linha, ou à esquerda da letra
+            if xc is not None and ac is not None and (sx.start + sx.stop) / 2 >= px(xc) - 2:
+                dx = px(ac) - px(xc)                       # texto da alternativa
+            else:
+                dx = px(al) - px(xl)                       # "D)"
+            ys, xs = np.nonzero(lab[sy, sx] == i)
+            andam.append((ys + e0 + sy.start, xs + sx.start, dx))
+        for ys, xs, _ in andam:                            # primeiro apaga tudo o que vai andar, depois põe no lugar novo
+            sai[ys, xs] = 255
+        for ys, xs, dx in andam:
+            nx = xs + dx
+            ok = (nx >= 0) & (nx < im.width)
+            sai[ys[ok], nx[ok]] = np.minimum(sai[ys[ok], nx[ok]], orig[ys[ok], xs[ok]])
+    return Image.fromarray(sai)
 
 
 def redige(pdf, glifo):
