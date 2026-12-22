@@ -5,7 +5,7 @@ import { creditoProva } from '../logica/creditoProva';
 import { rotuloNumero, useNumeroDaProva } from '../logica/numeroProva';
 import { origemDoLink } from '../logica/origemLink';
 import { blocosDoParagrafo, juntaQuebrasDoPdf, perdeDestaque } from '../logica/transcricao';
-import { textoDoPrint } from '../logica/textoDoPrint';
+import { textoDoPrint, textoIncompleto } from '../logica/textoDoPrint';
 import { materiaDoCodigo } from '../logica/fracao';
 import { urlPrint } from '../dados/conteudo';
 import { Icone } from './Icone';
@@ -252,6 +252,8 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
   // o número da questão dentro do print (e no texto dele) só aparece no simulado da prova inteira (dono, 07/12/2026)
   const comNumero = useNumeroDaProva();
   const alt = useMemo(() => textoAlternativo(q, comNumero), [q, comNumero]);
+  // o texto do PDF que perdeu fração ou símbolo não é oferecido: o print está completo (varredura de 22/12/2026)
+  const temTexto = useMemo(() => !textoIncompleto(q.enun, materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub)), [q]);
   const npTela = comNumero ? undefined : q.np;
   // a linha da fonte embaixo do texto (sem print à vista); com o print, ela fica no pé dele
   const linhaTexto = !semFonte && !fonteEmBaixo && !aprendice ? <LinhaFonte q={q} /> : null;
@@ -293,10 +295,10 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
       {src && q.transcricao && original && (
         <button className="q-ver-txt" onClick={() => setOriginal(false)}><Icone nome="arquivo" tam={15} /> {soNoPrint ? 'Ver em texto (os sublinhados aparecem apenas na imagem da prova)' : 'Voltar para o texto'}</button>
       )}
-      {src && !q.transcricao && (
+      {src && !q.transcricao && temTexto && (
         <button className="q-ver-txt" onClick={() => setTxt(!txt)} aria-expanded={txt}><Icone nome="arquivo" tam={15} /> {txt ? 'Esconder texto' : 'Ver em texto'}</button>
       )}
-      {src && txt && !q.transcricao && <div className="q-texto" style={{ whiteSpace: 'pre-line' }}>{alt}</div>}
+      {src && txt && !q.transcricao && temTexto && <div className="q-texto" style={{ whiteSpace: 'pre-line' }}>{alt}</div>}
       {lupa && src && <Lupa src={src} alt={alt} aoFechar={() => setLupa(false)} np={npTela} />}
     </div>
   );
