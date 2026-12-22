@@ -629,6 +629,26 @@ export function divideResumo(itens: number[], o: { cabeE: number; cabeD: number;
   return { corte: melhor.corte, cabe: melhor.sobra === 0 };
 }
 
+/**
+ * Fichário: quantos itens de uma lista (os pontos do tópico, as paradas da Folha de véspera) ficam na folha esquerda; o
+ * resto continua na direita. `alt` = altura de cada item, em pautas; `livreE` e `livreD` = pautas livres em cada folha.
+ * `cheia`: a esquerda recebe o máximo que cabe (a direita tem a figura); senão, metade e o resto. Só vale divisão em que
+ * as duas folhas cabem; se nenhuma couber, a esquerda fica cheia e a direita leva o que sobra (a folha rola por dentro).
+ */
+export function divideItens(alt: number[], livreE: number, livreD: number, cheia = false): number {
+  const n = alt.length, soma = (a: number, b: number) => alt.slice(a, b).reduce((x, y) => x + y, 0);
+  const cabem: number[] = [];
+  for (let c = 0; c <= n; c++) if (soma(0, c) <= livreE && soma(c, n) <= livreD) cabem.push(c);
+  if (cabem.length) {
+    if (cheia) return cabem[cabem.length - 1];
+    const meio = Math.ceil(n / 2);
+    return cabem.reduce((m, c) => (Math.abs(c - meio) < Math.abs(m - meio) || (Math.abs(c - meio) === Math.abs(m - meio) && c > m) ? c : m));
+  }
+  let c = n;
+  while (c > 0 && soma(0, c) > livreE) c--;
+  return c;
+}
+
 /** O progresso de um capítulo como a tela usa: só as paradas que existem na lição, e o Confira do tamanho certo. */
 export interface VistaLicao {
   est: Record<string, EstadoParada>; parei: string | null; quiz: (number | null)[];

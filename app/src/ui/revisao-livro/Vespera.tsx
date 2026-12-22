@@ -1,74 +1,79 @@
+import { useLayoutEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { rotaLivro, trechosMarcados, type BlocoLicao } from '../../logica/revisaoLivro';
-import { Bandeira, k, PaginaDupla, useGanchos, useLivro } from './comum';
-import { TextoLicao } from './TextoLicao';
+import { chaveFicha, divideItens, textoPuro, trechosMarcados, type BlocoLicao, type RefTopico } from '../../logica/revisaoLivro';
+import { useGanchos, useLivro } from './comum';
+import { PA, todos, um } from './fichario/folga';
+import { Cab, Fichario, L, useMedidas, V1, type Aba } from './fichario/pecas';
+import { Html, htmlLicao, htmlMao } from './fichario/texto';
 
 /**
- * FOLHA DE VÉSPERA: o "Guarde" de cada parada em uma página dupla. O que o aluno marcou para voltar depois vem primeiro,
- * com marca-texto. À direita, quanto o conteúdo cai na prova e os capítulos de antes e de depois (abrem no livro).
+ * FOLHA DE VÉSPERA: o "Guarde" de cada parada nas duas folhas do fichário, para a última leitura antes da prova. A
+ * parada cuja ficha o aluno levou ("Levar para a véspera") mostra também a fórmula, à mão; o que ele marcou com
+ * marca-texto vem junto. No fim, os capítulos de antes e de depois (abrem no livro). Sem "Na prova" (R8).
  */
-export function Vespera({ n: nSpread, existe }: { n: number; existe: (id: string) => boolean }) {
-  const L = useLivro();
-  const { licao, vista } = L, B = licao.blocos;
-  const dep = 0;
-  const ordem = [...B.filter((b) => vista.est[b.id] === 'dep'), ...B.filter((b) => vista.est[b.id] !== 'dep')];
-  useGanchos({ avanca: () => false }, L.ganchos);
+export function Vespera() {
+  const Lv = useLivro();
+  const M = useMedidas();
+  const { licao, vista } = Lv, B = licao.blocos, N = B.length;
+  useGanchos({ avanca: () => false }, Lv.ganchos);
+
+  // 1.º desenho: todas as paradas na esquerda, só para medir; depois, a divisão medida (nenhuma parada fica cortada)
+  const marcasN = Object.values(vista.marcas).reduce((a, x) => a + x.length, 0);
+  const chave = [licao.id, M.w, M.h, M.vez, marcasN, [...Lv.ferr.vesp].join(',')].join('|');
+  const [div, setDiv] = useState({ chave: '', corte: N, junto: false });
+  const pronto = div.chave === chave, corte = pronto ? div.corte : N, junto = pronto && div.junto;
+  useLayoutEffect(() => {
+    if (pronto) return;
+    const raiz = document.querySelector<HTMLElement>('.lv .lv-fich');
+    const [e, d] = raiz ? todos('.folha', raiz) : [];
+    const lista = e && um('.vp-lista', e), rolaE = e && um('.rola', e), rolaD = d && um('.rola', d);
+    if (!lista || !rolaE || !rolaD) return;
+    const alt = todos('.vp-item', lista).map((li) => Math.round(li.getBoundingClientRect().height / PA));
+    const livreE = Math.floor((rolaE.clientHeight - 8 - (lista.getBoundingClientRect().top - rolaE.getBoundingClientRect().top)) / PA);
+    const livreD = Math.floor((rolaD.clientHeight - parseFloat(getComputedStyle(um('.cont', d)!).paddingTop) - 8) / PA) - 1;
+    // a pauta em branco entre as paradas só fica se todas couberem nas duas folhas com ela (janela baixa: ficam juntas)
+    const cabe = (a: number[]) => { const c = divideItens(a, livreE, livreD, true); return a.slice(c).reduce((x, y) => x + y, 0) <= livreD ? c : -1; };
+    const solto = cabe(alt), justo = alt.map((x) => x - 1);
+    setDiv(solto >= 0 ? { chave, corte: solto, junto: false } : { chave, corte: Math.max(0, cabe(justo)) || divideItens(justo, livreE, livreD, true), junto: true });
+  });
+
   const item = (b: BlocoLicao) => {
-    const i = B.indexOf(b), d = vista.est[b.id] === 'dep';
+    const i = B.indexOf(b), levada = Lv.ferr.vesp.has(chaveFicha(licao.id, b.id)), ms = trechosMarcados(vista, b);
     return (
-      <li key={b.id} className={k('vp-item', d && 'dep')}>
-        <span className="lv-vp-n" aria-hidden="true">{i + 1}</span>
+      <li key={b.id} className="lv-vp-item">
+        <L><span className="lv-t-ptn">{i + 1}</span></L>
         <div>
-          <div className="lv-vp-tit">
-            <button type="button" onClick={() => L.ir('s' + (i + 1))} aria-label={`${b.titulo}: abrir a parada ${i + 1}`}>{b.titulo}</button>
-            {d && <span className="lv-dep"><span className="lv-band"><Bandeira /></span>voltar depois</span>}
-          </div>
-          <p className="lv-vp-g"><span><TextoLicao t={b.guarde} fortes={b.guarde_forte} /></span></p>
-          {(() => {
-            // o que o aluno marcou com marca-texto nesta parada
-            const ms = trechosMarcados(vista, b);
-            return ms.length > 0 && (
-              <div className="lv-vp-m"><span className="lv-rot">Você marcou</span>{ms.map((x) => <q key={`${x.pi}:${x.s}`}><TextoLicao t={b.texto[x.pi]} recorte={[x.s, x.e]} /></q>)}</div>
-            );
-          })()}
+          <L c="sem-quebra"><button className="lv-vp-tit" type="button" onClick={() => Lv.ir('s' + (i + 1))} aria-label={`${textoPuro(b.titulo)}: abrir a parada ${i + 1}`}>{textoPuro(b.titulo)}</button></L>
+          {levada && b.formula && <Html tag="div" c="lv-l lv-vp-f" h={htmlMao(b.formula)} />}
+          <Html tag="p" c="lv-l" h={`<span class="lv-t-ant">${htmlLicao(b.guarde, { fortes: b.guarde_forte })}</span>`} />
+          {ms.map((x) => <Html key={`${x.pi}:${x.s}`} tag="p" c="lv-l lv-vp-m" h={`<span class="lv-t-vpm">${htmlLicao(b.texto[x.pi], { recorte: [x.s, x.e] })}</span>`} />)}
+          {!junto && <V1 />}
         </div>
       </li>
     );
   };
-  const outro = (x: { id: string; titulo: string }) => (existe(x.id)
-    ? <Link key={x.id} to={rotaLivro(licao.materia, x.id)}>{x.titulo}</Link>
-    : <span key={x.id}>{x.titulo}</span>);
-  const np = licao.na_prova;
-  return (
-    <PaginaDupla
-      esq={
-        <article className="lv-vp">
-          <header className="lv-vp-cab">
-            <h2>Folha de véspera</h2>
-            <p>{dep ? (dep === 1 ? 'A parada que você marcou para voltar depois vem primeiro, com marca-texto.' : `As ${dep} paradas que você marcou para voltar depois vêm primeiro, com marca-texto.`) : 'O que guardar de cada parada, em uma página.'}</p>
-          </header>
-          <ol className="lv-vp-lista">{ordem.slice(0, 6).map(item)}</ol>
-        </article>
-      }
-      dir={
-        <div className="lv-vp">
-          <ol className="lv-vp-lista">{ordem.slice(6).map(item)}</ol>
-          {np && (
-            <div className="lv-vp-bloco">
-              <div className="lv-vp-prova"><span className="lv-num">{np.total}</span><span className="lv-rt">Na prova</span><p>{np.texto}</p></div>
-              <ul className="lv-provas">{np.provas.map((p) => <li key={p}>{p}</li>)}</ul>
-            </div>
-          )}
-          {((licao.antes?.length || 0) > 0 || (licao.depois?.length || 0) > 0) && (
-            <div className="lv-vp-bloco lv-vp-duas">
-              <div><span className="lv-rt">Antes deste capítulo</span>{(licao.antes || []).map(outro)}</div>
-              <div><span className="lv-rt">Depois deste capítulo</span>{(licao.depois || []).map(outro)}</div>
-            </div>
-          )}
-        </div>
-      }
-      folioE={<><b>{2 * nSpread + 1}</b><span>{licao.capitulo}</span></>}
-      folioD={<><span>{licao.titulo}</span><b>{2 * nSpread + 2}</b></>}
-    />
+  const outro = (x: RefTopico) => { const r = Lv.rotaTopico(x.id); return <L c="item" key={x.id}>{r ? <Link to={r}>{x.titulo}</Link> : <span>{x.titulo}</span>}</L>; };
+  const esq = (
+    <>
+      <Cab materia={Lv.materia} cap={licao.capitulo} top={licao.titulo} baixa={M.baixa} />
+      <L c="tit"><span className="lv-t-h1">Folha de véspera</span></L>
+      <div className="lv-opc" data-pri={0}><L><span className="lv-t-sub">O que guardar de cada parada, para a última leitura antes da prova.</span></L></div>
+      <V1 />
+      <ol className="lv-vp-lista">{B.slice(0, corte).map(item)}</ol>
+      <div className="lv-enche" />
+    </>
   );
+  const dir = (
+    <>
+      {corte < N && <ol className="lv-vp-lista">{B.slice(corte).map(item)}</ol>}
+      {(licao.antes?.length || 0) > 0 && <div className="lv-opc" data-pri={1}><L><span className="lv-t-rot">Antes deste capítulo</span></L>{licao.antes!.map(outro)}<V1 /></div>}
+      {(licao.depois?.length || 0) > 0 && <div className="lv-opc" data-pri={2}><L><span className="lv-t-rot">Depois deste capítulo</span></L>{licao.depois!.map(outro)}</div>}
+      <div className="lv-enche" />
+    </>
+  );
+  const abas: Aba[] = Lv.spreads.map((sp, j) => ({
+    rot: sp.aba, dica: sp.bloco ? textoPuro(sp.titulo) : undefined, txt: !sp.bloco, atual: sp.id === 'vespera', lida: !!sp.bloco && !!vista.lida[sp.bloco.id],
+    sepAntes: j === 1 || j === Lv.spreads.length - 2, ir: () => Lv.ir(sp.id),
+  }));
+  return <Fichario M={M} pronto={pronto} area={Lv.area} rotuloAbas="Paradas do capítulo" abas={abas} troca="vespera" esq={esq} dir={dir} />;
 }

@@ -11,7 +11,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import vm from 'node:vm';
 import {
-  abreParada, abreTopico, achaParadas, achaTok, achaTopicos, apagaMarca, chaveFicha, chaveMarca, contaLidas, divideResumo, fatiasDaConta, fichasVespera, folhasDaParada, guardaPalpite, levaVespera, marcaLida,
+  abreParada, abreTopico, achaParadas, achaTok, achaTopicos, apagaMarca, chaveFicha, chaveMarca, contaLidas, divideItens, divideResumo, fatiasDaConta, fichasVespera, folhasDaParada, guardaPalpite, levaVespera, marcaLida,
   marcaParada, marcaTrecho, mesclaLivro, normalizaLivro, palavrasInteiras, partesTexto, passosDaParada, proximaParada, realca, refazConfira,
   respondeConfira, restauraLicao, roteiroDaParada, rotaLivro, rotaSumario, spreadsDaLicao, temLivro, temProgresso, textoPuro, tokens, topicoInicial, totalMarcas,
   trechosMarcados, validaLicao, vistaDaLicao, zeraLicao, PALPITE_MAX, type Licao, type ProgressoLivro,
@@ -452,6 +452,20 @@ describe('marca-texto do aluno e palpite (extras aprovados em 13/12/2026)', () =
     expect(r.cabe).toBe(false);
     expect(r.corte).toBe(2);
     expect(divideResumo([], o)).toEqual({ corte: 0, cabe: true });
+  });
+  it('Fichário: a lista que não cabe numa folha continua na outra, sem cortar nenhum item', () => {
+    // sem figura à direita: metade e o resto
+    expect(divideItens([1, 1, 1, 1, 1], 15, 10)).toBe(3);
+    expect(divideItens([2, 2, 2, 2], 15, 10)).toBe(2);
+    // com figura à direita: a esquerda recebe tudo o que cabe
+    expect(divideItens([2, 2, 2, 2, 2], 15, 4, true)).toBe(5);
+    expect(divideItens([4, 4, 4, 4, 4], 15, 9, true)).toBe(3);
+    // a metade não cabe na esquerda: um a menos nela; a direita não comporta o resto: mais na esquerda
+    expect(divideItens([6, 6, 6, 2, 2, 2], 15, 12)).toBe(2);
+    expect(divideItens([2, 2, 2, 2, 2, 2], 15, 3)).toBe(5);
+    // nada cabe nas duas: a esquerda fica cheia e a direita leva o que sobra
+    expect(divideItens([8, 8, 8, 8], 15, 5)).toBe(1);
+    expect(divideItens([], 15, 10)).toBe(0);
   });
   it('a parada guarda o passo onde o aluno estava: voltar do mapa reabre ali, e o fim da parada (passo 0) recomeça', () => {
     let p = abreParada(undefined, T, 'radiano', 10);
