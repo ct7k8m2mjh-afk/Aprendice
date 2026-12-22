@@ -1,6 +1,6 @@
 import { texto, seg, ret, pauta } from './ferramentas.mjs';
 export const desc = 'Três quadrados. O primeiro tem lado 1 e 1 quadradinho. No segundo, com o dobro do lado, cabem 4. No terceiro, com o triplo do lado, cabem 9.';
-export const alturas = [330, 300, 270, 240];
+export const alturas = [360, 330, 300, 270, 240];
 export const desenho = (H) => {
   const y0 = pauta(H - 65), u = Math.min(80, (y0 - 14) / 3), g = (552 - 6 * u) / 2, xs = [44, 44 + u + g, 44 + 3 * u + 2 * g];
   return xs.map((x, i) => {

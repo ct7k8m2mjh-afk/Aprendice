@@ -55,13 +55,13 @@ export function aula({ f, M, toks, faixas, pe }: PropsAula): { esq: ReactNode; d
   const dir = (
     <>
       {f.porque && (
-        <section className="fo-sec"><h2>{f.porque.tit}</h2>{f.porque.txt.map((x, i) => par(x, i0 + i))}
+        <section className="fo-sec"><T tag="h2" t={f.porque.tit} />{f.porque.txt.map((x, i) => par(x, i0 + i))}
           {f.porque.conta && <div className="fo-tab"><T tag="div" c="conta linha-conta" t={f.porque.conta} mao /></div>}
         </section>
       )}
-      {f.tabela && <section className="fo-sec">{f.tabela.tit && <h2>{f.tabela.tit}</h2>}<div className={kf('tab', f.tabela.txt && 'txt')}><Tabela t={f.tabela} toks={toks} /></div></section>}
+      {f.tabela && <section className="fo-sec">{f.tabela.tit && <T tag="h2" t={f.tabela.tit} />}<div className={kf('tab', f.tabela.txt && 'txt')}><Tabela t={f.tabela} toks={toks} /></div></section>}
       <section className="fo-sec"><h2>Exemplo</h2><Exemplo e={f.exemplo} toks={toks} M={M} /></section>
-      {(f.mais || []).map((m, i) => <section className="fo-sec" key={i}><h2>{m.tit}</h2>{par(m.txt, iMais + i)}</section>)}
+      {(f.mais || []).map((m, i) => <section className="fo-sec" key={i}><T tag="h2" t={m.tit} />{par(m.txt, iMais + i)}</section>)}
       <div className="fo-cuid"><b>Cuidado:</b> <T t={minuscula(f.cuidado)} toks={toks} faixas={faixas?.(iCuid)} data-i={iCuid} /></div>
       <div className="fo-pe">{pe}</div>
     </>

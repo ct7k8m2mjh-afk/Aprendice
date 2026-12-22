@@ -30,7 +30,7 @@ export const sarrus = ({ x, y, M, desce, sobe, cw = 46, ch = 60, nomes = [], fs 
     + sobe.map((v, j) => T(X(j) + cw * 2.64, Y(0) - ch * 0.64, v, 'm cos')).join('') + desce.map((v, j) => T(X(j) + cw * 2.64, Y(2) + ch * 0.64 + 14, v, 'm sen')).join('');
 };
 export const desc = 'Matriz de 2 linhas e 3 colunas. A linha 2 e a coluna 3 estão pintadas e se cruzam no número 3, que é o elemento a, 2, 3.';
-export const alturas = [330, 300, 270, 240, 210];
+export const alturas = [360, 330, 300, 270, 240, 210];
 export const desenho = (H) => {
   const ch = Math.min(96, (H - 60) / 2.6), cw = 104, y = (H - 2 * ch - 42) / 2 + 42, m = matriz({ x: 172, y, lin: [[2, 0, 5], [1, 4, 3]], cw, ch, fs: 32, fundo: (i, j) => (i === 1 && j === 2 ? 'f-b1' : i === 1 ? 'f-tri' : j === 2 ? 'f-tc' : '') });
   return m.svg.replace(/<text style="font-size:32px"( class="[^"]*"[^>]*>3<)/, '<text style="font-size:36px;fill:var(--folha)"$1')

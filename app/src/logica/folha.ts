@@ -176,6 +176,7 @@ export function validaFolha(x: unknown, onde = 'folha', figuras?: readonly strin
   if (!Array.isArray(f.ideia) || !f.ideia.length || f.ideia.length > 3 || !f.ideia.every(txtOk)) er.push(`${onde}: "ideia" tem de 1 a 3 frases`);
   const r = f.regra;
   if (!r || (!txtOk(r.conta) && !txtOk(r.txt) && !r.tabela)) er.push(`${onde}: falta a regra (conta, txt ou tabela)`);
+  else if (r.conta && r.nota && !r.alta && /\\frac|\[[mdb]:/.test(r.conta)) er.push(`${onde}: regra com fração e nota precisa de "alta"`);
   else if (r.tabela) confereTab(r.tabela, `${onde}, regra`, er);
   const g = f.fig as FigFolha | undefined;
   if (!g || !txtOk(g.tipo)) er.push(`${onde}: falta a figura`);
