@@ -978,39 +978,51 @@
    "pista": "Desenhe a força de atrito em função da posição de P: ela não começa em μmg.",
    "passos": [
     {
-     "faz": "Escreva a energia na base da rampa",
-     "conta": "E = mgh",
-     "porque": "Sem atrito na rampa, toda a energia potencial vira cinética; o centro de massa desce exatamente h.",
+     "faz": "Compare a energia no início e no fim",
+     "conta": "mgh = W1 + W2",
+     "porque": "O bloco desce h e ganha a energia mgh, com m a massa e g a gravidade. Ele para quando o atrito gastou tudo: W1 é o trabalho (energia gasta) na entrada da região áspera e W2, depois dela.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule o trabalho do atrito na entrada",
-     "conta": "W1 = área do triângulo = (L × μmg)/2 → W1 = μmgL/2",
-     "porque": "Com P em x, a parte apoiada é x/L do bloco; a força sobe linearmente de 0 a μmg nos primeiros L metros.",
+     "faz": "Ache o atrito com o bloco todo dentro",
+     "conta": "atrito = μ × mg",
+     "porque": "Atrito é o coeficiente μ vezes a força de apoio no chão. No plano, essa força é o peso inteiro, mg.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o gasto na entrada",
+     "conta": "W1 = (L × μmg)/2",
+     "porque": "Com P em x, só a fração x/L do bloco sofre atrito: a força cresce por igual de 0 a μmg em L. O gasto é a área do gráfico força por posição, um triângulo de base L e altura μmg.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some o trabalho depois da entrada",
+     "faz": "Calcule o gasto depois da entrada",
      "conta": "W2 = μmg × (x_P − L)",
-     "porque": "Com o bloco todo na região áspera, o atrito é constante até ele parar.",
+     "porque": "Agora o atrito é constante: força vezes distância. De x = L até parar em x_P, o vértice P anda x_P − L.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale e isole x_P",
-     "conta": "mgh = μmgL/2 + μmg(x_P − L) → h/μ = x_P − L/2 → x_P = h/μ + L/2",
-     "porque": "Toda a energia do bloco é dissipada pelo atrito; mg cancela dos dois lados.",
+     "faz": "Junte e divida tudo por μmg",
+     "conta": "mgh = (L × μmg)/2 + μmg × (x_P − L) → h/μ = L/2 + x_P − L",
+     "porque": "mg cancela em todos os termos, e o μ fica dividindo o h.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole x_P",
+     "conta": "h/μ = x_P − L/2 → x_P = h/μ + L/2",
+     "porque": "L/2 − L = −L/2. O L/2 muda de lado e troca de sinal. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — x_P = h/μ + L/2.",
    "checagem": "Caso extremo: se o bloco fosse um ponto (L → 0), o resultado vira h/μ, o clássico μmg·d = mgh. O L/2 a mais vem de a entrada valer só metade do atrito pleno, como se meio bloco ficasse sem atrito.",
    "erradas": {
-    "B": "Sai de trocar o sinal do desconto da entrada: a entrada gasta MENOS energia que o atrito pleno, então o bloco anda mais, e o L/2 soma.",
-    "C": "Não confere: com L → 0 (bloco pontual), √(hL/μ) + L/2 → 0, e não h/μ, que é o resultado conhecido para um ponto.",
-    "D": "Sai de supor que o atrito cresce sempre como μmg·x/L: μmg x²/(2L) = mgh → x = √(2hL/μ). Depois de x = L o atrito para de crescer.",
-    "E": "Sai de pôr o atrito pleno μmg desde x = 0: μmg x = mgh → x = h/μ. Isso esquece que o bloco entra aos poucos."
+    "B": "Quem marca B chega a h/μ = x_P − L/2 e passa o L/2 para o outro lado sem trocar o sinal. Na entrada o atrito gasta menos, então o bloco vai mais longe: o L/2 soma.",
+    "C": "Quem marca C supõe o atrito crescendo até o fim e esquece o 1/2 do triângulo: (μmg × x²)/L = mgh dá x = √(hL/μ); depois soma L/2. Depois de x = L o atrito é constante.",
+    "D": "Sai de supor que o atrito cresce sem parar, como (μmg × x)/L: aí (μmg × x²)/(2L) = mgh dá x = √((2hL)/μ). Depois de x = L o atrito para de crescer.",
+    "E": "Sai de pôr o atrito inteiro, μmg, desde x = 0: μmg × x = mgh dá x = h/μ. Isso esquece que o bloco entra aos poucos."
    },
-   "armadilha": "Pôr a força de atrito inteira μmg desde x = 0: enquanto o bloco entra, só a parte apoiada na região áspera sofre atrito.",
+   "armadilha": "Pôr o atrito inteiro, μmg, desde x = 0 dá h/μ, letra E. Enquanto o bloco entra, só a parte já apoiada na região áspera sofre atrito.",
    "alerta": "",
    "essencial": {
     "pede": "Onde o vértice P para depois de o bloco entrar na região com atrito.",
@@ -1027,23 +1039,27 @@
   "quadro": [
    {
     "linha": "mgh = W1 + W2",
-    "nota": "energia dissipada pelo atrito"
+    "nota": "o atrito gasta toda a energia"
+   },
+   {
+    "linha": "atrito = μ × mg",
+    "nota": "μ vezes o peso"
    },
    {
     "linha": "W1 = (L × μmg)/2",
-    "nota": "área do triângulo na entrada"
+    "nota": "área do triângulo"
    },
    {
-    "linha": "W2 = μmg(x_P − L)",
-    "nota": "atrito pleno depois da entrada"
+    "linha": "W2 = μmg × (x_P − L)",
+    "nota": "força × distância"
    },
    {
-    "linha": "h = μL/2 + μx_P − μL",
+    "linha": "mgh = (L × μmg)/2 + μmg × (x_P − L) → h/μ = L/2 + x_P − L",
     "nota": "mg cancela"
    },
    {
-    "linha": "x_P = h/μ + L/2",
-    "nota": "o μ passa dividindo"
+    "linha": "h/μ = x_P − L/2 → x_P = h/μ + L/2",
+    "nota": "L/2 passa somando"
    }
   ],
   "visual": null,
@@ -1056,7 +1072,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P58509c46": {
   "n": "27",
