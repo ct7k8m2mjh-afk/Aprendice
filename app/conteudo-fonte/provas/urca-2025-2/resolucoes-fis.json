@@ -472,33 +472,45 @@
    "pista": "Calcule a pressão que cada gás faria sozinho no mesmo recipiente.",
    "passos": [
     {
-     "faz": "Escreva a pressão de cada gás",
-     "conta": "P₁ = n₁RT/V e P₂ = n₂RT/V",
-     "porque": "Cada gás ocupa o volume todo V, na mesma temperatura T.",
+     "faz": "Escreva a equação do gás ideal",
+     "conta": "P × V = n × R × T",
+     "porque": "P é a pressão, V o volume, n a quantidade de gás (mols), R a constante dos gases e T a temperatura em kelvin, contada do zero absoluto. Usamos essa equação porque ela dá a pressão a partir do número de mols.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Conte os mols da mistura",
+     "conta": "n = n₁ + n₂",
+     "porque": "Os dois gases estão no mesmo recipiente, com o mesmo V e a mesma T. As moléculas de gás ideal não se atraem: só importa quantas são, então os mols se somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as pressões parciais",
-     "conta": "P = n₁RT/V + n₂RT/V → P = (n₁ + n₂) × RT/V",
-     "porque": "RT/V é fator comum e sai em evidência.",
+     "faz": "Isole a pressão",
+     "conta": "P = (n × R × T)/V",
+     "porque": "V estava multiplicando P e passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com as alternativas",
-     "conta": "P = ((n₁ + n₂) × RT)/V",
-     "porque": "É a alternativa A: os mols se somam, não se multiplicam.",
+     "faz": "Troque n pela soma",
+     "conta": "P = ((n₁ + n₂) × R × T)/V",
+     "porque": "O parêntese mostra que a soma inteira multiplica R × T.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "P = ((n₁ + n₂) × R × T)/V",
+     "porque": "É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — P = ((n₁ + n₂) × RT)/V.",
    "checagem": "Caso particular: se n₂ = 0, sobra só o primeiro gás e a fórmula vira n₁RT/V, a equação de estado comum. Só a alternativa A passa nesse teste.",
    "erradas": {
-    "B": "Sai de multiplicar os mols em vez de somar; com n₂ = 0 daria pressão zero, mesmo havendo n₁ mols de gás no recipiente.",
-    "C": "Não confere: V está multiplicando, então a pressão aumentaria com o volume, contra PV = nRT; e com n₂ = 0 a fórmula nem é definida.",
-    "D": "Não confere: com n₂ = 0 daria pressão zero, e dobrar n₁ diminuiria a pressão, o contrário do esperado.",
-    "E": "Não confere: com n₁ = n₂ = 1 daria RT/(2V), mas dois mols no volume V fazem pressão 2RT/V."
+    "B": "Quem marca B multiplica os mols em vez de somar. Teste: 1 mol com 1 mol dá 2 mols, mas 1 × 1 = 1.",
+    "C": "Quem marca C divide os mols, em vez de somar, e passa V para o outro lado multiplicando. V divide: recipiente maior dá pressão menor.",
+    "D": "Quem marca D faz a razão entre as quantidades, em vez da soma. Teste: 1 mol com 1 mol daria n = 1, mas o recipiente tem 2 mols.",
+    "E": "Quem marca E tenta uma média: multiplica os mols e divide por 2. A pressão depende do total de mols, n₁ + n₂, não de uma média."
    },
-   "armadilha": "Multiplicar os números de mols em vez de somá-los.",
+   "armadilha": "Ler \"mistura\" como multiplicação e marcar B. Juntar gases é somar quantidades: 2 mols com 3 mols dão 5 mols.",
    "alerta": "",
    "essencial": {
     "pede": "A pressão de uma mistura de n₁ e n₂ mols de gases ideais no volume V à temperatura T.",
@@ -514,16 +526,20 @@
   ],
   "quadro": [
    {
-    "linha": "P₁ = n₁RT/V e P₂ = n₂RT/V",
-    "nota": "cada gás sozinho"
+    "linha": "P × V = n × R × T",
+    "nota": "gás ideal"
    },
    {
-    "linha": "P = n₁RT/V + n₂RT/V",
-    "nota": "Dalton: soma das parciais"
+    "linha": "n = n₁ + n₂",
+    "nota": "mols da mistura"
    },
    {
-    "linha": "P = (n₁ + n₂) × RT/V",
-    "nota": "RT/V em evidência: alternativa A"
+    "linha": "P = (n × R × T)/V",
+    "nota": "isola P"
+   },
+   {
+    "linha": "P = ((n₁ + n₂) × R × T)/V",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -536,7 +552,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9333ae9b": {
   "n": "8",
@@ -576,39 +595,51 @@
    "pista": "Use a lei de Charles para escrever ΔV em função de ΔT.",
    "passos": [
     {
-     "faz": "Escreva a lei de Charles",
-     "conta": "V1/T1 = (V1 + ΔV)/(T1 + ΔT) → V1·ΔT = T1·ΔV",
-     "porque": "Multiplicação cruzada: V1·T1 + V1·ΔT = T1·V1 + T1·ΔV, e os termos V1·T1 se cancelam.",
+     "faz": "Veja o que não muda",
+     "conta": "isobárico: pressão P constante",
+     "porque": "\"Isobaricamente\" quer dizer com pressão constante. A quantidade de gás também não muda.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a relação entre V e T",
+     "conta": "P × V = n × R × T → V = ((n × R)/P) × T",
+     "porque": "É a equação do gás ideal: P é a pressão, V o volume, n a quantidade de gás (mols), R uma constante e T a temperatura em kelvin. Como n, R e P não mudam, V é um número fixo vezes T: V/T é constante.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole ΔV/ΔT",
-     "conta": "V1·ΔT = T1·ΔV → ΔV/ΔT = V1/T1",
-     "porque": "O T1 vai dividindo para o outro lado e o ΔT também.",
+     "faz": "Aplique ao estado inicial e à variação",
+     "conta": "V1 = ((n × R)/P) × T1 | ΔV = ((n × R)/P) × ΔT",
+     "porque": "O aumento ΔV é o mesmo número fixo vezes o aumento ΔT. Isso vale em kelvin, que começa no zero absoluto: só nessa escala V é proporcional a T.",
      "tipo": "calcular"
     },
     {
-     "faz": "Substitua na definição de γ",
-     "conta": "γ = (1/V1)·(ΔV/ΔT) → γ = (1/V1)·(V1/T1) → γ = 1/T1",
-     "porque": "O V1 de cima cancela com o V1 de baixo.",
+     "faz": "Divida ΔV por ΔT",
+     "conta": "ΔV/ΔT = (n × R)/P | V1/T1 = (n × R)/P | ΔV/ΔT = V1/T1",
+     "porque": "As duas divisões dão o mesmo número fixo, então são iguais.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "γ = 1/T1 → alternativa C",
-     "porque": "Só depende da temperatura inicial em kelvin.",
+     "faz": "Troque na definição de γ",
+     "conta": "γ = (1/V1) × (ΔV/ΔT) → γ = (1/V1) × (V1/T1) → γ = 1/T1",
+     "porque": "A definição é a do enunciado. O V1 de cima cancela com o V1 de baixo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "γ = 1/T1",
+     "porque": "Só depende da temperatura inicial: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — γ = 1/T1.",
    "checagem": "Caso numérico: V1 = 2 L, T1 = 200 K, aquecendo até 300 K o volume vai a 3 L. γ = (1/2)·(1/100) = 1/200 = 1/T1. Confere.",
    "erradas": {
-    "A": "1/T2 usaria a temperatura final; no caso V1 = 2 L, T1 = 200 K, T2 = 300 K dá 1/300, mas γ vale 1/200.",
-    "B": "1/ΔT sai de esquecer o V1 do denominador: ΔV/ΔT dividido por ΔV em vez de V1. No caso numérico daria 1/100, não 1/200.",
-    "D": "T2/(T1)² não confere: no caso numérico dá 300/40000 = 3/400, diferente de 1/200.",
-    "E": "T1/(T2)² não confere: no caso numérico dá 200/90000 = 1/450, diferente de 1/200."
+    "A": "Sai de usar o estado final: (1/V2) × (V2/T2) = 1/T2. A definição do enunciado divide pelo volume inicial V1, então sobra T1.",
+    "B": "Sai de trocar o V1 da definição por ΔV: (1/ΔV) × (ΔV/ΔT) = 1/ΔT. O volume que divide é o inicial, V1.",
+    "D": "Sai de usar o volume final no lugar de ΔV e a temperatura inicial no lugar de ΔT: (1/V1) × (V2/T1). Como V2/V1 = T2/T1, isso dá T2/(T1)². O Δ pede a variação.",
+    "E": "Sai de trocar tudo de lugar: (1/V2) × (V1/T2). Como V1/V2 = T1/T2, isso dá T1/(T2)². A definição usa V1 embaixo e as variações ΔV e ΔT."
    },
-   "armadilha": "Achar que γ depende da temperatura final ou do intervalo ΔT: na isobárica do gás ideal, ele só depende de T1.",
+   "armadilha": "Usar a temperatura final no lugar da inicial e marcar A (1/T2). Na definição, a divisão é pelo volume inicial V1, e ele traz a temperatura inicial T1.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão do coeficiente de dilatação médio de um gás ideal numa expansão isobárica.",
@@ -624,20 +655,20 @@
   ],
   "quadro": [
    {
-    "linha": "V1/T1 = (V1 + ΔV)/(T1 + ΔT)",
-    "nota": "lei de Charles"
-   },
-   {
-    "linha": "V1·ΔT = T1·ΔV",
-    "nota": "multiplicação cruzada; V1·T1 cancela"
+    "linha": "V = ((n × R)/P) × T",
+    "nota": "P fixa"
    },
    {
     "linha": "ΔV/ΔT = V1/T1",
-    "nota": "isola a razão"
+    "nota": "as duas valem (n × R)/P"
    },
    {
-    "linha": "γ = (1/V1)·(V1/T1) = 1/T1",
-    "nota": "V1 cancela: alternativa C"
+    "linha": "γ = (1/V1) × (V1/T1)",
+    "nota": "definição do enunciado"
+   },
+   {
+    "linha": "γ = 1/T1",
+    "nota": "V1 cancela"
    }
   ],
   "visual": null,
@@ -650,7 +681,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf4ae6f20": {
   "n": "15",

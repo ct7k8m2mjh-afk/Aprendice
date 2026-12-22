@@ -448,20 +448,32 @@
    "pista": "Leia P e V de cada ponto e multiplique: o produto acompanha a temperatura.",
    "passos": [
     {
-     "faz": "Leia os estados no gráfico",
-     "conta": "A: 80 kPa e 1,0 m³ | B: 40 kPa e 3,0 m³",
-     "porque": "As linhas tracejadas marcam os valores.",
+     "faz": "Leia os dois pontos no gráfico",
+     "conta": "A: P_A = 80 kPa e V_A = 1,0 m³ | B: P_B = 40 kPa e V_B = 3,0 m³",
+     "porque": "As linhas tracejadas levam cada ponto aos eixos: pressão na vertical, volume na horizontal.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule os produtos",
-     "conta": "A: 80 × 1,0 = 80 | B: 40 × 3,0 = 120",
-     "porque": "Em kPa·m³; a unidade cancela na razão.",
+     "faz": "Isole a temperatura na equação",
+     "conta": "P × V = n × R × T → T = (P × V)/(n × R)",
+     "porque": "É a equação do gás ideal: P é a pressão, V o volume, n a quantidade de gás (mols), R a constante dos gases e T a temperatura. A quantidade de gás não muda, então n e R são iguais em A e em B.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a razão",
-     "conta": "T_B/T_A = 120/80 = 3/2",
+     "faz": "Monte a razão pedida",
+     "conta": "T_B/T_A = (P_B × V_B)/(P_A × V_A)",
+     "porque": "Ao dividir T_B por T_A, o n × R aparece nas duas e cancela. Sobram só pressões e volumes.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Troque pelos valores do gráfico",
+     "conta": "T_B/T_A = (40 × 3,0)/(80 × 1,0) → T_B/T_A = 120/80 → T_B/T_A = 3/2",
+     "porque": "T é a temperatura em kelvin, contada do zero absoluto: só nessa escala ela acompanha P × V. No fim, dividimos 120 e 80 por 40.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "T_B/T_A = 3/2",
      "porque": "É a alternativa E.",
      "tipo": "concluir"
     }
@@ -469,12 +481,12 @@
    "resposta": "Alternativa E — T_B/T_A = 3/2.",
    "checagem": "Por efeitos separados: a pressão caiu à metade (T ÷ 2) e o volume triplicou (T × 3): 3/2.",
    "erradas": {
-    "A": "Não confere: 3/4 exigiria P × V em B igual a 80 × 3/4 = 60, mas o gráfico dá 40 × 3 = 120.",
-    "B": "Não confere: 4/3 exigiria P × V em B igual a 80 × 4/3 ≈ 107, mas o gráfico dá 40 × 3 = 120.",
+    "A": "3/4 sai de ler a pressão no meio do segmento, onde está a seta (60 kPa), e dividir por 80: 60/80. O ponto B está em 40 kPa, e o volume também entra: 120/80 = 3/2.",
+    "B": "4/3 sai de dividir 80 pela pressão do meio do segmento, 60 kPa: 80/60. Os estados são só A e B, e a temperatura depende de P × V, não só de P.",
     "C": "Sai de inverter a razão: 80/120 = 2/3 é T_A/T_B, não T_B/T_A.",
     "D": "Sai de usar só a pressão: 40/80 = 1/2, esquecendo que o volume triplicou."
    },
-   "armadilha": "Usar só a variação da pressão, ou inverter a razão pedida.",
+   "armadilha": "Olhar só a pressão, que caiu pela metade, e marcar D (1/2). O volume triplicou, e a temperatura depende do produto P × V.",
    "alerta": "",
    "essencial": {
     "pede": "A razão T_B/T_A no processo do gráfico P × V.",
@@ -490,16 +502,20 @@
   ],
   "quadro": [
    {
-    "linha": "P_A V_A = 80 × 1,0 = 80",
-    "nota": "estado A"
+    "linha": "T = (P × V)/(n × R)",
+    "nota": "gás ideal"
    },
    {
-    "linha": "P_B V_B = 40 × 3,0 = 120",
-    "nota": "estado B"
+    "linha": "T_B/T_A = (P_B × V_B)/(P_A × V_A)",
+    "nota": "n × R cancela"
    },
    {
-    "linha": "T_B/T_A = 120/80 = 3/2",
-    "nota": "razão"
+    "linha": "T_B/T_A = 120/80",
+    "nota": "valores do gráfico"
+   },
+   {
+    "linha": "T_B/T_A = 3/2",
+    "nota": "dividindo por 40"
    }
   ],
   "visual": null,
@@ -512,7 +528,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0025"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc2b89a89": {
   "n": "17",

@@ -145,21 +145,27 @@
    "pista": "Calcule P × V em cada vértice usando as unidades P₀ e V₀.",
    "passos": [
     {
-     "faz": "Leia os vértices",
-     "conta": "A: (V₀ ; P₀) | B: (V₀ ; 4P₀) | C: (4V₀ ; 4P₀) | D: (4V₀ ; P₀)",
-     "porque": "As linhas tracejadas marcam os valores.",
+     "faz": "Leia os quatro pontos no gráfico",
+     "conta": "A: P₀ e V₀ | B: 4P₀ e V₀ | C: 4P₀ e 4V₀ | D: P₀ e 4V₀",
+     "porque": "Em cada ponto, leia a pressão no eixo vertical e o volume no horizontal.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule os produtos",
-     "conta": "A: 1 | B: 4 | C: 16 | D: 4 (em P₀V₀)",
-     "porque": "P × V em cada estado.",
+     "faz": "Isole a temperatura",
+     "conta": "P × V = n × R × T → T = (P × V)/(n × R)",
+     "porque": "É a equação do gás ideal: P é a pressão, V o volume, n a quantidade de gás (mols), R uma constante e T a temperatura em kelvin, contada do zero absoluto. n e R não mudam: T acompanha P × V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare",
-     "conta": "B e D têm o mesmo produto → T_B = T_D",
-     "porque": "É a alternativa C.",
+     "faz": "Calcule P × V em cada ponto",
+     "conta": "A: P₀ × V₀ = 1 × P₀V₀ | B: 4P₀ × V₀ = 4 × P₀V₀ | C: 4P₀ × 4V₀ = 16 × P₀V₀ | D: P₀ × 4V₀ = 4 × P₀V₀",
+     "porque": "Todos ficam em função de P₀V₀, e é só comparar os números.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache os produtos iguais",
+     "conta": "T_B = T_D",
+     "porque": "B e D têm o mesmo produto, 4 × P₀V₀. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -168,10 +174,10 @@
    "erradas": {
     "A": "Quem marca A olha só a pressão: B e C estão no mesmo 4P₀. Mas T acompanha P × V, e o volume vai de V₀ (B) a 4V₀ (C): T_C = 4 × T_B.",
     "B": "Quem marca B olha só o volume: C e D estão no mesmo 4V₀. Mas a pressão cai de 4P₀ para P₀; T acompanha P × V: 16 P₀V₀ em C, 4 P₀V₀ em D.",
-    "D": "Não confere: P × V vale 1 em A e 16 em C; T_C é 16 vezes T_A.",
+    "D": "Quem marca D pensa que pontos opostos do quadrado se equivalem. Isso não vale para A e C: P × V é 1 × P₀V₀ em A e 16 × P₀V₀ em C. T_C é 16 vezes T_A.",
     "E": "Quem marca E olha só o volume: A e B estão no mesmo V₀. Mas a pressão sobe de P₀ para 4P₀; T acompanha P × V: P₀V₀ em A, 4 P₀V₀ em B."
    },
-   "armadilha": "Comparar só a pressão ou só o volume: a temperatura depende do produto P × V.",
+   "armadilha": "Achar que pressão igual dá temperatura igual e marcar A (T_B = T_C). A temperatura depende do produto P × V, e o volume de C é 4 vezes o de B.",
    "alerta": "",
    "essencial": {
     "pede": "Qual par de estados do ciclo tem a mesma temperatura.",
@@ -187,16 +193,28 @@
   ],
   "quadro": [
    {
-    "linha": "A: 1 × 1 = 1 ; B: 4 × 1 = 4",
-    "nota": "P × V"
+    "linha": "T = (P × V)/(n × R)",
+    "nota": "gás ideal"
    },
    {
-    "linha": "C: 4 × 4 = 16 ; D: 1 × 4 = 4",
-    "nota": "P × V"
+    "linha": "A: P₀ × V₀ = 1 × P₀V₀",
+    "nota": "o mais frio"
+   },
+   {
+    "linha": "B: 4P₀ × V₀ = 4 × P₀V₀",
+    "nota": "igual a D"
+   },
+   {
+    "linha": "C: 4P₀ × 4V₀ = 16 × P₀V₀",
+    "nota": "o mais quente"
+   },
+   {
+    "linha": "D: P₀ × 4V₀ = 4 × P₀V₀",
+    "nota": "igual a B"
    },
    {
     "linha": "T_B = T_D",
-    "nota": "produtos iguais"
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -209,7 +227,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0026"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd9c57f27": {
   "n": "38",
