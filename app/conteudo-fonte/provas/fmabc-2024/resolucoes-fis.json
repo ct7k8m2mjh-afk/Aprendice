@@ -929,37 +929,37 @@
     {
      "faz": "Defina a velocidade inicial do tijolo",
      "conta": "y₀ = 4 m | v₀ = +1 m/s (para cima) | g = 10 m/s²",
-     "porque": "O tijolo subia junto com a pilha; ao se soltar, conserva essa velocidade, como uma pedra solta de um elevador subindo.",
+     "porque": "y₀ é a altura inicial, v₀ a velocidade inicial e g a gravidade; os três valores vêm do enunciado. O tijolo subia junto com a pilha: nada o freia de repente ao se soltar, e ele ainda tem essa velocidade para cima.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a posição e iguale ao solo",
-     "conta": "y = 4 + 1 · t − 5 · t² → 0 = 4 + t − 5t² → 5t² − t − 4 = 0",
-     "porque": "Tocar o solo é y = 0; a equação vale para a subida e para a descida juntas.",
+     "conta": "y = y₀ + v₀ × t − (g × t²)/2 | y = 4 + 1 × t − (10 × t²)/2 → y = 4 + t − 5t² | 0 = 4 + t − 5t² → 5t² − t − 4 = 0",
+     "porque": "É a altura y no instante t com aceleração constante: v₀ × t entra com mais, porque é para cima; a gravidade, com menos, porque puxa para baixo. Vale para a subida e a descida juntas. Tocar o solo é y = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva a equação do 2º grau",
-     "conta": "Δ = (−1)² − 4 · 5 · (−4) = 81 → t = (1 + 9)/10 → t = 1,0 s",
-     "porque": "A outra raiz, t = (1 − 9)/10 = −0,8 s, é negativa e não tem sentido físico.",
+     "conta": "Δ = b² − 4 × a × c | Δ = (−1)² − 4 × 5 × (−4) → Δ = 1 + 80 → Δ = 81 | t = (−b + √Δ)/(2 × a) | t = (1 + 9)/10 → t = 1,0 s",
+     "porque": "Bhaskara em 5t² − t − 4 = 0: a = 5, b = −1 e c = −4. A raiz de 81 é 9. A outra solução, (1 − 9)/10 = −0,8 s, é negativa e não serve para tempo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o tempo à alternativa",
      "conta": "t = 1,0 s",
-     "porque": "É o intervalo entre soltar-se a 4 m e tocar o solo.",
+     "porque": "É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1,0 s.",
    "checagem": "Por etapas: a subida dura 1/10 = 0,1 s e eleva o tijolo 1²/20 = 0,05 m, até 4,05 m. A queda do repouso de 4,05 m dura √(2 × 4,05/10) = √0,81 = 0,9 s. Total: 0,1 + 0,9 = 1,0 s.",
    "erradas": {
-    "B": "Não confere: em t = 0,6 s o tijolo ainda está a 4 + 0,6 − 5 × 0,36 = 2,8 m do solo.",
+    "B": "0,6 s não confere: nesse instante o tijolo ainda está a 4 + 0,6 − 5 × 0,6² = 2,8 m do solo. Nem jogado para baixo ele chegaria tão cedo: levaria 0,8 s.",
     "C": "Sai de pôr a velocidade inicial para baixo: 5t² + t − 4 = 0 dá t = (−1 + 9)/10 = 0,8 s. Mas a pilha subia, então o tijolo parte com 1 m/s para cima.",
     "D": "Sai de dividir a altura pela gravidade: 4/10 = 0,4 s. Em t = 0,4 s o tijolo ainda está a 4 + 0,4 − 5 × 0,16 = 3,6 m de altura.",
     "E": "Não confere: em t = 1,2 s a equação daria 4 + 1,2 − 5 × 1,44 = −2,0 m, abaixo do solo; o tijolo já tinha chegado em 1,0 s."
    },
-   "armadilha": "O tijolo não parte do repouso nem para baixo: ele sai com a velocidade da pilha, 1 m/s para cima, e quem troca o sentido cai em 0,8 s.",
+   "armadilha": "Marcar C: pôr a velocidade de 1 m/s para baixo dá 0,8 s. A pilha subia, então o tijolo sai com 1 m/s para cima e leva 1,0 s.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo de queda de um tijolo que se solta a 4 m de uma pilha subindo a 1 m/s.",
@@ -975,20 +975,44 @@
   ],
   "quadro": [
    {
-    "linha": "y = 4 + 1 · t − 5 · t²",
-    "nota": "origem no solo, para cima positivo"
+    "linha": "y₀ = 4 m",
+    "nota": "altura inicial"
+   },
+   {
+    "linha": "v₀ = +1 m/s (para cima)",
+    "nota": "a mesma da pilha"
+   },
+   {
+    "linha": "g = 10 m/s²",
+    "nota": "gravidade"
+   },
+   {
+    "linha": "y = y₀ + v₀ × t − (g × t²)/2",
+    "nota": "altura no instante t"
+   },
+   {
+    "linha": "y = 4 + 1 × t − (10 × t²)/2 → y = 4 + t − 5t²",
+    "nota": "substitui os dados"
    },
    {
     "linha": "0 = 4 + t − 5t² → 5t² − t − 4 = 0",
-    "nota": "tocar o solo: y = 0"
+    "nota": "no solo, y = 0"
    },
    {
-    "linha": "Δ = 1 + 80 = 81",
-    "nota": "discriminante"
+    "linha": "Δ = b² − 4 × a × c",
+    "nota": "a = 5, b = −1, c = −4"
    },
    {
-    "linha": "t = (1 + 9)/10 = 1,0 s",
+    "linha": "Δ = (−1)² − 4 × 5 × (−4) → Δ = 1 + 80 → Δ = 81",
+    "nota": "dentro da raiz"
+   },
+   {
+    "linha": "t = (−b + √Δ)/(2 × a)",
     "nota": "raiz positiva"
+   },
+   {
+    "linha": "t = (1 + 9)/10 → t = 1,0 s",
+    "nota": "√81 = 9"
    }
   ],
   "visual": null,
@@ -1001,7 +1025,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd73e285b": {
   "n": "59",
