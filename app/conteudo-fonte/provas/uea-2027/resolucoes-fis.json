@@ -199,27 +199,15 @@
    "pista": "Para onde vai cada parte da energia potencial da água?",
    "passos": [
     {
-     "faz": "Liste as perdas",
-     "conta": "grades: 55 MJ | turbina: 35 MJ | gerador: 25 MJ",
-     "porque": "São as três perdas citadas, por segundo.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Some as perdas",
-     "conta": "55 + 35 + 25 = 115 MJ",
-     "porque": "Energia que não vira eletricidade.",
+     "faz": "Some as três perdas",
+     "conta": "E(perdas) = 55 + 35 + 25 → E(perdas) = 115 MJ",
+     "porque": "O enunciado dá as perdas por segundo: 55 MJ nas grades, 35 MJ na turbina e 25 MJ no gerador.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some a energia elétrica",
-     "conta": "700 + 115 = 815 MJ",
-     "porque": "Entrada = útil + perdas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "815 MJ por segundo → alternativa A",
-     "porque": "É a energia potencial dedicada à unidade.",
+     "faz": "Some a energia elétrica produzida",
+     "conta": "E(entrada) = E(elétrica) + E(perdas) → E(entrada) = 700 + 115 → E(entrada) = 815 MJ",
+     "porque": "A energia não some: a que entra com a água sai como eletricidade (700 MJ) ou como perda. Por isso a entrada é a soma das duas. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -227,11 +215,11 @@
    "checagem": "De trás para a frente: o gerador recebe 700 + 25 = 725 MJ; a turbina recebe 725 + 35 = 760 MJ; antes das grades havia 760 + 55 = 815 MJ.",
    "erradas": {
     "B": "790 MJ é 700 + 55 + 35: falta a perda de 25 MJ no gerador.",
-    "C": "775 MJ não confere: seria somar só 75 MJ de perdas, e as três perdas somam 115 MJ.",
-    "D": "830 MJ não confere: seria somar 130 MJ de perdas, e as três perdas somam 115 MJ.",
-    "E": "750 MJ não confere: seria somar só 50 MJ de perdas, e as três perdas somam 115 MJ."
+    "C": "Não confere: seriam só 75 MJ de perdas. Chega perto quem esquece os 35 MJ da turbina: 700 + 55 + 25 = 780 MJ. As três perdas somam 115 MJ.",
+    "D": "Não confere: seriam 130 MJ de perdas, e as três somam 115 MJ. Chega perto quem conta os 35 MJ da turbina também no gerador: 700 + 55 + 35 + 35 = 825 MJ.",
+    "E": "Não confere: seriam só 50 MJ de perdas. Chega perto quem conta só a perda das grades: 700 + 55 = 755 MJ. As três perdas somam 115 MJ."
    },
-   "armadilha": "Subtrair as perdas de 700 MJ: os 700 MJ já são o que sobrou depois das perdas.",
+   "armadilha": "Somar só as perdas da água (grades e turbina) e esquecer os 25 MJ do gerador: 700 + 55 + 35 = 790 MJ, a B.",
    "alerta": "",
    "essencial": {
     "pede": "A energia potencial gravitacional usada por segundo em uma unidade geradora.",
@@ -247,20 +235,24 @@
   ],
   "quadro": [
    {
-    "linha": "E(perdas) = 55 MJ + 35 MJ + 25 MJ",
-    "nota": "soma as três perdas"
+    "linha": "E(perdas) = 55 + 35 + 25",
+    "nota": "grades, turbina e gerador"
    },
    {
     "linha": "E(perdas) = 115 MJ",
-    "nota": "energia que não vira eletricidade"
+    "nota": "energia perdida"
    },
    {
-    "linha": "E(entrada) = 700 MJ + 115 MJ",
-    "nota": "útil mais perdas"
+    "linha": "E(entrada) = E(elétrica) + E(perdas)",
+    "nota": "nada some: útil mais perdas"
+   },
+   {
+    "linha": "E(entrada) = 700 + 115",
+    "nota": "700 MJ do enunciado"
    },
    {
     "linha": "E(entrada) = 815 MJ",
-    "nota": "energia potencial por segundo"
+    "nota": "energia da água"
    }
   ],
   "visual": null,
@@ -273,7 +265,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0015"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8a04d6b5": {
   "n": "68",
@@ -301,33 +296,33 @@
    "pista": "Em qual dessas usinas nada precisa girar para a eletricidade ser produzida?",
    "passos": [
     {
+     "faz": "Veja do que o dínamo precisa",
+     "conta": "dínamo: precisa de movimento",
+     "porque": "O enunciado diz: ele transforma energia mecânica (de movimento) em elétrica. Procure a usina em que nada gira.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Veja o que gira em cada usina",
-     "conta": "termelétrica e nuclear: turbina a vapor | eólica: pás movidas pelo vento | hidrelétrica: turbina movida pela água",
-     "porque": "Em todas elas o movimento aciona um gerador.",
+     "conta": "termelétrica e nuclear: vapor gira a turbina | eólica: vento gira as pás | hidrelétrica: água gira a turbina",
+     "porque": "Turbina é uma roda com pás ligada ao gerador. Na nuclear, o calor da quebra dos núcleos ferve a água, e o vapor faz o giro.",
      "tipo": "comparar"
     },
     {
      "faz": "Veja a solar",
-     "conta": "painel fotovoltaico: luz → energia elétrica, direto",
-     "porque": "Não há energia mecânica intermediária.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "usina solar → alternativa E",
-     "porque": "É a que produz eletricidade sem dínamo.",
+     "conta": "luz → energia elétrica",
+     "porque": "A placa solar (fotovoltaica) transforma a luz em corrente elétrica sem peça móvel. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — solar.",
    "checagem": "Pela cadeia de energia: só na solar fotovoltaica a sequência não passa por 'energia mecânica'. Nas outras quatro, a etapa final é sempre movimento → eletricidade.",
    "erradas": {
-    "A": "Na termelétrica, o vapor da água aquecida pela queima do combustível gira uma turbina ligada ao gerador.",
-    "B": "Na nuclear, o calor das reações nucleares produz vapor, que gira uma turbina ligada ao gerador.",
-    "C": "Na eólica, o vento gira as pás, e esse giro aciona o gerador.",
-    "D": "Na hidrelétrica, a água que desce do reservatório gira a turbina ligada ao gerador."
+    "A": "Quem marca A pensa que o calor vira eletricidade direto. O calor da queima faz vapor, o vapor gira a turbina, e ela move o gerador, que é o dínamo.",
+    "B": "Quem marca B imagina que a eletricidade sai direto do átomo. O calor das reações nucleares faz vapor, que gira a turbina ligada ao gerador.",
+    "C": "Quem marca C pensa que, sem vapor nem água, não há dínamo. Mas o vento gira as pás, e esse giro move o gerador: é energia mecânica virando elétrica.",
+    "D": "Quem marca D pensa que a eletricidade sai da própria água. A água que desce da represa só gira a turbina, e a turbina move o gerador, que é o dínamo."
    },
-   "armadilha": "Achar que a usina nuclear gera eletricidade 'direto do átomo': ela é uma usina térmica, com vapor e turbina.",
+   "armadilha": "Achar que a usina nuclear tira eletricidade direto do átomo e marcar a B. Ela usa o calor para fazer vapor, que gira a turbina e o gerador.",
    "alerta": "Existem usinas solares térmicas (heliotérmicas), em que espelhos aquecem um fluido que move uma turbina com gerador. A questão se refere à usina solar com painéis fotovoltaicos.",
    "essencial": {
     "pede": "A usina que produz energia elétrica sem dínamo.",
@@ -343,20 +338,24 @@
   ],
   "quadro": [
    {
-    "linha": "termelétrica, nuclear: vapor → turbina → gerador",
-    "nota": "giro aciona dínamo"
+    "linha": "dínamo: precisa de movimento",
+    "nota": "giro vira eletricidade"
    },
    {
-    "linha": "eólica: vento → pás → gerador",
-    "nota": "giro aciona dínamo"
+    "linha": "termelétrica e nuclear: vapor gira a turbina",
+    "nota": "A e B usam dínamo"
    },
    {
-    "linha": "hidrelétrica: água → turbina → gerador",
-    "nota": "giro aciona dínamo"
+    "linha": "eólica: vento gira as pás",
+    "nota": "C usa dínamo"
    },
    {
-    "linha": "solar fotovoltaica: luz → energia elétrica",
-    "nota": "conversão direta, sem dínamo"
+    "linha": "hidrelétrica: água gira a turbina",
+    "nota": "D usa dínamo"
+   },
+   {
+    "linha": "luz → energia elétrica",
+    "nota": "solar: sem giro"
    }
   ],
   "visual": null,
@@ -369,7 +368,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0015"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1aa04720": {
   "n": "69",

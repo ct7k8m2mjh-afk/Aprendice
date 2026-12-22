@@ -282,27 +282,33 @@
    "pista": "Ache a energia que o bloco ganhou e o tempo que isso levou.",
    "passos": [
     {
-     "faz": "Calcule a energia entregue",
-     "conta": "120 × 1,0²/2 = 60 J",
-     "porque": "O bloco parte do repouso e chega a 1,0 m/s.",
+     "faz": "Ache a energia entregue ao bloco",
+     "conta": "Ec = (m × v²)/2 → Ec = (120 × 1²)/2 → Ec = 60 J",
+     "porque": "Sem atrito, tudo o que o motor entrega vira energia de movimento, a cinética (Ec): massa m vezes velocidade v ao quadrado, dividido por 2. O bloco sai do repouso e chega a 1,0 m/s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o tempo",
-     "conta": "velocidade média = (0 + 1,0)/2 = 0,5 m/s → t = 2,0/0,5 = 4,0 s",
-     "porque": "Força constante dá aceleração constante; a velocidade média é a média entre a inicial e a final.",
+     "faz": "Ache a velocidade média",
+     "conta": "v(média) = (0 + 1)/2 → v(média) = 0,5 m/s",
+     "porque": "Força constante faz a velocidade crescer por igual; a média fica no meio entre a inicial e a final.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a potência útil",
-     "conta": "60/4,0 = 15 W",
-     "porque": "Energia entregue ao bloco por segundo, em média.",
+     "faz": "Ache o tempo",
+     "conta": "t = d/v(média) → t = 2/0,5 → t = 4 s",
+     "porque": "O tempo não é dado, mas a distância d = 2,0 m é. Velocidade é distância por tempo, então tempo é distância dividida por velocidade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a potência de entrada",
-     "conta": "15/0,75 = 20 W → alternativa D",
-     "porque": "A útil é 75% da entrada; dividir por 0,75 volta ao total.",
+     "faz": "Ache a potência útil",
+     "conta": "P(útil) = Ec/t → P(útil) = 60/4 → P(útil) = 15 W",
+     "porque": "Potência média é a energia entregue dividida pelo tempo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a potência de entrada",
+     "conta": "η = P(útil)/P(entrada) → P(entrada) = P(útil)/η → P(entrada) = 15/0,75 → P(entrada) = 20 W",
+     "porque": "Rendimento (η) é a parte da entrada que é aproveitada: 75%. A entrada tem de ser maior que 15 W: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -310,11 +316,11 @@
    "checagem": "Pela força: a = v²/(2d) = 1/4 = 0,25 m/s²; F = 120 × 0,25 = 30 N; trabalho = 30 × 2,0 = 60 J. E 75% de 20 W = 15 W.",
    "erradas": {
     "A": "Quem marca A calcula a potência perdida no motor, 25% da entrada: 20 − 15 = 5 W. Mas a pergunta pede a entrada: a potência útil, 15 W, dividida pelo rendimento, 15/0,75 = 20 W.",
-    "B": "10 W não confere: é menor que a potência útil de 15 W; a entrada tem de ser maior.",
+    "B": "Não confere: 10 W é menos que os 15 W que chegam ao bloco. Chega perto quem multiplica pelo rendimento em vez de dividir: 15 × 0,75 = 11,25 W. O certo é 15/0,75 = 20 W.",
     "C": "15 W é a potência útil; falta dividir pelo rendimento de 0,75 para ter a potência de entrada.",
-    "E": "30 W é a potência no instante final (30 N × 1,0 m/s), não a média; a potência média útil é 15 W."
+    "E": "Sai de usar a velocidade final no lugar da média: o tempo seria 2/1 = 2 s e a potência, 60/2 = 30 W. O bloco parte do repouso: a velocidade média é 0,5 m/s, e o tempo, 4 s."
    },
-   "armadilha": "Parar na potência útil (15 W) ou multiplicar por 0,75 em vez de dividir.",
+   "armadilha": "Parar na potência que chega ao bloco, 15 W, e marcar a C. A pergunta é a entrada do motor, que ainda inclui a perda: 15/0,75 = 20 W.",
    "alerta": "",
    "essencial": {
     "pede": "A potência média de entrada do motor.",
@@ -330,36 +336,60 @@
   ],
   "quadro": [
    {
-    "linha": "E = 120 × 1,0²/2",
-    "nota": "energia cinética final"
+    "linha": "Ec = (m × v²)/2",
+    "nota": "energia do movimento"
    },
    {
-    "linha": "E = 60 J",
+    "linha": "Ec = (120 × 1²)/2",
+    "nota": "120 kg a 1,0 m/s"
+   },
+   {
+    "linha": "Ec = 60 J",
     "nota": "energia entregue"
    },
    {
-    "linha": "v(média) = (0 + 1,0)/2 = 0,5 m/s",
-    "nota": "velocidade média"
+    "linha": "v(média) = (0 + 1)/2",
+    "nota": "de 0 a 1,0 m/s"
    },
    {
-    "linha": "t = 2,0/0,5",
-    "nota": "distância por velocidade média"
+    "linha": "v(média) = 0,5 m/s",
+    "nota": "metade da final"
    },
    {
-    "linha": "t = 4,0 s",
+    "linha": "t = d/v(média)",
+    "nota": "distância por velocidade"
+   },
+   {
+    "linha": "t = 2/0,5",
+    "nota": "2,0 m percorridos"
+   },
+   {
+    "linha": "t = 4 s",
     "nota": "tempo do trajeto"
    },
    {
-    "linha": "P(útil) = 60/4,0",
+    "linha": "P(útil) = Ec/t",
     "nota": "energia por tempo"
    },
    {
+    "linha": "P(útil) = 60/4",
+    "nota": "substitui"
+   },
+   {
     "linha": "P(útil) = 15 W",
-    "nota": "potência útil"
+    "nota": "chega ao bloco"
+   },
+   {
+    "linha": "η = P(útil)/P(entrada)",
+    "nota": "rendimento"
+   },
+   {
+    "linha": "P(entrada) = P(útil)/η",
+    "nota": "isola a entrada"
    },
    {
     "linha": "P(entrada) = 15/0,75",
-    "nota": "divide pelo rendimento"
+    "nota": "75% = 0,75"
    },
    {
     "linha": "P(entrada) = 20 W",
@@ -376,7 +406,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0011"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P559d540c": {
   "n": "19",

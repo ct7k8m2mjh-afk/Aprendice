@@ -344,27 +344,21 @@
    "pista": "Se entra a energia E na caldeira, quanto sai dela? E quanto disso sai da turbina?",
    "passos": [
     {
-     "faz": "Acompanhe a energia na caldeira",
-     "conta": "entra E → sai ηC × E",
-     "porque": "A caldeira aproveita a fração ηC.",
+     "faz": "Escreva o que é rendimento",
+     "conta": "η = E(sai)/E(entra) → E(sai) = η × E(entra)",
+     "porque": "Rendimento (η) é a fração da energia que entra e é aproveitada. Por isso a energia que sai é η vezes a que entra.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Siga a energia etapa por etapa",
+     "conta": "caldeira: sai ηC × E | turbina: sai ηT × ηC × E | gerador: sai ηG × ηT × ηC × E",
+     "porque": "Chame de E a energia que entra na caldeira. Cada etapa recebe só o que a anterior entregou, como mostra o esquema.",
      "tipo": "calcular"
     },
     {
-     "faz": "Acompanhe na turbina e no gerador",
-     "conta": "turbina: ηT × ηC × E → gerador: ηG × ηT × ηC × E",
-     "porque": "Cada etapa aproveita uma fração do que recebeu.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Divida a saída pela entrada",
-     "conta": "ηP = (ηC × ηT × ηG × E)/E = ηC × ηT × ηG",
-     "porque": "Definição de rendimento.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "ηP = ηC · ηT · ηG → alternativa D",
-     "porque": "O rendimento total é o produto.",
+     "faz": "Divida o que sai pelo que entra",
+     "conta": "ηP = (ηC × ηT × ηG × E)/E → ηP = ηC × ηT × ηG",
+     "porque": "O rendimento total usa a mesma definição: a energia que sai do gerador sobre a que entrou na caldeira. O E cancela. Na prova, o ponto (·) é o sinal de vezes: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -373,10 +367,10 @@
    "erradas": {
     "A": "Quem marca A tira a média dos rendimentos, como se cada etapa valesse um terço. Mas cada etapa aproveita só parte do que a anterior entregou: com 0,9, 0,5 e 0,8, sobra 0,9 × 0,5 × 0,8 = 0,36, não 2,2/3 ≈ 0,73.",
     "B": "Quem marca B soma os rendimentos e ainda multiplica pelo número de etapas, como se mais etapas trouxessem mais energia. Cada etapa perde parte do que recebe; com 0,9, 0,5 e 0,8, o resultado chega a 6,6, acima de 1.",
-    "C": "Quem marca C acerta o produto, mas divide por 3 por reflexo de média, como se fosse preciso repartir entre as etapas. O produto já é a fração final da energia que sai: ηP = ηC · ηT · ηG.",
+    "C": "Sai de achar o produto certo e ainda dividir por 3, como numa média. O produto já é a fração final da energia que sai: ηP = ηC × ηT × ηG.",
     "E": "Quem marca E soma os rendimentos como se cada etapa acrescentasse energia. Cada etapa perde parte do que recebe, e as frações que sobram se multiplicam. Com 0,9, 0,5 e 0,8, a soma chega a 2,2, mais que 100%."
    },
-   "armadilha": "Somar ou tirar a média dos rendimentos: em etapas em sequência, os rendimentos se multiplicam.",
+   "armadilha": "Somar os rendimentos (E) ou tirar a média deles (A). Cada etapa aproveita uma fração do que recebeu: fração de fração é multiplicação.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão do rendimento total do processo.",
@@ -392,24 +386,32 @@
   ],
   "quadro": [
    {
-    "linha": "E(caldeira) = ηC × E",
-    "nota": "caldeira aproveita ηC"
+    "linha": "η = E(sai)/E(entra)",
+    "nota": "definição"
    },
    {
-    "linha": "E(turbina) = ηT × ηC × E",
-    "nota": "turbina aproveita ηT"
+    "linha": "E(sai) = η × E(entra)",
+    "nota": "isola a energia que sai"
    },
    {
-    "linha": "E(gerador) = ηG × ηT × ηC × E",
-    "nota": "gerador aproveita ηG"
+    "linha": "caldeira: sai ηC × E",
+    "nota": "recebe E"
+   },
+   {
+    "linha": "turbina: sai ηT × ηC × E",
+    "nota": "recebe o que saiu da caldeira"
+   },
+   {
+    "linha": "gerador: sai ηG × ηT × ηC × E",
+    "nota": "recebe o que saiu da turbina"
    },
    {
     "linha": "ηP = (ηC × ηT × ηG × E)/E",
-    "nota": "saída pela entrada"
+    "nota": "saída final sobre E"
    },
    {
-    "linha": "ηP = ηC · ηT · ηG",
-    "nota": "cancela E"
+    "linha": "ηP = ηC × ηT × ηG",
+    "nota": "E cancela"
    }
   ],
   "visual": null,
@@ -422,7 +424,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0015"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P2e3fd58f": {
   "n": "21",
