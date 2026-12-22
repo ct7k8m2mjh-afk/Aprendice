@@ -165,6 +165,10 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   entre 110 °C e 20 °C (23,5%); a letra não muda.
 - **Transcrição** P9312c3cf (Fatec 2020, F09.1): a alternativa E traz grudados o texto de apoio e o "37"; Pb806c4e7 (UECE
   2024, F09.1): a alternativa D traz grudada a nota "H é a distância...".
+- **Transcrição** (F09.4, lotes 4 e 5; prints certos): falta o √ do índice em P8caf995d (√3), Pe8167324 (√2) e P3e48cf43 (√2);
+  texto e alternativas embaralhados em P3e48cf43 e Pdd874c02; alternativas vazias em P8e7cdb06, P3e48cf43 e P861dfd20; sobra na
+  alternativa E de Pc00d6225 ("Dado: índice..."), Pbcbb3398 ("#####") e Pecd60126 ("Questão 17"); n₁ e n₂ trocados por
+  caracteres estranhos em Pbcbb3398.
 - **Transcrição** (F09.3; prints certos): P3491c2fd (UFT 2023) frações das alternativas embaralhadas (A = R/2, B = R, C = 3R/2,
   D = 2R) e prova mostra "QUESTÃO 24", registro 56 (conferir numeração); P63e205aa (Unesp 2022) alternativas A a D vazias e E
   com letras soltas; P4ce2dde7 (Unesp 2026) faltam o v e os valores 8/11 m e 20/29 m; P5220faad (ENEM 2024) alternativas dentro
