@@ -107,6 +107,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   o mesmo texto-base. Recortar de novo na largura toda da página.
 - PRINT P6388b9ba (UFSM 2024 q20, F03.1): a figura das prateleiras foi cortada em duas metades e empilhada (P3 e P2 em cima,
   P1 e o piso embaixo). Conferir também as q17, q18 e q19, que usam a mesma figura. Recortar de novo na largura toda.
+- DADO, F03.4 e F03.5: texto extraído com alternativas embaralhadas ou vazias, com o print certo: P11abcab4, Pffb58cfd,
+  P41dcc9b8, P206d268e, Pf07d2d68, Pa7bc9d31, P6756e1cf, Pf7419061 e Pc861023e (esta com uma alternativa de outra questão).
 - DADO P72ec84a0 (UDESC 2024.2, F02.6): no texto da prova, a afirmativa II diz "800/71"; no print é 800/π (a leitura
   automática trocou π por 71), e os números romanos I, II e III saíram "Il" e "|". O aluno vê o print, que está certo.
 - DADO Pee71c40f (F02.1): no print as letras das alternativas estão trocadas ((A) 72,3; (A) 166,5; (B) 70,2; (D) 70,1); a
