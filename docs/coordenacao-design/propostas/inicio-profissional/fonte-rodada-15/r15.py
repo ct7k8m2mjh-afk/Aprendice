@@ -68,12 +68,12 @@ previas = ''.join(
 LINHA1 = f"""
     <div class="op-sec r15-duo r15-l1">
       <a class="grande-item fl15" href="#/flashcards" data-bloco="flashcards">
-        <span class="grande-txt"><b class="grande-tit">Flashcards</b><span class="grande-p">Responda com suas palavras e memorize cada conteúdo.</span>
+        <span class="grande-txt"><b class="grande-tit tt"><span class="t2">Flashcards</span></b><span class="grande-p">Responda com suas palavras e memorize cada conteúdo.</span>
           <span class="grande-pe"><span class="grande-seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span><span class="grande-num">24 para revisar hoje</span></span></span>
         <span class="grande-palco fp-palco" aria-hidden="true">{previas}</span>
       </a>
       <section class="m15" aria-labelledby="bm15-t" data-bloco="meta15">
-        <h2 class="mp-tit" id="bm15-t">Meta da semana</h2>
+        <h2 class="tt mp-tit" id="bm15-t">Meta <span class="t2">da semana</span></h2>
         <p class="mp-total"><b data-sobe="${{FEITO}}">${{FEITO}}</b><span>de ${{META}} questões</span></p>
         <div class="mp-barra" aria-hidden="true"><i style="--w:${{Math.round(FEITO / META * 100)}}%"></i></div>
         <p class="m15-frase">Faltam <b>${{META - FEITO}}</b>: uns <b>${{RITMO}} por dia</b> até domingo.</p>
@@ -92,7 +92,7 @@ fim = s.index('    </section>`;', ini)
 s = s[:ini] + """    <div class="op-sec r15-duo r15-l2">
     <section class="bq p15" aria-labelledby="bq-t" data-bloco="preparacao">
       <div class="bq-cartao">
-        <h2 id="bq-t" class="mp-tit">Sua preparação <span class="t2">para a Unesp</span></h2>
+        <h2 id="bq-t" class="tt mp-tit">Sua preparação <span class="t2">para a Unesp</span></h2>
         <div class="p15-topo">
           <div class="bq-rosca" role="img" aria-label="${PREP_OK} de ${PREP_T} temas treinados. ${PREP.map((p) => p[1] + ' ' + p[2] + ' de ' + p[3]).join(', ')}."><svg viewBox="0 0 240 240" aria-hidden="true">${arcos}</svg></div>
           <p class="p15-num"><b data-sobe="${PREP_OK}">${PREP_OK}</b><span>de ${PREP_T} temas que mais caem</span></p>
@@ -116,9 +116,9 @@ troca("""    revisao: () => ({ menu: '#/revisao', titulo: 'Revisão',""",
         <div class="d14-acoes"><button type="button" class="pz-tecla pz-tecla-g" data-vai="">Voltar ao Início</button></div></div>${passagem('a aba Flashcards, com os cartões de verdade')}</div>` }),
     revisao: () => ({ menu: '#/revisao', titulo: 'Revisão',""")
 
-# ---------- 3. os títulos: o jeito do site vira o padrão (os outros continuam à escolha) ----------
+# ---------- 3. os títulos: o marca-texto continua o padrão (ordem do Aaron, 22/12); o liso do site fica em ?tit=app ----------
 troca("window.mudaTitulo(q.get('tit') || 'marca');",
-      """window.mudaTitulo(q.get('tit') || 'app');
+      """window.mudaTitulo(q.get('tit') || 'marca');
   // rodada 15, teste do Aaron: a pista dentro da caixa ou recortada, solta sobre o fundo
   window.mudaPista15 = (v) => { raiz.dataset.pista15 = v === 'solta' ? 'solta' : 'caixa'; try { parent.ajustaQuadros && parent.ajustaQuadros(); } catch (e) { /* aberta sozinha */ } };
   window.mudaPista15(q.get('pista15') || 'caixa');""")

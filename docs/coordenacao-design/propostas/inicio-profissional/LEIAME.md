@@ -43,6 +43,15 @@ tamanho do título do tema no cartão, que muda com o comprimento; o degradê li
 dos flashcards (escolha da rodada, por causa dos "fades" que o Aaron pediu). Sem Lighthouse: é prévia no artefato,
 não tela do site.
 
+**Correção dos títulos (22/12/2026, 15:42):** o Aaron viu a rodada 15 e mandou: "arruma esse título, tá muito feio...
+Você tinha feito o título de uma forma com um tracinho verde na última palavra que tinha ficado bonito. Todos esses
+títulos estão horríveis." Voltou o título marca-texto da rodada 14 em todos os blocos (pincelada lima atrás da última
+parte e o objeto 3D ao lado): Plano de hoje (livros), Flashcards (fichas), Meta da semana (alvo), Meus resultados
+(cronômetro), Sua preparação para a Unesp (barras, em duas linhas na caixa estreita) e Continue de onde parou.
+Tamanhos: 30 px em 1440 e 26 px em 1280; 24 e 22 px nas caixas estreitas. O título liso do site continua à mão em
+`?tit=app`. Testes: 162 de 162. Versão do artefato: `1797964939-a368`. Lição: o título liso da aba da matéria não
+serve para o Início; "a cara do resto do app" vale para caixas, grade e botões, não para os títulos.
+
 Resposta do Aaron: `prototipos/inicio-op2-15` (campos `tela`, `pista`, `comentario`). Versão do artefato:
 `1797957165-a328`. Fontes em `fonte-rodada-15/`. Custo: nenhum.
 
