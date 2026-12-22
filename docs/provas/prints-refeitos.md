@@ -754,3 +754,4 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-22 | ufrr-2026 | 53 | P2ad15810 | 575x754 | 1000x1346 | 18: 26,565,290,746; 18: 298,36,562,211 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47796, porque o editais.ufrr.br não respondeu) |
 | 2026-12-22 | ufrr-2026 | 69 | Pcadfda91 | 575x792 | 1000x1418 | 26: 26,546,290,746; 26: 298,36,562,211 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47796, porque o editais.ufrr.br não respondeu) |
 | 2026-12-22 | unifor-2026-2 | 29 | P4ce35657 | 983x1446 | 1000x2508 | 23: 312,83,572,735 |
+| 2026-12-22 | unitins-2025-1 | 15 | P0ef1d70b | 1000x934 | 1000x938 | 7: 306,667,556,802; 8: 38,36,288,136 |
