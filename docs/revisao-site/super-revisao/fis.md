@@ -60,6 +60,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F08.6 | 66 | 497 | 490 | 66 | 2 de 66 (1ª); 2ª: letras certas em todas, 58 de 64 só com a resolução; 3 das 6 restantes tiveram 3ª correção; Pa2da1a43 (premissa impossível) e Pc845e935 (constante que a prova não dá) ficam no limite, dito no passo; P03da1d67 usa lei geral explicada no passo | Pa2da1a43 (UNIRG 2022/2 q26) CONTESTADO, o dono decide; as demais conferem; P6b504a3e e P5d71170c (preliminares, conferem) |
 | F08.7 | 56 | 448 | 446 | 56 | 4 de 56 (1ª); 2ª: letras certas em todas, 47 de 52 só com a resolução; 3 das 5 restantes tiveram 3ª correção; P6c5e303f (gás monoatômico que a prova não diz) e P44ac83a0 (1 atm, valor a saber) ficam no limite, dito no passo | todas conferem; P0e87de45, Pe1bf4a77 e P1be3a71f com ressalva; P04e4e918 (preliminar, confere) |
 | F08.8 | 33 | 213 | 207 | 33 | 14 de 33 (1ª); 2ª: 18 de 19 letras certas, 11 só com a resolução; Paeaa0a83 (sentido da seta) errada na 2ª, refeita e certa na 3ª; 5 das 8 tiveram 3ª correção, as outras 3 usam lei geral ou trecho escondido pela ferramenta | todas mantidas; P4e91097e (ITA 2020 q15) com ressalva: dois professores marcaram C; P193cf99a com ressalva |
+| F09.1 | 28 | 210 | 207 | 28 | 8 de 28 (1ª); 2ª: letras certas em todas, 17 de 20 só com a resolução; as 3 restantes tiveram 3ª correção | todas conferem; P2df8bfb5 com ressalva |
 
 ## Para a coordenação
 
@@ -318,5 +319,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F09.1 (2ª rodada do leigo), F09.2 (professor novo), F09.3 (professor e leigo); tela de F05 em diante
+## CONTINUAR DE: F09.2 (professor novo), F09.3 (professor e leigo); tela de F05 em diante
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
