@@ -1203,44 +1203,38 @@
    "passos": [
     {
      "faz": "Julgue I e II pelo gráfico",
-     "conta": "alcance: A = B = 1,0 km → I verdadeira | H: A = 1,0 km, B = 0,5 km → II verdadeira",
-     "porque": "As duas curvas saem de x = 0 e voltam ao chão em x = 1,0 km; o topo de A está no dobro da altura do topo de B.",
+     "conta": "alcance: A = 1,0 km e B = 1,0 km | altura máxima: A = 1,0 km e B = 0,5 km",
+     "porque": "As duas curvas voltam ao chão em x = 1,0 km (I verdadeira), e o topo de A está no dobro da altura do topo de B (II verdadeira).",
      "tipo": "localizar"
     },
     {
      "faz": "Julgue IV pelo tempo de voo",
-     "conta": "B: v₀y = √(2 · 10 · 500) = 100 m/s → T = 20 s | A: v₀y = √(2 · 10 · 1000) ≈ 141 m/s → T ≈ 28,3 s → IV falsa",
-     "porque": "Quem sobe mais alto tem v₀y maior e demora mais para subir e descer; o g = 10 m/s² é só para ter números, a conclusão vale para qualquer g.",
-     "tipo": "eliminar"
+     "conta": "0 = v₀y² − 2 × g × H → v₀y = √(2 × g × H) | B: v₀y = √(2 × 10 × 500) → v₀y = 100 m/s | A: v₀y = √(2 × 10 × 1000) → v₀y ≈ 141 m/s | T = (2 × v₀y)/g | B: T = (2 × 100)/10 → T = 20 s | A: T = (2 × 141)/10 → T ≈ 28 s",
+     "porque": "Torricelli liga velocidade e altura: a velocidade vertical de saída, v₀y, zera na altura máxima H (1 km = 1000 m). A gravidade g leva (v₀y)/g para zerá-la, e a descida dura o mesmo: por isso o 2 no tempo de voo T. O enunciado não dá g; usamos 10 m/s². A fica mais tempo no ar: IV falsa.",
+     "tipo": "calcular"
     },
     {
      "faz": "Julgue III pelas velocidades iniciais",
-     "conta": "B: vx = 1000/20 = 50 m/s → v₀ = √(50² + 100²) ≈ 112 m/s | A: vx = 1000/28,3 ≈ 35 m/s → v₀ = √(35,4² + 141²) ≈ 146 m/s → III falsa",
-     "porque": "Mesmo alcance com alturas diferentes exige componentes diferentes; somadas por Pitágoras, dão módulos diferentes.",
-     "tipo": "eliminar"
+     "conta": "vx = d/T | B: vx = 1000/20 → vx = 50 m/s | A: vx = 1000/28 → vx ≈ 36 m/s | v₀² = vx² + v₀y² | B: v₀² = 50² + 100² → v₀² = 12500 → v₀ ≈ 112 m/s | A: v₀² = 36² + 141² → v₀² = 21177 → v₀ ≈ 146 m/s",
+     "porque": "Na horizontal a velocidade vx é constante: alcance d = 1000 m dividido pelo tempo de voo. Como A demora mais para andar o mesmo d, sua vx é menor. As partes horizontal e vertical são perpendiculares e formam a velocidade inicial v₀ por Pitágoras. Os valores são diferentes: III falsa.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Julgue V",
-     "conta": "aceleração = g, constante, nos dois → V verdadeira",
-     "porque": "Sem resistência do ar, a única aceleração é a da gravidade, constante em módulo, direção e sentido: o movimento é uniformemente variado.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Junte as verdadeiras",
-     "conta": "I, II e V",
-     "porque": "III e IV caem; só a alternativa A reúne exatamente I, II e V.",
+     "faz": "Julgue V pela aceleração",
+     "conta": "aceleração de A = aceleração de B = g, constante",
+     "porque": "Sem resistência do ar, só a gravidade age, sempre igual. Movimento uniformemente variado é o de aceleração constante: V verdadeira. Ficam I, II e V: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — somente I, II e V são verdadeiras.",
    "checagem": "Pela razão, sem números: H ∝ v₀y², então dobrar a altura multiplica v₀y por √2, e o tempo de voo também (T ∝ v₀y). Logo os tempos não são iguais (IV falsa), e, com o mesmo alcance em tempos diferentes, os vx também diferem.",
    "erradas": {
-    "B": "Inclui III, falsa: com o mesmo alcance e alturas diferentes, as velocidades iniciais são cerca de 146 m/s (A) e 112 m/s (B). E deixa de fora V, verdadeira.",
-    "C": "Inclui IV, falsa: A sobe mais e fica mais no ar, cerca de 28,3 s contra 20 s de B. E deixa de fora V, verdadeira.",
-    "D": "Deixa de fora I, verdadeira (os dois alcançam 1,0 km), e inclui III, falsa (≈146 m/s contra ≈112 m/s).",
-    "E": "Deixa de fora I e II, verdadeiras pelo gráfico, e inclui III e IV, falsas: velocidades e tempos de voo diferem."
+    "B": "Quem marca B pensa que o mesmo alcance exige a mesma velocidade inicial (III). O projétil A sobe mais e sai a cerca de 146 m/s; o B, a 112 m/s. E a V é verdadeira: a aceleração é g, constante.",
+    "C": "Quem marca C pensa que cair no mesmo ponto leva o mesmo tempo (IV). O projétil A sobe o dobro e fica cerca de 28 s no ar, contra 20 s do B. E a V é verdadeira: a aceleração é g, constante.",
+    "D": "Quem marca D supõe a mesma velocidade inicial (III) e, como as alturas são diferentes, conclui que os alcances também são. O gráfico mostra os dois caindo em x = 1,0 km (I verdadeira); o que muda é a velocidade: 146 m/s e 112 m/s.",
+    "E": "Quem marca E supõe lançamentos iguais em velocidade (III) e em tempo (IV) só porque caem no mesmo ponto. O projétil A sobe mais: sai mais rápido e fica mais tempo no ar. Já I e II se leem direto no gráfico."
    },
-   "armadilha": "Mesmo alcance não significa mesma velocidade inicial nem mesmo tempo no ar: quem sobe mais demora mais.",
+   "armadilha": "Marcar C: concluir que o mesmo alcance dá o mesmo tempo no ar. O projétil A sobe mais e demora mais para cair.",
    "alerta": "Na afirmativa V, \"uniformemente variados\" vale no sentido vetorial: a aceleração é constante (g); a componente horizontal sozinha é uniforme. A banca considera V verdadeira por esse critério.",
    "essencial": {
     "pede": "Quais afirmativas sobre as trajetórias de A e B são verdadeiras.",
@@ -1256,19 +1250,63 @@
   ],
   "quadro": [
    {
-    "linha": "H = v₀y²/(2g) → v₀y = √(2gH)",
-    "nota": "altura máxima dá a componente vertical"
+    "linha": "alcance: A = 1,0 km e B = 1,0 km",
+    "nota": "I verdadeira"
    },
    {
-    "linha": "B: v₀y = 100 m/s, T = 20 s | A: v₀y ≈ 141 m/s, T ≈ 28,3 s",
-    "nota": "tempos diferentes: IV falsa"
+    "linha": "altura máxima: A = 1,0 km e B = 0,5 km",
+    "nota": "II verdadeira"
    },
    {
-    "linha": "B: v₀ ≈ 112 m/s | A: v₀ ≈ 146 m/s",
-    "nota": "velocidades diferentes: III falsa"
+    "linha": "0 = v₀y² − 2 × g × H → v₀y = √(2 × g × H)",
+    "nota": "Torricelli: no topo, vertical zero"
    },
    {
-    "linha": "a = g constante → MUV",
+    "linha": "B: v₀y = √(2 × 10 × 500) → v₀y = 100 m/s",
+    "nota": "vertical de saída de B"
+   },
+   {
+    "linha": "A: v₀y = √(2 × 10 × 1000) → v₀y ≈ 141 m/s",
+    "nota": "vertical de saída de A"
+   },
+   {
+    "linha": "T = (2 × v₀y)/g",
+    "nota": "subida e descida"
+   },
+   {
+    "linha": "B: T = (2 × 100)/10 → T = 20 s",
+    "nota": "tempo de B"
+   },
+   {
+    "linha": "A: T = (2 × 141)/10 → T ≈ 28 s",
+    "nota": "tempo de A: IV falsa"
+   },
+   {
+    "linha": "vx = d/T",
+    "nota": "horizontal constante"
+   },
+   {
+    "linha": "B: vx = 1000/20 → vx = 50 m/s",
+    "nota": "horizontal de B"
+   },
+   {
+    "linha": "A: vx = 1000/28 → vx ≈ 36 m/s",
+    "nota": "horizontal de A"
+   },
+   {
+    "linha": "v₀² = vx² + v₀y²",
+    "nota": "Pitágoras com as duas partes"
+   },
+   {
+    "linha": "B: v₀² = 50² + 100² → v₀² = 12500 → v₀ ≈ 112 m/s",
+    "nota": "velocidade inicial de B"
+   },
+   {
+    "linha": "A: v₀² = 36² + 141² → v₀² = 21177 → v₀ ≈ 146 m/s",
+    "nota": "velocidade inicial de A: III falsa"
+   },
+   {
+    "linha": "aceleração de A = aceleração de B = g, constante",
     "nota": "V verdadeira"
    }
   ],
@@ -1282,7 +1320,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P644941b7": {
   "n": "56",

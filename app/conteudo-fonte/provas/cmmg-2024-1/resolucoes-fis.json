@@ -469,32 +469,32 @@
    "passos": [
     {
      "faz": "Converta a velocidade",
-     "conta": "(72 km/h)/3,6 = 20 m/s",
-     "porque": "A gravidade está em m/s² e a distância em m.",
+     "conta": "v₀ = 72/3,6 → v₀ = 20 m/s",
+     "porque": "1 km tem 1000 m e 1 h tem 3600 s: por isso, de km/h para m/s, divide-se por 3,6. A gravidade está em m/s² e a distância, em m; a velocidade de lançamento v₀ tem de ir em m/s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Decomponha a velocidade",
-     "conta": "vx = 20 × (√2)/2 = 10√2 m/s ; v0y = 10√2 m/s",
-     "porque": "A 45°, seno e cosseno valem (√2)/2: as duas componentes são iguais.",
+     "faz": "Separe a velocidade em duas partes",
+     "conta": "vx = v₀ × cos 45° | v₀y = v₀ × sen 45° | vx = v₀y = 20 × (√2)/2 → vx = v₀y = 10√2 m/s",
+     "porque": "A velocidade inclinada equivale a uma horizontal, vx (cosseno), e uma vertical, v₀y (seno). A 45° (enunciado), seno e cosseno valem (√2)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o tempo até a parede",
-     "conta": "t = 10/(10√2) → t = 1/√2 = (√2)/2 s",
-     "porque": "Na horizontal o movimento é uniforme: tempo = distância/vx.",
+     "conta": "t = d/(vx) | t = 10/(10√2) → t = 1/√2 → t = (√2)/2 s",
+     "porque": "Na horizontal nenhuma força age: vx é constante, e o tempo é distância dividida por velocidade. d = 10 m até a parede vem do enunciado. No fim, multiplique em cima e embaixo por √2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a componente vertical na parede",
-     "conta": "vy = 10√2 − 10 × (√2)/2 → vy = 5√2 m/s",
-     "porque": "Na vertical, a gravidade tira 10 m/s a cada segundo; a bola ainda sobe.",
+     "faz": "Ache a parte vertical na parede",
+     "conta": "vy = v₀y − g × t | vy = 10√2 − 10 × (√2)/2 → vy = 10√2 − 5√2 → vy = 5√2 m/s",
+     "porque": "A gravidade puxa para baixo e tira g = 10 m/s da velocidade vertical a cada segundo. O resultado vy é positivo: a bola ainda sobe quando bate.",
      "tipo": "calcular"
     },
     {
-     "faz": "Junte as componentes",
-     "conta": "v = √((10√2)² + (5√2)²) = √(200 + 50) = √250 = 5√10 m/s",
-     "porque": "As componentes são perpendiculares, então o módulo sai por Pitágoras.",
+     "faz": "Junte as duas partes",
+     "conta": "v² = vx² + vy² | v² = (10√2)² + (5√2)² → v² = 200 + 50 → v² = 250 → v = √(25 × 10) → v = 5√10 m/s",
+     "porque": "As partes horizontal e vertical são perpendiculares, como catetos: a velocidade v na parede é a hipotenusa (Pitágoras). É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -503,9 +503,9 @@
    "erradas": {
     "B": "10√2 é só a componente horizontal vx; faltou juntar a componente vertical que a bola ainda tem.",
     "C": "5√2 é só a componente vertical na chegada; faltou juntar a horizontal, que não muda.",
-    "D": "√2 ≈ 1,4 m/s não confere: só a componente horizontal, que é constante, já vale 10√2 ≈ 14 m/s."
+    "D": "Não confere: só a parte horizontal, que não muda, já vale 10√2 ≈ 14 m/s. O engano que chega perto é responder o tempo até a parede, (√2)/2, em vez da velocidade."
    },
-   "armadilha": "Responder com uma componente só: a velocidade na parede é o módulo do vetor, que junta a horizontal (10√2) e a vertical (5√2).",
+   "armadilha": "Marcar B: responder só a parte horizontal, 10√2. A bola ainda sobe com 5√2 m/s ao bater, e as duas partes se juntam por Pitágoras.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo da velocidade da bola ao atingir a parede a 10 m.",
@@ -521,24 +521,44 @@
   ],
   "quadro": [
    {
-    "linha": "72/3,6 = 20 m/s",
+    "linha": "v₀ = 72/3,6 → v₀ = 20 m/s",
     "nota": "km/h para m/s"
    },
    {
-    "linha": "vx = v0y = 20 × (√2)/2 = 10√2 m/s",
-    "nota": "componentes a 45°"
+    "linha": "vx = v₀ × cos 45°",
+    "nota": "parte horizontal: cosseno"
    },
    {
-    "linha": "t = 10/(10√2) = (√2)/2 s",
-    "nota": "MU na horizontal"
+    "linha": "v₀y = v₀ × sen 45°",
+    "nota": "parte vertical: seno"
    },
    {
-    "linha": "vy = 10√2 − 10 × (√2)/2 = 5√2 m/s",
-    "nota": "MUV na vertical"
+    "linha": "vx = v₀y = 20 × (√2)/2 → vx = v₀y = 10√2 m/s",
+    "nota": "a 45°, as duas são iguais"
    },
    {
-    "linha": "v = √(200 + 50) = √250 = 5√10 m/s",
-    "nota": "Pitágoras"
+    "linha": "t = d/(vx)",
+    "nota": "horizontal: velocidade constante"
+   },
+   {
+    "linha": "t = 10/(10√2) → t = 1/√2 → t = (√2)/2 s",
+    "nota": "tempo até a parede"
+   },
+   {
+    "linha": "vy = v₀y − g × t",
+    "nota": "a gravidade freia a subida"
+   },
+   {
+    "linha": "vy = 10√2 − 10 × (√2)/2 → vy = 10√2 − 5√2 → vy = 5√2 m/s",
+    "nota": "vertical na parede"
+   },
+   {
+    "linha": "v² = vx² + vy²",
+    "nota": "Pitágoras com as duas partes"
+   },
+   {
+    "linha": "v² = (10√2)² + (5√2)² → v² = 200 + 50 → v² = 250 → v = √(25 × 10) → v = 5√10 m/s",
+    "nota": "velocidade na parede"
    }
   ],
   "visual": null,
@@ -553,6 +573,7 @@
    "lote": "fis-0073"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]
