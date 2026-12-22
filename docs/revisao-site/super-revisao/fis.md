@@ -107,7 +107,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   letra E não muda. Sem resolução publicada para comparar (site do Objetivo bloqueado nesta sessão).
 - **Gabarito com ressalva** Pf3199817 (Unicentro 2027 q45, F03.6; oficial C): com 45°, a D, lida como soma de números, também
   dá o peso. C mantida; o alerta registra.
-- **Preliminares conferidos** P707f333f (F08.5, A), P9cfdd21a (F08.5, E), P6d5868c2 (F08.3, C), P55d984ca (F08.3, A), Pea6efa87 (UFRR 2025, F05.1, D), P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
+- **Preliminares conferidos** P6b504a3e e P5d71170c (IME, F08.6, D e D), P707f333f (F08.5, A), P9cfdd21a (F08.5, E), P6d5868c2 (F08.3, C), P55d984ca (F08.3, A), Pea6efa87 (UFRR 2025, F05.1, D), P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
 - **PROVA INTEIRA A CONFERIR: URCA 2027.1 (`urca-2027-1`)**: a banca publicou o gabarito definitivo em 13/11/2026 (há questões
   "NULA" no 1º dia), e o `prova.json` ainda usa o preliminar. Os PDFs não abrem nesta sessão (rede bloqueada):
   https://cdn.blog.estrategiavestibulares.com.br/vestibulares/wp-content/uploads/2026/11/Gabarito-Oficial-1o-dia.pdf e
@@ -188,6 +188,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - PRINT P764fce23 (UNEMAT, F06.1) e Pbf47f189 (FCM-MG, F08.3): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
 - PRINT P802465a0 (F08.3): corte embaixo, a linha da alternativa E (45 °C) aparece pela metade; dá para ler, recortar de novo.
 - PRINT com sobra que não atrapalha: Pbe492471 (Unitins 2022), P639d94cc (ENEM 2024), Pb8074628 (PUC Minas), P78558614 (PUC-SP 2026).
+- DADO, F08.6: texto de busca/acessibilidade com falha, print certo: Pe3edc282 (alternativas vazias), Pfac558a1 (faltam densidade, g e a razão pedida),
+  Pd61b29a7 (enunciado depois das alternativas), P164ac45d (expoentes perdidos), Pf6049394, P8ef6dbbc e P2ab1243e (frações quebradas).
 - DADO, F08.5: P67004c26 (UFJF 2025): a prova não traz o comando e imprime σ = 5,7 sem o 10⁻⁸ (erro da banca, dito na resolução); Pb436a7cf: D extraída
   com trecho do portal Terra colado (print certo); P996770ff (Famerp 2022): na transcrição o 1º verso está centralizado e o 2º à esquerda.
 - DADO, F08.4: P42642b2d (UFT 2023.2 q53): o texto extraído embaralha as fórmulas e traz "0,2 kg" de óleo; o print, que o aluno vê, diz 2,0 kg.
