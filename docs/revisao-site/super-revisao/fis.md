@@ -56,6 +56,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F08.2 | 43 | 378 | 376 | 43 | 9 de 43 (1ª); 2ª: letras certas em todas, 28 de 34 só com a resolução; 4 das 6 restantes tiveram 3ª correção; P776be270 (polegada) e P6272d008 (parte de 0 °C) dependem de dado que a prova não dá, dito no passo | todas conferem; P6272d008, Pebba8947 e Pa3b82fbd com imprecisão da prova, dita no passo |
 | F08.3 | 102 | 848 | 840 | 102 | 31 de 102 (1ª); 2ª: letras certas em todas, 57 de 71 só com a resolução; 7 das 14 restantes tiveram 3ª correção, as outras usam valor conhecido ou leitura da banca, dito no passo | todas conferem; P210886d9 com ressalva; Pca5f62a3 (B) conferida; P6d5868c2 e P55d984ca (preliminares, conferem) |
 | F08.4 | 47 | 392 | 389 | 47 | 7 de 47 (1ª); 2ª: 39 de 40 letras certas, 35 só com a resolução; 4 das 5 restantes tiveram 3ª correção; em P215e58ff o leigo marcou B, contra a oficial A (gabarito contestado) | P215e58ff (UFRR 2024 q32) CONTESTADO, o dono decide; as demais conferem; P42642b2d só tem preliminar (C), confere |
+| F08.5 | 49 | 398 | 391 | 49 | 35 de 49 (1ª); 2ª: 13 de 14 letras certas, 6 só com a resolução; 6 das 8 restantes tiveram 3ª correção; em P78bf7103 o leigo marcou A, contra a oficial D (gabarito contestado) | P78bf7103 (Unicamp Indígena 2022 q19) CONTESTADO, o dono decide; P7af99cc3 e P1fe9a918 com ressalva; P707f333f e P9cfdd21a (preliminares, conferem) |
 
 ## Para a coordenação
 
@@ -89,7 +90,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - **GABARITO CONTESTADO, O DONO DECIDE** P78bf7103 (Unicamp Indígena 2022 q19, F08.5; oficial D, acima da vela por condução): dois professores, sozinhos,
   chegam à A (acima, por convecção), com certeza alta: ar quente que sobe é convecção, e o ar conduz mal. A D acerta a posição e erra o processo; só
   valeria para um objeto encostado na chama, que o enunciado não cita. Não achamos errata (site da Comvest bloqueado aqui). Mesma candidata a
-  "Questão indisponível" ou "anulada pelo Aprendice". A letra não foi mudada; o texto avisa o aluno.
+  "Questão indisponível" ou "anulada pelo Aprendice". A letra não foi mudada; o texto avisa o aluno. O aluno leigo, com esse texto, marcou A na 2ª tentativa.
 - **Gabarito com ressalva** P7af99cc3 (Acafe 2025 Inverno q35, F08.5; oficial C): a V (soro frio, convecção) é discutível e se choca com a IV; o 1º
   professor marcou C, com certeza média, e o 2º, D, com certeza baixa a média. A C vale lendo a V só como a troca no contato.
 - **Gabarito com ressalva** P1fe9a918 (URCA 2025.1 q5, F08.5; B): dois professores: B; a prova diz "final da manhã" onde caberia o começo dela.
@@ -289,5 +290,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F08.5 (2ª rodada do leigo e professor novo), F08.6 (professor e leigo); tela de F05 em diante depois do rebuild
+## CONTINUAR DE: F08.6 (corretor), F08.7 (professor e leigo); rebuild, checa.py e tela de F05 em diante
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
