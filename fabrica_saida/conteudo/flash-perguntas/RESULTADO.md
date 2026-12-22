@@ -1,5 +1,9 @@
 # Revisão das perguntas dos flashcards: resultado (22/12/2026)
 
+Cartão que trocou de resposta tem **id novo** (o desenho e o progresso do aluno são ligados ao id); o id antigo saiu do
+conteúdo e o número não se reaproveita. Lista: `ids-trocados.json`. Os arquivos de `classificacao/` e `lentes/` são o
+registro da revisão e citam os ids antigos.
+
 | Matéria | Cartões | Ficaram | Só respostas aceitas/fonte ajustadas | Pergunta reescrita | Fato trocado |
 |---|---|---|---|---|---|
 | Biologia | 73 | 45 | 10 | 14 | 4 |
@@ -17,10 +21,10 @@
 
 Trocaram de fato (4):
 
-- `bio-d010` — antes: Que enzima da cadeia respiratória o cianeto bloqueia? → **Citocromo c oxidase** · depois: Que etapa da respiração celular quebra a glicose em piruvato, no citosol? → **Glicólise**
-- `bio-d021` — antes: Que regra dá a chance de dois eventos independentes ocorrerem juntos? → **Regra do produto** · depois: Como se chama o indivíduo que tem dois alelos diferentes de um mesmo gene? → **Heterozigoto**
-- `bio-d029` — antes: Mulher portadora de daltonismo × homem normal: chance de filha daltônica? → **Zero** · depois: Que doença hereditária ligada ao cromossomo X prejudica a coagulação do sangue? → **Hemofilia**
-- `bio-d049` — antes: Que gás, liberado em maior quantidade nas queimadas, agrava o efeito estufa? → **Gás carbônico** · depois: Que etapa do ciclo do nitrogênio converte nitrato em N₂, que volta à atmosfera? → **Desnitrificação**
+- `bio-d010` → `bio-d061` — antes: Que enzima da cadeia respiratória o cianeto bloqueia? → **Citocromo c oxidase** · depois: Que etapa da respiração celular quebra a glicose em piruvato, no citosol? → **Glicólise**
+- `bio-d021` → `bio-d062` — antes: Que regra dá a chance de dois eventos independentes ocorrerem juntos? → **Regra do produto** · depois: Como se chama o indivíduo que tem dois alelos diferentes de um mesmo gene? → **Heterozigoto**
+- `bio-d029` → `bio-d063` — antes: Mulher portadora de daltonismo × homem normal: chance de filha daltônica? → **Zero** · depois: Que doença hereditária ligada ao cromossomo X prejudica a coagulação do sangue? → **Hemofilia**
+- `bio-d049` → `bio-d064` — antes: Que gás, liberado em maior quantidade nas queimadas, agrava o efeito estufa? → **Gás carbônico** · depois: Que etapa do ciclo do nitrogênio converte nitrato em N₂, que volta à atmosfera? → **Desnitrificação**
 
 Só a pergunta reescrita (14):
 
@@ -43,12 +47,12 @@ Só a pergunta reescrita (14):
 
 Trocaram de fato (6):
 
-- `mat-d012` — antes: Como se chama a razão cujo denominador é 100? → **Porcentagem** · depois: Em que unidade se expressa a diferença entre duas porcentagens, como de 10% para 12%? → **Ponto percentual**
-- `mat-d019` — antes: Que princípio iguala volumes de sólidos de mesma altura e secções de mesma área? → **Princípio de Cavalieri** · depois: Como se chama a pirâmide cujas quatro faces são triângulos equiláteros? → **Tetraedro regular**
-- `mat-d020` — antes: Como se chama o sólido da esfera entre dois semiplanos com origem no mesmo diâmetro? → **Cunha esférica** · depois: Que relação liga os números de vértices, arestas e faces de um poliedro convexo? → **Relação de Euler**
-- `mat-d041` — antes: Como se chama a equação com a incógnita no expoente, como 2^x = 8? → **Equação exponencial** · depois: Como se chama o logaritmo cuja base é o número e? → **Logaritmo natural**
-- `mat-d050` — antes: Somando 5 a todos os dados, o que acontece com o desvio padrão? → **Inalterado** · depois: Que medida de dispersão é a raiz quadrada da variância? → **Desvio padrão**
-- `mat-d056` — antes: Que índice divide a massa pelo quadrado da altura? → **Índice de massa corporal** · depois: Que relações ligam os coeficientes de uma equação à soma e ao produto de suas raízes? → **Relações de Girard**
+- `mat-d012` → `mat-d061` — antes: Como se chama a razão cujo denominador é 100? → **Porcentagem** · depois: Em que unidade se expressa a diferença entre duas porcentagens, como de 10% para 12%? → **Ponto percentual**
+- `mat-d019` → `mat-d062` — antes: Que princípio iguala volumes de sólidos de mesma altura e secções de mesma área? → **Princípio de Cavalieri** · depois: Como se chama a pirâmide cujas quatro faces são triângulos equiláteros? → **Tetraedro regular**
+- `mat-d020` → `mat-d063` — antes: Como se chama o sólido da esfera entre dois semiplanos com origem no mesmo diâmetro? → **Cunha esférica** · depois: Que relação liga os números de vértices, arestas e faces de um poliedro convexo? → **Relação de Euler**
+- `mat-d041` → `mat-d064` — antes: Como se chama a equação com a incógnita no expoente, como 2^x = 8? → **Equação exponencial** · depois: Como se chama o logaritmo cuja base é o número e? → **Logaritmo natural**
+- `mat-d050` → `mat-d065` — antes: Somando 5 a todos os dados, o que acontece com o desvio padrão? → **Inalterado** · depois: Que medida de dispersão é a raiz quadrada da variância? → **Desvio padrão**
+- `mat-d056` → `mat-d066` — antes: Que índice divide a massa pelo quadrado da altura? → **Índice de massa corporal** · depois: Que relações ligam os coeficientes de uma equação à soma e ao produto de suas raízes? → **Relações de Girard**
 
 Só a pergunta reescrita (16):
 
@@ -73,9 +77,9 @@ Só a pergunta reescrita (16):
 
 Trocaram de fato (3):
 
-- `por-d032` — antes: No registro formal, como fica “A gente vai” em “A gente vai ver isso amanhã”? → **Nós vamos** · depois: Como se chama a discriminação de uma pessoa pelo seu modo de falar? → **Preconceito linguístico**
-- `por-d033` — antes: Que parônimo de “eminente” significa “prestes a acontecer”? → **Iminente** · depois: Como se chama a propriedade de uma mesma palavra ter mais de um sentido? → **Polissemia**
-- `por-d060` — antes: Que palavra de “O governo errou ao cortar verbas da saúde” mostra opinião, típica de editorial? → **Errou** · depois: Que gênero jornalístico, em geral sem assinatura, expressa a opinião do próprio jornal? → **Editorial**
+- `por-d032` → `por-d061` — antes: No registro formal, como fica “A gente vai” em “A gente vai ver isso amanhã”? → **Nós vamos** · depois: Como se chama a discriminação de uma pessoa pelo seu modo de falar? → **Preconceito linguístico**
+- `por-d033` → `por-d062` — antes: Que parônimo de “eminente” significa “prestes a acontecer”? → **Iminente** · depois: Como se chama a propriedade de uma mesma palavra ter mais de um sentido? → **Polissemia**
+- `por-d060` → `por-d063` — antes: Que palavra de “O governo errou ao cortar verbas da saúde” mostra opinião, típica de editorial? → **Errou** · depois: Que gênero jornalístico, em geral sem assinatura, expressa a opinião do próprio jornal? → **Editorial**
 
 Só a pergunta reescrita (7):
 
@@ -91,10 +95,10 @@ Só a pergunta reescrita (7):
 
 Trocaram de fato (4):
 
-- `qui-d004` — antes: Entre Na e Cl, do mesmo período, qual tem maior raio atômico? → **Sódio** · depois: Que propriedade periódica mede a tendência do átomo de atrair os elétrons de uma ligação? → **Eletronegatividade**
-- `qui-d020` — antes: Como se chama a massa, em gramas, de 1 mol de uma substância? → **Massa molar** · depois: Como se chama a média ponderada das massas dos isótopos de um elemento? → **Massa atômica**
-- `qui-d021` — antes: Como se chama o cálculo das quantidades de reagentes e produtos de uma reação? → **Estequiometria** · depois: Que lei afirma que, em sistema fechado, a massa dos reagentes é igual à dos produtos? → **Lei de Lavoisier**
-- `qui-d037` — antes: Que grandeza mede a acidez de uma solução a partir da [H⁺]? → **pH** · depois: Que solução resiste a variações de pH ao receber pequenas quantidades de ácido ou base? → **Solução-tampão**
+- `qui-d004` → `qui-d061` — antes: Entre Na e Cl, do mesmo período, qual tem maior raio atômico? → **Sódio** · depois: Que propriedade periódica mede a tendência do átomo de atrair os elétrons de uma ligação? → **Eletronegatividade**
+- `qui-d020` → `qui-d062` — antes: Como se chama a massa, em gramas, de 1 mol de uma substância? → **Massa molar** · depois: Como se chama a média ponderada das massas dos isótopos de um elemento? → **Massa atômica**
+- `qui-d021` → `qui-d063` — antes: Como se chama o cálculo das quantidades de reagentes e produtos de uma reação? → **Estequiometria** · depois: Que lei afirma que, em sistema fechado, a massa dos reagentes é igual à dos produtos? → **Lei de Lavoisier**
+- `qui-d037` → `qui-d064` — antes: Que grandeza mede a acidez de uma solução a partir da [H⁺]? → **pH** · depois: Que solução resiste a variações de pH ao receber pequenas quantidades de ácido ou base? → **Solução-tampão**
 
 Só a pergunta reescrita (20):
 
@@ -123,14 +127,14 @@ Só a pergunta reescrita (20):
 
 Trocaram de fato (8):
 
-- `fis-d004` — antes: Que sistema de unidades tem sete unidades de base, como metro e quilograma? → **Sistema Internacional** · depois: Como se classifica a grandeza que precisa de módulo, direção e sentido para ficar definida? → **Vetorial**
-- `fis-d010` — antes: Travessia de rio: como se chama a velocidade da correnteza em relação à margem? → **Velocidade de arrastamento** · depois: Como se chama a velocidade de um corpo medida por um observador que também se move? → **Velocidade relativa**
-- `fis-d019` — antes: Qual o trabalho da força centrípeta num movimento circular uniforme? → **Zero** · depois: Que resultante do movimento circular uniforme só muda a direção da velocidade? → **Centrípeta**
-- `fis-d031` — antes: Gelo a 0 °C derretendo recebe calor: o que ocorre com sua temperatura? → **Constante** · depois: Como se chama o calor que muda o estado físico de um corpo sem mudar sua temperatura? → **Calor latente**
-- `fis-d032` — antes: Que lei rege o gás que muda de volume à temperatura constante? → **Lei de Boyle** · depois: Como se chama a transformação de um gás que ocorre à temperatura constante? → **Isotérmica**
-- `fis-d042` — antes: No eclipse solar, que astro fica entre o Sol e a Terra? → **Lua** · depois: Como se chama a região de sombra parcial, de onde se vê o eclipse parcial do Sol? → **Penumbra**
-- `fis-d059` — antes: Em que sentido aponta o campo elétrico de uma carga puntiforme positiva? → **Para fora** · depois: Que grandeza vetorial mede a força elétrica por unidade de carga em um ponto do espaço? → **Campo elétrico**
-- `fis-d064` — antes: Ímã aproxima o polo norte de uma espira: que polo surge na face voltada para o ímã? → **Norte** · depois: Que lei diz que a corrente induzida se opõe à variação do fluxo magnético que a criou? → **Lei de Lenz**
+- `fis-d004` → `fis-d067` — antes: Que sistema de unidades tem sete unidades de base, como metro e quilograma? → **Sistema Internacional** · depois: Como se classifica a grandeza que precisa de módulo, direção e sentido para ficar definida? → **Vetorial**
+- `fis-d010` → `fis-d068` — antes: Travessia de rio: como se chama a velocidade da correnteza em relação à margem? → **Velocidade de arrastamento** · depois: Como se chama a velocidade de um corpo medida por um observador que também se move? → **Velocidade relativa**
+- `fis-d019` → `fis-d069` — antes: Qual o trabalho da força centrípeta num movimento circular uniforme? → **Zero** · depois: Que resultante do movimento circular uniforme só muda a direção da velocidade? → **Centrípeta**
+- `fis-d031` → `fis-d070` — antes: Gelo a 0 °C derretendo recebe calor: o que ocorre com sua temperatura? → **Constante** · depois: Como se chama o calor que muda o estado físico de um corpo sem mudar sua temperatura? → **Calor latente**
+- `fis-d032` → `fis-d071` — antes: Que lei rege o gás que muda de volume à temperatura constante? → **Lei de Boyle** · depois: Como se chama a transformação de um gás que ocorre à temperatura constante? → **Isotérmica**
+- `fis-d042` → `fis-d072` — antes: No eclipse solar, que astro fica entre o Sol e a Terra? → **Lua** · depois: Como se chama a região de sombra parcial, de onde se vê o eclipse parcial do Sol? → **Penumbra**
+- `fis-d059` → `fis-d073` — antes: Em que sentido aponta o campo elétrico de uma carga puntiforme positiva? → **Para fora** · depois: Que grandeza vetorial mede a força elétrica por unidade de carga em um ponto do espaço? → **Campo elétrico**
+- `fis-d064` → `fis-d074` — antes: Ímã aproxima o polo norte de uma espira: que polo surge na face voltada para o ímã? → **Norte** · depois: Que lei diz que a corrente induzida se opõe à variação do fluxo magnético que a criou? → **Lei de Lenz**
 
 Só a pergunta reescrita (14):
 
@@ -153,11 +157,11 @@ Só a pergunta reescrita (14):
 
 Trocaram de fato (5):
 
-- `fs-d013` — antes: Em ‘democracia’, o que significa o radical grego ‘kratos’? → **Poder** · depois: Como se chama o Estado em que os governantes também estão submetidos às leis? → **Estado de direito**
-- `fs-d034` — antes: Que lei de 2003 tornou obrigatório o ensino de cultura afro-brasileira? → **Lei 10.639** · depois: Que tipo social, em Raízes do Brasil, leva os afetos da vida privada à vida pública? → **Homem cordial**
-- `fs-d038` — antes: Para Stuart Hall, como é a identidade pós-moderna, formada por várias identidades? → **Fragmentada** · depois: Que conceito da antropologia designa o reconhecimento do outro como diferente de si? → **Alteridade**
-- `fs-d049` — antes: Que lei de 2012 criou cotas para egressos de escola pública nas federais? → **Lei 12.711** · depois: Que políticas, como as cotas raciais, buscam corrigir desigualdades históricas? → **Ações afirmativas**
-- `fs-d065` — antes: Como Eli Pariser chama o isolamento criado por algoritmos de personalização? → **Bolha de filtro** · depois: Como se chama o contexto em que emoções e crenças moldam a opinião pública mais que os fatos? → **Pós-verdade**
+- `fs-d013` → `fs-d067` — antes: Em ‘democracia’, o que significa o radical grego ‘kratos’? → **Poder** · depois: Como se chama o Estado em que os governantes também estão submetidos às leis? → **Estado de direito**
+- `fs-d034` → `fs-d068` — antes: Que lei de 2003 tornou obrigatório o ensino de cultura afro-brasileira? → **Lei 10.639** · depois: Que tipo social, em Raízes do Brasil, leva os afetos da vida privada à vida pública? → **Homem cordial**
+- `fs-d038` → `fs-d069` — antes: Para Stuart Hall, como é a identidade pós-moderna, formada por várias identidades? → **Fragmentada** · depois: Que conceito da antropologia designa o reconhecimento do outro como diferente de si? → **Alteridade**
+- `fs-d049` → `fs-d070` — antes: Que lei de 2012 criou cotas para egressos de escola pública nas federais? → **Lei 12.711** · depois: Que políticas, como as cotas raciais, buscam corrigir desigualdades históricas? → **Ações afirmativas**
+- `fs-d065` → `fs-d071` — antes: Como Eli Pariser chama o isolamento criado por algoritmos de personalização? → **Bolha de filtro** · depois: Como se chama o contexto em que emoções e crenças moldam a opinião pública mais que os fatos? → **Pós-verdade**
 
 Só a pergunta reescrita (14):
 
@@ -180,11 +184,11 @@ Só a pergunta reescrita (14):
 
 Trocaram de fato (5):
 
-- `geo-d043` — antes: Que processo da cana reabsorve parte do CO2 emitido na queima do etanol? → **Fotossíntese** · depois: Que camada geológica, sob o mar do Sudeste, fornece a maior parte do petróleo do Brasil? → **Pré-sal**
-- `geo-d047` — antes: Que conferência de 1884-1885 regulou a partilha colonial da África? → **Conferência de Berlim** · depois: Que povo sem Estado próprio vive dividido entre Turquia, Iraque, Irã e Síria? → **Curdos**
-- `geo-d048` — antes: Que termo fecha o nome do meio atual em Milton Santos: técnico-científico-…? → **Informacional** · depois: Como Milton Santos chama o meio geográfico atual, o da globalização? → **Meio técnico-científico-informacional**
-- `geo-d049` — antes: Como se chama a transferência de fábricas para países com custo de produção menor? → **Deslocalização** · depois: Como se chamam as empresas que espalham as etapas da produção por vários países? → **Transnacionais**
-- `geo-d051` — antes: Que comissão da ONU, com Prebisch, formulou a tese da deterioração dos termos de troca? → **Cepal** · depois: Como se chama o aumento do peso de commodities agrícolas e minerais na exportação de um país? → **Reprimarização**
+- `geo-d043` → `geo-d067` — antes: Que processo da cana reabsorve parte do CO2 emitido na queima do etanol? → **Fotossíntese** · depois: Que camada geológica, sob o mar do Sudeste, fornece a maior parte do petróleo do Brasil? → **Pré-sal**
+- `geo-d047` → `geo-d068` — antes: Que conferência de 1884-1885 regulou a partilha colonial da África? → **Conferência de Berlim** · depois: Que povo sem Estado próprio vive dividido entre Turquia, Iraque, Irã e Síria? → **Curdos**
+- `geo-d048` → `geo-d069` — antes: Que termo fecha o nome do meio atual em Milton Santos: técnico-científico-…? → **Informacional** · depois: Como Milton Santos chama o meio geográfico atual, o da globalização? → **Meio técnico-científico-informacional**
+- `geo-d049` → `geo-d070` — antes: Como se chama a transferência de fábricas para países com custo de produção menor? → **Deslocalização** · depois: Como se chamam as empresas que espalham as etapas da produção por vários países? → **Transnacionais**
+- `geo-d051` → `geo-d071` — antes: Que comissão da ONU, com Prebisch, formulou a tese da deterioração dos termos de troca? → **Cepal** · depois: Como se chama o aumento do peso de commodities agrícolas e minerais na exportação de um país? → **Reprimarização**
 
 Só a pergunta reescrita (12):
 
@@ -205,14 +209,14 @@ Só a pergunta reescrita (12):
 
 Trocaram de fato (8):
 
-- `his-d001` — antes: Em Atenas, no século V a.C., quem podia votar na assembleia? → **Cidadãos** · depois: Como eram chamados os estrangeiros livres que viviam em Atenas sem direitos políticos? → **Metecos**
-- `his-d002` — antes: Como se chamava a educação militar e estatal dos jovens de Esparta? → **Agogê** · depois: Como se chamavam os servos do Estado espartano que cultivavam as terras dos cidadãos? → **Hilotas**
-- `his-d025` — antes: Que lei de 13 de maio de 1888 aboliu a escravidão no Brasil? → **Lei Áurea** · depois: Que lei de 1871 tirou da escravidão os filhos de escravizadas nascidos a partir dela? → **Lei do Ventre Livre**
-- `his-d026` — antes: Como eram chamados os grandes cafeicultores do Vale do Paraíba no Império? → **Barões do café** · depois: Que poder permitia a D. Pedro II dissolver a Câmara e demitir o gabinete de ministros? → **Poder Moderador**
-- `his-d027` — antes: Que episódio de 7 de setembro de 1822 marcou a ruptura com Portugal? → **Grito do Ipiranga** · depois: Que revolução, iniciada em Portugal em 1820, exigiu a volta de D. João VI a Lisboa? → **Revolução do Porto**
-- `his-d045` — antes: Que canção de Chico e Gil, de 1973, fazia o ouvinte escutar “cale-se”? → **Cálice** · depois: Que movimento de 1967-68, de Caetano Veloso e Gilberto Gil, uniu rock e cultura popular? → **Tropicalismo**
-- `his-d055` — antes: Que princípio da Conferência de Berlim (1884-85) definia a posse na África? → **Ocupação efetiva** · depois: Que conferência de 1884-85 fixou as regras da partilha da África entre potências europeias? → **Conferência de Berlim**
-- `his-d057` — antes: Que arquiduque austríaco foi assassinado em Sarajevo em 1914? → **Francisco Ferdinando** · depois: Que tratado de 1919 responsabilizou a Alemanha pela guerra e lhe impôs pesadas reparações? → **Tratado de Versalhes**
+- `his-d001` → `his-d067` — antes: Em Atenas, no século V a.C., quem podia votar na assembleia? → **Cidadãos** · depois: Como eram chamados os estrangeiros livres que viviam em Atenas sem direitos políticos? → **Metecos**
+- `his-d002` → `his-d068` — antes: Como se chamava a educação militar e estatal dos jovens de Esparta? → **Agogê** · depois: Como se chamavam os servos do Estado espartano que cultivavam as terras dos cidadãos? → **Hilotas**
+- `his-d025` → `his-d069` — antes: Que lei de 13 de maio de 1888 aboliu a escravidão no Brasil? → **Lei Áurea** · depois: Que lei de 1871 tirou da escravidão os filhos de escravizadas nascidos a partir dela? → **Lei do Ventre Livre**
+- `his-d026` → `his-d070` — antes: Como eram chamados os grandes cafeicultores do Vale do Paraíba no Império? → **Barões do café** · depois: Que poder permitia a D. Pedro II dissolver a Câmara e demitir o gabinete de ministros? → **Poder Moderador**
+- `his-d027` → `his-d071` — antes: Que episódio de 7 de setembro de 1822 marcou a ruptura com Portugal? → **Grito do Ipiranga** · depois: Que revolução, iniciada em Portugal em 1820, exigiu a volta de D. João VI a Lisboa? → **Revolução do Porto**
+- `his-d045` → `his-d072` — antes: Que canção de Chico e Gil, de 1973, fazia o ouvinte escutar “cale-se”? → **Cálice** · depois: Que movimento de 1967-68, de Caetano Veloso e Gilberto Gil, uniu rock e cultura popular? → **Tropicalismo**
+- `his-d055` → `his-d073` — antes: Que princípio da Conferência de Berlim (1884-85) definia a posse na África? → **Ocupação efetiva** · depois: Que conferência de 1884-85 fixou as regras da partilha da África entre potências europeias? → **Conferência de Berlim**
+- `his-d057` → `his-d074` — antes: Que arquiduque austríaco foi assassinado em Sarajevo em 1914? → **Francisco Ferdinando** · depois: Que tratado de 1919 responsabilizou a Alemanha pela guerra e lhe impôs pesadas reparações? → **Tratado de Versalhes**
 
 Só a pergunta reescrita (10):
 
@@ -231,30 +235,30 @@ Só a pergunta reescrita (10):
 
 Trocaram de fato (24):
 
-- `ing-d004` — antes: Que adjetivo em português equivale a ‘not expensive’? → **Barato** · depois: Em ‘Few students passed the test’, quantos alunos passaram? → **Poucos**
-- `ing-d005` — antes: Em ‘not only A but also B’, o que significa ‘but also’? → **Mas também** · depois: Em ‘She is not only smart but also kind’, que relação ‘not only… but also’ indica? → **Adição**
-- `ing-d008` — antes: O texto diz ‘a weak link’. O que significa ‘weak’? → **Fraco** · depois: Em ‘There is a lack of evidence’, o que significa ‘lack’? → **Falta**
-- `ing-d011` — antes: Em que quadrinho a tirinha costuma trazer a quebra de expectativa? → **Último** · depois: Em ‘The cartoon makes fun of politicians’, o que a charge faz com os políticos? → **Zomba**
-- `ing-d012` — antes: Como se diz, em inglês, ‘charge’ (desenho político de um quadro só)? → **Cartoon** · depois: Em ‘It rained; therefore, the game was canceled’, o que significa ‘therefore’? → **Portanto**
-- `ing-d013` — antes: Em ‘thought bubble’, o que significa a expressão? → **Balão de pensamento** · depois: Em ‘Hurry up; otherwise, we will miss the bus’, o que significa ‘otherwise’? → **Caso contrário**
-- `ing-d014` — antes: Em ‘a funny meme’, o que significa ‘funny’? → **Engraçado** · depois: Em ‘It was just a misunderstanding’, o que significa ‘misunderstanding’? → **Mal-entendido**
-- `ing-d015` — antes: Como se diz, em inglês, ‘tirinha de jornal’? → **Comic strip** · depois: Em ‘After many attempts, she eventually passed’, o que significa ‘eventually’? → **Por fim**
-- `ing-d021` — antes: Em que parte do parágrafo costuma estar a frase-tópico? → **Início** · depois: Em ‘Pollution is a serious health issue’, o que significa ‘issue’? → **Problema**
-- `ing-d024` — antes: Num texto, a ideia mais repetida (com sinônimos) costuma indicar o quê? → **Tema** · depois: Em ‘I don’t know whether she will come’, o que significa ‘whether’? → **Se**
-- `ing-d025` — antes: Como se chama, em inglês, a manchete de uma notícia? → **Headline** · depois: Em ‘The story made headlines around the world’, o que significa ‘headlines’? → **Manchetes**
-- `ing-d027` — antes: Como se diz, em inglês, a legenda de uma foto? → **Caption** · depois: Em ‘Read the excerpt from the article’, o que significa ‘excerpt’? → **Trecho**
-- `ing-d029` — antes: Como se diz, em inglês, ‘público-alvo’? → **Target audience** · depois: Em ‘The main purpose of the poster is to inform’, o que significa ‘purpose’? → **Objetivo**
-- `ing-d030` — antes: Qual o objetivo de um texto com passos numerados e verbos no imperativo? → **Instruir** · depois: Em ‘The poster warns people about online scams’, o que o cartaz faz? → **Alerta**
-- `ing-d031` — antes: Como se chama a frase curta e memorável que resume um anúncio? → **Slogan** · depois: Em ‘I saw an advertisement for a new phone’, o que significa ‘advertisement’? → **Anúncio**
-- `ing-d032` — antes: Que função da linguagem predomina em ‘Buy now!’? → **Apelativa** · depois: Em ‘It might rain tonight’, que ideia o modal ‘might’ expressa? → **Possibilidade**
-- `ing-d034` — antes: Num poema escrito com ‘I’, quem fala? → **Eu lírico** · depois: Em ‘I love the lyrics of this song’, o que significa ‘lyrics’? → **Letra**
-- `ing-d035` — antes: Que traço tem quem tem ‘a heart of stone’? → **Frieza** · depois: De que expressão ‘gonna’, comum em letras de canção, é a forma reduzida? → **Going to**
-- `ing-d036` — antes: Que parte repetida da canção reforça sua ideia central? → **Refrão** · depois: Em ‘We will go unless it rains’, o que significa ‘unless’? → **A menos que**
-- `ing-d039` — antes: Que tipo de enunciado a expressão ‘I think’ introduz? → **Opinião** · depois: Em ‘It is likely that prices will rise’, o que significa ‘likely’? → **Provável**
-- `ing-d040` — antes: Que texto do jornal defende a opinião do próprio jornal? → **Editorial** · depois: Em ‘The findings of the study were published’, o que significa ‘findings’? → **Descobertas**
-- `ing-d051` — antes: Em ‘That car cost an arm and a leg’, que adjetivo em português descreve o carro? → **Caro** · depois: Em ‘He called me out of the blue’, o que significa ‘out of the blue’? → **De repente**
-- `ing-d052` — antes: Em ‘The test was a piece of cake’, como foi a prova? → **Fácil** · depois: Em ‘The festival took place in March’, o que significa ‘took place’? → **Aconteceu**
-- `ing-d053` — antes: Em ‘She looked after her brother’, o que significa ‘looked after’? → **Cuidou** · depois: Em ‘She found out the truth’, o que significa ‘found out’? → **Descobriu**
+- `ing-d004` → `ing-d068` — antes: Que adjetivo em português equivale a ‘not expensive’? → **Barato** · depois: Em ‘Few students passed the test’, quantos alunos passaram? → **Poucos**
+- `ing-d005` → `ing-d069` — antes: Em ‘not only A but also B’, o que significa ‘but also’? → **Mas também** · depois: Em ‘She is not only smart but also kind’, que relação ‘not only… but also’ indica? → **Adição**
+- `ing-d008` → `ing-d070` — antes: O texto diz ‘a weak link’. O que significa ‘weak’? → **Fraco** · depois: Em ‘There is a lack of evidence’, o que significa ‘lack’? → **Falta**
+- `ing-d011` → `ing-d071` — antes: Em que quadrinho a tirinha costuma trazer a quebra de expectativa? → **Último** · depois: Em ‘The cartoon makes fun of politicians’, o que a charge faz com os políticos? → **Zomba**
+- `ing-d012` → `ing-d072` — antes: Como se diz, em inglês, ‘charge’ (desenho político de um quadro só)? → **Cartoon** · depois: Em ‘It rained; therefore, the game was canceled’, o que significa ‘therefore’? → **Portanto**
+- `ing-d013` → `ing-d073` — antes: Em ‘thought bubble’, o que significa a expressão? → **Balão de pensamento** · depois: Em ‘Hurry up; otherwise, we will miss the bus’, o que significa ‘otherwise’? → **Caso contrário**
+- `ing-d014` → `ing-d074` — antes: Em ‘a funny meme’, o que significa ‘funny’? → **Engraçado** · depois: Em ‘It was just a misunderstanding’, o que significa ‘misunderstanding’? → **Mal-entendido**
+- `ing-d015` → `ing-d075` — antes: Como se diz, em inglês, ‘tirinha de jornal’? → **Comic strip** · depois: Em ‘After many attempts, she eventually passed’, o que significa ‘eventually’? → **Por fim**
+- `ing-d021` → `ing-d076` — antes: Em que parte do parágrafo costuma estar a frase-tópico? → **Início** · depois: Em ‘Pollution is a serious health issue’, o que significa ‘issue’? → **Problema**
+- `ing-d024` → `ing-d077` — antes: Num texto, a ideia mais repetida (com sinônimos) costuma indicar o quê? → **Tema** · depois: Em ‘I don’t know whether she will come’, o que significa ‘whether’? → **Se**
+- `ing-d025` → `ing-d078` — antes: Como se chama, em inglês, a manchete de uma notícia? → **Headline** · depois: Em ‘The story made headlines around the world’, o que significa ‘headlines’? → **Manchetes**
+- `ing-d027` → `ing-d079` — antes: Como se diz, em inglês, a legenda de uma foto? → **Caption** · depois: Em ‘Read the excerpt from the article’, o que significa ‘excerpt’? → **Trecho**
+- `ing-d029` → `ing-d080` — antes: Como se diz, em inglês, ‘público-alvo’? → **Target audience** · depois: Em ‘The main purpose of the poster is to inform’, o que significa ‘purpose’? → **Objetivo**
+- `ing-d030` → `ing-d081` — antes: Qual o objetivo de um texto com passos numerados e verbos no imperativo? → **Instruir** · depois: Em ‘The poster warns people about online scams’, o que o cartaz faz? → **Alerta**
+- `ing-d031` → `ing-d082` — antes: Como se chama a frase curta e memorável que resume um anúncio? → **Slogan** · depois: Em ‘I saw an advertisement for a new phone’, o que significa ‘advertisement’? → **Anúncio**
+- `ing-d032` → `ing-d083` — antes: Que função da linguagem predomina em ‘Buy now!’? → **Apelativa** · depois: Em ‘It might rain tonight’, que ideia o modal ‘might’ expressa? → **Possibilidade**
+- `ing-d034` → `ing-d084` — antes: Num poema escrito com ‘I’, quem fala? → **Eu lírico** · depois: Em ‘I love the lyrics of this song’, o que significa ‘lyrics’? → **Letra**
+- `ing-d035` → `ing-d085` — antes: Que traço tem quem tem ‘a heart of stone’? → **Frieza** · depois: De que expressão ‘gonna’, comum em letras de canção, é a forma reduzida? → **Going to**
+- `ing-d036` → `ing-d086` — antes: Que parte repetida da canção reforça sua ideia central? → **Refrão** · depois: Em ‘We will go unless it rains’, o que significa ‘unless’? → **A menos que**
+- `ing-d039` → `ing-d087` — antes: Que tipo de enunciado a expressão ‘I think’ introduz? → **Opinião** · depois: Em ‘It is likely that prices will rise’, o que significa ‘likely’? → **Provável**
+- `ing-d040` → `ing-d088` — antes: Que texto do jornal defende a opinião do próprio jornal? → **Editorial** · depois: Em ‘The findings of the study were published’, o que significa ‘findings’? → **Descobertas**
+- `ing-d051` → `ing-d089` — antes: Em ‘That car cost an arm and a leg’, que adjetivo em português descreve o carro? → **Caro** · depois: Em ‘He called me out of the blue’, o que significa ‘out of the blue’? → **De repente**
+- `ing-d052` → `ing-d090` — antes: Em ‘The test was a piece of cake’, como foi a prova? → **Fácil** · depois: Em ‘The festival took place in March’, o que significa ‘took place’? → **Aconteceu**
+- `ing-d053` → `ing-d091` — antes: Em ‘She looked after her brother’, o que significa ‘looked after’? → **Cuidou** · depois: Em ‘She found out the truth’, o que significa ‘found out’? → **Descobriu**
 
 Só a pergunta reescrita (8):
 
