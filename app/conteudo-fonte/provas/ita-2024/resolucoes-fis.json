@@ -723,40 +723,52 @@
    "pista": "Escreva a altura da sombra na parede em função da altura da lâmpada, e descubra a partir de que altura da lâmpada essa sombra começa a existir.",
    "passos": [
     {
-     "faz": "Relacione a sombra à altura da lâmpada",
-     "conta": "(y − h)/a = (h − s)/(2a) → h − s = 2(y − h) → s = 3h − 2y",
-     "porque": "O raio desce de y até h em uma distância horizontal a (da lâmpada ao objeto) e continua com a mesma inclinação por mais 2a até a parede.",
+     "faz": "Dê nome às alturas",
+     "conta": "lâmpada: altura y | topo da sombra na parede: altura s",
+     "porque": "A lâmpada cai, e y diminui. O raio que passa pelo topo do objeto (altura h) marca o topo da sombra na parede.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Monte a proporção",
+     "conta": "(y − h)/a = (h − s)/(2a)",
+     "porque": "A luz anda em linha reta: é um só raio, com a mesma inclinação. Da lâmpada ao objeto ele desce y − h na distância a; do objeto à parede desce h − s na distância 2a (figura).",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Isole s",
+     "conta": "2(y − h) = h − s → s = h − 2y + 2h → s = 3h − 2y",
+     "porque": "O a cancela, e o 2 passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache quando a sombra chega à parede",
-     "conta": "s = 0 → 3h − 2y = 0 → y = 3h/2",
-     "porque": "Com a lâmpada acima de 3h/2, o raio que passa no topo do objeto bate no chão antes da parede; a sombra começa na parede quando y = 3h/2.",
+     "conta": "0 = 3h − 2y → 2y = 3h → y = 3h/2",
+     "porque": "A sombra aparece na parede pelo pé dela: s = 0. Com a lâmpada mais alta que isso, a sombra cai toda no chão.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a velocidade da lâmpada nesse instante",
-     "conta": "Δy = H − 3h/2 → v = √(2g(H − 3h/2))",
-     "porque": "A lâmpada parte do repouso do teto e cai livremente H − 3h/2 até esse instante.",
+     "conta": "v² = 2gΔy → v² = 2g(H − 3h/2) → v = √(2g(H − 3h/2))",
+     "porque": "Queda livre a partir do repouso: use a equação de Torricelli, que não pede o tempo. g é a aceleração da gravidade e Δy, quanto a lâmpada caiu: de H até 3h/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Derive a relação da sombra",
-     "conta": "s = 3h − 2y → |v_sombra| = 2 · v_lâmpada → 2√(2g(H − 3h/2))",
-     "porque": "Cada metro que a lâmpada desce faz a sombra subir 2 m na parede, porque a parede está ao dobro da distância (2a contra a).",
-     "tipo": "concluir"
+     "faz": "Passe para a velocidade da sombra",
+     "conta": "v da sombra = 2v → v da sombra = 2√(2g(H − 3h/2))",
+     "porque": "Em s = 3h − 2y, cada metro que y diminui faz s aumentar 2 m, no mesmo tempo. A sombra sobe com o dobro da velocidade. Alternativa D.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa D — 2√(2g(H − 3h/2)).",
    "checagem": "Caso particular: com h = 0 (objeto rente ao chão) a sombra só chega à parede quando a lâmpada toca o chão (y = 0), e a velocidade seria 2√(2gH): a fórmula dá exatamente isso. A condição h < H/2 garante H − 3h/2 > 0.",
    "erradas": {
-    "A": "É a velocidade da própria lâmpada, √(2g(H − 3h/2)); faltou o fator 2 da semelhança (a parede está a 2a do objeto e a lâmpada a a).",
+    "A": "Para na velocidade da lâmpada, √(2g(H − 3h/2)). A pergunta é a da sombra: a parede está ao dobro da distância (2a contra a), e a sombra anda o dobro.",
     "B": "Sai de supor que a sombra começa quando a lâmpada chega à altura h do objeto, e ainda sem o fator 2: √(2g(H − h)). A sombra começa com a lâmpada em 3h/2.",
     "C": "Sai de inverter a razão da semelhança (a/2a em vez de 2a/a): (1/2)√(2g(H − 3h/2)). A sombra é mais rápida que a lâmpada, não mais lenta.",
     "E": "Sai de usar a altura errada de início: 2√(2g(H − h)) supõe a sombra na parede com a lâmpada em h; pela semelhança ela começa em y = 3h/2."
    },
-   "armadilha": "Achar que a sombra começa a subir na parede quando a lâmpada passa pela altura do objeto; pela semelhança, isso acontece com a lâmpada em 3h/2.",
-   "alerta": "",
+   "armadilha": "Achar que a sombra chega à parede quando a lâmpada passa pela altura h do objeto e marcar E. Isso ocorre antes, com a lâmpada em 3h/2.",
+   "alerta": "A velocidade da sombra aumenta durante a queda. As alternativas dão o valor no instante em que ela começa a aparecer na parede.",
    "essencial": {
     "pede": "O módulo da velocidade da sombra na parede no instante em que ela começa a ser projetada nela.",
     "chave": "s = 3h − 2y: a sombra aparece com y = 3h/2 e anda 2 vezes mais rápido que a lâmpada, v = 2√(2g(H − 3h/2)).",
@@ -772,23 +784,23 @@
   "quadro": [
    {
     "linha": "(y − h)/a = (h − s)/(2a)",
-    "nota": "semelhança de triângulos"
+    "nota": "mesma inclinação"
    },
    {
     "linha": "s = 3h − 2y",
-    "nota": "altura da sombra na parede"
+    "nota": "altura da sombra"
    },
    {
-    "linha": "s = 0 → y = 3h/2",
-    "nota": "instante em que a sombra chega à parede"
+    "linha": "y = 3h/2",
+    "nota": "sombra chega à parede"
    },
    {
-    "linha": "v_lâmpada = √(2g(H − 3h/2))",
-    "nota": "queda livre de H até 3h/2"
+    "linha": "v = √(2g(H − 3h/2))",
+    "nota": "velocidade da lâmpada"
    },
    {
-    "linha": "v_sombra = 2 · v_lâmpada = 2√(2g(H − 3h/2))",
-    "nota": "alternativa D"
+    "linha": "v da sombra = 2√(2g(H − 3h/2))",
+    "nota": "velocidade da sombra"
    }
   ],
   "visual": null,
@@ -801,7 +813,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4c7b1c15": {
   "n": "7",
