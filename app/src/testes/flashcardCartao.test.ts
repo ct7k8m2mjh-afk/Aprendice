@@ -147,13 +147,21 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
   // o botão do próximo: o círculo com a seta desenhada, dentro do cartão (padrão desde 18/12/2026; o botão escuro saiu)
   const seta = () => el.querySelector<HTMLButtonElement>('.fcard .fcard-px')!;
 
-  it('frente: só a pergunta, o campo de uma linha, Corrigir e Não sei; a pilha diz o próximo', () => {
+  it('frente: a pergunta e a caixa de resposta (campo, Enviar resposta, Pedir pista e Ver gabarito); a linha diz o próximo', () => {
     expect(el.querySelector('.fcard-perg')?.textContent).toBe(HEMO.frente);
     expect(el.querySelector('input.fcard-linha')?.getAttribute('type')).toBe('text');
-    expect(botao('Corrigir')).toBeTruthy();
-    expect(botao('Não sei')).toBeTruthy();
+    // a caixa de resposta do modelo do dono (aprovada em 22/12/2026, no lugar de Corrigir e Não sei)
+    expect(el.querySelector('.fcard-caixa label')?.textContent).toBe('Sua resposta');
+    expect(botao('Enviar resposta').getAttribute('aria-disabled')).toBe('true');
+    expect(botao('Pedir pista')).toBeTruthy();
+    expect(botao('Ver gabarito')).toBeTruthy();
+    expect(botao('Corrigir')).toBeUndefined();
+    expect(botao('Não sei')).toBeUndefined();
     expect(el.querySelector('.fcard-prox')?.textContent).toContain('Próximo: Química');
     expect(el.querySelector('.fcard-prox')?.textContent).toContain('+7 cartões');
+    // as cartas em leque atrás do cartão: uma para cada próximo cartão (até 3), fora da leitura de tela
+    expect(el.querySelectorAll('.fcard-leque[aria-hidden] .fcard-lq').length).toBe(2);
+    expect(el.querySelector('.fcard')!.className).toMatch(/\bfcard-n\b/);
     expect(el.querySelector('.fcard-faixa')).toBeNull(); // cartão sem desenho: só a pergunta, sem faixa vazia nem a arte da matéria
   });
   it('acento: "Você acertou", a palavra certa com o ó marcado, o aviso, sem "Revise"; Próximo grava Acertei', () => {
@@ -183,8 +191,16 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
     act(() => seta().click());
     expect(notas).toEqual([['q', 'local']]);
   });
-  it('Não sei: "Você errou" e volta hoje; Curtiu "Não" tira o cartão das próximas sessões', () => {
-    act(() => botao('Não sei').click());
+  it('Pedir pista mostra a primeira letra e o tamanho, sem corrigir; campo vazio não envia', () => {
+    act(() => botao('Enviar resposta').click());
+    expect(el.querySelector('.fcard-corr')).toBeNull();
+    act(() => botao('Pedir pista').click());
+    expect(el.querySelector('.fcard-cx-pista')?.textContent).toMatch(/^Começa com H · \d+ letras$/);
+    expect(el.querySelector('.fcard-corr')).toBeNull();
+    expect(notas).toEqual([]);
+  });
+  it('Ver gabarito: "Você errou" e volta hoje; Curtiu "Não" tira o cartão das próximas sessões', () => {
+    act(() => botao('Ver gabarito').click());
     expect(el.querySelector('.fcard-ver')?.textContent).toBe('Você errou');
     expect(el.querySelector('.fcard-px + .fcard-pxv')?.textContent).toBe('Volta hoje');
     act(() => botao('Não').click());
@@ -203,6 +219,13 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
     escreve('Auxina');
     expect(seta().getAttribute('aria-label')).toBe('Continuar');
     expect(el.querySelector('.fcard-prox')).toBeNull();
+    expect(el.querySelector('.fcard-leque')).toBeNull(); // sem próximos (treino geral), sem leque
+    // na aba Flashcards a linha do próximo vai para a barra do pé da tela: o cartão não a mostra, mas o leque fica
+    act(() => raiz!.render(createElement(MemoryRouter, null, createElement(FlashcardView, {
+      m: 'bio', c: HEMO, todos: BIO, proximos: [{ m: 'qui' }], resto: 3, semLinha: true, aoNotar: () => {},
+    }))));
+    expect(el.querySelector('.fcard-prox')).toBeNull();
+    expect(el.querySelectorAll('.fcard-lq').length).toBe(1);
   });
 });
 
@@ -225,7 +248,7 @@ describe('o desenho embaixo da pergunta (opção A, padrão desde 20/12/2026)', 
     if (hash) location.hash = hash;
     act(() => raiz!.render(createElement(MemoryRouter, null, createElement(FlashcardView, { m: 'bio', c, todos: [LISO, SEM, FIG], aoNotar: () => {} }))));
   };
-  const naoSei = () => act(() => ([...el.querySelectorAll('button')].find((b) => b.textContent === 'Não sei') as HTMLButtonElement).click());
+  const naoSei = () => act(() => ([...el.querySelectorAll('button')].find((b) => b.textContent === 'Ver gabarito') as HTMLButtonElement).click());
   const topo = () => [...el.querySelector('.fcard-topo')!.children].map((x) =>
     (x.classList.contains('fcard-perg') ? 'pergunta' : x.classList.contains('fcard-comfig') ? 'figura' : x.classList.contains('fcard-2d') ? 'desenho' : x.className));
 
@@ -258,12 +281,13 @@ describe('o desenho embaixo da pergunta (opção A, padrão desde 20/12/2026)', 
     expect(el.querySelector('.fcard')!.className).not.toMatch(/fcard-lay/);
     location.hash = antes;
   });
-  it('correção: o desenho sai (sem miniatura); a palavra certa e o botão da seta ficam', () => {
+  it('correção: o desenho continua no quadro (dono, 22/12/2026), ao lado da palavra certa e do botão da seta', () => {
     abre(LISO);
     naoSei();
     expect(el.querySelector('.fcard-ver')?.textContent).toBe('Você errou');
     expect(el.querySelector('.fcard-pal')?.textContent).toBe('Lisossomo');
-    expect(el.querySelector('.fcard-faixa, .fcard-mini, .fcard-2d, .fcard-d2')).toBeNull();
+    expect(el.querySelector('.fcard-corr > .fcard-faixa.fcard-2d')).toBeTruthy();
+    expect(el.querySelector('.fcard-mini')).toBeNull();
     expect(el.querySelector('.fcard-px')).toBeTruthy();
   });
   it('cartão sem desenho: só a pergunta (sem faixa nem buraco) e, na correção, nada no lugar', () => {
@@ -273,7 +297,7 @@ describe('o desenho embaixo da pergunta (opção A, padrão desde 20/12/2026)', 
     naoSei();
     expect(el.querySelector('.fcard-faixa, .fcard-mini, img')).toBeNull();
   });
-  it('cartão com imagem: a figura fica na frente, embaixo da pergunta, com o crédito no texto alternativo; na correção ela sai', () => {
+  it('cartão com imagem: a figura fica na frente, com o crédito no texto alternativo, e continua na correção', () => {
     abre(FIG);
     expect(topo()).toEqual(['pergunta', 'figura']);
     const img = el.querySelector<HTMLImageElement>('.fcard-faixa.fcard-comfig img.fcard-fig')!;
@@ -282,7 +306,8 @@ describe('o desenho embaixo da pergunta (opção A, padrão desde 20/12/2026)', 
     expect(img.closest('[aria-hidden]')).toBeNull();
     naoSei();
     expect(el.querySelector('.fcard-pal')?.textContent).toBe('Cerebelo');
-    expect(el.querySelector('.fcard-faixa, .fcard-mini, .fcard-fig, img')).toBeNull();
+    expect(el.querySelector('.fcard-corr > .fcard-faixa.fcard-comfig img.fcard-fig')?.getAttribute('alt')).toBe('Figura da pergunta (Servier Medical Art, CC BY 3.0)');
+    expect(el.querySelector('.fcard-mini')).toBeNull();
   });
 });
 

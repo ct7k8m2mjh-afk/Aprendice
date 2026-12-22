@@ -15,6 +15,7 @@ por conteúdo.
 Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
 conta 1 (corrigidos lote a lote).
 
+ORDEM DO DONO (22/12): "realize todas sem parar e depois publique": terminar todos os conteúdos de Geografia (até G13.2) sem pedir confirmação e então publicar no ar.
 CONTINUAR DE: G03.2 (3 lotes: 1 no segundo professor; 2 e 3 preparados); G01.1 a G03.1 feitos; leigo sempre em sonnet (coordenação, 03/12; sessão da coordenação arquivada em 09/12); telas conferidas até G02.3, G02.4 a G02.6 no crítico; só computador (dono, 13/12). Tamanho: até cerca de 320 palavras visíveis por questão, 380 com muitas contas. Fato escrito de memória pelo corretor é confirmado em fonte pelo professor novo.
 
 ## Andamento por conteúdo
