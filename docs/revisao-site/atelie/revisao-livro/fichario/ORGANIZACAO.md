@@ -52,10 +52,16 @@ Uma página dupla por assunto. **À esquerda o aluno entende; à direita ele usa
 "Do valor para o ângulo" era o fim da parada 8, onde os alunos do teste mais travaram; virou parada própria (id novo: `inverso`). Os ids das outras não mudam.
 
 ## Os outros 112 tópicos
-Cada um vira uma página dupla com as mesmas partes. Quatro já estão montados no molde, de áreas diferentes, para provar que a arrumação serve para a matéria toda: Frações e decimais, Equação do 2.º grau, Teorema de Pitágoras e Média, mediana e moda.
-- **O que se aproveita:** os pontos de hoje viram a regra e a tabela; a pegadinha vira o "Cuidado".
-- **O que se escreve:** a ideia, o exemplo resolvido e a figura. Cada um passa pela lente de fatos e pelo teste de entendimento (R10).
-- **Tópico com assuntos demais** (7 ou 8 pontos: M01.4, G01, G04, M09.5, G28, G17, G26, M16.1, M17.1) se divide em duas páginas duplas; nunca se aperta.
+Todos têm folha desde 22/12/2026: de uma a três páginas duplas cada um, com as mesmas partes.
+- **O que se aproveitou:** os pontos de `geral.json` viraram a regra e a tabela; a pegadinha virou o "Cuidado".
+- **O que se escreveu:** a ideia, o exemplo resolvido e a figura.
+- **Tópico com assuntos demais** se divide; nunca se aperta.
+
+## A ordem de estudo
+Bia, aluna do teste, deu 4 para "sei por onde começar a ler" no livro (dentro da página, sabia): "Áreas básicas" era o último do capítulo, Pitágoras vinha depois de Triângulos, e havia capítulos de nome quase igual. O índice foi reordenado:
+- a sequência é a das áreas e casas do tabuleiro, e dentro de cada capítulo o básico vem antes do que depende dele (ângulos e Pitágoras antes de triângulos e áreas; equações antes de funções; função do 2.º grau antes das inequações dela; volumes básicos primeiro; as médias juntas);
+- os 30 capítulos continuam 30, com nomes que não se confundem: "Equações e sistemas" (era "Função do 1.º e do 2.º grau", que só tinha equações), "Análise combinatória", "Fatorial e binômio de Newton" e "Probabilidade" (eram três nomes misturados), "Polinômios", "Equações polinomiais" e "Números complexos", "Pirâmide regular e inscrições" (era "Corpos redondos");
+- os ids dos tópicos não mudam: o progresso do aluno continua valendo.
 
 ## A pesquisa que sustenta
 - **Ordem:** Dante (PNLD 2018, vol. 3), Descomplica, OpenStax e Third Space Learning põem a regra com a figura primeiro, depois os passos e o exemplo, e o erro comum no fim. O material de revisão da escola Tibshelf (Reino Unido) usa definição, dica e exemplo na mesma linha.
@@ -70,5 +76,20 @@ Cada um vira uma página dupla com as mesmas partes. Quatro já estão montados 
 - **Lente de fatos**, três passadas: contas, tabelas e figuras certas por programa; a primeira passada apontou 24 pontos (4 erros de frase, 12 condições que faltavam e 8 conteúdos que a prova cobra e tinham se perdido, como seno e cosseno de −1 a 1, radiano sem π e resposta em radianos); a segunda, 7; a terceira, 3 trocas literais. Todos foram tratados. Depois dela entraram "Para achar o ângulo: θ = L/r" e a nova forma do exemplo da parada 1, também aprovados pela lente.
 - **Revisor de design**, duas passadas: 26 itens e depois 8; os de gravidade alta foram corrigidos. Ficou de fora, de propósito, a linha vazia entre as duas frases da ideia, porque o dono pediu menos espaço.
 - **Telas:** as 16 folhas cabem e ficam na pauta em 1440×900, 1280×800, 1366×657 e 1920×1080; no escuro, em 1440×900.
+
+### Os 112 tópicos (22/12/2026)
+- **Cinco alunos simulados** leram as fotos das páginas e responderam questões reais do banco **antes** de ver o gabarito; só valia o que a página ensina. Fora ficaram as questões cujo texto veio estragado ou que dependiam de figura.
+
+| Aluno | Tópicos | Questões válidas | Resolveu só com a página | "Entendi de primeira" | "Sei por onde começar" |
+|---|---|---|---|---|---|
+| Júlia | números, proporção, finanças | 38 | 27 | 7,5 | 9 |
+| Caio | trigonometria, contagem, estatística | 40 | 32 | 8 | 9 |
+| Bia | geometria plana, funções | 33 | 23 | 8 | 4 (a ordem do livro; ver acima) |
+| Lara | logaritmos, polinômios, espacial | 36 | 25 | 8 | 8 |
+| Davi | ciclo, analítica, matrizes | 17 | 10 | 8 | 9 |
+
+- **O que travou virou correção:** palavras que a página usava sem explicar (denominador, abscissa, ordenada, origem, tangente, concêntricas), passos que faltavam (de onde vem o 60°, como achar onde a reta corta os eixos), exemplos que só mostravam o caso fácil e páginas novas onde faltava base ("A ordem das contas", "Montar a função", "Diagonal e altura por Pitágoras", "Soma e produto", "Achar um ângulo pelos senos"). **As notas são de antes das correções**; elas não foram medidas de novo. Aluno simulado não prova que todo aluno real vai entender.
+- **Lente de fatos**, cinco conferentes, contas refeitas por programa: nenhuma conta errada; as frases falsas e as condições que faltavam foram corrigidas, e o que mudou bastante voltou para a lente.
+- **Medição:** `node app/scripts/confere_folhas.cjs todas` em 1440×900, 1280×800 e 1366×657, claro e escuro.
 
 **Molde:** `prototipo/organizado/` (`index.html?t=mapa|p1…p11|topico|grau2|pitagoras|media`, `&tema=escuro`). Na página de aprovação: `rev-fichario-organizado`.

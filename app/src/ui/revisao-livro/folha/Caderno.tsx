@@ -21,7 +21,7 @@ export function T({ t, mao, faixas, toks, c, tag: Tag = 'span', ...resto }: { t:
 }
 
 /* ---------- a mesa ---------- */
-const TOPO = 56, MARGEM = 28, PE = 30, LADO = 32, ABAS = 62, FOLHA_W = 668, FOLHA_H = 692, ZOOM_MAX = 1.25;
+const TOPO = 56, MARGEM = 28, PE = 30, LADO = 32, ABAS = 62, FOLHA_W = 668, FOLHA_H = 700, ZOOM_MAX = 1.25;
 export interface Mesa { k: number; Wf: number; Hf: number; vez: number }
 /** a escala do livro e o tamanho da folha, na medida em que ela é desenhada */
 export function medidasDaMesa(w: number, h: number): Omit<Mesa, 'vez'> {
