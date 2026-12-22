@@ -139,37 +139,37 @@
     {
      "faz": "Escreva a condição",
      "conta": "velocidade lateral em relação ao solo = 0",
-     "porque": "A trajetória tem de ficar sobre o eixo norte-sul da pista.",
+     "porque": "O avião tem de seguir sobre o eixo da pista, sem andar para o lado. O vento o empurra para oeste, então o nariz aponta um pouco para leste, para compensar.",
      "tipo": "localizar"
     },
     {
-     "faz": "Iguale a componente lateral ao vento",
-     "conta": "70 × sen θ = 35",
-     "porque": "A componente perpendicular à pista é o cateto oposto a θ; ela compensa o vento.",
+     "faz": "Iguale a parte lateral ao vento",
+     "conta": "v(avião) × sen θ = v(vento) → 70 × sen θ = 35",
+     "porque": "Os 70 m/s em relação ao ar apontam para onde está o nariz. A parte lateral é o lado oposto a θ no triângulo, por isso usa o seno. Ela tem de anular os 35 m/s do vento.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o ângulo",
      "conta": "sen θ = 35/70 = 1/2 → θ = 30°",
-     "porque": "O ângulo agudo de seno 1/2 é 30°.",
+     "porque": "O 70 multiplicava e passa dividindo. O ângulo agudo de seno 1/2 é 30°, valor da tabela de ângulos notáveis.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "θ = 30° → alternativa C",
-     "porque": "É o ângulo pedido.",
+     "conta": "nariz a 30° do eixo da pista",
+     "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 30°",
    "checagem": "Com 30°, o avião avança ao longo da pista com 70 × cos 30° ≈ 61 m/s e tem 70 × 0,5 = 35 m/s contra o vento, que somados aos 35 m/s do vento dão zero de lado.",
    "erradas": {
-    "A": "5° não confere: 70 × sen 5° ≈ 6,1 m/s, muito menos que os 35 m/s do vento.",
-    "B": "10° não confere: 70 × sen 10° ≈ 12,2 m/s, menos que os 35 m/s do vento.",
-    "D": "45° não confere: 70 × sen 45° ≈ 49,5 m/s, mais que os 35 m/s do vento; o avião derivaria para o outro lado.",
-    "E": "60° sai de trocar seno por cosseno: cos 60° = 1/2. A componente lateral é o cateto oposto a θ, e 70 × sen 60° ≈ 60,6 m/s."
+    "A": "5° não confere: 70 × sen 5° ≈ 6 m/s, muito menos que os 35 m/s do vento. O engano próximo é achar 35/70 = 0,5 e tomar esse número pelo ângulo; 0,5 é o seno, e o ângulo é 30°.",
+    "B": "10° não confere: 70 × sen 10° ≈ 12 m/s, e o vento ainda levaria o avião para o lado. O engano próximo é achar que basta um desvio pequeno, mas o vento tem metade da velocidade do avião.",
+    "D": "Supõe que o avião aponta no meio, entre a pista e a direção do vento. Isso daria 70 × sen 45° ≈ 49 m/s para o lado, mais que os 35 m/s do vento.",
+    "E": "Troca seno por cosseno: cos θ = 35/70 dá 60°. Mas θ é medido a partir da pista, e a parte lateral é o lado oposto a ele: usa o seno."
    },
-   "armadilha": "Usar cosseno: θ é medido a partir do eixo da pista, e a componente lateral é a oposta a ele.",
+   "armadilha": "Trocar seno por cosseno: cos θ = 1/2 dá 60°, a alternativa E. A parte lateral é o lado oposto a θ.",
    "alerta": "",
    "essencial": {
     "pede": "O ângulo entre o nariz do avião e a pista.",
@@ -185,24 +185,28 @@
   ],
   "quadro": [
    {
-    "linha": "v lateral (solo) = 0",
-    "nota": "segue a pista"
+    "linha": "velocidade lateral em relação ao solo = 0",
+    "nota": "segue o eixo da pista"
    },
    {
-    "linha": "70 m/s × sen θ = 35 m/s",
-    "nota": "compensa o vento"
+    "linha": "v(avião) × sen θ = v(vento)",
+    "nota": "parte lateral anula o vento"
    },
    {
-    "linha": "sen θ = 35/70",
-    "nota": "isola sen θ"
+    "linha": "70 × sen θ = 35",
+    "nota": "valores do enunciado"
    },
    {
-    "linha": "sen θ = 1/2",
-    "nota": "simplifica"
+    "linha": "sen θ = 35/70 = 1/2",
+    "nota": "isola o seno"
    },
    {
     "linha": "θ = 30°",
     "nota": "ângulo de seno 1/2"
+   },
+   {
+    "linha": "nariz a 30° do eixo da pista",
+    "nota": "ângulo pedido"
    }
   ],
   "visual": null,
@@ -215,7 +219,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0010"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4f2d2ccd": {
   "n": "55",

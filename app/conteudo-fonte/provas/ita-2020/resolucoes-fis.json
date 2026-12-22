@@ -790,39 +790,39 @@
    "pista": "Para I, pense em qual caminho é o mais curto até o encontro; para III, acompanhe para onde aponta o míssil 2 no começo e um pouco depois.",
    "passos": [
     {
-     "faz": "Julgue I",
-     "conta": "t1 = (reta até o encontro)/v < t2 = (curva mais longa)/v → I falsa",
-     "porque": "A reta é o caminho mais curto possível até o alvo; a curva de perseguição é mais longa e termina depois, então os tempos nunca são iguais.",
+     "faz": "Julgue a I",
+     "conta": "míssil 1: caminho reto | míssil 2: caminho curvo, mais longo",
+     "porque": "Os dois saem do mesmo ponto. O míssil 2 aponta sempre para o alvo, que se move, e por isso faz uma curva. Com velocidades iguais, a reta que intercepta o alvo chega antes: os tempos nunca são iguais. I é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Julgue II",
-     "conta": "y_míssil(0) = y_alvo(0) = 0 → y_míssil = y_alvo sempre → vy = va → II verdadeira",
-     "porque": "Os dois começam na altura 0 e o míssil anda reto com velocidade constante: só acerta se subir junto com o alvo.",
-     "tipo": "comparar"
+     "faz": "Julgue a II",
+     "conta": "y(míssil 1) = vy × t | y(alvo) = va × t | vy × t = va × t → vy = va",
+     "porque": "vy é a parte vertical da velocidade do míssil. Na figura, os dois começam na mesma altura, y = 0. Para se encontrarem, têm de estar na mesma altura no mesmo tempo t, que cancela. II é verdadeira.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Julgue III",
-     "conta": "início: inclinação 0 → depois: inclinação negativa (x diminui, y aumenta) → concavidade para cima → III verdadeira",
-     "porque": "No disparo o míssil 2 aponta para a origem; depois aponta para cima e para a esquerda, então a inclinação cresce quando x cresce: curva voltada para cima.",
+     "faz": "Julgue a III",
+     "conta": "no disparo: inclinação zero | depois: aponta para a esquerda e para cima",
+     "porque": "No disparo o alvo está na origem, à esquerda, na mesma altura. Depois o alvo sobe e o míssil aponta cada vez mais para cima. O caminho começa deitado e se curva para cima: concavidade positiva. III é verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Monte a sequência",
-     "conta": "I F, II V, III V → alternativa E",
-     "porque": "F, V e V é a alternativa E.",
+     "conta": "I falsa, II verdadeira, III verdadeira",
+     "porque": "F, V e V: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — F, V e V.",
    "checagem": "Com v = 2va e d = 1, uma simulação da perseguição dá t2 ≈ 0,667·d/va, igual à fórmula clássica v·d/(v² − va²) = 2/3, enquanto a interceptação reta leva d/√(v² − va²) ≈ 0,577·d/va: tempos diferentes, I falsa.",
    "erradas": {
-    "A": "Erra I: os tempos não podem ser iguais, porque a curva do míssil 2 é mais longa que a reta do míssil 1 e as velocidades escalares são iguais.",
-    "B": "Erra II e III: o míssil 1 precisa de vy = va para ficar sempre na altura do alvo, e a curva do míssil 2 é voltada para cima.",
-    "C": "Erra I e II: os tempos são diferentes, e sem vy = va o míssil 1, que começa na altura do alvo, ficaria acima ou abaixo dele.",
-    "D": "Erra III: a inclinação da trajetória do míssil 2 vai de 0 a valores negativos quando x diminui, o que é concavidade positiva."
+    "A": "Pensa que, com velocidades iguais, os tempos podem empatar. O míssil 2 faz um caminho curvo, mais longo que a reta do míssil 1, e sempre chega depois.",
+    "B": "Acerta a I, mas acha que basta o míssil 1 ser mais rápido que o alvo e vê a curva virada para baixo. Ele tem de subir no ritmo do alvo, e a curva do míssil 2 vira para cima.",
+    "C": "Acerta só a curva. Os tempos não empatam, porque a curva é mais longa que a reta; e, sem vy = va, o míssil 1 passaria acima ou abaixo do alvo.",
+    "D": "Acerta I e II, mas vê a curva virada para baixo, por ela ir da direita para a esquerda. A concavidade não depende do sentido: o caminho começa deitado e vai subindo."
    },
-   "armadilha": "Achar que a perseguição pode empatar com a interceptação reta: com a mesma velocidade escalar, a reta é sempre o caminho mais curto.",
+   "armadilha": "Achar que velocidades iguais permitem tempos iguais (I verdadeira) e marcar A. O caminho curvo é mais longo.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar tempo, componente de velocidade e concavidade das trajetórias dos dois mísseis.",
@@ -838,20 +838,40 @@
   ],
   "quadro": [
    {
-    "linha": "I: reta < curva → t1 < t2 → F",
-    "nota": "mesma velocidade escalar"
+    "linha": "míssil 1: caminho reto",
+    "nota": "a reta chega antes"
    },
    {
-    "linha": "II: y_míssil = y_alvo → vy = va → V",
-    "nota": "partem da mesma altura"
+    "linha": "míssil 2: caminho curvo, mais longo",
+    "nota": "tempos diferentes: I falsa"
    },
    {
-    "linha": "III: inclinação 0 → negativa → concavidade positiva → V",
-    "nota": "direção sempre para o alvo"
+    "linha": "y(míssil 1) = vy × t",
+    "nota": "altura do míssil 1"
    },
    {
-    "linha": "F, V, V → E",
-    "nota": "sequência"
+    "linha": "y(alvo) = va × t",
+    "nota": "altura do alvo"
+   },
+   {
+    "linha": "vy × t = va × t",
+    "nota": "mesma altura no encontro"
+   },
+   {
+    "linha": "vy = va",
+    "nota": "t cancela: II verdadeira"
+   },
+   {
+    "linha": "no disparo: inclinação zero",
+    "nota": "míssil deitado"
+   },
+   {
+    "linha": "depois: aponta para a esquerda e para cima",
+    "nota": "curva para cima: III verdadeira"
+   },
+   {
+    "linha": "I falsa, II verdadeira, III verdadeira",
+    "nota": "sequência pedida"
    }
   ],
   "visual": null,
@@ -869,7 +889,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pae9cf5c7": {
   "n": "6",

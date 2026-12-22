@@ -480,51 +480,51 @@
    "pista": "Pare o trapézio: descreva o movimento do objeto visto de dentro dele e veja o que precisa acontecer quando o objeto atinge a altura L.",
    "passos": [
     {
-     "faz": "Passe para o referencial do trapézio",
-     "conta": "v_rel = (v·cos α − u ; v·sen α) | início: (h ; 0)",
-     "porque": "Com o trapézio parado, a face inclinada é um segmento fixo que sai do vértice (0 ; 0) com inclinação β até a altura L.",
+     "faz": "Veja tudo de cima do trapézio",
+     "conta": "horizontal: v × cos α − u | vertical: v × sen α",
+     "porque": "Assim ele fica parado e só o objeto se move. A parte horizontal de v é vizinha ao ângulo α (cosseno) e perde u, a velocidade do trapézio; a vertical é oposta a α (seno).",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache onde o objeto chega à altura L",
-     "conta": "t = L/(v·sen α) → x = h + (v·cos α − u)·L/(v·sen α)",
-     "porque": "A trajetória relativa é reta; acima de L não existe trapézio, então só importa onde ela cruza essa altura.",
+     "faz": "Ache onde o objeto está na altura L",
+     "conta": "t = L/(v × sen α) | x(objeto) = h + (v × cos α − u) × t",
+     "porque": "L é a altura do trapézio. t é o tempo de subir L: distância sobre velocidade vertical. x é medido a partir do vértice de baixo da face inclinada, e o objeto começa em h.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a condição de escapar",
-     "conta": "h + (v·cos α − u)·L/(v·sen α) ≥ L·cos β/sen β",
-     "porque": "O objeto precisa passar à direita do canto de cima da face, que fica em x = L/tg β.",
+     "conta": "x(canto) = L × cos β/sen β | h + (v × cos α − u) × L/(v × sen α) ≥ L × cos β/sen β",
+     "porque": "Acima de L não há trapézio. Visto dele, o caminho é reto: basta o objeto chegar à altura L à direita do canto de cima. A face sobe L com inclinação β: tg β = L/x(canto), e tg β = sen β/cos β.",
      "tipo": "comparar"
     },
     {
-     "faz": "Isole v",
-     "conta": "v·h·sen α/L + v·cos α − u ≥ v·sen α·cos β/sen β → v·(cos α − sen α·cos β/sen β + h·sen α/L) ≥ u",
-     "porque": "Multiplique tudo por v·sen α/L (positivo) e junte os termos com v.",
+     "faz": "Junte os termos com v",
+     "conta": "v × h × sen α/L + v × cos α − u ≥ v × sen α × cos β/sen β → v × (cos α − sen α × cos β/sen β + h × sen α/L) ≥ u",
+     "porque": "Multiplique tudo por v × sen α/L, que é positivo, para tirar o v do denominador. Depois passe u para a direita e ponha v em evidência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Simplifique o parêntese",
-     "conta": "cos α − sen α·cos β/sen β → (sen β·cos α − cos β·sen α)/sen β → sen(β − α)/sen β",
-     "porque": "O numerador é o seno da diferença.",
+     "faz": "Simplifique os dois primeiros termos",
+     "conta": "cos α − sen α × cos β/sen β → (sen β × cos α − sen α × cos β)/sen β → sen(β − α)/sen β",
+     "porque": "Ponha tudo sobre sen β. O numerador é a fórmula do seno da diferença: sen(β − α) = sen β × cos α − sen α × cos β.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva o mínimo e conclua",
-     "conta": "v_min = u/(sen(β − α)/sen β + h·sen α/L) → alternativa A",
-     "porque": "É a expressão da alternativa A.",
+     "faz": "Isole o menor v",
+     "conta": "v = u/(sen(β − α)/sen β + h × sen α/L)",
+     "porque": "O menor v é o que torna os dois lados iguais: o parêntese passa dividindo. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — v mínimo = u/(sen(β − α)/sen β + h·sen α/L).",
+   "resposta": "Alternativa A — v mínimo = u/(sen(β − α)/sen β + h × sen α/L).",
    "checagem": "Caso extremo h = 0: v_min = u·sen β/sen(β − α), que é a lei dos senos no triângulo de velocidades com a velocidade relativa saindo exatamente na direção β. Com h muito grande, v_min ≈ u·L/(h·sen α): o tempo de subir L, L/(v·sen α), fica igual ao tempo de o trapézio andar h, h/u.",
    "erradas": {
-    "B": "Lembra o termo certo com β medido da vertical, cos(α + β)/cos β. Com α = 20°, β = 50°, h = 2L, dá ≈ 0,63u, abaixo do mínimo exato ≈ 0,75u.",
-    "C": "Lembra o termo certo com sen β no lugar de sen(β − α), sem o α. Com h = 0 dá v = u, e a velocidade relativa horizontal u·cos α − u fica negativa: o objeto é atingido.",
-    "D": "Não confere: com h = 0 dá u·sen β/sen(β + α), menor que o mínimo u·sen β/sen(β − α); com α = 20°, β = 50°, ≈ 0,82u contra ≈ 1,53u.",
-    "E": "Não confere: com h = 0 dá u/cos α, que só zera a velocidade relativa horizontal; o objeto sobe na vertical a partir do vértice e a face, inclinada para a direita (β < π/2), o alcança."
+    "B": "Mede β a partir da vertical, troca sen β por cos β e chega a cos(α + β). Na figura, β é medido a partir do chão. Com α = 20°, β = 50° e h = 2L, dá 0,63u, menos que os 0,75u necessários.",
+    "C": "Esquece o α no seno da diferença e escreve sen β. Teste com h = 0: daria v = u, e o avanço horizontal, u × cos α, seria menor que u: o trapézio alcança o objeto.",
+    "D": "Troca o sinal da fórmula e usa sen(β + α). Com h = 0, α = 20° e β = 50°, dá 0,82u, bem menos que o mínimo de 1,53u: o objeto seria atingido.",
+    "E": "Esquece que o canto de cima está à frente do vértice de baixo. Com h = 0 dá u/cos α: o objeto só acompanha o vértice de baixo e é atingido pela face, que avança por cima dele."
    },
-   "armadilha": "Pensar só em correr mais que o trapézio na horizontal (v·cos α > u): o objeto também sobe, e basta passar acima do canto da face inclinada antes de ser alcançado.",
+   "armadilha": "Trocar o sinal na fórmula do seno da diferença, usar sen(β + α) e marcar D.",
    "alerta": "",
    "essencial": {
     "pede": "O menor v para o objeto não ser atingido pela face inclinada do trapézio.",
@@ -540,28 +540,52 @@
   ],
   "quadro": [
    {
-    "linha": "v_rel = (v·cos α − u ; v·sen α)",
-    "nota": "referencial do trapézio"
+    "linha": "horizontal: v × cos α − u",
+    "nota": "parte horizontal, menos u"
    },
    {
-    "linha": "x = h + (v·cos α − u)·L/(v·sen α)",
-    "nota": "posição ao chegar à altura L"
+    "linha": "vertical: v × sen α",
+    "nota": "parte vertical"
    },
    {
-    "linha": "x ≥ L·cos β/sen β",
+    "linha": "t = L/(v × sen α)",
+    "nota": "tempo de subir L"
+   },
+   {
+    "linha": "x(objeto) = h + (v × cos α − u) × t",
+    "nota": "posição nessa altura"
+   },
+   {
+    "linha": "x(canto) = L × cos β/sen β",
+    "nota": "canto de cima da face"
+   },
+   {
+    "linha": "h + (v × cos α − u) × L/(v × sen α) ≥ L × cos β/sen β",
     "nota": "passar à direita do canto"
    },
    {
-    "linha": "v·(cos α − sen α·cos β/sen β + h·sen α/L) ≥ u",
-    "nota": "multiplicar por v·sen α/L"
+    "linha": "v × h × sen α/L + v × cos α − u ≥ v × sen α × cos β/sen β",
+    "nota": "multiplica por v × sen α/L"
    },
    {
-    "linha": "cos α − sen α·cos β/sen β = sen(β − α)/sen β",
+    "linha": "v × (cos α − sen α × cos β/sen β + h × sen α/L) ≥ u",
+    "nota": "v em evidência"
+   },
+   {
+    "linha": "cos α − sen α × cos β/sen β",
+    "nota": "termos a simplificar"
+   },
+   {
+    "linha": "(sen β × cos α − sen α × cos β)/sen β",
+    "nota": "mesmo denominador"
+   },
+   {
+    "linha": "sen(β − α)/sen β",
     "nota": "seno da diferença"
    },
    {
-    "linha": "v_min = u/(sen(β − α)/sen β + h·sen α/L)",
-    "nota": "isolar v"
+    "linha": "v = u/(sen(β − α)/sen β + h × sen α/L)",
+    "nota": "menor velocidade"
    }
   ],
   "visual": null,
@@ -587,7 +611,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5e3c2b4d": {
   "n": "23",

@@ -152,44 +152,44 @@
    "passos": [
     {
      "faz": "Escreva a regra",
-     "conta": "Vc = Vcr + Vr (vetores)",
-     "porque": "Movimento em relação à margem = movimento na água + movimento da água.",
+     "conta": "rio acima: Vc = Vcr − Vr | rio abaixo: Vc = Vr − Vcr",
+     "porque": "Vc é a velocidade da canoa vista da margem, por Chiquito; Vcr, a da canoa em relação à água; Vr, a da água. Cecíria rema contra a correnteza: vence a maior das duas, Vcr ou Vr, e desconta-se a menor.",
      "tipo": "localizar"
     },
     {
-     "faz": "Teste a alternativa A",
-     "conta": "Vcr = 0 → Vc = Vr, rio abaixo",
-     "porque": "Parada em relação à água, a canoa é levada pela correnteza. A é verdadeira.",
-     "tipo": "calcular"
+     "faz": "Teste a A",
+     "conta": "Vcr = 0: Vc = Vr − 0 = Vr, rio abaixo",
+     "porque": "Sem se mover em relação à água, a canoa é levada por ela, como uma folha boiando. Chiquito vê a amiga descer o rio: A é verdadeira.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Teste D e E",
-     "conta": "Vc = 0 → Vcr = Vr ≠ 0 | sentidos opostos → Vcr = 2Vr",
-     "porque": "Em D, parada na margem exige remar com Vcr = Vr; em E, Vcr = Vc + Vr. As duas são falsas.",
+     "faz": "Teste a D e a E",
+     "conta": "D: 0 = Vcr − Vr → Vcr = Vr | E: Vr = Vcr − Vr → Vcr = 2 × Vr",
+     "porque": "Em D, Vc = 0: para ficar parada diante da margem, ela precisa remar tão rápido quanto a água. Em E, a canoa sobe com Vc = Vr. Como Vr não é zero, Vcr também não é: as duas são falsas.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste B e C",
-     "conta": "rio acima: Vc = Vcr − Vr | rio abaixo: Vc = Vr − Vcr",
-     "porque": "Comparar só Vc com Vr não diz o sentido em B; em C, descendo, Vc fica menor que Vr.",
+     "faz": "Teste a B e a C com números",
+     "conta": "B: Vc = Vr − Vcr = 2 − 1 = 1 m/s, rio abaixo | C: Vc = Vcr − Vr = 5 − 2 = 3 m/s, rio acima",
+     "porque": "Suponha Vr = 2 m/s. Em B, com Vcr = 1 m/s, Vc é menor que Vr, mas a canoa desce. Em C, com Vcr = 5 m/s, Vc é maior que Vr, mas a canoa sobe. As duas são falsas.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "A",
-     "porque": "É a única afirmação sempre verdadeira.",
+     "conta": "sem remar, a canoa desce com o rio",
+     "porque": "É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — se Vcr = 0, Chiquito verá a amiga descendo o rio.",
    "checagem": "Caso numérico: Vr = 2 m/s. Com Vcr = 0, a canoa anda 2 m/s rio abaixo, como a água. Com Vcr = 3 m/s rio acima, Vc = 1 m/s rio acima: Vc < Vr e ela sobe; com Vcr = 1 m/s, Vc = 1 m/s rio abaixo: Vc < Vr e ela desce. Isso derruba a B.",
    "erradas": {
-    "B": "Não confere: com Vr = 2 m/s, Vcr = 1 m/s rio acima dá Vc = 1 m/s rio abaixo; Vc < Vr e ela desce.",
-    "C": "Não confere: remando rio acima, ela só desce se Vcr < Vr, e aí Vc = Vr − Vcr fica menor que Vr; se Vc > Vr, ela está subindo.",
-    "D": "Não confere: Vc = 0 exige Vcr = Vr, que não é zero; ela precisa remar para ficar parada na margem.",
-    "E": "Não confere: com a canoa num sentido e o rio no outro, Vcr = Vc + Vr = 2Vr, e não zero."
+    "B": "Acha que Vc pequena quer dizer que ela está vencendo a água aos poucos. Mas, com Vr = 2 m/s e Vcr = 1 m/s, Vc = 1 m/s, menor que Vr, e a canoa desce.",
+    "C": "Pensa que Vc grande só pode vir da correnteza. Remando contra ela, descer dá sempre Vc menor que Vr; com Vc maior que Vr, a canoa está subindo.",
+    "D": "Confunde parada diante da margem com parada na água. Para Vc = 0, ela tem de remar contra a correnteza com Vcr = Vr, que não é zero.",
+    "E": "Pensa que velocidades iguais e opostas se anulam. Mas Vc já é o resultado visto da margem: para subir com Vc = Vr, ela precisa de Vcr = 2 × Vr."
    },
-   "armadilha": "Confundir a velocidade da canoa em relação à água com a velocidade em relação à margem.",
+   "armadilha": "Confundir parada diante da margem (Vc = 0) com parada em relação à água (Vcr = 0) e marcar D.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre as velocidades da canoa, da água e da canoa em relação à água.",
@@ -205,20 +205,44 @@
   ],
   "quadro": [
    {
-    "linha": "Vc = Vcr + Vr",
-    "nota": "vetores"
+    "linha": "rio acima: Vc = Vcr − Vr",
+    "nota": "o remo vence a água"
    },
    {
-    "linha": "Vcr = 0 → Vc = Vr",
-    "nota": "A: desce o rio"
+    "linha": "rio abaixo: Vc = Vr − Vcr",
+    "nota": "a água vence o remo"
    },
    {
-    "linha": "Vc = 0 → Vcr = Vr ≠ 0",
-    "nota": "D falsa"
+    "linha": "Vcr = 0: Vc = Vr − 0 = Vr, rio abaixo",
+    "nota": "A verdadeira"
    },
    {
-    "linha": "Vcr = Vc + Vr = 2Vr",
-    "nota": "E falsa"
+    "linha": "D: 0 = Vcr − Vr",
+    "nota": "parada diante da margem"
+   },
+   {
+    "linha": "Vcr = Vr",
+    "nota": "precisa remar: D falsa"
+   },
+   {
+    "linha": "E: Vr = Vcr − Vr",
+    "nota": "canoa sobe com Vc = Vr"
+   },
+   {
+    "linha": "Vcr = 2 × Vr",
+    "nota": "não é zero: E falsa"
+   },
+   {
+    "linha": "B: Vc = Vr − Vcr = 2 − 1 = 1 m/s, rio abaixo",
+    "nota": "menor que Vr, mas desce"
+   },
+   {
+    "linha": "C: Vc = Vcr − Vr = 5 − 2 = 3 m/s, rio acima",
+    "nota": "maior que Vr, mas sobe"
+   },
+   {
+    "linha": "sem remar, a canoa desce com o rio",
+    "nota": "alternativa certa"
    }
   ],
   "visual": null,
@@ -239,7 +263,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "fis-0047"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdfed097c": {
   "n": "29",
