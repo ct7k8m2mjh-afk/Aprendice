@@ -26,6 +26,10 @@
   /* ---------- o título do Plano de hoje: numa cápsula clara ou escura (só CSS) ---------- */
   window.mudaPlano17 = (v) => { raiz.dataset.plano17 = v === 'escura' ? 'escura' : 'clara'; fora(); };
   raiz.dataset.plano17 = q.get('plano17') === 'escura' ? 'escura' : 'clara';
+  /* sem prova escolhida, a Preparação fica na tela com uma mensagem de início (pedido do Aaron, 22/12: "não remova da tela
+     totalmente"); a forma anterior, sem o bloco e com os resultados na linha inteira, continua para comparar (prep17=some) */
+  window.mudaPrep17 = (v) => { raiz.dataset.prep17 = v === 'some' ? 'some' : 'mensagem'; sincroniza(); };
+  raiz.dataset.prep17 = q.get('prep17') === 'some' ? 'some' : 'mensagem';
 
   /* ---------- boas-vindas no lugar do "Continue de onde parou" ---------- */
   const TEXTOS = {
@@ -48,7 +52,7 @@
   };
   window.mudaTexto17 = (v) => { if (TEXTOS[v]) { texto = String(v); if (!E.comecou) desenhaCont(); } };
   cont.addEventListener('click', (e) => {
-    if (e.target.closest('.bv17-vai')) { const bp = $('.bp', op); irPara(bp); const m = $('.s9-m, .bp-aba, .bp-mais9 button', bp); if (m) m.focus({ preventScroll: true }); }
+    if (e.target.closest('.bv17-vai')) { const bp = $('.bp', op); irPara(bp); const m = $('.s9-m:not([data-k="rev"])', bp) || $('.s9-m, .bp-mais9 button', bp); if (m) m.focus({ preventScroll: true }); }
     else if (e.target.closest('.nv-tecla-x') && E.comecou) { e.stopPropagation(); window.vai14(E.comecou.rota); }
   });
   // "Começar" num cartão do plano: é a partir daí que existe um lugar para continuar
@@ -93,11 +97,12 @@
   });
 
   /* ---------- a prova: enquanto não foi escolhida, o cartão de cima pergunta qual é ---------- */
+  const calmo17 = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PROVAS = ['ENEM', 'Unesp', 'Fuvest', 'Unicamp', 'UFRGS', 'UFMG', 'UnB'];
   const escolhe = (nome) => {
     E.prova = nome;
     pasta.classList.remove('sem-prova17'); $$('.sp17, .sp17-c', pasta).forEach((n) => n.remove());
-    if (nome === 'Unesp') window.provaPista14('Unesp');
+    if (nome === 'Unesp') { window.provaPista14('Unesp'); $('#bq-t .t2', prep).textContent = 'para a Unesp'; }
     else {
       // o mesmo caminho do botão "+" da página: cria a aba da prova e troca o nome na tela
       $('.in2-aba.mais', pasta).click();
@@ -130,6 +135,11 @@
       $('.pz-mat', li).textContent = p.nome; $('p > span', li).innerHTML = `<b>${p.total}</b> temas que mais caem`;
       $('.bq-tecla', li).setAttribute('aria-label', 'Treinar ' + p.nome);
     });
+    // a mensagem de início, para quando ainda não há prova: fica ao lado da rosca, com o botão que leva à pergunta da prova
+    $('.p15-topo', prep).insertAdjacentHTML('beforeend', '<p class="pe17-p">Escolha a prova e veja aqui os temas que mais caem nela.</p>');
+    $('.bq-cartao', prep).insertAdjacentHTML('beforeend', '<button type="button" class="pe17-bt">Escolher a prova</button>');
+    $('#bq-t .t2', prep).textContent = 'para a sua prova';
+    $('.pe17-bt', prep).addEventListener('click', () => { irPara(pasta); const a = $('.sp17-lista button', pasta); if (a) a.focus({ preventScroll: true }); });
     prep.addEventListener('click', (e) => { const t = e.target.closest('.bq-tecla'); if (!t) return; e.stopPropagation(); window.vai14('m/' + t.closest('li').dataset.id); }, true);
   };
 
@@ -137,6 +147,7 @@
   const pistaVazia = () => {
     const IO = window.IntersectionObserver; window.IntersectionObserver = class { observe() {} disconnect() {} };
     try { window.montaPista13(pv, [], E.prova || 'Sua prova', raiz.dataset.pista === '2d' ? '2d' : '3d'); } finally { window.IntersectionObserver = IO; }
+    if (calmo17) { let n = 0; const t = setInterval(() => { if (++n > 40 || (window.__pista && window.__pista.teste && window.__pista.teste(0) !== false)) clearInterval(t); }, 250); }
     $('.pv-cab p', pv).textContent = 'Cada simulado que você fizer vira uma bandeira nesta pista.';
     $('.pv-janela', pv).setAttribute('aria-label', `Pista de corrida ainda sem bandeiras. A chegada é ${E.prova ? 'a prova ' + E.prova : 'a sua prova'}.`);
     const velho = $('.pv-todos', pv), bt = document.createElement('button');
@@ -146,7 +157,13 @@
 
   /* ---------- o que aparece e o que não aparece ---------- */
   function sincroniza() {
-    prep.hidden = !E.prova; l2.classList.toggle('so17', !E.prova);
+    const some = !E.prova && raiz.dataset.prep17 === 'some';
+    prep.hidden = some; l2.classList.toggle('so17', some); prep.classList.toggle('vazia17', !E.prova);
+    // uma chamada por vez: com o plano montado o botão das boas-vindas sai (o passo seguinte é "Começar"), e sem prova
+    // quem chama para a prova é a Preparação, não os resultados
+    const vai = $('.bv17-vai'), sim1 = $('.pv17-bt', pv);
+    if (vai) vai.hidden = !!$('.bp-p', op);
+    if (sim1) sim1.hidden = !E.prova && raiz.dataset.prep17 !== 'some';
     // telas de passagem e painel do perfil: os mesmos dados do aluno
     const rota = String(window.__rota14 ? window.__rota14() : ''), linha = (rotulo) => $$('.d14-linha').find((p) => p.firstChild && p.firstChild.textContent.trim() === rotulo);
     if (rota === 'config') { const m = linha('Meta da semana'), p = linha('Prova'); if (m) $('span', m).textContent = E.meta ? E.meta + ' questões' : 'sem meta'; if (p) $('span', p).textContent = E.prova || 'a escolher'; }

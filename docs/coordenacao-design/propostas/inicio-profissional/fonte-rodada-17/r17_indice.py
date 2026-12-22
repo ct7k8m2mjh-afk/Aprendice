@@ -19,7 +19,7 @@ troca('<div class="escolha-resumo">Início, rodada 16: <b id="r-iop16">',
 
 SECAO = """  <section id="inicio-r17">
     <h2>Aba Início: primeiro acesso</h2>
-    <p class="sub">Quem acabou de entrar vê as boas-vindas, e cada bloco aparece quando o aluno faz a parte dele: a prova traz a Preparação, a meta é criada na caixa e o Continue surge depois de começar. Toque em tudo na janela e responda embaixo.</p>
+    <p class="sub">Nenhum bloco some: quem acabou de entrar vê uma mensagem de início em cada um (boas-vindas, prova, meta, preparação, resultados), e o conteúdo entra quando o aluno faz a parte dele. Toque em tudo na janela e responda embaixo.</p>
     <iframe id="op17-quadro" src="inicio-pro17.html" title="Aba Início: primeiro acesso" scrolling="no" style="display:block;width:100%;height:1700px;border:0"></iframe>
     <h3 style="margin:18px 0 8px;font-size:16px">1. A tela nova</h3>
     <div class="textos" style="grid-template-columns:repeat(3,minmax(0,1fr))">
