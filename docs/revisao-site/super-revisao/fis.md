@@ -45,6 +45,9 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F05.4 | 6 | 46 | 46 | 6 | 1 de 6 (1ª); 2ª: 5 de 5 só com a resolução | todas conferem |
 | F06.1 | 14 | 114 | 113 | 14 | 5 de 14 (1ª); 2ª: letras certas em todas, 1 de 9 só com a resolução; 7 das 8 restantes tiveram 3ª correção (por que a área igual pede arco maior) | todas conferem |
 | F06.2 | 32 | 280 | 271 | 32 | 14 de 32 (1ª); 2ª: letras certas em todas, 9 de 18 só com a resolução; o resto é constante conhecida, lei geral ou defeito do enunciado, dito no passo | Peeafb65b com defeito no enunciado (oficial B mantida, com aviso) |
+| F06.3 | 22 | 187 | 185 | 22 | 8 de 22 (1ª); 2ª: letras certas em todas, 10 de 14 só com a resolução; 2 das 4 restantes tiveram 3ª correção, as outras usam valor conhecido que a prova não dá, dito no passo | todas conferem; P5ed062ee (ITA 2024) com ressalva; P886c06eb difere 1% da banca |
+| F06.4 | 19 | 161 | 160 | 19 | 8 de 19 (1ª); 2ª: letras certas em todas, 8 de 11 só com a resolução; 2 das 3 restantes tiveram 3ª correção; em Pae731d37 é leitura da banca | P614466eb (Unicentro 2024, D) e Pae731d37 com ressalva, ditas nos passos |
+| F07.1 | 26 | 218 | 215 | 26 | 9 de 26 (1ª, uma letra errada, Pde125d63); 2ª: letras certas em todas, 11 de 17 só com a resolução; 5 das 6 restantes tiveram 3ª correção | todas conferem; P6035f079 (URCA 2023.2, E) com ressalva |
 
 ## Para a coordenação
 
@@ -225,5 +228,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F06.3, F06.4 e F07.1 (corretor), F07.2 e F07.3 (professor e leigo); tela de F03.6 a F04.5 em andamento
+## CONTINUAR DE: F07.2 (professor novo e 2ª rodada do leigo), F07.3 (2ª rodada do leigo), F07.4 (professor e leigo); tela de F03.6 a F04.5 em andamento
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
