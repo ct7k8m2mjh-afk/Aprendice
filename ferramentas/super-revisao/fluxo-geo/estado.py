@@ -23,6 +23,7 @@ for f in sorted(glob.glob(T+'geo-G*.json')):
     if ex(f'{L}.leigo{t}.json'):
       r=v('leigo',L,str(t))
       if r['ok']: e['t']=t;e['faltam']=r['falharam']
-  if e['aplicado'] and e['faltam']==[]: continue
+  A=L+'aud.correcoes.json'; e['auditado']=ex(L+'aud.aplicado') or (ex(A) and json.load(open(T+A))==[] )
+  if e['aplicado'] and e['faltam']==[] and e['auditado']: continue
   out.append(e)
 print(json.dumps(out,ensure_ascii=False))

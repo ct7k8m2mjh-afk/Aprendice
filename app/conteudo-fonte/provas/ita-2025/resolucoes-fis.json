@@ -728,45 +728,63 @@
    "pista": "Tome torques em relação à articulação e use a figura (a) só para descobrir ρ_b/ρ_l.",
    "passos": [
     {
-     "faz": "Equilíbrio na situação (a)",
-     "conta": "ρ_b A L g × L/2 = ρ_l A (L/4) g × (L − L/8) → ρ_b/2 = ρ_l × (1/4) × (7/8) = (7/32) ρ_l",
-     "porque": "Com x = L/4, o empuxo atua a L − L/8 = 7L/8 da articulação; A, g, L² e o cosseno do ângulo se cancelam.",
+     "faz": "Escreva o empuxo do líquido",
+     "conta": "E = k × x",
+     "porque": "Empuxo é a força do líquido para cima, igual ao peso do líquido deslocado. A barra tem a mesma grossura inteira: o empuxo cresce junto com o pedaço submerso, x. O k é o empuxo por metro submerso, igual nas duas figuras.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Leia as distâncias até a articulação",
+     "conta": "peso da barra: L/2 | empuxo: L − x/2",
+     "porque": "A barra é homogênea: o peso P age no meio dela. O empuxo age no meio do pedaço submerso, porque o líquido empurra esse pedaço por igual. Ele fica na ponta de baixo: do meio dele à articulação são L − x/2.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale os torques na figura (a)",
+     "conta": "P × L/2 = E × (L − x/2) → P × L/2 = k × L/4 × 7L/8",
+     "porque": "Torque é o efeito de giro: força vezes distância à articulação. O peso gira a barra para baixo e o empuxo, para cima; parada, eles se igualam. A inclinação cancela. Com 25% submersos, x = L/4 e L − L/8 = 7L/8.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole a razão das densidades",
-     "conta": "ρ_b/2 = (7/32) ρ_l → ρ_b = (7/16) ρ_l",
-     "porque": "O 2 que divide ρ_b passa multiplicando.",
+     "faz": "Isole o peso da barra",
+     "conta": "P × L/2 = 7k × L²/32 → P = 7k × L/16",
+     "porque": "Multiplique os dois lados por 2 e divida por L.",
      "tipo": "calcular"
     },
     {
-     "faz": "Equilíbrio na situação (b)",
-     "conta": "P × L/2 + (P/2) × L = E × (L − x/2) → ρ_b L × L = ρ_l x (L − x/2) → u − u²/2 = 7/16",
-     "porque": "O objeto pontual tem metade do peso da barra e fica na ponta, a L da articulação; com u = x/L, divide-se tudo por ρ_l A g L².",
+     "faz": "Iguale os torques na figura (b)",
+     "conta": "P × L/2 + (P/2) × L = k × x × (L − x/2) → P × L = k × x × (L − x/2)",
+     "porque": "O objeto tem 50% da massa da barra, então pesa P/2, e está na ponta, à distância L. Por ser pontual, não tem empuxo. Agora x é a incógnita.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva a equação do 2º grau",
-     "conta": "u² − 2u + 7/8 = 0 → u = 1 − √(1 − 7/8) = 1 − √(1/8) = 1 − √2/4",
-     "porque": "A outra raiz, 1 + √2/4, passa de 1 (mais que a barra inteira) e não serve.",
+     "faz": "Troque P e cancele k",
+     "conta": "7k × L²/16 = k × x × (L − x/2) → 7L²/16 = L × x − x²/2 → 7L²/8 = 2L × x − x²",
+     "porque": "Entra o P da figura (a). O k cancela; depois multiplique tudo por 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "x = L (1 − √2/4) ≈ 0,646 L",
-     "porque": "É a alternativa B.",
+     "faz": "Complete o quadrado",
+     "conta": "x² − 2L × x + L² = L² − 7L²/8 → (L − x)² = L²/8",
+     "porque": "Passe tudo com x para um lado e some L² aos dois lados: x² − 2L × x + L² é o quadrado de L − x.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire a raiz e isole x",
+     "conta": "L − x = L × √2/4 → x = L − L × √2/4 → x = L × (1 − √2/4)",
+     "porque": "√(1/8) = √2/4. L − x é o pedaço fora do líquido, por isso é positivo. Alternativa B, cerca de 0,65L.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — x = L(1 − √2/4).",
    "checagem": "Substitua u ≈ 0,6464: u − u²/2 = 0,6464 − 0,2089 = 0,4375 = 7/16. E faz sentido: o torque do peso dobrou, mas o comprimento submerso não dobra, porque o braço do empuxo diminui à medida que x cresce.",
    "erradas": {
-    "A": "Sai de tratar a barra como corpo que flutua livre e tomar ρ_b/ρ_l = 1/4 (a fração submersa): u − u²/2 = 1/4 dá u = 1 − √2/2. A barra está presa, e a razão certa é 7/16.",
-    "C": "Sai de supor o comprimento submerso proporcional ao torque: o torque dobra (de P L/2 para P L), então 2 × L/4 = L/2. O braço do empuxo muda com x, e a relação não é linear.",
-    "D": "Sai de aumentar o submerso na proporção da massa: 1,5 × L/4 = 3L/8. Ignora que o objeto está na ponta, com braço L, e que o braço do empuxo varia.",
-    "E": "3L/4 não confere: u − u²/2 = 3/4 − 9/32 = 15/32, maior que os 14/32 = 7/16 exigidos; o empuxo passaria do necessário."
+    "A": "Sai de tratar a barra como corpo que boia solto: com 25% submersos, o peso seria k × L/4. Aí (L − x)² = L²/2 e x = L × (1 − √2/2). A barra está presa: valem os torques.",
+    "C": "Sai de dobrar o pedaço submerso porque o torque dos pesos dobra: 2 × L/4 = L/2. Mas o empuxo também muda de posição quando x cresce: a distância dele, L − x/2, diminui.",
+    "D": "Sai de aumentar o submerso na proporção da massa: 1,5 × L/4 = 3L/8. Falta ver que o objeto está na ponta, a L da articulação, e que a distância do empuxo muda com x.",
+    "E": "Sai de somar as porcentagens: 25% submersos mais 50% de massa dão 75%, ou 3L/4. A massa a mais não vira comprimento submerso direto; é preciso igualar os torques na figura (b)."
    },
-   "armadilha": "Pensar que 25% submerso significa densidade 1/4 do líquido: isso vale para corpo flutuando livre, não para barra articulada, em que vale o equilíbrio de torques.",
+   "armadilha": "Achar que 25% submersos querem dizer peso igual a 1/4 do empuxo total leva à letra A. Isso vale para corpo solto; a barra está presa, e valem os torques.",
    "alerta": "",
    "essencial": {
     "pede": "O novo comprimento submerso da barra com o objeto na ponta.",
@@ -782,24 +800,36 @@
   ],
   "quadro": [
    {
-    "linha": "ρ_b × 1/2 = ρ_l × 1/4 × 7/8",
-    "nota": "torques na figura (a)"
+    "linha": "E = k × x",
+    "nota": "proporcional ao pedaço submerso"
    },
    {
-    "linha": "ρ_b = (7/16) ρ_l",
-    "nota": "o 2 passa multiplicando"
+    "linha": "peso da barra: L/2 | empuxo: L − x/2",
+    "nota": "ao longo da barra"
    },
    {
-    "linha": "ρ_b L × L = ρ_l x (L − x/2) → u − u²/2 = 7/16",
-    "nota": "torques na figura (b), com u = x/L"
+    "linha": "P × L/2 = E × (L − x/2) → P × L/2 = k × L/4 × 7L/8",
+    "nota": "x = L/4"
    },
    {
-    "linha": "u² − 2u + 7/8 = 0",
-    "nota": "multiplica por −2 e reorganiza"
+    "linha": "P × L/2 = 7k × L²/32 → P = 7k × L/16",
+    "nota": "peso em função de k"
    },
    {
-    "linha": "u = 1 − √(1/8) = 1 − √2/4",
-    "nota": "raiz menor que 1"
+    "linha": "P × L/2 + (P/2) × L = k × x × (L − x/2) → P × L = k × x × (L − x/2)",
+    "nota": "barra + objeto = empuxo"
+   },
+   {
+    "linha": "7k × L²/16 = k × x × (L − x/2) → 7L²/16 = L × x − x²/2 → 7L²/8 = 2L × x − x²",
+    "nota": "k cancela"
+   },
+   {
+    "linha": "x² − 2L × x + L² = L² − 7L²/8 → (L − x)² = L²/8",
+    "nota": "quadrado de L − x"
+   },
+   {
+    "linha": "L − x = L × √2/4 → x = L − L × √2/4 → x = L × (1 − √2/4)",
+    "nota": "√(1/8) = √2/4"
    }
   ],
   "visual": null,
@@ -812,7 +842,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9ca9b418": {
   "n": "16",

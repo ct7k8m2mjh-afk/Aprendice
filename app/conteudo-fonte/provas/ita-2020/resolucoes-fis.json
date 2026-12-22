@@ -934,32 +934,44 @@
    "passos": [
     {
      "faz": "Compare início e fim",
-     "conta": "início: altura 0, v = V0 | fim: altura 0, v = 0",
-     "porque": "O peso não faz trabalho líquido (a esfera volta ao solo), e os choques elásticos não perdem energia.",
+     "conta": "energia gasta pelo ar = Ec inicial",
+     "porque": "Ec é a energia cinética, a do movimento. No fim a esfera fica parada no solo, na mesma altura do início. Os choques elásticos não gastam energia: só o ar gasta.",
      "tipo": "localizar"
     },
     {
-     "faz": "Escreva a energia inicial com o peso",
-     "conta": "Ec = m V0²/2 → Ec = (P/g) × V0²/2 = P V0²/(2g)",
-     "porque": "A questão dá o peso P, então a massa é P/g.",
+     "faz": "Escreva o gasto do ar",
+     "conta": "energia gasta pelo ar = F × D",
+     "porque": "É o trabalho: força vezes distância. F é constante e sempre contra o movimento, na subida e na descida. Por isso conta a distância total D.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a massa com o peso",
+     "conta": "P = m × g → m = P/g",
+     "porque": "A questão dá o peso P, não a massa m. O g, a gravidade, passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale ao trabalho da resistência",
-     "conta": "F × D = P V0²/(2g) → D = P V0²/(2gF)",
-     "porque": "A resistência tem módulo constante e sempre contra o movimento: o trabalho dela é F vezes a distância total.",
+     "faz": "Escreva a energia inicial",
+     "conta": "Ec inicial = (m × V0²)/2 → Ec inicial = (P × V0²)/(2g)",
+     "porque": "É a fórmula da energia do movimento com a velocidade V0 do enunciado. No lugar de m entra P/g.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale e isole D",
+     "conta": "F × D = (P × V0²)/(2g) → D = (P × V0²)/(2gF)",
+     "porque": "F multiplica D, então passa dividindo. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa D — D = V0² P/(2gF).",
+   "resposta": "Alternativa D — D = (P × V0²)/(2gF).",
    "checagem": "Análise de unidade: P/F é adimensional e V0²/g tem unidade de (m/s)²/(m/s²) = m. O resultado sai em metro. E se F diminui, D cresce, como esperado.",
    "erradas": {
-    "A": "Não confere: com F = P daria D = 0, mas a esfera sai do solo com V0 e percorre distância.",
-    "B": "Não confere: o balanço de energia (P/g)·V0²/2 = F·D é exato e não deixa nenhum fator (P + F); B é o resultado certo multiplicado por (P + F)/P.",
-    "C": "Sai de contar a distância em dobro e ainda esquecer o 1/2 da energia cinética: 2 × 2 × P·V0²/(2gF) = 2V0²P/(gF), 4 vezes o certo.",
-    "E": "Sai de esquecer o 1/2 da energia cinética: F D = (P/g) V0² → D = V0² P/(gF)."
+    "A": "Quem marca A põe P − F, a força resultante na descida, no lugar do peso. O P da conta vem da massa, m = P/g, e não muda com o ar; F já entrou em F × D.",
+    "B": "Quem marca B põe P + F, a força resultante na subida, no lugar do peso. O P da conta vem da massa, m = P/g, e não muda com o ar; F já entrou em F × D.",
+    "C": "Quem marca C esquece o 1/2 da energia cinética, o que dá (P × V0²)/(gF), e ainda dobra por causa da ida e volta. D já é a distância total: nada se dobra.",
+    "E": "Sai de esquecer o 1/2 da energia cinética: F × D = (P × V0²)/g dá D = (P × V0²)/(gF), o dobro do certo."
    },
-   "armadilha": "Achar que é preciso somar infinitas subidas e descidas: o teorema da energia resolve de uma vez, porque o trabalho da força constante é F vezes a distância total.",
+   "armadilha": "Esquecer o 1/2 da energia cinética dá (P × V0²)/(gF), letra E, o dobro do certo. E não é preciso somar quique por quique: basta comparar o início e o fim.",
    "alerta": "",
    "essencial": {
     "pede": "A distância total percorrida pela esfera até parar, quicando elasticamente com resistência do ar constante.",
@@ -975,16 +987,24 @@
   ],
   "quadro": [
    {
-    "linha": "Ec inicial = trabalho da resistência",
-    "nota": "choques elásticos não gastam energia"
+    "linha": "energia gasta pelo ar = Ec inicial",
+    "nota": "só o ar gasta energia"
    },
    {
-    "linha": "(P/g) × V0²/2 = F × D",
-    "nota": "m = P/g"
+    "linha": "energia gasta pelo ar = F × D",
+    "nota": "força × distância total"
    },
    {
-    "linha": "D = P V0²/(2gF)",
-    "nota": "o F passa dividindo"
+    "linha": "P = m × g → m = P/g",
+    "nota": "massa pelo peso"
+   },
+   {
+    "linha": "Ec inicial = (m × V0²)/2 → Ec inicial = (P × V0²)/(2g)",
+    "nota": "troca m por P/g"
+   },
+   {
+    "linha": "F × D = (P × V0²)/(2g) → D = (P × V0²)/(2gF)",
+    "nota": "distância total"
    }
   ],
   "visual": null,
@@ -997,7 +1017,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0564227b": {
   "n": "3",

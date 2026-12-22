@@ -656,45 +656,63 @@
    "pista": "Ache primeiro a reação em B pelos momentos em A; ela é vertical e o braço é L.",
    "passos": [
     {
-     "faz": "Escreva a força do objeto na rampa",
-     "conta": "N = mg·cos α → componentes: horizontal mg·cos α·sen α | vertical mg·cos²α para baixo",
-     "porque": "Sem atrito só há normal; perpendicular à rampa e apontando para dentro dela.",
+     "faz": "Ache a força do objeto na rampa",
+     "conta": "N = m × g × cos α",
+     "porque": "Sem atrito, o objeto só aperta a rampa em ângulo reto com ela: é a normal N. Ele não sai da rampa, então N iguala a parte do peso m × g perpendicular à rampa, que leva cos α.",
      "tipo": "calcular"
     },
     {
-     "faz": "Momentos em relação a A",
-     "conta": "B·L = mg·cos α × L/(2cos α) → B = mg/2",
-     "porque": "A normal é perpendicular à rampa, então o braço é a meia-rampa L/(2cos α); o cos α cancela.",
+     "faz": "Ache a distância de A ao objeto",
+     "conta": "comprimento da rampa = L/cos α | distância ao meio = L/(2cos α)",
+     "porque": "L é a parte horizontal da rampa: cos α = L/comprimento. O objeto está no meio, à metade do comprimento. N faz ângulo reto com a rampa, por isso a distância dela até A se mede ao longo da rampa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Equilíbrio horizontal e vertical",
-     "conta": "Ax = mg·cos α·sen α | Ay = mg·cos²α − mg/2",
-     "porque": "B só é vertical, então A segura toda a componente horizontal; na vertical, A completa o que B não segura.",
+     "faz": "Iguale os momentos em A",
+     "conta": "R_B × L = N × L/(2cos α) → R_B × L = (m × g × cos α × L)/(2cos α) → R_B = (m × g)/2",
+     "porque": "Momento é o efeito de giro: força vezes distância ao ponto de giro. Em A, a reação de A não gira nada. R_B, a reação de B, é vertical e está a L de A. Parada, os giros se igualam; L e cos α cancelam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o módulo",
-     "conta": "|A|² = (mg)²·[cos²α·sen²α + (cos²α − 1/2)²] → |A|² = (mg)²·(1/4) → |A| = mg/2",
-     "porque": "Expandindo: cos²α·sen²α + cos⁴α − cos²α + 1/4 = cos²α(sen²α + cos²α) − cos²α + 1/4 = 1/4.",
+     "faz": "Separe N em duas partes",
+     "conta": "horizontal: m × g × cos α × sen α | vertical: m × g × cos² α",
+     "porque": "N é inclinada e faz com a vertical o mesmo ângulo α da rampa: a parte vertical, para baixo, leva cos α, e a horizontal leva sen α. Cada um multiplica N = m × g × cos α.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "|A| = (1/2)·mg → alternativa B",
-     "porque": "O módulo não depende de α.",
+     "faz": "Ache as partes da reação em A",
+     "conta": "A_x = m × g × cos α × sen α | A_y = m × g × cos² α − (m × g)/2",
+     "porque": "A_x e A_y são as partes horizontal e vertical da reação em A. B só faz força vertical: A segura sozinho toda a horizontal. Na vertical, A segura o que falta depois de R_B.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Junte as partes",
+     "conta": "R_A² = A_x² + A_y² → R_A² = (m × g)² × (cos² α × sen² α + cos⁴ α − cos² α + 1/4)",
+     "porque": "As partes fazem ângulo reto: Pitágoras. O (m × g)² sai em evidência, e (cos² α − 1/2)² = cos⁴ α − cos² α + 1/4.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Simplifique",
+     "conta": "cos² α × sen² α + cos⁴ α − cos² α + 1/4 → cos² α × (sen² α + cos² α) − cos² α + 1/4 → cos² α − cos² α + 1/4 → 1/4",
+     "porque": "É o que está entre parênteses. Nos dois primeiros termos, cos² α sai em evidência. Como sen² α + cos² α = 1, sobra cos² α, que cancela com − cos² α.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire a raiz",
+     "conta": "R_A² = (m × g)² × 1/4 → R_A = (m × g)/2",
+     "porque": "A raiz de 1/4 é 1/2. O resultado não depende do ângulo: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — (1/2)·mg",
    "checagem": "Caso extremo: com α = 0 a rampa é horizontal, o objeto no meio aperta com mg, e cada apoio segura mg/2. Com α = 60°: Ax ≈ 0,433mg e Ay = −0,25mg, e √(0,433² + 0,25²) = 0,5. Mesmo resultado.",
    "erradas": {
-    "A": "Não confere: em α = 60° daria ≈ 0,683mg, mas as componentes de A dão √(0,433² + 0,25²)·mg = 0,5mg.",
-    "C": "Não confere: em α = 60° daria ≈ 0,198mg, e o módulo certo é 0,5mg para todo α.",
-    "D": "Não confere: em α = 60° daria ≈ 0,165mg, e o módulo certo é 0,5mg para todo α.",
-    "E": "Sai de dividir a normal igualmente entre os apoios: N/2 = (1/2)·mg·cos α. Mas B só aceita força vertical, e a reação em A fica com toda a componente horizontal."
+    "A": "Quem marca A soma as duas partes do peso, m × g × cos α e m × g × sen α, e divide por 2. Sem atrito, a parte com sen α não aperta a rampa; e partes em ângulo reto não se somam direto.",
+    "C": "Não confere: em α = 60°, C daria cerca de 0,20 × m × g, e o certo é 0,50 × m × g. Quem marca C parte da metade da normal e reduz a parte horizontal, como se B segurasse um pouco dela.",
+    "D": "Não confere: em α = 60°, D daria cerca de 0,17 × m × g, e o certo é 0,50 × m × g. Quem marca D parte da metade da normal e divide a parte horizontal por 2, como se B a segurasse também.",
+    "E": "Sai de dividir a normal ao meio entre os apoios: N/2 = (m × g × cos α)/2. Mas B só faz força vertical, e A fica com toda a parte horizontal."
    },
-   "armadilha": "Achar que cada apoio segura metade da normal; como B só reage na vertical, A recebe outra parcela e o módulo vira mg/2.",
+   "armadilha": "Dividir a normal ao meio entre os apoios leva a (m × g × cos α)/2, letra E. B só faz força vertical, então A segura sozinho toda a parte horizontal.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo da reação em A quando o objeto passa pelo meio da rampa sem atrito.",
@@ -710,24 +728,36 @@
   ],
   "quadro": [
    {
-    "linha": "N = mg·cos α",
-    "nota": "normal do objeto na rampa, sem atrito"
+    "linha": "N = m × g × cos α",
+    "nota": "só a normal, sem atrito"
    },
    {
-    "linha": "B·L = mg·cos α·L/(2cos α) → B = mg/2",
-    "nota": "momentos em A"
+    "linha": "comprimento da rampa = L/cos α | distância ao meio = L/(2cos α)",
+    "nota": "metade da rampa"
    },
    {
-    "linha": "Ax = mg·cos α·sen α | Ay = mg·cos²α − mg/2",
-    "nota": "equilíbrio de forças"
+    "linha": "R_B × L = N × L/(2cos α) → R_B × L = (m × g × cos α × L)/(2cos α) → R_B = (m × g)/2",
+    "nota": "L e cos α cancelam"
    },
    {
-    "linha": "|A|² = (mg)²·[cos²α·sen²α + (cos²α − 1/2)²]",
-    "nota": "Pitágoras nas componentes"
+    "linha": "horizontal: m × g × cos α × sen α | vertical: m × g × cos² α",
+    "nota": "componentes de N"
    },
    {
-    "linha": "|A|² = (mg)²/4 → |A| = mg/2",
-    "nota": "a expressão entre colchetes vale 1/4"
+    "linha": "A_x = m × g × cos α × sen α | A_y = m × g × cos² α − (m × g)/2",
+    "nota": "o que B não segura"
+   },
+   {
+    "linha": "R_A² = A_x² + A_y² → R_A² = (m × g)² × (cos² α × sen² α + cos⁴ α − cos² α + 1/4)",
+    "nota": "Pitágoras"
+   },
+   {
+    "linha": "cos² α × sen² α + cos⁴ α − cos² α + 1/4 → cos² α × (sen² α + cos² α) − cos² α + 1/4 → cos² α − cos² α + 1/4 → 1/4",
+    "nota": "sen² α + cos² α = 1"
+   },
+   {
+    "linha": "R_A² = (m × g)² × 1/4 → R_A = (m × g)/2",
+    "nota": "raiz de 1/4 = 1/2"
    }
   ],
   "visual": null,
@@ -758,7 +788,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pc5f97dfa": {
   "n": "16",

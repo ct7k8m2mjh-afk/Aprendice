@@ -159,39 +159,39 @@
    "pista": "Decomponha F em vertical e horizontal. Qual das partes faz o palito girar em torno de A?",
    "passos": [
     {
-     "faz": "Decomponha F",
-     "conta": "vertical: F × cos θ | horizontal: F × sen θ",
-     "porque": "θ é medido a partir da vertical, então a parte vertical leva o cosseno.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Escreva os torques em torno de A",
-     "conta": "F × cos θ × L (um sentido) | P × d (sentido oposto)",
-     "porque": "A parte horizontal de F passa por A e não gira o palito.",
+     "faz": "Separe F em duas partes",
+     "conta": "parte vertical: F × cos θ | parte horizontal: F × sen θ",
+     "porque": "θ é o ângulo entre F e a vertical (enunciado). O lado encostado no ângulo leva o cosseno: aqui, é a parte vertical.",
      "tipo": "localizar"
     },
     {
-     "faz": "Iguale e isole F",
-     "conta": "F × cos θ × L = P × d → F = (P × d)/(L × cos θ)",
-     "porque": "No equilíbrio, os torques se anulam.",
-     "tipo": "calcular"
+     "faz": "Veja quem gira o palito em A",
+     "conta": "torque de F = (F × cos θ) × L | torque de P = P × d",
+     "porque": "Torque é o efeito de giro: força vezes a distância ao ponto de giro A. L e d são essas distâncias. A parte horizontal de F está na linha do próprio palito, que passa por A, e não gira nada.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Conclua",
-     "conta": "|F| = |P|·d/(L·cos θ) → alternativa A",
-     "porque": "É a expressão da alternativa A.",
+     "faz": "Iguale os dois torques",
+     "conta": "F × cos θ × L = P × d",
+     "porque": "F gira o palito para cima e P, para baixo. O conjunto está parado, no limite de girar: os dois efeitos se cancelam.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Isole F",
+     "conta": "F = (P × d)/(L × cos θ)",
+     "porque": "L e cos θ multiplicam F e passam dividindo. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — |F| = |P|·d/(L·cos θ)",
+   "resposta": "Alternativa A — |F| = (|P| × d)/(L × cos θ)",
    "checagem": "Caso particular: com F vertical (θ = 0), cos θ = 1 e F = P × d/L. Como L é maior que d, F é menor que P: a força aplicada mais longe do apoio precisa ser menor, como em uma alavanca.",
    "erradas": {
-    "B": "P·d/(L·sen θ) troca o cosseno pelo seno: com F vertical (θ = 0) o denominador zera, e o certo é F = P·d/L.",
-    "C": "P·cos θ ignora as distâncias d e L; sem os braços, não há equilíbrio de torques.",
-    "D": "Quem marca D escreve F·d = P·L·cos θ: troca os braços e põe o cosseno em P, que já é vertical. Decomponha só F: a parte F·cos θ tem braço L; P tem braço d.",
-    "E": "P·L·sen θ/d não confere: com θ = 0 daria F = 0, mas é preciso força para equilibrar o torque de P."
+    "B": "Quem marca B decompõe F com o seno, como se θ fosse medido a partir do palito. O ângulo é com a vertical: a parte que gira é F × cos θ. Teste: com F vertical, θ = 0 e sen θ = 0, e a conta nem existiria.",
+    "C": "Quem marca C iguala forças, não torques, e ainda põe o cosseno em P, que já é vertical. Para não girar, cada força conta multiplicada pela sua distância até A: L para F e d para P.",
+    "D": "Quem marca D troca os braços e põe o cosseno em P: F × d = P × L × cos θ. Quem está inclinada é F, e é ela que fica a L de A; P já é vertical e fica a d.",
+    "E": "Quem marca E troca os braços e ainda usa o seno em P: F × d = P × L × sen θ. É F que fica a L de A e que se decompõe, com o cosseno, porque θ é medido a partir da vertical."
    },
-   "armadilha": "Usar o seno: o ângulo é dado em relação à vertical, e a parte que gira o palito é a vertical.",
+   "armadilha": "Usar o seno para a parte vertical de F leva à letra B. O ângulo é medido a partir da vertical, então a parte que gira o palito é F × cos θ.",
    "alerta": "",
    "essencial": {
     "pede": "A relação entre F e P na iminência de rotação.",
@@ -207,20 +207,20 @@
   ],
   "quadro": [
    {
-    "linha": "F vertical = F × cos θ",
-    "nota": "decompõe F"
+    "linha": "parte vertical: F × cos θ | parte horizontal: F × sen θ",
+    "nota": "θ vem da vertical"
    },
    {
-    "linha": "F horizontal = F × sen θ",
-    "nota": "passa por A: não gira"
+    "linha": "torque de F = (F × cos θ) × L | torque de P = P × d",
+    "nota": "força × distância"
    },
    {
     "linha": "F × cos θ × L = P × d",
-    "nota": "iguala os torques em A"
+    "nota": "os giros se cancelam"
    },
    {
     "linha": "F = (P × d)/(L × cos θ)",
-    "nota": "isola F"
+    "nota": "L e cos θ dividem"
    }
   ],
   "visual": null,
@@ -233,7 +233,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5c782388": {
   "n": "48",
@@ -698,21 +701,15 @@
    "pista": "Qual o ângulo entre a força elétrica e o deslocamento?",
    "passos": [
     {
-     "faz": "Gravidade",
-     "conta": "peso ↓, deslocamento ↑ → θ = 180° → W = −mgh",
-     "porque": "Oposta ao movimento.",
+     "faz": "Calcule o trabalho do peso",
+     "conta": "W_peso = m × g × h × cos 180° → W_peso = m × g × h × (−1) → W_peso = −mgh",
+     "porque": "Trabalho (W) é força × deslocamento × cosseno do ângulo entre os dois. A força é o peso, m × g (massa vezes gravidade), e o deslocamento é a subida h. O peso aponta para baixo e a esfera sobe: ângulo de 180°, cosseno −1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Força elétrica",
-     "conta": "qE horizontal, deslocamento vertical → θ = 90° → W = 0",
-     "porque": "Perpendicular.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "−mgh e 0",
-     "porque": "É a alternativa B.",
+     "faz": "Calcule o trabalho da força elétrica",
+     "conta": "W_elét = q × E × h × cos 90° → W_elét = q × E × h × 0 → W_elét = 0",
+     "porque": "A força elétrica é carga vezes campo, q × E, e tem a direção do campo: horizontal. A subida é vertical: ângulo de 90°, cosseno zero (valores da tabela: cos 180° = −1 e cos 90° = 0). Força perpendicular ao movimento não faz trabalho. Alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -721,10 +718,10 @@
    "erradas": {
     "A": "Sai de esquecer o sinal do trabalho do peso e dar à força elétrica um trabalho qEh, como se ela fosse paralela ao deslocamento.",
     "C": "Quem marca C troca as direções: trata o peso como perpendicular à subida (trabalho zero) e a força elétrica como contrária a ela (−qEh). Mas o peso é vertical: −mgh. A força elétrica é horizontal: trabalho zero.",
-    "D": "Sai de dar à força elétrica um trabalho −qEh; ela é horizontal e o deslocamento é vertical.",
+    "D": "Quem marca D acerta o peso, mas acha que a força elétrica também atrapalha a subida e põe −qEh. Ela é horizontal e a subida é vertical: trabalho zero.",
     "E": "Sai de esquecer o sinal: o peso é oposto à subida, então seu trabalho é negativo."
    },
-   "armadilha": "Atribuir trabalho à força elétrica perpendicular ao deslocamento.",
+   "armadilha": "Achar que toda força que age faz trabalho leva a −qEh, letra D. A força elétrica é perpendicular à subida: trabalho zero.",
    "alerta": "",
    "essencial": {
     "pede": "Os trabalhos da gravidade e da força elétrica na subida.",
@@ -740,16 +737,12 @@
   ],
   "quadro": [
    {
-    "linha": "W_peso = mgh cos 180° = −mgh",
-    "nota": "gravidade"
+    "linha": "W_peso = m × g × h × cos 180° → W_peso = m × g × h × (−1) → W_peso = −mgh",
+    "nota": "peso contra a subida"
    },
    {
-    "linha": "W_elét = qEh cos 90° = 0",
-    "nota": "elétrica"
-   },
-   {
-    "linha": "B",
-    "nota": "conclusão"
+    "linha": "W_elét = q × E × h × cos 90° → W_elét = q × E × h × 0 → W_elét = 0",
+    "nota": "força horizontal, subida vertical"
    }
   ],
   "visual": null,
@@ -762,7 +755,12 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pc6b8a877": {
   "n": "53",

@@ -389,37 +389,43 @@
    "passos": [
     {
      "faz": "Iguale os torques em torno de E",
-     "conta": "D × L = P × L/2 + (P/2) × X → D = P × (L + X)/(2L)",
-     "porque": "O peso age no meio; a força P/2, a X de E.",
+     "conta": "RD × L = P × (L/2) + (P/2) × X",
+     "porque": "RE e RD são as forças dos suportes E e D. Torque é o efeito de giro: força vezes a distância ao ponto de giro. Girando em E, RE não conta. O peso P age no meio, a L/2 de E; a força P/2, a X.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ache RD",
+     "conta": "RD × L = (P × L + P × X)/2 → RD = P × (L + X)/(2L)",
+     "porque": "As duas parcelas têm denominador 2 e se juntam; P fica em evidência. Depois, L passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a reação em E",
-     "conta": "E = 3P/2 − P × (L + X)/(2L) = P × (3L − L − X)/(2L) = P × (2L − X)/(2L)",
-     "porque": "As duas reações sustentam P + P/2.",
+     "faz": "Some as forças verticais",
+     "conta": "RE + RD = P + P/2 = 3P/2",
+     "porque": "A prancha está parada: os dois suportes, juntos, empurram para cima o mesmo que P e P/2 empurram para baixo.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ache RE",
+     "conta": "RE = 3P/2 − P × (L + X)/(2L) → RE = P × (3L − L − X)/(2L) → RE = P × (2L − X)/(2L)",
+     "porque": "RD passa subtraindo. Para juntar as frações, 3P/2 vira P × 3L/(2L), com o mesmo denominador.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida",
-     "conta": "E/D = (2L − X)/(L + X)",
-     "porque": "P e 2L se cancelam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "(2L − X)/(X + L) → alternativa D",
-     "porque": "É a razão pedida, de E para D.",
+     "faz": "Divida RE por RD",
+     "conta": "RE/RD = (2L − X)/(L + X)",
+     "porque": "A razão pedida é E dividido por D, nessa ordem. P e 2L aparecem nas duas e cancelam. É a alternativa D: X + L é o mesmo que L + X.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — (2L − X)/(X + L).",
    "checagem": "Teste com a força no meio (X = L/2): a razão dá (3L/2)/(3L/2) = 1, reações iguais, como exige a simetria. Com a força sobre E (X = 0): razão 2, pois E sustenta P/2 + P/2 = P e D sustenta P/2.",
    "erradas": {
-    "A": "(L − X)/L não confere: com X = L/2 daria 1/2, mas com a força no meio as reações são iguais (razão 1).",
-    "B": "Quem marca B acerta a reação em E, mas calcula D pelos torques em torno de E só com a força P/2: D × L = (P/2) × X. O peso P, no meio, também gira: D × L = P × L/2 + (P/2) × X.",
-    "C": "Quem marca C acerta D pelos torques, mas na soma das forças esquece a força P/2: E + D = P, e sai E = P(L − X)/(2L). As reações sustentam P + P/2 = 3P/2."
+    "A": "Quem marca A esquece o peso da prancha e acha RE × L = (P/2) × (L − X). Depois divide RE pela própria força P/2, e não por RD: sai (L − X)/L. Teste: com a força no meio, a razão teria de ser 1, e dá 1/2.",
+    "B": "Quem marca B acerta RE, mas calcula RD só com a força P/2: RD × L = (P/2) × X. O peso P, no meio da prancha, também gira: falta somar P × (L/2).",
+    "C": "Quem marca C acerta RD, mas na soma das forças esquece a força P/2: RE + RD = P, e sai RE = P × (L − X)/(2L). Os suportes seguram P + P/2 = 3P/2."
    },
-   "armadilha": "Esquecer o peso da própria prancha, que age no meio.",
+   "armadilha": "Esquecer o peso da prancha, que age no meio, ao calcular a força do suporte D leva à letra B.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre as reações nos suportes E e D.",
@@ -435,32 +441,24 @@
   ],
   "quadro": [
    {
-    "linha": "D × L = P × L/2 + (P/2) × X",
-    "nota": "torques em torno de E"
+    "linha": "RD × L = P × (L/2) + (P/2) × X",
+    "nota": "ponto de giro em E"
    },
    {
-    "linha": "D = P × (L + X)/(2L)",
-    "nota": "divide por L"
+    "linha": "RD × L = (P × L + P × X)/2 → RD = P × (L + X)/(2L)",
+    "nota": "L passa dividindo"
    },
    {
-    "linha": "E + D = 3P/2",
-    "nota": "soma das forças"
+    "linha": "RE + RD = P + P/2 = 3P/2",
+    "nota": "sobe = desce"
    },
    {
-    "linha": "E = 3P/2 − P × (L + X)/(2L)",
-    "nota": "isola E"
-   },
-   {
-    "linha": "E = P × (3L − L − X)/(2L)",
+    "linha": "RE = 3P/2 − P × (L + X)/(2L) → RE = P × (3L − L − X)/(2L) → RE = P × (2L − X)/(2L)",
     "nota": "mesmo denominador"
    },
    {
-    "linha": "E = P × (2L − X)/(2L)",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "E/D = (2L − X)/(L + X)",
-    "nota": "cancela P e 2L"
+    "linha": "RE/RD = (2L − X)/(L + X)",
+    "nota": "P e 2L cancelam"
    }
   ],
   "visual": null,
@@ -473,7 +471,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0013"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd2b4ad62": {
   "n": "46",
