@@ -85,6 +85,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - **CONFERIR, OUTRA MATÉRIA** P2258b08b (UFRR 2024 q2, Português; gravada E): uma notícia do Estratégia diria que a questão 2 foi anulada por
   decisão judicial depois do definitivo. Só vimos o resumo da busca, e outra busca não achou a menção: é indício, não confirmação.
   https://vestibulares.estrategia.com/portal/noticias/ufrr-2024-gabarito-definitivo-e-retificado-por-decisao-judicial/
+- **Fonte de dado externo** Pe5f40f5a (F08.3): a pegadinha cita a altura da barragem de Itaipu, 196 m; fonte: revista da Itaipu Binacional,
+  https://www.itaipu.gov.br/sites/default/files/af_df/1702_022_atualizacao_revista_IB_2017_digital_b.pdf (visto no resultado da busca).
 - **Gabarito com ressalva** P999381f0 (UFSM 2025 q9, F04.3; oficial A): a IV só é verdadeira se "trabalho" for a energia total
   gasta; I, II e III são falsas, e A é a única alternativa possível. A leitura vai no passo.
 - **Gabarito com ressalva** Pb7a742d3 (UERR 2024 q38, F04.1; oficial C, certa): a A ("a variação da energia cinética é constante")
