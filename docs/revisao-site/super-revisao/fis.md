@@ -166,6 +166,13 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   (Pe9716302 passo 4, Pde134f32 passo 5) e, no quadro final de P20517bb8, a última linha fica cortada embaixo (baixa).
 - Para quem confere tela: depois do `converte.py`, reiniciar o vite; o servidor antigo devolve HTML no lugar dos arquivos
   novos e a correção aparece como "em revisão".
+- F03.1–F03.5 (P8a70f9d5, P34d3dead, P597dab55, P95e35cfe, P00f118ba, Pd2e87147; 1440 claro e 1280 escuro): sem erro de
+  console, rolagem lateral ou animação travada. De código, confirmado na captura:
+  **(média) o motor risca termo que não se cancela**, em P34d3dead: no passo 1, "f = µ × M × g = 0,1 × 200 × 10" sai com o 0,1
+  e o 10 riscados; no passo 2, o T da equação do bloco já aparece riscado, mas só some na soma do passo 3 (e o T da carga
+  não é riscado). O aluno aprende que esses termos "somem". Ver a detecção automática de cancelamento do motor.
+  Baixas: P8a70f9d5 (passo 3 diz que T e M cancelam, e o quadro não risca); raiz desenhada como "√ 3", sem a barra em cima
+  e com espaço (P00f118ba, P95e35cfe); unidade com duas letras diferentes, "voltas" e "rad" de forma e "/s" à mão (Pd2e87147).
 
 ## Ferramenta
 - Aluno leigo (22/12), de F03.1 em diante: a demonstração de lei geral (Torricelli, 2ª lei, seno e cosseno) deixa de contar
