@@ -644,44 +644,50 @@
    "passos": [
     {
      "faz": "Calcule o raio da órbita",
-     "conta": "1740 + 260 = 2000 km = 2 × 10³ km",
-     "porque": "Raio da Lua mais a altitude.",
+     "conta": "r = 1740 + 260 → r = 2000 km → r = 2 × 10³ km",
+     "porque": "O raio é medido desde o centro da Lua: raio da Lua (1740 km, do quadro) mais a altitude (260 km, do enunciado).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule r³",
-     "conta": "(2 × 10³)³ = 8 × 10⁹ km³",
-     "porque": "O raio entra ao cubo.",
+     "faz": "Iguale gravidade e força centrípeta",
+     "conta": "G × M × m/r² = m × v²/r → v² = G × M/r",
+     "porque": "Em órbita circular, a atração da Lua (lei da gravitação, à esquerda) é a força para o centro que faz a curva (centrípeta, à direita). M é a massa da Lua; a do módulo, m, cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule G × M",
-     "conta": "9 × 10⁻¹³ × 8 × 10²² = 72 × 10⁹ = 7,2 × 10¹⁰ km³/h²",
-     "porque": "Unidades do note e adote.",
+     "faz": "Troque a velocidade pelo período",
+     "conta": "v = 2π × r/T → v² = 4π² × r²/T²",
+     "porque": "Numa volta o módulo percorre 2π × r no período T. A Lua gira muito devagar (uma volta em cerca de 27 dias): o tempo entre duas passagens sobre o mesmo ponto é praticamente esse T.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule T²",
-     "conta": "T² = 4 × 3² × 8 × 10⁹/(7,2 × 10¹⁰) = 288 × 10⁹/(72 × 10⁹) = 4 h²",
-     "porque": "4π² = 36.",
+     "faz": "Isole T²",
+     "conta": "4π² × r²/T² = G × M/r → T² = 4π² × r³/(G × M)",
+     "porque": "As duas expressões valem v². T² passa multiplicando para um lado, r e G × M para o outro.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "T = 2 h → alternativa B",
-     "porque": "Tempo de uma volta.",
+     "faz": "Substitua os valores",
+     "conta": "T² = 4 × 3² × (2 × 10³)³/(9 × 10⁻¹³ × 8 × 10²²) → T² = 288 × 10⁹/(72 × 10⁹) → T² = 4 h²",
+     "porque": "G, M e π = 3 são do quadro da prova. Em cima: 36 × 8 × 10⁹. Embaixo: 9 × 8 = 72 e 10⁻¹³ × 10²² = 10⁹. Com G em km³/(kg h²), o tempo sai em horas.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire a raiz",
+     "conta": "T = √4 → T = 2 h",
+     "porque": "A conta deu T², não T. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 2 h.",
    "checagem": "Pela velocidade: v² = G × M/r = 7,2 × 10¹⁰/(2 × 10³) = 3,6 × 10⁷ → v = 6000 km/h; uma volta tem 2 × 3 × 2000 = 12 000 km; 12 000/6000 = 2 h.",
    "erradas": {
-    "A": "0,5 h é a raiz de 72/288 = 0,25: a fração invertida; o certo é T² = 288/72 = 4.",
-    "C": "4 h é o valor de T² (em h²); falta tirar a raiz quadrada.",
-    "D": "8 é a mantissa de r³ = 8 × 10⁹ km³; falta completar a conta de T².",
-    "E": "72 é a mantissa de G × M = 72 × 10⁹ km³/h²; falta completar a conta de T²."
+    "A": "Quem marca A inverte a fração: T² = 72/288 = 0,25 e T = 0,5 h. O certo é r³ em cima e G × M embaixo: T² = 288/72 = 4.",
+    "C": "Quem marca C para em T² = 4 e lê 4 h. Falta tirar a raiz: T = 2 h.",
+    "D": "Quem marca D para no meio da conta: o 8 vem do raio ao cubo, r³ = 8 × 10⁹ km³. Isso é volume, não tempo; falta pôr na fórmula de T².",
+    "E": "Quem marca E para no produto G × M = 72 × 10⁹. Falta dividir 4π² × r³ = 288 × 10⁹ por ele e tirar a raiz."
    },
-   "armadilha": "Usar só a altitude (260 km) ou só o raio da Lua como raio da órbita.",
+   "armadilha": "A conta entrega T² = 4, não T. Quem esquece a raiz marca 4 h, a alternativa C.",
    "alerta": "A resolução considera que a Lua praticamente não gira durante uma órbita do módulo (ela leva cerca de 27 dias para dar uma volta em torno do próprio eixo): o tempo entre duas passagens sobre o mesmo ponto é o período da órbita.",
    "essencial": {
     "pede": "O período da órbita do Columbia.",
@@ -697,44 +703,28 @@
   ],
   "quadro": [
    {
-    "linha": "r = 1740 + 260",
+    "linha": "r = 1740 + 260 → r = 2000 km → r = 2 × 10³ km",
     "nota": "raio da Lua + altitude"
    },
    {
-    "linha": "r = 2000 km",
-    "nota": "soma"
+    "linha": "G × M × m/r² = m × v²/r → v² = G × M/r",
+    "nota": "gravidade = centrípeta"
    },
    {
-    "linha": "r³ = (2 × 10³)³",
-    "nota": "eleva ao cubo"
+    "linha": "v = 2π × r/T → v² = 4π² × r²/T²",
+    "nota": "uma volta no tempo T"
    },
    {
-    "linha": "r³ = 8 × 10⁹ km³",
-    "nota": "calcula"
+    "linha": "4π² × r²/T² = G × M/r → T² = 4π² × r³/(G × M)",
+    "nota": "junta as duas"
    },
    {
-    "linha": "G × M = 9 × 10⁻¹³ × 8 × 10²²",
-    "nota": "dados do note e adote"
+    "linha": "T² = 4 × 3² × (2 × 10³)³/(9 × 10⁻¹³ × 8 × 10²²) → T² = 288 × 10⁹/(72 × 10⁹) → T² = 4 h²",
+    "nota": "dados do quadro, π = 3"
    },
    {
-    "linha": "G × M = 7,2 × 10¹⁰ km³/h²",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "T² = (4 × 3² × 8 × 10⁹)/(7,2 × 10¹⁰)",
-    "nota": "T² = (4π² × r³)/(G × M)"
-   },
-   {
-    "linha": "T² = (288 × 10⁹)/(72 × 10⁹)",
-    "nota": "4π² = 36"
-   },
-   {
-    "linha": "T² = 4 h²",
-    "nota": "divide"
-   },
-   {
-    "linha": "T = 2 h",
-    "nota": "tira a raiz"
+    "linha": "T = √4 → T = 2 h",
+    "nota": "raiz de T²"
    }
   ],
   "visual": null,
@@ -747,7 +737,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc4dfd9b1": {
   "n": "73",

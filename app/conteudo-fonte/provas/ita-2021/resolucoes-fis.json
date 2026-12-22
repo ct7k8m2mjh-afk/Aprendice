@@ -798,39 +798,45 @@
    "pista": "Some as duas atrações como vetores e descubra a distância de um vértice ao centro do triângulo.",
    "passos": [
     {
+     "faz": "Escreva cada atração",
+     "conta": "F = G × m × m/d² → F = G × m²/d²",
+     "porque": "É a lei da gravitação entre dois satélites de massa m a uma distância d, o lado do triângulo. Cada satélite é puxado pelos outros dois.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Some as duas atrações",
-     "conta": "F_res = 2 · (Gm²/d²) · cos 30° → F_res = √3·Gm²/d²",
-     "porque": "As duas forças formam 60°; cada uma faz 30° com a linha até o centro, e só as componentes nessa linha se somam.",
+     "conta": "F_res = 2 × F × cos 30° → F_res = 2 × F × (√3/2) → F_res = √3 × G × m²/d²",
+     "porque": "As duas forças formam 60°, o ângulo do triângulo equilátero, e a soma delas aponta para o centro. Cada uma faz 30° com essa linha: conta só a parte F × cos 30° (na tabela de ângulos, √3/2); as partes laterais se anulam.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o raio da órbita",
-     "conta": "r = (2/3)·(d·√3/2) → r = d/√3",
-     "porque": "O centro de massa de três massas iguais é o centro do triângulo, a 2/3 da altura de cada vértice.",
+     "conta": "h = d × √3/2 | r = (2/3) × h → r = (2/3) × d × √3/2 → r = d/√3",
+     "porque": "Com massas iguais, o centro de massa é o centro do triângulo, e os satélites giram em volta dele. Do vértice ao centro são 2/3 da altura h. Na conta, 2/3 de √3/2 dá √3/3, que é o mesmo que 1/√3.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à força centrípeta",
-     "conta": "m·v²/(d/√3) = √3·Gm²/d² → v² = (√3·Gm/d²)·(d/√3) → v² = Gm/d",
-     "porque": "O m cancela e os dois √3 se cancelam.",
+     "conta": "m × v²/r = F_res → m × v² × √3/d = √3 × G × m²/d² → v² = G × m/d",
+     "porque": "Centrípeta (m × v²/r) é a força para o centro que faz a curva; aqui ela é a soma das atrações. Dividir por d/√3 é multiplicar por √3/d. Cancelam √3, um m e um d.",
      "tipo": "calcular"
     },
     {
-     "faz": "Tire a raiz e marque",
-     "conta": "v = √(Gm/d)",
-     "porque": "É a alternativa B.",
+     "faz": "Tire a raiz",
+     "conta": "v = √(G × m/d)",
+     "porque": "A pergunta é v. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — v = √(Gm/d).",
    "checagem": "Unidades: G·m/d tem (N·m²/kg²)·kg/m = N·m/kg = m²/s², e a raiz dá m/s. Pelo período: T = 2πr/v = 2π·√(d³/(3Gm)), que cai quando m aumenta, como esperado.",
    "erradas": {
-    "A": "Não confere: v² = 3Gm/(2d) exigiria resultante 1,5·√3 ≈ 2,6 vezes Gm²/d², mais do que a soma das duas atrações (no máximo 2 vezes).",
-    "C": "Não confere: v² = Gm/(2d) corresponde a uma resultante de só (√3/2)·Gm²/d², a metade da soma vetorial das duas atrações.",
-    "D": "Não confere: v² = Gm/(3d) corresponde a uma resultante de (√3/3)·Gm²/d² ≈ 0,58·Gm²/d², menor que a atração de um só satélite.",
-    "E": "Não confere: v² = 3Gm/d exigiria resultante 3·√3 ≈ 5,2 vezes Gm²/d², impossível com duas atrações de Gm²/d²."
+    "A": "Quem marca A usa a altura inteira do triângulo como raio, r = d × √3/2, e acha v² = 3 × G × m/(2d). O centro fica a 2/3 da altura, contados do vértice: r = d/√3.",
+    "C": "Quem marca C usa 1/3 da altura como raio, a distância do centro ao lado, e acha v² = G × m/(2d). O satélite está no vértice, a 2/3 da altura: r = d/√3.",
+    "D": "Não confere: v² = G × m/(3d) pediria uma resultante de 0,58 × G × m²/d², menor que uma atração só. O engano que chega perto é contar um satélite só, que dá v² = G × m/(√3 × d). São dois puxando.",
+    "E": "Quem marca E erra o raio e usa r = √3 × d em vez de d/√3: v² = √3 × √3 × G × m/d = 3 × G × m/d. O centro fica dentro do triângulo, então r é menor que o lado d."
    },
-   "armadilha": "Usar o lado d como raio da órbita ou somar as duas atrações como se fossem paralelas (2Gm²/d²).",
+   "armadilha": "O centro fica a 2/3 da altura, contados do vértice. Quem usa a altura inteira como raio marca a A.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade orbital dos satélites em torno do centro de massa.",
@@ -846,24 +852,28 @@
   ],
   "quadro": [
    {
-    "linha": "F_res = 2·(Gm²/d²)·cos 30° = √3·Gm²/d²",
-    "nota": "soma vetorial"
+    "linha": "F = G × m × m/d² → F = G × m²/d²",
+    "nota": "lei da gravitação"
    },
    {
-    "linha": "r = d/√3",
+    "linha": "F_res = 2 × F × cos 30° → F_res = 2 × F × (√3/2) → F_res = √3 × G × m²/d²",
+    "nota": "partes na direção do centro"
+   },
+   {
+    "linha": "h = d × √3/2",
+    "nota": "altura do triângulo"
+   },
+   {
+    "linha": "r = (2/3) × h → r = (2/3) × d × √3/2 → r = d/√3",
     "nota": "vértice ao centro"
    },
    {
-    "linha": "m·v²/(d/√3) = √3·Gm²/d²",
-    "nota": "força centrípeta"
+    "linha": "m × v²/r = F_res → m × v² × √3/d = √3 × G × m²/d² → v² = G × m/d",
+    "nota": "√3 cancela"
    },
    {
-    "linha": "v² = Gm/d",
-    "nota": "m e √3 cancelam"
-   },
-   {
-    "linha": "v = √(Gm/d)",
-    "nota": "alternativa B"
+    "linha": "v = √(G × m/d)",
+    "nota": "raiz dos dois lados"
    }
   ],
   "visual": null,
@@ -876,7 +886,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb020d69d": {
   "n": "5",

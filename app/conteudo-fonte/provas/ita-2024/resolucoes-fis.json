@@ -326,39 +326,45 @@
    "pista": "Pense no que o foguete já tem antes de ligar o motor: o chão em que ele está gira com a Terra.",
    "passos": [
     {
+     "faz": "Ligue impulso e velocidade",
+     "conta": "I = m × Δv",
+     "porque": "Impulso (I) é massa vezes a variação de velocidade que o motor precisa dar (Δv). Supondo a mesma massa nas duas bases, a razão dos impulsos é a razão dos Δv.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Calcule a velocidade do chão no equador",
-     "conta": "v_eq = 2π × 6,4 × 10⁶/86 400 ≈ 465 m/s",
-     "porque": "Um ponto do equador dá uma volta de raio R por dia (86 400 s).",
+     "conta": "v_eq = 2π × R/T → v_eq = 2π × 6,4 × 10⁶/86 400 → v_eq ≈ 465 m/s",
+     "porque": "A Terra gira e leva o foguete junto: no equador, o chão percorre 2π × R por dia. O enunciado não dá números. Use valores conhecidos: raio da Terra R ≈ 6,4 × 10⁶ m e T = 24 h = 86 400 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a velocidade do chão a 60°",
-     "conta": "v_60 = 465 × cos 60° = 465 × 0,5 ≈ 233 m/s",
-     "porque": "Na latitude 60°, o círculo que o ponto descreve tem raio R × cos 60°, a metade.",
+     "conta": "v_60 = v_eq × cos 60° → v_60 = 465 × 0,5 → v_60 ≈ 233 m/s",
+     "porque": "Na latitude 60°, o ponto gira num círculo menor, de raio R × cos 60°, no mesmo tempo de 24 h.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o que falta em cada base",
-     "conta": "Δv_eq = 11 200 − 465 = 10 735 m/s; Δv_60 = 11 200 − 233 = 10 967 m/s",
-     "porque": "Lançando para leste, a velocidade do chão se soma à que o motor dá.",
+     "conta": "Δv = v_escape − v_chão | Δv_eq = 11 200 − 465 → Δv_eq = 10 735 m/s | Δv_60 = 11 200 − 233 → Δv_60 = 10 967 m/s",
+     "porque": "Para ir ao espaço e não voltar, é preciso a velocidade de escape da Terra: cerca de 11 200 m/s, outro valor conhecido que o enunciado não dá. Lançado para leste, no sentido da rotação, o foguete já parte com a velocidade do chão.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida os impulsos",
-     "conta": "I_eq/I_60 = 10735/10967 ≈ 0,98",
-     "porque": "Com a mesma massa, a razão dos impulsos é a razão dos Δv: alternativa B.",
+     "conta": "I_eq/I_60 = Δv_eq/Δv_60 → I_eq/I_60 = 10 735/10 967 → I_eq/I_60 ≈ 0,98",
+     "porque": "A massa cancela. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — a razão entre os impulsos é aproximadamente 0,98.",
    "checagem": "Ordem de grandeza: a diferença entre as bases é cerca de 233 m/s em quase 11 000 m/s, uns 2%. A razão tem de ser um pouco menor que 1: 1 − 0,02 = 0,98.",
    "erradas": {
-    "A": "Não confere: 1,08 é maior que 1, mas a base do equador ganha mais da rotação e precisa de menos impulso; mesmo a razão inversa dá só 1,02.",
-    "C": "Não confere: 0,87 seria uma economia de 13%, mas a rotação no equador é de 465 m/s, cerca de 4% de 11 200 m/s.",
-    "D": "Não confere: 0,76 exigiria uma diferença de 24% entre os impulsos, e as bases diferem em cerca de 233 m/s em 11 000 m/s.",
-    "E": "Não confere: 0,68 exigiria uma diferença de 32% entre os impulsos, e a rotação inteira no equador é só cerca de 4% da velocidade de escape."
+    "A": "Quem marca A acha que no equador é preciso mais impulso. É o contrário: ali o chão é mais rápido e ajuda mais. A razão fica abaixo de 1, e mesmo invertida daria só 1,02.",
+    "C": "Quem marca C usa a latitude direto: sen 60° ≈ 0,87. O ângulo só muda a velocidade do chão, de 465 para 233 m/s, pequena perto dos 11 200 m/s que o foguete precisa atingir.",
+    "D": "Não confere: 0,76 pediria impulsos 24% diferentes, e as bases diferem em 233 m/s num total de cerca de 11 000 m/s, só 2%. O engano é achar que a latitude muda muito o lançamento.",
+    "E": "Não confere: 0,68 pediria impulsos 32% diferentes. Mesmo a rotação inteira do equador, 465 m/s, é só cerca de 4% da velocidade de escape. O engano é superestimar a ajuda da rotação."
    },
-   "armadilha": "Achar que a latitude muda muito o impulso: a velocidade da rotação, no máximo 465 m/s, é pequena diante dos 11,2 km/s de escape.",
+   "armadilha": "O ângulo de 60° chama para sen 60° ≈ 0,87, a alternativa C. A latitude só muda a velocidade do chão, no máximo 465 m/s em 11 200 m/s.",
    "alerta": "",
    "essencial": {
     "pede": "a razão entre os impulsos para lançar um foguete do equador e da latitude 60°",
@@ -374,24 +380,32 @@
   ],
   "quadro": [
    {
-    "linha": "v_eq = 2π × 6,4 × 10⁶/86 400 ≈ 465",
-    "nota": "m/s, equador"
+    "linha": "I = m × Δv",
+    "nota": "impulso = massa × Δv"
    },
    {
-    "linha": "v_60 = 465 × 0,5 ≈ 233",
-    "nota": "m/s, cos 60°"
+    "linha": "v_eq = 2π × R/T → v_eq = 2π × 6,4 × 10⁶/86 400 → v_eq ≈ 465 m/s",
+    "nota": "uma volta por dia"
    },
    {
-    "linha": "Δv_eq = 11 200 − 465 = 10 735",
-    "nota": "m/s"
+    "linha": "v_60 = v_eq × cos 60° → v_60 = 465 × 0,5 → v_60 ≈ 233 m/s",
+    "nota": "círculo com metade do raio"
    },
    {
-    "linha": "Δv_60 = 11 200 − 233 = 10 967",
-    "nota": "m/s"
+    "linha": "Δv = v_escape − v_chão",
+    "nota": "o motor dá o resto"
    },
    {
-    "linha": "10735/10967 ≈ 0,98",
-    "nota": "razão dos impulsos"
+    "linha": "Δv_eq = 11 200 − 465 → Δv_eq = 10 735 m/s",
+    "nota": "equador"
+   },
+   {
+    "linha": "Δv_60 = 11 200 − 233 → Δv_60 = 10 967 m/s",
+    "nota": "latitude 60°"
+   },
+   {
+    "linha": "I_eq/I_60 = Δv_eq/Δv_60 → I_eq/I_60 = 10 735/10 967 → I_eq/I_60 ≈ 0,98",
+    "nota": "a massa cancela"
    }
   ],
   "visual": null,
@@ -404,7 +418,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0054"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P04833739": {
   "n": "12",

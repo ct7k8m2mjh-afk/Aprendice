@@ -625,38 +625,44 @@
    "passos": [
     {
      "faz": "Ache o período",
-     "conta": "cheia → nova = meia volta → T ≈ 2 · 58 = 116 dias",
-     "porque": "Entre cheia e nova o satélite passa do lado oposto à estrela para o mesmo lado: meia órbita.",
+     "conta": "T = 2 × 58 → T = 116 dias",
+     "porque": "Na lua cheia o satélite está do lado oposto ao da estrela; na nova, do mesmo lado que ela. Entre uma e outra dá meia volta; o período T é a volta inteira. A estimativa despreza o movimento do planeta em torno da estrela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com a Lua",
-     "conta": "T/T_Lua = 116/27,3 = 4,25",
-     "porque": "Mesmo corpo central (massa da Terra), então vale a mesma constante de Kepler.",
+     "faz": "Escolha a lei",
+     "conta": "r³/T² = G × M/(4π²) | r³/T² = r_L³/T_L²",
+     "porque": "É a 3ª lei de Kepler: r é a distância ao planeta, G uma constante e M a massa do planeta. Como M é igual à da Terra, a razão é a mesma da nossa Lua (r_L e T_L).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Compare os períodos",
+     "conta": "T/T_L = 116/27,3 → T/T_L ≈ 4,25",
+     "porque": "A Lua dá uma volta na Terra em cerca de 27,3 dias, valor conhecido que o enunciado não dá.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique r ∝ T^(2/3)",
-     "conta": "r = 3,84 × 10⁸ · 4,25^(2/3) → r = 3,84 × 10⁸ · 2,62 → r ≈ 1,0 × 10⁹ m",
-     "porque": "De r³ ∝ T² sai r ∝ T^(2/3): a raiz cúbica de 4,25 é 1,62, e 1,62² = 2,62.",
+     "faz": "Compare as distâncias",
+     "conta": "(r/r_L)³ = 4,25² → (r/r_L)³ ≈ 18,1 → r/r_L ≈ 2,6",
+     "porque": "A razão dos raios ao cubo é a razão dos períodos ao quadrado. A raiz cúbica de 18,1 fica perto de 2,6, porque 2,6³ ≈ 17,6.",
      "tipo": "calcular"
     },
     {
-     "faz": "Marque a estimativa",
-     "conta": "r ≈ 1 × 10⁹ m",
-     "porque": "É a alternativa B.",
+     "faz": "Calcule a distância",
+     "conta": "r = 2,6 × 3,84 × 10⁸ → r ≈ 1 × 10⁹ m",
+     "porque": "r_L = 3,84 × 10⁸ m é a distância Terra-Lua, também conhecida. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — cerca de 1 × 10⁹ m.",
    "checagem": "Pela fórmula completa: r³ = G·M·T²/(4π²), com G·M_Terra = 6,67 × 10⁻¹¹ · 5,98 × 10²⁴ ≈ 3,99 × 10¹⁴ m³/s² e T = 116 · 86 400 s, dá r ≈ 1,00 × 10⁹ m.",
    "erradas": {
-    "A": "Não confere: a 8 × 10⁸ m o período seria 27,3 · (8/3,84)^1,5 ≈ 82 dias, e o intervalo cheia–nova seria uns 41 dias, não 58.",
-    "C": "Não confere: a 2 × 10⁹ m o período seria cerca de 324 dias, com intervalo cheia–nova de uns 162 dias.",
-    "D": "Não confere: a 4 × 10⁹ m o período seria cerca de 918 dias, com intervalo cheia–nova de uns 459 dias.",
-    "E": "Não confere: a 6 × 10⁹ m o período seria cerca de 1 686 dias, com intervalo cheia–nova de uns 843 dias."
+    "A": "Quem marca A toma 58 dias como a volta inteira e a distância proporcional ao tempo: 3,84 × 10⁸ × 58/27,3 ≈ 8 × 10⁸ m. Cheia a nova é meia volta, e a lei é r³ com T².",
+    "C": "Quem marca C acerta T = 116 dias, mas toma a distância proporcional ao tempo: 3,84 × 10⁸ × 4,25 ≈ 1,6 × 10⁹ m, perto de 2 × 10⁹. A lei é r³ com T².",
+    "D": "Quem marca D troca os expoentes da lei (r² com T³): a razão fica √(4,25³) ≈ 8,8 e r ≈ 3,4 × 10⁹ m, mais perto de 4 × 10⁹. O cubo é do raio.",
+    "E": "Quem marca E eleva a razão dos períodos ao quadrado e esquece a raiz cúbica: 18,1 × 3,84 × 10⁸ ≈ 6,9 × 10⁹ m, e fica com a mais próxima. Falta a raiz cúbica: 2,6."
    },
-   "armadilha": "Tomar os 58 dias como o período inteiro: entre cheia e nova o satélite só dá meia volta.",
+   "armadilha": "Cheia a nova é meia volta, não a volta inteira. Quem usa 58 dias como período acha uma distância menor e marca a A.",
    "alerta": "A estimativa trata o intervalo cheia–nova como meia órbita sideral; o movimento do planeta em torno da estrela altera um pouco esse valor, o que não muda a ordem de grandeza nem a alternativa.",
    "essencial": {
     "pede": "A distância entre o planeta e o satélite.",
@@ -672,20 +678,28 @@
   ],
   "quadro": [
    {
-    "linha": "T = 2 · 58 = 116 dias",
-    "nota": "cheia → nova é meia volta"
+    "linha": "T = 2 × 58 → T = 116 dias",
+    "nota": "cheia a nova: meia volta"
    },
    {
-    "linha": "T/T_Lua = 116/27,3 = 4,25",
-    "nota": "comparar com a Lua"
+    "linha": "r³/T² = G × M/(4π²)",
+    "nota": "3ª lei de Kepler"
    },
    {
-    "linha": "r = 3,84 × 10⁸ · 4,25^(2/3)",
-    "nota": "r³ ∝ T²"
+    "linha": "r³/T² = r_L³/T_L²",
+    "nota": "mesma massa central"
    },
    {
-    "linha": "r ≈ 1,0 × 10⁹ m",
-    "nota": "alternativa B"
+    "linha": "T/T_L = 116/27,3 → T/T_L ≈ 4,25",
+    "nota": "Lua: 27,3 dias"
+   },
+   {
+    "linha": "(r/r_L)³ = 4,25² → (r/r_L)³ ≈ 18,1 → r/r_L ≈ 2,6",
+    "nota": "raiz cúbica"
+   },
+   {
+    "linha": "r = 2,6 × 3,84 × 10⁸ → r ≈ 1 × 10⁹ m",
+    "nota": "distância Terra-Lua"
    }
   ],
   "visual": null,
@@ -698,7 +712,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P86489a44": {
   "n": "17",
