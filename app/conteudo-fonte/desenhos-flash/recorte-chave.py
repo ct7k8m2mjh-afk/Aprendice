@@ -7,7 +7,8 @@ from scipy import ndimage
 from concurrent.futures import ProcessPoolExecutor
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); from cenas import C
 os.makedirs(D+'/limpo',exist_ok=True)
-SUAVE={'his-d069','ing-d091'}
+SUAVE={'ing-d091'}
+BOLSO={'qui-d062':.3,'ing-d077':.3,'geo-d067':.3,'his-d070':.3,'mat-d061':.1}   # desenhos com restinho da chave preso entre traços (achado do revisor)
 def fonte(i):
     for p in (f'refeito/{i}.t.png',f'refeito/{i}.png',f'bruto/{i}_e.png',f'bruto/{i}.png'):
         if os.path.exists(f'{D}/{p}'): return p
@@ -26,6 +27,9 @@ def um(i):
     # quanto da cor da chave há em cada pixel (excesso do canal da chave): traço escuro, creme e cores comuns dão 0; o fundo dá 1
     def exc(c): return c[...,1]-np.maximum(c[...,0],c[...,2]) if C[i][0]=='v' else np.minimum(c[...,0],c[...,2])-c[...,1]
     e=np.clip((exc(o)-6)/(exc(bg)-6),0,1); fg=~core; borda=fg&ndimage.binary_dilation(core,iterations=4)
+    # bolsos: restinhos da chave presos entre traços (pequenos demais para entrar no fundo)
+    bl,n=ndimage.label((e>BOLSO.get(i,9))&fg&~borda); bt=ndimage.sum(np.ones_like(e),bl,range(1,n+1)); bolso=ndimage.binary_dilation(np.isin(bl,np.nonzero(bt<=500)[0]+1),iterations=2)&fg; borda|=bolso
+    global NB; NB=[int(x) for x in sorted(bt)[-4:]]
     onde=fg if i in SUAVE else borda   # nos desenhos com luz difusa (sem contorno), a mistura vale em toda parte
     al=np.where(onde,1-e,fg.astype(float)); al[al<.05]=0; al[al>.95]=1
     a1=np.maximum(al,.05)[...,None]; cor=np.where((onde&(al<1))[...,None],np.clip((o-(1-a1)*bg)/a1,0,255),o)
@@ -43,7 +47,7 @@ def um(i):
     if im.height>420: im=im.resize((round(im.width*420/im.height),420),Image.LANCZOS)
     if im.width>760: im=im.resize((760,round(im.height*760/im.width)),Image.LANCZOS)
     f=f'{D}/limpo/{i}.webp'; im.save(f,'WEBP',quality=86,method=6)
-    a=np.asarray(im)[...,3]; return i,p,im.size,sombra,'semi %.1f%%'%(100*((a>12)&(a<243)).sum()/(a>0).sum()),os.path.getsize(f)
+    a=np.asarray(im)[...,3]; return i,p,im.size,'bolsos',NB,'semi %.1f%%'%(100*((a>12)&(a<243)).sum()/(a>0).sum()),os.path.getsize(f)
 if __name__=='__main__':
     ids=sys.argv[1:] or list(C)
     with ProcessPoolExecutor(8) as ex:
