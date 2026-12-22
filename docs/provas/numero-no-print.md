@@ -18,6 +18,15 @@ A leitura do topo inteiro deixava escapar cabeçalho em branco sobre cor (Famema
 2. O mesmo com `--prototipo` para os prints das questões sem o campo `print` (`public/conteudo/<m>/prints`; chave `<m>/prints/<id>.webp`, que o `converte.py` também aplica).
 3. Conferir as faixas que serão cortadas (nenhuma linha do enunciado) e juntar: `python3 app/scripts/numero-print/cabecalho.py app <mapa> --junta <mapa> parte0.json parte1.json …`.
 
-Resultado: 20.117 prints no mapa (11.595 cortes e 8.522 tampas); tarjas vazias caíram de 1.366 para 109. Conferidas a olho as 4.865 faixas novas. Continuam aparecendo, por não serem o número da questão no topo: instrução ("responda às questões 29 e 30"), número no meio de print de texto compartilhado e a UERJ.
+Resultado: 20.117 prints no mapa (11.595 cortes e 8.522 tampas); tarjas vazias caíram de 1.366 para 109. Conferidas a olho as 4.865 faixas novas. Continuam aparecendo, por não serem o número da questão no topo: instrução ("responda às questões 29 e 30"), número no meio de print de texto compartilhado e a UERJ (resolvida na 3ª passada).
 
-Traço que sobrava (22/12/2026): em 303 prints da Einstein e da UEA o corte parava em cima do traço colorido do cabeçalho, que ficava solto no topo da questão. `python3 app/scripts/numero-print/traco.py app --grava` desce o corte até o branco embaixo dele; rodar depois do passo 3 quando entrar prova nova dessas bancas.
+## 3ª passada e traços da página da prova (varredura de 22/12/2026)
+A 2ª passada só aceitava número igual ao `n` da questão. Continuavam com o número à mostra as provas em que a numeração recomeça (UNICENTRO, PUC-Rio, UFT, CMMG, UECE 2ª fase), as de cabeçalho desenhado (UERR, UNIRG, PUC-SP, UEMA 2026, UNESPAR) e a UERJ. Também sobravam na beira do print os traços da página da prova: o que separa uma questão da outra (FMJ, PUC-Campinas, UEL, Einstein…), o que separa as colunas (URCA, UFRR, ENEM…), o enfeite ao lado do número (ENEM 2020 a 2024, UEMA) e o número da folha (PUC Minas).
+
+1. `python3 app/scripts/numero-print/modelos.py app saida.json` acha o número pelo desenho do cabeçalho de cada prova, sem ler; `modelos.py app --junta saida.json` põe no mapa.
+2. `python3 app/scripts/numero-print/bordas.py app 0/4 parte0.json` (até 3/4; duas partes por vez) acha os traços soltos na beira; `bordas.py app --junta parte0.json …` põe no mapa. Moldura, tabela e figura da questão ficam: o traço delas encosta no conteúdo. Rodar sempre depois do passo 1.
+3. Conferir como vai aparecer (cortes e tampas aplicados), um print de cada prova pelo menos.
+
+Campos novos do mapa: `pw`/`ph` (corte do pé), `e`/`d` (faixa coberta nos lados), todos em fração do print. `cw`/`ch` e `m` podem vir juntos.
+
+Resultado: 23.055 prints no mapa (14.048 cortes e 8.946 tampas; 3.649 com traço na beira tratado). Uns 240 prints soltos foram resolvidos um a um. Saíram 6 tampas da UFT que escondiam o número dentro da instrução ("QUESTÕES de 01 a 03"). Conferidos a olho cerca de 1.500 prints. Continuam aparecendo: o número dentro da instrução e o número no meio do print de texto compartilhado (menos UERJ e UNICENTRO, onde ele também some).

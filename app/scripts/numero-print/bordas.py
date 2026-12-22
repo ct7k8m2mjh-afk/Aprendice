@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Acha na beira do print os traços da página da prova que não são da questão e põe no mapa o que esconder.
+
+    python3 app/scripts/numero-print/bordas.py app 0/4 parte0.json      (0/4 a 3/4; dá para rodar duas partes ao mesmo tempo)
+    python3 app/scripts/numero-print/bordas.py app --junta parte0.json parte1.json ...
+
+- topo: traço que ficou embaixo do cabeçalho com o número -> o corte (`cw`, `ch`) desce até passar dele; onde havia só a
+  tampa do número (`m`), o corte toma o lugar dela;
+- pé: traço que separava esta questão da seguinte, ou o começo do cabeçalho da seguinte -> `pw`, `ph`;
+- lados: traço vertical entre as colunas da página -> `e` (esquerda) e `d` (direita), em fração da largura.
+
+Só conta traço fino e solto no branco. Moldura, tabela e figura da questão ficam (o traço delas encosta no conteúdo).
+Rodar depois de `cabecalho.py --junta`, quando entrar prova nova. O site esconde o pedaço (`ImgPrint`); a imagem não muda.
+"""
+import glob
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+
+def corrida(linha):
+    """maior trecho seguido de tinta na linha, em fração da largura (falha de até 2 px não quebra)"""
+    ps = np.flatnonzero(linha)
+    if not len(ps):
+        return 0.0
+    quebras = np.flatnonzero(np.diff(ps) > 3)
+    ini, fim = np.r_[ps[0], ps[quebras + 1]], np.r_[ps[quebras], ps[-1]]
+    return float((fim - ini + 1).max()) / len(linha)
+
+
+def bandas(tinta, limite):
+    """[(início, fim)] das faixas seguidas com tinta; faixas separadas por até 3 linhas brancas são uma só (traço duplo)"""
+    saida = []
+    for y in np.flatnonzero(tinta > limite):
+        if saida and y - saida[-1][1] <= 4:
+            saida[-1][1] = int(y)
+        else:
+            saida.append([int(y), int(y)])
+    return saida
+
+
+def emoldura(t, y, desce):
+    """a linha em `y` é o lado de uma moldura? Do lado que fica, dois traços verticais nascem perto das pontas dela (a
+    moldura de canto redondo começa uns pontos depois)"""
+    alt, larg = t.shape
+    a, b = (y + 12, y + 34) if desce else (y - 34, y - 12)
+    if a < 0 or b > alt:
+        return False
+    xs = np.flatnonzero(t[a:b].mean(0) > .9)
+    linha = t[max(0, y - 9):y + 3] if desce else t[max(0, y - 3):y + 9]
+    for e in xs[xs < .3 * larg]:
+        for d in xs[xs > .55 * larg]:
+            meio = linha[:, e + 14:d - 14].any(0)
+            if len(meio) > 80 and meio.mean() > .93:
+                return True
+    return False
+
+
+def topo(t, sem_caixa, inteiro, claro, y0):
+    """linha em que o corte do topo deve parar, ou None. `t`: sem o número; `sem_caixa`: sem o número e sem a caixinha em
+    volta dele; `inteiro`: o print como é; `claro`: idem, com o traço claro (para reconhecer moldura)"""
+    achado = None
+    # o lado de baixo da caixinha do número, que o corte antigo deixou (UEL)
+    n = t[y0:y0 + 8].sum(1)
+    risco = [y for y in range(6) if n[y] >= .07 * t.shape[1] and corrida(t[y0 + y]) * t.shape[1] > .97 * n[y]]
+    if risco and risco[-1] - risco[0] <= 2 and n[risco[-1] + 1] < .3 * n[risco[-1]]:
+        y0 = achado = y0 + risco[-1] + 1
+    for _ in range(3):
+        b = bandas(sem_caixa[y0:y0 + 150].mean(1), .004)
+        if not b or b[0][0] > 60:
+            break
+        a, z = b[0]
+        cheio = z - a <= 13 and max(corrida(r) for r in inteiro[y0 + a:y0 + z + 1]) >= .7
+        # enfeite do cabeçalho que não vai de lado a lado (ENEM 2022 a 2024, UEMA): só barra, nenhuma letra
+        faixa = [(corrida(r), int(q.sum())) for r, q in zip(inteiro[y0 + a:y0 + z + 1], sem_caixa[y0 + a:y0 + z + 1])]
+        enfeite = z - a <= 26 and sum(q for c, q in faixa if c < .28) <= .08 * sum(q for c, q in faixa)
+        if not (cheio or enfeite):
+            break
+        c = bandas(t[y0 + a:y0 + 150].mean(1), .004)      # a caixinha do número pode descer mais que o traço
+        z2 = a + c[0][1]
+        z = z2 if z2 - z <= 14 else z
+        resto = [x for x in b if x[0] > z]
+        folga = resto[0][0] - z if resto else 9
+        if folga < 3 or emoldura(claro, y0 + z + 2, True):
+            break
+        y0 = achado = y0 + z + min(3, folga - 1)
+    return achado
+
+
+def pe(t, claro, y0):
+    """linha em que a questão acaba, ou None"""
+    alt = len(t)
+    fim = alt
+    for _ in range(3):
+        ini = max(y0, fim - 90)
+        b = bandas(t[ini:fim].mean(1), .004)
+        if len(b) < 2:
+            break
+        a, z = b[-1]
+        c = max(corrida(r) for r in t[ini + a:ini + z + 1])
+        folga = fim - ini - 1 - z
+        cheio = c >= .6 and z - a <= 9 and folga <= 26
+        pedaco = fim == alt and c >= .08 and z - a <= 6 and folga <= 3      # começo do cabeçalho da questão seguinte
+        if not (cheio or pedaco) or a - b[-2][1] < 6 or emoldura(claro, ini + a, False):
+            break
+        fim = ini + a
+    return fim if fim < alt else None
+
+
+def lado(t):
+    """colunas a esconder a partir da beira esquerda, ou None (o traço pode ocupar só parte da altura do print)"""
+    n = t[:, :70].sum(0)
+    alt = len(t)
+    forte = np.flatnonzero(n[:60] >= max(110, .2 * alt))
+    forte = np.array([x for x in forte if corrida(t[:, x]) * alt >= .9 * n[x]])      # um traço só, não letras em coluna
+    if not len(forte):
+        return None
+    a = b = int(forte[0])
+    while b + 1 < 70 and n[b + 1] > 1:
+        b += 1
+    if b - a > 8 or b + 6 >= 70 or n[b + 1:b + 6].max() > 1 or (a and n[:a].max() > .05 * alt):
+        return None
+    return b + 2
+
+
+def folha(t, y0, fim):
+    """número da página da prova sozinho no meio do pé (PUC Minas): linha em que a questão acaba, ou None"""
+    larg = t.shape[1]
+    ini = max(y0, fim - 120)
+    b = bandas(t[ini:fim].any(1), .5)
+    if len(b) < 2:
+        return None
+    a, z = b[-1]
+    xs = np.flatnonzero(t[ini + a:ini + z + 1].any(0))
+    if 8 <= z - a <= 20 and xs[-1] - xs[0] <= .035 * larg and abs((xs[0] + xs[-1]) / 2 - larg / 2) < .06 * larg and a - b[-2][1] >= 10:
+        return ini + a
+    return None
+
+
+def mede(arq, v):
+    """campos novos do mapa para este print (ou None quando nada muda)"""
+    with Image.open(arq) as f:
+        im = np.asarray(f.convert('RGB')).astype(np.int16)
+    alt, larg = im.shape[:2]
+    papel = np.median(im[::5, ::5].reshape(-1, 3), axis=0).astype(np.int16)
+    if alt < 120 or larg < 300 or papel.min() < 235:
+        return None
+    dif = np.abs(im - papel).max(2)
+    t, claro = dif > 40, dif > 26
+    del im, dif
+    novo, inteiro = {}, t
+    # traços verticais primeiro: fora deles, o que atravessa a página em cima e embaixo aparece solto
+    e, d = lado(t), lado(t[:, ::-1])
+    if e and d and max(corrida(r) for r in t[:40]) > .7 and max(corrida(r) for r in t[-40:]) > .7:
+        return None      # moldura em volta da questão inteira: é da prova, fica
+    t = t.copy()
+    if e:
+        t[:, :e] = False
+    if d:
+        t[:, larg - d:] = False
+    sem_caixa = t
+    if 'm' in v:
+        x0, y0, x1, y1 = v['m']
+        t[max(0, int(y0 * alt) - 1):int(y1 * alt) + 2, max(0, int(x0 * larg) - 1):int(x1 * larg) + 2] = False
+        sem_caixa = t.copy()
+        sem_caixa[max(0, int(y0 * alt) - 16):int(y1 * alt) + 16, max(0, int(x0 * larg) - 40):int(x1 * larg) + 60] = False
+    y = int(round(v.get('cw', 0) * larg))
+    corte = topo(t, sem_caixa, inteiro, claro, y)
+    if not corte and 'm' in v and '/enem-2020' in arq:      # "enem2020enem2020" até a margem, ao lado do número
+        b = bandas(t[:90].mean(1), .004)
+        if len(b) > 1 and b[0][0] <= 6 and b[0][1] - b[0][0] <= 22 and b[1][0] - b[0][1] >= 3:
+            corte = b[0][1] + 2
+    if corte:
+        novo['cw'], novo['ch'], y = round(corte / larg, 5), round(corte / alt, 5), corte
+    fim = pe(t, claro, y)
+    if '/pucminas-' in arq:
+        fim = folha(t, y, fim or alt) or fim
+    if fim:
+        novo['pw'], novo['ph'] = round((alt - fim) / larg, 5), round((alt - fim) / alt, 5)
+    if (fim or alt) - y >= 90 and papel.min() >= 250:
+        for nome, c in (('e', e), ('d', d)):
+            if c:
+                novo[nome] = round(c / larg, 5)
+    return novo or None
+
+
+def main():
+    base = os.path.join(sys.argv[1], 'conteudo-fonte')
+    destino = os.path.join(base, 'provas', 'numero-print.json')
+    with open(destino, encoding='utf-8') as f:
+        bruto = f.read()
+    mapa = json.loads(bruto)
+    if sys.argv[2] != '--junta':
+        a, b = map(int, sys.argv[2].split('/'))
+        achados = {}
+        for arq in sorted(glob.glob(os.path.join(base, 'provas', '*', 'q', '*.webp')))[a::b]:
+            k = os.path.relpath(arq, base)
+            r = mede(arq, mapa.get(k, {}))
+            if r:
+                achados[k] = r
+        with open(sys.argv[3], 'w', encoding='utf-8') as f:
+            json.dump(achados, f)
+        print(len(achados), 'print(s) com traço na beira')
+        return
+    for v in mapa.values():
+        for c in ('pw', 'ph', 'e', 'd'):
+            v.pop(c, None)
+    for parte in sys.argv[3:]:
+        with open(parte, encoding='utf-8') as f:
+            for k, v in json.load(f).items():
+                atual = mapa.setdefault(k, {})
+                atual.update(v)
+                if 'cw' in v and 'm' in atual and atual['m'][3] <= v['ch'] + .01:      # o corte já leva o número embora
+                    atual.pop('m', None), atual.pop('f', None)
+    mapa = {k: mapa[k] for k in sorted(mapa) if mapa[k]}
+    with open(destino, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(mapa, ensure_ascii=False, separators=(',', ':')) + ('\n' if bruto.endswith('\n') else ''))
+    print(len(mapa), 'prints no mapa;', {c: sum(c in v for v in mapa.values()) for c in ('cw', 'm', 'pw', 'e', 'd')})
+
+
+if __name__ == '__main__':
+    main()
