@@ -35,6 +35,7 @@ CONTINUAR DE: G02.5 (lote 1 no corretor, lote 2 por abrir); G01.1 a G02.4 feitos
 ## Gabaritos para a coordenação
 
 ## Texto da questão para a coordenação (DADO)
+Lista completa, questão por questão, em `geo-achados.jsonl` (linhas com `"papel": "dado"`); a pasta trabalho/ não vai para o repositório.
 - G02.4 (22/12, trabalho/geo-G02.4-{1,2,3,4}.dados.json): número da questão no site diferente do caderno em P90f23c41 (97 × 47), Pc8e4ae26 (127 × 07), P364ff9d8 (26 × 05), P20bba7bf (89 × 29) e P6a2ed6b7 (79 × 19), parece numeração em sequência; alternativas coladas no enunciado em Pc53f75e7 e P16514a88; P20bba7bf com "i" solto no fim da E; o resto é OCR e hífen de quebra.
 - G01.5–G01.6: P81e90aee (texto de apoio uma palavra por linha); P429ffc1d (marca-d'água), Pd6a88abb (lixo de OCR), P19a8ff3e (rótulos de eixo soltos); P8f65633e, P70c0ff2f, Pdae6f7cd, P67b9c6d2 (texto colado na alternativa D); P40909f45 (mapa lido como letras; prova numera 44, cadastro 94); Pd85eb625 (alternativas da transcrição deslocadas; no site aparece só o print); P9533d95d (texto da prova é de outra questão, alternativas vazias); P8ec8e857 (alternativa C termina em "dinâmico. o.").
 - G01.4: P1e1d1033 (Fuvest 2021 q14: texto é lixo de OCR, sem alternativas); P3b234e43 ("Questão 36" colado no fim da E); P75210926 ("gran- des" na B).
