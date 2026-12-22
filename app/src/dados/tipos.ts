@@ -62,7 +62,9 @@ export interface Questao {
     pw?: number; ph?: number;
     /** traço vertical entre as colunas da página, na beira do print: quanto cobrir à esquerda (e) e à direita (d), em fração da
      *  largura; [largura, começo, fim] quando o traço ocupa só parte da altura (o resto da beira pode ter a letra da alternativa) */
-    e?: number | [number, number, number]; d?: number | [number, number, number] };
+    e?: number | [number, number, number]; d?: number | [number, number, number];
+    /** outras tampas brancas [x0, y0, x1, y1]: risco do pé da página e letras da coluna vizinha no meio de print montado de dois pedaços */
+    x?: [number, number, number, number][] };
   prova?: string;
   /** texto e transcrição ficam em <m>/txt/<conteúdo>.json (carregados com a questão, para o banco ficar leve) */
   txt?: 1;

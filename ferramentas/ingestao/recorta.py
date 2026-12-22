@@ -1556,6 +1556,16 @@ def redige(pdf, glifo):
     return n
 
 
+def tira_linha_da_materia(estr):
+    """Tira da transcrição a linha solta da página "BIOLOGIA – QUESTÕES DE 16 A 30" (CMMG): é do caderno, não da questão.
+    "TEXTO PARA AS QUESTÕES 17 E 18" fica: é instrução que o aluno precisa ler (22/12/2026)."""
+    def solta(b):
+        t = re.sub(r'[*~_]', '', b.get('t', '') if isinstance(b, dict) else '').strip()
+        return bool(re.fullmatch(r'(?!TEXTO|LEIA)[A-ZÀ-Ü ]{5,40}\s*[-–]\s*QUESTÕES DE \d+ A \d+', t))
+    estr['enun'] = [b for b in estr.get('enun', []) if not solta(b)]
+    return estr
+
+
 def troca(x, pares):
     if isinstance(x, str):
         for a, b in pares:
@@ -1931,7 +1941,7 @@ def processa(pid, amostra=False, so_texto=False):
                     estr = troca(estr, cfg['troca_texto'])
                     estr['enun'] = [b for b in estr.get('enun', []) if not isinstance(b, dict) or str(b.get('t', 'x')).strip()]
             if estr:
-                questoes[n]['transcricao'] = estr
+                questoes[n]['transcricao'] = tira_linha_da_materia(estr)
             elif os.environ.get('MOTIVOS'):
                 from transcreve import MOTIVO
                 print('  sem texto', n, MOTIVO.get('ultimo'))

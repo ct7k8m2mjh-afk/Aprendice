@@ -38,17 +38,20 @@ export function Lupa({ src, alt, aoFechar, figura = false, np }: { src: string; 
 /** Imagem do print. Fora dos simulados da prova inteira o número da questão some do print (dono, 07/12/2026) e, com ele, os
  *  traços da página da prova que sobraram na beira (varredura de 22/12/2026):
  *  - `np.cw`/`np.ch` cortam o cabeçalho do topo ("QUESTÃO 146"); `np.pw`/`np.ph`, o traço do pé, que separava da seguinte;
- *  - `np.m` cobre só o número com o papel da página; `np.e`/`np.d` cobrem o traço entre as colunas, nos lados.
+ *  - `np.m` cobre só o número com o papel da página; `np.e`/`np.d` cobrem o traço entre as colunas, nos lados;
+ *  - `np.x` são outras tampas, para o que sobrou no meio de print montado de dois pedaços (risco do pé da página, coluna vizinha).
  *  A imagem original não muda (no simulado ela aparece inteira). `data-fora`: quanto da altura saiu, em fração da largura. */
 export function ImgPrint({ src, alt, np, lupa = false }: { src: string; alt: string; np?: Questao['np']; lupa?: boolean }) {
-  if (!np || !(np.m || np.cw || np.pw || np.e || np.d)) return <img src={src} alt={alt} />;
+  if (!np || !(np.m || np.cw || np.pw || np.e || np.d || np.x)) return <img src={src} alt={alt} />;
   const pct = (v = 0) => (v ? `${v * 100}%` : '0');
   const corta = !!(np.cw || np.pw);
   // na tela a altura some de verdade (margem negativa em fração da largura); na lupa, recorte
   const estilo: CSSProperties | undefined = !corta ? undefined
     : lupa ? { clipPath: `inset(${pct(np.ch)} 0 ${pct(np.ph)} 0)` } : { marginTop: pct(-(np.cw || 0)), marginBottom: pct(-(np.pw || 0)) };
   const tampas: CSSProperties[] = [];
-  if (np.m) tampas.push({ left: pct(np.m[0]), top: pct(np.m[1]), width: pct(np.m[2] - np.m[0]), height: pct(np.m[3] - np.m[1]), ...(np.f ? { background: np.f } : {}) });
+  const area = ([x0, y0, x1, y1]: [number, number, number, number]): CSSProperties => ({ left: pct(x0), top: pct(y0), width: pct(x1 - x0), height: pct(y1 - y0) });
+  if (np.m) tampas.push({ ...area(np.m), ...(np.f ? { background: np.f } : {}) });
+  np.x?.forEach((a) => tampas.push(area(a)));
   const lado = (v: NonNullable<typeof np.e>, onde: CSSProperties) => { const [l, y0, y1] = Array.isArray(v) ? v : [v, 0, 1]; tampas.push({ ...onde, top: pct(y0), width: pct(l), height: pct(y1 - y0) }); };
   if (np.e) lado(np.e, { left: 0 });
   if (np.d) lado(np.d, { right: 0 });

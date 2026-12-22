@@ -711,3 +711,47 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-22 | unioeste-2021 | 15 | Pa9e70302 | 529x868 | 1000x1686 | 7: 26,664,281,812; 7: 318,31,573,313 |
 | 2026-12-22 | várias | 484 questões | (Fatec, PUC-Rio, Unitins, Unifor, UFSM, Unimontes, UFPR, UERR, CEDERJ e outras) | print partido ao meio ou com sobra da página | refeito do PDF oficial | cada um tem a sua linha acima; conferido por outro agente e, no topo, em folhas. O mapa do número (`numero-print.json`) foi recalculado para eles |
 | 2026-12-22 | pucrio-2023, pucrio-2026, unimontes-paes3-2020 | 52; 55; 26 | Paaa8cf01, Padecf8e5, P00e04bae | transcrição | — | frase e alternativas partidas pelo recorte antigo; na Unimontes 26 a transcrição saiu, porque faltavam a instrução e a capa do jornal: a questão abre no print |
+| 2026-12-22 | unitins-2024-2 | 31 | P2dc4dfef | 537x2045 | 1000x3846 | 15: 39,74,289,805; 17: 307,500,557,504; 15: 307,73,557,301 |
+| 2026-12-22 | unitins-2024-2 | 32 | Paf9d422f | 537x2100 | 1000x3972 | 15: 39,74,289,805; 17: 307,500,557,504; 15: 307,73,557,119; 15: 307,304,557,517 (sem a caixa da questão 31, que entrava na linha do fim do texto) |
+| 2026-12-22 | unitins-2024-2 | 33 | Pbd8f4b93 | 537x2126 | 1000x4022 | 15: 39,74,289,805; 17: 307,500,557,504; 15: 307,73,557,119; 15: 307,522,557,748 (sem a caixa da questão 31, que entrava na linha do fim do texto) |
+| 2026-12-22 | unitins-2024-2 | 34 | Pe2bfc129 | 537x1981 | 1000x3700 | 15: 39,74,289,805; 17: 307,500,557,504; 15: 307,73,557,119; 15: 307,751,557,806; 17: 307,500,557,504; 16: 39,37,289,124 (sem a caixa da questão 31, que entrava na linha do fim do texto) |
+| 2026-12-22 | unitins-2024-2 | 35 | P0355874a | 537x2045 | 1000x3859 | 15: 39,74,289,805; 17: 307,500,557,504; 15: 307,73,557,119; 16: 39,127,289,312 (sem a caixa da questão 31, que entrava na linha do fim do texto) |
+| 2026-12-22 | unitins-2024-2 | 36 | P2352cfa6 | 537x2442 | 1000x4621 | 15: 39,74,289,805; 17: 307,500,557,504; 15: 307,73,557,119; 16: 39,316,289,692 (sem a caixa da questão 31, que entrava na linha do fim do texto) |
+| 2026-12-22 | unitins-2024-2 | 37 | P0e118ca4 | 537x2826 | 1000x5271 | 15: 39,74,289,805; 17: 307,500,557,504; 15: 307,73,557,119; 16: 39,696,289,797; 17: 307,500,557,504; 16: 307,38,557,472 (sem a caixa da questão 31, que entrava na linha do fim do texto) |
+| 2026-12-22 | unitins-2024-2 | 38 | Pc0f9bd52 | 537x2063 | 1000x3888 | 16: 307,481,557,806; 17: 307,500,557,504; 17: 39,37,289,418; 17: 39,422,289,686 |
+| 2026-12-22 | unitins-2024-2 | 39 | P621df2e3 | 537x2026 | 1000x3783 | 16: 307,481,557,806; 17: 307,500,557,504; 17: 39,37,289,418; 17: 39,692,289,804; 17: 307,500,557,504; 17: 307,38,557,160 |
+| 2026-12-22 | unitins-2024-2 | 40 | Pca73002b | 537x2860 | 1000x3778 | 16: 307,481,557,806; 17: 307,500,557,504; 17: 39,37,289,418; 17: 307,164,557,400 |
+| 2026-12-22 | fatec-2025-2 | 56 | P8bfbb64b | 1000x805 | 1000x781 | 20: 25,26,559,443 |
+| 2026-12-22 | ueg-2025-2 | 12 | Pccf682f4 | 1000x907 | 1000x888 | 9: 43,252,553,705 |
+| 2026-12-22 | fatec-2025-2 | 57 | P4f7d887a | 1000x820 | 1000x828 | 20: 25,26,559,352; 20: 25,445,559,561 (sem o título da questão 56, que fica ao lado do pé do cartaz) |
+| 2026-12-22 | ueg-2025-2 | 13 | Pb7962540 | 1000x753 | 1000x1250 | 9: 43,252,553,700; 10: 43,56,553,245 (sem a questão 12, que fica ao lado da foto; antes faltava metade da foto) |
+| 2026-12-22 | fatec-2020-1 | 28 | P6eb41131 | 1000x1569 | 1000x3182 | 11: 38,212,292,712; 11: 303,27,557,222; 12: 42,28,296,141 |
+| 2026-12-22 | ufsm-2023 | 7 | Pbcc929b6 | 1000x1749 | 1000x3627 | 10: 26,62,285,788; 10: 310,86,569,300 |
+| 2026-12-22 | ufsm-2023 | 16 | P81159a9d | 1000x2018 | 1000x4245 | 16: 26,62,285,774; 16: 310,86,569,474 |
+| 2026-12-22 | ufsm-2023 | 20 | P226755bb | 1000x1776 | 1000x3715 | 18: 26,62,285,787; 18: 310,86,569,324 |
+| 2026-12-22 | ufsm-2023 | 21 | Pf5b19fc9 | 1000x2192 | 1000x4606 | 19: 26,62,285,788; 19: 310,86,569,554 |
+| 2026-12-22 | ufsm-2023 | 56 | Pd0eeda35 | 1000x2266 | 1000x4761 | 45: 26,62,285,681; 45: 310,86,569,701 |
+| 2026-12-22 | ufsm-2026 | 29 | P81773571 | 1000x2063 | 1000x4257 | 15: 26,54,285,618; 15: 310,80,569,619 |
+| 2026-12-22 | ufsm-2026 | 77 | P9360cbd3 | 1000x1367 | 1000x2828 | 20: 310,55,569,788 |
+| 2026-12-22 | unifor-2026-2 | 1 | Pb1863457 | 983x969 | 1000x1666 | 3: 59,108,281,478 |
+| 2026-12-22 | unifor-2026-2 | 5 | P183bec3d | 983x1235 | 1000x2260 | 6: 59,84,281,586 |
+| 2026-12-22 | unifor-2026-2 | 18 | P9feff0c4 | 983x1056 | 1000x1949 | 14: 59,82,281,515 |
+| 2026-12-22 | unifor-2026-2 | 33 | P54586f81 | 983x1441 | 1000x2917 | 26: 314,85,536,733 |
+| 2026-12-22 | unifor-2026-2 | 40 | Pbdbebf35 | 983x1443 | 1000x2868 | 31: 59,85,281,722 |
+| 2026-12-22 | unifor-2026-2 | 46 | P46cd1f37 | 983x2475 | 1000x4839 | 35: 59,83,281,634; 35: 314,122,536,646 |
+| 2026-12-22 | unitins-2025-1 | 15 | P0ef1d70b | 1000x472 | 1000x934 | 7: 306,667,556,802; 8: 38,38,288,136 |
+| 2026-12-22 | unitins-2025-2 | 4 | P7e12eb0b | 1000x1053 | 1000x2138 | 2: 307,313,572,811; 3: 19,31,284,100 |
+| 2026-12-22 | unitins-2025-2 | 24 | Pb8514046 | 1000x1713 | 1000x3026 | 10: 20,678,285,724; 10: 302,27,567,783 |
+| 2026-12-22 | unitins-2026-2 | 9 | Pcdfcc05a | 1000x903 | 1000x1488 | 4: 305,367,557,742 |
+| 2026-12-22 | fatec-2026-2 | 11 | Pd818e3b8 | 1000x594 | 1000x560 | 5: 26,174,555,470 |
+| 2026-12-22 | fatec-2026-2 | 12 | Pa09f3ab5 | 1000x614 | 1000x595 | 5: 26,174,555,367; 5: 26,471,555,592 |
+| 2026-12-22 | fatec-2026-2 | 13 | Pecca1e7f | 1000x611 | 1000x589 | 5: 26,174,555,367; 5: 26,594,555,712 |
+| 2026-12-22 | ufrr-2022 | 4 | P0be2beea | 574x756 | 1000x1352 | 3: 298,576,562,746; 4: 26,36,290,224 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47465, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | ufrr-2022 | 5 | P1508355a | 574x1351 | 1000x2428 | 4: 26,225,290,746; 4: 298,36,562,157 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47465, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | ufrr-2022 | 47 | Pa525faaf | 574x1155 | 1000x2080 | 14: 298,534,562,746; 15: 26,36,290,374 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47465, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | ufrr-2026 | 12 | Pe9220ef7 | 570x726 | 1000x1328 | 7: 26,36,290,386 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47796, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | ufrr-2026 | 13 | P9ec813b5 | 570x589 | 1000x1109 | 7: 26,391,290,684 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47796, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | ufrr-2026 | 53 | P2ad15810 | 575x754 | 1000x1346 | 18: 26,565,290,746; 18: 298,36,562,211 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47796, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | ufrr-2026 | 69 | Pcadfda91 | 575x792 | 1000x1418 | 26: 26,546,290,746; 26: 298,36,562,211 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47796, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | unifor-2026-2 | 29 | P4ce35657 | 983x1446 | 1000x2508 | 23: 312,83,572,735 |
+| 2026-12-22 | unitins-2025-1 | 15 | P0ef1d70b | 1000x934 | 1000x938 | 7: 306,667,556,802; 8: 38,36,288,136 |
