@@ -158,26 +158,32 @@
    "passos": [
     {
      "faz": "Converta o tempo",
-     "conta": "1 min 40 s = 60 + 40 = 100 s",
-     "porque": "A potência está em watt (J/s), então o tempo vai em segundo.",
+     "conta": "Δt = 60 + 40 = 100 s",
+     "porque": "1 min 40 s: o minuto tem 60 s. Watt é joule por segundo, então o tempo vai em segundos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia útil",
-     "conta": "E = 0,5 × 1200 × 100 = 60000 J",
-     "porque": "Só 50% da energia consumida aquece a água.",
+     "faz": "Calcule a energia que chega à água",
+     "conta": "E útil = 0,5 × P × Δt = 0,5 × 1 200 × 100 = 60 000 J",
+     "porque": "Potência P é energia por segundo: 1 200 W vezes o tempo dá a energia que o forno consome. Só 50% dela, a energia útil, aquece a água.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o aumento de temperatura",
-     "conta": "ΔT = 60000/(0,2 × 4000) = 60000/800 = 75 °C",
-     "porque": "Isola ΔT em Q = m × c × ΔT.",
+     "faz": "Escreva o calor da água e isole ΔT",
+     "conta": "Q = m × c × ΔT → ΔT = Q/(m × c)",
+     "porque": "Até 100 °C a água só muda de temperatura. Q é o calor; m, a massa; c, o calor específico (o calor que 1 kg pede para subir 1 °C); ΔT, a variação de temperatura.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule quanto a água esquenta",
+     "conta": "ΔT = 60 000/(0,2 × 4 000) = 75 °C",
+     "porque": "O calor Q é a energia útil. São 0,2 kg de água, com c = 4 × 10³ = 4 000 J/(kg·°C).",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com a ebulição",
-     "conta": "20 + 75 = 95 °C < 100 °C → não começa a vaporizar",
-     "porque": "Ao nível do mar a água ferve a 100 °C, e ela não chegou lá.",
+     "faz": "Ache a temperatura final",
+     "conta": "T = 20 + 75 = 95 °C",
+     "porque": "A água começou a 20 °C. No nível do mar ela ferve a 100 °C; em 95 °C a vaporização da fervura não começou. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -185,11 +191,11 @@
    "checagem": "Quanto falta para ferver: levar 0,2 kg de 20 °C a 100 °C exige 0,2 × 4000 × 80 = 64000 J, e a água recebeu 60000 J. Faltaram 4000 J (5 °C), por isso parou em 95 °C.",
    "erradas": {
     "B": "Sai de esquecer o rendimento de 50%: 1200 × 100 = 120000 J daria 150 °C de aquecimento; a água chegaria a 100 °C e começaria a vaporizar.",
-    "C": "85 °C não confere: exigiria 0,2 × 4000 × 65 = 52000 J úteis, e a água recebe 60000 J.",
+    "C": "Chega perto de 85 °C quem lê 1 min 40 s como 1,4 min: são 84 s, 0,5 × 1 200 × 84 = 50 400 J, 63 °C a mais e 83 °C no fim. O tempo certo é 100 s.",
     "D": "Quem marca D esquece o rendimento: 1200 × 100 = 120000 J aqueceriam a água em 150 °C. Daí acha que ela para em 100 °C sem vaporizar. Com os 50%, chega a 95 °C.",
     "E": "90 °C não confere: exigiria 0,2 × 4000 × 70 = 56000 J úteis, e a água recebe 60000 J."
    },
-   "armadilha": "Esquecer que só 50% da energia aquece a água, o que leva à fervura, ou ler 1 min 40 s como 1,4 min.",
+   "armadilha": "Esquecer que só 50% da energia aquece a água: 1 200 × 100 = 120 000 J dariam 150 °C a mais, e a água chegaria a 100 °C e ferveria, a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura final de 0,2 kg de água a 20 °C após 100 s num micro-ondas de 1 200 W com 50% de aproveitamento.",
@@ -209,16 +215,24 @@
     "nota": "tempo em segundos"
    },
    {
-    "linha": "E = 0,5 × 1200 × 100 = 60000 J",
-    "nota": "energia útil"
+    "linha": "E útil = 0,5 × P × Δt = 0,5 × 1 200 × 100 = 60 000 J",
+    "nota": "metade da energia do forno"
    },
    {
-    "linha": "ΔT = 60000/(0,2 × 4000) = 75 °C",
-    "nota": "aumento"
+    "linha": "Q = m × c × ΔT",
+    "nota": "calor da água"
    },
    {
-    "linha": "θ = 20 + 75 = 95 °C < 100 °C",
-    "nota": "não ferve"
+    "linha": "ΔT = Q/(m × c)",
+    "nota": "isola ΔT"
+   },
+   {
+    "linha": "ΔT = 60 000/(0,2 × 4 000) = 75 °C",
+    "nota": "variação de temperatura"
+   },
+   {
+    "linha": "T = 20 + 75 = 95 °C",
+    "nota": "inicial mais variação"
    }
   ],
   "visual": null,
@@ -231,7 +245,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6dd13e10": {
   "n": "38",
