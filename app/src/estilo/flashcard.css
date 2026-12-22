@@ -122,8 +122,8 @@
 [data-theme='dark'] .fcard { box-shadow: 0 34px 80px -26px rgba(0, 0, 0, .85), 0 0 0 1px rgba(0, 0, 0, .25); }
 /* o cartão num tom suave da cor da matéria, um para cada tema (aprovado pelo dono em 21/12/2026; as variáveis -c e -e vêm
    de logica/corCartao.ts, corSuave, postas no cartão em ui/Cartoes.tsx) */
-.fcard.fcard-tom, [data-theme='light'] .fcard.fcard-tom { --fc-bg: var(--fc-bg-c); --fc-tx: var(--fc-tx-c); --fc-fraco: var(--fc-fraco-c); --fc-faixa: var(--fc-faixa-c); --fc-faixa-tx: var(--fc-faixa-tx-c); --fc-faixa-fraco: var(--fc-faixa-fraco-c); --fc-campo: var(--fc-campo-c); --fc-campo-ph: var(--fc-campo-ph-c); --fc-acao: var(--fc-acao-c); --fc-acao-tx: var(--fc-acao-tx-c); --fc-grafia: var(--fc-grafia-c); --vk: var(--vk-c); --vf: var(--vf-c); --vr: var(--vr-c); --fc-ic: var(--fc-ic-c); --fc-icg: var(--fc-icg-c); --fc-nome: var(--fc-nome-c); }
-[data-theme='dark'] .fcard.fcard-tom { --fc-bg: var(--fc-bg-e); --fc-tx: var(--fc-tx-e); --fc-fraco: var(--fc-fraco-e); --fc-faixa: var(--fc-faixa-e); --fc-faixa-tx: var(--fc-faixa-tx-e); --fc-faixa-fraco: var(--fc-faixa-fraco-e); --fc-campo: var(--fc-campo-e); --fc-campo-ph: var(--fc-campo-ph-e); --fc-acao: var(--fc-acao-e); --fc-acao-tx: var(--fc-acao-tx-e); --fc-grafia: var(--fc-grafia-e); --vk: var(--vk-e); --vf: var(--vf-e); --vr: var(--vr-e); --fc-ic: var(--fc-ic-e); --fc-icg: var(--fc-icg-e); --fc-nome: var(--fc-nome-e); }
+.fcard.fcard-tom, [data-theme='light'] .fcard.fcard-tom { --fc-bg: var(--fc-bg-c); --fc-tx: var(--fc-tx-c); --fc-fraco: var(--fc-fraco-c); --fc-faixa: var(--fc-faixa-c); --fc-faixa-tx: var(--fc-faixa-tx-c); --fc-faixa-fraco: var(--fc-faixa-fraco-c); --fc-campo: var(--fc-campo-c); --fc-campo-ph: var(--fc-campo-ph-c); --fc-acao: var(--fc-acao-c); --fc-acao-tx: var(--fc-acao-tx-c); --fc-grafia: var(--fc-grafia-c); --vk: var(--vk-c); --vf: var(--vf-c); --vr: var(--vr-c); --fc-ic: var(--fc-ic-c); --fc-icg: var(--fc-icg-c); --fc-nome: var(--fc-nome-c); --fc-traco: var(--fc-traco-c); }
+[data-theme='dark'] .fcard.fcard-tom { --fc-bg: var(--fc-bg-e); --fc-tx: var(--fc-tx-e); --fc-fraco: var(--fc-fraco-e); --fc-faixa: var(--fc-faixa-e); --fc-faixa-tx: var(--fc-faixa-tx-e); --fc-faixa-fraco: var(--fc-faixa-fraco-e); --fc-campo: var(--fc-campo-e); --fc-campo-ph: var(--fc-campo-ph-e); --fc-acao: var(--fc-acao-e); --fc-acao-tx: var(--fc-acao-tx-e); --fc-grafia: var(--fc-grafia-e); --vk: var(--vk-e); --vf: var(--vf-e); --vr: var(--vr-e); --fc-ic: var(--fc-ic-e); --fc-icg: var(--fc-icg-e); --fc-nome: var(--fc-nome-e); --fc-traco: var(--fc-traco-e); }
 .fcard h2, .fcard p, .fcard figure { margin: 0; }
 /* a faixa do resultado no alto, só na correção (na frente o cartão inteiro já tem a cor da matéria: "tire esta borda",
    dono, 17/12/2026) */
@@ -413,15 +413,16 @@
 .fcard-n.fcard-frente:not(:has(.fcard-faixa)) :is(.fcard-nome, .fcard-perg, .fcard-caixa) { grid-column: 1; }
 .fcard-n.fcard-frente:not(:has(.fcard-faixa)) .fcard-perg { text-align: center; padding-top: calc(52px * var(--fk)); padding-bottom: calc(44px * var(--fk)); font-size: calc(42px * var(--fk)); }
 /* a pista em tracinhos, como no jogo da forca (pedido do dono, 22/12/2026; ui/PistaForca.tsx): a pergunta sobe um pouco
-   (--fc-sobe, medido) e, entre ela e a caixa, um traço por letra, alinhado com a pergunta. Fora da conta de altura do
+   (--fc-sobe, medido) e, entre ela e a caixa, um traço por letra, alinhado com a pergunta, na cor do
+   cartão um tom mais escura (dono, 22/12/2026; no tema escuro, mais clara; corCartao.ts, tracoDe). Fora da conta de altura do
    cartão (position: absolute): a caixa de resposta não sai do lugar. A cena da lâmpada fica por cima de tudo e some. */
 .fcard-n.fcard-com-pista .fcard-perg { transform: translateY(var(--fc-sobe, 0)); transition: transform 460ms var(--fcard-ease); }
 .fcard-forca { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; grid-column: 2 / 3; grid-row: 1 / 2; display: grid; row-gap: calc(21.5px * var(--fk)); padding: 0 calc(22px * var(--fk)); pointer-events: none; }
 .fcard-fl { display: flex; gap: var(--fw); }
 .fcard-fp { display: flex; gap: var(--fv); }
 .fcard-fp.fcard-fj { margin-left: calc(var(--fv) - var(--fw)); }
-.fcard-fp i { flex: none; width: var(--ft); height: calc(4.5px * var(--fk)); border-radius: calc(1.5px * var(--fk)); background: var(--fc-tx); }
-.fcard-fp b { flex: none; width: var(--fh); height: calc(4px * var(--fk)); margin-top: calc(-10px * var(--fk)); border-radius: calc(1.5px * var(--fk)); background: var(--fc-tx); transition: opacity 160ms var(--fcard-ease); }
+.fcard-fp i { flex: none; width: var(--ft); height: calc(4.5px * var(--fk)); border-radius: calc(1.5px * var(--fk)); background: var(--fc-traco, var(--fc-tx)); }
+.fcard-fp b { flex: none; width: var(--fh); height: calc(4px * var(--fk)); margin-top: calc(-10px * var(--fk)); border-radius: calc(1.5px * var(--fk)); background: var(--fc-traco, var(--fc-tx)); transition: opacity 160ms var(--fcard-ease); }
 .fcard-forca-vem :is(i, b) { opacity: 0; transition: none; }
 /* no tema escuro, o mesmo fio creme em volta das ilustrações do cartão (dono, 21/12/2026) */
 .fpl-fio { display: none; }

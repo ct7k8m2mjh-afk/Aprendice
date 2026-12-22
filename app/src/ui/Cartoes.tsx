@@ -694,6 +694,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     // a letra que faltou e o aviso num tom da própria matéria (uma cor só no cartão: dono, 18/12/2026)
     ['--fc-grafia' + s]: cm.letra,
     ...(cm.nome ? { ['--fc-nome' + s]: cm.nome } : {}),
+    ...(cm.traco ? { ['--fc-traco' + s]: cm.traco } : {}),
     ...(fase === 'verso' ? { ['--vk' + s]: cm.texto, ['--vf' + s]: cm.res[v].f, ['--vr' + s]: cm.res[v].f, ['--fc-ic' + s]: cm.res[v].ic, ['--fc-icg' + s]: cm.res[v].icg } : {}),
   });
   const p = info.paleta;

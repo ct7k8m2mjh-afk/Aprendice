@@ -32,9 +32,6 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const rgb = (c: string): number[] => (c.startsWith('#') ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : (c.match(/[\d.]+/g) || ['0', '0', '0']).slice(0, 3).map(Number));
 const NS = 'http://www.w3.org/2000/svg';
 
-/** o traço de tinta vem de um âmbar escuro (vidro queimado); direto do amarelo, a mistura passava por um cinza sujo */
-const AMBAR = [150, 84, 16];
-
 type Alvo = { x: number; y: number; w: number; h: number; el: HTMLElement };
 
 /** Toca a cena uma vez; devolve como parar (o que faltava fica pronto na hora). */
@@ -42,7 +39,7 @@ function toca(svg: SVGSVGElement, de: OrigemPista, para: { x: number; y: number;
   const q = <E extends SVGElement>(c: string) => svg.querySelector<E>('.' + c)!;
   const lamp = q<SVGGElement>('fpl'), aceso = q<SVGPathElement>('fpl-aceso'), quente = q<SVGPathElement>('fpl-quente'), corpo = q<SVGGElement>('fpl-corpo'), base = q<SVGGElement>('fpl-base');
   const halo = q<SVGCircleElement>('fpl-halo'), raios = [...svg.querySelectorAll<SVGLineElement>('.fpl-raio')], gc = q<SVGGElement>('fpl-cacos');
-  const S = para.alt / 100, sorte = sorteio(semente), final = rgb(corFim), escurece = final[0] + final[1] + final[2] < 380;
+  const S = para.alt / 100, sorte = sorteio(semente), final = rgb(corFim);
   // palavra curta: cada traço é montado por dois ou mais cacos, lado a lado; a partir de 9 letras, um caco por traço
   const rep = Math.max(1, Math.min(5, Math.round(13 / alvos.length)));
   const partes: Alvo[] = alvos.flatMap((a) => Array.from({ length: rep }, (_, k) => ({ ...a, x: a.x - a.w / 2 + ((k + 0.5) * a.w) / rep, w: a.w / rep + (rep > 1 ? 0.6 : 0) })));
@@ -113,8 +110,8 @@ function toca(svg: SVGSVGElement, de: OrigemPista, para: { x: number; y: number;
         if (p.fim) { a1 = mix(a1, p.fim[i][0], ida); b1 = mix(b1, p.fim[i][1] * gordo, ida); }
         return `${(cx + a1).toFixed(2)},${(cy + b1).toFixed(2)}`;
       }).join(' '));
-      const t1 = entre(ida, 0.62, 0.86), t2 = entre(ida, 0.84, 1);
-      const cor = p.cor.map((k, i) => Math.round(escurece ? mix(mix(k, AMBAR[i], t1), final[i], t2) : mix(k, final[i], entre(ida, 0.6, 1))));
+      // o vidro continua amarelo até perto do pouso e troca de cor depressa (devagar, a mistura passava por um cinza sujo)
+      const cor = p.cor.map((k, i) => Math.round(mix(k, final[i], entre(ida, 0.74, 0.94))));
       if (p.alvo && pouso < 1) { faltam++; presos.add(p.alvo.el); }
       p.el.style.cssText = `fill:rgb(${cor.join(',')});stroke:${TINTA_LAMP};stroke-width:${(1.3 * (1 - entre(ida, 0.5, 0.8))).toFixed(2)};stroke-opacity:${ida > 0.8 ? 0 : 1};opacity:${op}`;
     }

@@ -107,6 +107,17 @@ describe('cartão no tom suave da matéria (aprovado em 21/12/2026)', () => {
       expect(difMatiz(matiz(c.fundo), matiz(pr))).toBeLessThan(25);
     });
   }
+  // os tracinhos da pista (dono, 22/12/2026: "uma cor diferente das letras", "da cor do flash card em um tom pouco mais
+  // escuro apenas para destacar"): a cor do cartão, mais escura no tema claro e mais clara no escuro, que se vê bem (3:1) e
+  // não se confunde com a letra; no tom forte, o do cartão do site
+  for (const mi of MATERIAS) for (const tema of ['claro', 'escuro'] as const) it(`tracinhos da pista: ${mi.id} · tema ${tema}`, () => {
+    const p = mi.paleta, c = corSuave(principalSuave(mi.id, p.principal), p.fundoClaro, p.fundoEscuro, 'forte', tema, mi.id);
+    expect(contraste(c.traco!, c.fundo)).toBeGreaterThanOrEqual(3);
+    expect(distancia(c.traco!, c.texto)).toBeGreaterThan(LONGE_DO_TEXTO);
+    expect(difMatiz(matiz(c.traco!), matiz(c.fundo))).toBeLessThan(15);
+    const d = oklab(c.traco!)[0] - oklab(c.fundo)[0];
+    if (tema === 'claro') expect(d).toBeLessThan(0); else expect(d).toBeGreaterThan(0);
+  });
   // "DEIXE GEOGRAFIA MAIS VERDE FOLHA. E O AZUL MAIS MATEMATICO." (dono, 21/12/2026)
   it('Geografia mais verde, ainda longe do verde-folha da Biologia; Matemática num azul sem lilás', () => {
     const geo = MATERIAS.find((x) => x.id === 'geo')!.paleta.principal, bio = MATERIAS.find((x) => x.id === 'bio')!.paleta.principal;
