@@ -50,6 +50,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F07.1 | 26 | 218 | 215 | 26 | 9 de 26 (1ª, uma letra errada, Pde125d63); 2ª: letras certas em todas, 11 de 17 só com a resolução; 5 das 6 restantes tiveram 3ª correção | todas conferem; P6035f079 (URCA 2023.2, E) com ressalva |
 | F07.3 | 4 | 24 | 24 | 4 | 0 de 4 (1ª); 2ª: 4 de 4 só com a resolução | todas conferem |
 | F07.2 | 46 | 332 | 329 | 46 | 1 de 46 (1ª); 2ª: letras certas em todas, 35 de 45 só com a resolução; 8 das 10 restantes tiveram 3ª correção, as outras usam constantes que a prova não dá, dito no passo | todas conferem; P2ea9b0c5 (ITA 2026) exige o tubo de conexão cheio, visto na figura |
+| F07.4 | 69 | 550 | 548 | 69 | 21 de 69 (1ª); 2ª em andamento | x |
 
 ## Para a coordenação
 
@@ -62,6 +63,14 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   Ao rever, conferir a linha "Física 2" no PDF do edital (site bloqueado aqui).
 - **Gabarito com ressalva** P5ed062ee (ITA 2024 q4, F06.3; B): o enunciado não dá velocidade de escape nem raio; dois professores chegam a 0,98.
 - **Gabarito com ressalva** P6035f079 (URCA 2023.2 q5, F07.1; E): exige volume constante (casca rígida), que a prova não diz; dois professores: E.
+- **URGENTE, TEXTO QUE O ALUNO VÊ, CORTADO** P8de70adc (Fatec 2025/1 q26, F08.1): a `transcricao` perdeu o fim das linhas e o dado
+  "95°F"; sem ele a questão não se resolve. O `texto` e o print estão certos. Correto: "Nos Estados Unidos, uma criança está doente e sua mãe
+  mede a temperatura. A temperatura registrada é de 95°F. Sabendo que a temperatura corporal normal em Celsius é aproximadamente 37°C, a
+  temperatura da criança em graus Celsius é". Não estava em `transcricoes.md`. Varredura de `texto` contra `transcricao` nas 7.331 com
+  transcrição: em Física é a única com falta grande; em outras matérias vale olhar P4e69fe38, P72c63bdf, P8d051273, Pa2e9bbe6, P31dcd8ee (por),
+  Pdaa641db (bio) e P0df47dd7 (his), que podem só ter o texto-base em outro lugar.
+- **Gabarito com ressalva** Pd64fa892 (UEL 2020 q58, F07.5; oficial E): dois professores chegam à E por eliminação; a prova pede os princípios
+  do tubo de Pitot e nenhuma alternativa cita Bernoulli, o principal.
 - **Gabarito com ressalva** P999381f0 (UFSM 2025 q9, F04.3; oficial A): a IV só é verdadeira se "trabalho" for a energia total
   gasta; I, II e III são falsas, e A é a única alternativa possível. A leitura vai no passo.
 - **Gabarito com ressalva** Pb7a742d3 (UERR 2024 q38, F04.1; oficial C, certa): a A ("a variação da energia cinética é constante")
@@ -232,5 +241,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F07.4 (corretor nos lotes 3 a 5, professor novo nos lotes 1 e 2), F07.5 e F08.1 (professor e leigo); tela de F03.6 a F04.5 em andamento
+## CONTINUAR DE: y
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
