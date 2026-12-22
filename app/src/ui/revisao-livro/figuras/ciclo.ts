@@ -11,7 +11,7 @@
  */
 import type { MotorCiclo, OpCiclo, RotaFigura, TipoFigura } from './tipos';
 
-  const NS = 'http://www.w3.org/2000/svg', PA = 32, BASE = 22, rad = (g) => g * Math.PI / 180;
+const NS = 'http://www.w3.org/2000/svg', PA = 32, BASE = 22, rad = (g) => g * Math.PI / 180;
 const reduz = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mk = (t, a, pai) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (pai) pai.appendChild(e); return e; };
 const NOT = { 0: ['1', '0'], 30: ['√3/2', '1/2'], 45: ['√2/2', '√2/2'], 60: ['1/2', '√3/2'], 90: ['0', '1'] };
@@ -93,7 +93,7 @@ function cria(el, op = {}) {
   // ângulos notáveis. Cada nome fica numa linha da pauta, ao lado do próprio ponto, fora do círculo, sem encostar em outro
   // ponto nem em outro rótulo. Figura grande (n ≥ 4): os 16. Média (n = 3): os eixos e o 1.º quadrante, numa coluna com
   // fio de chamada (não cabem três linhas junto aos pontos de 30°, 45° e 60°). Pequena (n = 2): só os eixos.
-  const gNot = mk('g', { class: 'lv-c-not' }, svg), chamas = [];
+  const gNot = mk('g', { class: 'lv-c-not' }, svg), chamas = [], chamEl = [];
   const ponto = (a) => [C + R * Math.cos(rad(a)), CY - R * Math.sin(rad(a))];
   // R38: só os pontos que a parada 7 ensina (30°, 45°, 60° e os dos eixos); os outros quadrantes ficam sem bolinha
   const PONTOS_NOT = [0, 30, 45, 60, 90, 180, 270];
@@ -112,9 +112,9 @@ function cria(el, op = {}) {
       // coluna à direita: 60°, 45° e 30° nas três linhas de cima, cada um ligado ao seu ponto por um fio fino
       const xc = C + R + 12; // os fios entram em chamas (o "P" não encosta neles)
       [[60, 0], [45, 1], [30, 2]].forEach(([a, j]) => {
-        const [px, py] = ponto(a), w = larg(a + '°'); tx(xc, Y(j), a + '°', 'lv-c-n', 'start', gNot); reg(j, xc, xc + w);
+        const [px, py] = ponto(a), w = larg(a + '°'), tN = tx(xc, Y(j), a + '°', 'lv-c-n', 'start', gNot); reg(j, xc, xc + w);
         const ux = Math.cos(rad(a)), uy = -Math.sin(rad(a));
-        mk('path', { class: 'lv-c-cham', d: `M${(px + ux * 5).toFixed(1)} ${(py + uy * 5).toFixed(1)}L${xc - 4} ${Y(j) - 5}` }, gNot); chamas.push([px + ux * 5, py + uy * 5, xc - 4, Y(j) - 5]);
+        const fio = mk('path', { class: 'lv-c-cham', d: `M${(px + ux * 5).toFixed(1)} ${(py + uy * 5).toFixed(1)}L${xc - 4} ${Y(j) - 5}` }, gNot); chamas.push([px + ux * 5, py + uy * 5, xc - 4, Y(j) - 5]); chamEl.push([fio, tN]);
       });
     } else if (n >= 4) {
       const caixa = (a, j) => { // onde o nome de a fica na linha j (ou null)
@@ -232,7 +232,7 @@ function cria(el, op = {}) {
     // nome de um quadrante quando os nomes estão à vista: das linhas permitidas, fica a que deixa o "P" mais perto do ponto.
     // Também não encosta num rótulo fixo à vista (as pontas dos eixos, "A(1, 0)")
     { const cima = s >= 0, j0 = Math.round(((cima ? y - 11 : y + 22) - BASE) / PA);
-      const pos = (j, d0) => { let d = d0; if (j === 0 && d > 0 && x - C < 46) d = -1; if (j === 0 && d < 0 && C - x < 12) d = -1;
+      const pos = (j, d0, livre) => { let d = d0; if (!livre && j === 0 && d > 0 && x - C < 46) d = -1; if (!livre && j === 0 && d < 0 && C - x < 12) d = -1;
         const yb = Y(j), fora = C + d * (meia(yb) + 8); let xr = x + d * 13; xr = d > 0 ? Math.max(xr, fora) : Math.min(xr, fora);
         return { j, d, xr, dist: Math.hypot(xr + d * 5 - x, yb - 6 - y) }; };
       const bate = (p) => { const bx = cxFixa(p.xr, p.j, wTx.P, p.d > 0 ? 'start' : 'end'); return fixos.some((fx) => fx.e.style.display !== 'none' && (!fx.g || fx.g.style.display !== 'none') && sobrepoe(bx, fx.bx, 2)) || (f.not && chamas.some((sg) => segCruza(bx, sg, 2))); };
@@ -240,14 +240,19 @@ function cria(el, op = {}) {
       for (let j = j0 - 2; j <= j0 + 2; j++) {
         if (j < 0 || j > 2 * n) continue; const d0 = c >= 0 ? 1 : -1;
         if (j === n && d0 > 0) continue; if (f.quad && (j === 1 || j === 2 * n - 1)) continue;
-        const p = pos(j, d0); if (j === n && Math.abs(s) > .5) continue; if (bate(p)) continue;
-        if (!melhor || p.dist < melhor.dist - .01) melhor = p;
+        if (j === n && Math.abs(s) > .5) continue;
+        // rodada 5: na linha de cima, o "P" também pode ficar do lado do ponto, se não encostar em nada (nos notáveis, o "sen" fica
+        // mais longe e deixa lugar)
+        for (const p of j === 0 && f.not ? [pos(j, d0), pos(j, d0, true)] : [pos(j, d0)]) { if (bate(p)) continue; if (!melhor || p.dist < melhor.dist - .01) melhor = p; }
       }
       if (!melhor) melhor = pos(Math.max(0, Math.min(2 * n, j0 === n ? (cima ? n - 1 : n + 1) : j0)), c >= 0 ? 1 : -1);
       rotP.setAttribute('x', melhor.xr); rotP.setAttribute('y', Y(melhor.j)); rotP.setAttribute('text-anchor', melhor.d > 0 ? 'start' : 'end'); rotP.style.display = '';
       cena0.caixas.push(cxFixa(melhor.xr, melhor.j, wTx.P, melhor.d > 0 ? 'start' : 'end')); }
     // um nome que fica sob o ponto P, ou sob o "P" quando ele não acha outra linha (pontas dos eixos na figura pequena), esmaece
-    { const m0 = rP + 2, cxP = cena0.caixas[0]; for (const t of rotAng) { const bb = caixaRot(t); t.classList.toggle('lv-sob-p', !!bb && ((x + m0 > bb.x && x - m0 < bb.x + bb.width && y + m0 > bb.y && y - m0 < bb.y + bb.height)
+    // rodada 5: na figura média dos notáveis, sem lugar livre para o "P", o fio de chamada que fica sob ele some e o nome do
+    // fio esmaece (como um nome sob o ponto)
+    const fioSob = new Set(); if (f.not) chamEl.forEach(([fio, tN], k) => { const sob = !!cena0.caixas[0] && segCruza(cena0.caixas[0], chamas[k], 2); fio.classList.toggle('lv-sob-p', sob); if (sob) fioSob.add(tN); });
+    { const m0 = rP + 2, cxP = cena0.caixas[0]; for (const t of rotAng) { const bb = caixaRot(t); t.classList.toggle('lv-sob-p', fioSob.has(t) || !!bb && ((x + m0 > bb.x && x - m0 < bb.x + bb.width && y + m0 > bb.y && y - m0 < bb.y + bb.height)
       // R20: o sinal de um eixo (+ ou −) que fica sob o raio também esmaece
       || (t.parentNode === gXY && segCruza({ x0: bb.x, x1: bb.x + bb.width, y0: bb.y, y1: bb.y + bb.height }, [C, CY, x, y], 2))
       || (!!cxP && (t.parentNode === gPontas || t.parentNode === gNot) && cxP.x0 < bb.x + bb.width && cxP.x1 > bb.x && cxP.y0 < bb.y + bb.height && cxP.y1 > bb.y))); } }

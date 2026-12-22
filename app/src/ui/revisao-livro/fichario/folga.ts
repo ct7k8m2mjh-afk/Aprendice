@@ -245,9 +245,11 @@ export function folga(f: HTMLElement, c: CtxFolga, rec = false): void {
     const acima = (e: Element) => !!inicio && !!(inicio.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING);
     const vis = (e: HTMLElement) => !!e.offsetParent && !!e.offsetHeight && !e.closest(sel('.ficha')) && !(fixa && (e.closest(sel('.opc.pre, .sep-pre, .sep-c')) || acima(e)));
     const grupos = [todos('.v1', cont).filter((e) => e.hasAttribute('data-respiro') && vis(e)), todos('.v1', cont).filter((e) => vis(e) && !e.hasAttribute('data-respiro'))];
-    const menor = (g: HTMLElement[]) => g.filter((x) => x.offsetHeight < 4 * PA).sort((a, b) => a.offsetHeight - b.offsetHeight)[0];
+    const menor = (g: HTMLElement[], teto = 4) => g.filter((x) => x.offsetHeight < teto * PA).sort((a, b) => a.offsetHeight - b.offsetHeight)[0];
     for (let k = 0; sobra() > 4 && k < 60; k++) {
-      const e = grupos.map(menor).find(Boolean);
+      // no passo a passo (o começo da explicação não anda), uma pauta em branco abaixo dele pode chegar a 5, para o fim da
+      // folha não ficar com mais vazio que isso (folha C da parada 7, no fim, em 1280)
+      const e = grupos.map((g) => menor(g)).find(Boolean) || (fixa && grupos.map((g) => menor(g, 5)).find(Boolean));
       if (!e) break;
       e.style.height = (e.offsetHeight + PA) + 'px';
     }
@@ -266,7 +268,8 @@ export function folga(f: HTMLElement, c: CtxFolga, rec = false): void {
       }
       return Math.max(0, Math.round(u.getBoundingClientRect().height / PA) - 1);
     };
-    if (fixa && sobra() + ocultoFim() > 4) {
+    // (só na folha do exemplo; na do texto, o começo da explicação não anda)
+    if (fixa && um('.ex-passo', cont) && sobra() + ocultoFim() > 4) {
       // primeiro entra uma pauta em branco que tinha ficado de fora; depois as que estão à vista crescem, uma de cada vez
       for (const e of todos('.v1.folga', cont).filter((x) => sumido(x) && !x.dataset.par && !x.closest(sel('.ficha')) && acima(x) && !(x.parentElement?.closest<HTMLElement>(sel('.opc')) && sumido(x.parentElement.closest<HTMLElement>(sel('.opc'))!)))) {
         if (sobra() + ocultoFim() <= 4) break;
