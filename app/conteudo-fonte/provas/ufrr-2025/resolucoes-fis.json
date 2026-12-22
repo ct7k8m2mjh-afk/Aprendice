@@ -338,45 +338,39 @@
    "pista": "Escreva a força no fundo com letras antes de pôr números: observe o que acontece com o π.",
    "passos": [
     {
-     "faz": "Converta os dados para o SI",
-     "conta": "μ = 0,3 g/cm³ = 300 kg/m³ | h = 10/π cm = 0,1/π m",
-     "porque": "Com g em m/s² e força em N, massa específica vai em kg/m³ e altura em metro.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Monte a força no fundo",
-     "conta": "F = μ × g × h × π × r² = 300 × 10 × (0,1/π) × π × r²",
-     "porque": "Força = pressão no fundo vezes área da base.",
+     "faz": "Escreva a força no fundo em letras",
+     "conta": "F = p × A → F = μ × g × h × π × r²",
+     "porque": "Força é pressão vezes área. A pressão do líquido no fundo é p = μ × g × h: massa específica (μ, a massa de cada cm³) vezes gravidade (g) vezes altura do líquido (h). O fundo é um círculo, de área A = π × r².",
      "tipo": "localizar"
     },
     {
-     "faz": "Cancele o π e simplifique",
-     "conta": "F = 300 × r²",
-     "porque": "O π do denominador da altura cancela com o π da área.",
+     "faz": "Converta os dados do enunciado",
+     "conta": "μ = 0,3 g/cm³ = 300 kg/m³ | h = (10/π) cm = (0,1/π) m",
+     "porque": "1 g/cm³ vale 1 000 kg/m³, e 100 cm valem 1 m. A conversão é obrigatória porque g = 10 m/s² e F = 3 N usam metro e quilograma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole r",
-     "conta": "3 = 300 × r² → r² = 0,01 → r = 0,1 m = 10 cm",
-     "porque": "Dividindo 3 N por 300 N/m² sobra r² em m².",
+     "faz": "Substitua e cancele o π",
+     "conta": "3 = 300 × 10 × (0,1/π) × π × r² → 3 = 300 × r²",
+     "porque": "O π que divide na altura cancela com o π que multiplica na área; e 10 × 0,1 = 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "r = 10 cm",
-     "porque": "É a alternativa C.",
+     "faz": "Isole r e tire a raiz",
+     "conta": "r² = 3/300 = 0,01 → r = √0,01 → r = 0,1 m = 10 cm",
+     "porque": "O 300 multiplica r², então passa dividindo. A raiz desfaz o quadrado. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 10 cm.",
    "checagem": "Pelo peso do líquido: com r = 10 cm, o volume é π × 10² × 10/π = 1 000 cm³; a massa é 0,3 × 1 000 = 300 g = 0,3 kg; o peso é 0,3 × 10 = 3 N, a força dada.",
    "erradas": {
-    "A": "Não confere: com r = 3,14 cm, F = 300 × 0,0314² ≈ 0,30 N, dez vezes menos que 3 N.",
+    "A": "3,14 é o valor de π, não o do raio: o π cancela na conta, porque divide na altura e multiplica na área. Com r = 3,14 cm, a força seria só cerca de 0,30 N, não 3 N.",
     "B": "Não confere: com r = 2 cm, F = 300 × 0,02² = 0,12 N, não 3 N.",
-    "D": "Não confere: com r = 5 cm, F = 300 × 0,05² = 0,75 N, não 3 N.",
-    "E": "Não confere: com r = 1 cm, F = 300 × 0,01² = 0,03 N, não 3 N."
+    "D": "Sai de achar 10 cm e ainda dividir por 2, como se fosse o diâmetro. Na área π × r², o r já é o raio. Com r = 5 cm, a força seria 0,75 N, não 3 N.",
+    "E": "Sai de esquecer a raiz: r² = 0,01 não é r = 0,01 m = 1 cm. A raiz de 0,01 é 0,1, então r = 0,1 m = 10 cm."
    },
-   "armadilha": "Misturar cm e g/cm³ com N e m/s²: sem passar tudo para o SI, o raio sai errado por potências de dez.",
+   "armadilha": "Parar em r² = 0,01 e ler como r = 0,01 m = 1 cm leva à alternativa E. Falta a raiz: r = 0,1 m = 10 cm.",
    "alerta": "",
    "essencial": {
     "pede": "O raio da base de um cilindro cheio cujo líquido faz 3 N no fundo.",
@@ -392,24 +386,20 @@
   ],
   "quadro": [
    {
-    "linha": "μ = 300 kg/m³ | h = 0,1/π m",
-    "nota": "SI"
+    "linha": "F = μ × g × h × π × r²",
+    "nota": "pressão × área do fundo"
    },
    {
-    "linha": "F = 300 × 10 × (0,1/π) × π × r²",
-    "nota": "pressão × área"
+    "linha": "3 = 300 × r²",
+    "nota": "o π cancela"
    },
    {
-    "linha": "F = 300 × r²",
-    "nota": "π cancelado"
-   },
-   {
-    "linha": "3 = 300 × r² → r² = 0,01",
-    "nota": "isola r²"
+    "linha": "r² = 3/300 = 0,01",
+    "nota": "300 passa dividindo"
    },
    {
     "linha": "r = 0,1 m = 10 cm",
-    "nota": "raio"
+    "nota": "raiz quadrada"
    }
   ],
   "visual": null,
@@ -430,7 +420,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "fis-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8cc3ebe9": {
   "n": "31",

@@ -665,38 +665,32 @@
    "passos": [
     {
      "faz": "Escreva a pressão nos dois pontos",
-     "conta": "p1 = p atm + d × g × h1 | p2 = p atm + d × g × h2",
-     "porque": "A pressão total é a da atmosfera mais a da coluna acima do ponto.",
+     "conta": "p1 = p_atm + d × g × h1 | p2 = p_atm + d × g × h2",
+     "porque": "O tanque é aberto: a pressão total é a da atmosfera (p_atm) mais a da coluna de líquido acima do ponto, que é densidade (d) vezes gravidade (g) vezes profundidade (h).",
      "tipo": "localizar"
     },
     {
-     "faz": "Subtraia as duas",
-     "conta": "p1 − p2 = d × g × (h1 − h2)",
-     "porque": "A pressão atmosférica cancela na subtração.",
+     "faz": "Subtraia uma da outra",
+     "conta": "p1 − p2 = d × g × h1 − d × g × h2 → p1 − p2 = d × g × (h1 − h2)",
+     "porque": "O enunciado não dá p_atm; como ela é igual nos dois pontos, some na subtração. Depois, d × g fica em evidência.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole g",
      "conta": "g = (p1 − p2)/[(h1 − h2) × d]",
-     "porque": "Divida os dois lados por d × (h1 − h2).",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "g = (p1 − p2)/[(h1 − h2)d]",
-     "porque": "É a alternativa E.",
+     "porque": "O g está multiplicado por d e por (h1 − h2), então os dois passam dividindo. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — g = (p1 − p2)/[(h1 − h2)d].",
    "checagem": "Confira pela unidade: Pa dividido por (m × kg/m³) dá (kg/(m × s²))/(kg/m²) = m/s², unidade de aceleração. Confira também o sinal: o ponto mais fundo tem pressão maior, então p1 − p2 e h1 − h2 têm o mesmo sinal, e g sai positivo.",
    "erradas": {
-    "A": "Não confere pela unidade: pressão vezes densidade dá Pa × kg/m³, que não é m/s²; falta dividir pela diferença de profundidade.",
-    "B": "Não confere pela unidade: (p2 − p1)/d dá Pa/(kg/m³) = m²/s², não m/s²; falta dividir por (h2 − h1).",
-    "C": "Não confere pela unidade: profundidade vezes densidade dá kg/m², não m/s²; a pressão nem aparece.",
-    "D": "Não confere: subtrai densidade de profundidade (h1 − d), grandezas de unidades diferentes que não se somam nem se subtraem."
+    "A": "Quem marca A multiplica por d em vez de dividir e esquece as profundidades. Em p1 − p2 = d × g × (h1 − h2), o d multiplica g, então passa dividindo, junto com (h1 − h2).",
+    "B": "Quem marca B divide a diferença de pressão só pela densidade: isso dá g × (h2 − h1), não g. Falta dividir também pela diferença de profundidade.",
+    "C": "Quem marca C usa o que multiplica g como se fosse o próprio g. (h1 − h2) × d é o que divide a diferença de pressão; as pressões nem aparecem nessa alternativa.",
+    "D": "Não confere: (h1 − d)/(p2 × d) subtrai densidade de profundidade, grandezas de unidades diferentes, que não se subtraem. O engano é misturar as letras: só se subtrai pressão de pressão e profundidade de profundidade."
    },
-   "armadilha": "Achar que a pressão atmosférica, que o enunciado não dá, impede a conta: ela cancela na diferença.",
+   "armadilha": "Dividir a diferença de pressão só por d leva à alternativa B: falta dividir também pela diferença de profundidade, (h1 − h2).",
    "alerta": "",
    "essencial": {
     "pede": "A expressão de g a partir das pressões e profundidades de dois pontos.",
@@ -712,19 +706,19 @@
   ],
   "quadro": [
    {
-    "linha": "p1 = p atm + d × g × h1",
+    "linha": "p1 = p_atm + d × g × h1",
     "nota": "ponto 1"
    },
    {
-    "linha": "p2 = p atm + d × g × h2",
+    "linha": "p2 = p_atm + d × g × h2",
     "nota": "ponto 2"
    },
    {
     "linha": "p1 − p2 = d × g × (h1 − h2)",
-    "nota": "p atm cancela"
+    "nota": "p_atm some"
    },
    {
-    "linha": "g = (p1 − p2)/[(h1 − h2)d]",
+    "linha": "g = (p1 − p2)/[(h1 − h2) × d]",
     "nota": "isola g"
    }
   ],
@@ -740,6 +734,7 @@
    "lote": "fis-0056"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
