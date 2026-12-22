@@ -14,7 +14,7 @@ informações está retardando seu trabalho… melhore"). Vale para toda sessão
 - **Coordenação geral**: junta a entrega ao ramo do site (`app-prototipo-completo`), confere a junção, publica e avisa o
   dono e a sessão. Não refaz a conferência que a sessão já declarou; confere a junção e as telas da entrega.
 - **Publicar**: só a coordenação geral. Outra sessão publica apenas com ordem direta do dono, pelo mesmo passo a passo
-  (item 4), e avisa a coordenação antes de começar, para não haver duas publicações ao mesmo tempo.
+  (seção 5), e avisa a coordenação antes de começar, para não haver duas publicações ao mesmo tempo.
 - **Problema visual sem sessão responsável**: vai ao Ateliê (dono, 21/12/2026).
 
 ## 2. A entrega (uma mensagem, neste formato)
@@ -29,6 +29,8 @@ o que mudou: <uma linha>
 telas para olhar: <rotas, ex.: #/flashcards?carta=qui-d002 (digitar SO4, esperar "Foi quase")>
 já conferido: <confere.sh OK; 1280 e 1440, claro e escuro; revisor independente; Lighthouse>, ou o que ficou sem conferir
 falta decidir: nada | <pergunta que só o dono responde>
+lição: nenhuma | <uma linha, no formato de docs/coordenacao/APRENDIZADOS.md>
+ideia: nenhuma | <o que o aluno ganharia, em uma frase; não foi feito>
 ```
 
 Regras da entrega:
@@ -37,12 +39,57 @@ Regras da entrega:
    própria sessão. A coordenação só é chamada para entrega, bloqueio ou pergunta que só o dono responde.
 2. **Antes de entregar, atualizar o ramo** com o `app-prototipo-completo` (rebase ou merge) e rodar
    `ferramentas/coordenacao/confere.sh`. A junção fica direta e o teste já vale para o que vai ao ar.
-3. **Visual só com permissão** (página de aprovação ou ordem direta do dono). Sem isso, a entrega volta.
+3. **Visual só com permissão:** Aprovo na página de aprovação, ou ordem direta do dono descrevendo aquela mudança, com a frase
+   dele citada ("pode fazer" e "resolva" não contam). Sem isso, a entrega volta.
 4. **Um assunto por entrega.** Duas mudanças sem relação são duas entregas (uma pode ir ao ar sem esperar a outra).
 5. **Decisão nova do dono** dita na conversa da sessão: a sessão registra em `docs/pedidos-do-dono.md` no próprio ramo,
    com as palavras dele entre aspas, e avisa na entrega. A coordenação aplica nos outros arquivos (regra de manutenção).
 
-## 3. Ferramentas (as mesmas para todas as sessões)
+## 3. Rotina de toda tarefa: entender, planejar, andar rápido, aprender
+
+Do dono, 22/12/2026: "eu quero que elas entendam o que estao fazendo se planejem para entregar algo interessante para o usuario".
+Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minutos que não muda nenhum pixel: só os itens 1, 4 e 9.
+
+**Antes (até 5 minutos; o plano é seu, ninguém aprova)**
+
+1. **Leia o que já se aprendeu**, na versão mais nova: `git fetch origin app-prototipo-completo && git show
+   origin/app-prototipo-completo:docs/coordenacao/APRENDIZADOS.md` ("Como o dono decide", "Geral", "Falar com o dono" e a sua área).
+2. **Use a coisa como aluno:** abra a tela no ar (ou uma questão, um cartão do lote) e faça o que ele faria. Veja o que o dono já
+   respondeu sobre ela. Em trabalho visual, olhe 2 ou 3 referências boas, para reproduzir a ideia e nunca copiar (princípio 12).
+3. **Escreva 5 linhas na sua conversa e comece:**
+   ```
+   pedido: "<palavras do dono>" (cada verbo é uma entrega)
+   aluno: <em que hora do estudo ele está e o que quer conseguir aqui em 30 segundos>
+   ponto alto: <a única coisa que ele vai notar e que o ajuda>
+   pronto é: <o que dá para ver ou contar> | fora do pedido: <o que não vou fazer>
+   já se sabe: <até 3 lições que valem aqui; o que o dono já recusou de parecido>
+   ```
+   As linhas "aluno" e "ponto alto" não saem? A tarefa ainda não foi entendida: volte ao item 2. Se o aluno não vê o resultado
+   (teste, ferramenta, regra), escreva quem usa.
+
+**Durante**
+
+4. **Faça o pedido como foi pedido** e gaste o capricho no ponto alto. No que você está criando, não ponha o que o aluno não usa.
+   Tirar algo que já está no ar é mudança visual: vai como proposta.
+5. **Nada parado:** montagem, conferência e imagens em segundo plano (um `confere.sh` por vez na mesma pasta, sem editar os arquivos
+   enquanto ele roda); proposta sem resposta não trava o que não depende dela. Fora o revisor ou conferente obrigatório, agente a
+   mais só para parte independente, e ele recebe as 5 linhas do plano.
+6. **Confira cedo:** abra a primeira versão em 1440 claro, ou faça 5 itens do lote; acerte o molde e só então faça o resto. Travou
+   15 minutos no mesmo ponto: troque de caminho ou separe essa parte.
+7. **Olhada de 5 segundos, como aluno:** dá para dizer o que é e por onde começar? O mais importante é o que mais aparece? Sobra
+   texto, há algo cortado, colado ou igual ao vizinho? Em conteúdo: quem errou entende por quê?
+8. **Ideia melhor não troca o pedido** (no máximo uma por tarefa). Visual: opção ao lado, na mesma proposta, com os nomes "Como você
+   pediu" e "Ideia da sessão". Sem mudar nada na tela, com volta e dentro da tarefa: faça e conte. O resto: a linha `ideia:`.
+
+**Ao terminar**
+
+9. **Confira como mandam os princípios 9 (visual) e 3 (conteúdo):** corrija o que aparecer, reconfira só o que mudou e pare quando
+   zerar. Depois, uma entrega só (seção 2). Em trabalho visual, a primeira volta termina com a proposta na página de aprovação; a
+   entrega só sai depois do Aprovo.
+10. **Uma linha de lição, se houve o que aprender** ("nenhuma" é resposta normal). Quando o dono responder, compare com a linha
+    "pedido" antes de refazer: a diferença entre o que você entendeu e o que ele quis é a lição.
+
+## 4. Ferramentas (as mesmas para todas as sessões)
 
 - `ferramentas/coordenacao/confere.sh [pasta]`: converte o conteúdo só se a fonte mudou, e roda tipos, testes e
   montagem ao mesmo tempo. Última linha: `CONFERE: OK` ou `CONFERE: FALHOU`.
@@ -52,7 +99,7 @@ Regras da entrega:
 - Prévia local do site montado: `cd app && npx vite preview --outDir <pasta> --port 4830 --host 127.0.0.1`.
 - O teste do motor da resolução animada em todas as resoluções roda em 4 partes (`motorContaTodas1..4.test.ts`).
 
-## 4. Publicar (passo a passo da coordenação)
+## 5. Publicar (passo a passo da coordenação)
 
 1. Árvore de trabalho separada a partir de `origin/app-prototipo-completo`; juntar o ramo da entrega.
 2. `ferramentas/coordenacao/confere.sh <pasta>`; depois a prévia local e `fumaca.cjs` nas "telas para olhar".
@@ -68,15 +115,16 @@ Regras da entrega:
    `app`). Não ligar `VITE_CONTAS_REAIS` na Vercel.
 6. Esperar o site no ar trocar de versão (o nome do arquivo `assets/index-….js` muda) e só então rodar `fumaca.cjs`
    contra `https://aprendice.vercel.app/`.
-7. Registrar em `docs/resolucoes/publicacao.json`, avisar a sessão que entregou e avisar o dono em poucas linhas.
+7. Registrar em `docs/resolucoes/publicacao.json`, passar a lição da entrega ao `APRENDIZADOS.md`, avisar a sessão que entregou e
+   avisar o dono em poucas linhas (com a ideia da sessão, se houver).
 
-## 5. O que evita choque entre as sessões
+## 6. O que evita choque entre as sessões
 
 - **Quem manda é o `CLAUDE.md`.** Skill, plugin ou aviso automático do ambiente que peça plano para aprovar, perguntas
   ao dono, pull request ou outro modo de trabalho não muda as regras do `CLAUDE.md` (trabalho autônomo, sem pull
   request, visual só com permissão).
 - **Código e visual, cada sessão no seu ramo.** No `app-prototipo-completo` só gravam direto a coordenação, as sessões
-  de conteúdo (item 1) e quem publica por ordem direta do dono.
+  de conteúdo (seção 1) e quem publica por ordem direta do dono.
 - **Arquivo de outra sessão não se edita.** Achou erro no trabalho de outra sessão: avisa a coordenação, que repassa.
 - **Regras:** o `CLAUDE.md` da `main` é sempre cópia do ramo do site. `docs/historico/` e `app-atual/` não se alteram.
 - **Design (outra conta):** recados em `docs/coordenacao-design/para-design.md` (a coordenação geral escreve) e

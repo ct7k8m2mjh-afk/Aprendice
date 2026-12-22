@@ -26,6 +26,8 @@ A revisão em slides (`docs/revisao/<matéria>/<TEMA>.json`) nunca abre com expl
 - Saída da revisão: só o **sistema** tira um item, depois de 3 acertos em sessões diferentes, sendo pelo menos 1 em questão diferente da original (successive relearning: Rawson 2013; quando o aluno decide sozinho, o ganho some — Karpicke 2009).
 
 ### 3. A certeza vale tanto quanto a resposta
+> **Substituído (dono, 02/12/2026, página de aprovação, `pr8`: "tira esses niveis de certeza."):** a escolha de certeza saiu das telas de questão. O texto abaixo fica como registro do método; hoje a fila usa só acerto, erro e uso da dica (`app/src/logica/revisao.ts`).
+
 O site já pergunta "certeza / acho / chute". Agora isso decide a fila:
 - **errou com certeza** → prioridade máxima, volta amanhã e de novo em poucos dias (hipercorreção: Butterfield & Metcalfe 2001; esses erros voltam se não forem revistos: Butler 2011);
 - **acertou no chute** → conta como não sabido;
