@@ -159,6 +159,10 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   quebra de linha sobrando em "com / temperaturas".
 - **Gabarito com ressalva** P193cf99a (PUC Minas 2026, F08.8; oficial B): os 30% do enunciado passam do limite de Carnot
   entre 110 °C e 20 °C (23,5%); a letra não muda.
+- **Transcrição** P9312c3cf (Fatec 2020, F09.1): a alternativa E traz grudados o texto de apoio e o "37"; Pb806c4e7 (UECE
+  2024, F09.1): a alternativa D traz grudada a nota "H é a distância...".
+- **Gabarito com ressalva** P2df8bfb5 (UEA SIS 2027, F09.1; oficial D): a prova não diz de que lado se olha o fundo da câmara
+  (por trás dá D, por dentro daria C). Dito no 1º passo.
 - **Gabarito com ressalva** P4e91097e (ITA 2020 q15, F08.8; oficial E): dois professores às cegas marcaram C, tratando M1 como
   máquina real (T < 225 K, I correta). A E se sustenta porque os dados só garantem T ≤ 225 K e o enunciado não diz que a
   máquina é real nem ideal. Letra mantida; a resolução tem de mostrar as duas leituras. O dono pode decidir diferente.
