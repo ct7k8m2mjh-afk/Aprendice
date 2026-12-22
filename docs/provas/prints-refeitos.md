@@ -1002,8 +1002,8 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-22 | ufu-2024 | 86 | Pe2f11039 | 1000x443 | 1000x464 | pé: a última linha estava cortada, completada pelo PDF |
 | 2026-12-22 | ufu-2025 | 19 | Pe0573ef8 | 1000x724 | 1000x735 | pé: a última linha estava cortada, completada pelo PDF |
 | 2026-12-22 | unemat-2022-2 | 10 | Pe7806670 | 579x1027 | 579x845 | encolhido o branco enorme da virada de página |
-| 2026-12-22 | unemat-2022-2 | 26 | P12561f55 | 579x1494 | 579x1256 | encolhido o branco enorme da virada de página |
-| 2026-12-22 | unemat-2022-2 | 27 | P71a2c99e | 587x1497 | 587x892 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | unemat-2022-2 | 26 | P12561f55 | 579x1494 | 579x1309 | encolhido o branco enorme da virada de página |
+| 2026-12-22 | unemat-2022-2 | 27 | P71a2c99e | 587x1497 | 587x913 | encolhido o branco enorme da virada de página |
 | 2026-12-22 | unemat-2023 | 4 | P965bae21 | 587x2642 | 587x2194 | encolhido o branco enorme da virada de página |
 | 2026-12-22 | unemat-2024-1 | 26 | Pdaf43568 | 579x1164 | 554x1655 | refeito do PDF, com o texto de apoio: página 12 |
 | 2026-12-22 | unemat-2024-1 | 27 | Pe5c2001b | 587x1026 | 554x1560 | refeito do PDF, com o texto de apoio: página 12, 13 |
