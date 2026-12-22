@@ -25,6 +25,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F02.2 | 48 | 155 | 152 | 44 | 15 de 48 (1ª); 2ª: letras certas em todas, 28 de 33 só com a resolução; P38572747 leigo-limite (teste de alternativas) | P38572747 e Pd7d43de1 (conferem com o preliminar); Pea759879 confirmado com ressalva |
 | F02.3 | 43 | 245 | 238 | 42 | 2 de 43 (1ª); 2ª: letras certas em todas, 25 de 41 só com a resolução; o resto teve 3ª correção ou é lei geral (leigo-limite) | 0 suspeito |
 | F02.4 | 23 | 246 | 240 | 23 | 3 de 23 (1ª); 2ª: letras certas em todas, 15 de 20 só com a resolução; o resto já está explicado no passo (leigo-limite) | Ped0dc1fd e Ped1f3d2d com ressalva (letra oficial mantida) |
+| F02.5 | 46 | 525 | 496 | 46 | 4 de 46 (1ª); 2ª: letras certas em todas, 11 de 42 só com a resolução; o resto pede a demonstração de lei geral (Torricelli, seno e cosseno), leigo-limite | Pcfc0006a (avaliar anulação); P73d3c393 (preliminar confirmado) |
 
 ## Para a coordenação
 
@@ -95,8 +96,19 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - F02.1 (P1c86b29f, Pee71c40f, Pd1c1df71, P091885ce; 390 e 1280 px, claro e escuro): sem erro de console, rolagem
   lateral, corte ou animação travada. Só baixa: a unidade aparece duas vezes (na conta e como rótulo ao lado), o caso
   (c) do motor que a SR-1 já levou à coordenação.
+- F02.2–F02.3 (Pbf755804, Pb8e04e8b, P9b349357, Pbef97dca, P5a38d1cc, P49a919f9; 1440 claro e 1280 escuro): sem erro de
+  console, rolagem lateral, corte ou animação travada. Só baixas, de código: seta pendurada no fim da linha quando a conta
+  quebra (Pbf755804, passo 4); o X do cabeçalho desce quando há o aviso "Gabarito do Aprendice" (P9b349357, Pbef97dca);
+  fração encostada no título do passo (P9b349357, passo 4); fração larga no texto do porquê vai sozinha para outra linha
+  (P5a38d1cc, passo 2); a palavra "se" sai na letra à mão no meio de texto comum (P5a38d1cc, passo 1).
 
 ## Ferramenta
+- Aluno leigo (22/12), de F03.1 em diante: a demonstração de lei geral (Torricelli, 2ª lei, seno e cosseno) deixa de contar
+  como falta quando a resolução escreve a fórmula em letras e diz o que é cada letra e por que se usa. Até F02.7 essas
+  faltas foram registradas como "leigo-limite".
+- `sr.py aplica` com `SEM_MARCA=1` (22/12): correção em massa não marca a questão como super revisada.
+- 22/12: 601 explicações de alternativas erradas começavam repetindo a letra que a tela já mostra ("B sai de..."); a letra
+  saiu ("Sai de...").
 - `sr.py leigo` (03/12): as letras também vazavam em listas antes de ":" ("A e B: … | C: … | E: …"); corrigido junto
   com as correções da SR-5 e SR-6. Refeitos os leigos das questões que tinham letra à vista: P3cf125ad (passou) e
   Pea99d824.
@@ -106,5 +118,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F02.5 (correção em andamento) e F02.6 (professor e leigo em andamento).
+## CONTINUAR DE: F02.6 (conferência final), F02.7 (corretor) e F03.1 (professor).
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
