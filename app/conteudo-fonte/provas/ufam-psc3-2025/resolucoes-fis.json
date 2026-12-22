@@ -151,39 +151,39 @@
    "pista": "Não tente achar o comprimento e a temperatura separados: procure o produto L₀ · Δθ.",
    "passos": [
     {
-     "faz": "Isole L₀ · Δθ na dilatação",
-     "conta": "ΔL = L₀ · α · Δθ → L₀ · Δθ = ΔL/α → L₀ · Δθ = 4,0/(23 × 10⁻⁶) mm·°C",
-     "porque": "Os dois valores que faltam aparecem só multiplicados, e é esse produto que o calor usa.",
+     "faz": "Escreva o calor da barra",
+     "conta": "Q = m × c × Δθ | m = λ × L₀ | Q = λ × L₀ × c × Δθ",
+     "porque": "A barra só esquenta (calor sensível): massa m vezes c, o calor para 1 g subir 1 °C, vezes a variação de temperatura Δθ. A massa é a densidade linear λ (gramas em cada milímetro) vezes o comprimento inicial L₀.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Use a dilatação para achar o que falta",
+     "conta": "ΔL = L₀ × α × Δθ → L₀ × Δθ = ΔL/α",
+     "porque": "A prova não dá L₀ nem Δθ, mas dá ΔL. Ao esquentar, a barra cresce: ΔL é L₀ vezes α (quanto cada milímetro cresce por grau) vezes Δθ. O α passa dividindo, e sobra o produto que o calor pede.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva o calor com a densidade linear",
-     "conta": "Q = m · c · Δθ → Q = λ · L₀ · c · Δθ → Q = λ · c · (L₀ · Δθ)",
-     "porque": "A massa da barra é a massa por milímetro vezes o número de milímetros.",
+     "faz": "Junte as duas fórmulas",
+     "conta": "Q = (λ × c × ΔL)/α",
+     "porque": "No lugar de L₀ × Δθ entra ΔL/α. Agora só há valores do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "Q = 2,3 × 10⁻² · 0,22 · 4,0/(23 × 10⁻⁶) → Q = 2,3 × 10⁻² · 0,22 · 1,739 × 10⁵ → Q = 880 cal",
-     "porque": "Com λ em g/mm e ΔL em mm, o milímetro cancela e sobra g·°C, que vezes c em cal/g·°C dá caloria.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Q = 880 cal",
-     "porque": "É o valor da alternativa D.",
+     "conta": "λ/α = (2,3 × 10⁻²)/(23 × 10⁻⁶) = 1000 | Q = 1000 × 0,22 × 4,0 = 880 cal",
+     "porque": "λ = 2,3 × 10⁻² g/mm, α = 23 × 10⁻⁶ por °C, c = 0,22 e ΔL = 4,0 mm. Os milímetros se cancelam. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 880 cal.",
    "checagem": "Simplifique antes de multiplicar: 2,3 × 10⁻²/(23 × 10⁻⁶) = 1000, então Q = 1000 × 0,22 × 4 = 880 cal, o mesmo valor.",
    "erradas": {
-    "A": "Não confere: 440 cal é a metade de 880; nenhuma das grandezas λ, c, ΔL ou α entra pela metade na conta.",
-    "B": "Sai de passar ΔL para 0,4 cm e manter λ em g/mm: 2,3 × 10⁻² · 0,22 · 0,4/(23 × 10⁻⁶) = 88 cal. As unidades de λ e ΔL precisam ser as mesmas.",
-    "C": "Não confere: 220 cal é um quarto de 880; substituir os dados dados não gera esse fator.",
-    "E": "Não confere: 1320 cal é 1,5 × 880; nenhum dado da questão traz esse fator."
+    "A": "Não confere: 440 cal pediria uma dilatação de 2,0 mm, pois 1000 × 0,22 × 2,0 = 440. O enunciado dá 4,0 mm.",
+    "B": "Sai de passar ΔL para 0,4 cm e manter λ em g/mm: (2,3 × 10⁻² × 0,22 × 0,4)/(23 × 10⁻⁶) = 88 cal. λ e ΔL precisam usar a mesma unidade de comprimento.",
+    "C": "Sai de esquecer a variação de comprimento: 1000 × 0,22 = 220 cal. Falta multiplicar pelos 4,0 mm: 220 × 4,0 = 880 cal.",
+    "E": "Não confere: 1320 cal pediria uma dilatação de 6,0 mm, pois 1000 × 0,22 × 6,0 = 1320. O enunciado dá 4,0 mm."
    },
-   "armadilha": "Procurar o comprimento e a temperatura separados; o enunciado só permite achar o produto L₀ · Δθ.",
+   "armadilha": "Esquecer de multiplicar pelos 4,0 mm da dilatação: 1000 × 0,22 = 220 cal, a alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "O calor absorvido por uma barra de alumínio que dilatou 4,0 mm.",
@@ -199,20 +199,36 @@
   ],
   "quadro": [
    {
-    "linha": "ΔL = L₀ · α · Δθ → L₀ · Δθ = ΔL/α",
-    "nota": "isola o produto"
+    "linha": "Q = m × c × Δθ",
+    "nota": "calor que muda a temperatura"
    },
    {
-    "linha": "Q = λ · L₀ · c · Δθ = λ · c · ΔL/α",
-    "nota": "m = λ · L₀"
+    "linha": "m = λ × L₀",
+    "nota": "massa pela densidade linear"
    },
    {
-    "linha": "Q = 2,3 × 10⁻² · 0,22 · 4/(23 × 10⁻⁶)",
-    "nota": "substitui"
+    "linha": "Q = λ × L₀ × c × Δθ",
+    "nota": "troca m por λ × L₀"
    },
    {
-    "linha": "Q = 1000 · 0,22 · 4 = 880 cal",
-    "nota": "λ/α = 1000"
+    "linha": "ΔL = L₀ × α × Δθ",
+    "nota": "dilatação linear"
+   },
+   {
+    "linha": "L₀ × Δθ = ΔL/α",
+    "nota": "o produto que falta"
+   },
+   {
+    "linha": "Q = (λ × c × ΔL)/α",
+    "nota": "L₀ × Δθ virou ΔL/α"
+   },
+   {
+    "linha": "λ/α = (2,3 × 10⁻²)/(23 × 10⁻⁶) = 1000",
+    "nota": "divide primeiro λ por α"
+   },
+   {
+    "linha": "Q = 1000 × 0,22 × 4,0 = 880 cal",
+    "nota": "calor em calorias"
    }
   ],
   "visual": null,
@@ -225,7 +241,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc7370d4b": {
   "n": "43",

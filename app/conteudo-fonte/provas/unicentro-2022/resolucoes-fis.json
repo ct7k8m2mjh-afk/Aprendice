@@ -435,44 +435,44 @@
    "passos": [
     {
      "faz": "Ache a massa de água",
-     "conta": "m = ρ · V → m = 1 kg/L · 600 L → m = 600 kg = 600 000 g",
-     "porque": "O calor específico está em cal/g·°C, então a massa precisa estar em gramas.",
+     "conta": "m = ρ × V → m = 1 × 600 = 600 kg | m = 600 × 1000 = 600 000 g",
+     "porque": "A massa m é a densidade ρ (1 kg em cada litro) vezes o volume V. O calor específico está em cal/g·°C, então passe para gramas: 1 kg tem 1000 g.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o calor em calorias",
-     "conta": "Q = m · c · Δθ → Q = 600 000 · 1 · (38 − 28) → Q = 6 000 000 cal",
-     "porque": "É o calor que o sistema auxiliar precisa dar à água do boiler.",
+     "conta": "Q = m × c × ΔT → Q = 600 000 × 1 × (38 − 28) = 6 × 10⁶ cal",
+     "porque": "A água só esquenta (calor sensível): massa m vezes c, o calor para 1 g subir 1 °C (1 cal, do enunciado), vezes a variação de temperatura ΔT.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta para joules",
-     "conta": "6 × 10⁶ cal · 4,2 J/cal → 2,52 × 10⁷ J",
-     "porque": "A potência do chuveiro está em watt, que é joule por segundo.",
+     "faz": "Passe para joules",
+     "conta": "Q = 6 × 10⁶ × 4,2 = 2,52 × 10⁷ J",
+     "porque": "A potência do chuveiro está em watts, e 1 W é 1 joule por segundo. O enunciado dá 1 cal ≈ 4,2 J.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida pela potência",
-     "conta": "Δt = E/P → Δt = 2,52 × 10⁷/4600 → Δt ≈ 5478 s",
-     "porque": "Energia dividida por potência dá o tempo, em segundos.",
+     "faz": "Calcule o tempo",
+     "conta": "P = Q/t → t = Q/P = (2,52 × 10⁷)/4600 ≈ 5478 s",
+     "porque": "Potência P é energia Q por segundo. Isolando o tempo t, divide-se a energia pela potência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe para horas e minutos",
-     "conta": "5478 s/60 ≈ 91,3 min → 1 h e 31 min ≈ 1 h 30 min",
-     "porque": "Das alternativas, a mais próxima de 91 minutos é 1 hora e 30 minutos.",
+     "faz": "Passe para minutos",
+     "conta": "t = 5478/60 ≈ 91 min | 91 min = 60 min + 31 min",
+     "porque": "Uma hora tem 60 min: são 1 hora e 31 minutos. O mais próximo é 1 hora e 30 minutos, a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — cerca de 1 hora e 30 minutos.",
    "checagem": "No sentido inverso: em 90 min o chuveiro dissipa 4600 × 5400 = 2,48 × 10⁷ J, praticamente os 2,52 × 10⁷ J do boiler; os vizinhos 70 e 110 min ficam cerca de 20 min longe.",
    "erradas": {
-    "A": "Não confere: 70 min de chuveiro dão 4600 × 4200 s ≈ 1,93 × 10⁷ J, bem abaixo dos 2,52 × 10⁷ J necessários.",
-    "C": "Não confere: 110 min dão 4600 × 6600 s ≈ 3,04 × 10⁷ J, acima dos 2,52 × 10⁷ J necessários.",
+    "A": "Não confere: em 70 min (4200 s) o chuveiro gasta 4600 × 4200 ≈ 1,93 × 10⁷ J, menos que os 2,52 × 10⁷ J da água. E esquecer de passar para joules daria menos ainda, cerca de 22 min.",
+    "C": "Vem de ler 1,52 hora (5478/3600) como 1 hora e 52 minutos. A parte decimal é fração de hora: 0,52 × 60 ≈ 31 min. O tempo é 1 hora e 31 minutos.",
     "D": "Não confere: 130 min dão 4600 × 7800 s ≈ 3,59 × 10⁷ J, cerca de 1,4 vez a energia necessária.",
     "E": "Não confere: 150 min dão 4600 × 9000 s ≈ 4,14 × 10⁷ J, mais de 1,6 vez a energia necessária."
    },
-   "armadilha": "Dividir as calorias direto pelos watts; sem a conversão 1 cal ≈ 4,2 J o tempo sai cerca de 4 vezes menor.",
+   "armadilha": "Dividir os 5478 s por 3600 e ler 1,52 h como 1 hora e 52 minutos: leva à C (1 h 50 min). O 0,52 é fração de hora: 0,52 × 60 ≈ 31 min.",
    "alerta": "",
    "essencial": {
     "pede": "Quanto tempo um chuveiro de 4600 W leva para dissipar a energia que aquece 600 L de água de 28 °C para 38 °C.",
@@ -488,20 +488,44 @@
   ],
   "quadro": [
    {
-    "linha": "m = 600 L · 1 kg/L = 600 000 g",
-    "nota": "massa em gramas"
+    "linha": "m = ρ × V",
+    "nota": "densidade vezes volume"
    },
    {
-    "linha": "Q = 600 000 · 1 · 10 = 6 × 10⁶ cal",
-    "nota": "calor sensível"
+    "linha": "m = 1 × 600 = 600 kg",
+    "nota": "600 litros"
    },
    {
-    "linha": "6 × 10⁶ · 4,2 = 2,52 × 10⁷ J",
-    "nota": "cal → J"
+    "linha": "m = 600 × 1000 = 600 000 g",
+    "nota": "1 kg = 1000 g"
    },
    {
-    "linha": "Δt = 2,52 × 10⁷/4600 ≈ 5478 s ≈ 91 min",
-    "nota": "≈ 1 h 30 min"
+    "linha": "Q = m × c × ΔT",
+    "nota": "calor que muda a temperatura"
+   },
+   {
+    "linha": "Q = 600 000 × 1 × (38 − 28) = 6 × 10⁶ cal",
+    "nota": "calor em calorias"
+   },
+   {
+    "linha": "Q = 6 × 10⁶ × 4,2 = 2,52 × 10⁷ J",
+    "nota": "calor em joules"
+   },
+   {
+    "linha": "P = Q/t",
+    "nota": "energia por segundo"
+   },
+   {
+    "linha": "t = Q/P = (2,52 × 10⁷)/4600 ≈ 5478 s",
+    "nota": "tempo em segundos"
+   },
+   {
+    "linha": "t = 5478/60 ≈ 91 min",
+    "nota": "60 s em cada minuto"
+   },
+   {
+    "linha": "91 min = 60 min + 31 min",
+    "nota": "1 hora e 31 minutos"
    }
   ],
   "visual": null,
@@ -514,7 +538,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6616a801": {
   "n": "49",
