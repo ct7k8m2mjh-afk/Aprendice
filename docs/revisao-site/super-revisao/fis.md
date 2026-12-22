@@ -65,6 +65,10 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 
 ## Para a coordenação
 
+- **ORDEM DO DONO, 22/12/2026, todas as matérias:** "Pause TODAS AS SUPER REVISÕES, DE TODAS AS MATÉRIAS, FALA ISSO PRO SEU SUPERIOR".
+  A coordenadora original está arquivada; a ordem foi passada direto às sessões de Geografia (SR-6) e Inglês (SR-8). Não abrir nem
+  retomar super revisão de nenhuma matéria até o dono mandar.
+
 - **Gabarito com ressalva, avaliar** Peeafb65b (PUC Minas 2021/2 Medicina q40, F06.2; oficial B, 200 N): o enunciado põe o corpo a
   "2R a partir da superfície" (3R do centro, cerca de 89 N, sem alternativa); os 200 N só saem com 2R contado do centro. O texto ainda diz
   que g cai "inversamente à distância" e o gráfico cai com o quadrado. Dois professores apontaram o defeito; não achamos errata (pucminas.br
@@ -336,5 +340,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F09.3 (corretor), F09.4 (professor e leigo); rebuild, checa.py e tela de F08.6 em diante
+## CONTINUAR DE: PAUSADA por ordem do dono (22/12/2026). Só retomar quando ele mandar.
+Na retomada: F09.3 (patches e ajustes gravados; falta a 2ª rodada do leigo, 30 questões), F09.4 (patches prontos em `pausa-fis/`, NÃO
+aplicados; aplicar e passar ao professor novo), F09.5 (professor e leigo prontos em `pausa-fis/`; falta o corretor); depois rebuild,
+checa.py e tela de F08.6 em diante.
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
