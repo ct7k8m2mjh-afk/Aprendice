@@ -641,33 +641,39 @@
    "pista": "Calcule primeiro o calor que o recipiente recebe: ali estão todos os dados.",
    "passos": [
     {
-     "faz": "Calcule o calor do recipiente",
-     "conta": "Q = 0,42 × 900 × (70 − 20) = 0,42 × 900 × 50 = 18900 J",
-     "porque": "Alumínio de 420 g = 0,42 kg sobe 50 °C.",
+     "faz": "Escreva a regra da troca de calor",
+     "conta": "Q = m × c × ΔT | Q cedido = Q recebido",
+     "porque": "Só a temperatura muda. O calor Q é a massa m vezes o calor específico c (calor para 1 kg variar 1 °C) vezes a variação de temperatura ΔT. Nada se perde para fora: o que a água cede, o recipiente recebe.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o calor que o recipiente recebe",
+     "conta": "ΔT = 70 − 20 = 50 °C | Q = 0,42 × 900 × 50 = 18900 J",
+     "porque": "O alumínio vai de 20 °C a 70 °C. Como c está em J por kg, passe a massa para kg: 420/1000 = 0,42. O 900 é o 9,0 × 10² do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale ao calor cedido pela água",
-     "conta": "m × 4200 × (80 − 70) = 18900 → m × 42000 = 18900",
-     "porque": "A água esfria 10 °C.",
+     "faz": "Iguale ao calor que a água cede",
+     "conta": "ΔT = 80 − 70 = 10 °C | m × 4200 × 10 = 18900 → m × 42000 = 18900",
+     "porque": "A água cai de 80 °C para 70 °C. O 4200 é o 4,2 × 10³ do enunciado, e m é a massa procurada, em kg.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a massa",
-     "conta": "m = 18900/42000 = 0,45 kg = 450 g",
-     "porque": "É a alternativa B.",
+     "conta": "m = 18900/42000 = 0,45 kg | 0,45 × 1000 = 450 g",
+     "porque": "O 42000 multiplica m, então passa dividindo. As alternativas estão em gramas, e 1 kg tem 1000 g. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 450 g.",
    "checagem": "Substitua de volta: 0,45 × 4200 × 10 = 18900 J, igual ao que o alumínio recebeu.",
    "erradas": {
-    "A": "220 g não confere: 0,22 × 4200 × 10 = 9240 J, menos da metade dos 18900 J que o recipiente recebe.",
-    "C": "330 g não confere: 0,33 × 4200 × 10 = 13860 J, menos que os 18900 J do recipiente.",
-    "D": "520 g não confere: 0,52 × 4200 × 10 = 21840 J, mais que os 18900 J do recipiente.",
-    "E": "280 g não confere: 0,28 × 4200 × 10 = 11760 J, menos que os 18900 J do recipiente."
+    "A": "220 g não confere: a água cederia 0,22 × 4200 × 10 = 9240 J, e o recipiente recebe 18900 J. Usar 50 °C também para a água dá só 90 g, e empurra para a menor alternativa.",
+    "C": "330 g não confere: a água cederia 0,33 × 4200 × 10 = 13860 J, menos que os 18900 J. Água tem calor específico maior, mas aqui varia só 10 °C contra 50 °C do alumínio; por isso a massa passa de 420 g.",
+    "D": "520 g não confere: a água cederia 0,52 × 4200 × 10 = 21840 J, mais que os 18900 J. Chega perto quem faz o alumínio subir 80 − 20 = 60 °C: 22680/42000 = 0,54 kg.",
+    "E": "280 g não confere: a água cederia 0,28 × 4200 × 10 = 11760 J, menos que os 18900 J. Com tão pouca água, o equilíbrio ficaria abaixo de 70 °C."
    },
-   "armadilha": "Usar a mesma variação de temperatura para os dois: a água cai 10 °C, o alumínio sobe 50 °C.",
+   "armadilha": "Para o alumínio, usar 80 − 20 = 60 °C no lugar de 50 °C: a massa daria 0,54 kg, perto de 520 g (D). Ele para nos 70 °C do equilíbrio.",
    "alerta": "",
    "essencial": {
     "pede": "A massa de água a 80 °C que leva o recipiente de 420 g de alumínio a 70 °C.",
@@ -683,16 +689,40 @@
   ],
   "quadro": [
    {
-    "linha": "Q_Al = 0,42 × 900 × 50 = 18900 J",
+    "linha": "Q = m × c × ΔT",
+    "nota": "calor para mudar a temperatura"
+   },
+   {
+    "linha": "Q cedido = Q recebido",
+    "nota": "nada se perde"
+   },
+   {
+    "linha": "ΔT = 70 − 20 = 50 °C",
+    "nota": "alumínio esquenta"
+   },
+   {
+    "linha": "Q = 0,42 × 900 × 50 = 18900 J",
     "nota": "recipiente recebe"
+   },
+   {
+    "linha": "ΔT = 80 − 70 = 10 °C",
+    "nota": "água esfria"
    },
    {
     "linha": "m × 4200 × 10 = 18900",
     "nota": "água cede"
    },
    {
-    "linha": "m = 18900/42000 = 0,45 kg = 450 g",
-    "nota": "massa"
+    "linha": "m × 42000 = 18900",
+    "nota": "4200 × 10"
+   },
+   {
+    "linha": "m = 18900/42000 = 0,45 kg",
+    "nota": "massa de água"
+   },
+   {
+    "linha": "0,45 × 1000 = 450 g",
+    "nota": "de kg para g"
    }
   ],
   "visual": null,
@@ -705,7 +735,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd218d854": {
   "n": "67",

@@ -636,38 +636,32 @@
    "passos": [
     {
      "faz": "Calcule o calor para derreter o gelo",
-     "conta": "Q_fusão = m · L → Q_fusão = 10 · 80 → Q_fusão = 800 cal",
-     "porque": "O gelo já está a 0 °C: todo calor recebido vai para a mudança de fase.",
+     "conta": "Q = m × L → Q_gelo = 10 × 80 = 800 cal",
+     "porque": "O gelo já está a 0 °C: o calor que recebe só o derrete, sem esquentar. É a massa m vezes o calor latente L, o calor para derreter 1 g (80 cal, do enunciado).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o calor da água até 0 °C",
-     "conta": "Q_água = m · c · Δθ → Q_água = 10 · 1,0 · 80 → Q_água = 800 cal",
-     "porque": "Esse é o máximo que a água pode ceder sem ficar abaixo de 0 °C.",
+     "conta": "Q = m × c × ΔT → Q_água = 10 × 1,0 × (80 − 0) = 800 cal",
+     "porque": "A água só esfria: massa m vezes calor específico c (calor para 1 g variar 1 °C) vezes variação de temperatura ΔT. Até 0 °C é o máximo que ela cede sem começar a congelar.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare os dois calores",
-     "conta": "800 cal (cede a água) = 800 cal (pede o gelo)",
-     "porque": "O calor da água basta exatamente para derreter todo o gelo, e não sobra nada para aquecer a mistura.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua a temperatura final",
-     "conta": "20 g de água líquida a 0 °C → alternativa E",
-     "porque": "Com o gelo todo derretido e nenhum calor sobrando, o sistema fica em 0 °C.",
+     "faz": "Compare e conclua",
+     "conta": "sobra: 800 − 800 = 0 cal | T final = 0 °C",
+     "porque": "Num calorímetro perfeito nada se perde: o que a água cede, o gelo recebe. Esse calor derrete exatamente todo o gelo e não sobra nada para aquecer a mistura. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 0 °C.",
    "checagem": "Teste qualquer valor acima de 0 °C, por exemplo 20 °C: o gelo precisaria de 800 + 10 · 20 = 1000 cal, e a água cederia só 10 · 60 = 600 cal. Não fecha; só em 0 °C o calor cedido iguala o recebido.",
    "erradas": {
-    "A": "Não confere: a 80 °C a água não teria cedido calor nenhum, e o gelo precisa de 800 cal para derreter.",
-    "B": "Não confere: a 73 °C a água cederia só 10 · 7 = 70 cal, e o gelo precisaria de 800 + 10 · 73 = 1530 cal.",
+    "A": "80 °C não confere: é a temperatura inicial da água, como se o gelo não tirasse calor dela. O gelo precisa de 800 cal só para derreter.",
+    "B": "73 °C não confere: supõe que o gelo quase não esfria a água. Ela cederia só 10 × 7 = 70 cal, e o gelo pediria 800 + 10 × 73 = 1530 cal.",
     "C": "Sai de ignorar o calor de fusão e tirar a média: (10 · 0 + 10 · 80)/20 = 40 °C. Derreter o gelo consome os 800 cal da água.",
-    "D": "Não confere: a 20 °C o gelo precisaria de 800 + 200 = 1000 cal, e a água cederia só 10 · 60 = 600 cal."
+    "D": "Sai de derreter só metade do gelo (5 × 80 = 400 cal) e usar as outras 400 cal para aquecer os 20 g: 400/20 = 20 °C. O gelo inteiro pede 800 cal, e não sobra calor."
    },
-   "armadilha": "Tratar o gelo como água a 0 °C e tirar a média, esquecendo o calor gasto só para derreter.",
+   "armadilha": "Tratar o gelo como água a 0 °C e tirar a média das temperaturas: (0 + 80)/2 = 40 °C (C). Falta o calor gasto só para derreter.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura final de gelo a 0 °C misturado com água a 80 °C.",
@@ -683,20 +677,28 @@
   ],
   "quadro": [
    {
-    "linha": "Q_fusão = 10 · 80 = 800 cal",
-    "nota": "gelo a 0 °C só derrete"
+    "linha": "Q = m × L",
+    "nota": "calor da fusão"
    },
    {
-    "linha": "Q_água = 10 · 1,0 · (80 − 0) = 800 cal",
-    "nota": "água esfria até 0 °C"
+    "linha": "Q_gelo = 10 × 80 = 800 cal",
+    "nota": "gelo pede"
    },
    {
-    "linha": "800 = 800",
-    "nota": "o calor da água derrete todo o gelo"
+    "linha": "Q = m × c × ΔT",
+    "nota": "mudar a temperatura"
    },
    {
-    "linha": "T_final = 0 °C",
-    "nota": "não sobra calor para aquecer"
+    "linha": "Q_água = 10 × 1,0 × (80 − 0) = 800 cal",
+    "nota": "água cede"
+   },
+   {
+    "linha": "sobra: 800 − 800 = 0 cal",
+    "nota": "cedido menos pedido"
+   },
+   {
+    "linha": "T final = 0 °C",
+    "nota": "tudo líquido"
    }
   ],
   "visual": null,
@@ -709,7 +711,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc00d6225": {
   "n": "27",
