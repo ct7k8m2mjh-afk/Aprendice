@@ -194,7 +194,7 @@ export function Treino() {
               <div key={t}><b className="num">{x.ok} de {x.n}</b><span>{t}</span></div>
             ))}
           </div>
-          <p className="miolo">Erros e chutes voltam para a revisão: as questões, amanhã; os flashcards e as frases que você errou, ainda hoje.</p>
+          <p className="miolo">O que você errou volta para a revisão: as questões, amanhã; os flashcards e as frases, ainda hoje.</p>
           <div className="tm-regiao"><FiltroRegiaoChips compacto /></div>
           <div className="fc-acoes"><button className="btn sec" onClick={encerrar}>Voltar a {info.nome}</button><button className="btn" onClick={recomecar}>Novo treino</button></div>
         </div>
