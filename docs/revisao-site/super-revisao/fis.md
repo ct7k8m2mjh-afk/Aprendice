@@ -28,6 +28,9 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 
 ## Para a coordenação
 
+- **Gabarito com ressalva** P6b7b7c37 (UEL 2020 q50, F02.6; oficial C): vale se, na II, "aceleração linear" for a
+  tangencial (nula no MCU) e se a IV supuser velocidade linear fixa (a = v²/r). Um professor marcou C com certeza média;
+  o outro, sozinho, marcou E. A resolução mantém C e diz as duas leituras. Site da UEL bloqueado nesta sessão.
 - **Gabarito discutível — avaliar anulação** Pcfc0006a (PUC-Rio 2025, F02.5, canhão e bolinha; oficial E, 26 m/s): a menor
   velocidade que leva a bolinha à borda (5 m acima, a 24 m) é √(g × (H + √(H² + d²))) ≈ 17,2 m/s, que não está nas
   alternativas; com 19 m/s (C) ela já chega. 26 só vale se a borda for o ponto mais alto da trajetória, condição que o
