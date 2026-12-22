@@ -1472,32 +1472,38 @@
    "pista": "Escreva P × V^γ antes e depois para cada lado e divida uma equação pela outra.",
    "passos": [
     {
-     "faz": "Escreva as adiabáticas",
-     "conta": "L: P × (5V)^(3/2) = P′ × V_L^(3/2) | R: 8P × V^(3/2) = P′ × V_R^(3/2)",
-     "porque": "No fim, as duas porções têm a mesma pressão P′.",
+     "faz": "Escreva a lei da adiabática",
+     "conta": "P × V^γ = constante",
+     "porque": "P é a pressão e V, o volume do gás. Paredes e pistão adiabáticos não deixam passar calor. Sem troca de calor, a temperatura muda, e o que não varia é P × V^γ, e não P × V. O enunciado dá γ = 3/2.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Aplique a lei a cada lado",
+     "conta": "P × (5V)^(3/2) = P′ × V_L^(3/2) | 8P × V^(3/2) = P′ × V_R^(3/2)",
+     "porque": "Antes: P e 5V em L, 8P e V em R (enunciado). Depois: o pistão livre só para quando as pressões dos dois lados se igualam, por isso P′ é a mesma nas duas contas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida L por R",
-     "conta": "(V_L/V_R)^(3/2) = (5^(3/2) × P)/(8P) = 5^(3/2)/8",
-     "porque": "P′ e V cancelam.",
+     "faz": "Divida a conta de L pela de R",
+     "conta": "(V_L/V_R)^(3/2) = (P × (5V)^(3/2))/(8P × V^(3/2)) → (V_L/V_R)^(3/2) = 5^(3/2)/8",
+     "porque": "A pergunta é a razão V_L/V_R. Na divisão, P′, P e V^(3/2) se cancelam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Eleve a 2/3",
-     "conta": "V_L/V_R = 5/(∛8)² = 5/4",
-     "porque": "8^(2/3) = (∛8)² = 2² = 4.",
+     "faz": "Tire o expoente 3/2",
+     "conta": "V_L/V_R = 5/(∛8)² → V_L/V_R = 5/2² → V_L/V_R = 5/4",
+     "porque": "Elevar os dois lados a 2/3 desfaz o 3/2, porque (3/2) × (2/3) = 1. No 8, elevar a 2/3 é tirar a raiz cúbica (2) e depois elevar ao quadrado (4). Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 5/4.",
    "checagem": "Substitua de volta: com V_L/V_R = 5/4, (5/4)^(3/2) = 5^(3/2)/8, porque 4^(3/2) = 8. Fecha com a divisão das adiabáticas.",
    "erradas": {
-    "A": "Sai de responder o volume final de R (8V/3) em vez da razão V_L/V_R.",
-    "B": "Sai de dividir os produtos P × V iniciais (5PV/8PV), como se o processo fosse isotérmico; na adiabática vale P × V^γ.",
-    "C": "Sai de responder o volume final de L (10V/3) em vez da razão V_L/V_R."
+    "A": "8/3 sai de responder o volume final de R em vez da razão. O total é 5V + V = 6V; na razão 5 para 4, R fica com (4/9) × 6V = 8V/3.",
+    "B": "5/8 sai de usar P × V constante: P × 5V = P′ × V_L e 8P × V = P′ × V_R dão V_L/V_R = 5/8. Isso vale com temperatura constante; na adiabática vale P × V^γ.",
+    "C": "10/3 sai de responder o volume final de L em vez da razão. O total é 5V + V = 6V; na razão 5 para 4, L fica com (5/9) × 6V = 10V/3."
    },
-   "armadilha": "Usar P × V constante (isotérmica) em vez de P × V^γ: o processo é adiabático.",
+   "armadilha": "Usar P × V constante, que vale só quando a temperatura não muda, e marcar 5/8 (B). Aqui o processo é adiabático: o que não muda é P × V^γ.",
    "alerta": "",
    "essencial": {
     "pede": "A razão V_L/V_R no equilíbrio, com processos adiabáticos e γ = 3/2.",
@@ -1513,19 +1519,23 @@
   ],
   "quadro": [
    {
-    "linha": "P(5V)^(3/2) = P′ V_L^(3/2)",
+    "linha": "P × V^γ = constante",
+    "nota": "sem troca de calor"
+   },
+   {
+    "linha": "P × (5V)^(3/2) = P′ × V_L^(3/2)",
     "nota": "porção L"
    },
    {
-    "linha": "8P V^(3/2) = P′ V_R^(3/2)",
+    "linha": "8P × V^(3/2) = P′ × V_R^(3/2)",
     "nota": "porção R"
    },
    {
-    "linha": "(V_L/V_R)^(3/2) = 5^(3/2)/8",
-    "nota": "divide"
+    "linha": "(V_L/V_R)^(3/2) = (P × (5V)^(3/2))/(8P × V^(3/2)) → (V_L/V_R)^(3/2) = 5^(3/2)/8",
+    "nota": "P′, P e V se cancelam"
    },
    {
-    "linha": "V_L/V_R = 5/4",
+    "linha": "V_L/V_R = 5/(∛8)² → V_L/V_R = 5/2² → V_L/V_R = 5/4",
     "nota": "eleva a 2/3"
    }
   ],
@@ -1539,7 +1549,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0026"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3c0e6f9d": {
   "n": "85",

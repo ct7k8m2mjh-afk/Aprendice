@@ -57,6 +57,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F08.3 | 102 | 848 | 840 | 102 | 31 de 102 (1ª); 2ª: letras certas em todas, 57 de 71 só com a resolução; 7 das 14 restantes tiveram 3ª correção, as outras usam valor conhecido ou leitura da banca, dito no passo | todas conferem; P210886d9 com ressalva; Pca5f62a3 (B) conferida; P6d5868c2 e P55d984ca (preliminares, conferem) |
 | F08.4 | 47 | 392 | 389 | 47 | 7 de 47 (1ª); 2ª: 39 de 40 letras certas, 35 só com a resolução; 4 das 5 restantes tiveram 3ª correção; em P215e58ff o leigo marcou B, contra a oficial A (gabarito contestado) | P215e58ff (UFRR 2024 q32) CONTESTADO, o dono decide; as demais conferem; P42642b2d só tem preliminar (C), confere |
 | F08.5 | 49 | 398 | 391 | 49 | 35 de 49 (1ª); 2ª: 13 de 14 letras certas, 6 só com a resolução; 6 das 8 restantes tiveram 3ª correção; em P78bf7103 o leigo marcou A, contra a oficial D (gabarito contestado) | P78bf7103 (Unicamp Indígena 2022 q19) CONTESTADO, o dono decide; P7af99cc3 e P1fe9a918 com ressalva; P707f333f e P9cfdd21a (preliminares, conferem) |
+| F08.6 | 66 | 497 | 490 | 66 | 2 de 66 (1ª); 2ª: letras certas em todas, 58 de 64 só com a resolução; 3 das 6 restantes tiveram 3ª correção; Pa2da1a43 (premissa impossível) e Pc845e935 (constante que a prova não dá) ficam no limite, dito no passo; P03da1d67 usa lei geral explicada no passo | Pa2da1a43 (UNIRG 2022/2 q26) CONTESTADO, o dono decide; as demais conferem; P6b504a3e e P5d71170c (preliminares, conferem) |
 
 ## Para a coordenação
 
@@ -113,7 +114,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   letra E não muda. Sem resolução publicada para comparar (site do Objetivo bloqueado nesta sessão).
 - **Gabarito com ressalva** Pf3199817 (Unicentro 2027 q45, F03.6; oficial C): com 45°, a D, lida como soma de números, também
   dá o peso. C mantida; o alerta registra.
-- **Preliminares conferidos** P6b504a3e e P5d71170c (IME, F08.6, D e D), P707f333f (F08.5, A), P9cfdd21a (F08.5, E), P6d5868c2 (F08.3, C), P55d984ca (F08.3, A), Pea6efa87 (UFRR 2025, F05.1, D), P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
+- **Preliminares conferidos** P04e4e918 (URCA 2027.1, F08.7, D), P6b504a3e e P5d71170c (IME, F08.6, D e D), P707f333f (F08.5, A), P9cfdd21a (F08.5, E), P6d5868c2 (F08.3, C), P55d984ca (F08.3, A), Pea6efa87 (UFRR 2025, F05.1, D), P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
 - **PROVA INTEIRA A CONFERIR: URCA 2027.1 (`urca-2027-1`)**: a banca publicou o gabarito definitivo em 13/11/2026 (há questões
   "NULA" no 1º dia), e o `prova.json` ainda usa o preliminar. Os PDFs não abrem nesta sessão (rede bloqueada):
   https://cdn.blog.estrategiavestibulares.com.br/vestibulares/wp-content/uploads/2026/11/Gabarito-Oficial-1o-dia.pdf e
@@ -153,6 +154,20 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   IV), lendo a IV ("c² indica o quanto de energia está associada a uma quantidade de massa") como correta. A leitura da
   banca (quem diz a energia é m·c², não c² sozinho) se sustenta; vale o definitivo. A resolução explica a leitura.
   (urca.br bloqueado nesta sessão: o documento de recursos não foi reaberto aqui.)
+- **Print a recortar** Pcd6a9794 (UFU 2023 q19, F08.8): base cortada, a alternativa D (a correta) aparece pela metade.
+- **Transcrição** P55dfb6e8 (UECE 2024.2, F08.8): "T**1**" e "T**2**" gravados com negrito no lugar do índice (T₁, T₂);
+  quebra de linha sobrando em "com / temperaturas".
+- **Gabarito com ressalva** P193cf99a (PUC Minas 2026, F08.8; oficial B): os 30% do enunciado passam do limite de Carnot
+  entre 110 °C e 20 °C (23,5%); a letra não muda.
+- **Gabarito com ressalva** P4e91097e (ITA 2020 q15, F08.8; oficial E): dois professores às cegas marcaram C, tratando M1 como
+  máquina real (T < 225 K, I correta). A E se sustenta porque os dados só garantem T ≤ 225 K e o enunciado não diz que a
+  máquina é real nem ideal. Letra mantida; a resolução tem de mostrar as duas leituras. O dono pode decidir diferente.
+- **Gabarito com ressalva** P0e87de45 (F08.7; oficial B): pela área p × V o trabalho isotérmico seria cerca de 1074 cal, não
+  os 2500 cal do enunciado; a B é a única com 32 L e trabalho igual ao calor dado. Aviso no último passo.
+- **Gabarito com ressalva** Pe1bf4a77 (Unifor 2025/1 q17, F08.7; oficial A): de 300 K a 900 K o gás ideal ganharia no mínimo
+  2400 kJ, não 560 kJ; a A vale pelo balanço de trabalhos que a banca pede. Aviso no último passo.
+- **Gabarito com ressalva** P1be3a71f (F08.7; oficial C): a frase da E também é verdadeira, mas vale para qualquer
+  transformação; só a C descreve a forma adiabática do texto.
 - **Gabarito confirmado com ressalva** Pdaa444fc (UEG 2024, F01.4): oficial D (2,03 anos, tempo do astronauta); as
   alternativas dizem "anos terrestres" e o tempo na Terra (4,67 anos) é a B. Segundo professor confirmou D com certeza
   alta; a resolução deixa claro que "anos terrestres" é só a unidade.
@@ -189,12 +204,17 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   mostra: falta o texto-base.
 - PRINT P4a412374 (UFU 2023 q22, F04.3): corta ao meio a linha da alternativa D; recortar de novo.
 - PRINT P60369b64 (UFT 2022/2 q55, F03.2): a figura D está cortada embaixo (falta o chão); dá para resolver.
+- **PRINT QUE ENTREGA A RESPOSTA** P12587091 (UFPR 2022 q27, F08.7): na alternativa d, a certa, o "W" está fora do alinhamento das outras quatro.
+  Visto no print. Recortar de um caderno sem marca ou realinhar a linha. Nas outras 16 de Mat, Fís e Quí da mesma prova não há esse desvio.
 - **PRINT SEM DADO ESSENCIAL** Pd28be92f (UFSM 2024 q19, F05.1): falta a massa do gato (3,20 kg, dada na q18), e sem ela o
   aluno não resolve; a figura das prateleiras também está partida. Juntar o texto-base das q17 e q18 ao print.
 - PRINT P764fce23 (UNEMAT, F06.1) e Pbf47f189 (FCM-MG, F08.3): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
 - PRINT P802465a0 (F08.3): corte embaixo, a linha da alternativa E (45 °C) aparece pela metade; dá para ler, recortar de novo.
+- PRINT Pf75d4bd5 (UDESC 2026 q53, F08.7): corte na base da linha da alternativa E; dá para ler, recortar com margem.
 - PRINT com sobra que não atrapalha: Pbe492471 (Unitins 2022), P639d94cc (ENEM 2024), Pb8074628 (PUC Minas), P78558614 (PUC-SP 2026).
 - DADO, F08.6 (texto que o aluno lê, só arrumação): P5ac100c7: "Com base nesse modelo…" e "Assinale a alternativa correta." coladas no parágrafo anterior.
+- DADO, F08.7: P242afd45 (texto que o aluno lê): "Assinale a alternativa correta" colado na afirmativa V; Pfadcc166: quebra de linha a mais antes de
+  "temperatura"; P44ac83a0 (Acafe 2023): texto de busca sem o grau ("70C" é 7 °C), print certo.
 - DADO, F08.6: texto de busca/acessibilidade com falha, print certo: Pe3edc282 (alternativas vazias), Pfac558a1 (faltam densidade, g e a razão pedida),
   Pd61b29a7 (enunciado depois das alternativas), P164ac45d (expoentes perdidos), Pf6049394, P8ef6dbbc e P2ab1243e (frações quebradas).
 - DADO, F08.5: P67004c26 (UFJF 2025): a prova não traz o comando e imprime σ = 5,7 sem o 10⁻⁸ (erro da banca, dito na resolução); Pb436a7cf: D extraída
@@ -290,5 +310,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F08.6 (corretor), F08.7 (professor e leigo); rebuild, checa.py e tela de F05 em diante
+## CONTINUAR DE: F08.7 (lotes 1-2 corrigidos; 3-4 no corretor), F08.8 (professor e leigo); tela de F05 em diante
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

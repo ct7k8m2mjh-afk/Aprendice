@@ -740,27 +740,39 @@
    "pista": "Calcule p₂ ao fim do primeiro processo; use p₂ como ponto de partida do segundo.",
    "passos": [
     {
-     "faz": "Resolva o processo isovolumétrico",
-     "conta": "p₁/T₁ = p₂/(T₁/2) → p₂ = p₁/2",
-     "porque": "Com volume fixo, a pressão acompanha a temperatura absoluta: temperatura pela metade, pressão pela metade.",
+     "faz": "Separe os dois processos",
+     "conta": "1º: V constante, T₂ = T₁/2 | 2º: T constante, V₃ = V₁/2",
+     "porque": "\"Isovolumétrico\" quer dizer com volume constante; \"isotérmico\", com temperatura constante. T é em kelvin, contada do zero absoluto: só assim metade de T dá metade da pressão.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a equação do gás ideal",
+     "conta": "p × V = n × R × T → p = (n × R × T)/V",
+     "porque": "p é a pressão, V o volume, n a quantidade de gás (1 mol), R uma constante e T a temperatura. O gás é o mesmo, então n e R não mudam. T está em cima da fração e V, embaixo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva a compressão isotérmica",
-     "conta": "p₂ × V₁ = p₃ × V₁/2 → p₃ = 2p₂",
-     "porque": "Com temperatura fixa, pV é constante: volume pela metade, pressão dobrada.",
+     "faz": "Faça o 1º processo",
+     "conta": "p₂ = p₁/2",
+     "porque": "V não muda e T cai à metade. Como T está em cima, a pressão também cai à metade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Junte os dois resultados",
-     "conta": "p₃ = 2 × p₁/2 = p₁ → p₃/p₁ = 1",
-     "porque": "O primeiro processo dividiu a pressão por 2, o segundo multiplicou por 2.",
+     "faz": "Faça o 2º processo",
+     "conta": "p₃ = 2 × p₂",
+     "porque": "T não muda e V cai à metade. Como V está embaixo, dividir por um número duas vezes menor dá o dobro.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
+     "faz": "Junte os dois",
+     "conta": "p₃ = 2 × (p₁/2) → p₃ = p₁ → p₃/p₁ = 1",
+     "porque": "Trocamos p₂ por p₁/2. O 2 de cima cancela com o 2 de baixo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
      "conta": "p₃/p₁ = 1",
-     "porque": "Bate com a alternativa B.",
+     "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -769,10 +781,10 @@
    "erradas": {
     "A": "Sai de parar no primeiro processo: p₂/p₁ = 1/2. Faltou a compressão isotérmica, que dobra a pressão.",
     "C": "Sai de considerar só a compressão isotérmica: volume pela metade dá pressão dobrada. Faltou o resfriamento, que antes dividiu a pressão por 2.",
-    "D": "Não confere: pV/T constante dá p₃/p₁ = (V₁/V₃) × (T₃/T₁) = 2 × 1/2 = 1, e nenhum dos dois fatores leva a 3.",
+    "D": "3 não confere: o resfriamento multiplica a pressão por 1/2 e a compressão, por 2, e 2 × 1/2 = 1. O engano é somar efeitos, em vez de multiplicar um pelo outro.",
     "E": "Sai de inverter o efeito da temperatura: tratar T caindo pela metade como pressão dobrada, 2 × 2 = 4. A volume constante, temperatura menor dá pressão menor."
    },
-   "armadilha": "Considerar só um dos dois processos: cada um sozinho dá 1/2 ou 2, mas juntos se cancelam.",
+   "armadilha": "Parar no primeiro processo e marcar A (1/2). A compressão que vem depois dobra a pressão e a traz de volta ao valor inicial.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre a pressão final e a inicial depois de dois processos.",
@@ -788,16 +800,24 @@
   ],
   "quadro": [
    {
-    "linha": "p₁/T₁ = p₂/(T₁/2) → p₂ = p₁/2",
-    "nota": "volume constante: T metade, p metade"
+    "linha": "p = (n × R × T)/V",
+    "nota": "gás ideal"
    },
    {
-    "linha": "p₂ · V₁ = p₃ · V₁/2 → p₃ = 2p₂",
-    "nota": "T constante: V metade, p dobra"
+    "linha": "p₂ = p₁/2",
+    "nota": "1º: T à metade"
    },
    {
-    "linha": "p₃ = 2 · p₁/2 = p₁ → p₃/p₁ = 1",
+    "linha": "p₃ = 2 × p₂",
+    "nota": "2º: V à metade"
+   },
+   {
+    "linha": "p₃ = p₁",
     "nota": "o 2 cancela"
+   },
+   {
+    "linha": "p₃/p₁ = 1",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -810,7 +830,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P95af279e": {
   "n": "26",

@@ -461,39 +461,51 @@
    "passos": [
     {
      "faz": "Passe as temperaturas para kelvin",
-     "conta": "27 °C → 300 K | 627 °C → 900 K",
-     "porque": "A lei de Charles só funciona com temperatura absoluta.",
+     "conta": "T₁ = 27 + 273 = 300 K | T₂ = 627 + 273 = 900 K",
+     "porque": "A lei dos gases só vale com temperatura absoluta, em kelvin: soma-se 273.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o volume final",
-     "conta": "V₂ = V₁·T₂/T₁ → V₂ = 4 m³ × 900/300 → V₂ = 12 m³",
-     "porque": "A pressão fica fixa, então o volume cresce na mesma razão da temperatura absoluta.",
+     "conta": "V₁/T₁ = V₂/T₂ → 4/300 = V₂/900 → V₂ = (4 × 900)/300 → V₂ = 12 m³",
+     "porque": "Pela lei do gás ideal, p × V = n × R × T. A pressão (p), a quantidade de gás (n) e R não mudam, então V/T também não muda. Os 4 m³ vêm do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule os dois trabalhos",
-     "conta": "W_exp = 200 kPa × (12 − 4) m³ = 1 600 kJ | W_pás = 0,6 kWh × 3 600 = 2 160 kJ",
-     "porque": "O gás empurra o pistão (energia sai); as pás agitam o gás (energia entra).",
+     "faz": "Ache o trabalho que sai",
+     "conta": "W do gás = p × ΔV → W do gás = 200 × (12 − 4) → W do gás = 1600 kJ",
+     "porque": "O gás se expande e empurra o pistão. Com pressão constante, o trabalho é pressão vezes variação de volume, a área do retângulo no gráfico p × V. kPa vezes m³ dá kJ.",
      "tipo": "calcular"
     },
     {
-     "faz": "Faça o balanço da 1ª lei",
-     "conta": "ΔU = W_pás − W_exp → ΔU = 2 160 − 1 600 → ΔU = +560 kJ",
-     "porque": "Sem calor, a energia interna sobe pelo que as pás deram e cai pelo que o gás gastou empurrando o pistão.",
+     "faz": "Ache o trabalho que entra",
+     "conta": "W das pás = 0,6 × 3600 → W das pás = 2160 kJ",
+     "porque": "As pás agitam o gás e dão energia a ele. 1 kWh é 1 kW (1 kJ por segundo) durante 1 hora (3600 s), ou seja, 3600 kJ.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Faça o balanço de energia",
+     "conta": "ΔU = Q − W → ΔU = 0 − (1600 − 2160) → ΔU = +560 kJ",
+     "porque": "A energia interna (U) muda com o calor que entra (Q) menos o trabalho que o gás faz (W). Adiabático é sem calor: Q = 0. No saldo, W é o que o gás faz menos o que recebe das pás. Alternativa A.",
+     "tipo": "concluir"
+    },
+    {
+     "faz": "Saiba que os dados não combinam",
+     "conta": "gás ideal de 300 K a 900 K: ΔU de pelo menos 2400 kJ, não 560 kJ",
+     "porque": "Um gás ideal ganharia no mínimo 3/2 de p × ΔV: 1,5 × 1600 = 2400 kJ. A prova errou nos dados. Ela pede só o balanço entre os dois trabalhos, e nele a A é a certa.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — a energia interna aumenta 560 kJ.",
    "checagem": "O sinal confere: a temperatura subiu de 300 K para 900 K, e a energia interna de gás ideal só sobe quando a temperatura sobe, então ΔU tem de ser positivo.",
    "erradas": {
-    "B": "Sai de trocar o sinal do balanço: 1 600 − 2 160 = −560 kJ. Mas a temperatura subiu, então a energia interna aumentou.",
-    "C": "É só o trabalho de expansão, 200 × 8 = 1 600 kJ, com sinal trocado e sem o trabalho das pás.",
-    "D": "É o trabalho de expansão, −1 600 kJ, sem somar os 2 160 kJ que as pás deram ao gás.",
-    "E": "É só o trabalho das pás, 0,6 × 3 600 = 2 160 kJ; faltou descontar os 1 600 kJ que o gás gastou empurrando o pistão."
+    "B": "Sai de trocar o sinal do balanço: 1600 − 2160 = −560 kJ. Mas a temperatura subiu, então a energia interna aumentou.",
+    "C": "Sai de calcular só o trabalho do gás sobre o pistão, 200 × 8 = 1600 kJ, e tomá-lo como energia ganha. Ele é energia que sai, e faltou a que entra pelas pás.",
+    "D": "Sai de usar ΔU = −W só com o trabalho sobre o pistão: −1600 kJ. Faltou somar os 2160 kJ que as pás deram ao gás.",
+    "E": "Sai de contar só o trabalho das pás, 0,6 × 3600 = 2160 kJ. Faltou descontar os 1600 kJ que o gás gastou empurrando o pistão."
    },
-   "armadilha": "Esquecer que o gás também realiza trabalho ao se expandir: parte da energia das pás sai empurrando o pistão.",
-   "alerta": "",
+   "armadilha": "Esquecer que o gás gasta energia ao empurrar o pistão e marcar E (+2160). Dos 2160 kJ que entram, 1600 kJ saem como trabalho.",
+   "alerta": "Os dados do enunciado se contradizem: num gás ideal que vai de 300 K a 900 K com p × ΔV = 1600 kJ, a energia interna subiria pelo menos (3/2) × 1600 = 2400 kJ (gás monoatômico), e não 560 kJ. A banca espera o balanço da 1ª lei com os trabalhos dados, ΔU = 2160 − 1600 = 560 kJ, e vale o gabarito oficial, A.",
    "essencial": {
     "pede": "A variação da energia interna de um gás num cilindro adiabático, a pressão constante, agitado por pás.",
     "chave": "V₂ = 12 m³, W_exp = 1 600 kJ, W_pás = 2 160 kJ, ΔU = 2 160 − 1 600 = 560 kJ.",
@@ -508,20 +520,28 @@
   ],
   "quadro": [
    {
-    "linha": "V₂ = 4 × 900/300 = 12 m³",
-    "nota": "Charles, T em kelvin"
+    "linha": "T₁ = 27 + 273 = 300 K",
+    "nota": "início"
    },
    {
-    "linha": "W_exp = 200 × 8 = 1 600 kJ",
-    "nota": "kPa·m³ = kJ"
+    "linha": "T₂ = 627 + 273 = 900 K",
+    "nota": "fim"
    },
    {
-    "linha": "W_pás = 0,6 × 3 600 = 2 160 kJ",
-    "nota": "kWh para kJ"
+    "linha": "V₁/T₁ = V₂/T₂ → 4/300 = V₂/900 → V₂ = (4 × 900)/300 → V₂ = 12 m³",
+    "nota": "pressão constante"
    },
    {
-    "linha": "ΔU = 2 160 − 1 600 = +560 kJ",
-    "nota": "alternativa A"
+    "linha": "W do gás = p × ΔV → W do gás = 200 × (12 − 4) → W do gás = 1600 kJ",
+    "nota": "energia que sai"
+   },
+   {
+    "linha": "W das pás = 0,6 × 3600 → W das pás = 2160 kJ",
+    "nota": "energia que entra"
+   },
+   {
+    "linha": "ΔU = Q − W → ΔU = 0 − (1600 − 2160) → ΔU = +560 kJ",
+    "nota": "1ª lei, sem calor"
    }
   ],
   "visual": null,
@@ -534,7 +554,12 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pa902c913": {
   "n": "19",

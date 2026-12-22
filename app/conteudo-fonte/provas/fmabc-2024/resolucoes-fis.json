@@ -345,45 +345,51 @@
    "pista": "Qual é o volume da sala? E a temperatura em kelvin?",
    "passos": [
     {
-     "faz": "Calcule o volume",
-     "conta": "6 × 4 × 3 = 72 m³",
-     "porque": "Comprimento × largura × altura.",
+     "faz": "Calcule o volume da sala",
+     "conta": "V = 6 × 4 × 3 → V = 72 m³",
+     "porque": "O ar ocupa a sala inteira: comprimento × largura × altura.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta a temperatura",
-     "conta": "27 + 273 = 300 K",
-     "porque": "Kelvin.",
+     "faz": "Passe a temperatura para kelvin",
+     "conta": "T = 27 + 273 → T = 300 K",
+     "porque": "T vai em kelvin, a escala que começa no zero absoluto: só nela P × V acompanha T. De °C para K, some 273.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o número de mols",
-     "conta": "n = 10⁵ × 72/(8 × 300) = 7200000/2400 = 3000 mol",
-     "porque": "n = P × V/(R × T).",
+     "faz": "Isole o número de mols n",
+     "conta": "P × V = n × R × T → n = (P × V)/(R × T)",
+     "porque": "É a equação do gás ideal: P é a pressão, V o volume, n a quantidade de gás (número de mols), R a constante dos gases e T a temperatura. Com n e a massa molar, achamos a massa. R e T passam dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Troque pelos valores",
+     "conta": "n = (10⁵ × 72)/(8 × 300) → n = 7200000/2400 → n = 3000 mol",
+     "porque": "P = 10⁵ N/m² e R = 8 são do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a massa",
-     "conta": "3000 × 30 = 90 000 g = 90 kg",
-     "porque": "Massa molar de 30 g/mol.",
+     "conta": "m = n × M → m = 3000 × 30 → m = 90000 g | m = 90000/1000 → m = 90 kg",
+     "porque": "M é a massa molar: cada mol de ar tem 30 g. Um quilograma tem 1000 g, então dividimos por 1000.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "90 kg → alternativa B",
-     "porque": "Massa de ar na sala.",
+     "conta": "m = 90 kg",
+     "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 90 kg.",
    "checagem": "Pela densidade: 90 kg em 72 m³ dão 1,25 kg/m³, valor típico do ar ao nível do mar.",
    "erradas": {
-    "A": "70 kg não confere: seriam cerca de 2333 mol, e a conta dá 3000 mol.",
-    "C": "50 kg não confere: seriam cerca de 1667 mol, e a conta dá 3000 mol.",
-    "D": "Quem marca D usa a área do piso, 6 × 4 = 24 m^2, como volume: 10^5 × 24/(8 × 300) = 1000 mol, ou 30 kg. Faltou a altura: o volume é 72 m^3.",
-    "E": "20 kg não confere: seriam cerca de 667 mol, e a conta dá 3000 mol."
+    "A": "70 é quase o volume, 72 m³: quem marca A supõe que cada metro cúbico de ar tem 1 kg. A conta com a massa molar dá 90 kg em 72 m³, ou 1,25 kg em cada metro cúbico.",
+    "C": "50 não confere: seriam 50000 g, cerca de 1667 mol, e a conta dá 3000 mol. Quem chega perto estima a massa a olho e acha o ar mais leve do que é.",
+    "D": "Quem marca D usa a área do piso, 6 × 4 = 24 m², como volume: (10⁵ × 24)/(8 × 300) = 1000 mol, ou 30 kg. Faltou a altura: o volume é 72 m³.",
+    "E": "20 não confere: seriam 20000 g, cerca de 667 mol, e a conta dá 3000 mol. Quem chega perto estima a massa a olho e acha o ar mais leve do que é."
    },
-   "armadilha": "Usar 27 no lugar de 300 K na equação dos gases.",
+   "armadilha": "Esquecer a altura e usar 6 × 4 = 24 como volume: a conta dá 1000 mol, ou 30 kg, alternativa D. O volume é 6 × 4 × 3 = 72 m³.",
    "alerta": "",
    "essencial": {
     "pede": "A massa de ar contida na sala.",
@@ -399,44 +405,28 @@
   ],
   "quadro": [
    {
-    "linha": "V = 6 × 4 × 3",
+    "linha": "V = 72 m³",
     "nota": "volume da sala"
    },
    {
-    "linha": "V = 72 m³",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "T = 27 + 273",
-    "nota": "converte para kelvin"
-   },
-   {
     "linha": "T = 300 K",
-    "nota": "soma"
+    "nota": "para kelvin"
    },
    {
     "linha": "n = (P × V)/(R × T)",
-    "nota": "isola n"
-   },
-   {
-    "linha": "n = (10⁵ × 72)/(8 × 300)",
-    "nota": "substitui os valores"
-   },
-   {
-    "linha": "n = 7200000/2400",
-    "nota": "multiplica"
+    "nota": "gás ideal"
    },
    {
     "linha": "n = 3000 mol",
-    "nota": "divide"
+    "nota": "mols de ar"
    },
    {
-    "linha": "m = 3000 × 30 g",
-    "nota": "massa molar 30 g/mol"
+    "linha": "m = n × M",
+    "nota": "30 g por mol"
    },
    {
-    "linha": "m = 90 000 g = 90 kg",
-    "nota": "converte para kg"
+    "linha": "m = 90 kg",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -449,7 +439,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8fd14434": {
   "n": "55",

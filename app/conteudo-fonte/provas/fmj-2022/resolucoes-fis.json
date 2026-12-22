@@ -613,32 +613,26 @@
    "passos": [
     {
      "faz": "Anote os dois estados",
-     "conta": "1: P1 = 1,0 × 10⁵ Pa | V1 = 3,0 m³ | T1 = 300 K → 2: P2 = 2,0 × 10³ Pa | V2 = ? | T2 = 220 K",
-     "porque": "Pressão e temperatura mudam juntas, então a lei a usar é a geral, que junta as duas.",
+     "conta": "1: P1 = 1,0 × 10⁵ Pa, V1 = 3,0 m³, T1 = 300 K | 2: P2 = 2,0 × 10³ Pa, V2 = ?, T2 = 220 K",
+     "porque": "Tudo vem do enunciado: 1 é o lançamento e 2 é a explosão. A lei dos gases só vale em kelvin, a escala que começa no zero absoluto, e as temperaturas já estão nela.",
      "tipo": "localizar"
     },
     {
-     "faz": "Isole o volume final",
-     "conta": "(P1·V1)/T1 = (P2·V2)/T2 → V2 = (P1·V1·T2)/(P2·T1)",
-     "porque": "O P2 que multiplica V2 passa dividindo e o T2 que dividia passa multiplicando.",
+     "faz": "Escolha a lei e isole V2",
+     "conta": "(P1 × V1)/T1 = (P2 × V2)/T2 → V2 = (P1 × V1 × T2)/(P2 × T1)",
+     "porque": "Pela lei dos gases ideais, P × V = n × R × T. O hélio preso é sempre o mesmo (n fixo) e R é constante, então (P × V)/T não muda, mesmo com P, V e T mudando juntos. P2 passa dividindo e T2, multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a razão das pressões",
      "conta": "P1/P2 = (1,0 × 10⁵)/(2,0 × 10³) = 50",
-     "porque": "Separar as potências de dez evita erro: 10⁵/10³ = 10² e 1,0/2,0 = 0,5.",
+     "porque": "A pressão caiu 50 vezes: sozinha, essa queda faria o volume crescer 50 vezes.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a correção da temperatura",
-     "conta": "V2 = 3,0 × 50 × 220/300 = 150 × 220/300 = 110 m³",
-     "porque": "Só com a pressão o volume iria a 150 m³; o resfriamento de 300 K para 220 K o reduz na razão 220/300.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "V2 = 110 m³ → alternativa D",
-     "porque": "É o volume que mantém P·V/T igual nos dois estados.",
+     "faz": "Corrija pela temperatura",
+     "conta": "V2 = V1 × (P1/P2) × (T2/T1) → V2 = 3,0 × 50 × 220/300 → V2 = 110 m³",
+     "porque": "É a mesma fórmula, separada em razões. Sem esfriar, seriam 150 m³; a queda de 300 K para 220 K reduz para 110 m³. Alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -646,11 +640,11 @@
    "checagem": "Substitua de volta: no lançamento P·V/T = (1,0 × 10⁵ × 3,0)/300 = 1 000; na explosão (2,0 × 10³ × 110)/220 = 1 000. Os dois estados dão o mesmo valor, como exige a quantidade fixa de gás.",
    "erradas": {
     "A": "Sai de ignorar a temperatura: 3,0 × 50 = 150 m³. O gás esfriou de 300 K para 220 K, e isso reduz o volume.",
-    "B": "Não confere: (2,0 × 10³ × 125)/220 ≈ 1 136, diferente dos 1 000 do lançamento.",
-    "C": "Não confere: (2,0 × 10³ × 180)/220 ≈ 1 636, diferente dos 1 000 do lançamento.",
-    "E": "Não confere: (2,0 × 10³ × 220)/220 = 2 000, o dobro dos 1 000 do lançamento."
+    "B": "125 m³ não confere: para o gás chegar a esse volume, a temperatura final teria de ser 300 × 125/150 = 250 K, e ela é 220 K.",
+    "C": "180 m³ não confere: passa dos 150 m³ que o gás teria sem esfriar. Só serviria se ele tivesse esquentado até 300 × 180/150 = 360 K.",
+    "E": "220 m³ não confere. O engano que chega perto é inverter as temperaturas: 150 × 300/220 ≈ 205 m³. Ao esfriar, o volume diminui, então 220 K fica em cima."
    },
-   "armadilha": "Quem olha só a pressão marca 150 m³ e esquece que o gás também esfriou.",
+   "armadilha": "Corrigir só a pressão: 3,0 × 50 = 150 m³ (A). O gás também esfriou de 300 K para 220 K, e isso reduz o volume a 110 m³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume do balão quando a pressão cai para 2,0 × 10³ Pa e a temperatura para 220 K.",
@@ -666,20 +660,24 @@
   ],
   "quadro": [
    {
-    "linha": "(P1·V1)/T1 = (P2·V2)/T2",
-    "nota": "quantidade de gás fixa"
+    "linha": "1: P1 = 1,0 × 10⁵ Pa, V1 = 3,0 m³, T1 = 300 K",
+    "nota": "lançamento"
    },
    {
-    "linha": "V2 = (P1·V1·T2)/(P2·T1)",
-    "nota": "P2 passa dividindo, T2 multiplicando"
+    "linha": "2: P2 = 2,0 × 10³ Pa, V2 = ?, T2 = 220 K",
+    "nota": "explosão"
    },
    {
-    "linha": "V2 = (10⁵ · 3,0 · 220)/(2,0 × 10³ · 300)",
-    "nota": "substitui os valores"
+    "linha": "(P1 × V1)/T1 = (P2 × V2)/T2 → V2 = (P1 × V1 × T2)/(P2 × T1)",
+    "nota": "lei geral dos gases"
    },
    {
-    "linha": "V2 = 3,0 · 50 · 220/300 = 110 m³",
-    "nota": "D"
+    "linha": "P1/P2 = (1,0 × 10⁵)/(2,0 × 10³) = 50",
+    "nota": "pressão caiu 50 vezes"
+   },
+   {
+    "linha": "V2 = V1 × (P1/P2) × (T2/T1) → V2 = 3,0 × 50 × 220/300 → V2 = 110 m³",
+    "nota": "pressão e temperatura"
    }
   ],
   "visual": null,
@@ -694,6 +692,7 @@
    "lote": "fis-0059"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

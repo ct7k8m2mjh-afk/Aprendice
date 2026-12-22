@@ -967,39 +967,39 @@
    "pista": "Escreva a equação de estado no início e no fim e subtraia uma da outra.",
    "passos": [
     {
-     "faz": "Escreva os dois estados",
-     "conta": "P₀V₀ = nRT₀ e P₀(V₀ + ΔV) = nR(T₀ + ΔT)",
-     "porque": "Pressão e número de mols são os mesmos no começo e no fim.",
+     "faz": "Escreva a equação no início e no fim",
+     "conta": "P₀ · V₀ = n · R · T₀ | P₀ · (V₀ + ΔV) = n · R · (T₀ + ΔT)",
+     "porque": "É PV = nRT, do enunciado, nos dois estados: P é a pressão, V o volume, n os mols, R uma constante e T a temperatura absoluta (kelvin, contada do zero absoluto). Isobárico: P₀ não muda, e n e R também não.",
      "tipo": "calcular"
     },
     {
-     "faz": "Subtraia as equações",
-     "conta": "P₀(V₀ + ΔV) − P₀V₀ = nR(T₀ + ΔT) − nRT₀ → P₀ · ΔV = nR · ΔT",
-     "porque": "Os termos P₀V₀ e nRT₀ se cancelam, sobrando só as variações.",
+     "faz": "Subtraia a primeira da segunda",
+     "conta": "P₀ · ΔV = n · R · ΔT",
+     "porque": "A conta do fim, aberta, é P₀ · V₀ + P₀ · ΔV = n · R · T₀ + n · R · ΔT. P₀ · V₀ e n · R · T₀ são iguais (conta do início) e somem na subtração. Sobram só as variações.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida pela equação inicial",
-     "conta": "(P₀ · ΔV)/(P₀V₀) = (nR · ΔT)/(nRT₀) → ΔV/V₀ = ΔT/T₀",
-     "porque": "P₀ cancela em cima e embaixo à esquerda; nR cancela à direita.",
+     "faz": "Divida pela equação do início",
+     "conta": "(P₀ · ΔV)/(P₀ · V₀) = (n · R · ΔT)/(n · R · T₀) → ΔV/V₀ = ΔT/T₀",
+     "porque": "Dividir faz aparecer ΔV/V₀, que está na fórmula de γ. P₀ se cancela de um lado e n · R do outro.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o coeficiente",
-     "conta": "ΔV/V₀ = ΔT/T₀ → γ = ΔV/(V₀ · ΔT) = 1/T₀",
-     "porque": "Dividindo os dois lados por ΔT, sobra 1/T₀: alternativa A.",
+     "conta": "γ = ΔV/(V₀ · ΔT) → γ = 1/T₀",
+     "porque": "A fórmula de γ é a do enunciado. Dividindo ΔV/V₀ = ΔT/T₀ por ΔT, o lado direito vira 1/T₀: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — γ = 1/T₀.",
    "checagem": "Com números: T₀ = 300 K, ΔT = 30 K (10% a mais) faz o volume crescer 10%, ΔV/V₀ = 0,1; γ = 0,1 ÷ 30 = 1/300 = 1/T₀.",
    "erradas": {
-    "B": "Não confere: γ = 2/T₀ significaria volume crescendo 20% quando T cresce 10%, mas a pressão constante exige V proporcional a T.",
-    "C": "Não confere: com T₀ = 300 K e ΔT = 30 K, daria ΔV/V₀ = 30%, o triplo do que a lei V/T constante permite.",
-    "D": "Não confere: daria ΔV/V₀ = 4 × ΔT/T₀, mas V e T crescem na mesma proporção a pressão constante.",
-    "E": "Não confere: daria ΔV/V₀ = 5 × ΔT/T₀; no isobárico, ΔV/V₀ = ΔT/T₀, sem fator multiplicando."
+    "B": "2/T₀ sai de levar para o gás o 2 da dilatação de superfícies (β = 2α). Aqui γ é dado pela fórmula do enunciado, e ΔV/V₀ = ΔT/T₀ dá só 1/T₀.",
+    "C": "3/T₀ sai de levar para o gás o 3 da dilatação dos sólidos (γ = 3α). Teste: com T₀ = 300 K e ΔT = 30 K, daria volume 30% maior, e a pressão constante dá só 10%.",
+    "D": "4/T₀ não confere: com T₀ = 300 K e ΔT = 30 K, o volume cresceria 40%. A pressão constante, V e T crescem na mesma proporção: 10%.",
+    "E": "5/T₀ não confere: com T₀ = 300 K e ΔT = 30 K, o volume cresceria 50%. A pressão constante, V e T crescem na mesma proporção: 10%."
    },
-   "armadilha": "Achar que o coeficiente é um número fixo do gás sem relação com T₀; ele depende da temperatura inicial.",
+   "armadilha": "Lembrar da dilatação dos sólidos, em que o coeficiente volumétrico é o triplo do linear, e marcar 3/T₀ (C). Aqui γ já é definido com o volume, e ΔV/V₀ = ΔT/T₀ não tem fator nenhum.",
    "alerta": "",
    "essencial": {
     "pede": "O coeficiente de dilatação médio de um gás ideal em processo isobárico.",
@@ -1015,20 +1015,24 @@
   ],
   "quadro": [
    {
-    "linha": "P₀ · ΔV = nR · ΔT",
+    "linha": "P₀ · V₀ = n · R · T₀",
+    "nota": "início"
+   },
+   {
+    "linha": "P₀ · (V₀ + ΔV) = n · R · (T₀ + ΔT)",
+    "nota": "fim"
+   },
+   {
+    "linha": "P₀ · ΔV = n · R · ΔT",
     "nota": "fim menos início"
    },
    {
-    "linha": "P₀ · V₀ = nR · T₀",
-    "nota": "estado inicial"
+    "linha": "(P₀ · ΔV)/(P₀ · V₀) = (n · R · ΔT)/(n · R · T₀) → ΔV/V₀ = ΔT/T₀",
+    "nota": "P₀, n e R se cancelam"
    },
    {
-    "linha": "ΔV/V₀ = ΔT/T₀",
-    "nota": "divide uma pela outra; P₀ e nR cancelam"
-   },
-   {
-    "linha": "γ = ΔV/(V₀ · ΔT) = 1/T₀",
-    "nota": "alternativa A"
+    "linha": "γ = ΔV/(V₀ · ΔT) → γ = 1/T₀",
+    "nota": "fórmula do enunciado"
    }
   ],
   "visual": null,
@@ -1041,7 +1045,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7bae293a": {
   "n": "14",
@@ -1082,39 +1089,39 @@
    "pista": "Separe as duas formas de transferir energia: calor e trabalho. Qual delas a parede adiabática bloqueia?",
    "passos": [
     {
-     "faz": "Elimine o calor",
-     "conta": "adiabático → Q = 0",
-     "porque": "A parede não deixa passar calor, então A cai.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Identifique o trabalho da agitação",
-     "conta": "sacudir → trabalho sobre o líquido → W (do líquido) < 0",
-     "porque": "Volume fixo zera só o trabalho de expansão p·ΔV; o trabalho de agitação continua existindo, e é feito pelo agente que sacode.",
+     "faz": "Veja se entra calor",
+     "conta": "adiabático: Q = 0",
+     "porque": "Recipiente adiabático é o que não deixa passar calor (Q). A alternativa A cai.",
      "tipo": "localizar"
     },
     {
-     "faz": "Aplique a primeira lei",
-     "conta": "ΔU = 0 − W, com W < 0 → ΔU > 0",
-     "porque": "Recebendo trabalho e sem perder calor, o líquido ganha energia interna; C, D e E caem.",
+     "faz": "Veja se há trabalho",
+     "conta": "sacudir: o agente externo realiza trabalho sobre o líquido",
+     "porque": "Trabalho é energia passada por uma força que move algo. Quem sacode empurra o líquido e o põe em movimento, mesmo com o volume parado. A alternativa E cai.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a primeira lei da termodinâmica",
+     "conta": "ΔU = Q − W → ΔU = 0 − W → ΔU = −W",
+     "porque": "É o balanço de energia. ΔU é a variação da energia interna, a energia guardada no líquido. Q é o calor que entra, aqui zero. W é o trabalho que o líquido faz: é energia que sai, por isso o sinal de menos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "energia entra por trabalho → alternativa B",
-     "porque": "B diz exatamente isso.",
+     "faz": "Olhe o sinal",
+     "conta": "W < 0: ΔU > 0",
+     "porque": "O líquido não realiza trabalho, ele recebe; por isso W é negativo, e −W é positivo. A energia interna aumenta: C e D caem, e fica a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — o líquido recebe energia pelo trabalho que o agente externo realiza ao sacudir o recipiente.",
    "checagem": "Experiência do dia a dia: agitar com força um líquido num recipiente fechado e isolado aquece um pouco o líquido. Temperatura subindo sem fonte de calor só se explica por trabalho recebido.",
    "erradas": {
-    "A": "Calor exige diferença de temperatura através da parede; o recipiente é adiabático, então Q = 0.",
-    "C": "Se a energia interna não mudasse, o trabalho recebido teria de sair como calor, e a parede adiabática impede isso.",
-    "D": "Diminuir a energia interna exigiria perder energia; o líquido só recebe (trabalho) e não perde calor.",
-    "E": "Confunde trabalho em geral com o trabalho de expansão p·ΔV; a agitação realiza trabalho mesmo com volume constante."
+    "A": "Quem marca A lembra que o líquido agitado esquenta e chama isso de calor. Mas a parede adiabática não deixa passar calor: a energia entrou pelo trabalho de quem sacudiu.",
+    "C": "Quem marca C pensa: sem calor e sem mudar o volume, nada muda. Mas sacudir é realizar trabalho sobre o líquido, e essa energia fica nele.",
+    "D": "Quem marca D troca o sentido do trabalho, como se o líquido gastasse energia. Ele recebe trabalho de quem sacode e não perde calor: a energia interna aumenta.",
+    "E": "Quem marca E pensa que só há trabalho quando o volume muda. Isso vale para um gás que se expande ou é comprimido. Quem sacode empurra o líquido e realiza trabalho mesmo com o volume parado."
    },
-   "armadilha": "Pensar que volume constante significa trabalho zero: isso vale só para o trabalho de expansão, não para o de agitação.",
+   "armadilha": "Ler \"volume constante\", concluir que não há trabalho e marcar E. Volume parado zera só o trabalho de expandir ou comprimir; sacudir também é trabalho.",
    "alerta": "",
    "essencial": {
     "pede": "O que acontece com a energia do líquido sacudido num recipiente adiabático de volume fixo.",
@@ -1130,16 +1137,16 @@
   ],
   "quadro": [
    {
-    "linha": "adiabático → Q = 0",
-    "nota": "sem calor"
+    "linha": "adiabático: Q = 0",
+    "nota": "não passa calor"
    },
    {
-    "linha": "sacudir → trabalho sobre o líquido → W (do líquido) < 0",
-    "nota": "volume fixo não zera esse trabalho"
+    "linha": "ΔU = −W",
+    "nota": "só o trabalho conta"
    },
    {
-    "linha": "ΔU = Q − W = 0 − W, com W < 0 → ΔU > 0",
-    "nota": "energia entra por trabalho: B"
+    "linha": "W < 0: ΔU > 0",
+    "nota": "o líquido recebe energia"
    }
   ],
   "visual": null,
@@ -1152,7 +1159,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P75096e2b": {
   "n": "11",
@@ -1423,39 +1433,45 @@
    "pista": "Pergunte o que a palavra isotérmica diz sobre a energia interna do gás antes de procurar fórmula de trabalho.",
    "passos": [
     {
-     "faz": "Traduza o isotérmico",
-     "conta": "T constante → ΔT = 0 → ΔU = 0",
-     "porque": "A energia interna do gás ideal só muda se a temperatura mudar.",
+     "faz": "Escolha a lei para o volume",
+     "conta": "p₁ × V₁ = p₂ × V₂",
+     "porque": "Isotérmica é temperatura (T) constante. Em PV = nRT, dada na prova, n, R e T não mudam, então pressão vezes volume dá o mesmo no início e no fim.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache o volume final por Boyle",
-     "conta": "p₁V₁ = p₂V₂ → 4 · 8 = 1 · V₂ → V₂ = (4 · 8)/1 → V₂ = 32 L",
-     "porque": "Com a temperatura fixa, a pressão cai 4 vezes e o volume cresce 4 vezes.",
+     "faz": "Ache o volume final",
+     "conta": "4 × 8 = 1 × V₂ → 32 = V₂ → V₂ = 32 L",
+     "porque": "Do enunciado: 4 atm e 8 L no início, 1 atm no fim.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a 1ª lei",
-     "conta": "Q = ΔU + W → 2500 = 0 + W → W = 2500 cal",
-     "porque": "Sem variação de energia interna, o calor que entra é todo devolvido como trabalho de expansão.",
+     "faz": "Ache a variação de energia interna",
+     "conta": "ΔU = 0",
+     "porque": "No gás ideal, a energia interna (U) é a agitação das moléculas, medida pela temperatura, que não mudou.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache o trabalho",
+     "conta": "ΔU = Q − W → 0 = 2500 − W → W = 2500 cal",
+     "porque": "É a 1ª lei: U muda com o calor que entra (Q = 2500 cal, do enunciado) menos o trabalho que o gás faz (W). Como U não muda, todo o calor vira trabalho. É a alternativa B.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "V₂ = 32 L | W = 2500 cal → alternativa B",
-     "porque": "Só a B traz os dois valores, nessa ordem.",
+     "faz": "Saiba que os dados não combinam",
+     "conta": "pela área p × V: W ≈ 1070 cal, não 2500 cal",
+     "porque": "A área sob a curva p × V de 8 L a 32 L dá cerca de 1070 cal (a conta usa logaritmo e não é pedida aqui). O calor teria de ser igual: a prova errou ao dar 2500 cal. A B continua sendo a única com 32 L e trabalho igual ao calor dado.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 32 litros e 2500 calorias.",
    "checagem": "Confira os estados: p·V vale 4 · 8 = 32 atm·L no início e 1 · 32 = 32 atm·L no fim, como exige a temperatura constante. E o sinal faz sentido: o gás recebeu calor e se expandiu, então realizou trabalho positivo.",
    "erradas": {
-    "A": "Não confere: Boyle dá 4 · 8/1 = 32 L, não 30 L; e na isotérmica W = Q = 2500 cal, não 2000 cal.",
-    "C": "Não confere: o trabalho de 2500 cal está certo, mas o volume não: p₁V₁ = p₂V₂ dá 4 · 8/1 = 32 L, não 320 L.",
-    "D": "Não confere: nem o volume (Boyle dá 32 L) nem o trabalho (W = Q = 2500 cal na isotérmica) batem.",
+    "A": "Não confere: (4 × 8)/1 = 32 L, não 30 L. Chega perto quem arredonda o volume e acha que 500 cal ficam no gás; na isotérmica todo o calor vira trabalho, 2500 cal.",
+    "C": "Sai de errar uma casa na conta do volume: 4 × 8 = 32, não 320. O trabalho está certo.",
+    "D": "Não confere: o volume é 32 L e o trabalho é igual ao calor, 2500 cal. Chega perto quem arredonda os dois valores e erra a casa decimal.",
     "E": "Sai de trocar a ordem dos valores: 32 é o volume, em litros, e 2500 é o trabalho, em calorias; a pergunta pede primeiro o volume."
    },
-   "armadilha": "Achar que, por receber calor, o gás esquenta: na isotérmica a temperatura não muda, ΔU = 0 e o calor vira todo trabalho.",
+   "armadilha": "Achar que parte do calor fica no gás e o aquece, e marcar A, com 2000 cal de trabalho. Na isotérmica nada fica: as 2500 cal viram trabalho.",
    "alerta": "Os dados do enunciado se contradizem: numa expansão isotérmica de gás ideal, W = p₁V₁·ln(V₂/V₁) = 4 × 101 325 Pa × 8 × 10⁻³ m³ × ln 4 ≈ 4495 J ≈ 1074 cal, e não 2500 cal. A banca espera o caminho da 1ª lei (na isotérmica, W = Q = 2500 cal), e vale o gabarito oficial, B.",
    "essencial": {
     "pede": "O volume final e o trabalho de um gás ideal em expansão isotérmica que recebe 2500 cal.",
@@ -1471,24 +1487,24 @@
   ],
   "quadro": [
    {
-    "linha": "T constante → ΔU = 0",
-    "nota": "gás ideal isotérmico"
+    "linha": "p₁ × V₁ = p₂ × V₂",
+    "nota": "T constante"
    },
    {
-    "linha": "4 · 8 = 1 · V₂",
-    "nota": "Boyle: p₁V₁ = p₂V₂"
+    "linha": "4 × 8 = 1 × V₂ → 32 = V₂ → V₂ = 32 L",
+    "nota": "dados do enunciado"
    },
    {
-    "linha": "V₂ = (4 · 8)/1 = 32 L",
-    "nota": "o 1 passa dividindo"
+    "linha": "ΔU = 0",
+    "nota": "T constante, U constante"
    },
    {
-    "linha": "2500 = 0 + W",
-    "nota": "1ª lei: Q = ΔU + W"
+    "linha": "ΔU = Q − W → 0 = 2500 − W → W = 2500 cal",
+    "nota": "1ª lei"
    },
    {
-    "linha": "W = 2500 cal",
-    "nota": "alternativa B"
+    "linha": "pela área p × V: W ≈ 1070 cal, não 2500 cal",
+    "nota": "erro da prova"
    }
   ],
   "visual": null,
@@ -1501,7 +1517,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pbf50c69a": {
   "n": "9",

@@ -773,21 +773,27 @@
    "pista": "Imagine o retângulo de altura P_A de V_A a V_C: que pedaço dele não está sob o caminho?",
    "passos": [
     {
-     "faz": "Escreva o retângulo",
-     "conta": "P_A × (V_C − V_A)",
-     "porque": "Área se a pressão fosse P_A o tempo todo.",
+     "faz": "Troque trabalho por área",
+     "conta": "W = área sob o caminho ABC",
+     "porque": "No gráfico de pressão por volume, a área entre a linha e o eixo V é o trabalho W do gás, porque trabalho é pressão (altura) vezes variação de volume (largura).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o retângulo inteiro",
+     "conta": "retângulo = P_A × (V_C − V_A)",
+     "porque": "Seria o trabalho se a pressão ficasse em P_A de A até C. A altura é P_A e a base vai de V_A a V_C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva o triângulo que sobra",
-     "conta": "(1/2) × (P_A − P_C) × (V_C − V_B)",
-     "porque": "Acima da reta BC e abaixo de P_A há um triângulo que não é trabalho.",
+     "faz": "Calcule o pedaço que sobra",
+     "conta": "triângulo = (1/2) × (P_A − P_C) × (V_C − V_B)",
+     "porque": "De B a C a pressão cai em linha reta. O triângulo acima dessa reta fica fora da área sob o caminho: não é trabalho. Base V_C − V_B, altura P_A − P_C, e a área é metade de base vezes altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "W = P_A(V_C − V_A) − (1/2)(P_A − P_C)(V_C − V_B)",
-     "porque": "É a alternativa A.",
+     "conta": "W = retângulo − triângulo → W = P_A × (V_C − V_A) − (1/2) × (P_A − P_C) × (V_C − V_B)",
+     "porque": "O retângulo contou o triângulo a mais, por isso ele sai. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -799,7 +805,7 @@
     "D": "Sai de somar o retângulo (P_A − P_C)(V_C − V_B): a área sob BC fica abaixo de P_A, então algo tem de ser subtraído.",
     "E": "Sai de usar a pressão P_A no caminho todo: P_A(V_C − V_A) esquece que a pressão cai de B para C."
    },
-   "armadilha": "Subtrair o retângulo inteiro em vez do triângulo, ou somar o que devia subtrair.",
+   "armadilha": "Descontar um retângulo no lugar do triângulo, sem o 1/2, e marcar B. A reta BC corta esse retângulo ao meio.",
    "alerta": "",
    "essencial": {
     "pede": "O trabalho do gás no processo ABC (isobárica e depois reta descendente).",
@@ -815,16 +821,20 @@
   ],
   "quadro": [
    {
-    "linha": "retângulo: P_A × (V_C − V_A)",
+    "linha": "W = área sob o caminho ABC",
+    "nota": "trabalho"
+   },
+   {
+    "linha": "retângulo = P_A × (V_C − V_A)",
     "nota": "altura P_A"
    },
    {
-    "linha": "triângulo: (1/2)(P_A − P_C)(V_C − V_B)",
-    "nota": "acima de BC"
+    "linha": "triângulo = (1/2) × (P_A − P_C) × (V_C − V_B)",
+    "nota": "acima da reta BC"
    },
    {
-    "linha": "W = P_A(V_C − V_A) − (1/2)(P_A − P_C)(V_C − V_B)",
-    "nota": "subtrai"
+    "linha": "W = P_A × (V_C − V_A) − (1/2) × (P_A − P_C) × (V_C − V_B)",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -837,7 +847,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0026"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcf70fd45": {
   "n": "63",
@@ -1582,45 +1595,51 @@
    "pista": "Marque na figura quais lados são horizontais e quais são verticais antes de julgar cada afirmativa.",
    "passos": [
     {
-     "faz": "Classifique os lados do ciclo ABCD",
-     "conta": "AB e CD: p constante | BC e DA: V constante",
-     "porque": "Linha horizontal no p × V é isobárica e vertical é isocórica: IV é verdadeira.",
+     "faz": "Julgue a IV",
+     "conta": "AB e CD: pressão constante | BC e DA: volume constante",
+     "porque": "No gráfico, linha horizontal é isobárica (pressão constante) e linha vertical é isocórica (volume constante). São duas de cada: a IV é verdadeira.",
      "tipo": "localizar"
     },
     {
-     "faz": "Aplique a 1ª lei em BC e DA",
-     "conta": "W = 0 → ΔU = Q − 0 → ΔU = Q",
-     "porque": "Sem variação de volume não há trabalho, então a energia interna muda só por calor: II é verdadeira.",
+     "faz": "Julgue a II",
+     "conta": "ΔU = Q − W → ΔU = Q − 0 → ΔU = Q",
+     "porque": "É a 1ª lei: a energia interna (U) muda com o calor que entra (Q) menos o trabalho que o gás faz (W). Em BC e DA o volume não muda, o gás não empurra nada e W = 0. A II é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a 1ª lei no ciclo",
-     "conta": "ΔU = 0 → 0 = Q − W → Q = W",
-     "porque": "No ciclo o gás volta ao estado inicial, e a energia interna é função do estado: III é verdadeira.",
+     "faz": "Julgue a III",
+     "conta": "0 = Q − W → Q = W",
+     "porque": "No ciclo, o gás volta ao estado inicial e a energia interna volta ao mesmo valor: ΔU = 0. A III é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Derrube I e V pela área",
-     "conta": "W(A → B) = p_A · (V_B − V_A) ≠ área de ABCD = (p_A − p_D) · (V_B − V_A)",
-     "porque": "O trabalho de AB é a área sob AB até o eixo, não a área interna do ciclo (V falsa); e trabalho depende do caminho, então ABCD e ACD não dão o mesmo trabalho (I falsa).",
+     "faz": "Julgue a V",
+     "conta": "V: diz que o trabalho de A a B é a área de ABCD: falsa",
+     "porque": "O trabalho é pressão vezes variação de volume: toda a área embaixo do trecho, até o eixo do volume. Na volta, CD, o gás é empurrado e o trabalho é negativo. A área dentro de ABCD é só o saldo do ciclo.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ligue à alternativa",
+     "faz": "Julgue a I",
+     "conta": "área de ACD < área de ABCD | I: diz que o trabalho é igual pelos dois caminhos: falsa",
+     "porque": "A curva AC passa por dentro do retângulo, então o ciclo ACD tem área menor. O trabalho depende do caminho.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Conclua",
      "conta": "verdadeiras: II, III e IV",
-     "porque": "É a combinação da alternativa E.",
+     "porque": "É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — Somente as afirmativas II, III e IV são verdadeiras.",
    "checagem": "Compare as áreas: o ciclo ACD tem a curva AC por dentro do retângulo ABCD, então sua área interna é menor. Trabalhos diferentes por caminhos diferentes confirmam que I é falsa.",
    "erradas": {
-    "A": "Inclui I, que é falsa: o trabalho depende do caminho, e os ciclos ABCD e ACD têm áreas internas diferentes. Deixa de fora IV, que é verdadeira.",
-    "B": "Inclui I e V, falsas: o trabalho de A a B é a área sob AB até o eixo do volume, não a área interna de ABCD.",
-    "C": "Inclui I, falsa (trabalho depende do caminho), e deixa de fora II, verdadeira: em BC e DA o volume é constante, W = 0 e ΔU = Q.",
-    "D": "Inclui V, falsa: a área interna de ABCD é o trabalho do ciclo, não o de A a B. Deixa de fora III, verdadeira: no ciclo, Q = W."
+    "A": "Sai de achar que o trabalho depende só dos pontos de saída e chegada, como a energia interna. Ele depende do caminho: ABCD e ACD têm áreas diferentes, e a I é falsa.",
+    "B": "Sai de achar que o trabalho não depende do caminho (I) e que o de A a B é a área dentro do ciclo (V). O trabalho de A a B é a área sob AB até o eixo do volume.",
+    "C": "Acerta a III e a IV, mas aceita a I, como se o trabalho não dependesse do caminho. E deixa de fora a II: com volume constante, W = 0 e ΔU = Q.",
+    "D": "Sai de tomar a área dentro de ABCD como o trabalho de A a B. Ela é o trabalho do ciclo. E deixa de fora a III: num ciclo ΔU = 0, então Q = W."
    },
-   "armadilha": "Trocar a área sob o trecho AB (trabalho de A a B) pela área interna do ciclo (trabalho do ciclo inteiro).",
+   "armadilha": "Tomar a área dentro de ABCD como o trabalho de A a B e marcar D. Essa área é o trabalho do ciclo todo; o de A a B é a área sob AB até o eixo.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre o diagrama p × V da Figura 5 são verdadeiras.",
@@ -1636,24 +1655,32 @@
   ],
   "quadro": [
    {
-    "linha": "AB, CD: p constante | BC, DA: V constante",
-    "nota": "IV verdadeira"
+    "linha": "AB e CD: pressão constante",
+    "nota": "isobáricas"
    },
    {
-    "linha": "BC, DA: W = 0 → ΔU = Q",
-    "nota": "II verdadeira"
+    "linha": "BC e DA: volume constante",
+    "nota": "isocóricas: IV verdadeira"
    },
    {
-    "linha": "ciclo: ΔU = 0 → Q = W",
-    "nota": "III verdadeira"
+    "linha": "ΔU = Q − W → ΔU = Q − 0 → ΔU = Q",
+    "nota": "BC e DA: II verdadeira"
    },
    {
-    "linha": "W(A → B) = p_A · (V_B − V_A) ≠ área de ABCD",
-    "nota": "V falsa"
+    "linha": "0 = Q − W → Q = W",
+    "nota": "ciclo: III verdadeira"
    },
    {
-    "linha": "área(ABCD) ≠ área(ACD)",
-    "nota": "I falsa: trabalho depende do caminho"
+    "linha": "V: diz que o trabalho de A a B é a área de ABCD: falsa",
+    "nota": "é a área sob AB, até o eixo"
+   },
+   {
+    "linha": "área de ACD < área de ABCD",
+    "nota": "AC passa por dentro"
+   },
+   {
+    "linha": "I: diz que o trabalho é igual pelos dois caminhos: falsa",
+    "nota": "as áreas são diferentes"
    }
   ],
   "visual": null,
@@ -1666,6 +1693,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
