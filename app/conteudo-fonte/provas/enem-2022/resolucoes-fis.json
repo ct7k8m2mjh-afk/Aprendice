@@ -1519,39 +1519,39 @@
    "pista": "Calcule primeiro quantos watts elétricos sai de cada metro quadrado de painel.",
    "passos": [
     {
-     "faz": "Potência útil por metro quadrado",
-     "conta": "0,2 · 1500 W/m² → 300 W/m²",
-     "porque": "Só 20% da luz que chega vira eletricidade; cada metro quadrado entrega 300 W.",
+     "faz": "Ache o que cada metro quadrado gera",
+     "conta": "P(1 m²) = η × I → P(1 m²) = 0,20 × 1500 → P(1 m²) = 300 W",
+     "porque": "Irradiância (I) é a potência da luz em cada metro quadrado: 1500 W. A eficiência (η) diz que só 20%, ou 0,20, vira eletricidade.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe a potência do parque para watt",
-     "conta": "150 MW → 150 · 10⁶ W",
-     "porque": "A irradiância está em W/m², então a potência do parque tem de estar em W.",
+     "conta": "P = 150 MW → P = 150 × 10⁶ W",
+     "porque": "A pergunta é a área total, então vale a potência das duas usinas juntas. Mega (M) é um milhão, 10⁶, e a irradiância está em watt.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida pela potência por m²",
-     "conta": "A = (150 · 10⁶)/300 → A = 0,5 · 10⁶ → A = 500000 m²",
-     "porque": "Cada metro quadrado dá 300 W; o número de metros quadrados é a potência total dividida por isso.",
+     "faz": "Divida pelo que cada m² gera",
+     "conta": "A = P/P(1 m²) → A = (150 × 10⁶)/300 → A = 500 000 m²",
+     "porque": "Cada m² dá 300 W. O número de metros quadrados é quantas vezes 300 W cabem na potência total.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
+     "faz": "Conclua",
      "conta": "A = 500 000 m²",
-     "porque": "É a área total que produz os 150 MW das duas usinas juntas.",
+     "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 500 000 m².",
    "checagem": "Faça o caminho inverso: 500 000 m² recebem 500 000 · 1 500 = 750 MW de luz; 20% disso são 150 MW, exatamente a potência instalada do parque.",
    "erradas": {
-    "A": "Sai de usar os 300 dos 300 GWh como se fossem 300 MW: (300 · 10⁶)/300 = 1 000 000 m². GWh é energia, a potência do parque é 150 MW.",
-    "C": "Sai de usar a potência de uma usina só: (75 · 10⁶)/300 = 250 000 m². O parque tem duas usinas, total de 150 MW.",
-    "D": "Sai de esquecer a eficiência: (150 · 10⁶)/1500 = 100 000 m². Só 20% da luz vira eletricidade.",
-    "E": "Sai de multiplicar pela eficiência em vez de dividir: (150 · 10⁶ · 0,2)/1500 = 20 000 m². Painel menos eficiente precisa de mais área."
+    "A": "Sai de usar os 300 GWh como se fossem 300 MW: (300 × 10⁶)/300 = 1 000 000 m². GWh é energia; a potência do parque é 150 MW.",
+    "C": "Sai de usar a potência de uma usina só: (75 × 10⁶)/300 = 250 000 m². O parque tem duas usinas, 150 MW no total.",
+    "D": "Sai de esquecer a eficiência: (150 × 10⁶)/1500 = 100 000 m². Só 20% da luz vira eletricidade: cada m² dá 300 W.",
+    "E": "Sai de multiplicar pela eficiência em vez de dividir: (150 × 10⁶ × 0,20)/1500 = 20 000 m². Painel que aproveita só 20% precisa de mais área, não de menos."
    },
-   "armadilha": "Os 300 GWh por ano são energia, não potência; a conta usa os 150 MW e a eficiência dividindo, não multiplicando.",
+   "armadilha": "Usar os 300 GWh, que são energia de um ano, como potência: (300 × 10⁶)/300 = 1 000 000 m², a A. A conta usa a potência, 150 MW.",
    "alerta": "",
    "essencial": {
     "pede": "A área total de painéis para gerar 150 MW com irradiância de 1500 W/m² e eficiência de 20%.",
@@ -1567,16 +1567,36 @@
   ],
   "quadro": [
    {
-    "linha": "0,2 · 1500 = 300 W/m²",
-    "nota": "potência útil por metro quadrado"
+    "linha": "P(1 m²) = η × I",
+    "nota": "eficiência vezes irradiância"
    },
    {
-    "linha": "150 MW = 150 · 10⁶ W",
-    "nota": "potência do parque em watt"
+    "linha": "P(1 m²) = 0,20 × 1500",
+    "nota": "20% de 1500 W"
    },
    {
-    "linha": "A = (150 · 10⁶)/300 = 500000 m²",
-    "nota": "potência total dividida pela potência por m²"
+    "linha": "P(1 m²) = 300 W",
+    "nota": "por metro quadrado"
+   },
+   {
+    "linha": "P = 150 MW",
+    "nota": "as duas usinas juntas"
+   },
+   {
+    "linha": "P = 150 × 10⁶ W",
+    "nota": "mega vale um milhão"
+   },
+   {
+    "linha": "A = P/P(1 m²)",
+    "nota": "quantos m² são precisos"
+   },
+   {
+    "linha": "A = (150 × 10⁶)/300",
+    "nota": "substitui"
+   },
+   {
+    "linha": "A = 500 000 m²",
+    "nota": "área total"
    }
   ],
   "visual": null,
@@ -1591,6 +1611,7 @@
    "lote": "fis-0067"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
