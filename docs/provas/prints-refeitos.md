@@ -746,3 +746,11 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-22 | fatec-2026-2 | 11 | Pd818e3b8 | 1000x594 | 1000x560 | 5: 26,174,555,470 |
 | 2026-12-22 | fatec-2026-2 | 12 | Pa09f3ab5 | 1000x614 | 1000x595 | 5: 26,174,555,367; 5: 26,471,555,592 |
 | 2026-12-22 | fatec-2026-2 | 13 | Pecca1e7f | 1000x611 | 1000x589 | 5: 26,174,555,367; 5: 26,594,555,712 |
+| 2026-12-22 | ufrr-2022 | 4 | P0be2beea | 574x756 | 1000x1352 | 3: 298,576,562,746; 4: 26,36,290,224 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47465, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | ufrr-2022 | 5 | P1508355a | 574x1351 | 1000x2428 | 4: 26,225,290,746; 4: 298,36,562,157 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47465, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | ufrr-2022 | 47 | Pa525faaf | 574x1155 | 1000x2080 | 14: 298,534,562,746; 15: 26,36,290,374 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47465, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | ufrr-2026 | 12 | Pe9220ef7 | 570x726 | 1000x1328 | 7: 26,36,290,386 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47796, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | ufrr-2026 | 13 | P9ec813b5 | 570x589 | 1000x1109 | 7: 26,391,290,684 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47796, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | ufrr-2026 | 53 | P2ad15810 | 575x754 | 1000x1346 | 18: 26,565,290,746; 18: 298,36,562,211 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47796, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | ufrr-2026 | 69 | Pcadfda91 | 575x792 | 1000x1418 | 26: 26,546,290,746; 26: 298,36,562,211 (PDF do pacote vestibular.brasilescola.uol.com.br/baixar/47796, porque o editais.ufrr.br não respondeu) |
+| 2026-12-22 | unifor-2026-2 | 29 | P4ce35657 | 983x1446 | 1000x2508 | 23: 312,83,572,735 |

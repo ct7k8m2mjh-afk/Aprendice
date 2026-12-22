@@ -40,22 +40,22 @@ CLARO = ('unitins-2023-2', 'unitins-2026-2')
 # figura, tabela ou quadro com borda perto da beira: o que NÃO é moldura da página. (o quê, de, até): m = em pé para dentro da
 # beira, M = qualquer em pé, d = deitado, p = fim do print; alturas em fração do print. Visto um a um em 22/12/2026.
 FICA = {
-    'ufrr-2021': {27: ('m', .3, .5), 60: ('md', 0, 1), 66: ('Md', 0, 1), 68: ('Md', 0, 1)},
+    'ufrr-2021': {70: ('Md', .44, .61), 71: ('Md', .44, .61), 27: ('m', .3, .5), 60: ('md', 0, 1), 66: ('Md', 0, 1), 68: ('Md', 0, 1)},
     'ufrr-2022': {60: ('m', 0, 1)},
-    'ufrr-2023': {21: ('mdp', .4, 1), 24: ('m', .4, .7), 34: ('md', .438, .8), 39: ('md', .3, .6)},
+    'ufrr-2023': {12: ('d', 0, 1), 21: ('mdp', .4, 1), 24: ('m', .4, .7), 34: ('md', .438, .8), 39: ('md', .3, .6)},
     'ufrr-2025': {15: ('Md', 0, 1)},
     'unemat-2023': {5: ('d', .1, .4), 7: ('m', 0, 1)},
     'unemat-2024-1': {11: ('m', 0, 1), 14: ('d', 0, 1)},
     'unemat-2025-1': {9: ('m', 0, 1), 15: ('md', .18, .31)},
-    'unemat-2026-1': {8: ('d', 0, 1), 22: ('m', 0, 1)},
+    'unemat-2026-1': {15: ('M', .2, .45), 8: ('d', 0, 1), 22: ('m', 0, 1)},
     'unitins-2023-1-c2': {11: ('dp', 0, 1)},
     'unitins-2023-2': {9: ('Md', 0, 1), 49: ('Md', 0, 1)},
-    'unitins-2024-2': {22: ('md', 0, 1)},
+    'unitins-2024-2': {22: ('Md', .2, .61)},
     'unitins-2025-1': {28: ('d', 0, 1)},
-    'unitins-2025-2': {12: ('m', 0, 1), 15: ('d', .185, .27), 23: ('d', 0, 1)},
+    'unitins-2025-2': {48: ('d', 0, 1), 12: ('m', 0, 1), 15: ('d', .185, .27), 23: ('d', 0, 1)},
     'unitins-2026-1-c2': {28: ('dp', 0, 1)},
     'unitins-2026-1': {14: ('m', 0, 1), 34: ('m', 0, 1), 35: ('m', 0, 1)},
-    'unitins-2026-2': {22: ('d', 0, 1), 49: ('Mm', 0, 1), 50: ('Mm', 0, 1)},
+    'unitins-2026-2': {22: ('d', 0, 1), 49: ('Md', 0, .6), 50: ('Md', 0, .6)},
     'cmmg-2021-2': {7: ('d', .18, .46)},
     'pucpr-2025-1': {28: ('d', .05, 1)}, 'pucpr-2026-1': {25: ('d', .05, 1)}, 'pucpr-2026-2': {51: ('d', .05, 1)},
     'ueg-medicina-2026-1': {22: ('p', 0, 1)}, 'ufsm-2026': {93: ('p', 0, 1)}, 'enem-2020': {113: ('p', 0, 1)}, 'puccampinas-2022': {23: ('p', 0, 1)},
@@ -98,6 +98,28 @@ def texto(t, a, b):
     return [c for c in corridas(t[a:b].any(1), 2, 2) if c[1] - c[0] > .008 * w and t[a + c[0]:a + c[1] + 1].any(0).sum() > .018 * w]
 
 
+def rente(o, t):
+    """encolhe a folga da tampa do lado em que há letra encostada no risco"""
+    p, a, q, b, lado, por = (int(v) if not isinstance(v, str) else v for v in o)
+    h, w = t.shape
+    a, b, p, q = max(0, a), min(h, b), max(0, p), min(w, q)
+    z = (t if lado == 'e' else t[:, ::-1])[a:b, p:q]
+    if por == 'deitado':
+        tinta, cheio = z.any(1), np.flatnonzero(z.mean(1) > .6)
+        if len(cheio):
+            cima, baixo = np.flatnonzero(tinta[:cheio[0]]), np.flatnonzero(tinta[cheio[-1] + 1:])
+            # a emenda entre as duas folhas (dois riscos com um cisco no meio) só encolhe para fora
+            b = a + cheio[-1] + 1 + (baixo[0] if len(baixo) else len(tinta) - cheio[-1] - 1)
+            a = a + (cima[-1] + 1 if len(cima) else 0)
+    elif por == 'moldura':
+        tinta, cheio = z.any(0), np.flatnonzero(z.mean(0) > .5)
+        if len(cheio):
+            dentro = np.flatnonzero(tinta[cheio[-1] + 1:])
+            q = p + cheio[-1] + 1 + (dentro[0] if len(dentro) else len(tinta) - cheio[-1] - 1)
+    # meio ponto de folga: na tela o print encolhe e a beira do risco espalha
+    return [int(p), max(0, float(a) - .5), float(q) + .5, float(b) + .5, lado, por] if por in ('deitado', 'moldura') else [int(p), int(a), int(q), int(b), lado, por]
+
+
 def fica(prova, n, o, h, w):
     """esta tampa está em cima de figura, tabela ou quadro da questão?"""
     q = FICA.get(prova, {}).get(n)
@@ -119,6 +141,14 @@ def um(arg):
     t[:y0] = False
     t[y1:] = False
     ret = []
+    topo = None
+    # Unitins 2024/2: a caixinha do número, vazia, no alto do print
+    if prova == 'unitins-2024-2':
+        caixa = [c for c in riscos_deitados(t[:y0 + int(.14 * w)], .2) if c[3] - c[2] < .5 * w and c[2] < .03 * w]
+        if caixa and len(texto(t, y0, caixa[-1][1])) <= 1:
+            topo = caixa[-1][1] + 4
+            t[:topo] = False
+            y0 = topo
     if prova.startswith(MOLDURA):
         lim = int(.115 * w)
         pes = {'e': riscos_em_pe(t, lim, max(26, int(.05 * w))), 'd': riscos_em_pe(t[:, ::-1], lim, max(26, int(.05 * w)))}
@@ -131,13 +161,23 @@ def um(arg):
                 if b - a < (.05 if liga else .16) * w and not (a - y0 < 8 or y1 - b < 8):
                     continue
                 # tabela: riscos deitados saindo do meio do risco
-                sai = sum(1 for c in riscos_deitados(z[a + 8:max(a + 9, b - 8), x1 + 1:], .1) if c[2] < 6)
+                m = z[a + 8:max(a + 9, b - 8), x1 + 1:]
+                sai = sum(1 for c in riscos_deitados(m, .1) if c[2] < 6 and m[c[0]:c[1] + 1, c[2]:c[3]].mean() > .9)      # linha cheia: letra não conta
                 if sai:
                     continue
                 ret.append([max(0, x0 - 2), max(y0, a - 3), x1 + 3, min(y1, b + 4), lado, 'moldura'])
+        # na emenda o texto encosta no risco: vale o risco de ponta a ponta com texto de um lado e vazio do outro (sublinhado e
+        # linha de figura têm coisa dos dois lados)
+        colado = []
+        dentro, vao = slice(int(.05 * w), int(.95 * w)), max(12, int(.02 * w))
+        for a, b, p, q in riscos_deitados(t, .86):
+            cima, baixo = t[max(y0, a - vao):max(0, a - 1), dentro].any(), t[b + 2:b + vao, dentro].any()
+            if cima != baixo:
+                colado.append((a, b, p, q))
+        dei = [c for c in dei if not any(c[0] <= d[1] and c[1] >= d[0] for d in colado)] + colado
         for a, b, p, q in dei:
             viz = np.r_[t[max(0, a - 3):a, p:q], t[b + 1:b + 4, p:q]]
-            if len(viz) and viz.mean() > .03:
+            if len(viz) and viz.mean() > .03 and (a, b, p, q) not in colado:
                 continue
             # as pontas chegam à beira ou a um risco em pé da moldura
             ex = lambda v, lado: v <= .03 * w or any(o[5] == 'moldura' and o[4] == lado and abs(o[0] + 2 - v) < 12 for o in ret)
@@ -157,6 +197,21 @@ def um(arg):
                 continue
             ret.append([max(0, p - 2), max(0, a - 2), min(w, q + 3), b + 3, 'e', 'deitado'])
     ret = [o for o in ret if not fica(prova, n, o, h, w)]
+    # toco do quadro que sobrou na mesma beira
+    for lado in 'ed':
+        fs = [o for o in ret if o[5] == 'moldura' and o[4] == lado and o[2] < .035 * w]
+        if fs:
+            x = max(o[2] for o in fs)
+            z = (t if lado == 'e' else t[:, ::-1])[:, :x + 3].copy()
+            for o in ret:
+                if o[4] == lado or o[5] == 'deitado':
+                    z[int(o[1]):int(o[3])] = False
+            for a, b in corridas(z.any(1), 2, 2):
+                # só colado na ponta do risco ou no alto do print: longe disso é letra fina ("i", "l") de linha sem margem
+                if min([a - y0] + [min(abs(a - o[3]), abs(o[1] - b)) for o in fs]) > 14:
+                    continue
+                if not z[a:b + 1, x:].any() and not fica(prova, n, [0, a, x, b, lado, 'moldura'], h, w):
+                    ret.append([0, max(0, a - 1), x, b + 2, lado, 'moldura'])
     # as duas metades da folha: o pé de uma coluna, um cisco e o alto da outra saem numa tampa só
     dd = sorted((o for o in ret if o[5] == 'deitado'), key=lambda o: o[1])
     for c, d in zip(dd, dd[1:]):
@@ -206,14 +261,11 @@ def um(arg):
                 fim = min(corte - 1, int(tinta[-1]) + 1 + max(8, int(.014 * w)))
                 if y1 - fim > .012 * w and not fica(prova, n, [0, fim, w, h, 'e', 'pe'], h, w):
                     ret = [r for r in ret if r[1] < fim - 2] + [[0, fim, w, h, 'e', 'pe']]
-    # Unitins 2024/2: a caixinha do número, vazia, no alto do print
-    if prova == 'unitins-2024-2':
-        caixa = [c for c in riscos_deitados(t[:y0 + int(.14 * w)], .2) if c[3] - c[2] < .5 * w and c[2] < .03 * w]
-        if caixa and len(texto(t, y0, caixa[-1][1])) <= 1:
-            fim = caixa[-1][1] + 4
-            ret = [r for r in ret if r[3] > fim] + [[0, 0, w, fim, 'e', 'topo']]
+    if topo:
+        ret = [r for r in ret if r[3] > topo] + [[0, 0, w, topo, 'e', 'topo']]
     if not ret:
         return None
+    ret = [rente(o, t) for o in ret]
     out = []
     for p, a, q, b, lado, por in ret:
         if lado == 'd':
