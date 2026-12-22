@@ -1,0 +1,17 @@
+from kit import *
+o=[]
+mesa=poli((20,300),(380,300),(410,360),(0,360))
+o.append(forma(mesa,P.madeira,sombra=0,dentro=[veio(0,300,410,60,7)]))
+o.append(forma(poli((0,360),(410,360),(410,370),(0,370)),P.madeira_esc,0))
+corpo=curva('M150 150L158 316Q200 326 242 316L250 150Z')
+o.append(forma(corpo,P.vidro,sombra=7))
+o.append(traco(corpo.paralela(6).parte((157,152),(243,152)),1.2,P.tinta2))
+o.append(brilho([(168,180),(171,240),(173,290)],5))
+o.append(forma(elipse(200,150,50,9),P.vidro_claro,0,esp=1.6))
+L=eixo(215,300,-68); colher=forma(tubo([L(0),L(230)],[7,9],ini='redonda'),P.aco)
+o.append(recorta(poli((100,0),(400,0),(400,149),(100,149)),colher))
+braco=tubo([(400,250),(340,225),(282,232)],[52,44,34]); o.append(forma(braco,P.bege,dentro=[dobra([(352,204),(346,220),(332,230)]),costura(curva([(296,214),(293,232),(297,250)]))]))
+m,pulso=punho(70,200,gira=8,esc=.6,pele=P.pele_media,cabo=forma(tubo([(62,110),(76,300)],[12,13],ini='redonda'),P.coral),largo=12); o.append(m)
+o.append(forma([(300,60),(350,40),(390,70),(372,110),(318,108)],P.lilas,sombra=(-6,-9),luz=[(318,62),(336,54),(340,62),(322,72)],dentro=hachura(345,80,45,30)))
+o.append(ponto(330,80,3)); o.append(risco([(300,20),(330,14),(360,18)]))
+grava('exemplo.svg',svg(420,400,*o,halo=.9,nome='exemplo'))
