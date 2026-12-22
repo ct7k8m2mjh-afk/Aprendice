@@ -38,6 +38,33 @@ function semNumeracao(t: string, materia?: string): string {
   });
 }
 
+/** Linha justificada que o PDF entregou uma palavra por vez ("Só / que / a / partir / deste / ano"): quatro ou mais linhas
+ *  seguidas de uma palavra só voltam a ser uma linha. Só quando é frase: tem palavra de ligação no meio, ou a linha de cima ou a
+ *  de baixo, comprida, é a mesma frase. Lista em coluna ("into, / by, / from,", "fast / hard / good"), sigla e letra solta de
+ *  figura ficam como estão. */
+const LIGA = /^(?:[aoeàéy]|[ao]s|às?|aos?|d[aeo]s?|em|n[ao]s?|que|com|como|para|por|pel[ao]s?|um|uns|umas?|não|se|ou|the|of|to|and|in|is|are|that|for|on|with|by|an)$/;
+const PALAVRA_SO = new RegExp(`^(?!\\(?(?:[A-E]|[a-e]|[IVX]{1,5})[).]$)\\S*[${LETRA}]\\S*$`, 'i');
+/** ponto final seguido de maiúscula e hífen no fim da palavra ficam na quebra (a regra do hífen decide depois) */
+const cola = (a: string, b: string) => !/-$/.test(a) && !(/(?:[^\p{Lu}.]|\.\.)[.!?:][”"’)]?$/u.test(a) && /^[“"‘(]?\p{Lu}/u.test(b));
+const mesmaFrase = (a: string, b: string) => cola(a, b) && new RegExp(`[${LETRA},]$`, 'i').test(a) && new RegExp(`^[${LETRA}]`).test(b)
+  && !/^[a-e]\s?[).]/.test(b) && !ENDERECO.test(a) && !ENDERECO.test(b);
+function semPalavraPorLinha(ls: string[]): string[] {
+  const out: string[] = [], comprida = (x: string) => x.split(' ').length >= 4;
+  for (let i = 0; i < ls.length; i++) {
+    let j = i;
+    while (j < ls.length && PALAVRA_SO.test(ls[j]) && !ENDERECO.test(ls[j])) j++;
+    const p = ls.slice(i, j), cima = out[out.length - 1] || '', baixo = ls[j] || '', longas = p.filter((x) => x.replace(/[^\p{L}]/gu, '').length >= 5).length;
+    const frase = p.length >= 4 && longas > 0 && p.filter((x) => /[,;]$/.test(x)).length <= p.length / 2
+      && ((longas > 1 && p.slice(1).some((x) => LIGA.test(x))) || (comprida(cima) && mesmaFrase(cima, p[0])) || (comprida(baixo) && mesmaFrase(p[p.length - 1], baixo)));
+    if (!frase) { out.push(...ls.slice(i, Math.max(j, i + 1))); i = Math.max(j, i + 1) - 1; continue; }
+    if (out.length && mesmaFrase(cima, p[0])) out[out.length - 1] += ' ' + p.shift(); else out.push(p.shift()!);
+    for (const x of p) { if (cola(out[out.length - 1], x)) out[out.length - 1] += ' ' + x; else out.push(x); }
+    if (j < ls.length && mesmaFrase(out[out.length - 1], baixo)) { out[out.length - 1] += ' ' + baixo; j++; }
+    i = j - 1;
+  }
+  return out;
+}
+
 /** a frase de cima pede um número ("responda às questões 13 e" / "14.", "para responder a QUESTÃO" / "21."): ele fica */
 const PEDE_NUMERO = /(?:^|[\s(])(?:e|a|ao|à|às|and|to|de|n[º°o]\.?|quest(?:ão|ões|oes|ao)|questions?|itens|item|textos?)$/i;
 
@@ -50,7 +77,7 @@ export function textoDoPrint(bruto: string, { numero, comNumero = false, materia
     .replace(/(?<!\bm)([aiu]çã) o(?![a-zà-ÿ])/g, '$1o');                           // "consolidaçã o"
   if (!comNumero) t = semNumeroDaQuestao(t, Number(String(numero ?? '').match(/\d+/)?.[0]) || 0);
   const verso = materia === 'por' || materia === 'ing', minimo = verso ? 60 : 30;
-  const ls = t.split('\n');
+  const ls = semPalavraPorLinha(t.split('\n'));
   let out = ls[0] || '';
   for (let i = 1; i < ls.length; i++) {
     const a = ls[i - 1], b = ls[i];

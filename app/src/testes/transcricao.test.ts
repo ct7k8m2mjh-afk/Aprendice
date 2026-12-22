@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { juntaQuebrasDoPdf, perdeDestaque } from '../logica/transcricao';
+import { blocosDoParagrafo, juntaQuebrasDoPdf, perdeDestaque } from '../logica/transcricao';
 
 // Revisão do site de 19/11/2026 (questao-correcao.md itens 4 e 5): transcrição organizada como a banca organizou
 describe('quebras de linha da transcrição', () => {
@@ -42,5 +42,20 @@ describe('sublinhado da prova', () => {
     expect(perdeDestaque(tr('Em “não __trai__ a sua existência”, o termo sublinhado pode ser substituído por:'))).toBe(false);
     expect(perdeDestaque(tr('Complete a lacuna: o ______ do texto.'))).toBe(false);
     expect(perdeDestaque(undefined)).toBe(false);
+  });
+});
+
+// Conferência de 22/12/2026: verso com destaque não vira estrofe à parte (URCA 2027/1 q100 e q102, UEMA PAES 2020 q24)
+describe('destaque dentro da estrofe', () => {
+  it('a linha inteira, ou só a primeira palavra, em negrito ou itálico fica na estrofe dela', () => {
+    for (const t of [
+      '[...]\nA verdade é que você (todo o brasileiro)\nTem sangue crioulo\nTem cabelo duro\n**Sarará crioulo**”',
+      '[...]\nPor mais que a gente faça, à noite ele entra\n**Imperceptivelmente** em nosso quarto!”',
+      '**[...]**\n**Atravessamos o mar Egeu**\n**Um barco cheio de fariseus**\nCom os Cubanos\nSírios, ciganos',
+      '~~Coffea arabica~~ - tetraploide, possui 44 cromossomos e\n~~Coffea canefora~~ - diploide, possui 22 cromossomos.',
+    ]) expect(blocosDoParagrafo(t)).toEqual([t]);
+  });
+  it('bloco marcado de várias linhas continua separado da prosa em volta', () => {
+    expect(blocosDoParagrafo('Leia o trecho.\n~~um verso\noutro verso~~\nNeste trecho')).toEqual(['Leia o trecho.', '~~um verso\noutro verso~~', 'Neste trecho']);
   });
 });

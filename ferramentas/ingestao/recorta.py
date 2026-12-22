@@ -12,7 +12,7 @@ de cada questão ("Questão 07", "{07}", "07 -", ...). Uma questão vai da sua �
 (outra âncora, um corte como cabeçalho de seção, ou o fim do enunciado no caderno comentado), podendo
 atravessar colunas e páginas; os pedaços são empilhados num print só.
 """
-import json, os, re, sys, hashlib, unicodedata
+import json, os, re, sys, hashlib, shutil, unicodedata
 from io import BytesIO
 from pathlib import Path
 
@@ -1111,6 +1111,29 @@ def neutraliza(im, clip, trechos, escala, faixas, figuras=(), tinta=0):
     return Image.fromarray(a.astype('uint8'))
 
 
+def confere_tom(pdf, segs, letra, coloridos, certas, cores=(), n_alts=5):
+    """Avisos do que a limpeza da cor não resolve sozinha e não para o recorte: [frase].
+    - a letra certa impressa em tom diferente das outras (preta entre cinzas ou azuis, por baixo do marca-texto: PUCPR 2026/1
+      q48, q49, q50 e q52): o marca-texto some, mas a certa continua se destacando. Igualar à mão;
+    - questão sem letra de gabarito (anulada) com destaque que ficou no print (carimbo que cruza imagem)."""
+    if letra in tuple('ABCDE'):
+        rot = rotulos(pdf, segs, n_alts)
+        outras = [v[4] for k, v in rot.items() if k != letra]
+        if letra not in rot or not outras or rot[letra][4] in cores:
+            return []
+        comum = max(set(outras), key=outras.count)
+
+        def tom(c):
+            return ((c >> 16 & 255) + (c >> 8 & 255) + (c & 255)) / 3
+        return ['tom da certa diferente das outras: igualar à mão'] if abs(tom(rot[letra][4]) - tom(comum)) > 8 else []
+    dentro = [(p, nuc) for p, r in segs for nuc, _f, _c in (coloridos or {}).get(p, []) if nuc.intersects(r)]
+    if not dentro:
+        return []
+    cruza = any(alt.contains(meio(nuc)) and any(nuc.intersects(g_) for g_ in ct['figuras'].get(p, []))
+                for ct in certas for q, alt in ct['alternativas'] for p, nuc in dentro if p == q)
+    return ['destaque não limpo (questão sem gabarito)'] if cruza or not certas else []
+
+
 def confere_faixa(antes, depois, pode):
     """Trava da limpeza de cor: nenhum ponto pode mudar fora de `pode` (faixa da alternativa certa, sem as figuras)."""
     import numpy as np
@@ -1765,6 +1788,14 @@ def numeros_do_caderno(cads, questoes):
 
 
 def processa(pid, amostra=False, so_texto=False):
+    """Recorta a prova. Se parar no meio (aviso de cor ou erro), a pasta q/ e o prova.json que já existiam ficam intactos."""
+    try:
+        return _processa(pid, amostra, so_texto)
+    finally:
+        shutil.rmtree(SAIDA / pid / 'q.novo', ignore_errors=True)
+
+
+def _processa(pid, amostra=False, so_texto=False):
     cfg = PROVAS[pid]
     global _GIRADO_RX, _TEXTO_EM_ORDEM, _SEM_ROTULO, _TEXTO_APAGAR, _NA_COLUNA, _OCR_RUIDO, _NUM_TOPO
     _SEM_ROTULO = bool(cfg.get('texto_sem_rotulo'))
@@ -1776,16 +1807,18 @@ def processa(pid, amostra=False, so_texto=False):
     pasta = ENTRADA / pid
     man = json.loads((pasta / 'manifesto.json').read_text())
     destino = SAIDA / pid
-    import shutil
     anteriores = {}
     cls_anterior = {}   # classificação já feita (para 'area_da_materia')
     if cfg.get('area_da_materia') and (destino / 'prova.json').exists():
         cls_anterior = {q['n']: q for q in json.loads((destino / 'prova.json').read_text())['questoes']}
     if so_texto:   # refaz só a transcrição, reaproveitando os prints já gerados
         anteriores = {q['n']: q for q in json.loads((destino / 'prova.json').read_text())['questoes']}
-    elif (destino / 'q').exists():
-        shutil.rmtree(destino / 'q')  # nunca misturar recortes de uma rodada anterior
-    (destino / 'q').mkdir(parents=True, exist_ok=True)
+    # os prints novos vão para q.novo e só entram no lugar de q/ no fim, sem aviso de cor: se o recorte parar, os prints que
+    # estão no ar (vários corrigidos à mão) ficam como estavam. A troca é da pasta inteira: não mistura duas rodadas
+    pasta_q = destino / ('q' if so_texto else 'q.novo')
+    if not so_texto:
+        shutil.rmtree(pasta_q, ignore_errors=True)
+    pasta_q.mkdir(parents=True, exist_ok=True)
     questoes = {}
     relatorio = {'sem_gabarito': [], 'anuladas': [], 'faltando': [], 'duplicadas': [], 'suspeitas': []}
     gab = cfg['gabarito'](pasta) if cfg.get('gabarito') else {}
@@ -2053,6 +2086,9 @@ def processa(pid, amostra=False, so_texto=False):
                     except CorForaDaFaixa as e_:
                         avisos_cor.append(f'{pid} questão {n}: {e_}')
                         continue
+                    for av_ in confere_tom(pdf, segs, letra, coloridos, certas_de[n], cfg['neutralizar_cores'], cfg.get('alternativas', 5)):
+                        relatorio['suspeitas'].append(n)
+                        print(f'{pid} questão {n}: {av_}', file=sys.stderr)
                     # questão que leva junto o texto de outra ('anexa'): a resposta da outra também é limpa
                     certas = [ct_ for m_, l_ in certas_de.items() if any(sg in sup + segs for sg in segs_de.get(m_, [])) for ct_ in l_]
                 try:
@@ -2080,7 +2116,7 @@ def processa(pid, amostra=False, so_texto=False):
                 relatorio.setdefault('suspeitas', []).append(n)
                 continue
             if not so_texto and (not amostra or len(questoes) < 6):
-                img.save(destino / 'q' / f'{n:03d}.webp', 'WEBP', quality=80, method=6)
+                img.save(pasta_q / f'{n:03d}.webp', 'WEBP', quality=80, method=6)
             # questão só de texto: transcrição fiel da camada de texto (nunca com figura, fórmula ou OCR)
             # 'sem_transcricao': True (prova toda) ou números do site — a transcrição não fica fiel: fica o print
             st = cfg.get('sem_transcricao')
@@ -2162,6 +2198,9 @@ def processa(pid, amostra=False, so_texto=False):
                     q[k] = antes[q['id']][k]
     if so_texto:   # a lista de fora (anuladas etc.) é a da rodada completa anterior
         prova['fora'] = json.loads((destino / 'prova.json').read_text()).get('fora', {})
+    if not so_texto:
+        shutil.rmtree(destino / 'q', ignore_errors=True)
+        pasta_q.rename(destino / 'q')
     (destino / 'prova.json').write_text(json.dumps(prova, ensure_ascii=False, indent=1) + '\n')
     return prova
 

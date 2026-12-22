@@ -220,6 +220,87 @@ def test_letra_vermelha_vira_o_tom_das_outras():
     assert abs(tinta[1] - np.mean([tinta[0], tinta[2], tinta[3]])) < 0.03 * tinta[0], tinta
 
 
+def test_avisa_a_certa_em_tom_diferente():
+    """PUCPR 2026/1 q48–q50 e q52: por baixo do marca-texto, a certa é preta e as outras são cinza ou azul-escuras."""
+    def folha(tons, certa='D'):
+        doc = pymupdf.open()
+        pg = doc.new_page(width=400, height=200)
+        pg.insert_text((20, 30), '49. A partir do gráfico, conclui-se que', fontsize=11)
+        for k, l in enumerate('ABCDE'):
+            y = 60 + 16 * k
+            if l == certa:
+                pg.draw_rect(pymupdf.Rect(30, y - 10, 200, y + 3), color=None, fill=(0, 1, 1))
+            pg.insert_text((32, y), f'{l}) alternativa', fontsize=11, color=tuple(v / 255 for v in tons.get(l, (0x1f, 0x21, 0x23))))
+        doc = pymupdf.open('pdf', doc.tobytes())
+        segs = [(0, pymupdf.Rect(10, 15, 390, 150))]
+        col = R.trechos_coloridos(doc, (CIANO,))
+        return R.confere_tom(doc, segs, certa, col, R.faixas_da_cor(doc, segs, certa, col), (CIANO,))
+    assert folha({'D': (0, 0, 0)}), 'a certa preta entre cinzas passou sem aviso'
+    assert not folha({}), 'avisou sem diferença de tom'
+    assert not folha({'A': (0, 0, 0)}), 'avisou da errada'
+
+
+def test_avisa_destaque_de_anulada_que_ficou():
+    """PUCPR 2024/2 q6 e 2026/1 q14, q26 e q45: o destaque cruza o carimbo "QUESTÃO ANULADA" (imagem) e não há letra."""
+    def anulada(carimbo):
+        doc, segs = caderno(figura=False)
+        if carimbo:
+            b = BytesIO()
+            Image.new('RGB', (60, 20), (250, 120, 120)).save(b, 'PNG')
+            doc[0].insert_image(pymupdf.Rect(120, 215, 260, 240), stream=b.getvalue())
+            doc = pymupdf.open('pdf', doc.tobytes())
+        col = R.trechos_coloridos(doc, (CIANO,))
+        return R.confere_tom(doc, segs, 'X', col, R.faixas_da_cor(doc, segs, 'X', col), (CIANO,))
+    assert anulada(True), 'destaque por cima do carimbo passou sem aviso'
+    assert not anulada(False), 'avisou de destaque que a limpeza tira'
+
+
+def test_recorte_que_para_nao_mexe_nos_prints():
+    """Gabarito trocado: o recorte para com aviso, e a pasta q/ (com prints corrigidos à mão) e o prova.json ficam iguais."""
+    import json
+    import tempfile
+    doc = pymupdf.open()
+    doc.new_page(width=595, height=842)
+    pg = doc.new_page(width=595, height=842)
+    for n, certa in ((1, 'B'), (2, 'D')):
+        y0 = 100 + 200 * (n - 1)
+        pg.insert_text((30, y0), f'{n}. Assinale a alternativa correta sobre o assunto da questão.', fontsize=11)
+        for k, l in enumerate('ABCDE'):
+            y = y0 + 30 + 16 * k
+            if l == certa:
+                pg.draw_rect(pymupdf.Rect(48, y - 10, 220, y + 3), color=None, fill=(0, 1, 1))
+            pg.insert_text((50, y), f'{l}) alternativa {k} de teste', fontsize=11)
+    velho = R.ENTRADA, R.SAIDA
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            R.ENTRADA, R.SAIDA = Path(tmp) / 'entrada', Path(tmp) / 'saida'
+            (R.ENTRADA / 'teste-cor').mkdir(parents=True)
+            q = R.SAIDA / 'teste-cor' / 'q'
+            q.mkdir(parents=True)
+            doc.save(R.ENTRADA / 'teste-cor' / 'caderno-gabarito.pdf')
+            (R.ENTRADA / 'teste-cor' / 'manifesto.json').write_text(json.dumps({'arquivos': {'caderno-gabarito': {'url': 'https://exemplo.br', 'sha256': 'x'}}}))
+            for n in (1, 2, 3):
+                (q / f'00{n}.webp').write_bytes(b'corrigido a mao %d' % n)
+            (q.parent / 'prova.json').write_text('{"questoes": []}')
+
+            def pasta():
+                return {str(f.relative_to(q.parent)): f.read_bytes() for f in sorted(q.parent.rglob('*')) if f.is_file()}
+            antes = pasta()
+            cfg = dict(R.PROVAS['pucpr-2026-2'], total=2, gabarito=lambda _p: {1: 'B', 2: 'A'})   # a 2 está destacada na D
+            R.PROVAS['teste-cor'] = cfg
+            assert para(R.processa, 'teste-cor'), 'gabarito trocado passou'
+            assert pasta() == antes, 'o recorte que parou mexeu na pasta da prova'
+            # com o gabarito certo, a pasta inteira é trocada (o 003 da rodada antiga sai)
+            cfg['gabarito'] = lambda _p: {1: 'B', 2: 'D'}
+            p = R.processa('teste-cor')
+            assert [x['n'] for x in p['questoes']] == [1, 2]
+            assert sorted(f.name for f in q.iterdir()) == ['001.webp', '002.webp'] and not (q.parent / 'q.novo').exists()
+            assert cor(Image.open(q / '002.webp')).max() < 12, 'sobrou o destaque'
+        finally:
+            R.ENTRADA, R.SAIDA = velho
+            R.PROVAS.pop('teste-cor', None)
+
+
 if __name__ == '__main__':
     falhas = 0
     for nome, f in list(globals().items()):
