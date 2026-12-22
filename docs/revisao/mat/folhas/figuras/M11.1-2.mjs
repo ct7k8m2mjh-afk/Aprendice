@@ -1,7 +1,7 @@
 /** A caixa 6 × 3 × 2 e o cubo: em cada um, a diagonal do chão (terracota) e a que atravessa o sólido (azul). */
 import { texto, area } from './ferramentas.mjs';
 import { cav, caixa, lig, meio, reto3, tx } from './M11.1.mjs';
-export const desc = 'Uma caixa de medidas a, b e c e um cubo de aresta a. Nos dois, a diagonal do chão e a altura são os catetos de um triângulo retângulo; a hipotenusa é a diagonal que atravessa o sólido. No cubo, a do chão mede a raiz de 2 e a de dentro, a raiz de 3.';
+export const desc = 'Uma caixa de medidas a, b e c e um cubo de aresta a. Nos dois, a diagonal do chão e a altura são os catetos de um triângulo retângulo; a hipotenusa é a diagonal que atravessa o sólido. No cubo, a do chão mede a vezes raiz de 2, e a de dentro, a vezes raiz de 3.';
 export const alturas = [270, 240];
 export const desenho = (H) => {
   const yb = H >= 270 ? 235 : 205; let o = '';
