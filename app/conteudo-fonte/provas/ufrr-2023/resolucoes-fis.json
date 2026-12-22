@@ -855,39 +855,51 @@
    "pista": "Transforme \"um terço acima da superfície\" em volume submerso antes de montar o equilíbrio.",
    "passos": [
     {
-     "faz": "Ache o volume submerso",
-     "conta": "1/3 fora → V_sub = (2/3) V",
-     "porque": "\"um terço do tronco continue acima da superfície\": o que resta, 2/3, fica dentro da água.",
+     "faz": "Escreva o empuxo",
+     "conta": "E = ρa × V(sub) × g",
+     "porque": "Empuxo (E) é a força da água para cima. Vale o peso da água deslocada: densidade (ρa) vezes volume submerso dá a massa dessa água, e vezes g dá o peso. V(sub) é o volume submerso.",
      "tipo": "localizar"
     },
     {
-     "faz": "Monte o equilíbrio",
-     "conta": "m_h + ρt V = ρa × (2/3) V",
-     "porque": "Empuxo = peso total; g aparece em todos os termos e se cancela. O homem não toca a água, então não desloca água.",
+     "faz": "Ache o volume submerso",
+     "conta": "V(sub) = V − 1/3 × V = 2/3 × V",
+     "porque": "V é o volume do tronco. O enunciado pede um terço acima da superfície: os outros dois terços ficam dentro da água.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva o equilíbrio",
+     "conta": "m(homem) + m(tronco) = ρa × 2/3 × V",
+     "porque": "O conjunto flutua parado: o peso do homem mais o do tronco é igual ao empuxo. O g cancela. O homem está fora da água e não desloca nada.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque V pela massa do tronco",
+     "conta": "V = m(tronco)/ρt",
+     "porque": "Densidade é massa dividida por volume. As alternativas pedem a resposta em função da massa do tronco, sem V.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Substitua V",
+     "conta": "m(homem) + m(tronco) = (2ρa)/(3ρt) × m(tronco)",
+     "porque": "O V dá lugar a m(tronco)/ρt.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a massa do homem",
-     "conta": "m_h = (2/3) ρa V − ρt V → m_h = ρt V × (2ρa/(3ρt) − 1)",
-     "porque": "ρt V passa subtraindo; depois põe-se ρt V = m_t em evidência para aparecer a massa do tronco.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "m_h = (2ρa/(3ρt) − 1) × m_t",
-     "porque": "É a alternativa E.",
+     "conta": "m(homem) = (2ρa)/(3ρt) × m(tronco) − m(tronco) → m(homem) = ((2ρa)/(3ρt) − 1) × m(tronco)",
+     "porque": "A massa do tronco passa subtraindo. Ela aparece nos dois termos: ponha em evidência, e sobra o 1. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — (2ρa/(3ρt) − 1) da massa do tronco.",
    "checagem": "Caso particular: se ρt = (2/3) ρa, o tronco sozinho já flutua com 2/3 submersos e não sobra empuxo para o homem; a fórmula dá 2ρa/(3 · (2/3)ρa) − 1 = 1 − 1 = 0. Confere. E a expressão é adimensional, como uma fração da massa deve ser.",
    "erradas": {
-    "A": "ρa/ρt − 2/3 não confere: no caso ρt = (2/3) ρa daria 3/2 − 2/3 = 5/6, mas nesse caso o homem não pode ter massa nenhuma.",
-    "B": "2ρa − 1/(3ρt) não confere pela unidade: subtrai uma densidade (kg/m³) de um inverso de densidade (m³/kg); não pode ser uma fração da massa.",
-    "C": "(2ρa3ρt − 1) não confere pela unidade: o produto de duas densidades tem unidade (kg/m³)², e não se pode subtrair 1 dele.",
-    "D": "Sai de parar na massa por volume do tronco: m_h = V × ((2/3) ρa − ρt). Isso multiplica o volume V, não a massa do tronco; tem unidade de densidade."
+    "A": "Sai de aplicar os 2/3 ao tronco e não à água: ρa × V − 2/3 × ρt × V. Dividido por ρt × V, isso dá ρa/ρt − 2/3. O peso é do tronco inteiro; submersos são os 2/3.",
+    "B": "Quem marca B desmonta a fração: em (2ρa)/(3ρt) − 1, tudo que está em cima é dividido por tudo que está embaixo. Do jeito da B, subtraem-se grandezas de unidades diferentes.",
+    "C": "Quem marca C multiplica por 3ρt em vez de dividir. O 3 vem dos 2/3 submersos e o ρt vem de V = m/ρt: os dois ficam embaixo da fração.",
+    "D": "Sai de parar no meio: m(homem) = (2/3 × ρa − ρt) × V. Esse parêntese multiplica o volume V, não a massa do tronco; falta trocar V por m(tronco)/ρt."
    },
-   "armadilha": "Esquecer que o próprio tronco também pesa: o empuxo de 2/3 do volume sustenta o homem e o tronco juntos.",
+   "armadilha": "Pôr os 2/3 no peso do tronco em vez de no empuxo e marcar A. O tronco inteiro pesa; só 2/3 dele deslocam água.",
    "alerta": "",
    "essencial": {
     "pede": "A massa do homem como fração da massa do tronco.",
@@ -903,20 +915,24 @@
   ],
   "quadro": [
    {
-    "linha": "m_h + ρt V = ρa × (2/3) V",
-    "nota": "empuxo = peso total"
+    "linha": "E = ρa × V(sub) × g",
+    "nota": "peso da água deslocada"
    },
    {
-    "linha": "m_h = (2/3) ρa V − ρt V",
-    "nota": "ρt V passa subtraindo"
+    "linha": "V(sub) = V − 1/3 × V = 2/3 × V",
+    "nota": "dois terços do tronco"
    },
    {
-    "linha": "m_h = ρt V × ((2ρa)/(3ρt) − 1)",
-    "nota": "ρt V em evidência"
+    "linha": "m(homem) + m(tronco) = ρa × 2/3 × V",
+    "nota": "peso igual ao empuxo"
    },
    {
-    "linha": "m_h = ((2ρa)/(3ρt) − 1) × m_t",
-    "nota": "ρt V = m_t"
+    "linha": "V = m(tronco)/ρt",
+    "nota": "volume do tronco"
+   },
+   {
+    "linha": "m(homem) = ((2ρa)/(3ρt) − 1) × m(tronco)",
+    "nota": "fração da massa do tronco"
    }
   ],
   "visual": null,
@@ -929,6 +945,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

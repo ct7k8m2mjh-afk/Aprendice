@@ -984,27 +984,33 @@
    "pista": "Escreva as duas forças verticais na bola em função do volume V dela; o V vai se cancelar.",
    "passos": [
     {
-     "faz": "Monte a resultante",
-     "conta": "ρ_bola V a = ρ_bola V g − ρ_ar V g",
-     "porque": "Para baixo atua o peso; para cima, o empuxo do ar. Massa = ρ_bola × V.",
+     "faz": "Escreva o peso e o empuxo",
+     "conta": "P = ρ(bola) × V × g | E = ρ(ar) × V × g",
+     "porque": "Peso (P) é massa vezes g, e massa é densidade (ρ) vezes volume. O empuxo (E), força do ar para cima, é o peso do ar deslocado, que ocupa o mesmo volume V da bola.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a força resultante",
+     "conta": "m × a = P − E",
+     "porque": "A segunda lei de Newton diz que massa vezes aceleração é a força resultante: o peso para baixo menos o empuxo para cima. O enunciado não fala em resistência do ar; por isso ela não entra.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque pelas densidades",
+     "conta": "ρ(bola) × V × a = ρ(bola) × V × g − ρ(ar) × V × g",
+     "porque": "A massa da bola também é densidade vezes volume: m = ρ(bola) × V.",
      "tipo": "calcular"
     },
     {
      "faz": "Cancele V e isole a",
-     "conta": "a = g × (ρ_bola − ρ_ar)/ρ_bola → a = 9,80 × (10 − 1)/10",
-     "porque": "V aparece em todos os termos; o ρ_bola que multiplica a passa dividindo.",
+     "conta": "a = (ρ(bola) − ρ(ar))/ρ(bola) × g",
+     "porque": "V está em todos os termos e cancela. O ρ(bola) passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule",
-     "conta": "a = 9,80 × 0,9 = 8,82 m/s²",
-     "porque": "O empuxo tira 1/10 do peso, então a aceleração cai 10%.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "a = 8,82 m/s²",
-     "porque": "É a alternativa C.",
+     "faz": "Substitua os valores",
+     "conta": "a = (10 − 1)/10 × 9,80 = 0,9 × 9,80 = 8,82 m/s²",
+     "porque": "Do enunciado: bola com 10 kg/m³, ar com 1 kg/m³ e g = 9,80 m/s². O empuxo tira 1/10 do peso. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1013,10 +1019,10 @@
    "erradas": {
     "A": "8,10 não confere: corresponderia a um empuxo de 1,7/9,8 ≈ 17% do peso, mas a razão de densidades é 1/10 = 10%.",
     "B": "8,34 não confere: daria empuxo de cerca de 15% do peso; com ar de 1 kg/m³ e isopor de 10 kg/m³ o empuxo é 10% do peso.",
-    "D": "Sai de dividir em vez de subtrair: 9,80 × 10/11 ≈ 8,91 m/s², como se o ar somasse massa (ρ_bola + ρ_ar). O empuxo subtrai força: 9,80 × 9/10.",
+    "D": "Sai de dividir pela soma das densidades, como se o ar aumentasse a massa da bola: 10/(10 + 1) × 9,80 ≈ 8,91 m/s². O empuxo tira força: (10 − 1)/10 × 9,80 = 8,82 m/s².",
     "E": "9,12 não confere: seria uma perda de só 0,68 m/s², cerca de 7% de g; o empuxo leva 10%."
    },
-   "armadilha": "Montar a fração ao contrário, g × ρ_bola/(ρ_bola + ρ_ar) = 8,91: o empuxo reduz a força, não aumenta a massa.",
+   "armadilha": "Dividir pela soma das densidades, 10/(10 + 1) × 9,80 ≈ 8,91 (alternativa D). O empuxo tira força da bola; não aumenta a massa dela.",
    "alerta": "O texto não fala em resistência do ar; a resolução considera só o empuxo, que é o efeito da densidade do ar pedido. Com resistência do ar, a aceleração mudaria ao longo da queda.",
    "essencial": {
     "pede": "A aceleração da bola de isopor quando o ar tem densidade 1 kg/m³.",
@@ -1032,20 +1038,28 @@
   ],
   "quadro": [
    {
-    "linha": "m a = P − E",
-    "nota": "2ª lei de Newton"
+    "linha": "P = ρ(bola) × V × g",
+    "nota": "peso da bola"
    },
    {
-    "linha": "ρ_bola V a = ρ_bola V g − ρ_ar V g",
-    "nota": "forças pelo volume V"
+    "linha": "E = ρ(ar) × V × g",
+    "nota": "peso do ar deslocado"
    },
    {
-    "linha": "a = 9,80 × (10 − 1)/10",
-    "nota": "cancela V; ρ_bola passa dividindo"
+    "linha": "m × a = P − E",
+    "nota": "segunda lei de Newton"
    },
    {
-    "linha": "a = 8,82 m/s²",
-    "nota": "resultado"
+    "linha": "ρ(bola) × V × a = ρ(bola) × V × g − ρ(ar) × V × g",
+    "nota": "mesmo volume V"
+   },
+   {
+    "linha": "a = (ρ(bola) − ρ(ar))/ρ(bola) × g",
+    "nota": "aceleração"
+   },
+   {
+    "linha": "a = (10 − 1)/10 × 9,80 = 0,9 × 9,80 = 8,82 m/s²",
+    "nota": "90% de g"
    }
   ],
   "visual": null,
@@ -1058,6 +1072,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

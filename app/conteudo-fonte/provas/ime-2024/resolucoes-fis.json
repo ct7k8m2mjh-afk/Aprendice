@@ -867,45 +867,57 @@
    "pista": "Escreva o volume submerso como função da profundidade e use que o raio é igual à profundidade (ângulo reto no vértice).",
    "passos": [
     {
-     "faz": "Leia a geometria do cone",
-     "conta": "ângulo no vértice = 90° → r = y | V_sub(y) = (1/3) π y³",
-     "porque": "Com abertura de 90°, cada lado faz 45° com o eixo, e tg 45° = 1: o raio na altura y vale y.",
+     "faz": "Leia o cone na figura",
+     "conta": "r = h",
+     "porque": "O ângulo no vértice é reto: cada lado faz 45° com o eixo. Por isso, em qualquer altura, o raio é igual à altura medida desde o vértice.",
      "tipo": "localizar"
     },
     {
-     "faz": "Escreva o volume extra submerso",
-     "conta": "ΔV = (1/3) π (h + Δh)³ − (1/3) π h³ → ΔV = (1/3) π h³ [(1 + Δh/h)³ − 1]",
-     "porque": "O vértice afunda de h para h + Δh; o novo volume submerso é um cone maior.",
+     "faz": "Escreva o volume submerso",
+     "conta": "V = 1/3 × π × r² × h = 1/3 × π × h³",
+     "porque": "Volume do cone é um terço da área da base vezes a altura. Troque r por h.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a aproximação dada",
-     "conta": "(1 + Δh/h)³ ≈ 1 + 3Δh/h → ΔV ≈ (1/3) π h³ × 3Δh/h = π h² Δh",
-     "porque": "Como Δh ≪ h, vale (1 + α)³ ≈ 1 + 3α; o 3 cancela com o 1/3.",
+     "faz": "Escreva o volume a mais",
+     "conta": "ΔV = 1/3 × π × (h + Δh)³ − 1/3 × π × h³ → ΔV = 1/3 × π × h³ × ((1 + Δh/h)³ − 1)",
+     "porque": "O cone afunda Δh: a altura submersa vai de h para h + Δh. Ponha h³ em evidência para usar a aproximação dada.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale o empuxo extra ao peso da partícula",
-     "conta": "ρ π h² Δh = K ρ π h³ → Δh = K h",
-     "porque": "ρ, π e h² aparecem dos dois lados e se cancelam; g também sai.",
+     "faz": "Use a aproximação do enunciado",
+     "conta": "(1 + Δh/h)³ ≈ 1 + 3 × Δh/h",
+     "porque": "É (1 + α)ⁿ ≈ 1 + n × α, com α = Δh/h, que é bem pequeno, e n = 3.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Simplifique o volume",
+     "conta": "ΔV ≈ 1/3 × π × h³ × 3 × Δh/h = π × h² × Δh",
+     "porque": "O 1 cancela com o −1, o 3 cancela com o 1/3, e h³ dividido por h dá h².",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "Δh = K h",
-     "porque": "É a alternativa C.",
+     "faz": "Escreva o empuxo a mais",
+     "conta": "E(a mais) = ρ × ΔV × g",
+     "porque": "Empuxo é a força da água para cima, igual ao peso da água deslocada: massa específica (ρ) vezes volume dá a massa, e vezes g dá o peso. O cone deslocou ΔV a mais.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale ao peso da partícula",
+     "conta": "ρ × ΔV × g = m × g → ρ × ΔV = m | ρ × π × h² × Δh = K × ρ × π × h³ → Δh = K × h",
+     "porque": "O recipiente volta a flutuar parado: o empuxo a mais segura o peso a mais, o da partícula, com m = Kρπh³. O g cancela; depois, ρ, π e h². É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — Δh = Kh.",
    "checagem": "Por outro caminho: para Δh pequeno, o volume extra é quase um disco de raio h (área da linha d'água) e espessura Δh: π h² Δh. Pelas unidades, Kh é comprimento, como Δh deve ser.",
    "erradas": {
-    "A": "Kh/3 não confere: exigiria ΔV = 3π h² Δh, ou seja, uma linha d'água de área 3π h², que só ocorreria com raio √3 h; aqui o raio é h.",
+    "A": "Sai de esquecer o 1/3 do volume do cone: ΔV ficaria 3 × π × h² × Δh, e Δh = Kh/3. O 3 da aproximação cancela com esse 1/3.",
     "B": "Kh/6 não confere: corresponde a uma área de 6π h² na linha d'água, seis vezes maior que π h².",
     "D": "3Kh sai de esquecer o fator 3 da aproximação: ΔV = (1/3) π h² Δh, logo (1/3) ρ π h² Δh = K ρ π h³ e Δh = 3Kh.",
     "E": "2Kh não confere: exigiria área de (1/2) π h² na linha d'água, metade da área real π h²."
    },
-   "armadilha": "Usar (1 + α)³ ≈ 1 + α, esquecendo o expoente: some o 3, e a resposta triplica para 3Kh.",
+   "armadilha": "Esquecer o expoente 3 na aproximação, (1 + Δh/h)³ ≈ 1 + Δh/h: o 1/3 do cone não cancela, e a resposta vira 3Kh (alternativa D).",
    "alerta": "",
    "essencial": {
     "pede": "Quanto o cone afunda depois de receber a massa m = Kρπh³.",
@@ -921,24 +933,32 @@
   ],
   "quadro": [
    {
-    "linha": "V_sub = (1/3) π y³",
-    "nota": "r = y (ângulo reto)"
+    "linha": "r = h",
+    "nota": "raio igual à altura"
    },
    {
-    "linha": "ΔV = (1/3) π h³ [(1 + Δh/h)³ − 1]",
-    "nota": "cone maior menos o antigo"
+    "linha": "V = 1/3 × π × r² × h = 1/3 × π × h³",
+    "nota": "antes da partícula"
    },
    {
-    "linha": "ΔV ≈ (1/3) π h³ × 3Δh/h = π h² Δh",
-    "nota": "(1 + α)³ ≈ 1 + 3α"
+    "linha": "(1 + Δh/h)³ ≈ 1 + 3 × Δh/h",
+    "nota": "aproximação dada"
    },
    {
-    "linha": "ρ π h² Δh = K ρ π h³",
-    "nota": "empuxo extra = peso da partícula"
+    "linha": "ΔV ≈ 1/3 × π × h³ × 3 × Δh/h = π × h² × Δh",
+    "nota": "volume a mais"
    },
    {
-    "linha": "Δh = K h",
-    "nota": "cancela ρ, π e h²"
+    "linha": "E(a mais) = ρ × ΔV × g",
+    "nota": "peso da água deslocada"
+   },
+   {
+    "linha": "ρ × ΔV = m",
+    "nota": "empuxo a mais = peso a mais"
+   },
+   {
+    "linha": "Δh = K × h",
+    "nota": "quanto afunda"
    }
   ],
   "visual": null,
@@ -969,7 +989,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7a8c7dc8": {
   "n": "21",

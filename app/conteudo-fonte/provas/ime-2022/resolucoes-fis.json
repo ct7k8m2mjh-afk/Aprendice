@@ -1339,45 +1339,63 @@
    "pista": "Primeiro descubra o volume do balão no instante em que o objeto está a ponto de sair do fundo; só depois use a equação de Δp.",
    "passos": [
     {
-     "faz": "Some os pesos",
-     "conta": "m_obj = 2850 × 1³ = 2850 kg | P = (2850 + 100 + 50) × 10 = 30000 N",
-     "porque": "Na iminência do movimento, o fundo não empurra mais: tudo o que pesa tem de ser sustentado pelos empuxos.",
+     "faz": "Some as massas a levantar",
+     "conta": "m(objeto) = 2850 × 1³ = 2850 kg | m(total) = 2850 + 100 + 50 = 3000 kg",
+     "porque": "Massa é massa específica vezes volume, e o cubo tem aresta de 1 m. Some o cabo (100 kg) e o balão (50 kg).",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale aos empuxos e ache V",
-     "conta": "30000 = 1000 × 1 × 10 + 1000 × V × 10 → 10000 V = 20000 → V = 2 m³",
-     "porque": "O objeto de 1 m³ também recebe empuxo; o cabo tem volume desprezível. O 10000 que multiplica V passa dividindo.",
+     "faz": "Escreva o empuxo",
+     "conta": "E = μ(água) × (V(objeto) + V) × g",
+     "porque": "Empuxo (E) é a força da água para cima, igual ao peso da água deslocada: massa específica (μ) vezes volume dá a massa, e vezes g dá o peso. Deslocam água o objeto e o balão, de volume V.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale o peso ao empuxo",
+     "conta": "m(total) × g = μ(água) × (V(objeto) + V) × g → m(total) = μ(água) × (V(objeto) + V)",
+     "porque": "Quando o objeto está para sair do fundo, o chão já não o segura: só o empuxo equilibra o peso total. O g cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule Δp para V = 2",
-     "conta": "Δp = 1,4 × 2² − 1,2 × 2 + 1,8 → Δp = 5,6 − 2,4 + 1,8 = 5,0 atm",
-     "porque": "V = 2 está no intervalo de validade 1 ≤ V ≤ 3 da equação.",
+     "faz": "Ache o volume do balão",
+     "conta": "3000 = 1000 × (1 + V) → V = 3 − 1 = 2 m³",
+     "porque": "O objeto é um cubo de 1 m de aresta: V(objeto) = 1 m³. O 1000 passa dividindo, 3000/1000 = 3, e depois o 1 passa subtraindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a pressão externa a 10 m",
-     "conta": "p_ext = 1 + (1000 × 10 × 10)/10⁵ → p_ext = 1 + 1 = 2 atm",
-     "porque": "A coluna de 10 m de água pesa 10⁵ Pa = 1 atm, que se soma ao 1 atm do ar na superfície.",
+     "faz": "Calcule a diferença de pressão",
+     "conta": "Δp = 1,4 × V² − 1,2 × V + 1,8 | Δp = 1,4 × 4 − 1,2 × 2 + 1,8 = 5,0 atm",
+     "porque": "É a equação do enunciado, com V = 2 e V² = 4. O valor está dentro do intervalo de 1 a 3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some e conclua",
-     "conta": "p_int = 2 + 5,0 = 7,0 atm",
-     "porque": "Δp é a diferença interna − externa, então a interna é a externa mais Δp. É a alternativa D.",
+     "faz": "Calcule a pressão da água",
+     "conta": "p(coluna) = μ(água) × g × H | p(coluna) = 1000 × 10 × 10 = 10⁵ Pa = 1 atm",
+     "porque": "A pressão de uma coluna de líquido é massa específica × g × profundidade H. O balão está a H = 10 m, e 1 atm = 10⁵ Pa, do enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a pressão do ar",
+     "conta": "p(externa) = 1 + 1 = 2 atm",
+     "porque": "Acima da água há 1 atm do ar, que também aperta o balão.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a pressão interna",
+     "conta": "p(interna) = p(externa) + Δp | p(interna) = 2 + 5,0 = 7,0 atm",
+     "porque": "Δp é a interna menos a externa: a externa passa somando. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 7,0 atm.",
    "checagem": "Com V = 2 m³, o balão desloca 2000 kg de água e o objeto 1000 kg: 3000 kg ao todo, igual a 2850 + 100 + 50 = 3000 kg. O equilíbrio fecha.",
    "erradas": {
-    "A": "3,0 não confere: daria Δp = 1 atm com p_ext = 2 atm, mas no intervalo 1 ≤ V ≤ 3 a equação do balão nunca dá menos de 2,0 atm (valor em V = 1).",
+    "A": "Sai de pôr na equação o volume do objeto, 1 m³, e somar só o ar da superfície: 1,4 − 1,2 + 1,8 = 2,0 e 2,0 + 1 = 3,0 atm. O V é o do balão, 2 m³, e a água soma mais 1 atm.",
     "B": "4,2 não confere: exigiria Δp = 2,2 atm, ou seja V ≈ 1,11 m³, que com o objeto desloca cerca de 2114 kg de água; faltam cerca de 886 kg para tirar o objeto do fundo.",
-    "C": "5,5 não confere: com p_ext = 2 atm exigiria Δp = 3,5 atm, V ≈ 1,61 m³, água deslocada de cerca de 2611 kg, menor que os 3000 kg a sustentar.",
+    "C": "5,5 não confere: quem para na diferença de pressão, Δp = 5,0 atm, fica perto deste valor. Faltam os 2 atm de fora, 1 do ar e 1 da água: 2 + 5,0 = 7,0 atm.",
     "E": "8,5 não confere: Δp = 6,5 atm leva a V ≈ 2,31 m³, mais que o necessário; o objeto já teria começado a subir antes, então não é a pressão mínima."
    },
-   "armadilha": "Responder só com Δp = 5,0 atm ou somar apenas 1 atm de fora (6,0 atm): a pergunta é a pressão interna, e a externa a 10 m é 2 atm.",
+   "armadilha": "Parar na diferença de pressão, Δp = 5,0 atm, e marcar o valor mais próximo, 5,5 (alternativa C). A pergunta é a pressão interna: some os 2 atm de fora.",
    "alerta": "",
    "essencial": {
     "pede": "A pressão interna mínima do balão para tirar o objeto do fundo.",
@@ -1393,24 +1411,40 @@
   ],
   "quadro": [
    {
-    "linha": "P = (2850 + 100 + 50) × 10 = 30000 N",
-    "nota": "peso total"
+    "linha": "m(objeto) = 2850 × 1³ = 2850 kg",
+    "nota": "massa do objeto"
    },
    {
-    "linha": "30000 = 10000 + 10000 V",
-    "nota": "empuxo do objeto + do balão"
+    "linha": "m(total) = 2850 + 100 + 50 = 3000 kg",
+    "nota": "objeto, cabo e balão"
    },
    {
-    "linha": "V = 20000/10000 = 2 m³",
-    "nota": "o 10000 passa dividindo"
+    "linha": "E = μ(água) × (V(objeto) + V) × g",
+    "nota": "peso da água deslocada"
    },
    {
-    "linha": "Δp = 1,4 × 4 − 2,4 + 1,8 = 5,0 atm",
-    "nota": "equação do balão"
+    "linha": "m(total) = μ(água) × (V(objeto) + V)",
+    "nota": "na hora de sair do fundo"
    },
    {
-    "linha": "p_int = (1 + 1) + 5,0 = 7,0 atm",
-    "nota": "externa a 10 m mais Δp"
+    "linha": "V = 3 − 1 = 2 m³",
+    "nota": "volume do balão"
+   },
+   {
+    "linha": "Δp = 1,4 × 4 − 1,2 × 2 + 1,8 = 5,0 atm",
+    "nota": "interna menos externa"
+   },
+   {
+    "linha": "p(coluna) = 1000 × 10 × 10 = 10⁵ Pa = 1 atm",
+    "nota": "10 m de água"
+   },
+   {
+    "linha": "p(externa) = 1 + 1 = 2 atm",
+    "nota": "ar mais água"
+   },
+   {
+    "linha": "p(interna) = 2 + 5,0 = 7,0 atm",
+    "nota": "pressão pedida"
    }
   ],
   "visual": null,
@@ -1423,7 +1457,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5b4bed45": {
   "n": "19",

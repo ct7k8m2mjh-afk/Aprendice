@@ -1254,45 +1254,69 @@
    "pista": "Trabalhe em metros (L = 0,2 m) e escreva a área do triângulo submerso só em função da altura h.",
    "passos": [
     {
+     "faz": "Calcule a área das chapas",
+     "conta": "A = 2 × 6L × L + 2 × (√3/4) × L² | A = 12 × 0,04 + 1,7/2 × 0,04 = 0,48 + 0,034 = 0,514 m²",
+     "porque": "São duas chapas retangulares de 6L por L e dois triângulos equiláteros de lado L, cuja área é (√3/4) × L². L = 20 cm = 0,2 m, então L² = 0,04 m². A chapa de cima não pesa.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Calcule a massa das chapas",
-     "conta": "área = 2 × 6L × L + 2 × (√3/4) L² → área = 12 × 0,04 + (1,7/2) × 0,04 = 0,48 + 0,034 = 0,514 m² | m = 8 × 0,514 = 4,112 kg",
-     "porque": "São duas chapas retangulares 6L × L e duas triangulares de lado L; a superior tem massa desprezível.",
+     "conta": "m(chapas) = 8 × 0,514 = 4,112 kg",
+     "porque": "A massa específica superficial diz quantos kg tem cada m² de chapa: 8 kg/m². Multiplique pela área.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a massa da carga",
-     "conta": "m_c = 240 × (0,5 × 0,2)³ = 240 × 0,001 = 0,24 kg",
-     "porque": "A carga é um cubo de aresta 0,1 m; massa é densidade vezes volume.",
+     "conta": "m(carga) = 240 × 0,1³ = 0,24 kg",
+     "porque": "Massa é massa específica vezes volume. A carga é um cubo de aresta 0,5 × 0,2 = 0,1 m.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva a área submersa",
+     "conta": "lado = 2h/√3 | A(sub) = 1/2 × (2h/√3) × h = h²/√3",
+     "porque": "A parte dentro da água também é um triângulo equilátero, de altura h. Num equilátero, altura = lado × √3/2, então o lado é 2h/√3. Área é metade da base vezes a altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o volume submerso",
-     "conta": "área do triângulo = (1/2) × (2h/√3) × h = h²/√3 → V_sub = 6 × 0,2 × h²/√3 = (6/(5√3)) h² ≈ 0,68 h²",
-     "porque": "A parte submersa é um triângulo equilátero menor, semelhante à seção; altura h dá lado 2h/√3.",
+     "conta": "V(sub) = 6L × h²/√3 = 1,2 × h²/√3 ≈ 0,68 × h²",
+     "porque": "Volume do prisma é a área da seção vezes o comprimento, 6L = 6 × 0,2 = 1,2 m. O 0,68 é o valor dado na prova: 1,2/√3 = 6/(5√3).",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale à massa total e isole h",
-     "conta": "1000 × 0,68 h² = 4,112 + 0,24 → 680 h² = 4,352 → h² = 4,352/680 = 0,0064 → h = 0,08 m",
-     "porque": "Flutuando, empuxo = peso; o 680 que multiplica h² passa dividindo, e a raiz de 0,0064 é 0,08.",
+     "faz": "Escreva o empuxo",
+     "conta": "E = d(água) × V(sub) × g",
+     "porque": "Empuxo (E) é a força da água para cima. Vale o peso da água deslocada: densidade vezes volume submerso dá a massa dessa água, e vezes g dá o peso.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale o empuxo ao peso",
+     "conta": "d(água) × V(sub) × g = (m(chapas) + m(carga)) × g → d(água) × V(sub) = m(chapas) + m(carga)",
+     "porque": "A estrutura flutua parada: o empuxo é igual ao peso total. O g cancela e ficam as massas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta e conclua",
-     "conta": "0,08 m = 8 cm",
-     "porque": "A pergunta pede centímetros: é a alternativa A.",
+     "faz": "Substitua os valores",
+     "conta": "1000 × 0,68 × h² = 4,112 + 0,24 → 680 × h² = 4,352",
+     "porque": "A água tem 1000 kg/m³, do enunciado; o volume submerso é 0,68 × h².",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole h",
+     "conta": "h² = 4,352/680 = 0,0064 → h = 0,08 m",
+     "porque": "O 680 passa dividindo, e a raiz de 0,0064 é 0,08. São 8 cm: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — h ≈ 8 cm.",
    "checagem": "Substitua h = 0,08 m: 680 × 0,08² = 680 × 0,0064 = 4,352 kg de água deslocada, igual à massa total. Com √3 exato em tudo (sem o 0,68), h ≈ 7,9 cm, que também arredonda para 8.",
    "erradas": {
-    "B": "10 não confere: 680 × 0,10² = 6,8 kg de água deslocada, bem mais que os 4,35 kg da estrutura.",
-    "C": "12 não confere: 680 × 0,12² ≈ 9,8 kg deslocados, mais que o dobro da massa da estrutura.",
+    "B": "Sai de somar a massa da chapa superior, 8 × 6 × 0,04 = 1,92 kg: 6,272/680 ≈ 0,0092, e h ≈ 9,6 cm. O enunciado diz que ela tem massa desprezível.",
+    "C": "12 não confere: deslocaria 680 × 0,12² ≈ 9,8 kg de água, contra 4,352 kg da estrutura. Quem usa duas vezes o 1/2 da área do triângulo acha 4,352/340 = 0,0128, e h ≈ 11,3 cm, também errado.",
     "D": "14 não confere: 680 × 0,14² ≈ 13,3 kg deslocados, cerca de três vezes a massa da estrutura.",
     "E": "16 não confere: 680 × 0,16² ≈ 17,4 kg deslocados, quatro vezes a massa da estrutura."
    },
-   "armadilha": "Tratar a parte submersa como retângulo (largura fixa L): no prisma com vértice para baixo, a largura molhada cresce com h, e o volume é proporcional a h², não a h.",
+   "armadilha": "Contar também a chapa de cima, que o enunciado manda desprezar: 8 × 0,24 = 1,92 kg a mais, e h ≈ 9,6 cm, perto de 10 (alternativa B).",
    "alerta": "",
    "essencial": {
     "pede": "A profundidade h que a estrutura afunda na água.",
@@ -1308,24 +1332,40 @@
   ],
   "quadro": [
    {
-    "linha": "m_chapas = 8 × (0,48 + 0,034) = 4,112 kg",
-    "nota": "duas retangulares + duas triangulares"
+    "linha": "A = 12 × 0,04 + 1,7/2 × 0,04 = 0,48 + 0,034 = 0,514 m²",
+    "nota": "quatro chapas"
    },
    {
-    "linha": "m_carga = 240 × 0,1³ = 0,24 kg",
+    "linha": "m(chapas) = 8 × 0,514 = 4,112 kg",
+    "nota": "massa das chapas"
+   },
+   {
+    "linha": "m(carga) = 240 × 0,1³ = 0,24 kg",
     "nota": "cubo de 0,1 m"
    },
    {
-    "linha": "V_sub = 6L × h²/√3 = 0,68 h²",
-    "nota": "triângulo submerso de altura h"
+    "linha": "A(sub) = 1/2 × (2h/√3) × h = h²/√3",
+    "nota": "triângulo de altura h"
    },
    {
-    "linha": "680 h² = 4,352",
-    "nota": "empuxo = peso"
+    "linha": "V(sub) = 6L × h²/√3 = 1,2 × h²/√3 ≈ 0,68 × h²",
+    "nota": "comprimento 6L"
    },
    {
-    "linha": "h² = 4,352/680 = 0,0064 → h = 0,08 m",
-    "nota": "o 680 passa dividindo; raiz"
+    "linha": "E = d(água) × V(sub) × g",
+    "nota": "peso da água deslocada"
+   },
+   {
+    "linha": "d(água) × V(sub) = m(chapas) + m(carga)",
+    "nota": "flutuação"
+   },
+   {
+    "linha": "680 × h² = 4,352",
+    "nota": "massa total"
+   },
+   {
+    "linha": "h = 0,08 m",
+    "nota": "0,08 m = 8 cm"
    }
   ],
   "visual": null,
@@ -1356,7 +1396,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4cea0727": {
   "n": "28",
