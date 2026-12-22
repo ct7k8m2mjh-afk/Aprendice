@@ -1039,3 +1039,5 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-22 | urca-2026-1 | 96 | P61659fe2 | 552x843 | 563x1377 | texto de apoio do print da q95 + print da questão |
 | 2026-12-22 | urca-2026-1 | 99 | P0f8a047b | 552x729 | 562x1249 | texto de apoio do print da q98 + print da questão |
 | 2026-12-22 | urca-2026-1 | 100 | Pe98ee5d0 | 533x759 | 562x1279 | texto de apoio do print da q98 + print da questão |
+| 2026-12-22 | ufpr-2021 | 49 | P68469e74 | 1000x135 | 1000x141 | 13: 41,192,569,266 |
+| 2026-12-22 | ufpr-2024 | 4 | Pd56b12dc | 1000x170 | 1000x179 | 3: 41,413,569,507 |

@@ -971,8 +971,8 @@ def neutraliza(im, clip, rects, escala):
     for r in rects:
         if not r.intersects(clip):
             continue
-        x0 = max(0, round((r.x0 - clip.x0) * escala) - 1); x1 = min(im.width, round((r.x1 - clip.x0) * escala) + 1)
-        y0 = max(0, round((r.y0 - clip.y0) * escala) - 1); y1 = min(im.height, round((r.y1 - clip.y0) * escala) + 1)
+        x0 = max(0, round((r.x0 - clip.x0) * escala) - 2); x1 = min(im.width, round((r.x1 - clip.x0) * escala) + 2)
+        y0 = max(0, round((r.y0 - clip.y0) * escala) - 2); y1 = min(im.height, round((r.y1 - clip.y0) * escala) + 2)
         for y in range(y0, y1):
             for x in range(x0, x1):
                 rr, g, b = px[x, y]
@@ -990,6 +990,9 @@ def neutraliza(im, clip, rects, escala):
                     v = 255 - (rr - max(g, b))   # intensidade da tinta
                     v = max(0, min(255, int(max(g, b) * 0 + v)))
                     px[x, y] = (v, v, v)
+                elif max(rr, g, b) - min(rr, g, b) > 2:   # resto fraco da cor (borda do marca-texto): sem ele, um fio
+                    v = max(rr, g, b)                       # azulado quase invisível entregava a letra certa (22/12/2026)
+                    px[x, y] = (255, 255, 255) if v > 228 else (min(rr, g, b),) * 3
     return im
 
 
