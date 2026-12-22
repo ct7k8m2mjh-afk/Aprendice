@@ -191,6 +191,8 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       // letra sem medida confiável (22/12/2026): 50%, porque em 12 prints de letra miúda os 40% deixavam as linhas a 8 px
       const piso = Math.min(alvo, (lado ? 0.3 : passo < 0 ? 0.5 : 0.4) * nw);
       const pw = Math.max(320, Math.round(Math.min(alvo, Math.max(piso, cabe))));
+      // print na largura mínima que só cabe sem o respiro do topo: tira o respiro em vez de fazer o cartão rolar 6 px
+      pr.classList.toggle('sem-respiro', pw === 320 && cabe < 320 && cabe + 6 * ar >= 320);
       if (pw >= col - 1) { tira(); return; }
       if (!atual || Math.abs(pw - atual) > 24) { atual = pw; cartao.style.setProperty('--q-pw', pw + 'px'); }   // sem tremer por poucos pixels
     };

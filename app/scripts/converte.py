@@ -74,7 +74,19 @@ FIGURAS_REDESENHADAS = os.path.join(APP, 'conteudo-fonte', 'figuras-redesenhadas
 def figuras_corrigidas(m, mod, lst):
     for pasta in (FIGURAS_CORRIGIDAS, FIGURAS_REDESENHADAS):
         lst = _aplica_figuras(pasta, m, mod, lst)
-    return [dict(x, u=sem_faceta_solta(x['u'])) for x in lst] if (m, mod) == ('mat', 'M11') else lst
+    if (m, mod) == ('mat', 'M11'):
+        return [dict(x, u=sem_faceta_solta(x['u'])) for x in lst]
+    if (m, mod) == ('qui', 'Q08'):
+        return [dict(x, u=traco_curto(x['u'])) if x.get('t') == 'Escala de pH com exemplos' else x for x in lst]
+    return lst
+
+
+def traco_curto(u):
+    """escala de pH (22/12/2026): o traço de cada exemplo entrava na 1ª letra do rótulo ("HCl", "café"); acaba 6 pontos antes"""
+    pre = 'data:image/svg+xml;base64,'
+    svg = base64.b64decode(u[len(pre):]).decode('utf-8')
+    novo = re.sub(r'(M ([\d.]+) 132\.\d+ *\nL \2 )([\d.]+)', lambda a: a[1] + f'{float(a[3]) - 6:g}', svg)
+    return pre + base64.b64encode(novo.encode('utf-8')).decode('ascii')
 
 
 # Varredura de 22/12/2026: cilindro, cone, esfera e tronco são feitos de facetas coladas, do claro ao escuro. Na original, algumas

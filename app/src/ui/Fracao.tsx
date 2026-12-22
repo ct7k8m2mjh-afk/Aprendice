@@ -91,13 +91,20 @@ function TextoComContas({ texto, titulo }: { texto: string; titulo?: boolean }) 
   // as passagens da conta comprida ("Q = 500 × 1 × 10", "= 5 000 cal"; a letra do começo não fica sozinha); se separar mudar alguma fração ("a/sen A = b/sen B"), ela fica inteira
   const passagens = (v: string) => { const l = v.split(/(?<!^.{1,4}) (?=[=≈→⇌] )/); return quantas(v) === l.reduce((n, x) => n + quantas(x), 0) ? l : [v]; };
   const desenha = (v: string) => desenhaFracoes(v.replace(SENO, '$1\u00a0'), materia, false, titulo, true, maiusc);
-  return <>{partes.map((p, i) => (p.conta
-    // conta comprida passa para a linha de baixo só antes de "=", "≈" ou seta: cada passagem fica inteira (22/12/2026).
-    // "cola": seguida de pontuação, sem folga antes dela
-    ? <span key={i} className={'mt' + (p.v.length > 26 ? ' mt-longa' : '') + (/^[.,;:!?)]/.test(partes[i + 1]?.v || '') ? ' cola' : '')}><NaMao.Provider value>{p.v.length > 26
+  // parêntese aberto antes da conta ("(π = 3)") não fica sozinho no fim da linha
+  const abre = (i: number) => !!partes[i]?.conta && !!partes[i - 1] && !partes[i - 1].conta && partes[i - 1].v.endsWith('(');
+  const marca = (p: { v: string }, i: number) => {
+    const longa = p.v.length > 26;
+    // "cola": termina em fração ou em π e vem pontuação: sem folga antes dela (nas outras a letra à mão, inclinada, já ocupa a folga)
+    const cola = /^[.,;:!?)]/.test(partes[i + 1]?.v || '') && (/π$/.test(p.v) || partesFracao(p.v, materia, false, titulo).at(-1)?.t === 'frac');
+    // conta comprida passa para a linha de baixo só antes de "=", "≈" ou seta: cada passagem fica inteira (22/12/2026)
+    return <span key={i} className={'mt' + (longa ? ' mt-longa' : '') + (cola ? ' cola' : '')}><NaMao.Provider value>{longa
       ? passagens(p.v).map((q, j) => <Fragment key={j}>{j > 0 && ' '}<span className="mt-p">{desenha(q)}</span></Fragment>)
-      : desenha(p.v)}</NaMao.Provider></span>
-    : <Fragment key={i}>{desenhaFracoes(p.v, materia, false, titulo, false, maiusc)}</Fragment>))}</>;
+      : desenha(p.v)}</NaMao.Provider></span>;
+  };
+  return <>{partes.map((p, i) => (p.conta
+    ? (abre(i) && p.v.length <= 26 ? <span key={i} className="nq">({marca(p, i)}</span> : marca(p, i))
+    : <Fragment key={i}>{desenhaFracoes(abre(i + 1) && partes[i + 1].v.length <= 26 ? p.v.slice(0, -1) : p.v, materia, false, titulo, false, maiusc)}</Fragment>))}</>;
 }
 /** texto com as contas marcadas (título e texto do cartão de teoria) */
 export function comContasMarcadas(texto: string, titulo = false): ReactNode {
