@@ -270,26 +270,20 @@
 .lv .fo-troca .fo-folha>*{animation:fo-entra .26s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){.lv .fo-troca .fo-folha>*{animation:none}}
 
-/* ---------- Confira: cada pergunta no desenho do exemplo; as quatro alternativas numa linha só, lado a lado (em duas colunas quando uma não cabe em um quarto da folha); embaixo, o lugar do porquê ---------- */
+/* ---------- Confira: cada pergunta no desenho do exemplo; as quatro alternativas numa linha só, como no cartão-resposta da prova (dono, 22/12/2026): a bolinha com a letra e, ao lado, bem afastado, o valor; responder pinta a bolinha (em duas colunas quando uma não cabe em um quarto da folha); embaixo, o lugar do porquê ---------- */
 .lv .fo-perg+.fo-perg{margin-top:30px}
 .lv .fo-dir .fo-perg:first-child{margin-top:60px}
-.lv .fo-alts{overflow:hidden}
-.lv .fo-grade{display:grid;grid-template-columns:1fr 1fr;margin:0 -14px}
-.lv .fo-grade>button{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:center;height:60px;padding:0 14px;border:0;background:none;text-align:left;box-shadow:inset 0 1px 0 var(--linha)}
-.lv .fo-grade>button:nth-child(even){border-left:1px solid var(--linha)}
+.lv .fo-grade{display:grid;grid-template-columns:1fr 1fr;margin:0 -14px;box-shadow:inset 0 1px 0 var(--linha)}
 .lv .fo-grade.fo-linha{grid-template-columns:repeat(4,1fr)}
-.lv .fo-grade.fo-linha>button{grid-template-columns:26px 1fr;gap:9px;padding:0 6px 0 14px}
-.lv .fo-grade.fo-linha>button+button{border-left:1px solid var(--linha)}
-.lv .fo-grade.fo-linha>button>i{width:26px;height:26px;font-size:15px;line-height:26px}
-.lv .fo-grade.fo-linha .fo-conta{font-size:25px}
-.lv .fo-grade>button:hover:not(:disabled){background:color-mix(in srgb,var(--lv-p) 7%,var(--folha))}
+.lv .fo-grade>button{display:grid;grid-template-columns:26px 1fr;gap:18px;align-items:center;height:60px;padding:0 0 0 14px;border:0;background:none;text-align:left}
+.lv .fo-grade .fo-conta{font-size:25px}
+.lv .fo-grade.fo-cheia .fo-conta{font-size:23px;word-spacing:-.06em}
+.lv .fo-grade>button>i{font:800 14px/26px var(--titulo);width:26px;height:26px;border-radius:13px;text-align:center;background:var(--folha);box-shadow:inset 0 0 0 1.6px color-mix(in srgb,var(--lv-p) 70%,var(--folha));color:var(--lv-p)}
+.lv .fo-grade>button:hover:not(:disabled)>i{background:color-mix(in srgb,var(--lv-p) 18%,var(--folha));box-shadow:inset 0 0 0 1.6px var(--lv-p)}
 .lv .fo-grade>button:focus-visible{outline-offset:-4px;border-radius:10px}
 .lv .fo-grade>button:disabled{cursor:default}
-.lv .fo-grade>button>i{font:800 16px/28px var(--titulo);width:28px;height:28px;border-radius:14px;text-align:center;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha));color:var(--lv-p)}
-.lv .fo-grade>.fo-e-certa{background:color-mix(in srgb,var(--certo) 12%,var(--folha))}
-.lv .fo-grade>.fo-e-certa>i{background:var(--certo);color:var(--folha)}
-.lv .fo-grade>.fo-e-errada{background:color-mix(in srgb,var(--errado) 10%,var(--folha))}
-.lv .fo-grade>.fo-e-errada>i{background:var(--errado);color:var(--folha)}
+.lv .fo-grade>.fo-e-certa>i{background:var(--certo);box-shadow:none;color:var(--folha)}
+.lv .fo-grade>.fo-e-errada>i{background:var(--errado);box-shadow:none;color:var(--folha)}
 .lv .fo-grade>.fo-e-outra .fo-conta{color:var(--lapis)}
 /* o porquê já ocupa o lugar dele antes da resposta: nada muda de posição ao responder */
 .lv .fo-lugar{display:grid}

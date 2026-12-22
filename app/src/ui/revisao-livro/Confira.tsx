@@ -5,8 +5,10 @@ import { Caderno, IcSeta, kf, T, useMesa } from './folha/Caderno';
 const LETRAS = 'ABCD';
 /** As quatro alternativas numa linha só, lado a lado (dono, 22/12/2026). A comprida demais para um quarto da folha (fração conta
  *  pela parte mais larga) deixa a pergunta em duas colunas. */
-const largura = (a: string) => a.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, x: string, y: string) => (x.length > y.length ? x : y)).replace(/\\sqrt|[${}]/g, '').length;
+const largura = (a: string) => a.replace(/\\sqrt\{([^{}]*)\}/g, '√$1').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, x: string, y: string) => (x.length > y.length ? x : y)).replace(/[${}]/g, '').length;
 const numaLinha = (alts: string[]) => alts.length === 4 && alts.every((a) => largura(a) <= 11);
+/** Dois valores por alternativa ("2π/3 e 4π/3") enchem o quarto da folha: a pergunta toda usa a conta um pouco menor. */
+const cheia = (alts: string[]) => alts.some((a) => largura(a) > 6);
 
 /**
  * CONFIRA: as perguntas da lição numa página dupla só, no mesmo desenho do exemplo. A resposta e o porquê aparecem embaixo de
@@ -39,7 +41,7 @@ export function Confira() {
       <section className="fo-perg" key={i}>
         <div className="fo-ex fo-alts" role="group" aria-label={`Pergunta ${i + 1}`}>
           <T tag="div" c="q" t={x.p} />
-          <div className={kf('grade', numaLinha(x.alts) && 'linha')}>
+          <div className={kf('grade', numaLinha(x.alts) && 'linha', numaLinha(x.alts) && cheia(x.alts) && 'cheia')}>
             {x.alts.map((a, j) => (
               <button key={j} type="button" className={kf(resp && (j === x.certa ? 'e-certa' : j === r ? 'e-errada' : 'e-outra'))} disabled={resp} onClick={() => responde(i, j)}>
                 <i>{LETRAS[j]}</i><T c="conta" t={a} mao />{resp && j === x.certa && <span className="sr"> (resposta certa)</span>}{resp && j === r && !ok && <span className="sr"> (sua resposta)</span>}
