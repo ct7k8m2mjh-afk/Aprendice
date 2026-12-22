@@ -1158,6 +1158,9 @@ def confere_destaque(coloridos, certa):
                 raise CorForaDaFaixa(f'destaque {cor} fora da alternativa do gabarito, página {p + 1}, altura {nuc.y0:.0f}')
 
 
+_MOLDURAS = {}   # página -> molduras tiradas por sem_molduras (a borda esquerda é a margem comum dos pedaços)
+
+
 def sem_molduras(arq):
     """Cópia do caderno sem as molduras de coluna/caixa (retângulo alto sem preenchimento, Unitins), só para o print:
     quando o recorte junta pedaços de caixas, as bordas viravam fios e caixas vazias soltas no meio da questão. O
@@ -1166,22 +1169,35 @@ def sem_molduras(arq):
     def contorno(d_):
         """Moldura desenhada em traços num caminho só (Unitins 2026/2, cantos chanfrados): todo ponto fica na borda do retângulo."""
         r_, it_ = pymupdf.Rect(d_['rect']), d_['items']
-        return (r_.height > 60 and r_.width > 120 and len(it_) >= 4 and all(i_[0] in ('l', 'c') for i_ in it_)
+        # os lados são retas em pé ou deitadas que somam quase todo o contorno; curva só no canto (círculo e elipse ficam)
+        retas = sum(abs(i_[1].x - i_[2].x) + abs(i_[1].y - i_[2].y) for i_ in it_ if i_[0] == 'l'
+                    and min(abs(i_[1].x - i_[2].x), abs(i_[1].y - i_[2].y)) < 1)
+        return (retas > 0.85 * 2 * (r_.width + r_.height) and r_.height > 60 and r_.width > 120 and len(it_) >= 4
+                and all(i_[0] in ('l', 'c') for i_ in it_)
                 and all(min(p_.x - r_.x0, r_.x1 - p_.x) < 10 or min(p_.y - r_.y0, r_.y1 - p_.y) < 10
                         for i_ in it_ for p_ in i_[1:])
                 and all(min(p_.x - r_.x0, r_.x1 - p_.x) < 1.5 or min(p_.y - r_.y0, r_.y1 - p_.y) < 1.5
                         for i_ in it_ for p_ in (i_[1], i_[-1])))
 
+    def retangulos(it_):
+        """Só retângulos em pé: trapézio, paralelogramo e losango (figura) também chegam como 'qu' e ficam."""
+        return all(i_[0] == 're' or (i_[0] == 'qu' and i_[1].is_rectangular and abs(i_[1].ul.y - i_[1].ur.y) < 1) for i_ in it_)
+
     doc = pymupdf.open(arq)
+    _MOLDURAS.clear()
     for pg in doc:
         dr = pg.get_drawings()
         fr = [pymupdf.Rect(d_['rect']) for d_ in dr if d_.get('fill') is None and (contorno(d_) or
               # só retângulo (caminho 're'/'qu'): linha de gráfico, eixo e figura em traço ficam
-              (d_['rect'].height > 60 and d_['rect'].width > 120 and all(it_[0] in ('re', 'qu') for it_ in d_['items']))
+              (d_['rect'].height > 60 and d_['rect'].width > 120 and retangulos(d_['items']))
               # caixa baixa e larga só com a continuação de uma questão (alto da página seguinte)
               or (d_['rect'].height > 20 and d_['rect'].width > 400 and len(d_['items']) == 1 and d_['items'][0][0] == 're')
               # régua vertical entre as colunas (um traço só, alto): vira fio solto na lateral do print
               or (d_['rect'].height > 150 and d_['rect'].width < 2 and len(d_['items']) == 1 and d_['items'][0][0] == 'l'))]
+        # quadro que está dentro de uma moldura maior é da questão (gráfico, poema, imagem): fica
+        fr = [f_ for f_ in fr if not any(g_.contains(f_) and f_.get_area() < 0.9 * g_.get_area() for g_ in fr if g_.width > 120)
+              or f_.width < 2]
+        _MOLDURAS[pg.number] = [f_ for f_ in fr if f_.width > 120]
         outros = [pymupdf.Rect(d_['rect']) for d_ in dr if pymupdf.Rect(d_['rect']) not in fr]
         n_ = 0
         for r_ in fr:
@@ -1229,11 +1245,31 @@ def apagaveis(pdf, cfg):
     return out
 
 
-def render(pdf, segs, marcas=None, coloridos=None, apagar=None, certas=()):
+def fora_do_prumo(pdf, segs, lugares, largura, n_alts=5):
+    """Quanto (em px) as letras das alternativas de uma mesma coluna saem do prumo no print, se passar de 1% da largura; 0 se
+    estão na mesma margem ou não foram achadas no texto. `lugares`: {pedaço: x do PDF, em pontos, que caiu na borda esquerda
+    do print} (render). A letra sozinha fora da margem salta aos olhos e pode ser a certa (Unitins, 22/12/2026)."""
+    rot = rotulos(pdf, segs, n_alts)
+    if not rot or any(v[0] not in lugares for v in rot.values()):
+        return 0
+    ls = sorted(((v[1] - lugares[v[0]]) * DPI / 72, v[0], v[2], k) for k, v in rot.items())
+    pior, ini = 0, 0
+    for k in range(1, len(ls) + 1):
+        if k == len(ls) or ls[k][0] - ls[k - 1][0] > 0.15 * largura:   # salto grande: alternativas lado a lado, outra coluna
+            col = [v[3] for v in sorted(ls[ini:k], key=lambda v: v[1:3])]
+            if col == sorted(col):   # fora da ordem de A a E, o achado é um "a" ou "e" solto do texto justificado
+                pior = max(pior, ls[k - 1][0] - ls[ini][0])
+            ini = k
+    return round(pior) if pior > 0.01 * largura else 0
+
+
+def render(pdf, segs, marcas=None, coloridos=None, apagar=None, certas=(), lugares=None):
     """Print dos pedaços `segs`, empilhados. `certas`: faixas (faixa_certa) das questões que aparecem no print; a cor do
-    gabarito só é tirada dentro delas."""
-    imgs = []
-    for p, r in segs:
+    gabarito só é tirada dentro delas. Os pedaços ficam na margem comum da coluna quando a moldura dela foi tirada (Unitins):
+    alinhados cada um pela própria tinta, a alternativa sozinha no alto da outra coluna saía do prumo. `lugares` (dicionário
+    vazio): recebe, de cada pedaço, o x do PDF que ficou na borda esquerda do print (fora_do_prumo)."""
+    imgs, recuos, bordas = [], [], []
+    for k_, (p, r) in enumerate(segs):
         if r.height < 8:
             continue
         pg = pdf[p]
@@ -1264,18 +1300,29 @@ def render(pdf, segs, marcas=None, coloridos=None, apagar=None, certas=()):
                 fx = [f_ for q_, f_ in ct['faixas'] if q_ == p and f_.intersects(r)]
                 if fx:
                     im = neutraliza(im, r, coloridos[p], DPI / 72, fx, ct['figuras'].get(p, ()), ct['tinta'])
-        im = apara(im)
-        if im is not None:
-            imgs.append(im)
+        ap = apara(im, com_x=True)
+        if ap is not None:
+            imgs.append(ap[0])
+            # recuo do pedaço medido da borda da moldura da coluna (a maior que o contém), e não da tinta dele
+            ms = [m_ for m_ in _MOLDURAS.get(p, []) if min(m_.y1, r.y1) - max(m_.y0, r.y0) > 0.5 * r.height
+                  and min(m_.x1, r.x1) - max(m_.x0, r.x0) > 0.6 * min(m_.width, r.width)]
+            m_ = max(ms, key=lambda f_: f_.get_area()) if ms else None
+            recuos.append(None if m_ is None else ap[1] - round((m_.x0 - r.x0) * DPI / 72))
+            bordas.append((k_, r.x0 + ap[1] * 72 / DPI))
     if not imgs:
         return None
-    w = max(i.width for i in imgs)
+    dx = [0] * len(imgs)
+    if len(imgs) > 1 and None not in recuos:
+        dx = [v - min(recuos) for v in recuos]
+    if lugares is not None:
+        lugares.update({k_: x_ - d_ * 72 / DPI for (k_, x_), d_ in zip(bordas, dx)})
+    w = max(i.width + d_ for i, d_ in zip(imgs, dx))
     gap = 14
     h = sum(i.height for i in imgs) + gap * (len(imgs) - 1)
     out = Image.new('RGB', (w, h), 'white')
     y = 0
-    for i in imgs:
-        out.paste(i, (0, y))
+    for i, d_ in zip(imgs, dx):
+        out.paste(i, (d_, y))
         y += i.height + gap
     if out.width > LARG_MAX:
         out = out.resize((LARG_MAX, round(out.height * LARG_MAX / out.width)), Image.LANCZOS)
@@ -1523,7 +1570,7 @@ def corta_pe_cor(im, cor, tol=14, zona=140, minimo=None):
     return im.crop((0, 0, im.width, k + 6))
 
 
-def apara(im):
+def apara(im, com_x=False):
     """Corta faixas brancas em cima e embaixo (mantém margem lateral, para não deslocar o texto)."""
     bg = Image.new('RGB', im.size, 'white')
     diff = ImageChops.difference(im, bg).convert('L').point(lambda v: 255 if v > 24 else 0)
@@ -1557,7 +1604,8 @@ def apara(im):
     _, y0, _, y1 = bb
     bbx = diff.crop((0, y0, im.width, y1)).getbbox()
     x0, x1 = (bbx[0], bbx[2]) if bbx else (0, im.width)
-    return im.crop((max(0, x0 - 6), max(0, y0 - 6), min(im.width, x1 + 6), min(im.height, y1 + 6)))
+    r_ = im.crop((max(0, x0 - 6), max(0, y0 - 6), min(im.width, x1 + 6), min(im.height, y1 + 6)))
+    return (r_, max(0, x0 - 6)) if com_x else r_
 
 
 def ocr_imagem(img):
@@ -1838,6 +1886,7 @@ def _processa(pid, amostra=False, so_texto=False):
         arq = pasta / (cad['arquivo'] + '.pdf')
         pdf = pymupdf.open(arq)
         conserta_bbox(pdf)
+        _MOLDURAS.clear()
         pdf_print = sem_molduras(arq) if cfg.get('apagar_molduras') else pdf
         _cache_linhas.clear()
         _cache_selos.clear()
@@ -2092,10 +2141,15 @@ def _processa(pid, amostra=False, so_texto=False):
                     # questão que leva junto o texto de outra ('anexa'): a resposta da outra também é limpa
                     certas = [ct_ for m_, l_ in certas_de.items() if any(sg in sup + segs for sg in segs_de.get(m_, [])) for ct_ in l_]
                 try:
-                    img = render(pdf_print, sup + segs, marcas, coloridos, apaga, certas)
+                    lugares = {}
+                    img = render(pdf_print, sup + segs, marcas, coloridos, apaga, certas, lugares)
                 except CorForaDaFaixa as e_:
                     avisos_cor.append(f'{pid} questão {n}: {e_}')
                     continue
+                torto = img is not None and fora_do_prumo(pdf, sup + segs, lugares, img.width, cfg.get('alternativas', 5))
+                if torto:
+                    relatorio['suspeitas'].append(n)
+                    print(f'{pid} questão {n}: letras das alternativas fora do prumo ({torto} px): conferir', file=sys.stderr)
                 if img is not None and cfg.get('pe_cor'):
                     img = corta_pe_cor(img, cfg['pe_cor'], minimo=cfg.get('pe_cor_min'))
                 if img is not None and cfg.get('caixa_vazia'):
