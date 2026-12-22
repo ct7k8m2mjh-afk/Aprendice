@@ -39,7 +39,7 @@ describe('"Ver em texto" embaixo do print (varredura de 22/12/2026)', () => {
   it('sem o número da questão, sem a quebra de linha do PDF e sem a marca d’água', () => {
     const t = 'QUESTÃO 165 \nPara melhorar o fluxo de ônibus em uma avenida que \ntem dois semáforos, a prefeitura redu-\nzirá o tempo.\n(A) \n1,35. \n(B) \n3,00.\nENEM2024ENEM2024ENEM2024ENEM2024';
     expect(textoDoPrint(t, { numero: 165, materia: 'mat' })).toBe('Para melhorar o fluxo de ônibus em uma avenida que tem dois semáforos, a prefeitura reduzirá o tempo.\n(A) 1,35.\n(B) 3,00.');
-    expect(textoDoPrint('12. O texto fala de um norte-\namericano que chamava-\nse João.', { numero: 12, materia: 'his' })).toBe('O texto fala de um norte-\namericano que chamava-\nse João.');
+    expect(textoDoPrint('12. O texto fala de um norte-\namericano que chamava-\nse João, na Argenti-\nna.', { numero: 12, materia: 'his' })).toBe('O texto fala de um norte-\namericano que chamava-\nse João, na Argentina.');
     expect(textoDoPrint('12. O texto', { numero: 12, comNumero: true })).toBe('12. O texto');
     expect(textoDoPrint('1.000 pessoas foram ouvidas', { numero: 1 })).toBe('1.000 pessoas foram ouvidas');
   });
@@ -51,6 +51,9 @@ describe('"Ver em texto" embaixo do print (varredura de 22/12/2026)', () => {
     expect(textoIncompleto('a probabilidade de que ele escreva com a mão esquerda é\n. O número de alunos', 'mat')).toBe(true);
     expect(textoIncompleto('obtendo 15\n60\n. A partir daí', 'mat')).toBe(true);
     expect(textoIncompleto('o valor de \uf061 é', 'fis')).toBe(true);
+    expect(textoIncompleto('A massa de 1010 moléculas de água, a 1,79 × 10–24 g cada', 'mat')).toBe(true);
+    expect(textoIncompleto('uma área de 20 m2', 'fis')).toBe(true);
+    expect(textoIncompleto('uma área de 20 km2', 'geo')).toBe(false);
     expect(textoIncompleto('Leia o texto.\n(A) um\n(B) dois', 'mat')).toBe(false);
   });
 });
