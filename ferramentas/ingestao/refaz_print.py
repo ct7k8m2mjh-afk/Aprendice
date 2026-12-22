@@ -130,6 +130,9 @@ def limpa_texto(t):
     gabaritos."""
     t = re.sub('(?<=[^\\W\\d_])\xad[ \t]*\\n\\s*([^\\W\\d_]\\S*)[ ]?', r'\1\n', t)
     t = re.sub('(?<=[^\\W\\d_])\xad(?=[^\\W\\d_])', '', t)
+    # letras grudadas do PDF ("ﬂ oema" -> "floema")
+    for junta, letras in (('ﬃ', 'ffi'), ('ﬄ', 'ffl'), ('ﬁ', 'fi'), ('ﬂ', 'fl'), ('ﬀ', 'ff')):
+        t = re.sub(junta + r' ?(?=[^\W\d_])', letras, t).replace(junta, letras)
     return t.replace('\xad', '-').replace('►', '').strip()
 
 
