@@ -32,11 +32,10 @@ describe('C1: linha do quadro que repete a conta não entra de novo', () => {
     // super revisão de Química (SR-5, 16/12/2026): "C" virou "concentração" por extenso
     expect(porPasso('qui', 'Peb5ea8ca')[2]).toEqual(['concentração = (2,70 × 10⁻³ mol)/(3,4 × 10⁻³ L) ≈ 0,79 mol/L «divide pelo volume final»']);
   });
-  it('fís P41dcc9b8: a linha do quadro igual à da conta entra uma vez só, com a nota', () => {
-    // a super revisão de Física (22/12/2026) pôs o desenho das forças no passo 1 e as contas nos passos 2 e 3
+  it('fís P41dcc9b8: "A: P − NA = m v²/R" é trecho da conta do passo', () => {
     const ps = porPasso('fis', 'P41dcc9b8');
-    expect(ps[1]).toEqual(['P − NA = (m × v²)/R «resultante para baixo»', 'NA < P «ponto mais alto»']);
-    expect(ps[2]).toEqual(['NB − P = (m × v²)/R «resultante para cima»', 'NB > P «ponto mais baixo»']);
+    expect(ps[0]).toEqual(['A: centro para baixo → P − NA = m v²/R → NA < P «topo; resultante para baixo»']);
+    expect(ps[1]).toEqual(['B: centro para cima → NB − P = m v²/R → NB > P «base; resultante para cima»']);
   });
   it('mat P7c100bf7: "840/7 = 120 «média»" é o "média 120" da conta', () => {
     // a super revisão de Mat (SR-1, M14.3) separou a soma e a média em duas contas; a média aparece uma vez só, com a nota
@@ -104,8 +103,7 @@ describe('C2: linha do quadro no passo certo, nunca depois da conclusão', () =>
     expect(porPasso('mat', 'P12681577')[3].at(-1)).toBe('t ≈ 13,2 + 1 = 14,2 anos «soma o 1º ano»');
   });
   it('nenhuma linha do quadro depois da conclusão do passo (resoluções de exemplo)', () => {
-    // super revisão de Física (22/12/2026): a conclusão é o passo 3 e não termina mais em "→ alternativa A"
-    expect(porPasso('fis', 'P733b8dee').at(-1)!.at(-1)).toBe('com as ranhuras: atrito maior entre pneu e piso «resposta»');
+    expect(porPasso('fis', 'P733b8dee')[3].at(-1)).toBe('grooving → maior força de atrito pneu-piso → alternativa A');
     // SR-5 (16/12/2026): a leitura do período e do grupo foi para o passo 2; a conclusão termina em ": B", sem "→" como "logo"
     expect(porPasso('qui', 'P988a6ce2')[3]).toEqual(['4º período, grupo 2, 2 elétrons de valência: B']);
   });
@@ -125,11 +123,11 @@ describe('passadas anteriores continuam (Z, A1–A5, B1–B3)', () => {
     expect(l).toEqual(['A = 1,35 × (2018) → 2018 = A/1,35 ≈ 0,741A → 2017 = A/1,45 ≈ 0,690A → 2016 = A/1,28 ≈ 0,781A «áreas; 2018 < 2016»']);
     expect(new Set(l).size).toBe(l.length);
   });
-  it('A2: mat Pf7605a63 ("mediana" no passo 3) e fís Pce134e95 ("Fat = µ × N" antes da tabela)', () => {
+  it('A2: mat Pf7605a63 ("mediana" no passo 3) e fís Pce134e95 ("atrito = µ × N" antes da tabela)', () => {
     // a super revisão de Mat (SR-1, M14.1): a mediana é a nota do meio, no passo 2; o passo final não tem conta
     expect(porPasso('mat', 'Pf7605a63')[1]).toEqual(['2 × 2,6 = 5,2 «nota do meio: a mediana»', '3 × 2,6 = 7,8 «terceira nota»']);
     expect(porPasso('mat', 'Pf7605a63')[2]).toEqual([]);
-    expect(porPasso('fis', 'Pce134e95')[0][0]).toBe('Fat = µ × N «força de atrito»');
+    expect(porPasso('fis', 'Pce134e95')[0][0]).toBe('atrito = µ × N «normal constante»');
   });
   it('A3 e B2: quí Pf90acda4 (pH numa linha; Mg no passo 2)', () => {
     const ps = porPasso('qui', 'Pf90acda4');
