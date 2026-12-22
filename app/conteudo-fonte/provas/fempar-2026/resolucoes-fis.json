@@ -676,33 +676,39 @@
    "pista": "Calcule o calor que a água pode ceder até 0 °C e compare com o que o gelo precisa para derreter todo.",
    "passos": [
     {
-     "faz": "Calor que a água cede até 0 °C",
-     "conta": "Q_água = 200 × 1,0 × 25 = 5 000 cal",
-     "porque": "É o máximo disponível sem a água começar a congelar.",
+     "faz": "Escreva o calor para mudar a temperatura",
+     "conta": "Q = m × c × ΔT",
+     "porque": "A água esfria e o gelo esquenta. Q é o calor; m, a massa; c, o calor específico (o calor que 1 g troca para variar 1 °C); ΔT, a variação de temperatura.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o que a água cede até 0 °C",
+     "conta": "Q água = 200 × 1,0 × 25 = 5 000 cal",
+     "porque": "O gelo só derrete a 0 °C: por isso, as contas vão até 0 °C. São 200 g de água, de 25 °C a 0 °C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Leve o gelo a 0 °C",
-     "conta": "Q_gelo = 100 × 0,5 × 20 = 1 000 cal",
-     "porque": "O gelo sai de −20 °C e precisa chegar a 0 °C antes de derreter.",
+     "faz": "Calcule o que o gelo gasta até 0 °C",
+     "conta": "Q gelo = 100 × 0,5 × 20 = 1 000 cal",
+     "porque": "São 100 g de gelo, de −20 °C a 0 °C, com c do gelo = 0,5 cal/g °C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com a fusão total",
-     "conta": "sobram 5 000 − 1 000 = 4 000 cal | fusão total: 100 × 80 = 8 000 cal",
-     "porque": "Não dá para derreter todo o gelo: o equilíbrio fica a 0 °C.",
+     "faz": "Compare o que sobra com a fusão total",
+     "conta": "derreter: Q = m × L | derreter tudo: Q = 100 × 80 = 8 000 cal | sobra: 5 000 − 1 000 = 4 000 cal",
+     "porque": "Derreter muda o estado, não a temperatura: usa-se o calor latente L, 80 cal para cada grama. O que sobra não derrete os 100 g; enquanto houver gelo na água, a mistura fica a 0 °C.",
      "tipo": "comparar"
     },
     {
-     "faz": "Calcule a massa derretida",
-     "conta": "m = 4000/80 = 50 g",
-     "porque": "Os 4 000 cal que sobram derretem só parte do gelo.",
+     "faz": "Calcule a massa que derrete",
+     "conta": "m = Q/L = 4 000/80 = 50 g",
+     "porque": "Agora Q são os 4 000 cal que sobram, e m, a massa que derrete. Em Q = m × L, o L multiplica m, então passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a água final",
      "conta": "200 + 50 = 250 g",
-     "porque": "É a alternativa D.",
+     "porque": "A água inicial mais o gelo derretido. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -714,7 +720,7 @@
     "C": "Sai de achar que nada derrete: 200 g é só a água inicial, sem os 50 g de gelo fundido.",
     "E": "Sai de supor que todo o gelo derrete: 200 + 100 = 300 g, mas isso pediria 9 000 cal e a água só cede 5 000 cal."
    },
-   "armadilha": "Supor que todo o gelo derrete e montar a equação com temperatura final acima de 0 °C.",
+   "armadilha": "Supor que todo o gelo derrete: 200 + 100 = 300 g, a alternativa E. Isso pediria 1 000 + 8 000 = 9 000 cal, e a água só cede 5 000 cal até 0 °C.",
    "alerta": "",
    "essencial": {
     "pede": "A massa de água líquida no equilíbrio.",
@@ -730,24 +736,36 @@
   ],
   "quadro": [
    {
-    "linha": "Q_água = 200 × 1 × 25 = 5 000 cal",
-    "nota": "água até 0 °C"
+    "linha": "Q = m × c × ΔT",
+    "nota": "água esfria, gelo esquenta"
    },
    {
-    "linha": "Q_gelo = 100 × 0,5 × 20 = 1 000 cal",
-    "nota": "gelo até 0 °C"
+    "linha": "Q água = 200 × 1,0 × 25 = 5 000 cal",
+    "nota": "calor disponível"
    },
    {
-    "linha": "5 000 − 1 000 = 4 000 cal",
-    "nota": "sobra para fundir"
+    "linha": "Q gelo = 100 × 0,5 × 20 = 1 000 cal",
+    "nota": "gelo ainda sólido"
    },
    {
-    "linha": "m = 4000/80 = 50 g",
-    "nota": "gelo derretido"
+    "linha": "derreter: Q = m × L",
+    "nota": "massa vezes calor latente"
+   },
+   {
+    "linha": "derreter tudo: Q = 100 × 80 = 8 000 cal",
+    "nota": "calor necessário"
+   },
+   {
+    "linha": "sobra: 5 000 − 1 000 = 4 000 cal",
+    "nota": "calor disponível para derreter"
+   },
+   {
+    "linha": "m = Q/L = 4 000/80 = 50 g",
+    "nota": "gelo que virou água"
    },
    {
     "linha": "200 + 50 = 250 g",
-    "nota": "água final"
+    "nota": "água no fim"
    }
   ],
   "visual": null,
@@ -760,7 +778,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdde5a921": {
   "n": "69",

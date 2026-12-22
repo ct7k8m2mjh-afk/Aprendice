@@ -1116,27 +1116,33 @@
    "pista": "Calcule o calor que um único grama de gelo precisa para passar pelas três etapas.",
    "passos": [
     {
-     "faz": "Calcule o aquecimento do gelo",
-     "conta": "0,5 × 10 = 5 cal por grama",
-     "porque": "De −10 °C a 0 °C, ainda sólido, com c = 0,5 cal/(g·°C).",
+     "faz": "Escreva o calor para mudar a temperatura",
+     "conta": "Q = M × c × ΔT",
+     "porque": "Vale quando só a temperatura muda: o gelo até 0 °C e, depois, a água. Q é o calor; M, a massa; c, o calor específico (o calor que 1 g pede para subir 1 °C); ΔT, a variação de temperatura.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva o calor para derreter",
+     "conta": "Q = M × L",
+     "porque": "A 0 °C o gelo derrete sem mudar a temperatura. L é o calor de fusão (calor latente), o que 1 g pede para derreter.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o calor por grama em cada etapa",
+     "conta": "gelo: 0,5 × 10 = 5 cal/g | fusão: 80 cal/g | água: 1 × 10 = 10 cal/g",
+     "porque": "De −10 °C a 0 °C são 10 °C, com c do gelo = 0,5; de 0 °C a 10 °C são mais 10 °C, com c da água = 1. Os 80 cal/g são o calor de fusão dado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a fusão",
-     "conta": "80 cal por grama",
-     "porque": "A 0 °C, o gelo derrete sem mudar a temperatura.",
+     "faz": "Some as três etapas",
+     "conta": "5 + 80 + 10 = 95 cal/g",
+     "porque": "É o que cada grama precisa no processo inteiro.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o aquecimento da água",
-     "conta": "1 × 10 = 10 cal por grama",
-     "porque": "De 0 °C a 10 °C, já líquida, com c = 1 cal/(g·°C).",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Some e divida",
-     "conta": "5 + 80 + 10 = 95 cal/g → M = 95/95 = 1 g",
-     "porque": "O processo inteiro custa 95 cal, exatamente o que 1 g precisa.",
+     "faz": "Divida o calor total",
+     "conta": "M = 95/95 = 1 g",
+     "porque": "São necessários 95 cal ao todo, e cada grama pede 95 cal: o total dividido pelo de cada grama dá quantos gramas são. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1147,7 +1153,7 @@
     "C": "Quem marca C usa só Q = M × c × ΔT, com o c do gelo de −10 °C a 10 °C: M = 95/(0,5 × 20) = 9,5 g. Faltou o calor de fusão, 80 cal/g.",
     "D": "Sai de esquecer o aquecimento do gelo de −10 °C a 0 °C: 80 + 10 = 90 cal/g, e 95/90 = 19/18 g."
    },
-   "armadilha": "Esquecer uma das três etapas: o gelo esquenta, derrete e a água esquenta.",
+   "armadilha": "Esquecer uma das etapas. Sem o aquecimento da água, a conta dá 95/85 = 19/17 (B); sem o do gelo, 95/90 = 19/18 (D).",
    "alerta": "",
    "essencial": {
     "pede": "A massa de gelo a −10 °C que vira água a 10 °C com 95 cal.",
@@ -1163,24 +1169,32 @@
   ],
   "quadro": [
    {
+    "linha": "Q = M × c × ΔT",
+    "nota": "gelo e depois água"
+   },
+   {
+    "linha": "Q = M × L",
+    "nota": "fusão"
+   },
+   {
     "linha": "gelo: 0,5 × 10 = 5 cal/g",
-    "nota": "−10 °C → 0 °C"
+    "nota": "−10 °C a 0 °C"
    },
    {
     "linha": "fusão: 80 cal/g",
-    "nota": "derrete"
+    "nota": "a 0 °C"
    },
    {
     "linha": "água: 1 × 10 = 10 cal/g",
-    "nota": "0 °C → 10 °C"
+    "nota": "0 °C a 10 °C"
    },
    {
     "linha": "5 + 80 + 10 = 95 cal/g",
-    "nota": "soma por grama"
+    "nota": "total por grama"
    },
    {
     "linha": "M = 95/95 = 1 g",
-    "nota": "massa"
+    "nota": "massa de gelo"
    }
   ],
   "visual": null,
@@ -1193,7 +1207,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P01c9fe9c": {
   "n": "83",

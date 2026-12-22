@@ -164,27 +164,39 @@
    "pista": "Calcule a energia por quilograma que o chumbo precisa para fundir todo; a massa vai cancelar.",
    "passos": [
     {
-     "faz": "Energia por kg para aquecer até a fusão",
-     "conta": "125 × (327 − 175) = 125 × 152 = 19 000 J/kg",
-     "porque": "O chumbo tem de chegar a 327 °C antes de fundir.",
+     "faz": "Escreva o calor que o chumbo pede",
+     "conta": "Q = m × c × ΔT + m × L",
+     "porque": "Primeiro ele esquenta: massa m vezes calor específico c (calor para 1 kg subir 1 °C) vezes variação ΔT. Depois derrete sem mudar a temperatura: massa vezes calor latente L (calor para 1 kg derreter).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale a 25% da energia cinética",
+     "conta": "0,25 × m × v²/2 = m × c × ΔT + m × L → 0,25 × v²/2 = c × ΔT + L",
+     "porque": "m × v²/2 é a energia cinética, a do movimento, com velocidade v. Só 25% dela fica no projétil e vira o calor Q. A massa m está em todos os termos e some.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o aquecimento de cada kg",
+     "conta": "ΔT = 327 − 175 = 152 °C | c × ΔT = 125 × 152 = 19 000 J/kg",
+     "porque": "O chumbo só derrete a 327 °C, e o projétil está a 175 °C. c = 125 J/(kg·°C) vem dos dados.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some o calor latente",
-     "conta": "19 000 + 26 000 = 45 000 J/kg",
-     "porque": "É a energia mínima para a fusão total.",
+     "faz": "Some a fusão de cada kg",
+     "conta": "c × ΔT + L = 19 000 + 26 000 = 45 000 J/kg",
+     "porque": "L = 26 000 J/kg vem dos dados. É a energia mínima para derreter tudo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale aos 25% da energia cinética",
-     "conta": "0,25 × v²/2 = 45 000 → v² = 45 000 × 8 = 360 000",
-     "porque": "A massa cancela nos dois lados.",
+     "faz": "Isole v²",
+     "conta": "0,25 × v²/2 = 45 000 → v² = (45 000 × 2)/0,25 = 360 000",
+     "porque": "O 2 que divide passa multiplicando; o 0,25 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz",
      "conta": "v = √360 000 = 600 m/s",
-     "porque": "É a alternativa E.",
+     "porque": "600 × 600 = 360 000. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -193,10 +205,10 @@
    "erradas": {
     "A": "Não confere: com 30 m/s, 25% de v²/2 dá 112,5 J/kg, muito menos que os 45 000 J/kg necessários.",
     "B": "Sai de aplicar os 25% do lado errado: v²/2 = 0,25 × 45 000 → v² = 22 500 → v = 150 m/s.",
-    "C": "Não confere: com 400 m/s, 25% de v²/2 dá 20 000 J/kg, menos que os 45 000 J/kg necessários.",
+    "C": "Chega perto de 400 quem esquece a fusão e só aquece até 327 °C: 0,25 × v²/2 = 19 000 dá v² = 152 000 e v ≈ 390 m/s. Falta o calor latente, 26 000 J/kg.",
     "D": "Sai de esquecer o aquecimento de 175 °C até 327 °C: 0,25 × v²/2 = 26 000 → v² = 208 000 → v ≈ 456 m/s, perto de 450."
    },
-   "armadilha": "Aplicar os 25% na energia necessária em vez de na energia cinética, ou esquecer o aquecimento até 327 °C.",
+   "armadilha": "Pôr os 25% no lado errado: v²/2 = 0,25 × 45 000 dá v² = 22 500 e v = 150 m/s, a alternativa B. Só 25% da energia cinética fica no projétil: ela tem de ser maior que o calor, não menor.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade para que 25% da energia cinética funda todo o chumbo.",
@@ -212,24 +224,40 @@
   ],
   "quadro": [
    {
-    "linha": "125 × (327 − 175) = 19 000 J/kg",
-    "nota": "aquece até a fusão"
+    "linha": "Q = m × c × ΔT + m × L",
+    "nota": "aquecer mais derreter"
    },
    {
-    "linha": "19 000 + 26 000 = 45 000 J/kg",
-    "nota": "soma a fusão"
-   },
-   {
-    "linha": "0,25 × v²/2 = 45 000",
+    "linha": "0,25 × m × v²/2 = m × c × ΔT + m × L",
     "nota": "25% da energia cinética"
    },
    {
-    "linha": "v² = 45 000 × 8 = 360 000",
+    "linha": "0,25 × v²/2 = c × ΔT + L",
+    "nota": "m se cancela"
+   },
+   {
+    "linha": "ΔT = 327 − 175 = 152 °C",
+    "nota": "até a fusão"
+   },
+   {
+    "linha": "c × ΔT = 125 × 152 = 19 000 J/kg",
+    "nota": "aquecer 1 kg"
+   },
+   {
+    "linha": "c × ΔT + L = 19 000 + 26 000 = 45 000 J/kg",
+    "nota": "aquecer e derreter 1 kg"
+   },
+   {
+    "linha": "0,25 × v²/2 = 45 000",
+    "nota": "energia por kg"
+   },
+   {
+    "linha": "v² = (45 000 × 2)/0,25 = 360 000",
     "nota": "isola v²"
    },
    {
-    "linha": "v = 600 m/s",
-    "nota": "raiz"
+    "linha": "v = √360 000 = 600 m/s",
+    "nota": "velocidade"
    }
   ],
   "visual": null,
@@ -261,7 +289,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6b504a3e": {
   "n": "20",
