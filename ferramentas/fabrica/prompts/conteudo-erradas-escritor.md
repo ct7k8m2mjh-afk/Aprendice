@@ -22,7 +22,7 @@ qual raciocínio leva a ela. Exemplo:
 - bom (conceito): "Quem marca D confunde calor com temperatura: a temperatura de equilíbrio é a mesma, mas o calor
   trocado depende da massa e do calor específico."
 
-## Regras (as mesmas da banca de resoluções)
+## Regras (as da banca de resoluções, menos o tamanho: lá é ~30 palavras por letra; nesta reescrita, ~35)
 - Use o texto real de cada alternativa. Até ~35 palavras por letra, frases curtas, voz ativa, segunda pessoa ou "quem
   marca X". Sem "provavelmente", "talvez", "chute", "distrator".
 - Toda conta que você escrever tem de estar certa e levar EXATAMENTE ao valor da alternativa (refaça com cuidado; a lente

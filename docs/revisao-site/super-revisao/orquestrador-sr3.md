@@ -1,5 +1,10 @@
 # Orquestrador de conteúdo (SR-3) — roteiro
 
+> Nota de 22/12/2026 (coordenação geral): **commit (passo 7):** no lugar de `app-atual/<m>/res` entra
+> `app/conteudo-fonte/correcoes-res/<m>.json`, onde o `sr3.py aplica` grava a correção das questões antigas (`app-atual/` não
+> se altera), e entra também `docs/revisao-site/super-revisao/<m>-revisadas.json`, que o `sr3.py registra` atualiza.
+> **Caminhos:** onde está `/home/user/Aprendice`, leia a raiz do repositório nesta sessão (`git rev-parse --show-toplevel`).
+
 Quem segue: a SESSÃO PRINCIPAL (subagentes não têm a ferramenta Agent; testado em 23/11). O ORQUESTRADOR que conduz um conteúdo (ou uma faixa de lotes) do começo ao fim, chamando os
 outros papéis com a ferramenta Agent. Base: `PROTOCOLO.md` e `instrucoes-agentes.md` (papéis e formatos).
 Repositório: /home/user/Aprendice. Pasta de trabalho: `docs/revisao-site/super-revisao/trabalho/` (fora do git).

@@ -1,5 +1,7 @@
 # Andamento das resoluções (comando 25)
 
+> Nota de 22/12/2026: registro dos primeiros lotes, parado em 11/11/2026. A ordem das matérias e a seção "O que falta" são daquele dia: em 27/11/2026 a fila de questões sem resolução estava em zero em todas as matérias (`lotes-<matéria>.md`; `lotes-andamento.md` não existe mais).
+
 Processo de cada lote: a banca resolve sem olhar o gabarito, confere a letra contra o gabarito oficial e refaz as contas por programa; um conferente separado confere fatos, contas, leitura de figuras e didática numa passada; a banca corrige só o que foi apontado e o mesmo conferente confere esses itens de novo. Só entra o que passou. Ordem pedida pelo dono (11/11/2026): **Matemática primeiro, depois Biologia.**
 
 Onde ficam: `app/conteudo-fonte/provas/<prova>/resolucoes.json` (uma entrada por id de questão, `aprovada: true`). Cada entrada traz também `equivocos` (código do equívoco de cada alternativa errada, no formato `<conteúdo>:<equívoco>`, para a fase 4 do Método de Revisão; o site ainda não usa).

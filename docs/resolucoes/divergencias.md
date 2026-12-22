@@ -1,5 +1,7 @@
 # Divergências de gabarito
 
+> Nota de 22/12/2026: a regra de 12/11/2026, abaixo, foi substituída em parte. Desde 13/11/2026 existe a "Questão anulada pelo Aprendice" (`app/conteudo-fonte/anuladas-aprendice.json`) e, desde 19/11/2026, a "Questão indisponível" (`app/conteudo-fonte/indisponiveis.json`), quando a banca do Aprendice acha o gabarito oficial errado e não há errata.
+
 Questões em que a resposta da banca não bateu com o gabarito oficial, ou em que a questão parece ambígua ou com erro. Nenhuma delas é publicada.
 
 **Regra nova (decisão do dono, 12/11/2026): a divergência deixou de existir.** A questão só sai do site com anulação confirmada pela banca, e a letra só muda com alteração oficial confirmada; fora disso vale o gabarito oficial, explicado em `nota_gabarito` no `prova.json`. Todas as questões abaixo e as que estavam em `divergencias` nos registros já têm a nota e voltam a ser resolvidas com a letra oficial (lista em `docs/provas/gabaritos-corrigidos.md`). Esta página fica como histórico.

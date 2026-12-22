@@ -13,8 +13,9 @@ Antes: `cd app && python3 scripts/converte.py` (lê o banco montado em app/publi
   python3 ferramentas/resolucoes/sr3.py leigo <lote> [t]         ALUNO LEIGO, tentativa t (1 = lote inteiro; t>1 = só quem falhou):
                                                                  <lote>.leigo<t>-resolucao.json (sem letra nem resposta) e
                                                                  <lote>.leigo<t>-questoes.json; leigo-placar <lote> confere
-  python3 ferramentas/resolucoes/sr3.py aplica <correcoes.json>  aplica no arquivo-fonte (app-atual/<m>/res ou
-                                                                 app/conteudo-fonte/provas/<p>/resolucoes*.json):
+  python3 ferramentas/resolucoes/sr3.py aplica <correcoes.json>  aplica no arquivo-fonte (app/conteudo-fonte/provas/<p>/
+                                                                 resolucoes*.json; as questões antigas, do protótipo, em
+                                                                 app/conteudo-fonte/correcoes-res/<m>.json: app-atual/ não se altera):
       [{"id": "...", "campo": "erradas.B" | "passos.2.porque" | "armadilha" | "essencial.cuidado" | "antes.texto" ...,
         "antes": "<texto atual, conferido>", "novo": <valor>}]
       O "antes" tem de bater com o texto atual (proteção contra campo errado). Nunca mexe em enunciado, gabarito ou ids.

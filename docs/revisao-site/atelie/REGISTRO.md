@@ -1,6 +1,6 @@
 # Ateliê — registro dos pedidos do dono (correções visuais, de escrita e de design)
 
-Prompt da sessão: `docs/resolucoes/PROMPT-SESSAO-ATELIE.md`. Uma linha por pedido, a mais nova embaixo.
+Prompt antigo da sessão: `docs/resolucoes/PROMPT-SESSAO-ATELIE.md` (substituído em 09/12/2026, não usar). As regras das correções visuais estão em `docs/coordenacao-design/PROMPT-COORDENACAO.md`, seção 9, e as da entrega em `docs/coordenacao/LEIA.md`. Uma linha por pedido, a mais nova embaixo.
 
 | Data | Pedido do dono | O que foi feito | Commit | Publicado |
 |---|---|---|---|---|

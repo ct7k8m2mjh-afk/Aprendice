@@ -1,5 +1,7 @@
 # Cobertura das provas por instituição (2020–2026)
 
+> Nota de 22/12/2026: retrato de 09 a 11/11/2026, já ultrapassado. Hoje há mais de 400 provas em `app/conteudo-fonte/provas/`, inclusive de instituições que aqui aparecem sem nenhuma (UEA, IME, UFRR, UEMG, Unioeste). Antes de baixar uma prova, olhe essa pasta. O Resumo também não acompanhou as tabelas: pela coluna "Meta" são 11 completas, 26 com 3 anos ou mais, 12 abaixo e 33 sem nenhum ano.
+
 > **Regra nova (dono, 11/11/2026, princípio 2):** prova sem gabarito publicado, ou só com o preliminar, agora pode entrar: cada questão fica fora do ar até ganhar o gabarito do Aprendice (dois especialistas, às cegas, na mesma letra; e a do preliminar, se houver). Anulada continua fora. As notas abaixo que deixam prova de fora por ter só gabarito preliminar são o registro de antes da regra.
 
 Atualizado em 09/11/2026 (lote 2, rodada 6); grupo A dos links do dono (Unicamp, UERJ, Santa Casa, Einstein, FMJ, São Camilo, Anhembi) em 11/11/2026; Unesp e Famerp em 10/11/2026 (cópias públicas da Vunesp, `origem-vunesp.md`). Meta do dono: provas de 2020 a 2026 de cada instituição (privadas

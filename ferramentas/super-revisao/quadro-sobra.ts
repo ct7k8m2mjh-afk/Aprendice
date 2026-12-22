@@ -1,11 +1,13 @@
 // Linhas do quadro que o motor acrescenta à animação porque não casam com nenhuma conta dos passos (questões já
 // revisadas de Matemática, ids de mat-achados.jsonl). Uso: cd app && npx vite-node ../ferramentas/super-revisao/quadro-sobra.ts
 // Saída: trabalho/quadro-sobra.json; imprime: questões com sobra, ids revisados, arquivos, questões com quadro e conta.
-import { montaRoteiro } from '/home/user/Aprendice/app/src/logica/motorConta';
+import { montaRoteiro } from '../../app/src/logica/motorConta';
 import * as fs from 'fs';
 import * as path from 'path';
-const raiz = '/home/user/Aprendice/app/conteudo-fonte';
-const achados = ['mat-achados.jsonl', 'mat-b-achados.jsonl'].map((n) => '/home/user/Aprendice/docs/revisao-site/super-revisao/' + n).filter((f) => fs.existsSync(f));
+const repo = path.resolve(__dirname, '../..'); // raiz do repositório, calculada a partir deste arquivo
+const raiz = repo + '/app/conteudo-fonte';
+const sr = repo + '/docs/revisao-site/super-revisao/';
+const achados = ['mat-achados.jsonl', 'mat-b-achados.jsonl'].map((n) => sr + n).filter((f) => fs.existsSync(f));
 const ids = new Set(achados.map((f) => fs.readFileSync(f, 'utf8')).join('\n').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l).id; } catch { return null; } }));
 const arqs = fs.readdirSync(raiz + '/provas').filter((p) => fs.statSync(raiz + '/provas/' + p).isDirectory()).flatMap((p) => fs.readdirSync(raiz + '/provas/' + p).filter((f) => /^resolucoes(-mat)?\.json$/.test(f)).map((f) => path.join(raiz, 'provas', p, f)));
 arqs.push(raiz + '/correcoes-res/mat.json');
@@ -23,5 +25,5 @@ for (const f of arqs) {
     } catch (e) { out.push({ id: k, erro: String(e) }); }
   }
 }
-fs.writeFileSync('/home/user/Aprendice/docs/revisao-site/super-revisao/trabalho/quadro-sobra.json', JSON.stringify(out, null, 1));
+fs.writeFileSync(sr + 'trabalho/quadro-sobra.json', JSON.stringify(out, null, 1));
 console.log(out.length, ids.size, arqs.length, cont);

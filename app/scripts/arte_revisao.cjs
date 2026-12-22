@@ -3,10 +3,9 @@
 // uma vez, com fundo transparente, para o site mostrar só imagens prontas (filtro SVG ao vivo trava a rolagem).
 //
 // Como rodar (na pasta app/; precisa de playwright e de python3 com pillow, os mesmos dos outros scripts):
-//   node scripts/arte_revisao.cjs              -> grava tudo em src/assets/revisao/ (versionado)
-//   node scripts/arte_revisao.cjs aquarela     -> só a aquarela (claro e escuro)
-//   node scripts/arte_revisao.cjs cartazes     -> só os cartazes
-// Saída: cartaz-<matéria>-<claro|escuro>.webp (18) e aquarela-<claro|escuro>.webp (2).
+//   node scripts/arte_revisao.cjs              -> grava os cartazes em src/assets/revisao/ (versionado)
+//   node scripts/arte_revisao.cjs aquarela     -> só a aquarela (claro e escuro), que saiu do site (DESIGN.md, .rm-aq)
+// Saída: cartaz-<matéria>-<claro|escuro>.webp (18), os únicos que o site usa. A aquarela só é gerada se for pedida.
 // As cores vêm de docs/cores/paleta.json. As medidas abaixo são as da maquete numa janela de 1440 x 900.
 const { chromium } = require('playwright');
 const fs = require('fs'), os = require('os'), path = require('path');
@@ -15,7 +14,7 @@ const { execFileSync } = require('child_process');
 const APP = path.resolve(__dirname, '..');
 const SAIDA = path.join(APP, 'src/assets/revisao');
 const PALETA = JSON.parse(fs.readFileSync(path.resolve(APP, '../docs/cores/paleta.json'), 'utf8')).materias;
-const so = process.argv[2] || 'tudo';
+const so = process.argv[2] || 'cartazes';
 
 // ---------- texturas pintadas (ruído em data-URI): guache, pincelada, grão do papel ----------
 const tx = ({ w = 600, h = 600, bf, oct = 3, seed = 1, rgb = [1, 1, 1], k = 1.6, o = 0.55, rot = 0 }) => {

@@ -1,7 +1,7 @@
 /* ===================== estrutura (casca) =====================
    SISTEMA do protótipo (app-atual/design/shell.html), comando 16 do dono:
    menu lateral de 244 px (> 1180 px), trilho de ícones de 64 px (641 a 1180 px), barra de abas embaixo (<= 640 px);
-   barra do topo de 61 px (57 px no celular) com a busca à esquerda; cores do site (papel, verde da marca, cor de cada matéria). */
+   barra do topo de 61 px (57 px no celular) com a busca à esquerda; cores do site (papel, tinta da marca, cor de cada matéria). */
 .casca { min-height: 100dvh; display: grid; grid-template-columns: var(--lado) minmax(0, 1fr); }
 .casca.menu-fechado { grid-template-columns: var(--lado-trilho) minmax(0, 1fr); }
 .casca.foco { grid-template-columns: minmax(0, 1fr); }
@@ -36,7 +36,7 @@
   .item-nav.mat.ativo:hover { background: var(--s); color: var(--t-texto); }
 }
 /* matérias e Estudo (Casca.tsx, .lado-rolo): as nove matérias visíveis, sem o grupo "Outras matérias" (pedido do dono,
-   27/11/2026). Numa tela baixa só esta parte rola por dentro; logo, meta da semana e Configurações ficam sempre à vista.
+   27/11/2026). Numa tela baixa só esta parte rola por dentro; logo e Configurações ficam sempre à vista.
    O respiro de 3 px (desfeito pela margem) deixa o anel de foco inteiro; a barra de rolagem fica escondida, como no menu,
    e as pontas esmaecem enquanto há itens escondidos acima ou abaixo */
 .lado-rolo { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin: -3px; padding: 3px;
@@ -54,7 +54,7 @@
 /* a onda verde e o pontilhado do rodapé do menu saíram (dono, 02/12/2026) */
 .lado-rolo, .lado .rodape, .lado .marca, .lado .grupo { position: relative; z-index: 1; }
 
-/* dentro de uma matéria (.casca.m-<id>, Casca.tsx) o site inteiro assume a cor dela: menu e abas do celular usam os tons da paleta da matéria no lugar do verde da marca */
+/* dentro de uma matéria (.casca.m-<id>, Casca.tsx) o site inteiro assume a cor dela: menu e abas do celular usam os tons da paleta da matéria no lugar da tinta da marca */
 .casca.em-materia { --verde: var(--p); --verde-forte: var(--c); --verde-claro: var(--p); --verde-t: var(--t); --verde-ink: var(--p-ink);
   --verde-suave: var(--s); --verde-trilho: var(--linha); --verde-borda: color-mix(in srgb, var(--p) 30%, var(--linha)); --verde-nav: var(--t);
   --onda1: color-mix(in srgb, var(--p) 13%, transparent); --onda2: color-mix(in srgb, var(--p) 26%, transparent); }

@@ -1,5 +1,8 @@
 # Papéis da super revisão de Química (SR-5) — instruções que cada agente lê
 
+> Nota de 22/12/2026 (coordenação geral): onde está `/home/user/Aprendice`, leia a raiz do repositório nesta sessão
+> (`git rev-parse --show-toplevel`); os outros caminhos do texto já são relativos a ela.
+
 Repositório: /home/user/Aprendice. Pasta de trabalho: `docs/revisao-site/super-revisao/trabalho/` (fora do git).
 O lote L (ex.: `qui-Q01.2-1`) vem na mensagem de quem te chamou. Base: `instrucoes-agentes-sr2.md` e `FLUXO-NOVO.md`.
 

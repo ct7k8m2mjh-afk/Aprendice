@@ -8,7 +8,7 @@ Parte 1 — flashcards e frases para completar das matérias novas (fis, his, ge
   Saída em fabrica_saida/conteudo/conteudo-flash-<m>/final.json; só entra em app/conteudo-fonte/materias/<m>.json
   com `flash-grava`, depois da conferência do Claude Code (amostra de 20% e 100% das fontes abertas na web).
 
-Parte 2 — "Por que eu errei" fracos (campo `erradas` que só testa a letra): ver cmd_erradas_*.
+Parte 2 — "Por que eu errei" fracos (campo `erradas` que só testa a letra): comandos erradas-*, abaixo.
 
 Todas as etapas em Message Batches, com estado em disco (roda de novo e continua de onde parou, sem pagar duas vezes).
 Teto desta sessão: US$ 40 (parte 1 até US$ 12). Antes de cada envio o programa estima e não envia se passar do teto.
@@ -17,6 +17,13 @@ Gastos em fabrica_saida/gastos.csv (lotes conteudo-flash-<m> e conteudo-erradas-
 Uso:
   python3 ferramentas/fabrica/conteudo_api.py flash-roda <m> [<m> ...]
   python3 ferramentas/fabrica/conteudo_api.py flash-grava <m> <final_conferido.json>
+  python3 ferramentas/fabrica/conteudo_api.py erradas-fila                      # quantas faltam (sem API)
+  python3 ferramentas/fabrica/conteudo_api.py erradas-abre <quantas> [<m>]      # cria o lote conteudo-erradas-NN (sem API)
+  python3 ferramentas/fabrica/conteudo_api.py erradas-prompt <prompt.md> <m>    # mostra o prompt montado (sem API)
+  python3 ferramentas/fabrica/conteudo_api.py erradas-roda <lote> [<teto US$>]
+  python3 ferramentas/fabrica/conteudo_api.py erradas-amostra <lote> [<lote> ...]
+  python3 ferramentas/fabrica/conteudo_api.py erradas-aplica <lote>             # aplica amostra.conferido.json
+  python3 ferramentas/fabrica/conteudo_api.py erradas-grava <lote> [<final.json>]
   python3 ferramentas/fabrica/conteudo_api.py gasto
 A chave vem de APRENDICE_API_KEY (ou ANTHROPIC_API_KEY). Nunca é impressa.
 """

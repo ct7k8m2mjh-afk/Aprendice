@@ -1,5 +1,7 @@
 # Caixa de mensagens das sessões para a coordenadora
 
+> Nota de 22/12/2026: a frase abaixo sobre a aprovação do `send_message` é uma medição de 13/11/2026; hoje a ferramenta está na lista de permissões de `.claude/settings.json`. A caixa continua para FIM, pendências e avisos das sessões de resolução; entrega que precisa ir ao ar antes da próxima publicação vai por mensagem à coordenação geral, no formato de `docs/coordenacao/LEIA.md`, seção 2.
+
 Decisão do dono (13/11/2026): as sessões não podem ficar pedindo confirmação. Mandar mensagem entre sessões
 (send_message) pede aprovação do dono a cada envio, então as sessões NÃO usam send_message.
 

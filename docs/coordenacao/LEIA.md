@@ -92,7 +92,7 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
 ## 4. Ferramentas (as mesmas para todas as sessões)
 
 - `ferramentas/coordenacao/confere.sh [pasta]`: converte o conteúdo só se a fonte mudou, e roda tipos, testes e
-  montagem ao mesmo tempo. Última linha: `CONFERE: OK` ou `CONFERE: FALHOU`.
+  montagem ao mesmo tempo. Última linha: `CONFERE: OK`. Se falhar, `CONFERE: FALHOU` com a etapa e, abaixo, os primeiros erros.
 - `node ferramentas/coordenacao/fumaca.cjs <site> <pasta dos prints> <rota> [rota…]`: abre cada tela em 1440 claro e
   1280 escuro, com a conta de demonstração; acusa erro no console e rolagem lateral. Serve para a prévia local e para o
   site no ar.

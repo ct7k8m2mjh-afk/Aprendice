@@ -112,7 +112,7 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
   useEffect(() => { registraPagina(loc.pathname); }, [loc.pathname, loc.key]);
 
   const mAtual = loc.pathname.match(/^\/m\/(\w+)/)?.[1];
-  // ao entrar numa matéria, o site inteiro (menu, abas, onda, anel da meta) assume a cor dela
+  // ao entrar numa matéria, o site inteiro (menu, abas) assume a cor dela
   const corMateria = mAtual ? materia(mAtual)?.id : undefined;
 
   return (

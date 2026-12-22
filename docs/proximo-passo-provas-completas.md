@@ -1,5 +1,7 @@
 # Próximo passo: trazer provas completas (rede liberada)
 
+> Nota de 22/12/2026: este roteiro já foi cumprido em boa parte: há mais de 400 provas em `app/conteudo-fonte/provas/`. Antes de seguir algo daqui, valem as decisões mais novas de `docs/pedidos-do-dono.md`: só provas de 2020 em diante (09/11/2026) e parar a busca das provas bloqueadas, que o dono baixa à mão (10/11/2026). A lista de domínios abaixo não cobre o catálogo todo; confira o campo `site` em `app/conteudo-fonte/catalogo-vestibulares.json`.
+
 ## 1. Liberar a rede (o dono faz, uma vez)
 1. Na barra de título da sessão, abra o menu do ambiente e clique em **Edit**.
 2. Em **Network access**, escolha uma das duas opções:

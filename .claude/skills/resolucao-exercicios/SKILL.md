@@ -7,7 +7,7 @@ description: Como escrever, revisar ou corrigir resoluções comentadas de quest
 
 Este guia junta duas fontes:
 1. **O padrão que já está no app.** São 2.956 resoluções em `app-atual/*/res/*.json`, revisadas em lentes. Ele manda no formato.
-2. **Como os bons professores resolvem em vídeo.** São 433 resoluções de canais de vestibular, cerca de 50 por matéria (83 em Português, que inclui Literatura), analisadas em 05/11/2026; as anotações de cada vídeo estão em `docs/pesquisa/videos-resolucao/`. As anotações foram geradas por IA a partir dos vídeos e algumas têm erros de conta ou de fato. Os guias por matéria já descartaram essas anotações e as listam. Nunca use uma anotação como fonte de fato sem conferir. Elas mandam no método: a ordem de raciocínio, o que destacar e onde o aluno erra.
+2. **Como os bons professores resolvem em vídeo.** São 433 resoluções de canais de vestibular, cerca de 50 por matéria (83 em Português, que inclui Literatura), analisadas em 05/11/2026; as anotações de cada vídeo estão em `docs/pesquisa/videos-resolucao/`. As anotações foram geradas por IA a partir dos vídeos e algumas têm erros de conta ou de fato. Os guias por matéria já descartaram essas anotações e as listam; as que foram achadas depois trazem uma "Nota de 22/12/2026" no topo da própria anotação. Nunca use uma anotação como fonte de fato sem conferir. Elas mandam no método: a ordem de raciocínio, o que destacar e onde o aluno erra.
 
 Quando as duas fontes divergem, vale o formato do app, porque o aluno lê na tela e não assiste a uma aula.
 
@@ -27,7 +27,7 @@ Os arquivos por matéria ficam em `materias/`. Leia o da matéria antes de escre
 Filosofia e Sociologia não têm guia aqui: valem as regras gerais desta skill e os especialistas `ferramentas/fabrica/agentes/especialistas/fil.md` e `soc.md`.
 
 Cada arquivo traz:
-- os subtemas que caem, com os que mais caem primeiro;
+- os subtemas que caem, com os que mais caem primeiro (na maioria dos guias, as marcas de frequência saíram do ENEM e de vestibulares de Medicina; como o site é para qualquer curso, a prioridade vem do raio-x da prova-alvo, princípio 4 do `CLAUDE.md`, e não delas);
 - os tipos de questão de cada subtema e o roteiro de resolução de cada tipo;
 - os distratores típicos (para o campo `erradas`);
 - as armadilhas recorrentes e um exemplo comentado.

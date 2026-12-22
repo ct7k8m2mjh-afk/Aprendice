@@ -2,7 +2,8 @@
 """Super revisão SR-2 (23/11/2026): `resposta` no padrão "Alternativa X — ..." (skill resolucao-exercicios).
 
 Troca só o início "Alternativa X: " por "Alternativa X — " nas resoluções das matérias pedidas, no arquivo-fonte de cada
-questão (app-atual/<m>/res ou app/conteudo-fonte/provas/<p>/resolucoes*.json), localizado como o sr3.py faz.
+questão (app/conteudo-fonte/provas/<p>/resolucoes*.json; as questões antigas, do protótipo, em
+app/conteudo-fonte/correcoes-res/<m>.json, porque app-atual/ não se altera), localizado como o sr3.py faz.
 Nada mais muda. Uso: python3 ferramentas/resolucoes/sr2_travessao.py bio qui geo
 """
 import json

@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
-// Mesmo código do site, empacotado como app de iPhone e Android.
-// Gerar os projetos nativos: npm run build && npx cap add android && npx cap add ios (iOS exige um Mac com Xcode).
+// NÃO USADO: o APRENDICE é só site; aplicativo de loja está fora do plano (decisão do dono, 05/11/2026).
+// Nenhum arquivo do site usa o Capacitor. Não gerar projetos de Android ou iPhone a partir daqui.
 const config: CapacitorConfig = {
   appId: 'br.com.aprendice.app',
   appName: 'Aprendice',

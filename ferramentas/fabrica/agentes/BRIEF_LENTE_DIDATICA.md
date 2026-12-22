@@ -18,7 +18,7 @@ Para cada questão, confira e melhore editando o JSON:
 - **`visual`:** a decisão faz sentido? Em Biologia, Química, Matemática e Física, se um visual ajudaria
   muito e não foi pedido, proponha o roteiro. Nas matérias de texto (Português, Geografia, História,
   Inglês, Filosofia e Sociologia) não há resolução animada (dono, 09/11/2026): não proponha visual.
-- **Biologia e Química sem `visual` com `cabe: true` = reprovar.** Matemática: falta de `mov` onde um termo muda de lado, ou fração em LaTeX (`\frac{}{}`) ou por extenso ("3 sobre 5") em vez de `a/b` = reprovar. Matemática ou Física sem `quadro` = reprovar.
+- **Biologia e Química sem `visual` com `cabe: true` = reprovar.** Matemática: fração em LaTeX (`\frac{}{}`) ou por extenso ("3 sobre 5") em vez de `a/b` = reprovar. Matemática ou Física sem `quadro` = reprovar.
 - **`erradas`:** cada uma precisa dizer o que FALTOU no raciocínio de quem marcou aquela letra — é o bloco "Por que eu errei" da correção.
 - Linguagem de aluno de 17 anos: frases curtas (≤ 30 palavras), voz ativa, sem jargão não explicado; termo técnico em
   `antes.simbolos` na primeira aparição.

@@ -1,5 +1,14 @@
 # Super revisão (pedido do dono, 23/11/2026)
 
+> Nota de 22/12/2026 (coordenação geral): **tela** só no computador, em 1280 e 1440 px, claro e escuro (regra do dono de
+> 13/12/2026; nada de 390). **Divisão:** a tabela é a inicial, de 23/11/2026, e mudou depois; ver o registro de cada matéria,
+> em `<m>.md`. **Fim de matéria:** os três comandos rodam dentro de `app/`; na raiz, `ferramentas/coordenacao/confere.sh` faz
+> as mesmas conferências e monta o site. **Mensagens:** a contagem de andamento é para o chat e o resumo da própria sessão; a
+> coordenação só é chamada para entrega, bloqueio ou pergunta que só o dono responde (`docs/coordenacao/LEIA.md`); o aviso de
+> fim de matéria continua. **Aluno leigo:** aqui está `haiku`, mas `papeis-sr5.md` diz `sonnet` (coordenação, 03/12), e o
+> fluxo de Geografia (`ferramentas/super-revisao/fluxo-geo/`) usa `sonnet`; qual vale está em aberto, e esta nota não muda
+> o modelo.
+
 Objetivo: **nenhum erro para o usuário** antes de o site abrir ao público. Cada questão do site passa por um
 **professor** e por um **aluno**; cada conteúdo passa por um **crítico de tela**. O que eles acharem é corrigido e
 conferido de novo (princípio 3: a 1ª lente volta em tudo que mudou).

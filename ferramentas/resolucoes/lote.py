@@ -768,7 +768,7 @@ def confere(saida):
         for p_ in ps:
             if re.search(r'\d \d{3}\s*/', str(p_.get('conta', '')) if isinstance(p_, dict) else ''):
                 avisos.append(f'{qid}: fração com milhar separado por espaço ("11 000/6 000") quebra o empilhamento: '
-                              'escreva sem o espaço (11000/6000) ou use " ÷ "')
+                              'escreva sem o espaço (11000/6000)')
                 break
         fonte_txt = norm_cit(' '.join((e.get('texto_da_prova') or '', ' '.join(alts_e.values()))))
         fonte_caixa = norm_cit(' '.join((e.get('texto_da_prova') or '', ' '.join(alts_e.values()))), caixa=True)

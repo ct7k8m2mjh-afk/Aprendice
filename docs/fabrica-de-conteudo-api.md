@@ -24,7 +24,7 @@ O mesmo esquema vale para flashcards e frases (padrão em `docs/pesquisa/padrao_
 - **Orçamento**: cada lote declara o teto em dólares antes de rodar; o script estima o custo, para se passar do teto e registra o gasto real em `fabrica_saida/gastos.csv`. No Console, definir também limite de gasto da organização.
 - Preferir **Batches** (metade do preço, resposta em até 24 h) para tudo que não é urgente; Messages para testes e para o que for urgente.
 - Prompts versionados em arquivo (`ferramentas/fabrica/prompts/*.md`), testados primeiro pela própria sessão num lote pequeno de casos difíceis.
-- A chave fica só em variável de ambiente (segredo do ambiente do Claude Code): `APRENDICE_API_KEY`; resolve_api.py e conteudo_api.py aceitam também `ANTHROPIC_API_KEY`, e classifica_api.py só `APRENDICE_API_KEY`. Nunca no código, nunca no chat, nunca no repositório.
+- A chave fica só em variável de ambiente (segredo do ambiente do Claude Code): `APRENDICE_API_KEY` (os três programas aceitam também `ANTHROPIC_API_KEY`). Nunca no código, nunca no chat, nunca no repositório.
 - Saída sempre em JSON validado por esquema; resposta que não valida volta para a fila.
 - Nenhum conteúdo da fábrica é "verdade" sem fonte publicada: o gabarito vem da fonte (sem gabarito publicado, só o gabarito do Aprendice: dois especialistas às cegas na mesma letra — princípio 2; na Questão Aprendice, o gabarito é do especialista da matéria, confirmado de forma independente pela lente de fatos — princípio 2), a resolução é conferida, as frases de teoria citam a fonte.
 

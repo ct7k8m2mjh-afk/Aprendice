@@ -7,7 +7,7 @@ Regra: o conteúdo é o que o COMANDO da questão cobra do aluno, não o assunto
 
 Etapas (todas em Message Batches, estado em disco: rodar de novo continua de onde parou, sem pagar duas vezes):
   triagem   claude-haiku-5-5  vê a classificação atual; dá conteúdo, confiança e, se nada servir, sugestão de novo
-  confere   claude-opus-5-5   às cegas (sem a atual e sem a triagem); só onde a triagem discordou, ficou em
+  confere   claude-sonnet-5-5 às cegas (sem a atual e sem a triagem); só onde a triagem discordou, ficou em
                               confiança baixa ou sugeriu conteúdo novo
   desempate claude-opus-5-5   às cegas, escolhe entre as opções (sem dizer de quem é cada uma); só onde a
                               triagem, a conferência e a atual não fecham
@@ -20,7 +20,7 @@ Uso:
   python3 ferramentas/fabrica/classifica_api.py aplica <nome>             # grava nos prova.json
   python3 ferramentas/fabrica/classifica_api.py gasto
 
-A chave vem de APRENDICE_API_KEY e nunca é impressa nem gravada.
+A chave vem de APRENDICE_API_KEY (ou ANTHROPIC_API_KEY) e nunca é impressa nem gravada.
 """
 import argparse
 import base64
@@ -306,9 +306,9 @@ def anota_gasto(lote, etapa, modelo, tin, tout, tcr, tcw, est, real):
 
 def cliente():
     import anthropic
-    ch = os.environ.get('APRENDICE_API_KEY')
+    ch = os.environ.get('APRENDICE_API_KEY') or os.environ.get('ANTHROPIC_API_KEY')
     if not ch:
-        sys.exit('Falta a chave APRENDICE_API_KEY no ambiente.')
+        sys.exit('Falta a chave: defina APRENDICE_API_KEY (ou ANTHROPIC_API_KEY) no ambiente.')
     return anthropic.Anthropic(api_key=ch, max_retries=6)
 
 

@@ -1261,10 +1261,10 @@ def treino_geral_novas():
     """Treino geral das matérias novas (Física, Geografia, História, Inglês, Filosofia e Sociologia): só conteúdo já
     aprovado. Questões: ~40 questões reais de prova do banco, dos temas que mais caem (frequência no banco), níveis 1-6
     (metade básico, metade intermediário), preferindo as que têm resolução; escolha determinística (hash do id), sem
-    mudar id nenhum. Flashcards e frases para completar NÃO são gerados: os cartões da revisão (docs/revisao/<m>/) são
-    cartões de teoria (título, o que é, como identificar, exemplo, caderno, cuidado), sem pergunta curta nem resposta de
-    uma frase, e as linhas dos slides "fixe" são frases longas sem um termo curto para a lacuna; virar flashcard ou frase
-    exigiria escrever texto novo, que não passou pelas lentes (princípio 3). Roda depois de marca_resolvidas (usa cr)."""
+    mudar id nenhum. Os flashcards e as frases para completar não são feitos aqui: vêm prontos de
+    conteudo-fonte/materias/<m>.json (`flash` e `essencial.completar`), e converte_nova já os levou para o materia.json.
+    Os campos 'flashcards', 'frases' e 'obs' do relatório são de antes disso e não contam o que vem da fonte. Roda depois
+    de marca_resolvidas (usa cr)."""
     rel = {}
     for m in NOVAS:
         f = os.path.join(DESTINO, m, 'materia.json')

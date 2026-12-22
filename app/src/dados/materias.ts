@@ -7,7 +7,7 @@ import { fundosDaLetra, tomDeLetra } from '../logica/contraste';
  * ("Filosofia e Sociologia", id 'fs', comando 18 do dono); os ids antigos 'fil' e 'soc' só existem na migração.
  *
  * Cores: paleta aprovada pelo dono (docs/cores/paleta.json e Paleta-materias-APRENDICE.pdf, versão 3, 05/11/2026).
- * Os seis tons de cada matéria vêm EXATAMENTE do arquivo (o teste paleta.test.ts confere):
+ * Os seis tons de cada matéria vêm EXATAMENTE do arquivo (o teste unificacao.test.ts confere):
  *   principal · texto no tema claro · texto no tema escuro · fundo suave claro · fundo suave escuro · texto sobre a principal.
  * Como cada tom é usado (igual às telas de exemplo do PDF):
  *   c   = preenchimento do botão: no claro, o tom do botão da tela clara do PDF (a principal, ou o texto claro quando

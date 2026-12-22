@@ -1,5 +1,7 @@
 # Prompt da sessão "Fábrica — Conteúdo" (pela API)
 
+> Nota de 22/12/2026: não abra sessão com este prompt como está. A parte 1 já foi feita (de 56 a 60 flashcards e 40 frases em cada uma das cinco matérias, em `app/conteudo-fonte/materias/`), a parte 2 passou para `PROMPT-ERRADAS-CLAUDE.md` em 20/11, e a chave da API foi recusada na última tentativa registrada (erro 401, 16/12/2026, `fabrica_saida/conteudo/flash-refaz/RESUMO.md`).
+
 Decisões do dono (19/11/2026, revisão completa do site, `docs/revisao-site/2026-11-19/PLANO.md`): a fábrica reescreve os
 "Por que eu errei" fracos (só o que cabe no orçamento, ENEM e provas-alvo primeiro) e cria os flashcards e as frases que
 faltam em Física, História, Geografia, Inglês e Filosofia e Sociologia. Ambiente **Fabrica** (chave `APRENDICE_API_KEY`).

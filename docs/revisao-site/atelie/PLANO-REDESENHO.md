@@ -1,5 +1,7 @@
 # Plano de redesenho (pedidos do dono, 29/11/2026)
 
+> Nota de 22/12/2026: o modo de trabalho descrito abaixo mudou. Só computador (o celular está parado desde 13/12/2026): conferir em 1280 e 1440 px. As propostas vão na página de aprovação, com antes e depois, nunca em prints na conversa (02 e 07/12/2026). Quem publica é a coordenação geral (`docs/coordenacao/LEIA.md`).
+
 Este plano registra o que o dono pediu e a ordem do trabalho. Ele vale acima do "sistema = protótipo `app-atual/`" do
 princípio 8 nas telas listadas abaixo, porque o dono pediu telas novas, com mais cor e mais personalidade.
 As regras do produto continuam valendo: nada de emoji, nada de visual "de IA", tema claro e escuro, ótimo no celular

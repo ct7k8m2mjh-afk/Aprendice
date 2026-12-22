@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=9Fxk9zl0E8g | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # ENEM 2025 English – Question 1 
 
+> Nota de 22/12/2026: o ENEM 2025 não é fictício: é prova real, e a questão (copos de café) é a 05 de Inglês em `app/conteudo-fonte/provas/enem-2025`, gabarito A.
+
 - Canal: Aprova Total
 - Link: https://www.youtube.com/watch?v=9Fxk9zl0E8g
 - Duração: 2 min
