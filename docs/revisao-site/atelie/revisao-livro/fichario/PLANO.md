@@ -38,6 +38,31 @@
   - O teste acha falhas do texto; ele não prova que todo aluno real vai entender.
 - O espaço que fica livre é preenchido com conteúdo que ajuda a entender, nunca com enfeite. Exemplos: o que é preciso saber antes, com a fórmula, e a frase da parada anterior para ligar uma parada à outra. A regra do vazio continua valendo: no máximo 5 pautas vazias seguidas.
 
+## O Fichário com respiro (22/12/2026)
+
+**O que o dono escreveu ao recusar os outros modelos** (página de aprovação, 21/12/2026). Esta sessão só leu essas respostas em 22/12; elas valem para o livro todo:
+- `rev-caderno-3`: "no topico tem muita poluicao visual. voce precisa aumentar o que ralmente é importante. e diminuir o que é escrita complementar. quero que voce entenda como é escrito e organzado em um caderno me confirme que voce sabe e pesquisou"
+- `rev-caderno-4`: "nao consigo entender qual é o conteudo olhando sem forcar"
+- `rev-caderno-5`: "noa fica espacado o suficiente. o texto fica muito junto e confuso"
+
+**Como um bom caderno de Matemática é escrito** (guias lidos na fonte):
+- Margem larga, uma linha em branco entre as linhas e três entre um exercício e outro; tema novo começa em folha nova, com o título claro; "coloco en un recuadro y coloreo suavemente los contenidos más importantes" (@debgarfor, blogsaverroes.juntadeandalucia.es, "¿Cómo tener un Cuaderno de clase perfecto?").
+- "Leave white space. Do not make notes too dense." Os passos ficam de um lado e a explicação de cada um ao lado (Cameron University, "Two Column Note Taking for Math").
+- Palavras-chave curtas, exemplo passo a passo e a explicação de cada passo; dá para achar a informação só batendo o olho (Long Beach City College, "Three-Column Method").
+- O título, a fórmula e o que ela é, e só depois os exemplos (Utah State University, "Math Notes").
+
+**R11. A folha tem uma coisa grande só, e respira.**
+- No alto, o título grande. Logo abaixo, o mais importante da parada numa caixa de cor suave: a fórmula à mão ou a frase para guardar.
+- Depois, uma ideia por bloco: a frase curta grande e a explicação menor embaixo, em cinza. Sempre com linha em branco entre os blocos.
+- No exemplo, a conta à mão é grande e a explicação do passo vem embaixo, pequena.
+- Saem o cabeçalho de três quadros, o número antes do título, as etiquetas ("Figura", "Ficha de fórmulas", "Guarde", "Exemplo, à mão") e a lista "A seguir neste capítulo". O que não couber vai para outra folha; nunca se aperta.
+- Continuam valendo a pauta (todo texto na linha) e o limite de 5 pautas vazias seguidas.
+
+**Estado:** molde de 5 telas em `prototipo/m2c/` (`index.html?t=licao|topico|mapa|abre|exemplo|licao8`), na página de aprovação como `rev-fichario-respiro`. Falta, depois do Aprovo:
+1. reescrever as 10 paradas nesse formato, com lente de fatos e teste de entendimento;
+2. acertar a janela baixa (1366×657), onde o tópico e o mapa ainda não cabem;
+3. montar no site.
+
 ## Etapas
 1. **Ajuste do protótipo do Fichário** (R8 e R9), com revisão independente até não sobrar diferença alta nem média.
 2. **Teste de entendimento da lição do ciclo** (`docs/revisao/mat/licoes/M10.4.json`, R10). O mesmo texto é atualizado no kit do protótipo (`prototipo/kit/conteudo.js`), porque o teste do site compara os dois palavra por palavra.
