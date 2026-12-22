@@ -13,7 +13,9 @@
  * mat-d001, fis-d001 e qui-d018) são de 18/12/2026; os de todos os outros cartões foram feitos no Nano Banana 2 em
  * 21/12/2026, pelo Higgsfield (liberado pelo dono nesse dia) e pelo plugin do Google, com as 3 referências de estilo do
  * dono, conferidos um a um e aprovados pelo dono na página de aprovação em 21/12/2026 ("Desenho em cada cartão, nas 9
- * matérias"). Os cartões que não dá para desenhar sem texto ficam sem desenho.
+ * matérias"). Em 22/12/2026, 80 cartões trocaram de pergunta e de id: 53 ganharam desenho novo (aprovados pelo dono em
+ * 22/12, "Desenhos das 53 perguntas novas") e 27 ficaram com o desenho de um cartão que saiu. Os cartões que não dá para
+ * desenhar sem texto ficam sem desenho.
  */
 import desenhos2d from './desenhos2d.json';
 

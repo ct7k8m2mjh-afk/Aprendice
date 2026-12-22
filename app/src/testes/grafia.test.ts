@@ -479,10 +479,10 @@ describe('achado: singular e plural nas travas (éteres não é éster)', () => 
 describe('achado: Português — concordância, modo verbal, acento e crase são o conteúdo', () => {
   it.skipIf(!temReais)('reescritas reais: flexão errada não é "erro de digitação" (no máximo quase)', () => {
     const corr = tela('por');
-    const casos: [string, string][] = [['por-d012', 'Casas são vendida na praia'], ['por-d010', 'O projeto foi aprovada pela comissão'],
+    const casos: [string, string][] = [['por-d058', 'É proibido a entrada'], ['por-d053', 'Aluga-se salas comerciais'],
       ['por-d019', 'Embora o remédio seje caro, funciona'], ['por-d019', 'Embora o remédio seja caro, funcione']];
     for (const [id, r] of casos) { const x = corr(real('por', id), r); expect(x.veredito, r).not.toBe('certo'); expect(x.grafia).toBeUndefined(); }
-    expect(corr(real('por', 'por-d010'), 'O projeto foi aprovado pela comissao').veredito).toBe('certo');
+    expect(corr(real('por', 'por-d019'), 'Embora o remedio seja caro, funciona').veredito).toBe('certo');
   });
   it('sem tolerância de letra no fim da palavra nem de acento que sobra ou troca; falta de acento só em palavra de 5 letras ou mais', () => {
     const o = { materia: 'por' };

@@ -27,6 +27,7 @@ nunca use send_message; nunca mostre a chave.
   `fabrica_saida/gastos.csv` (lote `conteudo-flash-<m>` ou `conteudo-erradas-NN`). Message Batches para tudo; cache de prompt.
 
 **2. Parte 1 — flashcards e frases (fis, his, geo, ing, fs)**
+- Perguntas bem estruturadas, para quem vai prestar vestibular (dono, 22/12/2026): siga `fabrica_saida/conteudo/flash-perguntas/CRITERIO.md` (regras R1 a R12).
 - Para cada matéria: 60 flashcards e 40 frases para completar, no MESMO formato e nos mesmos arquivos-fonte dos que já existem em
   bio/qui/mat/por (descubra onde o converte lê `flash` e `essencial.completar`), cobrindo os temas que MAIS caem (raio-x/frequência
   pelo banco de questões da matéria). Flashcard: pergunta curta no estilo das discursivas, resposta de UMA PALAVRA ou palavra composta, sem ambiguidade, com base nas discursivas (dono, 16/12/2026), só conteúdo teórico para decorar, sem conta, problema ou raciocínio lógico e nunca com fração ou expressão como resposta (dono, 17/12/2026), sem fonte no cartão (dono, 16/12/2026; a lente de fatos confere em
