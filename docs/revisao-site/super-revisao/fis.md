@@ -50,6 +50,11 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   "2R a partir da superfície" (3R do centro, cerca de 89 N, sem alternativa); os 200 N só saem com 2R contado do centro. O texto ainda diz
   que g cai "inversamente à distância" e o gráfico cai com o quadrado. Dois professores apontaram o defeito; não achamos errata (pucminas.br
   bloqueado aqui). A letra B fica, com o aviso num passo que o aluno vê.
+- **Gabarito com ressalva** P614466eb (Unicentro 2024 Física 2, F06.4; oficial D, do edital definitivo): a III (Lua em órbita circular com a Terra
+  no centro) só vale como hipótese do método de Aristarco; o 1º professor marcou A, o 2º marcou D. A letra fica e o passo da III diz isso.
+  Ao rever, conferir a linha "Física 2" no PDF do edital (site bloqueado aqui).
+- **Gabarito com ressalva** P5ed062ee (ITA 2024 q4, F06.3; B): o enunciado não dá velocidade de escape nem raio; dois professores chegam a 0,98.
+- **Gabarito com ressalva** P6035f079 (URCA 2023.2 q5, F07.1; E): exige volume constante (casca rígida), que a prova não diz; dois professores: E.
 - **Gabarito com ressalva** P999381f0 (UFSM 2025 q9, F04.3; oficial A): a IV só é verdadeira se "trabalho" for a energia total
   gasta; I, II e III são falsas, e A é a única alternativa possível. A leitura vai no passo.
 - **Gabarito com ressalva** Pb7a742d3 (UERR 2024 q38, F04.1; oficial C, certa): a A ("a variação da energia cinética é constante")
