@@ -15,6 +15,7 @@ Rodar depois de `cabecalho.py --junta`, quando entrar prova nova. O site esconde
 import glob
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -103,11 +104,26 @@ def pe(t, claro, y0):
         c = max(corrida(r) for r in t[ini + a:ini + z + 1])
         folga = fim - ini - 1 - z
         cheio = c >= .6 and z - a <= 9 and folga <= 26
-        pedaco = fim == alt and c >= .08 and z - a <= 6 and folga <= 3      # começo do cabeçalho da questão seguinte
+        # começo do cabeçalho da questão seguinte, ou risco curto que nasce na margem (UERJ 2023)
+        margem = np.flatnonzero(t[ini + a:ini + z + 1].any(0))[0] <= .02 * t.shape[1]
+        pedaco = fim == alt and c >= .08 and z - a <= 6 and folga <= (8 if margem else 3)
         if not (cheio or pedaco) or a - b[-2][1] < 6 or emoldura(claro, ini + a, False):
             break
         fim = ini + a
     return fim if fim < alt else None
+
+
+# nestas, o traço da beira é o lado do quadro em que vem a questão (IME) ou o texto (UDESC, UERJ): fica
+QUADRO = re.compile(r'/(ime|udesc|uerj)-')
+
+
+def faixas_de(on):
+    """[(início, fim)] das linhas seguidas marcadas (fim exclusivo)"""
+    ps = np.flatnonzero(on)
+    if not len(ps):
+        return []
+    q = np.flatnonzero(np.diff(ps) > 1)
+    return list(zip(np.r_[ps[0], ps[q + 1]].tolist(), (np.r_[ps[q], ps[-1]] + 1).tolist()))
 
 
 def lado(t):
@@ -119,9 +135,16 @@ def lado(t):
     if not len(forte):
         return None
     a = b = int(forte[0])
-    while b + 1 < 70 and n[b + 1] > 1:
+    meio = t[60:alt - 40, :70].sum(0)
+    while b + 1 < 70 and meio[b + 1] > 1:
         b += 1
-    if b - a > 8 or b + 6 >= 70 or n[b + 1:b + 6].max() > 1 or (a and n[:a].max() > .05 * alt):
+    if b - a > 14 or b + 6 >= 70 or (a and n[:a].max() > .05 * alt):
+        return None
+    # de dentro, só pode encostar nele o traço que separa as questões (no alto, no pé e, no print de duas partes, um no meio);
+    # mais que isso é tabela ou moldura
+    toca = faixas_de(t[:, b + 1:b + 6].any(1))
+    meio = [f for f in toca if 60 < f[0] < alt - 40]
+    if len(meio) > 1 or any(z - y > 5 or max(corrida(r) for r in t[y:z]) < .6 for y, z in meio) or sum(z - y for y, z in toca) > 18:
         return None
     return b + 2
 
@@ -153,7 +176,7 @@ def mede(arq, v):
     del im, dif
     novo, inteiro = {}, t
     # traços verticais primeiro: fora deles, o que atravessa a página em cima e embaixo aparece solto
-    e, d = lado(t), lado(t[:, ::-1])
+    e, d = (None, None) if QUADRO.search(arq) else (lado(t), lado(t[:, ::-1]))
     if e and d and max(corrida(r) for r in t[:40]) > .7 and max(corrida(r) for r in t[-40:]) > .7:
         return None      # moldura em volta da questão inteira: é da prova, fica
     t = t.copy()
