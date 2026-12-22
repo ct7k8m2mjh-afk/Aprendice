@@ -8,7 +8,7 @@ import { agrupaPorCapitulo, alternaLido, type Capitulo, type TopicoGeral } from 
 import { textoFolha, type RegraFolha } from '../logica/folha';
 import {
   abreParada, abreTopico, achaParadas, achaTopicos, apagaMarca, chaveMarca, fichasVespera, levaVespera, marcaLida, marcaTrecho, realca, refazConfira, respondeConfira, rotaLivro, rotaSumario,
-  spreadsDaLicao, temLivro, tokens, topicoInicial, vistaDaLicao, type AchadoParada, type Spread, type VistaLicao,
+  lugarConfira, lugaresConfira, spreadsDaLicao, temLivro, tokens, topicoInicial, vistaDaLicao, type AchadoParada, type Spread, type VistaLicao,
 } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
 import { Carregando, useTitulo } from '../ui/comum';
@@ -180,8 +180,8 @@ export function RevisaoLivroTela() {
     return {
       m, area: areaDe(licao.capitulo), licao, spreads: spreadsDaLicao(licao), vista, ir: (s) => ir(s), rotaParada: (i) => rl(id, { p: 's' + (i + 1) }), abreDuvida,
       marcaLida: (bloco) => atualizaMateria(m, (x) => { const novo = marcaLida(x.livro, id, bloco); return novo === x.livro ? x : { ...x, livro: novo }; }),
-      responde: (i, j) => atualizaMateria(m, (x) => ({ ...x, livro: respondeConfira(x.livro, id, licao.confira.length, i, j) })),
-      refaz: () => atualizaMateria(m, (x) => ({ ...x, livro: refazConfira(x.livro, id, licao.confira.length) })),
+      responde: (i, j) => atualizaMateria(m, (x) => ({ ...x, livro: respondeConfira(x.livro, id, lugaresConfira(licao), lugarConfira(licao.confira[i], i), j) })),
+      refaz: () => atualizaMateria(m, (x) => ({ ...x, livro: refazConfira(x.livro, id, lugaresConfira(licao)) })),
       marcaTexto: (bloco, pi, par, s, e) => atualizaMateria(m, (x) => ({ ...x, livro: marcaTrecho(x.livro, id, bloco, pi, par, s, e) })),
       // a marca mostrada pode ter vindo de outro parágrafo (o texto da lição mudou): apaga a que está salva
       apagaMarca: (bloco, pi, n) => { const o = vista.origem[chaveMarca(bloco, pi)]?.[n]; if (o) atualizaMateria(m, (x) => ({ ...x, livro: apagaMarca(x.livro, id, bloco, o.pi, o.n) })); },

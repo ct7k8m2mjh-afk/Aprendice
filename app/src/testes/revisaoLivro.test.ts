@@ -46,10 +46,12 @@ const geralMat = ler<RevisaoGeral>(join(REV, 'mat/geral.json'));
 const poe = (b: BlocoLicao, ts: string[]) => { b.ideia = ts.slice(0, -1); delete b.porque; delete b.mais; b.cuidado = ts[ts.length - 1]; };
 
 describe('formato da lição (docs/revisao/FORMATO-LICAO.md)', () => {
-  it('a lição do ciclo trigonométrico: 11 paradas em 3 grupos e 4 perguntas; os ids de antes não mudaram', () => {
+  it('a lição do ciclo trigonométrico: 11 paradas em 3 grupos e 6 perguntas; os ids e os lugares de antes não mudaram', () => {
     expect(M104.blocos.map((b) => b.id)).toEqual(['porque', 'radiano', 'arco', 'ciclo', 'sencos', 'sinais', 'notaveis', 'reducao', 'inverso', 'congruos', 'fundamental']);
     expect(M104.grupos.map((g) => g.paradas.length)).toEqual([3, 4, 4]);
-    expect(M104.confira).toHaveLength(4);
+    expect(M104.confira).toHaveLength(6);
+    // 1 000° (2) e cos x = −1/2 (3) já estavam no site; 0 e 1 eram de perguntas que saíram e não voltam a ser usados
+    expect(M104.confira.map((q) => [q.bloco, q.lugar])).toEqual([['radiano', 4], ['reducao', 5], ['inverso', 3], ['congruos', 2], ['arco', 6], ['fundamental', 7]]);
   });
   it('toda lição é válida: as partes de cada folha, os grupos e o Confira com uma certa só', () => {
     for (const { m, arq, l } of LICOES) {
@@ -71,6 +73,7 @@ describe('formato da lição (docs/revisao/FORMATO-LICAO.md)', () => {
     expect(muda((l) => { l.confira[0].certa = 9; })).toContain('"certa"');
     expect(muda((l) => { l.confira[0].alts[0] = l.confira[0].alts[1]; })).toContain('repetidas');
     expect(muda((l) => { l.confira[0].bloco = 'x'; })).toContain('não é o id de uma parada');
+    expect(muda((l) => { l.confira[0].lugar = 2; })).toContain('"lugar" repetido');
   });
   it('páginas duplas e endereços', () => {
     expect(spreadsDaLicao(M104).map((x) => x.id)).toEqual(['mapa', ...M104.blocos.map((_, i) => 's' + (i + 1)), 'confira', 'vespera']);
@@ -202,28 +205,31 @@ describe('progresso do aluno no livro (materias.<m>.livro)', () => {
     expect(fichasVespera(zeraLicao(marcaLida(p, T, 'porque', 50), T, 60))).toEqual(['M10.4:radiano', 'M10.4:arco', 'M01.1']);
   });
   it('Confira: resposta dada não muda; refazer limpa só as respostas', () => {
-    let p = respondeConfira(undefined, T, 4, 0, 1, 10);
-    p = respondeConfira(p, T, 4, 0, 3, 11);
-    p = respondeConfira(p, T, 4, 2, 0, 12);
+    let p = respondeConfira(undefined, T, 8, 4, 1, 10);
+    p = respondeConfira(p, T, 8, 4, 3, 11);
+    p = respondeConfira(p, T, 8, 3, 0, 12);
     p = marcaParada(p, T, 'porque', 'ok', 13);
-    expect(vistaDaLicao(p, M104).quiz).toEqual([1, null, 0, null]);
-    p = refazConfira(p, T, 4, 20);
+    expect(vistaDaLicao(p, M104).quiz).toEqual([1, null, 0, null, null, null]);
+    p = refazConfira(p, T, 8, 20);
     const v = vistaDaLicao(p, M104);
-    expect(v.quiz).toEqual([null, null, null, null]);
+    expect(v.quiz).toEqual([null, null, null, null, null, null]);
     expect(v.est.porque).toBe('ok');
   });
   it('a vista ignora o que não existe mais na lição, sem apagar nada do que está salvo', () => {
-    const p: ProgressoLivro = { t: { [T]: { est: { porque: { e: 'ok', ts: 1 }, 'parada-antiga': { e: 'ok', ts: 1 } }, parei: { id: 'parada-antiga', ts: 2 }, quiz: { r: [9, 1, null, 0, 2], ts: 3 } } } };
+    const p: ProgressoLivro = { t: { [T]: { est: { porque: { e: 'ok', ts: 1 }, 'parada-antiga': { e: 'ok', ts: 1 } }, parei: { id: 'parada-antiga', ts: 2 }, quiz: { r: [2, 1, 3, 9, null, 0], ts: 3 } } } };
     const v = vistaDaLicao(p, M104);
     expect(v.est).toEqual({ porque: 'ok' });
     expect(v.parei).toBeNull();
-    expect(v.quiz).toEqual([null, 1, null, 0]);
+    // 2 e 1 são respostas de perguntas que saíram; 9 não é alternativa; 3 (a D de 1 000°) e 0 (a A de cos 330°) aparecem no lugar certo
+    expect(v.quiz).toEqual([null, 0, null, 3, null, null]);
     expect(p.t[T].est!['parada-antiga']).toBeTruthy();
+    // responder outra pergunta não apaga as respostas antigas
+    expect(respondeConfira(p, T, 8, 6, 1, 4).t[T].quiz!.r).toEqual([2, 1, 3, 9, null, 0, 1, null]);
   });
   it('zerar o progresso do capítulo tem volta (Desfazer) e não apaga marca-texto nem palpite', () => {
     let p = marcaParada(undefined, T, 'porque', 'ok', 10);
     p = abreParada(p, T, 'radiano', 11);
-    p = respondeConfira(p, T, 4, 0, 1, 12);
+    p = respondeConfira(p, T, 8, 4, 1, 12);
     p = { ...p, t: { ...p.t, [T]: { ...p.t[T], palpites: { porque: { t: 'é um giro', ts: 13 } } } } };
     p = marcaTrecho(p, T, 'porque', 0, textoFolha(paragrafosDaFolha(M104.blocos[0])[0]), 3, 12, 14);
     const antes = p.t[T];
@@ -231,25 +237,25 @@ describe('progresso do aluno no livro (materias.<m>.livro)', () => {
     const vz = vistaDaLicao(z, M104);
     expect(vz.est).toEqual({});
     expect(vz.parei).toBeNull();
-    expect(vz.quiz).toEqual([null, null, null, null]);
+    expect(vz.quiz).toEqual([null, null, null, null, null, null]);
     expect(z.t[T].palpites).toEqual({ porque: { t: 'é um giro', ts: 13 } });
     expect(totalMarcas(vz)).toBe(1);
     const r = restauraLicao(z, T, antes, 60);
     const vr = vistaDaLicao(r, M104);
     expect(vr.est).toEqual({ porque: 'ok' });
     expect(vr.parei).toBe('radiano');
-    expect(vr.quiz).toEqual([1, null, null, null]);
+    expect(vr.quiz).toEqual([1, null, null, null, null, null]);
     // o que volta vale depois do zerar também quando os dois aparelhos se juntam
     expect(vistaDaLicao(mesclaLivro(r, z), M104).est).toEqual({ porque: 'ok' });
   });
   it('juntar dois aparelhos: por parada fica a mudança mais recente e nada some', () => {
     const a = marcaParada(marcaParada(undefined, T, 'porque', 'ok', 10), T, 'radiano', 'dep', 30);
-    const b = respondeConfira(marcaParada(abreParada(undefined, T, 'arco', 40), T, 'radiano', 'ok', 20), T, 4, 1, 2, 41);
+    const b = respondeConfira(marcaParada(abreParada(undefined, T, 'arco', 40), T, 'radiano', 'ok', 20), T, 8, 5, 2, 41);
     const j = mesclaLivro(a, b);
     const v = vistaDaLicao(j, M104);
     expect(v.est).toEqual({ porque: 'ok', radiano: 'dep' }); // dep (30) é mais recente que ok (20)
     expect(v.parei).toBe('arco');
-    expect(v.quiz).toEqual([null, 2, null, null]);
+    expect(v.quiz).toEqual([null, 2, null, null, null, null]);
     expect(j.ult).toEqual({ id: T, ts: 40 });
     expect(mesclaLivro(j, undefined)).toEqual(j);
     expect(mesclaLivro(undefined, undefined)).toEqual({ t: {} });

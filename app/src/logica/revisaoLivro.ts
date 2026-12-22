@@ -23,7 +23,14 @@ export function temLivro(m: string | undefined | null): boolean { return !!m && 
 
 /** Uma parada da lição: a folha organizada (logica/folha.ts) com o id, que não muda, e a pergunta de "Errei uma questão". */
 export interface BlocoLicao extends Folha { id: string; pergunta: string }
-export interface PerguntaConfira { p: string; alts: string[]; certa: number; porque: string; /** a parada de onde ela vem */ bloco: string }
+export interface PerguntaConfira {
+  p: string; alts: string[]; certa: number; porque: string;
+  /** a parada de onde ela vem */
+  bloco: string;
+  /** onde a resposta do aluno fica guardada (sem ele, a posição na lista). Não muda quando a pergunta muda de ordem; pergunta
+   *  nova ou com outro enunciado ganha um número que nenhuma teve, e a resposta antiga não aparece nela. */
+  lugar?: number;
+}
 export interface RefTopico { id: string; titulo: string }
 export interface Licao {
   id: string;
@@ -61,6 +68,7 @@ export function validaLicao(l: unknown, figuras?: readonly string[]): string[] {
   const nos = (Array.isArray(o.grupos) ? o.grupos : []).flatMap((g) => g?.paradas || []);
   if (nos.join('|') !== (o.blocos || []).map((b) => b?.id).join('|')) er.push('os "grupos" têm de trazer todas as paradas, uma vez cada, na ordem delas');
   if (!Array.isArray(o.confira) || !o.confira.length) er.push('falta "confira"');
+  const vagas = new Set<number>();
   (Array.isArray(o.confira) ? o.confira : []).forEach((q, i) => {
     const onde = `confira ${i + 1}`;
     if (!q || !txt(q.p) || !txt(q.porque)) { er.push(`${onde}: falta a pergunta ou o porquê`); return; }
@@ -70,6 +78,10 @@ export function validaLicao(l: unknown, figuras?: readonly string[]): string[] {
       if (new Set(q.alts.map(textoFolha)).size !== q.alts.length) er.push(`${onde}: alternativas repetidas (só uma pode estar certa)`);
     }
     if (!ids.has(q.bloco)) er.push(`${onde}: "bloco" (${q.bloco}) não é o id de uma parada`);
+    const vaga = lugarConfira(q, i);
+    if (!Number.isInteger(vaga) || vaga < 0 || vaga > 60) er.push(`${onde}: "lugar" tem de ser um número de 0 a 60`);
+    if (vagas.has(vaga)) er.push(`${onde}: "lugar" repetido`);
+    vagas.add(vaga);
   });
   return er;
 }
@@ -336,7 +348,11 @@ export function fichasVespera(p: ProgressoLivro | undefined): string[] {
   return Object.entries(base(p).vesp || {}).filter(([, v]) => v.on).sort((a, b) => a[1].ts - b[1].ts || (a[0] < b[0] ? -1 : 1)).map(([k]) => k);
 }
 
-/** Resposta `j` à pergunta `i` do Confira (de `n` perguntas). Pergunta já respondida não muda. */
+/** Onde fica guardada a resposta da pergunta `i` do Confira, e quantos lugares a lição usa. */
+export const lugarConfira = (q: PerguntaConfira, i: number) => q.lugar ?? i;
+export const lugaresConfira = (l: Licao) => Math.max(...l.confira.map(lugarConfira)) + 1;
+
+/** Resposta `j` no lugar `i` do Confira (de `n` lugares). Pergunta já respondida não muda. */
 export function respondeConfira(p: ProgressoLivro | undefined, topico: string, n: number, i: number, j: number, agora = Date.now()): ProgressoLivro {
   return comLicao(p, topico, (l) => {
     const r = Array.from({ length: n }, (_, k) => l.quiz?.r[k] ?? null);
@@ -440,7 +456,7 @@ export function vistaDaLicao(p: ProgressoLivro | undefined, l: Licao): VistaLica
   const est: Record<string, EstadoParada> = {}, lida: Record<string, boolean> = {};
   for (const [id, v] of Object.entries(pl.est || {})) if (ids.has(id)) { est[id] = v.e; lida[id] = true; }
   const parei = pl.parei && ids.has(pl.parei.id) ? pl.parei.id : null;
-  const quiz = l.confira.map((q, i) => { const r = pl.quiz?.r[i]; return typeof r === 'number' && r < q.alts.length ? r : null; });
+  const quiz = l.confira.map((q, i) => { const r = pl.quiz?.r[lugarConfira(q, i)]; return typeof r === 'number' && r < q.alts.length ? r : null; });
   // marca-texto: o trecho guardado tem de estar no texto atual. Se o texto mudou, a marca vai para onde o trecho está:
   // no mesmo parágrafo (quando aparece ali uma vez só) ou, se saiu dele, em outro parágrafo da mesma parada (quando
   // aparece uma vez só em todos os outros). Sem lugar certo, ela deixa de aparecer, sem ser apagada do que está salvo

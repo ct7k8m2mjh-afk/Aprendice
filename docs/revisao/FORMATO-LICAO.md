@@ -84,8 +84,8 @@ O programa mede em 1440×900, 1280×800 e 1366×657: o que passa da folha, o que
 { "id", "materia", "capitulo", "titulo", "resumo": "Aqui você aprende a …", "antes": [{id, titulo}], "depois": [{id, titulo}],
   "grupos": [ { "titulo": "Medir o ângulo", "paradas": ["porque", "radiano"] } ],
   "blocos": [ { "id": "radiano", "pergunta": "O que é 1 radiano, e por que π rad vale 180°?", …FOLHA } ],
-  "confira": [ { "p", "alts": [2 a 4], "certa": 1, "porque", "bloco": "radiano" } ] }
+  "confira": [ { "p", "alts": [2 a 4], "certa": 1, "porque", "bloco": "radiano", "lugar": 4 } ] }
 ```
-O `id` de cada parada **não muda** (progresso do aluno). `pergunta` aparece em "Errei uma questão: o que rever?". Os grupos trazem todas as paradas, na ordem. Primeira lição: `M10.4.json` (Ciclo trigonométrico, 11 paradas); nela as figuras são desenhadas pelo próprio site (`app/src/ui/revisao-livro/folha/figura.ts`), para o aluno arrastar o ponto P.
+O `id` de cada parada **não muda** (progresso do aluno). No Confira, `lugar` é o número onde a resposta fica guardada: não muda quando a pergunta troca de posição, e pergunta nova ou com outro enunciado ganha um número que nenhuma teve. `pergunta` aparece em "Errei uma questão: o que rever?". Os grupos trazem todas as paradas, na ordem. Primeira lição: `M10.4.json` (Ciclo trigonométrico, 11 paradas); nela as figuras são desenhadas pelo próprio site (`app/src/ui/revisao-livro/folha/figura.ts`), para o aluno arrastar o ponto P.
 
 `python3 app/scripts/revisao.py mat` leva tudo para `app/public/conteudo/`. O teste `app/src/testes/folha.test.ts` confere todos os arquivos.

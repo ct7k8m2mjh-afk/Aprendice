@@ -3,6 +3,10 @@ import { abasDaLicao, useGanchos, useLivro } from './comum';
 import { Caderno, IcSeta, kf, T, useMesa } from './folha/Caderno';
 
 const LETRAS = 'ABCD';
+/** As quatro alternativas numa linha só, lado a lado (dono, 22/12/2026). A comprida demais para um quarto da folha (fração conta
+ *  pela parte mais larga) deixa a pergunta em duas colunas. */
+const largura = (a: string) => a.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, x: string, y: string) => (x.length > y.length ? x : y)).replace(/\\sqrt|[${}]/g, '').length;
+const numaLinha = (alts: string[]) => alts.length === 4 && alts.every((a) => largura(a) <= 11);
 
 /**
  * CONFIRA: as perguntas da lição numa página dupla só, no mesmo desenho do exemplo. A resposta e o porquê aparecem embaixo de
@@ -25,11 +29,17 @@ export function Confira() {
   }, Lv.ganchos);
   const pergunta = (i: number) => {
     const x = Q[i], r = quiz[i], resp = r != null, ok = r === x.certa, ip = B.findIndex((b) => b.id === x.bloco);
+    const porque = (certo: boolean, marcada: number) => (
+      <>
+        <b className={kf(certo ? 'c-certo' : 'c-errado')}>{certo ? 'Certo.' : `Não é a ${LETRAS[marcada]}. É a ${LETRAS[x.certa]}.`}</b> <T t={x.porque} />
+        {!certo && <> <button className="fo-lk" type="button" disabled={!resp || ok} onClick={() => Lv.ir('s' + (ip + 1))}>Reler a parada {ip + 1}</button></>}
+      </>
+    );
     return (
       <section className="fo-perg" key={i}>
         <div className="fo-ex fo-alts" role="group" aria-label={`Pergunta ${i + 1}`}>
           <T tag="div" c="q" t={x.p} />
-          <div className="fo-grade">
+          <div className={kf('grade', numaLinha(x.alts) && 'linha')}>
             {x.alts.map((a, j) => (
               <button key={j} type="button" className={kf(resp && (j === x.certa ? 'e-certa' : j === r ? 'e-errada' : 'e-outra'))} disabled={resp} onClick={() => responde(i, j)}>
                 <i>{LETRAS[j]}</i><T c="conta" t={a} mao />{resp && j === x.certa && <span className="sr"> (resposta certa)</span>}{resp && j === r && !ok && <span className="sr"> (sua resposta)</span>}
@@ -37,10 +47,11 @@ export function Confira() {
             ))}
           </div>
         </div>
-        {/* antes da resposta, o mesmo texto guarda o lugar, sem aparecer nem ser lido */}
-        <p className={kf('pq', !resp && 'espera')} aria-hidden={!resp || undefined}>
-          <b className={kf(ok ? 'c-certo' : 'c-errado')}>{ok ? 'Certo.' : `Não é a ${LETRAS[r ?? 0]}. É a ${LETRAS[x.certa]}.`}</b> <T t={x.porque} />{!ok && <> <button className="fo-lk" type="button" disabled={!resp} onClick={() => Lv.ir('s' + (ip + 1))}>Reler a parada {ip + 1}</button></>}
-        </p>
+        {/* o texto mais comprido (o de quem erra) guarda o lugar, sem aparecer nem ser lido: nada sobe nem desce ao responder */}
+        <div className="fo-lugar">
+          <p className="fo-pq fo-espera" aria-hidden="true">{porque(false, 0)}</p>
+          {resp && <p className="fo-pq">{porque(ok, r)}</p>}
+        </div>
       </section>
     );
   };
