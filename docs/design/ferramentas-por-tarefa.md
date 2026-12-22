@@ -13,6 +13,7 @@ Em 21/12/2026 a API do Gemini recusava gerar imagens por um problema de cobranç
 2. Testar 4 ou 5 imagens bem diferentes entre si, com gente, com objeto e com cena larga, e só depois mandar o resto. O que falhar no teste falharia no lote inteiro.
 3. Escrever no pedido o que mais deu errado até aqui: rosto com olhos, nariz e boca (a frase "sem rosto nas coisas" apagou o rosto das pessoas); margem larga nos quatro lados; formato quadrado, com as partes uma em cima da outra em vez de lado a lado; fundo liso, sem moldura, céu ou painel; a cor do fundo proibida em roupa e objeto.
 4. Defeito pequeno (cor de uma peça, linha a mais, posição das partes) se acerta por programa, sem gerar de novo. Gerar outra vez só quando a cena está errada.
+5. Desenho de flashcard é ilustração gerada, e não desenho por código (dono, 22/12/2026, `flash-desenho-codigo-2`: "Faz por creditos"). O código serve para acertar a imagem pronta: mudar uma peça de lugar, refazer uma seta ou uma linha, fechar um corte.
 
 Antes de cada tarefa visual, a sessão escolhe a ferramenta por esta tabela e diz em uma linha qual usou e por quê. Na dúvida, testa duas e fica com a que respeita melhor a identidade (cores, fontes, A do logo, giz lima). Base: testes com arquivos reais em 13/12/2026 (página "Ferramentas de design").
 
