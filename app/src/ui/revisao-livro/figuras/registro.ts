@@ -1,7 +1,7 @@
 /**
  * Registro das figuras animadas da revisão em livro, por nome. A lição pede a figura pelo nome (campo `figura` de
  * docs/revisao/<m>/licoes/<id>.json); para um tópico novo ganhar a sua, basta escrever o motor (interface em tipos.ts)
- * e acrescentar uma linha aqui. Nenhuma tela muda.
+ * e acrescentar uma linha aqui.
  */
 import { CICLO } from './ciclo';
 import type { TipoFigura } from './tipos';
