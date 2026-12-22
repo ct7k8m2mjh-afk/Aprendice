@@ -27,6 +27,13 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 
 ## Para a coordenação
 
+- **Gabarito com ressalva** Ped0dc1fd (UDESC 2024.1, F02.4, queda diante da janela; oficial D, 6º andar, mantido no
+  definitivo): a conta (21 m, 7 vãos de 3 m) é certa, mas D só sai com a janela do térreo a 3 m do solo, o que o
+  enunciado não diz; com ela no nível do chão seria o 7º andar (A). Dois professores, sozinhos, marcaram A. A resolução
+  mantém D e diz a hipótese no passo.
+- **Gabarito com ressalva** Ped1f3d2d (ACAFE verão 2026, F02.4; oficial A, 8,3 m/s): A vale para distância
+  percorrida/tempo (25/3); pela definição usual, Δs/Δt, seria 15/3 = 5,0 m/s (B). Dois professores, sozinhos, marcaram
+  B. A resolução mantém A e diz qual definição a banca usa. Prova comentada da Acafe bloqueada nesta sessão.
 - **Gabarito discutível — avaliar anulação** Pf32f80b2 (UPE 2021 SSA3 q72, F01.5, aniquilação elétron-pósitron; oficial E,
   1,2 × 10⁻² Å): E só sai pondo toda a energia do par (2·m·c²) num único fóton, λ = h/(2·m·c) ≈ 0,0121 Å, o que fere a
   conservação da quantidade de movimento (um par lento gera dois fótons). O correto, λ = h/(m·c) ≈ 0,0243 Å, não está
