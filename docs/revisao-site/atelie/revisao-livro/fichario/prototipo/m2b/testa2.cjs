@@ -204,7 +204,7 @@ const PROIBIDO = [/Revisado em/i, /Cai na prova/i, /entendi em/i, /voltar depois
   const TAMS = [[1440, 900], [1280, 800], [1366, 657]];
   // A1: na folha do exemplo, a ficha da parada nunca encosta no Cuidado nem no Guarde (uma pauta em branco entre eles, no mínimo)
   { const ruins = []; let vistas = 0;
-    for (const [w, h] of TAMS) for (const i of [2, 3, 9, 10]) for (const t of [`t=parada&p=${i}&tudo=1&f=B`, `t=parada&p=${i}&passo=${PASSOS[i - 1] - 1}`]) { await vai(t, w, h);
+    for (const [w, h] of TAMS) for (const i of [2, 3, 10]) for (const t of [`t=parada&p=${i}&tudo=1&f=B`, `t=parada&p=${i}&passo=${PASSOS[i - 1] - 1}`]) { await vai(t, w, h);
       const r = await q.evaluate(() => { const e = document.querySelector('.folha.esq'), fi = [...e.querySelectorAll('.ficha')].find((x) => x.offsetParent); if (!fi) return null;
         const depois = [...e.querySelectorAll('.cuid, .gd-rot, .gd')].filter((x) => x.offsetParent).map((x) => x.getBoundingClientRect().top - 10); if (!depois.length) return null;
         return Math.min(...depois) - fi.getBoundingClientRect().bottom; });
@@ -274,8 +274,8 @@ const PROIBIDO = [/Revisado em/i, /Cai na prova/i, /entendi em/i, /voltar depois
     ok(!ruins.length, 'M5/R31: nenhuma conta parte no fim da linha, em nenhuma folha das três larguras' + (ruins.length ? ': ' + ruins.slice(0, 5).join(' || ') : '')); }
 
   // R32: o risco das contas do exemplo, como no site: no fim do exemplo e na seção inteira, à vista
-  { const ESP = { 2: [2, 2], 3: [4, 4], 9: [1, 0], 10: [2, 0] }, ruins = [];
-    for (const [w, h] of TAMS) for (const i of [2, 3, 9, 10]) for (const t of [`t=parada&p=${i}&tudo=1&f=B`, `t=parada&p=${i}&passo=${PASSOS[i - 1] - 1}`]) { await vai(t, w, h);
+  { const ESP = { 2: [2, 2], 3: [4, 4], 10: [2, 0] }, ruins = [];
+    for (const [w, h] of TAMS) for (const i of [2, 3, 10]) for (const t of [`t=parada&p=${i}&tudo=1&f=B`, `t=parada&p=${i}&passo=${PASSOS[i - 1] - 1}`]) { await vai(t, w, h);
       const r = await q.evaluate(() => { const fi = document.querySelector('.ficha[data-risca]'); if (!fi) return null;
         const rks = [...fi.querySelectorAll('.rk')].filter((x) => { const li = x.closest('.ex-l'); return li && !li.classList.contains('futuro') && (!x.classList.contains('longo') || x.classList.contains('on')) && getComputedStyle(x, '::after').visibility !== 'hidden'; });
         const rvs = [...fi.querySelectorAll('.rv')].filter((x) => getComputedStyle(x).opacity > .5 && !x.closest('.futuro'));
@@ -284,11 +284,9 @@ const PROIBIDO = [/Revisado em/i, /Cai na prova/i, /entendi em/i, /voltar depois
         const ex = [...fi.querySelectorAll('.ex-l')].every((x) => !x.classList.contains('futuro'));
         return [rks.length, rvs.length, lugar, ex]; });
       if (!r || r[0] !== ESP[i][0] || r[1] !== ESP[i][1] || !r[2] || !r[3]) ruins.push(`${w}x${h} ${t}: ${JSON.stringify(r)}`); }
-    ok(!ruins.length, 'R32: o risco das contas aparece no fim do exemplo e na seção inteira (210 → 7 e 180 → 6; 120 → 2, 180 → 3, 12 → 4 e 3 → 1; "3 · 360° +"; o 5 com o 5), com o valor novo em cima ou embaixo' + (ruins.length ? ': ' + ruins.slice(0, 4).join(' | ') : ''));
-    // no passo a passo, o risco só aparece quando o passo dele é escrito
-    await vai('t=parada&p=9&passo=4', 1440, 900); const antes = await q.evaluate(() => { const e = document.querySelector('.rk.longo'); return e && e.classList.contains('on'); });
-    await vai('t=parada&p=9&passo=5', 1440, 900); const depois = await q.evaluate(() => { const e = document.querySelector('.rk.longo'); return e && e.classList.contains('on'); });
-    ok(antes === false && depois === true, 'R32: no passo a passo, "3 · 360° +" só é riscado quando o 2.º passo do exemplo é escrito'); }
+    ok(!ruins.length, 'R32: o risco das contas aparece no fim do exemplo e na seção inteira (210 → 7 e 180 → 6; 120 → 2, 180 → 3, 12 → 4 e 3 → 1; o 5 com o 5), com o valor novo em cima ou embaixo' + (ruins.length ? ': ' + ruins.slice(0, 4).join(' | ') : ''));
+    // rodada 6: na parada 9 nada é riscado (riscar "3 · 360° +" fazia a linha dizer 1 110° = 30°, que é falso)
+    await vai('t=parada&p=9&tudo=1&f=B', 1440, 900); ok(await q.evaluate(() => !document.querySelector('.ficha .rk')), 'R32: na parada 9 nenhuma conta é riscada'); }
 
   // pré-requisitos (R35 e R53): os pontos que a parada usa, palavra por palavra de geral.json
   { await vai('t=parada&p=7&passo=0', 1440, 900); const t7 = await q.textContent('.folha.esq');

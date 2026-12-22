@@ -256,7 +256,7 @@ P.append({"parada": 7, "itens": [
   ["Seno de 30°, 45° e 60°: " + fr("1", "2") + ", " + fr(rq(2), "2") + ", " + fr(rq(3), "2") + ".",
    "Cosseno: a mesma lista de trás para a frente."],
   [C(1, 7, "guarde", "Seno de 30°, 45° e 60°: " + fr("1", "2") + ", " + fr(rq(2), "2") + ", " + fr(rq(3), "2") + "."),
-   C(1, 7, "texto[0]", "Na tabela, o valor do seno sobe de 30° para 60°"),
+   C(1, 7, "texto[0]", "Na tabela, o seno aumenta quando o ângulo vai de 30° a 60°"),
    C(2, 7, "guarde", "Cosseno: a mesma lista de trás para a frente."),
    C(2, 7, "texto[0]", "o cosseno tem os mesmos valores, de trás para a frente.")]),
  item("p7b", "aplicacao",
@@ -291,7 +291,7 @@ P.append({"parada": 8, "itens": [
   [C(1, 4, "texto[2]", "2.º entre 90° e 180°"),
    C(1, 8, "texto[1]", "no 2.º quadrante, α = 180° − θ"),
    C(1, 8, "exemplo.passos[0].faz", "150° está no 2.º quadrante: espelho 180° − 150° = 30°; seno positivo."),
-   C(2, 8, "texto[0]", "Sem contar o sinal, os dois têm o mesmo seno, o mesmo cosseno e a mesma tangente: para sen 150°, use sen 30°. O sinal é o que cada um tem no quadrante de P (tabela da parada 6)."),
+   C(2, 8, "texto[0]", "Sem contar o sinal, os dois pontos têm o mesmo seno, o mesmo cosseno e a mesma tangente: para sen 150°, use sen 30°. Só o sinal pode mudar, conforme o quadrante de P (tabela da parada 6)."),
    C(2, 6, "texto[0]", "Acima do eixo horizontal o seno é positivo (1.º e 2.º quadrantes)"),
    C(2, 7, "tabela", fr("1", "2"), linha="sen", coluna="30°"),
    C(3, 4, "texto[2]", "3.º entre 180° e 270°"),
@@ -310,7 +310,7 @@ P.append({"parada": 8, "itens": [
    C(1, 8, "texto[1]", "no 2.º quadrante, α = 180° − θ"),
    C(2, 7, "tabela", fr(rq(2), "2"), linha="cos", coluna="45°"),
    C(2, 6, "texto[1]", "à esquerda, negativo (2.º e 3.º)."),
-   C(2, 8, "texto[2]", "**2)** ponha o sinal que o seno, o cosseno ou a tangente tem no quadrante de P."),
+   C(2, 8, "texto[2]", "depois, ponha o sinal que o seno, o cosseno ou a tangente tem no quadrante de P."),
    C(3, 4, "texto[2]", "4.º entre 270° e 360°"),
    C(3, 8, "texto[1]", "no 4.º, α = 360° − θ."),
    C(4, 7, "tabela", fr(rq(3), "3"), linha="tg", coluna="30°"),
@@ -336,13 +336,13 @@ P.append({"parada": 8, "itens": [
    "No 3.º quadrante, θ = 180° + 60° = 240°; no 4.º, θ = 360° − 60° = 300°.",
    "Em radianos, converta no fim: 240° · " + fr("π", "180°") + " = " + fr("240π", "180") + " = " + fr("4π", "3")
    + " e 300° · " + fr("π", "180°") + " = " + fr("300π", "180") + " = " + fr("5π", "3") + "."],
-  [C(1, 8, "texto[3]", "o sinal diz os quadrantes possíveis"),
+  [C(1, 8, "texto[3]", "Pelo sinal, ache os quadrantes na tabela da parada 6"),
    C(1, 6, "texto[0]", "abaixo, negativo (3.º e 4.º)."),
-   C(2, 8, "texto[3]", "Tire o sinal e ache α na tabela da parada 7, na linha do que a prova deu: seno, cosseno ou tangente."),
+   C(2, 8, "texto[3]", "Sem o sinal, procure o valor na tabela da parada 7, na linha do que a prova deu"),
    C(2, 7, "tabela", fr(rq(3), "2"), linha="sen", coluna="60°"),
-   C(3, 8, "texto[3]", "180° + α no 3.º e 360° − α no 4.º."),
-   C(3, 8, "texto[4]", "na primeira volta, θ = 180° − 45° = 135° ou θ = 180° + 45° = 225°."),
-   C(4, 8, "texto[4]", "Se a prova pedir radianos, converta no fim (parada 2)"),
+   C(3, 8, "texto[3]", "no 3.º, θ = 180° + α; no 4.º, θ = 360° − α."),
+   C(3, 8, "texto[3]", "entre 0° e 360°, θ = 180° − 45° = 135° ou θ = 180° + 45° = 225°."),
+   C(4, 8, "texto[4]", "Para radianos, converta no fim (parada 2)"),
    C(4, 2, "texto[2]", "De grau para radiano, multiplique por " + fr("π", "180°") + " (o π vai em cima)."),
    C(4, 2, "exemplo.passos[0].conta", "210° · " + fr("π", "180°") + " = " + fr("210π", "180")),
    C(4, 2, "exemplo.passos[1].faz", "Simplifique 210 e 180 por 30.")],
@@ -382,7 +382,7 @@ P.append({"parada": 9, "itens": [
   ["Arco negativo: some 360°: " + M + "30° + 360° = 330°.",
    "330° está no 4.º quadrante; espelho 360° − 330° = 30°.",
    "sen 30° = " + fr("1", "2") + ", e no 4.º quadrante o seno é negativo: sen (" + M + "30°) = " + M + fr("1", "2") + "."],
-  [C(1, 9, "texto[2]", "Arco negativo: some 360° até ficar positivo."),
+  [C(1, 9, "texto[2]", "Arco negativo: some 360° até ele deixar de ser negativo."),
    C(2, 4, "texto[2]", "4.º entre 270° e 360°"),
    C(2, 8, "texto[1]", "no 4.º, α = 360° − θ."),
    C(3, 7, "tabela", fr("1", "2"), linha="sen", coluna="30°"),
@@ -450,7 +450,7 @@ P.append({"parada": "confira", "itens": [
   ["De grau para radiano, multiplique por " + fr("π", "180°") + ": 210° · " + fr("π", "180°") + " = " + fr("210π", "180") + ".",
    "Simplifique 210 e 180 por 30: " + fr("7π", "6") + "."],
   [C(1, 2, "texto[2]", "De grau para radiano, multiplique por " + fr("π", "180°") + " (o π vai em cima)."),
-   C(1, 2, "exemplo.passos[0].faz", "Multiplique por π sobre 180° e corte ° com °."),
+   C(1, 2, "exemplo.passos[0].faz", "Multiplique por π sobre 180°. O símbolo de grau sai da conta, porque aparece em cima e embaixo."),
    C(1, 2, "exemplo.passos[0].conta", "210° · " + fr("π", "180°") + " = " + fr("210π", "180")),
    C(2, 2, "exemplo.passos[1].faz", "Simplifique 210 e 180 por 30."),
    C(2, 2, "exemplo.passos[1].conta", fr("210π", "180") + " = " + fr("7π", "6"))], **e0),
@@ -467,7 +467,7 @@ P.append({"parada": "confira", "itens": [
   ["Divida por 360°: cabem 2 voltas (720°).",
    "Fique com o resto: 1 000° − 720° = 280°, ou seja, 1 000° = 2 · 360° + 280°."],
   [C(1, 9, "exemplo.passos[0].faz", "Veja quantas voltas inteiras cabem em 1\u202f110°: 3 · 360° = 1\u202f080°"),
-   C(1, 9, "texto[1]", "O arco equivalente de 0° até antes de 360° se chama **1.ª determinação positiva**: é o **resto da divisão por 360°**"),
+   C(1, 9, "texto[1]", "O arco côngruo que fica entre 0° e 360° (o 0° conta; o 360°, não) se chama **1.ª determinação positiva**: é o **resto da divisão por 360°**"),
    C(2, 9, "texto[1]", "o que sobra ao tirar as voltas inteiras que cabem."),
    C(2, 9, "exemplo.passos[1].faz", "Fique com o resto: 1\u202f110° − 1\u202f080° = 30°.")], **e2),
  item("cf4", "confira", q3["p"],
@@ -478,10 +478,10 @@ P.append({"parada": "confira", "itens": [
    "Em radianos: 120° = " + fr("2π", "3") + " e 240° = " + fr("4π", "3") + " (os dois estão entre 0 e 2π)."],
   [C(1, 6, "texto[1]", "à esquerda, negativo (2.º e 3.º)."),
    C(2, 7, "tabela", fr("1", "2"), linha="cos", coluna="60°"),
-   C(1, 8, "texto[3]", "o sinal diz os quadrantes possíveis"),
-   C(2, 8, "texto[3]", "Tire o sinal e ache α na tabela da parada 7, na linha do que a prova deu: seno, cosseno ou tangente."),
-   C(3, 8, "texto[3]", "180° − α no 2.º, 180° + α no 3.º"),
-   C(4, 8, "texto[4]", "Se a prova pedir radianos, converta no fim (parada 2)"),
+   C(1, 8, "texto[3]", "Pelo sinal, ache os quadrantes na tabela da parada 6"),
+   C(2, 8, "texto[3]", "Sem o sinal, procure o valor na tabela da parada 7, na linha do que a prova deu"),
+   C(3, 8, "texto[3]", "no 2.º, θ = 180° − α; no 3.º, θ = 180° + α"),
+   C(4, 8, "texto[4]", "Para radianos, converta no fim (parada 2)"),
    C(4, 2, "texto[2]", "De grau para radiano, multiplique por " + fr("π", "180°") + " (o π vai em cima)."),
    C(4, 2, "texto[1]", "então a volta (360°) vale 2π rad")], **e3),
 ]})
@@ -579,7 +579,7 @@ teste("p8d soluções reais", len(sol8r) == 2 and all(perto(math.sin(x), -s3 / 2
 teste("p8d radianos", Fr(240, 180) == Fr(4, 3) and Fr(300, 180) == Fr(5, 3)
       and perto(rad(240), 4 * math.pi / 3) and perto(rad(300), 5 * math.pi / 3))
 teste("p8d erro típico", sorted(t for t in range(0, 360) if perto(math.sin(rad(t)), s3 / 2)) == [60, 120])
-teste("p8d diferente do exemplo e do Confira 4", "cos θ = −" + fr(rq(2), "2") in BLOCOS[7]["texto"][4]
+teste("p8d diferente do exemplo e do Confira 4", "cos θ = −" + fr(rq(2), "2") in BLOCOS[7]["texto"][3]
       and "cos x = −" + fr("1", "2") in LICAO["confira"][3]["p"])
 # p9a
 teste("p9a", 1110 == 3 * 360 + 30 and 1110 % 360 == 30 and perto(math.sin(rad(1110)), .5))

@@ -30,6 +30,12 @@
   - Um passo que só usa essa base não conta como lacuna. Mesmo assim, o exemplo resolvido mostra cada conta por extenso.
   - O que vai além dessa base tem de estar na lição ou num tópico de "Antes você precisa saber", com o ponto exato à vista na caixa da parada que o usa. Exemplos: os radicais, o comprimento da circunferência e as ternas de Pitágoras.
   - O Confira entra no teste sem a resposta certa e sem o porquê, para o teste ser cego.
+  **Resultado na lição do ciclo (22/12/2026).** Foram cinco rodadas, sempre com alunos simulados novos.
+  - 3.ª rodada, lição inteira: 105 de 105 respostas certas, sem lacuna.
+  - 4.ª, só as paradas reescritas: 57 de 57. Dois alunos travaram no caminho inverso da parada 8, que foi reescrito em passos com o exemplo junto.
+  - 5.ª, só o que mudou: 48 de 48, sem lacuna. Depois dela mudaram ainda cinco trechos curtos (paradas 4, 8 e 9), conferidos pela lente de fatos (`teste-entendimento/lente-fatos-5.md`).
+  - Falta: a leitura final da lição inteira nas telas do próprio site, com três alunos novos, antes da entrega.
+  - O teste acha falhas do texto; ele não prova que todo aluno real vai entender.
 - O espaço que fica livre é preenchido com conteúdo que ajuda a entender, nunca com enfeite. Exemplos: o que é preciso saber antes, com a fórmula, e a frase da parada anterior para ligar uma parada à outra. A regra do vazio continua valendo: no máximo 5 pautas vazias seguidas.
 
 ## Etapas
