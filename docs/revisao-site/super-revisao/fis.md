@@ -77,6 +77,14 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - **Gabarito conferido** Pca5f62a3 (UEA 2027 Exatas q16, F08.3; oficial B): dois professores marcaram E às cegas e, revendo, B é a mais correta: calor
   específico e calor latente são do material; a capacidade térmica (m × c) é do corpo. A letra vem do PDF de gabarito da Vunesp.
 - **Gabarito com ressalva** P210886d9 (PUC Minas 2022/2 q27, F08.3; D): "a ebulição é um processo de resfriamento" só vale para o líquido que fica; dois professores: D.
+- **GABARITO CONTESTADO, O DONO DECIDE** P215e58ff (UFRR 2024 q32, F08.4; gravado A, do edital definitivo 90/23): dois professores, sozinhos, chegam à B.
+  A frase de Carla (variação de temperatura inversa ao calor específico) é falsa nesse experimento: água e recipiente partem juntos de 80 °C,
+  variam o mesmo tanto e têm calores específicos diferentes. Só valeria com calor e massa iguais. Uma resolução publicada também indica B e
+  registra que o preliminar da banca é A (visto só no resumo da busca: ricardobastos.com.br). Conferir a letra da 32 no PDF do definitivo
+  (site bloqueado aqui). A letra não foi mudada; a explicação diz em que leitura a banca aceitou a frase. Opções: manter com aviso ou tirar do ar.
+- **CONFERIR, OUTRA MATÉRIA** P2258b08b (UFRR 2024 q2, Português; gravada E): uma notícia do Estratégia diria que a questão 2 foi anulada por
+  decisão judicial depois do definitivo. Só vimos o resumo da busca, e outra busca não achou a menção: é indício, não confirmação.
+  https://vestibulares.estrategia.com/portal/noticias/ufrr-2024-gabarito-definitivo-e-retificado-por-decisao-judicial/
 - **Gabarito com ressalva** P999381f0 (UFSM 2025 q9, F04.3; oficial A): a IV só é verdadeira se "trabalho" for a energia total
   gasta; I, II e III são falsas, e A é a única alternativa possível. A leitura vai no passo.
 - **Gabarito com ressalva** Pb7a742d3 (UERR 2024 q38, F04.1; oficial C, certa): a A ("a variação da energia cinética é constante")
