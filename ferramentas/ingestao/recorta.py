@@ -1245,12 +1245,17 @@ def apagaveis(pdf, cfg):
     return out
 
 
-def fora_do_prumo(pdf, segs, lugares, largura, n_alts=5):
+def fora_do_prumo(pdf, segs, lugares, largura, n_alts=5, marcas=None):
     """Quanto (em px) as letras das alternativas de uma mesma coluna saem do prumo no print, se passar de 1% da largura; 0 se
     estão na mesma margem ou não foram achadas no texto. `lugares`: {pedaço: x do PDF, em pontos, que caiu na borda esquerda
     do print, 'largura': px antes de reduzir} (render); `largura`: a do print pronto. A letra sozinha fora da margem salta aos
-    olhos e pode ser a certa (Unitins, 22/12/2026)."""
+    olhos e pode ser a certa (Unitins, 22/12/2026). `marcas`: a alternativa com a seta do gabarito (UFPR) já saiu do lugar do
+    PDF para a margem das outras (realinha)."""
     rot = rotulos(pdf, segs, n_alts)
+    for k, v in rot.items():
+        for y0, y1, xl, _, al, _ in (marcas or {}).get(segs[v[0]][0], []):
+            if v[1] <= xl + 1 and xl - v[1] < 25 and y0 <= (v[2] + v[3]) / 2 <= y1:
+                rot[k] = (v[0], al, *v[2:])
     if not rot or any(v[0] not in lugares for v in rot.values()):
         return 0
     escala = DPI / 72 * largura / lugares.get('largura', largura)   # página larga sai reduzida (LARG_MAX): mede na escala do print
@@ -1746,8 +1751,10 @@ def marcas_de_resposta(pdf, glifo):
             viz = [a for a in alts if not a[4] and abs(a[2] - y0) < 400 and a[0] <= xl + 1]
             if not viz:
                 continue
-            # mesma coluna de alternativas (x arredondado) e, entre elas, a mais próxima na altura
-            ref = max(viz, key=lambda a: (round(a[0]), -abs(a[2] - y0)))
+            # mesma coluna de alternativas (a seta empurra a letra menos de 25 pt) e, entre elas, a mais próxima na altura: outra
+            # questão da página pode ter recuo diferente (22/12/2026: 8 px fora do prumo na UFPR 2020 q14)
+            perto = [a for a in viz if xl - a[0] < 25]
+            ref = min(perto, key=lambda a: abs(a[2] - y0)) if perto else max(viz, key=lambda a: (round(a[0]), -abs(a[2] - y0)))
             lista.append((y0, y1, xl, xc, ref[0], ref[1]))
         if lista:
             out[pg.number] = lista
@@ -1770,7 +1777,21 @@ def realinha(im, clip, marcas, escala):
         px = lambda x: round((x - clip.x0) * escala)
         folga = bot - top
         e0, e1 = max(0, top - folga), min(im.height, bot + folga)
-        lab, n = ndimage.label(orig[e0:e1].min(2) < 252, structure=np.ones((3, 3)))
+        lab, _ = ndimage.label(orig[e0:e1].min(2) < 252, structure=np.ones((3, 3)))
+        # linhas muito apertadas: a perna de cima encosta no acento de baixo e as duas letras viram uma peça só; separa na
+        # linha com menos tinta, perto da divisa (parêntese ou fração alta, que passa dos dois lados, não se separa)
+        for i, (sy, sx) in enumerate(ndimage.find_objects(lab), 1):
+            y_, y1_ = e0 + sy.start, e0 + sy.stop
+            for divisa, de_cima in ((top, True), (bot, False)):
+                fora = divisa - y_ if de_cima else y1_ - divisa
+                dentro = min(y1_, bot) - divisa if de_cima else divisa - max(y_, top)
+                outro = y1_ - bot if de_cima else top - y_
+                if fora > 0.4 * folga and dentro > 0.4 * folga and outro < 0.3 * folga:
+                    ls = [k for k in range(divisa - 4 - e0, divisa + 5 - e0) if sy.start < k < sy.stop]
+                    corte = min(ls, key=lambda k: ((lab[k, sx] == i).sum(), abs(k + e0 - divisa)))
+                    parte = lab[corte:sy.stop, sx]
+                    parte[parte == i] = lab.max() + 1
+                    break
         andam = []
         for i, (sy, sx) in enumerate(ndimage.find_objects(lab), 1):
             c = e0 + (sy.start + sy.stop) / 2
@@ -2166,7 +2187,7 @@ def _processa(pid, amostra=False, so_texto=False):
                 except CorForaDaFaixa as e_:
                     avisos_cor.append(f'{pid} questão {n}: {e_}')
                     continue
-                torto = img is not None and fora_do_prumo(pdf, sup + segs, lugares, img.width, cfg.get('alternativas', 5))
+                torto = img is not None and fora_do_prumo(pdf, sup + segs, lugares, img.width, cfg.get('alternativas', 5), marcas)
                 if torto:
                     relatorio['suspeitas'].append(n)
                     print(f'{pid} questão {n}: letras das alternativas fora do prumo ({torto} px): conferir', file=sys.stderr)
