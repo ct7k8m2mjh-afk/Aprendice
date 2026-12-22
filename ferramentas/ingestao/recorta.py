@@ -944,7 +944,10 @@ def conserta_bbox(pdf):
 
 
 def trechos_coloridos(pdf, cores):
-    """Retângulos dos trechos de texto numa cor de destaque (ex.: alternativa correta em vermelho)."""
+    """Trechos de texto ou desenho numa cor de destaque (ex.: alternativa correta em vermelho), por página:
+    [(núcleo, núcleo com folga, (r, g, b))]. A folga existe porque parênteses e radicais grandes desenham fora da caixa do
+    caractere; quem decide o que pode ser repintado é a faixa da alternativa certa (neutraliza)."""
+    rgb = lambda c: (c >> 16 & 255, c >> 8 & 255, c & 255)
     out = {}
     for pg in pdf:
         rs = []
@@ -952,48 +955,184 @@ def trechos_coloridos(pdf, cores):
             for l in b.get('lines', []):
                 for sp in l['spans']:
                     if sp['color'] in cores and sp['text'].strip():
-                        # folga: parênteses e radicais grandes desenham fora da caixa do caractere (só o vermelho muda)
-                        rs.append(pymupdf.Rect(sp['bbox']) + (-3, -8, 3, 8))
-        for dr in pg.get_drawings():   # fórmula desenhada (traço de fração, radical, parênteses grandes) na mesma cor
+                        r = pymupdf.Rect(sp['bbox'])
+                        rs.append((r, r + (-3, -8, 3, 8), rgb(sp['color'])))
+        for dr in pg.get_drawings():   # marca-texto e fórmula desenhada (traço de fração, radical, parênteses grandes)
             for k in ('color', 'fill'):
                 c = dr.get(k)
-                if c and len(c) == 3 and (round(c[0] * 255) << 16 | round(c[1] * 255) << 8 | round(c[2] * 255)) in cores:
-                    rs.append(pymupdf.Rect(dr['rect']) + (-1, -1, 1, 1))
-                    break
+                if c and len(c) == 3:
+                    v = round(c[0] * 255) << 16 | round(c[1] * 255) << 8 | round(c[2] * 255)
+                    if v in cores:
+                        # traço de fração: a caixa do desenho tem altura zero, a espessura entra aqui
+                        e = max(1.0, (dr.get('width') or 0) / 2)
+                        r = pymupdf.Rect(dr['rect']) + (-e, -e, e, e)
+                        rs.append((r, r, rgb(v)))
+                        break
         if rs:
             out.setdefault(pg.number, []).extend(rs)
     return out
 
 
-def neutraliza(im, clip, rects, escala):
-    """Dentro dos trechos destacados, pixels avermelhados viram cinza-escuro do texto (mesmo desenho das letras)."""
-    px = im.load()
-    for r in rects:
-        if not r.intersects(clip):
+def meio(r):
+    return pymupdf.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2)
+
+
+class CorForaDaFaixa(RuntimeError):
+    """A limpeza da cor do gabarito mexeria (ou deixaria cor) fora da alternativa certa: o recorte para com este aviso."""
+
+
+# "A)", "(a)", "A." e "A ⇒"; letra sozinha na linha também vale (PUCPR 2026/2 q37 traz "A" sem o parêntese)
+ROTULO_ALT = re.compile(r'^\s*\(?([A-Ea-e])\s*(?:[).]|⇒|$)')
+
+
+def rotulos(pdf, segs, n_alts=5):
+    """Onde começa cada alternativa da questão: {letra: (índice do pedaço, x0, y0, y1, cor da tinta)}. Vale a última série
+    completa (A até a última letra), para não confundir com "a)" e "b)" do enunciado. {} se não achar todas."""
+    cand = []
+    for i, (p, r) in enumerate(segs):
+        for b in pdf[p].get_text('dict')['blocks']:
+            for l in b.get('lines', []):
+                sps = [sp for sp in l['spans'] if sp['text'].strip()]
+                m = ROTULO_ALT.match(''.join(sp['text'] for sp in sps))
+                x0, y0, x1, y1 = l['bbox']
+                if m and r.x0 - 1 <= x0 <= r.x1 and r.y0 - 1 <= (y0 + y1) / 2 <= r.y1 + 1:
+                    cand.append((i, y0, x0, y1, m.group(1).upper(), sps[-1]['color']))
+    cand.sort()
+    letras = 'ABCDE'[:n_alts]
+    for a in [c for c in reversed(cand) if c[4] == 'A']:
+        achou = {'A': a}
+        for c in cand:
+            if c[4] in letras and c[4] not in achou and (c[0] > a[0] or (c[0] == a[0] and c[1] >= a[1] - 5)):
+                achou[c[4]] = c
+        if len(achou) == n_alts:
+            return {k: (c[0], c[2], c[1], c[3], c[5]) for k, c in achou.items()}
+    return {}
+
+
+def faixa_certa(pdf, segs, letra, coloridos, n_alts=5):
+    """Faixa da alternativa certa: da letra do gabarito até a seguinte (ou até o fim da questão, na última), só a coluna dela
+    quando há alternativas lado a lado. {'faixas': [(página, Rect)], 'alternativas': [(página, Rect)], 'figuras': {página:
+    [Rect]}, 'tinta': tom das outras alternativas}; None se as alternativas não forem achadas na camada de texto."""
+    rot = rotulos(pdf, segs, n_alts)
+    if letra not in rot:
+        return None
+    i0, xl, yl, yl1, _ = rot[letra]
+    outros = [v for k, v in rot.items() if k != letra]
+    linha = [v for v in outros if v[0] == i0 and abs(v[2] - yl) < 5]
+    xa = xl - 4 if any(v[1] < xl for v in linha) else -1e4
+    xb = min([v[1] - 4 for v in linha if v[1] > xl] or [1e4])
+    faixas, alternativas, figuras = [], [], {}
+    ia, _, ya, _, _ = rot['A']
+    fim = False
+    for i, (p, r) in enumerate(segs):
+        if i < ia:
             continue
-        x0 = max(0, round((r.x0 - clip.x0) * escala) - 2); x1 = min(im.width, round((r.x1 - clip.x0) * escala) + 2)
-        y0 = max(0, round((r.y0 - clip.y0) * escala) - 2); y1 = min(im.height, round((r.y1 - clip.y0) * escala) + 2)
-        for y in range(y0, y1):
-            for x in range(x0, x1):
-                rr, g, b = px[x, y]
-                if min(g, b) - rr > 60:          # fundo ciano de marca-texto (PUCPR): vira branco, a tinta preta fica
-                    v = min(g, b)
-                    px[x, y] = (v, v, v)
-                elif min(rr, g) - b > 60:        # fundo amarelo de marca-texto: idem
-                    v = min(rr, g)
-                    px[x, y] = (v, v, v)
-                elif b - max(rr, g) > 30:          # destaque azul: escurece na proporção da tinta
-                    t = min(1.0, (255 - min(rr, g)) / 200)
-                    v = int(255 - t * 220)
-                    px[x, y] = (v, v, v)
-                elif rr - max(g, b) > 40:          # pixel puxado para o vermelho (inclui o antisserrilhado)
-                    v = 255 - (rr - max(g, b))   # intensidade da tinta
-                    v = max(0, min(255, int(max(g, b) * 0 + v)))
-                    px[x, y] = (v, v, v)
-                elif max(rr, g, b) - min(rr, g, b) > 2:   # resto fraco da cor (borda do marca-texto): sem ele, um fio
-                    v = max(rr, g, b)                       # azulado quase invisível entregava a letra certa (22/12/2026)
-                    px[x, y] = (255, 255, 255) if v > 228 else (min(rr, g, b),) * 3
-    return im
+        alternativas.append((p, pymupdf.Rect(r.x0, max(r.y0, ya) if i == ia else r.y0, r.x1, r.y1)))
+        # imagem da página: figura da questão. O papel de fundo (marca-d'água por baixo de várias alternativas) não conta
+        for im_ in pdf[p].get_image_info():
+            bx = pymupdf.Rect(im_['bbox'])
+            if sum(1 for v in rot.values() if segs[v[0]][0] == p and bx.contains(pymupdf.Point(v[1] + 2, (v[2] + v[3]) / 2))) < 2:
+                figuras.setdefault(p, []).append(bx)
+        if i < i0 or fim:
+            continue
+        topo = yl if i == i0 else r.y0
+        baixo = [v[2] for v in outros if v[0] == i and (i > i0 or v[2] > yl + 5) and xa <= v[1] < xb]
+        fim = bool(baixo)
+        base = min(baixo or [r.y1])
+        f = pymupdf.Rect(max(r.x0, xa), topo, min(r.x1, xb), base)
+        # numerador, radical e marca-texto passam um pouco da linha da letra: a faixa acompanha o destaque que já está
+        # nela, sem chegar ao meio da alternativa vizinha e no máximo 40 pt
+        teto = max([(v[2] + v[3]) / 2 for v in outros if v[0] == i and v[2] < topo - 5 and xa <= v[1] < xb] + [topo - 40, r.y0])
+        piso = min([(v[2] + v[3]) / 2 for v in outros if v[0] == i and v[2] == base] + [base + 40, r.y1])
+        for _ in range(3):
+            for nuc, folga, _c in (coloridos or {}).get(p, []):
+                if min(nuc.x1, f.x1) - max(nuc.x0, f.x0) > 0 and min(nuc.y1, f.y1) - max(nuc.y0, f.y0) > 0 \
+                        and not any(nuc.intersects(g_) for g_ in figuras.get(p, [])):
+                    f.y0 = max(teto, min(f.y0, folga.y0 - 1))
+                    f.y1 = min(piso, max(f.y1, folga.y1 + 1))
+        if f.y1 - f.y0 > 1:
+            faixas.append((p, f))
+    cores_ = [v[4] for v in outros]
+    tinta = max(set(cores_), key=cores_.count) if cores_ else 0
+    return {'faixas': faixas, 'alternativas': alternativas, 'figuras': figuras,
+            'tinta': round(((tinta >> 16 & 255) + (tinta >> 8 & 255) + (tinta & 255)) / 3)}
+
+
+def faixas_da_cor(pdf, segs, letra, coloridos, n_alts=5):
+    """[faixa_certa] da questão com a resposta colorida; [] se ela não tem cor. Sem letra de gabarito (anulada), vale cada
+    alternativa em que há destaque. Para com CorForaDaFaixa se as alternativas não forem achadas ou se o destaque estiver em
+    outro lugar: a cor ficaria no print e entregaria a letra."""
+    if not any(c_[0].intersects(r_) for p_, r_ in segs for c_ in coloridos.get(p_, [])):
+        return []
+    if letra in tuple('ABCDE'):
+        ct = faixa_certa(pdf, segs, letra, coloridos, n_alts)
+        if ct is None:
+            raise CorForaDaFaixa(f'alternativas não localizadas na camada de texto (gabarito {letra})')
+        confere_destaque(coloridos, ct)
+        return [ct]
+    todas = [ct for ct in (faixa_certa(pdf, segs, k, coloridos, n_alts) for k in 'ABCDE'[:n_alts]) if ct]
+    return [ct for ct in todas if any(f.contains(meio(c_[0])) for p, f in ct['faixas'] for c_ in coloridos.get(p, []))]
+
+
+def neutraliza(im, clip, trechos, escala, faixas, figuras=(), tinta=0):
+    """Tira a cor do gabarito só dentro da faixa da alternativa certa: a letra colorida (e o traço da fração) volta ao tom das
+    outras alternativas, o marca-texto vira branco e a tinta por baixo dele fica. Trecho que cruza imagem da página é pulado,
+    e nenhum ponto de imagem muda. Se algum ponto mudar fora da faixa, para com CorForaDaFaixa (22/12/2026: a limpeza sem
+    faixa rasgou o esquema da PUCPR 2025/2 q25)."""
+    import numpy as np
+    antes = np.asarray(im.convert('RGB')).astype(int)
+    a = antes.copy()
+
+    def caixa(r, extra=0):
+        return (slice(max(0, round((r.y0 - clip.y0) * escala) - extra), max(0, min(im.height, round((r.y1 - clip.y0) * escala) + extra))),
+                slice(max(0, round((r.x0 - clip.x0) * escala) - extra), max(0, min(im.width, round((r.x1 - clip.x0) * escala) + extra))))
+
+    pode = np.zeros(a.shape[:2], bool)
+    for f in faixas:   # faixa que chega à beira do pedaço vai até a beira da imagem (o arredondamento deixava 1 ou 2 linhas)
+        f = pymupdf.Rect(f.x0 - 9 * (f.x0 <= clip.x0 + 1), f.y0 - 9 * (f.y0 <= clip.y0 + 1),
+                         f.x1 + 9 * (f.x1 >= clip.x1 - 1), f.y1 + 9 * (f.y1 >= clip.y1 - 1))
+        pode[caixa(f)] = True
+    for g_ in figuras:
+        pode[caixa(g_)] = False
+    for nuc, folga, cor in trechos:
+        if not folga.intersects(clip) or any(nuc.intersects(g_) for g_ in figuras):
+            continue
+        s_ = caixa(folga, 2)
+        t = a[s_]
+        altos = [k for k in range(3) if cor[k] >= 224]
+        if len(altos) == 2:            # marca-texto (ciano, amarelo): o fundo vira papel; a tinta por cima fica
+            v = t[..., altos].min(2)
+        else:                          # letra colorida: a mesma cobertura de tinta, no tom das outras alternativas
+            cobre = np.clip((255 - t.min(2)) / (255 - min(cor)), 0, 1)
+            v = np.rint(255 - cobre * (255 - tinta)).astype(int)
+        muda = pode[s_] & (t.max(2) - t.min(2) > 2)
+        t[muda] = v[muda][:, None]
+    confere_faixa(antes, a, pode)
+    return Image.fromarray(a.astype('uint8'))
+
+
+def confere_faixa(antes, depois, pode):
+    """Trava da limpeza de cor: nenhum ponto pode mudar fora de `pode` (faixa da alternativa certa, sem as figuras)."""
+    import numpy as np
+    fora = (np.asarray(antes) != np.asarray(depois)).any(2) & ~pode
+    if fora.any():
+        ys, xs = fora.nonzero()
+        raise CorForaDaFaixa(f'{int(fora.sum())} pontos mudados fora da faixa da alternativa certa '
+                             f'(linhas {ys.min()} a {ys.max()}, colunas {xs.min()} a {xs.max()} do recorte)')
+
+
+def confere_destaque(coloridos, certa):
+    """Destaque que sobraria no print: dentro das alternativas e fora da faixa certa (gabarito diferente do caderno), ou
+    por cima de imagem. A cor entregaria a letra: para com aviso, para conferir à mão."""
+    for p, alt in certa['alternativas']:
+        for nuc, _f, cor in (coloridos or {}).get(p, []):
+            c = meio(nuc)
+            if not alt.contains(c):
+                continue
+            if any(nuc.intersects(g_) for g_ in certa['figuras'].get(p, [])):
+                raise CorForaDaFaixa(f'destaque {cor} por cima de imagem na página {p + 1}, altura {nuc.y0:.0f}: conferir à mão')
+            if not any(q == p and f.contains(c) for q, f in certa['faixas']):
+                raise CorForaDaFaixa(f'destaque {cor} fora da alternativa do gabarito, página {p + 1}, altura {nuc.y0:.0f}')
 
 
 def sem_molduras(arq):
@@ -1067,7 +1206,9 @@ def apagaveis(pdf, cfg):
     return out
 
 
-def render(pdf, segs, marcas=None, coloridos=None, apagar=None):
+def render(pdf, segs, marcas=None, coloridos=None, apagar=None, certas=()):
+    """Print dos pedaços `segs`, empilhados. `certas`: faixas (faixa_certa) das questões que aparecem no print; a cor do
+    gabarito só é tirada dentro delas."""
     imgs = []
     for p, r in segs:
         if r.height < 8:
@@ -1096,7 +1237,10 @@ def render(pdf, segs, marcas=None, coloridos=None, apagar=None):
         if marcas and p in marcas:
             im = realinha(im, r, marcas[p], DPI / 72)
         if coloridos and p in coloridos:
-            im = neutraliza(im, r, coloridos[p], DPI / 72)
+            for ct in certas:
+                fx = [f_ for q_, f_ in ct['faixas'] if q_ == p and f_.intersects(r)]
+                if fx:
+                    im = neutraliza(im, r, coloridos[p], DPI / 72, fx, ct['figuras'].get(p, ()), ct['tinta'])
         im = apara(im)
         if im is not None:
             imgs.append(im)
@@ -1656,6 +1800,7 @@ def processa(pid, amostra=False, so_texto=False):
     cads = cfg['cadernos'](pasta) if callable(cfg['cadernos']) else cfg['cadernos']
     # n -> texto de apoio que a questão recebeu (para 'apoio_de'); vale entre cadernos que são o mesmo arquivo
     apoio_de = {}
+    avisos_cor = []   # resposta colorida que não deu para limpar com segurança: o recorte da prova falha no fim, com a lista
     for cad in cads:
         arq = pasta / (cad['arquivo'] + '.pdf')
         pdf = pymupdf.open(arq)
@@ -1766,6 +1911,7 @@ def processa(pid, amostra=False, so_texto=False):
             ev = limpos
         vistos = set()
         segs_de = {}
+        certas_de = {}   # n -> faixa da alternativa certa (só nos cadernos com a resposta colorida)
         suporte = None
         gerais = []   # instruções gerais de uma faixa larga, que seguem valendo dentro dela
         secao = None
@@ -1899,7 +2045,21 @@ def processa(pid, amostra=False, so_texto=False):
             elif so_texto:
                 continue
             else:
-                img = render(pdf_print, sup + segs, marcas, coloridos, apaga)
+                certas = []
+                if coloridos:
+                    letra = gab.get(n) if gab.get(n) in tuple('ABCDE') else pre.get(n)
+                    try:
+                        certas_de[n] = faixas_da_cor(pdf, segs, letra, coloridos, cfg.get('alternativas', 5))
+                    except CorForaDaFaixa as e_:
+                        avisos_cor.append(f'{pid} questão {n}: {e_}')
+                        continue
+                    # questão que leva junto o texto de outra ('anexa'): a resposta da outra também é limpa
+                    certas = [ct_ for m_, l_ in certas_de.items() if any(sg in sup + segs for sg in segs_de.get(m_, [])) for ct_ in l_]
+                try:
+                    img = render(pdf_print, sup + segs, marcas, coloridos, apaga, certas)
+                except CorForaDaFaixa as e_:
+                    avisos_cor.append(f'{pid} questão {n}: {e_}')
+                    continue
                 if img is not None and cfg.get('pe_cor'):
                     img = corta_pe_cor(img, cfg['pe_cor'], minimo=cfg.get('pe_cor_min'))
                 if img is not None and cfg.get('caixa_vazia'):
@@ -1957,6 +2117,8 @@ def processa(pid, amostra=False, so_texto=False):
             elif os.environ.get('MOTIVOS'):
                 from transcreve import MOTIVO
                 print('  sem texto', n, MOTIVO.get('ultimo'))
+    if avisos_cor:
+        raise CorForaDaFaixa('prova.json não foi gravado. Conferir à mão:\n  ' + '\n  '.join(avisos_cor))
     esperado = cfg['total'] if 'total' in cfg else cfg['total_de'](pasta)
     for n in range(1, esperado + 1):
         if n not in questoes:
