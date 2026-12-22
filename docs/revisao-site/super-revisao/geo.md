@@ -16,7 +16,8 @@ Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresp
 conta 1 (corrigidos lote a lote).
 
 ORDEM DO DONO (22/12): "realize todas sem parar e depois publique": terminar todos os conteúdos de Geografia (até G13.2) sem pedir confirmação e então publicar no ar.
-CONTINUAR DE: G10.2 a G10.5 no fluxo automático (ferramentas/super-revisao/fluxo-geo); depois o resto de G10 até G13, na ordem; por fim auditar 100% de G01.1 a G03.6 (feitos antes da auditoria total), conferir fatos em fonte de G06.3 a G07.2, G08.2 e G07.4 a G10.1 (auditor sem busca), telas de todas as questões (varre.cjs, só computador) e publicar por ordem do dono. estado.py diz o que falta de cada lote.
+PAUSADA em 22/12/2026 por ordem do dono ("Pausar super revisão agora"): não retomar sem ele mandar. 1.856 de 2.684 questões fechadas; nada ficou aplicado pela metade; nada disto foi publicado ainda.
+CONTINUAR DE: G10.2 (professor e aluno já leram G10.2 e parte de G10.3, em trabalho/, que se perde se a máquina for trocada; estado.py diz o que há), depois G10.3 a G13, na ordem; por fim (1) auditar 100% de G01.1 a G03.6, (2) conferir fatos em fonte de G06.3 a G07.2, G08.2 e G07.4 a G10.1, (3) conferir e aplicar as 7 correções de texto alto demais em geo-altura-pendente.json, (4) telas de todas as questões (varre.cjs, 1280 e 1440), (5) publicar. No máximo 17 lotes por vez, por causa das 200 buscas por turno.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
