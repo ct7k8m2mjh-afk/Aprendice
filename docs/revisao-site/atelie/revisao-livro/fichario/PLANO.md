@@ -62,7 +62,9 @@
 
 **O pedido do dono que faltava** ("Mandei no chat", em `rev-fichario-ajustado`): ele o tinha mandado por engano na conversa dos Flashcards, com o print do tópico "Frações e decimais"; aquela sessão repassou em 22/12/2026, a mando dele: "Diminua uma linha de distanciia em os numeros". Feito no tópico: entre uma conta e outra fica **uma linha pulada só**, sem crescer quando sobra espaço (antes eram 2 vazias de um número para o outro). Vale para todo tópico sem lição.
 
-**Estado:** molde de 5 telas em `prototipo/m2c/` (`index.html?t=licao|topico|mapa|abre|exemplo|licao8`), na página de aprovação como `rev-fichario-respiro`. Falta, depois do Aprovo:
+**Recusado pelo dono em 22/12/2026** (`rev-fichario-respiro`, Recuso): "Muito espaco entre as linhas. ESTA CONFUSO! ESTUDE COMO ORGANIZER TODO O CONTEUDO ANTES DE FAZER O DESING. VOCE PARECE QUE NAO ESTA ENTENDENDO, GARANTA ISSO". A R11 deixa de valer. **Vale o `ORGANIZACAO.md`**: toda folha com as mesmas partes na mesma ordem, letra de 21px em linha de 30px, molde em `prototipo/organizado/`, proposta `rev-fichario-organizado`.
+
+**Histórico, molde recusado.** **Estado:** molde de 5 telas em `prototipo/m2c/` (`index.html?t=licao|topico|mapa|abre|exemplo|licao8`), na página de aprovação como `rev-fichario-respiro`. Falta, depois do Aprovo:
 1. reescrever as 10 paradas nesse formato, com lente de fatos e teste de entendimento;
 2. acertar a janela baixa (1366×657), onde o tópico e o mapa ainda não cabem;
 3. montar no site.

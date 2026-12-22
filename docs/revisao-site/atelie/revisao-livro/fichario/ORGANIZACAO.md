@@ -1,0 +1,74 @@
+# Como o conteúdo do livro de revisão é organizado (22/12/2026)
+
+## O pedido do dono
+Recusou o molde "com mais espaço" (`rev-fichario-respiro`, 22/12/2026), com um recorte da lição "Seno e cosseno são coordenadas":
+> "Muito espaco entre as linhas. ESTA CONFUSO! ESTUDE COMO ORGANIZER TODO O CONTEUDO ANTES DE FAZER O DESING. VOCE PARECE QUE NAO ESTA ENTENDENDO, GARANTA ISSO"
+
+As outras recusas dele dizem a mesma coisa por outros lados:
+- "textos que estao muitos semlhantes [...] sem saber como comecar a leitura e por onde" (`rev-estrutura-4`);
+- "voce precisa aumentar o que ralmente é importante. e diminuir o que é escrita complementar" (`rev-caderno-3`);
+- "nao consigo entender qual é o conteudo olhando sem forcar" (`rev-caderno-4`);
+- "o texto fica muito junto e confuso" (`rev-caderno-5`).
+
+## O que estava errado
+1. **O espaço era tratado como enfeite.** As rodadas anteriores mudaram distâncias. O que confundia era não haver partes: frases soltas, uma embaixo da outra, sem dizer o que era ideia, regra, exemplo ou aviso.
+2. **A linha estava larga demais para a letra.** 16,5px em linha de 32px dá 1,94. O recomendado vai de 1,20 a 1,45, e livros medidos usam 1,33 (Dante) e 1,5 (Descomplica).
+3. **Faltava conteúdo.** Dos 113 tópicos de `geral.json`, nenhum tem frase de ideia nem exemplo resolvido: são listas de 3 a 8 pontos e uma pegadinha. Em "Frações e decimais", a regra de somar, a de dividir, a dízima e a porcentagem vinham na mesma lista, como se fossem a mesma coisa.
+
+## A folha: sempre as mesmas partes, na mesma ordem
+Uma página dupla por assunto. **À esquerda o aluno entende; à direita ele usa.**
+
+| Lado | Parte | O que é | Limite |
+|---|---|---|---|
+| Esquerda | **Título** | o nome do assunto | 1 linha |
+| | **A ideia** | o que é, em frases curtas | 2 frases, até 4 linhas |
+| | **A regra** | a fórmula, a tabela para decorar ou a frase para guardar | uma caixa azul, a única da folha |
+| | **A figura** | a ideia desenhada, com os nomes em cima do que eles nomeiam | 1 |
+| Direita | **Por quê** ou **tabela** | de onde vem a regra, ou os casos dela | 3 linhas, ou 1 tabela |
+| | **Exemplo** | uma pergunta e os passos numerados: à esquerda o que fazer, à direita a conta | 2 a 4 passos |
+| | **Um caso a mais** (só se cair em prova) | por exemplo, a tangente e o ângulo negativo | 2 linhas |
+| | **Cuidado** | o erro que mais acontece | 1 frase |
+
+**Regras de escrita**
+- Toda palavra nova é explicada na primeira vez que aparece.
+- O que é passo nunca fica no "Cuidado": quem lê com pressa pula o aviso.
+- Nenhuma conta salta uma passagem: `(3/5)²` aparece antes de `9/25`, e `9x = 3` antes de `3/9`.
+- A figura e o exemplo usam os mesmos números da regra (a barra de 6 partes para 1/2 + 1/3).
+
+**Regras de espaço**
+- Letra de 21px em linha de 30px (1,43). Nenhuma linha vazia entre o título de uma parte e o texto dela; uma linha entre uma parte e outra.
+- Tudo anda na grade da pauta: o texto e os nomes dos desenhos sentam na linha, o eixo do ciclo cai numa linha, e os fios das tabelas e dos passos coincidem com ela. O próprio molde confere isso (`window.PASSA`).
+- A resposta de cada exemplo é marcada num tom suave da matéria.
+- A folha da direita começa na linha do título.
+- O livro inteiro é desenhado numa medida só e encolhe por igual na janela baixa. A arrumação é a mesma em qualquer janela.
+
+## A lição do ciclo: 11 paradas em 3 grupos
+| Grupo | Paradas |
+|---|---|
+| **Medir o ângulo** | 1 Por que existe o ciclo · 2 Grau e radiano · 3 Comprimento do arco |
+| **Ler o seno e o cosseno** | 4 Como o ciclo é montado · 5 Seno e cosseno são coordenadas · 6 O sinal em cada quadrante · 7 Os ângulos para saber de cor |
+| **Calcular qualquer ângulo** | 8 Redução ao 1.º quadrante · 9 Do valor para o ângulo · 10 Arcos de mais de uma volta · 11 A relação fundamental |
+
+"Do valor para o ângulo" era o fim da parada 8, onde os alunos do teste mais travaram; virou parada própria (id novo: `inverso`). Os ids das outras não mudam.
+
+## Os outros 112 tópicos
+Cada um vira uma página dupla com as mesmas partes. Quatro já estão montados no molde, de áreas diferentes, para provar que a arrumação serve para a matéria toda: Frações e decimais, Equação do 2.º grau, Teorema de Pitágoras e Média, mediana e moda.
+- **O que se aproveita:** os pontos de hoje viram a regra e a tabela; a pegadinha vira o "Cuidado".
+- **O que se escreve:** a ideia, o exemplo resolvido e a figura. Cada um passa pela lente de fatos e pelo teste de entendimento (R10).
+- **Tópico com assuntos demais** (7 ou 8 pontos: M01.4, G01, G04, M09.5, G28, G17, G26, M16.1, M17.1) se divide em duas páginas duplas; nunca se aperta.
+
+## A pesquisa que sustenta
+- **Ordem:** Dante (PNLD 2018, vol. 3), Descomplica, OpenStax e Third Space Learning põem a regra com a figura primeiro, depois os passos e o exemplo, e o erro comum no fim. O material de revisão da escola Tibshelf (Reino Unido) usa definição, dica e exemplo na mesma linha.
+- **Palavra perto da figura:** venceu em 9 de 9 testes (d = 0,82). **Cortar o que não ajuda:** 18 de 19 (d = 0,86). **Sinalizar o que importa, com poucos sinais:** 26 de 28 (d = 0,70) (Mayer).
+- **Exemplo resolvido em Matemática:** g = 0,48 em 55 estudos (Barbieri e outros, 2023).
+- **Entrelinha:** 1,20 a 1,45 (Butterick); 1,8 piorou a compreensão percebida (Rello, Pielot e Marcos, 2016).
+- **Anotação de Matemática:** pular uma linha entre ideias (Millersville); título com a fórmula, o que ela é e os exemplos embaixo (Utah State).
+- Não foi possível abrir Iezzi, Paiva, Poliedro, Bernoulli, SAS, Khan Academy e CGP.
+
+## Como foi conferido (22/12/2026)
+- **Alunos simulados**, só com as folhas: Nina e Beto responderam as 37 perguntas da primeira versão (Nina deixou metade de uma). O que travou virou correção: "ciclo" e "ponto P" explicados na primeira folha, passo que estava no "Cuidado", contas que pulavam passagem. Rita, aluna nova, respondeu as 43 da versão seguinte e deu 7 para "entendi de primeira" e 8 para "sei por onde começar"; os pontos dela (radianos, raiz, moda empatada, x² = 5x) também foram corrigidos. **As últimas trocas ainda não passaram por aluno.** Nenhum teste simulado prova que todo aluno real vai entender.
+- **Lente de fatos**, três passadas: contas, tabelas e figuras certas por programa; 22 frases ganharam condição ou voltaram porque a prova cobra (seno e cosseno de −1 a 1, radiano sem π, resposta em radianos). A terceira passada pediu 3 trocas literais, feitas. Depois dela entraram "Para achar o ângulo: θ = L/r" e a nova forma do exemplo da parada 1, que a lente precisa ver antes de ir ao site.
+- **Revisor de design**, duas passadas: 26 itens e depois 8; os de gravidade alta foram corrigidos. Ficou de fora, de propósito, a linha vazia entre as duas frases da ideia, porque o dono pediu menos espaço.
+- **Telas:** as 16 folhas cabem e ficam na pauta em 1440×900, 1280×800, 1366×657 e 1920×1080; no escuro, em 1440×900.
+
+**Molde:** `prototipo/organizado/` (`index.html?t=mapa|p1…p11|topico|grau2|pitagoras|media`, `&tema=escuro`). Na página de aprovação: `rev-fichario-organizado`.
