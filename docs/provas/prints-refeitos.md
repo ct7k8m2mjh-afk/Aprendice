@@ -1041,3 +1041,23 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-22 | urca-2026-1 | 100 | Pe98ee5d0 | 533x759 | 562x1279 | texto de apoio do print da q98 + print da questão |
 | 2026-12-22 | ufpr-2021 | 49 | P68469e74 | 1000x135 | 1000x141 | 13: 41,192,569,266 |
 | 2026-12-22 | ufpr-2024 | 4 | Pd56b12dc | 1000x170 | 1000x179 | 3: 41,413,569,507 |
+| 2026-12-22 | ufam-psc3-2021 | 20 | Pa384986f | 546x249 | 1000x1171 | 12: 26,389,290,698 |
+| 2026-12-22 | ufam-psc3-2021 | 21 | P9122e881 | 584x906 | 1000x868 | 12: 26,706,290,797; 12: 310,50,574,189 |
+| 2026-12-22 | unitins-2025-2 | 46 | Pc97d7c33 | 597x2323 | 1000x4071 | 17: 28,474,298,814; 17: 309,463,579,822; 18: 22,28,292,429 |
+| 2026-12-22 | unitins-2025-2 | 47 | Pfecc5432 | 597x2330 | 1000x3752 | 17: 28,474,298,814; 17: 309,463,579,822; 18: 22,431,292,746 |
+| 2026-12-22 | unioeste-2021 | 24 | P062b3c35 | 880x1036 | 1000x1170 | 2: 27,756,437,801; 3: 19,49,289,483 (sem a moldura da coluna, que riscava as primeiras letras) |
+| 2026-12-22 | unioeste-2021 | 58 | P8c8e7d77 | 880x1009 | 1000x1086 | 17: 26,607,437,810; 18: 32,54,443,297 (sem a moldura da coluna, que riscava as primeiras letras) |
+| 2026-12-22 | unioeste-2022 | 6 | P4f76ef0c | 562x1411 | 1000x2230 | 3: 19,338,289,737; 3: 319,168,589,371 (sem a moldura da coluna, que riscava as primeiras letras) |
+| 2026-12-22 | unioeste-2022 | 7 | P45553a92 | 562x1870 | 1000x2186 | 3: 19,338,289,737; 3: 319,392,589,583 (sem a moldura da coluna, que riscava as primeiras letras) |
+| 2026-12-22 | unicentro-2023 | 23 | Pd745c6a8 | 1000x486 | 1000x493 | 18: 39,532,560,788 (a última linha saía cortada no pé) |
+| 2026-12-22 | unicentro-2026 | 23 | P27484937 | 1000x953 | 1000x965 | 19: 35,277,564,788 (a última linha saía cortada no pé) |
+| 2026-12-22 | unicentro-2026 | 67 | Pa9f03516 | 1000x827 | 1000x835 | 37: 35,344,564,786 (a última linha saía cortada no pé) |
+| 2026-12-22 | cederj-2020-1 | 36 | Pb96422d9 | 508x567 | 1000x1143 | 7: 311,475,558,757 (a última linha saía cortada no pé) |
+| 2026-12-22 | unitins-2024-2 | 24 | Pedd2e657 | 1000x538 | 1000x525 | 12: 38,43,560,317 (sobrava uma tira de letras cortadas na emenda) |
+| 2026-12-22 | unitins-2024-2 | 7 | P4cf45df6 | 544x1169 | 1000x2154 | 4: 39,266,291,809 (sem a moldura, que raspava a última linha) |
+| 2026-12-22 | unicentro-2023 | 23 | Pd745c6a8 | 1000x493 | 1000x493 | 18: 39,532,560,788 (a última linha saía cortada no pé) |
+| 2026-12-22 | unicentro-2026 | 23 | P27484937 | 1000x965 | 1000x962 | 19: 33,277,564,788 (a última linha saía cortada no pé; vermelho da resposta virou cinza) |
+| 2026-12-22 | unicentro-2026 | 67 | Pa9f03516 | 1000x835 | 1000x832 | 37: 33,344,564,786 (a última linha saía cortada no pé; vermelho da resposta virou cinza) |
+| 2026-12-22 | unicentro-2023 | 23 | Pd745c6a8 | 1000x493 | 1000x495 | 18: 39,532,560,789 (a última linha saía cortada no pé) |
+| 2026-12-22 | unicentro-2026 | 23 | P27484937 | 1000x962 | 1000x965 | 19: 33,277,564,789 (a última linha saía cortada no pé; vermelho da resposta virou cinza) |
+| 2026-12-22 | unicentro-2026 | 67 | Pa9f03516 | 1000x832 | 1000x836 | 37: 33,344,564,788 (a última linha saía cortada no pé; vermelho da resposta virou cinza) |

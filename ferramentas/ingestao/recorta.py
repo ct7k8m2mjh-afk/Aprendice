@@ -1001,10 +1001,19 @@ def sem_molduras(arq):
     quando o recorte junta pedaços de caixas, as bordas viravam fios e caixas vazias soltas no meio da questão. O
     retângulo é tirado do desenho da página (redação só de traço, num ponto da borda que não toca outro desenho);
     texto e imagens ficam intactos."""
+    def contorno(d_):
+        """Moldura desenhada em traços num caminho só (Unitins 2026/2, cantos chanfrados): todo ponto fica na borda do retângulo."""
+        r_, it_ = pymupdf.Rect(d_['rect']), d_['items']
+        return (r_.height > 60 and r_.width > 120 and len(it_) >= 4 and all(i_[0] in ('l', 'c') for i_ in it_)
+                and all(min(p_.x - r_.x0, r_.x1 - p_.x) < 10 or min(p_.y - r_.y0, r_.y1 - p_.y) < 10
+                        for i_ in it_ for p_ in i_[1:])
+                and all(min(p_.x - r_.x0, r_.x1 - p_.x) < 1.5 or min(p_.y - r_.y0, r_.y1 - p_.y) < 1.5
+                        for i_ in it_ for p_ in (i_[1], i_[-1])))
+
     doc = pymupdf.open(arq)
     for pg in doc:
         dr = pg.get_drawings()
-        fr = [pymupdf.Rect(d_['rect']) for d_ in dr if d_.get('fill') is None and (
+        fr = [pymupdf.Rect(d_['rect']) for d_ in dr if d_.get('fill') is None and (contorno(d_) or
               # só retângulo (caminho 're'/'qu'): linha de gráfico, eixo e figura em traço ficam
               (d_['rect'].height > 60 and d_['rect'].width > 120 and all(it_[0] in ('re', 'qu') for it_ in d_['items']))
               # caixa baixa e larga só com a continuação de uma questão (alto da página seguinte)

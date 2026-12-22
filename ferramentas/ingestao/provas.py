@@ -1895,6 +1895,7 @@ def unitins(ano, sem, ordem=('Física', 'Biologia', 'Matemática', 'História', 
         'suporte': [r'(?i)(responda|responder)\b.*\bquest[õo]es', r'(?i)^textos? para as quest', r'(?i)^(leia|read) .*\bquest[õo]es',
                     r'(?i)^Leia (o|a|os|as)\b.*(para responder|e responda)', r'(?i)^Textos? para responder'],
         'gabarito': gab, 'area_do_gabarito': True, 'area': lambda n: nomes[(n - 1) // 5],
+        'apagar_molduras': True,   # a moldura da coluna passava por cima das letras da borda (22/12/2026)
     }
 
 

@@ -6,6 +6,7 @@
                                                                                página P contada a partir de 1), empilhados
   --previa   só gera a imagem em /tmp para conferir, sem gravar
   --sem-vermelho   caderno comentado (resposta marcada em vermelho): o vermelho vira cinza-escuro, para não entregar a letra
+  --sem-moldura   tira do PDF a moldura das colunas (Unitins) antes de recortar, para o risco não passar por cima das letras
   --zoom     grava também uma ampliação 2x em docs/resolucoes/apoio/<id>.png (questões de figura miúda)
 
 O PDF vem do link oficial em prova.json (fontes[caderno]) e fica em fontes/cache-pdf/ (fora do git).
@@ -184,7 +185,13 @@ def main():
     fp = os.path.join(PROVAS, pid, 'prova.json')
     p = json.load(open(fp, encoding='utf-8'))
     q = next(x for x in p['questoes'] if str(x['n']) == str(n))
-    doc = fitz.open(baixa(p['fontes'][q['caderno']]))
+    arq = baixa(p['fontes'][q['caderno']])
+    if '--sem-moldura' in a:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from recorta import sem_molduras
+        doc = sem_molduras(arq)
+    else:
+        doc = fitz.open(arq)
     if segs_mao:
         segs = []
         for s in segs_mao:
