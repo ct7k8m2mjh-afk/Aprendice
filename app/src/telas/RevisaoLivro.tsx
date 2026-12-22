@@ -404,8 +404,8 @@ export function RevisaoLivroTela() {
           <section className="lv-vFich" aria-label={`Fichário aberto no capítulo ${topico.titulo}`}>
             {temLicao
               ? <Livro.Provider value={ctx}>{desenha(sp, opcAtual, chave)}</Livro.Provider>
-              : (() => { const cap = caps.find((c) => c.topicos.includes(topico))?.topicos || [topico]; return (
-                <Resumo key={topico.id} m={m} materia={info.nome} area={areaDe(topico.capitulo)} t={topico} cap={cap} ferr={ferr} aoAbrir={(id) => nav(rl(id))}
+              : (() => { const ic = caps.findIndex((c) => c.topicos.includes(topico)), cap = caps[ic]?.topicos || [topico], viz = caps[ic + 1] || caps[ic - 1]; return (
+                <Resumo key={topico.id} m={m} materia={info.nome} area={areaDe(topico.capitulo)} t={topico} cap={cap} outros={viz ? { rotulo: `${caps[ic + 1] ? 'Próximo capítulo' : 'Capítulo anterior'}: ${viz.capitulo}`, topicos: viz.topicos } : null} ferr={ferr} aoAbrir={(id) => nav(rl(id))}
                   lido={!!est.geral?.[topico.id]?.lido} marc={!!est.geral?.[topico.id]?.marc}
                   onLido={() => atualizaMateria(m, (x) => ({ ...x, geral: alternaLido(x.geral, topico.id) }))}
                   onMarc={() => atualizaMateria(m, (x) => ({ ...x, geral: alternaMarcado(x.geral, topico.id) }))} />

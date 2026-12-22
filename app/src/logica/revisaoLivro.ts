@@ -664,13 +664,20 @@ export interface VistaLicao {
   palpites: Record<string, string>;
 }
 
-/** todas as posições de `trecho` em `t` */
+/** todas as posições de `trecho` em `t`, sempre em palavras inteiras ("as" não é achado dentro de "Passe") */
 function ocorrencias(t: string, trecho: string): number[] {
-  const out: number[] = [];
+  const out: number[] = [], letra = (c: string | undefined) => !!c && LETRA_MARCA.test(c);
   if (!trecho) return out;
-  for (let i = t.indexOf(trecho); i >= 0; i = t.indexOf(trecho, i + 1)) out.push(i);
+  for (let i = t.indexOf(trecho); i >= 0; i = t.indexOf(trecho, i + 1)) {
+    const f = i + trecho.length;
+    if (!(letra(t[i - 1]) && letra(t[i])) && !(letra(t[f - 1]) && letra(t[f]))) out.push(i);
+  }
   return out;
 }
+/** Quando o texto da lição muda, um trecho curto ("o ângulo", "Se o") aparece em qualquer frase, e a marca iria parar num
+ *  lugar que o aluno não marcou. Por isso só muda de lugar o trecho comprido o bastante para ser reconhecido: 9 letras no
+ *  mesmo parágrafo, 20 em outro. O que é mais curto só aparece no lugar exato onde foi marcado. */
+const MUDA_NO_PARAGRAFO = 9, MUDA_DE_PARAGRAFO = 20;
 
 export function vistaDaLicao(p: ProgressoLivro | undefined, l: Licao): VistaLicao {
   const pl = base(p).t[l.id] || {};
@@ -691,9 +698,10 @@ export function vistaDaLicao(p: ProgressoLivro | undefined, l: Licao): VistaLica
       const t = puros[pi] ?? '';
       m.f.forEach(([s, e, trecho], n) => {
         if (trecho && t.slice(s, e) === trecho) { postas[pi].push({ s, e, pi, n }); return; }
+        if (trecho.length < MUDA_NO_PARAGRAFO) return;
         const aqui = ocorrencias(t, trecho);
         if (aqui.length === 1) { postas[pi].push({ s: aqui[0], e: aqui[0] + trecho.length, pi, n }); return; }
-        if (aqui.length > 1) return;
+        if (aqui.length > 1 || trecho.length < MUDA_DE_PARAGRAFO) return;
         const fora = puros.flatMap((u, pj) => (pj === pi ? [] : ocorrencias(u, trecho).map((i): [number, number] => [pj, i])));
         if (fora.length === 1) postas[fora[0][0]].push({ s: fora[0][1], e: fora[0][1] + trecho.length, pi, n });
       });

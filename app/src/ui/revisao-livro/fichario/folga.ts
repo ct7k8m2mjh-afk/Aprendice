@@ -83,13 +83,15 @@ function limpa(f: HTMLElement, cont: HTMLElement) {
   delete f.dataset.pe;
   tira(cont, 'aperta1', 'aperta2', 'aperta3', 'guarde-junto');
   todos('.pe-cx', cont).forEach((e) => tira(e, 'junto'));
-  todos('.v1', cont).forEach((e) => { e.style.height = ''; });
+  // (o React reaproveita a linha: uma pauta que era opcional e ficou de fora pode voltar como fixa, e precisa aparecer)
+  todos('.v1', cont).forEach((e) => { e.style.height = ''; e.style.display = ''; });
   todos('.folga,.opc,.sep-pre', cont).forEach((e) => { e.style.display = ''; tira(e, 'v1-fim'); });
-  todos('.pts', cont).forEach((e) => tira(e, 'n1', 'n2', 'n3', 'n4'));
+  todos('.pts', cont).forEach((e) => tira(e, 'n1', 'n2'));
   todos('.txt', cont).forEach((e) => { tira(e, 'txt-solto', 'n2'); poe(e, 'txt-rec'); });
   todos<HTMLTextAreaElement>('.palp', cont).forEach((p) => { const n0 = p.dataset.n0 || '2'; p.style.setProperty('--n', n0); p.rows = +n0; });
   todos('.fig-c', cont).forEach((e) => { e.style.display = ''; const d = e.nextElementSibling as HTMLElement | null; if (d && d.dataset.eraFolga) { poe(d, 'folga'); delete d.dataset.eraFolga; } });
   todos('.f-form', cont).forEach((e) => { e.style.paddingRight = ''; e.style.textAlign = ''; });
+  todos('.pt', cont).forEach((e) => { e.style.marginTop = ''; });
 }
 
 /** pontos do tópico: o que termina numa linha só de denominador já tem o seu respiro (M5) */
@@ -110,6 +112,20 @@ function pontosDen(cont: HTMLElement) {
   });
   const ant = itens.slice(0, -1), nd = ant.filter((li) => !tem(li, 'den')).length;
   pts.dataset.folga1 = String(nd); pts.dataset.folga2 = String(2 * nd + (ant.length - nd));
+}
+
+/** Os vãos de um tópico sem lição que podem crescer: entre um ponto e o outro, e as pautas em branco dos blocos. A pauta em
+ *  branco que ficou por último não conta: ela já faz parte do vazio do fim da folha. */
+interface Vao { n: () => number; cresce: () => void }
+function vaosDoTopico(cont: HTMLElement): Vao[] {
+  let ult = um('.enche', cont)?.previousElementSibling as HTMLElement | null;
+  while (ult && !ult.offsetHeight) ult = ult.previousElementSibling as HTMLElement | null;
+  const v1 = todos('.v1', cont).filter((e) => e !== ult && !!e.offsetParent && !!e.offsetHeight && !e.closest(sel('.ficha')));
+  const pt = todos('.pt', cont).filter((e) => !!e.previousElementSibling);
+  return [
+    ...v1.map((e) => ({ n: () => Math.round(e.offsetHeight / PA), cresce: () => { e.style.height = (e.offsetHeight + PA) + 'px'; } })),
+    ...pt.map((e) => { const n = () => Math.round(parseFloat(getComputedStyle(e).marginTop) / PA); return { n, cresce: () => { e.style.marginTop = (n() + 1) * PA + 'px'; } }; }),
+  ];
 }
 
 export function folga(f: HTMLElement, c: CtxFolga, rec = false): void {
@@ -186,6 +202,8 @@ export function folga(f: HTMLElement, c: CtxFolga, rec = false): void {
   for (const e of todos('.opc', cont).sort(porPri)) {
     if (e.dataset.cadeia && caiu.has(e.dataset.cadeia)) continue;
     if (fixa && e.closest(sel('.pre')) && e.dataset.bloco && !fixa.includes(e.dataset.bloco)) continue;
+    // bloco que só entra se a folha ainda tiver mais de 5 pautas vazias (os tópicos do capítulo seguinte)
+    if (e.dataset.seVazio != null && sobra() - vaosDoTopico(cont).reduce((x, v) => x + 4 - v.n(), 0) <= 4) continue;
     // um bloco dentro de outro que ficou de fora não entra
     const pai = e.parentElement?.closest<HTMLElement>(sel('.opc'));
     if (pai && sumido(pai)) continue;
@@ -197,11 +215,9 @@ export function folga(f: HTMLElement, c: CtxFolga, rec = false): void {
   // (depois dos blocos opcionais: na folha direita do tópico, a lista "A seguir neste capítulo" entra antes de os pontos se afastarem)
   if (grupo && tem(grupo, 'pts')) {
     // pontos do tópico: uma pauta em branco depois de cada ponto que não termina em denominador (n1); com mais folha, duas
-    // pautas entre os pontos, contando a do denominador (n2)
+    // pautas entre os pontos, contando a do denominador (n2). O que ainda sobrar se divide por igual no fim (`vs`, abaixo)
     const livre = sobra() - (respiroNatural ? 0 : 1);
-    const n2 = +(grupo.dataset.folga2 || 0), mais = Math.max(1, grupo.children.length - 1);
-    // com poucos pontos e muita folha, o espaço entre eles cresce até 4 pautas (nenhuma faixa vazia passa de 5)
-    if (livre >= n2) poe(grupo, livre >= n2 + 2 * mais ? 'n4' : livre >= n2 + mais ? 'n3' : 'n2'); else if (livre >= +(grupo.dataset.folga1 || 0)) poe(grupo, 'n1');
+    if (livre >= +(grupo.dataset.folga2 || 0)) poe(grupo, 'n2'); else if (livre >= +(grupo.dataset.folga1 || 0)) poe(grupo, 'n1');
   }
   // a pauta em branco entre os parágrafos só depois dos blocos de apoio; sem lugar, os parágrafos ficam com o recuo de caderno
   if (grupo && !tem(grupo, 'pts') && sobra() - 1 >= +(grupo.dataset.folga || 0)) { tira(grupo, 'txt-rec'); poe(grupo, 'txt-solto', 'n2'); }
@@ -245,6 +261,16 @@ export function folga(f: HTMLElement, c: CtxFolga, rec = false): void {
     const acima = (e: Element) => !!inicio && !!(inicio.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING);
     const vis = (e: HTMLElement) => !!e.offsetParent && !!e.offsetHeight && !e.closest(sel('.ficha')) && !(fixa && (e.closest(sel('.opc.pre, .sep-pre, .sep-c')) || acima(e)));
     const grupos = [todos('.v1', cont).filter((e) => e.hasAttribute('data-respiro') && vis(e)), todos('.v1', cont).filter((e) => vis(e) && !e.hasAttribute('data-respiro'))];
+// tópico sem lição: o espaço que sobra se divide por igual entre os pontos (e as pautas em branco dos blocos), sempre pelo
+    // menor vão, até 4 pautas; se ainda faltar, até 5
+    if (um('.pts', cont)) {
+      const vs = vaosDoTopico(cont);
+      for (const teto of [4, 5]) for (let k = 0; sobra() > 4 && k < 60; k++) {
+        const v = vs.filter((x) => x.n() < teto).sort((x, y) => x.n() - y.n())[0];
+        if (!v) break;
+        v.cresce();
+      }
+    }
     const menor = (g: HTMLElement[], teto = 4) => g.filter((x) => x.offsetHeight < teto * PA).sort((a, b) => a.offsetHeight - b.offsetHeight)[0];
     for (let k = 0; sobra() > 4 && k < 60; k++) {
       // no passo a passo (o começo da explicação não anda), uma pauta em branco abaixo dele pode chegar a 5, para o fim da
@@ -296,6 +322,23 @@ export function arremata(raiz: HTMLElement): void {
     if (r.right < B.left - 12) return;
     const F = ff.getBoundingClientRect();
     if (r.width <= B.left - 12 - F.left) ff.style.paddingRight = Math.ceil(F.right - B.left + 12) + 'px'; else ff.style.textAlign = 'left';
+  });
+  // janela baixa: o cabeçalho de uma pauta só não corta nome. Se o tópico não couber ao lado do capítulo, ele sai (é o título,
+  // logo abaixo)
+  todos('.cab-1', raiz).forEach((c) => {
+    c.classList.remove('lv-so-cap');
+    if (todos('.cab-c .l', c).some((x) => x.scrollWidth > x.clientWidth + 1)) c.classList.add('lv-so-cap');
+  });
+  // no cabeçalho de duas pautas, o nome comprido do capítulo ganha a largura que sobra na coluna da matéria
+  todos('.cab:not(.cab-1)', raiz).forEach((c) => {
+    c.classList.remove('lv-justo');
+    if (todos('.cab-c .l', c).some((x) => x.scrollWidth > x.clientWidth + 1)) c.classList.add('lv-justo');
+  });
+  // nos pontos do tópico, a fórmula é uma caixa que não quebra; a que não cabe na folha quebra nos respiros do "=" e do "+"
+  todos('.pt .l, .ant .l, .ficha .l', raiz).forEach((l) => {
+    const fs = [...l.querySelectorAll<HTMLElement>('.fm')];
+    fs.forEach((f) => f.classList.remove('lv-quebra'));
+    if (fs.length && l.scrollWidth > l.clientWidth + 1) fs.filter((f) => f.offsetWidth > l.clientWidth * .6).forEach((f) => f.classList.add('lv-quebra'));
   });
   // uma conta mais larga que a linha inteira quebra só antes de um "=" (nunca depois dele)
   todos('.xp', raiz).forEach((x) => { const pai = x.closest<HTMLElement>('p,' + sel('.l')); x.classList.remove('lv-longa'); if (pai && x.offsetWidth > pai.clientWidth + .5) x.classList.add('lv-longa'); });

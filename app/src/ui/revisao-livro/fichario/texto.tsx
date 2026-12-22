@@ -15,9 +15,10 @@ import { TextoLicao } from '../TextoLicao';
 
 const ATOMO = /^<span class="(?:frac lv-fr|lv-rz)/;
 
-/** Frações e raízes (spans aninhados) viram um caractere só; as outras marcas viram barreiras. */
+/** Frações e raízes (spans aninhados) viram um caractere só; as outras marcas viram barreiras. `V` é uma letra sozinha da
+ *  conta (x, θ, α), nunca a de um sinal escrito em HTML ("&lt;"). */
 const XP = (() => {
-  const N = '(?:\\d+(?:,\\d+)?(?:\u202F\\d{3})*(?:°|π)?|\\d*kπ|π)', V = '(?:[a-zA-Zθαπ](?![a-zA-Zà-úθα;]))', FN = '(?:sen|cos|tg)²?',
+  const N = '(?:\\d+(?:,\\d+)?(?:\u202F\\d{3})*(?:°|π)?|\\d*kπ|π)', V = '(?:(?<!&[a-z]{0,6})[a-zA-Zθαπ](?![a-zA-Zà-úθα]))', FN = '(?:sen|cos|tg)²?',
     AT = '[\\uE000-\\uE0FF]', PAR = '\\((?:[^()\\uE100-\\uE8FF]){1,32}\\)²?', PAL = '(?:[a-zà-ú]+²)',
     UN = '(?: (?:rad|cm|raios?))?',
     ATOM = `(?:−?(?:${FN} (?:${N}|${V}|${AT})|${PAR}|${AT}|${N}|${V}|${PAL})²?${UN})`,
@@ -52,9 +53,11 @@ const XP = (() => {
 })();
 /** par de coordenadas, como (−1, 0) ou (cos θ, sen θ) */
 const semQuebraPar = (h: string) => h.replace(/\([^()<>]{1,16}, [^()<>]{1,16}\)(?![^<]*>)/g, (m) => `<span class="lv-nw">${m}</span>`);
-const sinais = (h: string) => h.replace(/≈(?![^<]*>)/g, '<span class="lv-aprox" role="img" aria-label="aproximadamente"><span>≈</span></span>');
+const sinais = (h: string) => h.replace(/( ?)≈(?=( ?))(?![^<]*>)/g, (_, antes: string, depois: string) => `${antes}<span class="lv-aprox${antes && depois ? ' lv-entre' : ''}" role="img" aria-label="aproximadamente"><span>≈</span></span>`);
 const milhar = (h: string) => h.replace(/(\d+)\u202F(\d{3})(?![^<]*>)/g, '<span class="lv-nw">$1<span class="lv-mil">\u2009</span>$2</span>');
-const acabamento = (h: string) => milhar(sinais(semQuebraPar(XP(h))));
+/** o número de um passo no meio do parágrafo ("1)") vai junto da primeira palavra: não fica sozinho no fim da linha */
+const numPasso = (h: string) => h.replace(/<b>\d\)<\/b> [^\s<]+/g, (m) => `<span class="lv-nw">${m}</span>`);
+const acabamento = (h: string) => milhar(sinais(semQuebraPar(XP(numPasso(h)))));
 
 const memo = new Map<string, string>();
 function guarda(k: string, faz: () => string): string {

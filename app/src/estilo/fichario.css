@@ -90,12 +90,12 @@
    a busca do livro não usa o "x" (Esc limpa o foco) */
 /* a folha de véspera, aberta pelo contador do topo */
 /* ---------- a mesa e o fichário ---------- */
-.lv .lv-fich{position:absolute;left:50%;top:var(--top,28px);width:calc(2*var(--Wf) + 49px);height:var(--H);margin-left:calc(-1*var(--Wf) - 20px);
+.lv .lv-fich.lv-fich{position:absolute;left:50%;top:var(--top,28px);width:calc(2*var(--Wf) + 49px);height:var(--H);margin-left:calc(-1*var(--Wf) - 20px);
   --pauta:32px;--b:22px;--fora:40px;--dentro:66px}
-.lv .lv-fich.lv-estreito{--fora:34px;--dentro:62px}
+.lv .lv-fich.lv-fich.lv-estreito{--fora:34px;--dentro:62px}
 /* rótulos do cabeçalho em 13px também em 1280, como os outros rótulos da folha (B14) */
-.lv .lv-fich.lv-estreito .lv-cab .lv-t-val{font-size:15px}
-.lv .lv-fich.lv-estreito .lv-cab .lv-t-rot{font-size:13px;margin-right:7px}
+.lv .lv-fich.lv-fich.lv-estreito .lv-cab .lv-t-val{font-size:15px}
+.lv .lv-fich.lv-fich.lv-estreito .lv-cab .lv-t-rot{font-size:13px;margin-right:7px}
 /* capa do fichário: um fio da cor da matéria em volta das folhas (como a capa do livro que está no ar) */
 .lv .lv-fich .lv-capa{position:absolute;left:-9px;top:-8px;width:calc(2*var(--Wf) + 19px);height:calc(var(--H) + 18px);background:var(--lv-capa);border:1px solid var(--lv-capa-borda);border-radius:11px}
 /* as folhas de trás: dois fios, sem sombra */
@@ -242,12 +242,12 @@
 .lv .lv-fich .lv-perg-g{position:relative;padding-left:20px;text-wrap:balance}
 .lv .lv-fich .lv-perg-g::before{content:'';position:absolute;left:0;top:4px;bottom:2px;width:4px;border-radius:2px;background:var(--lv-p)}
 .lv .lv-fich .lv-t-pergG{font:700 28px/0 var(--titulo);letter-spacing:-.025em}
-.lv .lv-fich.lv-estreito .lv-t-pergG{font-size:26px}
+.lv .lv-fich.lv-fich.lv-estreito .lv-t-pergG{font-size:26px}
 /* janela baixa: títulos um degrau menores (A7) */
-.lv .lv-fich.lv-baixa .lv-t-h1{font-size:31px}
-.lv .lv-fich.lv-baixa .lv-t-num{font-size:34px;margin-right:12px}
-.lv .lv-fich.lv-baixa .lv-t-h2{font-size:23px}
-.lv .lv-fich.lv-baixa .lv-t-pergG{font-size:24px}
+.lv .lv-fich.lv-fich.lv-baixa .lv-t-h1{font-size:31px}
+.lv .lv-fich.lv-fich.lv-baixa .lv-t-num{font-size:34px;margin-right:12px}
+.lv .lv-fich.lv-fich.lv-baixa .lv-t-h2{font-size:23px}
+.lv .lv-fich.lv-fich.lv-baixa .lv-t-pergG{font-size:24px}
 /* parágrafos: no aperto, recuo de caderno; com folga, uma linha em branco entre eles */
 .lv .lv-fich .lv-par b{color:var(--lv-p)}
 .lv .lv-fich .lv-txt-rec .lv-par+.lv-par{text-indent:1.6em}
@@ -319,10 +319,10 @@
 .lv .lv-fich .lv-ficha>.lv-clipe+.lv-l{padding-left:34px}
 /* janela baixa: a folha cheia deixa a última linha da figura logo acima da ficha ("P", "ângulo espelho", B18). A borda de cima
    da ficha desce 4px; a etiqueta, as contas, a pauta da ficha e o clipe ficam nas mesmas linhas (o conteúdo sobe os mesmos 4px) */
-.lv .lv-fich.lv-baixa .lv-ficha{margin-top:3px;background-position:0 18px,0 18px}
-.lv .lv-fich.lv-baixa .lv-ficha>.lv-clipe{top:-21px}
-.lv .lv-fich.lv-baixa .lv-ficha>.lv-clipe+.lv-l{margin-top:-4px}
-.lv .lv-fich.lv-baixa .lv-ficha .lv-acao{top:6px}
+.lv .lv-fich.lv-fich.lv-baixa .lv-ficha{margin-top:3px;background-position:0 18px,0 18px}
+.lv .lv-fich.lv-fich.lv-baixa .lv-ficha>.lv-clipe{top:-21px}
+.lv .lv-fich.lv-fich.lv-baixa .lv-ficha>.lv-clipe+.lv-l{margin-top:-4px}
+.lv .lv-fich.lv-fich.lv-baixa .lv-ficha .lv-acao{top:6px}
 .lv .lv-fich .lv-clipe{position:absolute;left:14px;top:-17px;width:25px;height:57px;overflow:visible;pointer-events:none;z-index:2}
 .lv .lv-fich .lv-clipe path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .lv .lv-fich .lv-clipe .lv-k0{stroke:var(--lv-ficha-pe);stroke-width:3.4}
@@ -386,8 +386,8 @@
 .lv .lv-fich .lv-bt-2 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .lv .lv-fich .lv-bt-2[aria-pressed="true"]{background:var(--lv-p-suave);color:var(--lv-p)}
 .lv .lv-fich .lv-bt-ir.lv-feito{background:var(--lv-p-suave);color:var(--lv-p)}
-.lv .lv-fich.lv-estreito .lv-bt-ir{padding:0 22px}
-.lv .lv-fich.lv-estreito .lv-bt-2{padding:0 18px}
+.lv .lv-fich.lv-fich.lv-estreito .lv-bt-ir{padding:0 22px}
+.lv .lv-fich.lv-fich.lv-estreito .lv-bt-2{padding:0 18px}
 .lv .lv-fich .lv-lk{border:0;background:none;padding:0;font:500 14.5px/0 var(--fonte);color:var(--lapis);text-decoration:underline;text-decoration-color:var(--borda2);text-underline-offset:4px;white-space:nowrap}
 .lv .lv-fich .lv-lk:hover{color:var(--tinta);text-decoration-color:var(--tinta)}
 .lv .lv-fich .lv-lado-a-lado{position:relative;white-space:nowrap}
@@ -395,9 +395,9 @@
 .lv .lv-fich .lv-acoes.lv-alto{align-items:flex-start}
 .lv .lv-fich .lv-acoes.lv-alto>button{margin-top:6px}
 /* janela baixa: "Errei uma questão" numa pauta só, com a explicação ao lado (A7) */
-.lv .lv-fich.lv-baixa .lv-acoes.lv-alto{height:32px;align-items:center}
-.lv .lv-fich.lv-baixa .lv-acoes.lv-alto>button{margin-top:0;height:30px;padding:0 12px;border-radius:9px;font-size:14.5px;gap:7px}
-.lv .lv-fich.lv-baixa .lv-acoes.lv-alto>.lv-l{white-space:nowrap;overflow-x:clip;text-overflow:ellipsis}
+.lv .lv-fich.lv-fich.lv-baixa .lv-acoes.lv-alto{height:32px;align-items:center}
+.lv .lv-fich.lv-fich.lv-baixa .lv-acoes.lv-alto>button{margin-top:0;height:30px;padding:0 12px;border-radius:9px;font-size:14.5px;gap:7px}
+.lv .lv-fich.lv-fich.lv-baixa .lv-acoes.lv-alto>.lv-l{white-space:nowrap;overflow-x:clip;text-overflow:ellipsis}
 /* pé junto (janela baixa, ou quando a ficha encostaria nos botões): o link ao lado dos botões, na 2.ª das duas pautas (A7, M12).
    Só fica assim se couber inteiro (app.js, cabeJunto); senão o link desce para a pauta de baixo */
 .lv .lv-fich .lv-acoes.lv-com-info{display:flex;align-items:center;gap:16px}
@@ -406,8 +406,8 @@
 .lv .lv-fich .lv-ac-info>.lv-l{white-space:nowrap;max-width:100%}
 .lv .lv-fich .lv-ac-info .lv-lk{line-height:32px;height:32px}
 .lv .lv-fich .lv-ac-info>.lv-l:only-child{margin-top:auto}
-.lv .lv-fich.lv-baixa .lv-bt-ir{padding:0 22px}
-.lv .lv-fich.lv-baixa .lv-bt-2{padding:0 18px}
+.lv .lv-fich.lv-fich.lv-baixa .lv-bt-ir{padding:0 22px}
+.lv .lv-fich.lv-fich.lv-baixa .lv-bt-2{padding:0 18px}
 /* mapa, janela baixa: "Errei uma questão" e a explicação numa pauta só (M12) */
 .lv .lv-fich .lv-acoes.lv-errei-l{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;height:32px;align-items:start}
 .lv .lv-fich .lv-errei-l .lv-el-bt{padding-top:1px}
@@ -516,8 +516,9 @@
 .lv .lv-fich .lv-c-leg .lv-c-ang .lv-mil{font:inherit;letter-spacing:.09em}
 .lv .lv-fich .lv-c-leg .lv-c-cos,.lv .lv-fich .lv-c-leg .lv-c-cos b{color:var(--lv-cos)}
 .lv .lv-fich .lv-c-leg .lv-c-sen,.lv .lv-fich .lv-c-leg .lv-c-sen b{color:var(--lv-sen)}
-/* ao lado da figura pequena, cos e sen na mesma linha (B13); a quebra, se houver, cai entre os dois */
-.lv .lv-fich .lv-c-leg .lv-c-cs>.lv-c-cos{margin-right:12px}
+/* ao lado da figura pequena, sen e cos na mesma linha (B13); a quebra, se houver, cai entre os dois. Rodada 6: o seno vem
+   primeiro, então a folga é dele */
+.lv .lv-fich .lv-c-leg .lv-c-cs>.lv-c-sen{margin-right:12px}
 /* a fração de cos e sen desce 2px: o traço do √ não fica colado no denominador da linha do ângulo, logo acima (B17), e a
    barra da fração cai no meio do "=". Ela continua dentro da própria pauta (30px + 2px) */
 .lv .lv-fich .lv-c-leg .lv-c-cs .lv-fr{top:2px}
@@ -528,7 +529,7 @@
 .lv .lv-fich .lv-c-leg.lv-centro{text-align:center}
 /* aviso curto */
 /* virada: a folha de fichário solta e encaixa (curta, sem sombra) */
-.lv .lv-fich.lv-troca .lv-folha .lv-cont{animation:lv-f-troca .28s cubic-bezier(.2,.7,.2,1)}
+.lv .lv-fich.lv-fich.lv-troca .lv-folha .lv-cont{animation:lv-f-troca .28s cubic-bezier(.2,.7,.2,1)}
 @keyframes lv-f-troca{from{opacity:0;transform:translateY(6px)}}
 /* com "reduzir movimento", nada anima. Transição de 0,01ms não serve: a leitura das medidas (pautas que sobram) pegaria o valor antigo */
 /* tópicos vizinhos (opcional, quando sobra folha) */
@@ -574,27 +575,47 @@
    é traçada em cima dela e o denominador fica logo abaixo) */
 .lv .lv-fich .lv-l .fm{font:600 27px/0 var(--lv-mao);color:var(--cad-tinta);white-space:nowrap;letter-spacing:.01em;font-feature-settings:'frac' 0;font-variant-numeric:normal}
 .lv .lv-fich .lv-l .fm .fm-linha{display:inline;text-align:inherit}
+.lv .lv-fich .lv-l .fm.lv-quebra{white-space:normal}
 .lv .lv-fich .lv-l .fm .fm-texto{font:inherit;letter-spacing:inherit}
 .lv .lv-fich .lv-l .fm sup,.lv .lv-fich .lv-l .fm sub{line-height:0}
-.lv .lv-fich .lv-l .fm .frac{height:64px;justify-content:flex-start;margin:0 .12em;font-size:24px;font-weight:600;top:0}
+.lv .lv-fich .lv-l .fm .frac{height:64px;justify-content:flex-start;margin:0 .07em;font-size:24px;font-weight:600;top:0}
 .lv .lv-fich .lv-l .fm .frac>.frac-n{height:22px;line-height:22px!important;border-bottom:0;padding:0 .2em}
 .lv .lv-fich .lv-l .fm .frac>.frac-d{min-width:100%;text-align:center;border-top:2px solid currentColor;line-height:22px!important;padding:0 .2em}
 .lv .lv-fich .lv-l .fm :is(sup,sub) .frac,.lv .lv-fich .lv-l .fm .frac .frac{height:auto;font-size:.66em;vertical-align:baseline;margin:-1.1em .06em -.3em;top:-.1em}
 .lv .lv-fich .lv-l .fm :is(sup,sub) .frac>span,.lv .lv-fich .lv-l .fm .frac .frac>span{height:auto;line-height:1!important}
-/* raiz: a letra senta na pauta; o traço sai por cima e o sinal fica à esquerda, sem aumentar a linha */
-.lv .lv-fich .lv-l .fm .fm-raiz{display:inline-block;position:relative;vertical-align:baseline;margin:-6px 0 0 .5em;line-height:.86;white-space:nowrap}
-.lv .lv-fich .lv-l .fm .fm-raiz-s{position:absolute;right:100%;top:0;margin:0;line-height:.86}
-.lv .lv-fich .lv-l .fm .fm-raiz-v{display:inline;border-top:1.8px solid currentColor;margin:0;padding:.06em .1em 0 .06em;line-height:.86}
+/* raiz: tudo senta na linha de base; o sinal (0 a 0,67em de altura) cresce até o traço, que passa logo acima da letra. Com
+   expoente dentro da raiz, o sinal e o traço sobem mais */
+.lv .lv-fich .lv-l .fm .fm-raiz{display:inline;margin:0 0 0 .08em;white-space:nowrap}
+.lv .lv-fich .lv-l .fm .fm-raiz-s{font-size:1.2em;margin:0;line-height:0}
+.lv .lv-fich .lv-l .fm .fm-raiz-s .mao-g{margin:-.4em 0 -.3em;vertical-align:.14em}
+.lv .lv-fich .lv-l .fm .fm-raiz-s .mao-g path{stroke-width:6.6}
+.lv .lv-fich .lv-l .fm .fm-raiz-v{border:0;margin:0 0 0 -.04em;padding:0 .1em 0 .1em;line-height:0;background:linear-gradient(currentColor,currentColor) 0 .135em/100% 1.9px no-repeat}
+.lv .lv-fich .lv-l .fm .fm-raiz:has(.fm-raiz-v sup) .fm-raiz-s{font-size:1.4em}
+.lv .lv-fich .lv-l .fm .fm-raiz:has(.fm-raiz-v sup) .fm-raiz-v{background-position:0 0}
+.lv .lv-fich .lv-l .fm sup+.fm-raiz{margin-left:-.1em}
+/* no denominador não há lugar para subir: o expoente desce um pouco e o traço fica logo abaixo da barra da fração */
+.lv .lv-fich .lv-l .fm .frac-d .fm-raiz:has(.fm-raiz-v sup) .fm-raiz-s{font-size:1.2em}
+.lv .lv-fich .lv-l .fm .frac-d .fm-raiz:has(.fm-raiz-v sup) .fm-raiz-v{background-position:0 .135em}
+.lv .lv-fich .lv-l .fm .frac-d .fm-raiz-v sup{top:-.26em}
+/* a letra inclinada não encosta na palavra que vem depois do espaço: "c² (a hipotenusa)" */
+.lv .lv-fich .lv-l .fm.lv-solta{margin-right:.14em}
 .lv .lv-fich .lv-l .fm .fm-sobre-t,.lv .lv-fich .lv-l .fm .fm-vet::after{line-height:1}
 /* os sinais desenhados no traço da caneta (ui/maoGlifos.tsx) não aumentam a linha */
-.lv .lv-fich .lv-l .mao-g{height:1em;margin:-.22em 0 -.14em;vertical-align:-.16em}
+.lv .lv-fich .lv-l .mao-g{height:1em;margin:-.22em 0 -.14em;vertical-align:-.02em}
 .lv .lv-fich .lv-l .mao-g path{stroke-width:7.5}
+/* θ e as letras gregas minúsculas, "≈", "≠", "≤" e "≥": do tamanho das letras da Caveat ao lado, como no protótipo */
+.lv .lv-fich .lv-l .mao-g:is([viewBox='0 0 56 100'],[viewBox='0 0 66 100']){font-size:.82em}
+.lv .lv-fich .lv-l .mao-g:is([viewBox='0 0 56 100'],[viewBox='0 0 66 100']) path{stroke-width:9}
+.lv .lv-fich .lv-l .mao-g[viewBox='0 0 66 100']{margin-left:-.04em;margin-right:-.04em}
+/* traço de cima em cima de uma letra maiúscula: mais alto que o do algarismo */
+.lv .lv-fich .lv-sobre.lv-alto{background-position:50% calc(50% - .47em)}
 /* "≈" desenhado: o caractere continua no texto (as posições do marca-texto não mudam), sem ocupar lugar */
 .lv .lv-fich .lv-aprox>span{font-size:0}
+/* (com um espaço de cada lado, o de depois sai: o desenho já tem o seu respiro, como no protótipo) */
+.lv .lv-fich .lv-aprox.lv-entre{margin-right:-.1em}
 .lv .lv-fich .lv-ant-fs .lv-ant-f .fm{font-size:27px}
 .lv .lv-fich .lv-item-c .lv-ant-f .fm{font-size:25px}
-.lv .lv-fich .lv-ant-f .fm,.lv .lv-fich .lv-ant-p .fm,.lv .lv-fich .lv-ant-pm p.lv-l .fm{margin-right:.14em}
-.lv .lv-fich .lv-ant-pm .lv-l:first-child .fm,.lv .lv-fich .lv-pt-mf>.lv-l:first-child .fm{margin-right:.3em}
+.lv .lv-fich .lv-ant-pm .lv-l:first-child .fm,.lv .lv-fich .lv-pt-mf:not(.lv-cola)>.lv-l:first-child .fm{margin-right:.3em}
 /* marca-texto do aluno: a fração (ou a raiz) marcada é pintada inteira; a seleção do texto também é lima */
 .lv .lv-fich .lv-mt-bloco{background:var(--lv-marca);cursor:pointer}
 .lv .lv-fich .lv-par ::selection,.lv .lv-fich .lv-par::selection{background:var(--lv-marca-forte);color:inherit}
@@ -629,7 +650,13 @@
 .lv .lv-fich .lv-rs-fig img{display:block;width:100%;height:100%;object-fit:contain;border-radius:6px}
 .lv .lv-fich .lv-fb-ris{fill:none;stroke:var(--folha);stroke-width:1.6;stroke-linecap:round;opacity:.9}
 .lv .lv-fich .lv-pts .lv-pt>.lv-l:only-child{grid-column:1 / -1}
-/* ---------- Confira: a pergunta à esquerda, as alternativas nas linhas da direita ---------- */
+/* "A seguir": o título comprido continua na linha de baixo, sem cortar */
+.lv .lv-fich .lv-vz .lv-t-vzt{display:block;line-height:32px}
+.lv .lv-fich .lv-cab.lv-justo{grid-template-columns:auto minmax(0,1fr)}
+/* janela baixa: se o nome do capítulo e o do tópico não cabem lado a lado, fica o do capítulo (o tópico é o título, logo abaixo) */
+.lv .lv-fich .lv-cab.lv-cab-1.lv-so-cap{grid-template-columns:auto minmax(0,1fr)}
+.lv .lv-fich .lv-cab.lv-cab-1.lv-so-cap .lv-cab-c:last-child{display:none}
+/* ---------- Confira: a pergunta e as alternativas à esquerda; a resposta, o porquê e a figura à direita ---------- */
 .lv .lv-fich .lv-alts{display:block}
 .lv .lv-fich .lv-alt{display:grid;grid-template-columns:36px minmax(0,1fr);width:100%;margin:0 0 32px;padding:0;border:0;border-radius:4px;background:none;text-align:left;font:inherit;color:inherit}
 .lv .lv-fich .lv-alt:disabled{cursor:default}
@@ -641,9 +668,11 @@
 .lv .lv-fich .lv-alt.lv-apagada>p{color:var(--lapis)}
 .lv .lv-fich .lv-alt.lv-apagada .lv-exn::before{border-color:var(--campo-borda)}.lv .lv-fich .lv-alt.lv-apagada .lv-t-exn{color:var(--fraco)}
 .lv .lv-fich .lv-t-h2.lv-certo{color:var(--certo)}.lv .lv-fich .lv-t-h2.lv-errado{color:var(--errado)}
+/* "Não é a A. É a B.": palavras de uma letra só, com um respiro a mais entre elas */
+.lv .lv-fich .lv-t-h2:is(.lv-certo,.lv-errado){word-spacing:.12em}
 .lv .lv-fich .lv-lk.lv-forte{font-weight:700;color:var(--tinta);font-size:16px}
 .lv .lv-fich .lv-cf-lista{list-style:none;margin:0;padding:0}
-.lv .lv-fich .lv-cf-item{display:grid;grid-template-columns:36px minmax(0,1fr);margin-bottom:32px}
+.lv .lv-fich .lv-cf-item{display:grid;grid-template-columns:36px minmax(0,1fr)}
 .lv .lv-fich .lv-cf-m{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;vertical-align:-5px;line-height:0}
 .lv .lv-fich .lv-cf-m svg{width:11px;height:11px;fill:none;stroke:var(--folha);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .lv .lv-fich .lv-cf-m.lv-ok{background:var(--certo)}.lv .lv-fich .lv-cf-m.lv-er{background:var(--errado)}
@@ -657,7 +686,3 @@
 .lv .lv-fich .lv-vp-m{position:relative;padding-left:14px}
 .lv .lv-fich .lv-vp-m::before{content:'';position:absolute;left:0;top:6px;bottom:4px;width:3px;border-radius:2px;background:var(--lv-lima)}
 .lv .lv-fich .lv-t-vpm{font:400 16px/0 var(--fonte);color:var(--lapis)}
-/* pontos do tópico com muita folha: até 4 pautas entre um ponto e o outro (o ponto que termina no denominador já tem uma) */
-.lv .lv-fich .lv-pts.lv-n3 .lv-pt+.lv-pt,.lv .lv-fich .lv-pts.lv-n4 .lv-pt+.lv-pt{margin-top:64px}
-.lv .lv-fich .lv-pts.lv-n3 .lv-pt:not(.lv-den)+.lv-pt{margin-top:96px}
-.lv .lv-fich .lv-pts.lv-n4 .lv-pt+.lv-pt{margin-top:96px}.lv .lv-fich .lv-pts.lv-n4 .lv-pt:not(.lv-den)+.lv-pt{margin-top:128px}

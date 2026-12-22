@@ -18,7 +18,8 @@ import {
 } from '../logica/revisaoLivro';
 import { agrupaPorCapitulo, type RevisaoGeral } from '../logica/revisaoGeral';
 import { cenasDaFigura, FIGURAS } from '../ui/revisao-livro/figuras/registro';
-import { exato, emPi } from '../ui/revisao-livro/figuras/ciclo';
+import { APOIO } from '../ui/revisao-livro/fichario/apoio';
+import { CICLO, exato, emPi } from '../ui/revisao-livro/figuras/ciclo';
 import { mesclaMateria, migraEstado, VERSAO_ATUAL } from '../estado/migracao';
 import { estadoDaNuvem, mesclaEstados, paraNuvem } from '../estado/mescla';
 import { estadoMateriaVazio, estadoVazio, type Estado } from '../estado/tipos';
@@ -412,6 +413,25 @@ describe('progresso do aluno no livro (materias.<m>.livro)', () => {
   });
 });
 
+describe('Confira no Fichário: o movimento da figura mostra a resposta de cada pergunta', () => {
+  const c = APOIO['M10.4'].confira!, Q = M104.confira, fim = (i: number) => c.mov[i][c.mov[i].length - 1][0];
+  const certa = (i: number) => textoPuro(Q[i].alts[Q[i].certa]);
+  const pi = (g: number) => textoPuro('$' + emPi(g)!.replace(/^(.+)\/(.+)$/, '\\frac{$1}{$2}') + '$');
+  it('um movimento por pergunta, e uma cena que não mostra valores antes da resposta', () => {
+    expect(c.mov).toHaveLength(Q.length);
+    expect(c.cena).toBe('giro');
+    expect(CICLO.cenas).toContain(c.cena);
+  });
+  it('210° em radianos; sen 150°; 1 000°; cos x = −1/2 na primeira volta', () => {
+    expect(textoPuro(Q[0].p)).toContain('210°'); expect(fim(0)).toBe(210); expect(pi(210)).toBe(certa(0));
+    expect(textoPuro(Q[1].p)).toContain('sen 150°'); expect(fim(1)).toBe(150); expect(textoPuro('$\\frac{1}{2}$')).toBe(certa(1)); expect(exato(150)![1]).toBe('1/2');
+    expect(Q[2].p.replace(/\s/g, ' ')).toContain('1 000°'); expect(fim(2)).toBe(1000); expect(`${1000 % 360}°`).toBe(certa(2));
+    const paradas = c.mov[3].filter((m, i, a) => i > 0 && a[i - 1][0] === m[0]).map((m) => m[0]).concat(fim(3));
+    expect(paradas).toEqual([120, 240]); expect(paradas.map((g) => exato(g)![0])).toEqual(['−1/2', '−1/2']);
+    expect(paradas.map(pi).join(' e ')).toBe(certa(3));
+  });
+});
+
 describe('marca-texto do aluno e palpite (extras aprovados em 13/12/2026)', () => {
   const T = 'M10.4', par = textoPuro(M104.blocos[1].texto[2]); // "Para converter, use sempre π rad = 180°. …"
   it('a marca pega palavras inteiras e ignora o espaço das pontas', () => {
@@ -538,15 +558,15 @@ describe('marca-texto do aluno e palpite (extras aprovados em 13/12/2026)', () =
       expect(vistaDaLicao(p, velha).marcas).toEqual({ 'reducao:1': [[P[1].indexOf('menor ângulo'), P[1].indexOf('menor ângulo') + 12]] });
     });
     it('marca guardada num parágrafo que não existe mais (a parada encolheu) é procurada nos que ficaram', () => {
-      const p = marca(3, 'Caminho inverso');
-      const v = vistaDaLicao(p, nova([P[0], P[1], 'Receita. Depois, o Caminho inverso.']));
-      expect(v.marcas).toEqual({ 'reducao:2': [[19, 34]] });
+      const p = marca(3, 'sinal diz os quadrantes');
+      const v = vistaDaLicao(p, nova([P[0], P[1], 'Receita. Depois, o sinal diz os quadrantes.']));
+      expect(v.marcas).toEqual({ 'reducao:2': [[19, 42]] });
       expect(v.origem['reducao:2']).toEqual([{ pi: 3, n: 0 }]);
     });
     it('o trecho nunca é procurado em outra parada', () => {
-      const p = marca(3, 'Caminho inverso');
+      const p = marca(3, 'sinal diz os quadrantes');
       const l = nova(['a', 'b', 'c', 'd']);
-      l.blocos[8].texto[0] = 'Caminho inverso, em outra parada.';
+      l.blocos[8].texto[0] = 'O sinal diz os quadrantes, em outra parada.';
       expect(vistaDaLicao(p, l).marcas).toEqual({});
     });
     it('apagar uma marca que mudou de parágrafo apaga a marca certa do que está salvo', () => {
@@ -571,6 +591,33 @@ describe('marca-texto do aluno e palpite (extras aprovados em 13/12/2026)', () =
       const v = vistaDaLicao(q, l);
       expect(v.marcas['reducao:3']).toEqual([[0, 15]]);
       expect(v.marcas['reducao:4']).toHaveLength(1);
+    });
+    it('um trecho curto não muda de lugar, e nenhum trecho é achado dentro de outra palavra', () => {
+      // "o sinal" sai da frase marcada e aparece em outra: não dá para saber se é o mesmo, então a marca não aparece
+      expect(vistaDaLicao(marca(3, 'o sinal'), nova([P[0], P[1], P[2], 'Procure o valor sem o sinal.', 'Fim.'])).marcas).toEqual({});
+      // "quadrantes" não está dentro de "subquadrantes"
+      expect(vistaDaLicao(marca(3, 'quadrantes'), nova([P[0], P[1], P[2], 'Os subquadrantes.', 'Fim.'])).marcas).toEqual({});
+      // comprido para o próprio parágrafo, curto para mudar de parágrafo
+      expect(vistaDaLicao(marca(3, 'Caminho inverso'), nova([P[0], P[1], P[2], 'Texto novo.', 'Caminho inverso.'])).marcas).toEqual({});
+      expect(vistaDaLicao(marca(3, 'Caminho inverso'), nova([P[0], P[1], P[2], 'Agora, o Caminho inverso.', 'Fim.'])).marcas).toEqual({ 'reducao:3': [[9, 24]] });
+    });
+    it('marcas feitas no texto que estava no ar (parada 8 com 4 parágrafos) aparecem no lugar certo da lição de hoje, ou ficam guardadas', () => {
+      const AR = ['Todo ponto fora dos eixos tem um "espelho" no 1.º quadrante (nos livros: arco correspondente no 1.º quadrante), com as mesmas distâncias aos eixos. O valor é o do ângulo espelho; o sinal é o do quadrante onde o ponto está.',
+        'O ângulo espelho α é o menor ângulo entre o raio e o eixo horizontal: no 2.º quadrante, α = 180° − θ; no 3.º, α = θ − 180°; no 4.º, α = 360° − θ.',
+        'Receita em dois passos: **1)** ache o ângulo espelho; **2)** ponha o sinal do quadrante. Ela vale também para a tangente.',
+        'O caminho de volta usa as mesmas contas: se o espelho é α, o ângulo é 180° − α no 2.º quadrante, 180° + α no 3.º e 360° − α no 4.º. Em radianos, troque 180° por π e 360° por 2π. Se o arco passar de 360° ou for negativo, primeiro tire as voltas (próxima parte).'].map(textoPuro);
+      const casos: [number, string, number | null][] = [
+        [0, 'mesmas distâncias aos eixos', 0], [1, 'no 2.º quadrante, α = 180° − θ', 1], [2, 'ache o ângulo espelho', 2],
+        [3, 'O caminho de volta', null], [3, 'troque 180° por π', null], [3, 'as mesmas', null], [3, 'primeiro', null], [0, 'arco correspondente no 1.º quadrante', null],
+      ];
+      const B = M104.blocos[7];
+      for (const [pi, trecho, onde] of casos) {
+        const i = AR[pi].indexOf(trecho), p = marcaTrecho(undefined, T, 'reducao', pi, AR[pi], i, i + trecho.length, 10), salvo = JSON.stringify(p);
+        expect(p.t[T].marcas![`reducao:${pi}`].f[0][2]).toBe(trecho);
+        const v = vistaDaLicao(p, M104);
+        expect(trechosMarcados(v, B).map((x) => [x.pi, textoPuro(B.texto[x.pi]).slice(x.s, x.e)]), trecho).toEqual(onde == null ? [] : [[onde, trecho]]);
+        expect(JSON.stringify(p)).toBe(salvo);
+      }
     });
     it('a lição de hoje: a parada 8 tem 5 parágrafos, e uma marca feita em cada um aparece no seu', () => {
       const B = M104.blocos[7];

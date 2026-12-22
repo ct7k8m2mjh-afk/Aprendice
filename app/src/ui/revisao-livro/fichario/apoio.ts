@@ -6,6 +6,7 @@
  * Cada parada mostra os pontos que ela usa, na folha onde a conta está: A, a folha do texto; B, a do exemplo. Nada do
  * que aparece é a resposta da pergunta da parada (a parada dos notáveis não mostra o ponto "Notáveis" de M10.1).
  */
+import type { Mov } from '../../../logica/revisaoLivro';
 import type { ItemAntes } from './pecas';
 
 export interface ApoioLicao {
@@ -19,6 +20,9 @@ export interface ApoioLicao {
   raioEx?: Record<string, { r: number; un: string }>;
   /** paradas em que ainda não há valor para testar na figura: a dica diz o que ver */
   dica?: Record<string, string>;
+  /** Confira: antes da resposta, a figura fica livre, numa cena que não mostra nenhum valor (seria a resposta); depois
+   *  dela, na cena da parada, a figura faz o movimento da pergunta (um por pergunta, na ordem de `confira`) */
+  confira?: { cena: string; dica: string; mov: Mov[] };
 }
 
 const RAZOES: ItemAntes = { id: 'M10.1', formulas: [0, 1], maisFormulas: [2] };
@@ -44,6 +48,9 @@ export const APOIO: Record<string, ApoioLicao> = {
     },
     raioEx: { arco: { r: 6, un: 'cm' } },
     dica: { porque: GIRO, radiano: GIRO, arco: GIRO, ciclo: GIRO },
+    // 210° em radianos; sen 150°; 1 000°; cos x = −1/2 (120° e, depois de uma parada, 240°). Conferidos em
+    // testes/revisaoLivro.test.ts contra a alternativa certa de cada pergunta
+    confira: { cena: 'giro', dica: GIRO, mov: [[[0, 0], [210, 1600]], [[0, 0], [150, 1300]], [[0, 0], [1000, 4000]], [[0, 0], [120, 1200], [120, 1100], [240, 1200]]] },
   },
 };
 

@@ -4,9 +4,11 @@
  * múltiplos de 32px. As peças são funções puras das suas propriedades: a mesma folha pode ser montada fora da tela, para
  * medir (plano.tsx).
  */
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import type { BlocoLicao, TabelaLicao } from '../../../logica/revisaoLivro';
-import { TextoMat } from '../../Formula';
+import { Formula, semFracaoUnicode } from '../../Formula';
+import { comFracoes } from '../../Fracao';
 import { k } from '../comum';
 import { arremata, folga, medidas, PA, reduz, todos, type Medidas } from './folga';
 import { Html, htmlLicao, htmlMao } from './texto';
@@ -114,19 +116,31 @@ export function FichaForm({ b, chave, f }: { b: BlocoLicao; chave: string; f: Fe
 export interface ItemAntes { id: string; formulas?: number[]; maisFormulas?: number[]; lista?: number[]; maisLista?: number[]; opc?: boolean }
 
 /** Um ponto de tópico (docs/revisao/<m>/geral.json) na pauta: o texto na letra da folha e a fórmula à mão (o desenhador de
- *  fórmulas do site, ui/Formula.tsx). Na conta à mão, "=", "+" e "≠" ganham um respiro de cada lado, como se escreve no
- *  caderno (fora dos expoentes, dos índices e do texto). O texto do ponto não muda. */
-const FORA_DA_CONTA = /([\^_]\{[^{}]*\}|\\text\{[^{}]*\})/, SINAL = /\\neq|[=+]/g;
+ *  fórmulas do site, ui/Formula.tsx). O texto do ponto não muda; na conta à mão:
+ *  - "=", "+", "≠" e o "−" entre dois termos ganham um respiro de cada lado, como se escreve no caderno (fora dos expoentes,
+ *    dos índices e do texto);
+ *  - o índice da raiz ("\\sqrt[n]{a}") sai pequeno, em cima do sinal;
+ *  - o traço de cima (a dízima "0,3" com o 3 repetido, o complementar de A, a média de X) é desenhado: a letra à mão não tem
+ *    o acento U+0305, e o navegador trocava a letra por outra. */
+const FORA_DA_CONTA = /([\^_]\{[^{}]*\}|\\text\{[^{}]*\})/, SINAL = /\\neq|[=+]|(?<=[\w)}])-(?=[\w(\\]|$)/g;
+const TRACO = /(?:[^<>&;"]\u0305)+(?![^<]*>)/g;
+function Conta({ tex, solta }: { tex: string; /** vem um espaço depois: a letra inclinada não encosta na palavra seguinte */ solta: boolean }) {
+  const t = tex.replace(/\\sqrt\[([^\]]*)\]/g, '\\,^{$1}\\sqrt').split(FORA_DA_CONTA).map((y, j) => (j % 2 ? y : y.replace(SINAL, (o) => '\\;' + o + '\\;').replace(/^-/, j ? '\\;-\\;' : '-'))).join('');
+  const f = <Formula tex={t} bloco={false} className={'fm-em-linha' + (solta ? ' lv-solta' : '')} />;
+  if (!/\\(?:overline|bar)\b/.test(t)) return f;
+  return <Html h={renderToStaticMarkup(f).replace(TRACO, (x) => `<span class="lv-sobre${/[A-Z]/.test(x) ? ' lv-alto' : ''}">${x.replace(/\u0305/g, '')}</span>`)} />;
+}
 export function Mat({ t }: { t: string }) {
-  const folgado = t.split('$').map((x, i) => (i % 2 ? x.split(FORA_DA_CONTA).map((y, j) => (j % 2 ? y : y.replace(SINAL, (o) => '\\;' + o + '\\;'))).join('') : x)).join('$');
-  return <TextoMat t={folgado} />;
+  const ps = semFracaoUnicode(t).split('$');
+  return <>{ps.map((x, i) => (i % 2 ? <Conta key={i} tex={x} solta={/^\s/.test(ps[i + 1] || '')} /> : <Fragment key={i}>{comFracoes(x)}</Fragment>))}</>;
 }
 
-/** um ponto em frase: a conta à mão na frente, se tiver, e a frase ao lado (como os pontos do tópico) */
+/** um ponto em frase: a conta à mão na frente, se tiver, e a frase ao lado (como os pontos do tópico). Se a frase traz outra
+ *  conta, o ponto vai corrido na linha: ao lado de uma conta comprida, a coluna da frase ficava estreita demais */
 export function PontoFrase({ p, c }: { p: string; c?: string }) {
-  const m = p.match(/^\$([^$]+)\$(.+)$/);
+  const m = p.match(/^\$([^$]+)\$([^$]+)$/);
   return m
-    ? <div className={k('pt-mf', c && c + 'm')}><L><Mat t={`$${m[1]}$`} /></L><p className="lv-l"><Mat t={m[2]} /></p></div>
+    ? <div className={k('pt-mf', c && c + 'm', /^[:;,.)]/.test(m[2]) && 'cola')}><L><Mat t={`$${m[1]}$`} /></L><p className="lv-l"><Mat t={m[2]} /></p></div>
     : <L c={c}><Mat t={p} /></L>;
 }
 const Opc = ({ pri, resp, bloco, children }: { pri: number; resp?: number; bloco?: string; children: ReactNode }) => (

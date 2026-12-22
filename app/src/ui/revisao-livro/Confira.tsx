@@ -1,13 +1,28 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { textoPuro, type PerguntaConfira } from '../../logica/revisaoLivro';
 import { k, useGanchos, useLivro } from './comum';
+import { apoioDe } from './fichario/apoio';
+import { folga, todos, um, type FiguraViva, type InfoFigura } from './fichario/folga';
 import { Cab, Fichario, IcCerto, IcErrado, IcSeta, L, LT, useMedidas, V1, type Aba } from './fichario/pecas';
+import { Html, htmlLicao } from './fichario/texto';
 
 const LETRAS = 'ABCD';
 
+/** No resultado, as pautas em branco entre as perguntas ficam todas iguais: a maior delas, se couber em todas; se nem uma
+ *  por pergunta couber, nenhuma. */
+function nivela(f: HTMLElement) {
+  const vs = todos('.cf-item .v1', f), en = um('.enche', f);
+  if (!vs.length || !en) return;
+  const h = vs.map((e) => e.offsetHeight), mx = Math.max(...h), falta = h.reduce((a, x) => a + mx - x, 0);
+  if (falta <= en.getBoundingClientRect().height + .5) vs.forEach((e) => { e.style.height = mx + 'px'; e.style.display = ''; });
+  else if (h.some((x) => !x)) vs.forEach((e) => { e.style.display = 'none'; });
+}
+
 /**
  * CONFIRA: uma pergunta por vez, no mesmo fichário. À esquerda, a pergunta e as alternativas, nas linhas da folha. À
- * direita, depois de responder, a resposta, o porquê e a parada de onde a pergunta vem. No fim, as partes a reler.
+ * direita, antes de responder, a figura fica livre para o aluno pensar com ela, sem mostrar nenhum valor; depois, a
+ * resposta e o porquê, a figura fazendo o movimento da pergunta e a parada de onde ela vem. No fim, o porquê de cada
+ * pergunta, as partes a reler e o "Guarde" das paradas de onde as perguntas vieram.
  * Sem contadores, sem placar e sem dica de teclado escrita (R8); as teclas A a D respondem e → e Enter seguem.
  */
 export function Confira() {
@@ -21,6 +36,24 @@ export function Confira() {
   const relerDe = (x: PerguntaConfira) => { Lv.defineReler(x.bloco); Lv.defineRota(null); Lv.ir('mapa'); };
   const refaz = () => { Lv.refaz(); setPos({ qi: 0, fim: false }); };
   const x = Q[qi], r = quiz[qi], resp = r != null;
+  const ap = apoioDe(licao.id).confira, mov = ap?.mov[qi], cenaParada = B[iB(x.bloco)].cena;
+
+  /* a figura: livre (parada em 0°) antes da resposta; depois, na cena da parada, com o movimento da pergunta */
+  const viva = useRef<FiguraViva>({ atual: null, chave: '' }), qiFig = useRef(qi);
+  if (qiFig.current !== qi || fim) { viva.current.atual?.para(); viva.current = { atual: null, chave: '' }; qiFig.current = qi; }
+  useEffect(() => () => { viva.current.atual?.para(); }, []);
+  const comFig = !fim && !!ap && !!mov;
+  const figura: InfoFigura | null = !comFig ? null : resp
+    ? { cena: cenaParada, folhaB: false, chave: qi + 'R', angEx: null, op: { angs: mov.map((g) => g[0]) }, mov }
+    : { cena: ap.cena, folhaB: false, chave: qi + 'P', angEx: 0, op: {}, mov: null };
+  const aoMedir = (raiz: HTMLElement) => { const [e, d] = todos('.folha', raiz); if (e) folga(e, { M }); if (d) { folga(d, { M, figura, viva: viva.current }); nivela(d); } };
+  const blocoFig = comFig && (
+    <div className="lv-fig-c lv-rel">
+      <L c="dica-fig"><span className="lv-t-peq">{resp ? 'Arraste o ponto P para testar.' : ap.dica}</span></L>
+      {resp && <button className="lv-mini-bt" type="button" data-livre="" onClick={() => viva.current.atual?.toca(mov)}>Tocar de novo</button>}
+      <div data-fig="" />
+    </div>
+  );
 
   const responde = (j: number): boolean => {
     if (fim || quiz[qi] != null || j < 0 || j >= Q[qi].alts.length) return false;
@@ -64,7 +97,21 @@ export function Confira() {
         <L><span className="lv-t-h2">{errada ? 'Releia as partes indicadas e refaça.' : 'Tudo certo.'}</span></L>
         <V1 />
         <p className="lv-l"><span className="lv-t-sub">A Folha de véspera junta o que guardar de cada parada em uma página.</span></p>
-        <div className="lv-enche" />
+        <V1 data-respiro="" />
+        {/* o que guardar das paradas de onde as perguntas vieram, como na Folha de véspera */}
+        <ol className="lv-vp-lista">
+          {B.map((b, i) => (Q.some((q) => q.bloco === b.id) ? (
+            <li key={b.id} className="lv-vp-item">
+              <L><span className="lv-t-ptn">{i + 1}</span></L>
+              <div>
+                <L c="sem-quebra"><button className="lv-vp-tit" type="button" onClick={() => Lv.ir('s' + (i + 1))} aria-label={`${textoPuro(b.titulo)}: abrir a parada ${i + 1}`}>{textoPuro(b.titulo)}</button></L>
+                <Html tag="p" c="lv-l" h={`<span class="lv-t-ant">${htmlLicao(b.guarde, { fortes: b.guarde_forte })}</span>`} />
+                <V1 c="folga" />
+              </div>
+            </li>
+          ) : null))}
+        </ol>
+        <div className="lv-enche" data-espalha="" />
         {/* com erro, o botão principal leva de volta à primeira parada errada; a Folha de véspera fica como segunda opção */}
         <footer className="lv-pe" ref={peRef}><div className="lv-acoes" data-livre="">
           {errada
@@ -82,12 +129,12 @@ export function Confira() {
             return (
               <li key={j} className="lv-cf-item">
                 <L>{marca(ok)}</L>
-                <div><LT tag="p" t={q.p} />{!ok && <L><button className="lv-lk" type="button" data-livre="" onClick={() => relerDe(q)}>Reler a parada {iB(q.bloco) + 1}: {textoPuro(B[iB(q.bloco)].titulo)}</button></L>}</div>
+                <div><LT tag="p" t={q.p} /><LT tag="p" t={q.porque} />{!ok && <L><button className="lv-lk" type="button" data-livre="" onClick={() => relerDe(q)}>Reler a parada {iB(q.bloco) + 1}: {textoPuro(B[iB(q.bloco)].titulo)}</button></L>}{j < Q.length - 1 && <V1 c="folga" />}</div>
               </li>
             );
           })}
         </ol>
-        <div className="lv-enche" />
+        <div className="lv-enche" data-espalha="" />
       </>
     );
   } else {
@@ -111,22 +158,24 @@ export function Confira() {
     );
     dir = (
       <>
-        {!resp ? <p className="lv-l"><span className="lv-t-sub">Responda ao lado. A resposta e o porquê aparecem aqui.</span></p> : (
+        {!resp ? <><p className="lv-l"><span className="lv-t-sub">Responda ao lado. A resposta e o porquê aparecem aqui.</span></p><V1 data-respiro="" />{blocoFig}</> : (
           <>
             <L><span className={k('t-h2', ok ? 'certo' : 'errado')}>{ok ? 'Certo.' : `Não é a ${LETRAS[r!]}. É a ${LETRAS[x.certa]}.`}</span></L>
-            <V1 />
+            <V1 c={M.baixa ? 'folga' : undefined} data-pri={2} />
             <LT tag="p" t={x.porque} />
             <V1 data-respiro="" />
+            {blocoFig}
+            {comFig && <V1 data-respiro="" />}
             <L><span className="lv-t-rot">Esta pergunta vem da parada {iB(x.bloco) + 1}</span></L>
             <L><button className="lv-lk lv-forte" type="button" data-livre="" onClick={() => relerDe(x)}>Reler: {textoPuro(origem.titulo)}</button></L>
           </>
         )}
         <div className="lv-enche" data-espalha="" />
-        <footer className="lv-pe" ref={peRef}><div className="lv-acoes" data-livre="">
-          {resp && <button className="lv-bt-ir" type="button" onClick={() => avanca(1)}>{qi < Q.length - 1 ? 'Próxima pergunta' : 'Ver o resultado'}<IcSeta /></button>}
-        </div></footer>
+        {resp && <footer className="lv-pe" ref={peRef}><div className="lv-acoes" data-livre="">
+          <button className="lv-bt-ir" type="button" onClick={() => avanca(1)}>{qi < Q.length - 1 ? 'Próxima pergunta' : 'Ver o resultado'}<IcSeta /></button>
+        </div></footer>}
       </>
     );
   }
-  return <Fichario M={M} area={Lv.area} rotuloAbas="Paradas do capítulo" abas={abas} troca={`confira|${qi}|${fim}`} esq={esq} dir={dir} />;
+  return <Fichario M={M} area={Lv.area} rotuloAbas="Paradas do capítulo" abas={abas} troca={`confira|${qi}|${fim}`} aoMedir={aoMedir} esq={esq} dir={dir} />;
 }

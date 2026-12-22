@@ -26,12 +26,22 @@ O livro de revisão de Matemática (`/m/mat/geral/<tópico>`) passa a ter o dese
 
 ## Etapas (um commit por etapa)
 
-a. Lógica e testes: parada lida, marca-texto, fichas da véspera, roteiro, lição nova.
-b. Estrutura e estilo: papel, argolas, cabeçalho, abas, fichas.
-c. Parada: passo a passo, seção inteira, exemplo, continuação, caixas de apoio.
-d. Mapa, tópico sem lição, Confira e Véspera.
-e. Figura do ciclo.
-f. Comparação final com o protótipo, tela por tela.
+**Parada em 22/12/2026, a pedido:** o dono pediu mudanças no Fichário, e a distribuição das folhas (tamanho do texto, espaço, o que fica grande e o que fica pequeno) vai mudar. O que é estrutura continua valendo; o que é medida será refeito com o desenho novo.
+
+| Etapa | Estado | O que falta ou o que muda |
+|---|---|---|
+| a. Lógica e testes: parada lida, marca-texto, fichas da véspera, roteiro | **Feita** | Continua valendo. O trecho marcado só muda de lugar se for comprido o bastante para ser reconhecido (9 letras no mesmo parágrafo, 20 em outro) e nunca é achado dentro de outra palavra. Sem lugar certo, a marca fica guardada e não aparece. |
+| b. Estrutura e estilo: papel, argolas, cabeçalho, abas, fichas | **Feita** | A estrutura vale. As medidas em `fichario.css` mudam com o desenho novo. |
+| c. Parada: passo a passo, seção inteira, exemplo, continuação, caixas de apoio | **Feita** | Igual ao protótipo das rodadas 5 e 6. A distribuição (`folga.ts`, `plano.tsx`) muda com o desenho novo. |
+| d. Mapa, tópico sem lição, Confira e Véspera | **Feita, com telas ainda não aprovadas** | O protótipo não tem o Confira nem os tópicos sem lição além de Frações e decimais. O que foi composto para eles está abaixo e precisa do Aprovo do dono. |
+| e. Figura do ciclo | **Feita** | Igual ao `ciclo.js` da rodada 6. Continua valendo. |
+| f. Comparação final com o protótipo | **Pela metade** | Feita no claro, nas três janelas, antes dos últimos ajustes do cabeçalho comprido e do respiro do "−". Não feita: a comparação no escuro e a conferência final das 266 telas, nos dois temas. Só vale refazer com o desenho novo. |
+
+### Composto na montagem, sem desenho no protótipo
+
+- **Confira, folha da direita.** Antes da resposta, a figura fica livre, sem mostrar nenhum valor. Depois dela, a figura faz o movimento da pergunta (`apoio.ts`, `confira`), embaixo da resposta e do porquê. No resultado, cada pergunta traz o porquê, e a folha da esquerda traz o "Guarde" das paradas de onde elas vieram.
+- **Tópicos sem lição (112).** O espaço que sobra se divide por igual entre os pontos. No fim do capítulo, se a folha ainda ficar vazia, entram os tópicos do capítulo seguinte.
+- **Contas dos pontos, à mão.** Foram corrigidos o índice da raiz, que aparecia como "√[n]a", o traço de cima (dízima, complementar, média) e a altura de "√", "θ", "≥" e "≤".
 
 ## Regras que valem em todas as etapas
 
