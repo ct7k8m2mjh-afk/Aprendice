@@ -40,6 +40,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F04.4 | 39 | 256 | 256 | 39 | 19 de 39 (1ª); 2ª: letras certas em todas, 17 de 20 só com a resolução; as 3 restantes tiveram 3ª correção | todas conferem |
 | F04.5 | 12 | 89 | 89 | 12 | 9 de 12 (1ª); 2ª: letras certas em todas, 2 de 3 só com a resolução; a restante teve 3ª correção | Pf6d08e44 (ITA 2022, B) depende de valores usuais que a prova não dá (c, distância Terra-Sol, sol em metade do dia); confere |
 | F05.1 | 30 | 207 | 205 | 30 | 12 de 30 (1ª); 2ª: letras certas em todas, 15 de 18 só com a resolução; 2 tiveram 3ª correção, e em Pd28be92f o dado que falta está na questão anterior da prova | Pea6efa87 (preliminar, confere); Pd28be92f com print sem a massa do gato; P710ce698 (Acafe 2025) lê o ECG como corrente |
+| F05.2 | 25 | 197 | 197 | 25 | 15 de 25 (1ª); 2ª: letras certas em todas, 6 de 10 só com a resolução; as 4 restantes tiveram 3ª correção | todas conferem; P43ae5aef, Pc0cd74da e Pf8042133 dependem da leitura do enunciado, dita nos passos |
 
 ## Para a coordenação
 
@@ -211,5 +212,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F05.2 (corretor), F05.3 e F05.4 (professor), F06.1 e F06.2 (professor e leigo); tela de F03.6 a F04.5 e checa.py de F04 depois
+## CONTINUAR DE: F05.3 e F05.4 (professor novo), F06.1 e F06.2 (professor novo), F06.3, F06.4 e F07.1 (professor e leigo); tela de F03.6 a F04.5 em andamento
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

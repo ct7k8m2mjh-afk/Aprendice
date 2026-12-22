@@ -987,38 +987,50 @@
    "passos": [
     {
      "faz": "Ache o raio da órbita",
-     "conta": "r = a/√3 → r² = a²/3",
-     "porque": "O centro do triângulo equilátero fica a 2/3 da altura (a·√3/2) de cada vértice: (2/3)·(a·√3/2) = a/√3.",
+     "conta": "r = (2/3) × (a × √3/2) → r = (a × √3)/3 → r = a/√3 → r² = a²/3",
+     "porque": "A estrela está no centro do triângulo, e o raio r vai do centro a um vértice. No triângulo equilátero de lado a, a altura é a × √3/2, e o centro fica a 2/3 dela, contando do vértice.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as forças para o centro",
-     "conta": "F = G·M·m/(a²/3) + √3·G·m²/a² → F = (3GMm + √3Gm²)/a²",
-     "porque": "A estrela puxa direto para o centro; os dois planetas puxam a 30° da linha do centro, e a soma dá √3 vezes a atração de um deles.",
+     "faz": "Calcule a força da estrela",
+     "conta": "F_estrela = (G × M × m)/r² → F_estrela = (3 × G × M × m)/a²",
+     "porque": "É a lei da gravitação, com o r² do passo anterior: dividir por a²/3 é multiplicar por 3/a². Essa força aponta para o centro.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a força dos outros dois planetas",
+     "conta": "F_planetas = 2 × ((G × m²)/a²) × cos 30° → F_planetas = 2 × ((G × m²)/a²) × (√3/2) → F_planetas = (√3 × G × m²)/a²",
+     "porque": "Cada um está à distância a e puxa a 30° da linha que vai ao centro (metade dos 60° do triângulo). O cosseno, cos 30° = √3/2, dá a parte da força que aponta para o centro; as partes de lado se anulam.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à força centrípeta",
-     "conta": "m·ω²·a/√3 = (3GMm + √3Gm²)/a² → ω² = √3·(3GM + √3Gm)/a³ → ω² = 3G(√3M + m)/a³",
-     "porque": "O m do planeta cancela dos dois lados e o √3 do raio passa multiplicando.",
+     "conta": "m × ω² × r = F_estrela + F_planetas → (m × ω² × a)/√3 = (3 × G × M × m)/a² + (√3 × G × m²)/a²",
+     "porque": "Para girar em círculo, um corpo precisa de força total para o centro (centrípeta) igual a m × ω² × r. ω é a velocidade angular, o ângulo girado por tempo. Aqui r = a/√3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe para o período e marque",
-     "conta": "T = 2π/ω → T = 2π·a^(3/2)/√(3G(√3M + m))",
-     "porque": "O período é o inverso da velocidade angular vezes 2π. É a expressão da alternativa C.",
+     "faz": "Isole ω²",
+     "conta": "ω² = (√3 × (3 × G × M + √3 × G × m))/a³ → ω² = (3 × G × (√3 × M + m))/a³",
+     "porque": "O m do planeta cancela, o √3 passa multiplicando e o a passa dividindo. Depois, com √3 × √3 = 3, o 3 × G fica em evidência.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para o período",
+     "conta": "T = 2π/ω → T = (2π × a^(3/2))/√(3G(√3M + m))",
+     "porque": "Período (T) é o tempo de uma volta, 2π radianos, com velocidade angular ω. Tirando a raiz de ω², o a³ vira a^(3/2) e sobe para o numerador. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — T = 2π·a^(3/2)/√(3G(√3M + m)).",
+   "resposta": "Alternativa C — T = (2π × a^(3/2))/√(3G(√3M + m)).",
    "checagem": "Caso extremo m → 0: sobra ω² = 3√3·GM/a³ = GM/r³ com r = a/√3, que é a 3ª lei de Kepler para um planeta só. Com M → 0 sobra ω² = 3Gm/a³, o resultado conhecido de três corpos iguais girando juntos.",
    "erradas": {
-    "A": "Não confere no caso m → 0: daria ω² = 3GM/a³, e Kepler com r = a/√3 exige ω² = 3√3·GM/a³.",
-    "B": "Não confere no caso m → 0: daria ω² = GM/a³, que é Kepler com raio a; o raio da órbita é a/√3, não o lado do triângulo.",
-    "D": "Não confere no caso m → 0: daria ω² = 3GM/a³ em vez de 3√3·GM/a³; com M → 0 daria Gm/a³, um terço do valor certo.",
-    "E": "Não confere no caso m → 0: daria ω² = 9GM/a³, bem maior que os 3√3·GM/a³ de Kepler com r = a/√3."
+    "A": "Não confere. Para a estrela, a A equivale a ω² = 3GM/a³, que sai de usar o lado a como raio na força centrípeta. Mas o 8m não vem daí: os dois planetas somam (√3 × G × m²)/a². O raio certo é a/√3.",
+    "B": "Sai de usar o lado a como raio e como distância até a estrela, juntando as três massas m à dela: ω² = G(M + 3m)/a³. O raio é a/√3, e os outros dois planetas somam (√3 × G × m²)/a².",
+    "D": "Sai de dois enganos: usar o lado a como raio na força centrípeta e cos 60° = 1/2 no lugar de cos 30°. Aí ω² = G(3M + m)/a³. O certo é r = a/√3 e cos 30° = √3/2.",
+    "E": "Sai de esquecer a raiz e usar r = a/3 na força da estrela, (9 × G × M × m)/a², e o lado a como raio na força centrípeta: ω² = G(9M + √3m)/a³. O raio é a/√3, com r² = a²/3."
    },
-   "armadilha": "Usar o lado a como raio da órbita ou esquecer a atração entre os planetas: o raio é a/√3 e a força para o centro tem as duas partes.",
+   "armadilha": "Usar o lado a como raio da órbita: a B e a D saem daí. O raio é a distância do centro ao vértice, a/√3.",
    "alerta": "",
    "essencial": {
     "pede": "O período da órbita comum dos três planetas.",
@@ -1035,23 +1047,31 @@
   "quadro": [
    {
     "linha": "r = a/√3",
-    "nota": "vértice ao centro"
+    "nota": "centro ao vértice"
    },
    {
-    "linha": "F = 3GMm/a² + √3Gm²/a²",
-    "nota": "estrela + dois planetas"
+    "linha": "F_estrela = (3 × G × M × m)/a²",
+    "nota": "r² = a²/3"
    },
    {
-    "linha": "m·ω²·a/√3 = F",
+    "linha": "F_planetas = (√3 × G × m²)/a²",
+    "nota": "cos 30° = √3/2"
+   },
+   {
+    "linha": "m × ω² × r = F_estrela + F_planetas",
     "nota": "força centrípeta"
    },
    {
-    "linha": "ω² = 3G(√3M + m)/a³",
-    "nota": "m cancela; √3 passa multiplicando"
+    "linha": "ω² = (3 × G × (√3 × M + m))/a³",
+    "nota": "√3 × √3 = 3"
    },
    {
-    "linha": "T = 2π·a^(3/2)/√(3G(√3M + m))",
-    "nota": "T = 2π/ω: alternativa C"
+    "linha": "T = 2π/ω",
+    "nota": "período"
+   },
+   {
+    "linha": "T = (2π × a^(3/2))/√(3G(√3M + m))",
+    "nota": "tira a raiz"
    }
   ],
   "visual": null,
@@ -1064,7 +1084,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f316181": {
   "n": "20",

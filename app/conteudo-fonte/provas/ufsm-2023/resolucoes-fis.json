@@ -130,7 +130,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "O peso é massa vezes a gravidade do lugar, e a gravidade na superfície de um planeta vale G × M ÷ R². A massa da astronauta não muda; o que muda é a gravidade. Se a massa do planeta muda e o raio não, a gravidade muda na mesma proporção da massa.",
+    "texto": "O peso é massa vezes a gravidade do lugar, e a gravidade na superfície de um planeta vale G × M/R². A massa da astronauta não muda; o que muda é a gravidade. Se a massa do planeta muda e o raio não, a gravidade muda na mesma proporção da massa.",
     "formulas": [
      "P = m × g",
      "g = G × M / R²"
@@ -165,39 +165,33 @@
    "pista": "Escreva a gravidade em função da massa e do raio do planeta e veja o que muda.",
    "passos": [
     {
-     "faz": "Escreva a gravidade da Terra",
-     "conta": "g_T = G × M / R²",
-     "porque": "A gravidade na superfície depende só da massa e do raio do planeta.",
+     "faz": "Escreva o peso na Terra",
+     "conta": "P = G × M × m/R²",
+     "porque": "O peso é a força com que o planeta atrai a astronauta, dada pela lei da gravitação de Newton. M e R são a massa e o raio da Terra, m é a massa da astronauta e G, uma constante.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque a massa do planeta",
+     "conta": "P' = G × 4M × m/R² → P' = 4 × (G × M × m/R²)",
+     "porque": "P' é o peso no exoplaneta. O enunciado dá massa 4 vezes maior e o mesmo raio; a massa m da astronauta não muda de um lugar para outro.",
      "tipo": "calcular"
     },
     {
-     "faz": "Troque a massa por 4M, mesmo R",
-     "conta": "g_exo = G × 4M / R² = 4 × (G × M / R²) = 4 g_T",
-     "porque": "O raio igual mantém o denominador; o fator 4 sai da massa e multiplica tudo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Calcule o novo peso",
-     "conta": "P_exo = m × 4 g_T = 4 × (m × g_T) = 4P",
-     "porque": "A massa da astronauta é a mesma; só a gravidade ficou quatro vezes maior.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "4P → alternativa E",
-     "porque": "É a alternativa E.",
+     "faz": "Compare com P",
+     "conta": "P' = 4 × P",
+     "porque": "O que está entre parênteses é o próprio P. O peso fica quatro vezes maior: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 4P.",
    "checagem": "Pela lei da gravitação: o peso é a força F = G × M × m / R². Com M quadruplicada e R igual, F fica 4 vezes maior; não há quadrado na massa, só na distância.",
    "erradas": {
-    "A": "Inverte a relação: o peso é diretamente proporcional à massa do planeta, então 4M dá 4P, não P/4.",
-    "B": "Não confere: P/2 exigiria a gravidade cair à metade, e a massa do planeta, que está no numerador de g, aumentou 4 vezes.",
-    "C": "Sai de confundir peso com massa: a massa m da astronauta não muda, mas o peso depende da gravidade do lugar.",
-    "D": "Não confere: 2P exigiria g dobrar, mas g é diretamente proporcional a M, sem raiz; com M × 4 e R igual, g fica × 4."
+    "A": "Quem marca A põe a massa do planeta embaixo, dividindo. Quem divide é o raio ao quadrado; a massa multiplica: planeta com mais massa atrai mais.",
+    "B": "Quem marca B junta dois enganos: tira a raiz do 4 e ainda divide. A massa do planeta entra na fórmula sem raiz e multiplicando: o peso é 4P.",
+    "C": "Quem marca C confunde peso com massa. A massa m da astronauta não muda, mas o peso é a força do planeta sobre ela, e esse planeta tem 4 vezes mais massa.",
+    "D": "Quem marca D tira a raiz do 4, como se a massa do planeta estivesse ao quadrado. Em P = G × M × m/R², só o raio está ao quadrado."
    },
-   "armadilha": "Levar para a massa do planeta o quadrado (ou a raiz) que pertence só ao raio.",
+   "armadilha": "Pensar que o peso não muda porque a astronauta é a mesma leva à alternativa C. A massa dela é a mesma; o peso depende também do planeta.",
    "alerta": "",
    "essencial": {
     "pede": "O peso da astronauta num planeta com 4 vezes a massa da Terra e o mesmo raio.",
@@ -213,16 +207,16 @@
   ],
   "quadro": [
    {
-    "linha": "g = G × M/R²",
-    "nota": "gravidade na superfície"
+    "linha": "P = G × M × m/R²",
+    "nota": "peso na Terra"
    },
    {
-    "linha": "g' = G × 4M/R² = 4g",
-    "nota": "massa × 4, raio igual"
+    "linha": "P' = G × 4M × m/R²",
+    "nota": "massa 4 vezes maior"
    },
    {
-    "linha": "P' = m × 4g = 4P",
-    "nota": "mesma massa da astronauta"
+    "linha": "P' = 4 × P",
+    "nota": "4P"
    }
   ],
   "visual": {
@@ -239,7 +233,10 @@
    ],
    "data": "2026-11-27",
    "lote": "fis-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P40699683": {
   "n": "34",

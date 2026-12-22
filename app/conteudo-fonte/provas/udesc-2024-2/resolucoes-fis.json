@@ -1092,25 +1092,31 @@
     {
      "faz": "Traduza as porcentagens",
      "conta": "M_V = 0,8 × M_T | R_V = 0,95 × R_T",
-     "porque": "'20% menor' é 100% − 20% = 80% da massa; diâmetro 5% menor dá raio também 5% menor.",
+     "porque": "V é Vênus e T, Terra. Massa 20% menor é 100% − 20% = 80%, ou 0,8. Diâmetro 5% menor dá raio também 5% menor: 95%, ou 0,95.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a razão das gravidades",
-     "conta": "g_V/g_T = (G·M_V/R_V²)/(G·M_T/R_T²) → g_V/g_T = 0,8/0,95²",
-     "porque": "G se cancela; a massa entra no numerador e o raio ao quadrado no denominador.",
+     "faz": "Escreva a gravidade na superfície",
+     "conta": "m × g = G × M × m/R² → g = G × M/R²",
+     "porque": "Na superfície, o peso de um corpo (m × g) é a força da gravitação. M é a massa do planeta, R, o raio, e G, uma constante. A massa m do corpo cancela.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Troque pelos dados de Vênus",
+     "conta": "g_V = G × 0,8 × M_T/(0,95 × R_T)² → g_V = (0,8/0,95²) × (G × M_T/R_T²) → g_V = (0,8/0,95²) × g_T",
+     "porque": "O 0,95 fica ao quadrado junto com o raio. O que sobra, G × M_T/R_T², é a gravidade da Terra, g_T.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a conta",
-     "conta": "g_V/g_T = 0,8/0,9025 → g_V/g_T ≈ 0,886",
-     "porque": "0,95² = 0,9025; o raio menor compensa em parte a massa menor.",
+     "conta": "g_V = (0,8/0,9025) × g_T → g_V ≈ 0,886 × g_T",
+     "porque": "0,95² = 0,9025. O raio menor compensa em parte a massa menor.",
      "tipo": "calcular"
     },
     {
-     "faz": "Multiplique pela gravidade da Terra",
-     "conta": "g_V ≈ 0,886 × 10 m/s² → g_V ≈ 8,9 m/s²",
-     "porque": "Com g_T = 10 m/s², a estimativa é 8,86 m/s², que arredonda para 8,9 m/s².",
+     "faz": "Use a gravidade da Terra",
+     "conta": "g_V ≈ 0,886 × 10 → g_V ≈ 8,9 m/s²",
+     "porque": "A prova não dá a gravidade da Terra: use o valor usual, g_T = 10 m/s². Sai 8,86, que arredonda para 8,9 m/s², a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1122,7 +1128,7 @@
     "D": "Sai de considerar só o raio: 10/0,95² ≈ 11,1 m/s². Faltou multiplicar pela massa, que é 20% menor.",
     "E": "Sai de ler o diâmetro como 5% maior: 10 × 0,8/1,05² ≈ 7,3 m/s². O enunciado diz que o diâmetro de Vênus é 5% menor."
    },
-   "armadilha": "O raio entra ao quadrado e no denominador: raio menor AUMENTA a gravidade na superfície, compensando parte da massa menor.",
+   "armadilha": "Descontar só a massa (10 × 0,8 = 8,0 m/s²) e marcar a B. O raio fica embaixo na fração e ao quadrado: raio menor aumenta a gravidade e compensa parte da massa menor.",
    "alerta": "O enunciado não informa a gravidade na Terra. Com o valor usual g_T = 10 m/s² sai 8,86 ≈ 8,9 m/s²; com 9,8 m/s² sairia cerca de 8,7 m/s², e a alternativa mais próxima continua sendo 8,9 m/s².",
    "essencial": {
     "pede": "A gravidade na superfície de Vênus, sabendo massa 20% menor e diâmetro 5% menor que os da Terra.",
@@ -1138,20 +1144,28 @@
   ],
   "quadro": [
    {
-    "linha": "M_V = 0,8 M_T; R_V = 0,95 R_T",
-    "nota": "traduzir as porcentagens"
+    "linha": "M_V = 0,8 × M_T",
+    "nota": "20% menor"
    },
    {
-    "linha": "g_V/g_T = 0,8/0,95²",
-    "nota": "G se cancela"
+    "linha": "R_V = 0,95 × R_T",
+    "nota": "5% menor"
    },
    {
-    "linha": "g_V/g_T = 0,8/0,9025 ≈ 0,886",
-    "nota": "calcular o quadrado"
+    "linha": "g = G × M/R²",
+    "nota": "gravidade na superfície"
    },
    {
-    "linha": "g_V ≈ 0,886 × 10 ≈ 8,9 m/s²",
-    "nota": "com g_T = 10 m/s²"
+    "linha": "g_V = (0,8/0,95²) × g_T",
+    "nota": "troca os dados"
+   },
+   {
+    "linha": "g_V ≈ 0,886 × g_T",
+    "nota": "0,95² = 0,9025"
+   },
+   {
+    "linha": "g_V ≈ 8,9 m/s²",
+    "nota": "g_T = 10 m/s²"
    }
   ],
   "visual": null,
@@ -1164,7 +1178,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe59e67a2": {
   "n": "56",
