@@ -1,0 +1,13 @@
+--- a/app/src/testes/conteudo.test.ts
++++ b/app/src/testes/conteudo.test.ts
+@@ -46,7 +46,9 @@
+       it('flashcards, frases e teoria preservados com os mesmos ids', () => {
+         // flashcards de uma palavra (dono, 16/12/2026): o texto vem refeito de conteudo-fonte/flash/<m>.json, mas os ids e a
+         // ordem são os do protótipo (princípio 7), também nos cartões com imagem
+-        expect(materia.flash.map((c: { id: string }) => c.id)).toEqual(orig.flash.map((c: { id: string }) => c.id));
++        // cartão que trocou de RESPOSTA tem id novo no mesmo lugar (22/12/2026): só as trocas de ids-trocados.json valem
++        const trocas = new Map((ler(join(RAIZ, '..', 'fabrica_saida', 'conteudo', 'flash-perguntas', 'ids-trocados.json')) as { antigo: string; novo: string }[]).map((t) => [t.antigo, t.novo]));
++        expect(materia.flash.map((c: { id: string }) => c.id)).toEqual(orig.flash.map((c: { id: string }) => trocas.get(c.id) ?? c.id));
+         expect(materia.flashImg.map((c: { id: string }) => c.id)).toEqual((orig.flash_img || []).map((c: { id: string }) => c.id));
+         expect(materia.essencial.completar.map((c: { id: string }) => c.id)).toEqual(orig.essencial.completar.map((c: { id: string }) => c.id));
+         expect(materia.modulos.length).toBe(Object.keys(orig.teoria).length);
