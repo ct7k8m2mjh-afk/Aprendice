@@ -587,7 +587,8 @@
 
   /* ================= MOLDE "RESPIRO" (22/12/2026): as telas do jeito novo (R11) ================= */
   const F_ = window.F, R_ = window.R;
-  const V = (n = 1) => '<div class="r-v"></div>'.repeat(n), G = () => '<div class="r-v gap"></div>';
+  /* no tópico, uma linha só entre uma conta e outra (dono, 22/12/2026: "Diminua uma linha de distanciia em os numeros") */
+  const V = (n = 1) => '<div class="r-v"></div>'.repeat(n), G = (c = '') => `<div class="r-v gap ${c}"></div>`;
   const K = (h, c = '') => l(s('r-k ' + c, texto(h))), A = (h, c = '') => `<p class="l r-a ${c}">${texto(h)}</p>`;
   const Mo = (h, c = '') => l(`<span class="mao r-m ${c}">${glifos(h.replace(/° /g, '°<i class="r-g"></i> ').replace(/−(?=<span class="fr)/g, '−<i class="r-g"></i>'))}</span>`, 'r-ml');
   // o nome e a conta na mesma linha, a conta sempre na mesma coluna
@@ -647,9 +648,9 @@
         + `<div class="enche"></div><footer class="pe"><div class="acoes" data-livre><button class="bt-2 r-op" data-parado>${IC.duvida}Errei uma questão: o que rever?</button></div></footer>` }; }
     const T = D.topico, X = window.LICAO_ICO;
     return { area: 'a1', abas: T.vizinhos.map((x, i) => ({ rot: i + 1, dica: x.titulo, atual: x.id === T.id, parado: x.id !== T.id })),
-      esq: T_('Frações e decimais', 'mm') + V()
-        + cx(V() + KM('Somar', `${F_('a', 'b')} + ${F_('c', 'd')} = ${F_('ad + bc', 'bd')}`, 'gg') + A('O denominador bd sempre serve. Com o MMC, a conta pode ficar menor.'), T.id) + G()
-        + KM('Multiplicar', `${F_('a', 'b')} · ${F_('c', 'd')} = ${F_('ac', 'bd')}`) + A('Numerador com numerador, denominador com denominador.') + G()
+      esq: T_('Frações e decimais', 'mm') + G('um')
+        + cx(V() + KM('Somar', `${F_('a', 'b')} + ${F_('c', 'd')} = ${F_('ad + bc', 'bd')}`, 'gg') + A('O denominador bd sempre serve. Com o MMC, ele pode ficar menor.'), T.id) + G('um')
+        + KM('Multiplicar', `${F_('a', 'b')} · ${F_('c', 'd')} = ${F_('ac', 'bd')}`) + A('Numerador com numerador, denominador com denominador.') + V()
         + KM('Dividir', `${F_('a', 'b')} ÷ ${F_('c', 'd')} = ${F_('a', 'b')} · ${F_('d', 'c')}`) + A('Repita a primeira e multiplique pelo inverso da segunda.') + '<div class="enche"></div>',
       dir: `<div class="figura" id="figSoma" style="height:${PA * 6}px"></div>`
         + cx(K('Cuidado: não some denominadores') + V() + Mo(`${F_(1, 2)} + ${F_(1, 3)} ≠ ${F_(2, 5)}`) + A(`O certo é ${F_(5, 6)}, as 10 de 12 partes da figura.`), null, 'err') + G()
@@ -693,7 +694,7 @@
     // mapa na janela baixa: a explicação de "Errei uma questão" só fica na linha se couber inteira; senão vira dica do botão
     const ex = $('.errei-l .el-ex', raiz); if (ex && ex.scrollWidth > ex.clientWidth + 1) { ex.classList.add('fora'); $('.errei-l button', raiz).title = ex.textContent.trim(); }
     // o que sobra vira espaço entre as ideias, sempre igual em todas elas
-    $$('.folha', raiz).forEach((f) => { const en = $('.enche', f), gs = $$('.gap', f); if (!en || !gs.length) return; for (let v2 = 0; v2 < 2; v2++) { if (en.getBoundingClientRect().height < 32 * (gs.length + .5)) return; gs.forEach((g) => { g.style.height = g.offsetHeight + 32 + 'px'; }); } });
+    $$('.folha', raiz).forEach((f) => { const en = $('.enche', f), gs = $$('.gap', f); if (!en || !gs.length) return; const mx = $('.gap.um', f) ? 1 : 2; for (let v2 = 0; v2 < mx; v2++) { if (en.getBoundingClientRect().height < 32 * (gs.length + .5)) return; gs.forEach((g) => { g.style.height = g.offsetHeight + 32 + 'px'; }); } });
     const fs2 = $('#figSoma'); if (fs2) fs2.innerHTML = barraSoma(fs2.clientWidth);
     // caminho do mapa: uma linha em zigue-zague por trás das bolas; o trecho já feito vai na cor da matéria
     const cam = $('#camSvg'); if (cam) { const nos = $$('.cam .no'), c = nos.map((no) => [parseFloat(no.style.getPropertyValue('--bx')) + 15, no.offsetTop + 17]); let d = '';

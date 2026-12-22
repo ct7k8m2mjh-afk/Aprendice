@@ -60,6 +60,8 @@
 
 **Revisão do molde (22/12/2026):** o revisor independente achou 5 diferenças altas, 11 médias e 11 baixas (`prototipo/m2c/REVISAO.md`), todas tratadas; pauta conferida em 1440×900, 1280×800 e 1366×657. A lente de fatos pediu três acertos, já feitos: "com o MMC, a conta **pode** ficar menor" (também em `docs/revisao/mat/geral.json` e `resumos.json`, onde a fórmula com bd chamava bd de MMC); "**No 1.º quadrante**, o raio é a hipotenusa"; e "≈" nos valores arredondados da figura (vale levar o "≈" para a figura do site).
 
+**O pedido do dono que faltava** ("Mandei no chat", em `rev-fichario-ajustado`): ele o tinha mandado por engano na conversa dos Flashcards, com o print do tópico "Frações e decimais"; aquela sessão repassou em 22/12/2026, a mando dele: "Diminua uma linha de distanciia em os numeros". Feito no tópico: entre uma conta e outra fica **uma linha pulada só**, sem crescer quando sobra espaço (antes eram 2 vazias de um número para o outro). Vale para todo tópico sem lição.
+
 **Estado:** molde de 5 telas em `prototipo/m2c/` (`index.html?t=licao|topico|mapa|abre|exemplo|licao8`), na página de aprovação como `rev-fichario-respiro`. Falta, depois do Aprovo:
 1. reescrever as 10 paradas nesse formato, com lente de fatos e teste de entendimento;
 2. acertar a janela baixa (1366×657), onde o tópico e o mapa ainda não cabem;
