@@ -4,7 +4,8 @@
  * e, quando há fração ou símbolo desenhado, com pedaço faltando. Os dados não mudam; muda o que aparece:
  * - o número some fora do simulado da prova inteira, como no print (dono, 07/12/2026);
  * - quebra no meio da frase vira espaço; palavra partida volta a ser uma só. Na dúvida (norte-americano, chamá-la) fica como na prova;
- * - texto que perdeu fração, potência, símbolo ou letra da figura não é oferecido (princípio 3): fica só o print, que está completo.
+ * - texto que perdeu fração, potência, símbolo ou letra da figura: `textoIncompleto` já reconhece, mas ninguém usa ainda. Tirar
+ *   o botão dessas questões muda a tela e espera a resposta do dono (proposta "ver-em-texto-certo", 22/12/2026).
  */
 const LETRA = 'a-zà-öø-ÿ';
 /** o hífen é da palavra, não da quebra: verbo + pronome e compostos comuns nas provas (medido nos 26 mil textos do banco) */
