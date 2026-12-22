@@ -60,7 +60,7 @@ Todos têm folha desde 22/12/2026: de uma a três páginas duplas cada um, com a
 ## A ordem de estudo
 Bia, aluna do teste, deu 4 para "sei por onde começar a ler" no livro (dentro da página, sabia): "Áreas básicas" era o último do capítulo, Pitágoras vinha depois de Triângulos, e havia capítulos de nome quase igual. O índice foi reordenado:
 - a sequência é a das áreas e casas do tabuleiro, e dentro de cada capítulo o básico vem antes do que depende dele (ângulos e Pitágoras antes de triângulos e áreas; equações antes de funções; função do 2.º grau antes das inequações dela; volumes básicos primeiro; as médias juntas);
-- os 30 capítulos continuam 30, com nomes que não se confundem: "Equações e sistemas" (era "Função do 1.º e do 2.º grau", que só tinha equações), "Análise combinatória", "Fatorial e binômio de Newton" e "Probabilidade" (eram três nomes misturados), "Polinômios", "Equações polinomiais" e "Números complexos", "Pirâmide regular e inscrições" (era "Corpos redondos");
+- os 30 capítulos continuam 30, com nomes que não se confundem: "Teoria dos conjuntos" (era "Teoria elementar dos conjuntos"), "Equações e sistemas" (era "Função do 1.º e do 2.º grau", que só tinha equações), "Análise combinatória", "Fatorial e binômio de Newton" e "Probabilidade" (eram três nomes misturados), "Polinômios", "Equações polinomiais" e "Números complexos", "Pirâmide regular e inscrições" (era "Corpos redondos");
 - os ids dos tópicos não mudam: o progresso do aluno continua valendo.
 
 ## A pesquisa que sustenta
@@ -88,7 +88,9 @@ Bia, aluna do teste, deu 4 para "sei por onde começar a ler" no livro (dentro d
 | Lara | logaritmos, polinômios, espacial | 36 | 25 | 8 | 8 |
 | Davi | ciclo, analítica, matrizes | 17 | 10 | 8 | 9 |
 
-- **O que travou virou correção:** palavras que a página usava sem explicar (denominador, abscissa, ordenada, origem, tangente, concêntricas), passos que faltavam (de onde vem o 60°, como achar onde a reta corta os eixos), exemplos que só mostravam o caso fácil e páginas novas onde faltava base ("A ordem das contas", "Montar a função", "Diagonal e altura por Pitágoras", "Soma e produto", "Achar um ângulo pelos senos"). **As notas são de antes das correções**; elas não foram medidas de novo. Aluno simulado não prova que todo aluno real vai entender.
+- **O que travou virou correção:** palavras que a página usava sem explicar (denominador, abscissa, ordenada, origem, tangente, concêntricas), passos que faltavam (de onde vem o 60°, como achar onde a reta corta os eixos), exemplos que só mostravam o caso fácil e páginas novas onde faltava base ("A ordem das contas", "Montar a função", "Diagonal e altura por Pitágoras", "Soma e produto", "Achar um ângulo pelos senos"). As notas da tabela são de antes das correções.
+- **Reteste (22/12/2026):** Tainá e Igor, alunos novos, refizeram só as 37 questões em que os cinco primeiros tinham travado por falha da página: **33 saíram só com as páginas** (Tainá 20 de 21, Igor 13 de 16), todas com a letra do gabarito. Notas: 8 e 8 para "entendi de primeira", 7 e 7 para "sei por onde começar" (o que falta é a ligação entre tópicos: a página usa coisa de outra e nem sempre diz qual). Três acertos provam menos, porque a página usa números parecidos com os da questão. Das quatro travas que sobraram, uma ganhou texto (quadrado inclinado), uma ganhou o 45° da diagonal, e duas dependem de página que vem depois no livro (esfera no cone) ou de um passo pouco comum (achar o outro fator).
+- Aluno simulado não prova que todo aluno real vai entender.
 - **Lente de fatos**, cinco conferentes, contas refeitas por programa: nenhuma conta errada; as frases falsas e as condições que faltavam foram corrigidas, e o que mudou bastante voltou para a lente.
 - **Medição:** `node app/scripts/confere_folhas.cjs todas` em 1440×900, 1280×800 e 1366×657, claro e escuro.
 
