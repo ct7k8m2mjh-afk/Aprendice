@@ -65,7 +65,7 @@ export function Parada({ s, marca }: { s: Spread; /** palavras da busca a destac
 
   useGanchos({
     avanca: (d) => { if (d > 0) segue(); else volta(); return true; }, enter: segue,
-    // M com um trecho selecionado passa o marca-texto; sem seleção, M é o mapa (a moldura cuida)
+    // M só passa o marca-texto: sem um trecho selecionado, não faz nada (ninguém perde a página por apertar M sem querer)
     tecla: (e) => { if (e.key !== 'm' && e.key !== 'M') return false; const x = selecao(); if (!x) return false; passaMarca(x.ps); Lv.mostraPop(null); return true; },
   }, Lv.ganchos);
 

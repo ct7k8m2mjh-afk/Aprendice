@@ -13,8 +13,8 @@ export const reduz = () => typeof matchMedia === 'function' && matchMedia('(pref
 
 /* ---------- desenhos pequenos (traço, sem preenchimento) ---------- */
 export const Seta = () => <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M3 3l6 7-6 7" /></svg>;
-export const SetaE = () => <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M9 3L3 10l6 7" /></svg>;
-export const IcoSep = () => <svg className="lv-sep" viewBox="0 0 8 14" aria-hidden="true"><path d="M2 2l4 5-4 5" /></svg>;
+export const SetaE = () => <svg viewBox="0 0 7 12" aria-hidden="true"><path d="M5.5 1.5L1.5 6l4 4.5" /></svg>;
+export const IcoSep = () => <svg className="lv-sep" viewBox="0 0 7 12" aria-hidden="true"><path d="M1.5 1.5l4 4.5-4 4.5" /></svg>;
 
 /** O que a folha aberta sabe fazer com o teclado (a moldura do livro chama). */
 export interface Ganchos {
@@ -51,6 +51,8 @@ export interface LivroCtx {
   /** texto para o leitor de tela (região viva) */
   fala: (t: string) => void;
   ferr: Ferr;
+  /** para onde a lição leva quando acaba: o próximo tópico do livro (ou o sumário) */
+  adiante: { rot: string; ir: () => void };
   /** endereço de outro tópico do livro (null se ele não existe) */
   rotaTopico: (id: string) => string | null;
   ganchos: MutableRefObject<Ganchos | null>;

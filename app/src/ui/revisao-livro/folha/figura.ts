@@ -101,15 +101,18 @@ const ciclo = (fig: FigViva, W: number, H: number, giro?: number): string => {
     if (f.dois) return o + [135, 225].map((g) => L(cx, cy, X(g), Y(g), 'f-r') + L(X(g), Y(g), X(g), cy, 'f-pj') + `<circle class="f-P" cx="${X(g)}" cy="${Y(g)}" r="8"/>` + t(X(g) - (g < 180 ? 15 : 26), Y(g) + (g < 180 ? -2 : 14), g + '°', 'm', 'end')).join('') + L(cx, cy, X(135), cy, 'f-cos') + eixoCos;
   }
   const baixo = s < -.02; // P embaixo do eixo: o nome do cosseno vai para cima dele
-  if (f.proj) { o += L(cx, cy, px, cy, 'f-cos') + L(px, cy, px, py, 'f-sen') + (Math.abs(c) * Rr > 40 ? cru((cx + px) / 2, baixo ? cy - 9 : cy + 28, f.semNome ? 'cos x' : 'cos θ', 'm cos') : '') + (Math.abs(s) * Rr > 34 ? t(px + 12, c > 0 ? (cy + py) / 2 + 6 : baixo ? cy + 62 : cy - 34, f.semNome ? 'sen x' : 'sen θ', 'm sen' + (c > 0 ? '' : ' semh'), 'start') : ''); }
+  if (f.proj) { o += L(cx, cy, px, cy, 'f-cos') + L(px, cy, px, py, 'f-sen') + (Math.abs(c) * Rr > 40 ? cru(baixo ? cx + Math.sign(c) * Math.max(Math.abs(px - cx) / 2, 88) : (cx + px) / 2, baixo ? cy - 9 : cy + 28, f.semNome ? 'cos x' : 'cos θ', 'm cos') : '');
+    // o nome do seno: do lado de fora da linha dele; embaixo e à esquerda, se não couber dentro do círculo, fica fora dele
+    const nomeSen = f.semNome ? 'sen x' : 'sen θ', ym = (cy + py) / 2, borda = cx - Math.sqrt(Math.max(0, Rr * Rr - (ym - cy) ** 2));
+    if (Math.abs(s) * Rr > 46) o += c > 0 ? t(px + 12, ym + 6, nomeSen, 'm sen', 'start') : baixo ? t(px - 12 - 66 > borda ? px - 12 : borda - 12, ym + 6, nomeSen, 'm sen', 'end') : t(px + 12, cy - 34, nomeSen, 'm sen semh', 'start'); }
   if (f.rad1 || f.grosso) o += arc(0, ang, Rr, 'f-arco f-g', false) + arc(0, ang, 42) + L(cx, cy, cx + Rr, cy, 'f-r'); else if (f.arco) o += arc(0, ang, 48); else if (f.tri && !f.semNome) o += arc(0, ang, 40);
   if (f.rad1) o += cru(cx + Rr / 2, cy + 28, 'raio', 'm') + t(X(28, Rr + 14), Y(28, Rr + 14) + 6, 'arco = raio', 'm p', 'start');
-  if (f.rotArco) { const m = Math.min(60, ang / 2); o += t(X(m, Rr + 18), Y(m, Rr + 18), f.rotArco, 'm p', 'start') + cru(cx + Rr / 2, cy + 28, f.rotRaio || '', 'm'); }
+  if (f.rotArco) { const m = Math.min(60, ang / 2); o += (ang >= 30 ? t(X(m, Rr + 18), Y(m, Rr + 18), f.rotArco, 'm p', 'start') : '') + cru(cx + Rr / 2, cy + 28, f.rotRaio || '', 'm'); }
   o += L(cx, cy, px, py, 'f-r');
-  if (f.um) o += t((cx + px) / 2 + (c > 0 ? -18 : 16), (cy + py) / 2 - 2, '1', 'm');
-  if (f.rotAng && !f.voltas) { const am = ang / 2, rr = f.rad1 ? 58 : f.grosso || f.tri ? 60 : 62; if (ang > 24) o += cru(X(am, rr) + (f.arco && !f.rad1 && !f.grosso ? 14 : 0), f.rad1 || (f.tri && ang <= 90) ? cy - 9 : Y(am, rr) + 5, /°$/.test(f.rotAng) ? Math.round(ang) + '°' : f.rotAng, 'm' + (f.tri ? ' semh' : ''), f.rad1 ? 'start' : 'middle'); }
+  if (f.um) o += t((cx + px) / 2 + (c > 0 ? -18 : 16), (cy + py) / 2 - (Math.abs(s) < .2 && !baixo ? 26 : 2), '1', 'm');
+  if (f.rotAng && !f.voltas) { const am = ang / 2, rr = f.rad1 ? 58 : f.grosso || f.tri ? 60 : 62; if (ang > 24) o += cru(X(am, rr) + (f.arco && !f.rad1 && !f.grosso ? 14 * (Math.cos(rad(am)) < -.02 ? -1 : 1) : 0), f.rad1 || (f.tri && ang <= 62) ? cy - 9 : Y(am, rr) + 5, /°$/.test(f.rotAng) ? Math.round(ang) + '°' : f.rotAng, 'm' + (f.tri ? ' semh' : ''), f.rad1 ? 'start' : 'middle'); }
   if (f.voltas) o += t(px + 15, py + 12, '30° e 390°', 'm p', 'start');
-  return o + `<circle class="f-A" cx="${cx + Rr}" cy="${cy}" r="6"/><circle class="f-P" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8"/>` + (f.esp ? t(px - 15, py - 2, 'P: ' + ang + '°', 'm', 'end') : f.voltas ? t(px + 15, py - 18, 'P', 'm', 'start') : t(px + (c >= 0 ? 14 : -14), py - 10, 'P', 'm', c >= 0 ? 'start' : 'end'));
+  return o + `<circle class="f-A" cx="${cx + Rr}" cy="${cy}" r="6"/><circle class="f-P" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="8"/>` + (f.esp ? t(px - 15, py - 2, 'P: ' + ang + '°', 'm', 'end') : f.voltas ? t(px + 15, py - 18, 'P', 'm', 'start') : t(px + (c >= 0 ? 14 : -14), s < -.3 ? py + 22 : py - 10, 'P', 'm', c >= 0 ? 'start' : 'end'));
 };
 
 /** O desenho de uma figura para uma largura e uma altura (múltiplo de 30). `giro`: o ângulo onde o aluno deixou o ponto P. */

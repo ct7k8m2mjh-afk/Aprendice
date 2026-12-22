@@ -80,7 +80,7 @@
 .lv .lv-trilha .lv-sep{flex:none;width:7px;height:12px;fill:none;stroke:var(--fraco);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lv .lv-trilha .lv-fim{color:var(--tinta);font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .lv .lv-busca{position:relative;display:flex;align-items:center}
-.lv .lv-busca>svg{position:absolute;left:13px;width:17px;height:17px;fill:none;stroke:var(--lapis);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.lv .lv-busca>svg{position:absolute;left:13px;width:17px;height:17px;fill:none;stroke:var(--lapis);stroke-width:2.1;stroke-linecap:round;pointer-events:none}
 .lv .lv-busca input{width:100%;height:40px;padding:0 42px 0 40px;border:1px solid var(--borda2);border-radius:10px;background:var(--folha);color:var(--tinta);font:500 15px var(--fonte)}
 .lv .lv-busca input::placeholder{color:var(--fraco)}
 .lv .lv-busca input:focus{border-color:var(--lv-p);outline:2px solid var(--tinta);outline-offset:2px}
@@ -155,16 +155,18 @@
 /* ================= "Errei uma questão" e aviso ================= */
 .lv .lv-modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:color-mix(in srgb,var(--tinta) 38%,transparent);animation:lv-some .2s}
 [data-theme='dark'] .lv .lv-modal{background:rgba(0,0,0,.6)}
-.lv .lv-cx-duvida{width:min(92vw,720px);max-height:92vh;overflow-y:auto;background:var(--folha);border-radius:18px;padding:30px 34px 20px;box-shadow:0 30px 70px -30px var(--lv-sombra);animation:lv-entra .3s}
+.lv .lv-cx-duvida{width:min(92vw,720px);max-height:92vh;overflow-y:auto;background:var(--folha);border-radius:18px;padding:30px 34px 20px;border:1.5px solid var(--lv-caixa);animation:lv-entra .3s}
 .lv .lv-cx-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:16px}
-.lv .lv-cx-duvida h2{font-size:38px;font-weight:800;letter-spacing:-.035em}
+.lv .lv-cx-duvida h2{font-size:36px;font-weight:800;letter-spacing:-.035em}
 .lv .lv-cx-cab p{margin-top:8px;font-size:17px;color:var(--lapis)}
 .lv .lv-cx-duvida ol{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--tinta)}
 .lv .lv-cx-duvida li{border-bottom:1px solid var(--linha)}
 .lv .lv-cx-duvida li:last-child{border-bottom:0}
-.lv .lv-dv{display:grid;grid-template-columns:52px 1fr 20px;align-items:center;width:100%;min-height:50px;padding:7px 6px 7px 0;border:0;background:none;text-align:left;font:500 18px/1.3 var(--fonte);color:var(--tinta);border-radius:9px}
-.lv .lv-dv .lv-n{font:800 25px/1 var(--titulo);letter-spacing:-.03em;color:var(--lv-p);font-variant-numeric:tabular-nums;padding-left:8px}
+.lv .lv-dv{display:grid;grid-template-columns:44px 1fr 20px;align-items:center;width:100%;min-height:50px;padding:7px 6px 7px 0;border:0;background:none;text-align:left;font:500 18px/1.3 var(--fonte);color:var(--tinta);border-radius:9px}
+.lv .lv-dv .lv-n{font:700 15px/24px var(--titulo);width:24px;height:24px;margin-left:6px;border-radius:12px;text-align:center;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha));color:var(--lv-p)}
 .lv .lv-dv svg{width:8px;height:14px;fill:none;stroke:var(--fraco);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+/* janela baixa (1366×657): as onze perguntas aparecem inteiras, sem rolar */
+@media (max-height:760px){.lv .lv-cx-duvida{max-height:96vh;padding:20px 30px 12px}.lv .lv-cx-duvida h2{font-size:30px}.lv .lv-cx-cab{margin-bottom:10px}.lv .lv-cx-cab p{margin-top:4px}.lv .lv-dv{min-height:42px;padding-block:4px}}
 .lv .lv-dv:hover,.lv .lv-dv:focus-visible{background:var(--lv-toque)}
 .lv .lv-dv:focus-visible{outline-offset:-2px}
 .lv .lv-dv:hover svg,.lv .lv-dv:focus-visible svg{opacity:1}

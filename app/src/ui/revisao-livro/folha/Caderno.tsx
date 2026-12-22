@@ -123,10 +123,10 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     const s = svg.current; if (!s || !t) return;
     const r = s.getBoundingClientRect(), { cx, cy } = medidasDoCiclo(f as FigViva, t.W, t.H), z = t.W / r.width;
     let g = Math.atan2(cy - (e.clientY - r.top) * z, (e.clientX - r.left) * z - cx) * 180 / Math.PI;
-    g = Math.round((g + 360) % 360);
+    g = Math.round(g + 360) % 360;
     // perto de um ângulo conhecido, P encosta nele
-    const nota = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330].find((n) => Math.abs(n - g) <= 2);
-    setAng(nota ?? g);
+    const nota = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 360].find((n) => Math.abs(n - g) <= 2);
+    setAng((nota ?? g) % 360);
   };
   const P = gira && t ? (() => { const { cx, cy, Rr } = medidasDoCiclo(f as FigViva, t.W, t.H), a = ang * Math.PI / 180; return { x: cx + Rr * Math.cos(a), y: cy - Rr * Math.sin(a) }; })() : null;
   return (

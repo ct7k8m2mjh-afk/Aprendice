@@ -14,6 +14,13 @@ export function nomeCurto(t: string, atual: string): string {
   return n.length <= CABE && n !== atual ? n : '';
 }
 
+/** O botão que leva ao próximo tópico (no último do livro, ao sumário). */
+export function rotuloProximo(prox: string | undefined, atual: string): string {
+  if (!prox) return 'Voltar ao sumário';
+  const n = nomeCurto(prox, atual);
+  return n ? `Próximo: ${n}` : 'Próximo tópico';
+}
+
 /**
  * TÓPICO SEM LIÇÃO: uma página dupla (ou duas, quando o assunto é grande) com as mesmas partes da parada. O tópico fica lido
  * quando o aluno segue adiante; as abas da direita são os tópicos do capítulo.
@@ -25,12 +32,11 @@ export function Topico({ t, folhas, i, cap, area, proximo, ferr, ganchos, ir, ir
 }) {
   const M = useMesa(), f = folhas.folhas[i], chave = chaveFicha(t.id), ultima = i >= folhas.folhas.length - 1;
   const depois = ultima ? '' : textoFolha(folhas.folhas[i + 1].titulo);
-  const nome = proximo && nomeCurto(proximo.titulo, t.titulo);
   const segue = () => { if (!ultima) { irFolha(i + 1); return; } aoLer(); ir(proximo?.id || null); };
   const pos = cap.indexOf(t);
   const volta = () => { if (i > 0) irFolha(i - 1); else if (pos > 0) ir(cap[pos - 1].id); };
   useGanchos({ avanca: (d) => { if (d > 0) segue(); else volta(); return true; }, enter: segue }, ganchos);
-  const { esq, dir } = aula({ f, M, toks: marca, pe: <PeAula rotulo={!ultima ? (depois.length <= CABE ? `Continuar: ${depois}` : 'Continuar') : !proximo ? 'Voltar ao sumário' : nome ? `Próximo: ${nome}` : 'Próximo tópico'} ir={segue} naVespera={ferr.vesp.has(chave)} levar={() => ferr.levar(chave)} /> });
+  const { esq, dir } = aula({ f, M, toks: marca, pe: <PeAula rotulo={!ultima ? (depois.length <= CABE ? `Continuar: ${depois}` : 'Continuar') : rotuloProximo(proximo?.titulo, t.titulo)} ir={segue} naVespera={ferr.vesp.has(chave)} levar={() => ferr.levar(chave)} /> });
   // capítulo de um tópico só: uma aba "1" sozinha não leva a lugar nenhum
   const abas: Aba[] = cap.length < 2 ? [] : cap.map((x, j) => ({ rot: String(j + 1), dica: x.titulo, atual: x.id === t.id, ir: () => ir(x.id) }));
   return <Caderno M={M} area={area} rotuloAbas="Tópicos do capítulo" abas={abas} troca={`${t.id}|${i}`} esq={esq} dir={dir} />;

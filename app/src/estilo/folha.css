@@ -253,14 +253,16 @@
 .lv .fo-mz-b::after{border-radius:0 60% 60% 0 / 0 50% 50% 0;width:.3em}
 .lv .fo-mesa .mao-g{height:1em;margin:-.22em 0 -.14em;vertical-align:-.02em}
 /* o marca-texto do aluno e as palavras da busca */
-.lv .fo-mesa mark{color:inherit;background:var(--lv-marca);border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* a marca não muda a letra: a linha continua do mesmo tamanho; dentro dela, as palavras coloridas ficam em tinta para se ler bem */
+.lv .fo-mesa mark{color:inherit;font-weight:inherit;padding:0;background:var(--lv-marca);border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lv .fo-mesa mark.lv-mt{cursor:pointer}
 .lv .fo-mesa .lv-mt:not(mark){background:var(--lv-marca);border-radius:3px;cursor:pointer}
 /* o ponto P que o aluno arrasta */
 .lv .fo-figura svg.fo-gira{cursor:grab;touch-action:none}
 .lv .fo-figura svg.fo-gira:active{cursor:grabbing}
 .lv .fo-figura .f-alvo{fill:transparent}
-.lv .fo-figura .f-alvo:focus-visible{outline:0;stroke:var(--tinta);stroke-width:2}
+.lv .fo-figura .f-alvo:focus{outline:0}
+.lv .fo-figura .f-alvo:focus-visible{outline:0;stroke:var(--tinta);stroke-width:2;r:12px}
 .lv .fo-bt-2 svg{width:12px;height:12px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* a folha nova encaixa com um movimento curto */
 @keyframes fo-entra{from{opacity:.25;transform:translateX(9px)}to{opacity:1;transform:none}}
@@ -269,7 +271,7 @@
 
 /* ---------- Confira: cada pergunta no desenho do exemplo; as alternativas em duas colunas; embaixo, o lugar do porquê ---------- */
 .lv .fo-perg+.fo-perg{margin-top:30px}
-.lv .fo-esq .fo-perg:first-of-type{margin-top:-5px}
+.lv .fo-dir .fo-perg:first-child{margin-top:60px}
 .lv .fo-alts{overflow:hidden}
 .lv .fo-grade{display:grid;grid-template-columns:1fr 1fr;margin:0 -14px}
 .lv .fo-grade>button{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:center;height:60px;padding:0 14px;border:0;background:none;text-align:left;box-shadow:inset 0 1px 0 var(--linha)}
@@ -283,7 +285,8 @@
 .lv .fo-grade>.fo-e-errada{background:color-mix(in srgb,var(--errado) 10%,var(--folha))}
 .lv .fo-grade>.fo-e-errada>i{background:var(--errado);color:var(--folha)}
 .lv .fo-grade>.fo-e-outra .fo-conta{color:var(--lapis)}
-.lv .fo-folha p.fo-pq{min-height:90px}
+/* o porquê já ocupa o lugar dele antes da resposta: nada muda de posição ao responder */
+.lv .fo-pq.fo-espera{visibility:hidden}
 .lv .fo-pq .fo-c-certo{color:var(--certo)}
 .lv .fo-pq .fo-c-errado{color:var(--errado)}
 .lv button.fo-lk{border:0;background:none;padding:0;font-weight:600;white-space:nowrap}
@@ -293,9 +296,12 @@
 .lv .fo-vesp a{display:grid;grid-template-columns:34px 1fr;align-items:center;height:30px;text-decoration:none;font-size:18px;color:var(--lapis)}
 .lv .fo-vesp a:hover span{text-decoration:underline;text-underline-offset:4px}
 .lv .fo-vesp a>i{font:700 14px/22px var(--titulo);width:22px;height:22px;border-radius:11px;text-align:center;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha));color:var(--lv-p)}
+.lv .fo-vesp li{display:flow-root}
+.lv .fo-vesp+.fo-pe{padding-top:0}
 .lv .fo-vesp li>:not(a){margin-left:34px}
 .lv .fo-vt{font:700 21px/30px var(--titulo);letter-spacing:-.016em;color:var(--tinta)}
-.lv .fo-vc{display:flex;align-items:baseline;gap:16px;height:30px}
+.lv .fo-vc{display:flex;align-items:baseline;gap:16px;height:30px;position:relative;top:-3px}
+.lv .fo-vc.fo-alta{height:60px;align-items:center}
 .lv .fo-vl{font-size:18px;color:var(--lapis)}
 .lv .fo-vesp .fo-conta{font-size:31px;font-weight:700}
 .lv .fo-vesp.fo-solto li+li{margin-top:30px}
@@ -304,6 +310,7 @@
 .lv .fo-vm{font-size:18px;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* a lista da véspera, no topo */
 .lv .fo-mini{position:static;font-size:16px;line-height:24px;grid-column:1;min-width:0;overflow:hidden}
+.lv .fo-mini .fo-vc,.lv .fo-mini .fo-vc.fo-alta{height:auto;top:0;flex-wrap:wrap;gap:0 12px}
 .lv .fo-mini .fo-conta{font-size:23px;line-height:30px}
 .lv .fo-mini .fo-vt{font-size:16.5px;line-height:23px}
 .lv .fo-mini .fo-tab{margin:4px 0 0;overflow:hidden}

@@ -16,7 +16,7 @@ import { Confira } from '../ui/revisao-livro/Confira';
 import { IcoSep, k, Livro, reduz, Seta, SetaE, useCobreCasca, type Ferr, type Ganchos, type LivroCtx, type PopMarca } from '../ui/revisao-livro/comum';
 import { Mapa } from '../ui/revisao-livro/Mapa';
 import { Parada } from '../ui/revisao-livro/Parada';
-import { Topico, TopicoFalhou } from '../ui/revisao-livro/Topico';
+import { rotuloProximo, Topico, TopicoFalhou } from '../ui/revisao-livro/Topico';
 import { RegraCurta, Vespera } from '../ui/revisao-livro/Vespera';
 import { RevisaoGeralTela } from './RevisaoGeral';
 import { MateriaInteiraTela } from './MateriaInteira';
@@ -176,7 +176,7 @@ export function RevisaoLivroTela() {
   /* ---------- progresso do capítulo ---------- */
   const ctx: LivroCtx | null = useMemo(() => {
     if (!licao || !idAberto || !info) return null;
-    const id = idAberto;
+    const id = idAberto, prox = topicos[ids.indexOf(id) + 1];
     return {
       m, area: areaDe(licao.capitulo), licao, spreads: spreadsDaLicao(licao), vista, ir: (s) => ir(s), rotaParada: (i) => rl(id, { p: 's' + (i + 1) }), abreDuvida,
       marcaLida: (bloco) => atualizaMateria(m, (x) => { const novo = marcaLida(x.livro, id, bloco); return novo === x.livro ? x : { ...x, livro: novo }; }),
@@ -186,9 +186,9 @@ export function RevisaoLivroTela() {
       // a marca mostrada pode ter vindo de outro parágrafo (o texto da lição mudou): apaga a que está salva
       apagaMarca: (bloco, pi, n) => { const o = vista.origem[chaveMarca(bloco, pi)]?.[n]; if (o) atualizaMateria(m, (x) => ({ ...x, livro: apagaMarca(x.livro, id, bloco, o.pi, o.n) })); },
       mostraPop: setPop, fala: setVoz, ganchos, ferr,
-      rotaTopico: (t) => (porId.has(t) ? rl(t) : null),
+      rotaTopico: (t) => (porId.has(t) ? rl(t) : null), adiante: { rot: rotuloProximo(prox?.titulo, porId.get(id)!.titulo), ir: () => nav(prox ? rl(prox.id) : rs) },
     };
-  }, [m, info, licao, idAberto, vista, ir, abreDuvida, ferr, areaDe, porId, rl]);
+  }, [m, info, licao, idAberto, vista, ir, abreDuvida, ferr, areaDe, porId, rl, rs, nav, topicos, ids]);
   useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(null), aviso.botao ? 6500 : 2600); return () => clearTimeout(t); }, [aviso]);
 
   /* ---------- busca ---------- */
@@ -240,7 +240,6 @@ export function RevisaoLivroTela() {
     else if (e.key === 'PageUp') { e.preventDefault(); passoPag(-1); }
     else if (e.key === 'Enter' && !emBotao && ganchos.current?.enter) { e.preventDefault(); ganchos.current.enter(); }
     else if (ganchos.current?.tecla?.(e)) e.preventDefault();
-    else if ((e.key === 'm' || e.key === 'M') && spreads.length) ir('mapa'); // M: com trecho selecionado, a parada passa o marca-texto (acima); sem seleção, é sempre o mapa
   };
   useEffect(() => {
     const f = (e: KeyboardEvent) => teclas.current(e);
@@ -342,21 +341,21 @@ export function RevisaoLivroTela() {
             : <Link className="lv-bt" to={rs}>Sumário do livro</Link>}
           {!noSumario && (
             <button type="button" className="lv-bt lv-bt-vesp" ref={btVespRef} aria-expanded={vespAberta} aria-controls="lv-vesp-pop"
-              aria-label={`Folha de véspera: ${fichas.length} ${fichas.length === 1 ? 'regra' : 'regras'}`} onClick={() => setVespAberta((a) => !a)}>
+              aria-label={`Véspera: ${fichas.length} ${fichas.length === 1 ? 'regra que você levou' : 'regras que você levou'}`} onClick={() => setVespAberta((a) => !a)}>
               Véspera <b className={k(!fichas.length && 'zero')}>{fichas.length}</b>
             </button>
           )}
           <button type="button" className="lv-bt lv-bt-tema" aria-label="Trocar entre tema de dia e de noite" onClick={() => defineTema(escuro ? 'claro' : 'escuro')}>{escuro ? 'Dia' : 'Noite'}</button>
           {vespAberta && (
             <div className="lv-vesp-pop" id="lv-vesp-pop">
-              <h3>Folha de véspera</h3>
-              <p>As regras que você escolheu para a última leitura antes da prova.</p>
+              <h3>Regras que você levou</h3>
+              <p>Para a última leitura antes da prova.</p>
               {fichas.length ? (
                 <ul>{fichas.map((ch) => { const f = fichaInfo(ch); return f && (
                   <li key={ch}><small><Link to={f.para}>{f.rot}</Link></small><div className="fo-mesa fo-mini">{f.regras.map((r, j) => <RegraCurta r={r} key={j} />)}</div>
                     <button type="button" onClick={() => atualizaMateria(m, (x) => ({ ...x, livro: levaVespera(x.livro, ch, false) }))}>Tirar</button></li>
                 ); })}</ul>
-              ) : <div className="lv-vazio">Nada aqui ainda. Use "Levar para a véspera" no pé de uma página.</div>}
+              ) : <div className="lv-vazio">Nada aqui ainda. Use “Levar para a véspera” no pé de uma página.</div>}
             </div>
           )}
         </div>
@@ -441,7 +440,7 @@ export function RevisaoLivroTela() {
           }}>
           <div className="lv-cx-duvida" role="dialog" aria-modal="true" aria-labelledby="lv-duv-tit" ref={modalRef}>
             <div className="lv-cx-cab">
-              <div><h2 id="lv-duv-tit">Qual é a sua dúvida?</h2><p>Escolha a pergunta mais parecida. O livro abre na parada que responde.</p></div>
+              <div><h2 id="lv-duv-tit">O que rever?</h2><p>Escolha a pergunta mais parecida com a sua dúvida. O livro abre na parada que responde.</p></div>
               <button type="button" className="lv-bt" onClick={fechaDuvida}>Fechar</button>
             </div>
             <ol>{licao.blocos.map((b, i) => <li key={b.id}><button className="lv-dv" type="button" onClick={() => escolheDuvida(i)}><span className="lv-n">{i + 1}</span><span>{b.pergunta}</span><Seta /></button></li>)}</ol>

@@ -7,7 +7,7 @@ const LETRAS = 'ABCD';
 /**
  * CONFIRA: as perguntas da lição numa página dupla só, no mesmo desenho do exemplo. A resposta e o porquê aparecem embaixo de
  * cada pergunta, no lugar já reservado para eles (nada muda de posição), com a parada a reler. A a D respondem a primeira
- * pergunta aberta; ← volta à última parada; com tudo respondido, → e Enter abrem a Folha de véspera.
+ * pergunta aberta; ← volta à última parada; → abre a Folha de véspera (Enter também, com tudo respondido).
  */
 export function Confira() {
   const Lv = useLivro(), M = useMesa(), { licao, vista: { quiz } } = Lv, Q = licao.confira, B = licao.blocos;
@@ -20,7 +20,7 @@ export function Confira() {
     return true;
   };
   useGanchos({
-    avanca: (d) => { if (d < 0) Lv.ir('s' + B.length); else if (feito) Lv.ir('vespera'); return true; }, enter: () => { if (feito) Lv.ir('vespera'); },
+    avanca: (d) => { if (d < 0) Lv.ir('s' + B.length); else Lv.ir('vespera'); return true; }, enter: () => { if (feito) Lv.ir('vespera'); },
     tecla: (e) => { const j = 'abcd'.indexOf(e.key.toLowerCase()); return e.key.length === 1 && j >= 0 && !feito ? responde(vez, j) : false; },
   }, Lv.ganchos);
   const pergunta = (i: number) => {
@@ -37,9 +37,10 @@ export function Confira() {
             ))}
           </div>
         </div>
-        <p className="fo-pq">{resp && <>
-          <b className={kf(ok ? 'c-certo' : 'c-errado')}>{ok ? 'Certo.' : `Não é a ${LETRAS[r!]}. É a ${LETRAS[x.certa]}.`}</b> <T t={x.porque} />{!ok && <> <button className="fo-lk" type="button" onClick={() => Lv.ir('s' + (ip + 1))}>Reler a parada {ip + 1}</button></>}
-        </>}</p>
+        {/* antes da resposta, o mesmo texto guarda o lugar, sem aparecer nem ser lido */}
+        <p className={kf('pq', !resp && 'espera')} aria-hidden={!resp || undefined}>
+          <b className={kf(ok ? 'c-certo' : 'c-errado')}>{ok ? 'Certo.' : `Não é a ${LETRAS[r ?? 0]}. É a ${LETRAS[x.certa]}.`}</b> <T t={x.porque} />{!ok && <> <button className="fo-lk" type="button" disabled={!resp} onClick={() => Lv.ir('s' + (ip + 1))}>Reler a parada {ip + 1}</button></>}
+        </p>
       </section>
     );
   };
@@ -47,12 +48,10 @@ export function Confira() {
   const dir = (
     <>
       {Q.slice(meio).map((_, i) => pergunta(meio + i))}
-      {feito && (
-        <div className="fo-pe">
-          <button className="fo-bt-ir" type="button" onClick={() => Lv.ir('vespera')}>Folha de véspera<IcSeta /></button>
-          <button className="fo-bt-2" type="button" onClick={Lv.refaz}>Refazer as perguntas</button>
-        </div>
-      )}
+      <div className="fo-pe">
+        <button className="fo-bt-ir" type="button" onClick={() => Lv.ir('vespera')}>Folha de véspera<IcSeta /></button>
+        {feito && <button className="fo-bt-2" type="button" onClick={Lv.refaz}>Refazer as perguntas</button>}
+      </div>
     </>
   );
   return <Caderno M={M} area={Lv.area} rotuloAbas="Paradas do capítulo" abas={abasDaLicao(Lv, 'confira')} troca="confira" esq={esq} dir={dir} />;

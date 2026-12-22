@@ -4,8 +4,8 @@
   {
    "titulo": "Propriedades do determinante",
    "ideia": [
-    "**Fila** é uma linha ou uma coluna, e det é o determinante. Mexer nas filas muda o det sempre do mesmo jeito.",
-    "Num 2 × 2, o det (sem o sinal) é a área da figura feita com as linhas."
+    "**Fila** é uma linha ou uma coluna; det é o determinante. Troque e some só filas **paralelas**: linha com linha, coluna com coluna.",
+    "Num 2 × 2, cada linha é um lado de um paralelogramo: [n:(2, 1)] anda 2 e sobe 1. O det (sem o sinal) é a área dele."
    ],
    "regra": {
     "tabela": {
@@ -36,7 +36,7 @@
    },
    "fig": {
     "tipo": "svg",
-    "desc": "Quatro matrizes e a figura feita com as linhas de cada uma. A primeira tem área 2. Com uma linha vezes 2, a área é 4. Com a matriz toda vezes 2, a área é 8. Somando a linha 1 à linha 2, a figura inclina, mas a base e a altura são as mesmas, e a área continua 2.",
+    "desc": "Quatro matrizes e o paralelogramo que tem as linhas de cada uma como lados. A primeira tem área 2. Com uma linha vezes 2, a área é 4. Com a matriz toda vezes 2, a área é 8. Somando a linha 1 à linha 2, o paralelogramo inclina, mas a base e a altura são as mesmas, e a área continua 2.",
     "svgs": [
      {
       "alt": 360,
@@ -76,14 +76,14 @@
    "mais": [
     {
      "tit": "Quando o det é 0",
-     "txt": "Uma fila só de 0, duas linhas (ou colunas) iguais ou proporcionais, ou uma linha que é a soma de múltiplos das outras (**combinação linear**)."
+     "txt": "Uma fila só de 0, duas paralelas iguais ou proporcionais, ou uma montada com as outras paralelas, como [n:linha 1 + 2 · linha 2] (**combinação linear**)."
     },
     {
-     "tit": "Só zeros de um lado da diagonal",
-     "txt": "O det é o produto da diagonal. Na identidade, que tem só 1 na diagonal, det I = 1."
+     "tit": "Só zeros de um lado da principal",
+     "txt": "O det é o produto da diagonal principal. Na identidade, que só tem 1 nela, [n:det I = 1]."
     }
    ],
-   "cuidado": "Zeros na diagonal não garantem det 0. Com as linhas [n:(0, 1)] e [n:(1, 0)], o det é −1."
+   "cuidado": "Zeros na diagonal não garantem det 0. Com as linhas [n:(0, 1)] e [n:(1, 0)], [n:o det é −1]."
   },
   {
    "titulo": "Teorema de Laplace",
@@ -91,8 +91,8 @@
     "Escolha a fila (linha ou coluna) com mais zeros: cada 0 poupa uma conta. Serve para matriz quadrada de qualquer tamanho."
    ],
    "regra": {
-    "conta": "det A = $a_{21}D_{21}$ + $a_{22}D_{22}$ + $a_{23}D_{23}$",
-    "nota": "Aqui a fila é a linha 2. $D_{ij}$ é o **cofator**: [n:$(−1)^{i + j}$] vezes o determinante que sobra sem a linha i e a coluna j."
+    "conta": "det A = $a_{21}A_{21}$ + $a_{22}A_{22}$ + $a_{23}A_{23}$",
+    "nota": "Aqui a fila é a linha 2. $A_{ij}$ é o **cofator**: [n:$(−1)^{i + j}$] vezes o determinante que sobra sem a linha i e a coluna j."
    },
    "fig": {
     "tipo": "svg",
@@ -137,6 +137,10 @@
     {
      "tit": "O sinal sem fazer conta",
      "txt": "Os sinais se alternam como num tabuleiro de xadrez, e o canto de cima, à esquerda, é sempre +."
+    },
+    {
+     "tit": "Numa matriz 4 × 4",
+     "txt": "Cada cofator tem um determinante 3 × 3: calcule por Sarrus."
     }
    ],
    "cuidado": "Não esqueça o sinal do lugar. Aqui o 3 é positivo, mas o lugar dele é −."
@@ -200,10 +204,10 @@
    "mais": [
     {
      "tit": "Matriz de Vandermonde",
-     "txt": "Cada coluna é 1, x e x² de um número. O det é o produto das diferenças, sempre o da direita menos o da esquerda. Com 2, 3 e 5: [n:(3 − 2) · (5 − 2) · (5 − 3) = 6]."
+     "txt": "Cada coluna vem de um número: a do 3 é 1, 3 e 9 (na 4 × 4, também 27). O det é o produto de todas as diferenças, o da direita menos o da esquerda. Com 2, 3 e 5: [n:(3 − 2) · (5 − 2) · (5 − 3) = 6]."
     }
    ],
-   "cuidado": "Se o primeiro número não é 1, troque duas filas para trazer um 1 (o sinal muda) ou use Laplace."
+   "cuidado": "Se o primeiro número não é 1, troque filas para trazer um 1 (cada troca muda o sinal) ou use Laplace."
   }
  ]
 }

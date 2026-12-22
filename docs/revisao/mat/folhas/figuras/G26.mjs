@@ -1,6 +1,6 @@
 import { texto, seg, area } from './ferramentas.mjs';
 import { matriz } from './M15.1.mjs';
-export const desc = 'Quatro matrizes e a figura feita com as linhas de cada uma. A primeira tem área 2. Com uma linha vezes 2, a área é 4. Com a matriz toda vezes 2, a área é 8. Somando a linha 1 à linha 2, a figura inclina, mas a base e a altura são as mesmas, e a área continua 2.';
+export const desc = 'Quatro matrizes e o paralelogramo que tem as linhas de cada uma como lados. A primeira tem área 2. Com uma linha vezes 2, a área é 4. Com a matriz toda vezes 2, a área é 8. Somando a linha 1 à linha 2, o paralelogramo inclina, mas a base e a altura são as mesmas, e a área continua 2.';
 export const alturas = [360, 330, 300, 270];
 export const desenho = (H) => {
   const e = Math.min(44, (H - 110) / 4.4), h = H / 2, C = [[44, 0], [340, 0], [44, 1], [340, 1]];

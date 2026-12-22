@@ -72,18 +72,18 @@
      }
     ]
    },
-   "cuidado": "A linha e a coluna trocam: o número $b_{12}$ da inversa usa o cofator $D_{21}$, e não o $D_{12}$."
+   "cuidado": "A linha e a coluna trocam: o número $b_{12}$ da inversa usa o cofator $A_{21}$, e não o $A_{12}$."
   },
   {
    "titulo": "Regra de Cramer",
    "ideia": [
     "Resolve o sistema só com determinantes. O D usa os **coeficientes**, os números que multiplicam as letras.",
-    "Para o x, troque a coluna do x pelos resultados. Para o y, troque a coluna do y."
+    "Para o x, troque a coluna do x pelos resultados; para o y, a do y. Com três letras, são determinantes 3 × 3, e há também o $D_z$."
    ],
    "regra": {
     "conta": "x = $\\frac{D_x}{D}$  e  y = $\\frac{D_y}{D}$",
     "alta": true,
-    "nota": "Só dá para dividir quando D ≠ 0."
+    "nota": "Se D ≠ 0, há uma solução só (SPD). Se D = 0, não divida: há infinitas (SPI) ou nenhuma (SI), e quem decide é o escalonamento."
    },
    "fig": {
     "tipo": "svg",
@@ -111,27 +111,6 @@
      }
     ]
    },
-   "tabela": {
-    "tit": "O que o D diz",
-    "txt": true,
-    "lin": [
-     [
-      "SPD",
-      "possível e determinado: uma solução só",
-      "D ≠ 0"
-     ],
-     [
-      "SPI",
-      "possível e indeterminado: infinitas",
-      "D = 0"
-     ],
-     [
-      "SI",
-      "impossível: nenhuma",
-      "D = 0"
-     ]
-    ]
-   },
    "exemplo": {
     "p": "Resolva o sistema da figura.",
     "passos": [
@@ -153,12 +132,19 @@
      }
     ]
    },
+   "mais": [
+    {
+     "tit": "Sistema homogêneo",
+     "txt": "Todos os resultados são 0. Nunca é SI: pôr 0 em todas as letras sempre serve (solução **trivial**). Se D ≠ 0, só ela serve."
+    }
+   ],
    "cuidado": "Antes, deixe as letras na mesma ordem nas duas equações, com os resultados do outro lado."
   },
   {
    "titulo": "Escalonamento",
    "ideia": [
-    "Escreva só os números do sistema e vá fazendo zeros embaixo do **pivô**, o primeiro número diferente de 0 de cada linha. Três contas são permitidas."
+    "Escreva só os números do sistema. Faça zeros embaixo do **pivô**, o primeiro número diferente de 0 da linha.",
+    "Divida o número de baixo pelo pivô: dá quantas vezes tirar a linha do pivô (se der negativo, some)."
    ],
    "regra": {
     "tabela": {
@@ -177,7 +163,8 @@
        "a uma linha outra linha vezes um número"
       ]
      ]
-    }
+    },
+    "nota": "Só estas contas podem. Elas não mudam a solução."
    },
    "fig": {
     "tipo": "svg",
@@ -205,11 +192,37 @@
      }
     ]
    },
+   "tabela": {
+    "tit": "Quantas soluções há",
+    "txt": true,
+    "cab": [
+     "",
+     "no fim, sem as linhas 0 = 0"
+    ],
+    "lin": [
+     [
+      "SI (impossível)",
+      "ficou uma linha falsa, como 0 = 4"
+     ],
+     [
+      "SPD (determinado)",
+      "sem linha falsa, uma equação para cada letra"
+     ],
+     [
+      "SPI (indeterminado)",
+      "sem linha falsa, menos equações que letras"
+     ]
+    ]
+   },
    "exemplo": {
     "p": "Resolva [n:x + y + z = 6], [n:2x + 3y + z = 11] e [n:x − y + 2z = 5].",
     "passos": [
      {
-      "faz": "Faça os zeros da figura. A última linha ficou com uma letra só.",
+      "faz": "O pivô é 1. Tire a linha 1 duas vezes da linha 2 e uma vez da linha 3.",
+      "conta": "y − z = −1\n−2y + z = −1"
+     },
+     {
+      "faz": "O novo pivô é o 1 da linha 2. Some 2 vezes a linha 2 à linha 3.",
       "conta": "−z = −3, então z = 3"
      },
      {
@@ -218,21 +231,11 @@
      },
      {
       "faz": "Suba para a linha 1 com os dois.",
-      "conta": "x + 2 + 3 = 6: [r:x = 1, y = 2, z = 3]"
+      "conta": "x + 2 + 3 = 6\n[r:x = 1, y = 2, z = 3]"
      }
     ]
    },
-   "mais": [
-    {
-     "tit": "Se as letras de uma linha sumirem",
-     "txt": "0 = 0: a equação sobrou. Com menos equações que letras, há infinitas soluções (SPI). 0 = 4: não há solução (SI)."
-    },
-    {
-     "tit": "Sistema homogêneo",
-     "txt": "Todos os resultados são 0. Pôr 0 em todas as letras sempre serve (solução **trivial**), então nunca é SI. Se o determinante D não é 0, só ela serve."
-    }
-   ],
-   "cuidado": "Faça a conta na linha inteira, até no resultado depois do traço."
+   "cuidado": "Faça a conta na linha inteira, até no resultado."
   }
  ]
 }
