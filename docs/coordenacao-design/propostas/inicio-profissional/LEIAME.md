@@ -4,6 +4,48 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), nas primeiras propostas da página (a mais nova em cima),
 com antes e depois, claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
+## Rodada 15: o Início com a cara do resto do site (22/12/2026, 13:32)
+As rodadas 10 a 14 foram feitas pela sessão Designer Início (registro em `../../estado/inicio.md`). O Aaron viu a 14
+e pediu, pelas palavras dele: "mantenha a opção que tinha do plano de estudos onde ficava alternando... isso aparece
+só após escolher oque vou estudar... diminua um pouco a caixa dos itens quando já estão selecionados e swiping. A
+caixa de meus resultados esta gigante, diminua um pouco ou tente colocar a pista de corrida como um png sobre o
+fundo, faca apenas um teste. quero que inclua algo sobre os flash cards na tela de inicio, pense em uma forma de
+juntar alguns itens na mesma linha como por exemplo nessa imagem da aba de matemática. tambem quero que preste
+atenção a variação de detalhes de design como os fades, a borda azul em treino geral de matemática. estamos
+avançando mas a tela inicial ainda esta muito diferente do resto do app, parece que estamos fazendo apps diferentes."
+
+O que mudou (opção 2, tema claro, 1440 e 1280; `inicio/pro15.html` nasce da `pro14.html` pelo `r15.py`):
+- **Plano de hoje:** começa pela escolha, como já era. Depois de escolher, voltam os cartões que se alternam (um
+  largo e os outros estreitos, troca a cada 10 s, para com o mouse ou o foco em cima), agora dentro da caixa, com o
+  título dentro. A fileira passou de 380 para 320 px ("um pouco"). A caixa leva a barra de 4 px dos dois lados na
+  cor da tarefa da vez, como a do Treino geral (`.capa-tg`).
+- **Linhas em par**, na grade da aba da matéria (`.mat-duo`: 1,75 para 1, vão de 22 px): Flashcards + Meta da
+  semana; Meus resultados + Sua preparação.
+- **Flashcards** (novo no Início): o bloco grande da matéria (`.grande-item`), com cartões de várias matérias
+  passando e "24 para revisar hoje". Leva a uma tela de passagem.
+- **Meta da semana:** clara, no formato do "Meu progresso" (`.mp`). **Sua preparação:** rosca pequena, o número e
+  as três matérias onde falta mais. A lista "As outras matérias" saiu do Início.
+- **Meus resultados:** a caixa passou de 1132x575 para 706x396 em 1440 (605x376 em 1280). As letras das bandeiras
+  não encolhem com a pista (data em 15 px, nota em 18 px); o nome do simulado vem ao parar o mouse.
+- **Teste da pista solta** (botão na página e na resposta): `pista/pista-solta.webp`, recortada por programa
+  (`recorta_pista.py`) do cenário que já existia. Nenhuma imagem gerada.
+- **Mesmo app:** canto de 18 px, borda e sombra do cartão do site, título de bloco em Inter Tight 800 (32 px em
+  1440, 25 px em 1280), botões lisos (`.btn`: canto de 11 px, 46 px). O cartão da prova e o seletor ficam como estavam.
+
+Conferência: `t15.cjs`, 154 de 154 nas duas larguras (clique, teclado, toque, reduzir movimento, axe, sem rolagem
+lateral, nenhum texto abaixo de 15 px). Revisão independente (`revisor-design`): 2 graves, 6 médios e 9 leves.
+Corrigidos: botão "Começar" sem destino; letra branca sobre lima; nome da matéria na prévia com pouco contraste;
+"Revisão" em letra de mão; medidas das caixas estreitas; faixa vazia acima da pista; título desalinhado no teste da
+pista solta; ordem do Tab; barra de tempo com o plano completo; medidas pequenas do bloco Flashcards e dos botões.
+Ficaram, de propósito: a tela de Simulados da prévia (vem da rodada 14; só o título e os alvos mudaram, porque a
+junção com "Alterações simulado Aaron" está pendente); o menu da prévia sem o item Flashcards (casca antiga); o
+tamanho do título do tema no cartão, que muda com o comprimento; o degradê lima e os cartões tingidos da prévia
+dos flashcards (escolha da rodada, por causa dos "fades" que o Aaron pediu). Sem Lighthouse: é prévia no artefato,
+não tela do site.
+
+Resposta do Aaron: `prototipos/inicio-op2-15` (campos `tela`, `pista`, `comentario`). Versão do artefato:
+`1797957165-a328`. Fontes em `fonte-rodada-15/`. Custo: nenhum.
+
 ## Rodada 9: montar o plano em dois toques, em dois jeitos (18/12/2026, 01:25)
 O Aaron viu a rodada 8 e respondeu, pelas palavras dele: "Não gostei, tem muito texto, muita função, muito tempo o
 aluno perde procurando oque fazer, pense em formas de agilizar, e facilitar a leitura e entendimento, me apresente
