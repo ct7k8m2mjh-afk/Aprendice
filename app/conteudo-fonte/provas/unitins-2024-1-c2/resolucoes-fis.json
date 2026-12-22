@@ -178,39 +178,45 @@
    "pista": "Deixe o diâmetro e a folga na mesma unidade antes de usar a fórmula.",
    "passos": [
     {
-     "faz": "Converta o diâmetro",
+     "faz": "Passe o diâmetro para milímetro",
      "conta": "D₀ = 2 × 25,4 = 50,8 mm",
-     "porque": "A folga está em mm; o diâmetro precisa estar na mesma unidade.",
+     "porque": "2″ são 2 polegadas, e 1 polegada = 25,4 mm (o enunciado não dá: é para saber). A folga está em milímetros, e as duas medidas precisam da mesma unidade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva quanto o eixo encolhe",
+     "faz": "Veja quanto o eixo tem de encolher",
      "conta": "ΔD = −0,10 mm",
-     "porque": "Para sobrar 0,10 mm de folga no furo de 2″, o eixo de 2″ precisa perder 0,10 mm de diâmetro.",
+     "porque": "Eixo e furo têm os mesmos 2″. Para sobrar 0,10 mm de folga, o eixo perde 0,10 mm de diâmetro. O sinal de menos indica que ele encolhe.",
      "tipo": "localizar"
     },
     {
-     "faz": "Isole ΔT",
-     "conta": "ΔT = (−0,10)/(50,8 × 1,1 × 10⁻⁵) ≈ −179 °C",
-     "porque": "Da lei ΔD = D₀ × α × ΔT; o sinal negativo indica resfriamento.",
+     "faz": "Isole ΔT na lei da dilatação",
+     "conta": "ΔD = D₀ × α × ΔT → ΔT = ΔD/(D₀ × α)",
+     "porque": "O diâmetro é um comprimento, por isso vale a dilatação linear: variação do diâmetro (ΔD) = diâmetro inicial (D₀) × coeficiente (α) × variação de temperatura (ΔT). D₀ e α multiplicam ΔT, então passam dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some à temperatura inicial",
+     "faz": "Substitua",
+     "conta": "ΔT = −0,10/(50,8 × 1,1 × 10⁻⁵) → ΔT ≈ −179 °C",
+     "porque": "O coeficiente α = 1,1 × 10⁻⁵ °C⁻¹ está no enunciado. O eixo precisa esfriar 179 °C.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a temperatura final",
      "conta": "T = 25 + (−179) = −154 °C",
-     "porque": "ΔT é a variação; a temperatura pedida parte dos 25 °C da montagem.",
-     "tipo": "concluir"
+     "porque": "ΔT é só a variação; o eixo começa a 25 °C. É a alternativa C.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa C — −154 °C.",
    "checagem": "Substitua de volta: de 25 °C a −154 °C, ΔT = −179 °C; 50,8 × 1,1 × 10⁻⁵ × 179 ≈ 0,100 mm de contração, exatamente a folga pedida.",
    "erradas": {
-    "A": "A 0 °C, ΔT = −25 °C e o eixo encolhe só 50,8 × 1,1 × 10⁻⁵ × 25 ≈ 0,014 mm, bem menos que 0,10 mm.",
+    "A": "Quem marca A pensou que esfriar até o gelo basta. De 25 °C a 0 °C o eixo encolhe só 50,8 × 1,1 × 10⁻⁵ × 25 ≈ 0,014 mm, bem menos que os 0,10 mm pedidos.",
     "B": "−149 °C não confere: daria ΔT = −174 °C e contração de 50,8 × 1,1 × 10⁻⁵ × 174 ≈ 0,097 mm, abaixo de 0,10 mm.",
     "D": "Sai de tomar a variação ΔT ≈ −179 °C como a temperatura final, esquecendo de somar os 25 °C iniciais.",
-    "E": "−273 °C é o zero absoluto, inatingível na prática; ali a contração seria cerca de 0,17 mm, maior que a pedida."
+    "E": "Quem marca E foi ao limite do frio, o zero absoluto. Não precisa tanto: ali o eixo encolheria 50,8 × 1,1 × 10⁻⁵ × 298 ≈ 0,17 mm, mais que os 0,10 mm pedidos."
    },
-   "armadilha": "−179 °C é a variação de temperatura, não a temperatura final; falta somar os 25 °C.",
+   "armadilha": "−179 °C é o quanto o eixo esfria, não a temperatura em que ele fica. Parar aí leva à D; falta partir dos 25 °C iniciais.",
    "alerta": "",
    "essencial": {
     "pede": "A que temperatura o eixo de 2″ deve ser resfriado para encolher 0,10 mm de diâmetro.",
@@ -226,20 +232,32 @@
   ],
   "quadro": [
    {
-    "linha": "D₀ = 2 × 25,4 = 50,8",
-    "nota": "mm"
+    "linha": "D₀ = 2 × 25,4 = 50,8 mm",
+    "nota": "polegada em milímetro"
    },
    {
-    "linha": "ΔD = −0,10",
-    "nota": "mm, folga pedida"
+    "linha": "ΔD = −0,10 mm",
+    "nota": "folga pedida"
    },
    {
-    "linha": "ΔT = (−0,10)/(50,8 × 1,1 × 10⁻⁵) ≈ −179",
-    "nota": "°C"
+    "linha": "ΔD = D₀ × α × ΔT",
+    "nota": "dilatação linear"
    },
    {
-    "linha": "T = 25 − 179 = −154",
-    "nota": "°C"
+    "linha": "ΔT = ΔD/(D₀ × α)",
+    "nota": "passam dividindo"
+   },
+   {
+    "linha": "ΔT = −0,10/(50,8 × 1,1 × 10⁻⁵)",
+    "nota": "valores"
+   },
+   {
+    "linha": "ΔT ≈ −179 °C",
+    "nota": "o quanto esfria"
+   },
+   {
+    "linha": "T = 25 + (−179) = −154 °C",
+    "nota": "soma à inicial"
    }
   ],
   "visual": null,
@@ -252,7 +270,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P75fd608a": {
   "n": "5",

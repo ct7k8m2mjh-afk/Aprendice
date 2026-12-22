@@ -8,8 +8,9 @@ python3 ferramentas/resolucoes/sr3.py registra $R 2>&1 | tail -1
 [[ $R == *.leigo* ]] && cp $T/$R.correcoes.json $T/$B.leigo${R##*.leigo}-correcoes.json
 if [ $# -gt 1 ]; then t=$1; shift; python3 ferramentas/resolucoes/leigo.py prepara $B $t "$@" | tail -1; sed "s/LOTE/$B/g; s/TT/$t/g" $S/p_leigo.txt > $S/leigo${t}_$B.txt; fi
 python3 -c "import json;p='docs/revisao-site/super-revisao/geo-revisadas.json';t=open(p).read();d=json.loads(t);d.pop('enxuto',None) and open(p,'w').write(json.dumps(d,ensure_ascii=False,indent=1)+chr(10))"
-git add app/conteudo-fonte/provas/*/resolucoes*.json docs/revisao-site/super-revisao/geo-achados.jsonl docs/revisao-site/super-revisao/geo-revisadas.json
-git commit -q -m "$M
+espera(){ for k in $(seq 60); do [ -e .git/index.lock ] || return 0; sleep 1; done; }
+espera; git add app/conteudo-fonte/provas/*/resolucoes*.json docs/revisao-site/super-revisao/geo-achados.jsonl docs/revisao-site/super-revisao/geo-revisadas.json
+espera; git commit -q -m "$M
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01Tq253VjRC77KLtdMgDR3UB"

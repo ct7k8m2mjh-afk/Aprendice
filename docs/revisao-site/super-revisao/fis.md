@@ -50,6 +50,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F07.1 | 26 | 218 | 215 | 26 | 9 de 26 (1ª, uma letra errada, Pde125d63); 2ª: letras certas em todas, 11 de 17 só com a resolução; 5 das 6 restantes tiveram 3ª correção | todas conferem; P6035f079 (URCA 2023.2, E) com ressalva |
 | F07.3 | 4 | 24 | 24 | 4 | 0 de 4 (1ª); 2ª: 4 de 4 só com a resolução | todas conferem |
 | F07.2 | 46 | 332 | 329 | 46 | 1 de 46 (1ª); 2ª: letras certas em todas, 35 de 45 só com a resolução; 8 das 10 restantes tiveram 3ª correção, as outras usam constantes que a prova não dá, dito no passo | todas conferem; P2ea9b0c5 (ITA 2026) exige o tubo de conexão cheio, visto na figura |
+| F07.4 | 69 | 554 | 551 | 69 | 21 de 69 (1ª); 2ª: letras certas em todas, 42 de 48 só com a resolução; 4 das 6 restantes tiveram 3ª correção | todas conferem; Pb899e1ed (UDESC 2025) depende de g = 10 m/s², dito no passo |
 
 ## Para a coordenação
 
@@ -62,6 +63,17 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   Ao rever, conferir a linha "Física 2" no PDF do edital (site bloqueado aqui).
 - **Gabarito com ressalva** P5ed062ee (ITA 2024 q4, F06.3; B): o enunciado não dá velocidade de escape nem raio; dois professores chegam a 0,98.
 - **Gabarito com ressalva** P6035f079 (URCA 2023.2 q5, F07.1; E): exige volume constante (casca rígida), que a prova não diz; dois professores: E.
+- **URGENTE, TEXTO QUE O ALUNO VÊ, CORTADO** P8de70adc (Fatec 2025/1 q26, F08.1): a `transcricao` perdeu o fim das linhas e o dado
+  "95°F"; sem ele a questão não se resolve. O `texto` e o print estão certos. Correto: "Nos Estados Unidos, uma criança está doente e sua mãe
+  mede a temperatura. A temperatura registrada é de 95°F. Sabendo que a temperatura corporal normal em Celsius é aproximadamente 37°C, a
+  temperatura da criança em graus Celsius é". Não estava em `transcricoes.md`. Varredura de `texto` contra `transcricao` nas 7.331 com
+  transcrição: em Física é a única com falta grande; em outras matérias vale olhar P4e69fe38, P72c63bdf, P8d051273, Pa2e9bbe6, P31dcd8ee (por),
+  Pdaa641db (bio) e P0df47dd7 (his), que podem só ter o texto-base em outro lugar.
+- **Gabarito com ressalva** Pd64fa892 (UEL 2020 q58, F07.5; oficial E): dois professores chegam à E por eliminação; a prova pede os princípios
+  do tubo de Pitot e nenhuma alternativa cita Bernoulli, o principal.
+- **Gabarito conferido** Pca5f62a3 (UEA 2027 Exatas q16, F08.3; oficial B): dois professores marcaram E às cegas e, revendo, B é a mais correta: calor
+  específico e calor latente são do material; a capacidade térmica (m × c) é do corpo. A letra vem do PDF de gabarito da Vunesp.
+- **Gabarito com ressalva** P210886d9 (PUC Minas 2022/2 q27, F08.3; D): "a ebulição é um processo de resfriamento" só vale para o líquido que fica; dois professores: D.
 - **Gabarito com ressalva** P999381f0 (UFSM 2025 q9, F04.3; oficial A): a IV só é verdadeira se "trabalho" for a energia total
   gasta; I, II e III são falsas, e A é a única alternativa possível. A leitura vai no passo.
 - **Gabarito com ressalva** Pb7a742d3 (UERR 2024 q38, F04.1; oficial C, certa): a A ("a variação da energia cinética é constante")
@@ -149,7 +161,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - PRINT P60369b64 (UFT 2022/2 q55, F03.2): a figura D está cortada embaixo (falta o chão); dá para resolver.
 - **PRINT SEM DADO ESSENCIAL** Pd28be92f (UFSM 2024 q19, F05.1): falta a massa do gato (3,20 kg, dada na q18), e sem ela o
   aluno não resolve; a figura das prateleiras também está partida. Juntar o texto-base das q17 e q18 ao print.
-- PRINT P764fce23 (UNEMAT, F06.1/F06.2): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
+- PRINT P764fce23 (UNEMAT, F06.1) e Pbf47f189 (FCM-MG, F08.3): a própria prova cita "Brasil Escola" como fonte do texto; o dono decide diante da regra dos sites didáticos.
+- PRINT P802465a0 (F08.3): corte embaixo, a linha da alternativa E (45 °C) aparece pela metade; dá para ler, recortar de novo.
 - PRINT com sobra que não atrapalha: Pbe492471 (Unitins 2022), P639d94cc (ENEM 2024), Pb8074628 (PUC Minas), P78558614 (PUC-SP 2026).
 - DADO, F07.4: texto extraído ruim, print certo: P75b4cf6a e P7db14eb1 ("Dado" colado na E), Pc4941ba7 (rótulos da figura na D),
   Pdb47aeaa, Pe59e67a2 e Pefc7ba21 (fórmulas embaralhadas), P036abe46 (setas de vetor perdidas: pelo texto a letra parece A; o certo é B).
@@ -159,6 +172,12 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   P606559b0 e P780f62ad (sem expoente), P4e43cb4c e Pa516b46a (símbolos quebrados).
 - DADO, F06.2: alternativas extraídas embaralhadas ou com número errado, print certo: P16f8559e, P1eb72652, Pd09ea612, P602bdb09, Pa02b1056,
   Pe75e787b; "31" colado na D em Peeafb65b e P3db0ae9a.
+- TELA, F03.6 a F04.5 (29 questões, claro 1440 e escuro 1280; parte dos blocos e quadros olhada por amostra ou só no claro): nada grave. CÓDIGO, média: (1) P24553b9c passo 2, o motor risca o 0,1 e o 10
+  em "0,1 × 2 × 10 = 2 N", como se cancelassem (mesmo defeito de P34d3dead); (2) número com separador de milhar ou número e unidade quebram em
+  duas linhas a 1440 px ("2 | 580", "22 | 000 J", "1 000 000 | J"; Pf688b0f1, P1e680265, P2acbabe0, Pb7f80e05): usar espaço que não quebra.
+  CÓDIGO, baixa: vírgula sozinha no começo da linha depois de fração (P630e88c6); barras de módulo inclinadas na letra à mão, parecem divisão
+  (P630e88c6); notas cinzas das contas coladas numa lista de fragmentos (P891d270f, P1e680265); nota que repete em fração miúda a igualdade do
+  texto (P86489a44 passo 8, P4bf65a1d passo 6). DADO corrigido: "o /2" em erradas e a nota de P806713a7.
 - PRINT P5a880439 (Fatec 2022/2 q17, F03.1): os quadrinhos estão cortados na metade direita da página; a pergunta é
   justamente sobre o segundo quadrinho (dá para ver o foguete, mas não o título inteiro). Conferir também a q16, que usa
   o mesmo texto-base. Recortar de novo na largura toda da página.
@@ -232,5 +251,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F07.4 (corretor nos lotes 3 a 5, professor novo nos lotes 1 e 2), F07.5 e F08.1 (professor e leigo); tela de F03.6 a F04.5 em andamento
+## CONTINUAR DE: F07.5, F08.1 e F08.2 (corretor), F08.3 (professor e leigo nos lotes 1 a 4); tela de F03.6 a F04.5 em andamento
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

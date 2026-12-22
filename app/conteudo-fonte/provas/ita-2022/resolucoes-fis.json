@@ -958,20 +958,20 @@
    "passos": [
     {
      "faz": "Ache v₂ pela continuidade",
-     "conta": "A₁·v₁ = k·A₁·v₂ → v₂ = v₁/k",
-     "porque": "A mesma vazão passa por uma área k vezes menor, então a velocidade fica 1/k vezes maior.",
+     "conta": "A₁·v₁ = A₂·v₂ → A₁·v₁ = k·A₁·v₂ → v₂ = v₁/k",
+     "porque": "A vazão (volume por segundo: área vezes velocidade) é igual na entrada e na saída, porque o fluido não se comprime. O enunciado dá A₂ = k·A₁; o A₁ cancela e o k passa dividindo. Como k < 1, a velocidade aumenta.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva Bernoulli sem o termo de altura",
      "conta": "p₁ + ρ·v₁²/2 = p₂ + ρ·v₂²/2 → p₁ − p₂ = ρ·(v₂² − v₁²)/2",
-     "porque": "O tubo é horizontal, então ρgh é igual nos dois pontos e sai da conta.",
+     "porque": "Bernoulli é a conservação da energia no fluido: liga pressão e velocidade em dois pontos. No tubo horizontal, o termo de altura (ρ·g·h) é igual nos dois e sai. Passe p₂ para a esquerda e ρ·v₁²/2 para a direita, com o sinal trocado.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua v₂ e fatore",
-     "conta": "p₁ − p₂ = ρ·(v₁²/k² − v₁²)/2 → p₁ − p₂ = (ρ·v₁²/2)·(1 − k²)/k²",
-     "porque": "v₂² = v₁²/k²: o k vai ao quadrado junto com a velocidade. Pondo ρv₁²/2 em evidência, fica 1/k² − 1 = (1 − k²)/k².",
+     "conta": "p₁ − p₂ = ρ·(v₁²/k² − v₁²)/2 → p₁ − p₂ = (ρ·v₁²/2)·(1/k² − 1) → p₁ − p₂ = (ρ·v₁²/2)·(1 − k²)/k²",
+     "porque": "Troque v₂ por v₁/k: ao quadrado, v₂² = v₁²/k². Ponha ρ·v₁²/2 em evidência e escreva o 1 como k²/k² para juntar as frações.",
      "tipo": "calcular"
     },
     {
@@ -985,9 +985,9 @@
    "checagem": "Faça k = 1 (tubo sem estreitamento): a expressão dá zero, como deve ser. Com k = 1/2, v₂ = 2v₁ e ρ(4v₁² − v₁²)/2 = 1,5·ρv₁², que é o que a fórmula dá: (1/2)·(1 − 0,25)/0,25 = 1,5.",
    "erradas": {
     "A": "Sai de achar que a pressão é a mesma em todo tubo horizontal. Com a velocidade mudando, Bernoulli exige diferença de pressão.",
-    "B": "Não confere: ρv₁²/2 não depende de k. Com k = 1 daria uma diferença de pressão num tubo sem estreitamento, o que é impossível.",
+    "B": "Sai de contar só a velocidade da entrada, ρ·v₁²/2, e esquecer a da saída. A diferença de pressão depende das duas: ρ·(v₂² − v₁²)/2. Sem estreitamento (k = 1), ela teria de ser zero, e a B não dá zero.",
     "D": "Sai de esquecer de elevar o k ao quadrado: com v₂² = v₁²/k, fica (ρv₁²/2)·(1/k − 1) = (ρv₁²/2)·(1 − k)/k.",
-    "E": "Não confere: com k = 1/2 dá (1/2)·0,75/0,5 = 0,75·ρv₁², metade do valor certo 1,5·ρv₁². Falta um k no denominador."
+    "E": "Sai de juntar as frações com o denominador errado: 1/k² − 1 = (1 − k²)/k², não (1 − k²)/k. Teste com k = 1/2: a E dá 0,75·ρ·v₁², metade do certo, 1,5·ρ·v₁²."
    },
    "armadilha": "Ao trocar v₂ por v₁/k, o k também vai ao quadrado: v₂² = v₁²/k², e quem esquece cai na D.",
    "alerta": "",
@@ -1021,8 +1021,12 @@
     "nota": "substitui v₂"
    },
    {
+    "linha": "p₁ − p₂ = (ρ·v₁²/2)·(1/k² − 1)",
+    "nota": "ρ·v₁²/2 em evidência"
+   },
+   {
     "linha": "p₁ − p₂ = (ρ·v₁²/2)·(1 − k²)/k²",
-    "nota": "ρv₁²/2 em evidência"
+    "nota": "junta as frações"
    }
   ],
   "visual": null,
@@ -1040,7 +1044,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pecd328ed": {
   "n": "9",

@@ -729,8 +729,8 @@
    "passos": [
     {
      "faz": "Monte a proporção Celsius–Fahrenheit",
-     "conta": "θ_C/5 = (41 − 32)/9",
-     "porque": "As duas escalas partem do gelo (0 °C e 32 °F) e dividem o mesmo intervalo em 100 e 180 partes, que simplificam para 5 e 9.",
+     "conta": "θ_C/5 = (θ_F − 32)/9 → θ_C/5 = (41 − 32)/9",
+     "porque": "θ_C é a temperatura em Celsius e θ_F, em Fahrenheit (41). A água congela a 0 °C e a 32 °F e ferve a 100 °C e a 212 °F: são 100 °C para 180 °F, ou 5 °C para 9 °F.",
      "tipo": "calcular"
     },
     {
@@ -741,8 +741,8 @@
     },
     {
      "faz": "Passe o Celsius para kelvin",
-     "conta": "T_K = 5 + 273 = 278 K",
-     "porque": "O grau kelvin tem o mesmo tamanho do Celsius; só o zero muda de lugar.",
+     "conta": "T_K = θ_C + 273 → T_K = 5 + 273 = 278 K",
+     "porque": "T_K é a temperatura em kelvin. A escala Kelvin começa no zero absoluto, a menor temperatura possível, que fica em −273 °C. O kelvin tem o mesmo tamanho do grau Celsius, então 0 °C é 273 K: some 273.",
      "tipo": "calcular"
     },
     {
@@ -760,7 +760,7 @@
     "C": "Acerta o Celsius, mas 50 K não confere: 50 − 273 = −223 °C, longe dos 5 °C.",
     "E": "Sai de trocar o Celsius pelo Kelvin: 278 °C daria 1,8 × 278 + 32 = 532,4 °F, e não 41 °F."
    },
-   "armadilha": "Escrever o Kelvin igual ao Celsius ou trocar um pelo outro: o kelvin é o Celsius somado a 273.",
+   "armadilha": "Achar que o número é o mesmo em Celsius e em kelvin leva à A (5 °C e 5 K). As duas escalas têm graus do mesmo tamanho, mas o zero da Celsius já é 273 K.",
    "alerta": "",
    "essencial": {
     "pede": "41 °F em Celsius e em Kelvin.",
@@ -786,6 +786,10 @@
    {
     "linha": "θ_C = 5 °C",
     "nota": "multiplica por 5"
+   },
+   {
+    "linha": "T_K = θ_C + 273",
+    "nota": "de Celsius para kelvin"
    },
    {
     "linha": "T_K = 5 + 273 = 278 K",
@@ -816,7 +820,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdedde94b": {
   "n": "12",
@@ -852,39 +859,39 @@
    "pista": "Primeiro decida se a lâmina foi aquecida ou resfriada; depois veja na figura qual metal está em cima.",
    "passos": [
     {
-     "faz": "Ache o sinal de ΔT",
+     "faz": "Veja se a lâmina esquenta ou esfria",
      "conta": "ΔT = 27 − (−5) = 32 °C",
-     "porque": "A lâmina sai de −5 °C, onde foi feita reta, e vai para 27 °C: é aquecida.",
+     "porque": "Ela foi feita reta a −5 °C e vai para 27 °C. Final menos inicial dá positivo: a lâmina esquenta e dilata.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare as dilatações",
-     "conta": "α_Al > α_aço → ΔL_Al > ΔL_aço",
-     "porque": "Com o mesmo L₀ e o mesmo ΔT, o metal de maior α cresce mais.",
+     "faz": "Compare o aumento das duas faces",
+     "conta": "ΔL = L₀ × α × ΔT | α(Al) > α(aço)",
+     "porque": "É a lei da dilatação linear: aumento (ΔL) = comprimento inicial (L₀) × coeficiente (α) × variação de temperatura (ΔT). As duas faces têm o mesmo L₀ e o mesmo ΔT; cresce mais quem tem α maior, e o enunciado diz que é o alumínio.",
      "tipo": "comparar"
     },
     {
-     "faz": "Leia a posição na figura",
-     "conta": "aço em cima | alumínio embaixo",
-     "porque": "A legenda mostra o aço em preto, na face de cima, e o alumínio em cinza, na de baixo.",
+     "faz": "Veja a posição de cada metal",
+     "conta": "em cima: aço | embaixo: alumínio",
+     "porque": "Na legenda da figura, o preto é o aço e o cinza é o alumínio.",
      "tipo": "localizar"
     },
     {
-     "faz": "Monte a curvatura",
-     "conta": "alumínio (mais longo) por fora do arco → arco com o aço por dentro → pontas sobem",
-     "porque": "A face mais comprida fica do lado de fora da curva; como ela está embaixo, a lâmina enverga para cima, para o lado do aço.",
+     "faz": "Monte a curva",
+     "conta": "alumínio: por fora da curva | aço: por dentro",
+     "porque": "As faces estão coladas, e numa curva o lado de fora é o mais comprido, como a raia de fora de uma pista: ali fica o alumínio. Como ele está embaixo, as pontas sobem: a lâmina enverga para cima, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a lâmina se dilata envergando para cima.",
    "checagem": "Teste o caso contrário: se a lâmina fosse resfriada, o alumínio encolheria mais e ficaria por dentro do arco, envergando para baixo. Como aqui ela é aquecida, o sentido se inverte: para cima.",
    "erradas": {
-    "A": "Só valeria sem variação de temperatura. Aqui ΔT = 32 °C e os coeficientes são diferentes, então as faces crescem de modos diferentes.",
-    "B": "As duas faces estão coladas e crescem quantidades diferentes; por isso a lâmina curva em vez de só esticar.",
-    "D": "Seria o caso de o alumínio estar em cima. Na figura ele está embaixo, por fora do arco, e a lâmina sobe.",
-    "E": "Contrair exige resfriar, mas a lâmina vai de −5 °C para 27 °C: ela é aquecida."
+    "A": "Quem marca A achou que a mudança de clima não basta para mexer no metal. São 32 °C a mais e dois coeficientes diferentes: uma face cresce mais que a outra, e a lâmina enverga.",
+    "B": "Quem marca B imaginou as faces dividindo o aumento e a lâmina só esticando. Coladas e com tamanhos diferentes, elas forçam a curva.",
+    "D": "Quem marca D achou que a lâmina vai para o lado do metal que mais cresce. O alumínio, mais comprido, fica por fora da curva; como está embaixo, as pontas sobem.",
+    "E": "Quem marca E inverteu a viagem. Contrair exige esfriar, e a lâmina vai de −5 °C para 27 °C: ela esquenta e dilata."
    },
-   "armadilha": "A lâmina foi feita reta na Sibéria, a −5 °C; ir para o Ceará é aquecer, e o metal que mais dilata fica por fora da curva.",
+   "armadilha": "Achar que a lâmina enverga para o lado do metal que mais dilata leva à D. É o contrário: o alumínio, embaixo, fica por fora da curva, e as pontas sobem para o lado do aço.",
    "alerta": "",
    "essencial": {
     "pede": "Como fica uma lâmina aço-alumínio feita reta a −5 °C ao ser levada para 27 °C.",
@@ -900,20 +907,32 @@
   ],
   "quadro": [
    {
-    "linha": "ΔT = 27 − (−5) = 32",
-    "nota": "°C, aquecimento"
+    "linha": "ΔT = 27 − (−5) = 32 °C",
+    "nota": "temperatura sobe"
    },
    {
-    "linha": "α_Al > α_aço",
-    "nota": "alumínio cresce mais"
+    "linha": "ΔL = L₀ × α × ΔT",
+    "nota": "dilatação linear"
    },
    {
-    "linha": "Al embaixo, por fora do arco",
-    "nota": "lido na figura"
+    "linha": "α(Al) > α(aço)",
+    "nota": "o alumínio cresce mais"
    },
    {
-    "linha": "curva para cima",
-    "nota": "alternativa C"
+    "linha": "em cima: aço",
+    "nota": "preto na figura"
+   },
+   {
+    "linha": "embaixo: alumínio",
+    "nota": "cinza na figura"
+   },
+   {
+    "linha": "alumínio: por fora da curva",
+    "nota": "face mais comprida"
+   },
+   {
+    "linha": "aço: por dentro",
+    "nota": "face mais curta"
    }
   ],
   "visual": null,
@@ -939,7 +958,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P55d984ca": {
   "n": "10",

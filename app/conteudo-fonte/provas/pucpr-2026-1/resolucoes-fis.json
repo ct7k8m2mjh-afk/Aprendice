@@ -151,45 +151,39 @@
    "pista": "Chame o comprimento de L₀ e escreva a massa como 400 × L₀: ele vai sumir da conta.",
    "passos": [
     {
-     "faz": "Calcule a energia recebida",
-     "conta": "Q = 200 × 120 = 24000 J",
-     "porque": "2 min = 120 s, e 1 W = 1 J/s.",
+     "faz": "Ache o calor recebido",
+     "conta": "Q = P × Δt → Q = 200 × 120 → Q = 24 000 J",
+     "porque": "Potência (P) é energia por segundo: 200 W = 200 J a cada segundo. O tempo é 2 min = 2 × 60 = 120 s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a variação de temperatura",
-     "conta": "Δθ = Q/(m × c) = 24000/(400 × L₀ × 0,92)",
-     "porque": "A massa da barra é a densidade linear vezes o comprimento.",
+     "faz": "Ache quanto a barra esquenta",
+     "conta": "m = 400 × L₀ | Q = m × c × Δθ → Δθ = Q/(m × c) → Δθ = 24 000/(400 × L₀ × 0,92)",
+     "porque": "São 400 g em cada metro, e o comprimento (L₀) não é dado: a massa (m) é 400 × L₀. O calor (Q) é massa × calor específico (c, energia que aquece 1 g em 1 °C) × variação de temperatura (Δθ).",
      "tipo": "calcular"
     },
     {
-     "faz": "Leve Δθ para a dilatação",
-     "conta": "ΔL = L₀ × α × 24000/(400 × L₀ × 0,92) → ΔL = α × 24000/(400 × 0,92)",
-     "porque": "O L₀ de cima cancela com o de baixo.",
+     "faz": "Leve à dilatação",
+     "conta": "ΔL = L₀ × α × Δθ → ΔL = L₀ × α × 24 000/(400 × L₀ × 0,92) → ΔL = α × 24 000/368",
+     "porque": "É a lei da dilatação linear: aumento (ΔL) = comprimento inicial (L₀) × coeficiente (α) × variação de temperatura (Δθ). O L₀ aparece em cima e embaixo e se cancela: por isso não faz falta. 400 × 0,92 = 368.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a conta",
-     "conta": "ΔL = (23 × 10⁻⁶ × 24000)/368 = 0,552/368 = 1,5 × 10⁻³ m = 0,15 cm",
-     "porque": "g com g e °C com °C se cancelam; sobra metro, pela unidade de λ.",
+     "conta": "ΔL = 23 × 10⁻⁶ × 24 000/368 → ΔL = 0,552/368 → ΔL = 0,0015 m = 0,15 cm",
+     "porque": "α = 23 × 10⁻⁶ °C⁻¹ está no enunciado. O resultado sai em metros porque a densidade foi dada por metro (g/m); × 100 passa para cm. É a alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a variação",
-     "conta": "0,15 cm",
-     "porque": "É a alternativa B.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 0,15 cm.",
    "checagem": "Teste com uma barra de 1 m: massa 400 g, Δθ = 24000/(400 × 0,92) ≈ 65 °C, e ΔL = 1 × 23 × 10⁻⁶ × 65 ≈ 1,5 × 10⁻³ m = 0,15 cm. Com 2 m, Δθ cai pela metade e o resultado é o mesmo.",
    "erradas": {
-    "A": "Não confere: 0,8 cm exigiria Q = ΔL × λ × c/α = 128000 J, mas a fonte entrega só 24000 J em 2 min.",
+    "A": "0,8 cm não confere: exigiria cerca de 128 000 J, e a fonte entrega 200 × 120 = 24 000 J em 2 min. Com 24 000 J, a barra cresce 0,15 cm.",
     "C": "Sai de usar o coeficiente volumétrico (3α) no lugar do linear: 3 × 0,15 = 0,45 cm.",
-    "D": "Não confere: 1,2 cm exigiria Q = 192000 J, oito vezes os 24000 J entregues.",
-    "E": "Não confere: 1,4 cm exigiria Q = 224000 J, bem mais que os 24000 J entregues."
+    "D": "1,2 cm não confere: é oito vezes 0,15 cm e exigiria 192 000 J, mas a fonte entrega só 24 000 J em 2 min.",
+    "E": "Os algarismos de 1,4 aparecem quando se esquece o calor específico: 23 × 10⁻⁶ × 24 000/400 ≈ 0,0014 m, que são 0,14 cm, não 1,4 cm. Dividindo também por 0,92, dá 0,15 cm."
    },
-   "armadilha": "Achar que falta o comprimento da barra: ele se cancela porque a massa é proporcional a ele.",
+   "armadilha": "Usar o coeficiente de volume (3α) na conta de comprimento dá 3 × 0,15 = 0,45 cm e leva à C. A pergunta é do comprimento: use α como foi dado.",
    "alerta": "",
    "essencial": {
     "pede": "Quanto a barra cresce após 2 min recebendo 200 W.",
@@ -205,24 +199,56 @@
   ],
   "quadro": [
    {
-    "linha": "Q = 200 × 120 = 24000 J",
+    "linha": "Q = P × Δt",
+    "nota": "potência × tempo"
+   },
+   {
+    "linha": "Q = 200 × 120",
+    "nota": "2 min em segundos"
+   },
+   {
+    "linha": "Q = 24 000 J",
     "nota": "energia da fonte"
    },
    {
-    "linha": "Δθ = 24000/(400 × L₀ × 0,92)",
-    "nota": "Q = m c Δθ"
+    "linha": "m = 400 × L₀",
+    "nota": "massa da barra"
    },
    {
-    "linha": "ΔL = L₀ × α × 24000/(400 × L₀ × 0,92)",
-    "nota": "dilatação"
+    "linha": "Q = m × c × Δθ",
+    "nota": "calor que aquece"
    },
    {
-    "linha": "ΔL = (23 × 10⁻⁶ × 24000)/368",
+    "linha": "Δθ = Q/(m × c)",
+    "nota": "m e c passam dividindo"
+   },
+   {
+    "linha": "Δθ = 24 000/(400 × L₀ × 0,92)",
+    "nota": "substitui"
+   },
+   {
+    "linha": "ΔL = L₀ × α × Δθ",
+    "nota": "dilatação linear"
+   },
+   {
+    "linha": "ΔL = L₀ × α × 24 000/(400 × L₀ × 0,92)",
+    "nota": "troca Δθ"
+   },
+   {
+    "linha": "ΔL = α × 24 000/368",
     "nota": "cancela L₀"
    },
    {
-    "linha": "ΔL = 1,5 × 10⁻³ m = 0,15 cm",
-    "nota": "resultado"
+    "linha": "ΔL = 23 × 10⁻⁶ × 24 000/368",
+    "nota": "substitui α"
+   },
+   {
+    "linha": "ΔL = 0,552/368",
+    "nota": "multiplica em cima"
+   },
+   {
+    "linha": "ΔL = 0,0015 m = 0,15 cm",
+    "nota": "em centímetros"
    }
   ],
   "visual": null,
@@ -235,7 +261,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb6f57afa": {
   "n": "40",
