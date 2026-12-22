@@ -7,7 +7,8 @@
 - topo: traço que ficou embaixo do cabeçalho com o número -> o corte (`cw`, `ch`) desce até passar dele; onde havia só a
   tampa do número (`m`), o corte toma o lugar dela;
 - pé: traço que separava esta questão da seguinte, ou o começo do cabeçalho da seguinte -> `pw`, `ph`;
-- lados: traço vertical entre as colunas da página -> `e` (esquerda) e `d` (direita), em fração da largura.
+- lados: traço vertical entre as colunas da página -> `e` (esquerda) e `d` (direita), em fração da largura; quando
+  o traço não vai de cima a baixo, [largura, começo, fim], os dois últimos em fração da altura.
 
 Só conta traço fino e solto no branco. Moldura, tabela e figura da questão ficam (o traço delas encosta no conteúdo).
 Rodar depois de `cabecalho.py --junta`, quando entrar prova nova. O site esconde o pedaço (`ImgPrint`); a imagem não muda.
@@ -110,7 +111,7 @@ def pe(t, claro, y0):
         if not (cheio or pedaco) or a - b[-2][1] < 6 or emoldura(claro, ini + a, False):
             break
         fim = ini + a
-    return fim if fim < alt else None
+    return fim - 2 if fim < alt else None      # 2 px de folga: reduzido na tela, o traço ainda aparecia fraquinho
 
 
 # nestas, o traço da beira é o lado do quadro em que vem a questão (IME) ou o texto (UDESC, UERJ): fica
@@ -127,7 +128,8 @@ def faixas_de(on):
 
 
 def lado(t):
-    """colunas a esconder a partir da beira esquerda, ou None (o traço pode ocupar só parte da altura do print)"""
+    """(colunas a esconder a partir da beira esquerda, linha em que o traço começa, linha em que acaba), ou None. O print de
+    duas partes pode ter o traço só numa delas e, na outra, a letra da alternativa no mesmo lugar: cobre-se só a altura dele"""
     n = t[:, :70].sum(0)
     alt = len(t)
     forte = np.flatnonzero(n[:60] >= max(110, .2 * alt))
@@ -142,11 +144,20 @@ def lado(t):
         return None
     # de dentro, só pode encostar nele o traço que separa as questões (no alto, no pé e, no print de duas partes, um no meio);
     # mais que isso é tabela ou moldura
-    toca = faixas_de(t[:, b + 1:b + 6].any(1))
+    toca = faixas_de(t[:, b + 1])
     meio = [f for f in toca if 60 < f[0] < alt - 40]
     if len(meio) > 1 or any(z - y > 5 or max(corrida(r) for r in t[y:z]) < .6 for y, z in meio) or sum(z - y for y, z in toca) > 18:
         return None
-    return b + 2
+    ps = np.flatnonzero(t[:, a:b + 1].any(1))
+    trechos = np.split(ps, np.flatnonzero(np.diff(ps) > 3) + 1)
+    grupos = [[]]
+    for x in trechos:      # o traço partido em pedaços compridos conta como um só; letra no meio separa
+        if len(x) >= 60:
+            grupos[-1].extend(x.tolist())
+        else:
+            grupos.append([])
+    linha = max(grupos, key=len)
+    return (b + 2, linha[0], linha[-1] + 1) if linha else None
 
 
 def folha(t, y0, fim):
@@ -169,6 +180,8 @@ def mede(arq, v):
         im = np.asarray(f.convert('RGB')).astype(np.int16)
     alt, larg = im.shape[:2]
     papel = np.median(im[::5, ::5].reshape(-1, 3), axis=0).astype(np.int16)
+    if papel.min() < 235 and (im[::5, ::5].min(2) > 250).mean() > .1:      # quase todo o print é uma caixa de cor (PUC-SP)
+        papel = np.array([255, 255, 255], np.int16)
     if alt < 120 or larg < 300 or papel.min() < 235:
         return None
     dif = np.abs(im - papel).max(2)
@@ -181,9 +194,9 @@ def mede(arq, v):
         return None      # moldura em volta da questão inteira: é da prova, fica
     t = t.copy()
     if e:
-        t[:, :e] = False
+        t[e[1]:e[2], :e[0]] = False
     if d:
-        t[:, larg - d:] = False
+        t[d[1]:d[2], larg - d[0]:] = False
     sem_caixa = t
     if 'm' in v:
         x0, y0, x1, y1 = v['m']
@@ -206,7 +219,9 @@ def mede(arq, v):
     if (fim or alt) - y >= 90 and papel.min() >= 250:
         for nome, c in (('e', e), ('d', d)):
             if c:
-                novo[nome] = round(c / larg, 5)
+                l, y0, y1 = c
+                inteiro_ = y0 <= y + 8 and y1 >= (fim or alt) - 8
+                novo[nome] = round(l / larg, 5) if inteiro_ else [round(l / larg, 5), round(max(0, y0 - 1) / alt, 5), round(min(alt, y1 + 1) / alt, 5)]
     return novo or None
 
 

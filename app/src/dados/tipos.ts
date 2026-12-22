@@ -60,8 +60,9 @@ export interface Questao {
   np?: { cw?: number; ch?: number; m?: [number, number, number, number]; f?: string;
     /** traço que separava esta questão da seguinte, no pé do print: quanto cortar, em fração da largura (pw) e da altura (ph) */
     pw?: number; ph?: number;
-    /** traço vertical entre as colunas da página, na beira do print: quanto cobrir à esquerda (e) e à direita (d), em fração da largura */
-    e?: number; d?: number };
+    /** traço vertical entre as colunas da página, na beira do print: quanto cobrir à esquerda (e) e à direita (d), em fração da
+     *  largura; [largura, começo, fim] quando o traço ocupa só parte da altura (o resto da beira pode ter a letra da alternativa) */
+    e?: number | [number, number, number]; d?: number | [number, number, number] };
   prova?: string;
   /** texto e transcrição ficam em <m>/txt/<conteúdo>.json (carregados com a questão, para o banco ficar leve) */
   txt?: 1;

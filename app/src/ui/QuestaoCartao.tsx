@@ -49,8 +49,9 @@ export function ImgPrint({ src, alt, np, lupa = false }: { src: string; alt: str
     : lupa ? { clipPath: `inset(${pct(np.ch)} 0 ${pct(np.ph)} 0)` } : { marginTop: pct(-(np.cw || 0)), marginBottom: pct(-(np.pw || 0)) };
   const tampas: CSSProperties[] = [];
   if (np.m) tampas.push({ left: pct(np.m[0]), top: pct(np.m[1]), width: pct(np.m[2] - np.m[0]), height: pct(np.m[3] - np.m[1]), ...(np.f ? { background: np.f } : {}) });
-  if (np.e) tampas.push({ left: 0, top: 0, width: pct(np.e), height: '100%' });
-  if (np.d) tampas.push({ right: 0, top: 0, width: pct(np.d), height: '100%' });
+  const lado = (v: NonNullable<typeof np.e>, onde: CSSProperties) => { const [l, y0, y1] = Array.isArray(v) ? v : [v, 0, 1]; tampas.push({ ...onde, top: pct(y0), width: pct(l), height: pct(y1 - y0) }); };
+  if (np.e) lado(np.e, { left: 0 });
+  if (np.d) lado(np.d, { right: 0 });
   const caixa = (
     <span className="np-caixa" style={estilo}>
       <img src={src} alt={alt} data-fora={(np.cw || 0) + (np.pw || 0)} />
