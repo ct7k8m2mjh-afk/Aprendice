@@ -252,21 +252,27 @@
    "pista": "Identifique uma base horizontal e a altura (diferença de pressão) do paralelogramo.",
    "passos": [
     {
-     "faz": "Leia os vértices",
-     "conta": "A (5 ; 20) | B (10 ; 40) | C (20 ; 40) | D (15 ; 20) — V em m³, P em kPa",
-     "porque": "As linhas tracejadas marcam os valores.",
+     "faz": "Troque trabalho por área",
+     "conta": "W = área dentro do ciclo",
+     "porque": "A área sob a linha é o trabalho: pressão (altura) vezes variação de volume (largura). Na ida por cima (A, B, C) o gás se expande e entrega; na volta por baixo (C, D, A) recebe. Sobra a área de dentro, positiva no sentido horário.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a base e a altura",
-     "conta": "base BC = 20 − 10 = 10 m³ | altura = 40 − 20 = 20 kPa",
-     "porque": "BC e AD são horizontais e têm o mesmo comprimento (AD = 15 − 5 = 10 m³).",
+     "faz": "Escolha a fórmula da área",
+     "conta": "W = base × altura",
+     "porque": "BC e DA são horizontais, e AB e CD são paralelos: a figura é um paralelogramo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Leia a base e a altura",
+     "conta": "base = 20 − 10 → base = 10 m³ | altura = 40 − 20 → altura = 20 kPa",
+     "porque": "A base BC vai de 10 a 20 no eixo do volume. A altura é a distância entre as pressões 20 e 40.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a área",
-     "conta": "W = 10 × 20 = 200 kPa · m³ = 200 kJ",
-     "porque": "kPa × m³ = kJ. Sentido horário: trabalho positivo. É a alternativa D.",
+     "faz": "Calcule",
+     "conta": "W = 10 × 20 → W = 200 kJ",
+     "porque": "Pascal vezes metro cúbico dá joule. O quilo (mil) do kPa passa para o resultado: m³ vezes kPa dá kJ. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -274,11 +280,11 @@
    "checagem": "Pelas etapas: o trabalho na expansão por cima (A → B → C) é a área sob AB e BC, 150 + 400 = 550 kJ; na compressão por baixo (C → D → A), o gás recebe 150 + 200 = 350 kJ. Total: 550 − 350 = 200 kJ.",
    "erradas": {
     "A": "Sai de trocar o sinal: −200 kJ seria o trabalho num ciclo anti-horário. O ciclo é horário, então o trabalho é positivo.",
-    "B": "Não confere: o módulo do trabalho é a área de 200 kJ, e o ciclo horário dá sinal positivo.",
-    "C": "Quem marca C usa a área do triângulo, base × altura/2: 10 m^3 × 20 kPa/2 = 100 kJ. Mas a figura é um paralelogramo, e a área é base × altura = 200 kJ.",
+    "B": "Junta dois enganos: usa a área do triângulo, 10 × 20/2 = 100, e o sinal do ciclo anti-horário. A figura é um paralelogramo e o ciclo é horário: +200 kJ.",
+    "C": "Quem marca C usa a área do triângulo: 10 × 20/2 = 100 kJ. Mas a figura é um paralelogramo, e a área é base vezes altura: 10 × 20 = 200 kJ.",
     "E": "Sai de calcular só a área sob BC: 40 kPa × 10 m³ = 400 kJ. Faltou descontar a compressão e somar a expansão AB."
    },
-   "armadilha": "Trocar o sinal do trabalho: no sentido horário, o trabalho do gás no ciclo é positivo.",
+   "armadilha": "Usar a área do triângulo, com o \"sobre 2\", e marcar C. A figura é um paralelogramo: base vezes altura, sem dividir.",
    "alerta": "",
    "essencial": {
     "pede": "O trabalho total do gás no ciclo ABCDA, percorrido no sentido horário.",
@@ -294,16 +300,24 @@
   ],
   "quadro": [
    {
-    "linha": "base = 20 − 10 = 10 m³",
-    "nota": "BC"
+    "linha": "W = área dentro do ciclo",
+    "nota": "horário: positivo"
    },
    {
-    "linha": "altura = 40 − 20 = 20 kPa",
-    "nota": "diferença de pressão"
+    "linha": "W = base × altura",
+    "nota": "paralelogramo"
    },
    {
-    "linha": "W = 10 × 20 = 200 kJ",
-    "nota": "área, horário +"
+    "linha": "base = 10 m³",
+    "nota": "volume"
+   },
+   {
+    "linha": "altura = 20 kPa",
+    "nota": "pressão"
+   },
+   {
+    "linha": "W = 200 kJ",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -316,7 +330,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0026"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0e95211a": {
   "n": "26",

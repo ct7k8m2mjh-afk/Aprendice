@@ -773,21 +773,27 @@
    "pista": "Imagine o retângulo de altura P_A de V_A a V_C: que pedaço dele não está sob o caminho?",
    "passos": [
     {
-     "faz": "Escreva o retângulo",
-     "conta": "P_A × (V_C − V_A)",
-     "porque": "Área se a pressão fosse P_A o tempo todo.",
+     "faz": "Troque trabalho por área",
+     "conta": "W = área sob o caminho ABC",
+     "porque": "No gráfico de pressão por volume, a área entre a linha e o eixo V é o trabalho W do gás, porque trabalho é pressão (altura) vezes variação de volume (largura).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o retângulo inteiro",
+     "conta": "retângulo = P_A × (V_C − V_A)",
+     "porque": "Seria o trabalho se a pressão ficasse em P_A de A até C. A altura é P_A e a base vai de V_A a V_C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva o triângulo que sobra",
-     "conta": "(1/2) × (P_A − P_C) × (V_C − V_B)",
-     "porque": "Acima da reta BC e abaixo de P_A há um triângulo que não é trabalho.",
+     "faz": "Calcule o pedaço que sobra",
+     "conta": "triângulo = (1/2) × (P_A − P_C) × (V_C − V_B)",
+     "porque": "De B a C a pressão cai em linha reta. O triângulo acima dessa reta fica fora da área sob o caminho: não é trabalho. Base V_C − V_B, altura P_A − P_C, e a área é metade de base vezes altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "W = P_A(V_C − V_A) − (1/2)(P_A − P_C)(V_C − V_B)",
-     "porque": "É a alternativa A.",
+     "conta": "W = retângulo − triângulo → W = P_A × (V_C − V_A) − (1/2) × (P_A − P_C) × (V_C − V_B)",
+     "porque": "O retângulo contou o triângulo a mais, por isso ele sai. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -799,7 +805,7 @@
     "D": "Sai de somar o retângulo (P_A − P_C)(V_C − V_B): a área sob BC fica abaixo de P_A, então algo tem de ser subtraído.",
     "E": "Sai de usar a pressão P_A no caminho todo: P_A(V_C − V_A) esquece que a pressão cai de B para C."
    },
-   "armadilha": "Subtrair o retângulo inteiro em vez do triângulo, ou somar o que devia subtrair.",
+   "armadilha": "Descontar um retângulo no lugar do triângulo, sem o 1/2, e marcar B. A reta BC corta esse retângulo ao meio.",
    "alerta": "",
    "essencial": {
     "pede": "O trabalho do gás no processo ABC (isobárica e depois reta descendente).",
@@ -815,16 +821,20 @@
   ],
   "quadro": [
    {
-    "linha": "retângulo: P_A × (V_C − V_A)",
+    "linha": "W = área sob o caminho ABC",
+    "nota": "trabalho"
+   },
+   {
+    "linha": "retângulo = P_A × (V_C − V_A)",
     "nota": "altura P_A"
    },
    {
-    "linha": "triângulo: (1/2)(P_A − P_C)(V_C − V_B)",
-    "nota": "acima de BC"
+    "linha": "triângulo = (1/2) × (P_A − P_C) × (V_C − V_B)",
+    "nota": "acima da reta BC"
    },
    {
-    "linha": "W = P_A(V_C − V_A) − (1/2)(P_A − P_C)(V_C − V_B)",
-    "nota": "subtrai"
+    "linha": "W = P_A × (V_C − V_A) − (1/2) × (P_A − P_C) × (V_C − V_B)",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -837,7 +847,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0026"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcf70fd45": {
   "n": "63",
