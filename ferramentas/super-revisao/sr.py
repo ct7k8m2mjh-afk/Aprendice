@@ -233,7 +233,8 @@ def cmd_aplica(fp, simula=False):
                     raiz = c.split('.')[0]
                     alvo = reg if raiz in FORA else reg['resolucao']
                     antes[qid][c] = troca(alvo, c, v)
-                reg.setdefault('super_revisao', []).append('2026-11-23')
+                if not os.environ.get('SEM_MARCA'):  # correção em massa não conta como super revisão
+                    reg.setdefault('super_revisao', []).append('2026-11-23')
             else:
                 # resolução antiga: a camada guarda o registro inteiro corrigido (o converte.py troca pelo dele)
                 if qid not in d:
