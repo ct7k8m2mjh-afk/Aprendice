@@ -4,6 +4,43 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), nas primeiras propostas da página (a mais nova em cima),
 com antes e depois, claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
+## Rodada 17: primeiro acesso (22/12/2026, 17:55)
+O Aaron respondeu "certo" à rodada 16 e pediu, pelas palavras dele: "o continue de onde parou, ele só é para aparecer
+quando a gente inicia alguma matéria... pode ter alguma mensagem escrita, comece seus estudos... considere você um
+profissional de copywriting do mais alto nível... Em plano de hoje... esse plano de hoje escrito, o texto, ele ainda
+fica perdido ali... Talvez você pode colocar ele dentro de uma caixinha, um círculozinho... A meta da semana, eu
+preciso que você pense uma forma da gente montar essa meta da semana quando a gente quiser... Sua preparação para a
+Unesp, isso só deve aparecer quando eu escolher a prova... e meus resultados, eu acho que você pode esticar a tela.
+Então, tem algumas coisas que vão aparecer na tela só quando eu começar a fazer."
+
+O que mudou (só opção 2, tema claro, 1440 e 1280), por cima da rodada 16:
+- **Primeiro acesso** (`?aluno=novo`, o padrão): o cartão de cima pergunta "Qual prova você vai fazer?" com sete
+  provas (ENEM, Unesp, Fuvest, Unicamp, UFRGS, UFMG, UnB); o canhoto lima diz para que serve a escolha.
+- **Boas-vindas no lugar do Continue:** cartão `.nv-cont.bv17` com a folha de respostas 3D (objeto que já existia),
+  título, uma frase e o botão "Escolher a matéria", que leva ao plano. Três textos para o Aaron escolher
+  (`mudaTexto17(1|2|3)`): "Boas-vindas ao Aprendice", "Comece seus estudos", "Sua aprovação começa por uma questão".
+  O "Continue de onde parou" só aparece depois que o aluno clica em "Começar" num cartão do plano.
+- **Título do Plano de hoje numa cápsula** (`.pc15-cab`): os livros, o título, a contagem e a pausa numa peça só,
+  clara (papel) ou escura (a cor da aba da prova), `mudaPlano17('clara'|'escura')`.
+- **Meta da semana criada na caixa:** convite "Quantas questões você quer resolver por semana?" com 50, 100, 150 e
+  200; criada, mostra 0 de N, o ritmo por dia e o botão "Mudar" (reabre a escolha, com "Cancelar").
+- **Preparação só com a prova:** sem prova o bloco não existe na tela e "Meus resultados" ocupa a linha inteira
+  (texto à esquerda, pista à direita, sem bandeiras de nota, botão "Fazer o primeiro simulado"). Com a prova, a
+  Preparação entra com 0 de 72 temas e "Por onde começar" (as três matérias com mais temas).
+- **Já estudando** (`?aluno=ativo`): a tela da rodada 16, com a cápsula e o "Mudar" na meta.
+- Telas de passagem coerentes: Configurações mostra a meta e a prova escolhidas; Simulados sem notas inventadas
+  para quem ainda não fez nenhum.
+
+Para o Josué decidir: a meta criada e mudada no Início (hoje vem do cadastro; os valores são suposição minha); a
+prova escolhida no Início; os blocos que só aparecem com o uso; "esticar" lido como "ocupa a linha inteira enquanto
+a Preparação não está".
+
+Conferência: `t17.cjs` (202 testes: 1440, 1280 e a página do artefato em iPad deitado, em pé e computador, com
+toque) e `reg16.cjs` (156 testes da rodada 16 sobre o estado "já estudando"), todos passando; prints em 1440 e 1280.
+Não conferido: Safari de iPad de verdade (só Chromium com toque), Lighthouse e tema escuro (fora por ordem do Aaron).
+Fontes em `fonte-rodada-17/`: `r17.css`, `r17.js`, `r17.py`, `r17_comparacao.py`, `r17_indice.py`, `t17.cjs`,
+`reg16.cjs`, `ver17.cjs`, `inicio-pro17.html`.
+
 ## Rodada 16: títulos variados e plano sem caixa (22/12/2026, 16:59)
 O Aaron viu a rodada 15 (com os títulos no marca-texto) e pediu, pelas palavras dele: "os títulos com um ícone e esse
 negócio verde embaixo está muito repetitivo. Eu quero que você dê uma variada... Do flashcards pode tirar. Da meta da
