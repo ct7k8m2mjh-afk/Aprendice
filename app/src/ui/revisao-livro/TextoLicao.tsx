@@ -21,11 +21,30 @@ interface Desenho {
   /** só este trecho do texto é desenhado (Folha de véspera: o que o aluno marcou) */ recorte?: [number, number];
   /** palavras da busca a destacar */ toks?: string[];
   /** trechos em negrito além dos marcados no texto */ fortes?: string[];
+  /** letra à mão (ficha de fórmulas): os sinais que a Caveat não tem saem desenhados no traço da caneta */ mao?: boolean;
+}
+
+/** Na letra à mão, os sinais que a Caveat não tem ("≈", "≠", "θ", setas...) saem desenhados no traço da caneta, com as
+ *  medidas do site (ui/maoGlifos.tsx). O "π" vem da Kalam, um pouco menor (.lv-pi). O caractere continua no documento,
+ *  escondido (leitor de tela, copiar e colar). */
+function maoReact(v: string, k: string): ReactNode {
+  const out: ReactNode[] = [];
+  let texto = '', n = 0;
+  const solta = () => { if (texto) { out.push(<Fragment key={`${k}g${n++}`}>{texto}</Fragment>); texto = ''; } };
+  for (const ch of v) {
+    if (ch === 'π') { solta(); out.push(<span key={`${k}g${n++}`} className="lv-pi">π</span>); continue; }
+    const g = GLIFOS_MAO[ch];
+    if (!g) { texto += ch; continue; }
+    solta();
+    out.push(<Fragment key={`${k}g${n++}`}><svg className="mao-g" viewBox={`0 0 ${g.w} 100`} aria-hidden="true" focusable="false" style={{ width: `${g.w / 100}em` }}><path d={g.d} /></svg><span className="sr">{ch}</span></Fragment>);
+  }
+  solta();
+  return out;
 }
 
 /** pedaços de um texto com os trechos de `fortes` em negrito (a primeira vez que cada um aparece) e as palavras da busca */
 function comFortes(v: string, d: Desenho, k: string): ReactNode {
-  const marcado = (t: string, kk: string): ReactNode => (d.toks && d.toks.length
+  const marcado = (t: string, kk: string): ReactNode => (d.mao ? maoReact(t, kk) : d.toks && d.toks.length
     ? realca(t, d.toks).map((x, i) => (x.marca ? <mark key={kk + i}>{x.t}</mark> : <Fragment key={kk + i}>{x.t}</Fragment>))
     : t);
   if (!d.fortes || !d.fortes.length) return marcado(v, k);
@@ -108,14 +127,15 @@ function mat(ns: NoMat[], d: Desenho, k: string, inteiro = false): ReactNode[] {
   });
 }
 
-export function TextoLicao({ t, marca, fortes, faixas, recorte }: {
+export function TextoLicao({ t, marca, fortes, faixas, recorte, mao }: {
   t: string;
   /** palavras da busca a destacar */ marca?: string[];
   /** trechos em negrito além dos marcados no texto (Folha de véspera) */ fortes?: string[];
   /** marca-texto do aluno: trechos [começo, fim) do texto corrido (`textoPuro`) */ faixas?: [number, number][];
   /** desenha só este trecho do texto corrido */ recorte?: [number, number];
+  /** na letra à mão (a conta da ficha) */ mao?: boolean;
 }) {
-  const d: Desenho = { pos: 0, faixas, recorte, toks: marca, fortes };
+  const d: Desenho = { pos: 0, faixas, recorte, toks: marca, fortes, mao };
   return (
     <>
       {partesTexto(t).map((p, i) => {
