@@ -115,7 +115,8 @@ Se o trecho da prova basta, `depende_da_obra: false`.
   A conferência achou 15 questões assim em 50, quase todas por descuido: o código era o do assunto
   do texto de apoio (literatura, porque o texto era de um romance) e não o do que a questão cobra.
 - `fontes`: sempre lista vazia `[]` (esta etapa não abre a web; quem confere o lote acrescenta as fontes que abriu).
-- `caminhos`: opcional em Português; se houver um segundo jeito bom de chegar à resposta, uma linha.
+- `caminhos`: não escreva (o esquema de saída desta etapa não aceita o campo). Quem confere o lote acrescenta quando
+  houver um segundo caminho de verdade.
 
 ## Você NÃO tem acesso à web (regra absoluta)
 Você não consegue abrir página nenhuma nesta etapa. Por isso **`fontes` é sempre lista vazia
@@ -166,6 +167,9 @@ Mais uma: um `equivoco` é o ERRO de quem marcou aquela letra, com nome de erro
 mencione o gabarito.
 
 ## `caminhos` é o OUTRO jeito de resolver, não o mesmo
+Nesta etapa você NÃO escreve `caminhos` (o esquema de saída não aceita o campo); quem confere o lote é que
+acrescenta, por esta regra:
+
 O campo `caminhos` existe para guardar um caminho **diferente** do que está nos `passos` — o segundo
 jeito de chegar à resposta (fica nos dados; a correção mostra só os 4 blocos). Se a ideia escrita ali é a mesma dos passos com outras
 palavras ("eliminação pela afirmativa IV", quando os passos já eliminaram pela IV), o campo não

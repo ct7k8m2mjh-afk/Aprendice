@@ -155,7 +155,7 @@ Regras de redação específicas de História:
 - **Roteiro:** legenda e data (`localizar`) → descrever o que se vê, elemento por elemento (`localizar`, com a descrição na `conta`) → símbolo ou contraste que carrega a mensagem (`comparar`) → mensagem ligada ao contexto (`concluir`).
 - **Ideia-chave:** descreva antes de interpretar. No calendário medieval com um trabalho agrícola por mês, o tempo é natural, regido pelas estações (Profa Anelize).
 - **Armadilha:** interpretar pelo gosto atual da imagem em vez dos elementos dela.
-- **Distratores típicos:** conceito de época posterior ("controle das horas" pelo relógio industrial, visão "romântica" bucólica); leitura religiosa que a imagem não mostra.
+- **Distratores típicos:** conceito de época posterior (visão "romântica" bucólica); leitura que a imagem não mostra ("controle das horas", leitura religiosa).
 
 ### 5. Letra de música, poema ou obra de arte como fonte política
 - **Reconhecer:** canção, peça ou filme ligado à ditadura, à Era Vargas ou à escravidão.
@@ -196,7 +196,7 @@ Regras de redação específicas de História:
 - **Reconhecer:** data explícita no texto, ou alternativas com termos de épocas diferentes.
 - **Roteiro:** fixar a data da fonte (`localizar`) → datar cada alternativa por século (`comparar`) → eliminar o que é posterior ou anterior (`eliminar`) → concluir.
 - **Ideia-chave:** a alternativa certa tem de caber na data. "Se a alternativa soa moderna demais, desconfie" (Vestibular em 5).
-- **Armadilha:** termos atuais com cara de crítica correta ("jornada de trabalho" na Roma antiga; "partidos políticos" no século XVIII; "relógio" na Idade Média).
+- **Armadilha:** termos atuais com cara de crítica correta ("jornada de trabalho" na Roma antiga; "partidos políticos" no século XVIII).
 - **Distratores típicos:** anacronismo para frente; conceito de período anterior (mercantilismo na Primeira República); confusão de regime (absolutismo no Brasil republicano).
 
 ### 11. Dados numéricos (tabela, gráfico, porcentagem)
@@ -250,7 +250,7 @@ Fazem bem, e as resoluções do app devem reproduzir:
 - **Montam um esqueminho fixo do tema antes de julgar itens**: a lista de "antis" do Iluminismo e o desenho das duas alianças da Primeira Guerra (Questões de Vestibular). No app: `antes.formulas` em linha.
 - **Ligam a palavra do texto à palavra da alternativa**: "sertões" no texto e "integrar as regiões" na alternativa, sobre a Impressão Régia (Aprova Total). No app: último passo `concluir`.
 - **Nomeiam o distrator mais forte e dizem por que perde**: "origem × nascimento" (universidades × conquista da América) e a letra D "fortíssima" sobre as cidades imperiais (Plataforma Memorize). No app: um passo `eliminar` e a `armadilha`.
-- **Eliminam por anacronismo de forma explícita**: relógio e romantismo na Idade Média (Profa Anelize), jornada de trabalho em Roma (Aprova Total), partidos políticos no século XVIII (Historizando).
+- **Eliminam por anacronismo de forma explícita**: romantismo na Idade Média (Profa Anelize; o relógio, que ela também cita, não serve de exemplo: ver a lista de erros abaixo), jornada de trabalho em Roma (Aprova Total), partidos políticos no século XVIII (Historizando).
 - **Separam leis e conceitos de nome parecido**: Lei Saraiva × Saraiva-Cotegipe (Aprova Total); talha × corveia × banalidades (História Digital).
 - **Comentam todas as alternativas**, inclusive as fáceis (Explicaê, Aprova Total na maioria dos vídeos, Questões de Vestibular, Historizando).
 - **Lembram que verdadeira não é o mesmo que certa**: "Cuidado com a alternativa verdadeira que não responde ao comando"; "Se não está no texto, desconfie" (Vestibular em 5); "evitar buscar o que é verdade no mundo, e sim o que o texto está dizendo" (Aprova Total).
@@ -273,6 +273,7 @@ Erros factuais encontrados nas anotações (não reproduzir):
 - "Os analfabetos só passaram a votar com a Constituição de 1988": o voto do analfabeto foi aprovado por emenda constitucional em 1985 e mantido, como facultativo, em 1988.
 - Discurso colonial de Jules Ferry datado de 1895; o discurso mais citado de Ferry na Câmara é de 1885. Confira a data na prova antes de usar.
 - Impressão Régia de 1808 classificada como "Brasil Imperial": é período joanino. O Brasil foi elevado a Reino Unido em 1815 e se tornou Império em 1822.
+- "Não havia relógio mecânico ou controle de horas na Idade Média": relógios mecânicos de torre já funcionavam em cidades europeias no século XIV. No calendário do século XV, o "controle das horas" cai porque a imagem mostra o trabalho de cada mês, e não as horas do dia.
 
 ## Exemplo completo
 

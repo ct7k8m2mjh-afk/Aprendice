@@ -7,11 +7,11 @@ Comentário dele sobre o mapa: os textos estavam parecidos demais e não deixava
 ## O que é
 - Entrada: mapa do capítulo com um único ponto de partida ("Começar pelo começo"); paradas só com número e título.
 - Lição: livro em página dupla; a pergunta primeiro, um parágrafo por vez, figura animada na página ao lado, exemplo escrito à mão passo a passo.
-- Fecho de cada parada: "Guarde", "Cuidado", "Entendi" ou "Ainda não" (pintam o mapa).
+- Fecho de cada parada: "Guarde", "Cuidado", "Entendi" ou "Ainda não" (pintam o mapa). (Dono, 21/12/2026: saem "Entendi" e "Ainda não", e o progresso vira "parada lida"; regra R9 em `fichario/PLANO.md`. Os dois continuam no site até o Fichário ser montado.)
 - "Errei uma questão" acende o caminho até a parada da dúvida. Fim: "Confira se entendeu" e "Folha de véspera".
 
 ## No site (13/12/2026)
-Levada ao site em Matemática: `/m/mat/geral` abre o livro (as outras matérias continuam na tela de tópicos). O capítulo "Ciclo trigonométrico e arcos" (M10.4) está completo; os outros 112 tópicos abrem no mesmo livro com o resumo da revisão geral. Só computador (1280 e 1440). Ainda não publicado no link público.
+Levada ao site em Matemática: `/m/mat/geral` abre o livro (as outras matérias continuam na tela de tópicos). O capítulo "Ciclo trigonométrico e arcos" (M10.4) está completo; os outros 112 tópicos abrem no mesmo livro com o resumo da revisão geral. Só computador (1280 e 1440). No link público desde 15/12/2026.
 - Código: `app/src/telas/RevisaoLivro.tsx`, `app/src/ui/revisao-livro/`, `app/src/estilo/livro.css`, regras em `app/src/logica/revisaoLivro.ts`; testes em `app/src/testes/revisaoLivro.test.ts`.
 - Conteúdo em dados: `docs/revisao/mat/licoes/M10.4.json`, formato em `docs/revisao/FORMATO-LICAO.md`.
 - Extras aprovados pelo dono em 13/12/2026 e já no site: marca-texto do aluno (vai para a Folha de véspera) e o palpite escrito na pergunta (volta no fecho). Não entra: "Só 5 minutos" (Não). O mapa da matéria inteira entrou com o desenho Tabuleiro (abaixo).
@@ -27,7 +27,7 @@ Levada ao site em Matemática: `/m/mat/geral` abre o livro (as outras matérias 
 
 ## Pendências
 - Lacunas de conteúdo do capítulo apontadas pela lente de fatos: redução e côngruos em radianos com exemplo; caminho de volta (valor → ângulos); simetrias (arco negativo, suplementares, complementares); tangente no ciclo; secante, cossecante e cotangente; uso de −1 ≤ sen x ≤ 1; arcos em radianos sem π; aplicações de comprimento de arco.
-- Pergunta aberta na página de aprovação: o fundo padrão (`fundo-padrao`).
+- Fundo (resolvido em 13/12/2026): o dono recusou `fundo-padrao` e aprovou `fundo-a`, opção fA2 (`DESIGN.md`, "Fundo de todas as abas").
 - Só computador foi desenhado e feito; celular e tablet ficam para quando o dono retomar (regra "Só computador, por enquanto").
 - Lições dos outros 112 tópicos de Matemática: a escrever, cada uma passando pelas lentes (princípio 3).
 

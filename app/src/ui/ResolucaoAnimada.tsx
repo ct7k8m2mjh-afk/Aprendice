@@ -12,7 +12,7 @@ import { Icone } from './Icone';
 /**
  * RESOLUÇÃO ANIMADA (comando 20): um único motor para todas as resoluções, a partir de `res.passos` (ou `res.quadro`).
  * A conta é escrita à mão, passo a passo; em cada passagem os termos se movem na tela (logica/motorConta.ts diz de onde
- * cada termo vem; ui/motorAnima.ts anima). Texto (Biologia, Química, Português): cada passo entra em sequência, com o
+ * cada termo vem; ui/motorAnima.ts anima). Texto (Biologia, Química): cada passo entra em sequência, com o
  * marca-texto no termo-chave.
  *
  * O que está no DOM é sempre o estado final de cada passo, igual ao texto dos dados (testado em motorConta.test.ts);

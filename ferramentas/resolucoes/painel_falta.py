@@ -7,7 +7,7 @@ registros dos lotes (todas as partes -p<k> e os lotes -pend-), de app/conteudo-f
 (indisponível, anulada pelo Aprendice ou de outra matéria). Itens com "auto" têm o detalhe escrito aqui.
 Demais itens: docs/resolucoes/o-que-falta.json (lista mantida pela coordenadora; marque "estado": "feito" ao concluir).
 Uso: cd app && python3 scripts/converte.py && cd .. && python3 ferramentas/resolucoes/painel_falta.py
-Depois publique o HTML no mesmo artefato (URL em docs/resolucoes/COORDENACAO.md, seção Publicação).
+Depois publique o HTML no mesmo artefato (URL em docs/resolucoes/COORDENACAO.md, seção Painel "O que falta no Aprendice").
 """
 import datetime
 import hashlib
@@ -232,7 +232,7 @@ SCRIPT = '''<script>
 
 def gera():
     pal = json.load(open(PALETA))['materias']
-    cor = lambda m, k: pal.get(m, pal.get('fil', {})).get(k, '#888')  # noqa: E731
+    cor = lambda m, k: pal.get(m, pal.get('fs', {})).get(k, '#888')  # noqa: E731
     sit = situacoes()
     no_site = site()
     lin = numeros(sit, no_site)

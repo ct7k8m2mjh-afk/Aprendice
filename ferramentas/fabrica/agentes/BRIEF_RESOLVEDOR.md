@@ -30,9 +30,9 @@ de questões REAIS de provas (o aluno vê o print fiel da prova). Público: alun
 7. **Matemática: a conta é animada, linha por linha** (`quadro`, OBRIGATÓRIO em Matemática e em toda questão com conta
    — Física, Química): escreva a conta como o aluno escreveria no caderno, uma linha por vez, cada linha com uma nota
    curta do que foi feito. O site escreve as linhas à mão, em sequência, e **move os termos na tela** (CLAUDE.md,
-   "Como o site ensina"): em cada linha, `mov` diz o que se move — o x que atravessa o igual e troca de sinal, o número
+   "Como o site ensina"): ele descobre sozinho o que se move, comparando cada linha com a anterior — o x que atravessa o igual e troca de sinal, o número
    que passa multiplicando/dividindo, os números da fração que viajam na multiplicação cruzada, o que é cancelado
-   (riscado). **Fração sempre empilhada na tela:** nos dados, escreva `a/b` ou `(expressão)/(expressão)` no `quadro` e em qualquer texto (o site empilha sozinho);
+   (riscado). Por isso, uma transformação por linha, sem pular passagem. **Fração sempre empilhada na tela:** nos dados, escreva `a/b` ou `(expressão)/(expressão)` no `quadro` e em qualquer texto (o site empilha sozinho);
    nunca `\frac{}{}` (a correção do site não lê LaTeX) nem "3 sobre 5" por extenso. Física sem conta (conceitual): o `quadro` mostra a relação usada e o
    raciocínio em linhas ("F = m·a → a dobra se F dobra"); Matemática e Física nunca ficam sem `quadro` (dono, 13/11/2026).
 8. **O que o aluno vê na correção** (4 blocos, nesta ordem): "Por que eu errei" (vem de `erradas[letra marcada]`:
@@ -67,10 +67,9 @@ de questões REAIS de provas (o aluno vê o print fiel da prova). Público: alun
   "caminhos": [ { "nome": "eliminação", "ideia": "outra maneira de chegar à resposta, em 1–2 frases" } ],
   "quadro": [                            // a conta no caderno (obrigatório em Matemática e em questões com conta)
     { "linha": "2x + 3 = 11", "nota": "o que o enunciado diz" },
-    { "linha": "2x = 11 − 3", "nota": "passe o 3 para o outro lado, trocando o sinal", "destaque": "− 3",
-      "mov": [ { "termo": "+ 3", "de": "esquerda", "para": "direita", "vira": "− 3", "como": "atravessa o igual" } ] },
+    { "linha": "2x = 11 − 3", "nota": "passe o 3 para o outro lado, trocando o sinal", "destaque": "− 3" },
     { "linha": "2x = 8", "nota": "faça a conta: 11 − 3 = 8" },
-    { "linha": "x = 8/2", "nota": "o 2 que multiplica passa dividindo", "mov": [ { "termo": "2", "de": "esquerda", "para": "denominador", "vira": "2", "como": "passa dividindo" } ] },
+    { "linha": "x = 8/2", "nota": "o 2 que multiplica passa dividindo" },
     { "linha": "x = 4", "nota": "divida 8 por 2" }
   ],
   "visual": { "cabe": false, "porque": "…", "tipo": "nenhum|diagrama|grafico|fluxo|figura|linha-do-tempo", "roteiro": "se cabe: o que aparece, quadro a quadro" },

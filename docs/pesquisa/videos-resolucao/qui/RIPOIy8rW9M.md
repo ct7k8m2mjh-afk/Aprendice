@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=RIPOIy8rW9M | modelo: gemini-3.1-flash-lite | analisado em 2026-11-05 -->
 #  ENEM, UECE, UVA
 
+> Nota de 22/12/2026: a prova é da UECE (Universidade Estadual do Ceará), Vestibular 2025.2, questão 53 (`app/conteudo-fonte/provas/uece-2025-2`), e não da "UES".
+
 - Canal: Química com Prof. Eduardo 
 - Link: https://www.youtube.com/watch?v=RIPOIy8rW9M
 - Duração: 5 min

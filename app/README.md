@@ -56,8 +56,8 @@ São mais de 1.600 testes (contagem de 21/12/2026). Eles conferem, entre outras 
 node scripts/fluxo.cjs
 ```
 
-Com o `npm run dev` rodando, esse script percorre no navegador os fluxos principais, como um aluno (ele e o `prints.cjs` precisam do Playwright, que não vem no `npm install`: `npm i -g playwright@1.63.0 && npx playwright install --with-deps chromium`; se o script não achar o módulo, rode com `NODE_PATH=$(npm root -g)`):
-1. boas-vindas;
+Com o `npm run dev` rodando, esse script percorre no navegador os fluxos principais, como um aluno, em 1440 px no tema claro e em 1280 px no escuro (só computador, por enquanto). Para conferir outro endereço (um site montado, por exemplo), passe-o no fim: `node scripts/fluxo.cjs http://127.0.0.1:4830/` (ele e o `prints.cjs` precisam do Playwright, que não vem no `npm install`: `npm i -g playwright@1.63.0 && npx playwright install --with-deps chromium`; se o script não achar o módulo, rode com `NODE_PATH=$(npm root -g)`):
+1. login de demonstração e boas-vindas;
 2. responder uma questão;
 3. recarregar e conferir que o progresso ficou;
 4. revisão;
@@ -65,13 +65,13 @@ Com o `npm run dev` rodando, esse script percorre no navegador os fluxos princip
 6. treino geral;
 7. simulado de prova inteira;
 8. importação do progresso do protótipo;
-9. tema escuro e busca.
+9. troca de tema e busca.
 
 ```bash
 DEMO=1 node scripts/prints.cjs pasta-de-saida
 ```
 
-Tira os prints de todas as telas nos temas claro e escuro, em celular (390 px) e computador. Com `DEMO=1`, usa progresso de demonstração.
+Tira os prints das telas do site nos temas claro e escuro, em 1280 e 1440 px (só computador, por enquanto). Depois da pasta, aceita um filtro (parte do nome da tela ou da vista, como `questao` ou `1440-escuro`) e o endereço do site: `node scripts/prints.cjs pasta-de-saida questao http://127.0.0.1:4830/`. Com `DEMO=1`, usa progresso de demonstração (lido de `public/conteudo/`).
 
 ## Onde está cada coisa
 | Pasta | O que tem |

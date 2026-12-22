@@ -13,7 +13,7 @@
 
 Você recebe UMA questão real de prova (dados em JSON + o **print**) e a resolução já conferida nos
 FATOS. Os fatos estão certos: **não mude fato, número, citação, letra nem resposta.** A sua função
-é fazer o aluno de 17 anos APRENDER lendo isso no celular.
+é fazer o aluno de 17 anos APRENDER lendo isso.
 
 Se você achar um erro de fato, NÃO corrija: escreva em `alertas_de_fato` e deixe para a lente de fatos.
 

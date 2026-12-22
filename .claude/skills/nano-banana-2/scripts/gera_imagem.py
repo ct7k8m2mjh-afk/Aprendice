@@ -43,8 +43,10 @@ def main():
     except urllib.error.HTTPError as e:
         print(f'Erro {e.code} da API do Gemini: {e.read().decode()[:600]}', file=sys.stderr)
         if e.code in (401, 403):
-            print('A chave do Gemini não está configurada como segredo de rede (host generativelanguage.googleapis.com, '
-                  'cabeçalho x-goog-api-key). Peça ao dono para cadastrá-la nas configurações do ambiente.', file=sys.stderr)
+            # 401/403 tem duas causas: chave não cadastrada ou cobrança na conta do Google (foi o caso em 21/12/2026)
+            print('Leia o erro acima. Causas possíveis: a chave do Gemini não está cadastrada como segredo de rede do '
+                  'ambiente (host generativelanguage.googleapis.com, cabeçalho x-goog-api-key), ou a conta do Google está '
+                  'sem crédito ou com problema de cobrança. Avise o dono com a causa certa.', file=sys.stderr)
         sys.exit(1)
 
     salvou = False

@@ -1,5 +1,7 @@
 # Livro de revisão: o caderno, 5 modelos (plano de 19/12/2026)
 
+> Nota de 22/12/2026: escolha feita. Em 21/12/2026 o dono aprovou o modelo 2, Fichário, e o plano que vale é `../fichario/PLANO.md`. As regras R8 e R9 dele substituem o que aqui e em `modelo-2.md` fala de "Na prova", "Cai na prova", níveis, "Revisado em" e "Entendi / Ainda não".
+
 Pedido do dono (19/12/2026): o livro que abre a partir do tabuleiro "não está bonito e nem profissional". Ele pediu:
 
 1. caderno **com linhas**, com os textos **e os textos dos desenhos** alinhados com elas;
@@ -27,14 +29,14 @@ A regra da pauta já existe no sistema de design para o "Caderno de fórmulas" (
 
 ## 2. O que vale para os 5 modelos
 
-**R1. Pauta na folha inteira.** Um passo de pauta por modelo (`--pauta`, entre 28 e 34px). A linha de base de todo texto da folha senta numa linha: título, pergunta, parágrafo, "Guarde", conta à mão, legenda e **todo rótulo de figura** (texto de SVG incluído). Alturas de linha, margens e alturas de blocos são múltiplos da pauta. Fração empilhada em conta à mão ocupa duas pautas; fração dentro de frase fica pequena, dentro da própria pauta. Conferência automática: `comum/confere-pauta.cjs` (desvio máximo de 1px). Só controles (botões, abas, campos) podem levar `data-livre`.
+**R1. Pauta na folha inteira.** Um passo de pauta por modelo (`--pauta`, entre 28 e 34px). A linha de base de todo texto da folha senta numa linha: título, pergunta, parágrafo, "Guarde", conta à mão, legenda e **todo rótulo de figura** (texto de SVG incluído). Alturas de linha, margens e alturas de blocos são múltiplos da pauta. Fração empilhada em conta à mão ocupa duas pautas; fração dentro de frase fica pequena, dentro da própria pauta. Conferência automática: `prototipos/comum/confere-pauta.cjs` (desvio máximo de 1px). Só controles (botões, abas, campos) podem levar `data-livre`.
 
 **R2. Sem degradê no meio.** Cada modelo resolve o encontro das páginas com um objeto nítido (espiral, argolas, costura) ou elimina o meio (bloco). Nenhuma sombra larga em lugar nenhum.
 
 **R3. Página cheia com conteúdo real.** Nenhuma área morta maior que 5 pautas seguidas. O que pode entrar (tudo já existe nos dados; nada é inventado):
 - do tópico: `pontos`, `pegadinha`, a figura descrita em `imagem.descricao` (desenhada em SVG), os tópicos vizinhos do capítulo, o próximo tópico;
 - da lição: `pergunta`, `texto`, `formula`, `exemplo`, `guarde`, a figura do ciclo, `antes`, `depois`, `na_prova`;
-- do banco: quantas questões reais o conteúdo tem, por nível, e de quais provas (`comum/dados-reais.js`), **só como informação**. Nenhum botão ou link abre questão: a aba Revisão é só conteúdo (dono, 11/11 e 07/12/2026; `docs/pedidos-do-dono.md`). A Folha de véspera já mostra esse número do mesmo jeito;
+- do banco: quantas questões reais o conteúdo tem, por nível, e de quais provas (`prototipos/comum/dados-reais.js`), **só como informação**. Nenhum botão ou link abre questão: a aba Revisão é só conteúdo (dono, 11/11 e 07/12/2026; `docs/pedidos-do-dono.md`). A Folha de véspera já mostra esse número do mesmo jeito;
 - do aluno: palpite, marca-texto, "Entendi / Ainda não", "Marcar como lido / para rever", e linhas para ele escrever (ideia nova, ver cada modelo).
 Linhas livres só contam como conteúdo quando são claramente para o aluno escrever.
 

@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=tnhjwWOcj4Q | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # SSA 2021 (2ª fase): Resolução da questão sobre solução tampão.
 
+> Nota de 22/12/2026: no passo 5 falta o sinal de menos: a conta é −(1,25 − 6) + 0,7 = 5,45. O resultado está certo.
+
 - Canal: quimica_mais
 - Link: https://www.youtube.com/watch?v=tnhjwWOcj4Q
 - Duração: 9 min

@@ -1,5 +1,7 @@
 # Imagens para gerar (caixa de imagem de cada subtema)
 
+> Nota de 22/12/2026: em Química, 47 subtemas têm duas ou mais descrições abaixo, mas o site aceita um arquivo só por subtema e o mostra em todos os resumos dele (`resumos_materia`, em `app/scripts/revisao.py`). E mais de 100 tópicos criados depois na revisão geral não estão nesta lista: confira `imagem.descricao` em `docs/revisao/<matéria>/geral.json`.
+
 Cada linha diz o que ilustrar. Nome do arquivo: `<id do subtema>.png` (ex.: B01.1.png), salvo em `docs/imagens/<matéria>/` (ex.: `docs/imagens/bio/B01.1.png`); no próximo build ele passa a aparecer no site (hoje, sem a imagem, nada aparece no lugar dela). Rótulos curtos em português, sem texto longo dentro da imagem.
 
 
@@ -1165,7 +1167,7 @@ Hoje, sem a imagem, nada aparece no lugar dela no site (revisão de 19/11/2026; 
 | FK08 | Teoria das ideias, alegoria da caverna e Demiurgo | Ilustração da alegoria da caverna e esquema da teoria das ideias (mundo sensível x mundo inteligível). |
 | FK09 | Pensamento político de Platão: A República, classes e justiça | Esquema das três classes da República e das três partes da alma (razão, vontade e desejo). |
 | FK10 | Aristóteles: relação com Platão, quatro causas, hilemorfismo, ato e potência | Detalhe de A Escola de Atenas (Rafael) com Platão apontando para o alto e Aristóteles com a palma para baixo; esquema das quatro causas da estátua. |
-| FK11 | Ética aristotélica: eudaimonia, virtude e justo meio | Esquema do justo meio (coragem entre covardia e imprudência). |
+| FK11 | Ética aristotélica: eudaimonia, virtude e justo meio | Esquema do justo meio (coragem entre a covardia, que é a falta, e a temeridade, que é o excesso). |
 | FK12 | Política aristotélica: formas de governo, justiça e zoon politikon | Tabela das formas de governo de Aristóteles (número de governantes x forma justa e corrompida) e balança em equilíbrio, símbolo da justiça. |
 | FK13 | Período helenístico e epicurismo | Mosaico de Alexandre (detalhe, c. 120 a.C., Nápoles) e busto de Epicuro. |
 | FK14 | Estoicismo | Busto de bronze de Marco Aurélio (séc. II d.C.) e esquema comparando epicurismo e estoicismo. |
@@ -1229,7 +1231,7 @@ Hoje, sem a imagem, nada aparece no lugar dela no site (revisão de 19/11/2026; 
 | SK27 | Marx: valor-trabalho, mais-valia, alienação, ideologia, revolução e religião | Capas dos livros de O capital (1867) e esquema da mais-valia com os valores do exemplo. |
 | SK28 | Apropriações da obra de Marx no século XX | Linha do tempo das revoluções socialistas (1917, 1949, 1959). |
 | SK29 | Quadro-resumo: Durkheim, Weber e Marx | Mapa mental Teorias clássicas (Durkheim, Weber e Marx) com os conceitos de cada um. |
-| SK30 | Antropologia, etnologia, evolucionismo, universalismo, Tylor e Morgan | Esquema dos três estágios de Tylor (selvageria, barbárie, civilização). |
+| SK30 | Antropologia, etnologia, evolucionismo, universalismo, Tylor e Morgan | Esquema dos três estágios do evolucionismo cultural, adotados por Tylor e sistematizados por Morgan (selvageria, barbárie, civilização). |
 | SK31 | Boas, Malinowski, Mauss e Lévi-Strauss: críticas ao evolucionismo | Foto de Malinowski com nativos das Ilhas Trobriand (1917–1918) e quadro dos autores da Antropologia. |
 | SK32 | Sociologia acadêmica no Brasil | Foto de uma das primeiras universidades brasileiras ou de um centro de pesquisa social. |
 | SK33 | Intérpretes do Brasil: Gilberto Freyre e Darcy Ribeiro | Capas de Casa-grande & senzala e de O povo brasileiro e retratos de Freyre e Darcy Ribeiro. |

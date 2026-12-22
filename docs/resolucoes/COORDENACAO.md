@@ -1,5 +1,7 @@
 # Coordenação das sessões de resolução
 
+> Nota de 22/12/2026: registro da coordenação das resoluções, de 13/11 a 01/12/2026 (com acréscimos até 21/12), com seções de épocas diferentes que se contradizem. Para trabalhar hoje valem o `CLAUDE.md` e `docs/coordenacao/LEIA.md` (quem faz o quê, entrega e publicação). Não siga daqui sem conferir: ids de sessões, ambientes e tarefas agendadas (a "COORDENADORA ATUAL" é de 13/11, e o ambiente de "Abrir sessão" não existe na conta aberta em 20/11); o vigia com `git fetch` a cada 2 minutos; e a "Rodada da conferência (a cada 3 horas)", substituída por "RODADA (a cada despertar)". O "prompt da seção abaixo" para trocar de coordenadora não existe neste arquivo.
+
 Arquivo de passagem entre coordenadoras. Leia inteiro antes de agir. Atualize no fim de cada ação o que mudou.
 Sistema refeito em 13/11/2026 a pedido do dono (lote maior, nenhuma sessão parada, nada de pedir permissão,
 coordenação só ativa quando há tarefa, economizar o limite semanal melhorando o método).

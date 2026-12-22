@@ -1,5 +1,10 @@
 # Super revisão — fluxo novo (dono, 02/12/2026)
 
+> Nota de 22/12/2026 (coordenação geral): **tela** ("como antes", passo 5) é só no computador, em 1280 e 1440 px, claro e
+> escuro (regra do dono de 13/12/2026; nada de 390). **Aluno leigo:** aqui está `haiku`, mas `papeis-sr5.md` diz
+> `sonnet` (coordenação, 03/12), e o fluxo de Geografia (`ferramentas/super-revisao/fluxo-geo/`) usa `sonnet`; qual vale, e
+> para quais matérias, está em aberto, e esta nota não muda o modelo.
+
 Vale para todas as matérias a partir do próximo lote. Substitui o ciclo "professor + aluno (2 etapas)" do
 `PROTOCOLO.md`; o resto do protocolo continua (o que se revisa é o SITE, regras de correção, registro, fim de matéria).
 

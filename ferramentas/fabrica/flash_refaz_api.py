@@ -16,8 +16,12 @@ Teto: US$ 25 (lote flash-refaz-*), registrado em fabrica_saida/gastos.csv como t
 
 Uso:
   python3 ferramentas/fabrica/flash_refaz_api.py roda <etapa>      (escritor|cego|fatos|didatica|fatos2|dic|dicfatos)
-  python3 ferramentas/fabrica/flash_refaz_api.py monta            (junta tudo em fabrica_saida/conteudo/flash-refaz/final.json)
+  python3 ferramentas/fabrica/flash_refaz_passos.py monta <m>      (junta a matéria em fabrica_saida/conteudo/flash-refaz/final/<m>.json)
   python3 ferramentas/fabrica/flash_refaz_api.py gasto
+
+ATENÇÃO: lote já rodado, com as instruções de 16/12/2026. REFAZER e EXTRA_FATOS ainda aceitam número com unidade como
+resposta, e a regra de 17/12/2026 é só conteúdo teórico para decorar, nunca resposta de conta (os cartões de conta foram
+refeitos depois, ver flash_refaz_teorico.py). Antes de rodar de novo, tirar isso das instruções.
 """
 import collections
 import copy

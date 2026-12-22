@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=qrL2OG4fmXI | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # ENEM 2025 GRAPH INTERPRETATION 
 
+> Nota de 22/12/2026: o gráfico da proporcionalidade inversa é uma hipérbole, não uma reta, e o da direta é uma reta que passa pela origem. Não use a regra "direta ou inversa é sempre uma reta", repetida abaixo.
+
 - Canal: Matemática Linda - Prof. PO (Paulo José) 
 - Link: https://www.youtube.com/watch?v=qrL2OG4fmXI
 - Duração: 3 min

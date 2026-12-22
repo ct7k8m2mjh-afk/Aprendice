@@ -1,5 +1,7 @@
 # Questões com suspeita de gabarito oficial errado (decisão do dono)
 
+> Nota de 22/12/2026: já decidido pelo dono (19 e 20/11/2026), por um terceiro caminho: estas questões aparecem no site como "Questão indisponível" (print visível, sem responder nem corrigir; fora de treinos e simulados), pela lista `app/conteudo-fonte/indisponiveis.json`. Não reabrir. O "Total: 53" é da lista de 19/11; com os acréscimos do fim da página são 76: 75 indisponíveis e a P02f0b3a0, anulada pela própria banca (`app/conteudo-fonte/anuladas-aprendice.json`).
+
 Gerado em 19/11/2026. Cada questão abaixo foi resolvida pela banca do Aprendice e a resposta não bate com o gabarito oficial publicado, sem errata da banca. Pelas regras, questão de prova não se altera: o dono decide, uma a uma (ou em bloco), entre:
 - **Fora do site** (como questão anulada), ou
 - **Entra com o gabarito oficial** e um aviso na resolução explicando a divergência.

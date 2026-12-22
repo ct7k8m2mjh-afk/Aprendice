@@ -35,7 +35,8 @@ banca publicou. Você recebe a questão, o **print** (que é a questão), a letr
 **(a) `decisao: "oficial"`** — a letra oficial é defensável (polêmica de leitura, critério da
 banca, convenção da área, ou o especialista simplesmente leu o comando errado). Escreva a
 resolução INTEIRA ensinando a chegar à letra oficial, no esquema abaixo, e explique no `alerta` o
-ponto sutil ou polêmico e por que a oficial prevalece. Esta é a saída esperada na maioria dos casos.
+ponto sutil ou polêmico e a leitura que faz a letra oficial ser a certa, sem frases como "o gabarito
+oficial prevalece" (erro 5, abaixo). Esta é a saída esperada na maioria dos casos.
 
 **(b) `decisao: "anular"`** — o gabarito oficial contraria FATO verificável (a afirmação oficial é
 falsa; a regra gramatical diz o contrário; a alternativa oficial não se sustenta no texto de jeito
@@ -94,6 +95,9 @@ Mais uma: um `equivoco` é o ERRO de quem marcou aquela letra, com nome de erro
 mencione o gabarito.
 
 ## `caminhos` é o OUTRO jeito de resolver, não o mesmo
+Nesta etapa você NÃO escreve `caminhos` (o esquema de saída não aceita o campo); quem confere o lote é que
+acrescenta, por esta regra:
+
 O campo `caminhos` existe para guardar um caminho **diferente** do que está nos `passos` — o segundo
 jeito de chegar à resposta (fica nos dados; a correção mostra só os 4 blocos). Se a ideia escrita ali é a mesma dos passos com outras
 palavras ("eliminação pela afirmativa IV", quando os passos já eliminaram pela IV), o campo não

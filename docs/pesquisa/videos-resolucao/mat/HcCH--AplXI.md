@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=HcCH--AplXI | modelo: gemini-3.5-flash-lite | analisado em 2026-11-05 -->
 # 👉 ENEM 2016 Math #28 - Density Comparison (difficult question)
 
+> Nota de 22/12/2026: na questão das densidades, d_A = 1,5 × 0,75 ÷ 1,2 = 0,9375 (1,125 é só a massa relativa de A). A ordem d_B < d_A < d_C está certa; confira a letra do gabarito na prova.
+
 - Canal: Matemática Rio com Prof. Rafael Procopio
 - Link: https://www.youtube.com/watch?v=HcCH--AplXI
 - Duração: 7 min
