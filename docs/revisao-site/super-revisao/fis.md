@@ -83,6 +83,13 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   registra que o preliminar da banca é A (visto só no resumo da busca: ricardobastos.com.br). Conferir a letra da 32 no PDF do definitivo
   (site bloqueado aqui). A letra não foi mudada; a explicação diz em que leitura a banca aceitou a frase. Pela regra de 13 e 19/11/2026,
   é candidata a "Questão indisponível" ou "anulada pelo Aprendice" (listas em `app/conteudo-fonte/`); não entrei nas listas: cada caso é decisão do dono.
+- **GABARITO CONTESTADO, O DONO DECIDE** P78bf7103 (Unicamp Indígena 2022 q19, F08.5; oficial D, acima da vela por condução): dois professores, sozinhos,
+  chegam à A (acima, por convecção), com certeza alta: ar quente que sobe é convecção, e o ar conduz mal. A D acerta a posição e erra o processo; só
+  valeria para um objeto encostado na chama, que o enunciado não cita. Não achamos errata (site da Comvest bloqueado aqui). Mesma candidata a
+  "Questão indisponível" ou "anulada pelo Aprendice". A letra não foi mudada; o texto avisa o aluno.
+- **Gabarito com ressalva** P7af99cc3 (Acafe 2025 Inverno q35, F08.5; oficial C): a V (soro frio, convecção) é discutível e se choca com a IV; o 1º
+  professor marcou C, com certeza média, e o 2º, D, com certeza baixa a média. A C vale lendo a V só como a troca no contato.
+- **Gabarito com ressalva** P1fe9a918 (URCA 2025.1 q5, F08.5; B): dois professores: B; a prova diz "final da manhã" onde caberia o começo dela.
 - **CONFERIR, OUTRA MATÉRIA** P2258b08b (UFRR 2024 q2, Português; gravada E): uma notícia do Estratégia diria que a questão 2 foi anulada por
   decisão judicial depois do definitivo. Só vimos o resumo da busca, e outra busca não achou a menção: é indício, não confirmação.
   https://vestibulares.estrategia.com/portal/noticias/ufrr-2024-gabarito-definitivo-e-retificado-por-decisao-judicial/
@@ -97,7 +104,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   letra E não muda. Sem resolução publicada para comparar (site do Objetivo bloqueado nesta sessão).
 - **Gabarito com ressalva** Pf3199817 (Unicentro 2027 q45, F03.6; oficial C): com 45°, a D, lida como soma de números, também
   dá o peso. C mantida; o alerta registra.
-- **Preliminares conferidos** P6d5868c2 (F08.3, C), P55d984ca (F08.3, A), Pea6efa87 (UFRR 2025, F05.1, D), P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
+- **Preliminares conferidos** P707f333f (F08.5, A), P9cfdd21a (F08.5, E), P6d5868c2 (F08.3, C), P55d984ca (F08.3, A), Pea6efa87 (UFRR 2025, F05.1, D), P535281aa (UNIRG 2027, F04.3, A), P0e5038b6 (UFT 2023.2, F04.3, A; se o definitivo trouxer B, vale o oficial), Pc5f97dfa (IME 2025, F04.3, A), Pdfed097c (UFRR 2026 q29, F04.1, D), Pb540af3d (IME 2024, A) e P5e3c2b4d (IME 2025, B): o professor, sozinho, chegou às mesmas letras.
 - **PROVA INTEIRA A CONFERIR: URCA 2027.1 (`urca-2027-1`)**: a banca publicou o gabarito definitivo em 13/11/2026 (há questões
   "NULA" no 1º dia), e o `prova.json` ainda usa o preliminar. Os PDFs não abrem nesta sessão (rede bloqueada):
   https://cdn.blog.estrategiavestibulares.com.br/vestibulares/wp-content/uploads/2026/11/Gabarito-Oficial-1o-dia.pdf e
