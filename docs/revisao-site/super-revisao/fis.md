@@ -80,6 +80,10 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - **PRINT ENTREGA A RESPOSTA** P98c3728a (Acafe 2026 inverno q29, F03.2): a alternativa B, a certa, está em negrito e com
   os traços de fração em vermelho (o recorte veio da prova comentada). Recortar do caderno comum, sem comentário. Busca
   por vermelho nos prints das 12 provas da Acafe: só esta (negrito sem vermelho não foi procurado).
+- PRINT, F03.2 (baixa, dá para resolver): P7e12eb0b (Unitins 2025/2 q4) com as alternativas noutra caixa e o topo do "A)"
+  encostado na borda; P8285e5e2 (Cederj 2020.1 q21) corta o índice "L" da D; Pd37dd3e5 (Santa Casa 2022 q49) traz um
+  pedaço do cabeçalho da questão seguinte; P2aace0af (UVA 2026.1 q39) inclui a caixa de rascunho; P15a8a17e (Unitins
+  2023/1 q3) emendado com leve desalinhamento; P6fa4dff4 e P47fd047c com restos da margem à esquerda.
 - PRINT P60369b64 (UFT 2022/2 q55, F03.2): a figura D está cortada embaixo (falta o chão); dá para resolver.
 - PRINT P5a880439 (Fatec 2022/2 q17, F03.1): os quadrinhos estão cortados na metade direita da página; a pergunta é
   justamente sobre o segundo quadrinho (dá para ver o foguete, mas não o título inteiro). Conferir também a q16, que usa
