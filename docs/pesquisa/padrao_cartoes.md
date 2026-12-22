@@ -5,6 +5,10 @@
 - "Flashcard também são cartões rápidos, então a pergunta não pode ser grande demais."
 - O que ele rejeitou: "Em que prova eu preciso saber que a alternativa que vai além do contexto do que o texto sustenta é extrapolação?" → NADA de cartão que pede só o NOME de um conceito de manual (metalinguagem: extrapolação, dêitico, rima rica, paráfrase, inferência…). O cartão treina o que a prova pede para FAZER ou EXPLICAR.
 
+## Pergunta para quem vai prestar vestibular (dono, 22/12/2026)
+- "As perguntas precisam ser melhores estruturadas… para estes usuários de acordo com o que necessitam saber para ser aprovados nas universidades." Critério completo (regras R1 a R12, com exemplos): `fabrica_saida/conteudo/flash-perguntas/CRITERIO.md`. Resumo: frase completa no registro de prova; o termo técnico que a banca usa; só o que a prova cobra (nunca curiosidade); nível de candidato; a pergunta não entrega a resposta; uma só resposta certa.
+- Em Matemática vale a regra de 17/12: cartão teórico, sem conta (a "conta mental curta" citada abaixo não vale mais).
+
 ## Regras de forma
 1. Frente: uma pergunta, uma ideia. Até ~90 caracteres. Em Português, quando a pergunta cita uma frase curta de exemplo, até ~150 caracteres no total.
 00. Flashcard é teórico, para decorar (dono, 17/12/2026): nada de conta nem fração como resposta; em Mat, Fís e Quí, o nome do conceito, fórmula, lei ou propriedade (ex.: lado do triângulo retângulo → Pitágoras).

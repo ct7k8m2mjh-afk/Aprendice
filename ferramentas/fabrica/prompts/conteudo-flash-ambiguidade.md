@@ -23,6 +23,10 @@ Para CADA pergunta:
    quase"). O programa compara com o `quase` do escritor: o que você listar em `outras_respostas_certas` e estiver
    em `quase` volta para o escritor (resposta certa não pode valer "quase").
 
+7. `regras_falhas`: as regras R1 a R12 de `fabrica_saida/conteudo/flash-perguntas/CRITERIO.md` (dono, 22/12/2026:
+   pergunta bem estruturada, para quem vai prestar vestibular) que a pergunta não cumpre, com `sugestao` de redação
+   que mantenha a mesma resposta. Aponte também quando a pergunta contém a resposta de outro cartão do lote.
+
 Não use a web. Não leia as respostas do escritor. Devolva o JSON do esquema com um item para cada pergunta recebida.
 
 ## Como a fábrica usa esta lente (piloto Bio e Quí, 16/12/2026)
