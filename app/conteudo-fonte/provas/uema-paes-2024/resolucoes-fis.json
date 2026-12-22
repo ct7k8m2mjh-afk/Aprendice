@@ -35,38 +35,32 @@
    "passos": [
     {
      "faz": "Converta a velocidade",
-     "conta": "108 km/h = 108/3,6 m/s = 30 m/s",
-     "porque": "g está em m/s²; com km/h o resultado sai errado.",
+     "conta": "v = 108/3,6 → v = 30 m/s",
+     "porque": "1 km tem 1000 m e 1 h tem 3600 s: por isso, de km/h para m/s, divide-se por 3,6. g está em m/s², então a velocidade v vai em m/s.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o alcance",
-     "conta": "A = 30²·sen 90°/10 = 900·1/10 = 90 m",
-     "porque": "A 45°, sen 2θ = sen 90° = 1: é o alcance máximo para essa velocidade.",
+     "conta": "d = (v² × 2 × sen θ × cos θ)/g | 2 × sen 45° × cos 45° = 2 × (√2)/2 × (√2)/2 = 1 | d = (30² × 1)/10 → d = 900/10 → d = 90 m",
+     "porque": "O alcance d é a velocidade horizontal, v × cos θ, vezes o tempo de voo (subida e descida), (2 × v × sen θ)/g. O ângulo θ = 45° e g = 10 m/s² vêm do enunciado. Com o 0,7 arredondado daria 0,98; o valor exato é 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a altura máxima",
-     "conta": "Hmáx = 900·(1/2)/(2·10) = 450/20 = 22,5 m",
-     "porque": "sen²45° = 1/2 (0,7² = 0,49, que arredonda para 0,5).",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "90 m e 22,5 m → B",
-     "porque": "Alcance e altura, na ordem pedida.",
+     "conta": "0 = (v × sen θ)² − 2 × g × H → H = (v² × sen² θ)/(2 × g) | H = (900 × 1/2)/(2 × 10) → H = 450/20 → H = 22,5 m",
+     "porque": "Torricelli liga velocidade e altura sem o tempo: a parte vertical da velocidade, v × sen θ, zera na altura máxima H. sen² 45° = 1/2 (com o 0,7 daria 0,49, quase 0,5). Alcance e altura, na ordem pedida: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 90 m de alcance e 22,5 m de altura máxima.",
    "checagem": "A 45°, a altura máxima é sempre um quarto do alcance: Hmáx/A = sen²θ/(2·sen2θ) = (1/2)/2 = 1/4, e 90/4 = 22,5 m. Fecha.",
    "erradas": {
-    "A": "Sai de não converter km/h: 108²/10 = 1166,4 m e 108²·(1/2)/20 = 291,6 m.",
-    "C": "Sai de usar senθ no lugar de sen2θ no alcance: 900·0,707/10 ≈ 63,6 m. A altura está certa.",
-    "D": "Sai de usar senθ no lugar de sen²θ na altura: 900·0,707/20 ≈ 31,8 m. O alcance está certo.",
-    "E": "Sai de esquecer o sen²θ na altura: 30²/20 = 45 m, como se a bola subisse na vertical com 30 m/s."
+    "A": "Sai de não converter km/h para m/s: 108²/10 = 1166,4 m e (108² × 1/2)/20 = 291,6 m. Com g em m/s², a velocidade tem de ser 30 m/s.",
+    "C": "Sai de esquecer 2 × cos θ no alcance: (900 × 0,707)/10 ≈ 63,6 m. Faltou multiplicar a velocidade horizontal pelo voo inteiro. A altura está certa.",
+    "D": "Sai de esquecer o quadrado do seno na altura: (900 × 0,707)/20 ≈ 31,8 m. O certo é sen² 45° = 1/2. O alcance está certo.",
+    "E": "Sai de usar os 30 m/s inteiros para subir: 30²/20 = 45 m, como num lançamento vertical. Só a parte vertical, 30 × sen 45°, faz a bola subir."
    },
-   "armadilha": "Usar 108 km/h direto com g = 10 m/s²: a conversão para 30 m/s é o trabalho real da questão.",
+   "armadilha": "Marcar A: usar 108 km/h direto na conta, com g em m/s². É preciso converter para 30 m/s.",
    "alerta": "Se o aluno usar sen 45° = cos 45° = 0,7 nas componentes (vx = vy = 21 m/s), obtém 88,2 m e 22,05 m, que não estão nas alternativas. O gabarito oficial (B) usa os valores exatos a 45°: sen 90° = 1 e sen²45° = 1/2. O 0,7 é só arredondamento; por isso as fórmulas com sen 2θ e sen²θ são o caminho mais seguro.",
    "essencial": {
     "pede": "Alcance e altura máxima de uma bola chutada a 108 km/h e 45°.",
@@ -82,20 +76,28 @@
   ],
   "quadro": [
    {
-    "linha": "108 km/h → 108/3,6 = 30 m/s",
-    "nota": "converter para m/s"
+    "linha": "v = 108/3,6 → v = 30 m/s",
+    "nota": "km/h para m/s"
    },
    {
-    "linha": "A = 30²·sen 90°/10 = 900/10 = 90 m",
-    "nota": "sen 90° = 1"
+    "linha": "d = (v² × 2 × sen θ × cos θ)/g",
+    "nota": "horizontal vezes tempo de voo"
    },
    {
-    "linha": "Hmáx = 900·(1/2)/(2·10) = 450/20 = 22,5 m",
-    "nota": "sen²45° = 1/2"
+    "linha": "2 × sen 45° × cos 45° = 2 × (√2)/2 × (√2)/2 = 1",
+    "nota": "valor exato a 45°"
    },
    {
-    "linha": "Hmáx/A = 22,5/90 = 1/4",
-    "nota": "a 45° a altura é um quarto do alcance"
+    "linha": "d = (30² × 1)/10 → d = 900/10 → d = 90 m",
+    "nota": "alcance"
+   },
+   {
+    "linha": "0 = (v × sen θ)² − 2 × g × H → H = (v² × sen² θ)/(2 × g)",
+    "nota": "Torricelli: no topo, vertical zero"
+   },
+   {
+    "linha": "H = (900 × 1/2)/(2 × 10) → H = 450/20 → H = 22,5 m",
+    "nota": "altura máxima"
    }
   ],
   "visual": null,
@@ -108,7 +110,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pebba8947": {
   "n": "42",

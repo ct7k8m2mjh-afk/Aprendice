@@ -38,13 +38,13 @@
     },
     {
      "faz": "Escreva a área",
-     "conta": "vmáx × 0,1/2 = 4",
+     "conta": "(vmáx × 0,1)/2 = 4",
      "porque": "Com velocidade constante, distância = velocidade × tempo, que é a área do retângulo no gráfico v × t; quando a velocidade varia, a distância continua sendo a área embaixo da linha. Aqui a linha sobe reta de 0 a vmáx (acelera uniformemente) e desce reta até 0 (freia): forma um triângulo de base 0,1 h e altura vmáx. Área = (base × altura)/2 = 4 km.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "vmáx = 2 × 4/0,1 = 80 km/h",
+     "conta": "vmáx = (2 × 4)/0,1 = 80 km/h",
      "porque": "Isolando a velocidade máxima.",
      "tipo": "calcular"
     },
@@ -58,9 +58,9 @@
    "resposta": "Alternativa C: a velocidade máxima do trem é 80 km/h.",
    "checagem": "A velocidade média é 4/0,1 = 40 km/h. Nos dois trechos a velocidade vai de zero ao máximo ou do máximo a zero: a média de cada um é a metade do máximo.",
    "erradas": {
-    "A": "120 não confere: com máxima de 120 km/h, o trem percorreria 120 × 0,1/2 = 6 km, não 4 km.",
+    "A": "120 não confere: com máxima de 120 km/h, o trem percorreria (120 × 0,1)/2 = 6 km, não 4 km.",
     "B": "40 é a velocidade média, 4/0,1; a máxima é o dobro dela.",
-    "D": "160 não confere: com máxima de 160 km/h, o trem percorreria 160 × 0,1/2 = 8 km, não 4 km."
+    "D": "160 não confere: com máxima de 160 km/h, o trem percorreria (160 × 0,1)/2 = 8 km, não 4 km."
    },
    "armadilha": "Calcular a velocidade média, 40 km/h, e parar: a pergunta é a máxima.",
    "alerta": "",
@@ -82,11 +82,11 @@
     "nota": ""
    },
    {
-    "linha": "vmáx × 0,1/2 = 4",
+    "linha": "(vmáx × 0,1)/2 = 4",
     "nota": "área do triângulo = distância"
    },
    {
-    "linha": "vmáx = 2 × 4/0,1 = 80 km/h",
+    "linha": "vmáx = (2 × 4)/0,1 = 80 km/h",
     "nota": ""
    }
   ],
@@ -107,6 +107,7 @@
    "lote": "fis-0006"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]
@@ -239,15 +240,15 @@
    "pista": "Quanto o objeto caiu até o fim do terceiro segundo? E até o fim do quarto?",
    "passos": [
     {
-     "faz": "Use a proporção",
-     "conta": "distância total: X × t²",
-     "porque": "Proporcional ao quadrado do tempo.",
-     "tipo": "localizar"
+     "faz": "Escreva a queda em função de X",
+     "conta": "h = (g × t²)/2 | em 1 s: X = (g × 1²)/2 → X = g/2 | h = X × t²",
+     "porque": "Do repouso, a velocidade vai de 0 a g × t; a média, (g × t)/2, vezes o tempo t dá a distância caída h (g é a gravidade). No 1º segundo h vale X (enunciado); trocando g/2 por X, a queda total até o instante t é X × t².",
+     "tipo": "calcular"
     },
     {
      "faz": "Calcule os totais",
-     "conta": "até 3 s: 9X · até 4 s: 16X",
-     "porque": "3² = 9 e 4² = 16.",
+     "conta": "até 3 s: X × 3² = 9X | até 4 s: X × 4² = 16X",
+     "porque": "O quarto segundo vai de t = 3 s a t = 4 s: calcule a queda total até cada um desses instantes.",
      "tipo": "calcular"
     },
     {
@@ -266,11 +267,11 @@
    "resposta": "Alternativa D: no quarto segundo, o objeto percorre 7X.",
    "checagem": "Segundo a segundo: X, 3X, 5X, 7X. Soma: 16X, que é X × 4².",
    "erradas": {
-    "A": "3X é a distância percorrida no segundo segundo: 4X − X.",
-    "B": "5X é a distância percorrida no terceiro segundo: 9X − 4X.",
+    "A": "3X é a distância do segundo segundo (de 1 s a 2 s): 4X − X. O quarto segundo vai de 3 s a 4 s: 16X − 9X = 7X.",
+    "B": "5X é a distância do terceiro segundo (de 2 s a 3 s): 9X − 4X. O quarto vai de 3 s a 4 s: 16X − 9X = 7X.",
     "C": "4X sai de supor a distância proporcional ao tempo; em queda livre ela cresce com o quadrado do tempo."
    },
-   "armadilha": "Confundir “durante o quarto segundo” com “em quatro segundos”, ou tratar a queda como movimento uniforme.",
+   "armadilha": "Marcar C: achar que a distância cresce junto com o tempo e fazer 4 × X. Na queda, ela cresce com o quadrado do tempo.",
    "alerta": "",
    "essencial": {
     "pede": "a distância percorrida no quarto segundo",
@@ -286,16 +287,28 @@
   ],
   "quadro": [
    {
-    "linha": "até 3 s: 9X",
-    "nota": ""
+    "linha": "h = (g × t²)/2",
+    "nota": "queda a partir do repouso"
    },
    {
-    "linha": "até 4 s: 16X",
-    "nota": ""
+    "linha": "em 1 s: X = (g × 1²)/2 → X = g/2",
+    "nota": "X: queda no 1º segundo"
+   },
+   {
+    "linha": "h = X × t²",
+    "nota": "troca g/2 por X"
+   },
+   {
+    "linha": "até 3 s: X × 3² = 9X",
+    "nota": "início do quarto segundo"
+   },
+   {
+    "linha": "até 4 s: X × 4² = 16X",
+    "nota": "fim do quarto segundo"
    },
    {
     "linha": "16X − 9X = 7X",
-    "nota": ""
+    "nota": "só o trecho entre 3 s e 4 s"
    }
   ],
   "visual": {
@@ -313,7 +326,10 @@
    ],
    "data": "2026-11-11",
    "lote": "fis-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbb65b584": {
   "n": "84",
@@ -360,37 +376,37 @@
    "passos": [
     {
      "faz": "Escreva a igualdade",
-     "conta": "f₁ × r₁ = f₂ × r₂",
-     "porque": "Mesma velocidade linear nas bordas.",
+     "conta": "v₁ = v₂ | 2π × r₁ × f₁ = 2π × r₂ × f₂ → r₁ × f₁ = r₂ × f₂",
+     "porque": "A correia passa pelas duas bordas com a mesma velocidade v. Em 1 s, a borda dá f voltas de comprimento 2πr. O 2π aparece dos dois lados e é cancelado.",
      "tipo": "localizar"
     },
     {
      "faz": "Substitua",
-     "conta": "80 × 10 = f₂ × 20 → f₂ = 40 voltas por segundo",
-     "porque": "Raio dobrado, frequência pela metade.",
+     "conta": "10 × 80 = 20 × f₂ → f₂ = 800/20 = 40 voltas por segundo",
+     "porque": "Do enunciado: r₁ = 10 cm, f₁ = 80 voltas por segundo e r₂ = 20 cm. Raio dobrado, metade das voltas.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta",
      "conta": "40 × 60 = 2.400 voltas por minuto",
-     "porque": "A pergunta pede por minuto.",
+     "porque": "A pergunta é por minuto, e 1 minuto tem 60 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "alternativa B",
-     "porque": "2400.",
+     "conta": "2.400 voltas em cada minuto",
+     "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B: 2400.",
    "checagem": "Pela correia: em 1 segundo passam pela primeira polia 80 voltas de 2π × 10 cm = 1.600π cm de correia; na segunda, cada volta consome 2π × 20 = 40π cm: 1.600π/40π = 40 voltas.",
    "erradas": {
-    "A": "1.200 por minuto seriam 20 voltas por segundo, um quarto das 80; com raio dobrado, a frequência cai à metade, não a um quarto.",
-    "C": "7.200 por minuto seriam 120 voltas por segundo, mais que a polia menor; a polia maior gira mais devagar.",
-    "D": "3.600 por minuto seriam 60 voltas por segundo; a igualdade 80 × 10 = f × 20 dá 40."
+    "A": "Quem marca A divide as voltas por 4, como se o raio dobrado entrasse ao quadrado: 80/4 = 20, e 20 × 60 = 1.200. A relação é simples: raio 2 vezes maior, voltas 2 vezes menos.",
+    "C": "Quem marca C soma a metade em vez de tirar: 80 + 40 = 120 por segundo, e 120 × 60 = 7.200. A polia maior gira mais devagar: são só as 40.",
+    "D": "3.600 não confere: seriam 60 voltas por segundo, e a igualdade 10 × 80 = 20 × f₂ dá 40. O engano que chega perto é multiplicar 60 × 60, segundos de uma hora, sem usar as voltas."
    },
-   "armadilha": "Achar 40 e procurar esse número nas alternativas, esquecendo de passar de voltas por segundo para voltas por minuto.",
+   "armadilha": "Dobrar o raio e dividir as voltas por 4, como numa área: 80/4 = 20, e 20 × 60 = 1.200, a alternativa A. As voltas caem só à metade.",
    "alerta": "",
    "essencial": {
     "pede": "o número de voltas por minuto da segunda polia",
@@ -406,16 +422,24 @@
   ],
   "quadro": [
    {
-    "linha": "80 × 10 = f₂ × 20",
-    "nota": "mesma velocidade linear"
+    "linha": "v₁ = v₂",
+    "nota": "a correia iguala as bordas"
    },
    {
-    "linha": "f₂ = 800/20 = 40 Hz",
-    "nota": ""
+    "linha": "2π × r₁ × f₁ = 2π × r₂ × f₂ → r₁ × f₁ = r₂ × f₂",
+    "nota": "cancela o 2π"
    },
    {
-    "linha": "40 × 60 = 2.400 rpm",
-    "nota": ""
+    "linha": "10 × 80 = 20 × f₂ → f₂ = 800/20 = 40 voltas por segundo",
+    "nota": "segunda polia"
+   },
+   {
+    "linha": "40 × 60 = 2.400 voltas por minuto",
+    "nota": "de segundo para minuto"
+   },
+   {
+    "linha": "2.400 voltas em cada minuto",
+    "nota": "segunda polia, por minuto"
    }
   ],
   "visual": {
@@ -433,7 +457,10 @@
    ],
    "data": "2026-11-11",
    "lote": "fis-0008"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe0a508de": {
   "n": "81",
@@ -1941,7 +1968,7 @@
    "checagem": "Caso numérico: um vento com pressão de 100 N/m² sobre 2 m², com K = 1, dá 100 · 2 = 200 N. Dobrar a área dobra a força, como se espera.",
    "erradas": {
     "A": "Quem marca A isola F errado em P = F/A e passa a área dividindo. A área que divide a força passa para o outro lado multiplicando: F = P · A, que dá newton.",
-    "B": "B não confere: √(PA) = √N, raiz de newton, que não é unidade de força.",
+    "B": "Não confere: √(PA) = √N, raiz de newton, que não é unidade de força.",
     "C": "Quem marca C eleva a pressão ao quadrado, lembrando que a força do vento cresce com o quadrado da velocidade. Esse quadrado já está dentro de P: P · A dá newton; P² · A, não."
    },
    "armadilha": "Achar que a força cresce com o quadrado da pressão: a definição P = F/A dá F proporcional a P, não a P².",

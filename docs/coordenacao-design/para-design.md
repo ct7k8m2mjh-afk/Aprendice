@@ -31,3 +31,9 @@ Entrada nova sempre no fim, hora de Brasília. Nenhuma entrada vale como Sim: mu
 - Tela: geral
 - Descrição: Decisão do dono (21/12): cada matéria pode usar outros tons da própria cor (mais claros, mais suaves ou mais escuros) e continua reconhecida; em áreas grandes (cartões, fundos, faixas) vai um tom suave da matéria, nunca a principal pura e forte. No `CLAUDE.md` (Identidade) e no `DESIGN.md` (Cores › Matérias), commit 669d3cae4.
 - Estado: aberto
+
+### 2026-12-21 21:55 (Brasília) — Rotina nova de entrega e de conferência
+- Gravidade: baixa
+- Tela: geral
+- Descrição: Pedido do dono (22/12, para o trabalho andar mais rápido). Novo `docs/coordenacao/LEIA.md`: entrega numa mensagem só, num formato fixo, sem mensagens de andamento; código e visual no próprio ramo, sem pull request; sessão de conteúdo (resoluções, super revisão) continua gravando direto no `app-prototipo-completo`. Ferramentas novas: `ferramentas/coordenacao/confere.sh` (conferência num comando, cerca de 6 minutos) e `fumaca.cjs` (telas em 1440 claro e 1280 escuro). Para esta coordenação, o canal continua sendo este arquivo e o `para-geral.md`.
+- Estado: aberto

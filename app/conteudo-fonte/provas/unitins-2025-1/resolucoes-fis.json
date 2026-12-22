@@ -41,7 +41,7 @@
     {
      "faz": "Julgue II",
      "conta": "15 a 30 min: v cai de 40 para 20 m/s, mas fica positiva",
-     "porque": "O gráfico está acima do eixo: II falsa.",
+     "porque": "Acima do eixo do tempo, v é positiva: o corpo continua andando no mesmo sentido, só mais devagar. II falsa.",
      "tipo": "comparar"
     },
     {
@@ -101,6 +101,7 @@
    "lote": "fis-0046"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -139,26 +140,26 @@
    "passos": [
     {
      "faz": "Ache a frequência da coroa",
-     "conta": "f = 240/120 = 2 Hz",
-     "porque": "Cada pedalada é uma volta completa da coroa.",
+     "conta": "f_coroa = voltas/tempo → f_coroa = 240/120 = 2 Hz",
+     "porque": "Frequência é o número de voltas por segundo (Hz). Cada pedalada é uma volta da coroa, a engrenagem dos pedais: 240 voltas em 120 s (enunciado).",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale as velocidades das bordas",
-     "conta": "2 × 20 = f × 8",
-     "porque": "A corrente faz a borda da coroa e a da catraca andarem juntas.",
-     "tipo": "calcular"
+     "conta": "v_coroa = v_catraca → π × D_coroa × f_coroa = π × D_catraca × f_catraca → D_coroa × f_coroa = D_catraca × f_catraca",
+     "porque": "A corrente faz a borda da coroa e a da catraca (engrenagem da roda traseira) andarem com a mesma velocidade. Cada volta percorre π × D, sendo D o diâmetro. O π cancela.",
+     "tipo": "comparar"
     },
     {
      "faz": "Isole a frequência da catraca",
-     "conta": "f = 40/8 = 5 Hz",
-     "porque": "A catraca tem diâmetro 2,5 vezes menor, então gira 2,5 vezes mais rápido.",
+     "conta": "f_catraca = (D_coroa × f_coroa)/D_catraca → f_catraca = (20 × 2)/8 = 5 Hz",
+     "porque": "O diâmetro da catraca passa dividindo. 20 cm e 8 cm vêm do enunciado; os dois em cm, a unidade cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "5 Hz",
-     "porque": "É a alternativa B.",
+     "faz": "Confira e conclua",
+     "conta": "20/8 = 2,5 | 2,5 × 2 = 5 Hz",
+     "porque": "O diâmetro da coroa é 2,5 vezes o da catraca, então a catraca gira 2,5 vezes mais rápido: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -166,11 +167,11 @@
    "checagem": "Por voltas: em 120 s, a corrente percorre 240 × π × 20 cm; dividindo pela volta da catraca, π × 8 cm, dá 600 voltas; 600 ÷ 120 = 5 Hz.",
    "erradas": {
     "A": "2 Hz é a frequência da coroa (240/120); faltou passar pela corrente para a catraca, que é menor e gira mais rápido.",
-    "C": "20 Hz não confere: exigiria a coroa a 8 Hz, ou seja, 960 pedaladas em 120 s.",
-    "D": "80 Hz não confere: exigiria a coroa a 32 Hz, 3840 pedaladas em 120 s.",
-    "E": "1,6 Hz não confere: é menor que os 2 Hz da coroa, mas a catraca, menor, tem de girar mais rápido."
+    "C": "C sai de confundir o dado com a resposta: 20 é o diâmetro da coroa em cm, não uma frequência. Para a catraca girar a 20 Hz, a coroa teria de girar a (20 × 8)/20 = 8 Hz, e gira a 2 Hz.",
+    "D": "D sai de montar a conta errada: multiplicar os dois diâmetros e dividir pela frequência, (20 × 8)/2 = 80. O que se iguala é diâmetro × frequência de cada engrenagem: 20 × 2 = 8 × f, e f = 5 Hz.",
+    "E": "E sai de inverter a proporção e ainda misturar o raio da coroa (10 cm) com o diâmetro da catraca (8 cm): (2 × 8)/10 = 1,6. A catraca, menor, gira mais rápido que a coroa: (2 × 20)/8 = 5 Hz."
    },
-   "armadilha": "Inverter a proporção: a engrenagem menor gira mais rápido, não mais devagar.",
+   "armadilha": "Parar na frequência da coroa, 240/120 = 2 Hz, e marcar A. A pergunta é a catraca, que é menor e gira mais rápido.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência da catraca, em Hz.",
@@ -186,16 +187,16 @@
   ],
   "quadro": [
    {
-    "linha": "240/120 = 2",
-    "nota": "Hz, coroa"
+    "linha": "f_coroa = 240/120 = 2 Hz",
+    "nota": "voltas por segundo"
    },
    {
-    "linha": "2 × 20 = f × 8",
+    "linha": "D_coroa × f_coroa = D_catraca × f_catraca",
     "nota": "mesma velocidade na corrente"
    },
    {
-    "linha": "f = 40/8 = 5",
-    "nota": "Hz, catraca"
+    "linha": "f_catraca = (20 × 2)/8 = 5 Hz",
+    "nota": "a menor gira mais"
    }
   ],
   "visual": null,
@@ -210,6 +211,7 @@
    "lote": "fis-0047"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -278,10 +280,10 @@
    "resposta": "Alternativa A — o comprimento de onda é 340π metros.",
    "checagem": "Pela frequência: f = 1/T = 1/π Hz, e λ = v/f = 340/(1/π) = 340π m. Pela unidade: m/s vezes s dá metro, como a pergunta pede.",
    "erradas": {
-    "B": "B sai de dividir o período pela velocidade: π/340. O comprimento de onda é velocidade vezes período, e a unidade de T/v seria s²/m, não metro.",
-    "C": "C sai de tomar o período lido no gráfico como comprimento de onda: π é o tempo de um ciclo, em segundo, e não uma distância.",
-    "D": "D sai de ler o primeiro zero do gráfico, em π/4, como se fosse o ciclo inteiro; π/4 é só um quarto do período, e ainda é tempo, não comprimento.",
-    "E": "E sai de usar como período o fim do gráfico, 5π/4: 340 × 5π/4 = 425π. O desenho mostra um ciclo e um quarto; o ciclo completo vai de 0 a π."
+    "B": "Sai de dividir o período pela velocidade: π/340. O comprimento de onda é velocidade vezes período, e a unidade de T/v seria s²/m, não metro.",
+    "C": "Sai de tomar o período lido no gráfico como comprimento de onda: π é o tempo de um ciclo, em segundo, e não uma distância.",
+    "D": "Sai de ler o primeiro zero do gráfico, em π/4, como se fosse o ciclo inteiro; π/4 é só um quarto do período, e ainda é tempo, não comprimento.",
+    "E": "Sai de usar como período o fim do gráfico, 5π/4: 340 × 5π/4 = 425π. O desenho mostra um ciclo e um quarto; o ciclo completo vai de 0 a π."
    },
    "armadilha": "Confundir o gráfico em função do tempo com um gráfico em função da posição e tomar a distância entre picos como comprimento de onda.",
    "alerta": "Os valores do gráfico são irreais para um som que se ouve: período de π s dá frequência de cerca de 0,32 Hz, abaixo do audível. A banca escolheu os números para a conta; a física da relação λ = v · T vale do mesmo jeito.",

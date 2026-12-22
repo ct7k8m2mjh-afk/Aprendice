@@ -22,9 +22,28 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F01.5 | 61 | 240 | 219 | 57 | 27 de 60 (1ª); 2ª: letras certas em todas; faltas restantes = contas intermediárias e leis gerais (leigo-limite) | Pf32f80b2 (discutível, avaliar anulação); P621070f0 e P4bd9fa8f (confirmados com ressalva) |
 | F01.6 | 24 | 96 | 81 | 23 | 2 de 24 (1ª); 2ª: letras certas em todas, 16 de 22 só com a resolução; o resto é a ferramenta (α, β viram símbolo de letra) ou outro conteúdo | 0 suspeito |
 | F02.1 | 84 | 278 | 269 | 75 | 50 de 84 (1ª); 2ª: letras certas em todas, 20 de 34 só com a resolução | P677fca9e e P2236c0ac confirmados |
+| F02.2 | 48 | 155 | 152 | 44 | 15 de 48 (1ª); 2ª: letras certas em todas, 28 de 33 só com a resolução; P38572747 leigo-limite (teste de alternativas) | P38572747 e Pd7d43de1 (conferem com o preliminar); Pea759879 confirmado com ressalva |
+| F02.3 | 43 | 245 | 238 | 42 | 2 de 43 (1ª); 2ª: letras certas em todas, 25 de 41 só com a resolução; o resto teve 3ª correção ou é lei geral (leigo-limite) | 0 suspeito |
+| F02.4 | 23 | 246 | 240 | 23 | 3 de 23 (1ª); 2ª: letras certas em todas, 15 de 20 só com a resolução; o resto já está explicado no passo (leigo-limite) | Ped0dc1fd e Ped1f3d2d com ressalva (letra oficial mantida) |
+| F02.5 | 46 | 525 | 496 | 46 | 4 de 46 (1ª); 2ª: letras certas em todas, 11 de 42 só com a resolução; o resto pede a demonstração de lei geral (Torricelli, seno e cosseno), leigo-limite | Pcfc0006a (avaliar anulação); P73d3c393 (preliminar confirmado) |
 
 ## Para a coordenação
 
+- **Gabarito com ressalva** P6b7b7c37 (UEL 2020 q50, F02.6; oficial C): vale se, na II, "aceleração linear" for a
+  tangencial (nula no MCU) e se a IV supuser velocidade linear fixa (a = v²/r). Um professor marcou C com certeza média;
+  o outro, sozinho, marcou E. A resolução mantém C e diz as duas leituras. Site da UEL bloqueado nesta sessão.
+- **Gabarito discutível — avaliar anulação** Pcfc0006a (PUC-Rio 2025, F02.5, canhão e bolinha; oficial E, 26 m/s): a menor
+  velocidade que leva a bolinha à borda (5 m acima, a 24 m) é √(g × (H + √(H² + d²))) ≈ 17,2 m/s, que não está nas
+  alternativas; com 19 m/s (C) ela já chega. 26 só vale se a borda for o ponto mais alto da trajetória, condição que o
+  enunciado não traz. Dois professores, sozinhos, chegaram a isso. Site da PUC-Rio bloqueado nesta sessão.
+- **Preliminar confirmado** P73d3c393 (UECE 2025.2, F02.5): dois professores, sozinhos, marcaram C, a letra preliminar.
+- **Gabarito com ressalva** Ped0dc1fd (UDESC 2024.1, F02.4, queda diante da janela; oficial D, 6º andar, mantido no
+  definitivo): a conta (21 m, 7 vãos de 3 m) é certa, mas D só sai com a janela do térreo a 3 m do solo, o que o
+  enunciado não diz; com ela no nível do chão seria o 7º andar (A). Dois professores, sozinhos, marcaram A. A resolução
+  mantém D e diz a hipótese no passo.
+- **Gabarito com ressalva** Ped1f3d2d (ACAFE verão 2026, F02.4; oficial A, 8,3 m/s): A vale para distância
+  percorrida/tempo (25/3); pela definição usual, Δs/Δt, seria 15/3 = 5,0 m/s (B). Dois professores, sozinhos, marcaram
+  B. A resolução mantém A e diz qual definição a banca usa. Prova comentada da Acafe bloqueada nesta sessão.
 - **Gabarito discutível — avaliar anulação** Pf32f80b2 (UPE 2021 SSA3 q72, F01.5, aniquilação elétron-pósitron; oficial E,
   1,2 × 10⁻² Å): E só sai pondo toda a energia do par (2·m·c²) num único fóton, λ = h/(2·m·c) ≈ 0,0121 Å, o que fere a
   conservação da quantidade de movimento (um par lento gera dois fótons). O correto, λ = h/(m·c) ≈ 0,0243 Å, não está
@@ -77,8 +96,19 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - F02.1 (P1c86b29f, Pee71c40f, Pd1c1df71, P091885ce; 390 e 1280 px, claro e escuro): sem erro de console, rolagem
   lateral, corte ou animação travada. Só baixa: a unidade aparece duas vezes (na conta e como rótulo ao lado), o caso
   (c) do motor que a SR-1 já levou à coordenação.
+- F02.2–F02.3 (Pbf755804, Pb8e04e8b, P9b349357, Pbef97dca, P5a38d1cc, P49a919f9; 1440 claro e 1280 escuro): sem erro de
+  console, rolagem lateral, corte ou animação travada. Só baixas, de código: seta pendurada no fim da linha quando a conta
+  quebra (Pbf755804, passo 4); o X do cabeçalho desce quando há o aviso "Gabarito do Aprendice" (P9b349357, Pbef97dca);
+  fração encostada no título do passo (P9b349357, passo 4); fração larga no texto do porquê vai sozinha para outra linha
+  (P5a38d1cc, passo 2); a palavra "se" sai na letra à mão no meio de texto comum (P5a38d1cc, passo 1).
 
 ## Ferramenta
+- Aluno leigo (22/12), de F03.1 em diante: a demonstração de lei geral (Torricelli, 2ª lei, seno e cosseno) deixa de contar
+  como falta quando a resolução escreve a fórmula em letras e diz o que é cada letra e por que se usa. Até F02.7 essas
+  faltas foram registradas como "leigo-limite".
+- `sr.py aplica` com `SEM_MARCA=1` (22/12): correção em massa não marca a questão como super revisada.
+- 22/12: 601 explicações de alternativas erradas começavam repetindo a letra que a tela já mostra ("B sai de..."); a letra
+  saiu ("Sai de...").
 - `sr.py leigo` (03/12): as letras também vazavam em listas antes de ":" ("A e B: … | C: … | E: …"); corrigido junto
   com as correções da SR-5 e SR-6. Refeitos os leigos das questões que tinham letra à vista: P3cf125ad (passou) e
   Pea99d824.
@@ -88,5 +118,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F02.2. As 3ª correções de F02.1 (P677fca9e, Pc6c1048f, Pbdac7c2b, P844d3aa9, P1482ab62) vão ao professor novo de F02.2.
+## CONTINUAR DE: F02.6 (conferência final), F02.7 (corretor) e F03.1 (professor).
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

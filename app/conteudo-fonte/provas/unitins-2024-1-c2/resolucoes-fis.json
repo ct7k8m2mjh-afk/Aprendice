@@ -40,44 +40,38 @@
    "passos": [
     {
      "faz": "Calcule a velocidade de saída",
-     "conta": "v = 2π × 0,25 × 7 = 3,5π ≈ 11 m/s",
-     "porque": "Cada volta tem 2πR de comprimento, e são 7 voltas por segundo.",
+     "conta": "v = 2 × π × r × f | v = 2 × 3,14 × 0,25 × 7 → v ≈ 11 m/s",
+     "porque": "A cada volta a pedra anda o comprimento da circunferência, 2 × π × r, e dá f = 7 voltas por segundo (enunciado). O raio é r = 25 cm = 0,25 m. Solta, ela sai na direção da tangente ao círculo, com essa mesma velocidade v.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a componente vertical",
-     "conta": "vy = 11 × sen 30° = 11 × 1/2 ≈ 5,5 m/s",
-     "porque": "A subida depende só da parte vertical da velocidade.",
+     "faz": "Ache a parte vertical da velocidade",
+     "conta": "vy = v × sen 30° | vy = 11 × 0,5 → vy = 5,5 m/s",
+     "porque": "Só a parte vertical, vy, faz a pedra subir. Ela é o lado oposto ao ângulo de 30° com a horizontal (enunciado): por isso o seno, e sen 30° = 0,5.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a altura máxima",
-     "conta": "H = 5,5²/(2 × 10) = 30,25/20 ≈ 1,5 m",
-     "porque": "No topo a velocidade vertical zera; Torricelli dá a subida.",
+     "conta": "0 = vy² − 2 × g × H → H = (vy²)/(2 × g) | H = 5,5²/(2 × 10) → H = 30,25/20 → H ≈ 1,5 m",
+     "porque": "Torricelli liga velocidade e altura sem usar o tempo: a velocidade vertical começa em vy, é freada por g = 10 m/s² (enunciado) e chega a zero na altura máxima H.",
      "tipo": "calcular"
     },
     {
-     "faz": "Confira as outras afirmações",
-     "conta": "t subida = 5,5/10 ≈ 0,55 s | alcance = 11² × 0,87/10 ≈ 10,5 m | topo: vx ≈ 9,5 m/s",
-     "porque": "Tempo, alcance e velocidade no topo não batem com C, B, D e E.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "H ≈ 1,5 m",
-     "porque": "É a alternativa A.",
+     "faz": "Teste as outras afirmações",
+     "conta": "t = (vy)/g → t = 5,5/10 → t = 0,55 s | vx = v × cos 30° → vx = 11 × 0,866 → vx ≈ 9,5 m/s | d = vx × 2 × t → d = 9,5 × 1,1 → d ≈ 10,5 m",
+     "porque": "A gravidade tira g da velocidade vertical a cada segundo: a subida dura t = (vy)/g, e não 5 s (E). A parte horizontal vx (cosseno; cos 30° ≈ 0,866) não muda, nem no topo (D). O voo é subida e descida, 2 × t, e o alcance d fica longe de 100 m (B). A saída é a 11 m/s, não 22 (C). Sobra a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — a altura máxima da pedra é cerca de 1,5 m.",
    "checagem": "Pelo tempo de subida: em 0,55 s a pedra sobe com velocidade média de 5,5/2 = 2,75 m/s, e 2,75 × 0,55 ≈ 1,5 m, a mesma altura.",
    "erradas": {
-    "B": "B não confere: o alcance é v² × sen 60°/g ≈ 121 × 0,87/10 ≈ 10,5 m, cerca de um décimo de 100 m.",
-    "C": "C sai de usar o diâmetro (50 cm) no lugar do raio: 2π × 0,5 × 7 ≈ 22 m/s. Com o raio de 0,25 m, a velocidade é cerca de 11 m/s.",
-    "D": "D não confere: no topo só a componente vertical zera; a horizontal, 11 × cos 30° ≈ 9,5 m/s, continua.",
-    "E": "E não confere: o tempo de subida é vy/g ≈ 5,5/10 ≈ 0,55 s, não 5 s."
+    "B": "Sai de esquecer de dividir por g no tempo de voo. Com 5,5 m/s na vertical, daria 2 × 5,5 = 11 s; com 9,5 m/s na horizontal, 9,5 × 11 ≈ 105 m, perto de 100. Dividindo por g, o voo dura 1,1 s e o alcance é cerca de 10,5 m.",
+    "C": "Sai de usar o diâmetro (0,50 m) no lugar do raio: 2 × 3,14 × 0,50 × 7 ≈ 22 m/s. Com o raio, 0,25 m, a velocidade é cerca de 11 m/s.",
+    "D": "Quem marca D pensa que a pedra para no ponto mais alto. Só a parte vertical zera; a horizontal, 11 × cos 30° ≈ 9,5 m/s, continua.",
+    "E": "Sai de tomar 5,5, que é a velocidade vertical em m/s, como tempo. Falta dividir por g: 5,5/10 = 0,55 s."
    },
-   "armadilha": "Usar o diâmetro no lugar do raio ou achar que a velocidade é zero no ponto mais alto.",
+   "armadilha": "Marcar C: usar o diâmetro, 50 cm, no lugar do raio, 25 cm. A velocidade dobra para 22 m/s.",
    "alerta": "",
    "essencial": {
     "pede": "qual afirmação sobre a pedra lançada pela funda está correta",
@@ -93,16 +87,40 @@
   ],
   "quadro": [
    {
-    "linha": "v = 2π × 0,25 × 7 ≈ 11",
-    "nota": "m/s"
+    "linha": "v = 2 × π × r × f",
+    "nota": "comprimento da volta vezes voltas por segundo"
    },
    {
-    "linha": "vy = 11 × 1/2 = 5,5",
-    "nota": "m/s"
+    "linha": "v = 2 × 3,14 × 0,25 × 7 → v ≈ 11 m/s",
+    "nota": "r = 0,25 m e f = 7"
    },
    {
-    "linha": "H = 5,5²/20 ≈ 1,5",
-    "nota": "metros"
+    "linha": "vy = v × sen 30°",
+    "nota": "parte vertical: seno"
+   },
+   {
+    "linha": "vy = 11 × 0,5 → vy = 5,5 m/s",
+    "nota": "sen 30° = 0,5"
+   },
+   {
+    "linha": "0 = vy² − 2 × g × H → H = (vy²)/(2 × g)",
+    "nota": "Torricelli: no topo, vertical zero"
+   },
+   {
+    "linha": "H = 5,5²/(2 × 10) → H = 30,25/20 → H ≈ 1,5 m",
+    "nota": "altura máxima"
+   },
+   {
+    "linha": "t = (vy)/g → t = 5,5/10 → t = 0,55 s",
+    "nota": "tempo de subida"
+   },
+   {
+    "linha": "vx = v × cos 30° → vx = 11 × 0,866 → vx ≈ 9,5 m/s",
+    "nota": "horizontal: não muda no voo"
+   },
+   {
+    "linha": "d = vx × 2 × t → d = 9,5 × 1,1 → d ≈ 10,5 m",
+    "nota": "alcance: subida e descida"
    }
   ],
   "visual": null,
@@ -115,7 +133,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0047"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P776be270": {
   "n": "4",

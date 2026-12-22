@@ -474,44 +474,38 @@
    "pista": "Calcule primeiro o maior alcance possível com 20 m/s: ele decide a afirmativa I.",
    "passos": [
     {
-     "faz": "Teste I pelo alcance máximo",
-     "conta": "R(45°) = 20² · sen 90°/10 → R = 400/10 → R = 40 m → I verdadeira",
-     "porque": "40 m é o alcance máximo com 20 m/s, e ele só ocorre a 45°: nenhum outro ângulo chega a 40 m.",
+     "faz": "Teste I pelo alcance a 45°",
+     "conta": "R = (v² × sen(2θ))/g | R = (20² × sen 90°)/10 → R = 400/10 → R = 40 m",
+     "porque": "O alcance R é a velocidade horizontal, v × cos θ, vezes o tempo de voo, (2 × v × sen θ)/g, com 2 × sen θ × cos θ = sen(2θ). θ é o ângulo do chute; v = 20 m/s vem do enunciado; g não vem, e usamos 10 m/s². O seno vai no máximo a 1, em 2θ = 90°: só 45° chega a 40 m. I verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste II com ângulos complementares",
-     "conta": "sen(2 · (90° − θ)) = sen(180° − 2θ) = sen(2θ) → II verdadeira",
-     "porque": "θ e 90° − θ dão o mesmo sen(2θ), logo o mesmo alcance (ex.: 30° e 60°).",
+     "conta": "sen(2 × (90° − θ)) = sen(180° − 2θ) = sen(2θ)",
+     "porque": "Complementares somam 90°: θ e 90° − θ. Ângulos que somam 180° têm o mesmo seno, então os dois chutes têm o mesmo sen(2θ) e o mesmo alcance. II verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste III com 60°",
-     "conta": "R(60°) = 400 · sen 120°/10 → R ≈ 400 · 0,866/10 → R ≈ 34,6 m → III falsa",
-     "porque": "A 60° o alcance fica perto do máximo, bem longe de 9,8 m.",
+     "conta": "R = (400 × sen 120°)/10 → R = (400 × 0,866)/10 → R ≈ 34,6 m",
+     "porque": "É a mesma fórmula do alcance, com 2 × 60° = 120° e sen 120° ≈ 0,866. A afirmação diz 9,8 m: III falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste IV e V",
-     "conta": "IV: x em MRU, y em MUV → verdadeira | V: T = 2 · 14/10 → T = 2,8 s → verdadeira",
-     "porque": "A única aceleração é g, vertical: a horizontal fica uniforme. A subida dura v₀y/g = 1,4 s e a descida o mesmo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Junte as verdadeiras",
-     "conta": "I, II, IV e V",
-     "porque": "Só III é falsa; a alternativa D traz exatamente as outras quatro.",
+     "conta": "T = (2 × v₀y)/g | T = (2 × 14)/10 → T = 2,8 s",
+     "porque": "A gravidade tira 10 m/s da velocidade vertical, v₀y = 14 m/s (afirmação V), a cada segundo: a subida dura (v₀y)/g, e a descida, o mesmo. V verdadeira. Como g só age na vertical, a horizontal é uniforme e a vertical, uniformemente variada: IV verdadeira. Ficam I, II, IV e V: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — I, II, IV e V.",
    "checagem": "Confira I pelo tempo: a 45°, v₀y = vx = 20 · 0,707 ≈ 14,1 m/s; T = 2 · 14,1/10 ≈ 2,83 s e R = 14,1 · 2,83 ≈ 40 m. E o resultado de V (2,8 s) é coerente, pois 14 m/s é quase a v₀y de 45°.",
    "erradas": {
-    "A": "Inclui III, falsa: a 60° o alcance é cerca de 34,6 m, não 9,8 m. E deixa de fora V, verdadeira (T = 2 · 14/10 = 2,8 s).",
-    "B": "Inclui III, falsa (≈34,6 m), e deixa de fora IV e V, verdadeiras: a decomposição MRU + MUV e o tempo de 2,8 s estão certos.",
-    "C": "Deixa de fora II, verdadeira: ângulos complementares têm o mesmo sen(2θ) e, por isso, o mesmo alcance."
+    "A": "Quem marca A aceita a III porque 9,8 lembra a gravidade, sem fazer a conta: a 60° o alcance é cerca de 34,6 m. E deixa de fora a V, verdadeira: (2 × 14)/10 = 2,8 s.",
+    "B": "Quem marca B aceita a III sem fazer a conta (o alcance é cerca de 34,6 m) e para nas afirmações sobre alcance. A IV e a V também são verdadeiras: a gravidade só age na vertical, e o voo dura (2 × 14)/10 = 2,8 s.",
+    "C": "Quem marca C pensa que ângulos diferentes sempre dão alcances diferentes e rejeita a II. Complementares, como 30° e 60°, têm o mesmo sen(2θ) e o mesmo alcance."
    },
-   "armadilha": "A afirmativa III soa plausível porque 9,8 lembra o valor de g, mas a 60° o alcance é cerca de 34,6 m.",
+   "armadilha": "Marcar A: aceitar a III porque 9,8 lembra o valor de g. A 60° o alcance é cerca de 34,6 m.",
    "alerta": "O enunciado não informa g. A afirmativa V só dá 2,8 s com g = 10 m/s², e com esse valor o alcance máximo é exatamente 40 m (afirmativa I); por isso a resolução adota g = 10 m/s².",
    "essencial": {
     "pede": "Quais afirmativas sobre chutes a 20 m/s, saindo e voltando ao solo, são verdadeiras.",
@@ -527,19 +521,27 @@
   ],
   "quadro": [
    {
-    "linha": "R(45°) = 400 · sen 90°/10 = 40 m",
-    "nota": "I: alcance máximo"
+    "linha": "R = (v² × sen(2θ))/g",
+    "nota": "alcance"
    },
    {
-    "linha": "sen(180° − 2θ) = sen 2θ",
-    "nota": "II: complementares, mesmo alcance"
+    "linha": "R = (20² × sen 90°)/10 → R = 400/10 → R = 40 m",
+    "nota": "I: máximo, só a 45°"
    },
    {
-    "linha": "R(60°) = 400 · 0,866/10 ≈ 34,6 m",
+    "linha": "sen(2 × (90° − θ)) = sen(180° − 2θ) = sen(2θ)",
+    "nota": "II: mesmo seno, mesmo alcance"
+   },
+   {
+    "linha": "R = (400 × sen 120°)/10 → R = (400 × 0,866)/10 → R ≈ 34,6 m",
     "nota": "III: não é 9,8 m"
    },
    {
-    "linha": "T = 2 · 14/10 = 2,8 s",
+    "linha": "T = (2 × v₀y)/g",
+    "nota": "subida e descida"
+   },
+   {
+    "linha": "T = (2 × 14)/10 → T = 2,8 s",
     "nota": "V: tempo de voo"
    }
   ],
@@ -553,7 +555,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7e14a201": {
   "n": "32",

@@ -468,26 +468,26 @@
    "passos": [
     {
      "faz": "Converta a frequência da engrenagem 1",
-     "conta": "(240 rpm)/60 → f₁ = 4 Hz",
-     "porque": "As alternativas estão em hertz, e um minuto tem 60 segundos.",
+     "conta": "f₁ = 240/60 = 4 Hz",
+     "porque": "240 rpm (enunciado) são 240 voltas por minuto. Hertz é volta por segundo, e 1 minuto tem 60 s: divida por 60.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe de 1 para 2 e para 3",
-     "conta": "4 · 1,0 = f₂ · 4,0 → f₂ = 1 Hz → mesmo eixo → f₃ = 1 Hz",
-     "porque": "1 e 2 se engrenam (mesma velocidade de borda); 2 e 3 estão no mesmo eixo (mesma frequência).",
+     "faz": "Passe da engrenagem 1 para a 2 e a 3",
+     "conta": "2π × r₁ × f₁ = 2π × r₂ × f₂ → f₂ = (r₁ × f₁)/r₂ → f₂ = (1,0 × 4)/4,0 = 1 Hz | f₃ = f₂ = 1 Hz",
+     "porque": "Os dentes de 1 e 2 se encaixam: as bordas têm a mesma velocidade, que é 2π × raio (uma volta) vezes f (voltas por segundo). O 2π cancela; r₁ = 1,0 cm e r₂ = 4,0 cm vêm do enunciado. A 2 e a 3 estão no mesmo eixo: mesma frequência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe de 3 para 4",
-     "conta": "1 · 1,5 = f₄ · 6,0 → f₄ = 1,5/6,0 → f₄ = 0,25 Hz",
-     "porque": "3 e 4 se engrenam: a maior, de 6,0 cm, gira quatro vezes mais devagar que a de 1,5 cm.",
+     "faz": "Passe da engrenagem 3 para a 4",
+     "conta": "r₃ × f₃ = r₄ × f₄ → f₄ = (r₃ × f₃)/r₄ → f₄ = (1,5 × 1)/6,0 = 0,25 Hz",
+     "porque": "A 3 e a 4 também se encaixam: vale a mesma igualdade. r₃ = 1,5 cm e r₄ = 6,0 cm vêm do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Avalie o efeito do aquecimento",
-     "conta": "v₁ fixa, r₁ maior → f₁ = v₁/(2π · r₁) menor → f₄ menor",
-     "porque": "As razões entre raios não mudam (todas dilatam juntas), mas a engrenagem 1 gira mais devagar; o ponteiro anda menos que o tempo real.",
+     "conta": "v₁ = 2π × r₁ × f₁ → f₁ = v₁/(2π × r₁)",
+     "porque": "O calor dilata o metal, e o raio r₁ cresce. O enunciado diz que a velocidade v₁ da borda é constante: com r₁ maior no denominador, f₁ diminui. Todos os raios crescem na mesma proporção, então f₄ cai junto. Girando mais devagar, o relógio marca menos tempo do que realmente passou: atrasa.",
      "tipo": "comparar"
     },
     {
@@ -500,11 +500,11 @@
    "resposta": "Alternativa B — 0,25 Hz, e o relógio atrasa.",
    "checagem": "Pela razão total: f₄ = f₁ · (r₁/r₂) · (r₃/r₄) = 4 · (1/4) · (1,5/6) = 4 · 1/4 · 1/4 = 0,25 Hz. E, escrevendo f₄ = v₁ · r₃/(2π · r₂ · r₄), com todos os raios crescendo, o denominador cresce mais que o numerador: f₄ cai, o relógio atrasa.",
    "erradas": {
-    "A": "Quem marca A acerta 0,25 Hz, mas acha que a engrenagem dilatada, maior, gira mais depressa. Com v₁ fixa, f₁ = v₁/(2π · r₁): raio maior, menos voltas por segundo, e o relógio atrasa.",
-    "C": "Os 15 saem de não converter: 240 rpm × 1/4 × 1/4 = 15 rpm, que é 15/60 = 0,25 Hz. E o sentido também está trocado: o relógio atrasa.",
+    "A": "A acerta 0,25 Hz, mas sai de achar que a engrenagem dilatada, por ser maior, gira mais depressa. A velocidade da borda não muda (enunciado) e cada volta fica mais comprida: são menos voltas por segundo, e o relógio atrasa.",
+    "C": "C sai de dois enganos: não converter (240 × 1/4 × 1/4 = 15 rpm, que são 15/60 = 0,25 Hz) e achar que a engrenagem maior, dilatada, gira mais depressa. Com a borda na mesma velocidade, ela gira mais devagar: o relógio atrasa.",
     "D": "O sentido está certo, mas 15 é a frequência em rpm (240 × 1/4 × 1/4), não em hertz: 15 rpm = 0,25 Hz."
    },
-   "armadilha": "Fazer a redução em rpm e esquecer de converter para hertz: o mesmo trem de engrenagens dá 15 rpm, que é 0,25 Hz.",
+   "armadilha": "Fazer a conta em rpm e esquecer de passar para hertz: 240 × 1/4 × 1/4 = 15 rpm leva à D. As alternativas estão em Hz: 15/60 = 0,25 Hz.",
    "alerta": "A conclusão \"atrasa\" depende do dado do enunciado de que a engrenagem 1 mantém a velocidade tangencial periférica; com os raios maiores pela dilatação, a frequência cai.",
    "essencial": {
     "pede": "A frequência da engrenagem 4 a 20 °C e se o relógio aquecido adianta ou atrasa.",
@@ -524,16 +524,20 @@
     "nota": "rpm para Hz"
    },
    {
-    "linha": "4 · 1,0 = f₂ · 4,0 → f₂ = 1 Hz = f₃",
-    "nota": "1 engrena em 2; 2 e 3 no mesmo eixo"
+    "linha": "f₂ = (1,0 × 4)/4,0 = 1 Hz",
+    "nota": "1 encaixa na 2"
    },
    {
-    "linha": "1 · 1,5 = f₄ · 6,0 → f₄ = 1,5/6,0 = 0,25 Hz",
-    "nota": "3 engrena em 4; o 6,0 passa dividindo"
+    "linha": "f₃ = f₂ = 1 Hz",
+    "nota": "mesmo eixo"
    },
    {
-    "linha": "f₁ = v₁/(2π · r₁): r₁ ↑ → f ↓ → atrasa",
-    "nota": "efeito da dilatação"
+    "linha": "f₄ = (1,5 × 1)/6,0 = 0,25 Hz",
+    "nota": "3 encaixa na 4"
+   },
+   {
+    "linha": "f₁ = v₁/(2π × r₁)",
+    "nota": "raio maior, frequência menor: atrasa"
    }
   ],
   "visual": null,
@@ -548,6 +552,7 @@
    "lote": "fis-0068"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

@@ -15,7 +15,7 @@ por conteúdo.
 Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
 conta 1 (corrigidos lote a lote).
 
-CONTINUAR DE: G02.5 (lote 1 no corretor, lote 2 por abrir); G01.1 a G02.4 feitos; leigo sempre em sonnet (coordenação, 03/12); telas de G01.4 a G02.3 no crítico (22/12), falta G02.4 em diante; só computador (dono, 13/12).
+CONTINUAR DE: G02.6 (lote 1 fechado, lote 2 no corretor, lote 3 no professor); G01.1 a G02.5 feitos; leigo sempre em sonnet (coordenação, 03/12; sessão da coordenação arquivada em 09/12); telas conferidas até G02.3, falta G02.4 em diante; só computador (dono, 13/12). Tamanho: até cerca de 320 palavras visíveis por questão, 380 com muitas contas.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -31,10 +31,12 @@ CONTINUAR DE: G02.5 (lote 1 no corretor, lote 2 por abrir); G01.1 a G02.4 feitos
 | G02.2 | 56 | 4 | 148 | 9/59/79 | — (P16abe17c D com certeza média; alerta já registra) | 39 / 16 (+1 leigo-limite: P0d656121, aceito pela coordenação em 03/12) |
 | G02.3 | 35 | 3 | 123 | 8/27/58 | — (Pdf903d58 C com certeza média; a banca trata a bauxita como sedimentar) | 33 / 2 |
 | G02.4 | 55 | 4 | 202 | 7/57/103 | — (P58f8d037 A com certeza média; o alerta registra) | 50 / 5 |
+| G02.5 | 30 | 2 | 189 | 11/109/76 | — (Pc6512b1e B com certeza média: a E é discutível) | 28 / 2 |
 
 ## Gabaritos para a coordenação
 
 ## Texto da questão para a coordenação (DADO)
+Lista completa, questão por questão, em `geo-achados.jsonl` (linhas com `"papel": "dados"`); a pasta trabalho/ não vai para o repositório.
 - G02.4 (22/12, trabalho/geo-G02.4-{1,2,3,4}.dados.json): número da questão no site diferente do caderno em P90f23c41 (97 × 47), Pc8e4ae26 (127 × 07), P364ff9d8 (26 × 05), P20bba7bf (89 × 29) e P6a2ed6b7 (79 × 19), parece numeração em sequência; alternativas coladas no enunciado em Pc53f75e7 e P16514a88; P20bba7bf com "i" solto no fim da E; o resto é OCR e hífen de quebra.
 - G01.5–G01.6: P81e90aee (texto de apoio uma palavra por linha); P429ffc1d (marca-d'água), Pd6a88abb (lixo de OCR), P19a8ff3e (rótulos de eixo soltos); P8f65633e, P70c0ff2f, Pdae6f7cd, P67b9c6d2 (texto colado na alternativa D); P40909f45 (mapa lido como letras; prova numera 44, cadastro 94); Pd85eb625 (alternativas da transcrição deslocadas; no site aparece só o print); P9533d95d (texto da prova é de outra questão, alternativas vazias); P8ec8e857 (alternativa C termina em "dinâmico. o.").
 - G01.4: P1e1d1033 (Fuvest 2021 q14: texto é lixo de OCR, sem alternativas); P3b234e43 ("Questão 36" colado no fim da E); P75210926 ("gran- des" na B).
@@ -44,6 +46,8 @@ CONTINUAR DE: G02.5 (lote 1 no corretor, lote 2 por abrir); G01.1 a G02.4 feitos
 - P7733f2cb (G01.1, UERR): texto da prova começa com lixo de OCR ("e / Questão 20 / <UERR225001A05E2636>").
 
 ## Para a coordenação
+- Enxugamento (22/12): 32 resoluções de G01.1 a G02.3 tinham passado de 420 palavras visíveis nas rodadas do leigo haiku. Reescritas em cerca de 325 palavras (170 correções, 3 lotes geo-enxuto), conferidas por professor novo; leigo sonnet acertou as 32 (em P471370ae a falha apontada é a máscara do teste). Vale medir o mesmo nas outras matérias.
+- Tela G01.4–G02.3 (22/12, 14 questões, 1280 e 1440 px, claro e escuro): os 4 blocos certos, sem erro no console, sem rolagem lateral, sem marca crua. Revisão por conteúdo (G01.4 a G02.3) e essencial (G01, G02) seguem "em preparação"; a linha Fonte do print é cortada com reticências quando longa (o texto inteiro está na aba Fonte). Print alto "abre rolado" conferido à mão: não procede, abre no início e é legível.
 - Marcas `**` e `~~` na resolução (22/12): o site só converte essas marcas no texto da prova; em passos, erradas, resposta e armadilha saem cruas. Geografia limpa (13 questões). No build de 22/12 restam: por 10 questões, bio 7, ing 2, fs 1.
 - Gabarito preliminar (22/12): P35967412 (A), Pd0dc35db (B) e P71971982 (B) resolvidas às cegas por especialista sem acesso a letra nenhuma; batem com o preliminar.
 - P3a2ed006 (Unespar 2023 q46, G01.2): a escala gráfica não traz medida; a redução só sai estimando o tamanho da barra no papel (a resolução usa a folha de cerca de 21 cm). O haiku não aceita a estimativa; a prova sonnet acertou. Leigo-limite (depende de medida da figura).

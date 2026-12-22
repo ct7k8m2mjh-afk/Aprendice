@@ -438,39 +438,39 @@
    "pista": "Converta o período para segundos e o raio para metros antes de calcular.",
    "passos": [
     {
-     "faz": "Converta o período",
-     "conta": "27,3 × 86 400 ≈ 2,36 × 10⁶ s",
-     "porque": "1 dia = 24 × 3600 s.",
+     "faz": "Converta o período e o raio",
+     "conta": "T = 27,3 × 24 × 3600 ≈ 2,36 × 10⁶ s | r = 384.400 × 1.000 = 3,844 × 10⁸ m",
+     "porque": "A resposta é em m/s². T, o tempo de uma volta, vem em dias: 1 dia tem 24 h e 1 h tem 3600 s. O raio r é a distância ao centro da Terra, em km: 1 km = 1.000 m.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a velocidade angular",
-     "conta": "ω = 2 × 3,14/(2,36 × 10⁶) ≈ 2,66 × 10⁻⁶ rad/s",
-     "porque": "Uma volta por período.",
+     "conta": "ω = 2π/T = (2 × 3,14)/(2,36 × 10⁶) ≈ 2,66 × 10⁻⁶ rad/s",
+     "porque": "ω é o ângulo girado por segundo. Uma volta completa tem 2π radianos e leva o tempo T.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a aceleração",
-     "conta": "(2,66 × 10⁻⁶)² × 3,844 × 10⁸ ≈ 7,1 × 10⁻¹² × 3,844 × 10⁸ ≈ 2,7 × 10⁻³ m/s²",
-     "porque": "Raio em metros: 3,844 × 10⁸ m.",
+     "conta": "a = ω² × r = (2,66 × 10⁻⁶)² × 3,844 × 10⁸ ≈ 7,1 × 10⁻¹² × 3,844 × 10⁸ ≈ 2,7 × 10⁻³ m/s²",
+     "porque": "A aceleração centrípeta aponta para o centro e curva o caminho da Lua. Vale v²/r; como v = ω × r, fica ω² × r, que usa direto o ω já achado.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "0,0027 m/s² → alternativa A",
-     "porque": "Aceleração centrípeta da Lua.",
+     "conta": "2,7 × 10⁻³ = 0,0027 m/s²",
+     "porque": "O expoente −3 leva a vírgula três casas para a esquerda: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 0,0027 m/s²",
    "checagem": "Pela gravitação: a Lua está a cerca de 60 raios terrestres do centro da Terra; a gravidade ali é g/60² = 9,8/3600 ≈ 0,0027 m/s². É a mesma conta que Newton fez.",
    "erradas": {
-    "B": "0,027 m/s² é g/360; a 60 raios terrestres do centro da Terra, a aceleração é g/60² = g/3600.",
-    "C": "0,27 m/s² é g/36: valeria a 6 raios terrestres do centro da Terra, não a 60.",
-    "D": "2,7 m/s² seria mais de um quarto do g da superfície; a 60 raios terrestres a aceleração vale g/3600.",
-    "E": "27 m/s² é maior que a gravidade na superfície da Terra (9,8 m/s²); a 384 400 km a aceleração tem de ser muito menor."
+    "B": "Quem marca B erra uma casa ao passar o raio para metros: com 3,844 × 10⁹ no lugar de 3,844 × 10⁸, a conta dá 0,027 m/s².",
+    "C": "Quem marca C erra uma casa no período: com 2,36 × 10⁵ s no lugar de 2,36 × 10⁶ s, ω fica 10 vezes maior e ω², 100 vezes: 0,27 m/s².",
+    "D": "Quem marca D multiplica o raio por 1.000 duas vezes: com 3,844 × 10¹¹ m, a conta dá 2,7 m/s². De km para m, basta uma vez.",
+    "E": "Quem marca E erra duas casas no período: com 2,36 × 10⁴ s, ω² fica 10.000 vezes maior e a conta dá 27 m/s², quase o triplo da gravidade na superfície da Terra."
    },
-   "armadilha": "Errar potências de dez nas conversões de dias para segundos e de quilômetros para metros.",
+   "armadilha": "Errar uma casa no período: 2,36 × 10⁵ s no lugar de 2,36 × 10⁶ s. Como ω é elevado ao quadrado, o resultado fica 100 vezes maior: 0,27 m/s², a C.",
    "alerta": "",
    "essencial": {
     "pede": "A aceleração centrípeta da Lua em sua órbita.",
@@ -486,35 +486,23 @@
   ],
   "quadro": [
    {
-    "linha": "T = 27,3 × 86 400 ≈ 2,36 × 10⁶ s",
-    "nota": "converte dias em segundos"
+    "linha": "T = 27,3 × 24 × 3600 ≈ 2,36 × 10⁶ s",
+    "nota": "tempo de uma volta"
    },
    {
-    "linha": "ω = (2 × 3,14)/(2,36 × 10⁶)",
-    "nota": "ω = 2π/T"
+    "linha": "r = 384.400 × 1.000 = 3,844 × 10⁸ m",
+    "nota": "raio da órbita"
    },
    {
-    "linha": "ω ≈ 2,66 × 10⁻⁶ rad/s",
-    "nota": "divide"
+    "linha": "ω = 2π/T = (2 × 3,14)/(2,36 × 10⁶) ≈ 2,66 × 10⁻⁶ rad/s",
+    "nota": "ângulo por segundo"
    },
    {
-    "linha": "a = ω² × r",
+    "linha": "a = ω² × r = (2,66 × 10⁻⁶)² × 3,844 × 10⁸ ≈ 7,1 × 10⁻¹² × 3,844 × 10⁸ ≈ 2,7 × 10⁻³ m/s²",
     "nota": "aceleração centrípeta"
    },
    {
-    "linha": "a = (2,66 × 10⁻⁶)² × 3,844 × 10⁸",
-    "nota": "substitui"
-   },
-   {
-    "linha": "a ≈ 7,1 × 10⁻¹² × 3,844 × 10⁸",
-    "nota": "eleva ao quadrado"
-   },
-   {
-    "linha": "a ≈ 2,7 × 10⁻³ m/s²",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "a ≈ 0,0027 m/s²",
+    "linha": "2,7 × 10⁻³ = 0,0027 m/s²",
     "nota": "escreve em decimal"
    }
   ],
@@ -528,7 +516,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pece4b235": {
   "n": "56",

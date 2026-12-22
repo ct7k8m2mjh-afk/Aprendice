@@ -32,7 +32,7 @@
     {
      "faz": "Leia a aceleração",
      "conta": "concavidade para cima: a > 0",
-     "porque": "Parábola em s × t é movimento com aceleração constante. Concavidade para cima quer dizer que a inclinação, que é a velocidade, vai aumentando (de negativa até zero e depois positiva): a > 0.",
+     "porque": "Em movimento com aceleração constante, s = s₀ + v₀ × t + (a × t²)/2, função do 2º grau em t: o gráfico é uma parábola, como este. Concavidade para cima quer dizer que a inclinação, que é a velocidade, vai aumentando (de negativa até zero e depois positiva): a > 0.",
      "tipo": "localizar"
     },
     {
@@ -96,6 +96,8 @@
    "lote": "fis-0046"
   },
   "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -140,38 +142,38 @@
    "passos": [
     {
      "faz": "Decomponha a velocidade",
-     "conta": "vx = V0 cos θ | v0y = V0 sen θ",
-     "porque": "Cada eixo tem seu movimento: MU na horizontal, MUV na vertical.",
+     "conta": "vx = V₀ × cos θ | v₀y = V₀ × sen θ",
+     "porque": "A velocidade inclinada V₀ equivale a uma parte horizontal (vx, lado junto ao ângulo θ: cosseno) e uma vertical (v₀y, lado oposto: seno). Só a vertical sofre a gravidade.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o tempo de voo",
-     "conta": "subida: V0 sen θ/g → voo: t = 2V0 sen θ/g",
-     "porque": "A bola sobe até vy = 0 e leva o mesmo tempo para descer ao mesmo nível.",
+     "conta": "0 = v₀y − g × t₁ → t₁ = v₀y/g → t₁ = (V₀ × sen θ)/g | t = 2 × t₁ → t = (2 × V₀ × sen θ)/g",
+     "porque": "A gravidade tira g da velocidade vertical a cada segundo, até ela zerar no topo: t₁ é o tempo de subida. A descida ao mesmo nível leva o mesmo tempo, então o voo dura t = 2 × t₁.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pela velocidade horizontal",
-     "conta": "xm = V0 cos θ × 2V0 sen θ/g = V0² × 2 sen θ cos θ/g",
-     "porque": "Na horizontal a velocidade é constante durante todo o voo.",
+     "conta": "xm = vx × t | xm = V₀ × cos θ × (2 × V₀ × sen θ)/g → xm = (V₀² × 2 × sen θ × cos θ)/g",
+     "porque": "Na horizontal nenhuma força age: vx é constante, e a distância xm é velocidade vezes tempo de voo. V₀ aparece duas vezes: vira V₀².",
      "tipo": "calcular"
     },
     {
      "faz": "Use a identidade e conclua",
-     "conta": "xm = (V0² sen 2θ)/g",
-     "porque": "Trocando 2 sen θ cos θ por sen 2θ, chega-se à expressão da alternativa E.",
+     "conta": "2 × sen θ × cos θ = sen 2θ | xm = (V₀² × sen 2θ)/g",
+     "porque": "A igualdade vem do enunciado: basta trocar na expressão de xm. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa E — xm = V0² sen 2θ/g.",
+   "resposta": "Alternativa E — xm = (V₀² × sen 2θ)/g.",
    "checagem": "Confira a unidade: (m/s)² ÷ (m/s²) = m, como deve ser um alcance. E teste θ = 45°: sen 90° = 1 dá o maior alcance, V0²/g, o resultado conhecido.",
    "erradas": {
-    "A": "A não confere pela unidade: subtrai g sen 2θ (m/s²) de V0 cos θ (m/s): grandezas de unidades diferentes.",
-    "B": "B não confere pela unidade: 2V0² cos θ/g dá metros, e dele se subtrai sen 2θ, um número puro.",
-    "C": "C não confere pela unidade: 2V0 sen 2θ cos θ/g tem V0 sem o quadrado, e (m/s)/(m/s²) dá segundos, não metros.",
-    "D": "D não confere pela unidade: soma V0²/g (metros) com sen 2θ cos θ, um número puro."
+    "A": "Quem marca A imita v = v₀ − g × t, que dá velocidade, não distância. E a conta nem fecha: subtrai m/s² de m/s.",
+    "B": "Quem marca B acerta o começo, (2 × V₀² × cos θ)/g, mas subtrai o seno em vez de multiplicar. De metros não se subtrai um número sem unidade.",
+    "C": "Quem marca C esquece que V₀ aparece em vx e no tempo de voo e o deixa sem o quadrado; ainda repete cos θ, que já está em sen 2θ. A expressão dá segundos, não metros.",
+    "D": "Quem marca D acha V₀²/g certo, mas soma a parte dos ângulos em vez de multiplicar. A metros não se soma um número sem unidade."
    },
-   "armadilha": "Esquecer que o tempo de voo é o dobro do tempo de subida, ou deixar V0 sem o quadrado.",
+   "armadilha": "Marcar C: esquecer que V₀ entra duas vezes, em vx e no tempo de voo, e deixá-lo sem o quadrado.",
    "alerta": "",
    "essencial": {
     "pede": "a expressão do alcance horizontal de um lançamento oblíquo",
@@ -187,20 +189,36 @@
   ],
   "quadro": [
    {
-    "linha": "vx = V0 cos θ",
-    "nota": "horizontal"
+    "linha": "vx = V₀ × cos θ",
+    "nota": "parte horizontal, constante"
    },
    {
-    "linha": "t = 2V0 sen θ/g",
-    "nota": "tempo de voo"
+    "linha": "v₀y = V₀ × sen θ",
+    "nota": "parte vertical na saída"
    },
    {
-    "linha": "xm = V0 cos θ × 2V0 sen θ/g",
+    "linha": "0 = v₀y − g × t₁ → t₁ = v₀y/g → t₁ = (V₀ × sen θ)/g",
+    "nota": "t₁: tempo de subida"
+   },
+   {
+    "linha": "t = 2 × t₁ → t = (2 × V₀ × sen θ)/g",
+    "nota": "subida e descida iguais"
+   },
+   {
+    "linha": "xm = vx × t",
+    "nota": "distância é velocidade vezes tempo"
+   },
+   {
+    "linha": "xm = V₀ × cos θ × (2 × V₀ × sen θ)/g → xm = (V₀² × 2 × sen θ × cos θ)/g",
+    "nota": "V₀ × V₀ = V₀²"
+   },
+   {
+    "linha": "2 × sen θ × cos θ = sen 2θ",
+    "nota": "dado no enunciado"
+   },
+   {
+    "linha": "xm = (V₀² × sen 2θ)/g",
     "nota": "alcance"
-   },
-   {
-    "linha": "xm = (V0² sen 2θ)/g",
-    "nota": "2 sen θ cos θ = sen 2θ"
    }
   ],
   "visual": null,
@@ -215,6 +233,7 @@
    "lote": "fis-0047"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -511,10 +530,10 @@
    "resposta": "Alternativa B — 20 C, 10 V e 200 J.",
    "checagem": "Confira pela proporção: a energia trocada por unidade de carga é a própria ddp. Na primeira carga, 100 J ÷ 10 C = 10 J/C = 10 V; na segunda, 200 J ÷ 20 C = 10 V. A mesma ddp nos dois casos, como deve ser entre os mesmos pontos.",
    "erradas": {
-    "A": "A sai de dobrar a energia mas esquecer de dobrar a carga: 10 C é a primeira carga. E 10 C × 10 V daria 100 J, não 200 J.",
-    "C": "C sai de achar que a ddp cai pela metade quando a carga dobra (10/2 = 5 V), e aí 20 C × 5 V = 100 J. Mas a ddp é dos pontos, não da carga.",
-    "D": "D sai de manter a carga de 10 C e ainda dividir a ddp por 2: 10 C × 5 V = 50 J. Os dois valores estão trocados em relação ao enunciado.",
-    "E": "E sai de dobrar também a ddp: 20 C × 20 V = 400 J. A ddp entre os mesmos dois pontos continua 10 V."
+    "A": "Sai de dobrar a energia mas esquecer de dobrar a carga: 10 C é a primeira carga. E 10 C × 10 V daria 100 J, não 200 J.",
+    "C": "Sai de achar que a ddp cai pela metade quando a carga dobra (10/2 = 5 V), e aí 20 C × 5 V = 100 J. Mas a ddp é dos pontos, não da carga.",
+    "D": "Sai de manter a carga de 10 C e ainda dividir a ddp por 2: 10 C × 5 V = 50 J. Os dois valores estão trocados em relação ao enunciado.",
+    "E": "Sai de dobrar também a ddp: 20 C × 20 V = 400 J. A ddp entre os mesmos dois pontos continua 10 V."
    },
    "armadilha": "A ddp é dos pontos do campo, não da carga: quem acha que ela muda com a carga cai em C, D ou E.",
    "alerta": "",
