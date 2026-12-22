@@ -36,6 +36,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F03.6 | 50 | 430 | 427 | 50 | 2 de 50 (1ª); 2ª: letras certas em todas, 43 de 48 só com a resolução; 3 das 5 restantes tiveram correção depois | Pf3199817 com ressalva; Pb540af3d e P5e3c2b4d (preliminares, conferem) |
 | F04.1 | 46 | 351 | 345 | 46 | 1 de 46 (1ª); 2ª: letras certas em todas, 32 de 45 só com a resolução; 7 das 13 restantes tiveram 3ª correção, o resto é hipótese que o enunciado não dá (direção da força, valor de g), dita no passo | Pb7a742d3 com ressalva; Pdfed097c (preliminar, confere) |
 | F04.2 | 26 | 179 | 175 | 26 | 10 de 26 (1ª); 2ª: letras certas em todas, 12 de 16 só com a resolução; o resto é dado que o enunciado não traz (g, bola parada, molas relaxadas), dito no passo | 0 suspeito |
+| F04.3 | 76 | 507 | 500 | 76 | 37 de 76 (1ª); 2ª: letras certas em todas, 30 de 39 só com a resolução; 3 das 9 restantes tiveram 3ª correção, o resto é valor de tabela ou leitura da banca | P999381f0 com ressalva; P0e5038b6, Pc5f97dfa e P535281aa (preliminares, conferem) |
 
 ## Para a coordenação
 
@@ -195,5 +196,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F04.3 (corretor nos 6 lotes), F04.4 e F04.5 (professor); tela de F03.6 a F04.5 depois.
+## CONTINUAR DE: F04.4 (professor novo nos lotes 1 e 2, corretor no 3), F04.5 (corretor) e F05.1 (professor); tela de F03.6 a F04.5 depois.
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
