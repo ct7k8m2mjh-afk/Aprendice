@@ -40,44 +40,44 @@
    "passos": [
     {
      "faz": "Ache a velocidade na falha",
-     "conta": "h = v(máx) × Δt/2 → 9 = v(máx) × 6/2 → v(máx) = 3 m/s",
-     "porque": "A velocidade sobe em linha reta de 0 até v(máx) e desce em linha reta até 0: o v × t é um triângulo, e a área é a altura.",
+     "conta": "h = (Δt × v)/2 → 9 = (6 × v)/2 → v = 3 m/s",
+     "porque": "v é a velocidade na hora da falha. Ela sobe em linha reta de 0 a v e depois cai até 0: o gráfico v × t é um triângulo de base Δt = 6 s e altura v. A área dele é a distância percorrida, h = 9 m.",
      "tipo": "calcular"
     },
     {
      "faz": "Separe as duas etapas",
-     "conta": "t2 = 3/10 = 0,3 s | t1 = 6 − 0,3 = 5,7 s",
-     "porque": "Depois da falha só o peso atua e o drone freia a g = 10 m/s²; o resto do tempo é a etapa acelerada.",
+     "conta": "t2 = v/g = 3/10 = 0,3 s | t1 = Δt − t2 = 6 − 0,3 = 5,7 s",
+     "porque": "t2 é o tempo depois da falha: só o peso age, e a velocidade cai 10 m/s a cada segundo (g = 10 m/s²). t1 é o tempo com os motores ligados, o que sobra dos 6 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a aceleração com os motores",
-     "conta": "a = 3/5,7 = 10/19 m/s²",
-     "porque": "Partindo do repouso, ganhou 3 m/s em 5,7 s.",
+     "conta": "a = v/t1 → a = 3/5,7 = 30/57 = 10/19 m/s²",
+     "porque": "Aceleração é ganho de velocidade sobre tempo: de 0 a 3 m/s em 5,7 s. Deixe em fração, porque o 19 vai cancelar com a massa.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a força de cada motor",
-     "conta": "4F = m × (g + a) = 0,19 × (10 + 10/19) = 0,19 × 200/19 = 2,0 N → F = 2,0/4 = 0,5 N",
-     "porque": "A resultante para cima é 4F menos o peso; a massa vai em kg, 190 g = 0,19 kg.",
+     "conta": "4F − m × g = m × a → 4F = m × (g + a) → 4F = 0,19 × (10 + 10/19) → 4F = 0,19 × (200/19) → 4F = 2,0 N → F = 2,0/4 = 0,5 N",
+     "porque": "2ª lei de Newton: a resultante é a força dos quatro motores, para cima, menos o peso m × g, para baixo. A massa vai em kg: 190/1000 = 0,19 kg.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache ω e conclua",
-     "conta": "ω² = 0,5/(5 × 10⁻⁷) = 1 × 10⁶ → ω = 1 × 10³ rad/s",
-     "porque": "Isole ω² em F = CT × ω² e tire a raiz. É a alternativa C.",
+     "conta": "F = CT × ω² → ω² = F/CT → ω² = 0,5/(5 × 10⁻⁷) → ω² = 1 × 10⁶ → ω = 1 × 10³ rad/s",
+     "porque": "A fórmula e CT = 5 × 10⁻⁷ vêm do enunciado; ω é a velocidade angular, a rapidez do giro. Para sair do quadrado, tire a raiz. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1 × 10³ rad/s.",
    "checagem": "Some as alturas das etapas: acelerando, 3 × 5,7/2 = 8,55 m; freando, 3 × 0,3/2 = 0,45 m; total 9 m, como o enunciado dá.",
    "erradas": {
-    "A": "Não confere: com ω = 4 × 10³ rad/s cada motor faria 5 × 10⁻⁷ × 16 × 10⁶ = 8 N, total 32 N contra um peso de 1,9 N, aceleração de mais de 150 m/s².",
+    "A": "Quem marca A erra duas vezes: põe os 2,0 N num motor só, o que dá ω² = 2,0/(5 × 10⁻⁷) = 4 × 10⁶, e tira a raiz só do 10⁶, deixando o 4. A força por motor é 0,5 N.",
     "B": "1 × 10⁶ é ω², não ω: faltou tirar a raiz quadrada no último passo.",
     "D": "Sai de pôr a força total num motor só: ω² = 2,0/(5 × 10⁻⁷) = 4 × 10⁶, ω = 2 × 10³. Os 2,0 N se dividem pelos quatro motores.",
-    "E": "Não confere: com ω = 2 × 10⁶ rad/s cada motor faria 5 × 10⁻⁷ × 4 × 10¹² = 2 × 10⁶ N, absurdo para um drone de 190 g."
+    "E": "Quem marca E põe os 2,0 N num motor só, chega a ω² = 4 × 10⁶ e tira a raiz só do 4, deixando 10⁶. A raiz vale para o número todo, e cada motor faz 0,5 N."
    },
-   "armadilha": "Duas armadilhas no fim: a força total é a dos quatro motores juntos, e F = CT × ω² dá ω², não ω.",
+   "armadilha": "Pôr os 2,0 N num motor só e marcar D: a força se divide pelos quatro motores, 0,5 N em cada um.",
    "alerta": "",
    "essencial": {
     "pede": "a velocidade angular de cada propulsor logo antes da falha",
@@ -93,28 +93,76 @@
   ],
   "quadro": [
    {
-    "linha": "9 = v(máx) × 6/2 → v(máx) = 3 m/s",
+    "linha": "h = (Δt × v)/2",
     "nota": "área do triângulo"
    },
    {
-    "linha": "t2 = 3/10 = 0,3 s; t1 = 5,7 s",
-    "nota": "freada a g"
+    "linha": "9 = (6 × v)/2",
+    "nota": "substitui h e Δt"
    },
    {
-    "linha": "a = 3/5,7 = 10/19 m/s²",
-    "nota": "etapa com motores"
+    "linha": "v = 3 m/s",
+    "nota": "isola v"
    },
    {
-    "linha": "4F = 0,19 × (10 + 10/19) = 2,0 N",
-    "nota": "segunda lei"
+    "linha": "t2 = v/g = 3/10 = 0,3 s",
+    "nota": "só o peso freia"
    },
    {
-    "linha": "F = 0,5 N",
-    "nota": "cada motor"
+    "linha": "t1 = Δt − t2 = 6 − 0,3 = 5,7 s",
+    "nota": "resto do tempo"
    },
    {
-    "linha": "ω² = 0,5/(5 × 10⁻⁷) = 10⁶ → ω = 10³ rad/s",
-    "nota": "raiz"
+    "linha": "a = v/t1",
+    "nota": "ganho de velocidade sobre tempo"
+   },
+   {
+    "linha": "a = 3/5,7 = 30/57 = 10/19 m/s²",
+    "nota": "motores ligados"
+   },
+   {
+    "linha": "4F − m × g = m × a",
+    "nota": "2ª lei: motores menos peso"
+   },
+   {
+    "linha": "4F = m × (g + a)",
+    "nota": "isola 4F, m em evidência"
+   },
+   {
+    "linha": "4F = 0,19 × (10 + 10/19)",
+    "nota": "substitui"
+   },
+   {
+    "linha": "4F = 0,19 × (200/19)",
+    "nota": "soma os parênteses"
+   },
+   {
+    "linha": "4F = 2,0 N",
+    "nota": "multiplica"
+   },
+   {
+    "linha": "F = 2,0/4 = 0,5 N",
+    "nota": "divide pelos 4 motores"
+   },
+   {
+    "linha": "F = CT × ω²",
+    "nota": "fórmula do enunciado"
+   },
+   {
+    "linha": "ω² = F/CT",
+    "nota": "isola ω²"
+   },
+   {
+    "linha": "ω² = 0,5/(5 × 10⁻⁷)",
+    "nota": "substitui"
+   },
+   {
+    "linha": "ω² = 1 × 10⁶",
+    "nota": "divide"
+   },
+   {
+    "linha": "ω = 1 × 10³ rad/s",
+    "nota": "tira a raiz"
    }
   ],
   "visual": null,
@@ -127,7 +175,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0048"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P88810cdf": {
   "n": "23",
@@ -1045,45 +1097,45 @@
    "pista": "Antes de qualquer força, descubra para onde vai a partícula da esquerda quando a da direita desce: siga o fio desde a ponta esquerda da barra até ela.",
    "passos": [
     {
-     "faz": "Monte o vínculo dos deslocamentos",
-     "conta": "ponta esquerda sobe s → ponta direita desce (5/2) · s → a_dir = (5/2) · a_esq",
-     "porque": "O apoio fica a 2 de uma ponta e a 5 da outra; o fio que sai da ponta esquerda passa por cima de A e por baixo de B, então a partícula da esquerda sobe o mesmo s que essa ponta.",
+     "faz": "Relacione as duas acelerações",
+     "conta": "a_dir/a = 5/2 → a_dir = (5/2) · a",
+     "porque": "A ponta a 5 metros do apoio anda 5/2 do que anda a ponta a 2 metros. A ponta esquerda sobe e puxa o fio, que passa por baixo de B: a partícula da esquerda sobe com aceleração a; a direita desce com a_dir.",
      "tipo": "localizar"
     },
     {
      "faz": "Relacione as trações pela barra",
-     "conta": "T · 2 = T' · 5 → T' = (2/5) · T",
-     "porque": "Barra sem massa não pode ter torque resultante; os torques dos dois fios em torno do apoio se anulam a todo instante.",
+     "conta": "T' · 5 = T · 2 → T' = (2/5) · T",
+     "porque": "T e T' são as forças nos fios esquerdo e direito. Torque, o que faz girar, é força vezes distância ao apoio. Barra sem massa: os dois torques se igualam. Os raios r e 2r não entram: roldana sem massa só desvia o fio.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a 2ª lei nas duas partículas",
-     "conta": "esquerda: T − mg = m · a → T = m(g + a) | direita: mg − (2/5) · m(g + a) = m · (5/2) · a",
-     "porque": "A da esquerda sobe com a = a_esq; a da direita desce com 5/2 de a, puxada pela tração T' = (2/5)T.",
+     "conta": "T − m · g = m · a → T = m · (g + a) | m · g − T' = m · a_dir → m · g − (2/5) · m · (g + a) = m · (5/2) · a",
+     "porque": "2ª lei de Newton: força resultante = massa × aceleração. A da esquerda sobe: T ganha do peso m · g. A da direita desce: o peso ganha de T'. Na da direita, troque T' e a_dir pelos passos 1 e 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole a aceleração da esquerda",
-     "conta": "(3/5) · g = (5/2 + 2/5) · a → (3/5) · g = (29/10) · a → a = 6g/29",
-     "porque": "Junte os termos com a de um lado: 5/2 + 2/5 = 29/10, e 3/5 dividido por 29/10 dá 6/29.",
+     "faz": "Isole a",
+     "conta": "g − (2/5) · g − (2/5) · a = (5/2) · a → (3/5) · g = (5/2) · a + (2/5) · a → (3/5) · g = (29/10) · a → a = (3/5) · (10/29) · g → a = (6/29) · g",
+     "porque": "O m está em todos os termos e cancela. O termo −(2/5) · a passa para a direita somando: 5/2 + 2/5 = 25/10 + 4/10 = 29/10. Dividir por 29/10 é multiplicar por 10/29.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte para a partícula da direita",
-     "conta": "a_dir = (5/2) · 6g/29 → a_dir = 15g/29",
-     "porque": "É o vínculo do primeiro passo; 15/29 g é a alternativa C.",
+     "conta": "a_dir = (5/2) · (6/29) · g → a_dir = (15/29) · g",
+     "porque": "A pergunta é sobre a da direita: use a relação do passo 1. 5 · 6 = 30 e 2 · 29 = 58; 30/58 = 15/29. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — 15/29 g.",
+   "resposta": "Alternativa C — aceleração de (15/29) · g.",
    "checagem": "Pela energia: em um instante com velocidade v na esquerda e 5v/2 na direita, a potência do peso é mg · (5/2)v − mg · v = (3/2)mg · v, e ela iguala a variação da energia cinética, m · v · a (1 + 25/4). Daí a = (3/2)g ÷ (29/4) = 6g/29, e a direita tem 5/2 disso: 15g/29.",
    "erradas": {
-    "A": "Sai de multiplicar a aceleração da esquerda, 6g/29, pelo braço 5 em vez da razão 5/2: 5 · 6/29 = 30/29 g. Além disso, passa de g, o que é impossível: o fio só puxa a partícula para cima.",
-    "B": "Sai de supor que a partícula da esquerda desce: mg − T = m · a e mg − (2/5)T = m · (5/2)a dão a = 2g/7 e 5/2 · 2g/7 = 5/7 g. O fio passa por baixo de B, então ela sobe.",
-    "D": "Não confere: com a_dir = 5/21 g, a esquerda teria 2/21 g, T = 23/21 mg e T' = 46/105 mg; a equação da direita daria a_dir = 59/105 g, não 5/21 g.",
-    "E": "Sai de dividir g pelo braço 5, g/5, sem montar as equações. Com a_dir = 1/5 g, T' = 54/125 mg e a equação da direita daria a_dir = 71/125 g."
+    "A": "Quem marca A multiplica a aceleração da esquerda por 5, a distância da direita ao apoio, em vez de 5/2: 5 · (6/29) · g = (30/29) · g. Passaria de g, e o fio só segura a partícula, não a empurra para baixo.",
+    "B": "Quem marca B acha que a partícula da esquerda desce: com T, a força do fio, m · g − T = m · a dá a = (2/7) · g, e a direita teria (5/2) · (2/7) · g = (5/7) · g. O fio passa por baixo de B: a esquerda sobe, e T − m · g = m · a.",
+    "D": "Não confere: com a direita a (5/21) · g, a esquerda subiria a (2/21) · g e seu fio faria (23/21) · m · g. O fio da direita faz 2/5 disso, (46/105) · m · g, e a direita desceria a (59/105) · g, mais que o dobro.",
+    "E": "Não confere: o engano que chega perto é parar na aceleração da esquerda, (6/29) · g ≈ 0,21 · g. A pergunta é sobre a da direita, que é 5/2 disso: (15/29) · g."
    },
-   "armadilha": "Os raios r e 2r das roldanas parecem entrar na conta, mas roldana sem massa só desvia o fio; o que decide é o sentido do fio e a razão 5/2 da gangorra.",
+   "armadilha": "Achar que a partícula da esquerda também desce: dá (5/7) · g, a alternativa B. Siga o fio: ele passa por baixo de B, então a esquerda sobe quando a direita desce.",
    "alerta": "",
    "essencial": {
     "pede": "A aceleração inicial da partícula da direita.",
@@ -1099,24 +1151,64 @@
   ],
   "quadro": [
    {
+    "linha": "a_dir/a = 5/2",
+    "nota": "distâncias ao apoio"
+   },
+   {
     "linha": "a_dir = (5/2) · a",
-    "nota": "vínculo da gangorra (braços 2 e 5)"
+    "nota": "a direita acelera mais"
+   },
+   {
+    "linha": "T' · 5 = T · 2",
+    "nota": "torques iguais na barra"
    },
    {
     "linha": "T' = (2/5) · T",
-    "nota": "torques iguais na barra sem massa"
+    "nota": "tração da direita"
    },
    {
-    "linha": "T = m(g + a) | mg − (2/5)m(g + a) = (5/2)ma",
-    "nota": "2ª lei nas duas partículas"
+    "linha": "T − m · g = m · a",
+    "nota": "esquerda, sobe"
    },
    {
-    "linha": "(3/5)g = (29/10)a → a = 6g/29",
-    "nota": "isolar a"
+    "linha": "T = m · (g + a)",
+    "nota": "isola T"
    },
    {
-    "linha": "a_dir = (5/2) · 6g/29 = 15g/29",
-    "nota": "alternativa C"
+    "linha": "m · g − T' = m · a_dir",
+    "nota": "direita, desce"
+   },
+   {
+    "linha": "m · g − (2/5) · m · (g + a) = m · (5/2) · a",
+    "nota": "troca T' e a_dir"
+   },
+   {
+    "linha": "g − (2/5) · g − (2/5) · a = (5/2) · a",
+    "nota": "m cancela"
+   },
+   {
+    "linha": "(3/5) · g = (5/2) · a + (2/5) · a",
+    "nota": "junta os termos com a"
+   },
+   {
+    "linha": "(3/5) · g = (29/10) · a",
+    "nota": "soma as frações"
+   },
+   {
+    "linha": "a = (3/5) · (10/29) · g",
+    "nota": "passa dividindo"
+   },
+   {
+    "linha": "a = (6/29) · g",
+    "nota": "aceleração da esquerda"
+   },
+   {
+    "linha": "a_dir = (5/2) · (6/29) · g",
+    "nota": "relação do passo 1"
+   },
+   {
+    "linha": "a_dir = (15/29) · g",
+    "nota": "aceleração da direita"
    }
   ],
   "visual": null,
@@ -1129,7 +1221,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P5d6e3279": {
   "n": "27",

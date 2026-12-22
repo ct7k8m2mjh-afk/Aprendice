@@ -488,38 +488,38 @@
    "passos": [
     {
      "faz": "Compare as forças que movem o sistema",
-     "conta": "P_C = 10 · 10 = 100 N | (m_A + m_B) · g · sen α = 10 · 10 · 0,6 = 60 N",
-     "porque": "Sem atrito, só o peso de C puxa a favor e só a componente do peso de A e B ao longo da rampa puxa contra. Como 100 N > 60 N, C desce e A e B sobem.",
+     "conta": "P_C = m_C × g → P_C = 10 × 10 → P_C = 100 N | Px = (m_A + m_B) × g × sen α → Px = (6 + 4) × 10 × 0,6 → Px = 60 N",
+     "porque": "C, pendurado, puxa com o peso inteiro, P_C (g = 10 m/s²). De A e B, só puxa contra a parte do peso ao longo da rampa: Px = peso × sen α. Como 100 N > 60 N, C desce.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule a aceleração do conjunto",
-     "conta": "a = (100 − 60)/(6 + 4 + 10) → a = 40/20 → a = 2 m/s²",
-     "porque": "Os três corpos andam presos pelo fio com a mesma aceleração; tração e força de contato são internas e não entram.",
+     "conta": "P_C − Px = (m_A + m_B + m_C) × a → 100 − 60 = (6 + 4 + 10) × a → a = 40/20 → a = 2 m/s²",
+     "porque": "2ª lei de Newton: força resultante = massa × aceleração. Os três corpos andam juntos, então a massa é a soma dos três.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o bloco B",
-     "conta": "F_AB − m_B · g · sen α = m_B · a → F_AB − 4 · 10 · 0,6 = 4 · 2 → F_AB − 24 = 8",
-     "porque": "Em B atuam, ao longo da rampa, a força de A para cima e a componente do peso para baixo; a resultante tem de dar a aceleração de B.",
+     "conta": "F_AB − m_B × g × sen α = m_B × a → F_AB − 4 × 10 × 0,6 = 4 × 2 → F_AB − 24 = 8",
+     "porque": "Na figura, o fio está preso em A, e A empurra B rampa acima com a força pedida, F_AB. Contra ela, só a parte do peso de B ao longo da rampa. A resultante das duas é massa de B × aceleração.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole F_AB e marque",
+     "faz": "Isole F_AB",
      "conta": "F_AB = 8 + 24 → F_AB = 32 N",
-     "porque": "O 24 passa para o outro lado somando. A força de A em B vale 32 N.",
+     "porque": "O 24 passa para o outro lado somando. A força de A em B vale 32 N: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 32 N.",
    "checagem": "Pelo bloco A: o fio puxa com T = m_C · (g − a) = 10 · 8 = 80 N; em A, 80 − F_BA − 36 = 6 · 2, logo F_BA = 80 − 36 − 12 = 32 N. A reação que B faz em A tem o mesmo valor, como manda a 3ª lei.",
    "erradas": {
-    "B": "36 N é a componente do peso do bloco A ao longo da rampa (6 · 10 · 0,6 = 36 N), não a força de contato entre A e B.",
-    "C": "64 N não confere: em B, (64 − 24)/4 = 10 m/s², bem maior que os 2 m/s² do conjunto; B se descolaria de A.",
-    "D": "72 N não confere: em B, (72 − 24)/4 = 12 m/s², e os blocos andam todos com 2 m/s².",
-    "E": "102 N não confere: é mais que o peso de C (100 N), que é a única força que move o sistema; em B daria (102 − 24)/4 = 19,5 m/s²."
+    "B": "Quem marca B troca sen α por cos α: a = (100 − 80)/20 = 1 m/s², e a força de A em B daria 4 × 10 × 0,8 + 4 × 1 = 36 N. Ao longo da rampa, a parte do peso usa o seno, 0,6.",
+    "C": "Quem marca C tira do peso de C só a parte do peso de A: 100 − 6 × 10 × 0,6 = 64 N, como se nada acelerasse. O sistema acelera a 2 m/s², e a força em B sai isolando B: 32 N.",
+    "D": "Não confere: tirando os 24 N do peso de B ao longo da rampa, sobrariam 48 N, e 48/4 = 12 m/s²; o conjunto acelera a 2 m/s². O engano mais perto é dar a força do fio: 100 − 10 × 2 = 80 N.",
+    "E": "Não confere: tirando os 24 N do peso de B ao longo da rampa, sobrariam 78 N, e 78/4 = 19,5 m/s²; o conjunto acelera a 2 m/s². O engano mais perto é achar que o peso de C, 100 N, chega inteiro a B."
    },
-   "armadilha": "Achar a aceleração e parar ali, ou dar como resposta a força do fio ou um peso: a força de contato só sai isolando o bloco B.",
+   "armadilha": "Usar o cosseno no lugar do seno para o peso ao longo da rampa: dá 36 N, a alternativa B. O cosseno serve para a parte que aperta a rampa.",
    "alerta": "Na figura, o fio passa rente ao topo de B e chega ao bloco A; é essa leitura (o fio puxa A, que empurra B) que dá o gabarito 32 N. Se o fio estivesse preso em B, A ficaria para trás e não haveria força de contato.",
    "essencial": {
     "pede": "A força que o bloco A exerce no bloco B enquanto o sistema se move.",
@@ -535,24 +535,64 @@
   ],
   "quadro": [
    {
-    "linha": "a = (100 − 60)/20",
-    "nota": "peso de C contra componente de A + B"
+    "linha": "P_C = m_C × g",
+    "nota": "peso de C"
+   },
+   {
+    "linha": "P_C = 10 × 10",
+    "nota": "10 kg e g = 10 m/s²"
+   },
+   {
+    "linha": "P_C = 100 N",
+    "nota": "puxa a favor"
+   },
+   {
+    "linha": "Px = (m_A + m_B) × g × sen α",
+    "nota": "A e B ao longo da rampa"
+   },
+   {
+    "linha": "Px = (6 + 4) × 10 × 0,6",
+    "nota": "sen α = 0,6"
+   },
+   {
+    "linha": "Px = 60 N",
+    "nota": "puxa contra"
+   },
+   {
+    "linha": "P_C − Px = (m_A + m_B + m_C) × a",
+    "nota": "2ª lei no conjunto"
+   },
+   {
+    "linha": "100 − 60 = (6 + 4 + 10) × a",
+    "nota": "substitui"
+   },
+   {
+    "linha": "a = 40/20",
+    "nota": "40 N movem 20 kg"
    },
    {
     "linha": "a = 2 m/s²",
     "nota": "aceleração comum"
    },
    {
-    "linha": "F_AB − 24 = 4 · 2",
-    "nota": "bloco B isolado"
+    "linha": "F_AB − m_B × g × sen α = m_B × a",
+    "nota": "2ª lei no bloco B"
+   },
+   {
+    "linha": "F_AB − 4 × 10 × 0,6 = 4 × 2",
+    "nota": "valores de B"
+   },
+   {
+    "linha": "F_AB − 24 = 8",
+    "nota": "faz as contas"
    },
    {
     "linha": "F_AB = 8 + 24",
-    "nota": "o 24 passa somando"
+    "nota": "24 passa somando"
    },
    {
     "linha": "F_AB = 32 N",
-    "nota": "alternativa A"
+    "nota": "força de A em B"
    }
   ],
   "visual": null,
@@ -565,7 +605,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P8ae32c80": {
   "n": "30",

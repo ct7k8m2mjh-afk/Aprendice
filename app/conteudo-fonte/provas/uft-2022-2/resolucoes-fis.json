@@ -131,37 +131,37 @@
    "passos": [
     {
      "faz": "Escreva a condição de segurança",
-     "conta": "T < 3P/4 = 0,75 P",
-     "porque": "Qualquer montagem em que um trecho tenha tensão igual a P arrebenta, porque P é maior que 0,75 P.",
+     "conta": "T < 3P/4 | 3P/4 = 0,75 P",
+     "porque": "T é a tensão, a força na corda. Tensão de ruptura é a maior que ela aguenta: o enunciado dá 3P/4, com P o peso do conjunto. Se T passar disso, a corda arrebenta.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste A, B e D",
-     "conta": "A: um trecho → T = P | B e D: polias presas na viga, um trecho chega à plataforma → T = P",
-     "porque": "Polia fixa só desvia a corda. Se um único trecho segura a plataforma, ele carrega o peso inteiro.",
+     "conta": "A, B e D: T = P",
+     "porque": "Em equilíbrio, a força para cima é igual ao peso. Nas três, um só trecho de corda segura a plataforma. Em B e D, as polias presas na viga só mudam a direção da corda. P passa de 0,75 P: arrebenta.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste C",
-     "conta": "C: dois trechos sobem da plataforma até a polia → 2T = P → T = P/2 = 0,5 P",
-     "porque": "A mesma corda passa pela polia e as duas pontas puxam a plataforma; a tensão é a mesma nos dois trechos e cada um leva metade.",
+     "conta": "T + T = P → 2T = P → T = P/2",
+     "porque": "Dois trechos chegam à plataforma, um de cada lado da polia. São a mesma corda ideal, então a tensão T é igual nos dois. Juntos, seguram P.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com a ruptura",
      "conta": "0,5 P < 0,75 P",
-     "porque": "Só em C a tensão fica abaixo da ruptura. É a configuração segura.",
+     "porque": "P/2 é 0,5 P, menos que os 0,75 P que a corda aguenta. Só a montagem C é segura: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a plataforma presa pelas duas pontas de uma corda que passa por uma polia: cada trecho suporta P/2.",
    "checagem": "Confira pela folga: em C sobra 0,75 P − 0,5 P = 0,25 P de margem em cada trecho. Nas outras, cada trecho precisaria de 1,0 P, que passa da ruptura em 0,25 P.",
    "erradas": {
-    "A": "Não confere: uma corda só, sem polia, segura a plataforma com T = P, e P > 3P/4. A corda arrebenta.",
-    "B": "Não confere: a polia presa na viga só muda a direção da corda. O trecho que chega à plataforma continua com T = P, acima de 3P/4.",
-    "D": "Não confere: as duas polias estão presas na viga, e a plataforma pende de um único trecho de corda. A tensão é P, acima de 3P/4. Mais polias não ajudam se nenhuma divide o peso."
+    "A": "Quem marca A não compara a tensão com o limite da corda. Um trecho só segura o peso inteiro, T = P, mais que os 0,75 P que a corda aguenta.",
+    "B": "Quem marca B acha que a polia já reduz a força. Presa na viga, ela só muda a direção da corda: um trecho segura a plataforma, T = P, acima de 0,75 P.",
+    "D": "Quem marca D acha que duas polias dividem o peso. As duas estão presas na viga, e um só trecho chega à plataforma: T = P, acima de 0,75 P."
    },
-   "armadilha": "Achar que qualquer polia reduz a força: polia presa só muda a direção; o que divide o peso é o número de trechos que sustentam a carga.",
+   "armadilha": "Achar que mais polias reduzem a força e marcar D. Polia presa na viga só muda a direção da corda; conte os trechos que chegam à plataforma.",
    "alerta": "",
    "essencial": {
     "pede": "Qual montagem mantém a tensão da corda abaixo de 3P/4.",
@@ -177,20 +177,32 @@
   ],
   "quadro": [
    {
-    "linha": "T máx = 3P/4 = 0,75 P",
-    "nota": "ruptura"
+    "linha": "T < 3P/4",
+    "nota": "para não arrebentar"
    },
    {
-    "linha": "A, B, D: T = P",
+    "linha": "3P/4 = 0,75 P",
+    "nota": "limite da corda"
+   },
+   {
+    "linha": "A, B e D: T = P",
     "nota": "um trecho segura tudo"
    },
    {
-    "linha": "C: 2T = P → T = P/2",
-    "nota": "dois trechos"
+    "linha": "T + T = P",
+    "nota": "dois trechos para cima"
+   },
+   {
+    "linha": "2T = P",
+    "nota": "soma dos trechos"
+   },
+   {
+    "linha": "T = P/2",
+    "nota": "metade em cada um"
    },
    {
     "linha": "0,5 P < 0,75 P",
-    "nota": "só C é seguro"
+    "nota": "só C é segura"
    }
   ],
   "visual": null,
@@ -203,7 +215,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0049"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe5d524a3": {
   "n": "53",

@@ -27,6 +27,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F02.4 | 23 | 246 | 240 | 23 | 3 de 23 (1ª); 2ª: letras certas em todas, 15 de 20 só com a resolução; o resto já está explicado no passo (leigo-limite) | Ped0dc1fd e Ped1f3d2d com ressalva (letra oficial mantida) |
 | F02.5 | 46 | 525 | 496 | 46 | 4 de 46 (1ª); 2ª: letras certas em todas, 11 de 42 só com a resolução; o resto pede a demonstração de lei geral (Torricelli, seno e cosseno), leigo-limite | Pcfc0006a (avaliar anulação); P73d3c393 (preliminar confirmado) |
 | F02.6 | 48 | 474 | 461 | 48 | 30 de 48 (1ª); 2ª: letras certas em todas, 5 de 18 só com a resolução; o resto pede a origem de lei geral (v = ω × r, v²/r, 2πr), leigo-limite, ou teve 3ª correção | P6b7b7c37 com ressalva (letra oficial mantida) |
+| F02.7 | 28 | 278 | 275 | 28 | 7 de 28 (1ª); 2ª: letras certas em todas, 17 de 21 só com a resolução | 0 suspeito; P411dadef confirmado (imprecisões do enunciado no alerta) |
+| F03.1 | 62 | 691 | 687 | 62 | 6 de 62 (1ª); 2ª: letras certas em todas, 44 de 56 só com a resolução; 10 das 12 restantes tiveram 3ª correção | 0 suspeito; Pfbe39950 confirmado com ressalva |
 
 ## Para a coordenação
 
@@ -76,6 +78,19 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   explica a leitura da banca.
 
 ## Texto da questão para a coordenação (DADO)
+- **PRINT ENTREGA A RESPOSTA** P98c3728a (Acafe 2026 inverno q29, F03.2): a alternativa B, a certa, está em negrito e com
+  os traços de fração em vermelho (o recorte veio da prova comentada). Recortar do caderno comum, sem comentário. Busca
+  por vermelho nos prints das 12 provas da Acafe: só esta (negrito sem vermelho não foi procurado).
+- PRINT, F03.2 (baixa, dá para resolver): P7e12eb0b (Unitins 2025/2 q4) com as alternativas noutra caixa e o topo do "A)"
+  encostado na borda; P8285e5e2 (Cederj 2020.1 q21) corta o índice "L" da D; Pd37dd3e5 (Santa Casa 2022 q49) traz um
+  pedaço do cabeçalho da questão seguinte; P2aace0af (UVA 2026.1 q39) inclui a caixa de rascunho; P15a8a17e (Unitins
+  2023/1 q3) emendado com leve desalinhamento; P6fa4dff4 e P47fd047c com restos da margem à esquerda.
+- PRINT P60369b64 (UFT 2022/2 q55, F03.2): a figura D está cortada embaixo (falta o chão); dá para resolver.
+- PRINT P5a880439 (Fatec 2022/2 q17, F03.1): os quadrinhos estão cortados na metade direita da página; a pergunta é
+  justamente sobre o segundo quadrinho (dá para ver o foguete, mas não o título inteiro). Conferir também a q16, que usa
+  o mesmo texto-base. Recortar de novo na largura toda da página.
+- PRINT P6388b9ba (UFSM 2024 q20, F03.1): a figura das prateleiras foi cortada em duas metades e empilhada (P3 e P2 em cima,
+  P1 e o piso embaixo). Conferir também as q17, q18 e q19, que usam a mesma figura. Recortar de novo na largura toda.
 - DADO P72ec84a0 (UDESC 2024.2, F02.6): no texto da prova, a afirmativa II diz "800/71"; no print é 800/π (a leitura
   automática trocou π por 71), e os números romanos I, II e III saíram "Il" e "|". O aluno vê o print, que está certo.
 - DADO Pee71c40f (F02.1): no print as letras das alternativas estão trocadas ((A) 72,3; (A) 166,5; (B) 70,2; (D) 70,1); a
@@ -121,5 +136,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F02.7 (professor novo e leigo), F03.1 (professor); tela de F02.4 a F02.7 depois de remontar.
+## CONTINUAR DE: F03.2 (corretor nos lotes 1 e 2, professor novo nos 3 e 4) e F03.3 (professor nos lotes 1 e 2; faltam 3 e 4); tela de F02.4 a F02.7 em andamento; depois de remontar, rodar checa.py em F03.1 a F03.3.
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
