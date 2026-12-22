@@ -466,45 +466,39 @@
    "pista": "Desenhe a linha do tempo da temperatura: de −10 °C até 20 °C há uma parada em 0 °C.",
    "passos": [
     {
-     "faz": "Aqueça o gelo até 0 °C",
-     "conta": "Q₁ = 500 · 0,5 · 10 → Q₁ = 2500 cal",
-     "porque": "O gelo precisa chegar a 0 °C antes de começar a derreter; usa-se o calor específico do gelo.",
+     "faz": "Escreva as duas fórmulas",
+     "conta": "muda a temperatura: Q = m × c × ΔT | derrete: Q = m × L",
+     "porque": "Se a temperatura muda (calor sensível): massa m vezes c, o calor para 1 g subir 1 °C, vezes a variação ΔT. Se o gelo derrete (calor latente): m vezes L, o calor para 1 g derreter. O gelo esquenta, derrete, e a água esquenta.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o calor de cada etapa",
+     "conta": "Q₁ = 500 × 0,5 × 10 = 2500 cal | Q₂ = 500 × 80 = 40 000 cal | Q₃ = 500 × 1 × 20 = 10 000 cal",
+     "porque": "m = 500 g. De −10 °C a 0 °C é gelo (c = 0,5) e sobe 10 °C; a 0 °C derrete (L = 80); de 0 °C a 20 °C é água (c = 1). Tudo do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Derreta todo o gelo",
-     "conta": "Q₂ = 500 · 80 → Q₂ = 40000 cal",
-     "porque": "Na fusão a temperatura fica em 0 °C, e todo o calor vai para a mudança de estado.",
+     "faz": "Some e passe para joules",
+     "conta": "Q = 2500 + 40 000 + 10 000 = 52 500 cal → Q = 52 500 × 4,2 = 220 500 J",
+     "porque": "A potência está em watts, e 1 W é 1 joule por segundo. O enunciado dá 1 cal ≈ 4,2 J.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aqueça a água até 20 °C",
-     "conta": "Q₃ = 500 · 1 · 20 → Q₃ = 10000 cal",
-     "porque": "Agora é água líquida, com calor específico 1 cal/g°C.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Some e passe para joule",
-     "conta": "Q = 2500 + 40000 + 10000 = 52500 cal → 52500 · 4,2 = 220500 J",
-     "porque": "A potência está em watt, que é joule por segundo; o calor precisa estar em joule.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Divida pela potência e converta",
-     "conta": "t = 220500/500 → t = 441 s → 441 s = 7 min e 21 s",
-     "porque": "441 = 7 · 60 + 21, e isso é exatamente a alternativa E.",
+     "faz": "Calcule o tempo",
+     "conta": "P = Q/t → t = Q/P = 220 500/500 = 441 s | 441 = 7 × 60 + 21",
+     "porque": "Potência P é energia Q por segundo; isolando o tempo t, energia dividida pela potência. 1 min tem 60 s: 441 s são 7 min e 21 s, a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 7 min e 21 s.",
    "checagem": "Calcule o tempo de cada etapa: gelo 2500 · 4,2/500 = 21 s; fusão 40000 · 4,2/500 = 336 s; água 10000 · 4,2/500 = 84 s. Somando, 21 + 336 + 84 = 441 s: a fusão é a etapa mais longa, como esperado com L = 80 cal/g.",
    "erradas": {
-    "A": "Sai de contar só o aquecimento da água: 10000 · 4,2/500 = 84 s = 1 min e 24 s. Faltaram o aquecimento do gelo e a fusão.",
-    "B": "Não confere: 1 min e 55 s = 115 s equivalem a 115 · 500/4,2 ≈ 13690 cal, valor que não fecha com nenhuma soma das etapas (2500, 40000 e 10000 cal).",
-    "C": "Sai de contar só a fusão: 40000 · 4,2/500 = 336 s = 5 min e 36 s. Faltaram os dois aquecimentos.",
-    "D": "Sai de esquecer o aquecimento da água até 20 °C: (2500 + 40000) · 4,2/500 = 357 s = 5 min e 57 s."
+    "A": "Sai de contar só o aquecimento da água: (10 000 × 4,2)/500 = 84 s = 1 min e 24 s. Faltaram o aquecimento do gelo e a fusão.",
+    "B": "Fica perto do engano de esquecer a fusão: ((2500 + 10 000) × 4,2)/500 = 105 s, ou 1 min e 45 s. Derreter o gelo é a etapa que gasta mais calor, 40 000 cal.",
+    "C": "Sai de contar só a fusão: (40 000 × 4,2)/500 = 336 s = 5 min e 36 s. Faltaram os dois aquecimentos.",
+    "D": "Sai de esquecer o aquecimento da água até 20 °C: ((2500 + 40 000) × 4,2)/500 = 357 s = 5 min e 57 s."
    },
-   "armadilha": "Esquecer uma das três etapas: cada alternativa errada corresponde a uma soma incompleta dos calores.",
+   "armadilha": "Esquecer a última etapa, a água de 0 °C a 20 °C: ((2500 + 40 000) × 4,2)/500 = 357 s, ou 5 min e 57 s, a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo para levar 500 g de gelo de −10 °C a água a 20 °C com 500 W.",
@@ -520,24 +514,44 @@
   ],
   "quadro": [
    {
-    "linha": "Q₁ = 500 · 0,5 · 10 = 2500 cal",
+    "linha": "muda a temperatura: Q = m × c × ΔT",
+    "nota": "gelo ou água esquentando"
+   },
+   {
+    "linha": "derrete: Q = m × L",
+    "nota": "gelo a 0 °C"
+   },
+   {
+    "linha": "Q₁ = 500 × 0,5 × 10 = 2500 cal",
     "nota": "gelo de −10 °C a 0 °C"
    },
    {
-    "linha": "Q₂ = 500 · 80 = 40000 cal",
+    "linha": "Q₂ = 500 × 80 = 40 000 cal",
     "nota": "fusão a 0 °C"
    },
    {
-    "linha": "Q₃ = 500 · 1 · 20 = 10000 cal",
+    "linha": "Q₃ = 500 × 1 × 20 = 10 000 cal",
     "nota": "água de 0 °C a 20 °C"
    },
    {
-    "linha": "Q = 52500 cal · 4,2 = 220500 J",
-    "nota": "soma e conversão para joule"
+    "linha": "Q = 2500 + 40 000 + 10 000 = 52 500 cal",
+    "nota": "as três etapas"
    },
    {
-    "linha": "t = 220500/500 = 441 s = 7 min e 21 s",
-    "nota": "energia dividida pela potência"
+    "linha": "Q = 52 500 × 4,2 = 220 500 J",
+    "nota": "calor em joules"
+   },
+   {
+    "linha": "P = Q/t",
+    "nota": "energia por segundo"
+   },
+   {
+    "linha": "t = Q/P = 220 500/500 = 441 s",
+    "nota": "tempo em segundos"
+   },
+   {
+    "linha": "441 = 7 × 60 + 21",
+    "nota": "7 min e 21 s"
    }
   ],
   "visual": null,
@@ -550,7 +564,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc67ee8e1": {
   "n": "17",

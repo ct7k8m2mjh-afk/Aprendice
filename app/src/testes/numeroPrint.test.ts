@@ -33,6 +33,10 @@ describe('ImgPrint: número da questão escondido fora do simulado', () => {
     expect(h.match(/np-tampa/g)).toHaveLength(3); expect(h).toContain('right:0'); expect(h).toContain('data-fora="0.02"');
     // print de duas partes: cobre só a altura do traço, para não esconder a letra da alternativa mais embaixo
     expect(renderToStaticMarkup(createElement(ImgPrint, { src: 'a.webp', alt: 'q', np: { e: [0.02, 0, 0.5] } }))).toContain('left:0;top:0;width:2%;height:50%');
+    // tampas do meio do print (emendas.py), sozinhas ou junto com a do número
+    const x = renderToStaticMarkup(createElement(ImgPrint, { src: 'a.webp', alt: 'q', np: { m: [0, 0.4, 0.2, 0.5], x: [[0, 0.25, 1, 0.5], [0.75, 0, 1, 0.25]] } }));
+    expect(x.match(/np-tampa/g)).toHaveLength(3); expect(x).toContain('left:75%;top:0;width:25%;height:25%');
+    expect(renderToStaticMarkup(createElement(ImgPrint, { src: 'a.webp', alt: 'q', np: { x: [[0, 0.25, 1, 0.5]] } }))).toContain('left:0;top:25%;width:100%;height:25%');
     expect(renderToStaticMarkup(createElement(ImgPrint, { src: 'a.webp', alt: 'q', np: { pw: 0.02, ph: 0.04 }, lupa: true }))).toContain('clip-path:inset(0 0 4% 0)');
   });
 });

@@ -263,26 +263,26 @@
    "passos": [
     {
      "faz": "Monte a proporção",
-     "conta": "(52 − 5)/(99 − 5) = T/100",
-     "porque": "Mesma fração entre os pontos fixos.",
+     "conta": "(L − 5)/(99 − 5) = (T − 0)/(100 − 0) → (52 − 5)/(99 − 5) = T/100",
+     "porque": "L é a leitura do termômetro com defeito e T, a temperatura certa. O gelo é 5 em um e 0 no outro; o vapor é 99 e 100. A parte do caminho entre gelo e vapor é igual nos dois.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a fração",
-     "conta": "47/94 = 0,5",
-     "porque": "Metade do caminho.",
+     "conta": "47/94 = T/100 → 0,5 = T/100",
+     "porque": "52 − 5 = 47 e 99 − 5 = 94. O 47 é a metade de 94: a leitura está no meio do caminho entre gelo e vapor.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache T",
-     "conta": "T = 0,5 × 100 = 50 °C",
-     "porque": "Metade de 0 a 100.",
+     "conta": "T = 0,5 × 100 → T = 50 °C",
+     "porque": "O 100 que divide passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "50 °C → alternativa B",
-     "porque": "Temperatura correta.",
+     "conta": "leitura 52: temperatura certa 50 °C",
+     "porque": "É o valor da alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -291,9 +291,9 @@
    "erradas": {
     "A": "47 é 52 − 5: corrige só o deslocamento do zero e esquece que os 94 graus do defeituoso valem 100 graus corretos.",
     "C": "57 é 52 + 5: soma o erro do ponto de fusão em vez de descontá-lo.",
-    "D": "Para 55 °C corretos, o termômetro defeituoso marcaria 5 + 0,94 × 55 = 56,7, não 52."
+    "D": "Sai de corrigir só o tamanho do grau: 52/0,94 ≈ 55. Faltou antes descontar o 5 que o termômetro já marca no gelo: (52 − 5)/0,94 = 50."
    },
-   "armadilha": "O defeito não é só um deslocamento de 5 graus: o tamanho do grau também está errado (94 divisões para 100 graus).",
+   "armadilha": "Só descontar 5 dá 52 − 5 = 47 e leva à A. O tamanho do grau também está errado: 94 divisões do termômetro valem 100 °C.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura correta quando o termômetro defeituoso marca 52.",
@@ -310,7 +310,7 @@
   "quadro": [
    {
     "linha": "(52 − 5)/(99 − 5) = T/100",
-    "nota": "mesma fração"
+    "nota": "mesma parte do caminho"
    },
    {
     "linha": "47/94 = T/100",
@@ -318,11 +318,11 @@
    },
    {
     "linha": "0,5 = T/100",
-    "nota": "simplifica"
+    "nota": "divide"
    },
    {
     "linha": "T = 0,5 × 100",
-    "nota": "isola T"
+    "nota": "o 100 passa multiplicando"
    },
    {
     "linha": "T = 50 °C",
@@ -339,7 +339,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf1a94899": {
   "n": "42",
@@ -921,38 +924,44 @@
    "pista": "O efeito estufa esquenta ou esfria o planeta? E toda a luz do Sol fica na superfície?",
    "passos": [
     {
-     "faz": "Monte o mecanismo em cadeia",
-     "conta": "Sol → superfície aquece → infravermelho → gases absorvem → reemitem para a superfície",
-     "porque": "É o caminho da energia que define o efeito estufa.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Descarte A",
-     "conta": "\"toda a radiação solar\" × parte é refletida por nuvens e superfície",
-     "porque": "Uma parte da luz do Sol volta para o espaço sem ser absorvida.",
+     "faz": "Siga a energia que chega",
+     "conta": "parte da luz do Sol é refletida | parte aquece a superfície",
+     "porque": "Nuvens, gelo e o próprio solo devolvem ao espaço uma parte da luz. Por isso a A, que diz \"toda\", cai.",
      "tipo": "eliminar"
     },
     {
+     "faz": "Siga a energia que sai",
+     "conta": "a superfície quente emite infravermelho",
+     "porque": "Todo corpo aquecido emite radiação; na temperatura da Terra, ela é infravermelha, invisível. A prova escreve \"refletida\", mas o certo é \"emitida\": produzida pela própria superfície. Mesmo com essa troca, a C fica: é a única que descreve o efeito estufa; as outras erram a ideia toda.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Veja o papel dos gases",
+     "conta": "gases absorvem parte e emitem de volta",
+     "porque": "Gás carbônico, metano e vapor de água absorvem parte do infravermelho e irradiam uma porção de volta para a superfície. Isso é o efeito estufa.",
+     "tipo": "comparar"
+    },
+    {
      "faz": "Descarte B e D pelo sentido",
-     "conta": "efeito estufa → aquecimento | mais CO₂ → temperatura sobe",
-     "porque": "B diz resfriamento e D diz que a temperatura diminui; as duas invertem o efeito.",
+     "conta": "efeito estufa: aquece a Terra",
+     "porque": "A energia que volta esquenta a superfície. A letra B fala em resfriamento, e a D diz que mais CO₂ faz a temperatura diminuir: as duas invertem o efeito.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "infravermelho → absorvido por gases → irradiado de volta → C",
-     "porque": "Só a C descreve o mecanismo correto.",
+     "conta": "infravermelho absorvido e irradiado de volta",
+     "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — parte da radiação infravermelha que sai da superfície é absorvida por gases da atmosfera e irradiada de volta para a superfície.",
    "checagem": "Caso extremo: sem gases estufa, o infravermelho escaparia todo para o espaço e a Terra seria muito mais fria; isso confirma que o efeito aquece, e derruba B e D.",
    "erradas": {
-    "A": "Diz que toda a radiação solar é absorvida; parte dela é refletida de volta para o espaço por nuvens, gelo e solo.",
-    "B": "O efeito estufa aquece o planeta; é verdade que sem ele não haveria a vida como a conhecemos, mas porque a Terra seria fria demais, não por resfriamento.",
-    "D": "O desmatamento aumenta o CO₂ e intensifica o efeito estufa, mas isso faz a temperatura subir, não diminuir."
+    "A": "Quem marca A pensa que o planeta esquenta porque fica com toda a luz do Sol. Parte dela é refletida por nuvens, gelo e solo e volta para o espaço.",
+    "B": "Quem marca B se prende ao final, que é verdadeiro: sem o efeito estufa não haveria a vida que conhecemos. Mas ele aquece o planeta; sem ele, a Terra seria fria demais.",
+    "D": "Quem marca D reconhece que o desmatamento aumenta o CO₂ e para de ler aí. Mais CO₂ retém mais infravermelho, e a temperatura sobe, não diminui."
    },
-   "armadilha": "A B e a D começam com uma parte verdadeira e erram só o sentido da temperatura no fim.",
+   "armadilha": "Ler só o começo da D, que é verdadeiro (o desmatamento aumenta o CO₂), e marcá-la. O fim está invertido: a temperatura sobe, não diminui. A letra B também inverte o efeito.",
    "alerta": "A alternativa C fala em radiação infravermelha 'refletida' pela superfície; o mais preciso é 'emitida': a superfície aquecida pela luz do Sol irradia infravermelho. A imprecisão não muda o gabarito, porque o mecanismo descrito (absorção pelos gases e reemissão para a superfície) está correto e as outras três alternativas são falsas.",
    "essencial": {
     "pede": "A descrição correta do efeito estufa.",
@@ -968,20 +977,24 @@
   ],
   "quadro": [
    {
-    "linha": "Sol → luz → superfície aquece",
-    "nota": "a radiação solar chega"
+    "linha": "parte da luz do Sol é refletida",
+    "nota": "descarta A"
    },
    {
-    "linha": "superfície → infravermelho → atmosfera",
-    "nota": "a superfície emite calor"
+    "linha": "parte aquece a superfície",
+    "nota": "entrada de energia"
    },
    {
-    "linha": "CO₂, H₂O, CH₄ absorvem → reemitem para baixo",
+    "linha": "a superfície quente emite infravermelho",
+    "nota": "saída de energia"
+   },
+   {
+    "linha": "gases absorvem parte e emitem de volta",
     "nota": "o efeito estufa"
    },
    {
-    "linha": "mais gases estufa → temperatura sobe",
-    "nota": "derruba B e D"
+    "linha": "efeito estufa: aquece a Terra",
+    "nota": "descarta B e D"
    }
   ],
   "visual": {
@@ -998,6 +1011,10 @@
    ],
    "data": "2026-11-20",
    "lote": "fis-pend-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

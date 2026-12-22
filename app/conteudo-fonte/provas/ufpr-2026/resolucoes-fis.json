@@ -259,8 +259,8 @@
    "checagem": "De volta: com 40 nJ, v² = 2 × 4 × 10⁻⁸/(5 × 10⁻³) = 1,6 × 10⁻⁵, e v = 4 × 10⁻³ m/s = 0,4 cm/s, a inclinação lida no gráfico.",
    "erradas": {
     "A": "Quem marca A divide os 4,0 cm pelo instante 20 s, e não pelo intervalo de 10 s. Acha v = 0,2 cm/s, metade da velocidade certa, e a energia cai para 1/4: K = 10 nJ.",
-    "B": "20 nJ não confere: pediria v ≈ 0,28 cm/s, e o gráfico dá 0,4 cm/s. O engano que chega aqui é dividir por 2 duas vezes; o /2 de K = (m × v²)/2 entra uma vez só.",
-    "D": "Quem marca D esquece o /2 da energia cinética: 5,0 × 10⁻³ × (4 × 10⁻³)² = 8 × 10⁻⁸ J = 80 nJ. Falta dividir por 2: K = 40 nJ.",
+    "B": "20 nJ não confere: pediria v ≈ 0,28 cm/s, e o gráfico dá 0,4 cm/s. O engano que chega aqui é dividir por 2 duas vezes; a divisão por 2 de K = (m × v²)/2 entra uma vez só.",
+    "D": "Quem marca D esquece a divisão por 2 da energia cinética: 5,0 × 10⁻³ × (4 × 10⁻³)² = 8 × 10⁻⁸ J = 80 nJ. Falta dividir por 2: K = 40 nJ.",
     "E": "Quem marca E divide a queda toda de 4,0 cm pelos 5 s que vão de 10 s a 15 s: v = 0,8 cm/s, o dobro da certa, e a energia fica 4 vezes maior, 160 nJ. Os 4,0 cm são percorridos em 10 s."
    },
    "armadilha": "Dividir os 4,0 cm pelo tempo até 15 s (5 s), e não pelos 10 s do trecho inteiro: isso dobra a velocidade e leva a 160 nJ (alternativa E).",
@@ -340,13 +340,31 @@
    "pista": "Escreva P₂/P₁ com a razão das temperaturas e a dos volumes.",
    "passos": [
     {
-     "faz": "Monte a razão",
-     "conta": "P₂/P₁ = (T₂/T₁) × (V₁/V₂) = (5/2) × (1/3)",
-     "porque": "T₂/T₁ = 5/2 e V₂/V₁ = 3.",
+     "faz": "Separe os dados",
+     "conta": "T₂ = (5/2) × T₁ | V₂ = 3 × V₁",
+     "porque": "O enunciado dá a temperatura e o volume finais em função dos iniciais. Falta a pressão. T vai em kelvin, que começa no zero absoluto: só nessa escala a proporção da lei dos gases vale.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a lei geral dos gases",
+     "conta": "(P × V)/T = n × R | (P₁ × V₁)/T₁ = (P₂ × V₂)/T₂",
+     "porque": "Vem da equação do gás ideal, P × V = n × R × T: P é a pressão, V o volume, n a quantidade de gás (mols) e R uma constante. n e R não mudam, então (P × V)/T é igual nos dois estados.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule",
+     "faz": "Isole a razão P₂/P₁",
+     "conta": "P₂/P₁ = (T₂/T₁) × (V₁/V₂)",
+     "porque": "T₂ passa multiplicando, V₂ e P₁ passam dividindo. A temperatura fica em cima; o volume final, embaixo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Troque pelos dados",
+     "conta": "P₂/P₁ = (5/2) × (1/3) → P₂/P₁ = 5/6",
+     "porque": "T₂/T₁ = 5/2. Como V₂ é 3 vezes V₁, V₁/V₂ = 1/3. Multiplique em cima (5 × 1) e embaixo (2 × 3).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
      "conta": "P₂/P₁ = 5/6",
      "porque": "É a alternativa C.",
      "tipo": "concluir"
@@ -360,7 +378,7 @@
     "D": "Sai de inverter a resposta: 6/5 é P₁/P₂, não P₂/P₁.",
     "E": "Sai de multiplicar pela razão dos volumes em vez de dividir: (5/2) × 3 = 15/2. Volume maior diminui a pressão."
    },
-   "armadilha": "Multiplicar pela razão dos volumes: volume maior diminui a pressão, então ele divide.",
+   "armadilha": "Multiplicar por 3, em vez de dividir, e marcar E (15/2). Volume maior dá pressão menor: o 3 fica embaixo.",
    "alerta": "",
    "essencial": {
     "pede": "A razão P₂/P₁ quando T₂ = 5T₁/2 e V₂ = 3V₁.",
@@ -376,15 +394,19 @@
   ],
   "quadro": [
    {
-    "linha": "P₂/P₁ = (T₂/T₁) × (V₁/V₂)",
+    "linha": "(P₁ × V₁)/T₁ = (P₂ × V₂)/T₂",
     "nota": "lei geral"
    },
    {
-    "linha": "= (5/2) × (1/3)",
-    "nota": "substitui"
+    "linha": "P₂/P₁ = (T₂/T₁) × (V₁/V₂)",
+    "nota": "isola a razão"
    },
    {
-    "linha": "= 5/6",
+    "linha": "P₂/P₁ = (5/2) × (1/3)",
+    "nota": "dados do enunciado"
+   },
+   {
+    "linha": "P₂/P₁ = 5/6",
     "nota": "resultado"
    }
   ],
@@ -398,7 +420,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0025"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcae2365e": {
   "n": "13",

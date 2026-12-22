@@ -490,44 +490,38 @@
    "passos": [
     {
      "faz": "Converta as unidades",
-     "conta": "101 kPa → 101 000 Pa | 30 °C → 303 K | −123 °C → 150 K",
-     "porque": "A lei dos gases só funciona com temperatura absoluta; a pressão de Marte está em Pa.",
+     "conta": "T1 = 30 + 273 = 303 K | T2 = −123 + 273 = 150 K | p1 = 101 kPa = 101000 Pa",
+     "porque": "A lei dos gases só vale em kelvin, a escala que começa no zero absoluto: some 273 aos °C. A pressão de Marte está em Pa, então a da Terra também vai para Pa (1 kPa = 1000 Pa).",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole V2 na lei geral",
-     "conta": "(p1 · V1)/T1 = (p2 · V2)/T2 → V2 = (p1 · V1 · T2)/(p2 · T1)",
-     "porque": "p2 passa dividindo e T2 passa multiplicando.",
+     "faz": "Escolha a lei e isole V2",
+     "conta": "(p1 × V1)/T1 = (p2 × V2)/T2 → V2 = (p1 × V1 × T2)/(p2 × T1)",
+     "porque": "Pela lei dos gases ideais, p × V = n × R × T. O gás do balão é o mesmo na Terra (1) e em Marte (2), com n fixo, e R é constante: (p × V)/T não muda. p2 passa dividindo e T2, multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "V2 = (101000 · 0,003 · 150)/(600 · 303)",
-     "porque": "Pressão cai muito (balão cresce); temperatura cai à metade (balão encolhe).",
+     "conta": "V2 = (101000 × 0,003 × 150)/(600 × 303) → V2 = (303 × 150)/(600 × 303)",
+     "porque": "V1 = 0,003 m³ e p2 = 600 Pa vêm do enunciado. Em cima, 101000 × 0,003 = 303.",
      "tipo": "calcular"
     },
     {
-     "faz": "Simplifique",
-     "conta": "101 000 · 0,003 = 303 → V2 = (303 · 150)/(600 · 303) = 150/600 = 0,25 m³",
-     "porque": "O 303 de cima cancela com o 303 de baixo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "V2 = 0,250 m³",
-     "porque": "É a alternativa B.",
+     "faz": "Cancele e calcule",
+     "conta": "V2 = 150/600 → V2 = 0,25 m³",
+     "porque": "O 303 de cima se cancela com o de baixo. É a alternativa B: a pressão bem menor faz o balão crescer, e o frio segura parte desse aumento.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 0,250 m³.",
    "checagem": "Em duas etapas: só a pressão cair de 101 000 para 600 Pa multiplica o volume por cerca de 168 (0,003 → 0,505 m³); depois a temperatura cair de 303 K para 150 K multiplica por cerca de 0,495: 0,505 × 150/303 = 0,25 m³.",
    "erradas": {
-    "A": "Não confere: 0,030 m³ seria só 10 vezes o volume inicial, mas a pressão cai cerca de 168 vezes e a temperatura só à metade.",
+    "A": "0,030 m³ não confere: é só 10 vezes o volume inicial. A pressão cai cerca de 168 vezes e a temperatura cai à metade, então o volume cresce cerca de 83 vezes, não 10.",
     "C": "Sai de esquecer a temperatura: 101000 · 0,003/600 = 0,505 ≈ 0,500 m³.",
-    "D": "Sai de achar que o volume não muda: 0,003 m³ é o volume da Terra.",
-    "E": "Não confere: 0,300 m³ exigiria T2 = 0,3 · 600 · 303/303 = 180 K, isto é, −93 °C, não −123 °C."
+    "D": "0,003 m³ é o volume na Terra. Sai de achar que balão fechado não muda de volume; a borracha estica até a pressão do gás se ajustar à de fora, que é muito menor em Marte.",
+    "E": "0,300 m³ não confere: exigiria uma temperatura de 180 K (−93 °C) em Marte, e o enunciado dá −123 °C, que são 150 K."
    },
-   "armadilha": "Esquecer de considerar a queda de temperatura (ou usar °C), ficando só com a queda de pressão.",
+   "armadilha": "Corrigir só a pressão e esquecer que o balão esfriou: 101000 × 0,003/600 ≈ 0,5 m³ (C). A temperatura absoluta cai à metade, e o volume também: 0,25 m³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume do balão na superfície de Marte.",
@@ -543,24 +537,28 @@
   ],
   "quadro": [
    {
-    "linha": "101 kPa = 101 000 Pa; 303 K; 150 K",
-    "nota": "converter"
+    "linha": "T1 = 30 + 273 = 303 K",
+    "nota": "Terra"
    },
    {
-    "linha": "(p1 · V1)/T1 = (p2 · V2)/T2",
+    "linha": "T2 = −123 + 273 = 150 K",
+    "nota": "Marte"
+   },
+   {
+    "linha": "p1 = 101 kPa = 101000 Pa",
+    "nota": "mesma unidade de Marte"
+   },
+   {
+    "linha": "(p1 × V1)/T1 = (p2 × V2)/T2 → V2 = (p1 × V1 × T2)/(p2 × T1)",
     "nota": "lei geral dos gases"
    },
    {
-    "linha": "V2 = (p1 · V1 · T2)/(p2 · T1)",
-    "nota": "isolar V2"
+    "linha": "V2 = (101000 × 0,003 × 150)/(600 × 303) → V2 = (303 × 150)/(600 × 303)",
+    "nota": "valores do enunciado"
    },
    {
-    "linha": "V2 = (303 · 150)/(600 · 303)",
-    "nota": "101 000 · 0,003 = 303"
-   },
-   {
-    "linha": "V2 = 150/600 = 0,25",
-    "nota": "o 303 se cancela, m³"
+    "linha": "V2 = 150/600 → V2 = 0,25 m³",
+    "nota": "303 se cancela"
    }
   ],
   "visual": {
@@ -577,7 +575,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdd624e83": {
   "n": "41",

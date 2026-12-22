@@ -638,44 +638,44 @@
    "pista": "Velocidade constante diz algo sobre as forças: use isso para descobrir quanto o atrito dissipa a cada segundo.",
    "passos": [
     {
-     "faz": "Ache a inclinação pela velocidade constante",
-     "conta": "m · g · sen θ = µ · m · g · cos θ → tg θ = 0,5 → sen θ ≈ 0,447",
-     "porque": "Resultante nula: o atrito iguala a componente do peso ao longo da rampa, e m e g cancelam.",
+     "faz": "Ache a inclinação da rampa",
+     "conta": "m × g × sen θ = µ × m × g × cos θ → sen θ/cos θ = µ = 0,5",
+     "porque": "Velocidade constante: a parte do peso que puxa rampa abaixo é igual ao atrito. O atrito é o coeficiente µ vezes a força de apoio, m × g × cos θ. m e g se cancelam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a potência dissipada por quilograma",
-     "conta": "P/m = g · sen θ · v → P/m = 10 · 0,447 · 4 → P/m ≈ 17,9 W/kg",
-     "porque": "A cada segundo o bloco desce v · sen θ de altura, e essa energia potencial é toda transformada em calor pelo atrito.",
+     "faz": "Ache o seno",
+     "conta": "hipotenusa = √(1² + 2²) = √5 ≈ 2,236 | sen θ = 1/2,236 ≈ 0,447",
+     "porque": "Tangente 0,5 é cateto oposto 1 e adjacente 2. O seno é o cateto oposto dividido pela hipotenusa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor por quilograma para 6 °C",
-     "conta": "Q/m = c · Δθ → Q/m = 2000 · 6 → Q/m = 12000 J/kg",
-     "porque": "O calor sensível do gelo também é proporcional à massa, então a massa cancela ao igualar as duas energias.",
+     "faz": "Calcule o calor gerado por segundo",
+     "conta": "P = m × g × sen θ × v | P/m = 10 × 0,447 × 4 ≈ 17,9 W/kg",
+     "porque": "O bloco desce e perde energia de altura, mas não ganha velocidade: essa energia só pode virar calor, no atrito. Ela é força vezes distância. Em cada segundo ele anda v metros, então P = força (m × g × sen θ) × v, com g = 10 m/s² e v = 4 m/s. Sem a massa, conte para 1 kg.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida o calor pela potência",
-     "conta": "t = 12000/17,9 → t ≈ 671 s → t ≈ 11 min",
-     "porque": "Tempo é energia necessária dividida pela energia dissipada por segundo.",
+     "faz": "Calcule o calor para subir 6 °C",
+     "conta": "Q = m × c × Δθ | Q/m = 2000 × 6 = 12 000 J/kg",
+     "porque": "O gelo só esquenta (calor sensível): massa m vezes c, o calor para 1 kg subir 1 °C (2000 J, do enunciado), vezes a variação Δθ. A conta é outra vez para 1 kg.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha a alternativa mais próxima",
-     "conta": "11 min ≈ 10 min",
-     "porque": "O enunciado pede o tempo aproximado; 10 minutos é a única alternativa na ordem de grandeza certa.",
+     "faz": "Divida para achar o tempo",
+     "conta": "t = Q/P = 12 000/17,9 ≈ 670 s → t = 670/60 ≈ 11 min",
+     "porque": "O tempo t é o calor total dividido pelo calor de cada segundo, os dois para 1 kg. O enunciado pede o tempo aproximado: o valor mais próximo de 11 é 10 minutos, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — cerca de 10 minutos.",
    "checagem": "Calcule pelo atrito em vez do peso: força de atrito por kg = µ · g · cos θ = 0,5 · 10 · 0,894 ≈ 4,47 N/kg; vezes 4 m/s dá os mesmos 17,9 W/kg. E ordem de grandeza: 12000 J/kg a cerca de 20 W/kg dá centenas de segundos, ou seja, minutos, não horas.",
    "erradas": {
-    "A": "Não confere: 60 min = 3600 s exigiria só 12000/3600 ≈ 3,3 W/kg dissipados, cerca de cinco vezes menos que os 17,9 W/kg do atrito.",
-    "B": "Sai de esquecer a gravidade na força de atrito (usar µ · m em vez de µ · m · g): t = 12000/(0,5 · 4) = 6000 s = 100 min. A normal depende do peso, m · g.",
-    "D": "Não confere: 1 min = 60 s exigiria 12000/60 = 200 W/kg, mais de dez vezes a potência que o atrito dissipa a 4 m/s."
+    "A": "Não confere: 60 min = 3600 s exigiria só 12 000/3600 ≈ 3,3 W/kg dissipados, cerca de cinco vezes menos que os 17,9 W/kg do atrito.",
+    "B": "Sai de esquecer a gravidade no atrito, usando µ × m: t = 12 000/(0,5 × 4) = 6000 s = 100 min. A força de apoio depende do peso, m × g.",
+    "D": "Não confere: 1 min = 60 s exigiria 12 000/60 = 200 W/kg, mais de dez vezes a potência que o atrito dissipa a 4 m/s."
    },
-   "armadilha": "Esquecer que a massa cancela e travar por falta dela, ou deixar o g fora da força de atrito, o que leva aos 100 minutos.",
+   "armadilha": "Esquecer a gravidade no atrito, usando só µ × m: 12 000/(0,5 × 4) = 6000 s, que são 100 min, a alternativa B.",
    "alerta": "A conta exata, com N = m · g · cos θ, dá cerca de 671 s (11 min). Quem aproxima a normal pelo peso (cos θ ≈ 1) chega a 12000/(0,5 · 10 · 4) = 600 s, exatamente 10 min. Os dois caminhos levam à alternativa C, a única próxima.",
    "essencial": {
     "pede": "O tempo de escorregamento para o gelo esquentar 6 °C só com o calor do atrito.",
@@ -691,24 +691,44 @@
   ],
   "quadro": [
    {
-    "linha": "m · g · sen θ = µ · m · g · cos θ → tg θ = 0,5",
-    "nota": "velocidade constante: resultante nula"
+    "linha": "m × g × sen θ = µ × m × g × cos θ",
+    "nota": "forças se equilibram"
    },
    {
-    "linha": "P/m = 10 · 0,447 · 4 ≈ 17,9 W/kg",
-    "nota": "energia potencial perdida por segundo"
+    "linha": "sen θ/cos θ = µ = 0,5",
+    "nota": "tangente do ângulo"
    },
    {
-    "linha": "Q/m = 2000 · 6 = 12000 J/kg",
-    "nota": "calor para subir 6 °C"
+    "linha": "hipotenusa = √(1² + 2²) = √5 ≈ 2,236",
+    "nota": "triângulo de catetos 1 e 2"
    },
    {
-    "linha": "t = 12000/17,9 ≈ 671 s ≈ 11 min",
-    "nota": "calor dividido pela potência"
+    "linha": "sen θ = 1/2,236 ≈ 0,447",
+    "nota": "seno do ângulo"
    },
    {
-    "linha": "11 min ≈ 10 min",
-    "nota": "alternativa mais próxima"
+    "linha": "P = m × g × sen θ × v",
+    "nota": "força vezes velocidade"
+   },
+   {
+    "linha": "P/m = 10 × 0,447 × 4 ≈ 17,9 W/kg",
+    "nota": "em cada kg, por segundo"
+   },
+   {
+    "linha": "Q = m × c × Δθ",
+    "nota": "calor que muda a temperatura"
+   },
+   {
+    "linha": "Q/m = 2000 × 6 = 12 000 J/kg",
+    "nota": "em cada kg"
+   },
+   {
+    "linha": "t = Q/P = 12 000/17,9 ≈ 670 s",
+    "nota": "tempo em segundos"
+   },
+   {
+    "linha": "t = 670/60 ≈ 11 min",
+    "nota": "tempo em minutos"
    }
   ],
   "visual": null,
@@ -721,7 +741,12 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P91f5f97a": {
   "n": "21",

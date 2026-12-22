@@ -365,39 +365,45 @@
    "pista": "Descubra a pressão do ar nas duas posições; a razão dos volumes sai da razão das pressões, invertida.",
    "passos": [
     {
-     "faz": "Calcule a pressão da coluna de água",
-     "conta": "d × g × h = 10³ × 10 × 2,5 → d × g × h = 2,5 × 10⁴ Pa",
-     "porque": "A figura marca os 2,5 m da superfície da piscina até a superfície da água dentro do copo, que é onde está o ar.",
+     "faz": "Escreva a pressão do ar no fundo",
+     "conta": "p₂ = p₀ + d × g × h",
+     "porque": "O ar preso fica com a pressão da água que encosta nele: a da atmosfera (p₀) mais a do peso da água acima. Peso dividido por área dá densidade d × gravidade g × profundidade h (lei de Stevin).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a parte da água",
+     "conta": "d × g × h = 10³ × 10 × 2,5 → d × g × h = 0,25 × 10⁵ Pa",
+     "porque": "Do enunciado: d = 10³ kg/m³ e g = 10 m/s². A figura mede os 2,5 m até a superfície da água dentro do copo, que é onde está o ar.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a pressão atmosférica",
-     "conta": "p₂ = 10⁵ + 2,5 × 10⁴ → p₂ = 1,25 × 10⁵ Pa",
-     "porque": "O ar no fundo sente a atmosfera sobre a piscina mais o peso da água acima dele (Stevin).",
+     "conta": "p₂ = 10⁵ + 0,25 × 10⁵ → p₂ = 1,25 × 10⁵ Pa",
+     "porque": "A pressão atmosférica, 10⁵ Pa, é dada no enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a lei de Boyle",
-     "conta": "p₁ × V₁ = p₂ × V₂ → V₂/V₁ = p₁/p₂ = (10⁵)/(1,25 × 10⁵)",
-     "porque": "Temperatura constante e ar ideal: pV fica igual; o volume cai na proporção inversa da pressão.",
+     "faz": "Use a lei de Boyle",
+     "conta": "p₁ × V₁ = p₂ × V₂ → V₂/V₁ = p₁/p₂",
+     "porque": "Em p × V = n × R × T, a temperatura T é constante (enunciado) e o ar está preso (n fixo). Então pressão × volume não muda. V₁ e p₂ passam dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a razão",
-     "conta": "V₂/V₁ = 1/1,25 → V₂/V₁ = 0,80",
-     "porque": "1/1,25 = 0,8, o valor da alternativa B.",
+     "conta": "V₂/V₁ = (10⁵)/(1,25 × 10⁵) → V₂/V₁ = 1/1,25 → V₂/V₁ = 0,80",
+     "porque": "Na superfície, o copo ainda não afundou: o ar dentro dele é o do ambiente, com a pressão atmosférica, p₁ = 10⁵ Pa. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 0,80.",
    "checagem": "Pela regra prática, cada 10 m de água somam cerca de 1 atm; 2,5 m somam 1/4 atm, e a pressão vira 5/4 da inicial. O volume vira o inverso, 4/5 = 0,8.",
    "erradas": {
-    "A": "Não confere: 0,50 exigiria a pressão dobrar (2 × 10⁵ Pa), o que só ocorre a 10 m de profundidade, não a 2,5 m.",
+    "A": "0,50 sai de achar que a pressão dobra debaixo d'água. Ela só dobra a 10 m, onde a água soma 10⁵ Pa; a 2,5 m a água soma 0,25 × 10⁵ Pa.",
     "C": "Sai de descontar linearmente a fração da pressão: 1 − (2,5 × 10⁴)/(10⁵) = 0,75. Na isotérmica o volume é inverso da pressão: 1/1,25 = 0,80.",
     "D": "Sai de dividir só a pressão da coluna pela atmosférica: (2,5 × 10⁴)/(10⁵) = 0,25; isso é o aumento relativo da pressão, não a razão dos volumes.",
     "E": "Sai de tomar a pressão final como 2,5 vezes a inicial (2,5 m lidos como 2,5 atm): 1/2,5 = 0,40. Cada metro de água soma só 10⁴ Pa."
    },
-   "armadilha": "Fazer 1 − 0,25 = 0,75: o volume não diminui na mesma fração em que a pressão aumenta, ele é o inverso da pressão (1/1,25).",
+   "armadilha": "Achar que o volume perde a mesma fração que a pressão ganha: 1 − 0,25 = 0,75 (C). O volume é o inverso da pressão: 1/1,25 = 0,80.",
    "alerta": "",
    "essencial": {
     "pede": "A razão V₂/V₁ do ar preso num copo levado de boca para baixo a 2,5 m de profundidade, a temperatura constante.",
@@ -413,19 +419,23 @@
   ],
   "quadro": [
    {
-    "linha": "p₂ = 10⁵ + 10³ × 10 × 2,5",
-    "nota": "Stevin no ar preso"
+    "linha": "p₂ = p₀ + d × g × h",
+    "nota": "atmosfera + coluna de água"
    },
    {
-    "linha": "p₂ = 1,25 × 10⁵ Pa",
-    "nota": "atmosfera + coluna"
+    "linha": "d × g × h = 10³ × 10 × 2,5 → d × g × h = 0,25 × 10⁵ Pa",
+    "nota": "2,5 m de água"
    },
    {
-    "linha": "V₂/V₁ = p₁/p₂ = (10⁵)/(1,25 × 10⁵)",
-    "nota": "Boyle: pV constante"
+    "linha": "p₂ = 10⁵ + 0,25 × 10⁵ → p₂ = 1,25 × 10⁵ Pa",
+    "nota": "pressão do ar no fundo"
    },
    {
-    "linha": "V₂/V₁ = 0,80",
+    "linha": "p₁ × V₁ = p₂ × V₂ → V₂/V₁ = p₁/p₂",
+    "nota": "T constante: p × V não muda"
+   },
+   {
+    "linha": "V₂/V₁ = (10⁵)/(1,25 × 10⁵) → V₂/V₁ = 1/1,25 → V₂/V₁ = 0,80",
     "nota": "razão dos volumes"
    }
   ],
@@ -444,7 +454,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3786443c": {
   "n": "81",

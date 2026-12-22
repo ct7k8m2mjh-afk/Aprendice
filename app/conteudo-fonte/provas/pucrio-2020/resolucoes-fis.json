@@ -581,44 +581,38 @@
    "passos": [
     {
      "faz": "Calcule o calor que a água quente cede",
-     "conta": "70 × 1 × (80 − 50) = 70 × 30 = 2 100 cal",
-     "porque": "Ela é a única que esfria.",
+     "conta": "Q = m × c × ΔT → Q_água = 70 × 1 × (80 − 50) = 2100 cal",
+     "porque": "Ela é a única que esfria, de 80 °C até o equilíbrio, 50 °C. Só a temperatura muda: massa m vezes calor específico c (calor para 1 g variar 1 °C) vezes variação ΔT.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o calor que o calorímetro recebe",
-     "conta": "80 × (50 − 40) = 80 × 10 = 800 cal",
-     "porque": "O calorímetro começa a 40 °C e termina a 50 °C: ele também absorve calor.",
+     "conta": "Q = C × ΔT → Q_cal = 80 × (50 − 40) = 800 cal",
+     "porque": "O calorímetro é o recipiente da mistura e também esquenta, de 40 °C para 50 °C. Capacidade térmica C é o calor para ele inteiro subir 1 °C: 80 cal, do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva o calor do gelo",
-     "conta": "M × 80 + M × 1 × (50 − 0) = 80 M + 50 M = 130 M",
-     "porque": "O gelo derrete a 0 °C e depois a água dele aquece até 50 °C.",
+     "faz": "Escreva o calor que o gelo recebe",
+     "conta": "derreter: M × L = M × 80 | aquecer: M × 1 × (50 − 0) = 50M | Q_gelo = 80M + 50M = 130M",
+     "porque": "Primeiro o gelo derrete a 0 °C, sem esquentar: massa M vezes calor latente L, o calor para derreter 1 g (80 cal). Depois a água que saiu dele sobe de 0 °C a 50 °C.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale e isole M",
-     "conta": "2100 = 800 + 130 M → 1300 = 130 M → M = 1300/130 = 10 g",
-     "porque": "O 800 passa para a esquerda subtraindo; o 130 passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "M = 10 g → alternativa A",
-     "porque": "Com 10 g de gelo, o calor cedido pela água quente fecha com o recebido.",
+     "conta": "2100 = 800 + 130M → 2100 − 800 = 130M → M = 1300/130 = 10 g",
+     "porque": "Nada se perde para fora: o calor que a água quente cede é a soma do que o calorímetro e o gelo recebem. O 800 passa subtraindo e o 130 passa dividindo. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 10 g de gelo.",
    "checagem": "Substitua M = 10 g: o gelo recebe 10 × 80 + 10 × 50 = 1 300 cal, o calorímetro 800 cal; total 2 100 cal, exatamente o que a água quente cedeu.",
    "erradas": {
-    "B": "40 g não confere: o gelo precisaria de 40 × 130 = 5 200 cal, mas sobram só 2 100 − 800 = 1 300 cal para ele.",
-    "C": "50 g não confere: exigiria 50 × 130 = 6 500 cal, cinco vezes os 1 300 cal disponíveis.",
-    "D": "70 g não confere: exigiria 70 × 130 = 9 100 cal, e a água quente só cede 2 100 cal ao todo.",
-    "E": "80 g não confere: exigiria 80 × 130 = 10 400 cal, muito acima dos 2 100 cal cedidos."
+    "B": "40 g não confere: o gelo precisaria de 40 × 130 = 5200 cal, e sobram 2100 − 800 = 1300 cal. Mesmo esquecendo o calorímetro, daria só 2100/130 ≈ 16 g.",
+    "C": "50 g não confere: o gelo precisaria de 50 × 130 = 6500 cal, cinco vezes os 1300 cal disponíveis. Mesmo contando só a fusão, daria 1300/80 ≈ 16 g.",
+    "D": "Sai de esfriar a água até 0 °C e usar todo o calor na fusão: 70 × 1 × 80 = M × 80 dá M = 70 g. O equilíbrio é a 50 °C, e o calorímetro e a água do gelo também recebem calor.",
+    "E": "80 g não confere: só para derreter seriam 80 × 80 = 6400 cal, e a água quente cede 2100 cal ao todo. O 80 da questão é a capacidade do calorímetro e o calor latente, não a massa."
    },
-   "armadilha": "Esquecer que o calorímetro, a 40 °C, também recebe calor, ou esquecer que a água do gelo derretido ainda aquece até 50 °C.",
+   "armadilha": "Esfriar a água quente até 0 °C, e não até os 50 °C do equilíbrio, e usar esse calor só para derreter o gelo: 70 × 80 = 80M dá M = 70 g (D).",
    "alerta": "",
    "essencial": {
     "pede": "A massa de gelo a 0 °C que, com 70 g de água a 80 °C num calorímetro a 40 °C, leva o conjunto a 50 °C.",
@@ -634,20 +628,44 @@
   ],
   "quadro": [
    {
+    "linha": "Q = m × c × ΔT",
+    "nota": "mudar a temperatura"
+   },
+   {
     "linha": "Q_água = 70 × 1 × (80 − 50) = 2100 cal",
-    "nota": "cede"
+    "nota": "água quente cede"
+   },
+   {
+    "linha": "Q = C × ΔT",
+    "nota": "com a capacidade térmica"
    },
    {
     "linha": "Q_cal = 80 × (50 − 40) = 800 cal",
     "nota": "calorímetro recebe"
    },
    {
-    "linha": "Q_gelo = 80 M + 50 M = 130 M",
-    "nota": "funde e aquece"
+    "linha": "derreter: M × L = M × 80",
+    "nota": "fusão a 0 °C"
    },
    {
-    "linha": "2100 = 800 + 130 M → M = 1300/130 = 10 g",
-    "nota": "alternativa A"
+    "linha": "aquecer: M × 1 × (50 − 0) = 50M",
+    "nota": "água do gelo"
+   },
+   {
+    "linha": "Q_gelo = 80M + 50M = 130M",
+    "nota": "gelo recebe"
+   },
+   {
+    "linha": "2100 = 800 + 130M",
+    "nota": "cedido = recebido"
+   },
+   {
+    "linha": "2100 − 800 = 130M",
+    "nota": "isola o gelo"
+   },
+   {
+    "linha": "M = 1300/130 = 10 g",
+    "nota": "massa de gelo"
    }
   ],
   "visual": null,
@@ -660,7 +678,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7f1d61d2": {
   "n": "26",

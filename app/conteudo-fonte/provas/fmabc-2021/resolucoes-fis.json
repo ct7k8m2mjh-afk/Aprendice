@@ -498,38 +498,44 @@
    "passos": [
     {
      "faz": "Leia os trechos no gráfico",
-     "conta": "aquecimento: 20 °C → 120 °C de 0 a 4,0 min | patamar: 120 °C de 4,0 a 12,0 min",
-     "porque": "A rampa é o líquido esquentando; o patamar é a vaporização.",
+     "conta": "0 a 4,0 min: sobe de 20 °C a 120 °C, ΔT = 100 °C | 4,0 a 12,0 min: fica em 120 °C",
+     "porque": "No trecho inclinado, o líquido esquenta. No trecho horizontal ele recebe calor sem esquentar: esse calor está mudando o estado, de líquido para vapor (vaporização).",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache a massa pelo aquecimento",
-     "conta": "2,5 × 10⁴ × 4 = 1,0 × 10⁵ J = m × 2,0 × 10³ × 100 → m = 0,5 kg",
-     "porque": "Em 4 min a fonte deu 1,0 × 10⁵ J, que elevaram o líquido em 100 °C.",
+     "faz": "Ache o calor do aquecimento",
+     "conta": "Q₁ = 2,5 × 10⁴ × 4 = 1,0 × 10⁵ J",
+     "porque": "O enunciado dá 2,5 × 10⁴ J por minuto. Em 4 min, multiplique: calor por minuto × minutos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor do patamar",
-     "conta": "Q = 2,5 × 10⁴ × 8 = 2,0 × 10⁵ J",
-     "porque": "O patamar dura 12 − 4 = 8 min.",
+     "faz": "Ache a massa",
+     "conta": "Q₁ = m × c × ΔT → m = Q₁/(c × ΔT) | m = 1,0 × 10⁵/(2,0 × 10³ × 100) = 0,5 kg",
+     "porque": "Esse calor só esquenta o líquido, é calor sensível: massa (m) × calor específico (c, o calor que aquece 1 kg em 1 °C) × variação de temperatura (ΔT). c = 2,0 × 10³ J/(kg·°C) vem do enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o calor da vaporização",
+     "conta": "Q₂ = 2,5 × 10⁴ × (12 − 4) = 2,5 × 10⁴ × 8 = 2,0 × 10⁵ J",
+     "porque": "O trecho horizontal vai de 4 a 12 min: são 8 min de fonte ligada, todos gastos na vaporização.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o calor latente",
-     "conta": "L = 2,0 × 10⁵/0,5 = 4,0 × 10⁵ J/kg",
-     "porque": "Q = m × L.",
+     "conta": "Q₂ = m × L → L = Q₂/m | L = 2,0 × 10⁵/0,5 = 4,0 × 10⁵ J/kg",
+     "porque": "Na mudança de estado a temperatura não varia, então a fórmula é a do calor latente. L é o calor que vaporiza cada quilo. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 4,0 × 10⁵ J/kg.",
    "checagem": "Sem achar a massa: o patamar dura o dobro da rampa, então m × L = 2 × m × c × ΔT, e L = 2 × 2,0 × 10³ × 100 = 4,0 × 10⁵ J/kg.",
    "erradas": {
-    "A": "Não confere: com m = 0,5 kg, vaporizar exigiria 1,0 × 10⁶ J, que a fonte só daria em 40 min, e o patamar dura 8 min.",
-    "C": "Quem marca C esquece o aquecimento de 100 °C ao achar a massa: 1,0 × 10^5/(2,0 × 10^3) = 50 kg e L = 2,0 × 10^5/50 = 4,0 × 10^3 J/kg. A massa é 0,5 kg.",
-    "D": "Não confere: com m = 0,5 kg, vaporizar exigiria 3,25 × 10⁴ J, pouco mais que 1 min de fonte; o patamar dura 8 min.",
-    "E": "Não confere: com m = 0,5 kg, vaporizar exigiria 1,0 × 10⁴ J, menos de 1 min de fonte; o patamar dura 8 min."
+    "A": "2,0 × 10⁶ sai de dois enganos: parar no calor da vaporização, 2,0 × 10⁵ J, sem dividir pela massa, e errar a potência de dez. Dividindo por 0,5 kg: 4,0 × 10⁵ J/kg.",
+    "C": "Quem marca C esquece a variação de 100 °C ao achar a massa: 1,0 × 10⁵/(2,0 × 10³) = 50 kg, e L = 2,0 × 10⁵/50 = 4,0 × 10³ J/kg. Com os 100 °C, a massa é 0,5 kg.",
+    "D": "Não confere: com m = 0,5 kg, vaporizar exigiria 3,25 × 10⁴ J, pouco mais que 1 min de fonte; o trecho horizontal do gráfico dura 8 min.",
+    "E": "2,0 × 10⁴ sai de dois enganos: parar no calor da vaporização, 2,0 × 10⁵ J, sem dividir pela massa, e perder uma potência de dez. Dividindo por 0,5 kg: 4,0 × 10⁵ J/kg."
    },
-   "armadilha": "Pensar que falta a massa: ela sai do trecho de aquecimento do líquido.",
+   "armadilha": "A massa não é dada: ela sai do trecho em que o líquido esquenta. Quem esquece ali os 100 °C de variação acha 50 kg e marca C.",
    "alerta": "",
    "essencial": {
     "pede": "O calor latente de vaporização pelo gráfico de temperatura × tempo.",
@@ -545,24 +551,36 @@
   ],
   "quadro": [
    {
-    "linha": "rampa: 2,5 × 10⁴ × 4 = 1,0 × 10⁵ J",
-    "nota": "calor do aquecimento"
+    "linha": "0 a 4,0 min: sobe de 20 °C a 120 °C, ΔT = 100 °C",
+    "nota": "líquido esquenta"
    },
    {
-    "linha": "1,0 × 10⁵ = m × 2,0 × 10³ × 100",
-    "nota": "Q = m c ΔT"
+    "linha": "4,0 a 12,0 min: fica em 120 °C",
+    "nota": "vaporização"
    },
    {
-    "linha": "m = 0,5 kg",
+    "linha": "Q₁ = 2,5 × 10⁴ × 4 = 1,0 × 10⁵ J",
+    "nota": "4 min de fonte"
+   },
+   {
+    "linha": "Q₁ = m × c × ΔT → m = Q₁/(c × ΔT)",
+    "nota": "calor sensível"
+   },
+   {
+    "linha": "m = 1,0 × 10⁵/(2,0 × 10³ × 100) = 0,5 kg",
     "nota": "massa"
    },
    {
-    "linha": "patamar: 2,5 × 10⁴ × 8 = 2,0 × 10⁵ J",
-    "nota": "calor da vaporização"
+    "linha": "Q₂ = 2,5 × 10⁴ × (12 − 4) = 2,5 × 10⁴ × 8 = 2,0 × 10⁵ J",
+    "nota": "8 min de fonte"
+   },
+   {
+    "linha": "Q₂ = m × L → L = Q₂/m",
+    "nota": "calor latente"
    },
    {
     "linha": "L = 2,0 × 10⁵/0,5 = 4,0 × 10⁵ J/kg",
-    "nota": "Q = m L"
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -575,7 +593,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pca19482b": {
   "n": "55",
@@ -611,20 +633,32 @@
    "pista": "Escreva a razão das quantidades por metro cúbico só com pressões e temperaturas.",
    "passos": [
     {
-     "faz": "Monte a razão",
-     "conta": "(n/V)₂/(n/V)₁ = (P₂/P₁) × (T₁/T₂)",
-     "porque": "R cancela; a fração de oxigênio no ar é a mesma.",
+     "faz": "Traduza o que se pede",
+     "conta": "quantidade por metro cúbico: n/V",
+     "porque": "n é o número de mols (a quantidade de gás) e V, o volume. O ar vai se misturando, e a fração de oxigênio nele é praticamente a mesma nos dois lugares; então basta comparar o ar.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Isole n/V na equação do gás",
+     "conta": "P × V = n × R × T → n/V = P/(R × T)",
+     "porque": "É a equação do gás ideal: P é a pressão, R a constante dos gases e T a temperatura. Ela serve porque o enunciado dá P e T dos dois lugares. V e R × T passam dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Substitua",
-     "conta": "= (6,3 × 10⁴/1,0 × 10⁵) × (300/270) = 0,63 × 300/270",
-     "porque": "A temperatura menor em altitude aumenta a razão.",
+     "faz": "Calcule em cada lugar",
+     "conta": "altitude: n/V = (6,3 × 10⁴)/(R × 270) | nível do mar: n/V = (1,0 × 10⁵)/(R × 300)",
+     "porque": "As pressões e as temperaturas são do enunciado. T já está em kelvin, a escala que a equação pede, porque começa no zero absoluto.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule",
-     "conta": "= 189/270 = 0,70",
+     "faz": "Divida altitude por nível do mar",
+     "conta": "razão = ((6,3 × 10⁴)/(1,0 × 10⁵)) × (300/270) → razão = 0,63 × (300/270) → razão = 0,70",
+     "porque": "R cancela. Para dividir por uma fração, multiplique pelo inverso: por isso o 300 vai para cima. 0,63 × 300 = 189 e 189/270 = 0,70.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "razão = 0,70",
      "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
@@ -632,12 +666,12 @@
    "resposta": "Alternativa B — 0,70.",
    "checagem": "Por efeitos separados: a pressão cai para 63% (reduz para 0,63); a temperatura cai de 300 K para 270 K, o que concentra o ar 300/270 ≈ 1,11 vez. 0,63 × 1,11 ≈ 0,70.",
    "erradas": {
-    "A": "Não confere: 0,65 exigiria (P₂/P₁) × (T₁/T₂) = 0,65, mas 0,63 × 300/270 = 0,70.",
-    "C": "Não confere: 0,60 fica abaixo até da razão das pressões (0,63), e a temperatura menor só aumenta a razão.",
-    "D": "Não confere: 0,75 exigiria uma razão de temperaturas de cerca de 1,19, mas 300/270 ≈ 1,11.",
-    "E": "Não confere: 0,80 exigiria uma razão de temperaturas de cerca de 1,27, mas 300/270 ≈ 1,11."
+    "A": "0,65 é o valor mais perto de 0,63, que sai de usar só as pressões. Falta multiplicar por 300/270, porque o ar frio da altitude é mais concentrado: 0,70.",
+    "C": "0,60 é o valor mais perto de 0,57, que sai de inverter as temperaturas: 0,63 × (270/300). A temperatura fica embaixo em P/(R × T); por isso o fator certo é 300/270.",
+    "D": "0,75 não confere: exigiria multiplicar 0,63 por cerca de 1,19, e as temperaturas dão 300/270, cerca de 1,11. Quem chega perto exagera o efeito do frio.",
+    "E": "0,80 não confere: exigiria multiplicar 0,63 por cerca de 1,27, e as temperaturas dão 300/270, cerca de 1,11. O efeito principal é a queda da pressão."
    },
-   "armadilha": "Esquecer a temperatura e usar só a razão das pressões (0,63): a temperatura menor aumenta a concentração.",
+   "armadilha": "Usar só as pressões: 0,63, que fica perto da A (0,65). Falta a temperatura: o ar mais frio é mais concentrado, e a razão sobe para 0,70.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre o oxigênio por m³ a 3 500 m e ao nível do mar.",
@@ -653,15 +687,19 @@
   ],
   "quadro": [
    {
-    "linha": "(n/V)₂/(n/V)₁ = (P₂/P₁) × (T₁/T₂)",
+    "linha": "n/V = P/(R × T)",
+    "nota": "gás ideal"
+   },
+   {
+    "linha": "razão = ((6,3 × 10⁴)/(1,0 × 10⁵)) × (300/270)",
+    "nota": "altitude sobre nível do mar"
+   },
+   {
+    "linha": "razão = 0,63 × (300/270)",
     "nota": "R cancela"
    },
    {
-    "linha": "= 0,63 × 300/270",
-    "nota": "substitui"
-   },
-   {
-    "linha": "= 0,70",
+    "linha": "razão = 0,70",
     "nota": "resultado"
    }
   ],
@@ -675,7 +713,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0026"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc210c170": {
   "n": "57",

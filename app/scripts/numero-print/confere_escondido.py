@@ -92,6 +92,15 @@ def mede(arq, v, ler=True):
         cx = (int(a * larg), max(y0, int(b * alt)), int(np.ceil(c * larg)), int(np.ceil(d * alt)))
         if cx[3] - cx[1] >= 6 and cx[2] - cx[0] >= 6:
             r['tampa'] = le(cinza.crop(cx), 7 if cx[3] - cx[1] < 60 else 6)
+    # tampas do meio (`x`): só risco e pedaço da coluna vizinha; larga o bastante para esconder palavra, é lida
+    if ler and 'x' in v:
+        lido = []
+        for a, b, c, d in v['x']:
+            cx = (int(a * larg), max(y0, int(b * alt)), int(np.ceil(c * larg)), min(y1, int(np.ceil(d * alt))))
+            if cx[3] - cx[1] >= 10 and cx[2] - cx[0] >= 24:
+                lido.append(le(cinza.crop(cx), 6))
+        if any(lido):
+            r['extra'] = ' '.join(lido).strip()
     # o que atravessa a linha do corte (traço de pé, de moldura ou de coluna, não conta)
     for nome, y in (('topo', y0), ('pe', y1)):
         if not 6 < y < alt - 6:
@@ -181,7 +190,7 @@ def main():
         iguais = collections.Counter((prova(x['k']), f, tuple(x['r'][f][:2])) for x in L for f in ('aberto_topo', 'aberto_pe') if f in x['r'])
         mostrou = set()
         for x in L:
-            for campo in ('topo', 'pe', 'tampa'):
+            for campo in ('topo', 'pe', 'tampa', 'extra'):
                 sobra = [w for w in limpa(x['r'].get(campo, '')).replace('#', ' ').split() if len(w) >= 3 and not do_cabecalho(w)]
                 if len(sobra) >= 2 or any(len(w) >= 6 for w in sobra):
                     c['texto'] += 1

@@ -653,26 +653,32 @@
    "passos": [
     {
      "faz": "Leia o gráfico",
-     "conta": "início: 20 °C em t = 0 | 70 °C em t = 5,0 min = 300 s",
-     "porque": "A linha horizontal do 70 °C encontra a curva sobre o 5,0 min.",
+     "conta": "ΔT = 70 − 20 = 50 °C | Δt = 5,0 × 60 = 300 s",
+     "porque": "A curva começa em 20 °C, e a linha horizontal dos 70 °C a encontra em 5,0 min. A fonte vem em J por segundo, então passe o tempo para segundos: 1 min tem 60 s.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o calor fornecido",
-     "conta": "Q_f = 500 × 300 = 150000 J = 1,5 × 10⁵ J",
-     "porque": "Potência constante de 5,0 × 10² J/s durante 300 s.",
+     "conta": "Q_f = P × Δt → Q_f = 500 × 300 = 150000 J",
+     "porque": "A fonte fornece sempre a mesma energia por segundo, a potência P = 5,0 × 10² = 500 J/s do enunciado. Multiplique pelo tempo Δt.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor absorvido pelo conjunto",
-     "conta": "C = 300 + 0,50 × 4200 = 2400 J/°C → Q_a = 2400 × 50 = 120000 J",
-     "porque": "Recipiente e água sobem juntos de 20 °C para 70 °C.",
+     "faz": "Some as capacidades térmicas",
+     "conta": "C = C_recipiente + m × c → C = 300 + 0,50 × 4200 = 2400 J/°C",
+     "porque": "Capacidade térmica C é o calor para o conjunto subir 1 °C. A do recipiente é dada; a da água é massa m vezes calor específico c, o calor para 1 kg subir 1 °C.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o calor absorvido",
+     "conta": "Q_a = C × ΔT → Q_a = 2400 × 50 = 120000 J",
+     "porque": "Se cada grau pede 2400 J, multiplique pela variação de temperatura ΔT, os 50 °C lidos no gráfico.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia para achar a perda",
-     "conta": "Q_perdido = 150000 − 120000 = 30000 J = 3,0 × 10⁴ J",
-     "porque": "O que a fonte deu e o conjunto não guardou foi para o ambiente.",
+     "conta": "Q_p = Q_f − Q_a → Q_p = 150000 − 120000 = 30000 J | 30000 J = 3,0 × 10⁴ J",
+     "porque": "A energia não some: o que a fonte forneceu ou aqueceu o conjunto ou foi para o ambiente. Aqui há perda, então fornecido e absorvido não são iguais. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -681,10 +687,10 @@
    "erradas": {
     "A": "Sai de esquecer o recipiente: 150000 − 0,50 × 4200 × 50 = 150000 − 105000 = 4,5 × 10⁴ J.",
     "B": "Sai de somar em vez de subtrair: 150000 + 120000 = 2,7 × 10⁵ J. A perda é o fornecido menos o absorvido.",
-    "C": "1,5 × 10⁴ J é só o calor do recipiente, 300 × 50 = 15000 J, e não a perda para o ambiente.",
-    "D": "1,2 × 10⁵ J é o calor absorvido pelo conjunto (2400 × 50), não o que se perdeu."
+    "C": "Quem marca C calcula só o calor que aquece o recipiente, 300 × 50 = 15000 J, e não o que se perdeu para o ambiente.",
+    "D": "Quem marca D para no calor que o conjunto absorveu, 2400 × 50 = 1,2 × 10⁵ J. A pergunta é o que se perdeu: falta subtrair do fornecido."
    },
-   "armadilha": "Esquecer que o recipiente também absorve calor, ou responder o calor absorvido em vez do perdido.",
+   "armadilha": "Esquecer que o recipiente também absorve calor dá 4,5 × 10⁴ J (A); responder o calor absorvido em vez do perdido dá 1,2 × 10⁵ J (D).",
    "alerta": "",
    "essencial": {
     "pede": "O calor perdido para o ambiente até o conjunto chegar a 70 °C.",
@@ -700,24 +706,48 @@
   ],
   "quadro": [
    {
-    "linha": "t(70 °C) = 5,0 min = 300 s",
-    "nota": "leitura do gráfico"
+    "linha": "ΔT = 70 − 20 = 50 °C",
+    "nota": "variação de temperatura"
+   },
+   {
+    "linha": "Δt = 5,0 × 60 = 300 s",
+    "nota": "tempo até 70 °C"
+   },
+   {
+    "linha": "Q_f = P × Δt",
+    "nota": "potência vezes tempo"
    },
    {
     "linha": "Q_f = 500 × 300 = 150000 J",
-    "nota": "fornecido"
+    "nota": "fornecido pela fonte"
+   },
+   {
+    "linha": "C = C_recipiente + m × c",
+    "nota": "recipiente e água juntos"
    },
    {
     "linha": "C = 300 + 0,50 × 4200 = 2400 J/°C",
-    "nota": "recipiente + água"
+    "nota": "calor por °C"
+   },
+   {
+    "linha": "Q_a = C × ΔT",
+    "nota": "calor por °C vezes ΔT"
    },
    {
     "linha": "Q_a = 2400 × 50 = 120000 J",
     "nota": "absorvido"
    },
    {
-    "linha": "Q_perdido = 150000 − 120000 = 30000 J",
-    "nota": "diferença"
+    "linha": "Q_p = Q_f − Q_a",
+    "nota": "fornecido menos absorvido"
+   },
+   {
+    "linha": "Q_p = 150000 − 120000 = 30000 J",
+    "nota": "calor dissipado"
+   },
+   {
+    "linha": "30000 J = 3,0 × 10⁴ J",
+    "nota": "como nas alternativas"
    }
   ],
   "visual": null,
@@ -730,7 +760,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P054945ae": {
   "n": "66",

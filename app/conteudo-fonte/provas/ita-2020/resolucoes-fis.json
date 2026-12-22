@@ -176,25 +176,25 @@
     {
      "faz": "Converta a velocidade na mangueira grossa",
      "conta": "v₁ = (360 m/min)/60 = 6 m/s",
-     "porque": "O alcance vai sair em m/s com g em m/s²; as duas velocidades precisam estar na mesma unidade.",
+     "porque": "1 min = 60 s, então divida por 60. O alcance está em metros e g em m/s², por isso a velocidade precisa estar em m/s.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a velocidade de saída pelo alcance máximo",
-     "conta": "R = v₂²/g → v₂² = 40 × 10 = 400 → v₂ = 20 m/s",
-     "porque": "O alcance é máximo a 45°, e nesse caso R = v²/g.",
+     "conta": "R = v₂²/g → v₂² = R × g → v₂² = 40 × 10 = 400 → v₂ = 20 m/s",
+     "porque": "O alcance de um lançamento é R = v² × sen(2θ)/g, com θ o ângulo de saída. É máximo a 45°, quando sen 90° = 1: sobra R = v²/g. O enunciado dá os 40 m, mas não g: use 10 m/s².",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a conservação da vazão",
-     "conta": "(π × D₁²/4) × 6 = 30 × (π × D₂²/4) × 20",
-     "porque": "Toda a água da grossa sai pelas 30 finas iguais; π/4 aparece dos dois lados e cancela.",
+     "conta": "A₁ × v₁ = 30 × A₂ × v₂ → (π × D₁²/4) × 6 = 30 × (π × D₂²/4) × 20 → D₁² × 6 = 30 × D₂² × 20",
+     "porque": "Vazão é o volume de água que passa por segundo: área × velocidade. Toda a água da mangueira grossa sai pelas 30 finas. A área do círculo é π × D²/4, e o π/4 cancela dos dois lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a razão dos diâmetros",
      "conta": "(D₂/D₁)² = 6/(30 × 20) = 6/600 = 1/100 → D₂/D₁ = 1/10",
-     "porque": "A área depende do quadrado do diâmetro, por isso a raiz no fim.",
+     "porque": "Passe D₁² dividindo para a esquerda e 30 × 20 dividindo para a direita. A razão pedida está ao quadrado, por isso a raiz no fim: √(1/100) = 1/10.",
      "tipo": "concluir"
     }
    ],
@@ -204,9 +204,9 @@
     "B": "Sai de esquecer as 30 mangueiras na vazão: (D₂/D₁)² = 6/20 = 3/10, e D₂/D₁ = √(3/10). A água se divide entre 30 saídas.",
     "C": "4/5 não confere: (4/5)² × 30 × v₂ = 6 dá v₂ ≈ 0,31 m/s, e o alcance máximo seria 0,31²/10 ≈ 0,01 m, não 40 m.",
     "D": "1/2 não confere: (1/2)² × 30 × v₂ = 6 dá v₂ = 0,8 m/s, e o alcance máximo seria 0,8²/10 = 0,064 m.",
-    "E": "√(2/3) não confere: (2/3) × 30 × v₂ = 6 dá v₂ = 0,3 m/s, e o alcance máximo seria 0,3²/10 = 0,009 m."
+    "E": "Sai de esquecer a velocidade de 6 m/s na mangueira grossa: fazer (D₂/D₁)² = 20/30 = 2/3. A conta certa usa as duas velocidades: (D₂/D₁)² = 6/(30 × 20) = 1/100."
    },
-   "armadilha": "A vazão se divide entre 30 mangueiras, e a área vai com o quadrado do diâmetro: esquecer qualquer um dos dois dá outra letra.",
+   "armadilha": "A água da mangueira grossa se divide entre 30 saídas. Quem esquece o 30 faz (D₂/D₁)² = 6/20 = 3/10 e cai na B, √(3/10).",
    "alerta": "O enunciado não traz g; usou-se g = 10 m/s², valor que o ITA adota na lista de constantes da prova. Com 9,8 m/s² a razão fica 0,1005, praticamente a mesma.",
    "essencial": {
     "pede": "A razão D₂/D₁ para que os 30 jatos tenham alcance máximo de 40 m, com água a 360 m/min na mangueira grossa.",
@@ -222,11 +222,11 @@
   ],
   "quadro": [
    {
-    "linha": "v₁ = 360/60 = 6 m/s",
+    "linha": "v₁ = (360 m/min)/60 = 6 m/s",
     "nota": "m/min para m/s"
    },
    {
-    "linha": "R = v₂²/g → v₂² = 40 × 10 = 400",
+    "linha": "v₂² = 40 × 10 = 400",
     "nota": "alcance máximo a 45°"
    },
    {
@@ -238,7 +238,7 @@
     "nota": "vazão se conserva; π/4 cancela"
    },
    {
-    "linha": "(D₂/D₁)² = 6/600 = 1/100",
+    "linha": "(D₂/D₁)² = 6/(30 × 20) = 6/600 = 1/100",
     "nota": "isola a razão"
    },
    {
@@ -258,6 +258,7 @@
    "lote": "fis-0057"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

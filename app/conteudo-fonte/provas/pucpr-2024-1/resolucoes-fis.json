@@ -278,45 +278,39 @@
    "pista": "Calcule quantos joules por segundo chegam de fato à água; atenção às unidades da área e do calor.",
    "passos": [
     {
-     "faz": "Área do espelho",
-     "conta": "A = 3 × (0,1)² = 0,03 m²",
-     "porque": "r = 10 cm = 0,1 m, com π ≈ 3.",
+     "faz": "Calcule a área do espelho",
+     "conta": "A = π × r² → A = 3 × 0,1² = 0,03 m²",
+     "porque": "O espelho equivale a um círculo de raio r = 10 cm = 0,1 m. O metro é necessário porque a luz é dada em W/m². A prova dá π ≈ 3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Potência que chega à água",
+     "faz": "Calcule a potência que chega à água",
      "conta": "P = 800 × 0,03 × 0,4 = 9,6 W",
-     "porque": "Só 40% da luz que incide é refletida para a água.",
+     "porque": "São 800 W em cada m² de espelho, vezes a área. Só 40% (0,4) da energia é refletida para a água.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calor para aquecer a água",
-     "conta": "Q = 100 × 1 × (40 − 20) = 2 000 cal = 2 000 × 4,2 = 8 400 J",
-     "porque": "A potência está em J/s, então Q vai em joule.",
+     "faz": "Calcule o calor para esquentar a água",
+     "conta": "Q = m × c × ΔT → Q = 100 × 1 × (40 − 20) = 2000 cal → Q = 2000 × 4,2 = 8400 J",
+     "porque": "A água só esquenta (calor sensível): massa m vezes c, o calor para 1 g subir 1 °C, vezes a variação ΔT. Passa-se para joules porque 1 W é 1 joule por segundo; a prova dá 1 cal ≈ 4,2 J.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o tempo",
-     "conta": "Δt = 8400/9,6 = 875 s = 875/60 ≈ 14,6 min",
-     "porque": "Tempo = energia/potência; depois passe para minuto.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Δt ≈ 14,6 min",
-     "porque": "É a alternativa E.",
+     "conta": "P = Q/Δt → Δt = Q/P = 8400/9,6 = 875 s → Δt = 875/60 ≈ 14,6 min",
+     "porque": "Potência P é a energia Q dividida pelo tempo Δt. Isolando o tempo: energia dividida pela potência. Depois, 60 s em cada minuto. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 14,6 min.",
    "checagem": "Volte: 9,6 W durante 14,6 min (876 s) dão cerca de 8 410 J ≈ 2 000 cal, o que aquece 100 g de água em 20 °C.",
    "erradas": {
-    "A": "Não confere: em 1,2 min a água receberia 9,6 × 72 ≈ 690 J ≈ 165 cal, que só a aquecem cerca de 1,6 °C.",
-    "B": "Não confere: em 3,2 min a água receberia 9,6 × 192 ≈ 1 840 J ≈ 440 cal, que a aquecem cerca de 4,4 °C.",
-    "C": "Não confere: em 6,8 min a água receberia 9,6 × 408 ≈ 3 920 J ≈ 930 cal, que a aquecem cerca de 9,3 °C.",
-    "D": "Não confere: em 8,4 min a água receberia 9,6 × 504 ≈ 4 840 J ≈ 1 150 cal, que a aquecem cerca de 11,5 °C."
+    "A": "1,2 min fica perto do engano de esquecer os 40% e a conversão para joules: 2000/24 ≈ 83 s, cerca de 1,4 min. A água recebe 9,6 W e precisa de 8400 J.",
+    "B": "3,2 min fica perto do engano de não passar calorias para joules: 2000/9,6 ≈ 208 s, cerca de 3,5 min. Com 8400 J, são 875 s.",
+    "C": "6,8 min fica perto do engano de esquecer os 40%: a potência seria 800 × 0,03 = 24 W, e 8400/24 = 350 s, cerca de 5,8 min. Só 9,6 W chegam à água.",
+    "D": "Não confere: em 8,4 min (504 s) a água receberia 9,6 × 504 ≈ 4840 J, e precisa de 8400 J. O 8,4 repete os algarismos da energia, que ainda falta dividir pela potência."
    },
-   "armadilha": "Esquecer a eficiência de 40% ou a conversão de caloria para joule; também converter r para metro antes de calcular a área.",
+   "armadilha": "Esquecer de passar calorias para joules: 2000/9,6 ≈ 208 s ≈ 3,5 min, perto da B (3,2 min). O watt é joule por segundo.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo para a água ir de 20 °C a 40 °C com a luz refletida.",
@@ -332,24 +326,40 @@
   ],
   "quadro": [
    {
+    "linha": "A = π × r²",
+    "nota": "área do círculo"
+   },
+   {
     "linha": "A = 3 × 0,1² = 0,03 m²",
-    "nota": "área"
+    "nota": "em metros quadrados"
    },
    {
     "linha": "P = 800 × 0,03 × 0,4 = 9,6 W",
     "nota": "potência útil"
    },
    {
-    "linha": "Q = 100 × 1 × 20 = 2 000 cal = 8 400 J",
-    "nota": "calor"
+    "linha": "Q = m × c × ΔT",
+    "nota": "calor que muda a temperatura"
    },
    {
-    "linha": "Δt = 8400/9,6 = 875 s",
-    "nota": "tempo"
+    "linha": "Q = 100 × 1 × (40 − 20) = 2000 cal",
+    "nota": "calor em calorias"
    },
    {
-    "linha": "875/60 ≈ 14,6 min",
-    "nota": "em minutos"
+    "linha": "Q = 2000 × 4,2 = 8400 J",
+    "nota": "1 cal ≈ 4,2 J"
+   },
+   {
+    "linha": "P = Q/Δt",
+    "nota": "energia por segundo"
+   },
+   {
+    "linha": "Δt = Q/P = 8400/9,6 = 875 s",
+    "nota": "tempo em segundos"
+   },
+   {
+    "linha": "Δt = 875/60 ≈ 14,6 min",
+    "nota": "tempo em minutos"
    }
   ],
   "visual": null,
@@ -364,6 +374,7 @@
    "lote": "fis-0057"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

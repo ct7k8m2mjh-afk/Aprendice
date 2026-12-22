@@ -133,11 +133,11 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Uma parede conduz calor como um resistor conduz corrente: cada camada tem uma resistência térmica L/(k·A), e camadas encostadas ficam em série, somando as resistências. Como a diferença de temperatura nas faces externas é a mesma nas duas situações, o fluxo só cai porque a resistência total subiu. Fluxo 0,4 vezes menor quer dizer resistência 2,5 vezes maior.",
+    "texto": "Uma parede conduz calor como um resistor conduz corrente: cada camada tem uma resistência térmica L/(k × A), e camadas encostadas ficam em série, somando as resistências. Como a diferença de temperatura nas faces externas é a mesma nas duas situações, o fluxo só cai porque a resistência total subiu. Fluxo igual a 0,4 do original quer dizer resistência 2,5 vezes a original.",
     "formulas": [
-     "Φ = ΔT/R (fluxo = diferença de temperatura ÷ resistência térmica)",
-     "R = L/(k·A)",
-     "em série: R_total = R_parede + R_película"
+     "Φ = ΔT/R (fluxo = diferença de temperatura sobre a resistência térmica)",
+     "R = L/(k × A)",
+     "em série: R₂ = R₁ + R_p"
     ],
     "simbolos": [
      [
@@ -146,56 +146,52 @@
      ],
      [
       "R",
-      "resistência térmica de uma camada"
+      "resistência térmica de uma camada (R₁: parede; R_p: película)"
      ],
      [
       "L",
-      "espessura da camada"
+      "espessura da camada (L₁: parede; L_p: película)"
      ],
      [
       "k",
-      "condutividade térmica do material"
+      "condutividade térmica do material (k₁: parede; k_p: película)"
      ],
      [
       "A",
       "área da parede"
-     ],
-     [
-      "k_p, k_w",
-      "condutividade da película e da parede"
      ]
     ]
    },
    "pista": "Com a mesma diferença de temperatura, compare as resistências térmicas das duas situações em vez de mexer com temperaturas.",
    "passos": [
     {
-     "faz": "Traduza a razão de fluxos em resistências",
-     "conta": "Φ₂/Φ₁ = 0,4 com o mesmo ΔT → R₁/R₂ = 0,4 → R₂ = 2,5 R₁",
-     "porque": "Φ = ΔT/R; com ΔT igual nas duas situações, o fluxo é inversamente proporcional à resistência total.",
+     "faz": "Defina a resistência térmica",
+     "conta": "Φ = k × A × ΔT/L → Φ = ΔT/R | R = L/(k × A)",
+     "porque": "É a lei da condução, o calor que atravessa um sólido sem a matéria se deslocar. Φ é o calor por segundo; k, a condutividade (facilidade de conduzir); A, a área; L, a espessura. R, a resistência térmica, é maior na camada grossa e na que conduz mal.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Compare as duas situações",
+     "conta": "Φ₂/Φ₁ = R₁/R₂ = 0,4 → R₂ = R₁/0,4 = 2,5 × R₁",
+     "porque": "1 é a parede sozinha; 2, a parede com a película. O 0,4 é a razão dada. ΔT é a diferença de temperatura entre as faces de fora, e a igualdade do enunciado diz que ela é a mesma: menos fluxo, só com mais resistência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Descubra a resistência da película",
-     "conta": "R₂ = R_w + R_p = 2,5 R_w → R_p = 2,5 R_w − R_w = 1,5 R_w",
-     "porque": "Parede e película estão em série, então as resistências somam; tirando a da parede, sobra a da película.",
+     "faz": "Ache a resistência da película",
+     "conta": "R₂ = R₁ + R_p → R_p = 2,5 × R₁ − R₁ = 1,5 × R₁",
+     "porque": "Na situação 2, o calor cruza a parede e depois a película, então as resistências somam. A parede continua com a mesma R₁; o que sobra é da película (R_p).",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva cada resistência com L/(k·A)",
-     "conta": "L_p/(k_p·A) = 1,5 × L_w/(k_w·A) → k_p/k_w = L_p/(1,5 × L_w)",
-     "porque": "A área é a mesma nas duas camadas e cancela; isolando a razão das condutividades, ela depende só das espessuras.",
+     "faz": "Troque R por L/(k × A)",
+     "conta": "L_p/(k_p × A) = 1,5 × L₁/(k₁ × A) → L_p/k_p = 1,5 × L₁/k₁ → k_p/k₁ = L_p/(1,5 × L₁)",
+     "porque": "k₁ e L₁ são da parede; k_p e L_p, da película. A área é a mesma e cancela; depois, isole a razão pedida, película sobre parede.",
      "tipo": "calcular"
     },
     {
-     "faz": "Substitua as espessuras em centímetro",
-     "conta": "k_p/k_w = 0,6 cm/(1,5 × 10 cm) = 0,6/15 = 0,04",
-     "porque": "6 mm = 0,6 cm; as duas espessuras precisam estar na mesma unidade para a razão sair sem unidade.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "k_p/k_w = 0,04",
-     "porque": "A película conduz 25 vezes menos que a parede, o que faz sentido para um isolante.",
+     "faz": "Substitua as espessuras",
+     "conta": "k_p/k₁ = 0,6/(1,5 × 10) = 0,6/15 = 0,04",
+     "porque": "A parede tem 10 cm e a película, 6 mm = 0,6 cm: as duas em cm, para a unidade cancelar. A película conduz 25 vezes menos que a parede. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -203,11 +199,11 @@
    "checagem": "Teste com números: tome k_w = 1 e A = 1. R_w = 0,10 e, com k_p = 0,04, R_p = 0,006/0,04 = 0,15. Total = 0,25, e 0,10/0,25 = 0,4: o fluxo cai exatamente para 0,4 do original.",
    "erradas": {
     "B": "Sai de dividir só as espessuras, 0,6 cm/10 cm = 0,06, esquecendo que a película precisa ter 1,5 vez a resistência da parede.",
-    "C": "0,40 é a razão entre os fluxos dada no enunciado, não a razão entre condutividades.",
-    "D": "Não confere: com k_p/k_w = 0,6, R_p = 0,006/0,6 = 0,01 contra R_w = 0,10, e o fluxo cairia só para 0,10/0,11 ≈ 0,91, não 0,4.",
-    "E": "Não confere: com k_p/k_w = 0,8, R_p = 0,0075 e o fluxo cairia para 0,10/0,1075 ≈ 0,93 do original, longe de 0,4."
+    "C": "Quem marca C usa o 0,4 do enunciado como resposta. Esse número compara os fluxos de calor (com e sem película), não as condutividades dos materiais.",
+    "D": "Sai de 1 − 0,4 = 0,6, que é a parte do fluxo que deixou de passar, não uma razão entre condutividades. Com k_p/k₁ = 0,6, a película teria só 0,06/0,6 = 0,1 da resistência da parede, e o fluxo ficaria em 1/(1 + 0,1) ≈ 0,91 do original, não em 0,4.",
+    "E": "Sai de dobrar o 0,4 dado, o que nenhuma relação da questão pede. Com k_p/k₁ = 0,8, a película teria só 0,06/0,8 = 0,075 da resistência da parede, e o fluxo ficaria em 1/(1 + 0,075) ≈ 0,93 do original, longe de 0,4."
    },
-   "armadilha": "A película não fica com toda a resistência: ela soma 1,5 R à resistência da parede (2,5 R no total), e quem usa 2,5 ou só a razão das espessuras erra.",
+   "armadilha": "Dividir só as espessuras, 0,6/10 = 0,06, leva à B: a película não tem a mesma resistência da parede, tem 1,5 vez, e esse 1,5 também divide: 0,6/(1,5 × 10) = 0,04.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre a condutividade da película e a da parede para que o fluxo caia a 0,4 com o mesmo ΔT.",
@@ -223,19 +219,27 @@
   ],
   "quadro": [
    {
-    "linha": "Φ₂/Φ₁ = R₁/R₂ = 0,4 → R₂ = 2,5 R_w",
+    "linha": "Φ = k × A × ΔT/L → Φ = ΔT/R",
+    "nota": "lei de Fourier"
+   },
+   {
+    "linha": "R = L/(k × A)",
+    "nota": "resistência da camada"
+   },
+   {
+    "linha": "Φ₂/Φ₁ = R₁/R₂ = 0,4 → R₂ = R₁/0,4 = 2,5 × R₁",
     "nota": "mesmo ΔT"
    },
    {
-    "linha": "R_p = 2,5 R_w − R_w = 1,5 R_w",
-    "nota": "série: tira a parede"
+    "linha": "R₂ = R₁ + R_p → R_p = 2,5 × R₁ − R₁ = 1,5 × R₁",
+    "nota": "tira a parede"
    },
    {
-    "linha": "L_p/k_p = 1,5 L_w/k_w → k_p/k_w = L_p/(1,5 L_w)",
+    "linha": "L_p/(k_p × A) = 1,5 × L₁/(k₁ × A) → L_p/k_p = 1,5 × L₁/k₁ → k_p/k₁ = L_p/(1,5 × L₁)",
     "nota": "A cancela"
    },
    {
-    "linha": "k_p/k_w = 0,6/(1,5 × 10) = 0,04",
+    "linha": "k_p/k₁ = 0,6/(1,5 × 10) = 0,6/15 = 0,04",
     "nota": "6 mm = 0,6 cm"
    }
   ],
@@ -249,7 +253,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P45a9181f": {
   "n": "28",
@@ -1187,45 +1195,45 @@
    "pista": "Com o topo preso, onde estava o meio da barra antes e onde está depois? Faça o mesmo raciocínio de proporção para a gangorra.",
    "passos": [
     {
-     "faz": "Calcule o alongamento da barra",
-     "conta": "δ = c·α·T",
-     "porque": "A barra é aquecida por igual; com o topo preso no teto, todo o alongamento aparece na ponta de baixo.",
+     "faz": "Ache quanto a barra alonga",
+     "conta": "ΔL = L₀ × α × ΔT → δ = c × α × T",
+     "porque": "É a dilatação linear com as letras da questão: comprimento inicial c, coeficiente α e variação de temperatura T. Chame de δ o alongamento. O topo está preso no teto, então a ponta de baixo desce δ.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a descida do centro de massa e o trabalho do peso",
-     "conta": "Δh_CM = δ/2 → W = m·g·α·c·T/2",
-     "porque": "Cada pedaço da barra desce proporcionalmente à distância até o teto; o centro de massa, no meio, desce metade de δ.",
+     "faz": "Ache a descida do centro de massa",
+     "conta": "h = δ/2 = α × c × T/2",
+     "porque": "O peso age no centro de massa, que fica no meio da barra. O topo não desce, a ponta desce δ, e o meio desce a metade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe a descida da ponta para a mola",
-     "conta": "braço 2L: δ → braço L: x = δ·L/(2L) → x = α·c·T/2",
-     "porque": "A gangorra gira no pino: para um ângulo pequeno, o deslocamento é proporcional ao braço. O braço vertical tem metade do comprimento do horizontal.",
+     "faz": "Calcule o trabalho do peso",
+     "conta": "W = m × g × h → W = m × g × α × c × T/2",
+     "porque": "Trabalho é força vezes deslocamento na direção dela. O peso (m × g) aponta para baixo, e o centro de massa desce h.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia do apoio elástico",
-     "conta": "E = k·x²/2 → E = k·(α·c·T/2)²/2 → E = k·(α·c·T)²/8",
-     "porque": "O apoio começa sem deformação; a energia guardada é a de uma mola comprimida de x.",
-     "tipo": "calcular"
+     "faz": "Passe o movimento para a mola",
+     "conta": "x/δ = L/(2L) = 1/2 → x = α × c × T/2",
+     "porque": "A gangorra gira em torno do pino: os dois braços giram o mesmo ângulo, e cada ponta anda na proporção do seu braço. A mola (apoio elástico) está no braço L, metade do braço 2L da barra.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Junte os dois resultados",
-     "conta": "m·g·α·c·T/2 e k·(α·c·T)²/8",
-     "porque": "É o par da alternativa B.",
-     "tipo": "concluir"
+     "faz": "Calcule a energia da mola",
+     "conta": "E = k × x²/2 → E = k × (α × c × T/2)²/2 → E = k × (α × c × T)²/8",
+     "porque": "É a energia guardada numa mola comprimida: k é o coeficiente elástico e x, o quanto ela encurtou. Ao elevar ao quadrado, o 2 de baixo vira 4, e 4 × 2 = 8. As duas respostas juntas dão a alternativa B.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa B — trabalho do peso m·g·α·c·T/2 e energia elástica k·(α·c·T)²/8.",
    "checagem": "Unidades: α·c·T é comprimento, então m·g·(comprimento) é joule e k·(comprimento)² também. E o L não pode aparecer na energia: ele só entra na razão L/(2L) = 1/2, que cancela; isso já derruba C, D e E.",
    "erradas": {
-    "A": "Sai de usar a descida da ponta, δ, como descida do centro de massa: m·g·α·c·T. Com o topo preso, o meio da barra desce só δ/2.",
-    "C": "Não confere: o peso usa δ inteiro (deveria ser δ/2) e a energia traz L no lugar de c; a deformação vem da barra, de comprimento c, e o L cancela na razão da gangorra.",
-    "D": "Não confere: o trabalho está certo, mas a energia usa αTL; L não é o comprimento que dilata, e na razão L/(2L) ele cancela.",
-    "E": "Sai de trocar c por L e usar a descida inteira no peso: com x = α·L·T/2, k·x²/2 = k·(αTL)²/8, e o peso fica m·g·α·c·T."
+    "A": "Quem marca A acertou a mola, mas usou no peso a descida da ponta, δ = αcT. Como o topo está preso, o centro de massa, no meio da barra, desce só a metade.",
+    "C": "Quem marca C usou a descida da ponta no peso. Na mola, trocou o comprimento da barra (c) pelo da gangorra (L) e dividiu por 2 uma vez a mais: 4 × 2 = 8, não 16. Quem dilata é a barra, e L se cancela na razão L/(2L).",
+    "D": "Quem marca D acertou o trabalho do peso, mas pôs L na energia, como se a gangorra dilatasse, e dividiu por 2 uma vez a mais: 4 × 2 = 8, não 16. O que empurra a mola é o alongamento da barra, αcT, que tem c.",
+    "E": "Quem marca E usou a descida inteira no peso e trocou c por L na mola: com x = αTL/2, sai k(αTL)²/8. Quem é aquecida e dilata é a barra, de comprimento c."
    },
-   "armadilha": "O peso trabalha pela descida do centro de massa, que é metade do alongamento, e não pela descida da ponta.",
+   "armadilha": "Usar a descida da ponta (δ) no trabalho do peso leva à A. O peso age no meio da barra, que desce só δ/2.",
    "alerta": "",
    "essencial": {
     "pede": "O trabalho do peso da barra e a energia guardada no apoio elástico depois do aquecimento.",
@@ -1241,20 +1249,44 @@
   ],
   "quadro": [
    {
-    "linha": "δ = α·c·T",
-    "nota": "alongamento da barra"
+    "linha": "ΔL = L₀ × α × ΔT",
+    "nota": "dilatação linear"
    },
    {
-    "linha": "Δh_CM = δ/2 → W = m·g·α·c·T/2",
+    "linha": "δ = c × α × T",
+    "nota": "descida da ponta"
+   },
+   {
+    "linha": "h = δ/2 = α × c × T/2",
     "nota": "o meio desce metade"
    },
    {
-    "linha": "x = δ·L/(2L) = α·c·T/2",
-    "nota": "razão dos braços da gangorra"
+    "linha": "W = m × g × h",
+    "nota": "peso × descida"
    },
    {
-    "linha": "E = k·x²/2 = k·(α·c·T)²/8",
-    "nota": "energia da mola"
+    "linha": "W = m × g × α × c × T/2",
+    "nota": "primeira resposta"
+   },
+   {
+    "linha": "x/δ = L/(2L) = 1/2",
+    "nota": "razão dos braços"
+   },
+   {
+    "linha": "x = α × c × T/2",
+    "nota": "quanto a mola encurta"
+   },
+   {
+    "linha": "E = k × x²/2",
+    "nota": "energia elástica"
+   },
+   {
+    "linha": "E = k × (α × c × T/2)²/2",
+    "nota": "troca x"
+   },
+   {
+    "linha": "E = k × (α × c × T)²/8",
+    "nota": "segunda resposta"
    }
   ],
   "visual": null,
@@ -1272,7 +1304,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P77953e5b": {
   "n": "17",
@@ -1318,44 +1354,50 @@
    "passos": [
     {
      "faz": "Calcule a potência da resistência",
-     "conta": "P = U²/R → P = 600²/5 → P = 360000/5 → P = 72000 W",
-     "porque": "Com a tensão da fonte e a resistência, a potência dissipada sai direto de U²/R.",
+     "conta": "P = U²/R → P = 600²/5 = 360000/5 = 72000 W",
+     "porque": "A figura dá a tensão U = 600 V e a resistência R = 5 Ω. Potência P é tensão vezes corrente, e a corrente é U/R; juntando, P = U²/R. São 72000 J a cada segundo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva a massa no tanque com o tempo",
-     "conta": "m(t) = 220 + 10 · t (kg; t em min)",
-     "porque": "A bomba põe 10 L/min, e cada litro de água tem 1 kg; o tanque não perde água.",
+     "faz": "Escreva a massa de água no tempo t",
+     "conta": "m = 220 + 10t",
+     "porque": "O tanque já tem 220 L, e a bomba põe mais 10 L por minuto. Cada litro de água tem 1 kg (1 g/cm³). Aqui t é o tempo pedido, em minutos, até a água chegar a 60 °C, e m está em kg.",
      "tipo": "localizar"
     },
     {
-     "faz": "Monte o balanço de energia",
-     "conta": "P · 60 · t = (220 + 10t) · 4200 · 40 → 4320000 t = 168000 · (220 + 10t)",
-     "porque": "Toda a água, a inicial e a que entra, sai de 20 °C e chega a 60 °C (ΔT = 40 °C); t em minutos vira segundos multiplicando por 60, e c = 1 cal/g·°C = 4 200 J/kg·°C.",
+     "faz": "Escreva o calor que a água recebe",
+     "conta": "Q = m × c × ΔT | ΔT = 60 − 20 = 40 °C",
+     "porque": "c é o calor para 1 kg variar 1 °C. A água nova não chega a 60 °C de uma vez: esquenta aos poucos, misturada pelo agitador. Mas, no instante t, todo litro presente saiu de 20 °C e está a 60 °C.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe o calor específico para J e kg",
+     "conta": "c = 1 cal/(g·°C) → c = 4,2 J/(g·°C) → c = 4,2 × 1000 = 4200 J/(kg·°C)",
+     "porque": "A potência está em joules e a massa em kg. O enunciado dá 1 cal = 4,2 J, e 1 kg tem 1000 g, que pedem 1000 vezes mais calor.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale a energia da resistência ao calor",
+     "conta": "P × Δt = m × c × ΔT → 72000 × 60 × t = (220 + 10t) × 4200 × 40 → 4320000t = 168000 × (220 + 10t) → 4320000t = 36960000 + 1680000t",
+     "porque": "Energia é potência vezes tempo Δt. O tanque não perde calor: toda ela aquece a água. Os t minutos viram 60 × t segundos, porque a potência é em J por segundo.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o tempo",
-     "conta": "4320000 t = 36960000 + 1680000 t → 4320000 t − 1680000 t = 36960000 → 2640000 t = 36960000 → t = 36960000/2640000 = 14",
-     "porque": "O termo com t do lado direito passa para a esquerda subtraindo; o 2 640 000 passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque o tempo",
-     "conta": "t = 14 min",
-     "porque": "É a alternativa C.",
+     "conta": "4320000t − 1680000t = 36960000 → 2640000t = 36960000 → t = 36960000/2640000 = 14 min",
+     "porque": "O termo com t passa para a esquerda subtraindo; o 2640000 passa dividindo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 14 minutos.",
    "checagem": "Substitua de volta: em 14 min a resistência dissipa 72 000 · 840 = 60 480 000 J; no tanque há 220 + 140 = 360 kg, e 360 · 4 200 · 40 = 60 480 000 J. As duas energias batem.",
    "erradas": {
-    "A": "8 não confere: em 8 min há 300 kg no tanque e a energia 72 000 · 480 = 34,56 MJ só aquece a água até ≈ 47,4 °C. Ignorar a bomba dá 8,6 min, não 8.",
-    "B": "11 não confere: em 11 min são 47,52 MJ para 330 kg, o que leva a água só a ≈ 54,3 °C, abaixo dos 60 °C.",
-    "D": "17 não confere: em 17 min são 73,44 MJ para 390 kg, e a água já estaria a ≈ 64,8 °C, passando de 60 °C.",
-    "E": "20 não confere: em 20 min são 86,4 MJ para 420 kg, o que levaria a água a ≈ 69,0 °C."
+    "A": "Quem marca A esquece a bomba: (220 × 4200 × 40)/72000 ≈ 513 s ≈ 8,6 min, perto de 8. Em 8 min já há 300 kg no tanque, e a água só chega a cerca de 47,4 °C.",
+    "B": "11 min não confere: são 330 kg e 47,52 × 10⁶ J, e a água só chega a cerca de 54,3 °C. Chega perto quem conta só metade da água que entra, 220 + 5t: acha 10,6 min.",
+    "D": "17 min não confere: a água passa dos 60 °C antes disso. Em 17 min são 390 kg e 73,44 × 10⁶ J, o que daria cerca de 64,8 °C.",
+    "E": "20 min não confere: exagera o efeito da bomba. Em 20 min são 420 kg e 86,4 × 10⁶ J, o que daria cerca de 69,0 °C."
    },
-   "armadilha": "Tratar a massa de água como fixa em 220 kg: a bomba continua enchendo o tanque com água a 20 °C, e essa água também tem de ser aquecida.",
+   "armadilha": "Tratar a massa de água como fixa em 220 kg dá cerca de 8,6 min e leva à A (8). A bomba continua pondo água a 20 °C, que também tem de ser aquecida.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo para a água do tanque chegar a 60 °C com a resistência ligada e a bomba enchendo o tanque.",
@@ -1371,28 +1413,64 @@
   ],
   "quadro": [
    {
-    "linha": "P = 600²/5 = 72000 W",
-    "nota": "potência da resistência"
+    "linha": "P = U²/R",
+    "nota": "potência elétrica"
    },
    {
-    "linha": "72000 · 60 · t = (220 + 10t) · 4200 · 40",
-    "nota": "energia dissipada = calor da água toda"
+    "linha": "P = 600²/5 = 360000/5 = 72000 W",
+    "nota": "600 V e 5 Ω"
    },
    {
-    "linha": "4320000 t = 36960000 + 1680000 t",
-    "nota": "distribui o lado direito"
+    "linha": "m = 220 + 10t",
+    "nota": "massa no tanque, em kg"
    },
    {
-    "linha": "2640000 t = 36960000",
-    "nota": "o 1 680 000 t passa subtraindo"
+    "linha": "Q = m × c × ΔT",
+    "nota": "mudar a temperatura"
    },
    {
-    "linha": "t = 36960000/2640000",
-    "nota": "o 2 640 000 passa dividindo"
+    "linha": "ΔT = 60 − 20 = 40 °C",
+    "nota": "toda a água presente"
    },
    {
-    "linha": "t = 14 min",
-    "nota": "alternativa C"
+    "linha": "c = 1 cal/(g·°C)",
+    "nota": "do enunciado"
+   },
+   {
+    "linha": "c = 4,2 J/(g·°C)",
+    "nota": "1 cal = 4,2 J"
+   },
+   {
+    "linha": "c = 4,2 × 1000 = 4200 J/(kg·°C)",
+    "nota": "1 kg = 1000 g"
+   },
+   {
+    "linha": "P × Δt = m × c × ΔT",
+    "nota": "energia = calor"
+   },
+   {
+    "linha": "72000 × 60 × t = (220 + 10t) × 4200 × 40",
+    "nota": "com os números"
+   },
+   {
+    "linha": "4320000t = 168000 × (220 + 10t)",
+    "nota": "multiplica"
+   },
+   {
+    "linha": "4320000t = 36960000 + 1680000t",
+    "nota": "multiplica o parêntese"
+   },
+   {
+    "linha": "4320000t − 1680000t = 36960000",
+    "nota": "junta os termos"
+   },
+   {
+    "linha": "2640000t = 36960000",
+    "nota": "subtrai"
+   },
+   {
+    "linha": "t = 36960000/2640000 = 14 min",
+    "nota": "tempo"
    }
   ],
   "visual": null,
@@ -1405,7 +1483,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pdb0792b7": {
   "n": "25",

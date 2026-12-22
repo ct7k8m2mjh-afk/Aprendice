@@ -295,39 +295,45 @@
    "pista": "O óleo foi dado em metros cúbicos: transforme em massa antes de usar o calor específico.",
    "passos": [
     {
-     "faz": "Converta o óleo em massa",
-     "conta": "m = d · V → m = 870 · 0,6 → m = 522 kg",
-     "porque": "O calor específico do óleo está por quilograma, então o volume precisa virar massa.",
+     "faz": "Ache a massa do óleo",
+     "conta": "m = d × V → m = 870 × 0,6 = 522 kg",
+     "porque": "O calor específico do óleo é por quilograma, mas o enunciado dá o volume V. A densidade d é a massa de cada m³ (870 kg): multiplique pelo volume.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor recebido",
-     "conta": "Q = (522 · 1800 + 190) · (54 − 24) → Q = 939790 · 30 → Q = 28193700 J",
-     "porque": "O óleo e o calorímetro sobem juntos de 24 °C para 54 °C; uma variação em K é igual à variação em °C.",
+     "faz": "Calcule o calor que o óleo recebe",
+     "conta": "ΔT = 54 − 24 = 30 °C | Q = m × c × ΔT → Q_óleo = 522 × 1800 × 30 = 28188000 J",
+     "porque": "Só a temperatura muda: massa m vezes calor específico c (calor para 1 kg variar 1 grau) vezes variação ΔT. Variar 30 °C é o mesmo que variar 30 K, então não precisa converter.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale ao calor cedido pela peça",
-     "conta": "100 · 480 · (T₀ − 54) = 28193700 → 48000 · (T₀ − 54) = 28193700 → T₀ − 54 = 28193700/48000 ≈ 587,4",
-     "porque": "A peça (100 000 g = 100 kg) cede exatamente esse calor ao esfriar até 54 °C; o 48 000 passa dividindo.",
+     "faz": "Some o calor que o calorímetro recebe",
+     "conta": "Q = C × ΔT → Q_cal = 190 × 30 = 5700 J | total: 28188000 + 5700 = 28193700 J",
+     "porque": "O calorímetro é o recipiente do óleo e sobe os mesmos 30 °C. Capacidade térmica C é o calor para ele inteiro variar 1 grau: 190 J, do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os 54 °C e marque a faixa",
+     "faz": "Iguale ao calor que a peça cede",
+     "conta": "m = 100000/1000 = 100 kg | 100 × 480 × (T₀ − 54) = 28193700 → 48000 × (T₀ − 54) = 28193700 → T₀ − 54 = 28193700/48000 ≈ 587,4",
+     "porque": "Sem perdas para fora, a peça cede o que óleo e calorímetro recebem. Ela vai da temperatura inicial T₀ até 54 °C, junto com o óleo. Divida os gramas por 1000 para ter kg. O 48000 passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some os 54 °C",
      "conta": "T₀ ≈ 587,4 + 54 → T₀ ≈ 641,4 °C",
-     "porque": "O 54 passa para o outro lado somando. 641 °C fica entre 601 °C e 700 °C.",
+     "porque": "O 54 passa somando. O valor fica entre 601 °C e 700 °C: é a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — entre 601 °C e 700 °C (cerca de 641 °C).",
    "checagem": "Teste os limites da faixa: se a peça entrasse a 600 °C cederia 48 000 · 546 = 26 208 000 J, pouco; a 700 °C cederia 48 000 · 646 = 31 008 000 J, demais. Os 28 193 700 J ficam entre os dois.",
    "erradas": {
-    "A": "201 °C a 300 °C não confere: mesmo a 300 °C a peça cederia só 48 000 · 246 = 11 808 000 J, menos da metade dos 28 193 700 J recebidos.",
-    "B": "301 °C a 400 °C não confere: a 400 °C a peça cederia 48 000 · 346 = 16 608 000 J, bem abaixo dos 28 193 700 J.",
-    "C": "401 °C a 500 °C não confere: a 500 °C seriam 48 000 · 446 = 21 408 000 J, ainda menos que o calor recebido.",
+    "A": "201 °C a 300 °C não confere: mesmo a 300 °C a peça cederia só 48000 × 246 = 11808000 J, menos da metade dos 28193700 J. É pouco para aquecer 522 kg de óleo em 30 °C.",
+    "B": "301 °C a 400 °C não confere: a 400 °C a peça cederia 48000 × 346 = 16608000 J, e são precisos 28193700 J. O óleo tem 5 vezes a massa da peça e calor específico quase 4 vezes maior.",
+    "C": "401 °C a 500 °C não confere: a 500 °C a peça cederia 48000 × 446 = 21408000 J, menos que os 28193700 J. Para isso ela precisa cair cerca de 587 °C, e a queda aqui seria só de 446 °C.",
     "D": "Sai de parar na variação: ΔT = 28 193 700/48 000 ≈ 587 °C é a queda de temperatura da peça; faltou somar os 54 °C finais."
    },
-   "armadilha": "Confundir a variação de temperatura da peça (≈ 587 °C) com a temperatura inicial dela: a peça terminou a 54 °C, e esse valor tem de ser somado.",
+   "armadilha": "Parar na variação de temperatura da peça, cerca de 587 °C, e marcar D. A peça terminou a 54 °C, então a inicial é 587 + 54 ≈ 641 °C.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura com que a peça de aço entrou no calorímetro.",
@@ -343,28 +349,60 @@
   ],
   "quadro": [
    {
-    "linha": "m_óleo = 870 · 0,6 = 522 kg",
-    "nota": "volume vira massa"
+    "linha": "m = d × V",
+    "nota": "massa pela densidade"
    },
    {
-    "linha": "Q = (522 · 1800 + 190) · 30",
-    "nota": "óleo + calorímetro de 24 a 54 °C"
+    "linha": "m = 870 × 0,6 = 522 kg",
+    "nota": "óleo"
    },
    {
-    "linha": "Q = 28193700 J",
+    "linha": "ΔT = 54 − 24 = 30 °C",
+    "nota": "óleo esquenta"
+   },
+   {
+    "linha": "Q = m × c × ΔT",
+    "nota": "mudar a temperatura"
+   },
+   {
+    "linha": "Q_óleo = 522 × 1800 × 30 = 28188000 J",
+    "nota": "óleo recebe"
+   },
+   {
+    "linha": "Q = C × ΔT",
+    "nota": "com a capacidade térmica"
+   },
+   {
+    "linha": "Q_cal = 190 × 30 = 5700 J",
+    "nota": "calorímetro recebe"
+   },
+   {
+    "linha": "total: 28188000 + 5700 = 28193700 J",
     "nota": "calor recebido"
    },
    {
-    "linha": "48000 · (T₀ − 54) = 28193700",
-    "nota": "calor cedido pela peça"
+    "linha": "m = 100000/1000 = 100 kg",
+    "nota": "massa da peça"
    },
    {
-    "linha": "T₀ − 54 ≈ 587,4",
-    "nota": "o 48 000 passa dividindo"
+    "linha": "100 × 480 × (T₀ − 54) = 28193700",
+    "nota": "cedido = recebido"
+   },
+   {
+    "linha": "48000 × (T₀ − 54) = 28193700",
+    "nota": "100 × 480"
+   },
+   {
+    "linha": "T₀ − 54 = 28193700/48000 ≈ 587,4",
+    "nota": "queda da peça"
+   },
+   {
+    "linha": "T₀ ≈ 587,4 + 54",
+    "nota": "o 54 passa somando"
    },
    {
     "linha": "T₀ ≈ 641,4 °C",
-    "nota": "o 54 passa somando: alternativa E"
+    "nota": "temperatura inicial"
    }
   ],
   "visual": null,
@@ -377,7 +415,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe1bf4a77": {
   "n": "17",

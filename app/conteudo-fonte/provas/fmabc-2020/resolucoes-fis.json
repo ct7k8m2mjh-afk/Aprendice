@@ -388,26 +388,26 @@
    "passos": [
     {
      "faz": "Some as potências",
-     "conta": "P_total = P + P/3 = 4P/3",
-     "porque": "O segundo ebulidor tem um terço da potência do primeiro.",
+     "conta": "P_total = P + P/3 = 3P/3 + P/3 = 4P/3",
+     "porque": "P é a potência do primeiro ebulidor; a do segundo é um terço dela (enunciado). Os dois aquecem a mesma água ao mesmo tempo, então as potências se somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale as energias",
-     "conta": "P × Δt = (4P/3) × t",
-     "porque": "Mesma massa e mesma Δθ: a água precisa da mesma energia nos dois dias.",
+     "faz": "Veja que o calor é o mesmo",
+     "conta": "Q = m × c × Δθ",
+     "porque": "A água só esquenta: o calor Q é massa (m) × calor específico da água (c) × variação de temperatura (Δθ). Os três são iguais nos dois dias, então Q também é.",
      "tipo": "comparar"
     },
     {
-     "faz": "Isole o tempo",
-     "conta": "t = (P × Δt)/(4P/3) = 3/4 Δt",
-     "porque": "P cancela: dividir por 4/3 é multiplicar por 3/4.",
+     "faz": "Iguale potência × tempo",
+     "conta": "Q = P × Δt | P × Δt = (4P/3) × t",
+     "porque": "Potência é o calor entregue por segundo, então calor é potência × tempo. Um ebulidor entrega Q no tempo Δt; os dois juntos entregam o mesmo Q no tempo t.",
      "tipo": "calcular"
     },
     {
-     "faz": "Marque a alternativa",
-     "conta": "t = 3/4 Δt",
-     "porque": "É a alternativa A.",
+     "faz": "Isole o tempo",
+     "conta": "t = (P × Δt)/(4P/3) = (3/4) × Δt",
+     "porque": "P cancela, e dividir por 4/3 é multiplicar por 3/4. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -415,11 +415,11 @@
    "checagem": "Caso numérico: P = 300 W e Δt = 4 min dão 1 200 W·min. Juntos, 300 + 100 = 400 W; 1 200/400 = 3 min, que é 3/4 de 4 min.",
    "erradas": {
     "B": "Não confere: em 2/5 Δt, os ebulidores entregariam (4P/3) × (2/5)Δt = 8/15 da energia necessária.",
-    "C": "Não confere: em 1/3 Δt, os ebulidores entregariam (4P/3) × (1/3)Δt = 4/9 da energia necessária.",
+    "C": "Quem marca C usa o \"um terço\" do enunciado direto no tempo. Ele é a fração da potência do segundo ebulidor. Em Δt/3, os dois juntos dariam (4/3) × (1/3) = 4/9 do calor.",
     "D": "Quem marca D desconta do tempo a parte do segundo ebulidor: Δt − Δt/3 = 2/3 Δt. Mas a potência total vira 4/3 da original, e o tempo cai na razão inversa: 3/4 Δt.",
     "E": "Sai de ler \"um terço\" como \"o triplo\": P + 3P = 4P dá Δt/4. O segundo ebulidor é mais fraco, não mais forte."
    },
-   "armadilha": "Ler a potência do segundo ebulidor como o triplo da do primeiro, quando ela é um terço.",
+   "armadilha": "Descontar do tempo o terço do segundo ebulidor (Δt − Δt/3) e marcar D. O que soma é a potência, 4P/3, e o tempo cai na razão inversa: (3/4) × Δt.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo de aquecimento com dois ebulidores, o segundo com um terço da potência do primeiro.",
@@ -435,19 +435,23 @@
   ],
   "quadro": [
    {
-    "linha": "P_total = P + P/3 = 4P/3",
-    "nota": "soma das potências"
+    "linha": "P_total = P + P/3 = 3P/3 + P/3 = 4P/3",
+    "nota": "os dois juntos"
+   },
+   {
+    "linha": "Q = m × c × Δθ",
+    "nota": "calor sensível"
+   },
+   {
+    "linha": "Q = P × Δt",
+    "nota": "calor = potência × tempo"
    },
    {
     "linha": "P × Δt = (4P/3) × t",
-    "nota": "mesma energia"
+    "nota": "mesmo calor"
    },
    {
-    "linha": "t = (P × Δt)/(4P/3)",
-    "nota": "isola t"
-   },
-   {
-    "linha": "t = 3/4 Δt",
+    "linha": "t = (P × Δt)/(4P/3) = (3/4) × Δt",
     "nota": "P cancela"
    }
   ],
@@ -461,7 +465,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P22041f1e": {
   "n": "57",
@@ -1063,39 +1070,45 @@
    "pista": "Liste o que o enunciado garante que ficou fixo antes de pensar no que mudou.",
    "passos": [
     {
-     "faz": "Anote o que ficou constante",
-     "conta": "sem vazamento: m e n fixos | volume do pneu: V fixo",
-     "porque": "\"Não houve vazamento\" fixa a quantidade de ar; \"o volume não variou\" fixa V. Só a temperatura subiu.",
+     "faz": "Veja o que não mudou",
+     "conta": "massa m: fixa | quantidade de gás n: fixa | volume V: fixo",
+     "porque": "\"Não houve vazamento\" prende a massa e a quantidade de ar. \"O volume do pneu não variou\" prende V. Só a temperatura T aumentou.",
      "tipo": "localizar"
     },
     {
-     "faz": "Veja o efeito na pressão",
-     "conta": "p · V = n · R · T → p = (n · R/V) · T → T sobe → p sobe",
-     "porque": "Com n, R e V fixos, a pressão é proporcional à temperatura absoluta: se T aumenta, p aumenta na mesma proporção.",
+     "faz": "Isole a pressão",
+     "conta": "p × V = n × R × T → p = (n × R × T)/V",
+     "porque": "É a equação do gás ideal: p é a pressão, V o volume, n a quantidade de gás (mols), R a constante dos gases e T a temperatura em kelvin, contada do zero absoluto. V passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Veja o efeito na densidade",
-     "conta": "d = m/V → m fixa e V fixo → d não varia",
-     "porque": "A densidade só depende de massa e volume, e nenhum dos dois mudou.",
+     "faz": "Aumente a temperatura",
+     "conta": "T aumenta: p aumenta",
+     "porque": "Em p = (n × R × T)/V, só T muda, e ela está em cima da fração: se T cresce, p cresce junto.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Veja a densidade",
+     "conta": "d = m/V",
+     "porque": "Densidade é a massa dividida pelo volume. A massa não mudou e o volume também não, então d fica igual.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha a alternativa",
-     "conta": "p aumentou | d não variou → B",
-     "porque": "Só a B junta a pressão maior com a densidade constante.",
+     "faz": "Junte os dois resultados",
+     "conta": "pressão aumentou | densidade não variou",
+     "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — A pressão do ar aumentou e a densidade não variou.",
    "checagem": "Pense no sentido das moléculas: mais quentes, elas batem mais rápido e com mais força nas paredes (pressão maior), mas continuam as mesmas moléculas no mesmo espaço (densidade igual).",
    "erradas": {
-    "A": "Inverte o efeito da temperatura: com volume fixo, aquecer aumenta a pressão. E a densidade não pode cair sem perder massa ou ganhar volume.",
+    "A": "Quem marca A troca o sentido: acha que esquentar reduz a pressão. Com volume fixo, as moléculas mais rápidas batem com mais força e a pressão sobe. A densidade m/V não muda.",
     "C": "Confunde densidade com pressão: a pressão sobe, mas a densidade é m/V, e massa e volume ficaram iguais.",
     "D": "Pensa no ar que se dilata ao esquentar; isso ocorreria se o volume pudesse aumentar. Aqui V é fixo, então d = m/V não muda.",
-    "E": "A densidade está certa, mas a pressão não diminui: com V e n fixos, p é proporcional a T, e T aumentou."
+    "E": "Quem marca E acerta a densidade, mas acha que a pressão cai ao esquentar. Em p = (n × R × T)/V, com n e V fixos, T maior dá p maior."
    },
-   "armadilha": "Achar que o ar aquecido fica menos denso, esquecendo que no pneu o volume e a massa estão fixos.",
+   "armadilha": "Lembrar que ar quente fica menos denso e marcar D. Isso acontece quando o ar pode se expandir; no pneu, massa e volume são fixos.",
    "alerta": "",
    "essencial": {
     "pede": "O que acontece com a pressão e a densidade do ar do pneu quando ele esquenta sem vazar e sem mudar de volume.",
@@ -1111,20 +1124,16 @@
   ],
   "quadro": [
    {
-    "linha": "p · V = n · R · T",
-    "nota": "equação do gás ideal"
+    "linha": "p = (n × R × T)/V",
+    "nota": "gás ideal"
    },
    {
-    "linha": "p = (n · R/V) · T",
-    "nota": "n, R e V fixos: p acompanha T"
+    "linha": "T aumenta: p aumenta",
+    "nota": "n, R e V fixos"
    },
    {
-    "linha": "T ↑ → p ↑",
-    "nota": "aqueceu, a pressão subiu"
-   },
-   {
-    "linha": "d = m/V → constante",
-    "nota": "massa e volume não mudaram"
+    "linha": "d = m/V",
+    "nota": "m e V fixos: d não varia"
    }
   ],
   "visual": null,
@@ -1139,6 +1148,7 @@
    "lote": "fis-pend-0003"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  }

@@ -729,8 +729,8 @@
    "passos": [
     {
      "faz": "Monte a proporção Celsius–Fahrenheit",
-     "conta": "θ_C/5 = (41 − 32)/9",
-     "porque": "As duas escalas partem do gelo (0 °C e 32 °F) e dividem o mesmo intervalo em 100 e 180 partes, que simplificam para 5 e 9.",
+     "conta": "θ_C/5 = (θ_F − 32)/9 → θ_C/5 = (41 − 32)/9",
+     "porque": "θ_C é a temperatura em Celsius e θ_F, em Fahrenheit (41). A água congela a 0 °C e a 32 °F e ferve a 100 °C e a 212 °F: são 100 °C para 180 °F, ou 5 °C para 9 °F.",
      "tipo": "calcular"
     },
     {
@@ -741,8 +741,8 @@
     },
     {
      "faz": "Passe o Celsius para kelvin",
-     "conta": "T_K = 5 + 273 = 278 K",
-     "porque": "O grau kelvin tem o mesmo tamanho do Celsius; só o zero muda de lugar.",
+     "conta": "T_K = θ_C + 273 → T_K = 5 + 273 = 278 K",
+     "porque": "T_K é a temperatura em kelvin. A escala Kelvin começa no zero absoluto, a menor temperatura possível, que fica em −273 °C. O kelvin tem o mesmo tamanho do grau Celsius, então 0 °C é 273 K: some 273.",
      "tipo": "calcular"
     },
     {
@@ -760,7 +760,7 @@
     "C": "Acerta o Celsius, mas 50 K não confere: 50 − 273 = −223 °C, longe dos 5 °C.",
     "E": "Sai de trocar o Celsius pelo Kelvin: 278 °C daria 1,8 × 278 + 32 = 532,4 °F, e não 41 °F."
    },
-   "armadilha": "Escrever o Kelvin igual ao Celsius ou trocar um pelo outro: o kelvin é o Celsius somado a 273.",
+   "armadilha": "Achar que o número é o mesmo em Celsius e em kelvin leva à A (5 °C e 5 K). As duas escalas têm graus do mesmo tamanho, mas o zero da Celsius já é 273 K.",
    "alerta": "",
    "essencial": {
     "pede": "41 °F em Celsius e em Kelvin.",
@@ -786,6 +786,10 @@
    {
     "linha": "θ_C = 5 °C",
     "nota": "multiplica por 5"
+   },
+   {
+    "linha": "T_K = θ_C + 273",
+    "nota": "de Celsius para kelvin"
    },
    {
     "linha": "T_K = 5 + 273 = 278 K",
@@ -816,7 +820,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdedde94b": {
   "n": "12",
@@ -852,39 +859,39 @@
    "pista": "Primeiro decida se a lâmina foi aquecida ou resfriada; depois veja na figura qual metal está em cima.",
    "passos": [
     {
-     "faz": "Ache o sinal de ΔT",
+     "faz": "Veja se a lâmina esquenta ou esfria",
      "conta": "ΔT = 27 − (−5) = 32 °C",
-     "porque": "A lâmina sai de −5 °C, onde foi feita reta, e vai para 27 °C: é aquecida.",
+     "porque": "Ela foi feita reta a −5 °C e vai para 27 °C. Final menos inicial dá positivo: a lâmina esquenta e dilata.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare as dilatações",
-     "conta": "α_Al > α_aço → ΔL_Al > ΔL_aço",
-     "porque": "Com o mesmo L₀ e o mesmo ΔT, o metal de maior α cresce mais.",
+     "faz": "Compare o aumento das duas faces",
+     "conta": "ΔL = L₀ × α × ΔT | α(Al) > α(aço)",
+     "porque": "É a lei da dilatação linear: aumento (ΔL) = comprimento inicial (L₀) × coeficiente (α) × variação de temperatura (ΔT). As duas faces têm o mesmo L₀ e o mesmo ΔT; cresce mais quem tem α maior, e o enunciado diz que é o alumínio.",
      "tipo": "comparar"
     },
     {
-     "faz": "Leia a posição na figura",
-     "conta": "aço em cima | alumínio embaixo",
-     "porque": "A legenda mostra o aço em preto, na face de cima, e o alumínio em cinza, na de baixo.",
+     "faz": "Veja a posição de cada metal",
+     "conta": "em cima: aço | embaixo: alumínio",
+     "porque": "Na legenda da figura, o preto é o aço e o cinza é o alumínio.",
      "tipo": "localizar"
     },
     {
-     "faz": "Monte a curvatura",
-     "conta": "alumínio (mais longo) por fora do arco → arco com o aço por dentro → pontas sobem",
-     "porque": "A face mais comprida fica do lado de fora da curva; como ela está embaixo, a lâmina enverga para cima, para o lado do aço.",
+     "faz": "Monte a curva",
+     "conta": "alumínio: por fora da curva | aço: por dentro",
+     "porque": "As faces estão coladas, e numa curva o lado de fora é o mais comprido, como a raia de fora de uma pista: ali fica o alumínio. Como ele está embaixo, as pontas sobem: a lâmina enverga para cima, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a lâmina se dilata envergando para cima.",
    "checagem": "Teste o caso contrário: se a lâmina fosse resfriada, o alumínio encolheria mais e ficaria por dentro do arco, envergando para baixo. Como aqui ela é aquecida, o sentido se inverte: para cima.",
    "erradas": {
-    "A": "Só valeria sem variação de temperatura. Aqui ΔT = 32 °C e os coeficientes são diferentes, então as faces crescem de modos diferentes.",
-    "B": "As duas faces estão coladas e crescem quantidades diferentes; por isso a lâmina curva em vez de só esticar.",
-    "D": "Seria o caso de o alumínio estar em cima. Na figura ele está embaixo, por fora do arco, e a lâmina sobe.",
-    "E": "Contrair exige resfriar, mas a lâmina vai de −5 °C para 27 °C: ela é aquecida."
+    "A": "Quem marca A achou que a mudança de clima não basta para mexer no metal. São 32 °C a mais e dois coeficientes diferentes: uma face cresce mais que a outra, e a lâmina enverga.",
+    "B": "Quem marca B imaginou as faces dividindo o aumento e a lâmina só esticando. Coladas e com tamanhos diferentes, elas forçam a curva.",
+    "D": "Quem marca D achou que a lâmina vai para o lado do metal que mais cresce. O alumínio, mais comprido, fica por fora da curva; como está embaixo, as pontas sobem.",
+    "E": "Quem marca E inverteu a viagem. Contrair exige esfriar, e a lâmina vai de −5 °C para 27 °C: ela esquenta e dilata."
    },
-   "armadilha": "A lâmina foi feita reta na Sibéria, a −5 °C; ir para o Ceará é aquecer, e o metal que mais dilata fica por fora da curva.",
+   "armadilha": "Achar que a lâmina enverga para o lado do metal que mais dilata leva à D. É o contrário: o alumínio, embaixo, fica por fora da curva, e as pontas sobem para o lado do aço.",
    "alerta": "",
    "essencial": {
     "pede": "Como fica uma lâmina aço-alumínio feita reta a −5 °C ao ser levada para 27 °C.",
@@ -900,20 +907,32 @@
   ],
   "quadro": [
    {
-    "linha": "ΔT = 27 − (−5) = 32",
-    "nota": "°C, aquecimento"
+    "linha": "ΔT = 27 − (−5) = 32 °C",
+    "nota": "temperatura sobe"
    },
    {
-    "linha": "α_Al > α_aço",
-    "nota": "alumínio cresce mais"
+    "linha": "ΔL = L₀ × α × ΔT",
+    "nota": "dilatação linear"
    },
    {
-    "linha": "Al embaixo, por fora do arco",
-    "nota": "lido na figura"
+    "linha": "α(Al) > α(aço)",
+    "nota": "o alumínio cresce mais"
    },
    {
-    "linha": "curva para cima",
-    "nota": "alternativa C"
+    "linha": "em cima: aço",
+    "nota": "preto na figura"
+   },
+   {
+    "linha": "embaixo: alumínio",
+    "nota": "cinza na figura"
+   },
+   {
+    "linha": "alumínio: por fora da curva",
+    "nota": "face mais comprida"
+   },
+   {
+    "linha": "aço: por dentro",
+    "nota": "face mais curta"
    }
   ],
   "visual": null,
@@ -939,7 +958,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P55d984ca": {
   "n": "10",
@@ -972,39 +994,33 @@
    "passos": [
     {
      "faz": "Ache a massa que congela",
-     "conta": "20% de 100 g → 0,2 · 100 = 20 g",
-     "porque": "Segundo o enunciado, congela 20% da água inicial, que é 100 g.",
+     "conta": "20% de 100 g: 0,2 × 100 = 20 g",
+     "porque": "O enunciado diz que congelam 20% dos 100 g de água. Na vida real, água e gelo a 0 °C num recipiente isolante ficam como estão: a água não congelaria sozinha. A prova dá o congelamento como certo, e a conta segue o enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a massa final de gelo",
-     "conta": "1000 g + 20 g → 1020 g",
-     "porque": "A água que congela vira gelo e se soma aos 1000 g que já havia.",
+     "faz": "Some ao gelo que já havia",
+     "conta": "m gelo = 1000 + 20 = 1020 g",
+     "porque": "A água congelada vira gelo e se junta aos 1000 g do início.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o calor cedido",
-     "conta": "Q = m · L → Q = 20 · 80 → Q = 1600 cal",
-     "porque": "Ao congelar, cada grama de água cede 80 cal; só os 20 g que mudaram de fase entram.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "1020 g e 1600 cal → alternativa A",
-     "porque": "As duas respostas batem com A.",
+     "conta": "Q = m × L → Q = 20 × 80 = 1600 cal",
+     "porque": "A 0 °C a água muda de estado sem mudar de temperatura (calor latente): massa m, só os 20 g que congelaram, vezes L, o calor que cada grama cede ao congelar (80 cal/g, do enunciado). É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — cerca de 1020 g de gelo e 1600 cal.",
    "checagem": "Conservação da massa: sobram 100 − 20 = 80 g de água líquida; 1020 + 80 = 1100 g, igual aos 1000 + 100 g iniciais.",
    "erradas": {
-    "B": "Sai de tirar 20% do gelo, 0,2 · 1000 = 200 g → 1200 g; mas o enunciado fala em 20% da água, e 200 g cederiam 200 · 80 = 16000 cal, não 1600.",
-    "C": "Não confere: a massa de gelo aumenta com os 20 g que congelam, e 20 · 80 = 1600 cal, não 1000 cal.",
-    "D": "Acerta o calor, 20 · 80 = 1600 cal, mas esquece de somar os 20 g congelados ao gelo: fica 1020 g, não 1000 g.",
-    "E": "Não confere: o sistema tem só 1100 g no total, então não há como existir 2000 g de gelo."
+    "B": "Sai de calcular os 20% sobre o gelo: 0,2 × 1000 = 200 g, e 1000 + 200 = 1200 g. O enunciado fala em 20% da água: 0,2 × 100 = 20 g.",
+    "C": "Quem marca C deixa a massa de gelo como no início, mas os 20 g congelados se somam a ela. E o calor não confere: 20 × 80 = 1600 cal, não 1000.",
+    "D": "Acerta o calor, 20 × 80 = 1600 cal, mas esquece de somar ao gelo os 20 g que congelaram: são 1020 g, e não 1000 g.",
+    "E": "Não confere: havia 1000 + 100 = 1100 g no total, então não pode haver 2000 g de gelo. E o calor é 20 × 80 = 1600 cal, não 2000."
    },
-   "armadilha": "Aplicar os 20% à massa de gelo, e não à de água, ou esquecer que a água congelada se soma ao gelo.",
-   "alerta": "",
+   "armadilha": "Calcular os 20% sobre o gelo: 0,2 × 1000 = 200 g, e a massa iria a 1200 g, a alternativa B. Os 20% são da água, que tem só 100 g.",
+   "alerta": "Num recipiente isolante, água e gelo a 0 °C já estão em equilíbrio, e a água não congelaria sozinha. A prova dá o congelamento de 20% da água como dado; a conta segue o enunciado.",
    "essencial": {
     "pede": "A massa final de gelo e o calor cedido pela água que congelou.",
     "chave": "20% de 100 g = 20 g → 1020 g de gelo e 20 · 80 = 1600 cal.",
@@ -1019,20 +1035,20 @@
   ],
   "quadro": [
    {
-    "linha": "m = 0,2 · 100 = 20 g",
-    "nota": "20% da água congela"
+    "linha": "20% de 100 g: 0,2 × 100 = 20 g",
+    "nota": "massa que vira gelo"
    },
    {
-    "linha": "m_gelo = 1000 + 20 = 1020 g",
-    "nota": "soma ao gelo"
+    "linha": "m gelo = 1000 + 20 = 1020 g",
+    "nota": "massa final de gelo"
    },
    {
-    "linha": "Q = m · L = 20 · 80",
-    "nota": "calor de solidificação"
+    "linha": "Q = m × L",
+    "nota": "calor da mudança de estado"
    },
    {
-    "linha": "Q = 1600 cal",
-    "nota": "alternativa A"
+    "linha": "Q = 20 × 80 = 1600 cal",
+    "nota": "calor cedido"
    }
   ],
   "visual": null,
@@ -1059,7 +1075,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf3976760": {
   "n": "11",
@@ -1099,39 +1118,45 @@
    "pista": "Veja o que o enunciado fixa e o que muda na equação PV = nRT.",
    "passos": [
     {
-     "faz": "Fixe o que não muda",
-     "conta": "PV = nRT com V e T fixos → P = (RT/V) · n",
-     "porque": "Volume do recipiente e temperatura ambiente são constantes, então P depende só de n.",
+     "faz": "Anote o que o enunciado prende",
+     "conta": "volume V: fixo | temperatura T: constante",
+     "porque": "O recipiente tem volume fixo e a temperatura é mantida igual à do ambiente. Isso já derruba D e E.",
      "tipo": "localizar"
     },
     {
-     "faz": "Converta massa em mols",
-     "conta": "m' = 0,9 m → n' = 0,9 n",
-     "porque": "Mesmo gás, mesma massa molar: 10% a menos de massa é 10% a menos de mols.",
+     "faz": "Isole a pressão",
+     "conta": "P × V = n × R × T → P = ((R × T)/V) × n",
+     "porque": "É a equação do gás ideal: P é a pressão, V o volume, n a quantidade de gás (mols), R uma constante e T a temperatura em kelvin, contada do zero absoluto. T e V estão presos: a pressão só depende de n.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Veja quanto gás sobrou",
+     "conta": "massa final = 90/100 da inicial | n final = 0,9 × n",
+     "porque": "A massa é 10 por cento menor. Mol é contagem de moléculas: se saiu 1/10 da massa do gás, saiu 1/10 dos mols.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a nova pressão",
-     "conta": "P' = (RT/V) · 0,9 n → P' = 0,9 P",
-     "porque": "A constante RT/V não muda; a pressão cai na mesma proporção dos mols.",
+     "conta": "P final = ((R × T)/V) × 0,9 × n → P final = 0,9 × P",
+     "porque": "A fração (R × T)/V não mudou. A pressão cai na mesma proporção dos mols.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "P' = 0,9 P < P",
-     "porque": "A pressão passa a ser menor que a inicial: alternativa A.",
+     "faz": "Compare",
+     "conta": "0,9 × P < P",
+     "porque": "A pressão fica menor que a inicial: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — a pressão do gás passará a ser menor que a pressão inicial.",
    "checagem": "Caso extremo: se todo o gás vazasse (n = 0), a pressão dentro cairia a zero. Perder parte do gás leva a pressão para um valor intermediário, menor que o inicial.",
    "erradas": {
-    "B": "Não confere: com V e T fixos, P = (RT/V) · n; menos gás nunca aumenta a pressão.",
-    "C": "Não confere: P é proporcional a n com V e T fixos, e n caiu 10%, então P cai para 0,9 P.",
-    "D": "Não confere: o enunciado diz que a temperatura é mantida constante.",
-    "E": "Não confere: o enunciado diz que a temperatura é mantida constante."
+    "B": "Quem marca B imagina o gás saindo com força e liga isso a pressão maior. Dentro do recipiente ficam menos moléculas no mesmo espaço: elas batem menos nas paredes, e a pressão cai.",
+    "C": "Quem marca C vê volume e temperatura constantes e conclui que a pressão também é. Ela depende ainda da quantidade de gás, que caiu 10 por cento: a pressão cai para 0,9 × P.",
+    "D": "Quem marca D lembra do spray, que esfria quando o gás sai. Aqui o vazamento é lento e o enunciado diz que a temperatura é mantida constante.",
+    "E": "Quem marca E mexe na grandeza errada: o enunciado diz que a temperatura é mantida constante. O que muda com a saída de gás é a pressão, que diminui."
    },
-   "armadilha": "Achar que, com volume fixo, a pressão não muda; ela depende também da quantidade de gás.",
+   "armadilha": "Achar que, com volume e temperatura fixos, a pressão também não muda e marcar C. Isso só vale se a quantidade de gás não mudar, e aqui ela diminuiu.",
    "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. O gabarito preliminar (A) coincide com a letra da banca do Aprendice.",
    "essencial": {
     "pede": "O que acontece com a pressão de um gás ideal que perde 10% da massa a V e T constantes.",
@@ -1147,20 +1172,16 @@
   ],
   "quadro": [
    {
-    "linha": "PV = nRT",
-    "nota": "equação de estado"
+    "linha": "P = ((R × T)/V) × n",
+    "nota": "V e T presos"
    },
    {
-    "linha": "V, T fixos → P = (RT/V) · n",
-    "nota": "P proporcional a n"
+    "linha": "n final = 0,9 × n",
+    "nota": "saiu 1/10 do gás"
    },
    {
-    "linha": "n' = 0,9 n → P' = 0,9 P",
-    "nota": "10% a menos de gás"
-   },
-   {
-    "linha": "P' < P",
-    "nota": "alternativa A"
+    "linha": "P final = 0,9 × P",
+    "nota": "cai na mesma proporção"
    }
   ],
   "visual": null,
@@ -1192,7 +1213,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P04e4e918": {
   "n": "9",

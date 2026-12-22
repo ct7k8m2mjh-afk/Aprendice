@@ -109,7 +109,11 @@ def texto_dos_trechos(doc, segs):
     for i, r in segs:
         pagina = doc[i]  # guardada: o OCR precisa da página viva
         t = pagina.get_text('text', clip=r).strip()
-        if not t and not pagina.get_text().strip():      # só na página que é toda imagem: num trecho em branco o OCR repetia a página
+        # só na página que é toda imagem (num trecho em branco o OCR repetia a página); o rodapé e o cabeçalho escritos por cima
+        # da imagem não contam
+        H = pagina.rect.height
+        miolo = ''.join(b[4] for b in pagina.get_text('blocks') if b[6] == 0 and b[1] > .07 * H and b[3] < .92 * H)
+        if len(re.sub(r'\s', '', miolo)) < 40:
             try:
                 tp = pagina.get_textpage_ocr(language='por', dpi=220, full=True)
                 t = pagina.get_text('text', clip=r, textpage=tp).strip()
@@ -117,9 +121,40 @@ def texto_dos_trechos(doc, segs):
                 t = ''
         partes.append(t)
     t = '\n'.join(partes)
-    # hífen invisível do PDF: a palavra partida volta a ser uma, na linha de cima; "►" é a marca da resposta de alguns gabaritos
-    t = re.sub('\xad\\s*\\n?\\s*(\\S+)[ ]?', r'\1\n', t)
-    return t.replace('►', '').strip()
+    return limpa_texto(t)
+
+
+def limpa_texto(t):
+    """Hífen invisível do PDF (U+00AD): no fim da linha, a palavra partida volta a ser uma, na linha de cima; entre letras, sai.
+    Antes de número ou depois de espaço ele é o sinal de menos ("de \xad5 °C") e vira "-". "►" é a marca da resposta de alguns
+    gabaritos."""
+    t = re.sub('(?<=[^\\W\\d_])\xad[ \t]*\\n\\s*([^\\W\\d_]\\S*)[ ]?', r'\1\n', t)
+    t = re.sub('(?<=[^\\W\\d_])\xad(?=[^\\W\\d_])', '', t)
+    # letras grudadas do PDF ("ﬂ oema" -> "floema")
+    for junta, letras in (('ﬃ', 'ffi'), ('ﬄ', 'ffl'), ('ﬁ', 'fi'), ('ﬂ', 'fl'), ('ﬀ', 'ff')):
+        t = re.sub(junta + r' ?(?=[^\W\d_])', letras, t).replace(junta, letras)
+    return t.replace('\xad', '-').replace('►', '').strip()
+
+
+def esquece_mapa(chave):
+    """O print novo tem outro tamanho: o corte e as tampas do antigo (frações dele) esconderiam pedaço da questão. A entrada sai do
+    mapa e dos acertos; recalcular com a ordem de docs/provas/numero-no-print.md."""
+    saiu = False
+    for f in (os.path.join(PROVAS, 'numero-print.json'), os.path.join(RAIZ, 'app', 'scripts', 'numero-print', 'acertos.json')):
+        if not os.path.exists(f):
+            continue
+        txt = open(f, encoding='utf-8').read()
+        d = json.loads(txt)
+        if chave not in d:
+            continue
+        del d[chave]
+        saiu = True
+        # acertos.json: um print por linha; numero-print.json: tudo numa linha só
+        corpo = ('{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in d.items()) + '\n}' if txt.startswith('{\n')
+                 else json.dumps(d, ensure_ascii=False, separators=(',', ':')))
+        with open(f, 'w', encoding='utf-8') as h:
+            h.write(corpo + ('\n' if txt.endswith('\n') else ''))
+    return saiu
 
 
 def render(doc, segs):
@@ -193,6 +228,8 @@ def main():
     with open(reg, 'a', encoding='utf-8') as h:
         h.write(f"| {datetime.date.today().isoformat()} | {pid} | {n} | {q['id']} | {antes[0]}x{antes[1] if antes else ''} | "
                 f"{im.width}x{im.height} | {'; '.join(f'{i + 1}: ' + ','.join(str(round(v)) for v in r) for i, r in segs)} |\n")
+    if esquece_mapa(f"provas/{pid}/{q['print']}"):
+        print('O corte e as tampas do print antigo saíram do mapa (numero-print.json): recalcule para este print.')
     print(f'{pid} q{n}: print refeito ({im.width}x{im.height}) em {dst}')
 
 

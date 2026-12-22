@@ -610,26 +610,26 @@
    "passos": [
     {
      "faz": "Calcule a capacidade térmica da pessoa",
-     "conta": "C = m × c → C = 80 × 3,5 → C = 280 kJ/°C",
-     "porque": "Capacidade térmica é a massa vezes o calor específico; o kg de cima cancela com o 'por kg' do calor específico.",
+     "conta": "C = m × c → C = 80 × 3,5 = 280 kJ/°C",
+     "porque": "Capacidade térmica C é o calor para o corpo inteiro subir 1 °C: massa m (80 kg) vezes o calor específico c, que é o calor para 1 kg subir 1 °C (3,5 kJ).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o calor da febre",
-     "conta": "Q = C × ΔT → Q = 280 × 2 → Q = 560 kJ",
-     "porque": "Para subir 2 °C, o corpo precisa de duas vezes a sua capacidade térmica.",
+     "conta": "Q = C × ΔT → Q = 280 × 2 = 560 kJ",
+     "porque": "O corpo só esquenta (calor sensível): Q é a capacidade C, 280 kJ para cada grau, vezes a variação ΔT, os 2 °C da febre.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a massa de água com o mesmo calor",
-     "conta": "m_água = Q/(c_água × ΔT) → m_água = 560/(4,2 × 2) → m_água ≈ 66,7 kg",
-     "porque": "O mesmo calor e a mesma variação de temperatura agora vão para a água, de calor específico cerca de 4,2 kJ/kg·°C.",
+     "faz": "Ache a massa de água com esse calor",
+     "conta": "Q = m água × c água × ΔT → m água = Q/(c água × ΔT) = 560/(4,2 × 2) ≈ 66,7 kg",
+     "porque": "A água recebe o mesmo calor Q e sobe os mesmos 2 °C (calor sensível outra vez). A prova não dá o calor específico da água: é preciso lembrar que é 1 cal/g·°C, ou cerca de 4,2 kJ/kg·°C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com os 80 kg",
-     "conta": "66,7 kg < 80 kg → massa menor → alternativa C",
-     "porque": "A água tem calor específico maior que o do corpo, então menos massa de água já absorve os mesmos 560 kJ.",
+     "faz": "Compare com a massa da pessoa",
+     "conta": "66,7 kg < 80 kg",
+     "porque": "Cada kg de água pede mais calor que cada kg do corpo, então menos massa basta. Capacidade de 280 kJ/°C e massa menor: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -640,7 +640,7 @@
     "B": "Quem marca B erra a conta C = m × c (80 × 3,5 = 280 kJ/°C) e ainda acha que a água precisaria de mais massa. É o contrário: a água tem calor específico maior (cerca de 4,2 kJ/kg °C), então bastam cerca de 66,7 kg.",
     "D": "Acerta os 280 kJ/°C, mas inverte a comparação: como c da água (cerca de 4,2) é maior que 3,5, bastam cerca de 66,7 kg de água, menos que 80 kg."
    },
-   "armadilha": "Achar que, por receber o mesmo calor, a água precisaria de mais massa: calor específico maior significa que menos massa já absorve o mesmo calor.",
+   "armadilha": "Pensar que calor específico maior pede mais massa e marcar a D. É o contrário: cada kg de água absorve mais calor, então bastam cerca de 66,7 kg.",
    "alerta": "A prova não informa o calor específico da água; a resolução usa o valor consolidado de 1 cal/g·°C (cerca de 4,2 kJ/kg·°C). Basta saber que ele é maior que 3,5 kJ/kg·°C para decidir a comparação.",
    "essencial": {
     "pede": "A capacidade térmica de uma pessoa de 80 kg e se a massa de água aquecida pelo mesmo calor seria maior ou menor.",
@@ -656,24 +656,32 @@
   ],
   "quadro": [
    {
-    "linha": "C = 80 × 3,5",
-    "nota": "capacidade térmica = massa × calor específico"
+    "linha": "C = m × c",
+    "nota": "calor por grau"
    },
    {
-    "linha": "C = 280 kJ/°C",
-    "nota": "multiplicar"
+    "linha": "C = 80 × 3,5 = 280 kJ/°C",
+    "nota": "capacidade do corpo"
+   },
+   {
+    "linha": "Q = C × ΔT",
+    "nota": "calor para a variação"
    },
    {
     "linha": "Q = 280 × 2 = 560 kJ",
-    "nota": "calor para subir 2 °C"
+    "nota": "calor gerado"
    },
    {
-    "linha": "m_água = 560/(4,2 × 2)",
-    "nota": "mesmo calor e mesmo ΔT na água"
+    "linha": "Q = m água × c água × ΔT",
+    "nota": "calor da água"
    },
    {
-    "linha": "m_água ≈ 66,7 kg < 80 kg",
-    "nota": "massa menor"
+    "linha": "m água = Q/(c água × ΔT) = 560/(4,2 × 2) ≈ 66,7 kg",
+    "nota": "massa de água"
+   },
+   {
+    "linha": "66,7 kg < 80 kg",
+    "nota": "água: massa menor"
    }
   ],
   "visual": null,
@@ -686,7 +694,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pde651607": {
   "n": "35",
