@@ -164,6 +164,10 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   entre 110 °C e 20 °C (23,5%); a letra não muda.
 - **Transcrição** P9312c3cf (Fatec 2020, F09.1): a alternativa E traz grudados o texto de apoio e o "37"; Pb806c4e7 (UECE
   2024, F09.1): a alternativa D traz grudada a nota "H é a distância...".
+- **Transcrição** (F09.3; prints certos): P3491c2fd (UFT 2023) frações das alternativas embaralhadas (A = R/2, B = R, C = 3R/2,
+  D = 2R) e prova mostra "QUESTÃO 24", registro 56 (conferir numeração); P63e205aa (Unesp 2022) alternativas A a D vazias e E
+  com letras soltas; P4ce2dde7 (Unesp 2026) faltam o v e os valores 8/11 m e 20/29 m; P5220faad (ENEM 2024) alternativas dentro
+  do texto, campo vazio e "ENEM2024..." repetido no fim.
 - **Transcrição** (F09.2): P3ee5e3b2 (FMABC) perdeu a fração x/y em "o valor da razão é"; Pdbc0a62d (UERR) tem os θ quebrados
   (e a figura da própria prova traz "30 ºC" no lugar de 30°); P5266e32b (PUCPR) tem V_L e V_M soltos. Os prints estão certos.
 - **Gabarito com ressalva** P2df8bfb5 (UEA SIS 2027, F09.1; oficial D): a prova não diz de que lado se olha o fundo da câmara
