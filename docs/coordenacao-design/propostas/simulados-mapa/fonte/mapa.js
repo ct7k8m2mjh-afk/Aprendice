@@ -9,6 +9,9 @@
   const LOGO = /*LOGO*/{}/*FIM*/;
   const RISCO = /*RISCO*/{}/*FIM*/;
   const M = window.MAPA;
+  /* versão clara e colorida: cada região do país leva um tom de uma cor de matéria do site */
+  const COR = document.documentElement.dataset.visual === 'cor';
+  const REG = {}; for (const [r, us] of Object.entries({ N: 'AC AM AP PA RO RR TO', NE: 'AL BA CE MA PB PE PI RN SE', CO: 'DF GO MS MT', SE: 'ES MG RJ SP', S: 'PR RS SC' })) for (const u of us.split(' ')) REG[u] = r;
   const icone = (n, tam = 20) => `<svg class="ic" viewBox="0 0 24 24" width="${tam}" height="${tam}" aria-hidden="true" focusable="false"><path d="${I[n] || ''}"/></svg>`;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -193,8 +196,8 @@
 
   const desenhaMapa = () => {
     const ufs = Object.keys(M.uf).sort((a, b) => (porUf[a] ? 1 : 0) - (porUf[b] ? 1 : 0)); // quem tem prova é desenhado por cima
-    gBase.innerHTML = ufs.map((u) => `<path class="ufb${porUf[u] ? ' tem' : ''}" data-uf="${u}" d="${M.uf[u].d}"/>`).join('');
-    gTopo.innerHTML = ufs.map((u) => `<path class="uf${porUf[u] ? ' tem' : ''}" data-uf="${u}" d="${M.uf[u].d}"/>`).join('');
+    gBase.innerHTML = ufs.map((u) => `<path class="ufb${porUf[u] ? ' tem' : ''}" data-uf="${u}" data-reg="${REG[u]}" d="${M.uf[u].d}"/>`).join('');
+    gTopo.innerHTML = ufs.map((u) => `<path class="uf${porUf[u] ? ' tem' : ''}" data-uf="${u}" data-reg="${REG[u]}" d="${M.uf[u].d}"/>`).join('');
     /* a grade de paralelos e meridianos, de 5 em 5 graus: dá profundidade quando o mapa anda */
     let g = '';
     for (let lon = -130; lon <= 20; lon += 5) { const [x] = proj([0, lon]); g += `M${x.toFixed(1)} -2600V${(M.h + 2600).toFixed(0)}`; }
@@ -269,7 +272,7 @@
     if (!st.uf) {
       /* no Brasil inteiro: um selo com a quantidade em cada estado que tem prova */
       h = Object.keys(porUf).sort((a, b) => M.uf[a].c[1] - M.uf[b].c[1]).map((u) => { const n = porUf[u].length, c = M.uf[u].c;
-        return `<button type="button" class="selo num" data-uf="${u}" data-k="uf:${u}" data-x="${c[0]}" data-y="${c[1]}" aria-label="${esc(M.uf[u].n)}, ${quantos(n)}">${n}</button>`; }).join('');
+        return `<button type="button" class="selo num" data-uf="${u}" data-reg="${REG[u]}" data-k="uf:${u}" data-x="${c[0]}" data-y="${c[1]}" aria-label="${esc(M.uf[u].n)}, ${quantos(n)}">${n}</button>`; }).join('');
       grupos = [];
     } else {
       grupos = agrupa(porUf[st.uf], alvo.s);
@@ -281,6 +284,7 @@
     }
     const assin = st.uf ? st.uf + ':' + grupos.map(chaveGrupo).join(',') : 'br';
     camada.classList.toggle('quieto', assin === ultima); ultima = assin;
+    if (st.uf) camada.dataset.reg = REG[st.uf]; else delete camada.dataset.reg;
     camada.innerHTML = h;
   };
 
@@ -309,7 +313,7 @@
       <p class="c-sub">${o.nome !== o.escola ? esc(o.nome) + '<br>' : ''}${esc(o.onde)}</p>
       ${o.anos.length === 1 ? `<p class="c-um num">${s.ano}</p>` : ''}${anos}${eds}
       <div class="c-pe${e && e.onde === 'mapa' && e.chave === s.chave ? ' com-nota' : ''}"><p class="c-info num"><b>${s.q} questões</b><span aria-hidden="true">·</span>${s.h}</p>
-      <button type="button" class="tecla lima c-ir" id="c-ir" data-k="c-ir" aria-label="${c ? 'Continuar' : 'Começar'} ${esc(nomeFalado)}">${c ? 'Continuar' : 'Começar'}</button>
+      <button type="button" class="tecla lima c-ir" id="c-ir" data-k="c-ir" aria-label="${c ? 'Continuar' : 'Começar'} ${esc(nomeFalado)}">${c ? 'Continuar' : 'Começar'}${COR ? `<span class="seta" aria-hidden="true">${icone('seta', 18)}</span>` : ''}</button>
       ${e && e.onde === 'mapa' && e.chave === s.chave ? nota(e.texto) : ''}</div>
     </div>`;
   };
@@ -351,6 +355,7 @@
 
   /* ---------- bloco 2: simulado por conteúdo; bloco 3: seus simulados (iguais aos da proposta em blocos) ---------- */
   const desenhaB2 = () => { const b2 = $('#b2');
+    if (st.materia) { b2.dataset.mat = st.materia; b2.style.setProperty('--mk', `var(--m-${st.materia})`); } else { delete b2.dataset.mat; b2.style.removeProperty('--mk'); }
     for (const b of $$('[data-m]', b2)) { const on = b.dataset.m === st.materia; b.setAttribute('aria-checked', String(on)); b.tabIndex = on || (!st.materia && b === $('[data-m]', b2)) ? 0 : -1; }
     for (const b of $$('[data-n]', b2)) { const on = +b.dataset.n === st.qtd; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; }
     const n = $('#b2-nota'), e = st.escolhida, texto = e && e.onde === 'b2' ? e.texto : st.faltaMateria ? 'Escolha a matéria primeiro.' : '';
@@ -437,6 +442,7 @@
       if (!uf || !porUf[uf] || uf === st.uf || st.prova === 'ENEM') { rotulo.hidden = true; return; }
       for (const p of $$(`[data-uf="${uf}"]`, svg)) p.classList.add('sobe');
       const selo = $(`.selo[data-uf="${uf}"]`, camada); if (selo) selo.classList.add('sobe');
+      $('#rotulo-uf').dataset.reg = REG[uf];
       let [x, y] = tela(M.uf[uf].c);
       rotulo.innerHTML = `<b>${esc(M.uf[uf].n)}</b><span class="num">${quantos(porUf[uf].length)}</span>`; rotulo.hidden = false;
       const l = rotulo.offsetWidth, a = rotulo.offsetHeight, liv = livre(!st.uf);
@@ -520,6 +526,7 @@
 
   const inicia = () => {
     casca();
+    if (COR) for (const el of $$('.no-escuro')) el.classList.remove('no-escuro');
     $('#q-ic').innerHTML = icone('busca', 20); $('#q-x').innerHTML = icone('fechar', 18);
     $('#mats').innerHTML = MATS.map(([id, n]) => `<button type="button" role="radio" data-m="${id}" aria-checked="false" style="--m:var(--m-${id});--s:var(--s-${id})"><i aria-hidden="true"></i>${icone('check', 16)}${n}</button>`).join('');
     const r = palco.getBoundingClientRect(); W = r.width; H = r.height; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);

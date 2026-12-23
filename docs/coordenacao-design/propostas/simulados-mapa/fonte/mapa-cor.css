@@ -1,0 +1,99 @@
+/* Aba Simulados no mapa, versão clara e colorida (pedido do Aaron, 23/12/2026: "tá tudo muito escuro... dê uma melhor colorida... padronize mais as cores do site").
+   Entra por cima do mapa.css quando a página tem data-visual="cor". Nada de preto em área grande: o palco é claro, cada região do país
+   leva um tom de uma cor de matéria do site (as mesmas dos botões de "Simulado por conteúdo") e a lima continua marcando o que foi escolhido.
+   Botões: só o comportamento visto no 21st.dev, refeito com as medidas do site (nada copiado):
+   "Expanding Arrow Button" (https://21st.dev/@starc007/components/expanding-arrow-button), a seta que anda no botão de começar;
+   "Pop Button" (https://21st.dev/@tom_ui/components/pop-button), o botão claro com borda de baixo que afunda ao apertar;
+   "Selector Chips" (https://21st.dev/@preetsuthar17/components/selector-chips), a escolha que muda de cor e ganha contorno. */
+[data-reg='N'] { --r: var(--m-bio); }
+[data-reg='NE'] { --r: var(--m-fis); }
+[data-reg='CO'] { --r: var(--m-fs); }
+[data-reg='SE'] { --r: var(--m-mat); }
+[data-reg='S'] { --r: var(--m-por); }
+
+html[data-visual='cor'] .palco { color: var(--tinta); box-shadow: var(--sombra-cartao);
+  background: repeating-linear-gradient(118deg, rgb(15 110 122 / .022) 0 1px, transparent 1px 8px), radial-gradient(120% 130% at 12% 0%, #F2FBF8 0%, #E0F4F2 50%, #D2EDEE 100%); }
+html[data-visual='cor'] .palco::after { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m-geo) 20%, var(--folha)); }
+html[data-visual='cor'] .palco::before { background: radial-gradient(64% 70% at 40% 54%, rgb(15 110 122 / 0) 50%, rgb(15 110 122 / .09) 82%, rgb(15 110 122 / .2) 100%); }
+
+/* o mapa: cada região num tom de uma cor do site; estado sem prova fica quase sem cor */
+html[data-visual='cor'] #g-grade path { stroke: rgb(15 110 122 / .11); }
+html[data-visual='cor'] #g-fina path { stroke: rgb(23 24 28 / .07); }
+html[data-visual='cor'] .ufb { fill: color-mix(in oklab, var(--r) 20%, #C3D5D3); stroke: color-mix(in oklab, var(--r) 20%, #C3D5D3); }
+html[data-visual='cor'] .ufb.tem { fill: color-mix(in oklab, var(--r) 72%, var(--folha)); stroke: color-mix(in oklab, var(--r) 72%, var(--folha)); }
+html[data-visual='cor'] .uf { fill: color-mix(in oklab, var(--r) 10%, #ECE5D5); stroke: var(--folha); stroke-width: 1.2; }
+html[data-visual='cor'] .uf.tem { fill: color-mix(in oklab, var(--r) 38%, var(--folha)); }
+html[data-visual='cor'] .uf.tem.sobe { fill: color-mix(in oklab, var(--r) 62%, var(--folha)); }
+html[data-visual='cor'] .ufb.tem.sobe { fill: color-mix(in oklab, var(--r) 78%, #000); stroke: color-mix(in oklab, var(--r) 78%, #000); }
+html[data-visual='cor'] .palco[data-nivel='uf'] .uf:not(.sel) { fill: color-mix(in oklab, var(--r) 7%, #EFE9DC); }
+html[data-visual='cor'] .palco[data-nivel='uf'] .uf.tem:not(.sel) { fill: color-mix(in oklab, var(--r) 22%, var(--folha)); }
+html[data-visual='cor'] .palco[data-nivel='uf'] .ufb:not(.sel) { fill: color-mix(in oklab, var(--r) 16%, #C3D5D3); stroke: color-mix(in oklab, var(--r) 16%, #C3D5D3); }
+html[data-visual='cor'] .palco[data-nivel='uf'] .uf.tem.sobe:not(.sel) { fill: color-mix(in oklab, var(--r) 62%, var(--folha)); }
+html[data-visual='cor'] .palco[data-nivel='uf'] .ufb.tem.sobe:not(.sel) { fill: color-mix(in oklab, var(--r) 78%, #000); stroke: color-mix(in oklab, var(--r) 78%, #000); }
+html[data-visual='cor'] .palco[data-nivel='uf'] .uf.sel { fill: color-mix(in oklab, var(--r) 30%, var(--folha)); }
+/* área grande: a lima entra num tom suave, não a cor pura */
+html[data-visual='cor'] .palco.enem .uf { fill: color-mix(in oklab, var(--lima-c) 66%, var(--folha)); }
+html[data-visual='cor'] .palco.enem .ufb { fill: #8FA60A; stroke: #8FA60A; }
+
+/* título, trilha e dica: placas claras */
+html[data-visual='cor'] .palco-topo { background: rgb(252 250 245 / .95); box-shadow: 0 0 0 1px var(--linha), var(--sombra-cartao); }
+html[data-visual='cor'] .trilha li { color: var(--tinta); }
+html[data-visual='cor'] .trilha li + li::before { border-color: rgb(23 24 28 / .42); }
+html[data-visual='cor'] .trilha li button { color: #3B3D45; text-decoration-color: rgb(23 24 28 / .36); }
+html[data-visual='cor'] .t-volta { border-color: var(--campo-borda); background: var(--folha); color: var(--tinta); }
+html[data-visual='cor'] .dica { background: rgb(252 250 245 / .95); box-shadow: 0 0 0 1px var(--linha), var(--sombra-cartao); color: #3B3D45; }
+@media (hover: hover) {
+  html[data-visual='cor'] .trilha li button:hover { color: var(--tinta); text-decoration-color: var(--lima-txt); text-decoration-thickness: 2px; }
+  html[data-visual='cor'] .t-volta:hover { border-color: #6F820A; background: var(--lima); color: var(--tinta); }
+}
+
+/* selos: a cor da região, com o número branco; ao passar o mouse, o estado escurece e o selo fica claro */
+html[data-visual='cor'] .selo { background: color-mix(in oklab, var(--r) 92%, #000); color: #fff; box-shadow: 0 0 0 2px var(--folha), 0 4px 8px -2px rgb(var(--som) / .45); }
+html[data-visual='cor'] .selo.sobe { background: var(--folha); color: var(--tinta); box-shadow: 0 0 0 2px var(--tinta), 0 4px 8px -2px rgb(var(--som) / .45); }
+html[data-visual='cor'] .selo:focus-visible { outline-color: var(--tinta); }
+html[data-visual='cor'] .rotulo-uf { box-shadow: 0 0 0 1px var(--linha), var(--sombra-alta); }
+html[data-visual='cor'] .rotulo-uf::before { content: ''; align-self: center; width: 10px; height: 10px; margin-right: -1px; border-radius: 50%; background: var(--r, var(--lima-txt)); }
+
+/* pontos das cidades: etiqueta clara com contorno da cor da região */
+html[data-visual='cor'] .p-cx { background: var(--folha); color: var(--tinta); box-shadow: 0 0 0 2px color-mix(in oklab, var(--r) 70%, var(--folha)), 0 6px 12px -4px rgb(var(--som) / .45); }
+html[data-visual='cor'] .p-cx em { background: color-mix(in oklab, var(--r) 92%, #000); color: #fff; }
+html[data-visual='cor'] .ponto { background: color-mix(in oklab, var(--r) 92%, #000); box-shadow: 0 0 0 3px var(--folha), 0 2px 5px rgb(var(--som) / .45); }
+html[data-visual='cor'] .ponto.sua { box-shadow: 0 0 0 3px var(--folha), 0 0 0 6px var(--lima); }
+html[data-visual='cor'] .ponto.sel { background: var(--lima-c); box-shadow: 0 0 0 3px var(--tinta), 0 0 0 9px rgb(182 211 18 / .5); }
+html[data-visual='cor'] .pino.sua .p-cx { box-shadow: 0 0 0 2px color-mix(in oklab, var(--r) 70%, var(--folha)), 0 0 0 5px var(--lima), 0 6px 12px -4px rgb(var(--som) / .45); }
+html[data-visual='cor'] .pino.sel .p-cx { background: var(--lima-c); color: var(--tinta); box-shadow: 0 0 0 2px var(--tinta), 0 0 0 5px rgb(182 211 18 / .55), 0 8px 14px -4px rgb(var(--som) / .5); }
+html[data-visual='cor'] .pino.sel .p-cx em { background: var(--tinta); color: var(--folha); }
+html[data-visual='cor'] .pino:focus-visible .p-cx { box-shadow: 0 0 0 2px var(--folha), 0 0 0 6px var(--lima); }
+@media (hover: hover) {
+  html[data-visual='cor'] .pino:not(.sel):hover .p-cx { background: color-mix(in oklab, var(--r) 92%, #000); color: #fff; }
+  html[data-visual='cor'] .pino:not(.sel):hover .p-cx em { background: #fff; color: color-mix(in oklab, var(--r) 92%, #000); }
+  html[data-visual='cor'] .pino.sel:hover .p-cx { background: var(--lima-c); color: var(--tinta); }
+}
+
+/* cartão: os botões de escolha são teclas claras, com a borda de baixo que afunda ao apertar */
+html[data-visual='cor'] .cartao { box-shadow: 0 0 0 1px var(--linha), var(--sombra-alta); }
+html[data-visual='cor'] :is(.chip, .sig, .atalho, .t-volta) { box-shadow: 0 2px 0 var(--borda2); transition: transform .12s ease, box-shadow .12s ease, background-color .15s, border-color .15s; }
+html[data-visual='cor'] :is(.chip, .sig, .atalho, .t-volta):active { transform: translateY(2px); box-shadow: 0 0 0 var(--borda2); }
+html[data-visual='cor'] .chip[aria-checked='true'] { border-color: #6F820A; background: linear-gradient(180deg, #C6E22A, #B6D312); box-shadow: inset 0 0 0 1.5px var(--tinta), 0 2px 0 #6F820A; }
+html[data-visual='cor'] .chip[aria-checked='true']:active { box-shadow: inset 0 0 0 1.5px var(--tinta); }
+html[data-visual='cor'] .sig.sua { box-shadow: inset 0 0 0 1.5px #6F820A, 0 2px 0 #6F820A; }
+html[data-visual='cor'] .atalho .ic { box-sizing: content-box; flex: none; padding: 7px; border-radius: 50%; background: var(--lima-suave); color: var(--tinta); transition: transform .2s ease, background-color .2s; }
+/* começar: a seta mora numa casinha à direita e anda quando o mouse chega */
+html[data-visual='cor'] .c-ir { position: relative; padding: 0 52px; }
+html[data-visual='cor'] .c-ir .seta { position: absolute; right: 9px; top: 50%; width: 34px; height: 34px; margin-top: -17px; display: grid; place-items: center; border-radius: 10px; background: rgb(23 24 28 / .11); transition: transform .2s ease, background-color .2s, color .2s; }
+html[data-visual='cor'] .c-ir .seta .ic { stroke-width: 2.4; }
+@media (hover: hover) {
+  html[data-visual='cor'] .atalho:hover .ic { background: var(--lima); transform: translateX(3px); }
+  html[data-visual='cor'] .c-ir:hover .seta { background: var(--folha); transform: translateX(3px); }
+}
+
+/* blocos de baixo: sem preto. "Seus simulados" vira um cartão claro; o botão do simulado por conteúdo é uma tecla clara que assume a cor da matéria escolhida */
+html[data-visual='cor'] .b3 { border-color: var(--linha); background: var(--folha); color: var(--tinta); }
+html[data-visual='cor'] .hist li { border-top-color: var(--linha); }
+html[data-visual='cor'] .h-txt span, html[data-visual='cor'] .h-vazio { color: var(--lapis); }
+html[data-visual='cor'] .hist .liso { background: color-mix(in srgb, var(--tinta) 7%, transparent); color: var(--tinta); box-shadow: none; }
+html[data-visual='cor'] #b2-ir { --k: #FDFBF7; --k2: #F2EDE1; --k-tx: var(--tinta); --k-b: #B9B3A4; --k-luz: #fff; border: 1px solid #C9C3B4; }
+html[data-visual='cor'] #b2[data-mat] #b2-ir { --k: color-mix(in oklab, var(--mk) 94%, #000); --k2: color-mix(in oklab, var(--mk) 84%, #000); --k-tx: #fff; --k-b: color-mix(in oklab, var(--mk) 58%, #000); --k-luz: rgb(255 255 255 / .3); border-color: transparent; }
+@media (hover: hover) { html[data-visual='cor'] .hist .liso:hover { filter: none; background: color-mix(in srgb, var(--tinta) 12%, transparent); } }
+
+@media (prefers-reduced-motion: reduce) { html[data-visual='cor'] :is(.c-ir .seta, .atalho .ic) { transition: none; transform: none !important; } }
