@@ -4,6 +4,45 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), nas primeiras propostas da página (a mais nova em cima),
 com antes e depois, claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
+## Rodada 19: novos ajustes (23/12/2026, 01:08)
+Sete pedidos do Aaron sobre a rodada 18, com três prints (o cartão Sua preparação vazio, a emenda do preto com o
+verde de perto e a cápsula "Plano de hoje"). Feitos só na opção 2, tema claro, 1440 e 1280, por cima da rodada 18
+(`fonte-rodada-19/`: `r19.css` + `r19.js` + `r19.py`, que também troca os títulos do plano no texto da página).
+
+1. **Emenda do cartão da prova** ("esta feio a forma como a parte preta conecta coma parte verde"): antes só o verde
+   tinha o recorte (um quarto de círculo) e um tracejado escuro na borda, que parecia serrilha. Agora o preto e o
+   verde formam um bilhete: meia-lua de 14 px no alto e embaixo, cortada das duas partes, e furinhos de 3 px a cada
+   15 px no picote (em número inteiro na altura, para nenhum vazar da meia-lua); o verde ganhou o mesmo filete de luz e de sombra do preto. O fundo do preto passou para uma
+   camada de trás (`.in2-ing-a::before`) para o recorte não cortar a lista da busca.
+2. **Textos do cartão da prova** ("pedir melhores sugestões de texto"; "sugestões de escrita para a parte verde"):
+   título em três opções (`?prova19=1|2|3`, `mudaProva19`): "Onde você quer passar?" (padrão), "Qual é a sua prova?",
+   "Estude o que cai na sua prova"; frase verde em três opções (`?verde19=1|2|3`, `mudaVerde19`): "A prova manda no
+   seu estudo." (padrão), "Primeiro, o que mais cai na sua prova.", "Tudo aqui se ajusta à sua prova.". Cada frase quebra só entre grupos
+   de palavras (`.nq19`), sem artigo pendurado.
+3. **Títulos do plano**: "Monte seu plano de estudos" na escolha e "Plano de estudos" na cápsula; "Plano de estudos
+   completo." no fim.
+4. **Cápsula do plano** ("Ajustar tamanho do monte seu plano, esta comendo espaço"): o objeto 3D tinha 56 px com
+   margem negativa e saía da cápsula de 56 px; agora 44 px (42 no 1280), dentro dela, com 16 px de folga à esquerda,
+   e 20 px até os cartões (eram 12). O plano inteiro continua com 350 px. Leitura minha do pedido, pelo print.
+5. **Meta livre** ("opção de incluir o número que quiser"): campo "Outro (até 999)" e botão "Definir" embaixo das quatro
+   teclas, no lugar da frase "Dá para mudar quando quiser."; só algarismos, de 1 a 999 (limite meu), Enter grava;
+   em "Mudar", a meta digitada volta no campo e o "Cancelar" fica no canto de cima; a pergunta encurtou para
+   "Quantas questões por semana?" e a caixa continua da altura dos Flashcards.
+6. **Tecla verde** ("quero que fique verde a box do numero"): a tecla inteira fica lima clara com o número escuro ao
+   passar o mouse ou o dedo (antes só o número mudava de cor); a tecla já escolhida é lima cheia com um aro escuro,
+   para as duas não se confundirem.
+7. **Sua preparação sem prova** ("esta muito vazio, melhore"): "Por onde começar" e a lista de matérias aparecem no
+   fundo; o título fica nítido e a lista embaçada e travada (`inert`, fora do leitor de tela, números escondidos), com o botão escuro "Escolher a
+   prova" (com cadeado) no meio; ao escolher a prova a lista destrava. O cartão passou a ter a mesma altura com e
+   sem prova.
+
+Conferido: `t19.cjs` (393 verificações em 1440, 1280, no toque e no artefato, incluindo axe) e `reg16.cjs` (156),
+todas passando; prints vistos nas duas larguras; revisão independente: nenhum defeito grave; 3 médios e 6 leves, corrigidos (furinho do picote vazando 2 px da meia-lua, tecla sob o mouse igual à escolhida, frase verde com artigo pendurado no 1280, limite do campo sem aparecer, borda do campo com pouco contraste, título Por onde começar escondido do leitor de tela, botão da Preparação fora do meio, folgas da Meta); ficou como está: textos de 14,5 px do molde comum da página de aprovação. Não conferido: Safari do iPad de
+verdade, Lighthouse (é protótipo no artefato, não é o site) e tema escuro (fora por ordem do Aaron).
+
+Para o Josué decidir: os textos novos; o plano sem "de hoje"; a meta livre e o limite de 999; a lista travada na
+Preparação; e o que já estava aberto nas rodadas 17 e 18.
+
 ## Rodada 18: ajustes finos (22/12/2026, 20:15)
 O Aaron fechou a base ("Vamos manter então essa base que a gente já tem construída... a ideia final de como vai ser a
 tela de início vai ser assim. Agora a gente tem que só fazer ajustes finos") e pediu oito ajustes. Feitos só na opção
