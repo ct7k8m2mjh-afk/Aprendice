@@ -52,6 +52,8 @@ export interface CorCartao {
   res: Record<Veredito, { f: string; g: string; ic: string; icg: string }>;
   /** só no cartão suave (aprovado em 21/12/2026): a cor do nome da matéria apagado no alto do cartão */
   nome?: string;
+  /** só no cartão suave: a cor dos tracinhos da pista (tracoDe) */
+  traco?: string;
 }
 
 /** A cor base, escurecida (cartão claro) ou clareada (cartão escuro) no menor passo que chega ao alvo contra o fundo. */
@@ -289,6 +291,22 @@ function nomeDe(fundo: string, principal: string, H: number, texto: string, clar
   }
   return fundo;
 }
+/** A opacidade dos tracinhos da pista sobre o cartão (dono, 22/12/2026: "Deixe uma opacidade mais baixa"; entre 70%, 55% e
+ *  40%, escolheu 40% em 23/12/2026). */
+export const OPACIDADE_TRACO = 0.4;
+/** Os tracinhos da pista (dono, 22/12/2026: "deixe os traços com uma cor diferente das letras, faça ele da cor do flash
+ *  card em um tom pouco mais escuro apenas para destacar"): a cor do cartão, mais escura até 3:1, com OPACIDADE_TRACO por
+ *  cima do cartão (já misturada, para os cacos da lâmpada chegarem na mesma cor). No tema escuro o cartão já é fundo, e
+ *  mais escuro sumiria: o mesmo passo, para o lado claro. */
+function tracoDe(fundo: string, principal: string, H: number, claro: boolean): string {
+  const [L, C] = lch(fundo), Cp = lch(principal)[1];
+  const croma = Math.max(C, Math.min(Cp, claro ? 0.17 : 0.13));
+  for (let d = 0.04; d < 0.6; d += 0.005) {
+    const c = oklch(claro ? L - d : L + d, croma, H);
+    if (contraste(c, fundo) >= ALVO_GRANDE) return mistura(c, OPACIDADE_TRACO, fundo);
+  }
+  return mistura(claro ? TINTA : CREME, OPACIDADE_TRACO, fundo);
+}
 function montaSuave(k: string, principal: string, fundoEscuro: string, fundo: string, claro: boolean, H: number): CorCartao {
   const texto = letraSobre(fundo);
   const escuro = texto === CREME;
@@ -314,7 +332,7 @@ function montaSuave(k: string, principal: string, fundoEscuro: string, fundo: st
     for (let n = 0; n < 40 && contraste(CREME, mistura(CREME, VEU_TECLA, acao)) < ALVO_TEXTO; n++) acao = mistura('#000000', 0.02, acao);
     out = { fundo, texto, fraco: apagada(texto, fundo, FRACO_SUAVE), escuro, faixa, faixaTx: TINTA, faixaFraco: apagada(TINTA, faixa),
       campo, campoPh: apagada(TINTA, campo), acao, acaoTx: CREME, letra: letraDe(principal, texto, fundo), res,
-      nome: nomeDe(fundo, principal, H, texto, true) };
+      nome: nomeDe(fundo, principal, H, texto, true), traco: tracoDe(fundo, principal, H, true) };
   } else {
     // faixa de baixo: um tom mais fundo da matéria (rumo ao fundo suave escuro dela), com letra creme (≥ 5:1); quando o
     // cartão já é tão fundo quanto ele (tom claro), um tom um pouco mais claro (rumo à principal): mais escuro só
@@ -327,7 +345,7 @@ function montaSuave(k: string, principal: string, fundoEscuro: string, fundo: st
     const campo = mistura(faixa, 0.55, mistura(fundoEscuro, 0.7, TINTA));
     out = { fundo, texto, fraco: apagada(texto, fundo, FRACO_SUAVE), escuro, faixa, faixaTx: CREME, faixaFraco: apagada(CREME, faixa),
       campo, campoPh: apagada(CREME, campo), acao: CREME, acaoTx: fundoEscuro, letra: letraDe(principal, texto, fundo), res,
-      nome: nomeDe(fundo, principal, H, texto, false) };
+      nome: nomeDe(fundo, principal, H, texto, false), traco: tracoDe(fundo, principal, H, false) };
   }
   cacheSuave.set(k, out);
   return out;
@@ -344,13 +362,4 @@ export function botaoNaFolha(principal: string): { c: { bg: string; tx: string }
   let bgE = tomContra(principal, FOLHA_ESCURA, true, ALVO_GRANDE);
   for (let n = 0; n < 40 && Math.max(contraste(CREME, bgE), contraste(TINTA, bgE)) < ALVO_TEXTO; n++) bgE = mistura('#FFFFFF', 0.06, bgE);
   return { c: { bg: bgC, tx: CREME }, e: { bg: bgE, tx: letraSobre(bgE) } };
-}
-/** "Pedir pista" (proposta caixa=1): a primeira letra e o tamanho da resposta, sem entregar a palavra. */
-export function pistaDe(verso: string): string {
-  const v = verso.trim();
-  const palavras = v.split(/\s+/).filter(Boolean);
-  const primeira = (v.match(/\p{L}|\p{N}/u)?.[0] || v.charAt(0)).toUpperCase();
-  if (palavras.length > 1) return `Começa com ${primeira} · ${palavras.length} palavras`;
-  const n = [...v].filter((ch) => /\p{L}/u.test(ch)).length;
-  return `Começa com ${primeira} · ${n} letras`;
 }
