@@ -22,6 +22,12 @@ const CX = 32, CY = 48;
 const CORES_VIDRO = ['#FFE07A', '#FFEBA6', '#FFD655', '#FFF3CB'];
 const TINTA_LAMP = '#3C270B';
 
+/** Mede com o cartão reto: na chegada ele ainda está girando, e o giro entraria nas medidas (a animação segue do mesmo ponto). */
+export function semGiro<T>(art: HTMLElement, mede: () => T): T {
+  art.style.setProperty('transform', 'none', 'important');
+  try { return mede(); } finally { art.style.removeProperty('transform'); }
+}
+
 const preso = (v: number) => Math.min(1, Math.max(0, v));
 const entre = (t: number, a: number, b: number) => preso((t - a) / (b - a));
 const sai = (v: number) => 1 - (1 - v) ** 3;
@@ -137,6 +143,7 @@ export function PistaForca({ verso, semente, origem, anima }: { verso: string; s
   const raiz = useRef<HTMLDivElement>(null), cena = useRef<SVGSVGElement>(null), tocou = useRef(false);
   const [m, setM] = useState<{ tr: Tracos; pe: number; zona: number; fk: number }>(() => ({ tr: tracosDaPista(verso, 480, 1), pe: 0, zona: 0, fk: 1 }));
   const halo = useId();
+  const parar = useRef<(() => void) | null>(null);
 
   // o lugar dos traços e quanto a pergunta sobe, pela altura que sobra entre o nome da matéria e a caixa de resposta
   useLayoutEffect(() => {
@@ -150,6 +157,8 @@ export function PistaForca({ verso, semente, origem, anima }: { verso: string; s
       const teto = nome.offsetTop + nome.offsetHeight, chao = caixa.offsetTop, alto = perg.offsetTop + pt, alt = perg.offsetHeight - pt - pb;
       const chave = [fk, teto, chao, alto, alt, perg.clientWidth].join();
       if (chave === antes) return;
+      // o cartão mudou de tamanho no meio da cena (tela cheia, menu, janela): os cacos iriam para o lugar antigo
+      if (antes) { parar.current?.(); parar.current = null; }
       antes = chave;
       const tr = tracosDaPista(verso, perg.clientWidth - pl - pr, fk);
       const bloco = ESP * fk + (tr.linhas.length - 1) * PASSO * fk, livre = chao - teto - alt;
@@ -166,13 +175,14 @@ export function PistaForca({ verso, semente, origem, anima }: { verso: string; s
   }, [verso]);
 
   // a cena toca uma vez, depois que os traços têm lugar
-  const parar = useRef<(() => void) | null>(null);
   useLayoutEffect(() => {
     const r = raiz.current, svg = cena.current, art = r?.closest<HTMLElement>('.fcard');
     if (tocou.current || !anima || !origem || !m.zona || !r || !svg || !art || typeof requestAnimationFrame !== 'function') return;
     tocou.current = true;
-    const base = art.getBoundingClientRect();
-    const alvos = [...r.querySelectorAll<HTMLElement>('i')].map((el) => { const b = el.getBoundingClientRect(); return { x: b.left - base.left + b.width / 2, y: b.top - base.top + b.height / 2, w: b.width, h: b.height, el }; });
+    const alvos = semGiro(art, () => {
+      const base = art.getBoundingClientRect();
+      return [...r.querySelectorAll<HTMLElement>('i')].map((el) => { const b = el.getBoundingClientRect(); return { x: b.left - base.left + b.width / 2, y: b.top - base.top + b.height / 2, w: b.width, h: b.height, el }; });
+    });
     if (!alvos.length || typeof SVGPathElement === 'undefined' || typeof SVGPathElement.prototype.getPointAtLength !== 'function') return;
     const caixa = art.querySelector<HTMLElement>('.fcard-caixa')!, x0 = Math.min(...alvos.map((a) => a.x - a.w / 2)), x1 = Math.max(...alvos.map((a) => a.x + a.w / 2));
     const alt = Math.min(92 * m.fk, Math.max(64 * m.fk, m.zona - 9 * m.fk));

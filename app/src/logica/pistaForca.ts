@@ -26,12 +26,18 @@ export function palavrasDaPista(verso: string): PalavraPista[] {
 
 const soma = (p: PalavraPista) => p.reduce((a, x) => a + x.letras, 0);
 
-/** A pista em palavras, para o leitor de tela: "Pista: 3 palavras, com 10, 2 e 5 letras." */
+const ORDEM = ['primeira', 'segunda', 'terceira', 'quarta', 'quinta'];
+const lista = (xs: (string | number)[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}`);
+
+/** A pista em palavras, para o leitor de tela: "Pista: 3 palavras, com 10, 2 e 5 letras."; com hífen, também as partes, que
+ *  os tracinhos mostram: "Pista: a palavra tem 13 letras, com hífen: 7 e 6." */
 export function pistaFalada(verso: string): string {
-  const ns = palavrasDaPista(verso).map(soma);
+  const ps = palavrasDaPista(verso), ns = ps.map(soma);
   const letras = (n: number) => `${n} ${n === 1 ? 'letra' : 'letras'}`;
-  if (ns.length <= 1) return `Pista: a palavra tem ${letras(ns[0] || 0)}.`;
-  return `Pista: ${ns.length} palavras, com ${ns.slice(0, -1).join(', ')} e ${letras(ns[ns.length - 1])}.`;
+  const partes = (p: PalavraPista) => `com hífen: ${lista(p.map((x) => x.letras))}`;
+  if (ns.length <= 1) return `Pista: a palavra tem ${letras(ns[0] || 0)}${ps[0]?.length > 1 ? ', ' + partes(ps[0]) : ''}.`;
+  const comHifen = ps.flatMap((p, i) => (p.length > 1 ? [`; a ${ORDEM[i] ?? i + 1 + 'ª'} ${partes(p)}`] : []));
+  return `Pista: ${ns.length} palavras, com ${ns.slice(0, -1).join(', ')} e ${letras(ns[ns.length - 1])}${comHifen.join('')}.`;
 }
 
 /** Medidas dos traços, em px: largura do traço, espaço entre letras, entre palavras e o lugar do hífen. */

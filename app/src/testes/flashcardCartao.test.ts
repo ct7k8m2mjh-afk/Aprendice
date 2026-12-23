@@ -200,7 +200,11 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
     expect(el.querySelector('.fcard-forca')?.textContent).toBe('');
     expect(el.querySelector('.fcard')!.className).toMatch(/\bfcard-com-pista\b/);
     // o botão diz que a pista foi usada; quem usa leitor de tela ouve a conta das letras; o foco volta ao campo
-    expect(botao('Pista usada').disabled).toBe(true);
+    const usada = botao('Pista usada');
+    expect(usada.getAttribute('aria-disabled')).toBe('true');
+    // clicar de novo (duplo clique) não tira o foco do campo nem refaz a pista
+    act(() => { usada.focus(); usada.click(); });
+    expect(el.querySelectorAll('.fcard-forca i').length).toBe(8);
     expect(el.querySelector('.fcard-caixa [role="status"]')?.textContent).toBe('Pista: a palavra tem 8 letras.');
     expect(document.activeElement).toBe(el.querySelector('.fcard-linha'));
     // movimento reduzido: sem a cena da lâmpada, os traços já prontos

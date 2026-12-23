@@ -277,11 +277,11 @@
 .fcard-cx-pista, .fcard-cx-gab { display: inline-flex; align-items: center; gap: calc(5px * var(--fk)); padding: 0; border: 0; background: none; cursor: pointer;
   font: 500 calc(12.5px * var(--fk))/1 var(--fonte); color: var(--tinta); border-radius: 6px; }
 .fcard-cx-pista .ic { color: var(--lapis); width: calc(13px * var(--fk)); height: calc(13px * var(--fk)); }
-.fcard-cx-pista:disabled { cursor: default; color: var(--lapis); }
+.fcard-cx-pista[aria-disabled='true'] { cursor: default; color: var(--lapis); }
 /* a lâmpada saiu do botão (a pista foi usada): fica só a marca dela, apagada, e o texto não anda */
-.fcard-cx-pista:disabled .ic { opacity: .38; }
+.fcard-cx-pista[aria-disabled='true'] .ic { opacity: .38; }
 .fcard-cx-gab { margin-left: auto; color: var(--lapis); }
-@media (hover: hover) and (pointer: fine) { .fcard-cx-gab:hover, .fcard-cx-pista:not(:disabled):hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; } }
+@media (hover: hover) and (pointer: fine) { .fcard-cx-gab:hover, .fcard-cx-pista:not([aria-disabled='true']):hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; } }
 .fcard-cx-enviar:focus-visible, .fcard-cx-pista:focus-visible, .fcard-cx-gab:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
 /* "Revise este conteúdo": pequeno, mas chama um pouco a atenção (sublinhado grosso na cor do resultado) */
 .fcard-revise { display: inline-flex; align-items: center; gap: calc(7px * var(--fk)); font: 600 calc(15px * var(--fk))/1.2 var(--fonte); color: var(--fc-tx);

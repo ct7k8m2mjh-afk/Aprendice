@@ -22,8 +22,9 @@ fi
 python3 -c "import PIL, numpy, scipy" 2>/dev/null || python3 -m pip install -q --break-system-packages pillow numpy scipy >"$LOGS/pip.log" 2>&1
 
 # 1. Conversão do conteúdo: só quando mudou o que o converte.py lê.
-#    Fontes: app-atual/, app/conteudo-fonte/, app/scripts/ e docs/ (tudo que não é .md: provas, ícones, capas, revisão, imagens).
-FONTES='^(app-atual/|app/conteudo-fonte/|app/scripts/|docs/)'
+#    Fontes: app-atual/, app/conteudo-fonte/, app/scripts/ e as pastas de docs/ que os scripts leem (nada de .md): capas, ícones,
+#    imagens, provas e revisão. O resto de docs/ (propostas de design, registros) não muda o conteúdo do site.
+FONTES='^(app-atual/|app/conteudo-fonte/|app/scripts/|docs/(capas|icones|imagens|provas|revisao)/)'
 MARCA="$APP/public/conteudo/.convertido"
 AGORA="$(git rev-parse HEAD)"
 precisa=1

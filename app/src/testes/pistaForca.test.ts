@@ -15,6 +15,9 @@ describe('pista em tracinhos, como no jogo da forca (pedido do dono, 22/12/2026)
     expect(pistaFalada('Hemólise')).toBe('Pista: a palavra tem 8 letras.');
     expect(pistaFalada('Frequência de corte')).toBe('Pista: 3 palavras, com 10, 2 e 5 letras.');
     expect(pistaFalada('Vitamina D')).toBe('Pista: 2 palavras, com 8 e 1 letra.');
+    // com hífen, as partes que os tracinhos mostram também são ditas
+    expect(pistaFalada('Solução-tampão')).toBe('Pista: a palavra tem 13 letras, com hífen: 7 e 6.');
+    expect(pistaFalada('Meio técnico-científico-informacional')).toBe('Pista: 2 palavras, com 4 e 30 letras; a segunda com hífen: 7, 10 e 13.');
   });
   it('o traço diminui até caber numa linha; a resposta comprida vai para duas, sem partir palavra', () => {
     const curta = tracosDaPista('Auxina', 530, 1.2), media = tracosDaPista('Frequência de corte', 530, 1.2), longa = tracosDaPista('Meio técnico-científico-informacional', 530, 1.2);

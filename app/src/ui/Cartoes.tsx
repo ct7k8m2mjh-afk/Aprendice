@@ -11,7 +11,7 @@ import { DESENHOS_2D } from '../dados/ilustracoesFlash';
 import { Desenho2D, useDesenho2D } from './Desenho2D';
 import { botaoNaFolha, corSuave, principalSuave, type CorCartao } from '../logica/corCartao';
 import { pistaFalada } from '../logica/pistaForca';
-import { PistaForca, type OrigemPista } from './PistaForca';
+import { PistaForca, semGiro, type OrigemPista } from './PistaForca';
 import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { partesFracao } from '../logica/fracao';
@@ -460,9 +460,9 @@ const reduzMovimento = () => typeof matchMedia !== 'undefined' && matchMedia('(p
 
 /** O centro do ícone da lâmpada no botão "Pedir pista", a partir do canto do cartão: é dali que ela sobe. */
 function origemDaPista(b: HTMLElement): OrigemPista | null {
-  const ic = b.querySelector('.ic'), art = b.closest('.fcard');
+  const ic = b.querySelector('.ic'), art = b.closest<HTMLElement>('.fcard');
   if (!ic || !art) return null;
-  const r = ic.getBoundingClientRect(), a = art.getBoundingClientRect();
+  const [r, a] = semGiro(art, () => [ic.getBoundingClientRect(), art.getBoundingClientRect()]);
   return r.width ? { x: r.left - a.left + r.width / 2, y: r.top - a.top + r.height / 2, alt: r.height } : null;
 }
 
@@ -637,10 +637,13 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
         larg = w;
         // pergunta de 5 linhas ou mais desce um degrau de tamanho (fcard-perg-longa) e é medida de novo
         // e a pergunta em que nenhuma quebra boa coube (sobraria uma palavra sozinha na última linha) também
-        perg.classList.remove('fcard-perg-longa');
-        const boa = ajustaPergunta(perg);
-        const cs = getComputedStyle(perg), lh = parseFloat(cs.lineHeight) || 0;
-        if (lh && (!boa || (perg.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0)) / lh >= 4.5)) { perg.classList.add('fcard-perg-longa'); ajustaPergunta(perg); }
+        // (com o cartão reto: medida no giro da chegada, nenhuma quebra conferia e a pergunta saía sempre no degrau menor)
+        semGiro(el, () => {
+          perg.classList.remove('fcard-perg-longa');
+          const boa = ajustaPergunta(perg);
+          const cs = getComputedStyle(perg), lh = parseFloat(cs.lineHeight) || 0;
+          if (lh && (!boa || (perg.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0)) / lh >= 4.5)) { perg.classList.add('fcard-perg-longa'); ajustaPergunta(perg); }
+        });
       }
       if (temFaixa) ajustaFaixa(el);
     };
@@ -749,7 +752,9 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); corrigir(); } }} />
               <div className="fcard-cx-acoes">
                 <button type="button" className={'fcard-cx-enviar' + (resp.trim() ? '' : ' fcard-cx-vazio')} aria-disabled={!resp.trim()} aria-keyshortcuts="Enter" onClick={() => corrigir()}>Enviar resposta</button>
-                <button type="button" className="fcard-cx-pista" disabled={!!pista} onClick={(e) => { setPista({ origem: origemDaPista(e.currentTarget) }); inp.current?.focus({ preventScroll: true }); }}>
+                {/* aria-disabled, e não disabled: no duplo clique, o botão desligado tirava o cursor da caixa e o aluno digitava no vazio */}
+                <button type="button" className="fcard-cx-pista" aria-disabled={!!pista} tabIndex={pista ? -1 : undefined}
+                  onClick={(e) => { if (!pista) setPista({ origem: origemDaPista(e.currentTarget) }); inp.current?.focus({ preventScroll: true }); }}>
                   <Icone nome="lampada" tam={16} />{pista ? 'Pista usada' : 'Pedir pista'}
                 </button>
                 <span className="sr" role="status">{pista ? pistaFalada(c.verso) : ''}</span>
