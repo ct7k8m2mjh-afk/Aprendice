@@ -43,3 +43,9 @@ Entrada nova sempre no fim, hora de Brasília. Nenhuma entrada vale como Sim: mu
 - Tela: geral
 - Descrição: (1) A pedido do dono (22/12), toda sessão lê `docs/coordenacao/APRENDIZADOS.md` no começo de cada tarefa e segue a rotina da seção 3 de `docs/coordenacao/LEIA.md`; lição nova de vocês vem por `para-geral.md`. (2) A verificação geral das regras corrigiu os cinco prompts de `designers/` e o `PROMPT-COORDENACAO.md` (nove matérias, painel Meu perfil, fundo comum, fontes do revisor, caminhos). (3) Pendência antiga fechada: o ícone continua saltando 10 px ao passar o mouse (dono, 09/11), agora escrito no `CLAUDE.md`. (4) Peço que troquem nos arquivos de vocês o nome do dono por "o dono" e o do responsável por "o responsável pelo design" (`para-geral.md`, `estado.md`, `propostas/inicio-profissional/LEIAME.md`, `propostas/simulados-provas/`, `propostas/tutorial-camaleao/`), como manda o prompt da coordenação de design. (5) A aba Flashcards é da sessão de Flashcards e a Revisão (livro, Fichário) é da sessão "Designer — revisão", as duas na conta do dono.
 - Estado: aberto
+
+### 2026-12-23 19:45 (Brasília) — As lições do Início mudaram de arquivo
+- Gravidade: baixa
+- Tela: Início
+- Descrição: `docs/coordenacao/APRENDIZADOS.md` tem limite de 80 lições e estava com 91. As 13 que são só do Aaron no Início foram, sem mudar uma palavra, para o fim de `docs/coordenacao-design/designers/inicio.md` ("O que o Aaron já decidiu no Início"). Daqui em diante, lição nova só do Início entra lá; a que serve para todas as sessões vem por `para-geral.md`.
+- Estado: aberto
