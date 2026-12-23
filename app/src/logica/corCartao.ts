@@ -291,17 +291,20 @@ function nomeDe(fundo: string, principal: string, H: number, texto: string, clar
   }
   return fundo;
 }
+/** A opacidade dos tracinhos da pista sobre o cartão (dono, 22/12/2026: "Deixe uma opacidade mais baixa"). */
+export const OPACIDADE_TRACO = 0.55;
 /** Os tracinhos da pista (dono, 22/12/2026: "deixe os traços com uma cor diferente das letras, faça ele da cor do flash
- *  card em um tom pouco mais escuro apenas para destacar"): a cor do cartão, mais escura só o bastante para se ver bem
- *  (3:1). No tema escuro o cartão já é fundo, e mais escuro sumiria: o mesmo passo, para o lado claro. */
+ *  card em um tom pouco mais escuro apenas para destacar"): a cor do cartão, mais escura até 3:1, com OPACIDADE_TRACO por
+ *  cima do cartão (já misturada, para os cacos da lâmpada chegarem na mesma cor). No tema escuro o cartão já é fundo, e
+ *  mais escuro sumiria: o mesmo passo, para o lado claro. */
 function tracoDe(fundo: string, principal: string, H: number, claro: boolean): string {
   const [L, C] = lch(fundo), Cp = lch(principal)[1];
   const croma = Math.max(C, Math.min(Cp, claro ? 0.17 : 0.13));
   for (let d = 0.04; d < 0.6; d += 0.005) {
     const c = oklch(claro ? L - d : L + d, croma, H);
-    if (contraste(c, fundo) >= ALVO_GRANDE) return c;
+    if (contraste(c, fundo) >= ALVO_GRANDE) return mistura(c, OPACIDADE_TRACO, fundo);
   }
-  return claro ? TINTA : CREME;
+  return mistura(claro ? TINTA : CREME, OPACIDADE_TRACO, fundo);
 }
 function montaSuave(k: string, principal: string, fundoEscuro: string, fundo: string, claro: boolean, H: number): CorCartao {
   const texto = letraSobre(fundo);
