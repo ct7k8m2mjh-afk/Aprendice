@@ -291,8 +291,9 @@ function nomeDe(fundo: string, principal: string, H: number, texto: string, clar
   }
   return fundo;
 }
-/** A opacidade dos tracinhos da pista sobre o cartão (dono, 22/12/2026: "Deixe uma opacidade mais baixa"). */
-export const OPACIDADE_TRACO = 0.55;
+/** A opacidade dos tracinhos da pista sobre o cartão (dono, 22/12/2026: "Deixe uma opacidade mais baixa"; entre 70%, 55% e
+ *  40%, escolheu 40% em 23/12/2026). */
+export const OPACIDADE_TRACO = 0.4;
 /** Os tracinhos da pista (dono, 22/12/2026: "deixe os traços com uma cor diferente das letras, faça ele da cor do flash
  *  card em um tom pouco mais escuro apenas para destacar"): a cor do cartão, mais escura até 3:1, com OPACIDADE_TRACO por
  *  cima do cartão (já misturada, para os cacos da lâmpada chegarem na mesma cor). No tema escuro o cartão já é fundo, e

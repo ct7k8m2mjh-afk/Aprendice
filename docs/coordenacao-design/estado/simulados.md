@@ -18,6 +18,9 @@ Sessão: session_01Tq253XY5NJfAH9wmzhrfyy. Atualizado: 2026-12-11 (5 propostas d
 - **Parado por ordem da coordenação (09/12):** depois das 1–2, esperar a página de aprovação abrir. Itens 3 (resposta no mesmo lugar, toca .q-lado-a-lado) e 4 (barra do simulado por conteúdo) ficam para depois.
 - `.fr-q` de telas.css passou a ser deste designer (coordenação, 09/12; só SimuladoExec usa — conferir com grep antes de cada commit).
 
+## Pedido do Aaron (23/12, direto na sessão Coordenação de design)
+- 23/12, 13:23: "Na parte de simulados a gente vai usar um meio de pesquisa como filtros... padronize a aba de simulados igual todas as páginas do app já estão padronizadas meio em bloco... o mais simples possível, porque a parte de simulados está muito confusa ainda." Feito pela sessão Coordenação de design: proposta "Aba Simulados em blocos, com busca e filtros" no topo do artefato "Alterações simulado aron" (versão `1798043010-aa09`; `simulados-blocos.html`), com antes e depois, 1440 e 1280, tema claro, aluno que já fez simulados ou aluno novo; respostas em `respostas/simulados-blocos-20`. Três blocos: lista com busca e filtros (uma linha por instituição, das 57), simulado por conteúdo e seus simulados. Teste `t-sim.cjs`: 412 de 412. Revisão independente feita e corrigida. Fontes e detalhes em `propostas/simulados-blocos/`. As propostas anteriores continuam na página. Nada foi ao site.
+
 ## Pedido do Aaron (11/12, pela coordenação)
 - 5 propostas clicáveis da escolha de prova e ano em `docs/coordenacao-design/propostas/simulados-provas/` (opcao-1 a 5, commit 3ff9c112). Só proposta: nada no site. A coordenação junta no artefato do Aaron.
 - 11/12: antes (antes/), analise.md e opcao-6.html (recomendada: 2 + linha do tempo da 3, abas de ano, o que cai por matéria) entregues, commit 3552dfe4. Ordem: 1ª opção 2, 2ª opção 3; descartadas 1, 4 e 5. Revisor independente: achados corrigidos.

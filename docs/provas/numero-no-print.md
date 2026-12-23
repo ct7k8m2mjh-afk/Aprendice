@@ -67,3 +67,11 @@ Cinco conferências que valem repetir quando entrar prova nova:
 - **Primeira palavra do enunciado**: a tampa do número ia até a palavra colada nele ("Questão 7. No", "19. A"). Eram 18 (ITA, UFJF, UFAM, UPE, Unitins 2021-1), várias já no ar.
 
 Resultado: 27.742 prints no mapa (14.436 cortes do alto, 14.420 tampas do número, 3.307 cortes do pé e 1.550 prints com tampa extra). Continua aparecendo, de propósito, o número dentro da instrução ("Leia o texto para responder às questões 56 e 57").
+
+## Conferência de 22/12/2026 (sexta rodada)
+Cinco verificações por programa que valem repetir depois de cortar ou refazer prints:
+- **Fiapo e letra raspada**: olhar a primeira e a última linha de pontos do print já cortado. Uma faixa de até 5 pontos seguida de branco é sobra do cabeçalho (sobe o corte); tinta que continua do lado escondido é letra raspada (devolve o corte).
+- **Risco solto na lateral**: linha vertical fina, sem os cantos da caixa, é pedaço da moldura da coluna. Se ela encosta nas letras, não tampar: refazer com `refaz_print.py --sem-moldura`.
+- **Caderno com a resposta marcada** (Unicentro 2026, por exemplo): refazer sempre com `--sem-vermelho` e conferir que as alternativas ficaram da mesma cor.
+- **Letras no prumo**: num print montado de dois pedaços, as letras de A a E têm de começar na mesma margem; a alternativa que cai sozinha na outra coluna não pode entregar nada. O `recorta.py` alinha os pedaços pela moldura da coluna e avisa "letras das alternativas fora do prumo" quando passam de 1% da largura (`fora_do_prumo`).
+- **Resto claro de marca-texto**: a olho nu não aparece; forçar o contraste das alternativas (cor vezes 20) e procurar a letra que tem mais cor que as outras (PUCPR).

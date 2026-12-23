@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { areaDe, cacosDe, centroDe, dezesseis, sorteio, tracoEm16, tracosDaPista, type Ponto, type Tracos } from '../logica/pistaForca';
 
-/* A pista do flashcard (pedido do dono, 22/12/2026): a pergunta sobe um pouco; a lâmpada do botão "Pedir pista" sai dele e
+/* A pista do flashcard (pedido do dono, 22/12/2026; aprovada em 23/12/2026): a pergunta sobe um pouco; a lâmpada do botão "Pedir pista" sai dele e
    sobe ("eu quero que a lâmpada suba, exemplificando que a dica foi usada"), acende (o filamento esquenta, o vidro pisca e
    os raios saltam: "eu quero ela animada"), treme, trinca e quebra; cada caco vira o traço de uma letra, como no jogo da
    forca. Toca uma vez, em cerca de 1,7 s, e os traços ficam parados. A caixa de resposta não sai do lugar: a pergunta

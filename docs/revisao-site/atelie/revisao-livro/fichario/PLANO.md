@@ -24,7 +24,50 @@
   3. Cada passo da resposta precisa apontar a frase da lição que o ensina. Passo sem frase que o ensine é **lacuna**. Frase, palavra ou símbolo que travou a leitura também entra na lista.
   4. As lacunas são corrigidas no texto, a lente de fatos confere cada frase que mudou, e o teste roda de novo só nas paradas que mudaram, com alunos novos.
   5. A lição só vai ao ar quando os três alunos acertam tudo sem nenhuma lacuna.
+
+  **A base que o livro supõe** (21/12/2026, depois da 2.ª rodada do teste): a aritmética do ensino fundamental.
+  - Ela inclui conta com inteiros e frações, regra de sinais, simplificar uma fração, isolar um termo numa igualdade e raiz de quadrado perfeito.
+  - Um passo que só usa essa base não conta como lacuna. Mesmo assim, o exemplo resolvido mostra cada conta por extenso.
+  - O que vai além dessa base tem de estar na lição ou num tópico de "Antes você precisa saber", com o ponto exato à vista na caixa da parada que o usa. Exemplos: os radicais, o comprimento da circunferência e as ternas de Pitágoras.
+  - O Confira entra no teste sem a resposta certa e sem o porquê, para o teste ser cego.
+  **Resultado na lição do ciclo (22/12/2026).** Foram cinco rodadas, sempre com alunos simulados novos.
+  - 3.ª rodada, lição inteira: 105 de 105 respostas certas, sem lacuna.
+  - 4.ª, só as paradas reescritas: 57 de 57. Dois alunos travaram no caminho inverso da parada 8, que foi reescrito em passos com o exemplo junto.
+  - 5.ª, só o que mudou: 48 de 48, sem lacuna. Depois dela mudaram ainda cinco trechos curtos (paradas 4, 8 e 9), conferidos pela lente de fatos (`teste-entendimento/lente-fatos-5.md`).
+  - Falta: a leitura final da lição inteira nas telas do próprio site, com três alunos novos, antes da entrega.
+  - O teste acha falhas do texto; ele não prova que todo aluno real vai entender.
 - O espaço que fica livre é preenchido com conteúdo que ajuda a entender, nunca com enfeite. Exemplos: o que é preciso saber antes, com a fórmula, e a frase da parada anterior para ligar uma parada à outra. A regra do vazio continua valendo: no máximo 5 pautas vazias seguidas.
+
+## O Fichário com respiro (22/12/2026)
+
+**O que o dono escreveu ao recusar os outros modelos** (página de aprovação, 21/12/2026). Esta sessão só leu essas respostas em 22/12; elas valem para o livro todo:
+- `rev-caderno-3`: "no topico tem muita poluicao visual. voce precisa aumentar o que ralmente é importante. e diminuir o que é escrita complementar. quero que voce entenda como é escrito e organzado em um caderno me confirme que voce sabe e pesquisou"
+- `rev-caderno-4`: "nao consigo entender qual é o conteudo olhando sem forcar"
+- `rev-caderno-5`: "noa fica espacado o suficiente. o texto fica muito junto e confuso"
+
+**Como um bom caderno de Matemática é escrito** (guias lidos na fonte):
+- Margem larga, uma linha em branco entre as linhas e três entre um exercício e outro; tema novo começa em folha nova, com o título claro; "coloco en un recuadro y coloreo suavemente los contenidos más importantes" (@debgarfor, blogsaverroes.juntadeandalucia.es, "¿Cómo tener un Cuaderno de clase perfecto?").
+- "Leave white space. Do not make notes too dense." Os passos ficam de um lado e a explicação de cada um ao lado (Cameron University, "Two Column Note Taking for Math").
+- Palavras-chave curtas, exemplo passo a passo e a explicação de cada passo; dá para achar a informação só batendo o olho (Long Beach City College, "Three-Column Method").
+- O título, a fórmula e o que ela é, e só depois os exemplos (Utah State University, "Math Notes").
+
+**R11. A folha tem uma coisa grande só, e respira.**
+- No alto, o título grande. Logo abaixo, o mais importante da parada numa caixa de cor suave: a fórmula à mão ou a frase para guardar.
+- Depois, uma ideia por bloco: a frase curta grande e a explicação menor embaixo, em cinza. Sempre com linha em branco entre os blocos.
+- No exemplo, a conta à mão é grande e a explicação do passo vem embaixo, pequena.
+- Saem o cabeçalho de três quadros, o número antes do título, as etiquetas ("Figura", "Ficha de fórmulas", "Guarde", "Exemplo, à mão") e a lista "A seguir neste capítulo". O que não couber vai para outra folha; nunca se aperta.
+- Continuam valendo a pauta (todo texto na linha) e o limite de 5 pautas vazias seguidas.
+
+**Revisão do molde (22/12/2026):** o revisor independente achou 5 diferenças altas, 11 médias e 11 baixas (`prototipo/m2c/REVISAO.md`), todas tratadas; pauta conferida em 1440×900, 1280×800 e 1366×657. A lente de fatos pediu três acertos, já feitos: "com o MMC, a conta **pode** ficar menor" (também em `docs/revisao/mat/geral.json` e `resumos.json`, onde a fórmula com bd chamava bd de MMC); "**No 1.º quadrante**, o raio é a hipotenusa"; e "≈" nos valores arredondados da figura (vale levar o "≈" para a figura do site).
+
+**O pedido do dono que faltava** ("Mandei no chat", em `rev-fichario-ajustado`): ele o tinha mandado por engano na conversa dos Flashcards, com o print do tópico "Frações e decimais"; aquela sessão repassou em 22/12/2026, a mando dele: "Diminua uma linha de distanciia em os numeros". Feito no tópico: entre uma conta e outra fica **uma linha pulada só**, sem crescer quando sobra espaço (antes eram 2 vazias de um número para o outro). Vale para todo tópico sem lição.
+
+**Recusado pelo dono em 22/12/2026** (`rev-fichario-respiro`, Recuso): "Muito espaco entre as linhas. ESTA CONFUSO! ESTUDE COMO ORGANIZER TODO O CONTEUDO ANTES DE FAZER O DESING. VOCE PARECE QUE NAO ESTA ENTENDENDO, GARANTA ISSO". A R11 deixa de valer. **Vale o `ORGANIZACAO.md`**: toda folha com as mesmas partes na mesma ordem, letra de 21px em linha de 30px, molde em `prototipo/organizado/`, proposta `rev-fichario-organizado`.
+
+**Histórico, molde recusado.** **Estado:** molde de 5 telas em `prototipo/m2c/` (`index.html?t=licao|topico|mapa|abre|exemplo|licao8`), na página de aprovação como `rev-fichario-respiro`. Falta, depois do Aprovo:
+1. reescrever as 10 paradas nesse formato, com lente de fatos e teste de entendimento;
+2. acertar a janela baixa (1366×657), onde o tópico e o mapa ainda não cabem;
+3. montar no site.
 
 ## Etapas
 1. **Ajuste do protótipo do Fichário** (R8 e R9), com revisão independente até não sobrar diferença alta nem média.

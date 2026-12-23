@@ -1,160 +1,71 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { miniOnda, ondaD, textoPuro, type PerguntaConfira } from '../../logica/revisaoLivro';
-import { k, PaginaDupla, Seta, useGanchos, useLivro } from './comum';
-import { TextoLicao } from './TextoLicao';
+import { textoFolha } from '../../logica/folha';
+import { abasDaLicao, useGanchos, useLivro } from './comum';
+import { Caderno, IcSeta, kf, T, useMesa } from './folha/Caderno';
 
 const LETRAS = 'ABCD';
-
-/** De qual parada a pergunta vem: o caminho do capítulo com a parada acesa e o botão "Reler esta parte". */
-function OndeVem({ x, aoReler }: { x: PerguntaConfira; aoReler: () => void }) {
-  const B = useLivro().licao.blocos, i = B.findIndex((b) => b.id === x.bloco), W = 520, H = 76, P = miniOnda(B.length, W, H, 18);
-  return (
-    <div className="lv-cf-onde">
-      <span className="lv-rt">Esta pergunta vem da parada {i + 1}: {B[i].titulo}</span>
-      <div className="lv-cf-mapa" aria-hidden="true">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none"><path d={ondaD(P)} /></svg>
-        {B.map((b, j) => <span key={b.id} className={k(j === i && 'luz')} style={{ left: `${(P[j].x / W) * 100}%`, top: P[j].y }}>{j + 1}</span>)}
-      </div>
-      <button className="lv-bt-2" type="button" onClick={aoReler}>Reler esta parte</button>
-    </div>
-  );
-}
+/** As quatro alternativas numa linha só, lado a lado (dono, 22/12/2026). A comprida demais para um quarto da folha (fração conta
+ *  pela parte mais larga) deixa a pergunta em duas colunas. */
+const largura = (a: string) => a.replace(/\\sqrt\{([^{}]*)\}/g, '√$1').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, x: string, y: string) => (x.length > y.length ? x : y)).replace(/[${}]/g, '').length;
+const numaLinha = (alts: string[]) => alts.length === 4 && alts.every((a) => largura(a) <= 11);
+/** Dois valores por alternativa ("2π/3 e 4π/3") enchem o quarto da folha: a pergunta toda usa a conta um pouco menor. */
+const cheia = (alts: string[]) => alts.some((a) => largura(a) > 6);
 
 /**
- * CONFIRA SE ENTENDEU: uma pergunta por tela, com a resposta e o porquê na hora (página direita) e, no fim, o placar
- * e as partes a reler. Teclas A a D respondem; → e Enter seguem.
+ * CONFIRA: as perguntas da lição numa página dupla só, no mesmo desenho do exemplo. A resposta e o porquê aparecem embaixo de
+ * cada pergunta, no lugar já reservado para eles (nada muda de posição), com a parada a reler. A a D respondem a primeira
+ * pergunta aberta; ← volta à última parada; → abre a Folha de véspera (Enter também, com tudo respondido).
  */
-export function Confira({ n: nSpread }: { n: number }) {
-  const L = useLivro();
-  const Q = L.licao.confira, quiz = L.vista.quiz, B = L.licao.blocos;
-  const [pos, setPos] = useState(() => { const i = quiz.findIndex((x) => x == null); return i < 0 ? { qi: Q.length - 1, fim: true } : { qi: i, fim: false }; });
-  const { qi, fim } = pos;
-  const peRef = useRef<HTMLDivElement>(null), focaPe = useRef(false);
-  const iB = (id: string) => B.findIndex((b) => b.id === id);
-  const acertos = Q.filter((x, i) => quiz[i] === x.certa).length;
-  const relerDe = (x: PerguntaConfira) => { L.defineReler(x.bloco); L.defineRota(null); L.ir('mapa'); };
-  const refaz = () => { L.refaz(); setPos({ qi: 0, fim: false }); };
-  const x = Q[qi], r = quiz[qi], resp = r != null;
-
-  const responde = (j: number): boolean => {
-    if (fim || quiz[qi] != null || j < 0 || j >= Q[qi].alts.length) return false;
-    L.responde(qi, j); focaPe.current = true;
-    const ok = j === Q[qi].certa;
-    L.fala((ok ? 'Certo. ' : `Errado. A resposta é a ${LETRAS[Q[qi].certa]}. `) + textoPuro(Q[qi].porque));
+export function Confira() {
+  const Lv = useLivro(), M = useMesa(), { licao, vista: { quiz } } = Lv, Q = licao.confira, B = licao.blocos;
+  const vez = quiz.findIndex((x) => x == null), feito = vez < 0, meio = Math.ceil(Q.length / 2);
+  const responde = (i: number, j: number): boolean => {
+    const x = Q[i];
+    if (!x || quiz[i] != null || j < 0 || j >= x.alts.length) return false;
+    Lv.responde(i, j);
+    Lv.fala((j === x.certa ? 'Certo. ' : `Não é a ${LETRAS[j]}. É a ${LETRAS[x.certa]}. `) + textoFolha(x.porque));
     return true;
   };
-  const avanca = (d: 1 | -1): boolean => {
-    if (fim) { if (d < 0) { setPos({ qi: Q.length - 1, fim: false }); return true; } return false; }
-    if (d > 0) {
-      if (quiz[qi] == null) return true;
-      if (qi < Q.length - 1) setPos({ qi: qi + 1, fim: false }); else { setPos({ qi, fim: true }); focaPe.current = true; }
-      return true;
-    }
-    if (qi > 0) { setPos({ qi: qi - 1, fim: false }); return true; }
-    return false;
-  };
-  useLayoutEffect(() => {
-    if (!focaPe.current) return;
-    const bt = peRef.current?.querySelector<HTMLButtonElement>('.lv-bt-ir');
-    if (bt) { focaPe.current = false; bt.focus({ preventScroll: true }); }
-  });
   useGanchos({
-    avanca,
-    enter: () => { if (fim) peRef.current?.querySelector<HTMLButtonElement>('.lv-bt-ir')?.click(); else avanca(1); },
-    tecla: (e) => { const j = 'abcd'.indexOf(e.key.toLowerCase()); return e.key.length === 1 && j >= 0 ? responde(j) : false; },
-  }, L.ganchos);
-
-  const cab = (
-    <header className="lv-cf-cab">
-      <h2>Confira se entendeu</h2>
-      <div className="lv-cf-pts" aria-hidden="true">{Q.map((q, j) => <i key={j} className={k(quiz[j] == null ? (j === qi && !fim ? 'atual' : '') : quiz[j] === q.certa ? 'ok' : 'er')} />)}</div>
-    </header>
-  );
-  const folioE = <><b>{2 * nSpread + 1}</b><span>{L.licao.capitulo}</span></>;
-  const folioD = <><span>{L.licao.titulo}</span><b>{2 * nSpread + 2}</b></>;
-
-  if (fim) {
-    const errada = Q.find((q, i) => quiz[i] !== q.certa);
-    return (
-      <PaginaDupla folioE={folioE} folioD={folioD}
-        esq={
-          <article className="lv-cf">
-            {cab}
-            <div className="lv-cf-placar">{acertos}<small>de {Q.length}</small></div>
-            <p className="lv-cf-res">{errada ? 'Releia as partes indicadas e refaça.' : 'Tudo certo.'}</p>
-            <p className="lv-cf-sub">A Folha de véspera junta o que guardar de cada parada em uma página.</p>
-            {/* com erro, o botão principal leva de volta à primeira parada errada; a Folha de véspera fica como segunda opção */}
-            <div className="lv-cf-pe" ref={peRef}>
-              {errada ? (
-                <>
-                  <button className="lv-bt-ir" type="button" onClick={() => relerDe(errada)}>Reler a parada {iB(errada.bloco) + 1}<Seta /></button>
-                  <button className="lv-bt-2 lv-alto" type="button" onClick={() => L.ir('vespera')}>Abrir a Folha de véspera</button>
-                  <button className="lv-lk" type="button" onClick={refaz}>Refazer</button>
-                </>
-              ) : (
-                <>
-                  <button className="lv-bt-ir" type="button" onClick={() => L.ir('vespera')}>Abrir a Folha de véspera<Seta /></button>
-                  <button className="lv-bt-2 lv-alto" type="button" onClick={refaz}>Refazer</button>
-                </>
-              )}
-            </div>
-          </article>
-        }
-        dir={
-          <div className="lv-cf-d">
-            <ol className="lv-cf-lista">
-              {Q.map((q, j) => {
-                const ok = quiz[j] === q.certa;
-                return (
-                  <li key={j}>
-                    <span className={k('m', ok ? 'ok' : 'er')} role="img" aria-label={ok ? 'Certa' : 'Errada'}>
-                      {ok ? <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" /></svg> : <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" /></svg>}
-                    </span>
-                    <span><TextoLicao t={q.p} /></span>
-                    {ok ? <span /> : <button className="lv-lk" type="button" onClick={() => relerDe(q)}>Reler a parada {iB(q.bloco) + 1}</button>}
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        }
-      />
+    avanca: (d) => { if (d < 0) Lv.ir('s' + B.length); else Lv.ir('vespera'); return true; }, enter: () => { if (feito) Lv.ir('vespera'); },
+    tecla: (e) => { const j = 'abcd'.indexOf(e.key.toLowerCase()); return e.key.length === 1 && j >= 0 && !feito ? responde(vez, j) : false; },
+  }, Lv.ganchos);
+  const pergunta = (i: number) => {
+    const x = Q[i], r = quiz[i], resp = r != null, ok = r === x.certa, ip = B.findIndex((b) => b.id === x.bloco);
+    const porque = (certo: boolean, marcada: number) => (
+      <>
+        <b className={kf(certo ? 'c-certo' : 'c-errado')}>{certo ? 'Certo.' : `Não é a ${LETRAS[marcada]}. É a ${LETRAS[x.certa]}.`}</b> <T t={x.porque} />
+        {!certo && <> <button className="fo-lk" type="button" disabled={!resp || ok} onClick={() => Lv.ir('s' + (ip + 1))}>Reler a parada {ip + 1}</button></>}
+      </>
     );
-  }
-  const ok = r === x.certa;
-  return (
-    <PaginaDupla folioE={folioE} folioD={folioD}
-      esq={
-        <article className="lv-cf">
-          {cab}
-          <div className="lv-cf-n" aria-hidden="true">{qi + 1}<small>de {Q.length}</small></div>
-          <p className="lv-cf-p"><TextoLicao t={x.p} /></p>
-          <div className="lv-alts" role="group" aria-label={`Alternativas da pergunta ${qi + 1}`}>
+    return (
+      <section className="fo-perg" key={i}>
+        <div className="fo-ex fo-alts" role="group" aria-label={`Pergunta ${i + 1}`}>
+          <T tag="div" c="q" t={x.p} />
+          <div className={kf('grade', numaLinha(x.alts) && 'linha', numaLinha(x.alts) && cheia(x.alts) && 'cheia')}>
             {x.alts.map((a, j) => (
-              <button key={j} type="button" className={k('alt', resp && (j === x.certa ? 'certa' : j === r ? 'errada' : 'apagada'))} disabled={resp} aria-keyshortcuts={LETRAS[j]} onClick={() => responde(j)}>
-                <span className="lv-l">{LETRAS[j]}</span><span><TextoLicao t={a} /></span>
-                {resp && j === x.certa && <span className="sr"> (resposta certa)</span>}{resp && j === r && j !== x.certa && <span className="sr"> (sua resposta)</span>}
+              <button key={j} type="button" className={kf(resp && (j === x.certa ? 'e-certa' : j === r ? 'e-errada' : 'e-outra'))} disabled={resp} onClick={() => responde(i, j)}>
+                <i>{LETRAS[j]}</i><T c="conta" t={a} mao />{resp && j === x.certa && <span className="sr"> (resposta certa)</span>}{resp && j === r && !ok && <span className="sr"> (sua resposta)</span>}
               </button>
             ))}
           </div>
-          <div className="lv-cf-pe" ref={peRef}>
-            {resp
-              ? <button className="lv-bt-ir" type="button" onClick={() => avanca(1)}>{qi < Q.length - 1 ? 'Próxima pergunta' : 'Ver o resultado'}<Seta /></button>
-              : `Clique na resposta ou use as teclas ${x.alts.map((_, j) => LETRAS[j]).join(', ').replace(/, ([A-D])$/, ' e $1')}.`}
-          </div>
-        </article>
-      }
-      dir={
-        <div className="lv-cf-d">
-          {!resp ? <p className="lv-cf-espera">Responda ao lado. A resposta e o porquê aparecem aqui, na hora.</p> : (
-            <>
-              <p className={k('cf-v', ok ? 'ok' : 'er')}>{ok ? 'Certo.' : `Não é a ${LETRAS[r!]}. É a ${LETRAS[x.certa]}.`}</p>
-              <p className="lv-cf-porque"><TextoLicao t={x.porque} /></p>
-              <OndeVem x={x} aoReler={() => relerDe(x)} />
-            </>
-          )}
         </div>
-      }
-    />
+        {/* o texto mais comprido (o de quem erra) guarda o lugar, sem aparecer nem ser lido: nada sobe nem desce ao responder */}
+        <div className="fo-lugar">
+          <p className="fo-pq fo-espera" aria-hidden="true">{porque(false, 0)}</p>
+          {resp && <p className="fo-pq">{porque(ok, r)}</p>}
+        </div>
+      </section>
+    );
+  };
+  const esq = <><h1><span>Confira o que aprendeu</span></h1>{Q.slice(0, meio).map((_, i) => pergunta(i))}</>;
+  const dir = (
+    <>
+      {Q.slice(meio).map((_, i) => pergunta(meio + i))}
+      <div className="fo-pe">
+        <button className="fo-bt-ir" type="button" onClick={() => Lv.ir('vespera')}>Folha de véspera<IcSeta /></button>
+        {feito && <button className="fo-bt-2" type="button" onClick={Lv.refaz}>Refazer as perguntas</button>}
+      </div>
+    </>
   );
+  return <Caderno M={M} area={Lv.area} rotuloAbas="Paradas do capítulo" abas={abasDaLicao(Lv, 'confira')} troca="confira" esq={esq} dir={dir} />;
 }

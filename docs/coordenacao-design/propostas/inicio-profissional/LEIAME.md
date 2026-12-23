@@ -4,6 +4,265 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), nas primeiras propostas da página (a mais nova em cima),
 com antes e depois, claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
+## Rodada 20: camaleão que acena e inscrição da prova (23/12/2026, 13:23)
+Pedido do Aaron: "eu quero que você utilize todos os aplicativos e meios de design e coisa 3D possível que você tem...
+para você trabalhar nesse camaleão do início. Eu quero que esse camaleão tenha uma animação... Ele vai estar meio que
+invisível, vai estar camuflado, né, ali na caixa. E aí ele vai aparecer e dar um oizinho... bem natural, bem fluido.
+Não quero que ele fique travado"; e "Assim que a pessoa escolher a prova dela, eu quero que você coloque a inscrição, o
+site de inscrição da prova ali nesse card verde... Independente da prova que for". (O terceiro pedido da mesma
+mensagem, a aba Simulados em blocos, está em `../simulados-blocos/LEIAME.md`.) Feito só na opção 2, tema claro, 1440 e
+1280, por cima da rodada 19 (`fonte-rodada-20/`: `r20.css` + `r20.js` + `r20.py`).
+
+1. **Camaleão das boas-vindas.** Antes era uma imagem animada (`cm-ola.webp`) que já aparecia pronta. Agora ele começa
+   camuflado na caixa (meio transparente, na cor do degradê lima, só o olho nítido) por 1,5 s, a cor volta a partir do
+   olho em 1,7 s, ele levanta a pata e acena, e fica num laço parado (respira e pisca). Tocar nele (ou Enter) faz
+   acenar de novo. Depois de três voltas do laço (uns 15 s) sem ninguém mexer, ele descansa parado e o mouse em cima
+   do banner o acorda. Fora da tela ele dorme; com "reduzir movimento", ou se o vídeo falhar, fica a imagem parada
+   (e os vídeos nem são baixados). Em rede lenta ele espera no máximo 2,5 s, aparece sem acenar e acena quando o
+   vídeo chega.
+   - **De onde veio o aceno:** vídeo gerado no Higgsfield (modelo `seedance_2_5`, 1080p, trabalho
+     `4e295fd8-7bdb-42bf-969f-edccfe78dd2b`), com a imagem do próprio mascote do Josué (`adulto-chao.png`, mídia
+     `67572d00-f499-4487-b4f2-3dc4369fbc9c`) como primeiro e último quadro, para o laço fechar. Dois rascunhos antes
+     (`155d42eb-…`, recusado; `083a6308-829e-4047-a670-7cf86bcd280d`, aceito). **Custo: 132 créditos** (18 + 18 + 96;
+     teto declarado do lote: 140).
+   - **Como toca:** o fundo foi recortado por programa (`aceno.py`, que usa o `anima_chao.py` do Josué sem mudar) e o
+     vídeo guarda a cor em cima e a transparência embaixo (704 × 352, 24 quadros por segundo), em MP4 e WebM; um
+     `<canvas>` junta os dois, pinta a camuflagem e a cor que se espalha, e troca do aceno para o laço com 170 ms de
+     fusão. Emenda do laço: 0,4 px de diferença média. O desenho acompanha o vídeo (24 pinturas por segundo, não uma
+     a cada quadro da tela) e cada vídeo tem um quadro-chave só, para a textura não pulsar. Arquivos novos:
+     `cm-aceno.mp4` (0,9 MB) e `.webm` (0,75 MB), `cm-parado.mp4` (0,6 MB) e `.webm` (0,5 MB), `cm-inicio.webp` (42 KB).
+   - **Mão do aceno recolorida por programa** (`mao.py`): o vídeo gerado trouxe a palma creme, com dedos e unhas de
+     gente; a palma foi levada para o verde-oliva das patas, sem gerar o vídeo de novo.
+   - Toque no fim do laço (onde a pose está longe da do aceno): o laço fecha depressa (4×) e só então ele acena, em
+     vez de fundir duas poses.
+   - A coluna do texto do banner andou 24 px para a direita (22 no 1280), para a pata do aceno não encostar no título.
+2. **Inscrição na parte verde.** Depois de escolher a prova, o pé da parte verde vira um cupom com "Inscrição" e o site
+   oficial (ex.: fuvest.br), que abre em outra aba; quando outra instituição faz a inscrição, isso fica escrito
+   ("Inscrição pela Vunesp", "Inscrição pelo Cebraspe"). A parte verde continua com 296 px nos três estados (sem
+   data, campo aberto, com data); para caber, o número dos dias passou de 78 para 70 px. Prova fora da tabela: o
+   cupom não aparece.
+   Tabela de 19 provas, endereços conferidos em 23/12/2026:
+
+   | Prova | Site que aparece | Observação |
+   |---|---|---|
+   | ENEM | enem.inep.gov.br | Página do Participante |
+   | Fuvest | fuvest.br | |
+   | Unesp | vunesp.com.br | a Vunesp faz o vestibular |
+   | Unicamp | comvest.unicamp.br | |
+   | UFRGS | vestibular.ufrgs.br | |
+   | UFMG | ufmg.br | não tem vestibular próprio (SiSU e Seriado): vai para a página de formas de ingresso |
+   | UnB | cebraspe.org.br | o Cebraspe faz o vestibular |
+   | UERJ | vestibular.uerj.br | |
+   | UFPR | nc.ufpr.br | |
+   | UFSC | coperve.ufsc.br | |
+   | UEL | cops.uel.br | |
+   | UECE | cev.uece.br | |
+   | UFRR | cpv.ufrr.br | |
+   | Santa Casa, Einstein, Famema, São Camilo | vunesp.com.br | a Vunesp faz o vestibular |
+   | ITA | vestibular.ita.br | |
+   | IME | ime.eb.mil.br | |
+
+Na página de aprovação: botão novo "Ver o camaleão de novo" (repete a entrada e leva a tela até ele) e duas respostas
+separadas (camaleão; inscrição), gravadas em `prototipos/inicio-op2-20`. As rodadas 14 a 19 continuam na página, mas
+agora só carregam quando a pessoa rola até elas (a página abria 12 telas pesadas de uma vez e ficava lenta).
+
+Conferido: testes `t20.cjs` em três partes (1440: 220 de 220; 1280: 220 de 220; página do artefato:
+52 de 52) e `reg16.cjs` com o axe (156 de 156); fotos olhadas das quatro fases do camaleão, do cupom nos estados sem
+data, com data e com foco, de 1366 de largura e de "reduzir movimento". Revisão independente (agente `revisor-design`,
+que não fez o trabalho): 3 graves, 5 médios e 7 leves; corrigidos os 3 graves (imagem parada encolhida a 96 px com
+"reduzir movimento"; camaleão grande demais entre 1361 e 1439 px; laço parado gastando 30% do processador), os 5
+médios (fusão com cauda dupla no toque, mão creme, foco cortado nos cantos do cupom, peso e rede lenta, número dos
+dias pequeno) e 4 leves. **Não conferido:** Safari, iPad e Firefox de verdade (o caminho WebM), Lighthouse, os 19
+endereços abertos de dentro desta rede (o ambiente só alcança alguns) e o tema escuro (fora, por ordem do Aaron).
+
+Para o Josué decidir:
+- **Mascote animado no Início** (ainda proposta; o mascote na tela veio por ordem do Aaron na rodada 18) e os 132
+  créditos gastos no vídeo.
+- **Peso:** 2,8 MB de vídeo a mais no site (o navegador baixa só um dos dois formatos: 1,5 MB em MP4).
+- **A entrada repete a cada vez que a tela abre** (camuflado, aparece, acena). Se cansar, dá para mostrar só na
+  primeira visita do dia.
+- **Mão recolorida por programa:** se o Josué preferir, o aceno pode ser gerado de novo com a pata certa (custa
+  créditos).
+- **Tabela de inscrição:** hoje são 19 provas; o site tem 57 instituições, então falta completar a tabela e alguém
+  conferir os endereços todo ano. Em 23/12/2026 as inscrições de 2027 já estavam fechadas: os links levam à página
+  oficial do vestibular de cada uma, não a um formulário aberto. UFMG sem vestibular próprio; Unesp, Santa Casa,
+  Einstein, Famema e São Camilo pela Vunesp; UnB pelo Cebraspe.
+- **Link para fora do site** dentro do cartão da prova (abre em outra aba).
+- O que já estava aberto nas rodadas 17 a 19 (a rodada 19 segue sem resposta do Aaron).
+
+## Rodada 19: novos ajustes (23/12/2026, 01:08)
+Sete pedidos do Aaron sobre a rodada 18, com três prints (o cartão Sua preparação vazio, a emenda do preto com o
+verde de perto e a cápsula "Plano de hoje"). Feitos só na opção 2, tema claro, 1440 e 1280, por cima da rodada 18
+(`fonte-rodada-19/`: `r19.css` + `r19.js` + `r19.py`, que também troca os títulos do plano no texto da página).
+
+1. **Emenda do cartão da prova** ("esta feio a forma como a parte preta conecta coma parte verde"): antes só o verde
+   tinha o recorte (um quarto de círculo) e um tracejado escuro na borda, que parecia serrilha. Agora o preto e o
+   verde formam um bilhete: meia-lua de 14 px no alto e embaixo, cortada das duas partes, e furinhos de 3 px a cada
+   15 px no picote (em número inteiro na altura, para nenhum vazar da meia-lua); o verde ganhou o mesmo filete de luz e de sombra do preto. O fundo do preto passou para uma
+   camada de trás (`.in2-ing-a::before`) para o recorte não cortar a lista da busca.
+2. **Textos do cartão da prova** ("pedir melhores sugestões de texto"; "sugestões de escrita para a parte verde"):
+   título em três opções (`?prova19=1|2|3`, `mudaProva19`): "Onde você quer passar?" (padrão), "Qual é a sua prova?",
+   "Estude o que cai na sua prova"; frase verde em três opções (`?verde19=1|2|3`, `mudaVerde19`): "A prova manda no
+   seu estudo." (padrão), "Primeiro, o que mais cai na sua prova.", "Tudo aqui se ajusta à sua prova.". Cada frase quebra só entre grupos
+   de palavras (`.nq19`), sem artigo pendurado.
+3. **Títulos do plano**: "Monte seu plano de estudos" na escolha e "Plano de estudos" na cápsula; "Plano de estudos
+   completo." no fim.
+4. **Cápsula do plano** ("Ajustar tamanho do monte seu plano, esta comendo espaço"): o objeto 3D tinha 56 px com
+   margem negativa e saía da cápsula de 56 px; agora 44 px (42 no 1280), dentro dela, com 16 px de folga à esquerda,
+   e 20 px até os cartões (eram 12). O plano inteiro continua com 350 px. Leitura minha do pedido, pelo print.
+5. **Meta livre** ("opção de incluir o número que quiser"): campo "Outro (até 999)" e botão "Definir" embaixo das quatro
+   teclas, no lugar da frase "Dá para mudar quando quiser."; só algarismos, de 1 a 999 (limite meu), Enter grava;
+   em "Mudar", a meta digitada volta no campo e o "Cancelar" fica no canto de cima; a pergunta encurtou para
+   "Quantas questões por semana?" e a caixa continua da altura dos Flashcards.
+6. **Tecla verde** ("quero que fique verde a box do numero"): a tecla inteira fica lima clara com o número escuro ao
+   passar o mouse ou o dedo (antes só o número mudava de cor); a tecla já escolhida é lima cheia com um aro escuro,
+   para as duas não se confundirem.
+7. **Sua preparação sem prova** ("esta muito vazio, melhore"): "Por onde começar" e a lista de matérias aparecem no
+   fundo; o título fica nítido e a lista embaçada e travada (`inert`, fora do leitor de tela, números escondidos), com o botão escuro "Escolher a
+   prova" (com cadeado) no meio; ao escolher a prova a lista destrava. O cartão passou a ter a mesma altura com e
+   sem prova.
+
+Conferido: `t19.cjs` (393 verificações em 1440, 1280, no toque e no artefato, incluindo axe) e `reg16.cjs` (156),
+todas passando; prints vistos nas duas larguras; revisão independente: nenhum defeito grave; 3 médios e 6 leves, corrigidos (furinho do picote vazando 2 px da meia-lua, tecla sob o mouse igual à escolhida, frase verde com artigo pendurado no 1280, limite do campo sem aparecer, borda do campo com pouco contraste, título Por onde começar escondido do leitor de tela, botão da Preparação fora do meio, folgas da Meta); ficou como está: textos de 14,5 px do molde comum da página de aprovação. Não conferido: Safari do iPad de
+verdade, Lighthouse (é protótipo no artefato, não é o site) e tema escuro (fora por ordem do Aaron).
+
+Para o Josué decidir: os textos novos; o plano sem "de hoje"; a meta livre e o limite de 999; a lista travada na
+Preparação; e o que já estava aberto nas rodadas 17 e 18.
+
+## Rodada 18: ajustes finos (22/12/2026, 20:15)
+O Aaron fechou a base ("Vamos manter então essa base que a gente já tem construída... a ideia final de como vai ser a
+tela de início vai ser assim. Agora a gente tem que só fazer ajustes finos") e pediu oito ajustes. Feitos só na opção
+2, tema claro, 1440 e 1280, por cima da rodada 17 (`fonte-rodada-18/`: `r18.css` + `r18.js` + `r18.py`).
+
+1. **Cartão da prova** ("esse card de início tá muito feio... uma barra de pesquisar... melhor esse texto"): título
+   novo em três opções (`?prova18=1|2|3`, `mudaProva18`): "Comece pela sua prova" (padrão), "Para qual prova você
+   estuda?", "Escolha a sua prova"; campo de busca (caixa de combinação acessível: setas, Enter, Esc, toque; busca sem
+   acento por nome, universidade ou cidade; no máximo 5 resultados; "Não achamos essa prova. Tente o nome da
+   universidade ou da cidade."); sete atalhos em pílula. Catálogo de 19 provas escolhido por mim, a confirmar com o
+   banco. Prova fora das seis que a página já conhecia entra por uma aba criada na hora.
+2. **Canhoto lima** ("muda esse texto não tá bom"): "O que mais cai na sua prova vem primeiro.", em Inter Tight 23 px
+   escuro (antes era um texto pequeno, difícil de ler).
+3. **Boas-vindas** ("mais chamativo, mais bonito... o mascote camaleão que o Josué fez"): faixa mais alta (168 px no
+   1440, 150 no 1280), degradê lima, título de 36 px, botão escuro em tecla e o camaleão do Josué animado (parado,
+   piscando e olhando em volta), saindo por cima do cartão. Arquivos tirados de `docs/mascote/animacao/` do ramo
+   `claude/compassionate-galileo-r6foxn` e reduzidos por programa: `inicio/pista/cm-ola.webp` (640 px, 12 quadros por
+   segundo, 1,4 MB; `enc3.py`) e `cm-ola-parado.webp` (para "reduzir movimento"). Nenhuma imagem gerada.
+4. **Meta da semana** ("um quadrado preto, como estava antes... botões mais bonitos"): o degradê escuro da rodada 14
+   (`#3B352C`, `#2B2722`, `#221F1A`) com letras claras; 50, 100, 150 e 200 em teclas grandes com borda de baixo, que
+   afundam ao tocar; a meta atual aparece apertada, em lima; número da meta em lima, barra e colunas dos dias claras.
+5. **Meus resultados** ("um quadrado branco, que não tem nada acontecendo... o mascote... um degradê"): degradê lima
+   no canto do cartão e, enquanto não há simulado, o camaleão da pista com o balão "Bora correr?" (decorativo, some
+   quando há bandeiras). Leitura minha do "quadrado branco": o cabeçalho claro do cartão; não pus um segundo mascote.
+6. **Acabamento do cartão da prova** ("quadrado em cima e redondo embaixo"): sem prova não há abas, então os quatro
+   cantos de fora ficam com 24 px; com a prova o cartão volta à forma de pasta com a aba.
+7. **21st.dev como apoio** (só estrutura e comportamento, busca grátis; nada copiado, tudo construído com o CSS do
+   projeto): campo de busca com sugestões — Suggestive Search, https://21st.dev/@user_hardp/components/suggestive-search;
+   Autocomplete, https://21st.dev/@cubby-ui/components/autocomplete; Component Search,
+   https://21st.dev/@uiable/components/component-search; pílulas de sugestão — Suggestions,
+   https://21st.dev/@serafimcloud/components/suggestions; opções em cartão — Radio Card,
+   https://21st.dev/@mahmoudilyan/components/radio-card, e Radio Group, https://21st.dev/@originui/components/radio-group;
+   teclas que afundam — Press Depth, https://21st.dev/@ddoemonn/components/press-depth, e Tactile 3D Button,
+   https://21st.dev/@bidyut10/components/three-d-button; faixa de boas-vindas com ilustração — Welcome Banner,
+   https://21st.dev/@uiable/components/welcome-banner.
+8. **Cartões fechados do plano** ("ele fica comido... A sombra tá comendo na borda"): medido na rodada 17, o cartão
+   fechado tinha 121 a 127 px e a sombra do objeto (144% da largura do objeto) encostava na borda, que corta o que
+   passa. Agora 148 px (1440) e 132 px (1280), objeto de 78 e 70 px, e o "Adicionar" mais estreito para compensar.
+
+Conferido: `t18.cjs` (329 verificações em 1440, 1280 e no artefato com toque, incluindo axe) e `reg16.cjs` (156),
+todas passando; prints vistos nas duas larguras; revisão independente: feita (nenhum defeito grave; 3 médios e 9 leves, todos corrigidos: a tela pulava ao abrir, a lista vazia da busca, o camaleão em baixa resolução e pouco fluido, entre outros). Não conferido: Safari do iPad de
+verdade, Lighthouse (é protótipo no artefato, não é o site) e tema escuro (fora por ordem do Aaron).
+
+Correções vindas da revisão independente: alturas finais reservadas no CSS (o salto de layout ao abrir caiu de 0,187
+para 0,08, o mesmo da rodada 17); busca sem resultado mostra a frase fora da lista (axe); camaleão reexportado mais
+largo e mais fluido; o rótulo "Sua prova" sai enquanto não há prova (o título já diz); "Escolher a prova" leva o foco
+ao campo de busca; o foco só segue para os anos quando a escolha veio do teclado; "rio" traz UERJ e IME primeiro; ao
+lado de cada prova aparece sempre a cidade e o estado. Já vinham de antes e ficaram: os anos da prova com 42 px de
+altura (abaixo de 44) e o nome acessível do botão de busca do topo.
+
+Para o Josué decidir: o mascote (ainda proposta) nas boas-vindas e na pista; boas-vindas mais altas que o Continue;
+Meta escura; botões em tecla, diferentes do botão liso do site; catálogo de provas da busca; textos novos; no site,
+trocar o WebP animado pelo vídeo leve do mascote. Conflito já registrado que continua: sombra nos ícones do plano
+(DESIGN.md, 09/11: "Sem sombra em nenhum ícone"; o Aaron mandou ter sombra).
+
+## Rodada 17: primeiro acesso (22/12/2026, 17:55)
+O Aaron respondeu "certo" à rodada 16 e pediu, pelas palavras dele: "o continue de onde parou, ele só é para aparecer
+quando a gente inicia alguma matéria... pode ter alguma mensagem escrita, comece seus estudos... considere você um
+profissional de copywriting do mais alto nível... Em plano de hoje... esse plano de hoje escrito, o texto, ele ainda
+fica perdido ali... Talvez você pode colocar ele dentro de uma caixinha, um círculozinho... A meta da semana, eu
+preciso que você pense uma forma da gente montar essa meta da semana quando a gente quiser... Sua preparação para a
+Unesp, isso só deve aparecer quando eu escolher a prova... e meus resultados, eu acho que você pode esticar a tela.
+Então, tem algumas coisas que vão aparecer na tela só quando eu começar a fazer."
+
+O que mudou (só opção 2, tema claro, 1440 e 1280), por cima da rodada 16:
+- **Primeiro acesso** (`?aluno=novo`, o padrão): o cartão de cima pergunta "Qual prova você vai fazer?" com sete
+  provas (ENEM, Unesp, Fuvest, Unicamp, UFRGS, UFMG, UnB); o canhoto lima diz para que serve a escolha.
+- **Boas-vindas no lugar do Continue:** cartão `.nv-cont.bv17` com a folha de respostas 3D (objeto que já existia),
+  título, uma frase e o botão "Escolher a matéria", que leva ao plano. Três textos para o Aaron escolher
+  (`mudaTexto17(1|2|3)`): "Boas-vindas ao Aprendice", "Comece seus estudos", "Sua aprovação começa por uma questão".
+  O "Continue de onde parou" só aparece depois que o aluno clica em "Começar" num cartão do plano.
+- **Título do Plano de hoje numa cápsula** (`.pc15-cab`): os livros, o título, a contagem e a pausa numa peça só,
+  clara (papel) ou escura (a cor da aba da prova), `mudaPlano17('clara'|'escura')`.
+- **Meta da semana criada na caixa:** convite "Quantas questões você quer resolver por semana?" com 50, 100, 150 e
+  200; criada, mostra 0 de N, o ritmo por dia e o botão "Mudar" (reabre a escolha, com "Cancelar").
+- **Preparação com mensagem de início** (ajuste das 18:22; o Aaron viu a primeira versão, em que o bloco sumia, e
+  mandou: "Não remova da tela totalmente, substituiria por uma mensagem de início, para começarmos"): sem prova o
+  bloco fica na tela, com a rosca apagada, a frase "Escolha a prova e veja aqui os temas que mais caem nela." e o
+  botão "Escolher a prova" (`.p15.vazia17`, `.pe17-p`, `.pe17-bt`); "Meus resultados" fica ao lado, sem bandeiras,
+  e o botão "Fazer o primeiro simulado" só entra depois da prova (uma chamada por vez). Com a prova, a Preparação
+  mostra 0 de 72 temas e "Por onde começar" (as três matérias com mais temas). A forma anterior (sem o bloco, e os
+  resultados na linha inteira) continua em `?prep17=some` / `mudaPrep17('some')`, só para comparar.
+- **Já estudando** (`?aluno=ativo`): a tela da rodada 16, com a cápsula e o "Mudar" na meta.
+- Telas de passagem coerentes: Configurações mostra a meta e a prova escolhidas; Simulados sem notas inventadas
+  para quem ainda não fez nenhum.
+
+Para o Josué decidir: a meta criada e mudada no Início (hoje vem do cadastro; os valores são suposição minha); a
+prova escolhida no Início; os blocos que só aparecem com o uso; "esticar" lido como "ocupa a linha inteira enquanto
+a Preparação não está".
+
+Conferência: `t17.cjs` (232 testes: 1440, 1280 e a página do artefato em iPad deitado, em pé e computador, com
+toque) e `reg16.cjs` (156 testes da rodada 16 sobre o estado "já estudando"), todos passando; prints em 1440 e 1280.
+Revisor independente (`revisor-design`): 1 grave, 5 médios, 5 leves. Corrigidos: foco invisível do botão de pausa na
+cápsula escura (contorno lima) e o brilho branco dele; camaleão na chegada com "reduzir movimento" (agora na
+largada); "Escolher a matéria" que ficava na tela com o plano montado (sai) e focava a Revisão (foca a primeira
+matéria); três chamadas para a prova (ficou uma); caixa da meta mudando de altura (302 e 295 px fixos); vão entre a
+cápsula e os cartões (12 px nas duas larguras); boas-vindas mais alta que o Continue (133 px as duas); provas com
+46 px (44, como pede o toque); botões da meta quase brancos (papel da casa); 2 px cortados no fim da prévia.
+Ficou como está: com a cápsula (56 px), a tela de quem já estuda desce 8 px abaixo do plano em relação à rodada 16;
+o texto 3 das boas-vindas tem duas frases (é uma das opções para o Aaron escolher).
+Não conferido: Safari de iPad de verdade (só Chromium com toque), Lighthouse e tema escuro (fora por ordem do Aaron).
+Fontes em `fonte-rodada-17/`: `r17.css`, `r17.js`, `r17.py`, `r17_comparacao.py`, `r17_indice.py`, `t17.cjs`,
+`reg16.cjs`, `ver17.cjs`, `inicio-pro17.html`.
+
+## Rodada 16: títulos variados e plano sem caixa (22/12/2026, 16:59)
+O Aaron viu a rodada 15 (com os títulos no marca-texto) e pediu, pelas palavras dele: "os títulos com um ícone e esse
+negócio verde embaixo está muito repetitivo. Eu quero que você dê uma variada... Do flashcards pode tirar. Da meta da
+semana pode deixar. A preparação da Unesp pode tirar. E meus resultados também pode tirar esse ícone. Sobre o plano de
+hoje, tava mais legal como tava antes, só com os quadrados passando, sem ele estar dentro de uma caixa... tá dando
+muita impressão de tela de login da Apple... O retângulo de biologia, quando ele está fechado, está muito grande...
+o site está comendo no final, eu não consigo arrastar até o final para ver 100% tudo."
+
+O que mudou (só opção 2, tema claro, 1440 e 1280), por cima da rodada 15:
+- **Plano de hoje sem caixa:** `.bp-caixa9.pc15` sem fundo, borda, sombra nem barra dos lados; os cartões ficam sobre
+  o papel, com o canto de 18 px e a sombra do cartão do site. Fileira de 272 px (era 320); cartão fechado com 127 px
+  no 1440 e 121 no 1280 (`--bp-g: 6` e `4.8`; menos que isso o nome da matéria em 24 px não cabe).
+- **Títulos variados:** Plano de hoje e "O que você vai estudar hoje?" com os livros e a marca lima; Continue de onde
+  parou só com a marca; Flashcards liso; Meta da semana com o alvo e "da semana" em `--lapis`; Meus resultados sem
+  objeto, com a marca virando um traço fino embaixo de "resultados"; Sua preparação / para a Unesp em duas linhas, a
+  de baixo em `--lapis`.
+- **Prévia de página inteira:** os quadros da comparação têm a altura do conteúdo (sem rolagem por dentro) e o quadro
+  do artefato acompanha; quem rola é só a página do artefato. Ao abrir outra tela (Simulados, passagem), a página vai
+  para o alto da janela e, na volta, retorna ao ponto anterior. O menu lateral fica com a altura de uma tela.
+  Motivo: com a janela de 1440 x 900 rolando dentro da página, no toque o fim ficava fora de alcance.
+
+Arquivos (em `fonte-rodada-16/`): `r16.css`, `r16.py` (monta `inicio/pro16.html` a partir de `pro15.html`),
+`r16_indice.py` (seção `inicio-r16` no topo do artefato), `inicio-pro16.html` (comparação), `t16.cjs` (202 testes,
+com iPad deitado, em pé e computador, com toque), `fim16.cjs` e `ipad16.cjs` (prints). Resposta do Aaron em
+`prototipos/inicio-op2-16`. Nada foi ao site; só entra com o Sim do Josué.
+
+Revisor independente (22/12, 17:20): 1 grave, 2 médios e 4 leves, todos tratados. Grave: ao trocar de tela ou usar os
+botões de cima, a barra presa do artefato cobria o alto da prévia; o ponto de chegada agora desconta a altura dela.
+Sem Lighthouse (prévia no artefato) e sem Safari de iPad de verdade (o toque foi conferido no Chromium).
+
 ## Rodada 15: o Início com a cara do resto do site (22/12/2026, 13:32)
 As rodadas 10 a 14 foram feitas pela sessão Designer Início (registro em `../../estado/inicio.md`). O Aaron viu a 14
 e pediu, pelas palavras dele: "mantenha a opção que tinha do plano de estudos onde ficava alternando... isso aparece
@@ -42,6 +301,15 @@ junção com "Alterações simulado Aaron" está pendente); o menu da prévia se
 tamanho do título do tema no cartão, que muda com o comprimento; o degradê lima e os cartões tingidos da prévia
 dos flashcards (escolha da rodada, por causa dos "fades" que o Aaron pediu). Sem Lighthouse: é prévia no artefato,
 não tela do site.
+
+**Correção dos títulos (22/12/2026, 15:42):** o Aaron viu a rodada 15 e mandou: "arruma esse título, tá muito feio...
+Você tinha feito o título de uma forma com um tracinho verde na última palavra que tinha ficado bonito. Todos esses
+títulos estão horríveis." Voltou o título marca-texto da rodada 14 em todos os blocos (pincelada lima atrás da última
+parte e o objeto 3D ao lado): Plano de hoje (livros), Flashcards (fichas), Meta da semana (alvo), Meus resultados
+(cronômetro), Sua preparação para a Unesp (barras, em duas linhas na caixa estreita) e Continue de onde parou.
+Tamanhos: 30 px em 1440 e 26 px em 1280; 24 e 22 px nas caixas estreitas. O título liso do site continua à mão em
+`?tit=app`. Testes: 162 de 162. Versão do artefato: `1797964939-a368`. Lição: o título liso da aba da matéria não
+serve para o Início; "a cara do resto do app" vale para caixas, grade e botões, não para os títulos.
 
 Resposta do Aaron: `prototipos/inicio-op2-15` (campos `tela`, `pista`, `comentario`). Versão do artefato:
 `1797957165-a328`. Fontes em `fonte-rodada-15/`. Custo: nenhum.

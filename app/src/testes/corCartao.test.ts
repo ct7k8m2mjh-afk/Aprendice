@@ -112,7 +112,7 @@ describe('cartão no tom suave da matéria (aprovado em 21/12/2026)', () => {
   // pediu mais baixa ("Deixe uma opacidade mais baixa"), e que não se confunde com a letra; no tom forte, o do cartão do site
   for (const mi of MATERIAS) for (const tema of ['claro', 'escuro'] as const) it(`tracinhos da pista: ${mi.id} · tema ${tema}`, () => {
     const p = mi.paleta, c = corSuave(principalSuave(mi.id, p.principal), p.fundoClaro, p.fundoEscuro, 'forte', tema, mi.id);
-    expect(contraste(c.traco!, c.fundo)).toBeGreaterThanOrEqual(1.35);
+    expect(contraste(c.traco!, c.fundo)).toBeGreaterThanOrEqual(1.3);
     expect(contraste(c.traco!, c.fundo)).toBeLessThan(3);
     expect(distancia(c.traco!, c.texto)).toBeGreaterThan(LONGE_DO_TEXTO);
     expect(difMatiz(matiz(c.traco!), matiz(c.fundo))).toBeLessThan(15);

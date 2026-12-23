@@ -43,6 +43,15 @@ describe('agrupamento dos capítulos do índice nas 6 áreas', () => {
     expect(mi.casas.map((c) => c.n)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
     expect(mi.total.topicos).toBe(geralMat.topicos.length);
   });
+  it('o índice segue a mesma ordem do tabuleiro: o sumário e o "Próximo" do livro contam a mesma história', () => {
+    expect(caps.map((c) => c.capitulo)).toEqual(ag.areas.flatMap((a) => a.casas.flatMap((c) => c.capitulos.map((x) => x.capitulo))));
+  });
+  it('o básico vem antes do que depende dele', () => {
+    const pos = new Map(geralMat.topicos.map((t, i) => [t.id, i]));
+    for (const [antes, depois] of [['M09.5', 'G14'], ['M09.1', 'G15'], ['M08.6', 'M08.1'], ['M04.2', 'G07'], ['M05.2', 'G07'], ['M05.2', 'G08'], ['G05', 'M05.1'], ['M11.6', 'M11.1'], ['G22', 'G21']]) {
+      expect(pos.get(antes)!, `${antes} antes de ${depois}`).toBeLessThan(pos.get(depois)!);
+    }
+  });
   it('o arquivo publicado (o que o site carrega) tem os mesmos capítulos do índice', () => {
     let pub: RevisaoGeral | null = null;
     try { pub = ler<RevisaoGeral>(join(RAIZ, 'app/public/conteudo/mat/revisao/geral.json')); } catch { /* sem conversão: o teste acima já cobre o índice */ }
@@ -65,15 +74,14 @@ describe('agrupamento dos capítulos do índice nas 6 áreas', () => {
   });
 });
 
-describe('união dos nomes quase iguais do índice', () => {
-  it('"Função do 1.º e 2.º grau" entra em "Função do 1.º e do 2.º grau"; "Exponencial e logaritmo" em "Exponenciais e logaritmos"', () => {
-    const mi = montaMateria(ag, {});
-    const f = casaDe(mi, 'Função do 1.º e do 2.º grau'), e = casaDe(mi, 'Exponenciais e logaritmos');
-    expect(f.capitulos).toEqual(['Função do 1.º e do 2.º grau', 'Função do 1.º e 2.º grau']);
-    expect(f.total).toBe(idsDe('Função do 1.º e do 2.º grau').length + idsDe('Função do 1.º e 2.º grau').length);
-    expect(e.capitulos).toEqual(['Exponenciais e logaritmos', 'Exponencial e logaritmo']);
-    expect(e.total).toBe(6);
-    expect(mi.casas.some((c) => c.nome === 'Função do 1.º e 2.º grau' || c.nome === 'Exponencial e logaritmo')).toBe(false);
+describe('capítulos que viram uma casa só', () => {
+  it('dois capítulos viram uma casa só com `une`, com os tópicos dos dois', () => {
+    const g = agrupaEmAreas(caps, [{ nome: 'Z', casas: [{ nome: 'Probabilidade', une: ['Análise combinatória'] }] }]);
+    expect(g.areas[0].casas[0].capitulos.map((c) => c.capitulo)).toEqual(['Probabilidade', 'Análise combinatória']);
+  });
+  it('o índice não tem mais capítulos de nome quase igual', () => {
+    const chave = (n: string) => n.toLowerCase().replace(/\b(do|e|da|de)\b/g, '').replace(/ais?\b|al\b/g, '').replace(/s\b/g, '').replace(/\s+/g, ' ').trim();
+    expect(new Set(caps.map((c) => chave(c.capitulo))).size).toBe(caps.length);
   });
   it('o nome repetido na tabela não entra duas vezes', () => {
     const g = agrupaEmAreas(caps, [{ nome: 'Z', casas: [{ nome: 'Radiciação', une: ['Radiciação'] }] }]);
@@ -83,7 +91,7 @@ describe('união dos nomes quase iguais do índice', () => {
 
 describe('progresso por casa (estado do aluno, sem campo novo)', () => {
   const ts = 1_800_000_000_000;
-  it('tópico estudado: lido no resumo, ou lição com todas as paradas em "Entendi"', () => {
+  it('tópico estudado: lido no resumo, ou lição com todas as paradas lidas ("Entendi" e "Ainda não" de antes contam como lida)', () => {
     const geral: ProgressoGeral = { 'M01.1': { lido: ts, ts }, 'M01.2': { marc: true, ts } };
     expect(progressoTopico('M01.1', geral, undefined)).toEqual({ feito: true, comecado: true });
     expect(progressoTopico('M01.2', geral, undefined)).toEqual({ feito: false, comecado: false }); // marcado para rever não é estudado
@@ -91,8 +99,11 @@ describe('progresso por casa (estado do aluno, sem campo novo)', () => {
     expect(progressoTopico('M10.4', {}, todas, PARADAS['M10.4'])).toEqual({ feito: true, comecado: true });
     const parte: ProgressoLivro = { t: { 'M10.4': { est: { porque: { e: 'ok', ts }, radiano: { e: 'dep', ts } } } } };
     expect(progressoTopico('M10.4', {}, parte, PARADAS['M10.4'])).toEqual({ feito: false, comecado: true });
+    // R9 (dono, 21/12/2026): o que estava salvo como "Ainda não" ('dep') é lido como parada lida
     const soDep: ProgressoLivro = { t: { 'M10.4': { est: { radiano: { e: 'dep', ts } } } } };
-    expect(progressoTopico('M10.4', {}, soDep, PARADAS['M10.4'])).toEqual({ feito: false, comecado: false });
+    expect(progressoTopico('M10.4', {}, soDep, PARADAS['M10.4'])).toEqual({ feito: false, comecado: true });
+    const todasMisturadas: ProgressoLivro = { t: { 'M10.4': { est: Object.fromEntries(PARADAS['M10.4'].map((id, i) => [id, { e: i % 2 ? 'dep' as const : 'ok' as const, ts }])) } } };
+    expect(progressoTopico('M10.4', {}, todasMisturadas, PARADAS['M10.4'])).toEqual({ feito: true, comecado: true });
     // paradas anteriores ao "Zerar o progresso" não contam
     const zerado: ProgressoLivro = { t: { 'M10.4': { est: { porque: { e: 'ok', ts } }, zerado: ts + 1 } } };
     expect(progressoTopico('M10.4', {}, zerado, PARADAS['M10.4'])).toEqual({ feito: false, comecado: false });
@@ -110,18 +121,17 @@ describe('progresso por casa (estado do aluno, sem campo novo)', () => {
     const geral: ProgressoGeral = {};
     idsDe('Conjuntos numéricos').forEach((id) => { geral[id] = { lido: ts, ts }; });
     geral[idsDe('Matemática financeira')[0]] = { lido: ts, ts };
-    // a casa unida só fica completa com os tópicos dos dois nomes do índice
-    idsDe('Função do 1.º e do 2.º grau').forEach((id) => { geral[id] = { lido: ts, ts }; });
+    idsDe('Equações e sistemas').slice(1).forEach((id) => { geral[id] = { lido: ts, ts }; });
     const livro: ProgressoLivro = { t: { 'M10.4': { est: { porque: { e: 'ok', ts } } } } };
     const mi = montaMateria(ag, { geral, livro, paradas: PARADAS });
     expect(casaDe(mi, 'Conjuntos numéricos').estado).toBe('ok');
     expect(casaDe(mi, 'Conjuntos numéricos').feitos).toBe(6);
     expect(casaDe(mi, 'Matemática financeira')).toMatchObject({ estado: 'meio', feitos: 1 });
-    expect(casaDe(mi, 'Função do 1.º e do 2.º grau')).toMatchObject({ estado: 'meio', feitos: 5, total: 6 });
+    expect(casaDe(mi, 'Equações e sistemas')).toMatchObject({ estado: 'meio', feitos: 3, total: 4 });
     expect(casaDe(mi, 'Trigonometria')).toMatchObject({ estado: 'meio', feitos: 0 });
     expect(casaDe(mi, 'Estatística').estado).toBe('novo');
     expect(mi.total.completos).toBe(1);
-    expect(mi.total.feitos).toBe(12);
+    expect(mi.total.feitos).toBe(10);
   });
 });
 
@@ -135,11 +145,6 @@ describe('casa atual ("Você está aqui")', () => {
     expect(topicoParaContinuar(mi)?.id).toBe('M10.4');
     expect(linhaEstado(mi.atual!)).toBe('Você está aqui. 0 de 6 tópicos estudados.');
     expect(linhaCentro(mi)).toBe('Casa 15 de 30. Nenhum capítulo completo ainda.');
-  });
-  it('tópico de um nome unido: a casa atual é a casa unida', () => {
-    const id = idsDe('Exponencial e logaritmo')[0];
-    const mi = montaMateria(ag, { livro: { t: {}, ult: { id, ts: 1 } } });
-    expect(mi.atual?.nome).toBe('Exponenciais e logaritmos');
   });
   it('sem histórico (ou com um tópico que não existe mais), a primeira casa', () => {
     expect(montaMateria(ag, {}).atual?.n).toBe(1);

@@ -4,15 +4,16 @@
  * docs/revisao-site/atelie/revisao-livro/prototipo-tabuleiro/). Regras puras aqui (testadas em materiaInteira.test.ts):
  * - os capítulos do índice da revisão (os mesmos do sumário do livro, `agrupaPorCapitulo` de geral.json) entram nas
  *   6 áreas do tabuleiro, cada um exatamente uma vez; as áreas são só rótulo de interface, não conteúdo novo;
- * - os nomes quase iguais do índice viram uma casa só ("Função do 1.º e 2.º grau" entra em "Função do 1.º e do 2.º grau");
+ * - o índice está na ordem de estudo e na mesma sequência das áreas e casas daqui (22/12/2026): o sumário, o "Próximo" do
+ *   livro e o tabuleiro contam a mesma história; capítulos de nome quase igual podem virar uma casa só com `une`;
  * - o progresso vem do estado do aluno, sem campo novo: um tópico está estudado quando foi marcado como lido no resumo
- *   (EstadoMateria.geral) ou, se tem lição em passos, quando todas as paradas estão em "Entendi" (EstadoMateria.livro);
+ *   (EstadoMateria.geral) ou, se tem lição em passos, quando todas as paradas estão lidas (EstadoMateria.livro);
  * - "Você está aqui" = o capítulo do último tópico aberto no livro (ProgressoLivro.ult); sem histórico, o primeiro;
  * - a busca acha capítulos e tópicos sem diferenciar acento, por palavra inteira ou começo de palavra.
  */
 import type { MateriaId } from '../dados/tipos';
 import type { Capitulo, ProgressoGeral, TopicoGeral } from './revisaoGeral';
-import { nrm, temTok, tokens, type ProgressoLivro } from './revisaoLivro';
+import { estDaLicao, nrm, temTok, tokens, type ProgressoLivro } from './revisaoLivro';
 
 /* ============================================================ áreas (dado de interface) */
 
@@ -25,12 +26,12 @@ export interface AreaDef { nome: string; casas: CasaDef[] }
  * duas no lado de cima, uma à direita, duas embaixo e uma à esquerda. Os nomes são os do índice (docs/revisao/mat/geral.json).
  */
 export const AREAS_MAT: readonly AreaDef[] = [
-  { nome: 'Números e álgebra', casas: [{ nome: 'Conjuntos numéricos' }, { nome: 'Radiciação' }, { nome: 'Teoria elementar dos conjuntos' }, { nome: 'Expressões numéricas e algébricas' }, { nome: 'Matemática financeira' }, { nome: 'Lógica e sistemas de numeração' }] },
-  { nome: 'Funções', casas: [{ nome: 'Introdução às funções' }, { nome: 'Função do 1.º e do 2.º grau', une: ['Função do 1.º e 2.º grau'] }, { nome: 'Funções' }, { nome: 'Exponenciais e logaritmos', une: ['Exponencial e logaritmo'] }, { nome: 'Sequências numéricas' }] },
+  { nome: 'Números e álgebra', casas: [{ nome: 'Conjuntos numéricos' }, { nome: 'Radiciação' }, { nome: 'Teoria dos conjuntos' }, { nome: 'Expressões numéricas e algébricas' }, { nome: 'Matemática financeira' }, { nome: 'Lógica e sistemas de numeração' }] },
+  { nome: 'Funções', casas: [{ nome: 'Introdução às funções' }, { nome: 'Equações e sistemas' }, { nome: 'Funções' }, { nome: 'Exponenciais e logaritmos' }, { nome: 'Sequências numéricas' }] },
   { nome: 'Geometria plana e trigonometria', casas: [{ nome: 'Introdução à Geometria plana' }, { nome: 'Triângulos' }, { nome: 'Áreas e polígonos' }, { nome: 'Trigonometria' }, { nome: 'Razão de divisão de segmento' }, { nome: 'Isometrias' }] },
-  { nome: 'Geometria espacial e analítica', casas: [{ nome: 'Geometria espacial' }, { nome: 'Geometria posicional e poliedros' }, { nome: 'Corpos redondos' }, { nome: 'Geometria analítica' }, { nome: 'Cônicas' }] },
-  { nome: 'Contagem e estatística', casas: [{ nome: 'Análise combinatória e probabilidade' }, { nome: 'Probabilidade' }, { nome: 'Análise combinatória' }, { nome: 'Estatística' }] },
-  { nome: 'Álgebra avançada', casas: [{ nome: 'Álgebra linear' }, { nome: 'Polinômios e números complexos' }, { nome: 'Equações polinomiais' }, { nome: 'Polinômios' }] },
+  { nome: 'Geometria espacial e analítica', casas: [{ nome: 'Geometria espacial' }, { nome: 'Geometria posicional e poliedros' }, { nome: 'Pirâmide regular e inscrições' }, { nome: 'Geometria analítica' }, { nome: 'Cônicas' }] },
+  { nome: 'Contagem e estatística', casas: [{ nome: 'Análise combinatória' }, { nome: 'Fatorial e binômio de Newton' }, { nome: 'Probabilidade' }, { nome: 'Estatística' }] },
+  { nome: 'Álgebra avançada', casas: [{ nome: 'Álgebra linear' }, { nome: 'Polinômios' }, { nome: 'Equações polinomiais' }, { nome: 'Números complexos' }] },
 ];
 
 /** Matérias que têm "a matéria inteira" no livro, com as áreas de cada uma. */
@@ -96,18 +97,19 @@ export interface MateriaInteira {
   total: { casas: number; topicos: number; feitos: number; completos: number };
 }
 
-/** O que o aluno já fez em um tópico: estudado (lido, ou lição com todas as paradas em "Entendi") e começado. */
+/** O que o aluno já fez em um tópico: estudado (lido, ou lição com todas as paradas lidas) e começado. Parada lida = a
+ *  que tem estado salvo: 'ok' ou, do tempo em que o livro perguntava, 'dep' (R9, dono, 21/12/2026). */
 export function progressoTopico(id: string, geral: ProgressoGeral | undefined, livro: ProgressoLivro | undefined, paradas?: readonly string[]): { feito: boolean; comecado: boolean } {
   const lido = !!geral?.[id]?.lido;
   const pl = livro?.t?.[id];
-  let entendidas = 0;
+  let lidas = 0;
   if (paradas && paradas.length && pl?.est) {
-    const zerado = pl.zerado || 0;
-    for (const p of paradas) { const e = pl.est[p]; if (e && e.e === 'ok' && e.ts > zerado) entendidas++; }
+    const zerado = pl.zerado || 0, est = estDaLicao(id, pl);
+    for (const p of paradas) { const e = est[p]; if (e && (e.e === 'ok' || e.e === 'dep') && e.ts > zerado) lidas++; }
   }
-  const licaoCompleta = !!paradas && paradas.length > 0 && entendidas === paradas.length;
+  const licaoCompleta = !!paradas && paradas.length > 0 && lidas === paradas.length;
   const feito = lido || licaoCompleta;
-  return { feito, comecado: feito || entendidas > 0 };
+  return { feito, comecado: feito || lidas > 0 };
 }
 
 export function estadoCasa(topicos: readonly { feito: boolean; comecado: boolean }[]): EstadoCasa {

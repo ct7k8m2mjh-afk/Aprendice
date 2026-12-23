@@ -1892,9 +1892,10 @@ def unitins(ano, sem, ordem=('Física', 'Biologia', 'Matemática', 'História', 
         'corte': [r'(?i)^REDA[ÇC][ÃA]O$', r'(?i)^TEXTOS DE APOIO$', r'(?i)^FOLHA DE RASCUNHO', r'(?i)^RASCUNHO',
                   r'^(F[ÍI]SICA|BIOLOGIA|MATEM[ÁA]TICA|HIST[ÓO]RIA|GEOGRAFIA|QU[ÍI]MICA|L[ÍI]NGUA PORTUGUESA|LITERATURA( BRASILEIRA)?)$',
                   r'^(F[íi]sica|Biologia|Matem[áa]tica|Hist[óo]ria|Geografia|Qu[íi]mica|L[íi]ngua Portuguesa( e Literatura( Brasileira)?)?|Literatura( Brasileira)?)$'],
-        'suporte': [r'(?i)(responda|responder)\b.*\bquest[õo]es', r'(?i)^textos? para as quest', r'(?i)^(leia|read) .*\bquest[õo]es',
+        'suporte': [r'(?i)(responda|responder)\b.*\bquest[õo]es', r'(?i)^textos? para (as )?quest', r'(?i)^(leia|read) .*\bquest[õo]es',
                     r'(?i)^Leia (o|a|os|as)\b.*(para responder|e responda)', r'(?i)^Textos? para responder'],
         'gabarito': gab, 'area_do_gabarito': True, 'area': lambda n: nomes[(n - 1) // 5],
+        'apagar_molduras': True,   # a moldura da coluna passava por cima das letras da borda (22/12/2026)
     }
 
 

@@ -51,7 +51,8 @@ export function perdeDestaque(tr: Transcricao | undefined): boolean {
 /**
  * Prosa e versos no mesmo parágrafo (revisão de 20/11/2026, N13): o bloco de versos em negrito ou itálico que começa e
  * termina em linha própria ("…Chico Buarque.\n**Procurando bem\n…\nSó a bailarina que não tem**\nNeste trecho…") vira
- * um bloco separado, como na prova. O texto não muda: só é repartido nas quebras em volta do bloco.
+ * um bloco separado, como na prova. O texto não muda: só é repartido nas quebras em volta do bloco. Destaque que cabe numa
+ * linha só ("Tem cabelo duro\n**Sarará crioulo**") não parte a estrofe (22/12/2026).
  */
 export function blocosDoParagrafo(t: string): string[] {
   if (!t.includes('\n') || !/\*\*|~~/.test(t)) return [t];
@@ -59,14 +60,14 @@ export function blocosDoParagrafo(t: string): string[] {
   const out: string[] = [];
   let atual: string[] = [], neg = false, ita = false;
   for (let i = 0; i < ls.length; i++) {
-    const l = ls[i];
-    const abre = !neg && !ita && /^\s*(\*\*|~~)/.test(l);
-    if (abre && atual.length) { out.push(atual.join('\n')); atual = []; }
-    const antes = neg || ita;
+    const l = ls[i], antes = neg || ita;
     for (const mk of l.match(/\*\*|~~/g) || []) { if (mk === '**') neg = !neg; else ita = !ita; }
+    // só abre bloco a marca que segue na linha de baixo: verso com uma palavra (ou a linha toda) em destaque fica na estrofe dele
+    const abre = !antes && (neg || ita) && /^\s*(\*\*|~~)/.test(l);
+    if (abre && atual.length) { out.push(atual.join('\n')); atual = []; }
     atual.push(l);
     // o bloco marcado (de várias linhas) fecha no fim desta linha: o que vem depois é outro bloco
-    const fecha = (antes || abre) && !neg && !ita && /(\*\*|~~)\s*$/.test(l) && (antes || atual.length > 1);
+    const fecha = antes && !neg && !ita && /(\*\*|~~)\s*$/.test(l);
     if (fecha && i < ls.length - 1) { out.push(atual.join('\n')); atual = []; }
   }
   if (atual.length) out.push(atual.join('\n'));
