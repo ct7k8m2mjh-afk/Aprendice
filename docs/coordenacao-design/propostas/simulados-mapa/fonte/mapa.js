@@ -11,6 +11,8 @@
   const M = window.MAPA;
   /* versão clara e colorida: cada região do país leva um tom de uma cor de matéria do site */
   const COR = document.documentElement.dataset.visual === 'cor';
+  /* com resultados: o bloco "Meus resultados" aparece embaixo, depois que o aluno termina um simulado */
+  const RES = document.documentElement.dataset.res === '1';
   const REG = {}; for (const [r, us] of Object.entries({ N: 'AC AM AP PA RO RR TO', NE: 'AL BA CE MA PB PE PI RN SE', CO: 'DF GO MS MT', SE: 'ES MG RJ SP', S: 'PR RS SC' })) for (const u of us.split(' ')) REG[u] = r;
   const icone = (n, tam = 20) => `<svg class="ic" viewBox="0 0 24 24" width="${tam}" height="${tam}" aria-hidden="true" focusable="false"><path d="${I[n] || ''}"/></svg>`;
   const $ = (s, r = document) => r.querySelector(s);
@@ -81,7 +83,7 @@
 
   /* ---------- estado da tela ---------- */
   /* uf: estado aberto; zona: grupo de cidades vizinhas em que o mapa chegou mais perto; lugar: cidade com mais de uma prova (a lista aparece no cartão); prova: a prova escolhida */
-  const st = { uf: null, zona: null, lugar: null, prova: null, busca: '', escolhida: null, materia: null, qtd: 20, faltaMateria: false, aviso: '' };
+  const st = { uf: null, zona: null, lugar: null, prova: null, busca: '', escolhida: null, materia: null, qtd: 20, faltaMateria: false, aviso: '', res: null };
   const sel = {}; // o que o aluno trocou em cada prova: { ano, ed, parte }
   const escolhaDe = (o) => {
     const s = sel[o.escola] || {};
@@ -367,21 +369,63 @@
     const feita = (id, nome, ano, pct) => { const erradas = Math.round(q(id) * (100 - pct) / 100);
       return { chave: `erradas:${id}`, nome: `${nome} ${ano}`, sit: `${pct}% de acertos`, acao: 'Refazer erradas', titulo: `${nome} ${ano} · erradas`, texto: `Aqui você refaz as ${erradas} questões que errou.` }; };
     const c = COMECADA['enem-2025:d1'];
+    if (RES) return [{ chave: 'enem-2025:d1', nome: 'ENEM 2025 · 1º dia', sit: `${c.feitas} de 90 respondidas`, acao: 'Continuar', principal: true, titulo: 'ENEM 2025', texto: `Aqui o simulado continua: questão ${c.questao}, com ${c.resta} no relógio.` },
+      ...FEITAS.map(([id, nome, ano, pct]) => ({ chave: `res:${id}`, res: id, nome: `${nome} ${ano}`, sit: `${pct}% de acertos`, acao: 'Ver resultado' }))];
     return [{ chave: 'enem-2025:d1', nome: 'ENEM 2025 · 1º dia', sit: `${c.feitas} de 90 respondidas`, acao: 'Continuar', principal: true, titulo: 'ENEM 2025', texto: `Aqui o simulado continua: questão ${c.questao}, com ${c.resta} no relógio.` },
       feita('fuvest-2025', 'Fuvest', '2025', 64), feita('enem-2024', 'ENEM', '2024', 72), feita('famerp-2025', 'Famerp', '2025', 81)];
+  };
+  /* ---------- bloco 4: meus resultados (só depois de terminar um simulado). Os números são de exemplo, repartidos pelas questões de cada matéria da prova ---------- */
+  const FEITAS = [['famerp-2025', 'Famerp', '2025', 81, '18 de dezembro', `4${NB}h${NB}31`, `18${NB}dez`], ['enem-2024', 'ENEM', '2024', 72, '6 de dezembro', `9${NB}h${NB}05`, `6${NB}dez`], ['fuvest-2025', 'Fuvest', '2025', 64, '22 de novembro', `4${NB}h${NB}12`, `22${NB}nov`]];
+  const JEITO = { por: 1.12, ing: 1.15, his: 1.08, geo: 1.05, fs: 1.1, bio: 1, mat: .92, qui: .82, fis: .72 };
+  const resultado = ([id, nome, ano, pct, dia, tempo]) => {
+    const e = (window.PROVAS || []).flatMap((o) => o.eds).find((x) => x.id === id), erradas = Math.round(e.q * (100 - pct) / 100), certas = e.q - erradas;
+    const ids = MATS.map((m) => m[0]).filter((m) => e.a[m]);
+    let v = ids.map((m) => Math.min(e.a[m], e.a[m] * pct / 100 * JEITO[m])); const soma = v.reduce((x, y) => x + y, 0);
+    v = v.map((x, i) => Math.min(e.a[ids[i]], x * certas / soma));
+    const c = v.map(Math.floor); let falta = certas - c.reduce((x, y) => x + y, 0);
+    const ordem = ids.map((m, i) => i).sort((i, j) => (v[j] - c[j]) - (v[i] - c[i]));
+    for (let k = 0; falta > 0 && k < 6 * ids.length; k++) { const i = ordem[k % ids.length]; if (c[i] < e.a[ids[i]]) { c[i]++; falta--; } }
+    const mats = ids.map((m, i) => ({ id: m, nome: MATS.find((x) => x[0] === m)[1], certas: c[i], total: e.a[m] }));
+    const piores = mats.filter((m) => m.total >= 4).sort((a, b) => a.certas / a.total - b.certas / b.total).slice(0, 2);
+    return { id, nome: `${nome} ${ano}`, pct, dia, tempo, q: e.q, certas, erradas, mats, piores };
+  };
+  const desenhaRes = () => { const b4 = $('#b4'); if (!RES) { b4.hidden = true; return; } b4.hidden = false;
+    const area = $('#res-area'), feitas = aluno === 'novo' ? [] : FEITAS;
+    b4.classList.toggle('sem-res', !feitas.length);
+    if (!feitas.length) { area.innerHTML = '<p class="r-vazio" id="res-vazio">Termine um simulado e veja aqui a sua nota e os acertos por matéria.</p>'; return; }
+    if (!feitas.some((f) => f[0] === st.res)) st.res = feitas[0][0];
+    const r = resultado(feitas.find((f) => f[0] === st.res)), e = st.escolhida;
+    area.innerHTML = `<div class="chips r-abas" role="radiogroup" aria-label="Qual simulado">${feitas.map(([id, nome, ano, pct]) => `<button type="button" role="radio" class="chip" data-r="${id}" data-k="res:${id}" aria-checked="${id === st.res}" tabindex="${id === st.res ? 0 : -1}" aria-label="${esc(nome)} ${ano}, ${pct}% de acertos">${esc(nome)} ${ano}<span class="num">${pct}%</span></button>`).join('')}</div>
+      <div class="r-cartao" id="r-cartao">
+        <div class="r-nota">
+          <h3 class="r-nome">${esc(r.nome)}</h3>
+          <p class="r-dia">Feito em ${r.dia}</p>
+          <p class="r-pct num" aria-hidden="true">${r.pct}<small>%</small></p>
+          <p class="r-certas num"><b>${r.certas} de ${r.q}</b> questões certas</p>
+          <dl class="r-fatos num"><div><dt>Tempo</dt><dd>${r.tempo}</dd></div><div><dt>Para refazer</dt><dd>${r.erradas}</dd></div></dl>
+          <div class="r-acoes"><button type="button" class="tecla lima r-ir" data-ri="erradas" data-k="ri:erradas">Refazer erradas<span class="seta" aria-hidden="true">${icone('seta', 18)}</span></button>
+            <button type="button" class="liso quieto" data-ri="correcao" data-k="ri:correcao">Ver correção</button></div>
+          ${e && e.onde === 'res' && e.chave === r.id ? nota(e.texto) : ''}
+        </div>
+        <div class="r-mats">
+          <p class="r-frase">Você errou mais em <b>${esc(r.piores[0].nome)}</b> e <b>${esc(r.piores[1].nome)}</b>.</p>
+          <ul class="r-barras" aria-label="Acertos por matéria">${r.mats.map((m) => `<li style="--m:var(--m-${m.id});--s:var(--s-${m.id})"><span class="r-m">${esc(m.nome)}</span><span class="r-v num">${m.certas} de ${m.total}</span><span class="r-trilho" aria-hidden="true"><i style="width:${Math.max(3, Math.round(m.certas / m.total * 100))}%"></i></span></li>`).join('')}</ul>
+          ${feitas.length > 1 ? `<div class="r-evo"><span class="r-evo-t" id="r-evo-t">Sua evolução</span><ol class="num" aria-labelledby="r-evo-t">${[...feitas].reverse().map(([id, nome, ano, pct, , , curto]) => `<li${id === st.res ? ' class="agora"' : ''}><b>${pct}%</b><span>${esc(nome)} · ${curto}</span></li>`).join('')}</ol></div>` : ''}
+        </div>
+      </div>`;
   };
   let hist = [];
   const desenhaHist = () => { hist = historico(); const e = st.escolhida;
     $('#hist-area').innerHTML = hist.length ? `<ul class="hist" id="hist">${hist.map((h) => `<li><div class="h-txt"><b>${h.nome}</b><span class="num">${h.sit}</span></div>
       <button type="button" class="${h.principal ? 'tecla lima' : 'liso'}" data-h="${h.chave}" data-k="h:${h.chave}" aria-label="${esc(h.acao)}: ${esc(h.nome)}">${h.acao}</button>${e && e.onde === 'hist' && e.chave === h.chave ? nota(e.texto) : ''}</li>`).join('')}</ul>`
-      : '<p class="h-vazio" id="hist-vazio">Seu primeiro simulado aparece aqui, com a nota e as questões para refazer.</p>';
+      : `<p class="h-vazio" id="hist-vazio">${RES ? 'O simulado que você começar fica aqui, para continuar de onde parou.' : 'Seu primeiro simulado aparece aqui, com a nota e as questões para refazer.'}</p>`;
   };
 
   /* ---------- pinta tudo e anda entre os níveis ---------- */
   /** redesenha a tela pelo estado; com voo, a câmera vai até o nível novo */
   const pinta = (foco, comVoo = true) => {
     const alvo = camAlvo();
-    pintaPinos(alvo); pintaMapa(); pintaTrilha(); pintaCartao(); desenhaB2(); desenhaHist();
+    pintaPinos(alvo); pintaMapa(); pintaTrilha(); pintaCartao(); desenhaB2(); desenhaHist(); desenhaRes();
     camada.classList.toggle('apos-voo', comVoo && !reduz.matches);
     if (comVoo) voa(alvo); else aplica();
     foca(foco);
@@ -517,7 +561,13 @@
     });
     /* bloco 3 */
     $('#b3').addEventListener('click', (ev) => { const b = ev.target.closest('[data-h]'); if (!b) return; const h = hist.find((x) => x.chave === b.dataset.h);
+      if (h.res) { st.res = h.res; st.escolhida = null; pinta(`res:${h.res}`, false); $('#b4').scrollIntoView({ block: 'nearest', behavior: reduz.matches ? 'auto' : 'smooth' }); return; }
       escolhe({ onde: 'hist', chave: h.chave, titulo: h.titulo, texto: h.texto }, b.dataset.k); });
+
+    $('#b4').addEventListener('click', (ev) => {
+      const a = ev.target.closest('[data-r]'); if (a) { st.res = a.dataset.r; st.escolhida = null; pinta(a.dataset.k, false); return; }
+      const b = ev.target.closest('[data-ri]'); if (!b) return; const r = resultado(FEITAS.find((f) => f[0] === st.res));
+      escolhe({ onde: 'res', chave: r.id, titulo: r.nome, texto: b.dataset.ri === 'erradas' ? `Aqui você refaz as ${r.erradas} questões que errou em ${esc(r.nome)}.` : `Aqui abre a correção de ${esc(r.nome)}, questão por questão.` }, b.dataset.k); });
 
     /* o palco muda de tamanho: a câmera volta ao lugar do nível, sem voo */
     new ResizeObserver(() => { const r = palco.getBoundingClientRect(); if (Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1) return;
@@ -543,6 +593,7 @@
       materia: st.materia, quantidade: st.qtd, aluno, estados: Object.keys(porUf).length, total: provas.length }),
     uf: (u) => vaiUf(u), prova: (e) => vaiProva(e), volta, brasil: () => vaiBrasil(),
     limpa: () => { for (const k of Object.keys(sel)) delete sel[k]; Object.assign(st, { materia: null, qtd: 20, faltaMateria: false }); vaiBrasil(); },
+    resultado: (id) => { if (id && FEITAS.some((f) => f[0] === id)) { st.res = id; pinta(null, false); } return RES && aluno !== 'novo' ? resultado(FEITAS.find((f) => f[0] === (st.res || FEITAS[0][0]))) : null; },
     aluno: (a) => { if (a === 'novo' || a === 'ativo') { aluno = a; st.escolhida = null; pinta(null, false); } return aluno; },
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();

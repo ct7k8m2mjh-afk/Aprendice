@@ -6,8 +6,9 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent.parent / 'fonte'
 import os
-COR = os.environ.get('VARIANTE') == 'cor'
-SAIDA = Path(os.environ.get('SAIDA') or (AQUI.parent / 'pagina' / ('simulados-mapa-cor.html' if COR else 'simulados-mapa.html')))
+RES = os.environ.get('VARIANTE') == 'res'
+COR = RES or os.environ.get('VARIANTE') == 'cor'
+SAIDA = Path(os.environ.get('SAIDA') or (AQUI.parent / 'pagina' / ('simulados-mapa-res.html' if RES else 'simulados-mapa-cor.html' if COR else 'simulados-mapa.html')))
 PAGINA = Path('/tmp/claude-0/s/103782816177/scratchpad/aaron/pagina')
 PROPOSTA = Path('/home/user/Aprendice/docs/coordenacao-design/propostas/simulados-provas')
 BLOCOS = Path('/home/user/Aprendice/docs/coordenacao-design/propostas/simulados-blocos/fonte')
@@ -33,7 +34,7 @@ js = js.replace('/*ICONES*/{}/*FIM*/', icones).replace('/*LOGO*/{}/*FIM*/', logo
 assert '/*FIM*/' not in js
 
 html = (AQUI / 'mapa.html').read_text(encoding='utf-8')
-for marca, valor in [('/*FONTES*/', fontes), ('/*CSS*/', (BLOCOS / 'sim.css').read_text(encoding='utf-8')), ('/*CSS-MAPA*/', (AQUI / 'mapa.css').read_text(encoding='utf-8') + ((AQUI / 'mapa-cor.css').read_text(encoding='utf-8') if COR else '')),
+for marca, valor in [('/*FONTES*/', fontes), ('/*CSS*/', (BLOCOS / 'sim.css').read_text(encoding='utf-8')), ('/*CSS-MAPA*/', (AQUI / 'mapa.css').read_text(encoding='utf-8') + ((AQUI / 'mapa-cor.css').read_text(encoding='utf-8') if COR else '') + ((AQUI / 'mapa-res.css').read_text(encoding='utf-8') if RES else '')),
                      ('/*DADOS*/', dados), ('/*MAPA*/', mapa), ('/*JS*/', js)]:
     assert html.count(marca) == 1, marca
     html = html.replace(marca, valor)
@@ -41,6 +42,9 @@ if COR:
     assert html.count('<html lang="pt-BR">') == 1
     html = html.replace('<html lang="pt-BR">', '<html lang="pt-BR" data-visual="cor">').replace('<title>Simulados no mapa · proposta</title>', '<title>Simulados no mapa, claro e colorido · proposta</title>')
 assert '</script>' not in dados and '</script>' not in js and '</script>' not in mapa
+if RES:
+    assert html.count('data-visual="cor">') == 1
+    html = html.replace('data-visual="cor">', 'data-visual="cor" data-res="1">').replace('claro e colorido · proposta</title>', 'com resultados · proposta</title>')
 SAIDA.parent.mkdir(parents=True, exist_ok=True)
 SAIDA.write_text(html, encoding='utf-8')
 print(SAIDA, len(html.encode()), 'bytes')

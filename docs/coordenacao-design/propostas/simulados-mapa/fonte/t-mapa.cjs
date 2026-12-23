@@ -141,7 +141,9 @@ const AXE = fs.readFileSync('/home/user/Aprendice/app/node_modules/axe-core/axe.
   await p.locator('[data-m="qui"]').click(); await p.locator('[data-n="30"]').click(); await p.locator('#b2-ir').click();
   t('simulado por conteúdo: Química, 30', (await p.textContent('#b2-nota')) === 'Aqui você escolhe os conteúdos: Química, 30 questões.');
   t('seus simulados: 4 linhas', (await p.$$eval('#hist li', (x) => x.length)) === 4);
-  await p.locator('[data-h="erradas:fuvest-2025"]').click(); t('refazer erradas: recado', (await p.textContent('#hist .nota')).startsWith('Aqui você refaz as'));
+  /* na página com resultados, o botão do histórico abre o resultado embaixo, e o "Refazer erradas" mora no cartão do resultado */
+  if (await p.evaluate(() => document.documentElement.dataset.res === '1')) { await p.locator('[data-h="res:fuvest-2025"]').click(); await p.waitForTimeout(700); await p.locator('[data-ri="erradas"]').click(); t('refazer erradas: recado', (await p.textContent('#b4 .nota')).startsWith('Aqui você refaz as')); await p.evaluate(() => scrollTo(0, 0)); }
+  else { await p.locator('[data-h="erradas:fuvest-2025"]').click(); t('refazer erradas: recado', (await p.textContent('#hist .nota')).startsWith('Aqui você refaz as')); }
   t('sem erro na página (mouse)', p.erros.length === 0, p.erros.join(' | '));
   await p.context().close();
 
@@ -205,7 +207,7 @@ const AXE = fs.readFileSync('/home/user/Aprendice/app/node_modules/axe-core/axe.
 
   /* ---- 6. aluno novo e página inteira ---- */
   p = await abre({}, '?aluno=novo&inteira=1');
-  t('aluno novo: histórico vazio com convite', (await p.textContent('#hist-vazio')).startsWith('Seu primeiro simulado aparece aqui'));
+  t('aluno novo: histórico vazio com convite', /^(Seu primeiro simulado aparece aqui|O simulado que você começar fica aqui)/.test(await p.textContent('#hist-vazio')));
   await p.evaluate(() => window.__mapa21.prova('ENEM')); await para(p); t('aluno novo: ENEM começa, não continua', (await p.textContent('#c-ir')) === 'Começar');
   t('página inteira: sem rolagem por dentro', await p.evaluate(() => document.documentElement.classList.contains('inteira') && [...document.querySelectorAll('.principal, .conteudo, .casca')].every((x) => x.scrollHeight <= x.clientHeight + 1)));
   t('gancho de troca de aluno', await p.evaluate(() => window.__mapa21.aluno('ativo') === 'ativo' && document.querySelectorAll('#hist li').length === 4));
