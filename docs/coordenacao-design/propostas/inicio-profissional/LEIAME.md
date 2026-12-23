@@ -4,6 +4,92 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), nas primeiras propostas da página (a mais nova em cima),
 com antes e depois, claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
+## Rodada 20: camaleão que acena e inscrição da prova (23/12/2026, 13:23)
+Pedido do Aaron: "eu quero que você utilize todos os aplicativos e meios de design e coisa 3D possível que você tem...
+para você trabalhar nesse camaleão do início. Eu quero que esse camaleão tenha uma animação... Ele vai estar meio que
+invisível, vai estar camuflado, né, ali na caixa. E aí ele vai aparecer e dar um oizinho... bem natural, bem fluido.
+Não quero que ele fique travado"; e "Assim que a pessoa escolher a prova dela, eu quero que você coloque a inscrição, o
+site de inscrição da prova ali nesse card verde... Independente da prova que for". (O terceiro pedido da mesma
+mensagem, a aba Simulados em blocos, está em `../simulados-blocos/LEIAME.md`.) Feito só na opção 2, tema claro, 1440 e
+1280, por cima da rodada 19 (`fonte-rodada-20/`: `r20.css` + `r20.js` + `r20.py`).
+
+1. **Camaleão das boas-vindas.** Antes era uma imagem animada (`cm-ola.webp`) que já aparecia pronta. Agora ele começa
+   camuflado na caixa (meio transparente, na cor do degradê lima, só o olho nítido) por 1,5 s, a cor volta a partir do
+   olho em 1,7 s, ele levanta a pata e acena, e fica num laço parado (respira e pisca). Tocar nele (ou Enter) faz
+   acenar de novo. Depois de três voltas do laço (uns 15 s) sem ninguém mexer, ele descansa parado e o mouse em cima
+   do banner o acorda. Fora da tela ele dorme; com "reduzir movimento", ou se o vídeo falhar, fica a imagem parada
+   (e os vídeos nem são baixados). Em rede lenta ele espera no máximo 2,5 s, aparece sem acenar e acena quando o
+   vídeo chega.
+   - **De onde veio o aceno:** vídeo gerado no Higgsfield (modelo `seedance_2_5`, 1080p, trabalho
+     `4e295fd8-7bdb-42bf-969f-edccfe78dd2b`), com a imagem do próprio mascote do Josué (`adulto-chao.png`, mídia
+     `67572d00-f499-4487-b4f2-3dc4369fbc9c`) como primeiro e último quadro, para o laço fechar. Dois rascunhos antes
+     (`155d42eb-…`, recusado; `083a6308-829e-4047-a670-7cf86bcd280d`, aceito). **Custo: 132 créditos** (18 + 18 + 96;
+     teto declarado do lote: 140).
+   - **Como toca:** o fundo foi recortado por programa (`aceno.py`, que usa o `anima_chao.py` do Josué sem mudar) e o
+     vídeo guarda a cor em cima e a transparência embaixo (704 × 352, 24 quadros por segundo), em MP4 e WebM; um
+     `<canvas>` junta os dois, pinta a camuflagem e a cor que se espalha, e troca do aceno para o laço com 170 ms de
+     fusão. Emenda do laço: 0,4 px de diferença média. O desenho acompanha o vídeo (24 pinturas por segundo, não uma
+     a cada quadro da tela) e cada vídeo tem um quadro-chave só, para a textura não pulsar. Arquivos novos:
+     `cm-aceno.mp4` (0,9 MB) e `.webm` (0,75 MB), `cm-parado.mp4` (0,6 MB) e `.webm` (0,5 MB), `cm-inicio.webp` (42 KB).
+   - **Mão do aceno recolorida por programa** (`mao.py`): o vídeo gerado trouxe a palma creme, com dedos e unhas de
+     gente; a palma foi levada para o verde-oliva das patas, sem gerar o vídeo de novo.
+   - Toque no fim do laço (onde a pose está longe da do aceno): o laço fecha depressa (4×) e só então ele acena, em
+     vez de fundir duas poses.
+   - A coluna do texto do banner andou 24 px para a direita (22 no 1280), para a pata do aceno não encostar no título.
+2. **Inscrição na parte verde.** Depois de escolher a prova, o pé da parte verde vira um cupom com "Inscrição" e o site
+   oficial (ex.: fuvest.br), que abre em outra aba; quando outra instituição faz a inscrição, isso fica escrito
+   ("Inscrição pela Vunesp", "Inscrição pelo Cebraspe"). A parte verde continua com 296 px nos três estados (sem
+   data, campo aberto, com data); para caber, o número dos dias passou de 78 para 70 px. Prova fora da tabela: o
+   cupom não aparece.
+   Tabela de 19 provas, endereços conferidos em 23/12/2026:
+
+   | Prova | Site que aparece | Observação |
+   |---|---|---|
+   | ENEM | enem.inep.gov.br | Página do Participante |
+   | Fuvest | fuvest.br | |
+   | Unesp | vunesp.com.br | a Vunesp faz o vestibular |
+   | Unicamp | comvest.unicamp.br | |
+   | UFRGS | vestibular.ufrgs.br | |
+   | UFMG | ufmg.br | não tem vestibular próprio (SiSU e Seriado): vai para a página de formas de ingresso |
+   | UnB | cebraspe.org.br | o Cebraspe faz o vestibular |
+   | UERJ | vestibular.uerj.br | |
+   | UFPR | nc.ufpr.br | |
+   | UFSC | coperve.ufsc.br | |
+   | UEL | cops.uel.br | |
+   | UECE | cev.uece.br | |
+   | UFRR | cpv.ufrr.br | |
+   | Santa Casa, Einstein, Famema, São Camilo | vunesp.com.br | a Vunesp faz o vestibular |
+   | ITA | vestibular.ita.br | |
+   | IME | ime.eb.mil.br | |
+
+Na página de aprovação: botão novo "Ver o camaleão de novo" (repete a entrada e leva a tela até ele) e duas respostas
+separadas (camaleão; inscrição), gravadas em `prototipos/inicio-op2-20`. As rodadas 14 a 19 continuam na página, mas
+agora só carregam quando a pessoa rola até elas (a página abria 12 telas pesadas de uma vez e ficava lenta).
+
+Conferido: testes `t20.cjs` em três partes (1440: 220 de 220; 1280: 220 de 220; página do artefato:
+52 de 52) e `reg16.cjs` com o axe (156 de 156); fotos olhadas das quatro fases do camaleão, do cupom nos estados sem
+data, com data e com foco, de 1366 de largura e de "reduzir movimento". Revisão independente (agente `revisor-design`,
+que não fez o trabalho): 3 graves, 5 médios e 7 leves; corrigidos os 3 graves (imagem parada encolhida a 96 px com
+"reduzir movimento"; camaleão grande demais entre 1361 e 1439 px; laço parado gastando 30% do processador), os 5
+médios (fusão com cauda dupla no toque, mão creme, foco cortado nos cantos do cupom, peso e rede lenta, número dos
+dias pequeno) e 4 leves. **Não conferido:** Safari, iPad e Firefox de verdade (o caminho WebM), Lighthouse, os 19
+endereços abertos de dentro desta rede (o ambiente só alcança alguns) e o tema escuro (fora, por ordem do Aaron).
+
+Para o Josué decidir:
+- **Mascote animado no Início** (ainda proposta; o mascote na tela veio por ordem do Aaron na rodada 18) e os 132
+  créditos gastos no vídeo.
+- **Peso:** 2,8 MB de vídeo a mais no site (o navegador baixa só um dos dois formatos: 1,5 MB em MP4).
+- **A entrada repete a cada vez que a tela abre** (camuflado, aparece, acena). Se cansar, dá para mostrar só na
+  primeira visita do dia.
+- **Mão recolorida por programa:** se o Josué preferir, o aceno pode ser gerado de novo com a pata certa (custa
+  créditos).
+- **Tabela de inscrição:** hoje são 19 provas; o site tem 57 instituições, então falta completar a tabela e alguém
+  conferir os endereços todo ano. Em 23/12/2026 as inscrições de 2027 já estavam fechadas: os links levam à página
+  oficial do vestibular de cada uma, não a um formulário aberto. UFMG sem vestibular próprio; Unesp, Santa Casa,
+  Einstein, Famema e São Camilo pela Vunesp; UnB pelo Cebraspe.
+- **Link para fora do site** dentro do cartão da prova (abre em outra aba).
+- O que já estava aberto nas rodadas 17 a 19 (a rodada 19 segue sem resposta do Aaron).
+
 ## Rodada 19: novos ajustes (23/12/2026, 01:08)
 Sete pedidos do Aaron sobre a rodada 18, com três prints (o cartão Sua preparação vazio, a emenda do preto com o
 verde de perto e a cápsula "Plano de hoje"). Feitos só na opção 2, tema claro, 1440 e 1280, por cima da rodada 18
