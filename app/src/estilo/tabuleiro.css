@@ -37,6 +37,8 @@
 /* no escuro, a casa completa fica num tom médio da área (o tom claro inteiro ofuscava) */
 .lv-mi .lv-casa{--tb-ok:var(--lv-ac);--tb-ok-ink:var(--lv-a-ink)}
 [data-theme='dark'] .lv-mi .lv-casa{--tb-ok:color-mix(in srgb,var(--lv-ac) 46%,#0C0F1A);--tb-ok-ink:#F2F4FA}
+/* e ganha um fio no tom claro da área: sem ele, o tom médio se confundia com a mesa e casas completas vizinhas viravam uma faixa só */
+[data-theme='dark'] .lv-mi .lv-casa.lv-ok:not(.lv-atual){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lv-ac) 82%,#0C0F1A)}
 .lv-mi .lv-cs-ok{position:absolute;right:9px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--tb-ok-ink);display:grid;place-items:center}
 .lv-mi .lv-cs-ok svg{width:11px;height:11px;fill:none;stroke:var(--tb-ok);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* a casa em foco (a da carta) */
@@ -55,7 +57,6 @@
 .lv-mi .lv-casa.lv-atual .lv-cs-pp i{background:color-mix(in srgb,var(--lv-p-ink) 30%,var(--lv-p))}
 .lv-mi .lv-casa.lv-atual .lv-cs-pp i.lv-f{background:var(--lv-p-ink)}
 .lv-mi .lv-casa:focus-visible{outline:2.5px solid var(--tinta);outline-offset:2px;z-index:4}
-[data-theme='dark'] .lv-mi .lv-casa:focus-visible{outline-color:#fff}
 .lv-mi .lv-peao{position:absolute;right:6px;top:-9px;width:36px;height:48px;z-index:2;pointer-events:none;overflow:visible}
 /* a primeira linha do nome dá a volta no pé do peão */
 .lv-mi .lv-casa.lv-atual .lv-cs-nm::before{content:'';float:right;width:34px;height:5px}
@@ -74,6 +75,7 @@
 .lv-mi .lv-filtrando .lv-casa:not(.lv-acha)::after{opacity:.74}
 .lv-mi .lv-filtrando .lv-casa.lv-atual:not(.lv-acha)::after{opacity:.45}
 .lv-mi .lv-filtrando .lv-casa.lv-acha:not(.lv-atual){box-shadow:inset 0 0 0 3px var(--lv-p);z-index:2}
+.lv-mi .lv-filtrando .lv-casa.lv-acha.lv-ok:not(.lv-atual){box-shadow:inset 0 0 0 3px var(--tb-ok-ink)}
 
 /* ---------- centro: o nome da matéria, as áreas e a carta ---------- */
 .lv-mi .lv-centro{grid-column:2/var(--cols);grid-row:2/var(--lins);position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr);gap:20px;min-width:0;min-height:0;
@@ -136,7 +138,8 @@
   .lv-mi .lv-casa{padding-block:8px}
   .lv-mi .lv-cs-n{font-size:20px}.lv-mi .lv-cs-nm{margin-top:3px;font-size:13.5px;line-height:1.14}
   .lv-mi .lv-tabu{--tb-sobe:1.04}
-  .lv-mi .lv-peao{width:33px;height:44px;top:-9px}.lv-mi .lv-casa.lv-atual .lv-cs-nm::before{width:31px;height:6px}
+  /* o peão termina onde o nome começa: o nome não precisa dar a volta nem descer (em 1280x720, com 3 linhas, encostava na barra) */
+  .lv-mi .lv-peao{width:30px;height:40px;top:-9px}.lv-mi .lv-casa.lv-atual .lv-cs-nm::before{display:none}
   .lv-mi .lv-casa.lv-l-dir .lv-peao,.lv-mi .lv-casa.lv-l-esq .lv-peao,.lv-mi .lv-casa.lv-q3 .lv-peao,.lv-mi .lv-casa.lv-q4 .lv-peao{width:27px;height:36px;top:-5px}
   .lv-mi .lv-centro{gap:14px;padding:16px 30px 28px}
   .lv-mi .lv-cab .lv-nome{font-size:40px}
@@ -158,7 +161,7 @@
   .lv-mi .lv-cs-pp{height:6px}
   .lv-mi .lv-cs-ok{width:17px;height:17px;right:7px;top:6px}.lv-mi .lv-cs-ok svg{width:9px;height:9px}
   .lv-mi .lv-tabu{--tb-sobe:1.03}
-  .lv-mi .lv-peao{width:29px;height:39px;top:-8px;right:5px}.lv-mi .lv-casa.lv-atual .lv-cs-nm::before{width:27px;height:8px}
+  .lv-mi .lv-peao{width:29px;height:39px;top:-8px;right:5px}.lv-mi .lv-casa.lv-atual .lv-cs-nm::before{display:block;width:27px;height:8px}
   .lv-mi .lv-casa.lv-l-dir .lv-peao,.lv-mi .lv-casa.lv-l-esq .lv-peao,.lv-mi .lv-casa.lv-q3 .lv-peao,.lv-mi .lv-casa.lv-q4 .lv-peao{width:23px;height:31px;top:-6px}
   .lv-mi .lv-centro{gap:10px;padding:10px 26px 22px}
   .lv-mi .lv-cab .lv-nome{font-size:34px}
