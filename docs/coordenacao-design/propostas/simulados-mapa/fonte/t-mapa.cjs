@@ -207,7 +207,7 @@ const AXE = fs.readFileSync('/home/user/Aprendice/app/node_modules/axe-core/axe.
 
   /* ---- 6. aluno novo e página inteira ---- */
   p = await abre({}, '?aluno=novo&inteira=1');
-  t('aluno novo: histórico vazio com convite', /^(Seu primeiro simulado aparece aqui|O simulado que você começar fica aqui|Os simulados que você começar aparecem aqui)/.test(await p.textContent('#hist-vazio')));
+  t('aluno novo: histórico vazio com convite', /^(Seu primeiro simulado aparece aqui|O simulado que você começar fica aqui|Os simulados que você começar aparecem aqui|Aqui aparecem os seus simulados)/.test(await p.textContent('#hist-vazio')));
   await p.evaluate(() => window.__mapa21.prova('ENEM')); await para(p); t('aluno novo: ENEM começa, não continua', (await p.textContent('#c-ir')) === 'Começar');
   t('página inteira: sem rolagem por dentro', await p.evaluate(() => document.documentElement.classList.contains('inteira') && [...document.querySelectorAll('.principal, .conteudo, .casca')].every((x) => x.scrollHeight <= x.clientHeight + 1)));
   t('gancho de troca de aluno', await p.evaluate(() => window.__mapa21.aluno('ativo') === 'ativo' && document.querySelectorAll('#hist li').length === 4));

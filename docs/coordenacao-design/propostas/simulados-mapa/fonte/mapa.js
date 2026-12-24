@@ -15,6 +15,8 @@
   const RES = document.documentElement.dataset.res === '1';
   /* rodada 24: seta de voltar no cartão, camaleão no cartão vazio e opções de visual dos cartões */
   const R24 = document.documentElement.dataset.r24 === '1';
+  /* rodada 25: camaleão com pescoço num cartão mais trabalhado; "Meus resultados" em ingressos */
+  const R25 = document.documentElement.dataset.r25 === '1';
   const REG = {}; for (const [r, us] of Object.entries({ N: 'AC AM AP PA RO RR TO', NE: 'AL BA CE MA PB PE PI RN SE', CO: 'DF GO MS MT', SE: 'ES MG RJ SP', S: 'PR RS SC' })) for (const u of us.split(' ')) REG[u] = r;
   const icone = (n, tam = 20) => `<svg class="ic" viewBox="0 0 24 24" width="${tam}" height="${tam}" aria-hidden="true" focusable="false"><path d="${I[n] || ''}"/></svg>`;
   const $ = (s, r = document) => r.querySelector(s);
@@ -410,6 +412,27 @@
     const r = resultado(feitas.find((f) => f[0] === st.res)), e = st.escolhida, fracas = r.piores.map((m) => m.id);
     /* a evolução vai do mais antigo ao mais novo e é onde se troca de simulado; cabem os MAX_EVO mais novos (os outros estão em "Seus simulados") */
     const evo = feitas.slice(0, MAX_EVO).reverse();
+    b4.classList.toggle('solto', R25);
+    if (R25) {
+      /* os 3 mais novos, do mais novo ao mais antigo; a maior nota leva "a melhor"; tocar num ingresso abre o detalhe embaixo */
+      const tres = feitas.slice(0, 3), top = Math.max(...tres.map((f) => f[3])), iTop = tres.findIndex((f) => f[3] === top), dif = tres[0][3] - tres[tres.length - 1][3];
+      if (!tres.some((f) => f[0] === st.res)) { st.res = tres[0][0]; return desenhaRes(); }
+      const sel = tres.findIndex((f) => f[0] === st.res);
+      const sub = tres.length > 1 ? `Os últimos ${tres.length}, do mais novo ao mais antigo.${dif > 0 ? ` A nota subiu <b class="r-sobe">${dif} ${dif === 1 ? 'ponto' : 'pontos'}</b> desde o primeiro.` : ''}` : 'O seu primeiro resultado.';
+      area.innerHTML = `<p class="r-sub num">${sub}</p>
+        <div class="r-pilha num" role="radiogroup" aria-label="Seus últimos resultados">${tres.map(([id, nome, ano, pct, , tempo, curto], k) => `<button type="button" role="radio" class="r-bi${tres.length > 1 && k === iTop ? ' melhor' : ''}" data-r="${id}" data-k="res:${id}" aria-checked="${id === st.res}" tabindex="${id === st.res ? 0 : -1}" aria-label="${esc(nome)} ${ano}, ${pct}% de acertos${tres.length > 1 && k === iTop ? ', a sua melhor nota' : ''}, ${curto}"><span class="r-be"><b>${esc(nome)} ${ano}</b><span>Prova inteira, ${curto}, <i>em ${tempo} min</i></span></span><span class="r-bd"><span class="r-bn"><b>${pct}</b><small>%</small></span>${tres.length > 1 && k === iTop ? '<em>a melhor</em>' : ''}</span></button>`).join('')}</div>
+        <div class="r-det" id="r-cartao" style="--sel:${sel};--n:${tres.length}">
+          <div class="r-topo">
+            <div class="r-dc"><h3 class="r-nome">${esc(r.nome)}</h3><p class="r-certas num"><b>${r.certas} de ${r.q}</b> questões certas</p></div>
+            <div class="r-acoes"><button type="button" class="tecla lima r-ir" data-ri="erradas" data-k="ri:erradas">Refazer as ${r.erradas} erradas<span class="seta" aria-hidden="true">${icone('seta', 18)}</span></button>
+              <button type="button" class="liso quieto" data-ri="correcao" data-k="ri:correcao">Ver correção</button></div>
+          </div>
+          ${e && e.onde === 'res' && e.chave === r.id ? nota(e.texto) : ''}
+          <p class="r-frase">Suas matérias mais fracas: <b>${esc(r.piores[0].nome)}</b> e <b>${esc(r.piores[1].nome)}</b>.</p>
+          <ul class="r-barras" aria-label="Acertos por matéria">${r.mats.map((m) => `<li${fracas.includes(m.id) ? ' class="fraca"' : ''} style="--m:var(--m-${m.id});--s:var(--s-${m.id})"><span class="r-m">${esc(m.nome)}</span><span class="r-v num">${m.certas} de ${m.total}</span><span class="r-trilho" aria-hidden="true"><i style="width:${Math.max(3, Math.round(m.certas / m.total * 100))}%"></i></span></li>`).join('')}</ul>
+        </div>`;
+      return;
+    }
     area.innerHTML = `<div class="r-cartao" id="r-cartao">
         <div class="r-nota">
           <h3 class="r-nome">${esc(r.nome)}</h3>
@@ -430,9 +453,11 @@
   let hist = [];
   let histHtml = null;
   const desenhaHist = () => { hist = historico(); const e = st.escolhida;
+    if (R25 && !$('#t3 .t2')) $('#t3').innerHTML = 'Seus <span class="t2">simulados</span>';
     if (RES && aluno !== 'novo' && !FEITAS.some((f) => f[0] === st.res)) st.res = FEITAS[0][0];
     const h = hist.length ? `<ul class="hist" id="hist">${hist.map((h) => `<li><div class="h-txt"><b>${h.nome}</b><span class="num">${h.sit}</span></div>
       <button type="button" class="${h.principal ? 'tecla lima' : 'liso'}" data-h="${h.chave}" data-k="h:${h.chave}"${h.res ? ` aria-pressed="${h.res === st.res}"` : ''} aria-label="${esc(h.acao)}: ${esc(h.nome)}">${h.acao}</button>${e && e.onde === 'hist' && e.chave === h.chave ? nota(e.texto) : ''}</li>`).join('')}</ul>`
+      : R25 ? '<div class="h-cena"><p class="h-vazio h-fala" id="hist-vazio"><b>Aqui aparecem os seus simulados.</b> <span>Comece um e continue de onde parou.</span></p><span class="h-bil a" aria-hidden="true"></span><span class="h-bil b" aria-hidden="true"></span><span class="espia2" aria-hidden="true"></span></div>'
       : R24 ? '<div class="h-novo"><p class="h-vazio h-balao" id="hist-vazio">Os simulados que você começar aparecem aqui.</p><span class="espia" aria-hidden="true"></span></div>'
       : `<p class="h-vazio" id="hist-vazio">${RES ? 'O simulado que você começar fica aqui, para continuar de onde parou.' : 'Seu primeiro simulado aparece aqui, com a nota e as questões para refazer.'}</p>`;
     $('#b3').classList.toggle('novo', R24 && !hist.length);

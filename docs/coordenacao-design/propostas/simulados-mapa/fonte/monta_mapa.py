@@ -6,10 +6,11 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent.parent / 'fonte'
 import os
-R24 = os.environ.get('VARIANTE') == 'r24'
+R25 = os.environ.get('VARIANTE') == 'r25'
+R24 = R25 or os.environ.get('VARIANTE') == 'r24'
 RES = R24 or os.environ.get('VARIANTE') == 'res'
 COR = RES or os.environ.get('VARIANTE') == 'cor'
-SAIDA = Path(os.environ.get('SAIDA') or (AQUI.parent / 'pagina' / ('simulados-mapa-r24.html' if R24 else 'simulados-mapa-res.html' if RES else 'simulados-mapa-cor.html' if COR else 'simulados-mapa.html')))
+SAIDA = Path(os.environ.get('SAIDA') or (AQUI.parent / 'pagina' / ('simulados-mapa-r25.html' if R25 else 'simulados-mapa-r24.html' if R24 else 'simulados-mapa-res.html' if RES else 'simulados-mapa-cor.html' if COR else 'simulados-mapa.html')))
 PAGINA = Path('/tmp/claude-0/s/103782816177/scratchpad/aaron/pagina')
 PROPOSTA = Path('/home/user/Aprendice/docs/coordenacao-design/propostas/simulados-provas')
 BLOCOS = Path('/home/user/Aprendice/docs/coordenacao-design/propostas/simulados-blocos/fonte')
@@ -35,7 +36,7 @@ js = js.replace('/*ICONES*/{}/*FIM*/', icones).replace('/*LOGO*/{}/*FIM*/', logo
 assert '/*FIM*/' not in js
 
 html = (AQUI / 'mapa.html').read_text(encoding='utf-8')
-for marca, valor in [('/*FONTES*/', fontes), ('/*CSS*/', (BLOCOS / 'sim.css').read_text(encoding='utf-8')), ('/*CSS-MAPA*/', (AQUI / 'mapa.css').read_text(encoding='utf-8') + ((AQUI / 'mapa-cor.css').read_text(encoding='utf-8') if COR else '') + ((AQUI / 'mapa-res.css').read_text(encoding='utf-8') if RES else '') + ((AQUI / 'mapa-r24.css').read_text(encoding='utf-8').replace('/*ESPIA*/', 'url(data:image/webp;base64,%s)' % b64(AQUI / 'espia.webp')) if R24 else '')),
+for marca, valor in [('/*FONTES*/', fontes), ('/*CSS*/', (BLOCOS / 'sim.css').read_text(encoding='utf-8')), ('/*CSS-MAPA*/', (AQUI / 'mapa.css').read_text(encoding='utf-8') + ((AQUI / 'mapa-cor.css').read_text(encoding='utf-8') if COR else '') + ((AQUI / 'mapa-res.css').read_text(encoding='utf-8') if RES else '') + ((AQUI / 'mapa-r24.css').read_text(encoding='utf-8').replace('/*ESPIA*/', 'url(data:image/webp;base64,%s)' % b64(AQUI / 'espia.webp')) if R24 else '') + ((AQUI / 'mapa-r25.css').read_text(encoding='utf-8').replace('/*ESPIA2*/', 'url(data:image/webp;base64,%s)' % b64(AQUI / 'espia2.webp')) if R25 else '')),
                      ('/*DADOS*/', dados), ('/*MAPA*/', mapa), ('/*JS*/', js)]:
     assert html.count(marca) == 1, marca
     html = html.replace(marca, valor)
@@ -49,6 +50,9 @@ if RES:
 if R24:
     assert html.count('data-res="1">') == 1 and '/*ESPIA*/' not in html
     html = html.replace('data-res="1">', 'data-res="1" data-r24="1" data-cartoes="1">').replace('com resultados · proposta</title>', 'rodada 24 · proposta</title>')
+if R25:
+    assert html.count('data-res="1" data-r24="1"') == 1 and '/*ESPIA2*/' not in html
+    html = html.replace('data-res="1" data-r24="1"', 'data-res="1" data-r24="1" data-r25="1"').replace('rodada 24 · proposta</title>', 'rodada 25 · proposta</title>')
 SAIDA.parent.mkdir(parents=True, exist_ok=True)
 SAIDA.write_text(html, encoding='utf-8')
 print(SAIDA, len(html.encode()), 'bytes')

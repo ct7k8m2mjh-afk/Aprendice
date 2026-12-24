@@ -1,0 +1,81 @@
+/* Rodada 25 (pedido do Aaron, 24/12/2026). Entra por cima de mapa-r24.css quando a página tem data-r25="1". */
+
+/* 1. Cartão vazio de "Seus simulados": o camaleão de frente, agora com o pescoço, menor e mais embaixo; o cartão deixa de ser
+   só título, texto e caixa: título com a marca-texto dos outros blocos, balão de fala em lima apontando para ele, uma luz
+   atrás da cabeça e dois ingressos vazios, que são a forma que os resultados têm logo abaixo.
+   Referência de estrutura (só a ideia de mostrar, apagado, o que vai aparecer ali; nenhum código): "Empty State with Marquee",
+   21st.dev/@shadcnui-blocks/components/empty-state-04, de shadcnui-blocks. */
+html[data-r25] #b3 .tt .t2::before { top: 40%; bottom: -6%; height: auto; left: -.12em; right: -.16em; }
+html[data-r25] .b3.novo { position: relative; align-self: stretch; overflow: hidden; padding-bottom: 0; }
+html[data-r25] .b3.novo #hist-area { flex: 1; display: flex; }
+.h-cena { --lf: 188px; position: relative; flex: 1; min-height: 286px; }
+.h-cena::before { content: ''; position: absolute; right: -60px; bottom: -60px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--lima-c) 46%, transparent) 0%, color-mix(in oklab, var(--lima-suave) 70%, transparent) 55%, transparent 100%); pointer-events: none; }
+.espia2 { position: absolute; z-index: 2; right: 0; bottom: 0; width: var(--lf); height: calc(var(--lf) * 1.4391 - 3px); background: /*ESPIA2*/ center top / var(--lf) auto no-repeat; transform-origin: 50% 100%; animation: espia-sobe .6s cubic-bezier(.2, .8, .2, 1) .1s both, espia-respira 4.2s ease-in-out .9s infinite; }
+.h-fala { position: absolute; z-index: 3; left: 0; top: 22px; width: 172px; margin: 0; padding: 13px 15px 14px; border-radius: 18px 18px 18px 6px; background: var(--lima-c); color: var(--tinta) !important; white-space: normal; text-align: left; transform: rotate(-2deg); box-shadow: 0 1px 1px rgb(var(--som) / .08), 0 12px 20px -10px rgb(var(--som) / .34); animation: balao-entra .3s ease-out .55s both; }
+.h-fala b { display: block; font: 800 18px/1.18 var(--titulo); letter-spacing: -.02em; }
+.h-fala span { display: block; margin-top: 6px; font: 500 15px/1.3 var(--fonte); color: var(--escuro); }
+.h-fala::after { content: ''; position: absolute; right: -9px; top: 58%; width: 20px; height: 20px; background: var(--lima-c); clip-path: polygon(0 0, 100% 62%, 0 100%); }
+/* ingresso vazio: o mesmo recorte dos ingressos de "Meus resultados", só o contorno */
+.h-bil { position: absolute; z-index: 1; width: 132px; height: 58px; border: 1.5px dashed color-mix(in srgb, var(--tinta) 26%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--folha) 62%, transparent); }
+.h-bil::before { content: ''; position: absolute; left: 14px; top: 16px; width: 52px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--tinta) 13%, transparent); box-shadow: 0 16px 0 -1px color-mix(in srgb, var(--tinta) 9%, transparent); }
+.h-bil::after { content: ''; position: absolute; right: 38px; top: 6px; bottom: 6px; border-left: 1.5px dashed color-mix(in srgb, var(--tinta) 24%, transparent); }
+.h-bil.a { left: 0; bottom: 22px; transform: rotate(-7deg); }
+.h-bil.b { left: 44px; bottom: 66px; transform: rotate(5deg); opacity: .7; }
+@keyframes balao-entra { from { opacity: 0; transform: rotate(-2deg) translateY(6px); } to { opacity: 1; transform: rotate(-2deg); } }
+
+/* 2. "Meus resultados" em ingressos (os 3 cartões da rodada 15 do Início, que o Aaron pediu para manter):
+   corpo com o nome e a data, canhoto com a nota depois do picote, a melhor nota em lima, cada um um pouco inclinado.
+   Aqui cada ingresso também abre, embaixo, os acertos por matéria daquele simulado. */
+html[data-r25] #b4.solto { --bi-borda: color-mix(in srgb, #4A3A1E 15%, var(--folha)); --bi-borda-f: color-mix(in srgb, #4A3A1E 28%, var(--folha));
+  --bi-s1: 0 1px 1px rgb(var(--som) / .06), 0 6px 14px -6px rgb(var(--som) / .13), 0 28px 44px -28px rgb(var(--som) / .36);
+  --bi-s2: 0 2px 2px rgb(var(--som) / .06), 0 14px 22px -8px rgb(var(--som) / .17), 0 42px 58px -30px rgb(var(--som) / .46);
+  margin-top: 34px; padding: 0; border: 0 !important; background: none !important; box-shadow: none !important; }
+html[data-r25] #b4.solto .res-area { margin-top: 0; }
+.r-sub { margin-top: 9px; font: 400 17px/1.45 var(--fonte); color: var(--lapis); }
+.r-sobe { font-weight: 700; color: #566600; white-space: nowrap; }
+.r-pilha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 24px; }
+.r-bi { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 124px; min-height: 98px; padding: 0; border: 1px solid var(--bi-borda); border-radius: 18px; background: var(--folha); color: var(--tinta); font: inherit; text-align: left; cursor: pointer; box-shadow: var(--bi-s1);
+  transform: rotate(var(--g, 0deg)); transition: transform .32s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; }
+.r-bi:nth-child(1) { --g: -1.1deg; } .r-bi:nth-child(2) { --g: .8deg; } .r-bi:nth-child(3) { --g: -.5deg; }
+.r-be { align-self: center; padding: 16px 16px 16px 22px; }
+.r-be b { display: block; font: 700 19px/1.25 var(--titulo); letter-spacing: -.02em; }
+.r-be span { display: block; margin-top: 5px; font: 400 15.5px/1.35 var(--fonte); color: var(--lapis); }
+.r-be i { font-style: normal; white-space: nowrap; }
+.r-bd { position: relative; display: grid; place-content: center; justify-items: center; gap: 3px; border-left: 2px dashed var(--bi-borda-f); border-radius: 0 17px 17px 0; }
+.r-bd::before, .r-bd::after { content: ''; position: absolute; left: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--papel); box-shadow: inset 0 0 0 1px var(--bi-borda); }
+.r-bd::before { top: -10px; clip-path: inset(50% 0 0 0); } .r-bd::after { bottom: -10px; clip-path: inset(0 0 50% 0); }
+.r-bn { white-space: nowrap; }
+.r-bn b { font: 800 44px/1 var(--titulo); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.r-bn small { margin-left: 1px; font: 800 21px/1 var(--titulo); }
+.r-bd em { font: 700 15px/1 var(--fonte); font-style: normal; }
+.r-bi.melhor .r-bd { color: #2B2722; background: color-mix(in srgb, #B6D312 82%, var(--folha)); }
+/* o ingresso aberto: fica reto, sobe e ganha o contorno; uma seta liga ao detalhe */
+.r-bi[aria-checked='true'] { transform: rotate(0deg) translateY(-4px); border-color: var(--escuro); box-shadow: 0 0 0 1.5px var(--escuro), var(--bi-s2); }
+.r-bi:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; }
+.r-det { position: relative; margin-top: 26px; padding: 24px 28px 28px; border: 1px solid var(--linha); border-radius: 18px; background: var(--folha); box-shadow: var(--sombra-cartao); }
+.r-det::before { content: ''; position: absolute; top: -9px; left: calc((100% - 44px) / 3 * (var(--sel) + .5) + var(--sel) * 22px); width: 16px; height: 16px; margin-left: -8px; border-left: 1px solid var(--linha); border-top: 1px solid var(--linha); border-radius: 3px 0 0 0; background: var(--folha); transform: rotate(45deg); }
+.r-topo { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.r-det .r-nome { font-size: 24px; }
+.r-det .r-certas { margin-top: 4px; font-size: 17px; }
+.r-det .r-acoes { display: flex; flex: none; gap: 12px; margin: 0; padding: 0; }
+.r-det .r-acoes .liso { min-height: 52px; padding: 0 22px; font-size: 16px; }
+.r-det .nota { margin-top: 14px; }
+.r-det .r-frase { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--linha); }
+.r-det .r-barras { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 36px; margin: 18px 0 0; }
+/* os visuais dos cartões (rodada 24) passam do bloco para o painel do detalhe */
+html[data-cartoes='1'] .r-det, html[data-cartoes='3'] .r-det { background: linear-gradient(315deg, var(--cs) 0%, var(--folha) 44%); }
+html[data-cartoes='2'] .r-det { border: 2px solid var(--cc); }
+html[data-cartoes='3'] .r-det { border: 1.5px solid color-mix(in oklab, var(--cc) 58%, var(--folha)); }
+html[data-cartoes='2'] .r-det::before { top: -10px; border-left: 2px solid var(--cc); border-top: 2px solid var(--cc); }
+html[data-cartoes='3'] .r-det::before { border-left-color: color-mix(in oklab, var(--cc) 58%, var(--folha)); border-top-color: color-mix(in oklab, var(--cc) 58%, var(--folha)); }
+html[data-cartoes='1'] .r-det::before, html[data-cartoes='3'] .r-det::before { background: var(--folha); }
+
+@media (hover: hover) { .r-bi:hover { transform: rotate(0deg) translateY(-4px); box-shadow: var(--bi-s2); } .r-bi[aria-checked='true']:hover { box-shadow: 0 0 0 1.5px var(--escuro), var(--bi-s2); } }
+@media (max-width: 1360px) {
+  .h-cena { --lf: 172px; }
+  .h-fala { width: 150px; padding: 12px 13px 13px; }
+  .h-bil { width: 118px; } .h-bil.b { left: 30px; }
+  .r-pilha { gap: 18px; } .r-bi { grid-template-columns: minmax(0, 1fr) 108px; } .r-be { padding: 14px 12px 14px 18px; } .r-be b { font-size: 18px; } .r-bn b { font-size: 40px; }
+  .r-det .r-barras { gap: 16px 26px; } .r-det::before { left: calc((100% - 36px) / 3 * (var(--sel) + .5) + var(--sel) * 18px); }
+}
+@media (prefers-reduced-motion: reduce) { .espia2, .h-fala { animation: none; } .r-bi { transition: none; } }
