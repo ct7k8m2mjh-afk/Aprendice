@@ -522,29 +522,41 @@
   min-height: calc(440px * var(--fk)); padding: var(--fc-g); box-shadow: 0 0 0 1px var(--linha), 0 30px 60px -32px rgba(20, 18, 14, .5), 0 10px 22px -14px rgba(20, 18, 14, .26); }
 /* dentro de uma matéria, o quadro leva um tom suave dela (a folha já tem o véu da matéria) */
 .casca.em-materia .fcard.fcard-n.ffim { --fc-palco: color-mix(in srgb, var(--p) 11%, var(--folha)); }
-[data-theme='dark'] .fcard.fcard-n.ffim, [data-theme='dark'] .casca.em-materia .fcard.fcard-n.ffim { --fc-palco: color-mix(in srgb, #000 30%, var(--folha)); box-shadow: 0 0 0 1px var(--linha), 0 34px 80px -26px rgba(0, 0, 0, .85); }
+[data-theme='dark'] .casca.em-materia .fcard.fcard-n.ffim { --fc-palco: color-mix(in srgb, var(--p) 13%, var(--folha)); }
+[data-theme='dark'] .fcard.fcard-n.ffim { --fc-palco: color-mix(in oklab, var(--folha) 86%, #B4955A); box-shadow: 0 0 0 1px var(--linha), 0 34px 80px -26px rgba(0, 0, 0, .85); }
+.ffim-fio { position: absolute; width: 0; height: 0; }
 .ffim-quadro { grid-column: 1; grid-row: 1 / 3; contain: size; display: flex; flex-direction: column; min-height: 0; border-radius: var(--fc-r); background: var(--fc-palco); padding: calc(16px * var(--fk)) calc(18px * var(--fk)) calc(18px * var(--fk)); }
 .ffim-rot { margin: 0 0 calc(12px * var(--fk)); font: 600 calc(14px * var(--fk))/1.2 var(--fonte); color: var(--lapis); }
 .ffim-grade { flex: 1; min-height: 0; margin: 0; padding: 0; list-style: none; display: grid; gap: calc(12px * var(--fk)); grid-auto-rows: minmax(0, 1fr); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* até 2 miniaturas: uma fileira só, no meio do quadro, sem esticar na altura toda */
-.ffim-g1 { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 66%); align-content: center; padding: 0 calc(96px * var(--fk)) calc(20px * var(--fk)); }
+.ffim-g1 { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 80%); align-content: center; padding: 0 calc(64px * var(--fk)) calc(20px * var(--fk)); }
 .ffim-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
-.ffim-g2.ffim-uma { grid-template-rows: minmax(0, 58%); align-content: center; padding-bottom: calc(20px * var(--fk)); }
+.ffim-g2.ffim-uma { grid-template-rows: minmax(0, 68%); align-content: center; padding-bottom: calc(20px * var(--fk)); }
 .ffim-g3 { grid-template-rows: repeat(2, minmax(0, 1fr)); }
 .ffim-g4 { grid-template-rows: repeat(3, minmax(0, 1fr)); }
-.ffim-grade li { min-width: 0; min-height: 0; display: flex; animation: ffim-da 320ms calc(120ms + var(--i) * 45ms) var(--fcard-ease) both; }
+.ffim-grade li { min-width: 0; min-height: 0; display: flex; animation: ffim-da 260ms calc(100ms + var(--i) * 28ms) var(--fcard-ease) both; }
 .ffim-grade li:nth-child(odd) { --pose: rotate(-1.1deg); } .ffim-grade li:nth-child(even) { --pose: rotate(.9deg); } .ffim-grade li:nth-child(3n) { --pose: rotate(1.4deg); }
 @keyframes ffim-da { from { opacity: 0; transform: translateY(calc(28px * var(--fk))) rotate(7deg) scale(.94); } }
 /* a miniatura: o cartão de verdade em ponto pequeno (a cor da matéria, o quadro do desenho e a resposta) */
 .ffim-mini { --k: var(--k-c); --kt: var(--kt-c); position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(6px * var(--fk)); padding: calc(6px * var(--fk)); border-radius: calc(12px * var(--fk));
   background: var(--k); color: var(--kt); text-decoration: none; transform: var(--pose, none); box-shadow: 0 6px 12px -8px rgba(20, 18, 14, .5); transition: transform 160ms var(--fcard-ease), box-shadow 160ms var(--fcard-ease); }
 [data-theme='dark'] .ffim-mini { --k: var(--k-e); --kt: var(--kt-e); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .8); }
-.ffim-des { flex: 1; min-height: 0; display: grid; place-items: center; border-radius: calc(8px * var(--fk)); background: color-mix(in oklab, var(--k) 30%, #FFFDF7); padding: calc(6px * var(--fk)); overflow: hidden; }
+.ffim-des { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; border-radius: calc(8px * var(--fk)); background: color-mix(in oklab, var(--k) 30%, #FFFDF7); padding: calc(6px * var(--fk)); overflow: hidden; }
 [data-theme='dark'] .ffim-des { background: color-mix(in oklab, var(--k) 58%, #0B0A08); }
-.ffim-des img { display: block; max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; }
-.ffim-pal { flex: none; padding: 0 calc(4px * var(--fk)) calc(3px * var(--fk)); font: 750 calc(13.5px * var(--fk))/1.14 var(--titulo); letter-spacing: -0.01em; text-align: center; hyphens: auto; overflow-wrap: anywhere;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ffim-g1 .ffim-pal, .ffim-g2 .ffim-pal { font-size: calc(18px * var(--fk)); padding-bottom: calc(5px * var(--fk)); }
+.ffim-des img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+/* no tema escuro, o mesmo fio creme em volta do desenho que o cartão tem (aprovado em 21/12/2026) */
+[data-theme='dark'] .ffim-des img { filter: url(#ffim-fio); }
+/* a resposta inteira, sem partir palavra: a letra diminui até a palavra mais comprida (--mw letras) caber na largura da
+   miniatura, e a resposta de muitas palavras ganha a terceira linha */
+.ffim-mini { container-type: inline-size; }
+.ffim-pal { --tam: calc(13.5px * var(--fk)); flex: none; margin: 0 calc(4px * var(--fk)) calc(3px * var(--fk)); font: 750 min(var(--tam), calc((100cqw - 22px) / (var(--mw, 8) * .53)))/1.14 var(--titulo); letter-spacing: -0.01em; text-align: center; text-wrap: balance;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ffim-pal.ffim-longa { --tam: calc(11.5px * var(--fk)); }
+/* palavra sozinha com 17 letras ou mais (3 das 532 respostas): a letra não desce de 10 e, se ainda assim não couber, a
+   palavra quebra com hífen */
+.ffim-pal.ffim-quebra { font-size: max(calc(10px * var(--fk)), min(var(--tam), calc((100cqw - 22px) / (var(--mw, 8) * .53)))); hyphens: auto; overflow-wrap: anywhere; }
+.ffim-g1 .ffim-pal, .ffim-g2 .ffim-pal { --tam: calc(18px * var(--fk)); margin-bottom: calc(5px * var(--fk)); }
+.ffim-g1 .ffim-pal.ffim-longa, .ffim-g2 .ffim-pal.ffim-longa { --tam: calc(15px * var(--fk)); }
 /* a nota de cada miniatura: a bolinha do resultado no canto, como o anel do cartão corrigido (vermelho: errei; âmbar: quase) */
 .ffim-mini::after { content: ''; position: absolute; top: calc(-4px * var(--fk)); right: calc(-4px * var(--fk)); width: calc(13px * var(--fk)); height: calc(13px * var(--fk)); border-radius: 50%; background: var(--ffim-e); box-shadow: 0 0 0 2.5px var(--fc-palco); }
 .ffim-mini.ffim-q::after { background: var(--ffim-q); }
@@ -554,18 +566,18 @@ a.ffim-mini:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px
 .ffim-mais b { font: 800 calc(24px * var(--fk))/1 var(--titulo); color: var(--tinta); }
 /* sem nada para rever: os últimos cartões da rodada em leque */
 .ffim-leque { position: relative; flex: 1; }
-.ffim-leque .ffim-mini { position: absolute; left: 50%; top: 50%; width: calc(190px * var(--fk)); height: calc(150px * var(--fk)); margin: calc(-75px * var(--fk)) 0 0 calc(-95px * var(--fk)); --pose: translateX(calc(var(--g) * 46px * var(--fk))) translateY(calc(var(--g) * var(--g) * 7px * var(--fk))) rotate(calc(var(--g) * 7deg));
+.ffim-leque .ffim-mini { position: absolute; left: 50%; top: 50%; width: calc(190px * var(--fk)); height: calc(150px * var(--fk)); margin: calc(-75px * var(--fk)) 0 0 calc(-95px * var(--fk)); --pose: translateX(calc(var(--g) * 37px * var(--fk))) translateY(calc(var(--g) * var(--g) * 7px * var(--fk))) rotate(calc(var(--g) * 7deg));
   animation: ffim-da 340ms calc(120ms + var(--i) * 55ms) var(--fcard-ease) both; }
 .ffim-leque .ffim-mini::after { content: none; }
 /* à direita: o resultado */
-.fcard.ffim { --ffim-a: var(--certo); --ffim-q: #C98A00; --ffim-e: var(--errado); }
+.fcard.ffim { --ffim-a: var(--certo); --ffim-q: #A26F00; --ffim-e: var(--errado); }
 [data-theme='dark'] .fcard.ffim { --ffim-q: var(--aviso); }
 .ffim-lado { grid-column: 2; grid-row: 1; align-self: center; padding: calc(34px * var(--fk)) calc(22px * var(--fk)) calc(16px * var(--fk)); }
-.ffim-tit { font: 600 calc(17px * var(--fk))/1.2 var(--fonte) !important; letter-spacing: 0; color: var(--lapis); }
+.ffim-tit { font: 700 calc(17px * var(--fk))/1.2 var(--titulo) !important; letter-spacing: -0.01em; color: var(--lapis); }
 .ffim-num { display: flex; align-items: baseline; gap: calc(12px * var(--fk)); margin-top: calc(4px * var(--fk)) !important; color: var(--tinta); }
 .ffim-num b { font: 850 calc(104px * var(--fk))/.92 var(--titulo); letter-spacing: -0.045em; }
 .ffim-num span { font: 700 calc(30px * var(--fk))/1 var(--titulo); letter-spacing: -0.02em; color: var(--lapis); }
-.ffim-barra { display: flex; gap: 3px; height: calc(12px * var(--fk)); margin-top: calc(20px * var(--fk)); max-width: calc(440px * var(--fk)); transform-origin: left; animation: ffim-cresce 520ms 160ms var(--fcard-ease) both; }
+.ffim-barra { display: flex; gap: 3px; height: calc(12px * var(--fk)); margin-top: calc(20px * var(--fk)); max-width: calc(440px * var(--fk)); transform-origin: left; animation: ffim-cresce 420ms 120ms var(--fcard-ease) both; }
 @keyframes ffim-cresce { from { transform: scaleX(0); } }
 .ffim-barra i { flex: 1 0 calc(10px * var(--fk)); border-radius: calc(4px * var(--fk)); }
 .ffim-barra .ffim-a { background: var(--ffim-a); } .ffim-barra .ffim-q { background: var(--ffim-q); } .ffim-barra .ffim-e { background: var(--ffim-e); }

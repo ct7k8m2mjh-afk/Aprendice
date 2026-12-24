@@ -173,6 +173,17 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
     const itens: ItemFim[] = ids.flatMap((id) => { const k = todos.find((x) => x.id === id), nota = res[id]; return k && nota ? [{ m, c: k, nota }] : []; });
     if (itens.length) return (
       <div className={`questao-tela m-${m}`}>
+        <div className="q-barra">
+          <button className="q-volta" onClick={() => nav(`/m/${m}/flashcards${filtroUrl ? `?${filtroUrl}` : ''}`)} aria-label="Sair da sessão" title="Sair da sessão"><Icone nome="esquerda" /><span>Voltar</span></button>
+          <div className="q-barq">
+            <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
+            <span className="n">{info.nome}</span>
+            <span className="t num"><b>Flashcards</b> · <b>{ids.length}</b> de {ids.length}</span>
+            <span className="p" aria-hidden><i style={{ width: '100%' }} /></span>
+          </div>
+          <div className="q-progresso" aria-hidden>{ids.map((x) => <i key={x} className={(res[x] ? (res[x] === 'a' ? 'ok' : res[x] === 'q' ? 'qs' : 'err') : '')} />)}</div>
+          <BotaoTelaCheia />
+        </div>
         <div className="q-corpo">
           <FimRodada titulo="Sessão concluída" itens={itens}>
             <Link to={`/m/${m}`} className="btn">Ir para {info.nome}</Link>

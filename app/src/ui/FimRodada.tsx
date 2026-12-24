@@ -27,12 +27,17 @@ function desenho(m: MateriaId, c: Flashcard): string | null {
   if (c.img) return EH_PREVIA ? null : urlFlashImg(m, c.img);
   return DESENHOS_2D[c.id] ? urlDesenho2D(c.id) : null;
 }
+/** a resposta na miniatura: --mw é o tamanho da palavra mais comprida, para a letra diminuir até ela caber inteira */
+function Pal({ v }: { v: string }) {
+  const mw = Math.max(...v.split(/[\s-]+/).map((w) => w.length));
+  return <span lang="pt-BR" className={'ffim-pal' + (v.length > 26 ? ' ffim-longa' : '') + (mw >= 17 ? ' ffim-quebra' : '')} style={{ '--mw': mw } as CSSProperties}>{v}</span>;
+}
 function Des({ x }: { x: ItemFim }) {
   const src = desenho(x.m, x.c);
   return <span className="ffim-des">{src && <img src={src} alt="" decoding="async" draggable={false} onError={(e) => { e.currentTarget.style.display = 'none'; }} />}</span>;
 }
 
-export function FimRodada({ titulo = 'Rodada concluída', itens, children }: { titulo?: string; itens: ItemFim[]; /** os botões */ children: ReactNode }) {
+export function FimRodada({ titulo = 'Rodada concluída', itens, children }: { titulo?: string; itens: ItemFim[]; /** os botões */ children?: ReactNode }) {
   const n = (k: NotaFim) => itens.filter((x) => x.nota === k).length;
   const a = n('a'), q = n('q'), e = n('e'), total = itens.length;
   const rever = [...itens.filter((x) => x.nota === 'e'), ...itens.filter((x) => x.nota === 'q')];
@@ -48,6 +53,34 @@ export function FimRodada({ titulo = 'Rodada concluída', itens, children }: { t
     <div className="fcard-area">
       <div className="fcard-mesa fcard-sem-pilha ffim-mesa">
         <section className="fcard fcard-n ffim" aria-labelledby="ffim-t">
+          {/* o fio creme em volta dos desenhos no tema escuro (o CSS liga só no escuro), cerca de 1,2 px na tela */}
+          <svg className="ffim-fio" aria-hidden focusable="false">
+            <filter id="ffim-fio" x="-6%" y="-6%" width="112%" height="112%" colorInterpolationFilters="sRGB">
+              <feGaussianBlur in="SourceAlpha" stdDeviation={0.7} result="s" />
+              <feComponentTransfer in="s" result="a"><feFuncA type="discrete" tableValues="0 1 1 1 1 1" /></feComponentTransfer>
+              <feMorphology in="a" operator="dilate" radius={1.2} result="d" />
+              <feComponentTransfer in="SourceAlpha" result="t"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1 1 1" /></feComponentTransfer>
+              <feComposite in="d" in2="t" operator="out" result="anel" />
+              <feFlood floodColor="#FCFAF5" floodOpacity={0.82} result="cor" />
+              <feComposite in="cor" in2="anel" operator="in" result="fio" />
+              <feMerge><feMergeNode in="fio" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </svg>
+          <div className="ffim-lado">
+            <h2 id="ffim-t" className="ffim-tit">{titulo}</h2>
+            <p className="ffim-num num" role="img" aria-label={`${a} de ${total} acertos`}><b>{a}</b><span>de {total}</span></p>
+            <div className="ffim-barra" aria-hidden>
+              {a > 0 && <i className="ffim-a" style={{ flexGrow: a }} />}
+              {q > 0 && <i className="ffim-q" style={{ flexGrow: q }} />}
+              {e > 0 && <i className="ffim-e" style={{ flexGrow: e }} />}
+            </div>
+            <ul className="ffim-leg num">
+              <li className="ffim-a"><b>{a}</b> acertei</li>
+              {q > 0 && <li className="ffim-q"><b>{q}</b> quase</li>}
+              {e > 0 && <li className="ffim-e"><b>{e}</b> errei</li>}
+            </ul>
+            <p className="ffim-txt">{volta}</p>
+          </div>
           <div className="ffim-quadro">
             {rever.length ? (<>
               <h3 className="ffim-rot">Para rever</h3>
@@ -56,7 +89,7 @@ export function FimRodada({ titulo = 'Rodada concluída', itens, children }: { t
                   <li key={x.c.id} style={{ '--i': i } as CSSProperties}>
                     <Link className={'ffim-mini ffim-' + x.nota} style={estilo(x.m)} to={`/m/${x.m}/tema/${x.c.mod}?aba=revisao`} aria-label={`${x.c.verso}: ${x.nota === 'e' ? 'você errou' : 'foi quase'}. Revise este conteúdo`}>
                       <Des x={x} />
-                      <span className="ffim-pal" lang="pt-BR">{x.c.verso}</span>
+                      <Pal v={x.c.verso} />
                     </Link>
                   </li>
                 ))}
@@ -68,22 +101,7 @@ export function FimRodada({ titulo = 'Rodada concluída', itens, children }: { t
               </div>
             )}
           </div>
-          <div className="ffim-lado">
-            <h2 id="ffim-t" className="ffim-tit">{titulo}</h2>
-            <p className="ffim-num num"><b>{a}</b><span>de {total}</span></p>
-            <div className="ffim-barra" aria-hidden>
-              {a > 0 && <i className="ffim-a" style={{ flexGrow: a }} />}
-              {q > 0 && <i className="ffim-q" style={{ flexGrow: q }} />}
-              {e > 0 && <i className="ffim-e" style={{ flexGrow: e }} />}
-            </div>
-            <ul className="ffim-leg num">
-              <li className="ffim-a"><b>{a}</b> acertei</li>
-              <li className="ffim-q"><b>{q}</b> quase</li>
-              <li className="ffim-e"><b>{e}</b> errei</li>
-            </ul>
-            <p className="ffim-txt">{volta}</p>
-          </div>
-          <div className="ffim-acoes" ref={acoes}>{children}</div>
+          <div className="ffim-acoes" ref={acoes} role="group" aria-label={`${titulo}: ${a} de ${total} acertos`}>{children}</div>
         </section>
       </div>
     </div>
