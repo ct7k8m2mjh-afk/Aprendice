@@ -23,7 +23,7 @@ Leia `instrucoes-ing-sr8.md` (regras, formato e a seção final "Molde pedido po
 Etapa 1 (às cegas): sem olhar gabarito nem correções, abra o print (Read) de todas as questões de `trabalho/<LOTE>.json` e resolva; grave `trabalho/<LOTE>.cego.json` = `[{"id","letra","certeza":"alta|media|baixa","por_que"}]` ANTES da etapa 2. Para listar ids e prints sem ver o gabarito, use um python que imprima só esses campos.
 Etapa 2: confira cada correção de `trabalho/<LOTE>.correcoes.json` e as recusas de `trabalho/<LOTE>.rejeitados.json` (procedem?) contra as regras e o molde: a pista que decide, gramática certa, citação literal (maiúsculas do print), tradução, letra; erradas sem origem inventada; clara, curta, honesta; não piorou nada; um aluno que não sabe inglês refaria a questão só com os passos antes do último (o campo "alerta" não aparece no site)? Quando a sua letra às cegas for diferente ou a certeza não for alta, diga num campo "gabarito_veredito" se a letra oficial se sustenta.
 Confira também os campos que o site mostra e que não foram mudados (inclusive se a "resposta" traduz a alternativa certa): se houver problema, registre com `"fora_das_correcoes": true` e `como_deve_ficar`. Leia a resolução atual na fonte (`app/conteudo-fonte/provas/<prova>/resolucoes-ing.json`), não em `app/public`.
-Grave `trabalho/<LOTE>.conferencia.json` (uma entrada por correção, com `como_deve_ficar` quando precisar de ajuste).
+Grave `trabalho/<LOTE>.conferencia.json` (uma entrada por correção, com `como_deve_ficar` quando precisar de ajuste). Problema de dados (transcrição, print) não entra na conferência com `como_deve_ficar`: diga na resposta final.
 
 ## LEIGO
 Aluno que não sabe inglês (roda sempre em sonnet). `N` é a tentativa (1, 2 ou 3), indicada no pedido.
