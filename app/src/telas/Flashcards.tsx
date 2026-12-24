@@ -11,6 +11,7 @@ import { Icone, type NomeIcone } from '../ui/Icone';
 import { IcTema } from '../ui/IconeTema';
 import { BotaoTelaCheia } from '../ui/QuestaoCartao';
 import { FlashcardView, type Nota } from '../ui/Cartoes';
+import { FimRodada, type ItemFim } from '../ui/FimRodada';
 import { CabMateria, FaixaTemas} from './Materia';
 import type { Flashcard, MateriaId } from '../dados/tipos';
 
@@ -168,6 +169,18 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
   const fim = i >= ids.length;
   if (fim) {
     const v = Object.values(res);
+    // os cartões respondidos nesta sessão, com a nota de cada um
+    const itens: ItemFim[] = ids.flatMap((id) => { const k = todos.find((x) => x.id === id), nota = res[id]; return k && nota ? [{ m, c: k, nota }] : []; });
+    if (itens.length) return (
+      <div className={`questao-tela m-${m}`}>
+        <div className="q-corpo">
+          <FimRodada titulo="Sessão concluída" itens={itens}>
+            <Link to={`/m/${m}`} className="btn">Ir para {info.nome}</Link>
+            <Link to={`/m/${m}/flashcards${filtroUrl ? `?${filtroUrl}` : ''}`} className="btn sec">Voltar aos flashcards</Link>
+          </FimRodada>
+        </div>
+      </div>
+    );
     return (
       <div className={`conteudo estreito m-${m}`}>
         <div className="resultado-fl folha">

@@ -9,6 +9,7 @@ import { minutosFlash, montaRodadaFlash, N_SESSAO_FLASH, paraHoje, type ItemRoda
 import { emDias } from '../logica/revisao';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { FlashcardView, type Nota } from '../ui/Cartoes';
+import { FimRodada, type ItemFim } from '../ui/FimRodada';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
 import { notaFlash } from './Flashcards';
@@ -142,6 +143,17 @@ export function FlashcardsGeral() {
       const l = ativas.flatMap((m) => Object.values((e.materias[m] || estadoMateriaVazio()).flash)).filter((x) => x?.hist?.length).map((x) => x.vence);
       return l.length ? Math.min(...l) : null;
     })();
+    // os cartões respondidos nesta rodada, na ordem em que vieram, com a nota de cada um
+    const itens: ItemFim[] = fila.flatMap((x) => { const c = (cartoesDe[x.m] || []).find((k) => k.id === x.id), nota = rodada.res[x.id]; return c && nota ? [{ m: x.m, c, nota }] : []; });
+    if (total && itens.length) return (
+      <div className="conteudo fcard-tela"><div className="fcard-col">
+        {cab}
+        <FimRodada itens={itens}>
+          <button type="button" className="btn" onClick={novaRodada}>Nova rodada</button>
+          <Link to="/" className="btn sec">Ir para o início</Link>
+        </FimRodada>
+      </div></div>
+    );
     return (
       <div className="conteudo fcard-tela"><div className="fcard-col">
         {cab}
