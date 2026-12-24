@@ -161,6 +161,35 @@ export function topicoParaContinuar(mi: MateriaInteira): TopicoGeral | null {
   return (a.topicos.find((t) => t.aqui) || a.topicos[0])?.t || null;
 }
 
+/* ============================================================ o anel de casas */
+
+export type LadoAnel = 'cima' | 'dir' | 'baixo' | 'esq';
+export interface VagaAnel { col: number; lin: number; lado: LadoAnel }
+export interface AnelTabuleiro { cols: number; lins: number; vagas: VagaAnel[] }
+
+/**
+ * O anel de casas do tabuleiro: todas as casas do mesmo tamanho, numa grade de `cols` x `lins`, contornando o centro no
+ * sentido do relógio a partir do canto de cima, à esquerda. O anel tem 2 x (cols + lins) - 4 vagas: o menor que cabe
+ * `n` casas, com cerca de 11 colunas para cada 6 linhas (a proporção da janela). Com 30 casas, 11 x 6, e nenhuma vaga
+ * sobra. As vagas que sobrarem ficam no fim do caminho, sem casa.
+ */
+export function anelTabuleiro(n: number): AnelTabuleiro {
+  const soma = Math.max(7, Math.ceil((Math.max(n, 1) + 4) / 2));
+  const cols = Math.max(4, Math.min(soma - 3, Math.round(soma * 0.64))), lins = soma - cols;
+  const vagas: VagaAnel[] = [];
+  for (let c = 1; c <= cols; c++) vagas.push({ col: c, lin: 1, lado: 'cima' });
+  for (let l = 2; l < lins; l++) vagas.push({ col: cols, lin: l, lado: 'dir' });
+  for (let c = cols; c >= 1; c--) vagas.push({ col: c, lin: lins, lado: 'baixo' });
+  for (let l = lins - 1; l >= 2; l--) vagas.push({ col: 1, lin: l, lado: 'esq' });
+  return { cols, lins, vagas };
+}
+
+/** Casa de uma área para onde o foco vai quando o aluno escolhe a área: a atual, se estiver nela; senão a primeira
+ *  ainda não completa; com tudo completo, a primeira. */
+export function casaDaArea(a: AreaMateria): CasaMateria | null {
+  return a.casas.find((c) => c.atual) || a.casas.find((c) => c.estado !== 'ok') || a.casas[0] || null;
+}
+
 /* ============================================================ textos */
 
 const nTopicos = (n: number) => (n === 1 ? '1 tópico' : `${n} tópicos`);
@@ -171,13 +200,6 @@ export function linhaEstado(c: CasaMateria): string {
   if (c.estado === 'ok') return `Completo: ${nTopicos(c.total)}.`;
   if (c.estado === 'meio') return `Começado: ${c.feitos} de ${nTopicos(c.total)}.`;
   return `Por fazer: ${nTopicos(c.total)}.`;
-}
-
-/** A linha embaixo de "Você está em": a casa atual e quantos capítulos estão completos. */
-export function linhaCentro(mi: MateriaInteira): string {
-  const a = mi.atual, n = mi.total.completos;
-  const comp = n === 0 ? 'Nenhum capítulo completo ainda.' : n === 1 ? '1 capítulo completo.' : `${n} capítulos completos.`;
-  return a ? `Casa ${a.n} de ${mi.total.casas}. ${comp}` : comp;
 }
 
 /* ============================================================ busca */

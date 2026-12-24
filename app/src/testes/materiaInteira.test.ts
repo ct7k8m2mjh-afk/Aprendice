@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { agrupaPorCapitulo, type Capitulo, type RevisaoGeral, type TopicoGeral } from '../logica/revisaoGeral';
 import {
-  agrupaEmAreas, areasDe, buscaMateria, estadoCasa, linhaCentro, linhaEstado, montaMateria, progressoTopico, rotaMateria, topicoParaAbrir,
+  agrupaEmAreas, anelTabuleiro, areasDe, buscaMateria, casaDaArea, estadoCasa, linhaEstado, montaMateria, progressoTopico, rotaMateria, topicoParaAbrir,
   topicoParaContinuar, AREAS_MAT, type AreaDef,
 } from '../logica/materiaInteira';
 import type { Licao, ProgressoLivro } from '../logica/revisaoLivro';
@@ -144,7 +144,6 @@ describe('casa atual ("Você está aqui")', () => {
     expect(mi.atual?.topicos.filter((t) => t.aqui).map((t) => t.t.id)).toEqual(['M10.4']);
     expect(topicoParaContinuar(mi)?.id).toBe('M10.4');
     expect(linhaEstado(mi.atual!)).toBe('Você está aqui. 0 de 6 tópicos estudados.');
-    expect(linhaCentro(mi)).toBe('Casa 15 de 30. Nenhum capítulo completo ainda.');
   });
   it('sem histórico (ou com um tópico que não existe mais), a primeira casa', () => {
     expect(montaMateria(ag, {}).atual?.n).toBe(1);
@@ -167,7 +166,6 @@ describe('casa atual ("Você está aqui")', () => {
     expect(linhaEstado(casaDe(mi, 'Radiciação'))).toBe('Completo: 1 tópico.');
     expect(linhaEstado(casaDe(mi, 'Triângulos'))).toBe('Começado: 1 de 3 tópicos.');
     expect(linhaEstado(casaDe(mi, 'Estatística'))).toBe('Por fazer: 7 tópicos.');
-    expect(linhaCentro(mi)).toBe('Casa 15 de 30. 1 capítulo completo.');
   });
 });
 
@@ -214,6 +212,45 @@ describe('busca no tabuleiro: sem acento, palavra inteira ou começo de palavra'
     const nada = buscaMateria(mi, 'zzzzqq');
     expect(nada.ativa).toBe(true);
     expect(nada.conj.size + nada.casas.length + nada.topicos.length).toBe(0);
+  });
+});
+
+describe('o anel de casas: todas do mesmo tamanho, em volta do centro', () => {
+  it('30 casas: 11 em cima, 4 à direita, 11 embaixo e 4 à esquerda, sem vaga sobrando', () => {
+    const a = anelTabuleiro(30);
+    expect([a.cols, a.lins, a.vagas.length]).toEqual([11, 6, 30]);
+    expect(a.vagas.filter((v) => v.lado === 'cima').map((v) => v.col)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    expect(a.vagas.slice(11, 15)).toEqual([2, 3, 4, 5].map((lin) => ({ col: 11, lin, lado: 'dir' })));
+    expect(a.vagas[15]).toEqual({ col: 11, lin: 6, lado: 'baixo' });
+    expect(a.vagas[25]).toEqual({ col: 1, lin: 6, lado: 'baixo' });
+    expect(a.vagas.slice(26)).toEqual([5, 4, 3, 2].map((lin) => ({ col: 1, lin, lado: 'esq' })));
+  });
+  it('as áreas de Matemática fecham os lados: as duas primeiras em cima, a última à esquerda', () => {
+    const mi = montaMateria(ag, {}), a = anelTabuleiro(mi.casas.length);
+    const lados = (n: number) => [...new Set(mi.areas[n].casas.map((c) => a.vagas[c.n - 1].lado))];
+    expect([lados(0), lados(1), lados(2), lados(3), lados(4), lados(5)]).toEqual([['cima'], ['cima'], ['dir', 'baixo'], ['baixo'], ['baixo'], ['esq']]);
+  });
+  it('qualquer número de casas: cada casa numa vaga só, todas na borda, vizinhas no caminho', () => {
+    for (let n = 1; n <= 80; n++) {
+      const a = anelTabuleiro(n);
+      expect(a.vagas.length, String(n)).toBeGreaterThanOrEqual(n);
+      expect(a.vagas.length - n, String(n)).toBeLessThanOrEqual(n < 10 ? 9 : 1);
+      expect(new Set(a.vagas.map((v) => v.col + ':' + v.lin)).size).toBe(a.vagas.length);
+      a.vagas.forEach((v, i) => {
+        expect(v.col === 1 || v.col === a.cols || v.lin === 1 || v.lin === a.lins).toBe(true);
+        const p = a.vagas[(i + 1) % a.vagas.length];
+        expect(Math.abs(p.col - v.col) + Math.abs(p.lin - v.lin)).toBe(1);
+      });
+      expect(a.lins).toBeGreaterThanOrEqual(3);
+    }
+  });
+  it('escolher uma área leva à casa atual dela, ou à primeira ainda não completa', () => {
+    const geral: ProgressoGeral = {};
+    idsDe('Conjuntos numéricos').forEach((id) => { geral[id] = { lido: 5, ts: 5 }; });
+    const mi = montaMateria(ag, { geral, livro: { t: {}, ult: { id: 'M10.4', ts: 1 } } });
+    expect(casaDaArea(mi.areas[0])?.nome).toBe('Radiciação');
+    expect(casaDaArea(mi.areas[2])?.nome).toBe('Trigonometria');
+    expect(casaDaArea(mi.areas[5])?.nome).toBe('Álgebra linear');
   });
 });
 
