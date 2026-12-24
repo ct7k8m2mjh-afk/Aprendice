@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório do camaleão</title>
+<meta name="claude:search" content="Página de testes do mascote camaleão de um site de estudos. Oito cenas interativas mostram o camaleão sobre fotos das telas do site: só o olho se mexendo antes de o corpo aparecer, troca de cor por matéria, travessia entre cartões, reação depois da resposta, entrada, sono no menu, língua no clique e uma bancada livre. Há controles de tema claro e escuro, de movimento, de cores e de câmera lenta, e uma lista de ideias e regras de uso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="laboratorio.css">
+</head>
+<body>
+<div class="pagina">
+
+  <header class="topo">
+    <div class="topo-texto">
+      <h1>Laboratório do camaleão</h1>
+      <p>Oito aparições montadas sobre fotos das telas do site. Passe o ponteiro e clique dentro do palco: ele responde.</p>
+    </div>
+    <div class="ajustes" aria-label="Ajustes do laboratório">
+      <div class="ajuste">
+        <span class="ajuste-nome" id="rot-tema">Tema</span>
+        <div class="segmento" role="group" aria-labelledby="rot-tema">
+          <button type="button" data-tema="light" aria-pressed="true">Claro</button>
+          <button type="button" data-tema="dark" aria-pressed="false">Escuro</button>
+        </div>
+      </div>
+      <div class="ajuste">
+        <span class="ajuste-nome" id="rot-mov">Movimento</span>
+        <div class="segmento" role="group" aria-labelledby="rot-mov">
+          <button type="button" data-movimento="completo" aria-pressed="true">Completo</button>
+          <button type="button" data-movimento="discreto" aria-pressed="false">Discreto</button>
+          <button type="button" data-movimento="desligado" aria-pressed="false">Desligado</button>
+        </div>
+      </div>
+      <div class="ajuste">
+        <span class="ajuste-nome" id="rot-cores">Cores</span>
+        <div class="segmento" role="group" aria-labelledby="rot-cores">
+          <button type="button" data-tons="sim" aria-pressed="true">Mais tons</button>
+          <button type="button" data-tons="nao" aria-pressed="false">Uma cor só</button>
+        </div>
+      </div>
+      <div class="ajuste">
+        <span class="ajuste-nome" id="rot-cam">Velocidade</span>
+        <div class="segmento" role="group" aria-labelledby="rot-cam">
+          <button type="button" data-camera="1" aria-pressed="true">Normal</button>
+          <button type="button" data-camera="4" aria-pressed="false">Câmera lenta</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="cenas" id="cenas" aria-label="Cenas"></nav>
+
+  <main>
+    <section class="vitrine" aria-labelledby="cena-titulo">
+      <div class="cena-cabeca">
+        <div class="cena-texto">
+          <h2 id="cena-titulo">Carregando</h2>
+          <p id="cena-oque"></p>
+        </div>
+        <div class="cena-botoes" id="cena-botoes"></div>
+      </div>
+
+      <div class="palco-caixa" id="palco-caixa">
+        <div class="palco" id="palco">
+          <img class="tela" id="tela-a" alt="">
+          <img class="tela" id="tela-b" alt="">
+          <div class="zonas" id="zonas"></div>
+        </div>
+        <p class="palco-aviso" id="palco-aviso" hidden></p>
+      </div>
+
+      <dl class="cena-notas">
+        <div>
+          <dt>Quando aparece no site</dt>
+          <dd id="cena-quando"></dd>
+        </div>
+        <div>
+          <dt>O que a pesquisa diz</dt>
+          <dd id="cena-regra"></dd>
+        </div>
+        <div>
+          <dt>Neste laboratório</dt>
+          <dd id="cena-aqui"></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-ideias">
+      <h2 id="t-ideias">Todas as ideias de aparição</h2>
+      <p class="bloco-intro">As doze primeiras vêm da pesquisa; as quatro últimas nasceram na montagem deste laboratório.</p>
+      <ol class="ideias" id="ideias"></ol>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-regras">
+      <h2 id="t-regras">Regras de uso</h2>
+      <div class="regras">
+        <div class="regra">
+          <h3>Fica longe</h3>
+          <ul>
+            <li>Enquanto o aluno lê, pensa ou responde uma questão.</li>
+            <li>No simulado inteiro, do começo ao fim da prova.</li>
+            <li>Durante a resolução animada.</li>
+            <li>Na frente do flashcard.</li>
+            <li>Em cima de botão, texto ou figura: nunca cobre conteúdo.</li>
+          </ul>
+        </div>
+        <div class="regra">
+          <h3>Pode aparecer</h3>
+          <ul>
+            <li>Em telas leves: início, menus, carregamento e páginas vazias.</li>
+            <li>Logo depois de confirmar a resposta: começa em até 0,1 s e dura de 1 a 2 s.</li>
+            <li>Entre uma questão e outra, no fim da sessão e no resultado do simulado.</li>
+            <li>Na entrada do site.</li>
+            <li>Quando o aluno chama: ponteiro perto ou clique nele.</li>
+          </ul>
+        </div>
+        <div class="regra">
+          <h3>Vale sempre</h3>
+          <ul>
+            <li>Botão de desligar com três posições: completo, discreto e desligado.</li>
+            <li>Com "reduzir movimento" ligado no aparelho, ele já começa no discreto.</li>
+            <li>Nada se mexe sozinho por mais de 5 segundos.</li>
+            <li>O olhar aponta para o conteúdo, não encara o aluno.</li>
+            <li>Segue o ponteiro só em tela leve e por poucos segundos.</li>
+            <li>Depois do erro: calmo, sem pulo, e a pele nunca escurece.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>As telas são fotos do site no ar, em 1440 × 900. O camaleão é desenhado por cima, pelo mesmo programa que iria para o site. Nada aqui altera o site.</p>
+  </footer>
+</div>
+
+<script type="module" src="cenas.js"></script>
+</body>
+</html>

@@ -1,12 +1,14 @@
 # Mascote do Aprendice: o camaleão
 
-**Estado: proposta de personagem, com as duas primeiras animações (17/12/2026).** Ainda não está no site e ainda não tem nome.
+**Estado: proposta de personagem, com as duas primeiras animações (17/12/2026) e um laboratório de aparições (22/12/2026).** Ainda não está no site e ainda não tem nome.
+
+**Laboratório de aparições (22/12/2026).** A pedido do dono, os movimentos ficaram mais suaves (60 quadros por segundo), a pele ganhou mais tons, a camuflagem passou a ser pintura com as cores da página, e oito ideias de aparição foram montadas funcionando em `laboratorio/`, a partir de uma pesquisa que está em `pesquisa/`. Ver "Mais suave, mais cor e o laboratório de aparições".
 
 **Sem lápis, no chão e animado (17/12/2026).** Vendo a prancha 6, o dono decidiu: "Trabalhe nele sem se apoiar no lápis. Anime ele como se estivesse no chão." Vale daqui para a frente: o mascote fica no chão, sem lápis, sem galho e sem objeto nenhum, e essa frase é a aprovação da animação. O resultado está em `animacao/` (ver "No chão e animado"). Tudo o que as pranchas e os textos abaixo mostram com o lápis é estudo anterior a essa decisão.
 
 **Rosto novo aprovado como caminho (17/12/2026).** O dono pediu um rosto mais adulto, inteligente e extrovertido; viu o retrato da prancha 5 e decidiu: "Vamos continuar com esse. Eu amei os detalhes, a textura." O passo seguinte, pedido por ele, foi o corpo e como ele se movimenta: está na prancha 6 (ver "Corpo e movimento"). As pranchas 1 a 4 ainda mostram a versão anterior, o filhote.
 
-Comece pelas animações, em `animacao/`: `previa-parado.mp4`, `previa-andar.mp4` e `previa-atravessando.mp4`. As seis pranchas, em `pranchas/`, contam o caminho até elas (todas anteriores à decisão de tirar o lápis):
+Comece pelo laboratório (`laboratorio/`, ver "Como abrir" na seção dele) e pelas animações, em `animacao/`: `previa-suave.mp4`, `previa-parado.mp4`, `previa-andar.mp4` e `previa-atravessando.mp4`. As seis pranchas, em `pranchas/`, contam o caminho até elas (todas anteriores à decisão de tirar o lápis):
 
 1. `prancha-1-personagem.png` — quem ele é, parte por parte
 2. `prancha-2-rosto-e-olhar.png` — retrato e seis expressões
@@ -171,8 +173,8 @@ Uma décima terceira revisão (outro agente) conferiu a correção e não achou 
 - **A pata de trás do lado de lá apoia só na ponta das garras**, com a pinça fechada, em vez de pousar aberta no chão. Vem da imagem do gerador: aparece na imagem, em todo o laço parado e nos primeiros quadros da caminhada. Ao andar, essa pata desliza para a frente cerca de 20 px enquanto está apoiada (do quadro 66 ao 10 do laço), em vez de ficar parada como as outras três. Corrigir pede gerar de novo a imagem (pelo Nano Banana 2, com o corpo padrão como referência) e os dois vídeos.
 - **Parado, ele fica com uma pata no ar** e quase não respira. É a pose do corpo padrão, e o tronco oscila cerca de 2 px de ponta a ponta. O movimento da cabeça e da cauda fica concentrado no fim do laço (os últimos 1,3 s). Nos dez últimos quadros (onde o programa fecha o laço) o desenho perde nitidez aos poucos, até chegar à do primeiro quadro, que já vem do gerador menos nítido que os seguintes e é também o `parado.png`. Medido dentro do corpo, do quadro 109 ao 120: o contraste fino (o gradiente médio da imagem) cai 15%, e a medida mais sensível ao detalhe miúdo (a variância do laplaciano) cai 38%; o primeiro quadro fica 9% e 25% abaixo do normal do laço nessas duas medidas. Em tamanho de site não se nota. Uma pose de descanso, com as quatro patas no chão e a respiração visível, pede um vídeo novo.
 - **A pálpebra fechada é lisa.** Na piscada o gerador desenha a pálpebra sem o desenho de raios que ela tem aberta.
-- **Não há passagem entre parado e andando.** São dois laços independentes: trocar de um para o outro dá um pequeno salto de pose. Uma passagem desenhada pede outro vídeo.
-- **Só anda de lado, e só verde.** Outros ângulos e outros gestos (o bote da língua, virar a cabeça, dormir) pedem vídeos novos. A troca de cor por matéria ainda não foi levada à animação.
+- **Não há passagem entre parado e andando.** São dois laços independentes: trocar de um para o outro dá um pequeno salto de pose. Uma passagem desenhada pede outro vídeo. (No motor do laboratório, de 22/12/2026, a troca é feita por programa, levando um desenho ao outro.)
+- **Só anda de lado, e só verde.** Outros ângulos e outros gestos (o bote da língua, virar a cabeça, dormir) pedem vídeos novos. A troca de cor por matéria ainda não foi levada à animação. (Foi levada em 22/12/2026, no motor do laboratório, junto com o olho que segue o ponteiro e a língua, feitos por programa.)
 - **O WebP é menor e pesado.** 800 px de largura, 6,2 MB no parado e 3,7 MB no andar; o WebM tem 1,8 MB e 2,6 MB em 1120 px.
 - **Na emenda da caminhada** (os oito últimos quadros), a mão erguida abre a pinça mais depressa em dois quadros seguidos, do penúltimo para o último e do último para o primeiro do laço (as pontas das duas garras se afastam cerca de 10 e 9 px, contra 2 px por quadro logo antes e de 2 a 8 px logo depois), porque num passo a mão chega aberta e no outro fechada; o contorno de cima do antebraço dessa mão ganha um dente de uns 4 × 2 px nos quadros 73 a 75, que só se vê ampliado cinco vezes ou mais; e o desenho fica um pouco menos nítido, por ser a mistura de dois quadros.
 - **O corpo não anda em velocidade constante.** No fim de cada passo ele freia alguns pixels, como no vídeo; é o que mantém os pés parados no chão.
@@ -183,6 +185,99 @@ Uma décima terceira revisão (outro agente) conferiu a correção e não achou 
 - **Do desenho do gerador**, também só ampliado: um ponto claro na coxa (quadro 59 do laço andando), as garras da pata erguida mais rosadas que as outras (quadro 16), riscos na sombra sob a cauda, riscos claros verticais na sombra debaixo das garras (o reflexo delas no chão, no laço parado) e degraus suaves na beirada da sombra do laço parado.
 - **Ruído de cor da compressão do WebM**, só ampliado: na ponta de um espinho do papo, no quadro 34 da caminhada, dois pontos meio transparentes saem 12 níveis mais azuis que vermelhos e verdes. No WebP esse espinho sai limpo.
 - **A sombra** vem do vídeo. Na beirada dela, longe do corpo, a transparência oscila de leve de um quadro para o outro.
+
+## Mais suave, mais cor e o laboratório de aparições (22/12/2026)
+
+**O que o dono pediu.** Em 21/12/2026: "eu quero que aprimore os movimentos e deixe mais suave", uma pesquisa profunda, e ideias de como o personagem aparece dentro do site, interagindo com o usuário, com movimentos rápidos e fluidos, camuflado na página, "em que antes de ele aparecer fica somente o olho se mexendo e aí ele aparece". Em 22/12/2026: "melhore as cores dele e a camuflagem, traga mais tons, mais pintura". Nada disto está no site: tudo fica nesta pasta, para o dono ver e escolher.
+
+**O que foi feito.**
+
+| Onde | O que é |
+|---|---|
+| `animacao/parado-60.webm` e `andar-60.webm` | Os mesmos dois laços a 60 quadros por segundo (eram 24): 300 e 190 quadros, com a mesma duração (5 s e 3,17 s), o mesmo quadro (1120 × 592 px) e o fundo transparente. |
+| `animacao/previa-suave.mp4` | Antes (em cima) e depois (embaixo), andando sobre o papel creme, só para assistir. |
+| `laboratorio/` | O laboratório: uma página com oito aparições funcionando sobre fotos das telas do site, mais a lista das 16 ideias e as regras de uso. |
+| `laboratorio/mascote.js` | O motor: o programa que desenha o camaleão numa página (cor, camuflagem, olho, língua, andar). É ele que iria para o site. |
+| `laboratorio/midia/` | O que o motor lê: os dois laços "empilhados" (em cima a cor, embaixo a transparência em tons de cinza; é um vídeo comum, que todo navegador toca), em WebM e MP4; `parado.png` (para antes de o vídeo carregar); `olho.png` (a torre do olho, desenhada à parte); `passagem.png` (o mapa da troca de um laço para o outro); e `dados.json` (medidas e a posição do olho e da boca quadro a quadro). |
+| `laboratorio/telas/` | 32 fotos das telas do site no ar (16 telas, nos temas claro e escuro, 1440 × 900 px gravados em dobro). São só o fundo das cenas. |
+| `pesquisa/` | A pesquisa: o relatório em `reports/Aparições do mascote no site.md` (cerca de 9 mil palavras) e as quatro notas que o sustentam em `research_notes/`. |
+| `ferramentas/suaviza.py` | O programa que cria os quadros novos e grava tudo o que está em `laboratorio/midia/`. |
+
+**Movimento mais suave.** Os laços tinham 24 quadros por segundo; numa tela comum, de 60, cada quadro ficava parado por dois ou três, e era isso que se via como tranco. Agora têm 60: um em cada cinco quadros é original e os outros quatro são novos, criados por programa próprio (`suaviza.py`), sem gerar vídeo e sem serviço de fora. O programa mede para onde cada ponto do desenho vai de um quadro para o seguinte e desenha os quadros do meio do caminho; onde essa medida não é de confiança (o vão que uma pata abre ao sair de cima de outra, a sombra mole do chão), usa a mistura simples dos dois vizinhos. Para saber quanto o quadro inventado erra, ele refaz cada quadro ímpar do laço original a partir dos dois vizinhos (teste mais duro que o uso real, porque o movimento ali é o dobro) e compara com o quadro verdadeiro: o erro médio fica em 1,12 no laço parado e 3,78 no andando (numa escala de 0 a 255), contra 1,27 e 8,0 da mistura simples. Para o site fazê-lo andar, o avanço agora é de 2,016 px por quadro (os mesmos 383 px por passo).
+
+No motor, o movimento que não vem do vídeo é conta feita a cada quadro da tela, com molas (nada anda em linha reta nem para de uma vez): o pulinho, a subida, a inclinação, o bote da língua (rápido, com a volta mais lenta) e os saltos do olho. A troca entre parado e andando deixou de ser um salto de pose: o motor leva um desenho ao outro por um mapa de movimento (`passagem.png`).
+
+**Mais tons, mais pintura.** Antes a troca de cor levava a pele inteira para uma cor só. Agora cada cor de matéria vira três tons, calculados a partir dela: o da pele, o das faixas (mais fundo e puxado para o matiz vizinho: no rosa da Química as faixas saem roxas; no azul da Matemática, anil; no amarelo de Filosofia, laranja) e o das partes claras (mais luminoso e puxado para o amarelo). Há ainda um degradê da cabeça à cauda e um furta-cor leve que acompanha as escamas. No verde dele, que vem do vídeo, entra um leque de verdes no lugar de um só. As contas são feitas num espaço de cor em que "mais claro" e "mais fundo" valem igual para qualquer cor (OKLab), para o amarelo não ficar sujo nem o azul chapado. O ajuste "Uma cor só", no laboratório, mostra como era.
+
+**Camuflagem em dois níveis.**
+
+1. **Pintada.** O corpo inteiro continua ali, pintado com os tons da própria página: a base é a cor do fundo naquele ponto (lida da tela), as faixas puxam para um segundo tom da tela e as partes claras para um terceiro. No cabeçalho rosa da Química ele fica rosa-claro com faixas rosa; no cartão escuro do Início, escuro com um fio de lima. É o "a parede é rosa, ele aparece através do rosa".
+2. **Sumida.** O corpo fica transparente e sobra só o olho: a torre em relevo, da cor do fundo, e a íris, que nunca some.
+
+A aparição completa passa pelos três estados: sumido (só o olho, que se mexe), pintado (o corpo surge com os tons da tela, em onda a partir do olho) e à vista (a cor dele ou a da matéria, também nascendo do olho). Esconder faz o caminho de volta, da cauda para o olho.
+
+**O olho.** É desenhado à parte, por cima do vídeo: gira como meia esfera, em saltos curtos e secos, como no animal; pisca; segue o ponteiro por poucos segundos e desiste sozinho; e aponta para um ponto da tela (o botão que o aluno deve usar, o título, o fim do texto digitado).
+
+**As oito cenas do laboratório.** Cada uma usa a foto de uma tela e funciona de verdade: reage ao ponteiro, ao clique nele e aos botões da cena.
+
+| Cena | Tela | O que acontece |
+|---|---|---|
+| 1. Só o olho | Início | Sumido no cartão escuro, só o olho se mexe. Depois o corpo surge pintado com os tons do cartão e a cor nasce a partir do olho. Com o ponteiro perto do olho, ele aparece mais depressa. No fim olha para o convite "Faça um simulado" e para. |
+| 2. Cor da matéria | Cabeçalho das 9 matérias | Entra pintado com os tons do cabeçalho; o olho passeia e a cor da matéria se espalha. Um clique nele volta à camuflagem. |
+| 3. Entre os cartões | Revisão | Espia por trás do cartão de Química, sobe, e quando o aluno escolhe Biologia atravessa andando: a cor muda no ponto do corpo que cruza de um cartão para o outro. |
+| 4. Depois da resposta | Questão | Ausente enquanto o aluno responde. No acerto, clareia depressa, com um pulinho; no erro, aparece calmo e olha para a explicação. Um clique nele e a língua marca o bloco da pegadinha. |
+| 5. Entrada | Login | Camuflado em cima do cartão. Segue o e-mail que se digita; na senha, vira o olho para longe, fecha e volta à camuflagem; se o aluno manda mostrar a senha, abre meio olho. |
+| 6. Dorme | Menu do Início | Na pausa, empalidece da cauda ao olho e fecha o olho. O ponteiro perto o acorda. |
+| 7. Achar | Flashcards | Escondido em três cantos, pintado com o tom da tela. O olho abre quando o ponteiro chega perto; um clique o revela e ele some para o canto seguinte. |
+| 8. Bancada | Sem tela | Ele grande, para ver de perto as nove cores, os quatro estados da pele, as cinco opções de camuflagem (à vista, pintada, pintada com destaque, em relevo e só o olho) e os gestos. |
+
+No topo da página há quatro ajustes: tema (claro e escuro), movimento (completo, discreto e desligado), cores (mais tons ou uma cor só) e velocidade (normal ou câmera lenta, para ver as trocas com calma).
+
+**As 16 ideias.** As doze primeiras vêm da pesquisa; as quatro últimas nasceram na montagem. Onze estão montadas, uma em parte, três esperam uma tela que ainda não existe e uma pede vídeo novo.
+
+| # | Ideia | Estado |
+|---|---|---|
+| 1 | O olho acorda na tela inicial | Montada (cena 1) |
+| 2 | Achar o camaleão | Montada (cena 7) |
+| 3 | Entrada: segue o e-mail e desvia na senha | Montada (cena 5) |
+| 4 | Reação curta depois da resposta | Montada (cena 4) |
+| 5 | A língua marca a pegadinha | Montada (cena 4) |
+| 6 | Fim de sessão: ele se mostra inteiro | Falta a tela de fim de sessão |
+| 7 | Resultado do simulado | Falta a tela de resultado |
+| 8 | Comemoração rara e grande (o erro antigo que virou acerto) | Pede vídeo novo |
+| 9 | Volta ao site e sequência de dias | Falta a tela da sequência |
+| 10 | Esconde-esconde atrás do cartão | Montada em parte (cena 3) |
+| 11 | A pele acompanha a matéria | Montada (cena 2) |
+| 12 | Dorme na pausa | Montada (cena 6) |
+| 13 | Atravessa e troca de cor no caminho (nova) | Montada (cena 3) |
+| 14 | Camuflagem pintada com os tons da página (nova) | Montada (cena 2) |
+| 15 | Espia a senha quando o aluno manda mostrar (nova) | Montada (cena 5) |
+| 16 | Aponta o próximo passo com o olhar (nova) | Montada (cena 1) |
+
+**O que a pesquisa diz** (resumo; o relatório tem as fontes). Mascote ajuda quando reage ao que o aluno fez e atrapalha quando se mexe enquanto ele lê. Daí as regras que as cenas seguem:
+
+- **Fica longe:** enquanto o aluno lê, pensa ou responde; no simulado inteiro; durante a resolução animada; na frente do flashcard; em cima de botão, texto ou figura.
+- **Pode aparecer:** em telas leves (início, menus, carregamento, páginas vazias, entrada); logo depois de confirmar a resposta (começa em até 0,1 s e dura de 1 a 2 s); entre uma questão e outra, no fim da sessão e no resultado; e quando o aluno chama (ponteiro perto ou clique nele).
+- **Vale sempre:** dá para desligar, em três posições (completo, discreto e desligado); com "reduzir movimento" ligado no aparelho, começa no discreto (sem andar, pulo, clarão nem bote: as trocas são diretas e curtas); nada se mexe sozinho por mais de 5 segundos; o olhar aponta para o conteúdo, não encara o aluno; segue o ponteiro só por poucos segundos; depois do erro, calmo, sem pulo, e a pele nunca escurece.
+- **Do animal:** camuflagem parada é o repouso e o olho em movimento é o começo da aparição; os olhos chegam antes do corpo; rápido, só a língua e o olho.
+
+**Como abrir.** A página precisa de um servidor local (o navegador não lê vídeo para desenho a partir de arquivo solto): dentro de `laboratorio/`, `python3 -m http.server 8000`, e abrir `http://localhost:8000`. Cada cena tem endereço próprio (`#olho`, `#materia`, `#cartoes`, `#resposta`, `#entrada`, `#dorme`, `#achar`, `#bancada`). O dono recebeu o mesmo laboratório publicado numa página particular, sem precisar de nada disso.
+
+**Como refazer.** `MASCOTE_QUADROS=/uma/pasta python3 anima_chao.py` guarda os dois laços sem compressão; `MASCOTE_QUADROS=/uma/pasta python3 suaviza.py` lê dali e grava os laços de 60 quadros, a prévia e tudo de `laboratorio/midia/` (precisa de `numpy`, `opencv` e do `ffmpeg`). As fotos de `telas/` foram tiradas do site no ar, com uma conta de teste.
+
+**Gasto.** Nenhum. Nada foi gerado nesta etapa: os quadros novos, as cores, a camuflagem, o olho e a língua são programa. Do teto de 300 créditos declarado para a animação continuam sobrando 108,5.
+
+**Limites.**
+
+- **É um laboratório, não o site.** As telas são fotos; os campos da cena Entrada não recebem texto de verdade (o e-mail e a senha que aparecem são um exemplo desenhado por cima) e nada é enviado.
+- **Só computador.** Conferido em 1280 e 1440 px de largura, nos dois temas. Celular e tablet não foram vistos.
+- **Navegador.** Conferido no Chromium. O Safari (Mac, iPhone, iPad) não foi testado; o motor tem o MP4 como alternativa ao WebM, também não testado.
+- **Os quadros novos são estimados.** Onde uma pata passa depressa na frente de outra, o quadro do meio pode ficar um pouco menos nítido por 1/60 de segundo. Em tamanho de site não se vê.
+- **A pata de trás que desliza continua.** Vem do vídeo (ver "No chão e animado"); corrigir pede gerar de novo a imagem e os dois vídeos.
+- **O olho é desenhado por cima do vídeo.** A torre do olho é uma imagem só, girada por conta; num olhar muito de lado o desenho dela estica um pouco (o motor limita o giro por isso). A pálpebra fechada é lisa, como no vídeo.
+- **Virar de lado é troca instantânea.** Não há vídeo dele girando o corpo; o motor espelha o desenho. Por isso as cenas escolhem o lado antes de ele aparecer.
+- **Ainda sem gesto novo de corpo.** Comemoração de lado com o corpo achatado, pose de descanso com as quatro patas e dormir enrolado pedem vídeo novo (ideia 8). A língua é desenhada por programa.
+- **Três ideias sem tela.** Fim de sessão, resultado do simulado e sequência de dias (ideias 6, 7 e 9) esperam essas telas existirem no site.
 
 ## O que é final e o que é estudo (versão filhote, pranchas 1 a 4)
 
@@ -284,7 +379,7 @@ A troca de cor **não é uma imagem nova gerada para cada matéria**: é a mesma
 
 ## Ideias de interação (nenhuma está no site)
 
-Nada disto foi feito. São ideias para o dono escolher. Foram escritas quando ele ainda vivia no lápis: sem o lápis, na ideia 1 ficam só os dois olhos, e na 4 ele atravessa a tela pelo chão (o laço `andar` serve para isso).
+Esta é a primeira lista, de antes da pesquisa. A lista atual, com 16 ideias, onze delas montadas e funcionando no laboratório, está em "Mais suave, mais cor e o laboratório de aparições". Das nove abaixo, viraram cena: a 1 (cena 1), a 3 (cena 4), a 5 (cena 2), a 6 (cena 6) e a 7 (em parte, cena 3). Nenhuma está no site. São ideias para o dono escolher. Foram escritas quando ele ainda vivia no lápis: sem o lápis, na ideia 1 ficam só os dois olhos, e na 4 ele atravessa a tela pelo chão (o laço `andar` serve para isso).
 
 1. **Camuflado até ter algo a dizer.** No canto da tela ficam só o lápis e os dois olhos. Quando há um recado (revisão do dia, erro que voltou, nível novo), a cor dele sobe do fundo até a cor da matéria.
 2. **Um olho no aluno, outro na questão.** Uma torre acompanha o cursor (ou o toque) e a outra aponta para a alternativa em foco: só um camaleão pode fazer isso.
@@ -306,12 +401,14 @@ Ainda sem nome; a escolha é do dono. Sugestões: **Tino** ("ter tino" é ter ac
 
 | Pasta | Conteúdo |
 |---|---|
-| `animacao/` | Os dois laços no chão, com fundo transparente (`parado` e `andar`, em `.webm` e `.webp`), `parado.png` (o primeiro quadro do laço parado), as três prévias sobre papel (`previa-*.mp4`) e `medidas.json`. Ver "No chão e animado". |
+| `animacao/` | Os dois laços no chão, com fundo transparente (`parado` e `andar`, em `.webm` e `.webp`), `parado.png` (o primeiro quadro do laço parado), as três prévias sobre papel (`previa-*.mp4`) e `medidas.json`. Ver "No chão e animado". Desde 22/12/2026, também os laços a 60 quadros por segundo (`parado-60.webm` e `andar-60.webm`) e `previa-suave.mp4` (antes e depois). |
+| `laboratorio/` | O laboratório de aparições: a página (`index.html`, `laboratorio.css`, `cenas.js`), o motor (`mascote.js`), o que o motor lê (`midia/`) e as fotos das telas do site (`telas/`). Ver "Mais suave, mais cor e o laboratório de aparições". |
+| `pesquisa/` | A pesquisa sobre como mascotes aparecem em sites e aplicativos de estudo: o relatório (`reports/`) e as notas (`research_notes/`). |
 | `pranchas/` | As seis pranchas de apresentação (PNG, 2000 px de largura). Todas anteriores à decisão de tirar o lápis. |
 | `imagens/` | As imagens com fundo transparente. Versão filhote: `heroi.png`, `retrato.png`, `vista-1..3.png`, `exp-1..6.png`, `pose-1..6.png` e as variações do herói (`heroi-*.webp`). Nova cara: `adulto-retrato.png`, `adulto-corpo.png`, `adulto-exp-1..4.png`. Corpo e movimento: `adulto-andando.png` (corpo padrão), `adulto-vista-1..4.png`, `adulto-andar-1..4.png`, `adulto-bote-1..4.png`. No chão: `adulto-chao.png` (o corpo padrão sem o lápis, com a sombra). |
 | `originais/` | As imagens como saíram do gerador (fundo cinza, sem tratamento). Guardar: são a fonte. Uma exceção: `adulto-corpo-recortado.png` é o corpo inteiro da nova cara já recortado e limpo, a base de onde `nova_cara.py` parte. As quatro de corpo e movimento: `adulto-corpo-andando.png`, `adulto-folha-vistas.png`, `adulto-folha-andar.png`, `adulto-folha-bote.png`. As três do chão, estas com fundo azul: `adulto-chao.png` (imagem) e os vídeos `chao-parado.mp4` e `chao-andar.mp4`. |
 | `estudos/` | O caminho até aqui: a primeira rodada (boneco, filme, massinha), descartada por ser genérica; as tentativas descartadas da segunda rodada; e a terceira rodada, da nova cara (`rodada3-*`): o primeiro retrato com as listras lima e os dois caminhos descartados pelo dono (ponta de lápis no capacete e aros nos olhos); e a quarta rodada, do corpo (`rodada4-*`): a primeira versão do corpo novo, com o olho sem os raios. |
-| `ferramentas/` | `cores.py` (troca de cor, humor, camuflagem e limpeza de recorte), `recorte_por_cor.py` (recorte pela cor do fundo: os bustos da nova cara e as imagens de corpo e movimento), `retoque_olho.py` (tira o branco do olho que o gerador desenha, fechando a pálpebra em volta da íris), `nova_cara.py` (refaz as imagens da nova cara a partir dos originais), `corpo_movimento.py` (refaz as imagens de corpo e movimento: recorte, um arquivo por vista ou por tempo do movimento, quadros de cada folha alinhados pela ponta e pela altura do lápis), `anima_chao.py` (refaz a imagem no chão e os dois laços a partir dos originais: recorte do fundo azul, sombra, laço e gravação), `pranchas.html` + `render.js` (montam as pranchas), `fontes/`. |
+| `ferramentas/` | `cores.py` (troca de cor, humor, camuflagem e limpeza de recorte), `recorte_por_cor.py` (recorte pela cor do fundo: os bustos da nova cara e as imagens de corpo e movimento), `retoque_olho.py` (tira o branco do olho que o gerador desenha, fechando a pálpebra em volta da íris), `nova_cara.py` (refaz as imagens da nova cara a partir dos originais), `corpo_movimento.py` (refaz as imagens de corpo e movimento: recorte, um arquivo por vista ou por tempo do movimento, quadros de cada folha alinhados pela ponta e pela altura do lápis), `anima_chao.py` (refaz a imagem no chão e os dois laços a partir dos originais: recorte do fundo azul, sombra, laço e gravação), `suaviza.py` (leva os laços a 60 quadros por segundo e grava os arquivos de `laboratorio/midia/`), `pranchas.html` + `render.js` (montam as pranchas), `fontes/`. |
 | `prompts.md` | O texto exato que gerou cada imagem final, da versão filhote, da nova cara e do corpo e movimento, e os da imagem no chão e dos dois vídeos. |
 
 Para refazer as variações do herói: `python3 cores.py` dentro de `ferramentas/` (precisa de `numpy`, `scipy` e `pillow`). Para refazer as imagens da nova cara (retrato, expressões e corpo inteiro): `python3 nova_cara.py` (precisa também de `scikit-image`); cada uma parte sempre do original, então pode ser rodada de novo à vontade. Para refazer as imagens de corpo e movimento: `python3 corpo_movimento.py`. Para refazer a imagem no chão e os dois laços: `python3 anima_chao.py` (precisa de `scikit-image` e do `ffmpeg`; leva cerca de 12 minutos). Para refazer as pranchas: `node render.js` na mesma pasta (precisa do Playwright).
@@ -331,7 +428,7 @@ Para refazer as variações do herói: `python3 cores.py` dentro de `ferramentas
 - **Estudos fora do padrão.** Estão listados em três tabelas: a da nova cara (em "A nova cara", trecho "O que é final e o que é estudo na nova cara"), a do corpo e movimento (em "Corpo e movimento", trecho "O que é padrão e o que é estudo") e a da versão filhote ("O que é final e o que é estudo (versão filhote, pranchas 1 a 4)").
 - **Tamanho.** O herói, o retrato e a pose Alcançando têm cerca de 1000 px. Na nova cara, o retrato tem 918 × 1027 px e o corpo inteiro 941 × 950 px; as quatro expressões são estudos de 339 a 387 px de largura por 453 px de altura. O corpo padrão tem 1488 × 821 px; os quadros da caminhada, 751 × 435 px; os do bote, 929 × 465 px; as vistas, 708 × 473, 405 × 470, 434 × 549 e 678 × 198 px. Na versão filhote, as expressões têm de 380 a 470 px de largura, as poses de 200 a 630 px, e as vistas cerca de 790 px de altura. Os estudos servem para aprovar a ideia, não para uso grande no site.
 - **Contraste em duas matérias.** Em Filosofia e Sociologia (pele amarela) e em Física (pele laranja), a íris âmbar e o lápis amarelo ficam próximos da cor da pele e se destacam menos. Se o dono quiser, dá para escurecer um pouco a íris só nessas duas.
-- **Animação.** Há dois laços, parado e andando, no chão (ver "No chão e animado", com os limites deles). O bote da língua e os outros gestos da prancha 6 continuam só em imagem parada.
+- **Animação.** Há dois laços, parado e andando, no chão (ver "No chão e animado", com os limites deles). No laboratório, o olho, a língua, a cor e a camuflagem são feitos por programa em cima desses dois laços (ver os limites na seção do laboratório). Os outros gestos de corpo da prancha 6 continuam só em imagem parada.
 - **Quadros de movimento não são animação pronta.** Os quatro tempos da caminhada e do bote mostram a pose de cada tempo; entre um e outro o gerador mudou detalhes (formato do capacete, tamanho das manchas, traço, comprimento do lápis), e o quarto tempo da caminhada repete as patas do segundo. Trocados em sequência, a ponta do lápis fica no lugar e a altura dele quase não muda (até 0,6 px na caminhada e cerca de 2 px no bote), mas a borracha muda de posição e o personagem "pisca" de um desenho para o outro.
 
 ## Direito de uso
@@ -342,10 +439,11 @@ Para refazer as variações do herói: `python3 cores.py` dentro de `ferramentas
 
 ## Próximos passos (dependem do dono)
 
-1. Ver os dois laços (`animacao/previa-parado.mp4` e `previa-andar.mp4`) e dizer se o movimento é esse, ou o que mudar.
-2. Escolher os próximos gestos: o bote da língua no chão, uma pose de descanso com as quatro patas, a passagem entre parado e andando, virar a cabeça, dormir. Cada vídeo novo custa cerca de 95 créditos do Higgsfield (15 do rascunho e 80 do final), e gerar vídeo lá pede confirmação do dono. Do teto de 300 declarado para a animação sobram 108,5: cabe um vídeo, sem margem para repetir.
-3. Dizer se a troca de cor por matéria deve ser levada à animação (é trabalho de programa, sem gerar vídeo novo).
-4. Autorizar a geração que falta para fechar a nova cara: uma folha com seis expressões mais fortes, no padrão do retrato (até 3 imagens, contando repetições), pelo Nano Banana 2, com o retrato como referência.
-5. Autorizar a rodada que leva o personagem novo, já sem o lápis, para as pranchas 1 a 4: expressões e poses refeitas uma a uma, em tamanho cheio (cerca de 14 imagens), pelo Nano Banana 2. As cores por matéria, o humor e a camuflagem saem por programa, sem gerar imagem.
-6. Escolher o nome.
-7. Escolher onde ele entra no site e quais ideias de interação valem.
+1. Ver o laboratório e dizer quais aparições valem, quais mudam e quais saem.
+2. Escolher onde ele entra primeiro no site. Entrar numa tela é mudança de design: só com a permissão do dono, tela por tela.
+3. Decidir se a pata de trás que desliza deve ser corrigida. Pede gerar de novo a imagem (pelo Nano Banana 2) e os dois vídeos: cerca de 190 créditos do Higgsfield, acima dos 108,5 que sobram do teto de 300. Só com a resposta do dono.
+4. Escolher os próximos gestos de corpo: a comemoração rara, uma pose de descanso com as quatro patas, dormir, virar de lado. Cada vídeo novo custa cerca de 95 créditos do Higgsfield (15 do rascunho e 80 do final), e gerar vídeo lá pede confirmação do dono.
+5. Autorizar a geração que falta para fechar a nova cara: uma folha com seis expressões mais fortes, no padrão do retrato (até 3 imagens, contando repetições), pelo Nano Banana 2, com o retrato como referência.
+6. Autorizar a rodada que leva o personagem novo, já sem o lápis, para as pranchas 1 a 4: expressões e poses refeitas uma a uma, em tamanho cheio (cerca de 14 imagens), pelo Nano Banana 2. As cores por matéria, o humor e a camuflagem saem por programa, sem gerar imagem.
+7. Testar no Safari (Mac, iPhone, iPad) antes de qualquer entrada no site.
+8. Escolher o nome.

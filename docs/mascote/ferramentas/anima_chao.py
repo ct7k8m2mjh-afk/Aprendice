@@ -719,6 +719,11 @@ def principal():
     avisa('  para os pés não patinarem, o laço deve avançar %.2f px por quadro (%.0f px por passo, %.0f%% da largura'
           ' do quadro)' % (por_quadro, por_quadro * passo, 100 * por_quadro * passo / LARGURA))
 
+    guarda = os.environ.get('MASCOTE_QUADROS')                 # pasta opcional: os dois laços sem compressão, para o
+    if guarda:                                                 # suaviza.py (cor multiplicada pelo alfa, 0 a 255)
+        os.makedirs(guarda, exist_ok=True)
+        np.save(os.path.join(guarda, 'parado.npy'), np.asarray(parado, np.float32))
+        np.save(os.path.join(guarda, 'andar.npy'), np.asarray(andar, np.float32))
     menor = (LARGURA_WEBP, int(round(tamanho[1] * LARGURA_WEBP / tamanho[0] / 2)) * 2)
     medidas = dict(quadros_por_segundo=FPS, largura=tamanho[0], altura=tamanho[1], largura_webp=menor[0],
                    altura_webp=menor[1], linha_dos_pes=round((pes - y0) * escala, 1), escala_do_video=round(escala, 4))
