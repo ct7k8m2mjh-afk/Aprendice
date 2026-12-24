@@ -13,6 +13,8 @@
   const COR = document.documentElement.dataset.visual === 'cor';
   /* com resultados: o bloco "Meus resultados" aparece embaixo, depois que o aluno termina um simulado */
   const RES = document.documentElement.dataset.res === '1';
+  /* rodada 24: seta de voltar no cartão, camaleão no cartão vazio e opções de visual dos cartões */
+  const R24 = document.documentElement.dataset.r24 === '1';
   const REG = {}; for (const [r, us] of Object.entries({ N: 'AC AM AP PA RO RR TO', NE: 'AL BA CE MA PB PE PI RN SE', CO: 'DF GO MS MT', SE: 'ES MG RJ SP', S: 'PR RS SC' })) for (const u of us.split(' ')) REG[u] = r;
   const icone = (n, tam = 20) => `<svg class="ic" viewBox="0 0 24 24" width="${tam}" height="${tam}" aria-hidden="true" focusable="false"><path d="${I[n] || ''}"/></svg>`;
   const $ = (s, r = document) => r.querySelector(s);
@@ -42,6 +44,7 @@
   const proj = ([lat, lon]) => [(lon - M.lon0) * M.cos * M.k, (M.lat0 - lat) * M.k];
 
   let aluno = new URLSearchParams(location.search).get('aluno') === 'novo' ? 'novo' : 'ativo';
+  { const c = new URLSearchParams(location.search).get('cartoes'); if (document.documentElement.dataset.r24 === '1' && ['1', '2', '3'].includes(c)) document.documentElement.dataset.cartoes = c; }
   const COMECADA = { 'enem-2025:d1': { feitas: 38, questao: 39, resta: `3${NB}h${NB}10` } };
   const comecada = (chave) => (aluno === 'ativo' ? COMECADA[chave] : undefined);
   const semAcento = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -303,6 +306,8 @@
     return linhas;
   };
   const atalho = (o) => `<button type="button" class="atalho" data-prova="${esc(o.escola)}" data-k="at:${esc(o.escola)}"><span class="a-txt"><b>${esc(o.escola)}</b><span>${esc(o.onde)}</span></span>${icone('direita', 20)}</button>`;
+  const voltaCartao = () => { const tv = R24 && $('#t-volta'); return tv ? `<button type="button" class="c-volta" id="c-volta" data-k="c-volta" aria-label="${esc(tv.getAttribute('aria-label'))}">${icone('esquerda', 20)}</button>` : ''; };
+  const cabeca = (nome) => R24 ? `<div class="c-cab">${voltaCartao()}<h3 class="c-nome">${nome}</h3></div>` : `<h3 class="c-nome">${nome}</h3>`;
   const cartaoProva = (o) => {
     const s = escolhaDe(o), c = comecada(s.chave), e = st.escolhida;
     const anos = o.anos.length > 1 ? `<div class="c-grupo"><span class="c-rot" id="rot-ano">Ano</span><div class="chips" role="radiogroup" aria-labelledby="rot-ano">${o.anos.map((a) => `<button type="button" role="radio" class="chip num" data-ano="${a}" data-k="ano:${a}" aria-checked="${a === s.ano}" tabindex="${a === s.ano ? 0 : -1}">${a}</button>`).join('')}</div></div>` : '';
@@ -311,7 +316,7 @@
     else if (s.doAno.length > 1) eds = `<div class="c-grupo"><span class="c-rot" id="rot-ed">Qual prova de ${s.ano}</span><div class="chips" role="radiogroup" aria-labelledby="rot-ed">${s.doAno.map((x, i) => `<button type="button" role="radio" class="chip" data-ed="${x.id}" data-k="ed:${x.id}" aria-checked="${x.id === s.e.id}" tabindex="${x.id === s.e.id ? 0 : -1}"><b>${ROMANOS[i]}</b>${s.nomes[i] ? `<span>${esc(s.nomes[i])}</span>` : ''}</button>`).join('')}</div></div>`;
     const nomeFalado = `${s.titulo}${s.detalhe ? ', ' + s.detalhe : ''}`;
     return `<div class="c-prova" data-escola="${esc(o.escola)}">
-      <div class="c-cab"><h3 class="c-nome">${esc(o.escola)}</h3>${o.alvo >= 0 ? '<span class="c-sua">Sua prova</span>' : ''}</div>
+      <div class="c-cab">${voltaCartao()}<h3 class="c-nome">${esc(o.escola)}</h3>${o.alvo >= 0 ? '<span class="c-sua">Sua prova</span>' : ''}</div>
       <p class="c-sub">${o.nome !== o.escola ? esc(o.nome) + '<br>' : ''}${esc(o.onde)}</p>
       ${o.anos.length === 1 ? `<p class="c-um num">${s.ano}</p>` : ''}${anos}${eds}
       <div class="c-pe${e && e.onde === 'mapa' && e.chave === s.chave ? ' com-nota' : ''}"><p class="c-info num"><b>${s.q} questões</b><span aria-hidden="true">·</span>${s.h}</p>
@@ -325,9 +330,9 @@
       : '<p class="c-vazio">Não achamos essa prova.<span>Tente o nome da universidade, da cidade ou do estado.</span></p>';
     else if (st.prova) h = cartaoProva(porSigla[st.prova]);
     else if (st.lugar) { const g = st.lugar;
-      h = `<h3 class="c-nome">${esc(g.texto)}</h3><p class="c-sub">${quantos(g.membros.length)}</p><div class="sigs">${g.membros.map((o) => `<button type="button" class="sig${o.alvo >= 0 ? ' sua' : ''}" data-prova="${esc(o.escola)}" data-k="sig:${esc(o.escola)}"${o.alvo >= 0 ? ` aria-label="${esc(o.escola)}, sua prova"` : ''}>${esc(o.escola)}</button>`).join('')}</div>`; }
+      h = `${cabeca(esc(g.texto))}<p class="c-sub">${quantos(g.membros.length)}</p><div class="sigs">${g.membros.map((o) => `<button type="button" class="sig${o.alvo >= 0 ? ' sua' : ''}" data-prova="${esc(o.escola)}" data-k="sig:${esc(o.escola)}"${o.alvo >= 0 ? ` aria-label="${esc(o.escola)}, sua prova"` : ''}>${esc(o.escola)}</button>`).join('')}</div>`; }
     else if (st.uf) { const suas = porUf[st.uf].filter((o) => o.alvo >= 0);
-      h = `<h3 class="c-nome">${esc(M.uf[st.uf].n)}</h3><p class="c-sub">${quantos(porUf[st.uf].length)}</p>${suas.length ? `<span class="c-rot c-rot2">Sua prova aqui</span><div class="atalhos">${suas.map(atalho).join('')}</div>` : ''}`; }
+      h = `${cabeca(esc(M.uf[st.uf].n))}<p class="c-sub">${quantos(porUf[st.uf].length)}</p>${suas.length ? `<span class="c-rot c-rot2">Sua prova aqui</span><div class="atalhos">${suas.map(atalho).join('')}</div>` : ''}`; }
     else h = `<span class="c-rot">Suas provas</span><div class="atalhos">${ALVO.map((x) => atalho(porSigla[x])).join('')}</div>`;
     $('#c-corpo').innerHTML = h;
     $('#q-x').hidden = !$('#q').value;
@@ -421,11 +426,15 @@
       </div>`;
   };
   let hist = [];
+  let histHtml = null;
   const desenhaHist = () => { hist = historico(); const e = st.escolhida;
     if (RES && aluno !== 'novo' && !FEITAS.some((f) => f[0] === st.res)) st.res = FEITAS[0][0];
-    $('#hist-area').innerHTML = hist.length ? `<ul class="hist" id="hist">${hist.map((h) => `<li><div class="h-txt"><b>${h.nome}</b><span class="num">${h.sit}</span></div>
+    const h = hist.length ? `<ul class="hist" id="hist">${hist.map((h) => `<li><div class="h-txt"><b>${h.nome}</b><span class="num">${h.sit}</span></div>
       <button type="button" class="${h.principal ? 'tecla lima' : 'liso'}" data-h="${h.chave}" data-k="h:${h.chave}"${h.res ? ` aria-pressed="${h.res === st.res}"` : ''} aria-label="${esc(h.acao)}: ${esc(h.nome)}">${h.acao}</button>${e && e.onde === 'hist' && e.chave === h.chave ? nota(e.texto) : ''}</li>`).join('')}</ul>`
+      : R24 ? '<div class="h-novo"><p class="h-vazio h-balao" id="hist-vazio">Os simulados que você começar aparecem aqui.</p><span class="espia" aria-hidden="true"></span></div>'
       : `<p class="h-vazio" id="hist-vazio">${RES ? 'O simulado que você começar fica aqui, para continuar de onde parou.' : 'Seu primeiro simulado aparece aqui, com a nota e as questões para refazer.'}</p>`;
+    $('#b3').classList.toggle('novo', R24 && !hist.length);
+    if (h !== histHtml) { histHtml = h; $('#hist-area').innerHTML = h; }
   };
 
   /* ---------- pinta tudo e anda entre os níveis ---------- */
@@ -534,6 +543,7 @@
     $('#c-corpo').addEventListener('keydown', (ev) => { const b = ev.target.closest('#sug button'); if (!b || !['ArrowDown', 'ArrowUp'].includes(ev.key)) return; ev.preventDefault();
       const todos = $$('#sug button'), i = todos.indexOf(b) + (ev.key === 'ArrowDown' ? 1 : -1); if (i < 0) q.focus(); else if (todos[i]) todos[i].focus(); });
     $('#c-corpo').addEventListener('click', (ev) => {
+      if (ev.target.closest('#c-volta')) { if (palco.classList.contains('voando')) return; volta(); const v = $('#c-volta') || $('#q'); if (!document.activeElement.closest('#palco')) v.focus({ preventScroll: true }); return; }
       const u = ev.target.closest('[data-uf]'); if (u) { vaiUf(u.dataset.uf); focaDepois(); return; }
       const c = ev.target.closest('[data-cidade]'); if (c) { vaiProva(c.dataset.cidade, null, true); const el = $('.sig') || $('#c-ir'); if (el) el.focus({ preventScroll: true }); return; }
       const p = ev.target.closest('[data-prova]'); if (p) { vaiProva(p.dataset.prova); $('#c-ir').focus({ preventScroll: true }); return; }
@@ -601,6 +611,7 @@
     uf: (u) => vaiUf(u), prova: (e) => vaiProva(e), volta, brasil: () => vaiBrasil(),
     limpa: () => { for (const k of Object.keys(sel)) delete sel[k]; Object.assign(st, { materia: null, qtd: 20, faltaMateria: false }); vaiBrasil(); },
     resultado: (id) => { if (id && FEITAS.some((f) => f[0] === id)) { st.res = id; pinta(null, false); } return RES && aluno !== 'novo' ? resultado(FEITAS.find((f) => f[0] === (st.res || FEITAS[0][0]))) : null; },
+    cartoes: (n) => { if (R24 && ['1', '2', '3'].includes(String(n))) document.documentElement.dataset.cartoes = String(n); return document.documentElement.dataset.cartoes || null; },
     aluno: (a) => { if (a === 'novo' || a === 'ativo') { aluno = a; st.escolhida = null; pinta(null, false); } return aluno; },
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();
