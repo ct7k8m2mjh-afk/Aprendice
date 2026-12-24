@@ -306,7 +306,9 @@
     return linhas;
   };
   const atalho = (o) => `<button type="button" class="atalho" data-prova="${esc(o.escola)}" data-k="at:${esc(o.escola)}"><span class="a-txt"><b>${esc(o.escola)}</b><span>${esc(o.onde)}</span></span>${icone('direita', 20)}</button>`;
-  const voltaCartao = () => { const tv = R24 && $('#t-volta'); return tv ? `<button type="button" class="c-volta" id="c-volta" data-k="c-volta" aria-label="${esc(tv.getAttribute('aria-label'))}">${icone('esquerda', 20)}</button>` : ''; };
+  /* no degrau da região o cartão já mostra o estado inteiro: a seta do cartão pula esse degrau, para todo toque mudar o cartão */
+  const naRegiao = () => !!(st.zona && !st.lugar && !st.prova && !st.busca);
+  const voltaCartao = () => { const tv = R24 && $('#t-volta'); return tv ? `<button type="button" class="c-volta" id="c-volta" data-k="c-volta" aria-label="${naRegiao() ? 'Voltar para Brasil' : esc(tv.getAttribute('aria-label'))}">${icone('esquerda', 20)}</button>` : ''; };
   const cabeca = (nome) => R24 ? `<div class="c-cab">${voltaCartao()}<h3 class="c-nome">${nome}</h3></div>` : `<h3 class="c-nome">${nome}</h3>`;
   const cartaoProva = (o) => {
     const s = escolhaDe(o), c = comecada(s.chave), e = st.escolhida;
@@ -543,7 +545,7 @@
     $('#c-corpo').addEventListener('keydown', (ev) => { const b = ev.target.closest('#sug button'); if (!b || !['ArrowDown', 'ArrowUp'].includes(ev.key)) return; ev.preventDefault();
       const todos = $$('#sug button'), i = todos.indexOf(b) + (ev.key === 'ArrowDown' ? 1 : -1); if (i < 0) q.focus(); else if (todos[i]) todos[i].focus(); });
     $('#c-corpo').addEventListener('click', (ev) => {
-      if (ev.target.closest('#c-volta')) { if (palco.classList.contains('voando')) return; volta(); const v = $('#c-volta') || $('#q'); if (!document.activeElement.closest('#palco')) v.focus({ preventScroll: true }); return; }
+      if (ev.target.closest('#c-volta')) { if (palco.classList.contains('voando')) return; if (naRegiao()) st.zona = null; volta(); const v = $('#c-volta') || $('#q'); if (!document.activeElement.closest('#palco')) v.focus({ preventScroll: true }); return; }
       const u = ev.target.closest('[data-uf]'); if (u) { vaiUf(u.dataset.uf); focaDepois(); return; }
       const c = ev.target.closest('[data-cidade]'); if (c) { vaiProva(c.dataset.cidade, null, true); const el = $('.sig') || $('#c-ir'); if (el) el.focus({ preventScroll: true }); return; }
       const p = ev.target.closest('[data-prova]'); if (p) { vaiProva(p.dataset.prova); $('#c-ir').focus({ preventScroll: true }); return; }

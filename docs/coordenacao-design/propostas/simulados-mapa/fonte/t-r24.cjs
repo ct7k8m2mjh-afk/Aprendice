@@ -23,10 +23,10 @@ const L = +(process.env.L || 1440), URL = process.env.URL || 'http://127.0.0.1:8
   c = await centro('#c-volta'); await p.mouse.click(c[0], c[1]); await voo();
   /* da lista da cidade até o Brasil: cada toque sobe um degrau (região, estado, Brasil) e a seta some no fim */
   let passos = 0, travou = false;
-  while (await p.$('#c-volta') && passos < 5) { const era = await p.evaluate(() => JSON.stringify(window.__mapa21.estado(), ['uf', 'zona', 'lugar', 'prova'])) + (await p.getAttribute('#c-volta', 'aria-label'));
+  while (await p.$('#c-volta') && passos < 5) { const era = await p.$eval('#c-corpo', (x) => x.textContent);
     c = await centro('#c-volta'); await p.mouse.click(c[0], c[1]); await voo(); passos++;
-    const agora = await p.evaluate(() => JSON.stringify(window.__mapa21.estado(), ['uf', 'zona', 'lugar', 'prova'])) + ((await p.$('#c-volta')) ? await p.getAttribute('#c-volta', 'aria-label') : ''); if (agora === era) travou = true; }
-  t('da lista da cidade até o Brasil: cada toque sobe um degrau e a seta some no fim', !travou && passos >= 2 && passos <= 3 && (await est()) === '||' && !(await p.$('#c-volta')), passos + ' ' + (await est()));
+    const agora = await p.$eval('#c-corpo', (x) => x.textContent); if (agora === era) travou = true; }
+  t('do estado até o Brasil: um toque só, o cartão muda e a seta some (a região não vira um toque vazio)', !travou && passos === 1 && (await est()) === '||' && !(await p.$('#c-volta')), passos + ' ' + (await est()));
   /* prova com nome comprido e selo "Sua prova" */
   for (const e of ['Unesp', 'Fuvest', 'ENEM']) { await p.evaluate((x) => window.__mapa21.prova(x), e); await voo();
     t(e + ': seta, nome e botão dentro do cartão', await p.evaluate(() => { const k = document.getElementById('cartao').getBoundingClientRect(); return ['#c-volta', '.c-prova .c-nome', '#c-ir'].every((s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.left >= k.left && r.right <= k.right + 1 && r.bottom <= k.bottom + 1; }); })); }
@@ -55,10 +55,21 @@ const L = +(process.env.L || 1440), URL = process.env.URL || 'http://127.0.0.1:8
     t(`opção ${n}: o conteúdo dos cartões não muda`, await p.evaluate(() => document.querySelectorAll('#mats [role=radio]').length === 9 && document.querySelectorAll('#b3 [data-h]').length === 4 && !!document.getElementById('r-cartao')));
   }
   t('as três opções são diferentes uma da outra', new Set(Object.values(vistos).map((v) => v.join())).size === 3);
-  t('opção 1 tem degradê; opção 2 tem contorno de 1,5 px', vistos['1'].every((v) => v.startsWith('linear-gradient')) && vistos['2'].every((v) => v.includes('~2px~')), vistos['2'].join(' || '));
+  t('opção 1 tem degradê; opção 2 tem contorno de 2 px e a sombra leve do site (não a base de tecla)', vistos['1'].every((v) => v.startsWith('linear-gradient')) && vistos['2'].every((v) => v.includes('~2px~') && !/0px 5px 0px/.test(v)), vistos['2'].join(' || '));
   await p.evaluate(() => window.__mapa21.cartoes('1'));
   const corAntes = await p.$eval('#b2', (x) => getComputedStyle(x).backgroundImage); await p.click('#mats [role=radio] >> nth=0'); await p.waitForTimeout(100);
   t('escolhida a matéria, o cartão "por conteúdo" pega o tom dela', (await p.$eval('#b2', (x) => getComputedStyle(x).backgroundImage)) !== corAntes);
+  const piores = await p.evaluate(() => { const lum = (c) => { const v = c.map((x) => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+    const cv = document.createElement('canvas'); cv.width = cv.height = 1; const g = cv.getContext('2d', { willReadFrequently: true });
+    const rgb = (cor) => { g.clearRect(0, 0, 1, 1); g.fillStyle = '#fff'; g.fillRect(0, 0, 1, 1); g.fillStyle = cor; g.fillRect(0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+    const raz = (a, b) => { const x = lum(rgb(a)), y = lum(rgb(b)); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    const lapis = getComputedStyle(document.documentElement).getPropertyValue('--lapis').trim(), out = [];
+    const mede = (id, nome) => { const el = document.getElementById(id), s = document.createElement('i'); s.style.cssText = 'position:absolute;width:0;height:0;background:var(--cs)'; el.appendChild(s); const tom = getComputedStyle(s).backgroundColor; s.remove(); out.push([nome, Math.round(raz(lapis, tom) * 100) / 100]); };
+    mede('b3', 'b3'); mede('b4', 'b4'); const b2 = document.getElementById('b2'), era = b2.dataset.mat;
+    for (const m of ['', 'mat', 'por', 'qui', 'bio', 'fis', 'his', 'geo', 'ing', 'fs']) { if (m) b2.dataset.mat = m; else delete b2.dataset.mat; mede('b2', 'b2:' + (m || 'lima')); }
+    if (era) b2.dataset.mat = era; else delete b2.dataset.mat; return out; });
+  t('texto cinza sobre o tom mais forte de cada cartão: contraste de 4,5 ou mais', piores.every((x) => x[1] >= 4.5), JSON.stringify(piores));
+  if (process.env.VER) console.log('contraste', JSON.stringify(piores));
   t('opção inválida não muda nada', await p.evaluate(() => window.__mapa21.cartoes('9') === '1'));
 
   /* 2. aluno novo: o camaleão espia de baixo */
