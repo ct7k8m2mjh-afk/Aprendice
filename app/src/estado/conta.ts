@@ -28,11 +28,11 @@ function guardados(e: Estado): Record<string, Perfil> {
 /** o progresso do aluno (o que sai com ele da conta) */
 function progressoDe(e: Estado): ProgressoConta {
   return { materias: e.materias, simulado: e.simulado, simuladosFeitos: e.simuladosFeitos, treino: e.treino, treinoMisto: e.treinoMisto,
-    simuladosPendentes: e.simuladosPendentes, sessaoHoje: e.sessaoHoje, revisaoDesde: e.revisaoDesde };
+    simuladosPendentes: e.simuladosPendentes, sessaoHoje: e.sessaoHoje, revisaoDesde: e.revisaoDesde, planoEstudos: e.planoEstudos };
 }
 export function progressoVazio(): ProgressoConta {
   const v = estadoVazio();
-  return { materias: v.materias, simulado: null, simuladosFeitos: [], treino: {}, treinoMisto: null, simuladosPendentes: [], sessaoHoje: null, revisaoDesde: v.revisaoDesde };
+  return { materias: v.materias, simulado: null, simuladosFeitos: [], treino: {}, treinoMisto: null, simuladosPendentes: [], sessaoHoje: null, revisaoDesde: v.revisaoDesde, planoEstudos: null };
 }
 function temProgresso(e: Estado): boolean {
   return Object.values(e.materias || {}).some((m) => m && (Object.keys(m.q || {}).length || Object.keys(m.flash || {}).length))

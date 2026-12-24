@@ -1,0 +1,393 @@
+/* Aba Simulados no mapa (pedido do Aaron, 24/12/2026; proposta "Simulados no mapa", rodadas 21 a 25).
+   O aluno acha a prova no mapa do Brasil; embaixo, o simulado por conteúdo, os simulados dele e os resultados.
+   Tudo aqui começa por "sbr-" e vale só dentro de .sbr (a tela), para não encostar no resto do site.
+   Só computador (1280 e 1440 px), tema claro; no tema Noite a tela usa os mesmos tokens e continua legível.
+   Botões: só o comportamento visto no 21st.dev, refeito com as medidas do site (nada copiado):
+   "Expanding Arrow Button" (https://21st.dev/@starc007/components/expanding-arrow-button), a seta que anda no botão de começar;
+   "Pop Button" (https://21st.dev/@tom_ui/components/pop-button), o botão claro com borda de baixo que afunda ao apertar;
+   "Selector Chips" (https://21st.dev/@preetsuthar17/components/selector-chips), a escolha que muda de cor e ganha contorno.
+   Cartão vazio (só a ideia de mostrar, apagado, o que vai aparecer ali): "Empty State with Marquee",
+   21st.dev/@shadcnui-blocks/components/empty-state-04, de shadcnui-blocks. */
+
+/* ---------- tokens da tela ---------- */
+.sbr {
+  /* a lima do site (o verde-lima da marca e do Início) e os tons dela */
+  --sbr-lima: #B6D312; --sbr-lima-2: #C6E22A; --sbr-lima-c: #C9E43B; --sbr-lima-suave: #EEF5C4; --sbr-lima-txt: #8FA60A; --sbr-lima-b: #6F820A;
+  --sbr-lima-sobre: #F3F8D3; --sbr-lima-letra: #566600; --sbr-sobre-lima: #17181C; --sbr-sobre-suave: #2A2D1C;
+  --sbr-escuro: #2B2722;
+  /* sombra quente, do creme do site (vermelho, verde e azul, para usar com rgb()) */
+  --sbr-som: 63 48 25;
+  /* o marrom de História, da paleta: dá o tom do palco do mapa, um pouco abaixo do creme da página */
+  --sbr-terra: #75451D;
+  --sbr-mar: color-mix(in oklab, var(--papel) 95%, var(--sbr-terra)); --sbr-mar2: color-mix(in oklab, var(--papel) 88%, var(--sbr-terra)); --sbr-base: color-mix(in oklab, var(--papel) 76%, var(--sbr-terra));
+  --sbr-placa: color-mix(in srgb, var(--folha) 95%, transparent);
+  --sbr-tt: 30px; --sbr-tt-g: 36px; --sbr-tt-p: 24px; --sbr-qtd: 58px;
+}
+@media (max-width: 1360px) { .sbr { --sbr-tt: 26px; --sbr-tt-g: 32px; --sbr-tt-p: 22px; --sbr-qtd: 52px; } }
+[data-theme='dark'] .sbr {
+  --sbr-lima-suave: color-mix(in oklab, var(--sbr-lima) 20%, var(--folha)); --sbr-lima-sobre: color-mix(in oklab, var(--sbr-lima) 28%, var(--folha));
+  --sbr-lima-letra: var(--sbr-lima-c); --sbr-sobre-suave: var(--tinta); --sbr-escuro: var(--tinta); --sbr-som: 0 0 0;
+}
+.sbr :focus-visible { outline-color: var(--tinta); }
+.sbr button { font-family: var(--fonte); }
+
+/* ---------- títulos com a pincelada de lima ---------- */
+.sbr-tt { isolation: isolate; margin: 0; font: 800 var(--sbr-tt)/1.1 var(--titulo); letter-spacing: -.035em; color: var(--tinta); text-wrap: nowrap; }
+.sbr-t2 { position: relative; z-index: 0; padding: 0 .1em; white-space: nowrap; }
+.sbr-t2::before { content: ''; position: absolute; z-index: -1; left: -.12em; right: -.16em; top: 40%; bottom: -6%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='%23C9E43B' d='M3 9C28 4 61 7 96 5c34-2 71-4 100 1 3 6 2 12 1 18 2 5 1 9-1 12-33 4-66 1-99 3-31 1-62 3-93-2C1 31 3 26 2 20 0 16 1 12 3 9Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+/* no tema Noite a pincelada fica apagada e a letra continua clara: legível de cima a baixo */
+[data-theme='dark'] .sbr-t2::before { opacity: .36; }
+
+/* ---------- botões ---------- */
+/* tecla (o botão que afunda): só na ação principal de cada bloco */
+.sbr-tecla { --sbr-k: #2B2722; --sbr-k2: #27231F; --sbr-k-tx: #FCFAF5; --sbr-k-b: #1B1815; --sbr-k-luz: rgb(252 250 245 / .24);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 13px;
+  font: 700 15.5px/1 var(--fonte); color: var(--sbr-k-tx); white-space: nowrap; text-decoration: none; cursor: pointer;
+  background: linear-gradient(180deg, var(--sbr-k), var(--sbr-k2));
+  box-shadow: inset 0 1px 0 var(--sbr-k-luz), 0 3px 0 var(--sbr-k-b), 0 8px 10px -6px rgb(var(--sbr-som) / .42);
+  transition: transform .12s ease, box-shadow .12s ease; }
+.sbr-tecla:active { transform: translateY(2px); box-shadow: inset 0 1px 0 var(--sbr-k-luz), 0 1px 0 var(--sbr-k-b); }
+.sbr-tecla.lima { --sbr-k: var(--sbr-lima-2); --sbr-k2: var(--sbr-lima); --sbr-k-tx: var(--sbr-sobre-lima); --sbr-k-b: var(--sbr-lima-b); --sbr-k-luz: rgb(252 250 245 / .45); }
+.sbr-liso { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 11px;
+  font: 600 15px/1 var(--fonte); white-space: nowrap; text-decoration: none; cursor: pointer; background: color-mix(in srgb, var(--tinta) 7%, transparent); color: var(--tinta);
+  transition: background-color .15s; }
+.sbr-liso:active { transform: translateY(1px); }
+/* a seta mora numa casinha à direita e anda quando o mouse chega */
+.sbr-seta { position: absolute; right: 9px; top: 50%; width: 34px; height: 34px; margin-top: -17px; display: grid; place-items: center; border-radius: 10px; background: rgb(23 24 28 / .11);
+  transition: transform .2s ease, background-color .2s, color .2s; }
+.sbr-seta .ic { stroke-width: 2.4; }
+.sbr-nota { display: flex; align-items: center; gap: 8px; min-height: 38px; margin: 0; padding: 8px 14px; border-radius: 10px; background: var(--sbr-lima-suave); color: var(--sbr-sobre-suave); font-size: 15px; font-weight: 500; line-height: 1.35; }
+@media (hover: hover) {
+  .sbr-tecla:hover:not(:active) { box-shadow: inset 0 1px 0 var(--sbr-k-luz), 0 4px 0 var(--sbr-k-b), 0 10px 12px -6px rgb(var(--sbr-som) / .42); }
+  .sbr-liso:hover { background: color-mix(in srgb, var(--tinta) 12%, transparent); }
+  .sbr-tecla:hover .sbr-seta { background: var(--folha); color: var(--tinta); transform: translateX(3px); }
+}
+.sbr-bloco { background: var(--folha); border: 1px solid var(--linha); border-radius: 18px; box-shadow: var(--sombra-cartao); }
+
+/* ---------- o palco do mapa ---------- */
+.sbr-palco { position: relative; isolation: isolate; height: 680px; border-radius: 18px; overflow: hidden; color: var(--tinta); box-shadow: var(--sombra-cartao);
+  background: repeating-linear-gradient(118deg, rgb(var(--sbr-som) / .022) 0 1px, transparent 1px 8px), radial-gradient(120% 130% at 12% 0%, var(--papel) 0%, var(--sbr-mar) 50%, var(--sbr-mar2) 100%); }
+.sbr-palco::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px var(--borda2); }
+/* dentro de um estado, as bordas do palco escurecem um pouco (como uma lente) */
+.sbr-palco::before { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(64% 70% at 40% 54%, rgb(var(--sbr-som) / 0) 52%, rgb(var(--sbr-som) / .07) 84%, rgb(var(--sbr-som) / .16) 100%); }
+.sbr-palco[data-nivel='uf']::before { opacity: 1; }
+
+/* o mapa: cada região num tom de uma cor de matéria do site (a classe m-<matéria> de cada estado traz --t); estado sem prova é só papel claro */
+.sbr-mapa { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
+.sbr-mapa path { vector-effect: non-scaling-stroke; }
+.sbr-g-grade path { fill: none; stroke: rgb(var(--sbr-som) / .1); stroke-width: 1; }
+[data-theme='dark'] .sbr-g-grade path { stroke: color-mix(in srgb, var(--tinta) 8%, transparent); }
+.sbr-g-fina { pointer-events: none; }
+.sbr-g-fina path { fill: none; stroke: color-mix(in srgb, var(--tinta) 8%, transparent); stroke-width: 1; }
+.sbr-ufb, .sbr-uf, .sbr-selo { --sbr-r: var(--t); }
+.sbr-ufb { fill: var(--sbr-base); stroke: var(--sbr-base); stroke-width: 1; stroke-linejoin: round; transition: fill .3s; }
+.sbr-ufb.tem { fill: color-mix(in oklab, var(--sbr-r) 72%, var(--folha)); stroke: color-mix(in oklab, var(--sbr-r) 72%, var(--folha)); }
+.sbr-uf { fill: color-mix(in oklab, var(--sbr-r) 5%, var(--folha)); stroke: var(--borda2); stroke-width: 1; stroke-linejoin: round; transition: fill .25s, transform .16s ease-out; }
+.sbr-uf.tem { fill: color-mix(in oklab, var(--sbr-r) 42%, var(--folha)); stroke: var(--folha); stroke-width: 1.2; cursor: pointer; }
+.sbr-uf.tem.sobe { fill: color-mix(in oklab, var(--sbr-r) 66%, var(--folha)); transform: translateY(calc(-4px / var(--sbr-s, 1))); }
+.sbr-ufb.tem.sobe { fill: color-mix(in oklab, var(--sbr-r) 78%, #000); stroke: color-mix(in oklab, var(--sbr-r) 78%, #000); }
+/* dentro de um estado: ele continua com a cor cheia e ganha contorno; os vizinhos ficam bem mais pálidos */
+.sbr-palco[data-nivel='uf'] .sbr-uf:not(.sel) { fill: color-mix(in oklab, var(--sbr-r) 3%, var(--folha)); }
+.sbr-palco[data-nivel='uf'] .sbr-uf.tem:not(.sel) { fill: color-mix(in oklab, var(--sbr-r) 14%, var(--folha)); stroke: color-mix(in oklab, var(--sbr-r) 30%, var(--folha)); stroke-width: 1; }
+.sbr-palco[data-nivel='uf'] .sbr-ufb:not(.sel) { fill: var(--sbr-base); stroke: var(--sbr-base); }
+.sbr-palco[data-nivel='uf'] .sbr-uf.tem.sobe:not(.sel) { fill: color-mix(in oklab, var(--sbr-r) 66%, var(--folha)); }
+.sbr-palco[data-nivel='uf'] .sbr-ufb.tem.sobe:not(.sel) { fill: color-mix(in oklab, var(--sbr-r) 78%, #000); stroke: color-mix(in oklab, var(--sbr-r) 78%, #000); }
+.sbr-palco[data-nivel='uf'] .sbr-uf.sel { fill: color-mix(in oklab, var(--sbr-r) 40%, var(--folha)); stroke: color-mix(in oklab, var(--sbr-r) 82%, var(--folha)); stroke-width: 2; cursor: default; }
+/* prova nacional: o país inteiro acende. Área grande: a lima entra num tom suave, não a cor pura */
+.sbr-palco.enem .sbr-uf { fill: color-mix(in oklab, var(--sbr-lima-c) 72%, var(--folha)); stroke: var(--sbr-lima-txt); stroke-width: 1; cursor: default; }
+.sbr-palco.enem .sbr-ufb { fill: var(--sbr-lima-txt); stroke: var(--sbr-lima-txt); }
+.sbr-palco.enem .sbr-selo { opacity: 0; pointer-events: none; }
+
+/* título e trilha, em cima à esquerda, numa placa clara: legíveis com o mapa passando por baixo */
+.sbr-topo { position: absolute; left: 12px; top: 16px; z-index: 3; display: grid; gap: 4px; padding: 14px 22px 10px 17px; border-radius: 16px; background: var(--sbr-placa); box-shadow: 0 0 0 1px var(--linha), var(--sombra-cartao); }
+.sbr-topo.so-titulo { padding-bottom: 16px; }
+.sbr-palco .sbr-tt { font-size: var(--sbr-tt-g); line-height: 1.05; letter-spacing: -.03em; }
+.sbr-trilha { display: flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -12px; }
+.sbr-trilha .sbr-volta { margin-left: 10px; }
+.sbr-trilha ol { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.sbr-trilha li { display: flex; align-items: center; font: 600 16px/1.2 var(--fonte); color: var(--tinta); }
+.sbr-trilha li + li::before { content: ''; width: 7px; height: 7px; margin: 0 2px 0 0; border-top: 2px solid color-mix(in srgb, var(--tinta) 42%, transparent); border-right: 2px solid color-mix(in srgb, var(--tinta) 42%, transparent); transform: rotate(45deg); }
+.sbr-trilha li button { min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--lapis); font: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--tinta) 36%, transparent); text-underline-offset: 4px; }
+.sbr-trilha li span { padding: 0 10px; font-weight: 700; outline: none; }
+.sbr-dica { position: absolute; left: 12px; bottom: 16px; z-index: 3; max-width: 46ch; margin: 0; padding: 9px 17px; border-radius: 12px; background: var(--sbr-placa); box-shadow: 0 0 0 1px var(--linha), var(--sombra-cartao); font-size: 16px; line-height: 1.35; color: var(--lapis); pointer-events: none; }
+.sbr-dica:empty { display: none; }
+/* "Todas as N faculdades", embaixo do mapa, e "Sobre a prova", no cartão: links pequenos para as páginas do catálogo */
+.sbr-todas { margin: 8px 4px 0; font-size: 15px; line-height: 20px; text-align: right; }
+.sbr-todas + .sbr-l2 { margin-top: 12px; }
+.sbr-todas a, .sbr-sobre { color: var(--lapis); text-decoration: underline; text-underline-offset: 3px; }
+.sbr-sobre { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; }
+@media (hover: hover) {
+  .sbr-trilha li button:hover { color: var(--tinta); text-decoration-color: var(--sbr-lima-txt); text-decoration-thickness: 2px; }
+  .sbr-todas a:hover, .sbr-sobre:hover { color: var(--tinta); }
+}
+
+/* selos e pinos: ficam numa camada por cima do mapa e andam com ele */
+.sbr-pinos { --sbr-r: var(--t, var(--sbr-lima-txt)); --sbr-forte: color-mix(in oklab, var(--sbr-r) 92%, #000); position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.sbr-pinos > * { position: absolute; left: 0; top: 0; pointer-events: auto; will-change: transform; }
+/* selo: a cor da região, com o número claro; ao passar o mouse, o estado escurece e o selo fica claro */
+.sbr-selo { --sbr-forte: color-mix(in oklab, var(--sbr-r) 92%, #000); min-width: 30px; height: 30px; padding: 0 7px; border: 0; border-radius: 999px; background: var(--sbr-forte); color: #FCFAF5; font: 800 15px/1 var(--titulo); letter-spacing: -.01em;
+  box-shadow: 0 0 0 2px var(--folha), 0 4px 8px -2px rgb(var(--sbr-som) / .45); transition: background-color .15s, color .15s, opacity .2s; animation: sbr-some .35s ease-out both; }
+[data-theme='dark'] .sbr-selo { --sbr-forte: color-mix(in oklab, var(--sbr-r) 58%, #000); }
+/* o dedo acerta pelo menos 44 px, mesmo com o selo de 30 */
+.sbr-selo::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(44px, 100% + 14px); height: 44px; transform: translate(-50%, -50%); border-radius: 22px; }
+.sbr-selo.sobe { background: var(--folha); color: var(--tinta); box-shadow: 0 0 0 2px var(--tinta), 0 4px 8px -2px rgb(var(--sbr-som) / .45); margin-top: -4px; }
+.sbr-selo:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; border-radius: 999px; }
+.sbr-rotulo-uf { position: absolute; z-index: 4; display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 8px 13px; border-radius: 10px; background: var(--folha); color: var(--tinta); white-space: nowrap; pointer-events: none; box-shadow: 0 0 0 1px var(--linha), var(--sombra-alta); }
+.sbr-rotulo-uf::before { content: ''; align-self: center; width: 10px; height: 10px; margin-right: -1px; border-radius: 50%; background: var(--t, var(--sbr-lima-txt)); }
+.sbr-rotulo-uf b { font: 800 17px/1.2 var(--titulo); letter-spacing: -.01em; }
+.sbr-rotulo-uf span { font-size: 15px; color: var(--lapis); }
+
+.sbr-pino { min-width: 44px; min-height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; animation: sbr-some .3s ease-out both; animation-delay: calc(.04s + var(--sbr-i, 0) * 40ms); }
+/* quem cresce é a caixa de dentro: o botão de fora é posicionado pelo mapa e não pode ser escalado */
+.sbr-pino .sbr-pcx { animation: sbr-cresce .4s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(.04s + var(--sbr-i, 0) * 40ms); }
+/* o mapa ainda está voando: os pontos novos esperam ele chegar */
+.sbr-pinos[data-apos-voo] > *, .sbr-pinos[data-apos-voo] .sbr-pcx { animation-delay: calc(.76s + var(--sbr-i, 0) * 40ms); }
+/* etiqueta clara com contorno da cor da região */
+.sbr-pcx { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border-radius: 999px; background: var(--folha); color: var(--tinta); white-space: nowrap;
+  box-shadow: 0 0 0 2px var(--sbr-forte), 0 6px 12px -4px rgb(var(--sbr-som) / .45); transition: background-color .15s, color .15s, box-shadow .15s, transform .15s; }
+.sbr-pcx b { font: 700 15px/1 var(--titulo); letter-spacing: -.005em; }
+.sbr-pcx em { min-width: 22px; height: 22px; display: grid; place-items: center; margin-right: -6px; padding: 0 6px; border-radius: 999px; background: var(--sbr-forte); color: #FCFAF5; font: 800 15px/1 var(--titulo); font-style: normal; }
+/* o ponto exato da cidade */
+.sbr-ponto { width: 14px; height: 14px; border-radius: 50%; background: var(--sbr-forte); box-shadow: 0 0 0 3px var(--folha), 0 2px 5px rgb(var(--sbr-som) / .45); pointer-events: none !important; animation: sbr-some .3s ease-out both; animation-delay: calc(var(--sbr-i, 0) * 40ms); }
+.sbr-ponto.sua { box-shadow: 0 0 0 3px var(--folha), 0 0 0 6px var(--sbr-lima), 0 0 0 7px var(--tinta); }
+.sbr-ponto.sel { background: var(--sbr-lima-c); box-shadow: 0 0 0 3px var(--tinta), 0 0 0 9px rgb(182 211 18 / .5); }
+.sbr-pino.sua .sbr-pcx { box-shadow: 0 0 0 2px var(--sbr-forte), 0 0 0 5px var(--sbr-lima), 0 0 0 6px var(--tinta), 0 6px 12px -4px rgb(var(--sbr-som) / .45); }
+.sbr-pino.sel .sbr-pcx { background: var(--sbr-lima-c); color: var(--sbr-sobre-lima); box-shadow: 0 0 0 2px var(--tinta), 0 0 0 5px rgb(182 211 18 / .55), 0 8px 14px -4px rgb(var(--sbr-som) / .5); }
+.sbr-pino.sel .sbr-pcx em { background: var(--sbr-sobre-lima); color: #FCFAF5; }
+.sbr-pino.sel { z-index: 2; }
+/* a bolinha da cidade também é o botão: um alvo de 44 px em cima do ponto */
+.sbr-pino::before { content: ''; position: absolute; width: 44px; height: 44px; border-radius: 50%; }
+.sbr-pino[data-p='c']::before { left: calc(50% - 22px); top: calc(100% - 15px); }
+.sbr-pino[data-p='b']::before { left: calc(50% - 22px); top: -29px; }
+.sbr-pino[data-p='d']::before { left: -34px; top: calc(50% - 22px); }
+.sbr-pino[data-p='e']::before { left: calc(100% - 10px); top: calc(50% - 22px); }
+.sbr-pino:focus-visible { outline: none; }
+.sbr-pino:focus-visible .sbr-pcx { outline: 2px solid var(--tinta); outline-offset: 2px; box-shadow: 0 0 0 2px var(--folha), 0 0 0 6px var(--sbr-lima); }
+@media (hover: hover) {
+  .sbr-pino:hover { z-index: 3; }
+  .sbr-pino:not(.sel):hover .sbr-pcx { background: var(--sbr-forte); color: #FCFAF5; }
+  .sbr-pino:not(.sel):hover .sbr-pcx em { background: #FCFAF5; color: var(--sbr-forte); }
+}
+.sbr-palco[data-voando] .sbr-pino { pointer-events: none; }
+@keyframes sbr-some { from { opacity: 0; } }
+@keyframes sbr-cresce { from { transform: scale(.6); } }
+
+/* ---------- o cartão: por cima do palco, sempre no mesmo lugar ---------- */
+.sbr-cartao { position: absolute; z-index: 5; top: 16px; right: 16px; width: 352px; max-height: calc(100% - 32px); display: flex; flex-direction: column; padding: 16px; border-radius: 16px; background: var(--folha); color: var(--tinta); box-shadow: 0 0 0 1px var(--linha), var(--sombra-alta); overflow: hidden; }
+@media (max-width: 1360px) { .sbr-cartao { width: 336px; } }
+.sbr-busca { display: flex; align-items: center; gap: 10px; height: 48px; flex: none; padding: 0 1px 0 14px; border: 1px solid var(--campo-borda); border-radius: 12px; background: var(--folha); color: var(--lapis); cursor: text; }
+.sbr-busca input { flex: 1; min-width: 0; height: 46px; border: 0; background: none; outline: none; color: var(--tinta); font: 500 16px/1.2 var(--fonte); }
+.sbr-busca input::placeholder { color: var(--lapis); opacity: 1; }
+.sbr-busca input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.sbr-busca:has(input:focus) { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
+.sbr-busca-x { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: var(--lapis); }
+/* prova com muitas edições: a lista rola por dentro e o botão de começar fica sempre à vista */
+.sbr-corpo { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0 -16px -16px; padding: 18px 20px 20px; overflow: auto; scrollbar-width: thin; }
+.sbr-corpo > * { flex: none; }
+.sbr-pe { position: sticky; bottom: -20px; z-index: 1; margin: 6px -4px -20px; padding: 12px 4px 20px; background: var(--folha); }
+.sbr-corpo.rola .sbr-pe { box-shadow: 0 -1px 0 var(--linha), 0 -16px 14px -12px rgb(var(--sbr-som) / .22); }
+.sbr-rot { font: 600 15px/1.3 var(--fonte); color: var(--lapis); }
+.sbr-rot2 { display: block; margin-top: 20px; }
+.sbr-atalhos { display: grid; gap: 8px; margin-top: 10px; }
+.sbr-atalho { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 12px 10px 16px; border: 1px solid var(--campo-borda); border-radius: 14px; background: var(--folha); color: var(--tinta); text-align: left; }
+.sbr-atxt { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.sbr-atxt b { font: 800 20px/1.2 var(--titulo); letter-spacing: -.02em; }
+.sbr-atxt span { font-size: 15px; line-height: 1.3; color: var(--lapis); }
+.sbr-atalho .ic { box-sizing: content-box; flex: none; padding: 7px; border-radius: 50%; background: var(--sbr-lima-suave); color: var(--tinta); transition: transform .2s ease, background-color .2s; }
+.sbr-cab { display: flex; align-items: center; gap: 10px; }
+.sbr-nome { min-width: 0; margin: 0; font: 800 26px/1.1 var(--titulo); letter-spacing: -.03em; text-wrap: balance; }
+.sbr-sua { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 2px 9px 2px 8px; border-radius: 999px; background: var(--sbr-lima-suave); color: var(--sbr-sobre-suave); font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.sbr-sua::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--sbr-lima-txt); }
+.sbr-sub { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--lapis); text-wrap: pretty; }
+.sbr-cab + .sbr-sub { margin-top: 8px; }
+/* a seta de voltar: na trilha, em cima do mapa, e dentro do cartão da prova, da cidade e do estado */
+.sbr-volta { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--campo-borda); border-radius: 50%; background: var(--folha); color: var(--tinta); cursor: pointer; }
+.sbr-volta .ic { stroke-width: 2.2; }
+.sbr-grupo { display: grid; gap: 8px; margin-top: 16px; }
+.sbr-um { margin: 14px 0 0; font: 700 17px/1 var(--titulo); }
+.sbr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sbr-chip { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 62px; min-height: 44px; padding: 0 13px; border: 1px solid var(--campo-borda); border-radius: 12px; background: var(--folha); color: var(--tinta); font: 700 16px/1.2 var(--titulo); letter-spacing: -.01em; text-align: left; }
+.sbr-chip span { font: 500 15px/1.2 var(--fonte); letter-spacing: 0; }
+.sbr-chip b { font-weight: 800; }
+.sbr-info { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 16px; line-height: 1.3; color: var(--lapis); }
+.sbr-info b { font-weight: 700; color: var(--tinta); }
+.sbr-ir { position: relative; width: 100%; min-height: 52px; margin-top: 12px; padding: 0 52px; font-size: 17px; }
+.sbr-sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.sbr-sig { min-height: 52px; padding: 6px 10px; border: 1px solid var(--campo-borda); border-radius: 12px; background: var(--folha); color: var(--tinta); font: 700 17px/1.15 var(--titulo); letter-spacing: -.01em; }
+/* os botões de escolha são teclas claras, com a borda de baixo que afunda ao apertar */
+:is(.sbr-chip, .sbr-sig, .sbr-atalho, .sbr-volta) { box-shadow: 0 2px 0 var(--borda2); transition: transform .12s ease, box-shadow .12s ease, background-color .15s, border-color .15s; }
+:is(.sbr-chip, .sbr-sig, .sbr-atalho, .sbr-volta):active { transform: translateY(2px); box-shadow: 0 0 0 var(--borda2); }
+.sbr-chip[aria-checked='true'] { border-color: var(--sbr-lima-b); background: linear-gradient(180deg, var(--sbr-lima-2), var(--sbr-lima)); color: var(--sbr-sobre-lima); box-shadow: inset 0 0 0 1.5px var(--sbr-sobre-lima), 0 2px 0 var(--sbr-lima-b); }
+.sbr-chip[aria-checked='true']:active { box-shadow: inset 0 0 0 1.5px var(--sbr-sobre-lima); }
+.sbr-sig.sua { border-color: var(--sbr-lima-b); background: var(--sbr-lima-suave); box-shadow: inset 0 0 0 1.5px var(--sbr-lima-b), 0 2px 0 var(--sbr-lima-b); }
+.sbr-sug { display: grid; gap: 2px; margin: -8px -8px 0; padding: 0; list-style: none; }
+.sbr-sug button { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 10px; background: none; color: var(--tinta); text-align: left; }
+.sbr-sug b { font: 700 17px/1.2 var(--titulo); letter-spacing: -.01em; }
+.sbr-sug span { font-size: 15px; color: var(--lapis); text-align: right; }
+.sbr-sug button:focus-visible { outline-offset: -2px; }
+.sbr-sug-mais { margin: 8px 0 0; padding: 0 4px; font-size: 15px; color: var(--lapis); }
+.sbr-cvazio { margin: 0; font-size: 16px; line-height: 1.45; }
+.sbr-cvazio span { display: block; margin-top: 2px; font-size: 15px; color: var(--lapis); }
+.sbr-palco .sbr-tecla.lima { box-shadow: inset 0 1px 0 var(--sbr-k-luz), 0 3px 0 var(--sbr-k-b), 0 8px 10px -6px rgb(var(--sbr-som) / .42); }
+.sbr-palco .sbr-tecla.lima:active { box-shadow: inset 0 1px 0 var(--sbr-k-luz), 0 1px 0 var(--sbr-k-b); }
+@media (hover: hover) {
+  .sbr-atalho:hover, .sbr-sig:hover, .sbr-chip:hover { border-color: var(--sbr-lima-txt); background: var(--sbr-lima-sobre); }
+  .sbr-chip[aria-checked='true']:hover { background: linear-gradient(180deg, var(--sbr-lima-2), var(--sbr-lima)); }
+  .sbr-atalho:hover .ic { background: var(--sbr-lima); color: var(--sbr-sobre-lima); transform: translateX(3px); }
+  .sbr-volta:hover { border-color: var(--sbr-lima-b); background: var(--sbr-lima); color: var(--sbr-sobre-lima); }
+  .sbr-sug button:hover { background: color-mix(in srgb, var(--tinta) 7%, var(--folha)); }
+  .sbr-busca-x:hover { color: var(--tinta); }
+}
+
+/* ---------- os blocos de baixo ---------- */
+.sbr-l2 { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 22px; margin-top: 22px; }
+
+/* simulado por conteúdo: lima, e passa para a cor da matéria escolhida */
+.sbr-b2 { --sbr-cs: var(--sbr-lima-suave); display: flex; flex-direction: column; padding: 26px 28px 28px; background: linear-gradient(135deg, var(--sbr-cs) 0%, var(--folha) 64%); }
+.sbr-b2.com-mat { --sbr-cs: color-mix(in oklab, var(--t) 13%, var(--folha)); --sbr-mk: var(--t); }
+.sbr-frase { margin: 10px 0 0; font-size: 16px; line-height: 1.4; color: var(--lapis); }
+.sbr-mats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.sbr-mats button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 15px 0 13px; border: 1px solid color-mix(in srgb, var(--t) 72%, var(--folha)); border-radius: 12px; background: var(--s); color: color-mix(in srgb, var(--t) 62%, var(--tinta));
+  font: 600 16px/1 var(--fonte); white-space: nowrap; transition: border-color .15s, box-shadow .15s; }
+.sbr-mats button i { width: 10px; height: 10px; border-radius: 50%; background: var(--t); flex: none; }
+.sbr-mats button .ic { display: none; margin: 0 -3px; stroke-width: 2.6; }
+.sbr-mats button[aria-checked='true'] { border-color: currentColor; box-shadow: inset 0 0 0 1.5px currentColor; font-weight: 700; }
+.sbr-mats button[aria-checked='true'] i { display: none; }
+.sbr-mats button[aria-checked='true'] .ic { display: block; }
+/* o lugar do recado do bloco já fica reservado: o bloco não cresce quando ele aparece */
+.sbr-b2-nota { min-height: 38px; margin: 12px 0 0; }
+.sbr-b2-nota:empty { visibility: hidden; }
+.sbr-b2-pe { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 12px; }
+.sbr-qtd { display: flex; gap: 8px; }
+.sbr-qtd button { width: var(--sbr-qtd); min-height: 52px; border: 1px solid var(--campo-borda); border-radius: 12px; background: var(--folha); color: var(--tinta); font: 800 21px/1 var(--titulo); letter-spacing: -.02em; transition: background-color .15s, border-color .15s; }
+.sbr-qtd button[aria-checked='true'] { border-color: var(--sbr-lima-txt); background: var(--sbr-lima); color: var(--sbr-sobre-lima); box-shadow: inset 0 0 0 2px var(--sbr-sobre-lima); }
+.sbr-qtd-rot { font-size: 16px; color: var(--lapis); }
+.sbr-b2-pe .sbr-tecla { margin-left: auto; }
+/* o botão é uma tecla clara que assume a cor da matéria escolhida */
+.sbr-b2-ir { --sbr-k: var(--folha); --sbr-k2: var(--papel); --sbr-k-tx: var(--tinta); --sbr-k-b: var(--campo-borda); --sbr-k-luz: transparent; border: 1px solid var(--campo-borda); }
+.sbr-b2.com-mat .sbr-b2-ir { --sbr-k: color-mix(in oklab, var(--sbr-mk) 94%, #000); --sbr-k2: color-mix(in oklab, var(--sbr-mk) 84%, #000); --sbr-k-tx: #FCFAF5; --sbr-k-b: color-mix(in oklab, var(--sbr-mk) 58%, #000); --sbr-k-luz: rgb(252 250 245 / .3); border-color: transparent; }
+[data-theme='dark'] .sbr-b2.com-mat .sbr-b2-ir { --sbr-k: color-mix(in oklab, var(--sbr-mk) 62%, #000); --sbr-k2: color-mix(in oklab, var(--sbr-mk) 54%, #000); --sbr-k-b: color-mix(in oklab, var(--sbr-mk) 34%, #000); }
+@media (hover: hover) {
+  .sbr-mats button:hover { border-color: currentColor; }
+  .sbr-qtd button:hover { border-color: var(--sbr-lima-txt); background: var(--sbr-lima-sobre); }
+  .sbr-qtd button[aria-checked='true']:hover { background: var(--sbr-lima); }
+}
+
+/* seus simulados: areia (o creme do site mais forte), valores por extenso para dar o mesmo tom em todo navegador */
+.sbr-b3 { --sbr-cs: oklch(.922 .04 85); display: flex; flex-direction: column; min-height: 0; padding: 20px 22px 12px; border: 1px solid var(--linha); border-radius: 18px; color: var(--tinta); background: linear-gradient(180deg, var(--sbr-cs) 0%, var(--folha) 78%); box-shadow: var(--sombra-cartao); }
+[data-theme='dark'] .sbr-b3 { --sbr-cs: color-mix(in oklab, oklch(.922 .04 85) 14%, var(--folha)); }
+.sbr-b3 .sbr-tt { font-size: var(--sbr-tt-p); }
+/* lista comprida: rola por dentro, e o cartão fica da altura do vizinho */
+.sbr-hist { flex: 1 1 0; min-height: 280px; margin: 10px -8px 0 0; padding: 0 8px 0 0; list-style: none; overflow: auto; scrollbar-width: thin; }
+.sbr-hist li { display: flex; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 70px; padding: 11px 0 12px; border-top: 1px solid var(--linha); }
+.sbr-hist li:first-child { border-top: 0; }
+.sbr-htxt { min-width: 0; display: grid; gap: 2px; }
+.sbr-htxt b { font: 700 17px/1.25 var(--titulo); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.sbr-htxt span { font-size: 15px; line-height: 1.3; color: var(--lapis); white-space: nowrap; }
+.sbr-hist :is(.sbr-tecla, .sbr-liso) { flex: none; padding: 0 16px; }
+/* em "Seus simulados", o resultado que está aberto embaixo */
+.sbr-hist .sbr-liso[aria-pressed='true'] { background: var(--sbr-lima-suave); color: var(--sbr-sobre-suave); box-shadow: inset 0 0 0 1.5px var(--sbr-lima-txt); }
+
+/* aluno novo: o camaleão espia de baixo, fala num balão de lima, com uma luz atrás da cabeça e dois ingressos vazios,
+   que são a forma que os resultados têm logo abaixo */
+.sbr-b3.novo { position: relative; align-self: stretch; overflow: hidden; padding-bottom: 0; }
+.sbr-cena { --sbr-lf: 188px; position: relative; flex: 1; min-height: 286px; }
+.sbr-cena::before { content: ''; position: absolute; right: -60px; bottom: -60px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--sbr-lima-c) 46%, transparent) 0%, color-mix(in oklab, var(--sbr-lima-suave) 70%, transparent) 55%, transparent 100%); pointer-events: none; }
+.sbr-espia { position: absolute; z-index: 2; right: 0; bottom: 0; width: var(--sbr-lf); height: calc(var(--sbr-lf) * 1.4391 - 3px); object-fit: cover; object-position: 50% 0; transform-origin: 50% 100%; animation: sbr-espia-sobe .6s cubic-bezier(.2, .8, .2, 1) .1s both, sbr-espia-respira 4.2s ease-in-out .9s infinite; }
+.sbr-fala { position: absolute; z-index: 3; left: 0; top: 22px; width: 172px; margin: 0; padding: 13px 15px 14px; border-radius: 18px 18px 18px 6px; background: var(--sbr-lima-c); color: var(--sbr-sobre-lima); text-align: left; transform: rotate(-2deg); box-shadow: 0 1px 1px rgb(var(--sbr-som) / .08), 0 12px 20px -10px rgb(var(--sbr-som) / .34); animation: sbr-balao .3s ease-out .55s both; }
+.sbr-fala b { display: block; font: 800 18px/1.18 var(--titulo); letter-spacing: -.02em; }
+.sbr-fala span { display: block; margin-top: 6px; font: 500 15px/1.3 var(--fonte); color: #2B2722; text-wrap: balance; }
+.sbr-fala::after { content: ''; position: absolute; right: -9px; top: 58%; width: 20px; height: 20px; background: var(--sbr-lima-c); clip-path: polygon(0 0, 100% 62%, 0 100%); }
+/* ingresso vazio: o mesmo recorte dos ingressos de "Meus resultados", só o contorno */
+.sbr-bil { position: absolute; z-index: 1; width: 132px; height: 58px; border: 1.5px dashed color-mix(in srgb, var(--tinta) 26%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--folha) 62%, transparent); }
+.sbr-bil::before { content: ''; position: absolute; left: 14px; top: 16px; width: 52px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--tinta) 13%, transparent); box-shadow: 0 16px 0 -1px color-mix(in srgb, var(--tinta) 9%, transparent); }
+.sbr-bil::after { content: ''; position: absolute; right: 38px; top: 6px; bottom: 6px; border-left: 1.5px dashed color-mix(in srgb, var(--tinta) 24%, transparent); }
+.sbr-bil.a { left: 0; bottom: 10px; transform: rotate(-7deg); }
+.sbr-bil.b { left: 40px; bottom: 52px; transform: rotate(5deg); opacity: .7; }
+@keyframes sbr-espia-sobe { from { transform: translateY(72%); } to { transform: translateY(0); } }
+@keyframes sbr-espia-respira { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@keyframes sbr-balao { from { opacity: 0; transform: rotate(-2deg) translateY(6px); } to { opacity: 1; transform: rotate(-2deg); } }
+
+/* ---------- meus resultados: ingressos ---------- */
+/* corpo com o nome e a data, canhoto com a nota depois do picote, a melhor nota em lima, cada um um pouco inclinado;
+   cada ingresso abre, embaixo, os acertos por matéria daquele simulado */
+.sbr-b4 { --sbr-bi-borda: color-mix(in srgb, #4A3A1E 15%, var(--folha)); --sbr-bi-borda-f: color-mix(in srgb, #4A3A1E 28%, var(--folha));
+  --sbr-bi-s1: 0 1px 1px rgb(var(--sbr-som) / .06), 0 6px 14px -6px rgb(var(--sbr-som) / .13), 0 28px 44px -28px rgb(var(--sbr-som) / .36);
+  --sbr-bi-s2: 0 2px 2px rgb(var(--sbr-som) / .06), 0 14px 22px -8px rgb(var(--sbr-som) / .17), 0 42px 58px -30px rgb(var(--sbr-som) / .46);
+  --sbr-bi-s3: 0 2px 2px rgb(var(--sbr-som) / .06), 0 12px 18px -10px rgb(var(--sbr-som) / .2), 0 18px 24px -16px rgb(var(--sbr-som) / .3);
+  margin-top: 34px; scroll-margin-top: calc(var(--topo) + 16px); }
+[data-theme='dark'] .sbr-b4 { --sbr-bi-borda: var(--linha); --sbr-bi-borda-f: var(--borda2); }
+/* o foco chega aqui pelos endereços ?aba=historico e #meus-resultados, só para o leitor de tela */
+.sbr-b4:focus { outline: none; }
+/* antes do primeiro simulado: o bloco fica, com uma frase no lugar dos números */
+.sbr-b4.sem-res { margin-top: 22px; padding: 26px 28px 28px; background: linear-gradient(315deg, var(--sbr-lima-suave) 0%, var(--folha) 44%); border: 1px solid var(--linha); border-radius: 18px; box-shadow: var(--sombra-cartao); }
+.sbr-r-vazio, .sbr-r-sub { margin: 9px 0 0; font: 400 17px/1.45 var(--fonte); color: var(--lapis); }
+.sbr-b4.sem-res .sbr-r-vazio { margin-top: 10px; font-size: 16px; }
+.sbr-r-sobe { font-weight: 700; color: var(--sbr-lima-letra); white-space: nowrap; }
+.sbr-r-pilha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 24px; }
+.sbr-bi { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 124px; min-height: 98px; padding: 0; border: 1px solid var(--sbr-bi-borda); border-radius: 18px; background: var(--folha); color: var(--tinta); font: inherit; text-align: left; cursor: pointer; box-shadow: var(--sbr-bi-s1);
+  transform: rotate(var(--sbr-g, 0deg)); transition: transform .32s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; }
+.sbr-bi:nth-child(1) { --sbr-g: -1.1deg; } .sbr-bi:nth-child(2) { --sbr-g: .8deg; } .sbr-bi:nth-child(3) { --sbr-g: -.5deg; }
+.sbr-be { align-self: center; padding: 16px 16px 16px 22px; }
+.sbr-be b { display: block; font: 700 19px/1.25 var(--titulo); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.sbr-be > span { display: block; margin-top: 5px; font: 400 15.5px/1.35 var(--fonte); color: var(--lapis); }
+.sbr-be i { font-style: normal; white-space: nowrap; }
+.sbr-bd { position: relative; display: grid; place-content: center; justify-items: center; gap: 3px; border-left: 2px dashed var(--sbr-bi-borda-f); border-radius: 0 17px 17px 0; }
+.sbr-bd::before, .sbr-bd::after { content: ''; position: absolute; left: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--papel); box-shadow: inset 0 0 0 1px var(--sbr-bi-borda); }
+.sbr-bd::before { top: -10px; clip-path: inset(50% 0 0 0); } .sbr-bd::after { bottom: -10px; clip-path: inset(0 0 50% 0); }
+.sbr-bn { white-space: nowrap; }
+.sbr-bn b { font: 800 44px/1 var(--titulo); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.sbr-bn small { margin-left: 1px; font: 800 21px/1 var(--titulo); }
+.sbr-bd em { font: 700 15px/1 var(--fonte); font-style: normal; }
+.sbr-bi.melhor .sbr-bd { color: #2B2722; background: color-mix(in srgb, var(--sbr-lima) 82%, var(--folha)); }
+/* o ingresso aberto: fica reto, sobe e ganha o contorno; uma seta liga ao detalhe */
+.sbr-bi[aria-checked='true'] { transform: rotate(0deg) translateY(-4px); border-color: var(--sbr-escuro); box-shadow: 0 0 0 1.5px var(--sbr-escuro), var(--sbr-bi-s3); }
+.sbr-bi[aria-checked='true'] .sbr-bd::before, .sbr-bi[aria-checked='true'] .sbr-bd::after { box-shadow: inset 0 0 0 2.5px var(--sbr-escuro); }
+.sbr-bi:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; border-radius: 18px; }
+/* o detalhe: lima no canto, como no visual 1 que o Aaron deixou marcado */
+.sbr-r-det { position: relative; margin-top: 26px; padding: 24px 28px 28px; border: 1px solid var(--linha); border-radius: 18px; background: linear-gradient(315deg, var(--sbr-lima-suave) 0%, var(--folha) 44%); box-shadow: var(--sombra-cartao); }
+.sbr-r-det::before { content: ''; position: absolute; top: -13px; left: calc((100% - 44px) / 3 * (var(--sbr-sel) + .5) + var(--sbr-sel) * 22px); width: 24px; height: 24px; margin-left: -12px; border-left: 1px solid var(--linha); border-top: 1px solid var(--linha); border-radius: 3px 0 0 0; background: var(--folha); transform: rotate(45deg); }
+.sbr-r-topo { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.sbr-r-dc { min-width: 0; }
+.sbr-r-nome { margin: 0; font: 800 24px/1.15 var(--titulo); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.sbr-r-certas { margin: 4px 0 0; font-size: 17px; line-height: 1.35; color: var(--lapis); }
+.sbr-r-certas b { font-weight: 700; color: var(--tinta); }
+.sbr-r-acoes { display: flex; flex: none; gap: 12px; }
+.sbr-r-ir { position: relative; min-height: 52px; padding: 0 52px; font-size: 17px; }
+.sbr-r-acoes .sbr-liso { min-height: 52px; padding: 0 22px; font-size: 16px; box-shadow: inset 0 0 0 1px var(--campo-borda); }
+.sbr-r-frase { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 17px; line-height: 1.4; color: var(--tinta); }
+.sbr-r-frase b { font-weight: 700; }
+.sbr-r-barras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 36px; margin: 18px 0 0; padding: 0; list-style: none; }
+.sbr-r-barras.sem-frase { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--linha); }
+.sbr-r-barras li { --sbr-m: var(--t, var(--sbr-lima-txt)); --sbr-sv: var(--s, var(--sbr-lima-suave)); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 7px 12px; }
+.sbr-r-barras li.neutra { --sbr-m: var(--sbr-lima-txt); --sbr-sv: var(--sbr-lima-suave); }
+.sbr-r-m { display: flex; align-items: baseline; gap: 8px; font: 600 16px/1.25 var(--fonte); color: var(--tinta); }
+.sbr-r-m::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--sbr-m); }
+.sbr-r-v { font-size: 15px; line-height: 1.25; color: var(--lapis); white-space: nowrap; }
+.sbr-r-barras .fraca .sbr-r-v { font-weight: 700; color: var(--tinta); }
+/* o trilho é enfeite: o total já está escrito ao lado ("8 de 10") */
+.sbr-r-trilho { grid-column: 1 / -1; height: 10px; border-radius: 999px; background: var(--sbr-sv); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sbr-m) 26%, var(--folha)); overflow: hidden; }
+.sbr-r-trilho i { display: block; height: 100%; border-radius: 999px; background: var(--sbr-m); }
+@media (hover: hover) {
+  .sbr-bi:hover { transform: rotate(0deg); box-shadow: var(--sbr-bi-s2); }
+  .sbr-bi[aria-checked='true']:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 0 0 1.5px var(--sbr-escuro), var(--sbr-bi-s3); }
+}
+
+/* ---------- a escolha de conteúdos (etapa do simulado por conteúdo) ---------- */
+.sbr-etapa { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+.sbr-etapa .sbr-volta { text-decoration: none; }
+
+@media (max-width: 1360px) {
+  .sbr-cena { --sbr-lf: 178px; }
+  .sbr-fala { top: 34px; width: 150px; padding: 12px 13px 13px; }
+  .sbr-bil { width: 104px; height: 52px; } .sbr-bil::after { right: 30px; } .sbr-bil.a { bottom: 8px; } .sbr-bil.b { left: 14px; bottom: 50px; }
+  .sbr-r-pilha { gap: 18px; } .sbr-bi { grid-template-columns: minmax(0, 1fr) 108px; } .sbr-be { padding: 14px 12px 14px 18px; } .sbr-be b { font-size: 18px; } .sbr-bn b { font-size: 40px; }
+  .sbr-r-barras { gap: 16px 26px; } .sbr-r-det::before { left: calc((100% - 36px) / 3 * (var(--sbr-sel) + .5) + var(--sbr-sel) * 18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sbr *, .sbr *::before, .sbr *::after { transition: none !important; animation: none !important; }
+  .sbr-uf.tem.sobe { transform: none; }
+  .sbr-tecla:hover .sbr-seta, .sbr-atalho:hover .ic { transform: none; }
+}

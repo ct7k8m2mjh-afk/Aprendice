@@ -35,6 +35,14 @@ export function paraNuvem(e: Estado): Record<string, unknown> {
   return { ...resto, pref: prefEstudo };
 }
 
+/** O plano de estudos é do dia: fica o do dia mais novo e, no mesmo dia, o do lado mexido por último. Sem plano nos
+ *  dois lados, o campo não é criado (estados antigos continuam iguais). */
+function planoMaisNovo(recente: Estado, outro: Estado): Pick<Estado, 'planoEstudos'> | Record<string, never> {
+  const r = recente.planoEstudos, o = outro.planoEstudos;
+  if (!r && !o) return {};
+  return { planoEstudos: r && o ? (o.dia > r.dia ? o : r) : r || o };
+}
+
 function unePorChave<T>(a: T[], b: T[], chave: (x: T) => string): T[] {
   const vis = new Set(a.map(chave));
   return [...a, ...b.filter((x) => x && !vis.has(chave(x)))];
@@ -81,6 +89,8 @@ export function mesclaEstados(a: Estado, b: Estado | null): Estado {
     treino,
     treinoMisto: recente.treinoMisto ?? null,
     sessaoHoje: recente.sessaoHoje ?? null,
+    // plano de estudos do dia: o do dia mais novo; no mesmo dia, o do lado mexido por último
+    ...planoMaisNovo(recente, outro),
     pref: { ...a.pref, ...prefEstudo },
     migradoDe: [...new Set([...(a.migradoDe || []), ...(b.migradoDe || [])])],
     revisaoDesde: desde.length ? Math.max(...desde) : 0,
