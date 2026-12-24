@@ -58,8 +58,11 @@ export function buscaProvas(texto: string, provas: ProvaBusca[], max = 5): Prova
   return provas.filter((p) => semAcento(`${p.nome} ${p.onde} ${p.mais}`).includes(t)).map((p, i) => [peso(p), i, p] as const)
     .sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]).slice(0, max);
 }
-/** as mais procuradas, na ordem da proposta (a UFMG não tem vestibular próprio no catálogo; no lugar dela, a UERJ) */
-const RAPIDAS = ['enem', 'fuvest', 'unesp', 'unicamp', 'ufrgs', 'uerj', 'unb'];
+/**
+ * As mais procuradas, com o nome curto da proposta. Só entram provas com simulado pronto no site: no lugar de UFRGS,
+ * UFMG e UnB (sem simulado, ou fora do catálogo), a UFPR, a UFU e a Uerj.
+ */
+const RAPIDAS: [string, string][] = [['enem', 'ENEM'], ['fuvest', 'Fuvest'], ['unesp', 'Unesp'], ['unicamp', 'Unicamp'], ['ufpr', 'UFPR'], ['ufu', 'UFU'], ['uerj', 'Uerj']];
 
 /* ---------- a prova aberta ---------- */
 const CHAVE_ABA = 'aprendice.inicio.aba';
@@ -223,7 +226,7 @@ function PerguntaProva({ aoEscolher }: { aoEscolher: (id: string, peloTeclado: b
       </div>
       <p className="so-leitor" role="status">{!temTexto || !aberta ? '' : achados.length ? `${achados.length} ${achados.length === 1 ? 'prova encontrada' : 'provas encontradas'}.` : 'Nenhuma prova encontrada.'}</p>
       <div className="sp17-lista" role="group" aria-label="Provas mais procuradas">
-        {RAPIDAS.map((id) => <button key={id} type="button" onClick={(ev) => aoEscolher(id, ev.detail === 0)}>{nomeProva(id)}</button>)}
+        {RAPIDAS.map(([id, nome]) => <button key={id} type="button" onClick={(ev) => aoEscolher(id, ev.detail === 0)}>{nome}</button>)}
       </div>
     </div>
   );

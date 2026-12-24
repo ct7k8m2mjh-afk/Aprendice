@@ -45,7 +45,7 @@ export function PistaResultados({ e, prova }: { e: Estado; prova: string | null 
           <p>{frase}</p>
           {total > 0
             ? <button type="button" className="pv-todos" onClick={() => vai('/simulados#meus-resultados')}>Ver todos<IcSeta /></button>
-            : <button type="button" className="pv17-bt" onClick={() => vai('/simulados')}>Fazer o primeiro simulado</button>}
+            : prova ? <button type="button" className="pv17-bt" onClick={() => vai('/simulados')}>Fazer o primeiro simulado</button> : null}
         </header>
         {/* com bandeiras que são links, a pista é um grupo com nome (uma imagem não pode ter links dentro) */}
         <div className="pv-janela pv-3d" role={bandeiras.length ? 'group' : 'img'} aria-label={rotulo} ref={janela}>

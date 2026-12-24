@@ -30,6 +30,8 @@
 }
 .sbr :focus-visible { outline-color: var(--tinta); }
 .sbr button { font-family: var(--fonte); }
+/* os números do mapa e as pastilhas de ano e de prova são da família dos títulos (a regra de cima não pode vencer) */
+.sbr .sbr-selo, .sbr .sbr-chip, .sbr .sbr-sig { font-family: var(--titulo); }
 
 /* ---------- títulos com a pincelada de lima ---------- */
 .sbr-tt { isolation: isolate; margin: 0; font: 800 var(--sbr-tt)/1.1 var(--titulo); letter-spacing: -.035em; color: var(--tinta); text-wrap: nowrap; }
@@ -108,14 +110,15 @@
 .sbr-trilha .sbr-volta { margin-left: 10px; }
 .sbr-trilha ol { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
 .sbr-trilha li { display: flex; align-items: center; font: 600 16px/1.2 var(--fonte); color: var(--tinta); }
-.sbr-trilha li + li::before { content: ''; width: 7px; height: 7px; margin: 0 2px 0 0; border-top: 2px solid color-mix(in srgb, var(--tinta) 42%, transparent); border-right: 2px solid color-mix(in srgb, var(--tinta) 42%, transparent); transform: rotate(45deg); }
+.sbr-trilha li + li::before { content: ''; box-sizing: content-box; width: 7px; height: 7px; margin: 0 2px 0 0; border-top: 2px solid color-mix(in srgb, var(--tinta) 42%, transparent); border-right: 2px solid color-mix(in srgb, var(--tinta) 42%, transparent); transform: rotate(45deg); }
 .sbr-trilha li button { min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--lapis); font: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--tinta) 36%, transparent); text-underline-offset: 4px; }
 .sbr-trilha li span { padding: 0 10px; font-weight: 700; outline: none; }
 .sbr-dica { position: absolute; left: 12px; bottom: 16px; z-index: 3; max-width: 46ch; margin: 0; padding: 9px 17px; border-radius: 12px; background: var(--sbr-placa); box-shadow: 0 0 0 1px var(--linha), var(--sombra-cartao); font-size: 16px; line-height: 1.35; color: var(--lapis); pointer-events: none; }
 .sbr-dica:empty { display: none; }
 /* "Todas as N faculdades", embaixo do mapa, e "Sobre a prova", no cartão: links pequenos para as páginas do catálogo */
-.sbr-todas { margin: 8px 4px 0; font-size: 15px; line-height: 20px; text-align: right; }
-.sbr-todas + .sbr-l2 { margin-top: 12px; }
+.sbr-todas { margin: 5px 4px 0; font-size: 15px; line-height: 20px; text-align: right; }
+.sbr-todas a { display: inline-block; padding: 3px 0; }
+.sbr-todas + .sbr-l2 { margin-top: 9px; }
 .sbr-todas a, .sbr-sobre { color: var(--lapis); text-decoration: underline; text-underline-offset: 3px; }
 .sbr-sobre { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 15px; }
 @media (hover: hover) {
