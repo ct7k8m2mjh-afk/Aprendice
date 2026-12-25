@@ -84,5 +84,6 @@ export function setor(cx: number, cy: number, r: number, a0: number, a1: number)
 }
 /** a letra pi à mão, inclinada como a conta (a fonte da conta não tem essa letra): `x` é o meio e `y` a base, como nos textos */
 export function letraPi(x: number, y: number, p: number, c = 'c-l c-fino c-tinta', t = 1): string {
-  return risco(`M${n(x - 6 * t)} ${n(y - 11 * t)}q${n(2 * t)} ${n(-3 * t)} ${n(5 * t)} ${n(-2.4 * t)}l${n(10 * t)} ${n(-0.6 * t)}M${n(x - 0.5 * t)} ${n(y - 13 * t)}q${n(-1 * t)} ${n(8 * t)} ${n(-5 * t)} ${n(13 * t)}M${n(x + 5.5 * t)} ${n(y - 13.6 * t)}q${n(-3 * t)} ${n(9 * t)} ${n(-1.5 * t)} ${n(12.4 * t)}q${n(1.4 * t)} ${n(2 * t)} ${n(4 * t)} ${n(-0.6 * t)}`, p, c);
+  if (p <= 0) return '';
+  return `<path class="${c}" opacity="${n(p)}" d="M${n(x - 6 * t)} ${n(y - 11 * t)}q${n(2 * t)} ${n(-3 * t)} ${n(5 * t)} ${n(-2.4 * t)}l${n(10 * t)} ${n(-0.6 * t)}M${n(x - 0.5 * t)} ${n(y - 13 * t)}q${n(-1 * t)} ${n(8 * t)} ${n(-5 * t)} ${n(13 * t)}M${n(x + 5.5 * t)} ${n(y - 13.6 * t)}q${n(-3 * t)} ${n(9 * t)} ${n(-1.5 * t)} ${n(12.4 * t)}q${n(1.4 * t)} ${n(2 * t)} ${n(4 * t)} ${n(-0.6 * t)}"/>`;
 }

@@ -83,7 +83,7 @@ describe('cenas do tabuleiro de Matemática', () => {
     const fim = (n: string) => textos(fig(n));
     // união: o elemento comum conta uma vez só, e no fim há um 3 só no desenho
     const A = [1, 2, 3], B = [3, 4];
-    expect(fim('Teoria dos conjuntos')).toContain(`A ou B = {${[...new Set([...A, ...B])].sort().join(', ')}}`);
+    expect(fim('Teoria dos conjuntos')).toContain(`B = {${[...new Set([...A, ...B])].sort().join(', ')}}`);
     for (const v of [1, 2, 3, 4]) expect(fim('Teoria dos conjuntos').filter((t) => t === String(v))).toHaveLength(1);
     // dois aumentos de 10%
     expect(Math.round(100 * 1.1 * 1.1)).toBe(121);
@@ -99,7 +99,7 @@ describe('cenas do tabuleiro de Matemática', () => {
     // soma da PA 1, 2, 3, 4, 5: duas escadas de 15 quadradinhos fazem 5 x 6
     expect((5 * (1 + 5)) / 2).toBe(1 + 2 + 3 + 4 + 5);
     expect((fig('Sequências numéricas').match(/h17v17/g) || []).length).toBe(5 * 6);
-    expect(fim('Sequências numéricas')).toEqual(expect.arrayContaining(['5 × 6', '2', 'S = 15']));
+    expect(fim('Sequências numéricas')).toEqual(expect.arrayContaining(['6', '5 × (1 + 5)', '2', 'S = 15']));
     // os três cantos juntos fecham meia-volta: o conjunto vai de um lado ao outro da reta, em volta do mesmo ponto
     const cantos = [...fig('Triângulos').matchAll(/d="M106 184L([\d.]+) ([\d.]+)A34 34 0 0 0 ([\d.]+) ([\d.]+)Z/g)].map((m) => m.slice(1).map(Number));
     expect(cantos).toHaveLength(3);

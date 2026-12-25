@@ -1,5 +1,5 @@
-/** Cenas de Matemática: Geometria plana, espacial e analítica (os capítulos que não estão em mat.ts). Regras das cenas em motor.ts. */
-import { area, em, grupo, letraPi, mix, reta, risco, setor, txt, type Cena } from './motor';
+/** Cenas de Matemática: Geometria plana (os capítulos que não estão em mat.ts). Regras das cenas em motor.ts. */
+import { area, em, letraPi, mix, reta, risco, setor, txt, type Cena } from './motor';
 
 const forte = { c: 'c-m c-mf' };
 const G = 180 / Math.PI;
@@ -15,7 +15,7 @@ export const triangulos: Cena = {
     const canto = (v: number[], a0: number, a1: number, giro: number, nome: string, cor: string, t: number) => {
       const vai = em(s, t, t + 0.8), m = ((a0 + a1) / 2 + giro * vai) / G, x = mix(v[0], P[0], vai), y = mix(v[1], P[1], vai), marca = em(s, 0.7, 1.1);
       const peca = (px: number, py: number, g: number) => area(setor(px, py, r, a0 + g, a1 + g), marca, cor);
-      const letra = (px: number, py: number, ang: number) => txt(px + 22 * Math.cos(ang), py - 22 * Math.sin(ang) + 6, nome, marca, { t: 21 });
+      const letra = (px: number, py: number, ang: number) => txt(px + 23 * Math.cos(ang), py - 21 * Math.sin(ang) + 5.5, nome, marca, { t: 21 });
       return peca(v[0], v[1], 0) + letra(v[0], v[1], (a0 + a1) / 2 / G) + (vai > 0 ? peca(x, y, giro * vai) + letra(x, y, m) : '');
     };
     return canto(A, 0, a, 0, 'a', 'c-a c-a2 c-fio', 1.4) + canto(C, 180 + a, 360 - b, -180, 'c', 'c-a c-a0', 2.1) + canto(B, 180 - b, 180, 0, 'b', 'c-a c-a3 c-fio', 2.8)
@@ -28,7 +28,7 @@ export const triangulos: Cena = {
 export const areaCirculo: Cena = {
   dur: 5.8,
   legenda: 'Em fatias finas, o círculo vira quase um retângulo de πr por r.',
-  desc: 'Círculo de raio r cortado em 16 fatias. As fatias, encaixadas uma para cima e outra para baixo, formam quase um retângulo de base pi r e altura r. Ao lado: S é igual a pi r vezes r, ou seja, pi r ao quadrado.',
+  desc: 'Contorno de um círculo de raio r. Embaixo, as 16 fatias em que ele foi cortado, encaixadas uma para cima e outra para baixo, formam quase um retângulo de base pi r e altura r. Ao lado: S é igual a pi r vezes r, ou seja, pi r ao quadrado.',
   quadro: (s) => {
     const N = 16, r = 48, cx = 74, cy = 56, x0 = 28, yb = 172, passo = 360 / N, meio = r * Math.sin(Math.PI / N);
     let q = '';

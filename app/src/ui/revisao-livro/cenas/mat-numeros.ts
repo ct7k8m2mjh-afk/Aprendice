@@ -1,5 +1,5 @@
 /** Cenas de Matemática: Números e álgebra, e Funções (os capítulos que não estão em mat.ts). Regras das cenas em motor.ts. */
-import { area, em, fracao, grupo, mix, ponto, ret, reta, risco, seta, txt, viaja, type Cena } from './motor';
+import { area, em, fracao, grupo, mix, ponto, ret, reta, risco, txt, type Cena } from './motor';
 
 const rot = { c: 'c-r' }, forte = { c: 'c-m c-mf' };
 
@@ -7,39 +7,41 @@ const rot = { c: 'c-r' }, forte = { c: 'c-m c-mf' };
 export const teoriaConjuntos: Cena = {
   dur: 5.0,
   legenda: 'Na união, quem está nos dois conjuntos conta uma vez só.',
-  desc: 'Dois círculos que se cruzam: A, com 1, 2 e 3, e B, com 3 e 4. O 3 fica na parte comum, pintada. Embaixo: A ou B é o conjunto 1, 2, 3, 4, com o 3 contado uma vez só.',
+  desc: 'Dois círculos que se cruzam: A, com 1, 2 e 3, e B, com 3 e 4. O 3 fica na parte comum, pintada. Embaixo: A união B é o conjunto 1, 2, 3, 4, com o 3 contado uma vez só.',
   quadro: (s) => {
     const r = 58, y = 92, junta = em(s, 1.3, 2.8), a = mix(66, 114, junta), b = mix(234, 186, junta), p0 = em(s, 0, 0.5), n0 = em(s, 0.5, 0.9), alto = 17 * (1 - em(s, 2.5, 2.8));
-    const circ = (cx: number) => `M${cx + r} ${y}a${r} ${r} 0 1 0 ${-2 * r} 0a${r} ${r} 0 1 0 ${2 * r} 0Z`, h = Math.sqrt(r * r - 36 * 36);
+    const circ = (cx: number) => `M${cx + r} ${y}a${r} ${r} 0 1 0 ${-2 * r} 0a${r} ${r} 0 1 0 ${2 * r} 0Z`, h = Math.sqrt(r * r - 36 * 36), fim = em(s, 3.6, 4.2);
     return area(circ(a), p0, 'c-a') + area(circ(b), p0, 'c-a') + area(`M150 ${y - h}A${r} ${r} 0 0 1 150 ${y + h}A${r} ${r} 0 0 1 150 ${y - h}Z`, em(s, 2.7, 3.2), 'c-a c-a3')
       + risco(circ(a), em(s, 0, 0.7)) + risco(circ(b), em(s, 0, 0.7))
       + txt(a - 34, 26, 'A', p0, { c: 'c-r c-esc', a: 'end' }) + txt(b + 34, 26, 'B', p0, { c: 'c-r c-esc', a: 'start' })
       + txt(a - 32, 82, 1, n0) + txt(a - 24, 122, 2, n0) + txt(b + 28, 101, 4, n0)
       // os dois 3 chegam ao meio, um por cima e outro por baixo (lado a lado se leria 33), e viram um
       + txt(a + 36, 101 - alto, 3, n0, forte) + (junta < 1 ? txt(b - 36, 101 + alto, 3, n0, forte) : '')
-      + txt(150, 186, 'A ou B = {1, 2, 3, 4}', em(s, 3.6, 4.2));
+      + txt(62, 186, 'A', fim) + (fim > 0 ? `<path class="c-l c-fino c-tinta" opacity="${+fim.toFixed(2)}" d="M78 171q-3 15 5 15t9 -15"/>` : '') + txt(163, 186, 'B = {1, 2, 3, 4}', fim);
   },
 };
 
 /** Matemática financeira (M03.2): o segundo aumento é calculado sobre o valor já aumentado */
 export const financeira: Cena = {
   dur: 5.8,
-  legenda: 'O segundo aumento é calculado sobre o valor já aumentado.',
+  legenda: 'Em aumentos seguidos, o segundo é sobre o valor já aumentado.',
   desc: 'Três barras: 100, 110 e 121. Um décimo da barra de 100, que vale 10, sobe para o alto da segunda; um décimo da barra de 110, que vale 11, sobe para o alto da terceira. Dois aumentos de 10% levam 100 a 121.',
   quadro: (s) => {
     const base = 164, w = 46, x = [10, 104, 198], u = 1.04;
-    const barra = (i: number, v: number, p: number, c = 'c-a c-a2 c-fio') => area(ret(x[i], base - v * u, w, v * u), p, c);
+    const barra = (dx: number, v: number, p: number) => area(ret(dx, base - v * u, w, v * u), p, 'c-a c-a2 c-fio');
+    const fatia = (dx: number, y: number, h: number, p: number) => area(ret(dx, y, w, h), p, 'c-a c-a3 c-fio');
     const passo = (i: number, v: number, t: number) => {
-      const copia = em(s, t, t + 0.6), sobe = em(s, t + 0.9, t + 1.6), h = (v / 10) * u;
-      const marca = em(s, t + 0.55, t + 0.85);
-      return (copia > 0 ? grupo(barra(0, v, 1), mix(x[i - 1], x[i], copia) - x[0], 0) : '')
-        + area(ret(x[i - 1], base - h, w, h), marca, 'c-a c-a3 c-fio')
-        + (sobe > 0 ? grupo(area(ret(0, 0, w, h), 1, 'c-a c-a3 c-fio'), mix(x[i - 1], x[i], sobe), mix(base - h, base - v * u - h, sobe) - 10 * Math.sin(Math.PI * sobe)) : '')
-        + txt(x[i] + w + 4, base - v * u + 3, `+ ${v / 10}`, em(s, t + 1.5, t + 1.8), { ...forte, a: 'start', t: 21 });
+      const copia = em(s, t, t + 0.6), marca = em(s, t + 0.55, t + 0.85), sobe = em(s, t + 0.9, t + 1.6), h = (v / 10) * u;
+      return {
+        // a barra inteira é copiada para o lado; um décimo dela, marcado embaixo, sobe para o alto da cópia
+        barra: copia > 0 ? barra(mix(x[i - 1], x[i], copia), v, 1) : '',
+        fatia: fatia(x[i - 1], base - h, h, marca) + (sobe > 0 ? fatia(mix(x[i - 1], x[i], sobe), mix(base - h, base - v * u - h, sobe) - 10 * Math.sin(Math.PI * sobe), h, 1) : ''),
+        nome: txt(x[i] + w + 4, base - v * u + 3, `+ ${v / 10}`, em(s, t + 1.5, t + 1.8), { ...forte, a: 'start', t: 21 }),
+      };
     };
-    return reta(6, base, 294, base, em(s, 0, 0.5), 'c-l2') + passo(1, 100, 0.8) + passo(2, 110, 2.9) + barra(0, 100, em(s, 0.1, 0.6))
-      + area(ret(x[0], base - 10 * u, w, 10 * u), em(s, 1.35, 1.65), 'c-a c-a3 c-fio')
-      + txt(x[0] + w / 2, base - 100 * u - 10, 100, em(s, 0.3, 0.7)) + txt(x[1] + w / 2, base - 110 * u - 10, 110, em(s, 2.5, 2.8)) + txt(x[2] + w / 2, base - 121 * u - 10, 121, em(s, 4.6, 5.0), forte)
+    const a = passo(1, 100, 0.8), b = passo(2, 110, 2.9), v = (i: number, val: number, p: number, o = {}) => txt(x[i] + w / 2, base - val * u - 10, val, p, o);
+    return b.barra + a.barra + barra(x[0], 100, em(s, 0.1, 0.6)) + reta(6, base, 294, base, em(s, 0, 0.5), 'c-l2') + a.fatia + b.fatia + a.nome + b.nome
+      + v(0, 100, em(s, 0.3, 0.7)) + v(1, 110, em(s, 2.5, 2.8)) + v(2, 121, em(s, 4.6, 5.0), forte)
       + txt(x[1] + w / 2, 188, '+ 10%', em(s, 2.5, 2.8), rot) + txt(x[2] + w / 2, 188, '+ 10%', em(s, 4.6, 5.0), rot);
   },
 };
@@ -85,7 +87,7 @@ export const meiaVida: Cena = {
         // a barra de antes é copiada para o tempo seguinte e a metade de cima se solta e some
         const vem = em(s, t, t + 0.45), some = em(s, t + 0.5, t + 0.95);
         if (vem > 0) q += area(ret(mix(x[i - 1], x[i], vem) - w / 2, base - h, w, h), 1, 'c-a c-a2 c-fio')
-          + (some < 1 ? area(ret(mix(x[i - 1], x[i], vem) - w / 2, base - 2 * h - 14 * some, w, h), 1 - some, some > 0 ? 'c-a c-fio' : 'c-a c-a2 c-fio') : '');
+          + (some < 1 ? area(ret(mix(x[i - 1], x[i], vem) - w / 2, base - 2 * h - 5 * some, w, h), 1 - some, some > 0 ? 'c-a c-fio' : 'c-a c-a2 c-fio') : '');
       }
       const p = i ? em(s, t + 0.8, t + 1.05) : em(s, 0.3, 0.7);
       rotulos += txt(x[i] + 10, base - h - 9, `${val} g`, p, { t: 25, a: 'start' }) + txt(x[i], base + 22, ['0', 'T', '2T', '3T'][i], p, { c: 'c-r c-esc' });
@@ -99,8 +101,8 @@ export const meiaVida: Cena = {
 /** Sequências numéricas (M07.3): duas escadas iguais formam um retângulo */
 export const somaPA: Cena = {
   dur: 5.4,
-  legenda: 'Duas somas iguais da PA formam um retângulo: a soma é a metade.',
-  desc: 'Uma escada de quadradinhos com colunas de 1, 2, 3, 4 e 5. Outra escada igual, virada de cabeça para baixo, encaixa em cima dela e forma um retângulo de 5 colunas por 6 de altura. A soma S é 5 vezes 6 sobre 2, igual a 15.',
+  legenda: 'Duas cópias da PA formam um retângulo: a soma é a metade dele.',
+  desc: 'Uma escada de quadradinhos com colunas de 1, 2, 3, 4 e 5. Outra escada igual, virada de cabeça para baixo, encaixa em cima dela e forma um retângulo de 5 colunas por 6 de altura. A altura 6 é o primeiro termo mais o último, 1 mais 5. A soma S é 5 vezes 1 mais 5, sobre 2, igual a 15.',
   quadro: (s) => {
     const L = 19, x0 = 44, base = 160, x1 = 186;
     const escada = (x: number, c: string, t: number) => {
@@ -116,6 +118,6 @@ export const somaPA: Cena = {
     return escada(x0, 'c-a c-a3 c-fio', 0.1) + dupla + nums
       + risco(ret(x0, base - 6 * L, 5 * L, 6 * L), em(s, 3.0, 3.5)) + txt(x0 - 16, base - 3 * L + 8, 6, em(s, 3.2, 3.6), forte)
       + txt(x0 + meio, base - 6 * L - 10, 5, em(s, 3.2, 3.6), forte)
-      + txt(178, 86, 'S =', em(s, 3.8, 4.2)) + fracao(230, 79, '5 × 6', 2, em(s, 3.9, 4.3), { meia: 28 }) + txt(222, 148, 'S = 15', em(s, 4.6, 5.1), { ...forte, t: 34 });
+      + txt(168, 86, 'S =', em(s, 3.8, 4.2)) + fracao(239, 79, '5 × (1 + 5)', 2, em(s, 3.9, 4.3), { meia: 45, t: 25 }) + txt(222, 148, 'S = 15', em(s, 4.6, 5.1), { ...forte, t: 34 });
   },
 };
