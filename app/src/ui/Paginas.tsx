@@ -105,8 +105,9 @@ export function Paginas({ pecas, fim, inicio, chave }: { pecas: Peca[]; fim: Rea
           ? <button type="button" className="btn sec" onClick={() => vai(atual - 1)}><Icone nome="esquerda" /> Anterior</button>
           : inicio ?? <span />}
         {total > 1 ? (
-          <span className="pg-pontos" aria-live="polite">
-            <span className="sr">Parte {atual + 1} de {total}</span>
+          <span className="pg-pontos">
+            {/* só este texto é anunciado: as bolinhas entram e saem da fila, e o leitor de tela leria o nome delas */}
+            <span className="sr" aria-live="polite">Parte {atual + 1} de {total}</span>
             {Array.from({ length: ate - de + 1 }, (_, i) => de + i).map((k) => (
               // a bolinha menor na ponta avisa que há mais partes daquele lado
               <button key={k} type="button" className={'pg-ponto' + (k === atual ? ' atual' : (k === de && de > 0) || (k === ate && ate < total - 1) ? ' ponta' : '')} onClick={() => vai(k)}
