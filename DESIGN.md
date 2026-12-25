@@ -282,7 +282,7 @@ Veredito ("Você marcou B. A resposta correta é A."; a origem do gabarito saiu 
 2. **Resposta correta** — `res.resposta` (600 17px) em `certo-bg`; dentro, **A pegadinha** (`res.armadilha`) em `aviso-bg`.
 3. **Resolução animada** (bio, qui, mat, fis) **ou resolução em texto** (por, geo, his, ing, fs; ver "Resolução por matéria").
 4. **Por que as outras estão erradas** — `<details>` fechado; letra em quadrado 28px; não repete a do bloco 1.
-- **Correção em partes no computador** (dono, 02/12 e 07/12/2026): o botão de avançar do painel diz o que vem na parte seguinte, "Ver a resposta", "Ver a resolução" ou "Continuar" (`rotuloParte` em `ui/Paginas.tsx`), para não se confundir com "Próxima questão"; na última parte, "Próxima questão".
+- **Correção em partes no computador** (dono, 02/12 e 07/12/2026): o botão de avançar do painel diz o que vem na parte seguinte, "Ver a resposta", "Ver a resolução" ou "Continuar" (`rotuloParte` em `ui/Paginas.tsx`), para não se confundir com "Próxima questão"; na última parte, "Próxima questão". **Bolinhas** (aprovado pelo dono em 25/12/2026): no máximo 5 à vista, em volta da parte atual (`janela` em `ui/Paginas.tsx`); 8 px, a atual com 18 px na cor da matéria e a da ponta com 4 px quando há mais partes daquele lado. Nenhuma encosta nos botões; o caso mais apertado é o painel de 1345 px com "Continuar a revisão", que por isso tem 14 px de respiro lateral (`.btn.longo`), e não 20.
 
 Outros campos de `res/` não aparecem; sem resolução, aviso "em revisão"; fonte no pé.
 
