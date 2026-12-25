@@ -34,7 +34,7 @@ export interface TabuleiroProps {
   troca: number;
   /** casas que ficam acesas enquanto a busca filtra (null = sem filtro) */
   filtro: Set<number> | null;
-  /** o aluno já abriu algum tópico do livro ou estudou algum da casa atual (o botão diz "Continuar"; sem histórico, "Começar") */
+  /** o aluno já abriu algum tópico do livro ou marcou algum como lido (o botão diz "Continuar"; sem histórico, "Começar") */
   comecou: boolean;
   rotaTopico: (id: string) => string;
   rotaContinuar: string;

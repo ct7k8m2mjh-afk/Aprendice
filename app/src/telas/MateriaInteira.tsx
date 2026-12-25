@@ -162,7 +162,7 @@ export function MateriaInteiraTela() {
 
       {/* div, não <main>: a tela já fica dentro do <main id="principal"> da casca (uma região principal só para o leitor de tela) */}
       <div id="lv-conteudo" className="lv-main" tabIndex={-1} ref={mainRef}>
-        <Tabuleiro mi={mi} nomeMateria={info.nome} foco={foco} achado={achado} troca={troca} filtro={filtro} comecou={temUlt || (mi.atual?.feitos ?? 0) > 0}
+        <Tabuleiro mi={mi} nomeMateria={info.nome} foco={foco} achado={achado} troca={troca} filtro={filtro} comecou={temUlt || mi.total.feitos > 0}
           rotaTopico={(id) => rotaLivro(m, id)} rotaContinuar={cont ? rotaLivro(m, cont.id) : rotaSumario(m)} onFoca={foca} />
       </div>
     </div>
