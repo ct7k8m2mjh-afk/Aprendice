@@ -713,16 +713,33 @@ describe('achado (25/12/2026): tropeço de digitação na última letra vale, co
     for (const r of ['proibido', 'proibid', 'proibidi', 'proibids']) expect(comparaGrafia(r, ['Proibida'], undefined, q).casa, r).toBe('nao');
     expect(comparaGrafia('proibixa', ['Proibida'], undefined, q).casa).toBe('grafia');
   });
-  it.skipIf(!temReais)('cartões reais de Português: o tropeço vale; Haviam, proibido, Aluga-se, seje e leitora continuam sem "certo"', () => {
-    const corr = tela('por');
-    for (const [id, r] of [['por-d007', 'metafors'], ['por-d002', 'paradoxi'], ['por-d070', 'barroci'], ['por-d005', 'eufemismi'], ['por-d069', 'sujeiti'], ['por-d052', 'havxa']]) {
-      const x = corr(real('por', id), r);
+  it('cartões de Português como estão no site (exemplo congelado): o tropeço vale; Haviam, proibido, Aluga-se, seje e leitora continuam sem "certo"', () => {
+    const P = (id: string, frente: string, verso: string, aceita: string[] = [], quase: string[] = []): Flashcard => ({ id, mod: 'P01', sub: 'P01.1', frente, verso, essencial: [verso.toLowerCase()], aceita, quase });
+    const cs = [
+      P('por-d002', 'Que figura une ideias que se contradizem em “É um contentamento descontente”?', 'Paradoxo', ['oxímoro'], ['antítese']),
+      P('por-d005', 'Que figura suaviza a ideia em “Ele partiu desta para melhor”?', 'Eufemismo', ['eufemismos']),
+      P('por-d007', 'Que figura de linguagem há em “Meu coração é um balde despejado”?', 'Metáfora', ['metáforas'], ['comparação']),
+      P('por-d069', 'Que termo da oração concorda com o verbo em “Chegaram os convidados”?', 'Sujeito', ['o sujeito'], ['objeto direto']),
+      P('por-d070', 'A que estilo de época pertence Gregório de Matos?', 'Barroco', ['barroca'], ['arcadismo']),
+      P('por-d052', 'Que forma do verbo haver corrige “Haviam muitos candidatos na sala”?', 'Havia', ['havia muitos candidatos na sala'], ['houve', 'há']),
+      P('por-d053', 'Mantido o “se”, que forma verbal corrige “Aluga-se salas comerciais” pela norma-padrão?', 'Alugam-se', ['alugam-se salas comerciais'], ['alugam', 'se alugam']),
+      P('por-d058', 'Mantido o artigo, como fica “proibido” em “É proibido a entrada de estranhos”?', 'Proibida', ['é proibida a entrada', 'é proibida'], ['proibidas', 'proibidos']),
+      P('por-d019', 'Ao reescrever “O remédio é caro, mas funciona” com “embora”, que forma toma “é”?', 'Seja', ['embora seja caro'], ['fosse', 'for']),
+      P('por-d037', 'Em “Não consultes dicionários” (Dom Casmurro), a quem o narrador se dirige?', 'Leitor', ['ao leitor', 'o leitor', 'leitores'], ['Capitu']),
+      P('por-d016', 'Qual é o núcleo do sujeito de “ouviram” em “Ouviram do Ipiranga as margens plácidas”?', 'Margens', ['as margens']),
+      P('por-d014', 'No discurso indireto, que pronome substitui “este” em “— Este livro é meu — disse ele”?', 'Aquele', ['aquele livro'], ['esse']),
+      P('por-d004', 'Que figura de linguagem há em “Já pedi mil vezes que você fechasse a porta”?', 'Hipérbole', ['hipérboles'], ['exagero']),
+    ];
+    const corr = criaCorretor(cs), de = (id: string) => cs.find((c) => c.id === id)!;
+    for (const [id, r] of [['por-d007', 'metafors'], ['por-d002', 'paradoxi'], ['por-d070', 'barroci'], ['por-d005', 'eufemismi'], ['por-d069', 'sujeiti'], ['por-d052', 'havxa'],
+      ['por-d053', 'alugxm-se'], ['por-d058', 'proibixa']]) {
+      const x = corr(de(id), r);
       expect(x.veredito, r).toBe('certo');
       expect(x.grafia?.tipos.length, r).toBeGreaterThan(0);
     }
     for (const [id, r] of [['por-d052', 'haviam'], ['por-d052', 'havim'], ['por-d058', 'proibido'], ['por-d058', 'proibid'], ['por-d053', 'aluga-se'], ['por-d053', 'alugax-se'],
       ['por-d019', 'seje'], ['por-d019', 'seji'], ['por-d037', 'leitora'], ['por-d037', 'leitoa'], ['por-d016', 'margem'], ['por-d014', 'aquela'], ['por-d004', 'hiperbola']]) {
-      expect(corr(real('por', id), r).veredito, `${id} <- ${r}`).not.toBe('certo');
+      expect(corr(de(id), r).veredito, `${id} <- ${r}`).not.toBe('certo');
     }
   });
   it('outras matérias: o resto que sobra ao tirar o -s não é palavra e não barra ("divergents", "torqus")', () => {
