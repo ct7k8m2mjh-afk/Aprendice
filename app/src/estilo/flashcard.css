@@ -476,6 +476,8 @@
 /* a mesa começa a 34 × --fk do título (o respiro aprovado em 21/12/2026); em cima e embaixo sobra lugar para as pontas
    das cartas inclinadas, agora que a faixa de informação desceu para o pé da tela */
 .fcard-mesa-leque { margin-top: calc(34px * var(--fk)); padding-bottom: calc(46px * var(--fk)); }
+/* o último cartão da rodada não tem cartas atrás, mas fica no mesmo lugar dos outros (e do fim da rodada) */
+.fcard-mesa.fcard-ultimo { margin-top: calc(34px * var(--fk)); }
 .fcard-mesa-leque:has(.fcard-prox) { padding-bottom: calc(78px * var(--fk)); }
 .fcard-leque { position: absolute; left: 0; right: 0; top: 0; bottom: calc(46px * var(--fk)); z-index: 1; pointer-events: none; }
 .fcard-mesa-leque:has(.fcard-prox) .fcard-leque { bottom: calc(78px * var(--fk)); }
@@ -517,6 +519,7 @@
    resposta, os botões. Fora das matérias o cartão é creme (a folha do site), nunca branco.
    ============================================================================================================ */
 .ffim-mesa { margin-top: calc(34px * var(--fk)); }
+.fcard-mesa.fcard-sem-pilha.ffim-mesa { padding-bottom: 0; } /* sem o respiro do pé, a página não ganha rolagem à toa */
 .fcard.fcard-n.ffim { --fc-bg: var(--folha); --fc-tx: var(--tinta); --fc-palco: color-mix(in oklab, var(--papel) 82%, #B4955A);
   display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: var(--fc-g);
   min-height: calc(440px * var(--fk)); padding: var(--fc-g); box-shadow: 0 0 0 1px var(--linha), 0 30px 60px -32px rgba(20, 18, 14, .5), 0 10px 22px -14px rgba(20, 18, 14, .26); }
@@ -549,12 +552,11 @@
 /* a resposta inteira, sem partir palavra: a letra diminui até a palavra mais comprida (--mw letras) caber na largura da
    miniatura, e a resposta de muitas palavras ganha a terceira linha */
 .ffim-mini { container-type: inline-size; }
-.ffim-pal { --tam: calc(13.5px * var(--fk)); flex: none; margin: 0 calc(4px * var(--fk)) calc(3px * var(--fk)); font: 750 min(var(--tam), calc((100cqw - 10px) / (var(--mw, 8) * .55)))/1.14 var(--titulo); letter-spacing: -0.01em; text-align: center; text-wrap: balance;
+.ffim-pal { --tam: calc(13.5px * var(--fk)); flex: none; margin: 0 calc(4px * var(--fk)) calc(3px * var(--fk)); font: 750 min(var(--tam), calc((100cqw - 10px) / (var(--mw, 8) * .59)))/1.14 var(--titulo); letter-spacing: -0.01em; text-align: center; text-wrap: balance;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .ffim-pal.ffim-longa { --tam: calc(11.5px * var(--fk)); }
-/* palavra sozinha com 17 letras ou mais (3 das 532 respostas): a letra não desce de 10 e, se ainda assim não couber, a
-   palavra quebra com hífen */
-.ffim-pal.ffim-quebra { font-size: max(calc(10px * var(--fk)), min(var(--tam), calc((100cqw - 10px) / (var(--mw, 8) * .55)))); hyphens: auto; overflow-wrap: anywhere; }
+/* palavra sozinha com 17 letras ou mais (3 das 532 respostas): a letra não desce de 9; uma por linha, sem partir */
+.ffim-pal.ffim-quebra { font-size: max(calc(9px * var(--fk)), min(var(--tam), calc((100cqw - 10px) / (var(--mw, 8) * .55)))); hyphens: manual; overflow-wrap: anywhere; }
 .ffim-g1 .ffim-pal, .ffim-g2 .ffim-pal { --tam: calc(18px * var(--fk)); margin-bottom: calc(5px * var(--fk)); }
 .ffim-g1 .ffim-pal.ffim-longa, .ffim-g2 .ffim-pal.ffim-longa { --tam: calc(15px * var(--fk)); }
 /* a nota de cada miniatura: a bolinha do resultado no canto, como o anel do cartão corrigido (vermelho: errei; âmbar: quase) */

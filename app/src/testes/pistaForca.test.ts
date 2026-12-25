@@ -20,6 +20,13 @@ describe('pista em tracinhos, como no jogo da forca (pedido do dono, 22/12/2026)
     expect(j('Meia-vida', 'meia vida')).toBe('meia vida');
     expect(j('Meia-vida', 'meia-vidas e mais')).toBe('meia vida');
     expect(j('Auxina', '  ')).toBe('______');
+    // letra a mais não empurra as palavras seguintes; hífen que falta e artigo na frente não atrapalham
+    expect(j('Romance de 30', 'romances de 30')).toBe('romance de 30');
+    expect(j('Linfócitos T CD4', 'linfócitoss t cd4')).toBe('linfócitos t cd4');
+    expect(j('Bomba de sódio-potássio', 'bombas de sódio-potássio')).toBe('bomba de sódio potássio');
+    expect(j('Bomba de sódio-potássio', 'bomba de sódiopotássio')).toBe('bomba de sódio potássio');
+    expect(j('Meia-vida', 'meias-vidas')).toBe('meia vida');
+    expect(j('Hemólise', 'a hemólise')).toBe('hemólise');
   });
   it('para o leitor de tela, a conta das letras sem dizer nenhuma delas', () => {
     expect(pistaFalada('Hemólise')).toBe('Pista: a palavra tem 8 letras.');

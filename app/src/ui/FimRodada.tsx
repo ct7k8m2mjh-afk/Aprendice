@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Flashcard, MateriaId } from '../dados/tipos';
 import { EH_PREVIA, urlFlashImg } from '../dados/conteudo';
@@ -47,8 +47,15 @@ export function FimRodada({ titulo = 'Rodada concluída', itens, children }: { t
   const grade = casas <= 1 ? 1 : casas <= 4 ? 2 : casas <= 6 ? 3 : 4;
   // o foco vai ao primeiro botão: Enter segue adiante, sem pegar no mouse
   const acoes = useRef<HTMLDivElement>(null);
-  useEffect(() => { acoes.current?.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true }); }, []);
-  const volta = e ? 'Os que você errou voltam ainda hoje; os demais, na data marcada.' : q ? 'Os de quase voltam amanhã; os demais, na data marcada.' : 'Nenhum erro. Os cartões voltam na data marcada.';
+  const nasceu = useRef(0);
+  useEffect(() => { nasceu.current = performance.now(); acoes.current?.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true }); }, []);
+  // o Enter que ainda é do último cartão (segurado, ou o segundo toque de quem tem pressa) não pode apertar o botão e pular
+  // esta tela; nem o Enter apertado por baixo da abertura do logo, ao recarregar a página
+  const segura = (ev: ReactKeyboardEvent) => { if (ev.key === 'Enter' && (ev.repeat || performance.now() - nasceu.current < 800 || document.querySelector('.abertura'))) ev.preventDefault(); };
+  const volta = e === total ? (total === 1 ? 'Ele volta ainda hoje.' : 'Todos voltam ainda hoje.')
+    : e ? 'Os que você errou voltam ainda hoje; os demais, na data marcada.'
+    : q === total ? (total === 1 ? 'Ele volta amanhã.' : 'Todos voltam amanhã.')
+    : q ? 'Os de quase voltam amanhã; os demais, na data marcada.' : 'Nenhum erro. Os cartões voltam na data marcada.';
   return (
     <div className="fcard-area">
       <div className="fcard-mesa fcard-sem-pilha ffim-mesa">
@@ -75,7 +82,7 @@ export function FimRodada({ titulo = 'Rodada concluída', itens, children }: { t
               {e > 0 && <i className="ffim-e" style={{ flexGrow: e }} />}
             </div>
             <ul className="ffim-leg num">
-              <li className="ffim-a"><b>{a}</b> acertei</li>
+              {a > 0 && <li className="ffim-a"><b>{a}</b> acertei</li>}
               {q > 0 && <li className="ffim-q"><b>{q}</b> quase</li>}
               {e > 0 && <li className="ffim-e"><b>{e}</b> errei</li>}
             </ul>
@@ -101,7 +108,7 @@ export function FimRodada({ titulo = 'Rodada concluída', itens, children }: { t
               </div>
             )}
           </div>
-          <div className="ffim-acoes" ref={acoes} role="group" aria-label={`${titulo}: ${a} de ${total} acertos`}>{children}</div>
+          <div className="ffim-acoes" ref={acoes} onKeyDown={segura} role="group" aria-label={`${titulo}: ${a} de ${total} acertos`}>{children}</div>
         </section>
       </div>
     </div>

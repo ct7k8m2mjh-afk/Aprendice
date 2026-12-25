@@ -1,6 +1,6 @@
 // O fim da rodada de flashcards (proposta de 24/12/2026, pedido do dono: "Deixe 1000x melhor tudo"): um cartão com os
 // cartões para rever em miniatura (errei primeiro, depois quase), quantos o aluno acertou e os botões, com o foco no primeiro.
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
@@ -40,6 +40,23 @@ describe('fim da rodada de flashcards', () => {
     expect(el.querySelectorAll('.ffim-leque .ffim-mini').length).toBe(5);
     expect(el.querySelector('.ffim-leg')?.textContent).toBe('7 acertei');
     expect(el.querySelector('.ffim-txt')?.textContent).toBe('Nenhum erro. Os cartões voltam na data marcada.');
+  });
+  it('tudo errado, tudo quase ou um cartão só: sem "0 acertei" e sem falar em "os demais"', () => {
+    const txt = (itens: ItemFim[]) => { const el = monta(itens); const r = [el.querySelector('.ffim-leg')?.textContent, el.querySelector('.ffim-txt')?.textContent]; act(() => raiz?.unmount()); raiz = null; return r; };
+    expect(txt([item('e1', 'Auxina', 'e'), item('e2', 'Osmose', 'e')])).toEqual(['2 errei', 'Todos voltam ainda hoje.']);
+    expect(txt([item('e1', 'Auxina', 'e')])).toEqual(['1 errei', 'Ele volta ainda hoje.']);
+    expect(txt([item('q1', 'Auxina', 'q'), item('q2', 'Osmose', 'q')])).toEqual(['2 quase', 'Todos voltam amanhã.']);
+  });
+  it('o Enter que ainda é do último cartão não aperta "Nova rodada"; depois de 0,8 s, aperta', () => {
+    const agora = vi.spyOn(performance, 'now').mockReturnValue(1000);
+    const el = monta([item('a1', 'Auxina', 'a')]);
+    const b = el.querySelector('button')!;
+    const enter = (repeat = false) => { const ev = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, repeat }); act(() => { b.dispatchEvent(ev); }); return ev.defaultPrevented; };
+    expect(enter()).toBe(true);
+    agora.mockReturnValue(1900);
+    expect(enter()).toBe(false);
+    expect(enter(true)).toBe(true);
+    agora.mockRestore();
   });
   it('muitos para rever: 8 miniaturas e "+N cartões"', () => {
     const el = monta(Array.from({ length: 13 }, (_, k) => item('e' + k, 'Palavra' + k, 'e')));

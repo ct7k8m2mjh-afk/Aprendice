@@ -468,11 +468,12 @@ function origemDaPista(b: HTMLElement): OrigemPista | null {
 
 /** Flashcard: pergunta curta, resposta de uma palavra; o site corrige na hora (aceita acento ou letra trocada, com aviso)
  *  e o aluno pode discordar da nota. */
-function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, rotuloProximo = 'Próximo cartão', semLinha = false }: {
+function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0, rotuloProximo = 'Próximo cartão', semLinha = false }: {
   m: MateriaId; c: Flashcard; todos: Flashcard[];
   /** dicionário da matéria (sinônimos e formas): entra no corretor */ dic?: { termo?: string; formas?: string[] }[];
   aoNotar: (n: Nota, origem: string) => void;
   /** a linha embaixo do cartão: a matéria do próximo cartão (só o primeiro da lista conta) e quantos vêm depois dele */
+  /** sem a lista = Treino geral; lista vazia = o último cartão da rodada */
   proximos?: ProximoNaPilha[]; resto?: number;
   /** a aba Flashcards mostra o próximo e a quantidade na barra do pé da tela: aqui a linha embaixo do cartão não aparece */
   semLinha?: boolean;
@@ -480,6 +481,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
    *  vem pode não ser cartão */
   rotuloProximo?: string;
 }) {
+  const proximos = lista || [];
   const s = useMateriaEstado(m);
   const corrige = useMemo(() => corretorDe(m, todos, dic), [m, todos, dic]);
   const [visto, setVisto] = useState(c.id);
@@ -719,7 +721,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
 
   return (
     <div className={'fcard-area' + (saindo ? ' fcard-saindo' : '')}>
-      <div className={'fcard-mesa' + (proximos.length ? ' fcard-mesa-leque' : ' fcard-sem-pilha')}>
+      <div className={'fcard-mesa' + (proximos.length ? ' fcard-mesa-leque' : ' fcard-sem-pilha' + (lista ? ' fcard-ultimo' : ''))}>
         {leque.length > 0 && (
           <div key={'lq-' + c.id} className={'fcard-leque' + (chegada === 'sobe' ? ' fcard-leque-anda' : '')} aria-hidden>
             {leque.map((st, k) => <i key={k} className={'fcard-lq fcard-lq-' + (k + 1)} style={st} />)}
