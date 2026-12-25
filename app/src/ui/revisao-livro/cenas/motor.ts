@@ -73,3 +73,16 @@ export function seta(x1: number, y1: number, x2: number, y2: number, p: number, 
   const asa = (d: number) => `${n(x - 9 * Math.cos(a + d))} ${n(y - 9 * Math.sin(a + d))}`;
   return `<path class="${c}" d="M${n(x1)} ${n(y1)}L${n(x)} ${n(y)}M${asa(0.45)}L${n(x)} ${n(y)}L${asa(-0.45)}"/>`;
 }
+/** peças que andam juntas: o grupo vai de lugar (dx, dy) e, se preciso, gira `g` graus em volta de (cx, cy) */
+export function grupo(dentro: string, dx: number, dy: number, g = 0, cx = 0, cy = 0): string {
+  return `<g transform="translate(${n(dx)} ${n(dy)})${g ? ` rotate(${n(g)} ${n(cx)} ${n(cy)})` : ''}">${dentro}</g>`;
+}
+/** setor de círculo: centro, raio e ângulos em graus, no sentido anti-horário a partir da direita */
+export function setor(cx: number, cy: number, r: number, a0: number, a1: number): string {
+  const pt = (a: number) => `${n(cx + r * Math.cos((a * Math.PI) / 180))} ${n(cy - r * Math.sin((a * Math.PI) / 180))}`;
+  return `M${n(cx)} ${n(cy)}L${pt(a0)}A${n(r)} ${n(r)} 0 ${a1 - a0 > 180 ? 1 : 0} 0 ${pt(a1)}Z`;
+}
+/** a letra pi à mão, inclinada como a conta (a fonte da conta não tem essa letra): `x` é o meio e `y` a base, como nos textos */
+export function letraPi(x: number, y: number, p: number, c = 'c-l c-fino c-tinta', t = 1): string {
+  return risco(`M${n(x - 6 * t)} ${n(y - 11 * t)}q${n(2 * t)} ${n(-3 * t)} ${n(5 * t)} ${n(-2.4 * t)}l${n(10 * t)} ${n(-0.6 * t)}M${n(x - 0.5 * t)} ${n(y - 13 * t)}q${n(-1 * t)} ${n(8 * t)} ${n(-5 * t)} ${n(13 * t)}M${n(x + 5.5 * t)} ${n(y - 13.6 * t)}q${n(-3 * t)} ${n(9 * t)} ${n(-1.5 * t)} ${n(12.4 * t)}q${n(1.4 * t)} ${n(2 * t)} ${n(4 * t)} ${n(-0.6 * t)}`, p, c);
+}

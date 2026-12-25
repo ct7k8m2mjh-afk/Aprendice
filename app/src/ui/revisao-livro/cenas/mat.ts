@@ -3,6 +3,8 @@
  * Cada uma mostra a ideia principal do capítulo acontecendo, com números simples e conferidos. Tempos em segundos.
  */
 import { area, em, fracao, mix, ponto, raiz, ret, reta, reto, risco, seta, txt, viaja, type Cena } from './motor';
+import { areaCirculo, triangulos } from './mat-geometria';
+import { financeira, meiaVida, numeracao, somaPA, teoriaConjuntos } from './mat-numeros';
 
 const rot = { c: 'c-r' }, forte = { c: 'c-m c-mf' };
 
@@ -174,4 +176,11 @@ export const CENAS_MAT: Readonly<Record<string, Cena>> = {
   'Introdução à Geometria plana': pitagoras,
   'Trigonometria': trigonometria,
   'Geometria analítica': analitica,
+  'Teoria dos conjuntos': teoriaConjuntos,
+  'Matemática financeira': financeira,
+  'Lógica e sistemas de numeração': numeracao,
+  'Exponenciais e logaritmos': meiaVida,
+  'Sequências numéricas': somaPA,
+  'Triângulos': triangulos,
+  'Áreas e polígonos': areaCirculo,
 };

@@ -77,4 +77,43 @@ describe('cenas do tabuleiro de Matemática', () => {
       if (dois && +dois[1] > 104) expect(b, s.toFixed(2)).toBeTruthy();
     }
   });
+
+  it('Números, Funções e Geometria plana: as contas e as medidas do desenho fecham', () => {
+    const fig = (n: string) => CENAS_MAT[n].quadro(CENAS_MAT[n].dur);
+    const fim = (n: string) => textos(fig(n));
+    // união: o elemento comum conta uma vez só, e no fim há um 3 só no desenho
+    const A = [1, 2, 3], B = [3, 4];
+    expect(fim('Teoria dos conjuntos')).toContain(`A ou B = {${[...new Set([...A, ...B])].sort().join(', ')}}`);
+    for (const v of [1, 2, 3, 4]) expect(fim('Teoria dos conjuntos').filter((t) => t === String(v))).toHaveLength(1);
+    // dois aumentos de 10%
+    expect(Math.round(100 * 1.1 * 1.1)).toBe(121);
+    expect(fim('Matemática financeira')).toEqual(expect.arrayContaining(['100', '110', '121', '+ 10', '+ 11']));
+    // 13 na base 2: 13 bolinhas e os algarismos
+    expect((13).toString(2)).toBe('1101');
+    expect((fig('Lógica e sistemas de numeração').match(/<circle /g) || []).length).toBe(13);
+    expect(fim('Lógica e sistemas de numeração')).toEqual(['8', '4', '2', '1', ...(13).toString(2), '13 na base 2 é 1101']);
+    // meia-vida: cada barra tem a metade da altura da anterior
+    const barras = [...fig('Exponenciais e logaritmos').matchAll(/<path class="c-a[^>]*d="M[\d.]+ [\d.]+h34v([\d.]+)/g)].map((m) => +m[1]);
+    expect(barras).toEqual([120, 60, 30, 15]);
+    expect(fim('Exponenciais e logaritmos')).toEqual(expect.arrayContaining(['80 g', '40 g', '20 g', '10 g']));
+    // soma da PA 1, 2, 3, 4, 5: duas escadas de 15 quadradinhos fazem 5 x 6
+    expect((5 * (1 + 5)) / 2).toBe(1 + 2 + 3 + 4 + 5);
+    expect((fig('Sequências numéricas').match(/h17v17/g) || []).length).toBe(5 * 6);
+    expect(fim('Sequências numéricas')).toEqual(expect.arrayContaining(['5 × 6', '2', 'S = 15']));
+    // os três cantos juntos fecham meia-volta: o conjunto vai de um lado ao outro da reta, em volta do mesmo ponto
+    const cantos = [...fig('Triângulos').matchAll(/d="M106 184L([\d.]+) ([\d.]+)A34 34 0 0 0 ([\d.]+) ([\d.]+)Z/g)].map((m) => m.slice(1).map(Number));
+    expect(cantos).toHaveLength(3);
+    expect(cantos[0].slice(0, 2)).toEqual([140, 184]); expect(cantos[0].slice(2)).toEqual(cantos[1].slice(0, 2));
+    expect(cantos[1].slice(2)).toEqual(cantos[2].slice(0, 2)); expect(cantos[2].slice(2)).toEqual([72, 184]);
+    // círculo: 16 fatias de raio 48; a fileira mede quase pi vezes r (com 16 fatias, menos de 1% de diferença)
+    expect((fig('Áreas e polígonos').match(/A48 48 0 0 0/g) || []).length).toBe(16);
+    expect(Math.abs((16 * 48 * Math.sin(Math.PI / 16)) / (Math.PI * 48) - 1)).toBeLessThan(0.01);
+  });
+
+  it('na união, os dois 3 nunca ficam colados lado a lado (se leria 33)', () => {
+    for (let s = 1; s < 2.8; s += 0.02) {
+      const t = [...CENAS_MAT['Teoria dos conjuntos'].quadro(s).matchAll(/x="([\d.]+)" y="([\d.]+)"[^>]*>3</g)].map((m) => [+m[1], +m[2]]);
+      if (t.length === 2 && Math.abs(t[0][0] - t[1][0]) > 5) expect(Math.abs(t[0][0] - t[1][0]) > 22 || Math.abs(t[0][1] - t[1][1]) > 20, s.toFixed(2)).toBe(true);
+    }
+  });
 });
