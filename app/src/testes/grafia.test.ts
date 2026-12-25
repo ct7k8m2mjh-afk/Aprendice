@@ -702,12 +702,19 @@ describe('achado (25/12/2026): tropeço de digitação na última letra vale, co
       ['margem', 'Margens'], ['margen', 'Margens'], ['aquela', 'Aquele'], ['aqueles', 'Aquele'], ['causar', 'Causa'], ['causam', 'Causa'],
       ['hiperbola', 'Hipérbole'], ['assisti', 'Assiste'], ['concluiria', 'Concluísse'], ['editoria', 'Editorial'], ['editorias', 'Editorial']];
     for (const [r, certa] of fora) expect(comparaGrafia(r, [certa], undefined, o).casa, r).toBe('nao');
+    // achados do conferente independente (25/12/2026): outra pessoa, tempo ou número, e outra palavra da família
+    const mais: [string, string][] = [['assistiu', 'assisti'], ['assisto', 'assisti'], ['assista', 'assisti'], ['assistia', 'assisti'], ['deixei', 'deixe'],
+      ['chego', 'Chegou'], ['chegou', 'Chego'], ['chegue', 'Cheguei'], ['apresento', 'Apresentou'], ['vendo', 'Vendi'], ['venda', 'Vendi'], ['vendia', 'Vendi'],
+      ['comercial', 'comerciais'], ['responsável', 'Responsáveis'], ['restrita', 'Restritiva'], ['possessão', 'Possessivo'], ['possesso', 'Possessivo'],
+      ['personificado', 'Personificação'], ['condicionou', 'Condicional'], ['condicione', 'Condicional'], ['conversa', 'Conversão'], ['casara', 'Casarão'],
+      ['sujeitou', 'Sujeito'], ['sujeitão', 'Sujeito'], ['margenm', 'Margens']];
+    for (const [r, certa] of mais) expect(comparaGrafia(r, [certa], undefined, o).casa, r).toBe('nao');
     // palavra de até 4 letras: o fim continua valendo como sempre ("seje" e o som dele, "seji")
     for (const r of ['seje', 'seji', 'sejs', 'sej']) expect(comparaGrafia(r, ['Seja'], undefined, o).casa, r).toBe('nao');
   });
   it('Português: a outra forma que a pergunta mostra não passa por erro de digitação, nem o que fica entre as duas', () => {
     const p = { materia: 'por', pergunta: 'Que forma do verbo haver corrige “Haviam muitos candidatos na sala”?' };
-    for (const r of ['haviam', 'havim', 'haviaa']) expect(comparaGrafia(r, ['Havia'], undefined, p).casa, r).toBe('nao');
+    for (const r of ['haviam', 'havim', 'haviaa', 'havima']) expect(comparaGrafia(r, ['Havia'], undefined, p).casa, r).toBe('nao');
     for (const r of ['havxa', 'havi', 'haviia']) expect(comparaGrafia(r, ['Havia'], undefined, p).casa, r).toBe('grafia');
     const q = { materia: 'por', pergunta: 'Mantido o artigo, como fica “proibido” em “É proibido a entrada de estranhos”?' };
     for (const r of ['proibido', 'proibid', 'proibidi', 'proibids']) expect(comparaGrafia(r, ['Proibida'], undefined, q).casa, r).toBe('nao');
@@ -764,6 +771,9 @@ describe('achado (25/12/2026): tropeço de digitação na última letra vale, co
     expect(corr(endo, 'endotermics').veredito).toBe('certo');
     expect(corr(endo, 'exotermics').veredito).toBe('errado');
     expect(corr(endo, 'exotermica').veredito).toBe('errado');
+    // o essencial que é outra palavra inteira ("tropical", de "Tropicalismo") continua barrando
+    const trop = cartao('his-x1', 'Tropicalismo', { essencial: ['tropical'], aceita: ['Tropicália'] });
+    expect(criaCorretor([trop], undefined, 'his')(trop, 'tropical').veredito).not.toBe('certo');
   });
   it('Química: a letra do fim que muda a substância continua errada (metanol, metanal, metano)', () => {
     const metanol = cartao('qui-x1', 'Metanol'), corr = criaCorretor([metanol, cartao('qui-x2', 'Metanal'), cartao('qui-x3', 'Metano')], undefined, 'qui');

@@ -365,7 +365,7 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     // de várias ideias), a forma aceita cobre só uma ideia essencial e continua com a correção de sempre
     const alvos = curto ? formasCurtas(c) : [c.verso];
     // 1) a resposta certa, igual ou com a grafia tolerada (acento, hífen, letra): certo, com o aviso
-    const g = comparaGrafia(resp, alvos, vocab, { foco: c.essencial && c.essencial.length ? c.essencial : [c.verso], pergunta: pt ? c.frente : undefined });
+    const g = comparaGrafia(resp, alvos, vocab, { foco: c.essencial && c.essencial.length ? c.essencial : [c.verso], pergunta: pt ? [c.frente, ...(c.quase || [])].join(' ') : undefined });
     if (g.casa !== 'nao') return certoGrafia(g.grafia);
     if (curto) {
       // 1b) fórmula química: comparada inteira ("CH₂ = CH₂", "ch3oh")
@@ -402,7 +402,7 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     }
     if (r.veredito === 'certo') {
       // cartão de várias ideias: se a resposta é uma forma aceita escrita com acento ou letra errada, vai o aviso
-      const g2 = comparaGrafia(resp, c.aceita || [], vocab, pt ? { pergunta: c.frente } : undefined);
+      const g2 = comparaGrafia(resp, c.aceita || [], vocab, pt ? { pergunta: [c.frente, ...(c.quase || [])].join(' ') } : undefined);
       if (g2.casa === 'grafia' && g2.grafia && g2.grafia.tipos.length) return { ...r, grafia: g2.grafia };
     }
     return r;

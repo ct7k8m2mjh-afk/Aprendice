@@ -63,8 +63,8 @@ export interface ResultadoGrafia { casa: 'exata' | 'grafia' | 'nao'; grafia?: Gr
 /** materia: o id da matéria ('bio', 'por', 'ing'...); sem ela, vale a do vocabulário. foco: o essencial do cartão (em
  *  Português, a palavra curta em que o acento é a gramática só precisa vir acentuada quando é o foco do cartão; em toda
  *  matéria, o radical que o cartão dá como essencial, "endotérmic", é a própria palavra certa e não barra nas travas).
- *  pergunta: o texto da pergunta do cartão (em Português, a outra forma da palavra certa que a pergunta mostra, como
- *  "Haviam" no cartão de "Havia", não passa por erro de digitação; formaDaPergunta) */
+ *  pergunta: o texto da pergunta do cartão e as respostas aparentadas dele (campo quase). Em Português, a outra forma da
+ *  palavra certa que aparece ali, como "Haviam" no cartão de "Havia", não passa por erro de digitação (formaDaPergunta) */
 export interface OpcoesGrafia { materia?: string; foco?: string[]; pergunta?: string }
 
 declare const MARCA_VOCAB: unique symbol;
@@ -394,12 +394,13 @@ export function noVocab(vocab: Vocab | undefined, x: string): boolean {
  *  palavra dele quanto da certa. Gênero e número da própria palavra certa não contam (fora de Português). */
 function travaVocab(vb: VocabDentro, a: string, r: string, R: Le[], custo: number, ctx: Ctx, som: boolean): boolean {
   // a mesma palavra: a certa, uma forma aceita do cartão, a flexão dela e o radical que o próprio cartão dá como
-  // essencial ("endotérmic", de "Endotérmica"). Na trava (b), de estar perto, também outra forma do mesmo verbete do
+  // essencial quando é a certa sem a última letra ("endotérmic", de "Endotérmica"; "tropical", essencial de
+  // "Tropicalismo", é outra palavra e continua barrando). Na trava (b), de estar perto, também outra forma do mesmo verbete do
   // dicionário: "isotopia" não barra "isotopoa", erro de digitação de "Isótopos". Na trava (a) não: quem digita a
   // outra forma inteira ("irônica" por "Ironia") escreveu outra palavra
   const fa = vb.familia.get(a);
   const mesma = (v: string) => v === a || ctx.aceitas.has(v) || (ctx.modo !== 'pt' && flexao(a, v))
-    || (!!ctx.foco && v.length >= 4 && v.length < a.length && a.startsWith(v) && ctx.foco.has(v));
+    || (!!ctx.foco && v.length >= 4 && v.length === a.length - 1 && a.startsWith(v) && ctx.foco.has(v));
   const parente = (v: string) => !!fa && !!vb.familia.get(v)?.some((n) => fa.includes(n));
   // a digitada é outra palavra: ela mesma, ou o singular dela quando esse singular é uma palavra de verdade. O resto que
   // sobra ao tirar o -s da digitada ("divergent", de "divergents") só bate com o resto de outra forma ("divergentes"
@@ -447,47 +448,63 @@ function mexeNoFim(a: Tok, c: Comp): boolean {
 const FIM_FLEXAO = new Set(['a', 'e', 'o', 'as', 'es', 'os', 'am', 'em']);
 const FIM_DE_VERBO = /(sse|ssem|ria|riam|ra|ram|rao|va|vam|ia|iam|ou|ei|eu|iu|am|em|mos|ndo|ar|er|ir|ido|ida|ado|ada|ste|stes|rei|rem|res)$/;
 const VOGAL = /[aeiou]/;
+/** quantas letras trocadas, faltando, sobrando ou trocadas de lugar com a vizinha separam x de y */
+function distancia(x: string, y: string): number {
+  let ant2: number[] = [], ant = Array.from({ length: y.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= x.length; i++) {
+    const lin = [i];
+    for (let j = 1; j <= y.length; j++) {
+      lin[j] = Math.min(ant[j] + 1, lin[j - 1] + 1, ant[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && x[i - 1] === y[j - 2] && x[i - 2] === y[j - 1]) lin[j] = Math.min(lin[j], ant2[j - 2] + 1);
+    }
+    ant2 = ant; ant = lin;
+  }
+  return ant[y.length];
+}
 /** Português, erro no fim da palavra: a digitada tem cara de flexão ou de outra palavra de verdade (outro gênero, número,
- *  pessoa, modo ou tempo: "haviam", "proibido", "seje", "margem", "aluga", "leitora", "leitos", "editoria", "concluiria")?
+ *  pessoa, modo ou tempo: "haviam", "proibido", "seje", "margem", "aluga", "leitora", "leitos", "assistiu", "concluiria")?
  *  Aí é erro de conteúdo, como sempre foi. O tropeço que não forma palavra do português ("metafors", "paradoxi",
  *  "sujeit", "eufemismoo") é erro de digitação e vale, com aviso (regra do dono de 16/12/2026: "com a palavra escrita
  *  errada conta como certa, e o site avisa"; antes de 25/12/2026, qualquer letra errada nas duas últimas travava).
- *  Compara só o que sobra de cada uma depois do começo igual (x na certa, y na digitada), sem depender do alinhamento:
- *  - x e y são terminações de flexão diferentes (a, e, o, as, es, os, am, em), ou a troca é entre e e i ("assiste" e
- *    "assisti");
- *  - a digitada só acrescenta s, m, r, es, as ou os, ou uma vogal depois de consoante ("leitor" e "leitora");
- *  - a digitada só perde a consoante final ("haviam" e "havia", "leitor" e "leito") ou duas letras;
- *  - a digitada acaba em vogal + s, m ou r (ou em -is, -ns) e a certa não acaba assim ("leitos", "causar", "margem");
- *  - as duas acabam em terminações de verbo diferentes ("concluiria" por "concluísse");
- *  - o erro começa antes das três últimas letras (dois erros na palavra comprida): fica como era, não vale. */
+ *  Só vale um tropeço (uma letra trocada, faltando, sobrando ou fora de lugar): dois erros no fim da palavra comprida
+ *  formam outra palavra da família ("restrita" por "Restritiva", "possesso" por "Possessivo", "personificado").
+ *  Depois compara o que sobra de cada uma depois do começo igual (x na certa, y na digitada):
+ *  - x e y são terminações de flexão diferentes (a, e, o, as, es, os, am, em); a troca é entre e e i ("assiste" e
+ *    "assisti"); a certa acaba em i e a digitada troca por a, e, o ("assisti" e "assisto"); plural em -is por -l;
+ *  - a digitada só acrescenta s, m ou r, ou a, e, o depois de consoante ("leitor" e "leitora"), ou põe -ão no lugar
+ *    de -o (aumentativo);
+ *  - a digitada só perde a consoante final ("haviam" e "havia", "leitor" e "leito"), o -o de -ão ("conversa" por
+ *    "conversão") ou o i/u do ditongo final ("chego" por "chegou", "chegue" por "cheguei");
+ *  - a digitada acaba em vogal + s, m ou r (ou em -is, -ns) e a certa não acaba assim ("leitos", "causar", "margem"),
+ *    ou acaba em m e a certa em -ns ("margenm");
+ *  - a digitada acaba numa terminação de verbo que a certa não tem ("assistiu", "deixei", "sujeitou", "assistia",
+ *    "concluiria" por "concluísse"). */
 export function flexaoNoFim(certa: string, dig: string): boolean {
   let k = 0;
   while (k < certa.length && k < dig.length && certa[k] === dig[k]) k++;
   const x = certa.slice(k), y = dig.slice(k);
   if (!x && !y) return false;
-  if (x.length > 3 || y.length > 3) return true;
+  if (distancia(certa, dig) > 1) return true;
   if (FIM_FLEXAO.has(x) && FIM_FLEXAO.has(y)) return true;
-  if ((x === 'e' && y === 'i') || (x === 'i' && y === 'e') || (x === 'es' && y === 'is') || (x === 'is' && y === 'es')) return true;
-  if (!x) return ['s', 'm', 'r', 'es', 'as', 'os'].includes(y) || (y.length === 1 && 'aeo'.includes(y) && !VOGAL.test(certa.slice(-1)));
-  if (!y) return x.length >= 2 || !VOGAL.test(x);
+  if ((x === 'e' && y === 'i') || (x === 'i' && 'aeo'.includes(y) && y.length === 1) || (x === 'es' && y === 'is') || (x === 'is' && y === 'es')) return true;
+  if ((x === 'is' && y === 'l') || (x === 'l' && y === 'is') || (x === 'o' && y === 'ao')) return true;
+  if (!x) return 'smr'.includes(y) || ('aeo'.includes(y) && !VOGAL.test(certa.slice(-1))) || verboNoFim(certa, dig);
+  if (!y) return !VOGAL.test(x) || (x === 'o' && certa.endsWith('ao')) || ('iu'.includes(x) && VOGAL.test(certa.slice(-2, -1)));
   if ((/[aeo][smr]$/.test(dig) || /(is|ns)$/.test(dig)) && dig.slice(-2) !== certa.slice(-2)) return true;
+  if (dig.endsWith('m') && certa.endsWith('ns')) return true;
+  return verboNoFim(certa, dig);
+}
+/** a digitada acaba numa terminação de verbo que a certa não tem */
+function verboNoFim(certa: string, dig: string): boolean {
   const vc = certa.match(FIM_DE_VERBO), vd = dig.match(FIM_DE_VERBO);
-  return certa.length >= 5 && !!vc && !!vd && vc[0] !== vd[0];
+  return dig.length >= 5 && !!vd && (!vc || vc[0] !== vd[0]);
 }
 
-/** quantas letras trocadas, faltando ou sobrando separam x de y (Levenshtein simples) */
-function distancia(x: string, y: string): number {
-  let ant = Array.from({ length: y.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= x.length; i++) {
-    const lin = [i];
-    for (let j = 1; j <= y.length; j++) lin[j] = Math.min(ant[j] + 1, lin[j - 1] + 1, ant[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
-    ant = lin;
-  }
-  return ant[y.length];
-}
-/** Português, erro no fim da palavra: a pergunta do cartão mostra outra forma da palavra certa ("Haviam" no cartão de
- *  "Havia", "proibido" no de "Proibida", "Aluga-se" no de "Alugam-se") e a digitada está tão perto dessa forma quanto da
- *  certa ("havim", "proibid", "alugax-se")? Não dá para saber qual das duas o aluno quis: fica como era, não vale. */
+/** Português, erro no fim da palavra: a pergunta do cartão (ou o campo quase) mostra outra forma da palavra certa
+ *  ("Haviam" no cartão de "Havia", "proibido" no de "Proibida", "Aluga-se" no de "Alugam-se") e a digitada está tão
+ *  perto dessa forma quanto da certa ("havim", "havima", "proibid", "alugax-se")? Não dá para saber qual das duas o
+ *  aluno quis: fica como era, não vale. Cartão novo em que a flexão é o conteúdo: pôr a outra forma na pergunta ou no
+ *  quase. */
 function formaDaPergunta(certa: string, dig: string, ctx: Ctx): boolean {
   if (!ctx.pergunta) return false;
   const d = distancia(dig, certa);
