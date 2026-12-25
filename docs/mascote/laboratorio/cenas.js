@@ -13,6 +13,24 @@ import { Mascote, Cancelado, curva } from './mascote.js';
 import { cenasDeEstudo } from './cenas-estudo.js';
 
 const LIMA = '#A6BD22';
+/*
+ * O tamanho dele em cada lugar do site: a largura do quadro, em px da tela de 1440 px (o corpo que se vê ocupa 82%
+ * dessa largura e, na altura, 47% dela). Decisão do dono (25/12/2026): ele estava grande; ficou com cerca de 60% do
+ * que tinha, sempre menor que o título e que a arte da tela. Todas as cenas leem daqui: mudar o tamanho é mudar
+ * este quadro. As bancadas (cenas 8, 9 e 10) não entram: lá ele aparece de perto, sem tela do site por trás.
+ */
+const NO_SITE = {
+  leve: 190,                    // tela leve: no cartão da prova, no Início, e na capa da matéria
+  entrada: 160,                 // em cima do cartão de entrar
+  correcao: 140,                // corpo inteiro no pé do painel da correção
+  cartoes: 130,                 // andando sobre os cartões da Revisão
+  menu: 120,                    // dormindo no pé do menu
+  escondido: [130, 110, 120],   // os três esconderijos do esconde-esconde
+  vazia: 250,                   // página vazia, de erro ou de busca sem resultado: ali ele é a ilustração da tela
+  festa: 340,                   // boas-vindas e fim de bloco (direção, ainda sem cena)
+  busto: 64,                    // a cabeça numa janela: pé do menu e ao lado da correção
+  olho: 24,                     // só o olho, no cabeçalho
+};
 /* Paleta oficial das matérias: cor principal (tema claro), cor no tema escuro e os fundos suaves do cabeçalho. */
 const MATERIAS = [
   { id: 'mat', nome: 'Matemática', cor: '#1F3FA6', escuro: '#6B93F6', suave: '#EEF4FF', suaveEscuro: '#1D2C51' },
@@ -35,6 +53,21 @@ const faz = async (nome, vez, forca) => {
   if (m.discreto) return;
   await m.gesto(nome, { vez, forca }).catch(e => { if (!(e instanceof Cancelado)) console.error(e); });
   m.confere(vez);
+};
+/* O clique nele no meio de outro movimento não troca o roteiro, mas rende uma resposta: o olho vem para o aluno e,
+   com a pálpebra livre, ele pisca. `volta` devolve o olhar ao ponto do conteúdo em que estava, 600 ms depois. */
+const respondeNoMeio = volta => {
+  if (m.discreto) return;
+  const vez = m.vez;
+  m.olhaFrente();
+  if (m.pisca < 0.01) m.piscada(vez).catch(() => {});
+  if (volta) m.espera(600, vez).then(() => { if (m.modoOlhar === 'frente') m.olhaPara(volta[0], volta[1]); }).catch(() => {});
+};
+/* Olha o aluno e larga: nunca mais de 4 s seguidos. Só larga se ninguém levou o olho a outro lugar e se `pode()` deixar. */
+const olhaOAlunoELarga = (ms = 3000, pode = () => true) => {
+  const vez = m.vez;
+  m.olhaFrente();
+  m.espera(ms, vez).then(() => { if (m.modoOlhar === 'frente' && pode()) m.olhaEspera(true); }).catch(() => {});
 };
 /* Solta um gesto sem esperar por ele. */
 const solta = (nome, vez, forca) => { if (!m.discreto) m.gesto(nome, { vez, forca }).catch(() => {}); };
@@ -87,7 +120,9 @@ const lab = {
   ponteiro: null,
   aoMedir: null,       // a cena que desenha na medida exata da tela pede para ser avisada quando a largura muda
 };
-const m = new Mascote(palco, { midia: 'midia/', largura: 320 });
+const m = new Mascote(palco, { midia: 'midia/', largura: NO_SITE.leve });
+/* Se o balão sair da tela com o foco do teclado nele, o foco vai para o primeiro botão ligado da cena. */
+m.aoFecharBalaoComFoco = () => { const el = areaBotoes.querySelector('button:not([aria-disabled="true"])'); if (el) el.focus({ preventScroll: true }); };
 const ouvintes = { move: [], clique: [] };
 const relogios = new Map();
 
@@ -169,7 +204,6 @@ function mede() {
   if (!largura) return;
   const antes = lab.escala;
   lab.escala = largura / 1440;
-  caixa.style.height = Math.round(900 * lab.escala) + 'px';
   vitrine.style.setProperty('--altura-palco', Math.round(900 * lab.escala) + 'px');   // a lista de botões ao lado acompanha a altura do palco
   vitrine.style.setProperty('--escala', lab.escala);                                  // as letras miúdas do palco não encolhem abaixo do legível
   palco.style.transform = `scale(${lab.escala})`;
@@ -215,13 +249,13 @@ function devolveFoco(novas) {
   if (focoPerdido === null) return;
   if (!focoSolto()) { focoPerdido = null; return; }         // o aluno já levou o foco para outro lugar
   for (const el of novas) {
-    if (!el.disabled && rotuloDe(el) === focoPerdido) { focoPerdido = null; el.focus({ preventScroll: true }); return; }
+    if (el.getAttribute('aria-disabled') !== 'true' && rotuloDe(el) === focoPerdido) { focoPerdido = null; el.focus({ preventScroll: true }); return; }
   }
 }
 function focoNoPrimeiroBotao() {
   if (focoPerdido === null) return;
   focoPerdido = null;
-  const primeiro = areaBotoes.querySelector('button:not(:disabled)');
+  const primeiro = areaBotoes.querySelector('button:not([aria-disabled="true"])');
   if (primeiro && focoSolto()) primeiro.focus({ preventScroll: true });
 }
 /* O motivo de um botão desligado, escrito para o leitor de tela: fora da vista, sem ocupar lugar na fila de botões. */
@@ -249,7 +283,7 @@ function botao(b) {
   }
   if (b.chave) el.dataset.chave = b.chave;
   if (b.apertado !== undefined) el.setAttribute('aria-pressed', String(!!b.apertado));
-  el.addEventListener('click', () => b.acao(el));
+  el.addEventListener('click', () => { if (el.getAttribute('aria-disabled') !== 'true') b.acao(el); });   // desligado, fica no caminho do teclado mas não age
   return el;
 }
 
@@ -306,7 +340,7 @@ function contexto(ficha) {
     /** Leva o foco do teclado a um botão da cena, quando a peça em que ele estava saiu da tela. */
     foca(chave) {
       const el = areaBotoes.querySelector(`button[data-chave="${chave}"]`);
-      if (el && !el.disabled) { focoPerdido = null; el.focus({ preventScroll: true }); }
+      if (el && el.getAttribute('aria-disabled') !== 'true') { focoPerdido = null; el.focus({ preventScroll: true }); }
     },
     /** Os botões da cena. Cada item é um botão ou { grupo: 'nome', itens: [...] }. */
     botoes(lista) {
@@ -328,6 +362,7 @@ function contexto(ficha) {
         for (const b of item.itens) g.appendChild(botao(b));
         areaBotoes.appendChild(g);
       }
+      areaBotoes.style.minHeight = '';
       devolveFoco(areaBotoes.querySelectorAll('button'));
     },
     /** Marca qual botão de um grupo está escolhido. */
@@ -356,11 +391,13 @@ function contexto(ficha) {
     },
     /** O aviso da cena. O lugar dele fica sempre reservado na página, para o palco não pular quando o texto entra ou sai. */
     aviso(texto) { poeAviso(texto); },
+    /** Um aviso que sai sozinho: some depois de `ms`, se nenhum outro tomou o lugar dele. */
+    avisoBreve(texto, ms = 3000) { poeAviso(texto); c.relogio('aviso-breve', ms, () => { if (aviso.textContent === texto) poeAviso(''); }); },
     /** Liga ou desliga um botão da cena. Desligado, o motivo fica no título e num texto ligado ao botão, que o leitor de tela lê. */
     habilita(chave, sim, motivo = '') {
       for (const el of areaBotoes.querySelectorAll(`button[data-chave="${chave}"]`)) {
         const nome = el.getAttribute('aria-label') || '';       // a pastilha de cor guarda o nome no título: ele não se perde
-        el.disabled = !sim;
+        // desliga só por aria-disabled: com `disabled`, o botão que tem o foco do teclado o perderia
         if (sim) el.removeAttribute('aria-disabled'); else el.setAttribute('aria-disabled', 'true');
         el.title = sim ? nome : (nome ? nome + '. ' + motivo : motivo);
         let nota = el.nextElementSibling;
@@ -401,11 +438,15 @@ const CENAS = [
       const pintado = m.comoFundo(fundo, { tons: { faixa: mistura(fundo, '#FFFFFF', 0.1), luz: LIMA }, contraste: 0.36 });
       const sumido = { camuflado: true, sombra: 0 };
       let fase = 'sumido';                    // 'sumido' | 'mudando' | 'vista'
-      m.tamanho(320); m.vira(1); m.poe(1000, 444);
+      m.tamanho(NO_SITE.leve); m.vira(1); m.poe(1060, 444);     // no canto do cartão, com o focinho rente ao picote
       const pertoDoOlho = (x, y, raio) => { const [ex, ey] = m.ondeOlho(); return Math.hypot(x - ex, y - ey) < raio; };
+      /* Com ele no tamanho do site, o olho sozinho tem 13 px: o relevo da torre do olho sobe, para o olhar continuar
+         se lendo em tela comum antes de o corpo aparecer. */
+      const RELEVO_DO_OLHO_SO = 1.9;
 
       /* Por conta própria (depressa = false) a aparição leva 2,8 s; com as olhadas de antes, 4,6 s ao todo. */
       const aparece = depressa => c.seq(async vez => {
+        c.aviso('');
         fase = 'mudando';
         m.defineVida(false);
         m.acorda();
@@ -426,11 +467,12 @@ const CENAS = [
         fase = 'vista';
       });
       const esconde = () => c.seq(async vez => {
+        c.aviso('');
         fase = 'mudando';
         m.defineVida(false); m.piscaSozinho = false;
         m.acorda(); m.olhaFrente();
         await m.visual(pintado, { onda: 'recolhe', ms: 620, vez });
-        m.relevoOlho = 1;
+        m.relevoOlho = RELEVO_DO_OLHO_SO;
         await m.visual(sumido, { onda: 'recolhe', ms: 520, vez });
         imovel();                             // camuflado, fica imóvel: só o olho se mexe, e só com o aluno por perto
         fase = 'sumido';
@@ -439,22 +481,23 @@ const CENAS = [
 
       c.botoes([
         { rotulo: 'Repetir do começo', acao: () => abre('olho') },
-        { rotulo: 'Aparecer', leve: true, acao: () => { if (fase === 'sumido') aparece(true); } },
-        { rotulo: 'Esconder', leve: true, acao: () => { if (fase === 'vista') esconde(); } },
+        { rotulo: 'Aparecer', leve: true, acao: () => { if (fase === 'sumido') aparece(true); else c.avisoBreve(fase === 'vista' ? 'Ele já está à vista.' : 'Espere ele terminar o movimento.'); } },
+        { rotulo: 'Esconder', leve: true, acao: () => { if (fase === 'vista') esconde(); else c.avisoBreve(fase === 'sumido' ? 'Ele já está escondido.' : 'Espere ele terminar o movimento.'); } },
       ]);
       c.aoMover((x, y) => {
         if (fase === 'sumido') {
-          if (pertoDoOlho(x, y, 95)) aparece(true);
+          if (pertoDoOlho(x, y, 70)) aparece(true);
           else if (pertoDoOlho(x, y, 300)) m.olhaCursor(3);   // só o olho, e só com o aluno por perto
         } else if (fase === 'vista' && m.contem(x, y, 120)) m.olhaCursor(4);
       });
       c.aoClicar((x, y) => {
         if (!m.contem(x, y, 14)) return;
         if (fase === 'vista') esconde(); else if (fase === 'sumido') aparece(true);
+        else respondeNoMeio();                // aparecendo ou sumindo: o roteiro segue, e ele responde com o olhar
       });
 
       await m.visual(sumido, { onda: 'direto', ms: 0 });
-      m.relevoOlho = 1; m.pisca = 1; m.descansa(); m.redesenha();
+      m.relevoOlho = RELEVO_DO_OLHO_SO; m.pisca = 1; m.descansa(); m.redesenha();
       c.seq(async vez => {
         await m.espera(350, vez);
         await m.abreOlho(200, vez);
@@ -488,7 +531,7 @@ const CENAS = [
       };
       let atual = materia('qui');
       let pintado = true;
-      m.tamanho(320); m.vira(-1); m.poe(900, 284);          // o tamanho e o lugar do estudo de tamanhos (cena 11)
+      m.tamanho(NO_SITE.leve); m.vira(-1); m.poe(840, 284);   // o tamanho e o lugar do estudo de tamanhos (cena 11): o meio da capa
 
       const entra = (mt, primeira) => c.seq(async vez => {
         c.aperta('Matéria', mt.id);
@@ -540,10 +583,12 @@ const CENAS = [
     tela: 'revisao',
     async roda(c) {
       await c.tela('revisao');
-      const LARGURA = 220, TOPO = 186, LINHA = 1128;
+      const LARGURA = NO_SITE.cartoes, TOPO = 186, LINHA = 1128;
+      const FUNDO = Math.round(LARGURA * 0.51), ESPIA = Math.round(LARGURA * 0.22);   // quanto ele desce para sumir atrás do cartão e para deixar só a cabeça de fora
       m.tamanho(LARGURA);
       const ciclo = m.dados.andar.quadros * m.dados.avanco_por_quadro_px * (LARGURA / 1120);   // um ciclo do andar, em px do palco
-      const lugar = { qui: 1048, bio: 1048 + 3 * ciclo };
+      const PASSOS = 5;                         // ciclos do andar de um cartão ao outro (cada ciclo, dois passos): para depois da fita, com as mãos na borda do cartão
+      const lugar = { qui: 1075, bio: 1075 + PASSOS * ciclo };
       const corDe = id => (c.escuro ? materia(id).escuro : materia(id).cor);
       /* Ele só aparece acima da borda de cima dos cartões; as duas fitas adesivas ficam na frente dele. */
       m.corte([[830, 40], [1440, 40], [1440, 185], [1282.5, 185], [1282.5, 171], [1198.5, 174], [1198.5, 185],
@@ -555,7 +600,7 @@ const CENAS = [
       const abaixa = async vez => {
         m.acorda(); m.olhaFrente();
         await m.encolhe(120, vez);
-        await sobeAte(TOPO + 112, 300, curva.entra, vez);
+        await sobeAte(TOPO + FUNDO, 300, curva.entra, vez);
       };
       const termina = async vez => {           // sobe de vez, pousa e sossega
         m.olhaFrente();
@@ -571,11 +616,11 @@ const CENAS = [
       const espia = () => c.seq(async vez => {
         fase = 'mudando'; c.aviso('');
         m.vira(1);
-        m.poe(lugar[onde], TOPO + 112);
+        m.poe(lugar[onde], TOPO + FUNDO);
         await m.visual({ cor: corDe(onde), sombra: 0 }, { onda: 'direto', ms: 0 });
         m.pisca = 0; m.acorda();
         await m.espera(400, vez);
-        await sobeAte(TOPO + 48, 360, curva.sai, vez);      // só a cabeça de fora
+        await sobeAte(TOPO + ESPIA, 360, curva.sai, vez);   // só a cabeça de fora
         fase = 'espiando';
         m.olhaLivre();
         await m.espera(1700, vez);
@@ -593,7 +638,7 @@ const CENAS = [
         m.vira(1); m.acorda(); m.olhaFrente();
         m.poe(lugar.qui, TOPO);
         m.visualNaLinha({ cor: corDe('bio'), sombra: 0 }, LINHA, { sentido: 1 });
-        await m.anda(3, { ritmo: 2.3, vez });
+        await m.anda(PASSOS, { ritmo: 3.4, vez });         // menor, dá passos mais curtos e mais ligeiros: cinco ciclos em 4,7 s
         onde = 'bio';
         m.poe(lugar.bio, TOPO);
         await m.piscada(vez);
@@ -610,10 +655,10 @@ const CENAS = [
         fase = 'mudando'; c.aviso('');
         await abaixa(vez);
         onde = 'qui';
-        m.poe(lugar.qui, TOPO + 112);
+        m.poe(lugar.qui, TOPO + FUNDO);
         await m.visual({ cor: corDe('qui'), sombra: 0 }, { onda: 'direto', ms: 0 });
         await m.espera(260, vez);
-        await sobeAte(TOPO + 48, 320, curva.sai, vez);
+        await sobeAte(TOPO + ESPIA, 320, curva.sai, vez);
         m.olhaLivre();
         await m.espera(700, vez);
         await termina(vez);
@@ -631,7 +676,7 @@ const CENAS = [
       c.botoes([
         { rotulo: 'Repetir do começo', acao: () => abre('cartoes') },
         { rotulo: 'Ir para o outro cartão', leve: true, acao: () => { if (fase === 'em cima') pede(onde === 'qui' ? 'bio' : 'qui'); else if (fase === 'espiando') sobe(); else if (fase === 'escondido') espia(); } },
-        { rotulo: 'Esconder atrás do cartão', leve: true, acao: () => { if (fase === 'em cima') desce(); } },
+        { rotulo: 'Esconder atrás do cartão', leve: true, acao: () => { if (fase === 'em cima') desce(); else c.avisoBreve(fase === 'mudando' ? 'Espere ele terminar o movimento.' : 'Ele já está atrás do cartão.'); } },
       ]);
       c.aoMover(() => { if (fase === 'espiando') m.olhaCursor(2); });
       c.aoClicar((x, y) => {
@@ -658,11 +703,13 @@ const CENAS = [
     aqui: 'Clique na alternativa C (certa) ou na A (errada) da foto, ou use os botões. Depois da resposta, clique nele: depois do erro a língua marca o bloco da pegadinha; depois do acerto o bloco fica a mais de uma largura dele, e ele só mira enquanto o realce marca.',
     tela: 'questao',
     async roda(c) {
+      const LUGAR_NA_CORRECAO = 1075;          // a boca fica a 130 px do canto do bloco da pegadinha (depois do erro): dentro do alcance da língua, que é uma largura dele
       let resposta = null;                     // null | 'certa' | 'errada'
       let pronto = false;
-      /* Corpo inteiro de 236 px no vazio do pé do painel. É uma das duas saídas para a correção; a outra, o busto de
-         96 px com espaço para o balão, está nas cenas 11 e 13. */
-      m.tamanho(236); m.vira(-1); m.poe(1276, 796);
+      /* Corpo inteiro de 140 px no vazio do pé do painel, perto o bastante do bloco da pegadinha para a língua
+         alcançar depois do erro. É uma das duas saídas para a correção; a outra, o busto de 64 px com espaço para o
+         balão, está nas cenas 11 e 13. */
+      m.tamanho(NO_SITE.correcao); m.vira(-1); m.poe(LUGAR_NA_CORRECAO, 796);
       const semLingua = 'Só depois de responder: a língua marca a pegadinha na correção.';
       const some = async () => {
         c.habilita('lingua', false, semLingua);
@@ -677,10 +724,11 @@ const CENAS = [
         c.zona({ x: 293, y: 440, w: 623, h: 50, rotulo: 'Marcar a alternativa A, que está errada', acao: () => responde(false) });
         c.zona({ x: 293, y: 560, w: 623, h: 50, rotulo: 'Marcar a alternativa C, que está certa', acao: () => responde(true) });
       };
-      const questao = () => c.seq(async () => {
+      const questao = () => c.seq(async vez => {
         resposta = null; pronto = false;
         await some();
         await c.tela('questao');
+        m.confere(vez);                       // outro roteiro começou enquanto a foto carregava: as áreas não voltam
         zonasDaQuestao();
       });
       const responde = certa => c.seq(async vez => {
@@ -689,7 +737,7 @@ const CENAS = [
         await some();
         await c.tela(resposta);
         m.confere(vez);
-        const fundo = c.cor(1272, 740, c.escuro ? '#141B18' : '#FAFDF7');
+        const fundo = c.cor(LUGAR_NA_CORRECAO - 4, 750, c.escuro ? '#141B18' : '#FAFDF7');
         await m.visual(m.comoFundo(fundo, { contraste: 0.3 }), { onda: 'direto', ms: 0 });
         m.opacidade = 1; m.pisca = 0; m.acorda(); m.redesenha();
         if (certa) {                          // 1,8 s ao todo, contando a troca da foto
@@ -757,12 +805,17 @@ const CENAS = [
         { rotulo: 'Língua na pegadinha', leve: true, chave: 'lingua', acao: pegadinha },
         { rotulo: 'Voltar à questão', leve: true, acao: questao },
       ]);
-      c.aoClicar((x, y) => { if (m.contem(x, y, 10)) pegadinha(); });
+      c.aoClicar((x, y) => {
+        if (!m.contem(x, y, 10)) return;
+        // no meio da reação ou da pegadinha: responde com o olhar e volta ao conteúdo, sem trocar o roteiro
+        if (resposta && !pronto) respondeNoMeio(m.modoOlhar === 'ponto' && m.pontoOlhar ? m.pontoOlhar : null);
+        else pegadinha();
+      });
       carregaFoto(arquivoDaTela('certa')).catch(() => {});
       carregaFoto(arquivoDaTela('errada')).catch(() => {});
       await some();
       await c.tela('questao');
-      zonasDaQuestao();
+      if (resposta === null) zonasDaQuestao();   // respondeu antes de a foto chegar: a correção já está na tela
     },
   },
 
@@ -794,7 +847,7 @@ const CENAS = [
       const escreveSenha = () => { senha.texto.textContent = aVista ? SENHA.slice(0, digitos) : '\u2022'.repeat(digitos); };
       const foco = quem => { for (const f of [email, senha]) f.el.classList.toggle('parado', f !== quem); if (quem) quem.el.style.visibility = 'visible'; };
       const fimDoTexto = f => f.x + 3 + f.texto.offsetWidth;
-      m.tamanho(270); m.vira(1); m.poe(1010, 164);
+      m.tamanho(NO_SITE.entrada); m.vira(1); m.poe(1010, 164);
 
       const digitaEmail = () => c.seq(async vez => {
         foco(email);
@@ -910,9 +963,9 @@ const CENAS = [
       await c.tela('inicio');
       let fase = 'acordado';                  // 'acordado' | 'mudando' | 'dormindo'
       let ultimoToque = performance.now();
-      /* Corpo inteiro de 196 px no pé do menu, para o sono se ler de longe. O dia a dia desse canto é o busto de
-         96 px do poleiro (cenas 11 e 12). */
-      m.tamanho(196); m.vira(1); m.poe(122, 828);
+      /* Corpo inteiro de 120 px no pé do menu, para o sono se ler de longe. O dia a dia desse canto é o busto de
+         64 px do poleiro (cenas 11 e 12). */
+      m.tamanho(NO_SITE.menu); m.vira(1); m.poe(100, 828);
       const muda = nova => {
         fase = nova;
         if (m.discreto) c.aviso('');           // o aviso do clique sem resposta vale só para a fase em que foi dado
@@ -969,9 +1022,10 @@ const CENAS = [
         else if (fase === 'acordado') {        // acordado: o olho vem para o aluno e ele atende
           ultimoToque = performance.now();
           if (m.discreto) { c.aviso(SEM_CLIQUE_NO_DISCRETO); return; }
-          m.olhaFrente();
+          olhaOAlunoELarga(3000, () => fase === 'acordado');
           solta('atender', m.vez);
-        }
+        } else if (m.discreto) c.aviso(SEM_CLIQUE_NO_DISCRETO);
+        else respondeNoMeio();                // chegando ou se espreguiçando: responde com o olhar
       });
 
       await m.visual({}, { onda: 'direto', ms: 0 });
@@ -997,9 +1051,9 @@ const CENAS = [
     async roda(c) {
       await c.tela('flash');
       const LUGARES = [
-        { x: 1255, y: 556, largura: 215, lado: -1, amostra: [1255, 500], reserva: ['#F1F7EE', '#17211B'] },
-        { x: 1312, y: 776, largura: 180, lado: -1, amostra: [1310, 700], reserva: ['#FAFDF7', '#141B18'] },
-        { x: 122, y: 828, largura: 196, lado: 1, amostra: [120, 740], reserva: ['#FAFDF7', '#131816'] },
+        { x: 1255, y: 556, largura: NO_SITE.escondido[0], lado: -1, amostra: [1255, 520], reserva: ['#F1F7EE', '#17211B'] },
+        { x: 1312, y: 776, largura: NO_SITE.escondido[1], lado: -1, amostra: [1310, 745], reserva: ['#FAFDF7', '#141B18'] },
+        { x: 100, y: 828, largura: NO_SITE.escondido[2], lado: 1, amostra: [100, 790], reserva: ['#FAFDF7', '#131816'] },
       ];
       let qual = 0, achados = 0;
       let fase = 'escondido';                 // 'escondido' | 'de olho' | 'mudando'
@@ -1065,7 +1119,11 @@ const CENAS = [
         { rotulo: 'Revelar', leve: true, acao: () => { if (fase !== 'mudando') achou(); } },
       ]);
       c.aoMover((x, y) => { if (fase === 'escondido' && pertoDele(x, y)) abreOlho(); });
-      c.aoClicar((x, y) => { if (fase !== 'mudando' && m.contem(x, y, 12)) achou(); });
+      c.aoClicar((x, y) => {
+        if (!m.contem(x, y, 12)) return;
+        if (fase !== 'mudando') achou();
+        else if (m.opacidade > 0.5) respondeNoMeio();     // já achado, no meio do susto: responde com o olhar
+      });
       await poeNoLugar();
     },
   },
@@ -1074,7 +1132,7 @@ const CENAS = [
     id: 'bancada',
     nome: 'Bancada',
     titulo: 'Bancada livre',
-    oque: 'Ele grande, sem tela por trás, para ver de perto as cores, a camuflagem, o olhar e os gestos.',
+    oque: 'Ele de perto, sem tela por trás, para ver as cores, a camuflagem, o olhar e os gestos. Não é o tamanho do site: lá ele tem de 110 a 190 px (cena 11).',
     quando: 'Só no laboratório.',
     regra: 'Rápido quando responde ao aluno, lento quando parte do site.',
     aqui: 'Clique na frente dele para o bote da língua. Aqui ele respira e pisca o tempo todo, para dar para ver de perto; no site, ao lado de uma questão, ele vira imagem parada.',
@@ -1108,7 +1166,7 @@ const CENAS = [
       };
       /* Dormindo (e enquanto pega no sono ou acorda), cor, pele, camuflagem, piscada, pulo, clarão e andar ficam
          desligados: mexeriam nele de olho fechado. */
-      const SEM_GESTO_NO_DISCRETO = 'No modo discreto não há piscada, pulo nem clarão.';
+      const SEM_GESTO_NO_DISCRETO = 'No modo Discreto não há piscada, pulo nem clarão.';
       const SO_ACORDADO = ['piscar', 'pular', 'clarao', 'andar', 'verde', ...MATERIAS.map(mt => mt.id), 'normal', 'contente', 'alerta', 'palido', 'vista', 'pintada', 'destaque', 'sumida', 'olho'];
       const travaNoSono = trava => {
         for (const chave of SO_ACORDADO) {
@@ -1172,7 +1230,7 @@ const CENAS = [
         if (dormindo) { if (m.contem(x, y, 0)) sono(); return; }   // dormindo, o clique nele o acorda (nos dois modos)
         if (m.contem(x, y, 0)) {               // clique nele: livre, ele atende; ocupado (andando, língua de fora), pelo menos olha e pisca
           if (m.discreto) return;              // sem balão não há resposta no modo Discreto: o aviso da cena diz
-          m.olhaFrente();
+          olhaOAlunoELarga(3000, () => !dormindo);
           if (!ocupado) solta('atender', m.vez);
           else if (m.pisca < 0.01) m.piscada(m.vez).catch(() => {});   // pegando no sono a pálpebra já tem dono
           return;
@@ -1191,14 +1249,14 @@ const CENAS = [
       m.pisca = 0; m.piscaSozinho = true; m.acorda(); m.olharDeEspera = null; m.olhaCursor(5);
       if (m.discreto) {
         for (const chave of ['piscar', 'pular', 'clarao']) c.habilita(chave, false, SEM_GESTO_NO_DISCRETO);
-        c.aviso('Modo discreto: ficam a troca de cor, a camuflagem e o sono. Sem piscada, pulo, clarão nem língua; o clique nele só o acorda.');
+        c.aviso('Modo Discreto: ficam a troca de cor, a camuflagem e o sono. Sem piscada, pulo, clarão nem língua; o clique nele só o acorda.');
       }
     },
   },
 ];
 
 /* As cenas de estudo (gestos, rosto, tamanhos, ícones e abas, conversa) vêm de outro arquivo e usam as mesmas ferramentas. */
-CENAS.push(...cenasDeEstudo({ m, lab, palco, MATERIAS, materia, mistura, desliza, carregaFoto, arquivoDaTela, CONTENTE, paradoVivo, imovel, comeca }));
+CENAS.push(...cenasDeEstudo({ m, lab, palco, MATERIAS, materia, mistura, desliza, carregaFoto, arquivoDaTela, CONTENTE, paradoVivo, imovel, comeca, NO_SITE }));
 
 /* As ideias de aparição: as doze da pesquisa e as que nasceram na montagem. `cena` leva à cena que mostra a ideia. */
 const IDEIAS = [
@@ -1225,7 +1283,7 @@ const IDEIAS = [
   { nome: 'Comemoração em degraus', texto: 'Acerto comum: um aceno de meio segundo. Sequência de acertos: um segundo, com as listras acesas. Fim de bloco: a festa de 3 segundos, com pulos e dança.', estado: 'montada', cena: 'conversa', nova: true },
   { nome: 'Lê junto a explicação do erro', texto: 'Depois do erro ele mira o título "Por que eu errei" e o olho percorre a primeira linha, em paradas e saltos, como quem lê.', estado: 'montada', cena: 'conversa', nova: true },
   { nome: 'Conversa em balão curto', texto: 'Uma fala por conta própria em cada fronteira da tarefa; as outras, só quando o aluno clica nele. Fala da questão e do próximo passo.', estado: 'montada', cena: 'conversa', nova: true },
-  { nome: 'Um tamanho para cada lugar', texto: 'Só o olho no cabeçalho; com menos de 240 px de largura entra o busto (pé do menu, ao lado da correção); corpo inteiro na capa da matéria e na página vazia. Corpo inteiro abaixo de 240 px só onde o corpo é o assunto, e não o rosto: correção (236 px, cena 4, a segunda saída em estudo), dormindo no canto do menu (196 px, cena 6), andando sobre os cartões (220 px, cena 3) e escondido no esconde-esconde (180 a 215 px, cena 7).', estado: 'montada', cena: 'tamanhos', nova: true },
+  { nome: 'Um tamanho para cada lugar', texto: 'Ele é sempre menor que o título e que a arte da tela. Corpo inteiro de 190 px em tela leve (Início e capa da matéria) e de 160 px na entrada; ao lado de conteúdo, menor: 140 px na correção (cena 4), 130 px andando sobre os cartões (cena 3), 120 px dormindo no canto do menu (cena 6) e de 110 a 130 px escondido (cena 7). Onde o rosto precisa ser lido em pouco espaço entra o busto de 64 px (pé do menu, ao lado da correção); no cabeçalho, só o olho, 24 px. Maior, só quando ele é a ilustração da tela: 250 px na página vazia.', estado: 'montada', cena: 'tamanhos', nova: true },
   { nome: 'Parado vivo em dois ritmos', texto: 'Em tela leve, depois de aparecer: respira, pisca e dá uma olhada. Nos primeiros 30 segundos, um trejeito curto a cada 5 a 10 s; depois, um maior a cada 15 a 30 s. Brincar com ele reacende os curtos.', estado: 'montada', cena: 'gestos', nova: true },
   { nome: 'Mostra sozinho o tema recomendado', texto: 'Ao abrir a matéria, uma vez: olha o aluno, mira o tema, a língua para na borda do anel e um balão diz por onde começar.', estado: 'montada', cena: 'icones', nova: true },
 ];
@@ -1257,6 +1315,7 @@ function limpa() {
   m.vira(1); m.olhaFrente(); m.acorda();
 }
 
+const UMA_LINHA_DE_BOTOES = 40.5;        // a altura de uma linha de botões, para quem vem da cena em que eles ficam ao lado
 async function abre(id) {
   const cena = CENAS.find(x => x.id === id) || CENAS[0];
   lab.cena = cena;
@@ -1270,12 +1329,16 @@ async function abre(id) {
     try { history.replaceState(null, '', '#' + cena.id); }      // o endereço acompanha a cena, sem encher o histórico
     catch (e) { /* página embutida que não deixa mexer no endereço: a cena abre do mesmo jeito */ }
   }
+  const alturaDosBotoes = !areaBotoes.children.length ? 0 : vitrine.classList.contains('botoes-ao-lado') ? UMA_LINHA_DE_BOTOES : areaBotoes.offsetHeight;
   vitrine.classList.toggle('botoes-ao-lado', !!cena.botoesAoLado && lab.movimento !== 'desligado');
   limpa();
+  // enquanto a cena nova carrega a foto, a fila vazia guarda a altura da anterior: o palco não sobe e desce
+  areaBotoes.style.minHeight = alturaDosBotoes && !vitrine.classList.contains('botoes-ao-lado') ? alturaDosBotoes + 'px' : '';
   const ficha = lab.ficha;
   palco.dataset.movimento = lab.movimento;
   if (lab.movimento === 'desligado' || !m.pronto) {
     focoPerdido = null;                      // sem mascote a cena não tem botões: não há a quem devolver o foco
+    areaBotoes.style.minHeight = '';
     await poeTela(cena.tela).catch(() => {});
     if (lab.movimento === 'desligado') {
       poeAviso('Mascote desligado: é assim que a tela fica para quem escolhe essa posição.');
@@ -1320,7 +1383,12 @@ function montaPagina() {
     estado.textContent = cena ? (ideia.nota || 'Montada') + ': cena ' + (CENAS.indexOf(cena) + 1) : ideia.nota;
     if (cena) {
       estado.type = 'button';
-      estado.addEventListener('click', () => { abre(cena.id); filaCenas.scrollIntoView({ behavior: lab.movimento === 'completo' ? 'smooth' : 'auto', block: 'start' }); });
+      estado.addEventListener('click', () => {
+        abre(cena.id);
+        filaCenas.scrollIntoView({ behavior: lab.movimento === 'completo' ? 'smooth' : 'auto', block: 'start' });
+        const atual = filaCenas.querySelector('[aria-current="true"]');     // o foco do teclado sobe junto com a página
+        if (atual) atual.focus({ preventScroll: true });
+      });
     }
     li.append(num, nome, texto, estado);
     lista.appendChild(li);

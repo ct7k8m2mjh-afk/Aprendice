@@ -492,9 +492,15 @@ export const CONTROLES = {
 };
 /*
  * Enquadramentos: o corpo inteiro só mostra o rosto de 160 px de largura para cima (em tela comum; em tela de alta
- * definição, de 96 px), porque a cabeça é um quarto do bicho. Abaixo disso entra o busto (a cabeça numa janela) e,
- * menor ainda, só o olho. As medidas são em px do quadro do vídeo: o centro e o lado da janela.
+ * definição, de 96 px), porque a cabeça é um quarto do bicho. No site ele tem de 110 a 190 px de corpo inteiro; onde
+ * o rosto precisa ser lido em pouco espaço entra o busto (a cabeça numa janela, 64 px) e, menor ainda, só o olho. As medidas são em px do quadro do vídeo: o centro e o lado da janela.
  */
+/* O pulo foi afinado com ele a 320 px de largura (1 a 2 px na tela). No tamanho do site ele é menor: abaixo de 320 px
+   o pulo sobe na tela o mesmo que subiria a 320, para não sumir. */
+const PISO_DO_PULO = 320 / 1120;
+/* As peças do rosto: por cima de um rosto que já abre a boca (o alegre), o gesto pede menos delas com `forcaDoRosto`,
+   para a soma ficar abaixo do limite de cada controle; o braço, a cauda e o corpo continuam com a força inteira. */
+const ROSTO_DO_GESTO = new Set(['cabeca', 'avanca', 'sobe', 'boca', 'sorriso', 'sobrancelha', 'palpCima', 'palpBaixo']);
 export const ENQUADRAMENTOS = {
   busto: { cx: 878, cy: 200, lado: 384, segue: false, rotulo: 'busto (a cabeça)' },
   olho:  { cx: 858, cy: 215, lado: 116, segue: true, rotulo: 'só o olho' },
@@ -966,7 +972,7 @@ export class Mascote {
   /** Um ponto do quadro (px do vídeo) em px do palco. */
   noPalco(fx, fy) {
     const k = this.largura / L_QUADRO;
-    return [this.x + this.lado * (fx - ANCORA_X + this.molaLado.x * (this.pes - fy) / ALTURA_DO_BALANCO) * k, this.y + (fy - this.pes - this.molaSobe.x) * k];
+    return [this.x + this.lado * (fx - ANCORA_X + this.molaLado.x * (this.pes - fy) / ALTURA_DO_BALANCO) * k, this.y + (fy - this.pes) * k - this.molaSobe.x * Math.max(k, PISO_DO_PULO)];
   }
   _laco() { return this.passagem > 0.5 ? 'andar' : 'parado'; }
   _doQuadro(campo) {
@@ -1116,7 +1122,7 @@ export class Mascote {
   /** Volta ao olhar de espera que a cena escolheu em olharDeEspera ('cursor', 'livre' ou 'frente'); sem escolha, a espera viva. */
   olhaDeEspera() {
     const q = this.olharDeEspera;
-    if (q === 'cursor') this.olhaCursor(8); else if (q === 'livre') this.olhaLivre(); else if (q === 'frente') this.olhaFrente(); else this.olhaEspera();
+    if (q === 'cursor') this.olhaCursor(2 + 6 * Math.random()); else if (q === 'livre') this.olhaLivre(); else if (q === 'frente') this.olhaFrente(); else this.olhaEspera();
   }
   /** Até que distância do olho (px do palco) ele segue o ponteiro: perto dele, não a tela inteira. */
   raioDoOlhar() { return this.areaDoOlhar || 1.5 * (this.recorte ? Math.max(160, 2 * this.recorte.tamanho) : this.largura); }
@@ -1158,7 +1164,7 @@ export class Mascote {
   async fechaOlho(ms = 130, vez) { this.confere(vez); this._olhoFechado = true; const meu = ++this._piscaVez; await this.anima(this._pisca, 1, this.discreto ? 0 : ms, curva.vai, v => { if (this._piscaVez === meu) this._pisca = v; }, vez); }
   async piscada(vez) {
     this.confere(vez);
-    if (this._pisca > 0.5 || this.discreto) return;
+    if (this._pisca > 0.5 || this.discreto || this._olhoFechado) return;   // de olho fechado de propósito (dormindo), não pisca
     const meu = ++this._piscaVez, dona = () => this._piscaVez === meu;
     try {
       await this.anima(0, 1, 80, curva.vai, v => { if (dona()) this._pisca = v; }, vez);      // fecha depressa
@@ -1179,7 +1185,7 @@ export class Mascote {
   _olhoPasso(agora) {
     const o = this.olho;
     let quer = null, pausa = [120, 200];
-    if (this.modoOlhar === 'cursor' && agora > this.cursorAte) { if (this.vivo || this.piscaSozinho) this.olhaEspera(); else this.modoOlhar = 'frente'; }
+    if (this.modoOlhar === 'cursor' && agora > this.cursorAte) { if (this.vivo || this.piscaSozinho) this.olhaEspera(true); else this.modoOlhar = 'frente'; }
     // no modo discreto o olho não segue o ponteiro nem passeia; um olhar mandado pela cena vale como pose, num salto só
     if (this.modoOlhar === 'frente' || (this.discreto && this.modoOlhar !== 'ponto' && this.modoOlhar !== 'angulo')) quer = [0, 0];
     else if (this.modoOlhar === 'ponto') quer = this._anguloPara(this.pontoOlhar[0], this.pontoOlhar[1]);
@@ -1254,7 +1260,7 @@ export class Mascote {
    * Toca um gesto da lista GESTOS (gestos.js). Um gesto novo toma o lugar do que estiver tocando.
    * `forca` aumenta ou diminui o tamanho do movimento. No modo discreto não há gesto.
    */
-  async gesto(nome, { vez, forca = 1, calado = false } = {}) {
+  async gesto(nome, { vez, forca = 1, forcaDoRosto = forca, calado = false } = {}) {
     const g = GESTOS[nome];
     if (!g) throw new Error('mascote: não conheço o gesto ' + nome);
     this.confere(vez);                       // um roteiro vencido não derruba o gesto do roteiro novo
@@ -1270,7 +1276,7 @@ export class Mascote {
     const neutro = { altura: 1, inclina: 0, lado: 0 };
     // todos os acontecimentos do gesto, em ordem de tempo
     const lista = [];
-    for (const [ctl, pontos] of Object.entries(g.faixas || {})) for (const [t, valor, rampa] of pontos) lista.push({ t, ctl, valor: valor * forca, rampa: rampa || 0 });
+    for (const [ctl, pontos] of Object.entries(g.faixas || {})) for (const [t, valor, rampa] of pontos) lista.push({ t, ctl, valor: valor * (ROSTO_DO_GESTO.has(ctl) ? forcaDoRosto : forca), rampa: rampa || 0 });
     for (const [parte, pontos] of Object.entries(g.corpo || {})) for (const [t, valor, rampa] of pontos) lista.push({ t, corpo: parte, valor, rampa: rampa || 0 });
     for (const [t, onde] of g.olho || []) lista.push({ t, olho: onde });
     for (const t of g.pisca || []) lista.push({ t, pisca: true });
@@ -1344,10 +1350,10 @@ export class Mascote {
     if (this.semGl || this.discreto || !this.temBoneco) { palavras.forEach((_, i) => mostra(i)); return; }
     const minha = this.falando = {};
     const minhaAinda = () => this.falando === minha;
-    // o relógio da fala é um só, contado do começo: uma espera que atrasa não empurra as seguintes
-    const t0 = performance.now();
-    let conta = 0;
-    const ate = (ms) => { conta += ms; return this.espera(Math.max(0, t0 + conta * this.camera - performance.now()) / this.camera, vez); };
+    // o relógio da fala é um só: guarda a hora de tela em que cada trecho acaba, e uma espera que atrasa não empurra
+    // as seguintes. Cada trecho entra na velocidade da câmera daquele instante: trocar a câmera no meio não mexe no que já passou
+    let alvo = performance.now();
+    const ate = (ms) => { alvo += ms * this.camera; return this.espera(Math.max(0, alvo - performance.now()) / this.camera, vez); };
     try {
       let comeco = true;
       for (let i = 0; i < palavras.length; i++) {
@@ -1412,22 +1418,30 @@ export class Mascote {
       else await this.fala(texto, { vez, pressa: () => inteiro, aCadaPalavra: i => { partes[i].dataset.dita = 'sim'; } });
       if (aoFimDaFala && this._balaoVez === minha) aoFimDaFala();
       // tempo para ler: 1 s mais 0,08 s por letra, no mínimo 3 s, contado só com o texto inteiro à vista;
-      // o relógio para enquanto o ponteiro está em cima do balão
+      // o relógio para enquanto o ponteiro está em cima do balão ou o foco do teclado está nele
       let resta = fica === undefined ? Math.max(3000, 1000 + 80 * String(texto).length) : fica;
       // fechado antes da hora (fechaBalao, ou outro balão por cima), a espera termina ali
-      while (resta > 0 && this._balaoVez === minha) { const passo = Math.min(100, resta); await this.espera(passo, vez); if (!b.caixa.matches(':hover')) resta -= passo; }
+      while (resta > 0 && this._balaoVez === minha) { const passo = Math.min(100, resta); await this.espera(passo, vez); if (!b.caixa.matches(':hover, :focus-visible')) resta -= passo; }
     } finally {
-      if (this._balaoVez === minha) { b.caixa.dataset.aberto = 'nao'; setTimeout(() => { if (this._balaoVez === minha) b.caixa.hidden = true; }, 240); }
+      if (this._balaoVez === minha) { this._largaFocoDoBalao(); b.caixa.dataset.aberto = 'nao'; setTimeout(() => { if (this._balaoVez === minha) b.caixa.hidden = true; }, 240); }
     }
   }
   /** Tira o balão da tela na hora. */
-  fechaBalao() { this._balaoVez = (this._balaoVez || 0) + 1; if (this._balao) { this._balao.caixa.dataset.aberto = 'nao'; this._balao.caixa.hidden = true; } this.cala(); }
+  fechaBalao() { this._balaoVez = (this._balaoVez || 0) + 1; if (this._balao) { this._largaFocoDoBalao(); this._balao.caixa.dataset.aberto = 'nao'; this._balao.caixa.hidden = true; } this.cala(); }
+  /** O balão vai sair com o foco do teclado nele: avisa a página (`aoFecharBalaoComFoco`), para o foco não ficar solto. */
+  _largaFocoDoBalao() {
+    if (!this._balao || !this._balao.caixa.contains(document.activeElement)) return;
+    const antes = this._focoAntesDoBalao;
+    if (antes && antes.isConnected && antes.getAttribute('aria-disabled') !== 'true') antes.focus({ preventScroll: true });
+    else if (this.aoFecharBalaoComFoco) this.aoFecharBalaoComFoco();
+  }
   _criaBalao() {
     const caixa = document.createElement('div');
     caixa.className = 'mascote-balao'; caixa.hidden = true;
     caixa.setAttribute('role', 'status'); caixa.setAttribute('aria-live', 'polite');
     // o teclado também chega ao balão: com o foco nele, Enter ou Espaço valem o clique (mostra o texto inteiro)
     caixa.tabIndex = 0;
+    caixa.addEventListener('focus', e => { if (e.relatedTarget) this._focoAntesDoBalao = e.relatedTarget; });
     caixa.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); caixa.click(); } });
     const texto = document.createElement('p'); texto.className = 'mascote-balao-texto'; texto.setAttribute('aria-hidden', 'true');
     const bico = document.createElement('span'); bico.className = 'mascote-balao-bico'; bico.setAttribute('aria-hidden', 'true');
@@ -1711,6 +1725,7 @@ export class Mascote {
 
     const k = this.largura / L_QUADRO;
     // tremor: um vai e vem direto, sem mola (a mola engoliria um ciclo tão curto). No corpo vale pelo menos 2 px da tela.
+    // (O pulo tem um piso parecido, o PISO_DO_PULO: com ele pequeno, sobe na tela o que subiria com 320 px de largura.)
     let tremeX = 0; const tremeCtl = {};
     const tr = this.tremor;
     if (tr && !this.discreto) {
@@ -1727,7 +1742,7 @@ export class Mascote {
     const sy = this.molaAltura.x, sx = 1 / Math.sqrt(Math.max(sy, 0.2));
     // o balanço entorta o corpo a partir do chão: os pés ficam no lugar e o alto do corpo vai e vem, como folha
     const entorta = -Math.atan(this.molaLado.x / ALTURA_DO_BALANCO) * this.lado / GRAU;
-    this.corpo.style.transform = `translate(${this.x + tremeX}px, ${this.y - this.molaSobe.x * k}px) rotate(${Math.max(-2, Math.min(2, this.molaInclina.x)) * this.lado}deg) skewX(${entorta}deg) scale(${this.lado * sx * this.giro}, ${sy})`;
+    this.corpo.style.transform = `translate(${this.x + tremeX}px, ${this.y - this.molaSobe.x * Math.max(k, PISO_DO_PULO)}px) rotate(${Math.max(-2, Math.min(2, this.molaInclina.x)) * this.lado}deg) skewX(${entorta}deg) scale(${this.lado * sx * this.giro}, ${sy})`;
     this.corpo.style.opacity = this.opacidade;
     if (this.semGl) { if (this._balao && !this._balao.caixa.hidden) this._poeBalao(); if (vivo) this._pede(); return; }
 

@@ -21,8 +21,8 @@
    fica     true: o gesto termina na pose e fica nela até o próximo gesto (aninhado para dormir).
 
    Ordem das partes: o olho sai primeiro (0 ms), a cabeça de 40 a 160 ms depois, o braço e a mão depois da
-   cabeça, a cauda por último. Quando o olho já está no aluno e não muda de direção, a cabeça pode sair em 0 ms. Um vai e vem pedido às molas respeita o ciclo mínimo de cada peça: boca 200 ms,
-   mão 250, cabeça, braço e corpo 300, cauda 450, caracol 600. Os alvos ficam abaixo do limite de cada controle
+   cabeça, a cauda por último (no agachar do vibrar o braço sai junto com a cabeça). Quando o olho já está no aluno e não muda de direção, a cabeça pode sair em 0 ms. Um vai e vem pedido às molas respeita o ciclo mínimo de cada peça: boca 200 ms,
+   mão 220; cabeça 210 a 250 nos acenos curtos (rir, anotar, sim, acertou, vibrar) e 300 nos demais; braço e corpo 300; cauda 450; caracol 600. Os alvos ficam abaixo do limite de cada controle
    com folga para a mola passar do ponto (cabeça e braço passam 8% a 10%; mão, cauda e caracol, cerca de 20%).
    O corpo nunca inclina mais de 2 graus: acima disso os pés saem do chão. Dois limites vêm do desenho, não do
    controle: de boca aberta, com o ombro acima de 20 a mão vai para trás do queixo; com o caracol apertado acima
@@ -57,7 +57,7 @@ export const GESTOS = {
   // ---------- cumprimentar e chamar ----------
   oi: {
     rotulo: 'Oi', traco: 'simpático', dura: 1050,
-    quando: 'Na primeira vez em que o aluno chega, ou quando o ponteiro passa por ele pela primeira vez.',
+    quando: 'Na primeira vez em que o aluno chega e na volta depois de dias fora.',
     faixas: {
       cabeca: [[40, 2], [110, -4], [820, 0]],
       sobrancelha: [[40, 3], [820, 0]],
@@ -87,8 +87,8 @@ export const GESTOS = {
     rotulo: 'Vem cá', traco: 'interativo', dura: 950,
     quando: 'Para convidar: começar a revisão do dia, abrir um treino.',
     faixas: {
-      ombro: [[0, 17], [760, 0]],
-      pulso: [[0, -18], [150, 21], [300, -17], [450, 21], [600, 0]],
+      ombro: [[60, 17], [760, 0]],
+      pulso: [[120, -18], [270, 21], [420, -17], [570, 21], [720, 0]],
       cabeca: [[0, -3], [150, 3], [300, -3], [450, 3], [600, 0]],
       avanca: [[0, 6], [150, -4], [300, 6], [450, -4], [600, 0]],
       sobrancelha: [[0, 3.5], [760, 0]],
@@ -438,10 +438,10 @@ export const GESTOS = {
     quando: 'Meta do dia cumprida, bloco de treino fechado. Nunca no meio de um simulado.',
     faixas: {
       cabeca: vaiEVem(0, 4, 190, 4, -3),
-      cauda: vaiEVem(60, 3, 250, 7, 1),
-      caracol: vaiEVem(100, 2, 380, 18, -18),
-      ombro: [[0, 14], [1520, 0]],
-      pulso: vaiEVem(0, 4, 190, 12, -12),
+      cauda: vaiEVem(140, 3, 250, 7, 1),
+      caracol: vaiEVem(180, 2, 380, 18, -18),
+      ombro: [[60, 14], [1520, 0]],
+      pulso: vaiEVem(100, 4, 190, 12, -12),
       sorriso: [[0, 0.5], [1520, 0]],
       palpBaixo: [[0, 0.3], [1520, 0]],
     },
@@ -465,11 +465,11 @@ export const GESTOS = {
     quando: 'Do segundo acerto seguido em diante, no lugar do pulinho: o braço sobe duas vezes, como um soquinho no ar.',
     faixas: {
       ombro: [[0, 4], [70, 18], [250, 11], [380, 18], [600, 0]],
-      pulso: [[70, 24], [600, 0]],
+      pulso: [[130, 24], [600, 0]],
       cabeca: [[0, 3], [70, -6], [250, -2], [380, -6], [600, 0]],
       boca: [[70, 0.85], [600, 0]],
       palpBaixo: [[70, 0.5], [600, 0]],
-      cauda: [[70, 9], [600, 0]],
+      cauda: [[190, 9], [600, 0]],
     },
     corpo: { altura: [[0, 0.91], [70, 1.04], [280, 1]], pulo: [[70, 0.4]] },
     olho: [[0, 'aluno']],

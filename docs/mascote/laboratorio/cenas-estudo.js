@@ -57,12 +57,14 @@ const EXPRESSOES_DO_LAB = [
 const CONTROLES_DO_ROSTO = ['boca', 'sorriso', 'palpBaixo', 'palpCima', 'pupila', 'iris', 'brilho', 'sobrancelha', 'cabeca', 'avanca', 'sobe', 'ombro', 'pulso'];
 const nomeDoControle = nome => CONTROLES[nome].rotulo.split(' (')[0];
 
-/* Quanto do corpo inteiro cada janela mostra: um busto de 96 px tem a cabeça do tamanho de um corpo de 280 px. */
+/* Quanto do corpo inteiro cada janela mostra: um busto de 64 px tem a cabeça do tamanho de um corpo de 187 px. */
 const corpoEquivalente = (qual, tamanho) => (qual === 'corpo' ? tamanho : L_QUADRO * tamanho / ENQUADRAMENTOS[qual].lado);
 const NOME_DO_ENQUADRAMENTO = { corpo: 'Corpo inteiro', busto: 'Busto', olho: 'Só o olho' };
 
 export function cenasDeEstudo(kit) {
-  const { m, lab, palco, MATERIAS, materia, desliza, carregaFoto, arquivoDaTela, CONTENTE, paradoVivo, imovel } = kit;
+  const { m, lab, palco, MATERIAS, materia, desliza, carregaFoto, arquivoDaTela, CONTENTE, paradoVivo, imovel, NO_SITE } = kit;
+  /* Onde ele fica nas telas leves (o mesmo lugar nas cenas 1, 2, 11, 12 e 13) e nos dois lugares do busto. */
+  const NA_CAPA = { x: 840, y: 284 }, NO_CARTAO_DA_PROVA = { x: 1060, y: 444 }, NO_POLEIRO = { x: 54, y: 800 };
   const corDaMateria = (id, escuro) => (escuro ? materia(id).escuro : materia(id).cor);
   const tenta = promessa => promessa.catch(e => { if (!(e instanceof Cancelado)) console.error(e); });
 
@@ -79,19 +81,19 @@ export function cenasDeEstudo(kit) {
       ? 'Presença e direção do olhar. Cabe ao lado de um título, de um campo ou de um item do menu.'
       : 'Piso do olho: abaixo de 24 px ele vira um ponto e só marca presença.';
     if (qual === 'busto') return tamanho >= 128
-      ? 'Sorriso, piscada, fala e também as expressões mais finas, como dúvida e acolhimento.'
-      : tamanho >= 76 ? 'Sorriso, piscada e boca que fala. É o tamanho para o poleiro do menu e para ficar ao lado de um balão.'
-        : 'Piso do busto: o sorriso ainda se lê, a boca que fala já fica miúda.';
-    return tamanho >= 420 ? 'Tudo se lê, até a pupila e a borda do olho que sorri. Para boas-vindas, página vazia e fim de bloco.'
-      : tamanho >= 240 ? 'Tamanho de trabalho: gestos de corpo, braço e cauda, sorriso, piscada e fala.'
-        : tamanho >= 160 ? 'No limite: em tela comum o rosto mal se lê; em tela de alta definição ele se lê. Abaixo de 240 px o busto mostra mais.'
-          : tamanho >= 96 ? 'Pose, cauda e cor. Em tela comum o rosto não se lê: aqui entra o busto.'
-            : 'Só a silhueta e a cor. Serve como marca parada; gesto e rosto não aparecem.';
+      ? 'Sorriso, piscada, fala e também as expressões mais finas, como dúvida e acolhimento. É mais do que os lugares do site pedem.'
+      : tamanho >= 76 ? 'Sorriso, piscada e boca que fala, com folga.'
+        : tamanho >= 64 ? 'O tamanho do site, no pé do menu e ao lado da correção: o sorriso se lê; a piscada e a boca que fala, no limite em tela comum.'
+          : 'Abaixo do piso do busto: a boca que fala já não se lê.';
+    return tamanho >= 250 ? 'O maior tamanho dele numa tela do site: só quando ele é a ilustração dela (página vazia, erro, busca sem resultado).'
+      : tamanho >= 160 ? 'Tamanho de tela leve (Início, capa da matéria, entrada): gestos de corpo, braço e cauda, cor e sorriso. Em tela comum a piscada e a boca que fala ficam no limite; em tela de alta definição se leem bem.'
+        : tamanho >= 110 ? 'Ao lado de conteúdo, dormindo ou escondido: pose, cauda e cor. O rosto só se lê em tela de alta definição; onde ele precisa ser lido, entra o busto.'
+          : 'Abaixo do menor tamanho do site: só a silhueta e a cor. Serve como marca parada; gesto e rosto não aparecem.';
   };
 
   /* Some pintado com os tons do lugar e reaparece em outro ponto: é assim que ele cruza a tela depressa. */
   const salta = async (c, x, y, lado, cor, vez) => {
-    const tons = (px, py) => m.comoFundo(c.cor(px, py - 70, c.escuro ? '#1A1712' : '#F5F0E6'), { contraste: 0.22, sombra: 0.1 });
+    const tons = (px, py) => m.comoFundo(c.cor(px, py - m.largura * 0.22, c.escuro ? '#1A1712' : '#F5F0E6'), { contraste: 0.22, sombra: 0.1 });
     await m.visual(tons(m.x, m.y), { onda: 'recolhe', ms: 190, vez });
     await desliza(1, 0, 100, curva.vai, v => { m.opacidade = v; }, vez);
     m.vira(lado); m.poe(x, y);
@@ -155,8 +157,8 @@ export function cenasDeEstudo(kit) {
     titulo: 'Os gestos, um por um',
     oque: 'Cada botão toca um gesto feito por programa em cima do vídeo: a cabeça, a boca, as pálpebras, o braço e a cauda se mexem como as peças de uma marionete. A ficha diz quando ele usa cada um, e a linha do tempo mostra que parte se mexe em que instante.',
     quando: 'Um gesto por vez, em resposta a algo que o aluno fez. Enquanto espera em tela leve, só os trejeitos; ao lado de conteúdo de estudo, nenhum.',
-    regra: 'Elétrico é reagir depressa e parar numa pose viva, não se mexer o tempo todo: o olho chega primeiro, a cabeça logo depois, a cauda e o braço por último, e a troca de pose cabe em menos de 0,2 segundo. Aceno, sorriso e olhar para o aluno só valem como resposta; nunca são sorteados. Ficam fora do repertório boca escancarada parada, corpo achatado, cor escura e bocejo: no bicho de verdade são sinais de ameaça ou de doença.',
-    aqui: 'Clique num gesto da lista. Clique nele, ou use o botão "Clicar nele": cada clique rende uma resposta diferente. Em "Espera", "Tela leve" mostra o parado vivo (respira, pisca, dá uma olhada e faz um trejeito de vez em quando) e "Ao lado de conteúdo" mostra a imagem parada. A câmera lenta, no topo, mostra cada passagem.',
+    regra: 'Elétrico é reagir depressa e parar numa pose viva, não se mexer o tempo todo: o olho chega primeiro, a cabeça logo depois, a cauda e o braço por último, e a troca de pose cabe em cerca de 0,2 segundo. Aceno, sorriso e olhar para o aluno só valem como resposta; nunca são sorteados. Ficam fora do repertório boca escancarada parada, corpo achatado, cor escura e bocejo: no bicho de verdade são sinais de ameaça ou de doença.',
+    aqui: 'Clique num gesto da lista. Em "Tamanho", "No site" mostra o mesmo gesto no tamanho em que ele aparece numa tela leve. Clique nele, ou use o botão "Clicar nele": cada clique rende uma resposta diferente. Em "Espera", "Tela leve" mostra o parado vivo (respira, pisca, dá uma olhada e faz um trejeito de vez em quando) e "Ao lado de conteúdo" mostra a imagem parada. A câmera lenta, no topo, mostra cada passagem.',
     tela: null,
     botoesAoLado: true,
     async roda(c) {
@@ -229,6 +231,7 @@ export function cenasDeEstudo(kit) {
         anima(agulha, { left: '0%' }, { left: '100%' }, g.dura);
         for (const t of TRACOS) c.aperta(t, nome);
       };
+      const DE_PERTO = 860;                                 // a bancada: ele de perto, sem tela do site por trás
       let espera = 'nada';                                  // 'nada' | 'leve' | 'estudo'
       /* Depois de um gesto: em tela leve volta ao olhar de espera; ao lado de conteúdo vira imagem parada de novo. */
       const repousa = () => { if (espera === 'estudo') imovel(); else m.olhaDeEspera(); };
@@ -259,8 +262,25 @@ export function cenasDeEstudo(kit) {
       };
       /* O clique nele, pelo ponteiro ou pelo botão "Clicar nele" (para quem usa o teclado). */
       const cutuca = () => { if (!m.discreto) c.seq(async vez => { m.acorda(); await responde(vez); repousa(); }); };
+      /* De perto, para estudar o gesto; ou no tamanho em que ele aparece numa tela leve do site, para ver o que se lê. */
+      const AVISO_DO_TAMANHO = 'No tamanho do site, ' + NO_SITE.leve + ' px: os gestos de corpo, braço e cauda se leem; os do rosto pedem tela de alta definição ou o busto.';
+      let tamanhoDaqui = 'perto';                           // 'perto' | 'site'
+      /* Nesta cena o palco aparece reduzido (os botões ficam ao lado): a largura é corrigida pela escala, para ele
+         sair na tela com a medida exata que tem no site. */
+      const poeTamanho = qual => {
+        tamanhoDaqui = qual;
+        c.aperta('Tamanho', qual);
+        m.paraGesto();
+        m.tamanho(qual === 'site' ? NO_SITE.leve / lab.escala : DE_PERTO); m.poe(925, 660);
+        c.aviso(qual === 'site' ? AVISO_DO_TAMANHO : AVISO_DA_ESPERA[espera]);
+      };
+      lab.aoMedir = () => { if (tamanhoDaqui === 'site' && c.viva()) { m.tamanho(NO_SITE.leve / lab.escala); m.poe(925, 660); } };
       c.botoes([
-        // a espera vem primeiro: no fim da lista ficava escondida pela rolagem
+        // o tamanho e a espera vêm primeiro: no fim da lista ficavam escondidos pela rolagem
+        { grupo: 'Tamanho', mostra: true, itens: [
+          { rotulo: 'De perto', leve: true, chave: 'perto', apertado: true, acao: () => poeTamanho('perto') },
+          { rotulo: 'No site, ' + NO_SITE.leve + ' px', leve: true, chave: 'site', apertado: false, acao: () => poeTamanho('site') },
+        ] },
         { grupo: 'Espera', mostra: true, itens: [
           { rotulo: 'Tela leve', leve: true, chave: 'leve', apertado: false, acao: () => poeEspera('leve') },
           { rotulo: 'Ao lado de conteúdo', leve: true, chave: 'estudo', apertado: false, acao: () => poeEspera('estudo') },
@@ -277,15 +297,15 @@ export function cenasDeEstudo(kit) {
       });
       c.aoClicar((x, y) => { if (m.contem(x, y, 0)) cutuca(); });
 
-      m.tamanho(860); m.vira(1); m.poe(925, 660);
+      m.tamanho(DE_PERTO); m.vira(1); m.poe(925, 660);
       await m.visual({}, { onda: 'direto', ms: 0 });
       m.pisca = 0; m.piscaSozinho = true; m.acorda();
       m.olharDeEspera = 'cursor'; m.defineCabecaNoPonteiro(true); m.olhaCursor(8);
       mostra(null);
       if (m.discreto) {
-        c.aviso('No modo discreto ele não faz gestos nem trejeitos: ficam o rosto de todo dia e a cor. Os botões mostram a ficha de cada gesto.');
-        for (const chave of ['leve', 'estudo']) c.habilita(chave, false, 'No modo discreto não há trejeito de espera.');
-        c.habilita('clicar', false, 'No modo discreto ele não responde ao clique nesta cena.');
+        c.aviso('No modo Discreto ele não faz gestos nem trejeitos: ficam o rosto de todo dia e a cor. Os botões mostram a ficha de cada gesto. O clique nele não responde.');
+        for (const chave of ['leve', 'estudo']) c.habilita(chave, false, 'No modo Discreto não há trejeito de espera.');
+        c.habilita('clicar', false, 'No modo Discreto ele não responde ao clique nesta cena.');
       } else c.seq(async vez => { await m.espera(500, vez); await m.gesto('oi', { vez }); repousa(); });
     },
   };
@@ -295,7 +315,7 @@ export function cenasDeEstudo(kit) {
     id: 'rosto',
     nome: 'Rosto',
     titulo: 'O rosto: simpático, feliz e pronto para conversar',
-    oque: 'De perto. O rosto de todo dia tem a boca entreaberta num sorriso leve, o olho sorrindo junto, a pupila maior e um brilho. A boca bem aberta do vídeo ficou para a sequência de acertos, a festa de fim de bloco, o riso e a fala: assim ela quer dizer alguma coisa.',
+    oque: 'De perto, para estudar o rosto; no site ele é bem menor (cena 11). O rosto de todo dia tem a boca entreaberta num sorriso leve, o olho sorrindo junto, a pupila maior e um brilho. O rosto alegre (a boca aberta do vídeo, parada) só aparece na sequência de acertos e na festa de fim de bloco, por até 4 segundos; fora disso a boca só abre no riso, no susto e enquanto ele fala. Assim ela quer dizer alguma coisa.',
     quando: 'O rosto de todo dia vale quase o tempo todo. Quatro duram enquanto a situação dura: o de acolher (enquanto a correção do erro está na tela), o calmo (na imagem parada ao lado de conteúdo de estudo), o de sono e o de não olhar. O de explicar entra enquanto ele aponta e fala, e sai quando a fala termina. Os demais entram por até 4 segundos e voltam ao de todo dia.',
     regra: 'Sorriso largo parado o tempo todo é lido como falso e tira a cara de inteligente; sorriso leve com o olho junto passa simpatia e competência. O sorriso entra em cerca de meio segundo, nunca num estalo. A cabeça fica nivelada ou um pouco erguida: focinho baixo parece ameaça.',
     aqui: 'Troque a expressão, mexa nos controles à direita ou compare com o rosto do vídeo. "Falar" mostra a boca nas sílabas.',
@@ -353,15 +373,17 @@ export function cenasDeEstudo(kit) {
         { rotulo: 'Concordar', leve: true, chave: 'concordar', acao: () => { m.acorda(); tenta(m.gesto('sim', { vez: m.vez })); } },
       ]);
       if (m.discreto) {
-        for (const chave of ['piscar', 'rir', 'concordar']) c.habilita(chave, false, 'No modo discreto ele não pisca nem faz gestos.');
-        c.aviso('No modo discreto ele não pisca nem faz gestos: ficam as expressões, a cor e a fala, que aparece inteira de uma vez.');
+        for (const chave of ['piscar', 'rir', 'concordar']) c.habilita(chave, false, 'No modo Discreto ele não pisca nem faz gestos.');
+        c.aviso('No modo Discreto ele não pisca nem faz gestos: ficam as expressões, a cor e a fala. Clique nele: a fala aparece inteira de uma vez.');
       }
       c.aoMover(() => { if (!m.gestoTocando && !olharPreso) m.olhaCursor(8); });
       /* O clique nele rende uma resposta: o olho vem para o aluno e ele atende. Se o olhar faz parte do rosto
-         escolhido, volta a ele depois. No modo discreto não há gesto, e esta cena não tem balão. */
+         escolhido, volta a ele depois. No modo Discreto não há gesto: a resposta é só o balão. */
       c.aoClicar((x, y) => {
-        if (!m.contem(x, y, 8) || m.discreto) return;
-        m.acorda(); m.olhaFrente();
+        if (!m.contem(x, y, 8)) return;
+        if (m.discreto) { fala(); return; }
+        m.acorda();
+        if (olharPreso) m.olhaFrente(); else olhaOAlunoELarga(m.vez);
         tenta(m.gesto('atender', { vez: m.vez }).then(() => { if (olharPreso) olhaComoORosto(m.nomeDaExpressao); }));
       });
 
@@ -374,39 +396,40 @@ export function cenasDeEstudo(kit) {
   };
 
   // =====================================================================================================
-  const REGUA = [48, 64, 96, 120, 160, 200, 240];
-  const BUSTOS = [200, 128, 96, 76, 64];
+  const REGUA = [96, 120, 140, 160, 190, 250];
+  const BUSTOS = [128, 96, 76, 64, 48];
   const OLHOS = [48, 32, 24, 16];
   const LUGARES = [
-    { id: 'inicio', rotulo: 'Início', tela: 'inicio', qual: 'corpo', tamanho: 320, x: 1000, y: 444, lado: 1, etiqueta: [906, 250],
-      nota: 'Cartão da prova, no Início: corpo inteiro, 320 px. É o tamanho de trabalho: rosto, gestos e fala se leem.' },
-    { id: 'materia', rotulo: 'Capa da matéria', tela: 'bio', qual: 'corpo', tamanho: 320, x: 900, y: 284, lado: -1, cor: 'bio', etiqueta: [622, 106],
-      nota: 'Capa da matéria: corpo inteiro, 320 px, no vazio da capa e virado para o título. De 240 a 320 px é a faixa recomendada ao lado de um cartão.' },
-    { id: 'correcao', rotulo: 'Correção', tela: 'certa', qual: 'busto', tamanho: 96, x: 1036, y: 650, lado: 1, cor: 'bio', etiqueta: [1100, 634], parado: true,
-      nota: 'Correção: busto de 96 px no espaço livre do painel, com lugar para o balão. É imagem parada: só responde ao clique. A outra saída, sem balão, é o corpo de 236 px no pé do painel (cena 4).' },
-    { id: 'menu', rotulo: 'Poleiro no menu', tela: 'inicio', qual: 'busto', tamanho: 96, x: 70, y: 784, lado: 1, etiqueta: [130, 768],
-      nota: 'Poleiro no pé do menu: busto de 96 px. É o lugar em que ele mora: o menu não muda de uma tela para a outra, então ele não precisa reentrar a cada troca de aba.' },
-    { id: 'topo', rotulo: 'Cabeçalho', tela: 'inicio', qual: 'olho', tamanho: 30, x: 548, y: 30, lado: 1, etiqueta: [388, 16],
-      nota: 'Ao lado da busca: só o olho, 30 px. É um sinal de presença: acompanha o que o aluno digita e pisca.' },
-    { id: 'vazia', rotulo: 'Página vazia', tela: null, qual: 'corpo', tamanho: 420, x: 720, y: 660, lado: 1, etiqueta: [640, 700],
-      nota: 'Página vazia, de erro ou busca sem resultado: corpo inteiro, 420 px. Nas boas-vindas e no fim de bloco chega a 560 px, o maior tamanho ainda nítido em tela de alta definição.' },
+    { id: 'inicio', rotulo: 'Início', tela: 'inicio', qual: 'corpo', tamanho: NO_SITE.leve, ...NO_CARTAO_DA_PROVA, lado: 1, etiqueta: [1004, 312],
+      nota: 'Cartão da prova, no Início: corpo inteiro, 190 px, no canto do cartão. É o tamanho de tela leve: menor que o título e que a arte da tela.' },
+    { id: 'materia', rotulo: 'Capa da matéria', tela: 'bio', qual: 'corpo', tamanho: NO_SITE.leve, ...NA_CAPA, lado: -1, cor: 'bio', etiqueta: [600, 222],
+      nota: 'Capa da matéria: corpo inteiro, 190 px, no meio da capa e virado para o título. Fica com pouco mais da metade da altura da arte da matéria.' },
+    { id: 'correcao', rotulo: 'Correção', tela: 'certa', qual: 'busto', tamanho: NO_SITE.busto, x: 1036, y: 650, lado: 1, cor: 'bio', etiqueta: [1084, 640], parado: true,
+      nota: 'Correção: busto de 64 px no espaço livre do painel, com lugar para o balão. É imagem parada: nada se mexe sozinho. A outra saída, sem balão, é o corpo de 140 px no pé do painel (cena 4).' },
+    { id: 'menu', rotulo: 'Poleiro no menu', tela: 'inicio', qual: 'busto', tamanho: NO_SITE.busto, ...NO_POLEIRO, lado: 1, etiqueta: [98, 790],
+      nota: 'Poleiro no pé do menu: busto de 64 px. É o lugar em que ele mora: o menu não muda de uma tela para a outra, então ele não precisa reentrar a cada troca de aba.' },
+    { id: 'topo', rotulo: 'Cabeçalho', tela: 'inicio', qual: 'olho', tamanho: NO_SITE.olho, x: 548, y: 30, lado: 1, etiqueta: [388, 16],
+      nota: 'Ao lado da busca: só o olho, 24 px. É um sinal de presença: acompanha o que o aluno digita e pisca.' },
+    { id: 'vazia', rotulo: 'Página vazia', tela: null, qual: 'corpo', tamanho: NO_SITE.vazia, x: 720, y: 660, lado: 1, etiqueta: [640, 700],
+      nota: 'Página vazia, de erro ou busca sem resultado: corpo inteiro, 250 px, porque ali ele é a ilustração da tela. Nas boas-vindas e no fim de bloco chega a 340 px.' },
   ];
   const tamanhos = {
     id: 'tamanhos',
     nome: 'Tamanhos',
     titulo: 'De que tamanho ele aparece',
-    oque: 'A cabeça é um quarto do bicho. Por isso o corpo inteiro só mostra o rosto de certo tamanho para cima; abaixo disso entra o busto e, menor ainda, só o olho. São três recortes do mesmo vídeo, sem desenho novo. A régua mostra o desenho de verdade em cada tamanho, na medida exata da sua tela.',
+    oque: 'Ele é sempre menor que o título e que a arte da tela: é visita, não assunto. A cabeça é um quarto do bicho; por isso, onde o rosto precisa ser lido em pouco espaço, entra o busto e, menor ainda, só o olho. São três recortes do mesmo vídeo, sem desenho novo. A régua mostra o desenho de verdade em cada tamanho, na medida exata da sua tela.',
     quando: 'Corpo inteiro em telas leves; busto no menu e ao lado de uma fala ou da correção; só o olho como sinal de presença.',
-    regra: 'A troca segue a largura do lugar, não a da tela: com menos de 240 px de largura entra o busto; com menos de 64 px de altura, só o olho. Cada lugar tem um tamanho só, igual em 1280 e em 1440 px. Corpo inteiro abaixo de 240 px só nas exceções em que o corpo é o assunto, e não o rosto: a correção (236 px, cena 4, a segunda saída em estudo; a primeira é o busto de 96 px daqui), dormindo no canto do menu (196 px, cena 6), andando sobre os cartões (220 px, cena 3) e escondido para o esconde-esconde (180 a 215 px, cena 7). Se ele for clicável, a área de clique tem pelo menos 44 por 44 px.',
+    regra: 'Decisão do dono (25/12/2026): ele estava grande e ficou com cerca de 60% do tamanho que tinha. Cada lugar tem um tamanho só, igual em 1280 e em 1440 px. Corpo inteiro, pela largura do quadro: 190 px em tela leve (Início e capa da matéria), 160 px na entrada, 140 px ao lado da correção (cena 4), 130 px andando sobre os cartões (cena 3), 120 px dormindo no menu (cena 6) e de 110 a 130 px escondido (cena 7); o corpo que se vê ocupa 82% dessa largura e, na altura, 47% dela. Maior, só quando ele é a ilustração da tela: 250 px na página vazia e 340 px nas boas-vindas e no fim de bloco. Busto de 64 px no pé do menu e ao lado da correção: mostra o rosto do tamanho de um corpo de 187 px. No cabeçalho, só o olho, 24 px. Se ele for clicável, a área de clique tem pelo menos 44 por 44 px.',
     aqui: 'Clique num tamanho da régua para vê-lo vivo embaixo. Os botões "No site" mostram cada enquadramento no lugar em que ele iria.',
     tela: null,
     async roda(c) {
-      let modo = 'regua', escolha = { qual: 'corpo', tamanho: 240 }, parado = false;
+      let modo = 'regua', escolha = { qual: 'corpo', tamanho: NO_SITE.leve }, parado = false;
       peleDeCasa = null;                                    // a pele guardada só vale na cena em que a brincadeira começou
       const some = classe => { for (const el of palco.querySelectorAll('.' + classe)) el.remove(); };
       const texto = (classe, x, y, conteudo) => { const el = c.peca(classe + ' da-cena', { left: x + 'px', top: y + 'px' }); el.textContent = conteudo; return el; };
       /* Esta cena não tem balão: no modo Discreto o clique nele não rende resposta, e o aviso diz isso na hora do clique. */
-      const avisa = nota => c.aviso(nota);
+      let notaDoLugar = '';
+      const avisa = nota => { notaDoLugar = nota; c.semRelogio('nota'); c.aviso(nota); };
       /* Em tela leve ele fica no parado vivo; ao lado de conteúdo de estudo (a correção) é imagem parada, de rosto calmo. */
       const vivo = (deEstudo = false) => {
         parado = deEstudo;
@@ -418,7 +441,7 @@ export function cenasDeEstudo(kit) {
         m.defineCabecaNoPonteiro(true);
         m.defineVida(!m.discreto);
       };
-      /* A área de clique tem pelo menos 44 por 44 px da tela, mesmo quando ele é só o olho de 30 px. */
+      /* A área de clique tem pelo menos 44 por 44 px da tela, mesmo quando ele é só o olho de 24 px. */
       const folgaDeClique = () => { const cx = m.caixa(); return Math.max(6, (44 / lab.escala - Math.min(cx.w, cx.h)) / 2 + 1); };
 
       /* A régua desenha na medida exata da tela. Em tela estreita o palco encolhe demais para caber: aí ela aparece reduzida. */
@@ -466,22 +489,22 @@ export function cenasDeEstudo(kit) {
           const el = c.peca('legenda da-cena', { left: (x - 44) + 'px', top: y + 'px', width: (largura + 88) + 'px' });
           el.append(novo('b', '', tamanho + ' px'), leitura(qual, tamanho));
         };
-        texto('rotulo-palco', 64, 30, 'Corpo inteiro · recomendado de 240 a 560 px; abaixo disso, o busto mostra mais');
+        texto('rotulo-palco', 64, 30, 'Corpo inteiro · no site, de 110 a 190 px; maior só quando ele é a ilustração da tela');
         let x = 64;
         const chao = 228;
         for (const s of REGUA) {
           const w = s / e, h = w * 632 / L_QUADRO;
           botao('corpo', s, x, chao - h * 0.9025);
           legenda(x, chao + 30, w, s, 'corpo');
-          x += w + 34;
+          x += w + 30;
         }
-        texto('rotulo-palco', 64, 318, 'Busto, a cabeça numa janela · de 64 a 200 px');
+        texto('rotulo-palco', 64, 318, 'Busto, a cabeça numa janela · no site, 64 px');
         x = 64;
         const meio = 452, pe = meio + BUSTOS[0] / e / 2 + 14;
         // o passo tem um mínimo: as legendas dos bustos menores são mais largas que o retrato e se atropelavam
         for (const s of BUSTOS) { const w = s / e; botao('busto', s, x, meio - w / 2); legenda(x, pe, w, s, 'busto'); x += Math.max(w + 36, 150); }
         x = Math.max(x + 44, 980);
-        texto('rotulo-palco', x, 318, 'Só o olho · de 16 a 48 px');
+        texto('rotulo-palco', x, 318, 'Só o olho · no site, 24 px');
         for (const s of OLHOS) { const w = s / e; botao('olho', s, x, meio - w / 2); legenda(x, pe, w, s, 'olho'); x += w + 66; }
         await poeVivo();
       };
@@ -517,8 +540,14 @@ export function cenasDeEstudo(kit) {
       c.aoMover(() => { if (!parado && !m.gestoTocando) m.olhaCursor(8); });
       c.aoClicar((x, y) => {
         if (!m.contem(x, y, folgaDeClique())) return;
-        if (m.discreto) { c.aviso('No modo Discreto ele não responde ao clique.'); return; }
+        if (m.discreto) {                     // o aviso do clique fica 4 s e devolve o lugar à nota
+          const nota = notaDoLugar;
+          c.aviso('No modo Discreto ele não responde ao clique.');
+          c.relogio('nota', 4000, () => c.aviso(nota));
+          return;
+        }
         m.acorda();
+        if (!parado) olhaOAlunoELarga(m.vez);   // responde olhando o aluno e larga em até 3 s
         tenta(responde(m.vez).then(() => { if (parado) { m.olhaPara(1180, 300); imovel(); } }));
       });
       lab.aoMedir = () => { if (modo === 'regua' && c.viva()) tenta(regua(m.vez)); };
@@ -540,12 +569,12 @@ export function cenasDeEstudo(kit) {
   const falaDoTema = t => 'Os conteúdos de ' + t.nome + ' ficam aqui.';
   const ITENS_DO_MENU = [{ id: 'inicio', nome: 'Início', tela: 'inicio', y: 86 }, ...MATERIAS.map((mt, i) => ({ id: mt.id, nome: mt.nome, tela: mt.id, y: 130 + 38 * i, materia: mt.id }))];
   const MODOS = [
-    { id: 'abas', rotulo: 'Menu e abas', tela: 'inicio', poleiro: { x: 70, y: 784, tamanho: 96 },
+    { id: 'abas', rotulo: 'Menu e abas', tela: 'inicio', poleiro: { ...NO_POLEIRO, tamanho: NO_SITE.busto },
       aviso: 'O poleiro dele é o pé do menu. Clique numa matéria: a tela troca, a pele vai para a cor dela e a cabeça se volta para a aba.' },
     {
       id: 'temas', rotulo: 'Ícones de tema', tela: 'bio', materia: 'bio',
-      base: { tamanho: 320, x: 900, y: 284, lado: -1 },    // o mesmo lugar e tamanho das cenas 2 e 11: os pés dentro da faixa da capa
-      faixa: [672, 1066],                   // por onde ele anda sem cobrir o título nem a arte da capa
+      base: { tamanho: NO_SITE.leve, ...NA_CAPA, lado: -1 },   // o mesmo lugar e tamanho das cenas 2 e 11: os pés dentro da faixa da capa
+      faixa: [630, 1100],                   // por onde ele anda sem cobrir o título nem a arte da capa
       recomendado: 1,                       // o tema que ele mostra por conta própria ao abrir a matéria (aqui, um exemplo)
       pontos: [
         ...TEMAS_DE_BIO.map((t, i) => ({ id: 'tema' + i, x: 278 + 210 * i, y: 316, w: 196, h: 210, rotulo: 'Tema ' + t.nome, nome: t.nome, alvo: [376 + 210 * i, 389], anel: 62, cor: t.cor, fala: falaDoTema(t), vaiAte: true })),
@@ -554,7 +583,7 @@ export function cenasDeEstudo(kit) {
     },
     {
       id: 'inicio', rotulo: 'Início', tela: 'inicio',
-      base: { tamanho: 320, x: 1005, y: 444, lado: -1 }, balao: 'cima',   // a cauda e o balão ficam aquém do picote do bilhete
+      base: { tamanho: NO_SITE.leve, ...NO_CARTAO_DA_PROVA, lado: -1 }, balao: 'cima',   // a cauda e o balão ficam aquém do picote do bilhete
       pontos: [
         ...[2025, 2024, 2023, 2022, 2021, 2020].map((ano, i) => ({ id: 'ano' + ano, x: 319 + 86.4 * i, y: 372, w: 82, h: 42, rotulo: 'Simulado do ENEM ' + ano, alvo: [360 + 86.4 * i, 393], fala: 'ENEM ' + ano + ': a prova inteira, com todas as matérias.' })),
         { id: 'revisao', x: 542, y: 530, w: 58, h: 58, rotulo: 'Ver a revisão', alvo: [571, 559], anel: 36, fala: 'Nada para revisar hoje: está tudo em dia.' },
@@ -639,7 +668,7 @@ export function cenasDeEstudo(kit) {
           semAnel(); anel(p, 'olhar');
           m.olhaPara(p.alvo[0], p.alvo[1]);
           const lado = p.alvo[0] < m.x ? -1 : 1;
-          if (lado !== m.lado && Math.abs(p.alvo[0] - m.x) > 90) { const dono = {}; ocupado = dono; m.viraPara(lado, { vez: m.vez }).catch(() => {}).finally(() => solta(dono)); }
+          if (lado !== m.lado && Math.abs(p.alvo[0] - m.x) > 0.28 * m.largura) { const dono = {}; ocupado = dono; m.viraPara(lado, { vez: m.vez }).catch(() => {}).finally(() => solta(dono)); }
         });
       };
       const larga = p => {
@@ -655,11 +684,11 @@ export function cenasDeEstudo(kit) {
           m.acorda(); m.fechaBalao(); semAnel();
           m.brincou();
           if (p.vaiAte) {
-            const l = lugarPara(p, clique === 'lingua' ? 290 : 106);
+            const l = lugarPara(p, (clique === 'lingua' ? 0.9 : 0.33) * m.largura);   // a língua sai na diagonal; a mão fica em cima do ícone
             if (Math.abs(l.x - m.x) > 24 || l.lado !== m.lado) await salta(c, l.x, modo.base.y, l.lado, corBase(), vez);
           } else await m.viraPara(p.alvo[0] < m.x ? -1 : 1, { vez });
           const comLingua = clique === 'lingua' && !m.discreto && caminhoLivre(p);   // no modo discreto a língua não é desenhada
-          if (clique === 'lingua' && m.discreto) c.aviso('No modo discreto a língua não sai: ele aponta e fala no balão.');
+          if (clique === 'lingua' && m.discreto) c.aviso('No modo Discreto a língua não sai: ele aponta e fala no balão.');
           else avisa(clique === 'lingua' && !comLingua ? 'Daqui a língua passaria por cima de outro botão ou iria longe demais: ele aponta com a mão.' : '');
           if (!comLingua) {
             // primeiro olha para o aluno. O apontar olha o aluno de novo no meio do gesto; aos 2,6 s, ainda durante
@@ -751,9 +780,10 @@ export function cenasDeEstudo(kit) {
             await troca;
             m.olhaLado(-0.6, 0.6);                            // repara na própria pele
             await m.gesto('conferir', { vez, forca: 0.8 });   // olha duas vezes
-            await pinta(corBase(), { onda: 'olho', ms: 1000, vez });
-            m.olhaFrente();
+            await pinta(corBase(), { onda: 'olho', ms: 700, vez });
+            olhaOAlunoELarga(vez, 2400);                      // olha o aluno enquanto fala e larga: nunca mais de 4 s seguidos
             await m.diz('Opa, cor errada. Agora sim: ' + item.nome + '.', { vez, largura: 214, gesto: 'piscadela' });
+            m.olhaDeEspera();
             return;
           }
           await pinta(corBase(), { onda: corBase() ? 'olho' : 'recolhe', ms: 1000, vez });   // uma transição só
@@ -852,9 +882,9 @@ export function cenasDeEstudo(kit) {
 
   // =====================================================================================================
   const MOMENTOS = [
-    { id: 'chegada', rotulo: 'Chegada', tela: 'inicio', leve: true, cliques: [['Faltam cerca de 46 semanas para o ENEM 2027.', 'sim'], ['Quando quiser uma dica, é só clicar em mim.', 'oi'], ['Ei, cócegas!', 'rir']] },
+    { id: 'chegada', rotulo: 'Chegada', tela: 'inicio', leve: true, cliques: [['Faltam cerca de 46 semanas para o ENEM 2027.', 'sim'], ['Quando quiser uma dica, é só clicar em mim.', 'atender'], ['Ei, cócegas!', 'rir']] },
     { id: 'acerto', rotulo: 'Depois do acerto', tela: 'certa', cliques: [['A água entra, o vacúolo aumenta e o pigmento fica mais diluído.', 'sim']] },
-    { id: 'erro', rotulo: 'Depois do erro', tela: 'errada', cliques: [['Errar aqui faz parte do treino. Essa questão volta na sua revisão.', 'encorajar']] },
+    { id: 'erro', rotulo: 'Depois do erro', tela: 'errada', cliques: [['Errar aqui faz parte do treino. A pegadinha está logo acima.', 'encorajar']] },
     { id: 'treino', rotulo: 'Antes do treino', tela: 'bio', leve: true, cliques: [['Cada rodada tem 6 questões, 4 frases e 5 flashcards.', 'sim'], ['Um olho para cada lado: não perco nada.', 'olharEmVolta']] },
     { id: 'bloco', rotulo: 'Fim de bloco', tela: 'bio', leve: true, cliques: [['O próximo passo é a revisão: os erros de hoje voltam lá.', 'sim']] },
   ];
@@ -864,7 +894,7 @@ export function cenasDeEstudo(kit) {
     titulo: 'Como ele fala com o aluno',
     oque: 'Ele fala pouco, em balões curtos que aparecem palavra por palavra enquanto a boca mexe. Fala da questão e do próximo passo, nunca dá nota ao aluno, e só toma a iniciativa nas fronteiras da tarefa: na chegada, depois da resposta, antes de um treino. Clicar nele sempre rende uma resposta.',
     quando: 'Uma fala por conta própria em cada fronteira; nunca duas seguidas sem uma ação do aluno no meio. Mudo durante a leitura da questão e durante o simulado.',
-    regra: 'Balão de até 84 caracteres, uma ideia só. Fica na tela 1 segundo mais 0,08 segundo por letra, no mínimo 3 segundos, e o relógio para com o ponteiro em cima. Por conta própria, o movimento de uma sequência dele dura no máximo 5 segundos; o balão fica na tela pelo tempo de leitura, com ele já parado. Ao começar a falar por conta própria ele olha o aluno por até 4 segundos; ainda durante a fala, o olho vai para o conteúdo de que ele fala e termina ali. A reação cresce em degraus: acerto comum, cerca de meio segundo; sequência de acertos, 1 segundo; fim de bloco, a festa de 3 segundos, com a fala inteira no balão depois dela. A boca aberta do vídeo só aparece nesses dois últimos, por até 4 segundos. Depois do erro o sorriso baixa e o rosto de acolher fica enquanto a correção está na tela: ele olha para o aluno e só então lê a explicação; a pele não escurece e não há pulo. Ao lado da correção, quando a boca para, ele vira imagem parada de olho no conteúdo; depois do acerto, com o rosto calmo.',
+    regra: 'Balão de até 84 caracteres, uma ideia só. Fica na tela 1 segundo mais 0,08 segundo por letra, no mínimo 3 segundos, e o relógio para com o ponteiro em cima. Por conta própria, o movimento de uma sequência dele dura no máximo 5 segundos; o balão fica na tela pelo tempo de leitura, com ele já parado. Ao começar a falar por conta própria ele olha o aluno por até 4 segundos; ainda durante a fala, o olho vai para o conteúdo de que ele fala e termina ali. A reação cresce em degraus: acerto comum, cerca de meio segundo; sequência de acertos, 1 segundo; fim de bloco, a festa de 3 segundos, com a fala inteira no balão depois dela. O rosto alegre (a boca aberta do vídeo, parada) só aparece na sequência de acertos e na festa de fim de bloco, por até 4 segundos; fora disso a boca só abre no riso, no susto e enquanto ele fala. Depois do erro o sorriso baixa e o rosto de acolher fica enquanto a correção está na tela: ele olha para o aluno e só então lê a explicação; a pele não escurece e não há pulo. Ao lado da correção, quando a boca para, ele vira imagem parada de olho no conteúdo; depois do acerto, com o rosto calmo.',
     aqui: 'Escolha o momento. Clique nele, ou use o botão "Clicar nele", para ele dizer outra coisa; clique no balão para ver o texto inteiro de uma vez. Fora os dois exemplos (sequência de acertos e fim de bloco), as falas usam só o que está escrito na foto da tela. O fim de bloco aparece na capa da matéria porque a tela de fim de sessão ainda não tem foto.',
     tela: 'inicio',
     async roda(c) {
@@ -897,14 +927,14 @@ export function cenasDeEstudo(kit) {
          (está anotada em cada um). O olho fica no aluno por no máximo 4 s seguidos. */
       const ROTEIROS = {
         chegada: async vez => {                               // movimento: 0,6 + 3,4 de fala = 4,0 s
-          m.tamanho(320); m.vira(-1); m.poe(1005, 444);      // aquém do picote do bilhete
+          m.tamanho(NO_SITE.leve); m.vira(-1); m.poe(NO_CARTAO_DA_PROVA.x, NO_CARTAO_DA_PROVA.y);   // aquém do picote do bilhete
           await m.visual({}, { onda: 'direto', ms: 0 });
           olhaOAluno(vez, 560, 393);                          // olha para o aluno antes de falar; aos 3 s, a fila dos anos do simulado
           await m.espera(600, vez);
           await m.diz('Oi! Sua revisão está em dia. Que tal um simulado do ENEM?', { vez, gesto: 'oi', aoFimDaFala: calou(vez) });
         },
         acerto: async vez => {                                // movimento: comum 0,48 + 3,37 + 0,4 = 4,3 s; sequência 0,9 + 3,37 + 0,4 = 4,7 s
-          m.enquadra('busto', { tamanho: 96 }); m.vira(1); m.poe(1036, 650);
+          m.enquadra('busto', { tamanho: NO_SITE.busto }); m.vira(1); m.poe(1036, 650);
           await m.visual({ cor: corDaMateria('bio', c.escuro), ...CONTENTE }, { onda: 'direto', ms: 0 });
           const olho = olhaOAluno(vez, 1300, 836);            // o aluno primeiro; aos 3 s, o próximo passo: "Ver a resolução"
           // quando a boca para, a pele da festa volta à da matéria e ele vira imagem parada, de rosto calmo
@@ -915,19 +945,19 @@ export function cenasDeEstudo(kit) {
             await m.diz('Isso. Você não caiu na troca de hipotônico por hipertônico.', { vez, onde: 'frente', aoFimDaFala: parou });
           } else {                                            // sequência de acertos: gesto médio, de 1 segundo, com as listras acesas
             m.expressao('alegre');                            // a boca aberta do vídeo: só durante o gesto
-            tenta(m.gesto('eureca', { vez }));                // o clarão é o do próprio gesto
+            tenta(m.gesto('eureca', { vez, forcaDoRosto: 0.55 }));                // o clarão é o do próprio gesto
             await m.espera(900, vez);
             m.expressao('simpatico');                         // volta ao rosto de todo dia antes de começar a falar
             await m.diz('Terceiro acerto seguido em Citologia. Que tal subir o nível?', { vez, onde: 'frente', aoFimDaFala: parou });
           }
         },
         bloco: async vez => {                                 // o degrau mais alto: 3 segundos de festa, só no fim de um bloco. Movimento: 0,4 + 1,25 + 1,75 + 0,4 = 3,8 s
-          m.tamanho(320); m.vira(-1); m.poe(900, 284);
+          m.tamanho(NO_SITE.leve); m.vira(-1); m.poe(NA_CAPA.x, NA_CAPA.y);
           await m.visual({ cor: corDaMateria('bio', c.escuro), ...CONTENTE }, { onda: 'direto', ms: 0 });
           olhaOAluno(vez, 495, 832, 3400);                    // olha o aluno durante a festa; quando ela acaba, o olho vai para o treino ("Começar treino")
           await m.espera(400, vez);
           m.expressao('alegre');                              // a boca aberta do vídeo: só na festa
-          await m.gesto('comemorar', { vez });                // dois pulos com o braço no alto: 1,25 s (o clarão é o do próprio gesto)
+          await m.gesto('comemorar', { vez, forcaDoRosto: 0.55 });                // dois pulos com o braço no alto: 1,25 s (o clarão é o do próprio gesto)
           await m.gesto('dancar', { vez });                   // e a dança: 1,75 s
           m.expressao('simpatico');
           await m.visual({ cor: corDaMateria('bio', c.escuro) }, { onda: 'direto', ms: 400, vez });
@@ -935,7 +965,7 @@ export function cenasDeEstudo(kit) {
           await m.diz('Treino fechado: 15 itens. Os erros de hoje voltam na revisão.', { vez, onde: 'costas', calado: true, aoFimDaFala: calou(vez) });
         },
         erro: async vez => {                                  // movimento: 0,9 + 3,64 de fala = 4,5 s (a leitura acaba antes, aos 4,2 s)
-          m.enquadra('busto', { tamanho: 96 }); m.vira(1); m.poe(1036, 740);
+          m.enquadra('busto', { tamanho: NO_SITE.busto }); m.vira(1); m.poe(1036, 740);
           await m.visual({ cor: corDaMateria('bio', c.escuro) }, { onda: 'direto', ms: 0 });
           m.expressao('acolhendo');                           // o sorriso baixa primeiro, antes de qualquer gesto, e fica assim
           m.olhaFrente();                                     // olha para o aluno
@@ -952,7 +982,7 @@ export function cenasDeEstudo(kit) {
           await m.diz('Você marcou a A. Olha ali em cima o que faltou nesse raciocínio.', { vez, onde: 'frente', gesto: 'encorajar', aoFimDaFala: calou(vez, leitura) });
         },
         treino: async vez => {                                // movimento: 0,6 + 2,58 de fala = 3,2 s
-          m.tamanho(320); m.vira(-1); m.poe(900, 284);       // o mesmo lugar e tamanho das cenas 2, 11 e 12
+          m.tamanho(NO_SITE.leve); m.vira(-1); m.poe(NA_CAPA.x, NA_CAPA.y);   // o mesmo lugar e tamanho das cenas 2, 11 e 12
           await m.visual({ cor: corDaMateria('bio', c.escuro) }, { onda: 'direto', ms: 0 });
           olhaOAluno(vez, 495, 832, 2600);                    // o apontar olha o aluno de novo no meio do gesto; aos 2,6 s o olho volta ao botão e fica
           await m.espera(600, vez);

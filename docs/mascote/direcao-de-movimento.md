@@ -15,6 +15,7 @@ Estado: 25/12/2026. Documento de direção. Nada daqui está no site. Ele mostra
 7. **"Mais tons, mais pintura".** Na tela: três tons por matéria, degradê e furta-cor. A cor vira gesto: clarão no acerto difícil, no terceiro seguido e no fim de bloco; onda ao trocar de matéria.
 8. **"Mais divertido com mais movimentos", "rosto simpático e feliz", "disposto a ensinar e a conversar", "tamanho", "ícones e o usuário nas abas".** Na tela: 46 gestos, rosto de todo dia sorrindo, balão de fala, três enquadramentos com tamanho por lugar e 31 interações, tela por tela.
 9. **"Mais rápido e mais fluido, mais divertido e animado", "elétrico, brincalhão, estudioso e interativo", "pesquisa profunda".** Na tela: o olho responde em até 0,1 s a cada ação do aluno sobre ele; nas telas leves, trejeitos curtos, mais frequentes na chegada e na brincadeira; ele brinca, lê, pensa e aponta. A pesquisa são três relatórios com fontes, conferidos por agentes separados.
+10. **"Ele está muito grande no site. Você precisa diminuí-lo." (25/12/2026)** Na tela: de corpo inteiro, 110 a 190 px ao lado de conteúdo (antes, 180 a 320); busto de 64 px (antes, 96); só o olho, 24 px. Sempre menor que o título e que a arte da tela (seção 6).
 
 **Resumo em uma frase:** ele responde rápido, para numa pose viva e sai de cena quando o aluno começa a pensar. Elétrico é reagir depressa ao aluno (evidência adaptada: Saerbeck e Bartneck; Gratch), em rajadas curtas, não o tempo todo. Se energia e atenção disputam, ganha a atenção.
 
@@ -74,7 +75,7 @@ O clique nele sempre rende uma resposta: um gesto, se ele está livre; no meio d
 
 **Sozinho, enquanto espera.** Por conta própria, o movimento de uma sequência dele dura no máximo 5 s; o balão, quando há, fica pelo tempo de leitura, com ele já parado. Depois, em tela leve (Início, capa da matéria, menu, página vazia), fica no parado vivo e faz um trejeito de bicho, sorteado, nunca o mesmo duas vezes seguidas: um curto, de menos de 1 s, a cada 5 a 10 s nos primeiros 30 s da tela e por 30 s depois de uma brincadeira do aluno (convenção; é o "mais movimentos" do dono); depois, um maior, de 1 a 2 s, a cada 15 a 30 s (convenção: AnimSchool). Só depois de 4 s de sossego, nunca no meio de roteiro, língua, fala ou troca de cor, nem ao lado de conteúdo de estudo (seção 9). No busto e no olho, o sorteio só tem trejeitos de cabeça e olho: saem `abanarCauda`, `apertarCaracol` e `enrolarCauda`. Gesto social só responde ao aluno ou marca uma fronteira (evidência adaptada: Gratch), e estalo de corpo inteiro também (convenção: NN/g). Com o aluno a energia sobe mais: ponteiro perto ou troca de tela pede olho e cabeça; clique, acerto ou fim de bloco pede corpo inteiro.
 
-**Quem puxa e quem segue** (convenção: Lasseter; só olho antes da cabeça tem medida, Ketter-Katz): olho (0 ms); cabeça, 40 a 160 ms depois (pode sair junto quando o olho já está no aluno e não muda de direção); corpo, 80 a 120 ms depois da cabeça; braço no ombro e, 40 a 80 ms depois, a mão; cauda, 40 a 80 ms depois do corpo; caracol da cauda por último.
+**Quem puxa e quem segue** (convenção: Lasseter; só olho antes da cabeça tem medida, Ketter-Katz): olho (0 ms); cabeça, 40 a 160 ms depois (pode sair junto quando o olho já está no aluno e não muda de direção); corpo, junto com a cabeça ou até 80 ms depois (em `convidar` e `aninhar` ele se abaixa 40 a 60 ms antes; no `tocaAqui` o corpo só entra no recuo do fim); braço no ombro, 20 a 150 ms depois da cabeça (260 no `espreguicar`; junto com ela só no agachar do `vibrar`), e a mão junto com o ombro ou até 130 ms depois; cauda, junto com o corpo ou até 260 ms depois dele; caracol junto com a cauda ou até 60 ms depois.
 
 O sorriso entra em cerca de 500 ms, nunca em menos de 150 (evidência adaptada: Krumhuber e Kappas). A cor nunca passa do alvo; o empalidecer do sono leva 1,7 s. Com o balão na tela, cauda e braço ficam quietos (convenção: Framestore).
 
@@ -92,13 +93,13 @@ O sorriso entra em cerca de 500 ms, nunca em menos de 150 (evidência adaptada: 
 |Cauda (`cauda`)|[110, 9]|330 ms|22%|
 |Caracol (`caracol`)|[70, 7]|410 ms|24%|
 
-A mola encolhe vai e vem rápido. Ciclo mínimo: boca 200 ms; mão 250; cabeça, braço e corpo 300; cauda 450; caracol 600. Por isso os tremores rápidos (`tremelique`, `sacudir`) não passam pela mola: o motor mexe a peça direto.
+A mola encolhe vai e vem rápido. Ciclo mínimo: boca 200 ms; mão 220; cabeça 210 a 250 nos acenos curtos (`rir`, `anotar`, `sim`, `acertou`, `vibrar`) e 300 nos demais; braço e corpo 300; cauda 450; caracol 600. Por isso os tremores rápidos (`tremelique`, `sacudir`) não passam pela mola: o motor mexe a peça direto.
 
 A piscada é à parte: fecha em 80, fica 40, abre em 140, total de 260 ms (evidência adaptada: Trutoiu, personagens humanos, 233 a 300 ms). No gesto em rampa o alvo desliza e a mola passa menos (cauda e caracol: rampas de 200 a 1.100 ms).
 
 ## 4. O rosto
 
-**Rosto de todo dia: `simpatico`.** Boca entreaberta, sorriso a cerca de 45% do máximo, olho sorrindo junto, pupila maior, brilho. Sorriso leve soma simpatia sem tirar competência (evidência adaptada: Wang 2017). A boca aberta do vídeo fica para sequência de acertos, fim de bloco, riso e fala.
+**Rosto de todo dia: `simpatico`.** Boca entreaberta, sorriso a cerca de 45% do máximo, olho sorrindo junto, pupila maior, brilho. Sorriso leve soma simpatia sem tirar competência (evidência adaptada: Wang 2017). O rosto alegre (a boca aberta do vídeo, parada) só aparece na sequência de acertos e na festa de fim de bloco, por até 4 segundos; fora disso a boca só abre no riso, no susto e enquanto ele fala.
 
 Valores de cada controle, como em `EXPRESSOES`; o que não aparece fica no neutro.
 
@@ -189,32 +190,36 @@ Regras da tabela (convenção): um gesto por vez; "sim" na última coluna é a m
 
 ## 6. Onde e de que tamanho
 
-**Três enquadramentos do mesmo vídeo** (convenção: GitHub, Duolingo e Atlassian):
-- **Só o olho:** 24 a 48 px. Mostra presença e direção do olhar; abaixo de 24 px vira um ponto.
-- **Busto:** 64 a 200 px de altura. Mostra sorriso, piscada e fala, sem braço nem cauda.
-- **Corpo inteiro:** quadro de 240 a 560 px de largura. Mostra braço, cauda e postura.
+**Decisão do dono (25/12/2026): "Ele está muito grande no site. Você precisa diminuí-lo."** Ao lado de conteúdo, todo tamanho caiu para cerca de 60% do que era. A regra que fica: **ele é sempre menor que o título e que a arte da tela; maior, só quando ele próprio é a ilustração da tela** (página vazia, erro, boas-vindas, fim de bloco). Os tamanhos moram numa tabela só, `NO_SITE`, em `laboratorio/cenas.js`. A cena 11 mostra cada um sobre a foto da tela; a cena 9 tem o botão "No site, 190 px", para ver cada gesto nesse tamanho.
 
-Troca (convenção): lugar com menos de 240 px de largura, busto; com menos de 64 px de altura, só o olho. Corpo inteiro abaixo de 240 px só onde o assunto é o corpo, não o rosto: correção (236 px), dormindo no menu (196), sobre os cartões (220) e escondido (180 a 215). Vale a largura do lugar (menu, cartão, coluna), não a da tela. O motor não troca sozinho: a cena escolhe. Em tela comum, o corpo inteiro só mostra o rosto de 160 px para cima, e até 240 px no limite. Cada lugar tem um tamanho só, igual em 1280 e 1440 px.
+**Três enquadramentos do mesmo vídeo** (convenção: GitHub, Duolingo e Atlassian):
+- **Só o olho:** 24 px no site (a régua do laboratório vai de 16 a 48). Mostra presença e direção do olhar; abaixo de 24 px vira um ponto.
+- **Busto:** 64 px no site (a régua vai de 48 a 128; o vídeo aguenta até 200). Mostra sorriso, piscada e fala, sem braço nem cauda. No busto de 64 px o rosto tem o tamanho que teria num corpo inteiro de 187 px.
+- **Corpo inteiro:** quadro de 110 a 190 px de largura ao lado de conteúdo; 250 px, e até 340, quando ele é a ilustração da tela. O corpo visível ocupa 82% da largura do quadro e tem de altura 47% dela: a 190 px, cerca de 156 × 88 px.
+
+Troca (convenção): onde o rosto precisa ser lido em pouco espaço, busto; com menos de 64 px de altura, só o olho. Vale a largura do lugar (menu, cartão, coluna), não a da tela. O motor não troca sozinho: a cena escolhe. Cada lugar tem um tamanho só, igual em 1280 e 1440 px.
 
 **Por lugar** (convenção: medidas de Duolingo, GitHub e TunnelBear; valores do laboratório):
-1. Item de menu ou cabeçalho estreito: só o olho, 24 a 48 px (30 no laboratório).
-2. Poleiro no pé do menu lateral: busto de 96 px; de corpo inteiro ali, só dormindo (196 px) ou escondido.
-3. Correção, duas saídas para o dono escolher: busto de 96 px no espaço livre do painel, com balão, ou corpo de 236 px no pé do painel, sem balão.
-4. Espiando por trás de um cartão: corpo de 220 px cortado pela borda.
-5. Início, no vão do cartão "Sua prova", e capa da matéria: corpo inteiro de 320 px (ao lado de um cartão, de 240 a 320). No cartão de tema (196 px) ele não cabe.
-6. Entrada: corpo de 270 px sobre a borda de cima do cartão de entrada.
-7. Página vazia, erro, busca sem resultado: corpo de 420 px.
-8. Boas-vindas, fim de bloco, depois do simulado: corpo de até 560 px.
-9. Página de questão durante a leitura: nenhum.
+1. Item de menu ou cabeçalho estreito: só o olho, 24 px.
+2. Poleiro no pé do menu lateral: busto de 64 px; de corpo inteiro ali, só dormindo (120 px) ou escondido.
+3. Correção, duas saídas para o dono escolher: busto de 64 px no espaço livre do painel, com balão, ou corpo de 140 px no pé do painel, sem balão.
+4. Sobre os cartões da Revisão, espiando por trás da borda e andando em cima: corpo de 130 px.
+5. Início, no canto do cartão "Sua prova", e capa da matéria: corpo inteiro de 190 px. No cartão de tema ele não entra: aponta da capa.
+6. Entrada: corpo de 160 px sobre a borda de cima do cartão de entrada.
+7. Escondido (esconde-esconde): 110 a 130 px, conforme o esconderijo.
+8. Página vazia, erro, busca sem resultado: corpo de 250 px. Ali ele é a ilustração.
+9. Boas-vindas, fim de bloco, depois do simulado: corpo de até 340 px (direção, ainda sem cena no laboratório).
+10. Página de questão durante a leitura: nenhum.
 
-**O menor tamanho em que cada coisa se lê:**
-- Sorriso: busto de 64 px, recomendado 76; corpo inteiro de 240 px. O rosto feliz resiste bem à redução (evidência adaptada: Du e Martinez, rosto humano de frente).
-- Piscada e boca que fala: busto de 76 px; corpo de 240 px (convenção).
+**O que se lê em cada tamanho** (em px do aparelho: tela comum conta 1 por px da página; tela de alta definição, 2):
+- Corpo inteiro abaixo de 90 px: só a silhueta. De 90 a 160: pose e cor, sem rosto. De 160 a 240: rosto no limite. De 240 para cima: rosto e textura.
+- No tamanho do site (110 a 190 px), em tela comum, quem leva a expressão é a pose, o braço, a cauda, a cabeça e a cor. Sorriso, piscada e boca que fala ficam no limite; olho que sorri (`palpBaixo`) e pupila não se leem. Por isso, onde ele fala ou acolhe, entra o busto com o balão.
+- Sorriso: busto de 64 px, recomendado 76. O rosto feliz resiste bem à redução (evidência adaptada: Du e Martinez, rosto humano de frente).
+- Piscada e boca que fala: busto de 76 px; no busto de 64 px do site ficam no limite em tela comum e leem-se em tela de alta definição (convenção).
 - Acolhimento, dúvida, surpresa: busto de 128 px; abaixo disso, precisam do corpo ou do balão (evidência adaptada: Du e Martinez).
-- Olho que sorri (`palpBaixo`) e pupila: corpo de 420 px; busto de 128 px para o olho que sorri e de 180 px para a pupila (convenção).
-- Área de clique: 44 × 44 px no laboratório; o mínimo da norma é 24 × 24 (evidência: W3C).
+- Área de clique: 44 × 44 px no laboratório, mesmo quando o desenho é menor; o mínimo da norma é 24 × 24 (evidência: W3C).
 
-No tamanho pequeno, quem leva a expressão é sorriso, cabeça, corpo e cor. No vídeo ele olha para a direita; o laboratório o espelha conforme o lugar (na capa da matéria, virado para o título). Espelhar troca as manchas de lado; é decisão do dono.
+No vídeo ele olha para a direita; o laboratório o espelha conforme o lugar (na capa da matéria, virado para o título). Espelhar troca as manchas de lado; é decisão do dono.
 
 ## 7. Com os ícones e nas abas
 
@@ -348,7 +353,7 @@ Nunca: "Você é um gênio!", "Parabéns!" sozinho, "Fácil, né?", "Errou de no
 **Limites do boneco de recorte.**
 - Girar peça rígida preserva as escamas; esticar deforma. Por isso a cabeça só gira 9 graus para cada lado.
 - Os pés só pisam no vídeo de andar; inclinar além de 2 graus os tira do chão.
-- O pulo é pequeno: 1 a 2 px na tela, com ele a 320 px.
+- O pulo é pequeno: 1 a 2 px na tela. Abaixo de 320 px de largura ele sobe na tela o mesmo que subiria a 320, para não sumir no tamanho do site.
 - `anda()` só vai para a frente; para voltar, ele some e reaparece.
 - A língua só sai com caminho livre e de até uma largura dele; senão, ele aponta com a mão ou só mira.
 - De boca aberta o braço sobe até 20 graus (`oi`, `vibrar` e `comemorar` usam 18): acima, a mão vai para trás do queixo. O caracol aperta até uns 30 (`enrolarCauda`, 26; `apertarCaracol` e `aninhar`, 24): acima, a ponta da cauda dobra num bico.

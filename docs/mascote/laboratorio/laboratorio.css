@@ -70,7 +70,8 @@ main { display: flex; flex-direction: column; gap: 24px; }
 /* a barra da cena: os botões e o aviso moram juntos, logo acima do palco */
 .cena-barra { display: flex; flex-direction: column; gap: 8px; }
 .cena-botoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.cena-botoes:empty { display: none; }
+.cena-botoes:empty:not([style*="min-height"]) { display: none; }
+.cena-botoes button { scroll-margin-block: 8px; }
 /* o aviso tem o lugar de uma linha sempre reservado: o palco não pula quando ele aparece ou some */
 .palco-aviso { margin: 0; min-height: calc(1.5em + 16px); padding: 8px 12px; border-radius: 10px; background: var(--botao); color: var(--botao-texto); font-size: 14px; }
 .palco-aviso[data-vazio="sim"] { visibility: hidden; }
@@ -80,7 +81,7 @@ main { display: flex; flex-direction: column; gap: 24px; }
 @media (min-width: 1100px) {
   .cena-barra { position: sticky; top: 0; z-index: 20; margin: -7px 0; padding: 7px 0; background: var(--papel); }
   /* o foco do teclado que entra no palco para abaixo da barra presa (até três linhas de botões), nunca atrás dela */
-  .palco button, .palco input, .palco [tabindex] { scroll-margin-top: 200px; }
+  .palco button, .palco input, .palco [tabindex] { scroll-margin-top: 200px; scroll-margin-bottom: 12px; }
 }
 .botao { border: 1px solid var(--botao); background: var(--botao); color: var(--botao-texto); border-radius: 10px; padding: 8px 14px; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .12s var(--curva), opacity .16s; }
 .botao:hover { opacity: .88; }
@@ -91,7 +92,7 @@ main { display: flex; flex-direction: column; gap: 24px; }
 .pastilha { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid var(--folha); box-shadow: 0 0 0 1px var(--linha); cursor: pointer; transition: transform .12s var(--curva); }
 .pastilha:hover { transform: scale(1.1); }
 .pastilha[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tinta); }
-.pastilha:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.pastilha[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; }
 /* o motivo de um botão desligado: só o leitor de tela lê */
 .motivo { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .grupo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -99,7 +100,7 @@ main { display: flex; flex-direction: column; gap: 24px; }
 .contagem { font-weight: 600; font-variant-numeric: tabular-nums; padding: 0 6px; }
 
 /* o palco: 1440 x 900 do site, encolhido para caber na largura */
-.palco-caixa { position: relative; width: 100%; border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: var(--vazio); }
+.palco-caixa { position: relative; width: 100%; aspect-ratio: 1440 / 900; border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: var(--vazio); }
 .palco { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; overflow: hidden; background: var(--papel); }
 .palco .tela { position: absolute; inset: 0; z-index: 0; width: 1440px; height: 900px; display: block; opacity: 0; transition: opacity .18s linear; user-select: none; -webkit-user-drag: none; }
 .palco .tela.viva { z-index: 1; opacity: 1; }
@@ -111,8 +112,8 @@ main { display: flex; flex-direction: column; gap: 24px; }
 .zona:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 .mascote-moldura { z-index: 3; }
 .palco[data-movimento="desligado"] .mascote-moldura { display: none; }
-.botao:disabled { opacity: .45; cursor: not-allowed; }
-.botao:disabled:hover { opacity: .45; border-color: var(--linha); }
+.botao[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.botao[aria-disabled="true"]:hover { opacity: .45; border-color: var(--linha); }
 /* cena com muitos botões (os gestos): a lista fica ao lado do palco, com rolagem própria, para o botão e o gesto caberem na mesma janela.
    Ali a barra não prende: o aviso fica acima do palco, na coluna da esquerda, e a lista ao lado, com a altura do palco. */
 @media (min-width: 1100px) {
@@ -122,7 +123,7 @@ main { display: flex; flex-direction: column; gap: 24px; }
   .vitrine.botoes-ao-lado .cena-barra { display: contents; }
   .vitrine.botoes-ao-lado .palco-aviso { grid-column: 1; grid-row: 2; }
   .vitrine.botoes-ao-lado .palco-caixa { grid-column: 1; grid-row: 3; }
-  .vitrine.botoes-ao-lado .cena-botoes { grid-column: 2; grid-row: 3; max-height: var(--altura-palco, 600px); overflow-y: auto; align-content: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--linha); border-radius: 14px; background: var(--folha); }
+  .vitrine.botoes-ao-lado .cena-botoes { grid-column: 2; grid-row: 3; max-height: var(--altura-palco, 600px); overflow-y: auto; scroll-padding-block: 8px; align-content: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--linha); border-radius: 14px; background: var(--folha); }
   .vitrine.botoes-ao-lado .cena-botoes .grupo { width: 100%; }
   .vitrine.botoes-ao-lado .cena-botoes .grupo-nome { width: 100%; }
   .vitrine.botoes-ao-lado .cena-botoes .botao { padding: 6px 10px; font-size: 14px; }
