@@ -6,8 +6,9 @@ const casas = AREAS_MAT.flatMap((a) => a.casas.map((c) => c.nome));
 const textos = (svg: string) => [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
 
 describe('cenas do tabuleiro de Matemática', () => {
-  it('cada cena é de uma casa que existe no tabuleiro', () => {
-    for (const nome of Object.keys(CENAS_MAT)) expect(casas).toContain(nome);
+  it('as 30 casas têm cena, e cada cena é de uma casa que existe no tabuleiro', () => {
+    expect(Object.keys(CENAS_MAT).sort()).toEqual([...casas].sort());
+    expect(casas).toHaveLength(30);
   });
 
   it('toda cena desenha do começo ao fim sem número quebrado, e o último quadro é a figura completa', () => {
@@ -115,5 +116,77 @@ describe('cenas do tabuleiro de Matemática', () => {
       const t = [...CENAS_MAT['Teoria dos conjuntos'].quadro(s).matchAll(/x="([\d.]+)" y="([\d.]+)"[^>]*>3</g)].map((m) => [+m[1], +m[2]]);
       if (t.length === 2 && Math.abs(t[0][0] - t[1][0]) > 5) expect(Math.abs(t[0][0] - t[1][0]) > 22 || Math.abs(t[0][1] - t[1][1]) > 20, s.toFixed(2)).toBe(true);
     }
+  });
+
+  it('Segmento, isometrias, Geometria espacial, cônicas e contagem: as medidas do desenho fecham', () => {
+    const fig = (n: string, s = CENAS_MAT[n].dur) => CENAS_MAT[n].quadro(s);
+    const fim = (n: string) => textos(fig(n));
+    // razão 8 : 4 = 2, e a barra de AS é feita de dois pedaços iguais a SB
+    expect(fim('Razão de divisão de segmento')).toEqual(expect.arrayContaining(['AS', 'SB', '8', '4', '= 2']));
+    expect((fig('Razão de divisão de segmento').match(/h80v16h-80Z/g) || []).length).toBe(3);
+    const pt = (svg: string, c: string) => [...svg.matchAll(new RegExp(`<circle class="${c}" cx="([\\d.]+)" cy="([\\d.]+)"`, 'g'))].map((m) => [+m[1], +m[2]]);
+    const [A, B, P] = pt(fig('Razão de divisão de segmento'), 'c-p[^"]*');
+    expect((P[0] - A[0]) / (B[0] - P[0])).toBe(2);
+    // isometrias: só deslocar, girar 90° e virar (escala −1): nada muda de tamanho no fim
+    const iso = fig('Isometrias');
+    expect(iso).toMatch(/rotate\(-90 0 0\)/); expect(iso).toMatch(/scale\(-1\.000 1\)/); expect(iso.match(/scale\(/g)).toHaveLength(1);
+    // três cones = um cilindro: o nível sobe um terço da altura por cone
+    const nivel = (s: number) => { const m = fig('Geometria espacial', s).match(/d="M32 ([\d.]+)V178A42 8/); return m && fig('Geometria espacial', s).includes(`${m[0]} 0 0 0 116 178V${m[1]}Z`) ? 178 - +m[1] : 0; };
+    expect([nivel(0.8), nivel(2.0), nivel(3.4), nivel(6)].map((v) => +(v / 70).toFixed(2))).toEqual([0, 0.33, 0.67, 1]);
+    expect(fim('Geometria espacial')).toEqual(expect.arrayContaining(['V do cone', '=', 'A · h', '3']));
+    // Euler no cubo: 8 vértices desenhados, 12 arestas (as tracejadas são as de trás) e 6 faces
+    const cubo = fig('Geometria posicional e poliedros');
+    expect((cubo.match(/<circle /g) || []).length).toBe(8); expect((cubo.match(/<path class="c-(l|pj)"/g) || []).length).toBe(12);
+    expect(8 - 12 + 6).toBe(2); expect(fim('Geometria posicional e poliedros')).toEqual(['8', 'vértices', '12', 'arestas', '6', 'faces', '8 − 12 + 6', '= 2']);
+    // pirâmide: o triângulo tirado de dentro é retângulo, com h e a na mesma escala (6 e 3)
+    const tri = fig('Pirâmide regular e inscrições').match(/<path class="c-l" d="M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)Z"/)!.slice(1).map(Number);
+    expect(tri[0]).toBe(tri[2]); expect(tri[3]).toBe(tri[5]); expect((tri[3] - tri[1]) / (tri[4] - tri[2])).toBe(2);
+    // elipse: em todo instante, a soma das distâncias aos focos é 2a = 180 e os dois pedaços da barra são essas distâncias
+    for (let s = 0.6; s <= 5.8; s += 0.05) {
+      const q = fig('Cônicas', s), [x, y] = pt(q, 'c-p')[0], d1 = Math.hypot(x - 96, y - 78), d2 = Math.hypot(x - 204, y - 78);
+      expect(d1 + d2, s.toFixed(2)).toBeCloseTo(180, 1);
+      const barra = [...q.matchAll(/160h([\d.]+)v13/g)].map((m) => +m[1]);
+      expect(barra[0]).toBeCloseTo(d1, 1); expect(barra[1]).toBeCloseTo(d2, 1);
+    }
+    // 3 camisas x 2 calças: 6 combinações, mais as 3 camisas e as 2 calças de amostra
+    expect((fig('Análise combinatória').match(/d="M-7 0/g) || []).length).toBe(3 + 6);
+    expect((fig('Análise combinatória').match(/d="M-9 0H9/g) || []).length).toBe(2 + 6);
+    expect(fim('Análise combinatória')).toEqual(['3 × 2 = 6']);
+  });
+
+  it('Contagem, estatística e Álgebra avançada: as contas fecham', () => {
+    const fig = (n: string, s = CENAS_MAT[n].dur) => CENAS_MAT[n].quadro(s);
+    const fim = (n: string) => textos(fig(n));
+    // Pascal: as linhas são os coeficientes binomiais
+    const bin = (n: number, k: number): number => (k === 0 || k === n ? 1 : bin(n - 1, k - 1) + bin(n - 1, k));
+    const linhas = [0, 1, 2, 3, 4].flatMap((n) => Array.from({ length: n + 1 }, (_, k) => String(bin(n, k))));
+    expect(fim('Fatorial e binômio de Newton')).toEqual([...linhas, '3 + 3 = 6']);
+    // dois dados: 36 casas; as marcadas são exatamente os pares de soma 7
+    const dados = fig('Probabilidade');
+    expect((dados.match(/h22v22/g) || []).length).toBe(36);
+    const marcas = [...dados.matchAll(/<circle class="c-p" cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => [(+m[2] - 36) / 24 + 0.5, (+m[1] - 32) / 24 + 0.5]);
+    expect(marcas).toHaveLength(6); for (const [a, b] of marcas) expect(a + b).toBe(7);
+    let sete = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a + b === 7) sete++;
+    expect(sete).toBe(6); expect(6 / 36).toBe(1 / 6);
+    // nos dados, o par mostrado sempre soma 7
+    for (let s = 1.5; s <= 5.8; s += 0.05) expect((fig('Probabilidade', s).match(/c-p c-p2/g) || []).length, s.toFixed(2)).toBe(7);
+    // média: 16 blocos no começo e no fim; no fim, 4 em cada coluna
+    expect((2 + 6 + 3 + 5) / 4).toBe(4);
+    const colunas = (s: number) => { const c: Record<string, number> = {}; for (const m of fig('Estatística', s).matchAll(/<path class="c-a[^>]*d="M([\d.]+) /g)) c[m[1]] = (c[m[1]] || 0) + 1; return c; };
+    expect(Object.values(colunas(1.2))).toEqual(expect.arrayContaining([2, 6, 3, 5])); expect(Object.values(colunas(5.4))).toEqual([4, 4, 4, 4]);
+    // produto de matrizes
+    const A = [[1, 2], [3, 4]], B = [[2, 0], [1, 3]], C = A.map((l) => [0, 1].map((j) => l[0] * B[0][j] + l[1] * B[1][j]));
+    expect(C).toEqual([[4, 6], [10, 12]]);
+    expect(fim('Álgebra linear')).toEqual(expect.arrayContaining(['4', '6', '10', '12', '×', '+']));
+    // Briot-Ruffini: x² − 5x + 7 = (x − 2)(x − 3) + 1
+    for (const x of [-2, 0, 1, 2, 5]) expect(x * x - 5 * x + 7).toBe((x - 2) * (x - 3) + 1);
+    expect(fim('Polinômios')).toEqual(expect.arrayContaining(['+ 2', '− 3', '− 6', 'quociente x − 3', 'resto 1']));
+    // cúbica: os três pontos marcados estão no eixo x, em −1, 1 e 2
+    const r = [...fig('Equações polinomiais').matchAll(/<circle class="c-p" cx="([\d.]+)" cy="84"/g)].map((m) => (+m[1] - 118) / 46);
+    expect(r).toEqual([-1, 1, 2]);
+    // potências de i: cada conta da lista é um giro de 90°
+    const vezesI = ([a, b]: number[]) => [-b || 0, a]; let z = [1, 0]; const nome = ([a, b]: number[]) => (b ? (b > 0 ? 'i' : '−i') : a > 0 ? '1' : '−1');
+    for (let k = 0; k < 4; k++) { const w = vezesI(z); expect(fim('Números complexos')).toContain(`${nome(z)} · i = ${nome(w)}`); z = w; }
+    expect(z).toEqual([1, 0]);
   });
 });
