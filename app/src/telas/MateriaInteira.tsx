@@ -13,6 +13,7 @@ import { IcoSep, SetaE, useCobreCasca } from '../ui/revisao-livro/comum';
 import { Marcado, Tabuleiro } from '../ui/revisao-livro/Tabuleiro';
 import { RevisaoGeralTela } from './RevisaoGeral';
 import '../estilo/livro.css';
+import '../estilo/tabuleiro.css';
 
 /** As paradas de cada tópico com lição em passos (para saber se a lição está toda lida). */
 function useParadas(m: MateriaId, ids: readonly string[] | undefined): Record<string, string[]> | null {
@@ -161,7 +162,7 @@ export function MateriaInteiraTela() {
 
       {/* div, não <main>: a tela já fica dentro do <main id="principal"> da casca (uma região principal só para o leitor de tela) */}
       <div id="lv-conteudo" className="lv-main" tabIndex={-1} ref={mainRef}>
-        <Tabuleiro mi={mi} nomeMateria={info.nome} foco={foco} achado={achado} troca={troca} filtro={filtro}
+        <Tabuleiro mi={mi} nomeMateria={info.nome} foco={foco} achado={achado} troca={troca} filtro={filtro} comecou={temUlt}
           rotaTopico={(id) => rotaLivro(m, id)} rotaContinuar={cont ? rotaLivro(m, cont.id) : rotaSumario(m)} onFoca={foca} />
       </div>
     </div>
