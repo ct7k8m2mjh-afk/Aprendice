@@ -10,14 +10,14 @@ const rot = { c: 'c-r' }, forte = { c: 'c-m c-mf' };
 const conjuntos: Cena = {
   dur: 4.6,
   legenda: 'Cada conjunto está dentro do seguinte.',
-  desc: 'Quatro caixas, uma dentro da outra: naturais, com o 7; inteiros, com o menos 3; racionais, com um meio; reais, com raiz de 2 e pi.',
+  desc: 'Quatro caixas, uma dentro da outra: naturais, com o 7; inteiros, com o menos 3; racionais, com um meio; reais, com raiz de 2 e pi fora da caixa dos racionais, porque são irracionais.',
   quadro: (s) => {
     const caixa = (x: number, y: number, w: number, h: number, a: number, c: string) =>
       area(`M${x + 14} ${y}h${w - 28}a14 14 0 0 1 14 14v${h - 28}a14 14 0 0 1 -14 14h${-(w - 28)}a14 14 0 0 1 -14 -14v${-(h - 28)}a14 14 0 0 1 14 -14Z`, em(s, a, a + 0.5), c);
     const pi = em(s, 3.7, 4.2);
     return caixa(6, 6, 288, 188, 3.0, 'c-a c-a0') + caixa(18, 30, 212, 152, 2.0, 'c-a') + caixa(30, 58, 140, 112, 1.0, 'c-a c-a2') + caixa(42, 92, 76, 66, 0, 'c-a c-a3')
       + txt(80, 113, 'Naturais', em(s, 0.2, 0.6), { c: 'c-r c-esc' }) + txt(80, 147, '7', em(s, 0.4, 0.8))
-      + txt(160, 80, 'Inteiros', em(s, 1.2, 1.6), { ...rot, a: 'end' }) + txt(142, 140, '−3', em(s, 1.4, 1.8))
+      + txt(160, 80, 'Inteiros', em(s, 1.2, 1.6), { c: 'c-r c-esc', a: 'end' }) + txt(142, 140, '−3', em(s, 1.4, 1.8))
       + txt(220, 52, 'Racionais', em(s, 2.2, 2.6), { ...rot, a: 'end' }) + fracao(200, 112, 1, 2, em(s, 2.4, 2.8))
       + txt(284, 28, 'Reais', em(s, 3.2, 3.6), { ...rot, a: 'end' }) + raiz(244, 96, 16, em(s, 3.4, 3.9)) + txt(270, 96, '2', em(s, 3.5, 3.9))
       + risco('M250 134h22M256 134v18M267 134v13q0 5 5 5', pi, 'c-l c-fino c-tinta');
@@ -75,16 +75,17 @@ const funcaoIntro: Cena = {
 
 /** Equações e sistemas: o que troca de lado troca de operação */
 const equacoes: Cena = {
-  dur: 5.6,
+  dur: 6.0,
   legenda: 'O que soma passa subtraindo; o que multiplica passa dividindo.',
-  desc: 'A equação 2x mais 3 igual a 11 resolvida em passos: o 3 passa para o outro lado subtraindo, 2x igual a 11 menos 3; o 2 passa dividindo, x igual a 8 sobre 2; x igual a 4.',
+  desc: 'A equação 2x mais 3 igual a 11 resolvida em passos: o 3 passa para o outro lado subtraindo, 2x igual a 11 menos 3; a conta dá 2x igual a 8; o 2 passa dividindo, x igual a 8 sobre 2; x igual a 4.',
   quadro: (s) => {
-    const l1 = em(s, 0, 0.5), l2 = em(s, 1.0, 1.5), vai3 = em(s, 1.3, 2.3), l3 = em(s, 2.9, 3.4), vai2 = em(s, 3.2, 4.1), l4 = em(s, 4.6, 5.1);
+    const l1 = em(s, 0, 0.5), l2 = em(s, 1.0, 1.5), vai3 = em(s, 1.3, 2.3), l3 = em(s, 2.9, 3.4), vai2 = em(s, 3.8, 4.6), barra = em(s, 4.4, 4.7), l4 = em(s, 5.1, 5.6);
     return txt(96, 34, '2x', l1) + txt(140, 34, '+ 3', l1) + txt(178, 34, '=', l1) + txt(210, 34, '11', l1)
       + txt(96, 78, '2x', l2) + txt(136, 78, '=', l2) + txt(170, 78, '11', l2)
       + (vai3 > 0 ? viaja(140, 34, 214, 78, vai3 < 0.5 ? '+ 3' : '− 3', vai3) : '')
-      + txt(108, 134, 'x', l3) + txt(138, 134, '=', l3) + txt(178, 126, '8', l3) + reta(164, 132, 192, 132, l3, 'c-l c-fino c-tinta')
-      + (vai2 > 0 ? viaja(90, 78, 178, 156, '2', vai2, { arco: -16 }) : '')
+      // linha 3: nasce como 2x = 8; depois o 2 sai do 2x e desce para baixo do 8, e a barra surge quando ele chega
+      + (vai2 > 0 ? txt(108, 134, 'x', 1) : txt(104, 134, '2x', l3)) + txt(138, 134, '=', l3) + txt(178, 134 - 8 * barra, '8', l3) + reta(164, 132, 192, 132, barra, 'c-l c-fino c-tinta')
+      + (vai2 > 0 ? viaja(97, 134, 178, 156, '2', vai2, { arco: -14 }) : '')
       + txt(150, 192, 'x = 4', l4, { ...forte, t: 34 });
   },
 };
@@ -92,7 +93,7 @@ const equacoes: Cena = {
 /** Funções: a parábola, as raízes e o vértice */
 const funcoes: Cena = {
   dur: 4.6,
-  legenda: 'A parábola corta o eixo x nas raízes e vira no vértice.',
+  legenda: 'As raízes ficam no eixo x; o vértice é o ponto mais baixo.',
   desc: 'Parábola de y igual a x ao quadrado menos 4x mais 3, com as raízes 1 e 3 marcadas no eixo x e o vértice no ponto 2, menos 1.',
   quadro: (s) => {
     const ox = 40, oy = 128, u = 30;
@@ -114,7 +115,7 @@ const triangulos: Cena = {
     return area('M54 86h42v42h-42Z', q9) + area('M96 128h56v56h-56Z', q16) + area('M96 86L152 128L194 72L138 30Z', q25, 'c-a c-a2')
       + risco('M96 128L152 128L96 86Z', em(s, 0, 0.8)) + risco('M96 118h10v10', em(s, 0.6, 0.9), 'c-l c-fino')
       + txt(75, 115, 9, q9) + txt(124, 165, 16, q16) + txt(145, 88, 25, q25)
-      + txt(246, 122, '3² + 4² = 5²', em(s, 3.3, 3.8), { t: 24 }) + txt(246, 164, '9 + 16 = 25', em(s, 4.0, 4.5), { ...forte, t: 26 });
+      + txt(238, 122, '3² + 4² = 5²', em(s, 3.3, 3.8), { t: 24 }) + txt(238, 164, '9 + 16 = 25', em(s, 4.0, 4.5), { ...forte, t: 24 });
   },
 };
 
@@ -132,24 +133,26 @@ const trigonometria: Cena = {
     return risco(`M${cx + r} ${cy}a${r} ${r} 0 1 0 ${-2 * r} 0a${r} ${r} 0 1 0 ${2 * r} 0Z`, ini, 'c-l2') + reta(8, cy, 292, cy, ini, 'c-l2') + reta(cx, 46, cx, 154, ini, 'c-l2')
       + (ini >= 1 ? `<path class="c-pj" d="M${px.toFixed(1)} ${py.toFixed(1)}L${wx.toFixed(1)} ${py.toFixed(1)}"/><path class="c-l c-fino" d="M${cx} ${cy}L${px.toFixed(1)} ${py.toFixed(1)}"/><path class="c-l" d="M${px.toFixed(1)} ${cy}L${px.toFixed(1)} ${py.toFixed(1)}"/>`
         + (onda ? `<path class="c-l" d="${onda}"/>` : '') + ponto(px, py, 1) + ponto(wx, py, 1, 'c-p c-p2', 4) : '')
-      + txt(x0 + larg + 2, cy - 12, '360°', em(s, 4.4, 4.8), { ...rot, a: 'end' }) + txt(x0 + 2, cy + 22, '0°', ini, { ...rot, a: 'start' });
+      + txt(x0 + larg + 2, cy + 68, '360°', em(s, 4.4, 4.8), { ...rot, a: 'end' }) + txt(x0, cy + 68, '0°', ini, rot);
   },
 };
 
 /** Geometria analítica: a distância entre dois pontos */
 const analitica: Cena = {
-  dur: 5.0,
+  dur: 5.4,
   legenda: 'A distância entre dois pontos sai por Pitágoras.',
-  desc: 'No plano cartesiano, os pontos A, em 1 e 1, e B, em 5 e 4. Um triângulo retângulo de catetos 4 e 3 liga os dois; a distância d é a hipotenusa: d ao quadrado é 4 ao quadrado mais 3 ao quadrado, então d é 5.',
+  desc: 'No plano cartesiano, os pontos A, em 1 e 1, e B, em 5 e 4, ligados pelo segmento d. Um triângulo retângulo de catetos 4 e 3 tem esse segmento como hipotenusa: d ao quadrado é 4 ao quadrado mais 3 ao quadrado, então d é 5.',
   quadro: (s) => {
     const ox = 30, oy = 176, u = 26, ax = ox + u, ay = oy - u, bx = ox + 5 * u, by = oy - 4 * u;
     return reta(16, oy, 190, oy, em(s, 0, 0.6), 'c-l2') + reta(ox, 190, ox, 16, em(s, 0.1, 0.7), 'c-l2')
-      + area(`M${ax} ${ay}L${bx} ${ay}L${bx} ${by}Z`, em(s, 2.4, 2.9))
-      + reta(ax, ay, bx, ay, em(s, 1.5, 2.0), 'c-l c-fino') + reta(bx, ay, bx, by, em(s, 2.0, 2.5), 'c-l c-fino') + reta(ax, ay, bx, by, em(s, 2.6, 3.3))
+      + area(`M${ax} ${ay}L${bx} ${ay}L${bx} ${by}Z`, em(s, 3.0, 3.5))
+      + reta(ax, ay, bx, ay, em(s, 2.2, 2.7), 'c-l c-fino') + reta(bx, ay, bx, by, em(s, 2.6, 3.1), 'c-l c-fino') + risco(`M${bx - 10} ${ay}v-10h10`, em(s, 3.0, 3.3), 'c-l c-fino')
+      + reta(ax, ay, bx, by, em(s, 1.4, 2.1))
       + ponto(ax, ay, em(s, 0.8, 1.1)) + ponto(bx, by, em(s, 1.0, 1.3))
-      + txt(ax - 10, ay - 8, 'A', em(s, 0.8, 1.2), { ...rot, a: 'end' }) + txt(bx, by - 12, 'B', em(s, 1.0, 1.4), rot)
-      + txt(mix(ax, bx, 0.5), ay + 22, 4, em(s, 1.7, 2.1), { t: 24 }) + txt(bx + 13, mix(ay, by, 0.5) + 8, 3, em(s, 2.2, 2.6), { t: 24 }) + txt(mix(ax, bx, 0.5) - 12, mix(ay, by, 0.5) - 8, 'd', em(s, 2.9, 3.3), { ...forte, t: 26 })
-      + txt(242, 76, 'd² = 4² + 3²', em(s, 3.4, 3.9), { t: 23 }) + txt(242, 118, 'd = 5', em(s, 4.1, 4.6), { ...forte, t: 32 });
+      + txt(ox + 6, ay + 21, 'A(1, 1)', em(s, 0.8, 1.2), { ...rot, a: 'start' }) + txt(bx, by - 12, 'B(5, 4)', em(s, 1.0, 1.4), rot)
+      + txt(mix(ax, bx, 0.5) - 12, mix(ay, by, 0.5) - 8, 'd', em(s, 1.8, 2.2), { ...forte, t: 26 })
+      + txt(mix(ax, bx, 0.68), ay + 22, 4, em(s, 2.4, 2.8), { t: 24 }) + txt(bx + 13, mix(ay, by, 0.5) + 8, 3, em(s, 2.8, 3.2), { t: 24 })
+      + txt(246, 96, 'd² = 4² + 3²', em(s, 3.7, 4.2), { t: 22 }) + txt(246, 138, 'd = 5', em(s, 4.5, 5.0), { ...forte, t: 32 });
   },
 };
 

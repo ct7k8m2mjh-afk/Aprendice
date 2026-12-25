@@ -3,7 +3,8 @@ import { CAIXA, type Cena as CenaDef } from './cenas/motor';
 
 /**
  * O quadro da carta do tabuleiro em que a ideia do capítulo acontece (ui/revisao-livro/cenas). Toca uma vez, termina com
- * a figura completa e fica parada; "Ver de novo" repete. Com "reduzir movimento", mostra direto a figura completa.
+ * a figura completa e fica parada; "Ver de novo" repete (o botão aparece no fim da primeira vez e não some mais: o foco do
+ * teclado fica nele durante a repetição). Com "reduzir movimento", mostra direto a figura completa.
  * `espera`: segundos antes de começar (na abertura do tabuleiro, espera as casas e o peão chegarem).
  */
 export function Cena({ cena, espera = 0.2 }: { cena: CenaDef; espera?: number }) {
@@ -14,8 +15,7 @@ export function Cena({ cena, espera = 0.2 }: { cena: CenaDef; espera?: number })
     const el = ref.current;
     if (!el) return;
     const parado = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (parado) { el.innerHTML = cena.quadro(cena.dur); setFim(false); return; }
-    setFim(false);
+    if (parado) { el.innerHTML = cena.quadro(cena.dur); return; }
     el.innerHTML = cena.quadro(0);
     let id = 0, t0 = 0;
     const atraso = vez === 0 ? espera : 0;

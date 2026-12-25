@@ -61,11 +61,15 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
     const el = (n: number) => tabRef.current?.querySelector<HTMLElement>(`.lv-casa[data-n="${n}"]`);
     const a = el(atual.n), peao = a?.querySelector<SVGElement>('.lv-peao');
     if (!a || !peao) return;
-    const de = (n: number) => { const c = el(n); return c ? [c.offsetLeft - a.offsetLeft, c.offsetTop - a.offsetTop] : [0, 0]; };
+    /* a casa atual está ampliada (--tb-sobe) e o peão anda dentro dela: a distância é dividida pela ampliação */
+    const sobe = parseFloat(getComputedStyle(a).getPropertyValue('--tb-sobe')) || 1;
+    const de = (n: number) => { const c = el(n); return c ? [(c.offsetLeft - a.offsetLeft) / sobe, (c.offsetTop - a.offsetTop) / sobe] : [0, 0]; };
     const [x1, y1] = de(atual.n - 2), [x2, y2] = de(atual.n - 1);
     peao.style.setProperty('--x1', x1 + 'px'); peao.style.setProperty('--y1', y1 + 'px');
     peao.style.setProperty('--x2', x2 + 'px'); peao.style.setProperty('--y2', y2 + 'px');
     peao.classList.add('lv-anda');
+    /* se a casa de antes está na linha de cima, o salto é baixo (estilo/tabuleiro.css, .lv-rente) */
+    if (anel.vagas[atual.n - 2].lin === 1) peao.classList.add('lv-rente');
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const casa = (c: CasaMateria): ReactNode => {
@@ -141,7 +145,7 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
                   </>}
               </p>
             </div>
-            {cena && <Cena cena={cena} espera={entra && troca === 0 ? 2.3 : 0.25} />}
+            {cena && <Cena cena={cena} espera={entra && troca === 0 ? (atual && atual.n >= 3 ? 2.3 : 1.2) : 0.25} />}
             <ol>
               {foco.topicos.map((t) => (
                 <li key={t.t.id}>
