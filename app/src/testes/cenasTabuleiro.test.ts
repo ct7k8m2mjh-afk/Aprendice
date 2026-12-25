@@ -38,7 +38,7 @@ describe('cenas do tabuleiro de Matemática', () => {
     expect(fim('Equações e sistemas')).toEqual(expect.arrayContaining(['2x', '+ 3', '11', '− 3', '8', '2', 'x = 4']));
     expect(2 * 4 + 3).toBe(11); expect((11 - 3) / 2).toBe(4);
     // Pitágoras com 3, 4 e 5
-    expect(fim('Triângulos')).toEqual(expect.arrayContaining(['9', '16', '25', '9 + 16 = 25']));
+    expect(fim('Introdução à Geometria plana')).toEqual(expect.arrayContaining(['3', '4', '5', '9', '16', '25', '9 + 16 = 25']));
     expect(3 * 3 + 4 * 4).toBe(5 * 5);
     // raiz de 49
     expect(fim('Radiciação')).toEqual(expect.arrayContaining(['7 × 7 = 49', '49', '= 7']));
@@ -56,9 +56,22 @@ describe('cenas do tabuleiro de Matemática', () => {
     expect(fim('Expressões numéricas e algébricas')).toEqual(expect.arrayContaining(['(a + b)²', '= a² + 2ab + b²']));
   });
 
-  it('o seno termina a volta onde começou', () => {
+  it('o seno dá a volta inteira e para em 60°, com a altura à vista nos dois desenhos', () => {
     const c = CENAS_MAT['Trigonometria'];
-    const p = c.quadro(c.dur).match(/<circle class="c-p" cx="([\d.]+)" cy="([\d.]+)"/)!;
-    expect([+p[1], +p[2]]).toEqual([108, 100]);
+    const pt = (s: number, cl: string) => { const p = c.quadro(s).match(new RegExp(`<circle class="${cl}" cx="([\\d.]+)" cy="([\\d.]+)"`))!; return [+p[1], +p[2]]; };
+    expect(pt(4.5, 'c-p')).toEqual([108, 100]);
+    expect(pt(c.dur, 'c-p')).toEqual([85, 60.16]);
+    expect(pt(c.dur, 'c-p c-p2')).toEqual([156.67, 60.16]);
+  });
+
+  it('nas equações nunca aparece uma igualdade falsa nem um sinal de menos na frente do 8', () => {
+    const c = CENAS_MAT['Equações e sistemas'];
+    // "2x = 11" só fica inteiro na tela depois que o − 3 chegou ao lado do 11
+    for (let s = 0; s < 2.15; s += 0.05) expect((c.quadro(s).match(/<text[^>]*y="78"[^>]*opacity="1"[^>]*>11</g) || []).length, `${s}`).toBe(0);
+    // a barra da fração nasce no meio do 8 e só depois que ele subiu
+    for (let s = 4.1; s < 4.8; s += 0.02) {
+      const b = c.quadro(s).match(/<path class="c-l c-fino c-tinta"[^>]*d="M([\d.]+) 132L([\d.]+) 132"/);
+      if (b) { expect((+b[1] + +b[2]) / 2).toBeCloseTo(178, 1); expect(c.quadro(s)).toMatch(/y="126"[^>]*>8</); }
+    }
   });
 });

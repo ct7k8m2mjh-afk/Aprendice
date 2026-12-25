@@ -15,7 +15,7 @@ const conjuntos: Cena = {
     const caixa = (x: number, y: number, w: number, h: number, a: number, c: string) =>
       area(`M${x + 14} ${y}h${w - 28}a14 14 0 0 1 14 14v${h - 28}a14 14 0 0 1 -14 14h${-(w - 28)}a14 14 0 0 1 -14 -14v${-(h - 28)}a14 14 0 0 1 14 -14Z`, em(s, a, a + 0.5), c);
     const pi = em(s, 3.7, 4.2);
-    return caixa(6, 6, 288, 188, 3.0, 'c-a c-a0') + caixa(18, 30, 212, 152, 2.0, 'c-a') + caixa(30, 58, 140, 112, 1.0, 'c-a c-a2') + caixa(42, 92, 76, 66, 0, 'c-a c-a3')
+    return caixa(6, 6, 288, 188, 3.0, 'c-a c-a0') + caixa(18, 30, 212, 152, 2.0, 'c-a c-fio') + caixa(30, 58, 140, 112, 1.0, 'c-a c-a2') + caixa(42, 92, 76, 66, 0, 'c-a c-a3')
       + txt(80, 113, 'Naturais', em(s, 0.2, 0.6), { c: 'c-r c-esc' }) + txt(80, 147, '7', em(s, 0.4, 0.8))
       + txt(160, 80, 'Inteiros', em(s, 1.2, 1.6), { c: 'c-r c-esc', a: 'end' }) + txt(142, 140, '−3', em(s, 1.4, 1.8))
       + txt(220, 52, 'Racionais', em(s, 2.2, 2.6), { ...rot, a: 'end' }) + fracao(200, 112, 1, 2, em(s, 2.4, 2.8))
@@ -77,14 +77,15 @@ const funcaoIntro: Cena = {
 const equacoes: Cena = {
   dur: 6.0,
   legenda: 'O que soma passa subtraindo; o que multiplica passa dividindo.',
+  // a linha 2 só aparece quando o − 3 chega (nunca se lê "2x = 11"); o 8 sobe antes e a barra abre do centro (nunca se lê "−8")
   desc: 'A equação 2x mais 3 igual a 11 resolvida em passos: o 3 passa para o outro lado subtraindo, 2x igual a 11 menos 3; a conta dá 2x igual a 8; o 2 passa dividindo, x igual a 8 sobre 2; x igual a 4.',
   quadro: (s) => {
-    const l1 = em(s, 0, 0.5), l2 = em(s, 1.0, 1.5), vai3 = em(s, 1.3, 2.3), l3 = em(s, 2.9, 3.4), vai2 = em(s, 3.8, 4.6), barra = em(s, 4.4, 4.7), l4 = em(s, 5.1, 5.6);
+    const l1 = em(s, 0, 0.5), l2 = em(s, 1.7, 2.2), vai3 = em(s, 1.3, 2.3), l3 = em(s, 2.9, 3.4), vai2 = em(s, 3.8, 4.6), sobe = em(s, 4.15, 4.4), barra = em(s, 4.4, 4.7), l4 = em(s, 5.1, 5.6);
     return txt(96, 34, '2x', l1) + txt(140, 34, '+ 3', l1) + txt(178, 34, '=', l1) + txt(210, 34, '11', l1)
       + txt(96, 78, '2x', l2) + txt(136, 78, '=', l2) + txt(170, 78, '11', l2)
       + (vai3 > 0 ? viaja(140, 34, 214, 78, vai3 < 0.5 ? '+ 3' : '− 3', vai3) : '')
       // linha 3: nasce como 2x = 8; depois o 2 sai do 2x e desce para baixo do 8, e a barra surge quando ele chega
-      + (vai2 > 0 ? txt(108, 134, 'x', 1) : txt(104, 134, '2x', l3)) + txt(138, 134, '=', l3) + txt(178, 134 - 8 * barra, '8', l3) + reta(164, 132, 192, 132, barra, 'c-l c-fino c-tinta')
+      + (vai2 > 0 ? txt(108, 134, 'x', 1) : txt(104, 134, '2x', l3)) + txt(138, 134, '=', l3) + txt(178, 134 - 8 * sobe, '8', l3) + reta(178 - 14 * barra, 132, 178 + 14 * barra, 132, barra > 0 ? 1 : 0, 'c-l c-fino c-tinta')
       + (vai2 > 0 ? viaja(97, 134, 178, 156, '2', vai2, { arco: -14 }) : '')
       + txt(150, 192, 'x = 4', l4, { ...forte, t: 34 });
   },
@@ -93,7 +94,7 @@ const equacoes: Cena = {
 /** Funções: a parábola, as raízes e o vértice */
 const funcoes: Cena = {
   dur: 4.6,
-  legenda: 'As raízes ficam no eixo x; o vértice é o ponto mais baixo.',
+  legenda: 'Raízes no eixo x; com a\u00a0>\u00a00, o vértice é o ponto mais baixo.',
   desc: 'Parábola de y igual a x ao quadrado menos 4x mais 3, com as raízes 1 e 3 marcadas no eixo x e o vértice no ponto 2, menos 1.',
   quadro: (s) => {
     const ox = 40, oy = 128, u = 30;
@@ -105,34 +106,40 @@ const funcoes: Cena = {
   },
 };
 
-/** Triângulos: os quadrados dos lados (Pitágoras, com 3, 4 e 5) */
-const triangulos: Cena = {
+/** Introdução à Geometria plana (é a casa do tópico M09.1, Teorema de Pitágoras): os quadrados dos lados, com 3, 4 e 5 */
+const pitagoras: Cena = {
   dur: 5.0,
   legenda: 'O quadrado da hipotenusa é a soma dos quadrados dos catetos.',
   desc: 'Triângulo retângulo de catetos 3 e 4 e hipotenusa 5, com um quadrado sobre cada lado: áreas 9, 16 e 25. Ao lado: 9 mais 16 é igual a 25.',
   quadro: (s) => {
     const q9 = em(s, 1.0, 1.5), q16 = em(s, 1.6, 2.1), q25 = em(s, 2.3, 3.0);
-    return area('M54 86h42v42h-42Z', q9) + area('M96 128h56v56h-56Z', q16) + area('M96 86L152 128L194 72L138 30Z', q25, 'c-a c-a2')
+    return '<g transform="translate(0 -9)">' + area('M54 86h42v42h-42Z', q9) + area('M96 128h56v56h-56Z', q16) + area('M96 86L152 128L194 72L138 30Z', q25, 'c-a c-a2')
+      + risco('M54 86h42v42h-42Z', q9, 'c-l2') + risco('M96 128h56v56h-56Z', q16, 'c-l2') + risco('M96 86L152 128L194 72L138 30Z', q25, 'c-l2')
       + risco('M96 128L152 128L96 86Z', em(s, 0, 0.8)) + risco('M96 118h10v10', em(s, 0.6, 0.9), 'c-l c-fino')
       + txt(75, 115, 9, q9) + txt(124, 165, 16, q16) + txt(145, 88, 25, q25)
+      // o lado de cada quadrado, por fora: de onde saem o 3, o 4 e o 5 da conta
+      + txt(43, 116, 3, q9, { t: 24 }) + txt(124, 201, 4, q16, { t: 24 }) + txt(176, 47, 5, q25, { t: 24 }) + '</g>'
       + txt(238, 122, '3² + 4² = 5²', em(s, 3.3, 3.8), { t: 24 }) + txt(238, 164, '9 + 16 = 25', em(s, 4.0, 4.5), { ...forte, t: 24 });
   },
 };
 
 /** Trigonometria: o ponto que gira desenha a onda do seno */
 const trigonometria: Cena = {
-  dur: 5.0,
+  dur: 5.6,
   legenda: 'O seno é a altura do ponto que gira no ciclo.',
-  desc: 'À esquerda, um ponto dá uma volta no ciclo trigonométrico; à direita, a altura dele em cada instante desenha a onda do seno, de 0 a 360 graus.',
+  desc: 'À esquerda, um ponto dá uma volta no ciclo trigonométrico; à direita, a altura dele em cada instante desenha a onda do seno, de 0 a 360 graus. No fim, o ponto para em 60 graus, com a altura marcada nos dois desenhos.',
   quadro: (s) => {
     const cx = 62, cy = 100, r = 46, x0 = 130, larg = 160, ini = em(s, 0, 0.6), th = 2 * Math.PI * reto(s, 0.7, 4.5);
-    const px = cx + r * Math.cos(th), py = cy - r * Math.sin(th), wx = x0 + larg * th / (2 * Math.PI);
+    // depois da volta, o ponto recomeça e para em 60°: a figura que fica na tela mostra a altura de que a legenda fala
+    // (a ligação com a onda some no fim da curva e volta no começo dela, para não saltar de um lado ao outro)
+    const mais = (Math.PI / 3) * em(s, 4.8, 5.4), g = s > 4.8 ? mais : th, liga = s > 4.8 ? em(s, 4.8, 5.1) : 1 - em(s, 4.5, 4.75);
+    const px = cx + r * Math.cos(g), py = cy - r * Math.sin(g), wx = x0 + larg * g / (2 * Math.PI);
     let onda = '';
     for (let a = 0; a <= th + 1e-9; a += Math.PI / 36) onda += `${onda ? 'L' : 'M'}${(x0 + larg * a / (2 * Math.PI)).toFixed(1)} ${(cy - r * Math.sin(a)).toFixed(1)}`;
-    if (onda) onda += `L${wx.toFixed(1)} ${py.toFixed(1)}`;
+    if (onda && th < 2 * Math.PI) onda += `L${wx.toFixed(1)} ${py.toFixed(1)}`;
     return risco(`M${cx + r} ${cy}a${r} ${r} 0 1 0 ${-2 * r} 0a${r} ${r} 0 1 0 ${2 * r} 0Z`, ini, 'c-l2') + reta(8, cy, 292, cy, ini, 'c-l2') + reta(cx, 46, cx, 154, ini, 'c-l2')
-      + (ini >= 1 ? `<path class="c-pj" d="M${px.toFixed(1)} ${py.toFixed(1)}L${wx.toFixed(1)} ${py.toFixed(1)}"/><path class="c-l c-fino" d="M${cx} ${cy}L${px.toFixed(1)} ${py.toFixed(1)}"/><path class="c-l" d="M${px.toFixed(1)} ${cy}L${px.toFixed(1)} ${py.toFixed(1)}"/>`
-        + (onda ? `<path class="c-l" d="${onda}"/>` : '') + ponto(px, py, 1) + ponto(wx, py, 1, 'c-p c-p2', 4) : '')
+      + (ini >= 1 ? `<path class="c-pj" opacity="${+liga.toFixed(2)}" d="M${px.toFixed(1)} ${py.toFixed(1)}L${wx.toFixed(1)} ${py.toFixed(1)}"/><path class="c-l c-fino" d="M${cx} ${cy}L${px.toFixed(1)} ${py.toFixed(1)}"/><path class="c-l" d="M${px.toFixed(1)} ${cy}L${px.toFixed(1)} ${py.toFixed(1)}"/>`
+        + (onda ? `<path class="c-l" d="${onda}"/>` : '') + ponto(px, py, 1) + ponto(wx, py, liga, 'c-p c-p2', 4) : '')
       + txt(x0 + larg + 2, cy + 68, '360°', em(s, 4.4, 4.8), { ...rot, a: 'end' }) + txt(x0, cy + 68, '0°', ini, rot);
   },
 };
@@ -163,7 +170,7 @@ export const CENAS_MAT: Readonly<Record<string, Cena>> = {
   'Introdução às funções': funcaoIntro,
   'Equações e sistemas': equacoes,
   'Funções': funcoes,
-  'Triângulos': triangulos,
+  'Introdução à Geometria plana': pitagoras,
   'Trigonometria': trigonometria,
   'Geometria analítica': analitica,
 };

@@ -5,7 +5,8 @@ import { CAIXA, type Cena as CenaDef } from './cenas/motor';
  * O quadro da carta do tabuleiro em que a ideia do capítulo acontece (ui/revisao-livro/cenas). Toca uma vez, termina com
  * a figura completa e fica parada; "Ver de novo" repete (o botão aparece no fim da primeira vez e não some mais: o foco do
  * teclado fica nele durante a repetição). Com "reduzir movimento", mostra direto a figura completa.
- * `espera`: segundos antes de começar (na abertura do tabuleiro, espera as casas e o peão chegarem).
+ * `espera`: segundos antes de começar (na abertura do tabuleiro, espera as casas e o peão chegarem). Com a abertura do
+ * site (ui/Abertura.tsx) na frente, o relógio só começa quando ela sai, junto com as casas (estilo/tabuleiro.css).
  */
 export function Cena({ cena, espera = 0.2 }: { cena: CenaDef; espera?: number }) {
   const ref = useRef<SVGSVGElement>(null);
@@ -20,7 +21,10 @@ export function Cena({ cena, espera = 0.2 }: { cena: CenaDef; espera?: number })
     let id = 0, t0 = 0;
     const atraso = vez === 0 ? espera : 0;
     const passo = (agora: number) => {
-      if (!t0) t0 = agora;
+      if (!t0) {
+        if (document.querySelector('.abertura:not(.sai)')) { id = requestAnimationFrame(passo); return; }
+        t0 = agora;
+      }
       const s = Math.min(cena.dur, Math.max(0, (agora - t0) / 1000 - atraso));
       el.innerHTML = cena.quadro(s);
       if (s < cena.dur) id = requestAnimationFrame(passo); else setFim(true);

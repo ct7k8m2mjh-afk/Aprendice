@@ -144,6 +144,7 @@ describe('casa atual ("Você está aqui")', () => {
     expect(mi.atual?.topicos.filter((t) => t.aqui).map((t) => t.t.id)).toEqual(['M10.4']);
     expect(topicoParaContinuar(mi)?.id).toBe('M10.4');
     expect(linhaEstado(mi.atual!)).toBe('Você está aqui. 0 de 6 tópicos estudados.');
+    expect(linhaEstado({ ...mi.atual!, total: 1 })).toBe('Você está aqui. 0 de 1 tópico estudado.');
   });
   it('sem histórico (ou com um tópico que não existe mais), a primeira casa', () => {
     expect(montaMateria(ag, {}).atual?.n).toBe(1);

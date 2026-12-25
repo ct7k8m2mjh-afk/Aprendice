@@ -16,10 +16,10 @@ const Peao = () => (
   </svg>
 );
 
-/** degrau de letra do nome do capítulo na carta: o nome comprido desce um ou dois degraus (estilo/tabuleiro.css) */
 /** as casas entram uma a uma só na primeira vez que o tabuleiro abre nesta visita ao site */
 let jaEntrou = false;
 
+/** degrau de letra do nome do capítulo na carta: o nome comprido desce um ou dois degraus (estilo/tabuleiro.css) */
 const tamNome = (n: string) => (n.length > 22 ? 'longo' : n.length > 13 ? 'medio' : null);
 /** letras da palavra mais comprida do nome: com a cena na carta, a coluna do nome é estreita e a letra se ajusta a ela */
 const maiorPalavra = (n: string) => Math.max(8, ...n.split(/\s+/).map((p) => p.length));
@@ -34,7 +34,7 @@ export interface TabuleiroProps {
   troca: number;
   /** casas que ficam acesas enquanto a busca filtra (null = sem filtro) */
   filtro: Set<number> | null;
-  /** o aluno já abriu algum tópico do livro (o botão diz "Continuar"; sem histórico, "Começar") */
+  /** o aluno já abriu algum tópico do livro ou estudou algum da casa atual (o botão diz "Continuar"; sem histórico, "Começar") */
   comecou: boolean;
   rotaTopico: (id: string) => string;
   rotaContinuar: string;

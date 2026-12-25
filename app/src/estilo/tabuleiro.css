@@ -112,7 +112,8 @@
 .lv-mi .lv-ct-pe .lv-lk{white-space:normal;text-align:left}
 .lv-mi .lv-carta ol{display:flex;flex-direction:column;justify-content:center;gap:9px;min-width:0;margin:22px 0;padding:0 28px 0 30px;border-left:1.5px solid var(--linha)}
 .lv-mi .lv-carta.lv-muitos ol{gap:6px}
-.lv-mi .lv-carta.lv-troca{animation:lv-carta-vira .2s ease-out}
+/* só o corpo se mexe: animada inteira, a carta passava para trás das folhas de baixo e a borda piscava no fim */
+.lv-mi .lv-carta.lv-troca>.lv-ct-corpo{animation:lv-carta-vira .2s ease-out}
 @keyframes lv-carta-vira{from{opacity:0;transform:translateY(7px)}}
 /* tópico da carta: marca de estado (estudado, onde parou) e o título */
 .lv-mi .lv-tp{display:flex;align-items:flex-start;gap:11px;width:100%;padding:0;border:0;background:none;text-align:left;font:500 16.5px/1.3 var(--fonte);color:var(--tinta);border-radius:6px;text-decoration:none}
@@ -199,7 +200,8 @@
 .lv-mi .lv-cn .c-l2{fill:none;stroke:color-mix(in srgb,var(--lv-ac) 70%,var(--folha));stroke-width:1.6;stroke-linecap:round}
 .lv-mi .lv-cn .c-pj{fill:none;stroke:color-mix(in srgb,var(--lv-ac) 80%,var(--folha));stroke-width:1.4;stroke-dasharray:3 4}
 .lv-mi .lv-cn .c-a{fill:color-mix(in srgb,var(--lv-ac) 14%,var(--folha))}
-.lv-mi .lv-cn .c-a0{fill:color-mix(in srgb,var(--lv-ac) 9%,var(--folha));stroke:color-mix(in srgb,var(--lv-ac) 50%,var(--folha));stroke-width:1.5}
+.lv-mi .lv-cn .c-a0{fill:color-mix(in srgb,var(--lv-ac) 9%,var(--folha))}
+.lv-mi .lv-cn .c-a0,.lv-mi .lv-cn .c-fio{stroke:color-mix(in srgb,var(--lv-ac) 60%,var(--folha));stroke-width:1.5}
 .lv-mi .lv-cn .c-a2{fill:color-mix(in srgb,var(--lv-ac) 24%,var(--folha))}
 .lv-mi .lv-cn .c-a3{fill:color-mix(in srgb,var(--lv-ac) 36%,var(--folha))}
 .lv-mi .lv-cn .c-m{font:600 28px/1 var(--mao);fill:var(--tinta)}
@@ -218,6 +220,8 @@
 .lv-mi .lv-entra .lv-cs-pp i.lv-f{transform-origin:0 50%;animation:lv-enche .45s ease-out calc(.55s + var(--i) * 16ms) backwards}
 .lv-mi .lv-entra .lv-ar-b i{transform-origin:0 50%;animation:lv-enche .8s ease-out .7s backwards}
 @keyframes lv-enche{from{transform:scaleX(0)}}
+/* recarregou a página: enquanto a abertura do site cobre a tela, tudo espera parado e só começa quando ela sai */
+body:has(.abertura:not(.sai)) .lv-mi .lv-entra :is(.lv-casa,.lv-peao,.lv-cs-pp i.lv-f,.lv-ar-b i){animation-play-state:paused}
 @media (max-width:1340px){
   .lv-mi .lv-tabu{--tb-h2:38px}
   .lv-mi .lv-carta.lv-tem-cena .lv-ct-corpo{grid-template-columns:minmax(0,7fr) minmax(0,8fr) minmax(0,12fr)}
@@ -243,6 +247,6 @@
   .lv-mi .lv-cn-pe{min-height:34px}.lv-mi .lv-cn-pe p{font-size:13.5px;line-height:1.24}
 }
 @media (prefers-reduced-motion:reduce){
-  .lv-mi .lv-entra .lv-peao,.lv-mi .lv-entra .lv-peao.lv-anda,.lv-mi .lv-carta.lv-troca,.lv-mi .lv-entra .lv-casa,.lv-mi .lv-entra .lv-cs-pp i.lv-f,.lv-mi .lv-entra .lv-ar-b i{animation:none}
+  .lv-mi .lv-entra .lv-peao,.lv-mi .lv-entra .lv-peao.lv-anda,.lv-mi .lv-carta.lv-troca>.lv-ct-corpo,.lv-mi .lv-entra .lv-casa,.lv-mi .lv-entra .lv-cs-pp i.lv-f,.lv-mi .lv-entra .lv-ar-b i{animation:none}
   .lv-mi .lv-casa,.lv-mi .lv-casa::after{transition:none}
 }

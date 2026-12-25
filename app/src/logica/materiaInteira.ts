@@ -196,7 +196,7 @@ const nTopicos = (n: number) => (n === 1 ? '1 tópico' : `${n} tópicos`);
 
 /** A linha de estado de uma casa (carta do capítulo em foco e nome da casa para o leitor de tela). */
 export function linhaEstado(c: CasaMateria): string {
-  if (c.atual) return `Você está aqui. ${c.feitos} de ${nTopicos(c.total)} ${c.feitos === 1 && c.total === 1 ? 'estudado' : 'estudados'}.`;
+  if (c.atual) return `Você está aqui. ${c.feitos} de ${nTopicos(c.total)} ${c.total === 1 ? 'estudado' : 'estudados'}.`;
   if (c.estado === 'ok') return `Completo: ${nTopicos(c.total)}.`;
   if (c.estado === 'meio') return `Começado: ${c.feitos} de ${nTopicos(c.total)}.`;
   return `Por fazer: ${nTopicos(c.total)}.`;
