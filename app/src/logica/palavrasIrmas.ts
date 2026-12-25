@@ -88,7 +88,7 @@ const IRMAS: Record<string, string[]> = {
     'conjunção conjugação', 'predicativo predicado', 'próclise ênclise mesóclise', 'denotação conotação',
     'intertextualidade intratextualidade', 'prefixação sufixação', 'regência', 'concordância', 'aposto agosto aposta',
     'prefixo prefiro', 'regionalismo racionalismo', 'afetividade atividade', 'leitor leitoa leito', 'editorial editoria',
-    'causa cauda', 'tempo templo', 'aquele aquece', 'barroco barroso',
+    'causa cauda', 'tempo templo', 'aquele aquece', 'barroco barroso', 'forma força forca',
   ],
   ing: [
     // parônimos do inglês

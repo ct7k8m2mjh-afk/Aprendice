@@ -749,6 +749,11 @@ describe('achado (25/12/2026): tropeço de digitação na última letra vale, co
       expect(corr(de(id), r).veredito, `${id} <- ${r}`).not.toBe('certo');
     }
   });
+  it('palavra de verdade com outro sentido não vale como tropeço: "culto da força" não é "culto da forma"', () => {
+    const c = cartao('por-x44', 'Culto da forma', { mod: 'P10', essencial: ['forma'], aceita: ['culto à forma'] }), corr = criaCorretor([c], undefined, 'por');
+    for (const r of ['culto da força', 'culto da forca']) expect(corr(c, r).veredito, r).not.toBe('certo');
+    expect(corr(c, 'culto da forms').veredito).toBe('certo');
+  });
   it('outras matérias: o resto que sobra ao tirar o -s não é palavra e não barra ("divergents", "torqus")', () => {
     const lente = cartao('fis-x1', 'Lente divergente', { aceita: ['lentes divergentes'] }), torque = cartao('fis-x2', 'Torque', { aceita: ['torques'] });
     const corr = criaCorretor([lente, torque, cartao('fis-x3', 'Lente convergente', { aceita: ['lentes convergentes'] })], undefined, 'fis');
