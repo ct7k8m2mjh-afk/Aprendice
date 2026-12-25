@@ -1,10 +1,15 @@
-/* Laboratório do camaleão: o palco e as oito cenas.
+/* Laboratório do camaleão: o palco, as oito aparições e as cinco cenas de estudo (cenas-estudo.js).
+ *
+ * A regra de parada, igual em todas as cenas: por conta própria, uma sequência dele dura no máximo 5 segundos.
+ * Depois, em tela leve, fica no parado vivo (paradoVivo); ao lado de conteúdo de estudo ou camuflado, vira imagem
+ * parada (imovel).
  *
  * O palco tem 1440 x 900 px, o tamanho das fotos das telas do site, e encolhe para caber na largura da página.
  * Todas as medidas das cenas estão em px desse palco. Cada cena é um roteiro: põe a foto, põe o mascote no
  * lugar e encadeia os gestos do motor (mascote.js). Um roteiro novo cancela o anterior.
  */
 import { Mascote, Cancelado, curva } from './mascote.js';
+import { cenasDeEstudo } from './cenas-estudo.js';
 
 const LIMA = '#A6BD22';
 /* Paleta oficial das matérias: cor principal (tema claro), cor no tema escuro e os fundos suaves do cabeçalho. */
@@ -23,6 +28,27 @@ const materia = id => MATERIAS.find(x => x.id === id);
 
 /* Os estados da pele (os mesmos números do estudo de cores). */
 const CONTENTE = { clareia: 0.035, matiz: -7, croma: 1.04 };
+/* Toca um gesto e espera o fim. Se o roteiro foi trocado no meio, para aqui: o resto da sequência não roda.
+   No modo discreto não há gesto. */
+const faz = async (nome, vez, forca) => {
+  if (m.discreto) return;
+  await m.gesto(nome, { vez, forca }).catch(e => { if (!(e instanceof Cancelado)) console.error(e); });
+  m.confere(vez);
+};
+/* Solta um gesto sem esperar por ele. */
+const solta = (nome, vez, forca) => { if (!m.discreto) m.gesto(nome, { vez, forca }).catch(() => {}); };
+/* Começa uma coisa agora para esperar por ela mais tarde, sem deixar um cancelamento solto no caminho. */
+const comeca = promessa => { promessa.catch(() => {}); return promessa; };
+/* Tela leve, sequência terminada: ele fica no parado vivo (respira, pisca, dá uma olhada a cada 2 a 8 s e faz
+   um trejeito de vez em quando). No modo discreto vira imagem parada. */
+const paradoVivo = () => {
+  if (m.discreto) { m.olhaFrente(); m.descansa(); return; }
+  m.acorda(); m.pisca = 0; m.piscaSozinho = true;
+  m.defineVida(true);
+  m.olhaEspera();
+};
+/* Camuflado ou ao lado de conteúdo de estudo: nada se mexe sozinho. Vira imagem parada. */
+const imovel = () => { m.defineVida(false); m.piscaSozinho = false; m.descansa(); };
 const ALERTA = { relevo: 1.45, croma: 1.05 };
 const PALIDO = { clareia: 0.085, relevo: 0.6, croma: 0.62 };
 
@@ -39,6 +65,7 @@ const palco = document.getElementById('palco');
 const caixa = document.getElementById('palco-caixa');
 const zonas = document.getElementById('zonas');
 const aviso = document.getElementById('palco-aviso');
+const vitrine = caixa.closest('.vitrine');
 const filaCenas = document.getElementById('cenas');
 const areaBotoes = document.getElementById('cena-botoes');
 const fotos = [document.getElementById('tela-a'), document.getElementById('tela-b')];
@@ -52,6 +79,7 @@ const lab = {
   cena: null,
   ficha: 0,            // muda a cada cena aberta: o que sobrou da cena anterior desiste
   ponteiro: null,
+  aoMedir: null,       // a cena que desenha na medida exata da tela pede para ser avisada quando a largura muda
 };
 const m = new Mascote(palco, { midia: 'midia/', largura: 320 });
 const ouvintes = { move: [], clique: [] };
@@ -133,10 +161,16 @@ function corDaTela(x, y, reserva) {
 function mede() {
   const largura = caixa.clientWidth;
   if (!largura) return;
+  const antes = lab.escala;
   lab.escala = largura / 1440;
   caixa.style.height = Math.round(900 * lab.escala) + 'px';
+  vitrine.style.setProperty('--altura-palco', Math.round(900 * lab.escala) + 'px');   // a lista de botões ao lado acompanha a altura do palco
   palco.style.transform = `scale(${lab.escala})`;
   m.defineNitidez(lab.escala * (window.devicePixelRatio || 1));
+  if (lab.aoMedir && Math.abs(antes - lab.escala) > 0.004) {        // a cena desenha na medida da tela: refaz
+    clearTimeout(lab.relogioDeMedida);
+    lab.relogioDeMedida = setTimeout(() => { if (lab.aoMedir) lab.aoMedir(); }, 180);
+  }
 }
 new ResizeObserver(mede).observe(caixa);
 
@@ -153,7 +187,7 @@ caixa.addEventListener('pointermove', ev => {
 });
 caixa.addEventListener('pointerleave', () => { lab.ponteiro = null; });
 caixa.addEventListener('click', ev => {
-  if (ev.target.closest('.zona')) return;
+  if (ev.target.closest('.zona, .painel, .retrato, .mascote-balao')) return;       // quem trata o clique é a própria peça
   const [x, y] = pontoDoPalco(ev);
   for (const f of [...ouvintes.clique]) f(x, y);
 });
@@ -198,7 +232,8 @@ function contexto(ficha) {
       if (ficha !== lab.ficha) return Promise.resolve();
       if (m.andando) m.paraDeAndar();
       const vez = m.novaVez();
-      return Promise.resolve().then(() => roteiro(vez)).catch(e => { if (!(e instanceof Cancelado)) console.error(e); });
+      m.roteiros += 1;                       // enquanto um roteiro corre, o motor não sorteia trejeito de espera
+      return Promise.resolve().then(() => roteiro(vez)).catch(e => { if (!(e instanceof Cancelado)) console.error(e); }).finally(() => { m.roteiros -= 1; });
     },
     aoMover(f) { ouvintes.move.push(f); },
     aoClicar(f) { ouvintes.clique.push(f); },
@@ -266,6 +301,10 @@ function contexto(ficha) {
       return el;
     },
     aviso(texto) { aviso.textContent = texto; aviso.hidden = !texto; },
+    /** Liga ou desliga um botão da cena; desligado, o título dele diz por quê. */
+    habilita(chave, sim, motivo = '') {
+      for (const el of areaBotoes.querySelectorAll(`button[data-chave="${chave}"]`)) { el.disabled = !sim; el.title = sim ? '' : motivo; }
+    },
   };
   return c;
 }
@@ -284,7 +323,7 @@ const CENAS = [
     titulo: 'Primeiro só o olho, depois ele',
     oque: 'Ele está sumido no cartão escuro do Início e só o olho se mexe. Depois o corpo surge pintado com os tons do cartão e a cor dele nasce a partir do olho.',
     quando: 'Na tela inicial, uma vez por visita.',
-    regra: 'A camuflagem parada é o repouso e o olho em movimento é o começo da aparição. O que ele faz sozinho cabe em 5 segundos.',
+    regra: 'A camuflagem parada é o repouso e o olho em movimento é o começo da aparição. Por conta própria, a aparição inteira dura menos de 5 segundos; depois ele fica no parado vivo: respira, pisca e dá uma olhada de vez em quando.',
     aqui: 'Passe o ponteiro perto do olho: ele te segue e o corpo aparece mais depressa. Clique nele para esconder de novo.',
     tela: 'inicio',
     async roda(c) {
@@ -296,36 +335,37 @@ const CENAS = [
       m.tamanho(320); m.vira(1); m.poe(1000, 444);
       const pertoDoOlho = (x, y, raio) => { const [ex, ey] = m.ondeOlho(); return Math.hypot(x - ex, y - ey) < raio; };
 
+      /* Por conta própria (depressa = false) a aparição leva 2,8 s; com as olhadas de antes, 4,6 s ao todo. */
       const aparece = depressa => c.seq(async vez => {
         fase = 'mudando';
-        c.semRelogio('descanso');
+        m.defineVida(false);
         m.acorda();
         if (depressa && c.ponteiro) m.olhaPara(c.ponteiro[0], c.ponteiro[1]); else m.olhaFrente();
-        await m.visual(pintado, { onda: 'olho', ms: depressa ? 380 : 520, vez });
-        await m.espera(depressa ? 150 : 320, vez);
+        await m.visual(pintado, { onda: 'olho', ms: depressa ? 380 : 480, vez });
+        await m.espera(depressa ? 120 : 150, vez);
         if (depressa) m.quica(0.7);
-        await m.visual({}, { onda: 'olho', ms: depressa ? 680 : 900, vez });
+        const cor = comeca(m.visual({}, { onda: 'olho', ms: depressa ? 680 : 800, vez }));
+        await m.espera(depressa ? 430 : 550, vez);          // o gesto sai um quarto de segundo antes de a cor fechar
+        // achado de surpresa, sacode a camuflagem; por conta própria, cumprimenta
+        const gesto = comeca(m.discreto ? m.piscada(vez) : faz(depressa ? 'sacudir' : 'oi', vez));
+        await cor;
         m.relevoOlho = 0;
-        await m.piscada(vez);
+        await gesto;
         m.olhaPara(470, 292);                 // aponta o convite "Faça um simulado"
-        await m.espera(1300, vez);
-        m.olhaFrente();
-        await m.espera(450, vez);
-        m.descansa();
+        await m.espera(600, vez);
+        paradoVivo();                         // tela leve: dali em diante respira, pisca e dá uma olhada de vez em quando
         fase = 'vista';
       });
       const esconde = () => c.seq(async vez => {
         fase = 'mudando';
-        c.semRelogio('descanso');
+        m.defineVida(false); m.piscaSozinho = false;
         m.acorda(); m.olhaFrente();
         await m.visual(pintado, { onda: 'recolhe', ms: 620, vez });
         m.relevoOlho = 1;
         await m.visual(sumido, { onda: 'recolhe', ms: 520, vez });
-        m.descansa();
+        imovel();                             // camuflado, fica imóvel: só o olho se mexe, e só com o aluno por perto
         fase = 'sumido';
-        m.olhaLivre();
-        await m.espera(2600, vez);
-        m.olhaFrente();                       // sem ninguém por perto, o olho volta ao centro e para
+        m.olhaFrente();
       });
 
       c.botoes([
@@ -335,12 +375,9 @@ const CENAS = [
       ]);
       c.aoMover((x, y) => {
         if (fase === 'sumido') {
-          m.olhaCursor(3);
           if (pertoDoOlho(x, y, 95)) aparece(true);
-        } else if (fase === 'vista' && m.contem(x, y, 120)) {
-          m.acorda(); m.olhaCursor(4);
-          c.relogio('descanso', 4300, () => { if (fase === 'vista') m.descansa(); });
-        }
+          else if (pertoDoOlho(x, y, 300)) m.olhaCursor(3);   // só o olho, e só com o aluno por perto
+        } else if (fase === 'vista' && m.contem(x, y, 120)) m.olhaCursor(4);
       });
       c.aoClicar((x, y) => {
         if (!m.contem(x, y, 14)) return;
@@ -350,10 +387,12 @@ const CENAS = [
       await m.visual(sumido, { onda: 'direto', ms: 0 });
       m.relevoOlho = 1; m.pisca = 1; m.descansa(); m.redesenha();
       c.seq(async vez => {
-        await m.espera(450, vez);
-        await m.abreOlho(220, vez);
-        m.olhaLivre();
-        await m.espera(2800, vez);
+        await m.espera(350, vez);
+        await m.abreOlho(200, vez);
+        for (const [lados, cima, ms] of [[-0.8, 0.15, 420], [0.45, -0.6, 400], [0.9, 0.1, 380]]) {   // três saltos do olho: é ele que anuncia
+          m.olhaLado(lados, cima);
+          await m.espera(ms, vez);
+        }
         if (fase === 'sumido') aparece(false);
       });
     },
@@ -365,7 +404,7 @@ const CENAS = [
     titulo: 'A pele pega a cor da matéria',
     oque: 'Ao entrar na matéria ele está pintado com os tons do cabeçalho. O olho se mexe e a cor da matéria se espalha pelo corpo, com faixas mais fundas e partes mais claras.',
     quando: 'Ao entrar numa matéria ou trocar de matéria.',
-    regra: 'Troca de cor não conta como animação de movimento, e quem começou foi o aluno. Dura de 1 a 3 segundos.',
+    regra: 'Troca de cor não conta como animação de movimento, e quem começou foi o aluno. Do clique ao fim são menos de 3 segundos; depois, na capa, ele fica no parado vivo.',
     aqui: 'Escolha a matéria nas bolinhas. Clique nele para voltar à camuflagem do cabeçalho e de novo para a cor.',
     tela: 'qui',
     async roda(c) {
@@ -380,34 +419,34 @@ const CENAS = [
       };
       let atual = materia('qui');
       let pintado = true;
-      m.tamanho(400); m.vira(-1); m.poe(910, 283);
+      m.tamanho(320); m.vira(-1); m.poe(900, 284);          // o tamanho e o lugar do estudo de tamanhos (cena 11)
 
       const entra = (mt, primeira) => c.seq(async vez => {
         c.aperta('Matéria', mt.id);
+        m.defineVida(false); m.piscaSozinho = false;
         m.acorda(); m.olhaFrente();
-        if (!primeira && !pintado) await m.visual(camuflagem(atual), { onda: 'recolhe', ms: 380, vez });
+        if (!primeira && !pintado) await m.visual(camuflagem(atual), { onda: 'recolhe', ms: 300, vez });
         atual = mt; pintado = true;
         await c.tela(mt.id);
         m.confere(vez);
-        await m.visual(camuflagem(mt), { onda: 'direto', ms: primeira ? 0 : 200, vez });
-        m.olhaLivre();
-        await m.espera(primeira ? 1500 : 900, vez);
+        await m.visual(camuflagem(mt), { onda: 'direto', ms: primeira ? 0 : 160, vez });
+        m.olhaLado(-0.7, 0.2);                // camuflado, só o olho: uma olhada (duas na chegada) antes de a cor subir
+        await m.espera(primeira ? 450 : 420, vez);
+        if (primeira) { m.olhaLado(0.6, -0.5); await m.espera(450, vez); }
         m.olhaFrente();
-        await m.visual({ cor: corDe(mt) }, { onda: 'olho', ms: 950, vez });
+        const cor = comeca(m.visual({ cor: corDe(mt) }, { onda: 'olho', ms: 900, vez }));
+        await m.espera(650, vez);
+        m.piscada(vez).catch(() => {});       // pisca enquanto a cor fecha
+        await cor;
         pintado = false;
-        await m.piscada(vez);
         m.olhaPara(380, 150);                 // o título da matéria
-        await m.espera(1100, vez);
-        m.olhaFrente();
-        await m.espera(400, vez);
-        m.descansa();
+        await m.espera(700, vez);
+        paradoVivo();                         // capa da matéria é tela leve: fica respirando e dando uma olhada
       });
       const alterna = () => c.seq(async vez => {
         m.acorda(); m.olhaFrente();
-        if (pintado) { await m.visual({ cor: corDe(atual) }, { onda: 'olho', ms: 760, vez }); pintado = false; }
-        else { await m.visual(camuflagem(atual), { onda: 'recolhe', ms: 700, vez }); pintado = true; }
-        await m.espera(600, vez);
-        m.descansa();
+        if (pintado) { await m.visual({ cor: corDe(atual) }, { onda: 'olho', ms: 760, vez }); pintado = false; paradoVivo(); }
+        else { m.defineVida(false); await m.visual(camuflagem(atual), { onda: 'recolhe', ms: 700, vez }); pintado = true; imovel(); }
       });
 
       c.botoes([
@@ -534,16 +573,21 @@ const CENAS = [
     id: 'resposta',
     nome: 'Depois da resposta',
     titulo: 'Reage quando a resposta é confirmada',
-    oque: 'Durante a questão ele não existe. Confirmada a resposta: no acerto, clareia e dá um pulo curto; no erro, aparece calmo e olha para "Por que eu errei". Um clique nele e a língua marca o bloco da pegadinha.',
-    quando: 'No instante depois de confirmar a resposta, por 1 a 2 segundos. Não em toda questão.',
-    regra: 'Na fronteira da tarefa a interrupção custa menos. Depois do erro a pele nunca escurece e não há pulo: o que ensina é a explicação.',
-    aqui: 'Clique na alternativa C (certa) ou na A (errada) da foto, ou use os botões.',
+    oque: 'Durante a questão ele não existe. Confirmada a resposta: no acerto, clareia, faz um aceno curto e olha a resposta correta; no erro, o sorriso baixa, ele olha o aluno e depois lê "Por que eu errei". Termina de olho no bloco que mostrou e vira imagem parada.',
+    quando: 'No instante depois de confirmar a resposta: menos de 2 segundos no acerto, menos de 5 no erro. Não em toda questão.',
+    regra: 'Na fronteira da tarefa a interrupção custa menos. Depois do erro a pele nunca escurece e não há pulo, riso nem clarão; a língua só sai se o aluno clicar nele. O que ensina é a explicação.',
+    aqui: 'Clique na alternativa C (certa) ou na A (errada) da foto, ou use os botões. Depois da resposta, clique nele: a língua marca o bloco da pegadinha.',
     tela: 'questao',
     async roda(c) {
       let resposta = null;                     // null | 'certa' | 'errada'
       let pronto = false;
+      /* Corpo inteiro de 236 px no vazio do pé do painel. É uma das duas saídas para a correção; a outra, o busto de
+         96 px com espaço para o balão, está nas cenas 11 e 13. */
       m.tamanho(236); m.vira(-1); m.poe(1276, 796);
+      const semLingua = 'Só depois de responder: a língua marca a pegadinha na correção.';
       const some = async () => {
+        c.habilita('lingua', false, semLingua);
+        m.defineVida(false); m.paraGesto(); m.expressao('simpatico'); m.assenta();
         m.opacidade = 0; m.pisca = 1;
         await m.visual({ camuflado: true, sombra: 0 }, { onda: 'direto', ms: 0 });
         m.descansa();
@@ -568,25 +612,36 @@ const CENAS = [
         const fundo = c.cor(1272, 740, c.escuro ? '#141B18' : '#FAFDF7');
         await m.visual(m.comoFundo(fundo, { contraste: 0.3 }), { onda: 'direto', ms: 0 });
         m.opacidade = 1; m.pisca = 0; m.acorda(); m.redesenha();
-        if (certa) {
-          await m.visual(CONTENTE, { onda: 'olho', ms: 420, vez });
-          m.quica(1);
-          m.pulso({ vez }).catch(() => {});
-          m.olhaPara(1180, 300);              // o bloco "Resposta correta"
-          await m.espera(1100, vez);
-          await m.visual({}, { onda: 'direto', ms: 500, vez });
-        } else {
-          await m.visual({}, { onda: 'olho', ms: 700, vez });
-          await m.piscada(vez);
-          m.olhaPara(1180, 330);              // o bloco "Por que eu errei"
-          await m.espera(1500, vez);
+        if (certa) {                          // 1,8 s ao todo, contando a troca da foto
+          m.expressao('simpatico');           // se vier logo depois de um erro interrompido, o rosto de acolher não fica
+          m.olhaFrente();                     // olha o aluno enquanto a cor chega
+          const cor = comeca(m.visual(CONTENTE, { onda: 'olho', ms: 420, vez }));
+          await m.espera(180, vez);
+          solta('acertou', vez);              // acerto comum: o menor degrau, meio segundo; o clarão fica para o acerto difícil
+          await cor;
+          await m.espera(380, vez);
+          m.olhaPara(1180, 300);              // o bloco "Resposta correta": é nele que o olho fica
+          await m.espera(480, vez);
+          await m.visual({}, { onda: 'direto', ms: 360, vez });
+        } else {                              // 4,6 s ao todo
+          m.expressao('acolhendo');           // depois do erro: o sorriso baixa primeiro, sem festa e sem cara triste
+          m.olhaFrente();                     // olha para o aluno enquanto aparece
+          const cor = comeca(m.visual({}, { onda: 'olho', ms: 600, vez }));
+          await m.espera(350, vez);
+          const aceno = comeca(faz('encorajar', vez));   // um aceno lento, de olho no aluno
+          await cor;
+          await aceno;
+          m.olhaPara(1010, 272);              // o título "Por que eu errei": o olho chega primeiro, a cabeça vai atrás
+          solta('mirar', vez, 1.2);
+          await m.espera(450, vez);
+          await m.le(990, 302, 1370, { vez, paradas: 4, parada: 230 });   // e lê junto a primeira linha da explicação
+          m.olhaPara(1180, 302);              // termina de olho na explicação, não no aluno
+          await m.espera(900, vez);           // a cabeça volta do gesto de mirar
+          m.expressao('simpatico');
         }
-        m.olhaPara(1300, 850);                // aponta o próximo passo: "Ver a resolução"
-        await m.espera(900, vez);
-        m.olhaFrente();
-        await m.espera(300, vez);
-        m.descansa();
+        imovel();                             // ao lado da correção: reagiu uma vez e vira imagem parada
         pronto = true;
+        c.habilita('lingua', true);
       });
       const pegadinha = () => {
         if (!resposta || !pronto) return;
@@ -601,16 +656,14 @@ const CENAS = [
             setTimeout(() => realce.remove(), 2200);
           } });
           await m.espera(1100, vez);
-          m.olhaFrente();
-          await m.espera(300, vez);
-          m.descansa();
+          imovel();                           // o olho fica no bloco que a língua marcou
           pronto = true;
         });
       };
       c.botoes([
         { rotulo: 'Acertar', acao: () => responde(true) },
         { rotulo: 'Errar', acao: () => responde(false) },
-        { rotulo: 'Língua na pegadinha', leve: true, acao: pegadinha },
+        { rotulo: 'Língua na pegadinha', leve: true, chave: 'lingua', acao: pegadinha },
         { rotulo: 'Voltar à questão', leve: true, acao: questao },
       ]);
       c.aoClicar((x, y) => { if (m.contem(x, y, 10)) pegadinha(); });
@@ -626,7 +679,7 @@ const CENAS = [
     id: 'entrada',
     nome: 'Entrada',
     titulo: 'Acompanha o e-mail e não olha a senha',
-    oque: 'Em cima do cartão de entrada, o olho segue o que é digitado no e-mail. No campo da senha ele vira o olho, fecha e se pinta com os tons da página.',
+    oque: 'Em cima do cartão de entrada, o olho segue o que é digitado no e-mail. No campo da senha ele faz o rosto "Não olho" (olho virado para trás, pálpebra descida, cabeça recuada), fecha o olho e se pinta com os tons da página.',
     quando: 'Nas telas de entrar e de criar conta.',
     regra: 'É o padrão de personagem mais copiado em formulários, porque liga o bicho a um sentido da tela: a privacidade. Muito usado, sem medida de efeito.',
     aqui: 'Clique no campo de e-mail, depois no da senha e em Entrar. O botão do olho na senha faz ele espiar. A digitação é simulada: nada é enviado.',
@@ -655,6 +708,7 @@ const CENAS = [
       const digitaEmail = () => c.seq(async vez => {
         foco(email);
         email.texto.textContent = '';
+        m.expressao('simpatico');
         m.acorda();
         await m.abreOlho(140, vez);
         if (camuflado) { m.visual({}, { onda: 'olho', ms: 520, vez }).catch(() => {}); camuflado = false; }
@@ -672,40 +726,43 @@ const CENAS = [
         foco(senha);
         digitos = 0; aVista = false; escreveSenha();
         m.acorda();
-        const [ex, ey] = m.ondeOlho();
-        m.olhaPara(ex + 320, ey - 160);       // vira o olho para longe do campo
-        await m.espera(190, vez);
+        m.expressao('naoOlho');               // o rosto "Não olho": o mesmo da ficha na cena Rosto
+        m.olhaLado(-1, 0);                    // o olho vira para trás, para longe do campo
+        await m.espera(260, vez);
         await m.fechaOlho(160, vez);
         m.visual(pintado, { onda: 'recolhe', ms: 520, vez }).catch(() => {});
         camuflado = true;
         for (let i = 0; i < SENHA.length; i++) {
           digitos = i + 1; escreveSenha();
+          if (i === 0) c.habilita('mostrar', true);
           await m.espera(80 + Math.random() * 70, vez);
         }
         await m.espera(400, vez);
         m.descansa();
       });
-      const espiaSenha = () => c.seq(async vez => {
-        if (!digitos) return;
+      const espiaSenha = () => { if (digitos) c.seq(async vez => {
         aVista = !aVista; escreveSenha();
         m.acorda();
         if (aVista) {
+          m.expressao('simpatico');
           m.olhaPara(fimDoTexto(senha), 450);
           await desliza(m.pisca, 0.5, 200, curva.sai, v => { m.pisca = v; }, vez);      // meio olho aberto
         } else {
+          m.expressao('naoOlho'); m.olhaLado(-1, 0);
           await m.fechaOlho(140, vez);
         }
         await m.espera(400, vez);
         m.descansa();
-      });
+      }); };
       const entrar = () => c.seq(async vez => {
         foco(null);
+        m.expressao('simpatico');
         m.acorda(); m.olhaFrente();
         await m.abreOlho(150, vez);
         await m.visual(CONTENTE, { onda: 'olho', ms: 450, vez });
         camuflado = false;
-        m.quica(0.8);
-        await m.espera(1000, vez);
+        await faz('sim', vez);                // entrou: um aceno de "pode vir"
+        await m.espera(300, vez);
         await m.visual({}, { onda: 'direto', ms: 450, vez });
         m.descansa();
       });
@@ -717,21 +774,22 @@ const CENAS = [
       c.botoes([
         { rotulo: 'Digitar o e-mail', acao: digitaEmail },
         { rotulo: 'Digitar a senha', acao: digitaSenha },
-        { rotulo: 'Mostrar a senha', leve: true, acao: espiaSenha },
+        { rotulo: 'Mostrar a senha', leve: true, chave: 'mostrar', acao: espiaSenha },
         { rotulo: 'Entrar', leve: true, acao: entrar },
       ]);
 
+      c.habilita('mostrar', false, 'Digite a senha primeiro.');
       await m.visual(pintado, { onda: 'direto', ms: 0 });
       m.pisca = 1; m.redesenha();
-      c.seq(async vez => {
+      c.seq(async vez => {                    // camuflado: só o olho, por 2,5 s, e para no campo que o aluno vai usar
         await m.espera(500, vez);
         await m.abreOlho(200, vez);
-        m.olhaLivre();
-        await m.espera(1800, vez);
+        m.olhaLado(-0.7, 0.3);
+        await m.espera(450, vez);
+        m.olhaLado(0.5, -0.4);
+        await m.espera(450, vez);
         m.olhaPara(1113, 352);                // o campo de e-mail
         await m.espera(900, vez);
-        m.olhaFrente();
-        await m.espera(300, vez);
         m.descansa();
       });
     },
@@ -750,34 +808,48 @@ const CENAS = [
       await c.tela('inicio');
       let fase = 'acordado';                  // 'acordado' | 'mudando' | 'dormindo'
       let ultimoToque = performance.now();
+      /* Corpo inteiro de 196 px no pé do menu, para o sono se ler de longe. O dia a dia desse canto é o busto de
+         96 px do poleiro (cenas 11 e 12). */
       m.tamanho(196); m.vira(1); m.poe(122, 828);
+      const muda = nova => {
+        fase = nova;
+        c.habilita('pausa', fase === 'acordado', fase === 'dormindo' ? 'Ele já está dormindo.' : 'Espere ele terminar.');
+        c.habilita('acordar', fase === 'dormindo', fase === 'acordado' ? 'Ele já está acordado.' : 'Espere ele terminar.');
+      };
 
       const dorme = () => c.seq(async vez => {
-        fase = 'mudando';
-        m.olhaFrente();
+        muda('mudando');
+        m.defineVida(false); m.piscaSozinho = false;
+        m.acorda(); m.olhaFrente();
         await m.espera(300, vez);
+        m.expressao('sono');
+        await faz('aninhar', vez);            // ajeita-se, abaixa a cabeça, enrola a cauda e fica assim
         await m.fechaOlho(520, vez);
         await m.visual(PALIDO, { onda: 'recolhe', ms: 2200, vez });
         m.descansa();
-        fase = 'dormindo';
+        muda('dormindo');
       });
       const acorda = () => c.seq(async vez => {
-        fase = 'mudando';
+        muda('mudando');
         ultimoToque = performance.now();
         m.acorda();
-        await m.abreOlho(150, vez);
-        if (c.ponteiro) m.olhaPara(c.ponteiro[0], c.ponteiro[1]);
-        await m.visual({}, { onda: 'olho', ms: 720, vez });
-        m.quica(0.5);
+        await m.abreOlho(150, vez);           // o olho abre primeiro
+        if (c.ponteiro) m.olhaPara(c.ponteiro[0], c.ponteiro[1]); else m.olhaFrente();
+        m.expressao('simpatico');
+        const cor = comeca(m.visual({}, { onda: 'olho', ms: 720, vez }));
+        await m.espera(250, vez);
+        if (m.discreto) m.paraGesto(); else await faz('espreguicar', vez);   // solta a pose de dormir e se estica
+        await cor;
+        paradoVivo();
         m.olhaCursor(4);
-        fase = 'acordado';
+        muda('acordado');
         while (performance.now() - ultimoToque < 5000 * m.camera) await m.espera(400, vez);
         dorme();                               // ninguém mexeu por perto: volta a dormir
       });
 
       c.botoes([
-        { rotulo: 'Simular a pausa', acao: () => { if (fase === 'acordado') dorme(); } },
-        { rotulo: 'Acordar', leve: true, acao: () => { if (fase === 'dormindo') acorda(); } },
+        { rotulo: 'Simular a pausa', chave: 'pausa', acao: () => { if (fase === 'acordado') dorme(); } },
+        { rotulo: 'Acordar', leve: true, chave: 'acordar', acao: () => { if (fase === 'dormindo') acorda(); } },
       ]);
       c.aoMover((x, y) => {
         if (!m.contem(x, y, 110)) return;
@@ -788,8 +860,9 @@ const CENAS = [
 
       await m.visual({}, { onda: 'direto', ms: 0 });
       m.pisca = 0; m.redesenha();
+      muda('mudando');
       c.seq(async vez => {
-        m.olhaLivre();
+        paradoVivo();
         await m.espera(1600, vez);
         dorme();
       });
@@ -842,7 +915,7 @@ const CENAS = [
         await m.abreOlho(100, vez);
         if (c.ponteiro) m.olhaPara(c.ponteiro[0], c.ponteiro[1]);
         await m.visual({}, { onda: 'olho', ms: 560, vez });
-        m.quica(0.9);
+        solta(achados % 2 ? 'piscadela' : 'susto', vez);   // achado: susto bom, ou uma piscadela de cúmplice
         m.pulso({ vez }).catch(() => {});
         achados += 1;
         c.escreve('achados', 'Achados: ' + achados);
@@ -888,7 +961,7 @@ const CENAS = [
     oque: 'Ele grande, sem tela por trás, para ver de perto as cores, a camuflagem, o olhar e os gestos.',
     quando: 'Só no laboratório.',
     regra: 'Rápido quando responde ao aluno, lento quando parte do site.',
-    aqui: 'Clique na frente dele para o bote da língua. Aqui a respiração fica ligada o tempo todo; no site ela para depois de 5 segundos.',
+    aqui: 'Clique na frente dele para o bote da língua. Aqui ele respira e pisca o tempo todo, para dar para ver de perto; no site, ao lado de uma questão, ele vira imagem parada.',
     tela: null,
     async roda(c) {
       await c.tela(null);
@@ -957,9 +1030,9 @@ const CENAS = [
           { rotulo: 'Só o olho', leve: true, chave: 'olho', apertado: false, acao: () => camufla('olho') },
         ] },
         { grupo: 'Gestos', mostra: true, itens: [
-          { rotulo: 'Piscar', leve: true, acao: () => { m.piscada(m.vez).catch(() => {}); } },
-          { rotulo: 'Pular', leve: true, acao: () => m.quica(1) },
-          { rotulo: 'Clarão', leve: true, acao: () => { m.pulso().catch(() => {}); } },
+          { rotulo: 'Piscar', leve: true, chave: 'piscar', acao: () => { m.piscada(m.vez).catch(() => {}); } },
+          { rotulo: 'Pular', leve: true, chave: 'pular', acao: () => m.quica(1) },
+          { rotulo: 'Clarão', leve: true, chave: 'clarao', acao: () => { m.pulso().catch(() => {}); } },
           { rotulo: 'Andar', leve: true, acao: anda },
           { rotulo: 'Dormir', leve: true, acao: sono },
         ] },
@@ -977,21 +1050,28 @@ const CENAS = [
 
       m.tamanho(1000); m.vira(1); m.poe(520, 660);
       await m.visual({}, { onda: 'direto', ms: 0 });
-      m.pisca = 0; m.piscaSozinho = true; m.acorda(); m.olhaCursor(5);
+      m.pisca = 0; m.piscaSozinho = true; m.acorda(); m.olharDeEspera = null; m.olhaCursor(5);
+      if (m.discreto) {
+        for (const chave of ['piscar', 'pular', 'clarao']) c.habilita(chave, false, 'No modo discreto não há piscada, pulo nem clarão.');
+        c.aviso('Modo discreto: ficam a troca de cor, a camuflagem e o sono. Piscada, pulo, clarão, andar e língua não se movem.');
+      }
     },
   },
 ];
+
+/* As cenas de estudo (gestos, rosto, tamanhos, ícones e abas, conversa) vêm de outro arquivo e usam as mesmas ferramentas. */
+CENAS.push(...cenasDeEstudo({ m, lab, palco, MATERIAS, materia, mistura, desliza, carregaFoto, arquivoDaTela, CONTENTE, paradoVivo, imovel, comeca }));
 
 /* As ideias de aparição: as doze da pesquisa e as que nasceram na montagem. `cena` leva à cena que mostra a ideia. */
 const IDEIAS = [
   { nome: 'O olho acorda na tela inicial', texto: 'Parado na cor do fundo, um olho dá dois ou três saltos e só então a cor sobe.', estado: 'montada', cena: 'olho' },
   { nome: 'Achar o camaleão', texto: 'O aluno acha o olho num canto fixo, clica e ele se revela.', estado: 'montada', cena: 'achar' },
   { nome: 'Entrada: segue o e\u2011mail e desvia na senha', texto: 'O olho acompanha o que se digita e vira para o outro lado no campo da senha.', estado: 'montada', cena: 'entrada' },
-  { nome: 'Reação curta depois da resposta', texto: 'No acerto clareia depressa; no erro fica calmo e olha para a explicação.', estado: 'montada', cena: 'resposta' },
-  { nome: 'A língua marca a pegadinha', texto: 'O bote toca o trecho da pegadinha, que ganha destaque, e a língua volta.', estado: 'montada', cena: 'resposta' },
+  { nome: 'Reação curta depois da resposta', texto: 'No acerto clareia e faz um aceno de meio segundo; no erro o sorriso baixa, ele olha o aluno e depois lê a explicação. Termina de olho no bloco e para.', estado: 'montada', cena: 'resposta' },
+  { nome: 'A língua marca a pegadinha', texto: 'Quando o aluno clica nele depois de responder, o bote toca o canto do bloco da pegadinha, que ganha destaque, e a língua volta.', estado: 'montada', cena: 'resposta' },
   { nome: 'Fim de sessão: ele se mostra inteiro', texto: 'As listras acendem, ele dá um ou dois passos e olha para o resumo.', estado: 'falta', nota: 'Falta a tela de fim de sessão' },
   { nome: 'Resultado do simulado', texto: 'Só no fim da prova, por troca de cor, olhando para o que revisar. Sem festa.', estado: 'falta', nota: 'Falta a tela de resultado' },
-  { nome: 'Comemoração rara e grande', texto: 'O erro antigo que virou acerto: de lado, corpo achatado, listras acesas.', estado: 'video', nota: 'Pede vídeo novo' },
+  { nome: 'Comemoração rara e grande', texto: 'O erro antigo que virou acerto: de lado, corpo inteiro à mostra, listras acesas, a cabeça sobe devagar e desce num aceno longo.', estado: 'video', nota: 'Pede vídeo novo' },
   { nome: 'Volta ao site e sequência de dias', texto: 'Boas-vindas calmas; se a sequência quebrou, aponta o caminho para retomar.', estado: 'falta', nota: 'Falta a tela da sequência' },
   { nome: 'Esconde-esconde atrás do cartão', texto: 'Em página vazia, de erro ou de carregamento, fica atrás de um elemento com o olho de fora.', estado: 'parte', nota: 'Montada em parte', cena: 'cartoes' },
   { nome: 'A pele acompanha a matéria', texto: 'Ao entrar numa matéria, a pele vai para a cor dela.', estado: 'montada', cena: 'materia' },
@@ -999,7 +1079,17 @@ const IDEIAS = [
   { nome: 'Atravessa e troca de cor no caminho', texto: 'Anda de um cartão ao outro e a cor muda no ponto do corpo que cruza a divisa.', estado: 'montada', cena: 'cartoes', nova: true },
   { nome: 'Camuflagem pintada com os tons da página', texto: 'Antes de aparecer, o corpo inteiro fica pintado com as cores da própria tela.', estado: 'montada', cena: 'materia', nova: true },
   { nome: 'Espia a senha quando o aluno manda mostrar', texto: 'Com a senha à vista, ele abre meio olho; escondida, fecha de novo.', estado: 'montada', cena: 'entrada', nova: true },
-  { nome: 'Aponta o próximo passo com o olhar', texto: 'Depois de aparecer, olha para o botão que o aluno deve usar e para.', estado: 'montada', cena: 'olho', nova: true },
+  { nome: 'Aponta o próximo passo com o olhar', texto: 'Depois de aparecer, olha por um instante para o botão que o aluno deve usar e volta ao parado vivo.', estado: 'montada', cena: 'olho', nova: true },
+  { nome: 'Poleiro no pé do menu', texto: 'Ele mora em busto no pé do menu e não reentra a cada troca de aba. Ao escolher uma matéria, o olho chega à aba, a cabeça vai atrás e a pele toma a cor dela.', estado: 'montada', cena: 'icones', nova: true },
+  { nome: 'Mostra o ícone sem tocar nele', texto: 'Um anel na cor da pele aparece em volta do ícone; a mão aponta ou a língua para na borda do anel. O ícone fica parado.', estado: 'montada', cena: 'icones', nova: true },
+  { nome: 'Erra a cor e se corrige', texto: 'Uma vez em cada oito trocas de matéria ele veste a cor vizinha, olha duas vezes e conserta. A piada é sempre com ele.', estado: 'montada', cena: 'icones', nova: true },
+  { nome: 'Cada clique rende uma resposta diferente', texto: 'Piscadela, toca aqui, esquiva, riso, volta pelas cores e a língua no ar, em rodízio. O olho responde antes de tudo.', estado: 'montada', cena: 'gestos', nova: true },
+  { nome: 'Comemoração em degraus', texto: 'Acerto comum: um aceno de meio segundo. Sequência de acertos: um segundo, com as listras acesas. Fim de bloco: a festa de 3 segundos, com pulos e dança.', estado: 'montada', cena: 'conversa', nova: true },
+  { nome: 'Lê junto a explicação do erro', texto: 'Depois do erro ele mira o título "Por que eu errei" e o olho percorre a primeira linha, em paradas e saltos, como quem lê.', estado: 'montada', cena: 'conversa', nova: true },
+  { nome: 'Conversa em balão curto', texto: 'Uma fala por conta própria em cada fronteira da tarefa; as outras, só quando o aluno clica nele. Fala da questão e do próximo passo.', estado: 'montada', cena: 'conversa', nova: true },
+  { nome: 'Um tamanho para cada lugar', texto: 'Só o olho no cabeçalho, busto no menu e ao lado da correção, corpo inteiro na capa da matéria e na página vazia.', estado: 'montada', cena: 'tamanhos', nova: true },
+  { nome: 'Parado vivo em dois ritmos', texto: 'Em tela leve, depois de aparecer: respira, pisca e dá uma olhada. Nos primeiros 30 segundos, um trejeito curto a cada 5 a 10 s; depois, um maior a cada 15 a 30 s. Brincar com ele reacende os curtos.', estado: 'montada', cena: 'gestos', nova: true },
+  { nome: 'Mostra sozinho o tema recomendado', texto: 'Ao abrir a matéria, uma vez: olha o aluno, mira o tema, a língua para na borda do anel e um balão diz por onde começar.', estado: 'montada', cena: 'icones', nova: true },
 ];
 
 // ---------- a casca da página ----------
@@ -1012,12 +1102,18 @@ function limpa() {
   ouvintes.move.length = 0; ouvintes.clique.length = 0;
   zonas.replaceChildren();
   areaBotoes.replaceChildren();
-  for (const el of palco.querySelectorAll('.extra')) el.remove();
+  for (const el of palco.querySelectorAll('.extra, .anel-cor')) el.remove();
   aviso.hidden = true;
+  palco.classList.remove('sem-chao');
+  lab.aoMedir = null; clearTimeout(lab.relogioDeMedida);
+  m.aoGesto = null;
   if (!m.pronto) return;
   m.corte(null);
-  m.opacidade = 1; m.relevoOlho = 0; m.piscaSozinho = false; m.pisca = 0;
+  m.enquadra(null); m.fechaBalao(); m.paraGesto();
+  m.defineVida(false); m.defineCabecaNoPonteiro(false); m.olharDeEspera = null; m.areaDoOlhar = null;
+  m.opacidade = 1; m.giro = 1; m.relevoOlho = 0; m.piscaSozinho = false; m.pisca = 0; m.bote = {};
   m.molaAltura.alvo = 1; m.molaInclina.alvo = 0;
+  m.expressao('simpatico'); m.assenta();
   m.vira(1); m.olhaFrente(); m.acorda();
 }
 
@@ -1034,6 +1130,7 @@ async function abre(id) {
     try { history.replaceState(null, '', '#' + cena.id); }      // o endereço acompanha a cena, sem encher o histórico
     catch (e) { /* página embutida que não deixa mexer no endereço: a cena abre do mesmo jeito */ }
   }
+  vitrine.classList.toggle('botoes-ao-lado', !!cena.botoesAoLado && lab.movimento !== 'desligado');
   limpa();
   palco.dataset.movimento = lab.movimento;
   if (lab.movimento === 'desligado' || !m.pronto) {
@@ -1094,6 +1191,7 @@ function montaPagina() {
     el.addEventListener('click', () => {
       lab.movimento = el.dataset.movimento;
       marcaAjuste('movimento', lab.movimento);
+      m.defineDesligado(lab.movimento === 'desligado');   // desligado: nada toca e nada é desenhado
       m.defineDiscreto(lab.movimento === 'discreto');
       abre(lab.cena.id);
     });
@@ -1113,7 +1211,7 @@ function montaPagina() {
   });
 }
 
-async function comeca() {
+async function abreOLaboratorio() {
   montaPagina();
   mede();
   const primeira = CENAS.some(x => x.id === location.hash.slice(1)) ? location.hash.slice(1) : CENAS[0].id;
@@ -1138,4 +1236,4 @@ async function comeca() {
 }
 
 window.laboratorio = { m, lab, abre, CENAS };
-comeca();
+abreOLaboratorio();
