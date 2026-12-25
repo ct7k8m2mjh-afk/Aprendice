@@ -101,10 +101,10 @@ describe('cenas do tabuleiro de Matemática', () => {
     expect((fig('Sequências numéricas').match(/h17v17/g) || []).length).toBe(5 * 6);
     expect(fim('Sequências numéricas')).toEqual(expect.arrayContaining(['6', '5 × (1 + 5)', '2', 'S = 15']));
     // os três cantos juntos fecham meia-volta: o conjunto vai de um lado ao outro da reta, em volta do mesmo ponto
-    const cantos = [...fig('Triângulos').matchAll(/d="M106 184L([\d.]+) ([\d.]+)A34 34 0 0 0 ([\d.]+) ([\d.]+)Z/g)].map((m) => m.slice(1).map(Number));
+    const cantos = [...fig('Triângulos').matchAll(/d="M106 184L([\d.]+) ([\d.]+)A40 40 0 0 0 ([\d.]+) ([\d.]+)Z/g)].map((m) => m.slice(1).map(Number)).sort((x, y) => y[0] - x[0]);
     expect(cantos).toHaveLength(3);
-    expect(cantos[0].slice(0, 2)).toEqual([140, 184]); expect(cantos[0].slice(2)).toEqual(cantos[1].slice(0, 2));
-    expect(cantos[1].slice(2)).toEqual(cantos[2].slice(0, 2)); expect(cantos[2].slice(2)).toEqual([72, 184]);
+    expect(cantos[0].slice(0, 2)).toEqual([146, 184]); expect(cantos[0].slice(2)).toEqual(cantos[1].slice(0, 2));
+    expect(cantos[1].slice(2)).toEqual(cantos[2].slice(0, 2)); expect(cantos[2].slice(2)).toEqual([66, 184]);
     // círculo: 16 fatias de raio 48; a fileira mede quase pi vezes r (com 16 fatias, menos de 1% de diferença)
     expect((fig('Áreas e polígonos').match(/A48 48 0 0 0/g) || []).length).toBe(16);
     expect(Math.abs((16 * 48 * Math.sin(Math.PI / 16)) / (Math.PI * 48) - 1)).toBeLessThan(0.01);

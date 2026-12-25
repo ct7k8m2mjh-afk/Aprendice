@@ -86,8 +86,10 @@ export const meiaVida: Cena = {
       else {
         // a barra de antes é copiada para o tempo seguinte e a metade de cima se solta e some
         const vem = em(s, t, t + 0.45), some = em(s, t + 0.5, t + 0.95);
-        if (vem > 0) q += area(ret(mix(x[i - 1], x[i], vem) - w / 2, base - h, w, h), 1, 'c-a c-a2 c-fio')
-          + (some < 1 ? area(ret(mix(x[i - 1], x[i], vem) - w / 2, base - 2 * h - 5 * some, w, h), 1 - some, some > 0 ? 'c-a c-fio' : 'c-a c-a2 c-fio') : '');
+        // (só depois de chegar ela é cortada ao meio)
+        if (vem > 0 && vem < 1) q += area(ret(mix(x[i - 1], x[i], vem) - w / 2, base - 2 * h, w, 2 * h), 1, 'c-a c-a2 c-fio');
+        else if (vem) q += area(ret(x[i] - w / 2, base - h, w, h), 1, 'c-a c-a2 c-fio')
+          + (some < 1 ? area(ret(x[i] - w / 2, base - 2 * h - 5 * some, w, h), 1 - some, some > 0 ? 'c-a c-fio' : 'c-a c-a2 c-fio') : '');
       }
       const p = i ? em(s, t + 0.8, t + 1.05) : em(s, 0.3, 0.7);
       rotulos += txt(x[i] + 10, base - h - 9, `${val} g`, p, { t: 25, a: 'start' }) + txt(x[i], base + 22, ['0', 'T', '2T', '3T'][i], p, { c: 'c-r c-esc' });
