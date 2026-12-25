@@ -6,8 +6,9 @@ const casas = AREAS_MAT.flatMap((a) => a.casas.map((c) => c.nome));
 const textos = (svg: string) => [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
 
 describe('cenas do tabuleiro de Matemática', () => {
-  it('cada cena é de uma casa que existe no tabuleiro', () => {
-    for (const nome of Object.keys(CENAS_MAT)) expect(casas).toContain(nome);
+  it('as 30 casas têm cena, e cada cena é de uma casa que existe no tabuleiro', () => {
+    expect(Object.keys(CENAS_MAT).sort()).toEqual([...casas].sort());
+    expect(casas).toHaveLength(30);
   });
 
   it('toda cena desenha do começo ao fim sem número quebrado, e o último quadro é a figura completa', () => {
@@ -151,5 +152,41 @@ describe('cenas do tabuleiro de Matemática', () => {
     expect((fig('Análise combinatória').match(/d="M-7 0/g) || []).length).toBe(3 + 6);
     expect((fig('Análise combinatória').match(/d="M-9 0H9/g) || []).length).toBe(2 + 6);
     expect(fim('Análise combinatória')).toEqual(['3 × 2 = 6']);
+  });
+
+  it('Contagem, estatística e Álgebra avançada: as contas fecham', () => {
+    const fig = (n: string, s = CENAS_MAT[n].dur) => CENAS_MAT[n].quadro(s);
+    const fim = (n: string) => textos(fig(n));
+    // Pascal: as linhas são os coeficientes binomiais
+    const bin = (n: number, k: number): number => (k === 0 || k === n ? 1 : bin(n - 1, k - 1) + bin(n - 1, k));
+    const linhas = [0, 1, 2, 3, 4].flatMap((n) => Array.from({ length: n + 1 }, (_, k) => String(bin(n, k))));
+    expect(fim('Fatorial e binômio de Newton')).toEqual([...linhas, '3 + 3 = 6']);
+    // dois dados: 36 casas; as marcadas são exatamente os pares de soma 7
+    const dados = fig('Probabilidade');
+    expect((dados.match(/h22v22/g) || []).length).toBe(36);
+    const marcas = [...dados.matchAll(/<circle class="c-p" cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => [(+m[2] - 36) / 24 + 0.5, (+m[1] - 32) / 24 + 0.5]);
+    expect(marcas).toHaveLength(6); for (const [a, b] of marcas) expect(a + b).toBe(7);
+    let sete = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a + b === 7) sete++;
+    expect(sete).toBe(6); expect(6 / 36).toBe(1 / 6);
+    // nos dados, o par mostrado sempre soma 7
+    for (let s = 1.5; s <= 5.8; s += 0.05) expect((fig('Probabilidade', s).match(/c-p c-p2/g) || []).length, s.toFixed(2)).toBe(7);
+    // média: 16 blocos no começo e no fim; no fim, 4 em cada coluna
+    expect((2 + 6 + 3 + 5) / 4).toBe(4);
+    const colunas = (s: number) => { const c: Record<string, number> = {}; for (const m of fig('Estatística', s).matchAll(/<path class="c-a[^>]*d="M([\d.]+) /g)) c[m[1]] = (c[m[1]] || 0) + 1; return c; };
+    expect(Object.values(colunas(1.2))).toEqual(expect.arrayContaining([2, 6, 3, 5])); expect(Object.values(colunas(5.4))).toEqual([4, 4, 4, 4]);
+    // produto de matrizes
+    const A = [[1, 2], [3, 4]], B = [[2, 0], [1, 3]], C = A.map((l) => [0, 1].map((j) => l[0] * B[0][j] + l[1] * B[1][j]));
+    expect(C).toEqual([[4, 6], [10, 12]]);
+    expect(fim('Álgebra linear')).toEqual(expect.arrayContaining(['4', '6', '10', '12', '×', '+']));
+    // Briot-Ruffini: x² − 5x + 7 = (x − 2)(x − 3) + 1
+    for (const x of [-2, 0, 1, 2, 5]) expect(x * x - 5 * x + 7).toBe((x - 2) * (x - 3) + 1);
+    expect(fim('Polinômios')).toEqual(expect.arrayContaining(['+ 2', '− 3', '− 6', 'quociente x − 3', 'resto 1']));
+    // cúbica: os três pontos marcados estão no eixo x, em −1, 1 e 2
+    const r = [...fig('Equações polinomiais').matchAll(/<circle class="c-p" cx="([\d.]+)" cy="84"/g)].map((m) => (+m[1] - 118) / 46);
+    expect(r).toEqual([-1, 1, 2]);
+    // potências de i: cada conta da lista é um giro de 90°
+    const vezesI = ([a, b]: number[]) => [-b || 0, a]; let z = [1, 0]; const nome = ([a, b]: number[]) => (b ? (b > 0 ? 'i' : '−i') : a > 0 ? '1' : '−1');
+    for (let k = 0; k < 4; k++) { const w = vezesI(z); expect(fim('Números complexos')).toContain(`${nome(z)} · i = ${nome(w)}`); z = w; }
+    expect(z).toEqual([1, 0]);
   });
 });

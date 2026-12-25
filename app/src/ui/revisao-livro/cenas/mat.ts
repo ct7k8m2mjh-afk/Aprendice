@@ -3,7 +3,7 @@
  * Cada uma mostra a ideia principal do capítulo acontecendo, com números simples e conferidos. Tempos em segundos.
  */
 import { area, em, fracao, mix, ponto, raiz, ret, reta, reto, risco, seta, txt, viaja, type Cena } from './motor';
-import { combinatoria } from './mat-dados';
+import { briotRuffini, combinatoria, doisDados, giroComplexo, matrizes, mediaNivela, pascal, raizesCubica } from './mat-dados';
 import { coneCilindro, elipse, euler, isometrias, piramide, razaoSegmento } from './mat-espacial';
 import { areaCirculo, triangulos } from './mat-geometria';
 import { financeira, meiaVida, numeracao, somaPA, teoriaConjuntos } from './mat-numeros';
@@ -192,4 +192,11 @@ export const CENAS_MAT: Readonly<Record<string, Cena>> = {
   'Pirâmide regular e inscrições': piramide,
   'Cônicas': elipse,
   'Análise combinatória': combinatoria,
+  'Fatorial e binômio de Newton': pascal,
+  'Probabilidade': doisDados,
+  'Estatística': mediaNivela,
+  'Álgebra linear': matrizes,
+  'Polinômios': briotRuffini,
+  'Equações polinomiais': raizesCubica,
+  'Números complexos': giroComplexo,
 };
