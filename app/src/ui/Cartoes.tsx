@@ -740,7 +740,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
               <h2 key={c.id} className="fcard-perg" id={'fcard-p-' + c.id}>{comFracoes(c.frente)}</h2>
               <Palco m={m} c={c} />
             </div>
-            {pista && <PistaForca key={'pt-' + c.id} verso={c.verso} semente={c.id} origem={pista.origem} anima={!!pista.origem && !reduzMovimento()} />}
+            {pista && <PistaForca key={'pt-' + c.id} verso={c.verso} semente={c.id} origem={pista.origem} anima={!!pista.origem && !reduzMovimento()} texto={resp} />}
             {/* a caixa de resposta do modelo do dono (aprovada em 22/12/2026): "Sua resposta", o campo, "Enviar resposta" na cor
                 da matéria, "Pedir pista" (um traço por letra, embaixo da pergunta) e "Ver gabarito" à direita */}
             <div className="fcard-baixo fcard-caixa">

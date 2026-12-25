@@ -24,6 +24,20 @@ export function palavrasDaPista(verso: string): PalavraPista[] {
   }).filter((p) => p.length);
 }
 
+/** As letras que o aluno já digitou, cada uma no seu traço (proposta de 24/12/2026: a forca completa). Vão em ordem; um
+ *  espaço ou hífen digitado no meio de um pedaço pula para o começo do pedaço seguinte, e o que passa do último traço
+ *  não aparece. Devolve um pedaço por vez, na ordem dos traços, com '' onde ainda não há letra. */
+export function letrasNosTracos(verso: string, texto: string): string[][] {
+  const pecas = palavrasDaPista(verso).flat().map((p) => Array<string>(p.letras).fill(''));
+  let k = 0, j = 0;
+  for (const ch of texto.normalize('NFC').trim()) {
+    if (k >= pecas.length) break;
+    if (EH_LETRA.test(ch)) { pecas[k][j++] = ch; if (j >= pecas[k].length) { k++; j = 0; } }
+    else if (/[\s\-‐‑–]/.test(ch) && j > 0) { k++; j = 0; }
+  }
+  return pecas;
+}
+
 const soma = (p: PalavraPista) => p.reduce((a, x) => a + x.letras, 0);
 
 const ORDEM = ['primeira', 'segunda', 'terceira', 'quarta', 'quinta'];
