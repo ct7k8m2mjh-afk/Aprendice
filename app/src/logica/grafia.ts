@@ -30,8 +30,11 @@
  *     (fimMuda, palavrasIrmas.ts; 22/12/2026). A concordância da mesma palavra ("endotérmico") continua tolerada.
  * Por matéria (16/12/2026, revisão): em Português a flexão e o acento são o conteúdo ("haviam" por "havia", "àquele" por
  * "aquele", "por que" por "porque"): só vale faltar acento (na palavra de até 4 letras, fora de à, é, têm, pôr... quando
- * são o foco do cartão: "Sao vendidas" vale, "Eles tem" não; acentoPtOk), erro de letra só fora das duas últimas letras, sem
- * juntar/separar palavras e sem pular artigo. Em Inglês, na palavra com cara de inglês, não há as trocas de som do
+ * são o foco do cartão: "Sao vendidas" vale, "Eles tem" não; acentoPtOk), sem juntar/separar palavras e sem pular artigo. O
+ * erro de letra nas duas últimas letras só vale quando é tropeço de digitação ("Metáfors", "Paradoxi", "Sujeit"), em
+ * palavra de 5 letras ou mais; não vale quando a digitada tem cara de outra flexão ou de outra palavra ("haviam",
+ * "proibido", "seje", "leitora", "margem"; flexaoNoFim) nem quando fica tão perto da outra forma que a pergunta mostra
+ * quanto da certa ("havim", "proibid"; formaDaPergunta). Até 25/12/2026, qualquer letra errada no fim dava errado. Em Inglês, na palavra com cara de inglês, não há as trocas de som do
  * português; a palavra de até 4 letras tem de vir certa e a de 5 só aceita uma consoante trocada por outra ("Conic" por
  * "Comic"; quiet x quite, throw x threw continuam erradas); as respostas em português dos cartões de Inglês ("Margem",
  * "Algo muito fácil") seguem as regras do português.
@@ -58,8 +61,11 @@ export interface Grafia {
 /** casa: 'exata' | 'grafia' | 'nao'; trava: não casou porque a palavra digitada é outro termo (travas a, b, c, e) */
 export interface ResultadoGrafia { casa: 'exata' | 'grafia' | 'nao'; grafia?: Grafia; trava?: boolean }
 /** materia: o id da matéria ('bio', 'por', 'ing'...); sem ela, vale a do vocabulário. foco: o essencial do cartão (em
- *  Português, a palavra curta em que o acento é a gramática só precisa vir acentuada quando é o foco do cartão) */
-export interface OpcoesGrafia { materia?: string; foco?: string[] }
+ *  Português, a palavra curta em que o acento é a gramática só precisa vir acentuada quando é o foco do cartão; em toda
+ *  matéria, o radical que o cartão dá como essencial, "endotérmic", é a própria palavra certa e não barra nas travas).
+ *  pergunta: o texto da pergunta do cartão e as respostas aparentadas dele (campo quase). Em Português, a outra forma da
+ *  palavra certa que aparece ali, como "Haviam" no cartão de "Havia", não passa por erro de digitação (formaDaPergunta) */
+export interface OpcoesGrafia { materia?: string; foco?: string[]; pergunta?: string }
 
 declare const MARCA_VOCAB: unique symbol;
 /** Vocabulário da matéria (palavras das respostas dos cartões, do dicionário e as palavras-irmãs), usado nas travas (a) e
@@ -74,8 +80,12 @@ interface VocabDentro {
   palavras: Set<string>;
   /** palavras e o singular delas */
   formas: Set<string>;
+  /** as palavras como vieram (dos termos, dos exatos e as comuns), sem os singulares calculados */
+  reais: Set<string>;
   /** índice por tamanho e primeira letra (e segunda, quando a primeira é h) */
   indice: Map<string, string[]>;
+  /** palavra -> os verbetes do dicionário de que ela é forma (número do verbete) */
+  familia: Map<string, number[]>;
   letras: Map<string, Le[]>;
   materia?: string;
 }
@@ -229,6 +239,8 @@ function doisPorUm(A: Le[], i: number, R: Le[], j: number): boolean {
 
 interface Op {
   t: 'acento' | 'trocou' | 'faltou' | 'sobrou' | 'sepFalta' | 'sepSobra'; p: number; n: number;
+  /** trocou (uma letra por outra): a letra que o aluno digitou, sem acento */
+  dig?: string;
   /** acento: o aluno não pôs acento (falta) ou pôs onde não tem (sobra); nos dois falsos, trocou o acento */
   falta?: boolean; sobra?: boolean; sep?: ' ' | '-'; ch?: string;
   /** acento: a marca é a cedilha (ç), que não é acento: o aviso diz "Faltou a cedilha." (coordenação, 21/12/2026) */
@@ -271,7 +283,7 @@ function alinha(A: Le[], R: Le[], lim: number, som: boolean): Comp | null {
     if (v === 1) {
       const a = A[i - 1], r = R[j - 1];
       if (!a.sep && !r.sep) {
-        if (a.b !== r.b) ops.push({ t: 'trocou', p: a.p, n: 1 });
+        if (a.b !== r.b) ops.push({ t: 'trocou', p: a.p, n: 1, dig: r.b });
         else if (a.o !== r.o) ops.push({ t: 'acento', p: a.p, n: 1, falta: a.o !== a.b && r.o === r.b, sobra: a.o === a.b && r.o !== r.b, cedilha: a.o === 'ç' || r.o === 'ç' });
       }
       i--; j--;
@@ -381,8 +393,19 @@ export function noVocab(vocab: Vocab | undefined, x: string): boolean {
 /** travas (a) e (b): a digitada (ou o singular dela) é outra palavra do vocabulário, ou está tão perto (ou mais) de outra
  *  palavra dele quanto da certa. Gênero e número da própria palavra certa não contam (fora de Português). */
 function travaVocab(vb: VocabDentro, a: string, r: string, R: Le[], custo: number, ctx: Ctx, som: boolean): boolean {
-  const mesma = (v: string) => v === a || ctx.aceitas.has(v) || (ctx.modo !== 'pt' && flexao(a, v));
-  for (const s of singulares(r)) if (vb.formas.has(s) && !mesma(s)) return true;
+  // a mesma palavra: a certa, uma forma aceita do cartão, a flexão dela e o radical que o próprio cartão dá como
+  // essencial quando é a certa sem a última letra ("endotérmic", de "Endotérmica"; "tropical", essencial de
+  // "Tropicalismo", é outra palavra e continua barrando). Na trava (b), de estar perto, também outra forma do mesmo verbete do
+  // dicionário: "isotopia" não barra "isotopoa", erro de digitação de "Isótopos". Na trava (a) não: quem digita a
+  // outra forma inteira ("irônica" por "Ironia") escreveu outra palavra
+  const fa = vb.familia.get(a);
+  const mesma = (v: string) => v === a || ctx.aceitas.has(v) || (ctx.modo !== 'pt' && flexao(a, v))
+    || (!!ctx.foco && v.length >= 4 && v.length === a.length - 1 && a.startsWith(v) && ctx.foco.has(v));
+  const parente = (v: string) => !!fa && !!vb.familia.get(v)?.some((n) => fa.includes(n));
+  // a digitada é outra palavra: ela mesma, ou o singular dela quando esse singular é uma palavra de verdade. O resto que
+  // sobra ao tirar o -s da digitada ("divergent", de "divergents") só bate com o resto de outra forma ("divergentes"
+  // sem o -es): não é palavra nenhuma e não barra (25/12/2026; antes, "torqus" por "Torque" dava errado)
+  for (const s of singulares(r)) if (vb.formas.has(s) && (s === r || vb.reais.has(s)) && !mesma(s)) return true;
   const folga = Math.ceil(custo * 2), vistas = new Set<string>();
   for (const ini of iniciaisVizinhas(r, som)) {
     for (let t = r.length - folga; t <= r.length + folga; t++) {
@@ -390,7 +413,7 @@ function travaVocab(vb: VocabDentro, a: string, r: string, R: Le[], custo: numbe
         if (vistas.has(v)) continue;
         vistas.add(v);
         // palavra com a primeira letra diferente não conta como "perto" (a própria tolerância a recusaria, trava d)
-        if (mesma(v) || !primeiraOk(v, r, som)) continue;
+        if (mesma(v) || parente(v) || !primeiraOk(v, r, som)) continue;
         let lv = vb.letras.get(v);
         if (!lv) { lv = letrasDe(v); vb.letras.set(v, lv); }
         if (alinha(lv, R, custo, som)) return true;
@@ -401,7 +424,7 @@ function travaVocab(vb: VocabDentro, a: string, r: string, R: Le[], custo: numbe
 }
 
 /** varias: a forma certa tem duas palavras ou mais ("São vendidas", "Nós vamos"); sozinha: tem uma palavra de conteúdo só; foco: palavras do essencial do cartão */
-interface Ctx { vocab?: VocabDentro; aceitas: Set<string>; modo: Modo; travou: boolean; varias?: boolean; sozinha?: boolean; foco?: Set<string> }
+interface Ctx { vocab?: VocabDentro; aceitas: Set<string>; modo: Modo; travou: boolean; varias?: boolean; sozinha?: boolean; foco?: Set<string>; pergunta?: string[] }
 
 /** Português: palavras curtas que, sem o acento, são outra palavra e em que o acento é a gramática (crase, verbo, a forma
  *  tônica): "a" por "à", "tem" por "têm", "e" por "é", "por" por "pôr" */
@@ -416,10 +439,81 @@ function acentoPtOk(a: Tok, c: Comp, ctx: Ctx): boolean {
   const curtaOk = !ACENTO_GRAMATICAL.has(w) || (!!ctx.varias && !!ctx.foco && !ctx.foco.has(w));
   return c.ops.every((op) => op.t !== 'acento' || (!!op.falta && (a.b.length >= 5 || curtaOk)));
 }
-/** Português: letra errada nas duas últimas letras é flexão (haviam, proibido, fossem, seje), não erro de digitação */
+/** a letra errada (trocada, faltando ou sobrando) está numa das duas últimas letras da palavra */
 function mexeNoFim(a: Tok, c: Comp): boolean {
   const fim = a.ini + a.txt.length;
   return c.ops.some((op) => (op.t === 'trocou' || op.t === 'faltou' || op.t === 'sobrou') && op.p + Math.max(op.n, 1) > fim - 2);
+}
+/** terminações de gênero, número e pessoa que começam por vogal */
+const FIM_FLEXAO = new Set(['a', 'e', 'o', 'as', 'es', 'os', 'am', 'em']);
+const FIM_DE_VERBO = /(sse|ssem|ria|riam|ra|ram|rao|va|vam|ia|iam|ou|ei|eu|iu|am|em|mos|ndo|ar|er|ir|ido|ida|ado|ada|ste|stes|rei|rem|res)$/;
+const VOGAL = /[aeiou]/;
+/** quantas letras trocadas, faltando, sobrando ou trocadas de lugar com a vizinha separam x de y */
+function distancia(x: string, y: string): number {
+  let ant2: number[] = [], ant = Array.from({ length: y.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= x.length; i++) {
+    const lin = [i];
+    for (let j = 1; j <= y.length; j++) {
+      lin[j] = Math.min(ant[j] + 1, lin[j - 1] + 1, ant[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && x[i - 1] === y[j - 2] && x[i - 2] === y[j - 1]) lin[j] = Math.min(lin[j], ant2[j - 2] + 1);
+    }
+    ant2 = ant; ant = lin;
+  }
+  return ant[y.length];
+}
+/** Português, erro no fim da palavra: a digitada tem cara de flexão ou de outra palavra de verdade (outro gênero, número,
+ *  pessoa, modo ou tempo: "haviam", "proibido", "seje", "margem", "aluga", "leitora", "leitos", "assistiu", "concluiria")?
+ *  Aí é erro de conteúdo, como sempre foi. O tropeço que não forma palavra do português ("metafors", "paradoxi",
+ *  "sujeit", "eufemismoo") é erro de digitação e vale, com aviso (regra do dono de 16/12/2026: "com a palavra escrita
+ *  errada conta como certa, e o site avisa"; antes de 25/12/2026, qualquer letra errada nas duas últimas travava).
+ *  Só vale um tropeço (uma letra trocada, faltando, sobrando ou fora de lugar): dois erros no fim da palavra comprida
+ *  formam outra palavra da família ("restrita" por "Restritiva", "possesso" por "Possessivo", "personificado").
+ *  Depois compara o que sobra de cada uma depois do começo igual (x na certa, y na digitada):
+ *  - x e y são terminações de flexão diferentes (a, e, o, as, es, os, am, em); a troca é entre e e i ("assiste" e
+ *    "assisti"); a certa acaba em i e a digitada troca por a, e, o ("assisti" e "assisto"); plural em -is por -l;
+ *  - a digitada só acrescenta s, m ou r, ou a, e, o depois de consoante ("leitor" e "leitora"), ou põe -ão no lugar
+ *    de -o (aumentativo);
+ *  - a digitada só perde a consoante final ("haviam" e "havia", "leitor" e "leito"), o -o de -ão ("conversa" por
+ *    "conversão") ou o i/u do ditongo final ("chego" por "chegou", "chegue" por "cheguei");
+ *  - a digitada acaba em vogal + s, m ou r (ou em -is, -ns) e a certa não acaba assim ("leitos", "causar", "margem"),
+ *    ou acaba em m e a certa em -ns ("margenm");
+ *  - a digitada acaba numa terminação de verbo que a certa não tem ("assistiu", "deixei", "sujeitou", "assistia",
+ *    "concluiria" por "concluísse"). */
+export function flexaoNoFim(certa: string, dig: string): boolean {
+  let k = 0;
+  while (k < certa.length && k < dig.length && certa[k] === dig[k]) k++;
+  const x = certa.slice(k), y = dig.slice(k);
+  if (!x && !y) return false;
+  if (distancia(certa, dig) > 1) return true;
+  if (FIM_FLEXAO.has(x) && FIM_FLEXAO.has(y)) return true;
+  if ((x === 'e' && y === 'i') || (x === 'i' && 'aeo'.includes(y) && y.length === 1) || (x === 'es' && y === 'is') || (x === 'is' && y === 'es')) return true;
+  if ((x === 'is' && y === 'l') || (x === 'l' && y === 'is') || (x === 'o' && y === 'ao')) return true;
+  if (!x) return 'smr'.includes(y) || ('aeo'.includes(y) && !VOGAL.test(certa.slice(-1))) || verboNoFim(certa, dig);
+  if (!y) return !VOGAL.test(x) || (x === 'o' && certa.endsWith('ao')) || ('iu'.includes(x) && VOGAL.test(certa.slice(-2, -1)));
+  if ((/[aeo][smr]$/.test(dig) || /(is|ns)$/.test(dig)) && dig.slice(-2) !== certa.slice(-2)) return true;
+  if (dig.endsWith('m') && certa.endsWith('ns')) return true;
+  return verboNoFim(certa, dig);
+}
+/** a digitada acaba numa terminação de verbo que a certa não tem */
+function verboNoFim(certa: string, dig: string): boolean {
+  const vc = certa.match(FIM_DE_VERBO), vd = dig.match(FIM_DE_VERBO);
+  return dig.length >= 5 && !!vd && (!vc || vc[0] !== vd[0]);
+}
+
+/** Português, erro no fim da palavra: a pergunta do cartão (ou o campo quase) mostra outra forma da palavra certa
+ *  ("Haviam" no cartão de "Havia", "proibido" no de "Proibida", "Aluga-se" no de "Alugam-se") e a digitada está tão
+ *  perto dessa forma quanto da certa ("havim", "havima", "proibid", "alugax-se")? Não dá para saber qual das duas o
+ *  aluno quis: fica como era, não vale. Cartão novo em que a flexão é o conteúdo: pôr a outra forma na pergunta ou no
+ *  quase. */
+function formaDaPergunta(certa: string, dig: string, ctx: Ctx): boolean {
+  if (!ctx.pergunta) return false;
+  const d = distancia(dig, certa);
+  return ctx.pergunta.some((w) => {
+    if (w === certa || ctx.aceitas.has(w) || Math.abs(w.length - certa.length) > 2) return false;
+    let k = 0;
+    while (k < w.length && k < certa.length && w[k] === certa[k]) k++;
+    return k >= Math.max(3, Math.min(w.length, certa.length) - 2) && distancia(dig, w) <= d;
+  });
 }
 
 /** pedaço de uma palavra digitada (para juntar/separar) */
@@ -487,9 +581,14 @@ function comparaUma(a: Tok, r: Tok, ctx: Ctx, frase: boolean): Comp | null {
   const c = alinha(A, R, lim, som);
   if (!c) return null;
   if (ing5 && !consoanteTrocada(a.b, r.b, c)) return null;
-  if (ctx.modo === 'pt' && (!acentoPtOk(a, c, ctx) || mexeNoFim(a, c))) return null;
-  if (prefixoOposto(a.b, r.b, c.custo, som) || (!ingles && sufixoTrocado(a.b, r.b))) { ctx.travou = true; return null; } // (c) e (e)
-  if (ctx.vocab && travaVocab(ctx.vocab, a.b, r.b, R, c.custo, ctx, som)) { ctx.travou = true; return null; } // (a) e (b)
+  // Português, erro nas duas últimas letras: na palavra de até 4 letras ("Seja", "Sua"), se forma uma flexão ou outra
+  // palavra de verdade, ou se fica tão perto da outra forma que a pergunta mostra, não casa (como sempre); se é só um
+  // tropeço, passa a valer, mas quando uma trava o barra o resultado fica como era antes de 25/12/2026 (não casa, sem
+  // "outro termo": o cartão segue para a correção de sempre, que dá "Foi quase" na resposta composta)
+  const fimPt = ctx.modo === 'pt' && mexeNoFim(a, c);
+  if (ctx.modo === 'pt' && (!acentoPtOk(a, c, ctx) || (fimPt && (a.b.length < 5 || flexaoNoFim(a.b, r.b) || formaDaPergunta(a.b, r.b, ctx))))) return null;
+  if (prefixoOposto(a.b, r.b, c.custo, som) || (!ingles && sufixoTrocado(a.b, r.b))) { if (!fimPt) ctx.travou = true; return null; } // (c) e (e)
+  if (ctx.vocab && travaVocab(ctx.vocab, a.b, r.b, R, c.custo, ctx, som)) { if (!fimPt) ctx.travou = true; return null; } // (a) e (b)
   return c;
 }
 
@@ -659,9 +758,13 @@ function semVariantes(alvos: string[]): string[] {
 /** Monta o vocabulário de uma matéria a partir de termos soltos (respostas dos cartões, formas aceitas, verbetes). Com a
  *  matéria, entram também as palavras-irmãs dela (palavrasIrmas.ts) e ela passa a valer nas regras da grafia.
  *  soExatos: termos que só barram quando digitados iguais (trava a), não por estarem perto (trava b): as palavras dos
- *  cartões antigos, de frase, que também são palavras comuns ("forma" não pode barrar "florma", erro de "floema"). */
-export function criaVocab(termos: string[], materia?: string, soExatos: string[] = []): Vocab {
-  const palavras = new Set<string>(), formas = new Set<string>(), indice = new Map<string, string[]>();
+ *  cartões antigos, de frase, que também são palavras comuns ("forma" não pode barrar "florma", erro de "floema").
+ *  verbetes: as formas de cada verbete do dicionário (o termo e as formas equivalentes dele). As formas de uma palavra só
+ *  do mesmo verbete são a mesma palavra nas travas: "isotopia" não barra "isotopoa", erro de digitação de "Isótopos"
+ *  (25/12/2026). Elas também precisam estar em termos para entrar no vocabulário. */
+export function criaVocab(termos: string[], materia?: string, soExatos: string[] = [], verbetes: string[][] = []): Vocab {
+  const palavras = new Set<string>(), formas = new Set<string>(), reais = new Set<string>(), indice = new Map<string, string[]>();
+  const familia = new Map<string, number[]>();
   const poe = (k: string, w: string) => { const l = indice.get(k); if (l) l.push(w); else indice.set(k, [w]); };
   const palavrasDe = (t: string) => tipografia(String(t || '').normalize('NFC')).split(/[^\p{L}']+/u)
     .map((w) => semAcento(w).replace(/^'+|'+$/g, '')).filter((b) => b.length >= 3 && !FUNCIONAIS.has(b));
@@ -670,16 +773,23 @@ export function criaVocab(termos: string[], materia?: string, soExatos: string[]
       if (palavras.has(b)) continue;
       palavras.add(b);
       formas.add(b);
+      reais.add(b);
       if (b.length >= 5) singulares(b).forEach((s) => formas.add(s));
       poe(b.length + '|' + b[0], b);
       if (b[0] === 'h' && b[1]) poe(b.length + '|' + b[1], b);
     }
   }
-  soExatos.forEach((t) => palavrasDe(t).forEach((b) => { formas.add(b); if (b.length >= 5) singulares(b).forEach((s) => formas.add(s)); }));
+  soExatos.forEach((t) => palavrasDe(t).forEach((b) => { formas.add(b); reais.add(b); if (b.length >= 5) singulares(b).forEach((s) => formas.add(s)); }));
   // as palavras comuns do português só barram quando digitadas iguais (trava a): não entram no índice da trava b, senão
   // "estre" (erro de digitação de "éster") ficaria tão perto de "este" quanto da certa
-  if (materia) PALAVRAS_COMUNS.forEach((w) => { if (!palavras.has(w)) formas.add(w); });
-  const v: VocabDentro = { palavras, formas, indice, letras: new Map(), materia };
+  if (materia) PALAVRAS_COMUNS.forEach((w) => { if (!palavras.has(w)) formas.add(w); reais.add(w); });
+  verbetes.forEach((fs, n) => fs.forEach((f) => {
+    const ws = palavrasDe(f);
+    if (ws.length !== 1) return; // só a forma de uma palavra: num nome composto, as palavras não são formas umas das outras
+    const l = familia.get(ws[0]);
+    if (!l) familia.set(ws[0], [n]); else if (!l.includes(n)) l.push(n);
+  }));
+  const v: VocabDentro = { palavras, formas, reais, indice, familia, letras: new Map(), materia };
   return v as unknown as Vocab;
 }
 
@@ -711,8 +821,9 @@ export function comparaGrafia(resp: string, alvos: string[], vocab?: Vocab, opco
   })) return { casa: 'exata' };
   const aceitas = new Set<string>();
   alvos.forEach((a) => tokens(tipografia(String(a || '').normalize('NFC')), false).forEach((t) => singulares(t.b).forEach((s) => aceitas.add(s))));
-  const foco = opcoes?.foco ? new Set(opcoes.foco.flatMap((x) => String(x || '').normalize('NFC').toLowerCase().split(/[^\p{L}]+/u)).filter(Boolean)) : undefined;
-  const ctx: Ctx = { vocab: vb, aceitas, modo, travou: false, foco };
+  const foco = opcoes?.foco ? new Set(opcoes.foco.flatMap((x) => String(x || '').normalize('NFC').toLowerCase().split(/[^\p{L}]+/u)).filter(Boolean).flatMap((w) => [w, semAcento(w)])) : undefined;
+  const pergunta = modo === 'pt' && opcoes?.pergunta ? tokens(tipografia(opcoes.pergunta.normalize('NFC')), false).map((t) => t.b).filter((w) => w.length >= 3) : undefined;
+  const ctx: Ctx = { vocab: vb, aceitas, modo, travou: false, foco, pergunta };
   const R = tokens(tipografia(digitada), false);
   if (!R.length) return { casa: 'nao' };
   // a melhor forma: a de menos erro de letra, depois a de menos hífen/espaço trocado ("nao-disjuncao" casa com a forma

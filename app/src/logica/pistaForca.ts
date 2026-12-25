@@ -24,6 +24,31 @@ export function palavrasDaPista(verso: string): PalavraPista[] {
   }).filter((p) => p.length);
 }
 
+const ARTIGO = /^(o|a|os|as|um|uma)\s+(?=\S)/i;
+
+/** As letras que o aluno já digitou, cada uma no seu traço (aprovado pelo dono em 25/12/2026). Vão em ordem; um espaço ou
+ *  hífen digitado pula para o começo do pedaço seguinte. A letra que sobra numa palavra ("romances") não aparece e não
+ *  empurra as seguintes; só passa adiante quando o texto vem todo junto ("frequenciadecorte") ou falta só o hífen. O artigo
+ *  na frente, que o corretor aceita, também não aparece. Um pedaço por vez, na ordem dos traços, com '' onde não há letra. */
+export function letrasNosTracos(verso: string, texto: string): string[][] {
+  const ps = palavrasDaPista(verso), pd = ps.flat(), pecas = pd.map((p) => Array<string>(p.letras).fill(''));
+  let t = texto.normalize('NFC').trim();
+  if (!ARTIGO.test(verso.trim())) t = t.replace(ARTIGO, '');
+  const junto = !/[\s\-‐‑–]/.test(t), semHifen = !/[-‐‑–]/.test(t) && t.split(/\s+/).length <= ps.length;
+  let k = 0, j = 0;
+  for (const ch of t) {
+    if (k >= pecas.length) break;
+    if (EH_LETRA.test(ch)) {
+      if (j >= pecas[k].length) {
+        if ((!junto && !(semHifen && pd[k].hifen)) || k + 1 >= pecas.length) continue;
+        k++; j = 0;
+      }
+      pecas[k][j++] = ch;
+    } else if (/[\s\-‐‑–]/.test(ch) && j > 0) { k++; j = 0; }
+  }
+  return pecas;
+}
+
 const soma = (p: PalavraPista) => p.reduce((a, x) => a + x.letras, 0);
 
 const ORDEM = ['primeira', 'segunda', 'terceira', 'quarta', 'quinta'];
