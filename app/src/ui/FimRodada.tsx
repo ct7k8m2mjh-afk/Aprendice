@@ -6,7 +6,7 @@ import { DESENHOS_2D, urlDesenho2D } from '../dados/ilustracoesFlash';
 import { MATERIAS, materia as infoMateria } from '../dados/materias';
 import { corSuave, principalSuave } from '../logica/corCartao';
 
-/* O fim da rodada de flashcards (proposta de 24/12/2026, pedido do dono: "Deixe 1000x melhor tudo"): no lugar da caixa com
+/* O fim da rodada de flashcards (aprovado pelo dono em 25/12/2026, flash-fim-rodada; pedido dele de 24/12/2026: "Deixe 1000x melhor tudo"): no lugar da caixa com
    três números, um cartão com a mesma anatomia do flashcard. No quadro da esquerda, onde fica o desenho, os cartões que o
    aluno errou ou quase acertou, em miniatura, com o desenho e a resposta de cada um (cada miniatura leva ao "Revise este
    conteúdo" daquele cartão); à direita, quantos ele acertou, a barra com as três notas e os botões, no lugar da caixa de
