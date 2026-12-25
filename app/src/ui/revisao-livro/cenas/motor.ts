@@ -1,0 +1,75 @@
+/**
+ * MOTOR DAS CENAS do tabuleiro: cada capítulo tem uma animação curta que mostra a ideia principal dele acontecendo
+ * (pedido do dono, 25/12/2026: "CADE ANIMACOES DE COMO AS COISAS FUNCIONAM?"). Uma cena é uma função pura do tempo:
+ * `quadro(s)` devolve o desenho (SVG, caixa de 300 x 200) no segundo `s`; o último quadro, `quadro(dur)`, é a figura
+ * completa (é o que aparece com "reduzir movimento" e quando a animação termina). Todas as cenas usam só as peças
+ * daqui, para saírem iguais: risco que se desenha, área que se pinta, texto que entra, peça que viaja.
+ * Letras: conta à mão em Caveat (`c-m`), nomes em Familjen Grotesk (`c-r`, 17 no mínimo). Cores: tons da área do capítulo.
+ */
+export interface Cena {
+  /** duração, em segundos */
+  dur: number;
+  /** a ideia, numa frase curta, embaixo do desenho */
+  legenda: string;
+  /** descrição do desenho completo, para quem não vê */
+  desc: string;
+  quadro: (s: number) => string;
+}
+export const CAIXA = { w: 300, h: 200 } as const;
+
+const n = (v: number) => +v.toFixed(2);
+const lim = (v: number) => Math.max(0, Math.min(1, v));
+const suave = (p: number) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+/** quanto já passou (0 a 1, com saída e chegada suaves) do trecho que vai do segundo `a` ao segundo `b` */
+export const em = (s: number, a: number, b: number) => suave(lim((s - a) / (b - a)));
+/** o mesmo, sem suavizar (giro e contagem em ritmo constante) */
+export const reto = (s: number, a: number, b: number) => lim((s - a) / (b - a));
+export const mix = (a: number, b: number, p: number) => a + (b - a) * p;
+
+type Ancora = 'start' | 'middle' | 'end';
+export interface OpTexto { c?: string; a?: Ancora; t?: number }
+
+/** risco que se desenha: `p` é quanto do caminho já foi traçado */
+export function risco(d: string, p: number, c = 'c-l'): string {
+  if (p <= 0) return '';
+  return `<path class="${c}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${n(1 - p)}" d="${d}"/>`;
+}
+export const reta = (x1: number, y1: number, x2: number, y2: number, p: number, c?: string) => risco(`M${n(x1)} ${n(y1)}L${n(x2)} ${n(y2)}`, p, c);
+/** retângulo como caminho (para riscar ou pintar) */
+export const ret = (x: number, y: number, w: number, h: number) => `M${n(x)} ${n(y)}h${n(w)}v${n(h)}h${n(-w)}Z`;
+/** área que se pinta */
+export function area(d: string, p: number, c = 'c-a'): string {
+  if (p <= 0) return '';
+  return `<path class="${c}" d="${d}" opacity="${n(p)}"/>`;
+}
+/** texto que entra subindo um pouco */
+export function txt(x: number, y: number, s: string | number, p: number, o: OpTexto = {}): string {
+  if (p <= 0) return '';
+  return `<text class="${o.c || 'c-m'}" x="${n(x)}" y="${n(y + (1 - p) * 6)}" text-anchor="${o.a || 'middle'}"${o.t ? ` style="font-size:${o.t}px"` : ''} opacity="${n(p)}">${s}</text>`;
+}
+/** peça que viaja de (x1, y1) a (x2, y2) fazendo um arco; `p` é o caminho andado */
+export function viaja(x1: number, y1: number, x2: number, y2: number, s: string | number, p: number, o: OpTexto & { arco?: number; some?: boolean } = {}): string {
+  const x = mix(x1, x2, p), y = mix(y1, y2, p) - (o.arco ?? 14) * Math.sin(Math.PI * p);
+  return `<text class="${o.c || 'c-m c-mf'}" x="${n(x)}" y="${n(y)}" text-anchor="${o.a || 'middle'}"${o.t ? ` style="font-size:${o.t}px"` : ''}>${s}</text>`;
+}
+export function ponto(x: number, y: number, p: number, c = 'c-p', r = 5): string {
+  if (p <= 0) return '';
+  return `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${n(r * (0.4 + 0.6 * p))}" opacity="${n(p)}"/>`;
+}
+/** fração empilhada: numerador, barra e denominador (a barra fica em y) */
+export function fracao(x: number, y: number, a: string | number, b: string | number, p: number, o: OpTexto & { meia?: number } = {}): string {
+  if (p <= 0) return '';
+  const m = o.meia ?? 13, t = o.t ?? 26;
+  return txt(x, y - 7, a, p, o) + reta(x - m, y, x + m, y, p, 'c-l c-fino') + txt(x, y + t * 0.78, b, p, o);
+}
+/** o sinal de raiz em volta de um número de largura `w`, com a base do texto em y */
+export function raiz(x: number, y: number, w: number, p: number, c = 'c-l c-fino'): string {
+  return risco(`M${n(x)} ${n(y - 9)}l4 -3l6 13l8 -29h${n(w)}`, p, c);
+}
+/** seta que cresce de (x1, y1) a (x2, y2) */
+export function seta(x1: number, y1: number, x2: number, y2: number, p: number, c = 'c-l'): string {
+  if (p <= 0) return '';
+  const x = mix(x1, x2, p), y = mix(y1, y2, p), a = Math.atan2(y2 - y1, x2 - x1);
+  const asa = (d: number) => `${n(x - 9 * Math.cos(a + d))} ${n(y - 9 * Math.sin(a + d))}`;
+  return `<path class="${c}" d="M${n(x1)} ${n(y1)}L${n(x)} ${n(y)}M${asa(0.45)}L${n(x)} ${n(y)}L${asa(-0.45)}"/>`;
+}

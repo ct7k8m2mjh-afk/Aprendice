@@ -2,6 +2,8 @@ import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent as T
 import { Link } from 'react-router-dom';
 import { anelTabuleiro, casaDaArea, linhaEstado, topicoParaAbrir, type AreaMateria, type CasaMateria, type MateriaInteira } from '../../logica/materiaInteira';
 import { k, Seta } from './comum';
+import { Cena } from './Cena';
+import { CENAS_MAT } from './cenas/mat';
 
 const Check = () => <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.6 5.4l2.3 2.3 4.5-5.2" /></svg>;
 /** o peão da casa atual (lima com contorno escuro nos dois temas) */
@@ -19,6 +21,8 @@ const Peao = () => (
 let jaEntrou = false;
 
 const tamNome = (n: string) => (n.length > 22 ? 'longo' : n.length > 13 ? 'medio' : null);
+/** letras da palavra mais comprida do nome: com a cena na carta, a coluna do nome é estreita e a letra se ajusta a ela */
+const maiorPalavra = (n: string) => Math.max(8, ...n.split(/\s+/).map((p) => p.length));
 
 export interface TabuleiroProps {
   mi: MateriaInteira;
@@ -50,6 +54,19 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
   const anel = useMemo(() => anelTabuleiro(mi.casas.length), [mi.casas.length]);
   const [entra] = useState(() => !jaEntrou);
   useEffect(() => { jaEntrou = true; }, []);
+  const cena = CENAS_MAT[foco.nome];
+  /* na abertura, o peão chega andando pelas duas casas de antes: mede onde elas estão em relação à casa atual */
+  useEffect(() => {
+    if (!entra || !atual || atual.n < 3) return;
+    const el = (n: number) => tabRef.current?.querySelector<HTMLElement>(`.lv-casa[data-n="${n}"]`);
+    const a = el(atual.n), peao = a?.querySelector<SVGElement>('.lv-peao');
+    if (!a || !peao) return;
+    const de = (n: number) => { const c = el(n); return c ? [c.offsetLeft - a.offsetLeft, c.offsetTop - a.offsetTop] : [0, 0]; };
+    const [x1, y1] = de(atual.n - 2), [x2, y2] = de(atual.n - 1);
+    peao.style.setProperty('--x1', x1 + 'px'); peao.style.setProperty('--y1', y1 + 'px');
+    peao.style.setProperty('--x2', x2 + 'px'); peao.style.setProperty('--y2', y2 + 'px');
+    peao.classList.add('lv-anda');
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const casa = (c: CasaMateria): ReactNode => {
     const v = anel.vagas[c.n - 1];
@@ -108,22 +125,23 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
           <ul className="lv-areas" aria-label="Áreas da matéria">{mi.areas.map(area)}</ul>
         </header>
 
-        <article key={troca} className={k('carta', 'ar' + foco.area.n, foco.total > 6 && 'muitos', troca > 0 && 'troca')} aria-live="polite" aria-labelledby="lv-carta-t">
+        <article key={troca} className={k('carta', 'ar' + foco.area.n, foco.total > 6 && 'muitos', troca > 0 && 'troca', cena && 'tem-cena')} aria-live="polite" aria-labelledby="lv-carta-t">
           <p className="lv-ct-cab">{foco.area.nome}<span className="sr">, casa {foco.n}</span></p>
           <div className="lv-ct-corpo">
             <div className="lv-ct-esq">
-              <span className="lv-ct-num" aria-hidden="true">{foco.n}</span>
-              <h2 id="lv-carta-t" className={k(tamNome(foco.nome))}>{foco.nome}</h2>
+              {!cena && <span className="lv-ct-num" aria-hidden="true">{foco.n}</span>}
+              <h2 id="lv-carta-t" className={k(tamNome(foco.nome))} style={{ ['--pl' as string]: maiorPalavra(foco.nome) }}>{foco.nome}</h2>
               <p className="lv-est">{linhaEstado(foco)}</p>
               <p className="lv-ct-pe">
                 {foco.atual
                   ? <Link className="lv-bt-ir" to={rotaContinuar}>{comecou ? 'Continuar' : 'Começar'}<Seta /></Link>
                   : <>
                     {pe && <Link className="lv-bt-ir" to={rotaTopico(pe.id)}>Abrir capítulo<Seta /></Link>}
-                    {atual && <button type="button" className="lv-lk" onClick={() => { onFoca(atual, null); focaCasa(atual.n); }}>Voltar para {atual.nome}</button>}
+                    {atual && <button type="button" className="lv-lk" aria-label={cena ? `Voltar para onde estou: ${atual.nome}` : undefined} onClick={() => { onFoca(atual, null); focaCasa(atual.n); }}>{cena ? 'Voltar para onde estou' : `Voltar para ${atual.nome}`}</button>}
                   </>}
               </p>
             </div>
+            {cena && <Cena cena={cena} espera={entra && troca === 0 ? 2.3 : 0.25} />}
             <ol>
               {foco.topicos.map((t) => (
                 <li key={t.t.id}>
