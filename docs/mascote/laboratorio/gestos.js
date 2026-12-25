@@ -21,10 +21,12 @@
    fica     true: o gesto termina na pose e fica nela até o próximo gesto (aninhado para dormir).
 
    Ordem das partes: o olho sai primeiro (0 ms), a cabeça de 40 a 160 ms depois, o braço e a mão depois da
-   cabeça, a cauda por último. Um vai e vem pedido às molas respeita o ciclo mínimo de cada peça: boca 200 ms,
+   cabeça, a cauda por último. Quando o olho já está no aluno e não muda de direção, a cabeça pode sair em 0 ms. Um vai e vem pedido às molas respeita o ciclo mínimo de cada peça: boca 200 ms,
    mão 250, cabeça, braço e corpo 300, cauda 450, caracol 600. Os alvos ficam abaixo do limite de cada controle
    com folga para a mola passar do ponto (cabeça e braço passam 8% a 10%; mão, cauda e caracol, cerca de 20%).
-   O corpo nunca inclina mais de 2 graus: acima disso os pés saem do chão.
+   O corpo nunca inclina mais de 2 graus: acima disso os pés saem do chão. Dois limites vêm do desenho, não do
+   controle: de boca aberta, com o ombro acima de 20 a mão vai para trás do queixo; com o caracol apertado acima
+   de uns 30, a ponta da cauda dobra num bico.
 
    Sinais: cabeca + abaixa o focinho; avanca + leva a cabeça para a frente; sobe + levanta; boca + abre e - fecha
    (a boca do vídeo, bem aberta, vale 1; o rosto de todo dia tem a boca entreaberta, 0,34); ombro + levanta o braço; cauda + levanta.
@@ -32,6 +34,7 @@
    calmo    pode tocar depois de um erro e em tela de estudo (nada de pulo nem de comemoração).
    sozinho  peso para ele fazer por conta própria enquanto espera (0 ou ausente: só quando chamado). Gesto
             social (aceno, sorriso, olhar para o aluno) nunca é sorteado: só vale como resposta ao aluno.
+            No busto e no olho, o sorteio deixa de fora os que só mexem a cauda (ver gestoDeEspera).
    curto    true: trejeito de menos de 1 s, dos primeiros 30 s da tela e de depois de uma brincadeira; os
             outros gestos de espera são os maiores (1 a 2 s), que vêm a cada 15 a 30 s.
 */
@@ -60,7 +63,7 @@ export const GESTOS = {
       sobrancelha: [[40, 3], [820, 0]],
       sorriso: [[70, 0.4], [900, 0]],
       boca: [[110, 0.72], [820, 0]],
-      ombro: [[70, -3], [150, 25], [820, 0]],
+      ombro: [[70, -3], [150, 18], [820, 0]],                  // boca aberta: acima de 20 a mão encosta no queixo
       pulso: [[150, -12], ...vaiEVem(240, 2, 130, 22, -18)],
       cauda: [[190, 6], [820, 0]],
     },
@@ -70,9 +73,9 @@ export const GESTOS = {
     rotulo: 'Tchau', traco: 'simpático', dura: 1500, calmo: true,
     quando: 'Quando o aluno encerra a sessão de estudo.',
     faixas: {
-      ombro: [[0, -3], [80, 26], [1150, 0]],
-      pulso: [[80, -10], ...vaiEVem(180, 2, 220, 15, -12)],
-      cabeca: [[80, -3], [620, 4], [820, -2], [1150, 0]],
+      ombro: [[120, -3], [160, 26], [1150, 0]],                 // o braço sai depois da cabeça
+      pulso: [[120, -10], ...vaiEVem(180, 2, 220, 15, -12)],
+      cabeca: [[40, -3], [620, 4], [820, -2], [1150, 0]],
       sorriso: [[80, 0.45], [1250, 0]],
       palpBaixo: [[80, 0.25], [1250, 0]],
       boca: [[80, -0.3], [1150, 0]],
@@ -95,7 +98,7 @@ export const GESTOS = {
   },
   tocaAqui: {
     rotulo: 'Toca aqui', traco: 'brincalhão', dura: 1300,
-    quando: 'Depois de uma sequência de acertos, se o aluno estiver com o ponteiro perto dele.',
+    quando: 'Segunda resposta ao clique nele: ergue a mão e espera o toque. Também depois de uma sequência de acertos.',
     faixas: {
       cabeca: [[60, -3], [880, 2], [1000, 0]],
       sobrancelha: [[60, 3], [1000, 0]],
@@ -152,9 +155,9 @@ export const GESTOS = {
     rotulo: 'Ah, entendi', traco: 'estudioso', dura: 1750,
     quando: 'Quando o aluno acerta o que vinha errando (no lugar da festa): a cabeça sobe devagar, desce num aceno longo com a piscada de quem pensa, e o olho abre brilhando.',
     faixas: {
-      cabeca: [[0, -5, 290], [330, 7, 400], [900, -2], [1200, 0]],
-      sobe: [[0, 5, 290], [330, -2, 400], [900, 3], [1450, 0]],
-      sobrancelha: [[0, 3, 290], [330, 0, 200], [900, 4], [1450, 0]],
+      cabeca: [[60, -5, 250], [330, 7, 400], [900, -2], [1200, 0]],   // a cabeça sai 60 ms depois do olho
+      sobe: [[60, 5, 250], [330, -2, 400], [900, 3], [1450, 0]],
+      sobrancelha: [[60, 3, 250], [330, 0, 200], [900, 4], [1450, 0]],
       palpCima: [[330, 1, 120], [705, 0]],                // piscada longa: 375 ms de olho fechado
       palpBaixo: [[330, 0.6, 120], [705, 0.3], [1550, 0]],
       pupila: [[900, 0.15], [1550, 0]],
@@ -285,9 +288,9 @@ export const GESTOS = {
     rotulo: 'Ler junto', traco: 'estudioso', dura: 2550, calmo: true,
     quando: 'Só quando o aluno pede que ele leia junto um trecho curto: o olho percorre as linhas uma vez. Por conta própria ele não se mexe ao lado de teoria nem de resolução.',
     faixas: {
-      cabeca: [[0, 3], [720, 4.5], [1440, 6], [2200, -1], [2350, 0]],
-      avanca: [[0, 8], [2200, 0]],
-      sobrancelha: [[0, -1.5], [2200, 2], [2450, 0]],
+      cabeca: [[80, 3], [720, 4.5], [1440, 6], [2200, -1], [2350, 0]],   // o olho já está no texto quando a cabeça chega
+      avanca: [[80, 8], [2200, 0]],
+      sobrancelha: [[80, -1.5], [2200, 2], [2450, 0]],
       boca: [[0, -0.6], [2200, 0]],
       sorriso: [[2200, 0.35], [2500, 0]],
     },
@@ -297,12 +300,12 @@ export const GESTOS = {
     rotulo: 'Pensar', traco: 'estudioso', dura: 1700, calmo: true,
     quando: 'Enquanto a correção carrega, ou antes de dar uma dica.',
     faixas: {
-      cabeca: [[0, -4, 260], [1400, 0, 200]],
+      cabeca: [[70, -4, 240], [1400, 0, 200]],                        // olho primeiro, a cabeça 70 ms depois, o braço depois da cabeça
       boca: [[0, -0.75], [1400, 0]],
       palpCima: [[0, 0.14], [1400, 0]],
-      sobrancelha: [[0, -2], [1400, 0]],
-      ombro: [[60, 27], [1400, 0]],
-      pulso: [[160, 22], [1400, 0]],
+      sobrancelha: [[70, -2], [1400, 0]],
+      ombro: [[140, 27], [1400, 0]],
+      pulso: [[220, 22], [1400, 0]],
       caracol: [[0, 28, 900], [1300, 0, 300]],
     },
     olho: [[0, 'cima'], [1400, 'aluno']],
@@ -311,8 +314,8 @@ export const GESTOS = {
     rotulo: 'Anotado', traco: 'estudioso', dura: 850, calmo: true,
     quando: 'Quando o aluno marca um cartão, salva um erro para revisar, escolhe a prova-alvo.',
     faixas: {
-      cabeca: [[0, 5], [110, -1], [230, 4], [350, 0]],
-      sobrancelha: [[0, 2], [750, 0]],
+      cabeca: [[60, 5], [170, -1], [290, 4], [410, 0]],        // os dois acenos inteiros, 60 ms depois do olho
+      sobrancelha: [[60, 2], [750, 0]],
       sorriso: [[380, 0.4], [750, 0]],
     },
     olho: [[0, [0.3, -0.8]], [380, 'aluno']],
@@ -321,7 +324,7 @@ export const GESTOS = {
     rotulo: 'Olhar de novo', traco: 'estudioso', dura: 1200,
     quando: 'Quando algo muda na tela enquanto ele olhava para outro lado: olha, volta e olha de novo, de perto.',
     faixas: {
-      cabeca: [[0, 2], [260, 0], [420, -5], [1000, 0]],
+      cabeca: [[80, 2], [260, 0], [420, -5], [1000, 0]],
       avanca: [[420, 13], [1000, 0]],
       sobrancelha: [[420, 4.3], [1000, 0]],
       pupila: [[420, 0.2], [1000, 0]],
@@ -409,7 +412,7 @@ export const GESTOS = {
   },
   tremelique: {
     rotulo: 'Tremelique', traco: 'elétrico', dura: 640,
-    quando: 'Empolgação que não cabe nele: antes de começar um treino, quando o aluno volta no dia seguinte.',
+    quando: 'Na brincadeira: quando o aluno clica nele várias vezes (a volta pelas cores) e depois de provar a cor de um tema com a língua.',
     faixas: {
       sorriso: [[0, 0.5], [520, 0]],
       palpBaixo: [[0, 0.3], [520, 0]],
@@ -461,7 +464,7 @@ export const GESTOS = {
     rotulo: 'Isso!', traco: 'elétrico', dura: 800,
     quando: 'Do segundo acerto seguido em diante, no lugar do pulinho: o braço sobe duas vezes, como um soquinho no ar.',
     faixas: {
-      ombro: [[0, 4], [70, 27], [250, 11], [380, 27], [600, 0]],
+      ombro: [[0, 4], [70, 18], [250, 11], [380, 18], [600, 0]],
       pulso: [[70, 24], [600, 0]],
       cabeca: [[0, 3], [70, -6], [250, -2], [380, -6], [600, 0]],
       boca: [[70, 0.85], [600, 0]],
@@ -478,7 +481,7 @@ export const GESTOS = {
       cabeca: [[0, 3], [90, -7], [960, 0]],
       boca: [[90, 1.0], [960, 0]],
       palpBaixo: [[90, 0.45], [960, 0]],
-      ombro: [[110, 27], [960, 0]],
+      ombro: [[110, 18], [960, 0]],
       pulso: vaiEVem(150, 3, 130, 22, -18),
       cauda: vaiEVem(130, 2, 225, 9.5, 3),
       caracol: [[130, -30], [960, 0]],
@@ -518,7 +521,7 @@ export const GESTOS = {
     rotulo: 'Olhar em volta', traco: 'autêntico', dura: 1400, calmo: true, sozinho: 2,
     quando: 'Camaleão de verdade varre o lugar com o olho: para trás, para cima, para a frente.',
     faixas: {
-      cabeca: [[0, -3], [380, -5], [760, 3], [1150, 0]],
+      cabeca: [[80, -3], [380, -5], [760, 3], [1150, 0]],
       avanca: [[760, 6], [1150, 0]],
       sobrancelha: [[380, 3], [1150, 0]],
     },
@@ -536,7 +539,7 @@ export const GESTOS = {
   },
   abanarCauda: {
     rotulo: 'Abanar a cauda', traco: 'elétrico', dura: 950, sozinho: 2, curto: true,
-    quando: 'Contente sem motivo especial; também quando o ponteiro chega perto. Dois abanos.',
+    quando: 'Contente sem motivo especial. Dois abanos.',
     faixas: {
       cauda: vaiEVem(0, 2, 225, 9, 1),
       caracol: [[0, -16, 300], [320, 12, 300], [650, 0, 280]],
@@ -546,7 +549,7 @@ export const GESTOS = {
     rotulo: 'Enrolar a cauda', traco: 'autêntico', dura: 1250, calmo: true, sozinho: 2,
     quando: 'O caracol da ponta aperta e solta devagar.',
     faixas: {
-      caracol: [[0, 36, 380], [520, -26, 300], [900, 0, 300]],
+      caracol: [[0, 26, 380], [520, -26, 300], [900, 0, 300]],
       cauda: [[0, 3], [900, 0]],
     },
   },
@@ -554,7 +557,7 @@ export const GESTOS = {
     rotulo: 'Apertar o caracol', traco: 'autêntico', dura: 800, calmo: true, sozinho: 2, curto: true,
     quando: 'Trejeito curto de quem espera: a ponta da cauda aperta num instante e solta.',
     faixas: {
-      caracol: [[0, 30, 260], [400, 0, 340]],
+      caracol: [[0, 24, 260], [400, 0, 340]],
       cauda: [[0, 2.5, 220], [400, 0, 320]],
     },
   },
@@ -566,6 +569,22 @@ export const GESTOS = {
       sobrancelha: [[70, 2, 200], [520, 0, 240]],
     },
     olho: [[0, [-0.8, -0.5]], [520, 'livre']],
+  },
+  espichar: {
+    rotulo: 'Espichar o pescoço', traco: 'autêntico', dura: 900, calmo: true, sozinho: 2, curto: true,
+    quando: 'Trejeito curto de quem espera: o olho vai para a frente e a cabeça avança um pouco, como o camaleão que espicha o pescoço para focar, e volta.',
+    faixas: {
+      avanca: [[80, 10, 220], [560, 0, 260]],
+    },
+    olho: [[0, 'frente'], [560, 'livre']],
+  },
+  olhadaParaBaixo: {
+    rotulo: 'Olhada para baixo', traco: 'autêntico', dura: 850, calmo: true, sozinho: 2, curto: true,
+    quando: 'Trejeito curto de quem espera: o olho desce e o focinho abaixa um pouco, como quem confere o galho onde pisa, e volta.',
+    faixas: {
+      cabeca: [[80, 4, 200], [540, 0, 240]],
+    },
+    olho: [[0, 'baixo'], [540, 'livre']],
   },
   espreguicar: {
     rotulo: 'Espreguiçar', traco: 'autêntico', dura: 1550, calmo: true, sozinho: 0.6,
@@ -587,13 +606,13 @@ export const GESTOS = {
     rotulo: 'Aninhar', traco: 'autêntico', dura: 1900, calmo: true, fica: true,
     quando: 'Quando o aluno pausa: ele se ajeita, abaixa a cabeça devagar, enrola a cauda e fica assim até acordar.',
     faixas: {
-      cabeca: [[0, -2, 300], [500, 5, 900]],
+      cabeca: [[60, -2, 260], [500, 5, 900]],                         // o olho desce primeiro, a cabeça 60 ms depois
       sobe: [[500, -6, 900]],
       boca: [[0, -0.2, 400]],
       palpCima: [[400, 0.38, 900]],
       palpBaixo: [[400, 0.2, 900]],
-      caracol: [[200, 38, 1100]],
-      cauda: [[200, -2.5, 900]],
+      caracol: [[200, 24, 1100]],
+      cauda: [[200, -1, 900]],
     },
     corpo: { altura: [[0, 1.02, 300], [500, 0.95, 900]], lado: [[0, 4, 300], [500, -5, 900]] },
     olho: [[0, 'baixo']],
@@ -611,9 +630,18 @@ export const GESTOS = {
   },
 };
 
-/** Sorteia um dos gestos que ele faz sozinho, pelo peso de cada um: os curtos ou os maiores, e nunca o último que fez (`menos`). `sorte` é um número de 0 a 1. */
-export function gestoDeEspera(sorte, { curtos = false, menos = null } = {}) {
-  const lista = Object.entries(GESTOS).filter(([nome, g]) => g.sozinho > 0 && !!g.curto === !!curtos && nome !== menos);
+/* Gesto que só mexe a cauda: no busto e no olho a cauda fica fora da janela, e ele não apareceria. */
+const soDeCauda = g => !g.olho && !g.corpo && Object.keys(g.faixas || {}).every(f => f === 'cauda' || f === 'caracol');
+
+/**
+ * Sorteia um dos gestos que ele faz sozinho, pelo peso de cada um: os curtos ou os maiores, e nunca o último que
+ * fez (`menos`). `soCabeca` (busto ou só o olho na tela) tira do sorteio os que só mexem a cauda. Se tirar o
+ * último deixar a lista vazia, ele pode repetir. `sorte` é um número de 0 a 1.
+ */
+export function gestoDeEspera(sorte, { curtos = false, menos = null, soCabeca = false } = {}) {
+  const todos = Object.entries(GESTOS).filter(([, g]) => g.sozinho > 0 && !!g.curto === !!curtos && !(soCabeca && soDeCauda(g)));
+  const semRepetir = todos.filter(([nome]) => nome !== menos);
+  const lista = semRepetir.length ? semRepetir : todos;
   const total = lista.reduce((s, [, g]) => s + g.sozinho, 0);
   let alvo = sorte * total;
   for (const [nome, g] of lista) { alvo -= g.sozinho; if (alvo <= 0) return nome; }

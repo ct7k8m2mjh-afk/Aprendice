@@ -1,8 +1,9 @@
 /* Laboratório do camaleão: o palco, as oito aparições e as cinco cenas de estudo (cenas-estudo.js).
  *
- * A regra de parada, igual em todas as cenas: por conta própria, uma sequência dele dura no máximo 5 segundos.
- * Depois, em tela leve, fica no parado vivo (paradoVivo); ao lado de conteúdo de estudo ou camuflado, vira imagem
- * parada (imovel).
+ * A regra de parada, igual em todas as cenas: por conta própria, o movimento de uma sequência dele dura no máximo
+ * 5 segundos. O balão, quando há, fica na tela pelo tempo de leitura, com ele já parado. Depois do movimento, em
+ * tela leve, fica no parado vivo (paradoVivo); ao lado de conteúdo de estudo ou camuflado, vira imagem parada
+ * (imovel).
  *
  * O palco tem 1440 x 900 px, o tamanho das fotos das telas do site, e encolhe para caber na largura da página.
  * Todas as medidas das cenas estão em px desse palco. Cada cena é um roteiro: põe a foto, põe o mascote no
@@ -49,6 +50,9 @@ const paradoVivo = () => {
 };
 /* Camuflado ou ao lado de conteúdo de estudo: nada se mexe sozinho. Vira imagem parada. */
 const imovel = () => { m.defineVida(false); m.piscaSozinho = false; m.descansa(); };
+/* O clique nele sempre rende uma resposta (dormindo, acorda). No modo Discreto a resposta é só o balão; nas cenas sem balão não há
+   com o que responder, e o aviso da cena diz isso. */
+const SEM_CLIQUE_NO_DISCRETO = 'No modo Discreto ele não responde ao clique.';
 const ALERTA = { relevo: 1.45, croma: 1.05 };
 const PALIDO = { clareia: 0.085, relevo: 0.6, croma: 0.62 };
 
@@ -69,6 +73,8 @@ const vitrine = caixa.closest('.vitrine');
 const filaCenas = document.getElementById('cenas');
 const areaBotoes = document.getElementById('cena-botoes');
 const fotos = [document.getElementById('tela-a'), document.getElementById('tela-b')];
+/** Escreve (ou limpa) o aviso da cena. O lugar dele fica sempre reservado na página, para o palco não pular. */
+const poeAviso = texto => { aviso.textContent = texto || ''; aviso.dataset.vazio = texto ? 'nao' : 'sim'; };
 
 const lab = {
   tema: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
@@ -165,6 +171,7 @@ function mede() {
   lab.escala = largura / 1440;
   caixa.style.height = Math.round(900 * lab.escala) + 'px';
   vitrine.style.setProperty('--altura-palco', Math.round(900 * lab.escala) + 'px');   // a lista de botões ao lado acompanha a altura do palco
+  vitrine.style.setProperty('--escala', lab.escala);                                  // as letras miúdas do palco não encolhem abaixo do legível
   palco.style.transform = `scale(${lab.escala})`;
   m.defineNitidez(lab.escala * (window.devicePixelRatio || 1));
   if (lab.aoMedir && Math.abs(antes - lab.escala) > 0.004) {        // a cena desenha na medida da tela: refaz
@@ -191,6 +198,34 @@ caixa.addEventListener('click', ev => {
   const [x, y] = pontoDoPalco(ev);
   for (const f of [...ouvintes.clique]) f(x, y);
 });
+
+// ---------- o foco do teclado ----------
+/* Quando a casca apaga o botão ou a zona em que o foco estava (cena reaberta, zonas trocadas), o foco cairia no
+   começo da página. Ela guarda o rótulo da peça e devolve o foco à peça nova de mesmo rótulo; se não houver, ao
+   primeiro botão da cena. Sem rolar a página: quem clicou com o ponteiro não vê nada pular. */
+const rotuloDe = el => (el.getAttribute('aria-label') || el.textContent || '').trim();
+const focoSolto = () => !document.activeElement || document.activeElement === document.body;
+let focoPerdido = null;
+function guardaFoco(...lugares) {
+  const el = document.activeElement;
+  if (focoSolto()) return;                                  // o foco já estava solto: vale o pedido anterior, se houver
+  focoPerdido = lugares.some(l => l.contains(el)) ? rotuloDe(el) : null;
+}
+function devolveFoco(novas) {
+  if (focoPerdido === null) return;
+  if (!focoSolto()) { focoPerdido = null; return; }         // o aluno já levou o foco para outro lugar
+  for (const el of novas) {
+    if (!el.disabled && rotuloDe(el) === focoPerdido) { focoPerdido = null; el.focus({ preventScroll: true }); return; }
+  }
+}
+function focoNoPrimeiroBotao() {
+  if (focoPerdido === null) return;
+  focoPerdido = null;
+  const primeiro = areaBotoes.querySelector('button:not(:disabled)');
+  if (primeiro && focoSolto()) primeiro.focus({ preventScroll: true });
+}
+/* O motivo de um botão desligado, escrito para o leitor de tela: fora da vista, sem ocupar lugar na fila de botões. */
+let motivos = 0;
 
 // ---------- o que cada cena recebe ----------
 function botao(b) {
@@ -225,7 +260,12 @@ function contexto(ficha) {
     get escuro() { return lab.tema === 'dark'; },
     get ponteiro() { return lab.ponteiro; },
     viva: () => ficha === lab.ficha,
-    async tela(nome) { await poeTela(nome); if (ficha !== lab.ficha) throw new Cancelado(); },
+    /** Troca a foto da tela. Com foto, o balão dele ganha um teto: a busca do site ocupa o alto da tela (y de 10 a 50). */
+    async tela(nome) {
+      if (ficha === lab.ficha) m.tetoDoBalao = nome ? 62 : undefined;
+      await poeTela(nome);
+      if (ficha !== lab.ficha) throw new Cancelado();
+    },
     cor: corDaTela,
     /** Começa um roteiro novo; o que estava em andamento desiste. */
     seq(roteiro) {
@@ -253,11 +293,24 @@ function contexto(ficha) {
       Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
       el.addEventListener('click', acao);
       zonas.appendChild(el);
+      devolveFoco([el]);
       return el;
     },
-    semZonas() { zonas.replaceChildren(); },
+    /** Tira as zonas da foto. Devolve true se o foco do teclado estava numa delas (a cena então o leva a um botão, com foca). */
+    semZonas() {
+      const tinhaFoco = zonas.contains(document.activeElement);
+      guardaFoco(zonas);
+      zonas.replaceChildren();
+      return tinhaFoco;
+    },
+    /** Leva o foco do teclado a um botão da cena, quando a peça em que ele estava saiu da tela. */
+    foca(chave) {
+      const el = areaBotoes.querySelector(`button[data-chave="${chave}"]`);
+      if (el && !el.disabled) { focoPerdido = null; el.focus({ preventScroll: true }); }
+    },
     /** Os botões da cena. Cada item é um botão ou { grupo: 'nome', itens: [...] }. */
     botoes(lista) {
+      guardaFoco(areaBotoes);
       areaBotoes.replaceChildren();
       for (const item of lista) {
         if (!item.grupo) { areaBotoes.appendChild(botao(item)); continue; }
@@ -275,6 +328,7 @@ function contexto(ficha) {
         for (const b of item.itens) g.appendChild(botao(b));
         areaBotoes.appendChild(g);
       }
+      devolveFoco(areaBotoes.querySelectorAll('button'));
     },
     /** Marca qual botão de um grupo está escolhido. */
     aperta(grupo, chave) {
@@ -300,10 +354,25 @@ function contexto(ficha) {
       palco.appendChild(el);
       return el;
     },
-    aviso(texto) { aviso.textContent = texto; aviso.hidden = !texto; },
-    /** Liga ou desliga um botão da cena; desligado, o título dele diz por quê. */
+    /** O aviso da cena. O lugar dele fica sempre reservado na página, para o palco não pular quando o texto entra ou sai. */
+    aviso(texto) { poeAviso(texto); },
+    /** Liga ou desliga um botão da cena. Desligado, o motivo fica no título e num texto ligado ao botão, que o leitor de tela lê. */
     habilita(chave, sim, motivo = '') {
-      for (const el of areaBotoes.querySelectorAll(`button[data-chave="${chave}"]`)) { el.disabled = !sim; el.title = sim ? '' : motivo; }
+      for (const el of areaBotoes.querySelectorAll(`button[data-chave="${chave}"]`)) {
+        const nome = el.getAttribute('aria-label') || '';       // a pastilha de cor guarda o nome no título: ele não se perde
+        el.disabled = !sim;
+        if (sim) el.removeAttribute('aria-disabled'); else el.setAttribute('aria-disabled', 'true');
+        el.title = sim ? nome : (nome ? nome + '. ' + motivo : motivo);
+        let nota = el.nextElementSibling;
+        if (!nota || !nota.classList.contains('motivo')) {      // criado uma vez por botão
+          nota = document.createElement('span');
+          nota.className = 'motivo';
+          nota.id = 'motivo-' + (++motivos);
+          el.after(nota);
+          el.setAttribute('aria-describedby', nota.id);
+        }
+        nota.textContent = sim ? '' : motivo;
+      }
     },
   };
   return c;
@@ -481,6 +550,7 @@ const CENAS = [
         [1075.5, 185], [1075.5, 171], [990.5, 167.5], [990.5, 185], [830, 185]]);
       let onde = 'qui';
       let fase = 'escondido';                 // 'escondido' | 'espiando' | 'em cima' | 'mudando'
+      /* Cada movimento novo limpa o aviso do clique sem resposta (modo Discreto), que vale só para o movimento anterior. */
       const sobeAte = (y, ms, forma, vez) => desliza(m.y, y, ms, forma, v => m.poe(m.x, v), vez);
       const abaixa = async vez => {
         m.acorda(); m.olhaFrente();
@@ -497,9 +567,9 @@ const CENAS = [
         fase = 'em cima';
       };
 
-      const sobe = () => c.seq(async vez => { fase = 'mudando'; m.acorda(); await termina(vez); });
+      const sobe = () => c.seq(async vez => { fase = 'mudando'; c.aviso(''); m.acorda(); await termina(vez); });
       const espia = () => c.seq(async vez => {
-        fase = 'mudando';
+        fase = 'mudando'; c.aviso('');
         m.vira(1);
         m.poe(lugar[onde], TOPO + 112);
         await m.visual({ cor: corDe(onde), sombra: 0 }, { onda: 'direto', ms: 0 });
@@ -512,14 +582,14 @@ const CENAS = [
         if (fase === 'espiando') { fase = 'mudando'; await termina(vez); }
       });
       const desce = () => c.seq(async vez => {
-        fase = 'mudando';
+        fase = 'mudando'; c.aviso('');
         await abaixa(vez);
         m.descansa();
         fase = 'escondido';
       });
       /* De Química para Biologia ele vai andando, e a cor muda no ponto do corpo que cruza a divisa. */
       const atravessa = () => c.seq(async vez => {
-        fase = 'mudando';
+        fase = 'mudando'; c.aviso('');
         m.vira(1); m.acorda(); m.olhaFrente();
         m.poe(lugar.qui, TOPO);
         m.visualNaLinha({ cor: corDe('bio'), sombra: 0 }, LINHA, { sentido: 1 });
@@ -537,7 +607,7 @@ const CENAS = [
       /* A volta é por trás: some atrás de um cartão e reaparece atrás do outro, já na cor dele.
          (Andando de volta, a cabeça passaria por cima do título da página.) */
       const volta = () => c.seq(async vez => {
-        fase = 'mudando';
+        fase = 'mudando'; c.aviso('');
         await abaixa(vez);
         onde = 'qui';
         m.poe(lugar.qui, TOPO + 112);
@@ -564,7 +634,16 @@ const CENAS = [
         { rotulo: 'Esconder atrás do cartão', leve: true, acao: () => { if (fase === 'em cima') desce(); } },
       ]);
       c.aoMover(() => { if (fase === 'espiando') m.olhaCursor(2); });
-      c.aoClicar((x, y) => { if (fase === 'em cima' && m.contem(x, y, 10)) desce(); else if (fase === 'espiando' && m.contem(x, y, 10)) sobe(); });
+      c.aoClicar((x, y) => {
+        if (!m.contem(x, y, 10)) return;
+        if (fase === 'em cima') desce();
+        else if (fase === 'espiando') sobe();
+        else if (fase === 'mudando' && y < TOPO) {   // no meio de um movimento, com ele à vista acima do cartão: olha o aluno e pisca, sem interromper
+          if (m.discreto) { c.aviso(SEM_CLIQUE_NO_DISCRETO); return; }
+          m.olhaFrente();
+          m.piscada(m.vez).catch(() => {});
+        }
+      });
       espia();
     },
   },
@@ -576,7 +655,7 @@ const CENAS = [
     oque: 'Durante a questão ele não existe. Confirmada a resposta: no acerto, clareia, faz um aceno curto e olha a resposta correta; no erro, o sorriso baixa, ele olha o aluno e depois lê "Por que eu errei". Termina de olho no bloco que mostrou e vira imagem parada.',
     quando: 'No instante depois de confirmar a resposta: menos de 2 segundos no acerto, menos de 5 no erro. Não em toda questão.',
     regra: 'Na fronteira da tarefa a interrupção custa menos. Depois do erro a pele nunca escurece e não há pulo, riso nem clarão; a língua só sai se o aluno clicar nele. O que ensina é a explicação.',
-    aqui: 'Clique na alternativa C (certa) ou na A (errada) da foto, ou use os botões. Depois da resposta, clique nele: a língua marca o bloco da pegadinha.',
+    aqui: 'Clique na alternativa C (certa) ou na A (errada) da foto, ou use os botões. Depois da resposta, clique nele: depois do erro a língua marca o bloco da pegadinha; depois do acerto o bloco fica a mais de uma largura dele, e ele só mira enquanto o realce marca.',
     tela: 'questao',
     async roda(c) {
       let resposta = null;                     // null | 'certa' | 'errada'
@@ -587,6 +666,7 @@ const CENAS = [
       const semLingua = 'Só depois de responder: a língua marca a pegadinha na correção.';
       const some = async () => {
         c.habilita('lingua', false, semLingua);
+        c.aviso('');                           // o aviso da língua vale só para a correção que estava na tela
         m.defineVida(false); m.paraGesto(); m.expressao('simpatico'); m.assenta();
         m.opacidade = 0; m.pisca = 1;
         await m.visual({ camuflado: true, sombra: 0 }, { onda: 'direto', ms: 0 });
@@ -605,7 +685,7 @@ const CENAS = [
       });
       const responde = certa => c.seq(async vez => {
         resposta = certa ? 'certa' : 'errada'; pronto = false;
-        c.semZonas();
+        if (c.semZonas()) c.foca(certa ? 'acertar' : 'errar');   // respondeu na alternativa da foto, que sai da tela: o foco vai para o botão equivalente
         await some();
         await c.tela(resposta);
         m.confere(vez);
@@ -622,6 +702,7 @@ const CENAS = [
           await m.espera(380, vez);
           m.olhaPara(1180, 300);              // o bloco "Resposta correta": é nele que o olho fica
           await m.espera(480, vez);
+          m.expressao('calmo');               // o rosto da imagem parada ao lado de conteúdo: assenta enquanto a pele volta
           await m.visual({}, { onda: 'direto', ms: 360, vez });
         } else {                              // 4,6 s ao todo
           m.expressao('acolhendo');           // depois do erro: o sorriso baixa primeiro, sem festa e sem cara triste
@@ -636,8 +717,7 @@ const CENAS = [
           await m.espera(450, vez);
           await m.le(990, 302, 1370, { vez, paradas: 4, parada: 230 });   // e lê junto a primeira linha da explicação
           m.olhaPara(1180, 302);              // termina de olho na explicação, não no aluno
-          await m.espera(900, vez);           // a cabeça volta do gesto de mirar
-          m.expressao('simpatico');
+          await m.espera(900, vez);           // a cabeça volta do gesto de mirar; o rosto de acolher fica enquanto a correção está na tela
         }
         imovel();                             // ao lado da correção: reagiu uma vez e vira imagem parada
         pronto = true;
@@ -649,20 +729,31 @@ const CENAS = [
           pronto = false;
           const topo = resposta === 'certa' ? 357 : 522;                     // o bloco "A pegadinha" na foto
           const alvo = [1004, topo + 121];                                    // o canto do bloco: a língua não passa por cima do texto
-          m.acorda();
-          await m.lingua(alvo[0], alvo[1], { vez, aoTocar: () => {
-            c.marca(alvo[0], alvo[1]);
+          const realca = () => {
             const realce = c.peca('realce', { left: '994px', top: topo + 'px', width: '373px', height: '131px' });
             setTimeout(() => realce.remove(), 2200);
-          } });
-          await m.espera(1100, vez);
-          imovel();                           // o olho fica no bloco que a língua marcou
+          };
+          m.acorda();
+          if (m.linguaAlcanca(alvo[0], alvo[1])) {                            // caminho curto: até uma largura dele
+            c.aviso('');
+            await m.lingua(alvo[0], alvo[1], { vez, aoTocar: () => { c.marca(alvo[0], alvo[1]); realca(); } });
+            await m.espera(1100, vez);
+          } else {                            // longe demais para a língua: ele só mira, e quem marca é o realce
+            c.aviso('Daqui a língua iria longe demais: ele mira e o realce marca a pegadinha.');
+            m.olhaPara(alvo[0], alvo[1]);     // o olho chega primeiro, a cabeça vai atrás
+            const mira = comeca(faz('mirar', vez));
+            await m.espera(220, vez);         // o realce entra no instante em que a língua tocaria
+            realca();
+            await m.espera(1100, vez);
+            await mira;                       // a cabeça volta do mirar antes de ele virar imagem parada
+          }
+          imovel();                           // o olho fica no bloco marcado
           pronto = true;
         });
       };
       c.botoes([
-        { rotulo: 'Acertar', acao: () => responde(true) },
-        { rotulo: 'Errar', acao: () => responde(false) },
+        { rotulo: 'Acertar', chave: 'acertar', acao: () => responde(true) },
+        { rotulo: 'Errar', chave: 'errar', acao: () => responde(false) },
         { rotulo: 'Língua na pegadinha', leve: true, chave: 'lingua', acao: pegadinha },
         { rotulo: 'Voltar à questão', leve: true, acao: questao },
       ]);
@@ -777,6 +868,17 @@ const CENAS = [
         { rotulo: 'Mostrar a senha', leve: true, chave: 'mostrar', acao: espiaSenha },
         { rotulo: 'Entrar', leve: true, acao: entrar },
       ]);
+      /* O clique nele sempre rende uma resposta, sem interromper o que ele está fazendo. */
+      c.aoClicar((x, y) => {
+        if (!m.contem(x, y, 8) || m.discreto) return;                 // no Discreto, sem balão, não há resposta: o aviso diz
+        if (m.pisca > 0.01) solta('apertarCaracol', m.vez);            // no campo da senha, de olho fechado ou meio aberto: aperta o caracol e o olho não abre
+        else if (camuflado) m.piscada(m.vez).catch(() => {});          // camuflado: só o olho responde, e ele não aparece
+        else {                                                         // verde, à vista: o olho vem para o aluno e ele atende
+          m.olhaFrente();
+          if (m.roteiros) m.piscada(m.vez).catch(() => {}); else solta('atender', m.vez);   // no meio de um roteiro, só o olhar e uma piscada
+        }
+      });
+      if (m.discreto) c.aviso(SEM_CLIQUE_NO_DISCRETO);
 
       c.habilita('mostrar', false, 'Digite a senha primeiro.');
       await m.visual(pintado, { onda: 'direto', ms: 0 });
@@ -813,24 +915,29 @@ const CENAS = [
       m.tamanho(196); m.vira(1); m.poe(122, 828);
       const muda = nova => {
         fase = nova;
+        if (m.discreto) c.aviso('');           // o aviso do clique sem resposta vale só para a fase em que foi dado
         c.habilita('pausa', fase === 'acordado', fase === 'dormindo' ? 'Ele já está dormindo.' : 'Espere ele terminar.');
         c.habilita('acordar', fase === 'dormindo', fase === 'acordado' ? 'Ele já está acordado.' : 'Espere ele terminar.');
       };
 
+      let adormecendo = false;                // pegando no sono: um clique nele o acorda
       const dorme = () => c.seq(async vez => {
         muda('mudando');
+        adormecendo = true;
         m.defineVida(false); m.piscaSozinho = false;
         m.acorda(); m.olhaFrente();
         await m.espera(300, vez);
         m.expressao('sono');
         await faz('aninhar', vez);            // ajeita-se, abaixa a cabeça, enrola a cauda e fica assim
         await m.fechaOlho(520, vez);
-        await m.visual(PALIDO, { onda: 'recolhe', ms: 2200, vez });
+        await m.visual(PALIDO, { onda: 'recolhe', ms: 1700, vez });   // 300 + 1.900 + 520 + 1.700 = 4,4 s: folga para o teto de 5 s
         m.descansa();
+        adormecendo = false;
         muda('dormindo');
       });
       const acorda = () => c.seq(async vez => {
         muda('mudando');
+        adormecendo = false;
         ultimoToque = performance.now();
         m.acorda();
         await m.abreOlho(150, vez);           // o olho abre primeiro
@@ -856,7 +963,16 @@ const CENAS = [
         if (fase === 'dormindo') acorda();
         else if (fase === 'acordado') { ultimoToque = performance.now(); m.olhaCursor(4); }
       });
-      c.aoClicar((x, y) => { if (fase === 'dormindo' && m.contem(x, y, 20)) acorda(); });
+      c.aoClicar((x, y) => {
+        if (!m.contem(x, y, 20)) return;
+        if (fase === 'dormindo' || adormecendo) acorda();   // dormindo ou pegando no sono, o clique o acorda
+        else if (fase === 'acordado') {        // acordado: o olho vem para o aluno e ele atende
+          ultimoToque = performance.now();
+          if (m.discreto) { c.aviso(SEM_CLIQUE_NO_DISCRETO); return; }
+          m.olhaFrente();
+          solta('atender', m.vez);
+        }
+      });
 
       await m.visual({}, { onda: 'direto', ms: 0 });
       m.pisca = 0; m.redesenha();
@@ -972,14 +1088,14 @@ const CENAS = [
       const aVista = () => ({ cor, ...pele });
       const poe = (visual, como) => m.visual(visual, como).catch(() => {});
       const CAMUFLAGENS = {
-        vista: () => { poe(aVista(), { onda: 'olho', ms: 900 }).then(() => { m.relevoOlho = 0; }); },
+        vista: () => { poe(aVista(), { onda: 'olho', ms: 900 }).then(() => { if (c.viva()) m.relevoOlho = 0; }); },   // se a cena já mudou, o relevo do olho é da cena nova
         pintada: () => { m.relevoOlho = 0; poe(m.comoFundo(papel, { tons: { faixa: mistura(papel, c.escuro ? '#FFFFFF' : '#17181C', 0.1), luz: folha }, contraste: 0.36 }), { onda: 'recolhe', ms: 900 }); },
         destaque: () => { m.relevoOlho = 0; poe(m.comoFundo(papel, { tons: { faixa: mistura(papel, c.escuro ? '#FFFFFF' : '#17181C', 0.1), luz: LIMA }, contraste: 0.36 }), { onda: 'recolhe', ms: 900 }); },
         sumida: () => { m.relevoOlho = 0; poe({ camuflado: true, relevoCamuflado: 0.55, sombra: 0.25 }, { onda: 'recolhe', ms: 900 }); },
         olho: () => { m.relevoOlho = 1; poe({ camuflado: true, sombra: 0 }, { onda: 'recolhe', ms: 900 }); },
       };
       const camufla = chave => { c.aperta('Camuflagem', chave); CAMUFLAGENS[chave](); };
-      const pinta = (nova, chave) => { cor = nova; c.aperta('Cor', chave); c.aperta('Camuflagem', 'vista'); poe(aVista(), { onda: 'olho', ms: 900 }).then(() => { m.relevoOlho = 0; }); };
+      const pinta = (nova, chave) => { cor = nova; c.aperta('Cor', chave); c.aperta('Camuflagem', 'vista'); poe(aVista(), { onda: 'olho', ms: 900 }).then(() => { if (c.viva()) m.relevoOlho = 0; }); };
       const estado = (novo, chave) => { pele = novo; c.aperta('Pele', chave); c.aperta('Camuflagem', 'vista'); poe(aVista(), { onda: 'direto', ms: 420 }); };
       const anda = async () => {
         if (ocupado || dormindo) return;
@@ -990,15 +1106,27 @@ const CENAS = [
         } catch (e) { if (!(e instanceof Cancelado)) console.error(e); }
         ocupado = false;
       };
-      const sono = async el => {
+      /* Dormindo (e enquanto pega no sono ou acorda), cor, pele, camuflagem, piscada, pulo, clarão e andar ficam
+         desligados: mexeriam nele de olho fechado. */
+      const SEM_GESTO_NO_DISCRETO = 'No modo discreto não há piscada, pulo nem clarão.';
+      const SO_ACORDADO = ['piscar', 'pular', 'clarao', 'andar', 'verde', ...MATERIAS.map(mt => mt.id), 'normal', 'contente', 'alerta', 'palido', 'vista', 'pintada', 'destaque', 'sumida', 'olho'];
+      const travaNoSono = trava => {
+        for (const chave of SO_ACORDADO) {
+          if (trava) c.habilita(chave, false, 'Acorde-o primeiro.');
+          else if (m.discreto && (chave === 'piscar' || chave === 'pular' || chave === 'clarao')) c.habilita(chave, false, SEM_GESTO_NO_DISCRETO);
+          else c.habilita(chave, true);
+        }
+      };
+      const sono = async () => {
         if (ocupado) return;
         ocupado = true;
         const vez = m.vez;
+        travaNoSono(true);
         try {
           if (!dormindo) {
             m.piscaSozinho = false; m.olhaFrente();
             await m.fechaOlho(520, vez);
-            await m.visual({ cor, ...PALIDO }, { onda: 'recolhe', ms: 2000, vez });
+            await m.visual({ cor, ...PALIDO }, { onda: 'recolhe', ms: 1700, vez });   // a mesma palidez da cena 6
             m.descansa(); dormindo = true;
           } else {
             m.acorda();
@@ -1006,9 +1134,11 @@ const CENAS = [
             await m.visual(aVista(), { onda: 'olho', ms: 720, vez });
             m.piscaSozinho = true; dormindo = false;
           }
-          el.textContent = dormindo ? 'Acordar' : 'Dormir';
+          const el = areaBotoes.querySelector('button[data-chave="dormir"]');
+          if (el) el.textContent = dormindo ? 'Acordar' : 'Dormir';
         } catch (e) { if (!(e instanceof Cancelado)) console.error(e); }
         ocupado = false;
+        if (c.viva()) travaNoSono(dormindo);   // acordado de novo, os botões voltam
       };
 
       c.botoes([
@@ -1033,13 +1163,21 @@ const CENAS = [
           { rotulo: 'Piscar', leve: true, chave: 'piscar', acao: () => { m.piscada(m.vez).catch(() => {}); } },
           { rotulo: 'Pular', leve: true, chave: 'pular', acao: () => m.quica(1) },
           { rotulo: 'Clarão', leve: true, chave: 'clarao', acao: () => { m.pulso().catch(() => {}); } },
-          { rotulo: 'Andar', leve: true, acao: anda },
-          { rotulo: 'Dormir', leve: true, acao: sono },
+          { rotulo: 'Andar', leve: true, chave: 'andar', acao: anda },
+          { rotulo: 'Dormir', leve: true, chave: 'dormir', acao: () => sono() },
         ] },
       ]);
       c.aoMover(() => { if (!dormindo) m.olhaCursor(5); });
       c.aoClicar(async (x, y) => {
-        if (ocupado || dormindo || m.contem(x, y, 0)) return;
+        if (dormindo) { if (m.contem(x, y, 0)) sono(); return; }   // dormindo, o clique nele o acorda (nos dois modos)
+        if (m.contem(x, y, 0)) {               // clique nele: livre, ele atende; ocupado (andando, língua de fora), pelo menos olha e pisca
+          if (m.discreto) return;              // sem balão não há resposta no modo Discreto: o aviso da cena diz
+          m.olhaFrente();
+          if (!ocupado) solta('atender', m.vez);
+          else if (m.pisca < 0.01) m.piscada(m.vez).catch(() => {});   // pegando no sono a pálpebra já tem dono
+          return;
+        }
+        if (ocupado) return;
         const [bx] = m.ondeBoca();
         if ((x - bx) * m.lado < 40) { m.olhaPara(x, y); return; }        // atrás dele: só olha
         ocupado = true;
@@ -1052,8 +1190,8 @@ const CENAS = [
       await m.visual({}, { onda: 'direto', ms: 0 });
       m.pisca = 0; m.piscaSozinho = true; m.acorda(); m.olharDeEspera = null; m.olhaCursor(5);
       if (m.discreto) {
-        for (const chave of ['piscar', 'pular', 'clarao']) c.habilita(chave, false, 'No modo discreto não há piscada, pulo nem clarão.');
-        c.aviso('Modo discreto: ficam a troca de cor, a camuflagem e o sono. Piscada, pulo, clarão, andar e língua não se movem.');
+        for (const chave of ['piscar', 'pular', 'clarao']) c.habilita(chave, false, SEM_GESTO_NO_DISCRETO);
+        c.aviso('Modo discreto: ficam a troca de cor, a camuflagem e o sono. Sem piscada, pulo, clarão nem língua; o clique nele só o acorda.');
       }
     },
   },
@@ -1068,7 +1206,7 @@ const IDEIAS = [
   { nome: 'Achar o camaleão', texto: 'O aluno acha o olho num canto fixo, clica e ele se revela.', estado: 'montada', cena: 'achar' },
   { nome: 'Entrada: segue o e\u2011mail e desvia na senha', texto: 'O olho acompanha o que se digita e vira para o outro lado no campo da senha.', estado: 'montada', cena: 'entrada' },
   { nome: 'Reação curta depois da resposta', texto: 'No acerto clareia e faz um aceno de meio segundo; no erro o sorriso baixa, ele olha o aluno e depois lê a explicação. Termina de olho no bloco e para.', estado: 'montada', cena: 'resposta' },
-  { nome: 'A língua marca a pegadinha', texto: 'Quando o aluno clica nele depois de responder, o bote toca o canto do bloco da pegadinha, que ganha destaque, e a língua volta.', estado: 'montada', cena: 'resposta' },
+  { nome: 'A língua marca a pegadinha', texto: 'Quando o aluno clica nele depois de responder, o bote toca o canto do bloco da pegadinha, que ganha destaque, e a língua volta. Se o bloco fica a mais de uma largura dele, a língua não sai: ele mira e só o destaque marca.', estado: 'montada', cena: 'resposta' },
   { nome: 'Fim de sessão: ele se mostra inteiro', texto: 'As listras acendem, ele dá um ou dois passos e olha para o resumo.', estado: 'falta', nota: 'Falta a tela de fim de sessão' },
   { nome: 'Resultado do simulado', texto: 'Só no fim da prova, por troca de cor, olhando para o que revisar. Sem festa.', estado: 'falta', nota: 'Falta a tela de resultado' },
   { nome: 'Comemoração rara e grande', texto: 'O erro antigo que virou acerto: de lado, corpo inteiro à mostra, listras acesas, a cabeça sobe devagar e desce num aceno longo.', estado: 'video', nota: 'Pede vídeo novo' },
@@ -1087,7 +1225,7 @@ const IDEIAS = [
   { nome: 'Comemoração em degraus', texto: 'Acerto comum: um aceno de meio segundo. Sequência de acertos: um segundo, com as listras acesas. Fim de bloco: a festa de 3 segundos, com pulos e dança.', estado: 'montada', cena: 'conversa', nova: true },
   { nome: 'Lê junto a explicação do erro', texto: 'Depois do erro ele mira o título "Por que eu errei" e o olho percorre a primeira linha, em paradas e saltos, como quem lê.', estado: 'montada', cena: 'conversa', nova: true },
   { nome: 'Conversa em balão curto', texto: 'Uma fala por conta própria em cada fronteira da tarefa; as outras, só quando o aluno clica nele. Fala da questão e do próximo passo.', estado: 'montada', cena: 'conversa', nova: true },
-  { nome: 'Um tamanho para cada lugar', texto: 'Só o olho no cabeçalho, busto no menu e ao lado da correção, corpo inteiro na capa da matéria e na página vazia.', estado: 'montada', cena: 'tamanhos', nova: true },
+  { nome: 'Um tamanho para cada lugar', texto: 'Só o olho no cabeçalho; com menos de 240 px de largura entra o busto (pé do menu, ao lado da correção); corpo inteiro na capa da matéria e na página vazia. Corpo inteiro abaixo de 240 px só onde o corpo é o assunto, e não o rosto: correção (236 px, cena 4, a segunda saída em estudo), dormindo no canto do menu (196 px, cena 6), andando sobre os cartões (220 px, cena 3) e escondido no esconde-esconde (180 a 215 px, cena 7).', estado: 'montada', cena: 'tamanhos', nova: true },
   { nome: 'Parado vivo em dois ritmos', texto: 'Em tela leve, depois de aparecer: respira, pisca e dá uma olhada. Nos primeiros 30 segundos, um trejeito curto a cada 5 a 10 s; depois, um maior a cada 15 a 30 s. Brincar com ele reacende os curtos.', estado: 'montada', cena: 'gestos', nova: true },
   { nome: 'Mostra sozinho o tema recomendado', texto: 'Ao abrir a matéria, uma vez: olha o aluno, mira o tema, a língua para na borda do anel e um balão diz por onde começar.', estado: 'montada', cena: 'icones', nova: true },
 ];
@@ -1100,13 +1238,15 @@ function limpa() {
   for (const id of relogios.values()) clearTimeout(id);
   relogios.clear();
   ouvintes.move.length = 0; ouvintes.clique.length = 0;
+  guardaFoco(areaBotoes, palco);             // o botão em foco vai ser recriado: o foco volta para o de mesmo rótulo
   zonas.replaceChildren();
   areaBotoes.replaceChildren();
   for (const el of palco.querySelectorAll('.extra, .anel-cor')) el.remove();
-  aviso.hidden = true;
+  poeAviso('');
   palco.classList.remove('sem-chao');
   lab.aoMedir = null; clearTimeout(lab.relogioDeMedida);
   m.aoGesto = null;
+  m.tetoDoBalao = undefined;                 // sem foto de tela o balão só respeita a borda do palco; c.tela() repõe o teto
   if (!m.pronto) return;
   m.corte(null);
   m.enquadra(null); m.fechaBalao(); m.paraGesto();
@@ -1132,17 +1272,19 @@ async function abre(id) {
   }
   vitrine.classList.toggle('botoes-ao-lado', !!cena.botoesAoLado && lab.movimento !== 'desligado');
   limpa();
+  const ficha = lab.ficha;
   palco.dataset.movimento = lab.movimento;
   if (lab.movimento === 'desligado' || !m.pronto) {
+    focoPerdido = null;                      // sem mascote a cena não tem botões: não há a quem devolver o foco
     await poeTela(cena.tela).catch(() => {});
     if (lab.movimento === 'desligado') {
-      aviso.textContent = 'Mascote desligado: é assim que a tela fica para quem escolhe essa posição.';
-      aviso.hidden = false;
+      poeAviso('Mascote desligado: é assim que a tela fica para quem escolhe essa posição.');
     }
     return;
   }
   try { await cena.roda(contexto(lab.ficha)); }
   catch (e) { if (!(e instanceof Cancelado)) console.error(e); }
+  if (ficha === lab.ficha) focoNoPrimeiroBotao();   // a cena não recriou a peça que tinha o foco: ele vai para o primeiro botão
 }
 
 function marcaAjuste(atributo, valor) {
@@ -1222,16 +1364,14 @@ async function abreOLaboratorio() {
     await m.carrega();
   } catch (e) {
     console.error(e);
-    aviso.textContent = 'Não consegui abrir os arquivos do mascote nesta página.';
-    aviso.hidden = false;
+    poeAviso('Não consegui abrir os arquivos do mascote nesta página.');
     return;
   }
   m.defineDiscreto(lab.movimento === 'discreto');
   mede();
   await abre(primeira);
   if (m.semGl) {
-    aviso.textContent = 'Este navegador não desenha a troca de cor: aqui ele aparece só como imagem.';
-    aviso.hidden = false;
+    poeAviso('Este navegador não desenha a troca de cor: aqui ele aparece só como imagem.');
   }
 }
 

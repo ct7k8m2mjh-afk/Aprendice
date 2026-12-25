@@ -219,7 +219,10 @@ vec2 cabeca(vec2 p) {
     h = gira(h0 - desl * w, PIVO, -uCabMais.x * w);
     w = texture2D(uBoneco, h / uRes).r;
   }
-  return daCabeca(mix(h, rosto(h), w));
+  // o rosto (boca que fecha, sorriso, sobrancelha) só busca desenho de onde também é cabeça: sem isso a boca
+  // fechada trazia o alto da mão para o ar, abaixo do queixo
+  vec2 r = rosto(h);
+  return daCabeca(mix(h, r, min(w, texture2D(uBoneco, r / uRes).r)));
 }
 
 // o corpo num ponto do quadro: um laço, ou a passagem de um para o outro (cada um puxado em direção ao outro)
@@ -344,6 +347,9 @@ void main() {
     float fc = max(uPisca, uPalpebra.x), fb = max(uPisca, uPalpebra.y);
     float eb = clamp(abre * (1.0 - 1.15 * fb) + 0.28 * abre * x1 * x1, -vao, vao);
     float ec = clamp(-abre * (1.0 - 1.15 * fc) + 0.30 * abre * x1 * x1, -vao, vao);
+    // quando as duas pálpebras se encontram a emenda fecha: a pele cobre tudo e só a linha marca o vinco
+    // (sem isso sobrava uma fresta preta, do olho de baixo, bem na emenda)
+    float junta = 1.0 - sstep(0.0, 1.8, eb - ec);
     if (ec > eb) { float meio = 0.5 * (ec + eb); ec = meio; eb = meio; }
     float linha = 0.0, napele = 0.0, sombra = 0.0;
     vec2 tp = t;                                 // de onde a pele da pálpebra tira o desenho dela
@@ -351,12 +357,12 @@ void main() {
       float desceu = sstep(0.0, 2.5, ec + vao), subiu = sstep(0.0, 2.5, vao - eb);
       linha = max(subiu * (1.0 - sstep(0.4, 1.8, abs(t.y - eb))), desceu * (1.0 - sstep(0.4, 1.8, abs(t.y - ec))));
       sombra = desceu * (1.0 - sstep(0.0, 5.0, t.y - ec));
-      if (t.y > eb - 0.9 && t.y < alto) {
+      if (t.y > eb - 0.9 * (1.0 - junta) && t.y < alto) {
         tp.y = vao + (max(t.y, eb) - eb) * (alto - vao) / (alto - eb);
-        napele = sstep(-0.9, 0.9, t.y - eb);
+        napele = mix(sstep(-0.9, 0.9, t.y - eb), 1.0, junta);
       } else if (t.y < ec + 0.9 && t.y > -alto) {
         tp.y = -vao - (ec - min(t.y, ec)) * (alto - vao) / (alto + ec);
-        napele = sstep(-0.9, 0.9, ec - t.y);
+        napele = mix(sstep(-0.9, 0.9, ec - t.y), 1.0, junta);
       }
     }
     float rp2 = min(0.59 * uTorre.y * uPalpebra.z * ki, 0.92 * uTorre.y * ki);
@@ -498,8 +504,8 @@ const ROSTO_DO_VIDEO = Object.fromEntries(Object.entries(CONTROLES).map(([nome, 
 /*
  * Expressões: o rosto de base. Cada uma diz só o que muda em relação ao vídeo; o que não disser fica no neutro.
  * `simpatico` é o rosto de todo dia: boca entreaberta num sorriso leve, olho que sorri junto, pupila maior e brilho
- * no olho. A boca aberta do vídeo (`alegre`) fica para o acerto, o riso e a fala: assim, abrir a boca quer dizer
- * alguma coisa. Sorriso largo parado o tempo todo é lido como falso (ver a pesquisa em docs/mascote/pesquisa).
+ * no olho. A boca aberta do vídeo (`alegre`) fica para a sequência de acertos e a festa de fim de bloco, por até
+ * 4 s (o riso e a fala abrem a boca por conta deles): assim, abrir a boca quer dizer alguma coisa. Sorriso largo parado o tempo todo é lido como falso (ver a pesquisa em docs/mascote/pesquisa).
  */
 export const EXPRESSOES = {
   video:      {},
@@ -516,6 +522,9 @@ export const EXPRESSOES = {
   sono:       { boca: 0.14, palpBaixo: 0.3, palpCima: 0.62, pupila: 1.1, iris: 1.04, brilho: 0.25, sorriso: 0.25, sobrancelha: -1, cabeca: 3.5 },
   naoOlho:    { boca: 0.25, palpBaixo: 0.3, palpCima: 0.5, pupila: 1.1, iris: 1.04, brilho: 0.3, sorriso: 0.45, cabeca: -2, avanca: -6 },
 };
+
+/** Até onde a língua vai, em larguras dele: é o que as cenas chamam de caminho curto. */
+export const ALCANCE_DA_LINGUA = 1;
 
 export class Cancelado extends Error { constructor() { super('cancelado'); this.name = 'Cancelado'; } }
 
@@ -601,6 +610,7 @@ export class Mascote {
     this.roteiros = 0;                           // quantos roteiros de cena estão em andamento: enquanto houver um, nenhum trejeito de espera
     this.proximaVida = 0;
     this.falando = null;
+    this.tetoDoBalao = undefined;                // y mínimo do balão no palco; a cena escreve quando há algo no alto da tela (a busca do site)
 
     // visual
     this.vx = { ...VISUAL_PADRAO };
@@ -788,15 +798,19 @@ export class Mascote {
     } catch (e) { return url; }
   }
 
-  _semDesenho() {
+  async _semDesenho() {
     // sem WebGL: fica a imagem parada, sem troca de cor nem camuflagem
     const im = document.createElement('img');
     im.src = this.midia + 'parado.png'; im.alt = '';
     Object.assign(im.style, { position: 'absolute', display: 'block' });
-    this.tela.replaceWith(im); this.tela = im; this.semGl = true; this.pronto = true; this.boneco = null; this.temBoneco = false;
+    this.tela.replaceWith(im); this.tela = im; this.semGl = true; this.boneco = null; this.temBoneco = false;
     this.dados = { linha_dos_pes: 530.4, quadros_por_segundo: 60, avanco_por_quadro_px: 2.0164, parado: { quadros: 300, olho: [[858, 215]], boca: [[905, 312]] }, andar: { quadros: 190, olho: [[858, 215]], boca: [[905, 312]] } };
     this.pes = this.dados.linha_dos_pes; this.fps = 60; this.raioTorre = 40; this.raioIris = 14.75;
     this.pele = [0.56, 0.11, 128.7 * GRAU];
+    this._mede();
+    // só fica pronto com a imagem decodificada: um retrato tirado antes disso sairia em branco
+    try { await im.decode(); } catch (e) { /* a imagem não abriu: segue sem ela */ }
+    this.pronto = true;
     this._mede(); this._pede();
     return this;
   }
@@ -889,8 +903,11 @@ export class Mascote {
         let fx = e.cx, fy = e.cy;
         if (e.segue) { const o = this._doQuadro('olho'); [fx, fy] = this._comCabeca(o[0], o[1]); }
         const lado = Math.max(1, Math.round(e.lado * k));
+        // sem WebGL a tela é a imagem parada: o recorte de origem é em px da imagem original, não da largura na tela
+        const kf = this.semGl ? (this.tela.naturalWidth || L_QUADRO) / L_QUADRO : k;
+        const ladoF = Math.max(1, Math.round(e.lado * kf));
         c.width = lado; c.height = lado;
-        c.getContext('2d').drawImage(this.tela, Math.round((fx - e.lado / 2) * k), Math.round((fy + folga - e.lado / 2) * k), lado, lado, 0, 0, lado, lado);
+        c.getContext('2d').drawImage(this.tela, Math.round((fx - e.lado / 2) * kf), Math.round((fy + folga - e.lado / 2) * kf), ladoF, ladoF, 0, 0, lado, lado);
         c.style.width = largura + 'px'; c.style.height = largura + 'px';
       } else {
         c.width = this.tela.width || 1; c.height = this.tela.height || 1;
@@ -1091,8 +1108,11 @@ export class Mascote {
   olhaPara(x, y) { this.modoOlhar = 'ponto'; this.pontoOlhar = [x, y]; this.olho.decide = 0; this._pede(); }
   olhaLivre() { this.modoOlhar = 'livre'; this._pede(); }
   olhaFrente() { this.modoOlhar = 'frente'; this.olho.decide = 0; this._pede(); }
-  /** O olhar de quem espera: fica para a frente e, a cada 2 a 8 s, dá uma olhada curta para um lado e volta. */
-  olhaEspera() { this.modoOlhar = 'espera'; this.olho.fora = true; this.olho.decide = 0; this._pede(); }
+  /**
+   * O olhar de quem espera: fica para a frente e, a cada 2 a 8 s, dá uma olhada curta para um lado e volta.
+   * Com `desvia`, começa pela olhada: é como ele larga o olhar do aluno depois de responder.
+   */
+  olhaEspera(desvia = false) { this.modoOlhar = 'espera'; this.olho.fora = !desvia; this.olho.decide = 0; this._pede(); }
   /** Volta ao olhar de espera que a cena escolheu em olharDeEspera ('cursor', 'livre' ou 'frente'); sem escolha, a espera viva. */
   olhaDeEspera() {
     const q = this.olharDeEspera;
@@ -1129,11 +1149,13 @@ export class Mascote {
     this.olhaPara(x1, y);
   }
   /* A pálpebra (0 aberta, 1 fechada). Cada vez que alguém a põe num valor, passa a ser o dono dela: uma
-     piscada antiga, ainda no meio, para de escrever. */
+     piscada antiga, ainda no meio, para de escrever. `_olhoFechado` marca o olho fechado de propósito: fechaOlho
+     liga, abreOlho desliga (e também quem põe a pálpebra à mão, como as cenas fazem ao recomeçar), e enquanto
+     vale a piscada sozinha não começa. */
   get pisca() { return this._pisca; }
-  set pisca(v) { this._pisca = v; this._piscaVez = (this._piscaVez || 0) + 1; }
-  async abreOlho(ms = 170, vez) { this.confere(vez); const meu = ++this._piscaVez; await this.anima(this._pisca, 0, this.discreto ? 0 : ms, curva.sai, v => { if (this._piscaVez === meu) this._pisca = v; }, vez); }
-  async fechaOlho(ms = 130, vez) { this.confere(vez); const meu = ++this._piscaVez; await this.anima(this._pisca, 1, this.discreto ? 0 : ms, curva.vai, v => { if (this._piscaVez === meu) this._pisca = v; }, vez); }
+  set pisca(v) { this._pisca = v; this._piscaVez = (this._piscaVez || 0) + 1; this._olhoFechado = false; }
+  async abreOlho(ms = 170, vez) { this.confere(vez); this._olhoFechado = false; const meu = ++this._piscaVez; await this.anima(this._pisca, 0, this.discreto ? 0 : ms, curva.sai, v => { if (this._piscaVez === meu) this._pisca = v; }, vez); }
+  async fechaOlho(ms = 130, vez) { this.confere(vez); this._olhoFechado = true; const meu = ++this._piscaVez; await this.anima(this._pisca, 1, this.discreto ? 0 : ms, curva.vai, v => { if (this._piscaVez === meu) this._pisca = v; }, vez); }
   async piscada(vez) {
     this.confere(vez);
     if (this._pisca > 0.5 || this.discreto) return;
@@ -1174,7 +1196,12 @@ export class Mascote {
     } else if (this.modoOlhar === 'espera') {
       // parado vivo: olha para a frente e, a cada 2 a 8 s, dá uma olhada curta para um lado e volta
       if (agora >= o.decide) {
-        if (o.fora) { quer = [0, 0]; pausa = [2000, 8000]; } else { quer = [(Math.random() * 2 - 1) * 0.5, (Math.random() * 2 - 1) * 0.26]; pausa = [380, 760]; }
+        if (o.fora) { quer = [0, 0]; pausa = [2000, 8000]; } else {
+          // a olhada tem piso (0,30 a 0,58 para um dos lados): menor que isso não se vê no tamanho do site e,
+          // perto do centro, o salto nem acontecia e a espera dobrava
+          const a = 0.3 + Math.random() * 0.28, s = Math.random() < 0.5 ? -1 : 1;
+          quer = [s * a, (Math.random() * 2 - 1) * 0.26]; pausa = [380, 760];
+        }
         o.fora = !o.fora;
       }
     }
@@ -1183,7 +1210,9 @@ export class Mascote {
       if (dist > 0.05) {                                  // salto: rápido, e depois uma pausa
         o.de = [o.lados, o.cima]; o.para = quer; o.t0 = agora;
         o.ms = this.discreto ? 1 : (70 + 60 * Math.min(1, dist / 0.8)) * this.camera;
-        o.decide = agora + o.ms + (pausa[0] + Math.random() * (pausa[1] - pausa[0])) * this.camera;
+        // no modo discreto não há pausa depois do salto: se o corpo muda de lugar logo em seguida, o olhar mandado
+        // pela cena se refaz no próximo desenho em vez de ficar no ângulo do lugar antigo
+        o.decide = agora + o.ms + (this.discreto ? 0 : (pausa[0] + Math.random() * (pausa[1] - pausa[0])) * this.camera);
       } else if (this.modoOlhar === 'livre') o.decide = agora + 200;
       else if (this.modoOlhar === 'espera') o.decide = agora + (pausa[0] + Math.random() * (pausa[1] - pausa[0])) * this.camera;
     }
@@ -1191,8 +1220,10 @@ export class Mascote {
     const e = curva.estalo(t);
     o.lados = o.de[0] + (o.para[0] - o.de[0]) * e;
     o.cima = o.de[1] + (o.para[1] - o.de[1]) * e;
-    let vivo = t < 1 || this.modoOlhar === 'livre' || this.modoOlhar === 'cursor' || this.modoOlhar === 'espera';
-    if (this.piscaSozinho && !this.discreto && this.pisca < 0.01 && agora >= this.proximaPiscada) {
+    // no modo discreto o olho não passeia nem segue o ponteiro: não há por que redesenhar a mesma imagem a cada quadro
+    let vivo = t < 1 || (!this.discreto && (this.modoOlhar === 'livre' || this.modoOlhar === 'cursor' || this.modoOlhar === 'espera'));
+    // de olho fechado de propósito (fechaOlho) não há piscada sozinha: ela tomaria a pálpebra e reabriria o olho
+    if (this.piscaSozinho && !this.discreto && !this._olhoFechado && this.pisca < 0.01 && agora >= this.proximaPiscada) {
       this.proximaPiscada = agora + (3300 + Math.random() * 1700) * this.camera;      // de 12 a 18 piscadas por minuto
       this.piscada(this.vez).catch(() => {});
     }
@@ -1273,7 +1304,14 @@ export class Mascote {
     } finally {
       if (meuAinda()) {
         // um gesto com `fica` termina na pose e fica nela (aninhado para dormir) até o próximo gesto ou paraGesto()
-        if (!(g.fica && inteiro)) { this.doGesto = {}; this._soltaCorpo(); }
+        if (g.fica && inteiro) {
+          // a pose final é gravada aqui, do último ponto de cada faixa e de cada parte do corpo: com a aba
+          // escondida as rampas param no meio do caminho e a trava de baixo não as deixa chegar ao fim
+          for (const a of lista) {
+            if (a.ctl) this.doGesto[a.ctl] = a.valor;
+            else if (a.corpo && a.corpo !== 'pulo') molas[a.corpo].alvo = neutro[a.corpo] + (a.valor - neutro[a.corpo]) * forca;
+          }
+        } else { this.doGesto = {}; this._soltaCorpo(); }
         this.tremor = null; this.gestoTocando = null; this._pede();
         this._gestoVez += 1;                 // uma rampa atrasada (aba escondida, quadro preso) não escreve depois do fim
       }
@@ -1306,6 +1344,10 @@ export class Mascote {
     if (this.semGl || this.discreto || !this.temBoneco) { palavras.forEach((_, i) => mostra(i)); return; }
     const minha = this.falando = {};
     const minhaAinda = () => this.falando === minha;
+    // o relógio da fala é um só, contado do começo: uma espera que atrasa não empurra as seguintes
+    const t0 = performance.now();
+    let conta = 0;
+    const ate = (ms) => { conta += ms; return this.espera(Math.max(0, t0 + conta * this.camera - performance.now()) / this.camera, vez); };
     try {
       let comeco = true;
       for (let i = 0; i < palavras.length; i++) {
@@ -1318,15 +1360,15 @@ export class Mascote {
         for (let s = 0; s < silabas; s++) {
           if (!minhaAinda()) return;
           this.voz.boca = 0.82 + Math.random() * 0.4 - this.rosto.boca;   // aberta: perto da boca do vídeo, um pouco mais ou um pouco menos
-          await this.espera(silaba * 0.52, vez);
+          await ate(silaba * 0.52);
           if (!minhaAinda()) return;
           this.voz.boca = 0.14 + Math.random() * 0.14 - this.rosto.boca;  // quase fechada
           this.voz.cabeca = 0; this.voz.sobrancelha = 0;
-          await this.espera(silaba * 0.48, vez);
+          await ate(silaba * 0.48);
         }
         if (!minhaAinda()) return;
         const fim = /[.!?…]$/.test(p), pausa = /[,;:]$/.test(p);
-        if (fim || pausa) { this.voz.boca = 0.2 - this.rosto.boca; await this.espera(fim ? 300 : 170, vez); comeco = fim; }
+        if (fim || pausa) { this.voz.boca = 0.2 - this.rosto.boca; await ate(fim ? 300 : 170); comeco = fim; }
       }
     } finally {
       if (minhaAinda()) { this.voz = {}; this.falando = null; this._pede(); }
@@ -1339,12 +1381,17 @@ export class Mascote {
    * Fala com balão: o texto aparece palavra por palavra enquanto a boca mexe, fica o tempo de ler e some.
    * O balão é um elemento do palco (classe `mascote-balao`), anunciado por leitores de tela. `fica` é o tempo
    * na tela depois da última palavra; por padrão, 1 s mais 0,08 s por letra, no mínimo 3 s, e o relógio para
-   * enquanto o ponteiro está em cima do balão. Clicar no balão mostra o texto inteiro. `gesto` toca junto.
+   * enquanto o ponteiro está em cima do balão. Clicar no balão mostra o texto inteiro (com o foco nele, Enter ou
+   * Espaço fazem o mesmo). `gesto` toca junto.
    * `onde`: 'cima' (em cima da cabeça, puxado para a frente), 'costas' (em cima, puxado para trás) ou 'frente'
-   * (na frente do focinho; com janela de busto, ao lado dela). `largura` estreita o balão (px).
-   * No modo discreto o balão aparece inteiro, sem a boca mexer.
+   * (na frente do focinho; com janela de busto, ao lado dela). Se não couber acima do teto (a borda do palco
+   * ou `tetoDoBalao`), sai de cima: vai para a frente do focinho ou para o lado da janela. `largura` estreita
+   * o balão (px).
+   * No modo discreto o balão aparece inteiro, sem a boca mexer. `calado: true` faz o mesmo em qualquer modo
+   * (o texto entra inteiro e a boca não mexe). `aoFimDaFala` é chamado uma vez, quando o texto terminou de
+   * entrar e a boca parou: dali em diante só o balão continua na tela, pelo tempo de leitura.
    */
-  async diz(texto, { vez, fica, gesto, onde = 'cima', largura } = {}) {
+  async diz(texto, { vez, fica, gesto, onde = 'cima', largura, aoFimDaFala, calado = false } = {}) {
     this.confere(vez);                       // um roteiro vencido não põe balão na tela
     const palavras = String(texto).split(/\s+/).filter(Boolean);
     const b = this._balao || (this._balao = this._criaBalao());
@@ -1361,7 +1408,9 @@ export class Mascote {
     b.caixa.onclick = () => { inteiro = true; };
     try {
       if (gesto) this.gesto(gesto, { vez }).catch(() => {});
-      await this.fala(texto, { vez, pressa: () => inteiro, aCadaPalavra: i => { partes[i].dataset.dita = 'sim'; } });
+      if (calado) { this.cala(); partes.forEach(el => { el.dataset.dita = 'sim'; }); }   // cala também uma fala anterior que ainda estivesse mexendo a boca
+      else await this.fala(texto, { vez, pressa: () => inteiro, aCadaPalavra: i => { partes[i].dataset.dita = 'sim'; } });
+      if (aoFimDaFala && this._balaoVez === minha) aoFimDaFala();
       // tempo para ler: 1 s mais 0,08 s por letra, no mínimo 3 s, contado só com o texto inteiro à vista;
       // o relógio para enquanto o ponteiro está em cima do balão
       let resta = fica === undefined ? Math.max(3000, 1000 + 80 * String(texto).length) : fica;
@@ -1377,13 +1426,16 @@ export class Mascote {
     const caixa = document.createElement('div');
     caixa.className = 'mascote-balao'; caixa.hidden = true;
     caixa.setAttribute('role', 'status'); caixa.setAttribute('aria-live', 'polite');
+    // o teclado também chega ao balão: com o foco nele, Enter ou Espaço valem o clique (mostra o texto inteiro)
+    caixa.tabIndex = 0;
+    caixa.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); caixa.click(); } });
     const texto = document.createElement('p'); texto.className = 'mascote-balao-texto'; texto.setAttribute('aria-hidden', 'true');
     const bico = document.createElement('span'); bico.className = 'mascote-balao-bico'; bico.setAttribute('aria-hidden', 'true');
     caixa.append(texto, bico);
     this.palco.appendChild(caixa);
     return { caixa, texto, bico, onde: 'cima' };
   }
-  /** Põe o balão perto da cabeça, do lado para onde ele olha, sem sair do palco e sem cobrir o rosto. */
+  /** Põe o balão perto da cabeça, do lado para onde ele olha, sem sair do palco, sem passar do teto e sem cobrir o rosto. */
   _poeBalao() {
     const b = this._balao;
     if (!b || b.caixa.hidden) return;
@@ -1391,18 +1443,19 @@ export class Mascote {
     const [tx, ty] = this.ondeTopo(), [bx, by] = this.ondeBoca();
     const larg = b.caixa.offsetWidth, alt = b.caixa.offsetHeight;
     const lp = this.palco.clientWidth || 1e9, ap = this.palco.clientHeight || 1e9;
+    // o teto do balão: a borda do palco ou, quando a cena avisa (tetoDoBalao), o que há no alto da tela (a busca do site)
+    const teto = this.tetoDoBalao ?? 8;
     let x, y, bico;
     if (this.recorte) {                              // ao lado da janela, do lado para onde ele olha (ou em cima dela)
       const j = this.recorte, r = j.tamanho / 2;
-      if (b.onde === 'cima') { x = j.x - (this.lado > 0 ? larg * 0.24 : larg * 0.76); y = j.y - r - alt - 15; bico = 'baixo'; }
-      else {                                         // ao lado da janela: na frente, ou atrás com 'costas'; se não couber, do outro lado
-        const poeAoLado = l => { x = l > 0 ? j.x + r + 17 : j.x - r - 17 - larg; bico = l > 0 ? 'esquerda' : 'direita'; };
-        const lado = b.onde === 'costas' ? -this.lado : this.lado;
-        poeAoLado(lado);
-        if (x < 8 || x + larg > lp - 8) poeAoLado(-lado);
-        y = j.y - alt / 2;
-      }
-      x = Math.max(8, Math.min(lp - larg - 8, x)); y = Math.max(8, Math.min(ap - alt - 8, y));
+      // ao lado da janela: na frente, ou atrás com 'costas'; se não couber, do outro lado
+      const poeAoLado = l => { x = l > 0 ? j.x + r + 17 : j.x - r - 17 - larg; bico = l > 0 ? 'esquerda' : 'direita'; };
+      const aoLado = lado => { poeAoLado(lado); if (x < 8 || x + larg > lp - 8) poeAoLado(-lado); y = j.y - alt / 2; };
+      if (b.onde === 'cima') {
+        x = j.x - (this.lado > 0 ? larg * 0.24 : larg * 0.76); y = j.y - r - alt - 15; bico = 'baixo';
+        if (y < teto) aoLado(this.lado);             // não cabe em cima: vai para o lado, senão cobriria a própria janela
+      } else aoLado(b.onde === 'costas' ? -this.lado : this.lado);
+      x = Math.max(8, Math.min(lp - larg - 8, x)); y = Math.max(teto, Math.min(ap - alt - 8, y));
       if (b.x !== x || b.y !== y || b.bicoEm !== bico) {
         b.x = x; b.y = y; b.bicoEm = bico;
         b.caixa.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
@@ -1418,9 +1471,12 @@ export class Mascote {
     // atrás da cabeça, por cima das costas: o último recurso, que cobre o corpo mas nunca o rosto
     const atras = () => { x = this.lado > 0 ? tx - 70 * k - larg : tx + 70 * k; y = by - alt * 0.7; bico = this.lado > 0 ? 'direita' : 'esquerda'; };
     const cabeDeLado = () => x >= 8 && x + larg <= lp - 8;
-    if (b.onde === 'frente') { naFrente(); if (!cabeDeLado()) { emCima(); if (y < 8) atras(); } }
-    else { emCima(); if (y < 8) { naFrente(); if (!cabeDeLado()) atras(); } }
-    x = Math.max(8, Math.min(lp - larg - 8, x)); y = Math.max(8, Math.min(ap - alt - 8, y));
+    // em cima da cabeça ele cabe abaixo do teto ou, faltando até 12 px, descendo até o teto, desde que o pé do
+    // balão continue acima da crista (2 px de folga); mais que isso, sai de cima
+    const cabeEmCima = () => { if (y >= teto) return true; if (teto - y <= 12 && teto + alt <= ty - 2) { y = teto; return true; } return false; };
+    if (b.onde === 'frente') { naFrente(); if (!cabeDeLado()) { emCima(); if (!cabeEmCima()) atras(); } }
+    else { emCima(); if (!cabeEmCima()) { naFrente(); if (!cabeDeLado()) atras(); } }
+    x = Math.max(8, Math.min(lp - larg - 8, x)); y = Math.max(teto, Math.min(ap - alt - 8, y));
     if (b.x !== x || b.y !== y || b.bicoEm !== bico) {
       b.x = x; b.y = y; b.bicoEm = bico;
       b.caixa.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
@@ -1487,7 +1543,8 @@ export class Mascote {
     // outro ele respira, pisca e dá uma olhada. Nunca o mesmo trejeito duas vezes seguidas.
     const animado = agora - Math.max(this.vidaDesde || 0, this.brincouEm || 0) < 30000 * this.camera;
     this.proximaVida = agora + (animado ? 5000 + Math.random() * 5000 : 15000 + Math.random() * 15000) * this.camera;
-    const nome = gestoDeEspera(Math.random(), { curtos: animado, menos: this.ultimoDeEspera });
+    // na janela do busto ou do olho só aparecem cabeça e olho: trejeito só de cauda não entra no sorteio
+    const nome = gestoDeEspera(Math.random(), { curtos: animado, menos: this.ultimoDeEspera, soCabeca: !!this.recorte });
     this.ultimoDeEspera = nome;
     if (nome) this.gesto(nome, { vez: this.vez }).catch(() => {});
     return true;
@@ -1536,9 +1593,11 @@ export class Mascote {
     const k = this.largura / L_QUADRO;
     const total = this.dados.andar.quadros * this.dados.avanco_por_quadro_px * k * ciclos;
     if (this.semGl || this.discreto) {                    // sem viagem: some, muda de lugar e volta
-      await this.anima(this.opacidade, 0, 180, curva.vai, v => { this.opacidade = v; }, vez);
-      this.x += this.lado * total;
-      await this.anima(0, 1, 220, curva.vai, v => { this.opacidade = v; }, vez);
+      try {
+        await this.anima(this.opacidade, 0, 180, curva.vai, v => { this.opacidade = v; }, vez);
+        this.x += this.lado * total;
+        await this.anima(0, 1, 220, curva.vai, v => { this.opacidade = v; }, vez);
+      } finally { this.opacidade = 1; this._pede(); }     // cancelado no meio, ele não fica invisível
       return;
     }
     const vd = this.video.andar;
@@ -1574,6 +1633,8 @@ export class Mascote {
   paraDeAndar() { if (this._cancelaAndar) this._cancelaAndar(); if (this.video) this.video.andar.pause(); this.andando = null; this.passagem = 0; }
 
   // ---------- língua ----------
+  /** O caminho da língua é curto quando vai da boca até o ponto (x, y) do palco sem passar de uma largura dele. */
+  linguaAlcanca(x, y) { const [bx, by] = this.ondeBoca(); return Math.hypot(x - bx, y - by) <= ALCANCE_DA_LINGUA * this.largura; }
   /**
    * Bote da língua até o ponto (x, y) do palco: prepara, dispara em 3 quadros, encosta e recolhe.
    * `aoTocar` é chamado no instante em que a ponta encosta. `fica` segura a ponta no lugar (para apontar).

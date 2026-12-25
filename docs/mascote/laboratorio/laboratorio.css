@@ -65,10 +65,23 @@ button { font: inherit; color: inherit; }
 /* a cena */
 main { display: flex; flex-direction: column; gap: 24px; }
 .vitrine { display: flex; flex-direction: column; gap: 14px; }
-.cena-cabeca { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
 .cena-texto { display: flex; flex-direction: column; gap: 4px; max-width: 760px; }
 .cena-texto p { color: var(--lapis); }
+/* a barra da cena: os botões e o aviso moram juntos, logo acima do palco */
+.cena-barra { display: flex; flex-direction: column; gap: 8px; }
 .cena-botoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cena-botoes:empty { display: none; }
+/* o aviso tem o lugar de uma linha sempre reservado: o palco não pula quando ele aparece ou some */
+.palco-aviso { margin: 0; min-height: calc(1.5em + 16px); padding: 8px 12px; border-radius: 10px; background: var(--botao); color: var(--botao-texto); font-size: 14px; }
+.palco-aviso[data-vazio="sim"] { visibility: hidden; }
+/* em tela larga o palco é mais alto que a janela: a barra fica presa no alto ao rolar, com o papel da página por baixo,
+   e o botão clicado, o aviso e o mascote no pé do palco aparecem juntos. Em tela estreita o palco é baixo e cabe
+   com os botões; ali a barra presa tomaria a tela. */
+@media (min-width: 1100px) {
+  .cena-barra { position: sticky; top: 0; z-index: 20; margin: -7px 0; padding: 7px 0; background: var(--papel); }
+  /* o foco do teclado que entra no palco para abaixo da barra presa (até três linhas de botões), nunca atrás dela */
+  .palco button, .palco input, .palco [tabindex] { scroll-margin-top: 200px; }
+}
 .botao { border: 1px solid var(--botao); background: var(--botao); color: var(--botao-texto); border-radius: 10px; padding: 8px 14px; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .12s var(--curva), opacity .16s; }
 .botao:hover { opacity: .88; }
 .botao:active { transform: scale(.97); }
@@ -78,6 +91,9 @@ main { display: flex; flex-direction: column; gap: 24px; }
 .pastilha { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid var(--folha); box-shadow: 0 0 0 1px var(--linha); cursor: pointer; transition: transform .12s var(--curva); }
 .pastilha:hover { transform: scale(1.1); }
 .pastilha[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tinta); }
+.pastilha:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+/* o motivo de um botão desligado: só o leitor de tela lê */
+.motivo { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .grupo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .grupo-nome { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--lapis); margin-right: 2px; }
 .contagem { font-weight: 600; font-variant-numeric: tabular-nums; padding: 0 6px; }
@@ -95,21 +111,33 @@ main { display: flex; flex-direction: column; gap: 24px; }
 .zona:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 .mascote-moldura { z-index: 3; }
 .palco[data-movimento="desligado"] .mascote-moldura { display: none; }
-/* o aviso da cena fica logo abaixo do palco, para não cobrir nada da foto */
-.palco-aviso { margin: -4px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--botao); color: var(--botao-texto); font-size: 14px; }
 .botao:disabled { opacity: .45; cursor: not-allowed; }
 .botao:disabled:hover { opacity: .45; border-color: var(--linha); }
-/* cena com muitos botões (os gestos): a lista fica ao lado do palco, com rolagem própria, para o botão e o gesto caberem na mesma janela */
+/* cena com muitos botões (os gestos): a lista fica ao lado do palco, com rolagem própria, para o botão e o gesto caberem na mesma janela.
+   Ali a barra não prende: o aviso fica acima do palco, na coluna da esquerda, e a lista ao lado, com a altura do palco. */
 @media (min-width: 1100px) {
   .vitrine.botoes-ao-lado { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 14px 16px; align-items: start; }
-  .vitrine.botoes-ao-lado .cena-cabeca { display: contents; }
-  .vitrine.botoes-ao-lado .cena-texto { grid-column: 1 / -1; max-width: 900px; }
-  .vitrine.botoes-ao-lado .palco-caixa { grid-column: 1; grid-row: 2; }
-  .vitrine.botoes-ao-lado .cena-botoes { grid-column: 2; grid-row: 2; max-height: var(--altura-palco, 600px); overflow-y: auto; align-content: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--linha); border-radius: 14px; background: var(--folha); }
+  .vitrine.botoes-ao-lado .cena-cabeca { grid-column: 1 / -1; grid-row: 1; }
+  .vitrine.botoes-ao-lado .cena-texto { max-width: 900px; }
+  .vitrine.botoes-ao-lado .cena-barra { display: contents; }
+  .vitrine.botoes-ao-lado .palco-aviso { grid-column: 1; grid-row: 2; }
+  .vitrine.botoes-ao-lado .palco-caixa { grid-column: 1; grid-row: 3; }
+  .vitrine.botoes-ao-lado .cena-botoes { grid-column: 2; grid-row: 3; max-height: var(--altura-palco, 600px); overflow-y: auto; align-content: flex-start; gap: 12px; padding: 14px; border: 1px solid var(--linha); border-radius: 14px; background: var(--folha); }
   .vitrine.botoes-ao-lado .cena-botoes .grupo { width: 100%; }
   .vitrine.botoes-ao-lado .cena-botoes .grupo-nome { width: 100%; }
   .vitrine.botoes-ao-lado .cena-botoes .botao { padding: 6px 10px; font-size: 14px; }
-  .vitrine.botoes-ao-lado .palco-aviso, .vitrine.botoes-ao-lado .cena-notas { grid-column: 1 / -1; }
+  .vitrine.botoes-ao-lado .cena-notas { grid-column: 1 / -1; grid-row: 4; }
+  /* ao lado da lista o palco encolhe (0,65 em 1280 e 0,76 em 1440): as letras miúdas da ficha e da linha do tempo
+     crescem na medida inversa da escala, para nenhuma ficar abaixo de 11 px na tela */
+  .vitrine.botoes-ao-lado .palco .miudo, .vitrine.botoes-ao-lado .palco .tempo { font-size: calc(11px / var(--escala, 1)); }
+  .vitrine.botoes-ao-lado .palco .marca { font-size: calc(11.5px / var(--escala, 1)); }
+  .vitrine.botoes-ao-lado .palco .painel .nota { font-size: calc(12px / var(--escala, 1)); }
+  /* entre 1100 e 1270 px de janela o palco encolhe mais: o texto da ficha também não desce de 11 px na tela */
+  .vitrine.botoes-ao-lado .palco .painel p:not(.nota) { font-size: max(17px, calc(11px / var(--escala, 1))); }
+  .vitrine.botoes-ao-lado .palco .tempo-linha { grid-template-columns: calc(112px / var(--escala, 1)) 1fr; }
+  /* a agulha parte de onde as faixas começam: o trilho dela acompanha a largura da coluna dos nomes */
+  .vitrine.botoes-ao-lado .palco .tempo-trilhos { left: calc(112px / var(--escala, 1)); }
+  .vitrine.botoes-ao-lado .palco .tempo .miudo { white-space: nowrap; }
 }
 
 /* peças que as cenas põem no palco */
@@ -120,6 +148,8 @@ main { display: flex; flex-direction: column; gap: 24px; }
 .digitado { position: absolute; display: flex; align-items: center; padding: 0 2px; font: 400 15px/1 var(--texto); white-space: nowrap; pointer-events: none; z-index: 2; }
 .digitado::after { content: ""; width: 1.5px; height: 18px; margin-left: 1px; background: currentColor; animation: cursor 1s steps(2) infinite; }
 .digitado.parado::after { display: none; }
+/* no Discreto o cursor do campo fica parado: nada pisca sem o aluno pedir */
+.palco[data-movimento="discreto"] .digitado::after { animation: none; }
 @keyframes cursor { 50% { opacity: 0; } }
 .realce.redondo { border-radius: 50%; }
 .palco.sem-chao::after { display: none; }
@@ -167,6 +197,8 @@ main { display: flex; flex-direction: column; gap: 24px; }
 /* o balão de fala do mascote: folha, tinta e o mesmo canto dos cartões; a ponta aponta para a cabeça dele */
 .mascote-balao { position: absolute; left: 0; top: 0; z-index: 5; max-width: 300px; padding: 11px 15px 12px; border-radius: 14px; background: var(--folha); color: var(--tinta); border: 1px solid var(--linha); box-shadow: 0 6px 18px rgba(23, 24, 28, .10); opacity: 0; transform-origin: 0 0; transition: opacity .22s linear; cursor: default; }
 .mascote-balao[data-aberto="sim"] { opacity: 1; transition-duration: .3s; }
+/* o balão recebe o foco do teclado (Enter ou Espaço mostram o texto inteiro): o mesmo contorno das zonas */
+.mascote-balao:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 .mascote-balao-texto { margin: 0; font: 500 17px/1.36 var(--texto); text-wrap: pretty; }
 .mascote-balao-palavra { opacity: 0; transition: opacity .1s linear; }
 .mascote-balao-palavra[data-dita="sim"] { opacity: 1; }
@@ -213,7 +245,9 @@ button.estado:hover { border-color: var(--tinta); }
   h1 { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   /* sem animação, a marca do toque e o realce da pegadinha ficam à vista até a cena tirá-los */
   .marca-toque, .realce { opacity: 1; animation: none; }
+  /* o cursor do campo repete sem fim: com a duração encurtada ele tremeria a cada quadro, então fica parado */
+  .digitado::after { animation: none; }
 }

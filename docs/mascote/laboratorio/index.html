@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratório do camaleão</title>
-<meta name="claude:search" content="Página de testes do mascote camaleão de um site de estudos. Treze cenas interativas mostram o camaleão sobre fotos das telas do site: só o olho se mexendo antes de o corpo aparecer, troca de cor por matéria, travessia entre cartões, reação depois da resposta, entrada, sono no menu, língua no clique, uma bancada livre e cinco cenas de estudo (os 44 gestos com linha do tempo, as expressões do rosto, o tamanho em cada lugar do site, a interação com os ícones e as abas, e a conversa em balões). Há controles de tema claro e escuro, de movimento, de cores e de câmera lenta, e uma lista de ideias e regras de uso.">
+<meta name="claude:search" content="Página de testes do mascote camaleão de um site de estudos. Treze cenas interativas mostram o camaleão sobre fotos das telas do site: só o olho se mexendo antes de o corpo aparecer, troca de cor por matéria, travessia entre cartões, reação depois da resposta, entrada, sono no menu, língua no clique, uma bancada livre e cinco cenas de estudo (os 46 gestos com linha do tempo, as expressões do rosto, o tamanho em cada lugar do site, a interação com os ícones e as abas, e a conversa em balões). Há controles de tema claro e escuro, de movimento, de cores e de câmera lenta, e uma lista de ideias e regras de uso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
       <h1>Laboratório do camaleão</h1>
       <p>Treze cenas montadas sobre fotos das telas do site: oito aparições e cinco estudos (gestos, rosto, tamanhos, ícones e abas, conversa). Passe o ponteiro e clique dentro do palco: ele responde.</p>
     </div>
-    <div class="ajustes" aria-label="Ajustes do laboratório">
+    <div class="ajustes" role="group" aria-label="Ajustes do laboratório">
       <div class="ajuste">
         <span class="ajuste-nome" id="rot-tema">Tema</span>
         <div class="segmento" role="group" aria-labelledby="rot-tema">
@@ -60,7 +60,11 @@
           <h2 id="cena-titulo">Carregando</h2>
           <p id="cena-oque"></p>
         </div>
+      </div>
+      <!-- botões e aviso da cena numa barra só, que acompanha a rolagem: quem clica vê o aviso e o mascote juntos -->
+      <div class="cena-barra" id="cena-barra">
         <div class="cena-botoes" id="cena-botoes"></div>
+        <p class="palco-aviso" id="palco-aviso" role="status" data-vazio="sim"></p>
       </div>
 
       <div class="palco-caixa" id="palco-caixa">
@@ -70,7 +74,6 @@
           <div class="zonas" id="zonas"></div>
         </div>
       </div>
-      <p class="palco-aviso" id="palco-aviso" role="status" hidden></p>
 
       <dl class="cena-notas">
         <div>
@@ -114,8 +117,8 @@
             <li>Logo depois de confirmar a resposta: o olho responde em até 0,1 s. Acerto comum, meio segundo; sequência de acertos, 1 s; fim de bloco, a festa de 3 s.</li>
             <li>Entre uma questão e outra, no fim da sessão e no resultado do simulado.</li>
             <li>Na entrada do site.</li>
-            <li>Quando o aluno chama: ponteiro perto ou clique nele. O clique sempre rende uma resposta.</li>
-            <li>No pé do menu, em busto: é o lugar fixo dele entre uma tela e outra.</li>
+            <li>Quando o aluno chama: ponteiro perto ou clique nele. O clique nele sempre rende uma resposta: um gesto quando ele está livre; no meio de uma fala ou de outro movimento, pelo menos o olhar e, com a pálpebra livre, uma piscada; camuflado ou de olho fechado, responde sem abrir o olho; dormindo, acorda. No modo Discreto a resposta é só o balão, onde a cena tem balão.</li>
+            <li>No pé do menu, em busto: é o lugar fixo dele entre uma tela e outra. De corpo inteiro ali, só dormindo ou escondido.</li>
           </ul>
         </div>
         <div class="regra">
@@ -123,15 +126,16 @@
           <ul>
             <li>Botão de desligar com três posições: completo, discreto e desligado.</li>
             <li>Com "reduzir movimento" ligado no aparelho, ele já começa no discreto.</li>
-            <li>Por conta própria, uma sequência dele dura no máximo 5 segundos.</li>
+            <li>Por conta própria, o movimento de uma sequência dele dura no máximo 5 segundos. O balão, quando há, fica na tela pelo tempo de leitura, com ele já parado.</li>
             <li>Depois, em tela leve (Início, capa da matéria, menu, página vazia), fica no parado vivo: respira, pisca, dá uma olhada a cada 2 a 8 s e faz um trejeito de vez em quando. Curto, a cada 5 a 10 s, nos primeiros 30 s da tela e por 30 s depois de uma brincadeira; depois, um maior a cada 15 a 30 s.</li>
             <li>Ao lado de conteúdo de estudo (questão, correção, teoria, cartão), reage uma vez e vira imagem parada.</li>
             <li>Camuflado, fica imóvel: só o olho se mexe, quando o aluno chega perto ou na hora de aparecer.</li>
             <li>Aceno, sorriso largo e olhar para o aluno só em resposta a algo que o aluno fez; chegar ao site conta.</li>
-            <li>Olha o aluno por até 4 s nas fronteiras da tarefa; fora delas, o olhar aponta para o conteúdo.</li>
+            <li>Olha o aluno por até 4 s de cada vez, quando responde ou começa a falar; ao lado de conteúdo, o olho termina no conteúdo de que ele fala. Em tela leve, no parado vivo, repousa de frente e desvia a cada 2 a 8 s.</li>
             <li>Segue o ponteiro só em tela leve, só perto dele (até uma vez e meia a largura dele) e por no máximo 7 s seguidos.</li>
-            <li>O ícone nunca se mexe nem muda de cor: a ação fica nele, num anel em volta do ícone ou no balão. A língua só sai com o caminho curto e livre: nunca passa por cima de ícone, texto ou botão.</li>
+            <li>O ícone nunca se mexe nem muda de cor: a ação fica nele, num anel em volta do ícone ou no balão. A língua só sai com o caminho curto (até uma largura dele) e livre: nunca passa por cima de ícone, texto ou botão.</li>
             <li>Balão de até 84 caracteres; nunca dois seguidos sem uma ação do aluno. A piada é sempre com ele.</li>
+            <li>Boca aberta só na sequência de acertos e na festa de fim de bloco; depois do erro o rosto de acolher fica enquanto a correção está na tela; parado ao lado de conteúdo, o rosto é o calmo.</li>
             <li>Depois do erro: o sorriso baixa, sem pulo, riso nem clarão, e a pele nunca escurece. A língua só sai se o aluno clicar nele.</li>
           </ul>
         </div>
