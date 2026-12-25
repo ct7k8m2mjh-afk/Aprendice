@@ -87,7 +87,8 @@ const IRMAS: Record<string, string[]> = {
     'romantismo realismo naturalismo', 'parnasianismo simbolismo modernismo', 'arcadismo barroco', 'indianismo indigenismo',
     'conjunção conjugação', 'predicativo predicado', 'próclise ênclise mesóclise', 'denotação conotação',
     'intertextualidade intratextualidade', 'prefixação sufixação', 'regência', 'concordância', 'aposto agosto aposta',
-    'prefixo prefiro', 'regionalismo racionalismo', 'afetividade atividade',
+    'prefixo prefiro', 'regionalismo racionalismo', 'afetividade atividade', 'leitor leitoa leito', 'editorial editoria',
+    'causa cauda', 'tempo templo', 'aquele aquece', 'barroco barroso',
   ],
   ing: [
     // parônimos do inglês

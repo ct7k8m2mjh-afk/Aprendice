@@ -484,7 +484,7 @@ describe('achado: Português — concordância, modo verbal, acento e crase são
     for (const [id, r] of casos) { const x = corr(real('por', id), r); expect(x.veredito, r).not.toBe('certo'); expect(x.grafia).toBeUndefined(); }
     expect(corr(real('por', 'por-d019'), 'Embora o remedio seja caro, funciona').veredito).toBe('certo');
   });
-  it('sem tolerância de letra no fim da palavra nem de acento que sobra ou troca; falta de acento só em palavra de 5 letras ou mais', () => {
+  it('a flexão no fim da palavra e o acento que sobra ou troca não passam; falta de acento só em palavra de 5 letras ou mais', () => {
     const o = { materia: 'por' };
     expect(comparaGrafia('haviam', ['Havia'], undefined, o).casa).toBe('nao');
     expect(comparaGrafia('proibido', ['proibida'], undefined, o).casa).toBe('nao');
@@ -676,5 +676,80 @@ describe('achado (coordenação, 16/12/2026): grafia acentuada declarada no cart
     expect(g('lógos', ['Logos', 'lógos']).casa).toBe('exata');
     // a variante sem acento listada continua com o aviso
     expect(g('sublimacao', ['Sublimação', 'sublimacao']).grafia!.aviso).toBe('Faltou o acento e a cedilha.');
+  });
+});
+
+// 25/12/2026 (coordenação, regra do dono de 16/12: "com a palavra escrita errada conta como certa, e o site avisa"): o
+// tropeço de digitação na última letra dava "Você errou" (em Português, qualquer erro nas duas últimas letras; nas outras
+// matérias, quando o resto da palavra sem o -s batia com o resto de outra forma). Conferido comparando o corretor antigo
+// e o novo em 27 mil respostas (certa, sem acento, cada letra trocada, faltando e sobrando, flexão errada) e em 94 mil
+// (todas as letras do alfabeto nas duas últimas posições de cada palavra): nenhuma resposta piorou.
+describe('achado (25/12/2026): tropeço de digitação na última letra vale, com aviso; a flexão e a outra palavra continuam fora', () => {
+  const o = { materia: 'por' };
+  it('Português: Metáfors, Paradoxi, Barroci, Eufemismi, Sujeiti, letra que falta ou sobra no fim', () => {
+    for (const [r, certa] of [['Metáfors', 'Metáfora'], ['Paradoxi', 'Paradoxo'], ['Barroci', 'Barroco'], ['Eufemismi', 'Eufemismo'], ['Sujeiti', 'Sujeito'],
+      ['sujeit', 'Sujeito'], ['eufemismoo', 'Eufemismo'], ['metaforr', 'Metáfora'], ['ironix', 'Ironia']]) {
+      const x = comparaGrafia(r, [certa], undefined, o);
+      expect(x.casa, r).toBe('grafia');
+      expect(x.grafia!.tipos.length, r).toBeGreaterThan(0); // sempre com aviso
+    }
+    expect(comparaGrafia('Paradoxi', ['Paradoxo'], undefined, o).grafia!.aviso).toBe('Erro de digitação.');
+    expect(comparaGrafia('sujeit', ['Sujeito'], undefined, o).grafia!.aviso).toBe('Faltou uma letra.');
+  });
+  it('Português: o que tem cara de outra flexão ou de outra palavra continua fora', () => {
+    const fora: [string, string][] = [['haviam', 'Havia'], ['havias', 'Havia'], ['proibido', 'Proibida'], ['proibidas', 'Proibida'], ['proibia', 'Proibida'],
+      ['sujeita', 'Sujeito'], ['sujeitos', 'Sujeito'], ['paradoxa', 'Paradoxo'], ['leitora', 'Leitor'], ['leitos', 'Leitor'], ['leito', 'Leitor'],
+      ['margem', 'Margens'], ['margen', 'Margens'], ['aquela', 'Aquele'], ['aqueles', 'Aquele'], ['causar', 'Causa'], ['causam', 'Causa'],
+      ['hiperbola', 'Hipérbole'], ['assisti', 'Assiste'], ['concluiria', 'Concluísse'], ['editoria', 'Editorial'], ['editorias', 'Editorial']];
+    for (const [r, certa] of fora) expect(comparaGrafia(r, [certa], undefined, o).casa, r).toBe('nao');
+    // palavra de até 4 letras: o fim continua valendo como sempre ("seje" e o som dele, "seji")
+    for (const r of ['seje', 'seji', 'sejs', 'sej']) expect(comparaGrafia(r, ['Seja'], undefined, o).casa, r).toBe('nao');
+  });
+  it('Português: a outra forma que a pergunta mostra não passa por erro de digitação, nem o que fica entre as duas', () => {
+    const p = { materia: 'por', pergunta: 'Que forma do verbo haver corrige “Haviam muitos candidatos na sala”?' };
+    for (const r of ['haviam', 'havim', 'haviaa']) expect(comparaGrafia(r, ['Havia'], undefined, p).casa, r).toBe('nao');
+    for (const r of ['havxa', 'havi', 'haviia']) expect(comparaGrafia(r, ['Havia'], undefined, p).casa, r).toBe('grafia');
+    const q = { materia: 'por', pergunta: 'Mantido o artigo, como fica “proibido” em “É proibido a entrada de estranhos”?' };
+    for (const r of ['proibido', 'proibid', 'proibidi', 'proibids']) expect(comparaGrafia(r, ['Proibida'], undefined, q).casa, r).toBe('nao');
+    expect(comparaGrafia('proibixa', ['Proibida'], undefined, q).casa).toBe('grafia');
+  });
+  it.skipIf(!temReais)('cartões reais de Português: o tropeço vale; Haviam, proibido, Aluga-se, seje e leitora continuam sem "certo"', () => {
+    const corr = tela('por');
+    for (const [id, r] of [['por-d007', 'metafors'], ['por-d002', 'paradoxi'], ['por-d070', 'barroci'], ['por-d005', 'eufemismi'], ['por-d069', 'sujeiti'], ['por-d052', 'havxa']]) {
+      const x = corr(real('por', id), r);
+      expect(x.veredito, r).toBe('certo');
+      expect(x.grafia?.tipos.length, r).toBeGreaterThan(0);
+    }
+    for (const [id, r] of [['por-d052', 'haviam'], ['por-d052', 'havim'], ['por-d058', 'proibido'], ['por-d058', 'proibid'], ['por-d053', 'aluga-se'], ['por-d053', 'alugax-se'],
+      ['por-d019', 'seje'], ['por-d019', 'seji'], ['por-d037', 'leitora'], ['por-d037', 'leitoa'], ['por-d016', 'margem'], ['por-d014', 'aquela'], ['por-d004', 'hiperbola']]) {
+      expect(corr(real('por', id), r).veredito, `${id} <- ${r}`).not.toBe('certo');
+    }
+  });
+  it('outras matérias: o resto que sobra ao tirar o -s não é palavra e não barra ("divergents", "torqus")', () => {
+    const lente = cartao('fis-x1', 'Lente divergente', { aceita: ['lentes divergentes'] }), torque = cartao('fis-x2', 'Torque', { aceita: ['torques'] });
+    const corr = criaCorretor([lente, torque, cartao('fis-x3', 'Lente convergente', { aceita: ['lentes convergentes'] })], undefined, 'fis');
+    expect(corr(lente, 'lente divergents').veredito).toBe('certo');
+    expect(corr(torque, 'torqus').veredito).toBe('certo');
+    expect(corr(lente, 'lente convergente').veredito).toBe('errado'); // o outro termo continua errado
+  });
+  it('outra forma do mesmo verbete do dicionário não barra o tropeço ("isotopoa"); digitada inteira, continua outra palavra', () => {
+    const iso = cartao('qui-x4', 'Isótopos', { aceita: ['isótopo'], quase: ['isóbaros', 'isótonos'] });
+    const corr = criaCorretor([iso, cartao('qui-x5', 'Isóbaros')], [{ termo: 'isótopo', formas: ['isótopo', 'isótopos', 'isotopia'] }], 'qui');
+    const x = corr(iso, 'isotopoa');
+    expect(x.veredito).toBe('certo');
+    expect(x.grafia?.certa).toBe('Isótopos');
+    expect(corr(iso, 'isotopia').veredito).not.toBe('certo');
+    expect(corr(iso, 'isobaros').veredito).not.toBe('certo');
+  });
+  it('o radical que o próprio cartão dá como essencial não barra a palavra certa ("endotermics"); o oposto continua errado', () => {
+    const endo = cartao('qui-x6', 'Endotérmica', { essencial: ['endotérmic'], aceita: ['endotérmico'] });
+    const corr = criaCorretor([endo, cartao('qui-x7', 'Exotérmica', { essencial: ['exotérmic'], aceita: ['exotérmico'] })], undefined, 'qui');
+    expect(corr(endo, 'endotermics').veredito).toBe('certo');
+    expect(corr(endo, 'exotermics').veredito).toBe('errado');
+    expect(corr(endo, 'exotermica').veredito).toBe('errado');
+  });
+  it('Química: a letra do fim que muda a substância continua errada (metanol, metanal, metano)', () => {
+    const metanol = cartao('qui-x1', 'Metanol'), corr = criaCorretor([metanol, cartao('qui-x2', 'Metanal'), cartao('qui-x3', 'Metano')], undefined, 'qui');
+    for (const r of ['metanal', 'metano', 'metanoa']) expect(corr(metanol, r).veredito, r).toBe('errado');
   });
 });
