@@ -77,14 +77,15 @@ const funcaoIntro: Cena = {
 const equacoes: Cena = {
   dur: 6.0,
   legenda: 'O que soma passa subtraindo; o que multiplica passa dividindo.',
-  // a linha 2 só aparece quando o − 3 chega (nunca se lê "2x = 11"); o 8 sobe antes e a barra abre do centro (nunca se lê "−8")
+  // nenhum quadro do meio mostra conta falsa: a linha 2 só aparece quando o − 3 chega (nunca se lê "2x = 11"); o 8 sobe e a
+  // barra abre do centro antes de o 2 se soltar do x (nunca se lê "−8" nem "x = 8")
   desc: 'A equação 2x mais 3 igual a 11 resolvida em passos: o 3 passa para o outro lado subtraindo, 2x igual a 11 menos 3; a conta dá 2x igual a 8; o 2 passa dividindo, x igual a 8 sobre 2; x igual a 4.',
   quadro: (s) => {
-    const l1 = em(s, 0, 0.5), l2 = em(s, 1.7, 2.2), vai3 = em(s, 1.3, 2.3), l3 = em(s, 2.9, 3.4), vai2 = em(s, 3.8, 4.6), sobe = em(s, 4.15, 4.4), barra = em(s, 4.4, 4.7), l4 = em(s, 5.1, 5.6);
+    const l1 = em(s, 0, 0.5), l2 = em(s, 1.9, 2.3), vai3 = em(s, 1.3, 2.3), l3 = em(s, 2.9, 3.4), vai2 = em(s, 3.8, 4.6), sobe = em(s, 3.7, 3.9), barra = em(s, 3.9, 4.1), l4 = em(s, 5.1, 5.6);
     return txt(96, 34, '2x', l1) + txt(140, 34, '+ 3', l1) + txt(178, 34, '=', l1) + txt(210, 34, '11', l1)
       + txt(96, 78, '2x', l2) + txt(136, 78, '=', l2) + txt(170, 78, '11', l2)
-      + (vai3 > 0 ? viaja(140, 34, 214, 78, vai3 < 0.5 ? '+ 3' : '− 3', vai3) : '')
-      // linha 3: nasce como 2x = 8; depois o 2 sai do 2x e desce para baixo do 8, e a barra surge quando ele chega
+      + (vai3 > 0 ? viaja(140, 34, 214, 78, vai3 < 0.5 ? '+ 3' : '− 3', vai3, { arco: -8 }) : '')
+      // linha 3: nasce como 2x = 8; depois o 2 sai do 2x e desce para baixo do 8, onde a barra já espera por ele
       + (vai2 > 0 ? txt(108, 134, 'x', 1) : txt(104, 134, '2x', l3)) + txt(138, 134, '=', l3) + txt(178, 134 - 8 * sobe, '8', l3) + reta(178 - 14 * barra, 132, 178 + 14 * barra, 132, barra > 0 ? 1 : 0, 'c-l c-fino c-tinta')
       + (vai2 > 0 ? viaja(97, 134, 178, 156, '2', vai2, { arco: -14 }) : '')
       + txt(150, 192, 'x = 4', l4, { ...forte, t: 34 });

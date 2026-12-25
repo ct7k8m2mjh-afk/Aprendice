@@ -56,11 +56,11 @@ export function ponto(x: number, y: number, p: number, c = 'c-p', r = 5): string
   if (p <= 0) return '';
   return `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${n(r * (0.4 + 0.6 * p))}" opacity="${n(p)}"/>`;
 }
-/** fração empilhada: numerador, barra e denominador (a barra fica em y) */
+/** fração empilhada: numerador, barra e denominador (a barra fica em y e abre do centro: da esquerda, parecia um sinal de menos) */
 export function fracao(x: number, y: number, a: string | number, b: string | number, p: number, o: OpTexto & { meia?: number } = {}): string {
   if (p <= 0) return '';
   const m = o.meia ?? 13, t = o.t ?? 26;
-  return txt(x, y - 7, a, p, o) + reta(x - m, y, x + m, y, p, 'c-l c-fino') + txt(x, y + t * 0.78, b, p, o);
+  return txt(x, y - 7, a, p, o) + reta(x - m * p, y, x + m * p, y, 1, 'c-l c-fino') + txt(x, y + t * 0.78, b, p, o);
 }
 /** o sinal de raiz em volta de um número de largura `w`, com a base do texto em y */
 export function raiz(x: number, y: number, w: number, p: number, c = 'c-l c-fino'): string {

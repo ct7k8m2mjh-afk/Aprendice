@@ -153,6 +153,18 @@ describe('casa atual ("Você está aqui")', () => {
     expect(mi.atual?.topicos.some((t) => t.aqui)).toBe(false);
     expect(topicoParaContinuar(mi)?.id).toBe(caps[0].topicos[0].id);
   });
+  it('só com leituras do resumo (sem livro aberto): a casa começada, e "Continuar" abre o primeiro tópico por estudar', () => {
+    const lidos = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, { lido: 5, ts: 5 }])) as ProgressoGeral;
+    const c1 = idsDe('Conjuntos numéricos'), fun = idsDe('Funções');
+    const dois = montaMateria(ag, { geral: lidos(c1.slice(0, 2)) });
+    expect(dois.atual?.n).toBe(1); expect(topicoParaContinuar(dois)?.id).toBe(c1[2]);
+    const cheia = montaMateria(ag, { geral: lidos(c1) });
+    expect(cheia.atual?.n).toBe(2); expect(topicoParaContinuar(cheia)?.id).toBe(idsDe('Radiciação')[0]);
+    const longe = montaMateria(ag, { geral: lidos(fun.slice(0, 2)) });
+    expect(longe.atual?.nome).toBe('Funções'); expect(topicoParaContinuar(longe)?.id).toBe(fun[2]);
+    const tudo = montaMateria(ag, { geral: lidos(ag.areas.flatMap((a) => a.casas.flatMap((c) => c.capitulos.flatMap((x) => x.topicos.map((t) => t.id))))) });
+    expect(tudo.atual?.n).toBe(1);
+  });
   it('"Abrir capítulo" abre o primeiro tópico ainda não estudado', () => {
     const [a, b] = idsDe('Conjuntos numéricos');
     const mi = montaMateria(ag, { geral: { [a]: { lido: 5, ts: 5 } } });

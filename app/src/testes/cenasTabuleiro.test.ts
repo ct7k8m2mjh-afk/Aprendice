@@ -69,9 +69,12 @@ describe('cenas do tabuleiro de Matemática', () => {
     // "2x = 11" só fica inteiro na tela depois que o − 3 chegou ao lado do 11
     for (let s = 0; s < 2.15; s += 0.05) expect((c.quadro(s).match(/<text[^>]*y="78"[^>]*opacity="1"[^>]*>11</g) || []).length, `${s}`).toBe(0);
     // a barra da fração nasce no meio do 8 e só depois que ele subiu
-    for (let s = 4.1; s < 4.8; s += 0.02) {
+    for (let s = 3.7; s < 4.8; s += 0.02) {
       const b = c.quadro(s).match(/<path class="c-l c-fino c-tinta"[^>]*d="M([\d.]+) 132L([\d.]+) 132"/);
       if (b) { expect((+b[1] + +b[2]) / 2).toBeCloseTo(178, 1); expect(c.quadro(s)).toMatch(/y="126"[^>]*>8</); }
+      // o 2 só fica longe do x com a barra já aberta (nunca se lê "x = 8")
+      const dois = c.quadro(s).match(/<text class="c-m c-mf" x="([\d.]+)"[^>]*>2</);
+      if (dois && +dois[1] > 104) expect(b, s.toFixed(2)).toBeTruthy();
     }
   });
 });

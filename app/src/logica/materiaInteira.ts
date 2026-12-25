@@ -138,7 +138,8 @@ export function montaMateria(ag: Agrupamento, aluno: DadosAluno): MateriaInteira
     }
     return area;
   });
-  const atual = (ult && casas.find((c) => c.topicos.some((t) => t.t.id === ult))) || casas[0] || null;
+  // sem livro aberto (só marcou "lido" no resumo, antes de o livro existir): a casa começada; senão a primeira por completar
+  const atual = (ult && casas.find((c) => c.topicos.some((t) => t.t.id === ult))) || casas.find((c) => c.estado === 'meio') || casas.find((c) => c.estado !== 'ok') || casas[0] || null;
   if (atual) {
     atual.atual = true;
     for (const t of atual.topicos) t.aqui = t.t.id === ult;
@@ -154,11 +155,11 @@ export function topicoParaAbrir(c: CasaMateria): TopicoGeral | null {
   return (c.topicos.find((t) => !t.feito) || c.topicos[0])?.t || null;
 }
 
-/** Tópico que "Continuar" abre: o último aberto no livro; sem histórico, o primeiro da casa atual. */
+/** Tópico que "Continuar" abre: o último aberto no livro; sem histórico, o primeiro ainda não estudado da casa atual. */
 export function topicoParaContinuar(mi: MateriaInteira): TopicoGeral | null {
   const a = mi.atual;
   if (!a) return null;
-  return (a.topicos.find((t) => t.aqui) || a.topicos[0])?.t || null;
+  return a.topicos.find((t) => t.aqui)?.t || topicoParaAbrir(a);
 }
 
 /* ============================================================ o anel de casas */

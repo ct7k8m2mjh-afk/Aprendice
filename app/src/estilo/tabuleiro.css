@@ -112,9 +112,12 @@
 .lv-mi .lv-ct-pe .lv-lk{white-space:normal;text-align:left}
 .lv-mi .lv-carta ol{display:flex;flex-direction:column;justify-content:center;gap:9px;min-width:0;margin:22px 0;padding:0 28px 0 30px;border-left:1.5px solid var(--linha)}
 .lv-mi .lv-carta.lv-muitos ol{gap:6px}
-/* só o corpo se mexe: animada inteira, a carta passava para trás das folhas de baixo e a borda piscava no fim */
-.lv-mi .lv-carta.lv-troca>.lv-ct-corpo{animation:lv-carta-vira .2s ease-out}
+/* só o conteúdo se mexe: animada inteira, a carta passava para trás das folhas de baixo; o número grande só aparece (descendo,
+   passava por cima da borda). Nos dois casos a borda piscava no fim */
+.lv-mi .lv-carta.lv-troca :is(.lv-ct-esq>:not(.lv-ct-num),.lv-cn,ol){animation:lv-carta-vira .2s ease-out}
+.lv-mi .lv-carta.lv-troca .lv-ct-num{animation:lv-carta-num .2s ease-out}
 @keyframes lv-carta-vira{from{opacity:0;transform:translateY(7px)}}
+@keyframes lv-carta-num{from{opacity:0}}
 /* tópico da carta: marca de estado (estudado, onde parou) e o título */
 .lv-mi .lv-tp{display:flex;align-items:flex-start;gap:11px;width:100%;padding:0;border:0;background:none;text-align:left;font:500 16.5px/1.3 var(--fonte);color:var(--tinta);border-radius:6px;text-decoration:none}
 .lv-mi .lv-tp:hover .lv-tp-t{text-decoration:underline;text-decoration-color:var(--borda2);text-underline-offset:3px}
@@ -247,6 +250,6 @@ body:has(.abertura:not(.sai)) .lv-mi .lv-entra :is(.lv-casa,.lv-peao,.lv-cs-pp i
   .lv-mi .lv-cn-pe{min-height:34px}.lv-mi .lv-cn-pe p{font-size:13.5px;line-height:1.24}
 }
 @media (prefers-reduced-motion:reduce){
-  .lv-mi .lv-entra .lv-peao,.lv-mi .lv-entra .lv-peao.lv-anda,.lv-mi .lv-carta.lv-troca>.lv-ct-corpo,.lv-mi .lv-entra .lv-casa,.lv-mi .lv-entra .lv-cs-pp i.lv-f,.lv-mi .lv-entra .lv-ar-b i{animation:none}
+  .lv-mi .lv-entra .lv-peao,.lv-mi .lv-entra .lv-peao.lv-anda,.lv-mi .lv-carta.lv-troca :is(.lv-ct-esq>:not(.lv-ct-num),.lv-cn,ol),.lv-mi .lv-carta.lv-troca .lv-ct-num,.lv-mi .lv-entra .lv-casa,.lv-mi .lv-entra .lv-cs-pp i.lv-f,.lv-mi .lv-entra .lv-ar-b i{animation:none}
   .lv-mi .lv-casa,.lv-mi .lv-casa::after{transition:none}
 }
