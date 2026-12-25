@@ -21,7 +21,7 @@
 
    Uso:
      import { Mascote } from './mascote.js';
-     const m = new Mascote(palco, { midia: 'midia/', largura: 420 });
+     const m = new Mascote(palco, { midia: 'midia/', largura: 190 });
      await m.carrega();
      m.poe(900, 430);                                   // ponto do chão embaixo do meio do corpo, em px do palco
      m.visual({ camuflado: true }, { ms: 0 });          // sumido: só o olho
@@ -95,6 +95,7 @@ uniform vec3 uPulso;           // raio, largura, força
 uniform float uFrente;         // brilho na frente da onda
 uniform float uTempo;
 uniform float uRelevoOlho;     // com o corpo sumido, quanto do relevo da torre do olho continua à vista
+uniform float uLupa;           // lente no olho: quantas vezes a torre do olho aparece aumentada (1 = sem lente)
 
 float sstep(float a, float b, float x) { float t = clamp((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
 vec3 lin(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
@@ -281,6 +282,14 @@ vec2 olhoMaior(vec2 t) {
 void main() {
   vec2 uv = vec2(v.x, 1.0 - v.y);
   vec2 tela = vec2(uv.x * uRes.x, uv.y * (uRes.y + ${FOLGA}.0) - ${FOLGA}.0);     // o ponto do desenho (a tela tem uma folga em cima do quadro)
+  if (uLupa > 1.001) {
+    // lente no olho: com ele pequeno e o corpo sumido, o olho sozinho seria um pontinho. Em volta do olho o desenho
+    // sai aumentado; um pouco além da torre o aumento cai aos poucos até nada, sem emenda.
+    vec2 ol = daCabeca(gira(paraCabeca(uE), PIVO, uCabMais.x) + vec2(uCabMais.y, -uCabMais.z));
+    vec2 dl = tela - ol;
+    float r1 = 1.1 * uTorre.x * uLupa;
+    tela = ol + dl * mix(1.0 / uLupa, 1.0, sstep(r1, r1 + 1.2 * uTorre.x * uLupa, length(dl)));
+  }
   vec2 p = cabeca(tela);                       // o ponto do vídeo que aparece ali
 
   vec4 c = corpoEm(p);
@@ -498,6 +507,8 @@ export const CONTROLES = {
 /* O pulo foi afinado com ele a 320 px de largura (1 a 2 px na tela). No tamanho do site ele é menor: abaixo de 320 px
    o pulo sobe na tela o mesmo que subiria a 320, para não sumir. */
 const PISO_DO_PULO = 320 / 1120;
+/* A língua também: com ele menor que 220 px de largura ela tem a grossura que teria a 220, para não virar um fio. */
+const PISO_DA_LINGUA = 220 / 1120;
 /* As peças do rosto: por cima de um rosto que já abre a boca (o alegre), o gesto pede menos delas com `forcaDoRosto`,
    para a soma ficar abaixo do limite de cada controle; o braço, a cauda e o corpo continuam com a força inteira. */
 const ROSTO_DO_GESTO = new Set(['cabeca', 'avanca', 'sobe', 'boca', 'sorriso', 'sobrancelha', 'palpCima', 'palpBaixo']);
@@ -552,7 +563,7 @@ export class Mascote {
    * @param {HTMLElement} palco  elemento posicionado onde o mascote vive; as medidas são em px desse elemento
    * @param {{midia?: string, largura?: number}} opcoes
    */
-  constructor(palco, { midia = 'midia/', largura = 420 } = {}) {
+  constructor(palco, { midia = 'midia/', largura = 190 } = {}) {
     this.palco = palco;
     this.midia = midia;
     this.largura = largura;
@@ -596,6 +607,7 @@ export class Mascote {
     // movimento do corpo
     this.molaAltura = new Mola(1, 260, 19.5);    // achata e estica (1 = normal); passa 9% do ponto
     this.molaSobe = new Mola(0, 230, 17);        // sobe e desce (px do quadro)
+    this.molaLupa = new Mola(1, 150, 24.5);      // a lente do olho sozinho (vezes): chega sem passar do ponto
     this.molaInclina = new Mola(0, 200, 18);     // graus
     this.molaLado = new Mola(0, 300, 21);        // balança para a frente e para trás sem tirar os pés do lugar (px do quadro, no meio das costas)
     this.opacidade = 1;
@@ -681,7 +693,7 @@ export class Mascote {
     for (const nome of ['uBoneco', 'uCab', 'uCabMais', 'uRosto', 'uPalpebra', 'uMembros',
       'uA', 'uB', 'uOlho', 'uFluxo', 'uRes', 'uPassagem', 'uE', 'uTorre', 'uOlhar', 'uPisca', 'uPele',
       'uBaseX', 'uBaseY', 'uFaixaX', 'uFaixaY', 'uLuzX', 'uLuzY', 'uPX', 'uPY', 'uQX', 'uQY', 'uRX', 'uRY',
-      'uOnda', 'uOndaB', 'uMistura', 'uPulso', 'uFrente', 'uTempo', 'uRelevoOlho']) this.u[nome] = gl.getUniformLocation(prog, nome);
+      'uOnda', 'uOndaB', 'uMistura', 'uPulso', 'uFrente', 'uTempo', 'uRelevoOlho', 'uLupa']) this.u[nome] = gl.getUniformLocation(prog, nome);
     gl.uniform1i(this.u.uA, 0); gl.uniform1i(this.u.uB, 1); gl.uniform1i(this.u.uOlho, 2); gl.uniform1i(this.u.uFluxo, 3);
     gl.uniform1i(this.u.uBoneco, 4);
     gl.uniform2f(this.u.uRes, L_QUADRO, A_QUADRO);
@@ -823,6 +835,17 @@ export class Mascote {
 
   /** Três tons, degradê e furta-cor (true) ou uma cor só (false). */
   defineTons(sim) { this.maisTons = !!sim; this._pede(); }
+  /**
+   * O olho de perto: com o corpo sumido e ele no tamanho do site, a torre do olho teria uns 13 px e viraria um
+   * pontinho. Uma lente mostra a torre com `diametro` px do palco (no máximo 2,6 vezes maior); `olhoDePerto(0)` tira
+   * a lente, e o olho volta ao tamanho dele em cerca de um terço de segundo. Com `ja`, troca na hora.
+   */
+  olhoDePerto(diametro = 0, ja = false) {
+    const natural = 2 * this.raioTorre * this.largura / L_QUADRO;
+    this.molaLupa.alvo = diametro > natural ? Math.min(2.6, diametro / natural) : 1;
+    if (ja) { this.molaLupa.x = this.molaLupa.alvo; this.molaLupa.v = 0; }
+    this._pede();
+  }
   /** Pede um desenho novo depois de mudar uma propriedade à mão (opacidade, relevoOlho, pisca). */
   redesenha() { this._pede(); }
   /** Avisa de quanto o palco está ampliado na tela, para o desenho sair nítido. */
@@ -1252,7 +1275,7 @@ export class Mascote {
   /** Leva todos os controles ao lugar na hora, sem mola (para fotos e para o modo discreto). */
   assenta() {
     for (const nome in this.ctl) { const m = this.ctl[nome], d = CONTROLES[nome]; m.alvo = Math.max(d.de, Math.min(d.ate, this.rosto[nome] + (this.doGesto[nome] || 0))); m.x = m.alvo; m.v = 0; }
-    for (const m of [this.molaAltura, this.molaSobe, this.molaInclina, this.molaLado]) { m.x = m.alvo; m.v = 0; }
+    for (const m of [this.molaAltura, this.molaSobe, this.molaInclina, this.molaLado, this.molaLupa]) { m.x = m.alvo; m.v = 0; }
     this._pede();
   }
 
@@ -1665,12 +1688,13 @@ export class Mascote {
       const nx = -(ty - by) / comp, ny = (tx - bx) / comp;
       const barriga = Math.min(26, comp * 0.07) * (1 - t * 0.6);             // a língua pende um pouco no meio
       const mx = (bx + tx) / 2, my = (by + ty) / 2 + barriga;
-      const g0 = 13 * k, g1 = 8.5 * k;                                         // meia grossura na boca e perto da ponta
+      const kl = Math.max(k, PISO_DA_LINGUA);
+      const g0 = 13 * kl, g1 = 8.5 * kl;                                       // meia grossura na boca e perto da ponta
       const d = `M ${bx + nx * g0} ${by + ny * g0} Q ${mx + nx * (g0 + g1) / 2} ${my + ny * (g0 + g1) / 2} ${tx + nx * g1} ${ty + ny * g1} ` +
                 `L ${tx - nx * g1} ${ty - ny * g1} Q ${mx - nx * (g0 + g1) / 2} ${my - ny * (g0 + g1) / 2} ${bx - nx * g0} ${by - ny * g0} Z`;
       this.tiraLingua.setAttribute('d', d);
       const ang = Math.atan2(ty - by, tx - bx) * 180 / Math.PI;
-      const rp = 19 * k;
+      const rp = 19 * kl;
       this.pontaLingua.setAttribute('cx', tx); this.pontaLingua.setAttribute('cy', ty);
       this.pontaLingua.setAttribute('rx', rp * (1.25 - 0.45 * aperta)); this.pontaLingua.setAttribute('ry', rp * (0.92 + 0.5 * aperta));
       this.pontaLingua.setAttribute('transform', `rotate(${ang} ${tx} ${ty})`);
@@ -1714,6 +1738,8 @@ export class Mascote {
     this.molaAltura.passo(dt); this.molaSobe.alvo = 0; this.molaSobe.passo(dt); this.molaInclina.passo(dt);
     if (this.molaSobe.x < 0) { this.molaSobe.x = 0; this.molaSobe.v = Math.abs(this.molaSobe.v) * 0.18; }
     this.molaLado.passo(dt);
+    if (this.discreto) { this.molaLupa.x = this.molaLupa.alvo; this.molaLupa.v = 0; } else this.molaLupa.passo(dt);
+    if (!this.molaLupa.parada()) vivo = true;
     if (!this.molaAltura.parada() || !this.molaSobe.parada() || !this.molaInclina.parada() || !this.molaLado.parada()) vivo = true;
     if (this._vidaPasso(agora)) vivo = true;
     for (const nome in this.ctl) {
@@ -1791,6 +1817,7 @@ export class Mascote {
     gl.uniform3f(u.uPulso, p ? p.r : -9999, p ? p.largura : 1, p ? p.forca : 0);
     gl.uniform1f(u.uTempo, agora / 1000);
     gl.uniform1f(u.uRelevoOlho, this.relevoOlho);
+    gl.uniform1f(u.uLupa, Math.max(1, this.molaLupa.x));
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (vivo || o || p) this._pede();

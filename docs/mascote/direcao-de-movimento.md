@@ -15,7 +15,7 @@ Estado: 25/12/2026. Documento de direção. Nada daqui está no site. Ele mostra
 7. **"Mais tons, mais pintura".** Na tela: três tons por matéria, degradê e furta-cor. A cor vira gesto: clarão no acerto difícil, no terceiro seguido e no fim de bloco; onda ao trocar de matéria.
 8. **"Mais divertido com mais movimentos", "rosto simpático e feliz", "disposto a ensinar e a conversar", "tamanho", "ícones e o usuário nas abas".** Na tela: 46 gestos, rosto de todo dia sorrindo, balão de fala, três enquadramentos com tamanho por lugar e 31 interações, tela por tela.
 9. **"Mais rápido e mais fluido, mais divertido e animado", "elétrico, brincalhão, estudioso e interativo", "pesquisa profunda".** Na tela: o olho responde em até 0,1 s a cada ação do aluno sobre ele; nas telas leves, trejeitos curtos, mais frequentes na chegada e na brincadeira; ele brinca, lê, pensa e aponta. A pesquisa são três relatórios com fontes, conferidos por agentes separados.
-10. **"Ele está muito grande no site. Você precisa diminuí-lo." (25/12/2026)** Na tela: de corpo inteiro, 110 a 190 px ao lado de conteúdo (antes, 180 a 320); busto de 64 px (antes, 96); só o olho, 24 px. Sempre menor que o título e que a arte da tela (seção 6).
+10. **"Ele está muito grande no site. Você precisa diminuí-lo." (25/12/2026)** Na tela: de corpo inteiro, 110 a 190 px (antes, 180 a 320): 190 e 160 em tela leve, 140 ou menos ao lado de conteúdo; busto de 64 px (antes, 96); só o olho, 24 px. Sempre menor que a arte da tela e sem ficar por cima do título (seção 6).
 
 **Resumo em uma frase:** ele responde rápido, para numa pose viva e sai de cena quando o aluno começa a pensar. Elétrico é reagir depressa ao aluno (evidência adaptada: Saerbeck e Bartneck; Gratch), em rajadas curtas, não o tempo todo. Se energia e atenção disputam, ganha a atenção.
 
@@ -190,12 +190,12 @@ Regras da tabela (convenção): um gesto por vez; "sim" na última coluna é a m
 
 ## 6. Onde e de que tamanho
 
-**Decisão do dono (25/12/2026): "Ele está muito grande no site. Você precisa diminuí-lo."** Ao lado de conteúdo, todo tamanho caiu para cerca de 60% do que era. A regra que fica: **ele é sempre menor que o título e que a arte da tela; maior, só quando ele próprio é a ilustração da tela** (página vazia, erro, boas-vindas, fim de bloco). Os tamanhos moram numa tabela só, `NO_SITE`, em `laboratorio/cenas.js`. A cena 11 mostra cada um sobre a foto da tela; a cena 9 tem o botão "No site, 190 px", para ver cada gesto nesse tamanho.
+**Decisão do dono (25/12/2026): "Ele está muito grande no site. Você precisa diminuí-lo."** Todo tamanho caiu para cerca de 60% do que era. A regra que fica: **ele é sempre menor que a arte da tela (no máximo dois terços da altura dela) e nunca fica por cima do título; maior, só quando ele próprio é a ilustração da tela** (página vazia, erro, boas-vindas, fim de bloco). Contra o título, medido na capa da matéria: de corpo inteiro ele tem de 53 a 91 px de altura, mais que uma linha de título (44 a 54 px), e nas matérias de nome curto (Física, Inglês) é mais largo que o nome; nas outras tem a largura do nome ou menos. Se o dono quiser ele menor que o título, o número a mudar é o de tela leve. Os tamanhos moram numa tabela só, `NO_SITE`, em `laboratorio/cenas.js`. A cena 11 mostra cada um sobre a foto da tela; a cena 9 tem o botão "No site, 190 px", para ver cada gesto nesse tamanho.
 
 **Três enquadramentos do mesmo vídeo** (convenção: GitHub, Duolingo e Atlassian):
-- **Só o olho:** 24 px no site (a régua do laboratório vai de 16 a 48). Mostra presença e direção do olhar; abaixo de 24 px vira um ponto.
+- **Só o olho:** 24 px no site (a régua do laboratório vai de 16 a 48). Mostra presença e direção do olhar; abaixo de 24 px vira um ponto. Quando o olho que aparece sozinho é o do corpo sumido (primeira chegada), a torre do olho teria 13 px no tamanho de tela leve: uma lente no motor (`olhoDePerto`) mostra-a com 26 px e sai em cerca de um terço de segundo, enquanto o corpo surge em volta.
 - **Busto:** 64 px no site (a régua vai de 48 a 128; o vídeo aguenta até 200). Mostra sorriso, piscada e fala, sem braço nem cauda. No busto de 64 px o rosto tem o tamanho que teria num corpo inteiro de 187 px.
-- **Corpo inteiro:** quadro de 110 a 190 px de largura ao lado de conteúdo; 250 px, e até 340, quando ele é a ilustração da tela. O corpo visível ocupa 82% da largura do quadro e tem de altura 47% dela: a 190 px, cerca de 156 × 88 px.
+- **Corpo inteiro:** quadro de 110 a 190 px de largura (190 e 160 em tela leve; 140 ou menos ao lado de conteúdo); 250 px, e até 340, quando ele é a ilustração da tela. O corpo visível ocupa 82% da largura do quadro e tem de altura 47% dela: a 190 px, cerca de 156 × 88 px.
 
 Troca (convenção): onde o rosto precisa ser lido em pouco espaço, busto; com menos de 64 px de altura, só o olho. Vale a largura do lugar (menu, cartão, coluna), não a da tela. O motor não troca sozinho: a cena escolhe. Cada lugar tem um tamanho só, igual em 1280 e 1440 px.
 
@@ -203,7 +203,7 @@ Troca (convenção): onde o rosto precisa ser lido em pouco espaço, busto; com 
 1. Item de menu ou cabeçalho estreito: só o olho, 24 px.
 2. Poleiro no pé do menu lateral: busto de 64 px; de corpo inteiro ali, só dormindo (120 px) ou escondido.
 3. Correção, duas saídas para o dono escolher: busto de 64 px no espaço livre do painel, com balão, ou corpo de 140 px no pé do painel, sem balão.
-4. Sobre os cartões da Revisão, espiando por trás da borda e andando em cima: corpo de 130 px.
+4. Sobre os cartões da Revisão, espiando por trás da borda e andando em cima: corpo de 130 px. Atrás do cartão, as fitas adesivas ficam na frente dele; de pé em cima, é ele que fica à frente delas, com os quatro pés à vista.
 5. Início, no canto do cartão "Sua prova", e capa da matéria: corpo inteiro de 190 px. No cartão de tema ele não entra: aponta da capa.
 6. Entrada: corpo de 160 px sobre a borda de cima do cartão de entrada.
 7. Escondido (esconde-esconde): 110 a 130 px, conforme o esconderijo.
@@ -353,7 +353,7 @@ Nunca: "Você é um gênio!", "Parabéns!" sozinho, "Fácil, né?", "Errou de no
 **Limites do boneco de recorte.**
 - Girar peça rígida preserva as escamas; esticar deforma. Por isso a cabeça só gira 9 graus para cada lado.
 - Os pés só pisam no vídeo de andar; inclinar além de 2 graus os tira do chão.
-- O pulo é pequeno: 1 a 2 px na tela. Abaixo de 320 px de largura ele sobe na tela o mesmo que subiria a 320, para não sumir no tamanho do site.
+- O pulo é pequeno: no tamanho do site, cerca de 1,5 px (medido: 1,5 no `pulinho` e 1,6 no `comemorar`). Abaixo de 320 px de largura ele sobe na tela o mesmo que subiria a 320, para não sumir. A língua tem um piso parecido: abaixo de 220 px de largura ela tem a grossura que teria a 220 (cerca de 5 px), para não virar um fio.
 - `anda()` só vai para a frente; para voltar, ele some e reaparece.
 - A língua só sai com caminho livre e de até uma largura dele; senão, ele aponta com a mão ou só mira.
 - De boca aberta o braço sobe até 20 graus (`oi`, `vibrar` e `comemorar` usam 18): acima, a mão vai para trás do queixo. O caracol aperta até uns 30 (`enrolarCauda`, 26; `apertarCaracol` e `aninhar`, 24): acima, a ponta da cauda dobra num bico.

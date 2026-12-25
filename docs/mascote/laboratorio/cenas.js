@@ -16,7 +16,7 @@ const LIMA = '#A6BD22';
 /*
  * O tamanho dele em cada lugar do site: a largura do quadro, em px da tela de 1440 px (o corpo que se vê ocupa 82%
  * dessa largura e, na altura, 47% dela). Decisão do dono (25/12/2026): ele estava grande; ficou com cerca de 60% do
- * que tinha, sempre menor que o título e que a arte da tela. Todas as cenas leem daqui: mudar o tamanho é mudar
+ * que tinha, sempre menor que a arte da tela e sem ficar por cima do título. Todas as cenas leem daqui: mudar o tamanho é mudar
  * este quadro. As bancadas (cenas 8, 9 e 10) não entram: lá ele aparece de perto, sem tela do site por trás.
  */
 const NO_SITE = {
@@ -377,7 +377,8 @@ function contexto(ficha) {
     marca(x, y) {
       const el = document.createElement('div');
       el.className = 'marca-toque extra';
-      Object.assign(el.style, { left: x + 'px', top: y + 'px' });
+      const lado = Math.round(Math.max(26, Math.min(46, 46 * m.largura / 320)));     // menor com ele menor, para não encostar no texto ao lado
+      Object.assign(el.style, { left: x + 'px', top: y + 'px', width: lado + 'px', height: lado + 'px', margin: (-lado / 2) + 'px 0 0 ' + (-lado / 2) + 'px' });
       palco.appendChild(el);
       setTimeout(() => el.remove(), 700);
     },
@@ -440,9 +441,10 @@ const CENAS = [
       let fase = 'sumido';                    // 'sumido' | 'mudando' | 'vista'
       m.tamanho(NO_SITE.leve); m.vira(1); m.poe(1060, 444);     // no canto do cartão, com o focinho rente ao picote
       const pertoDoOlho = (x, y, raio) => { const [ex, ey] = m.ondeOlho(); return Math.hypot(x - ex, y - ey) < raio; };
-      /* Com ele no tamanho do site, o olho sozinho tem 13 px: o relevo da torre do olho sobe, para o olhar continuar
-         se lendo em tela comum antes de o corpo aparecer. */
-      const RELEVO_DO_OLHO_SO = 1.9;
+      /* Com ele no tamanho do site, a torre do olho tem 13 px: sozinha, viraria um pontinho. Enquanto só o olho aparece,
+         uma lente o mostra com 26 px (o tamanho do enquadramento "só o olho" é 24) e o relevo em volta sobe um pouco.
+         Quando o corpo surge, a lente sai e o olho volta ao tamanho dele. */
+      const RELEVO_DO_OLHO_SO = 1.4, OLHO_SO = 26;
 
       /* Por conta própria (depressa = false) a aparição leva 2,8 s; com as olhadas de antes, 4,6 s ao todo. */
       const aparece = depressa => c.seq(async vez => {
@@ -451,6 +453,7 @@ const CENAS = [
         m.defineVida(false);
         m.acorda();
         if (depressa && c.ponteiro) m.olhaPara(c.ponteiro[0], c.ponteiro[1]); else m.olhaFrente();
+        m.olhoDePerto(0);                     // a lente sai enquanto o corpo surge em volta do olho
         await m.visual(pintado, { onda: 'olho', ms: depressa ? 380 : 480, vez });
         await m.espera(depressa ? 120 : 150, vez);
         if (depressa) m.quica(0.7);
@@ -474,6 +477,7 @@ const CENAS = [
         await m.visual(pintado, { onda: 'recolhe', ms: 620, vez });
         m.relevoOlho = RELEVO_DO_OLHO_SO;
         await m.visual(sumido, { onda: 'recolhe', ms: 520, vez });
+        m.olhoDePerto(OLHO_SO);               // com o corpo já sumido, o olho cresce na lente
         imovel();                             // camuflado, fica imóvel: só o olho se mexe, e só com o aluno por perto
         fase = 'sumido';
         m.olhaFrente();
@@ -497,7 +501,7 @@ const CENAS = [
       });
 
       await m.visual(sumido, { onda: 'direto', ms: 0 });
-      m.relevoOlho = RELEVO_DO_OLHO_SO; m.pisca = 1; m.descansa(); m.redesenha();
+      m.relevoOlho = RELEVO_DO_OLHO_SO; m.olhoDePerto(OLHO_SO, true); m.pisca = 1; m.descansa(); m.redesenha();
       c.seq(async vez => {
         await m.espera(350, vez);
         await m.abreOlho(200, vez);
@@ -588,23 +592,28 @@ const CENAS = [
       m.tamanho(LARGURA);
       const ciclo = m.dados.andar.quadros * m.dados.avanco_por_quadro_px * (LARGURA / 1120);   // um ciclo do andar, em px do palco
       const PASSOS = 5;                         // ciclos do andar de um cartão ao outro (cada ciclo, dois passos): para depois da fita, com as mãos na borda do cartão
-      const lugar = { qui: 1075, bio: 1075 + PASSOS * ciclo };
+      const lugar = { qui: 1059, bio: 1059 + PASSOS * ciclo };   // em cima do cartão de Química ele cabe inteiro: a mão não passa da borda
       const corDe = id => (c.escuro ? materia(id).escuro : materia(id).cor);
-      /* Ele só aparece acima da borda de cima dos cartões; as duas fitas adesivas ficam na frente dele. */
-      m.corte([[830, 40], [1440, 40], [1440, 185], [1282.5, 185], [1282.5, 171], [1198.5, 174], [1198.5, 185],
-        [1075.5, 185], [1075.5, 171], [990.5, 167.5], [990.5, 185], [830, 185]]);
+      /* Ele só aparece acima da borda de cima dos cartões. Atrás do cartão (escondido, espiando, subindo ou descendo)
+         as duas fitas adesivas ficam na frente dele; de pé em cima do cartão, é ele que fica à frente das fitas, com os
+         quatro pés à vista na borda. `fitas(0)` é atrás, `fitas(1)` é à frente; entre um e outro a fita desce aos poucos. */
+      const fitas = t => m.corte([[830, 40], [1440, 40], [1440, 185], [1282.5, 185], [1282.5, 171 + 14 * t], [1198.5, 174 + 11 * t], [1198.5, 185],
+        [1075.5, 185], [1075.5, 171 + 14 * t], [990.5, 167.5 + 17.5 * t], [990.5, 185], [830, 185]]);
+      fitas(0);
       let onde = 'qui';
       let fase = 'escondido';                 // 'escondido' | 'espiando' | 'em cima' | 'mudando'
       /* Cada movimento novo limpa o aviso do clique sem resposta (modo Discreto), que vale só para o movimento anterior. */
       const sobeAte = (y, ms, forma, vez) => desliza(m.y, y, ms, forma, v => m.poe(m.x, v), vez);
       const abaixa = async vez => {
         m.acorda(); m.olhaFrente();
+        fitas(0);                             // vai para trás do cartão: as fitas voltam para a frente dele
         await m.encolhe(120, vez);
         await sobeAte(TOPO + FUNDO, 300, curva.entra, vez);
       };
       const termina = async vez => {           // sobe de vez, pousa e sossega
         m.olhaFrente();
         await sobeAte(TOPO, 380, curva.sai, vez);
+        if (m.discreto) fitas(1); else desliza(0, 1, 140, curva.sai, fitas, vez).catch(() => {});   // pisou na borda: passa à frente da fita
         m.quica(0.5);
         await m.piscada(vez);
         await m.espera(500, vez);
@@ -616,6 +625,7 @@ const CENAS = [
       const espia = () => c.seq(async vez => {
         fase = 'mudando'; c.aviso('');
         m.vira(1);
+        fitas(0);
         m.poe(lugar[onde], TOPO + FUNDO);
         await m.visual({ cor: corDe(onde), sombra: 0 }, { onda: 'direto', ms: 0 });
         m.pisca = 0; m.acorda();
@@ -637,6 +647,7 @@ const CENAS = [
         fase = 'mudando'; c.aviso('');
         m.vira(1); m.acorda(); m.olhaFrente();
         m.poe(lugar.qui, TOPO);
+        fitas(1);
         m.visualNaLinha({ cor: corDe('bio'), sombra: 0 }, LINHA, { sentido: 1 });
         await m.anda(PASSOS, { ritmo: 3.4, vez });         // menor, dá passos mais curtos e mais ligeiros: cinco ciclos em 4,7 s
         onde = 'bio';
@@ -703,7 +714,7 @@ const CENAS = [
     aqui: 'Clique na alternativa C (certa) ou na A (errada) da foto, ou use os botões. Depois da resposta, clique nele: depois do erro a língua marca o bloco da pegadinha; depois do acerto o bloco fica a mais de uma largura dele, e ele só mira enquanto o realce marca.',
     tela: 'questao',
     async roda(c) {
-      const LUGAR_NA_CORRECAO = 1075;          // a boca fica a 130 px do canto do bloco da pegadinha (depois do erro): dentro do alcance da língua, que é uma largura dele
+      const LUGAR_NA_CORRECAO = 1075;          // a boca fica a cerca de 125 px do canto do bloco da pegadinha (depois do erro): dentro do alcance da língua, que é uma largura dele
       let resposta = null;                     // null | 'certa' | 'errada'
       let pronto = false;
       /* Corpo inteiro de 140 px no vazio do pé do painel, perto o bastante do bloco da pegadinha para a língua
@@ -776,7 +787,7 @@ const CENAS = [
         c.seq(async vez => {
           pronto = false;
           const topo = resposta === 'certa' ? 357 : 522;                     // o bloco "A pegadinha" na foto
-          const alvo = [1004, topo + 121];                                    // o canto do bloco: a língua não passa por cima do texto
+          const alvo = [997, topo + 128];                                     // em cima da borda, no canto do bloco: nem a língua nem a marca encostam no texto
           const realca = () => {
             const realce = c.peca('realce', { left: '994px', top: topo + 'px', width: '373px', height: '131px' });
             setTimeout(() => realce.remove(), 2200);
@@ -847,7 +858,7 @@ const CENAS = [
       const escreveSenha = () => { senha.texto.textContent = aVista ? SENHA.slice(0, digitos) : '\u2022'.repeat(digitos); };
       const foco = quem => { for (const f of [email, senha]) f.el.classList.toggle('parado', f !== quem); if (quem) quem.el.style.visibility = 'visible'; };
       const fimDoTexto = f => f.x + 3 + f.texto.offsetWidth;
-      m.tamanho(NO_SITE.entrada); m.vira(1); m.poe(1010, 164);
+      m.tamanho(NO_SITE.entrada); m.vira(1); m.poe(1010, c.escuro ? 159 : 164);   // na foto do tema escuro a borda de cima do cartão fica 5 px mais alta
 
       const digitaEmail = () => c.seq(async vez => {
         foco(email);
@@ -965,7 +976,7 @@ const CENAS = [
       let ultimoToque = performance.now();
       /* Corpo inteiro de 120 px no pé do menu, para o sono se ler de longe. O dia a dia desse canto é o busto de
          64 px do poleiro (cenas 11 e 12). */
-      m.tamanho(NO_SITE.menu); m.vira(1); m.poe(100, 828);
+      m.tamanho(NO_SITE.menu); m.vira(1); m.poe(100, 833);       // os pés na linha que fecha o menu
       const muda = nova => {
         fase = nova;
         if (m.discreto) c.aviso('');           // o aviso do clique sem resposta vale só para a fase em que foi dado
@@ -1053,7 +1064,7 @@ const CENAS = [
       const LUGARES = [
         { x: 1255, y: 556, largura: NO_SITE.escondido[0], lado: -1, amostra: [1255, 520], reserva: ['#F1F7EE', '#17211B'] },
         { x: 1312, y: 776, largura: NO_SITE.escondido[1], lado: -1, amostra: [1310, 745], reserva: ['#FAFDF7', '#141B18'] },
-        { x: 100, y: 828, largura: NO_SITE.escondido[2], lado: 1, amostra: [100, 790], reserva: ['#FAFDF7', '#131816'] },
+        { x: 100, y: 833, largura: NO_SITE.escondido[2], lado: 1, amostra: [100, 790], reserva: ['#FAFDF7', '#131816'] },
       ];
       let qual = 0, achados = 0;
       let fase = 'escondido';                 // 'escondido' | 'de olho' | 'mudando'
@@ -1283,7 +1294,7 @@ const IDEIAS = [
   { nome: 'Comemoração em degraus', texto: 'Acerto comum: um aceno de meio segundo. Sequência de acertos: um segundo, com as listras acesas. Fim de bloco: a festa de 3 segundos, com pulos e dança.', estado: 'montada', cena: 'conversa', nova: true },
   { nome: 'Lê junto a explicação do erro', texto: 'Depois do erro ele mira o título "Por que eu errei" e o olho percorre a primeira linha, em paradas e saltos, como quem lê.', estado: 'montada', cena: 'conversa', nova: true },
   { nome: 'Conversa em balão curto', texto: 'Uma fala por conta própria em cada fronteira da tarefa; as outras, só quando o aluno clica nele. Fala da questão e do próximo passo.', estado: 'montada', cena: 'conversa', nova: true },
-  { nome: 'Um tamanho para cada lugar', texto: 'Ele é sempre menor que o título e que a arte da tela. Corpo inteiro de 190 px em tela leve (Início e capa da matéria) e de 160 px na entrada; ao lado de conteúdo, menor: 140 px na correção (cena 4), 130 px andando sobre os cartões (cena 3), 120 px dormindo no canto do menu (cena 6) e de 110 a 130 px escondido (cena 7). Onde o rosto precisa ser lido em pouco espaço entra o busto de 64 px (pé do menu, ao lado da correção); no cabeçalho, só o olho, 24 px. Maior, só quando ele é a ilustração da tela: 250 px na página vazia.', estado: 'montada', cena: 'tamanhos', nova: true },
+  { nome: 'Um tamanho para cada lugar', texto: 'Ele é sempre menor que a arte da tela (no máximo dois terços da altura dela) e nunca fica por cima do título. Corpo inteiro de 190 px em tela leve (Início e capa da matéria) e de 160 px na entrada; ao lado de conteúdo, menor: 140 px na correção (cena 4), 130 px andando sobre os cartões (cena 3), 120 px dormindo no canto do menu (cena 6) e de 110 a 130 px escondido (cena 7). Onde o rosto precisa ser lido em pouco espaço entra o busto de 64 px (pé do menu, ao lado da correção); no cabeçalho, só o olho, 24 px. Maior, só quando ele é a ilustração da tela: 250 px na página vazia.', estado: 'montada', cena: 'tamanhos', nova: true },
   { nome: 'Parado vivo em dois ritmos', texto: 'Em tela leve, depois de aparecer: respira, pisca e dá uma olhada. Nos primeiros 30 segundos, um trejeito curto a cada 5 a 10 s; depois, um maior a cada 15 a 30 s. Brincar com ele reacende os curtos.', estado: 'montada', cena: 'gestos', nova: true },
   { nome: 'Mostra sozinho o tema recomendado', texto: 'Ao abrir a matéria, uma vez: olha o aluno, mira o tema, a língua para na borda do anel e um balão diz por onde começar.', estado: 'montada', cena: 'icones', nova: true },
 ];
@@ -1309,7 +1320,7 @@ function limpa() {
   m.corte(null);
   m.enquadra(null); m.fechaBalao(); m.paraGesto();
   m.defineVida(false); m.defineCabecaNoPonteiro(false); m.olharDeEspera = null; m.areaDoOlhar = null;
-  m.opacidade = 1; m.giro = 1; m.relevoOlho = 0; m.piscaSozinho = false; m.pisca = 0; m.bote = {};
+  m.opacidade = 1; m.giro = 1; m.relevoOlho = 0; m.olhoDePerto(0, true); m.piscaSozinho = false; m.pisca = 0; m.bote = {};
   m.molaAltura.alvo = 1; m.molaInclina.alvo = 0;
   m.expressao('simpatico'); m.assenta();
   m.vira(1); m.olhaFrente(); m.acorda();

@@ -396,12 +396,12 @@ export function cenasDeEstudo(kit) {
   };
 
   // =====================================================================================================
-  const REGUA = [96, 120, 140, 160, 190, 250];
+  const REGUA = [110, 130, 140, 160, 190, 250];     // os tamanhos do site (o de 120 px, do menu, fica entre os dois primeiros)
   const BUSTOS = [128, 96, 76, 64, 48];
   const OLHOS = [48, 32, 24, 16];
   const LUGARES = [
     { id: 'inicio', rotulo: 'Início', tela: 'inicio', qual: 'corpo', tamanho: NO_SITE.leve, ...NO_CARTAO_DA_PROVA, lado: 1, etiqueta: [1004, 312],
-      nota: 'Cartão da prova, no Início: corpo inteiro, 190 px, no canto do cartão. É o tamanho de tela leve: menor que o título e que a arte da tela.' },
+      nota: 'Cartão da prova, no Início: corpo inteiro, 190 px, no canto do cartão. É o tamanho de tela leve: menor que o bilhete ao lado e sem encostar no título.' },
     { id: 'materia', rotulo: 'Capa da matéria', tela: 'bio', qual: 'corpo', tamanho: NO_SITE.leve, ...NA_CAPA, lado: -1, cor: 'bio', etiqueta: [600, 222],
       nota: 'Capa da matéria: corpo inteiro, 190 px, no meio da capa e virado para o título. Fica com pouco mais da metade da altura da arte da matéria.' },
     { id: 'correcao', rotulo: 'Correção', tela: 'certa', qual: 'busto', tamanho: NO_SITE.busto, x: 1036, y: 650, lado: 1, cor: 'bio', etiqueta: [1084, 640], parado: true,
@@ -417,9 +417,9 @@ export function cenasDeEstudo(kit) {
     id: 'tamanhos',
     nome: 'Tamanhos',
     titulo: 'De que tamanho ele aparece',
-    oque: 'Ele é sempre menor que o título e que a arte da tela: é visita, não assunto. A cabeça é um quarto do bicho; por isso, onde o rosto precisa ser lido em pouco espaço, entra o busto e, menor ainda, só o olho. São três recortes do mesmo vídeo, sem desenho novo. A régua mostra o desenho de verdade em cada tamanho, na medida exata da sua tela.',
+    oque: 'Ele é sempre menor que a arte da tela (no máximo dois terços da altura dela) e nunca fica por cima do título: é visita, não assunto. A cabeça é um quarto do bicho; por isso, onde o rosto precisa ser lido em pouco espaço, entra o busto e, menor ainda, só o olho. São três recortes do mesmo vídeo, sem desenho novo. A régua mostra o desenho de verdade em cada tamanho, na medida exata da sua tela.',
     quando: 'Corpo inteiro em telas leves; busto no menu e ao lado de uma fala ou da correção; só o olho como sinal de presença.',
-    regra: 'Decisão do dono (25/12/2026): ele estava grande e ficou com cerca de 60% do tamanho que tinha. Cada lugar tem um tamanho só, igual em 1280 e em 1440 px. Corpo inteiro, pela largura do quadro: 190 px em tela leve (Início e capa da matéria), 160 px na entrada, 140 px ao lado da correção (cena 4), 130 px andando sobre os cartões (cena 3), 120 px dormindo no menu (cena 6) e de 110 a 130 px escondido (cena 7); o corpo que se vê ocupa 82% dessa largura e, na altura, 47% dela. Maior, só quando ele é a ilustração da tela: 250 px na página vazia e 340 px nas boas-vindas e no fim de bloco. Busto de 64 px no pé do menu e ao lado da correção: mostra o rosto do tamanho de um corpo de 187 px. No cabeçalho, só o olho, 24 px. Se ele for clicável, a área de clique tem pelo menos 44 por 44 px.',
+    regra: 'Decisão do dono (25/12/2026): ele estava grande e ficou com cerca de 60% do tamanho que tinha. Cada lugar tem um tamanho só, igual em 1280 e em 1440 px. Corpo inteiro, pela largura do quadro: 190 px em tela leve (Início e capa da matéria), 160 px na entrada, 140 px ao lado da correção (cena 4), 130 px andando sobre os cartões (cena 3), 120 px dormindo no menu (cena 6) e de 110 a 130 px escondido (cena 7); o corpo que se vê ocupa 82% dessa largura e, na altura, 47% dela (de 53 a 91 px: mais alto que uma linha de título, que tem de 44 a 54 px, e sempre mais baixo que a arte da tela). Maior, só quando ele é a ilustração da tela: 250 px na página vazia e 340 px nas boas-vindas e no fim de bloco. Busto de 64 px no pé do menu e ao lado da correção: mostra o rosto do tamanho de um corpo de 187 px. No cabeçalho, só o olho, 24 px. Se ele for clicável, a área de clique tem pelo menos 44 por 44 px.',
     aqui: 'Clique num tamanho da régua para vê-lo vivo embaixo. Os botões "No site" mostram cada enquadramento no lugar em que ele iria.',
     tela: null,
     async roda(c) {
@@ -490,13 +490,13 @@ export function cenasDeEstudo(kit) {
           el.append(novo('b', '', tamanho + ' px'), leitura(qual, tamanho));
         };
         texto('rotulo-palco', 64, 30, 'Corpo inteiro · no site, de 110 a 190 px; maior só quando ele é a ilustração da tela');
-        let x = 64;
+        let x = 56;
         const chao = 228;
         for (const s of REGUA) {
           const w = s / e, h = w * 632 / L_QUADRO;
           botao('corpo', s, x, chao - h * 0.9025);
           legenda(x, chao + 30, w, s, 'corpo');
-          x += w + 30;
+          x += w + 26;
         }
         texto('rotulo-palco', 64, 318, 'Busto, a cabeça numa janela · no site, 64 px');
         x = 64;
@@ -574,7 +574,7 @@ export function cenasDeEstudo(kit) {
     {
       id: 'temas', rotulo: 'Ícones de tema', tela: 'bio', materia: 'bio',
       base: { tamanho: NO_SITE.leve, ...NA_CAPA, lado: -1 },   // o mesmo lugar e tamanho das cenas 2 e 11: os pés dentro da faixa da capa
-      faixa: [630, 1100],                   // por onde ele anda sem cobrir o título nem a arte da capa
+      faixa: [630, 1085],                   // por onde ele anda sem cobrir o título nem a arte da capa
       recomendado: 1,                       // o tema que ele mostra por conta própria ao abrir a matéria (aqui, um exemplo)
       pontos: [
         ...TEMAS_DE_BIO.map((t, i) => ({ id: 'tema' + i, x: 278 + 210 * i, y: 316, w: 196, h: 210, rotulo: 'Tema ' + t.nome, nome: t.nome, alvo: [376 + 210 * i, 389], anel: 62, cor: t.cor, fala: falaDoTema(t), vaiAte: true })),
