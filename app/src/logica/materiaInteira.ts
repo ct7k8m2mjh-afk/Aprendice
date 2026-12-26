@@ -13,7 +13,7 @@
  */
 import type { MateriaId } from '../dados/tipos';
 import type { Capitulo, ProgressoGeral, TopicoGeral } from './revisaoGeral';
-import { estDaLicao, nrm, temTok, tokens, type ProgressoLivro } from './revisaoLivro';
+import { estDaLicao, nrm, pontuaTopico, temTok, tokens, type ProgressoLivro } from './revisaoLivro';
 
 /* ============================================================ áreas (dado de interface) */
 
@@ -210,7 +210,8 @@ export function linhaEstado(c: CasaMateria): string {
 
 /* ============================================================ busca */
 
-export interface AchadoTopicoMateria { casa: CasaMateria; top: TopicoCasa; termo: string | null; peso: number }
+/** `pag` = página dupla achada (0 = abre do começo) */
+export interface AchadoTopicoMateria { casa: CasaMateria; top: TopicoCasa; termo: string | null; peso: number; pag: number }
 /** `ativa` = a consulta tem letras bastantes para filtrar o tabuleiro (mesmo sem nenhum achado) */
 export interface BuscaMateria { q: string; ativa: boolean; casas: CasaMateria[]; topicos: AchadoTopicoMateria[]; conj: Set<number> }
 
@@ -219,7 +220,7 @@ export const BUSCA_MIN = 2;
 
 /**
  * Busca no tabuleiro: casas cujo nome tem todas as palavras e tópicos com todas as palavras no título ou nos termos de
- * busca do índice; sem acento e sem maiúscula, por palavra inteira ou começo de palavra ("seno" não acha "cosseno").
+ * busca do índice ou no título de uma página do tópico (que abre nela); sem acento e sem maiúscula, por palavra inteira ou começo de palavra ("seno" não acha "cosseno").
  * Os tópicos achados pelo título vêm antes dos achados por um termo de busca. `conj` = casas a manter acesas.
  */
 export function buscaMateria(mi: MateriaInteira, consulta: string): BuscaMateria {
@@ -228,24 +229,20 @@ export function buscaMateria(mi: MateriaInteira, consulta: string): BuscaMateria
   const toks = tokens(q);
   if (nrm(q).replace(/\s+/g, '').length < BUSCA_MIN || !toks.length) return out;
   out.ativa = true;
+  const pontos = new Map<string, number>();
   for (const c of mi.casas) {
     const nm = nrm(c.nome);
     if (toks.every((k) => temTok(nm, k))) { out.casas.push(c); out.conj.add(c.n); }
     for (const top of c.topicos) {
-      const tit = nrm(top.t.titulo), bs = top.t.busca.map(nrm);
-      let termo: string | null = null, ok = true, soTitulo = true;
-      for (const k of toks) {
-        if (temTok(tit, k)) continue;
-        const j = bs.findIndex((x) => temTok(x, k));
-        if (j < 0) { ok = false; break; }
-        soTitulo = false; if (termo === null) termo = top.t.busca[j];
-      }
-      if (!ok) continue;
-      out.topicos.push({ casa: c, top, termo, peso: soTitulo ? 0 : 1 });
+      const x = pontuaTopico(top.t, toks);
+      if (!x) continue;
+      out.topicos.push({ casa: c, top, termo: x.vias[0] ?? null, peso: x.soTitulo ? 0 : 1, pag: x.pag });
+      pontos.set(top.t.id, x.peso);
       out.conj.add(c.n);
     }
   }
-  out.topicos.sort((a, b) => a.peso - b.peso);
+  // pelo título vem antes; depois, quem combina melhor (a palavra inteira antes do começo de palavra)
+  out.topicos.sort((a, b) => a.peso - b.peso || pontos.get(b.top.t.id)! - pontos.get(a.top.t.id)!);
   return out;
 }
 

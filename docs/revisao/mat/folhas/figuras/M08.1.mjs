@@ -7,5 +7,5 @@ export const desenho = (H) => {
   return `<rect class="f-pj" style="fill:none" x="${x0.toFixed(1)}" y="${y1}" width="${b.toFixed(1)}" height="${y0 - y1}"/>`
     + area([[x0, y0], [x1, y0], [xp, y1]]) + reto(xp, y0, 0)
     + seg(x0, y0, xp, y1) + seg(xp, y1, x1, y0) + seg(xp, y0, xp, y1, 'f-sen') + seg(x0, y0, x1, y0, 'f-cos')
-    + texto(xp + 16, (y0 + y1) / 2 + 20, 'altura h', { c: 'm sen semh', a: 'start' }) + texto(320, y0 + 28, 'base b', { c: 'm cos' });
+    + texto(xp + 16, u < 38 ? y0 - 32 : (y0 + y1) / 2 + 20, 'altura h', { c: 'm sen semh', a: 'start' }) + texto(320, y0 + 28, 'base b', { c: 'm cos' });
 };

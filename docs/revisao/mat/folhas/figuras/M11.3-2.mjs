@@ -1,7 +1,7 @@
 /** O cone de raio 3, altura 4 e geratriz 5, e a lateral dele aberta: um setor de raio g e arco 2πr (mesma escala). */
 import { texto, area, seg, arco, areaLivre, reto } from './ferramentas.mjs';
 import { roda, EL } from './M11.1.mjs';
-export const desc = 'Cone com raio 3, altura 4 e geratriz 5, que formam um triângulo retângulo. Ao lado, a lateral aberta: um pedaço de círculo de raio g, com a borda de comprimento 2πr.';
+export const desc = 'Cone com raio 3, altura 4 e geratriz 5, que formam um triângulo retângulo. Ao lado, a lateral aberta: um pedaço de círculo de raio g, com a borda de comprimento 2πr e ângulo de 216 graus.';
 export const alturas = [300, 270, 240];
 export const desenho = (H) => {
   const s = H >= 300 ? 33 : H >= 270 ? 32 : 29, r = 3 * s, h = 4 * s, g = 5 * s, X = 46 + r;
@@ -14,6 +14,7 @@ export const desenho = (H) => {
   o += areaLivre(`M${C[0].toFixed(1)} ${C[1].toFixed(1)}L${A[0].toFixed(1)} ${A[1].toFixed(1)}A${g} ${g} 0 1 0 ${B[0].toFixed(1)} ${B[1].toFixed(1)}Z`, 'f-tri');
   o += arco(C[0], C[1], g, 162, 378, 'f-cos') + seg(C[0], C[1], ...A, 'f-sen') + seg(C[0], C[1], ...B, 'f-sen');
   o += texto((C[0] + A[0]) / 2 + 6, (C[1] + A[1]) / 2 + 26, 'g', { c: 'm sen semh', solto: true }) + texto((C[0] + B[0]) / 2 - 6, (C[1] + B[1]) / 2 + 26, 'g', { c: 'm sen semh', solto: true });
-  o += texto(C[0], C[1] + g * .5, 'lateral aberta', { c: 'p semh', solto: true }) + texto(C[0], C[1] + g - 14, 'borda 2πr', { c: 'm cos semh', solto: true });
+  o += arco(C[0], C[1], 26, 162, 378) + texto(C[0], C[1] + 48, '216°', { c: 'm p semh', solto: true });
+  o += texto(C[0], C[1] + g * .5 + 4, 'lateral aberta', { c: 'p semh', solto: true }) + texto(C[0], C[1] + g - 14, 'borda 2πr', { c: 'm cos semh', solto: true });
   return o;
 };

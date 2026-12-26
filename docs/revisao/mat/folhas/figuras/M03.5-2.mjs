@@ -5,7 +5,7 @@ export const desenho = (H) => {
   const h1 = H >= 330 ? 60 : H >= 300 ? 50 : 40, y1 = 25 + 30 * Math.floor((H - 95) / 30), topo = y1 - 3 * h1 - 14, w = 160;
   const copo = (x, h, cols, lins, v, c) => {
     let o = `<rect class="f-tri" x="${x}" y="${y1 - h}" width="${w}" height="${h}"/>` + seg(x, y1 - h, x + w, y1 - h, 'f-arco');
-    for (let i = 0; i < cols; i++) for (let j = 0; j < lins; j++) o += ponto(x + (i + .5) * w / cols, y1 - h + (j + .5) * h / lins, 'f-b2', 5.5);
+    for (let i = 0; i < cols; i++) for (let j = 0; j < lins; j++) o += ponto(cols > 5 ? x + 13 + i * (w - 26) / (cols - 1) : x + (i + .5) * w / cols, y1 - h + (j + .5) * h / lins, 'f-b2', 5.5);
     return o + caminho(`M${x} ${topo}V${y1}H${x + w}V${topo}`, 'f-c') + texto(x + w / 2, y1 + 28, v, { c: 'm p' }) + texto(x + w / 2, y1 + 58, c, { c: 'm cos' });
   };
   const xa = 90, xb = 390, m = 320;

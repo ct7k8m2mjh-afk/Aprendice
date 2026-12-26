@@ -17,6 +17,8 @@ export interface ImagemTopico {
   img?: string;
 }
 
+export interface PaginaBusca { t: string; b?: string[] }
+
 export interface TopicoGeral {
   id: string;
   capitulo: string;
@@ -26,6 +28,8 @@ export interface TopicoGeral {
   pontos: string[];
   pegadinha: string;
   imagem: ImagemTopico;
+  /** páginas duplas do tópico, em ordem: título (`t`) e termos de busca só daquela página (`b`); a busca acha a página e abre nela */
+  pags?: PaginaBusca[];
 }
 
 export interface RevisaoGeral { materia: MateriaId; topicos: TopicoGeral[] }
@@ -95,7 +99,7 @@ export function buscaTopicos(topicos: TopicoGeral[], consulta: string, nomeSub?:
   const out: (Achado & { k: number })[] = [];
   topicos.forEach((t, k) => {
     const tit = normaliza(t.titulo);
-    const termos = t.busca.map(normaliza);
+    const termos = [...t.busca, ...(t.pags || []).flatMap((p) => [p.t, ...(p.b || [])])].map(normaliza);
     const subs = t.subs.flatMap((s) => [normaliza(s), normaliza(nomeSub?.(s) || '')]);
     const tudo = [tit, ...termos, ...subs].join(' | ');
     if (!palavras.every((p) => tudo.includes(p))) return;

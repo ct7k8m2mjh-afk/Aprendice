@@ -25,7 +25,7 @@
    "porque": {
     "tit": "Por que multiplicar",
     "txt": [
-     "Cada uma das 3 camisas combina com 2 calças: são [n:3 · 2 = 6] pares. Cada par combina com 2 sapatos: [n:6 · 2 = 12]. Se o número de opções muda conforme a escolha anterior, separe em casos."
+     "Cada uma das 3 camisas combina com 2 calças: são [n:3 · 2 = 6] pares. Cada par combina com 2 sapatos: [n:6 · 2 = 12]."
     ]
    },
    "exemplo": {
@@ -45,7 +45,13 @@
      }
     ]
    },
-   "cuidado": "Só some casos que não acontecem juntos. O que entra nos dois seria contado duas vezes.",
+   "mais": [
+    {
+     "tit": "Levar ou não levar",
+     "txt": "Um carro tem 3 opcionais. Cada um é uma etapa, levar ou não: são [n:2 · 2 · 2 = 8] jeitos, contando o de não levar nenhum."
+    }
+   ],
+   "cuidado": "Só some casos que não acontecem juntos, para não contar duas vezes.",
    "fig": {
     "tipo": "svg",
     "desc": "Árvore de escolhas: 3 camisas, cada uma com 2 calças, cada calça com 2 sapatos. No fim há 12 pontas, ou seja, 12 jeitos de se vestir.",
@@ -68,7 +74,8 @@
   {
    "titulo": "Etapas com restrição",
    "ideia": [
-    "**Restrição** é uma condição que tira opções de uma etapa, como “o número não começa com 0”."
+    "**Restrição** é uma condição que tira opções de uma etapa, como “o número não começa com 0”.",
+    "Se o número de opções de uma etapa depende do que saiu em outra, separe em casos."
    ],
    "regra": {
     "txt": "Comece pela etapa com mais restrição."
@@ -120,6 +127,87 @@
      {
       "alt": 300,
       "svg": "<text class=\"f-t t-l\" x=\"320\" y=\"23\" text-anchor=\"middle\">Ímpar de 3 algarismos diferentes: quantas opções?</text><text class=\"f-t t-m\" x=\"124\" y=\"53\" text-anchor=\"middle\">centena</text><text class=\"f-t t-m\" x=\"320\" y=\"53\" text-anchor=\"middle\">dezena</text><text class=\"f-t t-m\" x=\"516\" y=\"53\" text-anchor=\"middle\">unidade</text><rect class=\"f-tri\" x=\"46\" y=\"85\" width=\"156\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:38px;fill:var(--tinta)\" x=\"124\" y=\"129\" text-anchor=\"middle\">8</text><rect class=\"f-tri\" x=\"242\" y=\"85\" width=\"156\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:38px;fill:var(--tinta)\" x=\"320\" y=\"129\" text-anchor=\"middle\">8</text><rect class=\"f-b1\" x=\"438\" y=\"85\" width=\"156\" height=\"60\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:38px;fill:var(--folha)\" x=\"516\" y=\"129\" text-anchor=\"middle\">5</text><text class=\"f-t t-m\" x=\"222\" y=\"123\" text-anchor=\"middle\">·</text><text class=\"f-t t-m\" x=\"418\" y=\"123\" text-anchor=\"middle\">·</text><text class=\"f-t t-m\" x=\"124\" y=\"173\" text-anchor=\"middle\">2.ª escolha</text><text class=\"f-t\" x=\"124\" y=\"203\" text-anchor=\"middle\">não pode ser 0 nem</text><text class=\"f-t\" x=\"124\" y=\"233\" text-anchor=\"middle\">repetir a unidade</text><text class=\"f-t t-m\" x=\"320\" y=\"173\" text-anchor=\"middle\">3.ª escolha</text><text class=\"f-t\" x=\"320\" y=\"203\" text-anchor=\"middle\">não repete</text><text class=\"f-t\" x=\"320\" y=\"233\" text-anchor=\"middle\">os outros dois</text><text class=\"f-t t-m t-p\" x=\"516\" y=\"173\" text-anchor=\"middle\">1.ª escolha</text><text class=\"f-t\" x=\"516\" y=\"203\" text-anchor=\"middle\">só pode ser</text><text class=\"f-t\" x=\"516\" y=\"233\" text-anchor=\"middle\">1, 3, 5, 7 ou 9</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"263\" text-anchor=\"middle\">8 · 8 · 5 = 320 números</text>"
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Contar algarismos e intervalos",
+   "ideia": [
+    "Para contar números seguidos, como páginas e dias, faça uma conta em vez de escrever todos.",
+    "**Intervalo** é o que separa um número (ou evento) do próximo."
+   ],
+   "regra": {
+    "tabela": {
+     "txt": true,
+     "lin": [
+      [
+       "Números do primeiro ao último",
+       "último − primeiro + 1"
+      ],
+      [
+       "Intervalos entre n eventos",
+       "n − 1"
+      ],
+      [
+       "Vezes em que um algarismo aparece",
+       "conte por posição e some"
+      ]
+     ]
+    },
+    "nota": "O + 1 conta o primeiro. Posições: unidades, dezenas e centenas."
+   },
+   "exemplo": {
+    "p": "Quantas vezes o algarismo 3 aparece de 1 a 350?",
+    "passos": [
+     {
+      "faz": "Unidades: 3, 13, 23, …, 343.\nSão 34 intervalos de 10.",
+      "conta": "$\\frac{343 − 3}{10}$ + 1 = 34 + 1 = 35"
+     },
+     {
+      "faz": "Dezenas: 30 a 39, 130 a 139, 230 a 239 e 330 a 339.",
+      "conta": "4 · 10 = 40"
+     },
+     {
+      "faz": "Centenas: de 300 a 350.",
+      "conta": "350 − 300 + 1 = 51"
+     },
+     {
+      "faz": "Some. O 33 entra duas vezes: tem dois algarismos 3.",
+      "conta": "35 + 40 + 51 = [r:126 vezes]"
+     }
+    ]
+   },
+   "mais": [
+    {
+     "tit": "Algarismos para numerar 120 páginas",
+     "txt": "São 9 números de 1 algarismo [n:(1 a 9)], 90 de 2 [n:(10 a 99)] e 21 de 3 [n:(100 a 120)]: [n:9 · 1 + 90 · 2 + 21 · 3 = 252]."
+    },
+    {
+     "tit": "5 jogos, um a cada 3 dias",
+     "txt": "São 4 intervalos de 3 dias: do dia 1 ao dia [n:1 + 4 · 3 = 13]."
+    }
+   ],
+   "cuidado": "Com 2 dias de descanso entre os jogos, há um jogo a cada 3 dias.",
+   "fig": {
+    "tipo": "svg",
+    "desc": "Os números de 3 a 9 em fila, com um arco entre cada um e o próximo. São 6 arcos, os intervalos, e 7 números, porque o 3, o primeiro, também conta.",
+    "svgs": [
+     {
+      "alt": 300,
+      "svg": "<text class=\"f-t t-m t-cos\" x=\"320\" y=\"23\" text-anchor=\"middle\">9 − 3 = 6 intervalos</text><path class=\"f-cos\" d=\"M74.9 145C86.9 83.7 134.6 83.7 146.6 145\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"110.7\" y=\"91\" text-anchor=\"middle\">1</text><path class=\"f-cos\" d=\"M158.6 145C170.6 83.7 218.3 83.7 230.3 145\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"194.4\" y=\"91\" text-anchor=\"middle\">2</text><path class=\"f-cos\" d=\"M242.3 145C254.3 83.7 302.0 83.7 314.0 145\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"278.1\" y=\"91\" text-anchor=\"middle\">3</text><path class=\"f-cos\" d=\"M326.0 145C338.0 83.7 385.7 83.7 397.7 145\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"361.8\" y=\"91\" text-anchor=\"middle\">4</text><path class=\"f-cos\" d=\"M409.7 145C421.7 83.7 469.4 83.7 481.4 145\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"445.5\" y=\"91\" text-anchor=\"middle\">5</text><path class=\"f-cos\" d=\"M493.4 145C505.4 83.7 553.1 83.7 565.1 145\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"529.2\" y=\"91\" text-anchor=\"middle\">6</text><circle class=\"f-b1\" cx=\"68.9\" cy=\"175\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"68.9\" y=\"183\" text-anchor=\"middle\">3</text><circle class=\"f-tri\" cx=\"152.6\" cy=\"175\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"152.6\" y=\"183\" text-anchor=\"middle\">4</text><circle class=\"f-tri\" cx=\"236.3\" cy=\"175\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"236.3\" y=\"183\" text-anchor=\"middle\">5</text><circle class=\"f-tri\" cx=\"320\" cy=\"175\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"320.0\" y=\"183\" text-anchor=\"middle\">6</text><circle class=\"f-tri\" cx=\"403.7\" cy=\"175\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"403.7\" y=\"183\" text-anchor=\"middle\">7</text><circle class=\"f-tri\" cx=\"487.4\" cy=\"175\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"487.4\" y=\"183\" text-anchor=\"middle\">8</text><circle class=\"f-tri\" cx=\"571.1\" cy=\"175\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"571.1\" y=\"183\" text-anchor=\"middle\">9</text><text class=\"f-t t-p\" x=\"43.9\" y=\"233\" text-anchor=\"start\">O 3 também conta: + 1</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"293\" text-anchor=\"middle\">9 − 3 + 1 = 7 números</text>"
+     },
+     {
+      "alt": 270,
+      "svg": "<text class=\"f-t t-m t-cos\" x=\"320\" y=\"23\" text-anchor=\"middle\">9 − 3 = 6 intervalos</text><path class=\"f-cos\" d=\"M74.9 115C86.9 61.7 134.6 61.7 146.6 115\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"110.7\" y=\"67\" text-anchor=\"middle\">1</text><path class=\"f-cos\" d=\"M158.6 115C170.6 61.7 218.3 61.7 230.3 115\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"194.4\" y=\"67\" text-anchor=\"middle\">2</text><path class=\"f-cos\" d=\"M242.3 115C254.3 61.7 302.0 61.7 314.0 115\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"278.1\" y=\"67\" text-anchor=\"middle\">3</text><path class=\"f-cos\" d=\"M326.0 115C338.0 61.7 385.7 61.7 397.7 115\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"361.8\" y=\"67\" text-anchor=\"middle\">4</text><path class=\"f-cos\" d=\"M409.7 115C421.7 61.7 469.4 61.7 481.4 115\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"445.5\" y=\"67\" text-anchor=\"middle\">5</text><path class=\"f-cos\" d=\"M493.4 115C505.4 61.7 553.1 61.7 565.1 115\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"529.2\" y=\"67\" text-anchor=\"middle\">6</text><circle class=\"f-b1\" cx=\"68.9\" cy=\"145\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"68.9\" y=\"153\" text-anchor=\"middle\">3</text><circle class=\"f-tri\" cx=\"152.6\" cy=\"145\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"152.6\" y=\"153\" text-anchor=\"middle\">4</text><circle class=\"f-tri\" cx=\"236.3\" cy=\"145\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"236.3\" y=\"153\" text-anchor=\"middle\">5</text><circle class=\"f-tri\" cx=\"320\" cy=\"145\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"320.0\" y=\"153\" text-anchor=\"middle\">6</text><circle class=\"f-tri\" cx=\"403.7\" cy=\"145\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"403.7\" y=\"153\" text-anchor=\"middle\">7</text><circle class=\"f-tri\" cx=\"487.4\" cy=\"145\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"487.4\" y=\"153\" text-anchor=\"middle\">8</text><circle class=\"f-tri\" cx=\"571.1\" cy=\"145\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"571.1\" y=\"153\" text-anchor=\"middle\">9</text><text class=\"f-t t-p\" x=\"43.9\" y=\"203\" text-anchor=\"start\">O 3 também conta: + 1</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"263\" text-anchor=\"middle\">9 − 3 + 1 = 7 números</text>"
+     },
+     {
+      "alt": 240,
+      "svg": "<text class=\"f-t t-m t-cos\" x=\"320\" y=\"23\" text-anchor=\"middle\">9 − 3 = 6 intervalos</text><path class=\"f-cos\" d=\"M74.9 100C86.9 54.7 134.6 54.7 146.6 100\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"110.7\" y=\"58\" text-anchor=\"middle\">1</text><path class=\"f-cos\" d=\"M158.6 100C170.6 54.7 218.3 54.7 230.3 100\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"194.4\" y=\"58\" text-anchor=\"middle\">2</text><path class=\"f-cos\" d=\"M242.3 100C254.3 54.7 302.0 54.7 314.0 100\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"278.1\" y=\"58\" text-anchor=\"middle\">3</text><path class=\"f-cos\" d=\"M326.0 100C338.0 54.7 385.7 54.7 397.7 100\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"361.8\" y=\"58\" text-anchor=\"middle\">4</text><path class=\"f-cos\" d=\"M409.7 100C421.7 54.7 469.4 54.7 481.4 100\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"445.5\" y=\"58\" text-anchor=\"middle\">5</text><path class=\"f-cos\" d=\"M493.4 100C505.4 54.7 553.1 54.7 565.1 100\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"529.2\" y=\"58\" text-anchor=\"middle\">6</text><circle class=\"f-b1\" cx=\"68.9\" cy=\"130\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"68.9\" y=\"138\" text-anchor=\"middle\">3</text><circle class=\"f-tri\" cx=\"152.6\" cy=\"130\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"152.6\" y=\"138\" text-anchor=\"middle\">4</text><circle class=\"f-tri\" cx=\"236.3\" cy=\"130\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"236.3\" y=\"138\" text-anchor=\"middle\">5</text><circle class=\"f-tri\" cx=\"320\" cy=\"130\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"320.0\" y=\"138\" text-anchor=\"middle\">6</text><circle class=\"f-tri\" cx=\"403.7\" cy=\"130\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"403.7\" y=\"138\" text-anchor=\"middle\">7</text><circle class=\"f-tri\" cx=\"487.4\" cy=\"130\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"487.4\" y=\"138\" text-anchor=\"middle\">8</text><circle class=\"f-tri\" cx=\"571.1\" cy=\"130\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"571.1\" y=\"138\" text-anchor=\"middle\">9</text><text class=\"f-t t-p\" x=\"43.9\" y=\"203\" text-anchor=\"start\">O 3 também conta: + 1</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"233\" text-anchor=\"middle\">9 − 3 + 1 = 7 números</text>"
+     },
+     {
+      "alt": 210,
+      "svg": "<text class=\"f-t t-m t-cos\" x=\"320\" y=\"23\" text-anchor=\"middle\">9 − 3 = 6 intervalos</text><path class=\"f-cos\" d=\"M74.9 85C86.9 47.7 134.6 47.7 146.6 85\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"110.7\" y=\"49\" text-anchor=\"middle\">1</text><path class=\"f-cos\" d=\"M158.6 85C170.6 47.7 218.3 47.7 230.3 85\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"194.4\" y=\"49\" text-anchor=\"middle\">2</text><path class=\"f-cos\" d=\"M242.3 85C254.3 47.7 302.0 47.7 314.0 85\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"278.1\" y=\"49\" text-anchor=\"middle\">3</text><path class=\"f-cos\" d=\"M326.0 85C338.0 47.7 385.7 47.7 397.7 85\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"361.8\" y=\"49\" text-anchor=\"middle\">4</text><path class=\"f-cos\" d=\"M409.7 85C421.7 47.7 469.4 47.7 481.4 85\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"445.5\" y=\"49\" text-anchor=\"middle\">5</text><path class=\"f-cos\" d=\"M493.4 85C505.4 47.7 553.1 47.7 565.1 85\" style=\"fill:none;stroke-width:3\"/><text class=\"f-t t-cos\" x=\"529.2\" y=\"49\" text-anchor=\"middle\">6</text><circle class=\"f-b1\" cx=\"68.9\" cy=\"115\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--folha)\" x=\"68.9\" y=\"123\" text-anchor=\"middle\">3</text><circle class=\"f-tri\" cx=\"152.6\" cy=\"115\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"152.6\" y=\"123\" text-anchor=\"middle\">4</text><circle class=\"f-tri\" cx=\"236.3\" cy=\"115\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"236.3\" y=\"123\" text-anchor=\"middle\">5</text><circle class=\"f-tri\" cx=\"320\" cy=\"115\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"320.0\" y=\"123\" text-anchor=\"middle\">6</text><circle class=\"f-tri\" cx=\"403.7\" cy=\"115\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"403.7\" y=\"123\" text-anchor=\"middle\">7</text><circle class=\"f-tri\" cx=\"487.4\" cy=\"115\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"487.4\" y=\"123\" text-anchor=\"middle\">8</text><circle class=\"f-tri\" cx=\"571.1\" cy=\"115\" r=\"25\"/><text class=\"f-t t-m t-semh\" style=\"fill:var(--tinta)\" x=\"571.1\" y=\"123\" text-anchor=\"middle\">9</text><text class=\"f-t t-p\" x=\"43.9\" y=\"173\" text-anchor=\"start\">O 3 também conta: + 1</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"203\" text-anchor=\"middle\">9 − 3 + 1 = 7 números</text>"
      }
     ]
    }

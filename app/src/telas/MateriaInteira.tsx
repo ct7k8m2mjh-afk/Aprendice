@@ -6,7 +6,7 @@ import type { MateriaId } from '../dados/tipos';
 import { useMateriaEstado } from '../estado/loja';
 import { agrupaPorCapitulo } from '../logica/revisaoGeral';
 import { agrupaEmAreas, areasDe, buscaMateria, montaMateria, topicoParaContinuar, type CasaMateria } from '../logica/materiaInteira';
-import { realca, rotaLivro, rotaSumario, tokens } from '../logica/revisaoLivro';
+import { paradaDaPagina, realca, rotaLivro, rotaSumario, tokens } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
 import { Carregando, useTitulo } from '../ui/comum';
 import { IcoSep, SetaE, useCobreCasca } from '../ui/revisao-livro/comum';
@@ -51,6 +51,7 @@ export function MateriaInteiraTela() {
 
   const [focoN, setFocoN] = useState<number | null>(null);
   const [achado, setAchado] = useState<string | null>(null);
+  const [achadoPag, setAchadoPag] = useState(0); // a página do tópico achado que trata do que foi buscado
   const [troca, setTroca] = useState(0);
   const [q, setQ] = useState('');
   const [resAberto, setResAberto] = useState(false);
@@ -62,17 +63,17 @@ export function MateriaInteiraTela() {
   const r = useMemo(() => (mi ? buscaMateria(mi, q) : null), [mi, q]);
   const toks = useMemo(() => tokens(q.trim()), [q]);
   const filtro = r && r.ativa ? r.conj : null;
-  const itens = r ? [...r.casas.slice(0, 4).map((c) => ({ c, top: null as string | null })), ...r.topicos.slice(0, 6).map((x) => ({ c: x.casa, top: x.top.t.id }))] : [];
+  const itens = r ? [...r.casas.slice(0, 4).map((c) => ({ c, top: null as string | null, pag: 0 })), ...r.topicos.slice(0, 6).map((x) => ({ c: x.casa, top: x.top.t.id, pag: x.pag }))] : [];
   const mostraRes = resAberto && !!filtro;
 
   const pronto = !!info && !!mi;
   useCobreCasca(pronto);
 
-  const foca = (c: CasaMateria, top: string | null = null) => { setFocoN(c.n); setAchado(top); setTroca((t) => t + 1); };
+  const foca = (c: CasaMateria, top: string | null = null, pag = 0) => { setFocoN(c.n); setAchado(top); setAchadoPag(pag); setTroca((t) => t + 1); };
   const fecha = () => { setResAberto(false); setSel(-1); };
   const escolhe = (i: number) => {
     const it = itens[i]; if (!it) return;
-    fecha(); setQ(''); focaDepois.current = { n: it.c.n, top: it.top }; foca(it.c, it.top);
+    fecha(); setQ(''); focaDepois.current = { n: it.c.n, top: it.top }; foca(it.c, it.top, it.pag);
   };
   // a carta é remontada a cada troca: o foco só pode ir para ela depois de desenhada
   useEffect(() => {
@@ -163,7 +164,7 @@ export function MateriaInteiraTela() {
       {/* div, não <main>: a tela já fica dentro do <main id="principal"> da casca (uma região principal só para o leitor de tela) */}
       <div id="lv-conteudo" className="lv-main" tabIndex={-1} ref={mainRef}>
         <Tabuleiro mi={mi} nomeMateria={info.nome} foco={foco} achado={achado} troca={troca} filtro={filtro} comecou={temUlt || mi.total.feitos > 0}
-          rotaTopico={(id) => rotaLivro(m, id)} rotaContinuar={cont ? rotaLivro(m, cont.id) : rotaSumario(m)} onFoca={foca} />
+          rotaTopico={(id) => rotaLivro(m, id, id === achado ? paradaDaPagina(achadoPag) : {})} rotaContinuar={cont ? rotaLivro(m, cont.id) : rotaSumario(m)} onFoca={foca} />
       </div>
     </div>
   );

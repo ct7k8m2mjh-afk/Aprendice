@@ -84,7 +84,7 @@ export const desenho = (H) => {
   o += area([[x0, ya], [x3, ya], [x3, yc], [x0, yc]], 'f-tri') + area([[x1, ya], [x2, ya], [x1, ya - 3 * u]], 'f-tc') + area([[x1, yc], [x2, yc], [x1, yc + 3 * u]], 'f-tc');
   o += lin([[x0, ya], [x3, ya], [x3, yc], [x0, yc]], 'f-r', true) + seg(x1, ya, x1, yc) + seg(x2, ya, x2, yc) + lin([[x1, ya], [x1, ya - 3 * u], [x2, ya]]) + lin([[x1, yc], [x1, yc + 3 * u], [x2, yc]]);
   const T = (x, y, q, c) => texto(x, y, q, { c });
-  o += T(x0 + 30, yc - 2, '3', 'semh') + T(x1 + 40, yc - 2, '4', 'semh') + T(x2 + 50, yc - 2, '5', 'semh') + T(x0 + 30, ya + 58, 'lado', 'p semh') + T(x1 + 40, ya + 58, 'lado', 'p semh') + T(x2 + 50, ya + 58, 'lado', 'p semh') + T(x3 + 14, ya + 58, '6', '');
+  o += [[x0 + 30, '3'], [x1 + 40, '4'], [x2 + 50, '5']].map(([x, q]) => texto(x, yc - 9, q, { c: 'semh', solto: true })).join('') + T(x0 + 30, ya + 58, 'lado', 'p semh') + T(x1 + 40, ya + 58, 'lado', 'p semh') + T(x2 + 50, ya + 58, 'lado', 'p semh') + T(x3 + 14, ya + 58, '6', '');
   o += texto(x1 + 62, ya - 32, 'base', { c: 'm cos', a: 'start' }) + texto(x1 + 62, yc + 58, 'base', { c: 'm cos', a: 'start' });
   return o;
 };

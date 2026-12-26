@@ -13,6 +13,8 @@ O dono recusou as versões anteriores porque estavam **confusas**: "ESTUDE COMO 
 
 O `<ID>` é o do tópico em `docs/revisao/mat/geral.json` e **não muda**: é a chave do progresso do aluno (princípio 7).
 
+**Para a busca achar a página:** o título de cada página já é achado e abre nela. Palavra que o aluno procuraria e não está no título vai no `geral.json`, no tópico: em `busca` (o tópico inteiro) ou em `busca_paginas` (só uma página: `{ "3": ["custo e receita"] }`). Ao criar uma página nova, acrescente os termos dela.
+
 ## A página dupla: `{ "id": "M01.1", "folhas": [ FOLHA, … ] }`
 À esquerda o aluno **entende**; à direita ele **usa**.
 

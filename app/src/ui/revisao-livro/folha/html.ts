@@ -45,8 +45,11 @@ export interface OpHtml {
 }
 interface Pos { p: number; o: OpHtml }
 
+/** o traço em cima do algarismo que se repete na dízima: a letra da página não tem lugar para o sinal combinado, que saía de lado */
+const TRACO = /(\d)\u0305/g;
+const comTraco = (h: string) => h.replace(TRACO, '<span class="fo-ov">$1</span>');
 function letras(v: string, d: Pos): string {
-  if (!d.o.mao) return esc(v);
+  if (!d.o.mao) return comTraco(esc(v));
   let out = '';
   for (const ch of v) {
     const g = GL[ch], h = !g ? GLIFOS_MAO[ch] : undefined;
@@ -54,7 +57,7 @@ function letras(v: string, d: Pos): string {
     else if (h) out += `<svg class="mao-g" viewBox="0 0 ${h.w} 100" aria-hidden="true" style="width:${h.w / 100}em"><path d="${h.d}"/></svg><span class="sr">${ch}</span>`;
     else out += esc(ch);
   }
-  return out;
+  return comTraco(out);
 }
 function pedaco(v: string, d: Pos): string {
   const poe = (x: string) => (d.o.toks?.length && !d.o.mao ? realca(x, d.o.toks).map((r) => (r.marca ? `<mark>${esc(r.t)}</mark>` : letras(r.t, d))).join('') : letras(x, d));

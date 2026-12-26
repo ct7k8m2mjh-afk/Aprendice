@@ -5,7 +5,7 @@
    "titulo": "Proposições e negação",
    "ideia": [
     "**Proposição** é uma frase que só pode ser verdadeira ou falsa: “5 é par” é falsa.",
-    "A **negação** diz o contrário exato: se uma é verdadeira, a outra é falsa."
+    "A **negação** diz exatamente o contrário: se uma é verdadeira, a outra é falsa."
    ],
    "regra": {
     "tabela": {
@@ -50,8 +50,12 @@
       "conta": "não estuda\nou não dorme bem"
      },
      {
-      "faz": "Junte.",
-      "conta": "[r:Algum aluno não estuda]\n[r:ou não dorme bem.]"
+      "faz": "Junte. O começo da negação:",
+      "conta": "[r:Algum aluno não estuda]"
+     },
+     {
+      "faz": "E o fim dela, com “ou”:",
+      "conta": "[r:ou não dorme bem.]"
      }
     ]
    },
@@ -129,11 +133,16 @@
     }
    },
    "tabela": {
-    "tit": "Trocar a ordem de “se P, então Q”",
+    "tit": "Frases parecidas com “se P, então Q”",
     "lin": [
      [
       "Contrapositiva",
       "se não Q, então não P",
+      "diz o mesmo"
+     ],
+     [
+      "Só quando",
+      "P só quando Q",
       "diz o mesmo"
      ],
      [
@@ -191,6 +200,70 @@
      {
       "alt": 210,
       "svg": "<ellipse class=\"f-c\" cx=\"220\" cy=\"105\" rx=\"172\" ry=\"91\"/><ellipse class=\"f-tri\" cx=\"168\" cy=\"123.2\" rx=\"88\" ry=\"45.5\"/><ellipse class=\"f-c\" cx=\"168\" cy=\"123.2\" rx=\"88\" ry=\"45.5\"/><text class=\"f-t t-m t-semh\" x=\"226\" y=\"52.2\" text-anchor=\"middle\">Q: brasileiros</text><text class=\"f-t t-m t-semh t-sen\" x=\"168\" y=\"107.7\" text-anchor=\"middle\">P: paulistas</text><circle class=\"f-P\" cx=\"172\" cy=\"138.7\" r=\"7\"/><text class=\"f-t t-semh t-sen\" x=\"185\" y=\"144.7\" text-anchor=\"start\">Ana</text><circle style=\"fill:var(--lv-cos)\" class=\"f-P\" cx=\"318\" cy=\"121.4\" r=\"7\"/><text class=\"f-t t-semh t-cos\" x=\"331\" y=\"127.4\" text-anchor=\"start\">Rui</text><circle class=\"f-A\" cx=\"374\" cy=\"186.9\" r=\"7\"/><text class=\"f-t t-semh\" x=\"387\" y=\"192.9\" text-anchor=\"start\">Eva</text><text class=\"f-t t-semh t-sen\" x=\"418\" y=\"29\" text-anchor=\"start\">Ana está em P:</text><text class=\"f-t t-semh t-sen\" x=\"418\" y=\"52\" text-anchor=\"start\">está em Q também.</text><text class=\"f-t t-semh t-cos\" x=\"418\" y=\"91\" text-anchor=\"start\">Rui está em Q,</text><text class=\"f-t t-semh t-cos\" x=\"418\" y=\"114\" text-anchor=\"start\">mas não em P.</text><text class=\"f-t t-semh\" x=\"418\" y=\"153\" text-anchor=\"start\">Eva está fora de Q:</text><text class=\"f-t t-semh\" x=\"418\" y=\"176\" text-anchor=\"start\">também fora de P.</text>"
+     }
+    ]
+   }
+  },
+  {
+   "titulo": "Descobrir pelas pistas",
+   "ideia": [
+    "Muitas questões dão pistas e pedem a ordem das pessoas ou o lugar de cada uma.",
+    "Desenhe os lugares e comece pela pista que deixa menos opções."
+   ],
+   "regra": {
+    "txt": "Teste cada caso e risque o que quebra uma pista."
+   },
+   "exemplo": {
+    "p": "Ana, Bia, Caio e Davi estão em fila, com Bia 2 lugares depois de Ana. Caio não está na ponta, e Davi não é o 1.º. Qual é a ordem?",
+    "passos": [
+     {
+      "faz": "Bia 2 lugares depois de Ana: só há 2 casos.",
+      "conta": "caso 1: A ? B ?\ncaso 2: ? A ? B"
+     },
+     {
+      "faz": "No caso 2, o 1.º lugar teria de ser de Caio ou de Davi.",
+      "conta": "não serve: risque"
+     },
+     {
+      "faz": "No caso 1, Caio não está na ponta: é o 2.º.",
+      "conta": "A C B ?"
+     },
+     {
+      "faz": "Sobra o 4.º lugar para Davi.",
+      "conta": "[r:Ana, Caio, Bia, Davi]"
+     }
+    ]
+   },
+   "mais": [
+    {
+     "tit": "Direita e esquerda no mapa",
+     "txt": "Vale o lado de quem anda. Indo para o norte, a direita é o leste; indo para o sul, a direita é o oeste."
+    }
+   ],
+   "cuidado": "“Necessariamente” quer dizer em todos os casos que obedecem às pistas, e não em um só.",
+   "fig": {
+    "tipo": "svg",
+    "desc": "Quatro lugares em fila, com Bia dois lugares depois de Ana. Caso 1: Ana, Caio, Bia e Davi; serve. Caso 2: Ana no segundo lugar e Bia no quarto; o primeiro lugar não pode ser nem de Caio nem de Davi, e o caso não serve.",
+    "svgs": [
+     {
+      "alt": 360,
+      "svg": "<text class=\"f-t t-l\" x=\"100\" y=\"74\" text-anchor=\"middle\">1.º</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"50\" y=\"85\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"100\" y=\"119\" text-anchor=\"middle\">Ana</text><text class=\"f-t t-l\" x=\"210\" y=\"74\" text-anchor=\"middle\">2.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"160\" y=\"85\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-semh\" x=\"210\" y=\"119\" text-anchor=\"middle\">Caio</text><text class=\"f-t t-l\" x=\"320\" y=\"74\" text-anchor=\"middle\">3.º</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"270\" y=\"85\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"320\" y=\"119\" text-anchor=\"middle\">Bia</text><text class=\"f-t t-l\" x=\"430\" y=\"74\" text-anchor=\"middle\">4.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"380\" y=\"85\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-semh\" x=\"430\" y=\"119\" text-anchor=\"middle\">Davi</text><text class=\"f-t t-m t-p\" x=\"504\" y=\"107\" text-anchor=\"start\">caso 1</text><text class=\"f-t t-p\" x=\"504\" y=\"131\" text-anchor=\"start\">serve</text><text class=\"f-t t-p\" x=\"50\" y=\"165\" text-anchor=\"start\">Caio não está na ponta, e Davi não é o 1.º</text><text class=\"f-t t-l\" x=\"100\" y=\"239\" text-anchor=\"middle\">1.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"50\" y=\"250\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-cos t-semh\" x=\"100\" y=\"284\" text-anchor=\"middle\">?</text><text class=\"f-t t-l\" x=\"210\" y=\"239\" text-anchor=\"middle\">2.º</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"160\" y=\"250\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"210\" y=\"284\" text-anchor=\"middle\">Ana</text><text class=\"f-t t-l\" x=\"320\" y=\"239\" text-anchor=\"middle\">3.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"270\" y=\"250\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-l\" x=\"430\" y=\"239\" text-anchor=\"middle\">4.º</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"380\" y=\"250\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"430\" y=\"284\" text-anchor=\"middle\">Bia</text><text class=\"f-t t-m t-cos\" x=\"504\" y=\"272\" text-anchor=\"start\">caso 2</text><text class=\"f-t t-cos\" x=\"504\" y=\"296\" text-anchor=\"start\">não serve</text><text class=\"f-t t-cos\" x=\"50\" y=\"330\" text-anchor=\"start\">o 1.º lugar não pode ser de Caio nem de Davi</text>"
+     },
+     {
+      "alt": 330,
+      "svg": "<text class=\"f-t t-l\" x=\"100\" y=\"74\" text-anchor=\"middle\">1.º</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"50\" y=\"85\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"100\" y=\"119\" text-anchor=\"middle\">Ana</text><text class=\"f-t t-l\" x=\"210\" y=\"74\" text-anchor=\"middle\">2.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"160\" y=\"85\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-semh\" x=\"210\" y=\"119\" text-anchor=\"middle\">Caio</text><text class=\"f-t t-l\" x=\"320\" y=\"74\" text-anchor=\"middle\">3.º</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"270\" y=\"85\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"320\" y=\"119\" text-anchor=\"middle\">Bia</text><text class=\"f-t t-l\" x=\"430\" y=\"74\" text-anchor=\"middle\">4.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"380\" y=\"85\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-semh\" x=\"430\" y=\"119\" text-anchor=\"middle\">Davi</text><text class=\"f-t t-m t-p\" x=\"504\" y=\"107\" text-anchor=\"start\">caso 1</text><text class=\"f-t t-p\" x=\"504\" y=\"131\" text-anchor=\"start\">serve</text><text class=\"f-t t-p\" x=\"50\" y=\"165\" text-anchor=\"start\">Caio não está na ponta, e Davi não é o 1.º</text><text class=\"f-t t-l\" x=\"100\" y=\"224\" text-anchor=\"middle\">1.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"50\" y=\"235\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-cos t-semh\" x=\"100\" y=\"269\" text-anchor=\"middle\">?</text><text class=\"f-t t-l\" x=\"210\" y=\"224\" text-anchor=\"middle\">2.º</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"160\" y=\"235\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"210\" y=\"269\" text-anchor=\"middle\">Ana</text><text class=\"f-t t-l\" x=\"320\" y=\"224\" text-anchor=\"middle\">3.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"270\" y=\"235\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-l\" x=\"430\" y=\"224\" text-anchor=\"middle\">4.º</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"380\" y=\"235\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"430\" y=\"269\" text-anchor=\"middle\">Bia</text><text class=\"f-t t-m t-cos\" x=\"504\" y=\"257\" text-anchor=\"start\">caso 2</text><text class=\"f-t t-cos\" x=\"504\" y=\"281\" text-anchor=\"start\">não serve</text><text class=\"f-t t-cos\" x=\"50\" y=\"315\" text-anchor=\"start\">o 1.º lugar não pode ser de Caio nem de Davi</text>"
+     },
+     {
+      "alt": 300,
+      "svg": "<text class=\"f-t t-l\" x=\"100\" y=\"44\" text-anchor=\"middle\">1.º</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"50\" y=\"55\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"100\" y=\"89\" text-anchor=\"middle\">Ana</text><text class=\"f-t t-l\" x=\"210\" y=\"44\" text-anchor=\"middle\">2.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"160\" y=\"55\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-semh\" x=\"210\" y=\"89\" text-anchor=\"middle\">Caio</text><text class=\"f-t t-l\" x=\"320\" y=\"44\" text-anchor=\"middle\">3.º</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"270\" y=\"55\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"320\" y=\"89\" text-anchor=\"middle\">Bia</text><text class=\"f-t t-l\" x=\"430\" y=\"44\" text-anchor=\"middle\">4.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"380\" y=\"55\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-semh\" x=\"430\" y=\"89\" text-anchor=\"middle\">Davi</text><text class=\"f-t t-m t-p\" x=\"504\" y=\"77\" text-anchor=\"start\">caso 1</text><text class=\"f-t t-p\" x=\"504\" y=\"101\" text-anchor=\"start\">serve</text><text class=\"f-t t-p\" x=\"50\" y=\"135\" text-anchor=\"start\">Caio não está na ponta, e Davi não é o 1.º</text><text class=\"f-t t-l\" x=\"100\" y=\"188\" text-anchor=\"middle\">1.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"50\" y=\"199\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-cos t-semh\" x=\"100\" y=\"233\" text-anchor=\"middle\">?</text><text class=\"f-t t-l\" x=\"210\" y=\"188\" text-anchor=\"middle\">2.º</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"160\" y=\"199\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"210\" y=\"233\" text-anchor=\"middle\">Ana</text><text class=\"f-t t-l\" x=\"320\" y=\"188\" text-anchor=\"middle\">3.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"270\" y=\"199\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-l\" x=\"430\" y=\"188\" text-anchor=\"middle\">4.º</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"380\" y=\"199\" width=\"100\" height=\"54\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"430\" y=\"233\" text-anchor=\"middle\">Bia</text><text class=\"f-t t-m t-cos\" x=\"504\" y=\"221\" text-anchor=\"start\">caso 2</text><text class=\"f-t t-cos\" x=\"504\" y=\"245\" text-anchor=\"start\">não serve</text><text class=\"f-t t-cos\" x=\"50\" y=\"279\" text-anchor=\"start\">o 1.º lugar não pode ser de Caio nem de Davi</text>"
+     },
+     {
+      "alt": 270,
+      "svg": "<text class=\"f-t t-l\" x=\"100\" y=\"44\" text-anchor=\"middle\">1.º</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"50\" y=\"55\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"100\" y=\"84\" text-anchor=\"middle\">Ana</text><text class=\"f-t t-l\" x=\"210\" y=\"44\" text-anchor=\"middle\">2.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"160\" y=\"55\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-semh\" x=\"210\" y=\"84\" text-anchor=\"middle\">Caio</text><text class=\"f-t t-l\" x=\"320\" y=\"44\" text-anchor=\"middle\">3.º</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"270\" y=\"55\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"320\" y=\"84\" text-anchor=\"middle\">Bia</text><text class=\"f-t t-l\" x=\"430\" y=\"44\" text-anchor=\"middle\">4.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"380\" y=\"55\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-semh\" x=\"430\" y=\"84\" text-anchor=\"middle\">Davi</text><text class=\"f-t t-m t-p\" x=\"504\" y=\"72\" text-anchor=\"start\">caso 1</text><text class=\"f-t t-p\" x=\"504\" y=\"96\" text-anchor=\"start\">serve</text><text class=\"f-t t-p\" x=\"50\" y=\"125\" text-anchor=\"start\">Caio não está na ponta, e Davi não é o 1.º</text><text class=\"f-t t-l\" x=\"100\" y=\"178\" text-anchor=\"middle\">1.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"50\" y=\"189\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-m t-cos t-semh\" x=\"100\" y=\"218\" text-anchor=\"middle\">?</text><text class=\"f-t t-l\" x=\"210\" y=\"178\" text-anchor=\"middle\">2.º</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"160\" y=\"189\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"210\" y=\"218\" text-anchor=\"middle\">Ana</text><text class=\"f-t t-l\" x=\"320\" y=\"178\" text-anchor=\"middle\">3.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"270\" y=\"189\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-l\" x=\"430\" y=\"178\" text-anchor=\"middle\">4.º</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"380\" y=\"189\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"430\" y=\"218\" text-anchor=\"middle\">Bia</text><text class=\"f-t t-m t-cos\" x=\"504\" y=\"206\" text-anchor=\"start\">caso 2</text><text class=\"f-t t-cos\" x=\"504\" y=\"230\" text-anchor=\"start\">não serve</text><text class=\"f-t t-cos\" x=\"50\" y=\"259\" text-anchor=\"start\">o 1.º lugar não pode ser de Caio nem de Davi</text>"
+     },
+     {
+      "alt": 240,
+      "svg": "<text class=\"f-t t-l\" x=\"100\" y=\"44\" text-anchor=\"middle\">1.º</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"50\" y=\"55\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"100\" y=\"84\" text-anchor=\"middle\">Ana</text><text class=\"f-t t-l\" x=\"210\" y=\"44\" text-anchor=\"middle\">2.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"160\" y=\"55\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-semh\" x=\"210\" y=\"84\" text-anchor=\"middle\">Caio</text><text class=\"f-t t-l\" x=\"320\" y=\"44\" text-anchor=\"middle\">3.º</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"270\" y=\"55\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"320\" y=\"84\" text-anchor=\"middle\">Bia</text><text class=\"f-t t-l\" x=\"430\" y=\"44\" text-anchor=\"middle\">4.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-p);stroke-width:1.8\" x=\"380\" y=\"55\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-semh\" x=\"430\" y=\"84\" text-anchor=\"middle\">Davi</text><text class=\"f-t t-m t-p\" x=\"504\" y=\"72\" text-anchor=\"start\">caso 1</text><text class=\"f-t t-p\" x=\"504\" y=\"96\" text-anchor=\"start\">serve</text><text class=\"f-t t-p\" x=\"50\" y=\"125\" text-anchor=\"start\">Caio não está na ponta, e Davi não é o 1.º</text><text class=\"f-t t-l\" x=\"100\" y=\"164\" text-anchor=\"middle\">1.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"50\" y=\"175\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-m t-cos t-semh\" x=\"100\" y=\"204\" text-anchor=\"middle\">?</text><text class=\"f-t t-l\" x=\"210\" y=\"164\" text-anchor=\"middle\">2.º</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"160\" y=\"175\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"210\" y=\"204\" text-anchor=\"middle\">Ana</text><text class=\"f-t t-l\" x=\"320\" y=\"164\" text-anchor=\"middle\">3.º</text><rect class=\"f-b0\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"270\" y=\"175\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-l\" x=\"430\" y=\"164\" text-anchor=\"middle\">4.º</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.8\" x=\"380\" y=\"175\" width=\"100\" height=\"44\" rx=\"5\"/><text class=\"f-t t-m t-semh\" x=\"430\" y=\"204\" text-anchor=\"middle\">Bia</text><text class=\"f-t t-m t-cos\" x=\"504\" y=\"192\" text-anchor=\"start\">caso 2</text><text class=\"f-t t-cos\" x=\"504\" y=\"216\" text-anchor=\"start\">não serve</text><text class=\"f-t t-cos\" x=\"50\" y=\"245\" text-anchor=\"start\">o 1.º lugar não pode ser de Caio nem de Davi</text>"
      }
     ]
    }

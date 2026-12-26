@@ -7,7 +7,7 @@ import { atualizaMateria, useMateriaEstado } from '../estado/loja';
 import { agrupaPorCapitulo, alternaLido, type Capitulo, type TopicoGeral } from '../logica/revisaoGeral';
 import { textoFolha, type RegraFolha } from '../logica/folha';
 import {
-  abreParada, abreTopico, achaParadas, achaTopicos, apagaMarca, chaveMarca, fichasVespera, levaVespera, marcaLida, marcaTrecho, realca, refazConfira, respondeConfira, rotaLivro, rotaSumario,
+  abreParada, abreTopico, achaParadas, achaTopicos, apagaMarca, chaveMarca, fichasVespera, levaVespera, marcaLida, marcaTrecho, paradaDaPagina, realca, refazConfira, respondeConfira, rotaLivro, rotaSumario,
   lugarConfira, lugaresConfira, spreadsDaLicao, temLivro, tokens, topicoInicial, vistaDaLicao, type AchadoParada, type Spread, type VistaLicao,
 } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
@@ -320,7 +320,7 @@ export function RevisaoLivroTela() {
                 if (topsOrd.length) {
                   out.push(<div className="lv-res-g" key="g2"><span className="lv-rt">No livro de Matemática</span><small>{topsOrd.length}{topsOrd.length === 1 ? ' tópico' : ' tópicos'}</small></div>);
                   topsOrd.slice(0, 6).forEach((x) => { const i = n++; out.push(
-                    <button key={'t' + x.t.id} className="lv-res-i" type="button" role="option" aria-selected={sel(i)} onClick={() => { escolheRes(); nav(rl(x.t.id)); }}>
+                    <button key={'t' + x.t.id} className="lv-res-i" type="button" role="option" aria-selected={sel(i)} onClick={() => { escolheRes(); nav(rl(x.t.id, paradaDaPagina(x.pag))); }}>
                       <span className="lv-n lv-capn" aria-hidden="true">{x.ci + 1}</span><b><Marcado t={x.t.titulo} toks={toks} /></b>
                       <small>Capítulo {x.ci + 1} · <Marcado t={x.c.capitulo} toks={toks} />{x.vias.length > 0 && <> · {x.vias.map((v, j) => <Fragment key={v}>{j > 0 && ', '}<Marcado t={v} toks={toks} /></Fragment>)}</>}</small>
                     </button>); });
@@ -399,12 +399,12 @@ export function RevisaoLivroTela() {
             <div className="lv-sum-cols">
               {caps.map((c, ci) => {
                 const itens = c.topicos.map((t: TopicoGeral) => {
-                  const a = sumAchados ? sumAchados.find((x) => x.t === t) : { vias: [] as string[] };
+                  const a = sumAchados ? sumAchados.find((x) => x.t === t) : { vias: [] as string[], pag: 0 };
                   if (!a) return null;
                   const abre = t.id === aberto?.id;
                   return (
                     <li key={t.id}>
-                      <Link className={k('top', abre && 'abre')} to={rl(t.id)}>
+                      <Link className={k('top', abre && 'abre')} to={rl(t.id, paradaDaPagina(a.pag))}>
                         <span className="lv-tt"><Marcado t={t.titulo} toks={toks} /></span>
                         {abre && <span className="lv-selo">aberto agora</span>}
                         {a.vias.length > 0 && <span className="lv-via">busca: {a.vias.map((v, j) => <Fragment key={v}>{j > 0 && ', '}<Marcado t={v} toks={toks} /></Fragment>)}</span>}

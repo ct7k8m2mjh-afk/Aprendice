@@ -11,7 +11,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
   abreParada, abreTopico, achaParadas, achaTok, achaTopicos, apagaMarca, chaveFicha, chaveMarca, contaLidas, fichasVespera, levaVespera, marcaLida,
-  marcaParada, marcaTrecho, mesclaLivro, normalizaLivro, palavrasInteiras, PALPITE_MAX, proximaParada, realca, refazConfira,
+  marcaParada, marcaTrecho, mesclaLivro, normalizaLivro, palavrasInteiras, paradaDaPagina, PALPITE_MAX, proximaParada, realca, refazConfira,
   respondeConfira, restauraLicao, rotaLivro, rotaSumario, spreadsDaLicao, temLivro, temProgresso, tokens, topicoInicial, totalMarcas,
   trechosMarcados, validaLicao, vistaDaLicao, zeraLicao, type BlocoLicao, type Licao, type ProgressoLivro,
 } from '../logica/revisaoLivro';
@@ -41,6 +41,11 @@ const LICOES: { m: string; arq: string; l: Licao }[] = readdirSync(REV).flatMap(
 });
 const M104 = LICOES.find((x) => x.l.id === 'M10.4')!.l;
 const geralMat = ler<RevisaoGeral>(join(REV, 'mat/geral.json'));
+/** as páginas do tópico como a conversão as publica (títulos das folhas + termos só da página) */
+const pagsDe = (id: string, extras: Record<string, string[]> = {}) => {
+  const f = join(REV, 'mat/folhas', id + '.json');
+  return existsSync(f) ? ler<{ folhas: { titulo: string }[] }>(f).folhas.map((x, i) => ({ t: x.titulo, ...(extras[i + 1] ? { b: extras[i + 1] } : {}) })) : undefined;
+};
 
 /** troca os parágrafos de uma parada (o último é o do "Cuidado") */
 const poe = (b: BlocoLicao, ts: string[]) => { b.ideia = ts.slice(0, -1); delete b.porque; delete b.mais; b.cuidado = ts[ts.length - 1]; };
@@ -125,6 +130,22 @@ describe('busca do livro: palavra inteira ou começo de palavra', () => {
       const onde = [x.t.titulo, ...x.t.busca, x.c.capitulo].join(' | ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
       expect(/(^|[^a-z0-9])seno/.test(onde), x.t.id).toBe(true);
     }
+  });
+  it('acha a página do assunto e abre nela; o nome do tópico (ou outro nome dele) abre do começo', () => {
+    const topicos = geralMat.topicos.map((t) => ({ ...t, pags: pagsDe(t.id, (t as { busca_paginas?: Record<string, string[]> }).busca_paginas) }));
+    const comPags = agrupaPorCapitulo(topicos);
+    const primeiro = (q: string) => { const r = achaTopicos(comPags, tokens(q)).sort((a, b) => b.peso - a.peso)[0]; return r && `${r.t.id}${r.pag ? '#' + (r.pag + 1) : ''}`; };
+    // cada título de página leva à própria página (ou ao começo do tópico, quando o título do tópico já diz o mesmo)
+    for (const t of topicos) t.pags?.forEach((p, i) => {
+      const r = achaTopicos(comPags, tokens(p.t)).find((x) => x.t.id === t.id);
+      expect(r, `${t.id}: ${p.t}`).toBeTruthy();
+      if (r!.pag !== i) expect(r!.pag, `${t.id}: ${p.t}`).toBeLessThan(i);
+      p.b?.forEach((b) => expect(achaTopicos(comPags, tokens(b)).some((x) => x.t.id === t.id && x.pag === i), `${t.id} página ${i + 1}: ${b}`).toBe(true));
+    });
+    expect(['chuva', 'custo e receita', 'sombra', 'algarismos romanos', 'engrenagens'].map(primeiro)).toEqual(['M11.6#3', 'M05.3#3', 'M09.3', 'M17.2#2', 'M02.4#3']);
+    expect(['PA', 'PG', 'reta', 'log', 'inequação', 'equação do 1º grau', 'equação do 2.º grau'].map(primeiro)).toEqual(['M07.1', 'M07.2', 'M12.2', 'M06.3', 'M04.4', 'M04.1', 'M04.2']);
+    expect([paradaDaPagina(0), paradaDaPagina(2)]).toEqual([{}, { p: '3' }]);
+    expect(rotaLivro('mat', 'M11.6', paradaDaPagina(2))).toBe('/m/mat/geral/M11.6?p=3');
   });
   it('destaca a palavra inteira, com o acento do original', () => {
     expect(realca('Ciclo trigonométrico e arcos', tokens('trigono'))).toEqual([{ t: 'Ciclo ', marca: false }, { t: 'trigonométrico', marca: true }, { t: ' e arcos', marca: false }]);
