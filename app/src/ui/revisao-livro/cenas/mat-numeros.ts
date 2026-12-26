@@ -17,7 +17,7 @@ export const teoriaConjuntos: Cena = {
       + txt(a - 32, 82, 1, n0) + txt(a - 24, 122, 2, n0) + txt(b + 28, 101, 4, n0)
       // os dois 3 chegam ao meio, um por cima e outro por baixo (lado a lado se leria 33), e viram um
       + txt(a + 36, 101 - alto, 3, n0, forte) + (junta < 1 ? txt(b - 36, 101 + alto, 3, n0, forte) : '')
-      + txt(63, 186, 'A', fim) + (fim > 0 ? `<path class="c-l c-fino c-tinta" opacity="${+fim.toFixed(2)}" d="M76 171q-3 15 5 15t9 -15"/>` : '') + txt(171, 186, 'B = {1, 2, 3, 4}', fim);
+      + txt(63, 186, 'A', fim) + (fim > 0 ? `<path class="c-l c-fino c-tinta" opacity="${+fim.toFixed(2)}" d="M76 ${(171 + 6 * (1 - fim)).toFixed(1)}q-3 15 5 15t9 -15"/>` : '') + txt(171, 186, 'B = {1, 2, 3, 4}', fim);
   },
 };
 

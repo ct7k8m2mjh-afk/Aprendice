@@ -72,7 +72,7 @@ export const coneCilindro: Cena = {
       + reta(cx + r + 12, y0, cx + r + 12, yp, ini, 'c-l2') + txt(cx + r + 24, y0 + 44, 'h', ini, { t: 24 }) + reta(cx + r + 12, yc, cx + r + 12, yb, ini, 'c-l2') + txt(cx + r + 24, yc + 44, 'h', ini, { t: 24 })
       + txt(cx - r - 12.6, y0 + 9, 'A', ini, { t: 24 }) + txt(cx - r - 12.6, yc + 9, 'A', ini, { t: 24 })
       + conta(0, 1.7) + conta(1, 3.1) + conta(2, 4.5) + txt(222, 86, '3 cones', em(s, 4.6, 5.0), { c: 'c-r c-esc' })
-      + txt(222, 120, 'V do cone', em(s, 5.1, 5.6), { c: 'c-r c-esc' }) + txt(192.8, 167.5, '=', em(s, 5.1, 5.6), forte) + fracao(234, 161, 'A · h', 3, em(s, 5.1, 5.6), { ...forte, meia: 26 });
+      + txt(222, 120, 'V do cone', em(s, 5.1, 5.6), { c: 'c-r c-esc' }) + txt(192.8, 167.5, '=', em(s, 5.1, 5.6), forte) + fracao(234, 161, '', 3, em(s, 5.1, 5.6), { ...forte, meia: 26 }) + txt(235.7, 154, 'A · h', em(s, 5.1, 5.6), forte);
   },
 };
 
@@ -137,7 +137,7 @@ export const piramide: Cena = {
       + (sai > 0 ? area(`M${f(v2)}L${f(o2)}L${f(m2)}Z`, 1, 'c-a c-a2') + `<path class="c-l" d="M${f(v2)}L${f(o2)}L${f(m2)}Z"/>` : '')
       + risco(`M212 128h10v10`, em(s, 3.6, 3.9), 'c-l c-fino')
       + txt(199, 138 - (u * H) / 2 + 8, 'h', nomes, { t: 26 }) + txt(212 + (u * a) / 2, 160, 'a', nomes, { t: 26 }) + txt(212 + (u * a) / 2 + 16, 138 - (u * H) / 2 + 2, 'g', nomes, { ...forte, t: 26 })
-      + txt(150, 193, 'g² = h² + a²', em(s, 4.4, 5.0), forte);
+      + txt(137, 193, 'g² = h² + a²', em(s, 4.4, 5.0), forte);
   },
 };
 
@@ -157,8 +157,8 @@ export const elipse: Cena = {
     if (volta < 2 * Math.PI && volta > 0) d += `L${v(px)} ${v(py)}`;
     // os nomes ficam à vista com o ponto parado, antes e depois da volta: os fios passariam por cima deles
     const nomes = s < 3 ? fios - em(s, 1.1, 1.3) : em(s, 5.0, 5.3);
-    // o meio do fio, um pouco para fora do triângulo P F1 F2
-    const nome = (fx: number, lado: number, t: string) => { const mx = (px + fx) / 2, my = (py + cy) / 2, L = Math.hypot(px - fx, py - cy); return txt(mx + (lado * 13 * Math.abs(py - cy)) / L, my - 5, t, nomes, { t: 24 }); };
+    // perto do meio do fio, um pouco para fora do triângulo P F1 F2 e longe do contorno da elipse
+    const nome = (fx: number, lado: number, t: string) => { const mx = mix(fx, px, 0.4), my = mix(cy, py, 0.4), L = Math.hypot(px - fx, py - cy); return txt(mx + (lado * 13 * Math.abs(py - cy)) / L, my - 5, t, nomes, { t: 24 }); };
     const foco = (x: number, k: number) => ponto(x, cy, ini, 'c-p c-p2') + txt(x, cy + 25, `F<tspan dy="5" style="font-size:17px">${k}</tspan>`, s < 1 ? ini : nomes, { c: 'c-r c-esc' });
     // a barra: os dois fios postos lado a lado, cada pedaço com o nome dele
     const pedaco = (x: number, w: number, t: string, cor: string) => area(ret(x, 151, w, 16), 1, `c-a${cor} c-l c-fino`) + txt(x + w / 2 + 0.7, 163, t, 1, { t: 22 });

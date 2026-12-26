@@ -46,7 +46,7 @@ export const areaCirculo: Cena = {
     return risco(`M${cx + r} ${cy}a${r} ${r} 0 1 0 ${-2 * r} 0a${r} ${r} 0 1 0 ${2 * r} 0Z`, em(s, 0, 0.6), 'c-l2') + q
       + reta(cx, cy, cx + r, cy, em(s, 3.6, 4.0), 'c-l') + txt(cx + r / 2, cy - 8, 'r', fim, { ...forte, t: 26 })
       + reta(x0 + larg + 20, yb, x0 + larg + 20, yb - r, fim, 'c-l') + txt(x0 + larg + 33, yb - r / 2 + 8, 'r', fim, { ...forte, t: 26 })
-      + letraPi(x0 + larg / 2 - 5, yb + 24, fim, 'c-l c-fino') + txt(x0 + larg / 2 + 10, yb + 24, 'r', fim, { ...forte, t: 26 })
+      + letraPi(x0 + meio + larg / 2 - 5, yb + 24, fim, 'c-l c-fino') + txt(x0 + meio + larg / 2 + 10, yb + 24, 'r', fim, { ...forte, t: 26 })
       + txt(176, 48, 'S =', conta) + letraPi(212, 48, conta) + txt(227, 48, 'r', conta) + txt(244, 48, '·', conta) + txt(260, 48, 'r', conta)
       + txt(176, 90, 'S =', conta2, forte) + letraPi(212, 90, conta2, 'c-l c-fino') + txt(232, 90, 'r²', conta2, forte);
   },

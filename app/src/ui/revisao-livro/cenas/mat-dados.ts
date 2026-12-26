@@ -35,8 +35,8 @@ export const pascal: Cena = {
   quadro: (s) => {
     const L = [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]], px = (l: number, k: number) => 150 + (k - l / 2) * 54, py = (l: number) => 30 + l * 38, ini = [0.1, 0.4, 0.8, 1.9, 3.1];
     const marca = em(s, 4.6, 5.0);
-    let q = '', nums = '';
-    if (marca > 0) q += ponto(px(3, 1), py(3) - 9, marca, 'c-a c-fio', 16) + ponto(px(3, 2), py(3) - 9, marca, 'c-a c-fio', 16) + ponto(px(4, 2), py(4) - 9, marca, 'c-a c-a2 c-l c-fino', 17);
+    let q = '', nums = '', marcas = '';
+    if (marca > 0) marcas = ponto(px(3, 1), py(3) - 9, marca, 'c-a c-fio', 16) + ponto(px(3, 2), py(3) - 9, marca, 'c-a c-fio', 16) + ponto(px(4, 2), py(4) - 9, marca, 'c-a c-a2 c-l c-fino', 17);
     L.forEach((linha, l) => linha.forEach((v, k) => {
       const dentro = k > 0 && k < l, t = ini[l] + (dentro ? (k - 1) * 0.12 : 0);
       if (dentro) for (const w of [k - 1, k]) {
@@ -46,7 +46,7 @@ export const pascal: Cena = {
       }
       nums += txt(px(l, k), py(l), v, dentro ? em(s, t + 0.65, t + 0.95) : em(s, t, t + 0.4), dentro ? forte : {});
     }));
-    return q + nums + txt(244, 52, '3 + 3 = 6', em(s, 4.8, 5.3), { ...forte, t: 26 });
+    return q + marcas + nums + txt(244, 52, '3 + 3 = 6', em(s, 4.8, 5.3), { ...forte, t: 26 });
   },
 };
 

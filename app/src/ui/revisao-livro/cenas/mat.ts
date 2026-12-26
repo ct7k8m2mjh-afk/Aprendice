@@ -134,7 +134,7 @@ const pitagoras: Cena = {
     return '<g transform="translate(-16 -15)">' + area('M54 86h42v42h-42Z', q9) + area('M96 128h56v56h-56Z', q16)
       + risco('M54 86h42v42h-42Z', q9, 'c-l2') + risco('M96 128h56v56h-56Z', q16, 'c-l2') + pecas + area('M96 86L152 128L194 72L138 30Z', n25, 'c-a c-a2') + risco('M96 86L152 128L194 72L138 30Z', q25, 'c-l2')
       + risco('M96 128L152 128L96 86Z', em(s, 0, 0.8)) + risco('M96 118h10v10', em(s, 0.6, 0.9), 'c-l c-fino')
-      + txt(74.3, 115, 9, n9) + txt(123.8, 165, 16, n16) + txt(144.8, 88, 25, n25)
+      + txt(74.3, 115, 9, n9) + txt(123.8, 165, 16, n16) + txt(144.8, 88, 25, em(s, 4.55, 4.9))
       // o lado de cada quadrado, por fora: de onde saem o 3, o 4 e o 5 da conta
       + txt(42.4, 115, 3, q9, { t: 24 }) + txt(124, 203, 4, q16, { t: 24 }) + txt(178.4, 47, 5, q25, { t: 24 }) + '</g>'
       + txt(224.4, 113, '3² + 4² = 5²', em(s, 4.7, 5.1), { t: 24 }) + txt(224.4, 155, '9 + 16 = 25', em(s, 5.1, 5.6), { ...forte, t: 24 });
