@@ -165,6 +165,17 @@ describe('casa atual ("Você está aqui")', () => {
     const tudo = montaMateria(ag, { geral: lidos(ag.areas.flatMap((a) => a.casas.flatMap((c) => c.capitulos.flatMap((x) => x.topicos.map((t) => t.id))))) });
     expect(tudo.atual?.n).toBe(1);
   });
+  it('"Continuar" depois de um tópico já estudado abre o próximo por estudar, sem voltar para o que acabou', () => {
+    const lidos = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, { lido: 5, ts: 5 }])) as ProgressoGeral;
+    const ult = (id: string) => ({ livro: { t: {}, ult: { id, ts: 1 } } as ProgressoLivro });
+    const c1 = idsDe('Conjuntos numéricos'), c30 = idsDe('Números complexos'), todos = geralMat.topicos.map((x) => x.id);
+    const abre = (geral: string[], id: string) => topicoParaContinuar(montaMateria(ag, { geral: lidos(geral), ...ult(id) }))?.id;
+    expect(abre([], c1[2])).toBe(c1[2]);
+    expect(abre([c1[0]], c1[0])).toBe(c1[1]);
+    expect(abre(c1, c1[5])).toBe(idsDe('Radiciação')[0]);
+    expect(abre(c30, c30[c30.length - 1])).toBe(c1[0]);
+    expect(abre(todos, 'M10.4')).toBe('M10.4');
+  });
   it('"Abrir capítulo" abre o primeiro tópico ainda não estudado', () => {
     const [a, b] = idsDe('Conjuntos numéricos');
     const mi = montaMateria(ag, { geral: { [a]: { lido: 5, ts: 5 } } });

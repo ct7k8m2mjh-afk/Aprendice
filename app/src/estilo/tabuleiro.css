@@ -19,7 +19,7 @@
 .lv-mi .lv-casa.lv-q1{border-top-left-radius:16px}.lv-mi .lv-casa.lv-q2{border-top-right-radius:16px}
 .lv-mi .lv-casa.lv-q3{border-bottom-right-radius:16px}.lv-mi .lv-casa.lv-q4{border-bottom-left-radius:16px}
 .lv-mi .lv-vaga{border-radius:5px;background:color-mix(in srgb,var(--folha) 30%,var(--tb-mesa))}
-.lv-mi .lv-cs-n{font:800 22px/1 var(--titulo);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--lv-ac)}
+.lv-mi .lv-cs-n{font:800 22px/1 var(--titulo);letter-spacing:0;color:var(--lv-ac)}
 .lv-mi .lv-cs-nm{align-self:start;margin-top:5px;font:700 14.5px/1.17 var(--titulo);letter-spacing:-.012em;overflow-wrap:break-word;overflow:hidden}
 /* a barra da casa: um pedaço por tópico; o cheio é o tópico estudado */
 .lv-mi .lv-cs-pp{display:flex;gap:2px;height:7px}
@@ -27,7 +27,7 @@
 .lv-mi .lv-cs-pp i.lv-f{background:var(--lv-ac)}
 .lv-mi .lv-casa:hover{transform:translateY(-2px);box-shadow:0 10px 16px -9px var(--lv-sombra);z-index:2}
 .lv-mi .lv-casa.lv-meio{--tom:color-mix(in srgb,var(--lv-ac) 15%,var(--folha))}
-.lv-mi .lv-casa.lv-meio .lv-cs-pp i:not(.lv-f){background:color-mix(in srgb,var(--lv-ac) 48%,var(--folha))}
+.lv-mi .lv-casa.lv-meio:not(.lv-atual) .lv-cs-pp i:not(.lv-f){background:color-mix(in srgb,var(--lv-ac) 48%,var(--folha))}
 /* no fundo mais forte da casa começada, o número puxa um pouco para a tinta (4,5:1 nos tons mais abertos, com o número de 17px) */
 .lv-mi .lv-casa.lv-meio:not(.lv-atual) .lv-cs-n{color:color-mix(in srgb,var(--lv-ac) 76%,var(--tinta))}
 /* capítulo completo: a casa inteira no tom da área, com o visto no canto */
@@ -92,8 +92,7 @@
 .lv-mi .lv-area:hover .lv-ar-n,.lv-mi .lv-area.lv-on .lv-ar-n{color:var(--tinta)}
 .lv-mi .lv-area.lv-on .lv-ar-b{box-shadow:0 0 0 1.5px var(--papel),0 0 0 3px var(--lv-ac)}
 
-.lv-mi .lv-tabu:has(.lv-area.lv-ar1:hover) .lv-casa:not(.lv-ar1)::after,.lv-mi .lv-tabu:has(.lv-area.lv-ar2:hover) .lv-casa:not(.lv-ar2)::after,.lv-mi .lv-tabu:has(.lv-area.lv-ar3:hover) .lv-casa:not(.lv-ar3)::after,
-.lv-mi .lv-tabu:has(.lv-area.lv-ar4:hover) .lv-casa:not(.lv-ar4)::after,.lv-mi .lv-tabu:has(.lv-area.lv-ar5:hover) .lv-casa:not(.lv-ar5)::after,.lv-mi .lv-tabu:has(.lv-area.lv-ar6:hover) .lv-casa:not(.lv-ar6)::after{opacity:.6}
+.lv-mi .lv-tabu.lv-so1 .lv-casa:not(.lv-ar1)::after,.lv-mi .lv-tabu.lv-so2 .lv-casa:not(.lv-ar2)::after,.lv-mi .lv-tabu.lv-so3 .lv-casa:not(.lv-ar3)::after,.lv-mi .lv-tabu.lv-so4 .lv-casa:not(.lv-ar4)::after,.lv-mi .lv-tabu.lv-so5 .lv-casa:not(.lv-ar5)::after,.lv-mi .lv-tabu.lv-so6 .lv-casa:not(.lv-ar6)::after{opacity:.6}
 .lv-mi .lv-casa{transition:transform .14s ease-out,box-shadow .14s ease-out}
 
 /* a carta do capítulo em foco: a faixa da área, o nome grande com o botão e, ao lado, os tópicos */
@@ -108,6 +107,7 @@
 .lv-mi .lv-carta h2{font-size:58px;font-weight:800;letter-spacing:-.04em;line-height:.98;overflow-wrap:break-word}
 .lv-mi .lv-carta h2.lv-medio{font-size:44px;letter-spacing:-.035em;line-height:1.02}.lv-mi .lv-carta h2.lv-longo{font-size:36px;letter-spacing:-.03em;line-height:1.05}
 .lv-mi .lv-carta .lv-est{margin-top:14px;font:500 16.5px/1.3 var(--fonte);color:var(--lapis)}
+.lv-mi .lv-junto{display:inline-block}
 .lv-mi .lv-ct-pe{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:26px}
 .lv-mi .lv-ct-pe .lv-lk{white-space:normal;text-align:left}
 .lv-mi .lv-carta ol{display:flex;flex-direction:column;justify-content:center;gap:9px;min-width:0;margin:22px 0;padding:0 28px 0 30px;border-left:1.5px solid var(--linha)}
@@ -120,6 +120,7 @@
 @keyframes lv-carta-num{from{opacity:0}}
 /* tópico da carta: marca de estado (estudado, onde parou) e o título */
 .lv-mi .lv-tp{display:flex;align-items:flex-start;gap:11px;width:100%;padding:0;border:0;background:none;text-align:left;font:500 16.5px/1.3 var(--fonte);color:var(--tinta);border-radius:6px;text-decoration:none}
+.lv-mi .lv-tp>span:last-child{text-wrap:balance}
 .lv-mi .lv-tp:hover .lv-tp-t{text-decoration:underline;text-decoration-color:var(--borda2);text-underline-offset:3px}
 .lv-mi .lv-tp-m{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;border:1.8px solid var(--campo-borda);display:grid;place-items:center}
 .lv-mi .lv-tp-m svg{width:10px;height:10px;fill:none;stroke:var(--lv-p-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:none}
@@ -200,22 +201,23 @@
 .lv-mi .lv-cn .c-l{fill:none;stroke:var(--lv-ac);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .lv-mi .lv-cn .c-fino{stroke-width:1.8}
 .lv-mi .lv-cn .c-tinta{stroke:var(--tinta)}
-.lv-mi .lv-cn .c-l2{fill:none;stroke:color-mix(in srgb,var(--lv-ac) 70%,var(--folha));stroke-width:1.6;stroke-linecap:round}
+.lv-mi .lv-cn .c-l2{fill:none;stroke:color-mix(in srgb,var(--lv-ac) 76%,var(--folha));stroke-width:1.6;stroke-linecap:round}
 .lv-mi .lv-cn .c-pj{fill:none;stroke:color-mix(in srgb,var(--lv-ac) 80%,var(--folha));stroke-width:1.4;stroke-dasharray:3 4}
 .lv-mi .lv-cn .c-a{fill:color-mix(in srgb,var(--lv-ac) 14%,var(--folha))}
 .lv-mi .lv-cn .c-a0{fill:color-mix(in srgb,var(--lv-ac) 9%,var(--folha))}
-.lv-mi .lv-cn .c-a0,.lv-mi .lv-cn .c-fio{stroke:color-mix(in srgb,var(--lv-ac) 60%,var(--folha));stroke-width:1.5}
+.lv-mi .lv-cn .c-a0,.lv-mi .lv-cn .c-fio{stroke:color-mix(in srgb,var(--lv-ac) 76%,var(--folha));stroke-width:1.5}
 .lv-mi .lv-cn .c-a2{fill:color-mix(in srgb,var(--lv-ac) 24%,var(--folha))}
 .lv-mi .lv-cn .c-a3{fill:color-mix(in srgb,var(--lv-ac) 36%,var(--folha))}
 .lv-mi .lv-cn .c-m{font:600 28px/1 var(--mao);fill:var(--tinta)}
 .lv-mi .lv-cn .c-mf{font-weight:700;fill:var(--lv-ac)}
-.lv-mi .lv-cn .c-r{font:500 18px/1 var(--fonte);fill:var(--lapis)}
+.lv-mi .lv-cn .c-r{font:500 18px/1 var(--fonte);fill:var(--tinta)}
 .lv-mi .lv-cn .c-esc{fill:var(--tinta)}
 .lv-mi .lv-cn .c-p{fill:var(--lv-ac);stroke:var(--folha);stroke-width:2}
 .lv-mi .lv-cn .c-p2{fill:var(--tinta)}
 /* ---------- o tabuleiro em movimento, só na primeira abertura da visita ---------- */
 /* o peão chega andando pelas duas casas de antes (Tabuleiro.tsx mede --x1/--y1 e --x2/--y2) */
-.lv-mi .lv-entra .lv-peao.lv-anda{--pulo:22px;animation:lv-peao-anda 1.3s cubic-bezier(.4,0,.3,1) 1s backwards}
+@keyframes lv-peao-surge{from{opacity:0}}
+.lv-mi .lv-entra .lv-peao.lv-anda{--pulo:22px;animation:lv-peao-surge .2s ease-out calc(var(--i)*16ms + .26s) backwards,lv-peao-anda 1.3s cubic-bezier(.4,0,.3,1) 1s backwards}
 /* na linha de cima o salto é mais baixo: cabe no respiro entre a mesa e o topo, sem cortar a cabeça do peão */
 .lv-mi .lv-entra .lv-peao.lv-anda.lv-rente{--pulo:12px}
 @keyframes lv-peao-anda{0%{transform:translate(var(--x1),var(--y1))}22%{transform:translate(calc((var(--x1) + var(--x2)) / 2),calc((var(--y1) + var(--y2)) / 2 - var(--pulo)))}44%,54%{transform:translate(var(--x2),var(--y2))}78%{transform:translate(calc(var(--x2) / 2),calc(var(--y2) / 2 - var(--pulo)))}100%{transform:none}}
@@ -224,7 +226,7 @@
 .lv-mi .lv-entra .lv-ar-b i{transform-origin:0 50%;animation:lv-enche .8s ease-out .7s backwards}
 @keyframes lv-enche{from{transform:scaleX(0)}}
 /* recarregou a página: enquanto a abertura do site cobre a tela, tudo espera parado e só começa quando ela sai */
-body:has(.abertura:not(.sai)) .lv-mi .lv-entra :is(.lv-casa,.lv-peao,.lv-cs-pp i.lv-f,.lv-ar-b i){animation-play-state:paused}
+.lv-mi .lv-entra.lv-espera :is(.lv-casa,.lv-peao,.lv-cs-pp i.lv-f,.lv-ar-b i){animation-play-state:paused}
 @media (max-width:1340px){
   .lv-mi .lv-tabu{--tb-h2:38px}
   .lv-mi .lv-carta.lv-tem-cena .lv-ct-corpo{grid-template-columns:minmax(0,7fr) minmax(0,8fr) minmax(0,12fr)}
@@ -253,3 +255,15 @@ body:has(.abertura:not(.sai)) .lv-mi .lv-entra :is(.lv-casa,.lv-peao,.lv-cs-pp i
   .lv-mi .lv-entra .lv-peao,.lv-mi .lv-entra .lv-peao.lv-anda,.lv-mi .lv-carta.lv-troca :is(.lv-ct-esq>:not(.lv-ct-num),.lv-cn,ol),.lv-mi .lv-carta.lv-troca .lv-ct-num,.lv-mi .lv-entra .lv-casa,.lv-mi .lv-entra .lv-cs-pp i.lv-f,.lv-mi .lv-entra .lv-ar-b i{animation:none}
   .lv-mi .lv-casa,.lv-mi .lv-casa::after{transition:none}
 }
+/* ---------- zoom do navegador a 125% (janela de 1152) ---------- */
+@media (max-width:1250px){
+  .lv-mi .lv-main{padding-inline:14px}
+  .lv-mi .lv-tabu{padding-inline:7px}
+  .lv-mi .lv-casa{padding-inline:6px}
+  .lv-mi .lv-cs-nm{letter-spacing:-.022em}
+  .lv-mi .lv-carta.lv-tem-cena .lv-ct-esq{padding-left:22px;padding-right:14px}
+  .lv-mi .lv-ct-cab{padding-left:22px}
+  .lv-mi .lv-ct-pe .lv-bt-ir{padding:0 18px;font-size:16.5px}
+  .lv-mi .lv-carta.lv-tem-cena ol{margin-block:8px}
+}
+@media (max-height:700px){.lv-mi .lv-tabu{min-height:max(552px,min(100%,880px))}}

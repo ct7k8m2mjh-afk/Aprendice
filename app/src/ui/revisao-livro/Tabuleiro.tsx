@@ -55,6 +55,17 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
   const [entra] = useState(() => !jaEntrou);
   useEffect(() => { jaEntrou = true; }, []);
   const cena = CENAS_MAT[foco.nome];
+  /* a área com o mouse em cima: as casas das outras apagam (classe, e não :has(), para a animação da cena não refazer o estilo da mesa) */
+  const [sobre, setSobre] = useState<number | null>(null);
+  /* com a abertura do site na frente, a entrada fica parada e começa quando ela sai */
+  const [espera, setEspera] = useState(() => !!document.querySelector('.abertura:not(.sai)'));
+  useEffect(() => {
+    if (!espera) return;
+    let id = 0;
+    const ve = () => { if (document.querySelector('.abertura:not(.sai)')) id = requestAnimationFrame(ve); else setEspera(false); };
+    id = requestAnimationFrame(ve);
+    return () => cancelAnimationFrame(id);
+  }, [espera]);
   /* na abertura, o peão chega andando pelas duas casas de antes: mede onde elas estão em relação à casa atual */
   useEffect(() => {
     if (!entra || !atual || atual.n < 3) return;
@@ -107,7 +118,7 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
     return (
       <li key={a.n}>
         <button type="button" className={k('area', 'ar' + a.n, a === foco.area && 'on')} aria-pressed={a === foco.area}
-          onClick={() => { if (c) onFoca(c, null); }}>
+          onClick={() => { if (c) onFoca(c, null); }} onMouseEnter={() => setSobre(a.n)} onMouseLeave={() => setSobre(null)}>
           <span className="lv-ar-b" aria-hidden="true"><i style={{ width: `${total ? (100 * feitos) / total : 0}%` }} /></span>
           <span className="lv-ar-n">{a.nome}</span>
           <span className="sr">: {feitos} de {total} tópicos estudados</span>
@@ -117,7 +128,7 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
   };
 
   return (
-    <div className={k('tabu', filtro && 'filtrando', entra && 'entra')} ref={tabRef} onKeyDown={teclas} style={{ ['--cols' as string]: anel.cols, ['--lins' as string]: anel.lins }}>
+    <div className={k('tabu', filtro && 'filtrando', entra && 'entra', espera && 'espera', sobre !== null && 'so' + sobre)} ref={tabRef} onKeyDown={teclas} style={{ ['--cols' as string]: anel.cols, ['--lins' as string]: anel.lins }}>
       <nav className="lv-anel" aria-label="Capítulos, na ordem de estudo">
         {mi.casas.map(casa)}
         {anel.vagas.slice(mi.casas.length).map((v, i) => <span key={'v' + i} className="lv-vaga" aria-hidden="true" style={{ gridColumn: v.col, gridRow: v.lin }} />)}
@@ -135,7 +146,7 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
             <div className="lv-ct-esq">
               {!cena && <span className="lv-ct-num" aria-hidden="true">{foco.n}</span>}
               <h2 id="lv-carta-t" className={k(tamNome(foco.nome))} style={{ ['--pl' as string]: maiorPalavra(foco.nome) }}>{foco.nome}</h2>
-              <p className="lv-est">{linhaEstado(foco)}</p>
+              <p className="lv-est">{foco.atual ? <>Você está aqui. <span className="lv-junto">{linhaEstado(foco).slice('Você está aqui. '.length)}</span></> : linhaEstado(foco)}</p>
               <p className="lv-ct-pe">
                 {foco.atual
                   ? <Link className="lv-bt-ir" to={rotaContinuar}>{comecou ? 'Continuar' : 'Começar'}<Seta /></Link>

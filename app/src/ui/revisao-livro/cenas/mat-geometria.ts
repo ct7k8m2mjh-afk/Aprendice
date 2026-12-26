@@ -6,22 +6,24 @@ const G = 180 / Math.PI;
 
 /** Triângulos (G14): os três cantos se soltam e formam meia-volta */
 export const triangulos: Cena = {
-  dur: 5.2,
-  legenda: 'Os três ângulos internos de um triângulo somam 180°.',
+  dur: 5.4,
+  legenda: 'Os três ângulos internos de\u00a0um\u00a0triângulo somam 180°.',
   desc: 'Triângulo com os ângulos a, b e c marcados. Embaixo, os três cantos aparecem lado a lado sobre uma reta e formam meia-volta. Ao lado: a mais b mais c é igual a 180 graus.',
   quadro: (s) => {
     const A = [28, 112], B = [184, 112], C = [92, 16], r = 40, P = [106, 184];
     const a = Math.atan2(A[1] - C[1], C[0] - A[0]) * G, b = Math.atan2(B[1] - C[1], B[0] - C[0]) * G;
     const canto = (v: number[], a0: number, a1: number, giro: number, nome: string, cor: string, t: number) => {
       // anda de lado, já virando, e só depois desce: assim nenhum canto passa por cima do que já está no lugar
-      const vai = em(s, t, t + 0.4), g = giro * vai, m = ((a0 + a1) / 2 + g) / G, x = mix(v[0], P[0], vai), y = mix(v[1], P[1], giro ? em(s, t, t + 0.9) : em(s, t + 0.35, t + 0.8)), marca = em(s, 0.7, 1.1);
+      // (o de cima desce sem parar e se vira devagar, já no meio do triângulo, antes de encaixar entre os outros dois)
+      const vai = em(s, t, t + 0.4), g = giro * em(s, t + 0.2, t + 0.9), m = ((a0 + a1) / 2 + g) / G, x = mix(v[0], P[0], vai), y = mix(v[1], P[1], giro ? em(s, t, t + 1.3) : em(s, t + 0.35, t + 0.8)), marca = em(s, 0.7, 1.1);
       const peca = (px: number, py: number, g: number) => area(setor(px, py, r, a0 + g, a1 + g), marca, cor);
       const letra = (px: number, py: number, ang: number) => txt(px + 28 * Math.cos(ang), py - 26 * Math.sin(ang) + 5.5, nome, marca, { t: 21 });
-      return peca(v[0], v[1], 0) + letra(v[0], v[1], (a0 + a1) / 2 / G) + (vai > 0 ? peca(x, y, g) + letra(x, y, m) : '');
+      return [peca(v[0], v[1], 0) + letra(v[0], v[1], (a0 + a1) / 2 / G), vai > 0 ? peca(x, y, g) + letra(x, y, m) : ''];
     };
-    return canto(A, 0, a, 0, 'a', 'c-a c-a2 c-fio', 1.4) + canto(B, 180 - b, 180, 0, 'b', 'c-a c-a3 c-fio', 2.1) + canto(C, 180 + a, 360 - b, -180, 'c', 'c-a c-a0', 2.8)
-      + risco(`M${A}L${B}L${C}Z`, em(s, 0, 0.7)) + reta(P[0] - 62, P[1], P[0] + 62, P[1], em(s, 1.1, 1.5))
-      + txt(238, 78, 'a + b + c', em(s, 3.9, 4.3)) + txt(238, 114, '= 180°', em(s, 4.2, 4.7), { ...forte, t: 32 });
+    const cantos = [canto(A, 0, a, 0, 'a', 'c-a c-a2 c-fio', 1.4), canto(B, 180 - b, 180, 0, 'b', 'c-a c-a3 c-fio', 2.1), canto(C, 180 + a, 360 - b, -180, 'c', 'c-a c-a0', 2.8)];
+    // o contorno do triângulo fica entre os cantos marcados e os que andam: nenhum lado risca uma letra em movimento
+    return cantos.map((c) => c[0]).join('') + risco(`M${A}L${B}L${C}Z`, em(s, 0, 0.7)) + cantos.map((c) => c[1]).join('') + reta(P[0] - 62, P[1], P[0] + 62, P[1], em(s, 1.1, 1.5))
+      + txt(238, 78, 'a + b + c', em(s, 4.1, 4.5)) + txt(238, 114, '= 180°', em(s, 4.4, 4.9), { ...forte, t: 32 });
   },
 };
 

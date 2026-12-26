@@ -17,7 +17,7 @@ export const teoriaConjuntos: Cena = {
       + txt(a - 32, 82, 1, n0) + txt(a - 24, 122, 2, n0) + txt(b + 28, 101, 4, n0)
       // os dois 3 chegam ao meio, um por cima e outro por baixo (lado a lado se leria 33), e viram um
       + txt(a + 36, 101 - alto, 3, n0, forte) + (junta < 1 ? txt(b - 36, 101 + alto, 3, n0, forte) : '')
-      + txt(62, 186, 'A', fim) + (fim > 0 ? `<path class="c-l c-fino c-tinta" opacity="${+fim.toFixed(2)}" d="M78 171q-3 15 5 15t9 -15"/>` : '') + txt(163, 186, 'B = {1, 2, 3, 4}', fim);
+      + txt(63, 186, 'A', fim) + (fim > 0 ? `<path class="c-l c-fino c-tinta" opacity="${+fim.toFixed(2)}" d="M76 171q-3 15 5 15t9 -15"/>` : '') + txt(171, 186, 'B = {1, 2, 3, 4}', fim);
   },
 };
 
@@ -27,7 +27,7 @@ export const financeira: Cena = {
   legenda: 'Em aumentos seguidos, o segundo é sobre o valor já aumentado.',
   desc: 'Três barras: 100, 110 e 121. Um décimo da barra de 100, que vale 10, sobe para o alto da segunda; um décimo da barra de 110, que vale 11, sobe para o alto da terceira. Dois aumentos de 10% levam 100 a 121.',
   quadro: (s) => {
-    const base = 164, w = 46, x = [10, 104, 198], u = 1.04;
+    const base = 164, w = 46, x = [32, 128, 224], u = 1.04;
     const barra = (dx: number, v: number, p: number) => area(ret(dx, base - v * u, w, v * u), p, 'c-a c-a2 c-fio');
     const fatia = (dx: number, y: number, h: number, p: number) => area(ret(dx, y, w, h), p, 'c-a c-a3 c-fio');
     const passo = (i: number, v: number, t: number) => {
@@ -36,7 +36,7 @@ export const financeira: Cena = {
         // a barra inteira é copiada para o lado; um décimo dela, marcado embaixo, sobe para o alto da cópia
         barra: copia > 0 ? barra(mix(x[i - 1], x[i], copia), v, 1) : '',
         fatia: fatia(x[i - 1], base - h, h, marca) + (sobe > 0 ? fatia(mix(x[i - 1], x[i], sobe), mix(base - h, base - v * u - h, sobe) - 10 * Math.sin(Math.PI * sobe), h, 1) : ''),
-        nome: txt(x[i] + w + 4, base - v * u + 3, `+ ${v / 10}`, em(s, t + 1.5, t + 1.8), { ...forte, a: 'start', t: 21 }),
+        nome: txt(x[i] - 8, base - v * u + 3, `+ ${v / 10}`, em(s, t + 1.5, t + 1.8), { ...forte, a: 'end', t: 21 }),
       };
     };
     const a = passo(1, 100, 0.8), b = passo(2, 110, 2.9), v = (i: number, val: number, p: number, o = {}) => txt(x[i] + w / 2, base - val * u - 10, val, p, o);
@@ -57,17 +57,18 @@ export const numeracao: Cena = {
     for (let i = 0; i < 8; i++) destino.push([cx[0] - 10 + 20 * (i % 2), y0 + 12 + 19.3 * Math.floor(i / 2)]);
     for (let i = 0; i < 4; i++) destino.push([cx[1] - 10 + 20 * (i % 2), y0 + 31 + 19.3 * Math.floor(i / 2)]);
     destino.push([cx[3], y0 + alt / 2]);
-    let q = s < 1.1 ? txt(150, 104, '13 bolinhas', em(s, 0.1, 0.4) - em(s, 0.8, 1.1)) : '';
+    let q = s < 4.5 ? txt(150, 188, '13 bolinhas', em(s, 0.1, 0.4) - em(s, 4.2, 4.5)) : '';
     cx.forEach((x, k) => {
       const p = em(s, 0.9 + k * 0.1, 1.4 + k * 0.1);
       q += area(ret(x - 27, y0, 54, alt), p, 'c-a c-fio') + txt(x, 24, vale[k], p, { c: 'c-r c-esc' });
     });
     destino.forEach(([x, y], i) => {
-      const t = i < 8 ? 1.6 + i * 0.06 : i < 12 ? 2.5 + (i - 8) * 0.06 : 3.2, p = em(s, t, t + 0.6);
+      const t = i < 8 ? 1.6 + i * 0.09 : i < 12 ? 2.6 + (i - 8) * 0.1 : 3.3;
+      // cada bolinha anda por baixo das casas e só sobe na coluna dela: nenhuma passa por dentro da casa de outro grupo
       const ox = 42 + (i % 7) * 36 + (i > 6 ? 18 : 0), oy = 134 + 22 * Math.floor(i / 7);
-      q += ponto(mix(ox, x, p), mix(oy, y, p), em(s, 0.02 * i, 0.3 + 0.02 * i), 'c-p', 7);
+      q += ponto(mix(ox, x, em(s, t, t + 0.4)), mix(oy, y, em(s, t + 0.15, t + 0.6)), em(s, 0.02 * i, 0.3 + 0.02 * i), 'c-p', 7);
     });
-    cx.forEach((x, k) => { q += txt(x, 146, alg[k], em(s, [2.6, 3.3, 3.9, 3.9][k], [3.0, 3.7, 4.3, 4.3][k]), { ...forte, t: 32 }); });
+    cx.forEach((x, k) => { q += txt(x, 146, alg[k], em(s, [2.8, 3.5, 4.0, 4.0][k], [3.2, 3.9, 4.4, 4.4][k]), { ...forte, t: 32 }); });
     return q + txt(150, 188, '13 na base 2 é 1101', em(s, 4.6, 5.1));
   },
 };
@@ -120,6 +121,6 @@ export const somaPA: Cena = {
     return escada(x0, 'c-a c-a3 c-fio', 0.1) + dupla + nums
       + risco(ret(x0, base - 6 * L, 5 * L, 6 * L), em(s, 3.0, 3.5)) + txt(x0 - 16, base - 3 * L + 8, 6, em(s, 3.2, 3.6), forte)
       + txt(x0 + meio, base - 6 * L - 10, 5, em(s, 3.2, 3.6), forte)
-      + txt(168, 86, 'S =', em(s, 3.8, 4.2)) + fracao(239, 79, '5 × (1 + 5)', 2, em(s, 3.9, 4.3), { meia: 45, t: 25 }) + txt(222, 148, 'S = 15', em(s, 4.6, 5.1), { ...forte, t: 34 });
+      + txt(168, 86, 'S =', em(s, 3.8, 4.2)) + fracao(239, 79, '5 × (1 + 5)', 2, em(s, 3.9, 4.3), { meia: 49, t: 25 }) + txt(222, 148, 'S = 15', em(s, 4.6, 5.1), { ...forte, t: 32 });
   },
 };

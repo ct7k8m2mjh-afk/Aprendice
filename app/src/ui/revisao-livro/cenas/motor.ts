@@ -42,25 +42,27 @@ export function area(d: string, p: number, c = 'c-a'): string {
   if (p <= 0) return '';
   return `<path class="${c}" d="${d}" opacity="${n(p)}"/>`;
 }
+/** a letra à mão (Caveat) é inclinada: centralizada, a tinta sai 0,1 da altura à direita do meio pedido; aqui ela volta esse tanto */
+const meio = (x: number, o: OpTexto) => ((o.a || 'middle') === 'middle' && (o.c || 'c-m').startsWith('c-m') ? x - 0.1 * (o.t ?? 28) : x);
 /** texto que entra subindo um pouco */
 export function txt(x: number, y: number, s: string | number, p: number, o: OpTexto = {}): string {
   if (p <= 0) return '';
-  return `<text class="${o.c || 'c-m'}" x="${n(x)}" y="${n(y + (1 - p) * 6)}" text-anchor="${o.a || 'middle'}"${o.t ? ` style="font-size:${o.t}px"` : ''} opacity="${n(p)}">${s}</text>`;
+  return `<text class="${o.c || 'c-m'}" x="${n(meio(x, o))}" y="${n(y + (1 - p) * 6)}" text-anchor="${o.a || 'middle'}"${o.t ? ` style="font-size:${o.t}px"` : ''} opacity="${n(p)}">${s}</text>`;
 }
 /** peça que viaja de (x1, y1) a (x2, y2) fazendo um arco; `p` é o caminho andado */
 export function viaja(x1: number, y1: number, x2: number, y2: number, s: string | number, p: number, o: OpTexto & { arco?: number; some?: boolean } = {}): string {
   const x = mix(x1, x2, p), y = mix(y1, y2, p) - (o.arco ?? 14) * Math.sin(Math.PI * p);
-  return `<text class="${o.c || 'c-m c-mf'}" x="${n(x)}" y="${n(y)}" text-anchor="${o.a || 'middle'}"${o.t ? ` style="font-size:${o.t}px"` : ''}>${s}</text>`;
+  return `<text class="${o.c || 'c-m c-mf'}" x="${n(meio(x, o))}" y="${n(y)}" text-anchor="${o.a || 'middle'}"${o.t ? ` style="font-size:${o.t}px"` : ''}>${s}</text>`;
 }
 export function ponto(x: number, y: number, p: number, c = 'c-p', r = 5): string {
   if (p <= 0) return '';
   return `<circle class="${c}" cx="${n(x)}" cy="${n(y)}" r="${n(r * (0.4 + 0.6 * p))}" opacity="${n(p)}"/>`;
 }
-/** fração empilhada: numerador, barra e denominador (a barra fica em y e abre do centro: da esquerda, parecia um sinal de menos) */
+/** fração empilhada: numerador, barra e denominador (a barra fica em y, na cor dos números, e abre do centro: da esquerda, parecia um sinal de menos) */
 export function fracao(x: number, y: number, a: string | number, b: string | number, p: number, o: OpTexto & { meia?: number } = {}): string {
   if (p <= 0) return '';
   const m = o.meia ?? 13, t = o.t ?? 26;
-  return txt(x, y - 7, a, p, o) + reta(x - m * p, y, x + m * p, y, 1, 'c-l c-fino') + txt(x, y + t * 0.78, b, p, o);
+  return txt(x, y - 7, a, p, o) + reta(x - m * p, y, x + m * p, y, 1, (o.c || '').includes('c-mf') ? 'c-l c-fino' : 'c-l c-fino c-tinta') + txt(x, y + t * 0.78, b, p, o);
 }
 /** o sinal de raiz em volta de um número de largura `w`, com a base do texto em y */
 export function raiz(x: number, y: number, w: number, p: number, c = 'c-l c-fino'): string {
@@ -77,6 +79,8 @@ export function seta(x1: number, y1: number, x2: number, y2: number, p: number, 
 export function grupo(dentro: string, dx: number, dy: number, g = 0, cx = 0, cy = 0): string {
   return `<g transform="translate(${n(dx)} ${n(dy)})${g ? ` rotate(${n(g)} ${n(cx)} ${n(cy)})` : ''}">${dentro}</g>`;
 }
+/** a cena inteira no meio do quadro: anda (dx, dy) sem mexer nas medidas de dentro (valores medidos pela tinta do quadro final) */
+export const noMeio = (c: Cena, dx: number, dy: number): Cena => ({ ...c, quadro: (s) => grupo(c.quadro(s), dx, dy) });
 /** setor de círculo: centro, raio e ângulos em graus, no sentido anti-horário a partir da direita */
 export function setor(cx: number, cy: number, r: number, a0: number, a1: number): string {
   const pt = (a: number) => `${n(cx + r * Math.cos((a * Math.PI) / 180))} ${n(cy - r * Math.sin((a * Math.PI) / 180))}`;
@@ -85,5 +89,6 @@ export function setor(cx: number, cy: number, r: number, a0: number, a1: number)
 /** a letra pi à mão, inclinada como a conta (a fonte da conta não tem essa letra): `x` é o meio e `y` a base, como nos textos */
 export function letraPi(x: number, y: number, p: number, c = 'c-l c-fino c-tinta', t = 1): string {
   if (p <= 0) return '';
+  x -= 2.8 * t; // a mesma volta dos textos à mão
   return `<path class="${c}" opacity="${n(p)}" d="M${n(x - 6 * t)} ${n(y - 11 * t)}q${n(2 * t)} ${n(-3 * t)} ${n(5 * t)} ${n(-2.4 * t)}l${n(10 * t)} ${n(-0.6 * t)}M${n(x - 0.5 * t)} ${n(y - 13 * t)}q${n(-1 * t)} ${n(8 * t)} ${n(-5 * t)} ${n(13 * t)}M${n(x + 5.5 * t)} ${n(y - 13.6 * t)}q${n(-3 * t)} ${n(9 * t)} ${n(-1.5 * t)} ${n(12.4 * t)}q${n(1.4 * t)} ${n(2 * t)} ${n(4 * t)} ${n(-0.6 * t)}"/>`;
 }

@@ -155,11 +155,16 @@ export function topicoParaAbrir(c: CasaMateria): TopicoGeral | null {
   return (c.topicos.find((t) => !t.feito) || c.topicos[0])?.t || null;
 }
 
-/** Tópico que "Continuar" abre: o último aberto no livro; sem histórico, o primeiro ainda não estudado da casa atual. */
+/** Tópico que "Continuar" abre: o último aberto, se ainda não foi estudado; senão, o primeiro por estudar da casa atual em
+ *  diante (e, no fim do caminho, desde o começo). */
 export function topicoParaContinuar(mi: MateriaInteira): TopicoGeral | null {
   const a = mi.atual;
   if (!a) return null;
-  return a.topicos.find((t) => t.aqui)?.t || topicoParaAbrir(a);
+  const aqui = a.topicos.find((t) => t.aqui);
+  if (aqui && !aqui.feito) return aqui.t;
+  // da casa atual em diante e, se for o caso, de volta ao começo
+  const fila = [...mi.casas.slice(a.n - 1), ...mi.casas.slice(0, a.n - 1)].flatMap((c) => c.topicos);
+  return (fila.find((t) => !t.feito) || aqui || a.topicos[0])?.t || null;
 }
 
 /* ============================================================ o anel de casas */
