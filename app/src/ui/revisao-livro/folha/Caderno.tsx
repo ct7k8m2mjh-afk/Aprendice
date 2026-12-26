@@ -9,6 +9,7 @@ import { podeGirar, svgDaFigura, alturaDaFigura, descricaoDaFigura, medidasDoCic
 import type { ExemploFolha, FigFolha, FigViva } from '../../../logica/folha';
 import { reduz } from '../comum';
 import { htmlFolha } from './html';
+import { assiste, type Sessao } from './assistir';
 
 /** nomes de classe da folha: todos levam o prefixo fo- */
 export const kf = (...n: (string | false | null | undefined)[]): string => n.filter(Boolean).map((x) => (x as string).split(' ').filter(Boolean).map((y) => 'fo-' + y).join(' ')).join(' ');
@@ -145,9 +146,12 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
   );
 }
 
-/** O exemplo: a pergunta e os passos numerados; à esquerda o que fazer, à direita a conta. Cada passo ocupa pautas inteiras. */
+/** O exemplo: a pergunta e os passos numerados; à esquerda o que fazer, à direita a conta. Cada passo ocupa pautas inteiras.
+ *  "Assistir" (no título da parte) faz os passos entrarem um de cada vez, com os números andando de uma linha para a outra. */
 export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: Mesa }) {
-  const ref = useRef<HTMLOListElement>(null);
+  const ref = useRef<HTMLOListElement>(null), cx = useRef<HTMLDivElement>(null), ses = useRef<Sessao | null>(null);
+  const [toca, setToca] = useState(false);
+  const para = () => { ses.current?.para(); ses.current = null; setToca(false); };
   useLayoutEffect(() => {
     // a pergunta ocupa meia pauta em cima, meia embaixo e um número inteiro de linhas no meio
     const q = ref.current?.previousElementSibling as HTMLElement | null;
@@ -156,11 +160,18 @@ export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: M
       const alt = Math.max((l.children[1] as HTMLElement).offsetHeight, (l.children[2] as HTMLElement).offsetHeight);
       l.style.height = alt > 62 ? Math.ceil(alt / 30) * 30 + 'px' : '';
     });
+    return () => { ses.current?.para(); ses.current = null; setToca(false); };
   }, [e, M]);
+  const clica = () => { if (toca) { para(); return; } if (!cx.current) return; setToca(true); ses.current = assiste(cx.current, e.passos, () => { ses.current = null; setToca(false); }); };
   return (
-    <div className="fo-ex">
-      <T tag="div" c="q" t={e.p} toks={toks} />
-      <ol ref={ref}>{e.passos.map((p, i) => <li key={i}><i>{i + 1}</i><T t={p.faz} toks={toks} /><T tag="div" c="conta" t={p.conta} mao /></li>)}</ol>
-    </div>
+    <>
+      <div className="fo-ex-t"><h2>Exemplo</h2>
+        {!reduz() && <button type="button" className="fo-bt-ver" onClick={clica}>{toca ? <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z" /></svg> : <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 1.2v9.6L10.6 6z" /></svg>}{toca ? 'Mostrar tudo' : 'Assistir'}</button>}
+      </div>
+      <div className="fo-ex" ref={cx}>
+        <T tag="div" c="q" t={e.p} toks={toks} />
+        <ol ref={ref}>{e.passos.map((p, i) => <li key={i}><i>{i + 1}</i><T t={p.faz} toks={toks} /><T tag="div" c="conta" t={p.conta} mao /></li>)}</ol>
+      </div>
+    </>
   );
 }

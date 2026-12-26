@@ -32,7 +32,11 @@ export interface Controle {
 const CURVA = 'cubic-bezier(.4,0,.2,1)';
 const VOO = 'cubic-bezier(.45,0,.25,1)';
 
-export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro, k: number, vel = 1): Controle {
+/** Quem desenha a conta de outro jeito (a página do livro de revisão, ui/revisao-livro/folha/assistir.ts) diz onde estão as
+ *  peças de cada linha e a escala da tela (`zoom`: as medidas do navegador vêm na escala da janela, o movimento é na da folha). */
+export interface OpAnima { zoom?: number; linha?: (l: number) => HTMLElement | null; termos?: (l: number) => HTMLElement[]; /** tempo para ler o que o passo faz, antes de a conta andar (ms) */ leitura?: number }
+
+export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro, k: number, vel = 1, op: OpAnima = {}): Controle {
   const vivas: Animation[] = [];
   const fantasmas: HTMLElement[] = [];
   let acabou = false;
@@ -57,12 +61,14 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
   const caneta = css.getPropertyValue('--cad-caneta').trim() || '#C0392B';
   const papel = css.getPropertyValue('--cad-papel').trim() || '#FBF7EA';
   const marcaCor = css.getPropertyValue('--cad-marca').trim() || '#FFE36E';
-  const rf = folha.getBoundingClientRect();
+  const z = op.zoom || 1;
+  const caixa = (el: HTMLElement) => { const r = el.getBoundingClientRect(); return z === 1 ? r : new DOMRect(r.x / z, r.y / z, r.width / z, r.height / z); };
+  const rf = caixa(folha);
   const camada = folha.querySelector<HTMLElement>('.ra-fantasmas') || folha;
 
   // tudo é medido ANTES de qualquer animação (o layout é o final e não muda: só transform/opacity mexem)
   const elDe = (r: Ref): HTMLElement | null => {
-    const t = folha.querySelector<HTMLElement>(`[data-l="${r.l}"] [data-i="${r.i}"]`);
+    const t = op.termos ? op.termos(r.l).find((e) => e.dataset.i === String(r.i)) : folha.querySelector<HTMLElement>(`[data-l="${r.l}"] [data-i="${r.i}"]`);
     // termo de um passo fora da página (resolução em partes, painel do computador): não há de onde voar; é escrito
     if (!t || !t.getClientRects().length) return null;
     if (!r.p) return t;
@@ -70,7 +76,6 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
     if (r.s == null) return parte;
     return parte.querySelector<HTMLElement>(`:scope > [data-s="${r.s}"]`) || parte;
   };
-  const caixa = (el: HTMLElement) => el.getBoundingClientRect();
 
   const passo = rt.passos[k];
   const faz = passoEl.querySelector('.ra-faz');
@@ -79,7 +84,7 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
 
   // o passo entra
   anima(passoEl, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: CURVA });
-  if (faz) t += 260;
+  if (op.leitura != null) t += op.leitura; else if (faz) t += 260;
 
   const segue = (el: Element, quando: number) => {
     // acompanha a escrita: rola até a linha quando ela começa (respeita pausa: é uma animação vazia)
@@ -125,7 +130,7 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
 
   for (const l of passo.linhas) {
     const L = rt.linhas[l];
-    const linhaEl = passoEl.querySelector<HTMLElement>(`[data-l="${l}"]`);
+    const linhaEl = op.linha ? op.linha(l) : passoEl.querySelector<HTMLElement>(`[data-l="${l}"]`);
     if (!linhaEl) continue;
     // o que se cancela e a conta dos dados não escreve (N5): as linhas de antes são escritas, os termos riscados e,
     // na soma, o traço passa; depois vem a linha dos dados
@@ -174,7 +179,7 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
     let t = t0;
     const L = rt.linhas[l];
     const porI = new Map<number, HTMLElement>();
-    linhaEl.querySelectorAll<HTMLElement>('[data-i]').forEach((e) => porI.set(Number(e.dataset.i), e));
+    (op.termos ? op.termos(l) : [...linhaEl.querySelectorAll<HTMLElement>('[data-i]')]).forEach((e) => porI.set(Number(e.dataset.i), e));
     const ordem = [...porI.keys()].sort((a, b) => a - b);
     const naFaixa = (x: number) => L.planos.find((p) => x >= p.ini && x < p.fim);
     let q = 0;
