@@ -166,7 +166,7 @@ export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: M
   return (
     <>
       <div className="fo-ex-t"><h2>Exemplo</h2>
-        {!reduz() && <button type="button" className="fo-bt-ver" onClick={clica}>{toca ? <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z" /></svg> : <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 1.2v9.6L10.6 6z" /></svg>}{toca ? 'Mostrar tudo' : 'Assistir'}</button>}
+        {!reduz() && <button type="button" className="fo-bt-ver" onClick={clica}>{toca ? <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 1.2v9.6L8 6zM8.6 1.2h2v9.6h-2z" /></svg> : <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 1.2v9.6L10.6 6z" /></svg>}{toca ? 'Mostrar tudo' : 'Assistir'}</button>}
       </div>
       <div className="fo-ex" ref={cx}>
         <T tag="div" c="q" t={e.p} toks={toks} />

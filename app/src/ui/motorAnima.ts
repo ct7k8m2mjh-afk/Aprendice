@@ -34,7 +34,7 @@ const VOO = 'cubic-bezier(.45,0,.25,1)';
 
 /** Quem desenha a conta de outro jeito (a página do livro de revisão, ui/revisao-livro/folha/assistir.ts) diz onde estão as
  *  peças de cada linha e a escala da tela (`zoom`: as medidas do navegador vêm na escala da janela, o movimento é na da folha). */
-export interface OpAnima { zoom?: number; linha?: (l: number) => HTMLElement | null; termos?: (l: number) => HTMLElement[]; /** tempo para ler o que o passo faz, antes de a conta andar (ms) */ leitura?: number }
+export interface OpAnima { zoom?: number; linha?: (l: number) => HTMLElement | null; termos?: (l: number) => HTMLElement[]; /** tempo para ler o que o passo faz, antes de a conta andar (ms) */ leitura?: number; /** o que voa leva um contorno da cor do papel, e não um fundo */ contorno?: boolean }
 
 export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro, k: number, vel = 1, op: OpAnima = {}): Controle {
   const vivas: Animation[] = [];
@@ -126,7 +126,9 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
     fantasmas.push(g);
     return g;
   };
-  const halo = (on: boolean): Keyframe => (on ? { backgroundColor: papel, boxShadow: `0 0 0 3px ${papel}` } : { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' });
+  // contorno só na letra: as peças andam perto umas das outras (linhas próximas) e o fundo de uma taparia a vizinha
+  const contorno = `0 0 2px ${papel}, 0 0 2px ${papel}, 0 0 3px ${papel}, 0 0 3px ${papel}, 0 0 4px ${papel}`;
+  const halo = (on: boolean): Keyframe => op.contorno ? { textShadow: on ? contorno : '0 0 0 transparent' } : (on ? { backgroundColor: papel, boxShadow: `0 0 0 3px ${papel}` } : { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' });
 
   for (const l of passo.linhas) {
     const L = rt.linhas[l];

@@ -136,7 +136,7 @@ export function assiste(caixa: HTMLElement, passos: { faz: string }[], aoFim: ()
     for (let k = 0; k < lis.length; k++) {
       if (!vivo) return;
       lis[k].style.visibility = '';
-      ctl = animaPasso(lis[k], caixa, roteiro, k, 1, { zoom: z, leitura: Math.min(1500, 450 + passos[k].faz.length * 13), linha: (l) => dono.get(l)?.conta || null, termos: (l) => dono.get(l)?.termos || [] });
+      ctl = animaPasso(lis[k], caixa, roteiro, k, 1, { zoom: z, contorno: true, leitura: Math.min(1500, 450 + passos[k].faz.length * 13), linha: (l) => dono.get(l)?.conta || null, termos: (l) => dono.get(l)?.termos || [] });
       if (!(await ctl.fim) || !vivo) return;
       contas[k].querySelectorAll('u.fo-r').forEach((r) => r.classList.add('fo-acesa'));
       if (!(await espera(k < lis.length - 1 ? 650 : 900, () => vivo))) return;
