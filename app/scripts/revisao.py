@@ -297,6 +297,18 @@ def imagem_geral(m, tid):
     return None
 
 
+def paginas_do_topico(m, t):
+    """Páginas duplas do tópico (folhas/<id>.json), em ordem, para a busca do livro achar a página e abrir nela: o título e,
+    quando houver, os termos de busca só daquela página (busca_paginas do geral.json: {"3": ["custo e receita"]})."""
+    onde, extras = f'docs/revisao/{m}/geral.json: {t["id"]}', dict(t.get('busca_paginas') or {})
+    f = os.path.join(FONTE, m, 'folhas', t['id'] + '.json')
+    fs = (ler(f).get('folhas') or []) if os.path.exists(f) else []
+    fora = [k for k in extras if not (k.isdigit() and 1 <= int(k) <= len(fs))]
+    if fora:
+        raise ErroRevisao(f'{onde}: busca_paginas de página que não existe ({", ".join(fora)})')
+    return [{'t': x.get('titulo', ''), **({'b': extras[str(i)]} if extras.get(str(i)) else {})} for i, x in enumerate(fs, 1)]
+
+
 def geral_materia(m, saida):
     """docs/revisao/<m>/geral.json -> public/conteudo/<m>/revisao/geral.json (só os campos do site). Imagem do dono,
     quando existe, vira WebP em revisao/geral/<id>.webp e entra em imagem.img; sem ela, o site mostra o aviso
@@ -321,6 +333,9 @@ def geral_materia(m, saida):
         x['subs'] = list(x['subs'] or [])
         x['busca'] = list(x['busca'] or [])
         x['pegadinha'] = x['pegadinha'] or ''
+        pags = paginas_do_topico(m, t)
+        if pags:
+            x['pags'] = pags
         im = t.get('imagem') or {}
         img = {'descricao': im.get('descricao', '')}
         # Matemática e Inglês não têm falta_imagem: a ausência vale "imagem ainda não feita"
