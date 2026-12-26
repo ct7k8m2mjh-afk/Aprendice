@@ -103,6 +103,12 @@ export function assiste(caixa: HTMLElement, passos: { faz: string }[], aoFim: ()
   // o que está desenhado, lido como conta; o motor monta o roteiro a partir disso
   const sinais = contas.map((c) => { const s: Sinal[] = []; c.childNodes.forEach((x) => le(x, s)); return s; });
   const rt: Roteiro = montaRoteiro({ passos: passos.map((p, i) => ({ faz: p.faz, conta: txt(sinais[i]), porque: '' })) } as unknown as Parameters<typeof montaRoteiro>[0], 'mat');
+  // duas linhas no mesmo passo são contas separadas (o teste de cada lado, duas medidas): uma não nasce da outra, então a
+  // segunda é escrita. Números só viajam de um passo para o seguinte ou dentro da própria linha
+  rt.passos.forEach((p) => p.linhas.forEach((l) => {
+    const vizinha = (x: number) => x !== l && p.linhas.includes(x);
+    rt.linhas[l].planos = rt.linhas[l].planos.filter((q) => ![...Object.values(q.entradas).flatMap((e) => e.de), ...q.riscos].some((r) => vizinha(r.l)));
+  }));
   const riscos = new Set<string>();
   rt.linhas.forEach((L) => L.planos.forEach((p) => p.riscos.forEach((r) => riscos.add(`${r.l}:${r.i}:${r.p || ''}:${r.s ?? ''}`))));
   const linhas: LinhaRot[] = rt.linhas.map((L) => ({ ...L, conta: true, diagrama: undefined, pre: undefined, cruza: undefined, reacao: undefined, nota: undefined, marca: undefined }));
