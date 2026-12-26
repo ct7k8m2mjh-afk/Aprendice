@@ -9,7 +9,10 @@ import { cortaExemplo, leExemplo } from '../ui/revisao-livro/folha/assistir';
 
 const D = resolve(__dirname, '../../../docs/revisao/mat/folhas');
 type Ex = { p: string; passos: { faz: string; conta: string }[] };
-const exemplos = readdirSync(D).filter((f) => f.endsWith('.json')).flatMap((f) => (JSON.parse(readFileSync(join(D, f), 'utf-8')).folhas as { exemplo?: Ex }[]).flatMap((x, i): [string, Ex][] => (x.exemplo ? [[`${f.slice(0, -5)} p${i + 1}`, x.exemplo]] : [])));
+const folhas = readdirSync(D).filter((f) => f.endsWith('.json')).flatMap((f) => (JSON.parse(readFileSync(join(D, f), 'utf-8')).folhas as { exemplo?: Ex }[]).map((x, i): [string, Ex | undefined] => [`${f.slice(0, -5)} p${i + 1}`, x.exemplo]));
+const L = resolve(D, '../licoes');
+const paradas = readdirSync(L).filter((f) => f.endsWith('.json')).flatMap((f) => (JSON.parse(readFileSync(join(L, f), 'utf-8')).blocos as { id: string; exemplo?: Ex }[]).map((x): [string, Ex | undefined] => [`${f.slice(0, -5)} ${x.id}`, x.exemplo]));
+const exemplos = [...folhas, ...paradas].filter((x): x is [string, Ex] => !!x[1]?.passos);
 const desenha = (e: Ex) => e.passos.map((p) => { const d = document.createElement('div'); d.innerHTML = htmlFolha(p.conta, { mao: true }); return d; });
 
 /** o que se vê fora de qualquer peça (apareceria antes da hora) */
@@ -27,7 +30,7 @@ function solto(c: HTMLElement): string {
 }
 
 describe('Assistir: a conta do exemplo', () => {
-  it('em todas as páginas, cada sinal da conta fica dentro de uma peça e o texto não muda', () => {
+  it('em todas as páginas e paradas, cada sinal da conta fica dentro de uma peça e o texto não muda', () => {
     const ruins: string[] = [];
     for (const [id, e] of exemplos) {
       const c = desenha(e), antes = c.map((x) => x.textContent);

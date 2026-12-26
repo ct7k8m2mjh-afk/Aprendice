@@ -80,7 +80,8 @@ function prepara(L: LinhaRot, l: number, s: Sinal[], riscos: Set<string>) {
       // a fração desta conta é a de fora: a do numerador vem antes no texto
       const frs = s.slice(a, b).filter((x) => x.ch === '/' && x.peca).map((x) => x.peca as HTMLElement);
       const fr = frs.find((x) => frs.every((y) => x === y || x.contains(y)));
-      if (!fr) { embrulha(s, a, b, { i: String(i) }); continue; }
+      // duas frações numa peça só do motor ("1/2 ÷ √3/2"): vão juntas, da primeira à última
+      if (!fr) { if (frs.length) embrulha(frs.map((peca) => ({ ch: '', peca })), 0, frs.length, { i: String(i) }); else embrulha(s, a, b, { i: String(i) }); continue; }
       const barra = s.findIndex((x, k) => k >= a && x.peca === fr);
       const partes = [...fr.querySelectorAll<HTMLElement>(':scope > i')];
       ([['n', t.nt, a, barra], ['d', t.dt, barra + 1, b]] as [string, Tok[] | undefined, number, number][]).forEach(([q, ts, de, ate], k) => {
@@ -168,7 +169,7 @@ const espera = (ms: number, vivo: () => boolean) => new Promise<boolean>((r) => 
 
 /** toca o exemplo inteiro. `caixa` = a caixa do exemplo; `aoFim` = terminou sozinho */
 export function assiste(caixa: HTMLElement, passos: { faz: string }[], aoFim: () => void): Sessao {
-  const lis = [...caixa.querySelectorAll<HTMLElement>('ol > li')], contas = lis.map((li) => li.children[2] as HTMLElement);
+  const lista = caixa.querySelector<HTMLElement>('ol')!, lis = [...lista.querySelectorAll<HTMLElement>(':scope > li')], contas = lis.map((li) => li.children[2] as HTMLElement);
   const antes = contas.map((c) => c.innerHTML);
   let vivo = true, ctl: Controle | null = null;
   const fantasmas = document.createElement('div'); fantasmas.className = 'ra-fantasmas'; caixa.appendChild(fantasmas);
@@ -176,8 +177,11 @@ export function assiste(caixa: HTMLElement, passos: { faz: string }[], aoFim: ()
     vivo = false; ctl?.cancela();
     contas.forEach((c, i) => { c.innerHTML = antes[i]; });
     lis.forEach((li) => { li.style.opacity = ''; });
+    lista.style.gridTemplateColumns = '';
     fantasmas.remove(); caixa.classList.remove('fo-tocando');
   };
+  // a largura das colunas fica a de agora: cortar a conta muda frações de pixel, e o texto de um passo podia quebrar em mais uma linha
+  lista.style.gridTemplateColumns = getComputedStyle(lista).gridTemplateColumns;
   const { roteiro, dono } = cortaExemplo(contas, passos);
   caixa.classList.add('fo-tocando');
   // escondidos só para os olhos: o leitor de tela continua lendo todos os passos

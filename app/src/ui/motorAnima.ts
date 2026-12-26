@@ -286,13 +286,25 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
         if (cruza) ordemCruza++;
         ultimo = Math.max(ultimo, atraso + DUR + 260);
       }
+      // no livro, termos vizinhos que atravessam andam em bloco ("− 2x", "(10 − x)"): um atrás do outro, eles se embolavam no vão
+      const vizinho = (a: HTMLElement, b: HTMLElement) => {
+        const [k, mesmo] = a.dataset.s != null && b.dataset.s != null ? ['s', a.parentElement === b.parentElement] : ['i', a.dataset.i != null && b.dataset.i != null];
+        const d = Number(b.dataset[k as string]) - Number(a.dataset[k as string]);
+        return !!mesmo && d > 0 && d <= 2;
+      };
+      let bloco: { ult: HTMLElement; T: DOMRect } | null = null;
       for (const m of medidas) {
         if (nasce(m)) continue;
         const T = rects.get(m.el)!;
         const S = rects.get(m.de[0])!;
         const cruza = m.atravessa;
-        const dx = S.left - T.left, dy = S.top - T.top;
-        const vao = !!op.livro && cruza && Math.abs(dy) > 24;
+        const dy = S.top - T.top, vao = !!op.livro && cruza && Math.abs(dy) > 24;
+        if (!vao) bloco = null;
+        else if (bloco && vizinho(bloco.ult, m.el)) { ordemCruza--; bloco.ult = m.el; }
+        else bloco = { ult: m.el, T };
+        // vários termos saindo de uma peça só (o denominador inteiro; o sinal, que sai do próprio número): saem lado a lado, como vão ficar
+        const irmaos = vao ? medidas.filter((x) => x.de.length === 1 && x.de[0] === m.de[0] && x.atravessa) : [m];
+        const dx = S.left - (irmaos.length > 1 ? rects.get((irmaos.find((x) => x.antes == null) || irmaos[0]).el)! : T).left;
         const atraso = base + (vao ? DUR * .6 : 0) + (cruza ? ordemCruza * 220 : 0);
         // na mesma linha do livro, o termo passa por cima do "=" que já está escrito
         const alto = cruza ? -Math.max(26, Math.min(56, Math.abs(dx) * .18)) : op.livro && Math.abs(dy) < 24 && Math.abs(dx) > 30 ? -24 : -6;
@@ -301,9 +313,10 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
           const yv = Math.sign(dy) * Math.min(Math.abs(dy), 60) / 2, pos = (x: number, y: number, k = 1) => `translate(${x}px,${y}px)${k === 1 ? '' : ` scale(${k})`}`;
           const cor = { color: caneta };
           // quem vai para baixo da fração chega pela direita dela: descendo reto, passaria por cima do número de cima
-          const den = m.el.closest<HTMLElement>('[data-p="d"]')?.parentElement, lado = den ? caixa(den).right - T.left + 4 : 0;
+          const den = m.el.closest<HTMLElement>('[data-p="d"]')?.parentElement, lado = den ? caixa(den).right - bloco!.T.left + 4 : 0;
           if (m.antes != null) {
-            const g = fantasma(m.el, m.antes, S), gx = T.left - S.left;
+            // o sinal sai do lado esquerdo do número, e não de cima dele
+            const g = fantasma(m.el, m.antes, new DOMRect(T.left + dx, S.top, T.width, S.height)), gx = -dx;
             anima(g, [
               { opacity: 0, transform: 'none', offset: 0, ...cor, ...halo(true) }, { opacity: 1, transform: 'none', offset: .02, ...cor, ...halo(true) },
               { opacity: 1, transform: pos(0, yv - dy), offset: .3, ...cor, ...halo(true) }, { opacity: 1, transform: pos(gx / 2, yv - dy), offset: .5, ...cor, ...halo(true) },
@@ -317,7 +330,7 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
           } else {
             anima(m.el, [
               { opacity: 0, transform: pos(dx, dy), offset: 0, ...cor, ...halo(true) }, { opacity: 1, transform: pos(dx, dy), offset: .02, ...cor, ...halo(true) },
-              { opacity: 1, transform: pos(dx, yv), offset: .3, ...cor, ...halo(true) }, { opacity: 1, transform: pos(lado, yv), offset: den ? .62 : .74, ...cor, ...halo(true) },
+              { opacity: 1, transform: pos(dx, yv), offset: .3, ...cor, ...halo(true) }, ...(den ? [] : [.5, .57].map((offset) => ({ opacity: 1, transform: pos(dx / 2, yv), offset, ...cor, ...halo(true) }))), { opacity: 1, transform: pos(lado, yv), offset: den ? .62 : .76, ...cor, ...halo(true) },
               ...(den ? [{ opacity: 1, transform: pos(lado, 0), offset: .84, ...cor, ...halo(true) }] : []),
               { opacity: 1, transform: 'none', offset: .97, ...cor, ...halo(true) }, { opacity: 1, transform: 'none', offset: 1, ...cor, ...halo(false) },
             ], { duration: DUR, delay: atraso, easing: 'linear' });
