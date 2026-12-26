@@ -32,7 +32,7 @@ export function Parada({ s, marca }: { s: Spread; /** palavras da busca a destac
     const sel = typeof getSelection === 'function' ? getSelection() : null;
     if (!sel || !sel.rangeCount || sel.isCollapsed || !raiz.current) return null;
     const r = sel.getRangeAt(0);
-    const ps = [...raiz.current.querySelectorAll<HTMLElement>('.fo-folha [data-i]')].flatMap((p): [number, [number, number]][] => { const f = faixaEm(p, r); return f ? [[+p.dataset.i!, f]] : []; });
+    const ps = [...raiz.current.querySelectorAll<HTMLElement>('.fo-folha [data-i]:not(.fo-ex *)')].flatMap((p): [number, [number, number]][] => { const f = faixaEm(p, r); return f ? [[+p.dataset.i!, f]] : []; });
     return ps.length ? { r, ps } : null;
   };
   const passaMarca = (ps: [number, [number, number]][]) => {

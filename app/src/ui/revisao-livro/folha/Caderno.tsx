@@ -162,11 +162,19 @@ export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: M
     });
     return () => { ses.current?.para(); ses.current = null; setToca(false); };
   }, [e, M]);
+  // enquanto toca: Esc mostra tudo (sem sair do livro), e ligar "reduzir movimento" para a animação
+  useEffect(() => {
+    if (!toca) return;
+    const esc = (ev: KeyboardEvent) => { if (ev.key === 'Escape') { ev.preventDefault(); para(); } };
+    const mq = matchMedia('(prefers-reduced-motion: reduce)'), menos = () => { if (mq.matches) para(); };
+    addEventListener('keydown', esc, true); mq.addEventListener('change', menos);
+    return () => { removeEventListener('keydown', esc, true); mq.removeEventListener('change', menos); };
+  }, [toca]);
   const clica = () => { if (toca) { para(); return; } if (!cx.current) return; setToca(true); ses.current = assiste(cx.current, e.passos, () => { ses.current = null; setToca(false); }); };
   return (
     <>
       <div className="fo-ex-t"><h2>Exemplo</h2>
-        {!reduz() && <button type="button" className="fo-bt-ver" onClick={clica}>{toca ? <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 1.2v9.6L8 6zM8.6 1.2h2v9.6h-2z" /></svg> : <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 1.2v9.6L10.6 6z" /></svg>}{toca ? 'Mostrar tudo' : 'Assistir'}</button>}
+        {!reduz() && <button type="button" className="fo-bt-ver" onClick={clica} aria-label={toca ? 'Mostrar tudo do exemplo' : 'Assistir ao exemplo'}>{toca ? <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 1.2v9.6L8 6zM8.6 1.2h2v9.6h-2z" /></svg> : <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 1.2v9.6L10.6 6z" /></svg>}{toca ? 'Mostrar tudo' : 'Assistir'}</button>}
       </div>
       <div className="fo-ex" ref={cx}>
         <T tag="div" c="q" t={e.p} toks={toks} />
