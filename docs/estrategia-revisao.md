@@ -3,6 +3,8 @@
 Pedido do dono (06/11/2026): uma estratégia de revisão que só o Aprendice tenha e que leve o aluno à aprovação em qualquer vestibular com mais eficiência que qualquer concorrente.
 Base: pesquisa de concorrentes e de evidência científica em `docs/pesquisa/estrategia-revisao-pesquisa.md` (fontes com link). Este documento é a especificação para o site; cada parte cita a evidência que a sustenta.
 
+**Ordem do trabalho (dono, 26/12/2026):** Matemática primeiro, até ficar perfeita; as outras matérias só com a ordem dele.
+
 ## A ideia em uma frase
 O aluno não "relê a matéria": ele **tenta lembrar antes de ver**, recebe a correção no ponto exato do raciocínio que falhou, e o site decide **quando cada coisa volta**, contando a partir da data da prova dele, até o domínio ser comprovado em questões diferentes.
 
