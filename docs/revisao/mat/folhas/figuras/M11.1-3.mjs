@@ -1,20 +1,17 @@
-/** Um quadrado de 1 m por 1 m com 1 mm de água em cima é a mesma água de um cubo de 10 cm: 1 litro. */
-import { texto, seg } from './ferramentas.mjs';
-import { cav, caixa, meio } from './M11.1.mjs';
-export const desc = 'Chuva cai em um quadrado de chão de 1 metro por 1 metro e deixa uma camada de água de 1 milímetro. Essa água cabe em um cubo de 10 centímetros de aresta: é 1 litro.';
-export const alturas = [360, 300, 270];
+/** À esquerda, um caminho A-E-G-B no cubo e a marca dele no chão (AC e CB). À direita, a planificação do cubo, com as faces opostas de letra igual. */
+import { texto, area, ponto } from './ferramentas.mjs';
+import { cav, caixa, lig, lin } from './M11.1.mjs';
+export const desc = 'À esquerda, um cubo de base ABCD, com E, F, G e H em cima de A, B, C e D. Um caminho azul sobe de A até E, atravessa o teto até G e desce inclinado até B. A projeção dele no chão são os segmentos AC e CB. À direita, a planificação do cubo em cruz: 6 quadrados, com a mesma letra nas faces opostas.';
+export const alturas = [330, 300, 270, 240];
 export const desenho = (H) => {
-  const nl = H >= 360 ? 5 : H >= 300 ? 3 : 2, yb = H >= 360 ? 295 : H >= 300 ? 235 : 205, s = 262, P = cav(48, yb, s), e = .05;
-  const chao = caixa(P, 1, 1, e, { cor: 'f-tri' });
-  let o = chao.fundo + chao.frente;
-  const b = meio(P(1, 0, 0), P(1, 1, 0));
-  o += texto(P(.5, 0, 0)[0], yb + 28, '1 m') + texto(b[0] + 12, b[1] + 20, '1 m', { a: 'start', solto: true });
-  const t = P(.5, .5, e); o += texto(t[0], t[1] + 7, 'camada de 1 mm', { c: 'm p semh', solto: true });
-  // a chuva
-  const y0 = P(0, 1, e)[1] - (nl * 28 + 6);
-  for (let k = 0; k < nl; k++) for (let i = 0; i < 7; i++) { const x = 126 + i * 42 + (k % 2) * 21, y = y0 + k * 28; if (x < 408) o += seg(x + 5, y, x, y + 15, 'f-arco'); }
-  o += texto(433, yb - 32, '=', { c: 'm' });
-  const Q = cav(466, yb, 94), c = caixa(Q, 1, 1, 1, { cor: 'f-tri' }), m = Q(.62, 0, .5);
-  o += c.fundo + c.tras + c.frente + texto(m[0] + 4, m[1] + 4, '1 L', { c: 'm p semh', solto: true }) + texto(Q(.5, 0, 0)[0], yb + 28, '10 cm');
+  const s = Math.min((H - 88) / 1.3214, 176), yb = 24 + s * 1.3214 + (H - 88 - s * 1.3214) / 2, P = cav(76, yb, s), q = caixa(P, 1, 1, 1, { cor: 'f-q' }), [A, B, C, D, E, F, G, h] = q.p;
+  let o = q.fundo + area([A, B, C, D], 'f-tc') + q.tras + q.frente + lig(A, C, 'f-cos') + lig(C, B, 'f-cos') + lin([A, E, G, B], 'f-sen') + [A, E, G, B].map((p) => ponto(...p, 'f-A', 5)).join('');
+  const n = (p, dx, dy, t) => texto(p[0] + dx, p[1] + dy, t, { c: 'm', solto: true });
+  o += n(A, -14, 16, 'A') + n(B, 8, 24, 'B') + n(C, 16, 6, 'C') + n(D, -14, -6, 'D') + n(E, -16, 4, 'E') + n(F, -14, 24, 'F') + n(G, 16, 0, 'G') + n(h, -4, -9, 'H');
+  o += texto(116, H - 5, 'caminho', { c: 'p' }) + texto(256, H - 5, 'projeção no chão', { c: 'cos' });
+  // a planificação: 4 faces em fila, com uma de cada lado da 2.ª
+  const c = Math.min((H - 66) / 4, 62), x0 = 502 - c * 1.5, y0 = 8 + (H - 66 - 4 * c) / 2, Q = [[1, 0, 'x'], [1, 1, 'y'], [1, 2, 'x'], [1, 3, 'y'], [0, 1, 'z'], [2, 1, 'z']];
+  for (const [i, j, t] of Q) { const x = x0 + i * c, y = y0 + j * c, r = [[x, y], [x + c, y], [x + c, y + c], [x, y + c]]; o += area(r, t === 'x' ? 'f-tri' : t === 'y' ? 'f-tc' : 'f-q') + lin(r, 'f-r', true) + texto(x + c / 2, y + c / 2 + 8, t, { c: 'm semh', solto: true }); }
+  o += texto(502, H - 5, 'letra igual: faces opostas');
   return o;
 };

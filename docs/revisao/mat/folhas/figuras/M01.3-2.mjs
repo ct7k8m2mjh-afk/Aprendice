@@ -18,7 +18,7 @@ const linha = (x, y, s, { c = 'm', a = 'middle' } = {}) => {
     : texto(x0 + dx, y + dy, t, { c: c + ' semh', a: 'start', solto: true }).replace('<text ', z === 1 ? '<text ' : `<text style="font-size:${((/\bm\b/.test(c) ? 21 : 18) * z).toFixed(1)}px" `)).join('');
 };
 export const desc = 'Escala de 10 ao cubo a 10 à quarta. O meio, em vezes, é 3,16 vezes 10 ao cubo: de cada lado dele se multiplica por 3,16. O número 2 vezes 10 ao cubo fica antes do meio e vai para 10 ao cubo; 4 vezes 10 ao cubo passa do meio e vai para 10 à quarta.';
-export const alturas = [360, 330, 300, 270, 240, 210];
+export const alturas = [300, 270, 240, 210];
 export const desenho = (H) => {
   const y = pauta(H - 98), a = 92, L = 456, X = (v) => a + L * Math.log10(v), m = X(Math.sqrt(10));
   const trecho = (p, q, cor) => seta(p, y + 67, q, y + 67, 'f-ax').replace('class="f-ax"', `class="f-ax" style="stroke:var(--lv-${cor})"`).replace('<polygon ', `<polygon style="fill:var(--lv-${cor})" `);

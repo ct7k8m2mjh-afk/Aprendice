@@ -4,23 +4,22 @@
   {
    "titulo": "Fatorial e número binomial",
    "ideia": [
-    "**Fatorial** (n!) é o número vezes todos os menores que ele, até o 1: [n:4! = 4 · 3 · 2 · 1 = 24].",
+    "**Fatorial** (n!) é o número vezes todos os menores que ele, [n:até o 1]: [n:4! = 4 · 3 · 2 · 1 = 24].",
     "O **número binomial** conta de quantos jeitos se escolhem k coisas entre n."
    ],
    "regra": {
     "conta": "[b:n;k] = $\\frac{n!}{k! · (n − k)!}$",
     "alta": true,
-    "nota": "[n:0! = 1] e [n:1! = 1]. O k vai de 0 até n."
+    "nota": "Leia “n sobre k”. [n:0! = 1] e [n:1! = 1]. O k vai de 0 até n."
    },
    "porque": {
     "tit": "Quando dois binomiais são iguais",
     "txt": [
      "Com o mesmo n: ou os de baixo são iguais, ou eles somam n (são **complementares**: escolher 3 de 8 é deixar 5 fora)."
-    ],
-    "conta": "[b:n;k] = [b:n;p] se k = p ou k + p = n"
+    ]
    },
    "exemplo": {
-    "p": "O binomial de 8 sobre x é igual ao de 8 sobre 3. Quanto vale x?",
+    "p": "Os binomiais 8 sobre x e 8 sobre 3 são iguais. Ache x.",
     "passos": [
      {
       "faz": "Primeiro caso: os de baixo são iguais.",
@@ -28,11 +27,7 @@
      },
      {
       "faz": "Segundo caso: os de baixo somam 8.",
-      "conta": "x + 3 = 8"
-     },
-     {
-      "faz": "Passe o 3 para o outro lado.",
-      "conta": "x = 8 − 3 = [r:5]"
+      "conta": "x + 3 = 8, então x = [r:5]"
      },
      {
       "faz": "Confira: nos dois a conta é a mesma.",
@@ -40,6 +35,12 @@
      }
     ]
    },
+   "mais": [
+    {
+     "tit": "Caminhos na malha",
+     "txt": "Andar 4 quadras para a direita e 3 para cima são 7 passos. Escolha quais 3 sobem: [n:$C_{7,3}$ = 35] caminhos."
+    }
+   ],
    "cuidado": "0! é 1, e não 0. Por isso escolher 0 coisas, ou todas as n, dá 1 jeito só.",
    "fig": {
     "tipo": "svg",
@@ -166,6 +167,10 @@
     {
      "tit": "Soma dos coeficientes",
      "txt": "Troque cada letra por 1. Em $(3x − 1)^{5}$: [n:$(3 − 1)^{5}$ = $2^{5}$ = 32]."
+    },
+    {
+     "tit": "Com sinal de menos",
+     "txt": "Em $(x − 2)^{5}$, o b é −2, com o sinal: [n:$(−2)^{3}$ = −8] e [n:$(−2)^{4}$ = 16]."
     }
    ],
    "cuidado": "O termo de ordem p + 1 usa p, e não p + 1. No 4.º termo, [n:p = 3].",

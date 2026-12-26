@@ -23,6 +23,6 @@ export const desenho = (H) => {
   o += seg(44, yr, 596, yr) + seg(44, ys, 596, ys) + seg(X(topo), topo, X(Math.min(yf, ys + 95)), Math.min(yf, ys + 95));
   o += texto(588, yr - 10, 'r', { c: 'm', solto: true }) + texto(588, ys - 10, 's', { c: 'm', solto: true }) + texto(X(topo) + 16, topo + 14, 't', { c: 'm', solto: true });
   const b = (yr + ys) / 2 - 30;
-  o += texto(310, b + 7, '1, 3, 5 e 7: iguais', { c: 'm p', a: 'start', solto: true }) + texto(310, b + 37, '2, 4, 6 e 8: iguais', { c: 'm cos', a: 'start', solto: true }) + texto(310, b + 67, 'azul + terracota = 180°', { c: 'm', a: 'start', solto: true });
+  o += texto(310, b + 7, '1, 3, 5 e 7: iguais', { c: 'm p', a: 'start', solto: true }) + texto(310, b + 37, '2, 4, 6 e 8: iguais', { c: 'm cos', a: 'start', solto: true }) + texto(310, b + 67, 'um de cada cor: 180°', { c: 'm', a: 'start', solto: true });
   return o;
 };

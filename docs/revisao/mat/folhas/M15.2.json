@@ -130,6 +130,10 @@
     {
      "tit": "Quando há zeros",
      "txt": "A diagonal que tem um 0 dá 0. Se tudo embaixo da diagonal principal é 0, sobra só ela: o determinante é o produto dos três números dela."
+    },
+    {
+     "tit": "Com uma letra na matriz",
+     "txt": "A conta é a mesma e vira uma equação. Se as linhas são [n:(x, 3)] e [n:(2, 4)] e o determinante é 10: [n:x · 4 − 2 · 3 = 10], e [n:x = 4]."
     }
    ],
    "cuidado": "A regra de Sarrus só vale para 3 × 3. Numa matriz 4 × 4, use Laplace."
@@ -140,7 +144,7 @@
     "**Laplace** troca um determinante grande por outros menores. Escolha a fila (linha ou coluna) com mais zeros."
    ],
    "regra": {
-    "txt": "Some cada número da fila vezes o cofator.",
+    "txt": "Some cada número da fila vezes o cofator dele.",
     "nota": "**Cofator**: risque a linha i e a coluna j do número, calcule o determinante que sobra e multiplique por [n:$(−1)^{i + j}$]."
    },
    "fig": {
@@ -203,12 +207,16 @@
       "conta": "det A = 4 · cofator"
      },
      {
-      "faz": "O 4 está na linha 2, coluna 2. Risque as duas e calcule.",
-      "conta": "$(−1)^{2 + 2}$ · [d:1|3;5|7] = 7 − 15 = −8"
+      "faz": "O 4 está na linha 2, coluna 2.",
+      "conta": "$(−1)^{2 + 2}$ = $(−1)^{4}$ = 1"
+     },
+     {
+      "faz": "Risque essa linha e essa coluna. Calcule o que sobra.",
+      "conta": "[d:1|3;5|7] = 7 − 15 = −8"
      },
      {
       "faz": "Multiplique.",
-      "conta": "det A = 4 · (−8) = [r:−32]"
+      "conta": "4 · 1 · (−8) = [r:−32]"
      }
     ]
    },

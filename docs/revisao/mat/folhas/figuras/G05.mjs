@@ -1,8 +1,8 @@
 import { texto, ponto, seg, plano } from './ferramentas.mjs';
 export const desc = 'Plano com os seis pontos de A × B: x igual a 1, 2 ou 3 e y igual a 1 ou 2. Os pontos (1, 2) e (2, 1) estão em lugares diferentes.';
-export const alturas = [300, 270, 240, 210];
+export const alturas = [360, 330, 300, 270, 240, 210];
 export const desenho = (H) => {
-  const y0 = H - 65, ey = 30 * Math.floor((y0 - 30) / 2.5 / 30) || 30, p = plano({ x0: 150, y0, ex: 125, ey, de: -0.25, ate: 3.6, baixo: -0.25, cima: (y0 - 12) / ey }), X = p.X, Y = p.Y;
+  const y0 = H - 65, ey = 30 * Math.floor((y0 - 30) / 2.5 / 30) || 30, p = plano({ x0: 144, y0, ex: 118, ey, de: -0.25, ate: 3.6, baixo: -0.25, cima: (y0 - 12) / ey }), X = p.X, Y = p.Y;
   let o = p.eixos;
   [1, 2, 3].forEach((x) => { o += seg(X(x), Y(0), X(x), Y(2), 'f-pj') + texto(X(x), Y(0) + 28, String(x), { c: 'm' }); });
   [1, 2].forEach((y) => { o += seg(X(0), Y(y), X(3), Y(y), 'f-pj') + texto(X(0) - 14, Y(y) + 7, String(y), { c: 'm', a: 'end', solto: true }); });
