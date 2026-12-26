@@ -1,6 +1,6 @@
 # Química — como resolver
 
-Destilado de 50 resoluções e aulas em vídeo de 35 canais de Química (anotações em `docs/pesquisa/videos-resolucao/qui/`), conferidas contra o padrão das resoluções já aprovadas em `app-atual/qui/res/`.
+Destilado de 50 resoluções e aulas em vídeo, 49 de 34 canais identificados e 1 sem canal identificado (anotações em `docs/pesquisa/videos-resolucao/qui/`), conferidas contra o padrão das resoluções já aprovadas em `app-atual/qui/res/`.
 
 ## Subtemas que caem
 
@@ -27,6 +27,9 @@ Códigos e nomes do `nomesub` de `app-atual/qui/dados.json`. Marcas: **[muito co
 - Q03.3 reações inorgânicas e balanceamento por tentativa **[cobrado]**
 - Q03.4 número de oxidação, oxirredução e balanceamento por oxirredução **[muito cobrado]** (agente oxidante/redutor em contexto biológico e industrial)
 - Q03.5 substância pura e mistura, alotropia e processos de separação de misturas **[muito cobrado no ENEM]**
+- Q03.6 vidrarias e técnicas de laboratório (conteúdo novo, 20/11/2026)
+- Q03.7 fenômenos físicos e químicos (conteúdo novo, 20/11/2026)
+- Q03.8 mudanças de estado e diagrama de fases (conteúdo novo, 20/11/2026)
 
 **Q04 — Cálculos químicos**
 - Q04.1 massa atômica, massa molar, mol e constante de Avogadro **[cobrado]**
@@ -52,6 +55,7 @@ Códigos e nomes do `nomesub` de `app-atual/qui/dados.json`. Marcas: **[muito co
 - Q07.1 entalpia, reação exotérmica e endotérmica, diagrama de energia **[muito cobrado]**
 - Q07.2 lei de Hess e entalpia de formação **[muito cobrado]**
 - Q07.3 energia de ligação, poder calorífico e combustíveis **[cobrado]**
+- Q07.4 entropia, energia livre e espontaneidade (conteúdo novo, 20/11/2026)
 
 **Q08 — Cinética e equilíbrio**
 - Q08.1 velocidade de reação e fatores que a alteram **[cobrado]**
@@ -171,7 +175,7 @@ O que os melhores professores dos vídeos fazem em comum, já no formato do APRE
 ### 9. Ka, Kc e grau de ionização (quadro início-reage-equilíbrio)
 - **Reconhecer:** concentração inicial e α, ou Ka e concentração, ou quantidades no equilíbrio.
 - **Roteiro:** montar o quadro início / reage / equilíbrio (Curso Dominantes Online) → preencher com α ou x → escrever K (produtos ÷ reagentes, sólidos e solvente fora) → resolver; se α < 5%, aproximar C − x ≈ C.
-- **Ideia-chave:** quem tem maior Ka, a mesma concentração, tem mais H+.
+- **Ideia-chave:** quem tem maior Ka, à mesma concentração, tem mais H+.
 - **Armadilha:** α em porcentagem (0,5% = 0,005); expoente igual ao coeficiente na expressão de K.
 - **Distratores:** α usado como 0,5; K com sólido incluído; concentração inicial tomada como de equilíbrio.
 

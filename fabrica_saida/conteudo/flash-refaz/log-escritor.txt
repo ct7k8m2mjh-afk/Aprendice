@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/home/user/Aprendice/ferramentas/fabrica/flash_refaz_api.py", line 599, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/Aprendice/ferramentas/fabrica/flash_refaz_api.py", line 583, in main
+    etapa_escritor(cl)
+    ~~~~~~~~~~~~~~^^^^
+  File "/home/user/Aprendice/ferramentas/fabrica/flash_refaz_api.py", line 319, in etapa_escritor
+    res = R.roda_etapa(cl, f'{LOTE}-escritor', 'escritor', peds, TETO)
+  File "/home/user/Aprendice/ferramentas/fabrica/resolve_api.py", line 451, in roda_etapa
+    tin1 = conta_tokens(cl, pedidos[0]['params'])
+  File "/home/user/Aprendice/ferramentas/fabrica/resolve_api.py", line 417, in conta_tokens
+    r = cl.messages.count_tokens(model=p['model'], system=p['system'], messages=p['messages'])
+  File "/usr/local/lib/python3.13/site-packages/anthropic/resources/messages/messages.py", line 1916, in count_tokens
+    return self._post(
+           ~~~~~~~~~~^
+        "/v1/messages/count_tokens",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<19 lines>...
+        cast_to=MessageTokensCount,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/anthropic/_base_client.py", line 1845, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/anthropic/_base_client.py", line 1367, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/anthropic/_base_client.py", line 1472, in _request
+    raise self._make_status_error_from_response(response) from None
+anthropic.AuthenticationError: 401 invalid x-api-key (request_id: req_011Ci5wGvnXRHXe7tva3yxKr, path: /v1/messages/count_tokens, type: authentication_error)

@@ -1,0 +1,28 @@
+--- a/app/src/testes/conteudo.test.ts
++++ b/app/src/testes/conteudo.test.ts
+@@ -46,7 +46,9 @@
+       it('flashcards, frases e teoria preservados com os mesmos ids', () => {
+         // flashcards de uma palavra (dono, 16/12/2026): o texto vem refeito de conteudo-fonte/flash/<m>.json, mas os ids e a
+         // ordem são os do protótipo (princípio 7), também nos cartões com imagem
+-        expect(materia.flash.map((c: { id: string }) => c.id)).toEqual(orig.flash.map((c: { id: string }) => c.id));
++        // cartão que trocou de RESPOSTA tem id novo no mesmo lugar (22/12/2026): só as trocas de ids-trocados.json valem
++        const trocas = new Map((ler(join(RAIZ, '..', 'fabrica_saida', 'conteudo', 'flash-perguntas', 'ids-trocados.json')) as { antigo: string; novo: string }[]).map((t) => [t.antigo, t.novo]));
++        expect(materia.flash.map((c: { id: string }) => c.id)).toEqual(orig.flash.map((c: { id: string }) => trocas.get(c.id) ?? c.id));
+         expect(materia.flashImg.map((c: { id: string }) => c.id)).toEqual((orig.flash_img || []).map((c: { id: string }) => c.id));
+         expect(materia.essencial.completar.map((c: { id: string }) => c.id)).toEqual(orig.essencial.completar.map((c: { id: string }) => c.id));
+         expect(materia.modulos.length).toBe(Object.keys(orig.teoria).length);
+--- a/app/src/testes/grafia.test.ts
++++ b/app/src/testes/grafia.test.ts
+@@ -479,10 +479,10 @@
+ describe('achado: Português — concordância, modo verbal, acento e crase são o conteúdo', () => {
+   it.skipIf(!temReais)('reescritas reais: flexão errada não é "erro de digitação" (no máximo quase)', () => {
+     const corr = tela('por');
+-    const casos: [string, string][] = [['por-d012', 'Casas são vendida na praia'], ['por-d010', 'O projeto foi aprovada pela comissão'],
++    const casos: [string, string][] = [['por-d058', 'É proibido a entrada'], ['por-d053', 'Aluga-se salas comerciais'],
+       ['por-d019', 'Embora o remédio seje caro, funciona'], ['por-d019', 'Embora o remédio seja caro, funcione']];
+     for (const [id, r] of casos) { const x = corr(real('por', id), r); expect(x.veredito, r).not.toBe('certo'); expect(x.grafia).toBeUndefined(); }
+-    expect(corr(real('por', 'por-d010'), 'O projeto foi aprovado pela comissao').veredito).toBe('certo');
++    expect(corr(real('por', 'por-d019'), 'Embora o remedio seja caro, funciona').veredito).toBe('certo');
+   });
+   it('sem tolerância de letra no fim da palavra nem de acento que sobra ou troca; falta de acento só em palavra de 5 letras ou mais', () => {
+     const o = { materia: 'por' };

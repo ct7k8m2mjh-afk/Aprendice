@@ -1,0 +1,103 @@
+# Super revisão — Geografia (SR-6)
+
+Protocolo: `PROTOCOLO.md` e `FLUXO-NOVO.md`. Agentes: `instrucoes-agentes-sr2.md` (Geografia = resolução em TEXTO).
+Ferramentas: `ferramentas/resolucoes/sr3.py` (`subs geo`, `lote geo <sub> <k>`, `aplica`, `final`, `registra`),
+`ferramentas/resolucoes/leigo.py` (aluno leigo), `ferramentas/super-revisao/checa.py` (programa, 100% das questões).
+Achados: `geo-achados.jsonl`. Arquivos de trabalho (fora do git): `trabalho/`. Questões revisadas: `geo-revisadas.json`.
+
+Total: 2.685 questões com resolução em 75 conteúdos (G01.1 … G13.2), na ordem de `sr3.py subs geo`; dentro do
+conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
+Ciclo por lote (até 15): programa → professor (modelo padrão) + aluno leigo (haiku) em paralelo → segundo professor
+só com sinal de risco → corretor (aplica --seco) → professor novo → aplica final → leigo novo nas que falharam (até 3
+tentativas; depois, prova com leigo sonnet: acertou = "leigo-limite") → registro e commit. Crítico de tela (sonnet)
+por conteúdo.
+
+Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
+conta 1 (corrigidos lote a lote).
+
+ORDEM DO DONO (22/12): "realize todas sem parar e depois publique": terminar todos os conteúdos de Geografia (até G13.2) sem pedir confirmação e então publicar no ar.
+PAUSADA em 22/12/2026 por ordem do dono ("Pausar super revisão agora"): não retomar sem ele mandar. 1.856 de 2.684 questões fechadas; nada ficou aplicado pela metade; nada disto foi publicado ainda.
+CONTINUAR DE: G10.2 (professor e aluno já leram G10.2 e parte de G10.3, em trabalho/, que se perde se a máquina for trocada; estado.py diz o que há), depois G10.3 a G13, na ordem; por fim (1) auditar 100% de G01.1 a G03.6, (2) conferir fatos em fonte de G06.3 a G07.2, G08.2 e G07.4 a G10.1, (3) conferir e aplicar as 7 correções de texto alto demais em geo-altura-pendente.json, (4) telas de todas as questões (varre.cjs, 1280 e 1440), (5) publicar. No máximo 17 lotes por vez, por causa das 200 buscas por turno.
+
+## Andamento por conteúdo
+| Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
+|---|---|---|---|---|---|---|
+| G01.1 | 48 | 4 | 165 | 0/30/74 | — | 19 / 20 (+9 leigo-limite por dado de atlas) |
+| G01.2 | 41 | 3 | 127 (+15 ponto de milhar) | 3/39/95 | — | 28 / 12 (+1 leigo-limite: P3a2ed006) |
+| G01.3 | 35 | 3 | 100 | 1/43/70 | — | 18 / 17 |
+| G01.4 | 35 | 3 | 93 | 2/22/35 | — | 26 / 8 (+1 leigo-limite: P2132b9f0, máscara do teste) |
+| G01.5 | 6 | 1 | 23 | 1/14/14 | — | 2 / 1 (+3 leigo-limite após 4 tentativas) |
+| G01.6 | 50 | 4 | 131 | 1/31/78 | — | 37 / 12 (+1 leigo-limite por dado de atlas: P4b9220af) |
+| G01.7 | 28 | 2 | 87 | 0/18/36 | — | 21 / 5 (+2 leigo-limite: P15b9f110 leitura da banca; P471370ae, aceito pela coordenação em 03/12) |
+| G02.1 | 17 | 2 | 37 | 0/12/19 | 2 gabarito discutível (P7c3d1af6, Pca41f424; com a coordenação para o dono) | 13 / 2 (+2 leigo-limite, alternativa certa imprecisa: P7c3d1af6 "acima de 6 000 ºC"; Pca41f424 litosfera sem o topo do manto) |
+| G02.2 | 56 | 4 | 148 | 9/59/79 | — (P16abe17c D com certeza média; alerta já registra) | 39 / 16 (+1 leigo-limite: P0d656121, aceito pela coordenação em 03/12) |
+| G02.3 | 35 | 3 | 123 | 8/27/58 | — (Pdf903d58 C com certeza média; a banca trata a bauxita como sedimentar) | 33 / 2 |
+| G02.4 | 55 | 4 | 202 | 7/57/103 | — (P58f8d037 A com certeza média; o alerta registra) | 50 / 5 |
+| G02.5 | 30 | 2 | 189 | 11/109/76 | — (Pc6512b1e B com certeza média: a E é discutível) | 28 / 2 |
+| G02.6 | 43 | 3 | 307 | 48/99/88 | — | 37 / 6 (em P71dc0341 a falha é a máscara do teste) |
+| G03.1 | 37 | 3 | 258 | 5/84/129 | — (P963cbeda C com certeza média dos dois professores, às cegas) | 35 / 2 |
+| G03.2 | 47 | 3 | 272 | 19/96/108 | — | 46 / 1 |
+| G03.3 | 23 | 2 | 157 | 8/53/61 | P355297ff D discutível (dois professores marcaram B às cegas); alerta explica | 22 / 1 |
+| G03.4 | 11 | 1 | 104 | 23/20/33 | P077a472a B discutível (dois marcaram C às cegas); alerta explica | 10 / 1 |
+| G03.5 | 32 | 2 | 206 | 14/65/92 | — | 30 / 2 |
+| G03.6 | 50 | 4 | 353 | 20/123/109 | Pb8514046 B discutível (dois marcaram C às cegas); alerta explica | 47 / 3 (Pb60cb8d1: leigo-limite, a alternativa certa da prova lista CO e SO2 entre os gases principais) |
+| G04.1 | 37 | 3 | 248 | 10/106/91 | — | 36 / 1 |
+| G04.2 | 29 | 2 | 175 | 7/87/67 | — | 27 / 2 |
+| G04.3 | 8 | 1 | 56 | 0/19/21 | — | 8 / 0 |
+| G04.4 | 21 | 2 | 179 | 16/49/74 | — | 20 / 1 |
+| G04.5 | 16 | 1 | 125 | 0/43/44 | Pd4c8ba61 C mantida; a região citada é imprecisa (a área fica além das 200 milhas), alerta explica | 15 / 1 |
+| G05.1 | 60 | 4 | 343 | 13/114/135 | — (Pd7ff9c98 E: o 1º professor marcou D às cegas, o 2º confirmou a E) | 58 / 2 |
+| G05.2 | 15 | 1 | 84 | 9/35/37 | — | 14 / 1 |
+| G05.3 | 23 | 2 | 140 | 5/59/74 | — | 18 / 5 (P61b0a5dd: leigo-limite, máscara do teste escondeu o nome do país) |
+| G05.4 | 60 | 4 | 337 | 21/130/146 | — | 55 / 5 |
+| G06.1 | 36 | 3 | 214 | 7/69/102 | P8968ace3 C discutível (oficial mantida, alerta explica) | 35 / 1 |
+| G06.2 | 56 | 4 | 386 | 21/124/155 | P049cc1d2 E discutível (oficial mantida, alerta explica) | 55 / 1 |
+| G06.3 | 62 | 4 | 353 | 46/123/127 | P2ab6f5de A e Pcbd6ccdb E discutíveis (oficial mantida, alerta explica) | 58 / 4 |
+| G06.4 | 22 | 2 | 98 | 7/24/57 | — | 21 / 1 |
+| G06.5 | 25 | 2 | 162 | 26/57/74 | — | 24 / 1 |
+| G06.6 | 26 | 2 | 189 | 11/63/77 | — | 26 / 0 |
+| G07.1 | 40 | 3 | 221 | 0/93/95 | P6cbbac45 B discutível (oficial mantida, alerta explica) | 38 / 2 |
+| G07.2 | 34 | 3 | 174 | 5/72/92 | P04bcb0e4 C discutível (oficial mantida, alerta explica) | 29 / 5 |
+| G07.3 | 32 | 2 | 169 | 10/56/63 | Pdee25eed B e Pf2f395bf B discutíveis (oficial mantida, alerta explica) | 30 / 2 |
+| G07.4 | 70 | 5 | 401 | 39/156/168 | P003f65f8 D e Pa85a142d A discutíveis (oficial mantida, alerta explica) | 62 / 8 |
+| G07.5 | 35 | 3 | 238 | 7/62/114 | Pd45143b0 A discutível (oficial mantida, alerta explica) | 33 / 2 |
+| G08.1 | 21 | 2 | 155 | 7/45/54 | P1177d57f B discutível (oficial mantida, alerta explica) | 19 / 2 |
+| G08.2 | 18 | 2 | 107 | 2/46/43 | — | 17 / 1 |
+| G08.3 | 72 | 5 | 483 | 40/176/192 | P2ec6c1a3 A discutível (oficial mantida, alerta explica) | 67 / 5 |
+| G08.4 | 27 | 2 | 147 | 7/60/52 | P2ccc6710 A discutível (oficial mantida, alerta explica) | 23 / 4 |
+| G08.5 | 23 | 2 | 171 | 10/72/60 | P035f3269 A discutível (oficial mantida, alerta explica) | 22 / 1 |
+| G08.6 | 15 | 1 | 63 | 14/11/37 | P1638399d A discutível (oficial mantida, alerta explica) | 14 / 1 |
+| G09.1 | 25 | 2 | 164 | 14/52/70 | — | 25 / 0 |
+| G09.2 | 10 | 1 | 62 | 2/20/23 | — | 10 / 0 |
+| G09.3 | 42 | 3 | 324 | 24/69/136 | — | 40 / 2 |
+| G09.4 | 27 | 2 | 193 | 6/70/80 | — | 26 / 1 |
+| G09.5 | 34 | 3 | 241 | 12/70/117 | Pd40bb8e7 B discutível (oficial mantida, alerta explica) | 33 / 1 |
+| G09.6 | 41 | 3 | 281 | 22/73/127 | Pf99bdc98 E discutível (oficial mantida, alerta explica) | 41 / 0 |
+| G10.1 | 115 | 8 | 755 | 29/247/331 | Peec6f587 C e Pe9cc7515 C discutíveis (oficial mantida, alerta explica) | 109 / 6 |
+
+## Gabaritos para a coordenação
+- Discutíveis, com o oficial mantido e explicado no alerta: P355297ff (UNIRG 2026 q43, D), P077a472a (FMABC 2023 q35, B), Pb8514046 (Unitins 2025/2 q24, B), P7c3d1af6 (São Camilo 2023, A), Pca41f424 (C), Pd4c8ba61 (UEA 2027, C), P8968ace3 (São Camilo 2020/1 q13, C), P049cc1d2 (UDESC 2025/1 q46 da prova, 96 no site, E; dois marcaram A às cegas com certeza alta, a mais frágil da lista; gabarito pós-recursos não achado na web), P2ab6f5de (UFPR 2020 q72, A), Pcbd6ccdb (UPE SSA3 2024, E), P6cbbac45 (UPE SSA3 2021, B), P1177d57f (UECE 2026/1 q38, B) P2ec6c1a3 (UPE SSA3 2023, A), P04bcb0e4 (UFPR 2025 q44, C), Pdee25eed (UDESC 2024/1 q92, B), Pf2f395bf (FMABC 2024 q36, B), P003f65f8 (Cederj 2023/2 q20, D), Pa85a142d (Unitins 2020/1 q23, A), Pd45143b0 (UEMA 2026 q29, A), P2ccc6710 (PUC Minas 2025/1 q17, A), P035f3269 (UEL 2024 q48, A; a afirmativa III é aceita em linguagem comum) e P1638399d (Fuvest 2027 q44, A; comando mal casado com a alternativa), Pd40bb8e7 (Santa Casa 2026 q37, B), Pf99bdc98 (E; o enunciado não dá o critério e dois marcaram C), Peec6f587 (C) e Pe9cc7515 (UEMA 2021 q18, C).
+
+## Texto da questão para a coordenação (DADO)
+- G02.6 (22/12): Pfb08161b (UFU 2023 q30) com o print cortado na última linha da alternativa D e o texto da D também sem o fim; P18c4344c com transcrição ilegível (OCR, D ilegível, sem campo de alternativas); Pf68c5b54 sem as lacunas "________" no comando.
+- G02.5 (22/12): P49a54d3a com "brasilescola.uol.com.br" (crédito da figura) colado na alternativa E; P97932ec3 sem as lacunas; P03aa13ff com alternativas fora de ordem; P54082a4c sem campo de alternativas; P5f9260fc com número 126 no site e 06 na prova.
+Lista completa, questão por questão, em `geo-achados.jsonl` (linhas com `"papel": "dados"`); a pasta trabalho/ não vai para o repositório.
+- G02.4 (22/12, trabalho/geo-G02.4-{1,2,3,4}.dados.json): número da questão no site diferente do caderno em P90f23c41 (97 × 47), Pc8e4ae26 (127 × 07), P364ff9d8 (26 × 05), P20bba7bf (89 × 29) e P6a2ed6b7 (79 × 19), parece numeração em sequência; alternativas coladas no enunciado em Pc53f75e7 e P16514a88; P20bba7bf com "i" solto no fim da E; o resto é OCR e hífen de quebra.
+- G01.5–G01.6: P81e90aee (texto de apoio uma palavra por linha); P429ffc1d (marca-d'água), Pd6a88abb (lixo de OCR), P19a8ff3e (rótulos de eixo soltos); P8f65633e, P70c0ff2f, Pdae6f7cd, P67b9c6d2 (texto colado na alternativa D); P40909f45 (mapa lido como letras; prova numera 44, cadastro 94); Pd85eb625 (alternativas da transcrição deslocadas; no site aparece só o print); P9533d95d (texto da prova é de outra questão, alternativas vazias); P8ec8e857 (alternativa C termina em "dinâmico. o.").
+- G01.4: P1e1d1033 (Fuvest 2021 q14: texto é lixo de OCR, sem alternativas); P3b234e43 ("Questão 36" colado no fim da E); P75210926 ("gran- des" na B).
+- P5164f742 (G01.3, URCA): "Bras´ılia" e hífens do PDF; Pf6a0fc35 (G01.3, UEMG): alternativa D com o texto do mapa colado ("Berlim Rio de Janeiro São Paulo Nova").
+- P63bf1f6d (G01.1): alternativa E com o texto da rosa dos ventos colado ("N NE ENE ... NNW = North-northwest"); o certo é só "Sudoeste e Sul-sudoeste."
+- Pb6a86179 e Pf4285800 (G01.1): alternativas sem campo próprio (só dentro do texto da prova) e comando com uma palavra por linha.
+- P7733f2cb (G01.1, UERR): texto da prova começa com lixo de OCR ("e / Questão 20 / <UERR225001A05E2636>").
+
+## Para a coordenação
+- ACHADO VISUAL PARA O ATELIÊ (22/12, vale para o site todo; não alterado aqui): na correção em 1440 px, os pontos de página (`.pg-pontos`) ficam no centro e o botão da direita (`.pg-pe .btn`, "Ver a resolução", "Próxima questão") encosta neles; com 7 partes ou mais o último ponto some debaixo do botão. Ver em `#/m/geo/q/P777cec7c`, respondendo B. Em 1280 px não acontece.
+- Tela G02.4–G02.6 (22/12, 10 questões, 1280 e 1440 px, claro e escuro): os 4 blocos certos, sem erro no console, sem rolagem lateral, sem marca crua, frações empilhadas. Na teoria em cartões de G02 há "→" e "×" soltos no texto ("crosta → manto…", "erosão × sedimentação").
+- Enxugamento (22/12): 32 resoluções de G01.1 a G02.3 tinham passado de 420 palavras visíveis nas rodadas do leigo haiku. Reescritas em cerca de 325 palavras (170 correções, 3 lotes geo-enxuto), conferidas por professor novo; leigo sonnet acertou as 32 (em P471370ae a falha apontada é a máscara do teste). Vale medir o mesmo nas outras matérias.
+- Tela G01.4–G02.3 (22/12, 14 questões, 1280 e 1440 px, claro e escuro): os 4 blocos certos, sem erro no console, sem rolagem lateral, sem marca crua. Revisão por conteúdo (G01.4 a G02.3) e essencial (G01, G02) seguem "em preparação"; a linha Fonte do print é cortada com reticências quando longa (o texto inteiro está na aba Fonte). Print alto "abre rolado" conferido à mão: não procede, abre no início e é legível.
+- Marcas `**` e `~~` na resolução (22/12): o site só converte essas marcas no texto da prova; em passos, erradas, resposta e armadilha saem cruas. Geografia limpa (13 questões). No build de 22/12 restam: por 10 questões, bio 7, ing 2, fs 1.
+- Gabarito preliminar (22/12): P35967412 (A), Pd0dc35db (B) e P71971982 (B) resolvidas às cegas por especialista sem acesso a letra nenhuma; batem com o preliminar.
+- P3a2ed006 (Unespar 2023 q46, G01.2): a escala gráfica não traz medida; a redução só sai estimando o tamanho da barra no papel (a resolução usa a folha de cerca de 21 cm). O haiku não aceita a estimativa; a prova sonnet acertou. Leigo-limite (depende de medida da figura).
+- Tela G01.1–G01.2 (03/12, trabalho/geo-G01.1-G01.2.tela.json): (1) "5 000 cm / 1 250" com milhar por espaço quebrava a fração empilhada; conteúdo de Geo corrigido (ponto de milhar, 15 campos), o motor pode tratar "d ddd" como um número; (2) Revisão mostra "Questões 0 / Conteúdos 0" ao lado de "4 questões voltam". Enviados à coordenação.
+- Leigo-limite G01.1 (revisto a pedido da coordenação, 03/12): as 10 marcadas antes voltaram à correção nos passos em que o haiku travou (localizar ponto pelas coordenadas, o que fazer com os dados de voo, por que as outras não servem); 2 passaram com o haiku. As 8 restantes (P045279bf, P3af906c1, P4c6fa416, P2346bc9c, Pc668b928, Pcf48cf9d, Pb6a86179, P37a9146c) e P818d9658 (refeita após o vazamento de letra do leigo.py) só falham porque o haiku pede a origem de fatos de atlas que a resolução já dá; a prova sonnet acertou todas. A coordenação aceitou "leigo-limite (dado de atlas)" com duas condições: o fato escrito no passo em que é usado, com o valor exato, e dito como dado que a prova espera que o aluno saiba ou leia no mapa. Conferido nas 9: 1 já cumpria, 8 corrigidas (23 campos; valores conferidos pelo professor novo, trópicos em 23°26′).
+- leigo.py (03/12): mesmo depois do 1edfb9e5, as letras vazavam na conta e no porque ("As alternativas A, C e D", "derruba B e C", rótulo "E: ..."); ampliado. 7 questões de G01 que tinham passado com letra visível foram refeitas (6 passaram; P818d9658 corrigida).

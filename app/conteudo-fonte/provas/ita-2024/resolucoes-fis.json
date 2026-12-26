@@ -1,0 +1,1442 @@
+{
+ "Pba12107e": {
+  "n": "1",
+  "conceito": "Leitura de curvas de calibração e energia cinética: converter contagens em tempo, distância e massa.",
+  "equivocos": {
+   "A": "F01.2:unidades-nao-convertidas",
+   "B": "F01.2:unidades-nao-convertidas",
+   "C": "F01.2:esquece-fator-2",
+   "E": "F01.2:leitura-de-grafico-errada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Cada equipamento tem uma curva que transforma contagem em grandeza. Tempo: reta pela origem com 5 contagens em 10 s, então E_t = t/2. Comprimento: reta de 10 contagens (em 0 cm) a 0 (em 10 cm), então E_c = 10 − x. Massa: a curva passa por 3 contagens em 5 g.",
+    "formulas": [
+     "E_c = mv²/2",
+     "v = Δx/Δt"
+    ],
+    "simbolos": [
+     [
+      "E_m = 3",
+      "massa"
+     ],
+     [
+      "E_c: 6 e 2",
+      "posições"
+     ],
+     [
+      "E_t: 0 a 1",
+      "tempo"
+     ]
+    ]
+   },
+   "pista": "Converta cada contagem em tempo, posição e massa pelas curvas antes de calcular.",
+   "passos": [
+    {
+     "faz": "Leia o tempo na primeira curva",
+     "conta": "contagem 0: t = 0 | contagem 1: t = 2 s",
+     "porque": "Cada aparelho mostra um número (contagem), e a curva diz quanto ele vale. No 1º gráfico, ache 1 no eixo vertical, vá até a reta e desça: 2 s.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Leia as posições na segunda curva",
+     "conta": "contagem 6: x₁ = 4 cm | contagem 2: x₂ = 8 cm",
+     "porque": "Mesma leitura no 2º gráfico. A reta desce: contagem menor é posição maior.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Leia a massa na terceira curva",
+     "conta": "contagem 3: m = 5 g",
+     "porque": "No 3º gráfico, a altura 3 encontra a curva em cima de 5 g.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a velocidade",
+     "conta": "v = (x₂ − x₁)/t → v = (8 − 4)/2 → v = 2 cm/s → v = 0,02 m/s",
+     "porque": "O movimento é uniforme (velocidade constante): distância dividida pelo tempo. Depois, cm vira m (1 cm = 0,01 m), porque o joule exige m/s.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a energia cinética",
+     "conta": "E = (m × v²)/2 → E = (5 × 10⁻³ × 0,02²)/2 → E = (5 × 10⁻³ × 4 × 10⁻⁴)/2 → E = 1,0 × 10⁻⁶ J → E = 1,0 µJ",
+     "porque": "Energia cinética é a do movimento: massa vezes velocidade ao quadrado, dividido por 2. O joule exige kg: 5 g = 5 × 10⁻³ kg. Micro (µ) é 10⁻⁶. Alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — 1,0 µJ.",
+   "checagem": "Em outras unidades: com m = 5 g e v = 2 cm/s, mv²/2 = (5 · 4)/2 = 10 g·cm²/s² = 10 erg; como 1 erg = 10⁻⁷ J, são 10⁻⁶ J = 1,0 µJ.",
+   "erradas": {
+    "A": "Quem marca A deixa a massa em g e a velocidade em cm/s e ainda esquece a divisão por 2: 5 × 2² = 20. Para dar joules, é preciso kg e m/s.",
+    "B": "Quem marca B faz a conta certa sem converter as unidades: (5 × 2²)/2 = 10, com g e cm/s. Com 5 × 10⁻³ kg e 0,02 m/s, dá 1,0 × 10⁻⁶ J.",
+    "C": "Quem marca C esquece a divisão por 2 da energia cinética: 5 × 10⁻³ × 0,02² = 2,0 × 10⁻⁶ J. Falta dividir por 2.",
+    "E": "0,75 µJ não confere: exigiria massa de 3,75 g, e a curva dá 5 g. Chega perto quem usa a contagem 3 como se fossem 3 g, que daria 0,6 µJ."
+   },
+   "armadilha": "Fazer a conta com g e cm/s, sem passar para kg e m/s: dá 10 e leva à alternativa B. O joule exige kg e m/s.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A energia cinética da partícula.",
+    "chave": "t = 2 s, Δx = 4 cm, m = 5 g: mv²/2 = 1,0 µJ.",
+    "cuidado": "Converter contagens e unidades antes."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "SI",
+    "ideia": "Converter tudo para kg, m e s e calcular."
+   },
+   {
+    "nome": "CGS",
+    "ideia": "Calcular em erg e converter para joule."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "contagem 0: t = 0 | contagem 1: t = 2 s",
+    "nota": "1º gráfico"
+   },
+   {
+    "linha": "contagem 6: x₁ = 4 cm | contagem 2: x₂ = 8 cm",
+    "nota": "2º gráfico"
+   },
+   {
+    "linha": "contagem 3: m = 5 g",
+    "nota": "3º gráfico"
+   },
+   {
+    "linha": "v = (x₂ − x₁)/t → v = (8 − 4)/2 → v = 2 cm/s → v = 0,02 m/s",
+    "nota": "distância/tempo"
+   },
+   {
+    "linha": "E = (m × v²)/2 → E = (5 × 10⁻³ × 0,02²)/2 → E = (5 × 10⁻³ × 4 × 10⁻⁴)/2 → E = 1,0 × 10⁻⁶ J → E = 1,0 µJ",
+    "nota": "metade da massa × velocidade²"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0042"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P95cc789c": {
+  "n": "5",
+  "conceito": "A área aparente 60 vezes maior dá razão de distâncias √60; com órbitas circulares, (R + 1)/(R − 1) = √60 leva a R ≈ 1,30 UA e, pela 3ª lei de Kepler, T ≈ 1,48 ano ≈ 18 meses.",
+  "equivocos": {
+   "A": "F06.1:area-tomada-como-distancia",
+   "C": "F06.1:sem-origem-identificada",
+   "D": "F06.1:sem-origem-identificada",
+   "E": "F06.1:sem-origem-identificada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A área aparente de um disco cai com o quadrado da distância; então a razão 60 entre as áreas vira √60 entre as distâncias. Adote como hipótese, que o enunciado não dá, órbitas circulares e no mesmo plano, com a da Terra de raio 1 UA. Em oposição, Marte está a R − 1 da Terra; em conjunção, a R + 1. Achado R, a 3ª lei de Kepler, comparando com a Terra, dá o período.",
+    "formulas": [
+     "área aparente ∝ 1/distância² → distância_longe/distância_perto = √60",
+     "(R + 1)/(R − 1) = √60",
+     "T² = R³ (T em anos, R em UA)"
+    ],
+    "simbolos": [
+     [
+      "UA",
+      "unidade astronômica, o raio da órbita da Terra"
+     ],
+     [
+      "R",
+      "raio da órbita de Marte em UA"
+     ],
+     [
+      "oposição",
+      "Terra entre o Sol e Marte: Marte mais perto"
+     ],
+     [
+      "conjunção",
+      "Sol entre a Terra e Marte: Marte mais longe"
+     ],
+     [
+      "T",
+      "período de revolução"
+     ]
+    ]
+   },
+   "pista": "Galileu fala de área aparente. Como a área de um disco visto de longe depende da distância? Isso diz quantas vezes Marte está mais longe na conjunção.",
+   "passos": [
+    {
+     "faz": "Passe de área para distância",
+     "conta": "(dL/dP)² = 60 → dL/dP = √60 → dL/dP ≈ 7,746",
+     "porque": "dL é a distância Terra-Marte com Marte longe; dP, perto. Um objeto 2 vezes mais longe parece 2 vezes menor na largura e na altura: a área cai 2² = 4 vezes. Então o 60, razão de áreas, é o quadrado da razão das distâncias.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva as distâncias com o raio da órbita",
+     "conta": "dP = R − 1 | dL = R + 1",
+     "porque": "R é o raio da órbita de Marte, na unidade UA (distância Terra-Sol): o raio da órbita da Terra vale 1. Em oposição, os dois estão do mesmo lado do Sol, e os raios se subtraem; em conjunção, em lados opostos, e se somam.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Isole R",
+     "conta": "(R + 1)/(R − 1) = 7,746 → R + 1 = 7,746 × (R − 1) → R + 1 = 7,746R − 7,746 → 8,746 = 6,746R → R = 8,746/6,746 → R ≈ 1,296",
+     "porque": "É dL/dP com as expressões do passo 2. O R − 1 passa multiplicando; depois junte os números de um lado (1 + 7,746) e os R do outro (7,746R − R).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Aplique a 3ª lei de Kepler",
+     "conta": "T² = R³ → T = √(R³) → T = √(1,296³) → T ≈ 1,475 ano",
+     "porque": "A 3ª lei diz que T²/R³ é igual para todos os planetas. Para a Terra, T = 1 ano e R = 1 UA, e a razão vale 1. Então, em anos e UA, T² = R³ também para Marte.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para meses",
+     "conta": "1,475 × 12 ≈ 17,7 meses",
+     "porque": "Um ano tem 12 meses. A alternativa mais próxima é 18 meses, a B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — O período de Marte ao redor do Sol é de cerca de 18 meses.",
+   "checagem": "Volte com 18 meses: T = 1,5 ano dá R = 1,5^(2/3) ≈ 1,31 UA, razão de distâncias (2,31)/(0,31) ≈ 7,44 e razão de áreas ≈ 55, perto dos 60 de Galileu. Os outros períodos dão áreas muito longe de 60.",
+   "erradas": {
+    "A": "Quem marca A usa 60 como razão de distâncias, sem tirar a raiz: (R + 1)/(R − 1) = 60 dá R = 61/59 ≈ 1,034 UA, T ≈ 1,05 ano e cerca de 12,6 meses, perto de 13. O 60 é razão de áreas.",
+    "C": "Não confere: 30 meses são 2,5 anos, que dão R ≈ 1,84 UA e área só 11 vezes maior, longe das 60. É preciso achar R pela razão √60 antes de usar a 3ª lei.",
+    "D": "Não confere: 42 meses são 3,5 anos, que dão R ≈ 2,31 UA e área só 6 vezes maior. Quanto mais longe a órbita, menos o tamanho aparente varia; 60 vezes pede órbita perto da Terra.",
+    "E": "Não confere: 55 meses são cerca de 4,6 anos, que dão R ≈ 2,76 UA e área só 5 vezes maior. O número 55 lembra o 60 do texto, mas aquele 60 é razão de áreas, não tempo."
+   },
+   "armadilha": "Usar 60 como razão de distâncias leva a 13 meses, a alternativa A. O 60 é razão de áreas; a de distâncias é √60 ≈ 7,7.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O período de Marte em meses a partir da variação de 60 vezes na área aparente.",
+    "chave": "√60 = (R + 1)/(R − 1) → R ≈ 1,30 UA; T = R^(3/2) ≈ 1,48 ano ≈ 18 meses.",
+    "cuidado": "Área vai com o quadrado da distância: tirar a raiz de 60 antes de montar as distâncias."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "testar as alternativas",
+    "ideia": "Para cada período, R = T^(2/3) e área = ((R + 1)/(R − 1))²; só 18 meses dá perto de 60 (≈ 55)."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "dL/dP = √60",
+    "nota": "60 é razão de áreas"
+   },
+   {
+    "linha": "(R + 1)/(R − 1) = 7,746",
+    "nota": "conjunção/oposição"
+   },
+   {
+    "linha": "R = 8,746/6,746",
+    "nota": "isola R"
+   },
+   {
+    "linha": "R ≈ 1,296",
+    "nota": "em UA"
+   },
+   {
+    "linha": "T² = R³",
+    "nota": "3ª lei, em anos e UA"
+   },
+   {
+    "linha": "T ≈ 1,475 ano",
+    "nota": "raiz do cubo"
+   },
+   {
+    "linha": "1,475 × 12 ≈ 17,7 meses",
+    "nota": "mais perto de 18"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0054"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P5ed062ee": {
+  "n": "4",
+  "conceito": "A rotação da Terra dá ao foguete uma velocidade inicial de 465 m/s no equador e 233 m/s a 60°; o impulso para chegar à velocidade de escape é menor no equador: razão ≈ 0,98.",
+  "equivocos": {
+   "A": "F06.3:razao-invertida",
+   "C": "F06.3:superestimou-o-efeito-da-rotacao",
+   "D": "F06.3:superestimou-o-efeito-da-rotacao",
+   "E": "F06.3:superestimou-o-efeito-da-rotacao"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O foguete já parte com a velocidade do chão, que gira com a Terra. Essa velocidade é ω × R × cos(latitude): máxima no equador e a metade a 60°, porque cos 60° = 0,5. O enunciado não dá números, então a estimativa usa valores conhecidos: R ≈ 6,4 × 10⁶ m, um dia de 24 h e velocidade de escape ≈ 11,2 km/s. Hipóteses que o enunciado não dá: o foguete tem a mesma massa nas duas bases e é lançado para leste, no sentido da rotação, e o impulso é massa vezes a velocidade que falta para chegar à de escape.",
+    "formulas": [
+     "v_rot = ω × R × cos(latitude), com ω = 2π/T",
+     "impulso = m × Δv, com Δv = v_esc − v_rot",
+     "v_esc = √(2gR) ≈ 11,2 km/s"
+    ],
+    "simbolos": [
+     [
+      "ω",
+      "velocidade angular de rotação da Terra"
+     ],
+     [
+      "v_rot",
+      "velocidade do chão devida à rotação"
+     ],
+     [
+      "v_esc",
+      "velocidade de escape da Terra"
+     ],
+     [
+      "Δv",
+      "quanto a velocidade do foguete precisa aumentar"
+     ],
+     [
+      "g",
+      "aceleração da gravidade na superfície da Terra"
+     ],
+     [
+      "R",
+      "raio da Terra"
+     ],
+     [
+      "T",
+      "duração do dia, período de rotação da Terra (86 400 s)"
+     ],
+     [
+      "m",
+      "massa do foguete"
+     ],
+     [
+      "I",
+      "impulso (I_eq no equador, I_60 na latitude 60°)"
+     ]
+    ]
+   },
+   "pista": "Pense no que o foguete já tem antes de ligar o motor: o chão em que ele está gira com a Terra.",
+   "passos": [
+    {
+     "faz": "Ligue impulso e velocidade",
+     "conta": "I = m × Δv",
+     "porque": "Impulso (I) é massa vezes a variação de velocidade que o motor precisa dar (Δv). Supondo a mesma massa nas duas bases, a razão dos impulsos é a razão dos Δv.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a velocidade do chão no equador",
+     "conta": "v_eq = 2π × R/T → v_eq = 2π × 6,4 × 10⁶/86 400 → v_eq ≈ 465 m/s",
+     "porque": "A Terra gira e leva o foguete junto: no equador, o chão percorre 2π × R por dia. O enunciado não dá números. Use valores conhecidos: raio da Terra R ≈ 6,4 × 10⁶ m e T = 24 h = 86 400 s.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a velocidade do chão a 60°",
+     "conta": "v_60 = v_eq × cos 60° → v_60 = 465 × 0,5 → v_60 ≈ 233 m/s",
+     "porque": "Na latitude 60°, o ponto gira num círculo menor, de raio R × cos 60°, no mesmo tempo de 24 h.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o que falta em cada base",
+     "conta": "Δv = v_escape − v_chão | Δv_eq = 11 200 − 465 → Δv_eq = 10 735 m/s | Δv_60 = 11 200 − 233 → Δv_60 = 10 967 m/s",
+     "porque": "Para ir ao espaço e não voltar, é preciso a velocidade de escape da Terra: cerca de 11 200 m/s, outro valor conhecido que o enunciado não dá. Lançado para leste, no sentido da rotação, o foguete já parte com a velocidade do chão.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Divida os impulsos",
+     "conta": "I_eq/I_60 = Δv_eq/Δv_60 → I_eq/I_60 = 10 735/10 967 → I_eq/I_60 ≈ 0,98",
+     "porque": "A massa cancela. É a alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — a razão entre os impulsos é aproximadamente 0,98.",
+   "checagem": "Ordem de grandeza: a diferença entre as bases é cerca de 233 m/s em quase 11 000 m/s, uns 2%. A razão tem de ser um pouco menor que 1: 1 − 0,02 = 0,98.",
+   "erradas": {
+    "A": "Quem marca A acha que no equador é preciso mais impulso. É o contrário: ali o chão é mais rápido e ajuda mais. A razão fica abaixo de 1, e mesmo invertida daria só 1,02.",
+    "C": "Quem marca C usa a latitude direto: sen 60° ≈ 0,87. O ângulo só muda a velocidade do chão, de 465 para 233 m/s, pequena perto dos 11 200 m/s que o foguete precisa atingir.",
+    "D": "Não confere: 0,76 pediria impulsos 24% diferentes, e as bases diferem em 233 m/s num total de cerca de 11 000 m/s, só 2%. O engano é achar que a latitude muda muito o lançamento.",
+    "E": "Não confere: 0,68 pediria impulsos 32% diferentes. Mesmo a rotação inteira do equador, 465 m/s, é só cerca de 4% da velocidade de escape. O engano é superestimar a ajuda da rotação."
+   },
+   "armadilha": "O ângulo de 60° chama para sen 60° ≈ 0,87, a alternativa C. A latitude só muda a velocidade do chão, no máximo 465 m/s em 11 200 m/s.",
+   "alerta": "",
+   "essencial": {
+    "pede": "a razão entre os impulsos para lançar um foguete do equador e da latitude 60°",
+    "chave": "v_rot = ωR cos(latitude): 465 m/s e 233 m/s; (11200 − 465)/(11200 − 233) ≈ 0,98",
+    "cuidado": "a rotação ajuda pouco: a razão fica perto de 1"
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "estimativa relativa",
+    "ideia": "A razão é 1 − (v_eq − v_60)/(v_esc − v_60) ≈ 1 − 233/10967 ≈ 1 − 0,02 = 0,98."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "I = m × Δv",
+    "nota": "impulso = massa × Δv"
+   },
+   {
+    "linha": "v_eq = 2π × R/T → v_eq = 2π × 6,4 × 10⁶/86 400 → v_eq ≈ 465 m/s",
+    "nota": "uma volta por dia"
+   },
+   {
+    "linha": "v_60 = v_eq × cos 60° → v_60 = 465 × 0,5 → v_60 ≈ 233 m/s",
+    "nota": "círculo com metade do raio"
+   },
+   {
+    "linha": "Δv = v_escape − v_chão",
+    "nota": "o motor dá o resto"
+   },
+   {
+    "linha": "Δv_eq = 11 200 − 465 → Δv_eq = 10 735 m/s",
+    "nota": "equador"
+   },
+   {
+    "linha": "Δv_60 = 11 200 − 233 → Δv_60 = 10 967 m/s",
+    "nota": "latitude 60°"
+   },
+   {
+    "linha": "I_eq/I_60 = Δv_eq/Δv_60 → I_eq/I_60 = 10 735/10 967 → I_eq/I_60 ≈ 0,98",
+    "nota": "a massa cancela"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0054"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P04833739": {
+  "n": "12",
+  "conceito": "Relatividade da simultaneidade: eventos simultâneos no foguete ficam separados por γ · v · L/c² para a estação.",
+  "equivocos": {
+   "A": "F01.4:subestimou-o-atraso-de-simultaneidade",
+   "B": "F01.4:achou-que-v-de-1-por-cento-de-c-quase-nao-separa-os-pulsos",
+   "D": "F01.4:usou-l-sobre-2c-como-se-o-sinal-fosse-ate-o-meio",
+   "E": "F01.4:usou-l-sobre-c-sem-v-sobre-c"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Dois eventos simultâneos em um referencial e separados por uma distância L ao longo do movimento não são simultâneos em outro referencial. A diferença de tempo vem da transformação de Lorentz: Δt = γ · v · L/c². Como 3 × 10³ km/s é só 1% de c, γ vale praticamente 1.",
+    "formulas": [
+     "Δt = γ · v · L/c²",
+     "γ = 1/√(1 − v²/c²)"
+    ],
+    "simbolos": [
+     [
+      "L",
+      "comprimento do foguete no referencial do foguete: 700 m"
+     ],
+     [
+      "v",
+      "velocidade do foguete: 3 × 10³ km/s = 3 × 10⁶ m/s"
+     ],
+     [
+      "γ",
+      "fator de Lorentz"
+     ],
+     [
+      "c",
+      "velocidade da luz, 3 × 10⁸ m/s"
+     ],
+     [
+      "ns",
+      "nanossegundo, 10⁻⁹ s"
+     ]
+    ]
+   },
+   "pista": "Converta a velocidade para m/s e compare com c: isso diz se γ pesa na conta.",
+   "passos": [
+    {
+     "faz": "Converta a velocidade e calcule γ",
+     "conta": "v = 3 × 10³ km/s → v = 3 × 10⁶ m/s | v/c = (3 × 10⁶)/(3 × 10⁸) = 0,01 | γ = 1/√(1 − 0,01²) ≈ 1,00005",
+     "porque": "1 km = 10³ m. γ = 1/√(1 − v²/c²) é o fator de Lorentz; a 1% da luz ele é praticamente 1 e não altera a resposta.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Aplique a relatividade da simultaneidade",
+     "conta": "Δt = (γ · v · L)/c² → Δt ≈ (v · L)/c² → Δt = (3 × 10⁶ · 700)/(9 × 10¹⁶)",
+     "porque": "Como a luz tem a mesma velocidade c para todos, \"ao mesmo tempo\" depende de quem mede: eventos simultâneos no foguete, separados por L ao longo do movimento, ficam defasados na estação de (γ·v·L)/c² (transformação de Lorentz). L = 700 m é o comprimento do foguete medido nele, v vem do passo 1, c² = 9 × 10¹⁶ m²/s² e γ ≈ 1.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Faça a conta",
+     "conta": "Δt = (2,1 × 10⁹)/(9 × 10¹⁶) → Δt ≈ 2,3 × 10⁻⁸ s → Δt ≈ 23 ns",
+     "porque": "2,1/9 ≈ 0,233 e 10⁹/10¹⁶ = 10⁻⁷.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ligue à alternativa",
+     "conta": "Δt ≈ 23 ns: a mais próxima é 20 ns",
+     "porque": "4 ns fica quase 6 vezes abaixo de 23 ns e 1 µs = 1 000 ns, mais de 40 vezes acima; só 20 ns tem o mesmo tamanho.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — cerca de 20 ns.",
+   "checagem": "Ordem de grandeza: a luz leva 700/(3 × 10⁸) ≈ 2,3 µs para atravessar o foguete; o atraso de simultaneidade é esse tempo vezes v/c = 0,01, ou seja ≈ 23 ns.",
+   "erradas": {
+    "A": "Não confere: 1 ns é cerca de 23 vezes menor que v · L/c² ≈ 23 ns.",
+    "B": "Não confere: 4 ns é quase 6 vezes menor que v · L/c² ≈ 23 ns.",
+    "D": "Sai de L/(2c) ≈ 1,17 µs, a luz indo de uma ponta ao meio do foguete, sem o fator v/c = 0,01. O atraso é v · L/c² ≈ 23 ns.",
+    "E": "Sai de L/c = 700/(3 × 10⁸) ≈ 2,3 µs, o tempo da luz atravessar o foguete, sem o fator v/c = 0,01."
+   },
+   "armadilha": "Achar que pulsos simultâneos no foguete também são simultâneos na estação, ou usar L/c no lugar de v · L/c².",
+   "alerta": "",
+   "essencial": {
+    "pede": "O intervalo entre as emissões medido na estação.",
+    "chave": "Δt = v · L/c² = (3 × 10⁶ · 700)/(9 × 10¹⁶) ≈ 23 ns ≈ 20 ns.",
+    "cuidado": "Converter km/s para m/s e não esquecer o fator v/c que separa v · L/c² de L/c."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "tempo de luz vezes v/c",
+    "ideia": "A luz leva L/c ≈ 2,3 µs para cruzar o foguete; multiplicado por v/c = 0,01 dá ≈ 23 ns."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "v = 3 × 10⁶ m/s | γ ≈ 1",
+    "nota": "v é 1% de c"
+   },
+   {
+    "linha": "Δt = (3 × 10⁶ · 700)/(9 × 10¹⁶)",
+    "nota": "relatividade da simultaneidade"
+   },
+   {
+    "linha": "Δt = (2,1 × 10⁹)/(9 × 10¹⁶) ≈ 2,3 × 10⁻⁸ s",
+    "nota": "dividir"
+   },
+   {
+    "linha": "Δt ≈ 23 ns ≈ 20 ns",
+    "nota": "alternativa C"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0072"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Paa96f802": {
+  "n": "3",
+  "conceito": "Centro de massa de esfera com cavidade, queda livre e coeficiente de restituição.",
+  "equivocos": {
+   "A": "F05.3:altura-de-subida-abaixo-do-possivel",
+   "B": "F05.3:esqueceu-altura-do-cm-no-contato",
+   "D": "F05.3:fracao-de-restituicao-errada",
+   "E": "F05.3:fracao-de-restituicao-errada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Quem cai e sobe é o centro de massa, e ele não fica no centro da esfera: a cavidade tira massa da parte de cima, então o centro de massa desce um pouco. Na colisão com coeficiente de restituição e, a velocidade de volta é e vezes a de chegada; como a altura vai com o quadrado da velocidade, a subida é e² vezes a queda do centro de massa.",
+    "formulas": [
+     "massa ∝ volume ∝ (raio)³",
+     "y_CM = (soma de massa × posição)/(massa total)",
+     "v' = e·v → h' = e²·h"
+    ],
+    "simbolos": [
+     [
+      "CM",
+      "centro de massa"
+     ],
+     [
+      "e",
+      "coeficiente de restituição: razão entre a velocidade de afastamento e a de aproximação"
+     ],
+     [
+      "R",
+      "raio da esfera externa"
+     ]
+    ]
+   },
+   "pista": "Trate a esfera com cavidade como esfera cheia menos uma esfera menor de massa negativa e ache quanto o centro de massa desce.",
+   "passos": [
+    {
+     "faz": "Compare as massas",
+     "conta": "M cheia: R³ | M retirada: (R/2)³ = R³/8 | M que sobra: R³ − R³/8 = 7R³/8",
+     "porque": "O material é homogêneo, então a massa é proporcional ao volume, e o volume da esfera varia com o cubo do raio. A cavidade tem raio R/2. O fator (4/3) × π cancela depois.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ache o centro de massa",
+     "conta": "(7R³/8) × d = (R³/8) × (R/2) → 7 × d = R/2 → d = R/14",
+     "porque": "Centro de massa (CM) é o ponto de equilíbrio do corpo. Como numa gangorra, massa vezes distância tem de ser igual dos dois lados do centro da esfera cheia: a parte retirada, R/2 acima, equilibrava o que sobra, com o CM a uma distância d abaixo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a queda",
+     "conta": "queda = 15R − 2R → queda = 13R",
+     "porque": "A esfera cai sem girar, então todos os pontos descem o mesmo. O ápice A está a 15R; quando a esfera toca o solo, A fica a 2R (o diâmetro).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a subida",
+     "conta": "v² = 2 × g × queda | v'² = 2 × g × h' | h'/queda = (v'/v)² → h'/(13R) = 0,8² → h' = 0,64 × 13R → h' = 8,32R",
+     "porque": "Torricelli vale na queda e na subida (h'); dividindo, 2 × g (gravidade) cancela. Coeficiente de restituição, 0,80, é a velocidade de volta v' dividida pela de chegada v. O solo empurra a esfera bem embaixo do CM, sem torcer para nenhum lado: ela não gira.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a altura do CM no contato",
+     "conta": "altura = (R − R/14) + 8,32R → altura ≈ 0,93R + 8,32R → altura ≈ 9,25R",
+     "porque": "No contato, o centro da esfera está a R do solo, e o CM, R/14 abaixo dele. É daí que ele sobe. A conta dá cerca de 9,25R; o enunciado pede valor aproximado, e a alternativa mais próxima é a C, 9,3R.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — cerca de 9,3R (a conta dá 9,25R, e esta é a alternativa mais próxima).",
+   "checagem": "Ordem de grandeza: sem a cavidade, o centro de massa ficaria no centro, a queda seria 13R e a altura final 8,32R + R = 9,32R. A cavidade só muda R/14 ≈ 0,07R, e as alternativas estão separadas de 0,8R: dá 9,3R de qualquer jeito.",
+   "erradas": {
+    "A": "Não confere: 7,7R é menor que os 8,32R que o CM sobe a partir do ponto de contato, sem nem somar a altura inicial de 0,93R.",
+    "B": "Quem marca B para na subida, 0,8² × 13R = 8,32R, e escolhe o valor mais próximo. Falta somar a altura do CM no contato com o solo, 0,93R: o total é 9,25R.",
+    "D": "Quem chega perto de D aplica 0,8 direto na altura: 0,8 × 13R = 10,4R. A restituição vale para a velocidade; na altura entra o quadrado, 0,64, e a subida é 8,32R.",
+    "E": "Quem chega perto de E aplica 0,8 direto na altura e soma a altura do contato: 10,4R + 0,93R ≈ 11,3R. A restituição vale para a velocidade; na altura entra 0,8² = 0,64, e o total é 9,25R."
+   },
+   "armadilha": "Parar na subida, 8,32R, empurra para a alternativa B. A altura pedida é a do centro de massa, que já estava a 0,93R do solo no contato.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A altura máxima do centro de massa depois do quique.",
+    "chave": "CM R/14 abaixo do centro; queda de 13R; sobe 0,64·13R = 8,32R a partir de 0,93R.",
+    "cuidado": "Usar e² para alturas e somar a altura do CM no instante do contato."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "aproximação",
+    "ideia": "Ignore a cavidade (CM no centro): 1 + 0,64·13 = 9,32R; como a correção é só 0,07R, a alternativa é 9,3R."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "M que sobra: R³ − R³/8 = 7R³/8",
+    "nota": "proporcional ao volume"
+   },
+   {
+    "linha": "(7R³/8) × d = (R³/8) × (R/2)",
+    "nota": "equilíbrio em torno do centro"
+   },
+   {
+    "linha": "d = R/14",
+    "nota": "CM abaixo do centro"
+   },
+   {
+    "linha": "queda = 13R",
+    "nota": ""
+   },
+   {
+    "linha": "h'/queda = (v'/v)²",
+    "nota": "altura varia com v²"
+   },
+   {
+    "linha": "h' = 0,64 × 13R",
+    "nota": "0,8² = 0,64"
+   },
+   {
+    "linha": "h' = 8,32R",
+    "nota": "subida"
+   },
+   {
+    "linha": "altura = (R − R/14) + 8,32R",
+    "nota": "parte do contato"
+   },
+   {
+    "linha": "altura ≈ 9,25R",
+    "nota": "a mais próxima é 9,3R"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0073"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P35980c5d": {
+  "n": "2",
+  "conceito": "Sombra projetada por fonte pontual em queda livre: semelhança de triângulos liga a altura da sombra na parede à altura da lâmpada.",
+  "equivocos": {
+   "A": "F09.1:esqueceu-a-razao-da-semelhanca",
+   "B": "F09.1:altura-de-inicio-da-sombra-errada",
+   "C": "F09.1:razao-da-semelhanca-invertida",
+   "E": "F09.1:altura-de-inicio-da-sombra-errada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A sombra do topo do objeto está na reta que sai da lâmpada e passa pelo topo do objeto. Com a lâmpada a 3a da parede e o objeto a 2a, semelhança de triângulos dá a altura da sombra na parede em função da altura y da lâmpada. A sombra só aparece na parede quando essa altura fica positiva, e a partir daí a velocidade dela é um múltiplo fixo da velocidade da lâmpada.",
+    "formulas": [
+     "semelhança: (y − h)/a = (s − h)/(−2a)",
+     "queda livre: v = √(2g · Δy)"
+    ],
+    "simbolos": [
+     [
+      "y",
+      "altura da lâmpada em cada instante"
+     ],
+     [
+      "s",
+      "altura do topo da sombra na parede"
+     ],
+     [
+      "a",
+      "distância entre marcas da figura (lâmpada a 3a, objeto a 2a da parede)"
+     ],
+     [
+      "g",
+      "aceleração da gravidade"
+     ]
+    ]
+   },
+   "pista": "Escreva a altura da sombra na parede em função da altura da lâmpada, e descubra a partir de que altura da lâmpada essa sombra começa a existir.",
+   "passos": [
+    {
+     "faz": "Dê nome às alturas",
+     "conta": "lâmpada: altura y | topo da sombra na parede: altura s",
+     "porque": "A lâmpada cai, e y diminui. O raio que passa pelo topo do objeto (altura h) marca o topo da sombra na parede.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Monte a proporção",
+     "conta": "(y − h)/a = (h − s)/(2a)",
+     "porque": "A luz anda em linha reta: é um só raio, com a mesma inclinação. Da lâmpada ao objeto ele desce y − h na distância a; do objeto à parede desce h − s na distância 2a (figura).",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Isole s",
+     "conta": "2(y − h) = h − s → s = h − 2y + 2h → s = 3h − 2y",
+     "porque": "O a cancela, e o 2 passa multiplicando.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache quando a sombra chega à parede",
+     "conta": "0 = 3h − 2y → 2y = 3h → y = 3h/2",
+     "porque": "A sombra aparece na parede pelo pé dela: s = 0. Com a lâmpada mais alta que isso, a sombra cai toda no chão.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a velocidade da lâmpada nesse instante",
+     "conta": "v² = 2gΔy → v² = 2g(H − 3h/2) → v = √(2g(H − 3h/2))",
+     "porque": "Queda livre a partir do repouso: use a equação de Torricelli, que não pede o tempo. g é a aceleração da gravidade e Δy, quanto a lâmpada caiu: de H até 3h/2.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para a velocidade da sombra",
+     "conta": "v da sombra = 2v → v da sombra = 2√(2g(H − 3h/2))",
+     "porque": "Em s = 3h − 2y, cada metro que y diminui faz s aumentar 2 m, no mesmo tempo. A sombra sobe com o dobro da velocidade. Alternativa D.",
+     "tipo": "calcular"
+    }
+   ],
+   "resposta": "Alternativa D — 2√(2g(H − 3h/2)).",
+   "checagem": "Caso particular: com h = 0 (objeto rente ao chão) a sombra só chega à parede quando a lâmpada toca o chão (y = 0), e a velocidade seria 2√(2gH): a fórmula dá exatamente isso. A condição h < H/2 garante H − 3h/2 > 0.",
+   "erradas": {
+    "A": "Para na velocidade da lâmpada, √(2g(H − 3h/2)). A pergunta é a da sombra: a parede está ao dobro da distância (2a contra a), e a sombra anda o dobro.",
+    "B": "Sai de supor que a sombra começa quando a lâmpada chega à altura h do objeto, e ainda sem o fator 2: √(2g(H − h)). A sombra começa com a lâmpada em 3h/2.",
+    "C": "Sai de inverter a razão da semelhança (a/2a em vez de 2a/a): (1/2)√(2g(H − 3h/2)). A sombra é mais rápida que a lâmpada, não mais lenta.",
+    "E": "Sai de usar a altura errada de início: 2√(2g(H − h)) supõe a sombra na parede com a lâmpada em h; pela semelhança ela começa em y = 3h/2."
+   },
+   "armadilha": "Achar que a sombra chega à parede quando a lâmpada passa pela altura h do objeto e marcar E. Isso ocorre antes, com a lâmpada em 3h/2.",
+   "alerta": "A velocidade da sombra aumenta durante a queda. As alternativas dão o valor no instante em que ela começa a aparecer na parede.",
+   "essencial": {
+    "pede": "O módulo da velocidade da sombra na parede no instante em que ela começa a ser projetada nela.",
+    "chave": "s = 3h − 2y: a sombra aparece com y = 3h/2 e anda 2 vezes mais rápido que a lâmpada, v = 2√(2g(H − 3h/2)).",
+    "cuidado": "Usar a razão das distâncias horizontais (2a para a) do jeito certo e a altura de queda até y = 3h/2."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "vetor diretor",
+    "ideia": "O ponto da sombra é a lâmpada mais 3 vezes o vetor lâmpada→topo do objeto: s = y + 3(h − y) = 3h − 2y, e daí v_sombra = 2 v."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "(y − h)/a = (h − s)/(2a)",
+    "nota": "mesma inclinação"
+   },
+   {
+    "linha": "s = 3h − 2y",
+    "nota": "altura da sombra"
+   },
+   {
+    "linha": "y = 3h/2",
+    "nota": "sombra chega à parede"
+   },
+   {
+    "linha": "v = √(2g(H − 3h/2))",
+    "nota": "velocidade da lâmpada"
+   },
+   {
+    "linha": "v da sombra = 2√(2g(H − 3h/2))",
+    "nota": "velocidade da sombra"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0075"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P4c7b1c15": {
+  "n": "7",
+  "conceito": "Aumento linear de um microscópio composto: a imagem da objetiva serve de objeto para a ocular e o aumento total é o produto dos dois.",
+  "equivocos": {
+   "A": "F09.7:so-aumento-da-ocular",
+   "B": "F09.7:aumento-sem-produto",
+   "C": "F09.7:so-aumento-da-objetiva",
+   "D": "F09.7:distancia-errada-ate-a-ocular"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O microscópio tem duas lentes em sequência. A objetiva forma uma imagem real da amostra; essa imagem é o objeto da ocular, que forma a imagem final. O aumento total é o aumento da objetiva vezes o da ocular. O trabalho real está em achar onde a primeira imagem fica para saber a distância dela até a ocular.",
+    "formulas": [
+     "1/f = 1/p + 1/p'",
+     "A = −p'/p",
+     "A_total = A_obj · A_oc"
+    ],
+    "simbolos": [
+     [
+      "f",
+      "distância focal da lente"
+     ],
+     [
+      "p",
+      "distância do objeto até a lente"
+     ],
+     [
+      "p'",
+      "distância da imagem até a lente (negativa: imagem virtual)"
+     ],
+     [
+      "A",
+      "aumento linear"
+     ]
+    ]
+   },
+   "pista": "Comece pela objetiva: descubra a que distância dela se forma a primeira imagem.",
+   "passos": [
+    {
+     "faz": "Ache a imagem da objetiva",
+     "conta": "1/p' = 1/5 − 1/5,2 → 1/p' = 0,2/26 → p' = 130 mm",
+     "porque": "A amostra está logo além do foco da objetiva (5,2 mm > 5 mm), então a imagem é real e bem afastada.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o aumento da objetiva",
+     "conta": "A_obj = −130/5,2 → A_obj = −25",
+     "porque": "O aumento é a razão entre as distâncias da imagem e do objeto; o sinal só diz que a imagem é invertida.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe a imagem para a ocular",
+     "conta": "p_oc = 190 − 130 → p_oc = 60 mm",
+     "porque": "A primeira imagem fica entre as lentes; a distância dela até a ocular é a separação menos 130 mm.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a imagem final e o aumento da ocular",
+     "conta": "1/p' = 1/70 − 1/60 → p' = −420 mm → A_oc = 420/60 = 7",
+     "porque": "O objeto está dentro do foco da ocular (60 mm < 70 mm): ela funciona como lupa e dá imagem virtual, direita e ampliada.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Multiplique os aumentos",
+     "conta": "|A| = 25 · 7 → |A| = 175",
+     "porque": "Cada lente amplia a imagem que recebe, então os aumentos se multiplicam.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — o módulo do aumento linear é 175.",
+   "checagem": "Pela equação dos pontos conjugados com as distâncias de volta: 1/5,2 + 1/130 = 0,2 = 1/5 e 1/60 − 1/420 = 1/70. As duas lentes fecham, e 25 × 7 = 175.",
+   "erradas": {
+    "A": "7 é só o aumento da ocular: faltou multiplicar pelo aumento 25 da objetiva.",
+    "B": "14 não confere: o total é 25 vezes o aumento da ocular, e 14 exigiria ocular com aumento 0,56, menor que 1, impossível para uma lupa com o objeto dentro do foco.",
+    "C": "25 é só o aumento da objetiva (130/5,2): faltou multiplicar pelo aumento 7 da ocular.",
+    "D": "75 não confere: exigiria ocular com aumento 3, ou seja, objeto a cerca de 46,7 mm dela; mas a primeira imagem está a 190 − 130 = 60 mm."
+   },
+   "armadilha": "Parar no aumento de uma lente só: o microscópio multiplica o aumento da objetiva (25) pelo da ocular (7).",
+   "alerta": "",
+   "essencial": {
+    "pede": "O módulo do aumento linear total do microscópio.",
+    "chave": "Objetiva: p' = 130 mm e A = 25; ocular: objeto a 60 mm, A = 7; total 175.",
+    "cuidado": "Usar a imagem da objetiva como objeto da ocular, medindo a distância a partir da ocular."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "aumento da ocular pela fórmula A = f/(f − p)",
+    "ideia": "Para a ocular, A = 70/(70 − 60) = 7, sem calcular p'; para a objetiva, A = 5/(5 − 5,2) = −25."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "1/p' = 1/5 − 1/5,2 → p' = 130 mm",
+    "nota": "imagem da objetiva"
+   },
+   {
+    "linha": "A_obj = 130/5,2 = 25",
+    "nota": "aumento da objetiva"
+   },
+   {
+    "linha": "p_oc = 190 − 130 = 60 mm",
+    "nota": "objeto da ocular"
+   },
+   {
+    "linha": "1/p' = 1/70 − 1/60 → p' = −420 mm",
+    "nota": "imagem virtual final"
+   },
+   {
+    "linha": "A_oc = 420/60 = 7",
+    "nota": "aumento da ocular"
+   },
+   {
+    "linha": "|A| = 25 · 7 = 175",
+    "nota": "aumentos se multiplicam"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0075"
+  }
+ },
+ "Pb7757677": {
+  "n": "8",
+  "conceito": "Experimento de Young com uma lâmina na frente de uma fenda: o atraso de caminho óptico (n − 1)·R desloca todo o padrão de franjas.",
+  "equivocos": {
+   "B": "F10.3:caminho-optico-inteiro-e-sinal-trocado",
+   "C": "F10.3:deslocamento-sem-fator-de-escala",
+   "D": "F10.3:caminho-optico-inteiro",
+   "E": "F10.3:espacamento-de-franjas-errado"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Sem a lente, o pico de ordem m está onde a diferença de caminho entre as fendas vale m·λ, ou seja, a·x/L = m·λ. A lente semicircular faz o raio da fenda de cima atravessar o raio R dentro do material: em vez de R no ar, ele percorre caminho óptico n·R, um atraso de (n − 1)·R. Para compensar esse atraso, o raio de baixo precisa andar mais, e o padrão inteiro sobe.",
+    "formulas": [
+     "diferença geométrica ≈ a · x/L (L muito maior que a)",
+     "atraso da lente = (n − 1) · R",
+     "máximo: a · x/L − (n − 1) · R = m · λ"
+    ],
+    "simbolos": [
+     [
+      "a",
+      "distância entre as fendas"
+     ],
+     [
+      "L",
+      "distância das fendas ao anteparo"
+     ],
+     [
+      "n",
+      "índice de refração da lente"
+     ],
+     [
+      "R",
+      "raio do semicírculo"
+     ],
+     [
+      "x_m",
+      "posição do pico de ordem m no anteparo"
+     ]
+    ]
+   },
+   "pista": "Escreva o caminho óptico de cada raio até um ponto x do anteparo e peça diferença igual a m·λ.",
+   "passos": [
+    {
+     "faz": "Escreva a diferença geométrica até o ponto x",
+     "conta": "r_baixo − r_cima ≈ a · x/L",
+     "porque": "Com L muito maior que a, os raios são quase paralelos e a diferença é a · sen θ ≈ a · x/L.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some o atraso da lente no raio de cima",
+     "conta": "caminho óptico extra = n · R − R → (n − 1) · R",
+     "porque": "O raio de cima atravessa R dentro do material em vez de R no ar; só o excesso conta.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Imponha a condição de máximo",
+     "conta": "a · x/L − (n − 1) · R = m · λ → a · x/L = m · λ + (n − 1) · R",
+     "porque": "Pico é diferença total de caminho óptico igual a número inteiro de λ.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole x",
+     "conta": "x_m = (m · λ + (n − 1) · R) · L/a",
+     "porque": "O L/a passa multiplicando o lado direito; o padrão fica deslocado para cima de (n − 1) · R · L/a.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — x_m = (λm + (n − 1)R) · L/a.",
+   "checagem": "Caso extremo: com n = 1 a lente some e a fórmula volta ao Young comum, x_m = m·λ·L/a. E como (n − 1)·R < R < λ, o deslocamento é menor que uma franja, então a ordem m continua sendo contada a partir do máximo central.",
+   "erradas": {
+    "B": "Sai de usar n·R como atraso e pôr o sinal do lado errado: o excesso é só (n − 1)·R, porque o outro raio também anda R no ar, e o atraso em cima desloca o padrão para cima (sinal +).",
+    "C": "Não confere: soma (n − 1)·R fora do fator L/a, mas um atraso de caminho se converte em posição no anteparo multiplicado por L/a, como o próprio m·λ.",
+    "D": "Sai de usar o caminho óptico n·R inteiro como atraso, esquecendo de descontar o R de ar que o raio percorreria sem a lente.",
+    "E": "Não confere: com n = 1 daria x = m·λ·L/(2a), metade do espaçamento de Young λ·L/a; além disso, usa n·R com sinal negativo."
+   },
+   "armadilha": "Usar n·R como atraso: a lente só acrescenta o excesso (n − 1)·R sobre o caminho no ar.",
+   "alerta": "O enunciado chama de m-ésimo pico acima do máximo central o pico de ordem m; a fórmula oficial dá a posição medida a partir do eixo das fendas, com o máximo central (m = 0) já deslocado para x = (n − 1)·R·L/a.",
+   "essencial": {
+    "pede": "A posição do pico de ordem m com a lente numa das fendas.",
+    "chave": "Atraso (n − 1)·R somado: a·x/L = m·λ + (n − 1)·R.",
+    "cuidado": "Contar só o excesso de caminho óptico, n − 1, e multiplicar tudo por L/a."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "deslocamento do padrão",
+    "ideia": "Ache só onde fica o novo máximo central, a·x₀/L = (n − 1)·R, e some o espaçamento de Young m·λ·L/a."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "Δ_geom ≈ a · x/L",
+    "nota": "diferença entre as fendas"
+   },
+   {
+    "linha": "atraso = n · R − R = (n − 1) · R",
+    "nota": "excesso da lente"
+   },
+   {
+    "linha": "a · x/L − (n − 1) · R = m · λ",
+    "nota": "condição de máximo"
+   },
+   {
+    "linha": "x_m = (m · λ + (n − 1) · R) · L/a",
+    "nota": "L/a passa multiplicando"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0075"
+  }
+ },
+ "Pcdb1d3e1": {
+  "n": "6",
+  "conceito": "Período do pêndulo simples cresce com a raiz do comprimento; diferença de dilatação gera defasagem acumulada entre dois pêndulos.",
+  "equivocos": {
+   "A": "F10.8:periodo-proporcional-ao-comprimento",
+   "C": "F10.8:defasagem-mal-contada",
+   "D": "F10.8:ciclo-inteiro-no-lugar-de-meio",
+   "E": "F10.8:defasagem-mal-contada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "No dia quente, os dois fios se dilatam de forma diferente e os períodos deixam de ser iguais. A diferença de período por oscilação é minúscula, mas se acumula a cada ciclo. Meio ciclo de defasagem é quando o atraso acumulado chega à metade de um período, 1 s. Como T depende da raiz de L, a variação relativa do período é metade da variação relativa do comprimento.",
+    "formulas": [
+     "T = 2π·√(L/g), então T ∝ √L",
+     "L = L₀·(1 + α·Δθ)",
+     "√(1 + x) ≈ 1 + x/2 para x pequeno",
+     "N · (T₂ − T₁) = T/2"
+    ],
+    "simbolos": [
+     [
+      "α",
+      "coeficiente de dilatação linear do fio"
+     ],
+     [
+      "Δθ",
+      "variação de temperatura"
+     ],
+     [
+      "N",
+      "número de oscilações até a defasagem"
+     ],
+     [
+      "T₁, T₂",
+      "períodos dos dois pêndulos no dia quente"
+     ]
+    ]
+   },
+   "pista": "Calcule quanto cada período cresceu numa oscilação e veja quantas oscilações são precisas para a diferença somar meio período.",
+   "passos": [
+    {
+     "faz": "Calcule a dilatação relativa de cada fio",
+     "conta": "Δθ = 30 − 10 = 20 °C | α₁·Δθ = 2 × 10⁻⁵ · 20 = 4 × 10⁻⁴ | α₂·Δθ = 7 × 10⁻⁵ · 20 = 1,4 × 10⁻³",
+     "porque": "O comprimento cresce na proporção α·Δθ; é isso que muda o período.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para o período de cada pêndulo",
+     "conta": "T₁ = 2·√(1 + 4 × 10⁻⁴) → T₁ ≈ 2·(1 + 2 × 10⁻⁴) = 2,0004 s | T₂ ≈ 2·(1 + 7 × 10⁻⁴) = 2,0014 s",
+     "porque": "T ∝ √L, então a variação relativa do período é metade da do comprimento.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a diferença por oscilação",
+     "conta": "T₂ − T₁ = 2,0014 − 2,0004 → T₂ − T₁ = 1 × 10⁻³ s",
+     "porque": "A cada vaivém, o pêndulo mais lento fica 1 milésimo de segundo mais atrasado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conte as oscilações até meio ciclo",
+     "conta": "N · 10⁻³ = 2/2 → N = 1/10⁻³ → N = 1 000 oscilações",
+     "porque": "Meio ciclo de defasagem é um atraso acumulado de meio período, 1 s.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Converta em minutos e marque",
+     "conta": "t = 1 000 · 2 s = 2 000 s → t = 2000/60 → t ≈ 33 min",
+     "porque": "Cada oscilação dura cerca de 2 s; a conta exata, sem aproximar, dá 2 003 s, os mesmos 33 min.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — cerca de 33 min.",
+   "checagem": "Pelas frequências: t · (1/T₁ − 1/T₂) = 1/2 com T₁ = 2,000400 s e T₂ = 2,001400 s dá t = 2 003 s, ou 33,4 min. Ordem de grandeza: um atraso de 1 ms por ciclo leva mil ciclos para somar 1 s, o que é plausível para notar só depois de alguns minutos.",
+   "erradas": {
+    "A": "Sai de esquecer a raiz e tomar T proporcional a L: a diferença por ciclo vira 2 · 10⁻³ s, metade dos ciclos, 500 · 2 s = 1 000 s ≈ 17 min.",
+    "C": "Não confere: 40 min = 2 400 s seriam 1 200 oscilações, o que exigiria diferença de período de 1/1 200 s por ciclo; a conta dá 1 × 10⁻³ s.",
+    "D": "Sai de esperar uma defasagem de um ciclo inteiro (atraso acumulado de 2 s): 2 000 oscilações × 2 s ≈ 4 000 s ≈ 66 min.",
+    "E": "Não confere: 80 min = 4 800 s seriam 2 400 oscilações, e o atraso acumulado chegaria a 2,4 s, mais que um período inteiro, não meio."
+   },
+   "armadilha": "Esquecer que o período depende da raiz do comprimento, o que dobra a diferença por ciclo e corta o tempo pela metade.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Quanto tempo até os dois pêndulos ficarem meio ciclo defasados no dia a 30 °C.",
+    "chave": "ΔT/T = α·Δθ/2: diferença de 1 × 10⁻³ s por ciclo; 1 s de atraso pede 1 000 ciclos, 2 000 s ≈ 33 min.",
+    "cuidado": "Usar a metade de α·Δθ (raiz do comprimento) e meio período, não um período inteiro."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "batimento",
+    "ideia": "As frequências diferem de 1/T₁ − 1/T₂ ≈ 2,5 × 10⁻⁴ Hz; meio ciclo de diferença leva t = 0,5/(2,5 × 10⁻⁴) ≈ 2 000 s."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "α₁·Δθ = 4 × 10⁻⁴ | α₂·Δθ = 1,4 × 10⁻³",
+    "nota": "dilatação relativa dos fios"
+   },
+   {
+    "linha": "T₁ ≈ 2,0004 s | T₂ ≈ 2,0014 s",
+    "nota": "metade da dilatação, pela raiz"
+   },
+   {
+    "linha": "T₂ − T₁ = 1 × 10⁻³ s",
+    "nota": "atraso por oscilação"
+   },
+   {
+    "linha": "N = 1/10⁻³ = 1 000",
+    "nota": "atraso de meio período, 1 s"
+   },
+   {
+    "linha": "t = 1 000 · 2 s = 2 000 s ≈ 33 min",
+    "nota": "converter para minutos"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0076"
+  }
+ },
+ "Pf62fc977": {
+  "n": "9",
+  "conceito": "Carga dentro de casca metálica aterrada: blindagem do exterior, carga induzida −Q e campo interno reforçado perto da parede pela carga induzida (método das imagens).",
+  "equivocos": {
+   "A": "F11.3:ignorou-carga-induzida",
+   "B": "F11.3:simetria-falsa-da-distancia",
+   "C": "F11.3:negou-carga-induzida",
+   "D": "F11.3:negou-blindagem-aterrada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Aterrada, a casca fica com potencial zero e não sobra carga na superfície externa; a superfície interna recebe exatamente −Q, que se concentra perto de Q. Por isso o campo de fora é nulo. Dentro, o campo é o de Q somado ao das cargas induzidas, e essas cargas negativas, mais densas na parte de cima, puxam o campo para cima nos dois pontos.",
+    "formulas": [
+     "E = k·Q/d² (carga pontual)",
+     "Gauss: superfície fechada no metal tem campo nulo, logo carga interna total zero",
+     "imagem de Q a R/2 do centro: carga −Q·R/(R/2) = −2Q em y = R²/(R/2) = 2R"
+    ],
+    "simbolos": [
+     [
+      "aterrada",
+      "ligada à terra: potencial zero, as cargas da terra podem entrar ou sair"
+     ],
+     [
+      "carga induzida",
+      "carga que aparece no metal por causa de Q"
+     ],
+     [
+      "método das imagens",
+      "troca a casca por uma carga fictícia fora dela que reproduz o campo de dentro"
+     ],
+     [
+      "k",
+      "constante eletrostática"
+     ]
+    ]
+   },
+   "pista": "Os dois pontos estão à mesma distância R/4 de Q. Então a diferença entre os campos vem só das cargas induzidas: onde elas estão mais concentradas?",
+   "passos": [
+    {
+     "faz": "Julgue a afirmação II",
+     "conta": "Gauss dentro do metal: E = 0 → Q + q_induzida_interna = 0 → q_interna = −Q",
+     "porque": "Uma superfície fechada dentro do metal tem campo nulo, então a carga envolvida é zero; como a casca está aterrada, a superfície externa fica sem carga, e o total induzido é −Q. II é correta.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Julgue a afirmação I",
+     "conta": "superfície externa: q = 0 e V = 0 → E fora = 0",
+     "porque": "Com o total (Q mais −Q) nulo e a casca em potencial zero, não há campo do lado de fora. I é correta.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Compare os campos com a carga imagem",
+     "conta": "(0, 3R/4): E = kQ/(R/4)² + 2kQ/(5R/4)² = 16kQ/R² + 1,28kQ/R² = 17,28kQ/R² → (0, R/4): E = 16kQ/R² − 2kQ/(7R/4)² ≈ 16kQ/R² − 0,65kQ/R² ≈ 15,35kQ/R²",
+     "porque": "A casca equivale, dentro, a uma carga −2Q em (0, 2R). Em (0, 3R/4) os campos de Q e da imagem apontam para cima e se somam; em (0, R/4) o de Q aponta para baixo e o da imagem para cima, e se subtraem. III é correta.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Junte as três e marque",
+     "conta": "I correta | II correta | III correta → I, II e III",
+     "porque": "As três afirmações se sustentam.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — I, II e III",
+   "checagem": "Sem fazer conta: a carga induzida −Q se concentra no trecho da casca mais próximo de Q, que é o de cima. Em (0, 3R/4), entre Q e esse trecho, Q empurra para cima e a carga negativa puxa para cima: os efeitos se somam. Em (0, R/4), Q empurra para baixo e a carga negativa de cima puxa para cima: os efeitos se opõem. Logo o campo é maior em (0, 3R/4), como na conta.",
+   "erradas": {
+    "A": "Deixa de fora II e III. A II sai de Gauss no metal (carga induzida −Q) e a III vem da carga induzida, mais densa perto de Q, que reforça o campo em (0, 3R/4).",
+    "B": "Deixa de fora a III, como se os dois pontos tivessem o mesmo campo por estarem a R/4 de Q. A carga induzida soma em (0, 3R/4) e subtrai em (0, R/4).",
+    "C": "Deixa de fora a II. Para o metal ter campo nulo, a casca precisa da carga −Q na face interna; aterrada, não sobra nada na face externa.",
+    "D": "Deixa de fora a I. Com a casca aterrada, a face externa fica sem carga e com potencial zero, então não há campo fora: a casca blinda o exterior."
+   },
+   "armadilha": "Os dois pontos estão à mesma distância de Q, o que convida a dizer que os campos são iguais; a carga induzida, mais densa perto de Q, quebra essa simetria.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Quais afirmações sobre campo e carga induzida numa casca aterrada com Q fora do centro são corretas.",
+    "chave": "Aterrada: carga induzida −Q, toda na face interna, e campo externo nulo; dentro, a carga induzida reforça o campo entre Q e a parede mais próxima.",
+    "cuidado": "Não ignore a carga induzida no campo de dentro: ela não é uniforme quando Q está fora do centro."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "qualitativo",
+    "ideia": "A carga negativa induzida fica mais densa perto de Q, em cima; ela soma com Q acima dele e subtrai abaixo, então o campo é maior em (0, 3R/4)."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "Q + q_int = 0 → q_int = −Q",
+    "nota": "Gauss no metal: II correta"
+   },
+   {
+    "linha": "q_ext = 0, V = 0 → E fora = 0",
+    "nota": "aterramento: I correta"
+   },
+   {
+    "linha": "imagem: −2Q em (0, 2R)",
+    "nota": "q′ = −Q·R/(R/2), y = R²/(R/2)"
+   },
+   {
+    "linha": "E(3R/4) = 16kQ/R² + 1,28kQ/R² = 17,28kQ/R²",
+    "nota": "os campos se somam"
+   },
+   {
+    "linha": "E(R/4) ≈ 16kQ/R² − 0,65kQ/R² ≈ 15,35kQ/R²",
+    "nota": "os campos se opõem: III correta"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0076"
+  }
+ },
+ "P26be9efd": {
+  "n": "11",
+  "conceito": "Fem induzida numa sonda de m espiras dentro de um solenoide cuja corrente cresce linearmente: B = μ₀·(n/L)·I e lei de Faraday.",
+  "equivocos": {
+   "A": "F12.4:campo-da-extremidade-do-solenoide",
+   "B": "F12.4:fator-numerico-sem-origem",
+   "D": "F12.4:campo-dobrado",
+   "E": "F12.4:esqueceu-espiras-da-sonda"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O resistor R manda no circuito: como R é muito maior que a resistência do solenoide, a corrente é I = U/R. Essa corrente cresce com o tempo, o campo dentro do solenoide também, e o fluxo na sonda varia. O voltímetro mede a fem induzida nas m espiras. Atenção: n é o número TOTAL de espiras do solenoide, então as voltas por metro são n/L.",
+    "formulas": [
+     "I = U/R",
+     "B = μ₀·(n/L)·I (dentro do solenoide)",
+     "ε = m·(ΔΦ/Δt), com Φ = B·π·r²"
+    ],
+    "simbolos": [
+     [
+      "n",
+      "número total de espiras do solenoide"
+     ],
+     [
+      "L",
+      "comprimento do solenoide"
+     ],
+     [
+      "m",
+      "número de espiras da sonda"
+     ],
+     [
+      "μ₀",
+      "permeabilidade magnética do vácuo"
+     ],
+     [
+      "ε",
+      "fem induzida, a tensão que o voltímetro lê"
+     ],
+     [
+      "U₀/t₀",
+      "taxa de crescimento da tensão da fonte"
+     ]
+    ]
+   },
+   "pista": "Comece pela corrente no solenoide: quem limita essa corrente no circuito C?",
+   "passos": [
+    {
+     "faz": "Ache a corrente no solenoide",
+     "conta": "I = U/R → I = (U₀/t₀)·t/R",
+     "porque": "O solenoide quase não tem resistência perto de R, então a corrente é I = U/R.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o campo dentro do solenoide",
+     "conta": "B = μ₀·(n/L)·I → B = (μ₀·n/L)·(U₀/(t₀·R))·t",
+     "porque": "Solenoide longo: campo uniforme dentro, proporcional às voltas por metro, n/L.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Aplique Faraday às m espiras",
+     "conta": "ΔΦ/Δt = (μ₀·n/L)·(U₀/(t₀·R))·π·r² → ε = m·(μ₀·n/L)·(π·r²/R)·(U₀/t₀)",
+     "porque": "O eixo da sonda é paralelo a B, então o fluxo em cada espira é B·π·r²; B cresce em reta, com taxa constante.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare com as alternativas",
+     "conta": "ε = (m·n·μ₀/L)·(π·r²/R)·(U₀/t₀)",
+     "porque": "É a expressão da alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — a tensão medida é (m·n·μ₀/L)·(π·r²/R)·(U₀/t₀).",
+   "checagem": "Unidade: μ₀·n/L dá T/A; vezes U₀/(t₀·R) dá T/s; vezes π·r² dá Wb/s, que é volt. E a dependência faz sentido: mais espiras na sonda (m) ou no solenoide (n) aumentam a leitura, e R maior a diminui.",
+   "erradas": {
+    "A": "Sai de usar o campo na extremidade do solenoide, que é 1/2 do interior: μ₀·n·I/(2L); a sonda está dentro, onde o campo é μ₀·n·I/L.",
+    "B": "Não confere: o fator 3/2 não vem de nenhuma relação do problema; com B = μ₀·(n/L)·I uniforme e fluxo B·π·r², não há fator numérico.",
+    "D": "Não confere: o fator 2 dobraria o campo, e não há nada no circuito que o dobre; o campo do solenoide longo é μ₀·(n/L)·I.",
+    "E": "Não confere: não tem m, como se a leitura não dependesse do número de espiras da sonda; cada espira soma a sua fem."
+   },
+   "armadilha": "Ler n como voltas por metro: aqui n é o total de espiras, e o campo usa n/L.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A tensão lida pelo voltímetro ligado à sonda.",
+    "chave": "I = U/R cresce em reta; B = μ₀·(n/L)·I; ε = m·π·r²·(taxa de B).",
+    "cuidado": "Usar n/L (n é o total de espiras) e multiplicar pelas m espiras da sonda."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "por unidades e dependências",
+    "ideia": "A leitura tem de ser proporcional a m, n, π·r² e U₀/t₀ e inversamente a L e R, sem fator extra: só C tem coeficiente 1."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "I = (U₀/t₀)·t/R",
+    "nota": "corrente limitada por R"
+   },
+   {
+    "linha": "B = (μ₀·n/L)·I",
+    "nota": "campo no interior"
+   },
+   {
+    "linha": "ΔB/Δt = (μ₀·n/L)·(U₀/(t₀·R))",
+    "nota": "taxa do campo"
+   },
+   {
+    "linha": "ε = m·π·r²·(μ₀·n/L)·(U₀/(t₀·R))",
+    "nota": "Faraday nas m espiras"
+   }
+  ],
+  "visual": null,
+  "fontes": [
+   {
+    "nome": "Prova oficial ITA 2024, 1ª fase",
+    "url": "https://vestibular.ita.br/provas/2024_fase1.pdf"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0077"
+  }
+ }
+}

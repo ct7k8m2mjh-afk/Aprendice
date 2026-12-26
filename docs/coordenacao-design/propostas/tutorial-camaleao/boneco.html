@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O camaleão do Aprendice em 3D</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-wght-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; font-display: swap; src: url('fontes/familjen-grotesk-latin-wght-normal.woff2') format('woff2-variations'); }
+:root, [data-theme='light'] {
+  --tinta: #17181C; --lapis: #585B64; --papel: #F5F0E6; --folha: #FCFAF5;
+  --linha: color-mix(in srgb, var(--tinta) 11%, var(--folha)); --s: color-mix(in srgb, var(--tinta) 7%, var(--folha));
+  --lima: #B6D312; --lima-t: #5E7000; --palco1: #FBF7EC; --palco2: #EAE3D2;
+  --sombra: 0 1px 2px rgba(21,25,51,.05), 0 8px 22px rgba(21,25,51,.06); color-scheme: light;
+}
+[data-theme='dark'] {
+  --tinta: #EDEEF1; --lapis: #A3A6B0; --papel: #1A1712; --folha: #24201A;
+  --linha: color-mix(in srgb, var(--tinta) 9%, var(--folha)); --s: color-mix(in srgb, var(--tinta) 6%, var(--folha));
+  --lima: #B6D312; --lima-t: #C9E33A; --palco1: #2C2820; --palco2: #16130F;
+  --sombra: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.22); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--papel); }
+body { font-family: 'Familjen Grotesk', system-ui, sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; display: grid; grid-template-columns: minmax(0, 1fr) 372px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--lima); outline-offset: 2px; }
+
+#palco { position: relative; min-width: 0; height: 100vh; background: radial-gradient(120% 90% at 50% 62%, var(--palco1) 0%, var(--palco2) 100%); overflow: hidden; }
+#palco header { position: absolute; left: 36px; top: 30px; z-index: 2; pointer-events: none; }
+#palco h1 { font-family: 'Inter Tight', sans-serif; font-weight: 750; font-size: 30px; letter-spacing: -.02em; margin: 0 0 6px; }
+#palco p { margin: 0; font-size: 15.5px; color: var(--lapis); }
+#tela { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); cursor: grab; touch-action: none; }
+#tela:active { cursor: grabbing; }
+#vistas { position: absolute; left: 36px; bottom: 28px; display: flex; gap: 8px; z-index: 2; }
+#sem3d { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 40px; font-size: 16px; color: var(--lapis); }
+#sem3d img { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 18px; }
+
+aside { height: 100vh; overflow-y: auto; background: var(--folha); border-left: 1px solid var(--linha); padding: 26px 24px 24px; display: flex; flex-direction: column; gap: 22px; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.topo a { font-size: 14.5px; font-weight: 700; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
+.troca { display: inline-flex; background: var(--s); border-radius: 99px; padding: 3px; }
+.troca button { border: 0; background: transparent; height: 30px; padding: 0 13px; border-radius: 99px; font-size: 13.5px; font-weight: 650; color: var(--lapis); }
+.troca button[aria-pressed='true'] { background: var(--folha); color: var(--tinta); box-shadow: var(--sombra); }
+h2 { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: -.005em; margin: 0 0 10px; }
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bt { height: 40px; border-radius: 12px; border: 1px solid var(--linha); background: var(--folha); font-size: 14.5px; font-weight: 650; padding: 0 12px; text-align: center; transition: background .15s, border-color .15s, transform .1s; }
+.bt:hover { background: var(--s); }
+.bt:active { transform: scale(.98); }
+.bt[aria-pressed='true'] { background: var(--tinta); color: var(--folha); border-color: var(--tinta); }
+#vistas .bt { height: 36px; border-radius: 99px; padding: 0 16px; box-shadow: var(--sombra); }
+.cores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.cor { aspect-ratio: 1; border-radius: 50%; border: 0; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); position: relative; }
+.cor[aria-pressed='true']::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--tinta); }
+#nome-cor { font-size: 13.5px; color: var(--lapis); margin-top: 10px; min-height: 18px; }
+</style>
+</head>
+<body>
+<section id="palco" aria-label="Camaleão em 3D">
+  <header><h1>O camaleão em 3D</h1><p>Arraste para girar. Use os botões ao lado para ver cada movimento.</p></header>
+  <canvas id="tela" aria-label="Camaleão do Aprendice em 3D; arraste para girar"></canvas>
+  <div id="vistas">
+    <button class="bt" data-vista="corpo" aria-pressed="true">Corpo inteiro</button>
+    <button class="bt" data-vista="rosto" aria-pressed="false">Rosto de perto</button>
+  </div>
+  <div id="sem3d"><div><img src="img/rosto-retrato.webp" alt="">Este navegador não mostrou o 3D aqui.<br>Abra no Chrome ou no Edge do computador.</div></div>
+</section>
+<aside>
+  <div class="topo"><a href="index.html">Ver o tutorial</a>
+    <div class="troca" role="group" aria-label="Tema"><button id="dia" aria-pressed="true">Dia</button><button id="noite" aria-pressed="false">Noite</button></div></div>
+  <div><h2>Expressão</h2><div class="grade" id="exprs"></div></div>
+  <div><h2>Movimento</h2><div class="grade" id="movs"></div></div>
+  <div><h2>Cor da pele</h2><div class="cores" id="cores"></div><div id="nome-cor">Verde natural</div></div>
+</aside>
+
+<script src="camaleao-modelo.js"></script>
+<script src="cam3d.js"></script>
+<script>
+(() => {
+const $ = (q) => document.querySelector(q);
+const tela = $('#tela'), palco = $('#palco');
+const tem3d = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+const BASE = '#74B53C';
+let api = null;
+// a tela é um quadrado que cobre o palco inteiro (o que sobra fica escondido), para o boneco nunca ser cortado no meio
+const lado = () => Math.round(Math.min(Math.max(palco.clientWidth, palco.clientHeight), 1200));
+const visto = () => Math.min(palco.clientWidth, palco.clientHeight, 960) - 24;
+let tam = lado();
+const poe = () => { tela.style.width = tela.style.height = tam + 'px'; };
+poe();
+try { api = tem3d && window.Camaleao3D && window.__CAMALEAO_GLB ? Camaleao3D.cria(tela, tam, window.__CAMALEAO_GLB, { base: BASE, piso: true }) : null; } catch (e) { api = null; }
+const falha = () => { api = null; tela.style.display = 'none'; $('#vistas').style.display = 'none'; $('#sem3d').style.display = 'grid'; };
+if (!api) falha(); else api.pronto.then((ok) => { if (!ok) falha(); });
+
+// estado que vai para o boneco a cada quadro
+const S = { rotZ: 0, giro: 0, orbita: -.5, quarto: 0, incl: .2, dist: 0, pata: 0, pulo: 0, falando: false, encara: 0, expr: 'neutro', alvo: null, escala: 1, zoom: 1, cam: { x: 0, y: .5 } };
+const A = { vel: 0, velAlvo: 0, vira: null, pulo: 0, aponta: 0, vista: 'corpo', zoom: 1, cx: 0, cy: .5 };
+const escalaTela = () => visto() / 440;   // o boneco foi medido para um quadro de 440 px
+
+// ---------- botões ----------
+const EXPR = [['neutro', 'Neutro'], ['explicando', 'Explicando'], ['pensando', 'Pensando'], ['comemorando', 'Comemorando'], ['piscando', 'Piscando'], ['surpreso', 'Surpreso'], ['curioso', 'Curioso'], ['feliz', 'Feliz']];
+for (const [id, nome] of EXPR) {
+  const b = document.createElement('button'); b.className = 'bt'; b.textContent = nome; b.dataset.e = id; b.setAttribute('aria-pressed', id === 'neutro');
+  b.onclick = () => { S.expr = id; for (const o of $('#exprs').children) o.setAttribute('aria-pressed', o === b); };
+  $('#exprs').append(b);
+}
+const MOVS = [
+  ['andar', 'Andar', true, (on) => { A.velAlvo = on ? 120 : 0; desliga('correr'); }],
+  ['correr', 'Correr', true, (on) => { A.velAlvo = on ? 310 : 0; desliga('andar'); }],
+  ['virar', 'Dar meia-volta', false, () => { if (!A.vira) A.vira = { u: 0, de: S.giro }; }],
+  ['pular', 'Pular', false, () => { if (A.pulo <= 0) A.pulo = .75; }],
+  ['apontar', 'Apontar', false, () => { A.aponta = 1.8; }],
+  ['falar', 'Falar', true, (on) => { S.falando = on; }],
+  ['olhar', 'Olhar para você', true, (on) => { A.olha = on; }],
+];
+const botoes = {};
+function desliga(id) { const b = botoes[id]; if (b && b.getAttribute('aria-pressed') === 'true') b.setAttribute('aria-pressed', 'false'); }
+for (const [id, nome, liga, faz] of MOVS) {
+  const b = document.createElement('button'); b.className = 'bt'; b.textContent = nome; botoes[id] = b;
+  if (liga) b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => { if (liga) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); faz(on); } else faz(); };
+  $('#movs').append(b);
+}
+botoes.olhar.style.gridColumn = '1 / -1';
+const CORES = [['Verde natural', BASE], ['Matemática', '#1F3FA6'], ['Português', '#8A3FD1'], ['Química', '#D31A8D'], ['Biologia', '#3FA535'], ['Física', '#F27700'], ['História', '#75451D'], ['Geografia', '#0F6E7A'], ['Inglês', '#AC002A'], ['Filosofia e Sociologia', '#E8B616']];
+for (const [nome, hex] of CORES) {
+  const b = document.createElement('button'); b.className = 'cor'; b.style.setProperty('--c', hex); b.title = nome; b.setAttribute('aria-label', nome); b.setAttribute('aria-pressed', hex === BASE);
+  b.onclick = () => { api && api.cor(hex); $('#nome-cor').textContent = nome; for (const o of $('#cores').children) o.setAttribute('aria-pressed', o === b); };
+  $('#cores').append(b);
+}
+for (const b of document.querySelectorAll('#vistas .bt')) b.onclick = () => { A.vista = b.dataset.vista; for (const o of document.querySelectorAll('#vistas .bt')) o.setAttribute('aria-pressed', o === b); };
+const tema = (t) => { document.documentElement.dataset.theme = t; $('#dia').setAttribute('aria-pressed', t === 'light'); $('#noite').setAttribute('aria-pressed', t === 'dark'); };
+$('#dia').onclick = () => tema('light'); $('#noite').onclick = () => tema('dark');
+if (location.hash === '#noite') tema('dark');
+// aberta por cima do tutorial: "Ver o tutorial" só fecha esta página
+const dentro = window.parent !== window;
+$('.topo a').addEventListener('click', (e) => { if (dentro) { e.preventDefault(); parent.postMessage('fecha-boneco', '*'); } });
+if (dentro) $('.topo a').textContent = 'Voltar ao tutorial';
+
+// ---------- arrastar para girar ----------
+let arr = null;
+tela.addEventListener('pointerdown', (e) => { arr = { x: e.clientX, y: e.clientY, o: S.orbita, i: S.incl }; tela.setPointerCapture(e.pointerId); });
+tela.addEventListener('pointermove', (e) => { if (!arr) return; S.orbita = arr.o + (e.clientX - arr.x) * .011; S.incl = Math.min(.75, Math.max(-.05, arr.i + (e.clientY - arr.y) * .005)); });
+const solta = () => { arr = null; };
+tela.addEventListener('pointerup', solta); tela.addEventListener('pointercancel', solta);
+addEventListener('keydown', (e) => { if (e.target.closest('button, a')) return; if (e.key === 'ArrowLeft') S.orbita -= .12; if (e.key === 'ArrowRight') S.orbita += .12; });
+addEventListener('resize', () => { tam = lado(); poe(); api && api.tamanho(tam); });
+
+// ---------- laço ----------
+let ant = performance.now();
+function quadro(agora) {
+  const dt = Math.min(.05, Math.max(.001, (agora - ant) / 1000)); ant = agora;
+  if (api) {
+    A.vel += (A.velAlvo - A.vel) * Math.min(1, dt * 3.2);
+    S.dist += A.vel * dt;
+    if (A.vira) { A.vira.u = Math.min(1, A.vira.u + dt / 1.3); const u = A.vira.u, e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; S.giro = A.vira.de - Math.PI * e; if (u >= 1) A.vira = null; }
+    if (A.pulo > 0) { A.pulo = Math.max(0, A.pulo - dt); S.pulo = A.pulo > 0 ? 1 - A.pulo / .75 : 0; }
+    if (A.aponta > 0) A.aponta -= dt;
+    S.pata = A.aponta > 0 ? 1 : 0;
+    S.encara = A.olha ? 1 : 0;
+    // enquadramento: corpo inteiro ou rosto de perto (a câmera acompanha a cabeça)
+    const yt = S.giro + S.orbita, rosto = A.vista === 'rosto';
+    const k = Math.min(1, dt * 4);
+    A.zoom += ((rosto ? 2.1 : 1) - A.zoom) * k;
+    A.cx += ((rosto ? .4 * Math.cos(yt) : 0) - A.cx) * k; A.cy += ((rosto ? .66 : .47) - A.cy) * k;
+    S.zoom = A.zoom * escalaTela() * 1.12; S.cam.x = A.cx; S.cam.y = A.cy;
+    api.desenha(S, dt);
+  }
+  requestAnimationFrame(quadro);
+}
+requestAnimationFrame((t) => { ant = t; requestAnimationFrame(quadro); });
+window.__boneco = { S, A, get api() { return api; } };
+})();
+</script>
+</body>
+</html>

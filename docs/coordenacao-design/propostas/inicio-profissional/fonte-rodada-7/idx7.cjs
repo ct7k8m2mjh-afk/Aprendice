@@ -1,0 +1,25 @@
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200))); p.on('console', m => m.type() === 'error' && errs.push(m.text().slice(0, 160)));
+await p.goto('http://localhost:8942/index.html', { waitUntil: 'networkidle' }); await p.waitForTimeout(3500);
+const sec = p.locator('#inicio-op2'); await sec.scrollIntoViewIfNeeded();
+const fr = p.frameLocator('#op7-quadro');
+const antesOp = await p.evaluate(() => { const c = document.getElementById('op7-quadro').contentDocument; return c.getElementById('antes').contentDocument.querySelector('[data-op]')?.getAttribute('data-op') + '|' + !!c.getElementById('antes').contentDocument.querySelector('.bp-p'); });
+const h = await p.evaluate(() => document.getElementById('op7-quadro').getBoundingClientRect().height);
+await p.screenshot({ path: 'r/idx-1.png', clip: await sec.boundingBox().then(x => ({ x: x.x, y: x.y, width: x.width, height: Math.min(x.height, 1400) })) });
+// só o depois e clicar na caixa
+await fr.locator('#vista button[data-v="depois"]').click(); await p.waitForTimeout(1200);
+const dep = p.frameLocator('#op7-quadro').frameLocator('#depois');
+await dep.locator('.bp-vazio').click(); await p.waitForTimeout(2000);
+const h2 = await p.evaluate(() => document.getElementById('op7-quadro').getBoundingClientRect().height);
+const box = await dep.locator('.bp-monta').boundingBox();
+await p.mouse.wheel(0, box.y - 120); await p.waitForTimeout(600);
+await p.screenshot({ path: 'r/idx-2.png' });
+await dep.locator('.bp-mt-ok').click(); await p.waitForTimeout(2000);
+const fila = await dep.locator('.bp-fila').boundingBox();
+await p.mouse.move(fila.x + fila.width * .7, fila.y + fila.height / 2);
+const e0 = await p.evaluate(() => document.getElementById('op7-quadro').contentDocument.getElementById('depois').contentWindow.__bp.estado());
+await p.waitForTimeout(12000);
+const e1 = await p.evaluate(() => document.getElementById('op7-quadro').contentDocument.getElementById('depois').contentWindow.__bp.estado());
+console.log({ antesOp, h, h2, pausa: [e0.atual, e1.atual, e1.dentro], sw: await p.evaluate(() => document.documentElement.scrollWidth), errs });
+await b.close(); })();

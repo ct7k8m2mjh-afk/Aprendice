@@ -69,7 +69,8 @@ Códigos e nomes exatamente como no `nomesub` do app. Marcas qualitativas: **[mu
 - B08.5 hormônios: insulina e glucagon, tireoide, cortisol e adrenalina **[muito cobrado]**
 - B08.6 imunidade inata e adaptativa, vacina × soro e memória imunológica **[muito cobrado]**
 - B08.7 ciclo menstrual, fecundação, clivagem e folhetos embrionários **[cobrado]**
-- B08.8 (novo) métodos contraceptivos e reprodução humana: pílula, DIU, barreira, vasectomia e laqueadura **[cobrado]**
+- B08.8 reprodução sexuada e assexuada, partenogênese e reprodução assistida (conteúdo novo, 20/11/2026)
+- B08.9 (novo) métodos contraceptivos e reprodução humana: pílula, DIU, barreira, vasectomia e laqueadura **[cobrado]**
 
 **B09 Ecologia**
 - B09.1 cadeias e teias alimentares, níveis tróficos **[muito cobrado]**
@@ -78,7 +79,8 @@ Códigos e nomes exatamente como no `nomesub` do app. Marcas qualitativas: **[mu
 - B09.4 relações ecológicas **[cobrado]**
 - B09.5 sucessão ecológica e dinâmica de populações **[cobrado]**
 - B09.6 biomas brasileiros e impactos **[muito cobrado]**
-- B09.7 (novo) poluição e desequilíbrios: biomagnificação, eutrofização, efeito estufa, chuva ácida e camada de ozônio **[muito cobrado]**
+- B09.7 conceitos básicos de ecologia: níveis de organização, hábitat e nicho (conteúdo novo, 20/11/2026)
+- B09.8 (novo) poluição e desequilíbrios: biomagnificação, eutrofização, efeito estufa, chuva ácida e camada de ozônio **[muito cobrado]**
 
 **B10 Saúde**
 - B10.1 viroses e arboviroses **[muito cobrado]**
@@ -101,7 +103,10 @@ Códigos e nomes exatamente como no `nomesub` do app. Marcas qualitativas: **[mu
 - B12.4 estômatos, transpiração, hormônios vegetais e fotoperiodismo **[cobrado]**
 - B12.5 invertebrados: novidades evolutivas
 - B12.6 vertebrados, classificação, nomenclatura e filogenia **[cobrado]** (cladograma)
-- B12.7 (novo) grupos vegetais e reprodução: briófitas, pteridófitas, gimnospermas, angiospermas, alternância de gerações, flor, fruto e semente **[cobrado]**
+- B12.7 grupos vegetais: briófitas, pteridófitas, gimnospermas e angiospermas **[cobrado]** (conteúdo novo, 20/11/2026)
+- B12.8 ciclos de vida das plantas e alternância de gerações **[cobrado]** (conteúdo novo, 20/11/2026)
+- B12.9 flor, polinização, fruto e semente **[cobrado]** (conteúdo novo, 20/11/2026)
+- B12.10 morfologia vegetal: raiz, caule e folha (conteúdo novo, 20/11/2026)
 
 ## Método da matéria
 
@@ -229,7 +234,7 @@ O que vai em cada campo, específico de Biologia:
 - **Armadilha:** "vacina passiva"; usar vacina para tratar quem já foi picado.
 - **Distratores típicos:** soro com memória; antibiótico para virose (antibiótico age em estruturas de bactéria); linfócito fazendo fagocitose (quem fagocita são macrófagos e neutrófilos).
 
-### 16. Ecologia: energia, matéria e poluente (B09.1 a B09.3, B09.7 novo)
+### 16. Ecologia: energia, matéria e poluente (B09.1 a B09.3, B09.8 novo)
 - **Reconhecer:** cadeia alimentar com níveis, "maior concentração", metal pesado, DDT, mercúrio, esgoto, adubo, "algas proliferam", ciclo do nitrogênio com tabela.
 - **Roteiro:** (1) diga se a pergunta é sobre energia, matéria ou poluente persistente; (2) energia: entra como luz, cai cerca de 90% por nível, sai como calor, nunca volta; (3) matéria: cicla, decompositores fecham o ciclo; (4) poluente persistente: concentra para cima (biomagnificação); (5) eutrofização: N e P → algas → morte → decompositores aeróbios consomem O₂ → peixes morrem.
 - **Ideia-chave:** "energia desce, veneno sobe" (Mapeado); "receber primeiro não é concentrar mais".

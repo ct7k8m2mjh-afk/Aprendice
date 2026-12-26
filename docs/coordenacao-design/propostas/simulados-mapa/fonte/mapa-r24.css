@@ -1,0 +1,51 @@
+/* Rodada 24 (pedido do Aaron, 23/12/2026). Entra por cima de mapa-cor.css e mapa-res.css quando a página tem data-r24="1". */
+
+/* 1. Seta de voltar dentro do cartão da prova, da cidade e do estado: a mesma volta da seta do alto do mapa, mais perto da mão.
+   Referência de comportamento (só a ideia de um voltar no próprio painel, sem código): "Region Picker", 21st.dev, de lumesec. */
+html[data-r24] .c-cab { flex-wrap: nowrap; }
+html[data-r24] .c-cab .c-nome { min-width: 0; }
+.c-volta { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--campo-borda); border-radius: 50%; background: var(--folha); color: var(--tinta); cursor: pointer; box-shadow: 0 2px 0 var(--borda2); transition: transform .12s ease, box-shadow .12s ease, background-color .15s, border-color .15s; }
+.c-volta .ic { stroke-width: 2.2; }
+.c-volta:active { transform: translateY(2px); box-shadow: 0 0 0 var(--borda2); }
+html[data-r24] .c-cab + .c-sub { margin-top: 8px; }
+
+/* 2. Aluno novo: "Seus simulados" fica da altura do cartão ao lado; o camaleão espia de baixo (pose nova, de frente) e fala num balão. */
+html[data-r24] .b3.novo { align-self: stretch; position: relative; overflow: hidden; padding-bottom: 0; }
+html[data-r24] .b3.novo #hist-area { flex: 1; display: flex; }
+.h-novo { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 300px; }
+.h-balao { position: relative; max-width: 270px; margin: 12px 0 14px; padding: 12px 18px; border: 1px solid var(--linha); border-radius: 18px; background: var(--folha); color: var(--tinta) !important; font-size: 16px; line-height: 1.4; text-align: center; white-space: normal; box-shadow: var(--sombra-cartao); animation: balao-entra .3s ease-out .55s both; }
+.h-balao::after { content: ''; position: absolute; left: 50%; bottom: -8px; width: 14px; height: 14px; margin-left: -7px; border-right: 1px solid var(--linha); border-bottom: 1px solid var(--linha); border-radius: 0 0 3px 0; background: var(--folha); transform: rotate(45deg); }
+.espia { flex: none; width: 224px; height: 200px; background: /*ESPIA*/ center top / 224px auto no-repeat; animation: espia-sobe .6s cubic-bezier(.2, .8, .2, 1) .1s both, espia-respira 4.2s ease-in-out .9s infinite; transform-origin: 50% 100%; }
+@keyframes espia-sobe { from { transform: translateY(72%); } to { transform: translateY(0); } }
+@keyframes espia-respira { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@keyframes balao-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* 3. Visual dos cartões de baixo: cada um com o seu tom, sempre das cores do site (lima e creme; cor de matéria só no cartão da matéria).
+   --cs é o tom do degradê, --cc o tom do contorno.
+   "Simulado por conteúdo": lima, e passa para a cor da matéria escolhida. "Seus simulados": areia (o creme do site mais forte).
+   "Meus resultados": lima no canto oposto ao painel da nota, contorno no escuro do site bem suavizado. */
+html[data-r24] #b2 { --cs: var(--lima-suave); --cc: var(--lima-txt); }
+html[data-r24] #b2[data-mat='mat'] { --cs: color-mix(in oklab, var(--m-mat) 13%, var(--folha)); --cc: var(--m-mat); }
+html[data-r24] #b2[data-mat='por'] { --cs: color-mix(in oklab, var(--m-por) 13%, var(--folha)); --cc: var(--m-por); }
+html[data-r24] #b2[data-mat='qui'] { --cs: color-mix(in oklab, var(--m-qui) 13%, var(--folha)); --cc: var(--m-qui); }
+html[data-r24] #b2[data-mat='bio'] { --cs: color-mix(in oklab, var(--m-bio) 13%, var(--folha)); --cc: var(--m-bio); }
+html[data-r24] #b2[data-mat='fis'] { --cs: color-mix(in oklab, var(--m-fis) 13%, var(--folha)); --cc: var(--m-fis); }
+html[data-r24] #b2[data-mat='his'] { --cs: color-mix(in oklab, var(--m-his) 13%, var(--folha)); --cc: var(--m-his); }
+html[data-r24] #b2[data-mat='geo'] { --cs: color-mix(in oklab, var(--m-geo) 13%, var(--folha)); --cc: var(--m-geo); }
+html[data-r24] #b2[data-mat='ing'] { --cs: color-mix(in oklab, var(--m-ing) 13%, var(--folha)); --cc: var(--m-ing); }
+html[data-r24] #b2[data-mat='fs'] { --cs: color-mix(in oklab, var(--m-fs) 13%, var(--folha)); --cc: var(--m-fs); }
+/* areia = o creme do site (--papel, matiz 85 em oklch) com mais cor; valores escritos por extenso para dar o mesmo tom em todo navegador */
+html[data-r24] #b3 { --cs: oklch(.922 .04 85); --cc: oklch(.71 .065 80); }
+html[data-r24] #b4 { --cs: var(--lima-suave); --cc: color-mix(in oklab, var(--escuro) 46%, var(--papel)); }
+/* opção 1, degradê: o tom entra por um canto e some na folha */
+html[data-cartoes='1'] #b2, html[data-cartoes='3'] #b2 { background: linear-gradient(135deg, var(--cs) 0%, var(--folha) 64%); }
+html[data-cartoes='1'] #b3, html[data-cartoes='3'] #b3 { background: linear-gradient(180deg, var(--cs) 0%, var(--folha) 78%); }
+html[data-cartoes='1'] #b4, html[data-cartoes='3'] #b4 { background: linear-gradient(315deg, var(--cs) 0%, var(--folha) 44%); }
+/* opção 2, borda: contorno de 2 px no tom do cartão; a sombra continua a leve do site (cartão, não tecla) */
+html[data-cartoes='2'] :is(#b2, #b3, #b4) { border: 2px solid var(--cc); }
+/* opção 3, os dois: o degradê da opção 1 com um contorno fino no mesmo tom */
+html[data-cartoes='3'] :is(#b2, #b3, #b4) { border: 1.5px solid color-mix(in oklab, var(--cc) 58%, var(--folha)); }
+
+@media (hover: hover) { .c-volta:hover { border-color: #6F820A; background: var(--lima); } }
+@media (max-width: 1360px) { .espia { width: 262px; height: 234px; background-size: 262px auto; } }
+@media (prefers-reduced-motion: reduce) { .espia, .h-balao { animation: none; } .c-volta { transition: none; } }

@@ -1,0 +1,481 @@
+{
+ "Pa9aaca94": {
+  "n": "41",
+  "conceito": "Alcance e altura máxima do lançamento oblíquo a 45°, com a velocidade convertida de km/h para m/s.",
+  "equivocos": {
+   "A": "F02.5:nao-converteu-km-h-para-m-s",
+   "C": "F02.5:usou-seno-do-angulo-no-alcance",
+   "D": "F02.5:usou-seno-sem-quadrado-na-altura",
+   "E": "F02.5:esqueceu-o-seno-na-altura-maxima"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O trabalho real começa na conversão: 108 km/h precisa virar m/s antes de qualquer fórmula, porque g está em m/s². A 45°, sen 2θ = sen 90° = 1 e sen²45° = 1/2, então as fórmulas ficam simples. O alcance é v²/g e a altura é um quarto disso.",
+    "formulas": [
+     "v (m/s) = v (km/h)/3,6",
+     "alcance: A = v²·sen2θ/g",
+     "altura máxima: Hmáx = v²·sen²θ/(2g)"
+    ],
+    "simbolos": [
+     [
+      "A",
+      "alcance horizontal"
+     ],
+     [
+      "Hmáx",
+      "altura máxima"
+     ],
+     [
+      "sen2θ",
+      "seno do dobro do ângulo; a 45° vale sen 90° = 1"
+     ]
+    ]
+   },
+   "pista": "Olhe a unidade da velocidade antes de usar g = 10 m/s².",
+   "passos": [
+    {
+     "faz": "Converta a velocidade",
+     "conta": "v = 108/3,6 → v = 30 m/s",
+     "porque": "1 km tem 1000 m e 1 h tem 3600 s: por isso, de km/h para m/s, divide-se por 3,6. g está em m/s², então a velocidade v vai em m/s.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o alcance",
+     "conta": "d = (v² × 2 × sen θ × cos θ)/g | 2 × sen 45° × cos 45° = 2 × (√2)/2 × (√2)/2 = 1 | d = (30² × 1)/10 → d = 900/10 → d = 90 m",
+     "porque": "O alcance d é a velocidade horizontal, v × cos θ, vezes o tempo de voo (subida e descida), (2 × v × sen θ)/g. O ângulo θ = 45° e g = 10 m/s² vêm do enunciado. Com o 0,7 arredondado daria 0,98; o valor exato é 1.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a altura máxima",
+     "conta": "0 = (v × sen θ)² − 2 × g × H → H = (v² × sen² θ)/(2 × g) | H = (900 × 1/2)/(2 × 10) → H = 450/20 → H = 22,5 m",
+     "porque": "Torricelli liga velocidade e altura sem o tempo: a parte vertical da velocidade, v × sen θ, zera na altura máxima H. sen² 45° = 1/2 (com o 0,7 daria 0,49, quase 0,5). Alcance e altura, na ordem pedida: alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — 90 m de alcance e 22,5 m de altura máxima.",
+   "checagem": "A 45°, a altura máxima é sempre um quarto do alcance: Hmáx/A = sen²θ/(2·sen2θ) = (1/2)/2 = 1/4, e 90/4 = 22,5 m. Fecha.",
+   "erradas": {
+    "A": "Sai de não converter km/h para m/s: 108²/10 = 1166,4 m e (108² × 1/2)/20 = 291,6 m. Com g em m/s², a velocidade tem de ser 30 m/s.",
+    "C": "Sai de esquecer 2 × cos θ no alcance: (900 × 0,707)/10 ≈ 63,6 m. Faltou multiplicar a velocidade horizontal pelo voo inteiro. A altura está certa.",
+    "D": "Sai de esquecer o quadrado do seno na altura: (900 × 0,707)/20 ≈ 31,8 m. O certo é sen² 45° = 1/2. O alcance está certo.",
+    "E": "Sai de usar os 30 m/s inteiros para subir: 30²/20 = 45 m, como num lançamento vertical. Só a parte vertical, 30 × sen 45°, faz a bola subir."
+   },
+   "armadilha": "Marcar A: usar 108 km/h direto na conta, com g em m/s². É preciso converter para 30 m/s.",
+   "alerta": "Se o aluno usar sen 45° = cos 45° = 0,7 nas componentes (vx = vy = 21 m/s), obtém 88,2 m e 22,05 m, que não estão nas alternativas. O gabarito oficial (B) usa os valores exatos a 45°: sen 90° = 1 e sen²45° = 1/2. O 0,7 é só arredondamento; por isso as fórmulas com sen 2θ e sen²θ são o caminho mais seguro.",
+   "essencial": {
+    "pede": "Alcance e altura máxima de uma bola chutada a 108 km/h e 45°.",
+    "chave": "30 m/s; A = 900/10 = 90 m; Hmáx = 900·(1/2)/20 = 22,5 m.",
+    "cuidado": "Converter km/h para m/s e usar sen2θ no alcance e sen²θ na altura."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "componentes",
+    "ideia": "vx = vy = 30·sen45°; T = 2·vy/g; A = vx·T = 2·30²·(1/2)/10 = 90 m e Hmáx = vy²/(2g) = 450/20 = 22,5 m."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "v = 108/3,6 → v = 30 m/s",
+    "nota": "km/h para m/s"
+   },
+   {
+    "linha": "d = (v² × 2 × sen θ × cos θ)/g",
+    "nota": "horizontal vezes tempo de voo"
+   },
+   {
+    "linha": "2 × sen 45° × cos 45° = 2 × (√2)/2 × (√2)/2 = 1",
+    "nota": "valor exato a 45°"
+   },
+   {
+    "linha": "d = (30² × 1)/10 → d = 900/10 → d = 90 m",
+    "nota": "alcance"
+   },
+   {
+    "linha": "0 = (v × sen θ)² − 2 × g × H → H = (v² × sen² θ)/(2 × g)",
+    "nota": "Torricelli: no topo, vertical zero"
+   },
+   {
+    "linha": "H = (900 × 1/2)/(2 × 10) → H = 450/20 → H = 22,5 m",
+    "nota": "altura máxima"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0072"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pebba8947": {
+  "n": "42",
+  "conceito": "Dilatação volumétrica com resfriamento: volume final com γ = 3α e ΔT negativo.",
+  "equivocos": {
+   "B": "F08.2:variacao-no-lugar-do-valor-final",
+   "C": "F08.2:sem-dilatacao",
+   "D": "F08.2:linear-usado-no-volume",
+   "E": "F08.2:linear-usado-no-volume"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O paralelepípedo esfria de 40 °C para 0 °C, então encolhe: ΔT é negativo. A questão dá o coeficiente linear; para volume usa-se γ = 3α. A pergunta é o volume final, não a variação.",
+    "formulas": [
+     "V₀ = 20 · 10 · 6",
+     "γ = 3·α",
+     "ΔV = V₀·γ·ΔT; V = V₀ + ΔV"
+    ],
+    "simbolos": [
+     [
+      "α",
+      "coeficiente de dilatação linear dado, 24 × 10⁻⁵ °C⁻¹"
+     ],
+     [
+      "γ",
+      "coeficiente de dilatação volumétrica"
+     ],
+     [
+      "V₀",
+      "volume a 40 °C"
+     ],
+     [
+      "ΔT",
+      "variação de temperatura, de 40 °C para 0 °C"
+     ]
+    ]
+   },
+   "pista": "Antes de qualquer conta, decida: o volume pedido é maior ou menor que o de 40 °C?",
+   "passos": [
+    {
+     "faz": "Ache o volume a 40 °C",
+     "conta": "V₀ = 20,0 × 10,0 × 6,0 = 1200 cm³",
+     "porque": "Volume do paralelepípedo é o produto das três arestas. As medidas dadas são as de 40 °C, a temperatura de partida.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe do coeficiente linear para o de volume",
+     "conta": "γ = 3 × α → γ = 3 × 24 × 10⁻⁵ → γ = 72 × 10⁻⁵ °C⁻¹",
+     "porque": "O enunciado dá α, o coeficiente linear. O volume tem três dimensões (as arestas), e cada uma muda α por grau; por isso o coeficiente de volume é γ = 3α.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a variação do volume",
+     "conta": "ΔT = 0 − 40 = −40 °C | ΔV = V₀ × γ × ΔT → ΔV = 1200 × 72 × 10⁻⁵ × (−40) → ΔV = −34,56 cm³",
+     "porque": "É a lei da dilatação do volume: a variação (ΔV) é o volume inicial (V₀) × o coeficiente (γ) × a variação de temperatura (ΔT). ΔT é final menos inicial: a temperatura cai, ΔT é negativo e o bloco encolhe.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o volume final",
+     "conta": "V = V₀ + ΔV → V = 1200 − 34,56 = 1165,44 cm³",
+     "porque": "A pergunta é o volume a 0 °C, não a variação: some ΔV ao inicial. A conta dá 1165,44, e esse número não está nas alternativas; a mais próxima é 1165,6, a alternativa A.",
+     "tipo": "calcular"
+    }
+   ],
+   "resposta": "Alternativa A — 1165,6 cm³.",
+   "checagem": "Encolhendo cada aresta: 20 × (1 − 0,0096) = 19,808; 10 → 9,904; 6 → 5,9424. O produto dá 1 165,77 cm³. Pelos dois caminhos o volume fica perto de 1 165,6, abaixo de 1 200.",
+   "erradas": {
+    "B": "−34,4 é, com o arredondamento da banca, a variação do volume (a conta dá −34,56 cm³). A pergunta é o volume final: 1200 − 34,56. E volume nunca é negativo.",
+    "C": "1200 cm³ é o volume a 40 °C, 20 × 10 × 6. Quem para aí esquece que o bloco esfria até 0 °C e encolhe cerca de 34,6 cm³.",
+    "D": "Sai de usar α no lugar de γ: 1 200 × (1 − 24 × 10⁻⁵ × 40) = 1 188,48 cm³.",
+    "E": "Sai de calcular a variação com α no lugar de γ: 1 200 × 24 × 10⁻⁵ × 40 = 11,52, com sinal negativo; e ainda é variação, não volume."
+   },
+   "armadilha": "Usar o coeficiente linear direto no volume dá 1200 − 11,52 ≈ 1188,5 e leva à D. E responder só a variação, em vez do volume final, leva à B. Volume usa 3α.",
+   "alerta": "A conta linear dá 1 165,44 cm³ e o produto exato das arestas encolhidas dá 1 165,77 cm³; a banca marcou 1 165,6, a única alternativa nessa faixa. O α dado, 24 × 10⁻⁵ °C⁻¹, é dez vezes o valor real do alumínio (24 × 10⁻⁶ °C⁻¹); resolva com o dado da questão.",
+   "essencial": {
+    "pede": "O volume do paralelepípedo de alumínio a 0 °C, sabendo as arestas a 40 °C.",
+    "chave": "V = V₀(1 + 3α·ΔT) = 1 200 · (1 − 72 × 10⁻⁵ · 40) ≈ 1 165,4 cm³.",
+    "cuidado": "γ = 3α, ΔT negativo e responder o volume, não a variação."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "arestas uma a uma",
+    "ideia": "Encolha cada aresta por (1 − 0,0096) e multiplique: 19,808 × 9,904 × 5,9424 ≈ 1 165,8 cm³."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "V₀ = 20,0 × 10,0 × 6,0 = 1200 cm³",
+    "nota": "produto das arestas"
+   },
+   {
+    "linha": "γ = 3 × α",
+    "nota": "coeficiente de volume"
+   },
+   {
+    "linha": "γ = 3 × 24 × 10⁻⁵",
+    "nota": "α do enunciado"
+   },
+   {
+    "linha": "γ = 72 × 10⁻⁵ °C⁻¹",
+    "nota": "γ"
+   },
+   {
+    "linha": "ΔT = 0 − 40 = −40 °C",
+    "nota": "a temperatura cai"
+   },
+   {
+    "linha": "ΔV = V₀ × γ × ΔT",
+    "nota": "dilatação do volume"
+   },
+   {
+    "linha": "ΔV = 1200 × 72 × 10⁻⁵ × (−40)",
+    "nota": "substitui"
+   },
+   {
+    "linha": "ΔV = −34,56 cm³",
+    "nota": "o volume diminui"
+   },
+   {
+    "linha": "V = V₀ + ΔV",
+    "nota": "inicial mais variação"
+   },
+   {
+    "linha": "V = 1200 − 34,56 = 1165,44 cm³",
+    "nota": "perto de 1165,6"
+   }
+  ],
+  "visual": null,
+  "fontes": [
+   {
+    "nome": "Prova PAES 2024 UEMA",
+    "url": "https://www.uema.br/wp-content/uploads/2023/11/PROVA-PAES-2024-Edital-N.o-81_2023-GR_UEMA.pdf"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0074"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pc533f24c": {
+  "n": "43",
+  "conceito": "Pêndulo com carga num campo elétrico vertical: a gravidade efetiva muda o período; T dobra quando g_ef = g/4.",
+  "equivocos": {
+   "A": "F10.8:gravidade-efetiva-mal-calculada",
+   "B": "F10.8:gravidade-efetiva-mal-calculada",
+   "C": "F10.8:gravidade-efetiva-mal-calculada",
+   "D": "F10.8:gravidade-efetiva-mal-calculada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O período do pêndulo depende de L e da gravidade. Um campo elétrico vertical acrescenta uma força constante qE à esfera, que soma ou subtrai do peso: é como trocar g por uma gravidade efetiva. Para o período dobrar, a gravidade efetiva tem de cair a 1/4 (g_ef = g/4), então a força elétrica aponta para cima e é preciso calcular seu tamanho.",
+    "formulas": [
+     "T = 2π·√(l/g_ef)",
+     "g_ef = g − q·E/m (força elétrica para cima)",
+     "μC = 10⁻⁶ C"
+    ],
+    "simbolos": [
+     [
+      "g_ef",
+      "gravidade efetiva: peso e força elétrica juntos, por unidade de massa"
+     ],
+     [
+      "q",
+      "carga da esfera, 3,0 μC"
+     ],
+     [
+      "E",
+      "intensidade do campo elétrico"
+     ],
+     [
+      "μC",
+      "microcoulomb, 10⁻⁶ C"
+     ]
+    ]
+   },
+   "pista": "Se T é proporcional a 1/√g, quanto precisa valer a gravidade efetiva para T dobrar?",
+   "passos": [
+    {
+     "faz": "Ache a gravidade efetiva",
+     "conta": "T′/T = √(g/g_ef) = 2 → g/g_ef = 4 → g_ef = 10/4 = 2,5 m/s²",
+     "porque": "O comprimento não muda; o período dobra se a gravidade efetiva fica 4 vezes menor.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Descubra a aceleração elétrica",
+     "conta": "g − q·E/m = 2,5 → q·E/m = 10 − 2,5 → q·E/m = 7,5 m/s²",
+     "porque": "A gravidade diminuiu, então a força elétrica na carga positiva aponta para cima e desconta do peso.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole E com a carga em coulomb",
+     "conta": "E = 7,5 · m/q → E = 7,5 · (1,0 × 10⁻⁵)/(3,0 × 10⁻⁶) → E = 25 N/C",
+     "porque": "A carga tem de entrar em coulomb: 3,0 μC = 3,0 × 10⁻⁶ C.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Marque a alternativa",
+     "conta": "E = 25 N/C",
+     "porque": "É a intensidade que faz o período dobrar.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — 25 N/C.",
+   "checagem": "Substitua de volta: q·E/m = (3,0 × 10⁻⁶ · 25)/(1,0 × 10⁻⁵) = 7,5 m/s², g_ef = 2,5 m/s² e √(10/2,5) = √4 = 2: o período dobra. O comprimento de 1,0 m e o ângulo pequeno não mudam essa razão.",
+   "erradas": {
+    "A": "Não confere: com E = 2π ≈ 6,28 N/C, q·E/m ≈ 1,88 m/s², g_ef ≈ 8,12 m/s² e o período cresce só √(10/8,12) ≈ 1,11 vez.",
+    "B": "Não confere: com E = 10 N/C, q·E/m = 3 m/s², g_ef = 7 m/s² e o período cresce √(10/7) ≈ 1,20 vez, não 2.",
+    "C": "Não confere: com E = 2 N/C, q·E/m = 0,6 m/s², g_ef = 9,4 m/s² e o período quase não muda, ≈ 1,03 vez.",
+    "D": "Não confere: com E = 20 N/C, q·E/m = 6 m/s², g_ef = 4 m/s² e o período cresce √(10/4) ≈ 1,58 vez, não 2."
+   },
+   "armadilha": "Achar que o período dobra quando a gravidade cai a 1/2: como T depende de 1/√g, ela precisa cair a 1/4.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A intensidade do campo elétrico vertical que dobra o período do pêndulo carregado.",
+    "chave": "T dobra com g_ef = g/4 = 2,5 m/s²; q·E/m = 7,5 m/s²; E = 7,5 · 10⁻⁵/(3 × 10⁻⁶) = 25 N/C.",
+    "cuidado": "Gravidade efetiva a 1/4 de g, não a 1/2, e carga em coulomb."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "proporção de forças",
+    "ideia": "O peso efetivo tem de ser 1/4 do peso, então a força elétrica vale 3/4 do peso: q·E = 0,75 · 10⁻⁵ · 10 = 7,5 × 10⁻⁵ N, e E = (7,5 × 10⁻⁵)/(3 × 10⁻⁶) = 25 N/C."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "√(g/g_ef) = 2 → g_ef = 10/4 = 2,5 m/s²",
+    "nota": "T ∝ 1/√g"
+   },
+   {
+    "linha": "q·E/m = 10 − 2,5 = 7,5 m/s²",
+    "nota": "força elétrica para cima"
+   },
+   {
+    "linha": "E = 7,5 · (1,0 × 10⁻⁵)/(3,0 × 10⁻⁶)",
+    "nota": "m e q passam para o outro lado"
+   },
+   {
+    "linha": "E = 25 N/C",
+    "nota": "resultado"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0076"
+  }
+ },
+ "P0263199b": {
+  "n": "44",
+  "conceito": "Em série a corrente é a mesma em todos os resistores, e a tensão em cada um é proporcional à resistência.",
+  "equivocos": {
+   "B": "F11.5:tensao-igual-em-serie",
+   "C": "F11.5:serie-confundida-com-paralelo",
+   "D": "F11.5:corrente-diferente-em-serie",
+   "E": "F11.5:corrente-diferente-em-serie"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Em série só há um caminho para a corrente: ela é a mesma em R1 e em R2. A tensão em cada resistor sai da lei de Ohm, V = R·i; com a mesma corrente, o resistor maior fica com a tensão maior.",
+    "formulas": [
+     "série: i1 = i2",
+     "V = R·i"
+    ],
+    "simbolos": [
+     [
+      "i1, i2",
+      "correntes em R1 e R2"
+     ],
+     [
+      "V1, V2",
+      "tensões nos terminais de R1 e R2"
+     ]
+    ]
+   },
+   "pista": "Comece pela corrente: em série, quantos caminhos ela tem?",
+   "passos": [
+    {
+     "faz": "Compare as correntes",
+     "conta": "série → i1 = i2 = i",
+     "porque": "A carga que passa por R1 é a mesma que passa por R2: não há bifurcação.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Compare as tensões",
+     "conta": "V1 = R1·i, V2 = R2·i → V1/V2 = R1/R2 > 1 → V1 > V2",
+     "porque": "Com a mesma corrente, a tensão cresce com a resistência, e R1 > R2.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Junte as duas conclusões",
+     "conta": "i1 = i2 e V1 > V2",
+     "porque": "É o que diz a alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — i1 = i2 e V1 > V2.",
+   "checagem": "Exemplo: R1 = 4 Ω, R2 = 2 Ω e 12 V. R total = 6 Ω, i = 2 A nos dois; V1 = 8 V e V2 = 4 V. Mesma corrente, V1 > V2.",
+   "erradas": {
+    "B": "Tensões iguais só com resistências iguais; como R1 > R2 e a corrente é a mesma, V1 = R1·i é maior que V2 = R2·i.",
+    "C": "Troca série por paralelo: tensão igual e correntes diferentes é o que acontece em paralelo, não em série.",
+    "D": "Em série não há como i1 ser maior que i2: a corrente não tem outro caminho.",
+    "E": "As duas desigualdades estão erradas: as correntes são iguais e V1 é maior, não menor, porque R1 > R2."
+   },
+   "armadilha": "Confundir as regras de série e paralelo: em série a corrente é a mesma e as tensões se dividem; em paralelo é o contrário.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Como se comparam correntes e tensões de dois resistores em série com R1 > R2.",
+    "chave": "Mesma corrente; V = R·i, então o maior resistor tem a maior tensão.",
+    "cuidado": "Não trocar as propriedades da série pelas do paralelo."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "divisor de tensão",
+    "ideia": "Em série, a tensão total se reparte na proporção das resistências: R1 maior leva a fatia maior, e a corrente é uma só."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "série → i1 = i2 = i",
+    "nota": "um só caminho"
+   },
+   {
+    "linha": "V1 = R1·i, V2 = R2·i",
+    "nota": "lei de Ohm em cada um"
+   },
+   {
+    "linha": "V1/V2 = R1/R2 > 1 → V1 > V2",
+    "nota": "R1 > R2"
+   }
+  ],
+  "visual": null,
+  "fontes": [
+   {
+    "nome": "Prova UEMA PAES 2024",
+    "url": "https://www.uema.br/wp-content/uploads/2023/11/PROVA-PAES-2024-Edital-N.o-81_2023-GR_UEMA.pdf"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0076"
+  }
+ }
+}

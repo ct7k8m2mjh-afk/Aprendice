@@ -1,0 +1,473 @@
+/* MODELO 4: BLOCO DE CIMA. Uma folha larga de bloco, presa em cima (lombada e picote), pautada de ponta a ponta.
+   Tokens do site (app/src/estilo/base.css e dados/materias.ts, Matemática). Nada de branco ou preto puros.
+   REGRA DA PAUTA: tudo o que é texto mora em blocos .t de entrelinha 30px (um múltiplo da pauta) e cada bloco tem altura
+   múltipla de 30px. Cada estilo de letra tem um deslocamento próprio (--y...) que põe a linha de base exatamente em cima da
+   linha do caderno, a 22px do alto de cada faixa. Os valores abaixo foram medidos no Chromium; o app.js mede de novo ao
+   abrir (função afina) e corrige as variáveis, para a regra valer em qualquer sistema e tamanho de letra. */
+
+:root{
+  --pauta:30px;                           /* passo da pauta; a linha é desenhada a 22px do alto de cada faixa de 30px */
+  --p:#1F3FA6; --c:#1F3FA6; --ink:#FFFFFF; --s:#EEF4FF;
+  --tinta:#17181C; --lapis:#585B64; --fraco:#62656F; --campo-borda:#878A93;
+  --certo:#0A7550; --errado:#B3302A;
+  --papel:color-mix(in srgb,var(--p) 3%,#FDFBFA); --folha:color-mix(in srgb,var(--p) 2.5%,#FFFEFC);
+  --folha2:color-mix(in srgb,var(--folha) 30%,var(--papel));
+  --linha:color-mix(in srgb,var(--tinta) 11%,var(--folha)); --borda2:color-mix(in srgb,var(--tinta) 18%,var(--folha));
+  --quadro:color-mix(in srgb,#3F7FD6 6%,var(--papel));
+  --cad-tinta:#1C2F74; --cad-caneta:#C0392B;
+  --cos:#B4501E; --cos-t:#A94A1B; --lima:#B6D312; --lima-tinta:#17181C;   /* --cos-t: o laranja do cosseno quando é letra (4,5:1 também debaixo da régua) */
+  --capa:color-mix(in srgb,var(--c) 84%,#0A0B0E); --capa-ink:#FFFFFF; --capa-fio:color-mix(in srgb,#FFFFFF 26%,var(--capa));
+  --pauta-cor:color-mix(in srgb,var(--tinta) 15%,transparent);      /* linha do caderno: 15% da tinta */
+  --margem:color-mix(in srgb,#E2487E 58%,var(--folha));              /* a margem vermelha do site, mais firme sobre a folha */
+  --marca:color-mix(in srgb,var(--lima) 62%,transparent); --marca-s:color-mix(in srgb,var(--lima) 62%,var(--folha));
+  --marca-azul:color-mix(in srgb,var(--c) 11%,transparent);
+  --regua:color-mix(in srgb,var(--lima) 22%,transparent); --regua-fio:color-mix(in srgb,var(--lima) 78%,var(--tinta)); --regua-cabo:color-mix(in srgb,var(--lima) 70%,var(--folha));
+  --toque:color-mix(in srgb,var(--tinta) 7%,transparent); --toque2:color-mix(in srgb,var(--tinta) 12%,transparent);
+  --trilha:color-mix(in srgb,var(--tinta) 30%,var(--folha));
+  --furo:color-mix(in srgb,var(--tinta) 44%,var(--folha)); --toco:color-mix(in srgb,var(--c) 7%,var(--folha));
+  --titulo:'Inter Tight','Inter Tight Grego','Familjen Grotesk',system-ui,sans-serif;
+  --texto:'Familjen Grotesk','Inter Tight Grego',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --nome:'Dancing Script',cursive; --mao:'Kalam','Caveat','Segoe Print',cursive;
+  --esq:64px; --dir:40px; --vao:40px; --colB:392px; --margem-x:44px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --c:#6B93F6; --ink:#17181C; --s:#1D2C51;
+  --tinta:#EDEEF1; --lapis:#A3A6B0; --fraco:#8C8F99; --campo-borda:#666A74;
+  --certo:#2FD39A; --errado:#FF7B6B;
+  --papel:color-mix(in srgb,var(--p) 4%,#0A0B0E); --folha:color-mix(in srgb,var(--p) 5%,#121417);
+  --folha2:color-mix(in srgb,var(--tinta) 4%,var(--folha));
+  --linha:color-mix(in srgb,var(--tinta) 7%,var(--folha)); --borda2:color-mix(in srgb,var(--tinta) 13%,var(--folha));
+  --quadro:color-mix(in srgb,#8DB4E2 4%,var(--papel));
+  --cad-tinta:#EFE8CF; --cad-caneta:#FF8A7A;
+  --cos:#F0A06A; --cos-t:#F0A06A;
+  --capa:color-mix(in srgb,var(--c) 34%,#0A0B0E); --capa-ink:#EDEEF1; --capa-fio:color-mix(in srgb,#FFFFFF 18%,var(--capa));
+  --margem:color-mix(in srgb,#EE6E9A 40%,var(--folha));
+  --marca:color-mix(in srgb,var(--lima) 38%,transparent); --marca-s:color-mix(in srgb,var(--lima) 38%,var(--folha));
+  --marca-azul:color-mix(in srgb,var(--c) 17%,transparent);
+  --regua:color-mix(in srgb,var(--lima) 13%,transparent); --regua-fio:color-mix(in srgb,var(--lima) 70%,var(--folha)); --regua-cabo:color-mix(in srgb,var(--lima) 52%,var(--folha));   /* no escuro, 13%: com 22% o azul da matéria cairia para 3,7:1 debaixo da régua */
+  --trilha:color-mix(in srgb,var(--tinta) 34%,var(--folha));
+  --furo:color-mix(in srgb,var(--tinta) 40%,var(--folha)); --toco:color-mix(in srgb,var(--c) 9%,var(--folha));
+  color-scheme:dark;
+}
+@media (max-width:1340px){ :root{ --dir:32px; --vao:36px; --colB:332px; } }
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color:var(--tinta);font:17px/30px var(--texto);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-color:var(--papel);
+  background-image:linear-gradient(to right,var(--quadro) 1px,transparent 1px),linear-gradient(to bottom,var(--quadro) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px;box-shadow:none}
+.rola:focus-visible{outline-offset:-3px}
+* { scrollbar-width:thin; scrollbar-color:var(--borda2) transparent; }
+.aviso{position:fixed;z-index:90;left:50%;bottom:22px;transform:translate(-50%,8px);margin:0;padding:9px 16px;border-radius:9px;background:var(--tinta);color:var(--papel);font:600 14.5px/1.3 var(--texto);opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;white-space:nowrap}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- a regra-base do texto na pauta (vem antes de tudo: as classes específicas ganham dela) ---------- */
+.t{--fy:var(--y,1px);position:relative;top:var(--fy);display:block;margin:0;padding:0;font:400 17px/30px var(--texto);color:var(--tinta);overflow-wrap:break-word;text-wrap:pretty}
+/* um trecho com outra letra dentro da linha não pode abrir a entrelinha: quem manda na altura é o bloco */
+:where(.t)>:where(span,b,i,small,a,em,strong,label,button){line-height:0}
+
+/* ================= TOPO (igual ao do livro no ar: 56px, migalha, busca, botões) ================= */
+.topo{height:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,440px) minmax(0,1fr);align-items:center;gap:24px;padding:0 28px;border-bottom:1px solid var(--linha);background:var(--papel);position:relative;z-index:30}
+.trilha{display:flex;align-items:center;gap:10px;min-width:0;font-size:15px;line-height:1.2;color:var(--lapis);white-space:nowrap}
+.trilha a{text-decoration:none;border-radius:4px}
+.trilha a:hover{text-decoration:underline;text-underline-offset:4px}
+.trilha .volta{display:inline-flex;align-items:center;gap:8px}
+.trilha svg{flex:none;width:7px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trilha .sep{stroke:var(--fraco)}
+.trilha .nome{font:700 27px/1 var(--nome);color:var(--c);position:relative;top:1px}
+.trilha .fim{color:var(--tinta);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.busca{position:relative;display:flex;align-items:center}
+.busca>svg{position:absolute;left:13px;width:17px;height:17px;fill:none;stroke:var(--lapis);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.busca input{width:100%;height:40px;padding:0 42px 0 40px;border:1px solid var(--borda2);border-radius:10px;background:var(--folha);color:var(--tinta);font:500 15px var(--texto)}
+.busca input::placeholder{color:var(--fraco)}
+.busca input{text-overflow:ellipsis}
+.busca input:focus{border-color:var(--c);outline:2px solid var(--tinta);outline-offset:2px;box-shadow:none}
+.busca input::-webkit-search-cancel-button{-webkit-appearance:none}
+.busca kbd{position:absolute;right:11px;font:600 13.5px/1 var(--texto);color:var(--fraco);border:1px solid var(--borda2);border-radius:5px;padding:3px 7px;pointer-events:none}
+.ferr{display:flex;justify-content:flex-end;gap:8px}
+.bt{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--borda2);border-radius:10px;background:transparent;font:600 14.5px/1 var(--texto);color:var(--tinta);white-space:nowrap}
+.bt:hover{border-color:var(--tinta)}
+.bt-tema{color:var(--lapis)}
+.bt-regua svg{width:22px;height:12px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.bt-regua[aria-pressed="true"]{background:var(--lima);border-color:color-mix(in srgb,var(--lima) 70%,#17181C);color:var(--lima-tinta)}
+/* até 1420px: a coluna dos botões tem a largura de todos eles (medida no app.js, --ferr-w), então a busca fica no mesmo lugar
+   no mapa e na parada (onde "A matéria inteira" some). Em 1340px ou menos, "Régua" fica só com o desenho. */
+@media (max-width:1420px){ .topo{grid-template-columns:minmax(0,1fr) minmax(200px,380px) var(--ferr-w,auto);gap:20px} }
+@media (max-width:1340px){ .topo{grid-template-columns:minmax(0,1fr) minmax(200px,360px) var(--ferr-w,auto);gap:18px;padding:0 22px}
+  .bt-regua{padding:0 12px}.bt-regua>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  /* nas paradas, onde "A matéria inteira" some, sobra lugar na coluna dos botões: "Régua" volta por extenso (a busca não anda) */
+  .ferr:has(#btMateria.some) .bt-regua{padding:0 14px}
+  .ferr:has(#btMateria.some) .bt-regua>span{position:static;width:auto;height:auto;overflow:visible;clip-path:none} }
+.ferr .bt.some{display:none} /* a coluna dos botões guarda a largura de todos (--ferr-w), então a busca fica no mesmo lugar */
+
+/* ================= MESA E BLOCO ================= */
+.mesa{height:calc(100% - 56px);display:flex;justify-content:center;align-items:flex-start;padding:8px 18px 0}
+.bloco{position:relative;flex:0 1 1340px;min-width:0;display:flex;flex-direction:column;isolation:isolate}
+/* lombada: a faixa de cima, na cor escura da matéria (2 pautas). O nome do capítulo senta na pauta dela. */
+.lombada{position:relative;z-index:8;height:60px;flex:none;padding:14px var(--dir) 0 var(--esq);display:flex;justify-content:space-between;gap:24px;
+  background:var(--capa);color:var(--capa-ink);border-radius:10px 10px 0 0}
+.lombada::after{content:'';position:absolute;left:0;right:0;bottom:5px;height:1px;background:var(--capa-fio)} /* a beira da fita da lombada */
+.lombada .t{white-space:nowrap;color:inherit}
+/* janela baixa (1280x800, 1366x657): lombada de 1 pauta, olho de 14px e pé de 39px (o texto dele senta na linha); ganha 3
+   linhas de conteúdo e a folha não encosta no fim da janela. Os botões do pé têm UMA altura só em todas as telas e passos
+   (34px o principal, 32px o secundário), 5px abaixo da tinta das colunas e 2px acima da beira da folha: nada muda de tamanho
+   ao passar de uma parada para outra. */
+.compacta .lombada{height:30px;padding-top:0}
+.compacta .lombada>*{margin-top:-2px} /* o nome do capítulo senta na linha 20px abaixo do alto (a pauta da janela baixa) */
+.compacta .lombada::after{bottom:2px}
+.compacta .pe{height:39px}
+.compacta .pe>.t{margin-top:0}
+.compacta .pe .bt-ir{height:34px;margin-top:3px;padding:0 20px;font-size:16px;border-radius:10px}
+.compacta .pe .bt-2{height:32px;margin-top:4px;padding:0 16px;font-size:15.5px;border-radius:10px}
+.compacta .mais{bottom:47px}
+.compacta .abas{padding-top:50px}
+.lomb-cap{font:700 17px/30px var(--titulo);letter-spacing:-.005em;top:var(--y-lomb,1px)}
+.lomb-dir{display:flex;gap:16px;align-items:flex-start}
+.lomb-fol{top:var(--y-15,1px);font:500 15px/30px var(--texto);color:color-mix(in srgb,var(--capa-ink) 84%,var(--capa))}
+.lomb-fol b{font-weight:700;color:var(--capa-ink)}
+.mini{display:block;height:30px;flex:none;overflow:visible}
+.mini path{fill:none;stroke:color-mix(in srgb,var(--capa-ink) 42%,var(--capa));stroke-width:1.5}
+.mini circle{fill:var(--capa);stroke:color-mix(in srgb,var(--capa-ink) 62%,var(--capa));stroke-width:1.5}
+.mini circle.ok{fill:color-mix(in srgb,var(--capa-ink) 62%,var(--capa))}
+.mini circle.at{fill:var(--capa-ink);stroke:var(--capa-ink);stroke-width:2}
+/* picote: o toco de papel debaixo da lombada e a linha de furos por onde a folha sai */
+.picote{position:relative;z-index:7;height:14px;flex:none;border:solid var(--borda2);border-width:0 1px;
+  background:radial-gradient(circle at 50% 50%,var(--furo) 0 1.5px,transparent 2px) 2px 4px/8px 6px repeat-x,linear-gradient(var(--toco) 0 7px,var(--folha) 7px)}
+.folha{position:relative;flex:none;background:var(--folha);border:solid var(--borda2);border-width:0 1px 1px;border-radius:0 0 4px 4px}
+/* a margem vermelha, de alto a baixo */
+.folha::before{content:'';position:absolute;z-index:3;left:var(--margem-x);top:0;bottom:0;width:1.5px;background:var(--margem);pointer-events:none}
+/* as folhas de baixo do bloco: duas beiras nítidas, sem sombra */
+.bloco::after{content:'';display:block;flex:none;height:6px;border:solid var(--borda2);border-width:0 1px;border-radius:0 0 4px 4px;
+  background:linear-gradient(var(--folha) 0 2px,var(--borda2) 2px 3px,var(--folha) 3px 5px,var(--borda2) 5px 6px)}
+.rola{position:relative;height:var(--rola-h,660px);overflow-x:hidden;overflow-y:auto;outline:0;overscroll-behavior:contain}
+/* folha rolada: o olho fica parado no alto e a área que rola começa embaixo dele (as linhas passam por baixo do olho) */
+.rola.rolada{margin-top:var(--olho,30px);height:calc(var(--rola-h,660px) - var(--olho,30px))}
+.folga{flex:none}
+.rola.cabe{overflow-y:hidden} /* sobra de até 8px (o ajuste fino da última linha): sem barra de rolagem */
+.pag{position:relative;min-height:100%;display:flex;flex-direction:column;padding:0 var(--dir) 0 var(--esq);overflow:clip}
+.pag>*{position:relative;z-index:1}
+/* a pauta: uma linha a cada 30px, de ponta a ponta. A 1.ª faixa da folha (o "olho") fica sem linha, como o cabeçalho de um bloco */
+.pautado{flex:1;margin:0 calc(-1 * var(--dir)) 0 calc(-1 * var(--esq));padding:0 var(--dir) 0 var(--esq);display:flex;flex-direction:column;
+  background:linear-gradient(to bottom,transparent 22px,var(--pauta-cor) 22px 23px,transparent 23px) 0 0/100% 30px}
+.pe{position:relative;z-index:2;height:80px;padding:0 var(--dir) 0 var(--esq);display:flex;align-items:flex-start;gap:14px;
+  background:linear-gradient(to bottom,transparent 22px,var(--pauta-cor) 22px 23px,transparent 23px) 0 0/100% 30px no-repeat,linear-gradient(to bottom,transparent 52px,var(--pauta-cor) 52px 53px,transparent 53px) 0 0/100% 60px no-repeat}
+.pe>.t{margin-top:30px;white-space:nowrap}
+.pe .empurra{margin-left:auto}
+.mais{position:absolute;z-index:6;right:3px;bottom:88px;width:28px;height:28px;display:grid;place-items:center;padding:0;border:1px solid var(--borda2);border-radius:50%;background:var(--folha);color:var(--tinta)}
+.mais svg{width:14px;height:8px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mais:hover{border-color:var(--tinta)}
+
+/* a folha que vira para cima (300ms): levanta pelo picote e mostra a de baixo */
+.voa{position:absolute;z-index:6;left:0;right:0;transform-origin:50% 0;pointer-events:none;animation:vira .3s linear forwards;backface-visibility:hidden}
+@keyframes vira{
+  0%{transform:perspective(4200px) rotateX(0deg);opacity:1;animation-timing-function:cubic-bezier(.4,0,.8,.55)}
+  72%{transform:perspective(4200px) rotateX(66deg);opacity:1;animation-timing-function:linear}
+  100%{transform:perspective(4200px) rotateX(89deg);opacity:0}
+}
+.novo{animation:escreve .26s ease-out both}
+@keyframes escreve{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 -4% -30% 0)}}
+
+/* ================= TEXTO NA PAUTA ================= */
+.t b,.t strong{font-weight:700}
+.vz{height:30px;flex:none}
+.rot{--fy:var(--y-rot,2px);top:var(--fy);font:600 13.5px/30px var(--texto);letter-spacing:.085em;text-transform:uppercase;color:var(--lapis)}
+.rot.cor{color:var(--c)}
+.lap{color:var(--lapis)}
+.min{--fy:var(--y-15,1px);font-size:15px;top:var(--fy)}
+.gr{font:800 22px/0 var(--titulo);letter-spacing:-.02em;margin-right:2px}
+.nw{white-space:nowrap}
+/* links: o sublinhado é a própria linha do caderno (fica em cima dela, só mais forte), nunca uma segunda linha logo abaixo */
+a.lk,button.lk{border:0;background:none;padding:0;font:inherit;color:var(--c);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--c) 55%,transparent);text-underline-offset:var(--sub,0px);text-decoration-thickness:1.5px}
+a.lk:hover,button.lk:hover{text-decoration-color:var(--c)}
+button.lk{line-height:20px;white-space:nowrap} /* só no pé ("ver a seção inteira", uma linha): a caixa do botão fica dentro da linha dela. Na folha, os links são <a> e quebram na pauta */
+.lk.cinza{color:var(--lapis);font-weight:500;text-decoration-color:color-mix(in srgb,var(--tinta) 38%,transparent)}
+.lk.cinza:hover{color:var(--tinta);text-decoration-color:var(--tinta)}
+
+/* olho (1.ª faixa, sem linha) e título (senta na 1.ª linha do bloco) */
+.olho{height:var(--olho,30px);flex:none}
+.lt{display:flex;justify-content:space-between;gap:32px;height:30px;flex:none}
+.tit{top:var(--y-tit,-7px);flex:none;font:800 38px/30px var(--titulo);letter-spacing:-.034em;white-space:nowrap}
+.tit .num{color:var(--c);margin-right:15px;font-variant-numeric:tabular-nums}
+.deck{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:italic;color:var(--lapis);text-align:right}
+.passo{top:var(--y-15,1px);color:var(--lapis);font-size:15px;margin-left:10px}
+@media (max-width:1340px){ .tit{font-size:34px} }
+.compacta .tit{font-size:34px} /* janela baixa: olho de 14px */
+/* sem a pauta livre embaixo do título (folha cheia), o título cabe na linha dele, com folga para as descendentes */
+.tit.tit2,.sem-esp .tit{font-size:30px;letter-spacing:-.03em}
+.sem-esp .tit{top:var(--y-tit2,-4px)}
+.sem-esp .tit .num{margin-right:12px}
+.trilho{display:inline-flex;gap:4px;margin-right:10px;vertical-align:3px}
+.trilho i{width:9px;height:4px;border-radius:2px;background:var(--borda2)}
+.trilho i.f{background:var(--trilha)}
+.trilho i.a{width:18px;background:var(--c)}
+
+/* três colunas na mesma grade de linhas */
+.cols{flex:1;display:grid;grid-template-columns:minmax(0,1.12fr) var(--colB) minmax(0,1fr);column-gap:var(--vao);align-items:stretch}
+.col{position:relative;min-width:0;display:flex;flex-direction:column}
+.col+.col::before{content:'';position:absolute;left:calc(var(--vao) / -2);top:8px;bottom:0;width:1px;background:var(--pauta-cor)}
+.col>*{flex:none}
+
+/* blocos de cada coluna: um bloco, uma linha em branco, outro bloco */
+.bl{min-width:0}
+.col>.bl:not([hidden])~.bl{margin-top:30px}
+.col>.bl.cola+.bl{margin-top:0}
+.lt+.esp{height:30px;flex:none} /* uma pauta livre depois do título, quando cabe */
+/* pontos do tópico: o número na frente, o texto nas linhas */
+.pto{display:grid;grid-template-columns:32px minmax(0,1fr)}
+.pn{top:var(--y-pn,-1px);font:800 22px/30px var(--titulo);color:var(--c);font-variant-numeric:tabular-nums}
+.soma{text-align:center}
+.palp-c{position:relative;margin:0 -10px;padding:0 10px;border-radius:5px;background:color-mix(in srgb,var(--c) 5%,transparent)}
+.palp-c:focus-within{background:color-mix(in srgb,var(--c) 8%,transparent)}
+
+/* parágrafos da lição */
+/* parágrafo depois de outro: uma pauta livre entre eles; com a coluna apertada, sem a pauta e com recuo (classe .seg no próprio
+   parágrafo: o Chromium não reavalia ".aperta .par+.par" quando a classe muda no ancestral) */
+.par.seg{margin-top:30px}
+.aperta .par.seg{margin-top:0;text-indent:1.5em}
+.par.ant{color:var(--lapis)}
+.par b{color:var(--c);font-weight:700}
+/* a pergunta que abre a parada: letra grande, uma linha sim, uma não (como quem escreve grande no caderno) */
+.perg{top:var(--y-perg,9px);font:800 36px/60px var(--titulo);letter-spacing:-.032em;padding-left:20px}
+.perg-fio{position:relative}
+.perg-fio::before{content:'';position:absolute;left:0;top:25px;bottom:7px;width:4px;background:var(--c);border-radius:1px}
+@media (max-width:1340px){ .perg{font-size:33px} }
+/* janela baixa: a pergunta volta a uma linha por pauta, para o palpite caber sem rolar */
+.baixa .perg{font-size:30px;line-height:30px;top:var(--y-perg,-5px)}
+/* do 2.º passo em diante a pergunta fica no alto da coluna A, menor, com o mesmo fio */
+.pq{top:var(--y-pq,0px);font:700 21px/30px var(--titulo);letter-spacing:-.016em;padding-left:20px;text-wrap:pretty}
+.pq-fio{position:relative}
+.pq-fio::before{content:'';position:absolute;left:0;top:7px;bottom:5px;width:4px;background:var(--c);border-radius:1px}
+.baixa .perg-fio::before{top:3px;bottom:5px}
+/* sem a pauta livre embaixo do título, a pergunta que abre a parada fica na letra do passo a passo (não encosta no título) */
+.sem-esp .perg{top:var(--y-pq,0px);font:700 21px/30px var(--titulo);letter-spacing:-.016em}
+.sem-esp .perg-fio::before{top:7px;bottom:5px}
+
+/* marca-texto do aluno (igual ao do Guarde) e o balão que aparece ao selecionar um trecho */
+mark.marca{background:var(--marca);color:inherit;padding:0 2px;margin:0 -2px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.balao{position:fixed;z-index:80;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 11px;border:0;border-radius:17px;background:var(--tinta);color:var(--papel);font:600 14px/1 var(--texto);white-space:nowrap}
+.balao i{width:12px;height:12px;border-radius:3px;background:var(--lima)}
+
+/* palpite: as linhas do próprio bloco, para o aluno escrever */
+.palp{position:relative}
+.linhas{display:block;width:100%;height:120px;margin:0;padding:var(--y,1px) 0 0 26px;border:0;border-radius:3px;resize:none;background:transparent;color:var(--tinta);font:400 17px/30px var(--texto);overflow:hidden}
+.linhas.curta{height:90px}
+.linhas::placeholder{color:var(--fraco);font-style:italic}
+.linhas:focus-visible{outline:2px solid var(--c);outline-offset:3px;box-shadow:none}
+.palp .lapis{position:absolute;left:10px;top:7px;width:16px;height:16px;fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.escrito{font-style:italic;color:var(--lapis)}
+
+/* listas curtas (antes, depois, tópicos do capítulo, o que vem na parada) */
+.it{padding-left:26px;position:relative}
+.it>.pt{position:absolute;left:3px;top:10.5px;width:9px;height:9px;border-radius:50%;border:1.6px solid var(--trilha);background:var(--folha)}
+.it.aqui>.pt{border-color:var(--c);background:var(--c);box-shadow:0 0 0 2.5px var(--folha),0 0 0 4px var(--c)}
+.it.feito>.pt{border-color:var(--c);background:var(--c)}
+.it.aqui{font-weight:700}
+.it .id{font:700 13.5px/0 var(--titulo);color:var(--c);margin-right:7px;font-variant-numeric:tabular-nums}
+.it small{font:400 15px/0 var(--texto);color:var(--lapis);font-weight:400;white-space:nowrap}
+.it.aqui small{margin-left:6px}
+
+/* níveis: barras sentadas na linha */
+.nv{white-space:nowrap}
+.nv-r{display:inline-block;width:112px;color:var(--lapis)}
+.nv-b{display:inline-block;height:11px;min-width:2px;background:var(--c);border-radius:1px 1px 0 0;margin-right:9px;vertical-align:baseline}
+.nv-b.z{background:var(--trilha);width:2px}
+.nv b{font:800 17px/0 var(--titulo);font-variant-numeric:tabular-nums}
+
+/* fórmula: marca-texto azul (a cor suave da matéria) em cima da linha */
+.form{top:var(--y-form,-2px);font:800 25px/30px var(--titulo);letter-spacing:-.02em;white-space:nowrap}
+.form>span{background:var(--marca-azul);padding:0 9px;margin-left:-9px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* Guarde: marca-texto lima */
+.guarde{--fy:var(--y-23,-1px);top:var(--fy);font:800 23px/30px var(--titulo);letter-spacing:-.024em;text-wrap:balance}
+.guarde>span{background:var(--marca-s);padding:0 5px;margin-left:-5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* a fração do "Guarde" é mais alta que a letra: o marca-texto passa por ela inteira (a mesma cor, já sobre o papel, para não
+   escurecer onde as duas faixas se encontram) e ela fica por cima da faixa da linha de baixo */
+.guarde .fr{position:relative;z-index:1;background:var(--marca-s);padding:1px 0;border-radius:1px}
+:root[data-theme="dark"] .guarde{color:var(--tinta)}
+.cuid-r{color:var(--errado)}
+.cuid-r svg{width:17px;height:16px;margin-right:8px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.cuid{padding-left:14px;position:relative}
+.cuid::before{content:'';position:absolute;left:0;top:5px;bottom:5px;width:2px;background:var(--errado)}
+
+/* ================= FRAÇÕES ================= */
+/* A fração empilhada ocupa exatamente DUAS pautas (DESIGN, "Caderno de fórmulas"): o numerador senta um pouco acima da linha,
+   a barra fica em cima da linha do caderno e o denominador logo abaixo da barra. A caixa da fração (60px, alinhada no alto da
+   linha) faz a linha que a contém ocupar duas pautas; o resto da frase continua sentado na pauta.
+   --fy é o deslocamento do bloco de texto que contém a fração (o mesmo que põe a letra dele na linha). As contas abaixo não
+   dependem da fonte: o numerador fica 3,5px acima da linha e a barra centrada nela (22,5px do alto da faixa). */
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:top;height:60px;margin:0 .1em;
+  white-space:nowrap;text-align:center;font-style:normal;font-weight:inherit;letter-spacing:0;text-indent:0}
+.fr>span{display:block;padding:0 .16em}
+.fr>span:first-child{box-sizing:border-box;height:calc(23.25px - var(--fy,1px));line-height:20px;border-bottom:1.5px solid currentColor} /* numerador 5px acima da linha: o "j" e o "y" não encostam na barra */
+.fr>span:last-child{line-height:calc(30px - 2 * (19px - var(--fy,1px) - .7em))}
+.nw>.fr.cp{margin-right:.1em} /* a vírgula e o ponto não encostam na ponta da barra */
+/* no "Guarde" (letra de 23px com marca-texto): a fração fica dentro da faixa, centrada na altura do "=" (como no site), maior
+   que antes; a linha do caderno, ali, está debaixo do marca-texto */
+.guarde .fr{vertical-align:middle;height:auto;font-size:.66em;font-weight:700;margin:-14px .08em}
+.guarde .fr>span{padding:0 .14em}
+.guarde .fr>span:first-child{height:auto;line-height:1.06;border-bottom-width:1.6px}
+.guarde .fr>span:last-child{line-height:1.06}
+.guarde .nw>.fr.cp{margin-right:.06em}
+/* raiz */
+.rz{position:relative;display:inline-block;white-space:nowrap;line-height:1;vertical-align:baseline;padding-left:.58em;margin:0 .05em}
+.rz-s{position:absolute;left:0;top:0;width:.58em;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.rz-s path{vector-effect:non-scaling-stroke}
+.rz>span{display:inline-block;border-top:1.5px solid currentColor;padding:.07em .12em 0 .05em}
+.fr .rz{line-height:1}
+.fr .rz>span{padding:1px 1px 0;border-top-width:1.3px}
+/* conta à mão (Caveat 27px): a mesma fração de duas pautas, com a barra em cima da linha do caderno (como na figura do tópico) */
+.conta{--fy:var(--y-conta,-2px);top:var(--fy);font:500 27px/30px var(--mao);color:var(--cad-tinta);white-space:nowrap;letter-spacing:.01em}
+.mao,.mt{font:500 27px/0 var(--mao);color:var(--cad-tinta);white-space:nowrap;letter-spacing:.01em}
+.conta .fr,.mao .fr,.mt .fr{margin:0 .08em}
+.conta .fr>span,.mao .fr>span,.mt .fr>span{padding:0 .16em}
+.conta .fr>span:first-child,.mao .fr>span:first-child,.mt .fr>span:first-child{height:calc(23.35px - var(--fy,1px));border-bottom-width:1.7px;
+  line-height:calc(22px - 2 * (var(--fy,1px) - var(--y-conta,-2px)))}
+.conta .fr>span:last-child,.mao .fr>span:last-child,.mt .fr>span:last-child{line-height:calc(30px - 2 * (19.5px - var(--y-conta,-2px) - .58em))}
+.conta .fr .rz,.mao .fr .rz{line-height:.74}
+.conta .rz>span,.mao .rz>span{border-top-width:1.7px;padding:2px 2px 0 1px}
+.conta .pont,.mao+.pont{font:400 17px/0 var(--texto);color:var(--tinta)}
+.sobre{position:relative}
+.sobre::after{content:'';position:absolute;left:0;right:1px;top:.2em;height:1.6px;background:currentColor}
+.op{font-family:var(--titulo);font-size:.72em;font-weight:500;line-height:0}
+/* sinais que as fontes do site não têm (≈ ≠ →): desenhados no traço da letra ao redor (DESIGN: "em traço de caneta") */
+.gl{display:inline-block;width:.62em;height:.62em;vertical-align:-.02em;margin:0 .1em;fill:none;stroke:currentColor;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.gl path{vector-effect:non-scaling-stroke}
+.conta .gl,.mao .gl,.mt .gl{width:.5em;height:.5em;vertical-align:.08em;margin:0 .16em;stroke-width:2px}
+.tecla .gl{width:13px;height:10px;vertical-align:-1px;margin:0}
+/* resposta: sublinhado na cor da matéria */
+.resp>span,.res{position:relative;display:inline-block;line-height:30px}
+.resp>span::after,.res::after{content:'';position:absolute;left:-3px;right:-5px;top:28px;height:2.5px;background:var(--c);border-radius:2px}
+.resp:has(.fr)>span::after,.res:has(.fr)::after{top:55px}
+
+/* ================= EXEMPLO À MÃO ================= */
+.ex-en{font-weight:700}
+.ex-faz{--fy:var(--y-16,1px);top:var(--fy);padding-left:30px;font-size:16px;color:var(--lapis)}
+.bola{display:inline-block;position:relative;width:22px;margin:0 8px 0 -30px;text-align:center;font:700 13.5px/0 var(--titulo);color:var(--c)}
+.bola::before{content:'';position:absolute;left:0;top:-11px;width:22px;height:22px;border:1.6px solid var(--c);border-radius:50%}
+.ex-p .conta{padding-left:30px}
+.ex-r{display:flex;gap:14px}
+.ex-r .rot{flex:none;width:86px}
+
+/* tabela nas linhas */
+.tab{display:grid;grid-template-columns:auto repeat(var(--n),minmax(0,1fr));column-gap:3px;font-variant-numeric:tabular-nums}
+.tab .t{text-align:center;white-space:nowrap}
+.tab .t.th{--fy:var(--y-15,1px);top:var(--fy);font:600 15px/30px var(--texto);letter-spacing:-.01em}
+.tab .t.rh{--fy:var(--y-15,1px);top:var(--fy);text-align:left;font:600 15px/30px var(--texto);letter-spacing:-.01em;padding-right:8px} /* "graus" e "radianos" com a mesma letra */
+.tab .fr{margin:0}
+.tab .sep{grid-column:1/-1;height:0;position:relative}
+.tab .sep::after{content:'';position:absolute;left:0;right:0;top:-5px;height:1.5px;background:var(--tinta)} /* 3px abaixo da linha de base do cabeçalho */
+
+/* ================= FIGURA DO CICLO ================= */
+.fig{position:relative}
+.fig .cap{position:absolute;left:0;top:var(--y-15,1px);font-size:15px;color:var(--lapis);z-index:2;pointer-events:none;white-space:nowrap}
+.fig.solta{padding-top:30px}
+.fig.solta .c-leg{padding-top:30px}
+.fig .bt-mini{position:absolute;right:0;top:2px;z-index:2}
+.bt-mini{height:27px;padding:0 10px;border:1px solid var(--borda2);border-radius:8px;background:var(--folha);font:600 13.5px/1 var(--texto);color:var(--tinta);white-space:nowrap}
+.bt-mini:hover{border-color:var(--tinta)}
+.ciclo>svg{display:block;margin:0 auto;overflow:visible;-webkit-user-select:none;user-select:none}
+.ciclo.arrastavel>svg{cursor:grab}.ciclo.pegando>svg{cursor:grabbing}
+.c-eixo{stroke:var(--trilha);stroke-width:1.5}.c-circ{fill:none;stroke:var(--tinta);stroke-width:2.25}
+.c-quad{fill:transparent;transition:fill .3s}.c-quad.on{fill:color-mix(in srgb,var(--c) 13%,transparent)}
+.c-t{font:600 14.5px var(--texto);fill:var(--lapis);text-anchor:middle}.c-ini{text-anchor:start}.c-fim{text-anchor:end}
+.c-t.c-cos{fill:var(--cos-t)}.c-t.c-sen{fill:var(--c)}.c-q{font:700 15px var(--titulo);fill:var(--lapis)}.c-n{font-size:13.5px}.c-A-t{font:700 14px var(--titulo);fill:var(--tinta)}
+.c-not circle{fill:var(--lapis)}.c-arco{fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round}.c-arco.c-grosso{stroke-width:7;opacity:.75}.c-arcoR{stroke:var(--lima);stroke-width:8}
+.c-raio{stroke:var(--tinta);stroke-width:2.25;stroke-linecap:round}.c-tri{fill:color-mix(in srgb,var(--c) 11%,transparent);stroke:none}
+.c-lcos{stroke:var(--cos);stroke-width:5;stroke-linecap:round}.c-lsen{stroke:var(--c);stroke-width:5;stroke-linecap:round}.c-pj{stroke:var(--lapis);stroke-width:1.5;stroke-dasharray:5 5}
+.c-P{fill:var(--c);stroke:var(--folha);stroke-width:3}.c-P:focus-visible{outline:none;stroke:var(--tinta);stroke-width:3}.c-A{fill:var(--tinta)}
+.c-rp{font:800 17px var(--titulo);fill:var(--tinta);text-anchor:start;paint-order:stroke;stroke:var(--folha);stroke-width:4px;stroke-linejoin:round}
+.c-um{font:800 16px var(--titulo);fill:var(--tinta);text-anchor:middle;paint-order:stroke;stroke:var(--folha);stroke-width:4px;stroke-linejoin:round}
+.c-esp line{stroke:var(--lapis);stroke-width:2;stroke-dasharray:3 5}.c-esp circle{fill:var(--folha);stroke:var(--lapis);stroke-width:2.5}.c-esp .c-liga{stroke:var(--lima);stroke-width:2.5;stroke-dasharray:none}
+.c-leg{box-sizing:content-box} /* a altura reservada (min-height) é a do texto; a pauta livre de cima (.solta) vem por fora */
+.c-l{text-align:center;color:var(--lapis);white-space:nowrap}
+.c-l>span+span{margin-left:22px}
+.c-l b{color:var(--tinta);font-weight:700}
+.c-l .c-ang b{font:800 23px/0 var(--titulo);letter-spacing:-.02em;margin-right:2px}
+.c-l .c-v{color:var(--tinta)}
+.c-l .c-v>i{display:inline-block;width:16px;height:5px;border-radius:3px;margin-right:7px;vertical-align:3px}
+.c-l .c-vcos>i{background:var(--cos)}.c-l .c-vsen>i{background:var(--c)}
+.c-l .c-fraco{color:var(--lapis)}
+
+/* ================= FIGURA DO TÓPICO (barra de frações) ================= */
+.barras{display:block;overflow:visible}
+.b-t{font:400 15px var(--texto);fill:var(--lapis)}
+.b-rot{font:600 13.5px var(--texto);letter-spacing:.085em;text-transform:uppercase;fill:var(--lapis)}
+.b-cel{fill:var(--folha)}
+.b-um{fill:var(--s)}
+.b-div{stroke:var(--folha);stroke-width:1.3}
+.b-div.v{stroke:var(--trilha);stroke-width:1}
+.b-ini{text-anchor:start}
+.b-borda{fill:none;stroke:var(--tinta);stroke-width:1.75}
+.b-a{fill:var(--c)}.b-b{fill:var(--cos)}.b-c{fill:var(--lapis)}
+.b-risco{stroke:var(--folha);stroke-width:1.4;opacity:.75}
+.b-mao{font:500 26px var(--mao);fill:var(--cad-tinta);text-anchor:middle}
+.b-fr{stroke:var(--cad-tinta);stroke-width:1.7}
+
+/* ================= MAPA: o caminho das paradas ================= */
+.caminho{position:relative;height:180px;flex:none}
+.caminho svg.fio{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.caminho .fio path{fill:none;stroke:var(--trilha);stroke-width:2;stroke-linecap:round}
+.caminho .fio .ponta{fill:none;stroke:var(--trilha);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.no{position:absolute;width:46px;height:46px;padding:0;border:2px solid var(--trilha);border-radius:50%;background:var(--folha);color:var(--tinta);font:800 20px/1 var(--titulo);font-variant-numeric:tabular-nums;display:grid;place-items:center;transition:transform .15s,border-color .15s}
+.no:hover{border-color:var(--tinta);transform:scale(1.06)}
+.no:focus-visible{outline-offset:4px}
+.no.ok{border-color:var(--c);color:var(--c);background:var(--s)}
+.no.dep{border-color:var(--cos);color:var(--cos)}
+.no.ini{background:var(--c);border-color:var(--c);color:var(--ink);box-shadow:0 0 0 3px var(--folha),0 0 0 6.5px var(--lima)}
+.no.fim{border-width:2px;box-shadow:inset 0 0 0 3.5px var(--folha),inset 0 0 0 5.5px var(--trilha)}
+.no-r{position:absolute;display:flex;flex-direction:column;height:60px}
+.no-r.cima{justify-content:flex-end}
+.no-t{top:var(--y-no,2px);font:700 15px/30px var(--titulo);letter-spacing:-.012em;color:var(--tinta)}
+.no-r.ini .no-t{color:var(--c)}
+@media (max-width:1340px){ .no-t{font-size:13.5px;letter-spacing:0} }
+.comeco{display:flex;gap:16px}
+.n1{top:var(--y-n1,2px);font:800 56px/60px var(--titulo);color:var(--c);letter-spacing:-.04em;height:60px}
+.ct{top:var(--y-23,-1px);font:800 23px/30px var(--titulo);letter-spacing:-.024em}
+
+/* ================= BOTÕES DA FOLHA (o rótulo de cada um senta na linha) ================= */
+.bt-ir{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 24px;margin-top:21px;border:0;border-radius:12px;background:var(--c);color:var(--ink);font:600 17px/1 var(--texto);white-space:nowrap;transition:background .15s,transform .15s}
+.bt-ir svg{width:8px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.bt-ir:hover{background:color-mix(in srgb,var(--c) 86%,var(--tinta))}
+.bt-ir:hover svg{transform:translateX(3px)}
+.bt-ir:active{transform:translateY(1px)}
+.bt-2{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;margin-top:23.5px;border:0;border-radius:11px;background:color-mix(in srgb,var(--tinta) 8%,var(--folha));font:600 16px/1 var(--texto);color:var(--tinta);white-space:nowrap}
+.bt-2:hover{background:color-mix(in srgb,var(--tinta) 14%,var(--folha))}
+.bt-2[aria-pressed="true"]{background:var(--s);color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.bt-ir[aria-pressed="true"]{box-shadow:0 0 0 3px var(--folha),0 0 0 4.5px var(--c)}
+.tecla{top:var(--y-rot,2px);color:var(--fraco);font-size:13.5px;margin-left:4px}
+.tecla kbd{display:inline-block;min-width:24px;height:24px;font:600 13.5px/22px var(--texto);border:1px solid var(--borda2);border-radius:5px;padding:0 6px;color:var(--lapis);text-align:center;background:var(--folha)}
+.col .bt-2.col-bt{align-self:flex-start;height:30px;margin-top:0;margin-bottom:0;padding:0 14px;font-size:14.5px;border-radius:9px}
+
+/* ================= ABAS (à direita, como no livro no ar) ================= */
+.abas{flex:none;width:50px;height:var(--abas-h,auto);padding:80px 0 0;display:flex;flex-direction:column;gap:3px;position:relative;z-index:1;margin-left:-1px}
+.aba{position:relative;flex:1 1 0;min-height:22px;max-height:42px;width:38px;border:1px solid var(--borda2);border-left:0;border-radius:0 9px 9px 0;background:var(--folha2);color:var(--lapis);font:700 15px/1 var(--titulo);padding:0;transition:width .16s,background .16s;font-variant-numeric:tabular-nums}
+.aba.txt{flex:0 1 auto;max-height:none;padding:10px 0}
+.aba.txt>span:first-child{writing-mode:vertical-rl;font:600 13.5px/1 var(--texto)}
+.aba:hover{width:44px;color:var(--tinta)}
+.aba.ok{background:var(--s);color:var(--c);border-color:color-mix(in srgb,var(--c) 40%,var(--borda2))}
+.aba.dep{color:var(--cos);border-color:var(--cos)}
+.aba.dep::before{content:'';position:absolute;left:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--cos)}
+.aba[aria-current="true"]{width:48px;background:var(--c);color:var(--ink);border-color:var(--c)}
+.aba .dica{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--tinta);color:var(--papel);font:600 13.5px/1.2 var(--texto);writing-mode:horizontal-tb;padding:7px 11px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:9}
+.aba:hover .dica,.aba:focus-visible .dica{opacity:1}
+.aba[aria-current="true"] .dica{opacity:0}
+.aba-sep{flex:none;height:8px}
+
+/* ================= RÉGUA DE LEITURA ================= */
+.regua{position:absolute;z-index:0;left:0;right:0;top:0;height:30px;pointer-events:none;
+  border-top:1.5px solid var(--regua-fio);border-bottom:1.5px solid var(--regua-fio);transition:transform .09s ease-out;will-change:transform}
+.regua .luz{position:absolute;top:0;bottom:0;left:var(--rl,0);width:var(--rw,100%);background:var(--regua);transition:left .12s ease-out,width .12s ease-out}
+/* os tracinhos da régua, na beira de cima, e o cabo na margem */
+.regua::before{content:'';position:absolute;left:var(--margem-x);right:0;top:0;height:7px;
+  background:linear-gradient(to right,var(--regua-fio) 0 1px,transparent 1px) 5px 0/30px 7px repeat-x,linear-gradient(to right,var(--regua-fio) 0 1px,transparent 1px) 5px 0/6px 4px repeat-x;opacity:.7}
+.regua::after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--margem-x);background:var(--regua-cabo)}
+.regua .set{position:absolute;z-index:1;left:15px;top:4.5px;width:14px;height:18px;fill:none;stroke:var(--lima-tinta);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* movimento reduzido: sem transição nenhuma ("transition-duration" em tudo faria TODA propriedade transitar, até as de layout,
+   e as medidas da arrumação leriam o valor antigo) */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}

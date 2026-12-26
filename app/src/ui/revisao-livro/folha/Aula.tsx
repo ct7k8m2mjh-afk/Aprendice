@@ -1,0 +1,80 @@
+/**
+ * UMA AULA NA FOLHA ORGANIZADA: as mesmas partes, na mesma ordem, em toda página (dono, 22/12/2026). À esquerda, o que é
+ * preciso entender: título, ideia, regra (a única caixa azul) e figura. À direita, o que é preciso usar: por quê ou tabela,
+ * exemplo em passos, um caso a mais e o cuidado. Vale para a parada de uma lição e para o tópico sem lição.
+ */
+import type { ReactNode } from 'react';
+import { minuscula, type Folha, type RegraFolha, type TabFolha } from '../../../logica/folha';
+import { Exemplo, Figura, IcSeta, kf, T, type Mesa } from './Caderno';
+
+const comFracao = (x: string) => /\\frac|\[[mdb]:/.test(x);
+export function Tabela({ t, toks }: { t: TabFolha; toks?: string[] }) {
+  const mao = !t.txt;
+  return (
+    <table className={t.sem1 ? 'fo-sem1' : undefined}>
+      {t.cab && t.cab.length > 0 && <thead><tr>{t.cab.map((x, i) => <T key={i} tag="th" t={x} scope="col" />)}</tr></thead>}
+      <tbody>
+        {t.lin.map((l, j) => (
+          <tr key={j} className={l.some(comFracao) ? 'fo-alta' : undefined}>
+            {l.map((x, i) => (i || t.sem1 ? <T key={i} tag="td" c={/^[+−]$/.test(x) ? 'sinal' : undefined} t={x} mao={mao} toks={toks} /> : <T key={i} tag="th" t={x} scope="row" toks={toks} />))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+/** a regra: a conta à mão, a frase para guardar ou a tabela para decorar */
+export function Regra({ r, toks }: { r: RegraFolha; toks?: string[] }) {
+  return (
+    <div className={kf('regra', r.tabela ? 'quadro' : r.conta ? 'mao' : '', r.tabela?.larga && 'larga', r.tabela?.txt && 'txt', r.alta && 'alta')}>
+      {r.conta && <T tag="div" c="g" t={r.conta} mao />}
+      {r.txt && <T tag="div" c="t" t={r.txt} toks={toks} />}
+      {r.tabela && <Tabela t={r.tabela} toks={toks} />}
+      {r.nota && <T tag="div" c="n" t={r.nota} toks={toks} />}
+    </div>
+  );
+}
+
+export interface PropsAula {
+  f: Folha; M: Mesa; toks?: string[];
+  /** marca-texto do aluno, por parágrafo (na ordem de `paragrafosDaFolha`) */ faixas?: (i: number) => [number, number][] | undefined;
+  /** botões do pé */ pe: ReactNode;
+}
+/** as duas folhas de uma aula */
+export function aula({ f, M, toks, faixas, pe }: PropsAula): { esq: ReactNode; dir: ReactNode } {
+  const nPq = f.porque?.txt.length || 0, i0 = f.ideia.length, iMais = i0 + nPq, iCuid = iMais + (f.mais?.length || 0);
+  const par = (t: string, i: number) => <T key={i} tag="p" t={t} toks={toks} faixas={faixas?.(i)} data-i={i} />;
+  const esq = (
+    <>
+      <h1><T t={f.titulo} toks={toks} /></h1>
+      <div className="fo-ideia">{f.ideia.map((x, i) => par(x, i))}</div>
+      <Regra r={f.regra} toks={toks} />
+      <Figura f={f.fig} M={M} />
+    </>
+  );
+  const dir = (
+    <>
+      {f.porque && (
+        <section className="fo-sec"><T tag="h2" t={f.porque.tit} />{f.porque.txt.map((x, i) => par(x, i0 + i))}
+          {f.porque.conta && <div className="fo-tab"><T tag="div" c="conta linha-conta" t={f.porque.conta} mao /></div>}
+        </section>
+      )}
+      {f.tabela && <section className="fo-sec">{f.tabela.tit && <T tag="h2" t={f.tabela.tit} />}<div className={kf('tab', f.tabela.txt && 'txt')}><Tabela t={f.tabela} toks={toks} /></div></section>}
+      <section className="fo-sec"><h2>Exemplo</h2><Exemplo e={f.exemplo} toks={toks} M={M} /></section>
+      {(f.mais || []).map((m, i) => <section className="fo-sec" key={i}><T tag="h2" t={m.tit} />{par(m.txt, iMais + i)}</section>)}
+      <div className="fo-cuid"><b>Cuidado:</b> <T t={minuscula(f.cuidado)} toks={toks} faixas={faixas?.(iCuid)} data-i={iCuid} /></div>
+      <div className="fo-pe">{pe}</div>
+    </>
+  );
+  return { esq, dir };
+}
+
+/** o botão que leva adiante e "Levar para a véspera" */
+export function PeAula({ rotulo, ir, naVespera, levar }: { rotulo: string; ir: () => void; naVespera: boolean; levar: () => void }) {
+  return (
+    <>
+      <button className="fo-bt-ir" type="button" onClick={ir}>{rotulo}<IcSeta /></button>
+      <button className="fo-bt-2" type="button" aria-pressed={naVespera} onClick={levar}>{naVespera ? 'Está na véspera' : 'Levar para a véspera'}</button>
+    </>
+  );
+}

@@ -1,0 +1,133 @@
+# Super revisão — Português (SR-3)
+
+Protocolo: `PROTOCOLO.md`. Agentes: `instrucoes-agentes.md`. Ferramenta: `ferramentas/resolucoes/sr3.py`
+(`subs por` lista os conteúdos; `lote por <sub> <k>` monta o lote k de 15; `aplica <correcoes.json>` grava no arquivo-fonte).
+Achados: `por-achados.jsonl` (uma linha por achado). Arquivos de trabalho (fora do git): `trabalho/`.
+
+Total: 4.987 questões com resolução em 57 conteúdos (P01.1 … P12.5), na ordem de `sr3.py subs por`;
+dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
+
+Escopo (coordenação, 03/12): esta sessão (SR-3) fica só com Português até o fim; História passou para a SR-7 e Inglês
+para a SR-8.
+
+CONTINUAR DE (02/12, noite): P01.2 lotes 1–16 gravados (11–16 no MODELO NOVO); lote 17 no corretor, lote 18 no aluno.
+Conversão ao modelo das questões revistas antes dele: P01.1 m1–m3 gravados, m4 no professor novo; gerar os próximos
+com `sr3.py modelo por P01.1` e depois `sr3.py modelo por P01.2` (lotes 1–10). Questões já revistas: `por-revisadas.json`
+(versionado; `sr3.py lote por <sub> 0` monta o próximo lote só com questões fora dessa lista). Lote sem `.final.json`
+ainda não foi gravado. P01.1 ganhou 8 questões novas em 27/11: fazer um lote novo de P01.1 (`sr3.py lote por P01.1 0`).
+`sr3.py aplica` grava "A alternativa X" no lugar de "A X" (regra da revisão funcional de 02/12) e aceita `antes` antigo.
+Transcrição estragada (para a coordenação): Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
+(resíduos "13", "01", "#####" nas alternativas), P2f2c8bc1 (trecho de Capitães da Areia colado na alternativa E),
+P54279fd0 (números romanos e grifo perdidos), P789b2ec7 (UERJ: o conto "Cena antiga" falta no print e no texto; só
+aparece na questão 13, P8d051273), Pead22660 e P476d1428 (alternativas sem letra no texto transcrito), P88dd1905 (trecho do romance colado na
+alternativa D e ausente do texto).
+Roteiro de orquestração: `orquestrador-sr3.md` (a sessão principal orquestra; subagente não tem a ferramenta Agent).
+Regras da coordenação: no máximo 4 agentes ao mesmo tempo (3 + a sessão); ALUNO e CRÍTICO DE TELA com model "sonnet";
+cada agente pode pegar 2 lotes.
+
+Fluxo de cada lote (`sr3.py`): `lote` → professor (`.professor.json`) + aluno em 2 etapas (`.aluno-1/2.json`) →
+corretor (`.correcoes.json`, `.rejeitados.json`, `.dados.json`, `.gabarito.json`) → `aplica --seco` → professor novo
+(`.conferencia.json`) → `final` (usa o texto do professor novo onde ele reprovou) → `aplica` → `registra` → commit →
+ALUNO LEIGO (dono, 02/12; vale do lote m4 de P01.1 em diante): `sr3.py leigo <lote> 1` → `leigo-placar` → quem falhou:
+corretor + professor novo (`<lote>.leigo1.*`) → `final/aplica/registra <lote>.leigo1` → `leigo <lote> 2` (aluno leigo novo),
+até 3 tentativas.
+
+## Andamento por conteúdo
+| Conteúdo | Questões | Lotes feitos | Corrigidas | Achados (erro/clareza) | Crítico de tela |
+|---|---|---|---|---|---|
+| P01.1 | 245 | 1–15 de 17 | 465 correções | ver jsonl | feito (ver acima) |
+| P01.2 | 947 | ver por-revisadas.json | ver jsonl | ver jsonl | — |
+
+## Gabaritos para a coordenação (anular / errata)
+
+## Dados da prova para a coordenação (não se altera print/enunciado nesta revisão)
+- Pa65cc39c (PUC-Campinas 2027 q2): o texto-base "A era da facilidade" (está na q1, P567a40b3) falta no print e na
+  transcrição desta questão; sem ele não dá para resolver. Refazer o print com `ferramentas/ingestao/refaz_print.py`.
+- Pa65cc39c é questão "só de texto" no site: o aluno vê o enunciado curto e as alternativas, o print fica recolhido em
+  "Ver a questão original" e a resolução cita um texto que ele não vê (crítico de tela, 23/11). Achado mais sério de P01.1.
+  O mesmo vale para P65667e3b (UFT 2024 q14, textos de apoio nas q12–13) e P7ee3116 (Fatec 2019: excerto fora do print).
+- Transcrições com lixo (Pd557d698 acentos "N˜ao", P85033ae6, P8532034b, P224be698 vazia, P9d77bf0a/P4f117446 com outra
+  coluna, P7ea629d0 versos juntados): o aluno vê o PRINT; o defeito só aparece em "Ver em texto (leitor de tela, busca)".
+  Lista completa: `por-achados.jsonl`, papel "dados".
+- P474a411a (questão de Inglês classificada em Português, P01.2; texto-base só na q15 da prova): reclassificar para
+  Inglês e resolver o texto-base. P8588adac, P451e53d4, Pebd38424, Pda52244a, Pea8b781c: transcrição ilegível ou com
+  crédito de figura colado na alternativa (o aluno vê o print; o defeito aparece em "Ver em texto").
+- P71f75092 (UDESC 2020.1 q45, "obra inteira"): o desfecho do livro (Falma morta) não foi confirmado em fonte; a
+  resolução foi reescrita sem depender dele, mas a 1ª, 2ª e 4ª afirmações pedem conferir a obra (`antes.texto` ainda cita
+  o desfecho; não aparece no site).
+- Erros da própria prova (só registro): P45441d7f legenda dá Rembrandt 1682 (é 1632); P476d1428 fonte dá o "Pequeno
+  Manual Antirracista" como 2009 (é 2019).
+
+## Crítico de tela — P01.1 (23/11)
+Correção em 4 blocos certa (errando de propósito), itálico da prova certo (Pc5375f39), sem erro de console e sem rolagem
+lateral em 390 e 1280, claro e escuro. Observação: aberta pelo endereço direto, a barra mostra a posição no tema
+("2 de 80"); dentro do conteúdo mostra a fila do conteúdo. Questão pendente (P25dfface, gabarito do Aprendice em preparação)
+não aparece no site e saiu dos lotes (`sr3.py` agora ignora pendentes). Revisão, flashcards e teoria: não percorridos.
+
+## Pendências do dono
+
+## Aluno leigo (dono, 02/12/2026)
+Por conteúdo: quantas questões o aluno leigo acertou de primeira (só com a resolução) e quantas precisaram de correção.
+
+| Conteúdo | Questões testadas | De primeira | Precisaram de correção | Sem acerto após 3 tentativas |
+|---|---|---|---|---|
+| P01.1 (lote m4) | 15 | 11 | 4 (todas passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 17) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m5) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 18) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m6) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m7) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 19) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m8) | 15 | 14 | 1 (passou na 2ª tentativa) | 0 |
+| P01.1 (lote m9) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 20) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m10) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 21) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m11) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 22) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 24, fluxo novo) | 15 | 14 | 1 (passou na 3ª tentativa) | 0 |
+| P01.2 (lote 23) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.1 (lote m12) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 25, fluxo novo) | 15 | 13 | 2 (Pcc475e04 passou na 2ª; P56aea9e8 sem acerto pleno, ver abaixo) | 1 |
+
+P56aea9e8 (Udesc, "Da praia", Rubem Braga): depois de 3 tentativas o aluno leigo marca a B (certa) só por eliminação, porque a
+parte "solidão urbana" da alternativa vem do resto da crônica, que a prova não traz. Avisado à coordenação.
+
+## Texto-base incompleto (marca "texto-base-d12", decisão d12 do dono; coordenação implementa)
+Questões em que o professor ou o leigo dependem de texto que o site não mostra: P56aea9e8, Pa65cc39c, P65667e3b, P789b2ec7, P2f2c8bc1, P88dd1905, Pc59cba33, P3c834c10, P4e788ad1, P80ebf01d, P036ef1d4.
+Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do leigo.
+| P01.2 (lote 26, fluxo novo) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.1 (lote m13) | 15 | 14 | 1 (P614d7f14 sem acerto pleno: questão discutível, ver por-achados) | 1 |
+| P01.1 (lote m14) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 27, fluxo novo) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.1 (lote m15) | 15 | 14 | 1 (Pdb124d8b: acerta a A; após 2 rodadas resta só vocabulário, posto em nota — leigo-limite) | 0 |
+| P01.2 (lote 28, fluxo novo) | 15 | 10 | 5 (passaram na 2ª tentativa; Pa54f4d18 e Pb325f77c são texto-base-d12) | 0 |
+| P01.2 (lote 29, fluxo novo) | 15 | 14 | 1 (passou na 2ª tentativa) | 0 |
+| P01.2 (lote 30, fluxo novo) | 15 | 10 | 5 (passaram na 2ª tentativa; P293f6de3 é texto-base-d12) | 0 |
+| P01.1 (lote m16) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m17) | 3 | 3 | 0 | 0 |
+| P01.2 (conversão m1) | 15 | 15 | 0 | 0 |
+| P01.2 (conversão m2) | 15 | 14 | 1 (Pdf15d3fb passou na 2ª tentativa) | 0 |
+| P01.2 (conversão m3) | 15 | 15 | 0 | 0 |
+| P01.2 (conversão m4) | 15 | 15 | 0 | 0 |
+| P01.2 (conversão m5) | 15 | 15 | 0 | 0 |
+| P01.2 (conversão m6) | 15 | 15 | 0 | 0 |
+| P01.2 (conversão m7) | 15 | 14 | 1 (Pc886c37f passou na 3ª tentativa) | 0 |
+| P01.2 (conversão m8) | 15 | 14 | 1 (P328410d4 passou na 2ª tentativa) | 0 |
+| P01.2 (conversão m9) | 15 | 15 | 0 | 0 |
+| P01.2 (conversão m10) | 15 | 13 | 2 (P474a411a texto-base-d12; P138bebb9 sem acerto pleno após 3 tentativas — “há milênios” não está nos textos, questão discutível) | 1 |
+| P01.1 (lote 18, fluxo novo; reteste após o modelo) | 9 | 8 | 1 (P3d7fe2bd: texto-base-d12, sem rodadas extras) | 0 |
+| P01.2 (lote 31, fluxo novo) | 15 | 10 | 5 (P1441e1f2 passou na 2ª; P10912a6c e P3e12f486 texto-base-d12; P9c59e0ee passou na 3ª; Pc176f9c9 sem acerto pleno após 3 tentativas: questão discutível, ver por-achados) | 1 |
+| P01.2 (lote 32, fluxo novo) | 15 | 14 | 1 (P7d5d2b55 passou na 2ª tentativa) | 0 |
+| P01.2 (lote 33, fluxo novo) | 15 | 15 | 0 (P0e0d44d7 é texto-base-d12) | 0 |
+| P01.2 (lote 34, fluxo novo) | 15 | 14 | 1 (P01712596 passou na 2ª tentativa; P6a249566, Pab919692, Pb8871946 e P4b81dbef são texto-base-d12) | 0 |
+| P01.2 (lote 35, fluxo novo) | 15 | 10 | 5 (4 passaram na 2ª tentativa; Pfb586d7 na 3ª) | 0 |
+| P01.2 (lote 36, fluxo novo) | 15 | 8 | 7 (4 passaram na 2ª; Pbc9765c e P09352eb1 na 3ª — Pbc9765c com gabarito discutível; Pe56c17db texto-base-d12) | 1 |
+| P01.2 (lote 37, fluxo novo) | 15 | 14 | 1 (Pa18ed6ca passou na 2ª tentativa) | 0 |
+| P01.2 (lote 38, fluxo novo) | 15 | 15 | 0 (Pe96d3de9 com gabarito discutível; 4 texto-base-d12) | 1 |
+| P01.2 (lote 39, fluxo novo) | 15 | 15 | 0 (P803806ac e P0445f0c3 com gabarito discutível) | 2 |
+| P01.2 (lote 40, fluxo novo) | 15 | 14 | 1 (Paaf334fc passou na 2ª tentativa; Pa7a58868 texto-base-d12) | 0 |
+| P01.2 (lote 41, fluxo novo) | 15 | 14 | 1 (P0be8debc passou na 2ª tentativa) | 0 |
+| P01.2 (lote 42, fluxo novo) | 15 | 14 | 1 (P3373e7cf sem acerto pleno após 3 tentativas: a B extrapola o texto, questão discutível) | 1 |
+| P01.2 (lote 43, fluxo novo) | 15 | 13 | 2 (passaram na 2ª tentativa; P92847288 e P9e46b252 com gabarito discutível) | 2 |
+| P01.2 (lote 44, fluxo novo) | 15 | 11 | 4 (passaram na 2ª tentativa) | 0 |

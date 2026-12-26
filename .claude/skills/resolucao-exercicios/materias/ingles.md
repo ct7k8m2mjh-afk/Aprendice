@@ -4,7 +4,9 @@ Destilado de 50 anotações de vídeos de resolução (34 canais). 48 tratam de 
 
 ## Subtemas que caem
 
-**Proposta.** Ainda não há Inglês no app. A lista abaixo é uma proposta de taxonomia no formato do `nomesub` (módulos I01, I02… e conteúdos I01.1, I01.2…), para ser aprovada antes de virar `dados.json`. Ela cobre o ENEM (5 questões de leitura, com comando e alternativas em português) e os vestibulares de Medicina com Inglês (Fuvest, Unicamp, Unesp, Santa Casa, Einstein e outros). Marcas: **[muito cobrado]**, [cobrado], (aparece). As marcas são qualitativas e foram tiradas dos vídeos e das provas comentadas neles. Antes de definir a prioridade por instituição, confira o raio-x de cada prova.
+**Ids oficiais: `ferramentas/fabrica/agentes/TAXONOMIA.md` (06/11/2026).** Os códigos desta seção são a proposta antiga, anterior aos temas do site, e não coincidem com os ids em uso; para classificar questão, use sempre os ids da TAXONOMIA. A lista abaixo continua valendo como guia do que mais cai e dos roteiros.
+
+**Proposta antiga**, escrita quando ainda não havia Inglês no app. Hoje a matéria está no site, com os temas e conteúdos de `app/conteudo-fonte/materias/ing.json`; para os ids em uso, vale o aviso acima. A lista abaixo segue o formato do `nomesub` (módulos I01, I02… e conteúdos I01.1, I01.2…). Ela cobre o ENEM (5 questões de leitura, com comando e alternativas em português) e os vestibulares de Medicina com Inglês (Fuvest, Unicamp, Unesp, Santa Casa, Einstein e outros). Marcas: **[muito cobrado]**, [cobrado], (aparece). As marcas são qualitativas e foram tiradas dos vídeos e das provas comentadas neles. Antes de definir a prioridade por instituição, confira o raio-x de cada prova.
 
 Perfil das provas, segundo os vídeos:
 - **ENEM**: textos autênticos e curtos (anúncio, campanha, tirinha, cartum, poema, letra de música, trecho de ensaio, notícia, post). Pergunta quase sempre o objetivo do texto, o que o eu lírico ressalta, o efeito de humor ou o sentido de uma expressão. Pede pouco vocabulário e muita leitura global.
@@ -46,6 +48,7 @@ Perfil das provas, segundo os vídeos:
 - I05.4 negação e palavras de sentido restritivo: hardly, barely, no longer, unless [cobrado]
 - I05.5 voz passiva, condicionais e orações relativas (aparece)
 - I05.6 regência de verbos e preposições: depend on, think of (aparece)
+- tipos de frase: simples, composta e complexa (conteúdo novo, 20/11/2026; id oficial I03.10, tema Gramática)
 
 ### I06 Ponto de vista e contexto
 - I06.1 opinião, tom e atitude do autor **[muito cobrado]**

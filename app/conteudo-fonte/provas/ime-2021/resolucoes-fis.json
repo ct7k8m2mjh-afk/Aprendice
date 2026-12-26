@@ -1,0 +1,2023 @@
+{
+ "Pcd22c78a": {
+  "n": "17",
+  "conceito": "Análise dimensional na fenda dupla: y = (n·λ·D)/(2d), com λ = v/f; franja escura de ordem 2 em P.",
+  "equivocos": {
+   "A": "F01.3:ordem-da-franja-errada",
+   "B": "F01.3:expoente-errado",
+   "C": "F01.3:expoente-errado",
+   "D": "F01.3:expoente-errado"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Para y ter dimensão de comprimento, D·v^x·f^z/d tem de dar metro: D/d é adimensional, então v^x·f^z precisa ser um comprimento, o comprimento de onda λ = v/f. Logo x = 1 e z = −1. Com λ, a fórmula fica y = n·λ·D/(2d): diferença de caminho n·λ/2. Na figura, P é um ponto de intensidade nula (escura) acima de uma franja clara além da central: segunda franja escura, diferença de caminho 3λ/2, então n = 3.",
+    "formulas": [
+     "λ = v/f",
+     "y = n·λ·D/(2d)",
+     "Δ = n·λ/2"
+    ],
+    "simbolos": [
+     [
+      "v",
+      "velocidade da luz no meio"
+     ],
+     [
+      "f",
+      "frequência"
+     ],
+     [
+      "n",
+      "ordem"
+     ]
+    ]
+   },
+   "pista": "Que combinação de v e f dá um comprimento? Depois, conte as franjas entre O e P.",
+   "passos": [
+    {
+     "faz": "Exija que y dê metro",
+     "conta": "[y] = m | [D/d] = m/m = 1 | [v^x · f^z] = m",
+     "porque": "Análise dimensional: troque cada grandeza pela unidade; os dois lados da igualdade têm de ter a mesma. y é distância (m); n e 2 são números puros e D/d é metro sobre metro, sem unidade. Só v^x · f^z pode dar o metro.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva as unidades de v e f",
+     "conta": "(m/s)^x · (1/s)^z → m^x · s^(−x) · s^(−z) → m^x · s^(−x − z)",
+     "porque": "v é velocidade, em m/s; f é frequência, vezes por segundo, em 1/s. Expoente negativo quer dizer dividir: 1/s = s⁻¹, então m/s = m · s⁻¹. Elevar uma potência a outra multiplica os expoentes: (m · s⁻¹)^x = m^x · s^(−x) e (s⁻¹)^z = s^(−z). Potências do segundo multiplicadas somam expoentes: (−x) + (−z) = −x − z.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale os expoentes a m¹ · s⁰",
+     "conta": "metro: x = 1 | segundo: −x − z = 0 → −1 − z = 0 → z = −1",
+     "porque": "Tem de sobrar metro uma vez (m¹) e nenhum segundo (s⁰). Com x = 1 e z = −1, v^x · f^z = v/f, o comprimento de onda λ (distância entre duas cristas da onda).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Veja o que n mede",
+     "conta": "y = n · (v/f) · D/(2d) → y = n · λ · D/(2d)",
+     "porque": "Na fenda dupla, os raios a e b chegam ao ponto com diferença de caminho b − a = n · λ/2. n par (λ inteiros: as ondas chegam juntas) dá franja clara; n ímpar (meio λ a mais: uma apaga a outra) dá franja escura.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conte as franjas de O até P na figura",
+     "conta": "O: clara, n = 0 | 1º zero da curva: escura, n = 1 | pico seguinte: clara, n = 2 | P: escura, n = 3",
+     "porque": "A curva desenhada junto da tela A3 é a intensidade da luz: pico é franja clara, ponto em que a curva encosta na tela é franja escura. De O até P ela encosta, faz mais um pico e encosta de novo em P: P é a segunda franja escura.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "n = 3 | x = 1 | z = −1",
+     "porque": "É a alternativa E: 3, 1 e −1.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — 3, 1 e −1.",
+   "checagem": "Confira a regra: com y = n·λ·D/(2d), n par dá diferença de caminho de um número inteiro de λ (claras) e n ímpar dá λ/2 a mais (escuras). P é escura, então n tem de ser ímpar; e como há uma franja clara entre a central e P, n = 3, não 1.",
+   "erradas": {
+    "A": "Sai de tomar P como a primeira franja escura (n = 1). Os expoentes estão certos, mas entre O e P há uma franja clara: P é a segunda escura, n = 3.",
+    "B": "B junta dois enganos: n = 1 (P como primeira escura) e z = 1, mas v · f tem unidade (m/s) · (1/s) = m/s², não metro.",
+    "C": "Não confere: n = 2 é par, franja clara, e P é escura; e x = z = −1 dá 1/(v · f), de unidade s²/m, não metro.",
+    "D": "Acerta n = 3, mas multiplica v por f (z = 1): v · f tem unidade m/s², não metro. O comprimento é v/f."
+   },
+   "armadilha": "Escolher z = 1 sem testar a dimensão; v·f não é comprimento.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Os valores de n, x e z.",
+    "chave": "λ = v/f → x = 1, z = −1; P é a segunda franja escura → n = 3.",
+    "cuidado": "Dimensão primeiro; depois contar franjas."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "Análise dimensional",
+    "ideia": "Resolver os expoentes pelas unidades m e s."
+   },
+   {
+    "nome": "Diferença de caminho",
+    "ideia": "Usar Δ = n·λ/2 e o tipo de franja em P."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "(m/s)^x · (1/s)^z = m",
+    "nota": "dimensão"
+   },
+   {
+    "linha": "x = 1 | z = −1",
+    "nota": "expoentes: v/f = λ"
+   },
+   {
+    "linha": "O claro, escura, clara, P escura",
+    "nota": "contagem"
+   },
+   {
+    "linha": "n = 3",
+    "nota": "Resposta: E (3, 1 e −1)"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0042"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P40fce454": {
+  "n": "26",
+  "conceito": "Equilíbrio de rotação em torno do pino A: o torque dos pesos das três barras é anulado por uma força horizontal aplicada na altura de BC; F = 3μg, para a esquerda.",
+  "equivocos": {
+   "A": "F03.6:sem-origem-identificada",
+   "C": "F03.6:sentido-trocado",
+   "D": "F03.6:sentido-trocado",
+   "E": "F03.6:sem-origem-identificada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O pino em A sustenta o peso e pode dar qualquer reação, mas não faz torque em relação a A. Os pesos das barras, aplicados no meio de cada uma, ficam mais à direita do pino e tendem a girar o triângulo no sentido horário. A força horizontal tem de girar no sentido contrário. B e C estão na mesma altura, então a força horizontal em B ou em C tem o mesmo braço: a altura do triângulo.",
+    "formulas": [
+     "massa de cada barra = μ × comprimento",
+     "torque do peso em A = m × g × distância horizontal",
+     "torque da força horizontal em A = F × altura"
+    ],
+    "simbolos": [
+     [
+      "μ",
+      "densidade linear de massa: massa por metro de barra"
+     ],
+     [
+      "altura",
+      "distância vertical de A até a reta BC"
+     ],
+     [
+      "torque",
+      "efeito de giro em relação ao pino A"
+     ]
+    ]
+   },
+   "pista": "Ponha A na origem e ache as posições horizontais de B e C e a altura de BC usando o triângulo 3-4-5.",
+   "passos": [
+    {
+     "faz": "Ache a altura do triângulo",
+     "conta": "h = (AB × AC)/BC = (3 × 4)/5 = 2,4 m",
+     "porque": "Os lados 3, 4 e 5 formam um triângulo com ângulo reto em A. A área é a mesma pelos dois caminhos: (AB × AC)/2 = (BC × h)/2. Daí sai h. Na figura, B e C ficam no alto, os dois à altura h acima do pino A.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache B e C na horizontal",
+     "conta": "B: √(3² − 2,4²) = 1,8 m à esquerda de A | C: √(4² − 2,4²) = 3,2 m à direita de A",
+     "porque": "É Pitágoras: cada barra inclinada é o maior lado de um triângulo com um lado na vertical, a altura 2,4 m.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o meio de cada barra",
+     "conta": "AB: 1,8/2 = 0,9 m à esquerda | AC: 3,2/2 = 1,6 m à direita | BC: (3,2 − 1,8)/2 = 0,7 m à direita",
+     "porque": "O peso de uma barra uniforme age no meio dela. As distâncias são medidas na horizontal, a partir de A.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva o peso de cada barra",
+     "conta": "AB: 3 × µ × g | AC: 4 × µ × g | BC: 5 × µ × g",
+     "porque": "µ é a massa de cada metro de barra. A massa é µ vezes o comprimento, e o peso é a massa vezes g.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Some os torques dos pesos",
+     "conta": "4µg × 1,6 + 5µg × 0,7 − 3µg × 0,9 = 6,4µg + 3,5µg − 2,7µg = 7,2µg",
+     "porque": "Torque é o efeito de giro: força vezes a distância ao pino A. Os pesos à direita giram no sentido horário; o de AB, à esquerda, no contrário, e por isso é subtraído. Sobra giro horário.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale ao torque da força",
+     "conta": "F × h = 7,2µg → F = 7,2µg/2,4 = 3µg",
+     "porque": "B e C estão à mesma altura, então uma força horizontal em qualquer um deles tem distância h = 2,4 m até A.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escolha o sentido",
+     "conta": "força no alto, para a esquerda (←): giro anti-horário",
+     "porque": "Na figura, o pino A está embaixo e B e C, no alto. Os pesos tombam o triângulo para a direita (giro horário). Para impedir, a força leva o alto para a esquerda. Com 3µg e sentido ←, só existe a alternativa B, com a força aplicada em B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — módulo 3μg, aplicada em B, para a esquerda.",
+   "checagem": "Confira pelo centro de massa: a massa total é 12μ, e a posição horizontal do centro de massa é 7,2μ/12μ = 0,6 m à direita de A. Peso total 12μg com braço 0,6 m dá 7,2μg, igual a 3μg × 2,4 m.",
+   "erradas": {
+    "A": "Quem marca A esquece de dividir por 2 para achar o meio de cada barra (usa 1,8, 3,2 e 1,4 m): o torque dobra, 14,4µg, e F = 6µg. E ainda erra o sentido: para a direita, a força gira igual aos pesos.",
+    "C": "Quem marca C acha o módulo certo, 3µg, mas aponta a força para o lado em que há mais peso. Para a direita, no alto, ela gira no sentido horário, igual aos pesos, e o triângulo tomba.",
+    "D": "Quem marca D acha 3µg e percebe que em C a distância até A é a mesma, 2,4 m, mas erra o sentido. Para a direita, a força ajuda os pesos a tombar o triângulo.",
+    "E": "Quem marca E acerta o sentido, mas esquece de dividir por 2 para achar o meio de cada barra (usa 1,8, 3,2 e 1,4 m): o torque dobra, 14,4µg, e F = 14,4µg/2,4 = 6µg."
+   },
+   "armadilha": "Acertar 3µg e apontar a força para a direita leva às letras C ou D. Os pesos já giram no sentido horário; a força tem de puxar para a esquerda.",
+   "alerta": "",
+   "essencial": {
+    "pede": "o módulo, o ponto de aplicação e o sentido da força horizontal que equilibra o triângulo apoiado em A",
+    "chave": "torques em A: pesos dão 7,2μg; F × 2,4 = 7,2μg, F = 3μg para a esquerda",
+    "cuidado": "achar a altura 2,4 m e o lado em que fica o centro de massa"
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "centro de massa",
+    "ideia": "Massa total 12μ com centro de massa 0,6 m à direita de A: 12μg × 0,6 = F × 2,4, F = 3μg."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "h = (AB × AC)/BC = (3 × 4)/5 = 2,4 m",
+    "nota": "altura de B e de C"
+   },
+   {
+    "linha": "B: √(3² − 2,4²) = 1,8 m à esquerda de A | C: √(4² − 2,4²) = 3,2 m à direita de A",
+    "nota": "por Pitágoras"
+   },
+   {
+    "linha": "AB: 1,8/2 = 0,9 m à esquerda | AC: 3,2/2 = 1,6 m à direita | BC: (3,2 − 1,8)/2 = 0,7 m à direita",
+    "nota": "onde age cada peso"
+   },
+   {
+    "linha": "AB: 3 × µ × g | AC: 4 × µ × g | BC: 5 × µ × g",
+    "nota": "µ × comprimento × g"
+   },
+   {
+    "linha": "4µg × 1,6 + 5µg × 0,7 − 3µg × 0,9 = 6,4µg + 3,5µg − 2,7µg = 7,2µg",
+    "nota": "giro horário"
+   },
+   {
+    "linha": "F × h = 7,2µg → F = 7,2µg/2,4 = 3µg",
+    "nota": "módulo da força"
+   },
+   {
+    "linha": "força no alto, para a esquerda (←): giro anti-horário",
+    "nota": "contra os pesos"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0050"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "Paf65533f": {
+  "n": "29",
+  "conceito": "Velocidade de escape v = √(2GM/R): com massa 4 vezes e velocidade de escape 2 vezes, o raio fica igual, e a densidade fica 4 vezes maior.",
+  "equivocos": {
+   "A": "F06.2:razao-invertida",
+   "B": "F06.2:raio-calculado-errado",
+   "C": "F06.2:esqueceu-a-massa-na-densidade",
+   "D": "F06.2:razao-de-velocidades-como-densidade"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A velocidade de escape depende da massa e do raio do planeta. Com a massa e a velocidade de escape de X dadas em relação à Terra, a fórmula entrega o raio de X. A densidade é massa sobre volume, e o volume da esfera vai com o cubo do raio.",
+    "formulas": [
+     "v_esc = √(2GM/R), logo v_esc² ∝ M/R",
+     "densidade = M/V, com V = 4πR³/3, logo densidade ∝ M/R³"
+    ],
+    "simbolos": [
+     [
+      "v_esc",
+      "velocidade de escape: a menor velocidade para sair da superfície e não voltar"
+     ],
+     [
+      "M_T",
+      "massa da Terra"
+     ],
+     [
+      "R",
+      "raio do planeta"
+     ],
+     [
+      "G",
+      "constante da gravitação universal"
+     ],
+     [
+      "d_X, d_T",
+      "densidades do planeta X e da Terra"
+     ]
+    ]
+   },
+   "pista": "Compare primeiro os raios dos dois planetas usando a velocidade de escape; só depois pense na densidade.",
+   "passos": [
+    {
+     "faz": "Parta da velocidade de escape",
+     "conta": "m × v²/2 = G × M × m/R → v² = 2 × G × M/R",
+     "porque": "É a menor velocidade para sair do planeta e não voltar: a energia do movimento paga a que prende o corpo. M e R são a massa e o raio do planeta; G, uma constante. O m do corpo cancela, e o 2 passa multiplicando.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Divida a de X pela da Terra",
+     "conta": "(vX/vT)² = (MX/MT) × (RT/RX)",
+     "porque": "O 2 e o G são iguais nos dois planetas e cancelam. O raio está embaixo na fórmula, por isso a razão dos raios fica invertida.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Substitua os dados",
+     "conta": "2² = 4 × (RT/RX) → 4 = 4 × (RT/RX) → RT/RX = 1",
+     "porque": "Do enunciado: a velocidade de X é o dobro e a massa é 4 vezes a da Terra. Dividindo os dois lados por 4, sobra 1: os raios são iguais.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare as densidades",
+     "conta": "dX/dT = (MX/MT) × (RT/RX)³ → dX/dT = 4 × 1³ → dX/dT = 4,00",
+     "porque": "Densidade é massa/volume. O volume da esfera, (4/3) × π × R³, cresce com o cubo do raio. Raios iguais dão volumes iguais: com 4 vezes a massa, X é 4 vezes mais denso. Alternativa E.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — a densidade de X é 4,00 vezes a da Terra.",
+   "checagem": "Pense no caso: mesmo raio e massa 4 vezes maior dá GM/R 4 vezes maior, e a velocidade de escape, que é a raiz disso, dobra. Bate com o enunciado.",
+   "erradas": {
+    "A": "Quem marca A faz a razão ao contrário, Terra dividida por X: 1/4 = 0,25. O enunciado pede a densidade de X dividida pela da Terra, que é 4.",
+    "B": "Não confere: a razão é 4 × (RT/RX)³, e RT/RX = 1. Quem supõe densidades iguais acha RT/RX = 1/∛4 ≈ 0,63, perto de 0,64, mas isso é razão de raios e contraria a velocidade de escape dada.",
+    "C": "Quem marca C acha RT/RX = 1 e para aí. Esse 1 é a razão dos raios. A densidade ainda leva a massa, que é 4 vezes maior no mesmo volume.",
+    "D": "Quem marca D passa a razão das velocidades, 2, direto para as densidades. A velocidade só serve para achar o raio; com raios iguais, a densidade segue a massa: 4."
+   },
+   "armadilha": "Achar RT/RX = 1 e parar leva a 1,00, a alternativa C. Esse 1 é a razão dos raios; a densidade ainda leva a massa.",
+   "alerta": "",
+   "essencial": {
+    "pede": "a razão entre a densidade de X e a da Terra",
+    "chave": "v_esc² ∝ M/R dá R_X = R_T; densidade ∝ M/R³ dá 4",
+    "cuidado": "a velocidade de escape entra ao quadrado, e o raio vai ao cubo no volume"
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "densidade direto",
+    "ideia": "Com M = d × 4πR³/3, v_esc² = 2GM/R ∝ d × R²; como R_X = R_T, d_X/d_T = M_X/M_T = 4."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "v² = 2 × G × M/R",
+    "nota": "velocidade de escape"
+   },
+   {
+    "linha": "(vX/vT)² = (MX/MT) × (RT/RX)",
+    "nota": "divide X pela Terra"
+   },
+   {
+    "linha": "4 = 4 × (RT/RX)",
+    "nota": "substitui"
+   },
+   {
+    "linha": "RT/RX = 1",
+    "nota": "raios iguais"
+   },
+   {
+    "linha": "dX/dT = (MX/MT) × (RT/RX)³",
+    "nota": "massa/volume"
+   },
+   {
+    "linha": "dX/dT = 4,00",
+    "nota": "4 vezes mais denso"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0054"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P33b96efc": {
+  "n": "28",
+  "conceito": "Mostrar que o nível não muda quando o gelo flutuante derrete nem quando o copo acelera para cima.",
+  "equivocos": {
+   "A": "F07.4:achou-que-o-gelo-derretido-sobe-o-nivel",
+   "B": "F07.4:achou-que-a-aceleracao-muda-a-flutuacao",
+   "C": "F07.4:achou-que-o-gelo-derretido-desce-o-nivel",
+   "D": "F07.4:achou-que-o-gelo-derretido-sobe-o-nivel"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O gelo flutuante desloca uma massa de água igual à sua própria massa. Ao derreter, ele vira exatamente essa massa de água, que ocupa o mesmo volume do buraco que ele fazia: o nível fica igual. No elevador acelerando para cima, tudo se passa como se a gravidade aumentasse, mas ela aparece tanto no peso do gelo quanto no empuxo, e cancela: a fração submersa não muda. A resolução trata a água como incompressível, a hipótese usual nesse tipo de questão.",
+    "formulas": [
+     "flutuação: d(água) × V(submerso) × g = m(gelo) × g → V(submerso) = m(gelo)/d(água)",
+     "elevador: g(ef) = g + a, que cancela dos dois lados"
+    ],
+    "simbolos": [
+     [
+      "d(água)",
+      "densidade da água líquida a 0 °C"
+     ],
+     [
+      "V(submerso)",
+      "volume do gelo abaixo da superfície da água"
+     ],
+     [
+      "m(gelo)",
+      "massa do gelo"
+     ],
+     [
+      "g",
+      "aceleração da gravidade"
+     ],
+     [
+      "a",
+      "aceleração do elevador, para cima"
+     ],
+     [
+      "g(ef)",
+      "gravidade efetiva dentro do elevador acelerado"
+     ]
+    ]
+   },
+   "pista": "Compare o volume que o gelo ocupa abaixo da água com o volume da água em que ele se transforma.",
+   "passos": [
+    {
+     "faz": "Escreva o empuxo sobre o gelo",
+     "conta": "E = d(água) × V(sub) × g",
+     "porque": "Empuxo (E) é a força da água para cima. Vale o peso da água deslocada: densidade vezes volume dá a massa dessa água, e vezes g dá o peso. V(sub) é o volume do gelo dentro da água.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale o empuxo ao peso",
+     "conta": "E = P | d(água) × V(sub) × g = m × g → V(sub) = m/d(água)",
+     "porque": "O gelo flutua parado: o empuxo é igual ao peso P, que é a massa m do gelo vezes g. O g cancela, e a densidade passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Derreta o gelo",
+     "conta": "V(derretida) = m/d(água) = V(sub)",
+     "porque": "Volume é massa dividida pela densidade. A massa m não muda ao derreter e passa a ter a densidade da água: a água nova ocupa exatamente o lugar da parte submersa. O nível fica constante, sentença II.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Acelere o elevador para cima",
+     "conta": "d(água) × V(sub) × (g + a) = m × (g + a) → V(sub) = m/d(água)",
+     "porque": "Quando o elevador acelera para cima, tudo dentro dele pesa mais, como você sente nos pés: é como se a gravidade fosse g + a. Isso vale para o gelo e para a água deslocada, então (g + a) cancela.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Compare com o elevador parado",
+     "conta": "V(sub) não muda",
+     "porque": "O gelo desloca o mesmo volume de água: o nível fica constante, sentença V. Juntando II e V, é a alternativa E.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — II e V: o nível permanece constante nos dois casos.",
+   "checagem": "Teste um caso extremo no elevador: se a aceleração fosse enorme, o gelo ficaria \"mais pesado\", mas a água também, e o empuxo cresceria na mesma proporção. Como a razão entre peso e empuxo por volume não depende de g, a fração submersa só depende de d(gelo)/d(água).",
+   "erradas": {
+    "A": "Quem marca A soma a parte de fora do gelo ao nível e acha que o elevador empurra a água para cima. Mas a água do gelo ocupa só o volume submerso, e g + a cancela no peso e no empuxo.",
+    "B": "Quem marca B acerta o derretimento, mas pensa que o gelo \"mais pesado\" no elevador afunda mais. A água também fica mais pesada, o empuxo cresce igual e o volume submerso não muda.",
+    "C": "Quem marca C acerta o elevador, mas lembra que o gelo encolhe ao derreter e conclui que o nível desce. O que encolhe é a parte que estava fora da água: o volume final é igual ao submerso.",
+    "D": "Quem marca D acerta o elevador, mas soma a parte de fora do gelo ao nível. A água que se forma ocupa exatamente o volume que o gelo já deslocava: o nível não sobe."
+   },
+   "armadilha": "Achar que o gelo que está fora da água fará o nível subir ao derreter (sentença I, alternativas A e D). A água formada só preenche o volume que já estava submerso.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O que acontece com o nível da água quando o gelo flutuante derrete e quando o copo sobe acelerado.",
+    "chave": "V(submerso) = m(gelo)/d(água), que não depende de g nem muda com o derretimento.",
+    "cuidado": "No elevador acelerado, a gravidade efetiva aparece no peso e no empuxo e cancela."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "princípio de Arquimedes",
+    "ideia": "O gelo e a água que ele vira têm a mesma massa; como a água deslocada já tinha essa massa, os volumes coincidem."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "E = d(água) × V(sub) × g",
+    "nota": "peso da água deslocada"
+   },
+   {
+    "linha": "E = P",
+    "nota": "o gelo flutua"
+   },
+   {
+    "linha": "V(sub) = m/d(água)",
+    "nota": "volume dentro da água"
+   },
+   {
+    "linha": "V(derretida) = m/d(água) = V(sub)",
+    "nota": "nível constante: II"
+   },
+   {
+    "linha": "V(sub) não muda",
+    "nota": "nível constante: V"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0056"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P692aff0b": {
+  "n": "27",
+  "conceito": "Calorimetria a partir de dados experimentais: obter calor específico, temperatura de fusão e calor latente, e somar calor sensível e latente.",
+  "equivocos": {
+   "A": "F08.3:escalou-uma-etapa",
+   "B": "F08.3:esqueceu-o-calor-latente",
+   "C": "F08.3:escalou-a-amostra",
+   "D": "F08.3:esqueceu-o-calor-sensivel"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A amostra de 1 kg dá tudo o que falta. Na 1ª etapa, nada funde: só aquecimento, e daí sai o calor específico. Na 2ª etapa, sobra sólido (0,92 kg) junto com material fundido em equilíbrio: isso só acontece na temperatura de fusão, então ela é 90 °C. O que sobra das 16 kcal depois de aquecer até 90 °C funde 0,08 kg e dá o calor latente.",
+    "formulas": [
+     "Q = m × c × Δθ",
+     "Q = m × L"
+    ],
+    "simbolos": [
+     [
+      "c",
+      "calor específico do material sólido"
+     ],
+     [
+      "L",
+      "calor latente de fusão do material"
+     ],
+     [
+      "kcal",
+      "quilocaloria: 1 000 cal"
+     ]
+    ]
+   },
+   "pista": "Sólido e líquido juntos em equilíbrio: o que isso diz sobre a temperatura de 90 °C?",
+   "passos": [
+    {
+     "faz": "Use a 1ª etapa para achar c",
+     "conta": "Q = m × c × ΔT → 16 = 1 × c × (60 − 20) → c = 16/40 = 0,4 kcal/(kg·°C)",
+     "porque": "O bloco continuou com 1 kg: nada derreteu, só esquentou (calor sensível). Q é o calor da etapa, 16 kcal; m, a massa; c, o calor para 1 kg subir 1 °C; ΔT, a variação de temperatura. Os valores estão na tabela.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a temperatura de fusão",
+     "conta": "fusão: 90 °C",
+     "porque": "No fim da 2ª etapa havia 0,92 kg de sólido junto com a parte derretida, em equilíbrio. Sólido e líquido só ficam juntos na temperatura de fusão.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Separe o calor da 2ª etapa",
+     "conta": "para esquentar: 1 × 0,4 × (90 − 60) = 12 kcal | para derreter: 16 − 12 = 4 kcal",
+     "porque": "Dos 16 kcal, uma parte levou o bloco de 60 °C a 90 °C. O resto derreteu material.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o calor latente L",
+     "conta": "massa derretida: 1 − 0,92 = 0,08 kg | Q = m × L → L = Q/m = 4/0,08 = 50 kcal/kg",
+     "porque": "Derreter é mudar de estado (calor latente): Q são as 4 kcal que derreteram, m é a massa derretida, a que falta no bloco, e L é o calor para derreter cada kg.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule para os 50 kg",
+     "conta": "esquentar: 50 × 0,4 × (90 − 20) = 1400 kcal | derreter: 50 × 50 = 2500 kcal | total: 1400 + 2500 = 3900 kcal",
+     "porque": "O material sai de 20 °C, precisa chegar a 90 °C e depois derreter todo. É a alternativa E.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — 3900 kcal.",
+   "checagem": "Confira por quilograma: aquecer 1 kg de 20 °C a 90 °C custa 0,4 × 70 = 28 kcal e fundir custa 50 kcal; 78 kcal/kg × 50 kg = 3 900 kcal.",
+   "erradas": {
+    "A": "Sai de multiplicar só uma etapa da amostra por 50: 16 × 50 = 800 kcal.",
+    "B": "Sai de parar no aquecimento: 50 × 0,4 × 70 = 1400 kcal, sem o calor de fusão.",
+    "C": "Sai de multiplicar as duas etapas da amostra por 50: 32 × 50 = 1600 kcal, mas a amostra não fundiu toda.",
+    "D": "Sai de contar só a fusão: 50 × 50 = 2500 kcal, sem aquecer de 20 °C a 90 °C."
+   },
+   "armadilha": "Calcular só o calor para derreter, 50 × 50 = 2500 kcal, e marcar a D. O material está a 20 °C e antes precisa chegar a 90 °C.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A energia mínima para fundir 50 kg a partir de 20 °C.",
+    "chave": "c = 0,4 kcal/kg °C, fusão a 90 °C, L = 50 kcal/kg; 50 × (28 + 50) = 3 900 kcal.",
+    "cuidado": "Somar o aquecimento até a fusão e o calor latente."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "por quilograma",
+    "ideia": "Cada kg custa 0,4 × 70 = 28 kcal para aquecer e 50 kcal para fundir: 78 kcal/kg × 50 kg = 3 900 kcal."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "Q = m × c × ΔT",
+    "nota": "calor que muda a temperatura"
+   },
+   {
+    "linha": "16 = 1 × c × (60 − 20)",
+    "nota": "dados da 1ª etapa"
+   },
+   {
+    "linha": "c = 16/40 = 0,4 kcal/(kg·°C)",
+    "nota": "calor específico"
+   },
+   {
+    "linha": "fusão: 90 °C",
+    "nota": "dado da 2ª etapa"
+   },
+   {
+    "linha": "para esquentar: 1 × 0,4 × (90 − 60) = 12 kcal",
+    "nota": "de 60 °C a 90 °C"
+   },
+   {
+    "linha": "para derreter: 16 − 12 = 4 kcal",
+    "nota": "o que sobrou"
+   },
+   {
+    "linha": "massa derretida: 1 − 0,92 = 0,08 kg",
+    "nota": "o que saiu do bloco"
+   },
+   {
+    "linha": "Q = m × L",
+    "nota": "calor da mudança de estado"
+   },
+   {
+    "linha": "L = Q/m = 4/0,08 = 50 kcal/kg",
+    "nota": "calor por kg"
+   },
+   {
+    "linha": "esquentar: 50 × 0,4 × (90 − 20) = 1400 kcal",
+    "nota": "de 20 °C a 90 °C"
+   },
+   {
+    "linha": "derreter: 50 × 50 = 2500 kcal",
+    "nota": "fusão completa"
+   },
+   {
+    "linha": "total: 1400 + 2500 = 3900 kcal",
+    "nota": "energia mínima"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0057"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pabef4082": {
+  "n": "24",
+  "conceito": "Difração em fenda simples (primeiro mínimo a · sen θ = λ) combinada com a capacitância do capacitor plano C = ε0 · A / d.",
+  "equivocos": {
+   "A": "F10.3:usou-condicao-do-segundo-minimo",
+   "C": "F10.3:trocou-seno-por-cosseno",
+   "D": "F10.3:trocou-seno-por-cosseno",
+   "E": "F10.3:usou-angulo-dobrado"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O vão entre as placas do capacitor é uma fenda simples: a luz do laser passa por ele e se difrata. A largura dessa fenda é a distância d entre as placas, justamente o dado que falta para a capacitância. O primeiro mínimo da difração em fenda simples dá d a partir do ângulo θ, e basta pôr esse d na fórmula do capacitor.",
+    "formulas": [
+     "fenda simples, primeiro mínimo: d · sen θ = λ",
+     "capacitor plano: C = ε0 · A/d"
+    ],
+    "simbolos": [
+     [
+      "ε0",
+      "permissividade elétrica do ar (praticamente a do vácuo)"
+     ],
+     [
+      "A",
+      "área de cada placa"
+     ],
+     [
+      "d",
+      "distância entre as placas, que é a largura da fenda"
+     ],
+     [
+      "θ",
+      "ângulo do primeiro mínimo medido a partir do centro da figura"
+     ],
+     [
+      "λ",
+      "comprimento de onda do laser"
+     ],
+     [
+      "C",
+      "capacitância"
+     ]
+    ]
+   },
+   "pista": "Pergunte qual medida do capacitor faz o papel da largura da fenda na difração.",
+   "passos": [
+    {
+     "faz": "Identifique a fenda",
+     "conta": "largura da fenda = distância entre as placas = d",
+     "porque": "A luz passa paralela às placas, pelo vão entre elas; esse vão é a abertura que difrata a luz.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Use o primeiro mínimo da fenda simples",
+     "conta": "d · sen θ = λ → d = λ/(sen θ)",
+     "porque": "No primeiro mínimo, a diferença de caminho entre as bordas da fenda é um comprimento de onda; o sen θ que multiplica d passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Substitua d na capacitância",
+     "conta": "C = ε0 · A/d = ε0 · A/(λ/sen θ) → C = ε0 · A · sen θ/λ",
+     "porque": "Dividir por uma fração é multiplicar pelo inverso: o sen θ sobe para o numerador.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ligue a expressão à alternativa",
+     "conta": "C = (ε0 · A · sen θ)/λ",
+     "porque": "É exatamente a expressão da alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — C = (ε0 · A · sen θ)/λ",
+   "checagem": "Unidades: λ/sen θ tem dimensão de comprimento, então ε0 · A · sen θ/λ tem a forma ε0 · A/distância, que é capacitância (farad). Caso extremo: placas mais afastadas (d maior) dão θ menor, sen θ menor e C menor, como deve ser.",
+   "erradas": {
+    "A": "Sai de usar a condição do segundo mínimo, d · sen θ = 2λ: d = 2λ/sen θ e C = ε0 · A · sen θ/(2λ). O enunciado fala do primeiro mínimo.",
+    "C": "Sai de trocar sen θ por cos θ e ainda usar 2λ. A condição de mínimo da fenda simples usa sen θ.",
+    "D": "Sai de trocar sen θ por cos θ na condição de mínimo. O mínimo vem de d · sen θ = λ; cos θ cresceria quando θ diminui, o que inverte a dependência.",
+    "E": "Não confere: a condição de mínimo envolve sen θ, não sen 2θ. Para θ = 30°, E daria 0,433 · ε0A/λ, e o certo é 0,5 · ε0A/λ."
+   },
+   "armadilha": "Achar que falta dado: a distância entre as placas não é dada porque vem da difração, já que o vão do capacitor é a própria fenda.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A capacitância de um capacitor plano cujo vão difrata a luz, com o primeiro mínimo no ângulo θ.",
+    "chave": "O vão é a fenda: d · sen θ = λ dá d = λ/sen θ, e C = ε0A/d = ε0A sen θ/λ.",
+    "cuidado": "Usar a condição do primeiro mínimo (λ, não 2λ) e sen θ, não cos θ."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "análise dimensional",
+    "ideia": "Só B e A têm sen θ com λ no denominador e a forma de ε0A/distância; o fator 2 de A corresponde ao segundo mínimo, não ao primeiro."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "fenda = vão entre as placas = d",
+    "nota": "a luz passa pelo vão"
+   },
+   {
+    "linha": "d · sen θ = λ",
+    "nota": "primeiro mínimo, fenda simples"
+   },
+   {
+    "linha": "d = λ/(sen θ)",
+    "nota": "o sen θ passa dividindo"
+   },
+   {
+    "linha": "C = ε0 · A/d",
+    "nota": "capacitor plano"
+   },
+   {
+    "linha": "C = (ε0 · A · sen θ)/λ",
+    "nota": "substitui d: alternativa B"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0062"
+  }
+ },
+ "P81a4824e": {
+  "n": "19",
+  "conceito": "Circuito com resistência dos fios: calcular a resistência de cada trecho de fio por R = ρL/A, resolver o circuito e achar a queda de tensão no fio entre A e B.",
+  "equivocos": {
+   "A": "F11.7:deu-a-resistencia-no-lugar-da-ddp",
+   "C": "F11.7:corrente-do-ramo-errada",
+   "D": "F11.7:corrente-do-ramo-errada",
+   "E": "F11.7:corrente-do-ramo-errada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Aqui os fios não são ideais: cada metro de fio tem resistência, e é isso que cria uma ddp entre A e B, que estão ligados só por fio. Transforme cada trecho de fio num resistor, resolva o circuito como série e paralelo e, no fim, a ddp entre A e B é a queda de tensão no fio de 10 m de cima.",
+    "formulas": [
+     "R = ρ · L/A (resistência de um fio)",
+     "U = R · i (lei de Ohm)",
+     "Paralelo de dois: R_eq = (R1 · R2)/(R1 + R2)"
+    ],
+    "simbolos": [
+     [
+      "ρ",
+      "resistividade do material do fio, aqui em Ω·mm²/m"
+     ],
+     [
+      "L",
+      "comprimento do fio, em metro"
+     ],
+     [
+      "A",
+      "área da seção transversal do fio, em mm²"
+     ],
+     [
+      "ddp",
+      "diferença de potencial (tensão) entre dois pontos, em volt"
+     ],
+     [
+      "R_eq",
+      "resistência equivalente de um conjunto de resistores"
+     ]
+    ]
+   },
+   "pista": "Antes de qualquer coisa, descubra quantos ohms tem cada metro de fio: com a unidade de ρ em Ω·mm²/m, a área em mm² cancela direto.",
+   "passos": [
+    {
+     "faz": "Ache a resistência de cada trecho de fio",
+     "conta": "R = ρ · L/A = 0,4 · L/2 → R = 0,2 · L | 25 m: 0,2 · 25 = 5 Ω | 10 m: 0,2 · 10 = 2 Ω",
+     "porque": "A unidade Ω·mm²/m dividida por mm² dá Ω/m: o fio tem 0,2 Ω por metro. Há dois trechos de 25 m (ida e volta) e dois de 10 m.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Monte o ramo da direita e o paralelo",
+     "conta": "ramo de B: 2 + 116 + 2 = 120 Ω | paralelo com 40 Ω: (40 · 120)/(40 + 120) = 4800/160 = 30 Ω",
+     "porque": "Os dois fios de 10 m estão em série com o resistor de 116 Ω, e esse ramo inteiro fica em paralelo com o de 40 Ω, entre os pontos A e o de baixo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some os fios de 25 m e ache a corrente total",
+     "conta": "R_total = 5 + 30 + 5 = 40 Ω → i = 200/40 = 5 A",
+     "porque": "Os dois fios de 25 m estão em série com o paralelo; a bateria de 200 V empurra a corrente por esse conjunto.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a corrente no ramo de 116 Ω",
+     "conta": "U_paralelo = 30 · 5 = 150 V → i_ramo = 150/120 = 1,25 A",
+     "porque": "O paralelo recebe 150 V; o ramo da direita, com 120 Ω, leva só uma parte da corrente total.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a queda no fio de A até B",
+     "conta": "U_AB = 2 Ω · 1,25 A = 2,5 V",
+     "porque": "Entre A e B há só o fio de 10 m de cima, com 2 Ω, percorrido pela corrente do ramo de 116 Ω. Essa queda é a ddp pedida: alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — a ddp entre A e B é 2,5 V.",
+   "checagem": "Some as quedas na malha da direita: 2,5 V no fio de 10 m de cima + 116 · 1,25 = 145 V no resistor + 2,5 V no fio de baixo = 150 V, exatamente a tensão do resistor de 40 Ω (40 · 3,75 A = 150 V). E 3,75 A + 1,25 A = 5 A, a corrente total.",
+   "erradas": {
+    "A": "Sai de parar na resistência do fio: 0,4 · 10/2 = 2,0 Ω é a resistência do trecho de A até B, não a ddp; falta multiplicar pela corrente do ramo: 2 Ω × 1,25 A = 2,5 V.",
+    "C": "3,0 V não confere: exigiria 1,5 A no ramo, 180 V no paralelo e 6 A no total; com 6 A nos 10 Ω dos fios de 25 m sobrariam só 140 V para o paralelo.",
+    "D": "3,5 V não confere: exigiria 1,75 A no ramo, 210 V no paralelo (mais que os 200 V da bateria), o que é impossível.",
+    "E": "4,5 V não confere: exigiria 2,25 A no ramo e 270 V no paralelo, mais que os 200 V da bateria."
+   },
+   "armadilha": "A e B estão ligados só por fio, e quem trata o fio como ideal acha ddp zero e não sabe por onde começar; o fio de 10 m tem 2 Ω.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A ddp entre A e B, ligados por 10 m de fio com resistência.",
+    "chave": "Fio de 0,2 Ω/m: o circuito vira 5 + (40 ∥ 120) + 5 = 40 Ω, i = 5 A, ramo de B com 1,25 A, e U_AB = 2 · 1,25 = 2,5 V.",
+    "cuidado": "Contar os dois fios de cada trecho (ida e volta) e usar no fio AB só a corrente do ramo de 116 Ω, não a total."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "equação da malha",
+    "ideia": "Chame de i a corrente do ramo de B: U_A = 120i, corrente total 120i/40 + i = 4i, e 200 − 10 · 4i = 120i dá i = 1,25 A; U_AB = 2i = 2,5 V."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "R = 0,4 · L/2 = 0,2 · L",
+    "nota": "ohms por metro de fio"
+   },
+   {
+    "linha": "2 + 116 + 2 = 120 Ω",
+    "nota": "ramo de B com os fios de 10 m"
+   },
+   {
+    "linha": "(40 · 120)/(40 + 120) = 30 Ω",
+    "nota": "paralelo"
+   },
+   {
+    "linha": "5 + 30 + 5 = 40 Ω → i = 200/40 = 5 A",
+    "nota": "corrente total"
+   },
+   {
+    "linha": "150/120 = 1,25 A",
+    "nota": "corrente no ramo de B"
+   },
+   {
+    "linha": "U_AB = 2 · 1,25 = 2,5 V",
+    "nota": "queda no fio de A até B"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0066"
+  }
+ },
+ "P3793c002": {
+  "n": "18",
+  "conceito": "Usar a simetria de rotação do problema das quatro perseguidoras para escrever a posição de B a partir da de A e calcular a inclinação do vetor AB.",
+  "equivocos": {
+   "A": "F02.7:tangente-com-sinal-errado-para-135-graus",
+   "B": "F02.7:inclinacao-de-ab-mais-ingreme-que-45-graus",
+   "D": "F02.7:dividiu-coordenadas-em-vez-de-componentes",
+   "E": "F02.7:tangente-positiva-para-reta-descendente"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "As quatro partículas começam nos vértices, têm a mesma velocidade escalar e cada uma persegue a seguinte: a figura continua sendo um quadrado centrado na origem, só que girando e encolhendo. Então B está sempre na posição de A girada de 90° em torno do centro. Essa simetria dá B em função de (x, y) sem resolver a trajetória.",
+    "formulas": [
+     "girar (x, y) de 90° no sentido anti-horário: (x, y) → (−y, x)",
+     "inclinação de AB: tg = (yB − yA)/(xB − xA)"
+    ],
+    "simbolos": [
+     [
+      "(x, y)",
+      "posição de A num instante qualquer"
+     ],
+     [
+      "(xB, yB)",
+      "posição de B no mesmo instante"
+     ],
+     [
+      "tg",
+      "tangente do ângulo do vetor AB com o eixo x positivo"
+     ]
+    ]
+   },
+   "pista": "Não tente achar a trajetória: compare onde A e B começam e veja que giro em torno do centro leva um no outro.",
+   "passos": [
+    {
+     "faz": "Ache o giro que leva A em B",
+     "conta": "início: A = (−1/2, −1/2) | início: B = (1/2, −1/2) | depois: A = (x, y) | depois: B = (−y, x)",
+     "porque": "O lado mede 1 e o centro é a origem: cada vértice fica a 1/2 dos eixos. Como as quatro fazem o mesmo, formam sempre um quadrado, que gira e encolhe: B é A girado de 90° no sentido anti-horário, e esse giro leva (x, y) a (−y, x).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva o vetor de A para B",
+     "conta": "AB = B − A = (−y − x, x − y)",
+     "porque": "O vetor que vai de A a B é a posição de B menos a de A, coordenada por coordenada.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a tangente",
+     "conta": "tg = (x − y)/(−y − x) → tg = −(x − y)/(x + y)",
+     "porque": "A tangente do ângulo com o eixo x é a parte vertical do vetor dividida pela horizontal. O sinal menos do denominador, −(x + y), vai para a frente da fração.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "tangente pedida: −(x − y)/(x + y)",
+     "porque": "É a alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — tg = −(x − y)/(x + y).",
+   "checagem": "Teste com A sobre o eixo x positivo, em (x, 0): B está em (0, x), e AB aponta para cima e para a esquerda a 45°, com tg = −1; a fórmula dá −x/x = −1.",
+   "erradas": {
+    "A": "Testa só o início, (−1/2, −1/2), em que esta também dá 0, como o lado AB. Num ponto (x, 0) com x > 0, B está em (0, x) e a tangente é −1; esta daria x/(2x + 1), positivo.",
+    "B": "Testa só o início, (−1/2, −1/2), em que esta também dá 0, como o lado AB. Num ponto (x, 0) com x > 0, B está em (0, x) e a tangente é −1; esta daria −(1 + x)/x, menor que −1.",
+    "D": "Testa só o início, (−1/2, −1/2), em que esta também dá 0, como o lado AB. Num ponto (x, 0) com x > 0, B está em (0, x) e a tangente é −1; nesta, x/y dividiria por zero.",
+    "E": "Testa só o início, (−1/2, −1/2), em que esta também dá 0, como o lado AB. Num ponto (x, 0) com x > 0, B está em (0, x) e a tangente é −1; esta daria (1 + x)/(1 − x), que é positivo, pois x é menor que 1/2."
+   },
+   "armadilha": "Testar só a posição inicial e marcar A: ali todas as alternativas dão 0. Use a posição geral, (x, y).",
+   "alerta": "",
+   "essencial": {
+    "pede": "A tangente do ângulo de AB com o eixo x quando A está em (x, y).",
+    "chave": "Por simetria, B = (−y, x); AB = (−x − y, x − y) e tg = −(x − y)/(x + y).",
+    "cuidado": "Confira o sentido do giro pelos vértices iniciais: de A para B é anti-horário."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "teste de ponto",
+    "ideia": "Com A no eixo x positivo, B fica no eixo y positivo e tg = −1; só a alternativa C dá −1 nesse ponto."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "início: A = (−1/2, −1/2)",
+    "nota": "vértice na figura"
+   },
+   {
+    "linha": "início: B = (1/2, −1/2)",
+    "nota": "A girado de 90°"
+   },
+   {
+    "linha": "depois: A = (x, y)",
+    "nota": "ponto qualquer"
+   },
+   {
+    "linha": "depois: B = (−y, x)",
+    "nota": "o mesmo giro de 90°"
+   },
+   {
+    "linha": "AB = B − A = (−y − x, x − y)",
+    "nota": "posição de B menos a de A"
+   },
+   {
+    "linha": "tg = (x − y)/(−y − x)",
+    "nota": "vertical sobre horizontal"
+   },
+   {
+    "linha": "tg = −(x − y)/(x + y)",
+    "nota": "sinal para a frente"
+   },
+   {
+    "linha": "tangente pedida: −(x − y)/(x + y)",
+    "nota": "resposta"
+   }
+  ],
+  "visual": null,
+  "fontes": [
+   {
+    "nome": "IME, Concurso de Admissão 2020/2021, 1ª fase, questão 18",
+    "url": "https://www.ime.eb.mil.br/"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0072"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "Pe70050bf": {
+  "n": "21",
+  "conceito": "Equilíbrio de momentos na gangorra combinado com calor latente: o gelo derrete até o momento dele igualar o da barra.",
+  "equivocos": {
+   "A": "F03.6:instante-do-giro-errado",
+   "B": "F03.6:instante-do-giro-errado",
+   "D": "F03.6:derreteu-mais-que-a-massa-inicial",
+   "E": "F03.6:instante-do-giro-errado"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A barra só começa a girar quando o momento do gelo em relação ao apoio fica igual ao momento do peso da barra. O peso da barra age no meio dela. Achando a massa de gelo que sobra nesse instante, sabe-se quanto derreteu; a energia para derreter vem do resistor, P = R·i². A inclinação da barra não atrapalha: o cosseno do ângulo aparece nos dois braços e cancela.",
+    "formulas": [
+     "momento = peso × braço",
+     "Q = m·Lf (fusão)",
+     "energia do resistor = R·i²·t"
+    ],
+    "simbolos": [
+     [
+      "C",
+      "comprimento da barra"
+     ],
+     [
+      "Lf",
+      "calor latente de fusão do gelo"
+     ],
+     [
+      "R",
+      "resistência do resistor"
+     ],
+     [
+      "i",
+      "corrente no resistor"
+     ],
+     [
+      "t",
+      "tempo de aquecimento"
+     ]
+    ]
+   },
+   "pista": "Marque onde age o peso da barra e meça os dois braços a partir do apoio.",
+   "passos": [
+    {
+     "faz": "Meça as distâncias até o apoio",
+     "conta": "gelo: 0,2C | meio da barra: 0,5C − 0,2C = 0,3C",
+     "porque": "Da figura: o apoio está a 0,2C da ponta do gelo. O peso de uma barra uniforme age no meio dela, a 0,5C da ponta.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale os momentos no início do giro",
+     "conta": "M × g × 0,2C = m × g × 0,3C → M × 0,2 = m × 0,3",
+     "porque": "Momento é o efeito de giro: força vezes distância ao apoio. A força é o peso, massa × g. M é o gelo que resta. A barra começa a girar quando o gelo deixa de vencê-la: aí os momentos são iguais. g e C cancelam.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o gelo que resta",
+     "conta": "M = 0,3m/0,2 → M = 1,5m",
+     "porque": "O 0,2 que multiplica M passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o gelo derretido",
+     "conta": "4m − 1,5m = 2,5m",
+     "porque": "O enunciado diz que o gelo começa com 4m.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale as energias",
+     "conta": "R × i² × t = 2,5m × Lf",
+     "porque": "Resistor de resistência R com corrente i solta energia R × i² por segundo; em t segundos, R × i² × t. Fundir gelo gasta massa × Lf (calor latente: energia por quilo derretido). Todo o calor vai para o gelo (enunciado).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole t",
+     "conta": "t = (2,5m × Lf)/(R × i²) → t = (5m × Lf)/(2R × i²)",
+     "porque": "R × i² passa dividindo. Multiplicando em cima e embaixo por 2, o 2,5 vira 5 e aparece o 2 embaixo. Alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — t = 5mLf/(2Ri²)",
+   "checagem": "Substitua: com M = 1,5m o gelo dá 1,5m × 0,2C = 0,3mC, igual ao da barra, m × 0,3C. Pela unidade: m·Lf é energia (J) e R·i² é potência (W); J ÷ W = s.",
+   "erradas": {
+    "A": "Sai de somar em vez de subtrair a distância da barra: 0,5C + 0,2C = 0,7C. Aí M = 3,5m e derreteria só 0,5m. Do apoio ao meio da barra são 0,5C − 0,2C = 0,3C.",
+    "B": "Sai de achar que a gangorra vira quando o gelo tem a mesma massa da barra: 4m − m = 3m. As distâncias são diferentes (0,2C e 0,3C); o que se iguala é massa vezes distância.",
+    "D": "Sai de somar as massas em vez de subtrair: 4m + 1,5m = 5,5m. Não pode derreter mais gelo do que os 4m iniciais; o derretido é 4m − 1,5m = 2,5m.",
+    "E": "Sai de pôr o peso da barra no meio do pedaço direito, a 0,8C/2 = 0,4C do apoio. Aí M = 2m e derreteriam 2m. O peso age no meio da barra inteira, a 0,3C."
+   },
+   "armadilha": "Pôr o peso da barra no meio do pedaço maior (0,4C) leva à letra E. Ele age no meio da barra inteira, a 0,3C do apoio.",
+   "alerta": "O enunciado não diz a temperatura inicial do gelo; como as alternativas só têm Lf, a resolução considera o gelo já a 0 °C, e todo o calor vai para a fusão.",
+   "essencial": {
+    "pede": "O instante em que a gangorra começa a girar enquanto o gelo derrete.",
+    "chave": "M·0,2C = m·0,3C dá M = 1,5m; derretem 2,5m, e R·i²·t = 2,5m·Lf.",
+    "cuidado": "O peso da barra age no meio dela, a 0,3C do apoio."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "potência",
+    "ideia": "Massa a derreter 2,5m precisa de 2,5m·Lf joules; dividindo pela potência R·i² sai o tempo."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "gelo: 0,2C | meio da barra: 0,5C − 0,2C = 0,3C",
+    "nota": "da figura"
+   },
+   {
+    "linha": "M × g × 0,2C = m × g × 0,3C → M × 0,2 = m × 0,3",
+    "nota": "g e C cancelam"
+   },
+   {
+    "linha": "M = 0,3m/0,2 → M = 1,5m",
+    "nota": "o 0,2 passa dividindo"
+   },
+   {
+    "linha": "4m − 1,5m = 2,5m",
+    "nota": "inicial − restante"
+   },
+   {
+    "linha": "R × i² × t = 2,5m × Lf",
+    "nota": "calor do resistor = calor da fusão"
+   },
+   {
+    "linha": "t = (2,5m × Lf)/(R × i²) → t = (5m × Lf)/(2R × i²)",
+    "nota": "2,5 = 5/2"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0073"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pf8042133": {
+  "n": "22",
+  "conceito": "Colisão perfeitamente inelástica, desaceleração por Torricelli e atrito estático mínimo para o bloco de cima não deslizar.",
+  "equivocos": {
+   "B": "F05.2:resposta-sem-coerencia-de-unidade",
+   "C": "F05.2:esqueceu-o-2-de-torricelli",
+   "D": "F05.2:resposta-sem-coerencia-de-unidade",
+   "E": "F05.2:fator-numerico-errado"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "São duas etapas. Na colisão, o projetil fica no conjunto e a quantidade de movimento se conserva. Depois, o conjunto freia até parar em D; o bloco B só acompanha essa freada se o atrito estático de A sobre B fornecer a força que o desacelera. Como a massa de B cancela, o coeficiente mínimo é a desaceleração dividida por g.",
+    "formulas": [
+     "m·v = (m + M_A + M_B)·V",
+     "0 = V² − 2·a·d (Torricelli)",
+     "μe·M_B·g ≥ M_B·a → μe ≥ a/g"
+    ],
+    "simbolos": [
+     [
+      "V",
+      "velocidade do conjunto logo após a colisão"
+     ],
+     [
+      "a",
+      "desaceleração do conjunto"
+     ],
+     [
+      "μe",
+      "coeficiente de atrito estático entre A e B"
+     ]
+    ]
+   },
+   "pista": "Primeiro descubra com que velocidade o conjunto sai da colisão; a massa total tem um número redondo.",
+   "passos": [
+    {
+     "faz": "Conserve a quantidade de movimento",
+     "conta": "m × v = (m + M_A + M_B) × V → m × v = (m + 800m + 199m) × V → m × v = 1000m × V → V = v/1000",
+     "porque": "Quantidade de movimento é massa vezes velocidade; no choque, só há forças entre os corpos, e o total não muda. O enunciado não diz, mas a alternativa A exige: o projetil fica preso em A, e os três saem juntos, com velocidade V.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a desaceleração",
+     "conta": "0 = V² − 2 × a × d → a = V²/(2 × d)",
+     "porque": "Outra leitura que a alternativa exige: o conjunto freia por igual e para em D, depois de andar d. Sem tempo no enunciado, usa-se Torricelli (velocidade final² = inicial² − 2 × a × d), com final zero; a é a desaceleração.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Troque V por v/1000",
+     "conta": "a = (v/1000)²/(2 × d) → a = v²/(2 × 10⁶ × d)",
+     "porque": "O quadrado vale para a fração toda: 1000² = 10⁶.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Faça B frear junto com A",
+     "conta": "µe × M_B × g = M_B × a → µe = a/g",
+     "porque": "Para frear, B precisa de força = massa × aceleração (2ª lei de Newton), e ela só vem do atrito com A. Sem deslizar, esse atrito vai até µe × peso de B (M_B × g). O menor µe que segura B é o que dá exatamente a força precisa. M_B aparece dos dois lados e cancela.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Junte tudo",
+     "conta": "µe = v²/(2 × 10⁶ × g × d)",
+     "porque": "Dividir por g põe o g no denominador. É a alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — μe mínimo = v²/(2·10⁶·g·d).",
+   "checagem": "Unidades: v² dá m²/s² e g·d dá m²/s², então a razão é adimensional, como um coeficiente de atrito precisa ser. As alternativas com v sem quadrado têm unidade s/m e caem.",
+   "erradas": {
+    "B": "Sai de elevar ao quadrado só o 1000 e deixar v/10⁶, quando (v/1000)² = v²/10⁶. A unidade denuncia: sem o quadrado no v, a conta não dá um número puro, como todo coeficiente de atrito.",
+    "C": "Sai de esquecer o 2 de Torricelli: a = V²/d leva a v²/(10⁶ × g × d), o dobro do valor certo.",
+    "D": "Junta dois enganos: v sem o quadrado, embora (v/1000)² = v²/10⁶, e um 3 no lugar do 2 de Torricelli. A unidade já elimina: o coeficiente de atrito não tem unidade.",
+    "E": "Não confere: o 3 teria de vir da contagem dos corpos (projetil, A e B), mas eles já entraram na massa 1000m. O número no denominador é o 2 de Torricelli: a = V²/(2 × d)."
+   },
+   "armadilha": "Esquecer o 2 de Torricelli (a = V²/(2d)) dobra o coeficiente e leva à alternativa C.",
+   "alerta": "A questão supõe que o projetil fica alojado no bloco A e que o conjunto para em D com desaceleração constante; é a leitura usual de \"fazendo o conjunto se movimentar de uma distância d\".",
+   "essencial": {
+    "pede": "O menor coeficiente de atrito estático entre A e B para B não escorregar na freada.",
+    "chave": "V = v/1000; a = V²/(2d); μe = a/g = v²/(2·10⁶·g·d).",
+    "cuidado": "Somar todas as massas (1 000m) e manter o 2 de Torricelli."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "análise de unidades",
+    "ideia": "Só A, C e E são adimensionais; com V = v/1000 e Torricelli o fator é 2·10⁶, logo A."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "m × v = 1000m × V",
+    "nota": "m + 800m + 199m"
+   },
+   {
+    "linha": "V = v/1000",
+    "nota": "cancela m"
+   },
+   {
+    "linha": "a = V²/(2 × d)",
+    "nota": "Torricelli até parar"
+   },
+   {
+    "linha": "a = v²/(2 × 10⁶ × d)",
+    "nota": "V = v/1000"
+   },
+   {
+    "linha": "µe = a/g",
+    "nota": "atrito freia B"
+   },
+   {
+    "linha": "µe = v²/(2 × 10⁶ × g × d)",
+    "nota": "substitui a"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0073"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P3a306d61": {
+  "n": "16",
+  "conceito": "Flutuação de um corpo composto: a massa total (resina sem as cavidades de ar + casca de liga) é igual à massa de água deslocada pela parte submersa.",
+  "equivocos": {
+   "A": "F07.4:empuxo-menor-que-peso",
+   "B": "F07.4:empuxo-menor-que-peso",
+   "D": "F07.4:empuxo-maior-que-peso",
+   "E": "F07.4:empuxo-maior-que-peso"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O cubo flutua parado, então o empuxo é igual ao peso. Como g aparece dos dois lados, basta igualar massas: massa total do cubo = massa da água deslocada. O trabalho real está em montar a massa do cubo: a resina ocupa os oito cubinhos menos as cavidades de ar, e a liga ocupa o cubo de 10 cm menos os oito cubinhos. Com a água a 1,0 g/cm³, cada grama do cubo exige 1 cm³ submerso.",
+    "formulas": [
+     "E = P → ρ_água × V_sub = m_total",
+     "m = ρ × V",
+     "V_sub = 10 × 10 × L (cm³)"
+    ],
+    "simbolos": [
+     [
+      "ρ",
+      "massa específica: massa por volume"
+     ],
+     [
+      "V_sub",
+      "volume do cubo que fica abaixo da água"
+     ],
+     [
+      "L",
+      "altura submersa pedida, em cm"
+     ],
+     [
+      "E",
+      "empuxo: peso da água deslocada"
+     ]
+    ]
+   },
+   "pista": "Separe o cubo em três regiões (ar, resina, liga) e calcule o volume de cada uma antes de pensar em empuxo.",
+   "passos": [
+    {
+     "faz": "Calcule o volume dos oito cubos",
+     "conta": "V(miolo) = 8 × 4,5³ = 8 × 91,125 = 729 cm³",
+     "porque": "Volume do cubo é a aresta elevada ao cubo. São oito cubos de 4,5 cm de aresta.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Separe a resina",
+     "conta": "V(resina) = 729 − 8 × 50 = 329 cm³",
+     "porque": "Cada cubo tem 50 cm³ de ar, que não é resina.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Separe a liga metálica",
+     "conta": "V(liga) = 10³ − 729 = 271 cm³",
+     "porque": "A peça inteira tem 10 cm de aresta: 10³ = 1000 cm³. A liga é o que sobra fora do miolo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a massa total",
+     "conta": "m = d(resina) × V(resina) + d(liga) × V(liga) | m = 0,8 × 329 + 2,0 × 271 = 263,2 + 542 = 805,2 g",
+     "porque": "Massa é massa específica (d) vezes volume. A massa do ar é desprezível perto das outras.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva o empuxo",
+     "conta": "E = d(água) × V(submerso) × g",
+     "porque": "Empuxo (E) é a força da água para cima. Vale o peso da água deslocada: massa específica (d) vezes volume submerso dá a massa dessa água, e vezes g dá o peso.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale o peso ao empuxo",
+     "conta": "m × g = d(água) × V(submerso) × g → m = d(água) × V(submerso)",
+     "porque": "A peça flutua parada: o peso, massa vezes g, é igual ao empuxo. O g cancela e ficam as massas.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a altura submersa",
+     "conta": "805,2 = 1,0 × 10 × 10 × L → L = 805,2/100 ≈ 8,05 cm",
+     "porque": "O volume submerso é a base, 10 cm × 10 cm, vezes a altura L. O 100 passa dividindo. A alternativa mais próxima é 8,1 cm, a C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — L ≈ 8,1 cm.",
+   "checagem": "Pela densidade média: 805,2 g em 1000 cm³ dá 0,805 g/cm³. Um corpo que flutua afunda a fração ρ_corpo/ρ_água da altura: 0,805 × 10 cm ≈ 8,05 cm. Confere.",
+   "erradas": {
+    "A": "Sai de trocar volume por massa: 729 cm³ é o miolo, e 729/100 ≈ 7,3. A massa vem da resina e da liga: 263,2 + 542 = 805,2 g, e 805,2/100 ≈ 8,05 cm.",
+    "B": "7,7 não confere: deslocaria 770 g de água, ainda menos que os 805,2 g do cubo.",
+    "D": "8,4 não confere: deslocaria 840 g de água, mais que os 805,2 g; o empuxo passaria do peso e o cubo subiria.",
+    "E": "8,7 não confere: deslocaria 870 g, cerca de 65 g a mais que a massa do cubo; não há equilíbrio."
+   },
+   "armadilha": "Usar o volume do miolo, 729 cm³, como se fosse a massa da peça: 729/100 ≈ 7,3 (alternativa A). É preciso somar a massa da resina, sem o ar, e a da liga.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A altura L submersa do cubo de 10 cm que flutua em água.",
+    "chave": "m = 329 × 0,8 + 271 × 2,0 = 805,2 g = 100 × L, logo L ≈ 8,05 cm.",
+    "cuidado": "Descontar os 8 × 50 cm³ de ar da resina e calcular a liga como 1000 − 729 cm³."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "densidade média",
+    "ideia": "Densidade média 805,2/1000 = 0,805 g/cm³; a fração submersa é 0,805, então L = 0,805 × 10 ≈ 8,05 cm."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "V(miolo) = 8 × 4,5³ = 8 × 91,125 = 729 cm³",
+    "nota": "oito cubos de resina"
+   },
+   {
+    "linha": "V(resina) = 729 − 8 × 50 = 329 cm³",
+    "nota": "tira o ar"
+   },
+   {
+    "linha": "V(liga) = 10³ − 729 = 271 cm³",
+    "nota": "camada de fora"
+   },
+   {
+    "linha": "m = 0,8 × 329 + 2,0 × 271 = 263,2 + 542 = 805,2 g",
+    "nota": "massa da peça"
+   },
+   {
+    "linha": "E = d(água) × V(submerso) × g",
+    "nota": "peso da água deslocada"
+   },
+   {
+    "linha": "m = d(água) × V(submerso)",
+    "nota": "peso igual ao empuxo"
+   },
+   {
+    "linha": "L = 805,2/100 ≈ 8,05 cm",
+    "nota": "altura submersa"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0074"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pfcd78199": {
+  "n": "20",
+  "conceito": "Máquina de Carnot acionando refrigerador de Carnot: rendimento, coeficiente de desempenho e 2ª lei.",
+  "equivocos": {
+   "A": "F08.8:esqueceu-maximo-com-toda-potencia",
+   "B": "F08.8:mudar-temperaturas-viola-2a-lei",
+   "C": "F08.8:coeficiente-de-desempenho-errado",
+   "E": "F08.8:mudar-temperaturas-viola-2a-lei"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O motor de Carnot entrega a fração 1 − T_f/T_q do calor recebido como potência. O refrigerador de Carnot remove da fonte fria T_f/(T_q − T_f) vezes a potência que recebe. Cada afirmativa troca um pedaço desse encadeamento; faça as contas com as frações exatas, porque o 2400/67 foi escolhido para dar número redondo.",
+    "formulas": [
+     "motor: η = 1 − T_f/T_q, P = η·Q_q",
+     "refrigerador: Q_frio = [T_f/(T_q − T_f)]·P"
+    ],
+    "simbolos": [
+     [
+      "η",
+      "rendimento do motor"
+     ],
+     [
+      "Q_q",
+      "taxa de calor recebido da fonte quente"
+     ],
+     [
+      "T_q, T_f",
+      "temperaturas da fonte quente e da fria, em kelvin"
+     ],
+     [
+      "Q_frio",
+      "taxa de calor removido da fonte fria do refrigerador"
+     ]
+    ]
+   },
+   "pista": "Calcule primeiro a potência que o motor entrega; o refrigerador depende só dela e das suas duas temperaturas.",
+   "passos": [
+    {
+     "faz": "Ache a potência do motor",
+     "conta": "η = 1 − T_f/T_q → η = 1 − 300/600 → η = 1/2 | P = η × Q → P = (1/2) × 2400/67 → P = 1200/67 kJ/min",
+     "porque": "Na máquina de Carnot, o rendimento (η) só depende das fontes fria (T_f) e quente (T_q), em kelvin. Potência é a parte do calor recebido (Q = 2400/67) que vira trabalho.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva o desempenho do refrigerador",
+     "conta": "e = Q_frio/P → e = Q_frio/(Q_quente − Q_frio) → e = T_frio/(T_quente − T_frio) → e = 268/(300 − 268) → e = 268/32",
+     "porque": "Desempenho (e) é o calor retirado da fonte fria por unidade de trabalho. O trabalho é a diferença entre o calor jogado na fonte quente e o retirado da fria. No ciclo de Carnot, os calores são proporcionais às temperaturas. As fontes do refrigerador são outras: T_frio = 268 K e T_quente = 300 K.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a afirmativa 1",
+     "conta": "P₁ = 0,8 × 1200/67 → P₁ = 960/67 | Q_frio = e × P₁ → Q_frio = (268/32) × 960/67 → Q_frio = 120 kJ/min",
+     "porque": "O refrigerador recebe 80% da potência do motor. 268/67 = 4 e 960/32 = 30: 4 × 30 = 120. Verdadeira.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a afirmativa 2",
+     "conta": "T_f = 2 × 300 → T_f = 600 K | T_q = 4 × 600 → T_q = 2400 K | η = 1 − 600/2400 → η = 3/4",
+     "porque": "3/4 é o próprio rendimento de Carnot, o maior que a 2ª lei permite entre essas fontes, e segue abaixo de 100%. A afirmativa 2 diz que a lei é violada: falsa.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a afirmativa 3",
+     "conta": "η = 1 − 300/500 → η = 2/5 | P₃ = (2/5) × 2400/67 → P₃ = 960/67",
+     "porque": "O calor máximo é com toda a potência no refrigerador. É a mesma potência da afirmativa 1, e dá os mesmos 120 kJ/min. Verdadeira: alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — corretas apenas as afirmativas 1 e 3.",
+   "checagem": "Pelo limite de Carnot: o refrigerador de Carnot entre 300 K e 268 K tem desempenho 268/32 ≈ 8,4, então 120 kJ/min exigem só 120/8,4 ≈ 14,3 kJ/min, menos que os 1200/67 ≈ 17,9 kJ/min que o motor entrega.",
+   "erradas": {
+    "A": "Quem marca A aplica os 80% também na afirmativa 3 e acha 0,8 × 120 = 96 kJ/min. Ela pede o máximo, com toda a potência: (2/5) × 2400/67 = 960/67 kJ/min, e o calor é de novo 120 kJ/min.",
+    "B": "Quem marca B acha que mudar tanto as temperaturas quebra a 2ª lei. O rendimento vai a 1 − 600/2400 = 3/4, ainda abaixo de 100%. E as afirmativas 1 e 3 dão 120 kJ/min.",
+    "C": "Quem marca C esquece os 80% na afirmativa 1 e acha (268/32) × 1200/67 = 150 kJ/min. Com 80% da potência, são 120 kJ/min: ela é verdadeira.",
+    "E": "Quem marca E confere 1 e 3, mas aceita a 2 porque o rendimento sobe de 1/2 para 3/4. Subir não viola a 2ª lei; ela só proíbe passar do rendimento de Carnot."
+   },
+   "armadilha": "Achar que o rendimento maior da afirmativa 2 viola a 2ª lei e marcar E. Com as novas fontes, 3/4 é o próprio rendimento de Carnot, abaixo de 100%.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Julgar três afirmativas sobre um motor de Carnot que aciona um refrigerador de Carnot.",
+    "chave": "P = η·Q_q com η = 1 − T_f/T_q; Q_frio = [T_f/(T_q − T_f)]·P = (268/32)·960/67 = 120 kJ/min.",
+    "cuidado": "Na afirmativa 3, 'máximo' significa usar 100% da potência, que dá o mesmo 960/67."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "comparar potências",
+    "ideia": "As afirmativas 1 e 3 dão a mesma potência ao refrigerador (960/67 kJ/min), então ou são ambas certas ou ambas erradas; a conta da 1 decide."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "P = 1200/67 kJ/min",
+    "nota": "potência do motor"
+   },
+   {
+    "linha": "e = 268/32",
+    "nota": "desempenho do refrigerador"
+   },
+   {
+    "linha": "Q_frio = 120 kJ/min",
+    "nota": "1 verdadeira"
+   },
+   {
+    "linha": "η = 3/4",
+    "nota": "2 falsa: 2ª lei respeitada"
+   },
+   {
+    "linha": "P₃ = 960/67",
+    "nota": "mesma potência: 3 verdadeira"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0075"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P4c89caef": {
+  "n": "25",
+  "conceito": "Tempo de frenagem pela função horária, distância percorrida pelo pulso longitudinal e geometria do cone formado pelo projétil.",
+  "equivocos": {
+   "A": "F10.1:trocou-a-ordem-dos-raios",
+   "B": "F10.1:velocidade-do-projetil-no-pulso",
+   "D": "F10.1:pulso-transversal-mais-rapido",
+   "E": "F10.1:raio-transversal-nao-confere"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Primeiro ache quanto tempo o projétil leva para parar: é a mesma janela de tempo em que o pulso longitudinal corre pela fibra. O raio R é a distância que esse pulso percorre. O raio r vem da geometria: o projétil afunda uma profundidade h (área do gráfico v × t), e o cone faz ângulo θ = 60° com a direção do projétil, então r = h · tg θ. As alternativas não trazem unidade: os valores estão em metro.",
+    "formulas": [
+     "v = v₀ + a·t",
+     "Δs = (v₀ + v)/2 · t",
+     "R = v_L · t",
+     "r = h · tg θ"
+    ],
+    "simbolos": [
+     [
+      "v_L",
+      "velocidade do pulso longitudinal na fibra"
+     ],
+     [
+      "h",
+      "profundidade que o projétil penetra até parar"
+     ],
+     [
+      "θ",
+      "ângulo entre a fibra deformada e a direção do projétil"
+     ],
+     [
+      "tg",
+      "tangente do ângulo"
+     ]
+    ]
+   },
+   "pista": "Descubra primeiro o instante em que v(t) vale zero; os dois raios dependem desse tempo.",
+   "passos": [
+    {
+     "faz": "Ache o instante em que o projétil para",
+     "conta": "0 = 250 − 5 × 10⁶ · t → t = 250/(5 × 10⁶) → t = 5 × 10⁻⁵ s",
+     "porque": "A função horária v(t) = 250 − 5 × 10⁶ · t, do enunciado, dá a velocidade; no instante pedido ela é nula.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o raio do pulso longitudinal",
+     "conta": "R = v · t → R = 2000 × 5 × 10⁻⁵ → R = 0,1 m",
+     "porque": "O pulso longitudinal anda com velocidade constante de 2000 m/s (Dados) durante esse tempo, e com velocidade constante distância = velocidade × tempo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule quanto o projétil afundou",
+     "conta": "h = (v₀ + v)/2 × t → h = (250 + 0)/2 × 5 × 10⁻⁵ → h = 6,25 × 10⁻³ m",
+     "porque": "Distância = velocidade média × tempo. A desaceleração é constante, então a velocidade cai por igual de 250 m/s a 0, e a média é a metade da soma.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Use o ângulo do cone para achar r",
+     "conta": "r = h · tg 60° → r = 6,25 × 10⁻³ × 1,73 → r ≈ 0,0108 m",
+     "porque": "Na figura, θ fica entre a fibra inclinada e a linha do projétil: h é o cateto adjacente a θ e r, o cateto oposto. Tangente = oposto/adjacente. O valor tg 60° = √3 ≈ 1,73 vem da tabela dos ângulos notáveis (30°, 45°, 60°).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare com as alternativas",
+     "conta": "r ≈ 0,01 m | R = 0,1 m",
+     "porque": "A ordem pedida é r e depois R; r menor que R combina com o pulso transversal ser mais lento. É a alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — r ≈ 0,01 m e R ≈ 0,1 m.",
+   "checagem": "O pulso transversal anda r em 5 × 10⁻⁵ s: 0,0108/(5 × 10⁻⁵) ≈ 216 m/s, bem menor que 2000 m/s, como o texto exige. A razão r/R ≈ 0,1 também bate com a figura, em que r é menor que R.",
+   "erradas": {
+    "A": "Troca a ordem: 0,1 é R e 0,01 é r, mas o enunciado pede primeiro r (transversal) e depois R (longitudinal).",
+    "B": "Sai de calcular R com a velocidade do projétil em vez da do pulso: 250 × 5 × 10⁻⁵ = 0,0125 m ≈ 0,01. R depende dos 2000 m/s do pulso longitudinal.",
+    "D": "Não confere: põe r = 0,1 maior que R = 0,001, mas o pulso transversal é mais lento que o longitudinal, então r tem de ser menor que R.",
+    "E": "Não confere: r = h · tg 60° ≈ 0,0108 m, da ordem de 0,01, não 0,001; só R = 0,1 m bate."
+   },
+   "armadilha": "Trocar a ordem pedida: o enunciado pede primeiro r (pulso transversal) e depois R (longitudinal); quem inverte marca A (0,1 e 0,01).",
+   "alerta": "As alternativas não trazem unidade; pelos dados em m/s e s, os valores estão em metro.",
+   "essencial": {
+    "pede": "Os raios r (transversal) e R (longitudinal) quando o projétil para.",
+    "chave": "t = 5 × 10⁻⁵ s; R = 2000 · t = 0,1 m; h = 6,25 mm e r = h · tg 60° ≈ 0,01 m.",
+    "cuidado": "Usar a velocidade média na frenagem e o ângulo θ medido a partir da direção do projétil."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "Torricelli",
+    "ideia": "Com a = −5 × 10⁶ m/s², h = 250²/(2 · 5 × 10⁶) = 6,25 × 10⁻³ m, sem passar pelo tempo; o tempo só é preciso para R."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "t = 5 × 10⁻⁵ s",
+    "nota": "instante em que para"
+   },
+   {
+    "linha": "R = 0,1 m",
+    "nota": "pulso longitudinal"
+   },
+   {
+    "linha": "h = 6,25 × 10⁻³ m",
+    "nota": "velocidade média × tempo"
+   },
+   {
+    "linha": "r ≈ 0,0108 m",
+    "nota": "geometria do cone"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0075"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "Pbb89a422": {
+  "n": "30",
+  "conceito": "Circuito RLC em regime permanente de corrente contínua: capacitor como circuito aberto, indutor como fio, e energias LI²/2 e CV²/2.",
+  "equivocos": {
+   "A": "F11.9:capacitor-em-serie-deixa-passar-corrente-continua",
+   "B": "F11.9:capacitor-em-serie-deixa-passar-corrente-continua",
+   "C": "F11.9:nao-conferiu-a-corrente-com-o-resistor-em-serie",
+   "E": "F11.9:tensao-errada-no-capacitor-em-derivacao"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Em t → ∞ a corrente é contínua e parou de variar. Nesse regime, o capacitor não deixa passar corrente (funciona como chave aberta) e o indutor não tem queda de tensão (funciona como fio). Com IA = 10 A e V1 = 80 V no resistor de 8 Ω, toda a corrente da fonte chega à carga, e sobram 20 V para o resistor da caixa. A energia total de 370 J decide onde ficam o indutor e o capacitor.",
+    "formulas": [
+     "regime permanente: capacitor = circuito aberto; indutor = fio",
+     "U = R·i",
+     "E_L = L·i²/2 ; E_C = C·V²/2"
+    ],
+    "simbolos": [
+     [
+      "L",
+      "indutância do indutor, em henry (H)"
+     ],
+     [
+      "C",
+      "capacitância, em farad (F)"
+     ],
+     [
+      "IA",
+      "corrente que sai da fonte"
+     ],
+     [
+      "V1",
+      "tensão no resistor de 8 Ω"
+     ],
+     [
+      "regime permanente",
+      "situação depois de muito tempo, quando nada mais varia"
+     ]
+    ]
+   },
+   "pista": "Comece pelo que o regime permanente proíbe: em corrente contínua estável, um capacitor no caminho da corrente zera essa corrente.",
+   "passos": [
+    {
+     "faz": "Elimine o capacitor em série",
+     "conta": "(A) e (B): capacitor entre X e Y → i = 0 ≠ 10 A",
+     "porque": "Em regime permanente o capacitor é chave aberta; se ele está no caminho da fonte até a carga, nenhuma corrente chega ao resistor de 8 Ω.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Ache o resistor em série da caixa",
+     "conta": "8 Ω · 10 A = 80 V → 100 V − 80 V = 20 V → R = 20/10 → R = 2 Ω",
+     "porque": "Toda a corrente passa pelo 8 Ω; a tensão que falta até 100 V fica no resistor da caixa. Isso já derruba (C), que tem 4 Ω e daria i = 100/12 ≈ 8,33 A.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a energia em (D)",
+     "conta": "V_C = 100 − 2·10 → V_C = 80 V | E = 1·10²/2 + 0,1·80²/2 → E = 50 + 320 → E = 370 J",
+     "porque": "Em (D) o capacitor fica depois do resistor de 2 Ω, então sente os 80 V; o indutor de 1 H leva os 10 A.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare com (E)",
+     "conta": "V_C = 100 V | E = 1·10²/2 + 0,1·100²/2 → E = 50 + 500 → E = 550 J",
+     "porque": "Em (E) o capacitor fica logo depois do indutor, que não tem queda, e sente os 100 V da fonte: energia demais.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Marque a topologia que fecha 370 J",
+     "conta": "(D): 2 Ω em série, capacitor 0,1 F em derivação, indutor 1 H em série",
+     "porque": "É a única que dá IA = 10 A, V1 = 80 V e 370 J ao mesmo tempo.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — resistor de 2 Ω em série na entrada, capacitor de 0,1 F entre o meio do circuito e a linha de baixo, e indutor de 1 H em série na saída.",
+   "checagem": "Confira (D) pela malha completa: 100 V = 2 Ω · 10 A + 0 (indutor) + 8 Ω · 10 A = 20 + 80. O capacitor fica em paralelo com o trecho indutor + 8 Ω, que tem 0 + 80 = 80 V: é a tensão usada na energia.",
+   "erradas": {
+    "A": "Não confere: o capacitor de 0,1 F está em série entre X e Y; em regime permanente ele bloqueia a corrente e IA seria 0, não 10 A.",
+    "B": "Não confere: o capacitor de 0,1 F está em série no ramo de X para Y, então em regime permanente nenhuma corrente chega ao 8 Ω e IA seria 0, não 10 A.",
+    "C": "Não confere: com 4 Ω em série, i = 100/12 ≈ 8,33 A e V1 ≈ 66,7 V; a energia daria 83,3 + 250 = 333,3 J, e não 370 J.",
+    "E": "Sai de pôr o capacitor antes do resistor: ele sente 100 V, e 1·10²/2 + 0,1·100²/2 = 550 J, não 370 J."
+   },
+   "armadilha": "Achar que o capacitor sempre fica com a tensão da carga: a posição dele em relação ao resistor de 2 Ω muda a tensão de 80 V para 100 V e a energia de 370 J para 550 J.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Qual montagem de R, L e C na caixa dá IA = 10 A, V1 = 80 V e 370 J em t → ∞.",
+    "chave": "Em regime permanente o capacitor é aberto e o indutor é fio; 2 Ω em série e o capacitor nos 80 V dão 50 + 320 = 370 J.",
+    "cuidado": "Ver onde o capacitor está: em série ele zera a corrente; em derivação ele pega a tensão do ponto onde está ligado."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "eliminação por corrente",
+    "ideia": "Só (C), (D) e (E) deixam a corrente contínua passar; só (D) e (E) têm 2 Ω em série; a energia separa as duas: 370 J contra 550 J."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "capacitor: aberto | indutor: fio",
+    "nota": "regime permanente"
+   },
+   {
+    "linha": "100 − 8·10 = 20 V",
+    "nota": "tensão que sobra para a caixa"
+   },
+   {
+    "linha": "R = 20/10 → 2 Ω",
+    "nota": "resistor em série"
+   },
+   {
+    "linha": "E = 1·10²/2 + 0,1·80²/2",
+    "nota": "energias em (D)"
+   },
+   {
+    "linha": "E = 50 + 320 → 370 J",
+    "nota": "fecha com o enunciado"
+   }
+  ],
+  "visual": null,
+  "fontes": [
+   {
+    "nome": "IME, Concurso de Admissão 2020/2021, prova objetiva, questão 30",
+    "url": "https://www.ime.eb.mil.br/"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0077"
+  }
+ },
+ "P2382f20b": {
+  "n": "23",
+  "conceito": "Campo magnético vertical numa partícula em voo: o movimento vertical segue só a gravidade e o horizontal vira circular; voltar ao mesmo ponto exige um número inteiro de voltas.",
+  "equivocos": {
+   "B": "F12.2:meia-volta-em-vez-de-volta-inteira",
+   "C": "F12.2:tempo-ate-o-topo-no-lugar-do-tempo-de-voo",
+   "D": "F12.2:duas-voltas-nao-e-o-menor-campo",
+   "E": "F12.2:tempo-restante-errado"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Com B vertical, a força magnética q·v×B é sempre horizontal: ela não mexe no movimento vertical, que continua o de um lançamento com gravidade. No plano horizontal, a componente horizontal da velocidade passa a girar em movimento circular uniforme, de período 2πm/(qB). Para cair exatamente em (x1, 0), a partícula precisa completar voltas inteiras no tempo que falta para chegar ao solo.",
+    "formulas": [
+     "T = 2πm/(qB)",
+     "tempo de voo = 2v0 sen α/g",
+     "Δt = n · T (n inteiro)"
+    ],
+    "simbolos": [
+     [
+      "B",
+      "intensidade do campo magnético, vertical"
+     ],
+     [
+      "T",
+      "período do movimento circular no plano horizontal"
+     ],
+     [
+      "Δt",
+      "tempo entre t1 e a chegada ao solo"
+     ],
+     [
+      "α",
+      "ângulo de lançamento com a horizontal"
+     ],
+     [
+      "n",
+      "número de voltas completas"
+     ]
+    ]
+   },
+   "pista": "Veja em que direção aponta a força magnética quando B é vertical: ela mexe na altura ou só no movimento horizontal?",
+   "passos": [
+    {
+     "faz": "Separe o vertical do horizontal",
+     "conta": "B vertical → F = q·v×B horizontal → vertical: só a gravidade | horizontal: MCU",
+     "porque": "A força magnética é perpendicular a B; com B vertical ela fica no plano horizontal e não altera a queda.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache o tempo que resta até o solo",
+     "conta": "tempo de voo = 2v0 sen α/g → Δt = 2v0 sen α/g − t1",
+     "porque": "Como o movimento vertical não muda, a partícula chega ao solo no mesmo instante de um lançamento comum.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Imponha voltas inteiras",
+     "conta": "T = 2πm/(qB) | voltar a x1 → Δt = n · T → B = (2πm · n)/(q · Δt)",
+     "porque": "O círculo horizontal começa em x1; a partícula só volta a esse ponto ao fim de cada volta completa.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escolha o menor B",
+     "conta": "n = 1 → B = 2πm/(q(2v0 sen α/g − t1))",
+     "porque": "B cresce com n, então o menor campo é o de uma volta só no tempo restante. É a alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — B = 2πm/(q(2v0 sen α/g − t1)).",
+   "checagem": "Confira a unidade: m/(q·t) dá kg/(C·s), que é o tesla, pois de F = qvB sai B = N/(C·m/s) = kg/(C·s). E o limite: se t1 se aproximar do tempo de voo, Δt vai a zero e B cresce sem limite, já que não sobra tempo para dar a volta.",
+   "erradas": {
+    "B": "Sai de usar meia volta: Δt = T/2 dá πm/(q·Δt), mas depois de meia volta a partícula está no lado oposto do círculo, longe de x1.",
+    "C": "Sai de usar v0 sen α/g, o tempo até a altura máxima, como se a partícula chegasse ao solo no topo; o tempo de voo é 2v0 sen α/g.",
+    "D": "Sai de usar duas voltas (n = 2): 4πm/(q·Δt) também faz a partícula cair em x1, mas não é o menor campo.",
+    "E": "Não confere: junta meia volta (πm) com v0 sen α/(2g), que nem é o tempo até o topo (v0 sen α/g) nem o tempo de voo (2v0 sen α/g)."
+   },
+   "armadilha": "Esquecer que o tempo disponível é o tempo de voo que sobra depois de t1, ou usar meia volta: só volta inteira devolve a partícula ao ponto x1.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O menor campo magnético vertical para a partícula cair exatamente sob o ponto em que o campo foi ligado.",
+    "chave": "Força magnética horizontal: queda inalterada (Δt = 2v0 sen α/g − t1) e MCU horizontal; uma volta completa: B = 2πm/(q·Δt).",
+    "cuidado": "Usar o tempo de voo total menos t1 e uma volta inteira (n = 1) para o menor B."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "eliminação",
+    "ideia": "Só A e D têm a forma 2πm · n com o tempo de voo correto; o menor B corresponde a n = 1, logo A."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "B vertical → F horizontal → queda não muda",
+    "nota": "separar os movimentos"
+   },
+   {
+    "linha": "Δt = 2v0 sen α/g − t1",
+    "nota": "tempo restante de voo"
+   },
+   {
+    "linha": "Δt = n · 2πm/(qB) → B = (2πm · n)/(q · Δt)",
+    "nota": "voltas inteiras"
+   },
+   {
+    "linha": "n = 1 → B = 2πm/(q(2v0 sen α/g − t1))",
+    "nota": "menor B"
+   }
+  ],
+  "visual": null,
+  "fontes": [
+   {
+    "nome": "IME Concurso de Admissão 2020/2021, 1ª fase, prova objetiva e gabarito definitivo",
+    "url": "https://www.ime.eb.mil.br/"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0077"
+  }
+ }
+}

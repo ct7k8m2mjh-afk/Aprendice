@@ -1,0 +1,1025 @@
+{
+ "P8f1936d9": {
+  "n": "19",
+  "conceito": "Análise dimensional: combinar altura h (m) e g (m/s²) para obter tempo.",
+  "equivocos": {
+   "A": "F01.3:dimensao-errada",
+   "B": "F01.3:dimensao-errada",
+   "C": "F01.3:esquece-raiz",
+   "D": "F01.3:inverte-razao"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Altura tem unidade m e g tem unidade m/s². Divida h por g: o metro se cancela e sobra s². A raiz quadrada leva a segundos. É a mesma forma do tempo de queda, t = √(2h/g).",
+    "formulas": [
+     "[h] = m",
+     "[g] = m/s²"
+    ],
+    "simbolos": [
+     [
+      "h",
+      "altura"
+     ],
+     [
+      "g",
+      "aceleração da gravidade"
+     ]
+    ]
+   },
+   "pista": "Qual divisão entre h e g cancela o metro? O que sobra?",
+   "passos": [
+    {
+     "faz": "Divida as unidades de h e g",
+     "conta": "h/g = m/(m/s²) → m × s²/m → s²",
+     "porque": "h é altura, em metro. g é aceleração: a velocidade (m/s) muda a cada segundo, (m/s)/s = m/s². Dividir por m/s² é multiplicar por s²/m: o metro se cancela e sobra tempo ao quadrado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire a raiz para ficar com tempo",
+     "conta": "√(h/g) → √(s²) → s",
+     "porque": "A raiz desfaz o quadrado: s² vira s, dimensão de tempo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "√(h/g)",
+     "porque": "Só ela dá segundo: alternativa E.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — √(h/g).",
+   "checagem": "Pela queda livre: h = g·t²/2 dá t = √(2h/g); o fator 2 é adimensional, então a constante de tempo é √(h/g).",
+   "erradas": {
+    "A": "Não confere: g·h tem unidade (m/s²) · m = m²/s².",
+    "B": "Não confere: g/h tem unidade (m/s²)/m = 1/s².",
+    "C": "Sai de parar em h/g: m/(m/s²) = s², que é tempo ao quadrado. Falta tirar a raiz para chegar a s.",
+    "D": "D tira a raiz, mas inverte a divisão: √(g/h) tem unidade √(1/s²) = 1/s, inverso de tempo."
+   },
+   "armadilha": "Parar em h/g, que é tempo ao quadrado.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A combinação com dimensão de tempo.",
+    "chave": "√(h/g): √(m/(m/s²)) = s.",
+    "cuidado": "Cancelar o metro e tirar a raiz."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "Análise de unidades",
+    "ideia": "Testar cada alternativa."
+   },
+   {
+    "nome": "Queda livre",
+    "ideia": "Partir de h = g·t²/2."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "h/g → m/(m/s²) = s²",
+    "nota": "unidades"
+   },
+   {
+    "linha": "√(h/g) → s",
+    "nota": "raiz"
+   },
+   {
+    "linha": "√(h/g)",
+    "nota": "Resposta: E"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0042"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P562725fe": {
+  "n": "25",
+  "conceito": "Forma do gráfico x × t em três etapas: parábola para cima (acelera), reta (velocidade constante), parábola para baixo até ficar horizontal (freia e para).",
+  "equivocos": {
+   "A": "F02.3:leu-x-t-como-v-t",
+   "B": "F02.3:leu-x-t-como-v-t",
+   "C": "F02.3:retas-no-muv",
+   "E": "F02.3:leu-x-t-como-v-t"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "No gráfico posição × tempo, a inclinação é a velocidade. Acelerando do repouso, a curva começa horizontal e vai ficando mais inclinada (concavidade para cima). Com velocidade constante, é uma reta. Freando, a inclinação diminui até a curva ficar horizontal (concavidade para baixo). A posição nunca diminui: o carro não volta.",
+    "formulas": [
+     "inclinação de x × t = velocidade"
+    ],
+    "simbolos": [
+     [
+      "x × t",
+      "gráfico de posição por tempo"
+     ]
+    ]
+   },
+   "pista": "Pergunte em cada etapa o que acontece com a inclinação da curva.",
+   "passos": [
+    {
+     "faz": "Etapa 0 a 3 min",
+     "conta": "0 a 3 min, acelera: curva cada vez mais inclinada",
+     "porque": "Em x × t, a inclinação é a velocidade, porque v = Δx/Δt. A velocidade sai de zero e cresce: a curva começa horizontal e entorta para cima (concavidade para cima).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Etapa 3 a 15 min",
+     "conta": "3 a 15 min, v constante: reta inclinada",
+     "porque": "Inclinação fixa é velocidade fixa (100 km/h).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Etapa de frenagem",
+     "conta": "depois, freia: curva cada vez menos inclinada, termina horizontal",
+     "porque": "A velocidade cai até zero: a curva entorta para baixo (concavidade para baixo) e, parado, o carro fica na mesma posição.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Elimine os gráficos",
+     "conta": "A, B, E: trechos horizontais ou posição voltando | C: só retas",
+     "porque": "Patamar em x × t é carro parado; posição caindo é voltar.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "gráfico D",
+     "porque": "Curva para cima, reta, curva para baixo terminando horizontal: alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — curva com concavidade para cima até 3 min, reta até 15 min e curva com concavidade para baixo terminando horizontal.",
+   "checagem": "Confira os extremos: em t = 0, velocidade zero (curva horizontal); no fim, carro parado (curva horizontal de novo). Só D tem inclinação zero nos dois extremos e nenhum patamar no meio.",
+   "erradas": {
+    "A": "Quem marca A desenhou a velocidade constante como linha horizontal. Em x × t, horizontal é posição constante: o carro estaria parado justamente quando anda a 100 km/h.",
+    "B": "Quem marca B desenhou o v × t da viagem com curvas: sobe, patamar, cai a zero. Em x × t isso seria carro parado de 3 a 15 min e voltando ao ponto de partida.",
+    "C": "Só retas: velocidade constante desde a partida, sem a aceleração inicial nem a frenagem até parar.",
+    "E": "Quem marca E desenhou a velocidade, não a posição: sobe, fica constante e cai a zero é o v × t da viagem. Em x × t, patamar é carro parado e descida é voltar."
+   },
+   "armadilha": "Desenhar o v × t da viagem (sobe, fica constante, desce a zero) e marcar E: em x × t, patamar é carro parado e descida é voltar.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O gráfico x × t da viagem.",
+    "chave": "Acelera (concavidade para cima), MU (reta), freia (concavidade para baixo, termina horizontal).",
+    "cuidado": "Patamar em x × t significa velocidade zero."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pela velocidade",
+    "ideia": "Desenhe v × t (sobe, patamar, desce a zero); a área acumulada só cresce, devagar no começo e no fim: é o gráfico D."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "0 a 3 min, acelera: curva cada vez mais inclinada",
+    "nota": "concavidade para cima"
+   },
+   {
+    "linha": "3 a 15 min, v constante: reta inclinada",
+    "nota": "inclinação fixa"
+   },
+   {
+    "linha": "depois, freia: curva cada vez menos inclinada, termina horizontal",
+    "nota": "concavidade para baixo"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0046"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P6ff98423": {
+  "n": "24",
+  "conceito": "Com velocidade constante, a força resultante é nula: o peso da caixa pendurada equilibra o atrito cinético da caixa na mesa.",
+  "equivocos": {
+   "A": "F03.3:sem-origem-identificada",
+   "B": "F03.3:sem-origem-identificada",
+   "C": "F03.3:equilibrio-incompleto",
+   "D": "F03.3:equilibrio-incompleto"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Velocidade constante significa aceleração zero e resultante nula em cada caixa. Então a tração no fio iguala o peso da caixa 2 e também o atrito cinético na caixa 1. O valor 1,5 m/s não entra na conta: só serve para dizer que a velocidade não muda.",
+    "formulas": [
+     "velocidade constante → resultante = 0",
+     "caixa 2: T = m2 × g",
+     "caixa 1: T = μc × m1 × g"
+    ],
+    "simbolos": [
+     [
+      "T",
+      "tração no fio"
+     ],
+     [
+      "μc",
+      "coeficiente de atrito cinético"
+     ],
+     [
+      "m1, m2",
+      "massas das caixas 1 e 2"
+     ]
+    ]
+   },
+   "pista": "O que \"velocidade constante\" diz sobre a resultante em cada caixa?",
+   "passos": [
+    {
+     "faz": "Traduza \"velocidade constante\"",
+     "conta": "soma das forças = 0",
+     "porque": "Sem mudança de velocidade, a aceleração é zero e as forças se cancelam em cada caixa. O valor 1,5 m/s não entra na conta.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Equilibre a caixa 2",
+     "conta": "T = m2 × g = 2,0 × 10 = 20 N",
+     "porque": "T é a tração, a força do fio. Na caixa pendurada, o fio puxa para cima e o peso para baixo, com o mesmo tamanho.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Equilibre a caixa 1",
+     "conta": "T = μ × m1 × g → 20 = 0,4 × m1 × 10 → 20 = 4 × m1 → m1 = 20/4 = 5,0 kg",
+     "porque": "O mesmo fio puxa a caixa 1 com 20 N, e o atrito segura com a mesma força. Atrito = coeficiente μ (0,4) × normal, a força de apoio; na mesa horizontal, ela é o peso m1 × g. Alternativa E.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — 5,0 kg",
+   "checagem": "Atrito na caixa 1: 0,4 × 5,0 × 10 = 20 N, igual ao peso da caixa 2 (20 N). As forças se anulam e a velocidade fica constante, como diz o enunciado.",
+   "erradas": {
+    "A": "Quem marca A copia o número da velocidade, 1,5. Com 1,5 kg, o atrito seria 0,4 × 1,5 × 10 = 6 N, sem força para cancelar os 20 N.",
+    "B": "Quem marca B acha que equilíbrio pede massas iguais. A caixa 1 segura pelo atrito, que é só 0,4 do peso dela: com 2,0 kg, daria 8 N, não 20 N.",
+    "C": "Quem marca C multiplica massa por velocidade: 2,0 × 1,5 = 3,0. A velocidade não entra; com 3,0 kg, o atrito seria 12 N, não 20 N.",
+    "D": "Quem marca D para no produto 0,4 × 10 = 4. Falta dividir a tração por ele: 20/4 = 5,0 kg."
+   },
+   "armadilha": "Usar o 1,5 m/s numa conta, como 2,0 × 1,5 = 3,0, e marcar C. A velocidade constante só diz que as forças se cancelam.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A massa da caixa 1 para que a caixa 2, de 2,0 kg, desça com velocidade constante.",
+    "chave": "m2 × g = μc × m1 × g → m1 = 2,0/0,4 = 5,0 kg.",
+    "cuidado": "Velocidade constante é resultante nula; o valor da velocidade não entra."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "g cancela",
+    "ideia": "m2 × g = μ × m1 × g → m1 = m2/μ = 2,0/0,4 = 5,0 kg, sem nem usar o valor de g."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "soma das forças = 0",
+    "nota": "nas duas caixas"
+   },
+   {
+    "linha": "T = m2 × g = 2,0 × 10 = 20 N",
+    "nota": "caixa pendurada"
+   },
+   {
+    "linha": "T = μ × m1 × g → 20 = 0,4 × m1 × 10 → 20 = 4 × m1 → m1 = 20/4 = 5,0 kg",
+    "nota": "tração = atrito"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0049"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P3c97ee28": {
+  "n": "20",
+  "conceito": "Teorema da energia cinética: sem variação de velocidade, o trabalho da rampa compensa exatamente o trabalho do peso.",
+  "equivocos": {
+   "A": "F04.1:trocou-o-trabalho-do-peso-pelo-da-rampa",
+   "B": "F04.1:normal-nunca-trabalha",
+   "D": "F04.1:sem-origem-identificada",
+   "E": "F04.1:sem-origem-identificada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O corpo começa e termina parado: a variação de energia cinética é zero, então a soma dos trabalhos de todas as forças é zero. Sem atrito, só duas forças atuam: o peso e a força da rampa. O corpo sobe h = 1,5 m, então o peso faz trabalho negativo, e a rampa tem de fazer o mesmo valor positivo.",
+    "formulas": [
+     "trabalho total = ΔEc",
+     "trabalho do peso na subida = − m × g × h"
+    ],
+    "simbolos": [
+     [
+      "ΔEc",
+      "variação da energia cinética"
+     ],
+     [
+      "h",
+      "quanto o corpo subiu"
+     ],
+     [
+      "τ",
+      "trabalho de uma força, em joule"
+     ]
+    ]
+   },
+   "pista": "Quais forças atuam no corpo e quanto vale a variação da energia cinética dele?",
+   "passos": [
+    {
+     "faz": "Ache o trabalho do peso",
+     "conta": "τ_peso = −m × g × h → τ_peso = −2,0 × 10 × 1,5 → τ_peso = −30 J",
+     "porque": "Trabalho (τ) é força vezes deslocamento na direção dela. O peso, m × g, é vertical: conta só a altura. É negativo porque o corpo sobe e o peso puxa para baixo. h = 1,5 m está na figura.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some os trabalhos",
+     "conta": "τ_rampa + τ_peso = 0",
+     "porque": "Trabalho é energia que uma força dá ou tira do corpo: a soma dos trabalhos é a variação da energia cinética, de movimento. O corpo começa e termina parado: a variação é zero. Sem atrito, só a rampa e o peso agem.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole o trabalho da rampa",
+     "conta": "τ_rampa − 30 = 0 → τ_rampa = 30 J",
+     "porque": "A rampa dá ao corpo os 30 J que o peso tira: ela se move e o ergue. Alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — a rampa realiza um trabalho de 30 J sobre o corpo.",
+   "checagem": "Por energia: o corpo ganhou 2,0 × 10 × 1,5 = 30 J de energia potencial e nenhuma energia cinética; só a rampa pode ter fornecido esses 30 J.",
+   "erradas": {
+    "A": "Sai de parar no trabalho do peso, −30 J. A pergunta é o da rampa, que ergue o corpo: +30 J.",
+    "B": "0 sai de achar que a normal, por ser perpendicular à rampa, nunca trabalha; aqui a rampa se move e levanta o corpo.",
+    "D": "Sai de somar os dois trabalhos sem o sinal: 30 J da rampa e 30 J do peso. A pergunta é só o da rampa: 30 J.",
+    "E": "Não confere: 90 J ergueriam 2,0 kg por 4,5 m, o triplo de h. O engano que chega perto é somar os 30 J da rampa e os 30 J do peso, sem sinal: 60 J."
+   },
+   "armadilha": "Achar que a força da rampa não trabalha, por ser perpendicular a ela, leva a 0, letra B. A rampa se move e ergue o corpo.",
+   "alerta": "",
+   "essencial": {
+    "pede": "o trabalho da rampa sobre o corpo",
+    "chave": "ΔEc = 0: τ rampa = − τ peso = m × g × h",
+    "cuidado": "o corpo subiu, então o peso trabalhou contra"
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pela energia mecânica",
+    "ideia": "A única força que não é o peso é a da rampa; ela é a responsável pela variação de energia mecânica, ΔEm = m × g × h = 30 J."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "τ_peso = −m × g × h → τ_peso = −2,0 × 10 × 1,5 → τ_peso = −30 J",
+    "nota": "subiu: negativo"
+   },
+   {
+    "linha": "τ_rampa + τ_peso = 0",
+    "nota": "parado no início e no fim"
+   },
+   {
+    "linha": "τ_rampa − 30 = 0 → τ_rampa = 30 J",
+    "nota": "o −30 passa somando"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0051"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P25999c16": {
+  "n": "21",
+  "conceito": "Pressão absoluta no líquido = pressão atmosférica + d g h; dobrar a atmosférica exige d g h igual a ela.",
+  "equivocos": {
+   "A": "F07.2:superficie-com-pressao-dobrada",
+   "C": "F07.2:esqueceu-pressao-atmosferica",
+   "D": "F07.2:profundidade-acima-do-pedido",
+   "E": "F07.2:profundidade-acima-do-pedido"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A pressão absoluta a uma profundidade h é a atmosférica mais a da coluna de água: p = patm + d g h. Para ser o dobro da atmosférica, a coluna de água tem de valer, sozinha, uma atmosfera. É a regra prática: cerca de 10 m de água valem 1 atm.",
+    "formulas": [
+     "p = patm + d × g × h"
+    ],
+    "simbolos": [
+     [
+      "patm",
+      "pressão atmosférica, 1,0 × 10⁵ Pa"
+     ],
+     [
+      "d",
+      "densidade da água"
+     ],
+     [
+      "h",
+      "profundidade"
+     ]
+    ]
+   },
+   "pista": "Escreva a pressão absoluta com as duas parcelas e iguale ao dobro da atmosférica.",
+   "passos": [
+    {
+     "faz": "Escreva a pressão absoluta",
+     "conta": "p = patm + d × g × h",
+     "porque": "Pressão absoluta é a total: a do ar sobre o lago (patm) mais a da água. A da água é densidade (d) × gravidade (g) × profundidade (h): lei de Stevin, o peso da água acima do objeto.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Use a condição do enunciado",
+     "conta": "patm + d × g × h = 2 × patm",
+     "porque": "O enunciado diz que a pressão absoluta é o dobro da atmosférica.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Tire patm dos dois lados",
+     "conta": "d × g × h = 2 × patm − patm → d × g × h = patm",
+     "porque": "O patm da esquerda passa para a direita subtraindo. Sobra que a água, sozinha, faz uma atmosfera.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole h",
+     "conta": "h = patm/(d × g) | h = (1,0 × 10⁵)/(1,0 × 10³ × 10) = 10 m",
+     "porque": "d e g multiplicam h, então passam dividindo. Os três valores estão no quadro Dados da questão. É a alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — 10 m.",
+   "checagem": "Volta na fórmula: a 10 m, p = 1,0 × 10⁵ + 1,0 × 10³ × 10 × 10 = 2,0 × 10⁵ Pa, o dobro da atmosférica.",
+   "erradas": {
+    "A": "Não confere: a 0 m (na superfície) a pressão absoluta é a própria atmosférica, não o dobro.",
+    "C": "Sai de esquecer a pressão do ar na superfície: d × g × h = 2 × 10⁵ dá h = (2 × 10⁵)/10⁴ = 20 m.",
+    "D": "Não confere: a 30 m, p = 1,0 × 10⁵ + 3,0 × 10⁵ = 4,0 × 10⁵ Pa, quatro vezes a atmosférica.",
+    "E": "Não confere: a 40 m, p = 1,0 × 10⁵ + 4,0 × 10⁵ = 5,0 × 10⁵ Pa, cinco vezes a atmosférica."
+   },
+   "armadilha": "Esquecer que na superfície já existe uma atmosfera e fazer d × g × h = 2 × patm: dá 20 m, a alternativa C.",
+   "alerta": "",
+   "essencial": {
+    "pede": "a profundidade em que a pressão absoluta dobra",
+    "chave": "patm + d g h = 2 patm, logo d g h = patm",
+    "cuidado": "absoluta inclui a atmosférica"
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "regra prática",
+    "ideia": "Cada 10 m de água somam cerca de 1 atm: para ir de 1 atm a 2 atm, desça 10 m."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "p = patm + d × g × h",
+    "nota": "ar + água"
+   },
+   {
+    "linha": "patm + d × g × h = 2 × patm",
+    "nota": "o dobro da atmosférica"
+   },
+   {
+    "linha": "d × g × h = 2 × patm − patm",
+    "nota": "patm passa subtraindo"
+   },
+   {
+    "linha": "d × g × h = patm",
+    "nota": "a água faz 1 atmosfera"
+   },
+   {
+    "linha": "h = patm/(d × g)",
+    "nota": "isola h"
+   },
+   {
+    "linha": "h = (1,0 × 10⁵)/(1,0 × 10³ × 10) = 10 m",
+    "nota": "profundidade"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0055"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P5e423c4a": {
+  "n": "22",
+  "conceito": "Equilíbrio térmico com calorímetro e gelo: o gelo funde e a água formada ainda aquece até a temperatura final.",
+  "equivocos": {
+   "B": "F08.4:valor-nao-fecha-com-o-balanco",
+   "C": "F08.4:valor-nao-fecha-com-o-balanco",
+   "D": "F08.4:valor-nao-fecha-com-o-balanco",
+   "E": "F08.4:valor-nao-fecha-com-o-balanco"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Quem cede calor é só a água a 80 °C, que esfria até 50 °C. Quem recebe são o calorímetro (sobe de 40 °C para 50 °C) e o gelo, que primeiro derrete a 0 °C e depois, já como água, aquece até 50 °C. Monte a soma dos calores recebidos e iguale ao cedido.",
+    "formulas": [
+     "calor cedido = calor recebido",
+     "Q = C · ΔT (calorímetro)",
+     "Q = m · L (fusão)",
+     "Q = m · c · ΔT (aquecimento)"
+    ],
+    "simbolos": [
+     [
+      "C",
+      "capacidade térmica do calorímetro, 80 cal/°C"
+     ],
+     [
+      "M",
+      "massa de gelo"
+     ],
+     [
+      "L",
+      "calor latente de fusão, 80 cal/g"
+     ],
+     [
+      "c",
+      "calor específico da água, 1,0 cal/g°C"
+     ],
+     [
+      "ΔT",
+      "variação de temperatura"
+     ]
+    ]
+   },
+   "pista": "Liste quem esquenta e quem esfria; o calorímetro está a 40 °C e termina a 50 °C.",
+   "passos": [
+    {
+     "faz": "Calcule o calor que a água quente cede",
+     "conta": "Q = m × c × ΔT → Q_água = 70 × 1 × (80 − 50) = 2100 cal",
+     "porque": "Ela é a única que esfria, de 80 °C até o equilíbrio, 50 °C. Só a temperatura muda: massa m vezes calor específico c (calor para 1 g variar 1 °C) vezes variação ΔT.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o calor que o calorímetro recebe",
+     "conta": "Q = C × ΔT → Q_cal = 80 × (50 − 40) = 800 cal",
+     "porque": "O calorímetro é o recipiente da mistura e também esquenta, de 40 °C para 50 °C. Capacidade térmica C é o calor para ele inteiro subir 1 °C: 80 cal, do enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva o calor que o gelo recebe",
+     "conta": "derreter: M × L = M × 80 | aquecer: M × 1 × (50 − 0) = 50M | Q_gelo = 80M + 50M = 130M",
+     "porque": "Primeiro o gelo derrete a 0 °C, sem esquentar: massa M vezes calor latente L, o calor para derreter 1 g (80 cal). Depois a água que saiu dele sobe de 0 °C a 50 °C.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale e isole M",
+     "conta": "2100 = 800 + 130M → 2100 − 800 = 130M → M = 1300/130 = 10 g",
+     "porque": "Nada se perde para fora: o calor que a água quente cede é a soma do que o calorímetro e o gelo recebem. O 800 passa subtraindo e o 130 passa dividindo. É a alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — 10 g de gelo.",
+   "checagem": "Substitua M = 10 g: o gelo recebe 10 × 80 + 10 × 50 = 1 300 cal, o calorímetro 800 cal; total 2 100 cal, exatamente o que a água quente cedeu.",
+   "erradas": {
+    "B": "40 g não confere: o gelo precisaria de 40 × 130 = 5200 cal, e sobram 2100 − 800 = 1300 cal. Mesmo esquecendo o calorímetro, daria só 2100/130 ≈ 16 g.",
+    "C": "50 g não confere: o gelo precisaria de 50 × 130 = 6500 cal, cinco vezes os 1300 cal disponíveis. Mesmo contando só a fusão, daria 1300/80 ≈ 16 g.",
+    "D": "Sai de esfriar a água até 0 °C e usar todo o calor na fusão: 70 × 1 × 80 = M × 80 dá M = 70 g. O equilíbrio é a 50 °C, e o calorímetro e a água do gelo também recebem calor.",
+    "E": "80 g não confere: só para derreter seriam 80 × 80 = 6400 cal, e a água quente cede 2100 cal ao todo. O 80 da questão é a capacidade do calorímetro e o calor latente, não a massa."
+   },
+   "armadilha": "Esfriar a água quente até 0 °C, e não até os 50 °C do equilíbrio, e usar esse calor só para derreter o gelo: 70 × 80 = 80M dá M = 70 g (D).",
+   "alerta": "",
+   "essencial": {
+    "pede": "A massa de gelo a 0 °C que, com 70 g de água a 80 °C num calorímetro a 40 °C, leva o conjunto a 50 °C.",
+    "chave": "2100 = 800 + 80 M + 50 M → M = 1300/130 = 10 g.",
+    "cuidado": "O calorímetro também recebe calor e a água do gelo aquece até 50 °C depois de derreter."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "soma zero",
+    "ideia": "Σ Q = 0: 80·10 + 80M + M·50 + 70·(50 − 80) = 0 → 130 M = 1300 → M = 10 g."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "Q = m × c × ΔT",
+    "nota": "mudar a temperatura"
+   },
+   {
+    "linha": "Q_água = 70 × 1 × (80 − 50) = 2100 cal",
+    "nota": "água quente cede"
+   },
+   {
+    "linha": "Q = C × ΔT",
+    "nota": "com a capacidade térmica"
+   },
+   {
+    "linha": "Q_cal = 80 × (50 − 40) = 800 cal",
+    "nota": "calorímetro recebe"
+   },
+   {
+    "linha": "derreter: M × L = M × 80",
+    "nota": "fusão a 0 °C"
+   },
+   {
+    "linha": "aquecer: M × 1 × (50 − 0) = 50M",
+    "nota": "água do gelo"
+   },
+   {
+    "linha": "Q_gelo = 80M + 50M = 130M",
+    "nota": "gelo recebe"
+   },
+   {
+    "linha": "2100 = 800 + 130M",
+    "nota": "cedido = recebido"
+   },
+   {
+    "linha": "2100 − 800 = 130M",
+    "nota": "isola o gelo"
+   },
+   {
+    "linha": "M = 1300/130 = 10 g",
+    "nota": "massa de gelo"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0058"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P7f1d61d2": {
+  "n": "26",
+  "conceito": "Relações c = λ · f, v = c ÷ n e λ_meio = λ ÷ n para uma onda de luz que muda de meio.",
+  "equivocos": {
+   "A": "F09.4:descartou-v-igual-c-sobre-n",
+   "C": "F09.4:lambda-aumenta-no-meio",
+   "D": "F09.4:errou-potencia-de-dez-na-frequencia",
+   "E": "F09.4:lambda-aumenta-no-meio"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Com a velocidade e o comprimento de onda no vácuo, a frequência sai de c = λ · f. Ao entrar num meio de índice n, a frequência não muda; a velocidade e o comprimento de onda ficam divididos por n. Cada afirmação é uma conta curta.",
+    "formulas": [
+     "c = λ · f → f = c ÷ λ",
+     "v = c ÷ n",
+     "λ_meio = λ ÷ n (a frequência não muda)"
+    ],
+    "simbolos": [
+     [
+      "λ",
+      "comprimento de onda"
+     ],
+     [
+      "f",
+      "frequência"
+     ],
+     [
+      "c",
+      "velocidade da luz no vácuo, 3,0 × 10⁸ m/s"
+     ],
+     [
+      "n",
+      "índice de refração do meio"
+     ]
+    ]
+   },
+   "pista": "Calcule a frequência primeiro: ela é a mesma no vácuo e no meio.",
+   "passos": [
+    {
+     "faz": "Teste a afirmação I",
+     "conta": "f = c/λ → f = (3,0 × 10⁸)/(6,0 × 10⁻⁷) → f = 5,0 × 10¹⁴ Hz",
+     "porque": "3/6 = 0,5 e 10⁸/10⁻⁷ = 10¹⁵; 0,5 × 10¹⁵ = 5,0 × 10¹⁴ Hz. I é verdadeira.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a afirmação II",
+     "conta": "v = c/n → v = 3,0 × 10⁸ × 3/5 → v = 1,8 × 10⁸ m/s",
+     "porque": "Dividir por 5/3 é multiplicar por 3/5. II é verdadeira.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a afirmação III",
+     "conta": "λ_meio = λ/n → λ_meio = 6,0 × 10⁻⁷ × 3/5 → λ_meio = 3,6 × 10⁻⁷ m ≠ 1,0 × 10⁻⁶ m",
+     "porque": "No meio mais refringente o comprimento de onda diminui; 1,0 × 10⁻⁶ m seria maior que no vácuo. III é falsa.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Junte as conclusões",
+     "conta": "I e II verdadeiras, III falsa → alternativa B",
+     "porque": "Só a B traz exatamente I e II.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — Apenas as afirmações I e II são verdadeiras.",
+   "checagem": "Confira a III pelo meio: v = λ_meio · f → λ_meio = (1,8 × 10⁸)/(5,0 × 10¹⁴) = 3,6 × 10⁻⁷ m. Bate com λ ÷ n, e não com 1,0 × 10⁻⁶ m.",
+   "erradas": {
+    "A": "Descarta a II, que é verdadeira: v = (3,0 × 10⁸)/(5/3) = 1,8 × 10⁸ m/s.",
+    "C": "Aceita a III: 1,0 × 10⁻⁶ m é maior que λ no vácuo; o certo é (6,0 × 10⁻⁷)/(5/3) = 3,6 × 10⁻⁷ m.",
+    "D": "Descarta a I, verdadeira (f = 5,0 × 10¹⁴ Hz), e aceita a III, falsa (λ no meio = 3,6 × 10⁻⁷ m).",
+    "E": "Aceita a III, falsa: no meio de índice 5/3 o comprimento de onda cai para 3,6 × 10⁻⁷ m, não sobe para 1,0 × 10⁻⁶ m."
+   },
+   "armadilha": "Achar que o comprimento de onda aumenta no meio: com f fixa e v menor, λ diminui na mesma proporção.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Quais afirmações sobre frequência, velocidade e comprimento de onda estão certas.",
+    "chave": "f = c ÷ λ não muda com o meio; v e λ ficam divididos por n.",
+    "cuidado": "Dividir por 5/3 é multiplicar por 3/5, e λ no meio fica menor."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pela razão",
+    "ideia": "No meio, v e λ caem na mesma razão 3/5: 3,0 → 1,8 (×10⁸) e 6,0 → 3,6 (×10⁻⁷); a III, com 10,0 × 10⁻⁷, cresce e por isso é falsa."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "f = (3,0 × 10⁸)/(6,0 × 10⁻⁷) = 5,0 × 10¹⁴ Hz",
+    "nota": "I verdadeira"
+   },
+   {
+    "linha": "v = 3,0 × 10⁸ × 3/5 = 1,8 × 10⁸ m/s",
+    "nota": "II verdadeira"
+   },
+   {
+    "linha": "λ_meio = 6,0 × 10⁻⁷ × 3/5 = 3,6 × 10⁻⁷ m",
+    "nota": "III falsa → B"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0060"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pf1069068": {
+  "n": "23",
+  "conceito": "Proporcionalidade na lei de Coulomb: efeito de mudar as cargas e a distância ao mesmo tempo.",
+  "equivocos": {
+   "B": "F11.2:fator-sem-origem-na-formula",
+   "C": "F11.2:fator-em-uma-carga-so",
+   "D": "F11.2:fator-sem-origem-na-formula",
+   "E": "F11.2:so-efeito-da-distancia"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Em questão de proporção, não é preciso o valor de k nem de Q: compare a força nova com a antiga pela fórmula. A força é proporcional ao produto das cargas e inversamente proporcional ao quadrado da distância. Os dois fatores da questão foram escolhidos para se compensar.",
+    "formulas": [
+     "F = k · Q · Q / D²"
+    ],
+    "simbolos": [
+     [
+      "Q",
+      "módulo da carga de cada partícula"
+     ],
+     [
+      "D",
+      "distância entre as cargas"
+     ],
+     [
+      "k",
+      "constante de Coulomb"
+     ]
+    ]
+   },
+   "pista": "Veja quanto muda o numerador (Q · Q) e quanto muda o denominador (D²), separadamente.",
+   "passos": [
+    {
+     "faz": "Calcule o novo numerador",
+     "conta": "Q · Q → (0,01Q) · (0,01Q) = 10⁻⁴ · Q²",
+     "porque": "Cada uma das duas cargas é multiplicada por 0,01; o produto fica multiplicado por 0,01² = 10⁻⁴.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o novo denominador",
+     "conta": "D² → (D/100)² = D²/10⁴ = 10⁻⁴ · D²",
+     "porque": "Dividir a distância por 100 divide o quadrado por 100² = 10⁴.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare as forças",
+     "conta": "F' = k · 10⁻⁴Q² / (10⁻⁴D²) → os 10⁻⁴ se cancelam → F' = kQ²/D² = F",
+     "porque": "O fator do numerador e o do denominador são iguais e se cancelam.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "F' = F = 0,010 N → alternativa A",
+     "porque": "A força não muda.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — 0,010 N (a força não muda).",
+   "checagem": "Pense em etapas: só reduzir as cargas a 1 % divide a força por 10⁴ (0,010 N → 10⁻⁶ N); só aproximar 100 vezes multiplica por 10⁴. As duas mudanças juntas devolvem 0,010 N.",
+   "erradas": {
+    "B": "0,10 N não confere: exigiria que a força ficasse 10 vezes maior, mas os fatores da questão são 10⁻⁴ nas cargas e 10⁴ na distância, que só geram potências de 10⁴.",
+    "C": "1,0 N sai de multiplicar por 0,01 só uma carga (fator 10⁻²) e usar o quadrado da distância (fator 10⁴): 0,010 × 10² = 1,0 N.",
+    "D": "10 N não confere: exigiria um fator 10³, que não sai da combinação de 10⁻⁴ (cargas) com 10⁴ (distância ao quadrado).",
+    "E": "100 N sai de aplicar só o efeito da distância (D² cai 10⁴ vezes: 0,010 × 10⁴ = 100) e esquecer que as cargas também foram reduzidas."
+   },
+   "armadilha": "As duas cargas mudam: o produto Q · Q cai 10⁴ vezes, e é isso que compensa a distância ao quadrado.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A nova força quando as cargas são multiplicadas por 0,01 e a distância dividida por 100.",
+    "chave": "Q · Q cai 10⁴ vezes e D² cai 10⁴ vezes: a força fica igual.",
+    "cuidado": "Aplicar o fator nas duas cargas e elevar a distância ao quadrado."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "em etapas",
+    "ideia": "Reduzir as cargas divide a força por 10⁴; aproximar 100 vezes multiplica por 10⁴; o resultado volta a 0,010 N."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "F = kQ²/D²",
+    "nota": "lei de Coulomb"
+   },
+   {
+    "linha": "Q → 0,01Q: Q² → 10⁻⁴ · Q²",
+    "nota": "o fator entra nas duas cargas"
+   },
+   {
+    "linha": "D → D/100: D² → 10⁻⁴ · D²",
+    "nota": "a distância entra ao quadrado"
+   },
+   {
+    "linha": "F' = k·10⁻⁴Q²/(10⁻⁴D²) → F' = F = 0,010 N",
+    "nota": "os 10⁻⁴ se cancelam"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0063"
+  }
+ },
+ "Pa3fd2919": {
+  "n": "27",
+  "conceito": "Em série a corrente é a mesma, então a potência de cada parte é proporcional à resistência; o paralelo de N resistores iguais vale R/N.",
+  "equivocos": {
+   "A": "F11.6:fracao-de-potencia-nao-fecha",
+   "B": "F11.6:fracao-de-potencia-nao-fecha",
+   "D": "F11.6:fracao-de-potencia-nao-fecha",
+   "E": "F11.6:fracao-de-potencia-nao-fecha"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A lâmpada e o conjunto em paralelo estão em série: a mesma corrente passa pelos dois. Com a mesma corrente, P = R·i² cresce com a resistência, então a fração da potência da lâmpada é a fração da resistência dela no total. N resistores iguais de 6 kΩ em paralelo valem 6/N kΩ. A tensão de 12 V nem precisa entrar.",
+    "formulas": [
+     "P = R·i²",
+     "série, mesma i: P_lâmpada/P_total = R_lâmpada/R_total",
+     "paralelo de N iguais: R_p = R/N"
+    ],
+    "simbolos": [
+     [
+      "kΩ",
+      "quiloohm, 1 000 Ω"
+     ],
+     [
+      "R_p",
+      "resistência equivalente do conjunto em paralelo"
+     ],
+     [
+      "N",
+      "número de resistores em paralelo"
+     ]
+    ]
+   },
+   "pista": "Com a mesma corrente na lâmpada e no conjunto, a porcentagem da potência é a porcentagem de quê?",
+   "passos": [
+    {
+     "faz": "Troque potência por resistência",
+     "conta": "P_lâmpada/P_total = 0,4 → R_lâmpada/R_total = 0,4",
+     "porque": "Em série a corrente é a mesma, e com P = R·i² o i² se cancela na razão.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a resistência total",
+     "conta": "1,0/R_total = 0,4 → R_total = 1,0/0,4 = 2,5 kΩ",
+     "porque": "A lâmpada tem 1,0 kΩ e é 40% do total.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o paralelo e o N",
+     "conta": "R_p = 2,5 − 1,0 = 1,5 kΩ → 6/N = 1,5 → N = 6/1,5 = 4",
+     "porque": "O total da série é a lâmpada mais o paralelo; N resistores iguais de 6 kΩ em paralelo valem 6/N.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ligue à alternativa",
+     "conta": "N = 4",
+     "porque": "Corresponde à alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — 4 resistores.",
+   "checagem": "Com os 12 V: R_total = 2,5 kΩ dá i = 4,8 mA. A lâmpada dissipa 1 000·(0,0048)² = 23,04 mW, e a bateria fornece 12·0,0048 = 57,6 mW; 23,04/57,6 = 0,4, os 40% do enunciado.",
+   "erradas": {
+    "A": "Não confere: com 2 resistores, R_p = 3 kΩ, R_total = 4 kΩ e a lâmpada ficaria com 1/4 = 25% da potência.",
+    "B": "Não confere: com 3 resistores, R_p = 2 kΩ, R_total = 3 kΩ e a lâmpada ficaria com 1/3, cerca de 33%.",
+    "D": "Não confere: com 5 resistores, R_p = 1,2 kΩ, R_total = 2,2 kΩ e a lâmpada ficaria com 1/2,2, cerca de 45%.",
+    "E": "Não confere: com 6 resistores, R_p = 1 kΩ, igual à lâmpada, que ficaria com 50% da potência."
+   },
+   "armadilha": "Achar que precisa da corrente ou da tensão: em série a fração da potência é a fração da resistência, e os 12 V não mudam o N.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Quantos resistores de 6 kΩ em paralelo fazem a lâmpada de 1 kΩ, em série com eles, ficar com 40% da potência.",
+    "chave": "40% da potência = 40% da resistência: R_total = 2,5 kΩ, R_p = 1,5 kΩ = 6/N, N = 4.",
+    "cuidado": "Somar a lâmpada ao paralelo no total e usar R/N para o paralelo de iguais."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pela tensão",
+    "ideia": "Em série, P = U·i com i comum: a lâmpada fica com 40% dos 12 V = 4,8 V, o paralelo com 7,2 V; i = 4,8 mA e R_p = 7,2/4,8 = 1,5 kΩ, N = 4."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "R_lâmpada/R_total = 0,4",
+    "nota": "mesma corrente: P proporcional a R"
+   },
+   {
+    "linha": "R_total = 1,0/0,4 = 2,5 kΩ",
+    "nota": "isola R_total"
+   },
+   {
+    "linha": "R_p = 2,5 − 1,0 = 1,5 kΩ",
+    "nota": "tira a lâmpada"
+   },
+   {
+    "linha": "6/N = 1,5 → N = 6/1,5 = 4",
+    "nota": "paralelo de N iguais"
+   }
+  ],
+  "visual": null,
+  "fontes": [
+   {
+    "nome": "Prova PUC-Rio 2020, 2º dia, grupo 4",
+    "url": "https://www.puc-rio.br/vestibular/repositorio/provas/2020/download/PUC2020-2oDIA_TARDE_GRUPO4.pdf"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0076"
+  }
+ }
+}

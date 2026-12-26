@@ -1,0 +1,441 @@
+{
+ "Pe15f79be": {
+  "n": "4",
+  "conceito": "Volume de cilindros com conversão de unidades; m³ para litros.",
+  "equivocos": {
+   "A": "M11.5:contou-uma-caixa",
+   "B": "M11.5:contou-uma-caixa",
+   "C": "M11.5:esqueceu-os-canos",
+   "E": "M11.5:contou-um-cano-a-mais"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Cada caixa é um cilindro de raio 0,9 m e altura 2 m; cada cano é um cilindro de raio 0,02 m (40 mm de diâmetro) e comprimento 1,5 m. Some cinco caixas e quatro canos e converta: 1 m³ = 1 000 L.",
+    "formulas": [
+     "volume do cilindro = π r² h",
+     "1 m³ = 1000 L",
+     "40 mm = 0,04 m"
+    ],
+    "simbolos": []
+   },
+   "pista": "Converta todas as medidas para metros antes de calcular.",
+   "passos": [
+    {
+     "faz": "Calcule o volume de uma caixa (volume do cilindro = π × r² × h)",
+     "conta": "r = 1,80/2 → r = 0,9 | V = 3 × 0,9² × 2 → V = 3 × 0,81 × 2 → V = 4,86",
+     "porque": "Cada caixa é um cilindro de 1,80 m de diâmetro e 2,00 m de altura, e a prova manda usar π = 3. O raio é metade do diâmetro; o volume sai em m³.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Cinco caixas",
+     "conta": "5 × 4,86 = 24,3 m³ = 24300 L",
+     "porque": "1 m³ = 1 000 L.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o volume dos quatro canos",
+     "conta": "r = 0,04/2 → r = 0,02 | 4 × 3 × 0,02² × 1,5 → 4 × 3 × 0,0004 × 1,5 → 0,0072 m³ = 7,2 L",
+     "porque": "Cada cano também é um cilindro: 40 mm de diâmetro (40 mm = 0,04 m, porque 1 m = 1 000 mm) e 1,5 m de comprimento, que faz o papel da altura. São quatro canos, todos cheios.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some",
+     "conta": "24300 + 7,2 = 24307,2",
+     "porque": "A capacidade é a água das caixas mais a dos canos, todos cheios, em litros. É a alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — 24.307,2",
+   "checagem": "Conte os canos pela parte decimal: 24.307,2 − 24.300 = 7,2 L = 4 × 1,8 L, quatro canos; a E (24.309,0) daria 9 L, cinco canos, e cinco caixas lado a lado têm só quatro ligações.",
+   "erradas": {
+    "A": "4.860,0 é uma caixa só, sem canos.",
+    "B": "4.861,8 é uma caixa e um cano.",
+    "C": "24.300,0 são as cinco caixas, sem os canos.",
+    "E": "24.309,0 sai de contar cinco canos (5 × 1,8 = 9 L); são quatro."
+   },
+   "armadilha": "Achar que cada caixa tem seu cano e contar cinco canos: 24 300 + 5 × 1,8 = 24 309,0 L, alternativa E. Cinco caixas uma ao lado da outra são ligadas por quatro canos, como diz o enunciado.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A capacidade total em litros.",
+    "chave": "5 × 4 860 + 4 × 1,8 = 24 307,2 L.",
+    "cuidado": "Converta mm em m e conte os canos certos."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "em decímetros",
+    "ideia": "Caixa: 3 × 9² × 20 = 4 860 dm³; cano: 3 × 0,2² × 15 = 1,8 dm³; 5 × 4 860 + 4 × 1,8 = 24 307,2 L."
+   }
+  ],
+  "quadro": [],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-12",
+   "lote": "mat-0030"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P6b888600": {
+  "n": "5",
+  "conceito": "Combinação em cada grupo de produtos e princípio multiplicativo.",
+  "equivocos": {
+   "A": "M13.1:misturou-os-tipos",
+   "B": "M13.1:misturou-os-tipos",
+   "C": "M13.1:usou-arranjo-em-vez-de-combinacao",
+   "E": "M13.1:somou-opcoes-e-escolhas"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Dentro do boxe, a ordem dos produtos não importa: escolher as máscaras A e B é o mesmo que escolher B e A. Por isso cada tipo é uma combinação. Os três tipos são escolhas independentes: multiplique.",
+    "formulas": [
+     "C(n, p) = n!/(p!(n − p)!)",
+     "escolhas independentes: multiplica"
+    ],
+    "simbolos": []
+   },
+   "pista": "A ordem dos produtos dentro do boxe muda o boxe?",
+   "passos": [
+    {
+     "faz": "Máscaras",
+     "conta": "2 de 5: C(5, 2)",
+     "porque": "C(5, 2) é a combinação: quantos grupos de 2 se formam com 5 opções, sem ordem. Trocar duas máscaras de lugar não muda o boxe. (O arranjo, A, é a escolha em que a ordem importa.)",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Hidratantes e perfumes",
+     "conta": "3 de 10: C(10, 3) | 2 de 15: C(15, 2)",
+     "porque": "Mesmo raciocínio: 3 hidratantes entre 10 e 2 perfumes entre 15, sem ordem.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Multiplique",
+     "conta": "C(5, 2) × C(10, 3) × C(15, 2)",
+     "porque": "Cada escolha de máscaras combina com qualquer escolha de hidratantes e de perfumes, então as três se multiplicam (princípio multiplicativo). Nas alternativas o ponto indica multiplicação: é a alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — C5, 2 · C10, 3 · C15, 2.",
+   "checagem": "Teste pequeno: com 3 máscaras (X, Y, Z) e 2 por boxe, a lista dá XY, XZ, YZ: 3 = C(3, 2). Já A(3, 2) = 6 contaria XY e YX como boxes diferentes.",
+   "erradas": {
+    "A": "A30, 7 escolhe 7 produtos quaisquer dos 30, com ordem: ignora que são 2, 3 e 2 de cada tipo e conta a ordem.",
+    "B": "C30, 7 escolhe 7 dos 30 sem separar os tipos: aceitaria um boxe com 7 perfumes.",
+    "C": "Arranjos contam a ordem dentro de cada tipo, mas trocar duas máscaras de lugar não muda o boxe.",
+    "E": "A7, 2 · A13, 3 · A17, 2 soma as opções com as escolhas (5 + 2, 10 + 3, 15 + 2), o que não tem sentido, e ainda usa arranjo, que conta a ordem."
+   },
+   "armadilha": "Usar arranjo, alternativa C: dentro do boxe não existe primeira ou segunda máscara, então cada tipo é combinação.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A expressão para o número de boxes.",
+    "chave": "C(5, 2) × C(10, 3) × C(15, 2).",
+    "cuidado": "Ordem não importa: combinação."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "arranjo dividido",
+    "ideia": "Conte com ordem (A5, 2 · A10, 3 · A15, 2) e divida pelas ordens internas 2! · 3! · 2!: chega ao mesmo produto de combinações."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "2 de 5: C(5, 2)",
+    "nota": "máscaras"
+   },
+   {
+    "linha": "3 de 10: C(10, 3) | 2 de 15: C(15, 2)",
+    "nota": "hidratantes e perfumes"
+   },
+   {
+    "linha": "C(5, 2) × C(10, 3) × C(15, 2)",
+    "nota": "boxe"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-12",
+   "lote": "mat-0034"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pc3320152": {
+  "n": "1",
+  "conceito": "Contagem com dupla contagem: tipos simples e duplos.",
+  "equivocos": {
+   "A": "M13.6:sem-origem-identificada",
+   "B": "M13.6:respondeu-os-duplos",
+   "D": "M13.6:sem-origem-identificada",
+   "E": "M13.6:respondeu-o-total"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Somando a lista dos 17 tipos, cada pokémon de tipo único é contado 1 vez e cada um de tipagem dupla, 2 vezes. A soma menos 151 dá quantos têm tipagem dupla.",
+    "formulas": [
+     "soma da lista = únicos + 2 × duplos"
+    ],
+    "simbolos": []
+   },
+   "pista": "Quanto dá a soma das quantidades dos 17 tipos?",
+   "passos": [
+    {
+     "faz": "Soma da lista",
+     "conta": "33 + 32 + 22 + 19 + 14 + 14 + 14 + 12 + 12 + 11 + 9 + 8 + 5 + 5 + 3 + 3 + 2 = 218",
+     "porque": "Cada pokémon tem um ou dois tipos. Somando a lista, cada pokémon de tipo único é contado 1 vez e cada pokémon de tipagem dupla, 2 vezes (aparece nos dois tipos dele).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Duplos",
+     "conta": "218 − 151 = 67",
+     "porque": "Se cada pokémon fosse contado uma vez, a soma daria 151; os 67 a mais são a segunda contagem de cada duplo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Únicos",
+     "conta": "151 − 67 = 84",
+     "porque": "Total menos os de tipagem dupla dá os de tipo único: alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — 84.",
+   "checagem": "Teste a vizinha: com 67 de tipo único haveria 84 de tipagem dupla, e a lista somaria 67 + 2 × 84 = 235, não 218. Só 84 únicos e 67 duplos fecham as duas contas: 151 pokémons e 218 na lista.",
+   "erradas": {
+    "A": "17 é o número de tipos, não de pokémons.",
+    "B": "67 são os pokémons de tipagem dupla.",
+    "D": "134 = 2 × 67, as aparições dos duplos na lista.",
+    "E": "151 é o total da geração."
+   },
+   "armadilha": "218 − 151 = 67 são os de tipagem dupla; parar aí leva à alternativa B. A pergunta é dos de tipo único, 151 − 67 = 84.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Quantos têm só uma tipagem.",
+    "chave": "218 − 151 = 67 duplos; 151 − 67 = 84.",
+    "cuidado": "Duplos aparecem duas vezes na lista."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "sistema",
+    "ideia": "u + d = 151 e u + 2d = 218: subtraindo, d = 67 e u = 84."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "218",
+    "nota": "soma"
+   },
+   {
+    "linha": "218 − 151 = 67",
+    "nota": "duplos"
+   },
+   {
+    "linha": "151 − 67 = 84",
+    "nota": "únicos"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-12",
+   "lote": "mat-0037"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P2def4ec4": {
+  "n": "3",
+  "conceito": "Mediana de 20 valores calculados de uma tabela.",
+  "equivocos": {
+   "A": "M14.1:nao-ordenou",
+   "B": "M14.1:nao-ordenou",
+   "C": "M14.1:pegou-so-um-valor-central",
+   "E": "M14.1:sem-origem-identificada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Calcule o saldo (pró − contra) dos 20 times, ordene e tire a média do 10.º e do 11.º valores.",
+    "formulas": [
+     "mediana de 20 valores = média do 10.º e do 11.º"
+    ],
+    "simbolos": []
+   },
+   "pista": "Calcule o saldo dos 20 times e ponha os saldos em ordem crescente.",
+   "passos": [
+    {
+     "faz": "Saldos",
+     "conta": "30, 27, 19, 14, 17, 10, 9, 0, 2, −13, −7, −7, −6, −6, −11, −4, −6, −19, −29, −20",
+     "porque": "Saldo = gols pró − gols contra, time a time, na ordem da tabela: Botafogo 59 − 29 = 30, Palmeiras 60 − 33 = 27, e assim até o Cuiabá, 29 − 49 = −20. Saldo negativo quer dizer que o time sofreu mais gols do que marcou.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ordene",
+     "conta": "−29, −20, −19, −13, −11, −7, −7, −6, −6, −6, −4, 0, 2, 9, 10, 14, 17, 19, 27, 30",
+     "porque": "A mediana é o valor do meio da lista em ordem crescente. Com 20 saldos (número par), é a média dos dois do meio: o 10.º (−6) e o 11.º (−4).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Mediana",
+     "conta": "(−6 − 4)/2 = −5",
+     "porque": "A mediana é a média dos dois saldos centrais: −5, alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — –5.",
+   "checagem": "A soma dos 20 saldos tem de dar 0, porque todo gol marcado por um time é sofrido por outro: os positivos somam 128 e os negativos −128, o que confirma a leitura da tabela. Como há 11 saldos negativos, o 10.º e o 11.º valores ordenados são os dois maiores negativos, −6 e −4.",
+   "erradas": {
+    "A": "−13 é o saldo do Vasco (10.º colocado), não a mediana dos saldos.",
+    "B": "−10 = (−13 − 7)/2: média dos saldos do Vasco e do Vitória (10.º e 11.º colocados), sem ordenar os saldos.",
+    "C": "−6 é só o 10.º valor; falta fazer a média com o 11.º (−4).",
+    "E": "Sai de confundir mediana com média: todo gol marcado por um time é sofrido por outro, então os 20 saldos somam 0 e a média é 0/20 = 0. A mediana é o valor do meio da lista ordenada: (−6 − 4)/2 = −5."
+   },
+   "armadilha": "Pegar o saldo dos times do meio da classificação, Vasco (10.º, −13) e Vitória (11.º, −7), sem ordenar os saldos: (−13 − 7)/2 = −10, alternativa B. Em ordem crescente, os centrais são −6 e −4, e a mediana é −5.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A mediana dos saldos.",
+    "chave": "(−6 − 4)/2 = −5",
+    "cuidado": "Ordene os saldos, não a classificação."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "contagem pelo limite",
+    "ideia": "Quantos saldos são ≤ −6? Dez (−29, −20, −19, −13, −11, −7, −7, −6, −6, −6). Quantos ≥ −4? Dez. A mediana fica entre −6 e −4."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "(−6 − 4)/2 = −5",
+    "nota": "mediana"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-12",
+   "lote": "mat-0038"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pcd72c3c6": {
+  "n": "2",
+  "conceito": "Somar a PG 1 + 2 + 4 + ... das 64 casas do tabuleiro.",
+  "equivocos": {
+   "A": "M07.3:ultimo-termo-no-lugar-da-soma",
+   "B": "M07.3:numero-de-termos-errado",
+   "C": "M07.3:numero-de-termos-errado",
+   "E": "M07.3:somou-pg-como-pa"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Cada casa recebe o dobro da anterior: 1, 2, 4, ..., uma PG de razão 2. A casa 64 recebe 2^63 grãos, mas a pergunta é o total, a soma das 64 casas. A soma de 1 + 2 + ... + 2^(n−1) é 2^n − 1.",
+    "formulas": [
+     "casa n recebe 2^(n−1) grãos",
+     "soma da PG: S_n = a1·(q^n − 1)/(q − 1)"
+    ],
+    "simbolos": [
+     [
+      "PG",
+      "progressão geométrica: cada termo é o anterior vezes a razão"
+     ],
+     [
+      "q",
+      "razão da PG, aqui 2"
+     ]
+    ]
+   },
+   "pista": "Separe o que vai na última casa do total de todas as casas.",
+   "passos": [
+    {
+     "faz": "Identifique a PG",
+     "conta": "a1 = 1 | q = 2/1 = 2 | n = 64",
+     "porque": "Começa com 1 grão e vai dobrando: é uma PG (progressão geométrica, cada termo é o anterior vezes a mesma razão q), com 64 termos, um por casa.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Aplique a soma da PG",
+     "conta": "S_64 = 1 × (2^64 − 1)/(2 − 1) = 2^64 − 1",
+     "porque": "A soma dos n primeiros termos de uma PG é S_n = a1 × (q^n − 1)/(q − 1). Com a1 = 1, q = 2 e n = 64, o denominador 2 − 1 = 1 some.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ligue à alternativa",
+     "conta": "",
+     "porque": "O total é 2^64 − 1: alternativa D. Bate com o número do título citado, 18.446.744.073.709.551.615.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — 2^64 − 1 grãos",
+   "checagem": "Veja o padrão em casas poucas: 1 = 2 − 1; 1 + 2 = 3 = 2² − 1; 1 + 2 + 4 = 7 = 2³ − 1. O total de n casas é sempre 2^n − 1, e para 64 casas é 2^64 − 1 = 18.446.744.073.709.551.615, o número do título do texto.",
+   "erradas": {
+    "A": "2^63 sai de responder só a casa 64: 2^(64−1) = 2^63 é o que vai na última casa, não o total das 64.",
+    "B": "2^7 − 1 = 127 sai de parar quando a casa recebe 64 grãos: 1 + 2 + 4 + ... + 64 = 127. Mas 64 é o número de casas; a última casa recebe 2^63 grãos.",
+    "C": "2^5 + 1 = 33 não confere: só a casa 7 já recebe 2^6 = 64 grãos, mais que 33.",
+    "E": "Sai de somar como se os números crescessem de um valor fixo, com a fórmula da PA: (primeiro + último) × 64/2 = (1 + 2^63) × 32 = 2^5 × (2^63 + 1). Mas os grãos dobram a cada casa: 1 + 2 + 4 + … + 2^63 = 2^64 − 1."
+   },
+   "armadilha": "Responder 2^63, alternativa A: esse é só o que vai na casa 64; o total soma as 64 casas e dá 2^64 − 1.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A expressão do total de grãos nas 64 casas.",
+    "chave": "PG 1, 2, 4, ... de razão 2; S_64 = 2^64 − 1.",
+    "cuidado": "Não confunda o último termo (2^63) com a soma."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "padrão",
+    "ideia": "1 = 2¹ − 1, 1 + 2 = 2² − 1, 1 + 2 + 4 = 2³ − 1: com 64 casas, 2^64 − 1."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "a1 = 1 | q = 2/1 = 2 | n = 64",
+    "nota": "dados da PG"
+   },
+   {
+    "linha": "S_64 = 1 × (2^64 − 1)/(2 − 1) = 2^64 − 1",
+    "nota": "soma da PG; o denominador vale 1"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0075"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ }
+}

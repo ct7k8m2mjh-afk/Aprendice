@@ -1,0 +1,1438 @@
+{
+ "Pd5b9e245": {
+  "n": "39",
+  "conceito": "Polígonos convexos: lados iguais não garantem regularidade; soma dos ângulos internos com ângulos em progressão aritmética.",
+  "equivocos": {
+   "A": "M08.4:lados-iguais-implica-regular",
+   "C": "M08.4:ignorou-limite-de-180-no-convexo",
+   "D": "M08.4:ignorou-limite-de-180-no-convexo",
+   "E": "M08.4:nao-usou-soma-da-pa"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Cada afirmação se testa com uma ferramenta: a I cai com um contraexemplo; a II e a III usam a soma dos ângulos internos e a soma da PA. Num polígono convexo, todo ângulo interno é menor que 180°, e é isso que derruba a III.",
+    "formulas": [
+     "soma dos ângulos internos = (n − 2) × 180°",
+     "soma da PA = (a₁ + aₙ) × n/2",
+     "aₙ = a₁ + (n − 1) × r"
+    ],
+    "simbolos": [
+     [
+      "PA",
+      "progressão aritmética: cada termo é o anterior mais a razão r"
+     ],
+     [
+      "a₁, aₙ",
+      "menor e maior ângulo da lista"
+     ],
+     [
+      "n",
+      "número de lados"
+     ],
+     [
+      "convexo",
+      "polígono com todos os ângulos internos menores que 180°"
+     ]
+    ]
+   },
+   "pista": "Para a I, procure um quadrilátero de lados iguais que não seja quadrado. Para a II e a III, junte a soma dos ângulos com a soma da PA.",
+   "passos": [
+    {
+     "faz": "Teste a I com um contraexemplo",
+     "conta": "losango de ângulos 60°, 120°, 60°, 120°: 4 lados iguais, ângulos diferentes",
+     "porque": "Polígono regular exige lados iguais e ângulos iguais. O losango que não é quadrado tem só a primeira condição, então a I é falsa.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Some os ângulos do hexágono",
+     "conta": "(6 − 2) × 180° = 720°",
+     "porque": "Traçando as diagonais que saem de um vértice, o polígono de n lados se divide em n − 2 triângulos, cada um com 180°: a soma dos ângulos internos é (n − 2) × 180°. Vale para qualquer polígono convexo de 6 lados, regular ou não.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Use a soma da PA na II",
+     "conta": "(a₁ + a₆) × 6/2 = 720° → (a₁ + a₆) × 3 = 720° → a₁ + a₆ = 720°/3 → a₁ + a₆ = 240°",
+     "porque": "Numa PA (progressão aritmética: cada termo é o anterior mais um valor fixo, a razão), a soma dos termos é (primeiro + último) × número de termos/2, qualquer que seja a razão. Então a II é verdadeira.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a III com 100 lados",
+     "conta": "(a₁ + a₁₀₀) × 100/2 = (100 − 2) × 180° → (a₁ + a₁₀₀) × 50 = 17640° → a₁ + a₁₀₀ = 17640°/50 → a₁ + a₁₀₀ = 352,8° | a₁₀₀ = a₁ + 99 × 1° → a₁₀₀ − a₁ = 99° | 2a₁₀₀ = 352,8° + 99° → a₁₀₀ = 451,8°/2 → a₁₀₀ = 225,9°",
+     "porque": "A soma dos ângulos internos do polígono de 100 lados é (100 − 2) × 180°. Pelo termo geral da PA, aₙ = a₁ + (n − 1) × r: com razão 1°, o maior ângulo fica 99° acima do menor. Somando as duas equações, o a₁ se cancela e sobra 2a₁₀₀. O maior ângulo daria 225,9°, mas num polígono convexo (sem nenhuma ponta virada para dentro) todo ângulo interno é menor que 180°: a III é falsa.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ligue à alternativa",
+     "conta": "",
+     "porque": "A I e a III são falsas, e só a II vale sempre: alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — apenas II.",
+   "checagem": "Confira a II com um caso concreto: ângulos 115°, 117°, 119°, 121°, 123°, 125° (PA de razão 2) somam 720° e 115° + 125° = 240°. Na III, mesmo o menor ângulo, 126,9°, já obriga o maior a 225,9°.",
+   "erradas": {
+    "A": "Apenas I não confere: o losango de ângulos 60° e 120° tem lados iguais e não é regular; e a II é verdadeira.",
+    "C": "Apenas III não confere: na III o maior ângulo daria 225,9°, acima de 180°, e o polígono não seria convexo.",
+    "D": "Apenas II e III sai de aceitar a III sem testar o limite de 180°: a soma fecha, mas o maior ângulo, 225,9°, não cabe num polígono convexo.",
+    "E": "Nenhuma não confere: a II vale para qualquer PA, pois a₁ + a₆ = 720°/3 = 240°."
+   },
+   "armadilha": "Aceitar a III porque a soma da PA fecha, sem testar o limite de 180°, leva à alternativa D (apenas II e III). O maior ângulo daria 225,9°, impossível num polígono convexo.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Quais afirmações sobre polígonos convexos são sempre verdadeiras.",
+    "chave": "Soma dos ângulos (n − 2) × 180° com soma da PA (a₁ + aₙ) × n/2; contraexemplo do losango para a I.",
+    "cuidado": "Num polígono convexo, nenhum ângulo interno chega a 180°: confira o maior termo da PA."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "termo médio",
+    "ideia": "Na II, os ângulos da PA têm média 720°/6 = 120°, e o menor mais o maior é o dobro da média: 240°."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "losango de ângulos 60°, 120°, 60°, 120°: 4 lados iguais, ângulos diferentes",
+    "nota": "I falsa"
+   },
+   {
+    "linha": "(6 − 2) × 180° = 720°",
+    "nota": "soma do hexágono"
+   },
+   {
+    "linha": "(a₁ + a₆) × 6/2 = 720° → (a₁ + a₆) × 3 = 720° → a₁ + a₆ = 720°/3 → a₁ + a₆ = 240°",
+    "nota": "II verdadeira"
+   },
+   {
+    "linha": "(a₁ + a₁₀₀) × 100/2 = (100 − 2) × 180° → (a₁ + a₁₀₀) × 50 = 17640° → a₁ + a₁₀₀ = 17640°/50 → a₁ + a₁₀₀ = 352,8°",
+    "nota": "soma com 100 lados"
+   },
+   {
+    "linha": "2a₁₀₀ = 352,8° + 99° → a₁₀₀ = 451,8°/2 → a₁₀₀ = 225,9°",
+    "nota": "maior que 180°: III falsa"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "mat-0061"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pbf2d4c76": {
+  "n": "47",
+  "conceito": "Equação trigonométrica resolvida pela fórmula do cosseno da soma e pela limitação de seno e cosseno a [−1, 1].",
+  "equivocos": {
+   "B": "M10.5:exigiu-so-uma-das-condicoes",
+   "C": "M10.5:exigiu-so-uma-das-condicoes",
+   "D": "M10.5:exigiu-so-uma-das-condicoes",
+   "E": "M10.5:exigiu-so-uma-das-condicoes"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Distribua o cos(x) e reagrupe: cos x·cos(x/3) − sen x·sen(x/3) é o cosseno da soma, cos(4x/3), e 2 sen x·cos x é sen(2x). A equação vira cos(4x/3) + sen(2x) = 2. Como cada parcela vale no máximo 1, a soma só dá 2 se as duas valerem 1 no mesmo x.",
+    "formulas": [
+     "cos(a + b) = cos a × cos b − sen a × sen b",
+     "sen(2x) = 2 sen x × cos x",
+     "cos e sen ficam entre −1 e 1"
+    ],
+    "simbolos": [
+     [
+      "I = ]−4π, 4π[",
+      "intervalo aberto: de −4π a 4π, sem as pontas"
+     ],
+     [
+      "k, m",
+      "números inteiros que contam as voltas"
+     ]
+    ]
+   },
+   "pista": "Distribua o cos(x) e procure, entre as quatro parcelas, a fórmula do cosseno da soma.",
+   "passos": [
+    {
+     "faz": "Reescreva f com fórmulas de soma",
+     "conta": "f(x) = cos x × [cos(x/3) + 2 sen x] − sen x × sen(x/3) − 2 → f(x) = cos x × cos(x/3) − sen x × sen(x/3) + 2 sen x × cos x − 2 → f(x) = cos(4x/3) + sen(2x) − 2",
+     "porque": "Distribua o cos x. Pelo cosseno da soma, cos a × cos b − sen a × sen b = cos(a + b), com a = x e b = x/3: x + x/3 = 4x/3. Pelo seno do arco duplo, 2 sen x × cos x = sen(2x).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Use o limite de seno e cosseno",
+     "conta": "f(x) = 0 → cos(4x/3) + sen(2x) = 2",
+     "porque": "O 2 passa somando. Seno e cosseno valem no máximo 1, então a soma só chega a 2 se cos(4x/3) = 1 e sen(2x) = 1 no mesmo x.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Resolva cada condição",
+     "conta": "4x/3 = 2πk → x = 3πk/2 | 2x = π/2 + 2πm → x = π/4 + πm",
+     "porque": "O cosseno vale 1 em 0 e a cada volta (cos 0 = 1): 4x/3 = 2πk. O seno vale 1 em π/2 mais voltas (sen(π/2) = 1): 2x = π/2 + 2πm. k e m são inteiros que contam as voltas.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Procure um x comum",
+     "conta": "3πk/2 = π/4 + πm → 6k = 1 + 4m",
+     "porque": "Multiplicando por 4/π: o lado esquerdo é par e o direito é ímpar, então não há inteiros k e m que sirvam.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Marque a alternativa A",
+     "conta": "",
+     "porque": "As duas condições nunca acontecem juntas, em I nem fora dele: f(x) = 0 não tem solução, alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — a equação f(x) = 0 não admite soluções em I",
+   "checagem": "Nos pontos em que uma das parcelas vale 1, a outra não vale: em x = 0, cos 0 = 1 mas sen 0 = 0, e f(0) = −1; em x = π/4, sen(π/2) = 1 mas cos(π/3) = 1/2, e f(π/4) = −1/2. Uma varredura numérica de I dá máximo de f perto de −0,37, sempre negativo.",
+   "erradas": {
+    "B": "Uma única solução não confere: o candidato natural x = 0 dá cos 0 = 1, mas sen 0 = 0, e f(0) = −1. Não existe x em que as duas parcelas valham 1.",
+    "C": "Duas soluções não conferem: em x = 3π/2 e x = −3π/2 o cosseno de 4x/3 vale 1, mas sen(±3π) = 0, e f = −1 nos dois.",
+    "D": "Três soluções não conferem: cos(4x/3) = 1 acontece em 5 pontos de I (x = 0, ±3π/2, ±3π), e em nenhum deles sen(2x) = 1.",
+    "E": "Quatro soluções não conferem: em x = π/4, sen(2x) = 1, mas cos(π/3) = 1/2 e f(π/4) = −1/2. Nos outros pontos em que sen(2x) = 1, cos(4x/3) vale 1/2 ou −1, nunca 1, e f fica negativa."
+   },
+   "armadilha": "Achar que x = 0 resolve, porque cos 0 = 1, e marcar uma única solução, alternativa B: em x = 0, sen(2 × 0) = 0 e f(0) = 1 + 0 − 2 = −1.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Quantas soluções f(x) = 0 tem em ]−4π, 4π[.",
+    "chave": "f(x) = cos(4x/3) + sen(2x) − 2, e a soma só chega a 2 se cos(4x/3) = 1 e sen(2x) = 1 juntos, o que é impossível.",
+    "cuidado": "A paridade de 6k = 1 + 4m é o que derruba qualquer solução comum."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "períodos",
+    "ideia": "Os pontos com cos(4x/3) = 1 são múltiplos de 3π/2 e caem em sen(2x) = 0; nunca em sen(2x) = 1."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "f(x) = cos(4x/3) + sen(2x) − 2",
+    "nota": "cosseno da soma e arco duplo"
+   },
+   {
+    "linha": "f(x) = 0 → cos(4x/3) + sen(2x) = 2",
+    "nota": "cada parcela vale no máximo 1"
+   },
+   {
+    "linha": "6k = 1 + 4m",
+    "nota": "par = ímpar: impossível"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "mat-0063"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P00768b5e": {
+  "n": "38",
+  "conceito": "Iteração de função complexa: achar o ciclo de f(z) = z² + i a partir de 0.",
+  "equivocos": {
+   "A": "M16.2:valor-fora-do-ciclo",
+   "B": "M16.2:errou-a-paridade-do-ciclo",
+   "C": "M16.2:valor-fora-do-ciclo",
+   "D": "M16.2:parou-na-primeira-iterada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "f aplicada 2023 vezes não se calcula de uma vez: calcule as primeiras iteradas e procure o momento em que os valores começam a se repetir. Depois disso, basta saber se 2023 é par ou ímpar.",
+    "formulas": [
+     "f^(1)(0) = f(0) | f^(n)(0) = f(f^(n−1)(0))",
+     "i² = −1"
+    ],
+    "simbolos": [
+     [
+      "f^(n)",
+      "f aplicada n vezes seguidas, não potência"
+     ],
+     [
+      "i",
+      "unidade imaginária, i² = −1"
+     ]
+    ]
+   },
+   "pista": "Comece de 0 e aplique f algumas vezes, anotando cada resultado.",
+   "passos": [
+    {
+     "faz": "Calcule f^(1)(0) e f^(2)(0)",
+     "conta": "f(0) = 0² + i = i | f(i) = i² + i = −1 + i",
+     "porque": "f^(n) é f aplicada n vezes seguidas, não potência: cada iterada usa o resultado anterior como entrada de f. Como i² = −1, f(i) = −1 + i.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule f^(3)(0)",
+     "conta": "(−1 + i)² + i = (1 − 2i + i²) + i = (1 − 2i − 1) + i = −i",
+     "porque": "O quadrado de −1 + i dá −2i; somando i, sobra −i.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule f^(4)(0) e veja o ciclo",
+     "conta": "f(−i) = (−i)² + i = −1 + i",
+     "porque": "Voltou ao valor de f^(2): daí em diante os valores alternam, −1 + i nas iteradas pares e −i nas ímpares.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Use a paridade de 2023",
+     "conta": "f^2023(0) = −i",
+     "porque": "2023 é ímpar, e para n ≥ 3 ímpar o valor é sempre −i. Alternativa E.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — −i",
+   "checagem": "Confira o ciclo pela outra volta: f(−1 + i) = −i e f(−i) = −1 + i. Os dois valores trocam entre si para sempre, e o ímpar 3 já caiu em −i.",
+   "erradas": {
+    "B": "i − 1 sai de errar a paridade: −1 + i é o valor das iteradas pares (n = 2, 4, 6, …).",
+    "D": "i sai de parar na primeira iterada, f^(1)(0) = i, que nunca mais volta.",
+    "A": "1 − i não confere: os únicos valores que aparecem são i, −1 + i e −i.",
+    "C": "−1 − i não confere: os únicos valores do ciclo são i, −1 + i e −i; −1 − i nunca aparece."
+   },
+   "armadilha": "Errar a paridade: −1 + i é o valor das iteradas pares (n = 2, 4, 6...); quem troca par por ímpar marca i − 1, alternativa B. 2023 é ímpar: −i.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O valor de f aplicada 2023 vezes, começando em 0.",
+    "chave": "A partir de n = 2 os valores alternam: −1 + i (par) e −i (ímpar).",
+    "cuidado": "Errar o quadrado (−1 + i)² = −2i muda todo o ciclo."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "ciclo de período 2",
+    "ideia": "Mostre que f(−i) = −1 + i e f(−1 + i) = −i: os dois se alternam, e todo n ímpar a partir de 3 dá −i."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "f(0) = 0² + i = i | f(i) = i² + i = −1 + i",
+    "nota": "n = 1 e n = 2"
+   },
+   {
+    "linha": "(−1 + i)² + i = (1 − 2i + i²) + i = (1 − 2i − 1) + i = −i",
+    "nota": "n = 3"
+   },
+   {
+    "linha": "f(−i) = (−i)² + i = −1 + i",
+    "nota": "n = 4: repete"
+   },
+   {
+    "linha": "f^2023(0) = −i",
+    "nota": "2023 é ímpar"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0072"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P96c925c3": {
+  "n": "41",
+  "conceito": "Julgar desigualdades com exponenciais de bases diferentes para todo x real, testando valores negativos de x.",
+  "equivocos": {
+   "A": "M06.1:testou-so-x-positivo",
+   "C": "M06.1:testou-so-x-positivo",
+   "D": "M06.1:testou-so-x-positivo",
+   "E": "M06.1:nao-separou-casos-de-x"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Sempre verdadeira quer dizer para todo x real, inclusive negativo. Um único x que falha derruba a afirmação. A chave é comparar 3^x e 2^x: para x > 0 a base maior ganha, mas para x < 0 a base maior dá o número menor. Para provar uma afirmação, separe x ≥ 0 e x < 0.",
+    "formulas": [
+     "x > 0 → 3^x > 2^x ; x < 0 → 3^x < 2^x",
+     "3^(2x) = 9^x = 3^x·3^x",
+     "a^x > 0 para toda base a > 0"
+    ],
+    "simbolos": [
+     [
+      "ℝ",
+      "conjunto dos números reais"
+     ],
+     [
+      "3^(2x)",
+      "3 elevado a 2x, o mesmo que 9^x"
+     ]
+    ]
+   },
+   "pista": "Antes de tentar provar, teste x negativo em cada afirmação.",
+   "passos": [
+    {
+     "faz": "Teste a I com x = −1",
+     "conta": "g(−1) = 3^(−1) − 2^(−1) = 1/3 − 1/2 = −1/6",
+     "porque": "Expoente negativo inverte a potência: a^(−n) = 1/a^n, então 3^(−1) = 1/3 e 2^(−1) = 1/2. g(−1) é negativo, e um único x em que a afirmação falha (um contraexemplo) basta: a I é falsa.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Prove a II para x ≥ 0",
+     "conta": "f(x) = 3^(2x) = 3^x × 3^x = 9^x | 3^x ≥ 3⁰ = 1 | 9^x ≥ 3^x > 3^x − 2^x",
+     "porque": "Pela regra a^(m+n) = a^m × a^n, 3^(2x) = 3^(x + x) = 3^x × 3^x = 9^x. Com base 3, maior que 1, a potência cresce com o expoente: x ≥ 0 dá 3^x ≥ 3⁰ = 1. Multiplicar 3^x por um número ≥ 1 não diminui, e tirar 2^x, que é positivo, deixa menor.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Prove a II para x < 0",
+     "conta": "3^x < 2^x | g(x) = 3^x − 2^x < 0 < 9^x",
+     "porque": "Para x negativo, x = −n: 3^(−n) = 1/3^n e 2^(−n) = 1/2^n, e dividir 1 pela base maior dá menos (como 1/3 < 1/2 no passo 1). Então g(x) é negativo, e potência de base positiva é sempre positiva. Nos dois casos f(x) ≥ g(x): a II é verdadeira.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a III com x = −1",
+     "conta": "f(−1) + g(−1) = 1/9 + 1/3 − 1/2 = 2/18 + 6/18 − 9/18 = −1/18",
+     "porque": "Pela mesma regra do passo 1, 9^(−1) = 1/9. Com o denominador comum 18, a soma dá negativa: a III é falsa.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Ligue à alternativa",
+     "conta": "",
+     "porque": "I falsa, II verdadeira, III falsa: só a II vale para todo x real, alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — apenas II.",
+   "checagem": "Reescreva a II como 9^x + 2^x ≥ 3^x e teste pontos dos dois lados: x = 2 dá 81 + 4 = 85 ≥ 9; x = −1 dá 1/9 + 1/2 ≈ 0,61 ≥ 1/3 ≈ 0,33. Nenhum ponto falha, ao contrário de I e III.",
+   "erradas": {
+    "A": "Apenas I sai de testar a I só com x ≥ 0 e de comparar f só com 3^x: para x < 0, 9^x < 3^x, e a II pareceria falsa. Mas g = 3^x − 2^x é negativa para x < 0, e a II vale; já a I cai em x = −1: g(−1) = −1/6.",
+    "C": "Apenas III sai de achar que 9^x + 3^x sempre supera 2^x e de descartar a II comparando f só com 3^x. Mas em x = −1: 1/9 + 1/3 − 1/2 = −1/18, e a III cai; já a II vale para todo x.",
+    "D": "Todas sai de testar só x ≥ 0, onde as três valem (em x = 1: g = 1, f = 9, f + g = 10). Com x negativo, I e III falham.",
+    "E": "Nenhuma sai de achar contraexemplo também para a II, comparando 9^x só com 3^x (para x < 0, 9^x < 3^x) e esquecendo o −2^x de g. Para x < 0, g(x) < 0 < 9^x; para x ≥ 0, 9^x ≥ 3^x > g(x): a II vale sempre."
+   },
+   "armadilha": "Testar só x positivo: em x = 1, g = 1, f = 9 e f + g = 10, e as três parecem valer (alternativa D). Com expoente negativo a base maior dá a potência menor: em x = −1, I e III falham.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Quais das três desigualdades valem para todo x real.",
+    "chave": "Para x < 0, 3^x < 2^x: isso derruba I e III (em x = −1), mas não a II, porque f é sempre positiva.",
+    "cuidado": "Sempre verdadeira exige testar x negativo; um contraexemplo basta para eliminar."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "divisão por 9^x",
+    "ideia": "a II equivale a 1 ≥ (1/3)^x − (2/9)^x; para x < 0 o lado direito é negativo e para x ≥ 0 ele é menor que (1/3)^x ≤ 1"
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "g(−1) = 3^(−1) − 2^(−1) = 1/3 − 1/2 = −1/6",
+    "nota": "I falha"
+   },
+   {
+    "linha": "9^x ≥ 3^x > 3^x − 2^x",
+    "nota": "II vale para x ≥ 0"
+   },
+   {
+    "linha": "g(x) = 3^x − 2^x < 0 < 9^x",
+    "nota": "II vale para x < 0"
+   },
+   {
+    "linha": "f(−1) + g(−1) = 1/9 + 1/3 − 1/2 = 2/18 + 6/18 − 9/18 = −1/18",
+    "nota": "III falha em x = −1"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0077"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pd690e202": {
+  "n": "42",
+  "conceito": "Ver que EF é diagonal de um retângulo e, por isso, igual a BD; o menor BD é a altura relativa à hipotenusa.",
+  "equivocos": {
+   "A": "M09.4:abaixo-da-distancia-minima",
+   "B": "M09.4:abaixo-da-distancia-minima",
+   "C": "M09.4:abaixo-da-distancia-minima",
+   "E": "M09.4:maximo-no-lugar-do-minimo"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "As paralelas aos catetos passando por D formam, com o ângulo reto em B, o retângulo BEDF. Num retângulo as diagonais são iguais, então EF = BD. Minimizar EF vira minimizar a distância de B a um ponto da hipotenusa, e a menor distância de um ponto a uma reta é a perpendicular: a altura relativa à hipotenusa.",
+    "formulas": [
+     "num retângulo, as duas diagonais são iguais",
+     "altura relativa à hipotenusa: h = (cateto × cateto)/hipotenusa",
+     "lado oposto a 30° = hipotenusa/2"
+    ],
+    "simbolos": [
+     [
+      "m(BC)",
+      "medida do segmento BC"
+     ],
+     [
+      "r ∩ BC",
+      "ponto onde a reta r corta o lado BC"
+     ],
+     [
+      "h",
+      "altura do triângulo relativa à hipotenusa AC"
+     ],
+     [
+      "BEDF",
+      "quadrilátero de vértices B, E, D e F"
+     ]
+    ]
+   },
+   "pista": "Olhe o quadrilátero formado por B, E, D e F: que figura é essa e o que ela diz sobre EF?",
+   "passos": [
+    {
+     "faz": "Descubra os lados do triângulo",
+     "conta": "BC = 1 | AC = 2 × 1 = 2 | AB² = 2² − 1² = 3 → AB = √3",
+     "porque": "O ângulo de 30° está em A e AC é a hipotenusa, então o reto está em B. BC = 1 fica de frente para 30°, e o lado oposto a 30° é metade da hipotenusa (sen 30° = 1/2, valor de tabela): AC = 2. AB sai de Pitágoras.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Reconheça o retângulo BEDF",
+     "conta": "EF = BD",
+     "porque": "DE é paralela a AB e DF é paralela a BC; como AB e BC são perpendiculares, os quatro ângulos de BEDF são retos: é um retângulo. EF e BD são as suas diagonais, que num retângulo são iguais.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque o problema: minimize BD",
+     "conta": "menor EF = menor BD = distância de B à reta AC",
+     "porque": "D anda sobre a hipotenusa. De B até a reta AC, o caminho mais curto é o perpendicular: qualquer outro segmento BD é hipotenusa de um triângulo retângulo que tem a perpendicular como cateto, e a hipotenusa é sempre maior.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Calcule a altura relativa à hipotenusa",
+     "conta": "h = (AB × BC)/AC → h = (√3 × 1)/2 → h = √3/2",
+     "porque": "A área pode ser escrita com os catetos, (AB × BC)/2, ou com a hipotenusa e a altura, (AC × h)/2; igualando, AB × BC = AC × h.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ligue o valor à alternativa",
+     "conta": "",
+     "porque": "O pé da altura cai dentro da hipotenusa, então esse D existe: o menor EF é √3/2 ≈ 0,866, alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — o menor valor de EF é √3/2",
+   "checagem": "Pelo seno: no triângulo ABH (H, pé da altura), BH = AB × sen 30° = √3 × 1/2 = √3/2. Mesmo valor, sem passar pela área.",
+   "erradas": {
+    "A": "√2/5 ≈ 0,283 é menor que a altura √3/2 ≈ 0,866, e BD nunca fica abaixo da distância de B à reta AC.",
+    "B": "√2/2 ≈ 0,707 fica abaixo da altura √3/2 ≈ 0,866, que é o menor BD possível.",
+    "C": "√3/3 ≈ 0,577 é menor que a altura √3/2 ≈ 0,866, e nenhum ponto D da hipotenusa fica tão perto de B.",
+    "E": "√3 é AB, o valor de EF com D em A: é o maior, não o menor."
+   },
+   "armadilha": "Tomar D numa ponta da hipotenusa: com D em A, EF = AB = √3 (alternativa E), que é o maior valor, não o menor. O menor é a altura relativa à hipotenusa, √3/2.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O menor comprimento possível de EF quando D percorre a hipotenusa.",
+    "chave": "EF = BD (diagonais do retângulo BEDF); o menor BD é a altura relativa à hipotenusa, √3/2.",
+    "cuidado": "Identifique o retângulo antes de fazer contas; o reto está em B, não em A."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "coordenadas",
+    "ideia": "Com B na origem, D = (t, √3(1 − t)) sobre AC e EF² = BD² = t² + 3(1 − t)², mínimo em t = 3/4, que dá BD² = 3/4 e BD = √3/2."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "AC = 2 × 1 = 2",
+    "nota": "hipotenusa: o dobro do cateto oposto a 30°"
+   },
+   {
+    "linha": "AB = √3",
+    "nota": "Pitágoras"
+   },
+   {
+    "linha": "EF = BD",
+    "nota": "diagonais do retângulo BEDF"
+   },
+   {
+    "linha": "h = √3/2",
+    "nota": "menor BD: altura relativa à hipotenusa"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0078"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pd74bbdd1": {
+  "n": "46",
+  "conceito": "Sólido de revolução de um triângulo retângulo em torno da hipotenusa (dois cones) e perímetro pela soma dos catetos.",
+  "equivocos": {
+   "A": "M11.3:valor-sem-conta-que-feche",
+   "B": "M11.3:valor-sem-conta-que-feche",
+   "C": "M11.3:diferenca-no-lugar-da-soma",
+   "D": "M11.3:fere-desigualdade-triangular"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Girando o triângulo em torno da hipotenusa, formam-se dois cones colados pela base. O raio comum é a altura relativa à hipotenusa, e as alturas dos dois cones somam a hipotenusa. Com a altura, o produto dos catetos sai de a × b = hipotenusa × altura, e a soma dos catetos sai de (a + b)².",
+    "formulas": [
+     "volume dos dois cones = (π × h² × 10)/3",
+     "a × b = 10 × h (área do triângulo de dois jeitos)",
+     "(a + b)² = a² + b² + 2ab"
+    ]
+   },
+   "pista": "Desenhe o sólido: são dois cones de mesma base. Qual segmento do triângulo vira o raio dessa base?",
+   "passos": [
+    {
+     "faz": "Escreva o volume dos dois cones",
+     "conta": "(π × h² × x)/3 + (π × h² × (10 − x))/3 → (π × h² × 10)/3",
+     "porque": "Girando em torno da hipotenusa, formam-se dois cones colados pela base. O vértice do ângulo reto é o ponto mais longe do eixo, então o raio comum h é a altura do triângulo relativa à hipotenusa; x e 10 − x são os dois pedaços em que o pé dessa altura divide a hipotenusa, e são as alturas dos cones. Volume do cone = (π × raio² × altura)/3.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Iguale a 30π e ache h",
+     "conta": "(10πh²)/3 = 30π → h² = 90/10 → h² = 9 → h = 3 cm",
+     "porque": "O π cancela, o 3 passa multiplicando e o 10 passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o produto dos catetos",
+     "conta": "a × b = 10 × 3 → a × b = 30",
+     "porque": "a e b são os catetos. A área do triângulo é (a × b)/2 e também (10 × h)/2, com a hipotenusa como base; igualando, a × b = 10 × h.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a soma dos catetos",
+     "conta": "(a + b)² = a² + b² + 2ab → 100 + 60 → 160 → a + b = √160 = 4√10",
+     "porque": "Por Pitágoras, a² + b² = 10² = 100; somando 2ab = 60, sai o quadrado da soma.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a hipotenusa",
+     "conta": "perímetro = 10 + 4√10 cm",
+     "porque": "O perímetro é a soma dos três lados: hipotenusa mais os dois catetos. É a alternativa E.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — 10 + 4√10 cm.",
+   "checagem": "Ache os catetos: a e b são raízes de t² − 4√10 t + 30 = 0, isto é, t = 2√10 ± √10: a = 3√10 e b = √10. Então a² + b² = 90 + 10 = 100 e a × b = 30, altura 30/10 = 3, volume (π × 9 × 10)/3 = 30π. Fecha.",
+   "erradas": {
+    "A": "Soma dos catetos 4√7 daria (a + b)² = 112, então 2ab = 12, ab = 6, altura 6/10 = 0,6 e volume (π × 0,36 × 10)/3 = 1,2π, não 30π.",
+    "B": "Soma dos catetos 5√7 daria (a + b)² = 175, então ab = 37,5, altura 3,75 e volume (π × 3,75² × 10)/3 ≈ 46,9π, não 30π.",
+    "C": "10 + 2√10 sai de usar (a − b)² no lugar de (a + b)²: 100 − 60 = 40, e √40 = 2√10 é a diferença dos catetos, não a soma.",
+    "D": "3√10 ≈ 9,49 é menor que a hipotenusa 10, e a soma dos catetos tem de ser maior que ela (num triângulo, cada lado é menor que a soma dos outros dois)."
+   },
+   "armadilha": "Achar a diferença dos catetos no lugar da soma: (a − b)² = 100 − 60 = 40 dá 2√10 e perímetro 10 + 2√10 (alternativa C). A soma vem de (a + b)² = 100 + 60 = 160: 4√10.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O perímetro do triângulo retângulo de hipotenusa 10 cuja rotação em torno dela gera 30π cm³.",
+    "chave": "Dois cones de raio h: (10πh²)/3 = 30π dá h = 3; ab = 30 e (a + b)² = 160.",
+    "cuidado": "O raio é a altura relativa à hipotenusa, e a soma dos catetos vem de (a + b)², não de (a − b)²."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "achar os catetos",
+    "ideia": "ab = 30 e a² + b² = 100 dão a = 3√10 e b = √10; somando, 4√10 e perímetro 10 + 4√10."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "(π × h² × x)/3 + (π × h² × (10 − x))/3 → (π × h² × 10)/3",
+    "nota": "volume dos dois cones"
+   },
+   {
+    "linha": "(10πh²)/3 = 30π → h² = 90/10 → h² = 9 → h = 3 cm",
+    "nota": "corta π, isola h²"
+   },
+   {
+    "linha": "a × b = 10 × 3 → a × b = 30",
+    "nota": "área de dois jeitos"
+   },
+   {
+    "linha": "(a + b)² = a² + b² + 2ab → 100 + 60 → 160 → a + b = √160 = 4√10",
+    "nota": "Pitágoras + 2ab"
+   },
+   {
+    "linha": "perímetro = 10 + 4√10 cm",
+    "nota": "perímetro"
+   }
+  ],
+  "visual": {
+   "cabe": true,
+   "tipo": "estrutura",
+   "roteiro": "O triângulo retângulo aparece com a hipotenusa na horizontal; a altura relativa à hipotenusa se destaca; o triângulo gira em torno da hipotenusa e forma dois cones colados pela base de raio h; o volume se escreve sobre o sólido."
+  },
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0079"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P231fa7de": {
+  "n": "44",
+  "conceito": "Usar a definição da hipérbole (diferença das distâncias aos focos igual a 2a) junto com o perímetro para achar os lados do triângulo.",
+  "equivocos": {
+   "B": "M12.4:esqueceu-o-terceiro-lado",
+   "C": "M12.4:usou-c-no-lugar-de-2c",
+   "D": "M12.4:produto-menor-que-o-de-dois-lados",
+   "E": "M12.4:dividiu-o-produto-por-quatro"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Na hipérbole, todo ponto P tem a mesma diferença de distâncias aos focos: |PF1 − PF2| = 2a. O perímetro dá a soma PF1 + PF2 depois que você tira o lado F1F2 = 2c. Com soma e diferença, os dois lados saem direto, e o produto dos dois sai por diferença de quadrados.",
+    "formulas": [
+     "x²/a² − y²/b² = 1 → c² = a² + b²",
+     "|PF1 − PF2| = 2a",
+     "(u + v)(u − v) = u² − v²"
+    ],
+    "simbolos": [
+     [
+      "F1, F2",
+      "focos da hipérbole"
+     ],
+     [
+      "a, b, c",
+      "semieixo real, semieixo imaginário e semidistância focal"
+     ],
+     [
+      "PF1",
+      "distância de P até o foco F1"
+     ],
+     [
+      "√",
+      "raiz quadrada"
+     ]
+    ]
+   },
+   "pista": "Leia a e b na equação e calcule c antes de mexer no perímetro: um dos lados do triângulo é a distância entre os focos.",
+   "passos": [
+    {
+     "faz": "Leia a, b e calcule c",
+     "conta": "a² = 1 | b² = 4 → c² = 1 + 4 = 5 → c = √5",
+     "porque": "Na hipérbole x²/a² − y²/b² = 1, a² é o denominador do x² (aqui 1) e b² o do y² (4). c é a distância do centro a cada foco, os dois pontos fixos da curva; na hipérbole c² = a² + b² (na elipse é a² = b² + c²).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o lado entre os focos",
+     "conta": "F1F2 = 2c = 2√5",
+     "porque": "Os focos ficam em (−√5, 0) e (√5, 0); a distância entre eles é 2c.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire esse lado do perímetro",
+     "conta": "PF1 + PF2 + 2√5 = 5√5 → PF1 + PF2 = 3√5",
+     "porque": "O 2√5 passa para o outro lado subtraindo; sobra a soma dos dois lados que saem de P.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Use a definição da hipérbole",
+     "conta": "PF1 − PF2 = 2a = 2 → PF1 = (3√5 + 2)/2 | PF2 = (3√5 − 2)/2",
+     "porque": "Para todo ponto da hipérbole, a diferença entre as distâncias aos focos (a maior menos a menor) é 2a; chame de PF1 a maior. Somando PF1 + PF2 = 3√5 com PF1 − PF2 = 2: 2 × PF1 = 3√5 + 2; subtraindo: 2 × PF2 = 3√5 − 2.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Multiplique os três lados",
+     "conta": "((3√5 + 2)(3√5 − 2))/4 × 2√5 = ((45 − 4)/4) × 2√5 = (41/4) × 2√5 = (41√5)/2",
+     "porque": "PF1 × PF2: os dois denominadores 2 dão 4 embaixo; em cima, (u + v)(u − v) = u² − v² (diferença de quadrados): (3√5)² − 2² = 9 × 5 − 4 = 41. Falta multiplicar pelo terceiro lado, 2√5: (41/4) × 2√5 = 82√5/4 = 41√5/2, alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — o produto dos lados vale (41√5)/2.",
+   "checagem": "Em decimais: PF1 ≈ 4,354, PF2 ≈ 2,354 e F1F2 ≈ 4,472. A soma dá ≈ 11,180 = 5√5 e a diferença PF1 − PF2 dá 2, como exige a hipérbole. O produto ≈ 4,354 × 2,354 × 4,472 ≈ 45,84, e (41√5)/2 ≈ 45,84.",
+   "erradas": {
+    "B": "41/4 sai de multiplicar só PF1 × PF2 e esquecer o terceiro lado, F1F2 = 2√5.",
+    "C": "(41√5)/4 sai de multiplicar 41/4 por c = √5 em vez de 2c = 2√5: o lado entre os focos mede 2c.",
+    "D": "41/8 ≈ 5,1 não confere: só os dois lados PF1 × PF2 já dão 41/4 ≈ 10,25, e o produto dos três é ≈ 45,84.",
+    "E": "(41√5)/8 ≈ 11,46 não confere: o produto correto é ≈ 45,84, quatro vezes maior; o lado F1F2 = 2√5 ≈ 4,47 multiplica 41/4, não o divide."
+   },
+   "armadilha": "Tomar o lado entre os focos como c = √5 em vez de 2c = 2√5 na última multiplicação dá (41/4) × √5 = (41√5)/4, a alternativa C.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O produto PF1 · PF2 · F1F2 do triângulo formado por um ponto da hipérbole e os focos.",
+    "chave": "Perímetro dá PF1 + PF2 = 3√5; a hipérbole dá PF1 − PF2 = 2; o produto dos dois é (45 − 4)/4.",
+    "cuidado": "Use c² = a² + b² e não esqueça de multiplicar pelo lado 2c."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "sem achar os lados",
+    "ideia": "PF1 · PF2 = ((PF1 + PF2)² − (PF1 − PF2)²)/4 = (45 − 4)/4 = 41/4; depois multiplique por 2√5."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "a² = 1 | b² = 4 → c² = 1 + 4 = 5 → c = √5",
+    "nota": "hipérbole: c² = a² + b²"
+   },
+   {
+    "linha": "PF1 + PF2 + 2√5 = 5√5 → PF1 + PF2 = 3√5",
+    "nota": "tira F1F2 = 2c do perímetro"
+   },
+   {
+    "linha": "PF1 − PF2 = 2a = 2 → PF1 = (3√5 + 2)/2 | PF2 = (3√5 − 2)/2",
+    "nota": "definição: diferença = 2a"
+   },
+   {
+    "linha": "((3√5 + 2)(3√5 − 2))/4 × 2√5 = ((45 − 4)/4) × 2√5 = (41/4) × 2√5 = (41√5)/2",
+    "nota": "multiplica pelo terceiro lado"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0079"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P688a184a": {
+  "n": "48",
+  "conceito": "Soma dos coeficientes das potências múltiplas de 3 numa expansão, filtrada com as raízes cúbicas da unidade.",
+  "equivocos": {
+   "A": "M13.3:filtro-de-expoentes-errado",
+   "B": "M13.3:filtro-de-expoentes-errado",
+   "D": "M13.3:filtro-de-expoentes-errado",
+   "E": "M13.3:filtro-de-expoentes-errado"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Trocar x por 1 dá a soma de TODOS os coeficientes. Para separar só os expoentes múltiplos de 3, use as raízes cúbicas da unidade, 1, ω e ω²: somando f(1) + f(ω) + f(ω²), os termos com expoente múltiplo de 3 aparecem três vezes e os outros se cancelam. Então a soma pedida é essa soma dividida por 3. A conta fica curta porque ω³ = 1 e 1 + ω + ω² = 0.",
+    "formulas": [
+     "soma de todos os coeficientes = f(1)",
+     "soma dos coeficientes de expoente múltiplo de 3 = (f(1) + f(ω) + f(ω²))/3",
+     "ω³ = 1 e 1 + ω + ω² = 0"
+    ],
+    "simbolos": [
+     [
+      "f(x)",
+      "o polinômio (1 + x² − x³ + x⁴)^10"
+     ],
+     [
+      "ω",
+      "raiz cúbica da unidade diferente de 1: ω³ = 1"
+     ],
+     [
+      "ω²",
+      "a outra raiz cúbica da unidade diferente de 1"
+     ],
+     [
+      "coeficiente",
+      "o número que multiplica cada potência de x"
+     ]
+    ]
+   },
+   "pista": "Não expanda. Pense no que acontece com cada potência de x quando você troca x por um número cujo cubo é 1.",
+   "passos": [
+    {
+     "faz": "Calcule f(1)",
+     "conta": "f(1) = (1 + 1 − 1 + 1)^10 → 2^10 = 1024",
+     "porque": "Chame de f(x) a potência (1 + x² − x³ + x⁴)^10. Expandida, ela é uma soma de termos c × xᵏ; o coeficiente c é o número que multiplica a potência xᵏ. Com x = 1, toda potência vale 1 e sobra a soma de todos os coeficientes.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule f(ω) usando ω³ = 1",
+     "conta": "1 + ω² − ω³ + ω⁴ → 1 + ω² − 1 + ω → ω + ω² = −1 | f(ω) = (−1)^10 = 1",
+     "porque": "ω é um número complexo diferente de 1 com ω³ = 1 (raiz cúbica da unidade). De ω³ − 1 = (ω − 1)(ω² + ω + 1) = 0 e ω ≠ 1, sai 1 + ω + ω² = 0, isto é, ω + ω² = −1. Com ω³ = 1, ω⁴ = ω³ × ω = ω; e −1 elevado a 10, expoente par, dá 1.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Repita para ω²",
+     "conta": "f(ω²) = (ω² + ω)^10 → (−1)^10 = 1",
+     "porque": "Com ω² no lugar de x: (ω²)² = ω⁴ = ω, (ω²)³ = 1 e (ω²)⁴ = ω⁸ = ω²; a base volta a ser ω + ω² = −1.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some e divida por 3",
+     "conta": "(1024 + 1 + 1)/3 → 1026/3 = 342",
+     "porque": "Na soma f(1) + f(ω) + f(ω²), cada termo c × xᵏ vira c × (1 + ωᵏ + ω²ᵏ): se k é múltiplo de 3, isso vale 3c; senão, vale c × (1 + ω + ω²) = 0 e some. Essa soma é 3 vezes a pedida, que inclui o termo constante (expoente 0): 342, alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — 342",
+   "checagem": "Teste o filtro com expoente 1 em vez de 10: em 1 + x² − x³ + x⁴, os expoentes múltiplos de 3 são 0 e 3, com coeficientes 1 e −1, soma 0; a fórmula dá (2 + (−1) + (−1))/3 = 0. Na expansão completa com expoente 10, os grupos de resto 0, 1 e 2 somam 342, 341 e 341, total 1024 = f(1). Fecha.",
+   "erradas": {
+    "A": "114 sai de dividir por 3 duas vezes: 1026/3 = 342 e 342/3 = 114. A divisão é feita uma vez só, porque cada coeficiente de expoente múltiplo de 3 aparece três vezes em f(1) + f(ω) + f(ω²).",
+    "B": "A soma pedida é (1024 + 1 + 1)/3 = 342; 228 daria 3 × 228 = 684 no lugar de 1026.",
+    "D": "A soma pedida é (1024 + 1 + 1)/3 = 342; 456 daria 3 × 456 = 1368 no lugar de 1026.",
+    "E": "A soma pedida é (1024 + 1 + 1)/3 = 342; 570 daria 3 × 570 = 1710 no lugar de 1026."
+   },
+   "armadilha": "A divisão por 3 é uma só: 1026/3 = 342. Dividir de novo por 3 dá 342/3 = 114, alternativa A.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A soma dos coeficientes de x^0, x^3, x^6, ... na expansão de (1 + x² − x³ + x⁴)^10.",
+    "chave": "Soma = (f(1) + f(ω) + f(ω²))/3 = (1024 + 1 + 1)/3 = 342.",
+    "cuidado": "Use ω³ = 1 e ω + ω² = −1; o termo constante entra na soma."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "resto na divisão por 3",
+    "ideia": "Reduza cada expoente módulo 3: x² → x², x³ → 1, x⁴ → x; a base vira x + x² e, com x³ = 1, (x + x²)^10 = x^10(1 + x)^10, e a soma pedida é a dos C(10, k) com 10 + k múltiplo de 3 (k = 2, 5, 8): 45 + 252 + 45 = 342."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "f(1) = (1 + 1 − 1 + 1)^10 → 2^10 = 1024",
+    "nota": "soma de todos os coeficientes"
+   },
+   {
+    "linha": "1 + ω² − ω³ + ω⁴ → 1 + ω² − 1 + ω → ω + ω² = −1",
+    "nota": "ω³ = 1 e ω⁴ = ω"
+   },
+   {
+    "linha": "f(ω) = (−1)^10 = 1",
+    "nota": "expoente par"
+   },
+   {
+    "linha": "(1024 + 1 + 1)/3 → 1026/3 = 342",
+    "nota": "filtro dos múltiplos de 3"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0079"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P270c4b1f": {
+  "n": "45",
+  "conceito": "Evento complementar com independência: o jogo dura mais de 3 rodadas quando alguma moeda sobrevive a 3 lançamentos.",
+  "equivocos": {
+   "A": "M13.6:uniao-mal-calculada",
+   "C": "M13.6:uniao-mal-calculada",
+   "D": "M13.6:respondeu-o-complementar",
+   "E": "M13.6:uniao-mal-calculada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Cada moeda é lançada até dar coroa e então sai; as moedas não interferem umas nas outras. O jogo dura mais do que três rodadas quando, depois da 3ª rodada, ainda sobra pelo menos uma moeda. Pelo menos uma é difícil de contar direto; o complementar, todas saíram até a 3ª rodada, é um produto simples.",
+    "formulas": [
+     "P(pelo menos uma) = 1 − P(nenhuma)",
+     "eventos independentes: P(A e B) = P(A) × P(B)"
+    ],
+    "simbolos": [
+     [
+      "coroa",
+      "resultado que retira a moeda do jogo, com chance 1/2"
+     ],
+     [
+      "rodada",
+      "um lançamento de todas as moedas que ainda estão no jogo"
+     ]
+    ]
+   },
+   "pista": "Olhe para uma moeda só: qual a chance de ela já ter saído do jogo depois de três rodadas?",
+   "passos": [
+    {
+     "faz": "Traduza o que o comando pede",
+     "conta": "mais de 3 rodadas ⇔ depois da 3ª rodada sobra pelo menos 1 moeda",
+     "porque": "Moeda que dá coroa sai; só a que dá cara fica. Se ainda há moeda depois da 3ª rodada, haverá uma 4ª. Se não há, o jogo terminou em até 3 rodadas.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a chance de uma moeda sair",
+     "conta": "(1/2)³ = 1/8 | 1 − 1/8 = 7/8",
+     "porque": "Uma moeda continua no jogo só se der cara nas três rodadas: (1/2)³ = 1/8. Então ela sai até a 3ª rodada com chance 1 − 1/8 = 7/8.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a chance de todas saírem",
+     "conta": "(7/8)⁴ = 2401/4096",
+     "porque": "As quatro moedas são independentes (o resultado de uma não muda o das outras), então a chance de todas terem saído até a 3ª rodada é o produto: 7⁴ = 2401 e 8⁴ = 4096.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe ao complementar",
+     "conta": "1 − 2401/4096 → (4096 − 2401)/4096 → 1695/4096",
+     "porque": "Durar mais de três rodadas é o contrário de todas terem saído até a terceira. É a chance pedida, alternativa B; o evento contrário, 2401/4096, é a alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — 1695/4096",
+   "checagem": "Por inclusão e exclusão: a chance de uma moeda sobreviver é 1/8; somando para 4 moedas e corrigindo as sobreposições, 4/8 − 6/64 + 4/512 − 1/4096 = (2048 − 384 + 32 − 1)/4096 = 1695/4096. Fecha.",
+   "erradas": {
+    "A": "1341/4096 não confere: só os dois primeiros termos da inclusão e exclusão já dão 4/8 − 6/64 = 1664/4096, e a chance certa não pode ficar abaixo disso.",
+    "C": "2049/4096 não confere: a chance de alguma das 4 moedas sobreviver não passa de 4 × 1/8 = 2048/4096, e 2049 já passa. O engano mais perto é somar 4 × 1/8 = 1/2 sem descontar as sobreposições.",
+    "D": "2401/4096 sai do evento contrário: (7/8)⁴ é a chance de todas as moedas saírem em até 3 rodadas. O pedido é o complemento.",
+    "E": "2755/4096 não confere: passa do teto de 4 × 1/8 = 2048/4096 para a chance de pelo menos uma moeda sobreviver às 3 rodadas."
+   },
+   "armadilha": "Parar em (7/8)⁴ = 2401/4096 e marcar a alternativa D: essa é a chance de o jogo acabar em até três rodadas; o pedido é durar mais, 1 − 2401/4096.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A chance de o jogo com 4 moedas durar mais de 3 rodadas.",
+    "chave": "Cada moeda sai até a 3ª rodada com chance 7/8; todas saem com (7/8)⁴; o pedido é 1 − (7/8)⁴ = 1695/4096.",
+    "cuidado": "Não pare em (7/8)⁴: esse é o evento contrário."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "inclusão e exclusão",
+    "ideia": "4 × 1/8 − 6 × 1/64 + 4 × 1/512 − 1/4096 = 1695/4096."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "(1/2)³ = 1/8 | 1 − 1/8 = 7/8",
+    "nota": "uma moeda"
+   },
+   {
+    "linha": "(7/8)⁴ = 2401/4096",
+    "nota": "moedas independentes"
+   },
+   {
+    "linha": "1 − 2401/4096 → (4096 − 2401)/4096 → 1695/4096",
+    "nota": "evento complementar"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0080"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P3882c4e7": {
+  "n": "40",
+  "conceito": "Média harmônica das raízes de um polinômio de 3.º grau pelas relações de Girard, sem achar as raízes.",
+  "equivocos": {
+   "A": "M16.1:relacao-de-girard-errada",
+   "B": "M16.1:esqueceu-o-n-da-media-harmonica",
+   "D": "M16.1:calculou-a-media-geometrica",
+   "E": "M16.1:relacao-de-girard-errada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A soma dos inversos das raízes se escreve como (soma dos produtos dois a dois)/(produto das três). As duas coisas saem direto dos coeficientes pelas relações de Girard, então não é preciso achar raiz nenhuma. No fim, a média harmônica é n/(soma dos inversos), com n = 3.",
+    "formulas": [
+     "H = n/(1/a1 + 1/a2 + ... + 1/an)",
+     "ax³ + bx² + cx + d: r1r2 + r1r3 + r2r3 = c/a e r1r2r3 = −d/a",
+     "1/r1 + 1/r2 + 1/r3 = (r1r2 + r1r3 + r2r3)/(r1r2r3)"
+    ],
+    "simbolos": [
+     [
+      "H",
+      "média harmônica"
+     ],
+     [
+      "r1, r2, r3",
+      "as três raízes de p(x)"
+     ],
+     [
+      "relações de Girard",
+      "fórmulas que ligam soma e produtos das raízes aos coeficientes"
+     ]
+    ]
+   },
+   "pista": "Escreva a soma dos inversos com denominador comum e veja quais relações de Girard aparecem.",
+   "passos": [
+    {
+     "faz": "Junte os inversos num só denominador",
+     "conta": "1/r1 + 1/r2 + 1/r3 → (r1r2 + r1r3 + r2r3)/(r1r2r3)",
+     "porque": "Com o denominador comum r1r2r3, o numerador vira a soma dos produtos dois a dois, que Girard dá pronta.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Use Girard com os coeficientes",
+     "conta": "r1r2 + r1r3 + r2r3 = 108/30 | r1r2r3 = −(−30)/30 = 1",
+     "porque": "Relações de Girard: abrindo a(x − r1)(x − r2)(x − r3) e comparando com ax³ + bx² + cx + d, a soma dos produtos dois a dois é c/a e o produto das três raízes é −d/a. Aqui a = 30, c = 108 e d = −30.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a soma dos inversos",
+     "conta": "(108/30)/1 → 18/5",
+     "porque": "Como o produto das raízes é 1, a soma dos inversos é a própria soma dos produtos: 108/30 = 18/5.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Divida n pela soma",
+     "conta": "H = 3/(18/5) → H = (3 × 5)/18 → H = 5/6",
+     "porque": "São três raízes, então n = 3; dividir por 18/5 é multiplicar por 5/18.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Marque a alternativa",
+     "conta": "",
+     "porque": "A média harmônica, com o n = 3 no numerador, é 5/6: alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — 5/6",
+   "checagem": "As raízes numéricas são cerca de 2,476, 0,758 e 0,533; a soma dos inversos dá 0,404 + 1,319 + 1,877 ≈ 3,6, e 3/3,6 ≈ 0,833 = 5/6.",
+   "erradas": {
+    "A": "A soma dos inversos é (r1r2 + r1r3 + r2r3)/(r1r2r3) = (108/30)/1 = 18/5, e H = 3/(18/5) = 5/6, e não 2/3.",
+    "B": "5/18 sai de esquecer o n = 3: é 1/(18/5) = 5/18, o inverso da soma, não a média harmônica.",
+    "D": "1 é o produto das raízes, r1r2r3 = −(−30)/30 = 1, e não a média harmônica: H = 3/(18/5) = 5/6.",
+    "E": "3 sai de usar só o denominador da fração, o produto r1r2r3 = 1, como soma dos inversos: 3/1 = 3. A soma dos inversos é (r1r2 + r1r3 + r2r3)/(r1r2r3) = 18/5, e H = 3/(18/5) = 5/6."
+   },
+   "armadilha": "Achar a soma dos inversos, 18/5, e parar no inverso dela, 5/18, alternativa B: falta o n = 3 no numerador, H = 3/(18/5) = 5/6.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A média harmônica das três raízes de 30x³ − 113x² + 108x − 30.",
+    "chave": "Soma dos inversos = (soma dos produtos dois a dois)/(produto) = (108/30)/1 = 18/5; H = 3/(18/5) = 5/6.",
+    "cuidado": "O produto das raízes é −d/a = 1 (atenção ao sinal), e n = 3 vai no numerador."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "raízes numéricas",
+    "ideia": "Aproximando as raízes (2,476; 0,758; 0,533), 3/(soma dos inversos ≈ 3,6) ≈ 0,833."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "1/r1 + 1/r2 + 1/r3 → (r1r2 + r1r3 + r2r3)/(r1r2r3)",
+    "nota": "denominador comum"
+   },
+   {
+    "linha": "(108/30)/1 → 18/5",
+    "nota": "Girard: c/a e −d/a"
+   },
+   {
+    "linha": "H = 3/(18/5) → H = (3 × 5)/18 → H = 5/6",
+    "nota": "dividir é multiplicar pelo inverso"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0080"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P6c8a360c": {
+  "n": "37",
+  "conceito": "Propriedades do determinante (det(kA) = kⁿ det A, det(Aᵖ) = (det A)ᵖ) e condição de raiz única de uma equação de 2º grau.",
+  "equivocos": {
+   "A": "M15.2:errou-o-valor-do-determinante",
+   "B": "M15.2:errou-o-valor-de-x",
+   "D": "M15.2:respondeu-so-o-determinante",
+   "E": "M15.2:respondeu-so-o-x"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Chame d = det A e transforme cada termo: um número que multiplica uma matriz 3 × 3 sai do determinante elevado ao cubo, e a potência da matriz vira potência do determinante. Sobra uma equação em x que, com t = x³, é de 2º grau. Como x ↦ x³ é uma correspondência um a um, \"um único x\" quer dizer \"um único t\": discriminante zero.",
+    "formulas": [
+     "det(kA) = k³ · det A (matriz 3 × 3)",
+     "det(Aᵖ) = (det A)ᵖ",
+     "at² + bt + c = 0 tem raiz única ⇔ Δ = b² − 4ac = 0, e então t = −b/(2a)"
+    ],
+    "simbolos": [
+     [
+      "M₃(ℝ)",
+      "matrizes 3 × 3 de números reais"
+     ],
+     [
+      "d",
+      "o determinante de A"
+     ],
+     [
+      "Δ",
+      "discriminante da equação de 2º grau"
+     ],
+     [
+      "∛2",
+      "raiz cúbica de 2"
+     ]
+    ]
+   },
+   "pista": "Escreva cada determinante em função de d = det A antes de pensar em x.",
+   "passos": [
+    {
+     "faz": "Transforme cada determinante",
+     "conta": "det(∛2 x² A) = (∛2 x²)³ × d = 2x⁶d | det(xA³) = x³ × d³ | det(A²) = d²",
+     "porque": "A ∈ M₃(ℝ) quer dizer que A é uma matriz 3 × 3 de números reais; d = det A. O número que multiplica a matriz (escalar) multiplica cada uma das 3 linhas, e cada linha multiplicada põe o fator para fora do determinante: ele sai elevado a 3, com (∛2)³ = 2 e (x²)³ = x⁶. O determinante de um produto de matrizes é o produto dos determinantes, então det(A³) = d³ e det(A²) = d².",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Descarte d = 0",
+     "conta": "2x⁶d + x³d³ = d² | 2x⁶ × 0 + x³ × 0³ = 0² → 0 = 0",
+     "porque": "Se d = 0, qualquer x serve, e o enunciado diz que há um único x. Logo d ≠ 0 e dá para dividir por d.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Troque x³ por t",
+     "conta": "(2x⁶d + x³d³)/d = d²/d → 2x⁶ + d²x³ = d → 2x⁶ + d²x³ − d = 0 → 2t² + d²t − d = 0",
+     "porque": "Como d ≠ 0, dá para dividir tudo por d. Como x⁶ = (x³)², a troca t = x³ deixa uma equação de 2º grau em t. Cada t real tem um único x real com x³ = t, então x único ⇔ t único.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Zere o discriminante",
+     "conta": "Δ = (d²)² − 4 × 2 × (−d) = d⁴ + 8d | d⁴ + 8d = 0 → d × (d³ + 8) = 0 → d³ = −8 → d = −2 | t = −d²/(2 × 2) = −4/4 = −1 | x³ = −1 → x = −1",
+     "porque": "Uma equação de 2º grau at² + bt + c = 0 tem uma única raiz quando o discriminante Δ = b² − 4ac vale 0; aqui a = 2, b = d² e c = −d. O produto d × (d³ + 8) zera com d = 0 (já descartado) ou d³ = −8, e (−2)³ = −8. A raiz única é t = −b/(2a), com d² = (−2)² = 4; e (−1)³ = −1.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some e marque",
+     "conta": "x + det A = −1 + (−2) = −3",
+     "porque": "O comando pede a soma de x com d = det A, não um deles sozinho: −3 é a alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — x + det A = −3.",
+   "checagem": "Substitua d = −2 e x = −1 na equação original: 2x⁶d = 2 × 1 × (−2) = −4 | x³d³ = (−1) × (−8) = 8 | −4 + 8 = 4 = d². Fecha. E com d = −2 a equação 2t² + 4t + 2 = 2(t + 1)² = 0 só tem t = −1.",
+   "erradas": {
+    "A": "−5 não confere: a única combinação possível é d = −2 e x = −1. Para qualquer d ≠ −2 (e d ≠ 0), Δ = d⁴ + 8d ≠ 0 e há zero ou dois valores de x, nunca um só.",
+    "B": "−4 não confere: com d = −2 a raiz dupla é t = −1 e x = −1, então a soma é −1 + (−2) = −3, não −4.",
+    "D": "−2 sai de responder só det A = −2 e esquecer de somar o x = −1.",
+    "E": "−1 sai de responder só x = −1 e esquecer de somar det A = −2."
+   },
+   "armadilha": "Achar x = −1 e marcar a alternativa E, −1, esquecendo que o comando pede x + det A; com det A = −2, a soma é −3.",
+   "alerta": "",
+   "essencial": {
+    "pede": "x + det A, sabendo que a equação em x tem uma única solução real.",
+    "chave": "Com d = det A, fica 2t² + d²t − d = 0 em t = x³. Solução única ⇔ Δ = d⁴ + 8d = 0 ⇔ d = −2, e então x = −1.",
+    "cuidado": "Descarte d = 0 (todo x serviria) e some os dois valores no fim."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "fatorar com d = −2",
+    "ideia": "Testando d = −2, a equação vira 2(t + 1)² = 0, um quadrado perfeito: raiz única t = −1, x = −1, soma −3."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "2x⁶d + x³d³ = d²",
+    "nota": "propriedades do determinante"
+   },
+   {
+    "linha": "(2x⁶d + x³d³)/d = d²/d → 2x⁶ + d²x³ = d → 2x⁶ + d²x³ − d = 0 → 2t² + d²t − d = 0",
+    "nota": "divide por d ≠ 0 e põe t = x³"
+   },
+   {
+    "linha": "d⁴ + 8d = 0 → d × (d³ + 8) = 0 → d³ = −8 → d = −2",
+    "nota": "raiz única: Δ = 0"
+   },
+   {
+    "linha": "t = −d²/(2 × 2) = −4/4 = −1",
+    "nota": "raiz dupla −b/(2a)"
+   },
+   {
+    "linha": "x + det A = −1 + (−2) = −3",
+    "nota": "soma pedida"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0080"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pc31f4b5e": {
+  "n": "43",
+  "conceito": "Potência de complexo pela forma trigonométrica (De Moivre), soma com o conjugado e soma de PG.",
+  "equivocos": {
+   "A": "M16.2:soma-da-pg-errada",
+   "B": "M16.2:esqueceu-o-cosseno",
+   "C": "M16.2:soma-da-pg-errada",
+   "E": "M16.2:nao-simplificou-o-modulo"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Um número somado ao seu conjugado dá o dobro da parte real. Na forma trigonométrica, z = 5 − 5i tem módulo 5√2 e argumento −π/4, e elevar à potência k multiplica o ângulo por k. Com expoente ímpar, o ângulo cai sempre num múltiplo ímpar de π/4, onde o cosseno vale ±√2/2. Assim f(n) vira uma progressão geométrica.",
+    "formulas": [
+     "w + w̄ = 2 · Re(w)",
+     "z^k = |z|^k · (cos kθ + i sen kθ)",
+     "soma de PG: S = a1 · (q^n − 1)/(q − 1)"
+    ],
+    "simbolos": [
+     [
+      "z̄",
+      "conjugado de z: troca o sinal da parte imaginária"
+     ],
+     [
+      "|z|",
+      "módulo de z"
+     ],
+     [
+      "θ",
+      "argumento: ângulo do ponto z no plano"
+     ],
+     [
+      "Re(w)",
+      "parte real de w"
+     ],
+     [
+      "PG",
+      "progressão geométrica: cada termo é o anterior vezes a razão q"
+     ],
+     [
+      "ℕ",
+      "conjunto dos números naturais"
+     ]
+    ]
+   },
+   "pista": "Passe z para a forma trigonométrica e veja o que acontece com o cosseno quando o expoente é ímpar.",
+   "passos": [
+    {
+     "faz": "Passe z para a forma trigonométrica",
+     "conta": "|z| = √(5² + (−5)²) = √50 = 5√2 | tg θ = (−5)/5 = −1 → θ = −π/4",
+     "porque": "Na forma trigonométrica, z = |z| × (cos θ + i sen θ). O módulo |z| é a distância do ponto (5, −5) à origem (Pitágoras); o argumento θ é o ângulo desse ponto com o eixo real, com tg θ = parte imaginária/parte real. O ponto está no 4º quadrante, 45° abaixo do eixo: θ = −π/4 (π/4 = 45°).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a potência com a do conjugado",
+     "conta": "z^(2n+1) + z̄^(2n+1) → 2 × (5√2)^(2n+1) × cos((2n + 1)π/4)",
+     "porque": "Pela fórmula de De Moivre, z^k = |z|^k × (cos kθ + i sen kθ): a potência k multiplica o ângulo por k. O conjugado z̄ = 5 + 5i (troca o sinal da parte imaginária) tem o ângulo oposto, então as partes imaginárias se cancelam e sobra o dobro da parte real.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire o módulo do cosseno",
+     "conta": "|cos((2n + 1)π/4)| = √2/2 → f(n) = 2 × (5√2)^(2n+1) × √2/2 = √2 × (5√2)^(2n+1)",
+     "porque": "(2n + 1)π/4 é sempre um múltiplo ímpar de π/4 (45°, 135°, 225°, 315°...), e nesses ângulos o cosseno vale √2/2 ou −√2/2; sem o sinal, √2/2.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Simplifique f(n)",
+     "conta": "(5√2)^(2n+1) = 5√2 × ((5√2)²)^n = 5√2 × 50^n → f(n) = √2 × 5√2 × 50^n = 10 × 50^n",
+     "porque": "Separe uma potência e junte as outras em pares: (5√2)² = 25 × 2 = 50 e √2 × 5√2 = 5 × 2 = 10.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a PG de n = 1 a 20",
+     "conta": "500 + 25 000 + ... → 500 × (50^20 − 1)/(50 − 1) → 500(50^20 − 1)/49",
+     "porque": "f(1) = 10 × 50 = 500 e cada termo é 50 vezes o anterior: é uma PG (progressão geométrica) de razão q = 50 com k = 20 termos. Soma da PG: S = a1 × (q^k − 1)/(q − 1).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ligue o resultado à alternativa",
+     "porque": "A expressão 500(50^20 − 1)/49 é exatamente a da alternativa D; por isso a alternativa E não serve.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — a soma vale 500(50^20 − 1)/49",
+   "checagem": "Calcule f(1) sem fórmula: z³ = (5 − 5i)³ = −250 − 250i e z̄³ = −250 + 250i; a soma é −500 e o módulo é 500 = 10 · 50. Pelo mesmo molde com um termo só, 500(50¹ − 1)/49 = 500. Fecha.",
+   "erradas": {
+    "A": "250(50^21 − 1)/49 dividido pela soma certa, 500(50^20 − 1)/49, dá (50^21 − 1)/(2 × (50^20 − 1)): cerca de 25 vezes a soma certa.",
+    "B": "500√2(50^20 − 1)/49 sai de esquecer o cosseno: tomar f(n) = 2 × (5√2)^(2n+1) = 10√2 × 50^n e somar de 1 a 20.",
+    "C": "1000(50^21 − 1)/49 dividido pela soma certa, 500(50^20 − 1)/49, dá 2 × (50^21 − 1)/(50^20 − 1): cerca de 100 vezes a soma certa.",
+    "E": "O valor calculado, 500(50^20 − 1)/49, aparece exatamente na alternativa D, então não vale dizer que nenhuma das anteriores serve."
+   },
+   "armadilha": "Esquecer o fator do cosseno e tomar f(n) = 2 × (5√2)^(2n+1) leva a 500√2(50^20 − 1)/49, a alternativa B. Com o fator √2/2, f(n) = 10 × 50^n e a soma é 500(50^20 − 1)/49.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A soma de f(n) = |z^(2n+1) + z̄^(2n+1)| para n de 1 a 20, com z = 5 − 5i.",
+    "chave": "z^k + z̄^k = 2 · Re(z^k); com expoente ímpar, |cos| = √2/2 e f(n) = 10 · 50^n, uma PG de razão 50.",
+    "cuidado": "Não esqueça o fator √2/2 do cosseno e comece a PG em n = 1, com primeiro termo 500."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "forma algébrica",
+    "ideia": "z² = (5 − 5i)² = −50i, então z^(2n+1) = z · (−50i)^n; somando com o conjugado, sobra 50^n vezes o dobro de ±5, e o módulo é 10 · 50^n."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "θ = −π/4",
+    "nota": "módulo 5√2, ângulo −π/4"
+   },
+   {
+    "linha": "2 × (5√2)^(2n+1) × cos((2n + 1)π/4)",
+    "nota": "dobro da parte real"
+   },
+   {
+    "linha": "f(n) = 2 × (5√2)^(2n+1) × √2/2 = √2 × (5√2)^(2n+1)",
+    "nota": "|cos| = √2/2 em múltiplo ímpar de π/4"
+   },
+   {
+    "linha": "f(n) = √2 × 5√2 × 50^n = 10 × 50^n",
+    "nota": "(5√2)² = 50"
+   },
+   {
+    "linha": "500(50^20 − 1)/49",
+    "nota": "PG de razão 50, 20 termos"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "mat-0081"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ }
+}

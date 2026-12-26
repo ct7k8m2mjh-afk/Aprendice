@@ -1,0 +1,54 @@
+"""Testes do checa.py (python3 -m pytest ferramentas/super-revisao/test_checa.py, ou python3 test_checa.py)."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import checa as C  # noqa: E402
+
+Q = {'gab': 'B', 'alts': {'A': '1', 'B': '2'}, 'enun': ''}
+
+
+def res(**k):
+    r = {'resposta': 'Alternativa B — 2.', 'armadilha': 'x', 'erradas': {'A': 'A sai de 1.'},
+         'passos': [{'faz': 'Divida', 'conta': '4/2 = 2', 'porque': 'p'}]}
+    r.update(k)
+    return r
+
+
+def tipos(r, q=Q):
+    return [a['tipo'] for a in C.checa(q, r)[0]]
+
+
+def test_divisao_na_conta():
+    r = res(passos=[{'faz': 'Divida', 'conta': '288 ÷ 12 = 24', 'porque': 'p'}])
+    av = C.checa(Q, r)[0]
+    assert any(a['tipo'] == 'divisao' and a['campo'] == 'passos.0.conta' for a in av)
+
+
+def test_divisao_em_erradas_e_porque():
+    r = res(erradas={'A': 'A sai de 10 ÷ 10.'}, passos=[{'faz': 'f', 'conta': '4/2 = 2', 'porque': 's³ ÷ s deixa s²'}])
+    campos = {a['campo'] for a in C.checa(Q, r)[0] if a['tipo'] == 'divisao'}
+    assert campos == {'erradas.A', 'passos.0.porque'}
+
+
+def test_divisao_no_quadro():
+    r = res(quadro=[{'linha': 'm = 10 ÷ 2', 'nota': 'massa ÷ densidade'}])
+    campos = {a['campo'] for a in C.checa(Q, r)[0] if a['tipo'] == 'divisao'}
+    assert campos == {'quadro.0.linha', 'quadro.0.nota'}
+
+
+def test_fracao_empilhada_nao_avisa():
+    assert 'divisao' not in tipos(res())
+
+
+def test_citacao_da_prova_nao_avisa():
+    q = dict(Q, enun='Calcule 6 ÷ 3 e marque.')
+    r = res(passos=[{'faz': 'Leia', 'conta': 'o enunciado pede 6 ÷ 3', 'porque': 'p'}])
+    assert 'divisao' not in tipos(r, q)
+
+
+if __name__ == '__main__':
+    for n, f in list(globals().items()):
+        if n.startswith('test_'):
+            f()
+            print('ok', n)

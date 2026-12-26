@@ -1,0 +1,205 @@
+/* REVISÃO EM LIVRO (Matemática): estrutura aprovada pelo dono em 13/12/2026, "O livro com mapa e aula em passos".
+   Tela: telas/RevisaoLivro.tsx · regras: logica/revisaoLivro.ts.
+   Este arquivo tem o que é comum ao livro e ao tabuleiro: as cores, o topo, a busca, os botões, o sumário, "Errei uma
+   questão", os avisos e "A matéria inteira". As folhas do livro (dono, 22/12/2026) estão em folha.css.
+   Todas as classes levam o prefixo lv- e ficam dentro da raiz .lv, para não tocar em nenhuma outra tela.
+   Cores: tokens do site (base.css). --lv-p = cor da matéria (botão e número), --lv-p-ink = letra sobre ela,
+   --lv-p-suave = fundo suave da matéria; a tinta e a caneta do caderno são as do site (cad-tinta, cad-caneta). */
+
+/* Kalam (Indian Type Foundry, SIL OFL 1.1): a Caveat tem um "L" que parece parêntese e não tem π; só essas duas letras
+   vêm da Kalam, na conta à mão do caderno. Arquivo local com as duas letras (assets/fontes/LICENCA.txt). */
+/* Inter Tight, letras gregas (o mesmo pacote dos títulos do site, @fontsource-variable/inter-tight, SIL OFL 1.1): os títulos e
+   as fórmulas da lição trazem π e θ, que os arquivos latinos não têm. O navegador só baixa este arquivo quando há letra
+   grega num título. Família com nome próprio, usada só dentro do livro (--titulo da raiz .lv): as outras telas não mudam. */
+@font-face { font-family: 'Inter Tight Grego'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url('../assets/fontes/inter-tight-greek-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+@font-face { font-family: 'Kalam'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../assets/fontes/kalam-l-pi-normal.woff2') format('woff2'); unicode-range: U+4C, U+3C0; }
+
+/* sinais que as letras do site não têm, no texto e nos nomes das figuras (√ ≈ ≤ ∩ ℝ...): antes o navegador buscava cada um
+   numa letra do sistema. O navegador só baixa o arquivo quando a página tem um deles (assets/fontes/LICENCA.txt). */
+@font-face { font-family: 'Inter Tight Sinais'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url('../assets/fontes/inter-tight-sinais-wght-normal.woff2') format('woff2-variations'); unicode-range: U+2192, U+21D4, U+2205, U+221A, U+221E, U+2248, U+2260, U+2264, U+2265; }
+@font-face { font-family: 'Noto Sinais'; font-style: normal; font-display: swap; font-weight: 400;
+  src: url('../assets/fontes/noto-sans-math-sinais.woff2') format('woff2'); unicode-range: U+2102, U+2115, U+211A, U+211D, U+2124, U+2208, U+2209, U+2218, U+2220, U+2229, U+222A, U+2261, U+2282, U+22A2, U+22A5, U+1D540; }
+
+.lv{
+  --lv-p:var(--c);--lv-p-ink:var(--ink);--lv-p-suave:var(--s);
+  --lv-sen:var(--lv-p);--lv-cos:#B4501E;--lv-lima:#B6D312;
+  --lv-mao:'Kalam','Caveat','Segoe Print',cursive;
+  --titulo:'Inter Tight','Inter Tight Grego','Inter Tight Sinais','Noto Sinais','Familjen Grotesk',system-ui,sans-serif;
+  /* texto corrido: a Familjen Grotesk não tem π nem θ; em vez de cair na fonte do sistema, as gregas vêm da Inter Tight */
+  --fonte:'Familjen Grotesk','Inter Tight Grego','Inter Tight Sinais','Noto Sinais',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --lv-capa:color-mix(in srgb,var(--lv-p) 84%,#0A0B0E);
+  --lv-capa-borda:color-mix(in srgb,var(--lv-p) 60%,#0A0B0E);
+  --lv-marca:color-mix(in srgb,var(--lv-lima) 62%,transparent);
+  --lv-sombra:rgba(10,11,14,.26);
+  --lv-toque:color-mix(in srgb,var(--tinta) 7%,transparent);
+  --lv-toque2:color-mix(in srgb,var(--tinta) 12%,transparent);
+  /* a tela ocupa a janela inteira, por cima da casca (como o protótipo aprovado); a migalha "Revisão" volta ao site */
+  position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;overflow:hidden;
+  background-color:var(--papel);
+  background-image:linear-gradient(to right,var(--quadro) 1px,transparent 1px),linear-gradient(to bottom,var(--quadro) 1px,transparent 1px);
+  background-size:var(--quadro-passo) var(--quadro-passo);background-position:-1px -1px;
+  color:var(--tinta);font:17px/1.6 var(--fonte);
+}
+[data-theme='dark'] .lv{
+  --lv-cos:#F0A06A;
+  --lv-capa:color-mix(in srgb,var(--lv-p) 34%,#0A0B0E);
+  --lv-capa-borda:color-mix(in srgb,var(--lv-p) 50%,#0A0B0E);
+  --lv-marca:color-mix(in srgb,var(--lv-lima) 38%,transparent);
+  --lv-sombra:rgba(0,0,0,.6);
+}
+.lv *,.lv *::before,.lv *::after{box-sizing:border-box}
+.lv .lv-main{flex:1;min-height:0;outline:0;position:relative}
+.lv [hidden]{display:none!important}
+.lv a{color:inherit}
+.lv p{margin:0;text-wrap:wrap}
+.lv h1,.lv h2,.lv h3{font-family:var(--titulo);letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+.lv button{font:inherit;color:inherit;cursor:pointer}
+.lv kbd{background:none;border-bottom-width:1px}
+/* foco de teclado: contorno próprio em tinta (o lima fica só para "comece aqui") */
+.lv button:focus-visible,.lv a:focus-visible,.lv input:focus-visible,.lv [tabindex]:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.lv .lv-main:focus-visible,.lv .lv-livro:focus-visible{outline:0}
+.lv .lv-nome{font-family:var(--escrita);color:var(--t-texto);font-weight:700}
+/* rótulo em caixa alta: só os curtos de área (Guarde, Cuidado) */
+.lv .lv-rot{font:600 13.5px/1 var(--fonte);letter-spacing:.08em;text-transform:uppercase;color:var(--lv-p)}
+/* rótulo comum: caixa normal */
+.lv .lv-rt{font:600 14.5px/1.2 var(--fonte);color:var(--lapis)}
+.lv mark{background:var(--lv-p-suave);color:var(--tinta);font-weight:700;border-radius:3px;padding:0 1px}
+
+/* ---------- topo ---------- */
+.lv .lv-topo{height:56px;flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,440px) minmax(0,1fr);align-items:center;gap:24px;padding:0 28px;border-bottom:1px solid var(--linha);background:var(--papel);position:relative;z-index:30}
+.lv .lv-trilha{display:flex;align-items:center;gap:10px;min-width:0;font-size:15px;color:var(--lapis);white-space:nowrap}
+.lv .lv-trilha a{text-decoration:none;border-radius:4px}
+.lv .lv-trilha a:hover{text-decoration:underline;text-underline-offset:4px}
+.lv .lv-trilha .lv-volta{display:inline-flex;align-items:center;gap:8px}
+.lv .lv-trilha .lv-volta svg{flex:none;width:7px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lv .lv-trilha .lv-nome{font-size:27px;line-height:1;position:relative;top:1px}
+.lv .lv-trilha .lv-sep{flex:none;width:7px;height:12px;fill:none;stroke:var(--fraco);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lv .lv-trilha .lv-fim{color:var(--tinta);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.lv .lv-busca{position:relative;display:flex;align-items:center}
+.lv .lv-busca>svg{position:absolute;left:13px;width:17px;height:17px;fill:none;stroke:var(--lapis);stroke-width:2.1;stroke-linecap:round;pointer-events:none}
+.lv .lv-busca input{width:100%;height:40px;padding:0 42px 0 40px;border:1px solid var(--borda2);border-radius:10px;background:var(--folha);color:var(--tinta);font:500 15px var(--fonte)}
+.lv .lv-busca input::placeholder{color:var(--fraco)}
+.lv .lv-busca input:focus{border-color:var(--lv-p);outline:2px solid var(--tinta);outline-offset:2px}
+.lv .lv-busca input::-webkit-search-cancel-button{-webkit-appearance:none}
+.lv .lv-busca kbd{position:absolute;right:11px;font:600 13.5px/1 var(--fonte);color:var(--fraco);border:1px solid var(--borda2);border-radius:5px;padding:3px 7px;pointer-events:none}
+.lv .lv-busca input:focus~kbd{opacity:0}
+.lv .lv-ferr{display:flex;justify-content:flex-end;gap:8px}
+.lv .lv-bt{display:inline-flex;align-items:center;text-decoration:none;height:38px;padding:0 14px;border:1px solid var(--borda2);border-radius:10px;background:transparent;font:600 14.5px var(--fonte);color:var(--tinta);white-space:nowrap}
+.lv .lv-bt:hover{border-color:var(--tinta)}
+.lv .lv-bt-tema{color:var(--lapis)}
+
+/* resultados da busca */
+.lv .lv-res{position:absolute;top:48px;left:-40px;right:-40px;max-height:min(74vh,640px);overflow-y:auto;background:var(--folha);border:1px solid var(--borda2);border-radius:12px;box-shadow:0 22px 44px -22px var(--lv-sombra);padding:8px 0 0;z-index:40}
+.lv .lv-res-g{padding:10px 18px 4px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.lv .lv-res-g small{font-size:13.5px;color:var(--fraco)}
+.lv .lv-res-i{display:grid;grid-template-columns:38px 1fr;align-items:baseline;gap:0 4px;width:100%;padding:9px 18px;border:0;background:none;text-align:left;font:500 16px/1.3 var(--fonte);color:var(--tinta)}
+.lv .lv-res-i .lv-n{font:800 17px/1 var(--titulo);color:var(--lv-p);font-variant-numeric:tabular-nums}
+.lv .lv-res-i .lv-n.lv-capn{color:var(--fraco)}
+.lv .lv-res-i b{font:700 16.5px/1.25 var(--titulo);letter-spacing:-.01em}
+.lv .lv-res-i b mark{font-weight:800}
+.lv .lv-res-i small{display:block;grid-column:2;font-size:13.5px;line-height:1.35;color:var(--lapis);margin-top:1px}
+.lv .lv-res-i:hover,.lv .lv-res-i[aria-selected="true"]{background:var(--lv-toque)}
+.lv .lv-res-vazio{padding:16px 18px 18px;font-size:15.5px;color:var(--lapis)}
+.lv .lv-res-pe{display:block;width:100%;margin-top:6px;padding:12px 18px;border:0;border-top:1px solid var(--linha);background:var(--folha2);text-align:left;font:600 14.5px var(--fonte);color:var(--lv-p)}
+.lv .lv-res-pe:hover,.lv .lv-res-pe[aria-selected="true"]{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- botões (medidas do sistema: grande 56/13, secundário 46/11) ---------- */
+.lv .lv-bt-ir{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 30px;border:0;border-radius:13px;background:var(--lv-p);color:var(--lv-p-ink);font:600 18px/1 var(--fonte);white-space:nowrap;text-decoration:none;transition:background .15s,transform .15s}
+.lv .lv-bt-ir svg{width:9px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.lv .lv-bt-ir:hover{background:color-mix(in srgb,var(--lv-p) 86%,var(--tinta))}
+.lv .lv-bt-ir:hover svg{transform:translateX(3px)}
+.lv .lv-bt-ir:active{transform:translateY(1px)}
+.lv .lv-bt-2{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border:0;border-radius:11px;background:var(--lv-toque);font:600 16px/1 var(--fonte);color:var(--tinta);white-space:nowrap;text-decoration:none}
+.lv .lv-bt-2:hover{background:var(--lv-toque2)}
+.lv .lv-lk{border:0;background:none;padding:0;font:500 15px var(--fonte);color:var(--lapis);text-decoration:underline;text-decoration-color:var(--borda2);text-underline-offset:4px;white-space:nowrap}
+.lv .lv-lk:hover{color:var(--tinta);text-decoration-color:var(--tinta)}
+.lv .lv-mini{height:32px;padding:0 12px;border:1px solid var(--borda2);border-radius:9px;background:transparent;font:600 13.5px var(--fonte);color:var(--tinta);white-space:nowrap}
+.lv .lv-mini:hover{border-color:var(--tinta)}
+
+/* ---------- mesa,.lv livro,.lv páginas (fluido, sem escala) ---------- */
+.lv .lv-main.lv-rola{overflow-y:auto}
+@keyframes lv-some{to{opacity:1}}
+@keyframes lv-entra{from{opacity:0;transform:translateY(12px)}}
+@keyframes lv-quadro{from{opacity:0;transform:translateY(10px) scale(.98)}}
+
+/* ================= SUMÁRIO DO LIVRO ================= */
+.lv .lv-vSumario{max-width:1260px;margin:0 auto;padding:44px 34px 90px}
+.lv .lv-sum-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:22px;border-bottom:3px solid var(--tinta)}
+.lv .lv-sum-cab h1{font-size:76px;font-weight:800;letter-spacing:-.04em;line-height:.94}
+.lv .lv-sum-lado{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.lv .lv-sum-conta{font-size:15.5px;color:var(--lapis);text-align:right}
+.lv .lv-sum-conta b{color:var(--tinta)}
+.lv .lv-sum-cols{columns:3;column-gap:60px;margin-top:20px}
+.lv .lv-cap{break-inside:avoid;padding:10px 0 22px;border-top:1.5px solid var(--tinta)}
+.lv .lv-cap-t{display:grid;grid-template-columns:42px 1fr;align-items:baseline;margin:0 0 6px;font:700 19px/1.2 var(--titulo);letter-spacing:-.012em}
+.lv .lv-cap-n{font:800 21px/1 var(--titulo);color:var(--lv-p);font-variant-numeric:tabular-nums}
+.lv .lv-cap ol{list-style:none;margin:0;padding:0 0 0 42px}
+.lv .lv-top{display:block;width:100%;padding:3.5px 0;border:0;background:none;text-align:left;font:500 16px/1.35 var(--fonte);color:var(--tinta);text-decoration:none;border-radius:4px}
+.lv .lv-top:hover .lv-tt{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.lv .lv-top .lv-via{display:block;font-size:13.5px;color:var(--lapis);line-height:1.3}
+.lv .lv-cap.lv-abre{border-top:3px solid var(--lv-p)}
+.lv .lv-top.lv-abre .lv-tt{font-weight:700;color:var(--lv-p)}
+.lv .lv-top .lv-selo{display:block;margin:2px 0 2px;font:500 13.5px/1.2 var(--fonte);color:var(--lapis)}
+.lv .lv-sum-dentro{margin-top:18px;padding:12px 0 6px;border-top:3px solid var(--lv-p)}
+.lv .lv-sum-dentro h2{font-size:19px;margin-bottom:8px}
+.lv .lv-sum-dentro ol{list-style:none;margin:0;padding:0;columns:3;column-gap:60px}
+.lv .lv-sum-dentro .lv-top{display:grid;grid-template-columns:30px 1fr}
+.lv .lv-sum-dentro .lv-top .lv-num{font:800 15px/1.4 var(--titulo);color:var(--lv-p)}
+.lv .lv-sum-vazio{column-span:all;padding:40px 0;font-size:19px;color:var(--lapis);max-width:560px}
+.lv .lv-sum-vazio b{color:var(--tinta)}
+
+/* ================= "Errei uma questão" e aviso ================= */
+.lv .lv-modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:color-mix(in srgb,var(--tinta) 38%,transparent);animation:lv-some .2s}
+[data-theme='dark'] .lv .lv-modal{background:rgba(0,0,0,.6)}
+.lv .lv-cx-duvida{width:min(92vw,720px);max-height:92vh;overflow-y:auto;background:var(--folha);border-radius:18px;padding:30px 34px 20px;border:1.5px solid var(--lv-caixa);animation:lv-entra .3s}
+.lv .lv-cx-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:16px}
+.lv .lv-cx-duvida h2{font-size:36px;font-weight:800;letter-spacing:-.035em}
+.lv .lv-cx-cab p{margin-top:8px;font-size:17px;color:var(--lapis)}
+.lv .lv-cx-duvida ol{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--tinta)}
+.lv .lv-cx-duvida li{border-bottom:1px solid var(--linha)}
+.lv .lv-cx-duvida li:last-child{border-bottom:0}
+.lv .lv-dv{display:grid;grid-template-columns:44px 1fr 20px;align-items:center;width:100%;min-height:50px;padding:7px 6px 7px 0;border:0;background:none;text-align:left;font:500 18px/1.3 var(--fonte);color:var(--tinta);border-radius:9px}
+.lv .lv-dv .lv-n{font:700 15px/24px var(--titulo);width:24px;height:24px;margin-left:6px;border-radius:12px;text-align:center;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha));color:var(--lv-p)}
+.lv .lv-dv svg{width:8px;height:14px;fill:none;stroke:var(--fraco);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+/* janela baixa (1366×657): as onze perguntas aparecem inteiras, sem rolar */
+@media (max-height:760px){.lv .lv-cx-duvida{max-height:96vh;padding:20px 30px 12px}.lv .lv-cx-duvida h2{font-size:30px}.lv .lv-cx-cab{margin-bottom:10px}.lv .lv-cx-cab p{margin-top:4px}.lv .lv-dv{min-height:42px;padding-block:4px}}
+.lv .lv-dv:hover,.lv .lv-dv:focus-visible{background:var(--lv-toque)}
+.lv .lv-dv:focus-visible{outline-offset:-2px}
+.lv .lv-dv:hover svg,.lv .lv-dv:focus-visible svg{opacity:1}
+.lv .lv-aviso{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:16px;max-width:min(92vw,680px);padding:13px 16px 13px 20px;background:var(--tinta);color:var(--papel);border-radius:12px;font-size:15.5px;font-weight:500;box-shadow:0 14px 30px -14px var(--lv-sombra);animation:lv-sobe .25s ease-out}
+.lv .lv-aviso button{flex:none;height:34px;padding:0 13px;border:0;border-radius:9px;background:var(--papel);color:var(--tinta);font:600 14px var(--fonte)}
+@keyframes lv-sobe{from{opacity:0;transform:translate(-50%,6px)}}
+
+@media (max-width:1360px){.lv .lv-topo{grid-template-columns:minmax(0,1fr) minmax(240px,360px) auto;gap:18px}
+  /* a coluna dos botões reserva a largura dos três ("A matéria inteira", "Sumário do livro"/"Voltar ao capítulo" e Dia/Noite)
+     em todas as páginas do livro e no tabuleiro: a busca fica no mesmo lugar ao virar do mapa para uma parada */
+  .lv .lv-ferr{min-width:360px}}
+
+/* ================= A MATÉRIA INTEIRA: o tabuleiro (decisão do dono, 13/12/2026: `rev-mapa-materia`, "Tabuleiro") =================
+   Rota /m/mat/geral/materia (telas/MateriaInteira.tsx; peças em ui/revisao-livro/Tabuleiro.tsx; regras em logica/materiaInteira.ts).
+   Aqui ficam só os tons das áreas e a busca; a mesa, as casas, o centro e a carta estão em estilo/tabuleiro.css
+   (redesenho de 24/12/2026: casas iguais em trilha, uma carta grande no centro). As 6 áreas são tons do azul da
+   Matemática. Lima só no peão e no anel da casa atual. */
+.lv.lv-mi{
+  /* tons das áreas: sempre dentro do azul da Matemática, do mais fundo ao mais aberto (os do protótipo aprovado; o 6.º,
+     #1E78D2 no protótipo, desceu para #1A6CBF: o nome da área e o número da casa ficavam abaixo de 4,5:1 na folha) */
+  --lv-a1:#141F63;--lv-a2:#1B2F8F;--lv-a3:#1F3FA6;--lv-a4:#2454C4;--lv-a5:#2B66DA;--lv-a6:#1A6CBF;--lv-a-ink:#FFFFFF;
+}
+[data-theme='dark'] .lv.lv-mi{--lv-a1:#C3D0FD;--lv-a2:#A6BAFA;--lv-a3:#8AA6F8;--lv-a4:#6B93F6;--lv-a5:#5C8AEC;--lv-a6:#58A2EE;--lv-a-ink:#0C0D10}
+.lv-mi .lv-ar1{--lv-ac:var(--lv-a1)}.lv-mi .lv-ar2{--lv-ac:var(--lv-a2)}.lv-mi .lv-ar3{--lv-ac:var(--lv-a3)}.lv-mi .lv-ar4{--lv-ac:var(--lv-a4)}.lv-mi .lv-ar5{--lv-ac:var(--lv-a5)}.lv-mi .lv-ar6{--lv-ac:var(--lv-a6)}
+.lv-mi ol,.lv-mi ul{margin:0;padding:0;list-style:none}
+.lv-mi .lv-trilha .lv-fim{cursor:default}
+
+/* busca do tabuleiro: os resultados (capítulos e tópicos) */
+.lv-mi .lv-busca input:not(:placeholder-shown)~kbd{opacity:0}
+.lv-mi .lv-res{left:-30px;right:-30px;max-height:min(70vh,560px);padding:6px 0 8px}
+.lv-mi .lv-res-g{display:block;padding:11px 18px 4px;font:600 14px/1 var(--fonte);color:var(--fraco)}
+.lv-mi .lv-res-i{padding:8px 18px}
+.lv-mi .lv-res-i.lv-rtop b{font:600 16px/1.3 var(--fonte);letter-spacing:0}
+.lv-mi .lv-res-vazio{padding:16px 18px 12px}
+
+/* a mesa, as casas, o centro e a carta: estilo/tabuleiro.css */

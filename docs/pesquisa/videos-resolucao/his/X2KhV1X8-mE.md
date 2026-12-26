@@ -1,6 +1,8 @@
 <!-- fonte: https://www.youtube.com/watch?v=X2KhV1X8-mE | modelo: gemini-3.1-flash-lite | analisado em 2026-11-05 -->
 # ENEM 2025 SOCIOLOGY – Question 89 
 
+> Nota de 22/12/2026: a questão é do ENEM 2025, como diz o título (questão 74 em `app/conteudo-fonte/provas/enem-2025`, gabarito B). 2004 é o ano do texto de Prandi. É questão de Sociologia.
+
 - Canal: Aprova Total
 - Link: https://www.youtube.com/watch?v=X2KhV1X8-mE
 - Duração: 4 min

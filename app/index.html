@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F5F0E6" />
+    <meta name="description" content="Aprendice: estude para o ENEM e o vestibular pelas questões reais das provas, com a fonte e a correção da letra que você marcou." />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>Aprendice</title>
+    <script>
+      /* tema antes da primeira pintura: a mesma regra de usaTema (ui/Casca.tsx), que depois mantém o tema em dia. Sem isto o
+         site pintava um quadro no claro e baixava as imagens do fundo claro (estilo/fundo.css) antes das do escuro. */
+      try {
+        var tema = (JSON.parse(localStorage.getItem('aprendice.v1') || '{}').pref || {}).tema || 'claro';
+        var escuroSistema = matchMedia('(prefers-color-scheme: dark)').matches;
+        var doAparelho = matchMedia('(max-width: 640px), (hover: none) and (pointer: coarse)').matches;
+        if (doAparelho ? escuroSistema : tema === 'escuro' || (tema === 'sistema' && escuroSistema)) document.documentElement.dataset.theme = 'dark';
+      } catch (e) { /* sem localStorage: fica no claro, como antes */ }
+    </script>
+  </head>
+  <body>
+    <div id="raiz"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

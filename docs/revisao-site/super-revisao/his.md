@@ -1,0 +1,100 @@
+# Super revisão — História (SR-7)
+
+Protocolo: `PROTOCOLO.md` e `FLUXO-NOVO.md`. Agentes: `instrucoes-agentes.md` (seções PROFESSOR, ALUNO LEIGO, CORRETOR,
+PROFESSOR NOVO e FLUXO NOVO). Ferramentas: `ferramentas/super-revisao/checa.py` (programa, 100% das questões) e
+`ferramentas/resolucoes/sr3.py` (`subs his`, `lote his <sub> <k>`, `leigo <lote> <t>`, `leigo-placar`, `aplica`,
+`final`, `registra`). Achados: `his-achados.jsonl`. Questões já revistas: `his-revisadas.json`. Trabalho (fora do git):
+`trabalho/`.
+
+Total no site (03/12/2026): 2.532 questões de História com resolução, em 72 conteúdos (H01.1 … H08.8), na ordem de
+`sr3.py subs his`; dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado. Resolução em texto (sem
+animação): a `conta` de cada passo é o trecho citado ou a informação localizada.
+
+Fluxo de cada lote (fluxo novo, 02/12): `checa.py` → professor (modelo padrão) + aluno leigo (`haiku`) em paralelo →
+segundo professor só com sinal de risco → corretor (`.correcoes.json`; `aplica --seco`) → professor novo
+(`.conferencia.json`) → `final` → `aplica` → `registra` → leigo novo nas que falharam (até 3 tentativas) → commit.
+Crítico de tela (`sonnet`) por conteúdo.
+
+CONTINUAR DE: H02.1 (49; lotes 1–2 gravados, leigo 2ª tentativa: P782d343e no corretor; lotes 3–4 no professor novo) e H02.2 (42; professor). H01.1 a H01.8 fechados (tema H01 completo).
+Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
+
+## Andamento por conteúdo
+| Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) | Tela |
+|---|---|---|---|---|---|---|---|
+| H01.1 | 54 | 4 | 75 em 42 questões (+ 8 nas tentativas 2 do leigo, + 2 da tela) | 6/27/12 (professor) | — (as 54 batem; 3 com segundo professor) | 34 / 18 (+1 sem acerto: P4c116c6c; +1 texto-base-d12: P98e5918b) | feito (abaixo) |
+| H01.3 | 31 | 3 | 55 em 28 questões | 1 erro de resolução (P75587b84, com segundo professor) + 6 DADO | P27384f69 (alternativa oficial imprecisa; coordenação) | 20 / 10 (+1 sem acerto: P27384f69; P5a07d52f e P761aa8ea refeitas por letra visível) | feito (abaixo) |
+| H01.4 | 6 | 1 | 23 em 6 questões | 2 DADO (URCA) | — (as 6 batem) | 1 / 4 (+1 sem acerto: P39d662a6) | feito (abaixo) |
+| H01.5 | 52 | 4 | 111 em 49 questões | 1 erro de fato (Pbe77f8e3: "1.700 anos" → cerca de 1.500) + 10 DADO | gabaritos discutíveis com alerta: P500e9b93, P8e312166, P996b021b, P8bc6ca9b, Pbe77f8e3 | 19 / 32 (+1 sem acerto: Pbe77f8e3) | feito (abaixo) |
+| H01.6 | 25 | 2 | 33 em 25 questões | 1 erro de fato (P4d9d0aea: Liga do Peloponeso é do séc. VI a.C.) + 2 DADO | gabaritos discutíveis com alerta: P668e60a1, P13706c1d, P03b7cbfa | 13 / 12 | feito (abaixo) |
+| H01.7 | 28 | 2 | 47 em 28 questões | 4 de fato corrigidos pelo professor novo (Gracos, Troia, D de Pc914a57f, A de Pb519f8c1) + 1 DADO (Pee77f1bd) | gabaritos discutíveis com alerta: Padf39945, P41a80e47 | 21 / 4 (+3 sem acerto: Padf39945, P41a80e47, P36b72538) | feito (acima) |
+| H01.8 | 42 | 3 | 106 em 42 questões | 0 erro de fato nos campos visíveis + 8 DADO | gabaritos discutíveis com alerta: P93ea5ea1 (gabarito do Aprendice C, D defensável), Pe49c4e55, P1104c005, P90d95b73, P7591887e, Pcca4a29f | 33 / 9 | feito (abaixo) |
+| H01.2 | 17 | 2 | 39 em 14 questões | 0 erro de resolução (2 DADO) | — (as 17 batem) | 13 / 4 (P1d1e1407 refeita: letra visível no arquivo do leigo) | feito (abaixo) |
+
+## Gabaritos para a coordenação (anular / errata)
+- Gabaritos discutíveis de H01.5 (letra oficial mantida, com `alerta` explicando a ressalva e o critério da banca;
+  segundo professor confirmou a letra nas três primeiras): P500e9b93 (UECE: a 3ª só é falsa por chamar a Ápela de
+  "órgão mais importante"), P8e312166 (UDESC: III "vivência pública" das mulheres e "fóruns" da IV discutíveis),
+  P996b021b (UEL: III atribui à democracia a passagem do mito à filosofia, nascida antes em Mileto), P8bc6ca9b e
+  Pbe77f8e3 (letra oficial com imprecisão; vence por eliminação). Pbe77f8e3: aluno leigo sem acerto após 3 tentativas.
+- P27384f69 (UDESC 2025.1 q79, H01.3, gabarito A): a A afirma que entre os hebreus a escravidão era "apenas" de
+  estrangeiros capturados em guerras e que a Lei Mosaica proibia escravizar hebreus; pela própria Lei Mosaica o hebreu
+  podia servir até seis anos (Êxodo 21) e o estrangeiro podia ser comprado, não só capturado. A A só vence por
+  eliminação (B, C, D, E têm erros maiores). Professor e segundo professor marcaram A; o aluno leigo não fechou em
+  3 tentativas por essa contradição. **Gabarito discutível** (coordenação, 03/12): mantém A, com alerta na resolução
+  explicando a ressalva (Êxodo 21) e por que a A ainda é a melhor; a coordenação leva ao dono.
+
+## Texto da questão para a coordenação (DADO)
+- **Acentos quebrados da transcrição (defeito em série; o site mostra o texto quebrado nas questões só de texto):**
+  Peca4dcb4 (cerca de 100 acentos soltos: "hist´orica", "tradic¸˜ao"; começa com "**/2027.1)"), P0349fc92, Pa6818bab
+  (também hifenização partida), P24f3e64e, P27bb3191, Pcd0e3476, Pf93b19b5, P23aa3e12, P51654770 ("´ı" no lugar de
+  "í"); P9432fbb0 (hifens invisíveis); Pa161d86b e P98e5918b (ligadura "ﬁ"). Proposta: correção em massa das
+  transcrições de História (`´ı`→`í`, `c¸˜a`→`çã`, `ˆe`→`ê`, ligaduras), conferindo no print.
+- P14d028f2 (H01.1): o texto-base ("A História Ambiental é o estudo..." e a fonte, com o endereço tinyurl) está colado
+  no fim da alternativa E e falta antes do comando (crítico de tela: confirmado em 390 e 1280 px).
+- P9bdc6813 (H01.1): o texto começa com "~~istorien~~"; no print é "Historien".
+- P780d149d (H01.1): transcrição ilegível (duas colunas misturadas; alternativas truncadas).
+- P528cec33 (H01.3): enunciado sem o "é:" final e com quebras de linha no meio das frases; P75587b84 (H01.3): "( )" soltos em linha própria.
+- P65a0e0b5 (H01.2): a fonte e os rótulos do mapa estão colados na alternativa E da transcrição (no print a E está certa).
+- P93c1a220 (H01.2, URCA): acentos quebrados e hifens de fim de linha ("di-versidade") no "Ver em texto".
+- P86995d55 e P9d2b6d00 (H01.1): linha de lixo "AA" depois do número da questão.
+- Não procedem (registrados no jsonl como "para a coordenação" por engano do corretor): P33d35acd, Paef22cf0,
+  Pacf48244, P3865415b — `~~texto~~` é a marca do itálico da prova, não tachado.
+
+## Para a coordenação
+- H01.7, aluno leigo sem acerto após 3 tentativas: Padf39945 e P41a80e47 (gabaritos discutíveis, já com alerta) e P36b72538 (afirmativa IV).
+- P39d662a6 (H01.4, gabarito D): aluno leigo sem acerto após 3 tentativas.
+- P4c116c6c (H01.1, gabarito A, sem suspeita): aluno leigo sem acerto após 3 tentativas (marcou A, mas pede a ligação
+  entre a mudança de clima e a peste da alternativa A, que é conhecimento de História pedido pelo comando).
+- P98e5918b (H01.1, texto-base-d12): a afirmativa III depende de outro trecho do ensaio de Ginzburg, que a questão não
+  mostra; sem rodadas extras.
+- Tela (H01.1): em 390 px o print de P86995d55 fica numa caixa de altura fixa com rolagem interna (gravidade baixa);
+  a lista de questões do conteúdo não foi percorrida (o crítico não achou a rota; `#/m/his/escada/H01.1` abre a capa).
+
+## Crítico de tela
+- H01.2 (03/12): P65a0e0b5, Pf572ea95, P93c1a220 em 390 e 1280 px, claro e escuro: 4 blocos certos, sem rolagem
+  lateral nem erro no console. Achados de tela para a coordenação: (1) lista `#/m/his/escada/H01.2` mostra 11
+  questões (6 básicas, 5 intermediárias), mas o conteúdo tem 17 no banco (8 de nível 2–3, 9 de nível 4–5) e o cabeçalho
+  da questão diz "de 17"; (2) ícone do bloco "Por que as outras estão erradas" aparece como glifo estranho ("┘");
+  (3) print do mapa de P65a0e0b5 pequeno no celular (só com "Ampliar").
+- H01.8 (03/12): P93ea5ea1, Pe49c4e55, Pccf6fc8c, P55193d39 e lista em 390 e 1280 px, claro e escuro: sem rolagem
+  lateral, sem erro no console; aviso de gabarito do Aprendice só em P93ea5ea1. Novos: print de P93ea5ea1 com emenda
+  visível no meio da alternativa B (média; DADO/print); aviso de gabarito do Aprendice aparece duas vezes na mesma
+  questão (baixa; tela).
+- H01.6 e H01.7 (03/12): P668e60a1, P4cfe0e9a, P03b7cbfa, P8cd8c019, Padf39945, Pb92348ea e listas em 390 e 1280 px,
+  claro e escuro: 4 blocos na ordem, sem rolagem lateral nem erro no console. Novos: P4cfe0e9a (390 px) alternativas
+  dentro do print quase ilegíveis sem "Ampliar" (média; mesmo caso dos prints largos); P8cd8c019: alternativas A–D
+  aparecem duas vezes, no print e nos botões (baixa).
+- H01.4 e H01.5 (03/12): P7a8224ed, P39d662a6, P500e9b93, P54e7a65d, Pc5ff978c e listas H01.4/H01.5 em 390 e
+  1280 px, claro e escuro: 4 blocos certos, sem rolagem lateral, texto cortado nem erro no console. Achados novos de
+  tela: (1) tema escuro a 1280 px: item "História" ativo no menu lateral com contraste quase nulo (laranja-escuro
+  sobre areia); (2) a 1280 px o print ocupa ~230 px de um cartão de ~700 px, texto miúdo e fonte truncada
+  ("CEV-URCA · URCA 20…"); (3) listas com rótulos inconsistentes (banca/ano em uns, título da questão em outros).
+- H01.3 (03/12): P75587b84, P528cec33, P26944151 em 390 e 1280 px, claro e escuro: 4 blocos certos, sem rolagem lateral
+  nem erro no console. Lista `#/m/his/escada/H01.3` mostra 30 (10 + 19 + 1) e a questão diz "de 31": o crítico liga a
+  diferença ao filtro "Minha região" (provável também em H01.2; conferir se é o comportamento esperado). Print de
+  P26944151 ilegível em 390 px sem "Ampliar" (média; mesmo caso de P65a0e0b5).
+- H01.1 (03/12): P86995d55, P14d028f2, Peca4dcb4 em 390 e 1280 px, claro e escuro, letra errada marcada, 4 blocos e
+  "outras erradas" abertos: sem rolagem lateral, sem erro no console. Achados: P14d028f2 e Peca4dcb4 (DADO, acima);
+  P86995d55 `erradas.D/E` confusas (corrigidas, professor novo conferiu); caixa do print em 390 px (acima).
+
+## Pendências do dono

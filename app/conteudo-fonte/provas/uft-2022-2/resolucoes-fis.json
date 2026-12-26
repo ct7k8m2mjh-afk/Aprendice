@@ -1,0 +1,1125 @@
+{
+ "P1e12b1e2": {
+  "n": "28",
+  "conceito": "Travessia de ponte por corpo extenso: a distância percorrida é o comprimento da ponte mais o do veículo.",
+  "equivocos": {
+   "A": "F02.1:tempo-nao-fecha-distancia",
+   "B": "F02.1:corpo-extenso-como-ponto",
+   "C": "F02.1:tempo-nao-fecha-distancia"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O caminhão não é um ponto: ele só atravessa completamente quando a traseira sai da ponte. Do momento em que a frente entra até a traseira sair, o caminhão anda a ponte inteira mais o próprio comprimento.",
+    "formulas": [
+     "Δs = L(ponte) + L(veículo)",
+     "Δt = Δs/v"
+    ],
+    "simbolos": [
+     [
+      "L",
+      "comprimento"
+     ],
+     [
+      "Δs",
+      "distância percorrida pela frente do caminhão"
+     ]
+    ]
+   },
+   "pista": "Acompanhe a traseira do caminhão: quando ela sai da ponte, quanto a frente andou?",
+   "passos": [
+    {
+     "faz": "Monte a distância da travessia",
+     "conta": "Δs = 23 + 23 = 46 m",
+     "porque": "A frente percorre a ponte e mais o comprimento do caminhão até a traseira sair.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o tempo",
+     "conta": "Δt = 46/23 = 2 s",
+     "porque": "Velocidade constante: distância sobre velocidade.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "2 s",
+     "porque": "É a alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — o caminhão-cegonha precisa de dois segundos para atravessar completamente a ponte.",
+   "checagem": "Divida em duas fases: em 1 s a frente chega ao fim da ponte (23 m); em mais 1 s a traseira, que estava 23 m atrás, também sai. Total: 2 s.",
+   "erradas": {
+    "A": "Sai de inverter a divisão: 23/46 = 0,5 s. Tempo é distância sobre velocidade: 46/23 = 2 s.",
+    "B": "Sai de tratar o caminhão como ponto: 23/23 = 1 s é só a frente cruzando a ponte; a traseira ainda está sobre ela.",
+    "C": "Não confere: em 1,5 s o caminhão anda 34,5 m, e a traseira ainda não saiu da ponte (precisa de 46 m)."
+   },
+   "armadilha": "Tratar o caminhão como ponto e esquecer de somar o comprimento dele ao da ponte.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O tempo para o caminhão atravessar completamente a ponte.",
+    "chave": "(23 + 23)/23 = 2 s.",
+    "cuidado": "Corpo extenso: somar o próprio comprimento."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pela traseira",
+    "ideia": "A traseira começa 23 m antes da ponte e precisa chegar ao fim dela: 46 m a 23 m/s = 2 s."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "Δs = 23 + 23 = 46",
+    "nota": "m"
+   },
+   {
+    "linha": "Δt = 46/23 = 2",
+    "nota": "s"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0044"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P60369b64": {
+  "n": "55",
+  "conceito": "Polias e tensão máxima da corda: só a montagem em que dois trechos de corda dividem o peso deixa cada trecho com P/2, abaixo da ruptura de 3P/4.",
+  "equivocos": {
+   "A": "F03.2:tracao-igual-ao-peso",
+   "B": "F03.2:polia-fixa-reduz-forca",
+   "D": "F03.2:polia-fixa-reduz-forca"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A corda arrebenta se a tensão em algum trecho passar de 3P/4. A pergunta é, em cada montagem, quantos trechos de corda sustentam a plataforma. Polia presa na viga só muda a direção da corda: a tensão continua igual ao peso. Quando dois trechos da mesma corda puxam a plataforma para cima, cada um carrega metade do peso.",
+    "formulas": [
+     "equilíbrio: soma das forças para cima = P",
+     "n trechos iguais sustentando o peso: n · T = P → T = P/n",
+     "segurança: T < 3P/4"
+    ],
+    "simbolos": [
+     [
+      "P",
+      "peso total do colaborador com o equipamento"
+     ],
+     [
+      "T",
+      "tensão (tração) na corda"
+     ],
+     [
+      "tensão de ruptura",
+      "maior tensão que a corda aguenta sem arrebentar"
+     ],
+     [
+      "polia",
+      "roda com sulco por onde a corda passa"
+     ]
+    ]
+   },
+   "pista": "Em cada desenho, conte quantos trechos de corda chegam à plataforma puxando para cima.",
+   "passos": [
+    {
+     "faz": "Escreva a condição de segurança",
+     "conta": "T < 3P/4 | 3P/4 = 0,75 P",
+     "porque": "T é a tensão, a força na corda. Tensão de ruptura é a maior que ela aguenta: o enunciado dá 3P/4, com P o peso do conjunto. Se T passar disso, a corda arrebenta.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Teste A, B e D",
+     "conta": "A, B e D: T = P",
+     "porque": "Em equilíbrio, a força para cima é igual ao peso. Nas três, um só trecho de corda segura a plataforma. Em B e D, as polias presas na viga só mudam a direção da corda. P passa de 0,75 P: arrebenta.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Teste C",
+     "conta": "T + T = P → 2T = P → T = P/2",
+     "porque": "Dois trechos chegam à plataforma, um de cada lado da polia. São a mesma corda ideal, então a tensão T é igual nos dois. Juntos, seguram P.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare com a ruptura",
+     "conta": "0,5 P < 0,75 P",
+     "porque": "P/2 é 0,5 P, menos que os 0,75 P que a corda aguenta. Só a montagem C é segura: alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — a plataforma presa pelas duas pontas de uma corda que passa por uma polia: cada trecho suporta P/2.",
+   "checagem": "Confira pela folga: em C sobra 0,75 P − 0,5 P = 0,25 P de margem em cada trecho. Nas outras, cada trecho precisaria de 1,0 P, que passa da ruptura em 0,25 P.",
+   "erradas": {
+    "A": "Quem marca A não compara a tensão com o limite da corda. Um trecho só segura o peso inteiro, T = P, mais que os 0,75 P que a corda aguenta.",
+    "B": "Quem marca B acha que a polia já reduz a força. Presa na viga, ela só muda a direção da corda: um trecho segura a plataforma, T = P, acima de 0,75 P.",
+    "D": "Quem marca D acha que duas polias dividem o peso. As duas estão presas na viga, e um só trecho chega à plataforma: T = P, acima de 0,75 P."
+   },
+   "armadilha": "Achar que mais polias reduzem a força e marcar D. Polia presa na viga só muda a direção da corda; conte os trechos que chegam à plataforma.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Qual montagem mantém a tensão da corda abaixo de 3P/4.",
+    "chave": "Contar os trechos que sustentam a plataforma: em C são dois, então T = P/2.",
+    "cuidado": "Não confundir polia fixa (só desvia a corda) com divisão do peso entre trechos."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pelo número de trechos",
+    "ideia": "A tensão é P dividido pelo número de trechos que puxam a plataforma; só C tem 2 trechos (T = 0,5 P < 0,75 P)."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "T < 3P/4",
+    "nota": "para não arrebentar"
+   },
+   {
+    "linha": "3P/4 = 0,75 P",
+    "nota": "limite da corda"
+   },
+   {
+    "linha": "A, B e D: T = P",
+    "nota": "um trecho segura tudo"
+   },
+   {
+    "linha": "T + T = P",
+    "nota": "dois trechos para cima"
+   },
+   {
+    "linha": "2T = P",
+    "nota": "soma dos trechos"
+   },
+   {
+    "linha": "T = P/2",
+    "nota": "metade em cada um"
+   },
+   {
+    "linha": "0,5 P < 0,75 P",
+    "nota": "só C é segura"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0049"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pe5d524a3": {
+  "n": "53",
+  "conceito": "A energia potencial gravitacional depende só da massa, de g e da altura, não do caminho que o corpo vai fazer.",
+  "equivocos": {
+   "A": "F04.2:energia-depende-do-caminho",
+   "B": "F04.2:energia-depende-do-caminho",
+   "C": "F04.2:energia-depende-do-caminho"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A energia potencial gravitacional é m × g × h: depende da massa, da gravidade e da altura em relação ao nível de referência. As quatro bolas são iguais e estão a 10 m do chão no instante em que são soltas. A forma da rampa (nenhuma, reta, curva para fora ou curva para dentro) só muda o caminho da descida, não a energia de partida.",
+    "formulas": [
+     "U = m × g × h"
+    ],
+    "simbolos": [
+     [
+      "U",
+      "energia potencial gravitacional"
+     ],
+     [
+      "h",
+      "altura em relação ao chão"
+     ]
+    ]
+   },
+   "pista": "Olhe só o que entra na fórmula de U no instante em que a bola é solta. A rampa aparece em algum lugar dela?",
+   "passos": [
+    {
+     "faz": "Leia as alturas na figura",
+     "conta": "h₁ = h₂ = h₃ = h₄ = 10 m",
+     "porque": "As quatro setas marcam 10 m do chão até a bola, no instante em que ela é solta.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Aplique a fórmula da energia",
+     "conta": "U = m × g × h → U = m × g × 10",
+     "porque": "Energia potencial gravitacional (U) é a energia guardada por estar no alto: massa vezes gravidade (g) vezes altura. A bola é a mesma e g também: U tem o mesmo valor nos quatro casos.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare as quatro",
+     "conta": "U₁ = U₂ = U₃ = U₄",
+     "porque": "A forma da rampa não aparece na fórmula: ela só muda o caminho da descida, que vem depois. Alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — U1 = U2 = U3 = U4.",
+   "checagem": "Pela conservação da energia: sem atrito, as quatro bolas chegariam ao chão com a mesma velocidade, √(2 × 10 × 10) ≈ 14 m/s; isso só acontece porque partem com a mesma energia.",
+   "erradas": {
+    "A": "Quem marca A acha que a bola sem rampa, por cair direto, guarda mais energia. No instante em que é solta só conta a altura, e ela é 10 m nas quatro.",
+    "B": "Quem marca B ordena as situações pela inclinação do caminho, da queda livre à rampa que termina quase deitada. O caminho não entra em U = m × g × h; a altura é a mesma.",
+    "C": "Quem marca C acha que rampa curva guarda menos energia que caminho reto. A curva só muda a descida; a altura de partida é 10 m nas quatro."
+   },
+   "armadilha": "Achar que a bola em queda livre tem mais energia que as das rampas, o que leva à alternativa A. No instante da largada só conta a altura.",
+   "alerta": "",
+   "essencial": {
+    "pede": "comparar a energia potencial das quatro bolas no instante em que são soltas",
+    "chave": "U = m × g × h: mesma bola e mesma altura dão a mesma energia",
+    "cuidado": "o caminho da descida não entra na energia potencial"
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pela velocidade final",
+    "ideia": "Sem atrito, todas chegam ao chão com a mesma velocidade; logo partiram com a mesma energia potencial."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "h₁ = h₂ = h₃ = h₄ = 10 m",
+    "nota": "altura de cada bola na figura"
+   },
+   {
+    "linha": "U = m × g × h → U = m × g × 10",
+    "nota": "massa × gravidade × altura"
+   },
+   {
+    "linha": "U₁ = U₂ = U₃ = U₄",
+    "nota": "a rampa não entra na fórmula"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0052"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P746c133e": {
+  "n": "56",
+  "conceito": "Força gravitacional num planeta uniforme: reta crescente do centro até a superfície e, fora, curva que cai com o inverso do quadrado da distância.",
+  "equivocos": {
+   "A": "F06.2:forca-constante-fora-do-planeta",
+   "B": "F06.2:forca-constante-dentro-do-planeta",
+   "D": "F06.2:formas-trocadas-dentro-e-fora"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O texto descreve as duas partes do gráfico. Dentro do planeta, a força é diretamente proporcional à distância ao centro: isso é uma reta que sai da origem. Fora, a força é inversamente proporcional ao quadrado da distância: uma curva que cai cada vez mais devagar. O máximo fica em d = R, onde as duas partes se encontram.",
+    "formulas": [
+     "dentro: F ∝ d (reta pela origem)",
+     "fora: F ∝ 1/d² (curva que desce e se achata)"
+    ],
+    "simbolos": [
+     [
+      "d",
+      "distância radial ao centro do planeta"
+     ],
+     [
+      "R",
+      "raio do planeta"
+     ],
+     [
+      "∝",
+      "é proporcional a"
+     ]
+    ]
+   },
+   "pista": "Desenhe as duas partes separadas, uma até R e outra depois de R, e só então olhe as alternativas.",
+   "passos": [
+    {
+     "faz": "Desenhe a parte de dentro",
+     "conta": "0 ≤ d ≤ R: F = k × d",
+     "porque": "O enunciado diz que, dentro do planeta, a força é diretamente proporcional à distância ao centro (k é um número fixo). Em d = 0, F = 0; no dobro da distância, o dobro da força. Isso é uma reta que sai da origem.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Elimine pela parte de dentro",
+     "conta": "B: já começa alta | D: sobe em curva",
+     "porque": "A força tem de sair do zero e subir em linha reta até d = R. Caem B e D; ficam A e C.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Desenhe a parte de fora",
+     "conta": "d > R: F = c/d²",
+     "porque": "O enunciado diz que, fora, a força é inversamente proporcional ao quadrado da distância (c é outro número fixo). No dobro da distância, a força cai para um quarto: cai rápido no começo e devagar depois. Isso é uma curva.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Elimine pela parte de fora",
+     "conta": "A: fica constante | C: desce em curva",
+     "porque": "Depois de R a força tem de diminuir, e em A ela não diminui. Resta a alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — reta crescente do centro até R e, depois de R, curva que decresce com o inverso do quadrado da distância.",
+   "checagem": "Teste valores: em d = R/2 a força é a metade da máxima (reta); em d = 2R é um quarto da máxima (inverso do quadrado). Só o gráfico C mostra o ponto da metade subindo antes de R e o decaimento curvo depois.",
+   "erradas": {
+    "A": "Quem marca A acerta a reta de dentro, mas acha que, fora do planeta, a força para de mudar. O texto diz que ela cai com o quadrado da distância: em d = 2R já é um quarto.",
+    "B": "Quem marca B acerta a curva de fora, mas acha que dentro do planeta a força é sempre a mesma. O texto diz que ela é proporcional a d: no centro é zero.",
+    "D": "Quem marca D acerta o pico em R, mas troca as formas: põe curva dentro e reta fora. Proporcional a d é reta; inverso do quadrado é curva."
+   },
+   "armadilha": "O gráfico D também tem o pico em R, mas com as formas trocadas: curva dentro e reta fora. Confira as duas partes do gráfico, não só o pico, para não cair na alternativa D.",
+   "alerta": "",
+   "essencial": {
+    "pede": "o gráfico da força gravitacional em função da distância ao centro",
+    "chave": "dentro F ∝ d (reta pela origem), fora F ∝ 1/d² (curva que se achata), máximo em R",
+    "cuidado": "conferir as duas partes do gráfico, não só o pico em R"
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "casos extremos",
+    "ideia": "No centro a força é zero e muito longe tende a zero: só C começa em zero e termina se achatando perto do eixo."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "0 ≤ d ≤ R: F = k × d",
+    "nota": "reta pela origem"
+   },
+   {
+    "linha": "d > R: F = c/d²",
+    "nota": "curva que desce"
+   },
+   {
+    "linha": "C: desce em curva",
+    "nota": "gráfico certo"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0054"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pa56736cc": {
+  "n": "60",
+  "conceito": "Brisa marinha de dia: o ar sobre a areia quente sobe, o do mar desce, embaixo o ar vai do mar para a terra e em cima da terra para o mar (célula de convecção).",
+  "equivocos": {
+   "B": "F08.5:brisa-terrestre-no-lugar-da-marinha",
+   "C": "F08.5:ciclo-de-conveccao-nao-fechado",
+   "D": "F08.5:ciclo-de-conveccao-nao-fechado"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "De dia a areia esquenta mais que a água. O ar sobre a areia aquece, fica menos denso e sobe; isso deixa a pressão baixa embaixo, sobre a terra. O ar mais frio do mar ocupa esse lugar, e por cima o ar fecha o circuito voltando para o mar e descendo. É uma célula de convecção.",
+    "formulas": [
+     "ar quente → menos denso → sobe",
+     "perto do chão: ar vai da pressão alta (mar) para a baixa (areia)"
+    ],
+    "simbolos": [
+     [
+      "convecção",
+      "transporte de calor pelo movimento do próprio fluido"
+     ],
+     [
+      "I, II, III, IV",
+      "I: baixo/areia; II: alto/areia; III: alto/mar; IV: baixo/mar"
+     ]
+    ]
+   },
+   "pista": "Comece pela porção de ar sobre a areia quente: ela sobe ou desce?",
+   "passos": [
+    {
+     "faz": "Comece pelo ar sobre a areia",
+     "conta": "areia quente → ar aquecido → menos denso → sobe",
+     "porque": "O enunciado diz que, de dia, a areia está mais quente que a água. O ar aquecido se dilata, fica menos denso (menos massa por volume) que o ar vizinho e sobe.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache o movimento embaixo",
+     "conta": "ar do mar vai para a areia",
+     "porque": "O ar que subiu deixou pressão menor sobre a areia. O ar vai da pressão maior para a menor, então o do mar vem ocupar o lugar: é a brisa marinha.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Feche o circuito em cima",
+     "conta": "no alto, o ar vai para o lado do mar | sobre o mar, o ar desce",
+     "porque": "O ar que chega ao alto da areia empurra o que está lá para o lado do mar. Ali ele esfria, fica mais denso e desce, no lugar do ar que foi para a areia.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Compare com as figuras",
+     "conta": "A: IV para I, I para II, II para III, III para IV | B e D: embaixo o ar vai para o mar | C: no alto o ar vai para a areia",
+     "porque": "De dia, embaixo, o ar tem de ir para a areia: B e D saem (só a B é a brisa terrestre, da noite; na D, o circuito nem fecha). Na C, também não fecha: o ar vai para a areia em cima e embaixo. Fica a A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — embaixo o ar vai do mar para a areia (de IV para I), sobe sobre a areia (de I para II), segue no alto para o mar (de II para III) e desce sobre o mar (de III para IV).",
+   "checagem": "Conservação do ar: o ar que sobe em um lugar precisa descer em outro, e o que vai para um lado embaixo volta por cima. Só a A tem um ciclo fechado; C quebra essa regra.",
+   "erradas": {
+    "B": "Quem marca B acerta que o ar gira em circuito, mas inverte o sentido: ele desce sobre a areia e sopra para o mar. Isso é a brisa terrestre, da noite, quando a água está mais quente que a areia.",
+    "C": "Quem marca C acerta a brisa embaixo e a subida sobre a areia, mas desenha o ar indo para a areia também no alto. Assim o ar se acumularia de um lado só; no alto ele volta para o mar.",
+    "D": "Quem marca D acerta só a camada de cima. No resto inverte o dia: embaixo o ar vai para o mar, desce sobre a areia quente e sobe sobre a água fria. E, com as duas camadas indo para o mar, o circuito não fecha."
+   },
+   "armadilha": "Achar que de dia o vento sopra da terra para o mar leva à B: o ar quente sobe sobre a areia, e quem vem ocupar o lugar, embaixo, é o ar do mar.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O desenho do movimento do ar na brisa marinha durante o dia.",
+    "chave": "Ar sobe sobre a areia quente, desce sobre o mar, vem do mar embaixo e volta por cima: I→II→III→IV→I.",
+    "cuidado": "Não trocar com a brisa terrestre, que é o mesmo ciclo no sentido contrário, à noite."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pela pressão",
+    "ideia": "Sobre a areia quente a pressão embaixo é baixa; o vento de superfície sempre vai da alta (mar) para a baixa (areia): IV → I, e só a A tem essa seta."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "areia quente → ar aquecido → menos denso → sobe",
+    "nota": "de I para II"
+   },
+   {
+    "linha": "ar do mar vai para a areia",
+    "nota": "de IV para I"
+   },
+   {
+    "linha": "no alto, o ar vai para o lado do mar",
+    "nota": "de II para III"
+   },
+   {
+    "linha": "sobre o mar, o ar desce",
+    "nota": "de III para IV"
+   },
+   {
+    "linha": "A: IV para I, I para II, II para III, III para IV",
+    "nota": "confere"
+   },
+   {
+    "linha": "B e D: embaixo o ar vai para o mar",
+    "nota": "não serve"
+   },
+   {
+    "linha": "C: no alto o ar vai para a areia",
+    "nota": "não serve"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0058"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P3cf2bd47": {
+  "n": "58",
+  "conceito": "Efeito Doppler no eco: refletor parado não muda a frequência; refletor que se afasta a diminui e refletor que se aproxima a aumenta.",
+  "equivocos": {
+   "A": "F10.7:aproximacao-com-frequencia-menor",
+   "B": "F10.7:doppler-sem-movimento",
+   "C": "F10.7:aproximacao-com-frequencia-menor"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O que decide cada situação é o movimento relativo entre quem emite o som e o que o reflete. Sem movimento relativo, o eco volta com a mesma frequência. Afastando-se, o eco volta mais grave (frequência menor); aproximando-se, mais agudo. A figura mostra isso também no espaçamento das linhas tracejadas: frentes mais espaçadas significam comprimento de onda maior e frequência menor.",
+    "formulas": [
+     "aproximação relativa → f percebida maior",
+     "afastamento relativo → f percebida menor",
+     "v = λ × f: com v fixa, λ maior ⇔ f menor"
+    ],
+    "simbolos": [
+     [
+      "f_E",
+      "frequência emitida pelo boto"
+     ],
+     [
+      "f_R",
+      "frequência refletida (eco)"
+     ],
+     [
+      "λ",
+      "comprimento de onda, a distância entre frentes de onda"
+     ],
+     [
+      "ecolocalização",
+      "localizar objetos pelo eco do som emitido"
+     ]
+    ]
+   },
+   "pista": "Em cada situação, pergunte só uma coisa: o refletor está parado, fugindo ou vindo ao encontro do boto?",
+   "passos": [
+    {
+     "faz": "Situação I: refletor parado",
+     "conta": "boto parado | parede parada → f_E = f_R",
+     "porque": "Ninguém se move, então não há efeito Doppler: as linhas tracejadas têm o mesmo espaçamento das contínuas.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Situação II: o peixe foge",
+     "conta": "peixe → para a direita, afastando-se | frentes refletidas mais espaçadas → f_E > f_R",
+     "porque": "O peixe nada no mesmo sentido em que o som avança, afastando-se do boto. Pela figura, as frentes refletidas ficam mais espaçadas, ou seja, λ maior e frequência menor.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Situação III: o peixe vem ao encontro",
+     "conta": "peixe ← para a esquerda, aproximando-se | frentes refletidas comprimidas → f_E < f_R",
+     "porque": "Boto e peixe vão um na direção do outro. A aproximação comprime as frentes do eco, e a frequência refletida fica maior que a emitida.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Junte as três comparações",
+     "conta": "I: f_E = f_R · II: f_E > f_R · III: f_E < f_R → alternativa D",
+     "porque": "Só a D tem exatamente essa sequência.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — f_E = f_R, f_E > f_R e f_E < f_R.",
+   "checagem": "Confira pela figura: em III as linhas tracejadas estão bem juntas (λ menor, f maior) e em II estão mais abertas que as contínuas (λ maior, f menor); em I os espaçamentos são iguais.",
+   "erradas": {
+    "A": "Inverte II e III: põe f_E < f_R quando o peixe foge e f_E > f_R quando ele se aproxima, trocando o sentido do Doppler.",
+    "B": "B erra a situação I: com boto e parede parados não há Doppler, então f_E = f_R, não f_E < f_R.",
+    "C": "Acerta I e II, mas erra III: com o peixe vindo ao encontro do boto, o eco volta mais agudo, f_R > f_E."
+   },
+   "armadilha": "Associar aproximação com frequência menor: é o contrário, aproximar comprime as frentes e aumenta a frequência.",
+   "alerta": "O enunciado não dá as velocidades: em II, boto e peixe vão para o mesmo lado. A leitura da banca vem da figura, que desenha as frentes refletidas mais espaçadas, ou seja, o peixe se afastando do boto; o gabarito definitivo é D.",
+   "essencial": {
+    "pede": "Comparar a frequência emitida e a refletida em três situações de ecolocalização.",
+    "chave": "Refletor parado: igual; afastando-se: eco mais grave; aproximando-se: eco mais agudo.",
+    "cuidado": "Frentes mais espaçadas significam frequência menor, não maior."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pelo espaçamento",
+    "ideia": "Leia só a figura: espaçamento tracejado igual, maior e menor que o contínuo dá f_R igual, menor e maior."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "I: sem movimento relativo → f_E = f_R",
+    "nota": "parede parada"
+   },
+   {
+    "linha": "II: peixe se afasta → λ_R maior → f_E > f_R",
+    "nota": "frentes tracejadas abertas"
+   },
+   {
+    "linha": "III: peixe se aproxima → λ_R menor → f_E < f_R",
+    "nota": "frentes tracejadas juntas"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0063"
+  }
+ },
+ "P30006777": {
+  "n": "59",
+  "conceito": "Campo elétrico de uma casca esférica condutora carregada: nulo dentro e igual ao de carga pontual fora, caindo com 1/d².",
+  "equivocos": {
+   "A": "F11.3:confunde-campo-com-potencial",
+   "C": "F11.3:campo-interno-nao-nulo",
+   "D": "F11.3:campo-cresce-com-a-distancia"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Num condutor em equilíbrio, o campo no interior é zero: se não fosse, as cargas livres se moveriam. Fora, a casca age como se toda a carga Q estivesse no centro, então o campo cai com o quadrado da distância. O gráfico certo tem um trecho em zero até R e, logo depois de R, um salto seguido de curva que desce.",
+    "formulas": [
+     "d < R: E = 0",
+     "d > R: E = k × Q/d²"
+    ],
+    "simbolos": [
+     [
+      "E",
+      "módulo do campo elétrico"
+     ],
+     [
+      "d",
+      "distância ao centro da esfera"
+     ],
+     [
+      "k",
+      "constante eletrostática"
+     ]
+    ]
+   },
+   "pista": "Pense primeiro no que acontece dentro do condutor em equilíbrio, antes de olhar o lado de fora.",
+   "passos": [
+    {
+     "faz": "Ache o campo dentro",
+     "conta": "d < R → E = 0",
+     "porque": "Em equilíbrio as cargas estão paradas; isso só acontece se não houver campo no interior do condutor.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache o campo fora",
+     "conta": "d > R → E = k × Q/d²",
+     "porque": "Do lado de fora, a carga distribuída na superfície produz o mesmo campo de uma carga pontual Q no centro: uma curva que cai com 1/d², não uma reta.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Elimine os gráficos",
+     "conta": "A: constante dentro | C: constante e depois reta | D: reta subindo",
+     "porque": "A e C dão campo diferente de zero no interior; C e D desenham reta fora, quando a dependência é 1/d².",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Ligue ao gráfico",
+     "conta": "zero até R, salto e curva descendo → B",
+     "porque": "Só o gráfico B tem E = 0 dentro e a curva decrescente a partir de R.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — o campo é nulo de 0 até R e, a partir de R, cai em curva (com 1/d²).",
+   "checagem": "Teste por pontos: em d = 2R o campo deve ser 1/4 do valor junto à superfície, e em d = 3R, 1/9. Uma reta não passa por esses valores; a curva do gráfico B sim. E no centro, por simetria, as forças das cargas da casca se anulam.",
+   "erradas": {
+    "A": "Sai de confundir campo com potencial: o potencial é que fica constante dentro do condutor e cai com 1/d fora. O campo dentro é zero.",
+    "C": "Não confere: põe campo constante dentro (deveria ser zero) e queda em reta fora, que chegaria a zero a uma distância finita; o campo k × Q/d² nunca zera.",
+    "D": "Acerta o zero dentro, mas desenha campo crescendo com a distância fora. Pela k × Q/d², o campo diminui quando d aumenta."
+   },
+   "armadilha": "O gráfico A é o do potencial: quem troca campo por potencial marca a figura com patamar constante no interior.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O gráfico do módulo do campo elétrico de uma casca esférica condutora carregada em função da distância ao centro.",
+    "chave": "Dentro do condutor em equilíbrio, E = 0; fora, E = k × Q/d².",
+    "cuidado": "Patamar constante dentro é o potencial, não o campo."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "comparação com o potencial",
+    "ideia": "O potencial é constante dentro e cai com 1/d fora; o campo é a inclinação desse gráfico: zero onde o potencial é plano."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "d < R: E = 0",
+    "nota": "condutor em equilíbrio"
+   },
+   {
+    "linha": "d > R: E = k × Q/d²",
+    "nota": "como carga pontual no centro"
+   },
+   {
+    "linha": "d = 2R → E/4",
+    "nota": "cai com o quadrado: curva, não reta"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0064"
+  }
+ },
+ "P593ce691": {
+  "n": "54",
+  "conceito": "Sentido do desvio de uma carga negativa em campo magnético e raio da trajetória R = m·v/(|q|·B).",
+  "equivocos": {
+   "A": "F12.2:esqueceu-o-sinal-negativo-da-carga",
+   "C": "F12.2:esqueceu-o-sinal-negativo-da-carga",
+   "D": "F12.2:erro-no-calculo-do-raio"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A carga é negativa, entra subindo e o campo entra no papel (x). A regra da mão direita dá o lado para onde iria uma carga positiva; a negativa vai para o lado oposto. O raio sai de R = m·v/(|q|·B), com o campo convertido de mT para T.",
+    "formulas": [
+     "F = q · v × B (negativa: sentido oposto ao da regra da mão direita)",
+     "R = (m · v)/(|q| · B)",
+     "500 mT = 0,5 T"
+    ],
+    "simbolos": [
+     [
+      "⊗ / ×",
+      "campo magnético entrando no plano do papel"
+     ],
+     [
+      "Q⁻",
+      "carga negativa"
+     ],
+     [
+      "mT",
+      "militesla: 10⁻³ T"
+     ],
+     [
+      "R",
+      "raio da trajetória circular"
+     ]
+    ]
+   },
+   "pista": "Primeiro decida o lado do desvio com a mão direita e corrija pelo sinal; só depois faça a conta do raio, com B em tesla.",
+   "passos": [
+    {
+     "faz": "Ache a força sobre carga positiva",
+     "conta": "v para cima × B entrando → F para a esquerda",
+     "porque": "Mão direita espalmada: polegar para cima (v), dedos para dentro do papel (B), a palma empurra para a esquerda.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Corrija pelo sinal",
+     "conta": "Q < 0 → F para a direita → trajetória b",
+     "porque": "Carga negativa sofre força oposta: ela curva para a direita, que é a trajetória b.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Converta o campo",
+     "conta": "B = 500 mT → B = 500 · 10⁻³ T → B = 0,5 T",
+     "porque": "Na fórmula do raio, B precisa estar em tesla.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o raio",
+     "conta": "R = (4,0 · 10⁻¹⁸ · 6,0 · 10⁴)/(12,0 · 10⁻¹² · 0,5) → R = (2,4 · 10⁻¹³)/(6,0 · 10⁻¹²) → R = 0,04 m",
+     "porque": "Numerador: 4 × 6 = 24, ou 2,4 · 10⁻¹³. Denominador: 12 × 0,5 = 6. A divisão dá 0,4 · 10⁻¹ = 0,04 m.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Converta e conclua",
+     "conta": "R = 0,04 m → R = 4 cm | trajetória b",
+     "porque": "0,04 m vezes 100 dá 4 cm; com o desvio para b, a resposta é b e 4 cm.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — trajetória b; R = 4 cm.",
+   "checagem": "Substitua R = 0,04 m na igualdade da força centrípeta: |Q|·v·B = 12 · 10⁻¹² · 6 · 10⁴ · 0,5 = 3,6 · 10⁻⁷ N e m·v²/R = 4 · 10⁻¹⁸ · 3,6 · 10⁹/0,04 = 3,6 · 10⁻⁷ N. Fecha.",
+   "erradas": {
+    "A": "Acerta o raio, mas trata a carga como positiva: a regra da mão direita aponta para a esquerda (a), e a carga negativa vai para o lado oposto, b.",
+    "C": "Erra o lado (a é o desvio da carga positiva) e o raio: R = (4 · 10⁻¹⁸ · 6 · 10⁴)/(12 · 10⁻¹² · 0,5) = 0,04 m = 4 cm, não 1 cm.",
+    "D": "Acerta o lado, mas o raio não confere: R = m·v/(|Q|·B) = 0,04 m = 4 cm, não 1 cm."
+   },
+   "armadilha": "Aplicar a regra da mão direita e esquecer de inverter o sentido para a carga negativa.",
+   "alerta": "",
+   "essencial": {
+    "pede": "O lado do desvio de uma carga negativa e o raio da trajetória.",
+    "chave": "Positiva iria para a esquerda; negativa vai para b. R = m·v/(|Q|·B) = 0,04 m = 4 cm.",
+    "cuidado": "Inverta o sentido para carga negativa e converta 500 mT em 0,5 T."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "eliminação",
+    "ideia": "A conta do raio dá 4 cm e derruba C e D; o sinal negativo da carga inverte o desvio da regra da mão (esquerda) para a direita, b."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "v para cima × B entrando → F para a esquerda (q > 0)",
+    "nota": "regra da mão direita"
+   },
+   {
+    "linha": "Q < 0 → F para a direita → b",
+    "nota": "carga negativa inverte"
+   },
+   {
+    "linha": "R = (4,0 · 10⁻¹⁸ · 6,0 · 10⁴)/(12,0 · 10⁻¹² · 0,5)",
+    "nota": "B = 500 mT = 0,5 T"
+   },
+   {
+    "linha": "R = (2,4 · 10⁻¹³)/(6,0 · 10⁻¹²)",
+    "nota": "multiplicar em cima e embaixo"
+   },
+   {
+    "linha": "R = 0,04 m = 4 cm",
+    "nota": "metro para centímetro"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0066"
+  }
+ },
+ "P45210cac": {
+  "n": "57",
+  "conceito": "Movimento uniforme do bico da impressora: tempo = comprimento total da faixa depositada dividido pela velocidade.",
+  "equivocos": {
+   "B": "F02.1:esqueceu-a-largura-da-faixa",
+   "C": "F02.1:calculou-uma-camada-so",
+   "D": "F02.1:errou-o-comprimento-do-caminho"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "O bico anda com velocidade constante, então tempo = distância/velocidade. O trabalho real é achar a distância: cada camada é preenchida por faixas de 0,4 mm de largura, e o bloco de 30 mm de altura é feito de camadas de 0,2 mm.",
+    "formulas": [
+     "número de camadas = altura do bloco/altura da camada",
+     "caminho por camada = área da camada/largura da faixa",
+     "t = d/v"
+    ],
+    "simbolos": [
+     [
+      "d",
+      "comprimento do caminho percorrido pelo bico"
+     ],
+     [
+      "v",
+      "velocidade do bico, 30 mm/s"
+     ],
+     [
+      "camada",
+      "cada nível horizontal de plástico, com 0,2 mm de altura"
+     ]
+    ]
+   },
+   "pista": "Descubra quantas camadas o bloco tem e quanto o bico anda para preencher uma delas.",
+   "passos": [
+    {
+     "faz": "Conte as camadas",
+     "conta": "n = 30/0,2 → n = 150 camadas",
+     "porque": "Cada camada sobe 0,2 mm, e o bloco tem 30 mm de altura.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o caminho de uma camada",
+     "conta": "d₁ = (90 × 160)/0,4 → d₁ = 14400/0,4 → d₁ = 36000 mm",
+     "porque": "Para cobrir a área de 90 mm × 160 mm com faixas de 0,4 mm de largura, o bico percorre a área dividida pela largura.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o tempo de uma camada",
+     "conta": "t₁ = 36000/30 → t₁ = 1200 s",
+     "porque": "Com velocidade constante de 30 mm/s, tempo = distância/velocidade.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Multiplique pelas camadas",
+     "conta": "t = 150 × 1200 → t = 180000 s → t = 180000/3600 → t = 50 h",
+     "porque": "O bloco inteiro é a repetição da mesma camada 150 vezes; 1 h = 3600 s.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ligue à alternativa",
+     "conta": "t = 50 h",
+     "porque": "É o tempo da alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — 50 horas.",
+   "checagem": "Pelo volume: a cada segundo o bico deposita uma faixa de 0,4 mm × 0,2 mm × 30 mm = 2,4 mm³; o bloco tem 90 × 160 × 30 = 432000 mm³; 432000/2,4 = 180000 s = 50 h.",
+   "erradas": {
+    "B": "Sai de deixar de fora a largura do bico: (90 × 160 × 30)/(0,2 × 30) = 72000 s = 20 h.",
+    "C": "Sai de calcular uma camada só e usar 0,2 mm como largura da faixa: (90 × 160)/(0,2 × 30) = 2400 s = 40 min.",
+    "D": "Não confere: 67,5 min = 4050 s; divididos pelas 150 camadas, dão 27 s por camada, ou 810 mm de caminho, e cada camada exige 36000 mm."
+   },
+   "armadilha": "Calcular o tempo de uma camada só e esquecer que o bloco tem 150 camadas.",
+   "alerta": "",
+   "essencial": {
+    "pede": "o tempo de impressão do bloco de calibração",
+    "chave": "150 camadas × (36000 mm/30 mm/s) = 180000 s = 50 h",
+    "cuidado": "usar a largura 0,4 mm para o caminho e a altura 0,2 mm para contar as camadas"
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pelas linhas",
+    "ideia": "Cada camada tem 160/0,4 = 400 linhas de 90 mm, ou 36000 mm; em 30 mm/s, 1200 s por camada, e 150 camadas dão 50 h."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "n = 30/0,2 = 150",
+    "nota": "camadas"
+   },
+   {
+    "linha": "d₁ = (90 × 160)/0,4 = 36000 mm",
+    "nota": "caminho de uma camada"
+   },
+   {
+    "linha": "t₁ = 36000/30 = 1200 s",
+    "nota": "tempo de uma camada"
+   },
+   {
+    "linha": "t = 150 × 1200 = 180000 s = 50 h",
+    "nota": "bloco inteiro"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-19",
+   "lote": "fis-0072"
+  }
+ },
+ "P57683b5a": {
+  "n": "67",
+  "conceito": "Fontes de energia: quais são renováveis e o que cada uma emite na operação.",
+  "equivocos": {
+   "A": "F04.5:achou-biomassa-nao-renovavel",
+   "C": "F04.5:geotermica-nao-renovavel",
+   "D": "F04.5:desconhece-etanol-segunda-geracao"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Fonte renovável é a que se repõe na escala de tempo humana: vento, sol, biomassa e o calor interno da Terra. A usina nuclear não queima nada, então não lança gás carbônico na geração. Julgue cada afirmativa sozinha e só depois procure a combinação.",
+    "formulas": [
+     "renovável: vento, sol, biomassa, água, calor da Terra",
+     "nuclear: fissão → calor, sem combustão"
+    ],
+    "simbolos": [
+     [
+      "biomassa",
+      "matéria orgânica (bagaço, palha, madeira, resíduos) usada como fonte de energia"
+     ],
+     [
+      "geotérmica",
+      "energia do calor do interior da Terra"
+     ],
+     [
+      "gases de efeito estufa",
+      "gases como CO2 e CH4, que retêm calor na atmosfera"
+     ],
+     [
+      "etanol de segunda geração",
+      "etanol feito da celulose de resíduos, como bagaço e palha de cana"
+     ]
+    ]
+   },
+   "pista": "Olhe a afirmativa III com atenção: o calor do interior da Terra acaba na escala de tempo humana?",
+   "passos": [
+    {
+     "faz": "Julgue a afirmativa I",
+     "conta": "vento, sol e biomassa: renováveis",
+     "porque": "Renovável é a fonte que a natureza repõe em pouco tempo. Vento e sol não acabam, e a biomassa (matéria de plantas) nasce de novo.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Julgue a afirmativa II",
+     "conta": "usina nuclear: calor sem queima",
+     "porque": "O calor vem da quebra de núcleos de urânio, a fissão. Sem queima, a usina não solta gás carbônico ao gerar energia.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Julgue a afirmativa III",
+     "conta": "geotérmica: calor de dentro da Terra | esse calor se repõe",
+     "porque": "O interior da Terra continua quente e repõe o calor usado. Por isso ela é renovável, ao contrário do que diz a III.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Julgue a afirmativa IV",
+     "conta": "bagaço e palha → etanol",
+     "porque": "O etanol de segunda geração é feito da celulose que sobra das plantas, isto é, da biomassa residual.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "corretas: I, II e IV",
+     "porque": "É a alternativa B.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa B — apenas as afirmativas I, II e IV estão corretas.",
+   "checagem": "Confira pela eliminação: III é falsa, então C (que tem III) cai; A e D deixam de fora uma afirmativa verdadeira (A deixa I, D deixa IV). Só B tem as três verdadeiras.",
+   "erradas": {
+    "A": "Quem marca A estranha a biomassa na lista da I, porque ela é queimada. Mas renovável é o que se repõe, e a planta cresce de novo: a I é verdadeira, como a II e a IV.",
+    "C": "Quem marca C aceita a III, achando que o calor de dentro da Terra acaba como o petróleo. Ele se repõe: a geotérmica é renovável. E recusa a II, que é verdadeira: a usina nuclear não queima nada.",
+    "D": "Quem marca D não conhece o etanol de segunda geração e recusa a IV. Ele é feito da celulose de sobras como bagaço e palha, que são biomassa residual: a IV é verdadeira."
+   },
+   "armadilha": "Achar que a geotérmica não se renova por vir \"de dentro da Terra\", como o petróleo, e aceitar a III: leva à C. O calor da Terra se repõe.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Quais afirmativas sobre fontes de energia estão corretas.",
+    "chave": "I, II e IV são verdadeiras; a geotérmica é renovável, então III é falsa.",
+    "cuidado": "Não confundir \"vem do subsolo\" com \"não renovável\"."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "eliminação",
+    "ideia": "Basta ver que III é falsa e I é verdadeira: sobram B e D, e IV verdadeira decide pela B."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "vento, sol e biomassa: renováveis",
+    "nota": "I verdadeira"
+   },
+   {
+    "linha": "usina nuclear: calor sem queima",
+    "nota": "II verdadeira"
+   },
+   {
+    "linha": "geotérmica: calor de dentro da Terra",
+    "nota": "o que é"
+   },
+   {
+    "linha": "esse calor se repõe",
+    "nota": "III falsa"
+   },
+   {
+    "linha": "bagaço e palha → etanol",
+    "nota": "IV verdadeira"
+   },
+   {
+    "linha": "corretas: I, II e IV",
+    "nota": "alternativa B"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-20",
+   "lote": "fis-pend-0004"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ }
+}

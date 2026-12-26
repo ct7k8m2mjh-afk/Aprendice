@@ -1,0 +1,700 @@
+{
+ "Pfe03babe": {
+  "n": "4",
+  "conceito": "Lançamento vertical para cima: tempo de subida, altura máxima, instantes em que passa por uma altura e tempo total.",
+  "equivocos": {
+   "A": "F02.4:altura-maxima-errada",
+   "B": "F02.4:tempo-total-como-subida",
+   "D": "F02.4:tempo-total-dobrado",
+   "E": "F02.4:tempo-total-como-subida"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Com v₀ = 50 m/s e g = 10 m/s², a bola sobe por 5 s até a altura máxima de 125 m e volta ao solo em 10 s, com 50 m/s. Para a altura de 120 m, a equação do 2º grau tem duas soluções: 4 s (subindo) e 6 s (descendo).",
+    "formulas": [
+     "t_subida = v₀/g",
+     "H = v₀²/(2g)",
+     "h = v₀ · t − g · t²/2"
+    ],
+    "simbolos": [
+     [
+      "g",
+      "aceleração da gravidade"
+     ]
+    ]
+   },
+   "pista": "Calcule primeiro o tempo de subida e a altura máxima.",
+   "passos": [
+    {
+     "faz": "Julgue I",
+     "conta": "v = v₀ − g × t | 0 = 50 − 10 × t → 10 × t = 50 → t = 50/10 → t = 5 s",
+     "porque": "A gravidade g tira 10 m/s da velocidade a cada segundo; no ponto mais alto, a velocidade v é 0. A velocidade inicial v₀ = 50 m/s e g = 10 m/s² vêm do enunciado. A I diz 10 s: falsa.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Julgue II",
+     "conta": "v² = v₀² − 2 × g × H | 0 = 50² − 2 × 10 × H → 20 × H = 2500 → H = 2500/20 → H = 125 m",
+     "porque": "Torricelli liga velocidade e altura sem o tempo; na subida a gravidade freia, por isso o sinal de menos. H é a altura máxima, onde v = 0. A II diz 150 m: falsa.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Julgue III",
+     "conta": "h = v₀ × t − (g × t²)/2 | 120 = 50 × t − 5 × t² → 5 × t² − 50 × t + 120 = 0 → t² − 10 × t + 24 = 0 | t = (−b ± √(b² − 4 × a × c))/(2 × a) | t = (10 ± √(10² − 4 × 1 × 24))/2 → t = (10 ± 2)/2 | subindo: t = (10 − 2)/2 = 4 s | descendo: t = (10 + 2)/2 = 6 s",
+     "porque": "A altura h em cada instante é v₀ × t menos o que a gravidade desconta, (g × t²)/2. Ponha h = 120 m, divida tudo por 5 e use Bhaskara com a = 1, b = −10 e c = 24. A banca aceitou a III porque 6 s é um dos dois instantes em que a bola está a 120 m.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Julgue IV",
+     "conta": "tempo total: 2 × 5 = 10 s | velocidade no solo: 50 m/s",
+     "porque": "Sem ar, o que a gravidade tira na subida ela devolve na descida: a volta também dura 5 s, e a bola chega com a velocidade do lançamento. A IV acerta os 50 m/s, mas diz 20 s: falsa.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "apenas III",
+     "porque": "É a alternativa C.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa C — apenas III.",
+   "checagem": "Substitua: em t = 6 s, h = 50 × 6 − 5 × 36 = 300 − 180 = 120 m. Confere.",
+   "erradas": {
+    "A": "Quem marca A acerta a III, mas aceita a II sem calcular: a altura máxima é 50²/(2 × 10) = 125 m, não 150 m.",
+    "B": "Quem marca B toma o tempo total de voo, 10 s, como tempo de subida. A subida dura 50/10 = 5 s: a I é falsa.",
+    "D": "Quem marca D aceita a II sem calcular (a altura máxima é 125 m, não 150 m) e, na IV, dobra os 10 s como se fossem só a subida. O voo inteiro dura 2 × 5 = 10 s, não 20 s.",
+    "E": "Quem marca E aceita os 10 s da I como tempo de subida, e daí saem os 20 s da IV. A subida dura 5 s, o voo dura 10 s e a altura máxima é 125 m: I, II e IV são falsas."
+   },
+   "armadilha": "Marcar B: tomar os 10 s do voo completo como tempo de subida. A subida dura só 5 s.",
+   "alerta": "Na afirmação III, a bola passa a 120 m duas vezes: em 4 s (subindo) e em 6 s (descendo). A banca considerou III verdadeira porque 6 s é um desses instantes; a primeira passagem, porém, é em 4 s.",
+   "essencial": {
+    "pede": "Quais afirmações sobre o lançamento são corretas.",
+    "chave": "Sobe 5 s até 125 m; passa por 120 m em 4 s e 6 s; volta em 10 s.",
+    "cuidado": "Subida = metade do tempo total."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "simetria",
+    "ideia": "Sobe em 5 s e desce em 5 s; a 120 m, 1 s antes e 1 s depois do topo: 4 s e 6 s."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "v = v₀ − g × t",
+    "nota": "a gravidade freia a subida"
+   },
+   {
+    "linha": "0 = 50 − 10 × t → 10 × t = 50 → t = 50/10 → t = 5 s",
+    "nota": "tempo de subida"
+   },
+   {
+    "linha": "v² = v₀² − 2 × g × H",
+    "nota": "Torricelli na subida"
+   },
+   {
+    "linha": "0 = 50² − 2 × 10 × H → 20 × H = 2500 → H = 2500/20 → H = 125 m",
+    "nota": "altura máxima"
+   },
+   {
+    "linha": "h = v₀ × t − (g × t²)/2",
+    "nota": "altura no instante t"
+   },
+   {
+    "linha": "120 = 50 × t − 5 × t² → 5 × t² − 50 × t + 120 = 0 → t² − 10 × t + 24 = 0",
+    "nota": "h = 120 m; divide por 5"
+   },
+   {
+    "linha": "t = (−b ± √(b² − 4 × a × c))/(2 × a)",
+    "nota": "Bhaskara: a = 1, b = −10, c = 24"
+   },
+   {
+    "linha": "t = (10 ± √(10² − 4 × 1 × 24))/2 → t = (10 ± 2)/2",
+    "nota": "raiz de 4 é 2"
+   },
+   {
+    "linha": "subindo: t = (10 − 2)/2 = 4 s",
+    "nota": "primeira passagem por 120 m"
+   },
+   {
+    "linha": "descendo: t = (10 + 2)/2 = 6 s",
+    "nota": "segunda passagem por 120 m"
+   },
+   {
+    "linha": "tempo total: 2 × 5 = 10 s",
+    "nota": "subida mais descida"
+   },
+   {
+    "linha": "velocidade no solo: 50 m/s",
+    "nota": "igual à do lançamento"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0046"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "P15a8a17e": {
+  "n": "3",
+  "conceito": "Associação de polias em cascata: com duas polias móveis, cada uma divide a força por 2, então F = P/2² = 1500 N.",
+  "equivocos": {
+   "A": "F03.2:ignorou-polias",
+   "B": "F03.2:dividiu-pelo-numero-de-polias",
+   "C": "F03.2:polia-fixa-contada-como-movel",
+   "E": "F03.2:contou-uma-polia-movel"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Cada polia móvel é sustentada por dois trechos de corda, então cada trecho carrega metade do que a polia segura. Na figura há uma polia fixa no alto, que só muda a direção da corda, e duas polias móveis em cascata, uma pendurada na outra. A altura de 1,2 m da carroceria não entra: ela serviria para o trabalho, não para a força.",
+    "formulas": [
+     "peso: P = m · g",
+     "cada polia móvel: força/2",
+     "n polias móveis em cascata: F = P/2ⁿ"
+    ],
+    "simbolos": [
+     [
+      "P",
+      "peso do motor"
+     ],
+     [
+      "polia fixa",
+      "presa no teto; só muda a direção da corda"
+     ],
+     [
+      "polia móvel",
+      "sobe e desce com a carga; divide a força entre dois trechos"
+     ],
+     [
+      "n",
+      "número de polias móveis"
+     ]
+    ]
+   },
+   "pista": "Separe as polias presas no teto das que sobem com a carga. Quantas são móveis?",
+   "passos": [
+    {
+     "faz": "Calcule o peso do motor",
+     "conta": "P = m × g = 600 × 10 = 6000 N",
+     "porque": "Erguendo devagar, sem acelerar, as forças se anulam: para cima é preciso uma força igual ao peso do motor, massa (600 kg) vezes gravidade (10 m/s²), do enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Identifique as polias móveis",
+     "conta": "fixa: a de cima, à esquerda | móveis: a do meio e a de baixo",
+     "porque": "A de cima está presa ao teto. As outras duas sobem junto com o motor, cada uma pendurada por dois trechos de corda.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Divida a força em cada polia móvel",
+     "conta": "T₁ = P/2 = 6000/2 = 3000 N | T₂ = T₁/2 = 3000/2 = 1500 N",
+     "porque": "Uma corda leve puxa com a mesma força em todo o comprimento: os dois trechos que seguram cada polia móvel levam metade da carga cada um. T₁ é a tração (força da corda) na polia de baixo; ela puxa a polia do meio, que divide de novo: T₂.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Chegue à mão do fazendeiro",
+     "conta": "F = T₂ = 1500 N",
+     "porque": "A polia fixa só muda a direção da corda. A altura de 1,2 m não entra: ela serviria para a energia, não para a força. Alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — o fazendeiro puxa a corda com 1500 N.",
+   "checagem": "Confira pela energia. Ao puxar a corda 4,8 m com 1500 N, o fazendeiro faz 1500 × 4,8 = 7200 J, e erguer o motor 1,2 m pede 6000 × 1,2 = 7200 J. Com duas polias móveis, a corda anda 2² = 4 vezes o que o motor sobe (4 × 1,2 = 4,8 m). Fecha.",
+   "erradas": {
+    "A": "Sai de ignorar as polias: 6000 N é o peso do motor. Sem polia móvel nenhuma, essa seria a força.",
+    "B": "Sai de dividir o peso pelo número de polias, 6000/3 = 2000 N. A polia fixa não divide nada, e as móveis em cascata dividem por 2 cada uma.",
+    "C": "Sai de tratar as três polias como móveis: 6000/(2 × 2 × 2) = 750 N. A de cima está presa no teto e não divide a força.",
+    "E": "Quem marca E conta só uma polia móvel: 6000/2 = 3000 N. Essa é a tração na corda da polia de baixo; a polia do meio ainda divide por 2."
+   },
+   "armadilha": "Contar a polia fixa como se também dividisse a força, 6000/(2 × 2 × 2) = 750 N, e marcar C. A de cima só muda a direção.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A força do fazendeiro para erguer o motor de 600 kg com o sistema de polias.",
+    "chave": "Duas polias móveis em cascata: F = 6000/2² = 1500 N.",
+    "cuidado": "Separar polia fixa de móvel e não usar a altura de 1,2 m na força."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pela energia",
+    "ideia": "O trabalho do fazendeiro iguala o do motor: F × 4 × 1,2 = 6000 × 1,2, logo F = 1500 N."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "P = m × g = 600 × 10 = 6000 N",
+    "nota": "peso do motor"
+   },
+   {
+    "linha": "fixa: a de cima, à esquerda",
+    "nota": "só muda a direção"
+   },
+   {
+    "linha": "móveis: a do meio e a de baixo",
+    "nota": "cada uma divide por 2"
+   },
+   {
+    "linha": "T₁ = P/2 = 6000/2 = 3000 N",
+    "nota": "polia móvel de baixo"
+   },
+   {
+    "linha": "T₂ = T₁/2 = 3000/2 = 1500 N",
+    "nota": "polia móvel do meio"
+   },
+   {
+    "linha": "F = T₂ = 1500 N",
+    "nota": "força do fazendeiro"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0049"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
+ },
+ "P13530ff6": {
+  "n": "2",
+  "conceito": "Na colisão em que os veículos ficam juntos, o conjunto segue no sentido da maior quantidade de movimento (massa × velocidade); sem massas e velocidades não dá para saber quem arrasta quem.",
+  "equivocos": {
+   "A": "F05.2:massa-sozinha-decide",
+   "B": "F05.2:massa-sozinha-decide",
+   "C": "F05.2:velocidade-sozinha-decide",
+   "D": "F05.2:massa-sozinha-decide"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Quando os dois veículos ficam presos um ao outro, a quantidade de movimento total se conserva no choque. O conjunto passa a andar no sentido de quem tinha a maior quantidade de movimento antes, ou seja, o maior produto massa × velocidade. Massa grande sozinha não decide, e velocidade grande sozinha também não.",
+    "formulas": [
+     "Q = m × v",
+     "antes do choque: Q_total = m_carro × v_carro − m_caminhão × v_caminhão (sentidos opostos)",
+     "depois: o conjunto segue no sentido do maior m × v"
+    ],
+    "simbolos": [
+     [
+      "Q",
+      "quantidade de movimento: massa vezes velocidade, com sentido"
+     ],
+     [
+      "colisão frontal",
+      "choque de frente, com os veículos indo em sentidos opostos"
+     ],
+     [
+      "arrastar",
+      "o conjunto seguir no sentido em que aquele veículo ia"
+     ]
+    ]
+   },
+   "pista": "Pergunte-se o que decide o sentido do conjunto depois do choque: é só a massa, só a velocidade, ou as duas juntas?",
+   "passos": [
+    {
+     "faz": "Escreva a conservação",
+     "conta": "m1 × v1 − m2 × v2 = (m1 + m2) × v",
+     "porque": "Quantidade de movimento (Q) é massa vezes velocidade, e o total não muda no choque. Índice 1: carro; 2: caminhão. O menos vem dos sentidos opostos (colisão frontal). Quem tiver o maior m × v impõe o sentido e arrasta o outro.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Teste a I",
+     "conta": "Q1 = 1000 × 20 → Q1 = 20 000 | Q2 = 10 000 × 1 → Q2 = 10 000",
+     "porque": "Números inventados por nós: carro de 1000 kg a 20 m/s e caminhão de 10 000 kg a 1 m/s. O carro tem mais Q e arrasta: a I nem sempre vale.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Teste a II e a III",
+     "conta": "Q2 = 10 000 × 10 → Q2 = 100 000",
+     "porque": "Agora o mesmo caminhão a 10 m/s, metade da velocidade do carro. Ele tem mais Q que o carro (20 000) e arrasta: caem a II e a III.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Teste a IV",
+     "conta": "Q2 = 3000 × 5 → Q2 = 15 000",
+     "porque": "Caminhão com o triplo da massa do carro, a 5 m/s. O carro, com 20 000, tem mais Q e arrasta: a IV cai.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Conclua pela V",
+     "conta": "Q depende de m e de v",
+     "porque": "Só com as massas e as velocidades dos dois se sabe quem arrasta. É a alternativa E.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — Apenas a V: só dá para afirmar o que acontece conhecendo as massas e as velocidades dos dois veículos antes do choque.",
+   "checagem": "Caso de empate: carro 1000 kg a 30 m/s e caminhão 3000 kg a 10 m/s têm Q = 30000 cada; o conjunto para no lugar do choque. Massas muito diferentes e nenhum arrasta o outro: a massa sozinha não decide.",
+   "erradas": {
+    "A": "Quem marca A decide só pela massa: o caminhão, mais pesado, sempre venceria. Mas um carro de 1000 kg a 20 m/s (Q = 20 000) arrasta um caminhão de 3000 kg a 5 m/s (Q = 15 000).",
+    "B": "Quem marca B pensa que o caminhão, por ser mais pesado, sempre arrasta. Quase parado, ele tem pouca quantidade de movimento e perde para um carro rápido: decide m × v.",
+    "C": "Quem marca C aceita a I pela massa e a III pela velocidade. Mas, à metade da velocidade, um caminhão de 10 000 kg ainda tem Q cinco vezes maior que a de um carro de 1000 kg.",
+    "D": "Quem marca D acha que o triplo da massa já decide. Faltam as velocidades: se o carro estiver mais de três vezes mais rápido, o m × v dele é maior e ele arrasta."
+   },
+   "armadilha": "Achar que o caminhão sempre arrasta porque é mais pesado leva à alternativa B. O que decide é massa × velocidade.",
+   "alerta": "Na afirmativa III, \"sua velocidade\" pode ser lida como a do carro ou a do próprio caminhão; em qualquer leitura a III continua sem as massas e, por isso, não se sustenta.",
+   "essencial": {
+    "pede": "Quais afirmações sobre quem arrasta quem, num choque em que os veículos ficam juntos, estão certas.",
+    "chave": "O conjunto segue no sentido da maior quantidade de movimento, Q = m × v.",
+    "cuidado": "Nem a massa sozinha nem a velocidade sozinha decidem; é preciso conhecer as duas."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "conta geral",
+    "ideia": "v_final = (m_carro × v_carro − m_caminhão × v_caminhão)/(m_carro + m_caminhão): o sinal depende dos quatro dados, então só a V se sustenta."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "m1 × v1 − m2 × v2 = (m1 + m2) × v",
+    "nota": "sentidos opostos"
+   },
+   {
+    "linha": "Q1 = 20 000 | Q2 = 10 000",
+    "nota": "carro arrasta: I cai"
+   },
+   {
+    "linha": "Q2 = 100 000",
+    "nota": "caminhão arrasta: II e III caem"
+   },
+   {
+    "linha": "Q2 = 15 000",
+    "nota": "carro arrasta: IV cai"
+   },
+   {
+    "linha": "Q depende de m e de v",
+    "nota": "só a V"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0054"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pb842b6e6": {
+  "n": "5",
+  "conceito": "Em gás ideal, T é proporcional a P·V: pontos com o mesmo produto P·V estão na mesma isoterma; ciclo horário no p × V é máquina térmica.",
+  "equivocos": {
+   "B": "F08.7:temperatura-pela-pressao",
+   "C": "F08.7:isoterma-pela-forma-da-curva",
+   "D": "F08.7:sentido-do-ciclo-trocado",
+   "E": "F08.7:sentido-do-ciclo-trocado"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "Para a mesma massa de gás ideal, P·V = n·R·T: a temperatura acompanha o produto P·V. Leia no gráfico pressão e volume de cada ponto e calcule P·V. Pontos com o mesmo produto têm a mesma temperatura. Para a afirmação V, veja o sentido do ciclo.",
+    "formulas": [
+     "P·V = n·R·T → T proporcional a P·V",
+     "ciclo horário no p × V: o gás realiza trabalho líquido e recebe calor líquido"
+    ],
+    "simbolos": [
+     [
+      "isotérmica",
+      "transformação com temperatura constante (P·V constante)"
+     ],
+     [
+      "n, R",
+      "quantidade de gás e constante dos gases"
+     ],
+     [
+      "ciclo horário",
+      "percorrido no sentido dos ponteiros do relógio no gráfico p × V"
+     ]
+    ]
+   },
+   "pista": "Calcule P·V em cada um dos seis pontos lendo a grade do gráfico.",
+   "passos": [
+    {
+     "faz": "Escolha o que comparar",
+     "conta": "P × V = n × R × T",
+     "porque": "É a lei do gás ideal: P é a pressão, V o volume e T a temperatura. A massa de gás não muda, então n (mols) e R (constante) são fixos: quanto maior P × V, maior a temperatura.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule P × V na curva de cima",
+     "conta": "ponto 1: 6 × 1 = 6 | ponto 2: 5 × 3 = 15 | ponto 3: 3 × 5 = 15 | ponto 4: 1 × 6 = 6",
+     "porque": "Pressão (atm) e volume (litros) são lidos na grade do gráfico.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule P × V na curva de baixo",
+     "conta": "ponto 5: 2 × 3 = 6 | ponto 6: 3 × 2 = 6",
+     "porque": "Os pontos 4, 5, 6 e 1 têm o mesmo produto, 6.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Julgue de I a IV",
+     "conta": "4-5-6-1: T constante | II: diz que 1-2-3-4 é isotérmica: falsa | III: diz que T₂ é maior que T₃: falsa | IV: diz que T₁ é maior que T₄: falsa",
+     "porque": "Isotérmica é temperatura constante, ou seja, mesmo P × V em todos os pontos. Só a curva de baixo é assim. Pontos com o mesmo produto têm a mesma temperatura.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ache o sinal do trabalho",
+     "conta": "área da ida > área da volta | W > 0",
+     "porque": "O trabalho (W) é pressão vezes variação de volume: a área sob a curva. Na ida, por cima, o gás se expande e empurra. Na volta, por baixo, ele é empurrado com pressão menor. No saldo, o gás realiza trabalho.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Julgue a V pela 1ª lei",
+     "conta": "ΔU = Q − W → 0 = Q − W → Q = W | V: diz que o gás recebe trabalho e cede calor: falsa",
+     "porque": "A energia interna (U) muda com o calor que entra (Q) menos o trabalho do gás (W). No ciclo o gás volta ao início: ΔU = 0. Q é positivo como W: ele recebe calor. Só a I é verdadeira: alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — apenas I.",
+   "checagem": "Os quatro pontos 4, 5, 6 e 1 estão sobre a curva P = 6/V (6 atm·L ÷ V): 1 L → 6 atm, 2 L → 3 atm, 3 L → 2 atm, 6 L → 1 atm. É uma hipérbole, a forma da isoterma.",
+   "erradas": {
+    "B": "Acerta a I, mas vê o ponto 2 mais alto que o 3 e conclui que ele é mais quente. A temperatura acompanha P × V: 5 × 3 = 15 e 3 × 5 = 15, iguais.",
+    "C": "Sai de ver uma curva que desce e tomá-la por isotérmica. De 1 a 4 por cima, P × V vai de 6 a 15 e volta a 6: a temperatura muda. A isotérmica é a curva de baixo.",
+    "D": "Sai de comparar só as pressões na III e inverter o ciclo na V. P × V é 15 em 2 e em 3 (temperaturas iguais), e no sentido horário o gás realiza trabalho.",
+    "E": "Sai de inverter o sentido do ciclo. Receber trabalho e ceder calor é o ciclo anti-horário, o do refrigerador. Aqui o gás se expande por cima: realiza trabalho e recebe calor."
+   },
+   "armadilha": "Comparar temperaturas só pela altura do ponto (a pressão): 2 está acima de 3, e isso leva à B. A temperatura acompanha P × V, que vale 15 nos dois.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Quais afirmações sobre o ciclo 1-2-3-4-5-6-1 são corretas.",
+    "chave": "T proporcional a P·V; produto constante = isoterma; ciclo horário = máquina térmica.",
+    "cuidado": "Calcular P·V em cada ponto, e não comparar só a pressão."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "isoterma pela hipérbole",
+    "ideia": "Verifique se os pontos caem em P = 6/V: 4, 5, 6 e 1 caem, 2 e 3 não; isso já decide I e II, e III, IV e V caem pelo produto P·V e pelo sentido horário."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "P × V = n × R × T",
+    "nota": "T acompanha P × V"
+   },
+   {
+    "linha": "ponto 1: 6 × 1 = 6",
+    "nota": "curva de cima"
+   },
+   {
+    "linha": "ponto 2: 5 × 3 = 15",
+    "nota": "T maior"
+   },
+   {
+    "linha": "ponto 3: 3 × 5 = 15",
+    "nota": "igual ao ponto 2"
+   },
+   {
+    "linha": "ponto 4: 1 × 6 = 6",
+    "nota": "igual ao ponto 1"
+   },
+   {
+    "linha": "ponto 5: 2 × 3 = 6",
+    "nota": "curva de baixo"
+   },
+   {
+    "linha": "ponto 6: 3 × 2 = 6",
+    "nota": "igual ao ponto 5"
+   },
+   {
+    "linha": "4-5-6-1: T constante",
+    "nota": "I verdadeira"
+   },
+   {
+    "linha": "II: diz que 1-2-3-4 é isotérmica: falsa",
+    "nota": "P × V vai de 6 a 15"
+   },
+   {
+    "linha": "III: diz que T₂ é maior que T₃: falsa",
+    "nota": "P × V é 15 nos dois"
+   },
+   {
+    "linha": "IV: diz que T₁ é maior que T₄: falsa",
+    "nota": "P × V é 6 nos dois"
+   },
+   {
+    "linha": "área da ida > área da volta",
+    "nota": "a expansão é por cima"
+   },
+   {
+    "linha": "W > 0",
+    "nota": "o gás realiza trabalho"
+   },
+   {
+    "linha": "ΔU = Q − W → 0 = Q − W → Q = W",
+    "nota": "ciclo: ΔU = 0"
+   },
+   {
+    "linha": "V: diz que o gás recebe trabalho e cede calor: falsa",
+    "nota": "W e Q são positivos"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0059"
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
+ },
+ "Pe8167324": {
+  "n": "1",
+  "conceito": "Refração num prisma: lei de Snell nas duas faces, relação A = r₁ + r₂ e desvios parcial e total.",
+  "equivocos": {
+   "A": "F09.4:desvio-trocado-por-angulo",
+   "B": "F09.4:desvio-do-prisma-calculado-errado",
+   "C": "F09.4:desvio-do-prisma-calculado-errado",
+   "D": "F09.4:angulo-interno-como-emergencia"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "No prisma, a luz refrata duas vezes. Na 1ª face, a lei de Snell dá o ângulo de refração r₁; dentro do prisma, a geometria liga os dois ângulos internos ao ângulo de refringência: A = r₁ + r₂. Na 2ª face, Snell de novo dá o ângulo de emergência. O desvio em cada face é a diferença entre o ângulo de fora e o de dentro.",
+    "formulas": [
+     "n₁ · sen i = n₂ · sen r (lei de Snell)",
+     "A = r₁ + r₂",
+     "Δ₁ = i₁ − r₁; Δ₂ = i₂ − r₂; Δ = i₁ + i₂ − A"
+    ],
+    "simbolos": [
+     [
+      "A",
+      "ângulo de refringência: ângulo entre as duas faces do prisma"
+     ],
+     [
+      "i₁, r₁",
+      "ângulo de incidência e de refração na 1ª face"
+     ],
+     [
+      "r₂, i₂",
+      "ângulo de incidência interno na 2ª face e ângulo de emergência"
+     ],
+     [
+      "Δ",
+      "desvio: ângulo entre a direção que o raio tinha e a que passou a ter"
+     ],
+     [
+      "n",
+      "índice de refração"
+     ]
+    ]
+   },
+   "pista": "Comece pela 1ª face: com sen 45° e n = √2, ache r₁.",
+   "passos": [
+    {
+     "faz": "Aplique Snell na 1ª face",
+     "conta": "1 · sen 45° = √2 · sen r₁ → sen r₁ = (√2/2)/√2 → sen r₁ = 1/2 → r₁ = 30°",
+     "porque": "O raio vem do ar (n = 1) e entra no vidro (n = √2); o seno de 45° é √2/2.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o desvio na 1ª face",
+     "conta": "Δ₁ = i₁ − r₁ → Δ₁ = 45° − 30° → Δ₁ = 15°",
+     "porque": "O desvio é quanto a direção mudou: o raio estava a 45° da normal e passou a 30°. Isso já confirma a alternativa E.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o ângulo interno na 2ª face",
+     "conta": "A = r₁ + r₂ → r₂ = 60° − 30° → r₂ = 30°",
+     "porque": "No prisma, os dois ângulos internos somam o ângulo de refringência; isso derruba A, que dá 15°.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Aplique Snell na 2ª face e confira os desvios",
+     "conta": "√2 · sen 30° = 1 · sen i₂ → sen i₂ = √2/2 → i₂ = 45° | Δ₂ = 45° − 30° = 15° | Δ = 45° + 45° − 60° = 30°",
+     "porque": "Com esses valores caem D (30°), B (25°) e C (55°).",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Ligue à alternativa",
+     "conta": "r₁ = 30° e Δ₁ = 15° → E",
+     "porque": "Só a alternativa E traz valores que conferem com a lei de Snell e a geometria do prisma.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa E — Na 1ª face, o ângulo de refração é r = 30° e o desvio é Δ1 = 15°.",
+   "checagem": "Some os desvios das duas faces: Δ₁ + Δ₂ = 15° + 15° = 30°, o mesmo que dá a fórmula Δ = i₁ + i₂ − A = 45° + 45° − 60° = 30°. O caminho é simétrico (entra e sai a 45°), como se espera quando r₁ = r₂.",
+   "erradas": {
+    "A": "Não confere: r₂ = A − r₁ = 60° − 30° = 30°. O valor 15° é o desvio na 1ª face, não um ângulo de incidência.",
+    "B": "Não confere: na 2ª face, i₂ = 45° e r₂ = 30°, então Δ₂ = 45° − 30° = 15°, não 25°.",
+    "C": "Não confere: Δ = i₁ + i₂ − A = 45° + 45° − 60° = 30°, não 55°.",
+    "D": "Sai de tomar o ângulo interno r₂ = 30° como ângulo de emergência; pela lei de Snell, √2 · sen 30° = sen i₂ dá i₂ = 45°."
+   },
+   "armadilha": "Confundir o ângulo interno na 2ª face (30°) com o ângulo de emergência, que volta a ser 45° ao sair para o ar.",
+   "alerta": "",
+   "essencial": {
+    "pede": "Qual afirmação sobre ângulos e desvios do raio no prisma (A = 60°, n = √2, incidência de 45°) está correta.",
+    "chave": "Snell dá r₁ = 30°, logo Δ₁ = 15°; r₂ = 30°, i₂ = 45°, Δ₂ = 15° e Δ = 30°.",
+    "cuidado": "Usar A = r₁ + r₂ para o ângulo interno e Snell de novo na saída; desvio é sempre ângulo de fora menos ângulo de dentro."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "simetria",
+    "ideia": "Como r₁ = 30° = A/2, o raio atravessa simétrico e sai com o mesmo ângulo de entrada, 45°; então Δ = 2 · 45° − 60° = 30°."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "sen 45° = √2 · sen r₁",
+    "nota": "Snell na 1ª face"
+   },
+   {
+    "linha": "sen r₁ = 1/2 → r₁ = 30°",
+    "nota": "isola o seno"
+   },
+   {
+    "linha": "Δ₁ = 45° − 30° = 15°",
+    "nota": "desvio na 1ª face"
+   },
+   {
+    "linha": "r₂ = 60° − 30° = 30°",
+    "nota": "A = r₁ + r₂"
+   },
+   {
+    "linha": "√2 · sen 30° = sen i₂ → i₂ = 45°",
+    "nota": "Snell na 2ª face"
+   },
+   {
+    "linha": "Δ = 45° + 45° − 60° = 30°",
+    "nota": "desvio total"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-11-13",
+   "lote": "fis-0061"
+  }
+ }
+}
