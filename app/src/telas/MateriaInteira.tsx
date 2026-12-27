@@ -110,8 +110,9 @@ export function MateriaInteiraTela() {
   if (!foco) return <RevisaoGeralTela />;
   const cont = topicoParaContinuar(mi);
   const ult = est.livro?.ult?.id;
-  // o botão da casa atual diz para onde leva: ao capítulo seguinte ou, com tudo estudado, de volta ao mesmo
-  const rotulo = mi.total.feitos === mi.total.topicos ? 'Reler o capítulo' : cont && !mi.atual?.topicos.some((t) => t.t.id === cont.id) ? 'Próximo capítulo' : null;
+  // o botão da casa atual diz para onde leva: ao capítulo seguinte ou, com tudo estudado, de volta ao começo do mesmo
+  const tudo = mi.total.feitos === mi.total.topicos, nCont = cont ? mi.casas.find((c) => c.topicos.some((t) => t.t.id === cont.id))?.n : undefined;
+  const rotulo = tudo ? 'Reler o capítulo' : !nCont || !mi.atual || nCont === mi.atual.n ? null : nCont > mi.atual.n ? 'Próximo capítulo' : 'Capítulo que falta';
   const temUlt = !!ult && mi.casas.some((c) => c.topicos.some((t) => t.t.id === ult));
 
   return (
@@ -166,7 +167,7 @@ export function MateriaInteiraTela() {
       {/* div, não <main>: a tela já fica dentro do <main id="principal"> da casca (uma região principal só para o leitor de tela) */}
       <div id="lv-conteudo" className="lv-main" tabIndex={-1} ref={mainRef}>
         <Tabuleiro mi={mi} nomeMateria={info.nome} foco={foco} achado={achado} troca={troca} filtro={filtro} comecou={temUlt || mi.total.feitos > 0}
-          rotaTopico={(id) => rotaLivro(m, id, id === achado ? paradaDaPagina(achadoPag) : id === ult ? paginaParada(est.livro, id, paradas?.[id]) : {})} rotaContinuar={cont ? rotaLivro(m, cont.id, paginaParada(est.livro, cont.id, paradas?.[cont.id])) : rotaSumario(m)} onFoca={foca} rotulo={rotulo} />
+          rotaTopico={(id) => rotaLivro(m, id, id === achado ? paradaDaPagina(achadoPag) : id === ult ? paginaParada(est.livro, id, paradas?.[id]) : {})} rotaContinuar={tudo && mi.atual ? rotaLivro(m, mi.atual.topicos[0].t.id) : cont ? rotaLivro(m, cont.id, paginaParada(est.livro, cont.id, paradas?.[cont.id])) : rotaSumario(m)} onFoca={foca} rotulo={rotulo} />
       </div>
     </div>
   );

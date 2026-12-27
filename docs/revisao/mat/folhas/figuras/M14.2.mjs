@@ -2,7 +2,7 @@ import { texto, seg, circulo, ret, ponta } from './ferramentas.mjs';
 export const desc = 'Gráfico de colunas da cantina na segunda-feira, com quatro marcas. 1: o título. 2: o eixo em pé, em unidades vendidas. 3: a legenda, azul para manhã e terracota para tarde. 4: a linha dos preços. Suco: 30 de manhã e 40 à tarde, a 4 reais. Salgado: 20 e 30, a 7 reais. Fruta: 10 e 20, a 3 reais.';
 export const alturas = [390, 330, 270];
 export const dados = [['suco', 30, 40, 4], ['salgado', 20, 30, 7], ['fruta', 10, 20, 3]];
-const marca = (x, y, n) => circulo(x, y, 13, 'f-b1') + `<text class="f-t t-semh" style="font-size:16px;font-weight:700;fill:var(--folha)" x="${x}" y="${y + 5.5}" text-anchor="middle">${n}</text>`;
+const marca = (x, y, n) => circulo(x, y, 13, 'f-A') + `<text class="f-t t-semh" style="font-size:16px;font-weight:700;fill:var(--folha)" x="${x}" y="${y + 5.5}" text-anchor="middle">${n}</text>`;
 export const desenho = (H) => {
   const u = H >= 390 ? 60 : H >= 330 ? 45 : 30, topo = 85, y0 = topo + 4 * u, x0 = 116, Y = (v) => y0 - v * u / 10, larg = 46, cx = (i) => 220 + i * 150;
   let o = marca(57, 17, 1) + texto(80, 23, 'Vendas da cantina na segunda-feira', { c: 'm', a: 'start' });

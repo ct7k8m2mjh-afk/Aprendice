@@ -289,7 +289,9 @@ export function RevisaoLivroTela() {
   };
   const temResultados = resAberto && toks.length > 0 && !noSumario;
   const sumAchados = toks.length ? achTop : null;
-  const voltaAoCapitulo = aberto ? rl(aberto.id) : rs;
+  /** o tópico na página (ou parada) em que o aluno parou */
+  const rlParado = (id: string) => rl(id, paginaParada(est.livro, id, licao?.id === id ? licao.blocos.map((b) => b.id) : undefined));
+  const voltaAoCapitulo = aberto ? rlParado(aberto.id) : rs;
   const temMateria = !!areasDe(m);
 
   return (
@@ -302,11 +304,11 @@ export function RevisaoLivroTela() {
           <Link to="/revisao" className="lv-volta" title="Voltar à aba Revisão (Esc, no mapa)"><SetaE />Revisão</Link>
           <IcoSep />
           <Link to={rs} className="lv-nome" title="Sumário do livro de Matemática">{info.nome}</Link>
-          {aberto && <><IcoSep /><Link to={temMateria ? rotaMateria(m) : rl(aberto.id)} className="lv-fim" title={temMateria ? 'Ver o capítulo no tabuleiro' : 'Abrir o tópico'}>{aberto.capitulo}</Link></>}
+          {aberto && <><IcoSep /><Link to={temMateria ? rotaMateria(m) : rl(aberto.id)} className="lv-fim" title={temMateria ? `${aberto.capitulo}: ver no tabuleiro` : aberto.capitulo}>{aberto.capitulo}</Link></>}
         </nav>
         <div className="lv-busca" role="search">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg>
-          <input ref={buscaRef} type="search" autoComplete="off" spellCheck={false} placeholder="Buscar: radiano, logaritmo, sen 150°" aria-label="Buscar na revisão de Matemática"
+          <input ref={buscaRef} type="search" autoComplete="off" spellCheck={false} placeholder="Buscar: radiano, logaritmo" aria-label="Buscar na revisão de Matemática"
             role="combobox" aria-expanded={temResultados} aria-controls="lv-res" aria-autocomplete="list" value={q}
             onChange={(e) => { setQ(e.target.value); setResSel(-1); setResAberto(!noSumario && !!e.target.value.trim()); }}
             onFocus={() => { if (q.trim() && !noSumario) setResAberto(true); }} onKeyDown={teclaBusca} />
@@ -371,10 +373,10 @@ export function RevisaoLivroTela() {
       {/* div, não <main>: a tela já fica dentro do <main id="principal"> da casca (uma região principal só para o leitor de tela) */}
       <div id="lv-conteudo" className={k('main', noSumario && 'rola')} tabIndex={-1} ref={mainRef}>
         {!noSumario && topico && (
-          <section className="lv-vFich" aria-label={`Fichário aberto no capítulo ${topico.titulo}`}>
+          <section className="lv-vFich" aria-label={`Fichário aberto no capítulo ${topico.capitulo}`}>
             {temLicao
               ? <Livro.Provider value={ctx}>{desenha(sp)}</Livro.Provider>
-              : abrindo ? <FolhaAbrindo titulo={topico.titulo} area={areaDe(topico.capitulo)} />
+              : abrindo ? <FolhaAbrindo t={topico} cap={caps.find((c) => c.topicos.includes(topico))?.topicos || [topico]} area={areaDe(topico.capitulo)} lidos={(id) => !!est.geral?.[id]?.lido} />
               : !folhas ? <TopicoFalhou titulo={topico.titulo} area={areaDe(topico.capitulo)} /> : (() => { const cap = caps.find((c) => c.topicos.includes(topico))?.topicos || [topico]; return (
                 <Topico key={topico.id} t={topico} folhas={folhas} i={iFolha} cap={cap} area={areaDe(topico.capitulo)} proximo={topicos[topicos.indexOf(topico) + 1] || null} ferr={ferr} ganchos={ganchos} marca={marca} lidos={(id) => !!est.geral?.[id]?.lido}
                   ir={(id) => nav(id ? rl(id) : rs)} irFolha={(i) => nav(rl(topico.id, i ? { p: String(i + 1) } : {}))}
@@ -412,7 +414,7 @@ export function RevisaoLivroTela() {
                   const abre = t.id === aberto?.id;
                   return (
                     <li key={t.id}>
-                      <Link className={k('top', abre && 'abre')} to={rl(t.id, paradaDaPagina(a.pag))}>
+                      <Link className={k('top', abre && 'abre')} to={abre && !a.pag ? voltaAoCapitulo : rl(t.id, paradaDaPagina(a.pag))}>
                         <span className="lv-tt"><Marcado t={t.titulo} toks={toks} /></span>
                         {abre && <span className="lv-selo">aberto agora</span>}
                         {a.vias.length > 0 && <span className="lv-via">busca: {a.vias.map((v, j) => <Fragment key={v}>{j > 0 && ', '}<Marcado t={v} toks={toks} /></Fragment>)}</span>}
