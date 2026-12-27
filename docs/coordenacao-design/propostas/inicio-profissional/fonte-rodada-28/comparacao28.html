@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aba Início: todos os botões com destino e a Meta da semana</title>
+<meta name="claude:search" content="Protótipo clicável da aba Início de um site de estudos para vestibular, rodada 28. Cada botão leva ao seu destino: o que é outra tela do site aparece como uma tela simples que diz o que abre ali e o endereço. O ano da prova leva direto ao simulado. Três opções de visual para o cartão escuro da Meta da semana: degradê, alvo em duas cores e duas cores com onda.">
+<style>
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; src: url('fontes/inter-tight-latin-wght-normal.woff2') format('woff2-variations'); }
+  @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; src: url('fontes/familjen-grotesk-latin-wght-normal.woff2') format('woff2-variations'); }
+  :root { --fundo: #F3EEE4; --cartao: #FCFAF5; --linha: #E4DDD0; --texto: #2B2722; --suave: #6A6358; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: transparent; color: var(--texto); font: 15px/1.45 'Familjen Grotesk', system-ui, sans-serif; }
+  .topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 14px; margin-bottom: 12px; }
+  .topo > div { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
+  .campo { display: grid; gap: 5px; }
+  .campo > span { font: 600 15px/1.2 'Familjen Grotesk', system-ui, sans-serif; color: var(--suave); padding-left: 4px; }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; border: 1px solid var(--linha); background: var(--cartao); }
+  .seg button { min-height: 44px; border: 0; background: none; color: var(--suave); font: 600 15px/1 'Familjen Grotesk', system-ui, sans-serif; padding: 9px 14px; border-radius: 99px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--texto); color: var(--fundo); }
+  .seg-teste button { font-weight: 700; }
+  .seg-teste button[aria-pressed="true"] { background: #B6D312; color: #17181C; }
+  .seg button:focus-visible { outline: 3px solid #5F6F05; outline-offset: 2px; }
+  .lado { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .lado.so-depois { grid-template-columns: 1fr; }
+  .lado.so-depois .col-antes { display: none; }
+  .lado.so-antes { grid-template-columns: 1fr; }
+  .lado.so-antes .col-depois { display: none; }
+  .col h3 { margin: 0 0 8px; font: 800 17px/1.2 'Inter Tight', system-ui, sans-serif; letter-spacing: -.02em; }
+  .col h3 small { font: 400 15px 'Familjen Grotesk', system-ui, sans-serif; color: var(--suave); margin-left: 6px; letter-spacing: 0; }
+  .palco { position: relative; overflow: hidden; border: 1px solid var(--linha); border-radius: 14px; background: var(--fundo); }
+  .palco iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; touch-action: manipulation; }
+  .nota { margin: 0 0 12px; font-size: 15px; color: var(--suave); }
+</style>
+</head>
+<body>
+  <div class="topo">
+    <div>
+      <div class="campo"><span id="aluno-r">Aluno</span><div class="seg" id="aluno" role="group" aria-labelledby="aluno-r"><button type="button" data-a="ativo" aria-pressed="true">Já estudando</button><button type="button" data-a="novo" aria-pressed="false">Primeiro acesso</button></div></div>
+      <div class="campo"><span id="meta-r">Meta da semana</span><div class="seg seg-teste" id="meta" role="group" aria-labelledby="meta-r"><button type="button" data-m="" aria-pressed="true">Como está</button><button type="button" data-m="a" aria-pressed="false">Degradê</button><button type="button" data-m="b" aria-pressed="false">Alvo</button><button type="button" data-m="c" aria-pressed="false">Duas cores</button></div></div>
+    </div>
+    <div>
+      <div class="seg" id="vista" role="group" aria-label="O que mostrar"><button type="button" data-v="antes" aria-pressed="false">Só o antes</button><button type="button" data-v="depois" aria-pressed="true">Só o depois</button><button type="button" data-v="lado" aria-pressed="false">Antes e depois</button></div>
+      <div class="seg" id="larg" role="group" aria-label="Largura da tela"><button type="button" data-w="1440" aria-pressed="true">1440</button><button type="button" data-w="1280" aria-pressed="false">1280</button></div>
+    </div>
+  </div>
+  <p class="nota" id="nota">Clique em qualquer botão da tela: cada um leva ao seu destino. O que é outra tela do site aparece como “Aqui será…”, com o botão de voltar. Em “Meta da semana”, troque o visual do cartão escuro.</p>
+  <div class="lado so-depois" id="lado">
+    <div class="col col-antes"><h3>Antes<small>o ano abria um bloco embaixo; a meta, toda escura</small></h3><div class="palco"><iframe id="antes" src="about:blank" title="Aba Início como estava na rodada 25" scrolling="no"></iframe></div></div>
+    <div class="col col-depois"><h3>Depois<small>todo botão com destino</small></h3><div class="palco"><iframe id="depois" src="inicio/pro28.html?jeito=a&amp;aluno=ativo" title="Aba Início: todos os botões com destino" scrolling="no"></iframe></div></div>
+  </div>
+<script>
+  const antes = document.getElementById('antes'), depois = document.getElementById('depois'), lado = document.getElementById('lado');
+  const quadros = [antes, depois];
+  let larg = 1440, aluno = 'ativo', meta = '', vista = 'depois';
+  // Cada quadro tem a largura da tela do computador e a altura da página inteira: não existe rolagem de dentro,
+  // quem rola é a página do artefato.
+  const TELA = () => Math.round(larg * 900 / 1440);
+  const alturaDe = (f) => {
+    try {
+      const d = f.contentDocument, c = d.querySelector('.conteudo-wrap');
+      if (!c) return f.offsetHeight || TELA();
+      return Math.max(TELA(), Math.ceil(c.getBoundingClientRect().bottom + f.contentWindow.scrollY));
+    } catch (e) { return f.offsetHeight || TELA(); }
+  };
+  let ultima = '';
+  const ajusta = () => {
+    quadros.forEach((f) => {
+      const palco = f.parentElement; palco.style.maxWidth = (larg + 2) + 'px';
+      const w = palco.clientWidth; if (!w) return;
+      const s = Math.min(1, w / larg), h = alturaDe(f);
+      f.style.width = larg + 'px'; f.style.height = h + 'px'; f.style.transform = 'scale(' + s + ')'; palco.style.height = (Math.ceil(h * s) + 2) + 'px';
+    });
+    const agora = document.body.getBoundingClientRect().height + '|' + document.body.clientWidth;
+    // só dá por avisado quando a página de fora já estava pronta para ouvir
+    if (agora !== ultima) { try { if (parent === window) ultima = agora; else if (parent.aoAlturaOp28) { parent.aoAlturaOp28(); ultima = agora; } } catch (e) { ultima = agora; } }
+  };
+  const marca = (id, attr, v) => document.querySelectorAll('#' + id + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset[attr] === v)));
+  const grupo = (id, attr, ao) => document.querySelectorAll('#' + id + ' button').forEach((b) => b.addEventListener('click', () => { marca(id, attr, b.dataset[attr]); ao(b.dataset[attr]); }));
+  grupo('larg', 'w', (v) => { larg = +v; ajusta(); setTimeout(ajusta, 500); });
+  const PAGINA = { antes: 'pro25', depois: 'pro28' };
+  const aVista = (f) => vista === 'lado' || (f === antes ? vista === 'antes' : vista === 'depois');
+  const emBranco = (f) => { try { return !f.contentWindow.__cm20 && !/inicio\/pro2/.test(f.contentWindow.location.href); } catch (e) { return true; } };
+  const endereco = (pagina) => 'inicio/' + pagina + '.html?jeito=a&aluno=' + aluno + (pagina === 'pro28' && meta ? '&meta28=' + meta : '');
+  // a tela escondida é esvaziada: as duas dividem o mesmo processador, e uma rodando escondida atrapalharia a outra
+  const carrega = (tudo) => quadros.forEach((f) => { const nome = f === antes ? 'antes' : 'depois'; if (!aVista(f)) { if (!emBranco(f)) f.src = 'about:blank'; } else if (tudo || emBranco(f)) f.src = endereco(PAGINA[nome]); });
+  grupo('vista', 'v', (v) => { vista = v; lado.classList.toggle('so-depois', v === 'depois'); lado.classList.toggle('so-antes', v === 'antes'); carrega(false); ajusta(); setTimeout(ajusta, 500); });
+  // leva a página do artefato até um ponto da tela de dentro (y medido na página de dentro)
+  const mostra = (y) => {
+    const f = aVista(depois) ? depois : antes, s = f.getBoundingClientRect().width / f.offsetWidth, topo = f.parentElement.getBoundingClientRect().top + y * s;
+    try { if (parent !== window && parent.aoPontoOp28) { parent.aoPontoOp28(topo); return; } } catch (e) { /* aberta sozinha */ }
+    scrollTo(0, Math.max(0, topo + scrollY - 12));
+  };
+  // a página de dentro pede para a página ir até um bloco dela (o botão das boas-vindas)
+  window.irPara17 = (y) => mostra(Math.max(0, y));
+  // qual aluno: quem já estuda ou quem acabou de entrar. O antes e o depois recomeçam juntos, para dar para comparar
+  window.mostraAluno28 = (v) => { aluno = v === 'novo' ? 'novo' : 'ativo'; marca('aluno', 'a', aluno); carrega(true); };
+  grupo('aluno', 'a', (v) => window.mostraAluno28(v));
+  // Meta da semana: o visual troca na hora, só na tela nova, e a página vai até o cartão
+  window.mostraMeta28 = (v, semRolar) => {
+    meta = ['a', 'b', 'c'].includes(v) ? v : ''; marca('meta', 'm', meta);
+    if (!aVista(depois)) { vista = 'depois'; marca('vista', 'v', vista); lado.classList.add('so-depois'); lado.classList.remove('so-antes'); carrega(false); ajusta(); return; }
+    try {
+      const w = depois.contentWindow, d = depois.contentDocument;
+      if (!w.mudaMeta28) return;
+      if (w.__rota14 && w.__rota14()) w.vai14('');
+      w.mudaMeta28(meta);
+      const c = d.querySelector('.m15');
+      if (c && !semRolar) mostra(Math.max(0, c.getBoundingClientRect().top + w.scrollY - 90));
+    } catch (e) { carrega(true); }
+  };
+  grupo('meta', 'm', (v) => window.mostraMeta28(v));
+  // a página de dentro avisa quando muda de altura (plano montado, cartão tirado) e quando troca de tela
+  window.ajustaQuadros = () => { ajusta(); setTimeout(ajusta, 350); };
+  // a rolagem é anotada enquanto o aluno está no Início: ao abrir outra tela o quadro encolhe, e a página perderia o lugar
+  let yVolta = null, yUltimo = scrollY;
+  addEventListener('scroll', () => { if (yVolta == null) yUltimo = scrollY; }, { passive: true });
+  // devolve a rolagem; insiste um pouco, porque o quadro leva um instante para voltar à altura inteira
+  const devolve = (y) => { let n = 0; const t = () => { ajusta(); scrollTo(0, y); if (Math.abs(scrollY - y) > 2 && n++ < 25) setTimeout(t, 60); else yVolta = null; }; t(); };
+  window.aoRota14 = (rota) => {
+    ajusta(); setTimeout(ajusta, 350);
+    // outra tela começa no alto: leva a página até o topo da janela; ao voltar ao Início, devolve onde o aluno estava
+    let fora = null; try { if (parent !== window && parent.aoRotaOp28) fora = parent; } catch (e) { fora = null; }
+    const topo = (aVista(depois) ? depois : antes).parentElement.getBoundingClientRect().top;
+    if (fora) { fora.aoRotaOp28(rota, topo); return; }
+    if (rota) { if (yVolta == null) yVolta = yUltimo; scrollTo(0, Math.max(0, topo + scrollY - 12)); }
+    else if (yVolta != null) devolve(yVolta);
+  };
+  quadros.forEach((f) => f.addEventListener('load', () => { ajusta(); setTimeout(ajusta, 400); setTimeout(ajusta, 1200); }));
+  addEventListener('resize', ajusta);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta);
+  try { new ResizeObserver(ajusta).observe(document.querySelector('.topo')); } catch (e) { /* sem o observador, o relógio abaixo resolve */ }
+  setInterval(ajusta, 1200);
+  ajusta();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+
+/* ================= RODADA 28 (27/12/2026, pedido do Aaron) =================
+   1. Todo botão leva a um destino. O que é outra tela do site aparece como uma tela simples, "Aqui será…".
+   2. O ano da prova leva direto ao destino: não abre mais nada embaixo.
+   3. Meta da semana: três jeitos de tirar o preto liso do cartão (o de hoje continua disponível). */
+
+/* ---------- 1. a tela de destino ---------- */
+html.r28 .t28 { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 780px; margin: 44px auto 0; padding: 40px 46px 38px; border-radius: 28px; border: 2px dashed var(--pz-borda-f); background: var(--folha); }
+html.r28 .t28-de { margin: 0 0 20px; font: 500 16px/1.4 var(--fonte); color: var(--lapis); }
+html.r28 .t28-de b { font-weight: 700; color: var(--tinta); }
+html.r28 .t28-h { margin: 0; font: 800 42px/1.1 var(--titulo); letter-spacing: -.03em; color: var(--tinta); text-wrap: balance; }
+html.r28 .t28-h .t28-mat { font: 700 58px/.9 var(--escrita); letter-spacing: 0; color: var(--t-texto); white-space: nowrap; }
+html.r28 .t28-oque { max-width: 58ch; margin: 16px 0 0; font: 500 19px/1.45 var(--fonte); color: var(--tinta); text-wrap: pretty; }
+html.r28 .t28-end { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--pz-borda); font: 500 16px/1.4 var(--fonte); color: var(--lapis); }
+html.r28 .t28-end b { font-weight: 700; color: var(--tinta); overflow-wrap: anywhere; }
+html.r28 .t28-acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+
+/* ---------- 2. os anos: só os que a prova tem; prova sem simulado pronto ganha os dois botões do site ---------- */
+html.r28 .in2-anos2-ano[hidden] { display: none !important; }
+html.r28 .in2-anos2-area { display: none; }
+html.r28 .in2-anos2-ano.ac28 { padding-inline: 20px; white-space: nowrap; background: rgb(255 255 255 / .1); transition: background .15s, color .15s; }
+html.r28 .in2-anos2-ano.ac28:hover { background: var(--in2-lima); color: #2B2722; }
+html.r28 .in2-anos2-trilho[data-n='0'] { gap: 6px; }
+/* prova com oito anos (2027 a 2020): em tela mais estreita os botões apertam um pouco e continuam numa linha só */
+@media (max-width: 1400px) { html.r28 .in2-anos2-trilho[data-n='8'] { flex-wrap: nowrap; } html.r28 .in2-anos2-trilho[data-n='8'] .in2-anos2-ano { padding-inline: 14px; } }
+/* bandeira da pista pelo teclado: o anel aparece na plaquinha do resultado */
+html.r28 .pf.res:focus { outline: none; }
+html.r28 .pf.res:focus-visible .pf-chip { outline: 3px solid #2B2722; outline-offset: 2px; }
+
+/* data da prova: o recado de quem clica em Salvar sem escolher a data */
+html.r28 .erro28 { display: block; margin: 6px 0 0; font: 600 15px/1.3 var(--fonte); color: inherit; }
+html.r28 .erro28[hidden] { display: none; }
+
+/* ---------- 3. Meta da semana: três jeitos ---------- */
+html.r28[data-meta28] .in2.pz.nv .m15 { overflow: hidden; isolation: isolate; }
+
+/* A. Degradê: o marrom escuro vira verde-oliva e acende em lima no canto de baixo */
+html.r28[data-meta28='a'] .in2.pz.nv .m15 { border-color: #2E3320;
+  background:
+    radial-gradient(86% 100% at 100% 122%, rgb(190 219 24 / .38) 0%, rgb(140 168 20 / .2) 36%, rgb(140 168 20 / 0) 74%),
+    linear-gradient(128deg, #2B2722 0%, #2C2E20 40%, #3A4A18 100%); }
+/* sobre o clarão, os dias que faltam ficam mais claros (rótulo e tracejado), para continuarem legíveis */
+html.r28[data-meta28='a'] .in2.pz.nv .m15 .m15-d.falta .m15-col { border-color: rgb(252 250 245 / .72); }
+html.r28[data-meta28='a'] .in2.pz.nv .m15 .m15-d.falta small { color: #FCFAF5; }
+
+/* B. Alvo: o símbolo da meta em duas cores (lima e creme), grande, saindo pelo canto de cima */
+html.r28[data-meta28='b'] .in2.pz.nv .m15 { background: radial-gradient(120% 140% at 0% 0%, #3F392F 0%, #2E2A24 55%, #26221D 100%); }
+html.r28[data-meta28='b'] .in2.pz.nv .m15::after { content: ''; position: absolute; z-index: -1; top: -166px; right: -166px; width: 300px; height: 300px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle closest-side,
+    #C9E43B 0 15%, rgb(201 228 59 / 0) 15.8% 29%,
+    rgb(252 250 245 / .55) 29.8% 43%, rgb(252 250 245 / 0) 43.8% 57%,
+    #C9E43B 57.8% 71%, rgb(201 228 59 / 0) 71.8% 85%,
+    rgb(252 250 245 / .55) 85.8% 99%, rgb(252 250 245 / 0) 99.6%);
+  opacity: .2; }
+
+/* C. Duas cores: preto em cima, verde embaixo, separados por uma onda com um fio de lima.
+   Com a meta definida, a onda acompanha os dias da semana (presos ao pé do cartão); na escolha da meta, fica
+   entre os quatro botões e o campo "Outro". */
+html.r28[data-meta28='c'] .in2.pz.nv .m15 { --onda28: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 404 20' preserveAspectRatio='none'%3E%3Cpath d='M0,10 C60,5 130,5 190,9 S330,15 404,8 L404,21 L0,21Z' fill='%233D4D17'/%3E%3Cpath d='M0,10 C60,5 130,5 190,9 S330,15 404,8' fill='none' stroke='%23C9E43B' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  border-color: #2B2722;
+  background:
+    var(--onda28) left 0 bottom 115px / 100% 20px no-repeat,
+    linear-gradient(180deg, #3D4D17, #4C5E18) left 0 bottom 0 / 100% 116px no-repeat,
+    radial-gradient(120% 140% at 0% 0%, #3B352C 0%, #2B2722 55%, #221F1A 100%); }
+html.r28[data-meta28='c'] .in2.pz.nv .m15:not([data-estado17='meta']) {
+  background:
+    var(--onda28) left 0 bottom 75px / 100% 20px no-repeat,
+    linear-gradient(180deg, #3D4D17, #4C5E18) left 0 bottom 0 / 100% 76px no-repeat,
+    radial-gradient(120% 140% at 0% 0%, #3B352C 0%, #2B2722 55%, #221F1A 100%); }
+html.r28[data-meta28='c'] .in2.pz.nv .m15 .m15-d.falta .m15-col { border-color: rgb(252 250 245 / .6); }
+html.r28[data-meta28='c'] .in2.pz.nv .m15 .m15-d:not(.hoje) small { color: rgb(252 250 245 / .86); }
+
+/* nos três, os botões de escolher a meta ficam um pouco mais claros, para não sumirem no fundo novo */
+html.r28[data-meta28] .in2.pz.nv .m15 .mt17-op:not(:hover):not(:active):not([aria-pressed='true']) { background: linear-gradient(180deg, #595146, #453E35); }
+html.r28[data-meta28] .mt19-campo { background: rgb(0 0 0 / .36); }
+
+/* prova sem simulado pronto: a chamada escrita à mão dá lugar a uma linha simples, e o cartão não muda de altura */
+html.r28 .in2-chamada[hidden] { display: none !important; }
+html.r28 .sem28 { display: flex; align-items: center; font: 500 17px/1.3 var(--fonte); color: rgb(252 250 245 / .8); }
+html.r28 .sem28[hidden] { display: none; }
