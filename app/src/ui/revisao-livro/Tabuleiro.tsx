@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent as TeclaReact, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { anelTabuleiro, casaDaArea, linhaEstado, topicoParaAbrir, type AreaMateria, type CasaMateria, type MateriaInteira } from '../../logica/materiaInteira';
-import { k, Seta } from './comum';
+import { k, reduz, Seta } from './comum';
 import { Cena } from './Cena';
 import { CENAS_MAT } from './cenas/mat';
 
@@ -40,6 +40,9 @@ export interface TabuleiroProps {
   rotaContinuar: string;
   onFoca: (c: CasaMateria, topico?: string | null) => void;
   /** o que o botão da casa atual diz, quando não é "Começar" nem "Continuar" */ rotulo?: string | null;
+  /** "Tenho pouco tempo": os capítulos que ficam acesos (nulo = todos) e o botão que liga e desliga (sem ele, o botão não aparece) */
+  curto?: ReadonlySet<string> | null; aoCurto?: () => void;
+  /** capítulo que o aluno acabou de terminar no livro: a casa dele se completa e o peão anda até a próxima */ acabou?: string | null;
 }
 
 /**
@@ -49,11 +52,14 @@ export interface TabuleiroProps {
  * os tópicos e o botão principal. As setas ← e → andam pelas casas (e levam a carta junto). Só a casa em foco entra na
  * ordem do Tab (as outras ficam com tabIndex -1): um Tab sai das casas e vai para as áreas e a carta.
  */
-export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comecou, rotaTopico, rotaContinuar, onFoca, rotulo }: TabuleiroProps) {
+export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comecou, rotaTopico, rotaContinuar, onFoca, rotulo, curto, aoCurto, acabou }: TabuleiroProps) {
   const tabRef = useRef<HTMLDivElement>(null);
   const atual = mi.atual;
   const anel = useMemo(() => anelTabuleiro(mi.casas.length), [mi.casas.length]);
-  const [entra] = useState(() => !jaEntrou);
+  const [veio] = useState(() => mi.casas.find((c) => c.capitulos.includes(acabou || '')) || null);
+  /** a casa que se completa agora, e o livro inteiro completo */
+  const completa = veio?.estado === 'ok', anda = !!veio && !!atual && atual.n !== veio.n, fimLivro = !!veio && mi.total.feitos === mi.total.topicos;
+  const [entra] = useState(() => !jaEntrou && !veio);
   useEffect(() => { jaEntrou = true; }, []);
   const cena = CENAS_MAT[foco.nome];
   /* a área com o mouse em cima: as casas das outras apagam (classe, e não :has(), para a animação da cena não refazer o estilo da mesa) */
@@ -84,11 +90,39 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
     if (anel.vagas[atual.n - 2].lin === 1) peao.classList.add('lv-rente');
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  /* veio do fim de um capítulo: o peão sai da casa terminada e pula para a próxima (mede a distância, como na abertura) */
+  useEffect(() => {
+    if (!anda || !atual || !veio) return;
+    const el = (n: number) => tabRef.current?.querySelector<HTMLElement>(`.lv-casa[data-n="${n}"]`);
+    const a = el(atual.n), d = el(veio.n), peao = a?.querySelector<SVGElement>('.lv-peao');
+    if (a && d && peao) {
+      const sobe = parseFloat(getComputedStyle(a).getPropertyValue('--tb-sobe')) || 1;
+      peao.style.setProperty('--x1', (d.offsetLeft - a.offsetLeft) / sobe + 'px'); peao.style.setProperty('--y1', (d.offsetTop - a.offsetTop) / sobe + 'px');
+      peao.classList.add('lv-pula');
+    }
+    // o Enter da página do livro (segurado ou repetido) não pode apertar "Começar": o foco chega depois do pulo
+    const id = setTimeout(() => tabRef.current?.querySelector<HTMLElement>('.lv-ct-pe .lv-bt-ir')?.focus({ preventScroll: true }), 900);
+    return () => clearTimeout(id);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  /* "Tenho pouco tempo" pode mudar a casa atual: o peão vai pulando as casas até a nova (até 6 pulos; mais longe, um salto só) */
+  const antes = useRef(atual?.n ?? 0);
+  useEffect(() => {
+    const de = antes.current, ate = atual?.n ?? 0; antes.current = ate;
+    if (!de || !ate || de === ate || reduz()) return;
+    const el = (n: number) => tabRef.current?.querySelector<HTMLElement>(`.lv-casa[data-n="${n}"]`), a = el(ate), peao = a?.querySelector<SVGElement>('.lv-peao');
+    if (!a || !peao) return;
+    const passo = de < ate ? 1 : -1, casas = Math.abs(ate - de) <= 6 ? Array.from({ length: Math.abs(ate - de) + 1 }, (_, i) => de + i * passo) : [de, ate];
+    const pos = casas.map((n) => { const c = el(n)!; return [c.offsetLeft - a.offsetLeft, c.offsetTop - a.offsetTop]; }), q: Keyframe[] = [];
+    pos.forEach(([x, y], i) => { if (i) q.push({ transform: `translate(${(x + pos[i - 1][0]) / 2}px,${(y + pos[i - 1][1]) / 2 - 16}px)`, easing: 'ease-in' }); q.push({ transform: `translate(${x}px,${y}px)`, easing: 'ease-out' }); });
+    peao.style.animation = 'none';
+    peao.animate(q, { duration: 230 * (pos.length - 1) + 60, fill: 'backwards' });
+  }, [atual?.n]);
+
   const casa = (c: CasaMateria): ReactNode => {
     const v = anel.vagas[c.n - 1];
     const canto = v.lin === 1 ? (v.col === 1 ? 'q1' : v.col === anel.cols ? 'q2' : null) : v.lin === anel.lins ? (v.col === anel.cols ? 'q3' : v.col === 1 ? 'q4' : null) : null;
     return (
-      <button key={c.n} type="button" data-n={c.n} className={k('casa', 'ar' + c.area.n, 'l-' + v.lado, canto, c.estado, c.atual && 'atual', c.n === foco.n && 'sel', filtro && filtro.has(c.n) && 'acha')}
+      <button key={c.n} type="button" data-n={c.n} className={k('casa', 'ar' + c.area.n, 'l-' + v.lado, canto, c.estado, c.atual && 'atual', c.n === foco.n && 'sel', filtro && filtro.has(c.n) && 'acha', curto?.has(c.nome) && 'curta', veio && completa && c.n === veio.n && anda && 'fechou', anda && troca === 0 && c.atual && 'chegou')}
         style={{ gridColumn: v.col, gridRow: v.lin, ['--i' as string]: c.n - 1 }} tabIndex={c.n === foco.n ? 0 : -1} aria-label={`${c.n} ${c.nome}. ${linhaEstado(c)}`} aria-pressed={c.n === foco.n}
         onClick={() => onFoca(c, null)}>
         {c.atual && <Peao />}
@@ -129,7 +163,7 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
   };
 
   return (
-    <div className={k('tabu', filtro && 'filtrando', entra && 'entra', espera && 'espera', sobre !== null && 'so' + sobre)} ref={tabRef} onKeyDown={teclas} style={{ ['--cols' as string]: anel.cols, ['--lins' as string]: anel.lins }}>
+    <div className={k('tabu', filtro ? 'filtrando' : curto && 'curto', entra && 'entra', fimLivro && 'todo', espera && 'espera', sobre !== null && 'so' + sobre)} ref={tabRef} onKeyDown={teclas} style={{ ['--cols' as string]: anel.cols, ['--lins' as string]: anel.lins }}>
       <nav className="lv-anel" aria-label="Capítulos, na ordem de estudo">
         {mi.casas.map(casa)}
         {anel.vagas.slice(mi.casas.length).map((v, i) => <span key={'v' + i} className="lv-vaga" aria-hidden="true" style={{ gridColumn: v.col, gridRow: v.lin }} />)}
@@ -147,23 +181,24 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
             <div className="lv-ct-esq">
               {!cena && <span className="lv-ct-num" aria-hidden="true">{foco.n}</span>}
               <h2 id="lv-carta-t" className={k(tamNome(foco.nome))} style={{ ['--pl' as string]: maiorPalavra(foco.nome) }}>{foco.nome}</h2>
-              <p className="lv-est">{foco.atual ? <>Você está aqui. <span className="lv-junto">{linhaEstado(foco).slice('Você está aqui. '.length)}</span></> : linhaEstado(foco)}</p>
+              <p className="lv-est">{foco.atual && fimLivro ? 'Livro completo. Clique em uma casa para rever.' : foco.atual && anda && troca === 0 ? <>{completa ? `Capítulo ${veio!.n} terminado. ` : ''}<span className="lv-junto">Agora, o {atual!.n}.</span></> : foco.atual ? <>Você está aqui. <span className="lv-junto">{linhaEstado(foco).slice('Você está aqui. '.length)}</span></> : linhaEstado(foco)}</p>
               <p className="lv-ct-pe">
                 {foco.atual
-                  ? <Link className="lv-bt-ir" to={rotaContinuar}>{rotulo || (comecou ? 'Continuar' : 'Começar')}<Seta /></Link>
+                  ? <Link className="lv-bt-ir" to={rotaContinuar}>{rotulo || (comecou && !(anda && foco.feitos === 0) ? 'Continuar' : 'Começar')}<Seta /></Link>
                   : <>
                     {pe && <Link className="lv-bt-ir" to={rotaTopico(pe.id)}>Abrir capítulo<Seta /></Link>}
-                    {atual && <button type="button" className="lv-lk" aria-label={cena ? `Voltar para onde estou: ${atual.nome}` : undefined} onClick={() => { onFoca(atual, null); focaCasa(atual.n); }}>{cena ? 'Voltar para onde estou' : `Voltar para ${atual.nome}`}</button>}
+                    {atual && !curto && <button type="button" className="lv-lk" aria-label={cena ? `Voltar para onde estou: ${atual.nome}` : undefined} onClick={() => { onFoca(atual, null); focaCasa(atual.n); }}>{cena ? 'Voltar para onde estou' : `Voltar para ${atual.nome}`}</button>}
                   </>}
+                {aoCurto && (foco.atual || curto) && <button type="button" className="lv-lk" aria-pressed={!!curto} onClick={aoCurto}>{curto ? 'Ver todas as casas' : 'Tenho pouco tempo'}</button>}
               </p>
             </div>
-            {cena && <Cena cena={cena} espera={entra && troca === 0 ? (atual && atual.n >= 3 ? 2.3 : 1.2) : 0.25} />}
+            {cena && <Cena cena={cena} espera={anda && troca === 0 ? 1.5 : entra && troca === 0 ? (atual && atual.n >= 3 ? 2.3 : 1.2) : 0.25} />}
             <ol>
               {foco.topicos.map((t) => (
                 <li key={t.t.id}>
-                  <Link className={k('tp', t.feito && 'feito', t.aqui && 'aqui', t.t.id === achado && 'achado')} to={rotaTopico(t.t.id)}>
+                  <Link className={k('tp', t.feito && 'feito', t.aqui && !anda && 'aqui', t.t.id === achado && 'achado')} to={rotaTopico(t.t.id)}>
                     <span className="lv-tp-m" aria-hidden="true"><Check /></span>
-                    <span><span className="lv-tp-t">{t.t.titulo}</span>{t.feito && <span className="sr"> (estudado)</span>}{t.aqui && <small>Você parou aqui</small>}</span>
+                    <span><span className="lv-tp-t">{t.t.titulo}</span>{t.feito && <span className="sr"> (estudado)</span>}{t.aqui && !anda && <small>Você parou aqui</small>}</span>
                   </Link>
                 </li>
               ))}

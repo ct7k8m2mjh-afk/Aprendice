@@ -7,6 +7,7 @@ import { briotRuffini, combinatoria, doisDados, giroComplexo, matrizes, mediaNiv
 import { coneCilindro, elipse, euler, isometrias, piramide, razaoSegmento } from './mat-espacial';
 import { areaCirculo, triangulos } from './mat-geometria';
 import { financeira, meiaVida, numeracao, somaPA, teoriaConjuntos } from './mat-numeros';
+import { proporcao } from './mat-novas';
 
 const rot = { c: 'c-r' }, forte = { c: 'c-m c-mf' };
 
@@ -190,6 +191,8 @@ export const CENAS_MAT: Readonly<Record<string, Cena>> = {
   'Conjuntos numéricos': conjuntos,
   'Radiciação': noMeio(radiciacao, 2.4, 0.5),
   'Expressões numéricas e algébricas': expressoes,
+  'Razão e proporção': proporcao,
+  'Ângulos, Pitágoras e semelhança': pitagoras,
   'Introdução às funções': funcaoIntro,
   'Equações e sistemas': equacoes,
   'Funções': noMeio(funcoes, -3.2, -1),

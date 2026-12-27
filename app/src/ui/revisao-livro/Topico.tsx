@@ -25,19 +25,21 @@ export function rotuloProximo(prox: string | undefined, atual: string): string {
  * TÓPICO SEM LIÇÃO: uma página dupla (ou duas, quando o assunto é grande) com as mesmas partes da parada. O tópico fica lido
  * quando o aluno segue adiante; as abas da direita são os tópicos do capítulo.
  */
-export function Topico({ t, folhas, i, cap, area, proximo, ferr, ganchos, ir, irFolha, aoLer, marca, lidos }: {
+export function Topico({ t, folhas, i, cap, area, proximo, ferr, ganchos, ir, irFolha, aoLer, marca, lidos, fimDoCapitulo }: {
+  /** acabou o capítulo: para onde o fim leva */ fimDoCapitulo?: () => void;
   /** tópicos já estudados: a aba deles fica mais cheia, como a da parada lida */ lidos?: (id: string) => boolean;
   t: TopicoGeral; folhas: FolhasTopico; /** qual página dupla está aberta */ i: number; cap: TopicoGeral[]; area: number;
   /** o próximo tópico do livro */ proximo: TopicoGeral | null; ferr: Ferr; ganchos: React.MutableRefObject<Ganchos | null>;
   ir: (id: string | null) => void; irFolha: (i: number) => void; aoLer: () => void; marca?: string[];
 }) {
   const M = useMesa(), f = folhas.folhas[i], chave = chaveFicha(t.id), ultima = i >= folhas.folhas.length - 1;
+  const muda = !proximo || proximo.capitulo !== t.capitulo; // acabou o capítulo
   const depois = ultima ? '' : textoFolha(folhas.folhas[i + 1].titulo);
-  const segue = () => { if (!ultima) { irFolha(i + 1); return; } aoLer(); ir(proximo?.id || null); };
+  const segue = () => { if (!ultima) { irFolha(i + 1); return; } aoLer(); if (fimDoCapitulo && muda) fimDoCapitulo(); else ir(proximo?.id || null); };
   const pos = cap.indexOf(t);
   const volta = () => { if (i > 0) irFolha(i - 1); else if (pos > 0) ir(cap[pos - 1].id); };
   useGanchos({ avanca: (d) => { if (d > 0) segue(); else volta(); return true; }, enter: segue }, ganchos);
-  const { esq, dir } = aula({ f, M, toks: marca, pe: <PeAula rotulo={!ultima ? (depois.length <= CABE ? `Continuar: ${depois}` : 'Continuar') : proximo && proximo.capitulo !== t.capitulo ? 'Próximo capítulo' : rotuloProximo(proximo?.titulo, t.titulo)} ir={segue} naVespera={ferr.vesp.has(chave)} levar={() => ferr.levar(chave)} /> });
+  const { esq, dir } = aula({ f, M, toks: marca, pe: <PeAula rotulo={!ultima ? (depois.length <= CABE ? `Continuar: ${depois}` : 'Continuar') : proximo && muda ? 'Próximo capítulo' : fimDoCapitulo && !proximo ? 'Terminar o livro' : rotuloProximo(proximo?.titulo, t.titulo)} ir={segue} naVespera={ferr.vesp.has(chave)} levar={() => ferr.levar(chave)} /> });
   const abas = abasDoCapitulo(cap, t.id, lidos, ir);
   return <Caderno M={M} area={area} rotuloAbas="Tópicos do capítulo" abas={abas} troca={`${t.id}|${i}`} esq={esq} dir={dir} />;
 }

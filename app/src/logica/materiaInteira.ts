@@ -14,6 +14,7 @@
 import type { MateriaId } from '../dados/tipos';
 import type { Capitulo, ProgressoGeral, TopicoGeral } from './revisaoGeral';
 import { estDaLicao, nrm, pontuaTopico, temTok, tokens, type ProgressoLivro } from './revisaoLivro';
+import { PROP } from '../propostas';
 
 /* ============================================================ áreas (dado de interface) */
 
@@ -26,9 +27,9 @@ export interface AreaDef { nome: string; casas: CasaDef[] }
  * duas no lado de cima, uma à direita, duas embaixo e uma à esquerda. Os nomes são os do índice (docs/revisao/mat/geral.json).
  */
 export const AREAS_MAT: readonly AreaDef[] = [
-  { nome: 'Números e álgebra', casas: [{ nome: 'Conjuntos numéricos' }, { nome: 'Radiciação' }, { nome: 'Teoria dos conjuntos' }, { nome: 'Expressões numéricas e algébricas' }, { nome: 'Matemática financeira' }, { nome: 'Lógica e sistemas de numeração' }] },
+  { nome: 'Números e álgebra', casas: [{ nome: 'Conjuntos numéricos' }, { nome: 'Radiciação' }, { nome: 'Teoria dos conjuntos' }, { nome: PROP('casas') ? 'Razão e proporção' : 'Expressões numéricas e algébricas' }, { nome: 'Matemática financeira' }, { nome: 'Lógica e sistemas de numeração' }] },
   { nome: 'Funções', casas: [{ nome: 'Introdução às funções' }, { nome: 'Equações e sistemas' }, { nome: 'Funções' }, { nome: 'Exponenciais e logaritmos' }, { nome: 'Sequências numéricas' }] },
-  { nome: 'Geometria plana e trigonometria', casas: [{ nome: 'Introdução à Geometria plana' }, { nome: 'Triângulos' }, { nome: 'Áreas e polígonos' }, { nome: 'Trigonometria' }, { nome: 'Razão de divisão de segmento' }, { nome: 'Isometrias' }] },
+  { nome: 'Geometria plana e trigonometria', casas: [{ nome: PROP('casas') ? 'Ângulos, Pitágoras e semelhança' : 'Introdução à Geometria plana' }, { nome: 'Triângulos' }, { nome: 'Áreas e polígonos' }, { nome: 'Trigonometria' }, { nome: 'Razão de divisão de segmento' }, { nome: 'Isometrias' }] },
   { nome: 'Geometria espacial e analítica', casas: [{ nome: 'Geometria espacial' }, { nome: 'Geometria posicional e poliedros' }, { nome: 'Pirâmide regular e inscrições' }, { nome: 'Geometria analítica' }, { nome: 'Cônicas' }] },
   { nome: 'Contagem e estatística', casas: [{ nome: 'Análise combinatória' }, { nome: 'Fatorial e binômio de Newton' }, { nome: 'Probabilidade' }, { nome: 'Estatística' }] },
   { nome: 'Álgebra avançada', casas: [{ nome: 'Álgebra linear' }, { nome: 'Polinômios' }, { nome: 'Equações polinomiais' }, { nome: 'Números complexos' }] },
@@ -81,6 +82,25 @@ export function agrupaEmAreas(caps: Capitulo[], defs: readonly AreaDef[]): Agrup
   return { areas, semArea, foraDoIndice };
 }
 
+/* ============================================================ pouco tempo: o caminho curto */
+
+/**
+ * Quantas questões de cada capítulo caíram na prova do aluno. Aqui, o Enem de 2020 a 2025 (267 questões do banco; cada uma
+ * conta no capítulo do seu conteúdo). No site: contado do banco pelas provas-alvo, na conversão do conteúdo. Nunca aparece na tela.
+ */
+export const CAIU_ENEM: Record<string, number> = {
+  'Expressões numéricas e algébricas': PROP('casas') ? 0 : 43, 'Razão e proporção': PROP('casas') ? 43 : 0, 'Estatística': 35, 'Geometria espacial': 32, 'Funções': 25, 'Equações e sistemas': 21, 'Matemática financeira': 19,
+  'Áreas e polígonos': 18, 'Probabilidade': 13, 'Sequências numéricas': 12, 'Análise combinatória': 11, 'Lógica e sistemas de numeração': 10,
+  'Exponenciais e logaritmos': 7, 'Trigonometria': 7, 'Conjuntos numéricos': 5, 'Introdução à Geometria plana': 4, 'Geometria analítica': 3, 'Álgebra linear': 1,
+};
+/** Os capítulos que respondem por 85% das questões, dos que mais caem para os que menos caem; na tela seguem a ordem do tabuleiro. */
+export function capitulosCurtos(caiu: Record<string, number>, parte = 0.85): Set<string> {
+  const total = Object.values(caiu).reduce((a, x) => a + x, 0), out = new Set<string>();
+  let soma = 0;
+  for (const [nome, n] of Object.entries(caiu).sort((a, b) => b[1] - a[1])) { if (soma >= parte * total) break; out.add(nome); soma += n; }
+  return out;
+}
+
 /* ============================================================ progresso */
 
 export type EstadoCasa = 'novo' | 'meio' | 'ok';
@@ -122,6 +142,8 @@ export interface DadosAluno {
   livro?: ProgressoLivro;
   /** ids das paradas de cada tópico com lição em passos */
   paradas?: Record<string, readonly string[]>;
+  /** "Tenho pouco tempo": só estes capítulos (nulo = todos) */
+  curto?: ReadonlySet<string> | null;
 }
 
 /** Monta o tabuleiro: casas numeradas, progresso de cada tópico e de cada casa, a casa atual e os totais. */
@@ -139,7 +161,7 @@ export function montaMateria(ag: Agrupamento, aluno: DadosAluno): MateriaInteira
     return area;
   });
   // sem livro aberto (só marcou "lido" no resumo, antes de o livro existir): a casa começada; senão a primeira por completar
-  const atual = (ult && casas.find((c) => c.topicos.some((t) => t.t.id === ult))) || casas.find((c) => c.estado === 'meio') || casas.find((c) => c.estado !== 'ok') || casas[0] || null;
+  const atual = (ult && casas.find((c) => c.topicos.some((t) => t.t.id === ult))) || casas.find((c) => c.estado === 'meio') || casas.find((c) => c.estado !== 'ok' && (!aluno.curto || aluno.curto.has(c.nome))) || casas[0] || null;
   if (atual) {
     atual.atual = true;
     for (const t of atual.topicos) t.aqui = t.t.id === ult;
@@ -157,13 +179,13 @@ export function topicoParaAbrir(c: CasaMateria): TopicoGeral | null {
 
 /** Tópico que "Continuar" abre: o último aberto, se ainda não foi estudado; senão, o primeiro por estudar da casa atual em
  *  diante (e, no fim do caminho, desde o começo). */
-export function topicoParaContinuar(mi: MateriaInteira): TopicoGeral | null {
+export function topicoParaContinuar(mi: MateriaInteira, curto?: ReadonlySet<string> | null): TopicoGeral | null {
   const a = mi.atual;
   if (!a) return null;
   const aqui = a.topicos.find((t) => t.aqui);
   if (aqui && !aqui.feito) return aqui.t;
   // da casa atual em diante e, se for o caso, de volta ao começo
-  const fila = [...mi.casas.slice(a.n - 1), ...mi.casas.slice(0, a.n - 1)].flatMap((c) => c.topicos);
+  const fila = [...mi.casas.slice(a.n - 1), ...mi.casas.slice(0, a.n - 1)].filter((c) => !curto || curto.has(c.nome)).flatMap((c) => c.topicos);
   return (fila.find((t) => !t.feito) || aqui || a.topicos[0])?.t || null;
 }
 

@@ -10,11 +10,9 @@ import type { ExemploFolha, FigFolha, FigViva } from '../../../logica/folha';
 import { reduz } from '../comum';
 import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
+import { PROP } from '../../../propostas';
 import { FiguraViva, temViva } from './FiguraViva';
 import { Icone } from '../../Icone';
-
-/** só na amostra: liga cada ideia pelo localStorage `prop` */
-const PROP = (x: string) => (localStorage.getItem('prop') || (import.meta.env.VITE_PROP as string | undefined) || '').split(',').includes(x);
 
 /** nomes de classe da folha: todos levam o prefixo fo- */
 export const kf = (...n: (string | false | null | undefined)[]): string => n.filter(Boolean).map((x) => (x as string).split(' ').filter(Boolean).map((y) => 'fo-' + y).join(' ')).join(' ');
@@ -169,7 +167,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
  *  onde a conta tem o que mostrar (temMovimento). */
 export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: Mesa }) {
   const ref = useRef<HTMLOListElement>(null), cx = useRef<HTMLDivElement>(null), tit = useRef<HTMLDivElement>(null), toc = useRef<Tocador | null>(null);
-  const [st, setSt] = useState<EstadoToca | null>(null), n = e.passos.length, [move, setMove] = useState(false), vivo = move && !reduz();
+  const [st, setSt] = useState<EstadoToca | null>(null), n = e.passos.length, [move, setMove] = useState(false), vivo = PROP('assistir') && move && !reduz();
   const para = () => { toc.current?.para(); toc.current = null; setSt(null); };
   useLayoutEffect(() => {
     const q = ref.current?.previousElementSibling as HTMLElement | null;

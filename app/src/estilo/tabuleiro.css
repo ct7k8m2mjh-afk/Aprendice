@@ -270,3 +270,45 @@
 @media (max-height:700px){.lv-mi .lv-tabu{min-height:max(552px,min(100%,880px))}}
 /* "Próximo capítulo" cabe na coluna da carta em janela estreita (1280) */
 @media (max-width:1340px){.lv-mi .lv-ct-pe .lv-bt-ir{padding:0 22px}}
+
+/* "Tenho pouco tempo": acesas, no tom da área, só as casas que mais ajudam; as outras ficam no véu da busca */
+.lv-mi .lv-curto .lv-casa:not(.lv-curta)::after{opacity:.68}
+.lv-mi .lv-curto .lv-casa.lv-atual:not(.lv-curta)::after{opacity:0}
+/* as casas acendem uma depois da outra, no sentido do caminho */
+.lv-mi .lv-curto .lv-casa.lv-curta:not(.lv-atual){animation:lv-acende .5s ease-out calc(var(--i)*22ms) backwards}
+@keyframes lv-acende{from{background:color-mix(in srgb,var(--lv-ac) 6%,var(--folha))}45%{background:color-mix(in srgb,var(--lv-ac) 42%,var(--folha))}}
+@media (prefers-reduced-motion:reduce){.lv-mi .lv-curto .lv-casa.lv-curta{animation:none}}
+.lv-mi .lv-curto .lv-casa.lv-curta:not(.lv-atual):not(.lv-ok){--tom:color-mix(in srgb,var(--lv-ac) 24%,var(--folha))}
+.lv-mi .lv-curto .lv-casa.lv-curta:not(.lv-atual):not(.lv-ok) .lv-cs-n{color:color-mix(in srgb,var(--lv-ac) 70%,var(--tinta))}
+.lv-mi .lv-curto .lv-casa.lv-curta:not(.lv-atual):not(.lv-ok) .lv-cs-pp i:not(.lv-f){background:color-mix(in srgb,var(--lv-ac) 52%,var(--folha))}
+
+
+/* janela baixa: o nome de três linhas, o botão e "Ver todas as casas" cabem sem a mesa crescer */
+@media (max-height:740px){.lv-mi .lv-carta.lv-tem-cena:has(.lv-ct-pe [aria-pressed]) .lv-ct-esq{padding-block:6px 8px}.lv-mi .lv-carta.lv-tem-cena:has(.lv-ct-pe [aria-pressed]) .lv-ct-pe{margin-top:8px;gap:4px 16px}.lv-mi .lv-carta.lv-tem-cena:has(.lv-ct-pe [aria-pressed]) .lv-est{margin-top:4px}}
+
+/* ================= IDEIA (f9): o fim do capítulo. A casa terminada se completa e o peão pula para a próxima ================= */
+/* 1. o último pedaço da barra enche; 2. a casa se pinta de baixo para cima; 3. o visto aparece; 4. o peão pula; 5. a casa nova acende */
+.lv-mi .lv-casa.lv-fechou{animation:lv-f-pinta .08s linear .43s backwards}
+.lv-mi .lv-casa.lv-fechou .lv-cs-n{animation:lv-f-num .08s linear .52s backwards}
+.lv-mi .lv-casa.lv-fechou .lv-cs-pp i{animation:lv-f-peca .1s linear .36s backwards}
+.lv-mi .lv-casa.lv-fechou::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--tb-ok);box-shadow:inherit;animation:lv-f-sobe .42s cubic-bezier(.3,0,.2,1) .3s backwards;z-index:-1}
+.lv-mi .lv-casa.lv-fechou{isolation:isolate;background:color-mix(in srgb,var(--lv-ac) 15%,var(--folha))}
+.lv-mi .lv-casa.lv-fechou .lv-cs-pp i:last-child{transform-origin:0 50%;animation:lv-enche .28s ease-out .05s backwards,lv-f-peca .1s linear .36s backwards}
+.lv-mi .lv-casa.lv-fechou .lv-cs-ok{animation:lv-f-visto .34s cubic-bezier(.3,1.6,.5,1) .66s backwards}
+.lv-mi .lv-peao.lv-pula{--pulo:22px;animation:lv-f-pula-casa .62s cubic-bezier(.4,0,.3,1) .74s backwards}
+.lv-mi .lv-casa.lv-l-cima .lv-peao.lv-pula{--pulo:12px}
+.lv-mi .lv-casa.lv-chegou{animation:lv-f-acende .3s ease-out 1.12s backwards}
+.lv-mi .lv-casa.lv-chegou .lv-cs-n,.lv-mi .lv-casa.lv-chegou .lv-cs-nm{animation:lv-f-tinta .3s ease-out 1.12s backwards}
+@keyframes lv-f-pinta{from{color:var(--tinta)}}
+@keyframes lv-f-num{from{color:color-mix(in srgb,var(--lv-ac) 76%,var(--tinta))}}
+@keyframes lv-f-peca{from{background:var(--lv-ac)}}
+@keyframes lv-f-sobe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes lv-f-visto{from{opacity:0;transform:scale(.3)}}
+@keyframes lv-f-pula-casa{0%{transform:translate(var(--x1),var(--y1))}50%{transform:translate(calc(var(--x1) / 2),calc(var(--y1) / 2 - var(--pulo)))}100%{transform:none}}
+@keyframes lv-f-acende{from{background:color-mix(in srgb,var(--lv-ac) 6%,var(--folha));box-shadow:0 0 0 0 var(--lv-lima);transform:none}}
+@keyframes lv-f-tinta{from{color:var(--tinta)}}
+/* o livro inteiro completo: os vistos acendem em sequência, uma vez */
+.lv-mi .lv-todo .lv-cs-ok{animation:lv-f-visto .3s cubic-bezier(.3,1.6,.5,1) calc(.1s + var(--i)*30ms) backwards}
+@media (prefers-reduced-motion:reduce){.lv-mi .lv-casa.lv-fechou,.lv-mi .lv-casa.lv-fechou::before,.lv-mi .lv-casa.lv-fechou *,.lv-mi .lv-peao.lv-pula,.lv-mi .lv-casa.lv-chegou,.lv-mi .lv-casa.lv-chegou *,.lv-mi .lv-todo .lv-cs-ok{animation:none!important}}
+@media (max-height:840px){.lv-mi .lv-casa.lv-l-cima .lv-peao.lv-pula{--pulo:10px}}
+@media (max-height:700px){.lv-mi .lv-casa.lv-l-cima .lv-peao.lv-pula{--pulo:7px}}
