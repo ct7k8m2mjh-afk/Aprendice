@@ -38,16 +38,19 @@ export function Topico({ t, folhas, i, cap, area, proximo, ferr, ganchos, ir, ir
   const volta = () => { if (i > 0) irFolha(i - 1); else if (pos > 0) ir(cap[pos - 1].id); };
   useGanchos({ avanca: (d) => { if (d > 0) segue(); else volta(); return true; }, enter: segue }, ganchos);
   const { esq, dir } = aula({ f, M, toks: marca, pe: <PeAula rotulo={!ultima ? (depois.length <= CABE ? `Continuar: ${depois}` : 'Continuar') : proximo && proximo.capitulo !== t.capitulo ? 'Próximo capítulo' : rotuloProximo(proximo?.titulo, t.titulo)} ir={segue} naVespera={ferr.vesp.has(chave)} levar={() => ferr.levar(chave)} /> });
-  // capítulo de um tópico só: uma aba "1" sozinha não leva a lugar nenhum
-  const abas: Aba[] = cap.length < 2 ? [] : cap.map((x, j) => ({ rot: String(j + 1), dica: x.titulo, atual: x.id === t.id, lida: !!lidos?.(x.id), ir: () => ir(x.id) }));
+  const abas = abasDoCapitulo(cap, t.id, lidos, ir);
   return <Caderno M={M} area={area} rotuloAbas="Tópicos do capítulo" abas={abas} troca={`${t.id}|${i}`} esq={esq} dir={dir} />;
 }
 
 /** A folha ainda está vindo: o caderno continua na tela, só com o nome do tópico (sem isso, o menu do site aparece por um instante). */
-export function FolhaAbrindo({ titulo, area }: { titulo: string; area: number }) {
+export function FolhaAbrindo({ t, cap, area, lidos }: { t: TopicoGeral; cap: TopicoGeral[]; area: number; lidos?: (id: string) => boolean }) {
   const M = useMesa();
-  return <Caderno M={M} area={area} rotuloAbas="Tópicos do capítulo" abas={[]} troca="abrindo" dir={null} esq={<h1><span>{titulo}</span></h1>} />;
+  return <Caderno M={M} area={area} rotuloAbas="Tópicos do capítulo" abas={abasDoCapitulo(cap, t.id, lidos)} troca="abrindo" dir={null} esq={<h1><span>{t.titulo}</span></h1>} />;
 }
+
+/** as abas da direita: os tópicos do capítulo (capítulo de um tópico só não tem aba) */
+const abasDoCapitulo = (cap: TopicoGeral[], atual: string, lidos?: (id: string) => boolean, ir?: (id: string) => void): Aba[] =>
+  (cap.length < 2 ? [] : cap.map((x, j) => ({ rot: String(j + 1), dica: x.titulo, atual: x.id === atual, lida: !!lidos?.(x.id), ir: () => ir?.(x.id) })));
 
 /** A folha não chegou (sem internet na hora, por exemplo): a página diz isso e deixa tentar de novo. */
 export function TopicoFalhou({ titulo, area }: { titulo: string; area: number }) {

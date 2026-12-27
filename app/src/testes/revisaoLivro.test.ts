@@ -135,13 +135,15 @@ describe('busca do livro: palavra inteira ou começo de palavra', () => {
     const topicos = geralMat.topicos.map((t) => ({ ...t, pags: pagsDe(t.id, (t as { busca_paginas?: Record<string, string[]> }).busca_paginas) }));
     const comPags = agrupaPorCapitulo(topicos);
     const primeiro = (q: string) => { const r = achaTopicos(comPags, tokens(q)).sort((a, b) => b.peso - a.peso)[0]; return r && `${r.t.id}${r.pag ? '#' + (r.pag + 1) : ''}`; };
-    // cada título de página leva à própria página (ou ao começo do tópico, quando o título do tópico já diz o mesmo)
+    // o título inteiro de cada página, escrito na busca, traz em primeiro lugar uma página com esse título (ou o tópico que
+    // tem esse nome, do começo): 32 dos 279 títulos abriam outra página até 27/12/2026
+    const q = (s: string) => tokens(s).join(' '), errados: string[] = [];
     for (const t of topicos) t.pags?.forEach((p, i) => {
-      const r = achaTopicos(comPags, tokens(p.t)).find((x) => x.t.id === t.id);
-      expect(r, `${t.id}: ${p.t}`).toBeTruthy();
-      if (r!.pag !== i) expect(r!.pag, `${t.id}: ${p.t}`).toBeLessThan(i);
+      const r = achaTopicos(comPags, tokens(p.t)).sort((a, b) => b.peso - a.peso || a.ci - b.ci)[0];
+      if (!r || !(q(r.t.titulo) === q(p.t) || q((r.t as typeof t).pags?.[r.pag]?.t || r.t.titulo) === q(p.t))) errados.push(`${t.id} p.${i + 1} ${p.t} => ${r?.t.id} p.${(r?.pag ?? 0) + 1}`);
       p.b?.forEach((b) => expect(achaTopicos(comPags, tokens(b)).some((x) => x.t.id === t.id && x.pag === i), `${t.id} página ${i + 1}: ${b}`).toBe(true));
     });
+    expect(errados).toEqual([]);
     expect(['chuva', 'custo e receita', 'sombra', 'algarismos romanos', 'engrenagens'].map(primeiro)).toEqual(['M11.6#3', 'M05.3#4', 'M09.3', 'M17.2#2', 'M02.4#3']);
     expect(['PA', 'PG', 'reta', 'log', 'inequação', 'equação do 1º grau', 'equação do 2.º grau'].map(primeiro)).toEqual(['M07.1', 'M07.2', 'M12.2', 'M06.3', 'M04.4', 'M04.1', 'M04.2']);
     expect([paradaDaPagina(0), paradaDaPagina(2)]).toEqual([{}, { p: '3' }]);

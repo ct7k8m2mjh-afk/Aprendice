@@ -150,10 +150,14 @@ export interface AchadoTopico { t: TopicoGeral; c: Capitulo; ci: number; vias: s
 
 /** A página dupla do tópico que trata do que foi buscado, com o texto em que achou (o título dela ou um termo só dela):
  *  a que tem todas as palavras ou, se nenhuma tem, a que tem as que faltam no título do tópico. null quando não há, quando o
- *  título do tópico já diz tudo ou quando a busca é outro nome do tópico ("PA"): aí o livro abre do começo. */
+ *  título do tópico já diz tudo ou quando a busca é outro nome do tópico ("PA"): aí o livro abre do começo. Quem escreve o
+ *  título inteiro de uma página ("Propriedades do logaritmo") vai para ela, mesmo que o título do tópico tenha as palavras. */
 export function paginaDoTopico(t: TopicoGeral, toks: string[]): { pag: number; via: string } | null {
   const tit = nrm(t.titulo), falta = toks.filter((k) => !temTok(tit, k)), q = toks.join(' ');
-  if (!falta.length || !t.pags) return null;
+  if (!t.pags) return null;
+  const igual = tokens(t.titulo).join(' ') === q ? -1 : t.pags.findIndex((p) => tokens(p.t).join(' ') === q);
+  if (igual >= 0) return { pag: igual, via: t.pags[igual].t };
+  if (!falta.length) return null;
   const acha = (ks: string[]) => {
     for (const campo of [(p: PaginaBusca) => [p.t], (p: PaginaBusca) => p.b || []]) {
       for (let pag = 0; pag < t.pags!.length; pag++) {
@@ -181,6 +185,8 @@ export function pontuaTopico(t: TopicoGeral, toks: string[], capitulo = ''): { v
   const tit = nrm(t.titulo), bs = t.busca.map(nrm), capN = nrm(capitulo), pg = paginaDoTopico(t, toks);
   const vias: string[] = pg ? [pg.via] : [], pagN = pg ? nrm(pg.via) : '';
   let peso = bs.includes(toks.join(' ')) ? 2 : 0, soTitulo = true; // o nome que o índice dá ao tópico ("PA") pesa mais
+  const exata = !!pg && tokens(pg.via).join(' ') === toks.join(' '); // o título inteiro da página vem antes de tudo
+  if (exata) peso += 6;
   for (const k of toks) {
     if (temTok(tit, k)) { peso += (k.length > 2 && tit.startsWith(k) ? 3 : 2) + ([tit, ...bs].some((x) => palavraInteira(x, k)) ? 1.5 : 0); continue; }
     if (pg) { soTitulo = false; peso += 1.5 + (palavraInteira(pagN, k) ? 1.5 : 0); continue; }
@@ -189,7 +195,7 @@ export function pontuaTopico(t: TopicoGeral, toks: string[], capitulo = ''): { v
     if (temTok(capN, k)) { soTitulo = false; continue; }
     return null;
   }
-  return { vias: vias.slice(0, 2), peso, pag: pg ? pg.pag : 0, soTitulo };
+  return { vias: vias.slice(0, 2), peso, pag: pg ? pg.pag : 0, soTitulo: soTitulo || exata };
 }
 
 /** Tópicos do livro que têm todas as palavras: no título (peso maior), no título de uma página, nos termos de busca ou no nome do capítulo. */

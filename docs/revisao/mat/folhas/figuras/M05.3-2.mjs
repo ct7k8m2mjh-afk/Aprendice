@@ -37,5 +37,5 @@ export const desenho = (H, t = FIM) => {
   const nome = (x, y, s, c, a, q) => (q <= 0 ? '' : texto(x, y, s, { c, a, solto: true }).replace('<text', `<text style="opacity:${Math.min(1, q).toFixed(2)}"`));
   o += nome(X(2) + 16, Y(3) + 2, 'devagar', 'm sen', 'start', t - 1.6) + nome(X(5), Y(8) - 14, 'parada', 'm', 'middle', (t - 4.4) * 1.6) + nome(X(7) - 12, Y(12) - 2, 'rápido', 'm cos', 'end', (t - 6.6) * 1.6);
   o += texto(cx, y0 + 28, 'base 50 cm²') + texto(cx + e + 12, Y(12) + 7, 'base 25 cm²', { a: 'start', solto: true });
-  return (o + ponto(X(t), yn, 'f-P', 8)).replace(/<text[^>]*><\/text>/g, ''); // o eixo deitado não leva nome: a unidade está ao lado do 8
+  return (o + ponto(X(t), yn, t <= 4 ? 'f-P' : t <= 6 ? 'f-A' : 'f-b2', 8)).replace(/<text[^>]*><\/text>/g, ''); // o eixo deitado não leva nome: a unidade está ao lado do 8
 };
