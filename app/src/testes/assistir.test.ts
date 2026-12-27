@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { htmlFolha } from '../ui/revisao-livro/folha/html';
-import { cortaExemplo, leExemplo } from '../ui/revisao-livro/folha/assistir';
+import { cortaExemplo, leExemplo, temMovimento } from '../ui/revisao-livro/folha/assistir';
 
 const D = resolve(__dirname, '../../../docs/revisao/mat/folhas');
 type Ex = { p: string; passos: { faz: string; conta: string }[] };
@@ -56,5 +56,13 @@ describe('Assistir: a conta do exemplo', () => {
     const r = [...c[0].querySelectorAll('.ra-risco')].map((x) => x.parentElement!.closest('[data-p]')!.getAttribute('data-p')); expect(r.sort()).toEqual(['d', 'n']);
     const m = document.createElement('div'); m.innerHTML = 'A = <span class="fo-mz" style="--n:2"><i>1</i><i>2</i><i>3</i><i>4</i></span>'; cortaExemplo([m], [{ faz: '' }]);
     expect(m.querySelector('.fo-mz')!.closest('[data-i]')).toBeTruthy(); expect(m.querySelector('.fo-mz [data-i]')).toBeNull();
+  });
+  it('o botão "Assistir" só aparece onde um termo muda de lugar, é cortado ou o sinal vira', () => {
+    const com = exemplos.filter(([, e]) => temMovimento(desenha(e), e.passos)).map(([id]) => id);
+    expect(com.length).toBeGreaterThan(35); expect(com.length).toBeLessThan(60);
+    expect(com.some((x) => x.startsWith('M04.1'))).toBe(true); // o 2x atravessa o igual
+    expect(com.some((x) => x.startsWith('M04.4'))).toBe(true); // o sinal da desigualdade vira
+    expect(com.some((x) => x.startsWith('G01'))).toBe(false); // nada anda: sem botão
+    if (process.env.LISTA) console.log(com.length, com.join(' '));
   });
 });
