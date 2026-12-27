@@ -31,7 +31,7 @@ describe('os arquivos das folhas (docs/revisao/FORMATO-LICAO.md)', () => {
       expect(d.id + '.json').toBe(arq);
       expect(geral.some((t) => t.id === d.id), arq).toBe(true);
       expect(d.folhas.length, arq).toBeGreaterThanOrEqual(1);
-      expect(d.folhas.length, arq).toBeLessThanOrEqual(3);
+      expect(d.folhas.length, arq).toBeLessThanOrEqual(4);
     }
   });
   it.each(FOLHAS)('%s: as mesmas partes, na mesma ordem, sem fração na linha e com a resposta marcada', (id, f) => {

@@ -570,6 +570,17 @@ export function rotaLivro(m: MateriaId, topico?: string | null, o: { p?: string;
 }
 export const rotaSumario = (m: MateriaId): string => `/m/${m}/geral/sumario`;
 
+/** A página dupla (ou a parada da lição) em que o aluno parou naquele tópico: é nela que "Continuar" abre. `paradas` = os
+ *  ids das paradas, se o tópico tem lição. Sem nada guardado, abre do começo. */
+export function paginaParada(p: ProgressoLivro | undefined, topico: string, paradas?: readonly string[]): { p?: string } {
+  const id = base(p).t[topico]?.parei?.id;
+  if (!id) return {};
+  const i = paradas ? paradas.indexOf(id) : -1;
+  if (i >= 0) return { p: 's' + (i + 1) };
+  const n = /^p(\d+)$/.exec(id);
+  return n && +n[1] > 1 ? { p: n[1] } : {};
+}
+
 /** O tópico que abre ao entrar no livro: o último aberto (se ainda existe), senão o primeiro na ordem de estudo,
  *  senão nenhum (abre o sumário). `ids` = os tópicos do índice, em ordem. */
 export function topicoInicial(p: ProgressoLivro | undefined, ids: readonly string[]): string | null {

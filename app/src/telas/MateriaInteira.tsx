@@ -6,9 +6,9 @@ import type { MateriaId } from '../dados/tipos';
 import { useMateriaEstado } from '../estado/loja';
 import { agrupaPorCapitulo } from '../logica/revisaoGeral';
 import { agrupaEmAreas, areasDe, buscaMateria, montaMateria, topicoParaContinuar, type CasaMateria } from '../logica/materiaInteira';
-import { paradaDaPagina, realca, rotaLivro, rotaSumario, tokens } from '../logica/revisaoLivro';
+import { paginaParada, paradaDaPagina, realca, rotaLivro, rotaSumario, tokens } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
-import { Carregando, useTitulo } from '../ui/comum';
+import { useTitulo } from '../ui/comum';
 import { IcoSep, SetaE, useCobreCasca } from '../ui/revisao-livro/comum';
 import { Marcado, Tabuleiro } from '../ui/revisao-livro/Tabuleiro';
 import { RevisaoGeralTela } from './RevisaoGeral';
@@ -104,12 +104,14 @@ export function MateriaInteiraTela() {
 
   if (!info) return <div className="conteudo vazio"><h3>Matéria não encontrada</h3><Link to="/materias" className="btn sec">Ver matérias</Link></div>;
   if (dados === null) return <RevisaoGeralTela />;
-  if (!mi) return <div className="conteudo"><Carregando /></div>;
+  if (!mi) return <div key="lv" className="lv lv-mi"><header className="lv-topo" /></div>; // a tela do livro, vazia: nunca o menu do site no meio
 
   const foco = (focoN && mi.casas[focoN - 1]) || mi.atual || mi.casas[0];
   if (!foco) return <RevisaoGeralTela />;
   const cont = topicoParaContinuar(mi);
   const ult = est.livro?.ult?.id;
+  // o botão da casa atual diz para onde leva: ao capítulo seguinte ou, com tudo estudado, de volta ao mesmo
+  const rotulo = mi.total.feitos === mi.total.topicos ? 'Reler o capítulo' : cont && !mi.atual?.topicos.some((t) => t.t.id === cont.id) ? 'Próximo capítulo' : null;
   const temUlt = !!ult && mi.casas.some((c) => c.topicos.some((t) => t.t.id === ult));
 
   return (
@@ -155,7 +157,7 @@ export function MateriaInteiraTela() {
         </div>
         <div className="lv-ferr">
           {temUlt
-            ? <Link className="lv-bt" to={rotaLivro(m, ult)}>Voltar ao capítulo</Link>
+            ? <Link className="lv-bt" to={rotaLivro(m, ult, paginaParada(est.livro, ult, paradas?.[ult]))}>Voltar ao capítulo</Link>
             : <Link className="lv-bt" to={rotaSumario(m)}>Sumário do livro</Link>}
           <button type="button" className="lv-bt lv-bt-tema" aria-label="Trocar entre tema de dia e de noite" onClick={() => defineTema(escuro ? 'claro' : 'escuro')}>{escuro ? 'Dia' : 'Noite'}</button>
         </div>
@@ -164,7 +166,7 @@ export function MateriaInteiraTela() {
       {/* div, não <main>: a tela já fica dentro do <main id="principal"> da casca (uma região principal só para o leitor de tela) */}
       <div id="lv-conteudo" className="lv-main" tabIndex={-1} ref={mainRef}>
         <Tabuleiro mi={mi} nomeMateria={info.nome} foco={foco} achado={achado} troca={troca} filtro={filtro} comecou={temUlt || mi.total.feitos > 0}
-          rotaTopico={(id) => rotaLivro(m, id, id === achado ? paradaDaPagina(achadoPag) : {})} rotaContinuar={cont ? rotaLivro(m, cont.id) : rotaSumario(m)} onFoca={foca} />
+          rotaTopico={(id) => rotaLivro(m, id, id === achado ? paradaDaPagina(achadoPag) : id === ult ? paginaParada(est.livro, id, paradas?.[id]) : {})} rotaContinuar={cont ? rotaLivro(m, cont.id, paginaParada(est.livro, cont.id, paradas?.[cont.id])) : rotaSumario(m)} onFoca={foca} rotulo={rotulo} />
       </div>
     </div>
   );

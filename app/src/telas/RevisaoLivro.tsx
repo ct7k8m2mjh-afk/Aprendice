@@ -7,7 +7,7 @@ import { atualizaMateria, useMateriaEstado } from '../estado/loja';
 import { agrupaPorCapitulo, alternaLido, type Capitulo, type TopicoGeral } from '../logica/revisaoGeral';
 import { textoFolha, type RegraFolha } from '../logica/folha';
 import {
-  abreParada, abreTopico, achaParadas, achaTopicos, apagaMarca, chaveMarca, fichasVespera, levaVespera, marcaLida, marcaTrecho, paradaDaPagina, realca, refazConfira, respondeConfira, rotaLivro, rotaSumario,
+  abreParada, abreTopico, achaParadas, achaTopicos, apagaMarca, chaveMarca, fichasVespera, levaVespera, marcaLida, marcaTrecho, paginaParada, paradaDaPagina, realca, refazConfira, respondeConfira, rotaLivro, rotaSumario,
   lugarConfira, lugaresConfira, spreadsDaLicao, temLivro, tokens, topicoInicial, vistaDaLicao, type AchadoParada, type Spread, type VistaLicao,
 } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
@@ -16,7 +16,7 @@ import { Confira } from '../ui/revisao-livro/Confira';
 import { IcoSep, k, Livro, reduz, Seta, SetaE, useCobreCasca, type Ferr, type Ganchos, type LivroCtx, type PopMarca } from '../ui/revisao-livro/comum';
 import { Mapa } from '../ui/revisao-livro/Mapa';
 import { Parada } from '../ui/revisao-livro/Parada';
-import { rotuloProximo, Topico, TopicoFalhou } from '../ui/revisao-livro/Topico';
+import { FolhaAbrindo, rotuloProximo, Topico, TopicoFalhou } from '../ui/revisao-livro/Topico';
 import { RegraCurta, Vespera } from '../ui/revisao-livro/Vespera';
 import { RevisaoGeralTela } from './RevisaoGeral';
 import { MateriaInteiraTela } from './MateriaInteira';
@@ -111,12 +111,19 @@ export function RevisaoLivroTela() {
   /* ---------- progresso: o último tópico aberto e a parada onde o aluno parou ---------- */
   useEffect(() => {
     if (!topico) return;
-    const bloco = sp?.bloco?.id;
+    const bloco = sp ? sp.bloco?.id : folhas ? 'p' + (iFolha + 1) : undefined; // tópico sem lição: a página dupla aberta
     atualizaMateria(m, (x) => {
       const novo = bloco ? abreParada(x.livro, topico.id, bloco) : abreTopico(x.livro, topico.id);
       return novo === x.livro ? x : { ...x, livro: novo };
     });
-  }, [m, topico, sp]);
+  }, [m, topico, sp, folhas, iFolha]);
+
+  // os tópicos vizinhos já ficam prontos: virar a página não espera a internet
+  useEffect(() => {
+    if (!topico) return;
+    const i = topicos.indexOf(topico);
+    for (const v of [topicos[i + 1], topicos[i - 1]]) if (v) void (comLicao.has(v.id) ? carregaLicao(m, v.id) : carregaFolhas(m, v.id));
+  }, [topico, topicos, comLicao, m]);
 
   /* ---------- navegação ---------- */
   const ir = useCallback((spread: string, toksAchados?: string[]) => {
@@ -265,10 +272,10 @@ export function RevisaoLivroTela() {
     // /m/mat/geral: o tópico pedido por ?t= (endereço antigo da revisão geral), onde o aluno parou, ou o sumário
     const t = qs.get('t');
     const id = t && porId.has(t) ? t : topicoInicial(est.livro, ids);
-    return <Navigate to={id ? rl(id) : rs} replace />;
+    return <Navigate to={id ? rl(id, t ? {} : paginaParada(est.livro, id, licao?.id === id ? licao.blocos.map((b) => b.id) : undefined)) : rs} replace />;
   }
   if (!noSumario && !topico) return <Navigate to={rs} replace />;
-  if (topico && (comLicao.has(topico.id) ? licao === undefined : folhas === undefined)) return <div className="conteudo"><Carregando /></div>;
+  const abrindo = !!topico && (comLicao.has(topico.id) ? licao === undefined : folhas === undefined);
 
   const temLicao = !!(topico && licao && licao.id === topico.id && ctx);
   const desenha = (s: Spread) => (s.bloco ? <Parada key={s.id} s={s} marca={marca} /> : s.id === 'mapa' ? <Mapa key="mapa" /> : s.id === 'confira' ? <Confira key="confira" /> : <Vespera key="vespera" />);
@@ -295,7 +302,7 @@ export function RevisaoLivroTela() {
           <Link to="/revisao" className="lv-volta" title="Voltar à aba Revisão (Esc, no mapa)"><SetaE />Revisão</Link>
           <IcoSep />
           <Link to={rs} className="lv-nome" title="Sumário do livro de Matemática">{info.nome}</Link>
-          {aberto && <><IcoSep /><Link to={rl(aberto.id)} className="lv-fim" title={comLicao.has(aberto.id) ? 'Mapa do capítulo' : 'Abrir o tópico'}>{aberto.titulo}</Link></>}
+          {aberto && <><IcoSep /><Link to={temMateria ? rotaMateria(m) : rl(aberto.id)} className="lv-fim" title={temMateria ? 'Ver o capítulo no tabuleiro' : 'Abrir o tópico'}>{aberto.capitulo}</Link></>}
         </nav>
         <div className="lv-busca" role="search">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg>
@@ -367,8 +374,9 @@ export function RevisaoLivroTela() {
           <section className="lv-vFich" aria-label={`Fichário aberto no capítulo ${topico.titulo}`}>
             {temLicao
               ? <Livro.Provider value={ctx}>{desenha(sp)}</Livro.Provider>
+              : abrindo ? <FolhaAbrindo titulo={topico.titulo} area={areaDe(topico.capitulo)} />
               : !folhas ? <TopicoFalhou titulo={topico.titulo} area={areaDe(topico.capitulo)} /> : (() => { const cap = caps.find((c) => c.topicos.includes(topico))?.topicos || [topico]; return (
-                <Topico key={topico.id} t={topico} folhas={folhas} i={iFolha} cap={cap} area={areaDe(topico.capitulo)} proximo={topicos[topicos.indexOf(topico) + 1] || null} ferr={ferr} ganchos={ganchos} marca={marca}
+                <Topico key={topico.id} t={topico} folhas={folhas} i={iFolha} cap={cap} area={areaDe(topico.capitulo)} proximo={topicos[topicos.indexOf(topico) + 1] || null} ferr={ferr} ganchos={ganchos} marca={marca} lidos={(id) => !!est.geral?.[id]?.lido}
                   ir={(id) => nav(id ? rl(id) : rs)} irFolha={(i) => nav(rl(topico.id, i ? { p: String(i + 1) } : {}))}
                   aoLer={() => { if (!est.geral?.[topico.id]?.lido) atualizaMateria(m, (x) => ({ ...x, geral: alternaLido(x.geral, topico.id) })); }} />
               ); })()}

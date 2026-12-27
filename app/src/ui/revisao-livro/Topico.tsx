@@ -25,7 +25,8 @@ export function rotuloProximo(prox: string | undefined, atual: string): string {
  * TÓPICO SEM LIÇÃO: uma página dupla (ou duas, quando o assunto é grande) com as mesmas partes da parada. O tópico fica lido
  * quando o aluno segue adiante; as abas da direita são os tópicos do capítulo.
  */
-export function Topico({ t, folhas, i, cap, area, proximo, ferr, ganchos, ir, irFolha, aoLer, marca }: {
+export function Topico({ t, folhas, i, cap, area, proximo, ferr, ganchos, ir, irFolha, aoLer, marca, lidos }: {
+  /** tópicos já estudados: a aba deles fica mais cheia, como a da parada lida */ lidos?: (id: string) => boolean;
   t: TopicoGeral; folhas: FolhasTopico; /** qual página dupla está aberta */ i: number; cap: TopicoGeral[]; area: number;
   /** o próximo tópico do livro */ proximo: TopicoGeral | null; ferr: Ferr; ganchos: React.MutableRefObject<Ganchos | null>;
   ir: (id: string | null) => void; irFolha: (i: number) => void; aoLer: () => void; marca?: string[];
@@ -36,10 +37,16 @@ export function Topico({ t, folhas, i, cap, area, proximo, ferr, ganchos, ir, ir
   const pos = cap.indexOf(t);
   const volta = () => { if (i > 0) irFolha(i - 1); else if (pos > 0) ir(cap[pos - 1].id); };
   useGanchos({ avanca: (d) => { if (d > 0) segue(); else volta(); return true; }, enter: segue }, ganchos);
-  const { esq, dir } = aula({ f, M, toks: marca, pe: <PeAula rotulo={!ultima ? (depois.length <= CABE ? `Continuar: ${depois}` : 'Continuar') : rotuloProximo(proximo?.titulo, t.titulo)} ir={segue} naVespera={ferr.vesp.has(chave)} levar={() => ferr.levar(chave)} /> });
+  const { esq, dir } = aula({ f, M, toks: marca, pe: <PeAula rotulo={!ultima ? (depois.length <= CABE ? `Continuar: ${depois}` : 'Continuar') : proximo && proximo.capitulo !== t.capitulo ? 'Próximo capítulo' : rotuloProximo(proximo?.titulo, t.titulo)} ir={segue} naVespera={ferr.vesp.has(chave)} levar={() => ferr.levar(chave)} /> });
   // capítulo de um tópico só: uma aba "1" sozinha não leva a lugar nenhum
-  const abas: Aba[] = cap.length < 2 ? [] : cap.map((x, j) => ({ rot: String(j + 1), dica: x.titulo, atual: x.id === t.id, ir: () => ir(x.id) }));
+  const abas: Aba[] = cap.length < 2 ? [] : cap.map((x, j) => ({ rot: String(j + 1), dica: x.titulo, atual: x.id === t.id, lida: !!lidos?.(x.id), ir: () => ir(x.id) }));
   return <Caderno M={M} area={area} rotuloAbas="Tópicos do capítulo" abas={abas} troca={`${t.id}|${i}`} esq={esq} dir={dir} />;
+}
+
+/** A folha ainda está vindo: o caderno continua na tela, só com o nome do tópico (sem isso, o menu do site aparece por um instante). */
+export function FolhaAbrindo({ titulo, area }: { titulo: string; area: number }) {
+  const M = useMesa();
+  return <Caderno M={M} area={area} rotuloAbas="Tópicos do capítulo" abas={[]} troca="abrindo" dir={null} esq={<h1><span>{titulo}</span></h1>} />;
 }
 
 /** A folha não chegou (sem internet na hora, por exemplo): a página diz isso e deixa tentar de novo. */

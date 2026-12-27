@@ -1,13 +1,16 @@
-import { ret, seg, ponto, caminho } from './ferramentas.mjs';
-export const desc = 'Quatro gráficos pequenos: barras separadas para comparar times, histograma com colunas coladas para faixas de idade, setores para as partes de um total e linhas para a mudança mês a mês.';
-export const alturas = [390, 330, 300];
+import { texto, seg, circulo, ret, ponta } from './ferramentas.mjs';
+export const desc = 'Gráfico de colunas da cantina na segunda-feira, com quatro marcas. 1: o título. 2: o eixo em pé, em unidades vendidas. 3: a legenda, azul para manhã e terracota para tarde. 4: a linha dos preços. Suco: 30 de manhã e 40 à tarde, a 4 reais. Salgado: 20 e 30, a 7 reais. Fruta: 10 e 20, a 3 reais.';
+export const alturas = [390, 330, 270];
+export const dados = [['suco', 30, 40, 4], ['salgado', 20, 30, 7], ['fruta', 10, 20, 3]];
+const marca = (x, y, n) => circulo(x, y, 13, 'f-b1') + `<text class="f-t t-semh" style="font-size:16px;font-weight:700;fill:var(--folha)" x="${x}" y="${y + 5.5}" text-anchor="middle">${n}</text>`;
 export const desenho = (H) => {
-  const cel = H / 2, h = cel - 78, p = (s, x, y, a = 'middle') => `<text class="f-t t-l" style="font-size:15.5px" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
-  const caixa = (cx, y0, nome, f) => { const b = y0 + 8 + h; return f(cx, b) + `<text class="f-t t-m t-p" x="${cx}" y="${b + 47}" text-anchor="middle">${nome}</text>`; };
-  const u = h / 8, eixo = (cx, b) => seg(cx - 118, b, cx + 118, b, 'f-ax');
-  const barras = (cx, b) => [5, 7.5, 3, 6].map((v, i) => { const x = cx - 104 + i * 56; return ret(x, b - v * u, 40, v * u, 'f-b1', 3) + p('ABCD'[i], x + 20, b + 20); }).join('') + eixo(cx, b);
-  const hist = (cx, b) => [3, 6, 7.5, 4].map((v, i) => ret(cx - 104 + i * 52, b - v * u, 52, v * u, 'f-tri', 0).replace('<rect ', '<rect style="stroke:var(--lv-p);stroke-width:2" ')).join('') + [0, 10, 20, 30, 40].map((v, i) => p(v, cx - 104 + i * 52, b + 20)).join('') + eixo(cx, b);
-  const setores = (cx, b) => { const r = Math.min(h / 2 + 8, 66), cy = b - r + 12, pt = (g) => `${(cx + r * Math.sin(g * Math.PI / 180)).toFixed(1)} ${(cy - r * Math.cos(g * Math.PI / 180)).toFixed(1)}`, s = (a, z, c) => `<path class="${c}" style="stroke:var(--folha);stroke-width:2.5" d="M${cx} ${cy}L${pt(a)}A${r} ${r} 0 ${z - a > 180 ? 1 : 0} 1 ${pt(z)}Z"/>`; return s(0, 180, 'f-b1') + s(180, 270, 'f-b2') + s(270, 360, 'f-tri').replace('stroke:var', 'fill:color-mix(in srgb,var(--lv-p) 34%,var(--folha));stroke:var') + p('50%', cx + r + 10, cy + 6, 'start') + p('25%', cx - r - 8, cy + r * .62 + 6, 'end') + p('25%', cx - r - 8, cy - r * .62 + 6, 'end'); };
-  const linhas = (cx, b) => { const v = [3, 4.5, 4, 7.5], x = (i) => cx - 90 + i * 60; return eixo(cx, b) + caminho(v.map((n, i) => (i ? 'L' : 'M') + x(i) + ' ' + (b - n * u).toFixed(1)).join(''), 'f-arco') + v.map((n, i) => ponto(x(i), b - n * u, 'f-P', 5) + p(['jan', 'fev', 'mar', 'abr'][i], x(i), b + 20)).join(''); };
-  return caixa(178, 0, 'barras: comparar', barras) + caixa(470, 0, 'histograma: faixas', hist) + caixa(178, cel, 'setores: partes', setores) + caixa(470, cel, 'linhas: tempo', linhas);
+  const u = H >= 390 ? 60 : H >= 330 ? 45 : 30, topo = 85, y0 = topo + 4 * u, x0 = 116, Y = (v) => y0 - v * u / 10, larg = 46, cx = (i) => 220 + i * 150;
+  let o = marca(57, 17, 1) + texto(80, 23, 'Vendas da cantina na segunda-feira', { c: 'm', a: 'start' });
+  o += marca(57, 47, 2) + texto(80, 53, 'unidades vendidas', { a: 'start' });
+  o += marca(330, 47, 3) + ret(353, 39, 16, 16, 'f-b1', 3) + texto(376, 53, 'manhã', { a: 'start' }) + ret(452, 39, 16, 16, 'f-b2', 3) + texto(475, 53, 'tarde', { a: 'start' });
+  for (const v of [0, 10, 20, 30, 40]) o += (v ? seg(x0, Y(v), 596, Y(v), 'f-pj').replace('class="f-pj"', 'class="f-pj" style="stroke-width:1.2;opacity:.55"') : '') + texto(x0 - 12, Y(v) + 6, String(v), { c: 'l', a: 'end', solto: true });
+  dados.forEach(([, m, t], i) => { o += ret(cx(i) - larg - 2, Y(m), larg, y0 - Y(m), 'f-b1', 3) + ret(cx(i) + 2, Y(t), larg, y0 - Y(t), 'f-b2', 3); });
+  o += seg(x0, y0, x0, topo - 12, 'f-ax') + seg(x0, y0, 596, y0, 'f-ax');
+  dados.forEach(([n, , , p], i) => { o += texto(cx(i), y0 + 28, n, { c: 'm' }) + texto(cx(i), y0 + 58, p + ' reais', { c: 'm' }); });
+  return o + marca(57, y0 + 52, 4) + texto(80, y0 + 58, 'preço', { a: 'start' });
 };

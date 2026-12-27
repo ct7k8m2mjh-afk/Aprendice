@@ -39,6 +39,7 @@ export interface TabuleiroProps {
   rotaTopico: (id: string) => string;
   rotaContinuar: string;
   onFoca: (c: CasaMateria, topico?: string | null) => void;
+  /** o que o botão da casa atual diz, quando não é "Começar" nem "Continuar" */ rotulo?: string | null;
 }
 
 /**
@@ -48,7 +49,7 @@ export interface TabuleiroProps {
  * os tópicos e o botão principal. As setas ← e → andam pelas casas (e levam a carta junto). Só a casa em foco entra na
  * ordem do Tab (as outras ficam com tabIndex -1): um Tab sai das casas e vai para as áreas e a carta.
  */
-export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comecou, rotaTopico, rotaContinuar, onFoca }: TabuleiroProps) {
+export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comecou, rotaTopico, rotaContinuar, onFoca, rotulo }: TabuleiroProps) {
   const tabRef = useRef<HTMLDivElement>(null);
   const atual = mi.atual;
   const anel = useMemo(() => anelTabuleiro(mi.casas.length), [mi.casas.length]);
@@ -149,7 +150,7 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
               <p className="lv-est">{foco.atual ? <>Você está aqui. <span className="lv-junto">{linhaEstado(foco).slice('Você está aqui. '.length)}</span></> : linhaEstado(foco)}</p>
               <p className="lv-ct-pe">
                 {foco.atual
-                  ? <Link className="lv-bt-ir" to={rotaContinuar}>{comecou ? 'Continuar' : 'Começar'}<Seta /></Link>
+                  ? <Link className="lv-bt-ir" to={rotaContinuar}>{rotulo || (comecou ? 'Continuar' : 'Começar')}<Seta /></Link>
                   : <>
                     {pe && <Link className="lv-bt-ir" to={rotaTopico(pe.id)}>Abrir capítulo<Seta /></Link>}
                     {atual && <button type="button" className="lv-lk" aria-label={cena ? `Voltar para onde estou: ${atual.nome}` : undefined} onClick={() => { onFoca(atual, null); focaCasa(atual.n); }}>{cena ? 'Voltar para onde estou' : `Voltar para ${atual.nome}`}</button>}

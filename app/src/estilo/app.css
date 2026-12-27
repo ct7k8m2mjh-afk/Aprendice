@@ -38,9 +38,10 @@
 /* matérias e Estudo (Casca.tsx, .lado-rolo): as nove matérias visíveis, sem o grupo "Outras matérias" (pedido do dono,
    27/11/2026). Numa tela baixa só esta parte rola por dentro; logo e Configurações ficam sempre à vista.
    O respiro de 3 px (desfeito pela margem) deixa o anel de foco inteiro; a barra de rolagem fica escondida, como no menu,
-   e as pontas esmaecem enquanto há itens escondidos acima ou abaixo */
+   e as pontas esmaecem enquanto há itens escondidos acima ou abaixo. Com o mouse no menu, a roda rola a página quando o
+   menu não tem mais o que rolar (sem overscroll-behavior; revisão de 27/12/2026) */
 .lado-rolo { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin: -3px; padding: 3px;
-  overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+  overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
 .lado-rolo::-webkit-scrollbar { display: none; }
 @property --lado-fim { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @property --lado-ini { syntax: '<length>'; inherits: false; initial-value: 0px; }

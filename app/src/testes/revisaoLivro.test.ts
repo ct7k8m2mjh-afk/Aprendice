@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path';
 import {
   abreParada, abreTopico, achaParadas, achaTok, achaTopicos, apagaMarca, chaveFicha, chaveMarca, contaLidas, fichasVespera, levaVespera, marcaLida,
   marcaParada, marcaTrecho, mesclaLivro, normalizaLivro, palavrasInteiras, paradaDaPagina, PALPITE_MAX, proximaParada, realca, refazConfira,
-  respondeConfira, restauraLicao, rotaLivro, rotaSumario, spreadsDaLicao, temLivro, temProgresso, tokens, topicoInicial, totalMarcas,
+  respondeConfira, paginaParada, restauraLicao, rotaLivro, rotaSumario, spreadsDaLicao, temLivro, temProgresso, tokens, topicoInicial, totalMarcas,
   trechosMarcados, validaLicao, vistaDaLicao, zeraLicao, type BlocoLicao, type Licao, type ProgressoLivro,
 } from '../logica/revisaoLivro';
 import { camposDaFolha, paragrafosDaFolha, textoFolha } from '../logica/folha';
@@ -142,7 +142,7 @@ describe('busca do livro: palavra inteira ou começo de palavra', () => {
       if (r!.pag !== i) expect(r!.pag, `${t.id}: ${p.t}`).toBeLessThan(i);
       p.b?.forEach((b) => expect(achaTopicos(comPags, tokens(b)).some((x) => x.t.id === t.id && x.pag === i), `${t.id} página ${i + 1}: ${b}`).toBe(true));
     });
-    expect(['chuva', 'custo e receita', 'sombra', 'algarismos romanos', 'engrenagens'].map(primeiro)).toEqual(['M11.6#3', 'M05.3#3', 'M09.3', 'M17.2#2', 'M02.4#3']);
+    expect(['chuva', 'custo e receita', 'sombra', 'algarismos romanos', 'engrenagens'].map(primeiro)).toEqual(['M11.6#3', 'M05.3#4', 'M09.3', 'M17.2#2', 'M02.4#3']);
     expect(['PA', 'PG', 'reta', 'log', 'inequação', 'equação do 1º grau', 'equação do 2.º grau'].map(primeiro)).toEqual(['M07.1', 'M07.2', 'M12.2', 'M06.3', 'M04.4', 'M04.1', 'M04.2']);
     expect([paradaDaPagina(0), paradaDaPagina(2)]).toEqual([{}, { p: '3' }]);
     expect(rotaLivro('mat', 'M11.6', paradaDaPagina(2))).toBe('/m/mat/geral/M11.6?p=3');
@@ -297,6 +297,14 @@ describe('progresso do aluno no livro (materias.<m>.livro)', () => {
     expect(topicoInicial({ t: {}, ult: { id: 'M10.4', ts: 1 } }, ids)).toBe('M10.4');
     expect(topicoInicial({ t: {}, ult: { id: 'apagado', ts: 1 } }, ids)).toBe('M01.1');
     expect(topicoInicial(undefined, [])).toBeNull();
+  });
+  it('"Continuar" abre na página dupla (ou na parada da lição) em que o aluno parou', () => {
+    const p2 = abreParada(undefined, 'M07.2', 'p2');
+    expect(rotaLivro('mat', 'M07.2', paginaParada(p2, 'M07.2'))).toBe('/m/mat/geral/M07.2?p=2');
+    expect(paginaParada(abreParada(p2, 'M07.2', 'p1'), 'M07.2')).toEqual({});
+    expect(paginaParada(p2, 'M07.1')).toEqual({});
+    expect(paginaParada(undefined, 'M07.2')).toEqual({});
+    expect(paginaParada(abreParada(undefined, 'M10.4', 'b5'), 'M10.4', ['b1', 'b5'])).toEqual({ p: 's2' });
   });
 });
 
