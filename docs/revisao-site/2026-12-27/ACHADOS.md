@@ -19,6 +19,38 @@ sustentou saiu ou foi trocado. As funções estão em `EQUIPE-DE-REVISAO.md`, na
 | A busca do topo do site não conhecia o livro (386 dos 747 termos davam "Nada encontrado") | Grupo "Revisão" na busca | site todo |
 | "Continuar" abria a página 1, e não a página em que o aluno parou | Abre na página (ou parada) certa | 107 tópicos e a lição do ciclo |
 | O menu do site piscava a cada troca de tópico (12 de 12 medidas) | O caderno fica na tela enquanto a folha chega; os tópicos vizinhos já vêm prontos | livro e tabuleiro |
+| 32 dos 279 títulos, escritos na busca do livro, abriam outra página | O título inteiro abre a página dele (teste com todos os títulos) | livro e tabuleiro |
 | O nome do capítulo sumia dentro do livro, e o capítulo acabava sem aviso | Alto com o capítulo, como pede o `DESIGN.md`; "Próximo capítulo" no botão; aba lida mais cheia | 113 tópicos |
 | Com o mouse no menu da esquerda, a roda não rolava a página | Volta a rolar | site todo |
 | Print da questão 171 do Enem 2024 cortado embaixo | Refeito da prova oficial | 1 questão |
+
+## Na página de aprovação (precisam do Aprovo do dono)
+
+Grupo "Ideias dos revisores". O código está no ramo `revisao-propostas-27dez`, cada ideia ligada por `localStorage prop`.
+
+1. `rev-ideia-assistir`: "Assistir" passo a passo. A solução fica na tela, cada passo para e espera "Próximo"; o botão só aparece nas 48 páginas em que algum termo muda de lugar.
+2. `rev-ideia-vaso`: a figura de "Uma história em gráfico" acontece: o vaso enche e a linha nasce junto.
+3. `rev-ideia-fim-capitulo`: acabou o capítulo, a casa se completa e o peão pula para a próxima.
+4. `rev-ideia-pouco-tempo`: o tabuleiro acende só as casas que mais caem.
+5. `rev-ideia-casas`: casa 4 "Razão e proporção", com animação nova, e casa 12 "Ângulos, Pitágoras e semelhança".
+6. `rev-ideia-regra`: a regra maior que a conta do exemplo e com a cor do desenho.
+
+**O que falta fazer se aprovar:** (4) a lista das casas sai das provas escolhidas pelo aluno, contada na conversão do conteúdo, e a escolha fica
+guardada; (5) mudar `geral.json`, `SUBTEMAS`, `materiaInteira.ts`, `cenas/mat.ts` e os testes de uma vez; (6) pintar página por página, com conferência,
+só o termo que tem a mesma cor na figura (lista de partida: 88 páginas).
+
+## Guardado para a próxima rodada (bom, mas seis propostas já é o limite)
+
+- A conta errada riscada no Cuidado (56 páginas já dizem a conta errada em palavras).
+- A palavra que outra página explica abre um bilhete com a definição (198 de 290 páginas usam ao menos uma).
+- "Regras do capítulo": a última aba junta as regras, e o aluno pode cobrir para lembrar. Antes, trocar as regras que dependem da figura.
+- Carta de capítulo com um tópico só: listar as páginas que há dentro (9 casas).
+- Sumário dentro do fichário. Antes, desenhar como a busca aparece nas seis divisórias.
+- Casa 18: base vezes altura no lugar do terço do cone.
+- Seis páginas repetem outra até 4 páginas depois (M12.3 p.3 e G13; M15.2 p.3 e G26; M16.1 p.2 e G24; M04.4 p.3 e G07; M14.4 e G22; M16.1 p.3 e G23). Tirar página é apagar conteúdo: precisa da palavra do dono.
+- Opiniões soltas dos nove revisores: `OPINIOES.md`, na mesma pasta.
+
+## Recusado pelos conferentes
+
+O "vezes" mais junto nas contas (não se percebe, e ele já pediu mais espaço, não menos); "Assistir" que segue sozinho (mais lento, 42 s); trocar "pelo menos"
+por "no mínimo" na tabela de Inequações (a prova usa mais "pelo menos").
