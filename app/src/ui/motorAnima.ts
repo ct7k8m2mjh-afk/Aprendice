@@ -32,7 +32,14 @@ export interface Controle {
 const CURVA = 'cubic-bezier(.4,0,.2,1)';
 const VOO = 'cubic-bezier(.45,0,.25,1)';
 
-export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro, k: number, vel = 1): Controle {
+/** Quem desenha a conta de outro jeito (a página do livro de revisão, ui/revisao-livro/folha/assistir.ts) diz onde estão as
+ *  peças de cada linha e a escala da tela (`zoom`: as medidas do navegador vêm na escala da janela, o movimento é na da folha).
+ *  `livro`: as linhas da página ficam perto umas das outras. O que voa leva um contorno da cor do papel, e não um fundo, que
+ *  taparia o vizinho; quem atravessa o "=" espera os outros chegarem e anda no vão entre as linhas; e o resultado de uma conta
+ *  nasce no lugar dele, sem passar por cima da própria conta. */
+export interface OpAnima { zoom?: number; linha?: (l: number) => HTMLElement | null; termos?: (l: number) => HTMLElement[]; /** tempo para ler o que o passo faz, antes de a conta andar (ms) */ leitura?: number; livro?: boolean }
+
+export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro, k: number, vel = 1, op: OpAnima = {}): Controle {
   const vivas: Animation[] = [];
   const fantasmas: HTMLElement[] = [];
   let acabou = false;
@@ -53,16 +60,20 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
     fantasmas.length = 0;
   };
 
-  const css = getComputedStyle(folha);
-  const caneta = css.getPropertyValue('--cad-caneta').trim() || '#C0392B';
-  const papel = css.getPropertyValue('--cad-papel').trim() || '#FBF7EA';
-  const marcaCor = css.getPropertyValue('--cad-marca').trim() || '#FFE36E';
-  const rf = folha.getBoundingClientRect();
+  // cores pela variável, e não pelo valor: trocar o tema no meio do voo troca a cor junto
+  const caneta = 'var(--cad-caneta, #C0392B)', papel = 'var(--cad-papel, #FBF7EA)', marcaCor = 'var(--cad-marca, #FFE36E)';
+  const z = op.zoom || 1;
+  // cada peça é medida uma vez só, antes de qualquer animação: a entrada do passo e os voos anteriores tiram as peças do lugar
+  const mede1 = (el: HTMLElement) => { const r = el.getBoundingClientRect(); return z === 1 ? r : new DOMRect(r.x / z, r.y / z, r.width / z, r.height / z); };
+  const parado = new Map<Element, DOMRect>();
+  folha.querySelectorAll<HTMLElement>('[data-i],[data-i] [data-p],[data-i] [data-s]').forEach((e) => { if (e.getClientRects().length) parado.set(e, mede1(e)); });
+  const caixa = (el: HTMLElement) => parado.get(el) || mede1(el);
+  const rf = mede1(folha);
   const camada = folha.querySelector<HTMLElement>('.ra-fantasmas') || folha;
 
   // tudo é medido ANTES de qualquer animação (o layout é o final e não muda: só transform/opacity mexem)
   const elDe = (r: Ref): HTMLElement | null => {
-    const t = folha.querySelector<HTMLElement>(`[data-l="${r.l}"] [data-i="${r.i}"]`);
+    const t = op.termos ? op.termos(r.l).find((e) => e.dataset.i === String(r.i)) : folha.querySelector<HTMLElement>(`[data-l="${r.l}"] [data-i="${r.i}"]`);
     // termo de um passo fora da página (resolução em partes, painel do computador): não há de onde voar; é escrito
     if (!t || !t.getClientRects().length) return null;
     if (!r.p) return t;
@@ -70,7 +81,6 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
     if (r.s == null) return parte;
     return parte.querySelector<HTMLElement>(`:scope > [data-s="${r.s}"]`) || parte;
   };
-  const caixa = (el: HTMLElement) => el.getBoundingClientRect();
 
   const passo = rt.passos[k];
   const faz = passoEl.querySelector('.ra-faz');
@@ -79,7 +89,7 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
 
   // o passo entra
   anima(passoEl, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: CURVA });
-  if (faz) t += 260;
+  if (op.leitura != null) t += op.leitura; else if (faz) t += 260;
 
   const segue = (el: Element, quando: number) => {
     // acompanha a escrita: rola até a linha quando ela começa (respeita pausa: é uma animação vazia)
@@ -91,7 +101,7 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
   const escreve = (el: HTMLElement, quando: number): number => {
     const n = Math.max(1, (el.textContent || '').trim().length);
     const d = Math.max(110, Math.min(900, 70 + n * 55));
-    anima(el, [{ clipPath: 'inset(-.45em 100% -.45em -.2em)' }, { clipPath: 'inset(-.45em -.3em -.45em -.2em)' }], { duration: d, delay: quando, easing: 'linear' });
+    anima(el, [{ clipPath: 'inset(-.45em 100% -.45em 0)' }, { clipPath: 'inset(-.45em -.3em -.45em -.2em)' }], { duration: d, delay: quando, easing: 'linear' });
     return d;
   };
   /** aparece com um pulo (peça de processo) */
@@ -121,11 +131,13 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
     fantasmas.push(g);
     return g;
   };
-  const halo = (on: boolean): Keyframe => (on ? { backgroundColor: papel, boxShadow: `0 0 0 3px ${papel}` } : { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' });
+  // contorno só na letra: as peças andam perto umas das outras (linhas próximas) e o fundo de uma taparia a vizinha
+  const contorno = `0 0 2px ${papel}, 0 0 2px ${papel}, 0 0 3px ${papel}, 0 0 3px ${papel}, 0 0 4px ${papel}`;
+  const halo = (on: boolean): Keyframe => op.livro ? { textShadow: on ? contorno : '0 0 0 transparent' } : (on ? { backgroundColor: papel, boxShadow: `0 0 0 3px ${papel}` } : { backgroundColor: 'transparent', boxShadow: '0 0 0 0 transparent' });
 
   for (const l of passo.linhas) {
     const L = rt.linhas[l];
-    const linhaEl = passoEl.querySelector<HTMLElement>(`[data-l="${l}"]`);
+    const linhaEl = op.linha ? op.linha(l) : passoEl.querySelector<HTMLElement>(`[data-l="${l}"]`);
     if (!linhaEl) continue;
     // o que se cancela e a conta dos dados não escreve (N5): as linhas de antes são escritas, os termos riscados e,
     // na soma, o traço passa; depois vem a linha dos dados
@@ -174,7 +186,7 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
     let t = t0;
     const L = rt.linhas[l];
     const porI = new Map<number, HTMLElement>();
-    linhaEl.querySelectorAll<HTMLElement>('[data-i]').forEach((e) => porI.set(Number(e.dataset.i), e));
+    (op.termos ? op.termos(l) : [...linhaEl.querySelectorAll<HTMLElement>('[data-i]')]).forEach((e) => porI.set(Number(e.dataset.i), e));
     const ordem = [...porI.keys()].sort((a, b) => a - b);
     const naFaixa = (x: number) => L.planos.find((p) => x >= p.ini && x < p.fim);
     let q = 0;
@@ -205,6 +217,7 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
       const alvos = ordem.filter((x) => x >= p.ini && x < p.fim);
       const medidas: { el: HTMLElement; de: HTMLElement[]; atravessa: boolean; antes?: string; grupo: string }[] = [];
       const novos: HTMLElement[] = [];
+      const barras: HTMLElement[] = [];
       for (const x of alvos) {
         const el = porI.get(x)!;
         const inteiro = p.entradas[`${x}`];
@@ -225,6 +238,7 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
         if (algum) {
           // a barra da fração aparece no fim, quando as partes chegaram
           const nEl = el.querySelector<HTMLElement>(':scope > .frac-n');
+          if (!nEl && op.livro) barras.push(el.querySelector<HTMLElement>(':scope > i:last-child')!);
           if (nEl) anima(nEl, [{ borderBottomColor: 'transparent' }, { borderBottomColor: 'currentColor' }], { duration: 260, delay: tIni + DUR * .8 });
         } else novos.push(el);
       }
@@ -238,7 +252,10 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
       let ordemCruza = 0;
       // conta feita: os mesmos pedaços de origem alimentam um alvo só (o resultado, com o sinal): um voo por grupo
       const grupos = new Map<string, typeof medidas>();
-      for (const m of medidas) if (m.de.length > 1) { const g = grupos.get(m.grupo) || []; g.push(m); grupos.set(m.grupo, g); }
+      // no livro, o resultado que vem de um número só também nasce no lugar (√64 vira 8): andando, passaria por cima da conta
+      const letras = (e: HTMLElement) => (e.textContent || '').trim();
+      const nasce = (m: (typeof medidas)[number]) => m.de.length > 1 || (!!op.livro && p.tipo === 'resultado' && m.antes == null && letras(m.el) !== letras(m.de[0]));
+      for (const m of medidas) if (nasce(m)) { const g = grupos.get(m.grupo) || []; g.push(m); grupos.set(m.grupo, g); }
       for (const [, ms] of grupos) {
         const cruza = ms.some((m) => m.atravessa);
         const atraso = base + (cruza ? ordemCruza * 220 : 0);
@@ -253,7 +270,7 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
           if (cruza) k1.color = caneta;
           anima(g, [
             { opacity: 0, transform: 'none', offset: 0, ...halo(true) }, k1,
-            { opacity: .95, transform: `translate(${gx * .5}px,${gy * .5 - (cruza ? 34 : 12)}px)`, offset: .5, ...halo(true) },
+            { opacity: .95, transform: `translate(${gx * .5}px,${gy * .5 - (op.livro ? (Math.abs(gy) < 8 ? 18 : 0) : cruza ? 34 : 12)}px)`, offset: .5, ...halo(true) },
             { opacity: 0, transform: `translate(${gx}px,${gy}px) scale(.6)`, offset: 1, ...halo(true) },
           ], { duration: DUR * .85, delay: atraso + j * 40, easing: VOO });
         });
@@ -269,15 +286,56 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
         if (cruza) ordemCruza++;
         ultimo = Math.max(ultimo, atraso + DUR + 260);
       }
+      // no livro, termos vizinhos que atravessam andam em bloco ("− 2x", "(10 − x)"): um atrás do outro, eles se embolavam no vão
+      const vizinho = (a: HTMLElement, b: HTMLElement) => {
+        const [k, mesmo] = a.dataset.s != null && b.dataset.s != null ? ['s', a.parentElement === b.parentElement] : ['i', a.dataset.i != null && b.dataset.i != null];
+        const d = Number(b.dataset[k as string]) - Number(a.dataset[k as string]);
+        return !!mesmo && d > 0 && d <= 2;
+      };
+      let bloco: { ult: HTMLElement; T: DOMRect } | null = null;
       for (const m of medidas) {
-        if (m.de.length !== 1) continue;
+        if (nasce(m)) continue;
         const T = rects.get(m.el)!;
         const S = rects.get(m.de[0])!;
         const cruza = m.atravessa;
-        const atraso = base + (cruza ? ordemCruza * 220 : 0);
-        const dx = S.left - T.left, dy = S.top - T.top;
-        const alto = cruza ? -Math.max(26, Math.min(56, Math.abs(dx) * .18)) : -6;
-        if (m.antes == null) {
+        const dy = S.top - T.top, vao = !!op.livro && cruza && Math.abs(dy) > 24;
+        if (!vao) bloco = null;
+        else if (bloco && vizinho(bloco.ult, m.el)) { ordemCruza--; bloco.ult = m.el; }
+        else bloco = { ult: m.el, T };
+        // vários termos saindo de uma peça só (o denominador inteiro; o sinal, que sai do próprio número): saem lado a lado, como vão ficar
+        const irmaos = vao ? medidas.filter((x) => x.de.length === 1 && x.de[0] === m.de[0] && x.atravessa) : [m];
+        const dx = S.left - (irmaos.length > 1 ? rects.get((irmaos.find((x) => x.antes == null) || irmaos[0]).el)! : T).left;
+        const atraso = base + (vao ? DUR * .6 : 0) + (cruza ? ordemCruza * 220 : 0);
+        // na mesma linha do livro, o termo passa por cima do "=" que já está escrito
+        const alto = cruza ? -Math.max(26, Math.min(56, Math.abs(dx) * .18)) : op.livro && Math.abs(dy) < 24 && Math.abs(dx) > 30 ? -24 : -6;
+        if (vao) {
+          // desce até o vão entre as duas linhas, anda de lado e só então entra no lugar; o sinal que troca muda no meio do vão
+          const yv = Math.sign(dy) * Math.min(Math.abs(dy), 60) / 2, pos = (x: number, y: number, k = 1) => `translate(${x}px,${y}px)${k === 1 ? '' : ` scale(${k})`}`;
+          const cor = { color: caneta };
+          // quem vai para baixo da fração chega pela direita dela: descendo reto, passaria por cima do número de cima
+          const den = m.el.closest<HTMLElement>('[data-p="d"]')?.parentElement, lado = den ? caixa(den).right - bloco!.T.left + 4 : 0;
+          if (m.antes != null) {
+            // o sinal sai do lado esquerdo do número, e não de cima dele
+            const g = fantasma(m.el, m.antes, new DOMRect(T.left + dx, S.top, T.width, S.height)), gx = -dx;
+            anima(g, [
+              { opacity: 0, transform: 'none', offset: 0, ...cor, ...halo(true) }, { opacity: 1, transform: 'none', offset: .02, ...cor, ...halo(true) },
+              { opacity: 1, transform: pos(0, yv - dy), offset: .3, ...cor, ...halo(true) }, { opacity: 1, transform: pos(gx / 2, yv - dy), offset: .5, ...cor, ...halo(true) },
+              { opacity: 0, transform: pos(gx / 2, yv - dy, .6), offset: .56, ...cor, ...halo(true) }, { opacity: 0, transform: pos(gx / 2, yv - dy, .6), offset: 1, ...cor, ...halo(true) },
+            ], { duration: DUR, delay: atraso, easing: 'linear' });
+            anima(m.el, [
+              { opacity: 0, transform: pos(dx / 2, yv, .6), offset: 0, ...cor, ...halo(true) }, { opacity: 0, transform: pos(dx / 2, yv, .6), offset: .5, ...cor, ...halo(true) },
+              { opacity: 1, transform: pos(dx / 2, yv, 1.25), offset: .57, ...cor, ...halo(true) }, { opacity: 1, transform: pos(0, yv), offset: .76, ...cor, ...halo(true) },
+              { opacity: 1, transform: 'none', offset: .97, ...cor, ...halo(true) }, { opacity: 1, transform: 'none', offset: 1, ...cor, ...halo(false) },
+            ], { duration: DUR, delay: atraso, easing: 'linear' });
+          } else {
+            anima(m.el, [
+              { opacity: 0, transform: pos(dx, dy), offset: 0, ...cor, ...halo(true) }, { opacity: 1, transform: pos(dx, dy), offset: .02, ...cor, ...halo(true) },
+              { opacity: 1, transform: pos(dx, yv), offset: .3, ...cor, ...halo(true) }, ...(den ? [] : [.5, .57].map((offset) => ({ opacity: 1, transform: pos(dx / 2, yv), offset, ...cor, ...halo(true) }))), { opacity: 1, transform: pos(lado, yv), offset: den ? .62 : .76, ...cor, ...halo(true) },
+              ...(den ? [{ opacity: 1, transform: pos(lado, 0), offset: .84, ...cor, ...halo(true) }] : []),
+              { opacity: 1, transform: 'none', offset: .97, ...cor, ...halo(true) }, { opacity: 1, transform: 'none', offset: 1, ...cor, ...halo(false) },
+            ], { duration: DUR, delay: atraso, easing: 'linear' });
+          }
+        } else if (m.antes == null) {
           const kf: Keyframe[] = [
             { opacity: 0, transform: `translate(${dx}px,${dy}px)`, offset: 0, ...halo(true) },
             { opacity: 1, transform: `translate(${dx}px,${dy}px)`, offset: .02, ...halo(true) },
@@ -310,6 +368,8 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
         if (cruza) ordemCruza++;
         ultimo = Math.max(ultimo, atraso + DUR);
       }
+      // no livro, a barra da fração é a borda da parte de baixo: só aparece quando as partes chegaram
+      for (const b of barras) anima(b, [{ borderTopColor: 'transparent' }, { borderTopColor: 'var(--cad-tinta)' }], { duration: 260, delay: ultimo - 60 });
       // o que é novo (o "=" de uma conta, uma unidade) é escrito depois que os termos chegam
       let tN = ultimo + 80;
       for (const el of novos) tN += escreve(el, tN);
