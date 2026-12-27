@@ -102,6 +102,8 @@ function prepara(L: LinhaRot, l: number, s: Sinal[], riscos: Set<string>) {
   }
 }
 
+const VIRA: Record<string, string> = { '<': '>', '>': '<', '≤': '≥', '≥': '≤' };
+
 /** o exemplo desenhado, lido como conta, e o roteiro do motor já sem os voos que enganariam. `tirados` = o que saiu (para os testes) */
 export function leExemplo(contas: HTMLElement[], passos: { faz: string }[]): { sinais: Sinal[][]; rt: Roteiro; linhas: LinhaRot[]; tirados: string[] } {
   const tirados: string[] = [];
@@ -164,39 +166,60 @@ export function cortaExemplo(contas: HTMLElement[], passos: { faz: string }[]) {
   return { roteiro, dono };
 }
 
-export interface Sessao { para(): void }
-const espera = (ms: number, vivo: () => boolean) => new Promise<boolean>((r) => { setTimeout(() => r(vivo()), ms); });
-
-/** toca o exemplo inteiro. `caixa` = a caixa do exemplo; `aoFim` = terminou sozinho */
-export function assiste(caixa: HTMLElement, passos: { faz: string }[], aoFim: () => void): Sessao {
+/* ---------- o tocador: a solução continua na tela, cada passo para sozinho e o que ainda não tocou fica em tom claro ---------- */
+export interface EstadoToca { /** passo em cena; passos.length = acabou */ k: number; /** os números estão andando */ anda: boolean }
+export interface Tocador { vai(k: number): void; para(): void }
+export function abreTocador(caixa: HTMLElement, passos: { faz: string }[], muda: (e: EstadoToca) => void): Tocador {
   const lista = caixa.querySelector<HTMLElement>('ol')!, lis = [...lista.querySelectorAll<HTMLElement>(':scope > li')], contas = lis.map((li) => li.children[2] as HTMLElement);
-  const antes = contas.map((c) => c.innerHTML);
-  let vivo = true, ctl: Controle | null = null;
-  const fantasmas = document.createElement('div'); fantasmas.className = 'ra-fantasmas'; caixa.appendChild(fantasmas);
-  const volta = () => {
-    vivo = false; ctl?.cancela();
-    contas.forEach((c, i) => { c.innerHTML = antes[i]; });
-    lis.forEach((li) => { li.style.opacity = ''; });
-    lista.style.gridTemplateColumns = '';
-    fantasmas.remove(); caixa.classList.remove('fo-tocando');
+  const antes = contas.map((c) => c.innerHTML), n = lis.length;
+  let gira: Animation | null = null, vez = 0, ctl: Controle | null = null, montado: ReturnType<typeof cortaExemplo> | null = null, fantasmas: HTMLElement | null = null, z = 1;
+  const monta = () => {
+    if (montado) return montado;
+    lista.style.gridTemplateColumns = getComputedStyle(lista).gridTemplateColumns;
+    fantasmas = document.createElement('div'); fantasmas.className = 'ra-fantasmas'; caixa.appendChild(fantasmas);
+    montado = cortaExemplo(contas, passos);
+    caixa.classList.add('fo-tocando');
+    z = caixa.getBoundingClientRect().width / parseFloat(getComputedStyle(caixa).width) || 1;
+    return montado;
   };
-  // a largura das colunas fica a de agora: cortar a conta muda frações de pixel, e o texto de um passo podia quebrar em mais uma linha
-  lista.style.gridTemplateColumns = getComputedStyle(lista).gridTemplateColumns;
-  const { roteiro, dono } = cortaExemplo(contas, passos);
-  caixa.classList.add('fo-tocando');
-  // escondidos só para os olhos: o leitor de tela continua lendo todos os passos
-  lis.forEach((li) => { li.style.opacity = '0'; });
-  const z = caixa.getBoundingClientRect().width / parseFloat(getComputedStyle(caixa).width) || 1;
-  (async () => {
-    for (let k = 0; k < lis.length; k++) {
-      if (!vivo) return;
-      lis[k].style.opacity = '';
-      ctl = animaPasso(lis[k], caixa, roteiro, k, 1, { zoom: z, livro: true, leitura: Math.min(1500, 450 + passos[k].faz.length * 13), linha: (l) => dono.get(l)?.conta || null, termos: (l) => dono.get(l)?.termos || [] });
-      if (!(await ctl.fim) || !vivo) return;
-      contas[k].querySelectorAll('u.fo-r').forEach((r) => r.classList.add('fo-acesa'));
-      if (!(await espera(k < lis.length - 1 ? 650 : 900, () => vivo))) return;
+  const solta = () => { vez++; ctl?.cancela(); ctl = null; gira?.cancel(); gira = null; };
+  const volta = () => {
+    solta();
+    contas.forEach((c, i) => { c.innerHTML = antes[i]; });
+    lis.forEach((li) => li.classList.remove('fo-vem'));
+    lista.style.gridTemplateColumns = ''; fantasmas?.remove(); fantasmas = null; montado = null; caixa.classList.remove('fo-tocando');
+  };
+  const vai = (k: number) => {
+    solta();
+    const { roteiro, dono } = monta(), minha = vez;
+    lis.forEach((li, i) => { li.classList.toggle('fo-vem', i > k); li.querySelectorAll('u.fo-r').forEach((r) => r.classList.toggle('fo-acesa', i < k)); });
+    const leitura = 250; // a frase já estava na tela: quem clicou em Próximo já leu
+    const mudo = document.createElement('i');
+    ctl = animaPasso(mudo, caixa, roteiro, k, 1, { zoom: z, livro: true, leitura, linha: (l) => dono.get(l)?.conta || null, termos: (l) => dono.get(l)?.termos || [] });
+    // o sinal que vira gira antes de o resto ser escrito: em nenhum momento a linha inteira aparece com o sinal errado
+    const l0 = roteiro.passos[k].linhas[0], relDe = (l: number) => roteiro.linhas[l]?.toks.find((t) => t.k === 'rel')?.v || '';
+    if (k > 0 && /vire o sinal|o sinal vira/.test(passos[k].faz) && VIRA[relDe(l0 - 1)] === relDe(l0)) {
+      const i = roteiro.linhas[l0].toks.findIndex((t) => t.k === 'rel'), ts = dono.get(l0)?.termos || [], el = ts.find((e) => e.dataset.i === String(i)), GIRO = 1000;
+      if (el) {
+        if (!el.querySelector('.fo-gira-s')) { const g = document.createElement('span'); g.className = 'fo-gira-s'; g.style.display = 'inline-block'; g.append(...el.childNodes); el.append(g); }
+        const cor = 'var(--cad-caneta, #C0392B)', de = Number(el.getAnimations()[0]?.effect?.getComputedTiming().delay || leitura) + 250;
+        [...ts.filter((e) => Number(e.dataset.i) > i).flatMap((e) => e.getAnimations({ subtree: true })), ...mudo.getAnimations()].forEach((a) => { const t = a.effect!.getTiming(); if ((a.effect as KeyframeEffect).getKeyframes().length) a.effect!.updateTiming({ delay: (t.delay || 0) + GIRO }); else a.effect!.updateTiming({ duration: Number(t.duration) + GIRO }); });
+        gira = el.firstElementChild!.animate([{ transform: 'scaleX(-1)', color: cor }, { transform: 'scaleX(-1)', color: cor, offset: .35 }, { transform: 'none', color: cor, offset: .8 }, { transform: 'none', color: cor }], { duration: GIRO - 150, delay: de, fill: 'backwards' });
+      }
     }
-    volta(); aoFim();
-  })();
-  return { para: volta };
+    muda({ k, anda: true });
+    ctl.fim.then((ok) => {
+      if (!ok || minha !== vez) return;
+      contas[k].querySelectorAll('u.fo-r').forEach((r) => r.classList.add('fo-acesa'));
+      if (k === n - 1) { volta(); muda({ k: n, anda: false }); return; }
+      muda({ k, anda: false });
+    });
+  };
+  return { vai, para: volta };
+}
+
+/** a página tem o que mostrar? Só quando um termo muda de lugar (atravessa o igual, multiplica em cruz, divide), é cortado, ou o sinal vira.
+ *  Resultado que aparece no fim da linha não conta: a página parada já mostra isso */
+export function temMovimento(contas: HTMLElement[], passos: { faz: string }[]): boolean {
+  return passos.some((p, i) => i > 0 && /vire o sinal|o sinal vira/.test(p.faz)) || leExemplo(contas, passos).linhas.some((L) => L.planos.some((q) => q.tipo !== 'resultado'));
 }
