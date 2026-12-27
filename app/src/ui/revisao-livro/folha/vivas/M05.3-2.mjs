@@ -28,7 +28,7 @@ export const desenho = (H, t = FIM) => {
   o += seg(cx + l + 6, Y(8), X(4), Y(8), 'f-pj') + seg(cx + e + 6, Y(16), X(8), Y(16), 'f-pj') + p.eixos;
   o += p.marcaY(8) + p.marcaY(16) + [4, 6, 8].map((x) => p.marcaX(x, String(x), { c: 'm' })).join('') + texto(X(8) + 14, y0 + 28, 'min', { c: 'l', a: 'start' });
   // o nível da água e o ponto estão na mesma altura (de 4 a 6 min, é a própria linha do 8)
-  if (t < FIM && (t < 4 || t > 6)) o += seg(cx + (h > 8 ? e : l) + 6, yn, X(t), yn, 'f-pj');
+  if (t < FIM && (t < 4 || t > 6) && Math.abs(h - 8) * ey > 9 && (16 - h) * ey > 9) o += seg(cx + (h > 8 ? e : l) + 6, yn, X(t), yn, 'f-pj');
   // a linha, até o minuto t
   const ate = (a, b) => Math.min(Math.max(t, a), b);
   if (t > 6) o += seg(X(6), Y(8), X(t), yn, 'f-cos');
@@ -37,5 +37,5 @@ export const desenho = (H, t = FIM) => {
   const nome = (x, y, s, c, a, q) => (q <= 0 ? '' : texto(x, y, s, { c, a, solto: true }).replace('<text', `<text style="opacity:${Math.min(1, q).toFixed(2)}"`));
   o += nome(X(2) + 16, Y(3) + 2, 'devagar', 'm sen', 'start', t - 1.6) + nome(X(5), Y(8) - 14, 'parada', 'm', 'middle', (t - 4.4) * 1.6) + nome(X(7) - 12, Y(12) - 2, 'rápido', 'm cos', 'end', (t - 6.6) * 1.6);
   o += texto(cx, y0 + 28, 'base 50 cm²') + texto(cx + e + 12, Y(12) + 7, 'base 25 cm²', { a: 'start', solto: true });
-  return (o + ponto(X(t), yn, 'f-P', 8)).replace(/<text[^>]*><\/text>/g, ''); // o eixo deitado não leva nome: a unidade está ao lado do 8
+  return (o + ponto(X(t), yn, t > 6 ? 'f-b2' : 'f-P', 8)).replace(/<text[^>]*><\/text>/g, ''); // o eixo deitado não leva nome: a unidade está ao lado do 8
 };

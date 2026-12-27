@@ -181,7 +181,7 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
             <div className="lv-ct-esq">
               {!cena && <span className="lv-ct-num" aria-hidden="true">{foco.n}</span>}
               <h2 id="lv-carta-t" className={k(tamNome(foco.nome))} style={{ ['--pl' as string]: maiorPalavra(foco.nome) }}>{foco.nome}</h2>
-              <p className="lv-est">{foco.atual && fimLivro ? 'Livro completo. Clique em uma casa para rever.' : foco.atual && anda && troca === 0 ? <>{completa ? `Capítulo ${veio!.n} terminado. ` : ''}<span className="lv-junto">Agora, o {atual!.n}.</span></> : foco.atual ? <>Você está aqui. <span className="lv-junto">{linhaEstado(foco).slice('Você está aqui. '.length)}</span></> : linhaEstado(foco)}</p>
+              <p className="lv-est">{foco.atual && fimLivro ? 'Livro completo. Clique em uma casa para rever.' : foco.atual && anda && troca === 0 ? <>{completa ? `Capítulo ${veio!.n} terminado. ` : ''}<span className="lv-junto">Agora, o {atual!.n}.</span></> : foco.atual && curto ? `Você começa aqui: são as ${curto.size} casas que mais caem.` : foco.atual ? <>Você está aqui. <span className="lv-junto">{linhaEstado(foco).slice('Você está aqui. '.length)}</span></> : linhaEstado(foco)}</p>
               <p className="lv-ct-pe">
                 {foco.atual
                   ? <Link className="lv-bt-ir" to={rotaContinuar}>{rotulo || (comecou && !(anda && foco.feitos === 0) ? 'Continuar' : 'Começar')}<Seta /></Link>
