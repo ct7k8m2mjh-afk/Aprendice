@@ -13,6 +13,9 @@ import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assi
 import { FiguraViva, temViva } from './FiguraViva';
 import { Icone } from '../../Icone';
 
+/** só na amostra: liga cada ideia pelo localStorage `prop` */
+const PROP = (x: string) => (localStorage.getItem('prop') || (import.meta.env.VITE_PROP as string | undefined) || '').split(',').includes(x);
+
 /** nomes de classe da folha: todos levam o prefixo fo- */
 export const kf = (...n: (string | false | null | undefined)[]): string => n.filter(Boolean).map((x) => (x as string).split(' ').filter(Boolean).map((y) => 'fo-' + y).join(' ')).join(' ');
 
@@ -68,6 +71,17 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
       h.style.fontSize = '';
       const cabe = h.clientWidth, tem = h.scrollWidth;
       if (tem > cabe) h.style.fontSize = Math.max(24, Math.floor(36 * cabe / tem * 2) / 2) + 'px';
+    });
+    // AMOSTRA (localStorage prop=regra): a regra em tabela é a maior conta da folha; a letra só diminui quando a linha não cabe
+    raiz.current?.classList.toggle('fo-rg', PROP('regra'));
+    if (PROP('regra')) raiz.current?.querySelectorAll<HTMLElement>('.fo-regra.fo-quadro').forEach((q) => {
+      const t = q.querySelector('table'); if (!t) return;
+      // linha de uma pauta: até 30, para as contas de linhas seguidas não se tocarem; linha alta (fração): até 33
+      const txt = q.classList.contains('fo-txt'), poe = (px: number, alta: number, min: boolean) => { q.style.setProperty('--rg', px + 'px'); q.style.setProperty('--rga', alta + 'px'); q.classList.toggle('fo-rg-min', min); };
+      const minimo = () => poe(txt ? 19 : 26, 31, true); minimo();
+      const alt = t.offsetHeight, cabe = () => { t.style.width = 'auto'; const ok = t.offsetWidth <= q.clientWidth && t.offsetHeight <= alt; t.style.width = ''; return ok; };
+      for (let d = 0; d < (txt ? 2 : 4); d++) { poe(txt ? 21 - d : 30 - d, Math.max(31, 33 - d), false); if (cabe()) return; }
+      minimo();
     });
   });
   const ys = [100, Hf / 2, Hf - 100];
