@@ -1,0 +1,66 @@
+
+/* ---------- o CAMALEÃO em outras posições (a ilustração é a mesma que o Início já usa: pista/cm24-inicio.webp) ---------- */
+html.r33 .c33-cam { display: block; max-width: none; object-fit: contain; filter: none; pointer-events: none; user-select: none; }
+html.r33 .in2.pz.nv .nv-cont-faixa img.c33-cam { max-width: none; filter: none; margin: 0; }
+html.r33 .c33-disco { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--c); color: var(--ink);
+  box-shadow: 0 0 0 3.5px #FCFAF5, 0 6px 10px -3px rgb(var(--pz-som, 60 45 20) / .5); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+html.r33 .c33-disco svg { width: 22px; height: 22px; transition: transform .3s cubic-bezier(.3, 1.5, .5, 1); }
+/* a ilustração é parada: em vez de um passo (que escorregava de ré no fim), ele dá um pulinho no lugar */
+@keyframes c33-pulo { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-6px) rotate(-2deg); } 58% { transform: translateY(0) rotate(0); } 78% { transform: translateY(-2.5px) rotate(-.8deg); } }
+@keyframes c33-pulo-e { 0%, 100% { transform: scaleX(-1) translateY(0) rotate(0); } 30% { transform: scaleX(-1) translateY(-6px) rotate(-2deg); } 58% { transform: scaleX(-1) translateY(0) rotate(0); } 78% { transform: scaleX(-1) translateY(-2.5px) rotate(-.8deg); } }
+
+/* c1) COM A FOLHA: o camaleão chega na folha da próxima questão */
+html.r33 button.c33-c1 { display: block; width: 372px; height: 80px; padding: 0; }
+html.r33 .c33-c1 ~ .c33-folha .c33-adesivo { left: auto; right: -16px; }
+html.r33 .c33-junto { position: absolute; z-index: 2; right: 178px; bottom: 9px; width: 178px; height: 89px; pointer-events: none; }
+html.r33 .in2.pz.nv .nv-cont-faixa .c33-junto img.c33-cam { width: 178px; height: 89px; transform-origin: 50% 90%; }
+html.r33 .nv-cont-faixa:hover:has(.c33-c1) .c33-junto img { animation: c33-pulo .6s ease-out 1 both; }
+
+/* c2) PELA LATERAL: ele entra pela beira direita do cartão, virado para o texto, e chama */
+html.r33 button.c33-c2 { display: flex; align-items: center; padding: 0 176px 0 0; min-height: 80px; }
+html.r33 .c33-lado { position: absolute; z-index: 2; right: 0; top: -12px; bottom: 0; width: 190px; overflow: hidden; border-radius: 0 0 var(--r-dest, 20px) 0; pointer-events: none; }
+html.r33 .in2.pz.nv .nv-cont-faixa .c33-lado img.c33-cam { position: absolute; left: 6px; bottom: 4px; width: 264px; height: 132px; transform: scaleX(-1); transform-origin: 50% 90%; }
+html.r33 .nv-cont-faixa:hover:has(.c33-c2) .c33-lado img { animation: c33-pulo-e .6s ease-out 1 both; }
+html.r33 .c33-balao.d { transform-origin: 100% 100%; padding: 12px 17px 13px 12px; }
+html.r33 .c33-balao.d::before { left: auto; right: -7px; transform: rotate(135deg) skew(8deg, 8deg); }
+html.r33 .nv-cont-faixa:hover:has(.c33-c2) .c33-balao { transform: scale(1.05) rotate(1.5deg); }
+html.r33 .nv-cont-faixa:hover:has(.c33-c2) .c33-balao i svg { transform: translateX(3px); }
+
+/* c3) DE PERTO: grande, andando por trás da beira de baixo do cartão */
+html.r33 button.c33-c3 { display: block; width: 330px; height: 80px; padding: 0; }
+html.r33 .c33-perto { position: absolute; z-index: 2; right: 0; top: -12px; bottom: 0; width: 372px; overflow: hidden; border-radius: 0 0 var(--r-dest, 20px) 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 46px); mask-image: linear-gradient(90deg, transparent 0, #000 46px); }
+html.r33 .in2.pz.nv .nv-cont-faixa .c33-perto img.c33-cam { position: absolute; left: -78px; top: 10px; width: 392px; height: 196px; transform-origin: 50% 90%; }
+html.r33 .nv-cont-faixa:hover:has(.c33-c3) .c33-perto img { animation: c33-pulo .65s ease-out 1 both; }
+html.r33 .c33-perto .c33-disco { position: absolute; right: 22px; bottom: 44px; }
+html.r33 .nv-cont-faixa:hover:has(.c33-c3) .c33-disco { transform: scale(1.08); }
+html.r33 .nv-cont-faixa:hover:has(.c33-c3) .c33-disco svg { transform: translateX(3px); }
+
+@media (max-width: 1360px) {
+  /* na tela de 1280 ele já pisa na folha (fica na frente dela), para sobrar lugar para o texto do cartão */
+  html.r33 button.c33-c1 { width: 262px; }
+  html.r33 .c33-junto { right: 128px; width: 136px; height: 68px; z-index: 4; }
+  html.r33 .in2.pz.nv .nv-cont-faixa .c33-junto img.c33-cam { width: 136px; height: 68px; }
+  html.r33 button.c33-c2 { padding-right: 106px; }
+  html.r33 .c33-lado { width: 120px; }
+  html.r33 .in2.pz.nv .nv-cont-faixa .c33-lado img.c33-cam { left: 6px; width: 232px; height: 116px; }
+  html.r33 .c33-c2 .c33-balao { font-size: 15px; padding: 10px 14px 11px 10px; gap: 8px; }
+  html.r33 .c33-c2 .c33-balao b { font-size: 17px; }
+  html.r33 .c33-c2 .c33-balao i { width: 34px; height: 34px; }
+  html.r33 button.c33-c3 { width: 256px; }
+  html.r33 .c33-perto { width: 300px; }
+  html.r33 .in2.pz.nv .nv-cont-faixa .c33-perto img.c33-cam { left: -112px; width: 360px; height: 180px; top: 18px; }
+  html.r33 .c33-perto .c33-disco { right: 18px; }
+}
+
+/* o) link como BOTÃO VAZADO: par do "Informar a data", só com o contorno */
+html.r33[data-ins33='o'] .ins20 { display: inline-flex; align-items: center; justify-self: center; gap: 8px; min-height: 44px; margin: 0 12px 22px; padding: 0 16px; border-radius: 12px;
+  box-shadow: inset 0 0 0 2px #2B2722; transition: background-color .2s ease, color .2s ease; }
+html.r33[data-ins33='o'] .ins20 b { display: contents; }
+html.r33[data-ins33='o'] .ins20 b i { font: 700 15.5px/1.2 var(--fonte); }
+html.r33[data-ins33='o'] .ins20 > span { display: none; }
+html.r33[data-ins33='o'] .ins20 svg { width: 16px; height: 16px; transition: transform .25s cubic-bezier(.3, 1.5, .5, 1); }
+html.r33[data-ins33='o'] .ins20:hover { background: #2B2722; color: #D4EC4A; }
+html.r33[data-ins33='o'] .ins20:hover svg { transform: translate(2px, -2px); }
+html.r33[data-ins33='o'] .ins20:active { background: #17181C; color: #D4EC4A; }
+html.r33[data-ins33='o'] .ins20:focus-visible::after { inset: -4px; border-radius: 15px; }
