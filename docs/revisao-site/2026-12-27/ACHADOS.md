@@ -35,7 +35,12 @@ Grupo "Ideias dos revisores". O código está no ramo `revisao-propostas-27dez`,
 5. `rev-ideia-casas`: casa 4 "Razão e proporção", com animação nova, e casa 12 "Ângulos, Pitágoras e semelhança".
 6. `rev-ideia-regra`: a regra maior que a conta do exemplo e com a cor do desenho.
 
-**O que falta fazer se aprovar:** (4) a lista das casas sai das provas escolhidas pelo aluno, contada na conversão do conteúdo, e a escolha fica
+**Teste cego antes de ir à página:** uma pessoa de fora viu antes e depois, sem explicação, e disse o que mudou. O que ela não entendeu ou estranhou foi
+corrigido na amostra: "Tenho pouco tempo" agora diz por que aquelas casas, e as apagadas continuam legíveis; no "Assistir", a linha 3x = 15 aparece e o 3
+passa dividindo; os dois tópicos que saem da casa 4 são mostrados na casa 8; a regra não encosta mais na borda e a cor vale também no quociente, na
+potência e na linha do log 6; o ponto do gráfico tem a cor do trecho. As folhas de amostra estão no ramo, em `docs/revisao-site/2026-12-27/amostra/`.
+
+**O que falta fazer se aprovar:** (1) escrever a conta do meio (como 3x = 15) nas outras páginas em que o texto diz e a conta pula; (4) a lista das casas sai das provas escolhidas pelo aluno, contada na conversão do conteúdo, e a escolha fica
 guardada; (5) mudar `geral.json`, `SUBTEMAS`, `materiaInteira.ts`, `cenas/mat.ts` e os testes de uma vez; (6) pintar página por página, com conferência,
 só o termo que tem a mesma cor na figura (lista de partida: 88 páginas).
 
