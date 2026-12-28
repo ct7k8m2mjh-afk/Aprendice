@@ -31,5 +31,5 @@ export const desenho = (H) => {
   s += seg(X, y1, X, t - 14, 'f-cos').replace('/>', ' style="stroke-width:3"/>') + ponta(X, t - 14, 90).replace('<polygon ', '<polygon style="fill:var(--lv-cos)" ');
   s += texto(X + 14, (t + y1) / 2 - 8, 'leia de baixo', { a: 'start', c: 'cos', solto: true }) + texto(X + 14, (t + y1) / 2 + 16, 'para cima', { a: 'start', c: 'cos', solto: true });
   const yf = 23 + 30 * Math.ceil((t + 3 * g + 34 - 23) / 30);
-  return s + linha(300, yf, '13 = (1101)_{2}', { c: 'm' });
+  return s + linha(300, yf, '13 = (1101)_{2}', { c: 'm' }).replace('1101', '<tspan style="fill:var(--lv-cos)">1101</tspan>');
 };

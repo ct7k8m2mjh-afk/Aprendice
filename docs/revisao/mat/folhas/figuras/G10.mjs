@@ -13,6 +13,6 @@ export const desenho = (H) => {
   return seg(X(-7.4), cy, X(7.4), cy, 'f-ax') + ramo(1) + ramo(-1) + g(P, F1, 'f-sen') + g(P, F2, 'f-cos')
     + seg(cx, cy + 6, cx, y2 + 8, 'f-pj') + seg(A2[0], cy + 6, A2[0], y1 + 8, 'f-pj') + seg(F2[0], cy + 6, F2[0], y2 + 8, 'f-pj') + cota(cx, A2[0], y1, 'a') + cota(cx, F2[0], y2, 'c')
     + [A1, A2, [cx, cy]].map((p) => ponto(...p, 'f-A', 5)).join('') + ponto(...F1, 'f-P', 7) + ponto(...F2, 'f-P', 7) + ponto(...P, 'f-P', 7)
-    + texto((P[0] + F1[0]) / 2, (P[1] + F1[1]) / 2 - 14, '12', { c: 'm sen', a: 'end', solto: true }) + texto((P[0] + F2[0]) / 2 + 12, (P[1] + F2[1]) / 2 + 12, '4', { c: 'm cos', a: 'start', solto: true }) + texto(X(-1.6), Y(3.5), '12 − 4 = 8 = 2a', { c: 'm', solto: true })
+    + texto((P[0] + F1[0]) / 2, (P[1] + F1[1]) / 2 - 14, '12', { c: 'm sen', a: 'end', solto: true }) + texto((P[0] + F2[0]) / 2 + 12, (P[1] + F2[1]) / 2 + 12, '4', { c: 'm cos', a: 'start', solto: true }) + texto(X(-1.6), Y(3.5), '12 − 4 = 8 = 2a', { c: 'm', solto: true }).replace('12 − 4', '<tspan style="fill:var(--lv-sen)">12</tspan> − <tspan style="fill:var(--lv-cos)">4</tspan>')
     + nome(P[0] - 6, P[1] - 14, 'P', { a: 'end' }) + nome(F1[0] - 4, cy + 28, 'F§1', { c: 'm p' }) + nome(F2[0] + 14, cy + 28, 'F§2', { c: 'm p', a: 'start' }) + nome(A1[0] + 12, cy + 26, 'A§1', { a: 'start' }) + nome(A2[0] - 10, cy - 11, 'A§2', { a: 'end' }) + nome(cx - 10, cy + 26, 'C', { a: 'end' });
 };

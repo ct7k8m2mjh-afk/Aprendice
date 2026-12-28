@@ -16,7 +16,7 @@ export function Tabela({ t, toks }: { t: TabFolha; toks?: string[] }) {
       <tbody>
         {t.lin.map((l, j) => (
           <tr key={j} className={l.some(comFracao) ? 'fo-alta' : undefined}>
-            {l.map((x, i) => (i || t.sem1 ? <T key={i} tag="td" c={/^[+−]$/.test(x) ? 'sinal' : undefined} t={x} mao={mao} toks={toks} /> : <T key={i} tag="th" t={x} scope="row" toks={toks} />))}
+            {l.map((x, i) => (i || t.sem1 ? <T key={i} tag="td" c={/^(\[(sen|cos):)?[+−]\]?$/.test(x) ? 'sinal' : undefined} t={x} mao={mao} toks={toks} /> : <T key={i} tag="th" t={x} scope="row" toks={toks} />))}
           </tr>
         ))}
       </tbody>

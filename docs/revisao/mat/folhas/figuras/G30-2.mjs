@@ -29,6 +29,6 @@ export const desenho = (H) => {
     if (!fica) s += seg(cx(i) - 36, cy(j) + 6, cx(i) + 36, cy(j) - 20, 'f-r').replace('/>', ' style="stroke:var(--lv-cos)"/>');
   });
   const y = t + 2 * h;
-  s += texto(x0 + w, y + 28, 'os do meio se cancelam', { c: 'cos' }) + linha(x0 + w, y + 58, '(√{3} + √{2}) · (√{3} − √{2}) = 3 − 2 = 1');
+  s += texto(x0 + w, y + 28, 'os do meio se cancelam', { c: 'cos' }) + linha(x0 + w, y + 58, '(√{3} + √{2}) · (√{3} − √{2}) = 3 − 2 = 1').replace('3 − 2', '<tspan style="fill:var(--lv-sen)">3 − 2</tspan>');
   return s;
 };

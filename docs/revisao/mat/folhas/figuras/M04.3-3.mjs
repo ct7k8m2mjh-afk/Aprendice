@@ -5,7 +5,7 @@ const sub = (x, y, a, b) => `<text class="f-t t-m t-p" x="${x}" y="${y}" text-an
 export const desenho = (H) => {
   const y1 = 23, y2 = H >= 270 ? 143 : 113, w = 52;
   // o sistema, com cada coluna na cor dela
-  const col = (x, y, a, b, c, l = w) => ret(x - l / 2, y - 26, l, 70, c, 8) + texto(x, y, a, { c: 'm semh' }) + texto(x, y + 30, b, { c: 'm semh' });
+  const col = (x, y, a, b, c, l = w) => { const k = { c: 'm semh' + (c === 'f-tc' ? ' cos' : '') }; return ret(x - l / 2, y - 26, l, 70, c, 8) + texto(x, y, a, k) + texto(x, y + 30, b, k); };
   const s = 200;
   let o = col(s, y1, '2x', 'x', 'f-tri') + texto(s + 48, y1, '+', { c: 'm' }) + texto(s + 48, y1 + 30, '+', { c: 'm' }) + col(s + 96, y1, 'y', '3y', 'f-tri') + texto(s + 144, y1, '=', { c: 'm' }) + texto(s + 144, y1 + 30, '=', { c: 'm' }) + col(s + 192, y1, '7', '11', 'f-tc');
   [[['2', '1'], ['1', '3'], -1, 'D', ''], [['7', '11'], ['1', '3'], 0, 'D', 'x'], [['2', '1'], ['7', '11'], 1, 'D', 'y']].forEach(([a, b, t, n, k], i) => {

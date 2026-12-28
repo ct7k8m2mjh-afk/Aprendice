@@ -17,5 +17,6 @@ export const desenho = (H) => {
     + ponto(...P, 'f-P', 7) + ponto(...Q, 'f-P', 7) + ponto(...M_, 'f-b2', 7)
     + texto(P[0] + 10, P[1] - 10, '75°', { c: 'm', a: 'start', solto: true }) + texto(Q[0] + 12, Q[1] - 4, '15°', { c: 'm', a: 'start', solto: true }) + texto(M_[0] - 13, M_[1] + 8, 'M', { c: 'm cos', a: 'end', solto: true })
     + texto(P[0], y0 + 28, 'sen 75°', { c: 'm sen' }) + texto(Q[0], y0 + 28, 'sen 15°', { c: 'm sen' }) + texto(M_[0], y0 + 28, 'média', { c: 'm cos' })
-    + ['sen 75° + sen 15°', '= 2 · altura de M', '= 2 · sen 45° · cos 30°'].map((t, i) => texto(x0 + R * .97 + 26, y0 - R * .8 + 30 * i, t, { c: i ? 'm cos' : 'm sen', a: 'start', solto: true })).join('');
+    // as partes de cada conta na cor da barra: os dois senos em azul, a altura de M em terracota
+    + [['§', '<tspan style="fill:var(--lv-sen)">sen 75°</tspan> + <tspan style="fill:var(--lv-sen)">sen 15°</tspan>'], ['= 2 · §', '<tspan style="fill:var(--lv-cos)">altura de M</tspan>'], ['= 2 · §', '<tspan style="fill:var(--lv-cos)">sen 45° · cos 30°</tspan>']].map(([t, cor], i) => texto(x0 + R * .97 + 26, y0 - R * .8 + 30 * i, t, { c: 'm', a: 'start', solto: true }).replace('§', cor)).join('');
 };
