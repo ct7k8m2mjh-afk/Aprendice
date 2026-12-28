@@ -32,7 +32,9 @@ export interface TopicoGeral {
   pags?: PaginaBusca[];
 }
 
-export interface RevisaoGeral { materia: MateriaId; topicos: TopicoGeral[] }
+/** quantas questões de cada capítulo (na ordem de `caps`) caíram em cada prova do catálogo (converte.py, `marca_caiu`) */
+export interface CaiuNasProvas { caps: string[]; provas: Record<string, number[]> }
+export interface RevisaoGeral { materia: MateriaId; topicos: TopicoGeral[]; caiu?: CaiuNasProvas }
 
 /* ============================================================ Filosofia × Sociologia */
 

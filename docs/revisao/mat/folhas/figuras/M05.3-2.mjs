@@ -9,6 +9,8 @@
 import { texto, seg, ret, ponto, caminho, plano } from './ferramentas.mjs';
 export const desc = 'À esquerda, um vaso com a parte de baixo larga, de base 50 centímetros quadrados, e a de cima estreita, de base 25. À direita, na mesma altura, o gráfico da altura da água pelo tempo: sobe devagar até 8 centímetros no minuto 4, fica parada até o minuto 6, com a torneira fechada, e sobe rápido até 16 centímetros no minuto 8.';
 export const alturas = [390, 360, 330, 300];
+/** a página toca esta figura (app/src/ui/revisao-livro/folha/FiguraViva.tsx) */
+export const viva = 'vaso';
 export const FIM = 8;
 /** altura da água, em cm, no minuto t */
 export const altura = (t) => (t <= 4 ? 2 * t : t <= 6 ? 8 : 8 + 4 * (t - 6));
@@ -28,7 +30,7 @@ export const desenho = (H, t = FIM) => {
   o += seg(cx + l + 6, Y(8), X(4), Y(8), 'f-pj') + seg(cx + e + 6, Y(16), X(8), Y(16), 'f-pj') + p.eixos;
   o += p.marcaY(8) + p.marcaY(16) + [4, 6, 8].map((x) => p.marcaX(x, String(x), { c: 'm' })).join('') + texto(X(8) + 14, y0 + 28, 'min', { c: 'l', a: 'start' });
   // o nível da água e o ponto estão na mesma altura (de 4 a 6 min, é a própria linha do 8)
-  if (t < FIM && (t < 4 || t > 6)) o += seg(cx + (h > 8 ? e : l) + 6, yn, X(t), yn, 'f-pj');
+  if (t < FIM && (t < 4 || t > 6) && Math.abs(h - 8) * ey > 9 && (16 - h) * ey > 9) o += seg(cx + (h > 8 ? e : l) + 6, yn, X(t), yn, 'f-pj');
   // a linha, até o minuto t
   const ate = (a, b) => Math.min(Math.max(t, a), b);
   if (t > 6) o += seg(X(6), Y(8), X(t), yn, 'f-cos');

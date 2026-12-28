@@ -10,7 +10,6 @@ import type { ExemploFolha, FigFolha, FigViva } from '../../../logica/folha';
 import { reduz } from '../comum';
 import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
-import { PROP } from '../../../propostas';
 import { FiguraViva, temViva } from './FiguraViva';
 import { Icone } from '../../Icone';
 
@@ -70,9 +69,8 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
       const cabe = h.clientWidth, tem = h.scrollWidth;
       if (tem > cabe) h.style.fontSize = Math.max(24, Math.floor(36 * cabe / tem * 2) / 2) + 'px';
     });
-    // AMOSTRA (localStorage prop=regra): a regra em tabela é a maior conta da folha; a letra só diminui quando a linha não cabe
-    raiz.current?.classList.toggle('fo-rg', PROP('regra'));
-    if (PROP('regra')) raiz.current?.querySelectorAll<HTMLElement>('.fo-regra.fo-quadro').forEach((q) => {
+    // a regra em tabela é a maior conta da folha (dono, 28/12/2026); a letra só diminui quando a linha não cabe
+    raiz.current?.querySelectorAll<HTMLElement>('.fo-regra.fo-quadro').forEach((q) => {
       const t = q.querySelector('table'); if (!t) return;
       // linha de uma pauta: até 30, para as contas de linhas seguidas não se tocarem; linha alta (fração): até 33
       const txt = q.classList.contains('fo-txt'), poe = (px: number, alta: number, min: boolean) => { q.style.setProperty('--rg', px + 'px'); q.style.setProperty('--rga', alta + 'px'); q.classList.toggle('fo-rg-min', min); };
@@ -148,7 +146,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
   const P = gira && t ? (() => { const { cx, cy, Rr } = medidasDoCiclo(f as FigViva, t.W, t.H), a = ang * Math.PI / 180; return { x: cx + Rr * Math.cos(a), y: cy - Rr * Math.sin(a) }; })() : null;
   return (
     <div className={kf('figura', c)} ref={ref} style={t ? { height: t.H } : { height: 90 }}>
-      {t && temViva(f) && <FiguraViva nome={(f as { viva?: string }).viva!} desc={descricaoDaFigura(f)} W={t.W} H={t.H} />}
+      {t && temViva(f) && <FiguraViva nome={(f as { viva: string }).viva} desc={descricaoDaFigura(f)} W={t.W} H={t.H} />}
       {t && !temViva(f) && (
         <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W} height={t.H} viewBox={`0 0 ${t.W} ${t.H}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
           onPointerDown={gira ? (e) => { e.currentTarget.setPointerCapture(e.pointerId); vira(e); } : undefined} onPointerMove={gira ? (e) => { if (e.buttons) vira(e); } : undefined}>
@@ -167,7 +165,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
  *  onde a conta tem o que mostrar (temMovimento). */
 export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: Mesa }) {
   const ref = useRef<HTMLOListElement>(null), cx = useRef<HTMLDivElement>(null), tit = useRef<HTMLDivElement>(null), toc = useRef<Tocador | null>(null);
-  const [st, setSt] = useState<EstadoToca | null>(null), n = e.passos.length, [move, setMove] = useState(false), vivo = PROP('assistir') && move && !reduz();
+  const [st, setSt] = useState<EstadoToca | null>(null), n = e.passos.length, [move, setMove] = useState(false), vivo = move && !reduz();
   const para = () => { toc.current?.para(); toc.current = null; setSt(null); };
   useLayoutEffect(() => {
     const q = ref.current?.previousElementSibling as HTMLElement | null;

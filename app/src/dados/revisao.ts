@@ -4,7 +4,6 @@
  * Um tema novo ou uma matéria nova entram sem mudar o código: só o JSON novo.
  */
 import { useEffect, useState } from 'react';
-import { PROP } from '../propostas';
 import type { CartaoTeoria, MateriaId } from './tipos';
 import type { RevisaoGeral } from '../logica/revisaoGeral';
 import type { FolhasTopico } from '../logica/folha';
@@ -182,19 +181,13 @@ export function limpaRoteiro(t: string): string {
   return t.replace(/\s*\(?#[0-9A-Fa-f]{6}\)?/g, '').replace(/^\d+\.\s*/, '').replace(/\s+([,.;:])/g, '$1').trim();
 }
 
-/** AMOSTRA (prop=casas): as casas 4 e 12 com o nome do assunto; sentenças e fatoração vão para Equações e sistemas, antes de onde são usadas */
-function casasNovas(g: RevisaoGeral): RevisaoGeral {
-  const nome: Record<string, string> = { 'Introdução à Geometria plana': 'Ângulos, Pitágoras e semelhança', 'Expressões numéricas e algébricas': 'Razão e proporção' }, vai = ['G03', 'G04'];
-  const ts = g.topicos.map((t) => ({ ...t, capitulo: vai.includes(t.id) ? 'Equações e sistemas' : nome[t.capitulo] || t.capitulo })), fica = ts.filter((t) => !vai.includes(t.id)), pega = (id: string) => ts.find((t) => t.id === id)!;
-  return { ...g, topicos: fica.flatMap((t) => (t.id === 'M04.1' ? [pega('G03'), t, pega('G04')] : [t])) };
-}
 const cacheGeral = new Map<MateriaId, Promise<RevisaoGeral | null>>();
 /** Revisão geral da matéria (comando 37): só busca quando o índice diz que existe (nada de 404). */
 export function carregaGeral(m: MateriaId): Promise<RevisaoGeral | null> {
   let p = cacheGeral.get(m);
   if (!p) {
     p = carregaIndiceRevisao(m).then((ind) => (ind.geral?.n && !PREVIA
-      ? fetch(BASE + m + '/revisao/geral.json').then((r) => (r.ok ? r.json() : null)).then((g) => (g && m === 'mat' && PROP('casas') ? casasNovas(g) : g)).catch(() => null)
+      ? fetch(BASE + m + '/revisao/geral.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
       : null));
     cacheGeral.set(m, p);
   }

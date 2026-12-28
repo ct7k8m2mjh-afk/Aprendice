@@ -12,9 +12,8 @@
  * - a busca acha capítulos e tópicos sem diferenciar acento, por palavra inteira ou começo de palavra.
  */
 import type { MateriaId } from '../dados/tipos';
-import type { Capitulo, ProgressoGeral, TopicoGeral } from './revisaoGeral';
+import type { CaiuNasProvas, Capitulo, ProgressoGeral, RevisaoGeral, TopicoGeral } from './revisaoGeral';
 import { estDaLicao, nrm, pontuaTopico, temTok, tokens, type ProgressoLivro } from './revisaoLivro';
-import { PROP } from '../propostas';
 
 /* ============================================================ áreas (dado de interface) */
 
@@ -27,9 +26,9 @@ export interface AreaDef { nome: string; casas: CasaDef[] }
  * duas no lado de cima, uma à direita, duas embaixo e uma à esquerda. Os nomes são os do índice (docs/revisao/mat/geral.json).
  */
 export const AREAS_MAT: readonly AreaDef[] = [
-  { nome: 'Números e álgebra', casas: [{ nome: 'Conjuntos numéricos' }, { nome: 'Radiciação' }, { nome: 'Teoria dos conjuntos' }, { nome: PROP('casas') ? 'Razão e proporção' : 'Expressões numéricas e algébricas' }, { nome: 'Matemática financeira' }, { nome: 'Lógica e sistemas de numeração' }] },
+  { nome: 'Números e álgebra', casas: [{ nome: 'Conjuntos numéricos' }, { nome: 'Radiciação' }, { nome: 'Teoria dos conjuntos' }, { nome: 'Razão e proporção' }, { nome: 'Matemática financeira' }, { nome: 'Lógica e sistemas de numeração' }] },
   { nome: 'Funções', casas: [{ nome: 'Introdução às funções' }, { nome: 'Equações e sistemas' }, { nome: 'Funções' }, { nome: 'Exponenciais e logaritmos' }, { nome: 'Sequências numéricas' }] },
-  { nome: 'Geometria plana e trigonometria', casas: [{ nome: PROP('casas') ? 'Ângulos, Pitágoras e semelhança' : 'Introdução à Geometria plana' }, { nome: 'Triângulos' }, { nome: 'Áreas e polígonos' }, { nome: 'Trigonometria' }, { nome: 'Razão de divisão de segmento' }, { nome: 'Isometrias' }] },
+  { nome: 'Geometria plana e trigonometria', casas: [{ nome: 'Ângulos, Pitágoras e semelhança' }, { nome: 'Triângulos' }, { nome: 'Áreas e polígonos' }, { nome: 'Trigonometria' }, { nome: 'Razão de divisão de segmento' }, { nome: 'Isometrias' }] },
   { nome: 'Geometria espacial e analítica', casas: [{ nome: 'Geometria espacial' }, { nome: 'Geometria posicional e poliedros' }, { nome: 'Pirâmide regular e inscrições' }, { nome: 'Geometria analítica' }, { nome: 'Cônicas' }] },
   { nome: 'Contagem e estatística', casas: [{ nome: 'Análise combinatória' }, { nome: 'Fatorial e binômio de Newton' }, { nome: 'Probabilidade' }, { nome: 'Estatística' }] },
   { nome: 'Álgebra avançada', casas: [{ nome: 'Álgebra linear' }, { nome: 'Polinômios' }, { nome: 'Equações polinomiais' }, { nome: 'Números complexos' }] },
@@ -84,21 +83,24 @@ export function agrupaEmAreas(caps: Capitulo[], defs: readonly AreaDef[]): Agrup
 
 /* ============================================================ pouco tempo: o caminho curto */
 
+/** quantas casas ficam acesas em "Tenho pouco tempo" */
+export const CASAS_CURTAS = 10;
 /**
- * Quantas questões de cada capítulo caíram na prova do aluno. Aqui, o Enem de 2020 a 2025 (267 questões do banco; cada uma
- * conta no capítulo do seu conteúdo). No site: contado do banco pelas provas-alvo, na conversão do conteúdo. Nunca aparece na tela.
+ * Os capítulos que mais caem nas provas-alvo do aluno ("Tenho pouco tempo", Aprovo do dono de 28/12/2026). Cada prova pesa o
+ * mesmo: soma a fatia do capítulo em cada uma. Sem prova-alvo com questões no banco, vale o Enem. Nulo = não há o que contar.
+ * Os números nunca aparecem na tela.
  */
-export const CAIU_ENEM: Record<string, number> = {
-  'Expressões numéricas e algébricas': PROP('casas') ? 0 : 43, 'Razão e proporção': PROP('casas') ? 43 : 0, 'Estatística': 35, 'Geometria espacial': 32, 'Funções': 25, 'Equações e sistemas': 21, 'Matemática financeira': 19,
-  'Áreas e polígonos': 18, 'Probabilidade': 13, 'Sequências numéricas': 12, 'Análise combinatória': 11, 'Lógica e sistemas de numeração': 10,
-  'Exponenciais e logaritmos': 7, 'Trigonometria': 7, 'Conjuntos numéricos': 5, 'Introdução à Geometria plana': 4, 'Geometria analítica': 3, 'Álgebra linear': 1,
-};
-/** Os capítulos que respondem por 85% das questões, dos que mais caem para os que menos caem; na tela seguem a ordem do tabuleiro. */
-export function capitulosCurtos(caiu: Record<string, number>, parte = 0.85): Set<string> {
-  const total = Object.values(caiu).reduce((a, x) => a + x, 0), out = new Set<string>();
-  let soma = 0;
-  for (const [nome, n] of Object.entries(caiu).sort((a, b) => b[1] - a[1])) { if (soma >= parte * total) break; out.add(nome); soma += n; }
-  return out;
+export function capitulosCurtos(caiu: CaiuNasProvas | undefined, provasAlvo: readonly string[], n = CASAS_CURTAS): Set<string> | null {
+  if (!caiu) return null;
+  const tem = provasAlvo.filter((p) => caiu.provas[p]), provas = tem.length ? tem : ['enem'].filter((p) => caiu.provas[p]);
+  if (!provas.length) return null;
+  const peso = caiu.caps.map((_, i) => provas.reduce((s, p) => s + caiu.provas[p][i] / caiu.provas[p].reduce((a, x) => a + x, 0), 0));
+  // empate: o que vem antes na ordem de estudo
+  return new Set(caiu.caps.map((c, i) => ({ c, i })).filter(({ i }) => peso[i] > 0).sort((a, b) => peso[b.i] - peso[a.i] || a.i - b.i).slice(0, n).map((x) => x.c));
+}
+/** Os capítulos do caminho curto, se o aluno o ligou nesta matéria (nulo = o livro inteiro). */
+export function caminhoCurto(geral: Pick<RevisaoGeral, 'caiu'> | null | undefined, livro: ProgressoLivro | undefined, provasAlvo: readonly string[]): Set<string> | null {
+  return livro?.curto?.on ? capitulosCurtos(geral?.caiu, provasAlvo) : null;
 }
 
 /* ============================================================ progresso */
@@ -161,7 +163,9 @@ export function montaMateria(ag: Agrupamento, aluno: DadosAluno): MateriaInteira
     return area;
   });
   // sem livro aberto (só marcou "lido" no resumo, antes de o livro existir): a casa começada; senão a primeira por completar
-  const atual = (ult && casas.find((c) => c.topicos.some((t) => t.t.id === ult))) || casas.find((c) => c.estado === 'meio') || casas.find((c) => c.estado !== 'ok' && (!aluno.curto || aluno.curto.has(c.nome))) || casas[0] || null;
+  // com "Tenho pouco tempo", o caminho são só as casas acesas: se o aluno estava em outra, o peão vai até a primeira que falta
+  const cam = aluno.curto ? casas.filter((c) => aluno.curto!.has(c.nome)) : casas;
+  const atual = (ult && cam.find((c) => c.topicos.some((t) => t.t.id === ult))) || cam.find((c) => c.estado === 'meio') || cam.find((c) => c.estado !== 'ok') || cam[0] || casas[0] || null;
   if (atual) {
     atual.atual = true;
     for (const t of atual.topicos) t.aqui = t.t.id === ult;

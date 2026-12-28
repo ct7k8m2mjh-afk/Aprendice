@@ -39,10 +39,10 @@ describe('cenas do tabuleiro de Matemática', () => {
     expect(fim('Equações e sistemas')).toEqual(expect.arrayContaining(['2x', '+ 3', '11', '− 3', '8', '2', 'x = 4']));
     expect(2 * 4 + 3).toBe(11); expect((11 - 3) / 2).toBe(4);
     // Pitágoras com 3, 4 e 5
-    expect(fim('Introdução à Geometria plana')).toEqual(expect.arrayContaining(['3', '4', '5', '9', '16', '25', '9 + 16 = 25']));
+    expect(fim('Ângulos, Pitágoras e semelhança')).toEqual(expect.arrayContaining(['3', '4', '5', '9', '16', '25', '9 + 16 = 25']));
     expect(3 * 3 + 4 * 4).toBe(5 * 5);
     // os 9 e os 16 quadradinhos param nas 25 casas do quadrado da hipotenusa, uma em cada casa
-    const casa = [...CENAS_MAT['Introdução à Geometria plana'].quadro(4.3).matchAll(/translate\(([\d.]+) ([\d.]+)\) rotate\(36\.87 0 0\)/g)].map((m) => {
+    const casa = [...CENAS_MAT['Ângulos, Pitágoras e semelhança'].quadro(4.3).matchAll(/translate\(([\d.]+) ([\d.]+)\) rotate\(36\.87 0 0\)/g)].map((m) => {
       const x = (+m[1] - 96) / 14, y = (+m[2] - 86) / 14; return `${(0.8 * x + 0.6 * y).toFixed(1)} ${(0.6 * x - 0.8 * y).toFixed(1)}`;
     });
     expect(new Set(casa).size).toBe(25); for (const c of casa) expect(c).toMatch(/^[0-4]\.5 [0-4]\.5$/);
@@ -58,8 +58,9 @@ describe('cenas do tabuleiro de Matemática', () => {
     // distância entre A(1, 1) e B(5, 4)
     expect(Math.hypot(5 - 1, 4 - 1)).toBe(5);
     expect(fim('Geometria analítica')).toEqual(expect.arrayContaining(['4', '3', 'd² = 4² + 3²', 'd² = 25', 'd = 5']));
-    // quadrado da soma
-    expect(fim('Expressões numéricas e algébricas')).toEqual(expect.arrayContaining(['(a + b)²', '= a² + 2ab + b²']));
+    // proporção: 2 copos de polpa para 3 de água; o dobro, 4 para 6
+    expect(fim('Razão e proporção')).toEqual(expect.arrayContaining(['2', '3', '4', '6', '× 2']));
+    expect(2 / 3).toBe(4 / 6);
   });
 
   it('o seno dá a volta inteira e para em 60°, com a altura à vista nos dois desenhos', () => {

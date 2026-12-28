@@ -15,7 +15,7 @@ for (const id of ids) {
     const f = join(D, 'figuras', id + (i ? '-' + (i + 1) : '') + '.mjs');
     if (!existsSync(f)) { if (d.folhas[i].fig?.tipo === 'svg' || !d.folhas[i].fig) { console.log(`${id}: falta ${f}`); process.exitCode = 1; } continue; }
     const m = await import(pathToFileURL(f).href);
-    d.folhas[i].fig = { tipo: 'svg', desc: m.desc, svgs: m.alturas.map((alt) => ({ alt, svg: m.desenho(alt) })) };
+    d.folhas[i].fig = { tipo: 'svg', ...(m.viva ? { viva: m.viva } : {}), desc: m.desc, svgs: m.alturas.map((alt) => ({ alt, svg: m.desenho(alt) })) };
   }
   if (confere) { if (JSON.stringify(d) !== antes) { console.log(`${id}: o JSON não está de acordo com o desenho (rode figuras_folha.mjs ${id})`); process.exitCode = 1; } continue; }
   writeFileSync(arq, JSON.stringify(d, null, 1) + '\n');

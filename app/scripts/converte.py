@@ -1412,6 +1412,46 @@ def marca_numero_print():
     return n
 
 
+CAIU_DESDE = '2020'    # provas de 2020 em diante (raio-x: dono, 09/11/2026)
+CAIU_MIN = 20          # a mesma régua de MIN_QUESTOES_PROVA (src/logica/hoje.ts): com menos que isto a prova não pesa
+
+
+def marca_caiu(m='mat'):
+    """"Tenho pouco tempo" no tabuleiro da Revisão (Aprovo do dono, 28/12/2026): quantas questões de cada capítulo caíram
+    em cada prova do catálogo, contadas no banco que o aluno vê. Vai em <m>/revisao/geral.json como `caiu`:
+    {"caps": [capítulos], "provas": {id do catálogo: [quantas em cada capítulo]}}. O conteúdo da questão leva ao capítulo do
+    tópico de mesmo id ou, sem ele, do primeiro tópico que o cita. Os números não aparecem em tela nenhuma."""
+    arq = os.path.join(DESTINO, m, 'revisao', 'geral.json')
+    g = ler(arq)
+    cap = {}
+    for t in g['topicos']:
+        for s in t['subs']:
+            cap.setdefault(s, t['capitulo'])
+    for t in g['topicos']:
+        if t['id'] in cap:
+            cap[t['id']] = t['capitulo']
+    caps = list(dict.fromkeys(t['capitulo'] for t in g['topicos']))
+    cat = {p['id'] for p in ler(CATALOGO_ARQ)['provas']}
+    cat_prova = {}
+    for pid in (os.listdir(FONTE_PROVAS) if os.path.isdir(FONTE_PROVAS) else []):
+        f = os.path.join(FONTE_PROVAS, pid, 'prova.json')
+        if os.path.exists(f):
+            cat_prova[pid] = ler(f).get('catalogoId')
+    provas = {}
+    for q in ler(os.path.join(DESTINO, m, 'banco.json')):
+        if any(q.get(k) for k in ('pendente', 'retirada', 'outraMateria', 'anuladaAprendice', 'indisponivel')) or q.get('origem') != 'prova':
+            continue
+        if str(q['ano'])[:4] < CAIU_DESDE or q['sub'] not in cap:
+            continue
+        pv = q.get('prova') or q.get('provaOficial')
+        pid = CATALOGO_ESCOLA.get(q['escola']) or (pv and (cat_prova.get(pv) or pv.rsplit('-', 1)[0])) or q['escola'].lower()
+        if pid in cat:
+            provas.setdefault(pid, [0] * len(caps))[caps.index(cap[q['sub']])] += 1
+    g['caiu'] = {'caps': caps, 'provas': {p: v for p, v in sorted(provas.items()) if sum(v) >= CAIU_MIN}}
+    gravar(arq, g)
+    return {p: sum(v) for p, v in g['caiu']['provas'].items()}
+
+
 def gera_indice_inicio():
     """Índice leve do Início (designer do Início + coordenação, 07/12/2026): só o que a Revisão de hoje precisa, para o
     Início não baixar o banco inteiro das 9 matérias. Por matéria, as questões que entram no banco do aluno (as mesmas
@@ -1476,6 +1516,8 @@ def main():
     relatorio['revisao'] = revisao.converte()
     print('revisão em slides', relatorio['revisao'])
     relatorio['revisao']['nomes_ajustados'] = aplica_ajustes_revisao()  # 20/11/2026: nome corrigido do tema também nos slides
+    relatorio['caiu_na_prova'] = marca_caiu()
+    print('questões por capítulo em cada prova (Tenho pouco tempo)', relatorio['caiu_na_prova'])
     relatorio['com_resolucao'] = marca_resolvidas()
     print('questões com resolução', relatorio['com_resolucao'])
     relatorio['treino_geral'] = treino_geral_novas()

@@ -1,4 +1,4 @@
-/** Cenas novas (função 8 da revisão): "Razão e proporção" (casa 4) e "Geometria espacial" (casa 18). Regras das cenas em motor.ts. */
+/** A cena da casa "Razão e proporção" (dono, 28/12/2026). Regras das cenas em motor.ts. */
 import { area, em, fracao, reta, risco, txt, type Cena } from './motor';
 
 const forte = { c: 'c-m c-mf' };
@@ -27,29 +27,3 @@ export const proporcao: Cena = {
       + arco(168, 18, em(s, 4.2, 4.6)) + txt((xe + xd) / 2, 193, '× 2', em(s, 4.3, 4.7), { ...forte, t: 22 });
   },
 };
-
-/** Geometria espacial (M11.6 e M11.1): o volume cresce camada por camada; cada camada é a base inteira */
-export const camadas: Cena = {
-  dur: 5.6,
-  legenda: 'Volume do prisma e do cilindro: área da base vezes a altura.',
-  desc: 'Uma camada de cubinhos, 4 por 3, tem 12. Outras quatro camadas iguais descem sobre ela. São 5 camadas de 12: 60 cubinhos.',
-  quadro: (s) => {
-    const W = 4, P = 3, H = 5, cx = 66, cy = 110, uz = 15.5;
-    const pt = (i: number, j: number, k: number) => `${(cx + 14.6 * i - 13 * j).toFixed(1)} ${(cy + 5.6 * i + 7 * j - uz * k).toFixed(1)}`;
-    const q4 = (a: string, b: string, c: string, d: string) => `M${a}L${b}L${c}L${d}Z`;
-    const cubo = (i: number, j: number, k: number, p: number) =>
-      area(q4(pt(i, j, k + 1), pt(i + 1, j, k + 1), pt(i + 1, j + 1, k + 1), pt(i, j + 1, k + 1)), p, 'c-a c-fio')
-      + area(q4(pt(i, j + 1, k), pt(i + 1, j + 1, k), pt(i + 1, j + 1, k + 1), pt(i, j + 1, k + 1)), p, 'c-a c-a2 c-fio')
-      + area(q4(pt(i + 1, j, k), pt(i + 1, j + 1, k), pt(i + 1, j + 1, k + 1), pt(i + 1, j, k + 1)), p, 'c-a c-a3 c-fio');
-    let q = '';
-    for (let k = 0; k < H; k++) {
-      const t = k ? 2.3 + (k - 1) * 0.38 : 0, cai = k ? em(s, t, t + 0.45) : 1, p = k ? em(s, t, t + 0.2) : 1;
-      for (let j = 0; j < P; j++) for (let i = 0; i < W; i++) q += cubo(i, j, k + (k ? 1.6 * (1 - cai) : 0), k ? p : em(s, 0.1 + (j * W + i) * 0.08, 0.35 + (j * W + i) * 0.08));
-    }
-    const l = em(s, 1.2, 1.6), hh = em(s, 3.9, 4.3);
-    return q + txt(66, 179, 4, l, { t: 24 }) + txt(121, 158, 3, l, { t: 24 }) + txt(16, 100, 5, hh, { ...forte, t: 24 })
-      + txt(224, 50, '1 camada', em(s, 1.6, 2.0), { c: 'c-r' }) + txt(224, 80, '4 × 3 = 12', em(s, 1.7, 2.1), { t: 27 })
-      + txt(224, 124, '5 camadas', em(s, 4.0, 4.4), { c: 'c-r' }) + txt(224, 156, '12 × 5 = 60', em(s, 4.5, 4.9), { ...forte, t: 29 });
-  },
-};
-

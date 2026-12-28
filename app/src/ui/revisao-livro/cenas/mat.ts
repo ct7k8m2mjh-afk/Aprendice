@@ -7,7 +7,7 @@ import { briotRuffini, combinatoria, doisDados, giroComplexo, matrizes, mediaNiv
 import { coneCilindro, elipse, euler, isometrias, piramide, razaoSegmento } from './mat-espacial';
 import { areaCirculo, triangulos } from './mat-geometria';
 import { financeira, meiaVida, numeracao, somaPA, teoriaConjuntos } from './mat-numeros';
-import { proporcao } from './mat-novas';
+import { proporcao } from './mat-proporcao';
 
 const rot = { c: 'c-r' }, forte = { c: 'c-m c-mf' };
 
@@ -42,23 +42,6 @@ const radiciacao: Cena = {
       + txt(x0 + 63, y0 + 150, 7, em(s, 2.3, 2.7), { t: 24 }) + txt(x0 - 15, y0 + 71, 7, em(s, 2.3, 2.7), { t: 24 })
       + txt(231, 78, '7 × 7 = 49', em(s, 2.7, 3.2))
       + raiz(184, 132, 30, em(s, 3.4, 3.9), 'c-l') + txt(218, 132, 49, em(s, 3.5, 3.9), forte) + txt(256, 132, '= 7', em(s, 3.7, 4.1), forte);
-  },
-};
-
-/** Expressões: o quadrado da soma em quatro partes */
-const expressoes: Cena = {
-  dur: 4.6,
-  legenda: 'O quadrado da soma tem quatro partes: a², b² e duas vezes ab.',
-  desc: 'Quadrado de lado a mais b dividido em quatro partes: a ao quadrado, b ao quadrado e dois retângulos a vezes b. Ao lado: a mais b, tudo ao quadrado, é igual a a ao quadrado mais 2ab mais b ao quadrado.',
-  quadro: (s) => {
-    const x = 27, y = 56, a = 72, b = 40;
-    return area(ret(x, y, a, a), em(s, 0.9, 1.4), 'c-a c-a2') + area(ret(x + a, y, b, a), em(s, 1.5, 2.0)) + area(ret(x, y + a, a, b), em(s, 2.0, 2.5)) + area(ret(x + a, y + a, b, b), em(s, 2.6, 3.1), 'c-a c-a2')
-      + risco(ret(x, y, a + b, a + b), em(s, 0, 0.7)) + reta(x + a, y, x + a, y + a + b, em(s, 0.5, 0.9), 'c-l c-fino') + reta(x, y + a, x + a + b, y + a, em(s, 0.5, 0.9), 'c-l c-fino')
-      + txt(x + a / 2, y - 9, 'a', em(s, 0.3, 0.7), { t: 24 }) + txt(x + a + b / 2, y - 9, 'b', em(s, 0.3, 0.7), { t: 24 })
-      + txt(x - 13, y + a / 2 + 7, 'a', em(s, 0.3, 0.7), { t: 24 }) + txt(x - 13, y + a + b / 2 + 7, 'b', em(s, 0.3, 0.7), { t: 24 })
-      + txt(x + a / 2, y + a / 2 + 9, 'a²', em(s, 1.0, 1.4)) + txt(x + a + b / 2, y + a / 2 + 8, 'ab', em(s, 1.6, 2.0), { t: 24 })
-      + txt(x + a / 2, y + a + b / 2 + 8, 'ab', em(s, 2.1, 2.5), { t: 24 }) + txt(x + a + b / 2, y + a + b / 2 + 8, 'b²', em(s, 2.7, 3.1), { t: 24 })
-      + txt(225, 98, '(a + b)²', em(s, 3.2, 3.7)) + txt(225, 140, '= a² + 2ab + b²', em(s, 3.8, 4.3), { ...forte, t: 23 });
   },
 };
 
@@ -116,7 +99,7 @@ const funcoes: Cena = {
   },
 };
 
-/** Introdução à Geometria plana (é a casa do tópico M09.1, Teorema de Pitágoras): os quadrados dos lados, com 3, 4 e 5 */
+/** Ângulos, Pitágoras e semelhança (M09.1, Teorema de Pitágoras): os quadrados dos lados, com 3, 4 e 5 */
 const pitagoras: Cena = {
   dur: 6.0,
   legenda: 'O quadrado da hipotenusa é a\u00a0soma dos quadrados dos catetos.',
@@ -190,13 +173,11 @@ const analitica: Cena = {
 export const CENAS_MAT: Readonly<Record<string, Cena>> = {
   'Conjuntos numéricos': conjuntos,
   'Radiciação': noMeio(radiciacao, 2.4, 0.5),
-  'Expressões numéricas e algébricas': expressoes,
   'Razão e proporção': proporcao,
   'Ângulos, Pitágoras e semelhança': pitagoras,
   'Introdução às funções': funcaoIntro,
   'Equações e sistemas': equacoes,
   'Funções': noMeio(funcoes, -3.2, -1),
-  'Introdução à Geometria plana': pitagoras,
   'Trigonometria': noMeio(trigonometria, 0, 8.6),
   'Geometria analítica': noMeio(analitica, -2.8, -9),
   'Teoria dos conjuntos': noMeio(teoriaConjuntos, 0, -2),

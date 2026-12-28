@@ -200,7 +200,7 @@ describe('busca no tabuleiro: sem acento, palavra inteira ou começo de palavra'
     expect(r.ativa).toBe(true);
     expect(r.casas.map((c) => c.nome)).toEqual(['Estatística']);
     expect(r.conj.has(casaDe(mi, 'Estatística').n)).toBe(true);
-    expect(buscaMateria(mi, 'GEOMETRIA').casas.map((c) => c.nome)).toEqual(['Introdução à Geometria plana', 'Geometria espacial', 'Geometria posicional e poliedros', 'Geometria analítica']);
+    expect(buscaMateria(mi, 'GEOMETRIA').casas.map((c) => c.nome)).toEqual(['Geometria espacial', 'Geometria posicional e poliedros', 'Geometria analítica']);
   });
   it('acha tópico pelo título e pelos termos de busca do índice (o termo achado vem junto)', () => {
     const r = buscaMateria(mi, 'radiano');

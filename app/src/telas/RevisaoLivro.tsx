@@ -3,7 +3,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type Keybo
 import { materia as infoMateria } from '../dados/materias';
 import { carregaFolhas, carregaLicao, useFolhas, useGeral, useIndiceRevisao, useLicao } from '../dados/revisao';
 import type { MateriaId } from '../dados/tipos';
-import { atualizaMateria, useMateriaEstado } from '../estado/loja';
+import { atualizaMateria, useEstado, useMateriaEstado } from '../estado/loja';
 import { agrupaPorCapitulo, alternaLido, type Capitulo, type TopicoGeral } from '../logica/revisaoGeral';
 import { textoFolha, type RegraFolha } from '../logica/folha';
 import {
@@ -19,9 +19,8 @@ import { Parada } from '../ui/revisao-livro/Parada';
 import { FolhaAbrindo, rotuloProximo, Topico, TopicoFalhou } from '../ui/revisao-livro/Topico';
 import { RegraCurta, Vespera } from '../ui/revisao-livro/Vespera';
 import { RevisaoGeralTela } from './RevisaoGeral';
-import { CURTOS, MateriaInteiraTela, poucoTempo } from './MateriaInteira';
-import { PROP } from '../propostas';
-import { agrupaEmAreas, areasDe, rotaMateria } from '../logica/materiaInteira';
+import { MateriaInteiraTela } from './MateriaInteira';
+import { agrupaEmAreas, areasDe, caminhoCurto, rotaMateria } from '../logica/materiaInteira';
 import '../estilo/livro.css';
 import '../estilo/folha.css';
 
@@ -56,6 +55,8 @@ export function RevisaoLivroTela() {
   const dados = useGeral(info?.ativa ? m : null);
   const ind = useIndiceRevisao(info?.ativa ? m : null);
   const est = useMateriaEstado(m);
+  const provas = useEstado().perfil?.provasAlvo;
+  const curto = useMemo(() => caminhoCurto(dados, est.livro, provas || []), [dados, est.livro, provas]);
   const escuro = usaTema();
 
   const caps: Capitulo[] = useMemo(() => (dados ? agrupaPorCapitulo(dados.topicos) : []), [dados]);
@@ -282,10 +283,10 @@ export function RevisaoLivroTela() {
   const desenha = (s: Spread) => (s.bloco ? <Parada key={s.id} s={s} marca={marca} /> : s.id === 'mapa' ? <Mapa key="mapa" /> : s.id === 'confira' ? <Confira key="confira" /> : <Vespera key="vespera" />);
   const nTop = topicos.length;
   /** o próximo tópico do livro; com "Tenho pouco tempo", o próximo de um capítulo aceso */
-  const depoisDe = (t: TopicoGeral): TopicoGeral | null => topicos.slice(topicos.indexOf(t) + 1).find((x) => !poucoTempo.on || x.capitulo === t.capitulo || CURTOS.has(x.capitulo)) || null;
+  const depoisDe = (t: TopicoGeral): TopicoGeral | null => topicos.slice(topicos.indexOf(t) + 1).find((x) => !curto || x.capitulo === t.capitulo || curto.has(x.capitulo)) || null;
   /** acabou o capítulo: o tabuleiro mostra a casa completa e o peão anda até o próximo capítulo que ainda falta (a carta e o botão falam do mesmo) */
   const fimDoCapitulo = (t: TopicoGeral) => {
-    const falta = (x: TopicoGeral) => x.capitulo !== t.capitulo && !est.geral?.[x.id]?.lido && (!poucoTempo.on || CURTOS.has(x.capitulo)), i = topicos.indexOf(t);
+    const falta = (x: TopicoGeral) => x.capitulo !== t.capitulo && !est.geral?.[x.id]?.lido && (!curto || curto.has(x.capitulo)), i = topicos.indexOf(t);
     const prox = topicos.slice(i + 1).find(falta) || topicos.slice(0, i).find(falta) || null;
     if (prox) atualizaMateria(m, (x) => ({ ...x, livro: abreTopico(x.livro, prox.id) }));
     nav(rotaMateria(m), { state: { acabou: t.capitulo } });
@@ -388,7 +389,7 @@ export function RevisaoLivroTela() {
               ? <Livro.Provider value={ctx}>{desenha(sp)}</Livro.Provider>
               : abrindo ? <FolhaAbrindo t={topico} cap={caps.find((c) => c.topicos.includes(topico))?.topicos || [topico]} area={areaDe(topico.capitulo)} lidos={(id) => !!est.geral?.[id]?.lido} />
               : !folhas ? <TopicoFalhou titulo={topico.titulo} area={areaDe(topico.capitulo)} /> : (() => { const cap = caps.find((c) => c.topicos.includes(topico))?.topicos || [topico]; return (
-                <Topico key={topico.id} t={topico} folhas={folhas} i={iFolha} cap={cap} area={areaDe(topico.capitulo)} proximo={depoisDe(topico)} fimDoCapitulo={PROP('fim') ? () => fimDoCapitulo(topico) : undefined} ferr={ferr} ganchos={ganchos} marca={marca} lidos={(id) => !!est.geral?.[id]?.lido}
+                <Topico key={topico.id} t={topico} folhas={folhas} i={iFolha} cap={cap} area={areaDe(topico.capitulo)} proximo={depoisDe(topico)} fimDoCapitulo={temMateria ? () => fimDoCapitulo(topico) : undefined} ferr={ferr} ganchos={ganchos} marca={marca} lidos={(id) => !!est.geral?.[id]?.lido}
                   ir={(id) => nav(id ? rl(id) : rs)} irFolha={(i) => nav(rl(topico.id, i ? { p: String(i + 1) } : {}))}
                   aoLer={() => { if (!est.geral?.[topico.id]?.lido) atualizaMateria(m, (x) => ({ ...x, geral: alternaLido(x.geral, topico.id) })); }} />
               ); })()}

@@ -9,6 +9,8 @@
 import { texto, seg, ret, ponto, caminho, plano } from './ferramentas.mjs';
 export const desc = 'À esquerda, um vaso com a parte de baixo larga, de base 50 centímetros quadrados, e a de cima estreita, de base 25. À direita, na mesma altura, o gráfico da altura da água pelo tempo: sobe devagar até 8 centímetros no minuto 4, fica parada até o minuto 6, com a torneira fechada, e sobe rápido até 16 centímetros no minuto 8.';
 export const alturas = [390, 360, 330, 300];
+/** a página toca esta figura (app/src/ui/revisao-livro/folha/FiguraViva.tsx) */
+export const viva = 'vaso';
 export const FIM = 8;
 /** altura da água, em cm, no minuto t */
 export const altura = (t) => (t <= 4 ? 2 * t : t <= 6 ? 8 : 8 + 4 * (t - 6));
@@ -37,5 +39,5 @@ export const desenho = (H, t = FIM) => {
   const nome = (x, y, s, c, a, q) => (q <= 0 ? '' : texto(x, y, s, { c, a, solto: true }).replace('<text', `<text style="opacity:${Math.min(1, q).toFixed(2)}"`));
   o += nome(X(2) + 16, Y(3) + 2, 'devagar', 'm sen', 'start', t - 1.6) + nome(X(5), Y(8) - 14, 'parada', 'm', 'middle', (t - 4.4) * 1.6) + nome(X(7) - 12, Y(12) - 2, 'rápido', 'm cos', 'end', (t - 6.6) * 1.6);
   o += texto(cx, y0 + 28, 'base 50 cm²') + texto(cx + e + 12, Y(12) + 7, 'base 25 cm²', { a: 'start', solto: true });
-  return (o + ponto(X(t), yn, t > 6 ? 'f-b2' : 'f-P', 8)).replace(/<text[^>]*><\/text>/g, ''); // o eixo deitado não leva nome: a unidade está ao lado do 8
+  return (o + ponto(X(t), yn, t <= 4 ? 'f-P' : t <= 6 ? 'f-A' : 'f-b2', 8)).replace(/<text[^>]*><\/text>/g, ''); // o eixo deitado não leva nome: a unidade está ao lado do 8
 };

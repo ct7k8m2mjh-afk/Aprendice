@@ -257,6 +257,8 @@ export interface ProgressoLivro {
   /** fichas que o aluno levou para a Folha de véspera ("Levar para a véspera"; Fichário, 22/12/2026): por chave
    *  (`chaveFicha`), se está na véspera e o momento da mudança. Campo novo e opcional. */
   vesp?: Record<string, { on: boolean; ts: number }>;
+  /** "Tenho pouco tempo" no tabuleiro (28/12/2026): ligado ou não, e quando mudou. Campo novo e opcional. */
+  curto?: { on: boolean; ts: number };
 }
 
 const obj = (x: unknown): Record<string, unknown> | null => (x && typeof x === 'object' && !Array.isArray(x) ? (x as Record<string, unknown>) : null);
@@ -311,6 +313,8 @@ export function normalizaLivro(x: unknown): ProgressoLivro {
   const vesp: NonNullable<ProgressoLivro['vesp']> = {};
   for (const [k, v] of Object.entries(obj(o.vesp) || {})) { const e = obj(v); if (k && e && typeof e.on === 'boolean' && tempo(e.ts)) vesp[k] = { on: e.on, ts: tempo(e.ts) }; }
   if (Object.keys(vesp).length) out.vesp = vesp;
+  const c = obj(o.curto);
+  if (c && typeof c.on === 'boolean' && tempo(c.ts)) out.curto = { on: c.on, ts: tempo(c.ts) };
   return out;
 }
 
@@ -340,6 +344,8 @@ export function mesclaLivro(a: unknown, b: unknown): ProgressoLivro {
   const vesp: NonNullable<ProgressoLivro['vesp']> = { ...(x.vesp || {}) };
   for (const [k, v] of Object.entries(y.vesp || {})) if (!vesp[k] || v.ts > vesp[k].ts) vesp[k] = v;
   if (Object.keys(vesp).length) out.vesp = vesp;
+  const curto = (y.curto?.ts || 0) > (x.curto?.ts || 0) ? y.curto : x.curto;
+  if (curto) out.curto = curto;
   return out;
 }
 
@@ -385,6 +391,10 @@ export function levaVespera(p: ProgressoLivro | undefined, chave: string, on: bo
   const b = base(p);
   if (!!b.vesp?.[chave]?.on === on) return b;
   return { ...b, vesp: { ...(b.vesp || {}), [chave]: { on, ts: agora } } };
+}
+/** Liga ou desliga "Tenho pouco tempo" (o tabuleiro só com as casas que mais caem). */
+export function trocaCurto(p: ProgressoLivro | undefined, on: boolean, agora = Date.now()): ProgressoLivro {
+  return { ...base(p), curto: { on, ts: agora } };
 }
 /** As fichas que estão na véspera, na ordem em que o aluno as levou. */
 export function fichasVespera(p: ProgressoLivro | undefined): string[] {
