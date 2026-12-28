@@ -6,8 +6,8 @@ export const desenho = (H) => {
   const col = (x, n, c) => Array.from({ length: n }, (_, i) => ret(x + 1, y0 - (i + 1) * h + 1.5, w, h - 3, c, 4)).join('');
   const y7 = y0 - 7 * h;
   return seg(xe - 6, y0 + 2, xe + 4 * p - 4, y0 + 2, 'f-ax') + seg(xd - 6, y0 + 2, xd + 4 * p - 4, y0 + 2, 'f-ax')
-    + [5, 8, 6, 9].map((n, i) => col(xe + i * p, n, i === 3 ? 'f-b2' : 'f-b0') + texto(xe + i * p + w / 2, y0 + 28, n, { c: 'm' + (i === 3 ? ' cos' : ''), solto: true })).join('')
+    + [5, 8, 6, 9].map((n, i) => col(xe + i * p, n, i === 3 ? 'f-b2' : 'f-b1') + texto(xe + i * p + w / 2, y0 + 28, n, { c: 'm' + (i === 3 ? ' cos' : ''), solto: true })).join('')
     + [7, 7, 7, 7].map((n, i) => col(xd + i * p, n, 'f-tri') + texto(xd + i * p + w / 2, y0 + 28, n, { c: 'm p', solto: true })).join('')
     + seg(xe - 6, y7, xd + 4 * p - 4, y7, 'f-pj') + texto((xe + xd + 4 * p - 10) / 2, y7 - 9, 'média 7', { c: 'm p', solto: true })
-    + texto(xe + 2 * p - 5, y0 + 62, 'soma 28', { c: 'm', solto: true }) + texto(xd + 2 * p - 5, y0 + 62, '7 · 4 = 28', { c: 'm', solto: true }).replace('7 · 4', '<tspan style="fill:var(--lv-sen)">7</tspan> · 4');
+    + texto(xe + 2 * p - 5, y0 + 62, 'soma 28', { c: 'm', solto: true }) + texto(xd + 2 * p - 5, y0 + 62, '7 · 4 = 28', { c: 'm p', solto: true });
 };
