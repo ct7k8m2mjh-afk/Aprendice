@@ -33,6 +33,14 @@ function le(no: Node, out: Sinal[] = [], sup = false): Sinal[] {
   if (el.matches?.('br')) { out.push({ ch: '\n' }); return out; }
   if (el.matches?.('svg')) { out.push({ ch: el.nextElementSibling?.textContent || ' ', peca: el }); return out; }
   if (el.matches?.('.sr')) return out;
+  // expoente com letra ("2ᵗ", "3ˣ⁺¹"): o motor o escreve com circunflexo e o leva junto com a base; sem isso o 2 voaria sozinho e a
+  // página mostraria, por um instante, uma conta que não existe (28/12/2026)
+  if (el.matches?.('sup') && [...(el.textContent || '')].some((c) => c.trim() && !SOBE[c])) {
+    const v: Sinal[] = []; el.childNodes.forEach((x) => le(x, v));
+    const um = /^[−+-]?[0-9a-zA-Z,]+$/.test(txt(v));
+    out.push({ ch: '^' }, ...(um ? v : [{ ch: '(' }, ...v, { ch: ')' }]));
+    return out;
+  }
   el.childNodes.forEach((x) => le(x, out, sup || !!el.matches?.('sup')));
   return out;
 }

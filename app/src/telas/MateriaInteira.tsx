@@ -1,4 +1,4 @@
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as TeclaReact } from 'react';
 import { materia as infoMateria } from '../dados/materias';
 import { carregaLicao, useGeral, useIndiceRevisao } from '../dados/revisao';
@@ -52,7 +52,10 @@ export function MateriaInteiraTela() {
   const temCurto = useMemo(() => !!capitulosCurtos(dados?.caiu, provas || []), [dados, provas]);
   const mi = useMemo(() => (ag && paradas ? montaMateria(ag, { geral: est.geral, livro: est.livro, paradas, curto }) : null), [ag, paradas, est.geral, est.livro, curto]);
   /** o aluno acabou de terminar este capítulo no livro: a casa dele se completa e o peão anda até a próxima */
-  const acabou = ((useLocation().state || {}) as { acabou?: string }).acabou || null;
+  const loc = useLocation(), nav = useNavigate();
+  const [acabou] = useState(() => ((loc.state || {}) as { acabou?: string }).acabou || null);
+  // a festa é uma vez só: recarregar a tela ou voltar pelo navegador não a repete
+  useEffect(() => { if (acabou) nav(loc.pathname + loc.search, { replace: true, state: null }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useTitulo(`A matéria inteira · Revisão de ${info?.nome || ''}`);
 
   const [focoN, setFocoN] = useState<number | null>(null);
@@ -63,6 +66,8 @@ export function MateriaInteiraTela() {
   const [resAberto, setResAberto] = useState(false);
   const [sel, setSel] = useState(-1);
   // depois de escolher um resultado da busca, o foco do teclado vai para o que foi escolhido (o tópico achado na carta ou a casa)
+  /** o link "Tenho pouco tempo" é redesenhado ao ser apertado: o foco do teclado volta para ele */
+  const focaLk = useRef(false);
   const focaDepois = useRef<{ n: number; top: string | null } | null>(null);
   const buscaRef = useRef<HTMLInputElement>(null), resRef = useRef<HTMLDivElement>(null), mainRef = useRef<HTMLDivElement>(null);
 
@@ -80,7 +85,7 @@ export function MateriaInteiraTela() {
   /** liga e desliga "Tenho pouco tempo"; a carta vai para onde o peão fica */
   const aoCurto = () => {
     atualizaMateria(m, (x) => ({ ...x, livro: trocaCurto(x.livro, !curto) }));
-    setFocoN(null); setAchado(null); setTroca((t) => t + 1);
+    setFocoN(null); setAchado(null); setTroca((t) => t + 1); focaLk.current = true;
   };
   const escolhe = (i: number) => {
     const it = itens[i]; if (!it) return;
@@ -88,6 +93,7 @@ export function MateriaInteiraTela() {
   };
   // a carta é remontada a cada troca: o foco só pode ir para ela depois de desenhada
   useEffect(() => {
+    if (focaLk.current) { focaLk.current = false; mainRef.current?.querySelector<HTMLElement>('.lv-ct-pe [aria-pressed]')?.focus({ preventScroll: true }); return; }
     const f = focaDepois.current; if (!f) return;
     focaDepois.current = null;
     const raiz = mainRef.current;

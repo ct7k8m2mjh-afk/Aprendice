@@ -93,10 +93,10 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, comeco
 
   /* veio do fim de um capítulo: o peão sai da casa terminada e pula para a próxima (mede a distância, como na abertura) */
   useEffect(() => {
-    if (!anda || !atual || !veio) return;
+    if (!atual || !veio) return;
     const el = (n: number) => tabRef.current?.querySelector<HTMLElement>(`.lv-casa[data-n="${n}"]`);
     const a = el(atual.n), d = el(veio.n), peao = a?.querySelector<SVGElement>('.lv-peao');
-    if (a && d && peao) {
+    if (anda && a && d && peao) {
       const sobe = parseFloat(getComputedStyle(a).getPropertyValue('--tb-sobe')) || 1;
       peao.style.setProperty('--x1', (d.offsetLeft - a.offsetLeft) / sobe + 'px'); peao.style.setProperty('--y1', (d.offsetTop - a.offsetTop) / sobe + 'px');
       peao.classList.add('lv-pula');

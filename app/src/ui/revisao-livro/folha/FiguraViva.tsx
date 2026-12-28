@@ -18,8 +18,9 @@ export function FiguraViva({ nome, desc, W, H }: { nome: string; desc: string; W
   const [t, setT] = useState(() => (reduz() ? v.FIM : 0));
   useEffect(() => {
     if (reduz()) return;
-    const t0 = performance.now() + ESPERA;
-    const passo = (a: number) => { const x = Math.max(0, Math.min(v.FIM, (a - t0) / 1000 / SEG_POR_MIN)); setT(x); if (x < v.FIM) id.current = requestAnimationFrame(passo); };
+    let t0 = performance.now() + ESPERA;
+    // com a abertura do site na frente, espera ela sair
+    const passo = (a: number) => { if (document.querySelector('.abertura:not(.sai)')) { t0 = a + ESPERA; id.current = requestAnimationFrame(passo); return; } const x = Math.max(0, Math.min(v.FIM, (a - t0) / 1000 / SEG_POR_MIN)); setT(x); if (x < v.FIM) id.current = requestAnimationFrame(passo); };
     id.current = requestAnimationFrame(passo);
     return () => cancelAnimationFrame(id.current);
   }, [v]);

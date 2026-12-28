@@ -51,6 +51,11 @@ describe('Assistir: a conta do exemplo', () => {
     expect(voos(['x = 5', '5 · 5 − 7 = 18\n2 · (5 + 4) = 18']).tirados).toEqual(['mesmo passo']);
     expect(voos(['S · $2^{2}$ = S · 4', '$\\frac{S}{2^{2}}$ = $\\frac{S}{4}$']).tirados).toEqual(['dois sentidos']);
   });
+  it('o expoente com letra anda junto com a base: nunca aparece "2 = 10 000/1 000" sem o t', () => {
+    const e = { p: '', passos: ['10 000 = 1 000 · $2^{t}$', '$2^{t}$ = $\\frac{10 000}{1 000}$ = 10', '$(2^{3})^{x − 1}$ = $2^{3x − 3}$'].map((conta) => ({ faz: 'Passe o 1 000 dividindo.', conta })) }, c = desenha(e), r = cortaExemplo(c, e.passos);
+    expect(r.roteiro.linhas.map((L) => L.texto).slice(0, 2)).toEqual(['10 000 = 1 000 · 2^t', '2^t = (10 000)/(1 000) = 10']);
+    for (const p of c) for (const s of p.querySelectorAll('sup')) expect(s.closest('[data-i]')!.textContent!.length, p.textContent!).toBeGreaterThan(s.textContent!.length);
+  });
   it('matriz, binomial e expoente com fração são uma peça só; o risco do cancelamento fica na parte certa', () => {
     const e = { p: '', passos: [{ faz: '', conta: '$\\frac{8 · 7 · 5!}{5!}$ = 8 · 7' }] }, c = desenha(e); cortaExemplo(c, e.passos);
     const r = [...c[0].querySelectorAll('.ra-risco')].map((x) => x.parentElement!.closest('[data-p]')!.getAttribute('data-p')); expect(r.sort()).toEqual(['d', 'n']);

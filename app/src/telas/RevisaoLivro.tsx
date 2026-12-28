@@ -135,9 +135,11 @@ export function RevisaoLivroTela() {
   const passoPag = useCallback((d: 1 | -1) => {
     if (!topico) return;
     if (spreads.length) { const n = Math.max(0, Math.min(spreads.length - 1, iSpread + d)); if (n !== iSpread) ir(spreads[n].id); return; }
-    const viz = topicos[topicos.indexOf(topico) + d];
+    // com "Tenho pouco tempo", a página vizinha é de um capítulo aceso, como no botão do pé
+    const i = topicos.indexOf(topico), serve = (x: TopicoGeral) => !curto || x.capitulo === topico.capitulo || curto.has(x.capitulo);
+    const viz = d > 0 ? topicos.slice(i + 1).find(serve) : topicos.slice(0, i).reverse().find(serve);
     if (viz) nav(rl(viz.id));
-  }, [topico, spreads, iSpread, ir, topicos, nav, rl]);
+  }, [topico, spreads, iSpread, ir, topicos, nav, rl, curto]);
   const avanca = (d: 1 | -1) => { if (ganchos.current?.avanca?.(d)) return; if (spreads.length) passoPag(d); };
 
   /* ---------- "Errei uma questão" ---------- */
@@ -284,13 +286,19 @@ export function RevisaoLivroTela() {
   const nTop = topicos.length;
   /** o próximo tópico do livro; com "Tenho pouco tempo", o próximo de um capítulo aceso */
   const depoisDe = (t: TopicoGeral): TopicoGeral | null => topicos.slice(topicos.indexOf(t) + 1).find((x) => !curto || x.capitulo === t.capitulo || curto.has(x.capitulo)) || null;
+  /** o próximo tópico que ainda falta em outro capítulo (dos acesos, com "Tenho pouco tempo") */
+  const queFalta = (t: TopicoGeral): TopicoGeral | null => {
+    const falta = (x: TopicoGeral) => x.capitulo !== t.capitulo && !est.geral?.[x.id]?.lido && (!curto || curto.has(x.capitulo)), i = topicos.indexOf(t);
+    return topicos.slice(i + 1).find(falta) || topicos.slice(0, i).find(falta) || null;
+  };
   /** acabou o capítulo: o tabuleiro mostra a casa completa e o peão anda até o próximo capítulo que ainda falta (a carta e o botão falam do mesmo) */
   const fimDoCapitulo = (t: TopicoGeral) => {
-    const falta = (x: TopicoGeral) => x.capitulo !== t.capitulo && !est.geral?.[x.id]?.lido && (!curto || curto.has(x.capitulo)), i = topicos.indexOf(t);
-    const prox = topicos.slice(i + 1).find(falta) || topicos.slice(0, i).find(falta) || null;
+    const prox = queFalta(t);
     if (prox) atualizaMateria(m, (x) => ({ ...x, livro: abreTopico(x.livro, prox.id) }));
     nav(rotaMateria(m), { state: { acabou: t.capitulo } });
   };
+  /** o botão do último capítulo do caminho: só diz "Terminar o livro" quando não falta mais nada */
+  const rotuloFim = (t: TopicoGeral) => (queFalta(t) ? 'Capítulo que falta' : topicos.every((x) => x.capitulo === t.capitulo || est.geral?.[x.id]?.lido) ? 'Terminar o livro' : 'Voltar ao tabuleiro');
   /** uma linha da lista da véspera: o nome da parada (ou do tópico) e a regra dela */
   const fichaInfo = (ch: string): { rot: string; para: string; regras: RegraFolha[] } | null => {
     const [tid, bid = ''] = ch.split(':'), t = porId.get(tid), rs1 = (regras[tid] || []).filter((x) => x.bloco === bid);
@@ -389,7 +397,7 @@ export function RevisaoLivroTela() {
               ? <Livro.Provider value={ctx}>{desenha(sp)}</Livro.Provider>
               : abrindo ? <FolhaAbrindo t={topico} cap={caps.find((c) => c.topicos.includes(topico))?.topicos || [topico]} area={areaDe(topico.capitulo)} lidos={(id) => !!est.geral?.[id]?.lido} />
               : !folhas ? <TopicoFalhou titulo={topico.titulo} area={areaDe(topico.capitulo)} /> : (() => { const cap = caps.find((c) => c.topicos.includes(topico))?.topicos || [topico]; return (
-                <Topico key={topico.id} t={topico} folhas={folhas} i={iFolha} cap={cap} area={areaDe(topico.capitulo)} proximo={depoisDe(topico)} fimDoCapitulo={temMateria ? () => fimDoCapitulo(topico) : undefined} ferr={ferr} ganchos={ganchos} marca={marca} lidos={(id) => !!est.geral?.[id]?.lido}
+                <Topico key={topico.id} t={topico} folhas={folhas} i={iFolha} cap={cap} area={areaDe(topico.capitulo)} proximo={depoisDe(topico)} fimDoCapitulo={temMateria ? () => fimDoCapitulo(topico) : undefined} rotuloFim={temMateria ? rotuloFim(topico) : undefined} ferr={ferr} ganchos={ganchos} marca={marca} lidos={(id) => !!est.geral?.[id]?.lido}
                   ir={(id) => nav(id ? rl(id) : rs)} irFolha={(i) => nav(rl(topico.id, i ? { p: String(i + 1) } : {}))}
                   aoLer={() => { if (!est.geral?.[topico.id]?.lido) atualizaMateria(m, (x) => ({ ...x, geral: alternaLido(x.geral, topico.id) })); }} />
               ); })()}

@@ -166,7 +166,12 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
 export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: Mesa }) {
   const ref = useRef<HTMLOListElement>(null), cx = useRef<HTMLDivElement>(null), tit = useRef<HTMLDivElement>(null), toc = useRef<Tocador | null>(null);
   const [st, setSt] = useState<EstadoToca | null>(null), n = e.passos.length, [move, setMove] = useState(false), vivo = move && !reduz();
-  const para = () => { toc.current?.para(); toc.current = null; setSt(null); };
+  const para = () => {
+    // o botão que o aluno apertou some: o foco do teclado vai para "Assistir"
+    const foca = !!tit.current?.contains(document.activeElement);
+    toc.current?.para(); toc.current = null; setSt(null);
+    if (foca) requestAnimationFrame(() => tit.current?.querySelector<HTMLElement>('.fo-toc-bt')?.focus({ preventScroll: true }));
+  };
   useLayoutEffect(() => {
     const q = ref.current?.previousElementSibling as HTMLElement | null;
     if (q) { q.style.height = ''; q.style.height = Math.max(1, Math.round((q.offsetHeight - 15) / 30 + .3)) * 30 + 15 + 'px'; }
@@ -188,7 +193,8 @@ export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: M
       if (ev.ctrlKey || ev.metaKey || ev.altKey || (a && (/^(INPUT|TEXTAREA)$/.test(a.tagName) || a.getAttribute('role') === 'slider'))) return;
       const dentro = !!a && (!!tit.current?.contains(a) || !!cx.current?.contains(a));
       if (ev.key === 'Escape' && ativo) { ev.preventDefault(); ac.current.para(); }
-      else if (ev.key === 'ArrowLeft' && (fim || k > 0) && (ativo || dentro)) { ev.preventDefault(); ac.current.ant(); }
+      // no primeiro passo, ← não faz nada: a seta só volta a virar a página do livro quando o exemplo acaba
+      else if (ev.key === 'ArrowLeft' && (ativo || (dentro && fim))) { ev.preventDefault(); if (fim || k > 0) ac.current.ant(); }
       // no último passo, → e espaço esperam o exemplo acabar: só depois a seta volta a virar a página do livro
       else if (ev.key === 'ArrowRight' && ativo) { ev.preventDefault(); if (k < n - 1) ac.current.prox(); }
       else if (ev.key === ' ' && ativo && a?.tagName !== 'BUTTON' && a?.tagName !== 'A') { ev.preventDefault(); if (k < n - 1) ac.current.prox(); }
