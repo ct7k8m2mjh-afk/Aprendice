@@ -11,5 +11,5 @@ export const desenho = (H) => {
     + cx(0, 8, 'f-tri', 'var(--tinta)') + cx(1, 8, 'f-tri', 'var(--tinta)') + cx(2, 5, 'f-b1', 'var(--folha)')
     + [0, 1].map((i) => texto(X(i) + w / 2 + g / 2, y + h / 2 + 8, '·', { c: 'm', solto: true })).join('')
     + [0, 1, 2].map((i) => texto(X(i), b + 30, vez[i], { c: i === 2 ? 'm p' : 'm' }) + texto(X(i), b + 60, por[i][0], {}) + texto(X(i), b + 90, por[i][1], {})).join('')
-    + texto(320, b + 120 + extra, '8 · 8 · 5 = 320 números', { c: 'm p' });
+    + texto(320, b + 120 + extra, '8 · 8 · 5 = 320 números', { c: 'm' }).replace('· 5 =', '· <tspan style="fill:var(--lv-sen)">5</tspan> =');
 };

@@ -10,7 +10,7 @@ export const desenho = (H) => {
   for (let i = 0; i < 2; i++) { const k = lig(.52, X[0], y0, X[1], y1(i), 'f-r', ...p1[i]); l += k.l; f += k.f; n += bola(X[1], y1(i), i); }
   for (let i = 0; i < 4; i++) {
     const mesma = i === 0 || i === 3, k = lig(.66, X[1], y1(i >> 1), X[2], y2(i), 'f-r', ...p2[i]); l += k.l; f += k.f; n += bola(X[2], y2(i), i % 2);
-    n += fracao(X[2] + 48, y2(i), p1[i >> 1][0], 5) + texto(X[2] + 70, y2(i) + 6, '·', { solto: true }) + fracao(X[2] + 92, y2(i), p2[i][0], 4) + texto(X[2] + 116, y2(i) + 6, '=', { solto: true }) + fracao(X[2] + 144, y2(i), prod[i], 20, { c: mesma ? 'p' : '' });
+    n += fracao(X[2] + 48, y2(i), p1[i >> 1][0], 5) + texto(X[2] + 70, y2(i) + 6, '·', { solto: true }) + fracao(X[2] + 92, y2(i), p2[i][0], 4) + texto(X[2] + 116, y2(i) + 6, '=', { solto: true }) + fracao(X[2] + 144, y2(i), prod[i], 20, { c: mesma ? (i ? 'cos' : 'sen') : '' });
   }
-  return l + f + circulo(X[0], y0, 6, 'f-A') + n + texto(X[1], 23, '1.ª bola', { c: 'l' }) + texto(X[2], 23, '2.ª bola', { c: 'l' }) + texto(X[2] + 96, 23, 'multiplique', { c: 'l' }) + (H >= 390 ? texto(320, H - 7, 'azul e azul ou laranja e laranja: some', { c: 'p' }) : '');
+  return l + f + circulo(X[0], y0, 6, 'f-A') + n + texto(X[1], 23, '1.ª bola', { c: 'l' }) + texto(X[2], 23, '2.ª bola', { c: 'l' }) + texto(X[2] + 96, 23, 'multiplique', { c: 'l' }) + (H >= 390 ? texto(320, H - 7, 'azul e azul ou laranja e laranja: some', {}).replace('azul e azul', '<tspan style="fill:var(--lv-sen)">azul e azul</tspan>').replace('laranja e laranja', '<tspan style="fill:var(--lv-cos)">laranja e laranja</tspan>') : '');
 };

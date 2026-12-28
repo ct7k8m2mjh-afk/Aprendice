@@ -8,5 +8,5 @@ export const desenho = (H) => {
   const lados = (x) => tri(x).map((p, i, t) => seg(...p, ...t[(i + 1) % 3])).join('');
   return area(tri(xa)) + circulo(xa, yb - r, r, 'f-arco') + lados(xa) + seg(xa, yb - r, xa, yb, 'f-cos') + ponto(xa, yb - r, 'f-A', 5) + texto(xa + 12, yb - r / 2 + 7, 'r', { c: 'm cos semh', a: 'start', solto: true })
     + circulo(xb, cy, R, 'f-arco') + area(tri(xb)) + lados(xb) + seg(xb, cy, xb + 3 * u, yb, 'f-cos') + ponto(xb, cy, 'f-A', 5) + texto(xb + 1.2 * u, cy - 6, 'R', { c: 'm cos semh', solto: true })
-    + texto(xa, yt, 'S = p · r', { c: 'm' }) + texto(xb - 12, yt, 'S =', { c: 'm', a: 'end' }) + fracao(xb + 36, yt - 7, 'a · b · c', '4 · R', { m: 36 });
+    + texto(xa, yt, 'S = p · #', { c: 'm' }).replace('#', '<tspan style="fill:var(--lv-cos)">r</tspan>') + texto(xb - 12, yt, 'S =', { c: 'm', a: 'end' }) + fracao(xb + 36, yt - 7, 'a · b · c', '4 · #', { m: 36 }).replace('#', '<tspan style="fill:var(--lv-cos)">R</tspan>');
 };

@@ -7,7 +7,7 @@
     "São os **juros sobre juros**: todo mês, a taxa vale sobre o valor que já tem os juros dos meses anteriores."
    ],
    "regra": {
-    "conta": "M = C · $(1 + i)^{t}$",
+    "conta": "M = [sen:C] · $(1 + i)^{t}$",
     "nota": "M é o montante, o valor final; C é o capital, o valor do começo; i é a taxa em decimal; t é o tempo, na mesma unidade da taxa."
    },
    "exemplo": {
@@ -15,15 +15,15 @@
     "passos": [
      {
       "faz": "Ponha na fórmula, com a taxa em decimal.",
-      "conta": "M = 1 000 · $(1 + 0,10)^{3}$"
+      "conta": "M = [sen:1 000] · $(1 + 0,10)^{3}$"
      },
      {
-      "faz": "Some primeiro. Depois, faça a potência: [n:1,10 · 1,10 · 1,10.]",
-      "conta": "$(1,10)^{3}$ = 1,331"
+      "faz": "Some primeiro. Depois, faça a potência.",
+      "conta": "$(1,10)^{3}$ =\n1,10 · 1,10 · 1,10 = 1,331"
      },
      {
       "faz": "Multiplique pelo capital.",
-      "conta": "M = 1 000 · 1,331\n= [r:1 331 reais]"
+      "conta": "M = [sen:1 000] · 1,331\n= [r:1 331 reais]"
      }
     ]
    },
@@ -76,8 +76,8 @@
     "tabela": {
      "cab": [
       "",
-      "simples",
-      "compostos"
+      "[sen:simples]",
+      "[cos:compostos]"
      ],
      "lin": [
       [
@@ -113,16 +113,16 @@
     "p": "1 000 reais por 2 anos a 10% ao ano: quanto a mais dão os compostos?",
     "passos": [
      {
-      "faz": "Simples: 2 anos de 10% somam 20%.",
-      "conta": "1 000 · (1 + 0,20) = 1 200"
+      "faz": "[sen:Simples]: 2 anos de 10% somam 20%.",
+      "conta": "1 000 · (1 + 0,20) = [sen:1 200]"
      },
      {
-      "faz": "Compostos: um fator por ano.",
-      "conta": "1 000 · $(1,10)^{2}$ = 1 210"
+      "faz": "[cos:Compostos]: um fator por ano.",
+      "conta": "1 000 · $(1,10)^{2}$ = [cos:1 210]"
      },
      {
       "faz": "Tire um do outro.",
-      "conta": "1 210 − 1 200 = [r:10 reais]"
+      "conta": "[cos:1 210] − [sen:1 200] = [r:10 reais]"
      }
     ]
    },
@@ -171,7 +171,7 @@
     "Para comparar, ache o **valor presente** de cada parcela: quanto ela vale hoje."
    ],
    "regra": {
-    "conta": "valor hoje = $\\frac{parcela}{(1 + i)^{t}}$",
+    "conta": "[sen:valor hoje] = $\\frac{parcela}{(1 + i)^{t}}$",
     "alta": true,
     "nota": "i é a taxa em decimal e t é quanto tempo falta para pagar a parcela, na mesma unidade da taxa. A **entrada**, paga hoje, não se divide."
    },
@@ -180,15 +180,15 @@
     "passos": [
      {
       "faz": "Leve a 1.ª parcela para hoje: falta 1 mês.",
-      "conta": "$\\frac{605}{1,10}$ = 550"
+      "conta": "$\\frac{605}{1,10}$ = [sen:550]"
      },
      {
       "faz": "Leve a 2.ª parcela: faltam 2 meses.",
-      "conta": "$\\frac{605}{(1,10)^{2}}$ = $\\frac{605}{1,21}$ = 500"
+      "conta": "$\\frac{605}{(1,10)^{2}}$ = $\\frac{605}{1,21}$ = [sen:500]"
      },
      {
       "faz": "Some: é o preço a prazo, em dinheiro de hoje.",
-      "conta": "550 + 500 = 1 050 reais"
+      "conta": "[sen:550] + [sen:500] = 1 050 reais"
      },
      {
       "faz": "Compare com 1 100 à vista.",

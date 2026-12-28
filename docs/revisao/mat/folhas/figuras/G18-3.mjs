@@ -17,9 +17,9 @@ export const desenho = (H) => {
   o += cone(X, yc, r, h, { cor: 'f-tri' }) + area([[X - r, yc], B, V], 'f-tc') + areaLivre(`M${(X - R).toFixed(1)} ${C[1].toFixed(1)}a${R} ${R} 0 1 1 ${2 * R} 0a${R} ${R} 0 1 1 ${-2 * R} 0Z`, 'f-tri') + cone(X, yc, r, h, { cor: '' }) + circulo(...C, R) + seg(X - r, yc, ...B) + seg(...V, ...O, 'f-pj');
   // os dois triângulos: VOB e VTC
   const u = [.6, .8], m = 11; // direção de V para B
-  o += seg(...C, ...T, 'f-sen') + seg(...V, ...C, 'f-cos') + lin([[T[0] - u[0] * m, T[1] - u[1] * m], [T[0] - u[0] * m - u[1] * m, T[1] - u[1] * m + u[0] * m], [T[0] - u[1] * m, T[1] + u[0] * m]]) + lin([[X + m, yc], [X + m, yc - m], [X, yc - m]]);
+  o += seg(...C, ...T, 'f-sen') + seg(...V, ...C).replace('class', 'style="stroke-width:5" class') + lin([[T[0] - u[0] * m, T[1] - u[1] * m], [T[0] - u[0] * m - u[1] * m, T[1] - u[1] * m + u[0] * m], [T[0] - u[1] * m, T[1] + u[0] * m]]) + lin([[X + m, yc], [X + m, yc - m], [X, yc - m]]);
   o += ponto(...C, 'f-A', 4) + ponto(...T, 'f-A', 4);
   const N = (x, y, n, c = 'm', a = 'middle') => texto(x, y, n, { c, a, solto: true });
-  o += N(X, V[1] - 9, 'V') + N(C[0] - 14, C[1] + 14, 'C', 'm semh') + N(T[0] + 10, T[1] - 4, 'T', 'm', 'start') + N(C[0] + R * .5, C[1] + R * .02 + 4, 'R', 'm sen semh') + N(X - r * (h - R) / h * .5 - 14, V[1] + (C[1] - V[1]) * .5 + 6, 'h − R', 'm cos', 'end') + N(X, yc + 21, 'O', 'm semh') + N(B[0] + 12, yc + 7, 'B', 'm', 'start') + N(X, H - 7, 'raio r = 6, altura h = 8', '') + N(X + r * .78 + 12, yc - h * .24, 'g = 10', '', 'start');
+  o += N(X, V[1] - 9, 'V') + N(C[0] - 14, C[1] + 14, 'C', 'm semh') + N(T[0] + 10, T[1] - 4, 'T', 'm', 'start') + N(C[0] + R * .5, C[1] + R * .02 + 4, 'R', 'm sen semh') + N(X - r * (h - R) / h * .5 - 14, V[1] + (C[1] - V[1]) * .5 + 6, 'h − R', 'm', 'end') + N(X, yc + 21, 'O', 'm semh') + N(B[0] + 12, yc + 7, 'B', 'm', 'start') + N(X, H - 7, 'raio r = 6, altura h = 8', '') + N(X + r * .78 + 12, yc - h * .24, 'g = 10', '', 'start');
   return o;
 };

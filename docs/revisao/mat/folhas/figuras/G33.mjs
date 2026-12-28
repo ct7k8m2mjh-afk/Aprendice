@@ -12,5 +12,5 @@ export const desenho = (H) => {
   s += seta(c, t - (t > 100 ? 62 : 34), c, t + h - 4 * r - 16, 'f-cos').replace('class="f-cos"', 'class="f-cos" style="stroke-width:3"').replace('<polygon ', '<polygon style="fill:var(--lv-cos)" ');
   s += texto(c, t - (t > 100 ? 73 : 45), 'o 14.º aluno tem de repetir', { c: 'm cos', solto: true });
   const y = 23 + 30 * Math.ceil((t + h + 26 - 23) / 30);
-  return s + texto(320, y, '13 cursos, com 1 aluno em cada', { c: 'm', solto: true });
+  return s + texto(320, y, '13 cursos, com 1 aluno em cada', { c: 'm sen', solto: true });
 };

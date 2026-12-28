@@ -10,6 +10,6 @@ export const desenho = (H) => {
   o += p.marcaY(1) + p.marcaY(-1) + texto(80, yo + 7, '0', { a: 'end', solto: true });
   o += fracao(p.X(T / 4), yb, 'π', '2') + texto(p.X(T / 2), yb + 7, 'π', { solto: true }) + fracao(p.X(3 * T / 4), yb, '3π', '2') + texto(p.X(T), yb + 7, '2π', { solto: true });
   o += texto(p.X(T / 4 + .1), yo - amp - 12, 'sen x', { c: 'm sen', a: 'middle', solto: true }) + texto(p.X(T) - 4, yo - amp - 12, 'cos x', { c: 'm cos', a: 'middle', solto: true });
-  if (H >= 270) o += seg(p.X(0) + 8, fim, p.X(T / 2) - 84, fim, 'f-arco') + seg(p.X(T / 2) + 84, fim, p.X(T) - 8, fim, 'f-arco') + ponta(p.X(0) + 7, fim, 180) + ponta(p.X(T) - 7, fim, 0) + texto(p.X(T / 2) , fim + 7, 'um período: 2π', { c: 'm p', solto: true });
+  if (H >= 270) o += seg(p.X(0) + 8, fim, p.X(T / 2) - 84, fim, 'f-ax') + seg(p.X(T / 2) + 84, fim, p.X(T) - 8, fim, 'f-ax') + ponta(p.X(0) + 7, fim, 180, 'f-setax') + ponta(p.X(T) - 7, fim, 0, 'f-setax') + texto(p.X(T / 2) , fim + 7, 'um período: 2π', { c: 'm', solto: true });
   return o;
 };

@@ -9,5 +9,5 @@ export const desenho = (H) => {
   o += bola(4, yA) + bola(5, yA) + bola(5, yA, 1) + bola(5, yA, 2) + bola(6, yA) + [2, 4, 5, 6, 8].map((v) => bola(v, pB)).join('');
   const s = (v, y, r) => seta(320, y, X(v), y) + `<text class="f-t t-p" x="${(320 + X(v)) / 2 + (v < 5 ? -6 : 6)}" y="${y - 7}" text-anchor="middle">${r}</text>`;
   o += s(2, pB - 68, '−3') + s(8, pB - 68, '+3') + s(4, pB - 38, '−1') + s(6, pB - 38, '+1');
-  return o + texto(320, pB + 28, 'média 5', { c: 'm' }) + texto(48, yA - 32, 'turma A', { c: 'm', a: 'start' }) + texto(592, yA - 32, 's ≈ 0,6', { c: 'm p', a: 'end' }) + texto(48, pB - 92, 'turma B', { c: 'm', a: 'start' }) + texto(592, pB - 92, 's = 2', { c: 'm p', a: 'end' });
+  return o + texto(320, pB + 28, 'média 5', { c: 'm' }) + texto(48, yA - 32, 'turma A', { c: 'm', a: 'start' }) + texto(592, yA - 32, 's ≈ 0,6', { c: 'm', a: 'end' }) + texto(48, pB - 92, 'turma B', { c: 'm', a: 'start' }) + texto(592, pB - 92, 's = 2', { c: 'm', a: 'end' });
 };
