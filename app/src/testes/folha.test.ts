@@ -11,6 +11,7 @@ import type { Licao } from '../logica/revisaoLivro';
 import type { RevisaoGeral } from '../logica/revisaoGeral';
 import { FIGURAS_VIVAS, svgDaFigura } from '../ui/revisao-livro/folha/figura';
 import { htmlFolha } from '../ui/revisao-livro/folha/html';
+import { temViva } from '../ui/revisao-livro/folha/FiguraViva';
 import { nomeCurto } from '../ui/revisao-livro/Topico';
 
 const REV = join(resolve(__dirname, '../../..'), 'docs/revisao');
@@ -47,6 +48,18 @@ describe('os arquivos das folhas (docs/revisao/FORMATO-LICAO.md)', () => {
   it('a figura pronta está de acordo com o arquivo que a desenha', () => {
     const r = spawnSync(process.execPath, [join(__dirname, '../../scripts/figuras_folha.mjs'), '--confere'], { encoding: 'utf-8' });
     expect(r.stdout + r.stderr).toBe('');
+  });
+});
+
+describe('a figura que se mexe', () => {
+  it('o desenho que a página toca é o mesmo que fez a figura pronta', () => {
+    const aqui = join(__dirname, '../ui/revisao-livro/folha/vivas');
+    for (const a of readdirSync(aqui)) expect(readFileSync(join(aqui, a), 'utf-8'), a).toBe(readFileSync(join(pasta, 'figuras', a), 'utf-8'));
+  });
+  it('toda figura marcada como viva existe no tocador, e nenhuma do tocador ficou sem página', () => {
+    const marcadas = FOLHAS.map(([, f]) => (f.fig as { viva?: string }).viva).filter(Boolean);
+    expect(marcadas).toEqual(['vaso']);
+    expect(FOLHAS.filter(([, f]) => (f.fig as { viva?: string }).viva && !temViva(f.fig))).toEqual([]);
   });
 });
 

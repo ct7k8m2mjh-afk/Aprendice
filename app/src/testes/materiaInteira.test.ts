@@ -8,10 +8,10 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { agrupaPorCapitulo, type Capitulo, type RevisaoGeral, type TopicoGeral } from '../logica/revisaoGeral';
 import {
-  agrupaEmAreas, anelTabuleiro, areasDe, buscaMateria, casaDaArea, estadoCasa, linhaEstado, montaMateria, progressoTopico, rotaMateria, topicoParaAbrir,
+  agrupaEmAreas, anelTabuleiro, areasDe, buscaMateria, caminhoCurto, capitulosCurtos, casaDaArea, estadoCasa, linhaEstado, montaMateria, progressoTopico, rotaMateria, topicoParaAbrir,
   topicoParaContinuar, AREAS_MAT, type AreaDef,
 } from '../logica/materiaInteira';
-import type { Licao, ProgressoLivro } from '../logica/revisaoLivro';
+import { mesclaLivro, normalizaLivro, trocaCurto, type Licao, type ProgressoLivro } from '../logica/revisaoLivro';
 import type { ProgressoGeral } from '../logica/revisaoGeral';
 
 const RAIZ = resolve(__dirname, '../../..');
@@ -48,7 +48,7 @@ describe('agrupamento dos capítulos do índice nas 6 áreas', () => {
   });
   it('o básico vem antes do que depende dele', () => {
     const pos = new Map(geralMat.topicos.map((t, i) => [t.id, i]));
-    for (const [antes, depois] of [['M09.5', 'G14'], ['M09.1', 'G15'], ['M08.6', 'M08.1'], ['M04.2', 'G07'], ['M05.2', 'G07'], ['M05.2', 'G08'], ['G05', 'M05.1'], ['M11.6', 'M11.1'], ['G22', 'G21']]) {
+    for (const [antes, depois] of [['M09.5', 'G14'], ['M09.1', 'G15'], ['M08.6', 'M08.1'], ['M04.2', 'G07'], ['M05.2', 'G07'], ['M05.2', 'G08'], ['G03', 'M04.1'], ['G04', 'M04.2'], ['G05', 'M05.1'], ['M11.6', 'M11.1'], ['G22', 'G21']]) {
       expect(pos.get(antes)!, `${antes} antes de ${depois}`).toBeLessThan(pos.get(depois)!);
     }
   });
@@ -127,11 +127,11 @@ describe('progresso por casa (estado do aluno, sem campo novo)', () => {
     expect(casaDe(mi, 'Conjuntos numéricos').estado).toBe('ok');
     expect(casaDe(mi, 'Conjuntos numéricos').feitos).toBe(6);
     expect(casaDe(mi, 'Matemática financeira')).toMatchObject({ estado: 'meio', feitos: 1 });
-    expect(casaDe(mi, 'Equações e sistemas')).toMatchObject({ estado: 'meio', feitos: 3, total: 4 });
+    expect(casaDe(mi, 'Equações e sistemas')).toMatchObject({ estado: 'meio', feitos: 5, total: 6 });
     expect(casaDe(mi, 'Trigonometria')).toMatchObject({ estado: 'meio', feitos: 0 });
     expect(casaDe(mi, 'Estatística').estado).toBe('novo');
     expect(mi.total.completos).toBe(1);
-    expect(mi.total.feitos).toBe(10);
+    expect(mi.total.feitos).toBe(12);
   });
 });
 
@@ -283,5 +283,60 @@ describe('rota', () => {
     expect(rotaMateria('mat')).toBe('/m/mat/geral/materia');
     // nenhum tópico do índice se chama "materia" (o endereço não cobre um tópico)
     expect(geralMat.topicos.some((t) => t.id === 'materia')).toBe(false);
+  });
+});
+
+describe('"Tenho pouco tempo" (Aprovo do dono, 28/12/2026)', () => {
+  const caiu = { caps: ['A', 'B', 'C', 'D'], provas: { enem: [6, 3, 1, 0], x: [0, 0, 10, 10] } };
+  it('os capítulos que mais caem, com cada prova-alvo pesando o mesmo; empate: a ordem de estudo', () => {
+    expect([...capitulosCurtos(caiu, ['enem'], 2)!]).toEqual(['A', 'B']);
+    // C: 0,1 + 0,5; A: 0,6; D: 0,5. A e C empatam em 0,6 e vence quem vem antes
+    expect([...capitulosCurtos(caiu, ['enem', 'x'], 3)!]).toEqual(['A', 'C', 'D']);
+    // o que nunca caiu não acende, mesmo sobrando lugar
+    expect([...capitulosCurtos(caiu, ['enem'])!]).toEqual(['A', 'B', 'C']);
+  });
+  it('prova-alvo sem questões no banco (ou nenhuma prova escolhida): vale o Enem; sem contagem, não há caminho curto', () => {
+    expect([...capitulosCurtos(caiu, ['nao-existe'], 2)!]).toEqual(['A', 'B']);
+    expect([...capitulosCurtos(caiu, [], 2)!]).toEqual(['A', 'B']);
+    expect(capitulosCurtos(undefined, ['enem'])).toBeNull();
+    expect(capitulosCurtos({ caps: ['A'], provas: {} }, ['enem'])).toBeNull();
+  });
+  it('só vale com o botão ligado, e a escolha fica no progresso do livro (a mudança mais recente vence)', () => {
+    const p0: ProgressoLivro = { t: { 'M10.4': { est: { porque: { e: 'ok', ts: 5 } } } }, ult: { id: 'M10.4', ts: 5 } };
+    expect(caminhoCurto({ caiu }, p0, ['enem'])).toBeNull();
+    const on = trocaCurto(p0, true, 10), off = trocaCurto(on, false, 20);
+    expect(on.t).toEqual(p0.t); expect(on.ult).toEqual(p0.ult);
+    expect(caminhoCurto({ caiu }, on, ['enem'])).toEqual(new Set(['A', 'B', 'C']));
+    expect(caminhoCurto({ caiu }, off, ['enem'])).toBeNull();
+    expect(normalizaLivro(JSON.parse(JSON.stringify(on))).curto).toEqual({ on: true, ts: 10 });
+    expect(normalizaLivro({ t: {}, curto: { on: 'sim', ts: 1 } }).curto).toBeUndefined();
+    expect(mesclaLivro(on, off).curto).toEqual({ on: false, ts: 20 });
+    expect(mesclaLivro(off, on).curto).toEqual({ on: false, ts: 20 });
+    expect(mesclaLivro(p0, on).curto).toEqual({ on: true, ts: 10 });
+  });
+  const curto = new Set(['Razão e proporção', 'Funções', 'Estatística']);
+  it('o peão vai até a primeira casa acesa que falta; quem já está numa casa acesa fica nela', () => {
+    expect(montaMateria(ag, { curto }).atual!.nome).toBe('Razão e proporção');
+    expect(montaMateria(ag, { curto, livro: { t: {}, ult: { id: 'M10.4', ts: 1 } }, paradas: PARADAS }).atual!.nome).toBe('Razão e proporção');
+    expect(montaMateria(ag, { curto, livro: { t: {}, ult: { id: 'M14.1', ts: 1 } } }).atual!.nome).toBe('Estatística');
+    const geral: ProgressoGeral = {}; idsDe('Razão e proporção').forEach((id) => { geral[id] = { lido: 1, ts: 1 }; });
+    const mi = montaMateria(ag, { curto, geral });
+    expect(mi.atual!.nome).toBe('Funções');
+    expect(topicoParaContinuar(mi, curto)!.capitulo).toBe('Funções');
+  });
+  it('acabou uma casa acesa: o próximo tópico é da próxima casa acesa, e não da vizinha', () => {
+    const geral: ProgressoGeral = {}; idsDe('Funções').forEach((id) => { geral[id] = { lido: 1, ts: 1 }; });
+    const ult = idsDe('Funções').at(-1)!, mi = montaMateria(ag, { curto, geral, livro: { t: {}, ult: { id: ult, ts: 1 } } });
+    expect(mi.atual!.nome).toBe('Funções');
+    expect(topicoParaContinuar(mi, curto)!.capitulo).toBe('Estatística');
+    expect(topicoParaContinuar(mi)!.capitulo).toBe('Exponenciais e logaritmos');
+  });
+  it('no conteúdo publicado: dez casas para o Enem e para toda prova com contagem, sempre com nomes do índice', () => {
+    let pub: RevisaoGeral | null = null;
+    try { pub = ler<RevisaoGeral>(join(RAIZ, 'app/public/conteudo/mat/revisao/geral.json')); } catch { return; }
+    if (!pub!.caiu) return;
+    expect(pub!.caiu.caps).toEqual(caps.map((c) => c.capitulo));
+    for (const [p, v] of Object.entries(pub!.caiu.provas)) { expect(v, p).toHaveLength(caps.length); expect(capitulosCurtos(pub!.caiu, [p])!.size, p).toBeLessThanOrEqual(10); }
+    expect([...capitulosCurtos(pub!.caiu, ['enem'])!].sort()).toEqual(['Análise combinatória', 'Equações e sistemas', 'Estatística', 'Funções', 'Geometria espacial', 'Matemática financeira', 'Probabilidade', 'Razão e proporção', 'Sequências numéricas', 'Áreas e polígonos'].sort());
   });
 });
