@@ -24,9 +24,9 @@ sustentou saiu ou foi trocado. As funções estão em `EQUIPE-DE-REVISAO.md`, na
 | Com o mouse no menu da esquerda, a roda não rolava a página | Volta a rolar | site todo |
 | Print da questão 171 do Enem 2024 cortado embaixo | Refeito da prova oficial | 1 questão |
 
-## Na página de aprovação (precisam do Aprovo do dono)
+## Aprovadas pelo dono em 28/12/2026 (as seis; na 6, a opção "Maior e com a cor do desenho")
 
-Grupo "Ideias dos revisores". O código está no ramo `revisao-propostas-27dez`, cada ideia ligada por `localStorage prop`.
+Grupo "Ideias dos revisores". Hoje no código do site; o desenho de cada uma está no `DESIGN.md`.
 
 1. `rev-ideia-assistir`: "Assistir" passo a passo. A solução fica na tela, cada passo para e espera "Próximo"; o botão só aparece nas 48 páginas em que algum termo muda de lugar.
 2. `rev-ideia-vaso`: a figura de "Uma história em gráfico" acontece: o vaso enche e a linha nasce junto.
@@ -38,11 +38,7 @@ Grupo "Ideias dos revisores". O código está no ramo `revisao-propostas-27dez`,
 **Teste cego antes de ir à página:** uma pessoa de fora viu antes e depois, sem explicação, e disse o que mudou. O que ela não entendeu ou estranhou foi
 corrigido na amostra: "Tenho pouco tempo" agora diz por que aquelas casas, e as apagadas continuam legíveis; no "Assistir", a linha 3x = 15 aparece e o 3
 passa dividindo; os dois tópicos que saem da casa 4 são mostrados na casa 8; a regra não encosta mais na borda e a cor vale também no quociente, na
-potência e na linha do log 6; o ponto do gráfico tem a cor do trecho. As folhas de amostra estão no ramo, em `docs/revisao-site/2026-12-27/amostra/`.
-
-**O que falta fazer se aprovar:** (1) escrever a conta do meio (como 3x = 15) nas outras páginas em que o texto diz e a conta pula; (4) a lista das casas sai das provas escolhidas pelo aluno, contada na conversão do conteúdo, e a escolha fica
-guardada; (5) mudar `geral.json`, `SUBTEMAS`, `materiaInteira.ts`, `cenas/mat.ts` e os testes de uma vez; (6) pintar página por página, com conferência,
-só o termo que tem a mesma cor na figura (lista de partida: 88 páginas).
+potência e na linha do log 6; o ponto do gráfico tem a cor do trecho.
 
 ## Guardado para a próxima rodada (bom, mas seis propostas já é o limite)
 
@@ -51,7 +47,7 @@ só o termo que tem a mesma cor na figura (lista de partida: 88 páginas).
 - "Regras do capítulo": a última aba junta as regras, e o aluno pode cobrir para lembrar. Antes, trocar as regras que dependem da figura.
 - Carta de capítulo com um tópico só: listar as páginas que há dentro (9 casas).
 - Sumário dentro do fichário. Antes, desenhar como a busca aparece nas seis divisórias.
-- Casa 18: base vezes altura no lugar do terço do cone.
+- Casa 18: base vezes altura no lugar do terço do cone. A cena já existe: `camadas`, em `app/src/ui/revisao-livro/cenas/mat-novas.ts` do commit cc991d91e.
 - Seis páginas repetem outra até 4 páginas depois (M12.3 p.3 e G13; M15.2 p.3 e G26; M16.1 p.2 e G24; M04.4 p.3 e G07; M14.4 e G22; M16.1 p.3 e G23). Tirar página é apagar conteúdo: precisa da palavra do dono.
 - Opiniões soltas dos nove revisores: `OPINIOES.md`, na mesma pasta.
 
