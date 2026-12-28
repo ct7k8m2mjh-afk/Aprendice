@@ -40,7 +40,16 @@ corrigido na amostra: "Tenho pouco tempo" agora diz por que aquelas casas, e as 
 passa dividindo; os dois tópicos que saem da casa 4 são mostrados na casa 8; a regra não encosta mais na borda e a cor vale também no quociente, na
 potência e na linha do log 6; o ponto do gráfico tem a cor do trecho.
 
+**Como ficou (28/12/2026):** a cor entrou em 180 páginas (2 a 3 agentes por página: quem pinta, quem confere e um revisor de fora no conjunto); a conta do
+meio entrou em 65. Em 18 páginas o próprio desenho teria de mudar de cor para cada cor ter um sentido só: ficaram com o desenho de antes e a mudança foi à
+página de aprovação (`rev-cor-um-sentido`; a versão pronta está no commit 9de54879b). O "Assistir" aparece em 52 páginas. O revisor de fora achou uma conta
+que aparecia sem o expoente por 1,8 s (M06.5 p.2) e mais nove pontos, todos corrigidos antes de publicar.
+
 ## Guardado para a próxima rodada (bom, mas seis propostas já é o limite)
+
+- "Assistir" em mais cerca de 19 páginas que dizem "Passe", "Isole" ou "Multiplique em cruz" e o motor ainda não reconhece (M09.1 p.1, M09.3 p.3, M09.5 p.1, G32 p.2, M05.5 p.2, G10 p.1).
+- Conta do meio que não coube no notebook: G01 p.3, M02.2 p.2, M02.5 p.2, M03.5 p.1, M05.2 p.1, G07 p.3, M13.4 p.1, M13.5 p.1, G32 p.1, M11.4 p.1.
+- Cor dentro de fração (só o numerador ou só o denominador): M14.5 p.2 é a que mais ganharia.
 
 - A conta errada riscada no Cuidado (56 páginas já dizem a conta errada em palavras).
 - A palavra que outra página explica abre um bilhete com a definição (198 de 290 páginas usam ao menos uma).
