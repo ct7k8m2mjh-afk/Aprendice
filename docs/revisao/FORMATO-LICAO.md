@@ -67,6 +67,7 @@ O dono escolheu "Maior e com a cor do desenho" (28/12/2026, `rev-ideia-regra`): 
 5. A marca vai por fora de `$…$`: `[sen:$a_{1}$]`. Se só um pedaço da fração tem cor, deixe a fração sem cor.
 6. Na figura, a linha que repete a conta pinta os mesmos termos: `<tspan style="fill:var(--lv-sen)">…</tspan>`.
 7. Figura em que a cor só enfeita ou marca a resposta não pede cor na regra.
+8. Se o desenho usa a mesma cor para duas coisas, não pinte a regra e não mude o desenho: cor de desenho é mudança visual, que o dono aprova antes.
 
 ## A figura
 Desenho próprio, em `figuras/<ID>.mjs`, com as peças de `figuras/ferramentas.mjs` (leia as notas dele). O arquivo exporta:
