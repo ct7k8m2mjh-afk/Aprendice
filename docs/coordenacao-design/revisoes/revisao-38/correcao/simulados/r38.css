@@ -1,0 +1,19 @@
+
+/* ===== rodada 38: só comportamento. Em repouso (sem dedo, sem mouse, sem foco) a tela é a mesma da rodada 30. ===== */
+/* S3 (selos escondidos fora do Tab com o ENEM aberto) é feito no programa, com o atributo inert: nenhuma regra de CSS, o desenho não muda. */
+/* S8: resultado que não está entre os 3 ingressos: o detalhe aparece sem a seta que aponta para um ingresso */
+html[data-r38] .r-det.sem-ingresso38::before { display: none; }
+/* S15a: o botão liso já afundava 1 px ao apertar, mas em corte seco: a descida entra na transição, com a duração das teclas (.12s) */
+html[data-r38] .liso { transition: filter .15s, background-color .15s, transform .12s ease; }
+/* S15b: os botões lisos que não respondiam ao toque (matéria, quantidade, linha da busca, X da busca, degrau da trilha) ganham o apertado do .liso: 1 px, .12s */
+html[data-r38] .mats button { transition: border-color .15s, box-shadow .15s, transform .12s ease; }
+html[data-r38] .qtd button { transition: background-color .15s, border-color .15s, transform .12s ease; }
+html[data-r38] :is(.sug button, .busca-x, .trilha li button) { transition: transform .12s ease; }
+html[data-r38] :is(.mats button, .qtd button, .sug button, .busca-x, .trilha li button):active { transform: translateY(1px); }
+/* S15b: o ponto do mapa acende no toque com o mesmo destaque que o mouse já acende */
+html[data-r38] .pino:active { z-index: 3; }
+html[data-r38][data-visual='cor'] .pino:not(.sel):active .p-cx { background: var(--forte); color: var(--folha); }
+html[data-r38][data-visual='cor'] .pino:not(.sel):active .p-cx em { background: var(--folha); color: var(--forte); }
+/* S15c: sem o clarão cinza do toque no campo, no mapa e nas áreas que recebem o clique dos botões; sem a espera do toque duplo nos botões */
+html[data-r38] :is(input, .mapa, .mapa path, .pinos, #c-busca, #c-corpo, #trilha, #b2, #b3, #b4) { -webkit-tap-highlight-color: transparent; }
+html[data-r38] :is(button, a, [role='radio']) { touch-action: manipulation; }
