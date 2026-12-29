@@ -105,8 +105,12 @@ export const dentro = ({ pts }: Area, x: number, y: number) => pts.reduce((s, [x
 /* ---------- números e contas escritos */
 const js = (s: string) => s.replace(/[\u2009\u00a0\u202f]/g, '').replace(/·|×/g, '*').replace(/−/g, '-').replace(/,/g, '.').replace(/²/g, '**2').replace(/³/g, '**3');
 const NUM = '\\d+(?:[\\u2009\\u00a0\\u202f]\\d{3})*(?:,\\d+)?';
-/** toda igualdade só com números: [o texto, o que está escrito, o que a conta dá] */
-export const igualdades = (s: string): [string, number, number][] => [...s.matchAll(new RegExp(`(\\(?−?${NUM}[²³]?\\)?(?:\\s*[·×+−]\\s*\\(?−?${NUM}[²³]?\\)?)+)\\s*=\\s*(−?${NUM})`, 'g'))].map((m) => [m[0], +js(m[2]), Function(`return ${js(m[1]).replace(/-(\d+(?:\.\d+)?)\*\*/g, '-1*$1**')}`)() as number]);
+/**
+ * Toda igualdade só com números: [o texto, o que está escrito, o que a conta dá]. Do outro lado do = pode vir outra conta, e aí
+ * cada passagem é conferida: "6 · 3² = 6 · 9 = 54" são duas igualdades.
+ */
+const CONTA = `\\(?−?${NUM}[²³]?\\)?(?:\\s*[·×+−]\\s*\\(?−?${NUM}[²³]?\\)?)`, faz = (s: string) => Function(`return ${js(s).replace(/-(\d+(?:\.\d+)?)\*\*/g, '-1*$1**')}`)() as number;
+export const igualdades = (s: string): [string, number, number][] => [...s.matchAll(new RegExp(`(${CONTA}+)(?=(\\s*=\\s*)(${CONTA}*))`, 'g'))].map((m) => [m[1] + m[2] + m[3], faz(m[3]), faz(m[1])]);
 /** os números escritos; "− 6" (com espaço) vale 6 ou −6 */
 export const numerosDe = (s: string): number[][] => [...s.matchAll(new RegExp(`(−\\s?)?(${NUM})`, 'g'))].map((m) => { const v = +js(m[2]); return m[1] === '−' ? [-v] : m[1] ? [v, -v] : [v]; });
 /** as linhas de texto do quadro: nomes na mesma base, lado a lado, lidos juntos ("S = 6 · 9 =" e "54 cm²") */

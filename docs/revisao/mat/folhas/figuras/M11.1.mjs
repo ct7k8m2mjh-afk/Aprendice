@@ -25,7 +25,7 @@ export const tx = (x, y, partes, op = {}) => {
   return texto(x, y, marca, op).replace(/\u0001(\d+)\u0002/g, (_, k) => {
     const p = partes[+k];
     if (typeof p === 'string') return p;
-    if (p.r) return `√<tspan text-decoration="overline">${p.r}</tspan>`;
+    if (p.r) return `<tspan style="font-size:1.32em">√</tspan><tspan dx="-1.6" text-decoration="overline">${p.r}</tspan>`; // a perna do √ sobe até a barra e encosta nela
     if (p.sub) return `<tspan dy="5" style="font-size:.7em">${p.sub}</tspan><tspan dy="-5">\u200a</tspan>`;
     return '';
   });

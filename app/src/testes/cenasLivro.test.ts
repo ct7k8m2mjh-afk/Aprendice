@@ -39,7 +39,7 @@ describe.each(CENAS)('%s', (_, C) => {
   const sinal = (x: number[] | string | number) => (Array.isArray(x) ? x : typeof x === 'number' ? [x] : numerosDe(x).map((v) => v[0]));
   const lidos = new Map<string, Quadro>(), le = (H: number, t: number) => { const s = svg(H, t); let q = lidos.get(s); if (!q) { if (lidos.size > 400) lidos.clear(); q = leQuadro(s); lidos.set(s, q); } return q; };
 
-  it('tamanho: de 4 a 6 momentos, até 20 s, frase de uma linha com até 38 letras', () => {
+  it('tamanho: de 4 a 6 momentos, até 26 s, frase de uma linha com até 38 letras', () => {
     expect(L.M.length).toBeGreaterThanOrEqual(T.MOMENTOS[0]); expect(L.M.length).toBeLessThanOrEqual(T.MOMENTOS[1]);
     expect(L.dur).toBeLessThanOrEqual(T.CENA);
     for (const m of L.M) {

@@ -17,7 +17,7 @@
  *         conta de quando o movimento do momento começa (já depois da espera) ou, com `depois`, de quando a outra acaba.
  *         Uma lista [{…}, {…}] move a mesma trilha mais de uma vez: cada item sai quando o anterior acaba.
  */
-export const LETRAS = 38, MOMENTOS = [4, 6], CENA = 20;
+export const LETRAS = 38, MOMENTOS = [4, 6], CENA = 26;
 /** frase e luz entram em 0,25 s; a espera é letras ÷ 24 (de 0,6 a 1,3 s); no fim, 0,8 s parado; no mínimo letras ÷ 13 na tela */
 export const ACENDE = 0.25, LER = 24, ESPERA = [0.6, 1.3], PARADA = 0.8, TELA = 13;
 /** no arrasto, o tempo parado pesa um quarto; o passo do relógio por quadro nunca passa de 0,05 s */

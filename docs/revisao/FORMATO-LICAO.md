@@ -103,7 +103,7 @@ export const linha = monta(roteiro, numeros);
 export const desenho = (H, E = linha.fim) => '…';                    // E: os valores do roteiro naquele instante
 ```
 - Ninguém escreve o segundo em que algo acontece: só durações, atrasos dentro do momento e valores finais. Os tempos saem de `figuras/tempo.mjs` (o cabeçalho explica `luz`, `sai`, `move`, `apos`, `depois`, `reto`).
-- De 4 a 6 momentos, até 20 s, frase de uma linha com até 38 letras e uma ideia só. A frase diz o que vai se mover; o resultado entra na frase junto com o desenho (pedaço com `com`).
+- De 4 a 6 momentos, até 26 s, frase de uma linha com até 38 letras e uma ideia só. A frase diz o que vai se mover; o resultado entra na frase junto com o desenho (pedaço com `com`).
 - Conta dentro do desenho à mão (`mao`); medidas e nomes com `texto`. A peça da vez fica mais forte (`acende`), sem contorno grosso, brilho nem sombra.
 - `node app/scripts/figuras_folha.mjs <ID>` grava o desenho e as frases no JSON e copia a cena para `app/src/ui/revisao-livro/folha/vivas/`. Os testes de todas as cenas: `CENA=<nome> npx vitest run src/testes/cenasLivro.test.ts`; os de uma só vão em `app/src/testes/cena-<nome>.test.ts`.
 
