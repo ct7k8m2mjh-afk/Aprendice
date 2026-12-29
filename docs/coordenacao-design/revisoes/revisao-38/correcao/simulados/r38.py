@@ -153,7 +153,8 @@ s = troca(s, r"""    const focaDepois = () => { const el = $('.pino', camada); i
              r"""    const focaDepois = () => { focoNoPino38 = true; focaPino38(); if (!palco.classList.contains('voando')) fimDoVoo38(); }; /* S9: o primeiro ponto visível; se o voo esconder o ponto, o foco volta no fim */""")
 s = troca(s, r"""if (s) { sobre(null); vaiUf(s.dataset.uf); if (ev.detail === 0) focaDepois(); return; }""",
              r"""if (s) { sobre(null); vaiUf(s.dataset.uf); focaDepois(); /* S9: também no clique do mouse; sem anel, porque não veio do teclado */ return; }""")
-s = troca(s, r"""if (p.dataset.uf === st.uf) return; vaiUf(p.dataset.uf); });""", r"""if (p.dataset.uf === st.uf) return; vaiUf(p.dataset.uf); if (porUf[p.dataset.uf]) focaDepois(); /* S9 */ });""")
+# (reconferência independente: mandar o foco ao ponto no toque/clique na ÁREA do estado acendia o anel de foco quando era o
+# primeiro gesto da visita, coisa que a tela antiga não mostrava. Essa parte do S9 foi retirada: a área do estado fica como era.)
 s = troca(s, r"""W = r.width; H = r.height; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); cancelAnimationFrame(voo); palco.classList.remove('voando'); const alvo = camAlvo(); pintaPinos(alvo); Object.assign(cam, alvo); aplica(); }).observe(palco);""",
              r"""const k38 = camada.contains(document.activeElement) ? document.activeElement.dataset.k : null; /* S9: quem estava com o foco num ponto continua com ele */
       W = r.width; H = r.height; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); cancelAnimationFrame(voo); palco.classList.remove('voando'); const alvo = camAlvo(); pintaPinos(alvo); Object.assign(cam, alvo); aplica();

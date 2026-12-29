@@ -129,7 +129,7 @@ T.S9 = async (b, qual) => { const r = []; let ok = true;
     r.push(`c) clique do mouse no selo de MG: foco em ${e.a}, :focus-visible ${e.fv}, contorno "${e.anel}"`); if (!/pino/.test(e.a) || e.fv || e.anel !== 'none') ok = false;
     await page.evaluate(() => window.__mapa21.limpa()); await espera(page); const xy = await pontoDoEstado(page, 'RS'); await page.mouse.click(xy[0], xy[1]); await espera(page, 300);
     const e2 = await page.evaluate(() => { const a = document.activeElement; return { a: a === document.body ? 'BODY' : a.className, fv: a.matches(':focus-visible'), uf: window.__mapa21.estado().uf }; });
-    r.push(`clique do mouse no desenho do RS: uf=${e2.uf}, foco em ${e2.a}, :focus-visible ${e2.fv}`); if (!/pino/.test(e2.a) || e2.fv) ok = false; junta(qual, log); await page.context().close(); }
+    r.push(`clique do mouse no desenho do RS: uf=${e2.uf}, foco em ${e2.a}, :focus-visible ${e2.fv} (a área do estado fica como era: sem anel)`); if (e2.fv) ok = false; junta(qual, log); await page.context().close(); }
   return { ok, d: r.join(' | ') }; };
 
 T.S10 = async (b, qual) => { const { page, log } = await abre(b, qual); await page.fill('#q', 'ufu'); await page.waitForTimeout(60);

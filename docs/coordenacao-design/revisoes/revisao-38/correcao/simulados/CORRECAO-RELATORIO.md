@@ -127,3 +127,15 @@ Itens que a tarefa mandou não fazer, mantidos como estão:
 - Tema escuro, celular e tablet: fora do pedido, não abri.
 - Auditoria do Chrome DevTools (Lighthouse): proibida nesta tarefa.
 - `Começar`, `Continuar` e `Refazer` de verdade: na prévia só mostram a frase.
+
+## Depois da reconferência independente (coordenação de design, 29/12/2026)
+
+- O revisor de toque (que não fez a correção) achou uma mudança de aparência: tocar ou clicar na ÁREA de um estado, como
+  primeiro gesto da visita, acendia o anel de foco no primeiro ponto, coisa que a tela antiga não mostrava. A parte do S9
+  que mandava o foco ao ponto nesse caso foi retirada de `r38.py`; o teste S9 de `t38.cjs` passou a exigir "sem anel".
+- Conferido de novo: primeiro toque e primeiro clique na área de MG, MT, AM e RS, e no selo dos mesmos estados, em 1440
+  e 1280: 32 comparações de página inteira, 0 diferença (`conferencia/anel.cjs` e `anel-selo.cjs`).
+- `t38.cjs` final: S1 a S5 e S7 a S15 provados, regressão sem falha, 0 erro de página.
+- md5 final de `simulados-mapa-r38.html`: 7ec9cb24d8d4bd5e6d40fee67b2f582d.
+- Fica para o Aaron decidir (não é cópia do "apertado" de um irmão, é o destaque do mouse reaproveitado no dedo): com o
+  dedo encostado, o estado e o selo acendem como com o mouse, e o ponto do mapa inverte as cores.
