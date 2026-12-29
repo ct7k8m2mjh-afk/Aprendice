@@ -17,6 +17,8 @@ Em 21/12/2026 a API do Gemini recusava gerar imagens por um problema de cobranç
 
 Antes de cada tarefa visual, a sessão escolhe a ferramenta por esta tabela e diz em uma linha qual usou e por quê. Na dúvida, testa duas e fica com a que respeita melhor a identidade (cores, fontes, A do logo, giz lima). Base: testes com arquivos reais em 13/12/2026 (página "Ferramentas de design").
 
+**Referência antes de fazer (dono, 29/12/2026):** "quando você incrementar qualquer tipo de botao ou funcionalidade nova verifique conectores como referencia 21st, nano banana" e "COLOQUE ISSO NA REGRA DE TODAS AS SESSOES. BUSCAR REFERENCIAS ANTES DE FAZER E ESPECIFIQUE OS CONECTORES". Vale para todas as sessões, antes de começar; a regra está no `CLAUDE.md`.
+
 ## Obrigatórias
 
 | Quando | Ferramenta | Como |
@@ -33,7 +35,9 @@ Antes de cada tarefa visual, a sessão escolhe a ferramenta por esta tabela e di
 | Imagem pequena que precisa de alta resolução | Nano Banana 2 com a imagem como referência | Adobe `image_vectorize` (só para formas lisas; perde textura) | ampliar o PNG |
 | Logo e formas lisas em vetor | SVG do repositório (docs/identidade-visual) | Adobe `image_vectorize` | — |
 | Levar uma tela para o designer humano mexer | Figma (`html_to_figma`, variáveis) | — | — |
-| Ideias de comportamento (flashcards, sequência, teclado) | 21st `find` (grátis), só estrutura, nunca a aparência | — | 21st `create` (pago) |
+| **Botão, menu, campo, cartão, tocador, tela ou função nova: antes de fazer** | 21st `find` (grátis; `type: "component"` para peça solta), só estrutura e comportamento, nunca a aparência | Web (WebSearch) | 21st `create` (pago) |
+| **Traço à mão, textura ou primeira ideia de um visual: antes de fazer** | Nano Banana 2 (sem crédito no Google: conector Higgsfield, modelo `nano_banana_2`), uma imagem por ideia | — | gerar várias iguais |
+| **Jeito de ensinar ou de animar um conteúdo: antes de fazer** | Web (WebSearch e WebFetch): professores, simuladores, provas | — | — |
 | Lint rápido de cores fixas no código | 21st `check` | impeccable | — |
 | Post e capa de rede social | HTML próprio renderizado; Adobe Express só se o dono quiser editar lá (conferir fontes) | — | — |
 | Fontes | as do sistema (CLAUDE.md, princípio 8) | — | trocar sem aprovação |

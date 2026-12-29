@@ -2,6 +2,7 @@
 
 > **Regra em vigor — só computador, por enquanto (dono, 13/12/2026):** o trabalho no celular e no tablet está parado até o dono mandar retomar. Trabalhe e confira só no computador (1280 e 1440 px, claro e escuro). Nada de ajuste, design, conferência ou correção para celular ou tablet. Toda menção a 390, 768, celular ou tablet neste arquivo fica suspensa até lá.
 
+> **Referência antes de fazer (dono, 29/12/2026):** toda sessão, antes de criar botão, componente, tela, animação ou função nova, busca referência nos conectores: 21st (`find`), Nano Banana 2 (ou Higgsfield, modelo `nano_banana_2`) e web. A regra inteira está no `CLAUDE.md`.
 > **Ferramentas (dono, 13/12/2026):** antes de publicar mudança visual, auditoria do Chrome DevTools na tela alterada; ilustrações e imagens novas pelo Nano Banana 2; para o resto, escolher pelo guia `docs/design/ferramentas-por-tarefa.md` e dizer em uma linha qual ferramenta usou e por quê.
 
 > **Sessões e coordenação (22/12/2026; sem pull request: dono, 17/12/2026):** nenhuma sessão abre pull request. Sessão de código ou de visual trabalha no próprio ramo e entrega à coordenação geral, que junta ao `app-prototipo-completo`, confere a junção e publica (`docs/pedidos-do-dono.md`, 17/12; `CLAUDE.md`, "Sessões e coordenação"; `docs/coordenacao/LEIA.md`). O canal desta conta com a coordenação geral continua sendo `para-design.md` e `para-geral.md`, na branch `app-prototipo-completo`. Onde este arquivo mandar enviar código ou mudança visual direto ao `app-prototipo-completo` ou publicar na Vercel, vale essa regra.
