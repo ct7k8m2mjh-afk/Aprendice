@@ -1,0 +1,76 @@
+
+/* ===== rodada 39 (29/12/2026, pedido do Aaron): aluno novo sem "Suas provas", painel embaixo da caixa da busca e
+   "Meus resultados" vazio desenhado. Só vale com data-r39 na página. O aluno que já fez simulados só ganha o painel. ===== */
+
+/* --- painel embaixo da caixa da busca: só no Brasil inteiro, sem busca aberta. A posição de cima vem do programa (fim da caixa + 12 px) --- */
+.extra39 { position: absolute; z-index: 4; right: 16px; width: 352px; color: var(--tinta); animation: extra39-entra .28s ease-out both; }
+.extra39[hidden] { display: none; }
+/* opção B, aluno novo: a caixa fica só com a busca (o ENEM está no ingresso), sem sobra embaixo dela */
+html[data-r39] #c-corpo:empty { display: none; }
+html[data-baixo='b'] .extra39 { right: 22px; } /* o ingresso é 12 px mais estreito que a caixa: inclinado, não passa dela */
+@keyframes extra39-entra { from { opacity: 0; transform: translateY(6px); } }
+
+/* opção A: os estados com prova, por região (a cor é a do mapa) */
+html[data-baixo='a'] .extra39 { padding: 16px 16px 14px; border-radius: 16px; background: var(--folha); box-shadow: 0 0 0 1px var(--linha), var(--sombra-alta); }
+.leg { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.leg li { display: grid; grid-template-columns: 114px minmax(0, 1fr); align-items: center; gap: 8px; }
+.leg-r { display: flex; align-items: center; gap: 9px; font: 600 15px/1.2 var(--fonte); color: var(--tinta); white-space: nowrap; }
+.leg-r::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 5px; background: color-mix(in oklab, var(--r) 42%, var(--folha)); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--r) 74%, var(--folha)); }
+.leg-u { display: flex; flex-wrap: wrap; gap: 6px; }
+.leg-u .chip { min-width: 44px; padding: 0 4px; }
+.leg-pe { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--linha); font-size: 15px; line-height: 1.3; color: var(--lapis); }
+@media (hover: hover) { .leg-u .chip:hover { border-color: color-mix(in oklab, var(--r) 74%, var(--folha)); background: color-mix(in oklab, var(--r) 16%, var(--folha)); } }
+.leg-u .chip:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+
+/* opção B: um ingresso com a prova sugerida (o mesmo papel dos ingressos de "Meus resultados") */
+.ing39 { --bi-borda: color-mix(in srgb, #4A3A1E 15%, var(--folha)); --bi-borda-f: color-mix(in srgb, #4A3A1E 28%, var(--folha));
+  position: relative; border: 1px solid var(--bi-borda); border-radius: 18px; background: var(--folha); transform: rotate(-.6deg); transform-origin: 50% 50%;
+  box-shadow: 0 1px 1px rgb(var(--som) / .06), 0 10px 18px -8px rgb(var(--som) / .2), 0 34px 48px -28px rgb(var(--som) / .42); }
+.ing-c { padding: 20px 22px 20px; }
+.ing-rot { font: 600 15px/1.3 var(--fonte); color: var(--lapis); }
+.ing-nome { margin: 6px 0 0; font: 800 28px/1.05 var(--titulo); letter-spacing: -.035em; }
+.ing-parte { margin-top: 4px; font: 700 18px/1.2 var(--titulo); letter-spacing: -.02em; }
+.ing-mats { display: flex; align-items: center; gap: 5px; margin-top: 18px; font-size: 15px; line-height: 1.3; color: var(--lapis); }
+.ing-mats i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--m); }
+.ing-mats span { margin-left: 5px; }
+.ing-info { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; font-size: 16px; line-height: 1.3; color: var(--lapis); }
+.ing-info b { font-weight: 700; color: var(--tinta); }
+.ing-p { position: relative; padding: 16px 18px 18px; border-top: 2px dashed var(--bi-borda-f); border-radius: 0 0 17px 17px; background: color-mix(in srgb, var(--lima) 22%, var(--folha)); }
+.ing-p::before, .ing-p::after { content: ''; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: #EFE7D9; box-shadow: inset 0 0 0 1px var(--bi-borda); }
+.ing-p::before { left: -10px; clip-path: inset(0 0 0 50%); } .ing-p::after { right: -10px; clip-path: inset(0 50% 0 0); }
+.ing-ir { position: relative; width: 100%; min-height: 52px; padding: 0 52px; font-size: 17px; }
+.ing-ir .seta { position: absolute; right: 9px; top: 50%; width: 34px; height: 34px; margin-top: -17px; display: grid; place-items: center; border-radius: 10px; background: rgb(23 24 28 / .11); transition: transform .2s ease, background-color .2s; }
+.ing-ir .seta .ic { stroke-width: 2.4; }
+@media (hover: hover) { .ing-ir:hover .seta { background: var(--folha); transform: translateX(3px); } }
+
+/* --- "Meus resultados" antes do primeiro simulado: o ingresso em branco, com os próximos embaixo dele --- */
+html[data-r39] #palco { scroll-margin-top: 84px; }
+html[data-r39] #b4.solto.sem-res .res-area { margin-top: 24px; }
+.r-zero { --bi-borda: color-mix(in srgb, #4A3A1E 15%, var(--folha)); --bi-borda-f: color-mix(in srgb, #4A3A1E 28%, var(--folha));
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 184px; min-height: 188px; margin: 0 6px 18px 0; border: 1px solid var(--bi-borda); border-radius: 20px; background: var(--folha); color: var(--tinta);
+  transform: rotate(-.45deg); box-shadow: 0 1px 1px rgb(var(--som) / .06), 0 8px 16px -8px rgb(var(--som) / .16), 0 30px 46px -30px rgb(var(--som) / .4); }
+/* os próximos ingressos, ainda em branco, aparecem por baixo */
+.r-zero::before, .r-zero::after { content: ''; position: absolute; z-index: -1; inset: 0; border: 1px solid var(--bi-borda); border-radius: 20px; background: color-mix(in srgb, var(--folha) 62%, var(--papel)); }
+.r-zero::before { transform: translate(7px, 9px) rotate(.9deg); box-shadow: 0 6px 12px -8px rgb(var(--som) / .2); }
+.r-zero::after { z-index: -2; transform: translate(12px, 17px) rotate(1.7deg); background: color-mix(in srgb, var(--folha) 34%, var(--papel)); }
+.rz-corpo { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 26px 52px 28px 34px; border-radius: 19px 0 0 19px; background: var(--folha); }
+.rz-t { margin: 0; max-width: 20ch; font: 700 21px/1.2 var(--titulo); letter-spacing: -.02em; text-wrap: balance; }
+.rz-s { max-width: 40ch; margin-top: 8px; font: 400 17px/1.45 var(--fonte); color: var(--lapis); text-wrap: pretty; }
+.rz-ir { margin-top: 20px; }
+.rz-mats { flex: none; display: grid; grid-template-columns: repeat(3, auto); gap: 16px 24px; margin: 0; padding: 0; list-style: none; }
+.rz-mats li { display: grid; gap: 7px; min-width: 96px; }
+.rz-mats span { display: flex; align-items: center; gap: 8px; font: 600 15px/1.2 var(--fonte); color: var(--tinta); white-space: nowrap; }
+.rz-mats span::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--m); }
+.rz-mats i { height: 7px; border-radius: 999px; background: var(--s); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m) 22%, var(--folha)); }
+.rz-canhoto { position: relative; display: grid; place-content: center; justify-items: center; gap: 10px; border-left: 2px dashed var(--bi-borda-f); border-radius: 0 19px 19px 0; background: color-mix(in srgb, var(--lima) 16%, var(--folha)); color: var(--escuro); }
+.rz-canhoto::before, .rz-canhoto::after { content: ''; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--papel); box-shadow: inset 0 0 0 1px var(--bi-borda); }
+.rz-canhoto::before { top: -11px; clip-path: inset(50% 0 0 0); } .rz-canhoto::after { bottom: -11px; clip-path: inset(0 0 50% 0); }
+.rz-n { display: flex; align-items: flex-end; gap: 5px; }
+.rz-n i { width: 27px; height: 42px; border: 2px dashed color-mix(in srgb, var(--escuro) 46%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--folha) 55%, transparent); }
+.rz-n small { margin-left: 2px; font: 800 26px/1.1 var(--titulo); }
+.rz-canhoto em { font: 700 15px/1 var(--fonte); font-style: normal; }
+@media (max-width: 1360px) {
+  .r-zero { grid-template-columns: minmax(0, 1fr) 164px; } .rz-corpo { gap: 28px; padding: 26px 32px 28px 28px; } .rz-t { font-size: 20px; } .rz-mats { gap: 14px 18px; } .rz-mats li { min-width: 84px; }
+  html[data-baixo='a'] .extra39 { padding: 14px 12px 12px; } .leg li { grid-template-columns: 108px minmax(0, 1fr); gap: 8px; } .leg-r { gap: 7px; } .leg-r::before { width: 12px; height: 12px; border-radius: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .extra39 { animation: none; } .ing-ir .seta { transition: none; transform: none !important; } }
