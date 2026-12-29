@@ -1,0 +1,86 @@
+OK    C1 "x" inteiro e clicável com 1, 2, 3 e 4 tarefas (1440 e 1280)
+   antigo: falha | 1440/1t:ok(dentro=true,alvo=true,tit=ok,rolou=0,ficaram=0,canto=45x11) 1440/2t:ok(dentro=true,alvo=true,tit=ok,rolou=0,ficaram=1,canto=14x11) 1440/3t:FALHA(dentro=false,alvo=false,tit=ok,rolou=56,ficaram=3,canto=-45x11) 1440/4t:FALHA(dentro=false,alvo=false,tit=cortado,rolou=80,ficaram=4,canto=-69x11) 1280/1t:ok(dentro=true,alvo=true,tit=ok,rolou=0,ficaram=0,canto=67x11) 1280/2t:ok(dentro=true,alvo=true,tit=ok,rolou=0,ficaram=1,canto=34x11) 1280/3t:FALHA(dentro=false,alvo=true,tit=ok,rolou=0,ficaram=2,canto=-3x11) 1280/4t:FALHA(dentro=false,alvo=false,tit=ok,rolou=0,ficaram=4,canto=-27x11)
+   novo:   passa | 1440/1t:ok(dentro=true,alvo=true,tit=ok,rolou=0,ficaram=0,canto=45x11) 1440/2t:ok(dentro=true,alvo=true,tit=ok,rolou=0,ficaram=1,canto=14x11) 1440/3t:ok(dentro=true,alvo=true,tit=ok,rolou=0,ficaram=2,canto=11x11) 1440/4t:ok(dentro=true,alvo=true,tit=ok,rolou=0,ficaram=3,canto=11x11) 1280/1t:ok(dentro=true,alvo=true,tit=ok,rolou=0,ficaram=0,canto=67x11) 1280/2t:ok(dentro=true,alvo=true,tit=ok,rolou=0,ficaram=1,canto=34x11) 1280/3t:ok(dentro=true,alvo=true,tit=ok,rolou=0,ficaram=2,canto=11x11) 1280/4t:ok(dentro=true,alvo=true,tit=ok,rolou=0,ficaram=3,canto=11x11)
+OK    C2 "Marcar como feita" não rouba o foco 1,5 s depois
+   antigo: falha | campo="1" foco=.pz-feito cartão 1→0 FALHA fica no botão:ok calmo:ok
+   novo:   passa | campo="120" foco=#mt19-campo.mt19-campo cartão 1→0 fica no botão:ok calmo:ok
+OK    C3 toque duplo não aperta o botão que acabou de aparecer
+   antigo: falha | 1440 matéria→tema (bio):FALHA entrou bio|B04 1440 matéria→tema (ing):FALHA entrou ing|I04 "x" com 2:FALHA sobrou 0 Flashcards:FALHA rota  "Informar a data":FALHA {"aberto":true,"erro":true} Cancelar da data:FALHA reabriu Mudar:FALHA fechou sem pressa vale:ok três toques seguidos em "Passar para a questão":ok 1280 matéria→tema (bio):FALHA entrou bio|B04 1280 matéria→tema (ing):FALHA entrou ing|I04 "x" com 2:FALHA sobrou 0 Flashcards:FALHA rota  "Informar a data":FALHA {"aberto":true,"erro":true} Cancelar da data:FALHA reabriu Mudar:FALHA fechou sem pressa vale:ok três toques seguidos em "Passar para a questão":ok
+   novo:   passa | 1440 matéria→tema (bio):ok 1440 matéria→tema (ing):ok "x" com 2:ok Flashcards:ok "Informar a data":ok Cancelar da data:ok Mudar:ok sem pressa vale:ok três toques seguidos em "Passar para a questão":ok 1280 matéria→tema (bio):ok 1280 matéria→tema (ing):ok "x" com 2:ok Flashcards:ok "Informar a data":ok Cancelar da data:ok Mudar:ok sem pressa vale:ok três toques seguidos em "Passar para a questão":ok
+OK    C4a dedo na fileira zera a contagem e segura a passagem
+   antigo: falha | antes=0.30 com o dedo=0.30/0.30 depois de soltar=0.45
+   novo:   passa | antes=0.30 com o dedo=0.00/0.00 depois de soltar=0.15
+OK    C4b toque logo depois da troca automática não aciona a tarefa errada
+   antigo: falha | 150 ms depois: ACIONOU (rota q/mat|M01, cartão 0, feitas ); FALHA; 500 ms depois: ACIONOU (rota q/mat|M01, cartão 0, feitas ); FALHA
+   novo:   passa | 150 ms depois: ignorado; depois da janela: vale; 500 ms depois: ignorado
+OK    C4c passagem parada com o Início escondido (tela de destino aberta)
+   antigo: falha | cartão 1→0, contagem 0.04→0.19, foco na volta: BODY
+   novo:   passa | cartão 1→1, contagem 0.00→0.00, foco na volta: .pz-tecla.pz-tecla-mat.pz-tecla-g|Começar|visivel
+OK    C4d "reduzir movimento" ligado com a tela aberta pausa a passagem
+   antigo: falha | antes pausado=false; depois de ligar=false (botão false); abrindo já ligado=true
+   novo:   passa | antes pausado=false; depois de ligar=true (botão true); abrindo já ligado=true
+OK    C5a foco volta para o botão de onde o aluno saiu
+   antigo: falha | Continuar:FALHA .item-nav.nav-inicio.ativo.nav-destaque|Início|visivel; busca do topo:FALHA .item-nav.nav-inicio.ativo.nav-destaque|Início|visivel; menu lateral:FALHA .item-nav.nav-inicio.ativo.nav-destaque|Início|visivel; "Simulado" de prova sem simulado:FALHA .item-nav.nav-inicio.ativo.nav-destaque|Início|visivel; botão guardado escondido:FALHA BODY
+   novo:   passa | Continuar:ok; busca do topo:ok; menu lateral:ok; "Simulado" de prova sem simulado:ok; botão guardado escondido:ok
+OK    C5b Esc e Tab no "Meu perfil" e na lista do "+"
+   antigo: falha | Esc no perfil:FALHA BODY; Esc no "+":FALHA BODY; Tab para fora do perfil:FALHA painel aberto, foco BODY; Tab para fora do "+":FALHA lista aberta, foco .c33.c33-vai.c33-d||visivel; Shift+Tab para fora do "+":FALHA lista fechada, foco #in2-aba-unesp.in2-aba.on|Unesp|visivel
+   novo:   passa | Esc no perfil:ok; Esc no "+":ok; Tab para fora do perfil:ok; Tab para fora do "+":ok; Shift+Tab para fora do "+":ok
+OK    C5c 1º acesso: prova escolhida pelo teclado deixa o foco num alvo visível
+   antigo: falha | ENEM:FALHA BODY; Unesp:FALHA BODY; UFPR:FALHA BODY; Fuvest:ok 2027; busca UFRGS:FALHA BODY
+   novo:   passa | ENEM:ok 2025; Unesp:ok 2026; UFPR:ok 2026; Fuvest:ok 2027; busca UFRGS:ok Ver a prova
+OK    C5d abas das provas: setas, Home e End; painel com o nome da aba escolhida
+   antigo: falha | ids:FALHA {"on":"Fuvest","foco":"Fuvest","rot":"in2-aba-unesp","idOn":"","h1":"Fuvest","ids":"in2-aba-unesp,(sem id),(sem id)"}; ArrowLeft→ENEM:FALHA {"on":"Fuvest","foco":"Fuvest","rot":"in2-aba-unesp","idOn":"","h1":"Fuvest","ids":"in2-aba-unesp,(sem id),(sem id)"}; ArrowLeft→Unesp:FALHA {"on":"Fuvest","foco":"Fuvest","rot":"in2-aba-unesp","idOn":"","h1":"Fuvest","ids":"in2-aba-unesp,(sem id),(sem id)"}; ArrowLeft→Fuvest:FALHA {"on":"Fuvest","foco":"Fuvest","rot":"in2-aba-unesp","idOn":"","h1":"Fuvest","ids":"in2-aba-unesp,(sem id),(sem id)"}; ArrowRight→Unesp:FALHA {"on":"Fuvest","foco":"Fuvest","rot":"in2-aba-unesp","idOn":"","h1":"Fuvest","ids":"in2-aba-unesp,(sem id),(sem id)"}; End→Fuvest:FALHA {"on":"Fuvest","foco":"Fuvest","rot":"in2-aba-unesp","idOn":"","h1":"Fuvest","ids":"in2-aba-unesp,(sem id),(sem id)"}; Home→Unesp:FALHA {"on":"Fuvest","foco":"Fuvest","rot":"in2-aba-unesp","idOn":"","h1":"Fuvest","ids":"in2-aba-unesp,(sem id),(sem id)"}
+   novo:   passa | ids:ok; ArrowLeft→ENEM:ok; ArrowLeft→Unesp:ok; ArrowLeft→Fuvest:ok; ArrowRight→Unesp:ok; End→Fuvest:ok; Home→Unesp:ok
+OK    C5e "Meu perfil": Espaço abre o painel e não rola a página
+   antigo: falha | {"painel":false,"y":787,"papel":null,"exp":null} Enter abre=true
+   novo:   passa | {"painel":true,"y":0,"papel":"button","exp":"true"} Enter abre=true
+OK    C6 data informada vale só para a prova em que foi informada
+   antigo: falha | Unesp="Data da prova 45 semanas para a prova, em 7 de novembro de 2027 sua data Trocar a data" | Fuvest="Data da prova 45 semanas para a prova, em 7 de novembro de 2027 sua data Trocar a data" | ENEM="Data da prova 45 semanas para a prova, em 7 de novembro de 2027 sua data Trocar a data" | ENEM com data="Data da prova 46 semanas para a prova, em 14 de novembro de 2027 sua data Trocar a data" | de volta à Unesp="Data da prova 46 semanas para a prova, em 14 de novembro de 2027 sua data Trocar a data"
+   novo:   passa | Unesp="Data da prova 45 semanas para a prova, em 7 de novembro de 2027 sua data Trocar a data" | Fuvest="Data da prova a definir Informar a data" | ENEM="Data da prova a definir Informar a data" | ENEM com data="Data da prova 46 semanas para a prova, em 14 de novembro de 2027 sua data Trocar a data" | de volta à Unesp="Data da prova 45 semanas para a prova, em 7 de novembro de 2027 sua data Trocar a data"
+OK    C7 busca do topo acha provas e abas
+   antigo: falha | enem:FALHA Nada encontrado; fuvest:FALHA Nada encontrado; enem 2024:FALHA Nada encontrado; flashcards:FALHA Nada encontrado; flashcard:FALHA Nada encontrado; revisão:FALHA Nada encontrado; revisao:FALHA Nada encontrado; revisão do dia:FALHA Nada encontrado; simulados:FALHA Nada encontrado; simulado:FALHA sim/2026,sim/2025,sim/2024; estatísticas:FALHA Nada encontrado; configurações:FALHA Nada encontrado; unesp:ok(7); matemática:ok(9); mendel:ok(2); abre ENEM 2024:FALHA {"t":"","prova":"Unesp","abas":1}
+   novo:   passa | enem:ok(6); fuvest:ok(8); enem 2024:ok(1); flashcards:ok(1); flashcard:ok(1); revisão:ok(2); revisao:ok(2); revisão do dia:ok(1); simulados:ok(1); simulado:ok(9); estatísticas:ok(1); configurações:ok(1); unesp:ok(7); matemática:ok(9); mendel:ok(2); abre ENEM 2024:ok
+OK    C8 textos da meta no singular e campo "Outro" sem consertar o número
+   antigo: falha | meta 1:FALHA {"total":"92 de 1 questões","frase":"Meta da semana batida.","aviso":"Meta de 1 questões por semana."}; falta 1:FALHA "Faltam 1: uns 1 por dia até domingo."; 150 igual a antes:ok; "1000"→"100" ligado:FALHA; "1.5"→"15" ligado:FALHA; "-5"→"5" ligado:FALHA; "0"→"" desligado:FALHA; ""→"" desligado:ok; "150"→"150" ligado:ok; "7"→"7" ligado:ok; novo, meta 1:FALHA {"total":"0 de 1 questões","frase":"Dá uns 1 por dia."}
+   novo:   passa | meta 1:ok; falta 1:ok; 150 igual a antes:ok; "1000"→"1000" desligado:ok; "1.5"→"1.5" desligado:ok; "-5"→"-5" desligado:ok; "0"→"0" desligado:ok; ""→"" desligado:ok; "150"→"150" ligado:ok; "7"→"7" ligado:ok; novo, meta 1:ok
+OK    C9 Esc fecha o campo da data e as opções de "Mudar"
+   antigo: falha | data:FALHA fechado=false foco=#pz-data-campo.||visivel; meta:FALHA fechado=false foco=.mt17-op|150|visivel; meta, do campo:FALHA
+   novo:   passa | data:ok; meta:ok; meta, do campo:ok
+OK    C10 ?op=a, ?op=c e ?tela=simulados sem erro de página
+   antigo: falha | op=a: 2 erro(s), tela VAZIA FALHA; op=c: 2 erro(s), tela VAZIA FALHA; tela=simulados: 0 erro(s), tela inteira; op=b: 0 erro(s), tela inteira
+   novo:   passa | op=a: 0 erro(s), tela inteira; op=c: 0 erro(s), tela inteira; tela=simulados: 0 erro(s), tela inteira; op=b: 0 erro(s), tela inteira
+OK    C11 pista sem botões dentro de imagem (axe nested-interactive)
+   antigo: falha | {"n":1,"papel":"img","nome":"Pista de corrida com os seus resultados,","band":3}
+   novo:   passa | {"n":0,"papel":"group","nome":"Pista de corrida com os seus resultados,","band":3}
+OK    C12 busca do topo aberta trava o resto da página
+   antigo: falha | aberta: página travada=false; fechada: travada=false, foco .busca-btn; depois de abrir um resultado: travada=false; 4 passos de Tab ficam na busca: true,true,true,true
+   novo:   passa | aberta: página travada=true; fechada: travada=false, foco .busca-btn; depois de abrir um resultado: travada=false; 4 passos de Tab ficam na busca: true,true,true,true
+OK    C13 estatísticas: o menu lateral não herda "Voltar às estatísticas"
+   antigo: falha | aberta pelo menu lateral, a tela "Simulados" mostra o botão "Voltar às estatísticas"
+   novo:   passa | pelo menu: "Voltar ao Início" (volta para "Início"); pela bandeira: "Voltar às estatísticas"
+OK    C14 laços parados: plano pausado, fora da tela e com o Início escondido; bandeiras só com a pista na tela
+   antigo: falha | quadros por segundo do laço do plano: andando 60, pausado 60, de volta 60, plano fora da tela 11, de volta 23, tela de destino aberta 60, de volta 24; relógios de 1,2 s: no alto da página 1/1, com a pista na tela 1; bandeiras com teclado 3 de 3
+   novo:   passa | quadros por segundo do laço do plano: andando 60, pausado 0, de volta 60, plano fora da tela 0, de volta 23, tela de destino aberta 0, de volta 21; relógios de 1,2 s: no alto da página 0/0, com a pista na tela 1; bandeiras com teclado 3 de 3
+OK    C15 "Continue de onde parou": um quadro não muda o outro
+   antigo: falha | quadro A mudou para Química; quadro B recarregado mostra q/qui|Q04.3; quadro A recarregado mostra q/qui|Q04.3; sozinha recarregada mostra q/his|H04.2; chaves: aprendice-onde36-ativo
+   novo:   passa | quadro A mudou para Química; quadro B recarregado mostra q/cont; quadro A recarregado mostra q/qui|Q04.3; sozinha recarregada mostra q/his|H04.2; chaves: aprendice-onde36-ativo|/inicio/pro38.html|qa|
+OK    C16a botões que afundavam de estalo agora têm transição
+   antigo: falha | Começar: filter / 0.15s FALHA; Continuar (botão antigo): filter / 0.15s FALHA; Treinar: filter / 0.15s FALHA; Início do menu: background-color, color / 0.2s, 0.2s FALHA; Começar apertado: aos 40 ms matrix(1, 0, 0, 1, 0, 1), no fim matrix(1, 0, 0, 1, 0, 1) FALHA; voltar das estatísticas: all / 0s FALHA; provas do 1º acesso: background-color, border-color, color / 0.15s, 0.15s, 0.15s FALHA
+   novo:   passa | Começar: filter, transform / 0.15s, 0.12s; Continuar (botão antigo): filter, transform / 0.15s, 0.12s; Treinar: filter, transform / 0.15s, 0.12s; Início do menu: background-color, color, transform, box-shadow / 0.2s, 0.2s, 0.2s, 0.2s; Começar apertado: aos 40 ms matrix(1, 0, 0, 1, 0, 0), no fim matrix(1, 0, 0, 1, 0, 1); voltar das estatísticas: transform, box-shadow / 0.12s, 0.12s; provas do 1º acesso: background-color, border-color, color, transform / 0.15s, 0.15s, 0.15s, 0.15s
+OK    C16b itens do menu lateral respondem ao aperto (como o "Início")
+   antigo: falha | apertado: none; parado: none
+   novo:   passa | apertado: matrix(1, 0, 0, 1, 0, 1); parado: none
+OK    C16c no toque, nenhuma regra :hover fica valendo fora de @media (hover: hover)
+   antigo: falha | aparelho sem mouse=true; regras :hover soltas: 184 (ex.: .lado .marca .btn-ic:hover | .busca-btn:hover | .tema-seg button:hover | .cab-sec a:not(.btn):hover); regras passadas para dentro de @media: null; com mouse: 184 regras :hover soltas (no antigo 184), mexidas: 0
+   novo:   passa | aparelho sem mouse=true; regras :hover soltas: 0; regras passadas para dentro de @media: 184; com mouse: 184 regras :hover soltas (no antigo 184), mexidas: 0
+OK    C16d toque sem clarão cinza e sem espera do toque duplo
+   antigo: falha | {"Começar":"auto/rgba(0, 0, 0, 0.18)","Marcar":"auto/rgba(0, 0, 0, 0.18)","menu":"auto/rgba(0, 0, 0, 0.18)","Ver todas":"auto/rgba(0, 0, 0, 0.18)","ano":"auto/rgba(0, 0, 0, 0.18)","x":"auto/rgba(0, 0, 0, 0.18)"}
+   novo:   passa | {"Começar":"manipulation/rgba(0, 0, 0, 0)","Marcar":"manipulation/rgba(0, 0, 0, 0)","menu":"manipulation/rgba(0, 0, 0, 0)","Ver todas":"manipulation/rgba(0, 0, 0, 0)","ano":"manipulation/rgba(0, 0, 0, 0.18)","x":"manipulation/rgba(0, 0, 0, 0.18)"}
+OK    C17 tema escuro: "Boas-vindas ao Aprendice" e "Ver todas" legíveis
+   antigo: falha | "Ver todas": rgb(237, 238, 241), contraste 1.0:1 FALHA; "Boas-vindas ao Aprendice": rgb(237, 238, 241), contraste 1.1:1 FALHA; "Fazer o primeiro simulado": rgb(237, 238, 241), contraste 1.0:1 FALHA
+   novo:   passa | "Ver todas": rgb(23, 24, 28), contraste 15.3:1; "Boas-vindas ao Aprendice": rgb(23, 24, 28), contraste 13.6:1; "Fazer o primeiro simulado": rgb(23, 24, 28), contraste 15.3:1
+OK    C18 menu lateral sem nada para rolar deixa a página rolar
+   antigo: falha | menu com 0 px para rolar; overscroll-behavior: contain; arrasto de 160 px no menu rolou a página 0 px
+   novo:   passa | menu com 0 px para rolar; overscroll-behavior: auto; arrasto de 160 px no menu rolou a página 176 px
+
+CORREÇÕES: 28 de 28 testes falham no antigo e passam no novo; 0 fora do esperado

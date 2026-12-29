@@ -18,9 +18,9 @@ s = s[:a] + '''<title>Aba Início: correções da revisão, sem mudança de visu
 <meta name="claude:search" content="Protótipo clicável da aba Início de um site de estudos para vestibular, rodada 38. Correções da revisão de programação e de toque, sem mudança de visual: o x de cada tarefa do plano, o toque duplo nas matérias, a data de cada prova e a busca do topo, com o antes e o depois.">
 ''' + s[b:]
 a = s.index('  <div class="vit"><h3>Monte seu plano de estudos<small>'); b = s.index('  <div class="topo" id="topo">')
-s = s[:a] + '''  <div class="vit"><h3>Plano com 4 tarefas<small>a única diferença que aparece com a tela parada</small></h3><div class="vit-2">
-    <figure><img src="inicio/r38/x-antes.webp" width="1770" height="540" alt="O plano de estudos com quatro tarefas: a quarta tarefa aparece cortada na borda direita, sem o x de tirar, e o botão Adicionar não aparece."><b>Antes</b><span>Com 4 tarefas, o “x” da última ficava para fora e o “Adicionar” sumia.</span></figure>
-    <figure><img src="inicio/r38/x-depois.webp" width="1770" height="540" alt="O mesmo plano com quatro tarefas: todas aparecem inteiras, cada uma com o x de tirar."><b>Depois</b><span>As 4 tarefas cabem, cada uma com o seu “x”.</span></figure>
+s = s[:a] + '''  <div class="vit"><h3>Plano com 4 tarefas<small>a diferença que aparece com a tela parada</small></h3><div class="vit-2">
+    <figure><img src="inicio/r38/x-antes.webp" width="1770" height="540" alt="O cartão aberto de Biologia no plano com quatro tarefas: no canto de cima à direita não aparece o x de tirar a tarefa."><b>Antes</b><span>Com 4 tarefas, o “x” de tirar a tarefa ficava para fora do cartão.</span></figure>
+    <figure><img src="inicio/r38/x-depois.webp" width="1770" height="540" alt="O mesmo cartão de Biologia, agora com o x de tirar a tarefa inteiro no canto de cima à direita."><b>Depois</b><span>O “x” aparece inteiro, no canto do cartão.</span></figure>
   </div></div>
 ''' + s[b:]
 a = s.index('<p class="nota" id="nota">'); b = s.index('</p>', a)

@@ -1,0 +1,49 @@
+
+/* ===================== rodada 38 (29/12/2026): correções de função e de toque, sem mudar o visual =====================
+   Nada aqui muda a tela parada no tema claro. Cada regra leva o número da correção. */
+
+/* C1: o cartão do plano corta o que passa dele sem virar uma área que rola (o foco no "x" não empurra mais o miolo) */
+html.r38 .in2.pz.nv .pc15 .bp-p { overflow: clip; }
+/* C1: o miolo do cartão ABERTO não passa da largura real do cartão (--bp-l38 vem de mede(), só quando o miolo passava:
+   3 e 4 tarefas). Os cartões fechados continuam com a largura de antes, sem nenhuma mudança. */
+html.r38 .bp-p[aria-current='true'] .bp-corpo { width: var(--bp-l38, var(--bp-l, 640px)); }
+/* na troca de cartão, a largura do que fecha só volta depois que o miolo dele acabou de sumir (.15s), para nada pular;
+   a transição da opacidade é a mesma de antes (fechado: .15s; aberto: .45s com .3s de espera) */
+html.r38 .bp-p .bp-corpo { transition: opacity .15s, width 0s .15s; }
+html.r38 .bp-p[aria-current='true'] .bp-corpo { transition: opacity .45s .3s, width 0s; }
+
+/* C16a: botões que já afundavam ao apertar, mas de estalo: a transição passa a incluir o que o :active deles muda,
+   com a duração que a mesma família já usa */
+/* Começar, Continuar e Treinar: o :active desce 1 px; as teclas (.pz-tecla) usam transform .12s ease */
+html.r15:where(.r38) .in2.pz.nv :is(.nv-cont, .op, .d14) .pz-tecla:where(.pz-tecla-mat, .bq-tecla, .pz-tecla-g):where(:not(.t28-volta, .bv17-bt, .pz-tecla-p)) { transition: filter .15s, transform .12s ease; }
+/* Início do menu: o :active desce 1 px e muda a sombra; o item já usa .2s no fundo e na cor */
+:where(html.r38) .lado .item-nav { transition: background-color .2s, color .2s, transform .2s; }
+:where(html.r38) .lado .item-nav.nav-destaque { transition: background-color .2s, color .2s, transform .2s, box-shadow .2s; }
+/* provas mais procuradas (1º acesso): o :active desce 1 px; a pílula já usa .15s */
+html.r38 .sp18 .sp17-lista button { transition: background-color .15s, border-color .15s, color .15s, transform .15s; }
+/* "Voltar ao Início" das estatísticas: a mesma tecla clara de "Ver todas", que usa transform e sombra em .12s */
+html.r38 .es29-volta { transition: transform .12s, box-shadow .12s; }
+
+/* C16b: itens do menu lateral sem resposta ao toque: o mesmo "apertado" do irmão "Início" (desce 1 px) */
+:where(html.r38) .lado .item-nav:active { transform: translateY(1px); }
+
+/* C16d: nos botões que têm "apertado" próprio, sai o clarão cinza do toque; em todos os botões e links, o toque não espera o toque duplo */
+html.r38 :is(.pz-tecla, .pz-feito, .sp17-lista button, .mt17-op, .mt19-ok, .pv-todos, .pv17-bt, .pe17-bt, .ins20, .es29-volta, .es29-seta, .s9-m, .s9-t, .lado .item-nav) { -webkit-tap-highlight-color: transparent; }
+:where(html.r38) :where(a, button, [role='button'], [role='link'], [role='tab'], [role='option']) { touch-action: manipulation; }
+
+/* C17: tema escuro, só a leitura. Estes textos ficam sobre fundo claro também no tema escuro e herdavam a letra clara */
+html.r38[data-theme='dark'] .in2.pz.nv .nv-cont.bv17 #nv-cont-t, html.r38[data-theme='dark'] .in2.pz.nv .nv-cont.bv17 #nv-cont-t .t2 { color: #17181C; }
+html.r38[data-theme='dark'] .in2.pz.nv .pv-todos, html.r38[data-theme='dark'] .pv17-bt { color: #17181C; }
+
+/* C18: sem nada para rolar, o menu lateral deixa a rolagem de cima para baixo passar para a página (a classe vem de r38.js).
+   Só o eixo vertical muda: assim o menu continua na mesma camada de desenho (soltar os dois eixos mudava o serrilhado de 2 ícones). */
+html.r38 .lado-rolo.sem-rolo38 { overscroll-behavior-y: auto; }
+
+/* movimento reduzido: as transições acrescentadas na C16a não rodam; cada botão volta à transição que já tinha */
+@media (prefers-reduced-motion: reduce) {
+  html.r38 .bp-p .bp-corpo, html.r38 .bp-p[aria-current='true'] .bp-corpo { transition: none; }
+  html.r15:where(.r38) .in2.pz.nv :is(.nv-cont, .op, .d14) .pz-tecla:where(.pz-tecla-mat, .bq-tecla, .pz-tecla-g):where(:not(.t28-volta, .bv17-bt, .pz-tecla-p)) { transition: filter .15s; }
+  :where(html.r38) .lado .item-nav, :where(html.r38) .lado .item-nav.nav-destaque { transition: background-color .2s, color .2s; }
+  html.r38 .sp18 .sp17-lista button { transition: background-color .15s, border-color .15s, color .15s; }
+  html.r38 .es29-volta { transition: none; }
+}
