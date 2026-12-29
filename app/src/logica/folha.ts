@@ -26,7 +26,7 @@ export interface RegraFolha {
 /** figura desenhada pelo site a partir de poucos dados (folha/figura.ts) */
 export interface FigViva { tipo: string; ang?: number; [k: string]: unknown }
 /** figura pronta, em um ou mais tamanhos: entra a maior que couber na folha */
-export interface FigPronta { tipo: 'svg'; /** nome do desenho que a página toca ao abrir (folha/FiguraViva.tsx) */ viva?: string; desc: string; svgs: { alt: number; svg: string }[] }
+export interface FigPronta { tipo: 'svg'; /** nome do desenho que a página toca ao abrir (folha/FiguraViva.tsx) */ viva?: string; /** a cena que a página toca: nome do arquivo em figuras/ e vivas/ (folha/FiguraCena.tsx) */ cena?: string; /** as frases da cena, na ordem, com os números no lugar */ falas?: string[]; desc: string; svgs: { alt: number; svg: string }[] }
 export type FigFolha = FigViva | FigPronta;
 export interface ExemploFolha { p: string; passos: { faz: string; conta: string }[] }
 export interface Folha {
@@ -142,7 +142,7 @@ export function paragrafosDaFolha(f: Folha): string[] {
 export function camposDaFolha(f: Folha): string[] {
   const tab = (t?: TabFolha) => (t ? [t.tit || '', (t.cab || []).join(' '), ...t.lin.map((l) => l.join(' '))] : []);
   return [f.titulo, ...f.ideia, f.regra.conta || '', f.regra.txt || '', f.regra.nota || '', f.regra.lembrete || '', ...tab(f.regra.tabela), f.porque?.tit || '', ...(f.porque?.txt || []), f.porque?.conta || '',
-    ...tab(f.tabela), f.exemplo.p, ...f.exemplo.passos.flatMap((p) => [p.faz, p.conta]), ...(f.mais || []).flatMap((m) => [m.tit, m.txt]), f.cuidado].filter(Boolean);
+    ...tab(f.tabela), f.exemplo.p, ...f.exemplo.passos.flatMap((p) => [p.faz, p.conta]), ...(f.mais || []).flatMap((m) => [m.tit, m.txt]), f.cuidado, ...((f.fig as FigPronta | undefined)?.falas || [])].filter(Boolean);
 }
 /** "Não some os denominadores" vira "não some..." depois de "Cuidado:". Letra de conta ("A − B", "P(A)") e sigla ficam. */
 export const minuscula = (s: string): string => s.replace(/^[A-ZÀ-Ú](?=[a-zà-ú])|^[AOEÀÉ](?= [a-zà-ú]{2})/, (c) => c.toLowerCase());
@@ -183,6 +183,10 @@ export function validaFolha(x: unknown, onde = 'folha', figuras?: readonly strin
   else if (g.tipo === 'svg') {
     const p = g as FigPronta;
     if (!txtOk(p.desc)) er.push(`${onde}: figura sem descrição`);
+    if (p.cena !== undefined || p.falas !== undefined) {
+      if (!txtOk(p.cena) || !Array.isArray(p.falas) || p.falas.length < 4 || p.falas.length > 6 || !p.falas.every(txtOk)) er.push(`${onde}: cena sem nome ou sem as 4 a 6 frases`);
+      else for (const x of p.falas) if (x.length > 38 || /\*\*|[{}]|\[(?:sen|cos):/.test(x)) er.push(`${onde}: frase da cena com mais de 38 letras ou com marca ("${x}")`);
+    }
     if (!Array.isArray(p.svgs) || !p.svgs.length || p.svgs.some((s) => !txtOk(s.svg) || !(s.alt > 0) || s.alt % 30)) er.push(`${onde}: figura com altura fora da pauta (múltiplo de 30) ou sem desenho`);
     else if (p.svgs.some((s) => /<(?!\/?(?:g|path|line|circle|ellipse|rect|polygon|polyline|text|tspan)\b)|\son\w+=|href|style="[^"]*url/i.test(s.svg))) er.push(`${onde}: figura com peça que não é de desenho`);
   } else if (figuras && !figuras.includes(g.tipo)) er.push(`${onde}: figura "${g.tipo}" não existe`);

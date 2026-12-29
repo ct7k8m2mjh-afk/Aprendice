@@ -6,11 +6,13 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { podeGirar, svgDaFigura, alturaDaFigura, descricaoDaFigura, medidasDoCiclo } from './figura';
-import type { ExemploFolha, FigFolha, FigViva } from '../../../logica/folha';
+import type { ExemploFolha, FigFolha, FigPronta, FigViva } from '../../../logica/folha';
 import { reduz } from '../comum';
 import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
 import { FiguraViva, temViva } from './FiguraViva';
+import { FiguraCena, PE_CENA, temCena } from './FiguraCena';
+import { soltaVez, tomaVez } from './vez';
 import { Icone } from '../../Icone';
 
 /** nomes de classe da folha: todos levam o prefixo fo- */
@@ -112,21 +114,22 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
 /* ---------- a figura ---------- */
 /**
  * A figura ocupa um número inteiro de pautas, no espaço que o resto da folha deixa. No ciclo com `gira`, o ponto P chega
- * andando pela circunferência ao abrir a folha, e o aluno pode arrastá-lo (ou usar as setas do teclado).
+ * andando pela circunferência ao abrir a folha, e o aluno pode arrastá-lo (ou usar as setas do teclado). A figura com cena
+ * (FiguraCena) guarda uma pauta no pé para a frase e os botões; nenhuma outra muda de altura.
  */
 export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */ c?: string }) {
   const ref = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null);
   const [t, setT] = useState<{ W: number; H: number } | null>(null);
-  const gira = podeGirar(f), alvo = (f as FigViva).ang || 0;
+  const gira = podeGirar(f), pe = temCena(f) ? PE_CENA : 0, alvo = (f as FigViva).ang || 0;
   const [ang, setAng] = useState(alvo);
   useLayoutEffect(() => {
     const fe = ref.current, fo = fe?.closest<HTMLElement>('.fo-folha');
     if (!fe || !fo) return;
     const resto = ([...fo.children] as HTMLElement[]).filter((e) => e !== fe && fe.compareDocumentPosition(e) & 4)
       .reduce((a, e) => a + e.offsetHeight + (e.classList.contains('fo-sec') ? 30 : 0), 0);
-    const H = Math.max(90, alturaDaFigura(f, fo.clientHeight - fe.offsetTop - resto - 10)), W = fe.clientWidth;
+    const H = Math.max(90, alturaDaFigura(f, fo.clientHeight - fe.offsetTop - resto - 10 - pe)), W = fe.clientWidth;
     setT((a) => (a && a.W === W && a.H === H ? a : { W, H }));
-  }, [f, M]);
+  }, [f, M, pe]);
   useEffect(() => {
     if (!gira || reduz()) { setAng(alvo); return; }
     const t0 = performance.now(), dur = Math.min(1500, 500 + alvo * 4); let id = 0;
@@ -145,9 +148,10 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
   };
   const P = gira && t ? (() => { const { cx, cy, Rr } = medidasDoCiclo(f as FigViva, t.W, t.H), a = ang * Math.PI / 180; return { x: cx + Rr * Math.cos(a), y: cy - Rr * Math.sin(a) }; })() : null;
   return (
-    <div className={kf('figura', c)} ref={ref} style={t ? { height: t.H } : { height: 90 }}>
+    <div className={kf('figura', c)} ref={ref} style={t ? { height: t.H + pe } : { height: 90 }}>
+      {t && pe > 0 && <FiguraCena key={(f as FigPronta).cena} f={f as FigPronta} W={t.W} H={t.H} />}
       {t && temViva(f) && <FiguraViva nome={(f as { viva: string }).viva} desc={descricaoDaFigura(f)} W={t.W} H={t.H} />}
-      {t && !temViva(f) && (
+      {t && !pe && !temViva(f) && (
         <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W} height={t.H} viewBox={`0 0 ${t.W} ${t.H}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
           onPointerDown={gira ? (e) => { e.currentTarget.setPointerCapture(e.pointerId); vira(e); } : undefined} onPointerMove={gira ? (e) => { if (e.buttons) vira(e); } : undefined}>
           <g dangerouslySetInnerHTML={{ __html: svgDaFigura(f, t.W, t.H, gira ? ang : undefined) }} />
@@ -166,10 +170,12 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
 export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: Mesa }) {
   const ref = useRef<HTMLOListElement>(null), cx = useRef<HTMLDivElement>(null), tit = useRef<HTMLDivElement>(null), toc = useRef<Tocador | null>(null);
   const [st, setSt] = useState<EstadoToca | null>(null), n = e.passos.length, [move, setMove] = useState(false), vivo = move && !reduz();
+  // a figura que começa a tocar encerra o exemplo, e o contrário (vez.ts)
+  const ac = useRef({ ant: () => {}, prox: () => {}, para: () => {} }), encerra = useRef(() => ac.current.para());
   const para = () => {
     // o botão que o aluno apertou some: o foco do teclado vai para "Assistir"
     const foca = !!tit.current?.contains(document.activeElement);
-    toc.current?.para(); toc.current = null; setSt(null);
+    toc.current?.para(); toc.current = null; setSt(null); soltaVez(encerra.current);
     if (foca) requestAnimationFrame(() => tit.current?.querySelector<HTMLElement>('.fo-toc-bt')?.focus({ preventScroll: true }));
   };
   useLayoutEffect(() => {
@@ -180,17 +186,18 @@ export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: M
       l.style.height = alt > 62 ? Math.ceil(alt / 30) * 30 + 'px' : '';
     });
     setMove(temMovimento([...ref.current!.children].map((l) => l.children[2] as HTMLElement), e.passos));
-    return () => { toc.current?.para(); toc.current = null; setSt(null); };
+    const v = encerra.current;
+    return () => { toc.current?.para(); toc.current = null; setSt(null); soltaVez(v); };
   }, [e, M]);
-  const vai = (k: number) => { if (!cx.current || !vivo) return; toc.current ||= abreTocador(cx.current, e.passos, setSt); toc.current.vai(Math.max(0, Math.min(n - 1, k))); };
+  const vai = (k: number) => { if (!cx.current || !vivo) return; tomaVez(encerra.current); toc.current ||= abreTocador(cx.current, e.passos, setSt); toc.current.vai(Math.max(0, Math.min(n - 1, k))); };
   const k = st ? st.k : -1, fim = k >= n, ativo = !!st && !fim;
   const ant = () => vai(fim ? n - 1 : k - 1), prox = () => vai(k + 1);
-  const ac = useRef({ ant, prox, para }); ac.current = { ant, prox, para };
+  Object.assign(ac.current, { ant, prox, para });
   useEffect(() => {
     if (!st) return;
     const f = (ev: KeyboardEvent) => {
       const a = ev.target as HTMLElement | null;
-      if (ev.ctrlKey || ev.metaKey || ev.altKey || (a && (/^(INPUT|TEXTAREA)$/.test(a.tagName) || a.getAttribute('role') === 'slider'))) return;
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || (a && (/^(INPUT|TEXTAREA)$/.test(a.tagName) || a.getAttribute('role') === 'slider' || a.closest('.fo-cena')))) return;
       const dentro = !!a && (!!tit.current?.contains(a) || !!cx.current?.contains(a));
       if (ev.key === 'Escape' && ativo) { ev.preventDefault(); ac.current.para(); }
       // no primeiro passo, ← não faz nada: a seta só volta a virar a página do livro quando o exemplo acaba

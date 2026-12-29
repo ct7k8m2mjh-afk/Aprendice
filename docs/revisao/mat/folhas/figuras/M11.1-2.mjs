@@ -1,22 +1,85 @@
-/** A caixa 6 × 3 × 2 e o cubo: em cada um, a diagonal do chão (terracota) e a que atravessa o sólido (azul). */
-import { texto, area } from './ferramentas.mjs';
-import { cav, caixa, lig, meio, reto3, tx } from './M11.1.mjs';
-export const desc = 'Uma caixa de medidas a, b e c e um cubo de aresta a. Nos dois, a diagonal do chão e a altura são os catetos de um triângulo retângulo; a hipotenusa é a diagonal que atravessa o sólido. No cubo, a do chão mede a vezes raiz de 2, e a de dentro, a vezes raiz de 3.';
-export const alturas = [270, 240];
-export const desenho = (H) => {
-  const yb = H >= 270 ? 235 : 205; let o = '';
-  const um = (P, a, b, c, nomes) => {
-    const q = caixa(P, a, b, c, { cor: 'f-q' }), A = P(0, 0, 0), B = P(a, b, 0), C = P(a, b, c), k = 16 / (P(1, 0, 0)[0] - P(0, 0, 0)[0]), d = Math.hypot(a, b);
-    return q.fundo + q.tras + area([A, B, C], 'f-tri') + q.frente + lig(A, B, 'f-cos') + lig(A, C, 'f-sen') + reto3(P, [a, b, 0], [-a / d, -b / d, 0], [0, 0, 1], k) + nomes(A, B, C, P);
-  };
-  const S = (x, y, s, c, a = 'middle') => (Array.isArray(s) ? tx : texto)(x, y, s, { c, a, solto: true });
-  o += um(cav(46, yb, 44), 6, 3, 2, (A, B, C, P) => {
-    const l = meio(P(6, 0, 0), B), e = meio(B, C);
-    return texto(P(3, 0, 0)[0], yb + 28, 'a = 6') + S(l[0] + 10, l[1] + 20, 'b = 3', '', 'start') + S(e[0] + 10, e[1] + 6, 'c = 2', '', 'start') + S(A[0] + 214, yb - 40, 'd', 'm cos semh') + S(A[0] + 200, yb - 102, 'D', 'm sen semh');
-  });
-  o += um(cav(420, yb, 128), 1, 1, 1, (A, B, C, P) => {
-    const l = meio(P(1, 0, 0), B), e = meio(B, C);
-    return texto(P(.5, 0, 0)[0], yb + 28, 'a') + S(l[0] + 10, l[1] + 20, 'a', '', 'start') + S(e[0] + 10, e[1] + 6, 'a', '', 'start') + S(A[0] + 96, yb - 36, ['a', { r: 2 }], 'm cos semh') + S(A[0] + 82, yb - 104, ['a', { r: 3 }], 'm sen semh');
-  });
+/**
+ * O CUBO QUE SE ABRE: um cubo de aresta 3 gira, abre a tampa, deita os lados e, visto de cima, vira a cruz de 6 quadrados.
+ * As faces são sempre as mesmas: cada uma gira em volta da aresta que a prende (dobradiça). O centímetro tem o mesmo tamanho
+ * do primeiro ao último quadro, e o chão só sai do lugar quando a câmera sobe, já com tudo deitado.
+ */
+import { MEIO, PA, base, texto, mao, some, seg } from './ferramentas.mjs';
+import { camera, gira, rad, pinta, centro, areaDaFace } from './solido.mjs';
+import { monta } from './tempo.mjs';
+export const cena = 'M11.1-2';
+export const desc = 'Um cubo de aresta 3 centímetros aberto e visto de cima: seis quadrados iguais, em forma de cruz. Cada um mede 9 centímetros quadrados. Ao lado, a conta da área total: S é 6 vezes a², ou seja, 6 vezes 9, que dá 54 centímetros quadrados.';
+export const alturas = [390, 360, 330, 300, 270, 240];
+/** a aresta; de onde a câmera olha enquanto o cubo se abre (em volta e para cima, em graus) e quanto o cubo gira ao entrar */
+const A = 3, AZ = -55, EL = 24, VOLTA = 42;
+export const NOMES = ['base', 'lado', 'lado', 'lado', 'lado', 'tampa'];
+/** três lados abertos `lados` graus, o último (que leva a tampa) `ultimo` graus e a tampa `tampa` graus na dobradiça dela */
+export function faces({ lados: t, ultimo: v, tampa: u }, a = A) {
+  const T = rad(t), V = rad(v), U = rad(u), g = (F, o, k, x) => F.map((p) => gira(p, o, k, x)), Y = [0, 1, 0], X = [1, 0, 0];
+  const dir = (F) => g(F, [a, 0, 0], Y, V);
+  return [
+    [[0, 0, 0], [0, a, 0], [a, a, 0], [a, 0, 0]],
+    g([[0, 0, 0], [a, 0, 0], [a, 0, a], [0, 0, a]], [0, 0, 0], X, T),
+    g([[a, a, 0], [0, a, 0], [0, a, a], [a, a, a]], [0, a, 0], X, -T),
+    g([[0, a, 0], [0, 0, 0], [0, 0, a], [0, a, a]], [0, 0, 0], Y, -T),
+    dir([[a, 0, 0], [a, a, 0], [a, a, a], [a, 0, a]]),
+    dir(g([[0, 0, a], [a, 0, a], [a, a, a], [0, a, a]], [a, 0, a], Y, U)),
+  ];
+}
+/** todo número escrito sai daqui */
+export const numeros = () => { const S = faces({ lados: 90, ultimo: 90, tampa: 90 }).map(areaDaFace); return { aresta: A, faces: S.length, lados: NOMES.filter((n) => n === 'lado').length, uma: 1, face: S[0], total: S.reduce((x, y) => x + y, 0) }; };
+export const roteiro = {
+  comeco: { az: AZ + VOLTA, el: EL, tampa: 0, lados: 0, ultimo: 0, a1: 0, a2: 0, aTampa: 0, aLados: 0, aUltimo: 0, conta4: 0, quatro: 0, conta2: 0, seis: 0, a3: 0, nove: 0, troca: 0, regra: 0, total: 0 },
+  momentos: [
+    { fala: 'Um cubo de aresta {aresta} cm.', luz: { a1: 1 }, move: { az: { ate: AZ, em: 1.5 }, a2: { ate: 1, em: 0.3, depois: 'az', apos: -0.15 } } },
+    { fala: 'A tampa levanta.', luz: { aTampa: 1 }, sai: ['a2'], move: { tampa: { ate: 90, em: 1.1 } } },
+    { fala: 'Três lados deitam.', luz: { aLados: 1 }, move: { lados: { ate: 90, em: 1.2 } } },
+    { fala: ['O último deita', { com: 'ultimo', t: ' e leva a tampa.' }], luz: { aUltimo: 1, aTampa: 1 }, move: { ultimo: { ate: 90, em: 1.3 } } },
+    { fala: ['Visto de cima:', { com: 'quatro', t: ' {lados} lados,' }, { com: 'conta2', t: ' tampa e base.' }], move: {
+      az: { ate: 0, em: 1.5 }, el: { ate: 90, em: 1.5 }, conta4: { ate: 4, em: 0.6, depois: 'el', reto: true }, quatro: { ate: 1, em: 0.3, depois: 'conta4', apos: -0.15 },
+      conta2: { ate: 2, em: 0.6, depois: 'quatro', reto: true }, seis: { ate: 1, em: 0.3, depois: 'conta2', apos: -0.1 } } },
+    { fala: ['Uma face: {aresta} · {aresta}', { com: 'nove', t: ' = {face} cm².' }, { com: 'total', t: ' As {faces}: {total} cm².' }], luz: { a3: 1 }, move: {
+      nove: [{ ate: 1, em: 0.4, reto: true }, { ate: 7, em: 1.3, reto: true }], troca: { ate: 1, em: 0.25, depois: 'nove', apos: -0.25 }, regra: { ate: 1, em: 0.3, depois: 'troca' }, total: { ate: 1, em: 0.4, depois: 'regra', apos: 0.1 } } },
+  ],
+};
+export const linha = monta(roteiro, numeros);
+const lim = (x) => Math.max(0, Math.min(1, x)), entre = (x, y, p) => x + (y - x) * p;
+/** px por cm: o maior em que a cruz inteira cabe vista de cima. As dobras cabem no mesmo tamanho (envelope de 2,84 arestas) */
+const escala = (H) => Math.min(544 / (4 * A), (H - 14) / (3 * A));
+/** do meio do chão até a ponta mais baixa dos lados deitados, em arestas, com a câmera em `az` (o maior dos dois lados da frente, sem quina) */
+const frente = (az) => { const x = Math.abs(Math.sin(rad(az))), y = Math.cos(rad(az)); return Math.hypot((1.5 * x + y / 2) ** 6, (1.5 * y + x / 2) ** 6) ** (1 / 6); };
+export function palco(H, E) {
+  const s = escala(H), C = camera(E.az, E.el), p = (E.el - EL) / (90 - EL), [gx, gy] = C.tela([A / 2, A / 2, 0]);
+  // o meio do chão fica parado enquanto o cubo gira e se abre. Quando a câmera sobe, ele anda até o lugar da cruz no meio do palco,
+  // com a ponta de baixo sempre a 7 px (ou mais) do pé
+  const ox = entre(MEIO, MEIO - s * A / 2, p) - s * gx, oy = H - 7 - s * A * Math.sin(rad(E.el)) * frente(AZ * (1 - p)) + s * gy;
+  return { C, s, P: (q) => { const [x, y] = C.tela(q); return [ox + s * x, oy - s * y]; } };
+}
+/** a ordem em que as faces são contadas de cima: os lados, a tampa e a base */
+const CONTA = [3, 2, 1, 4, 5, 0];
+/** e a ordem em que ganham a área: da esquerda para a direita */
+const AREA = [3, 2, 0, 1, 4, 5];
+export const desenho = (H, E = linha.fim) => {
+  const { C, P, s } = palco(H, E), F = faces(E), N = numeros(), conta = (i) => { const k = CONTA.indexOf(i); return (k < 4 ? E.conta4 - k : E.conta2 - (k - 4)) * 1.6; };
+  const vez9 = (i) => E.nove - AREA.indexOf(i), nomes = 1 - E.a3, passa = (x, i) => lim(Math.min(i === AREA[0] ? 1 : x / 0.5, (2 - x) / 0.9)); // a luz passa de face em face
+  const luz = [0, E.aLados, E.aLados, E.aLados, E.aUltimo, E.aTampa].map((x, i) => Math.max(x, lim(conta(i)) * nomes, passa(vez9(i), i) * E.a3));
+  let o = pinta(F, C, P, { luz, dentro: 'f-tri' });
+  // três arestas do mesmo canto, cada uma com a medida ao lado (a de pé fica acima do meio, longe do tracejado de trás)
+  const O = P([0, 0, 0]), aresta = (q, p, s, lado) => { const v = P(q), m = [(O[0] + v[0]) / 2, (O[1] + v[1]) / 2]; return some(seg(O[0], O[1], v[0], v[1], 'f-arco') + lado(m, v, s), p); };
+  const deBaixo = (m, v, s) => { const L = Math.hypot(v[0] - O[0], v[1] - O[1]), n = [(O[1] - v[1]) / L, (v[0] - O[0]) / L], k = Math.sign(n[1]), w = s.length > 1 ? 24 : 7, d = Math.abs(n[0]) * w + Math.abs(n[1]) * 8 + 8; return texto(m[0] + n[0] * k * d, m[1] + n[1] * k * d + 7.5, s, { c: 'm', solto: true }); };
+  o += aresta([A, 0, 0], E.a1, N.aresta + ' cm', deBaixo) + aresta([0, A, 0], E.a2, String(N.aresta), deBaixo) + aresta([0, 0, A], E.a2, String(N.aresta), (m, v, s) => texto(m[0] + 10, m[1] - 12, s, { c: 'm semh', a: 'start', solto: true }));
+  // o nome vai no meio da face e anda com ela; o da tampa entra quando ela já passou do perfil
+  const de = (i, s, p, op = {}) => { const f = F[i], [x, y] = P(centro(f)); return some(texto(x, y + 6.5, s, { c: 'semh', solto: true, ...op }), p); };
+  o += de(5, NOMES[5], nomes * lim((E.tampa - 74) / 12));
+  for (const i of [0, 1, 2, 3, 4]) o += de(i, NOMES[i], lim(conta(i)) * nomes);
+  for (let i = 0; i < 6; i++) o += de(i, N.face + ' cm²', lim(vez9(i) * 2), { c: 'm semh' });
+  // no canto vazio da cruz, à mão e em cima da pauta: quantas faces são e quanto elas somam (só o resultado tem cor)
+  if (E.el >= 90) {
+    const [x0, y0] = P([A, 0, 0]), y1 = base(y0 + s * A * 0.42), y2 = y1 + PA, v = 1 - E.troca, m = (dx, y, t, op, p) => some(mao(x0 + 18 + dx, y, t, { a: 'start', ...op }), p);
+    o += m(0, y1, String(N.lados), {}, E.quatro * v) + m(19.4, y1, '+ ' + N.uma, {}, lim(E.conta2 * 1.6) * v) + m(58, y1, '+ ' + N.uma, {}, lim((E.conta2 - 1) * 1.6) * v) + m(96.6, y1, `= ${N.faces} faces`, {}, E.seis * v);
+    o += m(0, y1, `S = ${N.faces} · a²`, {}, E.regra);
+    o += m(0, y2, `S = ${N.faces} · ${N.face} =`, {}, E.total) + m(110.1, y2, N.total + ' cm²', { c: 'f' }, E.total);
+  }
+  // os dois lados de uma face
+  if (E.a3) { const e = P([-A, 0, 0]), f = P([-A, A, 0]), g = P([0, 0, 0]); o += some(texto(f[0] - 9, (e[1] + f[1]) / 2 + 7, N.aresta, { a: 'end', c: 'm', solto: true }) + texto((e[0] + g[0]) / 2, e[1] + 24, N.aresta, { c: 'm', solto: true }), E.a3); }
   return o;
 };

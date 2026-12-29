@@ -369,3 +369,31 @@
 .lv .fo-fich .fo-regra.fo-quadro:not(.fo-txt):not(:has(.fo-n)){padding-bottom:7px;margin-bottom:-2px}
 .lv .fo-fich .fo-regra.fo-quadro.fo-txt tbody td{font-size:var(--rg,21px)}
 .lv .fo-fich .fo-regra.fo-quadro.fo-txt:not(.fo-rg-min) tbody td{font-weight:500}
+
+/* ---------- a figura em que a matemática acontece (ui/revisao-livro/folha/FiguraCena.tsx) ----------
+   No pé da figura, uma pauta: a frase do momento, na letra do texto, e os três botões. */
+.lv .fo-cena{width:100%;position:relative}
+.lv .fo-cena>svg{user-select:none;-webkit-user-select:none}
+.lv .fo-cena>svg:focus{outline:0}
+.lv .fo-cena>svg:focus-visible{outline:2px solid var(--tinta);outline-offset:-2px;border-radius:12px}
+.lv .fo-cena-pe{display:flex;align-items:center;gap:4px;height:30px;padding:0 72px 0 44px}
+.lv .fo-folha .fo-cena-pe p{flex:1;min-width:0;margin:0 12px 0 0;font:400 18px/30px var(--fonte);color:var(--tinta);white-space:nowrap}
+.lv .fo-cena-pe button{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:none;color:var(--lv-p);display:grid;place-items:center;cursor:pointer}
+.lv .fo-cena-pe button:hover:not([aria-disabled=true]){background:color-mix(in srgb,var(--lv-p) 10%,var(--folha))}
+.lv .fo-cena-pe button[aria-disabled=true]{opacity:.35;cursor:default}
+.lv .fo-cena-pe button:focus-visible{outline:2px solid var(--tinta);outline-offset:1px}
+/* o mesmo botão redondo das cenas do tabuleiro (.lv-cn-de) */
+.lv .fo-cena-pe .fo-cena-de{border-radius:50%;background:color-mix(in srgb,var(--lv-p) 10%,var(--folha))}
+.lv .fo-cena-pe .fo-cena-de:hover{background:color-mix(in srgb,var(--lv-p) 20%,var(--folha))}
+.lv .fo-cena-pe .fo-cena-de svg{width:17px;height:17px;fill:none;stroke:var(--lv-p);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* conta à mão dentro do desenho; o resultado (t-f) mais forte, na cor da matéria */
+.lv .fo-figura .f-mao{font:600 28px var(--lv-mao);fill:var(--cad-tinta);paint-order:stroke;stroke:var(--folha);stroke-width:7px;stroke-linejoin:round}
+.lv .fo-figura .f-mao.t-f{font-weight:700;fill:var(--lv-p)}
+.lv .fo-figura .f-mao.t-cos{fill:var(--lv-cos)}
+.lv .fo-figura .f-mao.t-sen{fill:var(--lv-sen)}
+.lv .fo-figura .f-mao.t-l{fill:var(--lapis)}
+.lv .fo-figura .f-mao.t-semh{stroke:none}
+/* a peça da vez: o mesmo tom, mais forte (por cima da peça, com a opacidade da luz); o lado de dentro de uma face */
+.lv .fo-figura .f-vez{fill:color-mix(in srgb,var(--lv-p) 28%,var(--folha))}
+.lv .fo-figura .f-vez-c{fill:color-mix(in srgb,var(--lv-cos) 28%,var(--folha))}
+.lv .fo-figura .f-dentro{fill:color-mix(in srgb,var(--lv-p) 5%,var(--folha))}
