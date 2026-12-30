@@ -221,8 +221,11 @@ export function BaralhoMateria({ m, nome, cartoes, flash, temas, tirados, voltan
 /** O aluno tirou todos os cartões (de uma matéria, ou das escolhidas): a capa sem o leque, com o desenho apagado, diz isso,
  *  traz os cartões de volta e leva a outra matéria (aprovado pelo dono em 30/12/2026, flash-tirados). */
 export function BaralhoVazio({ m, c, nome, raiz, aoTrazer, aoEscolherOutra }: { m: MateriaId; /** um dos cartões tirados, para o desenho */ c: Flashcard; nome: string; raiz?: RefObject<HTMLDivElement>; aoTrazer: () => void; aoEscolherOutra?: () => void }) {
+  const minha = useRef<HTMLDivElement>(null), r = raiz || minha;
+  // escolheu as matérias no seletor: o foco do teclado vem para a capa
+  useEffect(() => { if (document.activeElement === document.body) r.current?.querySelector<HTMLElement>('#bar-tit')?.focus({ preventScroll: true }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div className={`bar bar-vazia m-${m}`} style={cores(m)} ref={raiz}>
+    <div className={`bar bar-vazia m-${m}`} style={cores(m)} ref={r}>
       <Fio />
       <section className="bar-mesa" aria-labelledby="bar-tit">
         <div className="bar-capa">
