@@ -274,7 +274,7 @@ Teste pelo menos quatro letras por caminho na página real antes de escolher; gu
 
 A cena aprovada vai ao ar como está (a coordenação cuida). Em cima dela, a proposta nova `rev-camaleao-explica`: quem ensina é ele.
 - **Leitura:** hoje a frase aparece escrita ao lado e o camaleão só pega as bolas. Agora a frase é a fala dele: sai dele, ele olha para o aluno quando fala e aponta para o número de que está falando (com a mão, o rabo ou a língua), na hora em que esse número muda na conta.
-- **A fala ensina a conta**, não narra o desenho: "Tirei uma: sobram 5 de 9", e não "olha eu pegando a bola". Uma ideia por fala, curta, no máximo duas linhas, e a conta continua sendo a maior letra.
+- **A fala ensina a conta**, não narra o desenho: "Tirei uma azul: sobram 2 azuis em 4", e não "olha eu pegando a bola". Uma ideia por fala, curta, no máximo duas linhas, e a conta continua sendo a maior letra.
 - **É o mascote oficial** (seção 4 deste arquivo e `docs/mascote/` do ramo `claude/compassionate-galileo-r6foxn`): mesmas cores e proporções. As peças prontas da cena estão no ramo `revisao-motor-imagem` (`camaleao.mjs`, `bote.mjs`, `G20-2.mjs`).
 - **Ele tem rosto:** olhos que se movem cada um para um lado (como o bicho de verdade), pálpebra, boca que abre só enquanto fala. Entre uma fala e outra, quieto: quem se mexe sem motivo distrai da conta.
 - **Referência antes:** três personagens que explicam em desenho 2D (como o balão nasce da boca, para onde o personagem olha, quanto tempo a fala fica) e dois vídeos de camaleão de verdade (olho, mão, língua).
