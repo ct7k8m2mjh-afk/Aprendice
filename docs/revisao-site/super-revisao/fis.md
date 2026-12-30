@@ -62,6 +62,12 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F08.8 | 33 | 213 | 207 | 33 | 14 de 33 (1ª); 2ª: 18 de 19 letras certas, 11 só com a resolução; Paeaa0a83 (sentido da seta) errada na 2ª, refeita e certa na 3ª; 5 das 8 tiveram 3ª correção, as outras 3 usam lei geral ou trecho escondido pela ferramenta | todas mantidas; P4e91097e (ITA 2020 q15) com ressalva: dois professores marcaram C; P193cf99a com ressalva |
 | F09.1 | 28 | 210 | 207 | 28 | 8 de 28 (1ª); 2ª: letras certas em todas, 17 de 20 só com a resolução; as 3 restantes tiveram 3ª correção | todas conferem; P2df8bfb5 com ressalva |
 | F09.2 | 21 | 122 | 119 | 21 | 8 de 21 (1ª); 2ª: letras certas em todas, 10 de 13 só com a resolução; 2 das 3 restantes tiveram 3ª correção; P1fc9ddce depende de seguir o desenho da sala, dito no passo | todas conferem; P1fc9ddce confirmada por segundo professor; P4164d3e5 (preliminar, confere) |
+| F09.3 | 38 | 255 | 224 | 38 | 8 de 38 (1ª); 2ª: letras certas em todas; as faltas que restam são convenção de sinal e leis enunciadas nos passos (leigo-limite); 1 teve 3ª correção | todas conferem |
+| F09.4 | 67 | 522 | 484 | 67 | 23 de 67 (1ª); 2ª: letras certas em todas, 18 de 44 só com a resolução; o resto é tabela de ângulos notáveis ou lei enunciada no passo; 2 tiveram 3ª correção | todas conferem |
+| F09.5 | 53 | 289 | 283 | 53 | 16 de 53 (1ª); 2ª: letras certas em todas, 37 de 37 só com a resolução | todas conferem; Pd79eec0b e preliminares com nota abaixo |
+| F09.6 | 27 | 163 | 162 | 27 | 21 de 27 (1ª); 2ª: letras certas em todas, 6 de 6 só com a resolução | todas conferem |
+| F09.7 | 12 | 69 | 69 | 12 | 8 de 12 (1ª); 2ª: letras certas em todas, 4 de 4 só com a resolução | todas conferem |
+| F10.2 | 40 | 286 | 285 | 40 | 1 de 40 (1ª); 2ª: letras certas em todas, 37 de 39 só com a resolução; 1 teve 3ª correção | todas conferem |
 
 ## Para a coordenação
 
@@ -169,6 +175,26 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   entre 110 °C e 20 °C (23,5%); a letra não muda.
 - **Transcrição** P9312c3cf (Fatec 2020, F09.1): a alternativa E traz grudados o texto de apoio e o "37"; Pb806c4e7 (UECE
   2024, F09.1): a alternativa D traz grudada a nota "H é a distância...".
+- **Gabarito confirmado com ressalva** Pc0e0d5a1 (ITA 2022 q11, F10.3; oficial E): dois professores às cegas marcaram C (6,0 mm, onde as
+  franjas azul e amarela coincidem). A E é a certa pela Física: somar luz de 480 nm e de 600 nm não dá verde, e a interferência não
+  cria comprimento de onda. A C é o engano esperado, explicado em erradas.C. Sem pedido de anulação.
+- **Gabarito confirmado com ressalva** (F10.1): Pc33b0c88 (Acafe 2024, B; micro-ondas como exemplo de ressonância não é rigoroso) e
+  P08dd210d (UNIRG 2024/2, C; "inferiores a 10⁻¹¹ m" deixaria a D caber ao pé da letra). O segundo professor marcou as mesmas letras.
+- **Gabarito com ressalva** P3f17afef (Acafe 2026 inverno q35, F10.5; oficial B): dois professores às cegas marcaram C, porque
+  "aproximadamente uniforme" (afirmativa V) é subjetivo. A curva do cerúmen varia cerca de 17 dB, o que sustenta a V falsa e a letra B.
+- **Gabarito discutível — o dono decide** P10f927ec (UFAM 2023, F11.2; oficial E): dois professores às cegas marcaram B. A III diz que a
+  carga positiva no ponto médio está em equilíbrio estável: só vale para desvios ao longo da reta que une as cargas, e o enunciado não
+  diz isso. A E se sustenta nessa leitura; mantida, com a ressalva dita no passo e em erradas.B.
+- **Gabarito suspeito — o dono decide ("Questão indisponível"?)** P98399e41 (UDESC 2024.2, chuveiro, F11.4; oficial C, razão 2): dois professores às
+  cegas chegam a A (razão 4), com certeza alta. A C só sai supondo a mesma potência nas duas posições, o que o enunciado contradiz
+  (a resistência muda "a fim de regular a temperatura da água"). Letra mantida; a resolução explica a hipótese da banca.
+- **Transcrição** P935f2531 (UFPR 2020 q33, F10.1; print certo): "T = 20 s" no texto de busca; o print diz 20 µs.
+- **Transcrição** (F09.5; prints certos): alternativas vazias em Pb89e7458 (UEL 2020, com "22 / 27" na E) e Pc7435958 (ITA 2022, com
+  resto da questão vizinha no fim); número de página grudado em P3d68b43c (UERJ 2022, D "12 36", e "66 5 cm" por 66/5 cm);
+  sinais ilegíveis em P3d95b694 (UFPR 2025); frações quebradas em P2afa80e2 (UFAM 2026, B a D) e Pf55764d7 (Famerp 2024, A e E);
+  letras da figura soltas em P272dcf3b (PUC-Campinas 2023).
+- **Gabarito preliminar conferido** (F09.5): P7aee87b6 (UECE), P600246b2 e P4cea0727 (IME). Pd79eec0b: oficial D mantida; só fecha
+  lendo "à direita" da afirmativa III como "direita". P20ee137e (UFRR 2025): anulações do definitivo não conferidas.
 - **Transcrição** (F09.4; prints certos): P171eff8f (Fatec 2025) a 1ª lacuna sai "sofrem ()", sem o traço; falta o √ do índice em P8caf995d (√3), Pe8167324 (√2) e P3e48cf43 (√2);
   texto e alternativas embaralhados em P3e48cf43 e Pdd874c02; alternativas vazias em P8e7cdb06, P3e48cf43 e P861dfd20; sobra na
   alternativa E de Pc00d6225 ("Dado: índice..."), Pbcbb3398 ("#####") e Pecd60126 ("Questão 17"); n₁ e n₂ trocados por
@@ -340,8 +366,6 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: PAUSADA por ordem do dono (22/12/2026). Só retomar quando ele mandar.
-Na retomada: F09.3 (patches e ajustes gravados; falta a 2ª rodada do leigo, 30 questões), F09.4 (patches prontos em `pausa-fis/`, NÃO
-aplicados; aplicar e passar ao professor novo), F09.5 (professor e leigo prontos em `pausa-fis/`; falta o corretor); depois rebuild,
-checa.py e tela de F08.6 em diante.
+## CONTINUAR DE: F10.1 e F10.3 a F10.8 (em conferência), F11.1 a F11.8 (em andamento), F11.9 e F12 (não começados)
+Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

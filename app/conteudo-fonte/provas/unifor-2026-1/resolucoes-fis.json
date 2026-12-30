@@ -168,26 +168,26 @@
    "passos": [
     {
      "faz": "Calcule a velocidade do som no tecido",
-     "conta": "v = λ · f = 308 × 10⁻⁶ m × 5 × 10⁶ Hz → v = 1 540 m/s",
-     "porque": "A distância entre dois picos é o comprimento de onda, e as potências 10⁻⁶ e 10⁶ se cancelam.",
+     "conta": "v = λ × f → v = 308 × 10⁻⁶ × 5 × 10⁶ → v = 1 540 m/s",
+     "porque": "A distância entre dois picos é o comprimento de onda λ = 308 μm. A onda anda um λ em cada oscilação e faz f oscilações por segundo: por isso v = λ × f. f = 5 MHz. Micro (μ) é 10⁻⁶ e mega (M) é 10⁶: as potências cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o caminho do eco",
-     "conta": "d = 140 mm = 0,14 m → ida e volta: 2 × 0,14 = 0,28 m",
-     "porque": "O pixel só se forma quando o eco volta à sonda, então o pulso vai até o feto e retorna.",
+     "conta": "d = 2 × 140 → d = 280 mm = 0,28 m",
+     "porque": "O pixel vem do eco: o pulso vai até o feto, a 140 mm (enunciado), e volta. São duas vezes a distância.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o tempo",
-     "conta": "t = 0,28/1 540 → t ≈ 1,82 × 10⁻⁴ s",
-     "porque": "Em velocidade constante, tempo é distância dividida por velocidade.",
+     "conta": "v = d/t → t = d/v → t = 0,28/1 540 → t ≈ 1,8 × 10⁻⁴ s",
+     "porque": "A velocidade é constante, então tempo é distância dividida por velocidade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe para milissegundo e conclua",
-     "conta": "1,82 × 10⁻⁴ s = 0,18 × 10⁻³ s → 0,18 ms",
-     "porque": "Um milissegundo é 10⁻³ s; o resultado é 0,18 ms, alternativa D.",
+     "faz": "Passe para milissegundo",
+     "conta": "t ≈ 0,18 × 10⁻³ s = 0,18 ms",
+     "porque": "Mili (m) é 10⁻³. De 10⁻⁴ para 10⁻³, o número da frente fica 10 vezes menor. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -195,11 +195,11 @@
    "checagem": "Pela ordem de grandeza: o som em tecido mole anda perto de 1,5 km/s, e 0,28 m a 1 500 m/s leva cerca de 2 décimos de milésimo de segundo, ou 0,2 ms. Conferindo o tempo de ida: 0,14/1 540 ≈ 0,09 ms, exatamente a metade.",
    "erradas": {
     "A": "Sai de contar só a ida: (0,14 m)/(1 540 m/s) ≈ 0,09 ms. O pixel depende do eco, que percorre o caminho duas vezes.",
-    "B": "Não confere: 0,27 ms exigiria o som percorrer 0,42 m a 1 540 m/s, três vezes a distância sonda–feto; o eco faz só ida e volta.",
-    "C": "Não confere: além de 0,27 exigir três vezes a distância, μs é mil vezes menor que ms.",
+    "B": "Quem marca B conta o trajeto três vezes, como ida, volta e nova ida: (3 × 0,14)/1 540 ≈ 0,27 ms. O pixel se forma quando o eco chega à sonda: só ida e volta, 0,18 ms.",
+    "C": "Quem marca C erra duas vezes: conta o trajeto três vezes, (3 × 0,14)/1 540 ≈ 2,7 × 10⁻⁴ s, e lê o resultado em μs. São dois trajetos, e 10⁻⁴ s é da ordem de décimos de ms.",
     "E": "Sai do número certo com o prefixo errado: 1,82 × 10⁻⁴ s é 0,18 ms (10⁻³ s), não 0,18 μs (10⁻⁶ s)."
    },
-   "armadilha": "Usar só a distância de ida: o eco vai até o feto e volta, então o caminho é 2 × 140 mm.",
+   "armadilha": "Usar só a ida: 0,14/1 540 ≈ 0,09 ms, a alternativa A. A imagem vem do eco: o som vai até o feto e volta, 0,28 m.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo para o eco do ultrassom ir até o feto, a 140 mm, e voltar à sonda.",
@@ -210,29 +210,25 @@
   "caminhos": [
    {
     "nome": "tempo de ida e dobro",
-    "ideia": "ida: 0,14 ÷ 1 540 ≈ 0,091 ms; o eco gasta o mesmo na volta: 2 × 0,091 ≈ 0,18 ms."
+    "ideia": "ida: 0,14/1 540 ≈ 0,091 ms; o eco gasta o mesmo na volta: 2 × 0,091 ≈ 0,18 ms."
    }
   ],
   "quadro": [
    {
-    "linha": "v = 308 × 10⁻⁶ × 5 × 10⁶",
-    "nota": "v = λ · f"
+    "linha": "v = λ × f → v = 308 × 10⁻⁶ × 5 × 10⁶ → v = 1 540 m/s",
+    "nota": "10⁻⁶ e 10⁶ cancelam"
    },
    {
-    "linha": "v = 1 540 m/s",
-    "nota": "10⁻⁶ e 10⁶ se cancelam"
+    "linha": "d = 2 × 140 → d = 280 mm = 0,28 m",
+    "nota": "ida e volta"
    },
    {
-    "linha": "2d = 2 × 0,14 = 0,28 m",
-    "nota": "ida e volta do eco"
+    "linha": "v = d/t → t = d/v → t = 0,28/1 540 → t ≈ 1,8 × 10⁻⁴ s",
+    "nota": "distância dividida pela velocidade"
    },
    {
-    "linha": "t = 0,28/1 540 ≈ 1,82 × 10⁻⁴ s",
-    "nota": "t = 2d/v"
-   },
-   {
-    "linha": "t ≈ 0,18 ms",
-    "nota": "10⁻³ s = 1 ms"
+    "linha": "t ≈ 0,18 × 10⁻³ s = 0,18 ms",
+    "nota": "mili é 10⁻³"
    }
   ],
   "visual": {
@@ -251,6 +247,7 @@
    "lote": "fis-0062"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

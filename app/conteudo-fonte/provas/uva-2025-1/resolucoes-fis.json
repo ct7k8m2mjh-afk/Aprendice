@@ -28,20 +28,14 @@
    "passos": [
     {
      "faz": "Anote as cargas com sinal",
-     "conta": "Q0 = +5 μC | recebida = −2 μC",
-     "porque": "O bastão negativo transfere carga negativa para a esfera.",
+     "conta": "Q₀ = +5 μC | q = −2 μC",
+     "porque": "Q₀ é a carga inicial da esfera e q, a que o bastão negativo transfere para ela. As duas vêm do enunciado.",
      "tipo": "localizar"
     },
     {
      "faz": "Some algebricamente",
-     "conta": "Q = +5 μC + (−2 μC) = 3 μC",
-     "porque": "Pela conservação, a carga final é a soma das cargas, com sinal.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "Q = 3 μC",
-     "porque": "A esfera continua positiva, mas com menos carga.",
+     "conta": "Q = Q₀ + q → Q = +5 + (−2) → Q = 3 μC",
+     "porque": "A carga não some nem se cria (conservação): a carga final Q é a inicial mais a recebida, cada uma com o seu sinal. A esfera continua positiva, com menos carga: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -50,9 +44,9 @@
    "erradas": {
     "B": "Sai de ignorar a transferência e manter a carga inicial de 5 μC.",
     "C": "Sai de errar o sinal: 5 − (−2) = 7 μC, como se a carga negativa aumentasse a positiva.",
-    "D": "Sai de multiplicar em vez de somar: 5 × 2 = 10 μC, sem sentido físico na conservação da carga."
+    "D": "Sai de multiplicar em vez de somar: 5 × 2 = 10 μC. A carga recebida se junta à que já havia: é uma soma com sinais."
    },
-   "armadilha": "Somar os módulos (5 + 2 = 7) esquecendo que a carga recebida é negativa.",
+   "armadilha": "Somar os módulos, 5 + 2 = 7 μC (alternativa C), esquecendo que a carga recebida é negativa.",
    "alerta": "",
    "essencial": {
     "pede": "A carga final da esfera depois de receber −2 μC.",
@@ -68,12 +62,12 @@
   ],
   "quadro": [
    {
-    "linha": "Q = Q0 + q",
-    "nota": "conservação da carga"
+    "linha": "Q₀ = +5 μC",
+    "nota": "carga inicial"
    },
    {
-    "linha": "Q = +5 μC + (−2 μC)",
-    "nota": "substituir com sinal"
+    "linha": "q = −2 μC",
+    "nota": "carga recebida"
    },
    {
     "linha": "Q = 3 μC",
@@ -90,7 +84,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc99cb490": {
   "n": "37",
@@ -131,12 +128,12 @@
     {
      "faz": "Escreva as duas forças",
      "conta": "F = k · |q₁q₂|/d² | F' = k · |q₁q₂|/(3d)²",
-     "porque": "As cargas não mudam; só a distância passa de d para 3d.",
+     "porque": "Lei de Coulomb: a força é k (constante) vezes o produto das cargas sem o sinal, |q₁q₂|, dividido pela distância ao quadrado. As cargas não mudam; a distância passa de d para 3d.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida uma pela outra",
-     "conta": "F'/F = d²/(3d)² → F'/F = 1/9",
+     "conta": "F'/F = d²/(3d)² → F'/F = d²/(9d²) → F'/F = 1/9",
      "porque": "k e as cargas se cancelam, e (3d)² = 9d².",
      "tipo": "calcular"
     },
@@ -151,10 +148,10 @@
    "checagem": "Com números: k · 2e · 3e a 1 nm dá uma força F; a 3 nm o denominador passa de 1 para 9 (em nm²), então a força fica 9 vezes menor. E o sinal: −2e e +3e se atraem, e continuam se atraindo; nada se anula.",
    "erradas": {
     "B": "Inverte a proporção: a força aumentaria nove vezes se a distância caísse para um terço, não se triplicasse.",
-    "C": "Não confere: a distância está no denominador ao quadrado, então mudar d muda a força.",
-    "D": "Não confere: a força só seria nula com uma das cargas nula, e as cargas −2e e +3e se mantêm."
+    "C": "Quem marca C pensa que a força só depende das cargas, que não mudaram. A distância também entra, embaixo e ao quadrado: de d para 3d, a força cai para 1/9.",
+    "D": "Quem marca D acha que, mais longe, a força some. Ela diminui com a distância, mas não zera: a 3d ainda vale F/9."
    },
-   "armadilha": "Inverter a proporção: distância maior dá força MENOR, e com o quadrado (fica dividida por 9, não por 3).",
+   "armadilha": "Inverter a proporção e achar que a força aumenta nove vezes (alternativa B): a distância está embaixo na fórmula, e distância maior dá força menor.",
    "alerta": "",
    "essencial": {
     "pede": "O efeito sobre a força elétrica de triplicar a distância entre duas cargas fixas.",
@@ -170,16 +167,20 @@
   ],
   "quadro": [
    {
-    "linha": "F'/F = (k · |q₁q₂|/(3d)²)/(k · |q₁q₂|/d²)",
-    "nota": "razão entre as forças"
+    "linha": "F = k · |q₁q₂|/d²",
+    "nota": "força do começo"
    },
    {
-    "linha": "F'/F = d²/(9d²) = 1/9",
-    "nota": "k e cargas se cancelam"
+    "linha": "F' = k · |q₁q₂|/(3d)²",
+    "nota": "distância triplicada"
+   },
+   {
+    "linha": "F'/F = 1/9",
+    "nota": "o resto se cancela"
    },
    {
     "linha": "F' = F/9",
-    "nota": "um nono da força"
+    "nota": "alternativa A"
    }
   ],
   "visual": null,
@@ -192,7 +193,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbae00c8f": {
   "n": "38",

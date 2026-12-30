@@ -1248,8 +1248,8 @@
    "antes": {
     "texto": "A fórmula liga perda, distância e comprimento de onda. Escolha um ponto do gráfico fácil de ler, de preferência com d e L inteiros, e substitua: a única incógnita é λ. Depois, como é onda eletromagnética no espaço livre, f = c/λ. Com π = 3, o fator 4πd vira 12d.",
     "formulas": [
-     "L = 20 log(4πd/λ), com π = 3: L = 20 log(12d/λ)",
-     "log x = 3 → x = 10³",
+     "L = 20 × log(4πd/λ), com π = 3: L = 20 × log(12d/λ)",
+     "log x = 2 quer dizer x = 10²",
      "f = c/λ"
     ],
     "simbolos": [
@@ -1279,67 +1279,67 @@
    "passos": [
     {
      "faz": "Leia um ponto do gráfico",
-     "conta": "d = 10 m | L = 60 dB",
-     "porque": "No fim da curva, em d = 10 m, a perda chega a 60 dB; é um ponto de leitura limpa.",
+     "conta": "d = 1 m | L = 40 dB",
+     "porque": "Escolha um ponto em que a curva passa bem no cruzamento da grade. Em d = 1 m, a perda L é 40 dB.",
      "tipo": "localizar"
     },
     {
      "faz": "Isole o logaritmo",
-     "conta": "60 = 20 log(12 × 10/λ) → log(120/λ) = 60/20 = 3",
-     "porque": "O 20 que multiplica o logaritmo passa dividindo.",
+     "conta": "L = 20 × log(4πd/λ) → 40 = 20 × log(12/λ) → log(12/λ) = 40/20 → log(12/λ) = 2",
+     "porque": "A fórmula é do enunciado. Com π = 3 (Note e adote) e d = 1, 4πd = 4 × 3 × 1 = 12. O 20 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Desfaça o logaritmo e ache λ",
-     "conta": "120/λ = 10³ → λ = 120/1000 = 0,12 m",
-     "porque": "Log de base 10 igual a 3 quer dizer que o número vale 1000.",
+     "conta": "12/λ = 10² → 12/λ = 100 → λ = 12/100 → λ = 0,12 m",
+     "porque": "O logaritmo de base 10 diz a que potência se eleva o 10. Se ele vale 2, o número é 10² = 100.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a frequência",
-     "conta": "f = (3 × 10⁸)/0,12 → f = 2,5 × 10⁹ Hz = 2,5 GHz",
-     "porque": "Onda eletromagnética no ar viaja a c; frequência é c dividido por λ.",
+     "conta": "c = λ × f → f = c/λ → f = (3 × 10⁸)/0,12 → f = 25 × 10⁸ Hz = 2,5 GHz",
+     "porque": "A onda anda um λ em cada oscilação, f vezes por segundo: por isso c = λ × f. O sinal é onda eletromagnética, com c = 3 × 10⁸ m/s. Giga (G) é 10⁹. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — aproximadamente 2,5 GHz.",
-   "checagem": "Confira em outro ponto do gráfico: em d = 1 m a curva passa por 40 dB. Com λ = 0,12 m, L = 20 log(12 × 1/0,12) = 20 log 100 = 40 dB. Bate com o gráfico.",
+   "checagem": "Confira em outro ponto do gráfico: em d = 10 m a curva passa perto de 60 dB. Com λ = 0,12 m, L = 20 × log(120/0,12) = 20 × log 1 000 = 60 dB. Bate com o gráfico.",
    "erradas": {
-    "B": "Sai de usar 2πd no lugar de 4πd: 6 × 10/λ = 1000 dá λ = 0,06 m e f = (3 × 10⁸)/0,06 = 5 GHz.",
-    "C": "Não confere: 12 GHz dá λ = 0,025 m e, em d = 10 m, L = 20 log(120/0,025) ≈ 74 dB, acima dos 60 dB do gráfico.",
-    "D": "Não confere: 40 GHz dá λ = 0,0075 m e L(10 m) = 20 log 16000 ≈ 84 dB, longe dos 60 dB lidos.",
-    "E": "Não confere: 100 GHz dá λ = 0,003 m e L(10 m) = 20 log 40000 ≈ 92 dB, muito acima dos 60 dB do gráfico."
+    "B": "Quem marca B usa 2πd no lugar de 4πd: em d = 1 m, 6/λ = 100, λ = 0,06 m e f = 5 GHz. Na fórmula do enunciado o fator é 4πd = 12.",
+    "C": "Quem marca C para no 12, que é só o valor de 4πd em d = 1 m. Falta usar o gráfico: 12/λ = 100, λ = 0,12 m e f = (3 × 10⁸)/0,12 = 2,5 GHz.",
+    "D": "Quem marca D repete os 40 dB lidos em d = 1 m. Isso é a perda, não a frequência. Com ela: log(12/λ) = 2, λ = 0,12 m e f = 2,5 GHz.",
+    "E": "Quem marca E para em 12/λ = 100. Esse 100 é só uma razão, sem unidade. Falta achar λ = 0,12 m e a frequência, (3 × 10⁸)/0,12 = 2,5 × 10⁹ Hz."
    },
-   "armadilha": "Errar a volta do logaritmo: log(120/λ) = 3 significa 120/λ = 1000, não 120/λ = 3.",
+   "armadilha": "Parar em 12/λ = 100 e marcar 100 GHz, a alternativa E. Esse 100 só leva a λ = 0,12 m; a frequência sai de f = c/λ.",
    "alerta": "",
    "essencial": {
     "pede": "a frequência do sinal a partir do gráfico de perda",
-    "chave": "em d = 10 m, L = 60 dB: 120/λ = 10³ → λ = 0,12 m → f = 2,5 GHz",
-    "cuidado": "dividir 60 por 20 antes de desfazer o log e usar π = 3"
+    "chave": "Em d = 1 m, L = 40 dB: 12/λ = 10², λ = 0,12 m e f = 2,5 GHz.",
+    "cuidado": "dividir 40 por 20 antes de desfazer o log e usar π = 3"
    }
   },
   "caminhos": [
    {
     "nome": "outro ponto",
-    "ideia": "em d = 1 m, L = 40 dB: log(12/λ) = 2 → λ = 0,12 m, a mesma frequência de 2,5 GHz."
+    "ideia": "Em d = 10 m, L ≈ 60 dB: log(120/λ) = 3, 120/λ = 1 000 e λ = 0,12 m, a mesma frequência de 2,5 GHz."
    }
   ],
   "quadro": [
    {
-    "linha": "60 = 20 log(12 × 10/λ)",
-    "nota": "ponto (10 m; 60 dB)"
+    "linha": "d = 1 m | L = 40 dB",
+    "nota": "a curva passa no cruzamento da grade"
    },
    {
-    "linha": "log(120/λ) = 3",
-    "nota": "o 20 passa dividindo"
+    "linha": "L = 20 × log(4πd/λ) → 40 = 20 × log(12/λ) → log(12/λ) = 40/20 → log(12/λ) = 2",
+    "nota": "4πd = 12 e o 20 passa dividindo"
    },
    {
-    "linha": "120/λ = 1000 → λ = 0,12 m",
-    "nota": "desfaz o logaritmo"
+    "linha": "12/λ = 10² → 12/λ = 100 → λ = 12/100 → λ = 0,12 m",
+    "nota": "log igual a 2: o número é 10²"
    },
    {
-    "linha": "f = (3 × 10⁸)/0,12 = 2,5 × 10⁹ Hz",
-    "nota": "f = c/λ"
+    "linha": "c = λ × f → f = c/λ → f = (3 × 10⁸)/0,12 → f = 25 × 10⁸ Hz = 2,5 GHz",
+    "nota": "giga é 10⁹"
    }
   ],
   "visual": null,
@@ -1352,7 +1352,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P42817189": {
   "n": "77",

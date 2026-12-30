@@ -15,6 +15,8 @@ import './estilo/correcao.css'; // correção em 4 blocos + resolução animada 
 import './estilo/grade-texto.css'; // texto na grade do caderno (dono, 27/11/2026)
 import './estilo/fundo.css'; // fundo de todas as abas: papel, aguada e o "A" grande no canto (dono, 13/12/2026)
 import './estilo/flashcard.css'; // cartão do flashcard e aba Flashcards (dono, 16/12/2026)
+import './estilo/simulados-mapa.css'; // aba Simulados no mapa (pedido do Aaron, 24/12/2026)
+import './estilo/inicio3.css'; // Início da proposta "Cartões" (pedido do Aaron, 24/12/2026); vale só com o Início aberto
 import { App } from './App';
 import { preparaConteudo } from './dados/conteudo';
 import { iniciaConta } from './estado/sessao';

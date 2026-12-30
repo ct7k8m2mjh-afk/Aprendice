@@ -622,44 +622,44 @@
    "passos": [
     {
      "faz": "Leia a pulsação na equação",
-     "conta": "x(t) = 4·sen(2πt + π/5) → ω = 2π rad/s",
-     "porque": "Na forma A·sen(ωt + φ), o número que multiplica t é a pulsação; a amplitude 4 mm e a fase π/5 não mexem na frequência.",
+     "conta": "x(t) = A × sen(ω × t + φ) | x(t) = 4 × sen(2πt + π/5)",
+     "porque": "A primeira é a forma geral do MHS; a segunda, a do enunciado. O número que multiplica t é a pulsação ω, o ângulo percorrido por segundo: ω = 2π rad/s.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a frequência atual em rpm",
-     "conta": "f = ω/(2π) = 2π/(2π) → f = 1 Hz → 1 × 60 = 60 rpm",
-     "porque": "O alvo está em rpm, então a frequência atual tem de estar na mesma unidade para comparar: 1 oscilação por segundo é 60 por minuto.",
+     "faz": "Ache a frequência atual",
+     "conta": "ω = 2π × f → f = ω/(2π) → f = 2π/(2π) → f = 1 Hz",
+     "porque": "Cada oscilação é uma volta, 2π, e são f por segundo. 1 oscilação por segundo são 60 por minuto: 60 rpm.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a razão das frequências",
-     "conta": "f₂/f₁ = √(m₁/m₂) → 40/60 = √(120/m₂) → (2/3)² = 120/m₂",
-     "porque": "Com k fixo, f é proporcional a 1/√m; para baixar a frequência a massa tem de aumentar.",
+     "faz": "Relacione frequência e massa",
+     "conta": "f = (1/(2π)) × √(k/m) → f₂/f₁ = √(m₁/m₂)",
+     "porque": "É a frequência de uma massa presa a algo elástico de constante k. O apoio da máquina não muda, então 1/(2π) e k cancelam. Para baixar a frequência, a massa precisa aumentar.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a nova massa",
+     "conta": "40/60 = √(120/m₂) → 2/3 = √(120/m₂) → 4/9 = 120/m₂ → m₂ = (120 × 9)/4 → m₂ = 270 kg",
+     "porque": "As frequências vão as duas em rpm. Elevar ao quadrado tira a raiz; depois, multiplique em cruz.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole a nova massa",
-     "conta": "4/9 = 120/m₂ → m₂ = 120 × 9/4 → m₂ = 270 kg",
-     "porque": "O m₂ passa para o lado do 4/9 multiplicando, e o 4/9 vai para o outro lado como 9/4.",
+     "faz": "Ache o aumento",
+     "conta": "270 − 120 = 150 kg",
+     "porque": "A máquina já tem 120 kg. “Aumentar em” é o acréscimo: alternativa C. (A prova diz “peso”, mas os valores são de massa.)",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Compare com a massa atual",
-     "conta": "270 kg − 120 kg = 150 kg a mais",
-     "porque": "As alternativas misturam \"aumentar em\" (acréscimo) e \"aumentar para\" (valor final); a massa precisa ganhar 150 kg.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — aumentar a massa da máquina em 150 kg (de 120 kg para 270 kg).",
    "checagem": "Substitua de volta: com 270 kg, f = 60 × √(120/270) = 60 × √(4/9) = 60 × 2/3 = 40 rpm. Bate com o pedido.",
    "erradas": {
-    "A": "Não confere: diminuir a massa sobe a frequência. Com 90 kg, f = 60 × √(120/90) ≈ 69 rpm, mais que os 60 rpm atuais.",
-    "B": "Não confere: com 30 kg a massa cai a 1/4, e a frequência dobra: f = 60 × √(120/30) = 120 rpm.",
-    "D": "Quem marca D acerta a massa final, 120 · 9/4 = 270 kg, mas lê esse valor como acréscimo. A máquina já tem 120 kg; basta somar 270 − 120 = 150 kg.",
-    "E": "Não confere: com 320 kg, f = 60 × √(120/320) ≈ 37 rpm, abaixo dos 40 rpm pedidos."
+    "A": "Não confere: com 90 kg a frequência subiria para cerca de 69 rpm. O engano é achar que máquina mais leve vibra mais devagar; é a massa maior que baixa a frequência.",
+    "B": "Não confere: com 30 kg a frequência dobraria, para 120 rpm. O engano é achar que menos massa dá menos vibração por minuto; é o contrário.",
+    "D": "Quem marca D acha a massa certa, 120 × 9/4 = 270 kg, mas a lê como acréscimo. Ela é a massa final; o aumento é 270 − 120 = 150 kg.",
+    "E": "Não confere: com 320 kg a frequência cairia para cerca de 37 rpm, abaixo dos 40 pedidos. O sentido (mais massa) está certo, mas a massa final é 270 kg."
    },
-   "armadilha": "270 kg é a massa final; a pergunta oferece \"aumentar em\", e o aumento é 270 − 120 = 150 kg.",
+   "armadilha": "Achar 270 kg e marcar “aumentar em 270 kg” leva à D. 270 kg é a massa final; o aumento é de 150 kg.",
    "alerta": "A banca usa \"peso\" no sentido de massa: os valores das alternativas estão em kg. A resolução supõe, como a questão pede, que só a massa muda e a constante elástica do sistema fica a mesma.",
    "essencial": {
     "pede": "Como mudar a massa de 120 kg para que a máquina vibre a 40 rpm.",
@@ -675,28 +675,20 @@
   ],
   "quadro": [
    {
-    "linha": "x(t) = 4·sen(2πt + π/5) → ω = 2π rad/s",
-    "nota": "pulsação: o número que multiplica t"
+    "linha": "f = 1 Hz",
+    "nota": "60 rpm"
    },
    {
-    "linha": "f = 2π/(2π) = 1 Hz = 60 rpm",
-    "nota": "frequência atual na unidade do alvo"
+    "linha": "f₂/f₁ = √(m₁/m₂)",
+    "nota": "mesmo apoio elástico"
    },
    {
-    "linha": "40/60 = √(120/m₂)",
-    "nota": "f proporcional a 1/√m"
-   },
-   {
-    "linha": "4/9 = 120/m₂",
-    "nota": "eleva os dois lados ao quadrado"
-   },
-   {
-    "linha": "m₂ = 120 × 9/4 = 270 kg",
-    "nota": "m₂ isolado"
+    "linha": "m₂ = 270 kg",
+    "nota": "massa final"
    },
    {
     "linha": "270 − 120 = 150 kg",
-    "nota": "acréscimo de massa"
+    "nota": "aumento"
    }
   ],
   "visual": null,
@@ -709,7 +701,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb6ec896d": {
   "n": "78",
@@ -750,38 +745,38 @@
    "passos": [
     {
      "faz": "Ache a aceleração mínima",
-     "conta": "0,05 = a · 1²/2 → a = 0,1 m/s²",
-     "porque": "Partindo do repouso na vertical, ela precisa percorrer os 5 cm em no máximo 1 s; em exatamente 1 s a aceleração é a menor possível.",
+     "conta": "d = (a × t²)/2 → 0,05 = (a × 1²)/2 → a = 2 × 0,05 → a = 0,1 m/s²",
+     "porque": "Na vertical, a partícula parte do repouso, embaixo, e tem de subir os 5 cm = 0,05 m entre as placas antes de o ar sair, em 1 s. A força é constante, por isso vale essa equação. A menor aceleração é a que gasta exatamente 1 s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe da aceleração para q/m",
-     "conta": "|q|/m = a/E → |q|/m = 0,1/10⁴ = 10⁻⁵ C/kg",
-     "porque": "A única força é a elétrica, |q| · E = m · a; dividir por E deixa a carga por massa.",
+     "faz": "Ligue a aceleração à carga",
+     "conta": "F = |q| × E | F = m × a | |q| × E = m × a → |q|/m = a/E",
+     "porque": "A força elétrica é a carga vezes o campo, e, pela segunda lei de Newton, força é massa vezes aceleração. O enunciado manda desprezar o peso. O m e o E passam dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta kg para g",
-     "conta": "10⁻⁵ C/kg → 10⁻⁵/10³ = 10⁻⁸ C/g",
-     "porque": "As alternativas estão em C/g, e 1 kg = 10³ g: por grama, a carga é mil vezes menor.",
+     "faz": "Substitua os valores",
+     "conta": "|q|/m = 0,1/10⁴ → |q|/m = 10⁻⁵ C/kg",
+     "porque": "E = 10⁴ N/C vem do enunciado. O resultado sai por quilograma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ponha o sinal e marque",
-     "conta": "q/m = −1 × 10⁻⁸ C/g",
-     "porque": "A partícula recebe carga negativa e é atraída pela placa positiva de cima: alternativa A.",
+     "faz": "Passe para grama e ponha o sinal",
+     "conta": "|q|/m = 10⁻⁵/10³ → |q|/m = 10⁻⁸ C/g | q/m = −1 × 10⁻⁸ C/g",
+     "porque": "1 kg = 10³ g: cada grama tem mil vezes menos carga. O sinal é negativo porque o filtro dá carga negativa às partículas. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — q/m = −1 × 10⁻⁸ C/g.",
    "checagem": "Volte pelo outro sentido: com 10⁻⁸ C/g = 10⁻⁵ C/kg, a = 10⁻⁵ · 10⁴ = 0,1 m/s², e em 1 s a partícula sobe 0,1 · 1²/2 = 0,05 m, exatamente os 5 cm entre as placas.",
    "erradas": {
-    "B": "Não confere como mínimo: 2 × 10⁻⁵ C/g = 2 × 10⁻² C/kg dá a = 200 m/s², e a partícula cruza em cerca de 0,022 s; fica retida, mas com carga muito maior que a menor necessária.",
+    "B": "2 × 10⁻⁵ não confere: por quilograma o valor é 1 × 10⁻⁵ C/kg, a metade, e ainda falta passar para grama, dividindo por 1 000. Com tanta carga a partícula ficaria retida, mas não é a menor relação.",
     "C": "Quem marca C toma a aceleração, 0,1 m/s², como a razão carga/massa e esquece de dividir pelo campo, 10⁴ N/C: 0,1 C/kg = 10⁻⁴ C/g. E põe sinal positivo, mas a partícula recebe carga negativa.",
     "D": "Sai de tomar a aceleração 0,1 como se fosse q/m: 0,1 C/kg = 10⁻⁴ C/g, sem dividir pelo campo E = 10⁴ N/C.",
     "E": "Valor certo com o sinal trocado: a partícula é carregada negativamente para ser atraída pela placa positiva."
    },
-   "armadilha": "Esquecer de converter C/kg para C/g (fator 10³) ou de dividir a aceleração pelo campo.",
+   "armadilha": "Parar na aceleração, 0,1, e só passar para grama dá 10⁻⁴ e leva à D. Falta dividir pelo campo, 10⁴ N/C.",
    "alerta": "",
    "essencial": {
     "pede": "A menor razão carga/massa para a partícula subir 5 cm em 1 s no campo de 10⁴ N/C.",
@@ -797,24 +792,20 @@
   ],
   "quadro": [
    {
-    "linha": "0,05 = a · 1²/2",
+    "linha": "a = 0,1 m/s²",
     "nota": "5 cm em 1 s, partindo do repouso"
    },
    {
-    "linha": "a = 0,1 m/s²",
-    "nota": "o 2 passa multiplicando"
+    "linha": "|q|/m = a/E",
+    "nota": "força elétrica igual a m × a"
    },
    {
-    "linha": "|q|/m = 0,1/10⁴ = 10⁻⁵ C/kg",
-    "nota": "|q| · E = m · a"
-   },
-   {
-    "linha": "10⁻⁵ C/kg = 10⁻⁸ C/g",
-    "nota": "1 kg = 10³ g"
+    "linha": "|q|/m = 10⁻⁵ C/kg",
+    "nota": "ainda por quilograma"
    },
    {
     "linha": "q/m = −1 × 10⁻⁸ C/g",
-    "nota": "carga negativa"
+    "nota": "por grama, carga negativa"
    }
   ],
   "visual": null,
@@ -827,7 +818,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe112e71d": {
   "n": "89",

@@ -174,7 +174,7 @@ Não contam como Sim:
   - Saem da aba: as questões para revisar, as Marcadas, o Domínio e os Próximos dias.
   - Os **dados** de marcadas e da agenda nunca se apagam. Só saem da tela; o dono ainda vai decidir onde a lista de marcadas aparece.
 - **Superfícies nunca neutras:** creme (`#F5F0E6`/`#FCFAF5` no claro, `#1A1712`/`#24201A` no escuro). Cor de matéria só por `.m-<id>`, nunca hexadecimal de matéria no CSS.
-- **Cor da marca:** tinta `#2B2722` (creme `#E9E3D8` no escuro). Um só detalhe lima `#B6D312`, nunca como texto sobre o creme.
+- **Cor da marca:** tinta `#2B2722` (creme `#E9E3D8` no escuro). Um só detalhe lima `#CFF002`, nunca como texto sobre o creme.
 - **Fontes:**
   - títulos em Inter Tight;
   - textos em Familjen Grotesk;

@@ -577,7 +577,7 @@
    "antes": {
     "texto": "No prisma, a luz refrata duas vezes. Na 1ª face, a lei de Snell dá o ângulo de refração r₁; dentro do prisma, a geometria liga os dois ângulos internos ao ângulo de refringência: A = r₁ + r₂. Na 2ª face, Snell de novo dá o ângulo de emergência. O desvio em cada face é a diferença entre o ângulo de fora e o de dentro.",
     "formulas": [
-     "n₁ · sen i = n₂ · sen r (lei de Snell)",
+     "n₁ × sen i = n₂ × sen r (lei de Snell)",
      "A = r₁ + r₂",
      "Δ₁ = i₁ − r₁; Δ₂ = i₂ − r₂; Δ = i₁ + i₂ − A"
     ],
@@ -607,45 +607,51 @@
    "pista": "Comece pela 1ª face: com sen 45° e n = √2, ache r₁.",
    "passos": [
     {
-     "faz": "Aplique Snell na 1ª face",
-     "conta": "1 · sen 45° = √2 · sen r₁ → sen r₁ = (√2/2)/√2 → sen r₁ = 1/2 → r₁ = 30°",
-     "porque": "O raio vem do ar (n = 1) e entra no vidro (n = √2); o seno de 45° é √2/2.",
+     "faz": "Ache o ângulo de refração na 1ª face",
+     "conta": "n_ar × sen i₁ = n × sen r₁ → 1 × (√2)/2 = √2 × sen r₁ → sen r₁ = 1/2 → r₁ = 30°",
+     "porque": "O índice de refração n diz quantas vezes a luz é mais lenta no meio do que no vácuo. Ao mudar de meio, vale a lei de Snell: índice × seno do ângulo com a normal (a perpendicular à face) é igual nos dois lados. O enunciado dá a incidência i₁ = 45° e os índices 1 e √2; sen 45° = (√2)/2 e sen 30° = 1/2 vêm da tabela de ângulos notáveis.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o desvio na 1ª face",
      "conta": "Δ₁ = i₁ − r₁ → Δ₁ = 45° − 30° → Δ₁ = 15°",
-     "porque": "O desvio é quanto a direção mudou: o raio estava a 45° da normal e passou a 30°. Isso já confirma a alternativa E.",
+     "porque": "O desvio Δ₁ é quanto a direção do raio mudou: ele estava a 45° da normal e passou a 30°. Os dois valores são os da alternativa E.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o ângulo interno na 2ª face",
-     "conta": "A = r₁ + r₂ → r₂ = 60° − 30° → r₂ = 30°",
-     "porque": "No prisma, os dois ângulos internos somam o ângulo de refringência; isso derruba A, que dá 15°.",
+     "faz": "Ache o ângulo de incidência na 2ª face",
+     "conta": "60° + (90° − r₁) + (90° − r₂) = 180° → r₁ + r₂ = 60° → r₂ = 60° − 30° → r₂ = 30°",
+     "porque": "O raio e as duas faces formam um triângulo. O ângulo entre as faces é o de refringência, 60°; os outros dois são o que falta de r₁ e de r₂ para 90°, porque a normal é perpendicular à face. Cai a alternativa A, que diz 15°.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique Snell na 2ª face e confira os desvios",
-     "conta": "√2 · sen 30° = 1 · sen i₂ → sen i₂ = √2/2 → i₂ = 45° | Δ₂ = 45° − 30° = 15° | Δ = 45° + 45° − 60° = 30°",
-     "porque": "Com esses valores caem D (30°), B (25°) e C (55°).",
+     "faz": "Ache o ângulo de saída na 2ª face",
+     "conta": "n × sen r₂ = n_ar × sen i₂ → √2 × 1/2 = 1 × sen i₂ → sen i₂ = (√2)/2 → i₂ = 45°",
+     "porque": "É a lei de Snell outra vez, agora do vidro para o ar; i₂ é o ângulo de saída (emergência). Cai a alternativa D, que diz 30°.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule os outros desvios",
+     "conta": "Δ₂ = i₂ − r₂ → Δ₂ = 45° − 30° → Δ₂ = 15° | Δ = Δ₁ + Δ₂ → Δ = 15° + 15° → Δ = 30°",
+     "porque": "O desvio total Δ soma os desvios das duas faces, que são para o mesmo lado. Caem B, que diz 25°, e C, que diz 55°.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "r₁ = 30° e Δ₁ = 15° → E",
-     "porque": "Só a alternativa E traz valores que conferem com a lei de Snell e a geometria do prisma.",
+     "conta": "r₁ = 30° | Δ₁ = 15°",
+     "porque": "Só a alternativa E traz valores que conferem.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — Na 1ª face, o ângulo de refração é r = 30° e o desvio é Δ1 = 15°.",
    "checagem": "Some os desvios das duas faces: Δ₁ + Δ₂ = 15° + 15° = 30°, o mesmo que dá a fórmula Δ = i₁ + i₂ − A = 45° + 45° − 60° = 30°. O caminho é simétrico (entra e sai a 45°), como se espera quando r₁ = r₂.",
    "erradas": {
-    "A": "Não confere: r₂ = A − r₁ = 60° − 30° = 30°. O valor 15° é o desvio na 1ª face, não um ângulo de incidência.",
+    "A": "Quem marca A subtrai a incidência do ângulo do prisma: 60° − 45° = 15°. O que se subtrai é o ângulo já dentro do vidro, r₁ = 30°: a incidência na 2ª face é 60° − 30° = 30°.",
     "B": "Não confere: na 2ª face, i₂ = 45° e r₂ = 30°, então Δ₂ = 45° − 30° = 15°, não 25°.",
-    "C": "Não confere: Δ = i₁ + i₂ − A = 45° + 45° − 60° = 30°, não 55°.",
-    "D": "Sai de tomar o ângulo interno r₂ = 30° como ângulo de emergência; pela lei de Snell, √2 · sen 30° = sen i₂ dá i₂ = 45°."
+    "C": "Não confere: cada face desvia o raio em 45° − 30° = 15°, então o desvio total é 15° + 15° = 30°, não 55°.",
+    "D": "Quem marca D toma o ângulo de dentro na 2ª face, 30°, como ângulo de saída. Falta a lei de Snell do vidro para o ar: √2 × sen 30° = sen i₂, e i₂ = 45°."
    },
-   "armadilha": "Confundir o ângulo interno na 2ª face (30°) com o ângulo de emergência, que volta a ser 45° ao sair para o ar.",
+   "armadilha": "Dar o ângulo de dentro na 2ª face, 30°, como ângulo de emergência (alternativa D). Ao sair para o ar, o raio se afasta da normal e volta a 45°.",
    "alerta": "",
    "essencial": {
     "pede": "Qual afirmação sobre ângulos e desvios do raio no prisma (A = 60°, n = √2, incidência de 45°) está correta.",
@@ -656,32 +662,32 @@
   "caminhos": [
    {
     "nome": "simetria",
-    "ideia": "Como r₁ = 30° = A/2, o raio atravessa simétrico e sai com o mesmo ângulo de entrada, 45°; então Δ = 2 · 45° − 60° = 30°."
+    "ideia": "Como r₁ = 30° = A/2, o raio atravessa simétrico e sai com o mesmo ângulo de entrada, 45°; então Δ = 2 × 45° − 60° = 30°."
    }
   ],
   "quadro": [
    {
-    "linha": "sen 45° = √2 · sen r₁",
-    "nota": "Snell na 1ª face"
+    "linha": "1 × (√2)/2 = √2 × sen r₁ → sen r₁ = 1/2 → r₁ = 30°",
+    "nota": "lei de Snell na 1ª face"
    },
    {
-    "linha": "sen r₁ = 1/2 → r₁ = 30°",
-    "nota": "isola o seno"
-   },
-   {
-    "linha": "Δ₁ = 45° − 30° = 15°",
+    "linha": "Δ₁ = 45° − 30° → Δ₁ = 15°",
     "nota": "desvio na 1ª face"
    },
    {
-    "linha": "r₂ = 60° − 30° = 30°",
-    "nota": "A = r₁ + r₂"
+    "linha": "r₂ = 60° − 30° → r₂ = 30°",
+    "nota": "incidência na 2ª face"
    },
    {
-    "linha": "√2 · sen 30° = sen i₂ → i₂ = 45°",
-    "nota": "Snell na 2ª face"
+    "linha": "sen i₂ = (√2)/2 → i₂ = 45°",
+    "nota": "lei de Snell na 2ª face"
    },
    {
-    "linha": "Δ = 45° + 45° − 60° = 30°",
+    "linha": "Δ₂ = 45° − 30° → Δ₂ = 15°",
+    "nota": "desvio na 2ª face"
+   },
+   {
+    "linha": "Δ = 15° + 15° → Δ = 30°",
     "nota": "desvio total"
    }
   ],
@@ -695,6 +701,9 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -740,39 +740,39 @@
    "pista": "Pergunte qual medida do capacitor faz o papel da largura da fenda na difração.",
    "passos": [
     {
-     "faz": "Identifique a fenda",
-     "conta": "largura da fenda = distância entre as placas = d",
-     "porque": "A luz passa paralela às placas, pelo vão entre elas; esse vão é a abertura que difrata a luz.",
+     "faz": "Comece pelo que se pede",
+     "conta": "C = (ε₀ × A)/d",
+     "porque": "C é a capacitância, quanta carga o capacitor guarda por volt. No capacitor de placas paralelas ela depende da permissividade ε₀, da área A e da distância d entre as placas. Só falta d.",
      "tipo": "localizar"
     },
     {
-     "faz": "Use o primeiro mínimo da fenda simples",
-     "conta": "d · sen θ = λ → d = λ/(sen θ)",
-     "porque": "No primeiro mínimo, a diferença de caminho entre as bordas da fenda é um comprimento de onda; o sen θ que multiplica d passa dividindo.",
+     "faz": "Ache a fenda",
+     "conta": "largura da fenda = d",
+     "porque": "A luz entra paralela às placas e passa pelo vão entre elas. Esse vão age como uma fenda simples, e a luz se difrata (se espalha) ao sair.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Use o primeiro mínimo para achar d",
+     "conta": "d × sen θ = λ → d = λ/(sen θ)",
+     "porque": "Mínimo é ponto escuro. O primeiro ocorre quando as luzes das duas bordas têm diferença de caminho λ: aí cada ponto de uma metade da fenda cancela um ponto da outra metade.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua d na capacitância",
-     "conta": "C = ε0 · A/d = ε0 · A/(λ/sen θ) → C = ε0 · A · sen θ/λ",
-     "porque": "Dividir por uma fração é multiplicar pelo inverso: o sen θ sobe para o numerador.",
+     "conta": "C = (ε₀ × A)/(λ/(sen θ)) → C = (ε₀ × A × sen θ)/λ",
+     "porque": "Dividir por uma fração é multiplicar pelo inverso dela: o sen θ sobe. É a alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue a expressão à alternativa",
-     "conta": "C = (ε0 · A · sen θ)/λ",
-     "porque": "É exatamente a expressão da alternativa B.",
-     "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — C = (ε0 · A · sen θ)/λ",
+   "resposta": "Alternativa B — C = (ε₀ × A × sen θ)/λ",
    "checagem": "Unidades: λ/sen θ tem dimensão de comprimento, então ε0 · A · sen θ/λ tem a forma ε0 · A/distância, que é capacitância (farad). Caso extremo: placas mais afastadas (d maior) dão θ menor, sen θ menor e C menor, como deve ser.",
    "erradas": {
-    "A": "Sai de usar a condição do segundo mínimo, d · sen θ = 2λ: d = 2λ/sen θ e C = ε0 · A · sen θ/(2λ). O enunciado fala do primeiro mínimo.",
+    "A": "Sai de usar a condição do segundo mínimo, d × sen θ = 2λ: d = (2λ)/(sen θ) e C = (ε₀ × A × sen θ)/(2λ). O enunciado fala do primeiro mínimo.",
     "C": "Sai de trocar sen θ por cos θ e ainda usar 2λ. A condição de mínimo da fenda simples usa sen θ.",
-    "D": "Sai de trocar sen θ por cos θ na condição de mínimo. O mínimo vem de d · sen θ = λ; cos θ cresceria quando θ diminui, o que inverte a dependência.",
-    "E": "Não confere: a condição de mínimo envolve sen θ, não sen 2θ. Para θ = 30°, E daria 0,433 · ε0A/λ, e o certo é 0,5 · ε0A/λ."
+    "D": "Sai de trocar sen θ por cos θ na condição de mínimo: d × cos θ = λ. A luz de uma borda anda d × sen θ a mais que a da outra, e é essa diferença que vale λ.",
+    "E": "Não confere: a condição de mínimo usa só o sen θ. Esta expressão pediria um cos θ a mais, d × sen θ × cos θ = λ, porque sen θ × cos θ = (sen 2θ)/2."
    },
-   "armadilha": "Achar que falta dado: a distância entre as placas não é dada porque vem da difração, já que o vão do capacitor é a própria fenda.",
+   "armadilha": "Usar 2λ, a condição do segundo mínimo, leva à A. O enunciado fala do primeiro mínimo: d × sen θ = λ.",
    "alerta": "",
    "essencial": {
     "pede": "A capacitância de um capacitor plano cujo vão difrata a luz, com o primeiro mínimo no ângulo θ.",
@@ -788,24 +788,16 @@
   ],
   "quadro": [
    {
-    "linha": "fenda = vão entre as placas = d",
-    "nota": "a luz passa pelo vão"
+    "linha": "C = (ε₀ × A)/d",
+    "nota": "capacitor de placas paralelas"
    },
    {
-    "linha": "d · sen θ = λ",
-    "nota": "primeiro mínimo, fenda simples"
+    "linha": "d × sen θ = λ",
+    "nota": "primeiro mínimo"
    },
    {
-    "linha": "d = λ/(sen θ)",
-    "nota": "o sen θ passa dividindo"
-   },
-   {
-    "linha": "C = ε0 · A/d",
-    "nota": "capacitor plano"
-   },
-   {
-    "linha": "C = (ε0 · A · sen θ)/λ",
-    "nota": "substitui d: alternativa B"
+    "linha": "C = (ε₀ × A × sen θ)/λ",
+    "nota": "resposta"
    }
   ],
   "visual": null,
@@ -818,7 +810,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P81a4824e": {
   "n": "19",

@@ -731,9 +731,9 @@
    "antes": {
     "texto": "Como as faces são paralelas, o ângulo de refração na primeira face é o mesmo ângulo de incidência na segunda. Aplicando Snell nas duas faces, o índice da lâmina some, e sobra uma relação direta entre o meio 1 e o meio 3.",
     "formulas": [
-     "n₁ · sen θ = n₂ · sen β",
-     "n₂ · sen β = n₃ · sen δ",
-     "logo n₁ · sen θ = n₃ · sen δ"
+     "n₁ × sen θ = n₂ × sen β",
+     "n₂ × sen β = n₃ × sen δ",
+     "juntando: n₁ × sen θ = n₃ × sen δ"
     ],
     "simbolos": [
      [
@@ -757,43 +757,43 @@
    "pista": "Escreva a lei de Snell nas duas faces e veja qual termo aparece nas duas equações.",
    "passos": [
     {
-     "faz": "Aplique Snell na primeira face",
-     "conta": "n₁ · sen θ = n₂ · sen β",
-     "porque": "O raio passa do meio 1 para a lâmina e forma o ângulo β com a normal.",
+     "faz": "Escreva a lei de Snell na entrada",
+     "conta": "n₁ × sen θ = n₂ × sen β",
+     "porque": "O raio troca de meio e desvia. A lei de Snell liga os ângulos com a normal (a perpendicular à face, tracejada) ao índice de refração n (n = c/v: quantas vezes a luz é mais lenta ali que no vácuo). β é o ângulo dentro da lâmina.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a lei de Snell na saída",
+     "conta": "n₂ × sen β = n₃ × sen δ",
+     "porque": "As faces são paralelas, então as normais também são: o raio chega à outra face com o mesmo ângulo β.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Junte as duas equações",
+     "conta": "n₁ × sen θ = n₃ × sen δ",
+     "porque": "As duas têm n₂ × sen β, então os outros lados são iguais. A lâmina não decide o ângulo final; só os meios 1 e 3 decidem.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique Snell na segunda face",
-     "conta": "n₂ · sen β = n₃ · sen δ",
-     "porque": "Com faces paralelas, as normais são paralelas, e o raio chega à segunda face com o mesmo ângulo β.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Elimine o meio 2",
-     "conta": "n₁ · sen θ = n₂ · sen β = n₃ · sen δ → n₁ · sen θ = n₃ · sen δ",
-     "porque": "O termo n₂ · sen β é igual nas duas equações, então o meio 2 não decide o ângulo final.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Teste n₁ = n₃",
-     "conta": "n₁ = n₃ → sen δ = sen θ → δ = θ → alternativa A",
-     "porque": "Com índices iguais nos meios externos, os senos são iguais, e os ângulos agudos também.",
+     "faz": "Teste índices iguais nos meios 1 e 3",
+     "conta": "n₁ × sen θ = n₁ × sen δ → sen θ = sen δ → θ = δ",
+     "porque": "Se n₃ é igual a n₁, ele se cancela, e senos iguais dão ângulos iguais. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — δ é igual a θ quando os índices de refração absolutos dos meios 1 e 3 forem iguais.",
    "checagem": "Caso conhecido: uma placa de vidro no ar (meio 1 e meio 3 iguais) desloca o raio para o lado, mas ele sai paralelo ao raio que entrou, com o mesmo ângulo.",
    "erradas": {
-    "B": "Não confere: pela relação n₁ · sen θ = n₃ · sen δ, o meio 2 não decide o ângulo final; comparar n₁ com n₂ não diz nada sobre δ.",
-    "C": "Não confere: δ menor que θ depende de n₃ > n₁; comparar n₃ com n₂ não decide, porque o meio 2 sai da conta.",
-    "D": "Não confere: se n₃ < n₁, sen δ = (n₁/n₃) · sen θ fica maior que sen θ, e δ > θ.",
-    "E": "Não confere: só vale quando n₁ = n₃; com meios externos diferentes, os ângulos diferem."
+    "B": "Olha só a entrada: com n₁ maior que n₂, o raio se afasta da normal dentro da lâmina. Mas ele desvia de novo na saída, e δ depende só dos meios 1 e 3.",
+    "C": "Compara só os meios 2 e 3, os da saída. Falta a entrada: juntando as duas faces, o meio 2 sai da conta. δ é menor que θ quando n₃ é maior que n₁.",
+    "D": "Vê δ menor que θ na figura e conclui que é sempre assim. A figura mostra um caso; se n₃ for menor que n₁, δ fica maior que θ.",
+    "E": "Lembra do vidro no ar, em que o raio sai com o mesmo ângulo. Ali os meios dos dois lados são iguais; com meios 1 e 3 diferentes, os ângulos também são."
    },
-   "armadilha": "Achar que o índice da lâmina decide o ângulo de saída: ele se cancela, e só os meios 1 e 3 importam.",
+   "armadilha": "Lembrar do vidro de janela, com ar dos dois lados, e marcar E (“sempre igual”). Só é igual quando os meios 1 e 3 têm o mesmo índice.",
    "alerta": "",
    "essencial": {
     "pede": "Em que condição o ângulo de saída δ de uma lâmina de faces paralelas se relaciona com o ângulo de entrada θ.",
-    "chave": "Snell nas duas faces dá n₁ · sen θ = n₃ · sen δ; com n₁ = n₃, δ = θ.",
+    "chave": "Snell nas duas faces dá n₁ × sen θ = n₃ × sen δ; com n₁ = n₃, δ = θ.",
     "cuidado": "O meio 2 se cancela: compare só os meios 1 e 3."
    }
   },
@@ -805,20 +805,20 @@
   ],
   "quadro": [
    {
-    "linha": "n₁ · sen θ = n₂ · sen β",
-    "nota": "Snell na face de entrada"
+    "linha": "n₁ × sen θ = n₂ × sen β",
+    "nota": "entrada na lâmina"
    },
    {
-    "linha": "n₂ · sen β = n₃ · sen δ",
-    "nota": "Snell na face de saída"
+    "linha": "n₂ × sen β = n₃ × sen δ",
+    "nota": "saída da lâmina"
    },
    {
-    "linha": "n₁ · sen θ = n₃ · sen δ",
-    "nota": "n₂ · sen β se cancela"
+    "linha": "n₁ × sen θ = n₃ × sen δ",
+    "nota": "sem o meio 2"
    },
    {
-    "linha": "n₁ = n₃ → sen δ = sen θ → δ = θ",
-    "nota": "meios externos iguais"
+    "linha": "n₁ × sen θ = n₁ × sen δ → sen θ = sen δ → θ = δ",
+    "nota": "meios 1 e 3 iguais"
    }
   ],
   "visual": null,
@@ -831,7 +831,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcb16f982": {
   "n": "58",
@@ -872,27 +875,21 @@
    "pista": "Escreva a frequência como inverso do período e veja se k fica no numerador ou no denominador da raiz.",
    "passos": [
     {
-     "faz": "Passe o período para frequência",
-     "conta": "T₁ = 2π × √(m/k) → f₁ = (1/2π) × √(k/m)",
-     "porque": "Frequência é o inverso do período: a fração dentro da raiz se inverte, e k vai para cima.",
+     "faz": "Passe do período para a frequência",
+     "conta": "f = 1/T → f₁ = (1/(2π)) × √(k/m)",
+     "porque": "Frequência (oscilações por segundo) é o inverso do período (segundos por oscilação). O enunciado dá T₁ = 2π × √(m/k): ao inverter, k vai para cima.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Compare com a nova mola",
+     "conta": "f₂/f₁ = √(4k/m)/√(k/m) → f₂/f₁ = √4 → f₂/f₁ = 2",
+     "porque": "A massa é a mesma e k vira 4k. Na divisão, 1/(2π), k e m cancelam e sobra a raiz de 4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a razão com a nova mola",
-     "conta": "f₂/f₁ = √(4k/m)/√(k/m) = √4",
-     "porque": "O 2π e a massa se cancelam, porque são os mesmos nas duas situações; sobra só a razão das constantes.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Tire a raiz",
-     "conta": "√4 = 2 → f₂ = 2 f₁",
-     "porque": "Mola 4 vezes mais dura dá oscilação 2 vezes mais rápida, não 4.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "f₂ = 2 f₁ → alternativa E",
-     "porque": "É exatamente a expressão da E.",
+     "faz": "Isole f₂",
+     "conta": "f₂ = 2 × f₁",
+     "porque": "Mola 4 vezes mais dura faz oscilar 2 vezes mais rápido. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -901,10 +898,10 @@
    "erradas": {
     "A": "Sai de esquecer a raiz: f proporcional a k daria 4 f₁, mas f ∝ √k.",
     "B": "Sai de tirar a raiz duas vezes: √(√4) = √2. A raiz de 4 já é 2.",
-    "C": "Sai de tomar a nova mola como k/2: f₂/f₁ = √(1/2) = √2/2. Com 4k, f₂/f₁ = √4 = 2.",
+    "C": "Sai de dois enganos: tirar a raiz duas vezes, √(√4) = √2, e inverter, 1/√2 = √2/2. A raiz de 4 já é 2, e mola mais dura aumenta a frequência.",
     "D": "Sai de confundir frequência com período: T₂ = T₁/2, mas a frequência é o inverso e dobra."
    },
-   "armadilha": "O período dado tem k no denominador; quem não inverte para frequência marca f₂ = f₁/2.",
+   "armadilha": "Fazer a conta com o período e parar aí leva à D: o período cai à metade, mas a frequência, que é o inverso, dobra.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência da esfera ao trocar a mola k por uma de 4k.",
@@ -920,16 +917,16 @@
   ],
   "quadro": [
    {
-    "linha": "f = (1/2π) × √(k/m)",
-    "nota": "inverso do período dado"
+    "linha": "f₁ = (1/(2π)) × √(k/m)",
+    "nota": "inverso do período"
    },
    {
-    "linha": "f₂/f₁ = √(4k/k) = √4",
-    "nota": "2π e m se cancelam"
+    "linha": "f₂/f₁ = 2",
+    "nota": "raiz de 4"
    },
    {
-    "linha": "f₂ = 2 f₁",
-    "nota": "alternativa E"
+    "linha": "f₂ = 2 × f₁",
+    "nota": "mola 4 vezes mais dura"
    }
   ],
   "visual": null,
@@ -942,7 +939,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P48b577c0": {
   "n": "59",
