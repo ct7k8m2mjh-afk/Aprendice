@@ -18,7 +18,7 @@ describe('pergunta no painel, junto das alternativas (30/12/2026)', () => {
     expect(perguntaNoFim(tr('Leia o texto para responder às questões de 11 a 15.', 'Texto.', 'O termo “figure” refere-se a'))).toBe('O termo “figure” refere-se a');
   });
   it('lista sem pontuação, dados da conta e trecho citado não são pergunta', () => {
-    for (const t of ['IV Intencionalidade é a direção da consciência para algo.', 'Dados: massa molar da água = 18 g/mol', '“Um exemplo comum disso é a entrevista de emprego com os colegas”.', 'O texto fala de um rio.'])
+    for (const t of ['IV Intencionalidade é a direção da consciência para algo.', 'Dados: massa molar da água = 18 g/mol', '“Um exemplo comum disso é a entrevista de emprego com os colegas”.', 'O texto fala de um rio.', 'Nesse segmento, a autora defende que', 'Essa passagem inicia'])
       expect(perguntaNoFim(tr('Texto.', t)), t).toBeNull();
   });
   it('parágrafo alinhado à direita (autor) ou comprido demais fica no texto', () => {
