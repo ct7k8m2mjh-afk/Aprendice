@@ -1100,6 +1100,12 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .cor-resp.longa .cor-valor { line-height: 1.45; }
 .cor-resp.larga { flex-wrap: wrap; row-gap: 8px; }   /* fração que não quebra linha: embaixo do quadro, na largura toda */
 .cor-resp.larga .cor-valor { flex: 0 0 100%; font-size: 17px; }
+/* janela baixa (1366 x 768 com as barras do navegador): os respiros encolhem para a resposta maior caber com a pegadinha, sem rolar */
+@media (min-width: 1101px) and (max-height: 700px) {
+  .q-fixa .q-lado .cor-bloco { padding-block: 12px; }
+  .q-fixa .q-lado .cor-pegadinha { margin-top: 8px; padding-block: 10px; }
+  .q-fixa .q-lado .pg-pe { margin-top: 10px; padding-top: 10px; }
+}
 /* 2. um botão forte por vez: no painel, o da correção (quem errou) ou "Assistir resolução"; o outro fica no tom calmo, no mesmo lugar,
    até a resolução terminar (.fim) */
 .q-resp .q-acoes .btn-conf.sec { min-height: 54px; }   /* mesma altura do forte: as letras não mudam de lugar ao trocar de aba */
