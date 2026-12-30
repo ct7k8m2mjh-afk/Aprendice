@@ -17,7 +17,7 @@ Crítico de tela (`sonnet`) por conteúdo.
 
 CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18) fechados
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
-H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 (31) fechado (auditado; P7191635b anulada; leigo fechou todas); H03.3 (19) fechado (auditado; P3af6a54d anulada; leigo fechou todas). H03.4 (20) fechado (auditado; leigo fechou todas). H03.5 (85) no professor; H03.6 e H03.7 no professor e no leigo.
+H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 (31) fechado (auditado; P7191635b anulada; leigo fechou todas); H03.3 (19) fechado (auditado; P3af6a54d anulada; leigo fechou todas). H03.4 (20) fechado (auditado; leigo fechou todas). H03.6 (13) e H03.7 (30) fechados (auditados; Pe42eec00 anulada; leigo fechou todas). H03.5 (85; Pb1506373 anulada) e H03.8 (37; P0238205b anulada): correções aplicadas, auditor em curso.
 Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
 -2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b, P570c434c, Pe42eec00, Pb1506373, P0238205b.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
@@ -82,6 +82,8 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 - H03.2 (30/12): Pcf08bd36 (Texto da prova com uma palavra por linha (quebras de linha da extração do PDF)); Peee700d4 (Início do texto com uma palavra por linha ("A / historiografia / aponta / que / as")); P44574d84 (Trechos do texto com uma palavra por linha (quebras da extração do PDF)); P42f68376 (Trechos do texto e da referência com uma palavra por linha (quebras da extração do PDF)); P353f79da (O texto começa com "01", mas a questão é a 41 da prova).
 
 - H03.3 (30/12): P7738d1b5 (Número da questão diferente do print: o lote diz "questão 49", o print mostra "39"); P1d0d3a3a (Número da questão diferente do print: o lote diz "questão 51", o print mostra "41"); P8f4c8b9e (Número da questão diferente do print: o lote diz "questão 53", o print mostra "43").
+
+- H03.5 a H03.7 (30/12): P4352f909 (Alternativa D termina com o número da página colado: "valorizar a ação de protag); P88af7158 (Alternativa C com hifenização de quebra de linha: "liber- tos"); Pa97a030a (O print traz "Questão 35"; o número no site é 85); P24d733ed (Alternativa E com OCR ruim ("XVil e XVilltornou") e texto de outra questão colad); Pfa0f1de0 (Código da prova colado no texto: "<UERR225001A06E3419>"); P9b82071a (Alternativas com restos de OCR do caderno: "()" e "( )" no início de A a E, ")" ); P87b53c3b (Hifenização do caderno colada nas alternativas: "agricul- tura" (A) e "escravi- ); Pa2a8a40c (Transcrição misturada com a questão vizinha (garrafa de água, palitos): o início); Pd57ac2bf (Tabela transcrita célula por célula, uma por linha (sem colunas); a questão apar); Pc3900118 (A legenda da imagem do caderno ("Bolsa de mandinga anexada ao processo da Inquis).
 
 ## Para a coordenação
 - Questão duplicada no banco: Pacade06f (Unitins 2025/1, caderno 2, q19) e P5e323375 (caderno 1, q20) são a mesma questão (texto, alternativas, gabarito C e resolução iguais). Nada foi apagado; as duas foram revisadas.
@@ -166,6 +168,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P0238205b (UEG 2026/1 q32, H03.8, oficial B): anulada pela SR-7 (30/12): os dois professores às cegas marcaram E; o excerto não sustenta a B.
 
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- Pe722b678 (URCA 2024.2 q65, H03.7, D): dois de três professores às cegas marcaram D; a afirmativa II erra o ano do Rio Grande do Norte (dezembro de 1633, não 1634), e a C seria defensável por isso; alerta na resolução.
 
 - P246b7251 (Mackenzie 2022/2 q52, H03.5, E): dois de três professores às cegas marcaram E; a própria E traz 22,5 milhões de escravizados, acima da estimativa atual (cerca de 12,5 milhões embarcados); alerta na resolução.
 
