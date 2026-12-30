@@ -59,8 +59,10 @@ export function leQuadro(svg: string): Quadro {
   if (/NaN|Infinity|undefined|null/.test(svg)) throw new Error('número quebrado no desenho: ' + /.{0,40}(?:NaN|Infinity|undefined|null).{0,20}/.exec(svg)![0]);
   const q: Quadro = { nomes: [], tracos: [], pontos: [], areas: [], imagens: [] }; let z = 0;
   /** giro e tamanho (só imagem pode girar) e a janelinha do recorte */ type Vira = { g: number; sx: number; sy: number }; type Janela = { x: number; y: number; w: number; h: number };
-  type G = { op: number; dx: number; dy: number; esp?: number; vira?: Vira; janela?: Janela }; const pilha: G[] = [{ op: 1, dx: 0, dy: 0 }];
+  type G = { op: number; dx: number; dy: number; esp?: number; vira?: Vira; janela?: Janela; /** a janela da cena inteira (class f-corte): do que passa dela, só conta o que se vê */ corte?: Janela }; const pilha: G[] = [{ op: 1, dx: 0, dy: 0 }];
   let texto: { a: Record<string, string>; g: G; ped: { s: string; k: number }[]; k: number } | null = null;
+  /** o que se vê pela janela da cena: as pontas de fora ficam na beirada; o que está todo fora não conta */
+  const preso = (P: [number, number][], V?: Janela): [number, number][] | null => (!V ? P : P.every(([u]) => u <= V.x) || P.every(([u]) => u >= V.x + V.w) ? null : P.map(([u, v]) => [Math.max(V.x, Math.min(V.x + V.w, u)), v]));
   const attrs = (s: string) => Object.fromEntries([...s.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
   const css = (a: Record<string, string>, p: string) => { const m = new RegExp(`(?:^|;)\\s*${p}:\\s*([-\\d.]+)`).exec(a.style || ''); return m ? +m[1] : undefined; };
   for (const m of svg.matchAll(/<(\/?)(\w+)([^>]*?)(\/?)>|([^<]+)/g)) {
@@ -72,14 +74,15 @@ export function leQuadro(svg: string): Quadro {
       const t = a.transform ? /^translate\(([-\d.]+)[ ,]+([-\d.]+)\)(?: rotate\(([-\d.]+)\))?(?: scale\(([-\d.]+)[ ,]+([-\d.]+)\))?$/.exec(a.transform) : null; if (a.transform && !t) throw new Error('só translate(x y), com rotate e scale na imagem: ' + a.transform);
       if (t && G.vira) throw new Error('grupo com posição dentro de imagem girada');
       const vira = t && (t[3] || t[4]) ? { g: +(t[3] || 0), sx: +(t[4] || 1), sy: +(t[5] || 1) } : G.vira;
-      pilha.push({ op: G.op * (css(a, 'opacity') ?? 1), dx: G.dx + (t ? +t[1] : 0), dy: G.dy + (t ? +t[2] : 0), esp: css(a, 'stroke-width') ?? G.esp, vira }); continue;
+      pilha.push({ op: G.op * (css(a, 'opacity') ?? 1), dx: G.dx + (t ? +t[1] : 0), dy: G.dy + (t ? +t[2] : 0), esp: css(a, 'stroke-width') ?? G.esp, vira, corte: G.corte }); continue;
     }
-    if (tag === 'svg') { if (fim) pilha.pop(); else { if (a.overflow !== 'hidden' || G.janela) throw new Error('<svg> dentro do desenho é só a janelinha do recorte (ilustra.mjs)'); pilha.push({ ...G, janela: { x: n('x'), y: n('y'), w: n('width'), h: n('height') } }); } continue; }
+    if (tag === 'svg') { if (fim) pilha.pop(); else if (a.class === 'f-corte') { const c = { x: n('x'), y: n('y'), w: n('width'), h: n('height') }; pilha.push({ ...G, dx: G.dx + c.x, dy: G.dy + c.y, corte: c }); } else { if (a.overflow !== 'hidden' || G.janela) throw new Error('<svg> dentro do desenho é só a janelinha do recorte (ilustra.mjs)'); pilha.push({ ...G, janela: { x: n('x'), y: n('y'), w: n('width'), h: n('height') } }); } continue; }
     if (tag === 'image') {
       const J = G.janela, X = (J?.x ?? 0) + n('x'), Y = (J?.y ?? 0) + n('y'); let [x0, y0, x1, y1] = [X, Y, X + n('width'), Y + n('height')];
       if (J) { x0 = Math.max(x0, J.x); y0 = Math.max(y0, J.y); x1 = Math.min(x1, J.x + J.w); y1 = Math.min(y1, J.y + J.h); }
       const { g, sx, sy } = G.vira || { g: 0, sx: 1, sy: 1 }, co = Math.cos(g * Math.PI / 180), se = Math.sin(g * Math.PI / 180);
-      q.imagens.push({ src: a.href, eixo: [G.dx, G.dy], op: G.op * (css(a, 'opacity') ?? 1), z: ++z, pts: ([[x0, y0], [x1, y0], [x1, y1], [x0, y1]] as [number, number][]).map(([u, v]) => [G.dx + u * sx * co - v * sy * se, G.dy + u * sx * se + v * sy * co]) }); continue;
+      const pts = preso(([[x0, y0], [x1, y0], [x1, y1], [x0, y1]] as [number, number][]).map(([u, v]): [number, number] => [G.dx + u * sx * co - v * sy * se, G.dy + u * sx * se + v * sy * co]), G.corte);
+      if (pts) q.imagens.push({ src: a.href, eixo: [G.dx, G.dy], op: G.op * (css(a, 'opacity') ?? 1), z: ++z, pts }); continue;
     }
     if (G.vira && !fim) throw new Error(`<${tag}> dentro de grupo girado: só imagem gira`);
     if (tag === 'tspan') { if (texto) texto.k = fim ? 1 : /font-size:([.\d]+)em/.test(a.style || '') ? +/font-size:([.\d]+)em/.exec(a.style)![1] : 1; continue; }
@@ -100,7 +103,7 @@ export function leQuadro(svg: string): Quadro {
     else if (tag === 'ellipse') risca(pontosDoCaminho(`M${n('cx') - n('rx')} ${n('cy')}a${n('rx')} ${n('ry')} 0 1 1 ${2 * n('rx')} 0a${n('rx')} ${n('ry')} 0 1 1 ${-2 * n('rx')} 0`)[0]);
     else if (tag === 'rect') q.areas.push({ pts: [[n('x'), n('y')], [n('x') + n('width'), n('y')], [n('x') + n('width'), n('y') + n('height')], [n('x'), n('y') + n('height')]].map(([u, v]) => [u + dx, v + dy]), c, op });
     else if (tag === 'polygon' || tag === 'polyline') q.areas.push({ pts: a.points.trim().split(/\s+/).map((p) => { const [u, v] = p.split(',').map(Number); return [u + dx, v + dy]; }), c, op });
-    else if (tag === 'path') { const P = pontosDoCaminho(a.d || ''); if (ESPESSURA[c]) P.forEach(risca); else P.forEach((p) => q.areas.push({ pts: p.map(([u, v]) => [u + dx, v + dy]), c, op })); }
+    else if (tag === 'path') { const P = pontosDoCaminho(a.d || ''); if (ESPESSURA[c]) P.forEach(risca); else P.forEach((p) => { const pts = preso(p.map(([u, v]): [number, number] => [u + dx, v + dy]), G.corte); if (pts) q.areas.push({ pts, c, op }); }); }
     else if (!fim) throw new Error(`<${tag}> não é peça de desenho`);
   }
   return q;
@@ -184,10 +187,10 @@ const caixaDe = (P: [number, number][]) => { const x = P.map((p) => p[0]), y = P
 const pega = (i: Imagem, n: Nome) => [0.04, 0.27, 0.5, 0.73, 0.96].some((u) => [0.1, 0.5, 0.9].some((v) => dentro({ pts: i.pts, c: '', op: 1 }, n.x0 + (n.x1 - n.x0) * u, n.y0 + (n.y1 - n.y0) * v)));
 /**
  * O que toda cena com imagem tem de cumprir, com os quadros em ordem (60 por segundo): a imagem não sai do palco, não cobre número
- * nem nome, não pula (até 9 px por quadro) e não aparece nem some de uma vez. Trocar de pose no mesmo lugar pode; o recorte que
+ * nem nome, não pula (até 9 px por quadro, ou `rapido`, da cena que mostra um trabalho acelerado) e não aparece nem some de uma vez. Trocar de pose no mesmo lugar pode; o recorte que
  * ainda é uma tirinha, também.
  */
-export function queixasDeImagem(Qs: { t: number; Q: Quadro }[], H: number): string[] {
+export function queixasDeImagem(Qs: { t: number; Q: Quadro }[], H: number, passo = 9): string[] {
   const o = new Map<string, string>(), diz = (k: string, f: string) => { if (!o.has(k)) o.set(k, f); }, nome = (i: Imagem) => i.src.replace(/^.*cenas\//, '').replace('.webp', '');
   const longe = (a: Imagem, b: Imagem) => Math.hypot(a.eixo[0] - b.eixo[0], a.eixo[1] - b.eixo[1]), fina = (i: Imagem) => { const c = caixaDe(i.pts); return Math.min(c.x1 - c.x0, c.y1 - c.y0) < 9; };
   let ant: { t: number; Q: Quadro } | null = null;
@@ -199,7 +202,7 @@ export function queixasDeImagem(Qs: { t: number; Q: Quadro }[], H: number): stri
       for (const n of q.Q.nomes) if (n.op >= 0.3 && (n.z ?? 0) < i.z && pega(i, n)) diz('cobre ' + i.src + n.s, `${s}: ${nome(i)} cobre "${n.s}"`);
     }
     if (ant) for (const [de, para, que] of [[ant.Q, q.Q, 'aparece de uma vez ou pula'], [q.Q, ant.Q, 'some de uma vez']] as [Quadro, Quadro, string][])
-      for (const i of para.imagens) if (i.op > 0.5 && !fina(i) && !de.imagens.some((v) => (v.src === i.src && longe(v, i) <= 9 && i.op - v.op <= 0.5) || (v.src !== i.src && longe(v, i) <= 2 && v.op > 0.5))) diz(que + i.src, `${s}: ${nome(i)} ${que}`);
+      for (const i of para.imagens) if (i.op > 0.5 && !fina(i) && !de.imagens.some((v) => (v.src === i.src && longe(v, i) <= passo && i.op - v.op <= 0.5) || (v.src !== i.src && longe(v, i) <= 2 && v.op > 0.5))) diz(que + i.src, `${s}: ${nome(i)} ${que}`);
     ant = q;
   }
   return [...o.values()];

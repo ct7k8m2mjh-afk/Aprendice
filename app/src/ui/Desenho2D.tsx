@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState, type CSSProperties } from 'react';
-import { urlDesenho2D } from '../dados/ilustracoesFlash';
+import { DESENHOS_2D, urlDesenho2D } from '../dados/ilustracoesFlash';
 
 /* ============================================================================================================
    O desenho do flashcard, direto sobre a cor do cartão, como se fosse desenhado no próprio cartão (pedido do dono em
@@ -64,6 +64,9 @@ function busca(id: string): Promise<Desenho2DDados | null> {
   return p;
 }
 
+/** O desenho deste cartão já pode aparecer inteiro? (sem desenho, ou se ele falhou, também: não há o que esperar) */
+export const desenhoPronto = (id: string): boolean => !DESENHOS_2D[id] || prontos.has(id);
+
 /** O desenho de um cartão: undefined enquanto carrega, null se não há (ou falhou), os dados quando pronto. */
 export function useDesenho2D(id: string | null): Desenho2DDados | null | undefined {
   const [d, setD] = useState<Desenho2DDados | null | undefined>(() => (id ? prontos.get(id) : null));
@@ -119,11 +122,16 @@ export function Desenho2D({ dados, alt, anima, semente = '', escala = 1 }: { dad
         {mini ? (
         <filter id={id + '-fio'} x="-4%" y="-6%" width="108%" height="112%" colorInterpolationFilters="sRGB">
           <feGaussianBlur in="SourceAlpha" stdDeviation={n(0.45)} result="s" />
-          <feComponentTransfer in="s" result="a"><feFuncA type="table" tableValues="0 .75 1 1 1" /></feComponentTransfer>
-          <feMorphology in="a" operator="dilate" radius={n(0.55)} result="d" />
+          <feComponentTransfer in="s" result="a"><feFuncA type="table" tableValues="0 .15 .85 1 1 1 1" /></feComponentTransfer>
+          {/* o raio passa de meio ponto da tela até no menor botão (1280): abaixo disso o navegador arredonda para zero */}
+          <feMorphology in="a" operator="dilate" radius={n(0.65)} result="d" />
           <feGaussianBlur in="d" stdDeviation={n(0.25)} result="d2" />
+          {/* e fica fora do miolo do desenho: um brilho meio transparente não vira uma mancha creme */}
+          <feComponentTransfer in="SourceAlpha" result="t"><feFuncA type="linear" slope={8} /></feComponentTransfer>
+          <feMorphology in="t" operator="erode" radius={n(0.9)} result="miolo" />
+          <feComposite in="d2" in2="miolo" operator="out" result="anel" />
           <feFlood className="fcard-d2-fio" result="cor" />
-          <feComposite in="cor" in2="d2" operator="in" result="fio" />
+          <feComposite in="cor" in2="anel" operator="in" result="fio" />
           <feMerge><feMergeNode in="fio" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
         ) : (

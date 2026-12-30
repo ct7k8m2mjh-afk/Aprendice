@@ -25,7 +25,13 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
     citação, a concordância da frase inteira tem de fechar; citação entre aspas é literal (do print, se a transcrição está
     errada); palavra solta que não é citação vai sem aspas; "→" só para "vira"; "×" só multiplicação; fração nunca na mesma linha;
   - sem emoji; sem presumir gênero; nunca "ver alerta"; sem citar sites didáticos; parágrafos contados como na prova;
+  - "a banca considera" ou "a banca aceita" não é explicação: mostre no texto o que sustenta a leitura; se o item é discutível,
+    diga por que, e por que ainda assim a letra oficial é a melhor;
   - fato de fora da prova só se for necessário e certo, dito como informação de fora; o que não se confirma sai.
+- **Erros que já apareceram (procure em TODOS os campos, inclusive antes, pista, essencial, checagem e alerta):** dar como certo o que o texto
+  traz com "talvez", "possivelmente", "supostamente"; afirmar sobre um desenho o que ele não mostra ("casal", "aponta") ou dar a fala ao
+  personagem errado; dar a um grupo o que o texto diz de outro; "não há nenhum..." quando o texto traz; trecho de outra questão da prova sem
+  dizer de qual; tradução entre aspas sem dizer que é tradução; armadilha que aponta a própria certa.
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
 - Confira por programa, antes de gravar: nenhuma letra antes do último passo; "É a X." com a letra do gabarito; citações literais.
