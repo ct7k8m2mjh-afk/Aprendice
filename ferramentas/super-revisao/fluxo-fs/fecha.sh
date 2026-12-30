@@ -10,7 +10,7 @@ for R in "$@"; do
 done
 python3 -c "import json;p='docs/revisao-site/super-revisao/fs-revisadas.json';d=json.load(open(p))
 if isinstance(d,dict): d.pop('proibidas',None); open(p,'w').write(json.dumps(d,ensure_ascii=False,indent=1)+chr(10))"
-git add app/conteudo-fonte/provas/*/resolucoes*.json docs/revisao-site/super-revisao/fs-achados.jsonl docs/revisao-site/super-revisao/fs-revisadas.json docs/revisao-site/super-revisao/fs.md ferramentas/super-revisao/fluxo-fs
+git add app/conteudo-fonte/provas/*/resolucoes*.json app/conteudo-fonte/anuladas-aprendice.json docs/revisao-site/super-revisao/fs-achados.jsonl docs/revisao-site/super-revisao/fs-revisadas.json docs/revisao-site/super-revisao/fs.md ferramentas/super-revisao/fluxo-fs
 git commit -q -m "$M
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

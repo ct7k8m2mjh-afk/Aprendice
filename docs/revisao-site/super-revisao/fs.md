@@ -111,3 +111,5 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
   ações interrompidas; as outras não tratam do que a questão pede). Mantida; a resolução diz isso ao aluno.
 - P9b2d07a5 (UEMG 2022 q32, S01.1): estava fora do ar por falta de gabarito. A banca só publicou o preliminar (C); o definitivo não foi
   achado (busca de 30/12). Dois especialistas às cegas marcaram C, igual ao preliminar: entra com o gabarito do Aprendice.
+- P66cf9396 (Unicentro 2026 q68, S08.2, oficial A): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram E; a A atribui
+  às culturas o que a frase citada diz dos meios de comunicação. Não foi possível abrir o artigo original de Santaella (rede bloqueada).
