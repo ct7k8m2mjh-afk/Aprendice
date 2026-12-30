@@ -14,6 +14,7 @@ import { reduz, SetaDeNovo } from '../comum';
 import { Icone } from '../../Icone';
 import type { FigPronta } from '../../../logica/folha';
 import { LARGURA_PRONTA, svgDaFigura } from './figura';
+import { emenda } from './emenda';
 import { htmlFolha } from './html';
 import { ocupada, soltaVez, tomaVez } from './vez';
 // @ts-expect-error motor em .mjs, o mesmo que gera a figura pronta
@@ -64,7 +65,7 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
     r.t = Math.max(0, Math.min(L.dur, x));
     const e = TP.estado(L, r.t), p = frase.current;
     if (!r.z) r.z = svg.current.getBoundingClientRect().width / W || 1; // só quando a folha muda de tamanho
-    g.current.innerHTML = quadro(cena, e);
+    if (cena.pecas?.length) emenda(g.current, quadro(cena, e)); else g.current.innerHTML = quadro(cena, e);
     if (e.k !== r.k || !p.children.length) {
       r.k = e.k; setK(e.k);
       p.innerHTML = e.pedacos.map((q) => `<span>${htmlFolha(q.t)}</span>`).join('');
