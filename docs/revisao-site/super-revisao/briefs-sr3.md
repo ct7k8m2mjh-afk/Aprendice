@@ -8,6 +8,8 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
 - Super revisão de Português do Aprendice, site de estudos para ENEM e vestibular. Trabalhe só com arquivos (e busca na
   web, se o papel permitir). Não use ferramentas de sessão, não faça commit, não edite arquivos-fonte. Quando houver
   vários lotes, trate cada um separado, com a saída de cada um.
+- Arquivo temporário: só numa pasta sua, com o lote e o papel no nome (ex.: `/tmp/claude-0/s/591221784503/scratchpad/ag/por-P03.1-1-professor/`).
+  A pasta temporária é dividida com outros agentes: nunca grave na raiz dela nem mexa no que não criou.
 - `print` é o caminho da imagem da prova, relativo à raiz: abra com Read. Se o arquivo pedido ainda não existir, espere
   alguns segundos e tente de novo.
 - Na transcrição, `~~texto~~` é ITÁLICO da prova (não é riscado) e `**texto**` é negrito.
