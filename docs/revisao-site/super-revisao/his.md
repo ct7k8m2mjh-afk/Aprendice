@@ -19,7 +19,7 @@ CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
 H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 no corretor; H03.3 no professor.
 Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
--2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d.
+-2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -146,11 +146,12 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 
 - P3af6a54d (UFSM 2025 · questão 35, H03.3, oficial B): anulada pela SR-7 (30/12): os dois professores às cegas marcaram D; a B generaliza o que o texto não sustenta.
 
+- P7191635b (UFSM 2024 q33, H03.2, oficial E): anulada pela SR-7 (30/12): a afirmativa I (porcos "preteridos") é exagerada; dois especialistas às cegas marcaram E e dois marcaram D: duas alternativas defensáveis.
+
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
 - Ped7cb4b3 (URCA 2023.1 q65, H03.1, A) e P2a3c0693 (URCA 2023.1 q64, H03.1, B): dois de três professores às cegas chegaram à oficial; em P2a3c0693 a afirmativa III (Tabajara vindos do litoral da Bahia) é duvidosa (a bibliografia aponta Pernambuco e Paraíba), mas a B é a única alternativa possível; alerta na resolução.
 
-- P7191635b (UFSM 2024 q33, H03.2, E): dois de três professores às cegas marcaram E; a afirmativa I (porcos "preteridos" em favor do boi, leitura de Crosby) é exagerada, e a D seria defensável; alerta na resolução.
 
 - Pa24ab15c (Acafe 2024, H02.9, C): professor e auditor marcaram C; a A também se defende em parte; alerta na resolução.
 
