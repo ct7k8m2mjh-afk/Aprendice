@@ -35,7 +35,7 @@ export function Regra({ r, toks }: { r: RegraFolha; toks?: string[] }) {
   );
 }
 
-/** qual dos quatro riscos de giz vai embaixo do título (AMOSTRA data-caderno): sai das letras dele, sempre o mesmo na página */
+/** qual dos quatro riscos de giz vai embaixo do título (folha.css): sai das letras dele, sempre o mesmo na página */
 const gizDaPagina = (t: string) => ([...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) % 4) + 1;
 
 export interface PropsAula {

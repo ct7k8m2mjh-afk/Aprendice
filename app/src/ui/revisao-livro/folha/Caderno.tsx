@@ -52,7 +52,7 @@ export function useMesa(): Mesa {
 /** uma aba da direita (divisória do caderno) */
 export interface Aba { rot: string; dica?: string; atual?: boolean; lida?: boolean; txt?: boolean; sepAntes?: boolean; ir?: () => void }
 
-/** AMOSTRA (data-caderno): quanto do título o risco de giz ocupa (--gz), da última palavra até o fim; palavra curta puxa a de antes */
+/** quanto do título o risco de giz ocupa (--gz), da última palavra até o fim; palavra curta puxa a de antes */
 function medeRisco(h: HTMLElement) {
   const s = h.firstElementChild as HTMLElement | null, L = s?.getBoundingClientRect();
   if (!s || !L?.width) return;
@@ -234,7 +234,7 @@ export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: M
             {ativo ? <>Próximo<Icone nome="direita" tam={17} /></> : <><Icone nome="play" tam={14} />{fim ? 'De novo' : 'Assistir'}</>}</button>
         </div>}
       </div>
-      <div className={kf('ex', e.passos.reduce((a, p) => a + p.conta.split('[r:').length - 1, 0) > 2 && 'mr')} ref={cx}>
+      <div className="fo-ex" ref={cx}>
         <T tag="div" c="q" t={e.p} toks={toks} />
         <ol ref={ref}>{e.passos.map((p, i) => <li key={i}>{vivo ? <button type="button" className="fo-num" tabIndex={st ? 0 : -1} onClick={() => vai(i)} aria-label={`Ver o passo ${i + 1}`} title="Ver este passo"><b>{i + 1}</b><Icone nome="play" tam={11} /></button> : <i>{i + 1}</i>}<T t={p.faz} toks={toks} /><T tag="div" c="conta" t={p.conta} mao /></li>)}</ol>
       </div>

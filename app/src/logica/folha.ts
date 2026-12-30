@@ -184,7 +184,7 @@ export function validaFolha(x: unknown, onde = 'folha', figuras?: readonly strin
     const p = g as FigPronta;
     if (!txtOk(p.desc)) er.push(`${onde}: figura sem descrição`);
     if (p.cena !== undefined || p.falas !== undefined) {
-      if (!txtOk(p.cena) || !Array.isArray(p.falas) || p.falas.length < 4 || p.falas.length > 6 || !p.falas.every(txtOk)) er.push(`${onde}: cena sem nome ou sem as 4 a 6 frases`);
+      if (!txtOk(p.cena) || !Array.isArray(p.falas) || p.falas.length < 4 || p.falas.length > 8 || !p.falas.every(txtOk)) er.push(`${onde}: cena sem nome ou sem as 4 a 8 frases`);
       else for (const x of p.falas) if (x.length > 38 || /\*\*|[{}]|\[(?:sen|cos):/.test(x)) er.push(`${onde}: frase da cena com mais de 38 letras ou com marca ("${x}")`);
     }
     if (!Array.isArray(p.svgs) || !p.svgs.length || p.svgs.some((s) => !txtOk(s.svg) || !(s.alt > 0) || s.alt % 30)) er.push(`${onde}: figura com altura fora da pauta (múltiplo de 30) ou sem desenho`);

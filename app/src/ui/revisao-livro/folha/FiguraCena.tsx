@@ -10,7 +10,7 @@
  * foco no desenho, as setas andam de momento em momento. Com "reduzir movimento", abre pronta, e ‹ › mostram cada momento parado.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as Tecla, type PointerEvent as Mao } from 'react';
-import { reduz } from '../comum';
+import { reduz, SetaDeNovo } from '../comum';
 import { Icone } from '../../Icone';
 import type { FigPronta } from '../../../logica/folha';
 import { LARGURA_PRONTA, svgDaFigura } from './figura';
@@ -35,9 +35,6 @@ export const temCena = (f: unknown): boolean => arquivo((f as FigPronta).cena ||
 /** as que já tocaram nesta visita: voltar à página mostra a figura pronta */
 const TOCADAS = new Set<string>();
 /** espera depois da abertura do site (ms), limite da carga (ms), quanto da largura da figura vale a história inteira no arrasto */
-/** a seta do "Assistir de novo", de um traço só, como se faz à mão (traço próprio; referências: folha de setas do Nano Banana 2 para o
- *  gesto e o Refresh Button do 21st.dev, https://21st.dev/@starc007/components/beui-refresh-button, para a volta que ela dá no clique) */
-const SETA = 'M15.1 5.7C17.4 8 17.3 12.3 14.9 14.9C12.5 17.5 8.3 18.1 5.5 16.2C2.5 14.1 2.2 9.9 4.2 7.1C5.9 4.8 8.7 3.9 12.4 4.2M9.2 1.5L12.8 4.2L9.9 7.3';
 const ESPERA = 500, CARGA = 2000, MAO = 0.72, FOLGA = 4;
 /** `meio`: parada num instante (só com "reduzir movimento" e nas fotos) */
 type Modo = 'toca' | 'meio' | 'fim';
@@ -173,7 +170,7 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
           <button type="button" className="fo-cena-seta" onClick={() => { if (!primeiro) momento(-1); }} aria-disabled={primeiro} aria-label="Passo anterior" title="Passo anterior"><Icone nome="esquerda" tam={18} /></button>
           <button type="button" className="fo-cena-seta" onClick={() => { if (!ultimo) momento(1); }} aria-disabled={ultimo} aria-label="Próximo passo" title="Próximo passo"><Icone nome="direita" tam={18} /></button>
         </> : <button type="button" className="fo-cena-de" onClick={() => { deNovo(); setVoltas((v) => v + 1); }}>
-          <svg key={voltas} className={voltas ? 'gira' : undefined} viewBox="0 0 20 20" aria-hidden="true"><path d={SETA} /></svg>Assistir de novo
+          <SetaDeNovo voltas={voltas} />Assistir de novo
         </button>}
       </div>
       <ol className="sr">{(f.falas || []).map((x, i) => <li key={i}>{x}</li>)}</ol>

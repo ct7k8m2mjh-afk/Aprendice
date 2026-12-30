@@ -106,6 +106,8 @@ export const desenho = (H, E = linha.fim) => '…';                    // E: os 
 - **Ritmo (dono, 29/12/2026):** o que só se move, sem frase nova nem conta, é rápido (até 0,8 s; uma volta inteira, até 1,8 s). A conta é devagar: aparece passagem por passagem, e cada linha pronta fica parada na tela pelo menos 1,6 s antes de qualquer outra coisa andar (2,2 s antes de sair). No roteiro, a trilha que escreve conta leva `conta: true`.
 - De 4 a 8 momentos, até 50 s, frase de uma linha com até 38 letras e uma ideia só. A frase diz o que vai se mover; o resultado entra na frase junto com o desenho (pedaço com `com`).
 - Conta dentro do desenho à mão (`mao`); medidas e nomes com `texto`. A peça da vez fica mais forte (`acende`), sem contorno grosso, brilho nem sombra.
+- Um botão só, "Assistir de novo", sem pausa (dono, 29/12/2026). Aprovadas em 30/12/2026 e modelo para as próximas: `M11.1-2` (o cubo que se abre) e `M11.3-2` (o cone).
+- **Todo número de uma conta sai, à vista, do desenho** (dono, 30/12/2026, sobre o gráfico: "Você precisa tirar o numero do grafico, mesmo com a linha nao consigo compreender muito bem de onde os numeros da equacao vieram"). Vale para as cenas novas.
 - `node app/scripts/figuras_folha.mjs <ID>` grava o desenho e as frases no JSON e copia a cena para `app/src/ui/revisao-livro/folha/vivas/`. Os testes de todas as cenas: `CENA=<nome> npx vitest run src/testes/cenasLivro.test.ts`; os de uma só vão em `app/src/testes/cena-<nome>.test.ts`.
 
 ## Conferir (obrigatório antes de entregar)
