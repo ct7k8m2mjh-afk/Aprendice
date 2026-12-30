@@ -1736,39 +1736,45 @@
    "pista": "Em cada ponto, decomponha a velocidade da fonte na direção do observador o.",
    "passos": [
     {
-     "faz": "Analise o ponto 3",
-     "conta": "no topo: v horizontal | linha 3 → o vertical → v_r = 0 → f3 = ff",
-     "porque": "No ponto mais alto só resta vx, perpendicular à linha que desce até o observador, logo não há aproximação nem afastamento.",
+     "faz": "Separe o que importa",
+     "conta": "fonte se aproxima: f > f_f | fonte se afasta: f < f_f | nem um nem outro: f = f_f",
+     "porque": "É o efeito Doppler: f é a frequência ouvida e f_f, a emitida. Só conta a parte da velocidade da fonte que aponta para o observador; quanto maior ela for, mais a frequência muda.",
      "tipo": "localizar"
     },
     {
-     "faz": "Compare os pontos 1 e 2",
-     "conta": "ponto 1: linha 1 → o horizontal → v_r = vx | ponto 2: v_r = vx · cos α − vy · sen α < vx",
-     "porque": "Em 1, a linha até o observador é horizontal e toda a vx aproxima. Em 2, a linha desce (ângulo α com a horizontal) e a vy para cima afasta um pouco: a aproximação é menor, mas ainda positiva na trajetória da figura.",
+     "faz": "Olhe o ponto 3",
+     "conta": "velocidade horizontal, observador embaixo: f3 = f_f",
+     "porque": "No ponto mais alto a velocidade é só horizontal, e o observador está na vertical do ponto. A fonte não se aproxima nem se afasta.",
      "tipo": "comparar"
     },
     {
-     "faz": "Compare os pontos 4 e 5 por simetria",
-     "conta": "ponto 4: v_r = −(vx · cos α − vy · sen α) | ponto 5: v_r = −vx",
-     "porque": "A descida é o espelho da subida: as mesmas componentes passam a afastar a fonte, e o afastamento é máximo em 5.",
+     "faz": "Olhe os pontos 1 e 2",
+     "conta": "f1 ≥ f2 ≥ f_f",
+     "porque": "A fonte sobe indo para o lado do observador: aproxima-se. Em 1, toda a velocidade horizontal aponta para ele. Em 2, a linha até ele já está inclinada, só parte dela aponta para ele, e a subida ainda afasta: a aproximação é menor.",
      "tipo": "comparar"
     },
     {
-     "faz": "Ordene as frequências e marque",
-     "conta": "v_r: 1 > 2 > 3 = 0 > 4 > 5 → f1 ≥ f2 ≥ f3 = ff ≥ f4 ≥ f5",
-     "porque": "Quanto maior a aproximação, maior a frequência; o ponto 3 é a fronteira em que f = ff.",
+     "faz": "Olhe os pontos 4 e 5",
+     "conta": "f_f ≥ f4 ≥ f5",
+     "porque": "Depois do topo tudo se repete como num espelho, mas agora a fonte se afasta: pouco em 4 e mais em 5.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Junte a ordem",
+     "conta": "f1 ≥ f2 ≥ f3 = f_f ≥ f4 ≥ f5",
+     "porque": "É a alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — f1 ≥ f2 ≥ f3 = ff ≥ f4 ≥ f5.",
+   "resposta": "Alternativa A — f1 ≥ f2 ≥ f3 = f_f ≥ f4 ≥ f5.",
    "checagem": "Teste qualitativo: a fonte chega ao observador pela esquerda e vai embora pela direita, como uma sirene que passa. Antes de passar, frequências acima de ff; na passagem (ponto 3), ff; depois, abaixo de ff. Só a alternativa A tem essa forma.",
    "erradas": {
-    "B": "Põe f1 = f5, mas em 1 a fonte se aproxima com vx e em 5 se afasta com vx: f1 > ff > f5. A simetria das alturas não iguala as frequências.",
-    "C": "Põe f1 = f5 e f3 como a maior, mas em 3 não há aproximação (f3 = ff), enquanto em 1 a fonte se aproxima: f1 > f3.",
-    "D": "Põe f5 ≥ ff, mas em 5 a fonte se afasta do observador com vx, então f5 < ff.",
-    "E": "Põe f2 = f4, mas em 2 a fonte se aproxima e em 4 se afasta com a mesma componente: f2 > ff > f4."
+    "B": "Quem marca B acha que pontos de mesma altura dão a mesma frequência. Em 1 a fonte chega (f1 > f_f) e em 5 ela vai embora (f5 < f_f): a altura é igual, o sentido do movimento não.",
+    "C": "Quem marca C pensa que, quanto mais perto do observador, maior a frequência. O que conta é a aproximação, não a distância: em 1 a fonte se aproxima, e f1 é maior que f3 = f_f.",
+    "D": "Quem marca D percebe que a frequência só cai, mas para em f_f. A partir do ponto 4 a fonte se afasta, e a frequência ouvida fica menor que a emitida: f5 < f_f.",
+    "E": "Quem marca E iguala os pontos de mesma altura, 1 com 5 e 2 com 4. Mas em 1 e 2 a fonte se aproxima (f maior que f_f) e em 4 e 5 se afasta (f menor)."
    },
-   "armadilha": "Achar que pontos de mesma altura (1 e 5, 2 e 4) dão a mesma frequência: a altura é igual, mas um lado aproxima e o outro afasta.",
+   "armadilha": "Achar que pontos de mesma altura dão a mesma frequência leva à B. De um lado a fonte se aproxima; do outro, se afasta.",
    "alerta": "A ordem f2 ≥ f3 e f3 ≥ f4 vale para a trajetória da figura, em que a parábola é mais larga que alta: ali a fonte ainda se aproxima do observador no ponto 2.",
    "essencial": {
     "pede": "A ordem das frequências percebidas em cinco pontos de um lançamento oblíquo, com o observador sob o topo.",
@@ -1784,24 +1790,16 @@
   ],
   "quadro": [
    {
-    "linha": "f ≈ ff · (1 + v_r/c)",
-    "nota": "fonte lenta"
+    "linha": "f1 ≥ f2 ≥ f_f",
+    "nota": "aproximação"
    },
    {
-    "linha": "ponto 1: v_r = vx; ponto 2: v_r = vx · cos α − vy · sen α",
-    "nota": "aproxima, cada vez menos"
+    "linha": "velocidade horizontal, observador embaixo: f3 = f_f",
+    "nota": "topo"
    },
    {
-    "linha": "ponto 3: v_r = 0 → f3 = ff",
-    "nota": "velocidade perpendicular à linha"
-   },
-   {
-    "linha": "pontos 4 e 5: v_r < 0, mais negativo em 5",
-    "nota": "afasta"
-   },
-   {
-    "linha": "f1 ≥ f2 ≥ f3 = ff ≥ f4 ≥ f5",
-    "nota": "alternativa A"
+    "linha": "f_f ≥ f4 ≥ f5",
+    "nota": "afastamento"
    }
   ],
   "visual": null,
@@ -1822,7 +1820,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P877ce3aa": {
   "n": "17",

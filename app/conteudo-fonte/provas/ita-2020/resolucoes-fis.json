@@ -1209,39 +1209,33 @@
    "pista": "Escreva o novo período dividido pelo antigo: o 2π e o g cancelam e sobra uma raiz.",
    "passos": [
     {
-     "faz": "Calcule o alongamento relativo do fio",
-     "conta": "α·Δθ = 2 × 10⁻⁴ × 10 → α·Δθ = 2 × 10⁻³",
-     "porque": "O fio aumenta 0,2 % do comprimento com 10 °C.",
+     "faz": "Ache quanto o fio cresce",
+     "conta": "L' = L × (1 + α × Δθ) → L' = L × (1 + 2 × 10⁻⁴ × 10) → L' = L × (1 + 0,002)",
+     "porque": "É a dilatação linear: cada grau aumenta o comprimento na fração α. O enunciado dá α = 2 × 10⁻⁴ °C⁻¹ e o aumento Δθ = 10 °C. O fio cresce 0,2%.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a razão dos períodos",
-     "conta": "T'/T = √(L'/L) → T'/T = (1 + 2 × 10⁻³)^(1/2)",
-     "porque": "2π e g não mudam e cancelam; só o comprimento muda.",
+     "faz": "Compare os períodos",
+     "conta": "T = 2π × √(L/g) → T'/T = √(L'/L) → T'/T = (1 + 0,002)^(1/2)",
+     "porque": "É o período do pêndulo simples. 2π e g não mudam e cancelam. Raiz quadrada é o mesmo que expoente 1/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use a aproximação binomial",
-     "conta": "(1 + 2 × 10⁻³)^(1/2) ≈ 1 + (1/2)·2 × 10⁻³ → T'/T ≈ 1 + 1 × 10⁻³",
-     "porque": "Com n = 1/2, a raiz faz a variação cair pela metade: 0,2 % no fio vira 0,1 % no período.",
+     "faz": "Use a aproximação do enunciado",
+     "conta": "T'/T ≈ 1 + (1/2) × 0,002 → T'/T ≈ 1 + 0,001",
+     "porque": "Na fórmula (1 + x)ⁿ ≈ 1 + n × x, x = 0,002 e n = 1/2. O período cresce 0,001 do valor, isto é, 0,1%: alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Traduza para porcentagem",
-     "conta": "T'/T ≈ 1,001 → aumento de 0,1 %",
-     "porque": "Fio mais longo, período maior: o pêndulo fica mais lento.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — o período aumenta 0,1 %.",
    "checagem": "Sem aproximação: √1,002 = 1,0009995, ou seja, aumento de 0,09995 %, praticamente 0,1 %. O sentido também confere: fio maior, oscilação mais lenta.",
    "erradas": {
-    "B": "Não confere: 0,05 % seria um quarto do alongamento de 0,2 %; com T ∝ √L o período varia metade, 0,1 %.",
-    "C": "Sai de trocar o sentido: o fio se alonga e o período cresce com √L; ele aumenta, não diminui.",
-    "D": "Não confere: o sentido está trocado (o período aumenta) e o valor também (é 0,1 %, não 0,05 %).",
-    "E": "Sai de achar que o período não depende do comprimento; ele não depende da massa nem da amplitude pequena, mas depende de √L."
+    "B": "Sai de aplicar o 1/2 da raiz duas vezes: 0,2% vira 0,1% e depois 0,05%. A raiz divide por 2 uma vez só.",
+    "C": "Quem marca C acerta o 0,1%, mas acha que calor deixa o pêndulo mais rápido. O fio aquecido fica mais longo, e pêndulo mais longo oscila mais devagar: o período aumenta.",
+    "D": "Sai de dois enganos: aplicar o 1/2 da raiz duas vezes (0,05%) e trocar o sentido. O fio cresce, então o período aumenta, e aumenta 0,1%.",
+    "E": "Quem marca E lembra que o período não depende da massa nem da amplitude pequena. Mas depende do comprimento do fio, que cresce 0,2% com o calor."
    },
-   "armadilha": "Esquecer a raiz e dizer que o período aumenta 0,2 %, como o fio, ou trocar o sentido da variação.",
+   "armadilha": "Achar que o pêndulo aquecido oscila mais rápido leva à C. O fio se alonga, e fio mais longo dá período maior.",
    "alerta": "",
    "essencial": {
     "pede": "A variação percentual do período de um pêndulo quando o fio é aquecido de 10 °C.",
@@ -1257,20 +1251,16 @@
   ],
   "quadro": [
    {
-    "linha": "α·Δθ = 2 × 10⁻⁴ × 10 = 2 × 10⁻³",
-    "nota": "alongamento relativo"
+    "linha": "L' = L × (1 + 0,002)",
+    "nota": "fio 0,2% maior"
    },
    {
-    "linha": "T'/T = (1 + 2 × 10⁻³)^(1/2)",
-    "nota": "T ∝ √L"
+    "linha": "T'/T = (1 + 0,002)^(1/2)",
+    "nota": "período depende da raiz de L"
    },
    {
-    "linha": "T'/T ≈ 1 + (1/2)·2 × 10⁻³ = 1,001",
-    "nota": "binomial com n = 1/2"
-   },
-   {
-    "linha": "aumento de 0,1 %",
-    "nota": "em porcentagem"
+    "linha": "T'/T ≈ 1 + 0,001",
+    "nota": "0,1% maior"
    }
   ],
   "visual": null,
@@ -1288,7 +1278,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4e91097e": {
   "n": "15",

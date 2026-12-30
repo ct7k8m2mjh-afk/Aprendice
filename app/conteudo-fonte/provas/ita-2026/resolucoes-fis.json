@@ -1288,33 +1288,45 @@
    "pista": "Descubra primeiro a velocidade do sangue na artéria a partir do Δf; a pressão vem depois.",
    "passos": [
     {
-     "faz": "Ache a velocidade do sangue pelo Doppler",
-     "conta": "f_reg = f · (v + v_a)/(v − v_a) → Δf ≈ 2 · v_a · f/v → v_a = v · Δf/(2f)",
-     "porque": "O sangue vem em sentido contrário à onda: aproxima-se como observador e como fonte refletora, por isso o fator 2; v_a muito menor que v permite desprezar v_a no denominador.",
+     "faz": "Siga a onda na ida",
+     "conta": "f_s = f × (v + v_a)/v",
+     "porque": "O sangue corre ao encontro da onda com velocidade v_a. A onda e ele se aproximam a v + v_a, em vez de v: o sangue recebe mais ondas por segundo nessa proporção. f_s é a frequência que ele recebe.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Siga a onda na volta",
+     "conta": "f_r = f_s × v/(v − v_a) → f_r = f × (v + v_a)/(v − v_a)",
+     "porque": "O sangue reflete andando atrás da onda: em 1 s ela avança v e ele v_a, e as ondas ficam apertadas em v − v_a. f_r é a frequência registrada pelo aparelho.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a velocidade do sangue na artéria",
+     "conta": "Δf = f_r − f → Δf = f × (2 × v_a)/(v − v_a) → Δf ≈ f × (2 × v_a)/v → v_a = (v × Δf)/(2 × f)",
+     "porque": "Ao subtrair f, sobra 2 × v_a no numerador. O enunciado diz que v_a é muito menor que v, então v − v_a ≈ v.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva Bernoulli entre artéria e coração",
-     "conta": "p_a + (1/2) · ρ · v_a² = p_c + (1/2) · ρ · v_c² → p_a − p_c = (1/2) · ρ · (v_c² − v_a²)",
-     "porque": "Na mesma altura não entra o termo ρ · g · h; a pressão troca com a energia cinética por volume.",
+     "faz": "Compare as pressões",
+     "conta": "p_a + (ρ × v_a²)/2 = p_c + (ρ × v_c²)/2 → p_a − p_c = (1/2) × ρ × (v_c² − v_a²)",
+     "porque": "É a equação de Bernoulli: num fluido na mesma altura, pressão mais energia de movimento por volume é constante. Artéria (a) e coração (c) estão na mesma altura; ρ é a densidade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Substitua v_a e marque",
-     "conta": "p_a − p_c = (1/2) · ρ · [v_c² − (v · Δf/(2f))²]",
-     "porque": "Basta trocar v_a pela expressão do Doppler.",
+     "faz": "Substitua v_a",
+     "conta": "p_a − p_c = (1/2) × ρ × [v_c² − ((v × Δf)/(2 × f))²]",
+     "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — (1/2) · ρ · [v_c² − (v · Δf/(2f))²].",
+   "resposta": "Alternativa C — (1/2) × ρ × [v_c² − (v × Δf/(2f))²].",
    "checagem": "Caso extremo: se o sangue da artéria estivesse parado, Δf = 0 e a diferença seria (1/2) · ρ · v_c², o próprio termo de energia cinética do coração. Teste numérico do Doppler: v = 1540 m/s, f = 2 MHz, v_a = 0,2 m/s dão Δf ≈ 519,5 Hz, e v · Δf/(2f) ≈ 0,2 m/s.",
    "erradas": {
-    "A": "Usa v_a = 2 · v · Δf/f, quatro vezes o valor certo: o fator 2 do Doppler duplo foi para o numerador em vez de dividir f.",
-    "B": "Esquece o 1/2 de Bernoulli: com Δf = 0 daria ρ · v_c², o dobro da energia cinética por volume (1/2) · ρ · v_c².",
-    "D": "Não confere: com Δf = 0 daria 2 · ρ · v_c², quatro vezes o termo de Bernoulli, e o v_a dentro do parêntese não tem o fator 2 do Doppler duplo.",
-    "E": "Não confere: com Δf = 0 daria ρ · v_c², o dobro do que Bernoulli prevê para a artéria parada."
+    "A": "Usa v_a = 2 × v × Δf/f, quatro vezes o valor certo: o fator 2 do Doppler duplo foi para o numerador em vez de dividir f.",
+    "B": "Esquece o 1/2 de Bernoulli: com Δf = 0 daria ρ × v_c², o dobro da energia cinética por volume (1/2) × ρ × v_c².",
+    "D": "Não confere: com o sangue da artéria parado, Δf = 0 e D daria 2 × ρ × v_c², quatro vezes o certo, (1/2) × ρ × v_c². O v × Δf/f dela, sem o 2, é o engano de contar só um efeito Doppler.",
+    "E": "Não confere: a velocidade v × Δf/(2 × f) está certa, mas o 2 na frente de v_c² sobra. Com Δf = 0, E daria ρ × v_c², o dobro do termo de Bernoulli, (1/2) × ρ × v_c²."
    },
-   "armadilha": "Esquecer que a reflexão dobra o Doppler: o sangue é observador e depois fonte, então Δf = 2 · v_a · f/v.",
+   "armadilha": "Pôr o 2 da reflexão no numerador leva à A. A onda sofre o efeito duas vezes, Δf ≈ 2 × v_a × f/v; ao isolar v_a, o 2 passa dividindo.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença de pressão entre artéria e coração a partir do Δf medido pelo ultrassom.",
@@ -1330,20 +1342,16 @@
   ],
   "quadro": [
    {
-    "linha": "f_reg = f · (v + v_a)/(v − v_a)",
-    "nota": "dois Doppler na reflexão"
+    "linha": "f_r = f × (v + v_a)/(v − v_a)",
+    "nota": "ida e volta"
    },
    {
-    "linha": "Δf ≈ 2 · v_a · f/v → v_a = v · Δf/(2f)",
-    "nota": "v_a muito menor que v"
+    "linha": "v_a = (v × Δf)/(2 × f)",
+    "nota": "sangue na artéria"
    },
    {
-    "linha": "p_a − p_c = (1/2) · ρ · (v_c² − v_a²)",
-    "nota": "Bernoulli, mesma altura"
-   },
-   {
-    "linha": "p_a − p_c = (1/2) · ρ · [v_c² − (v · Δf/(2f))²]",
-    "nota": "alternativa C"
+    "linha": "p_a − p_c = (1/2) × ρ × (v_c² − v_a²)",
+    "nota": "Bernoulli"
    }
   ],
   "visual": null,
@@ -1356,7 +1364,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pde75286a": {
   "n": "21",

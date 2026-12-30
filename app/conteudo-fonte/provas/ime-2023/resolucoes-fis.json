@@ -415,39 +415,39 @@
    "pista": "Descubra primeiro de que altura a fonte desce até o ponto mais baixo: projete o fio na vertical.",
    "passos": [
     {
-     "faz": "Ache o desnível do pêndulo",
-     "conta": "altura da fonte abaixo do apoio: L cos θmax → h = L − L cos θmax = L (1 − cos θmax)",
-     "porque": "No ponto mais baixo o fio está vertical (fonte a L do apoio); no extremo, a projeção vertical do fio é L cos θmax.",
+     "faz": "Ache quanto a fonte desce",
+     "conta": "h = L − L × cos θmax → h = L × (1 − cos θmax)",
+     "porque": "No ponto mais baixo a fonte está a L do apoio. No ponto mais alto, o fio inclinado é a hipotenusa: a parte vertical dele é L × cos θmax. A diferença é a descida h.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a velocidade máxima",
-     "conta": "m g h = m u²/2 → u² = 2gh → u = √(2gL[1 − cos θmax])",
-     "porque": "Fio ideal não realiza trabalho, então a energia mecânica se conserva; a massa cancela.",
+     "faz": "Ache a velocidade no ponto mais baixo",
+     "conta": "m × g × h = (m × u²)/2 → u² = 2 × g × h → u = √(2gL[1 − cos θmax])",
+     "porque": "Ali a velocidade u da fonte é a maior. O fio não realiza trabalho, então a energia de altura do ponto mais alto, m × g × h, vira toda energia de movimento. A massa m cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique o Doppler da fonte",
-     "conta": "f' = f · v/(v − u) → f' = f v/(v − √(2gL[1 − cos θmax]))",
-     "porque": "A fonte vai em direção ao observador, que está colado ao ponto mais baixo: o denominador diminui e a frequência sobe ao máximo.",
-     "tipo": "calcular"
+     "faz": "Ache a distância entre as ondas à frente da fonte",
+     "conta": "λ = (v − u)/f",
+     "porque": "Em 1 s a primeira onda avança v (som) e a fonte avança u atrás dela: as f ondas emitidas ficam em v − u metros. λ é o espaço de cada uma. A frequência ouvida é máxima quando a fonte chega ao observador com a maior velocidade.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Conclua",
-     "conta": "f' máx = f v/(v − √(2gL[1 − cos(θmax)]))",
-     "porque": "É a expressão da alternativa B.",
-     "tipo": "concluir"
+     "faz": "Ache a frequência ouvida",
+     "conta": "f' = v/λ → f' = f × v/(v − u) → f' = (f × v)/(v − √(2gL[1 − cos θmax]))",
+     "porque": "O observador está parado, e o som passa por ele a v; dividir por λ dá as ondas por segundo. Trocar u pela velocidade do 2º passo dá a alternativa B.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa B — f v/(v − √(2gL[1 − cos(θmax)])).",
    "checagem": "Casos extremos: se θmax = 0, a fonte fica parada, cos 0 = 1 e a expressão dá f, como deve. Com a fonte se aproximando, o denominador é menor que v e f' > f, coerente com \"frequência máxima\".",
    "erradas": {
     "A": "Sai de calcular a altura com seno: h = L (1 − sen θmax). A projeção vertical do fio inclinado é L cos θmax.",
-    "C": "Usa a forma f (v − u)/v, que é a de observador se afastando: dá frequência menor que f e, além disso, a altura com seno.",
-    "D": "Tem a altura certa, mas a forma f (v − u)/v é de observador em movimento se afastando e dá f' < f, nunca a máxima.",
+    "C": "Quem marca C erra duas vezes: usa seno na altura e põe a velocidade da fonte no numerador, f × (v − u)/v. Essa é a forma do observador que se afasta e dá frequência menor que f.",
+    "D": "Quem marca D acha a velocidade certa, mas a põe no numerador: f × (v − u)/v, a forma do observador que se afasta. Dá menos que f, e a fonte que se aproxima é ouvida com mais que f.",
     "E": "Sai de tomar h = L cos θmax, que é a altura da fonte abaixo do apoio, e não o quanto ela desce."
    },
-   "armadilha": "Confundir o desnível L (1 − cos θmax) com L cos θmax ou com L (1 − sen θmax).",
+   "armadilha": "Tomar L × cos θmax como a descida leva à E. Isso é a distância vertical da fonte ao apoio; a descida é L − L × cos θmax.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência máxima ouvida perto do ponto mais baixo de uma fonte que oscila como pêndulo.",
@@ -463,20 +463,16 @@
   ],
   "quadro": [
    {
-    "linha": "h = L − L cos θmax",
-    "nota": "desnível do pêndulo"
+    "linha": "h = L × (1 − cos θmax)",
+    "nota": "quanto a fonte desce"
    },
    {
-    "linha": "h = L (1 − cos θmax)",
-    "nota": "pôr L em evidência"
+    "linha": "u = √(2gL[1 − cos θmax])",
+    "nota": "maior velocidade"
    },
    {
-    "linha": "u² = 2gh → u = √(2gL[1 − cos θmax])",
-    "nota": "energia, a massa cancela"
-   },
-   {
-    "linha": "f' = f v/(v − u)",
-    "nota": "fonte se aproxima: f' máx"
+    "linha": "f' = f × v/(v − u)",
+    "nota": "fonte se aproxima"
    }
   ],
   "visual": null,
@@ -489,7 +485,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2cfbdd45": {
   "n": "27",
@@ -1532,44 +1531,44 @@
    "passos": [
     {
      "faz": "Escreva o movimento dos espelhos",
-     "conta": "esquerdo: extremo direito em 0 → x_E = −A + A · cos(ω · t) | direito: no centro (x = A), indo para a direita → x_D = A + A · sen(ω · t)",
-     "porque": "Em t = 0 o espelho esquerdo encosta na partícula com velocidade nula (extremo); o direito passa pelo equilíbrio com velocidade máxima, indo comprimir a sua mola, à direita.",
+     "conta": "x_E = −A + A × cos(ω × t) | x_D = A + A × sen(ω × t)",
+     "porque": "A partícula está em x = 0. Em t = 0 o espelho esquerdo encosta nela, no extremo (x_E = 0): cosseno. O direito, no mesmo instante, está no centro da oscilação, em A, indo para a direita: seno. ω é o ângulo do ciclo por segundo.",
      "tipo": "localizar"
     },
     {
      "faz": "Passe para as imagens",
-     "conta": "I_E = 2 · x_E = −2A + 2A · cos(ω · t) | I_D = 2 · x_D = 2A + 2A · sen(ω · t)",
-     "porque": "Com a partícula na origem, cada imagem fica no dobro da coordenada do espelho.",
+     "conta": "I_E = 2 × x_E | I_D = 2 × x_D",
+     "porque": "No espelho plano, a imagem fica atrás do espelho à mesma distância que o objeto está na frente. Com o objeto em 0 e o espelho em x, a imagem está em 2x.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a maior distância",
+     "conta": "I_D − I_E = 4A + 2A × (sen ωt − cos ωt) → máxima = 4A + 2A × √2 → máxima = 2(2 + √2)A",
+     "porque": "Seno menos cosseno do mesmo ângulo vale no máximo √2 (em 135°, √2/2 + √2/2). Saem A, B e C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Maximize a distância",
-     "conta": "I_D − I_E = 4A + 2A · (sen ω · t − cos ω · t) → máx = 4A + 2A · √2 → 2(2 + √2)A",
-     "porque": "O máximo de sen − cos é √2, quando ω · t = 3π/4.",
-     "tipo": "calcular"
+     "faz": "Escreva as velocidades dos espelhos",
+     "conta": "v_E = −A × ω × sen ωt | v_D = A × ω × cos ωt",
+     "porque": "No MHS a velocidade máxima é A × ω, e ela é zero nos extremos. O sinal diz o sentido: o esquerdo começa parado e vai para a esquerda; o direito começa com a velocidade máxima, para a direita.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Maximize a velocidade relativa",
-     "conta": "d(I_D − I_E)/dt = 2A · ω · (cos ω · t + sen ω · t) → máx = 2√2 · A · ω → 2√2 · A · √(k/m)",
-     "porque": "O máximo de cos + sen também é √2; com ω = √(k/m) sai a expressão das alternativas.",
+     "faz": "Ache a maior velocidade entre as imagens",
+     "conta": "2 × (v_D − v_E) = 2A × ω × (cos ωt + sen ωt) → máxima = 2A × ω × √2 → máxima = 2√2 × A × √(k/m)",
+     "porque": "A imagem anda o dobro do espelho, então a velocidade também dobra. Cosseno mais seno vale no máximo √2 (em 45°). No massa-mola, ω = √(k/m). É a alternativa E.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "2(2 + √2)A e 2√2 · A · √(k/m)",
-     "porque": "Só uma alternativa traz os dois valores.",
-     "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa E — 2(2 + √2)A e 2√2 · A · √(k/m).",
+   "resposta": "Alternativa E — 2(2 + √2)A e 2√2 × A × √(k/m).",
    "checagem": "Conferência numérica: varrendo ω · t de 0 a 2π, a distância entre as imagens chega a 6,828A = 2(2 + √2)A e a velocidade relativa a 2,828 · A · ω = 2√2 · A · ω. Para os espelhos sozinhos os máximos seriam a metade das variações: separação 2A + √2A e velocidade √2 · A · ω.",
    "erradas": {
-    "A": "6A não confere: com defasagem de 90°, a distância máxima é 4A + 2√2A ≈ 6,83A; e √2 · A · √(k/m) é a velocidade relativa dos espelhos, sem dobrar para as imagens.",
-    "B": "6A não confere (o máximo é 4A + 2√2A ≈ 6,83A), e 4√2 · A · √(k/m) dobra duas vezes a velocidade relativa dos espelhos: o certo é dobrar uma vez só.",
-    "C": "Acerta a velocidade, 2√2 · A · √(k/m), mas 6A não confere: o termo sen − cos chega a √2, não a 1, e a distância máxima é 2(2 + √2)A ≈ 6,83A.",
-    "D": "Acerta a distância, mas √2 · A · √(k/m) é a velocidade relativa máxima dos espelhos; as imagens se movem com o dobro da velocidade deles."
+    "A": "Quem marca A erra duas vezes: acha que sen ωt − cos ωt vai só até 1 (4A + 2A = 6A), mas vai até √2; e dá a velocidade entre os espelhos, sem dobrar para as imagens.",
+    "B": "Quem marca B acha que sen ωt − cos ωt vai só até 1 (4A + 2A = 6A), mas vai até √2; e dobra a velocidade duas vezes. A imagem anda o dobro do espelho, uma vez só.",
+    "C": "Quem marca C acerta a velocidade, mas acha que sen ωt − cos ωt vai só até 1: 4A + 2A = 6A. Ele chega a √2, e a maior distância é 4A + 2√2A.",
+    "D": "Acerta a distância, mas √2 × A × √(k/m) é a velocidade relativa máxima dos espelhos; as imagens se movem com o dobro da velocidade deles."
    },
-   "armadilha": "Usar a velocidade dos espelhos para as imagens: no espelho plano, a imagem de um objeto parado anda com o dobro da velocidade do espelho.",
+   "armadilha": "Dar às imagens a velocidade dos espelhos leva à D. No espelho plano, a imagem de um objeto parado anda com o dobro da velocidade do espelho.",
    "alerta": "",
    "essencial": {
     "pede": "A maior distância e a maior velocidade relativa entre as imagens de uma partícula em dois espelhos que oscilam.",
@@ -1585,24 +1584,20 @@
   ],
   "quadro": [
    {
-    "linha": "x_E = −A + A · cos ω · t; x_D = A + A · sen ω · t",
-    "nota": "espelhos em MHS, defasados de 90°"
+    "linha": "I_E = 2 × x_E",
+    "nota": "imagem no dobro da distância"
    },
    {
-    "linha": "I_E = 2x_E; I_D = 2x_D",
-    "nota": "imagem no dobro da coordenada"
+    "linha": "I_D − I_E = 4A + 2A × (sen ωt − cos ωt)",
+    "nota": "distância entre as imagens"
    },
    {
-    "linha": "I_D − I_E = 4A + 2A · (sen ω · t − cos ω · t)",
-    "nota": "distância entre imagens"
+    "linha": "máxima = 2(2 + √2)A",
+    "nota": "maior distância"
    },
    {
-    "linha": "máx = 4A + 2√2A = 2(2 + √2)A",
-    "nota": "sen − cos chega a √2"
-   },
-   {
-    "linha": "v_rel máx = 2√2 · A · √(k/m)",
-    "nota": "alternativa E"
+    "linha": "máxima = 2√2 × A × √(k/m)",
+    "nota": "maior velocidade"
    }
   ],
   "visual": null,
@@ -1615,7 +1610,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9c71d702": {
   "n": "19",

@@ -1349,39 +1349,45 @@
    "pista": "Escreva a razão f′/f: a constante k e o 2π somem, e sobra uma potência de (1 + m/M).",
    "passos": [
     {
-     "faz": "Escreva a razão entre as frequências",
-     "conta": "f′/f = √(M/(M + m)) → f′/f = (1 + m/M)^(−1/2)",
-     "porque": "A mola não muda, então k e 2π cancelam na razão; só a massa fica, dentro da raiz e no denominador.",
+     "faz": "Escreva a frequência do massa-mola",
+     "conta": "f = (1/(2π)) × √(k/M) | f′ = (1/(2π)) × √(k/(M + m))",
+     "porque": "k é a constante da mola, que não muda. f′ é a frequência depois que a massa m é presa: massa maior, oscilação mais lenta.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Divida uma pela outra",
+     "conta": "f′/f = √(M/(M + m)) → f′/f = 1/√(1 + m/M) → f′/f = (1 + m/M)^(−1/2)",
+     "porque": "1/(2π) e k cancelam. Dividindo em cima e embaixo por M, sobra 1 + m/M. Raiz no denominador é expoente −1/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a aproximação do enunciado",
-     "conta": "(1 + m/M)^(−1/2) → 1 − m/(2M)",
-     "porque": "Δf pequeno significa m/M pequeno, e com n = −1/2 a potência vira 1 + n·x = 1 − m/(2M).",
+     "faz": "Use a aproximação do enunciado",
+     "conta": "f′/f ≈ 1 − m/(2M)",
+     "porque": "Na fórmula (1 + x)ⁿ ≈ 1 + n × x, x = m/M e n = −1/2. Ela vale porque a queda Δf é pequena, então m é pequena perto de M.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva Δf em função de f",
-     "conta": "f′ = f − f·m/(2M) → Δf = f − f′ → Δf = f·m/(2M)",
-     "porque": "A frequência nova perde exatamente a parcela f·m/(2M); essa parcela é a redução Δf.",
+     "faz": "Compare com a redução",
+     "conta": "f′/f = (f − Δf)/f → f′/f = 1 − Δf/f | Δf/f = m/(2M)",
+     "porque": "A nova frequência é f menos Δf. As duas formas de f′/f são iguais, então as partes subtraídas também são.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole f e marque",
-     "conta": "Δf = f·m/(2M) → f = 2M·Δf/m",
-     "porque": "O 2M que divide passa multiplicando e o m que multiplica passa dividindo.",
-     "tipo": "concluir"
+     "faz": "Isole f",
+     "conta": "Δf × 2M = f × m → f = (2 × M × Δf)/m",
+     "porque": "Multiplique em cruz e passe o m dividindo. É a alternativa E.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa E — f = 2MΔf/m.",
    "checagem": "Teste com números: M = 100, m = 1 e f = 1 Hz dão f′ = √(100/101) = 0,99504 Hz e Δf = 0,004963 Hz; então 2MΔf/m = 0,9926, praticamente o f = 1 Hz de partida. A unidade também fecha: kg · Hz/kg = Hz.",
    "erradas": {
-    "A": "Sai de usar f proporcional a 1/M² (quadrado no lugar da raiz): Δf/f = 2m/M dá f = MΔf/(2m). No teste com M = 100 e m = 1, daria 0,248 Hz, e não 1 Hz.",
-    "B": "Não confere: no teste com M = 100, m = 1 e f = 1 Hz, √2·MΔf/(2m) = 0,351 Hz. Nenhum √2 aparece, porque o expoente da massa é −1/2, que vira o fator 1/2.",
-    "C": "Sai de esquecer a raiz e usar f proporcional a 1/M: Δf/f = m/M dá f = MΔf/m. No teste daria 0,496 Hz, metade do valor certo.",
-    "D": "Não confere: no teste com M = 100, m = 1 e f = 1 Hz, √2·MΔf/m = 0,702 Hz. A raiz de 2 não sai da aproximação, que só produz o fator 1/2."
+    "A": "Sai de pôr o 2 do lado errado ao isolar f. De Δf/f = m/(2M), o 2M que divide passa multiplicando: f = 2MΔf/m.",
+    "B": "Não confere: nenhum √2 aparece na conta. A raiz da fórmula vira o expoente −1/2, e a aproximação o transforma em 1/2, não em raiz de 2. E o 2 fica em cima: f = 2MΔf/m.",
+    "C": "Sai de esquecer a raiz: com f proporcional a 1/massa, Δf/f = m/M e f = MΔf/m. Com a raiz, a queda é metade disso, m/(2M), e aparece o 2.",
+    "D": "Quem marca D põe a raiz no 2. A raiz era da massa e já virou o expoente −1/2; na aproximação ela dá o fator 1/2, sem raiz: f = 2MΔf/m."
    },
-   "armadilha": "Esquecer que f depende da raiz da massa: o expoente −1/2 é que gera o fator 2 da resposta.",
+   "armadilha": "Esquecer a raiz da fórmula leva à C. É o expoente −1/2 que faz a queda ser m/(2M) e põe o 2 na resposta.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência f, sabendo a pequena redução Δf causada pela massa m acrescentada a M.",
@@ -1397,24 +1403,20 @@
   ],
   "quadro": [
    {
-    "linha": "f′/f = √(M/(M + m))",
-    "nota": "k e 2π cancelam"
-   },
-   {
     "linha": "f′/f = (1 + m/M)^(−1/2)",
-    "nota": "raiz vira expoente −1/2"
+    "nota": "mesma mola"
    },
    {
     "linha": "f′/f ≈ 1 − m/(2M)",
-    "nota": "aproximação do enunciado, n = −1/2"
+    "nota": "aproximação do enunciado"
    },
    {
-    "linha": "Δf = f·m/(2M)",
-    "nota": "a parcela perdida é Δf"
+    "linha": "Δf/f = m/(2M)",
+    "nota": "redução da frequência"
    },
    {
-    "linha": "f = 2M·Δf/m",
-    "nota": "2M passa multiplicando, m passa dividindo"
+    "linha": "f = (2 × M × Δf)/m",
+    "nota": "isola f"
    }
   ],
   "visual": null,
@@ -1427,7 +1429,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0a80ed9f": {
   "n": "11",

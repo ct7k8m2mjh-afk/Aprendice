@@ -531,33 +531,39 @@
    "pista": "Calcule o k que dá exatamente 10 Hz e escolha uma opção que não passe dele.",
    "passos": [
     {
-     "faz": "Isole k_eq",
-     "conta": "3k = m × (2πf)² = 5 × (20π)² = 2000π² ≈ 19 700 N/m",
-     "porque": "f = 10 Hz.",
+     "faz": "Junte as três molas",
+     "conta": "k_eq = k + k + k → k_eq = 3k",
+     "porque": "Na figura as três molas seguram a caixa lado a lado: cada uma puxa com a sua força, e as forças se somam. É como uma só mola de constante 3k. A constante k mede a dureza da mola.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a frequência da caixa na mola",
+     "conta": "f = (1/(2π)) × √(k_eq/m) → (2πf)² = 3k/m → 3k = m × (2πf)²",
+     "porque": "É a frequência do sistema massa-mola: mola mais dura oscila mais rápido; massa maior, mais devagar. Passe o 2π para o outro lado e eleve ao quadrado para tirar a raiz.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o maior k permitido",
+     "conta": "3k = 5 × (2π × 10)² → 3k ≈ 19700 → k ≈ 19700/3 → k ≈ 6600 N/m → k ≈ 6,6 kN/m",
+     "porque": "O enunciado dá m = 5 kg e f = 10 Hz, o limite. E 1 kN = 1000 N.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule k",
-     "conta": "k ≈ 19700/3 ≈ 6 600 N/m ≈ 6,6 kN/m",
-     "porque": "Valor máximo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Escolha",
-     "conta": "só 6 kN/m é menor que 6,6 kN/m",
-     "porque": "As outras dão f > 10 Hz. É a alternativa E.",
+     "faz": "Escolha a mola",
+     "conta": "6 kN/m < 6,6 kN/m",
+     "porque": "Acima de 6,6 kN/m a frequência passaria de 10 Hz. Só 6 kN/m fica abaixo: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 6 kN/m.",
    "checagem": "Com 6 kN/m: f = (1/(2π)) × √(18000/5) = 60/(2π) ≈ 9,5 Hz, abaixo do limite. Com 8 kN/m: f ≈ 11 Hz, acima.",
    "erradas": {
-    "A": "Quem marca A acha que mola mais dura deixa a caixa oscilar mais devagar e escolhe a mais dura. É o contrário: f = (1/(2π))·√(3k/m) cresce com k; com 32 kN/m, f chega a cerca de 22 Hz.",
-    "B": "Não confere: com 12 kN/m, f ≈ 13,5 Hz, acima de 10 Hz.",
-    "C": "Não confere: com 10 kN/m, f ≈ 12,3 Hz, acima de 10 Hz.",
-    "D": "Não confere: com 8 kN/m, f ≈ 11 Hz, acima de 10 Hz."
+    "A": "Quem marca A acha que mola mais dura deixa a caixa oscilar mais devagar e escolhe a mais dura. É o contrário: f = (1/(2π)) × √(3k/m) cresce com k; com 32 kN/m, f chega a cerca de 22 Hz.",
+    "B": "Não confere: com 12 kN/m, f ≈ 13,5 Hz, acima do limite. O engano é pensar que mola mais dura “segura” melhor a caixa; ela a faz oscilar mais rápido.",
+    "C": "Não confere: com 10 kN/m, f ≈ 12,3 Hz, acima do limite. O 10 do enunciado é a frequência em Hz, não a constante da mola.",
+    "D": "Quem marca D acha k ≈ 6,6 kN/m e pega a opção seguinte, maior. Mas 6,6 é o máximo: com 8 kN/m, f ≈ 11 Hz, acima de 10 Hz."
    },
-   "armadilha": "Esquecer que as três molas em paralelo somam as constantes.",
+   "armadilha": "Achar 6,6 kN/m e arredondar para cima leva à D. Esse é o maior valor permitido: a mola tem de ser menos dura, 6 kN/m.",
    "alerta": "",
    "essencial": {
     "pede": "A constante elástica de cada mola para f ≤ 10 Hz.",
@@ -573,16 +579,16 @@
   ],
   "quadro": [
    {
-    "linha": "3k = 5 × (20π)²",
-    "nota": "f = 10 Hz"
+    "linha": "k_eq = 3k",
+    "nota": "três molas lado a lado"
+   },
+   {
+    "linha": "3k = m × (2πf)²",
+    "nota": "frequência do massa-mola"
    },
    {
     "linha": "k ≈ 6,6 kN/m",
-    "nota": "máximo"
-   },
-   {
-    "linha": "6 kN/m",
-    "nota": "E"
+    "nota": "máximo permitido"
    }
   ],
   "visual": null,
@@ -595,7 +601,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcb594c14": {
   "n": "68",

@@ -1118,45 +1118,45 @@
    "pista": "Calcule quanto cada período cresceu numa oscilação e veja quantas oscilações são precisas para a diferença somar meio período.",
    "passos": [
     {
-     "faz": "Calcule a dilatação relativa de cada fio",
-     "conta": "Δθ = 30 − 10 = 20 °C | α₁·Δθ = 2 × 10⁻⁵ · 20 = 4 × 10⁻⁴ | α₂·Δθ = 7 × 10⁻⁵ · 20 = 1,4 × 10⁻³",
-     "porque": "O comprimento cresce na proporção α·Δθ; é isso que muda o período.",
+     "faz": "Ache quanto cada fio cresce",
+     "conta": "L = L₀ × (1 + α × Δθ) | α₁ × Δθ = 2 × 10⁻⁵ × 20 = 0,0004 | α₂ × Δθ = 7 × 10⁻⁵ × 20 = 0,0014",
+     "porque": "É a dilatação linear: cada grau aumenta o comprimento na fração α. A temperatura subiu Δθ = 30 − 10 = 20 °C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe para o período de cada pêndulo",
-     "conta": "T₁ = 2·√(1 + 4 × 10⁻⁴) → T₁ ≈ 2·(1 + 2 × 10⁻⁴) = 2,0004 s | T₂ ≈ 2·(1 + 7 × 10⁻⁴) = 2,0014 s",
-     "porque": "T ∝ √L, então a variação relativa do período é metade da do comprimento.",
+     "faz": "Passe para os períodos",
+     "conta": "T = 2π × √(L/g) → T = 2 × √(1 + α × Δθ) → T ≈ 2 × (1 + (α × Δθ)/2)",
+     "porque": "É o período do pêndulo simples, que valia 2 s a 10 °C. A raiz de 1 mais um número muito pequeno é cerca de 1 mais a metade dele: √1,0004 ≈ 1,0002.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule os dois períodos",
+     "conta": "T₁ ≈ 2 × 1,0002 = 2,0004 s | T₂ ≈ 2 × 1,0007 = 2,0014 s",
+     "porque": "Metade de 0,0004 é 0,0002; metade de 0,0014 é 0,0007.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a diferença por oscilação",
-     "conta": "T₂ − T₁ = 2,0014 − 2,0004 → T₂ − T₁ = 1 × 10⁻³ s",
-     "porque": "A cada vaivém, o pêndulo mais lento fica 1 milésimo de segundo mais atrasado.",
+     "faz": "Ache o atraso por oscilação",
+     "conta": "T₂ − T₁ = 0,001 s",
+     "porque": "A cada oscilação, o pêndulo 2 se atrasa mais 0,001 s em relação ao 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conte as oscilações até meio ciclo",
-     "conta": "N · 10⁻³ = 2/2 → N = 1/10⁻³ → N = 1 000 oscilações",
-     "porque": "Meio ciclo de defasagem é um atraso acumulado de meio período, 1 s.",
+     "faz": "Conte as oscilações e o tempo",
+     "conta": "N × 0,001 = 1 → N = 1000 | t = 1000 × 2 → t = 2000 s → t ≈ 33 min",
+     "porque": "Meio ciclo de defasagem é um atraso de meio período, 1 s. São N oscilações de cerca de 2 s; 2000/60 ≈ 33. É a alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Converta em minutos e marque",
-     "conta": "t = 1 000 · 2 s = 2 000 s → t = 2000/60 → t ≈ 33 min",
-     "porque": "Cada oscilação dura cerca de 2 s; a conta exata, sem aproximar, dá 2 003 s, os mesmos 33 min.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — cerca de 33 min.",
    "checagem": "Pelas frequências: t · (1/T₁ − 1/T₂) = 1/2 com T₁ = 2,000400 s e T₂ = 2,001400 s dá t = 2 003 s, ou 33,4 min. Ordem de grandeza: um atraso de 1 ms por ciclo leva mil ciclos para somar 1 s, o que é plausível para notar só depois de alguns minutos.",
    "erradas": {
-    "A": "Sai de esquecer a raiz e tomar T proporcional a L: a diferença por ciclo vira 2 · 10⁻³ s, metade dos ciclos, 500 · 2 s = 1 000 s ≈ 17 min.",
-    "C": "Não confere: 40 min = 2 400 s seriam 1 200 oscilações, o que exigiria diferença de período de 1/1 200 s por ciclo; a conta dá 1 × 10⁻³ s.",
+    "A": "Sai de esquecer a raiz e aumentar o período na mesma fração do fio: o atraso vira 0,002 s por oscilação, bastam 500 oscilações, e 1000 s ≈ 17 min.",
+    "C": "Não confere: em 40 min (2400 s) são 1200 oscilações e 1,2 s de atraso, mais que meio período, 1 s. O meio ciclo já aconteceu aos 33 min.",
     "D": "Sai de esperar uma defasagem de um ciclo inteiro (atraso acumulado de 2 s): 2 000 oscilações × 2 s ≈ 4 000 s ≈ 66 min.",
-    "E": "Não confere: 80 min = 4 800 s seriam 2 400 oscilações, e o atraso acumulado chegaria a 2,4 s, mais que um período inteiro, não meio."
+    "E": "Não confere, mas chega perto quem olha só o pêndulo 1, contra os 2 s antigos: atraso de 0,0004 s, 2500 oscilações, 5000 s ≈ 83 min. Os dois fios dilatam; vale a diferença entre eles, 0,001 s."
    },
-   "armadilha": "Esquecer que o período depende da raiz do comprimento, o que dobra a diferença por ciclo e corta o tempo pela metade.",
+   "armadilha": "Esquecer a raiz leva à A (17 min). O período cresce só metade da fração que o fio cresce, e o atraso por oscilação é 0,001 s.",
    "alerta": "",
    "essencial": {
     "pede": "Quanto tempo até os dois pêndulos ficarem meio ciclo defasados no dia a 30 °C.",
@@ -1172,24 +1172,20 @@
   ],
   "quadro": [
    {
-    "linha": "α₁·Δθ = 4 × 10⁻⁴ | α₂·Δθ = 1,4 × 10⁻³",
-    "nota": "dilatação relativa dos fios"
+    "linha": "T₁ ≈ 2 × 1,0002 = 2,0004 s",
+    "nota": "pêndulo 1 a 30 °C"
    },
    {
-    "linha": "T₁ ≈ 2,0004 s | T₂ ≈ 2,0014 s",
-    "nota": "metade da dilatação, pela raiz"
+    "linha": "T₂ ≈ 2 × 1,0007 = 2,0014 s",
+    "nota": "pêndulo 2 a 30 °C"
    },
    {
-    "linha": "T₂ − T₁ = 1 × 10⁻³ s",
+    "linha": "T₂ − T₁ = 0,001 s",
     "nota": "atraso por oscilação"
    },
    {
-    "linha": "N = 1/10⁻³ = 1 000",
-    "nota": "atraso de meio período, 1 s"
-   },
-   {
-    "linha": "t = 1 000 · 2 s = 2 000 s ≈ 33 min",
-    "nota": "converter para minutos"
+    "linha": "t ≈ 33 min",
+    "nota": "atraso de 1 s"
    }
   ],
   "visual": null,
@@ -1202,7 +1198,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf62fc977": {
   "n": "9",

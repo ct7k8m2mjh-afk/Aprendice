@@ -1827,39 +1827,45 @@
    "pista": "Trate a parede em duas etapas: primeiro ela ouve, depois ela emite.",
    "passos": [
     {
-     "faz": "Calcule o som direto no drone",
-     "conta": "f₁ = f₀ · (c − v)/c → f₁ = 1000 · (340 − 17)/340 → f₁ = 1000 · 323/340 → f₁ = 950 Hz",
-     "porque": "O drone se afasta da fonte parada, então é observador que foge da onda: c − v no numerador.",
+     "faz": "Ache o som direto no drone",
+     "conta": "f₁ = f₀ × (c − v)/c → f₁ = 1000 × (340 − 17)/340 → f₁ = 1000 × 323/340 → f₁ = 950 Hz",
+     "porque": "O som anda a c = 340 m/s. O drone foge dele a v = 17 m/s, então as ondas o alcançam a c − v: ele recebe menos ondas por segundo nessa proporção.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o que a parede recebe",
-     "conta": "f_p = f₀ · (c − u)/c → f_p = 1000 · 306/340 → f_p = 900 Hz",
-     "porque": "A parede também se afasta da fonte, como observador que foge: c − u no numerador.",
+     "faz": "Ache o som que a parede recebe",
+     "conta": "f_p = f₀ × (c − u)/c → f_p = 1000 × (340 − 34)/340 → f_p = 1000 × 306/340 → f_p = 900 Hz",
+     "porque": "A parede também foge do som, a u = 34 m/s. A conta é a mesma, com u no lugar de v.",
      "tipo": "calcular"
     },
     {
-     "faz": "Reemita pela parede e receba no drone",
-     "conta": "f₂ = f_p · c/(c + u) · (c + v)/c → f₂ = 900 · 340/374 · 357/340 → f₂ = 900 · 357/374 → f₂ ≈ 859,1 Hz",
-     "porque": "Na reflexão a parede é fonte que se afasta do drone (c + u embaixo); o drone corre na direção da parede, é observador que se aproxima (c + v em cima).",
+     "faz": "Ache o som que a parede devolve",
+     "conta": "f_d = f_p × c/(c + u) → f_d = 900 × 340/374 → f_d ≈ 818,2 Hz",
+     "porque": "Agora a parede é a fonte. Ela se afasta do som que devolve: em 1 s ele avança c para um lado e ela u para o outro, e as ondas se espalham em c + u metros.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o batimento e marque",
-     "conta": "f_bat = f₁ − f₂ → f_bat = 950 − 859,1 → f_bat ≈ 91 Hz",
-     "porque": "O batimento é a diferença entre as duas frequências que chegam ao mesmo sensor.",
-     "tipo": "concluir"
+     "faz": "Ache o som refletido no drone",
+     "conta": "f₂ = f_d × (c + v)/c → f₂ = 818,2 × 357/340 → f₂ ≈ 859,1 Hz",
+     "porque": "O drone voa para a parede, ao encontro desse som: as ondas chegam a c + v.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o batimento",
+     "conta": "f_bat = f₁ − f₂ → f_bat = 950 − 859,1 → f_bat ≈ 90,9 Hz",
+     "porque": "Dois sons de frequências próximas, juntos, fazem o volume subir e descer: é o batimento, com frequência igual à diferença entre os dois. Dá cerca de 91 Hz: alternativa D.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa D — aproximadamente 91 Hz.",
    "checagem": "Ordem de grandeza: para velocidades pequenas diante de c, f₁ − f₂ ≈ f₀ · 2(u − v)/c = 1000 · 2 · 17/340 = 100 Hz; o valor exato, 90,9 Hz, fica perto disso e longe de 66 e 132.",
    "erradas": {
-    "A": "132 Hz sai de esquecer o movimento do drone no som refletido: 950 − 818,2 = 131,8 Hz, usando 818,2 Hz, que é o que a parede emite, sem o fator (c + v)/c.",
-    "B": "66 Hz não confere: exigiria um refletido de 950 − 66 = 884 Hz no drone, mas a conta com os dois Doppler da parede e o do drone dá 859,1 Hz.",
-    "C": "81 Hz não confere: exigiria um refletido de 869 Hz, e a cadeia 1000 · 306/340 · 357/374 dá 859,1 Hz.",
-    "E": "101 Hz não confere: exigiria um refletido de 950 − 101 = 849 Hz no drone, e a cadeia 1000 · 306/340 · 357/374 dá 859,1 Hz."
+    "A": "Sai de esquecer que o drone vai ao encontro do som refletido: 950 − 818,2 ≈ 132 Hz. Os 818,2 Hz são o que a parede devolve; o drone em movimento ouve 859,1 Hz.",
+    "B": "Sai de esquecer o movimento do drone no som refletido (950 − 818,2 ≈ 132 Hz) e ainda dividir por 2. O batimento é a diferença inteira, e o refletido no drone é 859,1 Hz.",
+    "C": "Não confere, mas chega perto quem compara só os sons da parede: 900 − 818,2 ≈ 82 Hz, o que ela recebe menos o que devolve. O batimento é entre os dois sons que chegam ao drone: 950 e 859,1 Hz.",
+    "E": "Não confere: exigiria um refletido de 849 Hz, e ele é 859,1 Hz. Chega perto quem usa só a velocidade entre parede e drone, 17 m/s: 1000 × 2 × 17/340 = 100 Hz."
    },
-   "armadilha": "Esquecer que o drone também se move em relação ao som refletido: ele corre na direção da parede, o que aumenta a frequência percebida desse som.",
+   "armadilha": "Esquecer que o drone também se move em relação ao som refletido leva à A (132 Hz). Ele voa ao encontro desse som e ouve 859,1 Hz, não 818,2 Hz.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência de batimento no drone entre o som direto e o refletido na parede móvel.",
@@ -1875,24 +1881,24 @@
   ],
   "quadro": [
    {
-    "linha": "f₁ = 1000 · (340 − 17)/340 = 950 Hz",
-    "nota": "drone foge da fonte"
+    "linha": "f₁ = 950 Hz",
+    "nota": "direto no drone"
    },
    {
-    "linha": "f_p = 1000 · (340 − 34)/340 = 900 Hz",
-    "nota": "parede foge da fonte"
+    "linha": "f_p = 900 Hz",
+    "nota": "parede recebe"
    },
    {
-    "linha": "f₂ = 900 · 340/374 · 357/340",
-    "nota": "parede emite afastando; drone aproxima"
+    "linha": "f_d ≈ 818,2 Hz",
+    "nota": "parede devolve"
    },
    {
-    "linha": "f₂ = 900 · 357/374 ≈ 859,1 Hz",
-    "nota": "o 340 se cancela"
+    "linha": "f₂ ≈ 859,1 Hz",
+    "nota": "refletido no drone"
    },
    {
-    "linha": "f_bat = 950 − 859,1 ≈ 91 Hz",
-    "nota": "alternativa D"
+    "linha": "f_bat ≈ 90,9 Hz",
+    "nota": "diferença"
    }
   ],
   "visual": null,
@@ -1905,7 +1911,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3ecaa570": {
   "n": "16",
