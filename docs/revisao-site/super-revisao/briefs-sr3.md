@@ -25,6 +25,8 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
     citação, a concordância da frase inteira tem de fechar; citação entre aspas é literal (do print, se a transcrição está
     errada); palavra solta que não é citação vai sem aspas; "→" só para "vira"; "×" só multiplicação; fração nunca na mesma linha;
   - sem emoji; sem presumir gênero; nunca "ver alerta"; sem citar sites didáticos; parágrafos contados como na prova;
+  - "a banca considera" ou "a banca aceita" não é explicação: mostre no texto o que sustenta a leitura; se o item é discutível,
+    diga por que, e por que ainda assim a letra oficial é a melhor;
   - fato de fora da prova só se for necessário e certo, dito como informação de fora; o que não se confirma sai.
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
