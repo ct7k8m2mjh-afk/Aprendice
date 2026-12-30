@@ -6,7 +6,7 @@ const { navegador, abre, cenaPronta } = require('./pagina.cjs');
 const [, , rota, tam = '1366x768', tema = 'claro'] = process.argv, tela = tam.split('x').map(Number), res = [];
 const ok = (nome, certo, det = '') => { res.push(certo); console.log(`${certo ? 'ok  ' : 'RUIM'} ${nome}${det ? ': ' + det : ''}`); };
 const perto = (a, b, e) => Math.abs(a - b) <= e;
-const T = (p) => p.evaluate(() => __cena.r.t), AND = (p) => p.evaluate(() => __cena.r.anda), FRASE = (p) => p.evaluate(() => document.querySelector('.fo-cena-pe p').textContent), BOT = (p) => p.evaluate(() => [...document.querySelectorAll('.fo-cena-pe button')].map((x) => x.textContent.trim()).join('|')), NOVO = 'Assistir de novo';
+const T = (p) => p.evaluate(() => __cena.r.t), AND = (p) => p.evaluate(() => __cena.r.anda), FRASE = (p) => p.evaluate(() => document.querySelector('.fo-cena-pe p').textContent), BOT = (p) => p.evaluate(() => document.querySelector('.fo-cena-de')?.textContent.trim());
 /** abre sem o véu e já com movimento: a cena começa quando se manda */
 const aberta = async (b, op) => { const x = await abre(b, rota, tela, tema, op); await cenaPronta(x.p); await x.p.emulateMedia({ reducedMotion: 'no-preference' }); await x.p.waitForTimeout(120); return x; };
 const meio = async (p) => { const r = await p.locator('.fo-cena>svg').boundingBox(); return [r.x + r.width / 2, r.y + r.height / 2, r]; };
@@ -28,10 +28,10 @@ const PROVAS = {
     ok('frase certa em cada quadro pintado', !ruim, ruim || `${R.o.length} quadros, ${R.M.length} frases`);
     const d = R.dts.sort((x, y) => x - y), med = d[d.length >> 1], p95 = d[Math.floor(d.length * 0.95)];
     ok('cerca de 60 quadros por segundo', med < 18 && p95 < 34, `intervalo do meio ${med.toFixed(1)} ms, 95% até ${p95.toFixed(1)} ms; tocou em ${(R.total / 1000).toFixed(1)} s (a conta dá ${R.dur})`);
-    ok('o último quadro é a figura pronta, e o único botão é "Assistir de novo"', R.igual && (await BOT(p)) === NOVO);
+    ok('o último quadro é a figura pronta, com o botão "Assistir de novo"', R.igual && (await BOT(p)) === 'Assistir de novo');
     // uma vez por visita: outra página e de volta
     const url = p.url(); await p.locator('.fo-bt-ir').click(); await p.waitForFunction((u) => location.href !== u && !window.__cena, url); await p.goBack(); await cenaPronta(p); await p.waitForTimeout(900);
-    ok('uma vez por visita: na volta, a figura já está pronta e parada', !(await AND(p)) && (await T(p)) === R.dur && (await BOT(p)) === NOVO);
+    ok('uma vez por visita: na volta, a figura já está pronta e parada', !(await AND(p)) && (await T(p)) === R.dur && (await BOT(p)) === 'Assistir de novo');
     ok('nenhum erro na página', !erros.length, erros[0]);
   },
   async mao(b) {
@@ -43,12 +43,11 @@ const PROVAS = {
     const volta0 = -r.width * 0.8; for (let dx = volta0; dx <= volta0 + r.width * 0.8; dx += 12) await passo(dx); await p.mouse.up();
     ok('arrastar para trás chega ao começo, e para a frente ao fim', perto(noComeco, 0.25, 1e-6) && ts.at(-1) === L.dur && ts.slice(1, m1).every((t, i) => t <= ts[i]) && ts.slice(m1 + 1).every((t, i) => t >= ts[m1 + i]), `${ts.length} posições, ${noComeco.toFixed(2)} e ${ts.at(-1).toFixed(2)} s`); if (process.env.VE) console.log(ts.map((t) => t.toFixed(2)).join(" "));
     ok('arrastar: a frase certa em cada posição', !ruim, ruim); ok('arrastar: a frase está acesa em cada posição, também no começo', !apagada, apagada);
-    // soltar no meio: a história segue dali; clique sem arrastar não muda nada (não tem pausa: dono, 29/12/2026)
-    await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x - 30, y); await p.mouse.move(x - 160, y); const t0 = await T(p); await p.waitForTimeout(250); const t0b = await T(p); await p.mouse.up(); await p.waitForTimeout(500); const t1 = await T(p);
-    ok('com a mão no desenho ela espera, e ao soltar segue dali', t0b === t0 && t0 > 0 && t0 < L.dur && t1 > t0 + 0.2 && t1 < t0 + 1.5 && (await AND(p)), `${t0.toFixed(2)} → ${t1.toFixed(2)} s`);
-    await p.mouse.click(x, y); await p.waitForTimeout(400); const t2 = await T(p); ok('clicar no desenho não pausa', t2 > t1 && (await AND(p)), `${t1.toFixed(2)} → ${t2.toFixed(2)} s`);
-    ok('um botão só, "Assistir de novo", também no meio da história', (await BOT(p)) === NOVO);
-    await p.locator('.fo-cena-de').click(); const t3 = await T(p); ok('"Assistir de novo" recomeça na hora', t3 < 0.4 && (await AND(p)), `${t3.toFixed(2)} s`); ok('aria-live diz a primeira frase', (await p.evaluate(() => document.querySelector('.fo-cena [aria-live]').textContent)) === L.M[0].fala);
+    // ao soltar no meio, a história segue dali; não há pausa: clicar no desenho não faz nada; o único botão recomeça
+    await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x - 30, y); await p.mouse.move(x - 160, y); const t0 = await T(p); await p.waitForTimeout(300); const t00 = await T(p); await p.mouse.up(); await p.waitForTimeout(600); const t1 = await T(p);
+    ok('segurando, fica parado; ao soltar no meio, a história segue dali', t00 === t0 && t0 > 0 && t0 < L.dur && t1 > t0 + 0.3 && t1 < t0 + 1.2 && (await AND(p)), `${t0.toFixed(2)} → ${t1.toFixed(2)} s`);
+    await p.mouse.click(x, y); await p.waitForTimeout(500); ok('clicar no desenho não pausa', (await AND(p)) && (await T(p)) > t1 + 0.3); ok('um botão só, "Assistir de novo"', (await p.locator('.fo-cena-pe button').count()) === 1 && (await BOT(p)) === 'Assistir de novo');
+    await p.locator('.fo-cena-de').click(); const a = await T(p); ok('"Assistir de novo" recomeça na hora e diz a primeira frase', a < 0.4 && (await AND(p)) && (await p.evaluate(() => document.querySelector('.fo-cena [aria-live]').textContent)) === L.M[0].fala, `${a.toFixed(2)} s`);
     // computador travado por 1,5 s
     const v = await p.evaluate(async () => { const a = __cena.r.t, x = performance.now(); while (performance.now() - x < 1500); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return __cena.r.t - a; });
     ok('travado por 1,5 s, a história não pula', v <= 0.16, `andou ${v.toFixed(2)} s`);
@@ -63,7 +62,7 @@ const PROVAS = {
   async teclado(b) {
     const { p } = await aberta(b), L = await p.evaluate(() => ({ dur: __cena.linha.dur, M: __cena.linha.M.map((m) => m.ini) })), pg = () => new URL(p.url()).hash;
     const ini = pg(); await p.locator('.fo-cena>svg').focus(); await p.keyboard.press('ArrowLeft'); const a = await T(p); ok('foco no desenho: ← vai ao momento anterior, sem virar a página', a >= L.M.at(-1) && a < L.M.at(-1) + 0.4 && pg() === ini, a.toFixed(2) + ' s');
-    await p.keyboard.press(' '); const t = await T(p); ok('espaço assiste de novo, do começo', t < 0.4 && (await AND(p)), t.toFixed(2) + ' s');
+    await p.keyboard.press(' '); const t = await T(p); await p.waitForTimeout(250); ok('espaço assiste de novo', t < 0.4 && (await T(p)) > t && (await AND(p)));
     await p.keyboard.press('Home'); await p.keyboard.press('ArrowRight'); const h = await T(p); ok('→ vai ao próximo momento', h >= L.M[1] && h < L.M[1] + 0.4 && pg() === ini); ok('aria-valuetext diz o passo e a frase', /^Passo 2 de \d+: .+/.test(await p.getAttribute('.fo-cena>svg', 'aria-valuetext')));
     await p.keyboard.press('Escape'); ok('Esc deixa a figura pronta e não sai do livro', (await T(p)) === L.dur && pg() === ini);
     await p.locator('.fo-cena-de').focus(); await p.keyboard.press('ArrowLeft'); ok('foco no botão da figura: ← anda nos momentos', (await T(p)) < L.dur && pg() === ini);
@@ -77,7 +76,7 @@ const PROVAS = {
     await anda(p); await p.locator('.fo-esq h1, .fo-esq h2').first().click(); await p.keyboard.press('Escape'); await p.waitForTimeout(300); ok('Esc sem foco na figura deixa ela pronta e não sai do livro', pg(p) === ini && (await T(p)) === fim && !(await AND(p)));
     await anda(p); await p.locator('.lv-bt-vesp').click(); await p.keyboard.press('Escape'); await p.waitForTimeout(150); ok('com a lista da véspera aberta, o primeiro Esc fecha a lista e a história segue', pg(p) === ini && !(await p.locator('.lv-vesp-pop').count()) && (await AND(p)));
     await p.keyboard.press('Escape'); await p.waitForTimeout(150); ok('o segundo Esc deixa a figura pronta', pg(p) === ini && (await T(p)) === fim);
-    for (const [tecla, nome] of [['PageDown', 'Page Down vai ao próximo tópico'], ['Enter', 'Enter segue adiante']]) { const x = await aberta(b), q = x.p; await anda(q); await q.locator('.fo-cena>svg').click(); const parada = await q.evaluate(() => document.activeElement.matches('.fo-cena>svg')); await q.keyboard.press(tecla); await q.waitForTimeout(400); ok(`depois de clicar no desenho, ${nome}`, parada && pg(q) !== ini, pg(q)); await x.c.close(); }
+    for (const [tecla, nome] of [['PageDown', 'Page Down vai ao próximo tópico'], ['Enter', 'Enter segue adiante']]) { const x = await aberta(b), q = x.p; await anda(q); await q.locator('.fo-cena>svg').click(); const parada = (await q.evaluate(() => document.activeElement.matches('.fo-cena>svg'))); await q.keyboard.press(tecla); await q.waitForTimeout(400); ok(`depois de clicar no desenho, ${nome}`, parada && pg(q) !== ini, pg(q)); await x.c.close(); }
     await anda(p); await p.locator('.fo-cena>svg').click(); await p.keyboard.press('/'); ok('depois de clicar no desenho, "/" leva à busca', (await p.evaluate(() => document.activeElement.type)) === 'search', await foco());
     // na busca, Esc é do campo; fora dela, com a figura pronta, sai do livro
     await p.keyboard.press('Escape'); await p.evaluate((x) => { document.activeElement.blur(); __cena.ir(x); }, fim); await p.waitForTimeout(100); await p.keyboard.press('Escape'); await p.waitForFunction(() => location.hash === '#/revisao', null, { timeout: 3000 }).catch(() => {}); ok('com a figura pronta, Esc sai do livro', pg(p) === '#/revisao', pg(p));

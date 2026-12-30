@@ -1,5 +1,5 @@
 GUIA PARA OS AUTORES DAS CENAS
-(Guardado aqui em 30/12/2026. A seção 1 fala das três primeiras cenas; numa cena nova, seus arquivos são o `.mjs` dela, o JSON da página e o teste próprio. V = ferramentas/revisao-cenas. REGRA NOVA, dono, 30/12: todo número de uma conta sai, à vista, do desenho.)
+(Guardado aqui em 30/12/2026. A seção 1 fala das três primeiras cenas; numa cena nova, seus arquivos são o `.mjs` dela, o JSON da página e o teste próprio. V = ferramentas/revisao-cenas. REGRA NOVA, dono, 30/12: todo número de uma conta sai, à vista, do desenho, e aparece primeiro no desenho e depois na conta, ou nos dois ao mesmo tempo, nunca primeiro na conta.)
 FIG = docs/revisao/mat/folhas/figuras
 APP = app
 V = ferramentas/revisao-cenas
