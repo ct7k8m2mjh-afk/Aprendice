@@ -445,7 +445,7 @@ function Palco({ m, c, parado }: { m: MateriaId; c: Flashcard; /** na correção
   if (!d2 || dados2 === null) return null;
   return (
     <figure className="fcard-faixa fcard-2d" aria-hidden={!dados2 || undefined}>
-      {dados2 && <Desenho2D key={dados2.src} dados={dados2} alt={d2.alt} anima={!parado && !reduzMovimento()} semente={c.id} />}
+      {dados2 && <Desenho2D key={dados2.src} dados={dados2} alt={d2.alt} anima={!parado && !reduzMovimento() && !document.documentElement.classList.contains('bar-vai')} semente={c.id} />}
     </figure>
   );
 }
@@ -456,7 +456,7 @@ function IconeResultado({ v }: { v: Veredito }) {
   return <span className="fcard-ic" aria-hidden><svg viewBox="0 0 24 24"><path d={d} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" /></svg></span>;
 }
 
-const reduzMovimento = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const reduzMovimento = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** O centro do ícone da lâmpada no botão "Pedir pista", a partir do canto do cartão: é dali que ela sobe. */
 function origemDaPista(b: HTMLElement): OrigemPista | null {

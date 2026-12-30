@@ -12,6 +12,8 @@ import { IcTema } from '../ui/IconeTema';
 import { BotaoTelaCheia } from '../ui/QuestaoCartao';
 import { FlashcardView, type Nota } from '../ui/Cartoes';
 import { FimRodada, type ItemFim } from '../ui/FimRodada';
+import { BaralhoMateria } from '../ui/BaralhoMateria';
+import { propostaAtual } from '../logica/proposta';
 import { CabMateria, FaixaTemas} from './Materia';
 import type { Flashcard, MateriaId } from '../dados/tipos';
 
@@ -30,7 +32,8 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
   // área e tema ficam no endereço: F5, Voltar e o fim da sessão voltam com o mesmo filtro (revisão de caminhos, 02/12)
   const mod = qs.get('mod') || '';
   const area = qs.get('area') || '';
-  const filtroUrl = new URLSearchParams({ ...(area ? { area } : {}), ...(mod ? { mod } : {}) }).toString();
+  // no baralho, cada tema começa direto pelo montinho: a tela não guarda filtro
+  const filtroUrl = propostaAtual().baralho ? 'baralho=1' : new URLSearchParams({ ...(area ? { area } : {}), ...(mod ? { mod } : {}) }).toString();
   const setMod = (v: string) => { const n = new URLSearchParams(qs); if (v) n.set('mod', v); else n.delete('mod'); setQs(n, { replace: true }); };
   const setArea = (v: string) => { const n = new URLSearchParams(qs); if (v) n.set('area', v); else n.delete('area'); n.delete('mod'); setQs(n, { replace: true }); };
   useTitulo('Flashcards');
@@ -91,6 +94,14 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
   };
   const voltaTxt = (est: typeof s) => { const v = proxVence(est); return v ? `O próximo cartão que você já viu volta ${emDias(v)}.` : 'Nenhum cartão disponível agora.'; };
 
+  if (!sessao && propostaAtual().baralho) return (
+    <div className={`conteudo m-${m}`}>
+      <CabMateria m={m} nome={info.nome} titulo={false} />
+      <FaixaTemas mc={mc} s={s} compacta />
+      <BaralhoMateria m={m} cartoes={ativos} flash={s.flash} temas={mc.conteudo.modulos} volta={voltaTxt(s)} ocultos={todos.filter((c) => s.flg[c.id]?.g === -1).length}
+        aoComecar={(t, soVenc) => nav(`/m/${m}/flashcards/sessao?${new URLSearchParams({ baralho: '1', ...(t ? { mod: t } : {}), ...(soVenc ? { so: 'venc' } : {}) })}`)} />
+    </div>
+  );
   if (!sessao) {
     // lista (sistema do protótipo): cabeçalho da matéria, capa lavada com os números e Começar, folha "Área" e folha "Tema"
     const areas = mc.conteudo.areas.filter((a) => ativos.some((c) => a.mods.includes(c.mod)));

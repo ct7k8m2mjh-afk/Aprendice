@@ -1,0 +1,81 @@
+/* ============================================================================================================
+   O BARALHO DA MATÉRIA (proposta de 30/12/2026, chave baralho=1; ui/BaralhoMateria.tsx): a tela Flashcards de cada matéria.
+   A capa é o flashcard aprovado (tom forte da matéria, quadro do desenho à esquerda a 46%, grade de 14, cantos 28 e 18,
+   cartas em leque atrás); embaixo, um montinho de cartas por tema. Tudo × --fk, como o cartão.
+   ============================================================================================================ */
+.bar { --fk: 1.2; --ease: cubic-bezier(.2, .7, .2, 1); --k: var(--k-c); --kt: var(--kt-c); --palco: color-mix(in oklab, var(--k) 30%, #FFFDF7); }
+[data-theme='dark'] .bar { --k: var(--k-e); --kt: var(--kt-e); --palco: color-mix(in oklab, var(--k) 58%, #0B0A08); }
+@media (max-width: 1360px) { .bar { --fk: 1.06; } }
+
+/* a capa */
+.bar { padding-top: calc(20px * var(--fk)); }
+.bar-mesa { position: relative; margin: 0 0 calc(44px * var(--fk)); }
+.bar-lq { position: absolute; inset: 0; border-radius: calc(28px * var(--fk)); background: var(--k); transform: var(--pose);
+  box-shadow: 0 3px 10px -3px rgba(20, 18, 14, .32), inset 0 0 0 1px rgba(255, 255, 255, .3); transition: transform 220ms var(--ease); }
+[data-theme='dark'] .bar-lq { box-shadow: 0 3px 12px -3px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 255, 255, .07); }
+.bar-lq-1 { --pose: rotate(1.2deg) translate(calc(3px * var(--fk)), calc(5px * var(--fk))); --abre: rotate(2deg) translate(calc(5px * var(--fk)), calc(8px * var(--fk))); }
+.bar-lq-2 { --pose: rotate(-1.7deg) translate(calc(-2px * var(--fk)), calc(6px * var(--fk))); --abre: rotate(-2.6deg) translate(calc(-4px * var(--fk)), calc(9px * var(--fk))); }
+.bar-lq-3 { --pose: rotate(2.1deg) translate(0, calc(7px * var(--fk))); --abre: rotate(3.2deg) translate(0, calc(10px * var(--fk))); }
+.bar-capa { --fc-bg: var(--k); position: relative; display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: calc(14px * var(--fk)); height: calc(262px * var(--fk)); padding: calc(14px * var(--fk));
+  border-radius: calc(28px * var(--fk)); background: var(--k); color: var(--kt); box-shadow: 0 26px 50px -30px rgba(20, 18, 14, .55), 0 8px 18px -12px rgba(20, 18, 14, .3); }
+[data-theme='dark'] .bar-capa { box-shadow: 0 30px 60px -26px rgba(0, 0, 0, .85), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.bar-des { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-width: 0; min-height: 0; border-radius: calc(18px * var(--fk)); background: var(--palco); padding: calc(18px * var(--fk)); color: var(--kt); overflow: hidden; }
+.bar-des img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+[data-theme='dark'] .bar-des img { filter: url(#bar-fio); }
+.bar-des { position: relative; }
+.bar-des .fcard-d2 { left: calc(18px * var(--fk)); top: calc(18px * var(--fk)); width: calc(100% - 36px * var(--fk)); height: calc(100% - 36px * var(--fk)); }
+.bar-lado { display: flex; flex-direction: column; min-width: 0; padding: calc(8px * var(--fk)) calc(22px * var(--fk)) calc(10px * var(--fk)); }
+.bar-lado h1 { margin: 0; font: 800 calc(24px * var(--fk))/1.2 var(--titulo); letter-spacing: -0.02em; color: var(--kt); }
+.bar-num { display: flex; align-items: center; gap: calc(16px * var(--fk)); margin: auto 0 !important; color: var(--kt); }
+.bar-num b { font: 850 calc(104px * var(--fk))/.86 var(--titulo); letter-spacing: -0.045em; }
+.bar-num span { font: 750 calc(27px * var(--fk))/1.12 var(--titulo); letter-spacing: -0.02em; }
+.bar-dia { margin: auto 0 !important; font: 850 calc(58px * var(--fk))/1 var(--titulo); letter-spacing: -0.035em; color: var(--kt); }
+.bar-acoes { display: flex; align-items: center; gap: calc(16px * var(--fk)); }
+.bar .bar-comecar { flex: none; height: calc(44px * var(--fk)); min-height: 0; padding: 0 calc(22px * var(--fk)); }
+.bar-det { margin: 0 !important; font: 500 calc(13.5px * var(--fk))/1.35 var(--fonte); color: var(--kt); }
+@media (hover: hover) and (pointer: fine) { .bar-mesa:has(.bar-comecar:hover) .bar-lq { transform: var(--abre); } }
+
+/* os temas: um montinho de cartas por tema */
+.bar-cab { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 calc(16px * var(--fk)); }
+.bar-legenda { display: inline-flex; align-items: center; gap: 8px; font: 500 calc(12.5px * var(--fk))/1.2 var(--fonte); color: var(--lapis); }
+.bar-legenda .bar-fios { width: calc(34px * var(--fk)); margin: 0; }
+.bar-cab h2 { margin: 0; font: 750 calc(22px * var(--fk))/1.2 var(--titulo); letter-spacing: -0.02em; color: var(--tinta); }
+.bar-temas > ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: calc(28px * var(--fk)) calc(20px * var(--fk)); }
+.bar-monte { width: 100%; display: flex; flex-direction: column; padding: 0; border: 0; background: none; color: var(--tinta); text-align: left; cursor: pointer; border-radius: calc(16px * var(--fk)); }
+.bar-pilha { position: relative; display: block; width: 100%; aspect-ratio: 1.42; margin-bottom: calc(16px * var(--fk)); }
+.bar-carta, .bar-tras { position: absolute; inset: 0; border-radius: calc(16px * var(--fk)); background: var(--k); transition: transform 180ms var(--ease); }
+.bar-carta { padding: calc(7px * var(--fk)); display: grid; box-shadow: 0 8px 16px -10px rgba(20, 18, 14, .5); }
+.bar-carta .bar-des { border-radius: calc(10px * var(--fk)); padding: calc(10px * var(--fk)); }
+.bar-tras { box-shadow: 0 2px 6px -2px rgba(20, 18, 14, .35), inset 0 0 0 1px rgba(255, 255, 255, .35); transform: var(--pose); }
+[data-theme='dark'] .bar-tras { box-shadow: 0 2px 8px -2px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 255, 255, .1); }
+[data-theme='dark'] .bar-carta { box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .85), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.bar-tras-1 { z-index: -1; --pose: rotate(2.4deg) translate(2px, 3px); --abre: rotate(7deg) translate(6px, 0); }
+.bar-tras-2 { z-index: -2; --pose: rotate(-2.8deg) translate(-2px, 4px); --abre: rotate(-7deg) translate(-6px, 0); }
+.bar-tras-3 { z-index: -3; --pose: rotate(4.4deg) translate(3px, 5px); --abre: rotate(12deg) translate(11px, 2px); }
+.bar-pilha { isolation: isolate; }
+@media (hover: hover) and (pointer: fine) {
+  .bar-monte:not(:disabled):hover .bar-carta { transform: translateY(calc(-5px * var(--fk))); }
+  .bar-monte:not(:disabled):hover .bar-tras { transform: var(--abre); }
+}
+.bar-monte:focus-visible { outline: none; }
+.bar-monte:focus-visible .bar-carta { outline: 2.5px solid var(--tinta); outline-offset: 3px; }
+.bar-monte b { font: 600 calc(14.5px * var(--fk))/1.25 var(--fonte); color: var(--tinta); text-wrap: balance; }
+.bar-monte small { display: flex; flex-wrap: wrap; gap: 0 calc(10px * var(--fk)); margin-top: calc(4px * var(--fk)); font: 500 calc(12.5px * var(--fk))/1.35 var(--fonte); color: var(--lapis); }
+.bar-est { display: inline-flex; align-items: center; gap: 4px; }
+.bar-venc .bar-est { font-weight: 700; color: var(--t-texto); }
+.bar-emdia { cursor: default; }
+.bar-emdia .bar-carta, .bar-emdia .bar-tras { opacity: 1; filter: saturate(.55); }
+.bar-fios { display: block; height: calc(4px * var(--fk)); margin-top: calc(9px * var(--fk)); border-radius: 99px; background: color-mix(in srgb, var(--tinta) 11%, transparent); overflow: hidden; }
+.bar-fios > i { display: block; height: 100%; border-radius: 99px; background: var(--c); }
+.bar .bar-nota { margin-top: calc(34px * var(--fk)); max-width: 860px; text-wrap: balance; }
+
+/* a carta clicada cresce e vira o primeiro cartão da sessão: a tela nova entra por cima da antiga (sem somar as duas, que
+   clareava no meio), e o cartão anda e cresce por cima de tudo */
+.bar-vai .fcard-frente { view-transition-name: baralho; animation-duration: 1ms !important; animation-delay: 0s !important; }
+.bar-vai::view-transition-group(baralho) { animation-duration: 340ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+.bar-vai::view-transition-old(root), .bar-vai::view-transition-old(baralho) { animation: none; mix-blend-mode: normal; }
+.bar-vai::view-transition-new(root) { animation: bar-entra 200ms ease-out both; mix-blend-mode: normal; }
+.bar-vai::view-transition-new(baralho) { animation: bar-entra 120ms ease-out both; mix-blend-mode: normal; }
+.bar-vai::view-transition-old(baralho), .bar-vai::view-transition-new(baralho) { height: 100%; width: 100%; overflow: clip; object-fit: cover; border-radius: 28px; }
+@keyframes bar-entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bar-lq, .bar-carta, .bar-tras { transition: none; } }
