@@ -215,6 +215,9 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - **Gabarito discutível — o dono decide** P18fe5b0f (uece-ead-2022 q32; oficial D): o 2º professor marcou C, porque ser ferromagnético não basta (o objeto teria de estar
   imantado) e o enunciado não diz isso. A letra oficial supõe o objeto imantado. Letra mantida, com a ressalva no passo.
 - **Gabarito com ressalva** Pbeca3447 (unicentro-2026 q48; oficial A): a lei de Biot-Savart também leva ao campo do fio longo (E defensável); o 2º professor marcou A.
+- **Gabarito com ressalva** P1f070e95 (aceleração "linear" no giro uniforme; oficial B): a A também valeria se "linear" fosse a tangencial. Dito no passo.
+- **Avisos que o aluno não via (30/12):** o campo `alerta` não aparece na correção. Conferidos os 328 alertas que falam do enunciado, da banca ou
+  da figura: em 30 o aviso essencial não estava em campo visível e foi para o passo; nos outros já estava ou não fazia falta.
 - **Gabarito discutível — o dono decide** P10f927ec (UFAM 2023, F11.2; oficial E): dois professores às cegas marcaram B. A III diz que a
   carga positiva no ponto médio está em equilíbrio estável: só vale para desvios ao longo da reta que une as cargas, e o enunciado não
   diz isso. A E se sustenta nessa leitura; mantida, com a ressalva dita no passo e em erradas.B.
@@ -384,6 +387,11 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   (Pe9716302 passo 4, Pde134f32 passo 5) e, no quadro final de P20517bb8, a última linha fica cortada embaixo (baixa).
 - Para quem confere tela: depois do `converte.py`, reiniciar o vite; o servidor antigo devolve HTML no lugar dos arquivos
   novos e a correção aparece como "em revisão".
+- F08.6–F09.4 (21 questões, 7 conteúdos; 1440 claro e 1280 escuro): sem erro de console, rolagem lateral ou animação travada. De código:
+  (média) frações em linhas seguidas do texto se encostam, falta altura de linha quando há fração empilhada (P2ad6ac92, "as outras", D);
+  (baixa) "(" fica sozinho no fim da linha antes de fração (P7263a3bd, E); afirmativa com T₂ ou ΔT é desenhada como conta, com "IV:" solto
+  (Pb842b6e6, Pa4853a60). De dado, corrigidos por programa em toda a Física: último passo que só repetia a conta do anterior (36 questões) e
+  frações que não empilhavam, como "Imp/Δv" e "|q|/m" (cerca de 85 questões).
 - F03.1–F03.5 (P8a70f9d5, P34d3dead, P597dab55, P95e35cfe, P00f118ba, Pd2e87147; 1440 claro e 1280 escuro): sem erro de
   console, rolagem lateral ou animação travada. De código, confirmado na captura:
   **(média) o motor risca termo que não se cancela**, em P34d3dead: no passo 1, "f = µ × M × g = 0,1 × 200 × 10" sai com o 0,1
