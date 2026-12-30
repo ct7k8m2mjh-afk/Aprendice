@@ -180,6 +180,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 
 - P3ed58df5 (UFSM 2024 q60, oficial E; SR-3, 30/12): dois de três professores às cegas marcaram A; a leitura mais segura (V, F, V, F) não está entre as alternativas.
 
+- Pc219e9fe (PUC Minas Medicina 2024/1 q14, oficial C; SR-3, 30/12): dois de três professores às cegas marcaram D: a afirmativa I erra a época das epidemias (o texto diz 1850 e 1855).
+
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
 - Pa718264f (Cederj 2025.1 q1, A)
@@ -198,4 +200,4 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - P6b71b6f7 (UVA 2025.1 q2, A) e P6ca850ea (Unicentro 2026 q1, C): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); em P6ca850ea a III fala em "inclusão digital", que o texto só cita no último parágrafo; a resolução explica a leitura da banca.
 - P9efb2f59 (UFT 2024/2 q12, D), Pa04f1e0d (UFSM 2024 q115, D), Pe5678a5c (UNIRG 2024/1 q14, B) e P3dcf698d (Fatec 2025/1 q25, A): os dois professores chegaram à oficial (SR-3, 30/12); em P9efb2f59 a A ("campo de fartura") também força o poema, e em Pa04f1e0d a 1ª afirmativa é discutível; a resolução explica a leitura da banca.
 - P6fc623d9 (PUC Minas q2, D) e Paf8093b5 (PUC Minas q9, D): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); a resolução explica a leitura da banca.
-- Pd2b080d9 (Unitins q33, B), Pf0dda522 (Unitins q39, D) e P1c5b534d (PUC Minas q8, A): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); em Pf0dda522 a IV fala de "sobrenome dos seus ancestrais africanos", que o texto não traz; a resolução explica a leitura da banca. P1c5b534d não é texto-base-d12: o print traz o artigo citado.
+- Pd2b080d9 (Unitins q33, B), Pf0dda522 (Unitins q39, D) e P1c5b534d (PUC Minas q8, A): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); em Pf0dda522 a IV fala de "sobrenome dos seus ancestrais africanos", que o texto não traz; a resolução explica a leitura da banca. P56418163 (Unespar 2024 q5, C) e P6b791c1d (UEMA 2024 q2, E): os dois professores chegaram à oficial, com certeza média; a resolução explica a leitura da banca. P1c5b534d não é texto-base-d12: o print traz o artigo citado.
