@@ -178,10 +178,19 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
     return () => ro.disconnect();
   }, [atual, rt, arranjo]);
 
+  const cena = useRef<{ rt: Roteiro; atual: number; rodada: number } | null>(null);
   useLayoutEffect(() => {
     if (menos || atual < 0 || atual >= n || !folha.current) return;
     const el = folha.current.querySelector<HTMLElement>(`[data-passo="${atual}"]`);
     if (!el) return;
+    // pausada, e só o lugar das peças mudou (tela cheia, menu, janela): o passo fica escrito, sem recomeçar escondido
+    const antes = cena.current;
+    cena.current = { rt, atual, rodada };
+    if (!tocandoRef.current && antes?.rt === rt && antes.atual === atual && antes.rodada === rodada) {
+      setAnimando(false);
+      if (atual + 1 >= n) setAtual(n);
+      return;
+    }
     const c = animaPasso(el, folha.current, rt, atual, vel);
     ctl.current = c;
     setAnimando(true);
