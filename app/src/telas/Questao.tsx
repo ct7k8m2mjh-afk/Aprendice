@@ -132,6 +132,7 @@ export function QuestaoTela() {
 
   useEffect(() => {
     setPista(false); setRiscadas(new Set()); setAba('res');
+    document.querySelector('.q-fixa .q-cartao')?.scrollTo(0, 0); // a questão nova começa do começo do texto
     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12)
     const r = ctx !== 'revisao' ? respostaDaVisita(id) : null;
     setEscolha((r?.letra as Letra) || null); setRevelado(!!r);
@@ -154,6 +155,7 @@ export function QuestaoTela() {
   const reveladoEm = useRef(0);
   const confirma = () => {
     if (!q || !escolha || revelado) return;
+    const noBotao = !!document.activeElement?.closest('.no-painel .btn-conf');
     registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
     marcaRespondida(q.id, escolha);
     reveladoEm.current = Date.now();
@@ -161,11 +163,18 @@ export function QuestaoTela() {
     setAba('res');
     requestAnimationFrame(() => {
       mostraPainel(true);
-      // texto comprido: as alternativas, com a certa e a marcada, voltam para baixo dele; o cartão desce até elas
+      // texto comprido: as alternativas, com a certa e a marcada, voltam para baixo dele; o cartão desce até as duas
       const c = document.querySelector<HTMLElement>('.q-fixa .q-cartao');
-      if (c?.querySelector('.q-resp.com-texto')) c.scrollTop = c.scrollHeight;
+      if (!c?.querySelector('.q-resp.com-texto')) return;
+      c.scrollTop = c.scrollHeight;
+      const alto = Math.min(...[...c.querySelectorAll('.alt.certa, .alt.errada')].map((e) => e.getBoundingClientRect().top)) - c.getBoundingClientRect().top - 14;
+      if (Number.isFinite(alto) && alto < 0) c.scrollTop += alto;
+      // o botão "Confirmar" saiu do painel: o foco de quem usa o teclado segue para "Próxima questão", como antes
+      if (noBotao) c.querySelector<HTMLElement>('.q-acoes .btn-conf')?.focus({ preventScroll: true });
     });
   };
+  // alternativas em texto: a linha da fonte vai embaixo delas; com o print, no pé do print (dono, 02/12/2026)
+  const emTexto = !!q && (!!q.transcricao || !urlPrint(m, q.id));
   const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
   const vaiPara = (x?: Questao, voltando = false) => {
     // voltar à anterior não encerra a sessão do dia nem gasta uma vaga dela: devolve a vaga
@@ -194,9 +203,11 @@ export function QuestaoTela() {
       const l = l0 && q && (q.alts[l0] !== undefined || !Object.keys(q.alts).length) ? l0 : undefined;
       if (l && !revelado) {
         e.preventDefault();
+        if (dupla && aba !== 'res' && emTexto) setAba('res'); // as alternativas estão no painel: a tecla volta para elas
+        requestAnimationFrame(() => document.querySelector(`.q-resp.no-painel .alts > :nth-child(${'ABCDE'.indexOf(l) + 1})`)?.scrollIntoView({ block: 'nearest' }));
         if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; });
         else setEscolha(l);
-      } else if (e.key === 'Enter') { e.preventDefault(); if (!revelado) confirma(); else if (Date.now() - reveladoEm.current > 900) vaiPara(prox); }
+      } else if (e.key === 'Enter') { e.preventDefault(); if (!revelado) { if (dupla && aba !== 'res' && emTexto) setAba('res'); else confirma(); } else if (Date.now() - reveladoEm.current > 900) vaiPara(prox); }
       else if (k === 'H' && !revelado) { setPista(true); setAba('res'); }
       else if (k === 'P' && !revelado) crono.alterna();
       else if (e.key === 'ArrowRight' && revelado) vaiPara(prox);
@@ -261,8 +272,7 @@ export function QuestaoTela() {
   const totalSeg = acum.current + crono.seg;
   const cartoesTeoria = (() => { const l = mod?.cartoes.filter((c) => c.sub === q.sub) || []; return l.length ? l : mod?.cartoes || []; })();
   const pedeDica = () => { setPista(true); setAba('res'); requestAnimationFrame(() => mostraPainel()); };
-  // alternativas em texto: a linha da fonte vai embaixo delas; com o print, no pé do print (dono, 02/12/2026)
-  const altTexto = !!q.transcricao || !urlPrint(m, q.id);
+  const altTexto = emTexto;
   // questão em texto no computador (30/12/2026): até a resposta, as alternativas e o "Confirmar" ficam no painel da direita, que
   // estava vazio, e o texto fica à esquerda. Antes, em texto comprido, o aluno abria a questão sem ver nenhuma alternativa.
   // Depois de responder, o painel é da correção e as alternativas, com a certa e a marcada, voltam para baixo do texto.
@@ -331,7 +341,7 @@ export function QuestaoTela() {
             {altTexto && <LinhaFonte q={q} />}
           </article>
 
-          <aside className="folha q-lado" id="q-lado" aria-label="Resolução, teoria e fonte">
+          <aside className="folha q-lado" id="q-lado" aria-label={respNoPainel ? 'Responder, teoria e fonte' : 'Resolução, teoria e fonte'}>
             <AbasPainel aba={aba} aoMudar={setAba} sem={ehQuestaoAprendice(q) ? ['fon'] : undefined} responder={respNoPainel} />
             <div className="q-lado-corpo" id="q-lado-corpo">
               {aba === 'res' && (respNoPainel ? resposta : revelado ? (

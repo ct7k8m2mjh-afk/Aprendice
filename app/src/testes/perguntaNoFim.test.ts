@@ -12,6 +12,15 @@ describe('pergunta no painel, junto das alternativas (30/12/2026)', () => {
     for (const t of ['Disponível em: https://exemplo.br. Acesso em: 12 jan. 2023.', '(José de Alencar, ~~O sertanejo~~.)', 'IV. As reformas de Sólon contiveram as agitações sociais.', '( ) A crônica é um gênero.', '3) O sal é iônico.'])
       expect(perguntaNoFim(tr('Texto.', t)), t).toBeNull();
   });
+  it('a pergunta nunca aparece pela metade: com o comando no parágrafo de cima, tudo fica no texto', () => {
+    expect(perguntaNoFim(tr('Texto.', 'Marque a alternativa **INCORRETA**.', 'Os contos da obra narram'))).toBeNull();
+    expect(perguntaNoFim(tr('Texto.', 'Which of the following statements represents one of the main ideas?', 'Mark the only **CORRECT** alternative.'))).toBeNull();
+    expect(perguntaNoFim(tr('Leia o texto para responder às questões de 11 a 15.', 'Texto.', 'O termo “figure” refere-se a'))).toBe('O termo “figure” refere-se a');
+  });
+  it('lista sem pontuação, dados da conta e trecho citado não são pergunta', () => {
+    for (const t of ['IV Intencionalidade é a direção da consciência para algo.', 'Dados: massa molar da água = 18 g/mol', '“Um exemplo comum disso é a entrevista de emprego com os colegas”.', 'O texto fala de um rio.'])
+      expect(perguntaNoFim(tr('Texto.', t)), t).toBeNull();
+  });
   it('parágrafo alinhado à direita (autor) ou comprido demais fica no texto', () => {
     expect(perguntaNoFim({ enun: [{ a: 'e', t: 'x' }, { a: 'd', t: 'Clarice Lispector' }], alts: {} })).toBeNull();
     expect(perguntaNoFim(tr('Texto.', 'a'.repeat(421)))).toBeNull();

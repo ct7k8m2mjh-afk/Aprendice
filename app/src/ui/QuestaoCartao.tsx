@@ -177,7 +177,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
     const tira = () => { atual = 0; cartao.style.removeProperty('--q-pw'); };
     const ajusta = () => {
       const resp = cartao.querySelector<HTMLElement>('.q-resp');
-      if (innerWidth <= 700 || !img.naturalWidth || !img.naturalHeight || resp?.classList.contains('com-texto')) { tira(); return; }
+      if (innerWidth <= 700 || !img.naturalWidth || !img.naturalHeight || resp?.classList.contains('com-texto') || cartao.closest('.q-grade.em-texto')) { tira(); return; }
       const cs = getComputedStyle(cartao);
       // resposta ao lado do print (simulado no computador, forma 2): o print usa a altura toda e a largura da sua coluna
       const lado = cartao.classList.contains('q-lado-a-lado') && innerWidth >= 1101;
@@ -320,17 +320,23 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
 export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
   riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; children?: ReactNode;
   /** no painel do computador (questão em texto, antes de responder): as alternativas rolam e as ações ficam presas embaixo */ noPainel?: boolean;
-  /** antes e depois das alternativas, no painel (a dica, o aviso de questão já respondida) */ antes?: ReactNode; depois?: ReactNode }) {
+  /** em cima das alternativas, no painel: o aviso de questão já respondida e a pergunta */ antes?: ReactNode; /** entre as alternativas e as ações, sempre à vista: a dica */ depois?: ReactNode }) {
   const lista = useRef<HTMLDivElement>(null);
-  // no painel, alternativas compridas ganham letra e respiro um pouco menores quando só assim cabem todas à vista
+  // no painel, alternativas compridas ganham letra e respiro um pouco menores quando só assim cabem todas à vista; se nem assim couberem,
+  // ficam do tamanho normal e a lista rola. Com a dica aberta nada muda de tamanho
   useLayoutEffect(() => {
     const el = lista.current;
     if (!p.noPainel || !el) return;
-    const mede = () => { el.classList.remove('juntas'); if (el.scrollHeight > el.clientHeight + 1) el.classList.add('juntas'); };
+    const passa = () => el.scrollHeight > el.clientHeight + 1;
+    const mede = () => {
+      if (el.parentElement?.querySelector('.q-dica-aberta')) return;
+      el.classList.remove('juntas');
+      if (passa()) { el.classList.add('juntas'); if (passa()) el.classList.remove('juntas'); }
+    };
     mede();
     document.fonts?.ready.then(mede);
     if (typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(mede), mo = new MutationObserver(mede); // a dica e a pergunta entram e saem da lista
+    const ro = new ResizeObserver(mede), mo = new MutationObserver(mede); // a pergunta entra e sai da lista
     ro.observe(el);
     mo.observe(el, { childList: true });
     return () => { ro.disconnect(); mo.disconnect(); };
@@ -340,8 +346,8 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
       <div className="q-bolhas" ref={lista}>
         {p.antes}
         <Alternativas q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} />
-        {p.depois}
       </div>
+      {p.depois && <div className="q-dica-aberta" role="status">{p.depois}</div>}
       {children && <div className="q-acoes">{children}</div>}
     </div>
   );
@@ -353,7 +359,7 @@ export type AbaPainel = 'res' | 'teo' | 'fon';
 export function AbasPainel({ aba, aoMudar, sem, responder }: { aba: AbaPainel; aoMudar: (a: AbaPainel) => void; sem?: AbaPainel[]; /** as alternativas estão no painel: a 1ª aba é "Responder" até a resposta */ responder?: boolean }) {
   const l = ([['res', responder ? 'Responder' : 'Resolução'], ['teo', 'Teoria'], ['fon', 'Fonte']] as [AbaPainel, string][]).filter(([k]) => !sem?.includes(k));
   return (
-    <div className="q-abas" role="tablist" aria-label="Resolução, teoria e fonte">
+    <div className="q-abas" role="tablist" aria-label={responder ? 'Responder, teoria e fonte' : 'Resolução, teoria e fonte'}>
       {l.map(([k, t]) => (
         <button key={k} role="tab" aria-selected={aba === k} tabIndex={aba === k ? 0 : -1} onClick={() => aoMudar(k)}
           onKeyDown={(e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); e.stopPropagation(); const i = l.findIndex(([x]) => x === k); const n = l[(i + (e.key === 'ArrowRight' ? 1 : l.length - 1)) % l.length][0]; aoMudar(n); (e.currentTarget.parentElement?.querySelectorAll('button')[l.findIndex(([x]) => x === n)] as HTMLElement | undefined)?.focus(); }}>{t}</button>
