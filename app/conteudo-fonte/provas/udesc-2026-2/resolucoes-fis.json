@@ -911,21 +911,27 @@
    "pista": "Calcule d/λ para cada um. Qual onda \"nem percebe\" as gotículas?",
    "passos": [
     {
-     "faz": "RADAR",
-     "conta": "d/λ_R = 10⁻⁵/10⁻² = 10⁻³ → d ≪ λ → interação fraca",
-     "porque": "Atravessa a neblina.",
+     "faz": "Passe tudo para metro",
+     "conta": "d = 10 µm → d = 10 × 10⁻⁶ m → d = 10⁻⁵ m | λ_R = 1 cm → λ_R = 10⁻² m | λ_L = 1 µm → λ_L = 10⁻⁶ m",
+     "porque": "d é o diâmetro da gotícula; λ_R e λ_L são os comprimentos de onda do RADAR e do LIDAR, todos do enunciado. Para dividir, as unidades têm de ser iguais. µ (micro) vale 10⁻⁶.",
      "tipo": "calcular"
     },
     {
-     "faz": "LIDAR",
-     "conta": "d/λ_L = 10⁻⁵/10⁻⁶ = 10 → interação forte",
-     "porque": "Espalhado pelas gotículas.",
+     "faz": "Calcule a razão do RADAR",
+     "conta": "d/λ_R = 10⁻⁵/10⁻² → d/λ_R = 10⁻³",
+     "porque": "O enunciado manda comparar d com λ. A gotícula é mil vezes menor que a onda (d ≪ λ): interação fraca, e a onda passa quase sem perda.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "RADAR mais eficiente na neblina",
-     "porque": "É a alternativa B.",
+     "faz": "Calcule a razão do LIDAR",
+     "conta": "d/λ_L = 10⁻⁵/10⁻⁶ → d/λ_L = 10",
+     "porque": "A gotícula é maior que a onda, então não vale o caso fraco (d ≪ λ). Entre os dois casos do enunciado, sobra a interação significativa: a neblina espalha a luz do LIDAR.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare os sensores",
+     "conta": "RADAR: interação fraca | LIDAR: interação significativa",
+     "porque": "O sensor precisa que a onda vá até o obstáculo e volte. Quem interage menos com a neblina funciona melhor: o RADAR. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -937,7 +943,7 @@
     "D": "Sai de trocar as razões entre RADAR e LIDAR: d/λ_R = 10⁻⁵/10⁻² = 10⁻³ (não 10) e d/λ_L = 10⁻⁵/10⁻⁶ = 10 (não 10⁻³).",
     "E": "Sai de trocar as razões entre RADAR e LIDAR (d/λ_R = 10⁻³, não 10; d/λ_L = 10, não 10⁻³) e ainda inverter a conclusão: quem sofre interação forte é o LIDAR."
    },
-   "armadilha": "Achar que interação forte significa sensor mais eficiente.",
+   "armadilha": "Achar que interagir mais com a neblina é ser mais eficiente leva à A: os números estão certos, mas a conclusão está invertida.",
    "alerta": "",
    "essencial": {
     "pede": "Qual sensor é mais eficiente na neblina.",
@@ -953,16 +959,12 @@
   ],
   "quadro": [
    {
-    "linha": "d/λ_R = 10⁻⁵/10⁻² = 10⁻³",
-    "nota": "RADAR"
+    "linha": "d/λ_R = 10⁻³",
+    "nota": "RADAR: interação fraca"
    },
    {
-    "linha": "d/λ_L = 10⁻⁵/10⁻⁶ = 10",
-    "nota": "LIDAR"
-   },
-   {
-    "linha": "RADAR mais eficiente",
-    "nota": "B"
+    "linha": "d/λ_L = 10",
+    "nota": "LIDAR: interação significativa"
    }
   ],
   "visual": null,
@@ -975,7 +977,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3e5034e2": {
   "n": "61",

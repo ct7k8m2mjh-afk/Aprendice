@@ -1656,39 +1656,45 @@
    "pista": "Compare quantos comprimentos de onda cabem na espessura d dentro da película e no vácuo.",
    "passos": [
     {
-     "faz": "Conte os comprimentos de onda em cada trecho",
-     "conta": "vácuo: d/λ | película: d/(λ/n) = n · d/λ",
-     "porque": "Dentro da película, a frequência não muda e a velocidade cai para c/n, então o comprimento de onda vira λ/n.",
+     "faz": "Ache o comprimento de onda na película",
+     "conta": "no vácuo: λ = c/f | na película: λ_p = λ/n",
+     "porque": "A velocidade é λ × f, daí λ = c/f. O índice de refração n diz quantas vezes a luz é mais lenta na película; como a frequência f não muda, o comprimento de onda fica n vezes menor.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Conte as ondas em cada caminho",
+     "conta": "raio de cima: d/λ | raio de baixo: d/(λ/n) → raio de baixo: (n × d)/λ",
+     "porque": "No mesmo comprimento d cabem mais ondas na película, porque ali elas são mais curtas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a diferença em número de ondas",
-     "conta": "n · d/λ − d/λ → (n − 1) · d/λ",
-     "porque": "Cada comprimento de onda a mais equivale a uma volta completa de fase (2π).",
+     "faz": "Calcule a diferença",
+     "conta": "(n × d)/λ − d/λ → ((n − 1) × d)/λ",
+     "porque": "É quantas ondas o raio de baixo fez a mais.",
      "tipo": "calcular"
     },
     {
-     "faz": "Troque λ por c/f",
-     "conta": "(n − 1) · d/λ = (n − 1) · d · f/c",
-     "porque": "O enunciado dá a frequência e c, não λ.",
+     "faz": "Troque λ pelos dados",
+     "conta": "((n − 1) × d)/(c/f) → ((n − 1) × d × f)/c",
+     "porque": "O enunciado dá f e c, não λ. Dividir por c/f é multiplicar por f/c.",
      "tipo": "calcular"
     },
     {
      "faz": "Imponha a condição de fase",
-     "conta": "(n − 1) · d · f/c = k (inteiro)",
-     "porque": "Em fase significa diferença de fase múltipla de 2π, ou seja, número inteiro de ondas de atraso; vale nos dois sentidos, então é necessária e suficiente.",
+     "conta": "((n − 1) × d × f)/c = número inteiro",
+     "porque": "Em fase quer dizer crista junto com crista. Isso ocorre se, e só se, um raio fez um número inteiro de ondas a mais. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — (n − 1)·d·f/c deve ser um número inteiro.",
+   "resposta": "Alternativa C — ((n − 1) × d × f)/c deve ser um número inteiro.",
    "checagem": "Caso extremo: com n = 1, a película é igual ao vácuo e a expressão vale 0, que é inteiro: os raios seguem em fase, como deve ser. Unidades: (m · 1/s)/(m/s) = adimensional.",
    "erradas": {
-    "A": "Não confere: com n = 1,5 e d = 2λ os raios ficam em fase (atraso 0,5 · 2λ = λ), mas (n² − 1) · d · f/c = 2,5 não é inteiro. O atraso usa n − 1.",
-    "B": "Não confere: o mesmo teste (n = 1,5 e d = 2λ, raios em fase) dá (n² − 1) · d · f/c = 2,5, que não é inteiro par.",
-    "D": "Sai de confundir em fase com oposição de fase: 2(n − 1) · d · f/c ímpar significa atraso de (2k + 1) · λ/2, meio comprimento de onda a mais, que é interferência destrutiva.",
-    "E": "Não confere: com n = 1,3 e d = 10λ/3, o atraso é 0,3 · 10λ/3 = λ (em fase), mas 2(n + 1) · d · f/c = 2 · 2,3 · 10/3 ≈ 15,3 não é inteiro."
+    "A": "Não confere: a luz é n vezes mais lenta na película, então a conta usa n − 1, sem quadrado. Com n = 1,5 e d = 2λ, o raio de baixo faz 0,5 × 2 = 1 onda a mais (em fase), mas ((n² − 1) × d × f)/c = 1,25 × 2 = 2,5.",
+    "B": "Não confere: além de elevar n ao quadrado, exige número par. Com n = 1,5 e d = 2λ, os raios saem em fase, com 0,5 × 2 = 1 onda a mais, e ((n² − 1) × d × f)/c = 1,25 × 2 = 2,5, que não é inteiro.",
+    "D": "Sai de confundir em fase com oposição de fase. Se (2 × (n − 1) × d × f)/c é ímpar, o raio de baixo fez meia onda a mais (ou 3, 5... meias): crista cai com vale, e os raios se cancelam.",
+    "E": "Não confere: soma 1 a n em vez de descontar a onda que segue no vácuo. Com n = 1,3 e d = (10 × λ)/3, o raio de baixo faz 1 onda a mais (em fase), mas (2 × (n + 1) × d × f)/c ≈ 15,3, que não é inteiro."
    },
-   "armadilha": "Trocar a condição de em fase (atraso inteiro de λ) pela de oposição de fase (atraso de meio λ a mais), que é a alternativa D.",
+   "armadilha": "Usar a condição de cancelamento (número ímpar de meias ondas) leva à D. Continuar em fase pede um número inteiro de ondas a mais.",
    "alerta": "",
    "essencial": {
     "pede": "A condição para os dois raios saírem em fase depois de um deles cruzar a película.",
@@ -1704,19 +1710,15 @@
   ],
   "quadro": [
    {
-    "linha": "ondas no vácuo: d/λ | na película: n · d/λ",
-    "nota": "λ encolhe para λ/n"
+    "linha": "na película: λ_p = λ/n",
+    "nota": "ondas mais curtas"
    },
    {
-    "linha": "diferença = (n − 1) · d/λ",
-    "nota": "atraso em número de ondas"
+    "linha": "((n − 1) × d)/λ",
+    "nota": "ondas a mais"
    },
    {
-    "linha": "λ = c/f → (n − 1) · d · f/c",
-    "nota": "troca λ pelos dados"
-   },
-   {
-    "linha": "(n − 1) · d · f/c = k inteiro",
+    "linha": "((n − 1) × d × f)/c = número inteiro",
     "nota": "em fase"
    }
   ],
@@ -1738,7 +1740,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4ada453c": {
   "n": "29",

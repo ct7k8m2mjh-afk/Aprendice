@@ -1657,45 +1657,51 @@
    "pista": "Escreva os dois caminhos como cordas da circunferência e veja o maior valor da diferença entre eles.",
    "passos": [
     {
-     "faz": "Escreva os dois caminhos até P",
-     "conta": "direto: 2R · sen(α/2) | refletido: 2 · 2R · sen(α/4) = 4R · sen(α/4)",
-     "porque": "O refletido percorre duas cordas iguais, cada uma de ângulo central α/2, porque Q fica no meio do arco.",
-     "tipo": "calcular"
+     "faz": "Escreva o caminho direto",
+     "conta": "corda = 2R × sen(ângulo/2) | direto = 2R × sen(α/2)",
+     "porque": "A reta que liga dois pontos de um círculo é uma corda. α é o ângulo, visto do centro, entre a fonte e o ponto P do anteparo. Partindo o triângulo ao meio, cada metade da corda mede R × sen(α/2).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva o caminho refletido",
+     "conta": "refletido = 2 × 2R × sen(α/4) → refletido = 4R × sen(α/4)",
+     "porque": "Na reflexão, os ângulos de chegada e de saída são iguais. No círculo, isso faz o raio bater no meio do arco entre a fonte e P: são duas cordas iguais, cada uma de ângulo α/2.",
+     "tipo": "localizar"
     },
     {
      "faz": "Ache a maior diferença de caminho",
-     "conta": "Δ(180°) = 4R · sen 45° − 2R · sen 90° → Δ = R · (2√2 − 2) ≈ 0,828 · R",
-     "porque": "Δ cresce desde zero, perto da fonte, até a outra ponta da semicircunferência (α = 180°).",
+     "conta": "Δ = 4R × sen(α/4) − 2R × sen(α/2) → Δ = 4R × sen 45° − 2R × sen 90° → Δ = 2,828R − 2R → Δ = 0,828R",
+     "porque": "A diferença começa em zero, junto à fonte, e só cresce até a outra ponta, onde α = 180°. sen 45° ≈ 0,707 e sen 90° = 1 são valores de tabela.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para comprimentos de onda",
-     "conta": "Δ_máx = 0,828 · 30 · λ → Δ_máx ≈ 24,85 · λ",
+     "conta": "R = 30λ | Δ = 0,828 × 30λ → Δ ≈ 24,85λ",
      "porque": "O enunciado dá R/λ = 30.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os máximos",
-     "conta": "k + 1/2 ≤ 24,85 → k = 0, 1, ..., 24 → N = 25",
-     "porque": "A inversão de fase na reflexão desloca a condição de máximo para meio comprimento de onda a mais: 0,5λ; 1,5λ; ...; 24,5λ.",
+     "conta": "0,5λ; 1,5λ; 2,5λ; ...; 24,5λ: 25 máximos",
+     "porque": "A reflexão inverte a onda (crista vira vale). Para crista cair com crista, a diferença tem de ser meio λ, ou um e meio, dois e meio... O último que cabe em 24,85λ é 24,5λ. De 0,5 a 24,5 são 25 valores.",
      "tipo": "calcular"
     },
     {
-     "faz": "Localize N na faixa",
+     "faz": "Localize N",
      "conta": "21 ≤ 25 < 27",
-     "porque": "Só a faixa da alternativa D contém 25.",
+     "porque": "É a faixa da alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 21 ≤ N < 27 (N = 25 máximos).",
    "checagem": "Δ é crescente em α (a derivada R · cos(α/4) − R · cos(α/2) é positiva de 0 a 180°), então cada valor 0,5λ, 1,5λ, ..., 24,5λ aparece uma única vez: 25 máximos. Mesmo sem a inversão de fase, seriam 24 (k = 1 a 24), ainda na faixa D.",
    "erradas": {
-    "A": "Não confere: menos de 5 máximos exigiria Δ_máx < 5λ, mas Δ_máx ≈ 0,828 · 30λ ≈ 24,85λ.",
-    "B": "Não confere: até 11 máximos exigiria Δ_máx < 11,5λ, menos da metade dos 24,85λ calculados.",
-    "C": "Não confere: até 20 máximos exigiria Δ_máx < 20,5λ; a diferença chega a 24,85λ, o que dá 25 máximos.",
-    "E": "Sai de tomar a diferença de caminho máxima como o próprio raio, N = R/λ = 30; a maior diferença é só R · (2√2 − 2) ≈ 0,83R."
+    "A": "Não confere: menos de 5 máximos pediria uma diferença de caminho menor que 5λ, mas a maior chega a 0,828 × 30λ ≈ 24,85λ.",
+    "B": "Não confere: até 11 máximos pediria uma diferença menor que 11,5λ. Quem marca B conta menos da metade dos que cabem em 24,85λ.",
+    "C": "Não confere: até 20 máximos pediria uma diferença menor que 20,5λ. Ela chega a 24,85λ, o que dá 25 máximos.",
+    "E": "Sai de tomar o próprio raio como a maior diferença de caminho: R/λ = 30, e daí N = 30. A maior diferença é só 0,828R, que dá 25 máximos."
    },
-   "armadilha": "Esquecer que o ponto de reflexão fica no meio do arco: os dois caminhos são cordas, e a diferença máxima é só cerca de 0,83R, não R nem 2R.",
+   "armadilha": "Tomar o próprio raio como a maior diferença de caminho leva à E: 30λ dariam 30 máximos. A maior diferença é só 0,828R, cerca de 24,85λ.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos máximos de interferência aparecem ao longo do anteparo semicircular.",
@@ -1711,24 +1717,24 @@
   ],
   "quadro": [
    {
-    "linha": "direto = 2R · sen(α/2) | refletido = 4R · sen(α/4)",
-    "nota": "duas cordas iguais no refletido"
+    "linha": "direto = 2R × sen(α/2)",
+    "nota": "uma corda"
    },
    {
-    "linha": "Δ = 4R · sen(α/4) − 2R · sen(α/2)",
-    "nota": "diferença de caminho"
+    "linha": "refletido = 4R × sen(α/4)",
+    "nota": "duas cordas iguais"
    },
    {
-    "linha": "Δ(180°) = R · (2√2 − 2) ≈ 0,828R",
-    "nota": "valor máximo"
+    "linha": "Δ = 0,828R",
+    "nota": "maior diferença"
    },
    {
-    "linha": "Δ_máx = 0,828 · 30λ ≈ 24,85λ",
-    "nota": "R/λ = 30"
+    "linha": "Δ ≈ 24,85λ",
+    "nota": "R = 30λ"
    },
    {
-    "linha": "(k + 1/2)λ ≤ 24,85λ → k = 0 a 24 → N = 25",
-    "nota": "inversão de fase"
+    "linha": "0,5λ; 1,5λ; 2,5λ; ...; 24,5λ: 25 máximos",
+    "nota": "a reflexão inverte a onda"
    }
   ],
   "visual": null,
@@ -1741,7 +1747,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P49aac226": {
   "n": "18",

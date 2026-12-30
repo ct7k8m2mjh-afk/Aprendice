@@ -278,39 +278,45 @@
    "pista": "Escreva a intensidade depois de cada filtro em função do ângulo θ do pêndulo e teste θ = 0°, 45° e 90°.",
    "passos": [
     {
-     "faz": "Siga a onda pelo filtro do pêndulo",
-     "conta": "onda em z | eixo do pêndulo a θ de x → ângulo entre eles = 90° − θ → I₁ = I₀·cos²(90° − θ) = I₀·sen² θ",
-     "porque": "Em repouso (θ = 0) o eixo do pêndulo está em x, perpendicular à onda em z: não passa nada. A luz que sai fica polarizada na direção do eixo do pêndulo.",
+     "faz": "Escreva a lei de Malus",
+     "conta": "I = I₀ × cos²α",
+     "porque": "Um polarizador só deixa passar a vibração na direção do seu eixo. I₀ é a intensidade que chega; I, a que passa; α, o ângulo entre a vibração da onda e o eixo. Com α = 90° nada passa. A luz sai vibrando na direção do eixo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Aplique ao filtro do pêndulo",
+     "conta": "α = 90° − θ | I₁ = I₀ × cos²(90° − θ) → I₁ = I₀ × sen²θ",
+     "porque": "θ é a inclinação do pêndulo. Em repouso o eixo do filtro está em x; inclinado, faz θ com x. A onda vibra em z, a 90° de x.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe pelo polarizador fixo em x",
-     "conta": "I₂ = I₁·cos² θ → I₂ = I₀·sen² θ·cos² θ",
-     "porque": "A luz sai do pêndulo polarizada a θ de x; o filtro fixo em x deixa passar a fração cos² θ.",
+     "faz": "Aplique ao filtro fixo",
+     "conta": "I₂ = I₁ × cos²θ → I₂ = I₀ × sen²θ × cos²θ",
+     "porque": "A luz sai do pêndulo vibrando a θ de x, e o eixo do filtro fixo está em x: o ângulo entre eles é θ.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste os pontos do arco",
-     "conta": "θ = 0°: sen 0 = 0 → I = 0 | θ = ±45°: (0,5)·(0,5) → I = I₀/4 | θ = ±90°: cos 90° = 0 → I = 0",
-     "porque": "Embaixo e nas pontas não chega luz; o máximo fica no meio de cada lado.",
+     "conta": "θ = 0°: I₂ = 0 | θ = 45°: I₂ = I₀ × 0,5 × 0,5 → I₂ = I₀/4 | θ = 90°: I₂ = 0",
+     "porque": "sen 0° = 0 e cos 90° = 0. Em 45°, sen² e cos² valem 0,5. Do outro lado do arco, os valores se repetem.",
      "tipo": "comparar"
     },
     {
      "faz": "Escolha o desenho",
-     "conta": "arco escuro com falha clara embaixo e pontas apagadas → alternativa C",
-     "porque": "A chapa só escurece onde chega luz: o arco some no ponto mais baixo e vai sumindo para as pontas.",
+     "conta": "sem luz: ponto mais baixo e pontas do arco | mais luz: meio de cada lado",
+     "porque": "A chapa escurece onde chega luz: arco escuro com falha embaixo e pontas apagando. Fora do arco, a onda em z encontra só o filtro fixo em x e não passa. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — o arco aparece escuro, com uma falha clara no ponto mais baixo e as pontas apagando.",
    "checagem": "Use a forma I₀·sen² θ·cos² θ = (I₀/4)·sen² 2θ: zera quando 2θ é 0° ou ±180°, ou seja, θ = 0° e θ = ±90°, e é máxima em 2θ = ±90°, θ = ±45°. Mesmo resultado: falha embaixo e nas pontas.",
    "erradas": {
-    "A": "Não confere: A mostra o arco escuro embaixo e nas pontas e falhas a cerca de ±45°, justamente onde a intensidade é máxima (I₀/4); em θ = 0° a intensidade é nula.",
-    "B": "Sai de esquecer o polarizador fixo: com só o filtro do pêndulo, I = I₀·sen² θ, nula embaixo e máxima nas pontas. O filtro em x zera a luz em θ = ±90°.",
-    "D": "Sai de tratar a onda como polarizada em x: I = I₀·cos² θ·cos² θ, máxima embaixo e nula nas pontas. A onda chega polarizada em z.",
-    "E": "Sai de ignorar o filtro do pêndulo: onda em z num polarizador em x dá cos² 90° = 0 e chapa limpa. O filtro do pêndulo, antes, gira a polarização e deixa luz passar."
+    "A": "Não confere: A apaga o arco perto de 45°, onde passa mais luz (I₀/4), e escurece embaixo e nas pontas, onde não passa nenhuma. É o desenho certo com claro e escuro trocados.",
+    "B": "Sai de esquecer o filtro fixo: só com o do pêndulo, I = I₀ × sen²θ, nula embaixo e máxima nas pontas. O filtro fixo em x também zera a luz nas pontas, em θ = 90°.",
+    "D": "Sai de tratar a onda como polarizada em x: I = I₀ × cos²θ × cos²θ, máxima embaixo e nula nas pontas. A onda chega polarizada em z.",
+    "E": "Sai de ignorar o filtro do pêndulo: onda em z num filtro em x dá cos² 90° = 0, e a chapa ficaria limpa. O filtro do pêndulo, antes, muda a direção de vibração e deixa parte da luz passar."
    },
-   "armadilha": "Onda em z e filtro final em x parecem bloquear tudo (E), mas o filtro do pêndulo no meio gira a polarização, e só θ = 0° e θ = ±90° ficam sem luz.",
+   "armadilha": "Ver a onda em z e o filtro fixo em x e concluir que nada passa leva à E. O filtro do pêndulo, no meio, muda a direção de vibração e deixa parte da luz seguir.",
    "alerta": "",
    "essencial": {
     "pede": "O desenho que a luz deixa na chapa depois dos dois polarizadores, com o pêndulo oscilando.",
@@ -326,20 +332,24 @@
   ],
   "quadro": [
    {
-    "linha": "I₁ = I₀·cos²(90° − θ) = I₀·sen² θ",
-    "nota": "Malus no filtro do pêndulo"
+    "linha": "I = I₀ × cos²α",
+    "nota": "lei de Malus"
    },
    {
-    "linha": "I₂ = I₁·cos² θ = I₀·sen² θ·cos² θ",
-    "nota": "Malus no filtro fixo em x"
+    "linha": "I₁ = I₀ × sen²θ",
+    "nota": "depois do pêndulo"
    },
    {
-    "linha": "I₂ = (I₀/4)·sen² 2θ",
-    "nota": "sen θ·cos θ = (sen 2θ)/2"
+    "linha": "I₂ = I₀ × sen²θ × cos²θ",
+    "nota": "depois do filtro fixo"
    },
    {
-    "linha": "θ = 0° ou ±90° → I₂ = 0; θ = ±45° → I₂ = I₀/4",
-    "nota": "onde a chapa fica clara e onde escurece"
+    "linha": "θ = 0°: I₂ = 0",
+    "nota": "falha embaixo"
+   },
+   {
+    "linha": "θ = 90°: I₂ = 0",
+    "nota": "pontas apagadas"
    }
   ],
   "visual": null,
@@ -352,7 +362,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5bde8639": {
   "n": "12",

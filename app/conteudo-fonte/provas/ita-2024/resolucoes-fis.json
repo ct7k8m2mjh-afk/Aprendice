@@ -999,39 +999,39 @@
    "pista": "Escreva o caminho óptico de cada raio até um ponto x do anteparo e peça diferença igual a m·λ.",
    "passos": [
     {
-     "faz": "Escreva a diferença geométrica até o ponto x",
-     "conta": "r_baixo − r_cima ≈ a · x/L",
-     "porque": "Com L muito maior que a, os raios são quase paralelos e a diferença é a · sen θ ≈ a · x/L.",
+     "faz": "Escreva a diferença de caminho sem a lente",
+     "conta": "diferença = (a × x)/L",
+     "porque": "a é a distância entre as fendas; x, a altura do ponto no anteparo; L, a distância até ele. Para um ponto acima do centro, a luz da fenda de baixo anda mais. Como L é muito maior que a, os triângulos semelhantes dão diferença/a = x/L.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o atraso da lente",
+     "conta": "atraso = n × R − R → atraso = (n − 1) × R",
+     "porque": "A luz da fenda de cima atravessa a distância R no material. O índice de refração n diz quantas vezes ela é mais lenta ali: é como se andasse n × R no ar. Sem a lente, andaria R. Só o excesso conta.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some o atraso da lente no raio de cima",
-     "conta": "caminho óptico extra = n · R − R → (n − 1) · R",
-     "porque": "O raio de cima atravessa R dentro do material em vez de R no ar; só o excesso conta.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Imponha a condição de máximo",
-     "conta": "a · x/L − (n − 1) · R = m · λ → a · x/L = m · λ + (n − 1) · R",
-     "porque": "Pico é diferença total de caminho óptico igual a número inteiro de λ.",
-     "tipo": "calcular"
+     "faz": "Escreva a condição de pico",
+     "conta": "(a × x)/L − (n − 1) × R = m × λ",
+     "porque": "A luz de baixo anda mais, e a de cima foi atrasada pela lente: os dois efeitos se descontam. Há pico quando a diferença final é um número inteiro m de comprimentos de onda λ.",
+     "tipo": "localizar"
     },
     {
      "faz": "Isole x",
-     "conta": "x_m = (m · λ + (n − 1) · R) · L/a",
-     "porque": "O L/a passa multiplicando o lado direito; o padrão fica deslocado para cima de (n − 1) · R · L/a.",
-     "tipo": "concluir"
+     "conta": "(a × x)/L = m × λ + (n − 1) × R → x = (m × λ + (n − 1) × R) × (L/a)",
+     "porque": "O (n − 1) × R troca de lado somando; depois L passa multiplicando e a, dividindo. É a alternativa A.",
+     "tipo": "calcular"
     }
    ],
-   "resposta": "Alternativa A — x_m = (λm + (n − 1)R) · L/a.",
+   "resposta": "Alternativa A — x_m = (m × λ + (n − 1) × R) × (L/a).",
    "checagem": "Caso extremo: com n = 1 a lente some e a fórmula volta ao Young comum, x_m = m·λ·L/a. E como (n − 1)·R < R < λ, o deslocamento é menor que uma franja, então a ordem m continua sendo contada a partir do máximo central.",
    "erradas": {
-    "B": "Sai de usar n·R como atraso e pôr o sinal do lado errado: o excesso é só (n − 1)·R, porque o outro raio também anda R no ar, e o atraso em cima desloca o padrão para cima (sinal +).",
-    "C": "Não confere: soma (n − 1)·R fora do fator L/a, mas um atraso de caminho se converte em posição no anteparo multiplicado por L/a, como o próprio m·λ.",
-    "D": "Sai de usar o caminho óptico n·R inteiro como atraso, esquecendo de descontar o R de ar que o raio percorreria sem a lente.",
-    "E": "Não confere: com n = 1 daria x = m·λ·L/(2a), metade do espaçamento de Young λ·L/a; além disso, usa n·R com sinal negativo."
+    "B": "Sai de usar n × R como atraso e ainda errar o sinal. O excesso é só (n − 1) × R, porque sem a lente a luz já andaria R no ar, e o atraso em cima desloca o padrão para cima (sinal +).",
+    "C": "Quem marca C soma o atraso (n − 1)R direto na posição x, sem o fator L/a. O atraso é uma diferença de caminho junto às fendas; para virar posição no anteparo, multiplica-se por L/a, como o mλ.",
+    "D": "Sai de usar n × R inteiro como atraso, sem descontar o R de ar que a luz percorreria sem a lente. O atraso é (n − 1) × R.",
+    "E": "Não confere: sem lente (n = 1 e nenhum atraso), os picos ficam em (m × λ × L)/a, e aqui o denominador é 2a. Além disso, usa n × R com sinal negativo, como a B."
    },
-   "armadilha": "Usar n·R como atraso: a lente só acrescenta o excesso (n − 1)·R sobre o caminho no ar.",
+   "armadilha": "Usar nR como atraso leva à D. Sem a lente a luz já andaria R no ar; a lente só acrescenta (n − 1)R.",
    "alerta": "O enunciado chama de m-ésimo pico acima do máximo central o pico de ordem m; a fórmula oficial dá a posição medida a partir do eixo das fendas, com o máximo central (m = 0) já deslocado para x = (n − 1)·R·L/a.",
    "essencial": {
     "pede": "A posição do pico de ordem m com a lente numa das fendas.",
@@ -1047,20 +1047,20 @@
   ],
   "quadro": [
    {
-    "linha": "Δ_geom ≈ a · x/L",
-    "nota": "diferença entre as fendas"
+    "linha": "diferença = (a × x)/L",
+    "nota": "sem a lente"
    },
    {
-    "linha": "atraso = n · R − R = (n − 1) · R",
+    "linha": "atraso = (n − 1) × R",
     "nota": "excesso da lente"
    },
    {
-    "linha": "a · x/L − (n − 1) · R = m · λ",
-    "nota": "condição de máximo"
+    "linha": "(a × x)/L − (n − 1) × R = m × λ",
+    "nota": "condição de pico"
    },
    {
-    "linha": "x_m = (m · λ + (n − 1) · R) · L/a",
-    "nota": "L/a passa multiplicando"
+    "linha": "x = (m × λ + (n − 1) × R) × (L/a)",
+    "nota": "resposta"
    }
   ],
   "visual": null,
@@ -1073,7 +1073,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcdb1d3e1": {
   "n": "6",
