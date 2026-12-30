@@ -13,7 +13,6 @@ import { Treino } from './telas/Treino';
 import { TreinoMisto } from './telas/TreinoMisto';
 import { FlashcardsGeral } from './telas/FlashcardsGeral';
 import { linkFlash } from './logica/sessaoFlash';
-import { propostaAba } from './logica/proposta';
 import { Simulados } from './telas/Simulados';
 import { SimuladoExec, SimuladoNovo, SimuladoConteudo, SimuladoRefazer } from './telas/SimuladoExec';
 import { SimuladoResultado } from './telas/SimuladoResultado';
@@ -38,7 +37,6 @@ function Rotas() {
   const loc = useLocation();
   // sistema do protótipo: o menu continua visível no estudo e no simulado em andamento; some só na "Tela cheia" escolhida pelo aluno
   const telaCheia = useTelaCheia();
-  propostaAba(); // a chave da proposta vale em qualquer tela em que a visita comece
   const estudo = /^\/m\/\w+\/(q|treino|revisao|essencial\/)/.test(loc.pathname) || loc.pathname === '/flashcards' || loc.pathname.startsWith('/simulado/agora') || loc.pathname === '/hoje/sessao';
   useEffect(() => { if (!estudo) defineTelaCheia(false); }, [estudo]);
   // contas de verdade (20/11/2026): a privacidade abre sem conta; sem sessão (ou sem perfil de estudo), as boas-vindas

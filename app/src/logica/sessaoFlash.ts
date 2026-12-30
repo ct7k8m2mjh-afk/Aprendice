@@ -109,20 +109,14 @@ export function montaSessaoMateria(cartoes: Pick<Flashcard, 'id' | 'peso' | 'mod
 export interface ResumoBaralho<T> { total: number; venc: number; novos: number; /** na memória: 2 acertos espaçados ou mais e fora da hora de rever */ firmes: number; /** quantos entram na próxima sessão */ sessao: number; /** o cartão que abre a sessão */ primeiro?: T; /** quando volta o próximo cartão já visto */ volta?: number }
 /** O baralho de uma matéria ou de um tema: quantos estão para rever, quantos são novos, quantos já estão na memória, e o
  *  cartão que abre a próxima sessão, pela mesma regra dela: só os vencidos, se houver; senão, os novos. Com tudo em dia,
- *  o que volta antes; com o treino extra ligado, o que abre o treino (filaTreino). */
-export function resumoBaralho<T extends Pick<Flashcard, 'id' | 'peso'>>(cartoes: T[], flash: Record<string, FlashRec | undefined>, agora = Date.now(), n = N_SESSAO_FLASH, treinar = false): ResumoBaralho<T> {
+ *  o que abre o treino extra (filaTreino). */
+export function resumoBaralho<T extends Pick<Flashcard, 'id' | 'peso'>>(cartoes: T[], flash: Record<string, FlashRec | undefined>, agora = Date.now(), n = N_SESSAO_FLASH): ResumoBaralho<T> {
   const { venc, novos } = vencidosENovos(cartoes, flash, agora);
   const fila = venc.length ? venc : novos;
   const firmes = cartoes.filter((c) => (flash[c.id]?.etapa || 0) >= 2 && !flashVencido(flash[c.id], agora)).length;
-  const primeiro = fila[0] ?? (treinar ? filaTreino(cartoes, flash, agora) : [...cartoes].sort((a, b) => (flash[a.id]?.vence || 0) - (flash[b.id]?.vence || 0)))[0];
+  const primeiro = fila[0] ?? filaTreino(cartoes, flash, agora)[0];
   const datas = cartoes.map((c) => flash[c.id]).filter((x) => x?.hist?.length).map((x) => x!.vence);
   return { total: cartoes.length, venc: venc.length, novos: novos.length, firmes, sessao: Math.min(n, fila.length), primeiro, volta: datas.length ? Math.min(...datas) : undefined };
-}
-
-/** Quantos cartões cada matéria tem para hoje (vencidos + novos). */
-export function paraHoje(cartoes: Pick<Flashcard, 'id' | 'peso'>[], flash: Record<string, FlashRec | undefined>, agora = Date.now()): number {
-  const l = vencidosENovos(cartoes, flash, agora);
-  return l.venc.length + l.novos.length;
 }
 
 /** Minutos no ritmo de um cartão a cada 11 s (o tempo médio de responder uma palavra e ler a correção). */

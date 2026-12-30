@@ -20,7 +20,6 @@ import type { Letra, MateriaId } from '../dados/tipos';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { previasFlash } from '../logica/previasFlash';
 import { linkFlash } from '../logica/sessaoFlash';
-import { propostaAba } from '../logica/proposta';
 import { PalcoCartoes } from '../ui/CartaoVitrine';
 import { cap } from '../ui/comum';
 import type { EstadoMateria } from '../estado/tipos';
@@ -232,7 +231,7 @@ export function Materia() {
               <span className="grande-p">Responda com uma palavra e memorize cada conteúdo.</span>
               <span className="grande-pe">
                 <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>
-                <span className="grande-num">{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : !r.flashNovos && propostaAba() ? 'Tudo em dia' : plural(r.flashNovos, 'cartão novo', 'cartões novos')}</span>
+                <span className="grande-num">{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : !r.flashNovos ? 'Tudo em dia' : plural(r.flashNovos, 'cartão novo', 'cartões novos')}</span>
               </span>
             </span>
             <PreviasFlash mc={mc} />

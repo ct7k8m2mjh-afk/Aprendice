@@ -1,8 +1,11 @@
 // O baralho da matéria (aprovado pelo dono em 30/12/2026, flash-baralho): a conta de cada montinho e as colunas da grade
 import { describe, expect, it } from 'vitest';
+import { act, createElement } from 'react';
+import { createRoot } from 'react-dom/client';
 import { filaTreino, montaSessaoMateria, montaTreinoFlash, resumoBaralho } from '../logica/sessaoFlash';
 import { marcaFlash, marcaFlashTreino, quandoVoltaTreino } from '../logica/revisao';
-import { colunasBaralho } from '../ui/BaralhoMateria';
+import { BaralhoMateria, colunasBaralho } from '../ui/BaralhoMateria';
+import type { Flashcard } from '../dados/tipos';
 import type { FlashRec } from '../estado/tipos';
 
 const AG = 1_800_000_000_000, D = 864e5;
@@ -23,7 +26,7 @@ describe('baralho da matéria', () => {
     const r = resumoBaralho([c('a'), c('b'), c('d')], { a: rec(2, AG + D), b: rec(3, AG - D), d: rec(1, AG + D) }, AG);
     expect([r.firmes, r.venc]).toEqual([1, 1]);
   });
-  it('tudo em dia: nada na sessão, e a capa mostra o que volta antes', () => {
+  it('tudo em dia: nada na sessão, e a capa mostra o que abre o treino: o que volta antes', () => {
     const r = resumoBaralho([c('a'), c('b')], { a: rec(2, AG + 5 * D), b: rec(2, AG + D) }, AG);
     expect([r.sessao, r.primeiro?.id]).toEqual([0, 'b']);
   });
@@ -32,7 +35,7 @@ describe('baralho da matéria', () => {
   });
 });
 
-describe('treino extra, com tudo em dia (proposta de 30/12/2026)', () => {
+describe('treino extra, com tudo em dia (aprovado pelo dono em 30/12/2026, flash-aba-temas)', () => {
   it('acertar antes da hora não muda a data nem a etapa; o histórico cresce', () => {
     const x = rec(2, AG + 5 * D), y = marcaFlashTreino(x, 'a', AG, 'local');
     expect([y.etapa, y.vence, y.hist!.length]).toEqual([2, AG + 5 * D, 2]);
@@ -54,14 +57,13 @@ describe('treino extra, com tudo em dia (proposta de 30/12/2026)', () => {
     // o que ele acabou de errar já venceu: abre o treino seguinte
     expect(filaTreino([c('a'), c('b'), c('c')], { ...f, c: { ...f.c, vence: AG - 10 } }, AG).map((x) => x.id)).toEqual(['c', 'b', 'a']);
   });
-  it('sem o treino, a capa segue como hoje (o que volta antes, mesmo respondido hoje); com ele, mostra o que abre o treino', () => {
+  it('a capa mostra o cartão que abre o treino, e não o que ele respondeu hoje', () => {
     const f = { a: { ...rec(1, AG + D), hist: [{ ts: AG - 1000, v: 'a' as const }] }, b: rec(2, AG + 4 * D) };
-    expect(resumoBaralho([c('a'), c('b')], f, AG).primeiro?.id).toBe('a');
-    expect(resumoBaralho([c('a'), c('b')], f, AG, 20, true).primeiro?.id).toBe('b');
+    expect(resumoBaralho([c('a'), c('b')], f, AG).primeiro?.id).toBe('b');
   });
 });
 
-describe('os flashcards na aba Flashcards (proposta de 30/12/2026)', () => {
+describe('os flashcards na aba Flashcards (aprovado pelo dono em 30/12/2026, flash-aba-temas)', () => {
   it('treino de todas as matérias: uma de cada vez, começando pela que tem o cartão que volta antes', () => {
     const l = montaTreinoFlash([
       { m: 'bio', cartoes: [c('b1'), c('b2')], flash: { b1: rec(2, AG + 3 * D), b2: rec(2, AG + 4 * D) } },
@@ -73,5 +75,18 @@ describe('os flashcards na aba Flashcards (proposta de 30/12/2026)', () => {
     const l = [{ ...c('v'), mod: 'B01' }, { ...c('n', 2), mod: 'B02' }, { ...c('d'), mod: 'B01' }];
     const f = { v: rec(1, AG - D), d: rec(2, AG + D) }, p = (so: '' | 'venc' | 'novos' | 'treino', mod = '', id = '') => montaSessaoMateria(l, f, { so, mod, c: id }, 20, AG);
     expect([p('venc'), p('novos'), p('treino', 'B01'), p('novos', '', 'd')]).toEqual([['v'], ['v', 'n'], ['v', 'd'], ['d', 'v', 'n']]);
+  });
+  it('na capa e no tema, um clique começa: o que venceu, ou o treino extra com tudo em dia', () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const agora = Date.now(), l = ['a', 'b', 'd'].map((id, i) => ({ ...c('t-' + id), mod: i < 2 ? 'B01' : 'B02', frente: 'Pergunta?', verso: 'Resposta' })) as unknown as Flashcard[];
+    const tela = (vence: number[]) => {
+      const pedidos: string[] = [], el = document.createElement('div');
+      document.body.appendChild(el);
+      act(() => createRoot(el).render(createElement(BaralhoMateria, { m: 'bio', nome: 'Biologia', cartoes: l, flash: Object.fromEntries(l.map((x, i) => [x.id, rec(2, agora + vence[i] * D)])), temas: [{ id: 'B01', nome: 'Citologia' }, { id: 'B02', nome: 'Bioquímica' }], ocultos: 0, voltando: false, aoComecar: (mod, so) => pedidos.push(mod + '|' + so) })));
+      act(() => { el.querySelector<HTMLButtonElement>('.bar-comecar')!.click(); el.querySelectorAll<HTMLButtonElement>('.bar-monte').forEach((x) => x.click()); });
+      return [el.querySelector('.bar-comecar')!.textContent, pedidos];
+    };
+    expect(tela([-1, 2, 2])).toEqual(['Revisar agora', ['|venc', 'B01|venc', 'B02|treino']]);
+    expect(tela([2, 2, 3])).toEqual(['Treinar mesmo assim', ['|treino', 'B01|treino', 'B02|treino']]);
   });
 });

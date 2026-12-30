@@ -10,7 +10,8 @@
  * cartão ("respiro=1"), o cartão num tom suave da matéria ("tom=claro") com o nome da matéria pequeno no canto ("nome=pp")
  * e, no tema escuro, o contorno claro e fino em volta do desenho ("contorno=1"); em 22/12/2026 o cartão novo ("fc=a": tom
  * forte, quadro do desenho à esquerda, pergunta e caixa de resposta à direita, desenho também na correção), a caixa de
- * resposta ("caixa=1") e as cartas em leque atrás do cartão ("leque=1").
+ * resposta ("caixa=1") e as cartas em leque atrás do cartão ("leque=1"); em 30/12/2026 o baralho da matéria dentro da aba
+ * Flashcards ("aba=a"; a opção "b", direto no cartão com um seletor de temas, saiu).
  */
 export interface Proposta {
   carta?: string;
@@ -30,18 +31,4 @@ export function lePropostaDe(texto: string | null | undefined): Proposta {
 /** As chaves da página aberta agora (nada fora do navegador, como nos testes). */
 export function propostaAtual(): Proposta {
   return typeof location === 'undefined' ? {} : lePropostaDe(location.hash);
-}
-
-/** aba=a ou aba=b (proposta flash-aba-temas, 30/12/2026): escolher o tema e "Treinar mesmo assim" dentro da aba Flashcards.
- *  a: com uma matéria, a aba abre no baralho dela (a capa e os temas em montinhos); b: abre direto no cartão, e um segundo
- *  seletor, "Escolha o tema", aparece ao lado do de matérias. Vale a visita toda, para dar para andar pelo site; aba=0 desliga. */
-const CHAVE_ABA = 'ap-proposta-aba';
-export function propostaAba(): '' | 'a' | 'b' {
-  if (typeof location === 'undefined' || typeof sessionStorage === 'undefined') return '';
-  try {
-    const v = /[?&]aba=([ab0])/.exec(location.hash)?.[1];
-    if (v) sessionStorage.setItem(CHAVE_ABA, v);
-    const x = sessionStorage.getItem(CHAVE_ABA);
-    return x === 'a' || x === 'b' ? x : '';
-  } catch { return ''; }
 }
