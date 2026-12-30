@@ -68,10 +68,15 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
 - P6ebde10e (Unicentro 2022 q91, D)
 
 ## Sociologia: gabaritos com divergência (fluxo de 30/12)
-- P5395e274 (UFSM 2026 q26, S01.5, oficial C): os dois professores às cegas marcaram B (I e III). Mantida a C, pela exceção da
-  seção 1 do `LEIA.md`: o próprio texto prova que a I é falsa (o fóssil está num museu de paleontologia, não "como obra de Arte")
-  e a II só descreve o que a Síndrome do Vira-Lata diz ("Conforme a Síndrome..."). Gabarito definitivo de 23/01/2026 (edital
-  049/2025, PROGRAD-UFSM) registrado em `prova.json`; o PDF não abre nesta rede. A resolução explica a pegadinha.
+- P5395e274 (UFSM 2026 q26, S01.5, oficial C): ANULADA pelo Aprendice (em `anuladas-aprendice.json`). Três professores às
+  cegas (professor, segundo professor e auditor) marcaram B (I e III); a II admite leitura como tese falsa. A letra não muda e
+  nada se apaga; a resolução ficou corrigida na fonte.
+- P8ac04bd2 (UFSM 2025 q109, S01.6, oficial E = I, II e IV): professor e segundo professor às cegas marcaram B (I e IV), em
+  dúvida só sobre a II (Engels "clássico"). Mantida pela exceção da seção 1 do `LEIA.md`: um fato conferível prova a II
+  (o Manifesto do Partido Comunista, 1848, de Marx e Engels, descreve a concentração do capital e da propriedade em poucas
+  mãos); a III é falsa (para Weber a desigualdade tem classe, status e partido, não só luta de classes). A resolução mostra isso.
+- P0d5d34ee (UPE SSA3 2020 q99, S02.4, oficial B): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram C;
+  a diferença (afirmativas IV e V) depende de leitura ampla da banca, sem fato conferível. Gabarito definitivo em `prova.json`.
 - P74d6e0cf (Unicamp, S01.2): o auditor marcou B às cegas; o professor marcou A (oficial) com certeza alta. Mantida.
 - P3002827e (Unicamp 2026 q23, S01.3, oficial D): professor e auditor às cegas marcaram D. O aluno leigo ficava entre C e D:
   a resolução agora mostra por que a C erra no final. Dado para a coordenação: o auditor achou o mesmo item na Unicamp 2025;
