@@ -8,6 +8,7 @@
 import { MEIO, PA, base, texto, mao, some, seg } from './ferramentas.mjs';
 import { camera, gira, rad, pinta, centro, areaDaFace } from './solido.mjs';
 import { monta, suave } from './tempo.mjs';
+import { emLinhas } from './nota.mjs';
 export const cena = 'M11.1-2';
 export const desc = 'Um cubo de aresta a igual a 3 centímetros, aberto e visto de cima: seis quadrados iguais, em forma de cruz. Cada um mede 9 centímetros quadrados. Ao lado, a conta da área total: S é 6 vezes a², ou seja, 6 vezes 3 ao quadrado: 6 vezes 9, que dá 54 centímetros quadrados.';
 export const alturas = [390, 360, 330, 300, 270, 240];
@@ -34,18 +35,18 @@ export const numeros = () => { const S = faces({ lados: 90, ultimo: 90, tampa: 9
 export const roteiro = {
   comeco: { az: AZ + VOLTA, el: EL, tampa: 0, lados: 0, ultimo: 0, a1: 0, aTampa: 0, aLados: 0, aUltimo: 0, conta4: 0, quatro: 0, cTampa: 0, cBase: 0, seis: 0, a3: 0, aUma: 0, nove: 0, aSeis: 0, troca: 0, regra: 0, tres: 0, seis9: 0, total: 0 },
   momentos: [
-    { fala: 'Este cubo tem aresta de {aresta} cm.', luz: { a1: 1 }, move: { az: { ate: AZ, em: 0.8 } } },
-    { fala: 'Abra a tampa.', luz: { aTampa: 1 }, move: { tampa: { ate: 90, em: 0.6 } } },
-    { fala: 'Abaixe três laterais.', luz: { aLados: 1 }, move: { lados: { ate: 90, em: 0.6 } } },
-    { fala: ['A última', { com: 'ultimo', t: ' leva a tampa junto.' }], luz: { aUltimo: 1, aTampa: 1 }, move: { ultimo: { ate: 90, em: 0.8 } } },
-    { fala: ['De cima,', { com: 'quatro', t: ' são {lados} laterais,' }, { com: 'cTampa', t: ' tampa' }, { com: 'cBase', t: ' e base.' }], move: {
+    { fala: ['Cubo de aresta', ' {aresta} cm.'], luz: { a1: 1 }, move: { az: { ate: AZ, em: 0.8 } } },
+    { fala: ['Abra', ' a tampa.'], luz: { aTampa: 1 }, move: { tampa: { ate: 90, em: 0.6 } } },
+    { fala: ['Abaixe', ' três laterais.'], luz: { aLados: 1 }, move: { lados: { ate: 90, em: 0.6 } } },
+    { fala: ['A última', { com: 'ultimo', t: ' leva a tampa.' }], luz: { aUltimo: 1, aTampa: 1 }, move: { ultimo: { ate: 90, em: 0.8 } } },
+    { fala: ['De cima:', { com: 'quatro', t: ' {lados} laterais,' }, { com: 'cTampa', t: ' tampa,' }, { com: 'cBase', t: ' base.' }], move: {
       az: { ate: 0, em: 0.95, giro: true }, el: { ate: 90, em: 1.1, giro: true }, // a volta da câmera; endireita antes de acabar de subir: a cruz torta é mais alta e sairia por cima
       conta4: { ate: 4, em: 0.8, depois: 'el', reto: true }, quatro: { ate: 1, em: 0.14, depois: 'conta4', apos: -0.2, reto: true }, // junto com o quarto lado
       cTampa: { ate: 1, em: 0.25, depois: 'quatro', apos: 0.35, reto: true }, cBase: { ate: 1, em: 0.25, depois: 'cTampa', apos: 0.3, reto: true }, seis: { ate: 1, em: 0.25, depois: 'cBase', apos: 0.25, conta: true } } },
     // a primeira face, com os dois lados medidos; lida a conta, o mesmo 9 vai para as outras cinco
-    { fala: ['Cada face tem {aresta} · {aresta}', { com: 'nove', t: ' = {face} cm².' }], luz: { a3: 1, aUma: 1 }, move: { nove: [{ ate: 1, em: 0.25, reto: true, conta: 1 }, { ate: 6, em: 0.8, reto: true }] } },
+    { fala: ['Cada face:', ' {aresta} · {aresta}', { com: 'nove', t: ' = {face} cm².' }], luz: { a3: 1, aUma: 1 }, move: { nove: [{ ate: 1, em: 0.25, reto: true, conta: 1 }, { ate: 6, em: 0.8, reto: true }] } },
     // as "6 faces" da contagem ficam até a frase nova ser lida; depois, uma passagem por vez, e cada uma fica parada antes da seguinte
-    { fala: ['Some as {faces} faces', { com: 'seis9', t: ': {faces} · {face}' }, { com: 'total', t: ' = {total} cm².' }], luz: { a3: 1, aSeis: 1 }, move: {
+    { fala: ['Some tudo:', { com: 'seis9', t: ' {faces} · {face}' }, { com: 'total', t: ' = {total} cm².' }], luz: { a3: 1, aSeis: 1 }, move: {
       troca: { ate: 1, em: 0.25 }, regra: { ate: 1, em: 0.25, depois: 'troca', conta: true }, tres: { ate: 1, em: 0.6, depois: 'regra', reto: true, conta: true },
       seis9: { ate: 1, em: 0.25, depois: 'tres', reto: true, conta: true }, total: { ate: 1, em: 0.25, depois: 'seis9', reto: true, conta: true } } },
   ],
@@ -100,4 +101,16 @@ export const desenho = (H, E = linha.fim) => {
       + texto(Math.min((e[0] + g[0]) / 2, g[0] - 10 - (cm ? 40.5 : 23.4)), e[1] + 24, `a = ${N.aresta}${cm ? ' cm' : ''}`, { c: 'm', solto: true }), E.a3);
   }
   return o;
+};
+
+/**
+ * A frase ao lado do que muda. Enquanto o cubo se abre, ela fica à direita, no alto, com a seta na peça da vez (a ponta anda com a peça);
+ * com a cruz pronta, no canto vazio de cima, onde nada passa.
+ */
+export const nota = (H, { k: m, pedacos: p, E }, { z = 1, extra = 0 } = {}) => {
+  const min = Math.min(34, 26.2 / z), t1 = Math.max(28, min), t2 = Math.max(33, min), { P, s } = palco(H, E), F = faces(E), some = 1 - lim((E.el - EL) / 12);
+  const L = m === 4 ? [[p[0], p[1]], [p[2], p[3]]] : [[p[0]], p.slice(1)], cruz = m >= 4, esq = m === 3 /* a última cai para a direita: a frase fica do outro lado */, x = cruz ? MEIO + s * A / 2 + 22 : esq ? 48 - extra / 4 : 470 + extra / 4, y = cruz ? Math.max(38, s * A * 0.36) : 48;
+  // a ponta da seta: a aresta azul; o canto de fora da tampa; o canto mais à direita da lateral da direita
+  const v = m === 0 ? P([A, 0, 0]) : m === 1 ? P(F[5][0]) : m === 3 ? P(F[5][3]) : m === 2 ? [1, 2, 3].flatMap((i) => F[i].map(P)).reduce((a, b) => (b[0] > a[0] ? b : a)) : null, alvo = v && (esq ? [v[0] - 7, v[1] - 3] : m > 1 ? [v[0], v[1] - 7] : [v[0] + 7, v[1] - 3]);
+  return emLinhas(L, { x, y, cor: m > 4 ? 'sen' : '', alvo, lado: esq ? 'dir' : 'esq', meio: alvo && !esq && (m > 1 ? [x - 16, y + (alvo[1] - y) * 0.7] : [Math.min(x - 14, alvo[0] + 40), y + (alvo[1] - y) * 0.35]), t1, t2, some });
 };

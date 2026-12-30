@@ -10,11 +10,11 @@ export interface CenaComFrase { linha: { M: { ini: number; fim: number; fala: st
 /** o retângulo de uma peça ilustrada */
 export const ret = (i: Imagem) => { const x = i.pts.map((p) => p[0]), y = i.pts.map((p) => p[1]); return { x0: Math.min(...x), x1: Math.max(...x), y0: Math.min(...y), y1: Math.max(...y) }; };
 
-/** tamanho da frase (até 6 palavras, 26 px ou mais na tela) e tudo o que ela encosta, na folha [altura, escala, largura a mais] */
+/** tamanho da frase (até 6 palavras, sem contar os sinais da conta, 26 px ou mais na tela) e tudo o que ela encosta, na folha [altura, escala, largura a mais] */
 export function frase(C: CenaComFrase, estado: (t: number) => Estado, [H, z, extra]: number[], pecas: (Q: Quadro) => { nome: string; x0: number; x1: number; y0: number; y1: number }[]): string[] {
   const ruim = new Set<string>(), e0 = 40 - extra / 2, e1 = 636 + extra / 2;
   for (const m of C.linha.M) {
-    if (m.fala.split(/\s+/).length > 6) ruim.add(`"${m.fala}" tem mais de 6 palavras`);
+    if (m.fala.split(/\s+/).filter((p) => /[\p{L}\d]/u.test(p)).length > 6) ruim.add(`"${m.fala}" tem mais de 6 palavras`);
     for (const x of C.nota(H, estado(m.fim - 0.01), { z, extra }).matchAll(/<text[^>]*font-size:([\d.]+)px/g)) if (+x[1] * z < 26) ruim.add(`"${m.fala}": ${(+x[1] * z).toFixed(1)} px na tela`);
   }
   for (let t = 0; t <= C.linha.dur; t += 1 / 12) {

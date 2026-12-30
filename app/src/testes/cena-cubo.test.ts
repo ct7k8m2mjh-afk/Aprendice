@@ -115,7 +115,7 @@ describe('o cubo que se abre', () => {
     const anda = (k: number) => { const a = faces(em(L.M[k].ini)), b = faces(em(L.M[k].fim - 0.01)); return a.flatMap((f, i) => (f.some((p, j) => dist(p, b[i][j]) > 1e-6) ? [i] : [])); };
     const porExtenso = (k: number) => (L.M[k].fala.toLowerCase().match(/[a-zà-ú]+/g) || []).filter((p) => p in EXTENSO).map((p) => EXTENSO[p]);
     expect(nomesDe(anda(1))).toEqual(['tampa']); expect(nomesDe(anda(2))).toEqual(['lateral', 'lateral', 'lateral']); expect(nomesDe(anda(3))).toEqual(['lateral', 'tampa']);
-    expect(L.M[2].fala).toBe('Abaixe três laterais.'); expect(L.M[3].fala).toMatch(/^A última leva a tampa/); expect(L.M[4].fala, 'a câmera ainda vai subir: só diz de onde se olha').toMatch(/^De cima, são 4 laterais/);
+    expect(L.M[2].fala).toBe('Abaixe três laterais.'); expect(L.M[3].fala).toMatch(/^A última leva a tampa/); expect(L.M[4].fala, 'a câmera ainda vai subir: só diz de onde se olha').toMatch(/^De cima: 4 laterais/);
     expect(porExtenso(2), `"${L.M[2].fala}"`).toEqual([anda(2).length]); expect(acesas(300, L.M[2].ini + 0.3)).toHaveLength(anda(2).length);
     for (const k of [0, 1, 3, 4, 5, 6]) expect(porExtenso(k), `"${L.M[k].fala}"`).toEqual([]);
     expect(faces(em(L.M[3].ini)).filter((f, i) => C.NOMES[i] === 'lateral' && f.some((p) => p[2] > 1e-6)), '"a última": só um lado de pé').toHaveLength(1);
@@ -144,11 +144,11 @@ describe('o cubo que se abre', () => {
     const op = (t: number, s: string) => le(H, t).nomes.filter((n) => n.s === s).map((n) => n.op).sort((a, b) => b - a), lados = [1, 2, 3, 4].map((i) => (C.NOMES[i] === 'lateral' ? i : NaN));
     // o que cada pedaço diz, e a parte menos acesa daquilo no desenho
     const DIZ: Record<string, (t: number) => number> = {
-      ' são 4 laterais,': (t) => Math.min(...lados.map((i) => luzes(H, t)[i]), op(t, 'lateral')[3] ?? 0, op(t, '4')[0] ?? 0),
-      ' tampa': (t) => Math.min(luzes(H, t)[TAMPA], op(t, 'tampa')[0] ?? 0, op(t, '+ 1')[0] ?? 0),
-      ' e base.': (t) => Math.min(luzes(H, t)[BASE], op(t, 'base')[0] ?? 0, op(t, '+ 1')[1] ?? 0),
+      ' 4 laterais,': (t) => Math.min(...lados.map((i) => luzes(H, t)[i]), op(t, 'lateral')[3] ?? 0, op(t, '4')[0] ?? 0),
+      ' tampa,': (t) => Math.min(luzes(H, t)[TAMPA], op(t, 'tampa')[0] ?? 0, op(t, '+ 1')[0] ?? 0),
+      ' base.': (t) => Math.min(luzes(H, t)[BASE], op(t, 'base')[0] ?? 0, op(t, '+ 1')[1] ?? 0),
       ' = 9 cm².': (t) => Math.min(op(t, '9 cm²')[0] ?? 0, op(t, 'a = 3 cm').concat(op(t, 'a = 3'))[0] ?? 0, op(t, '3')[0] ?? 0),
-      ': 6 · 9': (t) => Math.min(...luzes(H, t), op(t, '9 cm²')[5] ?? 0, op(t, 'S = 6 ·')[1] ?? 0, op(t, '3²')[0] ?? 0, op(t, '= 6 · 9')[0] ?? 0),
+      ' 6 · 9': (t) => Math.min(...luzes(H, t), op(t, '9 cm²')[5] ?? 0, op(t, 'S = 6 ·')[1] ?? 0, op(t, '3²')[0] ?? 0, op(t, '= 6 · 9')[0] ?? 0),
       ' = 54 cm².': (t) => Math.min(op(t, '= 6 · 9')[0] ?? 0, op(t, '54 cm²')[0] ?? 0),
     };
     const vistos = new Set<string>();
@@ -177,7 +177,7 @@ describe('o cubo que se abre', () => {
     expect([A ** 2, 6 * A ** 2]).toEqual([9, 54]);
   });
   it('a aresta se chama a do começo ao fim: a = 3 cm na aresta azul do cubo e na figura pronta, e a regra da página usa o mesmo a', () => {
-    expect(L.M[0].fala).toBe('Este cubo tem aresta de 3 cm.'); expect(C.desc).toMatch(/aresta a igual a 3 centímetros.*6 vezes a², ou seja, 6 vezes 3 ao quadrado: 6 vezes 9, que dá 54/);
+    expect(L.M[0].fala).toBe('Cubo de aresta 3 cm.'); expect(C.desc).toMatch(/aresta a igual a 3 centímetros.*6 vezes a², ou seja, 6 vezes 3 ao quadrado: 6 vezes 9, que dá 54/);
     expect(JSON.parse(readFileSync(resolve(__dirname, '../../../docs/revisao/mat/folhas/M11.1.json'), 'utf-8')).folhas[1].regra.tabela.cab, 'o a da regra').toContain('cubo de aresta a');
     for (const t of [L.M[0].ini + 0.26, L.M[1].ini - 0.1]) expect((leQuadro(C.desenho(300, em(t))) as Quadro).nomes.filter((n) => n.s === 'a = 3 cm' && n.op === 1)).toHaveLength(1);
     for (const H of C.alturas as number[]) {
