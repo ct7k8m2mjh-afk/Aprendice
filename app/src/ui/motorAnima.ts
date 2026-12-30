@@ -34,7 +34,10 @@ export interface Controle {
 /** Pausar para só o que está andando, e tocar retoma só o que foi pausado: `play()` numa animação que já acabou a recomeça do
  *  zero, e o passo se apagava e se escrevia outra vez por cima do que o aluno estava lendo (30/12/2026). */
 const paraTodas = (vs: Animation[]) => { for (const a of vs) { try { if (a.playState === 'running') a.pause(); } catch { /* ok */ } } };
-const segueTodas = (vs: Animation[]) => { for (const a of vs) { try { if (a.playState === 'paused') a.play(); } catch { /* ok */ } } };
+/** a pausa só vale no quadro seguinte: a que estava no último instante para já no fim, e aí é dada por acabada */
+const segueTodas = (vs: Animation[]) => {
+  for (const a of [...vs]) { try { if (a.playState === 'paused') { if (Number(a.currentTime) >= Number(a.effect?.getComputedTiming().endTime ?? Infinity)) a.finish(); else a.play(); } } catch { /* ok */ } }
+};
 
 const CURVA = 'cubic-bezier(.4,0,.2,1)';
 const VOO = 'cubic-bezier(.45,0,.25,1)';
