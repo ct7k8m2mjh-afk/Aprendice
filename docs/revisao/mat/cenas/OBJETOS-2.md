@@ -33,9 +33,68 @@ flashcards é lisa: quem dá vida é o movimento, não o detalhe.
 **Tema escuro.** O fio claro fino de fora (a solução já aprovada nos flashcards) vai dentro da própria imagem: na folha clara ele não
 aparece, e na escura solta o contorno sem pesar no quadro.
 
+## 0b. A caixa, o muro e o papel vegetal (as três seguintes, no mesmo molde)
+
+Peças em `pecas/<cena>/` (pedidos, brutos e o programa que recorta). O que segue abaixo do traço é a lista antiga, de antes do vaso; vale esta.
+
+**A caixa** (G20, página 2)
+
+| Objeto | O que pesquisei | Link | O que tirei dali | Como se mexe |
+|---|---|---|---|---|
+| Caixa de papelão | "caixa de papelao aberta desenho 2d flat contorno" | [busca](https://br.pinterest.com/search/pins/?q=caixa%20de%20papelao%20aberta%20desenho%202d%20flat%20contorno) | abas para fora, miolo mais escuro, parede da frente baixa para as bolas aparecerem | parada; a parede da frente é peça à parte e passa por cima da bola e da mão |
+| Bola | "bola brilhante desenho 2d cartoon contorno" | [busca](https://br.pinterest.com/search/pins/?q=bola%20brilhante%20desenho%202d%20cartoon%20contorno) | um brilho oval em cima à esquerda e uma meia-lua escura embaixo à direita | sai na mão, uma por vez, e volta sozinha para o caso seguinte |
+| Mão | "mao pegando objeto pinca desenho 2d cartoon" | [busca](https://br.pinterest.com/search/pins/?q=mao%20pegando%20objeto%20pinca%20desenho%202d%20cartoon) | mão que vem de cima, com punho, aberta e fechada em volta da bola | desce aberta, fecha, leva, abre, sai de lado e some |
+| Bandeja | "pratinho prato raso desenho 2d flat" | [busca](https://br.pinterest.com/search/pins/?q=pratinho%20prato%20raso%20desenho%202d%20flat) | borda baixa, vista um pouco do alto, larga para duas bolas | parada |
+
+**O muro** (M02.2, página 1), refeito em 30/12/2026 depois da resposta do dono: "voce precisa fazer as pessoas trocarem de lugar na fila e seguir a
+realidade. O que eu digo sobre realista é voce fazer os movimentos e seguir os movimentos/sequencia de cada dessnhos de acordo com o mundo real".
+
+*A sequência, na ordem da vida* (a cena segue esta lista; a prova é um agente que só vê o vídeo e escreve o que viu):
+1. O primeiro da fila sai com o bloco nas mãos, passa pela pilha e vai até a ponta do muro, com passo de quem leva peso. A fila anda um lugar.
+2. Ele abaixa, segura o bloco de lado, passa a massa com a colher e assenta o bloco com as duas mãos.
+3. Bate de leve com a colher e levanta.
+4. Volta por trás, pega outro bloco na pilha, vai até o fim da fila, vira e entra nela.
+5. Enquanto isso o próximo já saiu. O muro começa pelas duas pontas e fecha no meio; a fiada de cima só entra depois da de baixo, meio bloco para o lado.
+6. Quando os seis assentaram, a folhinha vira o dia. Do terceiro dia em diante o rodízio é o mesmo, em câmera rápida: ninguém mais espera na fila.
+7. A pilha acaba junto com o muro. Os seis voltam para a fila de mãos vazias.
+8. Dois acenam, viram e saem andando; a fila fecha o buraco.
+9. Os quatro andam até o terreno ao lado, onde há outra pilha e outro muro igual para fazer. O muro pronto fica para trás, inteiro.
+10. Cada um pega o bloco na pilha e o rodízio recomeça, agora com 4 por dia.
+
+| O que olhei | Link | O que tirei dali |
+|---|---|---|
+| Assentar blocos, JLC | [passo a passo](https://www.jlconline.com/how-to/foundations/block-laying-basics_o?o=1) (abri; a página mostra só a primeira fiada) | cantos primeiro, depois o meio; massa com a colher antes do bloco |
+| Assentar blocos, Lowe's | [passo a passo](https://www.lowes.com/n/how-to/laying-block) (não abriu daqui; só na busca) | massa em cima da fiada pronta, pontas antes do meio |
+| Peso, arco e tempo | [Lasseter, princípios da animação](https://www.evl.uic.edu/aej/527/papers/lasseter.pdf) (indicado pela coordenação; não abri) | arrancar e frear; o pesado demora mais |
+| Pedreiros e muro | as buscas do Pinterest da primeira versão: [pedreiro](https://br.pinterest.com/search/pins/?q=pedreiro%20assentando%20tijolo%20desenho%202d%20cartoon), [passo](https://br.pinterest.com/search/pins/?q=homem%20andando%20de%20lado%20walk%20cycle%202d%20cartoon) | roupa, capacete, a perna aberta e a perna que passa |
+
+*Como o corpo se mexe:* o tronco com a cabeça é ilustração; pernas e braços são riscados pelo programa no mesmo traço (`pedreiro.mjs`), para dobrarem
+no joelho e no cotovelo. O pé que está no chão fica parado no lugar até o outro pousar, e a mão fica no que ela segura. A agenda de cada um está em
+`obra.mjs`. Folha de poses prontas não serve: trocar de pose faz o pé deslizar.
+
+**O papel vegetal** (M05.3, página 3): o papel ajuda a entender porque a curva anda **sem mudar de forma**, e virar o papel é o que o sinal de menos faz.
+
+| Objeto | O que pesquisei | Link | O que tirei dali | Como se mexe |
+|---|---|---|---|---|
+| Papel vegetal | "papel vegetal transparente folha desenho 2d fita adesiva" | [busca](https://br.pinterest.com/search/pins/?q=papel%20vegetal%20transparente%20folha%20desenho%202d%20fita%20adesiva) | miolo translúcido, contorno inteiro, um canto dobrado | sobe, vai para a direita, vai para a esquerda e vira pelo eixo x |
+| Lápis | sem busca própria: veio na mesma imagem do papel | nenhum | corpo azul facetado, ponta apontada, borracha | risca a curva no papel, no começo |
+
+**O que os olhares de fora ensinaram**
+
+- O número da frase só entra depois que o desenho chegou nele: com "1 em 4" escrito, têm de estar lá o 1 e o 4; "10 dias" só aparece com a folhinha no 10.
+- Se a frase fala de uma pessoa, a contagem embaixo diz 1, e não 6.
+- Dizer "é inversa" não basta: a última conta mostra que o produto não muda (6 · 10 = 60 = 4 · 15).
+- "Menos 2 vai para a direita" é a pegadinha: a cena mostra o porquê (2 − 2 = 0, o parêntese zera ali).
+- A bola passa por trás da parede da caixa até o fundo dela passar da borda. A borda do papel não risca os números do eixo.
+- A seta nasce logo depois do fim da frase, em toda janela (`fimDe`, em `nota.mjs`), e nunca aponta para algo que ainda não existe. Nas contas não
+  há seta, para os números passarem.
+- Peça que se repete muito (o bloco, 60 vezes) tem de ser lisa: lasca repetida parece falha. Peça que encolhe muito precisa do contorno
+  engrossado antes (`grossa`, em `pecas/muro/muro.py`), senão o traço some.
+- Poses da mesma pessoa se alinham pelo capacete, e a troca é quase imediata: mistura lenta mostra dois braços.
+
 ---
 
-# As outras três cenas: muro, caixa e gráfico que se move
+# Lista antiga: as outras três cenas: muro, caixa e gráfico que se move
 
 Escrito em 30/12/2026 pelo designer da Revisão, a pedido da coordenação geral. É só a lista do que ilustrar. O estilo do desenho, o
 lugar e a letra do texto saem do guia que o dono aprovar.

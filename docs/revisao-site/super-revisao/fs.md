@@ -118,3 +118,4 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
 - P71b0da42 (Unesp 2024 q58, L03.5, oficial C) e P94d98839 (Unioeste 2021 q40, L03.5, oficial E): na auditoria de Filosofia o auditor marcou D
   às cegas nas duas; o professor tinha chegado à oficial nas duas. Mantidas.
 - Pce7a583a (UFPR 2020 q65, L05.2, oficial B): o auditor marcou D às cegas; o professor tinha marcado B com certeza alta. Mantida.
+- P14ca3b8e (Unitins 2022/1 q6, L06.5, oficial A): o auditor ficou entre C e A às cegas (afirmativa V ambígua); o professor marcou A. Mantida.
