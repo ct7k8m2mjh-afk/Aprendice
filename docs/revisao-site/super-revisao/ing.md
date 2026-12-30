@@ -18,7 +18,7 @@ Site local para conferir: o build de `app/public/conteudo/ing` foi baixado do si
 as resoluções corrigidas foram reconstruídas das fontes com a mesma regra do `converte.py` (`provas_fonte`); as
 demais 2.499 resoluções reconstruídas saíram idênticas ao site, o que confirma a regra.
 
-INGLÊS COMPLETO em 24/12/2026: as 2.594 questões com resolução, dos 32 conteúdos, passaram pela super revisão (conferido por programa: nenhuma fora). O que falta não é revisão: decisões de gabarito (seção "Gabaritos para a coordenação"), textos-base que o site não mostra e classificações a rever. Questão nova de Inglês: siga `papeis-ing.md` e a seção "Molde pedido por conteúdo" de `instrucoes-ing-sr8.md`.
+INGLÊS COMPLETO em 24/12/2026: as 2.594 questões com resolução, dos 32 conteúdos, passaram pela super revisão (conferido por programa: nenhuma fora). O que falta não é revisão: 14 gabaritos discutíveis, com a letra oficial mantida e a dúvida explicada (seção "Gabaritos para a coordenação"), e classificações a rever. Questão nova de Inglês: siga `papeis-ing.md` e a seção "Molde pedido por conteúdo" de `instrucoes-ing-sr8.md`.
 Histórico do que foi feito, do mais novo ao mais antigo: I01.2 completo em 24/12/2026 (86 questões, 6 lotes; I01.1, 140 questões, 10 lotes, completo em 24/12/2026), refeitos no molde de dezembro (os arquivos de trabalho não vão para o git; para refazer um lote, rode o sr3_fraco.py) (completos em 24/12/2026: I04.1, 8 questões, I04.2, 8, I04.4, 4, I04.5, 6, I04.3, 15, I04.6, 14, I01.7, 26, I03.6, 11, I03.7, 26, I03.9, 11, I01.5, 20, I02.2, 5, I03.10, 6, I01.10, 1, e I01.11, 4; I02.3, 22 questões, I02.5, 12, e I03.5, 17, completos em 24/12/2026: phrasal verbs, prefixos e sufixos e voz passiva; I03.4 completo em 24/12/2026: 2 lotes, 27 questões, o que se compara com o quê e a marca visível; I01.9 completo em 24/12/2026: 3 lotes, 38 questões, poemas e canções, versos traduzidos, sentido literal × figurado e a pista no poema; I01.6 completo em 24/12/2026: 4 lotes, 51 questões, de quem é a opinião, palavras que mostram a atitude e nome do tom traduzido; I03.3 completo em 24/12/2026: 3 lotes, 40 questões, sentido do modal naquela frase, com a pista e o teste da troca; I02.4 completo em 22/12/2026: 4 lotes, 60 questões, ao pé da letra × sentido real, com a pista do texto; I03.8 completo em 22/12/2026: 5 lotes, 71 questões, classe da palavra mostrada pela frase e termos de gramática traduzidos; Pa25a07d8 fica fora, anulada pela banca; I03.1 completo em 22/12/2026: 7 lotes, 104 questões, termo retomado, pista e teste da troca em português; I01.8 completo em 22/12/2026: 10 lotes, 138 questões, cena descrita, falas traduzidas e humor explicado; I03.2 completo em 21/12/2026: 13 lotes, 192 questões, conectivo e alternativas traduzidos, todas as provas do aluno leigo aprovadas; I02.1 completo em 21/12/2026: 18 lotes, 264 questões, resoluções refeitas do molde de 3 passos — comando e frase traduzidos, sem letra antes do último passo, cada alternativa traduzida; I01.4 completo em 21/12/2026: 12 lotes, 184 questões; prova do aluno leigo sem acesso a arquivos com respostas — refeita limpa nos lotes 6 a 8; I01.3 completo em 20/12/2026: 60 lotes no fluxo novo, sessão SR-8 — lote fraco primeiro, com `ferramentas/resolucoes/sr3_fraco.py`; professor, aluno leigo (sonnet), corretor e professor novo em agentes separados; aluno leigo novo até 3 tentativas nas que falharam; questões revistas em `ing-revisadas.json`); depois I03.4… (lista na seção "O lote fraco"); em I01.1 e I01.2, revisar a fundo as questões que não são do lote fraco
 
 Conferência independente das 69 correções: 69 conferidas por um professor de Inglês em agente separado (23/11/2026), cada questão resolvida antes de ler a resolução, citações conferidas contra o texto e o print; 66 aprovadas sem mudança e 3 com ajuste pontual (P52c1bebc: “legalidade” → “legitimidade”; Pfafb4765: C e D falham em Maathai, e não “valem só para Pureza”, já que o texto de Phoebe também é de mãe defendendo a filha; P4f17b57a: nem todos os quadros do infográfico são de carreira). Nenhuma correção piorou a resolução anterior. Registro em `ing-achados.jsonl` (papel "professor-conferencia").
@@ -50,56 +50,13 @@ I03.4 14, I02.3 12, I02.5 10, I03.5 10, I04.3 9, I04.6 8, I01.7 7, I03.6 7, I03.
 
 ## Achados que valem para o site todo (tela e conteúdo da questão)
 
-### 1. Questão sem o texto em que se baseia (o aluno não consegue responder)
-O print destas questões traz só o comando e as alternativas; o texto está no print de outra questão da mesma prova
-ou só no PDF oficial (a caixa `docs/resolucoes/caixa/ing.md` já registrava parte delas como PRINT). No site, o aluno
-vê "This text is about:" sem texto nenhum. Achadas por varredura (print baixo + resolução que cita texto que não está
-na questão) e conferidas a olho no print; pode haver outras. Precisa de decisão de como mostrar o texto-base (recortar
-o texto do PDF para cada questão do grupo, ou o site mostrar junto o print da questão que tem o texto).
-- acafe-2025-verao: Pdca57eca (q21, I03.8; o Text 2 está no print da q20)
-- uema-paes-2024: Pab875f4b (I03.8; o texto está no print da q18)
-- cmmg-2023-1: P82492451 (q55, I01.3), Pe7d63db6 (q54, I01.3)
-- puccampinas-2027: P0495ba7f (q21, I02.1), P91941880 (q16, I03.2), Pb8f8d9ee (q18, I01.3), Pc04834dd (q20, I01.3)
-- uece-2026-1: P8e288415 (q80, I01.3) — o texto-base não está em nenhum arquivo nem no print; a resolução (lote 38) diz só o que o comando, as alternativas e o gabarito oficial permitem, sem citar texto; pendente até o texto entrar. Pcf4bf745 (q83; vale para as q78–84) idem (lote 39)
-- udesc: Pe5b4512d (q35, I01.3) — o Text 3 está só no print da q32 (lote 39)
-- udesc-2020-1: P49ea17ab (q34, I01.3), P76d62aa0 (q33, I02.1), Pe5b4512d (q35, I01.3)
-- udesc-2023-2: P0ed25cb6 (q36, I03.6)
-- udesc-2024-2: Pf0fcfc0b (q35, I01.1)
-- udesc-2025-1: Pd2a1071b (q32, I01.3)
-- udesc-2025-2: P7fb59ce4 (q31, I01.4)
-- uece-2025-2: P09cadc2b (q85, I01.3), P2a5d9564 (q81, I01.3), P47d12c7d (q83, I01.3), Pc8920343 (q84, I01.3), Pcbb2a2aa (q78, I01.3), Pe4d0db1b (q79, I01.3), Pfe6f376c (q80, I01.3)
-- uece-2026-1: P2924ee9f (q82, I01.3), P45b10618 (q79, I01.3), P523134b9 (q84, I01.3), P52d5be57 (q78, I01.3), P6ca01ffd (q81, I01.3), P8e288415 (q80, I01.3), Pcf4bf745 (q83, I01.3)
-- uema-paes-2021: P415f0b80 (q10, I01.3), Pc019f662 (q12, I03.4), Pd50acc6f (q56, I03.2), Pdb725a03 (q54, I01.3), Pe3636adf (q9, I01.3), Pe3f188ad (q53, I01.3)
-- uema-paes-2022: P9abff0e2 (q18, I01.3), Pbd105de7 (q16, I01.8)
-- uema-paes-2024: P5ccce71c (q16, I01.4), Pab875f4b (q19, I03.8), Paba1ff99 (q17, I03.8)
-- uema-paes-2026: P3ade0003 (q16, I01.4)
-- uerr-2026: P0c3bf8a5 (q13, I01.3)
-- ufrr-2024: P9e4fe442 (q71, I01.6)
-- ufrr-2026: P315368d9 (q65, I01.1), P6b2fc5e3 (q66, I03.8; o texto está no print da q64), Pffee7437 (q72, I01.8; a tirinha está no print da q71)
-- unespar-2023: P4ace9dcd (q1, I01.3), P62ca9403 (q3, I01.3), Pe92ce2de (q4, I01.2)
-- unirg-2024-1: P5849ee3c (q12, I01.8; a imagem está no print da q11)
-- uema-paes-2022: Pbd105de7 (q16, I01.8; o cartum “The Basics of Law” não está no repositório e o site da UEMA não abre daqui)
-
-### 2. Transcrição sem o texto-base (o texto está no print, mas o site mostra a transcrição)
-Nestas 32 questões o site mostra a transcrição (`transcricao` em `prova.json`), que tem só o comando e as
-alternativas; o texto-base, que está no print, fica escondido atrás de "Ver a questão original". Correção: completar
-a transcrição com o texto-base (camada de texto da prova, organizada como a banca) ou, até lá, mostrar o print.
-- acafe-2026-inverno: Pf1e9932a (q18, I01.3), P0fea2fcf (q15, I01.1), P38e23de8 (q19, I01.7), P9479f13e (q20, I01.4), P8e0f1e6c (q21, I02.4), P9e215314 (q17, I02.1)
-- cederj-2020-1: P720a6387 (q57, I01.3), P82033e67 (q58, I01.3), P822f7a73 (q59, I01.3)
-- cederj-2022-2: Pc3329622 (q44, I01.3), P22a52db2 (q45, I01.4)
-- cederj-2023-1: Pf5d540d9 (q43, I01.3), P5193e474 (q44, I01.3), Pa8195da1 (q45, I01.6)
-- cederj-2024-1: Pf7da726a (q43, I01.2), P283de0e7 (q45, I03.8)
-- cederj-2025-1: P9d3ec10c (q44, I01.3), Pbdc86abd (q45, I01.3)
-- cederj-2025-2: Pd0f594c1 (q43, I01.1), P181d5b60 (q45, I03.2)
-- mackenzie-2027-1: Pa123bbc9 (q10, I01.3)
-- pucrio-2024: P7316b7a6 (q5, I03.1), Pd63c81dc (q8, I03.1), P701f2d3c (q9, I03.3), P152a9843 (q6, I03.2), Pe4ced206 (q3, I01.4), P003efde3 (q4, I01.4), P84d06cbf (q10, I01.4), Pc2062609 (q2, I02.4), P8d782e90 (q1, I01.2), Pfde01aa0 (q7, I02.1)
-- uel-2025: P97fbb5dd (q4, I03.2)
-
-### 3. Transcrição que perdeu a primeira letra do comando
-O site mostra a transcrição com a primeira letra do comando cortada. Correção: conferir a transcrição contra o print
-e repor a letra (a resolução não depende disso; não foi mexida).
-- unitins-2021-1: Pd55daa4f (q46, I01.3): “s ‘mudanças geracionais’…” (falta o “A” de “As”)
-- unitins-2020-1: P28b8e97a (q46, I01.3): “e acordo com o texto…” (falta o “D” de “De”)
+### Resolvido em 30/12/2026: questão sem o texto, transcrição sem o texto-base e letra cortada
+A lista antiga (cerca de 80 questões) foi refeita por programa e a olho. Quase todas já tinham sido completadas pela
+sessão dos textos de apoio (22/12 em diante). Nesta sessão: UNIRG 2024/1 q12 (P5849ee3c) ganhou as duas imagens, que
+estavam coladas no fim da q11; UEMA 2024 q20 (Pfafb4765) ganhou os outros dois textos da prova, que o comando manda
+comparar. As resoluções que avisavam da falta (P5849ee3c, Pfafb4765, Pbd105de7, com o cartum, e Pcf4bf745) foram
+refeitas com o que agora aparece: 16 correções, professor novo às cegas (4 de 4) e aluno leigo (4 de 4). Varredura final:
+nenhuma questão de Inglês no ar aparece sem o texto ou a imagem de que depende. A lista antiga está no histórico do git.
 
 ## Varreduras automáticas (2.506 resoluções)
 - Resposta fora do padrão "Alternativa X — …": 5 (todas de São Camilo 2024 2º sem.) — corrigidas.
@@ -160,12 +117,13 @@ e repor a letra (a resolução não depende disso; não foi mexida).
 - Alertas de I04.1, I04.2 e I04.5 (oficial mantida, ressalva nos passos): Pafddd51d (I04.1; a C é defensável), Pdcf9f74a, P83cef341 (I04.1) e Pcb765c92 (I04.5; by + will ocorre no uso real).
 - Texto extraído (só no “Ver em texto”): “Al” no lugar de “AI” (inteligência artificial) corrigido na ITA 2026 (P0ef8387b, P51420f25 e P7e397869) e na CMMG 2025/1 (12 questões); sobram um “T” no fim de Pacb8351c e um “13” em P42de7b77.
 - P01b3312c (UNIRG 2021 Medicina 2021/1 – Paraíso do Tocantins q15, I01.1, lote 8): para decisão. Professor e professor novo, os dois às cegas, marcaram C (certeza baixa e média): há superstição dos moradores e o médico passa a ouvir o barulho. A oficial D se sustenta melhor, porque o texto nunca confirma o monstro. A letra fica, com a ressalva no último passo, em erradas.C e na armadilha.
-- Alertas de I01.1 (oficial mantida, ressalva nos passos ou em erradas): P0fea2fcf (a C também é verdadeira no texto), P34dcda22, Pfd4f1ecc, Pfc304523, Pfafb4765 (depende de dois textos que o site não mostra com a questão) e Pee30b7f4. Classificação: P2086b661 é de sinônimo (I02.1), Pb6fedfe9 é de detalhe (I01.3).
+- Alertas de I01.1 (oficial mantida, ressalva nos passos ou em erradas): P0fea2fcf (a C também é verdadeira no texto), P34dcda22, Pfd4f1ecc, Pfc304523, Pfafb4765 e Pee30b7f4. Classificação: P2086b661 é de sinônimo (I02.1), Pb6fedfe9 é de detalhe (I01.3).
 - Corrigido na fonte: comando de P920b94db (Unitins 2021/1 q47), que saía sem o “A” inicial e grudado na linha da fonte.
 - Pceb4d43b (Unifesp 2023 q22, I01.2, lote 1): para decisão. Professor e professor novo, os dois às cegas, marcaram D (crítica à cultura centrada no ser humano), os dois com certeza média; a oficial é E, que se sustenta melhor pelo fecho do texto (“Rather, we need”). A letra fica, com a ressalva no passo 3 e em erradas.D.
 - Alertas de I01.2 (oficial mantida, ressalva nos passos ou em erradas): Pe9f08669 (Famerp 2021; a E concorre), P2310708b, P90efa466 e P25cedbd1. Classificação a rever: Pedeff97b, P96a70b3e e Pd18fab48 são de gênero do texto (I01.10); P9ed0416f pergunta a função de um trecho.
 - Texto extraído com ruído na UERR 2026 (código “UERR225…” em 63 questões, de várias matérias), só no “Ver em texto”.
-- Lista das 16 para decisão: P7eadb039, P1e7f40a5, P456c8bf7, Pf2aab3c7, Pd7f07c77, Pc3122786, P5ca769f5, P288bc128, P36144168, P17e9e576, P2f93adf8, P41a6e759, Pda679b63, P1947021f, P01b3312c e Pceb4d43b. As mais fortes para anular: P41a6e759 (nenhuma frase está na passiva) e P1947021f (duas respostas certas).
+- **Anuladas pelo Aprendice em 30/12/2026 (dono, nesta conversa: “Pode”):** P41a6e759 e P1947021f, em `app/conteudo-fonte/anuladas-aprendice.json`. As outras 14 ficam com a letra oficial e a dúvida explicada.
+- Lista das 16 que foram para decisão: P7eadb039, P1e7f40a5, P456c8bf7, Pf2aab3c7, Pd7f07c77, Pc3122786, P5ca769f5, P288bc128, P36144168, P17e9e576, P2f93adf8, P41a6e759, Pda679b63, P1947021f, P01b3312c e Pceb4d43b. As mais fortes para anular: P41a6e759 (nenhuma frase está na passiva) e P1947021f (duas respostas certas).
 - Alertas de I04.3: P05b85377 (UFPR 2024 q86; a A também é gramatical, a D é melhor). Classificação: Pd1b0b588 (concordância), Pdae20ea8 (opinião, I01.6) e Pd3e59c20 (mista).
 - Notas de I01.7 para a coordenação: print com margem esquerda e rodapé cortados, mas legível, em P33e2163b; número ilegível no print de P42d95e13; classificação de P1fd6a1af e P6ae56311 a rever.
 - Alertas de I03.5 (oficial mantida, ressalva nos passos): P2b8c1a63 (UNIRG 2023/2 q18; a A tem defeitos, mas é a melhor).

@@ -172,7 +172,7 @@ Não contam como Sim:
 - **Superfícies nunca neutras.** Use o creme: fundo `#F5F0E6` e cartão `#FCFAF5` no claro; `#1A1712` e `#24201A` no escuro.
 - **Cor da marca:**
   - tinta `#2B2722` (creme `#E9E3D8` no escuro) no logo e nos botões principais;
-  - um único detalhe em lima `#B6D312`, nunca como texto sobre o creme;
+  - um único detalhe em lima `#CFF002`, nunca como texto sobre o creme;
   - verde, vermelho e âmbar só para certo, errado e aviso.
 - **Fontes:** logo em Dancing Script 700 (via `<Logo>`); títulos em Inter Tight; textos em Familjen Grotesk (DM Sans no login, como já aprovado). Nunca peso abaixo de 400.
 - **Proibido:** emoji, visual "de IA", ícone de glifo, rótulo-chamada acima de título, brilho ou sombra colorida.

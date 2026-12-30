@@ -2,17 +2,18 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { LOGO, RISCO } from './logo-path';
 import { MATERIAS, type Tons } from '../dados/materias';
 
-/** Risco de giz embaixo do logo (dono, 03/12/2026): forma desenhada à mão (começa cheia, afina no fim), na cor lima,
+/** Risco de giz embaixo do logo (dono, 03/12/2026): forma desenhada à mão (o giz encosta cheio à esquerda e solta do papel em ponta, à direita), na cor lima,
  *  com a borda irregular e as falhas do giz (filtro). Coordenadas do viewBox do logo. A abertura usa a mesma forma e
  *  a revela seguindo RISCO.guia, como a mão riscando. */
 export { RISCO }; // risco de giz do logo refinado (proposta 2 aprovada pelo dono, 07/12/2026)
+/** O giz do risco: cheio, com poucas falhas e a borda pouco serrilhada (dono, 30/12/2026, junto com o verde mais aceso) */
 export function FiltroGiz({ id }: { id: string }) {
   return (
     <filter id={id} x="-6%" y="-60%" width="112%" height="220%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves={2} seed={7} result="n" />
-      <feDisplacementMap in="SourceGraphic" in2="n" scale={24} xChannelSelector="R" yChannelSelector="G" result="d" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves={3} seed={7} result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale={28} xChannelSelector="R" yChannelSelector="G" result="d" />
       <feTurbulence type="fractalNoise" baseFrequency="0.012 0.1" numOctaves={2} seed={3} result="g" />
-      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  8 0 0 0 -2.5" result="falhas" />
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  8 0 0 0 -1.95" result="falhas" />
       <feComposite in="d" in2="falhas" operator="in" />
     </filter>
   );
