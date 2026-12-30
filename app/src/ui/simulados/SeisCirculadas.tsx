@@ -16,27 +16,38 @@ export interface Rodada {
   /** já existe uma rodada começada e não terminada: o botão continua dela */
   comecada: boolean;
   refeitas: Map<string, Refeita>;
-  /** as questões da última rodada entregue, na ordem da prova; quantas rodadas já houve */
+  /** as questões da última rodada entregue, na ordem da prova, e se a caneta as tinha circulado; quantas rodadas já houve */
   ultima: string[];
+  ultimaCirculada: boolean;
   feitas: number;
+  /** a prova não carregou: sem ela não dá para escolher nem abrir as questões */
+  semProva: boolean;
 }
 
 export function useRodada(e: Estado, f: SimuladoFeito | undefined, prova: ProvaCompleta | null | undefined, todas: MateriaCarregada[] | null): Rodada | null {
   const { simuladosFeitos, simulado, simuladosPendentes } = e;
   return useMemo(() => {
-    if (!f || !todas || (f.itens[0]?.p && prova === undefined)) return null;
+    const daProva = f?.itens[0]?.p;
+    // ao trocar de resultado sem recarregar, a prova anterior ainda está na mão por um instante: ela não serve para este
+    if (!f || !todas || (daProva && (prova === undefined || (prova && prova.id !== daProva)))) return null;
     const rodadas = rodadasDe(f.ts, simuladosFeitos), refeitas = refeitasDe(rodadas);
-    const daProva = new Map((prova?.questoes || []).map((q) => [q.id, q]));
+    const naProva = new Map((prova?.questoes || []).map((q) => [q.id, q]));
     const doItem = new Map(f.itens.map((x) => [x.id, x]));
-    const fila = filaDeRefazer(f.itens, refeitas, (id) => {
-      const x = doItem.get(id)!, qp = x.p ? daProva.get(id) : undefined;
-      if (qp) return { nivel: qp.nivel || 99, trib: qp.tri?.b, semResolucao: !qp.res };
-      const q = !x.p && x.m ? todas.find((mc) => mc.id === x.m)?.porId.get(id) : undefined;
-      return q && { nivel: q.dif || 99 };
-    });
-    const base = { refeitas, ultima: rodadas.length ? rodadas[rodadas.length - 1].itens.map((x) => x.id) : [], feitas: rodadas.length };
+    const peso = (id: string) => {
+      const x = doItem.get(id)!;
+      if (x.p) { const q = naProva.get(id); return q?.gab ? { nivel: q.nivel || 99, trib: q.tri?.b, semResolucao: !q.res } : undefined; }
+      const q = x.m ? todas.find((mc) => mc.id === x.m)?.porId.get(id) : undefined;
+      return q?.gab && !q.indisponivel ? { nivel: q.dif || 99 } : undefined;
+    };
+    const ultima = rodadas[rodadas.length - 1];
+    const base = {
+      refeitas, feitas: rodadas.length, ultima: ultima ? ultima.itens.map((x) => x.id) : [],
+      ultimaCirculada: !!ultima && ultima.total === POR_VEZ && filaDeRefazer(f.itens, refeitasDe(rodadas.slice(0, -1)), peso).length > POR_VEZ,
+      semProva: !!daProva && !prova,
+    };
+    const agora = proximaRodada(f.itens, filaDeRefazer(f.itens, refeitas, base.semProva ? () => ({ nivel: 99 }) : peso));
+    if (base.semProva) return { ...base, ...agora, circula: false, comecada: false };
     const aberta = andamentoDaProva({ simulado, simuladosPendentes }, f.sid.split(REFAZER)[0] + REFAZER + f.ts);
-    const agora = proximaRodada(f.itens, fila);
     if (aberta) return { ...base, ids: aberta.itens.map((x) => x.id), circula: ehRodadaDireta(aberta) && agora.circula, comecada: true };
     return { ...base, ...agora, comecada: false };
   }, [f, prova, todas, simuladosFeitos, simulado, simuladosPendentes]);

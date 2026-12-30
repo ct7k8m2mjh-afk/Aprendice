@@ -8,7 +8,6 @@
  */
 import type { SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
 import type { Letra } from '../dados/tipos';
-import { REFAZER } from './simulados';
 
 /** quantas a caneta circula de cada vez */
 export const POR_VEZ = 6;
@@ -23,9 +22,15 @@ export function origemDoRefazer(sid: string): number | null {
   return m ? Number(m[1]) : null;
 }
 
-/** As rodadas de "refazer" deste resultado, da mais antiga à mais nova. */
+/** As rodadas de "refazer" deste resultado, da mais antiga à mais nova, com as que saíram de outra rodada dele (antes de
+ *  30/12/2026, refazer as erradas de um "refazer" abria um simulado ligado a ele, e não ao primeiro). */
 export function rodadasDe(ts: number, feitos: SimuladoFeito[]): SimuladoFeito[] {
-  return feitos.filter((x) => x.sid.endsWith(REFAZER + ts)).sort((a, b) => a.ts - b.ts);
+  const familia = new Set([ts]), out: SimuladoFeito[] = [];
+  for (const x of [...feitos].sort((a, b) => a.ts - b.ts)) {
+    const o = origemDoRefazer(x.sid);
+    if (o !== null && familia.has(o)) { familia.add(x.ts); out.push(x); }
+  }
+  return out;
 }
 
 /** A última resposta de cada questão refeita. A que ficou em branco na rodada não conta como refeita. */
@@ -38,10 +43,11 @@ export function refeitasDe(rodadas: SimuladoFeito[]): Map<string, Refeita> {
 /**
  * A fila de "refazer" de um resultado: as erradas e as em branco que ainda não foram acertadas. Primeiro as que o aluno
  * não refez, da mais fácil à mais difícil (nível; no empate, a dificuldade medida pelo Inep; depois, a ordem da prova),
- * com as que ainda não têm resolução por último. A que ele errou de novo vai para o fim da fila.
+ * com as que ainda não têm resolução por último. A que ele errou de novo vai para o fim da fila. A que saiu do ar (`peso`
+ * não a conhece) fica fora, como a anulada: não há o que abrir.
  */
 export function filaDeRefazer(itens: SimuladoFeito['itens'], refeitas: Map<string, Refeita>, peso: (id: string) => PesoDaQuestao | undefined): string[] {
-  const l = itens.map((x, i) => ({ x, i, r: refeitas.get(x.id), p: peso(x.id) })).filter((o) => !o.x.ok && !o.r?.ok);
+  const l = itens.map((x, i) => ({ x, i, r: refeitas.get(x.id), p: peso(x.id) })).filter((o) => !!o.p && !o.x.ok && !o.r?.ok);
   const b = (o: (typeof l)[number]) => o.p?.trib ?? Infinity;
   return l.sort((a, c) => (a.r?.ts || 0) - (c.r?.ts || 0) || Number(!!a.p?.semResolucao) - Number(!!c.p?.semResolucao)
     || (a.p?.nivel || 99) - (c.p?.nivel || 99) || (b(a) === b(c) ? 0 : b(a) - b(c)) || a.i - c.i).map((o) => o.x.id);
@@ -54,10 +60,16 @@ export function proximaRodada(itens: SimuladoFeito['itens'], fila: string[]): { 
   return { ids: itens.filter((x) => escolhidas.has(x.id)).map((x) => x.id), circula };
 }
 
-/** Rodada de "refazer" aberta direto na questão: sem relógio, sem folha de respostas e sem "Entregar". (As começadas pela
- *  tela antiga de configuração, como prova ou com tempo, continuam como simulado.) */
-export function ehRodadaDireta(s: Pick<SimuladoAndamento, 'sid' | 'modo' | 'limiteSeg'> | null | undefined): boolean {
-  return !!s && s.modo === 'treino' && s.limiteSeg === null && origemDoRefazer(s.sid) !== null;
+/** Rodada de "refazer" aberta direto na questão: sem relógio, sem folha de respostas e sem "Entregar". As começadas pela
+ *  tela antiga de configuração (como prova, com tempo ou com todas as erradas juntas) continuam como simulado. */
+export function ehRodadaDireta(s: Pick<SimuladoAndamento, 'sid' | 'modo' | 'limiteSeg' | 'itens'> | null | undefined): boolean {
+  return !!s && s.modo === 'treino' && s.limiteSeg === null && s.itens.length <= POR_VEZ && origemDoRefazer(s.sid) !== null;
+}
+
+/** Quantas erradas ou em branco ainda faltam acertar num resultado (sem olhar se saíram do ar: conta rápida das listas). */
+export function faltamRefazer(f: SimuladoFeito, feitos: SimuladoFeito[]): number {
+  const r = refeitasDe(rodadasDe(f.ts, feitos));
+  return f.itens.filter((x) => !x.ok && !r.get(x.id)?.ok).length;
 }
 
 /** A próxima questão sem resposta da rodada, a partir da atual e dando a volta; -1 quando todas têm resposta. */
@@ -67,9 +79,10 @@ export function proximaSemResposta(s: Pick<SimuladoAndamento, 'itens' | 'resp' |
   return -1;
 }
 
-/** Os simulados que contam como nota: as rodadas de "refazer" cujo resultado de origem está na lista ficam de fora de
- *  "Meus resultados" e da pista do Início (elas aparecem no próprio resultado, nas casas que ficaram verdes). */
-export function semRodadas<T extends Pick<SimuladoFeito, 'sid' | 'ts'>>(feitos: T[]): T[] {
+/** Os simulados que contam como nota: a rodada curta de "refazer" cujo resultado de origem está na lista fica de fora de
+ *  "Meus resultados" e da pista do Início (ela aparece no próprio resultado, nas casas que ficaram verdes). O "refazer"
+ *  antigo, com todas as erradas juntas, continua na lista. */
+export function semRodadas<T extends Pick<SimuladoFeito, 'sid' | 'ts' | 'total'>>(feitos: T[]): T[] {
   const ts = new Set(feitos.map((f) => f.ts));
-  return feitos.filter((f) => { const o = origemDoRefazer(f.sid); return o === null || !ts.has(o); });
+  return feitos.filter((f) => { const o = origemDoRefazer(f.sid); return o === null || !ts.has(o) || f.total > POR_VEZ; });
 }

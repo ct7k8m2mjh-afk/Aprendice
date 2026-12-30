@@ -1,5 +1,5 @@
 import { anteriorE } from '../logica/historico';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { carregaResolucoes, urlPrint, useMateria, useTodasMaterias, type MateriaCarregada } from '../dados/conteudo';
 import { nomeMateria, ORDEM_MENU } from '../dados/materias';
@@ -341,14 +341,20 @@ export function SimuladoExec() {
   // só reinicia ao pausar/retomar ou trocar de simulado: recriar a cada resposta perdia o segundo em curso (revisão 02/12)
   }, [sim?.pausado, sim?.sid, !!sim]);
 
+  /** a rodada volta para o resultado de onde saiu: pelo histórico, quando ele é a página anterior */
+  const veioDe = (useLocation().state as { resultado?: number } | null)?.resultado;
+  const voltaAoResultado = () => { if (!origem) nav('/simulados', { replace: true }); else if (veioDe === origem.ts) nav(-1); else nav(`/simulado/resultado/${origem.ts}`, { replace: true }); };
   const termina = () => {
     if (!sim || !todas) return;
     const f = finaliza(sim, todas, prova, irmas);
     atualiza((x) => ({ ...x, simulado: null, simuladosFeitos: [...x.simuladosFeitos, f] }));
-    nav(`/simulado/resultado/${origem ? origem.ts : f.ts}`, { replace: true }); // a rodada volta para o resultado de onde saiu
+    if (origem) voltaAoResultado(); else nav(`/simulado/resultado/${f.ts}`, { replace: true });
   };
   const reveladoEm = useRef(0);
+  /** rodada de "refazer": a letra só vale depois de confirmada; até lá, dá para trocar, sair e voltar */
+  const escolhe = (l: Letra) => { if (direta) setEscolha(l); else grava(l); };
   const confirma = () => {
+    if (direta) { if (!escolha) return; grava(escolha); }
     reveladoEm.current = Date.now();
     setRevelado(true);
     // rodada de "refazer": a correção de uma questão em texto nasce abaixo da dobra; a página desce até o começo dela aparecer,
@@ -356,7 +362,10 @@ export function SimuladoExec() {
     if (direta) requestAnimationFrame(() => requestAnimationFrame(() => {
       const c = document.querySelector('.q-correcao-baixo');
       if (!c || !c.getClientRects().length) return;
-      const falta = c.getBoundingClientRect().top - innerHeight * 0.52;
+      // a marcada e a certa não somem embaixo da barra
+      const alto = Math.min(...[...document.querySelectorAll('.alt.certa, .alt.errada')].map((x) => x.getBoundingClientRect().top));
+      const barra = document.querySelector('.q-barra')?.getBoundingClientRect().height || 52;
+      const falta = Math.min(c.getBoundingClientRect().top - innerHeight * 0.52, alto - barra - 12);
       if (falta > 0) scrollBy({ top: falta, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }));
   };
@@ -390,7 +399,7 @@ export function SimuladoExec() {
       if ((ev.target as HTMLElement)?.tagName === 'INPUT') return;
       if (pausado) { if (ev.key.toUpperCase() === 'P') pausa(false); return; }
       const k = ev.key.toUpperCase();
-      if ('ABCDE'.includes(k) && k.length === 1 && !revelado && (!q || q.alts[k as Letra] !== undefined || !Object.keys(q.alts).length)) { if (ev.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(k as Letra) ? n.delete(k as Letra) : n.add(k as Letra); return n; }); else grava(k as Letra); }
+      if ('ABCDE'.includes(k) && k.length === 1 && !revelado && (!q || q.alts[k as Letra] !== undefined || !Object.keys(q.alts).length)) { if (ev.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(k as Letra) ? n.delete(k as Letra) : n.add(k as Letra); return n; }); else escolhe(k as Letra); }
       else if (ev.key === 'ArrowRight') vai(sim.i + 1);
       else if (ev.key === 'ArrowLeft') vai(sim.i - 1);
       else if (ev.key === 'Enter' && direta) {
@@ -420,7 +429,7 @@ export function SimuladoExec() {
     <div className="questao-tela simulado">
       <div className="q-barra">
         {direta
-          ? <button className="q-volta" onClick={() => nav(origem ? `/simulado/resultado/${origem.ts}` : '/simulados', { replace: true })} title="Voltar ao resultado (o que você respondeu fica salvo)"><Icone nome="esquerda" /><span>Voltar ao resultado</span></button>
+          ? <button className="q-volta" onClick={voltaAoResultado} title="Voltar ao resultado (o que você respondeu fica salvo)"><Icone nome="esquerda" /><span>Voltar ao resultado</span></button>
           : <button className="q-volta" onClick={() => nav('/simulados')} aria-label="Sair do simulado (ele fica salvo)" title="Sair do simulado (ele fica salvo)"><Icone nome="esquerda" /><span>Sair do simulado</span></button>}
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome="arquivo" /></span>
@@ -461,7 +470,7 @@ export function SimuladoExec() {
               <EnunciadoQuestao q={q} print={qq?.print ?? null} semFonte
                 antes={<CabQuestaoSim n={numero(sim.i)} grupo={it.m ? nomeMateria(it.m) : grupoDoItem(it)} nome={nomeConteudoDoItem(it, q.sub, todas)} />}
                 acao={!direta && <button className={'q-marca' + (sim.marcadas.includes(it.id) ? ' marcado' : '')} onClick={marca} aria-pressed={sim.marcadas.includes(it.id)} aria-label="Revisar depois" title={sim.marcadas.includes(it.id) ? 'Marcada para revisar' : 'Revisar depois'}><Icone nome="bandeira" /></button>} />
-              <RespostaCartao q={q} escolha={escolha} aoEscolher={(l) => grava(l)} revelado={revelado} riscadas={riscadas}
+              <RespostaCartao q={q} escolha={escolha} aoEscolher={escolhe} revelado={revelado} riscadas={riscadas}
                 aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={questaoEmTexto(q, qq?.print)}>
                 {escolha && !revelado && sim.modo === 'prova' && <button className="btn fantasma" onClick={() => grava(null)}>Apagar resposta</button>}
                 {sim.modo === 'treino' && !revelado ? (
@@ -469,7 +478,7 @@ export function SimuladoExec() {
                 ) : (
                   <>
                     <button className="q-ant" onClick={() => vai(sim.i - 1)} disabled={sim.i === 0} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>
-                    {direta ? <button key="segue" className="btn btn-conf" onClick={segueRodada} onKeyDown={seguraEnter}>{ultimaDaRodada ? 'Voltar ao resultado' : <>Próxima <Icone nome="direita" /></>}</button>
+                    {direta ? <button key="segue" className="btn btn-conf" onClick={() => { if (Date.now() - reveladoEm.current > 500) segueRodada(); }} onKeyDown={seguraEnter}>{ultimaDaRodada ? 'Voltar ao resultado' : <>Próxima <Icone nome="direita" /></>}</button>
                       : sim.i < sim.itens.length - 1 ? <button className="btn btn-conf" onClick={() => vai(sim.i + 1)}>Próxima <Icone nome="direita" /></button> : <button className="btn btn-conf" onClick={() => setConfirmaFim(true)}>Entregar simulado</button>}
                   </>
                 )}

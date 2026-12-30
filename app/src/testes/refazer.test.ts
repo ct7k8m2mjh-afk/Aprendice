@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
-import { ehRodadaDireta, filaDeRefazer, origemDoRefazer, proximaRodada, proximaSemResposta, refeitasDe, rodadasDe, semRodadas, type PesoDaQuestao } from '../logica/refazer';
+import { ehRodadaDireta, faltamRefazer, filaDeRefazer, origemDoRefazer, proximaRodada, proximaSemResposta, refeitasDe, rodadasDe, semRodadas, type PesoDaQuestao } from '../logica/refazer';
 import { casasDaFolha, planoRefazer } from '../logica/simulados';
 import { ingressos, linhasDosSimulados } from '../logica/mapaProvas';
 
@@ -26,8 +26,9 @@ describe('quais questões a caneta circula', () => {
     expect(proximaRodada(seis, filaDeRefazer(seis, new Map(), peso))).toEqual({ ids: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'], circula: false });
     expect(proximaRodada(base.itens, [])).toEqual({ ids: [], circula: false });
   });
-  it('sem saber o nível (prova que não carregou), vale a ordem da prova', () => {
-    expect(filaDeRefazer(base.itens, new Map(), () => undefined)).toEqual(['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8']);
+  it('a questão que saiu do ar fica fora, como a anulada; no mesmo nível, vale a ordem da prova', () => {
+    expect(filaDeRefazer(base.itens, new Map(), (id) => (id === 'q5' ? undefined : peso(id)))).not.toContain('q5');
+    expect(filaDeRefazer(base.itens, new Map(), () => ({ nivel: 99 }))).toEqual(['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8']);
   });
 });
 
@@ -47,7 +48,17 @@ describe('depois de uma rodada', () => {
     expect(Object.fromEntries([...ref].map(([k, v]) => [k, v.letra + (v.ok ? '+' : '-')]))).toEqual({ q2: 'A+', q3: 'D-', q6: 'C+', q7: 'E-' });
     expect(filaDeRefazer(base.itens, ref, peso)).toEqual(['q5', 'q8', 'q1', 'q4', 'q3', 'q7']);
   });
+  it('conta também o "refazer" feito em cima de outro "refazer" dele', () => {
+    const neta = feito('prova:enem-2023:d2|refazer:2000', 4000, [it_('q3', true, 'C')]);
+    expect(rodadasDe(1000, [neta, r1, base]).map((x) => x.ts)).toEqual([2000, 4000]);
+    expect(refeitasDe(rodadasDe(1000, [neta, r1, base])).get('q3')).toMatchObject({ letra: 'C', ok: true });
+  });
+  it('quantas ainda faltam acertar, para o botão de "Meus resultados"', () => {
+    expect([faltamRefazer(base, [base]), faltamRefazer(base, [base, r1, r2])]).toEqual([8, 6]);
+  });
   it('as rodadas não viram nota em "Meus resultados" nem em "Seus simulados"; sem o resultado de origem, aparecem', () => {
+    const antiga = feito(sid, 5000, ids.map((id) => it_(id, true))); // a de antes, com todas as erradas juntas, continua na lista
+    expect(semRodadas([base, r1, antiga]).map((x) => x.ts)).toEqual([1000, 5000]);
     expect(semRodadas([base, r1, r2]).map((x) => x.ts)).toEqual([1000]);
     expect(semRodadas([r1]).map((x) => x.ts)).toEqual([2000]);
     expect(ingressos([base, r1, r2]).lista.map((x) => x.ts)).toEqual([1000]);
@@ -59,7 +70,7 @@ describe('a rodada, questão por questão', () => {
   const s = (m: Partial<SimuladoAndamento>): SimuladoAndamento => ({ sid: 'prova:x|refazer:1', titulo: '', modo: 'treino', itens: [{ id: 'a' }, { id: 'b' }, { id: 'c' }], resp: {}, marcadas: [], i: 0, limiteSeg: null, usadoSeg: 0, iniciadoEm: 1, pausado: false, ...m });
   const r = { letra: 'A' as const, seg: 1, ts: 1 };
   it('direto na questão só na rodada sem relógio; a começada pela tela antiga continua simulado', () => {
-    expect([ehRodadaDireta(s({})), ehRodadaDireta(s({ limiteSeg: 600 })), ehRodadaDireta(s({ modo: 'prova' })), ehRodadaDireta(s({ sid: 'prova:x' })), ehRodadaDireta(null)]).toEqual([true, false, false, false, false]);
+    expect([ehRodadaDireta(s({})), ehRodadaDireta(s({ limiteSeg: 600 })), ehRodadaDireta(s({ modo: 'prova' })), ehRodadaDireta(s({ sid: 'prova:x' })), ehRodadaDireta(null), ehRodadaDireta(s({ itens: ids.map((id) => ({ id })) }))]).toEqual([true, false, false, false, false, false]);
   });
   it('segue para a próxima sem resposta, dando a volta; com todas respondidas, acabou', () => {
     expect(proximaSemResposta(s({}))).toBe(1);

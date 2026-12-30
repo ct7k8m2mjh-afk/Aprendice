@@ -15,7 +15,6 @@ import { entraramNaRevisao } from '../logica/tentativasSimulado';
 import { useRegiao } from '../ui/FiltroRegiao';
 import { useIrmas } from '../dados/irmas';
 import { abreRodada, Circulo, useCaneta, useRodada, Visto, type Rodada } from '../ui/simulados/SeisCirculadas';
-import { POR_VEZ } from '../logica/refazer';
 import type { SimuladoFeito } from '../estado/tipos';
 import type { Letra, MateriaId, Resolucao } from '../dados/tipos';
 
@@ -82,6 +81,14 @@ export function SimuladoResultado() {
     // a barra fica no alto da tela: quem leu a correção até o fim começa a próxima do topo
     requestAnimationFrame(() => { const b = navRef.current; if (b && b.getBoundingClientRect().top < 0) b.scrollIntoView({ block: 'start' }); });
   };
+  // a questão abre embaixo da grade, quase sempre fora da tela: a página desce até a barra dela aparecer, com a grade ainda à vista
+  const abre = (id: string | null) => {
+    setAberta(id);
+    if (id) requestAnimationFrame(() => requestAnimationFrame(() => {
+      const y = navRef.current?.getBoundingClientRect().top;
+      if (y !== undefined && y > innerHeight * 0.6) scrollBy({ top: y - innerHeight * 0.4, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+  };
   const teclas = useRef({ antId, proxId, passa });
   teclas.current = { antId, proxId, passa };
   const comCorrecao = !!(itAberto && qAberta);
@@ -128,7 +135,7 @@ export function SimuladoResultado() {
           <p className="num"><span>{Math.round(pct * 100)}% de acerto</span>{'\u00a0· '}<span>{formataTempo(f.seg)}</span>{'\u00a0· '}<span>{new Date(f.ts).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}</span></p>
         </div>
       </div>
-      <QuestoesDoResultado key={f.ts} f={f} casas={casas} rodada={rodada} filtro={filtro} aoFiltrar={setFiltro} aberta={aberta} aoAbrir={setAberta}>
+      <QuestoesDoResultado key={f.ts} f={f} casas={casas} rodada={rodada} filtro={filtro} aoFiltrar={setFiltro} aberta={aberta} aoAbrir={abre}>
         {itAberto && qAberta && (
           <div className={itAberto.m ? `m-${itAberto.m}` : ''} style={{ marginTop: 18 }}>
             <div className="sr-nav" ref={navRef} role="group" aria-label="Passar de uma questão para outra">
@@ -181,12 +188,13 @@ function QuestoesDoResultado({ f, casas, rodada, filtro, aoFiltrar, aberta, aoAb
   const nav = useNavigate();
   const { fase, viradas } = useCaneta(f.ts, rodada);
   const voltando = fase === 'espera' && rodada.feitas > 0;      // as casas da última rodada ainda estão virando
-  const eraCirculada = rodada.ultima.length === POR_VEZ;
-  const circula = voltando ? eraCirculada : rodada.circula;
+  const circula = voltando ? rodada.ultimaCirculada : rodada.circula;
   const alvo = voltando ? rodada.ultima : rodada.circula ? rodada.ids : [];
   const primeira = rodada.feitas - (voltando ? 1 : 0) === 0;
   const titulo = !circula ? 'Questões' : primeira ? 'Comece pelas seis circuladas' : 'Agora, as próximas seis';
   const nErros = f.itens.filter((x) => !x.ok).length;
+  // `state`: a rodada sabe que veio daqui e volta pelo histórico, sem empilhar um resultado novo a cada seis
+  const refaz = () => { if (rodada.semProva) { nav(`/simulados/refazer/${f.ts}`); return; } abreRodada(f, rodada.ids); nav('/simulado/agora', { state: { resultado: f.ts } }); };
   const lista = casas.map((c) => (c.anulada ? { anulada: true as const, n: c.pos } : { ...f.itens[c.i], anulada: false as const, n: c.pos }))
     .filter((x) => filtro === 'todas' || (!x.anulada && !x.ok));
   return (
@@ -194,7 +202,7 @@ function QuestoesDoResultado({ f, casas, rodada, filtro, aoFiltrar, aberta, aoAb
       <div className={'sr-cab' + (circula ? ' da-vez' : '')}>
         <div className="sr-tit"><h2>{titulo}</h2>{circula && primeira && <p>As mais fáceis que você não acertou.</p>}</div>
         <div className="chips"><button className="chip" aria-pressed={filtro === 'todas'} onClick={() => aoFiltrar('todas')}>Todas</button><button className="chip" aria-pressed={filtro === 'erros'} onClick={() => aoFiltrar('erros')}>Só erros ({nErros})</button></div>
-        {rodada.ids.length > 0 && <button className="btn sr-refazer" onClick={() => { abreRodada(f, rodada.ids); nav('/simulado/agora'); }}>{rodada.comecada ? (rodada.circula ? 'Continuar estas seis' : 'Continuar as erradas') : rodada.circula ? 'Refazer estas seis' : 'Refazer erradas'}</button>}
+        {rodada.ids.length > 0 && <button className="btn sr-refazer" onClick={refaz}>{rodada.comecada ? (rodada.circula ? 'Continuar estas seis' : 'Continuar as erradas') : rodada.circula ? 'Refazer estas seis' : 'Refazer erradas'}</button>}
       </div>
       <div className={'gabarito-grade' + (circula && (fase !== 'espera' || voltando) ? ' com-circulo' : '') + (fase === 'desenha' ? ' desenha' : '')}>
         {lista.map((x) => {
