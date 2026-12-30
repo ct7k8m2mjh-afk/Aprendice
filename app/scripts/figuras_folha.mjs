@@ -22,7 +22,7 @@ for (const id of ids) {
     if (!existsSync(f)) { if (d.folhas[i].fig?.tipo === 'svg' || !d.folhas[i].fig) { console.log(`${id}: falta ${f}`); process.exitCode = 1; } continue; }
     const m = await import(pathToFileURL(f).href);
     if (m.cena && m.cena !== basename(f, '.mjs')) { console.log(`${id}: a cena de ${basename(f)} tem de se chamar "${basename(f, '.mjs')}"`); process.exitCode = 1; continue; }
-    d.folhas[i].fig = { tipo: 'svg', ...(m.cena ? { cena: m.cena, falas: m.linha.M.map((x) => x.fala) } : {}), desc: m.desc, svgs: m.alturas.map((alt) => ({ alt, svg: m.desenho(alt) })) };
+    d.folhas[i].fig = { tipo: 'svg', ...(m.cena ? { cena: m.cena, falas: m.linha.M.map((x) => x.fala), ...(m.nota ? { nota: true } : {}) } : {}), desc: m.desc, svgs: m.alturas.map((alt) => ({ alt, svg: m.desenho(alt) })) };
     if (!confere && m.cena) { mkdirSync(VIVAS, { recursive: true }); for (const x of comOsDele(f)) copia(x, join(VIVAS, basename(x))); }
   }
   if (confere) { if (JSON.stringify(d) !== antes) { console.log(`${id}: o JSON não está de acordo com o desenho (rode figuras_folha.mjs ${id})`); process.exitCode = 1; } continue; }

@@ -14,7 +14,7 @@ g=40; fora=masc([(Ei-g-6,topo-3),(Ei-g-6,y8-g-5),(Li-g-6,y8-g-5),(Li-g-6,2310),(
 nucleo=masc([(Ei+4,topo+7),(Ei+4,y8+4),(Li+4,y8+4),(Li+4,2258),(Ld-4,2258),(Ld-4,y8+4),(Ed-4,y8+4),(Ed-4,topo+7)],sh)
 boca=masc([(620,topo-3),(690,290),(1270,290),(1170,topo-3)],sh)
 luz=V.sum(-1); escuro=np.clip((430-luz)/230,0,1); escuro[(V[...,0]-V[...,1]>60)&(V[...,2]-V[...,1]>40)]=0   # quanto é contorno
-VAZIO=np.array([211,235,247.])
+VAZIO=np.array([200,230,245.])
 # --- FUNDO: o de dentro do vidro (parede de trás) e a boca. O preenchimento é meio transparente: a folha aparece através
 F=cor.copy(); a=np.zeros(sh); reg=nucleo|boca
 brilho=np.clip((np.minimum(np.minimum(V[...,0],V[...,1]),V[...,2])-243)/9,0,1)*nucleo; brilho=ndimage.gaussian_filter(ndimage.binary_opening(brilho>.4,iterations=2).astype(float),1.0)*(ndimage.binary_dilation(brilho>.4,iterations=5))
@@ -24,14 +24,14 @@ fill=np.where((alfa<.5)[...,None]|br[...,None],VAZIO,cor)
 part=(alfa>=.5)&(alfa<.999); fill[part]=cor[part]*alfa[part,None]+VAZIO*(1-alfa[part,None])
 e=np.where(br,0,escuro)
 # por dentro, só dois tons: a parede de trás e o chão da caixa (sem as arestas de trás, que confundiam com outro vidro)
-fill[nucleo]=VAZIO; chao=masc([(437,2262),(500+0,2120),(1355,2120),(1355,2262)],sh)&nucleo; fill[chao]=np.array([178,216,236.]); fill=ndimage.gaussian_filter(fill,(1,1,0)); a[reg]=.92; FU=np.dstack([fill,a*255])
+fill[nucleo]=VAZIO; chao=masc([(437,2262),(500+0,2120),(1355,2120),(1355,2262)],sh)&nucleo; fill[chao]=np.array([200,230,245.]); ln=np.zeros(sh,bool); ln[2117:2123,520:1355]=True; ln=ln&nucleo; fill[ln]=np.array([168,208,229.]); fill=ndimage.gaussian_filter(fill,(1,1,0)); a[reg]=.74; FU=np.dstack([fill,a*255])
 # --- FRENTE: a moldura de vidro, o contorno, os brilhos e o lado (claro, meio transparente)
 fr=fora&~nucleo; lado=(alfa>.02)&~fora&~boca&~nucleo; G=cor.copy(); b=np.zeros(sh)
-b[fr]=np.maximum(alfa,0)[fr]; b[lado]=(alfa*(.34+.66*escuro))[lado]
+b[fr]=np.maximum(alfa,0)[fr]; b[lado]=(alfa*(.74+.26*escuro))[lado]
 b=np.where(nucleo,brilho*.62,b); G[nucleo]=255
 # brilho: um risco curto e arredondado no alto de cada parte, à esquerda, como nos outros desenhos
 im=Image.new('L',(sh[1],sh[0]),0); dd=ImageDraw.Draw(im)
-for x,y0,y1 in((725,470,640),(725,690,712),(500,1420,1610),(500,1660,1684)): dd.line([(x,y0),(x,y1)],fill=255,width=20); [dd.ellipse([x-10,q-10,x+10,q+10],fill=255) for q in(y0,y1)]
+for x,y,d,g in((742,470,95,18),(790,492,48,11),(520,1420,105,18),(572,1446,52,11)): dd.line([(x,y),(x-d*.62,y+d)],fill=255,width=g); [dd.ellipse([q[0]-g/2,q[1]-g/2,q[0]+g/2,q[1]+g/2],fill=255) for q in((x,y),(x-d*.62,y+d))]
 b=np.where(nucleo,ndimage.gaussian_filter(np.asarray(im)/255.,1)*.85,b)
 m=(escuro*~nucleo)[...,None]; G=G*(1-m)+np.array([58,44,36.])*m; claro=(fr&(escuro<.1))[...,None]; G=np.where(claro,G*.6+np.array([238,247,252.])*.4,G); bo=masc([(Ei+2,topo-12),(Ed-2,topo-12),(Ed-2,topo+22),(Ei+2,topo+22)],sh); b[bo]=0; im=Image.new('L',(sh[1],sh[0]),0); ImageDraw.Draw(im).line([(Ei-4,topo),(Ed+4,topo)],fill=255,width=7); ln=np.asarray(im)/255.; b=np.maximum(b,ln); G[ln>0]=np.array([58,44,36.]); FR=np.dstack([G,b*255])
 # --- ÁGUA: o de dentro do vaso cheio

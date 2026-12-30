@@ -26,7 +26,7 @@ export interface RegraFolha {
 /** figura desenhada pelo site a partir de poucos dados (folha/figura.ts) */
 export interface FigViva { tipo: string; ang?: number; [k: string]: unknown }
 /** figura pronta, em um ou mais tamanhos: entra a maior que couber na folha */
-export interface FigPronta { tipo: 'svg'; /** a cena que a página toca: nome do arquivo em figuras/ e vivas/ (folha/FiguraCena.tsx) */ cena?: string; /** as frases da cena, na ordem, com os números no lugar */ falas?: string[]; desc: string; svgs: { alt: number; svg: string }[] }
+export interface FigPronta { tipo: 'svg'; /** a cena que a página toca: nome do arquivo em figuras/ e vivas/ (folha/FiguraCena.tsx) */ cena?: string; /** as frases da cena, na ordem, com os números no lugar */ falas?: string[]; /** a cena escreve a frase dentro do desenho */ nota?: boolean; desc: string; svgs: { alt: number; svg: string }[] }
 export type FigFolha = FigViva | FigPronta;
 export interface ExemploFolha { p: string; passos: { faz: string; conta: string }[] }
 export interface Folha {
