@@ -336,6 +336,15 @@ def cmd_final(lote):
     """<lote>.final.json = correções com a versão do professor novo onde ele recusou (ok=false)."""
     base = os.path.join(TRAB, lote)
     conf = {(c['id'], c['campo']): c for c in ler(base + '.conferencia.json', [])}
+    # conferência só das mudanças do auditor (30/12): ajuste substitui; recusa sem texto descarta a mudança
+    for c2 in ler(base + '.conferencia2.json', []):
+        k = conf.get((c2['id'], c2['campo']))
+        if not k or c2.get('ok', True):
+            continue
+        if c2.get('como_deve_ficar') is not None:
+            k['como_deve_ficar'] = c2['como_deve_ficar']
+        else:
+            conf.pop((c2['id'], c2['campo']))
     out, troc = [], 0
     for c in ler(base + '.correcoes.json', []):
         k = conf.get((c['id'], c['campo']))
