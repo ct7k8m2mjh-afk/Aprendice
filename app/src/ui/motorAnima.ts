@@ -53,7 +53,12 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
     vivas.push(a);
     return a;
   };
+  // quem rola com o mouse passa a mandar na folha: a animação não puxa de volta
+  let naMao = false;
+  const pega = () => { naMao = true; };
+  folha.addEventListener('wheel', pega, { passive: true });
   const limpa = () => {
+    folha.removeEventListener('wheel', pega);
     for (const a of vivas) { try { a.cancel(); } catch { /* já foi */ } }
     vivas.length = 0;
     for (const f of fantasmas) f.remove();
@@ -565,8 +570,20 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
   let leitura = 600;
   if (porque) {
     anima(porque, [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: t, easing: CURVA });
-    leitura = Math.max(900, Math.min(2800, 300 + (porque.textContent || '').length * 22));
-    segue(porque, t);
+    const letras = (porque.textContent || '').length, el = porque as HTMLElement;
+    leitura = Math.max(900, Math.min(2800, 300 + letras * 22));
+    // explicação mais alta que a folha: a folha desce linha a linha, no tempo de ler, até o fim (antes trocava de passo no meio do texto)
+    const cabe = folha.clientHeight, ate = el.offsetTop + el.offsetHeight + 14 - cabe, de = Math.max(0, Math.min(el.offsetTop - 8, ate));
+    if (folha.classList.contains('ra-folha') && ate > de + 2) {
+      leitura = Math.max(leitura, 300 + letras * 36);
+      const passos = Math.ceil((ate - de) / 27), ini = t + leitura * Math.min(0.6, (0.7 * cabe) / el.offsetHeight), fimLer = t + leitura * 0.95;
+      const vai = (topo: number, quando: number) => {
+        const a = anima(passoEl, [], { duration: 1, delay: quando, fill: 'none' });
+        if (a) a.onfinish = () => { if (!naMao) try { folha.scrollTo({ top: topo, behavior: 'smooth' }); } catch { /* sem rolagem */ } };
+      };
+      vai(de, t);
+      for (let i = 1; i <= passos; i++) vai(de + ((ate - de) * i) / passos, ini + ((fimLer - ini) * i) / passos);
+    } else segue(porque, t);
   }
   const relogio = anima(passoEl, [], { duration: t + leitura, fill: 'none' });
   const termina = (ok: boolean) => {

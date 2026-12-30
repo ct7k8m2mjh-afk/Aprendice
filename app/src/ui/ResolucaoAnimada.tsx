@@ -168,6 +168,9 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
     return () => ro.disconnect();
   }, [atual, rt]);
 
+  // acabou: o último passo cresce um pouco (a grade se assenta); a folha que rola vai até o fim dele
+  useLayoutEffect(() => { const f = folha.current; if (encaixada && !menos && atual >= n && f) f.scrollTop = f.scrollHeight; }, [encaixada, menos, atual, n, folhas]);
+
   useLayoutEffect(() => {
     if (menos || atual < 0 || atual >= n || !folha.current) return;
     const el = folha.current.querySelector<HTMLElement>(`[data-passo="${atual}"]`);
