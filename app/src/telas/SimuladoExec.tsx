@@ -224,7 +224,7 @@ export function SimuladoRefazer() {
   if (rodada && !rodada.ids.length) return (
     <div className="conteudo estreito vazio">
       <h3>Nenhuma questão para refazer</h3>
-      <p>Você já acertou todas as questões deste simulado.</p>
+      <p>Não há mais questões deste simulado para refazer.</p>
       <Link className="btn sec" to={`/simulado/resultado/${f.ts}`}>Voltar ao resultado</Link>
     </div>
   );
@@ -343,18 +343,20 @@ export function SimuladoExec() {
 
   /** a rodada volta para o resultado de onde saiu: pelo histórico, quando ele é a página anterior */
   const veioDe = (useLocation().state as { resultado?: number } | null)?.resultado;
-  const voltaAoResultado = () => { if (!origem) nav('/simulados', { replace: true }); else if (veioDe === origem.ts) nav(-1); else nav(`/simulado/resultado/${origem.ts}`, { replace: true }); };
+  const saiu = useRef(false); // um clique duplo não volta duas páginas
+  const voltaAoResultado = () => { if (saiu.current) return; saiu.current = true; if (!origem) nav('/simulados', { replace: true }); else if (veioDe === origem.ts) nav(-1); else nav(`/simulado/resultado/${origem.ts}`, { replace: true }); };
   const termina = () => {
     if (!sim || !todas) return;
     const f = finaliza(sim, todas, prova, irmas);
-    atualiza((x) => ({ ...x, simulado: null, simuladosFeitos: [...x.simuladosFeitos, f] }));
+    const vazia = direta && !f.total; // nenhuma questão da rodada existe mais: não vira resultado
+    atualiza((x) => ({ ...x, simulado: null, ...(vazia ? {} : { simuladosFeitos: [...x.simuladosFeitos, f] }) }));
     if (origem) voltaAoResultado(); else nav(`/simulado/resultado/${f.ts}`, { replace: true });
   };
   const reveladoEm = useRef(0);
   /** rodada de "refazer": a letra só vale depois de confirmada; até lá, dá para trocar, sair e voltar */
   const escolhe = (l: Letra) => { if (direta) setEscolha(l); else grava(l); };
   const confirma = () => {
-    if (direta) { if (!escolha) return; grava(escolha); }
+    if (direta) { if (!escolha || !q) return; grava(escolha); }
     reveladoEm.current = Date.now();
     setRevelado(true);
     // rodada de "refazer": a correção de uma questão em texto nasce abaixo da dobra; a página desce até o começo dela aparecer,
@@ -370,8 +372,12 @@ export function SimuladoExec() {
     }));
   };
   /** rodada de "refazer": a próxima ainda sem resposta; com todas respondidas, volta ao resultado */
-  const segueRodada = () => { if (!sim) return; const j = proximaSemResposta(sim); if (j < 0) termina(); else { vai(j); scrollTo(0, 0); } };
-  const ultimaDaRodada = direta && !!sim && proximaSemResposta(sim) < 0;
+  const existe = (x: ItemSimulado) => !!questaoDoItem(x, prova, todas);
+  const segueRodada = () => { if (!sim) return; const j = proximaSemResposta(sim, existe); if (j < 0) termina(); else { vai(j); scrollTo(0, 0); } };
+  const ultimaDaRodada = direta && !!sim && proximaSemResposta(sim, existe) < 0;
+  // a questão saiu do ar com a rodada já começada: passa para a próxima
+  const sumiu = direta && !!it && !!todas && !q && (!it.p || !!prova);
+  useEffect(() => { if (sumiu) segueRodada(); }, [sumiu, sim?.i]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { if (sim?.limiteSeg && sim.usadoSeg >= sim.limiteSeg) termina(); });
 
@@ -417,6 +423,7 @@ export function SimuladoExec() {
     return () => removeEventListener('keydown', f);
   });
 
+  if (!sim && saiu.current) return <div className="conteudo"><Carregando /></div>; // a rodada acabou e a página está voltando
   if (!sim) return emAndamento(e).length
     ? <div className="conteudo vazio"><h3>Nenhum simulado aberto</h3><p>Os que você começou e não entregou estão salvos em Simulados, em andamento.</p><Link className="btn sec" to="/simulados">Ver simulados em andamento</Link></div>
     : <div className="conteudo vazio"><h3>Nenhum simulado em andamento</h3><Link className="btn sec" to="/simulados">Escolher um simulado</Link></div>;
@@ -514,6 +521,8 @@ export function SimuladoExec() {
           {revelado && sim.modo === 'treino' && <div className="q-correcao-baixo"><ResolucaoView q={q} r={q.res || (res ? res[q.id] : undefined)} marcada={escolha} /></div>}
         </div>
         </NumeroDaProva.Provider>
+      ) : it?.p && prova === null ? (
+        <div className="conteudo vazio"><h3>Prova indisponível</h3><p>Não foi possível abrir as questões desta prova agora. O que você respondeu está salvo.</p></div>
       ) : <Carregando />}
 
       {confirmaFim && (

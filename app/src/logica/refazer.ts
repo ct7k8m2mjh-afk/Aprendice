@@ -6,7 +6,7 @@
  * Nada novo é guardado: cada rodada é um simulado entregue com o sid "<sid de origem>|refazer:<ts do resultado>"
  * (logica/simulados.ts, planoRefazer), e é daí que sai o que já foi refeito.
  */
-import type { SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
+import type { ItemSimulado, SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
 import type { Letra } from '../dados/tipos';
 
 /** quantas a caneta circula de cada vez */
@@ -72,10 +72,11 @@ export function faltamRefazer(f: SimuladoFeito, feitos: SimuladoFeito[]): number
   return f.itens.filter((x) => !x.ok && !r.get(x.id)?.ok).length;
 }
 
-/** A próxima questão sem resposta da rodada, a partir da atual e dando a volta; -1 quando todas têm resposta. */
-export function proximaSemResposta(s: Pick<SimuladoAndamento, 'itens' | 'resp' | 'i'>): number {
+/** A próxima questão sem resposta da rodada, a partir da atual e dando a volta; -1 quando todas têm resposta. A que saiu do
+ *  ar no meio da rodada (`existe` diz que não) é pulada. */
+export function proximaSemResposta(s: Pick<SimuladoAndamento, 'itens' | 'resp' | 'i'>, existe: (it: ItemSimulado) => boolean = () => true): number {
   const n = s.itens.length;
-  for (let k = 1; k <= n; k++) { const j = (s.i + k) % n; if (!s.resp[s.itens[j].id]) return j; }
+  for (let k = 1; k <= n; k++) { const j = (s.i + k) % n; if (!s.resp[s.itens[j].id] && existe(s.itens[j])) return j; }
   return -1;
 }
 

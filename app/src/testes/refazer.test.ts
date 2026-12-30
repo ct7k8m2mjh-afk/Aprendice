@@ -77,6 +77,8 @@ describe('a rodada, questão por questão', () => {
     expect(proximaSemResposta(s({ i: 2, resp: { c: r } }))).toBe(0);
     expect(proximaSemResposta(s({ i: 1, resp: { b: r, c: r } }))).toBe(0);
     expect(proximaSemResposta(s({ i: 2, resp: { a: r, b: r, c: r } }))).toBe(-1);
+    expect(proximaSemResposta(s({ i: 0 }), (x) => x.id === 'c')).toBe(2);  // a que saiu do ar é pulada
+    expect(proximaSemResposta(s({ i: 2, resp: { c: r } }), (x) => x.id === 'c')).toBe(-1);
   });
   it('a folha do "refazer" conta só as questões dele, sem as anuladas da prova', () => {
     const p = { questoes: [{ id: 'a', n: 91, gab: 'A' }, { id: 'x', n: 92, gab: undefined }, { id: 'b', n: 93, gab: 'B' }], fora: {} } as never;
