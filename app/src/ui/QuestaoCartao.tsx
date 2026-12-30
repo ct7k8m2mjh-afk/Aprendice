@@ -129,7 +129,7 @@ function passoDasLinhas(img: HTMLImageElement): number {
   const k = img.currentSrc || img.src;
   const ja = PASSO.get(k);
   if (ja !== undefined) return ja;
-  let passo = 0;
+  let passo = 0, viu = false;
   try {
     const nW = img.naturalWidth, W = Math.min(nW, 900), H = Math.round((W * img.naturalHeight) / nW);
     if (H > 0 && H <= 4000) {
@@ -146,6 +146,7 @@ function passoDasLinhas(img: HTMLImageElement): number {
           if (escuros >= minimo && !naLinha) { naLinha = true; y0 = y; inicios.push(y); }
           else if (escuros < minimo && naLinha) { naLinha = false; alturas.push(y - y0); faixas.push([y0, y - y0]); }
         }
+        viu = inicios.length > 0;
         if (inicios.length >= 4) {
           alturas.sort((a, b) => a - b);
           const hMed = alturas[alturas.length >> 1] || 1;
@@ -164,7 +165,7 @@ function passoDasLinhas(img: HTMLImageElement): number {
       }
     }
   } catch { passo = 0; }   // imagem de outra origem: sem medida, escala 1
-  PASSO.set(k, passo);
+  if (viu || passo) PASSO.set(k, passo);   // imagem ainda em branco (não decodificada) não vale como medida: mede de novo na próxima vez
   return passo;
 }
 
