@@ -29,13 +29,13 @@ export const roteiro = {
   comeco: { mira: 0, m1: 0, m2: 0, m3: 0, m4: 0, oi: 0, duo: 0, cAz: 0, cT: 0, cLa: 0, a1: 0, a2: 0, sai: 0, a3: 0, a4: 0, saiB: 0, pa: 0, volta: 0, l1: 0, l2: 0, sai2: 0, l3: 0, l4: 0, sai3: 0, pl: 0, volta2: 0, s1: 0, s2: 0, s3: 0, s20: 0, res: 0, fim: 0 },
   momentos: [
     { fala: ['Qual a chance', ' da mesma cor?'], luz: { mira: 1 }, move: { oi: { ate: 1, em: 0.8, reto: true } } },
-    { fala: ['Um caso:', { com: 'a1', t: ' azul, {az} em {t}.' }], luz: { cAz: 1, cT: 1 }, move: { a1: V(1.4), a2: V(1.2, 'a1') } },
-    { fala: ['Ela não volta:', { com: 'a3', t: ' {az2} em {t2}.' }], luz: { m1: 1, cAz: 1, cT: 1 }, move: { sai: SAI(), a3: V(1.5, 'sai'), a4: V(1.2, 'a3') } },
+    { fala: ['Um caso:', { com: 'a1', t: ' azul, {az} em {t}.' }], luz: { cAz: 1, cT: 1 }, move: { a1: V(1.7), a2: V(1.2, 'a1') } },
+    { fala: ['Ela não volta:', { com: 'a3', t: ' {az2} em {t2}.' }], luz: { m1: 1, cAz: 1, cT: 1 }, move: { sai: SAI(), a3: V(1.85, 'sai'), a4: V(1.2, 'a3') } },
     { fala: ['Uma e outra:', { com: 'pa', t: ' multiplique.' }], luz: { m2: 1, cAz: 1, cT: 1 }, move: { saiB: SAI(), pa: { ate: 1, em: 1, reto: true, conta: true, depois: 'saiB' } } },
     { fala: ['Outro caso:', { com: 'l1', t: ' laranja, {la} em {t}.' }], luz: { duo: 1, cLa: 1, cT: 1 }, move: { volta: VOLTA(), l1: V(1.4, 'volta'), l2: V(1.2, 'l1') } },
     { fala: ['Ela não volta:', { com: 'l3', t: ' {la2} em {t2}.' }], luz: { m3: 1, cLa: 1, cT: 1 }, move: { sai2: SAI(), l3: V(1.5, 'sai2'), l4: V(1.2, 'l3') } },
     { fala: ['Uma e outra:', { com: 'pl', t: ' multiplique.' }], luz: { m4: 1, cLa: 1, cT: 1 }, move: { sai3: SAI(), pl: { ate: 1, em: 0.8, reto: true, conta: true, depois: 'sai3' } } },
-    { fala: ['Um ou outro:', { com: 's1', t: ' some as chances.' }], luz: { res: 1 }, move: { volta2: VOLTA(), s1: V(1.1, 'volta2'), s2: V(0.9, 's1'), s3: V(0.8, 's2'), s20: { ate: 1, em: 0.7, reto: true, conta: true, depois: 's3' }, fim: { ate: 1, em: 0.4, reto: true, depois: 's20' } } },
+    { fala: ['Um ou outro:', { com: 's1', t: ' some as chances.' }], luz: { res: 1 }, move: { volta2: VOLTA(), s1: V(1.25, 'volta2'), s2: V(0.9, 's1'), s3: V(0.8, 's2'), s20: { ate: 1, em: 0.7, reto: true, conta: true, depois: 's3' }, fim: { ate: 1, em: 0.4, reto: true, depois: 's20' } } },
   ],
 };
 export const linha = monta(roteiro, numeros);
