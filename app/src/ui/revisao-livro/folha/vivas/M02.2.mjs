@@ -47,7 +47,7 @@ export const desenho = (H, E = linha.fim) => {
   } else { const [col, lin] = destino(l, c); o += tijolo(X(D + col), Y(lin), 'f-vez-c'); }
   o += some(tijolo(X(0), Y(0), 'f-b1'), E.um);
   // o lugar dos 2 que saíram
-  o += some([[X(0), Y(4), X(D), Y(4)], [X(D), Y(4), X(D), pe], [X(D), pe, X(0), pe], [X(0), pe, X(0), Y(4)]].map((s) => seg(...s, 'f-pj')).join(''), fase(E.passa, 0.1, 0.4) * (1 - fase(E.passa, 0.85, 0.95))); nomes += some(texto((X(D) + X(N.dias)) / 2 + 5, Y(4) + 18, `a parte dos outros ${N.saem}`, { c: 'l', solto: true }), fase(E.passa, 0.92, 1));
+  o += some([[X(0), Y(4), X(D), Y(4)], [X(D), Y(4), X(D), pe], [X(D), pe, X(0), pe], [X(0), pe, X(0), Y(4)]].map((s) => seg(...s, 'f-pj')).join(''), fase(E.passa, 0.1, 0.4) * (1 - fase(E.passa, 0.85, 0.95))); nomes += some(texto((X(D) + X(N.dias)) / 2, Y(4) + 20, `parte dos outros ${N.saem}`, { c: 'l', solto: true }), fase(E.passa, 0.92, 1));
   // quem trabalha: um boneco e um número por linha
   for (let l = 0; l < P; l++) {
     const op = E.gente * (l < N.ficam ? 1 : 1 - E.sai), y = Y(l) + ch / 2, k = Math.min(1, ch / 26), some1 = l === P - 1 ? deixa(E.vp) : l === N.ficam - 1 ? deixa(E.vf) : 1;
@@ -63,10 +63,11 @@ export const desenho = (H, E = linha.fim) => {
     const luz = c === 0 ? E.um : c === D - 1 ? E.dez : c === N.dias - 1 ? Math.max(E.vf > 0 ? fase(E.vf, 0.9, 1) * (1 - E.fim) : 0, E.fim) : 0;
     o += some(caixinha(cx(c), 23, c + 1), luz); nomes += some(texto(cx(c), 23, c + 1, { c: 'semh', solto: true }), op * some1);
   }
-  nomes += some(texto(44, 23, 'pedreiros', { c: 'l', a: 'start', solto: true }), E.gente) + some(texto(mix(X(D), X(N.dias), suave(fase(E.passa, 0, 0.36))) + 8, 23, 'dias', { c: 'l', a: 'start', solto: true }), feito(0)); // anda junto com a última coluna
+  const contando = fase(E.conta, 0.07, 0.14) * (1 - fase(E.sai, 0, 0.3)), semDias = fase(E.conta, 0, 0.06) * (1 - fase(E.sai, 0.35, 0.7)); // enquanto o muro é contado, a coluna do lado é de quadradinhos, não de dias
+  nomes += some(texto(44, 23, 'pedreiros', { c: 'l', a: 'start', solto: true }), E.gente) + some(texto(mix(X(D), X(N.dias), suave(fase(E.passa, 0, 0.36))) + 8, 23, 'dias', { c: 'l', a: 'start', solto: true }), feito(0) * (1 - semDias)) + some(texto(X(D) + 8, 23, 'quadradinhos', { c: 'l', a: 'start', solto: true }), contando); // anda junto com a última coluna
   // o muro contado de 10 em 10, uma linha por vez; o último, 60, é o que vai para a conta
   const qt = { x: X(D) + 24, y: base(P - 1), l: 'n' };
-  N.dezenas.forEach((n, l) => { const op = fase(E.conta, l / P + 0.02, l / P + 0.1) * (1 - E.sai) * (l === P - 1 ? 1 : 1 - 0.45 * fase(E.conta, (l + 1) / P, (l + 1) / P + 0.08)); if (!op) return; if (l === P - 1) o += some(caixinha(qt.x, qt.y, n), op); nomes += some(texto(qt.x, base(l), n, { c: 'semh', solto: true }), op * (l === P - 1 ? deixa(E.total) : 1)); });
+  N.dezenas.forEach((n, l) => { const op = fase(E.conta, l / P + 0.02, l / P + 0.1) * (1 - E.sai) * (l === P - 1 ? 1 : 1 - 0.3 * fase(E.conta, (l + 1) / P, (l + 1) / P + 0.08)); if (!op) return; if (l === P - 1) o += some(caixinha(qt.x, qt.y, n), op); nomes += some(texto(qt.x, base(l), n, { c: 'semh', solto: true }), op * (l === P - 1 ? deixa(E.total) : 1)); });
   // a conta do muro: 6 · 10 = 60. O 6 sai da última linha e o 10, da última coluna
   const chega = (p, d, s) => (p >= 1 ? mao(d.x, d.y, s, { c: 'semh' }) : ''), lp = { x: 160, y: b, l: 'mao', dx: TN }, ld = { x: 200, y: b, l: 'mao', dx: TN }, lt = { x: 254, y: b, l: 'mao', dx: TN };
   o += some(caixinha(lp.x + TN, b) + caixinha(ld.x + TN, b, N.d), Math.min(1, E.vp * 12) * (1 - fase(E.sai, 0, 0.6))) + some(caixinha(lt.x + TN, b, N.total), E.sessenta);

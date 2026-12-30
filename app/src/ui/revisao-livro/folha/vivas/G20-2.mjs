@@ -21,7 +21,7 @@ export const roteiro = {
     { fala: 'Primeira bola [sen:azul]: {az} em {t}.', luz: { cAz: 1, cT: 1 }, move: { a1: V(1.3), a2: V(1.2, 'a1') } },
     { fala: ['Ela não volta.', { com: 'a3', t: ' Segunda [sen:azul]: {az2} em {t2}.' }], luz: { cAz: 1, cT: 1, sairam: 1 }, move: { sai: SAI(), a3: V(1.4, 'sai'), a4: V(1.3, 'a3'), saiB: SAI('a4') } },
     { fala: ['Uma **e** depois a outra:', { com: 'pa', t: ' multiplique.' }], luz: { sairam: 1 }, move: { pa: { ate: 1, em: 1, reto: true, conta: true } } },
-    { fala: ['As bolas voltam.', { com: 'l1', t: ' Uma [cos:laranja]: {la} em {t}.' }], luz: { cLa: 1, cT: 1 }, move: { volta: { ate: 1, em: 0.8, reto: true }, l1: V(1.2, 'volta'), l2: V(1.1, 'l1') } },
+    { fala: ['Outro caso.', { com: 'l1', t: ' Uma [cos:laranja]: {la} em {t}.' }], luz: { cLa: 1, cT: 1 }, move: { volta: { ate: 1, em: 0.8, reto: true }, l1: V(1.2, 'volta'), l2: V(1.1, 'l1') } },
     { fala: ['Outra [cos:laranja]:', { com: 'l3', t: ' {la2} em {t2}.' }, { com: 'pl', t: ' Dá {pl} em {pt}.' }], luz: { cLa: 1, cT: 1, sairam: 1 }, move: { sai2: SAI(), l3: V(1.3, 'sai2'), l4: V(1.2, 'l3'), sai3: SAI('l4'), pl: { ate: 1, em: 0.8, reto: true, conta: true, depois: 'sai3' } } },
     { fala: ['[sen:Duas azuis] **ou** [cos:duas laranja]:', { com: 's20', t: ' {soma} em {pt}.' }], luz: { res: 1 }, move: { volta2: { ate: 1, em: 0.8, reto: true }, s1: V(1, 'volta2'), s2: V(1, 's1'), s3: V(1, 's2'), s20: { ate: 1, em: 0.7, reto: true, conta: true, depois: 's3' }, fim: { ate: 1, em: 0.4, reto: true, depois: 's20' } } },
   ],
@@ -43,7 +43,7 @@ export const desenho = (H, E = linha.fim) => {
   const lugar = [0, 1, 2, 3, 4].map((i) => [X0 + 23 + 37 * i, yb - R - 2]);
   const ritmo = (p) => (p < 0.2 ? p * p / 0.4 : p > 0.8 ? 0.8 - (1 - p) ** 2 / 0.4 : p - 0.1) / 0.8; // arranca e para macio, e no meio anda sempre igual
   const anda = (de, p, f) => { // passos iguais ao longo do caminho
-    const em = (q) => [mix(de[0], f.x, q ** (de[0] > 200 ? 3 : 1.8)), f.y + (de[1] - f.y) * (1 - q) ** 3], P = Array.from({ length: 25 }, (_, i) => em(i / 24)), L = [0]; for (let i = 1; i < 25; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+    const em = (q) => [mix(de[0], f.x, q ** (de[0] > 170 ? 3 : 1.8)), f.y + (de[1] - f.y) * (1 - q) ** 3], P = Array.from({ length: 25 }, (_, i) => em(i / 24)), L = [0]; for (let i = 1; i < 25; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
     const falta = ritmo(p) * L[24]; let i = 1; while (i < 24 && L[i] < falta) i++; const r = (falta - L[i - 1]) / (L[i] - L[i - 1]); return [mix(P[i - 1][0], P[i][0], r), mix(P[i - 1][1], P[i][1], r)];
   };
   const saida = { 2: [E.sai * (1 - E.volta), 1], 1: [E.saiB * (1 - E.volta), 0], 4: [E.sai2 * (1 - E.volta2), 1], 3: [E.sai3 * (1 - E.volta2), 0] };
@@ -73,9 +73,9 @@ export const desenho = (H, E = linha.fim) => {
   caminho(y1, 'f-b1', [E.a1, E.a2, E.a3, E.a4], [N.az, N.t, N.az2, N.t2, N.pa], E.pa, 'sen', 'az');
   caminho(y2, 'f-b2', [E.l1, E.l2, E.l3, E.l4], [N.la, N.t, N.la2, N.t2, N.pl], E.pl, 'cos', 'la');
   // um caminho ou o outro: o 6 e o 2 vão para a soma
-  { const y = (y1 + y2) / 2, G = 514, d6 = cima(G - 20, y), d2 = cima(G + 20, y), ab = Math.min(1, E.s1 * 10);
+  { const y = (y1 + y2) / 2, G = 510, d6 = cima(G - 20, y), d2 = cima(G + 20, y), ab = Math.min(1, E.s1 * 10);
     voo += viaja(E.s1, cima(F3, y1), d6, N.pa, { sai: [30, 0], chega: [0, -34] }) + viaja(E.s2, cima(F3, y2), d2, N.pl, { sai: [68, 60], chega: [76, 30] }) + viaja(E.s3, baixo(F3, y2), baixo(G + 2, y), N.pt, { sai: [50, 0], chega: [0, 44] });
-    o += some(caixinha(F3 + TN, y2 + 24, N.pt) + caixinha(F3 + TN, y1 - 10) + caixinha(F3 + TN, y2 - 10), E.res * (1 - E.fim)) + some(caixinha(d6.x + TN, d6.y) + caixinha(d2.x + TN, d2.y), ab * (1 - E.fim)) + some(caixinha(G + 2 + TN, y + 24, N.pt), Math.min(1, E.s3 * 10) * (1 - E.fim)) + some(barra(G, y, 30), ab);
-    nomes += (E.s1 >= 1 ? cor2(d6.x, d6.y, N.pa, 'sen', E.fim) : '') + (E.s2 >= 1 ? cor2(d2.x, d2.y, N.pl, 'cos', E.fim) : '') + some(mao(G + 2, y - 10, '+', { c: 'semh' }), ab) + (E.s3 >= 1 ? mao(G + 2, y + 24, N.pt, { c: 'semh' }) : '') + some(sinal(G + 43, y, '=') + mao(G + 67, y - 10, N.soma, { c: 'semh' }) + barra(G + 67, y, 12) + mao(G + 69, y + 24, N.pt, { c: 'semh' }) + texto(G + 69, y - 38, 'cor igual', { c: 'l', solto: true }), fase(E.s20, 0, 0.35)); }
+    o += some(caixinha(F3 + TN, y2 + 24, N.pt) + caixinha(F3 + TN, y1 - 10) + caixinha(F3 + TN, y2 - 10), E.res * (1 - E.fim)) + some(caixinha(d6.x + TN, d6.y) + caixinha(d2.x + TN, d2.y), ab * (1 - E.fim)) + some(caixinha(G + 2 + TN, y + 24, N.pt), Math.min(1, E.s3 * 10) * (1 - E.fim)) + some(barra(G, y, 26), ab);
+    nomes += (E.s1 >= 1 ? cor2(d6.x, d6.y, N.pa, 'sen', E.fim) : '') + (E.s2 >= 1 ? cor2(d2.x, d2.y, N.pl, 'cos', E.fim) : '') + some(mao(G + 2, y - 10, '+', { c: 'semh' }), ab) + (E.s3 >= 1 ? mao(G + 2, y + 24, N.pt, { c: 'semh' }) : '') + some(sinal(G + 40.5, y, '=') + mao(G + 66, y - 10, N.soma, { c: 'semh' }) + barra(G + 66, y, 12) + mao(G + 68, y + 24, N.pt, { c: 'semh' }) + texto(G + 68, y - 38, 'cor igual', { c: 'l', solto: true }), fase(E.s20, 0, 0.35)); }
   return o + pts + nomes + voo;
 };

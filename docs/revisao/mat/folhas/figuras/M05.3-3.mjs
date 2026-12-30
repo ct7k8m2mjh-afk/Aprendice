@@ -17,9 +17,9 @@ export const roteiro = {
   momentos: [
     { fala: 'Tracejado: f(x) = x², vértice no {zero}.', luz: { tudo: 1 } },
     { fala: ['A curva sobe {k}:', { com: 'v1', t: ' é f(x) + {k}.' }], luz: { a1: 1 }, move: G(1) },
-    { fala: ['Vértice no {k}:', { com: 'v2', t: ' x − {k} dá {zero} ali.' }], luz: { a2: 1 }, move: G(2) },
-    { fala: ['Vértice no {menos}:', { com: 'v3', t: ' x + {k} dá {zero} ali.' }], luz: { a3: 1 }, move: G(3) },
-    { fala: ['A curva vira:', { com: 'g4', t: ' a altura troca de sinal.' }], luz: { a4: 1 }, move: { g4: { ate: 1, em: 1.6, reto: true }, a4: { ate: 0, em: 0.25, depois: 'g4', apos: 1 } } },
+    { fala: ['Vértice em x = {k}:', { com: 'v2', t: ' x − {k} dá {zero} ali.' }], luz: { a2: 1 }, move: G(2) },
+    { fala: ['Vértice em x = {menos}:', { com: 'v3', t: ' x + {k} dá {zero} ali.' }], luz: { a3: 1 }, move: G(3) },
+    { fala: ['A curva vira:', { com: 'g4', t: ' a altura troca de sinal.' }], luz: { a4: 1 }, move: { g4: { ate: 1, em: 1.6, reto: true }, a4: { ate: 0, em: 0.25, depois: 'g4', apos: 1.6 } } },
   ],
 };
 export const linha = monta(roteiro, numeros);
@@ -44,8 +44,9 @@ export const desenho = (H, E = linha.fim) => {
     const y = H - 40, ox = i === 2 ? cx + 13 : cx - (i === 3 && g > 0.5 ? 28 : 13); letras += some(texto(cx, H - 10, diz[i]), fase(g, 0.3, 0.6)) + some(texto(ox, y0 + 21, N.zero, { c: 'semh', solto: true }), i === 3 ? Math.max(1 - fase(g, 0, 0.2), fase(g, 0.85, 1)) : 1); // na última, a curva passa por cima do 0: ele sai e volta ao lado dela
     const cor = luz > 0 ? 'm semh' : 'm p semh', y21 = y0 + 21;
     if (i === 3) { // dois pontos na altura 1 descem para a altura −1, e o − entra na fórmula com eles
-      pts += [-1, 1].map((x) => some(ponto(X(x), Y(a * x * x), 'f-A', 4), luz)).join(''); letras += some(texto(cx + 27, Y(1) + 5, N.um, { c: 'semh', solto: true }), luz * (1 - fase(g, 0, 0.2))) + some(texto(cx + 30, Y(-1) + 5, '−1', { c: 'semh', solto: true }), luz * fase(g, 0.8, 1));
-      const op = fase(g, 0.4, 0.6); o += some(ret(cx - 28, y - 20, 15, 25, 'f-vez', 5), luz * op); letras += some(texto(cx - 20.4, y, '−', { c: cor, solto: true }) + texto(cx - 11.5, y, 'f(x)', { c: cor, a: 'start', solto: true }), op); continue;
+      pts += [-1, 1].map((x) => some(ponto(X(x), Y(a * x * x), 'f-A', 4), luz)).join(''); letras += some(texto(cx + 30, Y(1) + 5, N.um, { c: 'semh', solto: true }), luz * (1 - fase(g, 0, 0.2))) + some(texto(cx + 35, Y(-1) + 5, '−1', { c: 'semh', solto: true }), luz * fase(g, 0.62, 0.8));
+      const op = fase(g, 0.75, 0.95); // o − entra na fórmula depois de o −1 aparecer no gráfico
+      o += some(ret(cx - 28, y - 20, 15, 25, 'f-vez', 5), luz * op); letras += some(texto(cx - 20.4, y, '−', { c: cor, solto: true }) + texto(cx - 11.5, y, 'f(x)', { c: cor, a: 'start', solto: true }), op); continue;
     }
     // no gráfico: o número do eixo em que o vértice vai parar. Na primeira, a altura 2; nas outras duas, o x = 2 e o x = −2
     const alvo = i === 0 ? { x: cx + 35, y: Y(K) + 7, l: 'n' } : { x: i === 1 ? X(K) : X(-K) + 5, y: y21, l: 'n' }, largo = i === 2 ? 10 : 0, visto = Math.max(luz, g > 0 ? 1 : 0), marca = i === 2 ? texto(alvo.x + MEIO, alvo.y, `−${N.k}`, { c: 'semh', a: 'end', solto: true }) : texto(alvo.x, alvo.y, N.k, { c: 'semh', solto: true });
