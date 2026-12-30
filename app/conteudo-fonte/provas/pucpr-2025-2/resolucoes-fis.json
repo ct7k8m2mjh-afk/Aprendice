@@ -386,8 +386,8 @@
     "formulas": [
      "imagem real: p + p' = distância objeto-anteparo",
      "|A| = p'/p",
-     "plano sem atrito: a = g · sen θ",
-     "Torricelli: v² = v₀² + 2 · a · Δs"
+     "plano sem atrito: a = g × sen θ",
+     "Torricelli: v² = v₀² + 2 × a × Δs"
     ],
     "simbolos": [
      [
@@ -412,77 +412,71 @@
    "passos": [
     {
      "faz": "Ache a posição da lente",
-     "conta": "p + 3p = 100 cm → 4p = 100 → p = 25 cm",
-     "porque": "Imagem 3 vezes maior e real: p' = 3p, e os dois juntos somam a distância de 1 m até o anteparo.",
+     "conta": "p′/p = 3 → p′ = 3p | p + p′ = 100 → p + 3p = 100 → 4p = 100 → p = 25 cm",
+     "porque": "A imagem é o triplo do objeto, e os tamanhos seguem a razão das distâncias da imagem (p′) e do objeto (p) à lente. Objeto e anteparo distam 1 m = 100 cm.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o deslocamento",
-     "conta": "Δs = 25 − 9 = 16 cm → Δs = 0,16 m",
-     "porque": "Pela figura a lente parte a 9 cm do objeto; ela precisa descer até 25 cm dele.",
+     "faz": "Ache o deslocamento da lente",
+     "conta": "Δs = 25 − 9 → Δs = 16 cm → Δs = 0,16 m",
+     "porque": "Na figura, a lente parte a 9 cm do objeto e precisa chegar a 25 cm dele. Em metros, para combinar com g.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a aceleração",
-     "conta": "a = g · sen θ → a = 10 · 0,8 = 8 m/s²",
-     "porque": "Sem atrito, só a componente do peso ao longo do plano acelera a lente.",
+     "conta": "m × a = m × g × sen θ → a = g × sen θ → a = 10 × 0,8 → a = 8 m/s²",
+     "porque": "Sem atrito, a força resultante é a parte do peso ao longo do plano, m × g × sen θ. A massa cancela; g e sen θ vêm do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique Torricelli",
-     "conta": "v² = 0 + 2 · 8 · 0,16 → v² = 2,56 → v = 1,6 m/s",
-     "porque": "O enunciado não dá tempo; Torricelli liga velocidade e distância direto.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "v = 1,6 m/s → alternativa A",
-     "porque": "É o valor pedido, em módulo.",
+     "faz": "Ache a velocidade",
+     "conta": "v² = v₀² + 2 × a × Δs → v² = 0² + 2 × 8 × 0,16 → v² = 2,56 → v = √2,56 → v = 1,6 m/s",
+     "porque": "É a equação de Torricelli, que serve porque o tempo não foi dado. A lente parte do repouso: v₀ = 0. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1,6 m/s.",
-   "checagem": "Confira por energia: m · g · h = m · v²/2, com h = 0,16 · 0,8 = 0,128 m; v² = 2 · 10 · 0,128 = 2,56, v = 1,6 m/s. A massa cancela, por isso não é dada.",
+   "checagem": "Confira por energia: m × g × h = m × v²/2, com h = 0,16 × 0,8 = 0,128 m; v² = 2 × 10 × 0,128 = 2,56, v = 1,6 m/s. A massa cancela, por isso não é dada.",
    "erradas": {
-    "B": "Sai de usar a = g = 10 m/s², como queda livre: v = √(2 · 10 · 0,16) ≈ 1,79 m/s ≈ 1,8 m/s. No plano, só g · sen θ = 8 m/s² acelera.",
-    "C": "Sai de medir o deslocamento desde o objeto (0,25 m) em vez de desde a posição inicial (9 cm): v = √(2 · 8 · 0,25) = 2,0 m/s.",
-    "D": "Não confere: 2,5 m/s exigiria Δs = 2,5²/16 ≈ 0,39 m, lente a cerca de 48 cm do objeto, onde p' ≈ 52 cm e a imagem fica só cerca de 1,08 vez maior.",
+    "B": "Sai de usar a = g = 10 m/s², como queda livre: v = √(2 × 10 × 0,16) ≈ 1,79 m/s ≈ 1,8 m/s. No plano, só g × sen θ = 8 m/s² acelera.",
+    "C": "Sai de medir o deslocamento desde o objeto (0,25 m) em vez de desde a posição inicial (9 cm): v = √(2 × 8 × 0,25) = 2,0 m/s.",
+    "D": "Quem marca D para em v² = 2,56 e toma esse número como velocidade, perto de 2,5. Falta a raiz quadrada: v = √2,56 = 1,6 m/s.",
     "E": "Não confere: 3,2 m/s exigiria Δs = 3,2²/16 = 0,64 m, lente a 73 cm do objeto, onde p' = 27 cm e a imagem fica menor que o objeto."
    },
-   "armadilha": "Usar 25 cm como deslocamento: a lente não parte do objeto, parte de 9 cm dele.",
+   "armadilha": "Usar 25 cm como deslocamento leva à alternativa C (2,0 m/s). A lente não parte do objeto: parte a 9 cm dele e anda 16 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade da lente quando a imagem no anteparo é 3 vezes maior.",
-    "chave": "p = 25 cm → Δs = 0,16 m; a = 8 m/s²; v² = 2 · 8 · 0,16 → v = 1,6 m/s.",
+    "chave": "p = 25 cm → Δs = 0,16 m; a = 8 m/s²; v² = 2 × 8 × 0,16 → v = 1,6 m/s.",
     "cuidado": "Descontar os 9 cm iniciais e usar g sen θ, não g."
    }
   },
   "caminhos": [
    {
     "nome": "energia",
-    "ideia": "Altura descida 0,16 · sen θ = 0,128 m; v = √(2 · 10 · 0,128) = 1,6 m/s."
+    "ideia": "Altura descida 0,16 × sen θ = 0,128 m; v = √(2 × 10 × 0,128) = 1,6 m/s."
    }
   ],
   "quadro": [
    {
-    "linha": "p + 3p = 100 → p = 25 cm",
-    "nota": "imagem real 3 vezes maior"
+    "linha": "p′ = 3p",
+    "nota": "imagem triplicada"
    },
    {
-    "linha": "Δs = 25 − 9 = 16 cm = 0,16 m",
-    "nota": "a lente parte de 9 cm"
+    "linha": "p = 25 cm",
+    "nota": "a soma é 1 m"
    },
    {
-    "linha": "a = 10 · 0,8 = 8 m/s²",
-    "nota": "componente do peso ao longo do plano"
+    "linha": "Δs = 0,16 m",
+    "nota": "de 9 cm até 25 cm"
    },
    {
-    "linha": "v² = 2 · 8 · 0,16 = 2,56",
-    "nota": "Torricelli com v₀ = 0"
+    "linha": "a = 8 m/s²",
+    "nota": "peso ao longo do plano"
    },
    {
-    "linha": "v = √2,56 = 1,6 m/s",
-    "nota": "raiz"
+    "linha": "v = 1,6 m/s",
+    "nota": "equação de Torricelli"
    }
   ],
   "visual": null,
@@ -495,7 +489,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5ba9fd3e": {
   "n": "41",

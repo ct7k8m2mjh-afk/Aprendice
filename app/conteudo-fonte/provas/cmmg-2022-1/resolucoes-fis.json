@@ -263,7 +263,7 @@
     "texto": "A equação de Gauss liga a posição do objeto, a da imagem e a distância focal. Calcule a imagem antes e depois do movimento e subtraia. Como as distâncias estão em metros e as alternativas em centímetros, a conversão no fim é parte do trabalho.",
     "formulas": [
      "1/f = 1/p + 1/p′ (equação de Gauss)",
-     "p′ = p · f/(p − f)",
+     "p′ = (p × f)/(p − f)",
      "1 m = 100 cm"
     ],
     "simbolos": [
@@ -285,37 +285,31 @@
    "passos": [
     {
      "faz": "Ache a imagem com a pessoa a 6,0 m",
-     "conta": "1/1 = 1/6 + 1/p′ → 1/p′ = 1 − 1/6 = 5/6 → p′ = 6/5 = 1,20 m",
-     "porque": "Basta isolar 1/p′ na equação de Gauss e inverter no fim.",
+     "conta": "1/f = 1/p₁ + 1/p₁′ → 1/p₁′ = 1/f − 1/p₁ → 1/p₁′ = 1/1 − 1/6 → 1/p₁′ = 5/6 → p₁′ = 6/5 → p₁′ = 1,20 m",
+     "porque": "A equação de Gauss liga a distância focal (f) às distâncias do objeto (p₁) e da imagem (p₁′) até a lente. Do enunciado, f = 1,0 m e p₁ = 6,0 m.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a imagem com a pessoa a 5,0 m",
-     "conta": "1/1 = 1/5 + 1/p′ → 1/p′ = 1 − 1/5 = 4/5 → p′ = 5/4 = 1,25 m",
-     "porque": "Aproximar-se 1,0 m leva a pessoa de 6,0 m para 5,0 m da lente.",
+     "conta": "1/p₂′ = 1/f − 1/p₂ → 1/p₂′ = 1/1 − 1/5 → 1/p₂′ = 4/5 → p₂′ = 5/4 → p₂′ = 1,25 m",
+     "porque": "A pessoa se aproxima 1,0 m: p₂ = 6,0 − 1,0 = 5,0 m. A lente é a mesma, então f continua 1,0 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Subtraia e converta para centímetro",
-     "conta": "Δp′ = 1,25 − 1,20 → Δp′ = 0,05 m → 0,05 × 100 = 5 cm",
-     "porque": "O afastamento da imagem é a diferença entre as duas posições; as alternativas estão em cm.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "imagem se afasta 5 cm → C",
-     "porque": "O valor bate exatamente com a alternativa C.",
+     "faz": "Subtraia as duas posições",
+     "conta": "Δp′ = p₂′ − p₁′ → Δp′ = 1,25 − 1,20 → Δp′ = 0,05 m → Δp′ = 5 cm",
+     "porque": "O afastamento é a diferença entre as duas distâncias. Como 1 m tem 100 cm, 0,05 m são 5 cm: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — A imagem se afasta 5 cm da lente.",
    "checagem": "Confira o sentido: quando o objeto se aproxima do foco de uma convergente, a imagem real se afasta da lente; de fato p′ passou de 1,20 m para 1,25 m. E as duas imagens ficam um pouco além do foco (1,0 m), como se espera para um objeto distante.",
    "erradas": {
-    "A": "Não confere: 2 cm exigiria a imagem final a 1,22 m; com p = 5,0 m, 1/p′ = 1 − 1/5 = 4/5 dá p′ = 1,25 m.",
+    "A": "Não confere: 2 cm exigiria a imagem final a 1,22 m; com p₂ = 5,0 m, 1/p₂′ = 1 − 1/5 = 4/5 dá p₂′ = 1,25 m.",
     "B": "Não confere: 4 cm exigiria imagem final a 1,24 m; a equação de Gauss dá 1,25 m, ou seja, 5 cm de afastamento.",
-    "D": "Não confere: 6 cm exigiria imagem final a 1,26 m; com p = 5,0 m e f = 1,0 m, p′ = 5/4 = 1,25 m."
+    "D": "Não confere: 6 cm exigiria imagem final a 1,26 m; com p₂ = 5,0 m e f = 1,0 m, p₂′ = 5/4 = 1,25 m."
    },
-   "armadilha": "Achar que a imagem se move tanto quanto o objeto: a pessoa anda 1,0 m, mas a imagem só se desloca 5 cm.",
+   "armadilha": "Achar que a imagem anda tanto quanto a pessoa: daria 1,0 m = 100 cm, valor que nem aparece. É preciso calcular a imagem nas duas posições e subtrair.",
    "alerta": "",
    "essencial": {
     "pede": "Quanto a imagem se afasta da lente (f = 1,0 m) quando a pessoa vai de 6,0 m para 5,0 m.",
@@ -326,24 +320,20 @@
   "caminhos": [
    {
     "nome": "fórmula pronta",
-    "ideia": "p′ = p · f/(p − f): 6 · 1/5 = 1,20 m e 5 · 1/4 = 1,25 m; diferença de 5 cm."
+    "ideia": "p′ = (p × f)/(p − f): (6 × 1)/5 = 1,20 m e (5 × 1)/4 = 1,25 m; diferença de 5 cm."
    }
   ],
   "quadro": [
    {
-    "linha": "1/p′ = 1/f − 1/p",
-    "nota": "isola a imagem em Gauss"
-   },
-   {
-    "linha": "1/p′ = 1 − 1/6 = 5/6 → p′ = 1,20 m",
+    "linha": "p₁′ = 1,20 m",
     "nota": "pessoa a 6,0 m"
    },
    {
-    "linha": "1/p′ = 1 − 1/5 = 4/5 → p′ = 1,25 m",
+    "linha": "p₂′ = 1,25 m",
     "nota": "pessoa a 5,0 m"
    },
    {
-    "linha": "1,25 − 1,20 = 0,05 m = 5 cm",
+    "linha": "Δp′ = 5 cm",
     "nota": "afastamento da imagem"
    }
   ],
@@ -357,7 +347,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3c9b6c70": {
   "n": "45",
