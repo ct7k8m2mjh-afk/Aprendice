@@ -16,6 +16,7 @@ leigo (sonnet) → professor2 só com risco → corretor → AUDITOR (`sr3.py au
 confirma na web 3–4 fatos) → conferência só do que o auditor mudou → `final`/`aplica`/`registra` → commit → leigo novo nas
 falhas. As já revisadas de P01.1 e P01.2 passam pelo auditor no fim da matéria. Questões já revistas: `por-revisadas.json`
 (`sr3.py lote por <sub> 0` monta o próximo lote só com questões fora dessa lista).
+Para avisar à coordenação no fim de P02.3 (varredura): `pista` que cita a alternativa certa pela letra (Ped82bfe2, "Na C, o homem..."; procurar "na/em/alternativa + letra" no campo `pista`: 76 casos nas nove matérias, com falsos positivos; o aluno não vê esse campo hoje).
 Direitos (para o dono): o print de P8a92fa5 (Unesp 2022) tem marca d'água do Objetivo; o Texto 8 da UDESC (Pda751756) cita o Brasil Escola como fonte do próprio texto da prova (a resolução não cita o site).
 Print cortado (para a coordenação): P8a92fa5 (Unesp 2022 2ª fase q10, print do protótipo: falta a última linha da alternativa E, com o número do parágrafo; a resposta é a B, inteira; refazer pelo PDF oficial da Vunesp, bloqueado nesta sessão); ufu-2026/q/003.webp (P24cf47ff), a última linha da alternativa D sai cortada ao meio.
 Consertado em 30/12: UPE SSA3 2025 q1–q5, q7–q15 (texto gravado por página, com questões vizinhas; agora cada questão traz só os textos que cita) e UERJ 2021 q10. Mesmo defeito, em outras matérias: fmj-2021 q41–q43, q45, q47 (Inglês) e unicentro-2027 q16 (Sociologia).
