@@ -61,7 +61,7 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
     if (i === 0) o += some(seg(cx - 38, Y(K), cx, Y(K), 'f-pj'), visto);
     o += some(ret(alvo.x - 9.5 - largo, alvo.y - 20, 19 + largo, 25, 'f-vez', 5), luz); letras += some(i === 2 ? texto(alvo.x + 5.1, alvo.y, `−${N.k}`, { c: 'semh', a: 'end', solto: true }) : texto(alvo.x, alvo.y, N.k, { c: 'semh', solto: true }), visto * (i === 2 ? 1 : deixa(v)));
     const [pre, xk, pos] = [['f(x) +', cx + 33, ''], ['f(x −', cx + 24, ')'], ['f(x +', cx + 24, ')']][i];
-    letras += some(texto(xk - 11, f, pre, { c: cor, a: 'end', solto: true }) + (pos ? texto(xk + 10, f, pos, { c: cor, a: 'start', solto: true }) : ''), i === 0 ? fase(visto, 0.5, 1) : visto) + (v >= 1 ? texto(xk, f, N.k, { c: cor, solto: true }) : '');
+    letras += some(texto(xk - 11, f, pre, { c: cor, a: 'end', solto: true }) + (pos ? texto(xk + 8.5, f, pos, { c: cor, a: 'start', solto: true }) : ''), i === 0 ? fase(visto, 0.5, 1) : visto) + (v >= 1 ? texto(xk, f, N.k, { c: cor, solto: true }) : '');
     o += some(caixinha(xk, f), luz);
     if (i === 0) letras += some(texto(cx, f, 'f(x) = x²', { c: 'm semh', solto: true }), Math.max(E.chega, E.copia > 0 ? 1 : 0) * (1 - fase(Math.max(luz, g > 0 ? 1 : 0), 0, 0.5)));
     // por que ele para ali: com o número do vértice no lugar do x, o parêntese dá 0
