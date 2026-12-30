@@ -109,3 +109,5 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
   conferir se o ano da prova está certo.
 - P33a9d1ef (UPE SSA3 2026, S07.1, oficial D): professor e segundo professor às cegas marcaram D, com certeza média (o texto não cita
   ações interrompidas; as outras não tratam do que a questão pede). Mantida; a resolução diz isso ao aluno.
+- P9b2d07a5 (UEMG 2022 q32, S01.1): estava fora do ar por falta de gabarito. A banca só publicou o preliminar (C); o definitivo não foi
+  achado (busca de 30/12). Dois especialistas às cegas marcaram C, igual ao preliminar: entra com o gabarito do Aprendice.
