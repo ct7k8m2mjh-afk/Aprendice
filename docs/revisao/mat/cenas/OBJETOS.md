@@ -152,3 +152,5 @@ Peças, pedidos e recortes: `pecas/media/` (o recorte é o dos carros, que ainda
 A sequência, na ordem da vida (referência: a [livraria que mudou de endereço com uma corrente humana](https://www.npr.org/2018/10/30/662134671/how-do-you-move-a-bookstore-with-a-human-chain-book-by-book)): cinco amigos atrás do balcão com 7, 2, 6, 2 e 3 livros; cada um leva a própria pilha para o lugar dela, do menor ao maior; os dois com 2 livros levantam a mão (moda), depois o do meio (mediana); quem tem mais entrega livro por livro, de mão em mão, até todos terem 4; uma régua pousa em cima das cinco pilhas.
 
 A conta fica até o fim numa linha só: 2 + 2 + 3 + 6 + 7 = 20; média = 20 sobre 5 = 4 livros. O maior da figura é "4 livros"; depois a conta; depois o desenho; por último os rótulos e a frase.
+
+Antes de ir ao ar (30/12, revisor à parte): a seta de "Some todos" só entra com o 20, que é o que ela mostra; o fio claro saiu da gola e do alto do balcão (`pecas/media/sem-fio.py`), onde riscava o pescoço e as mãos; "amigos" não encosta mais na caixinha do 5; no tema escuro os braços têm o mesmo fio claro das outras peças.
