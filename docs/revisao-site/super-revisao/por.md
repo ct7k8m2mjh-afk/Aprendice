@@ -131,3 +131,41 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.2 (lote 42, fluxo novo) | 15 | 14 | 1 (P3373e7cf sem acerto pleno após 3 tentativas: a B extrapola o texto, questão discutível) | 1 |
 | P01.2 (lote 43, fluxo novo) | 15 | 13 | 2 (passaram na 2ª tentativa; P92847288 e P9e46b252 com gabarito discutível) | 2 |
 | P01.2 (lote 44, fluxo novo) | 15 | 11 | 4 (passaram na 2ª tentativa) | 0 |
+
+## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
+
+Dois professores resolveram cada questão às cegas, só pela imagem da prova. Critério: `docs/coordenacao/LEIA.md`, seção 1.
+Vale sobre qualquer "para o dono decidir" ou "gabarito discutível" escrito acima.
+
+Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem na próxima publicação):
+
+- P61c34dfc (ENEM 2020 q21, oficial B): os dois professores marcaram A, não a oficial B: a canção reúne teatro, música, artesanato, literatura, dança, personagens históricos e artistas, como diz a A, e a B também descreve o texto.
+- P6433066d (Fempar Medicina 2027 q4, oficial D): os dois professores marcaram E, não a oficial D: a vírgula pedida separa termos de mesma função, como em "purgantes, injeções"; na D ela marca um verbo omitido.
+- Pdee43955 (Fuvest 2025 q82, oficial D): os dois professores não chegaram à oficial D: nem Rubião nem Gonçalo se empenham em superar o atraso do país; Estratégia e Poliedro também contestaram a letra, e a Fuvest a manteve.
+- P802f008c (ITA 2023 q14, oficial B): os dois professores marcaram D, não a oficial B, e a resolução do Curso Objetivo também indica D: as aspas em "hora dele" separam a fala da personagem da voz do narrador.
+- P614d7f14 (PUC Minas Medicina 2022/2 q2, oficial A): nenhuma alternativa traz a tese do texto (o gasto militar deveria ir para alimentação, saúde e educação); a oficial A é só um dado usado no argumento.
+- Pca55c5af (UDESC 2023.2 q40, oficial C): os dois professores marcaram A, não a oficial C: em "a que não nasceu ainda", o "a" é pronome demonstrativo e núcleo do termo, não adjunto adnominal, e por isso a afirmativa V é falsa.
+- Pd5c729d0 (UDESC 2024.2 q48, oficial B): nenhuma alternativa traz a sequência certa (F, F, V, V, V): a oficial B conta como falsa a 3ª proposição, que é a crítica central da crônica.
+- P9c59e0ee (UECE 2020.2 – 2ª fase q10, oficial C): os dois professores marcaram B, não a oficial C: a 2ª estrofe do poema termina em ilusionismo e "mais nada", o contrário da beleza simples de que fala a C.
+- P33da8687 (UECE 2020.2 – 2ª fase q8, oficial B): os dois professores não chegaram à oficial B: ela conta como catacrese "o correio andou arisco", que é personificação; só a afirmativa I é segura, e não há essa alternativa.
+- P8fcbd41d (UECE 2021.1 – 2ª fase q17, oficial C): os dois professores marcaram D, não a oficial C: em "Entender essa dinâmica é o primeiro passo", a oração é o sujeito (subjetiva), e a D a chama de predicativa.
+- P21c3fe9b (UECE 2022.2 – 2ª fase q11, oficial B): os dois professores marcaram A, não a oficial B: as aspas em "muito robustos" marcam a fala de outra pessoa, a pesquisadora citada.
+- P803806ac (UEG 2024/1 q11, oficial C): os dois professores marcaram B (dualidade), não a oficial C (redundância): a obra põe em par a hora da razão e a hora do coração.
+- P71b86b2c (UEMA PAES 2021 q7, oficial D): duas alternativas defensáveis: o "Senão" do poema vale "do contrário", que a gramática classifica como alternância (E), e a oficial é a D, adversidade.
+- P92847288 (UFT 2024/1 q2, oficial A): pede a alternativa incorreta e há duas: a A (oficial) e a C, porque o texto diz que a contradição e o conflito são justamente negados ao velho.
+- P0445f0c3 (URCA 2023.2 q93, oficial B): duas respostas defensáveis: a oficial B (irrigação da fazenda) e a D (diminuição dos leitos dos rios), e o texto não diz qual delas afeta a comunidade citada.
+- P750336e1 (URCA 2025.2 q94, oficial A): duas alternativas certas: a oficial A descreve bem o sufixo -al, e a E descreve bem o sufixo -ção.
+- P56cd835f (URCA 2025.2 q98, oficial E): duas alternativas certas: a oficial E e a A trazem, as duas, a classe correta de todas as palavras; e duas palavras da E ("ainda" e "sem") nem aparecem no trecho.
+- Pc176f9c9 (Unifesp Medicina 2020 q2, oficial B): nenhuma alternativa bate com o texto: a oficial B atribui aos brasileiros a máscara da polidez, e o autor diz que o convívio brasileiro é "justamente o contrário da polidez".
+
+Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- Pa718264f (Cederj 2025.1 q1, A)
+- P3373e7cf (Fatec 2023/1 q23, B)
+- Pbc9765c (Fuvest 2019 q60, C)
+- Pe96d3de9 (Fuvest 2027 q8, D)
+- P138bebb9 (Mackenzie 2026/2 – julho q3, A)
+- P31e2fbca (PUC Minas Medicina 2027/1 q15, A)
+- P266a38b3 (PUC-Campinas 2022 q7, A)
+- P6bd0fd04 (UDESC 2025.1 q43, C): a C é a única sequência possível; o alerta já explica a ironia da 1ª proposição.
+- P9e46b252 (UFSM 2025 q105, A)

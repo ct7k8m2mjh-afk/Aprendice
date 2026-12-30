@@ -382,3 +382,25 @@ Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
 Sociologia para a SR-9.
+
+## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
+
+Dois professores resolveram cada questão às cegas, só pela imagem da prova. Critério: `docs/coordenacao/LEIA.md`, seção 1.
+Vale sobre qualquer "para o dono decidir" ou "gabarito discutível" escrito acima.
+
+Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem na próxima publicação):
+
+- Pe60e889f (Famerp 2020 q75, oficial C): nenhuma alternativa é correta: são 294.528 pares sem ordem (ou 589.056 com ordem); a oficial C, 392.448, conta com ordem os pares da mesma cor e sem ordem os de cores diferentes.
+- Pf829ea0b (Mackenzie 2022/2 q34, oficial B): nenhuma alternativa responde ao comando: a probabilidade de morar em bairro próximo e não usar transporte é 90 em 1000, ou 9%; a oficial B, um terço, é a probabilidade condicional.
+- Pb9eee94f (PUC-Campinas 2027 q27, oficial D): dados impossíveis: a conta dá y = 4π + 1, cerca de 13,57, mas o enunciado diz que os números estão em ordem crescente, o que exige y entre 16 e 20.
+- P6b132fc8 (Santa Casa 2023 q77, oficial C): dado errado no enunciado: a matriz inversa impressa não é a inversa da matriz dada; resolvendo o sistema, a soma é 67/118, que não está nas alternativas, e a oficial C, 50/59, só sai com a matriz errada.
+- P1c5351e6 (URCA 2024.2 q28, oficial A): dados impossíveis: raio e altura que cumprem a relação dada passam os dois de 3 cm, e a área total seria de pelo menos 381 cm², nunca os 50 cm² do enunciado.
+- P4db2bbce (URCA 2025.1 q23, oficial E): nenhuma alternativa é correta: o cosseno pedido é 3 sobre raiz de 10, cerca de 0,949; a oficial E vale 0,894, que é o cosseno de outro ângulo da figura.
+
+Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- Pd0e11906 (FMJ 2021 q13, A)
+- P6184f6e8 (PUCPR Medicina 2024/1 q33, D)
+- Pbf412c45 (UTFPR 2025 q47, B)
+- P12681577 (Unifor 2026.1 q13, C): a letra depende de ler os 30% sobre a área acumulada; o alerta já explica.
+- P0ef1d70b (Unitins 2025/1 q15, D)

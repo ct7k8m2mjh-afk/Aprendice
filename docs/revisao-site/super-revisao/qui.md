@@ -170,3 +170,33 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 - DADO Q08.1 a Q08.3 (detalhes em trabalho/qui-Q08.{1,2,3}-*.dados.json): Pdd923138 (OCR quebrado, mistura colunas), P6c562bf4 e Pc64a8371 (seta da equação perdida), P95734fd9 (letras soltas da coluna vizinha no print), P4731f5a6 (número da página colado na alternativa D), Pdeadd1bf ("Cℓ" virou "C\"" e "+" corrompido).
 - DADO Q08.4 a Q10.2 (detalhes em trabalho/qui-<sub>-<k>.dados.json; OCR quebrado, seta ou expoente perdidos, dados ou número de página colados na alternativa, "°" lido como zero): Q08.4: P15247b2 P0814f1f Pa7d7cf8d Pc8d11fd2 P5e340369 P2e239ea Pcc5e18a7 P84aa680d Pd2951d40 P4ff10dbf P6561fde9 Pfb442756 P7a6cea1c Pd09e960c; Q08.5: P224b1402 Paf9b43dc P8cb04fe6 P449a7d6f; Q08.6: P3fbdef4 P6f0a0d9e Pd72235f1 P61df06ea; Q08.7: P46cc7103 P7e6b930f P19be5b45 P2ca0cffa Pb2b6d654 P0d53ce80 Pb0af121e P33b5d811; Q09.1: P57aa2ca8; Q09.2: P5ce25a66 Pf467f0eb Pba76208d P76d4a361 P00010a8d; Q09.4: Pd18a4072 P0d56efd8 P24956485; Q09.5: Pf20fe5ca P937e230b Pb4c7ffea P7713647c Pbfd928b0 P2804c13c; Q10.1: P602bc634; Q10.2: P1d3f1c4b Pae0c806e.
 - DADO Q11.1 e Q11.2 (detalhes em trabalho/qui-<sub>-<k>.dados.json): Q11.1: P70465e68 P973210d0 P83789bcc P0a626e58 P009c6499 P458d9f3f Pcf68ef66 P84766bbc Pb0464697; Q11.2: Pf6ac882c P7cf80f5c P6a010095 P182745fc.
+
+## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
+
+Dois professores resolveram cada questão às cegas, só pela imagem da prova. Critério: `docs/coordenacao/LEIA.md`, seção 1.
+Vale sobre qualquer "para o dono decidir" ou "gabarito discutível" escrito acima.
+
+Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem na próxima publicação):
+
+- Pae0c806e (Cederj 2021.2 q40, oficial B): nenhuma alternativa é correta: a concentração pedida é 0,30 mol/L; a oficial B, 0,15, é a quantidade em mol nos 500 mL; o enunciado ainda dá ao manitol a fórmula da glicose.
+- P03aa1d35 (Famerp 2021 q51, oficial E): os dois professores marcaram A (Rutherford e Bohr), não a oficial E (Thomson e Bohr): a luz de cor característica vem dos níveis de energia de Bohr, montados sobre o átomo com núcleo de Rutherford; o modelo de Thomson não tem núcleo nem níveis.
+- Pdc97ad07 (UEA 2026 – Conhecimentos Gerais q76, oficial A): nenhuma alternativa é correta: com os potenciais dados, a diferença de potencial é 0,80 − 0,34 = +0,46 V, valor que não aparece; a oficial A traz +0,34 V.
+- P08362309 (UFAM PSC 2026 – 3ª etapa q37, oficial A): duas alternativas verdadeiras: a oficial A (separação dos plásticos pela densidade) e a E (a resistência depende das cadeias e das ligações cruzadas).
+- P4013ff98 (UFRR 2025 q62, oficial E): a oficial E contraria a Química: a conta neutraliza só os 4% ionizados do ácido fórmico (1.600 mol) e ignora os outros 38.400 mol; o pH real fica perto de 2,5, e a afirmação verdadeira seria a B.
+- P994714e6 (UFU 2025 q73, oficial B): duas alternativas verdadeiras: a oficial B e a C, porque muitos flavonoides e polifenóis são mesmo pouco solúveis em água.
+- P240c22a1 (UPE SSA3 2020 q55, oficial C): erro no enunciado: a estrutura do 1,8-cineol foi desenhada com um CH2 a menos; a molécula real é simétrica e não tem isômeros ópticos, o que torna falsa a afirmativa III, e não há alternativa só com II e V.
+- P5decffab (UPE SSA3 2020 q57, oficial B): nenhuma alternativa é correta: o decantado II tem PET e PVC, e o próprio texto manda o PET para hidrólise ou metanólise, não para a pirólise da oficial B.
+- Pe28a5b82 (UPE SSA3 2024 q61, oficial B): dado errado no enunciado: a tabela traz o alumínio com +1,66 V, e o valor real é −1,66 V; com ele o alumínio também serviria de metal de sacrifício, e não há alternativa com magnésio, zinco e alumínio.
+- P03ff24db (URCA 2024.1 q39, oficial A): duas alternativas certas: a oficial A (isomeria óptica) e a C (isomeria geométrica), porque o anel saturado da sertralina também tem as formas cis e trans.
+- P17b393ff (Unitins 2026/2 q29, oficial B): duas alternativas verdadeiras: a oficial B e a A, que descreve o mesmo calor saindo do sistema para as mãos do estudante.
+
+Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- Pdd800d60 (FCM-MG 2022/1 q36, C): os dois marcaram a C; o alerta já explica que a ligação real é coordenada, não íon-dipolo.
+- P29ce3ea3 (Fempar Medicina 2026 q51, C)
+- P7e979779 (PUC-SP 2025 q19, E)
+- P4e45bfaa (UDESC 2024.2 q71, C)
+- Pe719f30b (UEMA PAES 2020 q59, E)
+- P50c83f17 (UEMA PAES 2024 q56, C): a banca chama de empírica a fórmula molecular; não muda a letra, e o alerta já explica.
+
+Anuladas pela própria banca no gabarito oficial da URCA 2027.1, de 13/11/2026: Pdd1c6db5 (questão 37 (1º dia)), Pbda63ed6 (questão 36 (1º dia)).

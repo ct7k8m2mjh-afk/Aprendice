@@ -88,13 +88,17 @@ describe.skipIf(!montado)('questões anuladas pelo Aprendice (fora do site)', ()
     expect([...vistas].sort()).toEqual(Object.keys(LISTA).sort());
   });
 
-  it('URCA 2025.1: a anulada da banca (17, 35) e a do Aprendice (2) ficam fora; a prova segue com as outras', () => {
+  it('URCA 2025.1: anuladas da banca, do Aprendice e indisponíveis ficam fora, e as 120 da prova estão todas contadas', () => {
     const pub = ler<ProvaCompleta>(join(PUB, 'provas', 'urca-2025-1', 'prova.json'));
     expect(pub.fora?.anuladas).toEqual([17, 35]);
-    expect(pub.fora?.anuladas_aprendice).toEqual([2]);
-    expect(pub.questoes.some((q) => q.n === 2)).toBe(false);
+    // a lista do Aprendice cresce a cada revisão: a q2 (13/11/2026) tem de estar nela, e o resto sai da própria lista
+    const doAprendice = pub.fora?.anuladas_aprendice ?? [];
+    expect(doAprendice).toContain(2);
     // e as 5 indisponíveis (dono, 19/11/2026) também saem do simulado da prova inteira
     expect(pub.fora?.indisponiveis).toEqual([25, 26, 30, 37, 98]);
-    expect(pub.questoes).toHaveLength(112);
+    const fora = [17, 35, ...doAprendice, 25, 26, 30, 37, 98];
+    expect(new Set(fora).size).toBe(fora.length);
+    for (const n of fora) expect(pub.questoes.some((q) => q.n === n), `q${n}`).toBe(false);
+    expect(pub.questoes.length + fora.length).toBe(120);
   });
 });

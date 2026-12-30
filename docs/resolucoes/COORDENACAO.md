@@ -260,6 +260,10 @@ pelo id). Questão que muda de matéria sai dos `pendentes` do registro antigo p
   P2ea30ef7 e Pa2383034 estão certos no site.
 - UFRR 2025/2026: links do gabarito oficial pós-recursos achados (editais 97/24 e 93/25, anotados na `nota` das provas),
   mas editais.ufrr.br e web.archive.org não respondem daqui: letras não conferidas. Tentar de novo noutra rodada.
+  **30/12/2026:** a UFRR 2025 (Edital 97/24-CPV) e a URCA 2027.1 (gabarito de 13/11/2026) passaram do preliminar para o oficial, lido por
+  busca na web e gravado em `prova.json`. Consequências: entrou a UFRR 2025 q36 (`P58d32c58`, Física), com resolução nova e conferida; saíram as seis
+  que a URCA anulou (2, 10, 15, 36 e 37 do 1º dia e 57 do 2º); a UFRR 2025 q55 (`P523fcc4a`) continua "Questão indisponível", por
+  decisão do dono. UFRR 2026 (Edital 93/25-CPV): o site da banca derruba a conexão; segue com o gabarito do Aprendice.
 - Física P88f37147 (Fema, ITER): motivo final no registro (duas afirmativas falsas, sem errata): fica fora; dono decide.
 
 ## Caixa das sessões (dono, 13/11)
@@ -346,6 +350,11 @@ Uma sessão só para o dono pedir correções visuais, de escrita e de design: p
 registro `docs/revisao-site/atelie/REGISTRO.md`. Conta como uma das 4 sessões. De 27/11 a 09/12 houve uma sessão Ateliê. Desde
 09/12 as correções visuais são da Coordenação de design (`docs/coordenacao-design/`), e o que muda pixel só vai ao ar com o
 Sim do dono na página de aprovação. Desde 21/12 (dono): problema visual sem sessão responsável identificada vai para a sessão "Ateliê — correções visuais", que corrige e leva à página de aprovação.
+
+### Da super revisão para a coordenação geral (30/12/2026)
+- **Motor da resolução animada, dois defeitos de código** (detalhe em `docs/revisao-site/super-revisao/fis.md`, seção "Tela"): ele risca termo
+  que não se cancela (`P34d3dead`: em "0,1 × 200 × 10", o 0,1 sai riscado) e corta a última linha de passo comprido. O conteúdo está certo.
+- **As anuladas só saem do site na próxima publicação.** A última, de 30/12 às 12:39 UTC, é anterior a elas.
 
 ### Pedidos do dono vindos do Ateliê
 (o Ateliê escreve aqui o que é da coordenação: resoluções, gabaritos, classificação, provas)
