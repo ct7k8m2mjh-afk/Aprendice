@@ -1022,39 +1022,39 @@
    "pista": "Agrupe os vértices opostos dois a dois antes de desenhar qualquer vetor.",
    "passos": [
     {
-     "faz": "Some o par horizontal",
-     "conta": "+5Q (esq.) e +5Q (dir.) → campos iguais e opostos → 0",
-     "porque": "Duas cargas iguais a mesma distância anulam o campo no meio.",
+     "faz": "Anule o par horizontal",
+     "conta": "E = (k₀ × |q|)/ℓ² | +5Q e +5Q: campos iguais e opostos, soma 0",
+     "porque": "É a equação do campo elétrico de uma carga pontual. No hexágono regular, o centro está à distância ℓ (o lado) de todos os vértices. Cargas iguais em lados opostos criam campos que se anulam no centro.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os pares diagonais",
-     "conta": "−3Q (sup. dir.) com −4Q (inf. esq.) → efetiva +Q no vértice sup. dir. | −Q (sup. esq.) com −2Q (inf. dir.) → efetiva +Q no vértice sup. esq.",
-     "porque": "Cada par vale a carga efetiva q − q_oposta: −3 − (−4) = +1 e −1 − (−2) = +1.",
+     "faz": "Some os pares inclinados",
+     "conta": "par −3Q e −4Q: 4 − 3 = 1, rumo a −4Q | par −Q e −2Q: 2 − 1 = 1, rumo a −2Q",
+     "porque": "O campo aponta para a carga negativa. Em cada par, os dois campos estão na mesma reta, em sentidos opostos, e vence o da carga maior. A unidade é k₀Q/ℓ².",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os dois campos restantes",
-     "conta": "dois campos k₀Q/ℓ² apontando para baixo-esquerda e baixo-direita, com 60° entre eles → resultante k₀Q/ℓ² · √3, para baixo",
-     "porque": "Os vértices superiores formam 60° vistos do centro; as componentes horizontais se cancelam e as verticais somam 2 · cos 30° = √3.",
-     "tipo": "calcular"
+     "faz": "Ache o ângulo entre os dois restos",
+     "conta": "360°/6 = 60°",
+     "porque": "Os restos apontam para −4Q (embaixo, à esquerda) e −2Q (embaixo, à direita), dois vértices vizinhos. Os seis vértices dividem a volta em seis ângulos iguais.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Conclua",
-     "conta": "|E| = √3 · k₀Q/ℓ² → alternativa E",
-     "porque": "O campo resultante aponta para baixo, afastando-se das duas cargas efetivas positivas.",
+     "faz": "Some os dois restos",
+     "conta": "E = 2 × (k₀Q/ℓ²) × cos 30° → E = 2 × (k₀Q/ℓ²) × √3/2 → E = √3 × k₀Q/ℓ²",
+     "porque": "A soma aponta para baixo, no meio dos 60°, a 30° de cada resto. As partes horizontais se anulam, e cada resto contribui com a parte vertical, o módulo vezes cos 30° = √3/2. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — √3 · k₀Q/ℓ².",
    "checagem": "Por componentes, somando o campo dos seis vértices (−q na direção de cada vértice, em unidades de k₀Q/ℓ²): Ex = 0 e Ey = −√3 ≈ −1,73. O módulo é √3, o mesmo valor.",
    "erradas": {
-    "A": "1/3 · k₀Q/ℓ² não confere: as duas cargas efetivas valem Q cada e já dão um campo maior que k₀Q/ℓ² (√3 ≈ 1,73 vezes).",
-    "B": "1/2 · k₀Q/ℓ² não confere: a soma de dois vetores de módulo k₀Q/ℓ² com 60° entre eles é √3 vezes esse valor, não a metade.",
-    "C": "k₀Q/ℓ² é o campo de uma só carga efetiva; sairia de tomar 120° entre os dois vetores em vez de 60°.",
+    "A": "1/3 não confere: cada par inclinado já deixa um resto de k₀Q/ℓ², e os dois, a 60°, se reforçam. A soma tem de ser maior que k₀Q/ℓ²; 1/3 é menor.",
+    "B": "1/2 é o cos 60°: sai de projetar um dos restos com o ângulo entre eles e parar. Cada resto está a 30° da soma, e são dois: 2 × cos 30° = √3.",
+    "C": "k₀Q/ℓ² é o resto de um só par inclinado. Quem marca C para aí ou usa 120° entre os dois restos; eles apontam para vértices vizinhos, a 60°, e somam √3 vezes esse valor.",
     "D": "√2 · k₀Q/ℓ² sairia de somar os dois vetores como se fossem perpendiculares (Pitágoras); no hexágono o ângulo entre eles é 60°."
    },
-   "armadilha": "Os dois vetores restantes formam 60°, não 90°: a resultante é √3 vezes um deles, não √2.",
+   "armadilha": "Somar os dois restos por Pitágoras, como se formassem 90°, dá √2 e leva à D. No hexágono eles formam 60°, e a soma é √3 vezes um deles.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo do campo elétrico no centro do hexágono.",
@@ -1070,20 +1070,20 @@
   ],
   "quadro": [
    {
-    "linha": "+5Q e +5Q opostas → E = 0",
-    "nota": "par horizontal se anula"
+    "linha": "+5Q e +5Q: campos iguais e opostos, soma 0",
+    "nota": "par horizontal"
    },
    {
-    "linha": "−3Q − (−4Q) = +Q | −Q − (−2Q) = +Q",
-    "nota": "cargas efetivas nos vértices de cima"
+    "linha": "par −3Q e −4Q: 4 − 3 = 1, rumo a −4Q",
+    "nota": "em unidades de k₀Q/ℓ²"
    },
    {
-    "linha": "dois vetores de k₀Q/ℓ² a 60°",
-    "nota": "cada efetiva a distância ℓ"
+    "linha": "par −Q e −2Q: 2 − 1 = 1, rumo a −2Q",
+    "nota": "em unidades de k₀Q/ℓ²"
    },
    {
-    "linha": "E = 2 · (k₀Q/ℓ²) · cos 30° → E = √3 · k₀Q/ℓ²",
-    "nota": "as horizontais se cancelam"
+    "linha": "E = √3 × k₀Q/ℓ²",
+    "nota": "dois restos iguais a 60°"
    }
   ],
   "visual": null,
@@ -1096,7 +1096,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcd24efd6": {
   "n": "68",

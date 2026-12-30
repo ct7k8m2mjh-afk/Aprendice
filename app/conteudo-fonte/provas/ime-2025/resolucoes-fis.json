@@ -1864,33 +1864,33 @@
    "pista": "Ponha eixos na partícula pendurada e escreva cada força como componentes x e y antes de somar.",
    "passos": [
     {
-     "faz": "Liste as três forças na partícula",
-     "conta": "+q de cima: F₀ para baixo | −q à esquerda: F₀ para a esquerda | +q na diagonal: F₀/2 para fora, a 45°",
-     "porque": "Cargas iguais se repelem e opostas se atraem; a diagonal mede L√2, então a força dela é kq²/(2L²) = F₀/2.",
+     "faz": "Liste as forças na partícula pendurada",
+     "conta": "F = (k × |q₁| × |q₂|)/d² | +q de cima: F₀ = (k × q²)/L², para baixo | −q da esquerda: F₀, para a esquerda | +q da diagonal: (k × q²)/(L√2)² = F₀/2, para baixo e para a direita",
+     "porque": "É a lei de Coulomb, a força entre duas cargas à distância d. Cargas iguais se repelem; opostas se atraem. Chame de F₀ a força entre vizinhas de lado, à distância L. A diagonal do quadrado mede L√2, e (L√2)² = 2L².",
      "tipo": "localizar"
     },
     {
-     "faz": "Some as componentes horizontais",
-     "conta": "Fx = −F₀ + (F₀/2)·(√2/2) → Fx = −F₀·(1 − √2/4) ≈ −0,646 F₀",
-     "porque": "A atração da −q puxa para a esquerda e a parte horizontal da repulsão diagonal empurra para a direita.",
+     "faz": "Some as partes horizontais",
+     "conta": "F_x = F₀ − (F₀/2) × √2/2 → F_x = F₀ × (1 − √2/4)",
+     "porque": "A força da diagonal é inclinada: vale por uma parte horizontal e uma vertical. Como faz 45° com os lados, cada parte é o módulo vezes √2/2 (cos 45° = sen 45°). Na horizontal, −q puxa para a esquerda e a diagonal empurra para a direita: subtraem.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as componentes verticais",
-     "conta": "Fy = −F₀ − (F₀/2)·(√2/2) → Fy = −F₀·(1 + √2/4) ≈ −1,354 F₀",
-     "porque": "A repulsão da carga de cima e a parte vertical da diagonal apontam ambas para baixo.",
+     "faz": "Some as partes verticais",
+     "conta": "F_y = F₀ + (F₀/2) × √2/2 → F_y = F₀ × (1 + √2/4)",
+     "porque": "Na vertical, a carga de cima e a da diagonal empurram para baixo: somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o módulo da resultante",
-     "conta": "F² = F₀²·[(1 − √2/4)² + (1 + √2/4)²] → F² = F₀²·(2 + 2·(1/8)) = (9/4)·F₀² → F = (3/2)·F₀",
-     "porque": "Na soma dos quadrados, os termos cruzados ±√2/2 se cancelam e sobra 2 + 1/4 = 9/4.",
+     "faz": "Junte as duas partes por Pitágoras",
+     "conta": "R² = F_x² + F_y² → R² = F₀² × (1 − √2/2 + 1/8 + 1 + √2/2 + 1/8) → R² = (9/4) × F₀² → R = (3/2) × F₀",
+     "porque": "As partes são perpendiculares: a força total R é a hipotenusa. Ao abrir os quadrados, os termos com √2/2 se cancelam e sobra 2 + 1/4 = 9/4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale a tração à resultante",
-     "conta": "T = (3/2)·kq²/L²",
-     "porque": "A partícula está em equilíbrio: o fio puxa com força oposta e de mesmo módulo que a resultante elétrica.",
+     "faz": "Iguale à tração",
+     "conta": "T = R → T = (3/2) × (k × q²)/L²",
+     "porque": "A partícula está parada: o fio puxa com força igual e contrária à das cargas. A prova não dá a massa, e nenhuma alternativa tem m × g: o peso é desprezado. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1898,11 +1898,11 @@
    "checagem": "Direção: a tração tem componentes 0,646 F₀ para a direita e 1,354 F₀ para cima, ou seja, aponta para cima e para a direita, como o fio da figura. Unidade: kq²/L² é força (N), e o fator 1,5 fica entre 1,354 (só a vertical) e a soma dos módulos 2,5, como deve.",
    "erradas": {
     "A": "2 sai de somar os módulos das duas forças dos vizinhos de lado (F₀ + F₀) como se tivessem a mesma direção, esquecendo a diagonal; elas são perpendiculares.",
-    "B": "9/4 é F²/F₀², o quadrado da resultante: faltou tirar a raiz, √(9/4) = 3/2.",
+    "B": "9/4 é R²/F₀², o quadrado da resultante: faltou tirar a raiz, √(9/4) = 3/2.",
     "D": "(4 + √2)/4 = 1 + √2/4 é só a componente vertical da resultante; faltou compor com a horizontal 1 − √2/4.",
-    "E": "(2 + √2)/4 ≈ 0,854 não confere: é menor que a componente vertical sozinha, 1,354 F₀, e o módulo de um vetor nunca é menor que uma de suas componentes."
+    "E": "(2 + √2)/4 é 1/2 + √2/4: conta só a parte vertical e ainda usa F₀/2 para a carga de cima, que está à distância L e faz força F₀. Falta também a parte horizontal."
    },
-   "armadilha": "Parar numa componente ou somar módulos: as forças têm direções diferentes e precisam ser compostas.",
+   "armadilha": "Parar na parte vertical, 1 + √2/4 = (4 + √2)/4, leva à D. A resultante junta as partes vertical e horizontal por Pitágoras.",
    "alerta": "A questão não dá a massa da partícula; como nenhuma alternativa tem m·g, o peso é tratado como desprezível e a tração equilibra só as forças elétricas.",
    "essencial": {
     "pede": "A tração no fio que segura a carga pendurada em equilíbrio.",
@@ -1918,24 +1918,20 @@
   ],
   "quadro": [
    {
-    "linha": "F₀ = kq²/L²; diagonal: kq²/(2L²) = F₀/2",
-    "nota": "módulos das forças"
+    "linha": "F_x = F₀ × (1 − √2/4)",
+    "nota": "para a esquerda"
    },
    {
-    "linha": "Fx = −F₀ + (F₀/2)(√2/2) = −F₀(1 − √2/4)",
-    "nota": "soma horizontal"
+    "linha": "F_y = F₀ × (1 + √2/4)",
+    "nota": "para baixo"
    },
    {
-    "linha": "Fy = −F₀ − (F₀/2)(√2/2) = −F₀(1 + √2/4)",
-    "nota": "soma vertical"
+    "linha": "R² = (9/4) × F₀²",
+    "nota": "os termos com √2/2 se cancelam"
    },
    {
-    "linha": "F² = F₀²(2 + 1/4) = (9/4)F₀²",
-    "nota": "cruzados se cancelam"
-   },
-   {
-    "linha": "T = F = (3/2)·kq²/L²",
-    "nota": "tração equilibra"
+    "linha": "T = (3/2) × (k × q²)/L²",
+    "nota": "a tração equilibra"
    }
   ],
   "visual": null,
@@ -1956,7 +1952,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb9b4cfe3": {
   "n": "30",
@@ -1992,39 +1991,39 @@
    "pista": "Comece pela superfície: cos(3π/2) zera o termo com A, e o que sobra decide o raio.",
    "passos": [
     {
-     "faz": "Imponha campo contínuo na superfície",
-     "conta": "E(R) = A·cos(3π/2) + (2 − R)²/R − 1 = 0 → (2 − R)²/R − 1 = 0",
-     "porque": "Sem carga na superfície, o campo de dentro em r = R precisa igualar o de fora, que é zero; cos(3π/2) = 0 elimina o A.",
+     "faz": "Imponha campo zero na superfície",
+     "conta": "em r = R: A × cos(3π/2) + (2 − R)²/R − 1 = 0 → (2 − R)²/R − 1 = 0",
+     "porque": "Fora da esfera o campo é zero. A carga está espalhada pelo volume, sem camada na superfície, e por isso o campo não dá salto: em r = R ele também é zero. Trocando r por R, o ângulo fica 3π/2, cujo cosseno é 0, e o A some.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva para o raio",
-     "conta": "(2 − R)² = R → R² − 5R + 4 = 0 → R = 1 m ou R = 4 m",
-     "porque": "A observação R < 3 m descarta R = 4 m, então R = 1 m.",
+     "conta": "(2 − R)² = R → 4 − 4R + R² = R → R² − 5R + 4 = 0 | raízes: R = 1 m e R = 4 m",
+     "porque": "O −1 passa somando e o R passa multiplicando. As raízes têm soma 5 e produto 4. O enunciado diz R < 3 m: fica R = 1 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Imponha campo nulo no centro",
-     "conta": "E(0) = A·cos 0 + (2 − 0)²/R − 1 = 0 → A + 4/R − 1 = 0",
-     "porque": "No centro todas as direções radiais são equivalentes; um campo radial não nulo ali não teria direção definida.",
+     "faz": "Imponha campo zero no centro",
+     "conta": "em r = 0: A × cos 0 + (2 − 0)²/R − 1 = 0 → A + 4/R − 1 = 0",
+     "porque": "No centro, a carga é igual para todos os lados: nenhum sentido é preferido, e o campo é zero. cos 0 = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua R = 1 m",
-     "conta": "A + 4/1 − 1 = 0 → A = −3 V/m",
-     "porque": "Com o raio fixado pela superfície, sobra uma equação de primeiro grau em A.",
+     "conta": "A + 4/1 − 1 = 0 → A + 3 = 0 → A = −3 V/m",
+     "porque": "O 3 passa para o outro lado com sinal trocado. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — A = −3 V/m.",
    "checagem": "Com A = −3 e R = 1: E(0) = −3 + 4 − 1 = 0 e E(1) = −3·cos(3π/2) + 1 − 1 = 0. As duas condições fecham, e E = 0 fora da esfera é compatível com carga total nula.",
    "erradas": {
-    "A": "−2 não confere: com R = 1 m, E(0) = −2 + 4 − 1 = 1 V/m, campo não nulo no centro.",
-    "B": "2 não confere: E(0) = 2 + 4 − 1 = 5 V/m, campo não nulo no centro.",
+    "A": "−2 não confere: com R = 1 m, o campo no centro seria −2 + 4 − 1 = 1 V/m. Ali ele tem de ser zero, porque a carga é igual para todos os lados.",
+    "B": "2 não confere: com R = 1 m, o campo no centro seria 2 + 4 − 1 = 5 V/m. Ali ele tem de ser zero, porque a carga é igual para todos os lados.",
     "D": "3 sai do sinal trocado ao isolar A: de A + 4 − 1 = 0 escreveu A = 4 − 1 = 3; o certo é A = 1 − 4 = −3.",
     "E": "0 sai de usar a raiz R = 4 m: A = 1 − 4/4 = 0; mas a observação exige R < 3 m."
    },
-   "armadilha": "Esquecer que o campo tem de ser contínuo na superfície; é essa condição que fixa R = 1 m antes de achar A.",
+   "armadilha": "Ficar com a raiz R = 4 m dá A = 1 − 4/4 = 0 e leva à E. O enunciado exige R < 3 m, e só R = 1 m serve.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de A que torna o campo fisicamente possível.",
@@ -2040,20 +2039,20 @@
   ],
   "quadro": [
    {
-    "linha": "E(R) = 0 + (2 − R)²/R − 1 = 0",
-    "nota": "continuidade na superfície"
+    "linha": "(2 − R)²/R − 1 = 0",
+    "nota": "campo zero na superfície"
    },
    {
-    "linha": "R² − 5R + 4 = 0 → R = 1 m",
-    "nota": "R < 3 m descarta 4"
+    "linha": "raízes: R = 1 m e R = 4 m",
+    "nota": "R < 3 m deixa só 1 m"
    },
    {
-    "linha": "E(0) = A + 4/R − 1 = 0",
-    "nota": "campo nulo no centro"
+    "linha": "A + 4/R − 1 = 0",
+    "nota": "campo zero no centro"
    },
    {
-    "linha": "A = 1 − 4 = −3 V/m",
-    "nota": "isolar A"
+    "linha": "A = −3 V/m",
+    "nota": "com R = 1 m"
    }
   ],
   "visual": null,
@@ -2074,7 +2073,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P68243a65": {
   "n": "22",

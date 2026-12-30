@@ -779,26 +779,26 @@
    "passos": [
     {
      "faz": "Calcule a força da carga central",
-     "conta": "F0 = k·Q·Q/(12a)² = (1/12²) · kQ²/a², para baixo",
-     "porque": "A carga central está a 12a, bem abaixo da −Q, e a atrai ao longo da haste.",
+     "conta": "F = (k × |Q₁| × |Q₂|)/r² | F₀ = (k × Q × Q)/(12a)² → F₀ = (1/12²) × kQ²/a²",
+     "porque": "A lei de Coulomb dá a força entre duas cargas à distância r. Na figura, −Q está na borda do círculo de raio 12a, bem acima da carga central: r = 12a. Cargas de sinais opostos se atraem, então −Q é puxada para baixo, ao longo da haste.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a distância às laterais",
-     "conta": "r² = (5a)² + (12a)² = 169a² → r = 13a | cos θ = 12a/13a = 12/13",
-     "porque": "Triângulo 5-12-13; o cosseno com o eixo y é cateto vertical sobre hipotenusa.",
+     "faz": "Ache a distância até cada lateral",
+     "conta": "r² = (5a)² + (12a)² → r² = 169a² → r = 13a",
+     "porque": "A carga lateral está a 5a do centro, e a −Q, a 12a: são os catetos de um triângulo retângulo, e r é a hipotenusa (Pitágoras).",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as verticais das laterais",
-     "conta": "2 · kQ²/(13a)² · 12/13 = (24/13³) · kQ²/a², para baixo",
-     "porque": "As componentes horizontais das duas laterais são iguais e opostas e se cancelam.",
+     "faz": "Ache a parte vertical da força de uma lateral",
+     "conta": "cos θ = (12a)/(13a) → cos θ = 12/13 | F_v = kQ²/(13a)² × 12/13 → F_v = (12/13³) × kQ²/a²",
+     "porque": "θ é o ângulo entre a força e a haste; o cosseno é o cateto vertical dividido pela hipotenusa. Só a parte vertical comprime a haste: as horizontais das duas laterais são iguais e opostas e se anulam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some tudo e conclua",
-     "conta": "F = (1/12² + 24/13³) · kQ²/a² → alternativa A",
-     "porque": "A haste equilibra essa força para baixo empurrando a −Q para cima: está comprimida com essa intensidade.",
+     "faz": "Some tudo",
+     "conta": "F = F₀ + 2 × F_v → F = (1/12² + 24/13³) × kQ²/a²",
+     "porque": "São duas laterais: 2 × 12 = 24. As três cargas puxam −Q para baixo contra a haste, que fica comprimida com essa força. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -810,7 +810,7 @@
     "D": "10/13³ sai de projetar as duas laterais com o seno (5/13) em vez do cosseno: 2 · (1/13²) · (5/13).",
     "E": "12/13³ é a componente vertical de uma lateral só: (1/13²) · (12/13); faltou somar a segunda carga lateral."
    },
-   "armadilha": "Usar o seno 5/13 no lugar do cosseno 12/13, ou contar só uma carga lateral.",
+   "armadilha": "Projetar a força das laterais com 5/13 (o seno) no lugar de 12/13 (o cosseno) leva à D; contar só uma lateral leva à E.",
    "alerta": "",
    "essencial": {
     "pede": "A força de compressão na haste que segura a carga −Q.",
@@ -826,19 +826,19 @@
   ],
   "quadro": [
    {
-    "linha": "F0 = kQ²/(12a)² = (1/12²)·kQ²/a²",
-    "nota": "carga central, ao longo da haste"
+    "linha": "F₀ = (1/12²) × kQ²/a²",
+    "nota": "carga central"
    },
    {
-    "linha": "r² = (5a)² + (12a)² → r = 13a",
+    "linha": "r = 13a",
     "nota": "triângulo 5-12-13"
    },
    {
-    "linha": "Fy = 2 · kQ²/(13a)² · 12/13 → Fy = (24/13³)·kQ²/a²",
-    "nota": "horizontais se cancelam"
+    "linha": "F_v = (12/13³) × kQ²/a²",
+    "nota": "parte vertical de uma lateral"
    },
    {
-    "linha": "F = (1/12² + 24/13³)·kQ²/a²",
+    "linha": "F = (1/12² + 24/13³) × kQ²/a²",
     "nota": "força que comprime a haste"
    }
   ],
@@ -852,7 +852,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P87d03eea": {
   "n": "17",

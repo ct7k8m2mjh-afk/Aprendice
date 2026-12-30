@@ -436,7 +436,7 @@
     },
     {
      "faz": "Julgue a IV",
-     "conta": "IV: verdadeira",
+     "conta": "IV: ondas da mesma nota podem se cancelar: verdadeira",
      "porque": "As ondas saem juntas, mas podem percorrer distâncias diferentes. Se a diferença for de meia onda, uma empurra o ar enquanto a outra puxa, e elas se cancelam.",
      "tipo": "comparar"
     },
@@ -495,7 +495,7 @@
     "nota": "julgue a III"
    },
    {
-    "linha": "IV: verdadeira",
+    "linha": "IV: ondas da mesma nota podem se cancelar: verdadeira",
     "nota": "julgue a IV"
    },
    {
@@ -523,6 +523,7 @@
    "lote": "fis-0075"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -567,38 +568,44 @@
    "passos": [
     {
      "faz": "Calcule o campo entre as placas",
-     "conta": "E = 6·10⁵ V/1,5 m → E = 4·10⁵ V/m",
-     "porque": "Placas paralelas formam campo uniforme: tensão dividida pela distância.",
+     "conta": "E = U/d → E = (6 × 10⁵)/1,5 → E = 4 × 10⁵ V/m",
+     "porque": "Entre placas paralelas o campo elétrico é uniforme (igual em todo ponto) e vale a tensão U dividida pela distância d entre elas. Os dois valores vêm do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a força elétrica",
-     "conta": "F = 4,5·10⁻⁹ C·4·10⁵ V/m → F = 1,8·10⁻³ N",
-     "porque": "A força sobre a carga é q vezes o campo; 4,5 vezes 4 dá 18, e 10⁻⁹ vezes 10⁵ dá 10⁻⁴.",
+     "conta": "F = q × E → F = 4,5 × 10⁻⁹ × 4 × 10⁵ → F = 1,8 × 10⁻³ N",
+     "porque": "O campo é a força por coulomb; a força é a carga vezes o campo. 4,5 nC = 4,5 × 10⁻⁹ C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use o equilíbrio para achar o peso",
-     "conta": "tg θ = F/P → P = F/tg θ → P = 1,8·10⁻³/(0,8/0,6) = 1,35·10⁻³ N",
-     "porque": "Com θ medido da vertical, a força horizontal é o cateto oposto e o peso o adjacente; tg θ = 4/3.",
+     "faz": "Monte o equilíbrio",
+     "conta": "T × sen θ = F | T × cos θ = P → F/P = (sen θ)/(cos θ) → F/P = 0,8/0,6 → F/P = 4/3",
+     "porque": "T é a tração, a força do fio, e θ é o ângulo do fio com a vertical. A esfera está parada: a parte horizontal de T, oposta a θ, usa o seno e segura F; a vertical usa o cosseno e segura o peso P. Dividindo as duas igualdades, T some.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe o peso para massa em grama",
-     "conta": "m = 1,35·10⁻³/10 → m = 1,35·10⁻⁴ kg = 0,135 g",
-     "porque": "P = m·g; 1 kg = 1 000 g.",
+     "faz": "Isole o peso",
+     "conta": "P = F × 3/4 → P = 1,8 × 10⁻³ × 3/4 → P = 1,35 × 10⁻³ N",
+     "porque": "O P passa multiplicando, e o 4/3 passa para o outro lado invertido.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe do peso para a massa",
+     "conta": "P = m × g → m = P/g → m = (1,35 × 10⁻³)/10 → m = 1,35 × 10⁻⁴ kg → m = 0,135 g",
+     "porque": "O peso é a massa vezes a gravidade, g = 10 m/s² (dado). 1 kg = 1 000 g. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — a massa da esfera é 0,135 g.",
    "checagem": "Pela tração: T = F/sen θ = 1,8·10⁻³/0,8 = 2,25·10⁻³ N, e T·cos θ = 2,25·10⁻³·0,6 = 1,35·10⁻³ N, o mesmo peso. Ordem de grandeza: uma esfera pequena de décimos de grama é plausível.",
    "erradas": {
-    "B": "0,175 g não confere: exigiria tg θ = 1,8·10⁻³/(1,75·10⁻³) ≈ 1,03, mas tg θ = 0,8/0,6 ≈ 1,33.",
-    "C": "0,285 g não confere: exigiria tg θ ≈ 0,63, e o dado da prova dá tg θ ≈ 1,33.",
-    "D": "0,350 g não confere: exigiria tg θ ≈ 0,51, menos da metade de 0,8/0,6.",
-    "E": "0,420 g não confere: exigiria tg θ ≈ 0,43; com tg θ = 4/3 a massa é 0,135 g."
+    "B": "Sai de igualar o peso à força elétrica, sem usar o ângulo: (1,8 × 10⁻³)/10 dá 0,18 g, e 0,175 é a opção mais próxima. O certo é F/P = 4/3.",
+    "C": "Trocar seno por cosseno daria F/P = 0,6/0,8 e massa de 0,24 g; 0,285 é a opção mais próxima. Como θ é medido com a vertical, o seno fica com F e o cosseno, com P.",
+    "D": "0,350 g não confere: o peso seria 3,5 × 10⁻³ N, quase o dobro da força elétrica. A figura e os dados pedem o contrário: F é maior que P, na razão 4/3.",
+    "E": "0,420 g não confere: o peso seria 4,2 × 10⁻³ N, mais que o dobro da força elétrica. Com sen θ = 0,8 e cos θ = 0,6, F é maior que P."
    },
-   "armadilha": "Trocar sen e cos: θ é medido com a vertical, então a força elétrica horizontal é o cateto oposto e P = F/tg θ.",
+   "armadilha": "Trocar seno e cosseno dá 0,24 g e empurra para a C. O ângulo é medido com a vertical: o seno fica com a força horizontal, e o cosseno, com o peso.",
    "alerta": "",
    "essencial": {
     "pede": "A massa da esfera em equilíbrio entre as placas.",
@@ -614,20 +621,20 @@
   ],
   "quadro": [
    {
-    "linha": "E = 6·10⁵/1,5 = 4·10⁵ V/m",
+    "linha": "E = 4 × 10⁵ V/m",
     "nota": "campo uniforme"
    },
    {
-    "linha": "F = 4,5·10⁻⁹·4·10⁵ = 1,8·10⁻³ N",
+    "linha": "F = 1,8 × 10⁻³ N",
     "nota": "força elétrica"
    },
    {
-    "linha": "P = F/tg θ = 1,8·10⁻³/(4/3) = 1,35·10⁻³ N",
-    "nota": "equilíbrio"
+    "linha": "P = 1,35 × 10⁻³ N",
+    "nota": "equilíbrio da esfera"
    },
    {
-    "linha": "m = 1,35·10⁻³/10 = 1,35·10⁻⁴ kg = 0,135 g",
-    "nota": "peso em massa"
+    "linha": "m = 0,135 g",
+    "nota": "peso dividido por g"
    }
   ],
   "visual": null,
@@ -640,6 +647,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

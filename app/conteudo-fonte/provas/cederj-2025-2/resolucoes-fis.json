@@ -403,26 +403,26 @@
    "passos": [
     {
      "faz": "Posicione as cargas na reta",
-     "conta": "q1 ——d—— q2 ——d—— q3 (q3 a 2d de q1 e a d de q2)",
-     "porque": "Distância d de q2 e 2d de q1 só fecha com q3 do lado de fora, depois de q2.",
+     "conta": "ordem na reta: q1, q2, q3 | de q1 a q2: d | de q2 a q3: d | de q1 a q3: 2d",
+     "porque": "A distância entre q1 e q2 é d. Para q3 ficar a d de q2 e a 2d de q1, ela tem de estar do lado de fora, depois de q2.",
      "tipo": "localizar"
     },
     {
      "faz": "Decida os sinais",
-     "conta": "forças de q1 e q2 sobre q3: mesma direção → sentidos opostos só com sinais opostos",
-     "porque": "Do lado de fora, se q1 e q2 tivessem o mesmo sinal, as duas forças apontariam para o mesmo lado e se somariam.",
+     "conta": "q1 e q2 de sinais opostos",
+     "porque": "Para q3 ficar parada, as duas forças sobre ela têm de ser opostas. De q3, as duas cargas estão do mesmo lado: com sinais iguais, ambas puxariam ou ambas empurrariam. Uma precisa puxar e a outra empurrar.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Iguale os módulos",
-     "conta": "k·|q1|·|q3|/(2d)² = k·|q2|·|q3|/d² → |q1|/4 = |q2| → |q1| = 4|q2|",
-     "porque": "k, q3 e d² cancelam dos dois lados; sobra o fator 4 que vem de (2d)² = 4d².",
+     "faz": "Iguale os módulos das forças",
+     "conta": "F = (k × |q| × |q3|)/r² | (k × |q1| × |q3|)/(2d)² = (k × |q2| × |q3|)/d² → |q1|/(4d²) = |q2|/d² → |q1|/4 = |q2| → |q1| = 4|q2|",
+     "porque": "A equação é a lei de Coulomb, a força entre duas cargas à distância r; k é uma constante. As forças têm de ter o mesmo módulo. O k e o q3 aparecem dos dois lados e se cancelam, e depois o d². O 4 vem de (2d)² = 4d².",
      "tipo": "calcular"
     },
     {
      "faz": "Junte módulo e sinal",
-     "conta": "|q1| = 4|q2| e sinais opostos → q1 = −4q2 → alternativa D",
-     "porque": "O sinal de menos registra que as cargas são de sinais contrários.",
+     "conta": "q1 = −4q2",
+     "porque": "O sinal de menos registra que as cargas têm sinais contrários. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -431,9 +431,9 @@
    "erradas": {
     "A": "q1 = 2q2 sai de dois erros: não elevar a razão das distâncias ao quadrado (2 em vez de 4) e esquecer que os sinais precisam ser opostos fora do segmento.",
     "B": "Acerta o módulo, 4, mas com o mesmo sinal as duas forças sobre q3 apontam para o mesmo lado e se somam: não há equilíbrio fora do segmento.",
-    "C": "q1 = −2q2 tem o sinal certo, mas usa a razão das distâncias (2d/d = 2) sem elevar ao quadrado; em Coulomb a força cai com r²."
+    "C": "Quem marca C acerta o sinal, mas esquece o quadrado: como q1 está 2 vezes mais longe, daria 2 vezes a carga. A força cai com o quadrado da distância: 2² = 4."
    },
-   "armadilha": "Esquecer o quadrado da distância: q1 está a 2d, então precisa de 4 vezes a carga de q2, não 2 vezes.",
+   "armadilha": "Esquecer o quadrado da distância leva à C: q1 está 2 vezes mais longe, então precisa de 2² = 4 vezes a carga de q2.",
    "alerta": "",
    "essencial": {
     "pede": "A relação entre q1 e q2 para uma carga livre a d de q2 e a 2d de q1 ficar em repouso.",
@@ -449,24 +449,20 @@
   ],
   "quadro": [
    {
-    "linha": "q1 —— q2 —— q3",
-    "nota": "q3 fica fora, a d de q2 e 2d de q1"
+    "linha": "ordem na reta: q1, q2, q3",
+    "nota": "q3 fica fora do trecho entre as fixas"
    },
    {
-    "linha": "k·|q1|·q3/(2d)² = k·|q2|·q3/d²",
-    "nota": "forças com mesmo módulo"
-   },
-   {
-    "linha": "|q1|/4 = |q2|",
-    "nota": "k, q3 e d² cancelam"
+    "linha": "(k × |q1| × |q3|)/(2d)² = (k × |q2| × |q3|)/d²",
+    "nota": "forças de mesmo módulo"
    },
    {
     "linha": "|q1| = 4|q2|",
-    "nota": "o 4 passa multiplicando"
+    "nota": "(2d)² = 4d²"
    },
    {
-    "linha": "sinais opostos → q1 = −4q2",
-    "nota": "fora do segmento, uma puxa e a outra empurra"
+    "linha": "q1 = −4q2",
+    "nota": "sinais opostos"
    }
   ],
   "visual": null,
@@ -481,6 +477,7 @@
    "lote": "fis-0063"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
