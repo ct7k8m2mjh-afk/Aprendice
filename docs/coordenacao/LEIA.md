@@ -55,7 +55,9 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
 1. **Leia o que já se aprendeu**, na versão mais nova: `git fetch origin app-prototipo-completo && git show
    origin/app-prototipo-completo:docs/coordenacao/APRENDIZADOS.md` ("Como o dono decide", "Geral", "Falar com o dono" e a sua área).
 2. **Use a coisa como aluno:** abra a tela no ar (ou uma questão, um cartão do lote) e faça o que ele faria. Veja o que o dono já
-   respondeu sobre ela. Em trabalho visual, olhe 2 ou 3 referências boas, para reproduzir a ideia e nunca copiar (princípio 12).
+   respondeu sobre ela. Antes de fazer, busque referência nos conectores
+   (regra do dono, 29/12/2026, no `CLAUDE.md`): 21st para botão, componente, tela e comportamento; Nano Banana 2 para ilustração, traço
+   e textura; web para o jeito de ensinar. Reproduza a ideia, nunca copie (princípio 12), e diga na entrega qual ajudou.
 3. **Escreva 5 linhas na sua conversa e comece:**
    ```
    pedido: "<palavras do dono>" (cada verbo é uma entrega)

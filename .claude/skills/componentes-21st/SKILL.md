@@ -1,6 +1,6 @@
 ---
 name: componentes-21st
-description: Como usar componentes de interface do 21st.dev (servidor MCP "21st", ferramentas de busca de componentes React) como referência de estrutura e comportamento, construindo de novo no Aprendice. Use quando o dono pedir um componente do 21st.dev, ou quando uma tela nova precisar de um componente pronto (abas, cartões, menus, carrosséis, botões animados) como ponto de partida.
+description: Como usar componentes de interface do 21st.dev (servidor MCP "21st", ferramentas de busca de componentes React) como referência de estrutura e comportamento, construindo de novo no Aprendice. Use sempre, antes de criar qualquer botão, componente, tela ou funcionalidade nova (regra do dono, 29/12/2026), e quando o dono pedir um componente do 21st.dev.
 ---
 
 # Componentes do 21st.dev no Aprendice
