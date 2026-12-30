@@ -105,6 +105,29 @@ describe('Enter na correção passa as partes antes da próxima questão', () =>
     t.tecla('Enter');
     expect([onde, t.parte()]).toEqual(['/m/mat/q/PQ1', 'Parte 2 de 4']);
   });
+  it('também com o foco na aba, como fica para quem a abriu com o mouse', async () => {
+    const t = await abre();
+    t.tecla('A'); t.tecla('Enter'); await espera();
+    relogio += 1500;
+    const aba = [...t.el.querySelectorAll<HTMLElement>('.q-lado [role="tab"]')].find((b) => b.textContent?.trim() === 'Teoria')!;
+    act(() => { aba.click(); aba.focus(); });
+    t.tecla('Enter');
+    expect([onde, t.parte()]).toEqual(['/m/mat/q/PQ1', 'Parte 1 de 4']);
+  });
+  it('clique duplo em "Confirmar" não pula a correção: o segundo clique cai no botão que nasce no mesmo lugar', async () => {
+    const t = await abre();
+    act(() => { (t.el.querySelectorAll('[role="radio"]')[0] as HTMLElement).click(); });
+    act(() => t.el.querySelector<HTMLButtonElement>('.btn-conf')!.click());
+    relogio += 120;
+    // o navegador conta os cliques: o segundo de um clique duplo chega com detail 2, mesmo que o botão embaixo dele já seja outro
+    const clica = (b: HTMLElement, detail: number) => act(() => { b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail })); });
+    const proxima = () => t.el.querySelector<HTMLElement>('.q-cartao .btn-conf')!;
+    clica([...t.el.querySelectorAll<HTMLElement>('.pg-pe .btn')].pop()!, 2);
+    clica(proxima(), 2);
+    expect([onde, t.parte()]).toEqual(['/m/mat/q/PQ1', 'Parte 1 de 4']);
+    clica(proxima(), 1); // um clique novo, mesmo rápido, vale
+    expect(onde).toBe('/m/mat/q/PQ2');
+  });
   it('Enter segurado com o foco no botão do painel, ou no da próxima questão, não passa nada', async () => {
     const t = await abre();
     t.tecla('A'); t.tecla('Enter'); await espera();
