@@ -115,3 +115,5 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
   às culturas o que a frase citada diz dos meios de comunicação. Não foi possível abrir o artigo original de Santaella (rede bloqueada).
 - P87fad896 (Unesp 2024 meio de ano q58, S08.3, oficial B): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram D
   (o texto 2 leva ao fim da comunicação); a escolha pela B é de interpretação, sem fato conferível.
+- P71b0da42 (Unesp 2024 q58, L03.5, oficial C) e P94d98839 (Unioeste 2021 q40, L03.5, oficial E): na auditoria de Filosofia o auditor marcou D
+  às cegas nas duas; o professor tinha chegado à oficial nas duas. Mantidas.
