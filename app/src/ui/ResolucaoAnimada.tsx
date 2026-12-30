@@ -205,8 +205,16 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
     if (!animando) { vaiPara(atual + 1 >= n ? 0 : atual + 1); return; }
     setTocando((x) => !x);
   };
-  const anterior = () => { if (atual > 0) vaiPara(atual >= n ? n - 1 : atual - 1); };
-  const proximo = () => { if (atual >= 0 && atual < n - 1) vaiPara(atual + 1); };
+  // "reduzir movimento" no painel: nada toca, e as setas passam de folha em folha, cada uma já pronta (antes, com a resolução em
+  // mais de uma folha, só a última aparecia e não havia como ver os outros passos; 30/12/2026)
+  const porFolha = menos && !!encaixada;
+  const proxFolha = folhas.ini.filter((k) => k > ini);
+  const temAntes = porFolha ? ini > 0 : atual > 0, temDepois = porFolha ? proxFolha.length > 0 : atual >= 0 && atual < n - 1;
+  // ... e começa pela primeira folha, não pelo fim
+  const varias = folhas.ini.length > 1;
+  useLayoutEffect(() => { if (porFolha && varias) setAtual(folhas.ini[1] - 1); }, [rt, porFolha, varias]); // eslint-disable-line react-hooks/exhaustive-deps
+  const anterior = () => { if (!temAntes) return; if (porFolha) setAtual(ini - 1); else vaiPara(atual >= n ? n - 1 : atual - 1); };
+  const proximo = () => { if (!temDepois) return; if (porFolha) setAtual(proxFolha.length > 1 ? proxFolha[1] - 1 : n); else vaiPara(atual + 1); };
   const tudo = () => { ctl.current?.cancela(); setTocando(false); setAtual(n); };
   const trocaVel = () => {
     const v = VELS[(VELS.indexOf(vel) + 1) % VELS.length];
@@ -287,9 +295,9 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
   const rotVel = `${String(vel).replace('.', ',')}×`;
 
   return (
-    <section className={'ra' + (encaixada ? ' encaixada' : '')} aria-labelledby="ra-tit" ref={secao} onKeyDown={segura}>
+    <section className={'ra' + (encaixada ? ' encaixada' + (atual >= 0 ? ' aberta' : '') : '')} aria-labelledby="ra-tit" ref={secao} onKeyDown={segura}>
       <h3 id="ra-tit" className="cor-tit">Resolução animada</h3>
-      {!menos && (atual < 0 ? (
+      {(!menos || (porFolha && varias)) && (atual < 0 ? (
         <div className="ra-assistir">
           <button type="button" className="btn" onClick={comeca}><Icone nome="play" tam={18} />Assistir resolução</button>
           <span className="ra-ass-txt">{rotPasso}{conta ? ', escritos à mão na sua frente' : ', um de cada vez'}</span>
@@ -298,15 +306,15 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
       ) : (
         <><div ref={lugar} aria-hidden className="ra-ctl-lugar" />
         <div className="ra-ctl" ref={ctlRef} role="toolbar" aria-label="Controles da resolução animada">
-          <button type="button" className="ra-bt" onClick={alterna} aria-label={tocando && animando ? 'Pausar' : atual >= n ? 'Assistir de novo' : 'Tocar'}>
+          {!menos && <button type="button" className="ra-bt" onClick={alterna} aria-label={tocando && animando ? 'Pausar' : atual >= n ? 'Assistir de novo' : 'Tocar'}>
             <Icone nome={tocando && animando ? 'pausa' : 'play'} tam={15} /><span className="rot">{tocando && animando ? 'Pausar' : atual >= n ? 'De novo' : 'Tocar'}</span>
-          </button>
-          <button type="button" className="ra-bt ic" onClick={anterior} aria-disabled={atual <= 0} aria-label="Passo anterior" title="Passo anterior (←)"><Icone nome="esquerda" tam={17} /></button>
-          <button type="button" className="ra-bt ic" onClick={proximo} aria-disabled={atual < 0 || atual >= n - 1} aria-label="Próximo passo" title="Próximo passo (→)"><Icone nome="direita" tam={17} /></button>
-          <button type="button" className="ra-bt vel" onClick={trocaVel} aria-label={`Velocidade da escrita: ${rotVel}`} title="Velocidade da escrita">{rotVel}</button>
+          </button>}
+          <button type="button" className="ra-bt ic passo" onClick={anterior} aria-disabled={!temAntes} aria-label={porFolha ? 'Folha anterior' : 'Passo anterior'} title={porFolha ? 'Folha anterior' : 'Passo anterior (←)'}><Icone nome="esquerda" tam={17} /></button>
+          <button type="button" className="ra-bt ic passo prox" onClick={proximo} aria-disabled={!temDepois} aria-label={porFolha ? 'Próxima folha' : 'Próximo passo'} title={porFolha ? 'Próxima folha' : 'Próximo passo (→)'}><Icone nome="direita" tam={17} /></button>
+          {!menos && <button type="button" className="ra-bt vel" onClick={trocaVel} aria-label={`Velocidade da escrita: ${rotVel}`} title="Velocidade da escrita">{rotVel}</button>}
           <span className="ra-pp" aria-live="polite"><span className="longo">{rotPasso}</span><span className="curto" aria-hidden>{atual >= n ? `${n} de ${n}` : `${atual + 1} de ${n}`}</span></span>
-          {atual < n && <button type="button" className="ra-bt ic" onClick={tudo} aria-label="Ver o quadro final" title="Ver o quadro final"><Icone nome="lista" tam={16} /></button>}
-          <button type="button" className="ra-bt ic" onClick={comeca} aria-label="Recomeçar" title="Recomeçar"><Icone nome="repetir" tam={16} /></button>
+          {!menos && atual < n && <button type="button" className="ra-bt ic" onClick={tudo} aria-label="Ver o quadro final" title="Ver o quadro final"><Icone nome="lista" tam={16} /></button>}
+          {!menos && <button type="button" className="ra-bt ic" onClick={comeca} aria-label="Recomeçar" title="Recomeçar"><Icone nome="repetir" tam={16} /></button>}
         </div></>
       ))}
       <div className={'ra-folha' + (atual < 0 ? ' espera' : '') + (encaixada && folhas.rola.includes(ini) ? ' rola' : '')} ref={folha} tabIndex={encaixada && folhas.rola.includes(ini) ? 0 : undefined}>
