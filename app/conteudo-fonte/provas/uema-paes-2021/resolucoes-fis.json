@@ -150,45 +150,45 @@
    "pista": "Antes de qualquer conta, passe a carga para coulomb e o raio para metro.",
    "passos": [
     {
-     "faz": "Converta os dados para o SI",
+     "faz": "Converta os dados",
      "conta": "q = 2 µC = 2 × 10⁻⁶ C | R = 5 cm = 0,05 m",
-     "porque": "As fórmulas usam coulomb e metro.",
+     "porque": "As fórmulas pedem coulomb e metro. Micro (µ) é 10⁻⁶, e 100 cm são 1 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale força magnética e centrípeta",
-     "conta": "q · v · B = m · v²/R → v = q · B · R/m",
-     "porque": "A força magnética é a única força e aponta para o centro.",
+     "faz": "Iguale as duas forças",
+     "conta": "F magnética = q × v × B | F centrípeta = (m × v²)/R | q × v × B = (m × v²)/R",
+     "porque": "A primeira é a força do campo B na carga q com velocidade v perpendicular a ele. A segunda é a força para o centro que mantém a massa m num círculo de raio R. Aqui a força magnética faz esse papel, então são iguais.",
      "tipo": "calcular"
     },
     {
-     "faz": "Multiplique o numerador",
-     "conta": "2 × 10⁻⁶ × 8 × 10⁻⁵ × 0,05 = 8 × 10⁻¹²",
-     "porque": "Junte primeiro os números e as potências de dez.",
+     "faz": "Isole a velocidade",
+     "conta": "q × B = (m × v)/R → v = (q × B × R)/m",
+     "porque": "Um v cancela dos dois lados. R dividia e passa multiplicando; m multiplicava e passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Multiplique em cima",
+     "conta": "q × B × R = 2 × 10⁻⁶ × 8 × 10⁻⁵ × 0,05 = 8 × 10⁻¹²",
+     "porque": "B = 8,0 × 10⁻⁵ T é do enunciado. Números: 2 × 8 × 0,05 = 0,8. Potências: 10⁻⁶ × 10⁻⁵ = 10⁻¹¹. E 0,8 × 10⁻¹¹ = 8 × 10⁻¹².",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pela massa",
      "conta": "v = (8 × 10⁻¹²)/(2 × 10⁻¹⁷) = 4 × 10⁵ m/s",
-     "porque": "8/2 = 4 e 10⁻¹²/10⁻¹⁷ = 10⁵.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "v = 4 × 10⁵ m/s",
-     "porque": "É a alternativa A.",
+     "porque": "A massa 2 × 10⁻¹⁷ kg é do enunciado. 8/2 = 4 e, nas potências, −12 − (−17) = 5. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — 4 · 10⁵ m/s.",
+   "resposta": "Alternativa A — 4 × 10⁵ m/s.",
    "checagem": "Substitua de volta: m · v/(q · B) = (2 × 10⁻¹⁷ × 4 × 10⁵)/(2 × 10⁻⁶ × 8 × 10⁻⁵) = (8 × 10⁻¹²)/(1,6 × 10⁻¹⁰) = 0,05 m, o raio de 5 cm.",
    "erradas": {
-    "B": "Sai de não converter nada: 2 × 8 × 10⁻⁵ × 5/(2 × 10⁻¹⁷) = 4 × 10¹³, com a carga como 2 C e o raio como 5 m.",
-    "C": "Sai de esquecer o micro: 2 × 8 × 10⁻⁵ × 0,05/(2 × 10⁻¹⁷) = 4 × 10¹¹, com a carga como 2 C.",
-    "D": "Sai de ler µ como mili: 2 × 10⁻³ × 8 × 10⁻⁵ × 0,05/(2 × 10⁻¹⁷) = 4 × 10⁸.",
-    "E": "Sai de deixar o raio em centímetro: 2 × 10⁻⁶ × 8 × 10⁻⁵ × 5/(2 × 10⁻¹⁷) = 4 × 10⁷."
+    "B": "Sai de não converter nada: (2 × 8 × 10⁻⁵ × 5)/(2 × 10⁻¹⁷) = 4 × 10¹³, com a carga como 2 C e o raio como 5 m.",
+    "C": "Sai de esquecer o micro: (2 × 8 × 10⁻⁵ × 0,05)/(2 × 10⁻¹⁷) = 4 × 10¹¹, com a carga como 2 C.",
+    "D": "Sai de ler µ como mili: (2 × 10⁻³ × 8 × 10⁻⁵ × 0,05)/(2 × 10⁻¹⁷) = 4 × 10⁸.",
+    "E": "Sai de deixar o raio em centímetro: (2 × 10⁻⁶ × 8 × 10⁻⁵ × 5)/(2 × 10⁻¹⁷) = 4 × 10⁷."
    },
-   "armadilha": "Não converter µC para C e cm para m: cada esquecimento leva a uma alternativa errada.",
+   "armadilha": "Usar a carga como 2 C, sem converter o µ, leva à alternativa C (4 × 10¹¹). Deixar o raio em cm leva à E (4 × 10⁷).",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade da partícula na trajetória circular.",
@@ -204,24 +204,36 @@
   ],
   "quadro": [
    {
-    "linha": "q = 2 × 10⁻⁶ C | R = 0,05 m",
-    "nota": "SI"
+    "linha": "q = 2 µC = 2 × 10⁻⁶ C",
+    "nota": "micro é 10⁻⁶"
    },
    {
-    "linha": "q · v · B = m · v²/R",
-    "nota": "magnética = centrípeta"
+    "linha": "R = 5 cm = 0,05 m",
+    "nota": "100 cm = 1 m"
    },
    {
-    "linha": "v = q · B · R/m",
-    "nota": "isolando v"
+    "linha": "F magnética = q × v × B",
+    "nota": "campo na carga"
    },
    {
-    "linha": "(2 × 10⁻⁶ × 8 × 10⁻⁵ × 0,05)/(2 × 10⁻¹⁷)",
-    "nota": "substituindo"
+    "linha": "F centrípeta = (m × v²)/R",
+    "nota": "mantém o círculo"
    },
    {
-    "linha": "v = 4 × 10⁵",
-    "nota": "m/s"
+    "linha": "q × v × B = (m × v²)/R",
+    "nota": "a magnética faz o papel da centrípeta"
+   },
+   {
+    "linha": "q × B = (m × v)/R → v = (q × B × R)/m",
+    "nota": "isole v"
+   },
+   {
+    "linha": "q × B × R = 2 × 10⁻⁶ × 8 × 10⁻⁵ × 0,05 = 8 × 10⁻¹²",
+    "nota": "numerador"
+   },
+   {
+    "linha": "v = (8 × 10⁻¹²)/(2 × 10⁻¹⁷) = 4 × 10⁵ m/s",
+    "nota": "divida pela massa"
    }
   ],
   "visual": null,
@@ -236,6 +248,7 @@
    "lote": "fis-0044"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

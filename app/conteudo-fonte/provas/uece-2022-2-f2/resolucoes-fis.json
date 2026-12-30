@@ -1994,32 +1994,44 @@
    "pista": "Em repouso, há força magnética?",
    "passos": [
     {
-     "faz": "Repouso",
-     "conta": "qE = mA",
-     "porque": "Força magnética nula com v = 0.",
+     "faz": "Próton largado do repouso",
+     "conta": "F = m × a | q × E = m × A",
+     "porque": "A força resultante é massa vezes aceleração. Parado, o próton só sofre a força elétrica, q × E, pois a magnética exige velocidade. A aceleração A é do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Em movimento",
-     "conta": "qE + qvB = 3mA",
-     "porque": "Força magnética ao longo de x.",
+     "faz": "Próton lançado com velocidade v",
+     "conta": "q × E + q × v × B = m × 3A",
+     "porque": "Agora há também a força magnética, q × v × B (v é perpendicular a B). As duas somam: a aceleração cresceu para 3A na mesma direção e sentido.",
      "tipo": "calcular"
     },
     {
-     "faz": "Subtraia",
-     "conta": "qvB = 2mA = 2qE → E/B = v/2",
-     "porque": "É a alternativa B.",
+     "faz": "Ache a força magnética",
+     "conta": "q × v × B = 3 × m × A − m × A = 2 × m × A",
+     "porque": "Subtraia a força elétrica, que vale m × A pelo primeiro passo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Troque m × A por q × E",
+     "conta": "q × v × B = 2 × q × E → v × B = 2 × E",
+     "porque": "Pelo primeiro passo, m × A é igual a q × E. A carga q cancela dos dois lados.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole E/B",
+     "conta": "E/B = v/2",
+     "porque": "O B passa dividindo E, e o 2 passa dividindo v. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — v/2.",
    "checagem": "Pela razão das forças: F_m/F_e = (3mA − mA)/(mA) = 2 → qvB = 2qE → E/B = v/2.",
    "erradas": {
-    "A": "Sai de igualar qvB a qE, como se a força magnética fosse igual à elétrica: E/B = v.",
-    "C": "Não confere: E/B tem unidade de velocidade (m/s), e 1 é adimensional.",
-    "D": "Não confere: q/v não tem unidade de velocidade."
+    "A": "Quem marca A iguala a força magnética à elétrica: q × v × B = q × E dá E/B = v. Mas, com a aceleração em 3A, a elétrica responde por A e a magnética, por 2A: é o dobro.",
+    "C": "Quem marca C acha que campos que agem na mesma carga têm o mesmo valor, E = B. A força magnética também depende da velocidade: q × v × B = 2 × q × E dá E/B = v/2.",
+    "D": "Quem marca D deixa a carga na resposta. O q está nas duas forças e cancela: q × v × B = 2 × q × E dá E/B = v/2, sem q."
    },
-   "armadilha": "Esquecer que a força elétrica continua agindo no próton em movimento.",
+   "armadilha": "Achar que a força magnética é igual à elétrica leva à alternativa A (v). A aceleração foi de A para 3A: a parte magnética vale 2A, o dobro da elétrica.",
    "alerta": "",
    "essencial": {
     "pede": "A razão E/B.",
@@ -2035,16 +2047,28 @@
   ],
   "quadro": [
    {
-    "linha": "qE = mA",
-    "nota": "repouso"
+    "linha": "F = m × a",
+    "nota": "resultante"
    },
    {
-    "linha": "qE + qvB = 3mA",
-    "nota": "movimento"
+    "linha": "q × E = m × A",
+    "nota": "repouso: só a elétrica"
+   },
+   {
+    "linha": "q × E + q × v × B = m × 3A",
+    "nota": "as duas forças somam"
+   },
+   {
+    "linha": "q × v × B = 3 × m × A − m × A = 2 × m × A",
+    "nota": "tire a elétrica"
+   },
+   {
+    "linha": "q × v × B = 2 × q × E → v × B = 2 × E",
+    "nota": "q cancela"
    },
    {
     "linha": "E/B = v/2",
-    "nota": "B"
+    "nota": "isole a razão"
    }
   ],
   "visual": null,
@@ -2057,7 +2081,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P30bef38c": {
   "n": "89",
