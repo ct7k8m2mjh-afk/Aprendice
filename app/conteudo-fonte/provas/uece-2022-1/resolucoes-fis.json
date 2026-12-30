@@ -384,7 +384,7 @@
     },
     {
      "faz": "Troque f − p pela distância ao foco",
-     "conta": "|A| = f/|f − p| → |A| = f/x",
+     "conta": "|A| = f/(|f − p|) → |A| = f/x",
      "porque": "As barras querem dizer valor sem o sinal, que só diz se a imagem é direita ou invertida. O foco está a f do espelho e o objeto, a p: a diferença entre os dois é a distância x do objeto ao foco.",
      "tipo": "comparar"
     },
@@ -479,32 +479,38 @@
    "pista": "Com U fixa, a potência máxima ocorre com a menor ou a maior resistência?",
    "passos": [
     {
-     "faz": "Resistência da potência máxima",
-     "conta": "R = 40 Ω (mínima)",
-     "porque": "P = U²/R.",
+     "faz": "Ache a resistência da potência máxima",
+     "conta": "P = U²/R | R = 40 Ω",
+     "porque": "A tensão U é constante (enunciado), então use a potência com U e R: vem de P = U × i, com i = U/R. O R divide: a potência é máxima com a menor resistência do LDR, 40 Ω.",
      "tipo": "localizar"
     },
     {
-     "faz": "Tensão",
-     "conta": "U² = P × R = 0,1 × 40 = 4 → U = 2 V",
-     "porque": "Isola U.",
+     "faz": "Passe a potência para watt",
+     "conta": "P = 100 mW → P = 0,1 W",
+     "porque": "mW é miliwatt, a milésima parte do watt. O valor é do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Corrente",
-     "conta": "i = 2/40 = 0,05 A = 50 mA",
-     "porque": "É a alternativa B.",
+     "faz": "Ache a corrente ao quadrado",
+     "conta": "P = R × i² → i² = P/R → i² = 0,1/40 → i² = 0,0025",
+     "porque": "Agora P e R são conhecidos e falta a corrente i. Trocando U por R × i em P = U × i, sai P = R × i². O R passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire a raiz",
+     "conta": "i = √0,0025 → i = 0,05 A → i = 50 mA",
+     "porque": "0,05 × 0,05 = 0,0025. 1 A são 1000 mA. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 50 mA.",
    "checagem": "Direto por P = R × i²: i² = 0,1/40 = 0,0025 → i = 0,05 A = 50 mA.",
    "erradas": {
-    "A": "Sai de dividir a potência pela resistência sem tirar a raiz: 0,1/40 = 0,0025 A = 2,5 mA.",
-    "C": "Não confere: com 100 mA em 40 Ω, a potência seria 40 × 0,01 = 0,4 W, quatro vezes a máxima.",
-    "D": "Não confere: com 10 mA em 40 Ω, a potência seria 4 mW, não 100 mW."
+    "A": "Sai de esquecer a raiz: 0,1/40 = 0,0025, lido como 0,0025 A = 2,5 mA. Esse número é i². A corrente é a raiz dele: 0,05 A = 50 mA.",
+    "C": "100 é só o número da potência repetido. Com 0,1 A em 40 Ω, a potência seria 40 × 0,1² = 0,4 W, ou 400 mW, quatro vezes a máxima.",
+    "D": "Sai de tirar a raiz de 100 sem usar a resistência: √100 = 10. Com 10 mA em 40 Ω, a potência seria 40 × 0,01² = 0,004 W, ou 4 mW, e não 100 mW."
    },
-   "armadilha": "Esquecer a raiz: i² = P/R.",
+   "armadilha": "Esquecer a raiz: 0,1/40 = 0,0025 leva à alternativa A (2,5 mA). Esse número é a corrente ao quadrado.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente no LDR na potência máxima.",
@@ -521,15 +527,23 @@
   "quadro": [
    {
     "linha": "R = 40 Ω",
-    "nota": "mínima"
+    "nota": "menor resistência"
    },
    {
-    "linha": "U² = 0,1 × 40 = 4 → U = 2 V",
-    "nota": "tensão"
+    "linha": "P = 0,1 W",
+    "nota": "potência máxima"
    },
    {
-    "linha": "i = 2/40 = 50 mA",
-    "nota": "B"
+    "linha": "i² = 0,1/40",
+    "nota": "isola a corrente ao quadrado"
+   },
+   {
+    "linha": "i² = 0,0025",
+    "nota": "antes da raiz"
+   },
+   {
+    "linha": "i = 50 mA",
+    "nota": "corrente"
    }
   ],
   "visual": null,
@@ -542,7 +556,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc5dda67d": {
   "n": "45",
@@ -573,44 +590,38 @@
    "pista": "Qual o ângulo entre v e B? E para que lado a força elétrica empurra uma carga negativa?",
    "passos": [
     {
-     "faz": "Força magnética",
-     "conta": "F_m = |q|·v·B·sen 0° = 0",
-     "porque": "v paralela a B.",
+     "faz": "Calcule a força magnética",
+     "conta": "F_m = q × v × B × sen 0° = 0",
+     "porque": "A força magnética depende do ângulo entre a velocidade v e o campo B. O enunciado diz que os dois têm a mesma direção e sentido: ângulo 0°, e sen 0° = 0.",
      "tipo": "calcular"
     },
     {
-     "faz": "Força elétrica",
-     "conta": "q < 0 → F_e oposta a E",
-     "porque": "Carga negativa.",
+     "faz": "Ache a força elétrica",
+     "conta": "F_e = q × E | F_e no sentido oposto ao de E",
+     "porque": "O campo elétrico E empurra a carga q sempre, parada ou não. Carga positiva vai no sentido de E; o elétron é negativo e é empurrado ao contrário.",
      "tipo": "comparar"
     },
     {
-     "faz": "Em relação a v",
-     "conta": "E no sentido de v → F_e contra v",
-     "porque": "Força constante contra o movimento.",
+     "faz": "Compare com a velocidade",
+     "conta": "v no sentido de E | F_e contra v",
+     "porque": "A força aponta para trás do movimento: freia o elétron, sem tirá-lo da reta.",
      "tipo": "comparar"
     },
     {
-     "faz": "Movimento",
-     "conta": "reta, aceleração constante contra v",
-     "porque": "Uniformemente retardado.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "retilíneo e uniformemente retardado",
-     "porque": "Alternativa B.",
+     "faz": "Dê nome ao movimento",
+     "conta": "reta, freando com força constante",
+     "porque": "O campo é uniforme, então a força e a desaceleração não mudam: a velocidade cai sempre no mesmo ritmo, isto é, movimento uniformemente retardado. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — retilíneo e uniformemente retardado.",
    "checagem": "Compare com um próton: com carga positiva, a força elétrica seria no sentido de v e o movimento seria acelerado. O sinal negativo do elétron é o que inverte para retardado.",
    "erradas": {
-    "A": "Quem marca A vê que a força magnética é nula (v paralela a B) e para aí, esquecendo o campo elétrico: a força q·E sobre o elétron é constante, aponta contra v e o freia.",
+    "A": "Quem marca A vê que a força magnética é nula (v paralela a B) e para aí, esquecendo o campo elétrico: a força q × E sobre o elétron é constante, aponta contra v e o freia.",
     "C": "Quem marca C aplica a regra 'carga em campo magnético descreve círculo' sem olhar o ângulo: com v paralela a B, sen 0° = 0, a força magnética é nula e não há força centrípeta.",
     "D": "Sai de tratar o elétron como carga positiva: aí a força elétrica seria no sentido de v e o movimento seria acelerado."
    },
-   "armadilha": "Esquecer o sinal negativo do elétron e achar que ele acelera no sentido do campo.",
+   "armadilha": "Esquecer que o elétron é negativo leva à alternativa D (acelerado). A força elétrica nele é contrária ao campo e, aqui, contrária à velocidade.",
    "alerta": "",
    "essencial": {
     "pede": "O tipo de movimento do elétron.",
@@ -630,20 +641,28 @@
   ],
   "quadro": [
    {
-    "linha": "F_m = |q|·v·B·sen 0° = 0",
-    "nota": "v ∥ B"
+    "linha": "F_m = q × v × B × sen 0° = 0",
+    "nota": "ângulo 0° entre v e o campo"
    },
    {
-    "linha": "q < 0 → F_e oposta a E",
-    "nota": "elétron"
+    "linha": "F_e = q × E",
+    "nota": "força elétrica"
    },
    {
-    "linha": "F_e contra v → MRUV retardado",
-    "nota": "reta"
+    "linha": "F_e no sentido oposto ao de E",
+    "nota": "o elétron é negativo"
    },
    {
-    "linha": "Resposta: B",
-    "nota": "retilíneo e uniformemente retardado"
+    "linha": "v no sentido de E",
+    "nota": "enunciado"
+   },
+   {
+    "linha": "F_e contra v",
+    "nota": "freia"
+   },
+   {
+    "linha": "reta, freando com força constante",
+    "nota": "uniformemente retardado"
    }
   ],
   "visual": null,
@@ -656,7 +675,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf7a6973c": {
   "n": "39",
@@ -836,7 +858,7 @@
     },
     {
      "faz": "Substitua e simplifique",
-     "conta": "ΔEp = (g × R² × m)/(2R) → ΔEp = Rgm/2",
+     "conta": "ΔEp = (g × R² × m)/(2R) → ΔEp = (Rgm)/2",
      "porque": "Um R de cima cancela com o R de baixo. É a alternativa A.",
      "tipo": "concluir"
     }
@@ -884,7 +906,7 @@
     "nota": "troca G × M"
    },
    {
-    "linha": "ΔEp = Rgm/2",
+    "linha": "ΔEp = (Rgm)/2",
     "nota": "um R cancela"
    }
   ],

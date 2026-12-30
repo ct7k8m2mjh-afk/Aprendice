@@ -193,39 +193,39 @@
    "pista": "Imagine o pedaço de feixe que atravessa a seção num tempo Δt: que forma ele tem e quanto mede?",
    "passos": [
     {
-     "faz": "Ache o volume que atravessa em Δt",
-     "conta": "comprimento = v × Δt → V = A × v × Δt",
-     "porque": "Em Δt os elétrons avançam v·Δt; cabem num cilindro de base A e esse comprimento.",
+     "faz": "Ache o volume que passa em Δt",
+     "conta": "d = v × Δt | V = A × d → V = A × v × Δt",
+     "porque": "No tempo Δt, os elétrons andam a distância d, velocidade vezes tempo. O pedaço de feixe que atravessa a seção é um cilindro de base A e comprimento d. V é o volume dele.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a carga nesse volume",
-     "conta": "ΔQ = ρ × A × v × Δt",
-     "porque": "Densidade de carga é carga por volume; vezes o volume dá a carga que passou.",
+     "faz": "Ache a carga desse volume",
+     "conta": "Q = ρ × V → Q = ρ × A × v × Δt",
+     "porque": "Densidade de carga ρ é a carga em cada metro cúbico. Vezes o volume V, dá a carga Q que passou.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo tempo",
-     "conta": "I = (ρ × A × v × Δt)/Δt → I = ρ × A × v",
-     "porque": "O Δt de cima cancela com o de baixo: a corrente não depende do tempo escolhido.",
+     "conta": "I = Q/Δt → I = (ρ × A × v × Δt)/Δt → I = ρ × A × v",
+     "porque": "Corrente é a carga que passa dividida pelo tempo. O Δt de cima cancela com o de baixo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "I = C·ρ·A·v",
-     "porque": "A constante adimensional C não muda a unidade; a relação é a da alternativa B.",
+     "faz": "Ponha a constante",
+     "conta": "I = C × ρ × A × v",
+     "porque": "C é só um número, sem unidade (enunciado), e não muda a relação entre as letras. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — I = CρAv.",
    "checagem": "Unidades: ρ·A·v = (C/m³) × m² × (m/s) = C/s = A. As outras combinações não dão ampère (por exemplo, ρA²v dá C·m²/s), então só a B é dimensionalmente possível.",
    "erradas": {
-    "A": "Não confere: ρA²v tem unidade (C/m³) × m⁴ × (m/s) = C·m²/s, que não é ampère.",
-    "C": "Não confere: ρAv² tem unidade (C/m³) × m² × (m²/s²) = C·m/s², que não é ampère.",
-    "D": "Não confere: ρv/A tem unidade ((C/m³) × (m/s))/m² = C/(m⁴·s), que não é ampère.",
-    "E": "Não confere: ρA/v tem unidade ((C/m³) × m²)/(m/s) = C·s/m², que não é ampère."
+    "A": "Quem marca A conta a área duas vezes: uma pela seção, outra pelo volume. Ela entra uma vez só, no volume A × v × Δt. Pelas unidades, ρA²v daria coulomb × metro quadrado por segundo, não ampère.",
+    "C": "Quem marca C eleva a velocidade ao quadrado, como na energia cinética. Aqui v só diz quanto o feixe avança, v × Δt, e entra uma vez. ρAv² daria coulomb × metro por segundo ao quadrado, não ampère.",
+    "D": "Quem marca D pensa que a área maior espalha a carga e diminui a corrente. É o contrário: com a mesma densidade ρ, um feixe mais largo leva mais carga por segundo. A área multiplica.",
+    "E": "Quem marca E pensa que, com mais velocidade, os elétrons passam em menos tempo e a corrente cai. É o contrário: mais rápidos, mais elétrons atravessam a seção por segundo. A velocidade multiplica."
    },
-   "armadilha": "As cinco alternativas usam as mesmas letras; quem não testa a unidade escolhe pela aparência.",
+   "armadilha": "Lembrar do v² da energia cinética leva à C. Aqui a velocidade só mede quanto o feixe avança em Δt, e entra uma vez.",
    "alerta": "",
    "essencial": {
     "pede": "A relação entre a corrente do feixe, a área, a densidade de carga e a velocidade.",
@@ -242,19 +242,19 @@
   "quadro": [
    {
     "linha": "V = A × v × Δt",
-    "nota": "cilindro que atravessa em Δt"
+    "nota": "volume que passa em Δt"
    },
    {
-    "linha": "ΔQ = ρ × A × v × Δt",
-    "nota": "densidade × volume"
-   },
-   {
-    "linha": "I = (ρ × A × v × Δt)/Δt",
-    "nota": "corrente = carga/tempo"
+    "linha": "Q = ρ × A × v × Δt",
+    "nota": "carga nesse volume"
    },
    {
     "linha": "I = ρ × A × v",
-    "nota": "Δt se cancela → B"
+    "nota": "o Δt cancela"
+   },
+   {
+    "linha": "I = C × ρ × A × v",
+    "nota": "com a constante"
    }
   ],
   "visual": null,
@@ -269,6 +269,7 @@
    "lote": "fis-0064"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -430,7 +431,7 @@
     "texto": "A questão pede a afirmação FALSA. Em cada gráfico, o ponto em que a corrente zera no lado negativo de V é o potencial de corte, e ele depende só da energia do fóton, isto é, de λ. A altura do patamar é a corrente de saturação, que depende de quantos fótons chegam a M. O gráfico (4), sem corrente, é luz com λ acima do limiar do material.",
     "formulas": [
      "e · V0 = h·c/λ − W",
-     "λ ↑ ⇒ V0 ↓; λ ↓ ⇒ V0 ↑",
+     "se λ aumenta, V0 diminui; λ ↓ ⇒ V0 ↑",
      "patamar (saturação) ∝ número de fótons que chegam a M"
     ],
     "simbolos": [
@@ -462,7 +463,7 @@
     },
     {
      "faz": "Relacione V0 com λ",
-     "conta": "e · V0 = (h · c)/λ − W | λ ↑ ⇒ V0 ↓",
+     "conta": "e · V0 = (h · c)/λ − W | se λ aumenta, V0 diminui",
      "porque": "Pela equação de Einstein, a energia cinética máxima do elétron é a energia do fóton, (h · c)/λ, menos a função trabalho W (energia para soltá-lo do material); é ela que o potencial de corte freia (e · V0, e = carga do elétron). λ maior dá fóton de menos energia e elétrons mais lentos, que param com ddp menor.",
      "tipo": "comparar"
     },
@@ -474,7 +475,7 @@
     },
     {
      "faz": "Confirme que as outras são possíveis",
-     "conta": "A: só patamar ↓ | B: λ acima do limiar ⇒ I = 0 | D: λ abaixo do limiar ⇒ corrente | E: λ ↑ e A ↓",
+     "conta": "A: só o patamar diminui | B: λ acima do limiar, I = 0 | D: λ abaixo do limiar, há corrente | E: λ aumenta e A diminui",
      "porque": "Corrente zero em qualquer ddp, como em (4), quer dizer que nenhum elétron sai: o fóton tem menos energia que a função trabalho, o que acontece quando λ passa do limiar (λ longo demais). Com λ abaixo do limiar, volta a haver corrente. Todas as outras passagens respeitam essas regras; a única falsa é C.",
      "tipo": "concluir"
     }
@@ -507,7 +508,7 @@
     "nota": "corte depende só de λ"
    },
    {
-    "linha": "λ ↑ ⇒ V0 ↓",
+    "linha": "se λ aumenta, V0 diminui",
     "nota": "corte vai para perto da origem"
    },
    {
@@ -1161,39 +1162,45 @@
    "pista": "Antes da conta, conte em quais das duas superfícies a reflexão inverte a fase.",
    "passos": [
     {
-     "faz": "Conte as inversões de fase",
-     "conta": "ar → óleo: 1 < 3/2 inverte | óleo → água: 3/2 > 4/3 não inverte",
-     "porque": "A reflexão inverte a fase só quando a luz bate num meio de índice maior.",
-     "tipo": "comparar"
+     "faz": "Compare os dois reflexos",
+     "conta": "no óleo: índice sobe de 1 para 3/2, inverte | na água: índice cai de 3/2 para 4/3, não inverte",
+     "porque": "O verde forte vem do reforço entre a luz que reflete em cima do óleo e a que reflete embaixo, na água. Refletir num meio de índice maior inverte a onda (crista vira vale). Aqui só uma das duas inverte.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Ache o ângulo de refração no óleo",
-     "conta": "sen θ_r = sen 45°/1,5 → sen θ_r = 0,707/1,5 = 0,471 → cos θ_r = 0,882",
-     "porque": "A diferença de caminho dentro da película depende do cosseno do ângulo de refração.",
+     "faz": "Escreva a condição de reforço",
+     "conta": "2 × n × d × cos θ = λ/2",
+     "porque": "A luz de baixo vai e volta na espessura d, dentro do óleo de índice n: a diferença de caminho é 2 × n × d × cos θ, com θ o ângulo do raio dentro do óleo, medido da perpendicular à superfície. O n entra porque a luz é n vezes mais lenta no óleo; o cos θ, porque o raio vai inclinado. Como só uma onda inverteu, um atraso de meio λ faz crista cair com crista. É o menor atraso possível, por isso a menor espessura.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache o ângulo dentro do óleo",
+     "conta": "1 × sen 45° = n × sen θ → sen θ = 0,707/1,5 → sen θ = 0,471",
+     "porque": "É a lei de Snell, que liga os ângulos quando a luz muda de meio. O ar tem índice 1; o óleo, n = 3/2 = 1,5. sen 45° = 0,707 é valor de tabela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a condição de reforço de menor espessura",
-     "conta": "2 · 1,5 · d · 0,882 = λ/2 → d = 520/(4 · 1,5 · 0,882)",
-     "porque": "Com uma inversão só, o reforço pede (m + 1/2)·λ; a menor espessura vem de m = 0.",
+     "faz": "Ache o cosseno",
+     "conta": "cos²θ = 1 − sen²θ → cos²θ = 1 − 0,222 → cos²θ = 0,778 → cos θ = 0,882",
+     "porque": "Vem de sen² + cos² = 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule e compare",
-     "conta": "d = 520/5,29 → d ≈ 98 nm ≈ 100 nm",
-     "porque": "O valor mais próximo entre as alternativas é 100 nm.",
-     "tipo": "concluir"
+     "faz": "Calcule a espessura",
+     "conta": "d = λ/(4 × n × cos θ) → d = 520/(4 × 1,5 × 0,882) → d = 520/5,29 → d ≈ 98 nm",
+     "porque": "O 2 que divide λ passa multiplicando, e 2 × n × cos θ passa dividindo. λ = 520 nm é do enunciado. O valor mais próximo é 100 nm: alternativa C.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa C — cerca de 100 nm.",
    "checagem": "Caso extremo: sem película (d → 0) não haveria reforço; com cos θ_r < 1 a espessura tem de ser maior que λ/(4n) = 520/6 ≈ 87 nm, e 98 nm é.",
    "erradas": {
-    "A": "Não confere: com d = 40 nm, 2 · 1,5 · 40 · 0,882 ≈ 106 nm, menos que os 260 nm (λ/2) que o primeiro reforço exige.",
-    "B": "Sai de ignorar a inclinação (incidência normal, cos = 1): d = 520/(4 · 1,5) ≈ 86,7 nm, mais próximo de 90 nm.",
-    "D": "Sai de ignorar a inclinação e a inversão de fase: 2 · 1,5 · d = 520 dá d ≈ 173 nm, mais próximo de 160 nm.",
-    "E": "Sai de esquecer a inversão de fase no topo: 2 · 1,5 · d · 0,882 = 520 dá d ≈ 197 nm, perto de 200 nm."
+    "A": "Não confere: com d = 40 nm, 2 × 1,5 × 40 × 0,882 ≈ 106 nm, menos que os 260 nm (λ/2) que o primeiro reforço exige.",
+    "B": "Sai de ignorar a inclinação da luz, usando cos θ = 1: d = 520/(4 × 1,5) ≈ 86,7 nm, mais próximo de 90 nm.",
+    "D": "Sai de ignorar a inclinação e a inversão da onda: 2 × 1,5 × d = 520 dá d ≈ 173 nm, mais próximo de 160 nm.",
+    "E": "Sai de esquecer que o reflexo de cima inverte a onda: 2 × 1,5 × d × 0,882 = 520 dá d ≈ 197 nm, perto de 200 nm."
    },
-   "armadilha": "Supor inversão nas duas superfícies (ou em nenhuma): a água tem índice menor que o óleo, então só a reflexão do topo inverte, e o reforço pede meio λ.",
+   "armadilha": "Esquecer que um dos reflexos inverte a onda e exigir atraso de um λ inteiro leva à E (cerca de 197 nm). Com uma inversão só, o reforço pede meio λ.",
    "alerta": "",
    "essencial": {
     "pede": "A menor espessura de óleo que reforça o verde de 520 nm com luz a 45°.",
@@ -1209,20 +1216,20 @@
   ],
   "quadro": [
    {
-    "linha": "ar → óleo inverte | óleo → água não inverte",
-    "nota": "uma inversão só"
+    "linha": "2 × n × d × cos θ = λ/2",
+    "nota": "reforço com uma inversão"
    },
    {
-    "linha": "sen θ_r = 0,707/1,5 = 0,471 → cos θ_r = 0,882",
-    "nota": "Snell"
+    "linha": "sen θ = 0,471",
+    "nota": "lei de Snell"
    },
    {
-    "linha": "2 · 1,5 · d · 0,882 = 520/2",
-    "nota": "reforço com m = 0"
+    "linha": "cos θ = 0,882",
+    "nota": "ângulo no óleo"
    },
    {
-    "linha": "d = 520/(4 · 1,5 · 0,882) ≈ 98 nm",
-    "nota": "isola d"
+    "linha": "d ≈ 98 nm",
+    "nota": "perto de 100 nm"
    }
   ],
   "visual": null,
@@ -1235,7 +1242,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbe7e90cc": {
   "n": "23",
@@ -1279,33 +1289,45 @@
    "pista": "Descubra primeiro a velocidade do sangue na artéria a partir do Δf; a pressão vem depois.",
    "passos": [
     {
-     "faz": "Ache a velocidade do sangue pelo Doppler",
-     "conta": "f_reg = f · (v + v_a)/(v − v_a) → Δf ≈ 2 · v_a · f/v → v_a = v · Δf/(2f)",
-     "porque": "O sangue vem em sentido contrário à onda: aproxima-se como observador e como fonte refletora, por isso o fator 2; v_a muito menor que v permite desprezar v_a no denominador.",
+     "faz": "Siga a onda na ida",
+     "conta": "f_s = f × (v + v_a)/v",
+     "porque": "O sangue corre ao encontro da onda com velocidade v_a. A onda e ele se aproximam a v + v_a, em vez de v: o sangue recebe mais ondas por segundo nessa proporção. f_s é a frequência que ele recebe.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Siga a onda na volta",
+     "conta": "f_r = f_s × v/(v − v_a) → f_r = f × (v + v_a)/(v − v_a)",
+     "porque": "O sangue reflete andando atrás da onda: em 1 s ela avança v e ele v_a, e as ondas ficam apertadas em v − v_a. f_r é a frequência registrada pelo aparelho.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a velocidade do sangue na artéria",
+     "conta": "Δf = f_r − f → Δf = f × (2 × v_a)/(v − v_a) → Δf ≈ f × (2 × v_a)/v → v_a = (v × Δf)/(2 × f)",
+     "porque": "Ao subtrair f, sobra 2 × v_a no numerador. O enunciado diz que v_a é muito menor que v, então v − v_a ≈ v.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva Bernoulli entre artéria e coração",
-     "conta": "p_a + (1/2) · ρ · v_a² = p_c + (1/2) · ρ · v_c² → p_a − p_c = (1/2) · ρ · (v_c² − v_a²)",
-     "porque": "Na mesma altura não entra o termo ρ · g · h; a pressão troca com a energia cinética por volume.",
+     "faz": "Compare as pressões",
+     "conta": "p_a + (ρ × v_a²)/2 = p_c + (ρ × v_c²)/2 → p_a − p_c = (1/2) × ρ × (v_c² − v_a²)",
+     "porque": "É a equação de Bernoulli: num fluido na mesma altura, pressão mais energia de movimento por volume é constante. Artéria (a) e coração (c) estão na mesma altura; ρ é a densidade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Substitua v_a e marque",
-     "conta": "p_a − p_c = (1/2) · ρ · [v_c² − (v · Δf/(2f))²]",
-     "porque": "Basta trocar v_a pela expressão do Doppler.",
+     "faz": "Substitua v_a",
+     "conta": "p_a − p_c = (1/2) × ρ × [v_c² − ((v × Δf)/(2 × f))²]",
+     "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — (1/2) · ρ · [v_c² − (v · Δf/(2f))²].",
+   "resposta": "Alternativa C — (1/2) × ρ × [v_c² − (v × Δf/(2f))²].",
    "checagem": "Caso extremo: se o sangue da artéria estivesse parado, Δf = 0 e a diferença seria (1/2) · ρ · v_c², o próprio termo de energia cinética do coração. Teste numérico do Doppler: v = 1540 m/s, f = 2 MHz, v_a = 0,2 m/s dão Δf ≈ 519,5 Hz, e v · Δf/(2f) ≈ 0,2 m/s.",
    "erradas": {
-    "A": "Usa v_a = 2 · v · Δf/f, quatro vezes o valor certo: o fator 2 do Doppler duplo foi para o numerador em vez de dividir f.",
-    "B": "Esquece o 1/2 de Bernoulli: com Δf = 0 daria ρ · v_c², o dobro da energia cinética por volume (1/2) · ρ · v_c².",
-    "D": "Não confere: com Δf = 0 daria 2 · ρ · v_c², quatro vezes o termo de Bernoulli, e o v_a dentro do parêntese não tem o fator 2 do Doppler duplo.",
-    "E": "Não confere: com Δf = 0 daria ρ · v_c², o dobro do que Bernoulli prevê para a artéria parada."
+    "A": "Usa v_a = 2 × v × Δf/f, quatro vezes o valor certo: o fator 2 do Doppler duplo foi para o numerador em vez de dividir f.",
+    "B": "Esquece o 1/2 de Bernoulli: com Δf = 0 daria ρ × v_c², o dobro da energia cinética por volume (1/2) × ρ × v_c².",
+    "D": "Não confere: com o sangue da artéria parado, Δf = 0 e D daria 2 × ρ × v_c², quatro vezes o certo, (1/2) × ρ × v_c². O v × Δf/f dela, sem o 2, é o engano de contar só um efeito Doppler.",
+    "E": "Não confere: a velocidade v × Δf/(2 × f) está certa, mas o 2 na frente de v_c² sobra. Com Δf = 0, E daria ρ × v_c², o dobro do termo de Bernoulli, (1/2) × ρ × v_c²."
    },
-   "armadilha": "Esquecer que a reflexão dobra o Doppler: o sangue é observador e depois fonte, então Δf = 2 · v_a · f/v.",
+   "armadilha": "Pôr o 2 da reflexão no numerador leva à A. A onda sofre o efeito duas vezes, Δf ≈ 2 × v_a × f/v; ao isolar v_a, o 2 passa dividindo.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença de pressão entre artéria e coração a partir do Δf medido pelo ultrassom.",
@@ -1321,20 +1343,16 @@
   ],
   "quadro": [
    {
-    "linha": "f_reg = f · (v + v_a)/(v − v_a)",
-    "nota": "dois Doppler na reflexão"
+    "linha": "f_r = f × (v + v_a)/(v − v_a)",
+    "nota": "ida e volta"
    },
    {
-    "linha": "Δf ≈ 2 · v_a · f/v → v_a = v · Δf/(2f)",
-    "nota": "v_a muito menor que v"
+    "linha": "v_a = (v × Δf)/(2 × f)",
+    "nota": "sangue na artéria"
    },
    {
-    "linha": "p_a − p_c = (1/2) · ρ · (v_c² − v_a²)",
-    "nota": "Bernoulli, mesma altura"
-   },
-   {
-    "linha": "p_a − p_c = (1/2) · ρ · [v_c² − (v · Δf/(2f))²]",
-    "nota": "alternativa C"
+    "linha": "p_a − p_c = (1/2) × ρ × (v_c² − v_a²)",
+    "nota": "Bernoulli"
    }
   ],
   "visual": null,
@@ -1347,7 +1365,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pde75286a": {
   "n": "21",
@@ -1388,33 +1409,33 @@
    "pista": "Identifique na figura em paralelo com qual parte do potenciômetro fica a resistência do teste; depois pense no que um paralelo faz com a resistência dessa parte.",
    "passos": [
     {
-     "faz": "Monte o circuito equivalente",
-     "conta": "+12 V → R2 → cursor → (R1 // R3) → negativo",
-     "porque": "Na figura, R1 vai do cursor ao fio de baixo (negativo), R2 vai do cursor ao + da bateria, e R3 sai do cursor e desce ao mesmo fio de baixo.",
+     "faz": "Leia o circuito",
+     "conta": "R2 em série com o par R1 e R",
+     "porque": "R2 vai do cursor ao polo + da bateria. R1 vai do cursor ao polo negativo, e a resistência do teste (R, que é R3 ou R4) também: R1 e R estão em paralelo.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a tensão lida",
-     "conta": "V = 12·R1/(R1 + R2) → V = 12·(R1 // R)/(R2 + R1 // R)",
-     "porque": "O voltímetro lê a tensão no trecho de baixo do divisor; com a carga, esse trecho passa a ser R1 em paralelo com R.",
-     "tipo": "calcular"
+     "conta": "R_p = (R1 × R)/(R1 + R) | V = (12 × R_p)/(R2 + R_p)",
+     "porque": "R_p é a resistência do par em paralelo: produto dividido pela soma. O voltímetro mede a parte dos 12 V que fica nesse par; em série, a tensão se divide na proporção das resistências.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Compare os testes no gráfico",
-     "conta": "mesmo R1/R2: V(Teste 1) < V(Teste 2) → R1 // R3 < R1 // R4 → R3 < R4",
-     "porque": "Quanto menor o resistor em paralelo, menor o paralelo e menor a tensão. A curva do Teste 1 está abaixo da do Teste 2 em toda a faixa.",
+     "faz": "Compare os dois testes no gráfico",
+     "conta": "R3 < R4",
+     "porque": "Quanto menor R, menor R_p e menor V. A curva do Teste 1 (R3) está abaixo da do Teste 2 (R4) para o mesmo R1/R2. A afirmação A diz que R4 é a menor: falsa.",
      "tipo": "comparar"
     },
     {
-     "faz": "Teste as outras afirmações",
-     "conta": "A: R4 > R3 → falsa | B: i = V/R maior em R3 → falsa | C: sem carga, V = 6 V em R1/R2 = 1, perto do Teste 2 → falsa | E: razão → 1 no fim do gráfico → falsa",
-     "porque": "Cada afirmação é confrontada com o circuito equivalente e com a forma das curvas.",
+     "faz": "Teste B, C e E",
+     "conta": "sem R: V = (12 × R1)/(R1 + R2) → V = 12/2 = 6 V",
+     "porque": "B diz que passa menos corrente em R3: falsa, pois com R menor a corrente total aumenta e uma parte maior dela passa por R. C: sem R e com R1 = R2, V seria 6 V, perto do Teste 2 (cerca de 5,5 V) e longe do Teste 1: falsa. E diz que a razão é constante, mas as curvas se juntam à direita: falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conclua pela curva mais baixa",
-     "conta": "curva com R3 (Teste 1) abaixo da curva com R4 (Teste 2) para a mesma abscissa",
-     "porque": "É o que a alternativa D afirma.",
+     "faz": "Confira a D",
+     "conta": "V com R3 < V com R4",
+     "porque": "Para a mesma abscissa, a resistência menor dá sempre a tensão menor, também quando se usa R1/R3 e R1/R4. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1422,11 +1443,11 @@
    "checagem": "Teste com números: potenciômetro de 1 000 Ω e cursor no meio (R1 = R2 = 500 Ω). Sem carga, V = 6 V. Com R = 100 Ω, V = 1,71 V; com R = 10 Ω, V = 0,23 V. O resistor menor puxa a tensão para baixo, como o Teste 1.",
    "erradas": {
     "A": "É o contrário: a curva do Teste 2 fica acima, então o paralelo com R4 é maior e R4 > R3.",
-    "B": "Não confere: a corrente no resistor do teste é i = 12·R1/(R2·(R1 + R) + R1·R), que cresce quando R diminui. Como R3 < R4, passa mais corrente em R3, e não menos.",
-    "C": "Sem R3 e R4, V = 12·R1/(R1 + R2): em R1/R2 = 1 dá 6 V, enquanto o Teste 1 está perto de 0 V e o Teste 2 perto de 5,5 V. A curva aberta fica junto da do Teste 2.",
-    "E": "Não é constante: com potenciômetro de 1 000 Ω, R3 = 10 Ω e R4 = 100 Ω, a razão chega a cerca de 7,4 e cai para 1,09 no fim do gráfico."
+    "B": "Quem marca B vê a tensão menor no Teste 1 e conclui que a corrente também é menor. Mas R3 é menor que R4: a corrente total aumenta, e uma parte maior dela passa por R3.",
+    "C": "Quem marca C acha que tirar o resistor baixa a tensão, como no Teste 1. Sem R3 e R4, V = (12 × R1)/(R1 + R2): em R1/R2 = 1 dá 6 V. Ali o Teste 1 está perto de 0 V e o Teste 2, de 5,5 V.",
+    "E": "A razão não é constante. No gráfico, em R1/R2 = 10 o Teste 2 dá cerca de 10,5 V e o Teste 1, pouco mais de 1 V; em R1/R2 = 10⁴ os dois estão perto de 12 V, e a razão é quase 1."
    },
-   "armadilha": "Achar que a curva mais baixa vem do resistor maior: o resistor em paralelo com R1 'puxa' a tensão para baixo tanto mais quanto MENOR ele for.",
+   "armadilha": "Achar que a curva mais baixa é a do resistor maior leva à A. É o contrário: ligado em paralelo com R1, o resistor menor abaixa mais a tensão.",
    "alerta": "A alternativa D chama as curvas de 'V × R1/R3' e 'V × R1/R4', mas o gráfico tem abscissa R1/R2. A leitura que a banca aceita é: a curva do teste com R3 fica abaixo da do teste com R4 para a mesma abscissa. Mesmo tomando a abscissa literalmente como R1/R3 e R1/R4, a curva com R3 continua abaixo; o gabarito D se mantém.",
    "essencial": {
     "pede": "Qual afirmação sobre os dois testes do potenciômetro com carga é verdadeira.",
@@ -1442,20 +1463,16 @@
   ],
   "quadro": [
    {
-    "linha": "V = 12·R1/(R1 + R2)",
-    "nota": "divisor sem carga"
+    "linha": "V = (12 × R_p)/(R2 + R_p)",
+    "nota": "tensão no par em paralelo"
    },
    {
-    "linha": "R1 → R1 // R = (R1·R)/(R1 + R)",
-    "nota": "a carga entra em paralelo com R1"
+    "linha": "R3 < R4",
+    "nota": "curva mais baixa, resistor menor"
    },
    {
-    "linha": "V = 12·(R1 // R)/(R2 + R1 // R)",
-    "nota": "tensão com carga"
-   },
-   {
-    "linha": "R menor → R1 // R menor → V menor",
-    "nota": "Teste 1 abaixo: R3 < R4"
+    "linha": "V com R3 < V com R4",
+    "nota": "alternativa D"
    }
   ],
   "visual": null,
@@ -1473,7 +1490,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9233e304": {
   "n": "22",
@@ -1514,51 +1534,51 @@
    "pista": "Pense no que os furos fazem com a quantidade de metal em cada região e, depois, no que isso faz com as correntes induzidas.",
    "passos": [
     {
-     "faz": "Diga a ideia que resolve",
-     "conta": "ímã cai → fluxo varia no metal → correntes induzidas → força contra a queda",
-     "porque": "Pela lei de Lenz, as correntes no tubo criam campo que se opõe ao movimento do ímã. Todas as afirmativas dependem de quanto metal há em cada região.",
+     "faz": "Ache a ideia que resolve",
+     "conta": "ímã cai: surge corrente no metal do tubo | corrente: freia o ímã",
+     "porque": "O campo do ímã que atravessa cada pedaço do tubo muda, e isso induz corrente no metal. Pela lei de Lenz, ela se opõe à queda. Mais metal dá mais caminho para a corrente, e o freio aumenta; furo é falta de metal.",
      "tipo": "localizar"
     },
     {
-     "faz": "Teste I",
-     "conta": "furos → 0 → tubo todo de metal → correntes máximas → frenagem máxima → aceleração mínima",
-     "porque": "Sem furos, as correntes induzidas são as maiores possíveis, e a frenagem também. I é verdadeira.",
+     "faz": "Teste a I",
+     "conta": "sem furos: mais metal, freio máximo",
+     "porque": "Com o freio máximo, a aceleração do ímã é a menor possível. I é verdadeira.",
      "tipo": "comparar"
     },
     {
-     "faz": "Teste II",
-     "conta": "a = c < b → em b há menos metal → em b frena menos → aceleração em c menor que em b",
-     "porque": "Furos menores em c deixam mais metal e mais frenagem; a aceleração em c fica menor, não maior. II é falsa.",
+     "faz": "Teste a II",
+     "conta": "furos de c menores que os de b: c freia mais",
+     "porque": "II diz que a aceleração em c é maior que em b: falsa. Com mais freio, ela é menor.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste III",
-     "conta": "c com furos menores → mais metal e correntes maiores → mais energia vira calor → c mais quente",
-     "porque": "Mais corrente induzida em c significa mais dissipação por efeito Joule ali do que em a e b. III é verdadeira.",
+     "faz": "Teste a III",
+     "conta": "furos de c menores: mais corrente em c, mais calor",
+     "porque": "Corrente aquece o metal: é o efeito Joule. III é verdadeira.",
      "tipo": "comparar"
     },
     {
-     "faz": "Teste IV e V",
-     "conta": "IV: b isolante → sem frenagem em b → ímã chega a c mais rápido → v final maior | V: tubo todo isolante → a = g em b e em c → V falsa",
-     "porque": "Em IV, a região b deixa de frear e o ímã termina mais rápido que no tubo todo condutor: verdadeira. Em V não há corrente em lugar nenhum; a aceleração é g em todas as regiões, igual em b e c: falsa.",
-     "tipo": "eliminar"
+     "faz": "Teste a IV",
+     "conta": "b sem metal: não freia em b",
+     "porque": "Dielétrico é isolante: não conduz corrente. Sem freio em b, o ímã ganha mais velocidade ali, entra em c mais rápido e termina mais rápido que no tubo todo condutor. IV é verdadeira.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Junte as verdadeiras",
-     "conta": "I, III e IV verdadeiras | II e V falsas",
-     "porque": "É a alternativa E.",
+     "faz": "Teste a V",
+     "conta": "tubo todo isolante: nada freia | aceleração em b = aceleração em c = g",
+     "porque": "V diz que em b ela é maior que em c: falsa. Certas: I, III e IV, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — Estão corretas apenas I, III e IV.",
    "checagem": "Confira IV pela energia: com b isolante, nada vira calor em b, sobra mais energia cinética, e a velocidade final é maior que no tubo todo condutor.",
    "erradas": {
-    "A": "Inclui II e V, que são falsas: furos menores em c freiam mais (aceleração menor), e no tubo todo isolante a aceleração é g em b e em c. E deixa de fora III e IV, que são verdadeiras.",
-    "B": "Inclui II, que é falsa, e deixa de fora I: sem furos o tubo freia ao máximo e a aceleração é a menor possível.",
-    "C": "Inclui V, que é falsa: sem metal não há corrente e a aceleração é g em b e em c. E deixa de fora I.",
-    "D": "Inclui II, que é falsa: em c, com furos menores que em b, há mais metal e mais frenagem, então a aceleração em c é menor."
+    "A": "Quem marca A liga furo menor a aceleração maior, até no tubo isolante. No metal, furo menor freia mais (II falsa); no isolante não há corrente, e a aceleração é g em todo lugar (V falsa).",
+    "B": "Quem marca B acerta III e IV, mas inverte o efeito dos furos: aceita a II e rejeita a I. Menos furo é mais metal e mais freio, com aceleração menor.",
+    "C": "Quem marca C acha que os furos importam até no tubo isolante e aceita a V. Sem metal não há corrente: a aceleração é g em b e em c. E a I, que ficou de fora, é verdadeira.",
+    "D": "Quem marca D acerta I, III e IV, mas aceita a II. Em c os furos são menores que em b: há mais metal e mais freio, e a aceleração em c é menor."
    },
-   "armadilha": "Achar que furo maior freia mais: o que freia é o metal, onde circulam as correntes induzidas; furo grande tira metal e frenagem.",
+   "armadilha": "Achar que furo menor freia menos torna a II verdadeira e leva à D. É o contrário: furo menor deixa mais metal, mais corrente e mais freio.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre o ímã que cai no tubo com furos (e com partes isolantes) estão corretas.",
@@ -1574,28 +1594,36 @@
   ],
   "quadro": [
    {
-    "linha": "ímã cai → Φ varia → correntes no metal → frenagem",
+    "linha": "ímã cai: surge corrente no metal do tubo",
+    "nota": "lei de Faraday"
+   },
+   {
+    "linha": "corrente: freia o ímã",
     "nota": "lei de Lenz"
    },
    {
-    "linha": "I: sem furos → frenagem máxima → a mínima",
+    "linha": "sem furos: mais metal, freio máximo",
     "nota": "I verdadeira"
    },
    {
-    "linha": "II: furos menores em c → mais frenagem → a_c < a_b",
+    "linha": "furos de c menores que os de b: c freia mais",
     "nota": "II falsa"
    },
    {
-    "linha": "III: mais metal em c → mais corrente → mais calor",
+    "linha": "furos de c menores: mais corrente em c, mais calor",
     "nota": "III verdadeira"
    },
    {
-    "linha": "IV: b isolante → v final maior | V: tudo isolante → a = g",
-    "nota": "IV verdadeira, V falsa"
+    "linha": "b sem metal: não freia em b",
+    "nota": "IV verdadeira"
    },
    {
-    "linha": "I, III e IV → E",
-    "nota": "concluir"
+    "linha": "tubo todo isolante: nada freia",
+    "nota": "sem corrente"
+   },
+   {
+    "linha": "aceleração em b = aceleração em c = g",
+    "nota": "queda livre: V falsa"
    }
   ],
   "visual": null,
@@ -1613,7 +1641,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc9102e30": {
   "n": "27",

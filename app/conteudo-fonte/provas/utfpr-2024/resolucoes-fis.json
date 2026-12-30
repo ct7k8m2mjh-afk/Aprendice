@@ -48,7 +48,7 @@
     },
     {
      "faz": "Calcule a distância",
-     "conta": "Δs = v₀ · t + a · t²/2 → Δs = 0 × 10 + 3,5 × 10²/2 → Δs = 350/2 = 175 m",
+     "conta": "Δs = v₀ · t + a · t²/2 → Δs = 0 × 10 + (3,5 × 10²)/2 → Δs = 350/2 = 175 m",
      "porque": "Pede a distância e o tempo é dado: use a função da posição do MUV, Δs = v₀ · t + a · t²/2. Com v₀ = 0 (parado), sobra a · t²/2; t = 10 s vai ao quadrado.",
      "tipo": "calcular"
     },
@@ -65,7 +65,7 @@
     "A": "17,5 m/s é a velocidade média, não a final, e 350 m esquece o 1/2 de a · t²/2.",
     "C": "A velocidade está certa, mas 350 m sai de esquecer o 1/2: 3,5 × 100 = 350.",
     "D": "10 m/s é o tempo lido como velocidade, e 350 m esquece o 1/2.",
-    "E": "Sai de ler a aceleração, 3,5, como velocidade e de esquecer o quadrado do tempo: 3,5 × 10/2 = 17,5 m. O certo é 3,5 × 10²/2 = 175 m."
+    "E": "Sai de ler a aceleração, 3,5, como velocidade e de esquecer o quadrado do tempo: 3,5 × 10/2 = 17,5 m. O certo é (3,5 × 10²)/2 = 175 m."
    },
    "armadilha": "Esquecer o 1/2 em Δs = a · t²/2: 3,5 × 10² = 350 m (alternativa C). O certo é 350/2 = 175 m.",
    "alerta": "",
@@ -87,7 +87,7 @@
     "nota": "v₀ = 0: parte parado"
    },
    {
-    "linha": "Δs = 0 × 10 + 3,5 × 10²/2",
+    "linha": "Δs = 0 × 10 + (3,5 × 10²)/2",
     "nota": "função da posição"
    },
    {
@@ -426,7 +426,7 @@
    },
    {
     "linha": "corpo negro: absorve toda a radiação",
-    "nota": "definição"
+    "nota": ""
    },
    {
     "linha": "\"ou parcialmente\": errado",
@@ -487,38 +487,32 @@
    "passos": [
     {
      "faz": "Calcule a resistência do chuveiro",
-     "conta": "R = 220²/4840 → R = 48400/4840 = 10 Ω",
-     "porque": "A resistência é a mesma em qualquer rede; os dados nominais servem para achá-la.",
+     "conta": "P = U²/R → R = U²/P → R = 220²/4840 → R = 10 Ω",
+     "porque": "A potência P depende da tensão U e da resistência R do chuveiro, que não muda com a rede. O que vem escrito nele, 4840 W/220 V, serve para achar R: R e P trocam de lugar.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a potência em 110 V",
-     "conta": "P = 110²/10 → P = 12100/10 = 1210 W",
-     "porque": "Na casa, a tensão aplicada é 110 V e a resistência continua 10 Ω.",
+     "faz": "Calcule a potência na casa",
+     "conta": "P = 110²/10 → P = 1210 W",
+     "porque": "É a mesma fórmula, P = U²/R. Agora a tensão é a da casa, 110 V, com o mesmo R = 10 Ω.",
      "tipo": "calcular"
     },
     {
      "faz": "Confira pela proporção",
-     "conta": "U/2 → P/4: 4840/4 = 1210 W",
-     "porque": "Com R fixa, a potência depende do quadrado da tensão: metade da tensão dá um quarto da potência.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Marque o que acontece",
-     "conta": "funciona com P = 1210 W → alternativa D",
-     "porque": "O chuveiro liga, mas aquece bem menos que o esperado.",
+     "conta": "4840/4 = 1210 W",
+     "porque": "A tensão caiu à metade e entra ao quadrado: a potência cai para um quarto. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — funcionou com potência de 1210 W.",
    "checagem": "Pela corrente: em 110 V, i = 110 ÷ 10 = 11 A, e P = 110 × 11 = 1210 W. Na rede certa seria i = 220 ÷ 10 = 22 A; com corrente menor, não há sobrecarga.",
    "erradas": {
-    "A": "Não queima: com metade da tensão, a corrente cai para 11 A, metade dos 22 A de projeto. Sobrecarga aconteceria no caso inverso, chuveiro de 110 V em 220 V.",
-    "B": "5000 W não confere: com R = 10 Ω, 5000 W exigiriam U = √(5000 × 10) ≈ 224 V, mais que os 110 V da casa.",
+    "A": "Quem marca A acha que tensão diferente da indicada sempre queima. Queimaria se fosse maior. Com 110 V, a corrente é 110/10 = 11 A, metade dos 220/10 = 22 A para os quais ele foi feito.",
+    "B": "Quem marca B acha que o chuveiro entrega a potência escrita nele, 4840 W, quase 5000 W, em qualquer rede. Esse valor só vale em 220 V. Em 110 V são 110²/10 = 1210 W.",
     "C": "Sai de achar que a potência cai na mesma proporção da tensão: 4840/2 = 2420 W. Com R fixa, P cai com o quadrado: fica dividida por 4.",
-    "E": "Há tensão de 110 V sobre a resistência, então passa corrente de 11 A e o chuveiro dissipa 1210 W: aquece, só que menos."
+    "E": "Quem marca E acha que, abaixo da tensão indicada, o chuveiro nem liga. Com 110 V passa corrente de 11 A e ele dissipa 110 × 11 = 1210 W: aquece, só que menos."
    },
-   "armadilha": "Achar que a potência cai pela metade junto com a tensão: com resistência fixa, P = U²/R cai para um quarto.",
+   "armadilha": "Achar que a potência cai pela metade junto com a tensão leva à C: 4840/2 = 2420 W. Na fórmula a tensão vai ao quadrado, e a potência cai para um quarto.",
    "alerta": "",
    "essencial": {
     "pede": "O que acontece com um chuveiro 4840 W/220 V ligado em 110 V.",
@@ -534,20 +528,24 @@
   ],
   "quadro": [
    {
-    "linha": "R = U²/P = 220²/4840",
-    "nota": "resistência pelos dados nominais"
+    "linha": "R = U²/P",
+    "nota": "R e P trocam de lugar"
    },
    {
-    "linha": "R = 48400/4840 = 10 Ω",
-    "nota": "a resistência não muda"
+    "linha": "R = 220²/4840",
+    "nota": "o que está escrito no chuveiro"
    },
    {
-    "linha": "P = 110²/10 = 12100/10",
-    "nota": "nova tensão na mesma resistência"
+    "linha": "R = 10 Ω",
+    "nota": "não muda com a rede"
    },
    {
-    "linha": "P = 1210 W",
-    "nota": "um quarto da nominal"
+    "linha": "P = 110²/10",
+    "nota": "tensão da casa"
+   },
+   {
+    "linha": "4840/4 = 1210 W",
+    "nota": "metade da tensão, um quarto da potência"
    }
   ],
   "visual": null,
@@ -562,6 +560,7 @@
    "lote": "fis-0065"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -599,27 +598,27 @@
    "pista": "Para cada alternativa, confira três palavras-chave: qual lei está sendo nomeada, a referência dos ângulos (normal) e se a velocidade muda na refração.",
    "passos": [
     {
-     "faz": "Fixe as leis da reflexão",
-     "conta": "i = r (com a normal) | incidente, normal e refletido no mesmo plano",
-     "porque": "São as duas leis que as alternativas A, C e D tentam enunciar.",
+     "faz": "Fixe as duas leis da reflexão",
+     "conta": "1ª lei: ângulo de incidência = ângulo de reflexão | 2ª lei: raios no mesmo plano",
+     "porque": "Reflexão é a luz bater e voltar para o mesmo meio. Incidente é o raio que chega; refletido, o que volta. Os dois ângulos são medidos com a normal, a reta perpendicular à superfície no ponto em que a luz bate.",
      "tipo": "localizar"
     },
     {
      "faz": "Fixe o que é refração",
-     "conta": "refração: passagem pela interface entre dois meios → v muda",
-     "porque": "A mudança de velocidade é o que define a refração e explica o desvio do raio.",
+     "conta": "refração: a luz passa de um meio para outro | a velocidade muda",
+     "porque": "Cada meio tem um índice de refração, que diz quantas vezes a luz é mais lenta nele do que no vácuo. Índices diferentes, velocidades diferentes: por isso ela muda ao trocar de meio.",
      "tipo": "localizar"
     },
     {
      "faz": "Elimine as alternativas com troca",
-     "conta": "B: chama de refração as leis da reflexão | C: \"não precisam\" ângulos iguais | D: ângulo com a \"direção de passagem\" | E: refração \"independente do meio\"",
-     "porque": "Cada uma troca um termo essencial: o nome da lei, a igualdade dos ângulos, a referência (normal) ou a passagem entre meios.",
+     "conta": "B: troca os nomes das leis | C: diz que os ângulos não precisam ser iguais e que a velocidade não muda | D: mede o ângulo com a direção da luz | E: chama a reflexão de passagem de luz",
+     "porque": "Cada uma troca um ponto essencial: o nome da lei, a igualdade dos ângulos, a referência (a normal) ou o próprio sentido de reflexão.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Marque a que sobra",
-     "conta": "A: i = r com a normal, mesmo plano, refração com mudança de velocidade → alternativa A",
-     "porque": "Só a A traz as leis da reflexão com a normal e a refração com mudança de velocidade.",
+     "faz": "Confira a que sobra",
+     "conta": "A: ângulos iguais com a normal | raios no mesmo plano | velocidade muda na refração",
+     "porque": "Os três pontos batem com os passos 1 e 2: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -629,9 +628,9 @@
     "B": "Troca os nomes: dá as leis da reflexão como \"lei da refração\" e chama de reflexão a passagem de um meio para outro.",
     "C": "Diz que os ângulos \"não precisam\" ser iguais e que a velocidade \"não muda\" na refração; as duas coisas são falsas.",
     "D": "Mede os ângulos com a \"direção de passagem da luz\", e não com a normal, e diz que a refração não depende da passagem entre meios.",
-    "E": "Reflexão não é passagem de luz para outro meio, e a mudança de velocidade na refração depende dos meios (dos índices)."
+    "E": "Quem marca E pensa em reflexão como passagem total e refração como passagem parcial. Na reflexão a luz volta para o mesmo meio; passar para outro meio é refração, e a mudança de velocidade depende dos dois meios."
    },
-   "armadilha": "Ler as alternativas por cima: elas são quase iguais e diferem em uma palavra (\"não precisam\", \"direção de passagem\", nome trocado da lei).",
+   "armadilha": "Ler depressa e marcar C, que copia a A quase inteira. Ela diz que os ângulos \"não precisam\" ser iguais e que a velocidade \"não muda\": dois \"não\" que a tornam falsa.",
    "alerta": "A alternativa oficial diz que \"os raios de luz incidente e refletido precisam estar contidos no mesmo plano\"; o enunciado completo da lei inclui também a normal nesse plano. É simplificação da banca, e a A continua sendo a única sem erro conceitual.",
    "essencial": {
     "pede": "A afirmação correta sobre reflexão e refração.",
@@ -647,20 +646,16 @@
   ],
   "quadro": [
    {
-    "linha": "reflexão: i = r (com a normal)",
-    "nota": "1ª lei da reflexão"
+    "linha": "1ª lei: ângulo de incidência = ângulo de reflexão",
+    "nota": "medidos com a normal"
    },
    {
-    "linha": "incidente, normal e refletido no mesmo plano",
-    "nota": "2ª lei da reflexão"
+    "linha": "2ª lei: raios no mesmo plano",
+    "nota": "reflexão"
    },
    {
-    "linha": "refração: meio 1 → meio 2 → v muda (n = c/v)",
-    "nota": "definição de refração"
-   },
-   {
-    "linha": "B, C, D, E trocam um termo → sobra A",
-    "nota": "eliminação"
+    "linha": "refração: a luz passa de um meio para outro",
+    "nota": "a velocidade muda"
    }
   ],
   "visual": null,
@@ -673,7 +668,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0fe3e09a": {
   "n": "58",
@@ -719,32 +717,38 @@
    "passos": [
     {
      "faz": "Calcule a força elétrica",
-     "conta": "F = 5 · 10⁻⁶ C · 0,1 N/C → F = 5 · 10⁻⁷ N",
-     "porque": "Campo uniforme dá força constante; a carga positiva é empurrada no sentido do campo.",
+     "conta": "F = Q × E → F = 5 × 10⁻⁶ × 0,1 → F = 5 × 10⁻⁷ N",
+     "porque": "O campo elétrico é a força por coulomb: a força é a carga vezes o campo. Q = 5 µC = 5 × 10⁻⁶ C e E = 0,1 N/C vêm do enunciado. O campo é uniforme, então a força não muda.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a compressão de equilíbrio",
-     "conta": "k · x0 = F → x0 = F/k → x0 = (5 · 10⁻⁷)/(5 · 10⁻³) → x0 = 10⁻⁴ m",
-     "porque": "No equilíbrio a força da mola iguala a força elétrica; o k vai para o outro lado dividindo. O mili de mN/m vira 10⁻³.",
+     "faz": "Compare as energias no ponto mais comprimido",
+     "conta": "trabalho da força: F × d | energia da mola: (k × d²)/2 | F × d = (k × d²)/2",
+     "porque": "Trabalho, força vezes distância, é a energia que a força elétrica dá à esfera. Ela sai do repouso, com a mola solta, e na compressão máxima d para por um instante: sem velocidade, toda essa energia está guardada na mola. A energia de uma mola de constante k comprimida de d é (k × d²)/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Dobre para a compressão máxima",
-     "conta": "d = 2 · x0 → d = 2 · 10⁻⁴ m → d = 0,2 mm",
-     "porque": "A esfera começa parada a x0 do equilíbrio; oscila em torno dele com amplitude x0 e chega a 2·x0 de compressão. É a alternativa B.",
+     "faz": "Isole a compressão",
+     "conta": "F = (k × d)/2 → d = (2 × F)/k",
+     "porque": "Divida os dois lados por d. O 2 passa multiplicando, e o k, dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Substitua os valores",
+     "conta": "d = (2 × 5 × 10⁻⁷)/(5 × 10⁻³) → d = 2 × 10⁻⁴ m → d = 0,2 mm",
+     "porque": "k = 5 mN/m = 5 × 10⁻³ N/m, porque mili (m) é 10⁻³. E 10⁻⁴ m é 0,1 mm. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 0,2 mm.",
    "checagem": "Confira pela força no ponto mais comprimido: k · d = 5 · 10⁻³ · 2 · 10⁻⁴ = 10⁻⁶ N, o dobro da força elétrica de 5 · 10⁻⁷ N. Ali a mola empurra de volta com mais força do que o campo, e a esfera inverte o movimento, como no extremo de uma oscilação simétrica em torno do equilíbrio.",
    "erradas": {
-    "A": "Sai de parar no equilíbrio: x0 = (5 · 10⁻⁷)/(5 · 10⁻³) = 10⁻⁴ m = 0,1 mm. Partindo do repouso, a esfera passa do equilíbrio e chega ao dobro.",
+    "A": "Sai de igualar a força elétrica à da mola: (5 × 10⁻⁷)/(5 × 10⁻³) = 10⁻⁴ m = 0,1 mm. Esse é o ponto de equilíbrio; a esfera chega ali em movimento e comprime a mola até o dobro.",
     "C": "Sai de usar k = 5 N/m, esquecendo o mili: (5 · 10⁻⁷)/5 = 10⁻⁷ m = 0,1 µm, e ainda parar no equilíbrio.",
     "D": "Sai de usar k = 5 N/m, esquecendo o mili: 2 · (5 · 10⁻⁷)/5 = 2 · 10⁻⁷ m = 0,2 µm. A constante é 5 · 10⁻³ N/m.",
-    "E": "Não confere: 1 mm é 10⁻³ m, dez vezes x0 e cinco vezes a compressão máxima 2qE/k = 2 · 10⁻⁴ m."
+    "E": "1 mm não confere: com 10⁻³ m, a mola faria 5 × 10⁻³ × 10⁻³ = 5 × 10⁻⁶ N, dez vezes a força elétrica. Ela só chega ao dobro, em 0,2 mm."
    },
-   "armadilha": "Parar no equilíbrio: a esfera parte do repouso com a mola relaxada, passa do ponto onde as forças se igualam e chega ao dobro da compressão.",
+   "armadilha": "Igualar a força elétrica à da mola dá o ponto de equilíbrio, 0,1 mm, e leva à A. A esfera passa por ele em movimento e só para no dobro.",
    "alerta": "",
    "essencial": {
     "pede": "A compressão máxima da mola quando a força elétrica qE passa a agir sobre a esfera em repouso.",
@@ -760,16 +764,20 @@
   ],
   "quadro": [
    {
-    "linha": "F = 5 · 10⁻⁶ · 0,1 = 5 · 10⁻⁷ N",
+    "linha": "F = 5 × 10⁻⁷ N",
     "nota": "força elétrica"
    },
    {
-    "linha": "x0 = (5 · 10⁻⁷)/(5 · 10⁻³) = 10⁻⁴ m",
-    "nota": "equilíbrio: k passa dividindo"
+    "linha": "F × d = (k × d²)/2",
+    "nota": "a energia vai toda para a mola"
    },
    {
-    "linha": "d = 2 · 10⁻⁴ m = 0,2 mm",
-    "nota": "extremo da oscilação"
+    "linha": "d = (2 × F)/k",
+    "nota": "compressão máxima"
+   },
+   {
+    "linha": "d = 0,2 mm",
+    "nota": "k = 5 × 10⁻³ N/m"
    }
   ],
   "visual": null,
@@ -787,6 +795,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

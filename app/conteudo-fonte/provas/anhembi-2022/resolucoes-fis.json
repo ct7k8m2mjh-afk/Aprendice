@@ -389,20 +389,14 @@
    "passos": [
     {
      "faz": "Calcule o índice absoluto de A",
-     "conta": "n_A = (3 × 10⁸)/(1 × 10⁸) → n_A = 3",
-     "porque": "O 10⁸ de cima cancela com o de baixo; a luz é 3 vezes mais lenta em A do que no vácuo.",
+     "conta": "n_A = c/v_A → n_A = (3 × 10⁸)/(1 × 10⁸) → n_A = 3",
+     "porque": "O índice absoluto é a velocidade da luz no vácuo (c) dividida pela velocidade no meio (v). As duas estão no enunciado; o 10⁸ se cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo índice de B",
-     "conta": "n_AB = n_A/n_B → n_AB = 3/1,5 → n_AB = 2",
-     "porque": "O enunciado define o relativo como n de A dividido por n de B, nessa ordem.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "n_AB = 2,0 → alternativa E",
-     "porque": "2,0 é a alternativa E.",
+     "conta": "n_AB = n_A/n_B → n_AB = 3/1,5 → n_AB = 2,0",
+     "porque": "O enunciado manda dividir o índice de A pelo de B, nessa ordem, e dá n_B = 1,5. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -410,11 +404,11 @@
    "checagem": "Pelas velocidades: em B, v_B = c/1,5 = 2 × 10⁸ m/s; n_AB = v_B/v_A = (2 × 10⁸)/(1 × 10⁸) = 2. Mesmo valor.",
    "erradas": {
     "A": "Sai de responder o índice absoluto de B, 1,5, que já é dado no enunciado, sem calcular o relativo.",
-    "B": "1,0 não confere: valeria só se os dois meios tivessem o mesmo índice, e n_A = 3 é diferente de n_B = 1,5.",
+    "B": "Quem marca B supõe que os dois meios freiam a luz igualmente. Só daria 1,0 com índices iguais, mas n_A = 3 e n_B = 1,5.",
     "C": "Sai de inverter a divisão: n_B/n_A = 1,5/3 = 0,5. O enunciado pede A dividido por B.",
     "D": "Sai de parar no índice absoluto de A, n_A = 3, sem dividir por n_B = 1,5."
    },
-   "armadilha": "Inverter a ordem da divisão: o relativo de A em relação a B é n_A/n_B, e quem divide B por A chega a 0,5.",
+   "armadilha": "Inverter a divisão: n_B/n_A = 1,5/3 = 0,5 leva à alternativa C. O enunciado pede o índice de A dividido pelo de B.",
    "alerta": "",
    "essencial": {
     "pede": "O índice de refração relativo do meio A em relação ao meio B.",
@@ -430,15 +424,11 @@
   ],
   "quadro": [
    {
-    "linha": "n_A = c/v_A = (3 × 10⁸)/(1 × 10⁸)",
+    "linha": "n_A = c/v_A → n_A = (3 × 10⁸)/(1 × 10⁸) → n_A = 3",
     "nota": "índice absoluto de A"
    },
    {
-    "linha": "n_A = 3",
-    "nota": "o 10⁸ se cancela"
-   },
-   {
-    "linha": "n_AB = 3/1,5 = 2",
+    "linha": "n_AB = n_A/n_B → n_AB = 3/1,5 → n_AB = 2,0",
     "nota": "A dividido por B"
    }
   ],
@@ -452,7 +442,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0cdf676f": {
   "n": "40",
@@ -493,33 +486,27 @@
    "passos": [
     {
      "faz": "Leia o circuito",
-     "conta": "fonte → motor → (L₁ ∥ L₂) → fonte",
-     "porque": "O fio de baixo liga o motor ao ponto comum das duas lâmpadas; elas ficam em paralelo, e o motor em série com o par.",
+     "conta": "motor em série com o par L₁ e L₂",
+     "porque": "O fio de baixo liga o motor ao ponto comum das duas lâmpadas. L₁ e L₂ ligam os mesmos dois fios (paralelo). Toda a corrente da fonte passa pelo motor e depois se divide entre elas.",
      "tipo": "localizar"
     },
     {
      "faz": "Some as potências",
-     "conta": "P = 6 + 2 + 2 → P = 10 W",
-     "porque": "Com componentes ideais, a fonte entrega exatamente o que todos dissipam.",
+     "conta": "P = P_motor + 2 × P_lâmpada → P = 6 + 2 × 2 = 10 W",
+     "porque": "Os componentes são ideais: a fonte entrega exatamente o que o motor e as lâmpadas dissipam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a corrente total",
-     "conta": "i = P/U → i = 10/5 = 2 A",
-     "porque": "É a corrente da fonte, que também passa pelo motor, em série.",
+     "faz": "Ache a corrente da fonte",
+     "conta": "P = U × i → i = P/U → i = 10/5 = 2 A",
+     "porque": "P = U × i dá a potência elétrica; aqui, P é a da fonte inteira e U = 5 V é a tensão dela.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida entre as lâmpadas",
-     "conta": "i₁ = 2/2 → i₁ = 1 A",
-     "porque": "As lâmpadas são idênticas e estão em paralelo: cada uma recebe metade da corrente.",
+     "conta": "i₁ = i/2 → i₁ = 2/2 = 1 A",
+     "porque": "Lâmpadas idênticas em paralelo: cada uma recebe metade da corrente. É a alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "i(L₁) = 1 A",
-     "porque": "É a alternativa B.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1 A.",
@@ -530,7 +517,7 @@
     "D": "Não confere: 5 A só em L₁ já exigiria mais de 5 V × 5 A = 25 W da fonte, e o circuito todo dissipa 10 W.",
     "E": "Não confere: 6 A em L₁ fariam a fonte entregar pelo menos 5 V × 6 A = 30 W, três vezes os 10 W dissipados."
    },
-   "armadilha": "Parar na corrente total de 2 A, sem ver que ela se divide entre as duas lâmpadas em paralelo.",
+   "armadilha": "Parar na corrente total leva à A (2 A). Ela passa pelo motor e depois se divide entre as duas lâmpadas em paralelo.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente na lâmpada L₁, com motor de 6 W e lâmpadas de 2 W numa fonte de 5 V.",
@@ -546,7 +533,7 @@
   ],
   "quadro": [
    {
-    "linha": "P = 6 + 2 + 2 = 10 W",
+    "linha": "P = 6 + 2 × 2 = 10 W",
     "nota": "a fonte entrega o total"
    },
    {
@@ -556,10 +543,6 @@
    {
     "linha": "i₁ = 2/2 = 1 A",
     "nota": "lâmpadas iguais em paralelo"
-   },
-   {
-    "linha": "3 V + 2 V = 5 V",
-    "nota": "conferência das tensões"
    }
   ],
   "visual": null,
@@ -572,6 +555,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

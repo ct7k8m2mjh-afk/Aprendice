@@ -11,7 +11,7 @@ export const desenho = (H) => {
   return ret(C1) + ret(C2) + seg(...C1, ...C2, 'f-sen') + reto(...C2, 53.13, 143.13, 15) + ponto(...C1, 'f-A')
     + texto(C1[0] + 12, C1[1] - 12, 'ponto de r', { a: 'start', solto: true }) + texto((C1[0] + C2[0]) / 2 + 14, (C1[1] + C2[1]) / 2 + 16, 'd', { c: 'm sen', a: 'start', solto: true })
     + texto(C1[0] - 0.8 * L - 2, C1[1] - 0.6 * L + 2, 'r', { c: 'm', a: 'end', solto: true }) + texto(C2[0] - 0.8 * L - 2, C2[1] - 0.6 * L + 2, 's', { c: 'm', a: 'end', solto: true })
-    + areaLivre(`M${O[0]} ${O[1]}L${pt(a2, 62)[0].toFixed(1)} ${pt(a2, 62)[1].toFixed(1)}A62 62 0 0 0 ${pt(a1, 62)[0].toFixed(1)} ${pt(a1, 62)[1].toFixed(1)}Z`)
-    + seg(...pt(a1, -70 * k), ...pt(a1, M)) + seg(...pt(a2, -90 * k), ...pt(a2, M)) + arco(...O, 62, a2 * 180 / Math.PI, a1 * 180 / Math.PI)
-    + texto(...pt((a1 + a2) / 2, 86), 'α', { c: 'm p', solto: true }) + texto(pt(a1, M)[0] + 14, pt(a1, M)[1] + 12, 'r', { c: 'm', a: 'start', solto: true }) + texto(pt(a2, M)[0] + 12, pt(a2, M)[1] + 6, 's', { c: 'm', a: 'start', solto: true });
+    + areaLivre(`M${O[0]} ${O[1]}L${pt(a2, 62)[0].toFixed(1)} ${pt(a2, 62)[1].toFixed(1)}A62 62 0 0 0 ${pt(a1, 62)[0].toFixed(1)} ${pt(a1, 62)[1].toFixed(1)}Z`, 'f-tc')
+    + seg(...pt(a1, -70 * k), ...pt(a1, M)) + seg(...pt(a2, -90 * k), ...pt(a2, M)) + arco(...O, 62, a2 * 180 / Math.PI, a1 * 180 / Math.PI, 'f-cos').replace('style="', 'style="stroke-width:3;')
+    + texto(...pt((a1 + a2) / 2, 86), 'α', { c: 'm cos', solto: true }) + texto(pt(a1, M)[0] + 14, pt(a1, M)[1] + 12, 'r', { c: 'm', a: 'start', solto: true }) + texto(pt(a2, M)[0] + 12, pt(a2, M)[1] + 6, 's', { c: 'm', a: 'start', solto: true });
 };

@@ -227,7 +227,7 @@
    "antes": {
     "texto": "Onda de rádio no ar anda a cerca de 3,0 × 10⁸ m/s, e o enunciado dá o comprimento de onda: 22 m. A frequência sai direto de v = λ · f. O trabalho real é a potência de dez: o resultado vem em hertz e a pergunta quer em mega-hertz (10⁶ Hz). O intervalo de 0,1 ns é dado da questão 32 e não entra aqui.",
     "formulas": [
-     "v = λ · f, logo f = v ÷ λ",
+     "v = λ × f, logo f = v/λ",
      "1 MHz = 10⁶ Hz"
     ],
     "simbolos": [
@@ -248,43 +248,37 @@
    "pista": "Isole a frequência na fórmula do quadro e só depois pense na potência de dez do mega.",
    "passos": [
     {
-     "faz": "Separe os dados com unidade",
-     "conta": "v: 3,0 × 10⁸ m/s | λ: 22 m",
-     "porque": "Só a velocidade e o comprimento de onda entram; o tempo de 0,1 ns serve para a outra questão do mesmo texto.",
-     "tipo": "localizar"
-    },
-    {
      "faz": "Isole a frequência",
-     "conta": "v = λ · f → f = v/λ",
-     "porque": "O λ que multiplica a frequência passa para o outro lado dividindo.",
+     "conta": "v = λ × f → f = v/λ",
+     "porque": "A cada oscilação a onda anda um comprimento de onda (λ), e a frequência f é o número de oscilações por segundo: por isso v = λ × f. A fórmula está no quadro da prova. O λ que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "f = (3,0 × 10⁸)/22 → f ≈ 0,136 × 10⁸ Hz → f ≈ 13,6 × 10⁶ Hz",
-     "porque": "3/22 ≈ 0,136; reescrever com 10⁶ deixa o número pronto para virar mega.",
+     "conta": "f = (3,0 × 10⁸)/22 → f ≈ 0,136 × 10⁸ Hz",
+     "porque": "v = 3,0 × 10⁸ m/s está no texto e λ = 22 m, na pergunta. O 0,1 ns não entra: é da outra questão do texto. 3,0/22 ≈ 0,136.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe para MHz e marque",
-     "conta": "13,6 × 10⁶ Hz = 13,6 MHz → alternativa C",
-     "porque": "Mega vale 10⁶, então o fator 10⁶ vira o prefixo M.",
+     "faz": "Passe para MHz",
+     "conta": "f ≈ 0,136 × 10⁸ → f ≈ 13,6 × 10⁶ Hz → f ≈ 13,6 MHz",
+     "porque": "Mega (M) é 10⁶. De 10⁸ para 10⁶ a potência fica 100 vezes menor; então 0,136 fica 100 vezes maior. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — cerca de 13,6 MHz.",
-   "checagem": "Volte com a resposta: λ = v ÷ f = 3,0 × 10⁸ ÷ 13,6 × 10⁶ ≈ 22 m, o comprimento de onda dado. A ordem de grandeza também confere: dezenas de metros de λ correspondem a dezenas de MHz.",
+   "checagem": "Volte com a resposta: λ = v/f = (3,0 × 10⁸)/(13,6 × 10⁶) ≈ 22 m, o comprimento de onda dado. A ordem de grandeza também confere: dezenas de metros de λ correspondem a dezenas de MHz.",
    "erradas": {
     "A": "10,6 não confere: com f = 10,6 MHz, λ = (3,0 × 10⁸)/(10,6 × 10⁶) ≈ 28,3 m, e não 22 m.",
     "B": "11,5 não confere: com f = 11,5 MHz, λ = (3,0 × 10⁸)/(11,5 × 10⁶) ≈ 26,1 m, e não 22 m.",
-    "D": "15,5 não confere: com f = 15,5 MHz, λ = (3,0 × 10⁸)/(15,5 × 10⁶) ≈ 19,4 m, e não 22 m.",
+    "D": "Quem marca D arredonda 22 m para 20 m: (3,0 × 10⁸)/20 = 15 × 10⁶ Hz, perto de 15,5 MHz. As opções são próximas, então divida por 22: 13,6 MHz.",
     "E": "17,6 não confere: com f = 17,6 MHz, λ = (3,0 × 10⁸)/(17,6 × 10⁶) ≈ 17,0 m, e não 22 m."
    },
-   "armadilha": "Errar a potência de dez: 3/22 dá 0,136, e é preciso reescrever 0,136 × 10⁸ como 13,6 × 10⁶ para ler em MHz.",
+   "armadilha": "Arredondar 22 m para 20 m: (3,0 × 10⁸)/20 = 15 × 10⁶ Hz, 15 MHz, leva à alternativa D. As opções são próximas: divida por 22, 3,0/22 ≈ 0,136.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência, em MHz, de uma onda de rádio de 22 m de comprimento de onda.",
-    "chave": "f = v ÷ λ = 3,0 × 10⁸ ÷ 22 ≈ 13,6 × 10⁶ Hz = 13,6 MHz.",
+    "chave": "f = v/λ = (3,0 × 10⁸)/22 ≈ 13,6 × 10⁶ Hz = 13,6 MHz.",
     "cuidado": "Ajustar a potência de dez para 10⁶ antes de ler o valor em MHz."
    }
   },
@@ -296,16 +290,16 @@
   ],
   "quadro": [
    {
-    "linha": "v = λ · f → f = v/λ",
+    "linha": "v = λ × f → f = v/λ",
     "nota": "o λ passa dividindo"
    },
    {
-    "linha": "f = (3,0 × 10⁸)/22 ≈ 0,136 × 10⁸ Hz",
-    "nota": "substitui os valores"
+    "linha": "f = (3,0 × 10⁸)/22 → f ≈ 0,136 × 10⁸ Hz",
+    "nota": "v do texto e λ da pergunta"
    },
    {
-    "linha": "0,136 × 10⁸ Hz = 13,6 × 10⁶ Hz = 13,6 MHz",
-    "nota": "ajusta para 10⁶ e lê em mega"
+    "linha": "f ≈ 0,136 × 10⁸ → f ≈ 13,6 × 10⁶ Hz → f ≈ 13,6 MHz",
+    "nota": "mega é 10⁶"
    }
   ],
   "visual": null,
@@ -320,6 +314,7 @@
    "lote": "fis-0061"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -353,39 +348,33 @@
    "pista": "Em cada quadrinho, conte quantos fios diferentes o animal toca ao mesmo tempo.",
    "passos": [
     {
-     "faz": "Analise os três primeiros quadrinhos",
-     "conta": "1º: cobra só no fio de cima | 2º: passarinho só no fio de baixo | 3º: cobra descendo, passarinho num fio só → U = 0 em cada corpo",
-     "porque": "Tocando um fio só, todos os pontos do corpo ficam no mesmo potencial; sem ddp, não passa corrente por ele.",
+     "faz": "Conte os fios nos três primeiros quadrinhos",
+     "conta": "um fio só | U = 0 no corpo",
+     "porque": "Tensão, ou ddp, é a diferença de potencial entre dois pontos. No 1º, 2º e 3º quadrinhos, cada animal encosta em um fio no máximo: o corpo inteiro fica no mesmo potencial.",
      "tipo": "localizar"
     },
     {
-     "faz": "Analise o quarto quadrinho",
-     "conta": "cobra tocando os dois fios → U ≠ 0 → corrente pelo corpo",
-     "porque": "A cobra une dois fios com potenciais diferentes; a ddp entre eles faz a corrente passar por ela, e é por isso que aparecem os raios no desenho.",
+     "faz": "Olhe o quarto quadrinho",
+     "conta": "cobra nos dois fios | U ≠ 0 no corpo",
+     "porque": "A cobra liga os dois fios, que têm potenciais diferentes. Agora há tensão entre as pontas do corpo dela.",
      "tipo": "localizar"
     },
     {
-     "faz": "Elimine as alternativas",
-     "conta": "A, B, C, E atribuem o efeito a resistência, a \"fio da corrente\" ou a passar de fio → falsas",
-     "porque": "Nenhuma delas usa a ddp entre os pontos de contato, que é o que decide o choque.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "4º quadrinho: dois potenciais diferentes → alternativa D",
-     "porque": "D é a única que explica o choque pela ligação entre potenciais diferentes.",
+     "faz": "Ligue a tensão ao choque",
+     "conta": "i = U/R_corpo",
+     "porque": "Pela lei de Ohm, só há corrente no corpo se houver tensão. Por isso a cobra leva o choque no quarto quadrinho, e o passarinho, num fio só, não leva. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — no quarto quadrinho, a cobra é eletrocutada porque, ao ligar dois potenciais elétricos diferentes, passa corrente por ela.",
    "checagem": "O mesmo princípio explica por que os passarinhos pousam em fios de alta tensão sem risco: os dois pés estão no mesmo fio, praticamente no mesmo potencial.",
    "erradas": {
-    "A": "No primeiro quadrinho a cobra não é eletrocutada (não há raios), e a razão não é o serpentear: ela toca um fio só, sem ddp entre pontos do corpo.",
-    "B": "Os dois fios conduzem corrente; o passarinho não leva choque porque toca um fio só, e não porque \"a corrente passa no fio de baixo\".",
-    "C": "No terceiro quadrinho, o passarinho está seguro porque toca um fio só; a cobra não impede corrente nenhuma.",
-    "E": "O passarinho nunca é eletrocutado, e a cobra só leva choque no quarto quadrinho, quando toca os dois fios ao mesmo tempo, não por passar de um fio a outro."
+    "A": "Quem marca A acha que encostar no fio energizado já eletrocuta. No 1º quadrinho não há choque: a cobra toca um fio só. E o que impede a corrente não poderia eletrocutar.",
+    "B": "Quem marca B acha que só um dos fios tem corrente. Os dois estão energizados; o passarinho está seguro porque nunca toca os dois ao mesmo tempo.",
+    "C": "Quem marca C imagina a cobra como uma barreira para a corrente. Ela não bloqueia nada: o passarinho está seguro porque toca um fio só, sem tensão no corpo.",
+    "E": "Quem marca E liga o choque à troca de fio. O passarinho trocou e não levou nada. A cobra só leva no 4º quadrinho, quando encosta nos dois fios ao mesmo tempo."
    },
-   "armadilha": "Achar que tocar um fio energizado já dá choque; o que dá choque é ligar dois pontos com potenciais diferentes.",
+   "armadilha": "Achar que basta passar de um fio para o outro para levar choque leva à E. O choque só vem ao tocar os dois fios ao mesmo tempo.",
    "alerta": "",
    "essencial": {
     "pede": "Qual afirmação explica corretamente os quadrinhos.",
@@ -401,16 +390,24 @@
   ],
   "quadro": [
    {
-    "linha": "um fio só → U = 0 → i = 0",
-    "nota": "quadrinhos 1, 2 e 3"
+    "linha": "um fio só",
+    "nota": "conte os fios nos três primeiros quadrinhos"
    },
    {
-    "linha": "dois fios → U ≠ 0 → i = U/R_corpo",
-    "nota": "quadrinho 4"
+    "linha": "U = 0 no corpo",
+    "nota": ""
    },
    {
-    "linha": "cobra no 4º: choque → D",
-    "nota": "conclusão"
+    "linha": "cobra nos dois fios",
+    "nota": "olhe o quarto quadrinho"
+   },
+   {
+    "linha": "U ≠ 0 no corpo",
+    "nota": ""
+   },
+   {
+    "linha": "i = U/R_corpo",
+    "nota": "ligue a tensão ao choque"
    }
   ],
   "visual": null,
@@ -423,7 +420,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2799fd1c": {
   "n": "48",
@@ -455,33 +455,33 @@
    "pista": "Que tipo de força prende com força um metal ferromagnético e pode ser ligada e desligada por um botão?",
    "passos": [
     {
-     "faz": "Identifique o que prende a mala",
-     "conta": "base ferromagnética + palco → atração magnética",
-     "porque": "Metal ferromagnético é atraído por campo magnético; não há citação de calor, carga elétrica ou explosão no truque.",
+     "faz": "Veja o que prende a mala",
+     "conta": "base da mala: metal ferromagnético | força que a prende: magnética",
+     "porque": "Metal ferromagnético é o que um ímã atrai, como o ferro. O enunciado não fala de calor, de carga elétrica nem de explosão.",
      "tipo": "localizar"
     },
     {
-     "faz": "Descarte as explicações sem ímã",
-     "conta": "aquecer (A), campo elétrico (C), potencial elétrico (D), explosivo (E) → não atraem ferro",
-     "porque": "Calor não prende objeto ao chão, eletrostática não produz força desse porte sobre um metal neutro, e um explosivo empurraria a mala em vez de prendê-la.",
-     "tipo": "eliminar"
+     "faz": "Veja de onde vem o ímã",
+     "conta": "corrente numa bobina cria campo magnético: eletroímã",
+     "porque": "Bobina é um fio enrolado. Com corrente, ela vira um ímã e puxa a mala contra o palco: ninguém consegue levantá-la.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Ligue o botão ao eletroímã",
-     "conta": "botão interrompe a corrente → bobina perde o campo → mala solta",
-     "porque": "Com corrente, a bobina atrai a base; cortada a corrente, a atração acaba e qualquer um levanta a mala. É eletromagnetismo.",
+     "faz": "Veja o que o botão faz",
+     "conta": "botão corta a corrente: o campo some e a mala solta",
+     "porque": "Diferente do ímã comum, o eletroímã pode ser desligado. Sem corrente não há atração. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — eletromagnetismo: o botão interrompe a corrente numa bobina do palco, que atraía o material ferromagnético da mala.",
    "checagem": "Ordem dos fatos do enunciado: antes do botão, ninguém levanta (bobina ligada, mala presa); depois, até uma criança levanta (bobina desligada). Só a B explica as duas situações.",
    "erradas": {
-    "A": "Aquecer a superfície da mala não a prende ao palco nem a solta; termologia não explica a força.",
-    "C": "Campo elétrico repelindo a mala a deixaria mais leve, não presa; e o material citado é ferromagnético, que responde a campo magnético.",
-    "D": "Diferença de potencial entre mala e palco não gera atração sobre metal ferromagnético; a propriedade citada é magnética.",
-    "E": "Um microexplosivo empurraria a mala para cima, e o truque precisa de uma força que a prenda até o botão ser apertado."
+    "A": "Quem marca A lembra que corrente também aquece, como no ferro de passar. Mas calor não prende nem solta a mala: a base ferromagnética indica atração magnética.",
+    "C": "Quem marca C troca campo magnético por elétrico. Além disso, uma força que repele a mala ajudaria a levantá-la, e o truque precisa de uma que a prenda.",
+    "D": "Quem marca D pensa em atração entre cargas elétricas. A pista do enunciado é o metal ferromagnético, que é atraído por campo magnético, não por potencial elétrico.",
+    "E": "Quem marca E procura algo que jogue a mala para cima. O truque é o contrário: uma força a prende, e o botão a desliga. E explosão não cria força elétrica."
    },
-   "armadilha": "Achar que o botão liga algo: na alternativa certa, ele desliga a corrente que mantinha a mala presa.",
+   "armadilha": "Achar que a mala é presa por atração elétrica leva à alternativa D. O metal ferromagnético é atraído por campo magnético, criado pela corrente na bobina.",
    "alerta": "",
    "essencial": {
     "pede": "Qual física explica a mala que só pode ser levantada depois do botão.",
@@ -497,16 +497,20 @@
   ],
   "quadro": [
    {
-    "linha": "corrente na bobina → campo magnético",
-    "nota": "eletroímã ligado"
+    "linha": "base da mala: metal ferromagnético",
+    "nota": "atraído por ímã"
    },
    {
-    "linha": "campo magnético → atrai a base ferromagnética",
-    "nota": "ninguém levanta"
+    "linha": "força que a prende: magnética",
+    "nota": "prende a mala"
    },
    {
-    "linha": "botão → corrente cortada → campo some",
-    "nota": "mala solta"
+    "linha": "corrente numa bobina cria campo magnético: eletroímã",
+    "nota": "ímã que se liga e desliga"
+   },
+   {
+    "linha": "botão corta a corrente: o campo some e a mala solta",
+    "nota": "sem corrente, sem força"
    }
   ],
   "visual": null,
@@ -519,6 +523,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

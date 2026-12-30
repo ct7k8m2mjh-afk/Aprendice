@@ -668,7 +668,7 @@
     },
     {
      "faz": "Substitua os valores",
-     "conta": "T² = 4 × 3² × (2 × 10³)³/(9 × 10⁻¹³ × 8 × 10²²) → T² = 288 × 10⁹/(72 × 10⁹) → T² = 4 h²",
+     "conta": "T² = 4 × 3² × (2 × 10³)³/(9 × 10⁻¹³ × 8 × 10²²) → T² = (288 × 10⁹)/(72 × 10⁹) → T² = 4 h²",
      "porque": "G, M e π = 3 são do quadro da prova. Em cima: 36 × 8 × 10⁹. Embaixo: 9 × 8 = 72 e 10⁻¹³ × 10²² = 10⁹. Com G em km³/(kg h²), o tempo sai em horas.",
      "tipo": "calcular"
     },
@@ -719,7 +719,7 @@
     "nota": "junta as duas"
    },
    {
-    "linha": "T² = 4 × 3² × (2 × 10³)³/(9 × 10⁻¹³ × 8 × 10²²) → T² = 288 × 10⁹/(72 × 10⁹) → T² = 4 h²",
+    "linha": "T² = 4 × 3² × (2 × 10³)³/(9 × 10⁻¹³ × 8 × 10²²) → T² = (288 × 10⁹)/(72 × 10⁹) → T² = 4 h²",
     "nota": "dados do quadro, π = 3"
    },
    {
@@ -891,26 +891,32 @@
    "pista": "Compare a resistência ligada em série com a lâmpada em cada circuito com R.",
    "passos": [
     {
-     "faz": "Circuito 1",
-     "conta": "R_D + R_D = R em série com L → i = V/(R + L) → não passa do limite",
-     "porque": "Não queima.",
+     "faz": "Traduza o limite",
+     "conta": "i = V/R_eq | limite: V/(R + L)",
+     "porque": "Corrente é tensão dividida pela resistência do caminho. V é igual nos três circuitos: a lâmpada, de resistência L, queima se a resistência no caminho dela for menor que R + L.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Analise o circuito 1",
+     "conta": "R/2 + R/2 + L = R + L",
+     "porque": "Os dois resistores (R_D = R/2) e a lâmpada estão em série: somam. A corrente fica igual ao limite, e o enunciado diz \"superior\": não queima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Circuito 2",
-     "conta": "R_D ∥ R_D = R/4 em série com L → i = V/(R/4 + L) > limite",
-     "porque": "Queima.",
+     "faz": "Analise o circuito 2",
+     "conta": "R_D em paralelo com R_D: (R/2)/2 = R/4 | R/4 + L < R + L",
+     "porque": "Dois resistores iguais em paralelo valem metade de um. Esse par está em série com a lâmpada. Menos resistência, mais corrente: queima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Circuito 3",
-     "conta": "ramo da lâmpada: R_D + L = R/2 + L, ligado direto a V → i = V/(R/2 + L) > limite",
-     "porque": "Queima.",
+     "faz": "Analise o circuito 3",
+     "conta": "caminho da lâmpada: R/2 + L < R + L",
+     "porque": "O caminho com um resistor e a lâmpada está ligado direto à bateria e recebe a tensão V inteira; o outro resistor não interfere nele. A corrente passa do limite: queima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "2 e 3",
+     "faz": "Junte",
+     "conta": "queima em 2 e 3",
      "porque": "É a alternativa D.",
      "tipo": "concluir"
     }
@@ -918,12 +924,12 @@
    "resposta": "Alternativa D — 2 e 3, apenas.",
    "checagem": "Com números (V = 12 V, R = 4 Ω, L = 2 Ω): limite 12/6 = 2 A. Circuito 1: 12/(4 + 2) = 2 A (igual, não superior). Circuito 2: 12/(1 + 2) = 4 A. Circuito 3: 12/(2 + 2) = 3 A.",
    "erradas": {
-    "A": "Sai de achar que o circuito 1 queima; nele a corrente é exatamente o limite, não superior.",
-    "B": "Deixa de fora o circuito 3, em que o ramo da lâmpada tem só R/2 + L e a corrente passa do limite.",
-    "C": "Inclui o 1 (corrente igual ao limite) e deixa de fora o 2.",
-    "E": "Inclui o 1, em que a corrente é igual ao limite, não superior."
+    "A": "Quem marca A acha que dois resistores com defeito em série somam o problema. Somam a resistência: R/2 + R/2 = R, como no projeto, e a corrente fica igual ao limite. Queimam o 2 e o 3.",
+    "B": "Quem marca B acerta o 2, mas acha que no 3 a corrente dividida alivia a lâmpada. O caminho dela recebe a tensão V inteira e tem só R/2 + L: a corrente passa do limite.",
+    "C": "Quem marca C acha que, no 2, os dois resistores em paralelo compensam o defeito. Eles valem só R/4, e a corrente sobe ainda mais. No 1, a soma dá R e a corrente fica igual ao limite, não superior.",
+    "E": "Quem marca E acha que todo resistor com defeito queima a lâmpada. No 1, dois de R/2 em série somam R: a corrente é igual ao limite, e o enunciado pede superior."
    },
-   "armadilha": "Achar que corrente igual ao limite já queima: precisa ser superior.",
+   "armadilha": "No circuito 1 a corrente é igual ao limite. Quem acha que o limite já queima inclui o 1 e marca a alternativa E; o enunciado diz \"superior\".",
    "alerta": "",
    "essencial": {
     "pede": "Em quais circuitos a lâmpada queima.",
@@ -939,16 +945,20 @@
   ],
   "quadro": [
    {
-    "linha": "1: R + L → igual ao limite",
-    "nota": "não queima"
+    "linha": "limite: V/(R + L)",
+    "nota": "limite da lâmpada"
    },
    {
-    "linha": "2: R/4 + L",
-    "nota": "queima"
+    "linha": "R/2 + R/2 + L = R + L",
+    "nota": "circuito 1: igual ao limite, não queima"
    },
    {
-    "linha": "3: R/2 + L",
-    "nota": "queima"
+    "linha": "R/4 + L < R + L",
+    "nota": "circuito 2: queima"
+   },
+   {
+    "linha": "caminho da lâmpada: R/2 + L < R + L",
+    "nota": "circuito 3: queima"
    }
   ],
   "visual": null,
@@ -961,7 +971,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9ead74d0": {
   "n": "76",
@@ -1028,7 +1041,7 @@
    "resposta": "Alternativa D — 5 × 10¹⁰ km.",
    "checagem": "Pela fórmula da difração, θ ≈ 1,22 λ/D = 1,22 × 1,3 × 10⁻⁶ km/1,27 × 10⁴ km ≈ 1,25 × 10⁻¹⁰ rad, o que confirma a leitura; 1,25 × 10⁻¹⁰ × 5 × 10²⁰ ≈ 6 × 10¹⁰ km, mais perto de 5 × 10¹⁰ km que de qualquer outra alternativa.",
    "erradas": {
-    "A": "5 × 10¹ km não confere: exigiria θ = 5 × 10¹/5 × 10²⁰ = 10⁻¹⁹ rad, muito abaixo de tudo o que o gráfico mostra (o menor valor da reta fica perto de 10⁻¹³ rad).",
+    "A": "5 × 10¹ km não confere: exigiria θ = (5 × 10¹)/(5 × 10²⁰) = 10⁻¹⁹ rad, muito abaixo de tudo o que o gráfico mostra (o menor valor da reta fica perto de 10⁻¹³ rad).",
     "B": "5 × 10⁴ km não confere: exigiria θ = 10⁻¹⁶ rad, fora do gráfico, que não desce abaixo de 10⁻¹³ rad na reta.",
     "C": "Sai de converter o diâmetro para metro (1,27 × 10⁷ m) e ler o gráfico, que está em km, em 10⁷: θ ≈ 10⁻¹³ rad e 10⁻¹³ × 5 × 10²⁰ = 5 × 10⁷ km.",
     "E": "5 × 10¹³ km não confere: exigiria θ = 10⁻⁷ rad, maior até que o valor do gráfico para 10² km (cerca de 10⁻⁸ rad)."
@@ -1248,8 +1261,8 @@
    "antes": {
     "texto": "A fórmula liga perda, distância e comprimento de onda. Escolha um ponto do gráfico fácil de ler, de preferência com d e L inteiros, e substitua: a única incógnita é λ. Depois, como é onda eletromagnética no espaço livre, f = c/λ. Com π = 3, o fator 4πd vira 12d.",
     "formulas": [
-     "L = 20 log(4πd/λ), com π = 3: L = 20 log(12d/λ)",
-     "log x = 3 → x = 10³",
+     "L = 20 × log(4πd/λ), com π = 3: L = 20 × log(12d/λ)",
+     "log x = 2 quer dizer x = 10²",
      "f = c/λ"
     ],
     "simbolos": [
@@ -1279,67 +1292,67 @@
    "passos": [
     {
      "faz": "Leia um ponto do gráfico",
-     "conta": "d = 10 m | L = 60 dB",
-     "porque": "No fim da curva, em d = 10 m, a perda chega a 60 dB; é um ponto de leitura limpa.",
+     "conta": "d = 1 m | L = 40 dB",
+     "porque": "Escolha um ponto em que a curva passa bem no cruzamento da grade. Em d = 1 m, a perda L é 40 dB.",
      "tipo": "localizar"
     },
     {
      "faz": "Isole o logaritmo",
-     "conta": "60 = 20 log(12 × 10/λ) → log(120/λ) = 60/20 = 3",
-     "porque": "O 20 que multiplica o logaritmo passa dividindo.",
+     "conta": "L = 20 × log(4πd/λ) → 40 = 20 × log(12/λ) → log(12/λ) = 40/20 → log(12/λ) = 2",
+     "porque": "A fórmula é do enunciado. Com π = 3 (Note e adote) e d = 1, 4πd = 4 × 3 × 1 = 12. O 20 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Desfaça o logaritmo e ache λ",
-     "conta": "120/λ = 10³ → λ = 120/1000 = 0,12 m",
-     "porque": "Log de base 10 igual a 3 quer dizer que o número vale 1000.",
+     "conta": "12/λ = 10² → 12/λ = 100 → λ = 12/100 → λ = 0,12 m",
+     "porque": "O logaritmo de base 10 diz a que potência se eleva o 10. Se ele vale 2, o número é 10² = 100.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a frequência",
-     "conta": "f = (3 × 10⁸)/0,12 → f = 2,5 × 10⁹ Hz = 2,5 GHz",
-     "porque": "Onda eletromagnética no ar viaja a c; frequência é c dividido por λ.",
+     "conta": "c = λ × f → f = c/λ → f = (3 × 10⁸)/0,12 → f = 25 × 10⁸ Hz = 2,5 GHz",
+     "porque": "A onda anda um λ em cada oscilação, f vezes por segundo: por isso c = λ × f. O sinal é onda eletromagnética, com c = 3 × 10⁸ m/s. Giga (G) é 10⁹. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — aproximadamente 2,5 GHz.",
-   "checagem": "Confira em outro ponto do gráfico: em d = 1 m a curva passa por 40 dB. Com λ = 0,12 m, L = 20 log(12 × 1/0,12) = 20 log 100 = 40 dB. Bate com o gráfico.",
+   "checagem": "Confira em outro ponto do gráfico: em d = 10 m a curva passa perto de 60 dB. Com λ = 0,12 m, L = 20 × log(120/0,12) = 20 × log 1 000 = 60 dB. Bate com o gráfico.",
    "erradas": {
-    "B": "Sai de usar 2πd no lugar de 4πd: 6 × 10/λ = 1000 dá λ = 0,06 m e f = (3 × 10⁸)/0,06 = 5 GHz.",
-    "C": "Não confere: 12 GHz dá λ = 0,025 m e, em d = 10 m, L = 20 log(120/0,025) ≈ 74 dB, acima dos 60 dB do gráfico.",
-    "D": "Não confere: 40 GHz dá λ = 0,0075 m e L(10 m) = 20 log 16000 ≈ 84 dB, longe dos 60 dB lidos.",
-    "E": "Não confere: 100 GHz dá λ = 0,003 m e L(10 m) = 20 log 40000 ≈ 92 dB, muito acima dos 60 dB do gráfico."
+    "B": "Quem marca B usa 2πd no lugar de 4πd: em d = 1 m, 6/λ = 100, λ = 0,06 m e f = 5 GHz. Na fórmula do enunciado o fator é 4πd = 12.",
+    "C": "Quem marca C para no 12, que é só o valor de 4πd em d = 1 m. Falta usar o gráfico: 12/λ = 100, λ = 0,12 m e f = (3 × 10⁸)/0,12 = 2,5 GHz.",
+    "D": "Quem marca D repete os 40 dB lidos em d = 1 m. Isso é a perda, não a frequência. Com ela: log(12/λ) = 2, λ = 0,12 m e f = 2,5 GHz.",
+    "E": "Quem marca E para em 12/λ = 100. Esse 100 é só uma razão, sem unidade. Falta achar λ = 0,12 m e a frequência, (3 × 10⁸)/0,12 = 2,5 × 10⁹ Hz."
    },
-   "armadilha": "Errar a volta do logaritmo: log(120/λ) = 3 significa 120/λ = 1000, não 120/λ = 3.",
+   "armadilha": "Parar em 12/λ = 100 e marcar 100 GHz, a alternativa E. Esse 100 só leva a λ = 0,12 m; a frequência sai de f = c/λ.",
    "alerta": "",
    "essencial": {
     "pede": "a frequência do sinal a partir do gráfico de perda",
-    "chave": "em d = 10 m, L = 60 dB: 120/λ = 10³ → λ = 0,12 m → f = 2,5 GHz",
-    "cuidado": "dividir 60 por 20 antes de desfazer o log e usar π = 3"
+    "chave": "Em d = 1 m, L = 40 dB: 12/λ = 10², λ = 0,12 m e f = 2,5 GHz.",
+    "cuidado": "dividir 40 por 20 antes de desfazer o log e usar π = 3"
    }
   },
   "caminhos": [
    {
     "nome": "outro ponto",
-    "ideia": "em d = 1 m, L = 40 dB: log(12/λ) = 2 → λ = 0,12 m, a mesma frequência de 2,5 GHz."
+    "ideia": "Em d = 10 m, L ≈ 60 dB: log(120/λ) = 3, 120/λ = 1 000 e λ = 0,12 m, a mesma frequência de 2,5 GHz."
    }
   ],
   "quadro": [
    {
-    "linha": "60 = 20 log(12 × 10/λ)",
-    "nota": "ponto (10 m; 60 dB)"
+    "linha": "d = 1 m | L = 40 dB",
+    "nota": "a curva passa no cruzamento da grade"
    },
    {
-    "linha": "log(120/λ) = 3",
-    "nota": "o 20 passa dividindo"
+    "linha": "L = 20 × log(4πd/λ) → 40 = 20 × log(12/λ) → log(12/λ) = 40/20 → log(12/λ) = 2",
+    "nota": "4πd = 12 e o 20 passa dividindo"
    },
    {
-    "linha": "120/λ = 1000 → λ = 0,12 m",
-    "nota": "desfaz o logaritmo"
+    "linha": "12/λ = 10² → 12/λ = 100 → λ = 12/100 → λ = 0,12 m",
+    "nota": "log igual a 2: o número é 10²"
    },
    {
-    "linha": "f = (3 × 10⁸)/0,12 = 2,5 × 10⁹ Hz",
-    "nota": "f = c/λ"
+    "linha": "c = λ × f → f = c/λ → f = (3 × 10⁸)/0,12 → f = 25 × 10⁸ Hz = 2,5 GHz",
+    "nota": "giga é 10⁹"
    }
   ],
   "visual": null,
@@ -1352,7 +1365,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P42817189": {
   "n": "77",
@@ -1397,39 +1413,33 @@
    "pista": "Comece pelo sentido do campo magnético dentro do solenoide, usando as correntes ⊙ em cima e ⊗ embaixo da figura 2.",
    "passos": [
     {
-     "faz": "Ache o sentido de B no eixo",
-     "conta": "corrente ⊙ em cima, ⊗ embaixo → mão direita → B para a direita, ao longo do eixo",
-     "porque": "Com o polegar na corrente de cima (saindo do papel), os dedos passam pelo centro apontando para a direita; o fio de baixo reforça no mesmo sentido.",
+     "faz": "Ache o campo no solenoide",
+     "conta": "em cima a corrente sai da folha (⊙), embaixo entra (⊗) | B para a direita",
+     "porque": "Solenoide é um fio enrolado em espiras, que cria campo B ao longo do eixo. Mão direita fechada no fio de cima, polegar saindo da folha: abaixo do fio, os dedos apontam para a direita. O fio de baixo reforça.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a força elétrica",
-     "conta": "q > 0 → F_E no sentido de E → para a direita",
-     "porque": "Em carga positiva, a força elétrica tem o mesmo sentido do campo elétrico.",
-     "tipo": "calcular"
+     "conta": "carga positiva: F_E no sentido de E, para a direita",
+     "porque": "Carga positiva é empurrada no sentido do campo elétrico E, que a figura mostra para a direita.",
+     "tipo": "comparar"
     },
     {
      "faz": "Ache a força magnética",
-     "conta": "v para dentro (⊗) | B para a direita → F_B = q × v × B → para baixo",
-     "porque": "Pela regra da mão direita para carga positiva, v entrando no papel e B para a direita dão força apontando para baixo, perpendicular aos dois.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Escolha o diagrama",
-     "conta": "F_E para a direita | F_B para baixo → A",
-     "porque": "O diagrama A mostra exatamente essas duas forças perpendiculares entre si.",
+     "conta": "v entrando na folha e B para a direita: F_B para baixo",
+     "porque": "Mão direita aberta: polegar em v (entrando na folha), dedos em B; a palma empurra a carga positiva para baixo. Procure o desenho com duas setas na folha: F_E para a direita e F_B para baixo. É a alternativa A. Na D, F_B é o ⊗, que entra na folha.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — força elétrica para a direita (ao longo do eixo) e força magnética para baixo, perpendicular a ela.",
    "checagem": "Pela orientação: a força magnética tem de ser perpendicular a v (que entra no papel) e a B (horizontal no plano); a única direção que satisfaz as duas é a vertical do papel. Isso já descarta C, D e E, e o sinal da carga decide entre cima e baixo.",
    "erradas": {
-    "B": "Sai de trocar o sentido de B (para a esquerda) ou do produto v × B: com B para a direita e v entrando no papel, a força em carga positiva aponta para baixo.",
-    "C": "Põe F_E contra E, o que só vale para carga negativa, e F_B paralela a B; a força magnética é sempre perpendicular ao campo.",
-    "D": "Põe F_B para dentro do papel, paralela a v; a força magnética é sempre perpendicular à velocidade.",
-    "E": "Põe F_E para a esquerda, contra E, embora a carga seja positiva, e F_B para fora do papel, paralela a v, o que é impossível."
+    "B": "Quem marca B acerta a força elétrica, mas toma o campo do solenoide para a esquerda ou usa a mão esquerda. Com B para a direita e v entrando na folha, a força na carga positiva é para baixo.",
+    "C": "Quem marca C põe a força magnética ao longo do campo B e trata a carga como negativa na força elétrica. A carga é positiva, e a força magnética é perpendicular a B.",
+    "D": "Quem marca D acerta a força elétrica, mas põe a magnética no sentido da velocidade, entrando na folha. Ela é sempre perpendicular à velocidade.",
+    "E": "Quem marca E trata a carga como negativa na força elétrica e põe a magnética na linha da velocidade. A carga é positiva, e a força magnética é perpendicular a v."
    },
-   "armadilha": "Errar o sentido de B dentro do solenoide ao ler os símbolos ⊙ e ⊗ da seção reta.",
+   "armadilha": "Trocar ⊙ e ⊗ e tomar o campo para a esquerda leva à alternativa B, com a força magnética para cima.",
    "alerta": "",
    "essencial": {
     "pede": "O diagrama correto das forças elétrica e magnética numa carga positiva dentro de um solenoide.",
@@ -1445,20 +1455,20 @@
   ],
   "quadro": [
    {
-    "linha": "cima: ⊙ | baixo: ⊗ → B para a direita",
-    "nota": "mão direita nas correntes"
+    "linha": "em cima a corrente sai da folha (⊙), embaixo entra (⊗)",
+    "nota": "da figura"
    },
    {
-    "linha": "q > 0 → F_E na direção de E → direita",
-    "nota": "força elétrica"
+    "linha": "B para a direita",
+    "nota": "mão direita fechada no fio"
    },
    {
-    "linha": "v: para dentro × B: direita → F_B para baixo",
-    "nota": "força magnética, perpendicular a v e a B"
+    "linha": "carga positiva: F_E no sentido de E, para a direita",
+    "nota": "carga positiva segue E"
    },
    {
-    "linha": "F_E direita | F_B baixo → A",
-    "nota": "diagrama A"
+    "linha": "v entrando na folha e B para a direita: F_B para baixo",
+    "nota": "mão direita aberta"
    }
   ],
   "visual": null,
@@ -1471,6 +1481,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

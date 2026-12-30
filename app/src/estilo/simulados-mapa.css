@@ -12,8 +12,8 @@
 /* ---------- tokens da tela ---------- */
 .sbr {
   /* a lima do site (o verde-lima da marca e do Início) e os tons dela */
-  --sbr-lima: #B6D312; --sbr-lima-2: #C6E22A; --sbr-lima-c: #C9E43B; --sbr-lima-suave: #EEF5C4; --sbr-lima-txt: #8FA60A; --sbr-lima-b: #6F820A;
-  --sbr-lima-sobre: #F3F8D3; --sbr-lima-letra: #566600; --sbr-sobre-lima: #17181C; --sbr-sobre-suave: #2A2D1C;
+  --sbr-lima: var(--marca-lima); --sbr-lima-2: #D6F815; --sbr-lima-c: #D8F931; --sbr-lima-suave: #EFFCC6; --sbr-lima-txt: #8FA60A; --sbr-lima-b: #6F820A;
+  --sbr-lima-sobre: #F2FDD4; --sbr-lima-letra: #566600; --sbr-sobre-lima: #17181C; --sbr-sobre-suave: #2A2D1C;
   --sbr-escuro: #2B2722;
   /* sombra quente, do creme do site (vermelho, verde e azul, para usar com rgb()) */
   --sbr-som: 63 48 25;
@@ -37,7 +37,7 @@
 .sbr-tt { isolation: isolate; margin: 0; font: 800 var(--sbr-tt)/1.1 var(--titulo); letter-spacing: -.035em; color: var(--tinta); text-wrap: nowrap; }
 .sbr-t2 { position: relative; z-index: 0; padding: 0 .1em; white-space: nowrap; }
 .sbr-t2::before { content: ''; position: absolute; z-index: -1; left: -.12em; right: -.16em; top: 40%; bottom: -6%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='%23C9E43B' d='M3 9C28 4 61 7 96 5c34-2 71-4 100 1 3 6 2 12 1 18 2 5 1 9-1 12-33 4-66 1-99 3-31 1-62 3-93-2C1 31 3 26 2 20 0 16 1 12 3 9Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='%23D8F931' d='M3 9C28 4 61 7 96 5c34-2 71-4 100 1 3 6 2 12 1 18 2 5 1 9-1 12-33 4-66 1-99 3-31 1-62 3-93-2C1 31 3 26 2 20 0 16 1 12 3 9Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
 /* no tema Noite a pincelada fica apagada e a letra continua clara: legível de cima a baixo */
 [data-theme='dark'] .sbr-t2::before { opacity: .36; }
 /* rodada 30 (Aaron, 27/12/2026): a pincelada fica só no título do mapa, que é o começo da tela. Os três blocos de baixo
@@ -163,9 +163,9 @@
 /* o ponto exato da cidade */
 .sbr-ponto { width: 14px; height: 14px; border-radius: 50%; background: var(--sbr-forte); box-shadow: 0 0 0 3px var(--folha), 0 2px 5px rgb(var(--sbr-som) / .45); pointer-events: none !important; animation: sbr-some .3s ease-out both; animation-delay: calc(var(--sbr-i, 0) * 40ms); }
 .sbr-ponto.sua { box-shadow: 0 0 0 3px var(--folha), 0 0 0 6px var(--sbr-lima), 0 0 0 7px var(--tinta); }
-.sbr-ponto.sel { background: var(--sbr-lima-c); box-shadow: 0 0 0 3px var(--tinta), 0 0 0 9px rgb(182 211 18 / .5); }
+.sbr-ponto.sel { background: var(--sbr-lima-c); box-shadow: 0 0 0 3px var(--tinta), 0 0 0 9px color-mix(in srgb, var(--marca-lima) 50%, transparent); }
 .sbr-pino.sua .sbr-pcx { box-shadow: 0 0 0 2px var(--sbr-forte), 0 0 0 5px var(--sbr-lima), 0 0 0 6px var(--tinta), 0 6px 12px -4px rgb(var(--sbr-som) / .45); }
-.sbr-pino.sel .sbr-pcx { background: var(--sbr-lima-c); color: var(--sbr-sobre-lima); box-shadow: 0 0 0 2px var(--tinta), 0 0 0 5px rgb(182 211 18 / .55), 0 8px 14px -4px rgb(var(--sbr-som) / .5); }
+.sbr-pino.sel .sbr-pcx { background: var(--sbr-lima-c); color: var(--sbr-sobre-lima); box-shadow: 0 0 0 2px var(--tinta), 0 0 0 5px color-mix(in srgb, var(--marca-lima) 55%, transparent), 0 8px 14px -4px rgb(var(--sbr-som) / .5); }
 .sbr-pino.sel .sbr-pcx em { background: var(--sbr-sobre-lima); color: #FCFAF5; }
 .sbr-pino.sel { z-index: 2; }
 /* a bolinha da cidade também é o botão: um alvo de 44 px em cima do ponto */
@@ -419,8 +419,9 @@
 .sbr-bi:only-child { transform-origin: left center; }
 /* fechado, o canhoto da melhor nota fica um tom abaixo: quem chama é o ingresso aberto */
 .sbr-bi.melhor[aria-checked='false'] .sbr-bd { background: color-mix(in srgb, var(--sbr-lima) 48%, var(--folha)); }
-/* no escuro esse tom fica escuro demais para a letra escura do canhoto (2,98:1): a letra clareia */
-[data-theme='dark'] .sbr-bi.melhor[aria-checked='false'] .sbr-bd { color: var(--tinta); }
+/* no escuro o canhoto da melhor nota fica no verde cheio, aberto ou fechado: com a folha escura ele virava o verde
+   antigo (30/12/2026) e a letra escura não se lia (2,98:1) */
+[data-theme='dark'] .sbr-bi.melhor .sbr-bd, [data-theme='dark'] .sbr-bi.melhor[aria-checked='false'] .sbr-bd { background: var(--sbr-lima); }
 .sbr-bi:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; border-radius: 18px; }
 /* quem chega pelo Tab vê o contorno inteiro, longe do pé da janela */
 .sbr-bi { scroll-margin: 20px 0 28px; }

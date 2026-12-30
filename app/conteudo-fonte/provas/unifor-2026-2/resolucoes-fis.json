@@ -614,7 +614,7 @@
     {
      "faz": "Ache a massa de água e a temperatura em que ela ferve",
      "conta": "V = (2/3) × 6 = 4 L | m = 4 kg = 4000 g | a 2 atm: ferve a 120 °C",
-     "porque": "O volume útil é 2/3 de 6 litros, e 1 litro de água tem 1 kg. No diagrama, siga a linha de 2 atm até a curva que separa líquido e vapor: 120 °C.",
+     "porque": "O volume útil é 2/3 de 6 litros. A banca conta tudo como água, sem separar a massa da batata, e 1 litro de água tem 1 kg. No diagrama, siga a linha de 2 atm até a curva que separa líquido e vapor: 120 °C.",
      "tipo": "localizar"
     },
     {
@@ -637,7 +637,7 @@
     },
     {
      "faz": "Calcule o tempo",
-     "conta": "P = energia/t → t = 2280/2 = 1140 s → t = 1140/60 = 19 min",
+     "conta": "P = (energia)/t → t = 2280/2 = 1140 s → t = 1140/60 = 19 min",
      "porque": "Potência é energia por segundo; isolando o tempo, energia dividida pela potência. O queimador fornece 2 kW, ou 2 kJ por segundo. É a alternativa B.",
      "tipo": "concluir"
     }
@@ -706,7 +706,7 @@
     "nota": "energia em joules"
    },
    {
-    "linha": "P = energia/t",
+    "linha": "P = (energia)/t",
     "nota": "energia por segundo"
    },
    {
@@ -778,38 +778,44 @@
    "passos": [
     {
      "faz": "Calcule o calor que aquece o ar",
-     "conta": "Q = 3 000 g·0,25·30 000 → Q = 2,25·10⁷ cal → 2,25·10⁷·4,2 = 9,45·10⁷ J",
-     "porque": "O calor específico está em cal/(g·°C), então a massa vai em gramas; depois a caloria vira joule para comparar com a energia elétrica.",
+     "conta": "Q = m × c × Δθ → Q = 3 000 × 0,25 × 30 000 → Q = 2,25 × 10⁷ cal",
+     "porque": "Essa é a equação do calor que muda a temperatura. O calor específico c = 0,25 (enunciado) diz quantas calorias cada grama pede por grau. Por isso a massa vai em gramas: 3 kg = 3 000 g. A variação Δθ é 30 000 °C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a carga total da descarga",
-     "conta": "q = i·Δt = 15 000·0,2 → q = 3 000 C",
-     "porque": "Carga é corrente vezes tempo.",
+     "faz": "Passe para joule",
+     "conta": "Q = 2,25 × 10⁷ × 4,2 → Q = 9,45 × 10⁷ J",
+     "porque": "Volt trabalha com joule. O enunciado dá 1 cal = 4,2 J.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a carga ligada à energia do trovão",
-     "conta": "q_trovão = E/U = 9,45·10⁷/10⁸ → q_trovão = 0,945 C",
-     "porque": "Com a tensão média de 10⁸ V, cada coulomb transfere 10⁸ J; a carga que corresponde a 9,45·10⁷ J é essa fração.",
+     "faz": "Ache a carga ligada ao trovão",
+     "conta": "q_trovão = Q/U → q_trovão = (9,45 × 10⁷)/10⁸ → q_trovão = 0,945 C",
+     "porque": "Q é a energia do trovão, o calor do ar. A tensão U = 10⁸ V diz que cada coulomb entrega 10⁸ J. Dividindo a energia por isso, sai a carga q correspondente.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a carga total",
+     "conta": "q_total = i × Δt → q_total = 15 000 × 0,2 → q_total = 3 000 C",
+     "porque": "A corrente i é a carga que passa por segundo; vezes o tempo, dá a carga toda. Os valores são do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a razão em porcentagem",
-     "conta": "0,945/3 000 = 3,15·10⁻⁴ → 3,15·10⁻⁴·100 ≈ 0,03 %",
-     "porque": "Multiplicar por 100 transforma a razão em porcentagem; 0,0315 % arredonda para 0,03 %.",
+     "conta": "q_trovão/q_total = 0,945/3 000 → q_trovão/q_total = 0,000315 → q_trovão/q_total = 0,0315 %",
+     "porque": "Para virar porcentagem, multiplique por 100. 0,0315 % arredonda para 0,03 %: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 0,03 %",
    "checagem": "Pelas energias: a energia total é U·i·Δt = 10⁸·15 000·0,2 = 3·10¹¹ J, e 9,45·10⁷/3·10¹¹ = 3,15·10⁻⁴, ou 0,0315 %. Como E = q·U com o mesmo U, a razão das energias é a razão das cargas.",
    "erradas": {
-    "A": "Não confere: 3 % da carga total seria 90 C, que com 10⁸ V transfeririam 9·10⁹ J, cerca de 95 vezes o calor do ar (9,45·10⁷ J).",
-    "B": "Não confere: 0,3 % seria 9 C, que transfeririam 9·10⁸ J, quase 10 vezes o calor do ar; a razão certa é 0,0315 %.",
-    "D": "Não confere: 0,5 % seria 15 C, que transfeririam 1,5·10⁹ J, cerca de 16 vezes o calor do ar.",
-    "E": "Não confere: 0,05 % seria 1,5 C, que transfeririam 1,5·10⁸ J, mais que os 9,45·10⁷ J que aquecem o ar."
+    "A": "Quem marca A acha 3,15 × 10⁻⁴, guarda o 3 e perde a potência de dez. 3 % da carga total seriam 90 C, e a do trovão não chega a 1 C.",
+    "B": "Quem marca B multiplica 0,000315 por 1 000 em vez de 100. Porcentagem é \"por cem\": 0,000315 × 100 = 0,0315, ou seja, 0,03 %.",
+    "D": "0,5 % não confere: seriam 15 C, e a carga ligada ao trovão é 0,945 C. Confira as unidades: a massa entra em gramas (3 000 g), e o calor passa de calorias para joules (× 4,2).",
+    "E": "0,05 % não confere: seriam 1,5 C, e a carga ligada ao trovão é 0,945 C. A conta dá 0,945/3 000 = 0,0315 %, mais perto de 0,03 %."
    },
-   "armadilha": "Misturar unidades: o calor específico pede massa em gramas, e o calor em calorias tem de virar joule antes de comparar com a energia elétrica.",
+   "armadilha": "A razão sai como 0,000315. Multiplicar por 1 000 em vez de 100 dá 0,3 % (B); porcentagem é por cem, e o certo é 0,03 %.",
    "alerta": "",
    "essencial": {
     "pede": "A porcentagem da carga da descarga que corresponde à energia gasta para aquecer o ar (trovão).",
@@ -825,24 +831,24 @@
   ],
   "quadro": [
    {
-    "linha": "Q = 3 000·0,25·30 000 = 2,25·10⁷ cal",
-    "nota": "calor sensível, massa em g"
+    "linha": "Q = m × c × Δθ",
+    "nota": "massa em gramas"
    },
    {
-    "linha": "Q = 2,25·10⁷·4,2 = 9,45·10⁷ J",
-    "nota": "caloria vira joule"
+    "linha": "Q = 9,45 × 10⁷ J",
+    "nota": "1 cal = 4,2 J"
    },
    {
-    "linha": "q_total = 15 000·0,2 = 3 000 C",
-    "nota": "carga = corrente × tempo"
+    "linha": "q_trovão = Q/U",
+    "nota": "energia dividida pela energia de cada coulomb"
    },
    {
-    "linha": "q_trovão = 9,45·10⁷/10⁸ = 0,945 C",
-    "nota": "E = q·U, o U passa dividindo"
+    "linha": "q_total = i × Δt",
+    "nota": "corrente vezes tempo"
    },
    {
-    "linha": "0,945/3 000 = 3,15·10⁻⁴ ≈ 0,03 %",
-    "nota": "razão em porcentagem"
+    "linha": "q_trovão/q_total = 0,0315 %",
+    "nota": "cerca de 0,03 %"
    }
   ],
   "visual": null,
@@ -855,6 +861,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

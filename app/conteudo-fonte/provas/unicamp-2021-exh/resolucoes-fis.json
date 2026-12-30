@@ -145,7 +145,7 @@
    "passos": [
     {
      "faz": "Escreva a fórmula do atrito",
-     "conta": "Fat = µc × N → µc = Fat/N",
+     "conta": "Fat = µc × N → µc = (Fat)/N",
      "porque": "O coeficiente µc mede quanto as superfícies se agarram. A força de atrito é µc vezes a normal N, a força que aperta a agulha no disco. O enunciado dá Fat e N; falta µc.",
      "tipo": "calcular"
     },
@@ -189,7 +189,7 @@
     "nota": "força de atrito cinético"
    },
    {
-    "linha": "µc = Fat/N",
+    "linha": "µc = (Fat)/N",
     "nota": "N passa dividindo"
    },
    {
@@ -529,7 +529,7 @@
    },
    {
     "linha": "Q = 0,96 mJ = 9,6 × 10⁻⁴ J",
-    "nota": "divide por 1 000"
+    "nota": ""
    },
    {
     "linha": "m × c = 2,0 × 10⁻⁹ × 800 = 1,6 × 10⁻⁶ J/°C",
@@ -584,32 +584,38 @@
    "pista": "Primeiro tire λ de d = 1,2λ; o diâmetro não é o comprimento de onda.",
    "passos": [
     {
-     "faz": "Ache λ",
-     "conta": "λ = 480/1,2 = 400 nm = 4,0 × 10⁻⁷ m",
-     "porque": "Divide o diâmetro por 1,2.",
+     "faz": "Tire λ do diâmetro do feixe",
+     "conta": "d_BR = 1,2 × λ_BR → λ_BR = d_BR/1,2 → λ_BR = 480/1,2 → λ_BR = 400 nm",
+     "porque": "λ é o comprimento de onda. A relação é do enunciado, e d_BR = 480 nm está na figura (Blu-Ray). O 1,2 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole f",
-     "conta": "f = c/λ = (3,0 × 10⁸)/(4,0 × 10⁻⁷)",
-     "porque": "Equação da onda.",
+     "faz": "Converta para metro",
+     "conta": "λ_BR = 400 nm = 400 × 10⁻⁹ m = 4,0 × 10⁻⁷ m",
+     "porque": "Nano (n) é 10⁻⁹. A velocidade da luz está em m/s, então λ precisa estar em metro.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole a frequência",
+     "conta": "c = λ_BR × f → f = c/λ_BR",
+     "porque": "A onda anda um λ em cada oscilação, e a frequência f é o número de oscilações por segundo: por isso velocidade = λ × f. Para a luz, a velocidade é c = 3,0 × 10⁸ m/s (constante).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule",
-     "conta": "f = 7,5 × 10¹⁴ Hz",
-     "porque": "É a alternativa D.",
+     "conta": "f = (3,0 × 10⁸)/(4,0 × 10⁻⁷) → f = 0,75 × 10¹⁵ → f = 7,5 × 10¹⁴ Hz",
+     "porque": "3,0/4,0 = 0,75 e 10⁸/10⁻⁷ = 10¹⁵. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 7,5 × 10¹⁴ Hz.",
    "checagem": "Coerência: 400 nm é o limite violeta-azul do visível, e o texto diz que o laser é azul. A frequência do visível vai até cerca de 7,5 × 10¹⁴ Hz, o que bate.",
    "erradas": {
-    "A": "Não confere: 3,2 × 10¹⁴ Hz daria λ ≈ 940 nm, infravermelho, e não luz azul (o texto diz que o λ do Blu-Ray é o menor dos três).",
-    "B": "Sai de multiplicar em vez de dividir: λ = 1,2 × 480 = 576 nm dá f ≈ 5,2 × 10¹⁴ Hz.",
-    "C": "Sai de usar o diâmetro (480 nm) como comprimento de onda: f = 3,0 × 10⁸/(4,8 × 10⁻⁷) ≈ 6,2 × 10¹⁴ Hz."
+    "A": "Quem marca A lê na figura o diâmetro do DVD: λ = 1100/1,2 ≈ 917 nm e f ≈ 3,3 × 10¹⁴ Hz, valor próximo de A. O do Blu-Ray é 480 nm.",
+    "B": "Quem marca B multiplica por 1,2 em vez de dividir: λ = 1,2 × 480 = 576 nm e f ≈ 5,2 × 10¹⁴ Hz. O diâmetro é que vale 1,2 × λ, então λ é menor que 480 nm.",
+    "C": "Quem marca C usa o diâmetro (480 nm) como comprimento de onda: f = (3,0 × 10⁸)/(4,8 × 10⁻⁷) ≈ 6,2 × 10¹⁴ Hz. Mas d_BR = 1,2 × λ_BR: λ é 400 nm."
    },
-   "armadilha": "Usar o diâmetro do feixe direto como comprimento de onda.",
+   "armadilha": "Usar o diâmetro do feixe (480 nm) como se fosse λ: f ≈ 6,2 × 10¹⁴ Hz, a alternativa C. Antes, divida 480 por 1,2.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência do laser do Blu-Ray.",
@@ -625,16 +631,20 @@
   ],
   "quadro": [
    {
-    "linha": "λ = 480/1,2 = 400 nm",
-    "nota": "relação dada"
+    "linha": "d_BR = 1,2 × λ_BR → λ_BR = d_BR/1,2 → λ_BR = 480/1,2 → λ_BR = 400 nm",
+    "nota": "relação dada e diâmetro da figura"
    },
    {
-    "linha": "f = 3,0 × 10⁸/(4,0 × 10⁻⁷)",
-    "nota": "c = λf"
+    "linha": "λ_BR = 400 nm = 400 × 10⁻⁹ m = 4,0 × 10⁻⁷ m",
+    "nota": "nano é 10⁻⁹"
    },
    {
-    "linha": "f = 7,5 × 10¹⁴ Hz",
-    "nota": "frequência"
+    "linha": "c = λ_BR × f → f = c/λ_BR",
+    "nota": "equação da onda"
+   },
+   {
+    "linha": "f = (3,0 × 10⁸)/(4,0 × 10⁻⁷) → f = 0,75 × 10¹⁵ → f = 7,5 × 10¹⁴ Hz",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -647,7 +657,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9ed9d3e9": {
   "n": "39",
@@ -682,22 +695,28 @@
    "pista": "Comece pela corrente do ramo A.",
    "passos": [
     {
-     "faz": "Ramo A",
-     "conta": "i_A = 12/24 = 0,5 A",
-     "porque": "Ohm.",
+     "faz": "Ache a corrente no ramo A",
+     "conta": "i_A = U/R_A → i_A = 12/24 = 0,5 A",
+     "porque": "O enunciado diz que U é proporcional a i, com constante R: U = R × i, então i = U/R. Os dois ramos ligam os mesmos pontos, por isso cada um recebe os 12 V da figura. R_A = 24 Ω.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ramo B",
-     "conta": "i_B = 3 × 0,5 = 1,5 A → R_B = 12/1,5 = 8 Ω",
-     "porque": "Mesma tensão.",
+     "faz": "Ache a corrente no ramo B",
+     "conta": "i_B = 3 × i_A → i_B = 3 × 0,5 = 1,5 A",
+     "porque": "O enunciado dá i_B/i_A = 3.",
      "tipo": "calcular"
     },
     {
-     "faz": "R_B2",
-     "conta": "8 − 6 = 2,0 Ω",
-     "porque": "É a alternativa A.",
-     "tipo": "concluir"
+     "faz": "Ache a resistência total do ramo B",
+     "conta": "R_B = U/i_B → R_B = 12/1,5 = 8 Ω",
+     "porque": "É a mesma relação U = R × i, com R isolado. Vale para o ramo B inteiro, que também recebe 12 V.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire o resistor conhecido",
+     "conta": "R_B = R_B1 + R_B2 → R_B2 = R_B − R_B1 → R_B2 = 8 − 6 = 2,0 Ω",
+     "porque": "No ramo B os dois resistores estão em série, e o enunciado diz que as resistências se somam. R_B1 = 6,0 Ω vem da figura. É a alternativa A.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa A — 2,0 Ω.",
@@ -705,9 +724,9 @@
    "erradas": {
     "B": "Você achou certo a resistência total do trecho B, 12/1,5 = 8 Ω. Mas somou o resistor de 6 Ω em vez de subtrair: 8 + 6 = 14 Ω. Em série, 8 = 6 + R_B2, logo R_B2 = 2 Ω.",
     "C": "Você esqueceu que a corrente em B é o triplo da corrente em A. Por isso usou em B a mesma resistência de A, 24 Ω, e fez 24 − 6 = 18 Ω. Com a mesma tensão e o triplo da corrente, a resistência cai para 24/3 = 8 Ω.",
-    "D": "Sai de tomar R_B = 3 × 24 = 72 Ω (inverter a proporção): R_B2 = 72 − 6 = 66 Ω."
+    "D": "Quem marca D triplica a resistência junto com a corrente: 3 × 24 = 72 Ω e 72 − 6 = 66 Ω. Com a mesma tensão, o triplo da corrente pede um terço da resistência: 24/3 = 8 Ω."
    },
-   "armadilha": "Achar que corrente maior exige resistência maior.",
+   "armadilha": "Achar que corrente 3 vezes maior pede resistência 3 vezes maior leva à D (66 Ω). Com a mesma tensão é o contrário: mais corrente, menos resistência.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de R_B2.",
@@ -727,12 +746,16 @@
     "nota": "ramo A"
    },
    {
-    "linha": "i_B = 1,5 A → R_B = 8 Ω",
-    "nota": "ramo B"
+    "linha": "i_B = 3 × 0,5 = 1,5 A",
+    "nota": "o triplo"
    },
    {
-    "linha": "R_B2 = 8 − 6 = 2 Ω",
-    "nota": "A"
+    "linha": "R_B = 12/1,5 = 8 Ω",
+    "nota": "ramo B inteiro"
+   },
+   {
+    "linha": "R_B2 = 8 − 6 = 2,0 Ω",
+    "nota": "tira R_B1"
    }
   ],
   "visual": null,
@@ -745,7 +768,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3b071a96": {
   "n": "34",

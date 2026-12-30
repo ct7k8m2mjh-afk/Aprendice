@@ -709,7 +709,7 @@
    "antes": {
     "texto": "A lei de Snell liga os ângulos com a normal aos índices de refração. Com o índice do ar (1,0) e os senos dados, sai o índice do vidro; depois, a velocidade no vidro é c dividido por esse índice.",
     "formulas": [
-     "n_ar · sen δ = n_vidro · sen θ",
+     "n_ar × sen δ = n_vidro × sen θ",
      "v = c/n"
     ],
     "simbolos": [
@@ -734,37 +734,43 @@
    "pista": "Use primeiro a lei de Snell para descobrir o índice de refração do vidro.",
    "passos": [
     {
-     "faz": "Aplique a lei de Snell",
-     "conta": "1,0 · 0,80 = n_v · 0,60 → n_v = 0,80/0,60 → n_v = 4/3",
-     "porque": "O 0,60 que multiplica n_v passa dividindo; o vidro tem índice maior que o ar, como esperado.",
+     "faz": "Escreva a lei de Snell",
+     "conta": "n_ar × sen δ = n_v × sen θ",
+     "porque": "O raio troca de meio e desvia: essa lei liga os ângulos com a normal (a reta perpendicular à superfície) aos índices de refração do ar e do vidro (n_v).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache o índice do vidro",
+     "conta": "1,0 × 0,80 = n_v × 0,60 → n_v = 0,80/0,60 → n_v = 4/3",
+     "porque": "Os dois senos e o índice do ar são do enunciado. O 0,60 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a velocidade no vidro",
-     "conta": "v = (3,00 × 10⁸)/(4/3) → v = 3,00 × 10⁸ × 3/4 → v = 2,25 × 10⁸ m/s",
-     "porque": "Dividir por 4/3 é multiplicar por 3/4.",
-     "tipo": "calcular"
+     "faz": "Passe do índice para a velocidade",
+     "conta": "n_v = c/v → v = c/n_v",
+     "porque": "O índice é a velocidade da luz no vácuo (c) dividida pela velocidade no meio (v). Aqui c = 3,00 × 10⁸ m/s, a velocidade no ar, cujo índice é 1,0.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Marque a alternativa",
-     "conta": "2,25 × 10⁸ m/s → alternativa E",
-     "porque": "É o valor da alternativa E.",
+     "faz": "Calcule a velocidade",
+     "conta": "v = (3,00 × 10⁸)/(4/3) → v = 3,00 × 10⁸ × (3/4) → v = 2,25 × 10⁸ m/s",
+     "porque": "Dividir por 4/3 é multiplicar por 3/4. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 2,25 × 10⁸ m/s.",
    "checagem": "Por outro caminho: sen δ/sen θ = v_ar/v_vidro, logo v_vidro = 3,00 × 10⁸ × 0,60/0,80 = 2,25 × 10⁸ m/s. E o valor é menor que no ar, como deve ser num meio que aproxima o raio da normal.",
    "erradas": {
-    "A": "1,15 × 10⁸ m/s não confere: exigiria n = 3,00/1,15 ≈ 2,61, e a lei de Snell dá n = 0,80/0,60 ≈ 1,33.",
-    "B": "Sai de multiplicar c só por sen θ: 3,00 × 0,60 = 1,80; faltou dividir por sen δ = 0,80.",
-    "C": "Sai de multiplicar c pelo índice em vez de dividir: 3,00 × 4/3 = 4,00. Nenhum meio material deixa a luz mais rápida que no ar.",
-    "D": "1,40 × 10⁸ m/s não confere: exigiria n = 3,00/1,40 ≈ 2,14, e o índice do vidro aqui é 0,80/0,60 ≈ 1,33."
+    "A": "1,15 não confere: pediria índice 3,00/1,15 ≈ 2,61, e a lei de Snell dá 0,80/0,60 ≈ 1,33. Quem marca A sabe que a luz fica mais lenta, mas exagera a queda.",
+    "B": "Quem marca B usa só o seno do vidro: 3,00 × 0,60 = 1,80. Falta dividir pelo seno do ar: 3,00 × 0,60/0,80 = 2,25.",
+    "C": "Quem marca C multiplica pelo índice em vez de dividir: 3,00 × (4/3) = 4,00. A luz ficaria mais rápida no vidro que no ar; ela é mais lenta.",
+    "D": "Quem marca D soma os senos, 0,80 + 0,60 = 1,40, em vez de dividi-los. O índice do vidro é 0,80/0,60 = 4/3, e a velocidade é (3,00 × 10⁸)/(4/3) = 2,25 × 10⁸ m/s."
    },
-   "armadilha": "Multiplicar c pelo índice em vez de dividir: a luz ficaria mais rápida no vidro do que no ar, o que é impossível.",
+   "armadilha": "Multiplicar pelo índice: 3,00 × (4/3) = 4,00 leva à alternativa C. No vidro a luz é mais lenta: divida.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade da luz no vidro, dados os senos dos ângulos de incidência e refração.",
-    "chave": "Snell: n_v = 0,80/0,60 = 4/3; v = 3,00 × 10⁸ ÷ 4/3 = 2,25 × 10⁸ m/s.",
+    "chave": "Snell: n_v = 0,80/0,60 = 4/3; v = (3,00 × 10⁸)/(4/3) = 2,25 × 10⁸ m/s.",
     "cuidado": "v = c/n: a velocidade no vidro tem de ser menor que no ar."
    }
   },
@@ -776,19 +782,19 @@
   ],
   "quadro": [
    {
-    "linha": "1,0 · 0,80 = n_v · 0,60",
+    "linha": "n_ar × sen δ = n_v × sen θ",
     "nota": "lei de Snell"
    },
    {
-    "linha": "n_v = 0,80/0,60 = 4/3",
-    "nota": "o 0,60 passa dividindo"
+    "linha": "1,0 × 0,80 = n_v × 0,60 → n_v = 0,80/0,60 → n_v = 4/3",
+    "nota": "índice do vidro"
    },
    {
-    "linha": "v = (3,00 × 10⁸)/(4/3) = 3,00 × 10⁸ × 3/4",
-    "nota": "dividir por fração é multiplicar pelo inverso"
+    "linha": "n_v = c/v → v = c/n_v",
+    "nota": "velocidade no meio"
    },
    {
-    "linha": "v = 2,25 × 10⁸ m/s",
+    "linha": "v = (3,00 × 10⁸)/(4/3) → v = 3,00 × 10⁸ × (3/4) → v = 2,25 × 10⁸ m/s",
     "nota": "resultado"
    }
   ],
@@ -802,7 +808,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P52895f9d": {
   "n": "58",
@@ -847,44 +856,38 @@
    "passos": [
     {
      "faz": "Escreva a frequência do tubo fechado",
-     "conta": "f = v/(4L) → v = 4 · L · f",
-     "porque": "No fundamental do tubo fechado cabe um quarto de onda no tubo; o 4L que divide passa multiplicando.",
-     "tipo": "calcular"
+     "conta": "L = λ/4 → λ = 4L | v = λ × f → v = 4 × L × f",
+     "porque": "O canal do ouvido é aberto numa ponta e fechado na outra pelo tímpano. Na vibração mais simples cabe um quarto de onda. Em 1 s saem f ondas de comprimento λ, por isso v = λ × f.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Converta os comprimentos",
-     "conta": "2 cm = 0,02 m | 3 cm = 0,03 m",
-     "porque": "A velocidade sai em m/s, então L tem de estar em metro.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Use o tubo mais curto com a frequência maior",
-     "conta": "v = 4 × 0,02 × 4350 = 348 m/s",
-     "porque": "L menor dá f maior, então 2 cm combina com 4 350 Hz.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Confira com o outro extremo",
-     "conta": "v = 4 × 0,03 × 2900 = 348 m/s",
-     "porque": "O par 3 cm e 2 900 Hz dá o mesmo valor, o que confirma a leitura.",
+     "faz": "Forme os pares",
+     "conta": "2 cm com 4 350 Hz | 3 cm com 2 900 Hz",
+     "porque": "Tubo mais curto soa mais agudo: o menor comprimento vai com a maior frequência. Os valores vêm do texto.",
      "tipo": "comparar"
     },
     {
-     "faz": "Marque a alternativa",
-     "conta": "v = 348 m/s",
-     "porque": "É a alternativa B.",
+     "faz": "Calcule com o tubo de 2 cm",
+     "conta": "L = 2/100 → L = 0,02 m | v = 4 × 0,02 × 4 350 → v = 348 m/s",
+     "porque": "A velocidade é em m/s, então passe os centímetros para metros.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Confira com o tubo de 3 cm",
+     "conta": "L = 3/100 → L = 0,03 m | 4 × 0,03 × 2 900 = 348 m/s",
+     "porque": "O outro par dá o mesmo valor. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 348 m/s.",
    "checagem": "Ordem de grandeza: 348 m/s fica perto de 340 m/s, o valor usual a 15 °C, e um pouco acima dele, como se espera a 27 °C.",
    "erradas": {
-    "A": "Não confere: com 330 m/s, a faixa seria de 330/0,12 = 2 750 Hz a 330/0,08 = 4 125 Hz, não 2 900 a 4 350 Hz.",
-    "C": "Não confere: com 336 m/s, a faixa seria de 2 800 Hz a 4 200 Hz.",
-    "D": "Não confere: com 342 m/s, a faixa seria de 2 850 Hz a 4 275 Hz.",
-    "E": "Não confere: com 366 m/s, a faixa seria de 3 050 Hz a 4 575 Hz."
+    "A": "Quem marca A usa a velocidade que decorou para o som no ar, 330 m/s. Com ela, o tubo de 2 cm daria 330/0,08 = 4 125 Hz, e o texto diz 4 350 Hz.",
+    "C": "336 m/s não confere: o tubo de 2 cm daria 336/0,08 = 4 200 Hz, não 4 350 Hz. Chega perto quem arredonda as frequências do texto antes da conta.",
+    "D": "Quem marca D procura o valor perto dos 340 m/s que decorou. Com 342 m/s, o tubo de 2 cm daria 342/0,08 = 4 275 Hz, e o texto diz 4 350 Hz.",
+    "E": "366 m/s não confere: o tubo de 2 cm daria 366/0,08 = 4 575 Hz, não 4 350 Hz. Chega perto quem soma os 27 °C aos 340 m/s decorados."
    },
-   "armadilha": "Usar a fórmula do tubo aberto (λ = 2L), que daria 174 m/s, ou casar o tubo mais curto com a frequência menor (232 m/s): nenhum desses valores está nas alternativas, e só v = 4Lf com L menor e f maior fecha os dois extremos.",
+   "armadilha": "Marcar de memória um valor perto de 340 m/s, a velocidade do som no ar que se decora: leva à D. O texto dá os dados do autor, e a conta dá 348 m/s.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade do som que leva o meato de 2 a 3 cm à faixa de 2 900 a 4 350 Hz.",
@@ -900,20 +903,28 @@
   ],
   "quadro": [
    {
-    "linha": "f = v/(4L)",
-    "nota": "tubo fechado, fundamental"
+    "linha": "λ = 4L",
+    "nota": "escreva a frequência do tubo fechado"
    },
    {
-    "linha": "v = 4 · L · f",
-    "nota": "o 4L passa multiplicando"
+    "linha": "v = 4 × L × f",
+    "nota": ""
    },
    {
-    "linha": "v = 4 × 0,02 × 4350 = 348",
-    "nota": "2 cm com 4 350 Hz"
+    "linha": "2 cm com 4 350 Hz",
+    "nota": "forme os pares"
    },
    {
-    "linha": "v = 4 × 0,03 × 2900 = 348",
-    "nota": "3 cm com 2 900 Hz: confere"
+    "linha": "3 cm com 2 900 Hz",
+    "nota": ""
+   },
+   {
+    "linha": "L = 0,02 m",
+    "nota": "calcule com o tubo de 2 cm"
+   },
+   {
+    "linha": "v = 348 m/s",
+    "nota": ""
    }
   ],
   "visual": null,
@@ -926,7 +937,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P83083dec": {
   "n": "59",
@@ -967,38 +981,32 @@
    "passos": [
     {
      "faz": "Passe a potência para kW",
-     "conta": "(160 W)/1 000 = 0,16 kW",
-     "porque": "O consumo está em kWh; com a potência em kW, a divisão sai direto em hora.",
+     "conta": "P = (160 W)/1 000 → P = 0,16 kW",
+     "porque": "O consumo da ficha está em kWh, que é quilowatt vezes hora. Quilo quer dizer mil.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o consumo de um dia",
-     "conta": "E_dia = 67,2/30 → E_dia = 2,24 kWh",
-     "porque": "O fabricante distribui o consumo do mês igualmente pelos 30 dias.",
+     "conta": "E = 67,2/30 → E = 2,24 kWh",
+     "porque": "A pergunta é por dia: divida o consumo do mês (67,2 kWh na ficha) pelos 30 dias do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule as horas ligadas por dia",
-     "conta": "Δt = 2,24/0,16 → Δt = 14 h",
-     "porque": "Δt = E/P: o kW de baixo cancela com o kW do kWh, e sobra hora.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "14 h por dia",
-     "porque": "É o tempo médio diário que o fabricante considerou: alternativa C.",
+     "faz": "Calcule as horas por dia",
+     "conta": "E = P × Δt → Δt = E/P | Δt = 2,24/0,16 → Δt = 14 h",
+     "porque": "Energia é potência vezes tempo. Como falta o tempo Δt, a potência passa dividindo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 14 h por dia, em média.",
    "checagem": "Substitua de volta: 0,16 kW × 14 h × 30 dias = 67,2 kWh, exatamente o consumo da ficha técnica.",
    "erradas": {
-    "A": "Não confere: 0,16 kW × 11 h × 30 = 52,8 kWh, abaixo dos 67,2 kWh da ficha.",
+    "A": "Chega perto de 11 h quem arredonda 0,16 kW para 0,2 kW: 2,24/0,2 = 11,2 h. Com 11 h por dia o mês daria 0,16 × 11 × 30 = 52,8 kWh, abaixo dos 67,2 kWh da ficha.",
     "B": "Não confere: 0,16 kW × 13 h × 30 = 62,4 kWh, abaixo dos 67,2 kWh da ficha.",
     "D": "Não confere: 0,16 kW × 10 h × 30 = 48 kWh, abaixo dos 67,2 kWh da ficha.",
-    "E": "Não confere: 0,16 kW × 12 h × 30 = 57,6 kWh, abaixo dos 67,2 kWh da ficha."
+    "E": "12 h é supor que a geladeira fica ligada metade do dia, sem usar a ficha. Isso daria 0,16 × 12 × 30 = 57,6 kWh no mês, e a ficha diz 67,2 kWh."
    },
-   "armadilha": "Dividir 67,2 kWh por 0,16 kW dá 420 h, que é o tempo do mês inteiro; a pergunta é por dia, então falta dividir pelos 30 dias.",
+   "armadilha": "Arredondar 0,16 kW para 0,2 kW antes de dividir dá 2,24/0,2 = 11,2 h e leva à A. Use o valor exato da ficha.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas horas por dia a geladeira de 160 W fica ligada para consumir 67,2 kWh em 30 dias.",
@@ -1014,16 +1022,24 @@
   ],
   "quadro": [
    {
-    "linha": "P = 160 W = 0,16 kW",
-    "nota": "potência na unidade do consumo"
+    "linha": "P = 0,16 kW",
+    "nota": "a unidade do consumo é kWh"
    },
    {
-    "linha": "E_dia = 67,2/30 = 2,24 kWh",
+    "linha": "E = 2,24 kWh",
     "nota": "consumo de um dia"
    },
    {
-    "linha": "Δt = 2,24/0,16 = 14 h",
-    "nota": "o kW cancela e sobra hora"
+    "linha": "Δt = E/P",
+    "nota": "a potência passa dividindo"
+   },
+   {
+    "linha": "Δt = 2,24/0,16",
+    "nota": "kWh dividido por kW dá h"
+   },
+   {
+    "linha": "Δt = 14 h",
+    "nota": "por dia"
    }
   ],
   "visual": null,
@@ -1038,6 +1054,7 @@
    "lote": "fis-0065"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -1071,39 +1088,39 @@
    "pista": "Pergunte, em cada situação, a que movimento do ímã o anel vai se opor.",
    "passos": [
     {
+     "faz": "Entenda a regra",
+     "conta": "anel: sempre contra a mudança do fluxo",
+     "porque": "Fluxo é a quantidade de campo do ímã que atravessa o anel. Quando ele muda, surge corrente no anel, que vira um ímã. Pela lei de Lenz, esse ímã age contra a mudança.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Analise a situação 1",
-     "conta": "ímã se aproxima → fluxo aumenta → anel cria polo igual → repulsão",
-     "porque": "Para se opor ao aumento do fluxo, o anel vira um ímã com o mesmo polo voltado para o ímã que chega.",
+     "conta": "ímã chegando: o fluxo aumenta | o anel empurra: repulsão",
+     "porque": "Para impedir o aumento, o anel mostra ao ímã um polo igual ao que chega, e polos iguais se repelem.",
      "tipo": "comparar"
     },
     {
      "faz": "Analise a situação 2",
-     "conta": "ímã se afasta → fluxo diminui → anel cria polo oposto → atração",
-     "porque": "Para se opor à diminuição do fluxo, o anel puxa o ímã de volta, mostrando polo oposto ao polo que se afasta.",
+     "conta": "ímã saindo: o fluxo diminui | o anel puxa: atração",
+     "porque": "Para impedir a diminuição, o anel mostra um polo oposto ao que se afasta, e polos opostos se atraem.",
      "tipo": "comparar"
     },
     {
-     "faz": "Teste a troca de polaridade",
-     "conta": "verde N ou verde S → polos do anel também se invertem → repulsão e atração",
-     "porque": "Invertendo o ímã, a corrente induzida inverte de sentido junto, e a oposição ao movimento continua a mesma.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "repulsão (antes) e atração (depois), qualquer polaridade",
-     "porque": "É a alternativa E.",
+     "faz": "Teste a troca dos polos",
+     "conta": "ímã invertido: polos do anel também se invertem",
+     "porque": "A corrente do anel depende do ímã que a causou. Virando o ímã, tudo vira junto: continua repulsão na chegada e atração na saída. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — repulsão e atração, independentemente da polaridade do ímã.",
    "checagem": "Pela energia: se o anel atraísse o ímã que chega, ele aceleraria sozinho e ganharia energia do nada. A oposição (frear na chegada e na saída) é o que faz parte da energia do movimento virar corrente no anel.",
    "erradas": {
-    "A": "Acerta a repulsão na chegada, mas na saída o anel se opõe ao afastamento, ou seja, atrai o ímã.",
-    "B": "Inverte as duas situações (o anel repele na chegada e atrai na saída) e faz depender da polaridade, que não importa: os polos do anel se invertem junto.",
-    "C": "Na chegada o anel se opõe à aproximação, então repele; atração na entrada contraria a lei de Lenz.",
-    "D": "Inverte as duas situações e condiciona à cor do polo; trocar a polaridade do ímã troca também os polos do anel, e o efeito é o mesmo."
+    "A": "Quem marca A pensa que o anel sempre repele o ímã. Na saída, opor-se ao afastamento é puxar de volta: atração.",
+    "B": "Quem marca B usa polos fixos no anel, como se ele fosse um ímã comum. Os polos do anel surgem com o movimento: repele o que chega e atrai o que sai, com qualquer cor embaixo.",
+    "C": "Quem marca C pensa no anel como um pedaço de ferro, que o ímã atrai sempre. A força vem da corrente induzida: na chegada, ela se opõe à aproximação e repele.",
+    "D": "Quem marca D usa polos fixos no anel, com o sul do ímã embaixo. Os polos do anel mudam junto com os do ímã: repulsão na chegada e atração na saída, com qualquer cor embaixo."
    },
-   "armadilha": "Achar que o resultado depende de qual polo está embaixo: inverter o ímã inverte também o polo do anel, e o efeito (repele na chegada, atrai na saída) se mantém.",
+   "armadilha": "Achar que o anel repele sempre, porque \"se opõe\" ao ímã, leva à A. Ele se opõe ao movimento: na saída, isso é puxar de volta.",
    "alerta": "",
    "essencial": {
     "pede": "O tipo de força entre ímã e anel antes de entrar e depois de sair.",
@@ -1119,16 +1136,28 @@
   ],
   "quadro": [
    {
-    "linha": "situação 1: aproxima → Φ aumenta → repulsão",
-    "nota": "anel se opõe à chegada"
+    "linha": "anel: sempre contra a mudança do fluxo",
+    "nota": "lei de Lenz"
    },
    {
-    "linha": "situação 2: afasta → Φ diminui → atração",
-    "nota": "anel se opõe à saída"
+    "linha": "ímã chegando: o fluxo aumenta",
+    "nota": "mais campo no anel"
    },
    {
-    "linha": "polo invertido → corrente invertida → mesmo efeito",
-    "nota": "independe da polaridade"
+    "linha": "o anel empurra: repulsão",
+    "nota": "polo igual, contra a chegada"
+   },
+   {
+    "linha": "ímã saindo: o fluxo diminui",
+    "nota": "menos campo no anel"
+   },
+   {
+    "linha": "o anel puxa: atração",
+    "nota": "polo oposto, contra a saída"
+   },
+   {
+    "linha": "ímã invertido: polos do anel também se invertem",
+    "nota": "vale com qualquer cor embaixo"
    }
   ],
   "visual": null,
@@ -1141,6 +1170,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

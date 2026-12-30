@@ -592,10 +592,11 @@ export const MAX_INGRESSOS = 3;
  * mais novo (0 quando não subiu).
  */
 export function ingressos(feitos: SimuladoFeito[], max = MAX_INGRESSOS): { lista: Ingresso[]; subiu: number } {
-  const tres = [...feitos].sort((a, b) => b.ts - a.ts).slice(0, max);
+  const todos = [...feitos].sort((a, b) => b.ts - a.ts), tres = todos.slice(0, max);
   const top = Math.max(...tres.map(pctDe)), iTop = tres.findIndex((f) => pctDe(f) === top);
   const lista = tres.map((f, k) => ({ ts: f.ts, nome: nomeCurto(f), tipo: tipoDoSimulado(f.sid), dia: diaCurto(f.ts), tempo: tempoGasto(f.seg), pct: pctDe(f), melhor: tres.length > 1 && k === iTop }));
-  return { lista, subiu: tres.length > 1 ? Math.max(0, pctDe(tres[0]) - pctDe(tres[tres.length - 1])) : 0 };
+  // desde o primeiro simulado de todos, a mesma conta da pista do Início (logica/inicio.ts, resultadosDaPista)
+  return { lista, subiu: todos.length > 1 ? Math.max(0, pctDe(todos[0]) - pctDe(todos[todos.length - 1])) : 0 };
 }
 
 export interface BarraResultado { chave: string; nome: string; m: MateriaId | null; certas: number; total: number; fraca: boolean }

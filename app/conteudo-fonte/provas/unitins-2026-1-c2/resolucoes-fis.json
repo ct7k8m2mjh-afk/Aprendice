@@ -280,8 +280,8 @@
    "antes": {
     "texto": "A razão entre o seno do ângulo de incidência e o do ângulo de refração é a razão entre os índices: sen i/sen r = n_líquido/n_ar. Como o ar tem n = 1, essa razão já é o índice de cada líquido. Com o mesmo ângulo de incidência nos dois experimentos, o líquido de índice maior desvia mais e dá ângulo de refração menor.",
     "formulas": [
-     "n_ar · sen i = n_líquido · sen r (lei de Snell)",
-     "sen i/sen r = n_líquido/n_ar"
+     "n_ar × sen i = n_líquido × sen r (lei de Snell)",
+     "(sen i)/(sen r) = n_líquido/n_ar"
     ],
     "simbolos": [
      [
@@ -301,45 +301,51 @@
    "pista": "Transforme as razões 1,2 e 1,7 em índices de refração dos líquidos, lembrando que o ar tem n = 1.",
    "passos": [
     {
-     "faz": "Transforme as razões em índices",
-     "conta": "sen i/sen r = n_líq/n_ar → n₁ = 1,2 × 1 = 1,2 | n₂ = 1,7 × 1 = 1,7",
-     "porque": "Como o ar tem índice 1, a razão dos senos é o próprio índice do líquido. Logo o líquido 2 tem índice MAIOR: a afirmação I está errada.",
+     "faz": "Escreva a lei de Snell",
+     "conta": "n_ar × sen i = n_líquido × sen r",
+     "porque": "O raio passa do ar para o líquido e desvia. Essa lei liga os ângulos de incidência i e de refração r, medidos da normal N (a perpendicular à superfície), ao índice de refração n (n = c/v: quantas vezes a luz é mais lenta ali que no vácuo).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Transforme em razão de senos",
+     "conta": "(sen i)/(sen r) = n_líquido/n_ar",
+     "porque": "É a razão que o enunciado dá. O índice do ar é 1, então essa razão já é o índice do líquido.",
      "tipo": "calcular"
     },
     {
-     "faz": "Julgue a afirmação II",
-     "conta": "n₂ = 1,7 > n_ar = 1 → sen r < sen i → r < i: II correta",
-     "porque": "A luz passa do ar para um meio mais refringente, então o raio refratado se aproxima da normal.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Julgue a afirmação IV",
-     "conta": "sen r = sen i/1,2 (exp. 1) | sen r = sen i/1,7 (exp. 2) → r₂ < r₁: IV correta",
-     "porque": "Com o mesmo sen i, dividir por um número maior dá seno menor, e ângulo menor.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Julgue a afirmação III",
-     "conta": "ar → líquido: r só chegaria ao ângulo limite com i = 90°; na figura i < 90° → III errada",
-     "porque": "O ângulo limite na refração ar → líquido corresponde à incidência rasante; com o raio inclinado da figura, o refratado fica abaixo do limite.",
+     "faz": "Julgue a I",
+     "conta": "n₁ = 1,2 | n₂ = 1,7",
+     "porque": "São as razões dadas para os experimentos 1 e 2. A I diz que o índice do líquido 2 é menor: falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "II e IV corretas → D",
-     "porque": "Só a alternativa D reúne exatamente II e IV.",
+     "faz": "Julgue a II e a IV",
+     "conta": "sen r₁ = (sen i)/1,2 | sen r₂ = (sen i)/1,7",
+     "porque": "O i é o mesmo nos dois. Dividir por 1,7 diminui o seno: r₂ fica menor que i, e o raio se aproxima da normal (II correta). E, dividindo por mais, r₂ é menor que r₁ (IV correta).",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Julgue a III",
+     "conta": "III: diz que r chegou ao ângulo limite: falsa",
+     "porque": "Aqui, o limite é o maior r possível, que só aparece com o raio chegando rente à superfície (i = 90°). Na figura, ele chega inclinado.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Junte os resultados",
+     "conta": "corretas: II e IV",
+     "porque": "É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — Estão corretas apenas II e IV.",
    "checagem": "Teste com um ângulo concreto: com i = 30°, sen r = 0,5/1,2 ≈ 0,42 (r ≈ 25°) no experimento 1 e sen r = 0,5/1,7 ≈ 0,29 (r ≈ 17°) no experimento 2. Os dois são menores que 30° (aproximam-se da normal) e o do experimento 2 é o menor.",
    "erradas": {
-    "A": "Fica só com a II e esquece a IV, que também está certa: com o mesmo sen i, o índice 1,7 dá ângulo de refração menor que o índice 1,2.",
-    "B": "Inclui a I, mas a razão dos senos é o índice do líquido: n₂ = 1,7 é maior que n₁ = 1,2, e não menor.",
-    "C": "Inclui a III, mas indo do ar para o líquido o refratado só atinge o ângulo limite com incidência rasante (90°), o que a figura não mostra.",
-    "E": "Inclui a III, que está errada (não há incidência rasante), e deixa de fora a II, que está certa."
+    "A": "Acerta a II e para. Falta comparar os experimentos: com o mesmo sen i, dividir por 1,7 dá um ângulo menor que dividir por 1,2; a IV também é correta.",
+    "B": "Acerta a IV, mas pensa que ângulo menor quer dizer índice menor. É o contrário: a razão dos senos é o índice, 1,7 no líquido 2 e 1,2 no líquido 1.",
+    "C": "Acerta a II, mas toma o ângulo do experimento 1, o maior dos dois, por limite. O limite só aparece com o raio chegando rente à superfície; aqui ele chega inclinado.",
+    "E": "Acerta a IV, mas aceita o ângulo limite na III, que pediria raio rente à superfície. E deixa de fora a II: indo do ar para o líquido, o raio se aproxima da normal."
    },
-   "armadilha": "Inverter a leitura da razão dos senos: 1,7 é o índice do líquido 2, maior que o 1,2 do líquido 1.",
+   "armadilha": "Achar que ângulo de refração menor quer dizer índice menor, aceitar a I e marcar B. A razão dos senos é o índice: 1,7 é maior que 1,2.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar quatro afirmações sobre a refração ar → líquido em dois experimentos com a mesma incidência.",
@@ -355,24 +361,36 @@
   ],
   "quadro": [
    {
-    "linha": "sen i/sen r = n_líq/n_ar",
-    "nota": "lei de Snell em razão"
+    "linha": "n_ar × sen i = n_líquido × sen r",
+    "nota": "lei de Snell"
    },
    {
-    "linha": "n₁ = 1,2 | n₂ = 1,7",
-    "nota": "ar com n = 1: I errada"
+    "linha": "(sen i)/(sen r) = n_líquido/n_ar",
+    "nota": "razão do enunciado"
    },
    {
-    "linha": "n_líq > 1 → r < i",
-    "nota": "aproxima da normal: II certa"
+    "linha": "n₁ = 1,2",
+    "nota": "índice do líquido 1"
    },
    {
-    "linha": "sen i/1,7 < sen i/1,2 → r₂ < r₁",
-    "nota": "IV certa"
+    "linha": "n₂ = 1,7",
+    "nota": "índice do líquido 2"
    },
    {
-    "linha": "i < 90° → r abaixo do limite",
-    "nota": "III errada → D"
+    "linha": "sen r₁ = (sen i)/1,2",
+    "nota": "experimento 1"
+   },
+   {
+    "linha": "sen r₂ = (sen i)/1,7",
+    "nota": "experimento 2"
+   },
+   {
+    "linha": "III: diz que r chegou ao ângulo limite: falsa",
+    "nota": "raio chega inclinado"
+   },
+   {
+    "linha": "corretas: II e IV",
+    "nota": "conclusão"
    }
   ],
   "visual": null,
@@ -385,7 +403,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4adc3920": {
   "n": "1",
@@ -427,25 +448,25 @@
    "passos": [
     {
      "faz": "Calcule a corrente de cada alto-falante",
-     "conta": "14,4/4 = 3,6 A | 14,4/4 = 3,6 A | 14,4/3 = 4,8 A | 14,4/2 = 7,2 A",
-     "porque": "Em paralelo, a tensão é a mesma em todos os ramos, então cada corrente sai da lei de Ohm com 14,4 V.",
+     "conta": "i = U/R | 4 Ω: i = 14,4/4 = 3,6 A (são dois) | 3 Ω: i = 14,4/3 = 4,8 A | 2 Ω: i = 14,4/2 = 7,2 A",
+     "porque": "Pela lei de Ohm, a corrente i é a tensão U dividida pela resistência R. Em paralelo, cada alto-falante recebe a tensão inteira, 14,4 V. As resistências vêm do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as correntes",
-     "conta": "i_total = 3,6 + 3,6 + 4,8 + 7,2 → i_total = 19,2 A",
+     "conta": "i_total = 3,6 + 3,6 + 4,8 + 7,2 = 19,2 A",
      "porque": "O fusível fica no fio principal, por onde passa a corrente de todos os ramos juntos.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com a tabela de fusíveis",
-     "conta": "10 A < 19,2 A | 15 A < 19,2 A | 20 A > 19,2 A | 25 A e 120 A > 19,2 A",
+     "conta": "fundem: 10 A e 15 A, menores que 19,2 A | aguentam: 20 A, 25 A e 120 A",
      "porque": "Fusível de 10 A ou 15 A fundiria no uso normal; dos que aguentam 19,2 A, o de menor valor é o de 20 A.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue o valor à cor",
-     "conta": "20 A → amarelo",
+     "conta": "fusível de 20 A: amarelo",
      "porque": "Pela tabela, o fusível de 20 A é o amarelo: a alternativa D.",
      "tipo": "concluir"
     }
@@ -453,12 +474,12 @@
    "resposta": "Alternativa D — o fusível amarelo (20 A).",
    "checagem": "Pela resistência equivalente: 1/R = 1/4 + 1/4 + 1/3 + 1/2 = 4/3, então R = 3/4 = 0,75 Ω, e i = 14,4/0,75 = 19,2 A. A mesma corrente por outro caminho.",
    "erradas": {
-    "A": "Sai de ligar os alto-falantes em série: R = 4 + 4 + 3 + 2 = 13 Ω, i = 14,4/13 ≈ 1,1 A, e o menor fusível seria o de 10 A. Em paralelo, a corrente é 19,2 A e esse fusível funde.",
-    "B": "O rosa suporta 120 A e não funde com 19,2 A, mas não é o menor adequado: o de 20 A já basta, e um fusível tão folgado quase não protege o circuito.",
-    "C": "Não confere: o azul suporta 15 A, menos que os 19,2 A do circuito, e fundiria assim que o som fosse ligado.",
-    "E": "O transparente (25 A) aguenta 19,2 A, mas não é o menor: o amarelo, de 20 A, também aguenta e é menor."
+    "A": "Quem marca A liga em série: 14,4/(4 + 4 + 3 + 2) = 14,4/13 ≈ 1,1 A, e o fusível de 10 A já bastaria. Em paralelo, cada um recebe 14,4 V e a corrente total é 19,2 A: esse fusível funde.",
+    "B": "Quem marca B escolhe o que aguenta mais, para não ter perigo de fundir. A pergunta pede o menor adequado: o de 20 A já basta, e um de 120 A quase não protege o circuito.",
+    "C": "Quem marca C acha que o fusível deve ficar abaixo da corrente do circuito, para proteger mais. Com 15 A, menos que os 19,2 A do uso normal, ele fundiria assim que o som fosse ligado.",
+    "E": "Quem marca E deixa uma folga maior e pega o de 25 A. Ele aguenta os 19,2 A, mas a pergunta pede o menor adequado: o de 20 A também aguenta."
    },
-   "armadilha": "A pergunta pede o MENOR fusível adequado: tem de ficar acima de 19,2 A, mas o mais perto possível desse valor.",
+   "armadilha": "Escolher o maior fusível, por segurança, leva à alternativa B. A pergunta pede o menor que ainda fica acima de 19,2 A.",
    "alerta": "",
    "essencial": {
     "pede": "O menor fusível que protege quatro alto-falantes de 4 Ω, 4 Ω, 3 Ω e 2 Ω ligados em paralelo a 14,4 V.",
@@ -474,20 +495,28 @@
   ],
   "quadro": [
    {
-    "linha": "i = 14,4/4 + 14,4/4 + 14,4/3 + 14,4/2",
-    "nota": "cada alto-falante recebe 14,4 V"
+    "linha": "4 Ω: i = 14,4/4 = 3,6 A (são dois)",
+    "nota": "dois alto-falantes"
    },
    {
-    "linha": "i = 3,6 + 3,6 + 4,8 + 7,2",
-    "nota": "lei de Ohm em cada ramo"
+    "linha": "3 Ω: i = 14,4/3 = 4,8 A",
+    "nota": "um alto-falante"
    },
    {
-    "linha": "i = 19,2 A",
+    "linha": "2 Ω: i = 14,4/2 = 7,2 A",
+    "nota": ""
+   },
+   {
+    "linha": "i_total = 3,6 + 3,6 + 4,8 + 7,2 = 19,2 A",
     "nota": "corrente no fusível"
    },
    {
-    "linha": "15 A < 19,2 A < 20 A → amarelo",
-    "nota": "menor fusível que não funde"
+    "linha": "aguentam: 20 A, 25 A e 120 A",
+    "nota": "aguentam o uso normal"
+   },
+   {
+    "linha": "fusível de 20 A: amarelo",
+    "nota": "o menor dos que aguentam"
    }
   ],
   "visual": null,
@@ -500,7 +529,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe76f3ccd": {
   "n": "2",
@@ -539,27 +571,27 @@
    "pista": "Escolha a forma da potência que usa só os dados que importam: tensão e potência.",
    "passos": [
     {
-     "faz": "Isole R na fórmula da potência",
-     "conta": "P = U²/R → R = U²/P",
-     "porque": "A resistência que divide passa para o outro lado, e P vai dividir.",
+     "faz": "Monte a fórmula com P, U e R",
+     "conta": "P = U × i | i = U/R | P = U²/R → R = U²/P",
+     "porque": "O quadro dá tensão U e potência P. Potência é tensão vezes corrente i, e i = U/R (lei de Ohm): trocando, a fórmula fica só com U e R. Depois, R e P trocam de lugar.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule R1",
-     "conta": "R1 = 127²/2500 = 16129/2500 ≈ 6,45 Ω",
-     "porque": "Chuveiro 1: 127 V e 2500 W.",
+     "conta": "R1 = 127²/2500 → R1 = 16 129/2500 → R1 ≈ 6,45 Ω",
+     "porque": "Chuveiro 1: 127 V e 2500 W (quadro).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule R2",
-     "conta": "R2 = 220²/6000 = 48400/6000 ≈ 8,07 Ω",
-     "porque": "Chuveiro 2: 220 V e 6000 W.",
+     "conta": "R2 = 220²/6000 → R2 = 48 400/6000 → R2 ≈ 8,07 Ω",
+     "porque": "Chuveiro 2: 220 V e 6000 W (quadro).",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida R1 por R2 e conclua",
-     "conta": "R1/R2 = 6,45/8,07 ≈ 0,80 → alternativa B",
-     "porque": "A ordem pedida é R1 sobre R2.",
+     "faz": "Divida R1 por R2",
+     "conta": "R1/R2 = 6,45/8,07 → R1/R2 ≈ 0,80",
+     "porque": "Razão entre R1 e R2 é a divisão da primeira pela segunda. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -567,11 +599,11 @@
    "checagem": "Em razões, sem calcular cada R: R1/R2 = (127/220)² × (6000/2500) ≈ 0,333 × 2,4 ≈ 0,80.",
    "erradas": {
     "A": "Sai de dividir os disjuntores: 25/30 ≈ 0,83. Disjuntor é a corrente máxima de proteção, não define a resistência.",
-    "C": "0,60 não confere: R1/R2 = (127²/2500)/(220²/6000) ≈ 0,80; nem a razão das tensões (127/220 ≈ 0,58) chega a 0,60.",
+    "C": "Chega perto quem divide só as tensões: 127/220 ≈ 0,58, e arredonda para 0,60. A resistência é U²/P: falta elevar a tensão ao quadrado e usar a potência.",
     "D": "Sai de dividir só as potências: 2500/6000 ≈ 0,42. A resistência depende também da tensão ao quadrado.",
-    "E": "0,20 não confere: R1 ≈ 6,45 Ω e R2 ≈ 8,07 Ω são quase iguais, e a razão fica perto de 0,8."
+    "E": "0,20 não confere: R1 ≈ 6,45 Ω e R2 ≈ 8,07 Ω são próximas, então a razão fica perto de 1. O engano comum é usar a potência multiplicando em vez de dividindo: (127² × 2500)/(220² × 6000) ≈ 0,14."
    },
-   "armadilha": "Usar a razão das potências ou dos disjuntores: a resistência vem de R = U²/P.",
+   "armadilha": "Usar outra coluna do quadro: dividir só as potências (2500/6000 ≈ 0,42) leva à alternativa D, e dividir os disjuntores (25/30 ≈ 0,83) leva à A.",
    "alerta": "",
    "essencial": {
     "pede": "A razão R1/R2 entre as resistências de dois chuveiros com tensão e potência dadas.",
@@ -588,19 +620,19 @@
   "quadro": [
    {
     "linha": "R = U²/P",
-    "nota": "isolar R"
+    "nota": "isola a resistência"
    },
    {
-    "linha": "R1 = 127²/2500 ≈ 6,45 Ω",
+    "linha": "R1 ≈ 6,45 Ω",
     "nota": "chuveiro 1"
    },
    {
-    "linha": "R2 = 220²/6000 ≈ 8,07 Ω",
+    "linha": "R2 ≈ 8,07 Ω",
     "nota": "chuveiro 2"
    },
    {
     "linha": "R1/R2 ≈ 0,80",
-    "nota": "dividir"
+    "nota": "razão pedida"
    }
   ],
   "visual": null,
@@ -613,6 +645,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -37,13 +37,7 @@
     {
      "faz": "Escreva a função",
      "conta": "h = h₀ + v₀ × t − (g × t²)/2 | h = 2 + 0 × t − (9,8 × t²)/2 → h = 2 − 4,9t²",
-     "porque": "É a altura h no instante t quando a aceleração é constante: altura inicial, mais o que a velocidade inicial daria, menos o que a gravidade desconta, (g × t²)/2. O sinal é de menos porque a gravidade puxa para baixo e a altura diminui. 9,8/2 = 4,9.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "h = 2 − 4,9t²",
-     "porque": "É a alternativa B.",
+     "porque": "É a altura h no instante t quando a aceleração é constante: altura inicial, mais o que a velocidade inicial daria, menos o que a gravidade desconta, (g × t²)/2. O sinal é de menos porque a gravidade puxa para baixo e a altura diminui. 9,8/2 = 4,9. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -611,10 +605,10 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "A lei de Snell liga os dois lados da superfície: n₁ · sen θ₁ = n₂ · sen θ₂, com ângulos medidos da normal. O raio horizontal chega numa superfície inclinada 30°, então o ângulo de incidência com a normal é 60° (não 30°). O ângulo de refração no vidro já é dado: 30°.",
+    "texto": "A lei de Snell liga os dois lados da superfície: n_ar × sen θᵢ = n_vidro × sen θ₂, com ângulos medidos da normal. O raio horizontal chega numa superfície inclinada 30°, então o ângulo de incidência com a normal é 60° (não 30°). O ângulo de refração no vidro já é dado: 30°.",
     "formulas": [
-     "n_ar · sen θᵢ = n_vidro · sen θ₂ (lei de Snell)",
-     "sen 60° = √3/2; sen 30° = 1/2"
+     "n_ar × sen θᵢ = n_vidro × sen θ₂ (lei de Snell)",
+     "sen 60° = √3/2 | sen 30° = 1/2"
     ],
     "simbolos": [
      [
@@ -639,49 +633,49 @@
    "passos": [
     {
      "faz": "Ache o ângulo de incidência",
-     "conta": "θᵢ = 90° − 30° → θᵢ = 60°",
-     "porque": "O raio horizontal faz 30° com a superfície; com a normal, faz o complemento.",
+     "conta": "θᵢ = 90° − 30° = 60°",
+     "porque": "O raio é horizontal e a superfície faz 30° com a horizontal: são 30° entre o raio e a superfície. O ângulo de incidência θᵢ é medido da normal, que faz 90° com a superfície.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a lei de Snell",
-     "conta": "1,0 · sen 60° = n_vidro · sen 30° → √3/2 = n_vidro · 1/2",
-     "porque": "O índice do ar é 1,0 e os dois ângulos já estão medidos da normal.",
+     "faz": "Escreva a lei de Snell",
+     "conta": "n_ar × sen θᵢ = n_vidro × sen θ₂",
+     "porque": "O raio troca de meio e desvia. Essa lei liga os ângulos com a normal ao índice de refração n (n = c/v: quantas vezes a luz é mais lenta ali que no vácuo).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ponha os valores",
+     "conta": "1,0 × sen 60° = n_vidro × sen 30° → √3/2 = n_vidro × (1/2)",
+     "porque": "O enunciado dá n_ar = 1,0 e θ₂ = 30°. A prova não dá os senos: são os da tabela de ângulos notáveis, sen 60° = √3/2 e sen 30° = 1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o índice do vidro",
      "conta": "n_vidro = (√3/2)/(1/2) → n_vidro = √3",
-     "porque": "O 1/2 que multiplica passa dividindo, e os denominadores 2 se cancelam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao valor das alternativas",
-     "conta": "n_vidro = √3 ≈ 1,73",
-     "porque": "É o valor da alternativa C.",
+     "porque": "O 1/2 que multiplica passa dividindo, e os 2 se cancelam. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — √3.",
-   "checagem": "Pela ordem de grandeza: vidro tem índice maior que 1, e o raio se aproximou da normal (60° → 30°), o que exige n_vidro > n_ar. Das alternativas, só √2 e √3 passam de 1, e √2 daria sen θᵢ = √2 · 1/2 = √2/2, isto é, incidência de 45°, que não é a da figura.",
+   "checagem": "Pela ordem de grandeza: vidro tem índice maior que 1. Das alternativas, só √2 e √3 passam de 1, e √2 daria sen θᵢ = √2 × (1/2) = √2/2, isto é, incidência de 45°, que não é a da figura.",
    "erradas": {
-    "A": "1/2 não confere: índice menor que 1 é impossível para o vidro; 1/2 é só o valor de sen 30°.",
-    "B": "√2 não confere: exigiria sen θᵢ = √2 · sen 30° = √2/2, isto é, incidência de 45°; a incidência é 60°.",
-    "D": "√2/2 ≈ 0,71 não confere: é menor que 1, e nenhum vidro tem índice menor que o do vácuo.",
-    "E": "Sai de parar em sen 60° = √3/2 sem dividir por sen 30°; além disso, √3/2 ≈ 0,87 é menor que 1, impossível para vidro."
+    "A": "Para em sen 30° = 1/2. Falta a lei de Snell: (sen 60°)/(sen 30°) = √3. E nenhum vidro tem índice menor que 1.",
+    "B": "Lê o ângulo de incidência como 45°, pelo jeito do desenho: (√2/2)/(1/2) = √2. A figura não está em escala; o cálculo dá 90° − 30° = 60°.",
+    "D": "Toma a incidência como 45° e para em sen 45° = √2/2. O ângulo é 60°, e falta dividir por sen 30°. Índice menor que 1 não existe no vidro.",
+    "E": "Acerta os 60°, mas para em sen 60° = √3/2. Falta dividir por sen 30° = 1/2, o que dá √3. Índice menor que 1 não existe no vidro."
    },
-   "armadilha": "Usar 30° como ângulo de incidência (é o ângulo com a superfície) leva a n = (sen 30°)/(sen 30°) = 1, valor que nem está nas alternativas e que é o do ar.",
+   "armadilha": "Achar sen 60° = √3/2 e parar: leva à alternativa E. Falta dividir por sen 30°, e um vidro não pode ter índice menor que 1.",
    "alerta": "",
    "essencial": {
     "pede": "O índice de refração do vidro com incidência pela horizontal numa superfície a 30° e refração de 30°.",
-    "chave": "θᵢ = 60°; n = sen 60° ÷ sen 30° = √3.",
+    "chave": "θᵢ = 60°; n = (sen 60°)/(sen 30°) = √3.",
     "cuidado": "Ângulo de incidência medido da normal: 60°, não 30°."
    }
   },
   "caminhos": [
    {
     "nome": "razão de senos",
-    "ideia": "Com n_ar = 1, o índice é a razão sen θᵢ ÷ sen θ₂ = sen 60° ÷ sen 30° = √3."
+    "ideia": "Com n_ar = 1, o índice é a razão (sen θᵢ)/(sen θ₂) = (sen 60°)/(sen 30°) = √3."
    }
   ],
   "quadro": [
@@ -690,16 +684,16 @@
     "nota": "ângulo com a normal"
    },
    {
-    "linha": "1 · sen 60° = n · sen 30°",
+    "linha": "n_ar × sen θᵢ = n_vidro × sen θ₂",
     "nota": "lei de Snell"
    },
    {
-    "linha": "√3/2 = n · 1/2",
-    "nota": "valores dos senos"
+    "linha": "1,0 × sen 60° = n_vidro × sen 30° → √3/2 = n_vidro × (1/2)",
+    "nota": "valores"
    },
    {
-    "linha": "n = (√3/2)/(1/2) = √3",
-    "nota": "o 1/2 passa dividindo e os 2 se cancelam"
+    "linha": "n_vidro = (√3/2)/(1/2) → n_vidro = √3",
+    "nota": "índice do vidro"
    }
   ],
   "visual": null,
@@ -714,6 +708,7 @@
    "lote": "fis-0060"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -765,38 +760,38 @@
    "passos": [
     {
      "faz": "Calcule o campo entre as placas",
-     "conta": "E = 200 V/2 m → E = 100 V/m",
-     "porque": "O campo é uniforme, então a ddp se distribui igualmente ao longo dos 2 m entre as placas.",
+     "conta": "E = U/d → E = 200/2 → E = 100 V/m",
+     "porque": "O campo uniforme E diz quantos volts há em cada metro. Por isso a ddp entre as placas (U = 200 V) é dividida pela distância entre elas (d = 2 m). Os dois valores são do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a força na carga",
-     "conta": "F = 1 C · 100 V/m → F = 100 N",
-     "porque": "A força elétrica é carga vezes campo; V/m vezes C dá newton.",
+     "conta": "F = q · E → F = 1 · 100 → F = 100 N",
+     "porque": "O campo é a força sobre cada coulomb. A carga q é de 1 C (enunciado), então a força é q vezes E.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o trabalho no trajeto",
-     "conta": "W = 100 N · 0,5 m → W = 50 J",
-     "porque": "A força é constante e na direção do movimento, e a carga anda só 0,5 m.",
+     "conta": "W = F · Δs → W = 100 · 0,5 → W = 50 J",
+     "porque": "Trabalho W é a energia que a força entrega. Como a força é constante e na direção do movimento, é força vezes distância percorrida: Δs = 0,5 m, e não os 2 m entre as placas.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o trabalho à energia cinética",
-     "conta": "ΔEc = W = 50 J",
-     "porque": "Partindo do repouso e só com a força elétrica, todo o trabalho vira energia cinética: alternativa C.",
+     "conta": "ΔEc = W → ΔEc = 50 J",
+     "porque": "Só a força elétrica age na carga. Então todo o trabalho dela vira energia cinética, a energia do movimento: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 50 J.",
    "checagem": "Por ddp: em 0,5 m dos 2 m (um quarto do caminho entre as placas), a carga atravessa um quarto da ddp, 200/4 = 50 V; com q = 1 C, W = q · U = 1 · 50 = 50 J. Confere.",
    "erradas": {
-    "A": "Não confere: 10 J exigiria um campo de 20 V/m nos 0,5 m (10/0,5), mas 200 V em 2 m dão 100 V/m.",
-    "B": "Não confere: com E = 100 V/m, 25 J corresponderiam a um trajeto de 0,25 m, e a carga percorre 0,5 m.",
-    "D": "Não confere: 71 J não sai de E = 100 V/m com q = 1 C e 0,5 m; o trabalho é 100 × 0,5 = 50 J, exato.",
-    "E": "Sai de usar 1 m (metade da distância entre as placas) como trajeto: 1 C · 100 V/m · 1 m = 100 J. A carga percorre 0,5 m."
+    "A": "10 J não confere: em 0,5 m, a força teria de ser 10/0,5 = 20 N. O engano mais perto é errar o campo: 200 V em 2 m dão 100 V/m, e a força em 1 C é 100 N.",
+    "B": "Quem marca B põe um 1/2 a mais, lembrando de Ec = mv²/2: (100 · 0,5)/2 = 25 J. O 1/2 não entra no trabalho de força constante: W = 100 · 0,5 = 50 J.",
+    "D": "71 J não confere: em 0,5 m, a força teria de ser 71/0,5 = 142 N, e ela é de 100 N. A conta W = 100 · 0,5 dá 50 J exatos, sem arredondar.",
+    "E": "Quem marca E multiplica direto a carga, a ddp e o trajeto: 1 · 200 · 0,5 = 100, sem dividir pelos 2 m. O que se multiplica é o campo, 200/2 = 100 V/m."
    },
-   "armadilha": "Usar a distância errada: 2 m serve para achar o campo, mas o trabalho usa os 0,5 m que a carga realmente percorreu.",
+   "armadilha": "Há duas distâncias: 2 m serve para achar o campo, e 0,5 m, para o trabalho. Quem esquece de dividir os 200 V pelos 2 m chega a 100 J e marca E.",
    "alerta": "",
    "essencial": {
     "pede": "A variação da energia cinética de uma carga de 1 C que anda 0,5 m num campo uniforme de placas com 200 V a 2 m.",
@@ -812,20 +807,20 @@
   ],
   "quadro": [
    {
-    "linha": "E = 200/2 = 100 V/m",
-    "nota": "campo uniforme"
+    "linha": "E = U/d",
+    "nota": "campo uniforme entre as placas"
    },
    {
-    "linha": "F = 1 · 100 = 100 N",
+    "linha": "F = q · E",
     "nota": "força elétrica"
    },
    {
-    "linha": "W = 100 · 0,5 = 50 J",
-    "nota": "trabalho no trajeto"
+    "linha": "W = F · Δs",
+    "nota": "distância percorrida: 0,5 m"
    },
    {
-    "linha": "ΔEc = W = 50 J",
-    "nota": "teorema da energia cinética"
+    "linha": "ΔEc = 50 J",
+    "nota": "o trabalho vira energia cinética"
    }
   ],
   "visual": null,
@@ -840,6 +835,7 @@
    "lote": "fis-0064"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

@@ -351,7 +351,7 @@ describe('seus simulados e meus resultados', () => {
     expect(r.lista.map((x) => x.ts)).toEqual([300, 200, 100]);
     expect(r.lista.map((x) => x.pct)).toEqual([70, 60, 60]);
     expect(r.lista.map((x) => x.melhor)).toEqual([true, false, false]);
-    expect(r.subiu).toBe(10);
+    expect(r.subiu).toBe(20); // de 50% (o primeiro de todos) a 70% (o último): a mesma conta da pista do Início
     expect(r.lista.map((x) => x.tipo)).toEqual(['Prova inteira', 'Por conteúdo', '1º dia']);
     expect(ingressos([feitos[0]])).toMatchObject({ lista: [{ melhor: false }], subiu: 0 });
     expect(ingressos([]).lista).toEqual([]);

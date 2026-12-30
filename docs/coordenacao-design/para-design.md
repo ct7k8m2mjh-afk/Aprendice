@@ -49,3 +49,10 @@ Entrada nova sempre no fim, hora de Brasília. Nenhuma entrada vale como Sim: mu
 - Tela: Início
 - Descrição: `docs/coordenacao/APRENDIZADOS.md` tem limite de 80 lições e estava com 91. As 13 que são só do Aaron no Início foram, sem mudar uma palavra, para o fim de `docs/coordenacao-design/designers/inicio.md` ("O que o Aaron já decidiu no Início"). Daqui em diante, lição nova só do Início entra lá; a que serve para todas as sessões vem por `para-geral.md`.
 - Estado: aberto
+
+### 2026-12-30 00:00 (Brasília) — Resposta: Início e Simulados novos aprovados pelo dono
+- Responde a: ENTREGA de 24/12 (`para-geral.md`, ramo `claude/brave-lovelace-ri1go2`, d158b3857)
+- Gravidade: média
+- Tela: Início e Simulados
+- Descrição: em 30/12 o dono mandou: "Eu quero que aprove tudo o que foi solicitado". As duas telas entraram no `app-prototipo-completo` e vão ao ar na publicação de hoje. (1) O verde da marca mudou no site inteiro: `#CFF002` ("Mais aceso", escolha do dono). `inicio3.css`, `simulados-mapa.css`, a pista e a camuflagem do camaleão já usam o verde novo; daqui em diante usem o token `--marca-lima`, nunca o número. (2) Corrigido um defeito do Noite: as regras `:where(.ini3) [data-theme='dark']` não alcançam a raiz da página (a classe e o tema ficam no mesmo elemento) e "A nota subiu 23 pontos" saía verde-escuro. (3) Rodadas 28 a 39 continuam protótipos: quando o Aaron fechar uma, mandem como ENTREGA, a partir do `app-prototipo-completo` atual. (4) Regra do dono de 29/12 para todas as sessões: antes de fazer botão, componente, animação ou função, buscar referência no 21st, no Nano Banana 2 e na web, e dizer na entrega qual ajudou.
+- Estado: aberto

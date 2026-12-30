@@ -6,12 +6,13 @@ import { describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { analisaFolha, camposDaFolha, minuscula, paragrafosDaFolha, textoFolha, validaFolha, type Folha, type FolhasTopico } from '../logica/folha';
+import { analisaFolha, camposDaFolha, minuscula, paragrafosDaFolha, textoFolha, validaFolha, type FigPronta, type Folha, type FolhasTopico } from '../logica/folha';
 import type { Licao } from '../logica/revisaoLivro';
 import type { RevisaoGeral } from '../logica/revisaoGeral';
 import { FIGURAS_VIVAS, svgDaFigura } from '../ui/revisao-livro/folha/figura';
 import { htmlFolha } from '../ui/revisao-livro/folha/html';
 import { temViva } from '../ui/revisao-livro/folha/FiguraViva';
+import { temCena } from '../ui/revisao-livro/folha/FiguraCena';
 import { nomeCurto } from '../ui/revisao-livro/Topico';
 
 const REV = join(resolve(__dirname, '../../..'), 'docs/revisao');
@@ -52,14 +53,31 @@ describe('os arquivos das folhas (docs/revisao/FORMATO-LICAO.md)', () => {
 });
 
 describe('a figura que se mexe', () => {
-  it('o desenho que a página toca é o mesmo que fez a figura pronta', () => {
-    const aqui = join(__dirname, '../ui/revisao-livro/folha/vivas');
-    for (const a of readdirSync(aqui)) expect(readFileSync(join(aqui, a), 'utf-8'), a).toBe(readFileSync(join(pasta, 'figuras', a), 'utf-8'));
+  const aqui = join(__dirname, '../ui/revisao-livro/folha/vivas'), figs = join(pasta, 'figuras');
+  it('o desenho que a página toca (cenas, motores e peças) é o mesmo que fez a figura pronta', () => {
+    for (const a of readdirSync(aqui)) expect(readFileSync(join(aqui, a), 'utf-8') === readFileSync(join(figs, a), 'utf-8'), `${a} mudou: rode node app/scripts/figuras_folha.mjs <ID>`).toBe(true);
   });
   it('toda figura marcada como viva existe no tocador, e nenhuma do tocador ficou sem página', () => {
     const marcadas = FOLHAS.map(([, f]) => (f.fig as { viva?: string }).viva).filter(Boolean);
     expect(marcadas).toEqual(['vaso']);
     expect(FOLHAS.filter(([, f]) => (f.fig as { viva?: string }).viva && !temViva(f.fig))).toEqual([]);
+  });
+  it('toda cena de figuras/ está na página dela, com a cópia que o site toca e tudo o que ela importa', () => {
+    const cenas = readdirSync(figs).filter((a) => a.endsWith('.mjs') && /^export const cena\b/m.test(readFileSync(join(figs, a), 'utf-8'))).map((a) => a.slice(0, -4)).sort();
+    const nasPaginas = FOLHAS.filter(([, f]) => (f.fig as FigPronta).cena);
+    expect(nasPaginas.map(([id]) => id).sort()).toEqual(cenas);
+    const copias = new Set(readdirSync(aqui));
+    for (const [id, f] of nasPaginas) {
+      expect((f.fig as FigPronta).cena, id).toBe(id); expect(temCena(f.fig), `${id} não está em vivas/`).toBe(true);
+      for (const m of readFileSync(join(aqui, id + '.mjs'), 'utf-8').matchAll(/from '\.\/([^']+)'/g)) expect(copias.has(m[1]), `${id} importa ${m[1]}`).toBe(true);
+    }
+  });
+  it('cena sem frases, com frase comprida ou com marca não passa', () => {
+    const boa = FOLHAS[0][1], com = (fig: object) => validaFolha({ ...boa, fig: { tipo: 'svg', desc: 'x', svgs: [{ alt: 300, svg: '<path d=""/>' }], ...fig } }, 'f', FIGURAS_VIVAS).join(' | '), f4 = ['Um.', 'Dois.', 'Três.', 'Quatro.'];
+    expect(com({ cena: 'X', falas: f4 })).toBe('');
+    expect(com({ cena: 'X' })).toContain('4 a 8 frases');
+    expect(com({ cena: 'X', falas: [...f4, 'Uma frase com bem mais de trinta e oito letras.'] })).toContain('38 letras');
+    expect(com({ cena: 'X', falas: [...f4, 'O **meio**.'] })).toContain('marca');
   });
 });
 

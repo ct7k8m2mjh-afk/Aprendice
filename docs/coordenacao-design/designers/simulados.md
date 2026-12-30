@@ -148,7 +148,7 @@ Qualquer diferença, em qualquer largura, torna a mudança visual.
   - Fora das matérias, creme: fundo `#F5F0E6` e cartão `#FCFAF5` no claro; `#1A1712` e `#24201A` no escuro.
   - Dentro de uma matéria, véu da cor dela. A cor da matéria vem só pela classe `.m-<id>`, nunca por hexadecimal de matéria no CSS.
   - Exceção: o print da prova mantém o papel branco dela.
-- **Cor da marca:** tinta `#2B2722` (creme `#E9E3D8` no escuro), mais um único detalhe em lima `#B6D312`, nunca como texto sobre o creme. Verde, vermelho e âmbar só para certo, errado e aviso.
+- **Cor da marca:** tinta `#2B2722` (creme `#E9E3D8` no escuro), mais um único detalhe em lima `#CFF002`, nunca como texto sobre o creme. Verde, vermelho e âmbar só para certo, errado e aviso.
 - **Fontes:**
   - Inter Tight nos títulos de tela e de bloco, no nome da prova e nos números grandes;
   - Familjen Grotesk nos textos;

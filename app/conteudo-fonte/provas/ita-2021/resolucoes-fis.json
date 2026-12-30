@@ -163,39 +163,39 @@
    "pista": "Descubra qual é a maior ordem m que ainda cabe em 30° e depois conte dos dois lados.",
    "passos": [
     {
-     "faz": "Calcule a razão d/λ",
-     "conta": "d/λ = (16 × 10⁻⁶ m)/(500 × 10⁻⁹ m) = 32",
-     "porque": "Converta tudo para metro: µ = 10⁻⁶ e n = 10⁻⁹. A razão diz quantos comprimentos de onda cabem na separação.",
+     "faz": "Escreva a condição de máximo",
+     "conta": "d × sen θ = m × λ",
+     "porque": "d é a separação entre as fendas. Na direção θ, a luz de uma fenda anda d × sen θ a mais. Há máximo (ponto brilhante) quando essa diferença é um número inteiro m de comprimentos de onda λ. Cada inteiro m dá um máximo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Isole m e ponha os dados",
+     "conta": "m = (d × sen θ)/λ → m = (16 × 10⁻⁶ × sen θ)/(500 × 10⁻⁹) → m = 32 × sen θ",
+     "porque": "O λ passa dividindo. d = 16 µm e λ = 500 nm vêm do enunciado, em metro: µ vale 10⁻⁶ e n vale 10⁻⁹.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a maior ordem dentro da faixa",
-     "conta": "m = (d/λ) · sen θ ≤ 32 × sen 30° = 32 × 0,5 = 16",
-     "porque": "O λ que multiplica m passa dividindo; como sen 30° = 0,5, a ordem vai até 16, e 30° está incluído (≤).",
+     "faz": "Ache o maior m da faixa",
+     "conta": "m = 32 × sen 30° → m = 32 × 0,5 → m = 16",
+     "porque": "sen 30° = 0,5 é valor de tabela. O seno cresce com o ângulo, então o maior m está na borda da faixa, em 30°. O sinal ≤ do enunciado inclui a borda. Do outro lado, em −30°, m = −16.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conte as ordens dos dois lados",
-     "conta": "m = −16, ..., −1, 0, 1, ..., 16 → 16 + 1 + 16 = 33",
-     "porque": "Há 16 máximos de cada lado mais o central.",
+     "faz": "Conte todos os máximos",
+     "conta": "16 + 1 + 16 = 33",
+     "porque": "São 16 de um lado, 16 do outro e o central (m = 0). É a alternativa E.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "33 máximos",
-     "porque": "É a alternativa E.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 33 máximos.",
    "checagem": "Conte de outro jeito: de m = −16 a m = 16 são 16 − (−16) + 1 = 33 inteiros. Ordem de grandeza: com d 32 vezes maior que λ, os máximos ficam perto um do outro (sen θ cresce de 1/32 em 1/32), então dezenas de máximos em ±30° é plausível.",
    "erradas": {
-    "A": "Não confere: só de um lado já cabem 16 ordens (m = 1 a 16), mais que 8.",
-    "B": "Sai de contar só um lado e sem o central: m = 1, 2, ..., 16 → 16. A faixa vai de −30° a 30°.",
-    "C": "Sai de contar só um lado com o central: m = 0 a 16 → 17. Faltam os 16 máximos do lado negativo.",
+    "A": "Não confere: em 30° já se tem m = 32 × 0,5 = 16, ou seja, 16 máximos de um lado só. 8 é a metade disso.",
+    "B": "Sai de contar só um lado e sem o central: de m = 1 a m = 16 são 16 máximos. A faixa vai de −30° a 30°.",
+    "C": "Sai de contar só um lado com o central: de m = 0 a m = 16 são 17 máximos. Faltam os 16 do lado negativo.",
     "D": "Sai de contar os dois lados e esquecer o máximo central (m = 0): 16 + 16 = 32."
    },
-   "armadilha": "Esquecer o máximo central ou o outro lado: a faixa é simétrica, de −30° a 30°, e m = 0 também é máximo.",
+   "armadilha": "Esquecer o máximo central (m = 0) leva à D (32). Contar um lado só leva à B (16) ou, com o central, à C (17).",
    "alerta": "",
    "essencial": {
     "pede": "Quantos máximos de interferência há entre −30° e 30° numa dupla fenda com d = 16 µm e λ = 500 nm.",
@@ -211,20 +211,16 @@
   ],
   "quadro": [
    {
-    "linha": "d/λ = (16 × 10⁻⁶)/(500 × 10⁻⁹) = 32",
-    "nota": "razão adimensional"
+    "linha": "m = 32 × sen θ",
+    "nota": "condição de máximo"
    },
    {
-    "linha": "m = (d/λ) · sen θ",
-    "nota": "o λ passa dividindo"
+    "linha": "m = 16",
+    "nota": "borda da faixa, 30°"
    },
    {
-    "linha": "m ≤ 32 × 0,5 = 16",
-    "nota": "sen 30° = 0,5"
-   },
-   {
-    "linha": "−16 ≤ m ≤ 16 → 16 + 1 + 16 = 33",
-    "nota": "alternativa E"
+    "linha": "16 + 1 + 16 = 33",
+    "nota": "dois lados e o central"
    }
   ],
   "visual": null,
@@ -242,7 +238,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P45b00767": {
   "n": "8",
@@ -286,39 +286,45 @@
    "pista": "Escreva a fórmula da frequência da corda e veja onde entra cada grandeza citada; cuidado com a raiz.",
    "passos": [
     {
-     "faz": "Julgue I (corda mais fina)",
-     "conta": "mais fina → μ menor → √(T/μ) maior → f maior: V",
-     "porque": "Com a mesma tensão e o mesmo comprimento, menos massa por metro deixa a onda mais rápida e a nota mais aguda.",
+     "faz": "Escreva a frequência da corda",
+     "conta": "f = v/(2L) | v = √(T/μ) | f = (1/(2L)) × √(T/μ)",
+     "porque": "A corda presa nas pontas forma um arco, meia onda, então λ = 2L e f = v/(2L). A velocidade da onda na corda depende da tensão T e de μ, a massa por metro.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Julgue a I",
+     "conta": "μ menor: f maior | I: corda fina soa mais aguda: verdadeira",
+     "porque": "Corda mais fina tem menos massa por metro. Como μ está embaixo na fração, a frequência sobe.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue II (tensão 1% maior)",
-     "conta": "f ∝ √T → √1,01 ≈ 1,005 → f sobe ≈ 0,5%: F",
-     "porque": "A tensão está dentro da raiz quadrada: 1% a mais de tensão dá só cerca de metade disso na frequência.",
+     "faz": "Julgue a II",
+     "conta": "√1,01 ≈ 1,005 | II: diz que a frequência sobe 1,00%: falsa",
+     "porque": "Tensão 1% maior é T multiplicada por 1,01. Como T está dentro da raiz, a frequência é multiplicada por √1,01: sobe só 0,5%.",
      "tipo": "calcular"
     },
     {
-     "faz": "Julgue III e IV",
-     "conta": "III: materiais diferentes → harmônicos diferentes → timbres distintos: V | IV: L menor → f maior → λ_som = v_ar/f menor: V",
-     "porque": "Mesma nota não quer dizer mesmo timbre. E encurtar a corda sobe a frequência; no ar, com v fixa, o comprimento de onda do som cai.",
+     "faz": "Julgue a III",
+     "conta": "III: nylon e aço têm timbres diferentes: verdadeira",
+     "porque": "Junto com a nota principal, a corda emite outras frequências (harmônicos). A mistura muda com o material, e é ela que dá o timbre, o som próprio de cada corda.",
      "tipo": "comparar"
     },
     {
-     "faz": "Monte a sequência",
-     "conta": "I V | II F | III V | IV V → V F V V",
-     "porque": "É a alternativa C.",
+     "faz": "Julgue a IV",
+     "conta": "L menor: f maior | λ = v/f: f maior, λ menor | IV: verdadeira",
+     "porque": "O dedo encurta a parte que vibra, e a frequência sobe. No ar a velocidade do som não muda, então o comprimento de onda do som cai. A ordem V F V V é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — V F V V.",
    "checagem": "Teste numérico de II: T = 100 N dá √100 = 10; T = 101 N dá √101 ≈ 10,05, um aumento de 0,5%. Para a frequência subir 1%, a tensão teria de subir cerca de 2% (1,01² ≈ 1,0201).",
    "erradas": {
-    "A": "V V V V considera II verdadeira; mas f ∝ √T, e 1% a mais de tensão sobe f só cerca de 0,5%.",
-    "B": "F V V V erra em I e em II: corda mais fina tem μ menor e soa mais aguda, e a frequência cresce com a raiz da tensão, não na mesma proporção.",
-    "D": "V V F V erra em II e em III: nylon e aço na mesma nota têm harmônicos diferentes, logo timbres distintos.",
-    "E": "V V V F erra em II e em IV: pressionar encurta a corda, a frequência sobe e, no ar, o comprimento de onda do som diminui."
+    "A": "Quem marca A aceita a II por achar que tensão e frequência sobem juntas na mesma proporção. A tensão está dentro da raiz: √1,01 ≈ 1,005, só 0,5% a mais.",
+    "B": "Quem marca B acha que corda fina soa mais grave e que a frequência sobe na mesma proporção da tensão. Corda fina tem menos massa por metro e soa mais aguda (I é V); a II é F.",
+    "D": "Quem marca D acha que a mesma nota soa igual em qualquer corda, e aceita a II. A mistura de harmônicos muda do nylon para o aço (III é V); a II é F.",
+    "E": "Quem marca E acerta que a frequência sobe, mas acha que o comprimento de onda sobe junto. Com a velocidade do som fixa, λ = v/f diminui (IV é V). E aceita a II, falsa."
    },
-   "armadilha": "Tratar a frequência como proporcional à tensão: ela é proporcional à raiz da tensão.",
+   "armadilha": "Tratar a frequência como proporcional à tensão e aceitar a II: leva à A (V V V V). A tensão está dentro da raiz: 1% a mais nela dá só 0,5% na frequência.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar quatro afirmações sobre como o violão gera sons.",
@@ -334,24 +340,48 @@
   ],
   "quadro": [
    {
-    "linha": "f = (1/(2L)) · √(T/μ)",
-    "nota": "frequência fundamental da corda"
+    "linha": "f = v/(2L)",
+    "nota": "escreva a frequência da corda"
    },
    {
-    "linha": "I: μ ↓ → f ↑ → V",
-    "nota": "corda fina mais aguda"
+    "linha": "v = √(T/μ)",
+    "nota": ""
    },
    {
-    "linha": "II: √1,01 ≈ 1,005 → F",
-    "nota": "só 0,5% a mais"
+    "linha": "f = (1/(2L)) × √(T/μ)",
+    "nota": ""
    },
    {
-    "linha": "III: V | IV: L ↓ → f ↑ → λ ↓ → V",
-    "nota": "timbre e dedo no braço"
+    "linha": "μ menor: f maior",
+    "nota": "julgue a I"
    },
    {
-    "linha": "V F V V",
-    "nota": "alternativa C"
+    "linha": "I: corda fina soa mais aguda: verdadeira",
+    "nota": ""
+   },
+   {
+    "linha": "√1,01 ≈ 1,005",
+    "nota": "julgue a II"
+   },
+   {
+    "linha": "II: diz que a frequência sobe 1,00%: falsa",
+    "nota": ""
+   },
+   {
+    "linha": "III: nylon e aço têm timbres diferentes: verdadeira",
+    "nota": "julgue a III"
+   },
+   {
+    "linha": "L menor: f maior",
+    "nota": "julgue a IV"
+   },
+   {
+    "linha": "λ = v/f: f maior, λ menor",
+    "nota": ""
+   },
+   {
+    "linha": "IV: verdadeira",
+    "nota": ""
    }
   ],
   "visual": null,
@@ -364,7 +394,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pecbdc26a": {
   "n": "15",
@@ -413,39 +446,45 @@
    "pista": "Antes da conta, descubra quanto vale o fluxo na posição inicial, com a espira paralela às linhas de campo.",
    "passos": [
     {
-     "faz": "Ache o fluxo inicial e o final",
-     "conta": "início: plano ∥ B → θ = 90° → ϕ₀ = 0 | fim: plano ⊥ B → θ = 0° → ϕ = N · B · A",
-     "porque": "Com a espira paralela, nenhuma linha a atravessa; girada de 90°, ela fica de frente para o campo e recebe o fluxo máximo.",
+     "faz": "Escolha as fórmulas",
+     "conta": "ε = (Δφ)/(Δt) | φ = N × B × A × cos θ",
+     "porque": "A lei de Faraday dá a força eletromotriz média ε: a variação do fluxo φ dividida pelo tempo. O fluxo soma as N voltas; B é o campo, A é a área e θ é o ângulo entre o campo e a reta perpendicular à espira.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a área da espira",
-     "conta": "A = π · (0,05)² → A = π · 0,0025 ≈ 7,85 · 10⁻³ m²",
-     "porque": "O raio de 5,0 cm vira 0,05 m para o fluxo sair em weber.",
+     "faz": "Ache o fluxo no início e no fim",
+     "conta": "início: θ = 90°, cos 90° = 0, φ = 0 | fim: θ = 0°, cos 0° = 1, φ = N × B × A",
+     "porque": "A espira começa paralela ao campo: nenhuma linha a atravessa. Um quarto de volta (90°) depois, ela fica de frente para o campo, e o fluxo é o máximo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a área",
+     "conta": "r = 5,0 cm = 0,05 m | A = π × r² → A = 3,14 × 0,05² → A = 0,00785 m²",
+     "porque": "A bobina é circular. O raio vai para metro (100 cm = 1 m) para o fluxo sair em weber (Wb). A prova não dá π: use 3,14.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a variação do fluxo",
-     "conta": "Δϕ = 200 · 1,25 · 7,85 · 10⁻³ → Δϕ ≈ 1,96 Wb",
-     "porque": "As 200 voltas somam o fluxo de cada espira; 200 · 1,25 = 250, vezes a área.",
+     "conta": "Δφ = N × B × A − 0 → Δφ = 200 × 1,25 × 0,00785 → Δφ ≈ 1,96 Wb",
+     "porque": "N = 200 voltas e B = 1,25 T estão no enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo tempo do giro",
-     "conta": "ε = (1,96)/(15 · 10⁻³) → ε ≈ 131 V",
-     "porque": "A fem média é a variação do fluxo pelo intervalo; 15 ms = 0,015 s. O valor mais próximo é 130 V, alternativa E.",
+     "conta": "Δt = 15 ms = 0,015 s | ε = (1,96)/(0,015) → ε ≈ 131 V",
+     "porque": "Mili (m) é a milésima parte: 15/1000 = 0,015. O valor mais próximo é 130 V, alternativa E; a maior das outras, 60 V, não chega à metade.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — a força eletromotriz média induzida é de cerca de 130 V.",
    "checagem": "Ordem de grandeza: 200 · 1,25 = 250 e a área é perto de 8 · 10⁻³ m², o que dá cerca de 2 Wb; 2 Wb em 0,015 s dá perto de 133 V. Só a letra E está nessa faixa.",
    "erradas": {
-    "A": "Não confere: 5,0 V exigiria Δt ≈ 1,96/5 ≈ 0,39 s, cerca de 26 vezes os 15 ms do giro.",
-    "B": "Não confere: 15 V exigiria Δt ≈ 1,96/15 ≈ 0,13 s, quase nove vezes os 15 ms do enunciado.",
-    "C": "Sai de dividir pelo tempo de uma volta inteira (4 · 15 = 60 ms) em vez do quarto de volta: 1,96/0,060 ≈ 33 V, perto de 30 V.",
-    "D": "Sai de usar o tempo de meia volta (2 · 15 = 30 ms) em vez do quarto de volta: 1,96/0,030 ≈ 65 V, perto de 60 V."
+    "A": "Não confere: com 1,96 Wb, 5,0 V pediria 1,96/5,0 ≈ 0,39 s de giro, 26 vezes os 15 ms do enunciado. Os 5,0 do raio em centímetro não são a resposta em volts.",
+    "B": "Não confere: com 1,96 Wb, 15 V pediria 1,96/15 ≈ 0,13 s de giro, e ele durou 0,015 s. O 15 do enunciado é o tempo em milissegundos, não a tensão.",
+    "C": "Sai de dividir pelo tempo de uma volta inteira (4 × 15 = 60 ms) em vez do quarto de volta: 1,96/0,060 ≈ 33 V, perto de 30 V.",
+    "D": "Sai de usar o tempo de meia volta (2 × 15 = 30 ms) em vez do quarto de volta: 1,96/0,030 ≈ 65 V, perto de 60 V."
    },
-   "armadilha": "O giro é de um quarto de volta em 15 ms; usar o tempo de outra fração da volta muda a fem.",
+   "armadilha": "Usar o tempo da volta inteira, 4 × 15 = 60 ms, leva à C: 1,96/0,060 ≈ 33 V. Os 15 ms já são o tempo do quarto de volta.",
    "alerta": "",
    "essencial": {
     "pede": "A fem média ao girar de 90° uma bobina de 200 voltas, raio 5,0 cm, em campo de 1,25 T, em 15 ms.",
@@ -461,20 +500,40 @@
   ],
   "quadro": [
    {
-    "linha": "ϕ₀ = 0 (paralela) → ϕ = N · B · A (perpendicular)",
-    "nota": "fluxo antes e depois do giro"
+    "linha": "ε = (Δφ)/(Δt)",
+    "nota": "lei de Faraday"
    },
    {
-    "linha": "A = π · 0,05² ≈ 7,85 · 10⁻³ m²",
-    "nota": "área com r em metro"
+    "linha": "φ = N × B × A × cos θ",
+    "nota": "fluxo nas N voltas"
    },
    {
-    "linha": "Δϕ = 200 · 1,25 · 7,85 · 10⁻³ ≈ 1,96 Wb",
-    "nota": "variação do fluxo"
+    "linha": "início: θ = 90°, cos 90° = 0, φ = 0",
+    "nota": "espira paralela ao campo"
    },
    {
-    "linha": "ε = (1,96)/(0,015) ≈ 131 V",
-    "nota": "fem média, mais perto de 130 V"
+    "linha": "fim: θ = 0°, cos 0° = 1, φ = N × B × A",
+    "nota": "espira de frente para o campo"
+   },
+   {
+    "linha": "r = 5,0 cm = 0,05 m",
+    "nota": "raio em metro"
+   },
+   {
+    "linha": "A = π × r² → A = 3,14 × 0,05² → A = 0,00785 m²",
+    "nota": "área do círculo"
+   },
+   {
+    "linha": "Δφ = N × B × A − 0 → Δφ = 200 × 1,25 × 0,00785 → Δφ ≈ 1,96 Wb",
+    "nota": "N e B do enunciado"
+   },
+   {
+    "linha": "Δt = 15 ms = 0,015 s",
+    "nota": "tempo em segundo"
+   },
+   {
+    "linha": "ε = (1,96)/(0,015) → ε ≈ 131 V",
+    "nota": "mais perto de 130 V"
    }
   ],
   "visual": null,
@@ -487,7 +546,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1305d90d": {
   "n": "1",
@@ -533,7 +595,7 @@
    "passos": [
     {
      "faz": "Monte uma velocidade com as constantes",
-     "conta": "K0·e²: J·m | ℏ: J·s → (K0·e²)/ℏ → m/s",
+     "conta": "K0·e²: J·m | ℏ: J·s → (K0·e²)/(ℏ) → m/s",
      "porque": "Como e, K0 e ℏ valem 1 nesse sistema, uma combinação delas com unidade de velocidade vale 1: é a unidade de velocidade de Hartree. K0·e²/r é a energia elétrica de duas cargas e à distância r; energia em J (joule) e r em m, então K0·e² está em J·m. Dividindo pelo J·s de ℏ, o J cancela e sobra m/s. A massa m0 não entra.",
      "tipo": "localizar"
     },
@@ -584,7 +646,7 @@
     "nota": "unidades das constantes"
    },
    {
-    "linha": "v_H = (K0·e²)/ℏ → m/s",
+    "linha": "v_H = (K0·e²)/(ℏ) → m/s",
     "nota": "combinação com unidade de velocidade"
    },
    {
@@ -1155,7 +1217,7 @@
    "antes": {
     "texto": "O comportamento da lente depende do índice dela comparado ao do meio. Aqui a lente (1,2) é menos refringente que a água (1,3), então o fator (n_lente/n_meio − 1) fica negativo: a biconvexa vira divergente. Lente divergente com objeto real sempre dá imagem virtual, direita e menor. Falta só conferir os números da afirmativa III.",
     "formulas": [
-     "1/f = (n_lente/n_meio − 1) · (1/R₁ + 1/R₂) (biconvexa)",
+     "1/f = (n_lente/n_meio − 1) × (1/R₁ + 1/R₂) (biconvexa)",
      "Gauss: 1/f = 1/p + 1/p'",
      "aumento: A = −p'/p"
     ],
@@ -1181,33 +1243,33 @@
    "pista": "Antes de qualquer conta, compare o índice da lente com o da água.",
    "passos": [
     {
-     "faz": "Calcule a vergência",
-     "conta": "1/f = (1,2/1,3 − 1)(1/5 + 1/2) = (−1/13)(7/10) → f ≈ −18,6 cm",
-     "porque": "O fator negativo, vindo do índice relativo menor que 1, torna a lente divergente.",
+     "faz": "Calcule a distância focal",
+     "conta": "1/f = (n_lente/n_meio − 1) × (1/R₁ + 1/R₂) → 1/f = (1,2/1,3 − 1) × (1/5 + 1/2) → 1/f = (−1/13) × (7/10) → 1/f = −7/130 → f ≈ −18,6 cm",
+     "porque": "É a equação dos fabricantes de lentes: usa os índices de refração (n) e os raios das faces (R), todos do enunciado. O meio é a água. Na biconvexa, os dois raios entram positivos.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue I e II",
-     "conta": "lente divergente + objeto real → imagem virtual: I falsa, II verdadeira",
-     "porque": "Divergente nunca forma imagem real de objeto real.",
+     "conta": "f negativo: lente divergente",
+     "porque": "Lente divergente com objeto real só forma imagem virtual. I diz convergente e imagem real: falsa. II diz divergente e imagem virtual: verdadeira.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Calcule a imagem para III",
-     "conta": "1/p' = 1/f − 1/p = −0,0538 − 0,0100 → p' ≈ −15,7 cm",
-     "porque": "O objeto está a 1,0 m = 100 cm; p' negativo confirma a imagem virtual.",
+     "faz": "Ache a posição da imagem",
+     "conta": "1/f = 1/p + 1/p′ → 1/p′ = 1/f − 1/p → 1/p′ = −7/130 − 1/100 → 1/p′ ≈ −0,05385 − 0,01 → 1/p′ ≈ −0,06385 → p′ ≈ −15,66 cm",
+     "porque": "A equação de Gauss, 1/f = 1/p + 1/p′, liga a distância focal (f), a distância do objeto (p) e a da imagem (p′). O objeto está a p = 1,0 m = 100 cm. O sinal negativo confirma a imagem virtual.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a altura da imagem",
-     "conta": "A = −p'/p = 15,7/100 ≈ 0,157 → h' = 0,157 · 80 ≈ 12,5 cm",
-     "porque": "A imagem fica a 15,7 cm e tem 12,5 cm, não 31 cm e 25 cm: III falsa.",
+     "faz": "Ache a altura da imagem",
+     "conta": "h′/h = (|p′|)/p → h′ = 80 × 15,66/100 → h′ ≈ 12,5 cm",
+     "porque": "Os tamanhos seguem a razão das distâncias; o objeto tem h = 80 cm, e h′ é a altura da imagem. III diz 31 cm da lente e 25 cm de altura: falsa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "I F, II V, III F → alternativa B",
-     "porque": "Só a afirmativa II se sustenta.",
+     "faz": "Junte os julgamentos",
+     "conta": "I: F | II: V | III: F",
+     "porque": "A sequência é F V F: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1219,7 +1281,7 @@
     "D": "I e II não podem ser verdadeiras juntas: uma diz convergente, a outra divergente. A lente diverge, então I é falsa.",
     "E": "Acerta I e II, mas aceita III: a imagem fica a 15,7 cm da lente e tem 12,5 cm de altura, não 31 cm e 25 cm."
    },
-   "armadilha": "Biconvexa não é sempre convergente: dentro de um meio mais refringente que ela, a lente diverge.",
+   "armadilha": "Achar que toda lente biconvexa é convergente leva à alternativa A. Dentro da água, de índice maior (1,3) que o da lente (1,2), ela diverge.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar o tipo da lente, a natureza da imagem e a posição e altura da imagem.",
@@ -1235,20 +1297,32 @@
   ],
   "quadro": [
    {
-    "linha": "1/f = (1,2/1,3 − 1)(1/5 + 1/2)",
-    "nota": "fabricante com índice relativo"
+    "linha": "f ≈ −18,6 cm",
+    "nota": "equação dos fabricantes"
    },
    {
-    "linha": "1/f = (−1/13)(7/10) → f ≈ −18,6 cm",
-    "nota": "fator negativo: divergente"
+    "linha": "f negativo: lente divergente",
+    "nota": "I falsa, II verdadeira"
    },
    {
-    "linha": "1/p' = 1/f − 1/100 → p' ≈ −15,7 cm",
-    "nota": "Gauss, o 1/p passa subtraindo"
+    "linha": "p′ ≈ −15,66 cm",
+    "nota": "imagem virtual"
    },
    {
-    "linha": "h' = 80 · 15,7/100 ≈ 12,5 cm",
-    "nota": "aumento A = −p'/p"
+    "linha": "h′ ≈ 12,5 cm",
+    "nota": "III falsa"
+   },
+   {
+    "linha": "I: F",
+    "nota": "não é convergente"
+   },
+   {
+    "linha": "II: V",
+    "nota": "divergente, imagem virtual"
+   },
+   {
+    "linha": "III: F",
+    "nota": "valores não batem"
    }
   ],
   "visual": null,
@@ -1261,7 +1335,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Peb8bbfb7": {
   "n": "7",
@@ -1301,39 +1378,45 @@
    "pista": "Escreva a razão f′/f: a constante k e o 2π somem, e sobra uma potência de (1 + m/M).",
    "passos": [
     {
-     "faz": "Escreva a razão entre as frequências",
-     "conta": "f′/f = √(M/(M + m)) → f′/f = (1 + m/M)^(−1/2)",
-     "porque": "A mola não muda, então k e 2π cancelam na razão; só a massa fica, dentro da raiz e no denominador.",
+     "faz": "Escreva a frequência do massa-mola",
+     "conta": "f = (1/(2π)) × √(k/M) | f′ = (1/(2π)) × √(k/(M + m))",
+     "porque": "k é a constante da mola, que não muda. f′ é a frequência depois que a massa m é presa: massa maior, oscilação mais lenta.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Divida uma pela outra",
+     "conta": "f′/f = √(M/(M + m)) → f′/f = 1/√(1 + m/M) → f′/f = (1 + m/M)^(−1/2)",
+     "porque": "1/(2π) e k cancelam. Dividindo em cima e embaixo por M, sobra 1 + m/M. Raiz no denominador é expoente −1/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a aproximação do enunciado",
-     "conta": "(1 + m/M)^(−1/2) → 1 − m/(2M)",
-     "porque": "Δf pequeno significa m/M pequeno, e com n = −1/2 a potência vira 1 + n·x = 1 − m/(2M).",
+     "faz": "Use a aproximação do enunciado",
+     "conta": "f′/f ≈ 1 − m/(2M)",
+     "porque": "Na fórmula (1 + x)ⁿ ≈ 1 + n × x, x = m/M e n = −1/2. Ela vale porque a queda Δf é pequena, então m é pequena perto de M.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva Δf em função de f",
-     "conta": "f′ = f − f·m/(2M) → Δf = f − f′ → Δf = f·m/(2M)",
-     "porque": "A frequência nova perde exatamente a parcela f·m/(2M); essa parcela é a redução Δf.",
+     "faz": "Compare com a redução",
+     "conta": "f′/f = (f − Δf)/f → f′/f = 1 − Δf/f | Δf/f = m/(2M)",
+     "porque": "A nova frequência é f menos Δf. As duas formas de f′/f são iguais, então as partes subtraídas também são.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole f e marque",
-     "conta": "Δf = f·m/(2M) → f = 2M·Δf/m",
-     "porque": "O 2M que divide passa multiplicando e o m que multiplica passa dividindo.",
-     "tipo": "concluir"
+     "faz": "Isole f",
+     "conta": "Δf × 2M = f × m → f = (2 × M × Δf)/m",
+     "porque": "Multiplique em cruz e passe o m dividindo. É a alternativa E.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa E — f = 2MΔf/m.",
    "checagem": "Teste com números: M = 100, m = 1 e f = 1 Hz dão f′ = √(100/101) = 0,99504 Hz e Δf = 0,004963 Hz; então 2MΔf/m = 0,9926, praticamente o f = 1 Hz de partida. A unidade também fecha: kg · Hz/kg = Hz.",
    "erradas": {
-    "A": "Sai de usar f proporcional a 1/M² (quadrado no lugar da raiz): Δf/f = 2m/M dá f = MΔf/(2m). No teste com M = 100 e m = 1, daria 0,248 Hz, e não 1 Hz.",
-    "B": "Não confere: no teste com M = 100, m = 1 e f = 1 Hz, √2·MΔf/(2m) = 0,351 Hz. Nenhum √2 aparece, porque o expoente da massa é −1/2, que vira o fator 1/2.",
-    "C": "Sai de esquecer a raiz e usar f proporcional a 1/M: Δf/f = m/M dá f = MΔf/m. No teste daria 0,496 Hz, metade do valor certo.",
-    "D": "Não confere: no teste com M = 100, m = 1 e f = 1 Hz, √2·MΔf/m = 0,702 Hz. A raiz de 2 não sai da aproximação, que só produz o fator 1/2."
+    "A": "Sai de pôr o 2 do lado errado ao isolar f. De Δf/f = m/(2M), o 2M que divide passa multiplicando: f = 2MΔf/m.",
+    "B": "Não confere: nenhum √2 aparece na conta. A raiz da fórmula vira o expoente −1/2, e a aproximação o transforma em 1/2, não em raiz de 2. E o 2 fica em cima: f = 2MΔf/m.",
+    "C": "Sai de esquecer a raiz: com f proporcional a 1/massa, Δf/f = m/M e f = MΔf/m. Com a raiz, a queda é metade disso, m/(2M), e aparece o 2.",
+    "D": "Quem marca D põe a raiz no 2. A raiz era da massa e já virou o expoente −1/2; na aproximação ela dá o fator 1/2, sem raiz: f = 2MΔf/m."
    },
-   "armadilha": "Esquecer que f depende da raiz da massa: o expoente −1/2 é que gera o fator 2 da resposta.",
+   "armadilha": "Esquecer a raiz da fórmula leva à C. É o expoente −1/2 que faz a queda ser m/(2M) e põe o 2 na resposta.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência f, sabendo a pequena redução Δf causada pela massa m acrescentada a M.",
@@ -1349,24 +1432,20 @@
   ],
   "quadro": [
    {
-    "linha": "f′/f = √(M/(M + m))",
-    "nota": "k e 2π cancelam"
-   },
-   {
     "linha": "f′/f = (1 + m/M)^(−1/2)",
-    "nota": "raiz vira expoente −1/2"
+    "nota": "mesma mola"
    },
    {
     "linha": "f′/f ≈ 1 − m/(2M)",
-    "nota": "aproximação do enunciado, n = −1/2"
+    "nota": "aproximação do enunciado"
    },
    {
-    "linha": "Δf = f·m/(2M)",
-    "nota": "a parcela perdida é Δf"
+    "linha": "Δf/f = m/(2M)",
+    "nota": "redução da frequência"
    },
    {
-    "linha": "f = 2M·Δf/m",
-    "nota": "2M passa multiplicando, m passa dividindo"
+    "linha": "f = (2 × M × Δf)/m",
+    "nota": "isola f"
    }
   ],
   "visual": null,
@@ -1379,7 +1458,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0a80ed9f": {
   "n": "11",
@@ -1415,39 +1497,45 @@
    "pista": "Comece pelo segundo contato: se E2 e E3 terminam com cargas iguais, o que isso diz sobre os raios delas?",
    "passos": [
     {
-     "faz": "Use o segundo contato",
-     "conta": "q₂′/R₂ = q₃/R₃ com q₂′ = q₃ → R₂ = R₃ | q₂′ = q₃ = q₂/2",
-     "porque": "No contato o potencial se iguala; cargas iguais com mesmo potencial exigem raios iguais, e a carga de E2 se divide ao meio.",
-     "tipo": "calcular"
+     "faz": "Escreva as cargas a partir do fim",
+     "conta": "cada esfera termina com: q | E2 tinha antes do segundo contato: q + q = 2q | E1 ficou com q no primeiro contato",
+     "porque": "No fim as três têm a mesma carga (enunciado); chame-a de q. No segundo contato, E2 cedeu a carga de E3. E1 não participou, então já tinha q.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a regra do contato",
+     "conta": "V = k × (carga)/(raio) | no contato: (carga)/(raio) igual nas duas esferas",
+     "porque": "É o potencial de uma esfera condutora (k é uma constante). A carga passa até os potenciais se igualarem; como k é o mesmo, a razão carga/raio fica igual.",
+     "tipo": "localizar"
     },
     {
      "faz": "Use o primeiro contato",
-     "conta": "q₁ = q₂/2 → q₁/R₁ = q₂/R₂ → R₂ = (q₂/q₁)·R₁ → R₂ = 2R₁",
-     "porque": "Para E1 terminar igual às outras, ela tem de ter ficado com metade da carga de E2 no primeiro contato; com o mesmo potencial, isso pede raio pela metade.",
+     "conta": "q/R₁ = 2q/R₂ → R₂ = 2R₁",
+     "porque": "E1 ficou com q e E2 com 2q. O q cancela: quem tem o dobro da carga tem o dobro do raio.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Use o segundo contato",
+     "conta": "q/R₂ = q/R₃ → R₃ = R₂",
+     "porque": "E2 e E3 ficaram com a mesma carga, então têm o mesmo raio.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe dos raios para as massas",
-     "conta": "R₁ : R₂ : R₃ = 1 : 2 : 2 → m ∝ R³ → 1³ : 2³ : 2³ = 1 : 8 : 8",
-     "porque": "Mesmo material e esferas maciças: a massa é proporcional ao volume, que vai com R³.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a proporção",
-     "conta": "m₁ : m₂ : m₃ = 1 : 8 : 8",
-     "porque": "A pergunta é das massas, não dos raios.",
+     "conta": "raios: 1 : 2 : 2 | massas: 1³ : 2³ : 2³ → massas: 1 : 8 : 8",
+     "porque": "Mesmo material e esferas maciças: a massa acompanha o volume, que cresce com o raio ao cubo (2 × 2 × 2 = 8). É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 1 : 8 : 8.",
    "checagem": "Simule com Q₀ = 3 e raios 1, 2, 2: no primeiro contato E1 fica com 3 · 1/3 = 1 e E2 com 3 · 2/3 = 2; no segundo, E2 e E3 dividem 2 ao meio, 1 e 1. As três terminam com carga 1, como diz o enunciado.",
    "erradas": {
-    "A": "Não confere: com esferas iguais, E1 e E2 ficam com Q₀/2 cada, e depois E2 e E3 com Q₀/4; E1 terminaria com o dobro das outras.",
-    "B": "Sai de parar nos raios, 1 : 2 : 2, e esquecer que a massa vai com o cubo do raio: 1³ : 2³ : 2³ = 1 : 8 : 8.",
+    "A": "Quem marca A pensa: cargas finais iguais, esferas iguais. Com esferas iguais, E1 ficaria com metade da carga, e E2 e E3, com um quarto cada. E1 terminaria com o dobro.",
+    "B": "Quem marca B acha os raios, 1 : 2 : 2, e para aí. A pergunta é das massas, que crescem com o cubo do raio: 1³ : 2³ : 2³ = 1 : 8 : 8.",
     "C": "Sai de supor a carga inversamente proporcional ao raio (a esfera menor ficaria com mais) e parar nos raios: R₂ = R₁/2 dá 2 : 1 : 1.",
     "D": "Sai de supor a carga inversamente proporcional ao raio, R₂ = R₁/2, e elevar ao cubo: 2³ : 1³ : 1³ = 8 : 1 : 1. No contato, a esfera maior é que fica com mais carga."
    },
-   "armadilha": "Responder a proporção dos raios (1 : 2 : 2) quando a pergunta é das massas, que vão com o cubo do raio.",
+   "armadilha": "A conta dá primeiro os raios, 1 : 2 : 2, que são a alternativa B. A pergunta é das massas, que crescem com o cubo do raio: 1 : 8 : 8.",
    "alerta": "",
    "essencial": {
     "pede": "A proporção entre as massas de E1, E2 e E3 para que terminem com cargas iguais.",
@@ -1463,20 +1551,20 @@
   ],
   "quadro": [
    {
-    "linha": "q₂′ = q₃ → R₂ = R₃",
-    "nota": "cargas iguais, potenciais iguais"
+    "linha": "no contato: (carga)/(raio) igual nas duas esferas",
+    "nota": "potenciais se igualam"
    },
    {
-    "linha": "q₂′ = q₃ = q₂/2",
-    "nota": "E2 divide ao meio"
+    "linha": "R₂ = 2R₁",
+    "nota": "dobro da carga, dobro do raio"
    },
    {
-    "linha": "q₁ = q₂/2 → R₂ = 2R₁",
-    "nota": "carga proporcional ao raio"
+    "linha": "R₃ = R₂",
+    "nota": "mesma carga, mesmo raio"
    },
    {
-    "linha": "1 : 2 : 2 → 1³ : 2³ : 2³ = 1 : 8 : 8",
-    "nota": "massa vai com R³"
+    "linha": "massas: 1 : 8 : 8",
+    "nota": "raio ao cubo"
    }
   ],
   "visual": null,
@@ -1489,7 +1577,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb185a361": {
   "n": "13",
@@ -1526,38 +1617,38 @@
    "passos": [
     {
      "faz": "Estime o tempo de travessia",
-     "conta": "d ≈ 10 cm → d = 0,1 m | Δt = 0,1/500 → Δt = 2 × 10⁻⁴ s",
-     "porque": "Uma maçã tem cerca de 10 cm; a 500 m/s o projétil cruza isso em décimos de milissegundo.",
+     "conta": "Δt = d/v → Δt = 0,1/500 → Δt = 2 × 10⁻⁴ s",
+     "porque": "Tempo é distância dividida por velocidade. A velocidade, 500 m/s, é do enunciado. O tamanho da maçã não é dado: estime uns 10 cm = 0,1 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale à constante de tempo",
-     "conta": "R·C = Δt → C = Δt/R → C = (2 × 10⁻⁴)/10 → C = 2 × 10⁻⁵ F",
-     "porque": "O 10 Ω que multiplica o C passa dividindo; o resultado é 20 µF.",
+     "faz": "Ligue o flash ao capacitor",
+     "conta": "Δt = R × C",
+     "porque": "Um capacitor de capacitância C que descarrega por uma resistência R leva um tempo da ordem de R × C (a constante de tempo). O flash deve durar o tempo da travessia.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Isole C e calcule",
+     "conta": "C = (Δt)/R → C = (2 × 10⁻⁴)/10 → C = 2 × 10⁻⁵ F → C = 20 µF",
+     "porque": "O R que multiplica passa dividindo; R = 10 Ω é do enunciado. Micro (µ) vale 10⁻⁶, e 2 × 10⁻⁵ = 20 × 10⁻⁶.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com as alternativas",
-     "conta": "20 µF ≈ 15 µF → τ = 10 · 15 × 10⁻⁶ → τ = 1,5 × 10⁻⁴ s",
-     "porque": "Com 15 µF o projétil anda 500 · 1,5 × 10⁻⁴ = 7,5 cm durante o flash: o tamanho de uma maçã.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Marque a ordem de grandeza certa",
-     "conta": "15 µF → alternativa D",
-     "porque": "As vizinhas ficam longe demais: 800 nF é cerca de 19 vezes menor e 800 µF cerca de 53 vezes maior.",
+     "faz": "Procure o valor mais próximo",
+     "conta": "R × C = 10 × 15 × 10⁻⁶ → R × C = 1,5 × 10⁻⁴ s",
+     "porque": "Com 15 µF, o projétil anda 500 × 1,5 × 10⁻⁴ = 0,075 m = 7,5 cm durante o flash: o tamanho de uma maçã. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 15 µF.",
    "checagem": "Teste as vizinhas pela distância que o projétil anda durante o flash, d = v·R·C: 800 nF dá 500 · 8 × 10⁻⁶ = 0,4 cm (pega só a ponta da maçã) e 800 µF dá 500 · 8 × 10⁻³ = 4 m (o projétil já saiu de cena). Só 15 µF cai nos centímetros de uma maçã.",
    "erradas": {
-    "A": "Não confere: τ = 10 · 800 × 10⁻¹² = 8 × 10⁻⁹ s; nesse tempo o projétil anda 0,0004 cm, nada perto do tamanho da maçã.",
-    "B": "Não confere: τ = 10 · 15 × 10⁻⁹ = 1,5 × 10⁻⁷ s; o projétil anda só 0,0075 cm durante o flash.",
-    "C": "Não confere: τ = 10 · 800 × 10⁻⁹ = 8 × 10⁻⁶ s; o projétil anda 0,4 cm, cerca de 1/25 de uma maçã de 10 cm.",
-    "E": "Não confere: τ = 10 · 800 × 10⁻⁶ = 8 × 10⁻³ s; o projétil anda 4 m durante o flash e a foto sai borrada."
+    "A": "800 pF não confere: R × C = 10 × 800 × 10⁻¹² = 8 × 10⁻⁹ s, e o projétil andaria 0,0004 cm. O engano comum é trocar pico (10⁻¹²) por micro (10⁻⁶).",
+    "B": "Quem marca B acha o número certo e erra o prefixo: 15 nF em vez de 15 µF. Com 15 nF, o flash dura 1,5 × 10⁻⁷ s, e o projétil anda só 0,0075 cm.",
+    "C": "800 nF não confere: R × C = 8 × 10⁻⁶ s, e o projétil andaria só 0,4 cm. O engano comum é aceitar qualquer flash muito rápido, sem comparar com o tamanho da maçã.",
+    "E": "800 µF não confere: R × C = 8 × 10⁻³ s, e o projétil andaria 4 m com o flash aceso. O engano comum é acertar o prefixo micro e não fazer a conta."
    },
-   "armadilha": "Confundir os prefixos: 2 × 10⁻⁵ F são 20 µF, não 20 nF nem 20 pF.",
+   "armadilha": "Errar o prefixo: 2 × 10⁻⁵ F são 20 µF, não 20 nF. Quem troca micro por nano marca B, 15 nF.",
    "alerta": "O enunciado não dá o tamanho da maçã: a questão pede estimativa. Com qualquer valor razoável (de 7 cm a 10 cm), C fica entre 14 µF e 20 µF, e a alternativa mais próxima é sempre 15 µF.",
    "essencial": {
     "pede": "A capacitância que faz o flash durar o tempo de o projétil cruzar a maçã.",
@@ -1573,24 +1664,20 @@
   ],
   "quadro": [
    {
-    "linha": "Δt = 0,1/500",
-    "nota": "tempo de travessia, maçã de ~10 cm"
-   },
-   {
     "linha": "Δt = 2 × 10⁻⁴ s",
-    "nota": "resultado"
+    "nota": "tempo para cruzar a maçã"
    },
    {
-    "linha": "R·C = Δt → C = Δt/R",
-    "nota": "o R passa dividindo"
+    "linha": "Δt = R × C",
+    "nota": "duração da descarga"
    },
    {
-    "linha": "C = (2 × 10⁻⁴)/10 → 2 × 10⁻⁵ F",
-    "nota": "20 µF"
+    "linha": "C = (Δt)/R",
+    "nota": "C isolado"
    },
    {
-    "linha": "20 µF ≈ 15 µF",
-    "nota": "alternativa mais próxima"
+    "linha": "C = 20 µF",
+    "nota": "perto de 15 µF"
    }
   ],
   "visual": null,
@@ -1608,7 +1695,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2062e8ac": {
   "n": "14",
@@ -1649,39 +1739,45 @@
    "pista": "Para cada faixa de r (oco, parede, fora), pergunte: quanta corrente a circunferência de raio r envolve?",
    "passos": [
     {
-     "faz": "No oco, r < R/2",
-     "conta": "i_env = 0 → B·2πr = 0 → B = 0",
-     "porque": "A circunferência dentro do oco não envolve corrente nenhuma.",
+     "faz": "Escolha a lei",
+     "conta": "B × 2π × r = μ₀ × i",
+     "porque": "É a lei de Ampère para um círculo de raio r em volta do eixo: o campo vezes o comprimento do círculo depende só da corrente i que passa dentro dele.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Veja o oco",
+     "conta": "r menor que R/2: i = 0 e B = 0",
+     "porque": "Um círculo dentro da parte oca não tem corrente nenhuma passando por dentro. O gráfico começa no zero e fica nele até R/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Na parede, R/2 < r < R",
-     "conta": "B·2πr = μ₀·J·π·(r² − R²/4) → B = (μ₀·J/2)·(r − R²/(4r))",
-     "porque": "Só a parte do anel entre R/2 e r conta. Em r = R/2, B = 0; B cresce com r, cada vez mais devagar: curva começando em zero, com a concavidade para baixo.",
+     "faz": "Calcule na parede",
+     "conta": "i = J × π × (r² − (R/2)²) | B = (μ₀ × J × (r² − R²/4))/(2 × r)",
+     "porque": "J é a corrente por área, igual em toda a parede. A área com corrente é a do círculo de raio r menos a do buraco, e (R/2)² = R²/4. Isole B na lei de Ampère: o π cancela, e 2 × r fica embaixo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Fora, r > R",
-     "conta": "i_env = J·π·(3R²/4) → B = μ₀·J·3R²/(8r)",
-     "porque": "A corrente envolvida é a total e não muda; B cai com 1/r e tende a zero longe.",
-     "tipo": "calcular"
+     "faz": "Veja a forma da curva",
+     "conta": "em r = R/2: B = 0 | de (R)/2 a R: B sobe, cada vez mais devagar",
+     "porque": "Logo depois do buraco, quase não há corrente dentro do círculo: o campo sai do zero, sem salto. A conta não dá reta, porque r também está embaixo na fração.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Compare as formas com os gráficos",
-     "conta": "zero até R/2 | sobe curvo a partir de zero até R | cai como 1/r rumo a zero",
-     "porque": "Só o gráfico A tem as três partes: patamar no zero, subida curva desde zero e queda até zero.",
+     "faz": "Veja fora do cilindro",
+     "conta": "r maior que R: B = (μ₀ × i)/(2π × r)",
+     "porque": "Agora a corrente de dentro é a total e não muda mais. Só r cresce, embaixo na fração: B cai até perto de zero. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — campo nulo até R/2, subindo em curva desde zero até o máximo em R e caindo depois como 1/r.",
    "checagem": "Continuidade em r = R: pela parede, B(R) = (μ₀·J/2)·(R − R/4) = 3μ₀·J·R/8; por fora, B(R) = μ₀·J·3R²/(8R) = 3μ₀·J·R/8. As duas expressões dão o mesmo valor, então o pico é um bico contínuo, sem salto.",
    "erradas": {
-    "B": "Não confere: o campo não tende a um valor constante longe do cilindro; fora, B = μ₀·i/(2πr) vai a zero.",
-    "C": "Não confere: patamar constante na parede exigiria corrente envolvida proporcional a r, mas ela cresce com r² − R²/4, e em R/2 o campo é zero, sem salto.",
-    "D": "Não confere: mostra salto em R/2 e patamar constante na parede, e longe não vai a zero; em R/2 o campo é nulo e cresce de forma contínua.",
-    "E": "Não confere: começa com salto em R/2 e sobe em reta, mas em R/2 o campo é nulo, porque a corrente envolvida ali é zero."
+    "B": "Quem marca B acerta a subida em curva, mas acha que longe o campo fica constante. Fora, B = (μ₀ × i)/(2π × r): com r cada vez maior, B vai a zero.",
+    "C": "Quem marca C acha que corrente bem distribuída dá campo constante na parede. Quanto maior o r, mais corrente fica dentro do círculo: em R/2 ela é zero, e o campo sobe daí.",
+    "D": "Quem marca D acha que corrente bem distribuída dá campo constante na parede e que longe ele não some. O campo sobe do zero em R/2 e, fora, cai até perto de zero.",
+    "E": "Quem marca E lembra do cilindro maciço, em que o campo sobe em reta. Com o buraco, em R/2 ainda não há corrente dentro do círculo: B sai do zero, sem salto, e sobe em curva."
    },
-   "armadilha": "Achar que na parede o campo cresce em reta, como no cilindro maciço: com o oco, B = (μ₀·J/2)·(r − R²/(4r)) parte de zero em R/2 e é curvo.",
+   "armadilha": "Pensar num cilindro maciço, em que o campo sobe em linha reta, leva à alternativa E. Com o buraco, B sai do zero em R/2 e sobe em curva.",
    "alerta": "",
    "essencial": {
     "pede": "O gráfico de |B| em função de r para um cilindro oco com corrente uniforme.",
@@ -1697,20 +1793,32 @@
   ],
   "quadro": [
    {
-    "linha": "r < R/2: B·2πr = 0 → B = 0",
-    "nota": "oco sem corrente"
+    "linha": "B × 2π × r = μ₀ × i",
+    "nota": "lei de Ampère"
    },
    {
-    "linha": "R/2 < r < R: B·2πr = μ₀·J·π·(r² − R²/4)",
-    "nota": "Ampère na parede"
+    "linha": "r menor que R/2: i = 0 e B = 0",
+    "nota": "sem corrente dentro"
    },
    {
-    "linha": "B = (μ₀·J/2)·(r − R²/(4r))",
-    "nota": "isola B"
+    "linha": "i = J × π × (r² − (R/2)²)",
+    "nota": "corrente na área da parede"
    },
    {
-    "linha": "r > R: B = μ₀·J·3R²/(8r)",
-    "nota": "corrente total, cai com 1/r"
+    "linha": "B = (μ₀ × J × (r² − R²/4))/(2 × r)",
+    "nota": "B isolado"
+   },
+   {
+    "linha": "em r = R/2: B = 0",
+    "nota": "sai do zero, sem salto"
+   },
+   {
+    "linha": "de (R)/2 a R: B sobe, cada vez mais devagar",
+    "nota": "sobe em curva"
+   },
+   {
+    "linha": "r maior que R: B = (μ₀ × i)/(2π × r)",
+    "nota": "cai até perto de zero"
    }
   ],
   "visual": null,
@@ -1728,7 +1836,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P5ffd7bfd": {
   "n": "63",

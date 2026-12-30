@@ -338,27 +338,33 @@
    "pista": "Escreva a definição de índice relativo e isole n_B.",
    "passos": [
     {
-     "faz": "Escreva a definição",
-     "conta": "n_A,B = n_A/n_B → 0,5 = 2/n_B",
-     "porque": "O índice relativo é a razão dos absolutos, na ordem do nome.",
+     "faz": "Escreva a definição de índice relativo",
+     "conta": "n_A,B = n_A/n_B",
+     "porque": "O índice absoluto diz quantas vezes a luz é mais lenta no meio que no vácuo. O índice de A em relação a B é o absoluto de A dividido pelo de B, na ordem do nome.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ponha os valores do enunciado",
+     "conta": "0,5 = 2/n_B",
+     "porque": "n_A,B = 0,5 e n_A = 2; falta n_B.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole n_B",
-     "conta": "n_B = 2/0,5 = 4",
-     "porque": "É a alternativa E.",
+     "conta": "0,5 × n_B = 2 → n_B = 2/0,5 → n_B = 4",
+     "porque": "n_B está dividindo e passa multiplicando; depois o 0,5 passa dividindo. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 4.",
    "checagem": "Confira: n_A/n_B = 2/4 = 0,5. B é mais refringente que A, coerente com o índice relativo menor que 1.",
    "erradas": {
-    "A": "Não confere: com n_B = 5, n_A/n_B = 2/5 = 0,4, e não 0,5.",
-    "B": "Não confere: com n_B = 2, n_A/n_B = 1, e não 0,5.",
-    "C": "Sai de inverter a definição: n_B = n_A × 0,5 = 1, como se n_A,B fosse n_B/n_A.",
-    "D": "Não confere: com n_B = 10, n_A/n_B = 0,2, e não 0,5."
+    "A": "Quem marca A perde a vírgula de 0,5 e responde 5. Conferindo, 2/5 = 0,4, e não 0,5.",
+    "B": "Quem marca B repete o índice de A. Se os dois meios tivessem índice 2, o relativo seria 2/2 = 1, e não 0,5.",
+    "C": "Quem marca C põe B em cima: n_B/2 = 0,5, que dá n_B = 1. Na ordem A,B, o índice de A é que fica em cima: 2/n_B = 0,5.",
+    "D": "Quem marca D lê 0,5 como 5 e multiplica: 2 × 5 = 10. Conferindo, 2/10 = 0,2, e não 0,5."
    },
-   "armadilha": "Inverter a ordem do índice relativo: n_A,B = n_A/n_B.",
+   "armadilha": "Inverter a razão e fazer n_B/n_A = 0,5: dá n_B = 1 e leva à alternativa C. O certo é n_A em cima.",
    "alerta": "",
    "essencial": {
     "pede": "O índice absoluto de B, com n_A,B = 0,5 e n_A = 2.",
@@ -374,12 +380,16 @@
   ],
   "quadro": [
    {
-    "linha": "0,5 = 2/n_B",
-    "nota": "definição"
+    "linha": "n_A,B = n_A/n_B",
+    "nota": "índice relativo"
    },
    {
-    "linha": "n_B = 2/0,5 = 4",
-    "nota": "isola"
+    "linha": "0,5 = 2/n_B",
+    "nota": "valores"
+   },
+   {
+    "linha": "0,5 × n_B = 2 → n_B = 2/0,5 → n_B = 4",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -392,7 +402,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa7edb6cf": {
   "n": "40",
@@ -424,33 +437,39 @@
    "pista": "Qual resistor fica entre os pontos 2 e 3?",
    "passos": [
     {
-     "faz": "Antes",
+     "faz": "Escreva a potência original",
      "conta": "P_ot = U²/(4R)",
-     "porque": "4 em série.",
+     "porque": "P = U²/R é a forma da potência que usa a tensão, e ela serve aqui porque U é a mesma antes e depois. Os 4 resistores estão um depois do outro (série), e as resistências somam: 4R.",
      "tipo": "calcular"
     },
     {
-     "faz": "Depois",
-     "conta": "resistor entre 2 e 3 em curto → 3R → P = U²/(3R)",
-     "porque": "Fio ideal.",
+     "faz": "Veja o efeito do fio",
+     "conta": "R_novo = 4R − R = 3R",
+     "porque": "O fio soldado liga os dois lados do resistor que está entre 2 e 3. A corrente vai pelo fio, sem resistência, e esse resistor sai do circuito (curto-circuito).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a nova potência",
+     "conta": "P = U²/(3R)",
+     "porque": "Mesma fórmula, mesma U, agora com 3R.",
      "tipo": "calcular"
     },
     {
-     "faz": "Razão",
-     "conta": "P/P_ot = 4R/(3R) = 4/3",
-     "porque": "É a alternativa D.",
-     "tipo": "concluir"
+     "faz": "Compare as duas",
+     "conta": "P/P_ot = (U²/(3R)) × (4R/U²) → P/P_ot = 4/3 → P = (4/3) × P_ot",
+     "porque": "Dividir por uma fração é multiplicar pela inversa. U² e R cancelam. É a alternativa D.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa D — (4/3) × P_ot.",
    "checagem": "Com números: U = 12 V, R = 1 Ω; antes, P = 144/4 = 36 W; depois, 144/3 = 48 W; 48/36 = 4/3.",
    "erradas": {
-    "A": "Não confere: 3/2 exigiria a resistência total cair para 8R/3, e ela cai para 3R.",
-    "B": "Não confere: a resistência diminui, então a potência aumenta; 2/3 seria uma diminuição.",
+    "A": "Quem marca A conta 3 resistores antes e 2 depois: 3R/(2R) = 3/2. Na figura são 4 em série, e o fio tira só o que está entre 2 e 3: 4R/(3R) = 4/3.",
+    "B": "Quem marca B acha que tirar um resistor diminui a potência. Com a tensão fixa, P = U²/R: menos resistência deixa passar mais corrente, e a potência aumenta. 2/3 seria uma queda.",
     "C": "Não confere: 1/2 seria uma diminuição, e com menos resistência a potência sobe.",
     "E": "Não confere: 1/3 seria uma diminuição grande; a potência aumenta."
    },
-   "armadilha": "Achar que menos resistência diminui a potência com tensão fixa.",
+   "armadilha": "Achar que menos resistores dão menos potência leva a uma queda, como a da B (2/3). Com a tensão fixa, P = U²/R: a resistência cai e a potência sobe.",
    "alerta": "",
    "essencial": {
     "pede": "A nova potência do aquecedor.",
@@ -467,15 +486,15 @@
   "quadro": [
    {
     "linha": "P_ot = U²/(4R)",
-    "nota": "antes"
+    "nota": "4 em série"
    },
    {
     "linha": "P = U²/(3R)",
-    "nota": "depois"
+    "nota": "3 em série"
    },
    {
-    "linha": "4/3",
-    "nota": "D"
+    "linha": "P = (4/3) × P_ot",
+    "nota": "razão"
    }
   ],
   "visual": null,
@@ -488,6 +507,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

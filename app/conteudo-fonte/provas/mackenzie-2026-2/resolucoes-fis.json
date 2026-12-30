@@ -660,33 +660,45 @@
    "pista": "Agrupe as cargas em pares de vértices opostos.",
    "passos": [
     {
-     "faz": "Cada par",
-     "conta": "E_par = k × 2Q/L² − k × Q/L² = kQ/L², para longe do +2Q",
-     "porque": "Mesma reta, sentidos opostos.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Direções",
-     "conta": "os +2Q estão em vértices alternados (a 120° um do outro) → vetores a 120°",
-     "porque": "Figura.",
+     "faz": "Junte as cargas em pares opostos",
+     "conta": "distância de P a cada vértice: L | três pares: +Q de um lado e +2Q do outro",
+     "porque": "No hexágono regular, as diagonais formam seis triângulos equiláteros, por isso o centro P fica à distância L (o lado) de todos os vértices. Na figura, cada +2Q tem uma +Q no vértice oposto.",
      "tipo": "localizar"
     },
     {
-     "faz": "Soma",
-     "conta": "três vetores iguais a 120° → zero",
-     "porque": "É a alternativa E.",
+     "faz": "Calcule o campo de um par",
+     "conta": "E = (k × q)/L² | E_par = (k × 2Q)/L² − (k × Q)/L² → E_par = (k × Q)/L²",
+     "porque": "É a equação do campo de uma carga pontual q, à distância L. O campo se afasta de carga positiva: em P, os dois campos do par estão na mesma reta, em sentidos opostos, e se subtraem. Sobra um campo que se afasta da +2Q.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare os três pares",
+     "conta": "três campos iguais a (k × Q)/L² | ângulo entre eles: 120°",
+     "porque": "As três +2Q estão em vértices alternados. Do centro, dois vértices vizinhos formam 360°/6 = 60°, e dois alternados formam 120°.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Some dois dos campos",
+     "conta": "S = 2 × E_par × cos 60° → S = 2 × E_par × 1/2 → S = E_par",
+     "porque": "A soma S de dois campos iguais fica no meio dos 120°, a 60° de cada um. A parte de cada campo nessa direção é E_par × cos do ângulo entre eles; as partes de lado são opostas e se anulam. De S ao terceiro campo são 60° + 120° = 180°: sentidos contrários.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Junte o terceiro campo",
+     "conta": "E = E_par − S → E = E_par − E_par → E = 0",
+     "porque": "A soma dos dois primeiros anula o terceiro: o campo em P é zero, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — zero.",
    "checagem": "Pela simetria: girar o hexágono de 120° leva a figura nela mesma (os +2Q vão para os +2Q). Se o campo em P apontasse para algum lado, depois do giro apontaria para outro; como a figura é a mesma, o campo só pode ser zero.",
    "erradas": {
-    "A": "Sai de calcular o campo de um só par (kQ/L²) e esquecer de somar os três vetores.",
-    "B": "Não confere: 2kQ/L² seria o campo de um único +2Q sozinho, sem as outras cargas.",
-    "C": "Não confere: os três vetores kQ/L² a 120° somam zero; qualquer valor diferente de zero contradiz a simetria de 120°.",
-    "D": "Não confere: 10kQ/L² não sai nem somando os módulos dos seis campos como números (3kQ/L² + 6kQ/L² = 9kQ/L²)."
+    "A": "Sai de calcular o campo de um só par, kQ/L², e parar. São três pares, com campos iguais a 120° um do outro, e a soma deles é zero.",
+    "B": "2kQ/L² é o campo de uma única carga +2Q. Quem marca B esquece as outras cinco cargas, que também criam campo em P e anulam esse valor.",
+    "C": "4kQ/L² não confere: nem somando como números os campos dos três pares se chega a ele (daria 3kQ/L²). Campo é vetor, e os três, a 120°, se anulam.",
+    "D": "Não confere: nem somando como números os campos das seis cargas se chega a 10kQ/L² (3kQ/L² das +Q e 6kQ/L² das +2Q dão 9kQ/L²). Campo é vetor, e os três pares se anulam."
    },
-   "armadilha": "Somar as intensidades como números, sem considerar as direções.",
+   "armadilha": "Calcular um par, achar kQ/L² e parar leva à A. Faltam os outros dois pares: os três campos iguais, a 120°, se anulam.",
    "alerta": "",
    "essencial": {
     "pede": "O campo elétrico resultante no centro do hexágono.",
@@ -702,16 +714,16 @@
   ],
   "quadro": [
    {
-    "linha": "par: k(2Q − Q)/L² = kQ/L²",
-    "nota": "cada par"
+    "linha": "E_par = (k × Q)/L²",
+    "nota": "cada par, para longe da +2Q"
    },
    {
-    "linha": "três vetores a 120°",
-    "nota": "direções"
+    "linha": "ângulo entre eles: 120°",
+    "nota": "três campos iguais"
    },
    {
-    "linha": "soma = 0",
-    "nota": "E"
+    "linha": "E = 0",
+    "nota": "dois deles anulam o terceiro"
    }
   ],
   "visual": null,
@@ -724,7 +736,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pdf2b2425": {
   "n": "22",
@@ -761,27 +777,21 @@
    "pista": "Sem desvio, quanto vale a força resultante sobre o próton?",
    "passos": [
     {
-     "faz": "Força elétrica",
-     "conta": "q > 0, E para baixo → F_e para baixo",
-     "porque": "Carga positiva segue o campo.",
+     "faz": "Ache a força elétrica",
+     "conta": "F_e = q × E | F_e para baixo",
+     "porque": "É a força do campo elétrico E sobre a carga q. O próton é positivo, e carga positiva é empurrada no sentido do campo, que na figura aponta para baixo.",
      "tipo": "localizar"
     },
     {
-     "faz": "Força magnética",
-     "conta": "v (→) × B (⊗) → para cima",
-     "porque": "x × (−z) = y.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Sem desvio",
-     "conta": "F_e + F_m = 0 → q·E = q·v·B",
-     "porque": "Módulos iguais, sentidos opostos.",
+     "faz": "Ache a força magnética",
+     "conta": "F_m = q × v × B | F_m para cima",
+     "porque": "É a força do campo B sobre a carga com velocidade v perpendicular a ele. Mão direita aberta: polegar em v (direita), dedos em B (entrando na folha, ×); a palma empurra para cima.",
      "tipo": "comparar"
     },
     {
-     "faz": "Conclua",
-     "conta": "as forças se anulam",
-     "porque": "Alternativa B.",
+     "faz": "Use a trajetória reta",
+     "conta": "sem desvio: F_e = F_m",
+     "porque": "As forças têm sentidos opostos. Para o próton não desviar, nenhuma pode vencer: os módulos são iguais e elas se anulam. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -793,7 +803,7 @@
     "D": "Quem marca D imagina que o campo magnético apaga o elétrico. Os dois campos existem juntos e cada um empurra o próton; o que se anula são as duas forças, não os campos.",
     "E": "Quem marca E trata a inércia como uma força que equilibra as outras. Inércia não é força: para seguir reto com velocidade constante, a resultante tem de ser zero, e isso exige forças em sentidos opostos."
    },
-   "armadilha": "Achar que a força magnética é nula quando v é perpendicular a B; ela é máxima.",
+   "armadilha": "Achar que a força magnética é nula com v perpendicular a B leva à alternativa C. É o contrário: nesse caso ela é máxima, e só é nula com v paralela a B.",
    "alerta": "",
    "essencial": {
     "pede": "Por que o próton não desvia.",
@@ -813,20 +823,24 @@
   ],
   "quadro": [
    {
-    "linha": "F_e = q·E ↓",
+    "linha": "F_e = q × E",
     "nota": "força elétrica"
    },
    {
-    "linha": "F_m = q·v·B ↑",
+    "linha": "F_e para baixo",
+    "nota": "carga positiva segue E"
+   },
+   {
+    "linha": "F_m = q × v × B",
     "nota": "força magnética"
    },
    {
-    "linha": "q·E = q·v·B → v = E/B",
-    "nota": "resultante nula"
+    "linha": "F_m para cima",
+    "nota": "mão direita aberta"
    },
    {
-    "linha": "Resposta: B",
-    "nota": "forças se anulam"
+    "linha": "sem desvio: F_e = F_m",
+    "nota": "elas se anulam"
    }
   ],
   "visual": null,
@@ -839,6 +853,9 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

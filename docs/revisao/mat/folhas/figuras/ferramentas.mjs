@@ -55,3 +55,34 @@ export const plano = ({ x0, y0, ex = 60, ey = 30, de = -1, ate = 6, baixo = -1, 
     marcaY: (y, s = String(y).replace('.', ',').replace('-', '−'), op = {}) => seg(x0 - 5, Y(y), x0 + 5, Y(y), 'f-ax') + texto(x0 - 12, Y(y) + 7, s, { a: 'end', solto: true, ...op }),
   };
 };
+/* ---- peças das cenas (tempo.mjs) */
+/** conta à mão dentro do desenho (Caveat 28). `c`: 'f' o resultado (mais forte, na cor da matéria), 'cos', 'sen', 'l' (apagado) */
+export const mao = (x, y, s, { c = '', a = 'middle' } = {}) => `<text class="f-mao${cl(c)}" x="${n1(x)}" y="${n1(y)}" text-anchor="${a}">${String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
+/** a peça entrando ou saindo: p de 0 (não existe) a 1 (inteira) */
+export const some = (svg, p) => (p <= 0.01 || !svg ? '' : p >= 0.999 ? svg : `<g style="opacity:${p.toFixed(2)}">${svg}</g>`);
+/** a peça da vez: o mesmo tom, mais forte, por cima dela. p de 0 a 1; `c`: 'f-vez' azul · 'f-vez-c' terracota */
+export const acende = (pontos, p, c = 'f-vez') => some(area(pontos, c), p);
+/**
+ * O NÚMERO QUE VIAJA (dono, 30/12/2026: "Você precisa tirar o numero do grafico"): todo número de uma conta sai, à vista, do lugar em
+ * que ele está no desenho e vai até o lugar dele na conta; o resultado faz o caminho de volta. O número anda dentro do quadradinho
+ * azul da peça da vez, por cima dos traços. O lugar de onde ele saiu fica vazio um instante e o número volta a aparecer lá (`deixa`). `p` de 0 a 1 é o tempo andado (a saída e a
+ * chegada já são macias aqui: use trilha `reto`). `de` e `ate`: { x, y, l, dx } = o meio do número, a base dele, a letra ('n' nome,
+ * 'm' nome maior, 'mao' à mão) e quanto a tinta dela fica à direita do meio (3 na letra à mão). O caminho é uma curva: `sai` = para
+ * onde ele parte e `chega` = de onde ele vem, em px a partir de cada ponta (assim ele desvia dos outros nomes); sem isso, sobe ou
+ * desce reto e atravessa no meio. O passo é igual no caminho todo. No começo e no fim não devolve nada: ali quem desenha o número é
+ * a cena. Um nome anda até 12 px por quadro: conte 1 s para cada 280 px de caminho.
+ */
+export const viaja = (p, de, ate, s, { sai, chega } = {}) => {
+  if (p <= 0 || p >= 1) return '';
+  const meio = (ate.y - de.y) / 2, a = [de.x, de.y], d = [ate.x, ate.y], b = [a[0] + (sai ? sai[0] : 0), a[1] + (sai ? sai[1] : meio)], c = [d[0] + (chega ? chega[0] : 0), d[1] + (chega ? chega[1] : -meio)];
+  const em = (t) => [0, 1].map((i) => (1 - t) ** 3 * a[i] + 3 * t * (1 - t) ** 2 * b[i] + 3 * t * t * (1 - t) * c[i] + t ** 3 * d[i]), N = 40, P = Array.from({ length: N + 1 }, (_, i) => em(i / N)), L = [0];
+  for (let i = 1; i <= N; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  const K = 0.18, q = (p < K ? p * p / (2 * K) : p > 1 - K ? 1 - K - (1 - p) ** 2 / (2 * K) : p - K / 2) / (1 - K), falta = q * L[N]; let i = 1; while (i < N && L[i] < falta) i++;
+  const r = L[i] > L[i - 1] ? (falta - L[i - 1]) / (L[i] - L[i - 1]) : 0, x = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * r, y = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * r, dx = (de.dx || 0) + ((ate.dx || 0) - (de.dx || 0)) * q, t = String(s);
+  const letra = ({ l, dx: d = 0 }) => `<text class="${l === 'mao' ? 'f-mao' : l === 'm' ? 'f-t t-m' : 'f-t'} t-semh t-viaja" x="${n1(x + dx - d)}" y="${n1(y)}" text-anchor="middle">${t}</text>`, troca = Math.max(0, Math.min(1, (q - 0.44) / 0.12));
+  return caixinha(x + dx, y, t) + (de.l === ate.l ? letra(de) : some(letra(de), 1 - troca) + some(letra(ate), troca));
+};
+/** o quadradinho azul da vez em volta de um número (x = o meio da tinta, y = a base) */
+export const caixinha = (x, y, s = '0') => { const w = 7.5 + 11.5 * String(s).length; return ret(x - w / 2, y - 20, w, 25, 'f-vez', 5); };
+/** quanto se vê do número no lugar de onde ele saiu, com a viagem em `p`: some quando o que viaja descola e volta aos poucos */
+export const deixa = (p) => (p <= 0 || p >= 1 ? 1 : Math.max(0, Math.min(1, (p - 0.35) / 0.2)));

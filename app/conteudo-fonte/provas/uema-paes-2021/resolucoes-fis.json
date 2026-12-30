@@ -150,45 +150,45 @@
    "pista": "Antes de qualquer conta, passe a carga para coulomb e o raio para metro.",
    "passos": [
     {
-     "faz": "Converta os dados para o SI",
+     "faz": "Converta os dados",
      "conta": "q = 2 µC = 2 × 10⁻⁶ C | R = 5 cm = 0,05 m",
-     "porque": "As fórmulas usam coulomb e metro.",
+     "porque": "As fórmulas pedem coulomb e metro. Micro (µ) é 10⁻⁶, e 100 cm são 1 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale força magnética e centrípeta",
-     "conta": "q · v · B = m · v²/R → v = q · B · R/m",
-     "porque": "A força magnética é a única força e aponta para o centro.",
+     "faz": "Iguale as duas forças",
+     "conta": "F magnética = q × v × B | F centrípeta = (m × v²)/R | q × v × B = (m × v²)/R",
+     "porque": "A primeira é a força do campo B na carga q com velocidade v perpendicular a ele. A segunda é a força para o centro que mantém a massa m num círculo de raio R. Aqui a força magnética faz esse papel, então são iguais.",
      "tipo": "calcular"
     },
     {
-     "faz": "Multiplique o numerador",
-     "conta": "2 × 10⁻⁶ × 8 × 10⁻⁵ × 0,05 = 8 × 10⁻¹²",
-     "porque": "Junte primeiro os números e as potências de dez.",
+     "faz": "Isole a velocidade",
+     "conta": "q × B = (m × v)/R → v = (q × B × R)/m",
+     "porque": "Um v cancela dos dois lados. R dividia e passa multiplicando; m multiplicava e passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Multiplique em cima",
+     "conta": "q × B × R = 2 × 10⁻⁶ × 8 × 10⁻⁵ × 0,05 = 8 × 10⁻¹²",
+     "porque": "B = 8,0 × 10⁻⁵ T é do enunciado. Números: 2 × 8 × 0,05 = 0,8. Potências: 10⁻⁶ × 10⁻⁵ = 10⁻¹¹. E 0,8 × 10⁻¹¹ = 8 × 10⁻¹².",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pela massa",
      "conta": "v = (8 × 10⁻¹²)/(2 × 10⁻¹⁷) = 4 × 10⁵ m/s",
-     "porque": "8/2 = 4 e 10⁻¹²/10⁻¹⁷ = 10⁵.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "v = 4 × 10⁵ m/s",
-     "porque": "É a alternativa A.",
+     "porque": "A massa 2 × 10⁻¹⁷ kg é do enunciado. 8/2 = 4 e, nas potências, −12 − (−17) = 5. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — 4 · 10⁵ m/s.",
+   "resposta": "Alternativa A — 4 × 10⁵ m/s.",
    "checagem": "Substitua de volta: m · v/(q · B) = (2 × 10⁻¹⁷ × 4 × 10⁵)/(2 × 10⁻⁶ × 8 × 10⁻⁵) = (8 × 10⁻¹²)/(1,6 × 10⁻¹⁰) = 0,05 m, o raio de 5 cm.",
    "erradas": {
-    "B": "Sai de não converter nada: 2 × 8 × 10⁻⁵ × 5/(2 × 10⁻¹⁷) = 4 × 10¹³, com a carga como 2 C e o raio como 5 m.",
-    "C": "Sai de esquecer o micro: 2 × 8 × 10⁻⁵ × 0,05/(2 × 10⁻¹⁷) = 4 × 10¹¹, com a carga como 2 C.",
-    "D": "Sai de ler µ como mili: 2 × 10⁻³ × 8 × 10⁻⁵ × 0,05/(2 × 10⁻¹⁷) = 4 × 10⁸.",
-    "E": "Sai de deixar o raio em centímetro: 2 × 10⁻⁶ × 8 × 10⁻⁵ × 5/(2 × 10⁻¹⁷) = 4 × 10⁷."
+    "B": "Sai de não converter nada: (2 × 8 × 10⁻⁵ × 5)/(2 × 10⁻¹⁷) = 4 × 10¹³, com a carga como 2 C e o raio como 5 m.",
+    "C": "Sai de esquecer o micro: (2 × 8 × 10⁻⁵ × 0,05)/(2 × 10⁻¹⁷) = 4 × 10¹¹, com a carga como 2 C.",
+    "D": "Sai de ler µ como mili: (2 × 10⁻³ × 8 × 10⁻⁵ × 0,05)/(2 × 10⁻¹⁷) = 4 × 10⁸.",
+    "E": "Sai de deixar o raio em centímetro: (2 × 10⁻⁶ × 8 × 10⁻⁵ × 5)/(2 × 10⁻¹⁷) = 4 × 10⁷."
    },
-   "armadilha": "Não converter µC para C e cm para m: cada esquecimento leva a uma alternativa errada.",
+   "armadilha": "Usar a carga como 2 C, sem converter o µ, leva à alternativa C (4 × 10¹¹). Deixar o raio em cm leva à E (4 × 10⁷).",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade da partícula na trajetória circular.",
@@ -204,24 +204,36 @@
   ],
   "quadro": [
    {
-    "linha": "q = 2 × 10⁻⁶ C | R = 0,05 m",
-    "nota": "SI"
+    "linha": "q = 2 µC = 2 × 10⁻⁶ C",
+    "nota": "micro é 10⁻⁶"
    },
    {
-    "linha": "q · v · B = m · v²/R",
-    "nota": "magnética = centrípeta"
+    "linha": "R = 5 cm = 0,05 m",
+    "nota": "100 cm = 1 m"
    },
    {
-    "linha": "v = q · B · R/m",
-    "nota": "isolando v"
+    "linha": "F magnética = q × v × B",
+    "nota": "campo na carga"
    },
    {
-    "linha": "(2 × 10⁻⁶ × 8 × 10⁻⁵ × 0,05)/(2 × 10⁻¹⁷)",
-    "nota": "substituindo"
+    "linha": "F centrípeta = (m × v²)/R",
+    "nota": "mantém o círculo"
    },
    {
-    "linha": "v = 4 × 10⁵",
-    "nota": "m/s"
+    "linha": "q × v × B = (m × v²)/R",
+    "nota": "a magnética faz o papel da centrípeta"
+   },
+   {
+    "linha": "q × B = (m × v)/R → v = (q × B × R)/m",
+    "nota": "isole v"
+   },
+   {
+    "linha": "q × B × R = 2 × 10⁻⁶ × 8 × 10⁻⁵ × 0,05 = 8 × 10⁻¹²",
+    "nota": "numerador"
+   },
+   {
+    "linha": "v = (8 × 10⁻¹²)/(2 × 10⁻¹⁷) = 4 × 10⁵ m/s",
+    "nota": "divida pela massa"
    }
   ],
   "visual": null,
@@ -236,6 +248,7 @@
    "lote": "fis-0044"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -253,7 +266,7 @@
     "texto": "A energia de um fóton é E = h · f, e a frequência sai de c = λ · f. Juntando, E = h · c ÷ λ. Como a constante de Planck foi dada em eV·s, a energia sai direto em elétron-volts, desde que λ esteja em metro: 300 nm = 300 × 10⁻⁹ m = 3,0 × 10⁻⁷ m.",
     "formulas": [
      "E = h · f",
-     "c = λ · f, logo f = c ÷ λ",
+     "c = λ · f, logo f = c/λ",
      "E = h · c ÷ λ",
      "1 nm = 10⁻⁹ m"
     ],
@@ -340,7 +353,7 @@
    },
    {
     "linha": "f = (3,0 × 10⁸)/(3,0 × 10⁻⁷) = 1,0 × 10¹⁵ Hz",
-    "nota": "f = c ÷ λ"
+    "nota": "f = c/λ"
    },
    {
     "linha": "E = 4,14 × 10⁻¹⁵ × 1,0 × 10¹⁵ = 4,14 eV",
@@ -537,27 +550,21 @@
    "pista": "Olhe a unidade de μ: ela diz em que unidade de comprimento o n vai sair antes de você responder em centímetro.",
    "passos": [
     {
-     "faz": "Anote os dados com unidade",
-     "conta": "B: 1,5 T | i: 20 A | μ: 1,25 × 10⁻⁶ T·m/A",
-     "porque": "Todos estão no SI, então o n vai sair em espiras por metro.",
+     "faz": "Escolha a fórmula",
+     "conta": "B = μ × n × i → n = B/(μ × i)",
+     "porque": "É o campo B dentro de um solenoide (fio enrolado em tubo). O n é o número de espiras (voltas do fio) por metro, i é a corrente e μ é a constante do meio. μ e i passam dividindo.",
      "tipo": "localizar"
     },
     {
-     "faz": "Isole n na fórmula do solenoide",
-     "conta": "B = μ · n · i → n = B/(μ · i)",
-     "porque": "O μ e o i que multiplicam o n passam para o outro lado dividindo.",
-     "tipo": "calcular"
-    },
-    {
      "faz": "Substitua os valores",
-     "conta": "n = 1,5/(1,25 × 10⁻⁶ × 20) → n = 1,5/(2,5 × 10⁻⁵) → n = 6 × 10⁴ espiras/m",
-     "porque": "1,25 × 20 = 25, que dá 2,5 × 10⁻⁵ no denominador; 1,5/2,5 = 0,6, e 0,6 × 10⁵ = 6 × 10⁴.",
+     "conta": "n = 1,5/(1,25 × 10⁻⁶ × 20) = 1,5/(2,5 × 10⁻⁵) = 6 × 10⁴ espiras por metro",
+     "porque": "B = 1,5 T, i = 20 A e μ são do enunciado. Como μ usa o metro (T × m/A), o resultado sai por metro.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta para espiras por centímetro",
-     "conta": "(6 × 10⁴ espiras/m)/100 → 6 × 10² espiras/cm",
-     "porque": "Um metro tem 100 centímetros, então em cada centímetro cabe a centésima parte das espiras de um metro.",
+     "faz": "Passe para centímetro",
+     "conta": "(6 × 10⁴)/100 = 6 × 10² espiras por centímetro",
+     "porque": "A pergunta é por centímetro, e 1 m tem 100 cm: cada centímetro leva a centésima parte. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -565,11 +572,11 @@
    "checagem": "Substitua de volta: 600 espiras/cm = 6 × 10⁴ espiras/m, e B = 1,25 × 10⁻⁶ × 6 × 10⁴ × 20 = 1,5 T, o campo pedido.",
    "erradas": {
     "A": "Sai de parar em espiras por metro: n = 1,5/(1,25 × 10⁻⁶ × 20) = 6 × 10⁴ espiras/m. Faltou dividir por 100 para chegar ao centímetro.",
-    "C": "Não confere: 120 × 10³ espiras/cm são 1,2 × 10⁷ espiras/m, e B = 1,25 × 10⁻⁶ × 1,2 × 10⁷ × 20 = 300 T, muito mais que 1,5 T.",
-    "D": "Não confere: com 8,3 × 10⁻³ espiras/cm (0,83 espira/m), B = 1,25 × 10⁻⁶ × 0,83 × 20 ≈ 2 × 10⁻⁵ T, muito menos que 1,5 T.",
-    "E": "Não confere: 12 × 10² = 1 200 espiras/cm são 1,2 × 10⁵ espiras/m, e B = 1,25 × 10⁻⁶ × 1,2 × 10⁵ × 20 = 3 T, o dobro de 1,5 T."
+    "C": "Sai de pôr no solenoide o 2 da fórmula da espira, B = (μ × n × i)/2, o que dobra o resultado: 120 × 10³ por metro. E ainda faltou dividir por 100.",
+    "D": "Não confere: com 8,3 × 10⁻³ espira por centímetro (0,83 por metro), o campo seria 1,25 × 10⁻⁶ × 0,83 × 20 ≈ 2 × 10⁻⁵ T. Quem inverte a fração, com μ × i em cima e B embaixo, também chega a um número bem pequeno.",
+    "E": "Sai de pôr no solenoide o 2 da fórmula da espira, B = (μ × n × i)/2: o resultado dobra e vira 12 × 10² por centímetro. A fórmula do solenoide não tem esse 2."
    },
-   "armadilha": "Com μ em T·m/A, a conta dá espiras por metro; quem não divide por 100 marca 6 × 10⁴.",
+   "armadilha": "Parar em espiras por metro leva à alternativa A (6 × 10⁴). A pergunta é por centímetro: falta dividir por 100.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas espiras por centímetro produzem 1,5 T com 20 A num solenoide.",
@@ -585,20 +592,16 @@
   ],
   "quadro": [
    {
-    "linha": "B = μ · n · i → n = B/(μ · i)",
-    "nota": "isolar n"
+    "linha": "B = μ × n × i → n = B/(μ × i)",
+    "nota": "campo dentro do solenoide"
    },
    {
-    "linha": "n = 1,5/(1,25 × 10⁻⁶ × 20)",
-    "nota": "substituir"
+    "linha": "n = 1,5/(1,25 × 10⁻⁶ × 20) = 1,5/(2,5 × 10⁻⁵) = 6 × 10⁴ espiras por metro",
+    "nota": "μ usa o metro"
    },
    {
-    "linha": "n = 1,5/(2,5 × 10⁻⁵) = 6 × 10⁴ espiras/m",
-    "nota": "dividir"
-   },
-   {
-    "linha": "(6 × 10⁴)/100 = 6 × 10² espiras/cm",
-    "nota": "metro para centímetro"
+    "linha": "(6 × 10⁴)/100 = 6 × 10² espiras por centímetro",
+    "nota": "1 m tem 100 cm"
    }
   ],
   "visual": null,
@@ -613,6 +616,7 @@
    "lote": "fis-0066"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]

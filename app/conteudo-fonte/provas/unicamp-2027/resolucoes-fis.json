@@ -562,15 +562,27 @@
    "pista": "Com a chave de R₄ fechada, quantos resistores ficam em paralelo?",
    "passos": [
     {
-     "faz": "Equivalente",
-     "conta": "R_eq = 1200/4 = 300 Ω",
-     "porque": "Quatro iguais em paralelo.",
+     "faz": "Conte os ramos com o alarme ativado",
+     "conta": "R = 1,2 kΩ = 1200 Ω",
+     "porque": "Ativar o alarme fecha a chave de R₄. Os quatro blocos, de 1,2 kΩ cada (k vale mil), ligam os mesmos dois fios da bateria: são 4 resistores em paralelo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a resistência equivalente",
+     "conta": "R_eq = R/n → R_eq = 1200/4 = 300 Ω",
+     "porque": "Para n resistores iguais em paralelo, a corrente tem n caminhos iguais, e a resistência do conjunto é R dividido por n. Aqui, n = 4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Corrente total",
-     "conta": "i = 9,0/300 = 0,030 A = 30 mA",
-     "porque": "É a alternativa D.",
+     "faz": "Calcule a corrente total",
+     "conta": "i = U_b/R_eq → i = 9,0/300 = 0,030 A",
+     "porque": "É a lei de Ohm, U = R × i, com i isolado. U_b = 9,0 V é a tensão da bateria.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para mA",
+     "conta": "i = 0,030 × 1000 = 30 mA",
+     "porque": "1 A tem 1000 mA. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -581,7 +593,7 @@
     "B": "Sai de dar a corrente de um só bloco: 9,0/1200 = 7,5 mA.",
     "C": "Sai de esquecer o alarme (R₄): três em paralelo dão 400 Ω e 9,0/400 = 22,5 mA, cerca de 22 mA."
    },
-   "armadilha": "Esquecer de incluir R₄, que entra quando o alarme é ativado.",
+   "armadilha": "Esquecer R₄ leva à C (cerca de 22 mA). Com o alarme ativado, a chave fecha e são 4 blocos em paralelo, não 3.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente total com o alarme ativado.",
@@ -598,11 +610,15 @@
   "quadro": [
    {
     "linha": "R_eq = 1200/4 = 300 Ω",
-    "nota": "paralelo"
+    "nota": "4 iguais em paralelo"
    },
    {
-    "linha": "i = 9,0/300 = 30 mA",
-    "nota": "D"
+    "linha": "i = 9,0/300 = 0,030 A",
+    "nota": "lei de Ohm"
+   },
+   {
+    "linha": "i = 0,030 × 1000 = 30 mA",
+    "nota": "em mA"
    }
   ],
   "visual": null,
@@ -615,7 +631,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2d1c4842": {
   "n": "68",
@@ -645,15 +664,9 @@
    "pista": "Isole a corrente.",
    "passos": [
     {
-     "faz": "Isole",
-     "conta": "i = 3,0/12",
-     "porque": "P = Ui.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Calcule",
-     "conta": "i = 0,25 A",
-     "porque": "É a alternativa B.",
+     "faz": "Isole e calcule a corrente",
+     "conta": "P = U × i → i = P/U → i = 3,0/12 → i = 0,25 A",
+     "porque": "A potência P é a tensão U vezes a corrente i. O enunciado dá P = 3,0 W e U = 12 V e pede i, então U passa dividindo. As porcentagens do texto não entram na conta. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -661,10 +674,10 @@
    "checagem": "De volta: 12 V × 0,25 A = 3,0 W.",
    "erradas": {
     "A": "Você montou a conta certa, corrente = potência/tensão = 3,0/12, mas errou a vírgula. Achou 0,025 A e arredondou para 0,03 A. Confira: 12 × 0,03 = 0,36 W, não 3,0 W.",
-    "C": "Sai de inverter a divisão: U/P = 12/3,0 = 4,0.",
-    "D": "Sai de multiplicar em vez de dividir: 12 × 3,0 = 36."
+    "C": "Sai de inverter a divisão: 12/3,0 = 4,0. De P = U × i, quem passa dividindo é a tensão: i = 3,0/12 = 0,25 A.",
+    "D": "Sai de multiplicar em vez de dividir: 12 × 3,0 = 36. O produto que vale é tensão vezes corrente, 12 × i = 3,0, e daí i = 0,25 A."
    },
-   "armadilha": "Dividir U por P.",
+   "armadilha": "Inverter a divisão: 12/3,0 = 4,0 leva à alternativa C. A corrente é a potência dividida pela tensão.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente no roteador ocioso.",
@@ -680,12 +693,16 @@
   ],
   "quadro": [
    {
-    "linha": "i = 3,0/12",
-    "nota": "isola"
+    "linha": "i = P/U",
+    "nota": "isola a corrente"
    },
    {
-    "linha": "= 0,25 A",
-    "nota": "B"
+    "linha": "i = 3,0/12",
+    "nota": "valores do enunciado"
+   },
+   {
+    "linha": "i = 0,25 A",
+    "nota": "corrente"
    }
   ],
   "visual": null,
@@ -698,6 +715,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

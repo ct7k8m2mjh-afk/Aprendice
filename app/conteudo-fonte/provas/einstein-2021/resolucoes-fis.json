@@ -261,27 +261,27 @@
    "pista": "Comece pelo raio 1: ele sai rasando a face. O que isso diz sobre o ângulo de 30°?",
    "passos": [
     {
-     "faz": "Ache o índice do bloco",
-     "conta": "n × sen 30° = 1 × sen 90° → n × 0,50 = 1 → n = 2",
-     "porque": "O raio 1 sai a 90°: 30° é o ângulo limite.",
+     "faz": "Ache o índice do bloco com o raio 1",
+     "conta": "n × sen i = n_ar × sen r → n × sen 30° = 1 × sen 90° → n × 0,50 = 1 → n = 1/0,50 → n = 2",
+     "porque": "O índice de refração n diz quantas vezes a luz é mais lenta no bloco do que no vácuo. Quando a luz muda de meio, vale a lei de Snell: índice × seno do ângulo com a normal (a tracejada, perpendicular à face) é igual nos dois lados. O raio 1 chega a 30° da normal e sai rasando a face, a 90° dela. Os senos estão na tabela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique Snell ao raio 2",
-     "conta": "1 × sen 60° = 2 × sen α → 0,87 = 2 × sen α",
-     "porque": "O raio 2 entra pela face lateral com 60° em relação à normal (linha tracejada horizontal).",
+     "faz": "Aplique a lei de Snell ao raio 2",
+     "conta": "n_ar × sen 60° = n × sen α → 1 × 0,87 = 2 × sen α",
+     "porque": "O raio 2 vem do ar e entra no mesmo bloco, de índice 2. Na figura, 60° e α são medidos com a normal dessa face; sen 60° = 0,87 está na tabela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule sen α",
-     "conta": "sen α = 0,87/2 ≈ 0,43",
-     "porque": "Divida por 2.",
+     "faz": "Isole sen α",
+     "conta": "sen α = 0,87/2 → sen α = 0,435",
+     "porque": "O 2 que multiplica sen α passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Leia na tabela",
-     "conta": "sen α ≈ 0,43 → α ≈ 25°",
-     "porque": "É a alternativa D.",
+     "faz": "Leia o ângulo na tabela",
+     "conta": "α ≈ 25°",
+     "porque": "Na tabela, o seno mais próximo de 0,435 é 0,43, o de 25°. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -289,11 +289,11 @@
    "checagem": "Como o raio 2 entra com 60° (menos que 90°), dentro do bloco o ângulo fica menor que o limite de 30°; entre as alternativas, só 25° é menor que 30°.",
    "erradas": {
     "A": "Não confere: sen 35° = 0,57, e 2 × 0,57 = 1,14, maior que sen 60° = 0,87; não satisfaz Snell.",
-    "B": "Sai de usar o ângulo limite (30°) como se fosse o ângulo de refração do raio 2; ele só seria 30° se o raio 2 entrasse rasante (90°).",
+    "B": "Sai de copiar para α os 30° do raio 1. O raio 2 é outro: entra com 60°, e 0,87 = 2 × sen α dá α ≈ 25°. Só seria 30° se ele entrasse rasando a face, a 90° da normal.",
     "C": "Não confere: 2 × sen 40° = 1,28, maior que 0,87; e dentro do bloco o ângulo não passa de 30°.",
     "E": "Não confere: 2 × sen 45° = 1,40, maior que 0,87; e dentro do bloco o ângulo não passa de 30°."
    },
-   "armadilha": "Não perceber que o raio 1, saindo rasante, está no ângulo limite e dá o índice do bloco.",
+   "armadilha": "Copiar para α os 30° do raio 1 (alternativa B). Aquele ângulo só serve para achar o índice do bloco: com ele, a lei de Snell do raio 2 dá α ≈ 25°.",
    "alerta": "",
    "essencial": {
     "pede": "O ângulo α de refração do raio 2 no bloco.",
@@ -309,16 +309,16 @@
   ],
   "quadro": [
    {
-    "linha": "n × sen 30° = 1 → n = 2",
-    "nota": "raio 1, ângulo limite"
+    "linha": "n × sen 30° = 1 × sen 90° → n × 0,50 = 1 → n = 2",
+    "nota": "raio 1, que sai rasando"
    },
    {
-    "linha": "sen 60° = 2 × sen α",
-    "nota": "raio 2, Snell"
+    "linha": "1 × 0,87 = 2 × sen α",
+    "nota": "raio 2, lei de Snell"
    },
    {
-    "linha": "sen α = 0,87/2 ≈ 0,43",
-    "nota": "isola"
+    "linha": "sen α = 0,87/2 → sen α = 0,435",
+    "nota": "isola o seno"
    },
    {
     "linha": "α ≈ 25°",
@@ -335,7 +335,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd8066d20": {
   "n": "39",
@@ -366,21 +369,33 @@
    "pista": "O infravermelho é eletromagnético ou mecânico?",
    "passos": [
     {
-     "faz": "Natureza",
-     "conta": "infravermelho → eletromagnética",
-     "porque": "Elimina D (mecânica).",
+     "faz": "Ache a onda usada",
+     "conta": "termômetro: capta infravermelho do corpo",
+     "porque": "O texto fala em \"energia infravermelha irradiada por uma pessoa\". Infravermelho é onda eletromagnética, da mesma família da luz.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Elimine o que é próprio do som",
+     "conta": "som: mecânico, precisa de um material | sonar: usa som",
+     "porque": "Onda mecânica é vibração de um material, como o ar. O infravermelho não é isso: saem C e D.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Propriedades",
-     "conta": "transversal (A errada); frequência muito maior que a do som (B errada); sonar usa som (C errada)",
-     "porque": "Cada uma confunde com onda sonora.",
+     "faz": "Compare as frequências",
+     "conta": "som que ouvimos: até 2 × 10⁴ Hz | infravermelho do corpo: perto de 3 × 10¹³ Hz",
+     "porque": "Hz é oscilação por segundo. A diferença passa de um bilhão de vezes: sai B.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Veja como a onda oscila",
+     "conta": "onda eletromagnética: transversal",
+     "porque": "Transversal é a que oscila de lado em relação ao caminho que segue; toda onda eletromagnética é assim. Longitudinal oscila na mesma direção do caminho, como o som no ar: sai A.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conclua",
-     "conta": "mesma velocidade c no vácuo que X, micro-ondas e rádio",
-     "porque": "É a alternativa E.",
+     "faz": "Compare as velocidades",
+     "conta": "no vácuo: c = 3 × 10⁸ m/s para todas",
+     "porque": "Infravermelho, raios X, micro-ondas e rádio são todos ondas eletromagnéticas, por isso têm a mesma velocidade no vácuo: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -388,11 +403,11 @@
    "checagem": "O calor do Sol chega à Terra pelo vácuo do espaço, em boa parte como infravermelho: prova de que não precisa de meio e anda à velocidade da luz.",
    "erradas": {
     "A": "Quem marca A acerta que o olho não vê o infravermelho, mas o chama de longitudinal. Ele é onda eletromagnética, como a ultravioleta, e toda onda eletromagnética é transversal.",
-    "B": "Quem marca B associa \"infravermelho\" a \"infrassom\" pelo prefixo. \"Infra\" indica frequência abaixo da do vermelho visível; ainda assim é cerca de 10^13 Hz, muito acima dos sons (até 20 kHz).",
+    "B": "Quem marca B associa \"infravermelho\" a \"infrassom\" pelo prefixo. \"Infra\" indica frequência abaixo da do vermelho; mesmo assim ela é perto de 3 × 10¹³ Hz, muito acima da dos sons que ouvimos (até 2 × 10⁴ Hz).",
     "C": "Quem marca C liga \"medir à distância\" ao sonar. O sonar emite som e capta o eco; o termômetro só recebe o infravermelho que o corpo emite, uma onda eletromagnética.",
     "D": "Quem marca D pensa que, para chegar ao detector, a onda precisa do ar. O infravermelho é eletromagnético, não mecânico: atravessa até o vácuo, como o calor do Sol que chega à Terra."
    },
-   "armadilha": "Confundir infravermelho com onda mecânica.",
+   "armadilha": "Ligar \"infravermelho\" a \"infrassom\" e tratar a onda como som leva à alternativa B. O infravermelho é eletromagnético, com frequência muito maior que a do som.",
    "alerta": "",
    "essencial": {
     "pede": "O tipo de onda do termômetro infravermelho.",
@@ -408,16 +423,32 @@
   ],
   "quadro": [
    {
-    "linha": "IV: eletromagnético",
-    "nota": "natureza"
+    "linha": "termômetro: capta infravermelho do corpo",
+    "nota": "onda da família da luz"
    },
    {
-    "linha": "transversal, velocidade c",
-    "nota": "propriedades"
+    "linha": "som: mecânico, precisa de um material",
+    "nota": "sai D"
    },
    {
-    "linha": "E",
-    "nota": "conclusão"
+    "linha": "sonar: usa som",
+    "nota": "sai C"
+   },
+   {
+    "linha": "som que ouvimos: até 2 × 10⁴ Hz",
+    "nota": "frequência do som"
+   },
+   {
+    "linha": "infravermelho do corpo: perto de 3 × 10¹³ Hz",
+    "nota": "muito maior: sai B"
+   },
+   {
+    "linha": "onda eletromagnética: transversal",
+    "nota": "sai A"
+   },
+   {
+    "linha": "no vácuo: c = 3 × 10⁸ m/s para todas",
+    "nota": "alternativa E"
    }
   ],
   "visual": null,
@@ -430,7 +461,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Ped851ee1": {
   "n": "40",
@@ -466,45 +500,39 @@
    "pista": "Para que lado uma carga positiva seria desviada? Com |q|, v e B iguais, o raio depende de quê?",
    "passos": [
     {
-     "faz": "Carga positiva",
-     "conta": "v (↑) × B (⊙) → para a direita",
-     "porque": "y × z = x.",
+     "faz": "Use a regra da figura",
+     "conta": "v para cima e B saindo da folha: F para a direita",
+     "porque": "Mão direita: polegar na velocidade, dedos no campo; a força em carga positiva sai da palma. Com o polegar para cima e os dedos apontando para você, a palma fica virada para a direita.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Defina os sinais",
+     "conta": "q_B vai para a direita: q_B > 0 | q_A vai para a esquerda: q_A < 0",
+     "porque": "B segue o lado da carga positiva. A vai para o lado oposto, o da negativa.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Relacione raio e massa",
+     "conta": "|q| × v × B = (m × v²)/R → R = (m × v)/(|q| × B)",
+     "porque": "A força magnética, |q| × v × B, faz o papel da força centrípeta, (m × v²)/R, que mantém o círculo de raio R. |q| é o valor da carga sem o sinal. Um v cancela, e R fica isolado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Sinais",
-     "conta": "q_B desvia à direita → q_B > 0 · q_A desvia à esquerda → q_A < 0",
-     "porque": "Pelo sentido das curvas.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Raios",
-     "conta": "curva de A mais fechada → R_A < R_B",
-     "porque": "Na figura, a curva de B é bem mais aberta.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Massas",
-     "conta": "R ∝ m → m_A < m_B",
-     "porque": "Mesmos |q|, v e B.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "q_A < 0 e m_A < m_B",
-     "porque": "Alternativa C.",
+     "faz": "Compare as massas",
+     "conta": "R_A < R_B | m_A < m_B",
+     "porque": "Na figura, a curva de A é mais fechada. Com |q|, v e B iguais, raio menor vem de massa menor. Junto com q_A < 0, é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — q_A < 0 e m_A < m_B.",
    "checagem": "Confira pelas duas partes: o sinal elimina as alternativas com q_B < 0 ou q_A > 0 (A e D); a massa elimina as com m_A > m_B (B e E). Sobra só C.",
    "erradas": {
-    "A": "Quem marca A lê o campo como entrando na folha e inverte a força: com B para fora, a carga positiva vai para a direita, como q_B. Logo q_B > 0.",
-    "B": "Quem marca B acerta o sinal, mas acha que a carga mais pesada faz a curva mais fechada. É o contrário: o raio R = mv/(|q|B) cresce com a massa; a curva de A, mais fechada, é da menor massa.",
-    "D": "Quem marca D lê o campo como entrando na folha e inverte a força: com B para fora, a carga positiva vai para a direita, e q_A curva para a esquerda. Logo q_A < 0.",
-    "E": "Quem marca E acerta o sinal de q_B, mas acha que a massa maior faz a curva mais fechada. É o contrário: o raio R = mv/(|q|B) cresce com a massa; a curva de B, mais aberta, é da massa maior."
+    "A": "Quem marca A lê o campo como entrando na folha e inverte a força. Com B para fora, a carga positiva vai para a direita, como q_B: por isso q_B > 0.",
+    "B": "Quem marca B acerta o sinal, mas acha que a carga mais pesada faz a curva mais fechada. É o contrário: o raio R = (m × v)/(|q| × B) cresce com a massa; a curva de A, mais fechada, é da menor massa.",
+    "D": "Quem marca D lê o campo como entrando na folha e inverte a força. Com B para fora, a carga positiva vai para a direita, e q_A curva para a esquerda: por isso q_A < 0.",
+    "E": "Quem marca E acerta o sinal de q_B, mas acha que a massa maior faz a curva mais fechada. É o contrário: o raio R = (m × v)/(|q| × B) cresce com a massa; a curva de B, mais aberta, é da massa maior."
    },
-   "armadilha": "Achar que a curva mais fechada é da partícula mais pesada; ao contrário, mais massa dá raio maior.",
+   "armadilha": "Achar que a curva mais fechada é da partícula mais pesada leva à alternativa B. A massa maior é mais difícil de desviar: faz a curva mais aberta.",
    "alerta": "",
    "essencial": {
     "pede": "Os sinais das cargas e a relação entre as massas.",
@@ -524,20 +552,28 @@
   ],
   "quadro": [
    {
-    "linha": "q > 0: v ↑ × B ⊙ → →",
-    "nota": "desvio para a direita"
+    "linha": "v para cima e B saindo da folha: F para a direita",
+    "nota": "mão direita aberta"
    },
    {
-    "linha": "q_B > 0 · q_A < 0",
-    "nota": "sentidos das curvas"
+    "linha": "q_B vai para a direita: q_B > 0",
+    "nota": "lado da carga positiva"
    },
    {
-    "linha": "R = m·v/(|q|·B) → R_A < R_B → m_A < m_B",
-    "nota": "raio ∝ massa"
+    "linha": "q_A vai para a esquerda: q_A < 0",
+    "nota": "lado oposto"
    },
    {
-    "linha": "Resposta: C",
-    "nota": "q_A < 0 e m_A < m_B"
+    "linha": "|q| × v × B = (m × v²)/R → R = (m × v)/(|q| × B)",
+    "nota": "magnética = centrípeta"
+   },
+   {
+    "linha": "R_A < R_B",
+    "nota": "da figura"
+   },
+   {
+    "linha": "m_A < m_B",
+    "nota": "raio menor, massa menor"
    }
   ],
   "visual": null,
@@ -550,6 +586,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

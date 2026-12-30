@@ -62,6 +62,33 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F08.8 | 33 | 213 | 207 | 33 | 14 de 33 (1ª); 2ª: 18 de 19 letras certas, 11 só com a resolução; Paeaa0a83 (sentido da seta) errada na 2ª, refeita e certa na 3ª; 5 das 8 tiveram 3ª correção, as outras 3 usam lei geral ou trecho escondido pela ferramenta | todas mantidas; P4e91097e (ITA 2020 q15) com ressalva: dois professores marcaram C; P193cf99a com ressalva |
 | F09.1 | 28 | 210 | 207 | 28 | 8 de 28 (1ª); 2ª: letras certas em todas, 17 de 20 só com a resolução; as 3 restantes tiveram 3ª correção | todas conferem; P2df8bfb5 com ressalva |
 | F09.2 | 21 | 122 | 119 | 21 | 8 de 21 (1ª); 2ª: letras certas em todas, 10 de 13 só com a resolução; 2 das 3 restantes tiveram 3ª correção; P1fc9ddce depende de seguir o desenho da sala, dito no passo | todas conferem; P1fc9ddce confirmada por segundo professor; P4164d3e5 (preliminar, confere) |
+| F09.3 | 38 | 255 | 224 | 38 | 8 de 38 (1ª); 2ª: letras certas em todas; as faltas que restam são convenção de sinal e leis enunciadas nos passos (leigo-limite); 1 teve 3ª correção | todas conferem |
+| F09.4 | 67 | 522 | 484 | 67 | 23 de 67 (1ª); 2ª: letras certas em todas, 18 de 44 só com a resolução; o resto é tabela de ângulos notáveis ou lei enunciada no passo; 2 tiveram 3ª correção | todas conferem |
+| F09.5 | 53 | 289 | 283 | 53 | 16 de 53 (1ª); 2ª: letras certas em todas, 37 de 37 só com a resolução | todas conferem; Pd79eec0b e preliminares com nota abaixo |
+| F09.6 | 27 | 163 | 162 | 27 | 21 de 27 (1ª); 2ª: letras certas em todas, 6 de 6 só com a resolução | todas conferem |
+| F09.7 | 12 | 69 | 69 | 12 | 8 de 12 (1ª); 2ª: letras certas em todas, 4 de 4 só com a resolução | todas conferem |
+| F10.2 | 40 | 286 | 285 | 40 | 1 de 40 (1ª); 2ª: letras certas em todas, 37 de 39 só com a resolução; 1 teve 3ª correção | todas conferem |
+| F10.1 | 94 | 646 | 628 | 94 | 30 de 94 (1ª); 2ª: letras certas em todas, 44 de 64 só com a resolução; as faltas que restam são potência de 10 com expoente negativo ou valor usual, dito no passo; 3 tiveram 3ª correção | todas conferem; Pc33b0c88 e P08dd210d com ressalva |
+| F10.3 | 45 | 272 | 268 | 45 | 6 de 45 (1ª); 2ª: letras certas em todas, 33 de 39 só com a resolução; 2 tiveram 3ª correção, o resto é valor usual ou matemática do ITA/IME | todas conferem; Pc0e0d5a1 (ITA 2022, E) com ressalva |
+| F10.4 | 5 | 37 | 35 | 5 | 0 de 5 (1ª); 2ª: letras certas em todas, 3 de 5 só com a resolução | todas conferem |
+| F10.5 | 19 | 135 | 135 | 19 | 4 de 19 (1ª); 2ª: letras certas em todas, 13 de 15 só com a resolução; 2 tiveram 3ª correção | P3f17afef (Acafe 2026, B) com ressalva; as demais conferem |
+| F10.6 | 37 | 279 | 279 | 37 | 0 de 37 (1ª); 2ª: letras certas em todas, 36 de 37 só com a resolução; 1 teve 3ª correção | todas conferem |
+| F11.1 | 22 | 171 | 170 | 22 | 13 de 22 (1ª); 2ª: letras certas em todas, 7 de 9 só com a resolução; 1 teve 3ª correção | todas conferem |
+| F11.3 | 45 | 297 | 292 | 45 | 23 de 45 (1ª); 2ª: letras certas em todas, 19 de 22 só com a resolução; o que resta é nome escondido pela ferramenta, constante conhecida ou nível ITA | todas conferem |
+| F11.2 | 73 | 528 | 525 | 73 | 14 de 73 (1ª); 2ª: letras certas em todas, 35 de 59 só com a resolução; 23 tiveram 3ª correção | P10f927ec (UFAM 2023, E) discutível, o dono decide; as demais conferem |
+| F10.7 | 21 | 145 | 145 | 21 | 12 de 21 (1ª); 2ª: letras certas em todas, 8 de 9 só com a resolução; 1 teve 3ª correção | todas conferem |
+| F10.8 | 36 | 258 | 258 | 36 | 4 de 36 (1ª); 2ª: letras certas em todas, 32 de 32 só com a resolução | todas conferem; Pbd5ed9e7 (UFJF 2020, E) confirmado por 2 professores |
+| F11.4 | 61 | 397 | 396 | 61 | 24 de 61 (1ª); 2ª: letras certas em todas, 30 de 37 só com a resolução; 7 tiveram 3ª correção | P98399e41 (UDESC 2024.2, C) suspeito, o dono decide; as demais conferem |
+| F11.6 | 90 | 570 | 564 | 90 | 26 de 90 (1ª); 2ª: letras certas em todas, 61 de 64 só com a resolução; 3 tiveram 3ª correção | todas conferem; P4de453e6 e Pc292916a com ressalva |
+| F11.7 | 36 | 232 | 230 | 36 | 12 de 36 (1ª); 2ª: letras certas em todas, 21 de 24 só com a resolução; 2 tiveram 3ª correção | todas conferem; P475c2bc7 (UPE 2022) com print cortado, urgente |
+| F11.8 | 12 | 69 | 68 | 12 | 9 de 12 (1ª); 2ª: letras certas em todas, 2 de 3 só com a resolução | todas conferem |
+| F11.5 | 86 | 504 | 502 | 86 | 4 de 86 (1ª); 2ª: letras certas em todas, 78 de 82 só com a resolução; exceção: P8b03c753, letra errada também na 2ª, passo reescrito (3ª tentativa pedida); 4 tiveram 3ª correção | todas conferem |
+| F11.9 | 35 | 242 | 241 | 35 | 8 de 35 (1ª); 2ª: letras certas em todas, 26 de 27 só com a resolução | todas conferem; P78bfe63d (UFRR 2022, D) com ressalva |
+| F12.1 | 22 | 127 | 127 | 22 | 16 de 22 (1ª); 2ª: letras certas em todas, 6 de 6 só com a resolução; 1 pegadinha corrigida | todas conferem; P32811ab0 e P35c39459 com ressalva |
+| F12.4 | 46 | 304 | 301 | 46 | 21 de 46 (1ª); 2ª: letras certas em todas, 22 de 25 só com a resolução; o que resta está explicado no passo | Pd9c1dfbd (UFSM, C) discutível, o dono decide; Pd1159c8b com ressalva; as demais conferem |
+| F12.2 | 64 | 455 | 450 | 64 | 0 de 64 (1ª); 2ª: letras certas em todas, 55 de 64 só com a resolução; P42817189 só acertou na 3ª tentativa; 6 tiveram 3ª correção | P37b733c8 (UEA 2021, E) suspeito, o dono decide; P2c788e44 com dados só no cabeçalho; as demais conferem |
+| F12.3 | 27 | 192 | 190 | 27 | 5 de 27 (1ª); 2ª: letras certas em todas, 20 de 22 só com a resolução; 2 tiveram 3ª correção | P18fe5b0f (UECE 2022, D) discutível, o dono decide; Pbeca3447 com ressalva; as demais conferem |
+| F12.5 | 3 | 24 | 23 | 3 | 0 de 3 (1ª); 2ª: letras certas em todas, 2 de 3 só com a resolução; 1 teve 3ª correção | todas conferem |
 
 ## Para a coordenação
 
@@ -78,6 +105,13 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   Ao rever, conferir a linha "Física 2" no PDF do edital (site bloqueado aqui).
 - **Gabarito com ressalva** P5ed062ee (ITA 2024 q4, F06.3; B): o enunciado não dá velocidade de escape nem raio; dois professores chegam a 0,98.
 - **Gabarito com ressalva** P6035f079 (URCA 2023.2 q5, F07.1; E): exige volume constante (casca rígida), que a prova não diz; dois professores: E.
+- **URGENTE, PRINT CORTADO: A QUESTÃO FICA SEM SOLUÇÃO** P475c2bc7 (UPE SSA3 2022 q69, F11.7): o print perdeu os valores do eixo horizontal
+  (5 Ω para 40 W e 20 Ω para 16 W, caderno oficial p. 15). Refazer o recorte pelo caderno oficial:
+  https://processodeingresso.upe.pe.gov.br/processo2022/arquivos/ssa3/CADERNO-DE-PROVAS-SSA3-2DIA-29-10.pdf (site bloqueado nesta
+  sessão). Até lá a resolução informa os dois valores; depois do recorte, tirar do passo a frase que fala do corte.
+- **Transcrição** (F11.6; prints certos): sobras da página no fim de uma alternativa em P95868c83 (UERJ 2023, D "...chuveiro elétrico 37"),
+  P2e49765a (UERJ 2025-2, "200 39") e P8aa8e5e0 (PUC-Campinas 2027, "História − Geografia"); alternativas de P2b5c93a0 (UERJ 2025-2) são
+  restos dos rótulos dos gráficos.
 - **URGENTE, TEXTO QUE O ALUNO VÊ, CORTADO** P8de70adc (Fatec 2025/1 q26, F08.1): a `transcricao` perdeu o fim das linhas e o dado
   "95°F"; sem ele a questão não se resolve. O `texto` e o print estão certos. Correto: "Nos Estados Unidos, uma criança está doente e sua mãe
   mede a temperatura. A temperatura registrada é de 95°F. Sabendo que a temperatura corporal normal em Celsius é aproximadamente 37°C, a
@@ -169,6 +203,47 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   entre 110 °C e 20 °C (23,5%); a letra não muda.
 - **Transcrição** P9312c3cf (Fatec 2020, F09.1): a alternativa E traz grudados o texto de apoio e o "37"; Pb806c4e7 (UECE
   2024, F09.1): a alternativa D traz grudada a nota "H é a distância...".
+- **Gabarito confirmado com ressalva** Pc0e0d5a1 (ITA 2022 q11, F10.3; oficial E): dois professores às cegas marcaram C (6,0 mm, onde as
+  franjas azul e amarela coincidem). A E é a certa pela Física: somar luz de 480 nm e de 600 nm não dá verde, e a interferência não
+  cria comprimento de onda. A C é o engano esperado, explicado em erradas.C. Sem pedido de anulação.
+- **Gabarito confirmado com ressalva** (F10.1): Pc33b0c88 (Acafe 2024, B; micro-ondas como exemplo de ressonância não é rigoroso) e
+  P08dd210d (UNIRG 2024/2, C; "inferiores a 10⁻¹¹ m" deixaria a D caber ao pé da letra). O segundo professor marcou as mesmas letras.
+- **Gabarito com ressalva** P3f17afef (Acafe 2026 inverno q35, F10.5; oficial B): dois professores às cegas marcaram C, porque
+  "aproximadamente uniforme" (afirmativa V) é subjetivo. A curva do cerúmen varia cerca de 17 dB, o que sustenta a V falsa e a letra B.
+- **Gabarito discutível — o dono decide** Pd9c1dfbd (ufsm-2024 q99; oficial C), alto-falante, F12.4: dois professores às cegas marcaram E, aceitando a III ("o cone
+  amplifica o som"), que é a linguagem comum. No rigor o cone irradia o som, não o amplifica, e a C oficial se sustenta. Letra mantida.
+- **Gabarito com ressalva** Pd1159c8b (ufjf-pism3-2025 q22; oficial D), fogão de indução, F12.4: o 1º professor marcou B, o 2º marcou D; o enunciado não diz o que fica
+  constante. Letra mantida; a ressalva está no alerta.
+- **Falta dado no print** P2c788e44 (ufam-psc3-2024 q48; oficial C), F12.2/F12.3: as constantes (carga e massa do elétron, π = 3) estão no cabeçalho da prova. Sem elas a conta dá
+  86 mT e o aluno não decide entre as letras; o 2º professor marcou D. A resolução informa os valores; o ideal é mostrar o cabeçalho com a questão.
+- **Gabarito discutível — o dono decide** P18fe5b0f (uece-ead-2022 q32; oficial D): o 2º professor marcou C, porque ser ferromagnético não basta (o objeto teria de estar
+  imantado) e o enunciado não diz isso. A letra oficial supõe o objeto imantado. Letra mantida, com a ressalva no passo.
+- **Gabarito com ressalva** Pbeca3447 (unicentro-2026 q48; oficial A): a lei de Biot-Savart também leva ao campo do fio longo (E defensável); o 2º professor marcou A.
+- **Gabarito com ressalva** P1f070e95 (aceleração "linear" no giro uniforme; oficial B): a A também valeria se "linear" fosse a tangencial. Dito no passo.
+- **Avisos que o aluno não via (30/12):** o campo `alerta` não aparece na correção. Conferidos os 328 alertas que falam do enunciado, da banca ou
+  da figura: em 30 o aviso essencial não estava em campo visível e foi para o passo; nos outros já estava ou não fazia falta.
+- **Gabarito discutível — o dono decide** P10f927ec (UFAM 2023, F11.2; oficial E): dois professores às cegas marcaram B. A III diz que a
+  carga positiva no ponto médio está em equilíbrio estável: só vale para desvios ao longo da reta que une as cargas, e o enunciado não
+  diz isso. A E se sustenta nessa leitura; mantida, com a ressalva dita no passo e em erradas.B.
+- **Gabarito suspeito — o dono decide ("Questão indisponível"?)** P37b733c8 (UEA SIS III 2021 q51, F12.2; oficial E): na figura a espira está
+  deitada, paralela ao campo, posição em que o torque é máximo, o contrário do "nenhum efeito mecânico" do enunciado. Dois professores
+  às cegas só chegam à E por eliminação, com certeza baixa; nenhuma letra é rigorosamente certa. Letra mantida.
+- **Gabarito suspeito — o dono decide ("Questão indisponível"?)** P98399e41 (UDESC 2024.2, chuveiro, F11.4; oficial C, razão 2): dois professores às
+  cegas chegam a A (razão 4), com certeza alta. A C só sai supondo a mesma potência nas duas posições, o que o enunciado contradiz
+  (a resistência muda "a fim de regular a temperatura da água"). Letra mantida; a resolução explica a hipótese da banca.
+- **Transcrição** P935f2531 (UFPR 2020 q33, F10.1; print certo): "T = 20 s" no texto de busca; o print diz 20 µs.
+- **Gabarito com ressalva** (F11.6): P4de453e6 (Unemat 2022/2; oficial A) só fecha lendo "reduzida de um terço" como "a um terço"; ao pé da letra
+  nenhuma alternativa serve (1,5P); o 2º professor também marcou A. Pc292916a (Unesp 2021; oficial B): o dígito vermelho do medidor
+  poderia ser décimo (daria E), mas o visor não tem vírgula; o 2º professor marcou B. As duas leituras estão ditas nos passos.
+- **Gabarito com ressalva** (redação ruim da banca; dois professores às cegas marcaram a mesma letra): P78bfe63d (ufrr-2022 q36; oficial D), "carga total" com
+  unidade impressa errada nas alternativas; P32811ab0 (mackenzie-2026-3 q22; oficial C), norte magnético × norte geográfico;
+  P35c39459 (uel-2020 q54; oficial D), a 1ª afirmativa pode ser lida como falando da Terra.
+- **Transcrição** (F09.5; prints certos): alternativas vazias em Pb89e7458 (UEL 2020, com "22 / 27" na E) e Pc7435958 (ITA 2022, com
+  resto da questão vizinha no fim); número de página grudado em P3d68b43c (UERJ 2022, D "12 36", e "66 5 cm" por 66/5 cm);
+  sinais ilegíveis em P3d95b694 (UFPR 2025); frações quebradas em P2afa80e2 (UFAM 2026, B a D) e Pf55764d7 (Famerp 2024, A e E);
+  letras da figura soltas em P272dcf3b (PUC-Campinas 2023).
+- **Gabarito preliminar conferido** (F09.5): P7aee87b6 (UECE), P600246b2 e P4cea0727 (IME). Pd79eec0b: oficial D mantida; só fecha
+  lendo "à direita" da afirmativa III como "direita". P20ee137e (UFRR 2025): anulações do definitivo não conferidas.
 - **Transcrição** (F09.4; prints certos): P171eff8f (Fatec 2025) a 1ª lacuna sai "sofrem ()", sem o traço; falta o √ do índice em P8caf995d (√3), Pe8167324 (√2) e P3e48cf43 (√2);
   texto e alternativas embaralhados em P3e48cf43 e Pdd874c02; alternativas vazias em P8e7cdb06, P3e48cf43 e P861dfd20; sobra na
   alternativa E de Pc00d6225 ("Dado: índice..."), Pbcbb3398 ("#####") e Pecd60126 ("Questão 17"); n₁ e n₂ trocados por
@@ -316,6 +391,16 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   (Pe9716302 passo 4, Pde134f32 passo 5) e, no quadro final de P20517bb8, a última linha fica cortada embaixo (baixa).
 - Para quem confere tela: depois do `converte.py`, reiniciar o vite; o servidor antigo devolve HTML no lugar dos arquivos
   novos e a correção aparece como "em revisão".
+- F08.6–F09.4 (21 questões, 7 conteúdos; 1440 claro e 1280 escuro): sem erro de console, rolagem lateral ou animação travada. De código:
+  (média) frações em linhas seguidas do texto se encostam, falta altura de linha quando há fração empilhada (P2ad6ac92, "as outras", D);
+  (baixa) "(" fica sozinho no fim da linha antes de fração (P7263a3bd, E); afirmativa com T₂ ou ΔT é desenhada como conta, com "IV:" solto
+  (Pb842b6e6, Pa4853a60). De dado, corrigidos por programa em toda a Física: último passo que só repetia a conta do anterior (36 questões) e
+  frações que não empilhavam, como "Imp/Δv" e "|q|/m" (cerca de 85 questões).
+- F11 e F12 (23 questões; 1440 claro e 1280 escuro): sem erro de console, rolagem lateral ou animação travada. De código:
+  (média) o marca-texto da folha cai sempre no último item do passo, mesmo quando ele é o descartado (P2ce90036, Pe7504e05, Pc4869b3f;
+  contornado nos dados destas três); (média) número com espaço de milhar quebra entre linhas, "4 / 500 W" (P1944fcc1; falta espaço
+  inquebrável); (baixa) "ao" sai na letra de conta no meio da frase (Paaf25064, Pbac3da11, P7a81b2b1); (baixa) a nota do passo seguinte
+  aparece junto da linha anterior (P1944fcc1). De dado, corrigidos: notas iguais seguidas ao lado das linhas ficam só na primeira, em toda a Física.
 - F03.1–F03.5 (P8a70f9d5, P34d3dead, P597dab55, P95e35cfe, P00f118ba, Pd2e87147; 1440 claro e 1280 escuro): sem erro de
   console, rolagem lateral ou animação travada. De código, confirmado na captura:
   **(média) o motor risca termo que não se cancela**, em P34d3dead: no passo 1, "f = µ × M × g = 0,1 × 200 × 10" sai com o 0,1
@@ -340,8 +425,6 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: PAUSADA por ordem do dono (22/12/2026). Só retomar quando ele mandar.
-Na retomada: F09.3 (patches e ajustes gravados; falta a 2ª rodada do leigo, 30 questões), F09.4 (patches prontos em `pausa-fis/`, NÃO
-aplicados; aplicar e passar ao professor novo), F09.5 (professor e leigo prontos em `pausa-fis/`; falta o corretor); depois rebuild,
-checa.py e tela de F08.6 em diante.
+## CONTINUAR DE: TODOS OS CONTEÚDOS FECHADOS; falta a tela de F09.5 em diante e os testes
+Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

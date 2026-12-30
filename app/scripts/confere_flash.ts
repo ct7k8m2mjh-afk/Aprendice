@@ -9,7 +9,10 @@
  *  - pedaço de fórmula aceita, "não", "menos" e "mais" não dão "certo";
  *  - id repetido (em qualquer matéria) ou aposentado.
  *  No canal de avisos (stderr), o que é para olhar: palavra solta de uma forma aceita que dá "certo" e
- *  pergunta que, copiada, dá "certo" (ela traz a resposta). */
+ *  pergunta que, copiada, dá "certo" (ela traz a resposta). Em Português (30/12/2026), no cartão que cobra a forma da
+ *  palavra ("Que forma corrige...", "como fica..."): a outra flexão da resposta que dá "certo" ("vendi" por "Vendia") e
+ *  a outra forma que não aparece na pergunta nem em `quase`. É ela que protege o cartão do erro de digitação que fica
+ *  entre as duas (formaDaPergunta, grafia.ts). */
 import fs from 'node:fs';
 import { criaCorretor, ehFormula, norm } from '../src/logica/correcao';
 import type { Flashcard } from '../src/dados/tipos';
@@ -25,6 +28,33 @@ function idsDe(x: unknown): string[] {
 const aposentados = new Set(process.argv[3] ? idsDe(JSON.parse(fs.readFileSync(process.argv[3], 'utf8'))).filter((x) => /^[a-z]+-[a-z]?\d+$/.test(x)) : []);
 const VAZIAS = /^(de|do|da|dos|das|o|a|os|as|e|em|no|na|nos|nas|por|para|com|que|ao|the|to|of)$/;
 const palavras = (s: string) => String(s || '').split(/[\s,;()/]+/).filter((w) => w && !VAZIAS.test(norm(w)));
+/** Português: a pergunta cobra a forma da palavra, e não o nome de um conceito */
+const COBRA_FORMA = /que forma|como fica|que (pronome|verbo|artigo|adjetivo)\b|que palavra (entra|corrige|completa|substitui)|no (plural|singular|feminino|masculino)\b/i;
+/** outras flexões prováveis de uma palavra (gênero, número, pessoa e tempo), sem garantia de que todas existam: servem
+ *  só para procurar a que o corretor deixaria passar por erro de digitação */
+function flexoes(w: string): string[] {
+  const r = new Set<string>(), troca = (fim: RegExp, por: string[]) => { if (fim.test(w)) for (const x of por) r.add(w.replace(fim, x)); };
+  troca(/([^aeiou])[aeo]$/, ['a', 'e', 'o', 'as', 'es', 'os', 'am', 'em', 'ou', 'ei', 'ar', 'er', 'ava'].map((x) => '$1' + x));
+  troca(/([^aeiou])[aeo]s$/, ['a', 'e', 'o', 'as', 'es', 'os'].map((x) => '$1' + x));
+  troca(/ia$/, ['i', 'iam', 'ias', 'eu', 'iu', 'e', 'em']);
+  troca(/ou$/, ['o', 'ei', 'a', 'aram', 'ava']);
+  troca(/ei$/, ['e', 'o', 'ou', 'a']);
+  troca(/i$/, ['ia', 'iu', 'o', 'a', 'e', 'eu']);
+  troca(/iu$/, ['i', 'ia', 'e', 'iram']);
+  troca(/m$/, ['', 'ns']);
+  troca(/ns$/, ['m']);
+  troca(/is$/, ['l']);
+  troca(/l$/, ['is']);
+  troca(/r$/, ['ra', 'res', 'ras']);
+  r.delete(w);
+  return [...r];
+}
+/** w é outra forma de k: o mesmo começo, com o fim diferente */
+function outraForma(w: string, k: string): boolean {
+  let n = 0;
+  while (n < w.length && n < k.length && w[n] === k[n]) n++;
+  return w !== k && Math.abs(w.length - k.length) <= 3 && n >= Math.max(3, Math.min(w.length, k.length) - 2);
+}
 const out: Record<string, string[]> = {}, avisos: Record<string, string[]> = {};
 const vistos = new Map<string, string>();
 for (const m of Object.keys(d).filter((k) => !k.endsWith('_dic') && !k.startsWith('_'))) {
@@ -51,6 +81,15 @@ for (const m of Object.keys(d).filter((k) => !k.endsWith('_dic') && !k.startsWit
     for (const w of ['não', 'menos', 'mais', 'ou não']) if (solta(w)) prob.push(`${c.id}: "${w}" sozinho dá certo`);
     if (solta(c.frente)) av.push(`${c.id}: a pergunta copiada dá certo (ela traz a resposta?)`);
     for (const w of [c.verso, ...aceita].flatMap(palavras)) if (solta(w)) av.push(`${c.id}: "${w}", palavra solta de uma forma aceita, dá certo (${c.verso})`);
+    // a palavra de até 4 letras não tem tolerância no fim: não precisa da proteção
+    if (m === 'por' && COBRA_FORMA.test(c.frente) && !/\s/.test(c.verso.trim())) {
+      const alvo = c.verso.trim().toLowerCase(), base = norm(alvo.split('-')[0]), resto = alvo.includes('-') ? alvo.slice(alvo.indexOf('-')) : '';
+      if (base.length >= 5) {
+        for (const f of flexoes(base)) if (solta(f + resto)) av.push(`${c.id}: "${f + resto}", outra flexão de "${c.verso}", dá certo`);
+        const ditas = [c.frente, ...(c.quase || [])].flatMap((t) => norm(t).split(/[^\p{L}]+/u)).filter(Boolean);
+        if (!ditas.some((w) => outraForma(w, base))) av.push(`${c.id}: a pergunta cobra a forma "${c.verso}", mas a outra forma não está nela nem em quase (pôr em quase)`);
+      }
+    }
 
     if (vistos.has(c.id)) prob.push(`${c.id}: id repetido (também em ${vistos.get(c.id)})`);
     vistos.set(c.id, m);

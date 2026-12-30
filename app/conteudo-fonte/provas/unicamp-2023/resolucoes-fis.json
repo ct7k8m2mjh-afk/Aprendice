@@ -630,13 +630,7 @@
     {
      "faz": "Divida",
      "conta": "n = 0,5 × 10⁵ → n = 5,0 × 10⁴ mol",
-     "porque": "1,6/3,2 = 0,5. Nas potências, subtraímos os expoentes: 8 − 3 = 5.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "n = 5,0 × 10⁴ mol",
-     "porque": "É a alternativa C.",
+     "porque": "1,6/3,2 = 0,5. Nas potências, subtraímos os expoentes: 8 − 3 = 5. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -723,32 +717,44 @@
    "pista": "Aplique Snell com θ₁ = 90° (sen 90° = 1).",
    "passos": [
     {
-     "faz": "Aplique Snell no caso limite",
-     "conta": "n₁ × 1 = 1,8 × sen 56° = 1,8 × 0,8",
-     "porque": "Com θ₁ = 90°, o refratado sai no ângulo crítico.",
+     "faz": "Escreva a lei de Snell",
+     "conta": "n₁ × sen θ₁ = n₂ × sen θ₂",
+     "porque": "O raio passa do líquido (n₁) para o vidro (n₂) e desvia. Essa lei liga os ângulos com a normal (a perpendicular à superfície) ao índice de refração n (n = c/v: quantas vezes a luz é mais lenta ali que no vácuo).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Use o caso crítico",
+     "conta": "n₁ × sen 90° = 1,8 × sen 56°",
+     "porque": "O ângulo crítico θ_C é o maior θ₂ possível: o raio chega rente à superfície, a θ₁ = 90° da normal (figura B). O enunciado dá θ_C = 56° e n₂ = 1,8.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule n₁",
-     "conta": "n₁ = 1,44",
-     "porque": "1,8 × 0,8 = 1,44.",
+     "conta": "n₁ × 1 = 1,8 × 0,8 → n₁ = 1,44",
+     "porque": "sen 90° = 1 e sen 56° = 0,8, dado na questão. Ficam as alternativas A e B.",
      "tipo": "calcular"
     },
     {
-     "faz": "Analise a troca de líquido",
-     "conta": "sen θ_c = n₁/1,8 → n₁ maior → θ_c maior",
-     "porque": "O seno cresce entre 0° e 90°.",
+     "faz": "Isole o seno do ângulo crítico",
+     "conta": "n₁ = n₂ × sen θ_C → sen θ_C = n₁/n₂",
+     "porque": "O vidro não muda, então n₂ continua 1,8. Só o n₁ de cima varia com o líquido.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Troque o líquido",
+     "conta": "n₁ maior: sen θ_C maior e θ_C maior",
+     "porque": "Entre 0° e 90°, o seno cresce junto com o ângulo. O ângulo crítico passa de 56°: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — n₁ = 1,44, e com um líquido de índice maior o ângulo crítico será maior que 56°.",
    "checagem": "Caso extremo: se o líquido tivesse n₁ = 1,8 (igual ao vidro), sen θ_c = 1 e θ_c = 90°. Então, aumentando n₁ de 1,44 até 1,8, o ângulo cresce de 56° até 90°.",
    "erradas": {
-    "B": "Você acertou n₁ = 1,44, mas achou que índice maior diminui o ângulo crítico. Como sen θc = n₁/1,8, n₁ maior aumenta o seno e também o ângulo. Com n₁ = 1,62, o seno vai a 0,9, acima de 0,8.",
-    "C": "Sai de dividir em vez de multiplicar: 1,8/0,8 = 2,25. O certo é n₁ = 1,8 × 0,8 = 1,44.",
-    "D": "Sai de dividir em vez de multiplicar (1,8/0,8 = 2,25) e ainda inverte o sentido da variação do ângulo."
+    "B": "Acerta n₁ = 1,44, mas acha que índice maior diminui o ângulo crítico. Como sen θ_C = n₁/1,8, n₁ maior aumenta o seno e o ângulo. Com n₁ = 1,62, o seno vai a 0,9, acima de 0,8.",
+    "C": "Acerta o efeito da troca, mas divide em vez de multiplicar: 1,8/0,8 = 2,25. Na lei de Snell, n₁ × 1 = 1,8 × 0,8 = 1,44.",
+    "D": "Põe o seno do lado errado: n₁ × 0,8 = 1,8 dá 2,25. Por essa conta, índice maior daria ângulo menor. O sen 56° acompanha o vidro: n₁ = 1,8 × 0,8."
    },
-   "armadilha": "Dividir pelo seno em vez de multiplicar: n₁ = n₂ × sen θ_c.",
+   "armadilha": "Pôr sen 56° junto do líquido: 1,8/0,8 = 2,25 leva às alternativas C e D. O ângulo de 56° está no vidro: n₁ = 1,8 × 0,8 = 1,44.",
    "alerta": "",
    "essencial": {
     "pede": "O índice do líquido no refratômetro e o efeito de trocar por um líquido de índice maior.",
@@ -764,16 +770,24 @@
   ],
   "quadro": [
    {
+    "linha": "n₁ × sen θ₁ = n₂ × sen θ₂",
+    "nota": "lei de Snell"
+   },
+   {
     "linha": "n₁ × sen 90° = 1,8 × sen 56°",
-    "nota": "Snell"
+    "nota": "caso crítico"
    },
    {
-    "linha": "n₁ = 1,8 × 0,8 = 1,44",
-    "nota": "índice"
+    "linha": "n₁ × 1 = 1,8 × 0,8 → n₁ = 1,44",
+    "nota": "índice do líquido"
    },
    {
-    "linha": "n₁ ↑ → sen θ_c ↑ → θ_c ↑",
-    "nota": "troca de líquido"
+    "linha": "n₁ = n₂ × sen θ_C → sen θ_C = n₁/n₂",
+    "nota": "seno do ângulo crítico"
+   },
+   {
+    "linha": "n₁ maior: sen θ_C maior e θ_C maior",
+    "nota": "outro líquido"
    }
   ],
   "visual": null,
@@ -786,7 +800,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb1026172": {
   "n": "35",
@@ -817,32 +834,32 @@
    "pista": "Em quais equipotenciais estão os pés?",
    "passos": [
     {
-     "faz": "ddp entre os pés",
-     "conta": "U = 900 − 800 = 100 kV = 10⁵ V",
-     "porque": "Figura.",
+     "faz": "Ache a tensão entre os pés",
+     "conta": "U = 900 − 800 → U = 100 kV",
+     "porque": "Na figura, um pé está na linha de 900 kV e o outro na de 800 kV. Em cada linha (curva equipotencial) o potencial é o mesmo. A corrente depende da diferença entre os dois: é a tensão U.",
      "tipo": "localizar"
     },
     {
-     "faz": "Corrente",
-     "conta": "i = 10⁵/(8 × 10⁴) = 1,25 A",
-     "porque": "Lei de Ohm.",
+     "faz": "Passe para volt e ohm",
+     "conta": "U = 100 × 10³ → U = 10⁵ V | R = 80 × 10³ → R = 8 × 10⁴ Ω",
+     "porque": "O k (quilo) vale 10³. R = 80 kΩ é a resistência do corpo, dada no enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Marque",
-     "conta": "1,25 A",
-     "porque": "É a alternativa B.",
+     "faz": "Calcule a corrente",
+     "conta": "U = R × i → i = U/R → i = 10⁵/(8 × 10⁴) → i = 10/8 → i = 1,25 A",
+     "porque": "É a lei de Ohm: tensão é resistência vezes corrente i, e o R que multiplica passa dividindo. 10⁵ dividido por 10⁴ dá 10. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1,25 A.",
    "checagem": "De volta: 1,25 A × 80 000 Ω = 100 000 V = 100 kV, a diferença entre as duas equipotenciais. E 1,25 A é mais de dez vezes o limite perigoso de 0,1 A.",
    "erradas": {
-    "A": "Sai de inverter a razão: R/U = 80000/100000 = 0,8.",
-    "C": "Sai de usar só o potencial de um pé: 800 kV/80 kΩ = 10 A.",
-    "D": "Sai de usar só o potencial do outro pé: 900 kV/80 kΩ = 11,25 A."
+    "A": "Sai de inverter a divisão: resistência por tensão, 80/100 = 0,800. A lei de Ohm dá a corrente como tensão dividida por resistência: 100/80 = 1,25 A.",
+    "C": "Sai de usar só o potencial do pé que está na linha de 800 kV: 800/80 = 10,0 A. A corrente depende da diferença de potencial entre os dois pés, 900 − 800 = 100 kV.",
+    "D": "Sai de usar só o potencial do pé que está na linha de 900 kV: 900/80 = 11,25 A. A corrente depende da diferença de potencial entre os dois pés, 900 − 800 = 100 kV."
    },
-   "armadilha": "Usar o potencial de um ponto em vez da diferença entre os pés.",
+   "armadilha": "Usar o potencial de um pé só leva à C (800 kV) ou à D (900 kV). O que empurra a corrente é a diferença entre os dois pés: 100 kV.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente no corpo da pessoa.",
@@ -858,12 +875,16 @@
   ],
   "quadro": [
    {
-    "linha": "U = 900 − 800 = 100 kV",
-    "nota": "ddp"
+    "linha": "U = 100 kV",
+    "nota": "diferença entre os dois pés"
    },
    {
-    "linha": "i = 10⁵/(8 × 10⁴) = 1,25 A",
-    "nota": "B"
+    "linha": "i = 10⁵/(8 × 10⁴)",
+    "nota": "tensão dividida pela resistência"
+   },
+   {
+    "linha": "i = 1,25 A",
+    "nota": "corrente no corpo"
    }
   ],
   "visual": null,
@@ -876,6 +897,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

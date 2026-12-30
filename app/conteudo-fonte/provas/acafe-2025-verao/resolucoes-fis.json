@@ -346,21 +346,21 @@
    "pista": "Calcule o seno do ângulo limite com os dois índices.",
    "passos": [
     {
-     "faz": "Confira o sentido",
-     "conta": "lente (1,50) → humor aquoso (1,23): do mais para o menos refringente",
-     "porque": "É o sentido em que a reflexão total é possível.",
+     "faz": "Confira o sentido da luz",
+     "conta": "n_lente = 1,50 | n_humor = 1,23 | 1,50 > 1,23",
+     "porque": "O índice de refração n diz quantas vezes a luz é mais lenta no meio do que no vácuo. Indo do índice maior para o menor, a luz se afasta da normal (a reta perpendicular à superfície); por isso pode chegar a não sair e voltar toda, a reflexão total. Da lente para o humor aquoso (o líquido do olho), o sentido serve.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule o seno do limite",
-     "conta": "sen L = 1,23/1,50 = 0,82",
-     "porque": "Razão do menor para o maior índice.",
+     "faz": "Calcule o seno do ângulo limite",
+     "conta": "n_lente × sen L = n_humor × sen 90° → 1,50 × sen L = 1,23 × 1 → sen L = 1,23/1,50 → sen L = 0,82",
+     "porque": "O ângulo limite L é aquele em que a luz sai rasando a superfície, a 90° da normal. Pela lei de Snell, índice × seno do ângulo com a normal é igual nos dois meios. Os índices são dados, e sen 90° = 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "reflexão total para sen i > 0,82",
-     "porque": "É a alternativa C.",
+     "faz": "Escreva a condição",
+     "conta": "sen i > 0,82",
+     "porque": "Chame de i o ângulo de incidência. Acima do ângulo limite a luz não consegue sair e volta toda para a lente. Ângulo maior tem seno maior, então sen i passa de 0,82. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -368,10 +368,10 @@
    "checagem": "Ordem de grandeza: sen 45° ≈ 0,71 e sen 60° ≈ 0,87; 0,82 fica entre eles, cerca de 55°. Isso derruba as alternativas que falam em 30° e 45°.",
    "erradas": {
     "A": "Inverte o sentido: do humor aquoso (menos refringente) para a lente (mais refringente) a luz sempre refrata; não há reflexão total.",
-    "B": "Não confere: sen 45° ≈ 0,71, menor que 0,82; o ângulo limite com esses índices é cerca de 55°, não 45°.",
-    "D": "Não confere: sen 30° = 0,5, bem menor que 0,82; a 30° a luz ainda refrata."
+    "B": "Quem marca B toma 45°, ângulo muito usado em exercícios, como limite sem fazer a conta. Mas sen 45° ≈ 0,71, menor que 1,23/1,50 = 0,82: o limite com esses índices é cerca de 55°.",
+    "D": "Quem marca D toma 30°, outro ângulo conhecido, como limite sem fazer a conta. Mas sen 30° = 0,5, bem menor que 1,23/1,50 = 0,82: a 30° parte da luz ainda passa para o humor aquoso."
    },
-   "armadilha": "Inverter o sentido: a reflexão total só ocorre da lente (mais refringente) para o humor aquoso.",
+   "armadilha": "Inverter o sentido e exigir que a luz vá do humor aquoso para a lente (alternativa A). A reflexão total só ocorre do meio de índice maior (lente) para o de índice menor (humor aquoso).",
    "alerta": "",
    "essencial": {
     "pede": "A condição de reflexão total na interface lente–humor aquoso.",
@@ -387,16 +387,16 @@
   ],
   "quadro": [
    {
-    "linha": "lente (1,50) → humor (1,23)",
-    "nota": "sentido"
+    "linha": "1,50 > 1,23",
+    "nota": "do índice maior para o menor"
    },
    {
-    "linha": "sen L = 1,23/1,50 = 0,82",
-    "nota": "limite"
+    "linha": "1,50 × sen L = 1,23 × 1 → sen L = 1,23/1,50 → sen L = 0,82",
+    "nota": "ângulo limite"
    },
    {
     "linha": "sen i > 0,82",
-    "nota": "C"
+    "nota": "reflexão total"
    }
   ],
   "visual": null,
@@ -409,7 +409,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P66655821": {
   "n": "29",
@@ -440,20 +443,26 @@
    "pista": "Uma carga negativa vai para o potencial maior ou menor?",
    "passos": [
     {
-     "faz": "Sinal",
-     "conta": "ânion: q < 0 → F oposta a E",
-     "porque": "Força elétrica.",
+     "faz": "Ache o sinal da carga",
+     "conta": "ânion: carga negativa",
+     "porque": "Ânion é o átomo ou a molécula com elétrons a mais. O elétron é negativo, então a carga q do radical é negativa.",
      "tipo": "localizar"
     },
     {
-     "faz": "Sentido",
-     "conta": "E aponta para V menor → F aponta para V maior",
-     "porque": "Carga negativa sobe no potencial.",
+     "faz": "Ache o sentido da força",
+     "conta": "F = q × E | carga negativa: F oposta ao campo",
+     "porque": "Essa é a força do campo elétrico E sobre uma carga q. Com q positiva, a força segue o campo; com q negativa, o sinal inverte o sentido.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ligue ao potencial",
+     "conta": "campo: aponta para o menor potencial | força no ânion: aponta para o maior potencial",
+     "porque": "O campo vai sempre do potencial maior para o menor. O ânion é empurrado ao contrário.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "move-se para regiões de potencial maior",
+     "conta": "o ânion vai para o maior potencial elétrico",
      "porque": "É a alternativa D.",
      "tipo": "concluir"
     }
@@ -465,7 +474,7 @@
     "B": "Quem marca B acha que basta o ânion ter carga negativa para ser atraído. A atração depende também da carga do outro corpo, e o texto não diz que as proteínas da membrana são positivas.",
     "C": "Quem marca C supõe que a superfície da célula é negativa e conclui que o ânion se afasta. O enunciado não informa a carga da célula; o que vale sempre é que carga negativa vai para o potencial maior."
    },
-   "armadilha": "Achar que o ânion é atraído por regiões com mais elétrons.",
+   "armadilha": "O texto diz que o elétron solitário \"procura se emparelhar\", e isso puxa para a A. Mas o ânion é negativo: regiões com mais elétrons o repelem.",
    "alerta": "",
    "essencial": {
     "pede": "O comportamento do ânion radical livre na célula.",
@@ -481,16 +490,16 @@
   ],
   "quadro": [
    {
-    "linha": "q < 0 → F oposta a E",
-    "nota": "sinal"
+    "linha": "F = q × E",
+    "nota": "força do campo sobre a carga"
    },
    {
-    "linha": "E → V menor ; F → V maior",
-    "nota": "sentido"
+    "linha": "carga negativa: F oposta ao campo",
+    "nota": "o sinal inverte o sentido"
    },
    {
-    "linha": "D",
-    "nota": "conclusão"
+    "linha": "força no ânion: aponta para o maior potencial",
+    "nota": "sentido do movimento"
    }
   ],
   "visual": null,
@@ -503,7 +512,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P93aeed55": {
   "n": "35",

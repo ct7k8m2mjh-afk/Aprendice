@@ -34,38 +34,38 @@
    "passos": [
     {
      "faz": "Escolha a fórmula",
-     "conta": "fio longo → B = µ₀ · i/(2π · d)",
-     "porque": "A bússola está a 6 m de um fio retilíneo.",
+     "conta": "B = (μ₀ × i)/(2π × d)",
+     "porque": "A linha de transmissão é um fio longo com corrente i, e a bússola está à distância d dela. O 2π × d é o comprimento do círculo de campo em volta do fio. μ₀ é a permeabilidade dada.",
      "tipo": "localizar"
     },
     {
-     "faz": "Cancele o π",
-     "conta": "(4π × 10⁻⁷)/(2π) = 2 × 10⁻⁷",
-     "porque": "O π do µ₀ cancela com o 2π do denominador.",
+     "faz": "Substitua os valores",
+     "conta": "B = (4π × 10⁻⁷ × 180)/(2π × 6)",
+     "porque": "μ₀ = 4π × 10⁻⁷, i = 180 A e d = 6 m são do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o campo",
-     "conta": "B = 2 × 10⁻⁷ × 180/6 = 6 × 10⁻⁶ T",
-     "porque": "180/6 = 30, e 2 × 30 = 60, ou seja, 6 × 10⁻⁶.",
+     "faz": "Faça a conta",
+     "conta": "B = 2 × 10⁻⁷ × 30 = 60 × 10⁻⁷ = 6 × 10⁻⁶ T",
+     "porque": "O π cancela, 4/2 = 2 e 180/6 = 30.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta e conclua",
+     "faz": "Passe para microtesla",
      "conta": "6 × 10⁻⁶ T = 6 µT",
-     "porque": "É a alternativa D.",
+     "porque": "O µ (micro) é 10⁻⁶. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 6 µT.",
    "checagem": "Conferindo pela unidade: (T·m/A) × A/m = T. E a ordem de grandeza: o campo da Terra fica em dezenas de µT, então 6 µT é o suficiente para atrapalhar a bússola, como os imigrantes avisam.",
    "erradas": {
-    "A": "Sai da fórmula do centro de uma espira, B = µ₀ · i/(2R): 4π × 10⁻⁷ × 180/12 = 6π µT; o fio retilíneo tem 2π · d.",
-    "B": "Sai de dividir por π · d, esquecendo o 2: 4π × 10⁻⁷ × 180/(π × 6) = 12 µT.",
-    "C": "Sai de dividir só pela distância: 4π × 10⁻⁷ × 180/6 = 12π µT; faltou o 2π do denominador.",
-    "E": "Não confere: para dar 1,2 µT com 180 A, a distância teria de ser 30 m, não 6 m."
+    "A": "Sai de usar a fórmula do centro de uma espira, B = (μ₀ × i)/(2 × R): (4π × 10⁻⁷ × 180)/(2 × 6) = 6π µT. A linha é um fio reto, com 2π × d embaixo.",
+    "B": "Sai de esquecer o 2 e dividir por π × d: (4π × 10⁻⁷ × 180)/(π × 6) = 12 µT.",
+    "C": "Sai de dividir só pela distância: (4π × 10⁻⁷ × 180)/6 = 12π µT. Faltou o 2π embaixo.",
+    "E": "Não confere: 1,2 µT com 180 A pediria uma distância de 30 m, e não 6 m. Chega perto quem acha 12 e ainda erra a vírgula."
    },
-   "armadilha": "Trocar a fórmula do fio retilíneo (2π · d no denominador) pela da espira ou esquecer o 2π.",
+   "armadilha": "Esquecer o 2 de 2π × d leva à alternativa B (12 µT), o dobro do valor certo.",
    "alerta": "",
    "essencial": {
     "pede": "O campo magnético da linha na posição da bússola.",
@@ -81,16 +81,20 @@
   ],
   "quadro": [
    {
+    "linha": "B = (μ₀ × i)/(2π × d)",
+    "nota": "fio reto e longo"
+   },
+   {
     "linha": "B = (4π × 10⁻⁷ × 180)/(2π × 6)",
-    "nota": "substituindo"
+    "nota": "dados do enunciado"
    },
    {
-    "linha": "B = 2 × 10⁻⁷ × 30",
-    "nota": "cancelando π"
+    "linha": "B = 2 × 10⁻⁷ × 30 = 60 × 10⁻⁷ = 6 × 10⁻⁶ T",
+    "nota": "o π cancela"
    },
    {
-    "linha": "B = 6 × 10⁻⁶",
-    "nota": "T = 6 µT"
+    "linha": "6 × 10⁻⁶ T = 6 µT",
+    "nota": "micro é 10⁻⁶"
    }
   ],
   "visual": null,
@@ -103,7 +107,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0044"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8a7ee228": {
   "n": "45",
@@ -152,13 +159,7 @@
     {
      "faz": "Divida o tempo próprio pelo fator",
      "conta": "Δt = Δt₀/√(1 − v²/c²) → Δt = 120/0,6 → Δt = 200 anos",
-     "porque": "Dilatação do tempo: a Terra vê a nave em movimento e mede um intervalo maior; por isso o tempo próprio é dividido pelo fator √(1 − v²/c²), que é menor que 1.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "Δt = 200 anos",
-     "porque": "É o tempo de viagem no referencial da Terra.",
+     "porque": "Dilatação do tempo: a Terra vê a nave em movimento e mede um intervalo maior; por isso o tempo próprio é dividido pelo fator √(1 − v²/c²), que é menor que 1. É o tempo de viagem no referencial da Terra.",
      "tipo": "concluir"
     }
    ],
@@ -369,39 +370,39 @@
    "pista": "Escreva a condição de equilíbrio da gota e troque o campo por U/d antes de pôr números.",
    "passos": [
     {
-     "faz": "Iguale força elétrica e peso",
-     "conta": "q·E = m·g e E = U/d → q·U/d = m·g → U = m·g·d/q",
-     "porque": "Gota em equilíbrio vertical: as duas forças têm o mesmo módulo.",
+     "faz": "Iguale a força elétrica ao peso",
+     "conta": "F = q × E | P = m × g | q × E = m × g",
+     "porque": "A força elétrica é a carga vezes o campo, e o peso, a massa vezes a gravidade. A gota está parada: a força para cima é igual ao peso, como diz o enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Troque o campo pela tensão",
+     "conta": "E = U/d | (q × U)/d = m × g → U = (m × g × d)/q",
+     "porque": "Entre placas paralelas, o campo é a diferença de potencial U dividida pela distância d. O d passa multiplicando, e o q, dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta a distância",
-     "conta": "d = 4 mm → d = 4·10⁻³ m",
-     "porque": "As outras grandezas estão no SI, então a distância vai em metro.",
+     "conta": "d = 4 mm → d = 4 × 10⁻³ m",
+     "porque": "As outras grandezas estão em kg, C e m/s²: a distância vai em metro.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "U = 24·10⁻¹⁵·10·4·10⁻³/(4,8·10⁻¹⁹) → U = 9,6·10⁻¹⁶/(4,8·10⁻¹⁹) = 2·10³ V",
-     "porque": "24 vezes 10 vezes 4 dá 960; 960·10⁻¹⁸ = 9,6·10⁻¹⁶, e 9,6/4,8 = 2 com 10⁻¹⁶/10⁻¹⁹ = 10³.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Passe para quilovolt",
-     "conta": "U = 2 000 V → U = 2 kV",
-     "porque": "1 kV = 1 000 V.",
+     "conta": "U = (24 × 10⁻¹⁵ × 10 × 4 × 10⁻³)/(4,8 × 10⁻¹⁹) → U = (9,6 × 10⁻¹⁶)/(4,8 × 10⁻¹⁹) → U = 2 × 10³ V → U = 2 kV",
+     "porque": "Massa, g e carga vêm do enunciado. 24 × 10 × 4 = 960 e 960 × 10⁻¹⁸ = 9,6 × 10⁻¹⁶. Na divisão, −16 + 19 = 3. Quilo (k) é 10³. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — são necessários 2 kV.",
    "checagem": "Volte ao equilíbrio: E = 2 000/(4·10⁻³) = 5·10⁵ V/m; q·E = 4,8·10⁻¹⁹·5·10⁵ = 2,4·10⁻¹³ N, e o peso é 24·10⁻¹⁵·10 = 2,4·10⁻¹³ N. As forças fecham.",
    "erradas": {
-    "A": "20 kV sai de converter 4 mm como 4·10⁻² m (dividindo por 100): U = 24·10⁻¹⁵·10·4·10⁻²/(4,8·10⁻¹⁹) = 2·10⁴ V.",
-    "B": "2 GV não confere: 2·10⁹ V daria campo de 5·10¹¹ V/m e força um milhão de vezes maior que o peso da gota.",
-    "C": "2 mV não confere: 2·10⁻³ V daria força um milhão de vezes menor que o peso; a gota cairia.",
-    "D": "2 MV sai de usar d = 4 m, esquecendo o milímetro: U = 24·10⁻¹⁵·10·4/(4,8·10⁻¹⁹) = 2·10⁶ V."
+    "A": "Sai de converter 4 mm como 4 × 10⁻² m, dividindo por 100: U = (24 × 10⁻¹⁵ × 10 × 4 × 10⁻²)/(4,8 × 10⁻¹⁹) = 2 × 10⁴ V, ou 20 kV. Mili é 10⁻³: 4 mm são 4 × 10⁻³ m.",
+    "B": "Quem marca B acerta o 2, mas erra o expoente ou o prefixo: giga (G) é 10⁹. A conta dá 2 × 10³ V, porque −16 + 19 = 3, e 10³ é quilo.",
+    "C": "Quem marca C acerta o 2, mas perde o sinal do expoente: na divisão, 10⁻¹⁶/10⁻¹⁹ = 10³, e não 10⁻³. Mili (m) é 10⁻³; quilo (k) é 10³.",
+    "D": "Sai de usar d = 4 m, esquecendo o milímetro: U = (24 × 10⁻¹⁵ × 10 × 4)/(4,8 × 10⁻¹⁹) = 2 × 10⁶ V, ou 2 MV. A distância é 4 mm = 4 × 10⁻³ m."
    },
-   "armadilha": "Pôr a distância em milímetro direto na fórmula: 4 mm é 4·10⁻³ m.",
+   "armadilha": "Pôr os 4 mm direto na conta, como se fossem 4 m, dá 2 MV e leva à D. 4 mm são 4 × 10⁻³ m.",
    "alerta": "",
    "essencial": {
     "pede": "A tensão entre as placas que mantém a gota em equilíbrio.",
@@ -417,20 +418,20 @@
   ],
   "quadro": [
    {
-    "linha": "q·U/d = m·g → U = m·g·d/q",
-    "nota": "equilíbrio da gota"
+    "linha": "q × E = m × g",
+    "nota": "gota parada"
    },
    {
-    "linha": "d = 4 mm = 4·10⁻³ m",
-    "nota": "converter para metro"
+    "linha": "U = (m × g × d)/q",
+    "nota": "com E = U/d"
    },
    {
-    "linha": "U = 24·10⁻¹⁵·10·4·10⁻³/(4,8·10⁻¹⁹) = 2·10³ V",
-    "nota": "substituir"
+    "linha": "d = 4 × 10⁻³ m",
+    "nota": "milímetro para metro"
    },
    {
     "linha": "U = 2 kV",
-    "nota": "prefixo quilo"
+    "nota": "2 × 10³ V"
    }
   ],
   "visual": null,
@@ -443,6 +444,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

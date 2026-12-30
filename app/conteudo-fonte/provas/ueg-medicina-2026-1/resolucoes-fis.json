@@ -292,7 +292,7 @@
     "nota": "36 = 3,6 × 10"
    },
    {
-    "linha": "I = 3,6 × 10²⁶/10²³ = 3,6 × 10³ W/m²",
+    "linha": "I = (3,6 × 10²⁶)/10²³ = 3,6 × 10³ W/m²",
     "nota": "espalha na área"
    },
    {
@@ -353,39 +353,39 @@
    "pista": "Olhe o nó onde C1, C4 e C3 se encontram e faça o balanço da carga que chega e que sai.",
    "passos": [
     {
-     "faz": "Faça o balanço no nó de cima",
-     "conta": "q1 = q4 + q3 e q1 = q4 → q3 = 0",
-     "porque": "As placas ligadas ao nó isolado têm carga total nula; se C1 e C4 já se equilibram, não sobra carga para C3.",
+     "faz": "Olhe a carga em C₃",
+     "conta": "q₁ = q₄ + q₃ → q₃ = q₁ − q₄ → q₃ = 0",
+     "porque": "O ponto de cima da figura, entre C₁, C₃ e C₄, não toca a fonte: nenhuma carga entra ali nem sai. A carga de C₁ só pode passar para C₄ e C₃. O enunciado diz que q₁ = q₄: não sobra nada para C₃, e ele pode sair do circuito.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Junte C₁ e C₄, em série",
+     "conta": "Ca = (C₁ × C₄)/(C₁ + C₄) → Ca = (2C × 2C)/(2C + 2C) → Ca = 4C²/(4C) → Ca = C",
+     "porque": "Sem C₃, C₁ e C₄ ficam um depois do outro no caminho de cima. Para dois em série, vale o produto dividido pela soma. O enunciado dá 2C para os dois.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o ramo de cima",
-     "conta": "C1 e C4 em série: (2C · 2C)/(2C + 2C) → 4C²/4C → C",
-     "porque": "Sem carga em C3, o ramo de cima é só C1 e C4 em série.",
+     "faz": "Junte C₂ e C₅, em série",
+     "conta": "Cb = (C × C)/(C + C) → Cb = C/2",
+     "porque": "É a mesma conta no caminho de baixo, onde os dois valem C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o ramo de baixo",
-     "conta": "C2 e C5 em série: (C · C)/(C + C) → C/2",
-     "porque": "Do mesmo jeito, o ramo de baixo é C2 e C5 em série.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Some os ramos e marque",
-     "conta": "C_eq = C + C/2 → C_eq = 3C/2 | q3 = 0 → alternativa C",
-     "porque": "Os dois ramos ligam os mesmos pontos da fonte, então estão em paralelo.",
+     "faz": "Some os dois caminhos",
+     "conta": "Ceq = Ca + Cb → Ceq = C + C/2 → Ceq = 3C/2",
+     "porque": "Os dois caminhos ligam os mesmos pontos da fonte: estão em paralelo e se somam. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — q3 = 0 e C_eq = 3C/2.",
+   "resposta": "Alternativa C — q₃ = 0 e Ceq = 3C/2.",
    "checagem": "Confira pelas tensões: no ramo de cima, C1 = C4, então cada um fica com V/2; no ramo de baixo, C2 = C5, e também cada um fica com V/2. Os dois lados de C3 estão no mesmo potencial, logo q3 = C3·0 = 0, qualquer que seja o ajuste de C3.",
    "erradas": {
-    "A": "Sai de contar só o ramo de cima, C1 e C4 em série = C, e esquecer o ramo de baixo em paralelo.",
-    "B": "Não confere: o ramo de cima dá C e o de baixo C/2; 2C exigiria que o ramo de baixo valesse C, mas dois capacitores C em série dão C/2.",
-    "D": "Erra a carga: q3 = q1 + q2 não sai do balanço do nó, que é q1 = q4 + q3; com q1 = q4, q3 só pode ser 0.",
-    "E": "Não confere: com V/2 em cada capacitor, q1 = 2C · V/2 = CV e q2 = C · V/2, então q1 − q2 = CV/2, e não 0; e C_eq vale 3C/2, não 2C."
+    "A": "Sai de parar no caminho de cima: C₁ e C₄ em série dão C. Falta somar o caminho de baixo, C₂ e C₅, que dá C/2.",
+    "B": "Quem marca B repete no caminho de baixo o valor do de cima: C + C = 2C. Mas embaixo os capacitores valem C, e dois deles em série dão C/2.",
+    "D": "Quem marca D acerta a capacitância, mas soma as cargas como se q₁ e q₂ fossem para C₃. A carga de C₁ vai toda para C₄ (q₁ = q₄); sobra q₃ = 0.",
+    "E": "Quem marca E faz a diferença entre as cargas dos dois caminhos. Mas q₃ é a sobra no mesmo ponto, q₁ − q₄, e ela é 0. E a capacitância é C + C/2 = 3C/2."
    },
-   "armadilha": "Tentar calcular C3 ou montar a ponte inteira: a condição q1 = q4 já mostra que C3 não carrega, e ele simplesmente sai do circuito.",
+   "armadilha": "Achar o caminho de cima, C, e parar: é a alternativa A. O caminho de baixo, C/2, está em paralelo e entra na soma.",
    "alerta": "",
    "essencial": {
     "pede": "A carga em C3 e a capacitância equivalente quando q1 = q4 e q2 = q5.",
@@ -401,24 +401,20 @@
   ],
   "quadro": [
    {
-    "linha": "q1 = q4 + q3 e q1 = q4",
-    "nota": "balanço no nó"
+    "linha": "q₃ = 0",
+    "nota": "C₃ sai do circuito"
    },
    {
-    "linha": "q3 = 0",
-    "nota": "C3 sai do circuito"
+    "linha": "Ca = C",
+    "nota": "C₁ e C₄ em série"
    },
    {
-    "linha": "(2C · 2C)/(2C + 2C) → C",
-    "nota": "ramo de cima em série"
+    "linha": "Cb = C/2",
+    "nota": "C₂ e C₅ em série"
    },
    {
-    "linha": "(C · C)/(C + C) → C/2",
-    "nota": "ramo de baixo em série"
-   },
-   {
-    "linha": "C_eq = C + C/2 → 3C/2",
-    "nota": "ramos em paralelo"
+    "linha": "Ceq = 3C/2",
+    "nota": "caminhos em paralelo"
    }
   ],
   "visual": null,
@@ -436,7 +432,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P732427ed": {
   "n": "25",
@@ -478,26 +477,38 @@
    "passos": [
     {
      "faz": "Ache o raio na figura",
-     "conta": "d = 80 cm = 0,80 m → r = 0,80/2 = 0,40 m",
-     "porque": "A cota de 80 cm vai da entrada do íon até o detector, as duas pontas do semicírculo: é o diâmetro.",
+     "conta": "d = 80 cm = 0,80 m | r = d/2 = 0,80/2 = 0,40 m",
+     "porque": "A cota de 80 cm vai da entrada do íon até o detector, as duas pontas do semicírculo: é o diâmetro. O raio é a metade, em metro.",
      "tipo": "localizar"
     },
     {
+     "faz": "Escreva a energia ganha",
+     "conta": "q × V = (m × v²)/2 → v² = (2 × q × V)/m",
+     "porque": "A diferença de potencial V dá à carga q a energia q × V. Sem perdas (enunciado), ela vira toda energia de movimento, (m × v²)/2.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva a curva no campo",
+     "conta": "q × v × B = (m × v²)/r → v = (q × B × r)/m",
+     "porque": "A força magnética, q × v × B, puxa o íon para o centro e faz o papel da força centrípeta, (m × v²)/r. Um v cancela.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Elimine a velocidade",
-     "conta": "v = q·B·r/m → q·V = (m/2)·(q·B·r/m)² → m/q = r²·B²/(2V)",
-     "porque": "A velocidade não é dada; isolando v no raio e substituindo na energia, ela some e fica só m/q.",
+     "conta": "(q² × B² × r²)/m² = (2 × q × V)/m → m/q = (B² × r²)/(2 × V)",
+     "porque": "A velocidade não foi dada. Eleve ao quadrado o v do campo e iguale ao v² da energia: cancelam um q e um m.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "m/q = (0,40² × 10²)/(2 × 1 000) = 16/2 000 = 0,008 kg/C",
-     "porque": "Com r em metro, B em tesla e V em volt, o resultado sai em kg/C.",
+     "conta": "m/q = (10² × 0,40²)/(2 × 1 000) = 16/2 000 = 0,008 kg/C",
+     "porque": "B = 10 T e V = 1 000 V são do enunciado; r é do primeiro passo. Com essas unidades, a razão sai em kg/C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta e escolha a alternativa",
-     "conta": "0,008 kg/C = 8,0 g/C",
-     "porque": "1 kg = 1 000 g, então 0,008 kg/C são 8,0 g/C, a alternativa A.",
+     "faz": "Passe para grama",
+     "conta": "0,008 × 1 000 = 8,0 g/C",
+     "porque": "1 kg são 1 000 g. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -505,11 +516,11 @@
    "checagem": "Volte com o valor: se m/q = 0,008 kg/C, a velocidade é v = √(2V·q/m) = √(2 000/0,008) = 500 m/s, e o raio sai r = (m/q)·v/B = 0,008 × 500/10 = 0,40 m, que é 0,80/2. Fecha.",
    "erradas": {
     "B": "Sai de errar a unidade: o valor 0,008 está em kg/C, e 8,0 kg/C seria 1 000 vezes maior.",
-    "C": "Sai de usar os 80 cm como raio: (0,80² × 10²)/(2 × 1 000) = 0,032 kg/C = 32,0 g/C. Os 80 cm são o diâmetro.",
+    "C": "Sai de usar os 80 cm como raio: (10² × 0,80²)/(2 × 1 000) = 0,032 kg/C = 32,0 g/C. Os 80 cm são o diâmetro.",
     "D": "Sai de usar 0,80 m como raio e ainda ler o resultado 0,032 kg/C como 32,0 kg/C: dois erros, o do diâmetro e o da unidade.",
-    "E": "-32,0 kg/C não confere: m/q de um íon que curva como na figura é positivo (com B saindo do plano, a força sobre carga positiva aponta para o centro), e o módulo também está errado."
+    "E": "Sai de usar os 80 cm como raio, ler 0,032 kg/C como 32,0 kg/C e ainda pôr um menos, como se o íon fosse negativo. Com B saindo da folha, quem curva para a direita é carga positiva: m/q é positivo."
    },
-   "armadilha": "Usar os 80 cm como raio: eles ligam a entrada ao detector, as pontas do semicírculo, ou seja, são o diâmetro.",
+   "armadilha": "Usar os 80 cm como raio leva à alternativa C (32,0 g/C). Eles vão da entrada ao detector: são o diâmetro, e o raio é a metade, 40 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A razão m/q do íon no espectrômetro.",
@@ -525,23 +536,31 @@
   ],
   "quadro": [
    {
-    "linha": "r = 0,80/2 = 0,40 m",
-    "nota": "80 cm é o diâmetro"
+    "linha": "d = 80 cm = 0,80 m",
+    "nota": "cota da figura"
    },
    {
-    "linha": "q·V = m·v²/2 e r = m·v/(q·B)",
-    "nota": "aceleração e curva"
+    "linha": "r = d/2 = 0,80/2 = 0,40 m",
+    "nota": "raio: metade do diâmetro"
    },
    {
-    "linha": "m/q = r²·B²/(2V)",
-    "nota": "v eliminada"
+    "linha": "q × V = (m × v²)/2 → v² = (2 × q × V)/m",
+    "nota": "energia elétrica vira movimento"
    },
    {
-    "linha": "m/q = (0,40² · 10²)/(2 · 1 000) = 16/2 000",
-    "nota": "substituir"
+    "linha": "q × v × B = (m × v²)/r → v = (q × B × r)/m",
+    "nota": "a magnética faz a curva"
    },
    {
-    "linha": "m/q = 0,008 kg/C = 8,0 g/C",
+    "linha": "(q² × B² × r²)/m² = (2 × q × V)/m → m/q = (B² × r²)/(2 × V)",
+    "nota": "v² dos dois lados"
+   },
+   {
+    "linha": "m/q = (10² × 0,40²)/(2 × 1 000) = 16/2 000 = 0,008 kg/C",
+    "nota": "unidades do SI"
+   },
+   {
+    "linha": "0,008 × 1 000 = 8,0 g/C",
     "nota": "kg em g"
    }
   ],
@@ -560,7 +579,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc6c1048f": {
   "n": "26",

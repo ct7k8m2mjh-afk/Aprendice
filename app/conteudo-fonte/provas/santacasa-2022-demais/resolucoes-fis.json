@@ -654,22 +654,16 @@
    "pista": "Ache dois pontos equivalentes do desenho, como dois picos máximos de 10 Pa seguidos.",
    "passos": [
     {
-     "faz": "Localize os picos máximos",
-     "conta": "picos de 10 Pa logo depois de 0 e logo depois de 3,0 ms",
-     "porque": "Pontos equivalentes.",
+     "faz": "Ache onde o desenho recomeça",
+     "conta": "começo do 1º ciclo: 0 ms | começo do 2º ciclo: 3,0 ms",
+     "porque": "Período T é o tempo que a curva leva para começar a se repetir. Em 0 a curva cruza o eixo subindo para o pico de 10 Pa; em 3,0 ms ela faz isso de novo.",
      "tipo": "localizar"
     },
     {
      "faz": "Meça o intervalo",
-     "conta": "T = 3,0 − 0 = 3,0 ms",
-     "porque": "Um ciclo completo.",
+     "conta": "T = 3,0 − 0 → T = 3,0 ms",
+     "porque": "É o instante do fim menos o do começo do ciclo. É a alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Marque",
-     "conta": "3,0 ms",
-     "porque": "É a alternativa B.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3,0 ms.",
@@ -680,7 +674,7 @@
     "D": "Sai de contar dois ciclos completos (de 0 a 6,0 ms) como se fossem um.",
     "E": "Quem marca E lê o eixo errado: 10 é a amplitude da pressão, em Pa, no eixo vertical. O período se mede no eixo do tempo: 3,0 ms."
    },
-   "armadilha": "Tomar o intervalo entre cruzamentos do zero como período.",
+   "armadilha": "Medir de um cruzamento do eixo ao seguinte: de 0 a 1,5 ms, a alternativa A. Ali passou só a parte de cima; o ciclo inclui a parte de baixo e acaba em 3,0 ms.",
    "alerta": "",
    "essencial": {
     "pede": "O período da onda sonora no gráfico.",
@@ -696,12 +690,16 @@
   ],
   "quadro": [
    {
-    "linha": "picos em ~0 e ~3,0 ms",
-    "nota": "repetição"
+    "linha": "começo do 1º ciclo: 0 ms",
+    "nota": "a curva cruza o eixo subindo"
+   },
+   {
+    "linha": "começo do 2º ciclo: 3,0 ms",
+    "nota": "cruza de novo, subindo"
    },
    {
     "linha": "T = 3,0 ms",
-    "nota": "período"
+    "nota": "alternativa B"
    }
   ],
   "visual": null,
@@ -714,7 +712,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P87e39f8b": {
   "n": "54",
@@ -749,27 +750,21 @@
    "pista": "Onde o pássaro toca? Os dois pontos de contato têm potenciais diferentes?",
    "passos": [
     {
-     "faz": "Trecho entre os pés",
-     "conta": "R_trecho ≈ 0",
-     "porque": "Poucos centímetros de fio condutor.",
+     "faz": "Olhe o trecho de fio entre os pés",
+     "conta": "R_fio ≈ 0",
+     "porque": "São poucos centímetros de um metal que conduz muito bem. A resistência desse pedaço é quase zero.",
      "tipo": "localizar"
     },
     {
-     "faz": "ddp entre os pés",
-     "conta": "U = R_trecho · i ≈ 0",
-     "porque": "Mesmo com corrente alta na linha.",
+     "faz": "Ache a tensão entre os pés",
+     "conta": "U = R_fio × i | U ≈ 0",
+     "porque": "Pela lei de Ohm, tensão é resistência vezes corrente. Mesmo com a corrente alta da linha, a resistência quase zero deixa a tensão entre os pés quase zero.",
      "tipo": "calcular"
     },
     {
-     "faz": "Corrente pelo pássaro",
-     "conta": "i_pássaro = U/R_pássaro ≈ 0",
-     "porque": "Sem ddp, quase não passa corrente pelo corpo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Alternativa E",
-     "porque": "Não há choque porque falta ddp.",
+     "faz": "Veja a corrente no pássaro",
+     "conta": "i_pássaro = U/R_pássaro | i_pássaro ≈ 0",
+     "porque": "É a tensão entre os dois pontos de contato que empurra a corrente pelo corpo. Quase sem tensão, quase não há corrente nem choque. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -781,7 +776,7 @@
     "C": "Quem marca C separa tensão de corrente, como se o fio guardasse voltagem parada. A linha energizada alimenta consumidores, então conduz corrente. O que protege o pássaro é a tensão quase nula entre os pés.",
     "D": "Quem marca D percebe que quase não passa corrente pelo pássaro, mas culpa o fio. O fio é ótimo condutor: entre os pés, sua resistência é quase nula, e a tensão ali é mínima."
    },
-   "armadilha": "Achar que o choque depende só da \"alta voltagem\" da linha; o que importa é a ddp entre os pontos de contato.",
+   "armadilha": "Olhar só para a linha, como se o choque dependesse da corrente que passa no fio, leva à B. O que decide é a tensão entre os dois pés.",
    "alerta": "",
    "essencial": {
     "pede": "Por que o pássaro não leva choque.",
@@ -801,20 +796,24 @@
   ],
   "quadro": [
    {
-    "linha": "R_trecho ≈ 0",
-    "nota": "fio condutor entre os pés"
+    "linha": "R_fio ≈ 0",
+    "nota": "olhe o trecho de fio entre os pés"
    },
    {
-    "linha": "U = R_trecho · i ≈ 0",
-    "nota": "ddp entre os pés"
+    "linha": "U = R_fio × i",
+    "nota": "ache a tensão entre os pés"
    },
    {
-    "linha": "i_pássaro = U/R_pássaro ≈ 0",
-    "nota": "sem corrente pelo corpo"
+    "linha": "U ≈ 0",
+    "nota": ""
    },
    {
-    "linha": "Resposta: E",
-    "nota": "ddp muito pequena"
+    "linha": "i_pássaro = U/R_pássaro",
+    "nota": "veja a corrente no pássaro"
+   },
+   {
+    "linha": "i_pássaro ≈ 0",
+    "nota": ""
    }
   ],
   "visual": null,
@@ -827,6 +826,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
