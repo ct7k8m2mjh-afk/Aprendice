@@ -170,3 +170,34 @@ SR-2 BIOLOGIA CONCLUÍDA (16/12/2026): os 75 conteúdos (B01.1 a B12.10) estão 
 - DADO Pf34120b0 (Unespar 2024): alternativa E traz a legenda da figura colada ("planta de mimosa imperturbada planta de mimosa quando tocada"); pelo print termina em "aumentando sua turgidez."
 
 ## Pendências do dono
+
+## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
+
+Dois professores resolveram cada questão às cegas, só pela imagem da prova. Critério: `docs/coordenacao/LEIA.md`, seção 1.
+Vale sobre qualquer "para o dono decidir" ou "gabarito discutível" escrito acima.
+
+Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem na próxima publicação):
+
+- Pe3e796c5 (Acafe Verão 2023 q48, oficial B): nenhuma alternativa é correta: a síndrome de Guillain-Barré, da oficial B, não é genética nem causa paralisia cerebral.
+- P5524b961 (FCM-MG 2023/1 q29, oficial B): nenhuma alternativa é correta: o teste de BRCA1 e BRCA2 mostra predisposição hereditária; ele não confirma o câncer, como diz a oficial B.
+- P3d76abc5 (FCM-MG 2024/2 q40, oficial A): premissa impossível: o enunciado diz que a característica é recessiva ligada ao sexo, mas a figura mostra pai não afetado com filha afetada; a herança só pode ser autossômica, e com a premissa do enunciado nenhuma alternativa serve.
+- P9dc233e7 (FCM-MG 2025/1 q36, oficial D): nenhuma alternativa responde ao comando: a vida longa do mosquito, da oficial D, é característica fixa da espécie e não explica o aumento de casos.
+- Pe8aa4f48 (PUC-Campinas 2025 q64, oficial B): duas alternativas verdadeiras: a oficial B e a D, porque o canal CFTR abre com ATP e o cloreto passa a favor do gradiente, por transporte passivo.
+- P15367bf9 (UDESC 2023.2 q22, oficial B): duas respostas certas: as células pluripotentes (E) são, por definição, as que originam qualquer tipo de célula do corpo, e o enunciado não traz o dado (anexos embrionários) que separaria as totipotentes (B, a oficial).
+- Pc5816e4d (UFJF PISM 2026 – Módulo III q11, oficial B): duas alternativas certas: a oficial B (milho Bt) e a C, que também descreve organismo com genes de outra espécie, como o enunciado define.
+- P73e57c18 (UNIRG Medicina 2024/1 q19, oficial A): nenhuma alternativa é correta: 120 pares de bases são 240 bases, e com 30 de adenina sobram 30 de timina, 90 de citosina e 90 de guanina; a oficial A (30, 30, 30) só vale para 120 bases ao todo.
+- Pe0af6a3b (URCA 2024.2 q49, oficial C): nenhuma alternativa traz o processo real: a creatina entra no músculo junto com sódio e cloreto, por um transportador próprio (transporte ativo secundário); a bomba de sódio e potássio da oficial C só mantém o gradiente.
+- P4b99f826 (Unitins 2022/2 q7, oficial B): nenhuma alternativa traz o conjunto certo: a afirmativa II também é verdadeira (a água pura tem zero moléculas orgânicas, sempre menos que a célula), e a oficial B diz "apenas III e V".
+- Pde86fe80 (Unitins 2023/1 – Caderno 2 q6, oficial E): a oficial E (I e IV) aceita a afirmativa I, que está errada: o sistema ABO depende de um só par de genes (com três formas alélicas na população), não de "dois pares de genes"; só a IV é verdadeira, letra B.
+- P184eee96 (Unitins 2025/1 q9, oficial C): nenhuma alternativa traz só as afirmativas certas (II e III): a V, incluída na oficial C, diz que os produtores perdem só uma pequena fração da energia na respiração, e na floresta tropical essa perda é grande; a IV ainda tem erro de redação ("apenas uma grande fração").
+- P71189cd1 (Unitins 2025/1 – Caderno 2 q8, oficial D): os dois professores marcaram A, não a oficial D: a função do complexo golgiense está certa na A, e a D dá membrana dupla aos tilacoides, que têm membrana simples.
+
+Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- P1ba4d126 (Acafe Inverno 2023 q47, C): o segundo professor confirmou a C; o primeiro só por eliminação; o alerta da resolução já explica que as sudoríparas do suor salgado são merócrinas.
+- P2fbd0593 (Fuvest 2027 q61, C)
+- P37a68aae (Santa Casa 2022 – demais cursos q35, E)
+- P637fd0ad (UDESC 2025.1 q18, E)
+- P5cea29bf (UFAM PSC 2020 – 3ª etapa q35, A): a I e a IV dependem da definição adotada; o alerta já explica.
+- P111d3092 (UFAM PSC 2021 – 3ª etapa q34, C)
+- P76e0b713 (UFJF PISM 2023 – Módulo III q14, C)

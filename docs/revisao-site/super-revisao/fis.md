@@ -459,3 +459,14 @@ Lista da coordenação, tirada do campo `alerta`.
 ## CONCLUÍDA em 30/12/2026: 74 conteúdos, 2.895 questões; telas conferidas e testes do site passando
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
+
+## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
+
+Dois professores resolveram cada questão às cegas, só pela imagem da prova. Critério: `docs/coordenacao/LEIA.md`, seção 1.
+Vale sobre qualquer "para o dono decidir" ou "gabarito discutível" escrito acima.
+
+Ficam no site com a letra oficial (os dois professores chegaram a ela):
+
+- P210886d9 (PUC Minas Medicina 2022/2 q27, D)
+
+Anuladas pela própria banca no gabarito oficial da URCA 2027.1, de 13/11/2026: P55d984ca (questão 10 (1º dia)), P23e9cfdf (questão 15 (1º dia)), P38572747 (questão 2 (1º dia)).
