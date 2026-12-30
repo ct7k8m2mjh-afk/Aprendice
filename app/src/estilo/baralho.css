@@ -3,9 +3,10 @@
    A capa é o flashcard aprovado (tom forte da matéria, quadro do desenho à esquerda a 46%, grade de 14, cantos 28 e 18,
    cartas em leque atrás); embaixo, um montinho de cartas por tema. Tudo × --fk, como o cartão.
    ============================================================================================================ */
-.bar { --fk: 1.2; --ease: cubic-bezier(.2, .7, .2, 1); --k: var(--k-c); --kt: var(--kt-c); --palco: color-mix(in oklab, var(--k) 30%, #FFFDF7); }
-[data-theme='dark'] .bar { --k: var(--k-e); --kt: var(--kt-e); --palco: color-mix(in oklab, var(--k) 58%, #0B0A08); }
-@media (max-width: 1360px) { .bar { --fk: 1.06; } }
+.bar { --fk: 1.2; --ease: cubic-bezier(.2, .7, .2, 1); --k: var(--k-c); --kt: var(--kt-c); --bt: color-mix(in srgb, var(--bt-c) 93%, #2B2722); --btx: var(--btx-c); --palco: color-mix(in oklab, var(--k) 30%, #FFFDF7); }
+[data-theme='dark'] .bar { --k: var(--k-e); --kt: var(--kt-e); --bt: var(--bt-e); --btx: var(--btx-e); --palco: color-mix(in oklab, var(--k) 58%, #0B0A08); }
+@media (max-width: 1360px), (max-height: 820px) { .bar { --fk: 1.06; } }
+@media (max-height: 820px) { .bar .bar-capa { height: calc(236px * var(--fk)); } .bar .bar-mesa { margin-bottom: calc(34px * var(--fk)); } }
 
 /* a capa */
 .bar { padding-top: calc(20px * var(--fk)); }
@@ -31,17 +32,21 @@
 .bar-num span { font: 750 calc(27px * var(--fk))/1.12 var(--titulo); letter-spacing: -0.02em; }
 .bar-dia { margin: auto 0 !important; font: 850 calc(58px * var(--fk))/1 var(--titulo); letter-spacing: -0.035em; color: var(--kt); }
 .bar-acoes { display: flex; align-items: center; gap: calc(16px * var(--fk)); }
-.bar .bar-comecar { flex: none; height: calc(44px * var(--fk)); min-height: 0; padding: 0 calc(22px * var(--fk)); }
+.bar .bar-comecar { background: var(--bt); color: var(--btx); flex: none; height: calc(44px * var(--fk)); min-height: 0; padding: 0 calc(22px * var(--fk)); }
 .bar-det { margin: 0 !important; font: 500 calc(13.5px * var(--fk))/1.35 var(--fonte); color: var(--kt); }
-@media (hover: hover) and (pointer: fine) { .bar-mesa:has(.bar-comecar:hover) .bar-lq { transform: var(--abre); } }
+.bar-viva { cursor: pointer; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .bar-mesa:has(.bar-viva:hover) .bar-lq { transform: var(--abre); } }
 
 /* os temas: um montinho de cartas por tema */
 .bar-cab { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 calc(16px * var(--fk)); }
 .bar-legenda { display: inline-flex; align-items: center; gap: 8px; font: 500 calc(12.5px * var(--fk))/1.2 var(--fonte); color: var(--lapis); }
-.bar-legenda .bar-fios { width: calc(34px * var(--fk)); margin: 0; }
+.bar-legenda .bar-fios { width: calc(90px * var(--fk)); margin: 0; }
 .bar-cab h2 { margin: 0; font: 750 calc(22px * var(--fk))/1.2 var(--titulo); letter-spacing: -0.02em; color: var(--tinta); }
-.bar-temas > ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: calc(28px * var(--fk)) calc(20px * var(--fk)); }
-.bar-monte { width: 100%; display: flex; flex-direction: column; padding: 0; border: 0; background: none; color: var(--tinta); text-align: left; cursor: pointer; border-radius: calc(16px * var(--fk)); }
+.bar-temas > ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 0 calc(20px * var(--fk)); }
+/* desenho, nome, contagem e barra na mesma linha em toda a fileira, com nome de 1 ou de 4 linhas */
+.bar-temas li { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+.bar-junto { white-space: nowrap; }
+.bar-monte { width: 100%; min-width: 0; display: grid; grid-row: 1 / -1; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; align-content: start; padding: 0 0 calc(28px * var(--fk)); border: 0; background: none; color: var(--tinta); text-align: left; cursor: pointer; border-radius: calc(16px * var(--fk)); }
 .bar-pilha { position: relative; display: block; width: 100%; aspect-ratio: 1.42; margin-bottom: calc(16px * var(--fk)); }
 .bar-carta, .bar-tras { position: absolute; inset: 0; border-radius: calc(16px * var(--fk)); background: var(--k); transition: transform 180ms var(--ease); }
 .bar-carta { padding: calc(7px * var(--fk)); display: grid; box-shadow: 0 8px 16px -10px rgba(20, 18, 14, .5); }
@@ -53,29 +58,30 @@
 .bar-tras-2 { z-index: -2; --pose: rotate(-2.8deg) translate(-2px, 4px); --abre: rotate(-7deg) translate(-6px, 0); }
 .bar-tras-3 { z-index: -3; --pose: rotate(4.4deg) translate(3px, 5px); --abre: rotate(12deg) translate(11px, 2px); }
 .bar-pilha { isolation: isolate; }
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .bar-monte:not(:disabled):hover .bar-carta { transform: translateY(calc(-5px * var(--fk))); }
   .bar-monte:not(:disabled):hover .bar-tras { transform: var(--abre); }
 }
 .bar-monte:focus-visible { outline: none; }
 .bar-monte:focus-visible .bar-carta { outline: 2.5px solid var(--tinta); outline-offset: 3px; }
 .bar-monte b { font: 600 calc(14.5px * var(--fk))/1.25 var(--fonte); color: var(--tinta); text-wrap: balance; }
-.bar-monte small { display: flex; flex-wrap: wrap; gap: 0 calc(10px * var(--fk)); margin-top: calc(4px * var(--fk)); font: 500 calc(12.5px * var(--fk))/1.35 var(--fonte); color: var(--lapis); }
+.bar-monte small { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: baseline; gap: 0 calc(10px * var(--fk)); margin-top: calc(4px * var(--fk)); font: 500 calc(12.5px * var(--fk))/1.35 var(--fonte); color: var(--lapis); }
 .bar-est { display: inline-flex; align-items: center; gap: 4px; }
 .bar-venc .bar-est { font-weight: 700; color: var(--t-texto); }
 .bar-emdia { cursor: default; }
-.bar-emdia .bar-carta, .bar-emdia .bar-tras { opacity: 1; filter: saturate(.55); }
 .bar-fios { display: block; height: calc(4px * var(--fk)); margin-top: calc(9px * var(--fk)); border-radius: 99px; background: color-mix(in srgb, var(--tinta) 11%, transparent); overflow: hidden; }
-.bar-fios > i { display: block; height: 100%; border-radius: 99px; background: var(--c); }
-.bar .bar-nota { margin-top: calc(34px * var(--fk)); max-width: 860px; text-wrap: balance; }
+.bar-fios > i { display: block; height: 100%; border-radius: 99px; background: var(--t-texto); }
+.bar .bar-nota { margin-top: calc(6px * var(--fk)); max-width: 860px; text-wrap: balance; }
 
 /* a carta clicada cresce e vira o primeiro cartão da sessão: a tela nova entra por cima da antiga (sem somar as duas, que
    clareava no meio), e o cartão anda e cresce por cima de tudo */
 .bar-vai .fcard-frente { view-transition-name: baralho; animation-duration: 1ms !important; animation-delay: 0s !important; }
-.bar-vai::view-transition-group(baralho) { animation-duration: 340ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+.bar-vai::view-transition-group(baralho) { border-radius: 33.6px; box-shadow: 0 30px 60px -32px rgba(20, 18, 14, .55), 0 10px 22px -14px rgba(20, 18, 14, .30); animation-duration: 340ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
 .bar-vai::view-transition-old(root), .bar-vai::view-transition-old(baralho) { animation: none; mix-blend-mode: normal; }
 .bar-vai::view-transition-new(root) { animation: bar-entra 200ms ease-out both; mix-blend-mode: normal; }
 .bar-vai::view-transition-new(baralho) { animation: bar-entra 120ms ease-out both; mix-blend-mode: normal; }
-.bar-vai::view-transition-old(baralho), .bar-vai::view-transition-new(baralho) { height: 100%; width: 100%; overflow: clip; object-fit: cover; border-radius: 28px; }
+.bar-vai::view-transition-old(baralho), .bar-vai::view-transition-new(baralho) { height: 100%; width: 100%; overflow: clip; object-fit: cover; border-radius: 33.6px; }
+[data-theme='dark'].bar-vai::view-transition-group(baralho) { box-shadow: 0 34px 80px -26px rgba(0, 0, 0, .85); }
+@media (max-width: 1360px) { .bar-vai::view-transition-group(baralho), .bar-vai::view-transition-old(baralho), .bar-vai::view-transition-new(baralho) { border-radius: 29.7px; } }
 @keyframes bar-entra { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .bar-lq, .bar-carta, .bar-tras { transition: none; } }

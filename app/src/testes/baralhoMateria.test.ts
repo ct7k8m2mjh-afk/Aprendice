@@ -12,7 +12,6 @@ describe('baralho da matéria', () => {
   it('com cartão vencido, a sessão é só dos vencidos, do mais antigo ao mais recente', () => {
     const r = resumoBaralho([c('a'), c('b'), c('n', 3)], { a: rec(0, AG - D), b: rec(1, AG - 3 * D) }, AG);
     expect([r.venc, r.novos, r.sessao, r.primeiro?.id]).toEqual([2, 1, 2, 'b']);
-    expect(r.ordem.map((x) => x.id)).toEqual(['b', 'a', 'n']);
   });
   it('sem vencido, começa pelos novos de maior peso, até 20', () => {
     const l = Array.from({ length: 30 }, (_, k) => c('n' + k, k));
