@@ -17,7 +17,7 @@ Crítico de tela (`sonnet`) por conteúdo.
 
 CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18) fechados
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
-H02.5 (37): professor feito; 3 questões com professor às cegas (Pb7e64c43, P55587e73, P25144b6a); corretor em curso. H02.6 (48, 4 lotes): professor e leigo em curso.
+H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48, 4 lotes): professor e leigo em curso.
 Depois: H02.6 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
 -2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
@@ -63,6 +63,13 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 - P86995d55 e P9d2b6d00 (H01.1): linha de lixo "AA" depois do número da questão.
 - Não procedem (registrados no jsonl como "para a coordenação" por engano do corretor): P33d35acd, Paef22cf0,
   Pacf48244, P3865415b — `~~texto~~` é a marca do itálico da prova, não tachado.
+
+- H02.4–H02.5 (30/12): P6aba63f1 (lixo de OCR da figura; "Mussa |" por "Mussa I"; "reaise"); P3e22293e (PUC-SP 2024 q28:
+  texto-base e comando ilegíveis, outra codificação, e lixo no fim da E); Pbaeb7f5f ("{49}" no início; título sem
+  itálico); P56831bbb (falta negrito de EXCETO e itálico de jacqueries); Pa4d89432, P25144b6a, P807888c6 (número da
+  questão ou fonte colados no fim da E); P6952446b, P3cdeb992, Pec6eec3b (hifenização de fim de linha); Pc43e047f
+  (Unifor 2027 q39: conferir o fim da E no print; e o texto-base da própria prova cita o Brasil Escola como fonte, com
+  nome e link: o CLAUDE.md proíbe o nome no site — decisão da coordenação/dono).
 
 ## Para a coordenação
 - H01.7, aluno leigo sem acerto após 3 tentativas: Padf39945 e P41a80e47 (gabaritos discutíveis, já com alerta) e P36b72538 (afirmativa IV).
