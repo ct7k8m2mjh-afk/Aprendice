@@ -169,6 +169,8 @@ mark.ra-marca { padding: 0 .12em; }
 /* fração dentro de texto corrido não abre a entrelinha (auditoria B5) */
 .cor-expl .frac, .cor-resp .frac, .ra-porque .frac, .ra-nota .frac, .ra-faz .frac, .ra-linha.texto .frac, .cor-outras .frac {
   font-size: .8em; line-height: 1.02; vertical-align: middle; margin-block: -.55em; }
+/* duas ou mais frações no mesmo texto: a entrelinha abre 4 px, senão a de cima encosta na de baixo quando caem em linhas seguidas (30/12/2026) */
+.cor-expl:has(.frac ~ .frac), .ra-porque:has(.frac ~ .frac), .ra-nota:has(.frac ~ .frac), .cor-outras .cor-expl:has(.frac ~ .frac) { line-height: 1.86; }
 
 /* ---- processo desenhado (Biologia, Química, Física): fluxo, reação, cadeia, pares, contraste, etapas */
 .ra-linha.diag { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; background: none; border: 0; padding: 4px 0; }

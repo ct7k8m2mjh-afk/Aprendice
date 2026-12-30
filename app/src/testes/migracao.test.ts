@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { aplicaAlias, importaArquivo, mesclaQ, migraDoNavegador, migraEstado, VERSAO_ATUAL } from '../estado/migracao';
+import { aplicaAlias, importaArquivo, mesclaMateria, mesclaQ, migraDoNavegador, migraEstado, VERSAO_ATUAL } from '../estado/migracao';
 import { estadoMateriaVazio, estadoVazio } from '../estado/tipos';
 
 const ids = { bio: new Set(['P0a240e7', 'P4f909ea', 'P051777a']), qui: new Set(['Pea7d145']), mat: new Set(['d463edb8']), por: new Set(['Pabc0001']) };
@@ -104,5 +104,18 @@ describe('G13 Pensamento geográfico: reclassificação sem perder progresso', (
       expect(por.get(id)?.modulo, id).toBe('G13');
     }
     expect(banco.filter((x) => x.modulo === 'G13').length).toBeGreaterThanOrEqual(30);
+  });
+});
+
+describe('"Curtiu este cartão?" em dois aparelhos', () => {
+  const com = (g: 1 | -1, ts: number) => ({ ...estadoMateriaVazio(), flg: { 'bio-d001': { g, ts } } });
+  it('vale o voto mais recente, de qualquer lado; empatado, o deste aparelho', () => {
+    expect(mesclaMateria(com(1, 20), com(-1, 10)).flg['bio-d001'].g).toBe(1);
+    expect(mesclaMateria(com(-1, 10), com(1, 20)).flg['bio-d001'].g).toBe(1);
+    expect(mesclaMateria(com(-1, 10), com(1, 10)).flg['bio-d001'].g).toBe(-1);
+  });
+  it('o voto que só existe num deles não se perde', () => {
+    expect(mesclaMateria(estadoMateriaVazio(), com(-1, 10)).flg['bio-d001'].g).toBe(-1);
+    expect(mesclaMateria(com(-1, 10), {}).flg['bio-d001'].g).toBe(-1);
   });
 });

@@ -22,7 +22,8 @@ export interface EstadoQuestao { tent: Tentativa[]; rev?: boolean }
 
 export interface FlashRec { etapa: number; vence: number; hist: { ts: number; v: 'a' | 'q' | 'e'; c?: string }[] }
 
-export interface Gosto { g: 1 | -1; tipo?: string; mod?: string; ts: number }
+/** "Curtiu este cartão?": 1 sim, -1 não (sai das sessões), 0 o aluno trouxe de volta */
+export interface Gosto { g: 1 | -1 | 0; tipo?: string; mod?: string; ts: number }
 
 export interface SimuladoResultado { nome: string; acertos: number; total: number; seg: number; ts: number }
 

@@ -6,7 +6,7 @@ import { urlCapa, useMateria, type MateriaCarregada } from '../dados/conteudo';
 import { CAIXA_CAPA } from '../dados/capas';
 import { MATERIAS, ORDEM_MENU, materia as infoMateria } from '../dados/materias';
 import { useEstado, useMateriaEstado } from '../estado/loja';
-import { progressoEscada, resumoMateria } from '../logica/estatisticas';
+import { cartoesAtivos, progressoEscada, resumoMateria } from '../logica/estatisticas';
 import { feita, ultimaResposta } from '../logica/respostas';
 import { agendaDe, diasEntre, SAIDA, type Agenda } from '../logica/revisao';
 import { resumoErros, type ErroAluno } from '../logica/resumoErros';
@@ -232,7 +232,7 @@ export function Materia() {
               <span className="grande-p">Responda com uma palavra e memorize cada conteúdo.</span>
               <span className="grande-pe">
                 <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>
-                <span className="grande-num">{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : !r.flashNovos ? 'Tudo em dia' : plural(r.flashNovos, 'cartão novo', 'cartões novos')}</span>
+                <span className="grande-num">{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : !r.flashNovos ? (!cartoesAtivos(mc, s).length ? 'Sem cartões' : 'Tudo em dia') : plural(r.flashNovos, 'cartão novo', 'cartões novos')}</span>
               </span>
             </span>
             <PreviasFlash mc={mc} />
