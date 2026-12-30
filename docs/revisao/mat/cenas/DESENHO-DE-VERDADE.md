@@ -274,11 +274,38 @@ Teste pelo menos quatro letras por caminho na página real antes de escolher; gu
 
 A cena aprovada vai ao ar como está (a coordenação cuida). Em cima dela, a proposta nova `rev-camaleao-explica`: quem ensina é ele.
 - **Leitura:** hoje a frase aparece escrita ao lado e o camaleão só pega as bolas. Agora a frase é a fala dele: sai dele, ele olha para o aluno quando fala e aponta para o número de que está falando (com a mão, o rabo ou a língua), na hora em que esse número muda na conta.
-- **A fala ensina a conta**, não narra o desenho: "Tirei uma: sobram 5 de 9", e não "olha eu pegando a bola". Uma ideia por fala, curta, no máximo duas linhas, e a conta continua sendo a maior letra.
+- **A fala ensina a conta**, não narra o desenho: "Tirei uma azul: sobram 2 azuis em 4", e não "olha eu pegando a bola". Uma ideia por fala, curta, no máximo duas linhas, e a conta continua sendo a maior letra.
 - **É o mascote oficial** (seção 4 deste arquivo e `docs/mascote/` do ramo `claude/compassionate-galileo-r6foxn`): mesmas cores e proporções. As peças prontas da cena estão no ramo `revisao-motor-imagem` (`camaleao.mjs`, `bote.mjs`, `G20-2.mjs`).
 - **Ele tem rosto:** olhos que se movem cada um para um lado (como o bicho de verdade), pálpebra, boca que abre só enquanto fala. Entre uma fala e outra, quieto: quem se mexe sem motivo distrai da conta.
 - **Referência antes:** três personagens que explicam em desenho 2D (como o balão nasce da boca, para onde o personagem olha, quanto tempo a fala fica) e dois vídeos de camaleão de verdade (olho, mão, língua).
 - **Sem som**, sem pausa, com "Assistir de novo"; "reduzir movimento" mostra a figura final com a última fala.
 - **Prova de sim ou não:** quem vê só o vídeo, sem o texto da página, diz de onde saiu cada número da conta e responde "quem explicou?" com "o camaleão".
 - Só nesta cena por enquanto. Se tiver Aprovo, a coordenação pergunta ao dono se ele explica também as outras.
+
+## Rodada 6 (30/12/2026, 21h43): o camaleão é o professor das cenas (Designer — animações da Revisão)
+**O dono, em `rev-desenho-carros-2` (Peço mudanças):** "Eu quero que o camaleao explique m. Voce precisa estudar forma de colocar no mapa explicando de forma natural e original do app."
+**E em `rev-desenho-caixa-2` (Aprovo), 16 minutos antes:** "Eu quero que o camaleao explique"
+
+**Leitura da coordenação.** Pediu a mesma coisa em duas cenas: não é um enfeite numa delas, é o jeito de o Aprendice ensinar. "No mapa" é dentro do desenho (a estrada, a régua, o gráfico), e não ao lado, como um apresentador num canto. "Natural": ele faz o que um camaleão faz. "Original do app": ninguém mais explica assim, e quem vê reconhece o Aprendice. Isto substitui a parte B da Rodada 5 e vale para a regra "objeto só entra quando o problema fala dele": o camaleão não é objeto, é quem ensina.
+
+**Antes de desenhar, estude** `docs/mascote/README.md` e `docs/mascote/direcao-de-movimento.md` (ramo `claude/compassionate-galileo-r6foxn`): é a ficha do personagem, com o que o dono já decidiu. Dali valem: no chão, sem lápis nem objeto; só gestos do animal; olho antes da cabeça, cabeça antes do corpo; pequeno (ele reclamou do tamanho: 140 px ou menos ao lado de conteúdo); nunca cobre conteúdo. Depois, três referências de personagem que ensina **dentro** do diagrama, com o que cada uma ensina a você, e dois vídeos do animal andando num galho.
+
+**O jeito dele de explicar (ponto de partida; melhore com o estudo).** Quatro gestos que só um camaleão tem, cada um com um significado que não muda de uma cena para outra:
+1. **Muda de cor para dizer de quem está falando.** Fala do carro azul, a pele fica azul; do laranja, laranja; do total, volta ao verde dele. O aluno liga a fala ao desenho sem precisar de seta. É o gesto mais original que ele tem.
+2. **Anda pelo desenho, com os pés nele.** Na régua dos 300 km, na linha do eixo, na borda da mesa: ele vai até a parte de que fala e agarra ali. Não flutua nem aparece do nada.
+3. **Leva o número com a língua.** O número que hoje viaja sozinho do desenho para a conta vai grudado na ponta da língua. Vale a regra: nada se mexe sozinho.
+4. **Um olho no aluno, outro no número.** Os olhos dele giram separados: é natural dele, e diz ao aluno para onde olhar.
+A fala é escrita à mão, sai dele (rabinho curto até a boca), uma ideia por vez, e ensina a conta. A boca só abre enquanto fala. Entre as falas, quieto.
+
+**Nos carros:** ele está na régua embaixo da estrada. A cada hora, percorre um pedaço azul (60) ou laranja (90) e muda de cor junto; quando os carros se encontram, ele está no ponto do encontro; leva o 60, o 90 e o 300 para a equação. A conta e o "2 horas" continuam sendo as maiores letras, e o carro continua sendo do problema: o camaleão não toma o lugar dele. **Na caixa:** os mesmos quatro gestos; ele já tira as bolas com a língua.
+
+**Prova de sim ou não**
+1. Quem vê só o vídeo diz de onde saiu cada número, e responde "quem explicou?" com "o camaleão".
+2. Tampe a fala: pela cor e pelo lugar dele, dá para saber de que carro ele está falando?
+3. Tire o camaleão: a explicação perde alguma coisa? Se não perde, ele está enfeitando.
+4. Borrão: a resposta e a conta ainda ganham dele.
+5. Ele nunca cobre número, carro nem conta, e nada passa por cima da fala.
+6. Troque a cabeça dele pela de outro bicho: a cena ainda funcionaria igual? Se sim, falta originalidade.
+
+**Entrega:** primeiro os carros, com uma versão decidida, e a caixa com o mesmo jeito, na mesma aba (`rev-camaleao-carros` e `rev-camaleao-caixa`). Título e no máximo 2 frases. Teto: 30 créditos. Se tiver Aprovo, vira o molde de todas as cenas.
 

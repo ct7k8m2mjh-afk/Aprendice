@@ -13,6 +13,13 @@ import { defineTelaCheia, useTelaCheia } from './telaCheia';
 
 const LETRAS: Letra[] = ['A', 'B', 'C', 'D', 'E'];
 
+/** A questão aparece em texto (transcrição, ou sem print para mostrar)? Aí as alternativas também vão em texto e a linha da
+ *  fonte fica embaixo delas. Regra única de todas as telas (30/12/2026: o Treino geral decidia sozinho, só pela falta do
+ *  print, e a questão transcrita saía sem as alternativas): nenhuma tela refaz esta conta (testes/questaoEmTexto.test.ts). */
+export function questaoEmTexto(q: Questao, print: string | null | undefined): boolean {
+  return !!q.transcricao || !print;
+}
+
 /** Texto alternativo do print: o enunciado transcrito e as alternativas (princípio 1: o texto serve para acessibilidade e busca). */
 export function textoAlternativo(q: Questao, comNumero = false) {
   const enun = textoDoPrint(q.enun, { numero: q.n, comNumero, materia: materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub) });
@@ -40,9 +47,11 @@ export function Lupa({ src, alt, aoFechar, figura = false, np }: { src: string; 
  *  - `np.cw`/`np.ch` cortam o cabeçalho do topo ("QUESTÃO 146"); `np.pw`/`np.ph`, o traço do pé, que separava da seguinte;
  *  - `np.m` cobre só o número com o papel da página; `np.e`/`np.d` cobrem o traço entre as colunas, nos lados;
  *  - `np.x` são outras tampas, para o que sobrou no meio de print montado de dois pedaços (risco do pé da página, coluna vizinha).
+ *  `dim` (prova completa) guarda o lugar da imagem antes de ela chegar; a chave troca a imagem de uma questão para a outra, para
+ *  a anterior não ficar na tela com o cabeçalho da nova.
  *  A imagem original não muda (no simulado ela aparece inteira). `data-fora`: quanto da altura saiu, em fração da largura. */
-export function ImgPrint({ src, alt, np, lupa = false }: { src: string; alt: string; np?: Questao['np']; lupa?: boolean }) {
-  if (!np || !(np.m || np.cw || np.pw || np.e || np.d || np.x)) return <img src={src} alt={alt} />;
+export function ImgPrint({ src, alt, np, dim, lupa = false }: { src: string; alt: string; np?: Questao['np']; dim?: Questao['dim']; lupa?: boolean }) {
+  if (!np || !(np.m || np.cw || np.pw || np.e || np.d || np.x)) return <img key={src} src={src} alt={alt} width={dim?.[0]} height={dim?.[1]} />;
   const pct = (v = 0) => (v ? `${v * 100}%` : '0');
   const corta = !!(np.cw || np.pw);
   // na tela a altura some de verdade (margem negativa em fração da largura); na lupa, recorte
@@ -57,7 +66,7 @@ export function ImgPrint({ src, alt, np, lupa = false }: { src: string; alt: str
   if (np.d) lado(np.d, { right: 0 });
   const caixa = (
     <span className="np-caixa" style={estilo}>
-      <img src={src} alt={alt} data-fora={(np.cw || 0) + (np.pw || 0)} />
+      <img key={src} src={src} alt={alt} width={dim?.[0]} height={dim?.[1]} data-fora={(np.cw || 0) + (np.pw || 0)} />
       {tampas.map((t, i) => <i key={i} className="np-tampa" style={t} aria-hidden />)}
     </span>
   );
@@ -165,8 +174,19 @@ function passoDasLinhas(img: HTMLImageElement): number {
       }
     }
   } catch { passo = 0; }   // imagem de outra origem: sem medida, escala 1
-  if (viu || passo) PASSO.set(k, passo);   // imagem ainda em branco (não decodificada) não vale como medida: mede de novo na próxima vez
+  if (viu || passo) { PASSO.set(k, passo); PASSO_DA_PROVA.set(pastaDe(k), passo); }   // imagem ainda em branco (não decodificada) não vale como medida: mede de novo na próxima vez
   return passo;
+}
+/** Os prints de uma prova vêm da mesma fonte: enquanto a imagem não chega, vale a última distância medida na prova. */
+const PASSO_DA_PROVA = new Map<string, number>();
+const pastaDe = (url: string) => url.slice(0, url.lastIndexOf('/'));
+
+/** Traz antes da hora o print da próxima questão e já mede a letra dele: ao abrir, ele aparece no tamanho certo. */
+export function adiantaPrintMedido(url: string | null | undefined): void {
+  if (!url || typeof Image === 'undefined') return;
+  const im = new Image();
+  im.onload = () => { passoDasLinhas(im); };
+  im.src = url;
 }
 
 function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
@@ -178,7 +198,9 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
     const tira = () => { atual = 0; cartao.style.removeProperty('--q-pw'); };
     const ajusta = () => {
       const resp = cartao.querySelector<HTMLElement>('.q-resp');
-      if (innerWidth <= 700 || !img.naturalWidth || !img.naturalHeight || resp?.classList.contains('com-texto') || cartao.closest('.q-grade.em-texto')) { tira(); return; }
+      // tamanho natural: o dos dados (prova completa, atributos da imagem), que vale antes de ela chegar; senão, o da imagem
+      const natW = Number(img.getAttribute('width')) || img.naturalWidth, natH = Number(img.getAttribute('height')) || img.naturalHeight;
+      if (innerWidth <= 700 || !natW || !natH || resp?.classList.contains('com-texto') || cartao.closest('.q-grade.em-texto')) { tira(); return; }
       const cs = getComputedStyle(cartao);
       // resposta ao lado do print (simulado no computador, forma 2): o print usa a altura toda e a largura da sua coluna
       const lado = cartao.classList.contains('q-lado-a-lado') && innerWidth >= 1101;
@@ -193,8 +215,8 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       const topo = pr.getBoundingClientRect().top + scrollY + rolado;
       const baixo = (resp && !lado ? respMax + 14 : 0) + (pe ? pe.offsetHeight : 0) + (lado ? 24 : 8) + (pr.querySelector('.np-topo') ? 6 : 0);
       // largura "natural" na escala de letra comum (linha de ~25 px); com escala medida, o teto é 1,05x em vez de 1,3x
-      const passo = passoDasLinhas(img), esc = passo > 0 ? Math.max(0.55, Math.min(1.9, 25 / passo)) : 1;
-      const nw = img.naturalWidth * esc, ar = 1 / Math.max(0.05, img.naturalHeight / img.naturalWidth - (Number(img.dataset.fora) || 0));   // sem o que foi cortado do topo e do pé (np)
+      const passo = img.complete && img.naturalWidth ? passoDasLinhas(img) : PASSO.get(img.src) ?? PASSO_DA_PROVA.get(pastaDe(img.src)) ?? 0, esc = passo > 0 ? Math.max(0.55, Math.min(1.9, 25 / passo)) : 1;
+      const nw = natW * esc, ar = 1 / Math.max(0.05, natH / natW - (Number(img.dataset.fora) || 0));   // sem o que foi cortado do topo e do pé (np)
       // questão em duas colunas sem rolagem da página (.q-fixa, dono 02/12/2026): o limite é o pé do cartão, não o da
       // tela, e o que vem depois do print no enunciado ("Ver em texto") também tem de caber
       const fixa = !lado && !!cartao.closest('.q-fixa');
@@ -299,7 +321,7 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
       ) : src ? (
         <div className="q-print" ref={setPrEl}>
           <button className="q-print-img" onClick={() => setLupa(true)} aria-label="Ampliar a questão">
-            <ImgPrint src={src} alt={alt} np={npTela} />
+            <ImgPrint src={src} alt={alt} np={npTela} dim={q.dim} />
           </button>
           <div className="q-print-pe">
             <button className="q-amplia" onClick={() => setLupa(true)}><Icone nome="lupa" tam={14} /> Ampliar</button>

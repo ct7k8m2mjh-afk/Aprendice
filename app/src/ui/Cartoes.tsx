@@ -16,6 +16,7 @@ import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { partesFracao } from '../logica/fracao';
 import { Protecao } from './Protecao';
+import { seguraEnter } from './comum';
 
 export type Nota = 'a' | 'q' | 'e';
 
@@ -74,11 +75,25 @@ export function BotoesNota({ aoNotar, sugestao, rec, foca }: { aoNotar: (n: Nota
       scrollBy({ top: Math.max(0, Math.min(falta, max)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   }, [foca]);
+  // Enter fora de botão (o aluno clicou na frase já corrigida ou no fundo) segue com a nota sugerida, como no flashcard. O
+  // Enter que corrigiu não passa daqui: ele chega com o padrão já impedido, e a tecla segurada (repeat) não conta
+  useEffect(() => {
+    if (!foca) return;
+    const f = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.repeat || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const alvo = e.target as HTMLElement | null;
+      if (alvo?.closest?.('button, a, summary, textarea, input:not([readonly]), [role="button"]') || document.querySelector('[aria-modal="true"]')) return;
+      e.preventDefault();
+      grupo.current?.querySelector<HTMLButtonElement>('.nota.sugerida')?.click();
+    };
+    addEventListener('keydown', f);
+    return () => removeEventListener('keydown', f);
+  }, [foca]);
   return (
     <div className="notas" role="group" aria-label="Como foi" ref={grupo}>
       <span className="fraco">Como foi?</span>
       {([['e', 'Errei', 1], ['q', 'Quase', 2], ['a', 'Acertei', 3]] as [Nota, string, number][]).map(([n, t, k]) => (
-        <button key={n} className={'nota n-' + n + (sugestao === n ? ' sugerida' : '')} onClick={() => aoNotar(n)}>
+        <button key={n} className={'nota n-' + n + (sugestao === n ? ' sugerida' : '')} onClick={() => aoNotar(n)} onKeyDown={seguraEnter}>
           <b>{t}</b>{sugestao === n && <i className="nota-sug">sugerido</i>}<small>{quandoVolta(rec, n, Date.now(), agendaDe(pegaEstado()))}</small><kbd>{k}</kbd>
         </button>
       ))}
@@ -715,7 +730,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const alvo = e.target as HTMLElement | null;
       if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA' || alvo.isContentEditable)) return;
-      if (e.key === 'Enter' && (!alvo || !alvo.closest('button, a, [role="button"]'))) { e.preventDefault(); proximo(); }
+      if (e.key === 'Enter' && !e.repeat && (!alvo || !alvo.closest('button, a, [role="button"]'))) { e.preventDefault(); proximo(); }
     };
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
@@ -791,7 +806,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
               <div className="fcard-palrow">
                 {palavra}
                 <div className="fcard-pxw">
-                  <button type="button" ref={prox} className="fcard-px" aria-keyshortcuts="Enter" aria-label={rotuloProximo} onClick={proximo}
+                  <button type="button" ref={prox} className="fcard-px" aria-keyshortcuts="Enter" aria-label={rotuloProximo} onClick={proximo} onKeyDown={seguraEnter}
                     onMouseEnter={(e) => redesenhaSeta(e.currentTarget)} onFocus={(e) => redesenhaSeta(e.currentTarget)}>
                     <svg viewBox="0 0 64 64" aria-hidden focusable="false">
                       <circle className="fcard-px-anel" cx={32} cy={32} r={31} pathLength={1} />
@@ -859,7 +874,7 @@ function CompletarCartao({ m, c, aoNotar }: { m: MateriaId; c: Completar; aoNota
         {comFracoes(a)}
         <input ref={inp} className={'cz-in' + (ver ? (ver === 'certo' ? ' ok' : ver === 'quase' ? ' qs' : ' er') : '')} style={{ width: `${larg}ch` }}
           value={resp} readOnly={!!ver} onChange={(e) => setResp(e.target.value)} aria-label="Palavra que falta"
-          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (!ver) corrigir(); } }} />
+          onKeyDown={(e) => { if (e.key === 'Enter' && !ver) { e.preventDefault(); corrigir(); } }} />
         {b !== undefined && comFracoes(b)}
       </p>
       {!ver && (
@@ -876,7 +891,8 @@ function CompletarCartao({ m, c, aoNotar }: { m: MateriaId; c: Completar; aoNota
             <p>A palavra é <b>{grafia ? <PalavraCerta texto={grafia.certa} grafia={grafia} /> : c.resp}</b>{(() => { const outras = (c.aceita || []).filter((x) => x.trim().toLowerCase() !== c.resp.trim().toLowerCase()); return outras.length ? ` (também vale: ${outras.join(', ')})` : ''; })()}.</p>
           </div>
           <Gosto m={m} id={c.id} tipo="completar" mod={c.mod} />
-          <BotoesNota aoNotar={(n) => aoNotar(n, naoSei ? 'nao-sei' : 'local')} sugestao={ver === 'certo' ? 'a' : ver === 'quase' ? 'q' : 'e'} rec={s.flash[c.id]} />
+          {/* foca: o foco vai à nota sugerida, e Enter confirma e avança (30/12/2026: sem isso, o Enter não fazia nada) */}
+          <BotoesNota foca aoNotar={(n) => aoNotar(n, naoSei ? 'nao-sei' : 'local')} sugestao={ver === 'certo' ? 'a' : ver === 'quase' ? 'q' : 'e'} rec={s.flash[c.id]} />
         </div>
       )}
     </article>
