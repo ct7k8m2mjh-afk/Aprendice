@@ -116,8 +116,8 @@ export function PerguntaNoPainel({ q }: { q: Questao }) {
 }
 
 /** Largura do print (regra do protótipo, app-atual/design/materia.js: ajustaPrint). Acima de 700 px:
- *  - o print estreita até o print inteiro + letras + Confirmar caberem na altura da tela, sem ficar menor que 70% da
- *    escala de leitura (dono, 27/11/2026: "não é possível ver nem a metade da questão");
+ *  - o print estreita até o print inteiro + letras + Confirmar caberem na altura da tela (dono, 27/11/2026: "não é possível ver
+ *    nem a metade da questão"), só enquanto a letra dá para ler; se nem assim couber, não encolhe (30/12/2026);
  *  - nunca passa de 1,3x o tamanho natural (1,05x quando a escala da letra foi medida): um print estreito não vira letra gigante;
  *  - senão fica na largura da coluna e a linha A–E + Confirmar fica presa ao pé da tela.
  *  A largura vai em --q-pw no cartão: o print fica centrado e a linha da resposta acompanha a largura dele. */
@@ -173,7 +173,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
     const cartao = pr?.closest<HTMLElement>('.q-cartao');
     const img = pr?.querySelector('img');
     if (!pr || !cartao || !img) return;
-    let respMax = 0, atual = 0;
+    let respMax = 0, atual = 0, desistiu = '';
     const tira = () => { atual = 0; cartao.style.removeProperty('--q-pw'); };
     const ajusta = () => {
       const resp = cartao.querySelector<HTMLElement>('.q-resp');
@@ -188,7 +188,8 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       // a altura da resposta depende da largura do print e vice-versa: usar a maior já vista nesta questão evita oscilar
       respMax = Math.max(respMax, resp ? resp.offsetHeight : 0);
       const pe = pr.querySelector<HTMLElement>('.q-print-pe');
-      const topo = pr.getBoundingClientRect().top + scrollY;
+      const rolado = !lado && cartao.closest('.q-fixa') ? cartao.scrollTop : 0;   // o cartão rolado por dentro não muda a conta
+      const topo = pr.getBoundingClientRect().top + scrollY + rolado;
       const baixo = (resp && !lado ? respMax + 14 : 0) + (pe ? pe.offsetHeight : 0) + (lado ? 24 : 8) + (pr.querySelector('.np-topo') ? 6 : 0);
       // largura "natural" na escala de letra comum (linha de ~25 px); com escala medida, o teto é 1,05x em vez de 1,3x
       const passo = passoDasLinhas(img), esc = passo > 0 ? Math.max(0.55, Math.min(1.9, 25 / passo)) : 1;
@@ -200,11 +201,16 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       if (fixa) for (let e = pr.nextElementSibling as HTMLElement | null; e; e = e.nextElementSibling as HTMLElement | null) depois += e.offsetHeight + (parseFloat(getComputedStyle(e).marginTop) || 0);
       const chao = fixa ? cartao.getBoundingClientRect().bottom + scrollY - depois - 6 : innerHeight;
       const cabe = (chao - topo - baixo) * ar, alvo = Math.min(col, (esc !== 1 ? 1.05 : 1.3) * nw);
-      // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela, mas
-      // nunca abaixo de 40% da escala de leitura (a letra continua do tamanho do texto do site) (letra ainda legível); só o que não cabe nem assim fica para rolar.
-      // letra sem medida confiável (22/12/2026): 50%, porque em 12 prints de letra miúda os 40% deixavam as linhas a 8 px
-      const piso = Math.min(alvo, (lado ? 0.3 : passo < 0 ? 0.5 : 0.4) * nw);
-      const pw = Math.max(320, Math.round(Math.min(alvo, Math.max(piso, cabe))));
+      // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela enquanto a letra dá
+      // para ler: metade da escala de leitura (letra de ~10 px na tela; 60% quando a letra do print não dá para medir e pode ser miúda).
+      // Print que nem assim caberia não encolhe: fica na largura de leitura e rola, com A–E e "Confirmar" presos no pé (30/12/2026;
+      // antes ele ia a 40%, com letra de ~8 px, e rolava do mesmo jeito)
+      const legivel = Math.min(alvo, (passo < 0 ? 0.6 : 0.5) * nw);
+      // estreitar o print pode quebrar o pé dele em duas linhas e aí ele deixa de caber: nesse caso fica largo de vez nesta tela, senão
+      // iria e voltaria sem parar
+      const tela = `${Math.round(col)}x${innerHeight}`;
+      if (atual && cabe < legivel) desistiu = tela;
+      const pw = Math.max(320, Math.round(cabe >= legivel && desistiu !== tela ? Math.min(alvo, cabe) : alvo));
       if (pw >= col - 1) { tira(); return; }
       if (!atual || Math.abs(pw - atual) > 24) { atual = pw; cartao.style.setProperty('--q-pw', pw + 'px'); }   // sem tremer por poucos pixels
       // cartão que só rola por causa do respiro do topo (print já na largura mínima): fica sem o respiro
