@@ -152,6 +152,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
+- Pad1cae3c (UFT 2023/2 q17 da tarde, H07.7): só há gabarito preliminar (D); dois especialistas às cegas marcaram D → entra com o gabarito do Aprendice (`gabarito_aprendice` na resolução; aviso no site).
+
 - P5a87d16d (H03.4, C): os dois professores às cegas marcaram C (certeza baixa); a IV erra o rei (D. João III) e a causa do Governo-Geral, e a V tem anacronismo (café e cacau no século XVI); a C é a única sem a IV; alerta na resolução.
 
 - Ped7cb4b3 (URCA 2023.1 q65, H03.1, A) e P2a3c0693 (URCA 2023.1 q64, H03.1, B): dois de três professores às cegas chegaram à oficial; em P2a3c0693 a afirmativa III (Tabajara vindos do litoral da Bahia) é duvidosa (a bibliografia aponta Pernambuco e Paraíba), mas a B é a única alternativa possível; alerta na resolução.
