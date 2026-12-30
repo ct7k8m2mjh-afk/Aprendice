@@ -1,0 +1,82 @@
+/**
+ * Os dois carros (M04.5 p. 3) e a média com livros (M14.1 p. 1): a matemática de cada quadro, lida do desenho em pixels e refeita aqui
+ * por outro caminho, e a frase à mão ao lado do que muda. O que vale para toda cena está em cenasLivro.test.ts.
+ */
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { batem, leQuadro, viagens, type Area, type Quadro } from './quadro';
+// @ts-expect-error cena em .mjs
+import * as carrosMjs from '../ui/revisao-livro/folha/vivas/M04.5-3.mjs';
+// @ts-expect-error cena em .mjs
+import * as mediaMjs from '../ui/revisao-livro/folha/vivas/M14.1.mjs';
+// @ts-expect-error motor em .mjs
+import * as tempoMjs from '../ui/revisao-livro/folha/vivas/tempo.mjs';
+
+type Valores = Record<string, number>;
+interface Est { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores }
+interface Cena { alturas: number[]; linha: { M: { ini: number; fim: number; fala: string }[]; dur: number }; numeros: () => Record<string, number>; desenho: (H: number, E?: Valores) => string; nota: (H: number, e: Est, s?: string, t?: { z: number; extra: number }) => string }
+const est = (tempoMjs as { estado: (L: unknown, t: number) => Est }).estado;
+const ferra = (C: Cena) => ({ q: (H: number, t: number): Quadro => leQuadro(C.desenho(H, est(C.linha, t).E)), E: (t: number) => est(C.linha, t).E, cada: (n = 10) => Array.from({ length: Math.floor(C.linha.dur * n) + 1 }, (_, i) => i / n) });
+const xs = (a: Area) => a.pts.map((p) => p[0]), larg = (a: Area) => Math.max(...xs(a)) - Math.min(...xs(a));
+const quem = (C: Cena, H: number) => viagens((t) => ferra(C).q(H, t), C.linha.dur).map((v) => v.s);
+const peca = (Q: Quadro, n: string) => Q.imagens.filter((i) => i.src.includes(n));
+
+describe('os dois carros', () => {
+  const C = carrosMjs as Cena, { q, E, cada } = ferra(C);
+  it('300 km a 60 e 90 km/h: 150 km por hora, 2 horas, 120 e 180 km', () => { const N = C.numeros(); expect([N.junto, N.h, N.d1, N.d2]).toEqual([150, 2, 120, 180]); expect(N.d1 + N.d2).toBe(N.D); });
+  it.each(C.alturas)('altura %i: em todo instante a frente de cada carro está no km dele, a faixa vai até lá e a roda rola sem escorregar', (H) => {
+    let ant: { x: number; g: number } | null = null;
+    for (const t of cada()) {
+      const Q = q(H, t), h = E(t).t1 + E(t).t2, faixa = Q.areas.find((a) => a.c === 'f-b0')!, x0 = Math.min(...xs(faixa)), k = larg(faixa) / 300, A = peca(Q, '/azul')[0], B = peca(Q, '/laranja')[0];
+      expect(A.eixo[0], `${t} s`).toBeCloseTo(x0 + 60 * h * k, 0); expect(B.eixo[0], `${t} s`).toBeCloseTo(x0 + (300 - 90 * h) * k, 0);
+      if (h > 0.02) { expect(larg(Q.areas.find((a) => a.c === 'f-b1')!)).toBeCloseTo(60 * h * k, 0); expect(larg(Q.areas.find((a) => a.c === 'f-b2')!)).toBeCloseTo(90 * h * k, 0); }
+      expect(peca(Q, '/roda')).toHaveLength(4);
+      const g = +/translate\([^)]*\) rotate\((-?[\d.]+)\)[^>]*><image[^>]*roda/.exec(C.desenho(H, E(t)).split('/laranja').pop()!.split('/azul').pop()!)?.[1]! || 0; if (ant && A.eixo[0] > ant.x) expect((g - ant.g) * Math.PI / 180 * 7.2).toBeCloseTo(A.eixo[0] - ant.x, 0); ant = { x: A.eixo[0], g };
+    }
+  });
+  it('o relógio dá uma volta por hora, e os carros param em 1 h e em 2 h', () => {
+    expect(C.linha.M.map((m) => E(m.fim - 0.01).t1 + E(m.fim - 0.01).t2)).toEqual([0, 1, 1, 2, 2, 2, 2]);
+    for (const t of cada()) { const h = E(t).t1 + E(t).t2, p = [...C.desenho(330, E(t)).matchAll(/f-pt"[^>]*x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)].map((m) => Math.atan2(+m[3] - +m[1], +m[2] - +m[4]) / Math.PI / 2), d = (a: number, b: number) => Math.abs(((a - b) % 1 + 1.5) % 1 - 0.5); expect(d(p[0], h / 12)).toBeLessThan(0.01); expect(d(p[1], h)).toBeLessThan(0.01); }
+  });
+  it('os números saem do desenho nesta ordem; só o 150, que nasce na soma, vai da conta para a conta', () => { expect(quem(C, C.alturas[0])).toEqual(['60', '90', '300', '150', '2', '2']); });
+});
+
+describe('a média com livros', () => {
+  const C = mediaMjs as Cena, { q, E, cada } = ferra(C), H = C.alturas[0], livros = (Q: Quadro) => peca(Q, '/livro-').filter((i) => i.op > 0.99);
+  const pilhas = (Q: Quadro) => { const c: Record<number, number> = {}; for (const b of livros(Q)) { const x = Math.round(b.eixo[0]); c[x] = (c[x] || 0) + 1; } return Object.keys(c).map(Number).sort((a, b) => a - b).map((x) => c[x]); };
+  it('moda 2, mediana 3, soma 20 e média 4', () => { const N = C.numeros(); expect([N.moda, N.mediana, N.s, N.n, N.media]).toEqual([2, 3, 20, 5, 4]); });
+  it('começa como a página diz, 7, 2, 6, 2 e 3 livros; fica em ordem; nunca perde nem ganha um livro; termina com 4 em cada pilha', () => {
+    const d = JSON.parse(readFileSync(join(resolve(__dirname, '../../..'), 'docs/revisao/mat/folhas/M14.1.json'), 'utf8')) as { folhas: { exemplo: { p: string } }[] };
+    expect(pilhas(q(H, 0))).toEqual(d.folhas[0].exemplo.p.match(/\d+/g)!.map(Number)); expect(pilhas(q(H, C.linha.M[0].fim))).toEqual([2, 2, 3, 6, 7]); expect(pilhas(q(H, C.linha.dur))).toEqual([4, 4, 4, 4, 4]);
+    for (const t of cada()) { const e = E(t); if ([e.c2, e.c3, e.v20].every((v) => v <= 0 || v >= 1)) expect(livros(q(H, t)).length, `${t} s`).toBe(20); }
+  });
+  it('o número embaixo de cada pilha é o de livros que estão nela, em todo instante parado; no fim, cinco vezes o 4, sem moda nem mediana', () => {
+    const y0 = H - 78, em = (Q: Quadro) => Q.nomes.filter((n) => /^\d$/.test(n.s) && n.op > 0.9 && n.x1 < 500 && n.y0 > y0 + 12 && n.y1 < y0 + 48).sort((a, b) => a.x0 - b.x0).map((n) => +n.s);
+    for (const t of cada()) { const e = E(t); if (e.ordem < 1 || (e.s0 > 0 && e.soma < 1) || Object.entries(e).some(([k, v]) => /^(b\d|c2|c3|v20)$/.test(k) && v > 0 && v < 1)) continue; const Q = q(H, t); if (e.s0 <= 0 || e.v20 >= 1) expect(em(Q), `${t} s`).toEqual(pilhas(Q)); }
+    const fim = q(H, C.linha.dur); expect(em(fim)).toEqual([4, 4, 4, 4, 4]); expect(fim.nomes.filter((n) => n.op > 0 && /mod|media/.test(n.s))).toEqual([]);
+  });
+  it('um livro por vez, e no fim nenhum fica no lugar de outro', () => {
+    for (const t of cada(30)) expect(Object.entries(E(t)).filter(([k, v]) => /^b\d$/.test(k) && v > 0 && v < 1).length).toBeLessThanOrEqual(1);
+    expect(new Set(livros(q(H, C.linha.dur)).map((b) => b.eixo.map(Math.round).join())).size).toBe(20);
+  });
+  it('a régua deita no alto do 4.º livro das cinco pilhas, e o 4 só entra na conta depois disso', () => {
+    const Q = q(H, C.linha.dur), y = [...new Set(livros(Q).map((b) => Math.round(b.eixo[1] * 10) / 10))].sort((a, b) => a - b), passo = y[1] - y[0], R = peca(Q, '/regua')[0]; expect(R.eixo[1]).toBeCloseTo(y[0] - passo, 0);
+    const rx = R.pts.map((p) => p[0]), bx = livros(Q).flatMap((b) => b.pts.map((p) => p[0])); expect(Math.min(...rx)).toBeLessThan(Math.min(...bx)); expect(Math.max(...rx)).toBeGreaterThan(Math.max(...bx));
+    for (const t of cada(20)) if (E(t).res > 0) expect(E(t).desce).toBe(1);
+  });
+  it('os números saem do desenho nesta ordem; só o 20, que nasce na soma, vai da conta para a conta', () => { expect(quem(C, H)).toEqual(['2', '2', '3', '6', '7', '20', '5']); });
+});
+
+describe.each([['carros', carrosMjs as Cena], ['média', mediaMjs as Cena]])('a frase à mão: %s', (_, C) => {
+  it('até 6 palavras, 26 px ou mais na tela', () => {
+    for (const m of C.linha.M) expect(m.fala.replace(/[.:]/g, '').split(/\s+/).length, m.fala).toBeLessThanOrEqual(6);
+    for (const z of [1, 0.9, 0.8]) for (const m of C.linha.M) for (const s of C.nota(330, est(C.linha, m.fim - 0.01), 'lado', { z, extra: 0 }).matchAll(/font-size:([\d.]+)px/g)) expect(+s[1] * z).toBeGreaterThanOrEqual(26);
+  });
+  it.each(C.alturas)('altura %i: a frase não sai da folha nem encosta em nome ou conta', (H) => {
+    const ruins = new Set<string>();
+    for (const z of [1, 0.84]) for (let t = 0; t < C.linha.dur; t += 0.1) { const e = est(C.linha, t), F = leQuadro(C.nota(H, e, 'lado', { z, extra: 0 })).nomes, N = leQuadro(C.desenho(H, e.E)).nomes;
+      for (const f of F) { if (f.x0 < 30 || f.x1 > 640 || f.y0 < -4 || f.y1 > H + 10) ruins.add(`${z}: "${f.s}" sai (${f.x0.toFixed(0)}–${f.x1.toFixed(0)}, ${f.y0.toFixed(0)}–${f.y1.toFixed(0)})`); for (const n of N) if (n.op > 0.3 && f.op > 0.3 && batem(f, n, 2)) ruins.add(`${z}: "${f.s}" em cima de "${n.s}"`); } }
+    expect([...ruins]).toEqual([]);
+  });
+});

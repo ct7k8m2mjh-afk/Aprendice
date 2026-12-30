@@ -1,6 +1,6 @@
 # Objetos para ilustrar: vaso, carros e média
 
-Lista de peças para as três cenas que o dono devolveu em 30/12/2026. **O estilo é o de `DESENHO-DE-VERDADE.md`** (a correção dele que vale: "Nao é realista. É 2D"): a ilustração 2D dos flashcards, com contorno fino marrom-escuro, cor chapada, no máximo uma sombra e um brilho por peça, sem textura de lápis, aquarela ou madeira. O vaso é da sessão "Designer — revisão"; carros e média esperam o Aprovo dele.
+Lista de peças para as três cenas que o dono devolveu em 30/12/2026. **O estilo é o de `DESENHO-DE-VERDADE.md`** (a correção dele que vale: "Nao é realista. É 2D"): a ilustração 2D dos flashcards, com contorno fino marrom-escuro, cor chapada, no máximo uma sombra e um brilho por peça, sem textura de lápis, aquarela ou madeira. O vaso é da sessão "Designer — revisão"; Carros e média foram feitos em 30/12/2026, depois do Aprovo do vaso e da frase; o que mudou em relação às listas abaixo está no fim, em "Como ficaram".
 
 O que ele pediu:
 - Vaso (Peço mudanças): "Eu quero que o desenho da agua e as ilustrações pareca de fato o que é. A agua precisa parecer agua e nao um risco e cor azul subindo"
@@ -144,3 +144,10 @@ O 21st não tem nada de objetos empilhados que sirva: só cartões de site.
 - Bing, Openverse e Wikimedia: vieram vazios, fora do assunto ou bloqueados. O Pinterest abriu; o link é o da busca, e a ordem das imagens pode mudar.
 - Nano Banana 2: não usei; nenhuma imagem é gerada antes do Aprovo do estilo.
 - Não achei vídeo de professor que desenha no caderno nem página de livro didático brasileiro para estas três cenas.
+
+## Como ficaram (30/12/2026)
+
+Peças, pedidos e recortes: `pecas/carros/` e `pecas/media/`. Cenas: `folhas/figuras/M04.5-3.mjs` e `M14.1.mjs`. Prova: `app/src/testes/cena-carros-media.test.ts`.
+
+- **Carros:** cada um na sua faixa, para se cruzarem e não baterem. As rodas giram o que o carro anda. Um relógio dá a volta a cada hora. A barra de 300 km fica embaixo da estrada e se pinta até o para-choque da frente de cada carro. O ponto de encontro não tem marco de km.
+- **Média:** livros vistos com a capa, a lombada e as folhas (só a lombada parecia giz de cera). As pilhas começam na ordem da lista e se arrumam. A moda e a mediana trocam a cor da capa. Os livros mudam de pilha um a um, deixando o contorno, e uma régua pousa em cima das cinco pilhas iguais. O apoio é uma tábua, sem pés.
