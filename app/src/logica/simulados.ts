@@ -191,7 +191,8 @@ export function planoRefazer(f: Pick<SimuladoFeito, 'sid' | 'titulo' | 'ts' | 'i
 /** Casa da folha de respostas e do gabarito do simulado da prova inteira (dono, 16/12/2026: "o usuário não irá abrir
  *  [as anuladas], apenas irá aparecer no gabarito ou no número de questões que será feita durante os simulados como
  *  questão anulada, representada por um pequeno texto no lugar do número da questão: Anulada"). `pos` é o número que a
- *  casa mostra (1, 2, …), contando as anuladas; `i` é o índice do item no simulado. */
+ *  casa mostra: na prova (inteira ou um dia do ENEM), o oficial (campo n do prova.json), que é o do caderno e o do print
+ *  (o 2º dia do ENEM vai de 91 a 180; 30/12/2026); nos outros simulados, a ordem (1, 2, …). `i` é o índice do item. */
 export type CasaFolha = { anulada: true; pos: number } | { anulada: false; pos: number; i: number };
 
 /** Números na prova das questões anuladas (pela banca: sem gabarito ou em fora.anuladas; pelo Aprendice: em
@@ -214,17 +215,29 @@ export function casasDaFolha(itens: { id: string }[], p: Pick<ProvaCompleta, 'qu
     const lo = Math.min(...(ns as number[])), hi = Math.max(...(ns as number[]));
     anul = anul.filter((n) => n > lo && n < hi);
   }
+  // "Refazer erradas" é um simulado curto à parte: conta de 1 até o número de questões dele
+  const oficial = !sid.includes(REFAZER);
   const out: CasaFolha[] = [];
   let k = 0, pos = 0;
+  const conta = (n: number) => { pos++; return oficial ? n : pos; };
   ns.forEach((n, i) => {
-    while (k < anul.length && anul[k] < (n as number)) { out.push({ anulada: true, pos: ++pos }); k++; }
-    out.push({ anulada: false, pos: ++pos, i });
+    while (k < anul.length && anul[k] < (n as number)) out.push({ anulada: true, pos: conta(anul[k++]) });
+    out.push({ anulada: false, pos: conta(n as number), i });
   });
-  while (k < anul.length) { out.push({ anulada: true, pos: ++pos }); k++; }
+  while (k < anul.length) out.push({ anulada: true, pos: conta(anul[k++]) });
   return out;
 }
 
-/** Número que o item i mostra no simulado (cabeçalho, folha, gabarito), contando as anuladas antes dele. */
+/** O "de N" do contador: o último número da folha ("Questão 91 de 180" no 2º dia do ENEM). */
+export function ultimoDaFolha(casas: CasaFolha[]): number { return casas.length ? casas[casas.length - 1].pos : 0; }
+
+/** Quanto do simulado o item i representa na barra (0 a 1): o lugar dele na folha, não o número oficial. */
+export function andamentoNaFolha(casas: CasaFolha[], i: number): number {
+  const k = casas.findIndex((x) => !x.anulada && x.i === i);
+  return casas.length ? (k + 1) / casas.length : 0;
+}
+
+/** Número que o item i mostra no simulado (cabeçalho, folha, gabarito). */
 export function posDoItem(casas: CasaFolha[], i: number): number {
   const c = casas.find((x) => !x.anulada && x.i === i);
   return c ? c.pos : i + 1;

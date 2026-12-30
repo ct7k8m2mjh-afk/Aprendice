@@ -2,6 +2,8 @@
 import type { MateriaId } from '../dados/tipos';
 import type { Estado } from '../estado/tipos';
 import { DIA, iniDia } from './revisao';
+import { feita, respondida, respostas, ultimaResposta } from './respostas';
+import { momentosDeProva } from './tentativasSimulado';
 
 export interface DesempenhoMateria { m: MateriaId; resolvidas: number; acertos: number }
 
@@ -15,7 +17,7 @@ export function desempenhoPeriodo(e: Estado, dias: number | null, agora = Date.n
     if (!s) continue;
     let resolvidas = 0, acertos = 0;
     for (const eq of Object.values(s.q)) {
-      const t = eq.tent.filter((x) => x.ts >= ini && x.ts <= agora);
+      const t = respostas(eq).filter((x) => x.ts >= ini && x.ts <= agora);
       if (!t.length) continue;
       resolvidas++;
       if (t[t.length - 1].ok) acertos++;
@@ -30,7 +32,7 @@ export function desempenhoPeriodo(e: Estado, dias: number | null, agora = Date.n
 export function diasDeConstancia(e: Estado, agora = Date.now()): number {
   const dias = new Set<number>();
   for (const s of Object.values(e.materias)) if (s) {
-    for (const eq of Object.values(s.q)) for (const t of eq.tent) if (t.ts <= agora) dias.add(iniDia(t.ts));
+    for (const eq of Object.values(s.q)) for (const t of eq.tent) if (t.ts <= agora && respondida(t)) dias.add(iniDia(t.ts));
     for (const f of Object.values(s.flash)) for (const h of f.hist || []) if (h.ts <= agora) dias.add(iniDia(h.ts));
   }
   let d = iniDia(agora);
@@ -76,11 +78,14 @@ interface MateriaLeve { id: MateriaId; banco: QuestaoLeve[]; porSub: Map<string,
 /**
  * "Continue de onde parou" com o índice leve do Início: a última questão respondida que ainda existe no site, o conteúdo
  * dela (a escada, na região do aluno) e a próxima por fazer. `filtra` é o filtro de região (logica/regiao.ts, filtraRegiao).
+ * A resposta dada num simulado de prova inteira não conta aqui: a prova passa por todas as matérias, e o lugar do aluno
+ * continua sendo o conteúdo que ele estava treinando.
  */
 export function ondeParouLeve(todas: MateriaLeve[], e: Estado, filtra: (l: QuestaoLeve[]) => QuestaoLeve[]): { m: MateriaId; sub: string; modulo: string; prox: string; posicao: number; total: number } | null {
   const ult: { m: MateriaId; id: string; ts: number }[] = [];
+  const daProva = momentosDeProva(e);
   for (const [m, s] of Object.entries(e.materias)) if (s) for (const [id, eq] of Object.entries(s.q)) {
-    const t = eq.tent[eq.tent.length - 1];
+    const t = ultimaResposta(daProva.size ? { tent: eq.tent.filter((x) => !daProva.has(x.ts)) } : eq);
     if (t) ult.push({ m: m as MateriaId, id, ts: t.ts });
   }
   ult.sort((a, b) => b.ts - a.ts);
@@ -92,7 +97,7 @@ export function ondeParouLeve(todas: MateriaLeve[], e: Estado, filtra: (l: Quest
     const f = filtra(todasRegioes);
     const escada = f.some((x) => x.id === q.id) ? f : todasRegioes;
     const s = e.materias[mc.id]!;
-    const prox = escada.find((x) => !s.q[x.id]?.tent.length) || q;
+    const prox = escada.find((x) => !feita(s.q[x.id])) || q;
     return { m: mc.id, sub: q.sub, modulo: q.modulo, prox: prox.id, posicao: escada.findIndex((x) => x.id === prox.id) + 1, total: escada.length };
   }
   return null;
@@ -142,7 +147,7 @@ export function preparacao(todas: MateriaLeve[], e: Estado, daProva: ((q: Questa
   let comProgresso = false;
   for (const mc of todas) {
     const s = e.materias[mc.id];
-    if (s && Object.values(s.q).some((x) => x.tent.length)) comProgresso = true;
+    if (s && Object.values(s.q).some(feita)) comProgresso = true;
     const base = usaProva ? mc.banco.filter((q) => noAr(q) && daProva!(q)) : daRegiao(mc.banco.filter(noAr));
     const porTema = new Map<string, number>();
     for (const q of base) porTema.set(q.modulo, (porTema.get(q.modulo) || 0) + 1);
@@ -159,10 +164,10 @@ export function preparacao(todas: MateriaLeve[], e: Estado, daProva: ((q: Questa
     const feitas = new Map<string, { n: number; ok: number }>();
     if (s) for (const q of mc.banco) {
       if (!conj.has(q.modulo)) continue;
-      const t = s.q[q.id]?.tent;
-      if (!t?.length) continue;
+      const t = ultimaResposta(s.q[q.id]);
+      if (!t) continue;
       const x = feitas.get(q.modulo) || { n: 0, ok: 0 };
-      x.n++; if (t[t.length - 1].ok) x.ok++;
+      x.n++; if (t.ok) x.ok++;
       feitas.set(q.modulo, x);
     }
     let n = 0, ok = 0, treinados = 0;

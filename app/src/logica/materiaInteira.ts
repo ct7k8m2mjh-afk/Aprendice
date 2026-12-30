@@ -13,7 +13,8 @@
  */
 import type { MateriaId } from '../dados/tipos';
 import type { CaiuNasProvas, Capitulo, ProgressoGeral, RevisaoGeral, TopicoGeral } from './revisaoGeral';
-import { estDaLicao, nrm, pontuaTopico, temTok, tokens, type ProgressoLivro } from './revisaoLivro';
+import { estDaLicao, nrm, pontuaTopico, temTok, tokens, tokensCertos, vocabularioDosCapitulos, type ProgressoLivro } from './revisaoLivro';
+import type { Tolera, Vocabulario } from './parecidas';
 
 /* ============================================================ áreas (dado de interface) */
 
@@ -239,7 +240,16 @@ export function linhaEstado(c: CasaMateria): string {
 /** `pag` = página dupla achada (0 = abre do começo) */
 export interface AchadoTopicoMateria { casa: CasaMateria; top: TopicoCasa; termo: string | null; peso: number; pag: number }
 /** `ativa` = a consulta tem letras bastantes para filtrar o tabuleiro (mesmo sem nenhum achado) */
-export interface BuscaMateria { q: string; ativa: boolean; casas: CasaMateria[]; topicos: AchadoTopicoMateria[]; conj: Set<number> }
+/** `toks` = as palavras buscadas, já com a grafia certa ("bascara" vira "bhaskara"), para marcar nos resultados */
+export interface BuscaMateria { q: string; toks: string[]; ativa: boolean; casas: CasaMateria[]; topicos: AchadoTopicoMateria[]; conj: Set<number> }
+
+/** As palavras do tabuleiro (casas, tópicos, páginas e termos de busca), uma vez por tabuleiro montado. */
+const vocabularios = new WeakMap<MateriaInteira, Vocabulario>();
+function vocabularioDe(mi: MateriaInteira): Vocabulario {
+  let v = vocabularios.get(mi);
+  if (!v) { v = vocabularioDosCapitulos(mi.casas.map((c) => ({ capitulo: c.nome, topicos: c.topicos.map((x) => x.t) }))); vocabularios.set(mi, v); }
+  return v;
+}
 
 /** Mínimo de letras para buscar (uma letra só acenderia o tabuleiro inteiro). */
 export const BUSCA_MIN = 2;
@@ -247,12 +257,14 @@ export const BUSCA_MIN = 2;
 /**
  * Busca no tabuleiro: casas cujo nome tem todas as palavras e tópicos com todas as palavras no título ou nos termos de
  * busca do índice ou no título de uma página do tópico (que abre nela); sem acento e sem maiúscula, por palavra inteira ou começo de palavra ("seno" não acha "cosseno").
+ * Palavra escrita errada vale pela mais parecida do livro (tokensCertos, 30/12/2026; `tolera`: a que está escrita certo, não).
  * Os tópicos achados pelo título vêm antes dos achados por um termo de busca. `conj` = casas a manter acesas.
  */
-export function buscaMateria(mi: MateriaInteira, consulta: string): BuscaMateria {
+export function buscaMateria(mi: MateriaInteira, consulta: string, tolera?: Tolera): BuscaMateria {
   const q = consulta.trim();
-  const out: BuscaMateria = { q, ativa: false, casas: [], topicos: [], conj: new Set() };
-  const toks = tokens(q);
+  const out: BuscaMateria = { q, toks: [], ativa: false, casas: [], topicos: [], conj: new Set() };
+  const toks = tokensCertos(tokens(q), [vocabularioDe(mi)], tolera);
+  out.toks = toks;
   if (nrm(q).replace(/\s+/g, '').length < BUSCA_MIN || !toks.length) return out;
   out.ativa = true;
   const pontos = new Map<string, number>();
