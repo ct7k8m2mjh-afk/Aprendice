@@ -43,6 +43,10 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
 - CORRETOR e AUDITOR rodam também `python3 ferramentas/super-revisao/citacoes_lote.py <lote>` (compara cada citação com a prova e
   com o print) e olham aviso por aviso no print: citação entre aspas é igual à da prova; corte leva `[...]`; reescrita que a
   questão pede não leva aspas de citação sem dizer que é reescrita. Fala de desenho que o programa não leu é aviso falso.
+- As linhas `CHECA` do mesmo programa são avisos sobre a resolução já corrigida: zere `sem-motivo` (a letra errada que só diz quais itens
+  entraram ou ficaram de fora: leve o motivo do passo para a letra, com outras palavras) e `passo-raso` (porquê que só dá o veredito).
+- O aluno não vê `alerta`, `checagem`, `antes`, `pista` nem `essencial`: nunca "veja o alerta"; a ressalva que ele precisa ler vai no passo,
+  na `resposta`, na `armadilha` ou na `erradas`.
 - Erro que pode estar em outras questões já publicadas (dono, 30/12): diga no resumo a questão, o erro e como procurar os iguais.
 - Resumo final em 3 linhas, com os números e o que a sessão precisa decidir.
 
