@@ -146,8 +146,11 @@ export function partesDaResposta(s: string): { letra: Letra | null; resto: strin
 }
 /** Fração comprida não quebra linha: a resposta vai para baixo do quadro da letra, na largura toda ("(4 · cos 85°)/(…)", mat/P41b3cb88). */
 const FRACAO_LARGA = /\((?:[^()]|\([^()]*\)){22,}\)\s*\/|\/\s*\((?:[^()]|\([^()]*\)){22,}\)/;
-/** Ao lado do quadro a resposta começa uma linha: "decrescentes." e "apenas a I." ganham maiúscula; conta e unidade ficam como estão. */
-const comecaResposta = (t: string) => /^(?!(?:sen|cos|tan|log|mol|mdc|mmc|det)\b)[a-zà-ú]{4,}[.,;:]?$/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : comecoDeFrase(t);
+/** A resposta fica sozinha ao lado do quadrado, sem o "Alternativa C:" que vinha antes: começa com maiúscula, a não ser que comece por
+ *  fórmula, unidade ou função ("x = 8", "f(x) = …", "sen x", "mol/L"). */
+const PALAVRA_CURTA = /^(?:[ao]s?|e|é|à|às|aos?|uma?s?|uns|n[ao]s?|d[ao]s?|n[ue]m|em|de|se|só|há|já|ou|eu|me|lá|ir|to|in|of|on|it|is|he|by|an|at|we|if|no|so|as|do|up|be|or) (?=["“‘'«]|\p{Lu}|\p{L}{2,}|[eéaoà] \p{L}{2,}|\d)/u;
+const PALAVRA = /^(?!(?:sen|cos|tan|tg|cotg|sec|arc|arcsen|log|ln|lim|det|mol|mdc|mmc|máx|mín|min|cal|atm|bar|rad|kcal|mmHg)(?!\p{L}))\p{Ll}{3,}(?:-\p{L}+)*(?=[\s.,;:)”"'’!?—–/]|$)/u;
+export const comecaResposta = (t: string) => (PALAVRA_CURTA.test(t) || PALAVRA.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : t);
 /** O número não se separa da unidade na quebra de linha ("1,97 × 10⁸ m/s"). */
 const colaUnidade = (t: string) => t.replace(/([\d⁰¹²³⁴⁵⁶⁷⁸⁹°]) (?=(?:°C|[kcmMnµ]?(?:m|g|s|L|N|J|W|V|A|K|C|Pa|Hz|mol|cal|eV)|min|h|atm|reais|anos|dias)(?:[²³⁻·/.,;)\s]|$))/g, '$1\u00a0');
 function RespostaCerta({ s }: { s: string }) {

@@ -297,8 +297,9 @@ export function QuestaoTela() {
   // estava vazio, e o texto fica à esquerda. Antes, em texto comprido, o aluno abria a questão sem ver nenhuma alternativa.
   // Depois de responder, o painel é da correção e as alternativas, com a certa e a marcada, voltam para baixo do texto.
   const respNoPainel = dupla && altTexto && !revelado;
-  // alternativas compridas: as duas colunas ficam da mesma largura, para caberem mais delas à vista
-  const altsLongas = altTexto && Object.values(q.alts).reduce((n, t) => n + (t || '').length, 0) > 380;
+  // alternativas compridas: as duas colunas ficam da mesma largura, para caberem mais delas à vista; depois da resposta elas voltam para
+  // baixo do texto, e a coluna dele volta a ser a larga
+  const altsLongas = respNoPainel && Object.values(q.alts).reduce((n, t) => n + (t || '').length, 0) > 380;
   const jaRespondida = anteriores > 0 && (
     <p className="q-antes fraco"><Icone nome="repetir" tam={15} /> Você já respondeu esta questão {anteriores === 1 ? 'uma vez' : `${anteriores} vezes`}{f ? `; ela volta ${emDias(f.vence)}` : ''}.</p>
   );
