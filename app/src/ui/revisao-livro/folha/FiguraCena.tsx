@@ -21,7 +21,7 @@ import * as tempoMjs from './vivas/tempo.mjs';
 
 type Valores = Record<string, number>;
 interface Linha { M: { ini: number; fim: number; fala: string }[]; dur: number }
-interface Cena { linha: Linha; desenho: (H: number, E?: Valores) => string }
+interface Cena { linha: Linha; desenho: (H: number, E?: Valores) => string; /** imagens da cena (figuras/ilustra.mjs) */ pecas?: string[] }
 const TP = tempoMjs as {
   PASSO: number; estado: (L: Linha, t: number) => { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores };
   volta: (L: Linha, t: number) => number; avanca: (L: Linha, t: number) => number; pronto: (L: Linha, k: number) => number;
@@ -29,6 +29,14 @@ const TP = tempoMjs as {
 };
 const CENAS = import.meta.glob(['./vivas/*.mjs', '!./vivas/{tempo,solido,ferramentas,M05.3-2}.mjs']) as Record<string, () => Promise<Cena>>;
 const arquivo = (nome: string) => `./vivas/${nome}.mjs`;
+/** as imagens já abertas ficam aqui: o navegador não as solta, e cada quadro as pinta na hora */
+const ABERTAS = new Map<string, HTMLImageElement>();
+/** a história só começa com todas as imagens prontas para pintar; faltou uma, fica a figura parada. Cena sem imagem não espera nada */
+const comImagens = (c: Cena): Cena | Promise<Cena> => (!c.pecas?.length ? c : Promise.all(c.pecas.map((p) => {
+  const u = `ilustracoes/cenas/${p}.webp`, i = ABERTAS.get(u) || new Image();
+  if (!i.src) i.src = u;
+  return i.decode().then(() => { ABERTAS.set(u, i); });
+})).then(() => c));
 /** a linha da frase e dos botões, no pé da figura: uma pauta */
 export const PE_CENA = 30;
 export const temCena = (f: unknown): boolean => arquivo((f as FigPronta).cena || '') in CENAS;
@@ -93,7 +101,7 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
   useEffect(() => {
     let vivo = true;
     const fim = (c: Cena | null) => { if (!vivo) return; vivo = false; clearTimeout(z); if (c) setCena(c); else setFalhou(true); }, z = window.setTimeout(() => fim(null), CARGA);
-    CENAS[arquivo(nome)]().then(fim, () => fim(null));
+    CENAS[arquivo(nome)]().then(comImagens).then(fim, () => fim(null));
     return () => { vivo = false; clearTimeout(z); };
   }, [nome]);
   // começa: tocando (a cada visita, uma vez) ou pronta
