@@ -134,10 +134,11 @@ function Trecho({ conta, materia }: { conta: string; materia?: string }) {
   return <ul className="cor-expl cor-trecho cor-itens">{itens.map((x, k) => <li key={k}>{txt(x)}</li>)}</ul>;
 }
 
-export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
+export function ResolucaoView({ q, r, marcada, materia, origem, partes, segunda }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
   /** computador, painel ao lado (dono, 02/12/2026): a correção em partes, sem rolagem, com "Anterior" e "Próxima";
    *  `fim` é o botão da próxima questão (na última parte) e `inicio` o da anterior (na primeira) */
   partes?: { fim: ReactNode; inicio?: ReactNode };
+  /** a letra é a da segunda tentativa: o acerto diz "Agora sim: é a C." */ segunda?: boolean;
   /** matéria quando a questão não tem código de conteúdo (Questão Aprendice da revisão essencial) */ materia?: string;
   /** linha de origem no cabeçalho no lugar da do gabarito e da prova (Questão Aprendice) */ origem?: ReactNode;
   /** sem efeito desde 02/12/2026: a correção não tem mais rodapé de fonte (a linha da fonte fica embaixo da questão) */ semFonte?: boolean }) {
@@ -209,7 +210,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
           <Icone nome={acertou ? 'check' : marcada ? 'fechar' : 'info'} tam={18} />
         </span>
         <div>
-          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? 'Você acertou' : marcada ? `Você marcou ${marcada}. A resposta correta é ${q.gab}.` : `Gabarito: ${q.gab}`}</h2>
+          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? (segunda ? `Agora sim: é a ${q.gab}.` : 'Você acertou') : marcada ? `Você marcou ${marcada}. A resposta correta é ${q.gab}.` : `Gabarito: ${q.gab}`}</h2>
           {/* a fonte da prova e a do gabarito ficam numa linha só, embaixo da questão (dono, 02/12/2026: nada de fonte no meio
               da correção); aqui só o aviso do gabarito do Aprendice, que o princípio 2 pede também na correção */}
           {origem ?? (avisoGabarito(q) && <p className="res-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>)}

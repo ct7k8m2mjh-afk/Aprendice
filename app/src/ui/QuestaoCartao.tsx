@@ -312,11 +312,11 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
 /** Resposta dentro do cartão (sistema do protótipo): "Sua resposta" + as cinco letras numa linha e, embaixo, a linha de ações
  *  (dica, confirmar / próxima). Presa ao pé da tela enquanto o print rola. */
 export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
-  riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; children?: ReactNode }) {
+  riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; fora?: Letra | null; children?: ReactNode }) {
   return (
     <div className={'q-resp' + (p.mostrarTexto ? ' com-texto' : '')}>
       <div className="q-bolhas">
-        <Alternativas q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} />
+        <Alternativas q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} fora={p.fora} />
       </div>
       {children && <div className="q-acoes">{children}</div>}
     </div>
@@ -384,9 +384,10 @@ export function BotaoTelaCheia() {
 }
 
 /** Alternativas: letra + (quando não há print) o texto. Riscar com o botão direito ou Shift+letra. */
-export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoRiscar, mostrarTexto }: {
+export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoRiscar, mostrarTexto, fora }: {
   q: Questao; escolhida: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
   riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean;
+  /** a letra que o aluno já marcou e errou: riscada pela caneta, não responde mais (segunda chance) */ fora?: Letra | null;
 }) {
   const letras = LETRAS.filter((l) => q.alts[l] !== undefined || !Object.keys(q.alts).length);
   return (
@@ -394,15 +395,17 @@ export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoR
       {letras.map((l) => {
         const cls = ['alt'];
         if (escolhida === l) cls.push('sel');
-        if (riscadas.has(l)) cls.push('riscada');
+        if (riscadas.has(l) && l !== fora) cls.push('riscada');
+        if (l === fora) cls.push('fora');
         if (revelado && l === q.gab) cls.push('certa');
         if (revelado && escolhida === l && l !== q.gab) cls.push('errada');
         return (
-          <button key={l} className={cls.join(' ')} role="radio" aria-checked={escolhida === l} disabled={revelado}
+          <button key={l} className={cls.join(' ')} role="radio" aria-checked={escolhida === l} disabled={revelado || l === fora}
             onClick={() => aoEscolher(l)} onContextMenu={(e) => { e.preventDefault(); aoRiscar(l); }}
-            aria-label={`Alternativa ${l}${mostrarTexto && q.alts[l] ? ': ' + q.alts[l]!.replace(/\*\*|~~/g, '') : ''}${riscadas.has(l) ? ' (riscada)' : ''}`}>
+            aria-label={`Alternativa ${l}${mostrarTexto && q.alts[l] ? ': ' + q.alts[l]!.replace(/\*\*|~~/g, '') : ''}${l === fora ? ' (não é a certa)' : riscadas.has(l) ? ' (riscada)' : ''}`}>
             <span className="alt-l">{l}</span>
             {mostrarTexto && q.alts[l] && <span className="alt-t"><TextoBanca t={q.alts[l]!} /></span>}
+            {l === fora && <i className="sc-risca" aria-hidden />}
           </button>
         );
       })}

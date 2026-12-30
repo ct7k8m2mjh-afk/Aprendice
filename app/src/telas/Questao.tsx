@@ -15,6 +15,8 @@ import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte,
 import { CartaoTeoriaView } from './Tema';
 import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
 import { ResolucaoView } from '../ui/Resolucao';
+import { SegundaChance } from '../ui/SegundaChance';
+import { dicaServe } from '../logica/segundaChance';
 import { urlPrint } from '../dados/conteudo';
 import { ehQuestaoAprendice, type Letra, type MateriaId, type Modulo, type Questao } from '../dados/tipos';
 import { estadoMateriaVazio, type Tentativa } from '../estado/tipos';
@@ -91,6 +93,8 @@ export function QuestaoTela() {
   const res = useResolucoes(m, q?.sub);
   const [escolha, setEscolha] = useState<Letra | null>(null);
   const [revelado, setRevelado] = useState(false);
+  // "Errou? Tente mais uma vez": a letra do primeiro erro, enquanto o aluno tenta de novo (e depois, para a correção saber que foi a segunda)
+  const [errou, setErrou] = useState<Letra | null>(null);
   const [pista, setPista] = useState(false);
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
   const [aba, setAba] = useState<AbaPainel>('res');
@@ -130,7 +134,7 @@ export function QuestaoTela() {
   }, [mc, q?.sub, q?.id, ctx, nv]);
 
   useEffect(() => {
-    setPista(false); setRiscadas(new Set()); setAba('res');
+    setPista(false); setRiscadas(new Set()); setAba('res'); setErrou(null);
     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12)
     const r = ctx !== 'revisao' ? respostaDaVisita(id) : null;
     setEscolha((r?.letra as Letra) || null); setRevelado(!!r);
@@ -153,13 +157,17 @@ export function QuestaoTela() {
   const reveladoEm = useRef(0);
   const confirma = () => {
     if (!q || !escolha || revelado) return;
-    registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
-    marcaRespondida(q.id, escolha);
+    // só a primeira resposta é guardada: o erro volta na revisão mesmo quando a segunda acerta
+    if (!errou) {
+      registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
+      marcaRespondida(q.id, escolha);
+    }
     reveladoEm.current = Date.now();
-    setRevelado(true);
+    if (!errou && q.gab && escolha !== q.gab && dicaServe(q.pista || res?.[q.id]?.pista)) { setErrou(escolha); setEscolha(null); } else setRevelado(true);
     setAba('res');
     requestAnimationFrame(() => mostraPainel(true));
   };
+  const verResposta = () => { if (!errou || revelado) return; setEscolha(errou); reveladoEm.current = Date.now(); setRevelado(true); setAba('res'); requestAnimationFrame(() => mostraPainel(true)); };
   const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
   const vaiPara = (x?: Questao, voltando = false) => {
     // voltar à anterior não encerra a sessão do dia nem gasta uma vaga dela: devolve a vaga
@@ -186,12 +194,13 @@ export function QuestaoTela() {
       const mapa: Record<string, Letra> = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
       const l0 = (['A', 'B', 'C', 'D', 'E'].includes(k) ? k : mapa[k]) as Letra | undefined;
       const l = l0 && q && (q.alts[l0] !== undefined || !Object.keys(q.alts).length) ? l0 : undefined;
-      if (l && !revelado) {
+      if (l && !revelado && l === errou) e.preventDefault(); // a letra que já foi não responde
+      else if (l && !revelado) {
         e.preventDefault();
         if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; });
         else setEscolha(l);
-      } else if (e.key === 'Enter') { e.preventDefault(); if (!revelado) confirma(); else if (Date.now() - reveladoEm.current > 900) vaiPara(prox); }
-      else if (k === 'H' && !revelado) { setPista(true); setAba('res'); }
+      } else if (e.key === 'Enter') { e.preventDefault(); if (Date.now() - reveladoEm.current > 900) { if (!revelado) confirma(); else vaiPara(prox); } }
+      else if (k === 'H' && !revelado && !errou) { setPista(true); setAba('res'); }
       else if (k === 'P' && !revelado) crono.alterna();
       else if (e.key === 'ArrowRight' && revelado) vaiPara(prox);
       else if (e.key === 'Escape') { if (telaCheia) defineTelaCheia(false); else volta(); }
@@ -277,12 +286,12 @@ export function QuestaoTela() {
               antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>}
               depois={<>{sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etqOculta}</>}
               acao={<button className={'q-marca' + (eq?.rev ? ' marcado' : '')} onClick={() => alternaMarcada(m, q.id)} aria-pressed={!!eq?.rev} aria-label="Revisar depois" title="Revisar depois"><Icone nome="marcador" /></button>} />
-            <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
+            <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas} fora={escolha !== errou ? errou : null}
               aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
               mostrarTexto={altTexto}>
               {!revelado ? (
                 <>
-                  {textoPista && <button className="q-dica" onClick={pedeDica} disabled={pista} title="Dica (H)"><Icone nome="lampada" /> Dica</button>}
+                  {errou ? <button className="q-dica" onClick={verResposta}>Ver a resposta</button> : textoPista && <button className="q-dica" onClick={pedeDica} disabled={pista} title="Dica (H)"><Icone nome="lampada" /> Dica</button>}
                   <button className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
                 </>
               ) : (
@@ -300,17 +309,17 @@ export function QuestaoTela() {
             <div className="q-lado-corpo" id="q-lado-corpo">
               {aba === 'res' && (revelado ? (
                 dupla ? (
-                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
+                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} segunda={!!errou} partes={{
                     fim: <button className={'btn' + (!prox && continuaRevisao ? ' longo' : '')} onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>,
                   }} />
                 ) : <>
-                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
+                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} segunda={!!errou} />
                   <div className="q-lado-fim">
                     {ant ? <button className="btn sec" onClick={() => vaiPara(ant, true)}><Icone nome="esquerda" /> Anterior</button> : <span />}
                     <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
                   </div>
                 </>
-              ) : (
+              ) : errou && textoPista ? <SegundaChance id={q.id} letra={errou} dica={textoPista} /> : (
                 <>
                   {anteriores > 0 && (
                     <p className="q-antes fraco"><Icone nome="repetir" tam={15} /> Você já respondeu esta questão {anteriores === 1 ? 'uma vez' : `${anteriores} vezes`}{f ? `; ela volta ${emDias(f.vence)}` : ''}.</p>
