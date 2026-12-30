@@ -41,9 +41,9 @@ export const roteiro = {
 export const linha = monta(roteiro, numeros);
 
 const lim = (x) => Math.max(0, Math.min(1, x)), fase = (q, a, b) => lim((q - a) / (b - a)), mix = (a, b, p) => a + (b - a) * p, suave = (p) => p * p * (3 - 2 * p), CX = 0.74;
-/** o palco: o bicho (x = o meio dele, y = o galho), a bandeja, a borda da parede da frente da caixa (bx, by), as contagens e as linhas da conta. A largura a mais da folha separa os dois lados */
+/** A conta é a informação que mais importa, e por isso é a maior letra da cena, até onde o lugar deixa (dono, 30/12/2026: "entender quais infrmacoes tem prioridade deixando as com uma fonte maior que as outras"). O palco: o bicho (x = o meio dele, y = o galho), a bandeja, a borda da parede da frente da caixa (bx, by), as contagens e as linhas da conta. A largura a mais da folha separa os dois lados */
 export const medidas = (H, extra = 0, z = 1) => {
-  const LT = letras(z), u = LT.u, e = -extra / 2, a = 0.75 * e, chao = 204, bx = 321 + a * 0.6, by = chao - 37, y0 = 34 * u + (292 - 236 * u) / 2, esq = 414 + a * 0.3, L = esq + (612 - e - esq - 204 * u) / 2;
+  const LT = letras(z), e = -extra / 2, a = 0.75 * e, chao = 204, bx = 321 + a * 0.6, by = chao - 37, esq = 410 + a * 0.3, u = Math.min(LT.u * 1.16, (614 - e - esq) / 204), y0 = 34 * u + (292 - 236 * u) / 2, L = esq + (614 - e - esq - 204 * u) / 2;
   return { u, chao, bicho: { x: 107.5 + e * 0.9, y: 113 }, bx, by, R: 16.5 * CX, bolaY: by - 7.4, band: { x: 193 + a * 0.85, y: chao - 29.8, bola: chao - 24 }, nome: chao + 5 + 0.78 * LT.rot, c: chao + 5 + 0.78 * LT.rot + 1.3 * LT.num, cx: { az: bx - 66, la: bx, t: bx + 66 }, y1: y0, y2: y0 + 82 * u, y3: y0 + 166 * u, F: [L + 59 * u, L + 113 * u, L + 179 * u], ico: [L + 9 * u, L + 28 * u], G: L + 53 * u };
 };
 /** o valor escrito que troca à vista: `muda` = [[quanto andou, em que ponto troca, valor novo], …] na ordem; o velho some antes de o novo entrar */
@@ -85,7 +85,7 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
   o += some(caixinha(cx.az, c, 0, kn), E.cAz) + some(caixinha(cx.la, c, 0, kn), E.cLa * pronta) + some(caixinha(cx.t, c, 0, kn), E.cT * pronta);
   nomes += conta(cx.az, valendo(N.az, az), deixa(E.a1) * deixa(E.a3)) + conta(cx.la, valendo(N.la, la), deixa(E.l1) * deixa(E.l3)) + conta(cx.t, valendo(N.t, tt), deixa(E.a2) * deixa(E.a4) * deixa(E.l2) * deixa(E.l4));
   // os dois caminhos: 3 sobre 5 vezes 2 sobre 4; 2 sobre 5 vezes 1 sobre 4
-  const t = LT.conta, esc = (x, y, s, cl = '') => mao(x, y, s, { c: (cl + ' semh').trim(), t }), barra = (x, y, w = 15) => `<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:${(1.9 * Math.min(1, u + 0.1)).toFixed(2)}" x1="${(x - w * u).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + (w + 4) * u).toFixed(1)}" y2="${y.toFixed(1)}"/>`;
+  const t = 28 * u, esc = (x, y, s, cl = '') => mao(x, y, s, { c: (cl + ' semh').trim(), t }), barra = (x, y, w = 15) => `<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:${(1.9 * Math.min(1, u + 0.1)).toFixed(2)}" x1="${(x - w * u).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + (w + 4) * u).toFixed(1)}" y2="${y.toFixed(1)}"/>`;
   const cima = (x, y) => ({ x, y: y - 10 * u, l: 'mao', dx: TN, t }), baixo = (x, y) => ({ x, y: y + 24 * u, l: 'mao', dx: TN, t }), sinal = (x, y, s) => esc(x, y + 7 * u, s), quadro = (d, s) => caixinha(d.x + TN, d.y, s, u);
   /** número colorido que fica na cor da tinta enquanto está no quadradinho azul (q = quanto da cor) */
   const cor2 = (d, s, k, q) => (q >= 1 ? esc(d.x, d.y, s, k) : esc(d.x, d.y, s).replace('style="', `style="fill:color-mix(in srgb,var(--lv-${k}) ${Math.round(100 * q)}%,var(--cad-tinta));`));

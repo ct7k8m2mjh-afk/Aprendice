@@ -49,7 +49,11 @@ describe('o muro ilustrado', () => {
     const A = n === 6 ? OBRA6 : OBRA4, tem = new Set<number>(), F = O.FIADA; expect(A.postos.length).toBe(60); expect(A.dias.length).toBe(60 / n);
     A.postos.forEach(([, b]) => { const f = Math.floor(b / F), k = b % F; if (f) (f % 2 ? [k, k + 1] : [k - 1, k]).filter((v) => v >= 0 && v < F).forEach((v) => expect(tem.has((f - 1) * F + v), `bloco ${b}`).toBe(true)); tem.add(b); }); expect(tem.size).toBe(60);
     A.dias.forEach((t, d) => expect(A.postos.filter(([h]) => h <= t).length).toBe((d + 1) * n));
-    for (let t = 0; t <= A.volta; t += 1 / 30) { const mao = O.poses(A, t).filter((p) => p.bloco).length, muro = A.postos.filter(([h]) => h <= t).length, soma = mao + muro + O.naPilha(A, t); expect(Math.abs(soma - 60), `${t.toFixed(2)} s: ${muro} no muro, ${mao} na mão`).toBeLessThanOrEqual(t < A.dias[1] ? 1 : 2); }
+    for (let t = 0; t <= A.volta; t += 1 / 120) { const mao = O.poses(A, t).filter((p) => p.bloco).length, muro = A.postos.filter(([h]) => h <= t).length, soma = mao + muro + O.naPilha(A, t); expect(soma, `${t.toFixed(3)} s: ${muro} no muro, ${mao} na mão`).toBe(60); }
+  });
+  it.each([['seis', 6], ['quatro', 4]])('com %s: enquanto há fila, ninguém pula de um lugar para outro (quem sai dela parte de onde está)', (_, n) => {
+    const A = n === 6 ? OBRA6 : OBRA4, ate = A.dias[n === 6 ? 1 : 0]; let antes = O.poses(A, 0);
+    for (let t = 1 / 60; t <= ate; t += 1 / 60) { const agora = O.poses(A, t); agora.forEach((p, i) => expect(Math.abs(p.x - antes[i].x), `${t.toFixed(2)} s, pedreiro ${p.i + 1}`).toBeLessThan(10)); antes = agora; }
   });
   it('as contas: 6 · 10 = 60 e 60 sobre 4 = 15, e cada número sai do lugar dele no desenho', () => {
     const V = viagens(q, L.dur); expect(V.map((v) => v.s)).toEqual(['6', '10', '60', '60', '4', '15', '4', '15']);

@@ -469,10 +469,11 @@ def esconde_letra(o):
     """Aluno leigo: some a letra da resposta (e das outras) do texto da resolução."""
     if isinstance(o, str):
         o = re.sub(r'\b([ad])\.C\.', lambda m: m.group(1) + '.\x00.', o)  # "a.C."/"d.C." não é letra de alternativa
+        o = re.sub(r'(?i:\b(vitaminas?|hepatite|influenza|classes?|tipos?|grupos?|turma|fator)) ([A-E])\b', lambda m: m.group(1) + ' \x01' + m.group(2).lower(), o)
         for rx in _LETRA:
             o = rx.sub(lambda m: m.group(0) if _APELIDO and m.group(1) not in _APELIDO else m.group(0)[:m.start(1) - m.start(0)] + _APELIDO.get(m.group(1), '[?]')
                        + m.group(0)[m.end(1) - m.start(0):], o)
-        return o.replace('.\x00.', '.C.')
+        return re.sub('\x01([a-e])', lambda m: m.group(1).upper(), o.replace('.\x00.', '.C.'))
     if isinstance(o, list):
         return [esconde_letra(x) for x in o]
     if isinstance(o, dict):
@@ -568,7 +569,8 @@ def cmd_auditor(lote):
         q = {x: e[x] for x in ('id', 'prova', 'gabarito_oficial', 'texto_da_prova', 'alternativas', 'print',
                                 'ler_o_print', 'ocr_do_print', 'url_da_fonte') if x in e}
         q['campos_mudados_pelo_corretor'] = mud
-        q['resolucao_depois_das_correcoes'] = {k: r[k] for k in ('erradas', 'resposta', 'armadilha', 'passos') if k in r}
+        q['resolucao_depois_das_correcoes'] = {k: r[k] for k in ('erradas', 'resposta', 'armadilha', 'passos', 'antes', 'pista', 'checagem',
+                                                          'alerta', 'essencial', 'caminhos') if k in r}
         out.append(q)
     gravar(base + '.auditor.json', out)
     print(base + '.auditor.json', len(out), 'questões;', len(corr), 'correções aplicadas em memória')

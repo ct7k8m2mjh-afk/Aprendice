@@ -17,6 +17,11 @@ informações está retardando seu trabalho… melhore"). Vale para toda sessão
   prompt e o que eu peço para a outra sessao"): se é de desenho ou de tela, a coordenação não faz. Ela melhora o pedido e
   passa à sessão da área: as palavras dele, a leitura do que ele quer, a referência já buscada, o que não mudar, a prova
   de que ficou bom e o formato da entrega. Modelo: `docs/revisao/mat/cenas/DESENHO-DE-VERDADE.md`.
+- **Enquanto o dono não responde, a coordenação não espera parada** (dono, 30/12/2026: "Voce pode revisar mais coisas enquanto eu
+  nao respondo . Me trazer novas opcoes pensar em coisas novas"): revisa o site como aluno, conserta o que não muda o visual e leva
+  ideia nova à página de aprovação. Ideia só vai a ele se: muda o que o aluno faz; vem com questão real do banco e a contagem de
+  quantas ela alcança; outro agente tentou derrubar e não conseguiu; e cabe numa imagem que se entende em segundos. No máximo três
+  por vez, nunca repetida nem já recusada.
 - **Publicar**: só a coordenação geral. Outra sessão publica apenas com ordem direta do dono, pelo mesmo passo a passo
   (seção 5), e avisa a coordenação antes de começar, para não haver duas publicações ao mesmo tempo.
 - **Problema visual sem sessão responsável**: vai ao Ateliê (dono, 21/12/2026).

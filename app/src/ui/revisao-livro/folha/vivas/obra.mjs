@@ -12,6 +12,7 @@ export const FIADA = 10, FIADAS = 6, TOTAL = FIADA * FIADAS, BW = 19, BH = 12;
 export const PALCO = { fila: 213, passo: 33, pilha: 268, muro: 311 };
 const ESQ = PALCO.pilha - 36, DIR = PALCO.pilha + 29; // onde se fica para pegar um bloco: de um lado ou do outro da pilha
 export const lugarDoBloco = (i) => { const f = Math.floor(i / FIADA), k = i % FIADA; return { f, k, x: PALCO.muro + (k + 0.5) * BW + (f % 2) * BW / 2, h: (f + 0.5) * BH }; };
+const NA_MAO = 0.45; // o ponto do gesto de pegar em que o bloco passa da pilha para a mão: a pilha perde um na mesma hora
 const VIRA = 0.035; // o tempo de dar meia-volta, no acelerado
 const emPe = (i) => lugarDoBloco(i).x - 21, vaga = (k) => PALCO.fila - k * PALCO.passo;
 /** a ordem dos blocos: em cada fiada, das pontas para o meio */
@@ -63,7 +64,7 @@ hora[d][r] = Math.max(hora[d - 1][r] + dia, r ? hora[d][r - 1] + 0.5 * dia / n :
   const pende = [];
   for (let d = 0; d < D; d++) for (let r = 0; r < n; r++) {
     const i = quem[r], b = plano[d][r], x = emPe(b), chega = hora[d][r] - tempo.poe(d, r);
-    if (d === 0) { let a = saidas[r][0], x0 = vaga(0); if (!comBloco) { a = poe(i, { tipo: 'pega', a, b: a + 0.26, x0, x1: ESQ, lado: 1 }); pegos.push(a); x0 = ESQ; } poe(i, { tipo: 'leva', a, b: chega, x0, x1: x }); }
+    if (d === 0) { let a = saidas[r][0], x0 = vaga(naFila(r, a)); if (!comBloco) { pegos.push(a + 0.26 * NA_MAO); a = poe(i, { tipo: 'pega', a, b: a + 0.26, x0, x1: ESQ, lado: 1 }); x0 = ESQ; } poe(i, { tipo: 'leva', a, b: chega, x0, x1: x }); }
     poe(i, { tipo: 'poe', a: chega, b: hora[d][r] + tempo.sai(d, r), t: hora[d][r], x, bloco: b, massa: tempo.massa(d, r) });
     const sai = hora[d][r] + tempo.sai(d, r);
     if (d === D - 1) { pende.push({ i, r, sai, x }); continue; }
@@ -72,13 +73,13 @@ hora[d][r] = Math.max(hora[d - 1][r] + dia, r ? hora[d][r - 1] + 0.5 * dia / n :
     const pega = 0.24, ate = sai + (x - DIR) / tempo.volta(d, r), parte = sai0[d + 1][r];
     if (parte !== undefined) pende.push({ i, r, v, d, sai, x, ate, pega, parte, x2, chega2 });
     else { const livre = chega2 - sai, pg = tempo.pega, k = (livre - pg - 2 * VIRA) / ((x - DIR) + (x2 - DIR)), m = chega2 - pg - Math.max(0.095, VIRA + (x2 - DIR) * k); // quem vai perto também precisa de tempo para dar a meia-volta
-      poe(i, { tipo: 'volta', a: sai, b: m, x0: x, x1: DIR }); pegos.push(m + pg / 2); poe(i, { tipo: 'pega', a: m, b: m + pg, x0: DIR, x1: DIR, lado: -1 }); poe(i, { tipo: 'leva', a: m + pg, b: chega2, x0: DIR, x1: x2 }); }
+      poe(i, { tipo: 'volta', a: sai, b: m, x0: x, x1: DIR }); pegos.push(m + pg * NA_MAO); poe(i, { tipo: 'pega', a: m, b: m + pg, x0: DIR, x1: DIR, lado: -1 }); poe(i, { tipo: 'leva', a: m + pg, b: chega2, x0: DIR, x1: x2 }); }
     if (pende.length && pende.at(-1).v === v) saidas.push([parte, v]);
   }
   for (const p of pende.filter((q) => q.v !== undefined)) { // volta, pega e entra no fim da fila
-    poe(p.i, { tipo: 'volta', a: p.sai, b: p.ate, x0: p.x, x1: DIR }); pegos.push(p.ate + p.pega * 0.45); const a = poe(p.i, { tipo: 'pega', a: p.ate, b: p.ate + p.pega, x0: DIR, x1: DIR, lado: -1, fica: -1 });
+    poe(p.i, { tipo: 'volta', a: p.sai, b: p.ate, x0: p.x, x1: DIR }); pegos.push(p.ate + p.pega * NA_MAO); const a = poe(p.i, { tipo: 'pega', a: p.ate, b: p.ate + p.pega, x0: DIR, x1: DIR, lado: -1, fica: -1 });
     let e = a + 1; for (let k = 0; k < 30; k++) e = a + (DIR - vaga(naFila(p.v, e))) / tempo.fila; poe(p.i, { tipo: 'entra', a, b: e, x0: DIR, x1: vaga(naFila(p.v, e)), leva: true });
-    vez.push({ i: p.i, v: p.v, de: e, ate: p.parte }); poe(p.i, { tipo: 'leva', a: p.parte, b: p.chega2, x0: vaga(0), x1: p.x2 });
+    vez.push({ i: p.i, v: p.v, de: e, ate: p.parte }); poe(p.i, { tipo: 'leva', a: p.parte, b: p.chega2, x0: vaga(naFila(p.v, p.parte)), x1: p.x2 });
   }
   let ultimo = fim; for (const p of pende.filter((q) => q.v === undefined)) { const b = p.sai + (p.x - vaga(p.r)) / tempo.fim; poe(p.i, { tipo: 'entra', a: p.sai, b, x0: p.x, x1: vaga(p.r), leva: false }); vez.push({ i: p.i, v: 1e6 + p.r, de: b, ate: Infinity, fixo: p.r }); ultimo = Math.max(ultimo, b); }
   for (const i of quem) T[i].sort((a, b) => a.a - b.a);
@@ -102,7 +103,7 @@ export const poses = (A, s) => A.quem.map((i, r) => {
   if (o.tipo === 'pega') { // estende os braços até o bloco de cima da pilha e traz para a barriga
     const quando = A.pegos.reduce((a, b) => (Math.abs(b - (o.a + o.b) / 2) < Math.abs(a - (o.a + o.b) / 2) ? b : a), Infinity), resta = 60 - (A.comBloco ? A.n : 0) - A.pegos.filter((x) => x < quando).length, topo = lugarNaPilha(Math.max(0, resta - 1)), anda = o.x0 !== o.x1 ? suave(lim(p / 0.4)) : 1, x = mix(o.x0, o.x1, anda), alto0 = Math.abs(topo.x - o.x1), curto = o.b - o.a < 0.1 ? Math.min(1, 34 / Math.hypot(alto0 - 17, topo.h - 46)) : 1, alto = mix(17, alto0, curto), ht = mix(46, topo.h, curto), vai = suave(lim(p / 0.45)), vem = suave(lim((p - 0.45) / 0.55)), k = vai * (1 - vem), B = curto * lim((52 - topo.h) / 45);
     const dx = mix(mix(17, alto, vai), 17, vem), h = mix(mix(46, ht, vai), 46, vem);
-    return { i, x, y: 5, vira: o.lado, passo: anda * (o.x0 !== o.x1 ? 1 : 0), d: Math.max(8, Math.abs(o.x1 - o.x0)), alto: anda < 1 ? 1 : 0, desce: 1.5 + 13 * B * k, inclina: 36 * B * k + 6 * k, mao: [dx - 7, -h + 4], maoTras: [dx + 8, -h + 4], ...(p >= 0.45 ? { bloco: { dx, h } } : {}) };
+    return { i, x, y: 5, vira: o.lado, passo: anda * (o.x0 !== o.x1 ? 1 : 0), d: Math.max(8, Math.abs(o.x1 - o.x0)), alto: anda < 1 ? 1 : 0, desce: 1.5 + 13 * B * k, inclina: 36 * B * k + 6 * k, mao: [dx - 7, -h + 4], maoTras: [dx + 8, -h + 4], ...(p >= NA_MAO ? { bloco: { dx, h } } : {}) };
   }
   // assenta: (massa), abaixa com o bloco, solta, bate de leve e levanta
   const { f, h } = lugarDoBloco(o.bloco), B = lim((58 - h) / 52), dur = o.t - o.a, M = o.massa ? 0.46 : 0, u = lim((s - o.a) / dur), chao = 13; // o bloco apoia na linha do chão, 8 acima da sola
