@@ -24,16 +24,25 @@ def _gravar(p, obj):
         f.write(json.dumps(obj, ensure_ascii=False, separators=(',', ':')))
 
 
-def iguala(s):
-    """O texto sem o que muda de uma transcrição para a outra (espaço, acento, caixa, pontuação, hífen de fim de linha,
-    marcação); sinais, números e operadores ficam, porque decidem alternativa de conta."""
+def _limpa(s):
     s = unicodedata.normalize('NFKC', s or '')
     s = re.sub(r'\s*\[sublinhad[oa]s?:[^\]]*\]', '', s)            # nota da transcrição antiga
     s = re.sub(r'\s+UNESP\s*[-–—]\s*\d.{0,3}\s*Fase.*$', '', s, flags=re.S)  # rodapé do caderno colado na última letra
     s = re.sub(r'\*\*|~~|__', '', s)
     s = re.sub(r'[\u2010-\u2015\u2212\u00ad]', '-', s)
-    s = re.sub(r'(?<=[^\W\d_])-\s*(?=[^\W\d_])', '', s)
-    s = ''.join(c for c in unicodedata.normalize('NFKD', s.lower()) if not unicodedata.combining(c))
+    return re.sub(r'(?<=[^\W\d_])-\s*(?=[^\W\d_])', '', s)
+
+
+def exato(s):
+    """O texto como está impresso, só sem quebra de linha, marcação e ponto final: maiúscula, vírgula, acento e espaço
+    ficam. Separa 'aBde' de 'AbDe', 'III, I e II' de 'I, III e II' e 'porque' de 'por que', que `iguala` junta."""
+    return re.sub(r'\s+', ' ', _limpa(s)).strip(' .;')
+
+
+def iguala(s):
+    """O texto sem o que muda de uma transcrição para a outra (espaço, acento, caixa, pontuação, hífen de fim de linha,
+    marcação); sinais, números e operadores ficam, porque decidem alternativa de conta."""
+    s = ''.join(c for c in unicodedata.normalize('NFKD', _limpa(s).lower()) if not unicodedata.combining(c))
     s = re.sub(r'(?<=\d)[.,](?=\d)', '¸', s)                       # vírgula e ponto de número ficam (1,5 não é 15)
     return re.sub(r'[^\w¸+\-=<>/%$*^√π∞≤≥≠±×÷|∈∉∪∩⊂→°]', '', s)
 
@@ -70,17 +79,17 @@ def _palavras(s):
     return {w for w in re.findall(r'[a-z0-9]+', s) if len(w) >= 4}
 
 
-def _mesma_alternativa(antiga, da_prova, ultima):
-    a = iguala(antiga)
+def _mesma_alternativa(antiga, da_prova, ultima, como=iguala):
+    a = como(antiga)
     if not a:
         return False
-    if a == iguala(da_prova):
+    if a == como(da_prova):
         return True
     if not ultima:
         return False
     # depois da última alternativa a camada de texto pode trazer o rodapé da página: vale até o fim de uma linha
     linhas = da_prova.split('\n')
-    return any(a == iguala('\n'.join(linhas[:k])) for k in range(1, len(linhas)))
+    return any(a == como('\n'.join(linhas[:k])) for k in range(1, len(linhas)))
 
 
 def por_que_nao(irma, pq, n_alternativas=5):
@@ -104,6 +113,12 @@ def por_que_nao(irma, pq, n_alternativas=5):
     if dif:
         return ('alternativas da prova sem texto' if not any(iguala(da_prova.get(l)) for l in dif)
                 else 'texto diferente em ' + ', '.join(dif))
+    # duas letras que ficam iguais acima podem ter trocado de lugar sem aparecer: nelas vale o texto como está impresso
+    iguais = [iguala(antigas[l]) for l in letras]
+    quase = [l for l, t in zip(letras, iguais) if iguais.count(t) > 1]
+    if (len({exato(antigas[l]) for l in quase}) < len(quase)
+            or not all(_mesma_alternativa(antigas[l], da_prova[l], l == letras[-1], exato) for l in quase)):
+        return 'alternativas quase iguais em ' + ', '.join(quase)
     a, b = _palavras(irma.get('enun')), _palavras(enun)
     if not a or not b or len(a & b) / min(len(a), len(b)) < ENUN_MINIMO:
         return 'enunciado diferente'
