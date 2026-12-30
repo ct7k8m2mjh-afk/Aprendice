@@ -117,3 +117,4 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
   (o texto 2 leva ao fim da comunicação); a escolha pela B é de interpretação, sem fato conferível.
 - P71b0da42 (Unesp 2024 q58, L03.5, oficial C) e P94d98839 (Unioeste 2021 q40, L03.5, oficial E): na auditoria de Filosofia o auditor marcou D
   às cegas nas duas; o professor tinha chegado à oficial nas duas. Mantidas.
+- Pce7a583a (UFPR 2020 q65, L05.2, oficial B): o auditor marcou D às cegas; o professor tinha marcado B com certeza alta. Mantida.
