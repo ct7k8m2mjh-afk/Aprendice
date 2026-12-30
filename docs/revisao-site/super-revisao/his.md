@@ -19,7 +19,7 @@ CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
 H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 (31) fechado (auditado; P7191635b anulada; leigo fechou todas); H03.3 (19) fechado (auditado; P3af6a54d anulada; leigo fechou todas). H03.4 (20) fechado (auditado; leigo fechou todas). H03.6 (13) e H03.7 (30) fechados (auditados; Pe42eec00 anulada; leigo fechou todas). H03.5 (85) fechado (auditado; Pb1506373 anulada; leigo fechou todas). H03.8 (37) fechado (auditado; P0238205b anulada; leigo fechou todas). H03.9 (19) e H04.1 (15) fechados (auditados; leigo fechou todas). H04.2 (39) e H04.3 (24) fechados (auditados; leigo fechou todas). H04.4 (26) fechado (auditado; leigo fechou todas); H04.5 (34) fechado (auditado; leigo fechou todas); H04.6 e H04.7 no professor.
 Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
--2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b, P570c434c, Pe42eec00, Pb1506373, P0238205b, P0cecd7e4, P5660bcdb.
+-2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b, P570c434c, Pe42eec00, Pb1506373, P0238205b, P0cecd7e4, P5660bcdb, P2b636d46, Pfe4894eb.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -177,7 +177,13 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 
 - P5660bcdb (PUC-Rio 2025 G4 q53, H04.8, oficial E): anulada pela SR-7 (30/12): duas alternativas verdadeiras (A e E), apontadas pelos dois professores às cegas. Número no print: 43.
 
+- P2b636d46 (UERR 2023 q62, H05.2, oficial D): anulada pela SR-7 (30/12): nenhuma alternativa rigorosamente correta (a seringueira é sangrada, não derrubada); professores às cegas não chegaram à D com segurança.
+
+- Pfe4894eb (URCA 2023.1 q75, H05.2, oficial E): anulada pela SR-7 (30/12): B e E defensáveis; professores às cegas divididos (B e E).
+
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- P78151718 (Unespar 2025 G1 q38, H05.2, D): os dois professores às cegas marcaram D; a D fala em "valorização da moeda" e o texto de Celso Furtado, em depreciação cambial; alerta na resolução.
 
 - Pc4ce7e60 (Famerp 2023, H04.2, B): dois de três professores às cegas marcaram B com certeza alta (pico de 1829 e queda até 1831 no gráfico); fica sem ressalva maior.
 
