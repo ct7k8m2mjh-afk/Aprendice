@@ -9,7 +9,7 @@
  *   estava salvo como "Entendi" ('ok') ou "Ainda não" ('dep') é lido como lida, sem mexer no que está salvo.
  * Os ids de tópico e de parada não mudam: são a chave do progresso (princípio 7).
  */
-import { existeNoVocabulario, montaVocabulario, parecidas, type Vocabulario } from './parecidas';
+import { existeNoVocabulario, montaVocabulario, parecidas, type Tolera, type Vocabulario } from './parecidas';
 import { camposDaFolha, paragrafosDaFolha, textoFolha, validaFolha, type Folha } from './folha';
 import type { MateriaId } from '../dados/tipos';
 import type { Capitulo, TopicoGeral, PaginaBusca } from './revisaoGeral';
@@ -120,12 +120,12 @@ export function vocabularioDaLicao(l: Licao): Vocabulario {
   return montaVocabulario(l.blocos.flatMap((b) => [b.pergunta, ...camposDaFolha(b).map(textoFolha)]).flatMap(partes));
 }
 /** As palavras digitadas, com a que não existe em nenhum dos vocabulários trocada pela mais parecida do livro ("bascara" vira
- *  "bhaskara"; a mesma tolerância da busca do topo, logica/parecidas.ts). `existeFora`: a palavra existe em outro lugar do
- *  site, então não é erro de grafia ("mitose", na busca do topo). A que não tem parecida fica como foi escrita. */
-export function tokensCertos(toks: string[], vocs: Vocabulario[], existeFora?: (k: string) => boolean): string[] {
+ *  "bhaskara"; a mesma tolerância da busca do topo, logica/parecidas.ts). `tolera`: a palavra escrita certo, ou que existe em
+ *  outro lugar do site ("mitose", na busca do topo), não é erro de grafia. A que não tem parecida fica como foi escrita. */
+export function tokensCertos(toks: string[], vocs: Vocabulario[], tolera?: Tolera): string[] {
   return toks.map((k) => {
-    if (vocs.some((v) => existeNoVocabulario(v, k)) || existeFora?.(k)) return k;
-    return vocs.flatMap((v) => parecidas(v, k)).sort((a, b) => a.custo - b.custo)[0]?.w ?? k;
+    if (vocs.some((v) => existeNoVocabulario(v, k)) ) return k;
+    return vocs.flatMap((v) => parecidas(v, k)).filter((x) => !tolera || tolera(k, x.w)).sort((a, b) => a.custo - b.custo)[0]?.w ?? k;
   });
 }
 

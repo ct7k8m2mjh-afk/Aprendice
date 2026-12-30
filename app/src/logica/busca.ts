@@ -7,7 +7,7 @@
  * "MRU"), que só valem quando nenhum título responde. O índice é preparado uma vez (indiceDe): cada tecla só compara.
  */
 import { norm } from './correcao';
-import { existeNoVocabulario, montaVocabulario, parecidas, type Vocabulario } from './parecidas';
+import { existeNoVocabulario, montaVocabulario, parecidas, type Tolera, type Vocabulario } from './parecidas';
 
 /** Raiz de uma palavra já normalizada. */
 function raizDe(w: string): string {
@@ -81,7 +81,11 @@ const casa = (l: string[], t: Termo) => l.some((w) => (t.so ? t.so.has(w) : w.st
 function notaDe<T>(l: Linha<T>, ts: Termo[], comNomes: boolean): number | null {
   const fora = ts.filter((t) => !casa(l.tit, t));
   let s: number;
-  if (!fora.length || fora.every((t) => casa(l.det, t))) s = l.tit.length && casa([l.tit[0]], ts[0]) ? 0 : fora.length ? 20 : 10;
+  if (!fora.length || fora.every((t) => casa(l.det, t))) {
+    s = l.tit.length && casa([l.tit[0]], ts[0]) ? 0 : fora.length ? 20 : 10;
+    // a palavra como foi escrita vem antes da equivalente: "primeiro" acha "Primeiro Reinado" e só depois "1ª lei de Mendel"
+    if (ts.some((t) => t.outra && !casa(l.tit, { ...t, outra: undefined }) && !casa(l.det, { ...t, outra: undefined }))) s += 5;
+  }
   else {
     if (!comNomes) return null;
     // as palavras têm de estar no mesmo nome (o resto pode vir do título): "era vargas" acha "Era Vargas"
@@ -111,11 +115,11 @@ function acha<T>(ix: Indice<T>, ts: Termo[]): { x: T; n: number }[] {
 
 /** As palavras da consulta que não existem no índice viram as mais parecidas que existem; null se alguma não tem nenhuma.
  *  `todas`: além das mais próximas, todas as que cabem na tolerância. */
-function corrige<T>(ix: Indice<T>, ts: Termo[], todas: boolean): Termo[] | null {
+function corrige<T>(ix: Indice<T>, ts: Termo[], todas: boolean, tolera?: Tolera): Termo[] | null {
   const out: Termo[] = [];
   for (const t of ts) {
     if (existeNoVocabulario(ix.vocab, t.p) || (t.outra && ix.vocab.ord.some(t.outra))) { out.push(t); continue; }
-    const ps = parecidas(ix.vocab, t.p, t.letras);
+    const ps = parecidas(ix.vocab, t.p, t.letras).filter((x) => !tolera || tolera(t.p, x.w));
     if (!ps.length) return null;
     out.push({ ...t, so: new Set(ps.filter((x) => todas || x.custo === ps[0].custo).map((x) => x.w)) });
   }
@@ -123,14 +127,14 @@ function corrige<T>(ix: Indice<T>, ts: Termo[], todas: boolean): Termo[] | null 
 }
 
 /** Resultados em ordem: cada grupo uma vez, na ordem do seu melhor resultado. */
-export function ordenaBusca<T extends ItemBusca>(itens: readonly T[], consulta: string, max = 40): T[] {
+export function ordenaBusca<T extends ItemBusca>(itens: readonly T[], consulta: string, { max = 40, tolera }: { max?: number; tolera?: Tolera } = {}): T[] {
   const ts = termosDe(consulta);
   if (!ts.length) return [];
   const ix = indiceDe(itens);
   let r = acha(ix, ts);
   // só sem nenhum resultado exato a grafia errada é tolerada
   if (!r.length) for (const todas of [false, true]) {
-    const c = corrige(ix, ts, todas);
+    const c = corrige(ix, ts, todas, tolera);
     if (!c?.some((t) => t.so)) break;
     r = acha(ix, c);
     if (r.length) break;

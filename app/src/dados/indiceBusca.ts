@@ -5,10 +5,13 @@
 import type { MateriaId } from './tipos';
 import type { MateriaCarregada } from './conteudo';
 import { MATERIAS, ORDEM_MENU, nomeMateria } from './materias';
+import { listaDe, palavraDeVerdade, toleraErro, type ListaPalavras } from './palavrasDeVerdade';
 import { CATALOGO } from './provas';
-import type { ItemBusca } from '../logica/busca';
+import { existeNaBusca, ordenaBusca, type ItemBusca } from '../logica/busca';
+import type { Vocabulario } from '../logica/parecidas';
 import { deFiltro, filtraRegiao, type FiltroRegiao, type RegiaoId } from '../logica/regiao';
-import type { TopicoGeral } from '../logica/revisaoGeral';
+import type { Capitulo, TopicoGeral } from '../logica/revisaoGeral';
+import { achaTopicos, tokens, tokensCertos, vocabularioDosCapitulos, type AchadoTopico } from '../logica/revisaoLivro';
 import { linkFlash } from '../logica/sessaoFlash';
 import { cap } from '../ui/comum';
 
@@ -73,4 +76,24 @@ export function montaIndiceBusca({ todas, provas, regiao, gerais }: {
   for (const e of provas || []) r.push({ grupo: 'Simulados', titulo: e.titulo, det: `Prova completa · ${e.questoes} questões`, ir: `/simulados/prova/${encodeURIComponent(e.id)}` });
   for (const p of CATALOGO) r.push({ grupo: 'Provas e faculdades', titulo: `${p.prova} · ${p.sigla || p.instituicao}`, det: [p.cidade, p.uf].filter(Boolean).join(' · ') || p.regiao, ir: `/provas/${p.id}` });
   return r;
+}
+
+/** O livro de Matemática pronto para a busca do topo: os capítulos, as palavras deles e as raízes ("equações" = "equação"). */
+export interface LivroBusca { caps: Capitulo[]; voc: Vocabulario; raizes: ListaPalavras }
+export function livroDaBusca(caps: Capitulo[]): LivroBusca {
+  const voc = vocabularioDosCapitulos(caps);
+  return { caps, voc, raizes: listaDe(voc.ord) };
+}
+
+/** A busca do topo: o que o índice do site acha e as páginas do livro de Matemática, da melhor à pior. Cada um só tolera erro de
+ *  grafia numa palavra que o outro também não conhece, para a palavra escrita certo nunca virar outra (30/12/2026: "trapézio", que
+ *  só está no livro, abria "Pontuação: ... e travessão"). `palavras`: as palavras de verdade (dados/palavrasDeVerdade.ts), que só
+ *  valem por outra forma delas mesmas ("filósofa" acha "Filosofia"). */
+export function achaNoSite(consulta: string, { indice, livro, palavras }: {
+  indice: readonly ResultadoBusca[]; livro: LivroBusca; palavras: readonly (ListaPalavras | null)[];
+}): { site: ResultadoBusca[]; paginas: AchadoTopico[] } {
+  const tolera = toleraErro(palavras);
+  const site = ordenaBusca(indice, consulta, { tolera: (p, certa) => !palavraDeVerdade([livro.raizes], p) && tolera(p, certa) });
+  const toks = tokensCertos(tokens(consulta), [livro.voc], (k, certa) => !existeNaBusca(indice, k) && tolera(k, certa));
+  return { site, paginas: achaTopicos(livro.caps, toks).sort((a, b) => b.peso - a.peso || a.ci - b.ci) };
 }

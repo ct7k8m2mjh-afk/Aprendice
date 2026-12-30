@@ -14,7 +14,7 @@
 import type { MateriaId } from '../dados/tipos';
 import type { CaiuNasProvas, Capitulo, ProgressoGeral, RevisaoGeral, TopicoGeral } from './revisaoGeral';
 import { estDaLicao, nrm, pontuaTopico, temTok, tokens, tokensCertos, vocabularioDosCapitulos, type ProgressoLivro } from './revisaoLivro';
-import type { Vocabulario } from './parecidas';
+import type { Tolera, Vocabulario } from './parecidas';
 
 /* ============================================================ áreas (dado de interface) */
 
@@ -257,13 +257,13 @@ export const BUSCA_MIN = 2;
 /**
  * Busca no tabuleiro: casas cujo nome tem todas as palavras e tópicos com todas as palavras no título ou nos termos de
  * busca do índice ou no título de uma página do tópico (que abre nela); sem acento e sem maiúscula, por palavra inteira ou começo de palavra ("seno" não acha "cosseno").
- * Palavra escrita errada vale pela mais parecida do livro (tokensCertos, 30/12/2026).
+ * Palavra escrita errada vale pela mais parecida do livro (tokensCertos, 30/12/2026; `tolera`: a que está escrita certo, não).
  * Os tópicos achados pelo título vêm antes dos achados por um termo de busca. `conj` = casas a manter acesas.
  */
-export function buscaMateria(mi: MateriaInteira, consulta: string): BuscaMateria {
+export function buscaMateria(mi: MateriaInteira, consulta: string, tolera?: Tolera): BuscaMateria {
   const q = consulta.trim();
   const out: BuscaMateria = { q, toks: [], ativa: false, casas: [], topicos: [], conj: new Set() };
-  const toks = tokensCertos(tokens(q), [vocabularioDe(mi)]);
+  const toks = tokensCertos(tokens(q), [vocabularioDe(mi)], tolera);
   out.toks = toks;
   if (nrm(q).replace(/\s+/g, '').length < BUSCA_MIN || !toks.length) return out;
   out.ativa = true;

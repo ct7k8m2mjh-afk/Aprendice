@@ -2,6 +2,7 @@ import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as TeclaReact } from 'react';
 import { materia as infoMateria } from '../dados/materias';
 import { carregaFolhas, carregaLicao, useFolhas, useGeral, useIndiceRevisao, useLicao } from '../dados/revisao';
+import { toleraErro, usePalavras } from '../dados/palavrasDeVerdade';
 import type { MateriaId } from '../dados/tipos';
 import { atualizaMateria, useEstado, useMateriaEstado } from '../estado/loja';
 import { agrupaPorCapitulo, alternaLido, type Capitulo, type TopicoGeral } from '../logica/revisaoGeral';
@@ -205,7 +206,8 @@ export function RevisaoLivroTela() {
   /* ---------- busca ---------- */
   // a palavra que não existe no livro nem na lição aberta vira a mais parecida ("bascara" acha Bhaskara; 30/12/2026)
   const vocs = useMemo(() => [vocabularioDosCapitulos(caps), ...(licao ? [vocabularioDaLicao(licao)] : [])], [caps, licao]);
-  const toks = useMemo(() => tokensCertos(tokens(q.trim()), vocs), [q, vocs]);
+  const palavras = usePalavras(!!q);
+  const toks = useMemo(() => tokensCertos(tokens(q.trim()), vocs, toleraErro([palavras])), [q, vocs, palavras]);
   const achTop = useMemo(() => achaTopicos(caps, toks), [caps, toks]);
   const achPar: AchadoParada[] = useMemo(() => (licao ? achaParadas(licao, toks) : []), [licao, toks]);
   const topsOrd = useMemo(() => [...achTop].sort((a, b) => b.peso - a.peso || a.ci - b.ci), [achTop]);

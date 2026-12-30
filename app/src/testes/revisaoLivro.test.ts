@@ -122,7 +122,7 @@ describe('busca do livro: palavra inteira ou começo de palavra', () => {
     expect(achaParadas(M104, certos('pêmdulo')).map((a) => a.b.id)).toContain('arco');
     // a que existe não muda, nem a que existe em outro lugar do site (busca do topo)
     expect(certos('seno radiano 150')).toEqual(['seno', 'radiano', '150']);
-    expect(tokensCertos(['bascara'], vocs, () => true)).toEqual(['bascara']);
+    expect(tokensCertos(['bascara'], vocs, () => false)).toEqual(['bascara']);
   });
   it('mostra o trecho onde a palavra está', () => {
     const a = achaParadas(M104, tokens('pêndulo'))[0];

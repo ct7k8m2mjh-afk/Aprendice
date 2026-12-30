@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ordenaBusca, raiz } from '../logica/busca';
+import { existeNaBusca, ordenaBusca, raiz } from '../logica/busca';
 
 describe('busca: singular e plural, relevância (revisão de 19/11/2026, casca 28)', () => {
   it('raiz casa singular e plural', () => {
@@ -22,9 +22,12 @@ describe('busca: singular e plural, relevância (revisão de 19/11/2026, casca 2
 /* ---------- erro de grafia (30/12/2026): um erro de letra zerava a busca ---------- */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { letrasDeDiferenca, somDe, tolerancia } from '../logica/parecidas';
+import { letrasDeDiferenca, mesmaPalavra, somDe, tolerancia } from '../logica/parecidas';
 import { monta } from '../dados/conteudo';
-import { montaIndiceBusca, type ResultadoBusca } from '../dados/indiceBusca';
+import { achaNoSite, livroDaBusca, montaIndiceBusca, type ResultadoBusca } from '../dados/indiceBusca';
+import { carregaPalavras, palavrasDasRespostas, toleraErro } from '../dados/palavrasDeVerdade';
+import { agrupaPorCapitulo } from '../logica/revisaoGeral';
+import { achaTopicos, tokens } from '../logica/revisaoLivro';
 import type { MateriaId } from '../dados/tipos';
 
 const it1 = (titulo: string, grupo = 'Conteúdos', nomes?: string[]) => ({ grupo, titulo, det: 'x', nomes });
@@ -65,6 +68,32 @@ describe('busca: a tolerância', () => {
     expect(ordenaBusca(l, 'vargas').map((x) => x.titulo)).toEqual(['Estado Novo', 'Cartão sobre Vargas']);
     expect(ordenaBusca(l, 'era 1937')).toEqual([]);
   });
+  // achados do revisor, 30/12/2026
+  it('palavra escrita certo que a busca não tem só vale por outra forma dela mesma', async () => {
+    const tolera = toleraErro([await carregaPalavras()]);
+    const l = [it1('Barroco: capão'), it1('Viroses: zika'), it1('Flor e fruto'), it1('Força sobre carga'), it1('Filosofia política')];
+    for (const q of ['japão', 'suíça', 'flúor', 'cobre']) expect(ordenaBusca(l, q, { tolera }), q).toEqual([]);
+    expect(ordenaBusca(l, 'filósofa', { tolera }).map((x) => x.titulo)).toEqual(['Filosofia política']);
+    // o começo de uma palavra certa também não é erro: quem ainda digita "cisterna" não vê "Sistema nervoso" piscar
+    expect(ordenaBusca([it1('Sistema nervoso')], 'cistern', { tolera })).toEqual([]);
+    // erro de verdade continua tolerado
+    expect(ordenaBusca(l, 'filozofia', { tolera }).map((x) => x.titulo)).toEqual(['Filosofia política']);
+  });
+  it('as palavrinhas nunca são a palavra certa de um erro, nem sem a lista', () => {
+    expect(ordenaBusca([it1('Força sobre carga'), it1('Contra-argumento'), it1('Vossa Excelência')], 'cobre')).toEqual([]);
+    expect(ordenaBusca([it1('Contra-argumento')], 'contar')).toEqual([]);
+    expect(ordenaBusca([it1('Vossa Excelência')], 'bossa')).toEqual([]);
+  });
+  it('mesmaPalavra: soa igual ou só muda o fim; não junta palavras de sentido diferente', () => {
+    for (const [a, b] of [['franceza', 'francesa'], ['quimico', 'quimica'], ['biologo', 'biologia'], ['geografico', 'geografia']]) expect(mesmaPalavra(a, b), a).toBe(true);
+    for (const [a, b] of [['calcario', 'calcio'], ['niquel', 'nivel'], ['porto', 'porta'], ['musico', 'musica'], ['mitose', 'meiose'], ['trinomio', 'binomio']]) expect(mesmaPalavra(a, b), a).toBe(false);
+  });
+  it('a palavra como foi escrita vem antes da equivalente: "primeiro" acha "Primeiro Reinado", depois "1ª lei"', () => {
+    const l = [it1('1ª lei de Mendel'), it1('Equação do 1.º grau'), it1('Primeiro Reinado'), it1('2ª lei de Mendel'), it1('Segundo Reinado')];
+    expect(ordenaBusca(l, 'primeiro').map((x) => x.titulo)).toEqual(['Primeiro Reinado', '1ª lei de Mendel', 'Equação do 1.º grau']);
+    expect(ordenaBusca(l, 'segundo')[0].titulo).toBe('Segundo Reinado');
+    expect(ordenaBusca(l, '1')[0].titulo).toBe('1ª lei de Mendel');
+  });
 });
 
 const DEST = join(__dirname, '..', '..', 'public', 'conteudo');
@@ -98,6 +127,45 @@ describe.skipIf(!tem)('busca no índice inteiro do site', () => {
   it('pH sai escrito pH', () => {
     const t = ordenaBusca(completo, 'pH')[0].titulo;
     expect(t).toMatch(/^pH, pOH/);
+  });
+  // a busca do topo inteira: o índice, o livro de Matemática e as palavras de verdade (achados do revisor, 30/12/2026)
+  const livro = livroDaBusca(tem ? agrupaPorCapitulo(ler('mat/revisao/geral.json').topicos) : []);
+  const busca = async (q: string) => achaNoSite(q, { indice: completo, livro, palavras: [await carregaPalavras(), palavrasDasRespostas(todas.map((x) => x.conteudo))] });
+  it('palavra que está no livro de Matemática nunca vira outra: o site não corrige, e o livro responde', async () => {
+    const ws = new Set(livro.voc.ord.filter((w) => w.length > 4 && /^[a-z]+$/.test(w)));
+    let doLivro = 0;
+    for (const w of ws) {
+      if (existeNaBusca(completo, w) || !achaTopicos(livro.caps, tokens(w)).length) continue;
+      const r = await busca(w);
+      doLivro++;
+      expect(r.site.map((x) => x.titulo), w).toEqual([]);
+      expect(r.paginas.length, w).toBeGreaterThan(0);
+    }
+    expect(doLivro).toBeGreaterThan(50);
+    expect((await busca('trapézio')).paginas[0].t.id).toMatch(/^G/);
+  });
+  it('palavra certa ausente do índice não traz assunto sem relação', async () => {
+    for (const q of ['suíça', 'japão', 'flúor', 'cobre', 'calcário', 'gripe', 'cisterna', 'sionismo', 'níquel', 'hungria', 'estanho', 'moldura', 'hortaliças', 'vôlei']) {
+      if (existeNaBusca(completo, q)) continue; // o conteúdo passou a ter a palavra: aí ela acha o que é dela
+      const r = await busca(q);
+      expect([...r.site.map((x) => x.titulo), ...r.paginas.map((x) => x.t.titulo)], q).toEqual([]);
+    }
+  });
+  it('resposta de flashcard ou de frase, de uma palavra só, nunca é tomada por erro de grafia', async () => {
+    const tolera = toleraErro([palavrasDasRespostas(todas.map((x) => x.conteudo))]);
+    const resps = new Set(todas.flatMap((x) => [...x.conteudo.flash.map((f) => f.verso), ...x.conteudo.essencial.completar.map((f) => f.resp)]).filter((w) => /^[a-zà-úç]{5,}$/i.test(w)));
+    expect(resps.size).toBeGreaterThan(200);
+    for (const w of resps) if (!existeNaBusca(completo, w)) for (const x of ordenaBusca(completo, w, { tolera })) {
+      expect([x.titulo, x.det, ...(x.nomes || [])].join(' ').split(/[^a-zà-úç]+/i).some((y) => mesmaPalavra(raiz(w), raiz(y))), `${w} → ${x.titulo}`).toBe(true);
+    }
+  });
+  it('com a lista de palavras, os erros de grafia continuam achando o que achavam', async () => {
+    for (const [q, r] of CASOS) expect((await busca(q)).site[0]?.titulo ?? '(nada)', q).toMatch(r);
+    // plural ainda pela metade ("equações" está no livro): o índice do site continua respondendo
+    for (const [q, r] of [['equaçõ', /equaç/i], ['relaçõ', /relaç/i], ['regiõe', /regi/i]] as const) expect((await busca(q)).site.map((x) => x.titulo).join(), q).toMatch(r);
+  });
+  it('"primeiro", "primeira" e "segundo" trazem primeiro o conteúdo que tem a palavra', async () => {
+    for (const [q, r] of [['primeiro', /^Primeiro Reinado/], ['primeira', /^Primeira Guerra Mundial/], ['segundo', /^Segundo Reinado/], ['segunda', /^Segunda Guerra Mundial/]] as const) expect((await busca(q)).site[0].titulo, q).toMatch(r);
   });
   it('é rápida: cada tecla bem abaixo de 50 ms, com o índice inteiro', () => {
     ordenaBusca(completo, 'aquece');

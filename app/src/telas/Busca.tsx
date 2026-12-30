@@ -3,14 +3,15 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { useTodasMaterias } from '../dados/conteudo';
 import { useIndiceProvas } from '../dados/provasCompletas';
-import { montaIndiceBusca, type ResultadoBusca } from '../dados/indiceBusca';
+import { achaNoSite, livroDaBusca, montaIndiceBusca, type ResultadoBusca } from '../dados/indiceBusca';
+import { palavrasDasRespostas, usePalavras } from '../dados/palavrasDeVerdade';
 import { norm } from '../logica/correcao';
-import { existeNaBusca, indiceDe, ordenaBusca } from '../logica/busca';
+import { indiceDe } from '../logica/busca';
 import { IcTema } from '../ui/IconeTema';
 import { useRegiao } from '../ui/FiltroRegiao';
 import { useGeral, useTopicosGerais } from '../dados/revisao';
 import { agrupaPorCapitulo } from '../logica/revisaoGeral';
-import { achaTopicos, paradaDaPagina, rotaLivro, tokens, tokensCertos, vocabularioDosCapitulos } from '../logica/revisaoLivro';
+import { paradaDaPagina, rotaLivro } from '../logica/revisaoLivro';
 
 export function Busca({ aoFechar }: { aoFechar: () => void }) {
   const todas = useTodasMaterias();
@@ -19,7 +20,7 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
   const nav = useNavigate();
   const naRevisao = useLocation().pathname === '/revisao';
   const geral = useGeral('mat'); // o livro de revisão (só Matemática, por enquanto)
-  const caps = useMemo(() => (geral ? agrupaPorCapitulo(geral.topicos) : []), [geral]);
+  const doLivro = useMemo(() => livroDaBusca(geral ? agrupaPorCapitulo(geral.topicos) : []), [geral]);
   const [t, setT] = useState('');
   const [sel, setSel] = useState(0);
   const inp = useRef<HTMLInputElement>(null);
@@ -44,21 +45,23 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
     [todas, provasCompletas, rg.conj, rg.filtro, rg.minhas, gerais]);
   // o índice é preparado fora da digitação: nenhuma tecla paga por ele
   useEffect(() => { const x = setTimeout(() => indiceDe(indice), 0); return () => clearTimeout(x); }, [indice]);
-  const vocLivro = useMemo(() => [vocabularioDosCapitulos(caps)], [caps]);
+  // palavra escrita certo que a busca não tem ("japão") não é corrigida para outra (dados/palavrasDeVerdade.ts)
+  const palavrasPt = usePalavras();
+  const palavras = useMemo(() => [palavrasPt, todas ? palavrasDasRespostas(todas.map((x) => x.conteudo)) : null], [palavrasPt, todas]);
 
   const lista = useMemo(() => {
     const q = norm(t);
     if (!q) return indice.filter((x) => x.grupo === 'Matérias' || x.grupo === 'Temas').slice(0, 14);
     // singular e plural casam, erro de grafia é tolerado, e a ordem é por relevância com conteúdos e temas antes dos cartões (logica/busca.ts)
-    const site = ordenaBusca(indice, t);
+    const { site, paginas } = achaNoSite(t, { indice, livro: doLivro, palavras });
     // as páginas do livro de revisão, com a mesma busca do livro (acha pelo assunto da página, não só pelo título)
-    const livro: ResultadoBusca[] = achaTopicos(caps, tokensCertos(tokens(t), vocLivro, (k) => existeNaBusca(indice, k))).sort((a, b) => b.peso - a.peso || a.ci - b.ci).slice(0, 3)
+    const livro: ResultadoBusca[] = paginas.slice(0, 3)
       .map((x) => ({ grupo: 'Revisão', titulo: (x.pag > 0 && x.t.pags?.[x.pag]?.t) || x.t.titulo, det: `Livro de Matemática · ${x.c.capitulo}`, ir: rotaLivro('mat', x.t.id, paradaDaPagina(x.pag)), m: 'mat', ic: x.t.id.includes('.') ? x.t.id : x.t.id + '.' }));
     if (naRevisao) return [...livro, ...site];
     // nas outras telas, duas páginas logo depois do primeiro grupo: mais embaixo, a lista cheia as esconde
     const i = site.findIndex((x) => x.grupo !== site[0].grupo);
     return i < 0 ? [...site, ...livro.slice(0, 2)] : [...site.slice(0, i), ...livro.slice(0, 2), ...site.slice(i)];
-  }, [t, indice, caps, vocLivro, naRevisao]);
+  }, [t, indice, doLivro, palavras, naRevisao]);
 
   useEffect(() => setSel(0), [t]);
   // com as setas, o item escolhido fica sempre à vista na lista (revisão funcional de 15/12/2026)
