@@ -12,7 +12,7 @@ import { deFiltro, filtraRegiao } from '../logica/regiao';
 import { useRegiao } from '../ui/FiltroRegiao';
 import { Carregando, formataTempo, plural, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
-import { BotaoTelaCheia, EnunciadoQuestao, RespostaCartao, mostraPainel } from '../ui/QuestaoCartao';
+import { BotaoTelaCheia, EnunciadoQuestao, RespostaCartao, adiantaPrintMedido, mostraPainel } from '../ui/QuestaoCartao';
 import { ResolucaoView } from '../ui/Resolucao';
 import { NumeroDaProva } from '../logica/numeroProva';
 import { defineTelaCheia } from '../ui/telaCheia';
@@ -306,6 +306,11 @@ export function SimuladoExec() {
     return () => clearInterval(t);
   // só reinicia ao pausar/retomar ou trocar de simulado: recriar a cada resposta perdia o segundo em curso (revisão 02/12)
   }, [sim?.pausado, sim?.sid, !!sim]);
+
+  // o print da próxima questão chega antes, enquanto o aluno resolve esta (a questão em texto não usa o print)
+  const prox = sim ? questaoDoItem(sim.itens[sim.i + 1], prova, todas) : undefined;
+  const printProx = prox && !prox.q.transcricao ? prox.print : null;
+  useEffect(() => adiantaPrintMedido(printProx), [printProx]);
 
   const termina = () => {
     if (!sim || !todas) return;

@@ -36,6 +36,8 @@ export interface QuestaoProva {
   paginas: number[];
   texto: string;
   print: string;
+  /** tamanho do print em pixels (ferramentas/ingestao/recorta.py): o lugar dele fica guardado antes de a imagem chegar */
+  larg?: number; alt?: number;
   caderno?: string;
   /** número no caderno oficial com o dia/caderno (ex.: "9 (2º dia)"), quando a prova renumera cadernos */
   nq?: string;
@@ -96,6 +98,7 @@ export function comoQuestao(p: ProvaCompleta, q: QuestaoProva): Questao {
     id: q.id, escola: p.escola, ano: p.ano, n: String(q.n), ...(q.nq ? { nq: q.nq } : {}), banca: p.banca, fase: p.fase,
     enun: q.texto, alts, gab: q.gab, modulo: q.tema || '', sub: q.conteudo || '', dif: q.nivel || 0, degrau: 0, conceito: q.conceito || q.area, pista: q.res?.pista || '',
     url: caderno, origem: 'prova', figura: !q.transcricao, transcricao: q.transcricao, res: q.res,
+    ...(q.larg && q.alt ? { dim: [q.larg, q.alt] as [number, number] } : {}),
   };
 }
 

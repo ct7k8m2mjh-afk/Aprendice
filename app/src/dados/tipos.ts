@@ -55,6 +55,8 @@ export interface Questao {
   res?: Resolucao;
   /** questão vinda de uma prova completa: print em conteudo/<print> e id da prova (provas/<prova>/) */
   print?: string;
+  /** largura e altura do print em pixels, quando já se sabem (provas completas): a tela guarda o lugar da imagem */
+  dim?: [number, number];
   /** onde está o número da questão no print (dono, 07/12/2026: número só nos simulados da prova inteira):
    *  `cw`/`ch` = corte do topo em fração da largura e da altura; `m` = caixa a cobrir [x0, y0, x1, y1] em fração; `f` = cor do fundo em volta do número (sem ela, branco) */
   np?: { cw?: number; ch?: number; m?: [number, number, number, number]; f?: string;
