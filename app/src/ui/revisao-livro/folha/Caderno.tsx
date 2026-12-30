@@ -29,6 +29,7 @@ export function T({ t, mao, faixas, toks, c, tag: Tag = 'span', ...resto }: { t:
  *  pauta acompanha (a proporção de sempre, 30 para 21); a regra e a resposta ocupam duas pautas. Os cinco tamanhos estão em folha.css, `.fo-prio`.
  *  Enquanto o dono não aprovar, só existe no site de desenvolvimento: localStorage['fo-prio'] = 1 */
 const PRIO: boolean = import.meta.env.DEV && typeof localStorage !== 'undefined' && localStorage.getItem('fo-prio') === '1';
+if (PRIO) (globalThis as { __foPrio?: boolean }).__foPrio = true; // as cenas também põem a resposta maior
 /** o apoio: 0,8 do texto de hoje, sem passar de 14,8 px na tela para baixo */
 const miudo = (k0: number) => (PRIO ? Math.min(1, Math.max(0.8, 14.8 / (21 * k0))) : 1);
 
