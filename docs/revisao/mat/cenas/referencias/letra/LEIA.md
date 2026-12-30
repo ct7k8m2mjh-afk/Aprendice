@@ -24,10 +24,12 @@ Os quatro cadernos são de professores; nenhum é comprovadamente de aluno.
 | **Alegreya Sans** | livro, livro, livro | passou |
 | Patrick Hand | aplicativo | não |
 | Architects Daughter | site feito por IA | não |
-| Gloria Hallelujah (4 versões, com 3 desenhos por letra) | caderno, caderno, aplicativo, site feito por IA, aplicativo | não |
+| Gloria Hallelujah (3 versões; nas 2 últimas, 3 desenhos por letra) | caderno, caderno, aplicativo, site feito por IA, aplicativo | não |
 | Andika | aplicativo | não |
 | Averia Sans Libre | aplicativo | não |
 | Arvo | site, aplicativo | não |
+
+Depois da prova, nas duas que passaram só mudaram os expoentes (maiores) e, na Alegreya, os números de altura cheia dentro do desenho e o espaço entre palavras.
 
 Letra à mão num parágrafo inteiro é reconhecida como fonte pronta; por isso o caminho 2 não foi para a página.
 
