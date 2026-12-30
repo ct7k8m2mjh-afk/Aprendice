@@ -1519,39 +1519,51 @@
    "pista": "Escreva o desvio de um raio de índice n usando sen x ≈ x nas duas faces.",
    "passos": [
     {
-     "faz": "Ache o desvio de uma cor",
-     "conta": "θ_saída = n(α − θ₀/n) = nα − θ₀ → δ = θ₀ + nα − θ₀ − α → δ = (n − 1)α",
-     "porque": "Snell com sen x ≈ x nas duas faces; o θ₀ cancela, então o desvio só depende de n.",
+     "faz": "Aplique a lei de Snell na 1ª face",
+     "conta": "n₀ × sen θ₀ = n × sen r₁ → θ₀ = n × r₁ → r₁ = θ₀/n",
+     "porque": "A lei de Snell liga os ângulos da luz com a normal, a reta perpendicular à face. O enunciado dá n₀ = 1 (ar) e permite trocar sen x por x. r₁ é o ângulo dentro do prisma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare as duas cores extremas",
-     "conta": "Δθ = δ(λ1) − δ(λ2) = α[n(λ1) − n(λ2)]",
-     "porque": "λ1 é o menor comprimento de onda, tem o maior n e é a cor mais desviada.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Substitua n(λ)",
-     "conta": "n(λ1) − n(λ2) = B/λ1² − B/λ2² → B(λ2² − λ1²)/(λ1λ2)²",
-     "porque": "O A cancela; com denominador comum (λ1λ2)², sobra a diferença dos quadrados.",
+     "faz": "Ache o ângulo na 2ª face",
+     "conta": "r₂ = α − r₁ → r₂ = α − θ₀/n",
+     "porque": "As duas faces formam o ângulo α, e as normais delas também. O raio fica entre as duas normais: r₁ de um lado e r₂ do outro somam α.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "Δθ = αB(λ2² − λ1²)/(λ1λ2)² → alternativa E",
-     "porque": "Positivo, pois λ2 > λ1.",
+     "faz": "Aplique a lei de Snell na saída",
+     "conta": "θ = n × r₂ → θ = n × (α − θ₀/n) → θ = nα − θ₀",
+     "porque": "θ é o ângulo com que a luz sai para o ar, com a mesma aproximação de ângulos pequenos.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare as cores extremas",
+     "conta": "Δθ = (n₁α − θ₀) − (n₂α − θ₀) → Δθ = α × (n₁ − n₂)",
+     "porque": "θ₀ e α são iguais para todas as cores, e θ₀ se cancela. n₁ é o índice para λ₁, o menor comprimento de onda, que tem o maior índice; n₂ é o índice para λ₂.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Substitua o índice dado",
+     "conta": "n₁ − n₂ = (A + B/λ₁²) − (A + B/λ₂²) → n₁ − n₂ = B/λ₁² − B/λ₂² → n₁ − n₂ = B(λ₂² − λ₁²)/(λ₁λ₂)²",
+     "porque": "O enunciado dá n = A + B/λ². O A se cancela, e o denominador comum é λ₁² × λ₂² = (λ₁λ₂)².",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva a abertura",
+     "conta": "Δθ = αB(λ₂² − λ₁²)/(λ₁λ₂)²",
+     "porque": "É α vezes a diferença dos índices: alternativa E.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa E — Δθ ≈ αB(λ2² − λ1²)/(λ1λ2)².",
+   "resposta": "Alternativa E — Δθ ≈ αB(λ₂² − λ₁²)/(λ₁λ₂)².",
    "checagem": "Confira por caso extremo: se B = 0, n não depende de λ e não há dispersão; a expressão E zera, como deveria. Se α = 0 (lâmina de faces paralelas), também não há leque, e E zera.",
    "erradas": {
-    "A": "Troca B por A e erra o denominador: a constante A é igual para todas as cores e cancela na diferença; só B/λ² muda com a cor.",
-    "B": "Usa θ₀ e A: o ângulo de incidência cancela no desvio δ = (n − 1)α, e A cancela na diferença entre as cores.",
-    "C": "Soma os quadrados: B/λ1² − B/λ2² tem a diferença λ2² − λ1² no numerador, não a soma.",
-    "D": "Usa θ₀ no lugar de α: no prisma de ângulo pequeno o desvio é (n − 1)α e não depende do ângulo de incidência."
+    "A": "Quem marca A troca as constantes: usa A no lugar de B. A é igual para todas as cores e se cancela; só B/λ² muda com a cor. O denominador comum também fica ao quadrado: (λ₁λ₂)².",
+    "B": "Quem marca B junta duas trocas: θ₀ no lugar de α e A no lugar de B. θ₀ e A são iguais para todas as cores e se cancelam na diferença.",
+    "C": "Quem marca C soma ao juntar as frações. A abertura é uma diferença: B/λ₁² − B/λ₂² dá λ₂² − λ₁² no numerador, com sinal de menos.",
+    "D": "Quem marca D acerta a diferença dos índices, mas multiplica por θ₀. O ângulo de saída é nα − θ₀: a cor muda só a parte nα, e θ₀ se cancela."
    },
-   "armadilha": "Achar que o ângulo de incidência θ₀ entra na abertura: ele cancela, e quem multiplica é o ângulo do prisma α.",
+   "armadilha": "Achar que a abertura depende do ângulo de incidência θ₀ leva à alternativa D. Ele é igual para todas as cores e se cancela; quem multiplica é α.",
    "alerta": "",
    "essencial": {
     "pede": "A abertura angular máxima do leque de cores na saída do prisma.",
@@ -1567,24 +1579,28 @@
   ],
   "quadro": [
    {
-    "linha": "θ₀ = n · r₁",
-    "nota": "Snell na 1ª face, sen x ≈ x"
+    "linha": "r₁ = θ₀/n",
+    "nota": "Snell na 1ª face"
    },
    {
-    "linha": "θ_saída = n(α − r₁) = nα − θ₀",
-    "nota": "Snell na 2ª face com r₂ = α − r₁"
+    "linha": "r₂ = α − θ₀/n",
+    "nota": "ângulo na 2ª face"
    },
    {
-    "linha": "δ = θ₀ + θ_saída − α = (n − 1)α",
-    "nota": "o θ₀ cancela"
+    "linha": "θ = nα − θ₀",
+    "nota": "Snell na saída"
    },
    {
-    "linha": "Δθ = α(B/λ1² − B/λ2²)",
-    "nota": "diferença entre as cores; A cancela"
+    "linha": "Δθ = α × (n₁ − n₂)",
+    "nota": "θ₀ se cancela"
    },
    {
-    "linha": "Δθ = αB(λ2² − λ1²)/(λ1λ2)²",
-    "nota": "denominador comum"
+    "linha": "n₁ − n₂ = B(λ₂² − λ₁²)/(λ₁λ₂)²",
+    "nota": "A se cancela"
+   },
+   {
+    "linha": "Δθ = αB(λ₂² − λ₁²)/(λ₁λ₂)²",
+    "nota": "maior abertura"
    }
   ],
   "visual": null,
@@ -1597,7 +1613,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3f06b428": {
   "n": "17",
