@@ -40,6 +40,7 @@ function mede() {
 }
 (async () => {
   const b = await chromium.launch(), c = await b.newContext({ reducedMotion: 'reduce', deviceScaleFactor: 1 }), pg = await c.newPage();
+  if (process.env.PRIO) await pg.addInitScript(() => localStorage.setItem('fo-prio', '1')); // a proposta rev-tamanhos-caderno-2
   await pg.addInitScript((t) => { localStorage.setItem('aprendice.v1', JSON.stringify({ versao: 8, perfil: { nome: 'Teste', email: 't@t.com', provasAlvo: ['enem'], meta: 50, criadoEm: 1 }, pref: { tema: t, menuFechado: false, ultimaMateria: null, regioes: null }, materias: {} })); }, tema);
   await pg.route('**/conteudo/mat/revisao/{folhas,licoes}/*.json', (r) => { const m = /(folhas|licoes)\/([^/]+)\.json/.exec(r.request().url()), f = path.join(RAIZ, m[1], decodeURIComponent(m[2]) + '.json'); return fs.existsSync(f) ? r.fulfill({ contentType: 'application/json', body: fs.readFileSync(f, 'utf8') }) : r.continue(); });
   await pg.route('**/conteudo/mat/revisao/indice.json', async (r) => { const x = await (await r.fetch()).json(); r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ...x, licoes: temLicao, folhas: temFolha }) }); });

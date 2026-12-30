@@ -231,7 +231,7 @@ export function Materia() {
               <span className="grande-p">Responda com uma palavra e memorize cada conteúdo.</span>
               <span className="grande-pe">
                 <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>
-                <span className="grande-num">{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : plural(r.flashNovos, 'cartão novo', 'cartões novos')}</span>
+                <span className="grande-num">{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : !r.flashNovos ? 'Tudo em dia' : plural(r.flashNovos, 'cartão novo', 'cartões novos')}</span>
               </span>
             </span>
             <PreviasFlash mc={mc} />
