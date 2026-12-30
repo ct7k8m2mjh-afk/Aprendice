@@ -60,7 +60,7 @@ export const desenho = (H, E = linha.fim) => {
   // onde fica cada número do eixo: o 1 e o 5, 0,9 px para fora da curva
   const xis = (x) => (x ? X(x) + (x === N.r1 ? -0.9 : x === N.r5 ? 0.9 : 0) : X(0) - 14), noEixo = (x) => ({ x: xis(x), y: y0 + NY, l: 'n' });
   // onde fica o y de cada x que foi para a conta: ao lado, em cima ou embaixo do ponto dele. O do 0 já nasce no lugar do c
-  const yDe = (x) => (x === N.xv ? { x: X(x), y: Y(N.yv) + 32, l: 'm' } : !x ? { x: X(0) - 20.5, y: Y(C) + 7, l: 'm' } : f(x) ? { x: X(x) + 22, y: Y(f(x)) + 7, l: 'm' } : { x: X(x) + 17, y: y0 - 11, l: 'm' });
+  const yDe = (x) => (x === N.xv ? { x: X(x), y: Y(N.yv) + 32, l: 'm' } : !x ? { x: X(0) - 20.5, y: Y(C) + 7, l: 'm' } : { x: X(x) + 17, y: y0 - 11, l: 'm' });
   // o quadradinho azul: no x da vez, no eixo, e em cada lugar do x na função
   CONTAS.forEach((x) => { fundo += some(caixinha(xis(x), y0 + NY), E['a' + x] * E.eixos); });
   fundo += some(T.x1.map((x) => ret(x + TX - 6.5, L1 - 19, 13, 20, 'f-vez', 5)).join(''), E.aX) + some(ret(309, L1 - 22, 12, 17, 'f-vez', 4), Math.max(E.a2, E.minis * lim(E.para * 4)));
