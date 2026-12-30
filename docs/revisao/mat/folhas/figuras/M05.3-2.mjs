@@ -11,7 +11,7 @@
  */
 import { texto, mao, some, seg, ponto, plano, viaja, caixinha, deixa } from './ferramentas.mjs';
 import { ilustra } from './ilustra.mjs';
-import { aoLado } from './nota.mjs';
+import { aoLado, tamanhos } from './nota.mjs';
 import { monta } from './tempo.mjs';
 export const cena = 'M05.3-2';
 export const desc = 'À esquerda, uma torneira em cima de um vaso de vidro com a parte de baixo larga, de base 50 centímetros quadrados, e a de cima estreita, de base 25. Entram 100 centímetros cúbicos de água por minuto. À direita, na mesma altura, o gráfico da altura da água pelo tempo: sobe devagar, 100 sobre 50, 2 centímetros por minuto, até 8 centímetros no minuto 4; fica parada até o minuto 6, com a torneira fechada; e sobe rápido, 100 sobre 25, 4 centímetros por minuto, até 16 centímetros no minuto 8.';
@@ -102,11 +102,11 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
   let n = some(texto(X0 + (H < 300 ? 5 : 9), Y(H < 300 ? 6.65 : 6.75), 'devagar', { c: 'm sen', a: 'start', solto: true }), lim((t - 3.5) * 2.5)) + some(texto(X(5) - 15, Y(8) - 14, 'parada', { c: 'm', solto: true }), lim(t * 1.4 - 6.2)) + some(texto(X(7) + 9, Y(10.5) + 7, 'rápido', { c: 'm cos', a: 'start', solto: true }), lim(t * 1.4 - 9.4));
   f += some(caixinha(X(4), y0 + 28, 4), E.m4); // a torneira fecha no minuto 4
   // as três medidas do desenho que entram na conta
-  const medida = (x, y, antes, s, depois, luz, v, op = 1) => { const w = 10.2 * String(s).length, x0 = x + (antes ? 47 : 0); f += some(caixinha(x0 + w / 2, y, s), luz); n += some((antes ? texto(x, y, antes, { c: 'semh', a: 'start', solto: true }) : '') + some(texto(x0 + w / 2, y, s, { c: 'semh', solto: true }), deixa(v)) + texto(x0 + w + 7, y, depois, { c: 'semh', a: 'start', solto: true }), op); return { x: x0 + w / 2, y, l: 'n' }; };
+  const medida = (x, y, antes, s, depois, luz, v, op = 1) => { const w = 10.6 * String(s).length, x0 = x + (antes ? 42.5 : 0); /* o espaço de uma palavra, dos dois lados do número */ f += some(caixinha(x0 + w / 2, y, s), luz); n += some((antes ? texto(x, y, antes, { c: 'semh', a: 'start', solto: true }) : '') + some(texto(x0 + w / 2, y, s, { c: 'semh', solto: true }), deixa(v)) + texto(x0 + w + 4.5, y, depois, { c: 'semh', a: 'start', solto: true }), op); return { x: x0 + w / 2, y, l: 'n' }; };
   const dV = medida(cx + 20 * k + 6, y0 + (BOCA + 2) * k, '', N.v, 'cm³ por min', E.aV * (1 - E.r2), E.v1 < 1 ? E.v1 : E.v2, 1 - E.m4), d1 = medida(cx - 48, y0 + 28, 'base', N.b1, 'cm²', E.a1, E.d1), d2 = medida(fora(28 + DX) + 26, Y(8) - 10 * k - 6, 'base', N.b2, 'cm²', E.a2 * (1 - E.r2), E.d2);
   // as duas contas, cada uma ao lado do pedaço da linha que ela explica
   let v = '';
-  [[X0 + (baixa ? 118 : 107), y0 - (baixa ? 24 : 35), E.v1, E.d1, E.r1, N.b1, N.r1, d1, { sai: [4, 116 * k], chega: [223, -121 * k] }, { sai: [0, -52], chega: [-220, 0] }, 'sen'], [X0 + 34, Y(baixa ? 12.2 : 12.8) + 1, E.v2, E.d2, E.r2, N.b2, N.r2, d2, { sai: [-34, 106 * k], chega: [-42, 56 * k] }, { sai: [0, -38], chega: [-90, 0] }, 'cos']].forEach(([x, y, a, b, r, base, dá, de, c1, c2, cor]) => {
+  [[X0 + (baixa ? 118 : 107), y0 - (baixa ? 24 : 35), E.v1, E.d1, E.r1, N.b1, N.r1, d1, { sai: [4, 116 * k], chega: [223, -121 * k] }, { sai: [0, -52], chega: [-220, 0] }, 'sen'], [X0 + 34, Y(baixa ? 12.2 : 12.8) + 1, E.v2, E.d2, E.r2, N.b2, N.r2, d2, { sai: [-34, 106 * k], chega: [-42, 56 * k] }, { sai: [-8, -44], chega: [-90, 0] }, 'cos']].forEach(([x, y, a, b, r, base, dá, de, c1, c2, cor]) => {
     if (a <= 0) return; const m = (u, w, s, k = {}) => mao(u, w, s, { c: 'semh', ...k }), na = (w) => ({ x, y: w, l: 'mao', dx: 2.9 });
     n += some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.9" x1="${x - 25}" y1="${y - 7}" x2="${x + 25}" y2="${y - 7}"/>`, lim(a * 5 - 1)) + (a >= 1 ? m(x, y - 17, N.v) : '') + (b >= 1 ? m(x, y + 13, base) : '');
     f += (a >= 1 ? some(caixinha(x + 2.9, y - 17, N.v), 1 - lim(b * 6)) : '') + (b >= 1 ? some(caixinha(x + 2.9, y + 13, base), 1 - lim(r * 6)) : '');
@@ -118,10 +118,10 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
 
 /** a frase dentro do desenho (nota.mjs), no lugar da linha do pé. `z` = quanto a folha encolhe a figura na tela: a letra cresce para nunca ficar com menos de 26 px à vista */
 export const nota = (H, { k: m, pedacos, E }, { z = 1, extra = 0 } = {}) => {
-  const { y0, ey, k, baixa } = medidas(H), { cx } = lugar(extra), Y = (v) => y0 - v * ey, cor = ['', 'sen', 'sen', '', 'cos', 'cos'][m], h = altura(E.t), larga = cx + (L + DX + VIDRO) * k, estreita = cx + (28 + DX + VIDRO) * k, min = Math.min(34, 26.2 / z);
+  const { y0, ey, k, baixa } = medidas(H), { cx } = lugar(extra), Y = (v) => y0 - v * ey, cor = ['', 'sen', 'sen', '', 'cos', 'cos'][m], h = altura(E.t), larga = cx + (L + DX + VIDRO) * k, estreita = cx + (28 + DX + VIDRO) * k, { t1: a1, t2: a2, salta } = tamanhos(z);
   // a frase fica perto da parte de que fala; nas duas contas, no espaço livre de baixo, sem seta, para os números passarem; por isso ela diz de que parte é
-  const embaixo = m === 1 || m === 2 || m === 5, longe = H < 300 && extra > 100, a1 = Math.max(baixa ? 26 : 28, min), a2 = Math.max(baixa ? 29 : 33, min), salta = Math.max(H < 300 ? 27 : baixa ? 29 : 35, a2);
-  const [x, y] = embaixo ? [larga + 14, Y(8) + (H < 300 ? 30 : 42 * k)] : [estreita + (longe ? 146 : 14), Y(16) + (H < 300 ? (longe ? 31 : 20) : baixa ? 27 : a1 + 4)];
+  const embaixo = m === 1 || m === 2 || m === 5, longe = H < 300 && extra > 100;
+  const [x, y] = embaixo ? [larga + 14, Y(8) + (H < 300 ? 40 : 46 * k)] : [estreita + (longe ? 138 : 14), Y(16) + (H < 300 ? (longe ? 31 : 20) : baixa ? 27 : a1 + 4)];
   const seta = m === 1 || m === 4 ? [[x - 4, longe ? y - 7 : y + salta - 11], [x - 18, longe ? y - 7 : y + salta - 9], [(m === 1 ? larga : estreita) - 10, Math.max(Y(h) + 6, m === 1 ? Y(7.6) : Y(15.6))]] : null;
   return aoLado(pedacos, { x, y, cor, seta, t1: a1, t2: a2, salta });
 };
