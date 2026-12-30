@@ -44,6 +44,8 @@ CONTINUAR DE (30/12): FILOSOFIA (L01–L08) completa; falta o crítico de tela d
   palavra por linha).
 - Ferramenta `sr3.py leigo`: escondia o "C" de "a.C." como se fosse letra; consertado em 03/12 (a.C./d.C. preservados).
 
+- Pa0828cd6 (S04.4): o texto da prova diz que o Código Eleitoral é de 1934; é de 1932 (Decreto 21.076). A resolução avisa o aluno.
+
 ## Leigo sem acerto pleno após 3 tentativas (avisado à coordenação)
 - Pf015575a (L04.1) e P148f6d2a (L04.2): o leigo acerta, mas só aceitando o nome que a banca dá (identidade para o que é
   não contradição; silogismo para uma generalização de uma premissa). Imprecisão da prova, registrada no alerta; leigo-limite.
