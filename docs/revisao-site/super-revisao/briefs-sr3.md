@@ -10,6 +10,7 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   vários lotes, trate cada um separado, com a saída de cada um.
 - `print` é o caminho da imagem da prova, relativo à raiz: abra com Read. Se o arquivo pedido ainda não existir, espere
   alguns segundos e tente de novo.
+- Na transcrição, `~~texto~~` é ITÁLICO da prova (não é riscado) e `**texto**` é negrito.
 - Nunca mude enunciado, alternativas, gabarito nem ids. Sobra de transcrição é da transcrição: não cite, só registre.
 - **Modelo de Português (dono):**
   - passo 1 = comando citado + a regra que ele impõe; cada passo com `onde`; passos curtos, um assunto por passo;
@@ -47,7 +48,8 @@ vocabulário técnico): tudo o que você sabe vem da resolução. Fora este arqu
    SOMENTE o que aprendeu. Escreva o caminho, um item por raciocínio, cada um com a origem (passo n, nota "termo", pegadinha).
 3. Se precisou de algo que a resolução não deu (termo não explicado, regra sem explicação, informação sem origem, passo pulado),
    se ficou em dúvida entre letras ou se só chegou por eliminação sem entender a base da certa: `falhou: true`, e diga onde
-   travou e o que faltou. LETRA mostrada antes do último passo, ou letra sem símbolo, vai em `faltas`. Você não vê o bloco
+   travou e o que faltou. LETRA mostrada antes do último passo, ou letra sem símbolo, vai em `faltas`; mas símbolo no começo
+   de frase que só pode ser artigo ou conjunção ("[◆2] fala é do pai") é defeito do programa que esconde as letras: ignore. Você não vê o bloco
    "por que as outras estão erradas". Antes de responder, liste tudo o que a resolução supõe e não explica.
 Grave `<lote>.leigo<t>.json`: `[{"id","letra","caminho":[{"passo","de_onde"}],"falhou":bool,"onde_travou","o_que_faltou","faltas":[]}]`.
 
