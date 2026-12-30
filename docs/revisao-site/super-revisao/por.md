@@ -154,7 +154,8 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 ## À espera de gabarito (SR-3, 30/12/2026)
 
 - P1555f957, P25dfface e P64c597c1 (EMESCAM 2022/1 q56, q59, q60): sem gabarito definitivo publicado; dois especialistas às cegas e o preliminar deram C, A e C. Entram com o gabarito do Aprendice.
-- Pe24503bc e P2b2aa288 (UFRR 2026 q4, q9) e P298602be (UFT 2023.2 q14): o gabarito oficial definitivo existe, mas os sites das bancas estão bloqueados nesta rede. Especialistas às cegas: q4 A e A (preliminar C); q9 A e D (preliminar A); UFT A e A (preliminar B). Ficam fora do ar até ler o oficial (coordenação avisada).
+- UFRR 2026 (decisão da coordenação, 30/12, pela busca na web sobre o Edital 93/25-CPV; PDF não lido): q2 (P65edf099) e q9 (P2b2aa288) anuladas pela banca; q4 (Pe24503bc) teve o gabarito alterado (letra nova não conhecida): dois especialistas às cegas marcaram A e A, diferente do preliminar C; entra com o gabarito do Aprendice A (resolução a escrever).
+- P298602be (UFT 2023.2 q14): definitivo publicado em 15/05/2023, ainda não lido; especialistas A e A, preliminar B: anulada pelo Aprendice.
 
 ## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
 
