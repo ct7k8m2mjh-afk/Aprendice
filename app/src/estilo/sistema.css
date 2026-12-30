@@ -357,7 +357,7 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
    outras partes; os controles viram uma faixa baixa, colada no alto da folha. A altura do .pg-corpo não muda (a folha só é
    posicionada pelo painel), então as outras partes continuam repartidas do mesmo jeito. */
 .resolucao.em-partes { --pg-pe: 83px; position: relative; }   /* --pg-pe: margem + respiro + botão do .pg-pe */
-.resolucao.em-partes:has(.ra.aberta) > .res-cab { visibility: hidden; }
+.resolucao.em-partes:has(.ra.aberta) > .res-cab { opacity: 0; pointer-events: none; }   /* o leitor de tela continua lendo */
 .pg-corpo:has(.ra.aberta) { position: static; }
 .pg-corpo:has(.ra.aberta) > .pg-pagina { inset: 0 0 var(--pg-pe); }
 .ra.aberta { gap: 0; }
@@ -365,6 +365,7 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .ra.aberta > .ra-ctl { gap: 6px; padding: 5px 8px; border-color: var(--cad-borda); border-bottom: 0; border-radius: 14px 14px 0 0; background: var(--folha); backdrop-filter: none; }
 .ra.aberta > .ra-ctl ~ .ra-folha { border-radius: 0 0 14px 14px; }
 .ra.aberta > .ra-folha { padding: 4px 18px 8px; }
+.ra.aberta > .ra-folha:focus-visible { outline-offset: -3px; }   /* por dentro: por fora, a faixa e o painel cortavam o contorno */
 .ra.aberta .ra-passo:not(.justo) { padding: 8px 0; }
 .ra.aberta .ra-bt { min-height: 32px; min-width: 32px; }
 .ra.aberta .ra-bt.ic { width: 32px; }
