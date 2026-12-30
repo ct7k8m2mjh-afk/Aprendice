@@ -1375,38 +1375,38 @@
    "passos": [
     {
      "faz": "Ache a corrente no solenoide",
-     "conta": "I = U/R → I = (U₀/t₀)·t/R",
-     "porque": "O solenoide quase não tem resistência perto de R, então a corrente é I = U/R.",
+     "conta": "I = U/R | I cresce U₀/(R × t₀) por segundo",
+     "porque": "É a lei de Ohm: o solenoide quase não tem resistência perto de R. Como U = (U₀/t₀) × t, a tensão cresce U₀/t₀ a cada segundo, e a corrente cresce isso dividido por R.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o campo dentro do solenoide",
-     "conta": "B = μ₀·(n/L)·I → B = (μ₀·n/L)·(U₀/(t₀·R))·t",
-     "porque": "Solenoide longo: campo uniforme dentro, proporcional às voltas por metro, n/L.",
+     "conta": "B = (μ₀ × n × I)/L",
+     "porque": "É a fórmula do campo dentro de um solenoide longo: μ₀, vezes voltas por metro, vezes corrente. Mais voltas e mais corrente dão mais campo. Aqui n é o total de espiras, então as voltas por metro são n/L.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Veja o ritmo do campo",
+     "conta": "B cresce (μ₀ × n × U₀)/(L × R × t₀) por segundo",
+     "porque": "Troque a corrente pelo quanto ela cresce em cada segundo (primeiro passo).",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique Faraday às m espiras",
-     "conta": "ΔΦ/Δt = (μ₀·n/L)·(U₀/(t₀·R))·π·r² → ε = m·(μ₀·n/L)·(π·r²/R)·(U₀/t₀)",
-     "porque": "O eixo da sonda é paralelo a B, então o fluxo em cada espira é B·π·r²; B cresce em reta, com taxa constante.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Compare com as alternativas",
-     "conta": "ε = (m·n·μ₀/L)·(π·r²/R)·(U₀/t₀)",
-     "porque": "É a expressão da alternativa C.",
+     "faz": "Aplique a lei de Faraday à sonda",
+     "conta": "ε = m × π × r² × (ritmo de B) | ε = (m × n × μ₀ × π × r² × U₀)/(L × R × t₀)",
+     "porque": "O voltímetro lê a tensão induzida ε na sonda. Em cada espira, ela é a área, π × r², vezes o ritmo do campo que a atravessa. A sonda tem m espiras, e as tensões se somam. É a alternativa C, que separa a mesma conta em três frações.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — a tensão medida é (m·n·μ₀/L)·(π·r²/R)·(U₀/t₀).",
+   "resposta": "Alternativa C — a tensão medida é (m × n × μ₀)/L × (π × r²)/R × (U₀)/(t₀).",
    "checagem": "Unidade: μ₀·n/L dá T/A; vezes U₀/(t₀·R) dá T/s; vezes π·r² dá Wb/s, que é volt. E a dependência faz sentido: mais espiras na sonda (m) ou no solenoide (n) aumentam a leitura, e R maior a diminui.",
    "erradas": {
-    "A": "Sai de usar o campo na extremidade do solenoide, que é 1/2 do interior: μ₀·n·I/(2L); a sonda está dentro, onde o campo é μ₀·n·I/L.",
-    "B": "Não confere: o fator 3/2 não vem de nenhuma relação do problema; com B = μ₀·(n/L)·I uniforme e fluxo B·π·r², não há fator numérico.",
-    "D": "Não confere: o fator 2 dobraria o campo, e não há nada no circuito que o dobre; o campo do solenoide longo é μ₀·(n/L)·I.",
-    "E": "Não confere: não tem m, como se a leitura não dependesse do número de espiras da sonda; cada espira soma a sua fem."
+    "A": "Sai de usar o campo na extremidade do solenoide, que é 1/2 do interior: (μ₀ × n × I)/(2 × L); a sonda está dentro, onde o campo é (μ₀ × n × I)/L.",
+    "B": "Não confere: nenhuma fórmula do problema traz 3/2. Lei de Ohm, campo do solenoide e lei de Faraday dão (m × n × μ₀)/L, sem outro número na frente.",
+    "D": "Não confere: o 2 pediria o dobro do campo ou da área. A área de cada espira da sonda é π × r², e o campo no interior é (μ₀ × n × I)/L, sem nenhum 2.",
+    "E": "Sai de esquecer as m espiras da sonda, e ainda traz um 2 sem origem. Cada espira tem a sua tensão, e o voltímetro lê a soma das m."
    },
-   "armadilha": "Ler n como voltas por metro: aqui n é o total de espiras, e o campo usa n/L.",
+   "armadilha": "Usar o campo da ponta do solenoide, que é a metade, leva à A. A sonda está no interior, onde o campo é (μ₀ × n × I)/L.",
    "alerta": "",
    "essencial": {
     "pede": "A tensão lida pelo voltímetro ligado à sonda.",
@@ -1422,20 +1422,28 @@
   ],
   "quadro": [
    {
-    "linha": "I = (U₀/t₀)·t/R",
-    "nota": "corrente limitada por R"
+    "linha": "I = U/R",
+    "nota": "lei de Ohm"
    },
    {
-    "linha": "B = (μ₀·n/L)·I",
+    "linha": "I cresce U₀/(R × t₀) por segundo",
+    "nota": "a tensão da fonte cresce"
+   },
+   {
+    "linha": "B = (μ₀ × n × I)/L",
     "nota": "campo no interior"
    },
    {
-    "linha": "ΔB/Δt = (μ₀·n/L)·(U₀/(t₀·R))",
-    "nota": "taxa do campo"
+    "linha": "B cresce (μ₀ × n × U₀)/(L × R × t₀) por segundo",
+    "nota": "segue o ritmo da corrente"
    },
    {
-    "linha": "ε = m·π·r²·(μ₀·n/L)·(U₀/(t₀·R))",
-    "nota": "Faraday nas m espiras"
+    "linha": "ε = m × π × r² × (ritmo de B)",
+    "nota": "lei de Faraday, m espiras"
+   },
+   {
+    "linha": "ε = (m × n × μ₀ × π × r² × U₀)/(L × R × t₀)",
+    "nota": "igual à alternativa C"
    }
   ],
   "visual": null,
@@ -1453,6 +1461,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

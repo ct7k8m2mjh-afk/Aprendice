@@ -2080,45 +2080,51 @@
    "pista": "Calcule primeiro o campo do fio na trajetória e pense: o que muda no fluxo enquanto a espira dá a volta?",
    "passos": [
     {
-     "faz": "Calcule o campo do fio na trajetória",
-     "conta": "B = (4π·10⁻⁷·50)/(2π·0,1) → B = 1·10⁻⁴ T",
-     "porque": "A espira está sempre a R = 10 cm = 0,1 m do fio, então o módulo do campo é sempre o mesmo.",
+     "faz": "Calcule o campo do fio na espira",
+     "conta": "B = (μ × I)/(2π × R) | B = (4π × 10⁻⁷ × 50)/(2π × 0,10) → B = 10⁻⁴ T",
+     "porque": "É o campo de um fio longo com corrente I à distância R. O centro da espira está sempre a R = 10 cm = 0,10 m, então B tem sempre o mesmo valor. μ e I são do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva o fluxo ao longo do giro",
-     "conta": "ω = 2π/2 = π rad/s → Φ = B·A·sen(π·t)",
-     "porque": "O campo é tangente à trajetória e a espira não gira sobre si: o ângulo que o campo faz com o eixo x cresce junto com o giro (conta a partir do eixo x), e a componente ao longo de y (eixo da espira) é B vezes o seno desse ângulo.",
+     "faz": "Veja por que o fluxo varia",
+     "conta": "Φ = B × A × sen(ω × tempo)",
+     "porque": "Φ é o fluxo: o campo que atravessa a espira, de área A. O campo dá a volta no fio, e a espira não muda de inclinação. Quando ele aponta ao longo do eixo dela (y), atravessa inteiro: B × A. Um quarto de volta depois, aponta em x, e nada atravessa. Esse vaivém é um seno.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ache a rapidez do giro",
+     "conta": "ω = (2π)/t → ω = (2π)/2 → ω = π rad/s",
+     "porque": "ω é a velocidade angular: uma volta (2π) dividida pelo período, t = 2 s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a amplitude da fem",
-     "conta": "Δsen(π·t)/Δt = π·cos(π·t) → ε₀ = B·A·ω → ε₀ = 10⁻⁴·10⁻⁴·π = π·10⁻⁸ V",
-     "porque": "Pela regra do enunciado, Δsen(ω·t)/Δt = ω·cos(ω·t), amplitude ω; A = 1 cm² = 10⁻⁴ m².",
+     "faz": "Ache a tensão máxima",
+     "conta": "ε máxima = B × A × ω | ε máxima = 10⁻⁴ × 10⁻⁴ × π → ε máxima = π × 10⁻⁸ V",
+     "porque": "Pela lei de Faraday, a tensão induzida ε é a variação do fluxo por tempo. A regra do enunciado diz que a variação do seno é ω × cos(ω × tempo), e o maior cosseno é 1. A = 1 cm² = 10⁻⁴ m².",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a lei de Ohm nas amplitudes",
-     "conta": "R_espira = (π·10⁻⁸)/(10⁻³) → R_espira = π·10⁻⁵ Ω = 10π µΩ",
-     "porque": "A corrente oscila entre +i e −i, com amplitude i = 1 mA; pela lei de Ohm, as amplitudes se dividem.",
+     "faz": "Use a lei de Ohm",
+     "conta": "resistência = (ε máxima)/i | resistência = (π × 10⁻⁸)/(10⁻³) → resistência = π × 10⁻⁵ Ω",
+     "porque": "A maior corrente é i = 1 mA = 10⁻³ A, e ela ocorre junto com a maior tensão.",
      "tipo": "calcular"
     },
     {
-     "faz": "Feche com a alternativa",
-     "conta": "10π µΩ",
-     "porque": "É a alternativa E.",
+     "faz": "Converta para µΩ",
+     "conta": "π × 10⁻⁵ Ω = 10π × 10⁻⁶ Ω → 10π µΩ",
+     "porque": "Micro (µ) é 10⁻⁶. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — a resistência da espira é 10π µΩ.",
    "checagem": "Por unidade e ordem de grandeza: T·m²/s = Wb/s = V, e V/A = Ω. Uma espira de 1 cm² com fem de cerca de 3·10⁻⁸ V e corrente de 1 mA precisa de resistência de cerca de 3·10⁻⁵ Ω, ou seja, dezenas de µΩ: 10π ≈ 31 µΩ.",
    "erradas": {
-    "A": "Sai de esquecer o 2 de 2π·R no campo do fio: B = μ₀·I/(π·R) = 2·10⁻⁴ T dobra a fem e dá 20π µΩ.",
-    "B": "Não confere: 2,5π µΩ exigiria uma fem 4 vezes menor que π·10⁻⁸ V; nenhum dado do enunciado reduz o campo, a área ou ω nesse fator.",
-    "C": "Não confere: 4π µΩ exigiria fem de 4π·10⁻⁹ V; com B = 10⁻⁴ T, A = 10⁻⁴ m² e ω = π rad/s, a fem é π·10⁻⁸ V.",
-    "D": "Sai de dividir pela variação de pico a pico da corrente (de −i a +i, 2 mA): (π·10⁻⁸)/(2·10⁻³) = 5π·10⁻⁶ Ω."
+    "A": "Sai de esquecer o 2 de 2π × R no campo do fio: B daria 2 × 10⁻⁴ T, a tensão dobraria e a resistência iria a 20π µΩ.",
+    "B": "Não confere: 2,5π µΩ pediria uma tensão máxima de 2,5π × 10⁻⁹ V, 4 vezes menor que a calculada. Nenhum dado do enunciado traz esse fator 4.",
+    "C": "Não confere: 4π é o número que aparece em μ, mas ele cancela com o 2π do campo do fio. Para 4π µΩ, a tensão máxima teria de ser 4π × 10⁻⁹ V, e ela é π × 10⁻⁸ V.",
+    "D": "Sai de usar 2 mA, a distância entre +i e −i: (π × 10⁻⁸)/(2 × 10⁻³) = 5π × 10⁻⁶ Ω. A corrente máxima é 1 mA."
    },
-   "armadilha": "Achar que o fluxo não varia porque o módulo do campo é constante na trajetória: é a direção do campo, girando em relação ao eixo fixo da espira, que faz o fluxo oscilar.",
+   "armadilha": "Usar a distância entre +i e −i, 2 mA, como corrente máxima leva à D, 5π µΩ. A tensão máxima combina com a corrente máxima, 1 mA.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência da espira, em µΩ, a partir da corrente induzida.",
@@ -2134,24 +2140,40 @@
   ],
   "quadro": [
    {
-    "linha": "B = (4π·10⁻⁷·50)/(2π·0,1) = 10⁻⁴ T",
-    "nota": "campo do fio"
+    "linha": "B = (μ × I)/(2π × R)",
+    "nota": "campo de um fio longo"
    },
    {
-    "linha": "ω = 2π/2 = π rad/s",
-    "nota": "velocidade angular"
+    "linha": "B = (4π × 10⁻⁷ × 50)/(2π × 0,10) → B = 10⁻⁴ T",
+    "nota": "valor fixo na trajetória"
    },
    {
-    "linha": "Φ = B·A·sen(π·t)",
-    "nota": "ângulo do campo a partir do eixo x"
+    "linha": "Φ = B × A × sen(ω × tempo)",
+    "nota": "o campo gira, a espira não"
    },
    {
-    "linha": "Δsen(π·t)/Δt = π·cos(π·t) → ε₀ = 10⁻⁴·10⁻⁴·π = π·10⁻⁸ V",
-    "nota": "regra do enunciado: amplitude ω"
+    "linha": "ω = (2π)/t → ω = (2π)/2 → ω = π rad/s",
+    "nota": "uma volta por período"
    },
    {
-    "linha": "R = (π·10⁻⁸)/(10⁻³) = 10π·10⁻⁶ Ω",
-    "nota": "lei de Ohm nas amplitudes"
+    "linha": "ε máxima = B × A × ω",
+    "nota": "lei de Faraday, com cosseno 1"
+   },
+   {
+    "linha": "ε máxima = 10⁻⁴ × 10⁻⁴ × π → ε máxima = π × 10⁻⁸ V",
+    "nota": "A em metro quadrado"
+   },
+   {
+    "linha": "resistência = (ε máxima)/i",
+    "nota": "lei de Ohm"
+   },
+   {
+    "linha": "resistência = (π × 10⁻⁸)/(10⁻³) → resistência = π × 10⁻⁵ Ω",
+    "nota": "corrente máxima de 1 mA"
+   },
+   {
+    "linha": "π × 10⁻⁵ Ω = 10π × 10⁻⁶ Ω → 10π µΩ",
+    "nota": "micro é 10⁻⁶"
    }
   ],
   "visual": null,
@@ -2177,6 +2199,9 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

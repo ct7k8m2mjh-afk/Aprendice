@@ -1615,45 +1615,45 @@
    "pista": "Antes de calcular o fluxo, pergunte: em que parte de cada espira externa o campo existe?",
    "passos": [
     {
-     "faz": "Calcule a fem induzida",
-     "conta": "Φ = μ₀·n₁·I₀·t·π·a² → ε = n₂·L·μ₀·n₁·I₀·π·a²",
-     "porque": "Fora do solenoide interno o campo é desprezível, então o fluxo usa π·a². A taxa de I é I₀, e são n₂·L espiras.",
+     "faz": "Escreva o campo do solenoide interno",
+     "conta": "B = μ₀ × n₁ × I | I = I₀ × t",
+     "porque": "É o campo dentro de um solenoide longo: μ₀, vezes voltas por metro, vezes corrente. Fora dele o campo é quase zero.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a tensão no externo",
+     "conta": "tensão em cada volta = μ₀ × n₁ × I₀ × π × a² | ε = n₂ × L × μ₀ × n₁ × I₀ × π × a²",
+     "porque": "Pela lei de Faraday, a tensão é a área com campo, π × a², vezes o ritmo de B. A corrente cresce I₀ por segundo, então B cresce μ₀ × n₁ × I₀. O externo tem n₂ × L voltas, e elas se somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o comprimento do fio externo",
-     "conta": "ℓ = n₂·L·2π·b → cada metade: n₂·L·π·b",
-     "porque": "Cada espira externa tem perímetro 2π·b; metade do fio tem cada resistividade.",
+     "conta": "fio inteiro = n₂ × L × 2π × b | cada metade = n₂ × L × π × b",
+     "porque": "Cada volta tem perímetro 2π × b. Metade do fio tem resistividade ρ₁, e a outra, ρ₂.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as duas resistências em série",
-     "conta": "R = ρ₁·(n₂·L·π·b)/A + ρ₂·(n₂·L·π·b)/A → R = n₂·L·π·b·(ρ₁ + ρ₂)/A",
-     "porque": "As duas metades formam um só fio, uma depois da outra: resistências em série se somam.",
+     "faz": "Calcule a resistência",
+     "conta": "R = (ρ × comprimento)/A | R = (n₂ × L × π × b × (ρ₁ + ρ₂))/A",
+     "porque": "A resistência de um fio é a resistividade ρ (quanto o material dificulta a corrente) vezes o comprimento, dividida pela área A do corte do fio. As metades vêm uma depois da outra (em série), e as resistências se somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida a fem pela resistência",
-     "conta": "i = (n₂·L·μ₀·n₁·I₀·π·a²)/(n₂·L·π·b·(ρ₁ + ρ₂)/A) → i = (n₁·μ₀·I₀·a²·A)/(b·(ρ₁ + ρ₂))",
-     "porque": "n₂, L e π aparecem em cima e embaixo e se cancelam: mais espiras dão mais fem, mas também mais fio.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Compare com as alternativas",
-     "conta": "i = (n₁·μ₀·I₀·a²·A)/(b·(ρ₁ + ρ₂))",
-     "porque": "É a expressão da alternativa A.",
+     "faz": "Divida a tensão pela resistência",
+     "conta": "i = ε/R → i = (n₂ × L × μ₀ × n₁ × I₀ × π × a² × A)/(n₂ × L × π × b × (ρ₁ + ρ₂)) → i = (n₁ × μ₀ × I₀ × a² × A)/(b × (ρ₁ + ρ₂))",
+     "porque": "É a lei de Ohm. Dividir por uma fração é multiplicar por ela invertida: o A sobe. Depois n₂, L e π cancelam. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — i = (n₁·μ₀·I₀·a²·A)/(b·(ρ₁ + ρ₂)).",
+   "resposta": "Alternativa A — i = (n₁ × μ₀ × I₀ × a² × A)/(b × (ρ₁ + ρ₂)).",
    "checagem": "Unidade: n₁·μ₀·I₀ dá T/s; vezes a² dá Wb/s = V; vezes A/(b·ρ) dá V/Ω = A. E o resultado não depende de n₂ nem de L, como deve ser, porque fem e resistência crescem juntas com o número de espiras.",
    "erradas": {
-    "B": "Sai de usar a área π·b² do solenoide externo no fluxo: ε = n₂·L·μ₀·n₁·I₀·π·b² leva a (n₁·μ₀·I₀·b·A)/(ρ₁ + ρ₂); fora do interno o campo é desprezível.",
-    "C": "Não confere: tem n₂·π a mais; pela unidade, sai em ampère por metro, não em ampère.",
-    "D": "Não confere: põe n₂·L no denominador, mas n₂·L cancela entre fem e resistência; e as resistividades aparecem como em paralelo, mas as metades estão em série.",
-    "E": "Sai de esquecer de multiplicar a fem pelas n₂·L espiras e manter a resistência do fio todo: dá (n₁·μ₀·I₀·a²·A)/(n₂·L·b·(ρ₁ + ρ₂))."
+    "B": "Sai de usar a área π × b² do solenoide externo no fluxo: ε = n₂ × L × μ₀ × n₁ × I₀ × π × b² leva a (n₁ × μ₀ × I₀ × b × A)/(ρ₁ + ρ₂); fora do interno o campo é desprezível.",
+    "C": "Sai de errar o comprimento do fio: usar L × b em cada metade, no lugar de n₂ × L × π × b. Aí n₂ e π não cancelam e sobram em cima.",
+    "D": "Sai de dois erros: tratar as metades como em paralelo, o que dá (ρ₁ + ρ₂)/(ρ₁ × ρ₂), e usar a tensão de uma volta só, o que deixa n₂ × L embaixo. As metades estão em série.",
+    "E": "Sai de usar a tensão de uma volta só, sem multiplicar por n₂ × L, com a resistência do fio inteiro. Aí n₂ × L não cancela e sobra embaixo."
    },
-   "armadilha": "Usar a área do solenoide externo no fluxo: o campo do solenoide interno só existe dentro dele, então a área é π·a².",
+   "armadilha": "Usar a área do solenoide externo, π × b², leva à B. O campo só existe dentro do interno, então a área que conta é π × a².",
    "alerta": "",
    "essencial": {
     "pede": "A corrente induzida no solenoide externo em curto.",
@@ -1669,24 +1669,40 @@
   ],
   "quadro": [
    {
-    "linha": "ε = n₂·L·μ₀·n₁·I₀·π·a²",
-    "nota": "Faraday, área do interno"
+    "linha": "B = μ₀ × n₁ × I",
+    "nota": "campo dentro do interno"
    },
    {
-    "linha": "ℓ = n₂·L·2π·b",
-    "nota": "comprimento do fio externo"
+    "linha": "I = I₀ × t",
+    "nota": "cresce I₀ por segundo"
    },
    {
-    "linha": "R = n₂·L·π·b·(ρ₁ + ρ₂)/A",
+    "linha": "tensão em cada volta = μ₀ × n₁ × I₀ × π × a²",
+    "nota": "área onde há campo"
+   },
+   {
+    "linha": "ε = n₂ × L × μ₀ × n₁ × I₀ × π × a²",
+    "nota": "as n₂ × L voltas somam"
+   },
+   {
+    "linha": "fio inteiro = n₂ × L × 2π × b",
+    "nota": "perímetro vezes voltas"
+   },
+   {
+    "linha": "cada metade = n₂ × L × π × b",
+    "nota": "uma resistividade em cada"
+   },
+   {
+    "linha": "R = (ρ × comprimento)/A",
+    "nota": "resistência de um fio"
+   },
+   {
+    "linha": "R = (n₂ × L × π × b × (ρ₁ + ρ₂))/A",
     "nota": "metades em série"
    },
    {
-    "linha": "i = ε/R",
-    "nota": "lei de Ohm"
-   },
-   {
-    "linha": "i = (n₁·μ₀·I₀·a²·A)/(b·(ρ₁ + ρ₂))",
-    "nota": "cancela n₂, L e π"
+    "linha": "i = ε/R → i = (n₂ × L × μ₀ × n₁ × I₀ × π × a² × A)/(n₂ × L × π × b × (ρ₁ + ρ₂)) → i = (n₁ × μ₀ × I₀ × a² × A)/(b × (ρ₁ + ρ₂))",
+    "nota": "lei de Ohm, cancela n₂, L e π"
    }
   ],
   "visual": null,
@@ -1704,7 +1720,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa4853a60": {
   "n": "67",

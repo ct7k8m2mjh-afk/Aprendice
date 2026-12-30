@@ -446,39 +446,45 @@
    "pista": "Antes da conta, descubra quanto vale o fluxo na posição inicial, com a espira paralela às linhas de campo.",
    "passos": [
     {
-     "faz": "Ache o fluxo inicial e o final",
-     "conta": "início: plano ∥ B → θ = 90° → ϕ₀ = 0 | fim: plano ⊥ B → θ = 0° → ϕ = N · B · A",
-     "porque": "Com a espira paralela, nenhuma linha a atravessa; girada de 90°, ela fica de frente para o campo e recebe o fluxo máximo.",
+     "faz": "Escolha as fórmulas",
+     "conta": "ε = (Δφ)/(Δt) | φ = N × B × A × cos θ",
+     "porque": "A lei de Faraday dá a força eletromotriz média ε: a variação do fluxo φ dividida pelo tempo. O fluxo soma as N voltas; B é o campo, A é a área e θ é o ângulo entre o campo e a reta perpendicular à espira.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a área da espira",
-     "conta": "A = π · (0,05)² → A = π · 0,0025 ≈ 7,85 · 10⁻³ m²",
-     "porque": "O raio de 5,0 cm vira 0,05 m para o fluxo sair em weber.",
+     "faz": "Ache o fluxo no início e no fim",
+     "conta": "início: θ = 90°, cos 90° = 0, φ = 0 | fim: θ = 0°, cos 0° = 1, φ = N × B × A",
+     "porque": "A espira começa paralela ao campo: nenhuma linha a atravessa. Um quarto de volta (90°) depois, ela fica de frente para o campo, e o fluxo é o máximo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a área",
+     "conta": "r = 5,0 cm = 0,05 m | A = π × r² → A = 3,14 × 0,05² → A = 0,00785 m²",
+     "porque": "A bobina é circular. O raio vai para metro (100 cm = 1 m) para o fluxo sair em weber (Wb). A prova não dá π: use 3,14.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a variação do fluxo",
-     "conta": "Δϕ = 200 · 1,25 · 7,85 · 10⁻³ → Δϕ ≈ 1,96 Wb",
-     "porque": "As 200 voltas somam o fluxo de cada espira; 200 · 1,25 = 250, vezes a área.",
+     "conta": "Δφ = N × B × A − 0 → Δφ = 200 × 1,25 × 0,00785 → Δφ ≈ 1,96 Wb",
+     "porque": "N = 200 voltas e B = 1,25 T estão no enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo tempo do giro",
-     "conta": "ε = (1,96)/(15 · 10⁻³) → ε ≈ 131 V",
-     "porque": "A fem média é a variação do fluxo pelo intervalo; 15 ms = 0,015 s. O valor mais próximo é 130 V, alternativa E.",
+     "conta": "Δt = 15 ms = 0,015 s | ε = (1,96)/(0,015) → ε ≈ 131 V",
+     "porque": "Mili (m) é a milésima parte: 15/1000 = 0,015. O valor mais próximo é 130 V, alternativa E; a maior das outras, 60 V, não chega à metade.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — a força eletromotriz média induzida é de cerca de 130 V.",
    "checagem": "Ordem de grandeza: 200 · 1,25 = 250 e a área é perto de 8 · 10⁻³ m², o que dá cerca de 2 Wb; 2 Wb em 0,015 s dá perto de 133 V. Só a letra E está nessa faixa.",
    "erradas": {
-    "A": "Não confere: 5,0 V exigiria Δt ≈ 1,96/5 ≈ 0,39 s, cerca de 26 vezes os 15 ms do giro.",
-    "B": "Não confere: 15 V exigiria Δt ≈ 1,96/15 ≈ 0,13 s, quase nove vezes os 15 ms do enunciado.",
-    "C": "Sai de dividir pelo tempo de uma volta inteira (4 · 15 = 60 ms) em vez do quarto de volta: 1,96/0,060 ≈ 33 V, perto de 30 V.",
-    "D": "Sai de usar o tempo de meia volta (2 · 15 = 30 ms) em vez do quarto de volta: 1,96/0,030 ≈ 65 V, perto de 60 V."
+    "A": "Não confere: com 1,96 Wb, 5,0 V pediria 1,96/5,0 ≈ 0,39 s de giro, 26 vezes os 15 ms do enunciado. Os 5,0 do raio em centímetro não são a resposta em volts.",
+    "B": "Não confere: com 1,96 Wb, 15 V pediria 1,96/15 ≈ 0,13 s de giro, e ele durou 0,015 s. O 15 do enunciado é o tempo em milissegundos, não a tensão.",
+    "C": "Sai de dividir pelo tempo de uma volta inteira (4 × 15 = 60 ms) em vez do quarto de volta: 1,96/0,060 ≈ 33 V, perto de 30 V.",
+    "D": "Sai de usar o tempo de meia volta (2 × 15 = 30 ms) em vez do quarto de volta: 1,96/0,030 ≈ 65 V, perto de 60 V."
    },
-   "armadilha": "O giro é de um quarto de volta em 15 ms; usar o tempo de outra fração da volta muda a fem.",
+   "armadilha": "Usar o tempo da volta inteira, 4 × 15 = 60 ms, leva à C: 1,96/0,060 ≈ 33 V. Os 15 ms já são o tempo do quarto de volta.",
    "alerta": "",
    "essencial": {
     "pede": "A fem média ao girar de 90° uma bobina de 200 voltas, raio 5,0 cm, em campo de 1,25 T, em 15 ms.",
@@ -494,20 +500,40 @@
   ],
   "quadro": [
    {
-    "linha": "ϕ₀ = 0 (paralela) → ϕ = N · B · A (perpendicular)",
-    "nota": "fluxo antes e depois do giro"
+    "linha": "ε = (Δφ)/(Δt)",
+    "nota": "lei de Faraday"
    },
    {
-    "linha": "A = π · 0,05² ≈ 7,85 · 10⁻³ m²",
-    "nota": "área com r em metro"
+    "linha": "φ = N × B × A × cos θ",
+    "nota": "fluxo nas N voltas"
    },
    {
-    "linha": "Δϕ = 200 · 1,25 · 7,85 · 10⁻³ ≈ 1,96 Wb",
-    "nota": "variação do fluxo"
+    "linha": "início: θ = 90°, cos 90° = 0, φ = 0",
+    "nota": "espira paralela ao campo"
    },
    {
-    "linha": "ε = (1,96)/(0,015) ≈ 131 V",
-    "nota": "fem média, mais perto de 130 V"
+    "linha": "fim: θ = 0°, cos 0° = 1, φ = N × B × A",
+    "nota": "espira de frente para o campo"
+   },
+   {
+    "linha": "r = 5,0 cm = 0,05 m",
+    "nota": "raio em metro"
+   },
+   {
+    "linha": "A = π × r² → A = 3,14 × 0,05² → A = 0,00785 m²",
+    "nota": "área do círculo"
+   },
+   {
+    "linha": "Δφ = N × B × A − 0 → Δφ = 200 × 1,25 × 0,00785 → Δφ ≈ 1,96 Wb",
+    "nota": "N e B do enunciado"
+   },
+   {
+    "linha": "Δt = 15 ms = 0,015 s",
+    "nota": "tempo em segundo"
+   },
+   {
+    "linha": "ε = (1,96)/(0,015) → ε ≈ 131 V",
+    "nota": "mais perto de 130 V"
    }
   ],
   "visual": null,
@@ -520,7 +546,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1305d90d": {
   "n": "1",
