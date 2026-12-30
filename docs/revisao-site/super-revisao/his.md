@@ -19,7 +19,7 @@ CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
 H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 (31) fechado (auditado; P7191635b anulada; leigo fechou todas); H03.3 (19) fechado (auditado; P3af6a54d anulada; leigo fechou todas). H03.4 (20) fechado (auditado; leigo fechou todas). H03.5 (85) no professor; H03.6 e H03.7 no professor e no leigo.
 Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
--2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b, P570c434c, Pe42eec00, Pb1506373.
+-2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b, P570c434c, Pe42eec00, Pb1506373, P0238205b.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -84,6 +84,7 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 - H03.3 (30/12): P7738d1b5 (Número da questão diferente do print: o lote diz "questão 49", o print mostra "39"); P1d0d3a3a (Número da questão diferente do print: o lote diz "questão 51", o print mostra "41"); P8f4c8b9e (Número da questão diferente do print: o lote diz "questão 53", o print mostra "43").
 
 ## Para a coordenação
+- Questão duplicada no banco: Pacade06f (Unitins 2025/1, caderno 2, q19) e P5e323375 (caderno 1, q20) são a mesma questão (texto, alternativas, gabarito C e resolução iguais). Nada foi apagado; as duas foram revisadas.
 - P7636c995 (UEL 2024, H03.1, gabarito E): professor e auditor chegaram à E às cegas, mas a E traz detalhes que o mapa não confirma ("seis reduções", Tibagi); fica com alerta. Aluno leigo só fecha por eliminação (tentativa 2).
 - H01.7, aluno leigo sem acerto após 3 tentativas: Padf39945 e P41a80e47 (gabaritos discutíveis, já com alerta) e P36b72538 (afirmativa IV).
 - P39d662a6 (H01.4, gabarito D): aluno leigo sem acerto após 3 tentativas.
@@ -162,7 +163,11 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 
 - Pb1506373 (UERJ 2026 2º EQ q60, H03.5, oficial D): anulada pela SR-7 (30/12): os dois professores às cegas marcaram B.
 
+- P0238205b (UEG 2026/1 q32, H03.8, oficial B): anulada pela SR-7 (30/12): os dois professores às cegas marcaram E; o excerto não sustenta a B.
+
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- P246b7251 (Mackenzie 2022/2 q52, H03.5, E): dois de três professores às cegas marcaram E; a própria E traz 22,5 milhões de escravizados, acima da estimativa atual (cerca de 12,5 milhões embarcados); alerta na resolução.
 
 - Pad1cae3c (UFT 2023/2 q17 da tarde, H07.7): só há gabarito preliminar (D); dois especialistas às cegas marcaram D → entra com o gabarito do Aprendice (`gabarito_aprendice` na resolução; aviso no site).
 
