@@ -80,6 +80,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F10.8 | 36 | 258 | 258 | 36 | 4 de 36 (1ª); 2ª: letras certas em todas, 32 de 32 só com a resolução | todas conferem; Pbd5ed9e7 (UFJF 2020, E) confirmado por 2 professores |
 | F11.4 | 61 | 397 | 396 | 61 | 24 de 61 (1ª); 2ª: letras certas em todas, 30 de 37 só com a resolução; 7 tiveram 3ª correção | P98399e41 (UDESC 2024.2, C) suspeito, o dono decide; as demais conferem |
 | F11.6 | 90 | 570 | 564 | 90 | 26 de 90 (1ª); 2ª: letras certas em todas, 61 de 64 só com a resolução; 3 tiveram 3ª correção | todas conferem; P4de453e6 e Pc292916a com ressalva |
+| F11.7 | 36 | 232 | 230 | 36 | 12 de 36 (1ª); 2ª: letras certas em todas, 21 de 24 só com a resolução; 2 tiveram 3ª correção | todas conferem; P475c2bc7 (UPE 2022) com print cortado, urgente |
+| F11.8 | 12 | 69 | 68 | 12 | 9 de 12 (1ª); 2ª: letras certas em todas, 2 de 3 só com a resolução | todas conferem |
 
 ## Para a coordenação
 
@@ -205,6 +207,11 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   amplifica o som"), que é a linguagem comum. No rigor o cone irradia o som, não o amplifica, e a C oficial se sustenta. Letra mantida.
 - **Gabarito com ressalva** Pd1159c8b (ufjf-pism3-2025 q22; oficial D), fogão de indução, F12.4: o 1º professor marcou B, o 2º marcou D; o enunciado não diz o que fica
   constante. Letra mantida; a ressalva está no alerta.
+- **Falta dado no print** P2c788e44 (ufam-psc3-2024 q48; oficial C), F12.2/F12.3: as constantes (carga e massa do elétron, π = 3) estão no cabeçalho da prova. Sem elas a conta dá
+  86 mT e o aluno não decide entre as letras; o 2º professor marcou D. A resolução informa os valores; o ideal é mostrar o cabeçalho com a questão.
+- **Gabarito discutível — o dono decide** P18fe5b0f (uece-ead-2022 q32; oficial D): o 2º professor marcou C, porque ser ferromagnético não basta (o objeto teria de estar
+  imantado) e o enunciado não diz isso. A letra oficial supõe o objeto imantado. Letra mantida, com a ressalva no passo.
+- **Gabarito com ressalva** Pbeca3447 (unicentro-2026 q48; oficial A): a lei de Biot-Savart também leva ao campo do fio longo (E defensável); o 2º professor marcou A.
 - **Gabarito discutível — o dono decide** P10f927ec (UFAM 2023, F11.2; oficial E): dois professores às cegas marcaram B. A III diz que a
   carga positiva no ponto médio está em equilíbrio estável: só vale para desvios ao longo da reta que une as cargas, e o enunciado não
   diz isso. A E se sustenta nessa leitura; mantida, com a ressalva dita no passo e em erradas.B.
@@ -398,6 +405,6 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F11.5, F11.7, F11.8 e F12.2 (2ª rodada do leigo), F11.9 e F12.1 (professor novo), F12.2 a F12.5 (corretor); no fim: professor novo nos patch3, varrer frações soltas (trabalho/barra.ts), tela, testes
+## CONTINUAR DE: F11.5 e F12.2 (2ª rodada do leigo), F11.9 e F12.1 (professor novo), F12.2 a F12.5 (corretor); no fim: professor novo nos patch3, varrer frações soltas (trabalho/barra.ts), tela, testes
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
