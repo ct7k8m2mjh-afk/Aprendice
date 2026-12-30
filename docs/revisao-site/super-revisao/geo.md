@@ -17,7 +17,7 @@ conta 1 (corrigidos lote a lote).
 
 ORDEM DO DONO (22/12): "realize todas sem parar e depois publique": terminar todos os conteúdos de Geografia (até G13.2) sem pedir confirmação e então publicar no ar.
 RETOMADA em 30/12/2026 por ordem do dono ("Comtinue e nao pare ate terminar"); tinha ficado pausada desde 22/12.
-CONTINUAR DE: G12.2 a G13.2 no fluxo automático (ferramentas/super-revisao/fluxo-geo), o fim da primeira passada; depois (1) auditar 100% de G01.1 a G03.6, (2) conferir fatos em fonte de G06.3 a G07.2, G08.2 e G07.4 a G10.1, (3) conferir e aplicar as 7 correções de texto alto demais em geo-altura-pendente.json, (4) telas de todas as questões (varre.cjs, 1280 e 1440), (5) publicar. No máximo 17 lotes por vez, por causa das 200 buscas por turno. estado.py diz o que falta de cada lote.
+CONTINUAR DE: primeira passada completa (2.684 questões). Segunda fase: (1) auditar 100% de G01.1 a G03.6 (args_fim.py aud), (2) conferir fatos em fonte de G06.3 a G10.1 (args_fim.py fat), (3) telas de todas as questões (varre.cjs, 1280 e 1440), (4) publicar. No máximo 200 buscas por turno.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -89,9 +89,16 @@ CONTINUAR DE: G12.2 a G13.2 no fluxo automático (ferramentas/super-revisao/flux
 | G11.6 | 45 | 3 | 264 | 31/64/104 | — (Pe5eff651 D: certeza baixa dos dois) | 45 / 0 |
 | G11.7 | 9 | 1 | 60 | 9/23/17 | — | 9 / 0 |
 | G12.1 | 46 | 3 | 290 | 25/91/101 | — | 44 / 2 |
+| G12.2 | 69 | 5 | 360 | 13/113/153 | — | 68 / 1 |
+| G12.3 | 24 | 2 | 156 | 14/48/63 | P12f00d36 C discutível (oficial mantida, alerta explica) | 22 / 2 |
+| G12.4 | 38 | 3 | 274 | 15/77/123 | — | 33 / 5 |
+| G12.5 | 21 | 2 | 143 | 3/52/37 | — | 21 / 0 |
+| G12.6 | 14 | 1 | 90 | 2/27/44 | — | 14 / 0 |
+| G13.1 | 50 | 4 | 203 | 14/85/105 | Pdfbdfbc5 C discutível (oficial mantida, alerta explica) | 48 / 2 |
+| G13.2 | 20 | 2 | 95 | 4/30/55 | — | 20 / 0 |
 
 ## Gabaritos para a coordenação
-- Discutíveis, com o oficial mantido e explicado no alerta: P355297ff (UNIRG 2026 q43, D), P077a472a (FMABC 2023 q35, B), Pb8514046 (Unitins 2025/2 q24, B), P7c3d1af6 (São Camilo 2023, A), Pca41f424 (C), Pd4c8ba61 (UEA 2027, C), P8968ace3 (São Camilo 2020/1 q13, C), P049cc1d2 (UDESC 2025/1 q46 da prova, 96 no site, E; dois marcaram A às cegas com certeza alta, a mais frágil da lista; gabarito pós-recursos não achado na web), P2ab6f5de (UFPR 2020 q72, A), Pcbd6ccdb (UPE SSA3 2024, E), P6cbbac45 (UPE SSA3 2021, B), P1177d57f (UECE 2026/1 q38, B) P2ec6c1a3 (UPE SSA3 2023, A), P04bcb0e4 (UFPR 2025 q44, C), Pdee25eed (UDESC 2024/1 q92, B), Pf2f395bf (FMABC 2024 q36, B), P003f65f8 (Cederj 2023/2 q20, D), Pa85a142d (Unitins 2020/1 q23, A), Pd45143b0 (UEMA 2026 q29, A), P2ccc6710 (PUC Minas 2025/1 q17, A), P035f3269 (UEL 2024 q48, A; a afirmativa III é aceita em linguagem comum) e P1638399d (Fuvest 2027 q44, A; comando mal casado com a alternativa), Pd40bb8e7 (Santa Casa 2026 q37, B), Pf99bdc98 (E; o enunciado não dá o critério e dois marcaram C), Peec6f587 (C) e Pe9cc7515 (UEMA 2021 q18, C), Pb1991949 (UFJF 2020 PISM III q 31, A), Pd331313a (UPE 2020 SSA3 q 86, A), P5cbe9c3a (PUC-Rio 2024 Grupo 4 q 37, D), P0188451a (Unitins 2020 Vestibular 2020/1 q 17, B), Pecb14576 (Fuvest 2023 1ª fase q 52, E), P24573c2c (UFU 2022 1ª fase q 30, B), Pc6b81824 (UFPR 2020 1ª fase q 74, C).
+- Discutíveis, com o oficial mantido e explicado no alerta: P355297ff (UNIRG 2026 q43, D), P077a472a (FMABC 2023 q35, B), Pb8514046 (Unitins 2025/2 q24, B), P7c3d1af6 (São Camilo 2023, A), Pca41f424 (C), Pd4c8ba61 (UEA 2027, C), P8968ace3 (São Camilo 2020/1 q13, C), P049cc1d2 (UDESC 2025/1 q46 da prova, 96 no site, E; dois marcaram A às cegas com certeza alta, a mais frágil da lista; gabarito pós-recursos não achado na web), P2ab6f5de (UFPR 2020 q72, A), Pcbd6ccdb (UPE SSA3 2024, E), P6cbbac45 (UPE SSA3 2021, B), P1177d57f (UECE 2026/1 q38, B) P2ec6c1a3 (UPE SSA3 2023, A), P04bcb0e4 (UFPR 2025 q44, C), Pdee25eed (UDESC 2024/1 q92, B), Pf2f395bf (FMABC 2024 q36, B), P003f65f8 (Cederj 2023/2 q20, D), Pa85a142d (Unitins 2020/1 q23, A), Pd45143b0 (UEMA 2026 q29, A), P2ccc6710 (PUC Minas 2025/1 q17, A), P035f3269 (UEL 2024 q48, A; a afirmativa III é aceita em linguagem comum) e P1638399d (Fuvest 2027 q44, A; comando mal casado com a alternativa), Pd40bb8e7 (Santa Casa 2026 q37, B), Pf99bdc98 (E; o enunciado não dá o critério e dois marcaram C), Peec6f587 (C) e Pe9cc7515 (UEMA 2021 q18, C), Pb1991949 (UFJF 2020 PISM III q 31, A), Pd331313a (UPE 2020 SSA3 q 86, A), P5cbe9c3a (PUC-Rio 2024 Grupo 4 q 37, D), P0188451a (Unitins 2020 Vestibular 2020/1 q 17, B), Pecb14576 (Fuvest 2023 1ª fase q 52, E), P24573c2c (UFU 2022 1ª fase q 30, B), Pc6b81824 (UFPR 2020 1ª fase q 74, C), P12f00d36 (UFU 2022 1ª fase q 29, C), Pdfbdfbc5 (UERJ 2024 1º Exame de Qualificação q 53, C).
 
 ## Texto da questão para a coordenação (DADO)
 - G02.6 (22/12): Pfb08161b (UFU 2023 q30) com o print cortado na última linha da alternativa D e o texto da D também sem o fim; P18c4344c com transcrição ilegível (OCR, D ilegível, sem campo de alternativas); Pf68c5b54 sem as lacunas "________" no comando.

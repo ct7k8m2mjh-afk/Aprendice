@@ -100,7 +100,8 @@ async function refatos(e) {
 }
 
 // fila de lotes com args.em_andamento em paralelo
-const fila = args.lotes.slice(), res = [], erros = []
+// args.modo 'aud' | 'fat' com args.curtos: ['geo-G01.1-1:15', ...]
+const fila = args.lotes ? args.lotes.slice() : args.curtos.map(x => { const [lote, n] = x.split(':'); return { lote, sub: lote.split('-')[1], n: +n, aplicado: true, t: 1, faltam: [], auditado: args.modo === 'fat', refatos: args.modo === 'fat' } }), res = [], erros = []
 async function trabalhador() {
   while (fila.length) {
     const e = fila.shift()
