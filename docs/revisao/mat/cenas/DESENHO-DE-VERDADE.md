@@ -1,5 +1,7 @@
 # Desenho de verdade nas animações (pedido do dono, 30/12/2026)
 
+**Estado (30/12, 17h):** vaso e "frase ao lado do que muda" com Aprovo. Muro, caixa e mover com Peço mudanças: faça a [rodada 2](#rodada-2-respostas-de-3012-17h), no fim deste arquivo. As partes 1 a 4 continuam valendo como estilo.
+
 Quem faz: a sessão "Designer — revisão". A coordenação geral melhora o pedido, passa a tarefa, confere, junta e publica; ela não desenha.
 
 ## O problema, nas palavras dele
@@ -65,3 +67,62 @@ Tire da página `rev-cena-caixa` e `rev-cena-mover`, que ainda estão no desenho
 
 ## Depois do Aprovo
 O estilo escolhido vira regra em `DESIGN.md` e `FORMATO-LICAO.md` e vale para muro, caixa e mover ("Designer — revisão"), carros e média ("Designer — animações da Revisão"), e depois para cubo, cone e gráfico, que já estão no ar, como propostas novas.
+
+---
+
+# Rodada 2 (respostas de 30/12, 17h)
+
+| Proposta | O que ele disse |
+|---|---|
+| `rev-desenho-muro` | "voce precisa fazer as pessoas trocarem de lugar na fila e seguir a realidade. O que eu digo sobre realista é voce fazer os movimentos e seguir os movimentos/sequencia de cada dessnhos de  acordo com o mundo real" |
+| `rev-desenho-caixa` | "Coloque um mascote camaleao fazendo isso. Pode fazer ele de forma simples e depois nos aprimoramos." |
+| `rev-desenho-mover` | "Esta bom porem esta muito espacado novamente. Voce tem que testas com varios tipos de tamanhos espacos etc" (foto das linhas "Menos na frente: / vira para baixo") |
+
+## A regra que ele explicou: realista é o MOVIMENTO, não o traço
+O traço é 2D. O que segue o mundo real é o que acontece: quem faz, em que ordem e com que peso. Vale para todas as cenas.
+1. **Nada se mexe sozinho.** Cada coisa que anda tem quem a leve: o bloco vai na mão do pedreiro, a bola vai na língua do camaleão, o livro passa de um amigo para o outro.
+2. **A ordem é a da vida.** Antes de animar, veja um vídeo ou fotos reais da ação e escreva em `OBJETOS-2.md` a sequência em 6 a 10 passos, do jeito que acontece. A cena segue essa lista.
+3. **Peso.** Tudo começa devagar, acelera e freia; anda em arco, não em linha reta; o pesado demora mais; o que cai bate e assenta.
+4. **Contato.** Pé plantado não desliza; o objeto na mão acompanha a mão; bola apoia em bola.
+5. **Nada aparece nem some do nada.** Quem chega entra andando; quem sai vai embora andando; o que se usa vem de algum lugar.
+6. **Quem espera também vive.** A fila anda um lugar, alguém muda o peso de perna. Um movimento principal por vez; o resto é discreto.
+**Prova:** um agente que só vê o vídeo escreve a sequência que viu; ela tem de bater com a sua lista, sem "de repente".
+Peso, arcos e tempo: https://www.evl.uic.edu/aej/527/papers/lasseter.pdf
+
+## 1. Espaço entre as linhas (primeiro, porque trava a publicação do vaso)
+Terceira vez que ele reclama. Não chute um número: **teste e compare.**
+- Monte uma prancha com a mesma nota na cena real, no tamanho real da tela: três tamanhos de letra (linha de cima 24, 26 e 28; a de baixo de 1,1 a 1,2 vez) por quatro entrelinhas (0,68, 0,75, 0,82 e 0,9 da letra de baixo). Doze quadros, no claro e no escuro.
+- Faça com quatro frases difíceis: "Parte larga: / sobe devagar" (perna do g), "Menos na frente: / vira para baixo", "Mais 2 dentro: / 2 à esquerda" (acento), "Um pedreiro, um dia: / 1 bloco" (vírgula).
+- Escolha a mais junta em que nenhuma letra encosta e a nota se lê como um bloco só. Um agente de fora escolhe sem saber a sua; se der diferente, olhem de novo.
+- Mesma prancha para número e unidade e para rótulo e número ("azuis / 3", "pedreiros / 6", "f(x) + 2" e a nota embaixo).
+- O valor vira constante única em `nota.mjs`, com teste, e vale para todas as cenas.
+- Guarde a prancha em `referencias/prancha-espacos.jpg`, para ninguém voltar a chutar.
+
+## 2. Mover (M05.3 p.3)
+"Esta bom": a cena fica igual. Só aplique o espaço novo na nota, entre a fórmula e a nota, e entre as contas ("2 − 2 = 0") e o eixo. Volta como `rev-desenho-mover-2`.
+
+## 3. Muro (M02.2 p.1): a fila anda
+Referência da obra: https://www.jlconline.com/how-to/foundations/block-laying-basics_o?o=1 e https://www.lowes.com/n/how-to/laying-block (massa, bloco, batidinha, próximo; fiada de cima só depois da de baixo, com meio bloco de defasagem). Veja também um vídeo de gente levando bloco.
+Sequência de um dia, em tempo real no primeiro:
+1. o primeiro da fila vai até o muro com o bloco, com passo de quem leva peso;
+2. abaixa, põe a massa, assenta e dá a batidinha;
+3. volta por trás e entra no **fim da fila**, pegando outro bloco na pilha;
+4. enquanto isso, **a fila inteira anda um lugar**;
+5. o próximo já está saindo; quando os seis assentaram, a folhinha vira o dia.
+Do segundo dia em diante, o mesmo rodízio acelerado, sem trocar a ordem. Os blocos saem de uma pilha que diminui. O muro sobe da ponta para o meio, fiada por fiada.
+"Dois vão embora": deixam o bloco na pilha, acenam, viram e saem andando; a fila fecha o buraco. O segundo muro é outro igual, no terreno ao lado: muro pronto não se desfaz.
+A conta não muda: 6 · 10 = 60, 60 sobre 4 = 15 dias. Volta como `rev-desenho-muro-2`.
+
+## 4. Caixa (G20 p.2): quem tira as bolas é o camaleão
+- **É o mascote do Aprendice, não um camaleão qualquer.** Oficial no ramo `claude/compassionate-galileo-r6foxn`, em `docs/mascote/` (imagens `adulto-*`, `direcao-de-movimento.md`); resumo em `referencias/mascote-oficial.jpg`; no site, ele acena no Início.
+- **Versão 2D simples**, no traço dos flashcards: capacete alto com a listra lima, olho em torre com íris âmbar e sem branco, corpo verde com faixas, as três manchas creme, cauda em caracol, pés em pinça. Sem lápis e sem roupa. Ele disse "simples e depois nos aprimoramos": acerte a silhueta e o jeito de se mover; detalhe de pele fica para depois.
+- **Tamanho:** ele já reclamou do mascote grande; de 110 a 160 px, ao lado da caixa, sem competir com a conta.
+- **Como ele pega: com a língua,** que é o que o animal faz. Olho vira para a caixa; a cabeça acompanha; ele fecha o olho (sorteio é sem olhar); a língua sai num estalo e volta mais devagar com a bola grudada na ponta (o animal: cerca de 20 ms para lançar, 330 ms para recolher, https://pmc.ncbi.nlm.nih.gov/articles/PMC4900812); a bola balança com o peso; ele vira e solta na bandeja, a bola rola e para. Abre o olho e vê a cor.
+- "Ela não volta": a bola fica na bandeja, e os números embaixo da caixa mudam quando ela sai. Entre um caso e outro, ele devolve as bolas à caixa, também com a língua ou empurrando a bandeja.
+- A mão sai da cena. Contas iguais. Volta como `rev-desenho-caixa-2`.
+
+## Ordem e entrega
+1. Espaço no vaso (ramo `vaso-publicar`, a partir de 84451fab9): mande o commit na hora, a publicação espera por ele.
+2. Mover. 3. Muro. 4. Caixa. Cada uma vai à página assim que fica pronta.
+Troque as propostas antigas pelas novas na página. Teto desta rodada: 40 créditos. Antes de mandar cada uma, as provas de sim ou não da primeira parte e a prova da sequência.
+Cubo, cone, gráfico e `rev-espacos-caderno` esperam estas quatro.
