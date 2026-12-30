@@ -372,6 +372,6 @@ ramo, comparada com as listas `<m>-revisadas.json` e os registros:
 | Português | 5.161 | 4.256 (P01.2 em diante) | SR-3, retomada |
 | História | 2.531 | 2.228 (H02.2 em diante) | SR-7, retomada |
 | Filosofia e Sociologia | 1.477 | 890 (só Sociologia) e a tela de L05 a L08 | SR-9, desarquivada; espera o dono dizer nela que pode retomar, porque ele a interrompeu em 09/12 |
-| Geografia e Inglês | 2.655 e 2.567 | 1 de cada (`P8468a4fb` e `P0d18e438`) | SR-6 faz as duas |
+| Geografia e Inglês | 2.655 e 2.567 | nada: as 2 que sobravam (`P8468a4fb` e `P0d18e438`) foram feitas pela SR-6 em 30/12 (954142d6d) | completas |
 
 Biologia, Química, Matemática e Física estão completas.
