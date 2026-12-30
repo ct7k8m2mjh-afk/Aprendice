@@ -447,40 +447,57 @@
 .lv .fo-tocando u.fo-r::after{clip-path:inset(0 100% 0 0)}
 .lv .fo-tocando u.fo-r.fo-acesa::after{clip-path:inset(0 0 0 0);transition:clip-path .35s}
 
-/* ---------- A LETRA SEGUE A IMPORTÂNCIA (rev-tamanhos-caderno-2; dono, 30/12/2026). O caderno, a pauta (30) e os lugares não mudam.
-   1 o que se leva para a prova: a regra (48, 33 na tabela, 29 em frase) e a resposta (35)
-   2 a conta que leva até lá (28,5) e o título da página (36)
-   3 a ideia (20) e a pergunta (19, mais forte)
-   4 o apoio: explicação, passo, cuidado (16,8) · 5 cabeçalho e rótulo (15) ---------- */
-.lv .fo-prio{--p-apoio:max(16.8px,calc(14px/var(--k)));--p-nota:max(15px,calc(13px/var(--k)))}
-.lv .fo-prio .fo-regra .fo-t{font-size:29px;letter-spacing:-.026em}
-.lv .fo-prio .fo-regra .fo-n{font-size:var(--p-apoio);color:color-mix(in srgb,var(--tinta) 82%,var(--folha))}
-.lv .fo-prio .fo-regra .fo-n .fo-fr{font-size:1em}
-.lv .fo-prio u.fo-r{font-size:1.23em;font-weight:700;line-height:1;margin-block:-8px}
-.lv .fo-prio u.fo-r:has(.fo-fr){font-size:1.2em}
-.lv .fo-prio .fo-esq .fo-ideia p{font-size:20px}
-.lv .fo-prio .fo-ideia p>b,.lv .fo-prio .fo-ideia p>strong{font-size:1.1em;line-height:0}
-.lv .fo-prio .fo-regra.fo-mao:has(.fo-n):not(.fo-alta) .fo-g{top:-14px}
-.lv .fo-prio .fo-regra.fo-mao:has(.fo-n):not(.fo-alta)::before{inset:-28px 0 -8px}
-.lv .fo-prio h2{font-size:20px}
-.lv .fo-prio .fo-dir p,.lv .fo-prio .fo-cuid{font-size:var(--p-apoio)}
-.lv .fo-prio .fo-ex .fo-q{font-size:19px}
-.lv .fo-prio .fo-ex li>span{font-size:var(--p-apoio);line-height:21px}
-.lv .fo-prio thead th,.lv .fo-prio.fo-baixa thead th{font-size:var(--p-nota)}
-.lv .fo-prio.fo-baixa .fo-regra .fo-n{font-size:var(--p-apoio)}
-.lv .fo-fich.fo-prio .fo-regra.fo-quadro tbody th,.lv .fo-prio tbody th{font:600 var(--p-apoio)/29px var(--fonte)}
-.lv .fo-prio .fo-folha td.fo-fala,.lv .fo-fich.fo-prio .fo-regra.fo-quadro:not(.fo-txt) tbody td.fo-fala.fo-fala{font:400 var(--p-apoio)/29px var(--fonte);color:var(--tinta)}
-/* tabela de frases: o que se procura (a 1ª coluna) é grande; o que ela quer dizer é apoio */
-.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt tbody th{font:600 var(--p-apoio)/29px var(--fonte);letter-spacing:0}
-.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt tbody td{font:700 var(--rt,21px)/29px var(--titulo);letter-spacing:-.014em}
-.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt.fo-nome tbody th{font:700 var(--rt,23px)/29px var(--titulo);letter-spacing:-.018em}
-.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt.fo-nome tbody td{font:500 max(18px,calc(14.5px/var(--k)))/29px var(--fonte);letter-spacing:0}
-.lv .fo-prio .fo-tab.fo-txt tbody td{font-size:var(--p-apoio)}
-.lv .fo-prio .fo-figura .f-t{font-size:max(16px,calc(13px/var(--k)))}
-.lv .fo-prio .fo-figura .f-t.t-m{font-size:19.5px}
-/* duas contas na mesma linha do exemplo: a resposta cresce menos, para o traço não encostar na conta de baixo */
-.lv .fo-prio .fo-ex .fo-conta:has(br) u.fo-r{font-size:1.1em}
-.lv .fo-prio .fo-ex .fo-conta:has(br):has(u.fo-r){position:relative;top:-3px}
-.lv .fo-prio .fo-ex .fo-conta:has(br) u.fo-r::after{bottom:-6px;height:10px}
-.lv .fo-prio .fo-ex li:last-child .fo-conta:has(br):has(u.fo-r){top:-5px}
-.lv .fo-prio .fo-ex li:last-child .fo-conta:has(br) u.fo-r::after{bottom:-4px;height:9px}
+/* a parte que se guarda, marcada na folha com [f:…]: só cresce em `.fo-prio` */
+.lv .fo-folha b.fo-f{font-weight:inherit}
+/* ---------- O QUE IMPORTA É MAIOR (rev-prioridade-caderno; dono, 30/12/2026). A moldura do caderno não muda. Cinco tamanhos, em px da folha
+   (na tela, em 1440 × 900, vezes 0,8): 1 guardar 54 (à mão; em letra de forma, 35 e em negrito, que tem o mesmo corpo) · 2 fazer 35 à mão e 26 ·
+   3 achar 35 · 4 entender 21 · 5 rótulo 16. ---------- */
+.lv .fo-prio{--p1:54px;--p2m:35px;--p2:26px;--p3:35px;--p4:21px;--p5:max(16px,calc(13px/var(--k)))}
+.lv .fo-prio{left:calc(32px/var(--m));top:calc(28px/var(--m))}
+.lv .fo-prio .fo-capa{left:calc(-9px/var(--m));top:calc(-8px/var(--m));width:calc(2*var(--Wf) + 1px + 18px/var(--m));height:calc(var(--H) + 17px/var(--m));border-width:calc(1px/var(--m));border-radius:calc(11px/var(--m))}
+.lv .fo-prio .fo-esq{padding-left:calc(44px/var(--m));padding-right:calc(72px/var(--m))}
+.lv .fo-prio .fo-dir{padding-left:calc(72px/var(--m));padding-right:calc(44px/var(--m))}
+.lv .fo-prio .fo-divs{zoom:calc(1/var(--m));left:calc((2*var(--Wf) + 11px)*var(--m));top:14px;bottom:14px}
+.lv .fo-prio h1{font-size:var(--p3)}
+.lv .fo-prio h2{font-size:var(--p4);letter-spacing:-.008em}
+.lv .fo-prio p,.lv .fo-prio .fo-cuid,.lv .fo-prio .fo-ex li>span,.lv .fo-prio .fo-regra .fo-n{font-size:var(--p4)}
+.lv .fo-prio .fo-ex li>span{line-height:25px}
+.lv .fo-prio .fo-regra .fo-n{color:color-mix(in srgb,var(--tinta) 82%,var(--folha))}
+.lv .fo-prio thead th{font-size:var(--p5)}
+/* 1. a regra */
+.lv .fo-prio .fo-regra .fo-t{font-size:35px;line-height:45px;letter-spacing:-.028em}
+.lv .fo-prio .fo-regra.fo-mao:not(.fo-alta) .fo-g{font-size:var(--p1);height:60px;line-height:60px;top:0}
+.lv .fo-prio .fo-regra.fo-mao:not(.fo-alta),.lv .fo-prio .fo-regra.fo-mao:has(.fo-n):not(.fo-alta){margin-top:30px}
+.lv .fo-prio .fo-regra.fo-mao:not(.fo-alta)::before,.lv .fo-prio .fo-regra.fo-mao:has(.fo-n):not(.fo-alta)::before{inset:-10px 0 -9px}
+.lv .fo-prio .fo-regra.fo-mao.fo-alta .fo-g{font-size:46px}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro tbody th{font:600 var(--p4)/29px var(--fonte);letter-spacing:0}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro:not(.fo-txt) tbody td{font-size:min(var(--rt,33px),33px)}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-dobro tbody tr>*{height:60px}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-dobro:not(.fo-txt) tbody td{font-size:var(--rt,48px);line-height:59px}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-dobro:not(.fo-txt) tbody tr.fo-alta>*{height:90px}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-dobro:not(.fo-txt) tbody tr.fo-alta td{font-size:min(46px,var(--rt,46px))}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro:not(.fo-txt) tbody td.fo-fala.fo-fala{font:400 var(--p4)/29px var(--fonte);color:var(--tinta)}
+/* janela baixa: a linha da regra ocupa uma pauta e meia */
+.lv .fo-fich.fo-prio.fo-curta .fo-regra.fo-quadro.fo-dobro:not(:has(.fo-alta)) tbody tr:nth-child(n):nth-last-child(n)>*{height:45px}
+.lv .fo-fich.fo-prio.fo-curta .fo-regra.fo-quadro.fo-dobro:not(:has(.fo-alta)):not(.fo-txt) tbody td{font-size:min(44px,var(--rt,44px));line-height:44px}
+.lv .fo-fich.fo-prio.fo-curta .fo-regra.fo-quadro.fo-txt.fo-nome tbody th,.lv .fo-fich.fo-prio.fo-curta .fo-regra.fo-txt b.fo-f{font-size:min(32px,var(--rt,32px));line-height:44px}
+/* tabela de frases: o apoio em letra comum, e a parte que se guarda em cima dele, maior */
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt tbody td{font:400 var(--p4)/29px var(--fonte)}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt.fo-nome tbody th{font:700 min(35px,var(--rt,35px))/59px var(--titulo);letter-spacing:-.026em}
+.lv .fo-fich.fo-prio .fo-regra.fo-txt b.fo-f{font:700 min(35px,var(--rt,35px))/59px var(--titulo);letter-spacing:-.026em;margin-right:.1em}
+/* 1. a resposta */
+.lv .fo-prio .fo-conta{font-size:var(--p2m);line-height:36px}
+.lv .fo-prio .fo-ex u.fo-r{font-size:var(--p1);font-weight:700;line-height:1;margin-block:-12px}
+.lv .fo-prio .fo-ex u.fo-r:has(.fo-fr){font-size:48px;margin-block:-4px}
+.lv .fo-prio .fo-ex .fo-conta:has(br) u.fo-r{font-size:46px;margin-block:-6px}
+/* 2. a pergunta e o erro que derruba */
+.lv .fo-prio .fo-ex .fo-q{font-size:var(--p2)}
+.lv .fo-prio .fo-cuid b.fo-f{font:700 var(--p2)/30px var(--fonte);color:var(--tinta);margin-right:.08em}
+/* 5. os nomes do desenho: o mesmo tamanho na tela, seja qual for a figura */
+.lv .fo-prio .fo-figura .f-t{font-size:min(18px,calc(13.2px*var(--ff)))}
+.lv .fo-prio .fo-figura .f-t.t-m{font-size:min(21px,calc(17px*var(--ff)))}
+.lv .fo-prio .fo-ex li>i{font-size:var(--p5)}
+/* o botão leva adiante, mas não ensina: calmo, para não vencer a regra */
+.lv .fo-prio .fo-bt-ir{height:46px;padding:0 20px;background:color-mix(in srgb,var(--lv-p) 13%,var(--folha));color:var(--lv-p);font-size:var(--p4)}
+.lv .fo-prio .fo-bt-ir:hover{background:color-mix(in srgb,var(--lv-p) 20%,var(--folha))}
+.lv .fo-prio .fo-bt-2,.lv .fo-prio .fo-toc button{font-size:max(16px,calc(13.5px/var(--k)))}

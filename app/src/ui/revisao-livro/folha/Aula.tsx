@@ -30,7 +30,7 @@ const nomeCurto = (t?: TabFolha) => !!t?.txt && !t.sem1 && t.lin.every((l) => l[
 /** a regra: a conta à mão, a frase para guardar ou a tabela para decorar */
 export function Regra({ r, toks }: { r: RegraFolha; toks?: string[] }) {
   return (
-    <div className={kf('regra', r.tabela ? 'quadro' : r.conta ? 'mao' : '', r.tabela?.larga && 'larga', r.tabela?.txt && 'txt', nomeCurto(r.tabela) && 'nome', r.alta && 'alta')}>
+    <div className={kf('regra', r.tabela ? 'quadro' : r.conta ? 'mao' : '', r.tabela?.larga && 'larga', r.tabela?.txt && 'txt', nomeCurto(r.tabela) && 'nome', !!r.tabela && r.tabela.lin.length <= 4 && 'dobro', r.alta && 'alta')}>
       {r.conta && <T tag="div" c="g" t={r.conta} mao />}
       {r.txt && <T tag="div" c="t" t={r.txt} toks={toks} />}
       {r.tabela && <Tabela t={r.tabela} toks={toks} />}
