@@ -364,39 +364,39 @@
    "pista": "Quanto de potência ainda cabe no circuito?",
    "passos": [
     {
-     "faz": "Limite",
-     "conta": "110 × 30 = 3300 W",
-     "porque": "Disjuntor.",
+     "faz": "Calcule a potência máxima",
+     "conta": "P = U × i | P = 110 × 30 = 3 300 W",
+     "porque": "Potência é tensão vezes corrente. A figura mostra 110 V, e o disjuntor aguenta até 30 A. Acima disso, ele desliga o circuito.",
      "tipo": "calcular"
     },
     {
-     "faz": "Folga",
-     "conta": "3300 − 1100 = 2200 W",
-     "porque": "TV + máquina.",
+     "faz": "Some o que já está ligado",
+     "conta": "220 + 880 = 1 100 W",
+     "porque": "São a televisão e a máquina de lavar, da tabela. Em paralelo, as potências se somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste",
-     "conta": "MO + FP = 880 + 1430 = 2310 W > 2200 W",
-     "porque": "Só essa passa.",
-     "tipo": "comparar"
+     "faz": "Ache quanto ainda cabe",
+     "conta": "3 300 − 1 100 = 2 200 W",
+     "porque": "O disjuntor só desliga se os outros aparelhos passarem dessa folga.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "micro-ondas e ferro de passar",
-     "porque": "É a alternativa C.",
+     "faz": "Teste as opções",
+     "conta": "A: 880 W | B: 880 + 550 = 1 430 W | C: 880 + 1 430 = 2 310 W | D: 1 430 W | E: 550 + 1 430 = 1 980 W",
+     "porque": "Some as potências da tabela em cada opção. Só micro-ondas com ferro de passar supera 2 200 W. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — forem ligados o forno de micro-ondas e o ferro de passar.",
    "checagem": "Pela corrente: 1100 + 2310 = 3410 W; 3410/110 = 31 A, acima de 30 A. Com MO + LI: 2530 W, 23 A, abaixo.",
    "erradas": {
-    "A": "Não confere: só o micro-ondas dá 1980 W no total, 18 A, abaixo de 30 A.",
-    "B": "Não confere: micro-ondas e liquidificador dão 2530 W no total, 23 A.",
-    "D": "Não confere: só o ferro dá 2530 W no total, 23 A.",
-    "E": "Não confere: liquidificador e ferro dão 3080 W no total, 28 A, ainda abaixo de 30 A."
+    "A": "Quem marca A acha que TV, máquina e micro-ondas já são aparelhos demais. A soma é 220 + 880 + 880 = 1 980 W, e 1 980/110 = 18 A: o disjuntor aguenta 30 A.",
+    "B": "Quem marca B se guia por serem quatro aparelhos ligados. O que conta é a soma: 1 100 + 880 + 550 = 2 530 W, e 2 530/110 = 23 A, menos que 30 A.",
+    "D": "Quem marca D vai no aparelho mais potente. Mas a soma com a TV e a máquina é 1 100 + 1 430 = 2 530 W, e 2 530/110 = 23 A, menos que 30 A.",
+    "E": "Quem marca E escolhe o ferro com mais um aparelho, mas não faz a soma: 1 100 + 550 + 1 430 = 3 080 W, e 3 080/110 = 28 A. Falta pouco, mas não passa de 30 A."
    },
-   "armadilha": "Esquecer a TV e a máquina que já estão ligadas.",
+   "armadilha": "Achar que o ferro, o aparelho mais potente, já basta para desligar o disjuntor leva à D. Com ele, o total é 2 530 W, abaixo de 3 300 W.",
    "alerta": "",
    "essencial": {
     "pede": "Qual combinação faz o disjuntor desarmar.",
@@ -412,16 +412,40 @@
   ],
   "quadro": [
    {
-    "linha": "P_máx = 110 × 30 = 3300 W",
-    "nota": "limite"
+    "linha": "P = U × i",
+    "nota": "calcule a potência máxima"
    },
    {
-    "linha": "folga = 2200 W",
-    "nota": "já ligados"
+    "linha": "P = 110 × 30 = 3 300 W",
+    "nota": "calcule a potência máxima"
    },
    {
-    "linha": "880 + 1430 = 2310 W",
-    "nota": "C"
+    "linha": "220 + 880 = 1 100 W",
+    "nota": "some o que já está ligado"
+   },
+   {
+    "linha": "3 300 − 1 100 = 2 200 W",
+    "nota": "ache quanto ainda cabe"
+   },
+   {
+    "linha": "A: 880 W",
+    "nota": "teste as opções"
+   },
+   {
+    "linha": "B: 880 + 550 = 1 430 W",
+    "nota": "teste as opções"
+   },
+   {
+    "linha": "C: 880 + 1 430 = 2 310 W",
+    "nota": "teste as opções"
+   },
+   {
+    "linha": "D: 1 430 W",
+    "nota": "teste as opções"
+   },
+   {
+    "linha": "E: 550 + 1 430 = 1 980 W",
+    "nota": "teste as opções"
    }
   ],
   "visual": null,
@@ -434,7 +458,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb93561f1": {
   "n": "78",

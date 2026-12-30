@@ -400,44 +400,50 @@
    "pista": "Use o momento inicial (r_inc = 0) para descobrir o que não muda: a fem e o circuito externo.",
    "passos": [
     {
-     "faz": "Leia o gráfico no início",
-     "conta": "mês 0: r = 0,4 Ω | r_inc = 0",
-     "porque": "A reta r fica uma divisão (0,4 Ω) acima do zero e a curva r_inc parte do zero.",
+     "faz": "Leia o gráfico no mês 0",
+     "conta": "r = 0,4 Ω | r_inc = 0",
+     "porque": "A reta r, resistência interna de fábrica, está uma divisão acima do zero: 0,4 Ω. A curva r_inc, das incrustações, começa no zero.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache R e ε no início",
-     "conta": "R = 15/5 = 3 Ω | ε = 15 + 0,4 × 5 = 17 V",
-     "porque": "R sai da tensão e da corrente que chegam ao circuito; a fem é a tensão nos polos mais a queda na resistência interna.",
+     "faz": "Ache a resistência do circuito externo",
+     "conta": "R = U/i | R = 15/5 = 3 Ω",
+     "porque": "No início, a bateria dá U = 15 V e i = 5 A. Pela lei de Ohm sai R, que não muda depois.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a tensão total da bateria",
+     "conta": "ε = U + r × i | ε = 15 + 0,4 × 5 = 17 V",
+     "porque": "A força eletromotriz ε é o que chega aos polos mais o que se perde na resistência interna. Ela também não muda.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a corrente com 60% da tensão",
-     "conta": "U = 0,6 × 15 = 9 V → i = 9/3 = 3 A",
-     "porque": "O circuito externo é o mesmo, então U = R · i continua valendo.",
+     "conta": "U = 0,60 × 15 = 9 V | i = U/R | i = 9/3 = 3 A",
+     "porque": "O circuito externo é o mesmo, 3 Ω. Com menos tensão, a corrente também cai.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole r_inc",
-     "conta": "17 = 9 + (0,4 + r_inc) × 3 → 0,4 + r_inc = 8/3 → r_inc ≈ 2,27 Ω",
-     "porque": "A diferença entre a fem e a tensão nos polos é a queda na resistência interna total.",
+     "faz": "Ache a resistência das incrustações",
+     "conta": "(r + r_inc) × i = ε − U | (0,4 + r_inc) × 3 = 17 − 9 → 0,4 + r_inc = 8/3 → r_inc ≈ 2,3 Ω",
+     "porque": "A tensão perdida dentro da bateria, 17 − 9 = 8 V, fica nas duas resistências em série. Divida por 3 A e tire 0,4 Ω: 2,67 − 0,4 ≈ 2,3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Leia o mês no gráfico",
-     "conta": "r_inc ≈ 2,3 Ω → curva perto da marca de 12 meses → alternativa B",
-     "porque": "No gráfico, a curva passa por cerca de 2,3 Ω na marca de 12 meses.",
+     "faz": "Leia o mês na curva",
+     "conta": "curva em 2,3 Ω: 12 meses",
+     "porque": "Procure 2,3 Ω no eixo vertical, logo abaixo de 2,4. A curva passa por essa altura na marca escrita 12. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — cerca de 12 meses.",
    "checagem": "Substitua de volta: em 12 meses r_inc ≈ 2,3 Ω, então i = 17/(3 + 0,4 + 2,3) ≈ 2,98 A e U = 3 × 2,98 ≈ 8,9 V, cerca de 60% de 15 V.",
    "erradas": {
-    "A": "11 não confere: na marca de 11 meses a curva dá cerca de 1,9 Ω, e então U = 3 × 17/(3 + 0,4 + 1,9) ≈ 9,6 V, cerca de 64% da tensão inicial.",
-    "C": "13 não confere: na marca de 13 meses a curva dá cerca de 2,8 Ω, e U = 3 × 17/(3 + 0,4 + 2,8) ≈ 8,2 V, cerca de 55%.",
-    "D": "16 não confere: na marca de 16 meses a curva dá cerca de 4,5 Ω, e U = 3 × 17/(3 + 0,4 + 4,5) ≈ 6,5 V, cerca de 43%."
+    "A": "Quem marca A usa 15 V como tensão total da bateria: (15 − 9)/3 = 2 Ω, que a curva atinge pouco depois de 11 meses. A tensão total é 17 V, porque já havia perda de 2 V dentro dela.",
+    "C": "Quem marca C esquece de tirar r: lê (17 − 9)/3 ≈ 2,7 Ω na curva, perto de 13 meses. Esses 2,7 Ω são as duas resistências juntas. Só as incrustações são 2,7 − 0,4 = 2,3 Ω.",
+    "D": "Quem marca D entende que a tensão caiu 60% e procura um valor bem alto da curva. A tensão é 60% da inicial, 9 V. Em 16 meses, com cerca de 4,5 Ω, ela seria só 6,5 V, 43%."
    },
-   "armadilha": "Achar que a bateria continua dando 5 A: o circuito externo é o mesmo, então a corrente cai junto com a tensão.",
+   "armadilha": "Achar 8/3 ≈ 2,7 Ω e ler direto na curva leva à C. Esse valor é r + r_inc: tire os 0,4 Ω da resistência de fábrica.",
    "alerta": "O eixo dos meses vem rotulado 2, 4, 8, 10, 12, 14, 16, 18, com marcas igualmente espaçadas (falta o 6 entre 4 e 8). A leitura de 12 meses usa a marca rotulada 12, onde a curva passa por cerca de 2,3 Ω. A solução supõe o circuito externo fixo (R = 3 Ω), como diz o enunciado: \"não haverá alterações no sistema\" além da resistência das incrustações.",
    "essencial": {
     "pede": "Em quantos meses a tensão da bateria cai para 60% da inicial, pelo gráfico da resistência das incrustações.",
@@ -453,24 +459,52 @@
   ],
   "quadro": [
    {
+    "linha": "r = 0,4 Ω",
+    "nota": "leia o gráfico no mês 0"
+   },
+   {
+    "linha": "r_inc = 0",
+    "nota": "leia o gráfico no mês 0"
+   },
+   {
+    "linha": "R = U/i",
+    "nota": "ache a resistência do circuito externo"
+   },
+   {
     "linha": "R = 15/5 = 3 Ω",
-    "nota": "circuito externo"
+    "nota": "ache a resistência do circuito externo"
+   },
+   {
+    "linha": "ε = U + r × i",
+    "nota": "ache a tensão total da bateria"
    },
    {
     "linha": "ε = 15 + 0,4 × 5 = 17 V",
-    "nota": "fem do gerador"
+    "nota": "ache a tensão total da bateria"
+   },
+   {
+    "linha": "U = 0,60 × 15 = 9 V",
+    "nota": "ache a corrente com 60% da tensão"
+   },
+   {
+    "linha": "i = U/R",
+    "nota": "ache a corrente com 60% da tensão"
    },
    {
     "linha": "i = 9/3 = 3 A",
-    "nota": "60% de 15 V = 9 V"
+    "nota": "ache a corrente com 60% da tensão"
    },
    {
-    "linha": "0,4 + r_inc = (17 − 9)/3 = 8/3",
-    "nota": "queda interna dividida pela corrente"
+    "linha": "(r + r_inc) × i = ε − U",
+    "nota": "ache a resistência das incrustações"
    },
    {
-    "linha": "r_inc ≈ 2,27 Ω → 12 meses",
-    "nota": "leitura do gráfico"
+    "linha": "(0,4 + r_inc) × 3 = 17 − 9 → 0,4 + r_inc = 8/3 → r_inc ≈ 2,3 Ω",
+    "nota": "ache a resistência das incrustações"
+   },
+   {
+    "linha": "curva em 2,3 Ω: 12 meses",
+    "nota": "leia o mês na curva"
    }
   ],
   "visual": null,
@@ -485,6 +519,7 @@
    "lote": "fis-0066"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

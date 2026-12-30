@@ -757,39 +757,39 @@
    "pista": "Monte primeiro a resistência total do circuito; ela é a mesma nas duas situações.",
    "passos": [
     {
-     "faz": "Calcule a resistência total",
-     "conta": "6 × 3/(6 + 3) = 2 → 2 + 1 + 0,5 + 0,5 = 4 Ω",
-     "porque": "R1 e R2 em paralelo dão 2 Ω; R3 e as duas resistências internas entram em série.",
+     "faz": "Junte R₁ e R₂",
+     "conta": "R₁₂ = (R₁ × R₂)/(R₁ + R₂) | R₁₂ = (6 × 3)/(6 + 3) = 2 Ω",
+     "porque": "Eles estão em paralelo. Para dois resistores, a resistência do conjunto é o produto dividido pela soma.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a resistência do circuito",
+     "conta": "R_total = 2 + 1 + 0,5 + 0,5 = 4 Ω",
+     "porque": "R₃ = 1 Ω e as resistências internas das duas baterias estão em série com o conjunto: as resistências se somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a corrente com B invertida",
-     "conta": "i = (3,0 − 2,0)/4 → i = 0,25 A",
-     "porque": "Invertida, a f.e.m. de B se opõe à de A; sobra 1,0 V empurrando a corrente.",
+     "conta": "i = (ε_A − ε_B)/R_total | i = (3,0 − 2,0)/4 = 0,25 A",
+     "porque": "Invertida, B empurra contra A: as forças eletromotrizes ε, tensões que as baterias geram, se subtraem.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a tensão em B como receptor",
-     "conta": "U = 2,0 + 0,5 × 0,25 → U = 2,125 ≈ 2,12 V",
-     "porque": "A corrente entra pelo polo positivo de B: a tensão nos terminais é a f.e.m. mais a queda na resistência interna.",
+     "faz": "Ache a tensão nos terminais de B",
+     "conta": "U = ε_B + r × i | U = 2,0 + 0,5 × 0,25 = 2,125 V",
+     "porque": "A vence, e a corrente entra pelo polo + de B: ela passa a receber energia. A tensão nela é a própria mais a da resistência interna. A prova escreve 2,12 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a corrente com as baterias certas",
-     "conta": "i = (3,0 + 2,0)/4 → i = 1,25 A",
-     "porque": "Ligadas corretamente, as f.e.m. se somam: 5,0 V na mesma resistência de 4 Ω.",
+     "faz": "Ache a corrente com B certa",
+     "conta": "i = (ε_A + ε_B)/R_total | i = (3,0 + 2,0)/4 = 1,25 A",
+     "porque": "No sentido certo, as duas empurram juntas: as tensões se somam. A resistência total não muda.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a potência dissipada em A",
-     "conta": "P = 0,5 × 1,25² → P = 0,78125 ≈ 0,78 W",
-     "porque": "A potência dissipada na bateria é a que vira calor na resistência interna, r × i².",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "2,12 V; 0,78 W",
-     "porque": "As duas grandezas pedidas, na ordem do enunciado.",
+     "conta": "P = r × i² | P = 0,5 × 1,25² ≈ 0,78 W",
+     "porque": "Dissipada é a que vira calor na resistência interna r = 0,5 Ω. Com 2,12 V e 0,78 W, é a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -800,7 +800,7 @@
     "B": "Sai de tratar B invertida como gerador: U = 2,0 − 0,5 × 0,25 = 1,875 ≈ 1,87 V. Com a corrente entrando no polo positivo, B é receptor.",
     "D": "Sai de usar a potência gerada por A, ε × i = 3,0 × 1,25 = 3,75 W, e não a dissipada na resistência interna, 0,5 × 1,25² = 0,78 W."
    },
-   "armadilha": "Na bateria invertida a queda interna se SOMA à f.e.m. (receptor), e \"dissipada\" é só a que vira calor em r.",
+   "armadilha": "Tratar B invertida como se ainda fornecesse energia, U = 2,0 − 0,5 × 0,25 ≈ 1,87 V, leva à B. A corrente entra no polo +: some.",
    "alerta": "",
    "essencial": {
     "pede": "a tensão em B invertida e a potência dissipada em A na ligação certa",
@@ -816,24 +816,48 @@
   ],
   "quadro": [
    {
-    "linha": "Rtotal = 6 × 3/(6 + 3) + 1 + 0,5 + 0,5 = 4 Ω",
-    "nota": "paralelo + série"
+    "linha": "R₁₂ = (R₁ × R₂)/(R₁ + R₂)",
+    "nota": "junte R₁ e R₂"
+   },
+   {
+    "linha": "R₁₂ = (6 × 3)/(6 + 3) = 2 Ω",
+    "nota": "junte R₁ e R₂"
+   },
+   {
+    "linha": "R_total = 2 + 1 + 0,5 + 0,5 = 4 Ω",
+    "nota": "some a resistência do circuito"
+   },
+   {
+    "linha": "i = (ε_A − ε_B)/R_total",
+    "nota": "ache a corrente com B invertida"
    },
    {
     "linha": "i = (3,0 − 2,0)/4 = 0,25 A",
-    "nota": "B invertida"
+    "nota": "ache a corrente com B invertida"
    },
    {
-    "linha": "U(B) = 2,0 + 0,5 × 0,25 = 2,125 V",
-    "nota": "B como receptor"
+    "linha": "U = ε_B + r × i",
+    "nota": "ache a tensão nos terminais de B"
+   },
+   {
+    "linha": "U = 2,0 + 0,5 × 0,25 = 2,125 V",
+    "nota": "ache a tensão nos terminais de B"
+   },
+   {
+    "linha": "i = (ε_A + ε_B)/R_total",
+    "nota": "ache a corrente com B certa"
    },
    {
     "linha": "i = (3,0 + 2,0)/4 = 1,25 A",
-    "nota": "ligação correta"
+    "nota": "ache a corrente com B certa"
    },
    {
-    "linha": "P = 0,5 × 1,25² = 0,78 W",
-    "nota": "dissipada em A"
+    "linha": "P = r × i²",
+    "nota": "calcule a potência dissipada em A"
+   },
+   {
+    "linha": "P = 0,5 × 1,25² ≈ 0,78 W",
+    "nota": "calcule a potência dissipada em A"
    }
   ],
   "visual": null,
@@ -846,6 +870,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

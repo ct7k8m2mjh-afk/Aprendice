@@ -368,45 +368,45 @@
    "pista": "Veja em que ramo está o amperímetro: ele mede a corrente de um ramo ou a do circuito inteiro?",
    "passos": [
     {
-     "faz": "Ache a tensão do paralelo",
-     "conta": "U = R1 · i1 = 60 Ω × 1 A = 60 V",
-     "porque": "O amperímetro mede só a corrente de R1, e R2 está ligado aos mesmos dois pontos.",
+     "faz": "Ache a tensão no paralelo",
+     "conta": "U = R₁ × i₁ | U = 60 × 1 = 60 V",
+     "porque": "O amperímetro A está no ramo de R₁: ele mede só essa corrente, i₁ = 1 A. A lei de Ohm dá a tensão no ramo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a corrente total",
-     "conta": "i2 = 60 V/60 Ω = 1 A → i = 1 + 1 = 2 A",
-     "porque": "A corrente que sai do gerador se divide entre os dois ramos.",
+     "faz": "Ache a corrente do outro ramo",
+     "conta": "i₂ = U/R₂ | i₂ = 60/60 = 1 A",
+     "porque": "R₂ está em paralelo com R₁, ligado aos mesmos dois pontos: recebe os mesmos 60 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a equação do circuito",
-     "conta": "E = i · (r + R_eq) → 100 = 2 · (r + 30)",
-     "porque": "Os dois de 60 Ω em paralelo valem 30 Ω, em série com r.",
+     "faz": "Some as correntes",
+     "conta": "i = i₁ + i₂ | i = 1 + 1 = 2 A",
+     "porque": "A corrente do gerador se divide entre os dois ramos. Por isso a total é a soma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole r",
-     "conta": "100/2 = r + 30 → 50 = r + 30 → r = 20 Ω",
-     "porque": "O 2 que multiplica passa dividindo; depois o 30 passa subtraindo.",
+     "faz": "Ache a tensão que fica em r",
+     "conta": "E − U = 100 − 60 = 40 V",
+     "porque": "O gerador produz E = 100 V. O paralelo recebe 60 V; o resto fica na resistência interna r, que está em série com ele.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "r = 20 Ω → alternativa B",
-     "porque": "É o valor da alternativa B.",
+     "faz": "Divida pela corrente total",
+     "conta": "r = 40/2 → r = 20 Ω",
+     "porque": "Por r passa toda a corrente do gerador, 2 A. Resistência é tensão dividida por corrente. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 20 Ω.",
    "checagem": "Pela tensão: a queda em r é 100 − 60 = 40 V com 2 A passando, e 40/2 = 20 Ω.",
    "erradas": {
-    "A": "15 Ω não confere: com r = 15 Ω a corrente total seria 100/45 ≈ 2,22 A e o amperímetro marcaria cerca de 1,11 A, não 1 A.",
-    "C": "25 Ω não confere: a corrente total seria 100/55 ≈ 1,82 A e o amperímetro marcaria cerca de 0,91 A.",
+    "A": "Quem marca A divide por 2 mais uma vez: o paralelo vale 60/2 = 30 Ω, e 30/2 = 15. Com r = 15 Ω, o gerador daria 100/45 ≈ 2,2 A, e não os 2 A do circuito.",
+    "C": "Quem marca C acha a resistência total, 100/2 = 50 Ω, e reparte ao meio: 25. Mas o paralelo vale 30 Ω, então sobram para r só 50 − 30 = 20 Ω.",
     "D": "Sai de parar no resistor equivalente: 60 Ω em paralelo com 60 Ω dá 30 Ω, que é o R_eq, não o r; com r = 30 Ω o amperímetro marcaria cerca de 0,83 A.",
-    "E": "35 Ω não confere: a corrente total seria 100/65 ≈ 1,54 A e o amperímetro marcaria cerca de 0,77 A."
+    "E": "Quem marca E tira os 30 Ω do paralelo direto dos 100 V: (100 − 30)/2 = 35. Volt não se subtrai de ohm. O paralelo fica com 60 V: (100 − 60)/2 = 20 Ω."
    },
-   "armadilha": "Tomar 1 A como a corrente total: o amperímetro está só no ramo de R1, e a corrente do gerador é 2 A.",
+   "armadilha": "Juntar os dois resistores de 60 Ω e parar em 30 Ω leva à D. Esse é o valor do paralelo, não o de r.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência interna de um gerador de 100 V quando o amperímetro no ramo de R1 marca 1 A.",
@@ -422,20 +422,36 @@
   ],
   "quadro": [
    {
+    "linha": "U = R₁ × i₁",
+    "nota": "ache a tensão no paralelo"
+   },
+   {
     "linha": "U = 60 × 1 = 60 V",
-    "nota": "tensão do paralelo"
+    "nota": "ache a tensão no paralelo"
+   },
+   {
+    "linha": "i₂ = U/R₂",
+    "nota": "ache a corrente do outro ramo"
+   },
+   {
+    "linha": "i₂ = 60/60 = 1 A",
+    "nota": "ache a corrente do outro ramo"
+   },
+   {
+    "linha": "i = i₁ + i₂",
+    "nota": "some as correntes"
    },
    {
     "linha": "i = 1 + 1 = 2 A",
-    "nota": "soma dos ramos"
+    "nota": "some as correntes"
    },
    {
-    "linha": "100 = 2 · (r + 30)",
-    "nota": "fem = i × resistência total"
+    "linha": "E − U = 100 − 60 = 40 V",
+    "nota": "ache a tensão que fica em r"
    },
    {
-    "linha": "50 = r + 30 → r = 20 Ω",
-    "nota": "isolar r"
+    "linha": "r = 40/2 → r = 20 Ω",
+    "nota": "divida pela corrente total"
    }
   ],
   "visual": null,
@@ -448,7 +464,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbd4ba731": {
   "n": "29",

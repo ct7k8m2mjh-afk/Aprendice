@@ -414,38 +414,32 @@
    "passos": [
     {
      "faz": "Descarte o paralelo",
-     "conta": "paralelo: ε_eq = 1,5 V < 6,0 V",
-     "porque": "Pilhas iguais em paralelo mantêm a fem de uma só pilha; nunca chegam a 6 V. Isso elimina A e D.",
+     "conta": "U ≤ 1,5 V",
+     "porque": "Em paralelo, + com + e − com −, pilhas iguais dão a tensão de uma só: no máximo 1,5 V. O motor pede 6,0 V. Saem A e D.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ache a tensão útil de uma pilha",
-     "conta": "U_1 = ε − r · i = 1,5 − 0,3 · 1,0 = 1,2 V",
-     "porque": "Na série a mesma corrente de 1,0 A passa por todas as pilhas, e cada uma perde 0,3 V por dentro.",
+     "faz": "Ache quanto cada pilha entrega",
+     "conta": "U = ε − r × i | U = 1,5 − 0,3 × 1,0 = 1,2 V",
+     "porque": "A pilha produz ε = 1,5 V, mas perde r × i na resistência interna r = 0,3 Ω. Em série, a corrente do motor, 1,0 A, passa por todas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a equação da série",
-     "conta": "n · 1,2 = 6,0 → n = 6,0/1,2 = 5",
-     "porque": "Em série as tensões úteis se somam; o 1,2 que multiplica passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "cinco pilhas em série",
-     "porque": "É a única combinação que entrega 6,0 V com 1,0 A. Alternativa C.",
+     "faz": "Ache o número de pilhas",
+     "conta": "n × 1,2 = 6,0 → n = 6,0/1,2 → n = 5",
+     "porque": "Em série, as tensões entregues se somam: n pilhas dão n × 1,2 V, e o motor precisa de 6,0 V. Cinco pilhas em série: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — cinco pilhas associadas em série.",
    "checagem": "Cinco em série: ε_eq = 5 · 1,5 = 7,5 V e r_eq = 5 · 0,3 = 1,5 Ω; com 1,0 A, U = 7,5 − 1,5 · 1,0 = 6,0 V, exatamente o que o motor pede.",
    "erradas": {
-    "A": "Em paralelo, quatro pilhas mantêm a fem de 1,5 V; com 1,0 A, U = 1,5 − (0,3/4) · 1,0 ≈ 1,43 V, longe dos 6,0 V.",
-    "B": "Sai de ignorar a resistência interna: 4 · 1,5 = 6,0 V parece suficiente, mas com 1,0 A a série entrega 4 · 1,2 = 4,8 V.",
-    "D": "Em paralelo, cinco pilhas continuam com fem de 1,5 V; U = 1,5 − (0,3/5) · 1,0 = 1,44 V, longe dos 6,0 V.",
-    "E": "Seis pilhas em série entregariam 6 · 1,2 = 7,2 V com 1,0 A, acima dos 6,0 V da especificação do motor."
+    "A": "Quem marca A conta 4 × 1,5 = 6 V, mas liga em paralelo. Nessa ligação as tensões não se somam: o conjunto dá menos de 1,5 V com o motor ligado.",
+    "B": "Quem marca B faz 4 × 1,5 = 6,0 V e esquece a resistência interna. Com 1,0 A, cada pilha entrega 1,2 V, e as quatro dão 4 × 1,2 = 4,8 V. Faltam 1,2 V.",
+    "D": "Quem marca D acha o número certo, cinco, mas liga em paralelo. Aí as tensões não se somam: o conjunto dá menos de 1,5 V. Para somar, a ligação é em série.",
+    "E": "Quem marca E sabe que há perda e põe duas pilhas a mais. Uma já basta: seis em série dariam 6 × 1,2 = 7,2 V, acima dos 6,0 V do motor."
    },
-   "armadilha": "4 · 1,5 V = 6 V parece a conta certa, mas as pilhas são reais e perdem 0,3 V cada uma com 1 A passando.",
+   "armadilha": "Fazer 4 × 1,5 = 6,0 V leva à B. Com 1,0 A passando, cada pilha perde 0,3 V por dentro e entrega só 1,2 V.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas pilhas de 1,5 V e 0,3 Ω, e em que associação, dão 6,0 V com 1,0 A.",
@@ -461,20 +455,20 @@
   ],
   "quadro": [
    {
-    "linha": "paralelo: ε_eq = 1,5 V",
-    "nota": "não chega a 6 V"
+    "linha": "U ≤ 1,5 V",
+    "nota": "descarte o paralelo"
    },
    {
-    "linha": "U_1 = 1,5 − 0,3 · 1,0 = 1,2 V",
-    "nota": "tensão útil de uma pilha"
+    "linha": "U = ε − r × i",
+    "nota": "ache quanto cada pilha entrega"
    },
    {
-    "linha": "n · 1,2 = 6,0 → n = 6,0/1,2 = 5",
-    "nota": "série: as tensões somam"
+    "linha": "U = 1,5 − 0,3 × 1,0 = 1,2 V",
+    "nota": "ache quanto cada pilha entrega"
    },
    {
-    "linha": "7,5 − 1,5 · 1,0 = 6,0 V",
-    "nota": "conferência com 5 pilhas"
+    "linha": "n × 1,2 = 6,0 → n = 6,0/1,2 → n = 5",
+    "nota": "ache o número de pilhas"
    }
   ],
   "visual": null,
@@ -487,7 +481,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P812abe5d": {
   "n": "48",

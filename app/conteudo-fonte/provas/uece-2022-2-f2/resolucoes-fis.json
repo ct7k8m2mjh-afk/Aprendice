@@ -2181,32 +2181,38 @@
    "pista": "Escreva o rendimento em termos de R e r.",
    "passos": [
     {
-     "faz": "Equação",
+     "faz": "Escreva o rendimento",
+     "conta": "η = U/ε",
+     "porque": "O rendimento η é a parte da tensão total do gerador (a força eletromotriz ε) que chega ao circuito de fora, U. O resto se perde na resistência interna r.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque as tensões por resistências",
+     "conta": "U = R × i | ε = (R + r) × i | η = R/(R + r)",
+     "porque": "O resistor R e a interna r estão em série: a mesma corrente i passa pelos dois. Na divisão, i cancela.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Substitua os valores",
      "conta": "0,75 = R/(R + 30)",
-     "porque": "η = R/(R + r).",
+     "porque": "Do enunciado: rendimento de 75%, que é 75/100 = 0,75, e r = 30 Ω.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva",
-     "conta": "0,75R + 22,5 = R → 0,25R = 22,5 → R = 90 Ω",
-     "porque": "Isola R.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque",
-     "conta": "90 Ω",
-     "porque": "É a alternativa A.",
+     "faz": "Isole R",
+     "conta": "0,75 × (R + 30) = R → 0,75R + 22,5 = R → 22,5 = 0,25R → R = 22,5/0,25 → R = 90 Ω",
+     "porque": "O que divide passa multiplicando. Depois junte os termos com R de um lado. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 90 Ω.",
    "checagem": "De volta: 90/(90 + 30) = 90/120 = 0,75.",
    "erradas": {
-    "B": "Sai de inverter a relação: R/(R + r) = 0,25 daria R = 10 Ω.",
+    "B": "Quem marca B usa a parte perdida, 25%, como rendimento: R/(R + 30) = 0,25 dá R = 10 Ω. Rendimento é a parte que chega ao circuito, 75%: R = 90 Ω.",
     "C": "Quem marca C usa a condição de potência máxima, R = r = 30 Ω. Nela o rendimento é 30/60 = 50%, não 75%; com 75%, resolva R/(R + 30) = 3/4: R = 90 Ω.",
-    "D": "Sai de somar as resistências: 90 + 30 = 120 Ω é a resistência total, não a externa."
+    "D": "Quem marca D acha 90 Ω e ainda soma a resistência interna: 90 + 30 = 120 Ω. Essa é a resistência total. A pergunta é só o circuito externo, 90 Ω."
    },
-   "armadilha": "Calcular a fração perdida (25%) em vez da útil.",
+   "armadilha": "Usar os 25% que se perdem no lugar dos 75% aproveitados leva à B: R/(R + 30) = 0,25 dá R = 10 Ω.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência externa para rendimento de 75%.",
@@ -2222,12 +2228,28 @@
   ],
   "quadro": [
    {
-    "linha": "0,75 = R/(R + 30)",
-    "nota": "equação"
+    "linha": "η = U/ε",
+    "nota": "escreva o rendimento"
    },
    {
-    "linha": "0,25R = 22,5 → R = 90 Ω",
-    "nota": "A"
+    "linha": "U = R × i",
+    "nota": "troque as tensões por resistências"
+   },
+   {
+    "linha": "ε = (R + r) × i",
+    "nota": "troque as tensões por resistências"
+   },
+   {
+    "linha": "η = R/(R + r)",
+    "nota": "troque as tensões por resistências"
+   },
+   {
+    "linha": "0,75 = R/(R + 30)",
+    "nota": "substitua os valores"
+   },
+   {
+    "linha": "0,75 × (R + 30) = R → 0,75R + 22,5 = R → 22,5 = 0,25R → R = 22,5/0,25 → R = 90 Ω",
+    "nota": "isole R"
    }
   ],
   "visual": null,
@@ -2240,6 +2262,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

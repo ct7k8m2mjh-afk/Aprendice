@@ -660,44 +660,44 @@
    "passos": [
     {
      "faz": "Leia os gráficos em t = 3 s",
-     "conta": "V_carga(3) = 1 V | i_carga(3) = −6 A",
-     "porque": "Na Figura 1, em t = 3 s termina o patamar de 1 V; na Figura 2, a corrente cai de 4 A em t = 2 s até −6 A em t = 3 s.",
+     "conta": "V_carga = 1 V | i_carga = −6 A",
+     "porque": "Na Figura 1, em 3 s a tensão ainda é 1 V. Na Figura 2, a corrente acabou de chegar a −6 A. O sinal − diz que ela vai contra a seta do desenho.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a corrente no resistor de 1 Ω",
-     "conta": "i_1Ω = 1 V/1 Ω = 1 A",
-     "porque": "O resistor de 1 Ω e a carga estão ligados aos mesmos dois nós, então têm a mesma tensão de 1 V.",
+     "conta": "i₁ = V_carga/1 | i₁ = 1/1 = 1 A",
+     "porque": "O resistor de 1 Ω e a carga estão ligados aos mesmos dois pontos: têm a mesma tensão, 1 V. Pela lei de Ohm, a corrente é tensão sobre resistência.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as correntes no nó",
-     "conta": "i_F = i_1Ω + i_carga → i_F = 1 + (−6) = −5 A",
-     "porque": "Toda a corrente que vem do resistor de 2 Ω se divide entre o de 1 Ω e a carga. O sinal negativo diz que, nesse instante, a corrente real no 2 Ω vai do nó para a fonte.",
+     "conta": "i_F = i₁ + i_carga | i_F = 1 + (−6) = −5 A",
+     "porque": "A corrente que vem da fonte pelo resistor de 2 Ω se divide entre o de 1 Ω e a carga. Por isso ela é a soma das duas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ande na malha e ache V_F",
-     "conta": "V_F = 2 · i_F + V_carga → V_F = 2 · (−5) + 1 = −9 V",
-     "porque": "A tensão da fonte é a queda no resistor de 2 Ω mais a tensão do nó (1 V).",
+     "faz": "Ache a tensão da fonte",
+     "conta": "V_F = 2 × i_F + V_carga | V_F = 2 × (−5) + 1 = −9 V",
+     "porque": "A tensão da fonte se reparte entre o resistor de 2 Ω, que fica com 2 × i_F, e a carga, que está em série com ele.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a potência fornecida pela fonte",
-     "conta": "P = V_F · i_F → P = (−9) · (−5) = 45 W",
-     "porque": "Tensão e corrente da fonte são negativas ao mesmo tempo: a corrente sai pelo terminal que está no potencial mais alto, então a fonte de fato fornece 45 W. Alternativa B.",
+     "faz": "Calcule a potência da fonte",
+     "conta": "P = V_F × i_F | P = (−9) × (−5) = 45 W",
+     "porque": "Potência é tensão vezes corrente. Menos com menos dá mais: a fonte fornece energia ao circuito. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — a fonte fornece 45 W ao circuito em t = 3 s.",
    "checagem": "Balanço de potências: o 2 Ω dissipa 2 · 5² = 50 W, o 1 Ω dissipa 1 · 1² = 1 W e a carga absorve 1 · (−6) = −6 W (ela devolve 6 W). Total: 50 + 1 − 6 = 45 W, igual ao que a fonte fornece.",
    "erradas": {
-    "A": "Sai de trocar o sinal da potência: (−9) · (−5) = +45 W, e não −45 W. Tensão e corrente negativas juntas significam que a fonte fornece energia.",
-    "C": "−57 W não confere: com V = 1 V e i = −6 A em t = 3 s, i_F = −5 A e V_F = −9 V, e o produto é +45 W.",
-    "D": "57 W não confere: o balanço de potências do circuito em t = 3 s (50 W no 2 Ω, 1 W no 1 Ω, −6 W na carga) dá 45 W, não 57 W.",
-    "E": "60 W não confere: exigiria V_F · i_F = 60 com i_F = −5 A, ou seja V_F = −12 V, mas a malha dá V_F = 2 · (−5) + 1 = −9 V."
+    "A": "Quem marca A acha 9 V e 5 A, mas usa um sinal só: 9 × (−5) = −45. As duas são negativas em t = 3 s: (−9) × (−5) = +45 W, potência fornecida.",
+    "C": "Quem marca C soma as potências sem olhar o sinal da carga, 50 + 1 + 6 = 57, e ainda põe o sinal − da corrente. A carga devolve 6 W: 50 + 1 − 6 = +45 W.",
+    "D": "Quem marca D soma as potências dos três elementos como se todos gastassem: 50 + 1 + 6 = 57. A carga tem 1 × (−6) = −6 W, ou seja, devolve energia: 50 + 1 − 6 = 45 W.",
+    "E": "Quem marca E multiplica a tensão no resistor de 2 Ω, −10 V, pela corrente da carga, −6 A: 60. A fonte tem outros valores: −9 V e −5 A, que dão 45 W."
    },
-   "armadilha": "Os sinais: corrente da carga negativa e V_F negativa, e quem se perde num deles marca −45 W em vez de 45 W.",
+   "armadilha": "Perder um dos sinais leva à A, −45 W. A tensão e a corrente da fonte são negativas ao mesmo tempo: (−9) × (−5) = +45 W.",
    "alerta": "",
    "essencial": {
     "pede": "A potência fornecida pela fonte V_F em t = 3 s.",
@@ -713,24 +713,44 @@
   ],
   "quadro": [
    {
-    "linha": "V_carga = 1 V | i_carga = −6 A",
-    "nota": "leitura em t = 3 s"
+    "linha": "V_carga = 1 V",
+    "nota": "leia os gráficos em t = 3 s"
    },
    {
-    "linha": "i_1Ω = 1/1 = 1 A",
-    "nota": "mesma tensão da carga"
+    "linha": "i_carga = −6 A",
+    "nota": "leia os gráficos em t = 3 s"
+   },
+   {
+    "linha": "i₁ = V_carga/1",
+    "nota": "ache a corrente no resistor de 1 Ω"
+   },
+   {
+    "linha": "i₁ = 1/1 = 1 A",
+    "nota": "ache a corrente no resistor de 1 Ω"
+   },
+   {
+    "linha": "i_F = i₁ + i_carga",
+    "nota": "some as correntes no nó"
    },
    {
     "linha": "i_F = 1 + (−6) = −5 A",
-    "nota": "lei dos nós"
+    "nota": "some as correntes no nó"
    },
    {
-    "linha": "V_F = 2 · (−5) + 1 = −9 V",
-    "nota": "lei das malhas"
+    "linha": "V_F = 2 × i_F + V_carga",
+    "nota": "ache a tensão da fonte"
    },
    {
-    "linha": "P = (−9) · (−5) = 45 W",
-    "nota": "potência fornecida"
+    "linha": "V_F = 2 × (−5) + 1 = −9 V",
+    "nota": "ache a tensão da fonte"
+   },
+   {
+    "linha": "P = V_F × i_F",
+    "nota": "calcule a potência da fonte"
+   },
+   {
+    "linha": "P = (−9) × (−5) = 45 W",
+    "nota": "calcule a potência da fonte"
    }
   ],
   "visual": null,
@@ -743,7 +763,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2ccb5237": {
   "n": "21",

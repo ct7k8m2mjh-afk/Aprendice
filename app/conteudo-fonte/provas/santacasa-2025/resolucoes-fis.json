@@ -1012,33 +1012,39 @@
    "pista": "Calcule a tensão no resistor e veja quanto sobra para a resistência interna.",
    "passos": [
     {
-     "faz": "Resistor",
-     "conta": "10 × 0,060 = 0,60 V",
-     "porque": "Ohm.",
+     "faz": "Escreva como a tensão se divide",
+     "conta": "ε = r_i × i + R × i + U_L",
+     "porque": "O circuito é em série: a mesma corrente passa por tudo. A força eletromotriz ε, tensão total do gerador, se reparte entre a resistência interna r_i, o resistor R e o led L.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a tensão no resistor",
+     "conta": "i = 60 mA = 0,060 A | U_R = R × i | U_R = 10 × 0,060 = 0,60 V",
+     "porque": "Mili é a milésima parte. Pela lei de Ohm, a tensão no resistor é resistência vezes corrente.",
      "tipo": "calcular"
     },
     {
-     "faz": "Sobra",
-     "conta": "3,0 − 0,60 − 2,25 = 0,15 V",
-     "porque": "Queda interna.",
+     "faz": "Ache a tensão que sobra para r_i",
+     "conta": "r_i × i = ε − U_R − U_L | r_i × i = 3,0 − 0,60 − 2,25 = 0,15 V",
+     "porque": "Do total de 3,0 V, tire o que ficou no resistor e no led (2,25 V, do enunciado). O resto fica dentro do gerador.",
      "tipo": "calcular"
     },
     {
-     "faz": "r_i",
-     "conta": "0,15/0,060 = 2,5 Ω",
-     "porque": "É a alternativa B.",
+     "faz": "Divida pela corrente",
+     "conta": "r_i = 0,15/0,060 → r_i = 2,5 Ω",
+     "porque": "A corrente que multiplica r_i passa dividindo. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 2,5 Ω.",
    "checagem": "De volta: 2,5 × 0,060 = 0,15 V; 0,15 + 0,60 + 2,25 = 3,0 V, a fem.",
    "erradas": {
-    "A": "Não confere: com 1,5 Ω, a queda interna seria 0,09 V e a soma 2,94 V.",
-    "C": "Não confere: com 3,0 Ω, a soma seria 3,03 V.",
-    "D": "Não confere: com 0,5 Ω, a soma seria 2,88 V.",
-    "E": "Não confere: com 1,0 Ω, a soma seria 2,91 V."
+    "A": "Quem marca A acha a sobra de 0,15 V e multiplica por 10 Ω: 0,15 × 10 = 1,5. Resistência é tensão sobre corrente, e a corrente é 0,060 A: 0,15/0,060 = 2,5 Ω.",
+    "C": "Quem marca C copia o 3,0 da força eletromotriz, que é tensão, não resistência. Com 3,0 Ω, a soma das tensões daria 0,18 + 0,60 + 2,25 = 3,03 V, mais do que os 3,0 V do gerador.",
+    "D": "0,5 Ω não confere: as tensões somariam 0,03 + 0,60 + 2,25 = 2,88 V, e o gerador dá 3,0 V. O engano comum é parar em (3,0 − 2,25)/0,060 = 12,5 Ω, que é r_i + R.",
+    "E": "1,0 Ω não confere: as tensões somariam 0,06 + 0,60 + 2,25 = 2,91 V, e o gerador dá 3,0 V. Faltariam 0,09 V."
    },
-   "armadilha": "Esquecer a queda no resistor de 10 Ω.",
+   "armadilha": "Achar os 0,15 V que sobram e multiplicar pelos 10 Ω do resistor leva à A. Essa tensão está em r_i: divida pela corrente, 0,060 A.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência interna do gerador.",
@@ -1054,16 +1060,32 @@
   ],
   "quadro": [
    {
-    "linha": "U_R = 0,60 V",
-    "nota": "resistor"
+    "linha": "ε = r_i × i + R × i + U_L",
+    "nota": "escreva como a tensão se divide"
    },
    {
-    "linha": "3,0 − 0,60 − 2,25 = 0,15 V",
-    "nota": "sobra"
+    "linha": "i = 60 mA = 0,060 A",
+    "nota": "calcule a tensão no resistor"
    },
    {
-    "linha": "r = 0,15/0,060 = 2,5 Ω",
-    "nota": "B"
+    "linha": "U_R = R × i",
+    "nota": "calcule a tensão no resistor"
+   },
+   {
+    "linha": "U_R = 10 × 0,060 = 0,60 V",
+    "nota": "calcule a tensão no resistor"
+   },
+   {
+    "linha": "r_i × i = ε − U_R − U_L",
+    "nota": "ache a tensão que sobra para r_i"
+   },
+   {
+    "linha": "r_i × i = 3,0 − 0,60 − 2,25 = 0,15 V",
+    "nota": "ache a tensão que sobra para r_i"
+   },
+   {
+    "linha": "r_i = 0,15/0,060 → r_i = 2,5 Ω",
+    "nota": "divida pela corrente"
    }
   ],
   "visual": null,
@@ -1076,6 +1098,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

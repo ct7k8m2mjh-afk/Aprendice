@@ -323,45 +323,45 @@
    "pista": "Antes de pensar na água, descubra quanta corrente passa: a resistência interna também está no caminho.",
    "passos": [
     {
-     "faz": "Ache a corrente do circuito",
-     "conta": "i = E/(R + r) = 20/(4 + 1) = 20/5 = 4 A",
-     "porque": "A corrente atravessa o resistor de 4 Ω e a resistência interna de 1 Ω, em série.",
+     "faz": "Ache a corrente",
+     "conta": "i = E/(R + r) | i = 20/(4 + 1) = 4 A",
+     "porque": "A corrente passa pelo resistor R = 4 Ω e pela resistência interna r = 1 Ω, em série. Pela lei de Ohm, é a tensão total E = 20 V dividida pela soma delas.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a potência no resistor",
-     "conta": "P = R · i² = 4 · 4² = 4 · 16 = 64 W",
-     "porque": "Só a energia dissipada no resistor externo vai para a água; a parte perdida dentro da bateria fica fora.",
+     "conta": "P = R × i² | P = 4 × 4² = 64 W",
+     "porque": "Potência é a energia por segundo. Use só o R de 4 Ω, porque a água recebe só a energia do resistor.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a energia em 10 s",
-     "conta": "Q = P · Δt = 64 W · 10 s = 640 J",
-     "porque": "Watt é joule por segundo; em 10 s o resistor entrega 640 J.",
+     "conta": "Q = P × Δt | Q = 64 × 10 = 640 J",
+     "porque": "Watt é joule por segundo. Em 10 s, o resistor entrega 640 J.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a variação de temperatura",
-     "conta": "640 = 20 · 4 · Δθ → Δθ = 640/80 = 8 °C",
-     "porque": "O produto 20 · 4 = 80 passa para o outro lado dividindo: cada 80 J aquecem os 20 g em 1 °C.",
+     "faz": "Ache o aumento de temperatura",
+     "conta": "Q = m × c × Δθ | 640 = 20 × 4 × Δθ → 640 = 80 × Δθ → Δθ = 640/80 → Δθ = 8 °C",
+     "porque": "Essa é a fórmula do calor que muda a temperatura: massa de 20 g vezes calor específico c = 4 J/(g·°C) vezes o aumento Δθ.",
      "tipo": "calcular"
     },
     {
      "faz": "Some à temperatura inicial",
-     "conta": "θ_final = 25 + 8 = 33 °C",
-     "porque": "Δθ é o aumento; a água começou a 25 °C. Alternativa D.",
+     "conta": "θ = 25 + 8 = 33 °C",
+     "porque": "8 °C é só o aumento; a água começou em 25 °C. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a água chegaria a 33 °C.",
    "checagem": "Pela tensão nos terminais: U = E − r · i = 20 − 1 · 4 = 16 V, e P = U · i = 16 · 4 = 64 W, a mesma potência no resistor; 64 · 10/80 = 8 °C de aumento.",
    "erradas": {
-    "A": "Sai de usar a potência da resistência interna: r · i² = 1 · 16 = 16 W, 160 J em 10 s, Δθ = 160/80 = 2 °C e 27 °C.",
-    "B": "28 °C não confere: pediria Δθ = 3 °C, ou seja 240 J em 10 s (24 W), mas o resistor de 4 Ω dissipa 64 W.",
-    "C": "30 °C não confere: pediria Δθ = 5 °C, ou seja 400 J em 10 s (40 W), mas o resistor de 4 Ω dissipa 64 W.",
-    "E": "Sai de usar a potência total da bateria: E · i = 20 · 4 = 80 W, 800 J, Δθ = 800/80 = 10 °C e 35 °C; essa potência inclui a perdida dentro da bateria."
+    "A": "Sai de usar a potência da resistência interna: 1 × 4² = 16 W, que dão 160 J em 10 s. O aumento seria 160/80 = 2 °C, e a água iria a 27 °C.",
+    "B": "28 °C não confere: um aumento de 3 °C pede 80 × 3 = 240 J, ou 24 W em 10 s. O resistor dissipa 64 W. O engano comum é outro: esquecer r e usar 20/4 = 5 A.",
+    "C": "30 °C não confere: um aumento de 5 °C pede 80 × 5 = 400 J, ou 40 W em 10 s. O resistor dissipa 4 × 4² = 64 W, que dão 640 J e 8 °C.",
+    "E": "Sai de usar a potência total da bateria, 20 × 4 = 80 W: seriam 800 J e um aumento de 800/80 = 10 °C, até 35 °C. Essa potência inclui a parte perdida dentro da bateria."
    },
-   "armadilha": "Usar a potência total da bateria, E · i = 80 W, em vez da dissipada só no resistor, 64 W.",
+   "armadilha": "Usar a potência da bateria toda, 20 × 4 = 80 W, leva à E. A água recebe só a energia do resistor: 64 W.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura final de 20 g de água aquecidos pela energia do resistor de 4 Ω em 10 s.",
@@ -377,24 +377,40 @@
   ],
   "quadro": [
    {
+    "linha": "i = E/(R + r)",
+    "nota": "ache a corrente"
+   },
+   {
     "linha": "i = 20/(4 + 1) = 4 A",
-    "nota": "corrente com a resistência interna"
+    "nota": "ache a corrente"
    },
    {
-    "linha": "P = 4 · 4² = 64 W",
-    "nota": "potência só no resistor"
+    "linha": "P = R × i²",
+    "nota": "calcule a potência no resistor"
    },
    {
-    "linha": "Q = 64 · 10 = 640 J",
-    "nota": "energia em 10 s"
+    "linha": "P = 4 × 4² = 64 W",
+    "nota": "calcule a potência no resistor"
    },
    {
-    "linha": "640 = 20 · 4 · Δθ → Δθ = 640/80 = 8 °C",
-    "nota": "calor sensível"
+    "linha": "Q = P × Δt",
+    "nota": "calcule a energia em 10 s"
    },
    {
-    "linha": "25 + 8 = 33 °C",
-    "nota": "temperatura final"
+    "linha": "Q = 64 × 10 = 640 J",
+    "nota": "calcule a energia em 10 s"
+   },
+   {
+    "linha": "Q = m × c × Δθ",
+    "nota": "ache o aumento de temperatura"
+   },
+   {
+    "linha": "640 = 20 × 4 × Δθ → 640 = 80 × Δθ → Δθ = 640/80 → Δθ = 8 °C",
+    "nota": "ache o aumento de temperatura"
+   },
+   {
+    "linha": "θ = 25 + 8 = 33 °C",
+    "nota": "some à temperatura inicial"
    }
   ],
   "visual": null,
@@ -407,7 +423,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P69314019": {
   "n": "39",

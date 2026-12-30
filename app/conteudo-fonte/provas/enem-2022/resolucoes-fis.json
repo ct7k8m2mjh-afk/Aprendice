@@ -943,44 +943,44 @@
    "passos": [
     {
      "faz": "Ache a corrente do acidente",
-     "conta": "parada respiratória: de 20 mA até 100 mA",
-     "porque": "Leitura do quadro.",
+     "conta": "20 mA até 100 mA",
+     "porque": "No quadro da prova, essa é a faixa da parada respiratória, que a pessoa sofreu.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a tensão necessária",
-     "conta": "U = R · i: de 1 000 × 0,020 = 20 V a 1 000 × 0,100 = 100 V",
-     "porque": "Pele molhada: 1 kΩ.",
+     "faz": "Passe os dados para ampere e ohm",
+     "conta": "20 mA = 0,020 A | 100 mA = 0,100 A | R = 1 kΩ = 1 000 Ω",
+     "porque": "A fórmula pede ampere e ohm. Mili é a milésima parte; quilo é mil. A pele estava molhada: use 1 kΩ, não 500 kΩ.",
      "tipo": "calcular"
     },
     {
-     "faz": "Analise as associações",
-     "conta": "série (− com +): 12 + 12 = 24 V · paralelo: 12 V · oposição: 0 V",
-     "porque": "Só a série chega à faixa de 20 V a 100 V.",
+     "faz": "Calcule a tensão necessária",
+     "conta": "U = R × i | U = 1 000 × 0,020 = 20 V | U = 1 000 × 0,100 = 100 V",
+     "porque": "A lei de Ohm liga as três grandezas: tensão é resistência vezes corrente. A associação precisa dar entre 20 V e 100 V.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare as ligações das baterias",
+     "conta": "série: 12 + 12 = 24 V | paralelo: 12 V | oposição: 12 − 12 = 0 V",
+     "porque": "Série é o − de uma no + da outra: as tensões se somam. Paralelo é + com + e − com −, os dois pares ligados: continua 12 V. Oposição é uma contra a outra: elas se anulam.",
      "tipo": "comparar"
     },
     {
      "faz": "Confira a corrente",
-     "conta": "i = 24/1 000 = 0,024 A = 24 mA",
-     "porque": "Dentro da faixa de parada respiratória.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "figura A: baterias em série",
-     "porque": "O negativo da primeira está ligado ao positivo da segunda. É a alternativa A.",
+     "conta": "i = U/R | i = 24/1 000 = 0,024 A = 24 mA",
+     "porque": "24 mA está entre 20 mA e 100 mA. Só na figura A o − da primeira bateria está ligado ao + da segunda. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A: duas baterias em série dão 24 V; com 1 kΩ, a corrente é de 24 mA, na faixa da parada respiratória.",
    "checagem": "Com 12 V a corrente seria 12 mA, que o quadro classifica como aumento das contrações musculares, não parada respiratória.",
    "erradas": {
-    "B": "Na figura B os polos negativos estão ligados entre si: as baterias ficam em oposição, e a tensão entre A e B é nula.",
-    "C": "Na figura C os fios ligam negativo com negativo e positivo com positivo: paralelo, 12 V. A corrente seria 12 mA.",
-    "D": "Na figura D os polos positivos estão ligados entre si: baterias em oposição, tensão nula entre A e B.",
-    "E": "Na figura E cada ponto está ligado ao positivo de uma bateria e ao negativo da outra: as baterias se descarregam uma na outra, e a tensão entre A e B é praticamente nula."
+    "B": "Quem marca B vê as baterias em fila e soma 24 V sem olhar os sinais. O fio do meio liga − com −: uma empurra contra a outra, e a tensão entre A e B é 0 V.",
+    "C": "Quem marca C acha que duas baterias sempre somam. Aqui os fios ligam − com − e + com +: é paralelo, continua 12 V, e a corrente é 12/1 000 = 0,012 A = 12 mA, abaixo de 20 mA.",
+    "D": "Quem marca D vê as baterias em fila e soma 24 V sem olhar os sinais. O fio do meio liga + com +: as tensões se anulam, e entre A e B há 0 V.",
+    "E": "Quem marca E vê + ligado a − e pensa em série. Mas isso acontece nos dois lados: as baterias formam um anel, uma se descarrega na outra, e a tensão entre A e B é praticamente nula."
    },
-   "armadilha": "Achar que qualquer ligação de duas baterias dobra a tensão; só a ligação em série, de negativo com positivo, soma.",
+   "armadilha": "Achar que duas baterias sempre dão 24 V faz marcar a C. Ali elas estão em paralelo: continuam 12 V, e a corrente é só 12 mA.",
    "alerta": "",
    "essencial": {
     "pede": "a associação de baterias que causou a parada respiratória",
@@ -996,16 +996,52 @@
   ],
   "quadro": [
    {
-    "linha": "U = 1 000 × 0,020 = 20 V",
-    "nota": "tensão mínima para parada respiratória"
+    "linha": "20 mA até 100 mA",
+    "nota": "ache a corrente do acidente"
    },
    {
-    "linha": "12 + 12 = 24 V",
-    "nota": "duas baterias em série"
+    "linha": "20 mA = 0,020 A",
+    "nota": "passe os dados para ampere e ohm"
+   },
+   {
+    "linha": "100 mA = 0,100 A",
+    "nota": "passe os dados para ampere e ohm"
+   },
+   {
+    "linha": "R = 1 kΩ = 1 000 Ω",
+    "nota": "passe os dados para ampere e ohm"
+   },
+   {
+    "linha": "U = R × i",
+    "nota": "calcule a tensão necessária"
+   },
+   {
+    "linha": "U = 1 000 × 0,020 = 20 V",
+    "nota": "calcule a tensão necessária"
+   },
+   {
+    "linha": "U = 1 000 × 0,100 = 100 V",
+    "nota": "calcule a tensão necessária"
+   },
+   {
+    "linha": "série: 12 + 12 = 24 V",
+    "nota": "compare as ligações das baterias"
+   },
+   {
+    "linha": "paralelo: 12 V",
+    "nota": "compare as ligações das baterias"
+   },
+   {
+    "linha": "oposição: 12 − 12 = 0 V",
+    "nota": "compare as ligações das baterias"
+   },
+   {
+    "linha": "i = U/R",
+    "nota": "confira a corrente"
    },
    {
     "linha": "i = 24/1 000 = 0,024 A = 24 mA",
-    "nota": "corrente no corpo"
+    "nota": "confira a corrente"
    }
   ],
   "visual": {
@@ -1023,7 +1059,10 @@
    ],
    "data": "2026-11-11",
    "lote": "fis-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P52ff1e9f": {
   "n": "128",
@@ -1945,38 +1984,38 @@
    "passos": [
     {
      "faz": "Ache a resistência da lâmpada",
-     "conta": "R = U²/P → R = 4,5²/4,5 → R = 4,5 Ω",
-     "porque": "As especificações nominais dão a resistência da lâmpada, que se considera fixa.",
+     "conta": "P = U²/R → R = U²/P | R = 4,5²/4,5 = 4,5 Ω",
+     "porque": "Os dados 4,5 W e 4,5 V dizem como a lâmpada funciona. Potência é U × i, e i = U/R; por isso P = U²/R. A resistência vale mesmo com outra tensão.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as f.e.m. com sinal",
-     "conta": "ε = 1,5 + 1,5 − 1,5 → ε = 1,5 V",
-     "porque": "A pilha invertida empurra a corrente no sentido oposto e cancela uma das outras.",
+     "faz": "Some as tensões das pilhas com sinal",
+     "conta": "ε = 1,5 + 1,5 − 1,5 = 1,5 V",
+     "porque": "A força eletromotriz (f.e.m.) é a tensão que a pilha gera. A pilha invertida empurra ao contrário e anula uma das outras.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some todas as resistências internas",
-     "conta": "r = 3 × 0,5 → r = 1,5 Ω",
-     "porque": "A pilha invertida continua no circuito; sua resistência interna atrapalha a corrente do mesmo jeito.",
+     "faz": "Some as resistências internas",
+     "conta": "r = 3 × 0,5 = 1,5 Ω",
+     "porque": "A corrente passa pelas três pilhas, em série. Invertida ou não, cada uma tem 0,5 Ω no caminho.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a lei de Pouillet",
-     "conta": "i = 1,5/(4,5 + 1,5) → i = 1,5/6 → i = 0,25 A",
-     "porque": "A f.e.m. líquida dividida pela resistência total do circuito dá a corrente.",
+     "faz": "Calcule a corrente",
+     "conta": "i = ε/(R + r) | i = 1,5/(4,5 + 1,5) = 1,5/6 = 0,25 A",
+     "porque": "Pela lei de Ohm no circuito todo, a corrente é a tensão que sobra dividida pela resistência total. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 0,25 A.",
    "checagem": "Com as três pilhas certas: i = 4,5/(4,5 + 1,5) = 0,75 A. Inverter uma pilha corta a f.e.m. para um terço sem mudar a resistência total, então a corrente também cai para um terço: 0,75/3 = 0,25 A.",
    "erradas": {
-    "B": "Sai de esquecer as resistências internas: 1,5 V/4,5 Ω ≈ 0,33 A. As três pilhas, inclusive a invertida, somam 1,5 Ω.",
-    "C": "Sai de não descontar a pilha invertida: 4,5 V/(4,5 + 1,5) Ω = 0,75 A, que é a corrente com as pilhas na posição certa.",
-    "D": "Sai de usar a corrente nominal da lâmpada: 4,5 W/4,5 V = 1,00 A, como se ela recebesse os 4,5 V das especificações.",
-    "E": "1,33 A não confere: nem com 4,5 V e sem resistência interna a corrente passa de 4,5/4,5 = 1,00 A."
+    "B": "Sai de esquecer as resistências internas: 1,5/4,5 ≈ 0,33 A. As três pilhas, inclusive a invertida, somam 1,5 Ω.",
+    "C": "Sai de não descontar a pilha invertida: 4,5/(4,5 + 1,5) = 0,75 A, que é a corrente com as pilhas na posição certa.",
+    "D": "Sai de usar a corrente das especificações da lâmpada: 4,5/4,5 = 1,00 A, como se ela recebesse os 4,5 V. Com a pilha invertida e as perdas internas, ela recebe bem menos.",
+    "E": "Quem marca E esquece a pilha invertida e ainda vira a fração: faz 6/4,5 ≈ 1,33, resistência sobre tensão. A corrente é tensão sobre resistência, e a tensão é só 1,5 V: 1,5/6 = 0,25 A."
    },
-   "armadilha": "A pilha invertida subtrai a f.e.m., mas a resistência interna dela continua somando no circuito.",
+   "armadilha": "Descontar a pilha invertida e esquecer as resistências internas leva à B: 1,5/4,5 ≈ 0,33 A. As três pilhas somam 1,5 Ω.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente na lâmpada de 4,5 W e 4,5 V com uma das três pilhas invertida.",
@@ -1992,24 +2031,28 @@
   ],
   "quadro": [
    {
+    "linha": "P = U²/R → R = U²/P",
+    "nota": "ache a resistência da lâmpada"
+   },
+   {
     "linha": "R = 4,5²/4,5 = 4,5 Ω",
-    "nota": "resistência da lâmpada"
+    "nota": "ache a resistência da lâmpada"
    },
    {
     "linha": "ε = 1,5 + 1,5 − 1,5 = 1,5 V",
-    "nota": "a invertida subtrai"
+    "nota": "some as tensões das pilhas com sinal"
    },
    {
     "linha": "r = 3 × 0,5 = 1,5 Ω",
-    "nota": "todas as internas somam"
+    "nota": "some as resistências internas"
    },
    {
-    "linha": "i = 1,5/(4,5 + 1,5)",
-    "nota": "lei de Pouillet"
+    "linha": "i = ε/(R + r)",
+    "nota": "calcule a corrente"
    },
    {
-    "linha": "i = 1,5/6 = 0,25 A",
-    "nota": "corrente na lâmpada"
+    "linha": "i = 1,5/(4,5 + 1,5) = 1,5/6 = 0,25 A",
+    "nota": "calcule a corrente"
    }
   ],
   "visual": null,
@@ -2022,6 +2065,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

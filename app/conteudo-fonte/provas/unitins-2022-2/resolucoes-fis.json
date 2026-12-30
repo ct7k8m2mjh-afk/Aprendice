@@ -416,39 +416,39 @@
    "pista": "Quanto da fem de 2,0 V não chega à associação? Essa sobra cai na resistência interna.",
    "passos": [
     {
-     "faz": "Ache a corrente total no gerador",
-     "conta": "U = E − r · i → 1,0 = 2,0 − 0,20 · i → 0,20 · i = 1,0 → i = 1,0/0,20 = 5,0 A",
-     "porque": "A tensão perdida dentro do gerador (2,0 − 1,0 = 1,0 V) é a queda na resistência interna.",
+     "faz": "Ache a corrente total",
+     "conta": "U = E − r × i | 1,0 = 2,0 − 0,20 × i → 0,20 × i = 1,0 → i = 1,0/0,20 → i = 5,0 A",
+     "porque": "O gerador produz E = 2,0 V, mas o voltímetro lê U = 1,0 V. A diferença se perde na resistência interna, que a prova chama de R = 0,20 Ω e aqui é r.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule R1 pela potência",
-     "conta": "P1 = U²/R1 → R1 = U²/P1 → R1 = 1,0²/2,0 = 0,5 Ω",
-     "porque": "R1 está em paralelo, então recebe a mesma tensão de 1,0 V lida no voltímetro.",
+     "faz": "Ache R₁ pela potência",
+     "conta": "P = U²/R₁ → R₁ = U²/P | R₁ = 1,0²/2,0 = 0,5 Ω",
+     "porque": "R₁ está em paralelo com R₂ e com o voltímetro: recebe 1,0 V. Potência é U × i, e i = U/R₁; por isso P = U²/R₁. O enunciado dá P = 2,0 W.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a corrente em R2",
-     "conta": "i1 = 1,0/0,5 = 2,0 A → i2 = 5,0 − 2,0 = 3,0 A",
-     "porque": "A corrente total se divide entre os dois ramos do paralelo.",
+     "faz": "Ache a corrente em cada ramo",
+     "conta": "i₁ = U/R₁ | i₁ = 1,0/0,5 = 2,0 A | i₂ = i − i₁ | i₂ = 5,0 − 2,0 = 3,0 A",
+     "porque": "A corrente total se divide entre os dois resistores. O que não passa em R₁ passa em R₂.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule R2 e ligue à alternativa",
-     "conta": "R2 = U/i2 → R2 = 1,0/3,0 ≈ 0,33 Ω → alternativa D",
-     "porque": "Com a tensão do ramo e a sua corrente, a lei de Ohm dá R2; R1 = 0,5 Ω e R2 ≈ 0,33 Ω é a alternativa D.",
+     "faz": "Ache R₂",
+     "conta": "R₂ = U/i₂ | R₂ = 1,0/3,0 ≈ 0,33 Ω",
+     "porque": "R₂ também recebe 1,0 V. Pela lei de Ohm, resistência é tensão dividida por corrente. R₁ = 0,5 Ω e R₂ = 0,33 Ω: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — R1 = 0,5 Ω e R2 ≈ 0,33 Ω.",
    "checagem": "Equivalente do paralelo: (0,5 · 1/3)/(0,5 + 1/3) = 0,2 Ω. Somado à resistência interna, 0,2 + 0,2 = 0,4 Ω, e i = 2,0/0,4 = 5,0 A; a associação fica com 5,0 × 0,2 = 1,0 V, exatamente o que o voltímetro mostra.",
    "erradas": {
-    "A": "Não confere: com R1 = 0,14 Ω e 1,0 V, a potência seria 1,0²/0,14 ≈ 7,1 W, não 2,0 W.",
-    "B": "Não confere: R1 = 5 Ω com 1,0 V dissiparia 1,0²/5 = 0,2 W, dez vezes menos que 2,0 W.",
-    "C": "Inverte os valores: R1 = 0,33 Ω dissiparia 1,0²/(1/3) = 3,0 W, não 2,0 W; 0,33 Ω é o R2.",
-    "E": "Não confere: R1 = 0,14 Ω daria cerca de 7,1 W com 1,0 V, e a potência dada é 2,0 W."
+    "A": "Quem marca A soma as correntes em vez de subtrair, 5 + 2 = 7 A, acha 1/7 ≈ 0,14 Ω e põe em R₁. A corrente se divide: em R₂ passam 5 − 2 = 3 A. E R₁ sai da potência: 0,5 Ω.",
+    "B": "Quem marca B erra a vírgula de R₁, 1,0²/2,0 = 0,5 e não 5, e soma as correntes em R₂: 1/(5 + 2) ≈ 0,14. Em R₂ passa só o que sobra: 5 − 2 = 3 A.",
+    "C": "Quem marca C acha os dois valores certos e troca a ordem. Os 2,0 W são de R₁: 1,0²/0,5 = 2,0 W. Com 0,33 Ω, seriam 3,0 W.",
+    "E": "Quem marca E soma as correntes, 1/(5 + 2) ≈ 0,14 Ω, e ainda troca os resistores. O 0,5 Ω é R₁, que dissipa 2,0 W; em R₂ passam 5 − 2 = 3 A: 0,33 Ω."
    },
-   "armadilha": "Usar a fem de 2,0 V na associação: a tensão nos resistores é a do voltímetro (1,0 V), porque metade da fem se perde dentro do gerador.",
+   "armadilha": "Achar 0,5 Ω e 0,33 Ω e trocar a ordem leva à C. A potência de 2,0 W foi dada para R₁, então R₁ é o de 0,5 Ω.",
    "alerta": "O enunciado chama a resistência interna do gerador de R (0,20 Ω), a mesma letra dos resistores; na resolução ela é tratada como r para não confundir.",
    "essencial": {
     "pede": "Os valores de R1 e R2 em paralelo ligados a um gerador de 2,0 V e 0,20 Ω, com 1,0 V na associação e 2,0 W em R1.",
@@ -464,24 +464,44 @@
   ],
   "quadro": [
    {
-    "linha": "1,0 = 2,0 − 0,20 · i",
-    "nota": "equação do gerador"
+    "linha": "U = E − r × i",
+    "nota": "ache a corrente total"
    },
    {
-    "linha": "0,20 · i = 1,0 → i = 5,0 A",
-    "nota": "isola i: o 0,20 vai dividindo"
+    "linha": "1,0 = 2,0 − 0,20 × i → 0,20 × i = 1,0 → i = 1,0/0,20 → i = 5,0 A",
+    "nota": "ache a corrente total"
    },
    {
-    "linha": "R1 = 1,0²/2,0 = 0,5 Ω",
-    "nota": "R = U²/P"
+    "linha": "P = U²/R₁ → R₁ = U²/P",
+    "nota": "ache R₁ pela potência"
    },
    {
-    "linha": "i2 = 5,0 − 1,0/0,5 = 3,0 A",
-    "nota": "corrente que sobra para R2"
+    "linha": "R₁ = 1,0²/2,0 = 0,5 Ω",
+    "nota": "ache R₁ pela potência"
    },
    {
-    "linha": "R2 = 1,0/3,0 ≈ 0,33 Ω",
-    "nota": "lei de Ohm no ramo"
+    "linha": "i₁ = U/R₁",
+    "nota": "ache a corrente em cada ramo"
+   },
+   {
+    "linha": "i₁ = 1,0/0,5 = 2,0 A",
+    "nota": "ache a corrente em cada ramo"
+   },
+   {
+    "linha": "i₂ = i − i₁",
+    "nota": "ache a corrente em cada ramo"
+   },
+   {
+    "linha": "i₂ = 5,0 − 2,0 = 3,0 A",
+    "nota": "ache a corrente em cada ramo"
+   },
+   {
+    "linha": "R₂ = U/i₂",
+    "nota": "ache R₂"
+   },
+   {
+    "linha": "R₂ = 1,0/3,0 ≈ 0,33 Ω",
+    "nota": "ache R₂"
    }
   ],
   "visual": null,
@@ -494,7 +514,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbe492471": {
   "n": "5",

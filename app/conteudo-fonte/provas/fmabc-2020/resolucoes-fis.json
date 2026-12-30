@@ -976,39 +976,39 @@
    "pista": "Procure no gráfico um ponto em que a curva passa exatamente num cruzamento da grade.",
    "passos": [
     {
-     "faz": "Leia um ponto exato do gráfico",
+     "faz": "Leia um ponto do gráfico",
      "conta": "R = 1,0 Ω | i = 8,0 A",
-     "porque": "Em R = 1,0 Ω a curva passa exatamente na linha de 8,0 A.",
+     "porque": "Escolha um ponto em que a curva cruza a grade. Em R = 1,0 Ω ela passa na linha de 8,0 A.",
      "tipo": "localizar"
     },
     {
-     "faz": "Aplique a lei de Pouillet",
-     "conta": "8,0 = 12/(1,0 + r) → 1,0 + r = 12/8,0 = 1,5",
-     "porque": "A corrente é a força eletromotriz dividida pela resistência total da malha.",
+     "faz": "Escreva a corrente do circuito",
+     "conta": "i = ε/(R + r) → R + r = ε/i",
+     "porque": "A força eletromotriz ε é a tensão total do gerador. R e a resistência interna r estão em série: as resistências se somam. Pela lei de Ohm, corrente é tensão dividida por resistência.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Substitua os valores",
+     "conta": "1,0 + r = 12/8,0 → 1,0 + r = 1,5",
+     "porque": "ε = 12 V está no enunciado; R e i vieram do gráfico.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole a resistência interna",
+     "faz": "Isole r",
      "conta": "r = 1,5 − 1,0 → r = 0,5 Ω",
-     "porque": "O 1,0 Ω do resistor passa subtraindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "r = 0,5 Ω",
-     "porque": "É a resistência interna do gerador.",
+     "porque": "O 1,0 Ω do resistor passa subtraindo. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 0,5 Ω.",
    "checagem": "Outro ponto do gráfico: com r = 0,5 Ω, em R = 2,0 Ω a corrente seria 12/2,5 = 4,8 A, que é onde a curva passa; e em R = 0,5 Ω daria 12 A, o começo da curva.",
    "erradas": {
-    "A": "Não confere: com r = 0,6 Ω, em R = 1,0 Ω a corrente seria 12/1,6 = 7,5 A, e o gráfico marca 8,0 A.",
-    "B": "Não confere: com r = 0,2 Ω, em R = 1,0 Ω a corrente seria 12/1,2 = 10 A, e o gráfico marca 8,0 A.",
-    "C": "Não confere: com r = 0,7 Ω, em R = 1,0 Ω a corrente seria 12/1,7 ≈ 7,1 A, e o gráfico marca 8,0 A.",
+    "A": "Quem marca A lê entre as linhas, 7,5 A em R = 1,0 Ω: 12/7,5 = 1,6, e sobra r = 0,6 Ω. A curva passa exatamente em 8,0 A: 12/8 = 1,5, e r = 0,5 Ω.",
+    "B": "Quem marca B lê a marca de cima, 10 A, em R = 1,0 Ω: 12/10 = 1,2, e sobra r = 0,2 Ω. A curva passa em 8,0 A: 12/8 = 1,5, e r = 0,5 Ω.",
+    "C": "Quem marca C lê um quadradinho a menos, 7 A em R = 1,0 Ω: 12/7 ≈ 1,7, e sobra r = 0,7 Ω. A curva passa em 8,0 A: 12/8 = 1,5, e r = 0,5 Ω.",
     "E": "Não confere: com r = 0,8 Ω, em R = 1,0 Ω a corrente seria 12/1,8 ≈ 6,7 A, e o gráfico marca 8,0 A."
    },
-   "armadilha": "Usar i = ε/R e esquecer a resistência interna somada à externa.",
+   "armadilha": "Ler a grade com um quadradinho a menos leva à C: 7 A em R = 1,0 Ω dá 12/7 ≈ 1,7 e r = 0,7 Ω. Cada divisão do eixo i vale 1 A.",
    "alerta": "",
    "essencial": {
     "pede": "a resistência interna do gerador",
@@ -1024,16 +1024,24 @@
   ],
   "quadro": [
    {
-    "linha": "8,0 = 12/(1,0 + r)",
-    "nota": "ponto R = 1,0 Ω, i = 8,0 A"
+    "linha": "R = 1,0 Ω",
+    "nota": "leia um ponto do gráfico"
    },
    {
-    "linha": "1,0 + r = 12/8,0 = 1,5",
-    "nota": "resistência total"
+    "linha": "i = 8,0 A",
+    "nota": "leia um ponto do gráfico"
    },
    {
-    "linha": "r = 1,5 − 1,0 = 0,5 Ω",
-    "nota": "o 1,0 passa subtraindo"
+    "linha": "i = ε/(R + r) → R + r = ε/i",
+    "nota": "escreva a corrente do circuito"
+   },
+   {
+    "linha": "1,0 + r = 12/8,0 → 1,0 + r = 1,5",
+    "nota": "substitua os valores"
+   },
+   {
+    "linha": "r = 1,5 − 1,0 → r = 0,5 Ω",
+    "nota": "isole r"
    }
   ],
   "visual": null,
@@ -1046,7 +1054,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P63d352a8": {
   "n": "55",

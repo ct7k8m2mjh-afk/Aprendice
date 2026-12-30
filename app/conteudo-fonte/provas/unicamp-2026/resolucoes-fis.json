@@ -713,32 +713,32 @@
    "pista": "A tensão nos terminais é menor que 3,6 V. Por quê?",
    "passos": [
     {
-     "faz": "Corrente",
-     "conta": "i = 3,6/(1,2 + 6,0) = 0,5 A",
-     "porque": "Série.",
+     "faz": "Some as resistências",
+     "conta": "R_total = R_b + R | R_total = 1,2 + 6,0 = 7,2 Ω",
+     "porque": "A resistência interna da bateria, R_b, e o aparelho, R, estão em série, no mesmo caminho: as resistências se somam. Os valores estão na figura.",
      "tipo": "calcular"
     },
     {
-     "faz": "Leitura",
-     "conta": "U = 6,0 × 0,5 = 3,0 V",
-     "porque": "Tensão em R.",
+     "faz": "Calcule a corrente",
+     "conta": "i = U_b/R_total | i = 3,6/7,2 = 0,5 A",
+     "porque": "Pela lei de Ohm, a corrente é a tensão da fonte, U_b = 3,6 V, dividida pela resistência do circuito todo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Marque",
-     "conta": "3,0 V",
-     "porque": "É a alternativa B.",
+     "faz": "Calcule a leitura do voltímetro",
+     "conta": "U = R × i | U = 6,0 × 0,5 = 3,0 V",
+     "porque": "O voltímetro está ligado nas pontas de R: ele mede a tensão só desse resistor. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3,0 V.",
    "checagem": "Pela equação do gerador: U = U_b − R_b × i = 3,6 − 1,2 × 0,5 = 3,0 V.",
    "erradas": {
-    "A": "Sai de dar a queda na resistência interna: 1,2 × 0,5 = 0,6 V.",
-    "C": "Sai de esquecer a resistência interna e dar a tensão ideal da bateria: 3,6 V.",
-    "D": "Quem marca D inverte a fração e faz 3,6 × 7,2/6,0 = 4,32 V. O voltímetro mede só a parte que fica em R: 3,6 × 6,0/7,2 = 3,0 V. Rb fica com o resto, então nunca passa de 3,6 V."
+    "A": "Quem marca A calcula a tensão no resistor errado: 1,2 × 0,5 = 0,6 V é o que fica em R_b, dentro da bateria. O voltímetro está ligado em R: 6,0 × 0,5 = 3,0 V.",
+    "C": "Quem marca C acha que o voltímetro lê a tensão da fonte, 3,6 V. Isso só vale sem corrente. Com 0,5 A passando, 0,6 V ficam em R_b, e sobram 3,0 V.",
+    "D": "Quem marca D inverte a fração e faz (3,6 × 7,2)/6,0 = 4,32 V. O voltímetro mede só a parte que fica em R: (3,6 × 6,0)/7,2 = 3,0 V. R_b fica com o resto, então a leitura nunca passa de 3,6 V."
    },
-   "armadilha": "Esquecer a queda na resistência interna.",
+   "armadilha": "Responder a tensão da fonte, 3,6 V, leva à C. Uma parte dela, 0,6 V, fica na resistência interna; o voltímetro lê o que sobra em R.",
    "alerta": "",
    "essencial": {
     "pede": "A leitura do voltímetro.",
@@ -754,12 +754,28 @@
   ],
   "quadro": [
    {
+    "linha": "R_total = R_b + R",
+    "nota": "some as resistências"
+   },
+   {
+    "linha": "R_total = 1,2 + 6,0 = 7,2 Ω",
+    "nota": "some as resistências"
+   },
+   {
+    "linha": "i = U_b/R_total",
+    "nota": "calcule a corrente"
+   },
+   {
     "linha": "i = 3,6/7,2 = 0,5 A",
-    "nota": "corrente"
+    "nota": "calcule a corrente"
+   },
+   {
+    "linha": "U = R × i",
+    "nota": "calcule a leitura do voltímetro"
    },
    {
     "linha": "U = 6,0 × 0,5 = 3,0 V",
-    "nota": "B"
+    "nota": "calcule a leitura do voltímetro"
    }
   ],
   "visual": null,
@@ -772,6 +788,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -503,39 +503,39 @@
    "pista": "Comece pelo resistor externo: você conhece a ddp nele e a resistência dele.",
    "passos": [
     {
-     "faz": "Calcule a corrente pelo resistor externo",
-     "conta": "i = U/R → i = 10/2 = 5 A",
-     "porque": "O voltímetro ideal não desvia corrente; a ddp de 10 V está toda sobre R = 2 Ω.",
+     "faz": "Calcule a corrente no resistor",
+     "conta": "i = U/R | i = 10/2 = 5 A",
+     "porque": "Pela lei de Ohm, corrente é tensão dividida por resistência. O voltímetro em A e B mede a tensão que chega a R = 2 Ω: U = 10 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva a equação do gerador",
-     "conta": "U = ε − r · i → 10 = 12 − r · 5",
-     "porque": "A bateria perde na resistência interna a diferença entre a fem e a ddp nos terminais.",
-     "tipo": "calcular"
+     "faz": "Escreva a equação da bateria",
+     "conta": "U = ε − r × i | 10 = 12 − r × 5",
+     "porque": "ε = 12 V é a força eletromotriz, a tensão total da bateria. Uma parte, r × i, se perde na resistência interna r, por onde passa a mesma corrente de 5 A.",
+     "tipo": "localizar"
     },
     {
      "faz": "Isole r",
-     "conta": "r · 5 = 12 − 10 → r = 2/5 = 0,4 Ω",
-     "porque": "O termo r · 5 passa para um lado e o 10 para o outro; depois o 5 passa dividindo.",
+     "conta": "r × 5 = 12 − 10 → r × 5 = 2 → r = 2/5 → r = 0,4 Ω",
+     "porque": "São 2 V perdidos dentro da bateria. O 5 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta para miliohm e conclua",
-     "conta": "0,4 Ω × 1000 = 400 mΩ",
-     "porque": "As alternativas estão em mΩ. É a alternativa C.",
+     "faz": "Passe para miliohm",
+     "conta": "0,4 × 1 000 = 400 mΩ",
+     "porque": "Mili é a milésima parte: 1 Ω tem 1 000 mΩ. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 400 mΩ.",
    "checagem": "Substitua de volta: com r = 0,4 Ω, a resistência total é 2 + 0,4 = 2,4 Ω, a corrente é 12/2,4 = 5 A e a ddp em R é 5 × 2 = 10 V, exatamente o que o voltímetro marcou.",
    "erradas": {
-    "A": "100 mΩ não confere: com r = 0,1 Ω, i = 12/2,1 ≈ 5,71 A e o voltímetro marcaria 2 × 5,71 ≈ 11,43 V, não 10 V.",
-    "B": "300 mΩ não confere: com r = 0,3 Ω, i = 12/2,3 ≈ 5,22 A e a leitura seria ≈ 10,43 V, não 10 V.",
-    "D": "500 mΩ não confere: com r = 0,5 Ω, i = 12/2,5 = 4,8 A e a leitura seria 9,6 V, não 10 V.",
-    "E": "600 mΩ não confere: com r = 0,6 Ω, i = 12/2,6 ≈ 4,62 A e a leitura seria ≈ 9,23 V, não 10 V."
+    "A": "Quem marca A multiplica em vez de dividir ao achar a corrente: 10 × 2 = 20 A, e 2/20 = 0,1 Ω. A lei de Ohm dá 10/2 = 5 A, e r = 2/5 = 0,4 Ω.",
+    "B": "Quem marca B usa os 12 V para achar a corrente, 12/2 = 6 A, e faz 2/6 ≈ 0,33 Ω, perto de 300 mΩ. No resistor chegam 10 V: a corrente é 5 A, e r = 2/5 = 0,4 Ω.",
+    "D": "Quem marca D divide a corrente pela tensão, 5/10 = 0,5. Resistência é tensão sobre corrente, e a tensão que fica dentro da bateria é 12 − 10 = 2 V: 2/5 = 0,4 Ω.",
+    "E": "600 mΩ não confere: a corrente seria 12/(2 + 0,6) ≈ 4,6 A, e o voltímetro marcaria 2 × 4,6 = 9,2 V, não 10 V. O engano comum é outro: usar 12/2 = 6 A como corrente."
    },
-   "armadilha": "Achar que o voltímetro em A e B mede a fem de 12 V: ele mede a ddp nos terminais, que já desconta a queda na resistência interna.",
+   "armadilha": "Calcular a corrente com os 12 V da bateria, 12/2 = 6 A, leva para perto da B: 2/6 ≈ 0,33 Ω. No resistor chegam só 10 V.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência interna da bateria, sabendo que a ddp nos terminais com R = 2 Ω é 10 V.",
@@ -551,20 +551,28 @@
   ],
   "quadro": [
    {
+    "linha": "i = U/R",
+    "nota": "calcule a corrente no resistor"
+   },
+   {
     "linha": "i = 10/2 = 5 A",
-    "nota": "corrente no resistor externo"
+    "nota": "calcule a corrente no resistor"
    },
    {
-    "linha": "10 = 12 − r · 5",
-    "nota": "U = ε − r · i"
+    "linha": "U = ε − r × i",
+    "nota": "escreva a equação da bateria"
    },
    {
-    "linha": "r · 5 = 2",
-    "nota": "o termo com r e o 10 trocam de lado"
+    "linha": "10 = 12 − r × 5",
+    "nota": "escreva a equação da bateria"
    },
    {
-    "linha": "r = 2/5 = 0,4 Ω = 400 mΩ",
-    "nota": "o 5 passa dividindo; Ω para mΩ"
+    "linha": "r × 5 = 12 − 10 → r × 5 = 2 → r = 2/5 → r = 0,4 Ω",
+    "nota": "isole r"
+   },
+   {
+    "linha": "0,4 × 1 000 = 400 mΩ",
+    "nota": "passe para miliohm"
    }
   ],
   "visual": null,
@@ -582,7 +590,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P207eeec4": {
   "n": "48",
