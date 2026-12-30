@@ -15,9 +15,9 @@ segundo professor só com sinal de risco → corretor (`.correcoes.json`; `aplic
 (`.conferencia.json`) → `final` → `aplica` → `registra` → leigo novo nas que falharam (até 3 tentativas) → commit.
 Crítico de tela (`sonnet`) por conteúdo.
 
-CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18): correções
-aplicadas nos arquivos-fonte, auditor em curso (`trabalho/<lote>aud.*`), depois conferente, registra, leigo 2–3 e commit.
-H02.5 (37): professor feito; 3 questões com professor às cegas (Pb7e64c43, P55587e73, P25144b6a); falta corretor.
+CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18) fechados
+(auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
+H02.5 (37): professor feito; 3 questões com professor às cegas (Pb7e64c43, P55587e73, P25144b6a); corretor em curso. H02.6 (48, 4 lotes): professor e leigo em curso.
 Depois: H02.6 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
 -2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
