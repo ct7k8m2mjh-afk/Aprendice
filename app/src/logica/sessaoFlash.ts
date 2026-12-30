@@ -6,7 +6,7 @@
  */
 import type { Flashcard, MateriaId } from '../dados/tipos';
 import type { FlashRec } from '../estado/tipos';
-import { flashVencido } from './revisao';
+import { flashVencido, iniDia } from './revisao';
 import { propostaAtual } from './proposta';
 
 export const N_SESSAO_FLASH = 20;
@@ -44,16 +44,28 @@ export function montaRodadaFlash(materias: { m: MateriaId; cartoes: Pick<Flashca
   return out;
 }
 
-export interface ResumoBaralho<T> { total: number; venc: number; novos: number; /** na memória: 2 acertos espaçados ou mais e fora da hora de rever */ firmes: number; /** quantos entram na próxima sessão */ sessao: number; /** o cartão que abre a sessão */ primeiro?: T }
+/** A fila do treino extra (tudo em dia): primeiro os que voltam antes; os que o aluno já respondeu hoje vão para o fim, para
+ *  um treino depois do outro trazer cartões diferentes. */
+export function filaTreino<T extends Pick<Flashcard, 'id'>>(cartoes: T[], flash: Record<string, FlashRec | undefined>, agora = Date.now()): T[] {
+  const hoje = iniDia(agora);
+  const ult = (c: T) => { const h = flash[c.id]?.hist; return h?.length ? h[h.length - 1].ts : 0; };
+  return [...cartoes].sort((a, b) => {
+    const ha = ult(a) >= hoje, hb = ult(b) >= hoje;
+    return ha !== hb ? (ha ? 1 : -1) : ha ? ult(a) - ult(b) : (flash[a.id]?.vence || 0) - (flash[b.id]?.vence || 0);
+  });
+}
+
+export interface ResumoBaralho<T> { total: number; venc: number; novos: number; /** na memória: 2 acertos espaçados ou mais e fora da hora de rever */ firmes: number; /** quantos entram na próxima sessão */ sessao: number; /** o cartão que abre a sessão */ primeiro?: T; /** quando volta o próximo cartão já visto */ volta?: number }
 /** O baralho de uma matéria ou de um tema: quantos estão para rever, quantos são novos, quantos já estão na memória, e o
  *  cartão que abre a próxima sessão, pela mesma regra dela: só os vencidos, se houver; senão, os novos. Com tudo em dia,
- *  o primeiro é o que volta antes (só para a capa ter desenho). */
+ *  o primeiro é o do treino extra (filaTreino). */
 export function resumoBaralho<T extends Pick<Flashcard, 'id' | 'peso'>>(cartoes: T[], flash: Record<string, FlashRec | undefined>, agora = Date.now(), n = N_SESSAO_FLASH): ResumoBaralho<T> {
   const { venc, novos } = vencidosENovos(cartoes, flash, agora);
   const fila = venc.length ? venc : novos;
   const firmes = cartoes.filter((c) => (flash[c.id]?.etapa || 0) >= 2 && !flashVencido(flash[c.id], agora)).length;
-  const primeiro = fila[0] ?? [...cartoes].sort((a, b) => (flash[a.id]?.vence || 0) - (flash[b.id]?.vence || 0))[0];
-  return { total: cartoes.length, venc: venc.length, novos: novos.length, firmes, sessao: Math.min(n, fila.length), primeiro };
+  const primeiro = fila[0] ?? filaTreino(cartoes, flash, agora)[0];
+  const datas = cartoes.map((c) => flash[c.id]).filter((x) => x?.hist?.length).map((x) => x!.vence);
+  return { total: cartoes.length, venc: venc.length, novos: novos.length, firmes, sessao: Math.min(n, fila.length), primeiro, volta: datas.length ? Math.min(...datas) : undefined };
 }
 
 /** Quantos cartões cada matéria tem para hoje (vencidos + novos). */

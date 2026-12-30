@@ -20,6 +20,7 @@ import { resumoBaralho, type ResumoBaralho } from '../logica/sessaoFlash';
    clicar já começa. Ao começar, a carta clicada cresce e vira o primeiro cartão da sessão. */
 
 type Tema = { id: string; nome: string };
+type So = '' | 'venc' | 'treino';
 
 function cores(m: MateriaId): CSSProperties {
   const p = (infoMateria(m) || MATERIAS[0]).paleta, pr = principalSuave(m, p.principal);
@@ -84,10 +85,11 @@ function esqueceVolta() { try { sessionStorage.removeItem(CHAVE_VOLTA); } catch 
 /** quantas cartas aparecem atrás da primeira no montinho do tema */
 const atras = (n: number) => (n <= 1 ? 0 : n <= 3 ? 1 : n <= 7 ? 2 : 3);
 
-export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, voltando, aoComecar }: {
+export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, voltando, treinar = false, aoComecar }: {
   m: MateriaId; /** os cartões que o aluno não tirou */ cartoes: Flashcard[]; flash: Record<string, FlashRec | undefined>; temas: Tema[];
   /** "O próximo cartão que você já viu volta amanhã." */ volta: string; ocultos: number; /** o aluno está saindo de uma sessão (Voltar da tela ou do navegador) */ voltando: boolean;
-  /** começa a sessão (do tema, ou da matéria toda); soVenc: só os que estão para rever */ aoComecar: (mod: string, soVenc: boolean) => void;
+  /** começa a sessão (do tema, ou da matéria toda); so: só os que estão para rever, ou o treino extra */ aoComecar: (mod: string, so: So) => void;
+  /** com tudo em dia, a capa e os temas oferecem o treino extra (proposta de 30/12/2026) */ treinar?: boolean;
 }) {
   const tudo = useMemo(() => resumoBaralho(cartoes, flash), [cartoes, flash]);
   const montes = useMemo(() => temas.map((t) => ({ t, r: resumoBaralho(cartoes.filter((c) => c.mod === t.id), flash) })).filter((x) => x.r.total), [cartoes, flash, temas]);
@@ -110,8 +112,10 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
     }, 80);
     return () => clearTimeout(t);
   }, [m]); // eslint-disable-line react-hooks/exhaustive-deps
-  const comeca = (carta: HTMLElement | null, mod: string, soVenc: boolean) => { guardaVolta(m, mod); comecaCom(carta, () => aoComecar(mod, soVenc)); };
-  const comecaTudo = () => { if (n) comeca(raiz.current?.querySelector<HTMLElement>('.bar-capa') || null, '', tudo.venc > 0); };
+  const comeca = (carta: HTMLElement | null, mod: string, so: So) => { guardaVolta(m, mod); comecaCom(carta, () => aoComecar(mod, so)); };
+  const soDe = (r: ResumoBaralho<Flashcard>): So => (r.venc ? 'venc' : r.novos ? '' : 'treino');
+  const abre = n > 0 || treinar;
+  const comecaTudo = () => { if (abre) comeca(raiz.current?.querySelector<HTMLElement>('.bar-capa') || null, '', soDe(tudo)); };
   return (
     <div className="bar" style={estilo} ref={raiz}>
       <svg className="ffim-fio" aria-hidden focusable="false">
@@ -132,7 +136,7 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
       <section className="bar-mesa" aria-labelledby="bar-tit">
         {[3, 2, 1].map((k) => <i key={k} className={`bar-lq bar-lq-${k}`} aria-hidden />)}
         {/* o cartão inteiro começa, com o mouse; no teclado e no leitor de tela, o botão */}
-        <div className={'bar-capa' + (n ? ' bar-viva' : '')} onClick={comecaTudo}>
+        <div className={'bar-capa' + (abre ? ' bar-viva' : '')} onClick={comecaTudo}>
           <DesCapa m={m} c={tudo.primeiro} />
           <div className="bar-lado">
             <h1 id="bar-tit" tabIndex={-1}>Flashcards</h1>
@@ -147,7 +151,8 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
                   <Icone nome="cartas" />{tudo.venc ? 'Revisar agora' : 'Começar'}
                 </button>
               )}
-              <p className="bar-det num">{!n ? volta
+              {!n && treinar && <button type="button" className="btn bar-comecar bar-treinar" onClick={(e) => { e.stopPropagation(); comecaTudo(); }}><Icone nome="cartas" />Treinar mesmo assim</button>}
+              <p className="bar-det num">{!n ? (treinar && tudo.volta ? <>O próximo cartão volta {emDias(tudo.volta)}.<br />Acertar não muda essa data.</> : volta)
                 : novato ? <>{espera > n ? `${n} por vez. ` : ''}Você escreve a resposta em uma palavra.</>
                 : [espera > n && `${n} por vez`, tudo.venc > 0 && tudo.novos > 0 && `Depois, ${plural(tudo.novos, 'novo', 'novos')}`].filter(Boolean).join('. ')}</p>
             </div>
@@ -159,7 +164,7 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
         <section className="bar-temas" aria-labelledby="bar-tem">
           <div className="bar-cab"><h2 id="bar-tem">{n ? 'Escolha um tema' : 'Temas'}</h2><span className="bar-legenda num"><i className="bar-fios" aria-hidden><i style={{ width: `${(tudo.firmes / tudo.total) * 100}%` }} /></i>{tudo.firmes} de {tudo.total} na memória</span></div>
           <ul style={{ '--cols': colunasBaralho(montes.length) } as CSSProperties}>
-            {montes.map(({ t, r }, i) => <li key={t.id}><Monte m={m} nome={t.nome} r={r} i={i} mod={t.id} volta={r.primeiro ? flash[r.primeiro.id]?.vence : undefined} aoComecar={(el) => comeca(el, t.id, r.venc > 0)} /></li>)}
+            {montes.map(({ t, r }, i) => <li key={t.id}><Monte m={m} nome={t.nome} r={r} i={i} mod={t.id} volta={r.volta} treinar={treinar} aoComecar={(el) => comeca(el, t.id, soDe(r))} /></li>)}
           </ul>
         </section>
       )}
@@ -168,17 +173,18 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
   );
 }
 
-function Monte({ m, nome, mod, r, i, volta, aoComecar }: { m: MateriaId; nome: string; mod: string; r: ResumoBaralho<Flashcard>; i: number; /** com tudo em dia: quando volta o próximo */ volta?: number; aoComecar: (carta: HTMLElement | null) => void }) {
+function Monte({ m, nome, mod, r, i, volta, treinar, aoComecar }: { m: MateriaId; nome: string; mod: string; r: ResumoBaralho<Flashcard>; i: number; /** com tudo em dia: quando volta o próximo */ volta?: number; treinar: boolean; aoComecar: (carta: HTMLElement | null) => void }) {
+  const treino = treinar && !r.sessao;
   const estado = r.venc ? `${r.venc} para rever` : r.novos ? plural(r.novos, 'novo', 'novos') : volta ? `volta ${emDias(volta)}` : 'em dia';
   return (
-    <button type="button" className={'bar-monte' + (r.venc ? ' bar-venc' : r.novos ? '' : ' bar-emdia')} disabled={!r.sessao} data-mod={mod} onClick={(e) => aoComecar(e.currentTarget.querySelector<HTMLElement>('.bar-carta'))}>
+    <button type="button" className={'bar-monte' + (r.venc ? ' bar-venc' : r.novos ? '' : ' bar-emdia') + (treino ? ' bar-extra' : '')} disabled={!r.sessao && !treinar} data-mod={mod} onClick={(e) => aoComecar(e.currentTarget.querySelector<HTMLElement>('.bar-carta'))}>
       <span className="bar-pilha" aria-hidden>
         {Array.from({ length: atras(r.total) }, (_, k) => <i key={k} className={`bar-tras bar-tras-${k + 1}`} />)}
         <span className="bar-carta"><Des m={m} c={r.primeiro} cedo={i < 8} /></span>
       </span>
       <i className="bar-fios" aria-hidden><i style={{ width: `${(r.firmes / r.total) * 100}%` }} /></i>
       <b>{nomeInteiro(nome)}</b>
-      <small className="num"><span className={r.sessao ? undefined : 'sr'}>{plural(r.total, 'cartão', 'cartões')}</span><span className="bar-est">{r.sessao ? null : <Icone nome="check" tam={14} />}{estado}</span><span className="sr">{r.firmes} na memória</span></small>
+      <small className="num"><span className={r.sessao ? undefined : 'sr'}>{plural(r.total, 'cartão', 'cartões')}</span><span className="bar-est">{r.sessao ? null : <Icone nome="check" tam={14} />}{estado}</span>{treino && <span className="bar-est bar-vai-treinar">Treinar mesmo assim</span>}<span className="sr">{r.firmes} na memória</span></small>
     </button>
   );
 }

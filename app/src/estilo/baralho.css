@@ -73,6 +73,17 @@
 .bar-est { display: inline-flex; align-items: center; gap: 4px; }
 .bar-venc .bar-est { font-weight: 700; color: var(--t-texto); }
 .bar-emdia { cursor: default; }
+/* treino extra, com tudo em dia: na capa, um botão só de contorno (é opcional); no tema, a linha da data vira o convite
+   quando o mouse ou o foco chega, no mesmo lugar */
+.bar .bar-treinar { background: transparent; color: var(--kt); box-shadow: inset 0 0 0 calc(1.75px * var(--fk)) var(--kt); }
+.bar .bar-treinar:hover, [data-theme='dark'] .bar .bar-treinar:hover { filter: none; background: var(--kt); color: var(--k); }
+.bar-extra { cursor: pointer; }
+.bar-extra small { display: grid; }
+.bar-extra .bar-est { grid-area: 1 / 1; white-space: nowrap; }
+.bar-vai-treinar { font-weight: 700; color: var(--t-texto); opacity: 0; }
+.bar-extra:focus-visible .bar-est { opacity: 0; }
+.bar-extra:focus-visible .bar-vai-treinar { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .bar-extra:hover .bar-est { opacity: 0; } .bar-extra:hover .bar-vai-treinar { opacity: 1; } }
 .bar-fios { display: block; /* logo abaixo do montinho: fica na mesma altura em toda a fileira, com nome curto ou comprido */
   height: calc(4px * var(--fk)); margin: calc(15px * var(--fk)) 0 calc(9px * var(--fk)); border-radius: 99px; background: color-mix(in srgb, var(--tinta) 11%, transparent); overflow: hidden; }
 .bar-fios > i { display: block; height: 100%; border-radius: 99px; background: var(--t-texto); }

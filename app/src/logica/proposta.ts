@@ -14,6 +14,8 @@
  */
 export interface Proposta {
   carta?: string;
+  /** treinar=1: "Treinar mesmo assim" na tela Flashcards da matéria com tudo em dia (proposta de 30/12/2026) */
+  treinar?: boolean;
 }
 
 /** Lê as chaves de proposta de um texto de busca ("?a=1&b=2", "a=1&b=2") ou de um hash inteiro ("#/rota?a=1"). */
@@ -24,6 +26,7 @@ export function lePropostaDe(texto: string | null | undefined): Proposta {
   const out: Proposta = {};
   const carta = p.get('carta');
   if (carta && /^[a-z]{2,4}-[a-z0-9-]{1,40}$/.test(carta)) out.carta = carta;
+  if (p.get('treinar') === '1') out.treinar = true;
   return out;
 }
 

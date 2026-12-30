@@ -1,6 +1,7 @@
 // O baralho da matéria (aprovado pelo dono em 30/12/2026, flash-baralho): a conta de cada montinho e as colunas da grade
 import { describe, expect, it } from 'vitest';
-import { resumoBaralho } from '../logica/sessaoFlash';
+import { filaTreino, resumoBaralho } from '../logica/sessaoFlash';
+import { marcaFlash, marcaFlashTreino, quandoVoltaTreino } from '../logica/revisao';
 import { colunasBaralho } from '../ui/BaralhoMateria';
 import type { FlashRec } from '../estado/tipos';
 
@@ -28,5 +29,27 @@ describe('baralho da matéria', () => {
   });
   it('colunas: a última fileira fica o mais cheia possível, com poucas fileiras', () => {
     expect([4, 8, 11, 12, 13, 16, 17].map(colunasBaralho)).toEqual([4, 4, 6, 6, 5, 6, 6]);
+  });
+});
+
+describe('treino extra, com tudo em dia (proposta de 30/12/2026)', () => {
+  it('acertar antes da hora não muda a data nem a etapa; o histórico cresce', () => {
+    const x = rec(2, AG + 5 * D), y = marcaFlashTreino(x, 'a', AG, 'local');
+    expect([y.etapa, y.vence, y.hist!.length]).toEqual([2, AG + 5 * D, 2]);
+    expect(quandoVoltaTreino(x, 'a', AG)).toBe('volta em 5 dias, como estava');
+  });
+  it('erro e quase valem como sempre: hoje e amanhã', () => {
+    const x = rec(3, AG + 5 * D);
+    expect(marcaFlashTreino(x, 'e', AG)).toEqual(marcaFlash(x, 'e', AG));
+    expect(marcaFlashTreino(x, 'q', AG)).toEqual(marcaFlash(x, 'q', AG));
+    expect(quandoVoltaTreino(x, 'e', AG)).toBe('volta hoje');
+  });
+  it('cartão já vencido, no treino, segue a escala normal', () => {
+    const x = rec(1, AG - D);
+    expect(marcaFlashTreino(x, 'a', AG)).toEqual(marcaFlash(x, 'a', AG));
+  });
+  it('a fila começa pelos que voltam antes, e os respondidos hoje vão para o fim (outro treino traz outros)', () => {
+    const f = { a: rec(2, AG + 5 * D), b: rec(2, AG + D), c: { ...rec(2, AG + 2 * D), hist: [{ ts: AG - 1000, v: 'a' as const }] } };
+    expect(filaTreino([c('a'), c('b'), c('c')], f, AG).map((x) => x.id)).toEqual(['b', 'a', 'c']);
   });
 });
