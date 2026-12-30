@@ -13,7 +13,7 @@ explicação — Peefb896f, P9b2d07a5, Pa8bd2834 —, 2 linha repetida); tratado
 
 Correção em massa (03/12): "A C diz" -> "A alternativa C diz" em 579 textos de 132 arquivos (441 questões).
 
-CONTINUAR DE: FILOSOFIA (L01–L08) completa, falta só o crítico de tela de L05–L08. SOCIOLOGIA: S01.1 no leigo; S01.2–S01.3 no professor; S01.4/S01.5-1 no professor (+ 2º professor de Pf4b461c5); demais lotes S montados (sr3.py lote fs <sub> k).
+CONTINUAR DE (30/12): FILOSOFIA (L01–L08) completa; falta o crítico de tela de L05–L08 e o auditor das já revisadas (no fim da matéria). SOCIOLOGIA: fluxo de 30/12 (professor + leigo sonnet → professor2 só com risco → corretor → AUDITOR com `sr3.py auditor` e 3–4 fatos na web → conferência só do que o auditor mudou → final/aplica/registra → leigo novo nas falhas). Prompts e preparo em `ferramentas/super-revisao/fluxo-fs/` (`prep.py LOTE…`, `pr.sh PAPEL "LOTES"`). 80 lotes S montados (fs-S01.1-1 … fs-S08.5-1); S01.1–S01.2 no corretor. Anuladas tiradas dos lotes: Pf4b461c5, P99321ba3, P7283c45f.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Corrigidas | Achados (erro/falta/confuso) | Leigo de primeira | Crítico de tela |
