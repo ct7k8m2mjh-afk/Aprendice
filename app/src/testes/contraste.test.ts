@@ -36,7 +36,7 @@ describe('tom de letra da matéria (--t-texto)', () => {
     const ruins: string[] = [];
     for (const f of readdirSync(dir).filter((x) => x.endsWith('.css'))) {
       readFileSync(`${dir}/${f}`, 'utf8').split('\n').forEach((l, i) => {
-        if (/(?<![-\w])color:\s*var\(--t\)/.test(l) && !/^\s*[^{]*\.(?:ic|g|fl-tema-ic|preparo-ic|ic3d-vazio|cm-arte-vazia)\b[^{]*\{/.test(l)) ruins.push(`${f}:${i + 1}: ${l.trim().slice(0, 80)}`);
+        if (/(?<![-\w])color:\s*var\(--t\)/.test(l) && !/^\s*[^{]*\.(?:ic|g|preparo-ic|ic3d-vazio|cm-arte-vazia)\b[^{]*\{/.test(l)) ruins.push(`${f}:${i + 1}: ${l.trim().slice(0, 80)}`);
       });
     }
     expect(ruins).toEqual([]);

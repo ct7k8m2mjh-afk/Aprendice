@@ -292,7 +292,7 @@
     "nota": "36 = 3,6 × 10"
    },
    {
-    "linha": "I = 3,6 × 10²⁶/10²³ = 3,6 × 10³ W/m²",
+    "linha": "I = (3,6 × 10²⁶)/10²³ = 3,6 × 10³ W/m²",
     "nota": "espalha na área"
    },
    {
@@ -477,26 +477,38 @@
    "passos": [
     {
      "faz": "Ache o raio na figura",
-     "conta": "d = 80 cm = 0,80 m → r = 0,80/2 = 0,40 m",
-     "porque": "A cota de 80 cm vai da entrada do íon até o detector, as duas pontas do semicírculo: é o diâmetro.",
+     "conta": "d = 80 cm = 0,80 m | r = d/2 = 0,80/2 = 0,40 m",
+     "porque": "A cota de 80 cm vai da entrada do íon até o detector, as duas pontas do semicírculo: é o diâmetro. O raio é a metade, em metro.",
      "tipo": "localizar"
     },
     {
+     "faz": "Escreva a energia ganha",
+     "conta": "q × V = (m × v²)/2 → v² = (2 × q × V)/m",
+     "porque": "A diferença de potencial V dá à carga q a energia q × V. Sem perdas (enunciado), ela vira toda energia de movimento, (m × v²)/2.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva a curva no campo",
+     "conta": "q × v × B = (m × v²)/r → v = (q × B × r)/m",
+     "porque": "A força magnética, q × v × B, puxa o íon para o centro e faz o papel da força centrípeta, (m × v²)/r. Um v cancela.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Elimine a velocidade",
-     "conta": "v = q·B·r/m → q·V = (m/2)·(q·B·r/m)² → m/q = r²·B²/(2V)",
-     "porque": "A velocidade não é dada; isolando v no raio e substituindo na energia, ela some e fica só m/q.",
+     "conta": "(q² × B² × r²)/m² = (2 × q × V)/m → m/q = (B² × r²)/(2 × V)",
+     "porque": "A velocidade não foi dada. Eleve ao quadrado o v do campo e iguale ao v² da energia: cancelam um q e um m.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "m/q = (0,40² × 10²)/(2 × 1 000) = 16/2 000 = 0,008 kg/C",
-     "porque": "Com r em metro, B em tesla e V em volt, o resultado sai em kg/C.",
+     "conta": "m/q = (10² × 0,40²)/(2 × 1 000) = 16/2 000 = 0,008 kg/C",
+     "porque": "B = 10 T e V = 1 000 V são do enunciado; r é do primeiro passo. Com essas unidades, a razão sai em kg/C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta e escolha a alternativa",
-     "conta": "0,008 kg/C = 8,0 g/C",
-     "porque": "1 kg = 1 000 g, então 0,008 kg/C são 8,0 g/C, a alternativa A.",
+     "faz": "Passe para grama",
+     "conta": "0,008 × 1 000 = 8,0 g/C",
+     "porque": "1 kg são 1 000 g. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -504,11 +516,11 @@
    "checagem": "Volte com o valor: se m/q = 0,008 kg/C, a velocidade é v = √(2V·q/m) = √(2 000/0,008) = 500 m/s, e o raio sai r = (m/q)·v/B = 0,008 × 500/10 = 0,40 m, que é 0,80/2. Fecha.",
    "erradas": {
     "B": "Sai de errar a unidade: o valor 0,008 está em kg/C, e 8,0 kg/C seria 1 000 vezes maior.",
-    "C": "Sai de usar os 80 cm como raio: (0,80² × 10²)/(2 × 1 000) = 0,032 kg/C = 32,0 g/C. Os 80 cm são o diâmetro.",
+    "C": "Sai de usar os 80 cm como raio: (10² × 0,80²)/(2 × 1 000) = 0,032 kg/C = 32,0 g/C. Os 80 cm são o diâmetro.",
     "D": "Sai de usar 0,80 m como raio e ainda ler o resultado 0,032 kg/C como 32,0 kg/C: dois erros, o do diâmetro e o da unidade.",
-    "E": "-32,0 kg/C não confere: m/q de um íon que curva como na figura é positivo (com B saindo do plano, a força sobre carga positiva aponta para o centro), e o módulo também está errado."
+    "E": "Sai de usar os 80 cm como raio, ler 0,032 kg/C como 32,0 kg/C e ainda pôr um menos, como se o íon fosse negativo. Com B saindo da folha, quem curva para a direita é carga positiva: m/q é positivo."
    },
-   "armadilha": "Usar os 80 cm como raio: eles ligam a entrada ao detector, as pontas do semicírculo, ou seja, são o diâmetro.",
+   "armadilha": "Usar os 80 cm como raio leva à alternativa C (32,0 g/C). Eles vão da entrada ao detector: são o diâmetro, e o raio é a metade, 40 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A razão m/q do íon no espectrômetro.",
@@ -524,23 +536,31 @@
   ],
   "quadro": [
    {
-    "linha": "r = 0,80/2 = 0,40 m",
-    "nota": "80 cm é o diâmetro"
+    "linha": "d = 80 cm = 0,80 m",
+    "nota": "cota da figura"
    },
    {
-    "linha": "q·V = m·v²/2 e r = m·v/(q·B)",
-    "nota": "aceleração e curva"
+    "linha": "r = d/2 = 0,80/2 = 0,40 m",
+    "nota": "raio: metade do diâmetro"
    },
    {
-    "linha": "m/q = r²·B²/(2V)",
-    "nota": "v eliminada"
+    "linha": "q × V = (m × v²)/2 → v² = (2 × q × V)/m",
+    "nota": "energia elétrica vira movimento"
    },
    {
-    "linha": "m/q = (0,40² · 10²)/(2 · 1 000) = 16/2 000",
-    "nota": "substituir"
+    "linha": "q × v × B = (m × v²)/r → v = (q × B × r)/m",
+    "nota": "a magnética faz a curva"
    },
    {
-    "linha": "m/q = 0,008 kg/C = 8,0 g/C",
+    "linha": "(q² × B² × r²)/m² = (2 × q × V)/m → m/q = (B² × r²)/(2 × V)",
+    "nota": "v² dos dois lados"
+   },
+   {
+    "linha": "m/q = (10² × 0,40²)/(2 × 1 000) = 16/2 000 = 0,008 kg/C",
+    "nota": "unidades do SI"
+   },
+   {
+    "linha": "0,008 × 1 000 = 8,0 g/C",
     "nota": "kg em g"
    }
   ],
@@ -559,7 +579,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc6c1048f": {
   "n": "26",

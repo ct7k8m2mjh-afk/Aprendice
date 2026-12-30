@@ -446,39 +446,45 @@
    "pista": "Antes da conta, descubra quanto vale o fluxo na posição inicial, com a espira paralela às linhas de campo.",
    "passos": [
     {
-     "faz": "Ache o fluxo inicial e o final",
-     "conta": "início: plano ∥ B → θ = 90° → ϕ₀ = 0 | fim: plano ⊥ B → θ = 0° → ϕ = N · B · A",
-     "porque": "Com a espira paralela, nenhuma linha a atravessa; girada de 90°, ela fica de frente para o campo e recebe o fluxo máximo.",
+     "faz": "Escolha as fórmulas",
+     "conta": "ε = (Δφ)/(Δt) | φ = N × B × A × cos θ",
+     "porque": "A lei de Faraday dá a força eletromotriz média ε: a variação do fluxo φ dividida pelo tempo. O fluxo soma as N voltas; B é o campo, A é a área e θ é o ângulo entre o campo e a reta perpendicular à espira.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a área da espira",
-     "conta": "A = π · (0,05)² → A = π · 0,0025 ≈ 7,85 · 10⁻³ m²",
-     "porque": "O raio de 5,0 cm vira 0,05 m para o fluxo sair em weber.",
+     "faz": "Ache o fluxo no início e no fim",
+     "conta": "início: θ = 90°, cos 90° = 0, φ = 0 | fim: θ = 0°, cos 0° = 1, φ = N × B × A",
+     "porque": "A espira começa paralela ao campo: nenhuma linha a atravessa. Um quarto de volta (90°) depois, ela fica de frente para o campo, e o fluxo é o máximo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a área",
+     "conta": "r = 5,0 cm = 0,05 m | A = π × r² → A = 3,14 × 0,05² → A = 0,00785 m²",
+     "porque": "A bobina é circular. O raio vai para metro (100 cm = 1 m) para o fluxo sair em weber (Wb). A prova não dá π: use 3,14.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a variação do fluxo",
-     "conta": "Δϕ = 200 · 1,25 · 7,85 · 10⁻³ → Δϕ ≈ 1,96 Wb",
-     "porque": "As 200 voltas somam o fluxo de cada espira; 200 · 1,25 = 250, vezes a área.",
+     "conta": "Δφ = N × B × A − 0 → Δφ = 200 × 1,25 × 0,00785 → Δφ ≈ 1,96 Wb",
+     "porque": "N = 200 voltas e B = 1,25 T estão no enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo tempo do giro",
-     "conta": "ε = (1,96)/(15 · 10⁻³) → ε ≈ 131 V",
-     "porque": "A fem média é a variação do fluxo pelo intervalo; 15 ms = 0,015 s. O valor mais próximo é 130 V, alternativa E.",
+     "conta": "Δt = 15 ms = 0,015 s | ε = (1,96)/(0,015) → ε ≈ 131 V",
+     "porque": "Mili (m) é a milésima parte: 15/1000 = 0,015. O valor mais próximo é 130 V, alternativa E; a maior das outras, 60 V, não chega à metade.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — a força eletromotriz média induzida é de cerca de 130 V.",
    "checagem": "Ordem de grandeza: 200 · 1,25 = 250 e a área é perto de 8 · 10⁻³ m², o que dá cerca de 2 Wb; 2 Wb em 0,015 s dá perto de 133 V. Só a letra E está nessa faixa.",
    "erradas": {
-    "A": "Não confere: 5,0 V exigiria Δt ≈ 1,96/5 ≈ 0,39 s, cerca de 26 vezes os 15 ms do giro.",
-    "B": "Não confere: 15 V exigiria Δt ≈ 1,96/15 ≈ 0,13 s, quase nove vezes os 15 ms do enunciado.",
-    "C": "Sai de dividir pelo tempo de uma volta inteira (4 · 15 = 60 ms) em vez do quarto de volta: 1,96/0,060 ≈ 33 V, perto de 30 V.",
-    "D": "Sai de usar o tempo de meia volta (2 · 15 = 30 ms) em vez do quarto de volta: 1,96/0,030 ≈ 65 V, perto de 60 V."
+    "A": "Não confere: com 1,96 Wb, 5,0 V pediria 1,96/5,0 ≈ 0,39 s de giro, 26 vezes os 15 ms do enunciado. Os 5,0 do raio em centímetro não são a resposta em volts.",
+    "B": "Não confere: com 1,96 Wb, 15 V pediria 1,96/15 ≈ 0,13 s de giro, e ele durou 0,015 s. O 15 do enunciado é o tempo em milissegundos, não a tensão.",
+    "C": "Sai de dividir pelo tempo de uma volta inteira (4 × 15 = 60 ms) em vez do quarto de volta: 1,96/0,060 ≈ 33 V, perto de 30 V.",
+    "D": "Sai de usar o tempo de meia volta (2 × 15 = 30 ms) em vez do quarto de volta: 1,96/0,030 ≈ 65 V, perto de 60 V."
    },
-   "armadilha": "O giro é de um quarto de volta em 15 ms; usar o tempo de outra fração da volta muda a fem.",
+   "armadilha": "Usar o tempo da volta inteira, 4 × 15 = 60 ms, leva à C: 1,96/0,060 ≈ 33 V. Os 15 ms já são o tempo do quarto de volta.",
    "alerta": "",
    "essencial": {
     "pede": "A fem média ao girar de 90° uma bobina de 200 voltas, raio 5,0 cm, em campo de 1,25 T, em 15 ms.",
@@ -494,20 +500,40 @@
   ],
   "quadro": [
    {
-    "linha": "ϕ₀ = 0 (paralela) → ϕ = N · B · A (perpendicular)",
-    "nota": "fluxo antes e depois do giro"
+    "linha": "ε = (Δφ)/(Δt)",
+    "nota": "lei de Faraday"
    },
    {
-    "linha": "A = π · 0,05² ≈ 7,85 · 10⁻³ m²",
-    "nota": "área com r em metro"
+    "linha": "φ = N × B × A × cos θ",
+    "nota": "fluxo nas N voltas"
    },
    {
-    "linha": "Δϕ = 200 · 1,25 · 7,85 · 10⁻³ ≈ 1,96 Wb",
-    "nota": "variação do fluxo"
+    "linha": "início: θ = 90°, cos 90° = 0, φ = 0",
+    "nota": "espira paralela ao campo"
    },
    {
-    "linha": "ε = (1,96)/(0,015) ≈ 131 V",
-    "nota": "fem média, mais perto de 130 V"
+    "linha": "fim: θ = 0°, cos 0° = 1, φ = N × B × A",
+    "nota": "espira de frente para o campo"
+   },
+   {
+    "linha": "r = 5,0 cm = 0,05 m",
+    "nota": "raio em metro"
+   },
+   {
+    "linha": "A = π × r² → A = 3,14 × 0,05² → A = 0,00785 m²",
+    "nota": "área do círculo"
+   },
+   {
+    "linha": "Δφ = N × B × A − 0 → Δφ = 200 × 1,25 × 0,00785 → Δφ ≈ 1,96 Wb",
+    "nota": "N e B do enunciado"
+   },
+   {
+    "linha": "Δt = 15 ms = 0,015 s",
+    "nota": "tempo em segundo"
+   },
+   {
+    "linha": "ε = (1,96)/(0,015) → ε ≈ 131 V",
+    "nota": "mais perto de 130 V"
    }
   ],
   "visual": null,
@@ -520,7 +546,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1305d90d": {
   "n": "1",
@@ -566,7 +595,7 @@
    "passos": [
     {
      "faz": "Monte uma velocidade com as constantes",
-     "conta": "K0·e²: J·m | ℏ: J·s → (K0·e²)/ℏ → m/s",
+     "conta": "K0·e²: J·m | ℏ: J·s → (K0·e²)/(ℏ) → m/s",
      "porque": "Como e, K0 e ℏ valem 1 nesse sistema, uma combinação delas com unidade de velocidade vale 1: é a unidade de velocidade de Hartree. K0·e²/r é a energia elétrica de duas cargas e à distância r; energia em J (joule) e r em m, então K0·e² está em J·m. Dividindo pelo J·s de ℏ, o J cancela e sobra m/s. A massa m0 não entra.",
      "tipo": "localizar"
     },
@@ -617,7 +646,7 @@
     "nota": "unidades das constantes"
    },
    {
-    "linha": "v_H = (K0·e²)/ℏ → m/s",
+    "linha": "v_H = (K0·e²)/(ℏ) → m/s",
     "nota": "combinação com unidade de velocidade"
    },
    {
@@ -1233,7 +1262,7 @@
     },
     {
      "faz": "Ache a altura da imagem",
-     "conta": "h′/h = |p′|/p → h′ = 80 × 15,66/100 → h′ ≈ 12,5 cm",
+     "conta": "h′/h = (|p′|)/p → h′ = 80 × 15,66/100 → h′ ≈ 12,5 cm",
      "porque": "Os tamanhos seguem a razão das distâncias; o objeto tem h = 80 cm, e h′ é a altura da imagem. III diz 31 cm da lente e 25 cm de altura: falsa.",
      "tipo": "calcular"
     },
@@ -1475,7 +1504,7 @@
     },
     {
      "faz": "Escreva a regra do contato",
-     "conta": "V = k × carga/raio | no contato: carga/raio igual nas duas esferas",
+     "conta": "V = k × (carga)/(raio) | no contato: (carga)/(raio) igual nas duas esferas",
      "porque": "É o potencial de uma esfera condutora (k é uma constante). A carga passa até os potenciais se igualarem; como k é o mesmo, a razão carga/raio fica igual.",
      "tipo": "localizar"
     },
@@ -1522,7 +1551,7 @@
   ],
   "quadro": [
    {
-    "linha": "no contato: carga/raio igual nas duas esferas",
+    "linha": "no contato: (carga)/(raio) igual nas duas esferas",
     "nota": "potenciais se igualam"
    },
    {
@@ -1710,39 +1739,45 @@
    "pista": "Para cada faixa de r (oco, parede, fora), pergunte: quanta corrente a circunferência de raio r envolve?",
    "passos": [
     {
-     "faz": "No oco, r < R/2",
-     "conta": "i_env = 0 → B·2πr = 0 → B = 0",
-     "porque": "A circunferência dentro do oco não envolve corrente nenhuma.",
+     "faz": "Escolha a lei",
+     "conta": "B × 2π × r = μ₀ × i",
+     "porque": "É a lei de Ampère para um círculo de raio r em volta do eixo: o campo vezes o comprimento do círculo depende só da corrente i que passa dentro dele.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Veja o oco",
+     "conta": "r menor que R/2: i = 0 e B = 0",
+     "porque": "Um círculo dentro da parte oca não tem corrente nenhuma passando por dentro. O gráfico começa no zero e fica nele até R/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Na parede, R/2 < r < R",
-     "conta": "B·2πr = μ₀·J·π·(r² − R²/4) → B = (μ₀·J/2)·(r − R²/(4r))",
-     "porque": "Só a parte do anel entre R/2 e r conta. Em r = R/2, B = 0; B cresce com r, cada vez mais devagar: curva começando em zero, com a concavidade para baixo.",
+     "faz": "Calcule na parede",
+     "conta": "i = J × π × (r² − (R/2)²) | B = (μ₀ × J × (r² − R²/4))/(2 × r)",
+     "porque": "J é a corrente por área, igual em toda a parede. A área com corrente é a do círculo de raio r menos a do buraco, e (R/2)² = R²/4. Isole B na lei de Ampère: o π cancela, e 2 × r fica embaixo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Fora, r > R",
-     "conta": "i_env = J·π·(3R²/4) → B = μ₀·J·3R²/(8r)",
-     "porque": "A corrente envolvida é a total e não muda; B cai com 1/r e tende a zero longe.",
-     "tipo": "calcular"
+     "faz": "Veja a forma da curva",
+     "conta": "em r = R/2: B = 0 | de (R)/2 a R: B sobe, cada vez mais devagar",
+     "porque": "Logo depois do buraco, quase não há corrente dentro do círculo: o campo sai do zero, sem salto. A conta não dá reta, porque r também está embaixo na fração.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Compare as formas com os gráficos",
-     "conta": "zero até R/2 | sobe curvo a partir de zero até R | cai como 1/r rumo a zero",
-     "porque": "Só o gráfico A tem as três partes: patamar no zero, subida curva desde zero e queda até zero.",
+     "faz": "Veja fora do cilindro",
+     "conta": "r maior que R: B = (μ₀ × i)/(2π × r)",
+     "porque": "Agora a corrente de dentro é a total e não muda mais. Só r cresce, embaixo na fração: B cai até perto de zero. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — campo nulo até R/2, subindo em curva desde zero até o máximo em R e caindo depois como 1/r.",
    "checagem": "Continuidade em r = R: pela parede, B(R) = (μ₀·J/2)·(R − R/4) = 3μ₀·J·R/8; por fora, B(R) = μ₀·J·3R²/(8R) = 3μ₀·J·R/8. As duas expressões dão o mesmo valor, então o pico é um bico contínuo, sem salto.",
    "erradas": {
-    "B": "Não confere: o campo não tende a um valor constante longe do cilindro; fora, B = μ₀·i/(2πr) vai a zero.",
-    "C": "Não confere: patamar constante na parede exigiria corrente envolvida proporcional a r, mas ela cresce com r² − R²/4, e em R/2 o campo é zero, sem salto.",
-    "D": "Não confere: mostra salto em R/2 e patamar constante na parede, e longe não vai a zero; em R/2 o campo é nulo e cresce de forma contínua.",
-    "E": "Não confere: começa com salto em R/2 e sobe em reta, mas em R/2 o campo é nulo, porque a corrente envolvida ali é zero."
+    "B": "Quem marca B acerta a subida em curva, mas acha que longe o campo fica constante. Fora, B = (μ₀ × i)/(2π × r): com r cada vez maior, B vai a zero.",
+    "C": "Quem marca C acha que corrente bem distribuída dá campo constante na parede. Quanto maior o r, mais corrente fica dentro do círculo: em R/2 ela é zero, e o campo sobe daí.",
+    "D": "Quem marca D acha que corrente bem distribuída dá campo constante na parede e que longe ele não some. O campo sobe do zero em R/2 e, fora, cai até perto de zero.",
+    "E": "Quem marca E lembra do cilindro maciço, em que o campo sobe em reta. Com o buraco, em R/2 ainda não há corrente dentro do círculo: B sai do zero, sem salto, e sobe em curva."
    },
-   "armadilha": "Achar que na parede o campo cresce em reta, como no cilindro maciço: com o oco, B = (μ₀·J/2)·(r − R²/(4r)) parte de zero em R/2 e é curvo.",
+   "armadilha": "Pensar num cilindro maciço, em que o campo sobe em linha reta, leva à alternativa E. Com o buraco, B sai do zero em R/2 e sobe em curva.",
    "alerta": "",
    "essencial": {
     "pede": "O gráfico de |B| em função de r para um cilindro oco com corrente uniforme.",
@@ -1758,20 +1793,32 @@
   ],
   "quadro": [
    {
-    "linha": "r < R/2: B·2πr = 0 → B = 0",
-    "nota": "oco sem corrente"
+    "linha": "B × 2π × r = μ₀ × i",
+    "nota": "lei de Ampère"
    },
    {
-    "linha": "R/2 < r < R: B·2πr = μ₀·J·π·(r² − R²/4)",
-    "nota": "Ampère na parede"
+    "linha": "r menor que R/2: i = 0 e B = 0",
+    "nota": "sem corrente dentro"
    },
    {
-    "linha": "B = (μ₀·J/2)·(r − R²/(4r))",
-    "nota": "isola B"
+    "linha": "i = J × π × (r² − (R/2)²)",
+    "nota": "corrente na área da parede"
    },
    {
-    "linha": "r > R: B = μ₀·J·3R²/(8r)",
-    "nota": "corrente total, cai com 1/r"
+    "linha": "B = (μ₀ × J × (r² − R²/4))/(2 × r)",
+    "nota": "B isolado"
+   },
+   {
+    "linha": "em r = R/2: B = 0",
+    "nota": "sai do zero, sem salto"
+   },
+   {
+    "linha": "de (R)/2 a R: B sobe, cada vez mais devagar",
+    "nota": "sobe em curva"
+   },
+   {
+    "linha": "r maior que R: B = (μ₀ × i)/(2π × r)",
+    "nota": "cai até perto de zero"
    }
   ],
   "visual": null,
@@ -1789,7 +1836,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P5ffd7bfd": {
   "n": "63",

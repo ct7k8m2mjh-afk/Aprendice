@@ -500,38 +500,38 @@
    "pista": "Passe o raio para metro antes de calcular a área, e veja com que reta o ângulo de 60° foi medido.",
    "passos": [
     {
-     "faz": "Converta o raio e calcule a área",
-     "conta": "r = 10 cm = 0,1 m → A = 3 × (0,1)² = 0,03 m²",
-     "porque": "Tesla vezes metro quadrado dá weber; com o raio em cm, a área sairia em cm².",
+     "faz": "Escolha a fórmula",
+     "conta": "Φ = B × A × cos θ",
+     "porque": "Fluxo magnético Φ é a quantidade de campo que atravessa o anel: campo B, vezes área A, vezes o cosseno do ângulo θ entre o campo e a normal (a reta perpendicular ao anel, o N da figura).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a área do anel",
+     "conta": "r = 10 cm = 0,1 m | A = π × r² → A = 3 × 0,1² → A = 0,03 m²",
+     "porque": "Anel é um círculo. Weber pede a área em m², então passe o raio para metro antes de elevar ao quadrado. π = 3 é do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha o cosseno pelo ângulo dado",
-     "conta": "θ = 60° com a normal → cos 60° = 1/2",
-     "porque": "Na fórmula Φ = B · A · cos θ, o ângulo é medido com a normal, exatamente como o enunciado deu.",
+     "faz": "Ache o cosseno",
+     "conta": "θ = 60° | cos 60° = 1/2",
+     "porque": "O enunciado já mede o ângulo com a normal, como a fórmula pede.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o fluxo",
-     "conta": "Φ = 250 × 0,03 × 1/2 → Φ = 7,5 × 1/2 = 3,75 Wb",
-     "porque": "Com o campo inclinado, só metade dele atravessa o anel.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "Φ = 3,75 Wb",
-     "porque": "É o valor da alternativa A.",
+     "conta": "Φ = 250 × 0,03 × 1/2 → Φ = 7,5 × 1/2 → Φ = 3,75 Wb",
+     "porque": "B = 250 T é do enunciado. Com o campo inclinado, só metade do fluxo máximo (7,5 Wb) atravessa o anel: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 3,75 Wb.",
    "checagem": "Ordem de grandeza: se o campo fosse perpendicular ao anel (paralelo à normal), o fluxo seria o máximo, 250 × 0,03 = 7,5 Wb. Inclinado, tem de ser menor que isso; 3,75 é a metade, coerente com cos 60° = 1/2.",
    "erradas": {
-    "B": "Sai do mesmo erro de conversão (raio de 1 m, área de 3 m²) e de esquecer o cos 60°: 250 × 3 = 750 Wb.",
+    "B": "Sai de dois erros: converter 10 cm em 1 m (área 3 × 1² = 3 m²) e esquecer o cos 60°: 250 × 3 = 750. Com r = 0,1 m, a área é 0,03 m², e o cosseno ainda corta pela metade.",
     "C": "Sai de converter 10 cm em 1 m: área 3 × 1² = 3 m² e Φ = 250 × 3 × 1/2 = 375 Wb. Como 10 cm = 0,1 m, a área é 0,03 m².",
     "D": "Sai de esquecer o cosseno: 250 × 0,03 = 7,5 Wb. Com o campo a 60° da normal, é preciso multiplicar por cos 60° = 1/2."
    },
-   "armadilha": "Esquecer o cos 60°: o campo inclinado não atravessa o anel por inteiro.",
+   "armadilha": "Esquecer o cos 60° leva à D, 7,5 Wb: esse seria o fluxo com o campo perpendicular ao anel. Inclinado a 60° da normal, passa a metade.",
    "alerta": "",
    "essencial": {
     "pede": "O fluxo de um campo de 250 T por um anel de raio 10 cm, com o campo a 60° da normal.",
@@ -547,20 +547,28 @@
   ],
   "quadro": [
    {
+    "linha": "Φ = B × A × cos θ",
+    "nota": "campo que atravessa o anel"
+   },
+   {
     "linha": "r = 10 cm = 0,1 m",
-    "nota": "converter para metro"
+    "nota": "raio em metro"
    },
    {
-    "linha": "A = 3 × (0,1)² = 0,03 m²",
-    "nota": "área do anel, π = 3"
+    "linha": "A = π × r² → A = 3 × 0,1² → A = 0,03 m²",
+    "nota": "área do círculo, π = 3"
    },
    {
-    "linha": "Φ = 250 × 0,03 × 1/2",
-    "nota": "cos 60° = 1/2"
+    "linha": "θ = 60°",
+    "nota": "ângulo com a normal"
    },
    {
-    "linha": "Φ = 7,5 × 1/2 = 3,75 Wb",
-    "nota": "resultado"
+    "linha": "cos 60° = 1/2",
+    "nota": "valor conhecido"
+   },
+   {
+    "linha": "Φ = 250 × 0,03 × 1/2 → Φ = 7,5 × 1/2 → Φ = 3,75 Wb",
+    "nota": "metade do fluxo máximo"
    }
   ],
   "visual": null,
@@ -573,6 +581,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

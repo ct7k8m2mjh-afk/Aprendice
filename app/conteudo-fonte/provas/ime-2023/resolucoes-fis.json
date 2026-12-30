@@ -670,7 +670,7 @@
    "passos": [
     {
      "faz": "Identifique emitido e recebido",
-     "conta": "emitido: λr (vermelho) | recebido: λg (verde) | λg < λr ⇒ aproximação",
+     "conta": "emitido: λr (vermelho) | recebido: λg (verde) | λg < λr: aproximação",
      "porque": "A segunda multa diz que o sinal estava fechado, logo vermelho; o piloto viu um comprimento de onda menor, o que só acontece quando fonte e observador se aproximam.",
      "tipo": "localizar"
     },
@@ -1801,45 +1801,45 @@
    "pista": "Antes de qualquer conta, pergunte o que não muda nos choques e o que muda: a massa, a velocidade, a carga ou a quantidade de movimento?",
    "passos": [
     {
-     "faz": "Ache o raio do primeiro arco",
-     "conta": "p = I | q = Q → R₁ = I/(Q·B)",
-     "porque": "A força magnética faz o papel de força centrípeta: q·v·B = m·v²/R, que dá R = m·v/(q·B) = p/(q·B).",
+     "faz": "Ache o que não muda",
+     "conta": "p = m × v = I",
+     "porque": "p é a quantidade de movimento. A partícula 1 estava parada, então o impulso I vira todo p. Nos choques, as outras estão paradas e p se conserva: continua I.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a fórmula do raio",
+     "conta": "q × v × B = (m × v²)/R → R = (m × v)/(q × B) → R = p/(q × B)",
+     "porque": "A força magnética, q × v × B, faz o papel da força centrípeta, (m × v²)/R. Como p é sempre I, só a carga q muda o raio.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o raio depois do 1º choque",
-     "conta": "p = I | q = Q + 2Q = 3Q → R₂ = I/(3Q·B)",
-     "porque": "No choque a quantidade de movimento se conserva (a partícula 2 estava parada), e a carga do conjunto é a soma das cargas. A massa dobra, mas não entra porque R depende só de p.",
+     "faz": "Calcule os três raios",
+     "conta": "carga Q: R₁ = I/(Q × B) | carga Q + 2Q = 3Q: R₂ = I/(3 × Q × B) | carga 3Q + 3Q = 6Q: R₃ = I/(6 × Q × B)",
+     "porque": "No choque perfeitamente inelástico as partículas seguem juntas, e as cargas (dadas no enunciado) se somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o raio depois do 2º choque",
-     "conta": "p = I | q = 3Q + 3Q = 6Q → R₃ = I/(6Q·B)",
-     "porque": "Mesmo raciocínio: p continua igual a I e a carga passa a 6Q.",
+     "faz": "Some os três arcos",
+     "conta": "um arco = (2 × π × R)/4 = (π × R)/2 | d = (π/2) × (R₁ + R₂ + R₃)",
+     "porque": "O enunciado diz que cada trecho é 1/4 de circunferência, e a volta inteira mede 2 × π × R.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os três arcos de 1/4",
-     "conta": "(π/2)·(R₁ + R₂ + R₃) = (π/2)·(I/(Q·B))·(1 + 1/3 + 1/6) = (π/2)·(3/2)·I/(Q·B) = (3/4)·(Iπ/(Q·B))",
-     "porque": "Cada trecho é 1/4 de circunferência, de comprimento πR/2; colocando I/(Q·B) em evidência, sobra a soma 1 + 1/3 + 1/6 = 3/2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "distância total = (3/4)·(Iπ/(Q·B))",
-     "porque": "É exatamente a expressão da alternativa D.",
+     "faz": "Substitua os raios",
+     "conta": "1 + 1/3 + 1/6 = 9/6 = 3/2 | d = (π/2) × (3/2) × (I/(Q × B)) = (3/4) × ((I × π)/(Q × B))",
+     "porque": "I/(Q × B) aparece nos três raios e sai para fora da soma. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa D — (3/4)·(Iπ/(QB)).",
+   "resposta": "Alternativa D — (3/4) × ((I × π)/(Q × B)).",
    "checagem": "Some arco por arco: 1º arco = πI/(2QB) = (6/12)·(Iπ/(QB)); 2º = πI/(6QB) = (2/12)·(Iπ/(QB)); 3º = πI/(12QB) = (1/12)·(Iπ/(QB)). Total: 9/12 = 3/4. A figura confirma raios decrescentes: o arco de 2 a 3 é menor que o de 1 a 2, e o último é o menor.",
    "erradas": {
-    "A": "Sai de contar só o primeiro arco: (π/2)·I/(QB) = (1/2)·(Iπ/(QB)). Faltaram os dois arcos depois dos choques.",
-    "B": "(1/4)·(Iπ/(QB)) não confere: é menor até que o primeiro arco sozinho, que já mede (1/2)·(Iπ/(QB)).",
-    "C": "(7/8)·(Iπ/(QB)) não confere: exigiria raios R₁, R₁/2 e R₁/4 (cargas 2Q e 4Q depois dos choques), mas as cargas do conjunto são 3Q e 6Q, que dão R₁/3 e R₁/6.",
-    "E": "(7/12)·(Iπ/(QB)) não confere: os dois últimos arcos somam (1/6 + 1/12)·(Iπ/(QB)) = (1/4)·(Iπ/(QB)); somados ao 1º arco dão 3/4, não 7/12."
+    "A": "Sai de contar só o primeiro arco: (π × R₁)/2, que é 1/2 de (I × π)/(Q × B). Faltaram os dois arcos depois dos choques.",
+    "B": "Sai de somar só os dois arcos depois dos choques: 1/6 + 1/12 = 1/4. Faltou o primeiro arco, que sozinho vale 1/2.",
+    "C": "Sai de seguir o desenho, onde cada raio parece a metade do anterior: (1/2) × (1 + 1/2 + 1/4) = 7/8. O desenho não está em escala: as cargas são Q, 3Q e 6Q, e os raios, R₁, R₁/3 e R₁/6.",
+    "E": "Sai de esquecer o segundo arco: 1/2 do primeiro + 1/12 do terceiro = 7/12. Falta o 1/6 do arco que vai de 2 a 3."
    },
-   "armadilha": "Achar que o choque muda a quantidade de movimento ou que a massa entra no raio: com p fixo, só a carga somada (3Q e depois 6Q) muda o raio.",
+   "armadilha": "Medir os raios no desenho, onde cada arco parece a metade do anterior, leva à alternativa C (7/8). Os raios saem das cargas Q, 3Q e 6Q: R₁, R₁/3 e R₁/6.",
    "alerta": "",
    "essencial": {
     "pede": "A distância total percorrida pela partícula impulsionada, somando os três arcos de 1/4 de circunferência.",
@@ -1855,24 +1855,40 @@
   ],
   "quadro": [
    {
-    "linha": "R = p/(q·B), com p = I sempre",
-    "nota": "p se conserva nos choques"
+    "linha": "p = m × v = I",
+    "nota": "impulso vira movimento"
    },
    {
-    "linha": "R₁ = I/(Q·B) ; R₂ = I/(3Q·B) ; R₃ = I/(6Q·B)",
-    "nota": "cargas Q, 3Q e 6Q"
+    "linha": "q × v × B = (m × v²)/R → R = (m × v)/(q × B) → R = p/(q × B)",
+    "nota": "p no lugar de m × v"
    },
    {
-    "linha": "d = (π/2)·(R₁ + R₂ + R₃)",
-    "nota": "três arcos de 1/4"
+    "linha": "carga Q: R₁ = I/(Q × B)",
+    "nota": "antes dos choques"
    },
    {
-    "linha": "d = (π/2)·(I/(Q·B))·(1 + 1/3 + 1/6)",
-    "nota": "I/(QB) em evidência"
+    "linha": "carga Q + 2Q = 3Q: R₂ = I/(3 × Q × B)",
+    "nota": "depois do 1º choque"
    },
    {
-    "linha": "d = (π/2)·(3/2)·I/(Q·B) = (3/4)·(Iπ/(Q·B))",
-    "nota": "alternativa D"
+    "linha": "carga 3Q + 3Q = 6Q: R₃ = I/(6 × Q × B)",
+    "nota": "depois do 2º choque"
+   },
+   {
+    "linha": "um arco = (2 × π × R)/4 = (π × R)/2",
+    "nota": "1/4 da volta"
+   },
+   {
+    "linha": "d = (π/2) × (R₁ + R₂ + R₃)",
+    "nota": "três arcos"
+   },
+   {
+    "linha": "1 + 1/3 + 1/6 = 9/6 = 3/2",
+    "nota": "soma dos fatores"
+   },
+   {
+    "linha": "d = (π/2) × (3/2) × (I/(Q × B)) = (3/4) × ((I × π)/(Q × B))",
+    "nota": "I/(Q × B) em evidência"
    }
   ],
   "visual": null,
@@ -1890,6 +1906,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -66,7 +66,7 @@
     },
     {
      "faz": "Tire a raiz",
-     "conta": "ve/vp = √(1 − d/(2a))",
+     "conta": "ve/(vp) = √(1 − d/(2a))",
      "porque": "A questão pede a razão das velocidades, não dos quadrados. É a alternativa C.",
      "tipo": "concluir"
     }
@@ -111,7 +111,7 @@
     "nota": "G × M cancela"
    },
    {
-    "linha": "ve/vp = √(1 − d/(2a))",
+    "linha": "ve/(vp) = √(1 − d/(2a))",
     "nota": "razão pedida"
    }
   ],
@@ -688,19 +688,19 @@
    "passos": [
     {
      "faz": "Veja o efeito de λ",
-     "conta": "Ec,máx = h·c/λ − W | λ ↓ ⇒ Ec,máx ↑",
+     "conta": "Ec,máx = h·c/λ − W | se λ diminui, Ec,máx aumenta",
      "porque": "A energia do fóton é h·c/λ (h é a constante de Planck), então λ menor dá fóton com mais energia. O elétron sai de A com essa energia menos W, a função trabalho (a energia mínima para arrancá-lo do metal): sai mais rápido e chega antes a B.",
      "tipo": "comparar"
     },
     {
      "faz": "Veja o efeito de V_AB",
-     "conta": "energia perdida na frenagem = e · V_AB | V_AB ↓ ⇒ perde menos energia",
+     "conta": "energia perdida na frenagem = e · V_AB | se V_AB diminui, perde menos energia",
      "porque": "O enunciado diz que V_AB desacelera os elétrons: até B cada um perde e·V_AB de energia cinética (e é a carga do elétron). V_AB menor freia menos, e ele atravessa mais rápido.",
      "tipo": "comparar"
     },
     {
      "faz": "Veja o efeito de v",
-     "conta": "Δt = γ · Δt0, com γ = 1/√(1 − v²/c²) | v ↓ ⇒ γ ↓ ⇒ Δt ↓",
+     "conta": "Δt = γ · Δt0, com γ = 1/√(1 − v²/c²) | se v diminui, γ e Δt diminuem",
      "porque": "Δt0 é o intervalo medido na própria plataforma, onde fonte e placas estão paradas. O observador externo vê a plataforma passar e mede γ vezes mais; γ cresce com v, então v menor dá dilatação menor.",
      "tipo": "comparar"
     },
@@ -735,15 +735,15 @@
   ],
   "quadro": [
    {
-    "linha": "Ec,máx = h·c/λ − W | λ ↓ ⇒ Ec ↑",
+    "linha": "Ec,máx = h·c/λ − W | se λ diminui, Ec aumenta",
     "nota": "elétron sai mais rápido"
    },
    {
-    "linha": "perda = e · V_AB | V_AB ↓ ⇒ freia menos",
+    "linha": "perda = e · V_AB | se V_AB diminui, freia menos",
     "nota": "chega antes a B"
    },
    {
-    "linha": "Δt = γ · Δt0, γ = 1/√(1 − v²/c²) | v ↓ ⇒ γ ↓",
+    "linha": "Δt = γ · Δt0, γ = 1/√(1 − v²/c²) | se v diminui, γ diminui",
     "nota": "menos dilatação"
    },
    {
@@ -1459,7 +1459,7 @@
    "passos": [
     {
      "faz": "Ache a inclinação depois da lente",
-     "conta": "tg i = altura/f → tg i = 1/1 → tg i = 1 → i = 45°",
+     "conta": "tg i = (altura)/f → tg i = 1/1 → tg i = 1 → i = 45°",
      "porque": "Os raios estão a 2 mm um do outro, então cada um está a 1 mm do eixo. O foco é, por definição, o ponto do eixo para onde a lente desvia os raios que chegam paralelos a ele; aqui, a f = 1 mm da lente. A tangente da inclinação é a altura (1 mm) dividida pela distância f (1 mm), e tg 45° = 1.",
      "tipo": "calcular"
     },
@@ -1707,45 +1707,39 @@
    "pista": "Escolha o ponto de contato do cilindro com o plano como polo dos torques: quais forças deixam de importar?",
    "passos": [
     {
-     "faz": "Calcule o momento magnético",
-     "conta": "A_espira = 2a·b → μ = N·i·2a·b",
-     "porque": "Cada espira é um retângulo de comprimento b e largura igual ao diâmetro 2a.",
+     "faz": "Ache a força em cada lado da espira",
+     "conta": "F = N × B × i × b",
+     "porque": "Um campo B empurra um fio de comprimento b, com corrente i, com força B × i × b. Os dois lados compridos de cada espira medem b, e são N espiras.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache o giro que as espiras fazem",
+     "conta": "desnível entre os dois lados = 2a × sen θ | giro magnético = F × 2a × sen θ = N × B × i × b × 2a × sen θ",
+     "porque": "As forças nos dois lados são horizontais e opostas, porque B é vertical. O giro (torque) delas é a força vezes a distância vertical entre os lados. A espira tem largura 2a, o diâmetro, e está inclinada de θ, como a rampa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o torque magnético",
-     "conta": "τ_mag = μ·B·sen θ → τ_mag = 2N·i·a·b·B·sen θ",
-     "porque": "As espiras são paralelas à rampa, então a normal delas faz θ com a vertical, que é a direção de B.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ache o torque do peso no contato",
-     "conta": "braço = a·sen θ → τ_peso = m·g·a·sen θ",
-     "porque": "O peso age no centro, a uma distância a do contato; o braço horizontal é a·sen θ.",
+     "faz": "Ache o giro do peso",
+     "conta": "giro do peso = m × g × a × sen θ",
+     "porque": "Meça em relação ao ponto que toca a rampa: ali o atrito e o apoio não fazem girar. O peso passa pelo centro do cilindro, a uma distância horizontal a × sen θ desse ponto.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale e isole i",
-     "conta": "2N·i·a·b·B·sen θ = m·g·a·sen θ → i = (m·g)/(2N·b·B)",
-     "porque": "Em repouso, os torques se anulam; a e sen θ aparecem dos dois lados e se cancelam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Compare com as alternativas",
-     "conta": "i = (m·g)/(2b·B·N)",
-     "porque": "É a expressão da alternativa E.",
+     "conta": "N × B × i × b × 2a × sen θ = m × g × a × sen θ → N × B × i × b × 2 = m × g → i = (m × g)/(2 × b × B × N)",
+     "porque": "Em repouso, os dois giros se equilibram. a e sen θ aparecem dos dois lados e cancelam. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa E — i = (m·g)/(2b·B·N).",
+   "resposta": "Alternativa E — i = (m × g)/(2 × b × B × N).",
    "checagem": "Pelo centro do cilindro: para não acelerar ao longo da rampa, o atrito vale m·g·sen θ; o torque dele no centro é m·g·sen θ·a, que tem de igualar 2N·i·a·b·B·sen θ. Dá o mesmo i. Unidade: N/(m·T) = A, pois T = N/(A·m).",
    "erradas": {
-    "A": "Sai de esquecer as N espiras: com μ = i·2a·b, fica i = (m·g)/(2b·B).",
-    "B": "Não confere: tem N no numerador, como se mais espiras exigissem mais corrente; o torque cresce com N, então i tem de cair com N.",
-    "C": "Não confere: também põe N no numerador, e mais espiras dariam mais torque com a mesma corrente, não menos.",
-    "D": "Sai de usar o comprimento b como braço do peso: m·g·b·sen θ = 2N·i·a·b·B·sen θ dá (m·g)/(2a·B·N); o braço certo é a·sen θ."
+    "A": "Sai de esquecer que são N espiras e fazer a conta com uma só: i = (m × g)/(2 × b × B). Cada espira ajuda a segurar, então N entra embaixo.",
+    "B": "Quem marca B põe N em cima, como se mais espiras pedissem mais corrente, e ainda troca b por a. Cada espira ajuda a segurar: com N maior, a corrente é menor.",
+    "C": "Quem marca C põe N em cima, como se mais espiras pedissem mais corrente, e perde o 2 da largura 2a. Com N maior, a corrente é menor: N vai embaixo.",
+    "D": "Sai de usar o comprimento b na distância do peso, m × g × b × sen θ. Aí cancela o b, e não o a, e fica (m × g)/(2 × a × B × N). O certo é a × sen θ."
    },
-   "armadilha": "Usar a área errada da espira: ela é o retângulo 2a·b (diâmetro × comprimento), não a área do círculo do cilindro.",
+   "armadilha": "Usar o comprimento b no lugar do raio a no giro do peso leva à alternativa D. A distância do peso ao ponto de apoio depende do raio: a × sen θ.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente que mantém o cilindro com a bobina em repouso no plano inclinado.",
@@ -1761,24 +1755,24 @@
   ],
   "quadro": [
    {
-    "linha": "μ = N·i·2a·b",
-    "nota": "momento magnético"
+    "linha": "F = N × B × i × b",
+    "nota": "campo sobre os N fios"
    },
    {
-    "linha": "τ_mag = 2N·i·a·b·B·sen θ",
-    "nota": "normal da espira a θ de B"
+    "linha": "desnível entre os dois lados = 2a × sen θ",
+    "nota": "largura 2a, inclinada de θ"
    },
    {
-    "linha": "τ_peso = m·g·a·sen θ",
-    "nota": "torque no contato"
+    "linha": "giro magnético = F × 2a × sen θ = N × B × i × b × 2a × sen θ",
+    "nota": "força vezes desnível"
    },
    {
-    "linha": "2N·i·a·b·B·sen θ = m·g·a·sen θ",
-    "nota": "equilíbrio"
+    "linha": "giro do peso = m × g × a × sen θ",
+    "nota": "braço a × sen θ"
    },
    {
-    "linha": "i = (m·g)/(2N·b·B)",
-    "nota": "cancela a e sen θ"
+    "linha": "N × B × i × b × 2a × sen θ = m × g × a × sen θ → N × B × i × b × 2 = m × g → i = (m × g)/(2 × b × B × N)",
+    "nota": "a e sen θ cancelam"
    }
   ],
   "visual": null,
@@ -1796,6 +1790,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

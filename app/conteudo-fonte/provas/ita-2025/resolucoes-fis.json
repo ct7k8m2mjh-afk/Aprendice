@@ -404,7 +404,7 @@
    "passos": [
     {
      "faz": "Classifique o espalhamento observado",
-     "conta": "620 nm → 590 nm ⇒ λ ↓ ⇒ E ↑",
+     "conta": "620 nm → 590 nm: λ diminui, E aumenta",
      "porque": "A energia do fóton é E = (h · c)/λ (E = h · f com f = c/λ): λ menor, energia maior. O fóton espalhado ganhou um quantum (anti-Stokes), que veio de uma vibração já excitada.",
      "tipo": "localizar"
     },
@@ -1181,39 +1181,45 @@
    "pista": "Antes de usar o vetor inteiro, descubra em que plano está a circunferência: só a componente do campo que atravessa esse plano interessa.",
    "passos": [
     {
-     "faz": "Ache o plano, o centro e o raio",
-     "conta": "(0, 0, 0), (4, 0, 0), (2, 2, 0) → plano z = 0; centro (2, 0, 0) → r = 2 m",
-     "porque": "Todos os pontos têm z = 0. O centro fica no meio de (0,0) e (4,0), e o ponto (2,2) está a 2 m dele: os três estão a 2 m de (2, 0, 0).",
+     "faz": "Ache o plano e o raio",
+     "conta": "os três pontos têm z = 0: espira no plano xy | centro: (2, 0, 0) | r = 2 m",
+     "porque": "O ponto (2, 0, 0) está a 2 m de cada um dos três: (0, 0, 0), (4, 0, 0) e (2, 2, 0). Só o centro tem essa propriedade.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a fem com a componente z",
-     "conta": "fem = 12 T/s · π·(2 m)² → fem = 48π V",
-     "porque": "A normal ao plano xy é o eixo z; as componentes 20î e −10ĵ ficam no plano da espira e não mudam o fluxo.",
+     "faz": "Escolha a parte do campo que conta",
+     "conta": "eixo z: 12 T/s",
+     "porque": "Só gera tensão o campo que atravessa a espira. As partes x (20) e y (−10) correm ao longo do plano dela, sem atravessar.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a tensão induzida",
+     "conta": "ε = (A × ΔB)/(Δt) | A = π × r² → A = 4π m² | ε = 4π × 12 → ε = 48π V",
+     "porque": "É a lei de Faraday com área fixa: a tensão ε é a área A vezes o ritmo com que o campo varia, (ΔB)/(Δt) = 12 T/s.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a resistência do fio",
-     "conta": "R = 3 Ω/m · 2π·2 m → R = 12π Ω",
-     "porque": "O fio inteiro é o perímetro da circunferência, 2πr, e cada metro tem 3 Ω.",
+     "conta": "comprimento = 2π × r → comprimento = 4π m | R = 3 × 4π → R = 12π Ω",
+     "porque": "O fio é a circunferência inteira, e cada metro tem 3 Ω (enunciado).",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida a fem pela resistência",
-     "conta": "i = (48π)/(12π) → i = 4,0 A",
-     "porque": "O π se cancela; sobra 48/12 = 4. Corresponde à alternativa C.",
+     "faz": "Divida",
+     "conta": "i = ε/R → i = (48π)/(12π) → i = 4,0 A",
+     "porque": "É a lei de Ohm. O π cancela. Alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 4,0 A.",
    "checagem": "Escrevendo em letras, i = (12·π·r²)/(3·2π·r) = 12·r/6 = 2·r. Com r = 2 m dá 4 A. A unidade fecha: (T/s)·m² é V, e V/Ω é A.",
    "erradas": {
-    "A": "Não confere: como i = 2·r (em ampère, com r em metro), 2,0 A exigiria r = 1 m, mas a circunferência pelos três pontos tem raio 2 m.",
-    "B": "Sai de usar a componente y, 10 T/s, no lugar da z: 10·4π/(12π) = 3,3 A. Essa componente fica no plano da espira e não gera fluxo.",
-    "D": "Sai de usar a componente x, 20 T/s: 20·4π/(12π) = 6,7 A. A componente x é paralela ao plano xy e não atravessa a espira.",
-    "E": "Sai de usar o módulo do vetor inteiro, √(20² + 10² + 12²) = 25,4 T/s: 25,4·4π/(12π) = 8,5 A. Só a parte perpendicular ao plano conta."
+    "A": "Sai de usar o diâmetro, 4 m, no lugar do raio só no comprimento do fio: 3 × 2π × 4 = 24π Ω, e 48π/(24π) = 2,0 A. O raio é 2 m, e R = 12π Ω.",
+    "B": "Sai de usar a componente y, 10 T/s, no lugar da z: (10 × 4π)/(12π) = 3,3 A. Essa componente fica no plano da espira e não gera fluxo.",
+    "D": "Sai de usar a componente x, 20 T/s: (20 × 4π)/(12π) = 6,7 A. A componente x é paralela ao plano xy e não atravessa a espira.",
+    "E": "Sai de usar o módulo do vetor inteiro, √(20² + 10² + 12²) = 25,4 T/s: (25,4 × 4π)/(12π) = 8,5 A. Só a parte perpendicular ao plano conta."
    },
-   "armadilha": "Usar o vetor inteiro ou a maior componente: só a componente perpendicular ao plano da espira (aqui a z, 12 T/s) muda o fluxo.",
+   "armadilha": "Usar o tamanho do vetor inteiro, cerca de 25,4 T/s, leva à E, 8,5 A. Só a parte perpendicular à espira, 12 T/s, a atravessa.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente induzida numa espira circular de fio com 3 Ω/m, com o campo variando a (20î − 10ĵ + 12k̂) T/s.",
@@ -1229,20 +1235,44 @@
   ],
   "quadro": [
    {
-    "linha": "r = 2 m, plano z = 0",
-    "nota": "centro (2, 0, 0)"
+    "linha": "os três pontos têm z = 0: espira no plano xy",
+    "nota": "o eixo z é perpendicular a ela"
    },
    {
-    "linha": "fem = 12·π·2² = 48π V",
-    "nota": "só a componente z"
+    "linha": "centro: (2, 0, 0)",
+    "nota": "mesma distância dos três pontos"
    },
    {
-    "linha": "R = 3·2π·2 = 12π Ω",
-    "nota": "resistência do perímetro"
+    "linha": "r = 2 m",
+    "nota": "distância do centro aos pontos"
    },
    {
-    "linha": "i = (48π)/(12π) = 4 A",
-    "nota": "o π cancela"
+    "linha": "eixo z: 12 T/s",
+    "nota": "só esta parte atravessa"
+   },
+   {
+    "linha": "ε = (A × ΔB)/(Δt)",
+    "nota": "lei de Faraday"
+   },
+   {
+    "linha": "A = π × r² → A = 4π m²",
+    "nota": "área do círculo"
+   },
+   {
+    "linha": "ε = 4π × 12 → ε = 48π V",
+    "nota": "tensão na espira"
+   },
+   {
+    "linha": "comprimento = 2π × r → comprimento = 4π m",
+    "nota": "fio inteiro"
+   },
+   {
+    "linha": "R = 3 × 4π → R = 12π Ω",
+    "nota": "3 Ω por metro"
+   },
+   {
+    "linha": "i = ε/R → i = (48π)/(12π) → i = 4,0 A",
+    "nota": "lei de Ohm, o π cancela"
    }
   ],
   "visual": null,
@@ -1260,7 +1290,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5d8fc528": {
   "n": "21",
