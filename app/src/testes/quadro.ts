@@ -184,10 +184,10 @@ const caixaDe = (P: [number, number][]) => { const x = P.map((p) => p[0]), y = P
 const pega = (i: Imagem, n: Nome) => [0.04, 0.27, 0.5, 0.73, 0.96].some((u) => [0.1, 0.5, 0.9].some((v) => dentro({ pts: i.pts, c: '', op: 1 }, n.x0 + (n.x1 - n.x0) * u, n.y0 + (n.y1 - n.y0) * v)));
 /**
  * O que toda cena com imagem tem de cumprir, com os quadros em ordem (60 por segundo): a imagem não sai do palco, não cobre número
- * nem nome, não pula (até 9 px por quadro) e não aparece nem some de uma vez. Trocar de pose no mesmo lugar pode; o recorte que
+ * nem nome, não pula (até 9 px por quadro, ou `rapido`, da cena que mostra um trabalho acelerado) e não aparece nem some de uma vez. Trocar de pose no mesmo lugar pode; o recorte que
  * ainda é uma tirinha, também.
  */
-export function queixasDeImagem(Qs: { t: number; Q: Quadro }[], H: number): string[] {
+export function queixasDeImagem(Qs: { t: number; Q: Quadro }[], H: number, passo = 9): string[] {
   const o = new Map<string, string>(), diz = (k: string, f: string) => { if (!o.has(k)) o.set(k, f); }, nome = (i: Imagem) => i.src.replace(/^.*cenas\//, '').replace('.webp', '');
   const longe = (a: Imagem, b: Imagem) => Math.hypot(a.eixo[0] - b.eixo[0], a.eixo[1] - b.eixo[1]), fina = (i: Imagem) => { const c = caixaDe(i.pts); return Math.min(c.x1 - c.x0, c.y1 - c.y0) < 9; };
   let ant: { t: number; Q: Quadro } | null = null;
@@ -199,7 +199,7 @@ export function queixasDeImagem(Qs: { t: number; Q: Quadro }[], H: number): stri
       for (const n of q.Q.nomes) if (n.op >= 0.3 && (n.z ?? 0) < i.z && pega(i, n)) diz('cobre ' + i.src + n.s, `${s}: ${nome(i)} cobre "${n.s}"`);
     }
     if (ant) for (const [de, para, que] of [[ant.Q, q.Q, 'aparece de uma vez ou pula'], [q.Q, ant.Q, 'some de uma vez']] as [Quadro, Quadro, string][])
-      for (const i of para.imagens) if (i.op > 0.5 && !fina(i) && !de.imagens.some((v) => (v.src === i.src && longe(v, i) <= 9 && i.op - v.op <= 0.5) || (v.src !== i.src && longe(v, i) <= 2 && v.op > 0.5))) diz(que + i.src, `${s}: ${nome(i)} ${que}`);
+      for (const i of para.imagens) if (i.op > 0.5 && !fina(i) && !de.imagens.some((v) => (v.src === i.src && longe(v, i) <= passo && i.op - v.op <= 0.5) || (v.src !== i.src && longe(v, i) <= 2 && v.op > 0.5))) diz(que + i.src, `${s}: ${nome(i)} ${que}`);
     ant = q;
   }
   return [...o.values()];

@@ -14,7 +14,7 @@ type Valores = Record<string, number>;
 interface Trilha { nome: string; de: number; para: number; a: number; b: number; luz?: boolean; conta?: number }
 interface Momento { k: number; fala: string; partes: { t: string; a: number; com?: string }[]; espera: number; dur: number; ini: number; fim: number; trilhas: Trilha[]; antes: Valores; depois: Valores }
 interface Linha { M: Momento[]; dur: number; fim: Valores }
-interface CenaLivro { cena: string; desc: string; alturas: number[]; linha: Linha; numeros: () => Record<string, number | string | number[]>; /** nomes de numeros() que a frase dá de saída (não são resultado) */ dados?: string[]; desenho: (H: number, E?: Valores) => string; /** as imagens que ela usa (ilustra.mjs) */ pecas?: string[]; provas?: Record<string, () => void> }
+interface CenaLivro { cena: string; desc: string; alturas: number[]; linha: Linha; numeros: () => Record<string, number | string | number[]>; /** nomes de numeros() que a frase dá de saída (não são resultado) */ dados?: string[]; desenho: (H: number, E?: Valores) => string; /** as imagens que ela usa (ilustra.mjs) */ pecas?: string[]; rapido?: number; provas?: Record<string, () => void> }
 
 const FIGURAS = import.meta.glob('../../../docs/revisao/mat/folhas/figuras/*.mjs'), abre = (f: string) => FIGURAS['../../../docs/revisao/mat/folhas/figuras/' + f]();
 const T = await abre('tempo.mjs') as { LETRAS: number; CENA: number; GIRO: number; RESPIRO: number; RESPIRO_FIM: number; MOMENTOS: number[]; ACENDE: number; PARADA: number; TELA: number; estado: (L: Linha, t: number) => { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores }; limpa: (s: string) => string };
@@ -109,7 +109,7 @@ describe.each(CENAS)('%s', (_, C) => {
       let a: Quadro | null = null, s0 = '';
       for (const t of quadros(L, 60)) {
         const s = svg(H, t); if (s === s0) continue; s0 = s; const b = le(H, t);
-        if (a) for (const [x, y, que] of [[a, b, 'pula ou aparece de uma vez'], [b, a, 'some de uma vez']] as [Quadro, Quadro, string][]) { const r = salto(x, y); if (r.d > 9) q.diz(que + r.onde.split(' ')[0], `${H}, ${s2(t)}: ${r.onde} ${que} (${r.d === Infinity ? 'do nada' : r.d.toFixed(0) + ' px'})`); }
+        if (a) for (const [x, y, que] of [[a, b, 'pula ou aparece de uma vez'], [b, a, 'some de uma vez']] as [Quadro, Quadro, string][]) { const r = salto(x, y); if (r.d > (C.rapido ?? 9)) q.diz(que + r.onde.split(' ')[0], `${H}, ${s2(t)}: ${r.onde} ${que} (${r.d === Infinity ? 'do nada' : r.d.toFixed(0) + ' px'})`); }
         a = b;
       }
       let ant: Nome[] | null = null;
@@ -152,7 +152,7 @@ describe.each(CENAS)('%s', (_, C) => {
   });
   it('as imagens da cena: todas na lista `pecas`, com o arquivo no site e leves; nenhuma cobre nome, sai do palco, pula ou aparece de uma vez', () => {
     const usadas = new Set<string>(), PUB = join(resolve(__dirname, '../..'), 'public');
-    for (const H of [...new Set([H0, Math.min(...C.alturas)])]) { const Qs = quadros(L, 60).map((t) => ({ t, Q: le(H, t) })); Qs.forEach(({ Q }) => Q.imagens.forEach((i) => usadas.add(i.src))); expect(queixasDeImagem(Qs, H), `altura ${H}`).toEqual([]); }
+    for (const H of [...new Set([H0, Math.min(...C.alturas)])]) { const Qs = quadros(L, 60).map((t) => ({ t, Q: le(H, t) })); Qs.forEach(({ Q }) => Q.imagens.forEach((i) => usadas.add(i.src))); expect(queixasDeImagem(Qs, H, C.rapido), `altura ${H}`).toEqual([]); }
     expect([...usadas].sort()).toEqual((C.pecas || []).map((p) => `ilustracoes/cenas/${p}.webp`).sort());
     let soma = 0; for (const u of usadas) { const f = join(PUB, u); expect(existsSync(f), `falta o arquivo ${u}`).toBe(true); const k = statSync(f).size / 1024; soma += k; expect(k, `${u}: KB`).toBeLessThanOrEqual(150); } expect(soma, 'KB de imagem na cena').toBeLessThanOrEqual(700);
   });

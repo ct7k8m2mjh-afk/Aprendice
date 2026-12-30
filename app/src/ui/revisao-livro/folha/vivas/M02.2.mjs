@@ -1,80 +1,92 @@
 /**
  * O muro (regra de três inversa): o mesmo muro de 60 blocos, com 6 pedreiros e depois com 4. Cada pedreiro põe 1 bloco por dia, então
  * entram 6 blocos por dia, ou 4. A folhinha conta os dias e o número embaixo do muro conta os blocos; são eles que vão para a conta
- * (dono, 30/12/2026). O muro tem 5 fiadas de 12: com 6 pedreiros, cada dia faz meia fiada; com 4, um terço.
- * O DESENHO é ilustração 2D (peças em ilustracoes/cenas/muro/); a frase fica à mão ao lado do que muda.
+ * (dono, 30/12/2026). O muro tem 6 fiadas de 10.
+ * O MOVIMENTO segue a obra de verdade ("fazer as pessoas trocarem de lugar na fila e seguir a realidade", 30/12/2026): a sequência está em
+ * OBJETOS-2.md, a agenda de cada pedreiro em obra.mjs e o corpo que anda, abaixa e carrega em pedreiro.mjs.
  */
 import { texto, mao, some, viaja, caixinha, deixa, seg, ret } from './ferramentas.mjs';
 import { ilustra } from './ilustra.mjs';
 import { aoLado, fimDe, tamanhos } from './nota.mjs';
 import { monta } from './tempo.mjs';
+import { agenda, BH, BW, cena as gente, FIADA, FIADAS, FUNDO, lugarDoBloco, lugarNaPilha, naPilha, PALCO, TEMPO4, TEMPO6, vira } from './obra.mjs';
+import { pedreiro } from './pedreiro.mjs';
 export const cena = 'M02.2';
 export const desc = 'Pedreiros levantam um muro de 60 blocos, cada um põe 1 bloco por dia. Com 6 pedreiros, o muro fica pronto em 10 dias: 6 vezes 10 dá 60 blocos. Dois vão embora. Com 4, o mesmo muro leva 60 sobre 4, que dá 15 dias. Menos gente, mais dias, e 6 vezes 10 é igual a 4 vezes 15: é inversa.';
 export const alturas = [330];
-/** [largura, altura, o meio do corpo na largura] de cada pessoa */
-const GENTE = {
-  tem1: [33.67, 99.33, 0.4401], tem2: [34.33, 103.0, 0.4113], tem3: [31.0, 97.67, 0.4214], tem4: [34.67, 104.0, 0.3968], tem5: [31.0, 97.67, 0.392], tem6: [33.67, 101.0, 0.4062],
-  poe1: [40.0, 99.67, 0.3706], poe2: [37.67, 103.33, 0.3677], poe3: [36.67, 98.33, 0.3547], poe4: [38.67, 105.33, 0.3465], poe5: [37.33, 98.0, 0.3257], poe6: [36.33, 101.67, 0.3555],
-  anda1a: [50.0, 99.67, 0.4696], anda1b: [32.0, 98.67, 0.6225], anda2a: [48.67, 103.0, 0.4851], anda2b: [40.33, 103.0, 0.5604],
-};
-export const pecas = [...Object.keys(GENTE), 'bloco1', 'bloco2', 'bloco3', 'folhinha', 'chao', 'tufo'].map((x) => 'muro/' + x);
+export const pecas = ['tronco1', 'tronco2', 'tronco3', 'tronco4', 'tronco5', 'tronco6', 'bloco1', 'folhinha', 'chao', 'tufo'].map((x) => 'muro/' + x);
+/** do terceiro dia em diante a obra está acelerada, como num filme em câmera rápida: a peça anda até 33 px por quadro (o comum é 9): é o pé que vai para a frente, ou o bloco que troca de lado na meia-volta */
+export const rapido = 33;
 const TUFO = [29.67, 17.67];
-const P = 6, D = 10, S = 2, FIADA = 12;
+const P = 6, D = 10, S = 2;
 export const numeros = () => { const total = P * D, ficam = P - S; return { um: 1, p: P, d: D, saem: S, ficam, total, dias: total / ficam, porDia6: Array.from({ length: D + 1 }, (_, i) => i * P), porDia4: Array.from({ length: total / ficam + 1 }, (_, i) => i * ficam), folhinha: Array.from({ length: total / ficam }, (_, i) => i + 1) }; };
 export const dados = ['um', 'p', 'saem']; // o que a frase dá de saída
+/** as duas obras: os seis no primeiro muro; os quatro que ficam, no muro do terreno ao lado */
+export const FICAM = [0, 2, 4, 5], SAEM = [1, 3], OBRA6 = agenda({ quem: [0, 1, 2, 3, 4, 5], comBloco: true, tempo: TEMPO6 }), OBRA4 = agenda({ quem: FICAM, comBloco: false, tempo: TEMPO4 });
+const UM = OBRA6.postos[0][0] + 0.25, FIM6 = OBRA6.fim + 0.18, FIM4 = OBRA4.fim + 0.18, r2 = (x) => Math.ceil(x * 100) / 100, NOVO = 520; // NOVO = a distância até o terreno ao lado
 const V = (em, depois) => ({ ate: 1, em, reto: true, conta: 0.1, ...(depois ? { depois } : {}) });
 export const roteiro = {
-  comeco: { so: 0, um: 0, umJa: 0, seis: 0, todos: 0, dias: 0, dezJa: 0, dez: 0, sess: 0, vp: 0, vd: 0, vt: 0, dois: 0, sai: 0, saiJa: 0, quatro: 0, limpa: 0, dias4: 0, quinzeJa: 0, par: 0, div: 0, va: 0, vf: 0, vq: 0, un: 0, i4: 0, i15: 0, un2: 0 },
+  comeco: { so: 0, um: 0, umJa: 0, seis: 0, todos: 0, dias: 0, dezJa: 0, dez: 0, sess: 0, volta: 0, vp: 0, vd: 0, vt: 0, dois: 0, sai: 0, saiJa: 0, quatro: 0, muda: 0, dias4: 0, quinzeJa: 0, volta4: 0, par: 0, div: 0, va: 0, vf: 0, vq: 0, un: 0, i4: 0, i15: 0, un2: 0 },
   momentos: [
-    { fala: ['Um pedreiro, um dia:', { com: 'umJa', t: ' {um} bloco.' }], luz: { so: 1 }, move: { um: { ate: 1, em: 1.6, reto: true, conta: 0.1 }, umJa: { ate: 1, em: 0.3, reto: true, depois: 'um' } } },
-    { fala: ['{p} pedreiros:', { com: 'dezJa', t: ' {d} dias.' }], luz: { seis: 1 }, move: { todos: { ate: 1, em: 0.4, reto: true }, dias: { ate: 1, em: 5, reto: true, conta: 0.1, depois: 'todos' }, dezJa: { ate: 1, em: 0.3, reto: true, depois: 'dias' } } },
-    { fala: ['O muro inteiro:', { com: 'vp', t: ' {total} blocos.' }], luz: { seis: 1, dez: 1, sess: 1 }, move: { vp: V(1.4), vd: V(1.2, 'vp'), vt: { ...V(0.8, 'vd'), conta: true } } },
-    { fala: ['Dois vão embora:', { com: 'saiJa', t: ' ficam {ficam}.' }], luz: { dois: 1 }, move: { sai: { ate: 1, em: 2, reto: true, conta: 0.1 }, saiJa: { ate: 1, em: 0.3, reto: true, depois: 'sai' } } },
-    { fala: ['Mesmo muro, com {ficam}:', { com: 'quinzeJa', t: ' {dias} dias.' }], luz: { quatro: 1 }, move: { limpa: { ate: 1, em: 0.7, reto: true }, dias4: { ate: 1, em: 6.5, reto: true, conta: 0.1, depois: 'limpa' }, quinzeJa: { ate: 1, em: 0.3, reto: true, depois: 'dias4' } } },
-    { fala: ['{total} blocos para {ficam}:', { com: 'va', t: ' divida.' }], luz: { div: 1 }, move: { va: V(0.9), vf: V(1.5, 'va'), vq: { ...V(1, 'vf'), conta: true }, un: { ate: 1, em: 0.3, reto: true, depois: 'vq' } } },
-    { fala: ['Menos gente, mais dias:', { com: 'i4', t: ' é inversa.' }], luz: { par: 1 }, move: { i4: V(0.9), i15: { ...V(0.8, 'i4'), conta: true }, un2: { ate: 1, em: 0.3, reto: true, depois: 'i15' } } },
+    { fala: ['Um pedreiro, um dia:', { com: 'umJa', t: ' {um} bloco.' }], luz: { so: 1 }, move: { um: { ate: 1, em: r2(UM), reto: true, conta: 0.1 }, umJa: { ate: 1, em: 0.3, reto: true, depois: 'um' } } },
+    { fala: ['{p} pedreiros:', { com: 'dezJa', t: ' {d} dias.' }], luz: { seis: 1 }, move: { todos: { ate: 1, em: 0.35, reto: true }, dias: { ate: 1, em: r2(FIM6 - UM), reto: true, conta: 0.1 }, dezJa: { ate: 1, em: 0.3, reto: true, depois: 'dias' }, volta: { ate: 1, em: r2(OBRA6.volta - FIM6), reto: true, conta: 0.1, depois: 'dias' } } },
+    { fala: ['O muro inteiro:', { com: 'vp', t: ' {total} blocos.' }], luz: { seis: 1, dez: 1, sess: 1 }, move: { vp: V(1.2), vd: V(1, 'vp'), vt: { ...V(0.8, 'vd'), conta: true } } },
+    { fala: ['Dois vão embora:', { com: 'saiJa', t: ' ficam {ficam}.' }], luz: { dois: 1 }, move: { sai: { ate: 1, em: 2, reto: true, conta: 0.1 }, saiJa: { ate: 1, em: 0.3, reto: true, depois: 'sai' }, muda: { ate: 1, em: 1.2, reto: true, conta: 0.1, depois: 'sai' } } },
+    { fala: ['Mesmo muro, com {ficam}:', { com: 'quinzeJa', t: ' {dias} dias.' }], luz: { quatro: 1 }, move: { dias4: { ate: 1, em: r2(FIM4), reto: true, conta: 0.1 }, quinzeJa: { ate: 1, em: 0.3, reto: true, depois: 'dias4' }, volta4: { ate: 1, em: r2(OBRA4.volta - FIM4), reto: true, conta: 0.1, depois: 'dias4' } } },
+    { fala: ['{total} blocos para {ficam}:', { com: 'va', t: ' divida.' }], luz: { div: 1 }, move: { va: V(0.8), vf: V(1.3, 'va'), vq: { ...V(1, 'vf'), conta: true }, un: { ate: 1, em: 0.3, reto: true, depois: 'vq' } } },
+    { fala: ['Menos gente, mais dias:', { com: 'i4', t: ' é inversa.' }], luz: { par: 1 }, move: { i4: V(0.8), i15: { ...V(0.75, 'i4'), conta: true }, un2: { ate: 1, em: 0.3, reto: true, depois: 'i15' } } },
   ],
 };
 export const linha = monta(roteiro, numeros);
 
 const lim = (x) => Math.max(0, Math.min(1, x)), fase = (q, a, b) => lim((q - a) / (b - a)), mix = (a, b, p) => a + (b - a) * p, suave = (p) => p * p * (3 - 2 * p), TN = 2.9;
 /** o palco: g = a linha do chão, a primeira pessoa, o canto do muro, as contagens, a folhinha e a conta. A largura a mais da folha afasta os dois lados */
-export const medidas = (H, extra = 0) => { const s = extra / 4; return { g: 122, pessoa: 96 - s, passo: 35, muro: 304 + s, bw: 25, bh: 14, c: 192, cx: { p: 180 - s, b: 440 + s, d: 592 + s }, conta: { p: 372 + s, d: 412 + s, t: 470 + s, y: 229, f: 386 + s, yf: 278, r: 456 + s }, s }; };
-/** onde fica o bloco i (o meio dele), de baixo para cima e da esquerda para a direita, com as juntas desencontradas */
-export const lugar = (M, i) => { const f = Math.floor(i / FIADA), k = i % FIADA; return [M.muro + (k + 0.5) * M.bw + (f % 2) * M.bw / 2, M.g - (f + 0.5) * M.bh]; };
+export const medidas = (H, extra = 0) => { const s = extra / 4; return { g: 122, c: 192, cx: { p: 139, b: 411, d: 592 + s }, conta: { p: 372 + s, d: 412 + s, t: 470 + s, y: 229, f: 386 + s, yf: 278, r: 456 + s }, s }; };
+/** onde fica o bloco i do muro (o meio dele), de baixo para cima, com as juntas desencontradas */
+export const lugar = (M, i) => { const { x, h } = lugarDoBloco(i); return [x, M.g - h]; };
+/** quando os números trocam: [tempo, valor], um de cada vez. No primeiro dia, bloco a bloco; depois, no fim de cada dia */
+const separa = (l) => l.reduce((o, [t, v]) => [...o, [Math.max(t, o.length ? o.at(-1)[0] + 0.18 : 0), v]], []);
+const trocas = (A) => { const blocos = separa([...A.postos.slice(0, A.n).map(([t], i) => [t, i + 1]), ...A.dias.slice(1).map((t, d) => [t, (d + 2) * A.n])]); return { blocos, dias: blocos.slice(A.n - 1, -1).map(([t], d) => [t + 0.27, d + 2]) }; };
+const TROCA6 = trocas(OBRA6), TROCA4 = trocas(OBRA4), GASTA = 0.08;
+/** o número escrito no tempo t: o velho some antes de o novo entrar */
+const valendo = (l, t, primeiro) => { let o = [[primeiro, 1]]; for (const [a, v] of l) { if (t < a) break; const p = (t - a) / GASTA; o = p >= 2 ? [[v, 1]] : p < 1 ? [[o.at(-1)[0], 1 - p]] : [[v, p - 1]]; } return o; };
 
 export const desenho = (H, E = linha.fim, extra = 0) => {
-  const M = medidas(H, extra), { g, c, cx, conta: K, s } = M, N = numeros(), px = (i) => M.pessoa + i * M.passo;
-  let o = '', nomes = '', voo = '', gente = '', ar = '';
-  const p = (nome, k) => ilustra('muro/' + nome, k), pessoa = (nome, x, op = 1, sx = 1) => { const [w, h, m] = GENTE[nome]; return p(nome, { x, y: g + 5, w, h, px: m, py: 1, sx, op }); };
-  const bloco = (i, x, y, op = 1) => p('bloco' + (1 + (i * 5 + Math.floor(i / FIADA) * 7) % 3), { x, y, w: 29, h: 18, op });
-  // os dias: quantos já acabaram e em que parte do dia estamos
-  const segunda = E.limpa > 0, T = segunda ? N.dias : D, n = segunda ? N.ficam : P, q = (segunda ? E.dias4 : E.dias) * T, dia = Math.min(T - 1, Math.floor(q)), f = q >= T ? 1 : q - dia;
-  // o chão, fechado nas pontas, com os tufos fora do lugar do muro; e o contorno do muro que vai ser feito
-  const W = 784, x0 = 32 - 2 * s, x1 = 636 + 2 * s, traco = (x, cor = '#301c16', w = 1.4) => seg(x, g - 0.5, x, g + 17.5, 'f-ax').replace('<line ', `<line style="stroke:${cor};stroke-width:${w}" `);
-  for (const [x, v] of [[x0 + 16, 1], [px(P - 1) + 24 + s, -1], ...(s > 15 ? [[px(P - 1) + 24 + 2 * s, 1]] : [])]) if (x < M.muro - 13) o += p('tufo', { x, y: g + 1.5, w: TUFO[0], h: TUFO[1], py: 1, sx: v });
+  const M = medidas(H, extra), { g, c, cx, conta: K, s } = M, N = numeros();
+  let o = '', nomes = '', voo = '', atras = '', corpos = '';
+  const p = (nome, k) => ilustra('muro/' + nome, k), W = 784, x0 = 32 - 2 * s, x1 = 636 + 2 * s;
+  /** peça do terreno: o que passa da ponta do chão fica fora do quadro */
+  const noTerreno = (nome, k) => { const a = k.x - (k.px ?? 0.5) * k.w, f = (v) => (v - a) / k.w; return p(nome, { ...k, corte: { x0: f(x0), x1: f(x1) } }); };
+  const bloco = (x, y, cru) => (cru ? p : noTerreno)('bloco1', { x, y, w: BW * 1.16, h: BH * 1.286 });
+  // em que ponto da obra estamos: t = segundos da agenda do muro da vez; `anda` = quanto já se andou até o terreno ao lado
+  const outra = E.muda >= 1, t = outra ? E.dias4 * FIM4 + E.volta4 * (OBRA4.volta - FIM4) : E.um * UM + E.dias * (FIM6 - UM) + E.volta * (OBRA6.volta - FIM6), rm = 0.14, m = E.muda, vm = 1 / (1 - rm), passeio = m < rm ? vm * m * m / (2 * rm) : m > 1 - rm ? 1 - vm * (1 - m) ** 2 / (2 * rm) : vm * (m - rm / 2), embalo = lim(Math.min(m, 1 - m) / rm), NV = NOVO + 4 * s;
+  // o chão, fechado nas pontas, com os tufos fora do lugar do muro
+  const traco = (x, cor = '#301c16', w = 1.4) => seg(x, g - 0.5, x, g + 17.5, 'f-ax').replace('<line ', `<line style="stroke:${cor};stroke-width:${w}" `);
+  const tufos = (dx) => { for (const [x, v] of [[x0 + 18, 1], [560 + s, -1], ...(s > 15 ? [[600 + 2 * s, 1]] : [])]) if (x + dx < x1 + 20 && x + dx > x0 - 20) o += noTerreno('tufo', { x: x + dx, y: g + 1.5, w: TUFO[0], h: TUFO[1], py: 1, sx: 1 }); };
+  tufos(-passeio * NV); if (m > 0) tufos(NV * (1 - passeio));
   o += p('chao', { x: x0 - 8, y: g - 2.6, w: W, h: 22, px: 0, py: 0, corte: { x0: 8 / W, x1: (8 + x1 - x0) / W } }) + traco(x0 + 0.5) + traco(x1 - 0.5) + traco(x0 - 0.8, 'rgba(252,250,245,.6)', 1) + traco(x1 + 0.8, 'rgba(252,250,245,.6)', 1);
-  const cheio = segunda ? Math.max(1 - E.limpa, fase(E.dias4, 0.8, 1)) : fase(E.dias, 0.8, 1), [ma, mb, mc] = [M.muro, M.muro + (FIADA + 0.5) * M.bw, g - 5 * M.bh];
-  o += some(seg(ma, g - 2, ma, mc, 'f-pj') + seg(ma, mc, mb, mc, 'f-pj') + seg(mb, mc, mb, g - 2, 'f-pj'), 1 - cheio);
-  // o muro: no fim de cada dia, um bloco de cada pedreiro
-  const noDia = segunda ? N.ficam : P;
-  for (let i = 0; i < N.total; i++) {
-    const [x, y] = lugar(M, i), d = Math.floor(i / noDia), velho = segunda ? 1 - E.limpa : 1 - fase(E.limpa, 0, 1);
-    if (i === 0 && !segunda) { // o primeiro bloco sai da mão do pedreiro da frente
-      const sobe = suave(fase(E.um, 0.08, 0.3)), v = suave(fase(E.um, 0.34, 0.94)), mx = mix(px(P - 1) + 13, px(P - 1) + 30, sobe), my = mix(g - 45, g - 78, sobe); if (E.um <= 0) continue; ar += bloco(i, mix(mx, x, v), mix(my, y, v ** 1.5), fase(E.um, 0.02, 0.1)); continue;
-    }
-    const k = d < dia ? 1 : d > dia ? 0 : q >= T ? 1 : fase(f, 0.3, 0.7);
-    if (segunda && E.limpa < 1) o += bloco(i, x, y, velho); else if (k > 0) o += bloco(i, x, y - 12 * (1 - suave(k)), lim(k * 1.6));
-  }
-  // a gente: com o bloco na mão, estica o braço para pôr, e pega outro
-  for (let i = 0; i < P; i++) {
-    const x = px(i), sai = i < S, ativo = segunda ? E.dias4 : E.dias, b = ativo > 0 && ativo < 1 ? fase(f - 0.05 * (P - 1 - i), 0.06, 0.18) * (1 - fase(f - 0.05 * (P - 1 - i), 0.56, 0.68)) : i === P - 1 && !segunda && E.dias === 0 ? fase(E.um, 0.17, 0.22) * (1 - fase(E.um, 0.92, 0.97)) : 0;
-    const apagado = i === P - 1 ? 1 : 1 - 0.6 * (1 - E.todos), duas = (A, B, t, xx, op, sx) => pessoa(A, xx, op * Math.min(1, 2 - 2 * t), sx) + pessoa(B, xx, op * Math.min(1, 2 * t), sx);
-    if (sai && E.sai > 0) { // vira para trás e vai embora, passo a passo
-      const anda = fase(E.sai, 0.08, 1), xx = x - 46 * anda, op = lim((1 - anda) / 0.35), v = anda * 3, t = v % 1, par = Math.floor(v) % 2, troca = fase(t, 0.9, 1), [A, B] = par ? ['b', 'a'] : ['a', 'b'];
-      gente += pessoa('tem' + (i + 1), x, 1 - fase(E.sai, 0.03, 0.06)) + some(duas(`anda${i + 1}${A}`, `anda${i + 1}${B}`, troca, xx, op, -1), fase(E.sai, 0, 0.04)); continue;
-    }
-    gente += duas('tem' + (i + 1), 'poe' + (i + 1), b, x, apagado, 1);
+  /** um terreno: o contorno do muro que vai ser feito, a pilha e os blocos já assentados, `dx` px para o lado */
+  const terreno = (B, tempo, dx) => {
+    const [ma, mb, mc] = [PALCO.muro + dx, PALCO.muro + (FIADA + 0.5) * BW + dx, g - FIADAS * BH], cheio = fase(tempo, B.fim * 0.8, B.fim), dentro = (x) => Math.max(x0, Math.min(x1, x)), borda = (x) => some(seg(dentro(x), g - 2, dentro(x), mc, 'f-pj'), lim(Math.min(x - x0, x1 - x) / 40)); let r = '';
+    if (mb > x0 && ma < x1) r += some(borda(ma) + some(seg(dentro(ma), mc, dentro(mb), mc, 'f-pj'), lim((Math.min(mb, x1) - Math.max(ma, x0)) / 40)) + borda(mb), 1 - cheio);
+    for (const [h, i] of B.postos) if (tempo >= h) { const [x, y] = lugar(M, i); if (x + dx > x0 - BW && x + dx < x1 + BW) r += bloco(x + dx, y); }
+    const n = Math.ceil(naPilha(B, tempo) / FUNDO); for (let v = 0; v < n; v++) { const q = lugarNaPilha(v); if (q.x + dx > x0 - BW && q.x + dx < x1 + BW) r += bloco(q.x + dx, g - q.h); }
+    return r;
+  };
+  o += outra ? terreno(OBRA4, t, 0) : terreno(OBRA6, t, -passeio * NV) + (m > 0 ? terreno(OBRA4, 0, NV * (1 - passeio)) : '');
+  // a gente
+  const fila = (k) => PALCO.fila - k * PALCO.passo, poses = outra ? gente(OBRA4, t) : E.sai > 0 ? FICAM.map((i, k) => { // dois foram embora: a fila fecha o buraco; depois, todos andam até o terreno ao lado
+    const q = fase(E.sai, 0.42 + 0.06 * k, 0.72 + 0.06 * k), de = i, k1 = mix(de, k, suave(q)), n = de - k; return { i, x: fila(k1), y: 8, passo: m > 0 ? passeio * 2 * Math.round(NV / 76) : suave(q) * 2 * n, d: m > 0 ? NV / (2 * Math.round(NV / 76)) : PALCO.passo / 2, alto: m > 0 ? embalo : lim(4 * Math.min(q, 1 - q)) * (n ? 1 : 0), desce: 1, inclina: 7 * embalo * (m > 0 ? 1 : 0) };
+  }) : gente(OBRA6, t);
+  if (E.sai > 0 && E.sai < 1) SAEM.forEach((i, j) => { // acenam, viram e saem andando
+    const q = E.sai - 0.05 * (1 - j), a = fase(q, 0, 0.09) * (1 - fase(q, 0.27, 0.34)), gira = fase(q, 0.3, 0.4), w = fase(q, 0.34, 0.95), de = fila(i), ate = x0 + 14, L = de - ate, n = Math.round(L / 27), an = w < 0.12 ? w * w / 0.2256 : (w - 0.06) / 0.94, x = de - L * an;
+    poses.push({ i, x, y: mix(8, 3, gira), vira: vira(1, -1, gira).vira, passo: an * n, d: L / n, alto: lim(w / 0.08), desce: 1, op: lim((x - ate) / 22), ...(a > 0 ? { mao: [mix(4, 13 + 4 * Math.sin(q * 62), suave(a)), mix(-42, -83, suave(a))] } : {}) });
+  });
+  poses.sort((a, b) => a.y - b.y || b.x - a.x);
+  for (const q of poses) {
+    if (q.massa) { const [x, y] = lugar(M, q.massa.bloco), l = BW * Math.min(1, q.massa.p * 1.15); if (l > 1) atras += `<path d="M${(x - BW / 2 + 1.5).toFixed(1)} ${(y + BH / 2 - 0.8).toFixed(1)}h${(l - 2).toFixed(1)}" style="fill:none;stroke:#301c16;stroke-width:4;stroke-linecap:round"/><path d="M${(x - BW / 2 + 1.5).toFixed(1)} ${(y + BH / 2 - 0.8).toFixed(1)}h${(l - 2).toFixed(1)}" style="fill:none;stroke:#d3cdc0;stroke-width:2.2;stroke-linecap:round"/>`; }
+    const y = g + q.y, r = pedreiro(q.i, { ...q, y }), b = q.bloco ? bloco(q.x + q.bloco.dx * q.vira, y - q.bloco.h, true) : '', op = (q.op ?? 1) * (q.i === 0 ? 1 : 1 - 0.55 * (1 - E.todos));
+    corpos += some(r.atras + b + r.frente, op);
   }
   // as três contagens: pedreiros, blocos e a folhinha com o dia
   nomes += texto(cx.p, c - 28, 'pedreiros', { solto: true }) + texto(cx.b, c - 28, 'blocos', { solto: true }) + texto(cx.d - 36, c - 1, 'dias', { a: 'end', solto: true });
@@ -82,14 +94,9 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
   o += p('folhinha', { x: cx.d, y: c - 15, w: 48, h: 53.67 });
   o += some(caixinha(cx.p, c), Math.max(E.so, E.seis, E.dois, E.quatro, E.div, E.par)) + some(caixinha(cx.b, c, N.total), E.sess) + some(ret(cx.d - 14.5, yd - 19, 27, 23, 'f-vez', 5).replace('<rect ', '<rect style="fill:#bcc7ec" '), Math.max(E.dez, E.div, E.par, E.seis, E.quatro));
   nomes += num(cx.p, c, N.um, 1 - fase(E.todos, 0, 0.45)) + num(cx.p, c, P, fase(E.todos, 0.5, 1) * (1 - fase(E.sai, 0.3, 0.42)) * deixa(E.vp)) + num(cx.p, c, N.ficam, fase(E.sai, 0.46, 0.58) * deixa(E.vf));
-  /** a contagem que troca de número a cada dia: o velho some antes de o novo entrar */
-  const conta = (v, op) => { if (op <= 0) return []; const i = Math.floor(v), r = v - i; return r === 0 ? [[i, op]] : [[i, op * (1 - fase(r, 0.3, 0.5))], [i + 1, op * fase(r, 0.52, 0.72)]]; };
-  const primeira = 1 - fase(E.limpa, 0, 0.45), depois = segunda ? 1 : 0;
-  // dia 1 já aparece com o primeiro bloco; os 6 blocos dele se completam no começo da contagem dos dias
-  const vb = !segunda && q < 1 ? [[0, 1 - fase(E.um, 0.7, 0.82)], [1, fase(E.um, 0.84, 0.95) * (1 - fase(q, 0.3, 0.5))], [N.p, fase(q, 0.52, 0.72)]] : conta(q, 1).map(([v, op]) => [v * n, op]);
-  const vd = !segunda && q < 1 ? [[1, fase(E.um, 0, 0.12)]] : q >= T ? [[T, 1]] : [[dia, 1 - fase(f, 0, 0.24)], [dia + 1, fase(f, 0.26, 0.5)]].filter(([v]) => v > 0);
-  if (!segunda || E.limpa < 0.5) { nomes += (segunda ? [[N.total, 1]] : vb).map(([v, op]) => num(cx.b, c, v, op * primeira * (v === N.total ? deixa(E.vt) : 1))).join('') + (segunda ? [[D, 1]] : vd).map(([v, op]) => num(cx.d, yd, v, op * primeira * (v === D ? deixa(E.vd) : 1), papel)).join(''); }
-  else { const e2 = fase(E.limpa, 0.55, 1); nomes += vb.map(([v, op]) => num(cx.b, c, v, op * e2)).join('') + vd.map(([v, op]) => num(cx.d, yd, v, op * e2 * (v === N.dias ? deixa(E.vq) : 1), papel)).join(''); }
+  const mostra = (l, x, y, op, k = '') => l.map(([v, q]) => num(x, y, v, q * op(v), k)).join('');
+  if (!outra) { const vai = 1 - fase(m, 0, 0.4), vem = fase(m, 0.6, 1); nomes += mostra(valendo(TROCA6.blocos, t, 0), cx.b, c, (v) => vai * (v === N.total ? deixa(E.vt) : 1)) + mostra(valendo(TROCA6.dias, t, 1), cx.d, yd, (v) => vai * (v === D ? deixa(E.vd) : 1), papel) + num(cx.b, c, 0, vem) + num(cx.d, yd, 1, vem, papel); }
+  else nomes += mostra(valendo(TROCA4.blocos, t, 0), cx.b, c, () => 1) + mostra(valendo(TROCA4.dias, t, 1), cx.d, yd, (v) => (v === N.dias ? deixa(E.vq) : 1), papel);
   // 6 · 10 = 60: o 6 sai dos pedreiros, o 10 da folhinha e o 60 do muro
   const de = (x, y = c) => ({ x, y, l: 'm' }), A = (x, y) => ({ x, y, l: 'mao', dx: TN }), chega = (v, d, t, k = '') => (v >= 1 ? mao(d.x, d.y, t, { c: 'semh' + k }) : ''), lp = A(K.p, K.y), ld = A(K.d, K.y), lt = A(K.t, K.y);
   const aceso = 1 - fase(E.sai, 0, 0.2);
@@ -106,7 +113,7 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
   o += some(caixinha(i4.x + TN, K.y), Math.min(1, E.i4 * 12)) + some(caixinha(i15.x + TN, K.y, N.dias), Math.min(1, E.i15 * 12));
   voo += viaja(E.i4, b, i4, N.ficam, { sai: [64, 26], chega: [14, 96] }) + viaja(E.i15, r, i15, N.dias, { sai: [60, 10], chega: [4, 44] });
   nomes += some(mao(K.t + 27, K.y, '=', { c: 'semh' }), Math.min(1, E.i4 * 8)) + chega(E.i4, i4, N.ficam) + some(mao(K.t + 66, K.y, '·', { c: 'semh' }), Math.min(1, E.i15 * 8)) + chega(E.i15, i15, N.dias);
-  return o + gente + ar + nomes + voo;
+  return o + atras + corpos + nomes + voo;
 };
 
 /** a frase, embaixo dos pedreiros: a seta vai até o que muda; nas contas não há seta, para os números passarem */
