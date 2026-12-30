@@ -13,6 +13,10 @@ informações está retardando seu trabalho… melhore"). Vale para toda sessão
 - **Nenhuma sessão abre pull request** (dono, 17/12/2026).
 - **Coordenação geral**: junta a entrega ao ramo do site (`app-prototipo-completo`), confere a junção, publica e avisa o
   dono e a sessão. Não refaz a conferência que a sessão já declarou; confere a junção e as telas da entrega.
+- **Pedido do dono que chega à coordenação** (dono, 30/12/2026: "Voce nao desenha voce passa a tarefa", "Melhorando o
+  prompt e o que eu peço para a outra sessao"): se é de desenho ou de tela, a coordenação não faz. Ela melhora o pedido e
+  passa à sessão da área: as palavras dele, a leitura do que ele quer, a referência já buscada, o que não mudar, a prova
+  de que ficou bom e o formato da entrega. Modelo: `docs/revisao/mat/cenas/DESENHO-DE-VERDADE.md`.
 - **Publicar**: só a coordenação geral. Outra sessão publica apenas com ordem direta do dono, pelo mesmo passo a passo
   (seção 5), e avisa a coordenação antes de começar, para não haver duas publicações ao mesmo tempo.
 - **Problema visual sem sessão responsável**: vai ao Ateliê (dono, 21/12/2026).
