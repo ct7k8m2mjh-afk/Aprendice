@@ -10,7 +10,6 @@ import type { ExemploFolha, FigFolha, FigPronta, FigViva } from '../../../logica
 import { reduz } from '../comum';
 import { htmlFolha } from './html';
 import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
-import { FiguraViva, temViva } from './FiguraViva';
 import { FiguraCena, PE_CENA, temCena } from './FiguraCena';
 import { soltaVez, tomaVez } from './vez';
 import { Icone } from '../../Icone';
@@ -164,8 +163,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
   return (
     <div className={kf('figura', c)} ref={ref} style={t ? { height: t.H + pe } : { height: 90 }}>
       {t && pe > 0 && <FiguraCena key={(f as FigPronta).cena} f={f as FigPronta} W={t.W} H={t.H} />}
-      {t && temViva(f) && <FiguraViva nome={(f as { viva: string }).viva} desc={descricaoDaFigura(f)} W={t.W} H={t.H} />}
-      {t && !pe && !temViva(f) && (
+      {t && !pe && (
         <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W} height={t.H} viewBox={`0 0 ${t.W} ${t.H}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
           onPointerDown={gira ? (e) => { e.currentTarget.setPointerCapture(e.pointerId); vira(e); } : undefined} onPointerMove={gira ? (e) => { if (e.buttons) vira(e); } : undefined}>
           <g dangerouslySetInnerHTML={{ __html: svgDaFigura(f, t.W, t.H, gira ? ang : undefined) }} />
