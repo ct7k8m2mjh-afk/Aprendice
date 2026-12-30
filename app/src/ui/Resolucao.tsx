@@ -140,15 +140,21 @@ function Trecho({ conta, materia }: { conta: string; materia?: string }) {
 export function partesDaResposta(s: string): { letra: Letra | null; resto: string; porte: 'curta' | 'media' | 'longa' } {
   const m = /^\s*(?:Alternativa|Letra)\s+([A-E])\s*(?:[—–:.-]\s*|$)([\s\S]*)$/.exec(s);
   const resto = (m ? m[2] : s).trim();
-  return { letra: m ? (m[1] as Letra) : null, resto, porte: resto.length <= 24 ? 'curta' : resto.length <= 60 ? 'media' : 'longa' };
+  return { letra: m ? (m[1] as Letra) : null, resto, porte: resto.length <= 18 ? 'curta' : resto.length <= 60 ? 'media' : 'longa' };
 }
+/** Fração comprida não quebra linha: a resposta vai para baixo do quadro da letra, na largura toda ("(4 · cos 85°)/(…)", mat/P41b3cb88). */
+const FRACAO_LARGA = /\((?:[^()]|\([^()]*\)){22,}\)\s*\/|\/\s*\((?:[^()]|\([^()]*\)){22,}\)/;
+/** Ao lado do quadro a resposta começa uma linha: "decrescentes." e "apenas a I." ganham maiúscula; conta e unidade ficam como estão. */
+const comecaResposta = (t: string) => /^(?!(?:sen|cos|tan|log|mol|mdc|mmc|det)\b)[a-zà-ú]{4,}[.,;:]?$/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : comecoDeFrase(t);
+/** O número não se separa da unidade na quebra de linha ("1,97 × 10⁸ m/s"). */
+const colaUnidade = (t: string) => t.replace(/([\d⁰¹²³⁴⁵⁶⁷⁸⁹°]) (?=(?:°C|[kcmMnµ]?(?:m|g|s|L|N|J|W|V|A|K|C|Pa|Hz|mol|cal|eV)|min|h|atm|reais|anos|dias)(?:[²³⁻·/.,;)\s]|$))/g, '$1\u00a0');
 function RespostaCerta({ s }: { s: string }) {
   const { letra, resto, porte } = partesDaResposta(s);
   if (!letra) return <p className="cor-resp">{txt(s)}</p>;
   return (
-    <p className={`cor-resp com-letra ${porte}`}>
+    <p className={`cor-resp com-letra ${porte}` + (FRACAO_LARGA.test(resto) ? ' larga' : '')}>
       <span className="cor-letra"><span className="sr">Alternativa </span>{letra}</span>
-      {resto && <span className="cor-valor">{txt(porte === 'longa' ? comecoDeFrase(resto) : resto)}</span>}
+      {resto && <span className="cor-valor">{txt(colaUnidade(comecaResposta(resto)))}</span>}
     </p>
   );
 }

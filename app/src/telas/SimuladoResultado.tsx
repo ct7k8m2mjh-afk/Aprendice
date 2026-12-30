@@ -94,7 +94,7 @@ export function SimuladoResultado() {
         {/* a nota é a maior coisa da tela; o nome do simulado, a data e o tempo são apoio, e a ação forte é refazer o que errou
             (dono, 30/12/2026, "O que importa é maior") */}
         <Anel valor={pct} tam={estreita ? 104 : 184} espessura={estreita ? 9 : 14}><span className={'rs-nota' + (f.total > 99 ? ' tres' : '')}><b>{f.acertos}</b><small>de {f.total}</small></span></Anel>
-        <div className="rs-txt">
+        <div className="sr-txt">
           <h1>{f.titulo}</h1>
           <p className="miolo num"><span>{Math.round(pct * 100)}% de acerto</span>{'\u00a0· '}<span>{formataTempo(f.seg)}</span>{'\u00a0· '}<span>{new Date(f.ts).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}</span></p>
           <p className="fraco" style={{ fontSize: 14, marginTop: 6 }}>{f.itens[0]?.p ? 'Selecione uma questão para ver a imagem da prova e o gabarito. A resolução comentada entra depois de aprovada pela banca do Aprendice.' : (nRev === 0 ? 'Nenhum erro e nenhuma questão em branco.' : nRev === 1 ? '1 questão entrou na sua revisão (erro ou em branco).' : `${nRev.toLocaleString('pt-BR')} questões entraram na sua revisão, entre erros e em branco.`)}</p>

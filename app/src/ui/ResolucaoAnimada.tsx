@@ -332,7 +332,7 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
   const rotVel = `${String(vel).replace('.', ',')}×`;
 
   return (
-    <section className={'ra' + (encaixada ? ' encaixada' + (atual >= 0 ? ' aberta' : '') : '')} aria-labelledby="ra-tit" ref={secao} onKeyDown={segura}>
+    <section className={'ra' + (encaixada ? ' encaixada' + (atual >= 0 ? ' aberta' : '') + (menos || atual >= n ? ' fim' : '') : '')} aria-labelledby="ra-tit" ref={secao} onKeyDown={segura}>
       <h3 id="ra-tit" className="cor-tit">Resolução animada</h3>
       {(!menos || (porFolha && varias)) && (atual < 0 ? (
         <div className="ra-assistir">
