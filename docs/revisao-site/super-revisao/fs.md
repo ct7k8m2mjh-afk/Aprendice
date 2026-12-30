@@ -99,7 +99,19 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
 - P0690e67b (S05.2, eleição dos EUA de 2016, oficial C): professor e auditor às cegas marcaram C, só porque A, B e D erram no
   que o mapa mostra; as duas partes da C pedem dados que a prova não dá ("maioria absoluta no Golfo" só vale somando os estados;
   "menos populosos" só como média por estado). Mantida pela regra (os dois chegam à oficial); a resolução explica os dois sentidos.
+- P68367da8 (UPE 2021 SSA3 · questão 95, S06.1, oficial C): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram D
+  (institucionalização, a rotinização do carisma de Weber); "substancialização" não é termo da sociologia dos movimentos sociais.
+- P016bbe3a (S05.6, Gramsci, oficial C): professor e auditor às cegas marcaram C. Pela letra do trecho a hegemonia fica com a sociedade
+  civil; a C só se sustenta pelo "Estado ampliado" de Gramsci (Cadernos do Cárcere, C6 §88). Mantida; a resolução explica a tensão.
 - P74d6e0cf (Unicamp, S01.2): o auditor marcou B às cegas; o professor marcou A (oficial) com certeza alta. Mantida.
 - P3002827e (Unicamp 2026 q23, S01.3, oficial D): professor e auditor às cegas marcaram D. O aluno leigo ficava entre C e D:
   a resolução agora mostra por que a C erra no final. Dado para a coordenação: o auditor achou o mesmo item na Unicamp 2025;
   conferir se o ano da prova está certo.
+- P33a9d1ef (UPE SSA3 2026, S07.1, oficial D): professor e segundo professor às cegas marcaram D, com certeza média (o texto não cita
+  ações interrompidas; as outras não tratam do que a questão pede). Mantida; a resolução diz isso ao aluno.
+- P9b2d07a5 (UEMG 2022 q32, S01.1): estava fora do ar por falta de gabarito. A banca só publicou o preliminar (C); o definitivo não foi
+  achado (busca de 30/12). Dois especialistas às cegas marcaram C, igual ao preliminar: entra com o gabarito do Aprendice.
+- P66cf9396 (Unicentro 2026 q68, S08.2, oficial A): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram E; a A atribui
+  às culturas o que a frase citada diz dos meios de comunicação. Não foi possível abrir o artigo original de Santaella (rede bloqueada).
+- P87fad896 (Unesp 2024 meio de ano q58, S08.3, oficial B): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram D
+  (o texto 2 leva ao fim da comunicação); a escolha pela B é de interpretação, sem fato conferível.

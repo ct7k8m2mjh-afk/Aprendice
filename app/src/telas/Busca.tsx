@@ -14,6 +14,7 @@ import type { MateriaId } from '../dados/tipos';
 import { useGeral } from '../dados/revisao';
 import { agrupaPorCapitulo } from '../logica/revisaoGeral';
 import { achaTopicos, paradaDaPagina, rotaLivro, tokens } from '../logica/revisaoLivro';
+import { linkFlash } from '../logica/sessaoFlash';
 
 interface Resultado { grupo: string; titulo: string; det: string; ir: string; m?: MateriaId; ic?: string }
 
@@ -62,7 +63,7 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
           if (n) r.push({ grupo: 'Conteúdos', titulo: s.nome.charAt(0).toUpperCase() + s.nome.slice(1), det: `${nomeMateria(mc.id)} · ${mod.nome} · ${n} ${n === 1 ? 'questão' : 'questões'}${onde}`, ir: `/m/${mc.id}/escada/${s.id}`, m: mc.id, ic: s.id });
         }
       }
-      for (const c of mc.conteudo.flash) r.push({ grupo: 'Flashcards', titulo: c.frente, det: `Flashcard · ${nomeMateria(mc.id)}`, ir: `/m/${mc.id}/flashcards/sessao?c=${c.id}`, m: mc.id });
+      for (const c of mc.conteudo.flash) r.push({ grupo: 'Flashcards', titulo: c.frente, det: `Flashcard · ${nomeMateria(mc.id)}`, ir: linkFlash(mc.id, c.id), m: mc.id });
     }
     for (const e of provasCompletas || []) r.push({ grupo: 'Simulados', titulo: e.titulo, det: `Prova completa · ${e.questoes} questões`, ir: `/simulados/prova/${encodeURIComponent(e.id)}` });
     for (const p of CATALOGO) r.push({ grupo: 'Provas e faculdades', titulo: `${p.prova} · ${p.sigla || p.instituicao}`, det: [p.cidade, p.uf].filter(Boolean).join(' · ') || p.regiao, ir: `/provas/${p.id}` });

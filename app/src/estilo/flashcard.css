@@ -186,7 +186,7 @@
 /* no tema escuro, um contorno claro e fino em volta do desenho (aprovado pelo dono em 21/12/2026): o traço escuro dele
    quase sumia no cartão escuro (1,06 a 1,17:1). É o filtro SVG de ui/Desenho2D.tsx: um fio só do lado de fora do
    desenho, com a mesma grossura na tela em todos, que não entra nas partes meio transparentes. */
-[data-theme='dark'] .fcard-d2 image { filter: url(#fcard-contorno); }
+[data-theme='dark'] .fcard-d2 image { filter: var(--fio, url(#fcard-contorno)); }
 .fcard-d2-fio { flood-color: color-mix(in srgb, #FCFAF5 82%, var(--fc-bg)); flood-opacity: 1; }
 .fcard-d2-pena { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
 .fcard-d2-anima .fcard-d2-pena { stroke-dashoffset: 1; animation: fcard-d2-pena var(--pena-t, 1.6s) var(--pena-a, .15s) cubic-bezier(.32, .06, .55, .97) forwards; }
@@ -592,3 +592,41 @@ a.ffim-mini:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px
 .ffim-acoes { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; gap: calc(10px * var(--fk)); padding: calc(18px * var(--fk)) calc(22px * var(--fk)) calc(16px * var(--fk)); border-top: 1px solid var(--linha); }
 .ffim-acoes .btn:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .ffim-grade li, .ffim-leque .ffim-mini, .ffim-barra { animation: none; } .ffim-mini { transition: none; } }
+
+/* ============================================================================================================
+   O CARTÃO DE VERDADE NOS BOTÕES "Flashcards" da matéria e do Início (dono, 30/12/2026: "O flash card precisa ser igual
+   como realmente é no botão"; ui/CartaoVitrine.tsx): o mesmo cartão e o mesmo leque da aba, na largura que eles têm lá, e
+   a cena inteira reduzida por escala (--fv-s, medida pelo palco). Passam 5, um a cada 5 s, com a troca da aba: o da frente
+   sai na diagonal (0,23 s) e o próximo sobe do leque (0,36 s). Só transform, opacity e visibility.
+   ============================================================================================================ */
+.fv-cena.fcard-area { position: absolute; left: 50%; top: 50%; width: 1132px; display: grid; pointer-events: none; transform: translate(-50%, -50%) scale(var(--fv-s, .33)); }
+@media (max-width: 1360px) { .fv-cena.fcard-area { width: 972px; } }
+/* na aba o papel é o creme do site, e não o véu da matéria (base.css): a caixa de resposta fica da mesma cor */
+.fv-cena { --papel: #F5F0E6; --folha: #FCFAF5; }
+[data-theme='dark'] .fv-cena { --papel: #1A1712; --folha: #24201A; }
+.fv-vez { --fv-t: calc(var(--i) * 5s - 25.5s); grid-area: 1 / 1; visibility: hidden; animation: fv-vez 25s linear var(--fv-t) infinite; }
+.fv-vez .fcard-mesa { height: 100%; margin: 0; padding: 0; }
+.fv-vez .fcard-leque { bottom: 0; }
+.fv-vez .fcard.fcard-frente { height: 100%; animation: fv-cartao 25s linear var(--fv-t) infinite; }
+.fv-vez .fcard-lq { animation: fv-lq 25s linear var(--fv-t) infinite; }
+.fv-vez .fcard-lq-3 { animation-name: fv-lq-novo; }
+@keyframes fv-vez { 0% { visibility: visible; } 20%, 100% { visibility: hidden; } }
+@keyframes fv-cartao { 0% { transform: rotate(2deg) translate(3px, 6px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); } 1.44% { transform: none; opacity: 1; }
+  19.08% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, 1, 1); } 20%, 100% { transform: translate(-64px, 44px) rotate(-7deg); opacity: 0; } }
+@keyframes fv-lq { 0% { transform: var(--de); animation-timing-function: cubic-bezier(.2, .7, .2, 1); } 1.52%, 100% { transform: var(--pose); } }
+@keyframes fv-lq-novo { 0% { opacity: 0; transform: var(--de); animation-timing-function: cubic-bezier(.2, .7, .2, 1); } 1.52%, 100% { opacity: 1; transform: var(--pose); } }
+@media (hover: hover) { .grande-item:hover :is(.fv-vez, .fv-vez .fcard, .fv-vez .fcard-lq) { animation-play-state: paused; } }
+.grande-item:focus-visible :is(.fv-vez, .fv-vez .fcard, .fv-vez .fcard-lq) { animation-play-state: paused; }
+/* o campo como o aluno o encontra na aba: vazio e já pronto para digitar */
+.fv-vez .fcard-cx-campo { display: flex; align-items: center; color: var(--lapis); border-color: var(--fc-cx-bg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fc-cx-bg) 22%, transparent); }
+.fv-vez .fcard-cx-enviar { display: inline-flex; align-items: center; }
+/* movimento reduzido: o primeiro cartão, parado (as animações da .fcard-area já ficam desligadas acima) */
+@media (prefers-reduced-motion: reduce) { .fv-vez:first-child { visibility: visible; } }
+/* o seletor de temas (proposta flash-aba-temas, opção b): as peças do de matérias; o nome do tema pode ocupar duas linhas */
+/* o menu se alinha pela direita dos botões, para não passar por cima do título */
+.fcard-acts:has(.fcard-mt) { position: relative; }
+.fcard-escw:has(> .fcard-mt) { position: static; }
+.fcard-mt .fcard-grade { max-height: min(520px, calc(100vh - 250px)); overflow-y: auto; scrollbar-width: thin; }
+.fcard-mt .fcard-bt:not(.fcard-btodas) { min-height: 104px; }
+.fcard-mt .fcard-bt:not(.fcard-btodas) .fcard-mn { white-space: normal; text-wrap: balance; }
+.fcard-esc-tema { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

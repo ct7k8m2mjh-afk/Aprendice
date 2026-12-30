@@ -1,4 +1,4 @@
-import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { Casca } from './ui/Casca';
 import { EstiloMaterias } from './ui/comum';
 import { useEstado } from './estado/loja';
@@ -11,11 +11,9 @@ import { Escada } from './telas/Escada';
 import { QuestaoTela } from './telas/Questao';
 import { Treino } from './telas/Treino';
 import { TreinoMisto } from './telas/TreinoMisto';
-import { Flashcards } from './telas/Flashcards';
-import { abaFlash } from './logica/proposta';
-import { enderecoAba } from './logica/sessaoFlash';
 import { FlashcardsGeral } from './telas/FlashcardsGeral';
-import { NovaPorVisita } from './ui/novaPorVisita';
+import { linkFlash } from './logica/sessaoFlash';
+import { propostaAba } from './logica/proposta';
 import { Simulados } from './telas/Simulados';
 import { SimuladoExec, SimuladoNovo, SimuladoConteudo, SimuladoRefazer } from './telas/SimuladoExec';
 import { SimuladoResultado } from './telas/SimuladoResultado';
@@ -40,7 +38,8 @@ function Rotas() {
   const loc = useLocation();
   // sistema do protótipo: o menu continua visível no estudo e no simulado em andamento; some só na "Tela cheia" escolhida pelo aluno
   const telaCheia = useTelaCheia();
-  const estudo = /^\/m\/\w+\/(q|treino|revisao|essencial\/)/.test(loc.pathname) || loc.pathname.includes('/flashcards/sessao') || loc.pathname === '/flashcards' || loc.pathname.startsWith('/simulado/agora') || loc.pathname === '/hoje/sessao';
+  propostaAba(); // a chave da proposta vale em qualquer tela em que a visita comece
+  const estudo = /^\/m\/\w+\/(q|treino|revisao|essencial\/)/.test(loc.pathname) || loc.pathname === '/flashcards' || loc.pathname.startsWith('/simulado/agora') || loc.pathname === '/hoje/sessao';
   useEffect(() => { if (!estudo) defineTelaCheia(false); }, [estudo]);
   // contas de verdade (20/11/2026): a privacidade abre sem conta; sem sessão (ou sem perfil de estudo), as boas-vindas
   const conta = useConta();
@@ -76,8 +75,9 @@ function Rotas() {
         {/* Matemática abre no livro de revisão (dono, 13/12/2026); as outras matérias continuam na tela de tópicos */}
         <Route path="/m/:m/geral" element={<RevisaoGeralRota />} />
         <Route path="/m/:m/geral/:parte" element={<RevisaoGeralRota />} />
-        <Route path="/m/:m/flashcards" element={<FlashMateria />} />
-        <Route path="/m/:m/flashcards/sessao" element={<FlashMateria sessao />} />
+        {/* flashcard se estuda só na aba Flashcards (dono, 30/12/2026): os endereços de dentro da matéria levam para lá */}
+        <Route path="/m/:m/flashcards" element={<FlashNaAba />} />
+        <Route path="/m/:m/flashcards/sessao" element={<FlashNaAba />} />
         <Route path="/simulados" element={<Simulados />} />
         <Route path="/simulados/prova/:chave" element={<SimuladoNovo />} />
         <Route path="/simulados/conteudo" element={<SimuladoConteudo />} />
@@ -107,11 +107,12 @@ function Rotas() {
   );
 }
 
-/** Os flashcards de uma matéria. Com a proposta aba=1, moram na aba Flashcards, e estes endereços levam para lá. */
-function FlashMateria({ sessao = false }: { sessao?: boolean }) {
-  const { pathname, search } = useLocation();
-  if (abaFlash()) return <Navigate to={enderecoAba(pathname.split('/')[2], sessao, search)} replace />;
-  return <NovaPorVisita><Flashcards sessao={sessao} /></NovaPorVisita>;
+/** Os endereços antigos de flashcards de uma matéria abrem a aba já nela (e no cartão pedido, ?c=); com replace, o Voltar do
+ *  navegador volta para onde o aluno estava. */
+function FlashNaAba() {
+  const { m } = useParams();
+  const c = new URLSearchParams(useLocation().search).get('c');
+  return <Navigate to={linkFlash(m || '', c)} replace />;
 }
 
 export function App() {

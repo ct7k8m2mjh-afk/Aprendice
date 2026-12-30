@@ -1,6 +1,6 @@
 // O baralho da matéria (aprovado pelo dono em 30/12/2026, flash-baralho): a conta de cada montinho e as colunas da grade
 import { describe, expect, it } from 'vitest';
-import { enderecoAba, filaTreino, montaSessaoMateria, montaTreinoFlash, resumoBaralho } from '../logica/sessaoFlash';
+import { filaTreino, montaSessaoMateria, montaTreinoFlash, resumoBaralho } from '../logica/sessaoFlash';
 import { marcaFlash, marcaFlashTreino, quandoVoltaTreino } from '../logica/revisao';
 import { colunasBaralho } from '../ui/BaralhoMateria';
 import type { FlashRec } from '../estado/tipos';
@@ -51,6 +51,8 @@ describe('treino extra, com tudo em dia (proposta de 30/12/2026)', () => {
   it('a fila começa pelos que voltam antes, e os respondidos hoje vão para o fim (outro treino traz outros)', () => {
     const f = { a: rec(2, AG + 5 * D), b: rec(2, AG + D), c: { ...rec(2, AG + 2 * D), hist: [{ ts: AG - 1000, v: 'a' as const }] } };
     expect(filaTreino([c('a'), c('b'), c('c')], f, AG).map((x) => x.id)).toEqual(['b', 'a', 'c']);
+    // o que ele acabou de errar já venceu: abre o treino seguinte
+    expect(filaTreino([c('a'), c('b'), c('c')], { ...f, c: { ...f.c, vence: AG - 10 } }, AG).map((x) => x.id)).toEqual(['c', 'b', 'a']);
   });
   it('sem o treino, a capa segue como hoje (o que volta antes, mesmo respondido hoje); com ele, mostra o que abre o treino', () => {
     const f = { a: { ...rec(1, AG + D), hist: [{ ts: AG - 1000, v: 'a' as const }] }, b: rec(2, AG + 4 * D) };
@@ -71,10 +73,5 @@ describe('os flashcards na aba Flashcards (proposta de 30/12/2026)', () => {
     const l = [{ ...c('v'), mod: 'B01' }, { ...c('n', 2), mod: 'B02' }, { ...c('d'), mod: 'B01' }];
     const f = { v: rec(1, AG - D), d: rec(2, AG + D) }, p = (so: '' | 'venc' | 'novos' | 'treino', mod = '', id = '') => montaSessaoMateria(l, f, { so, mod, c: id }, 20, AG);
     expect([p('venc'), p('novos'), p('treino', 'B01'), p('novos', '', 'd')]).toEqual([['v'], ['v', 'n'], ['v', 'd'], ['d', 'v', 'n']]);
-  });
-  it('os endereços de dentro da matéria levam para a aba, com o tema, o tipo e o cartão pedidos', () => {
-    expect(enderecoAba('bio')).toBe('/flashcards?m=bio');
-    expect(enderecoAba('bio', true, '?mod=B01&so=venc')).toBe('/flashcards?m=bio&mod=B01&so=venc');
-    expect(enderecoAba('mat', true, '?c=mat-d010')).toBe('/flashcards?m=mat&c=mat-d010&so=novos');
   });
 });

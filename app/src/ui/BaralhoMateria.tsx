@@ -35,7 +35,7 @@ function desenho(m: MateriaId, c?: Flashcard): string | null {
 function Des({ m, c, cedo = false }: { m: MateriaId; c?: Flashcard; cedo?: boolean }) {
   const src = desenho(m, c);
   return <span className={'bar-des' + (c?.img ? ' bar-fig' : '')} aria-hidden>{src
-    ? <img src={src} alt="" decoding="async" loading={cedo ? 'eager' : 'lazy'} draggable={false} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+    ? <img src={src} alt="" decoding={cedo ? 'sync' : 'async'} loading={cedo ? 'eager' : 'lazy'} draggable={false} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
     : <Icone nome={`m_${m}` as NomeIcone} tam={48} />}</span>;
 }
 
@@ -76,11 +76,13 @@ function nomeInteiro(nome: string): ReactNode[] {
 
 /** de onde o aluno começou a sessão (o tema e a rolagem): ao voltar dela, a tela e o foco ficam ali; visita nova abre no alto */
 const CHAVE_VOLTA = 'ap-baralho-volta';
-function guardaVolta(m: MateriaId, mod: string) { try { sessionStorage.setItem(CHAVE_VOLTA, JSON.stringify({ m, mod, y: Math.round(scrollY) })); } catch { /* sem armazenamento */ } }
-function leVolta(m: MateriaId): { mod: string; y: number } | null {
+type Onde = MateriaId | 'todas';
+function guardaVolta(m: Onde, mod: string) { try { sessionStorage.setItem(CHAVE_VOLTA, JSON.stringify({ m, mod, y: Math.round(scrollY) })); } catch { /* sem armazenamento */ } }
+function leVolta(m: Onde): { mod: string; y: number } | null {
   try { const x = JSON.parse(sessionStorage.getItem(CHAVE_VOLTA) || 'null'); return x && x.m === m && typeof x.mod === 'string' ? { mod: x.mod, y: +x.y || 0 } : null; } catch { return null; }
 }
-function esqueceVolta() { try { sessionStorage.removeItem(CHAVE_VOLTA); } catch { /* sem armazenamento */ } }
+/** só a desta tela: abrir a matéria não apaga de onde o aluno saiu na capa de todas */
+function esqueceVolta(m: Onde) { if (leVolta(m)) try { sessionStorage.removeItem(CHAVE_VOLTA); } catch { /* sem armazenamento */ } }
 
 /** quantas cartas aparecem atrás da primeira no montinho do tema */
 const atras = (n: number) => (n <= 1 ? 0 : n <= 3 ? 1 : n <= 7 ? 2 : 3);
@@ -108,8 +110,8 @@ function Fio() {
   );
 }
 
-export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, voltando, treinar = false, aba = false, aoComecar }: {
-  m: MateriaId; /** na aba Flashcards: a capa leva o nome da matéria, porque o título da tela já é Flashcards */ aba?: boolean; /** os cartões que o aluno não tirou */ cartoes: Flashcard[]; flash: Record<string, FlashRec | undefined>; temas: Tema[];
+export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, voltando, treinar = false, aba = false, soCapa = false, titulo, aoComecar }: {
+  m: MateriaId; /** o nome na capa: o da matéria, ou o do tema escolhido */ titulo?: string; /** na aba Flashcards: a capa leva o nome da matéria, porque o título da tela já é Flashcards */ aba?: boolean; /** só a capa "Tudo em dia", no lugar do cartão (os temas ficam no seletor) */ soCapa?: boolean; /** os cartões que o aluno não tirou */ cartoes: Flashcard[]; flash: Record<string, FlashRec | undefined>; temas: Tema[];
   /** "O próximo cartão que você já viu volta amanhã." */ volta: string; ocultos: number; /** o aluno está saindo de uma sessão (Voltar da tela ou do navegador) */ voltando: boolean;
   /** começa a sessão (do tema, ou da matéria toda); so: só os que estão para rever, ou o treino extra */ aoComecar: (mod: string, so: So) => void;
   /** com tudo em dia, a capa e os temas oferecem o treino extra (proposta de 30/12/2026) */ treinar?: boolean;
@@ -122,10 +124,15 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
   const raiz = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const de = voltando ? leVolta(m) : null;
-    if (!de) { esqueceVolta(); return; }
+    if (!de) {
+      esqueceVolta(m);
+      // escolheu a matéria no seletor, ou abriu um montinho: o foco do teclado vem para o baralho novo
+      if (aba && !voltando && document.activeElement === document.body) raiz.current?.querySelector<HTMLElement>('#bar-tit')?.focus({ preventScroll: true });
+      return;
+    }
     // depois de a tela se acomodar (gradeTexto.ts alinha os blocos no quadro seguinte)
     const t = setTimeout(() => {
-      esqueceVolta();
+      esqueceVolta(m);
       window.scrollTo({ top: de.y, behavior: 'instant' });
       const montes = [...(raiz.current?.querySelectorAll<HTMLButtonElement>('.bar-monte') || [])];
       const k = montes.findIndex((x) => x.dataset.mod === de.mod);
@@ -150,7 +157,7 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
         <div className={'bar-capa' + (abre ? ' bar-viva' : '')} onClick={comecaTudo}>
           <DesCapa m={m} c={tudo.primeiro} />
           <div className="bar-lado">
-            {aba ? <h2 id="bar-tit" className="bar-nome" tabIndex={-1}>{(infoMateria(m) || MATERIAS[0]).nome}</h2> : <h1 id="bar-tit" tabIndex={-1}>Flashcards</h1>}
+            {aba ? <h2 id="bar-tit" className="bar-nome" tabIndex={-1}>{titulo || (infoMateria(m) || MATERIAS[0]).nome}</h2> : <h1 id="bar-tit" tabIndex={-1}>Flashcards</h1>}
             {n ? (
               <p className="bar-num"><b className="num">{tudo.venc || tudo.novos}</b><span>{tudo.venc
                 ? <>{tudo.venc === 1 ? 'cartão' : 'cartões'} para<br />rever hoje</>
@@ -163,7 +170,7 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
                 </button>
               )}
               {extra && <button type="button" className="btn bar-comecar bar-treinar" onClick={(e) => { e.stopPropagation(); comecaTudo(); }}><Icone nome="cartas" />Treinar mesmo assim</button>}
-              <p className="bar-det num">{!n ? (extra && tudo.volta ? <>O próximo cartão volta {emDias(tudo.volta)}.<br />Só o que você errar volta antes.</> : volta)
+              <p className="bar-det num">{!n ? (extra && tudo.volta ? <>O próximo cartão volta {emDias(tudo.volta)}.<br />Só o que você não acertar volta antes.</> : volta)
                 : novato ? <>{espera > n ? `${n} por vez. ` : ''}Você escreve a resposta em uma palavra.</>
                 : [espera > n && `${n} por vez`, tudo.venc > 0 && tudo.novos > 0 && `Depois, ${plural(tudo.novos, 'novo', 'novos')}`].filter(Boolean).join('. ')}</p>
             </div>
@@ -171,7 +178,7 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
         </div>
       </section>
 
-      {montes.length > 1 && (
+      {!soCapa && montes.length > 1 && (
         <section className="bar-temas" aria-labelledby="bar-tem">
           <div className="bar-cab"><h2 id="bar-tem">{n ? 'Escolha um tema' : 'Temas'}</h2><span className="bar-legenda num"><i className="bar-fios" aria-hidden><i style={{ width: `${(tudo.firmes / tudo.total) * 100}%` }} /></i>{tudo.firmes} de {tudo.total} na memória</span></div>
           <ul style={{ '--cols': colunasBaralho(montes.length) } as CSSProperties}>
@@ -203,24 +210,33 @@ function Monte({ m, nome, mod, r, i, volta, treinar, convite = 'Treinar mesmo as
 export type MateriaBaralho = { m: MateriaId; nome: string; cartoes: Flashcard[]; flash: Record<string, FlashRec | undefined> };
 /** A aba Flashcards com todas as matérias em dia: a mesma capa, com o treino extra, e um montinho por matéria, cada um na
  *  cor dela; clicar abre o baralho da matéria, com os temas. */
-export function BaralhoGeral({ nome, materias, aoComecar, aoEscolher }: { /** "Todas as matérias", "Biologia e Química" */ nome: string; materias: MateriaBaralho[]; aoComecar: () => void; aoEscolher: (m: MateriaId) => void }) {
+export function BaralhoGeral({ nome, materias, voltando, soCapa = false, aoComecar, aoEscolher }: { voltando: boolean; soCapa?: boolean; /** "Todas as matérias", "Biologia e Química" */ nome: string; materias: MateriaBaralho[]; aoComecar: () => void; aoEscolher: (m: MateriaId) => void }) {
   const montes = useMemo(() => materias.map((x) => ({ x, r: resumoBaralho(x.cartoes, x.flash, undefined, undefined, true) })).filter((y) => y.r.total), [materias]);
+  // o cartão que abre o treino, e as matérias dos três seguintes, nas cartas de trás (como no cartão da sessão)
   const abre = useMemo(() => {
-    const id = montaTreinoFlash(materias, 1)[0];
-    const x = id && materias.find((y) => y.m === id.m);
-    return x ? { m: x.m, c: x.cartoes.find((c) => c.id === id.id) } : null;
+    const l = montaTreinoFlash(materias, 4), id = l[0], x = id && materias.find((y) => y.m === id.m);
+    return x ? { m: x.m, c: x.cartoes.find((c) => c.id === id.id), leque: l.slice(1).map((y) => y.m) } : null;
   }, [materias]);
   const raiz = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const de = voltando ? leVolta('todas') : null;
+    const t = setTimeout(() => {
+      esqueceVolta('todas');
+      if (de) window.scrollTo({ top: de.y, behavior: 'instant' });
+      if (de || document.activeElement === document.body) (de?.mod ? raiz.current?.querySelector<HTMLElement>(`.bar-monte[data-mod="${de.mod}"]`) : raiz.current?.querySelector<HTMLElement>(de ? '.bar-comecar' : '#bar-tit'))?.focus({ preventScroll: true });
+    }, 80);
+    return () => clearTimeout(t);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   if (!abre) return null;
   const datas = montes.flatMap((y) => (y.r.volta ? [y.r.volta] : []));
   const firmes = montes.reduce((a, y) => a + y.r.firmes, 0), total = montes.reduce((a, y) => a + y.r.total, 0);
-  const comeca = () => comecaCom(raiz.current?.querySelector<HTMLElement>('.bar-capa') || null, aoComecar);
+  const comeca = () => { guardaVolta('todas', ''); comecaCom(raiz.current?.querySelector<HTMLElement>('.bar-capa') || null, aoComecar); };
   const cor = daCor(abre.m);
   return (
     <div className="bar bar-aba" ref={raiz}>
       <Fio />
       <section className={`bar-mesa ${cor.className}`} style={cor.style} aria-labelledby="bar-tit">
-        {[3, 2, 1].map((k) => <i key={k} className={`bar-lq bar-lq-${k}`} aria-hidden />)}
+        {[3, 2, 1].map((k) => { const x = daCor(abre.leque[k - 1] || abre.m); return <i key={k} className={`bar-lq bar-lq-${k} ${x.className}`} style={x.style} aria-hidden />; })}
         <div className="bar-capa bar-viva" onClick={comeca}>
           <DesCapa m={abre.m} c={abre.c} />
           <div className="bar-lado">
@@ -228,16 +244,16 @@ export function BaralhoGeral({ nome, materias, aoComecar, aoEscolher }: { /** "T
             <p className="bar-dia">Tudo em dia</p>
             <div className="bar-acoes">
               <button type="button" className="btn bar-comecar bar-treinar" onClick={(e) => { e.stopPropagation(); comeca(); }}><Icone nome="cartas" />Treinar mesmo assim</button>
-              {datas.length > 0 && <p className="bar-det num">O próximo cartão volta {emDias(Math.min(...datas))}.<br />Só o que você errar volta antes.</p>}
+              {datas.length > 0 && <p className="bar-det num">O próximo cartão volta {emDias(Math.min(...datas))}.<br />Só o que você não acertar volta antes.</p>}
             </div>
           </div>
         </div>
       </section>
-      {montes.length > 1 && (
+      {!soCapa && montes.length > 1 && (
         <section className="bar-temas" aria-labelledby="bar-tem">
           <div className="bar-cab"><h2 id="bar-tem">Matérias</h2><span className="bar-legenda num"><i className="bar-fios" aria-hidden><i style={{ width: `${(firmes / total) * 100}%` }} /></i>{firmes} de {total} na memória</span></div>
           <ul style={{ '--cols': colunasBaralho(montes.length) } as CSSProperties}>
-            {montes.map(({ x, r }, i) => { const k = daCor(x.m); return <li key={x.m} className={k.className} style={k.style}><Monte m={x.m} nome={x.nome} r={r} i={i} mod={x.m} volta={r.volta} treinar convite="Ver os temas" aoComecar={() => aoEscolher(x.m)} /></li>; })}
+            {montes.map(({ x, r }, i) => { const k = daCor(x.m); return <li key={x.m} className={k.className} style={k.style}><Monte m={x.m} nome={x.nome} r={r} i={i} mod={x.m} volta={r.volta} treinar convite="Ver os temas" aoComecar={() => { guardaVolta('todas', x.m); aoEscolher(x.m); }} /></li>; })}
           </ul>
         </section>
       )}

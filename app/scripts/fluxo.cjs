@@ -73,7 +73,7 @@ async function percorre(b, largura, tema) {
   const mat = await (await ctx.request.get(BASE + 'conteudo/bio/materia.json')).json();
   const cartao = mat.flash.find((c) => /^\p{L}+$/u.test(c.verso));
   assert.ok(cartao, 'há um cartão com resposta de uma palavra só');
-  await p.goto(BASE + '#/m/bio/flashcards/sessao?c=' + cartao.id);
+  await p.goto(BASE + '#/flashcards?m=bio&c=' + cartao.id);
   await p.waitForSelector('.fcard-linha');
   await p.fill('.fcard-linha', cartao.verso);
   await p.click('.fcard-cx-enviar');

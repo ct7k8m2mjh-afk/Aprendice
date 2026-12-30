@@ -12,7 +12,7 @@ import { Icone, type NomeIcone } from '../ui/Icone';
 import { areasDe, rotaMateria } from '../logica/materiaInteira';
 import { estadoMateriaVazio } from '../estado/tipos';
 import { revisoesVencidas } from '../logica/cicloRevisao';
-import { linkFlash } from '../logica/proposta';
+import { linkFlash } from '../logica/sessaoFlash';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { conceitoMarcada } from '../logica/escada';
 import { FiltroRegiaoChips, defineFiltroRegiao, useRegiao } from '../ui/FiltroRegiao';

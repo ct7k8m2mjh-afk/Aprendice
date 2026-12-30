@@ -20,6 +20,32 @@ export function vencidosENovos<T extends Pick<Flashcard, 'id' | 'peso'>>(cartoes
 
 export interface ItemRodada { m: MateriaId; id: string }
 
+/** O endereço da aba Flashcards numa matéria só (o botão da matéria, a revisão); c = o cartão que abre a rodada (a busca). */
+export function linkFlash(m: string, c?: string | null): string {
+  return '/flashcards?' + new URLSearchParams({ m, ...(c ? { c } : {}) });
+}
+
+export interface RodadaGuardada<N = string> { /** o pedido: as matérias da rodada (e o cartão da busca) */ k: string; fila: ItemRodada[]; i: number; res: Record<string, N> }
+/** quantas rodadas a visita guarda: a de todas as matérias não se perde quando o aluno abre a de uma só */
+const N_GUARDADAS = 4;
+/** As rodadas guardadas, da mais nova para a mais antiga. Aceita o formato de antes, de uma rodada só. */
+export function lidasRodadas<N>(texto: string | null): RodadaGuardada<N>[] {
+  try {
+    const x = JSON.parse(texto || 'null'), l = Array.isArray(x) ? x : [x];
+    return l.filter((r) => r && typeof r.k === 'string' && Array.isArray(r.fila) && r.fila.length > 0 && typeof r.i === 'number');
+  } catch { return []; }
+}
+/** A lista com esta rodada na frente (a vazia não se guarda: ao voltar, a aba olha de novo o que há para rever). */
+export function comRodada<N>(l: RodadaGuardada<N>[], r: RodadaGuardada<N>): RodadaGuardada<N>[] {
+  return [...(r.fila.length ? [r] : []), ...l.filter((x) => x.k !== r.k)].slice(0, N_GUARDADAS);
+}
+/** A rodada guardada deste pedido continua de onde parou; a que já terminou só vale ao recarregar a página: quem chega de
+ *  novo pelo botão ou pelo menu começa outra, em vez de rever o "Rodada concluída". */
+export function retomaRodada<N>(l: RodadaGuardada<N>[], k: string, recarregou: boolean): RodadaGuardada<N> | null {
+  const r = l.find((x) => x.k === k);
+  return r && (r.i < r.fila.length || recarregou) ? r : null;
+}
+
 /** A rodada da aba Flashcards: os vencidos de todas as matérias pela data em que venceram, depois os novos, uma matéria
  *  de cada vez (na ordem do menu), até n cartões. */
 export function montaRodadaFlash(materias: { m: MateriaId; cartoes: Pick<Flashcard, 'id' | 'peso'>[]; flash: Record<string, FlashRec | undefined> }[], n = N_SESSAO_FLASH, agora = Date.now(),
@@ -44,12 +70,15 @@ export function montaRodadaFlash(materias: { m: MateriaId; cartoes: Pick<Flashca
   return out;
 }
 
-/** A fila do treino extra (tudo em dia): primeiro os que voltam antes; os que o aluno já respondeu hoje vão para o fim, para
- *  um treino depois do outro trazer cartões diferentes. */
+/** A fila do treino extra (tudo em dia): primeiro os que já venceram (o que ele acabou de errar volta hoje), depois os que
+ *  voltam antes; os que ele já respondeu hoje vão para o fim, para um treino depois do outro trazer cartões diferentes. */
 export function filaTreino<T extends Pick<Flashcard, 'id'>>(cartoes: T[], flash: Record<string, FlashRec | undefined>, agora = Date.now()): T[] {
   const hoje = iniDia(agora);
   const ult = (c: T) => { const h = flash[c.id]?.hist; return h?.length ? h[h.length - 1].ts : 0; };
   return [...cartoes].sort((a, b) => {
+    const va = flashVencido(flash[a.id], agora), vb = flashVencido(flash[b.id], agora);
+    if (va !== vb) return va ? -1 : 1;
+    if (va) return flash[a.id]!.vence - flash[b.id]!.vence;
     const ha = ult(a) >= hoje, hb = ult(b) >= hoje;
     return ha !== hb ? (ha ? 1 : -1) : ha ? ult(a) - ult(b) : (flash[a.id]?.vence || 0) - (flash[b.id]?.vence || 0);
   });
@@ -75,14 +104,6 @@ export function montaSessaoMateria(cartoes: Pick<Flashcard, 'id' | 'peso' | 'mod
   const { venc, novos } = vencidosENovos(base, flash, agora);
   const fila = so === 'treino' ? filaTreino(base, flash, agora) : [...venc, ...(so === 'venc' ? [] : novos)];
   return [...(c ? [c] : []), ...fila.map((x) => x.id).filter((x) => x !== c)].slice(0, n);
-}
-
-/** O endereço, na aba Flashcards, das telas antigas de dentro da matéria (/m/bio/flashcards e a sessão dela). */
-export function enderecoAba(m: string, sessao = false, busca = ''): string {
-  const de = new URLSearchParams(busca), q = new URLSearchParams({ m });
-  for (const k of ['mod', 'c']) if (de.get(k)) q.set(k, de.get(k)!);
-  if (sessao) q.set('so', ['venc', 'treino'].includes(de.get('so') || '') ? de.get('so')! : 'novos');
-  return '/flashcards?' + q.toString();
 }
 
 export interface ResumoBaralho<T> { total: number; venc: number; novos: number; /** na memória: 2 acertos espaçados ou mais e fora da hora de rever */ firmes: number; /** quantos entram na próxima sessão */ sessao: number; /** o cartão que abre a sessão */ primeiro?: T; /** quando volta o próximo cartão já visto */ volta?: number }

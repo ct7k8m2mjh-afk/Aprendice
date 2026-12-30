@@ -32,16 +32,16 @@ export function propostaAtual(): Proposta {
   return typeof location === 'undefined' ? {} : lePropostaDe(location.hash);
 }
 
-/** aba=1 (proposta de 30/12/2026): os flashcards de cada matéria ficam na aba Flashcards, e na página da matéria há só o
- *  botão que leva para lá. Vale a visita toda, para dar para andar pelo site; aba=0 desliga. */
+/** aba=a ou aba=b (proposta flash-aba-temas, 30/12/2026): escolher o tema e "Treinar mesmo assim" dentro da aba Flashcards.
+ *  a: com uma matéria, a aba abre no baralho dela (a capa e os temas em montinhos); b: abre direto no cartão, e um segundo
+ *  seletor, "Escolha o tema", aparece ao lado do de matérias. Vale a visita toda, para dar para andar pelo site; aba=0 desliga. */
 const CHAVE_ABA = 'ap-proposta-aba';
-export function abaFlash(): boolean {
-  if (typeof location === 'undefined' || typeof sessionStorage === 'undefined') return false;
+export function propostaAba(): '' | 'a' | 'b' {
+  if (typeof location === 'undefined' || typeof sessionStorage === 'undefined') return '';
   try {
-    const v = /[?&]aba=([01])/.exec(location.hash)?.[1];
+    const v = /[?&]aba=([ab0])/.exec(location.hash)?.[1];
     if (v) sessionStorage.setItem(CHAVE_ABA, v);
-    return sessionStorage.getItem(CHAVE_ABA) === '1';
-  } catch { return false; }
+    const x = sessionStorage.getItem(CHAVE_ABA);
+    return x === 'a' || x === 'b' ? x : '';
+  } catch { return ''; }
 }
-/** para onde vai o botão Flashcards da matéria: a aba, já nela, ou (sem a chave) a tela de dentro da matéria */
-export const linkFlash = (m: string): string => (abaFlash() ? `/flashcards?m=${m}` : `/m/${m}/flashcards`);
