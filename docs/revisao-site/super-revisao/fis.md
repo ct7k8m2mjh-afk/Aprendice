@@ -62,6 +62,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F08.8 | 33 | 213 | 207 | 33 | 14 de 33 (1ª); 2ª: 18 de 19 letras certas, 11 só com a resolução; Paeaa0a83 (sentido da seta) errada na 2ª, refeita e certa na 3ª; 5 das 8 tiveram 3ª correção, as outras 3 usam lei geral ou trecho escondido pela ferramenta | todas mantidas; P4e91097e (ITA 2020 q15) com ressalva: dois professores marcaram C; P193cf99a com ressalva |
 | F09.1 | 28 | 210 | 207 | 28 | 8 de 28 (1ª); 2ª: letras certas em todas, 17 de 20 só com a resolução; as 3 restantes tiveram 3ª correção | todas conferem; P2df8bfb5 com ressalva |
 | F09.2 | 21 | 122 | 119 | 21 | 8 de 21 (1ª); 2ª: letras certas em todas, 10 de 13 só com a resolução; 2 das 3 restantes tiveram 3ª correção; P1fc9ddce depende de seguir o desenho da sala, dito no passo | todas conferem; P1fc9ddce confirmada por segundo professor; P4164d3e5 (preliminar, confere) |
+| F09.3 | 38 | 255 | 224 | 38 | 8 de 38 (1ª); 2ª: letras certas em todas; as faltas que restam são convenção de sinal e leis enunciadas nos passos (leigo-limite); 1 teve 3ª correção | todas conferem |
+| F09.4 | 67 | 522 | 484 | 67 | 23 de 67 (1ª); 2ª: letras certas em todas, 18 de 44 só com a resolução; o resto é tabela de ângulos notáveis ou lei enunciada no passo; 2 tiveram 3ª correção | todas conferem |
 
 ## Para a coordenação
 
@@ -346,6 +348,6 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F09.3 (2ª rodada do leigo), F09.4 (professor novo), F09.5 (corretor)
+## CONTINUAR DE: F09.5 (2ª rodada do leigo), F09.6 e F09.7 (corretor), F10.1 a F10.8 (professor)
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
