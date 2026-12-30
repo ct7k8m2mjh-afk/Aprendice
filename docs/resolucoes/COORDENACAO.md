@@ -393,3 +393,7 @@ próprio edital diz que na Prova Integral as questões 2 e 9 foram anuladas e a 
 A SR-4 fechou as que tinham entrado no meio da revisão (a6569e900), foi conferida por amostra e arquivada. Faltam Português (3.913),
 História (1.769) e Filosofia e Sociologia (619 e 1 à espera), com as sessões trabalhando.
 Pendente de recorte: P17aea30d (UFRR 2022 q13), print sem a alternativa E (cos 2x); a resolução diz o que ela é.
+
+**Publicação em andamento (30/12, 18h30 UTC), por ordem direta do dono: "Revise e publique as correções no site".** A coordenação das super
+revisões confere e publica o que está no ramo até `054ac07e0` (correções, 174 questões anuladas, o vaso aprovado e os consertos da resolução
+animada). Coordenação geral: não comece outra publicação até o registro desta em `publicacao.json`.
