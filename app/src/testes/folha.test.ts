@@ -75,7 +75,7 @@ describe('a figura que se mexe', () => {
   it('cena sem frases, com frase comprida ou com marca não passa', () => {
     const boa = FOLHAS[0][1], com = (fig: object) => validaFolha({ ...boa, fig: { tipo: 'svg', desc: 'x', svgs: [{ alt: 300, svg: '<path d=""/>' }], ...fig } }, 'f', FIGURAS_VIVAS).join(' | '), f4 = ['Um.', 'Dois.', 'Três.', 'Quatro.'];
     expect(com({ cena: 'X', falas: f4 })).toBe('');
-    expect(com({ cena: 'X' })).toContain('4 a 6 frases');
+    expect(com({ cena: 'X' })).toContain('4 a 8 frases');
     expect(com({ cena: 'X', falas: [...f4, 'Uma frase com bem mais de trinta e oito letras.'] })).toContain('38 letras');
     expect(com({ cena: 'X', falas: [...f4, 'O **meio**.'] })).toContain('marca');
   });

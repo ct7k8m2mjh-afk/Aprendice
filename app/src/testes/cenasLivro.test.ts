@@ -22,6 +22,8 @@ const so = process.env.CENA; // CENA=M11.1-2 npx vitest run src/testes/cenasLivr
 const arqs = readdirSync(FIG).filter((f) => f.endsWith('.mjs') && (!so || f === so + '.mjs') && /^export const cena\b/m.test(readFileSync(join(FIG, f), 'utf-8')));
 const CENAS: [string, CenaLivro][] = await Promise.all(arqs.map(async (f): Promise<[string, CenaLivro]> => [f.slice(0, -4), await abre(f) as CenaLivro]));
 
+/** o número que viaja (viaja, de ferramentas.mjs) anda por cima dos traços, no quadradinho cheio dele, e sai de cima (e chega em cima) do mesmo número escrito */
+const voa = (n: Nome) => n.c.includes('t-viaja'), mesmo = (a: Nome, b: Nome) => (voa(a) && b.s.includes(a.s)) || (voa(b) && a.s.includes(b.s));
 /** vizinhança de um número escrito: os dois jeitos de ler "− 6" */
 const vale = (ok: Set<number>, vs: number[]) => vs.some((v) => ok.has(+v.toFixed(6)));
 const quadros = (L: Linha, q: number) => Array.from({ length: Math.ceil(L.dur * q) + 1 }, (_, i) => Math.min(L.dur, i / q));
@@ -91,10 +93,10 @@ describe.each(CENAS)('%s', (_, C) => {
       const Q = le(H, t), N = Q.nomes.filter((n) => n.op > 0.04), G = Q.tracos.filter((x) => x.op >= 0.3 && CHEIOS.has(x.c)), B = Q.pontos.filter((p) => p.op >= 0.3);
       N.forEach((n, i) => {
         if (n.x0 < 40 || n.x1 > 632 || n.y0 < -2 || n.y1 > H + 2) q.diz('fora ' + n.s, `${s2(t)}: "${n.s}" sai do palco (${n.x0.toFixed(0)} a ${n.x1.toFixed(0)}, ${n.y0.toFixed(0)} a ${n.y1.toFixed(0)})`);
-        for (const b of N.slice(i + 1)) if (batem(n, b)) q.diz('nome ' + n.s + b.s, `${s2(t)}: "${n.s}" em cima de "${b.s}"`);
+        for (const b of N.slice(i + 1)) if (batem(n, b) && !mesmo(n, b)) q.diz('nome ' + n.s + b.s, `${s2(t)}: "${n.s}" em cima de "${b.s}"`);
         if (n.op < 0.3) return;
         if (/ t-(?:cos|sen|p|l|f)\b/.test(' ' + n.c.join(' ')) && Q.areas.some((a) => a.op >= 0.5 && a.c.startsWith('f-vez') && dentro(a, (n.x0 + n.x1) / 2, (n.y0 + n.y1) / 2))) q.diz('cor ' + n.s, `${s2(t)}: "${n.s}" colorido em cima da peça acesa não tem contraste (use a cor da tinta)`);
-        const g = G.find((x) => corta(n, x)); if (g) q.diz('traço ' + n.s, `${s2(t)}: um traço ${g.c} corta "${n.s}" em (${n.x.toFixed(0)}, ${n.y.toFixed(0)})`);
+        const g = voa(n) ? undefined : G.find((x) => corta(n, x)); if (g) q.diz('traço ' + n.s, `${s2(t)}: um traço ${g.c} corta "${n.s}" em (${n.x.toFixed(0)}, ${n.y.toFixed(0)})`);
         if (B.some((p) => tapa(n, p))) q.diz('ponto ' + n.s, `${s2(t)}: "${n.s}" encosta em um ponto`);
       });
       for (const x of Q.tracos) if (x.op >= 0.3 && Math.min(x.x1, x.x2) < 24 || Math.max(x.x1, x.x2) > 640 || Math.min(x.y1, x.y2) < -2 || Math.max(x.y1, x.y2) > H + 2) q.diz('risco', `${s2(t)}: um traço ${x.c} sai do palco (${x.x1.toFixed(0)}, ${x.y1.toFixed(0)}) a (${x.x2.toFixed(0)}, ${x.y2.toFixed(0)})`);
@@ -114,8 +116,8 @@ describe.each(CENAS)('%s', (_, C) => {
       for (const t of quadros(L, 30)) {
         const N = le(H, t).nomes;
         if (ant) {
-          const perto = (n: Nome, X: Nome[]) => X.filter((v) => v.s === n.s).sort((u, v) => Math.hypot(u.x - n.x, u.y - n.y) - Math.hypot(v.x - n.x, v.y - n.y))[0];
-          for (const n of N) { const v = perto(n, ant); if (!v) { if (n.op > 0.5) q.diz('surge ' + n.s, `${H}, ${s2(t)}: "${n.s}" aparece de uma vez`); } else if (n.op > 0.5 && (Math.hypot(v.x - n.x, v.y - n.y) > 12 || n.op - v.op > 0.5)) q.diz('pula ' + n.s, `${H}, ${s2(t)}: "${n.s}" pula ${Math.hypot(v.x - n.x, v.y - n.y).toFixed(0)} px ou acende de uma vez`); }
+          const perto = (n: Nome, X: Nome[]) => X.filter((v) => v.s === n.s).sort((u, v) => Math.hypot(u.x - n.x, u.y - n.y) - Math.hypot(v.x - n.x, v.y - n.y) || Math.abs(u.op - n.op) - Math.abs(v.op - n.op))[0];
+          for (const n of N) { if (voa(n) && ant.some((v) => v.s.includes(n.s) && Math.abs(v.y - n.y) < 12 && n.x > v.x0 - 2 && n.x < v.x1 + 2)) continue; /* saiu de dentro de um nome escrito ali */ const v = perto(n, ant); if (!v) { if (n.op > 0.5) q.diz('surge ' + n.s, `${H}, ${s2(t)}: "${n.s}" aparece de uma vez`); } else if (n.op > 0.5 && (Math.hypot(v.x - n.x, v.y - n.y) > 12 || n.op - v.op > 0.5)) q.diz('pula ' + n.s, `${H}, ${s2(t)}: "${n.s}" pula ${Math.hypot(v.x - n.x, v.y - n.y).toFixed(0)} px ou acende de uma vez`); }
           for (const v of ant) if (v.op > 0.5 && !perto(v, N)) q.diz('some ' + v.s, `${H}, ${s2(t)}: "${v.s}" some de uma vez`);
         }
         ant = N;
