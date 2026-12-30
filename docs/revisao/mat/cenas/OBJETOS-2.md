@@ -100,6 +100,20 @@ realidade. O que eu digo sobre realista é voce fazer os movimentos e seguir os 
 no joelho e no cotovelo. O pé que está no chão fica parado no lugar até o outro pousar, e a mão fica no que ela segura. A agenda de cada um está em
 `obra.mjs`. Folha de poses prontas não serve: trocar de pose faz o pé deslizar.
 
+**O camaleão explica dentro do mapa** (M04.5, página 3, Rodada 6, 30/12/2026: "estudar forma de colocar no mapa explicando de forma natural e
+original do app"). Ele anda na régua dos 300 km, embaixo da estrada, com o nariz no km de que fala.
+
+| O que estudei | Link (lido só pelo resumo da busca) | O que tirei dali |
+|---|---|---|
+| Personagem que anda na reta numérica | [GeoGebra](https://www.geogebra.org/material/show/id/41316), [MathWorks, Texas State](https://txst.edu/mathworks/me-curriculum/math-explorations-for-teachers/online-learning-tools/animated-visual-models-do-not-activate.html) | o lugar do personagem é o valor: ele não aponta, ele está lá |
+| Quem aponta ajuda a aprender | [estudo de agentes](https://educationaltechnologyjournal.springeropen.com/articles/10.1186/s41239-021-00256-z) | cada gesto quer dizer uma coisa só |
+| O passo do camaleão | [Brookesia](https://researchconnect.stonybrook.edu/en/publications/locomotor-characteristics-of-the-ground-walking-chameleon-brookes/), [Higham e Jayne](https://biomechanics.ucr.edu/Higham_Jayne_2004a.pdf) | pata de trás, depois a da frente do mesmo lado; anda devagar, só a língua é rápida |
+
+*Os quatro gestos:* a cor diz de quem ele fala (azul, laranja, verde para os dois); os pés pisam no trecho de que ele fala; a língua leva o
+número; um olho segue o número e o outro fica no aluno. *O que os olhares de fora ensinaram:* a língua não pode riscar número nenhum, mesmo por
+trás (parece número cancelado); dizer logo no começo o que é o t e deixar os lugares vazios na conta (__t + __t = 300); na hora em que os dois
+carros andam, ele é verde; virar uma vez só.
+
 **Mover e virar x²** (M05.3, página 3): **sem objeto**, desde 30/12/2026, 17h40 ("Eu quero que ensine a equeacao e a resolucao porque voce esta indicando papel
 VEGETAL"?????). Quem ensina é a conta, resolvida linha por linha ao lado do gráfico. A tabela abaixo, do papel vegetal, fica só como registro: não usar.
 

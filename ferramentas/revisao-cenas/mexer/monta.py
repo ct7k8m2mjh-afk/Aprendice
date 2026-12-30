@@ -12,6 +12,15 @@ def f(m):
     tira+=len(s); return 'data:,'
 h=re.sub(r'data:((?:image|font|application|audio|video)/[\w.+-]+(?:;charset=[\w-]+)?);base64,([A-Za-z0-9+/=]+)',f,h)
 J=json.load(open('J.json'))
+# as peças das cenas (public/ilustracoes/cenas) vão dentro do arquivo: PECAS='carros camaleao' python3 monta.py …
+IM={}
+for pasta in os.environ.get('PECAS','').split():
+    q=D+'app/public/ilustracoes/cenas/'+pasta
+    for a in sorted(os.listdir(q)):
+        if a.endswith('.webp'): IM[f'ilustracoes/cenas/{pasta}/{a}']=base64.b64encode(open(q+'/'+a,'rb').read()).decode()
+if IM:
+    h,n1=re.subn(r'(\w+)=>`\$\{(\w+)\}\$\{\1\}\.webp`',r'\1=>window.__IM(`${\2}${\1}.webp`)',h)
+    h,n2=re.subn(r'`ilustracoes/cenas/\$\{(\w+)\}\.webp`',r'window.__IM(`ilustracoes/cenas/${\1}.webp`)',h); assert n1 and n2,(n1,n2)
 import subprocess
 # folhas e índice com o conteúdo novo (docs/), o resto como está no site
 for k in list(J):
@@ -23,7 +32,7 @@ def esc(o): return json.dumps(o,ensure_ascii=False).replace('<','\\u003c')
 import sys
 # python3 monta.py nome='rota' …  (sem nada: as três primeiras)
 for nome,rota in [a.split('=',1) for a in sys.argv[1:]] or (('cubo','M11.1?p=2'),('parabola','M05.2?p=1'),('cone','M11.3?p=2')):
-    ini=f'''<script>(()=>{{const J={esc(J)},E={esc(json.dumps(est,ensure_ascii=False))};
+    ini=f'''<script>(()=>{{const I={json.dumps(IM)},U={{}};window.__IM=u=>U[u]||(U[u]=I[u]?URL.createObjectURL(new Blob([Uint8Array.from(atob(I[u]),c=>c.charCodeAt(0))],{{type:'image/webp'}})):u);const J={esc(J)},E={esc(json.dumps(est,ensure_ascii=False))};
 try{{if(!localStorage.getItem('aprendice.v1'))localStorage.setItem('aprendice.v1',E)}}catch(e){{const M={{'aprendice.v1':E}},s={{getItem:k=>k in M?M[k]:null,setItem:(k,v)=>{{M[k]=String(v)}},removeItem:k=>{{delete M[k]}},clear(){{}},key:i=>Object.keys(M)[i]||null,get length(){{return Object.keys(M).length}}}};try{{Object.defineProperty(window,'localStorage',{{value:s}});Object.defineProperty(window,'sessionStorage',{{value:s}})}}catch(e){{}}}}
 window.fetch=async u=>{{const m=/conteudo\\/([^?#]*)/.exec(String(u&&u.url||u)),k=m&&decodeURIComponent(m[1]);return k in J?new Response(J[k],{{headers:{{'content-type':'application/json'}}}}):new Response('null',{{status:404}})}};
 if(!/geral\\/[A-Z]/.test(location.hash))try{{history.replaceState(null,'','#/m/mat/geral/{rota}')}}catch(e){{location.hash='#/m/mat/geral/{rota}'}}

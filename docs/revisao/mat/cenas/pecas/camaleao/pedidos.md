@@ -8,3 +8,12 @@ Higgsfield, modelo `nano_banana_2`, 2k, 2 créditos. Primeira referência: o mas
 Gasto: 1 imagem, 2 créditos. O resto é do programa: `camaleao.py` listra a cauda, separa cauda, corpo, pés, cabeça e mandíbula, completa o
 pescoço que fica escondido, engrossa o contorno e faz o fio claro do tema escuro. Olho, pálpebra, língua e galho são riscados por
 `figuras/camaleao.mjs`. Ele também tira as abas dos lados da caixa (a língua passa por ali) e separa a borda da frente da bandeja.
+
+## O corpo que anda (Rodada 6, 30/12/2026)
+
+2. **`bruto-sem-pernas`**: edição do `bruto-camaleao`, no mesmo modelo: o mesmo bicho, no mesmo lugar e no mesmo traço, só sem as quatro
+   pernas. Gasto: 1 imagem, 2 créditos.
+
+`camaleao-anda.py` tira a linha que sobrou na barriga e solta cauda, corpo, cabeça e mandíbula em três peles: verde (os dois juntos), azul (o
+carro azul) e laranja (o carro laranja). As pernas são riscadas por `figuras/camaleao-anda.mjs`, com quadril e joelho: o pé que pisou não
+escorrega. A língua (`linguaPor`) faz curva para passar pelos vãos entre os números.

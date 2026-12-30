@@ -44,13 +44,13 @@ describe('os dois carros', () => {
     expect(gira(0.15)).toBeLessThan(-1.5); expect(gira(0.45)).toBe(0); expect(gira(0.73)).toBeGreaterThan(3); expect(gira(1)).toBe(0); expect([0.15, 0.45, 0.73, 1].map(luz)).toEqual([0, 0, 2, 0]);
   });
   it('o relógio dá uma volta por hora, e os carros param em 1 h e em 2 h', () => {
-    expect(C.linha.M.map((m) => E(m.fim - 0.01).t1 + E(m.fim - 0.01).t2)).toEqual([0, 1, 2, 2, 2, 2, 2, 2]);
+    expect(C.linha.M.map((m) => E(m.fim - 0.01).t1 + E(m.fim - 0.01).t2)).toEqual([0, 1, 1, 2, 2, 2, 2, 2]);
     for (const t of cada()) { const h = hora(E(t)), p = [...C.desenho(330, E(t)).matchAll(/f-pt"[^>]*x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)].map((m) => Math.atan2(+m[3] - +m[1], +m[2] - +m[4]) / Math.PI / 2), d = (a: number, b: number) => Math.abs(((a - b) % 1 + 1.5) % 1 - 0.5); expect(d(p[0], h / 12)).toBeLessThan(0.01); expect(d(p[1], h)).toBeLessThan(0.01); }
   });
-  it('os números saem do desenho nesta ordem; na divisão, o 300 e o 150 descem de uma linha da conta para a outra', () => { expect(quem(C, C.alturas[0])).toEqual(['60', '90', '300', '300', '150', '2', '2']); });
+  it('o camaleão leva os números nesta ordem (o 90 passa pela boca dele); na divisão, o 300 e o 150 vão de uma linha da conta para a outra', () => { expect(quem(C, C.alturas[0])).toEqual(['300', '60', '90', '300', '150']); });
   it.each(C.alturas)('altura %i: a equação fica inteira na tela no fim, com os iguais um embaixo do outro (dono, 30/12, 17h40)', (H) => {
     const N = q(H, C.linha.dur).nomes.filter((n) => n.c.includes('f-mao') && n.op > 0.99), t = N.map((n) => n.s).join(' '); for (const s of ['60', '90', '150', '300', 't', '+', '2', 'horas']) expect(t).toContain(s);
-    const ig = N.filter((n) => n.s === '=').sort((a, b) => a.y - b.y || a.x0 - b.x0); expect(ig).toHaveLength(4); expect(new Set(ig.filter((n) => n.x0 < 300).map((n) => Math.round(n.x0))).size).toBe(1);
+    const ig = N.filter((n) => n.s === '=').sort((a, b) => a.y - b.y || a.x0 - b.x0); expect(ig).toHaveLength(4); expect(new Set(ig.filter((n) => n.x0 < 200).map((n) => Math.round(n.x0))).size).toBe(1);
   });
 });
 
@@ -86,17 +86,19 @@ describe('a média com livros', () => {
   it('os números saem do desenho nesta ordem; só o 20, que nasce na soma, vai da conta para a conta', () => { expect(quem(C, H)).toEqual(['2', '2', '3', '6', '7', '20', '5']); });
 });
 
-describe.each([['carros', carrosMjs as Cena], ['média', mediaMjs as Cena]])('a frase à mão: %s', (_, C) => {
+describe.each([['carros', carrosMjs as Cena], ['média', mediaMjs as Cena]])('a frase à mão: %s', (qual, C) => {
+  // a cena dos carros recebe a escala como o motor manda (3.º lugar); a da média ainda espera um lugar a mais
+  const nota = (H: number, e: Est, z: number) => (qual === 'carros' ? (C.nota as unknown as (H: number, e: Est, t: { z: number }) => string)(H, e, { z }) : C.nota(H, e, 'lado', { z, extra: 0 }));
   it('até 6 palavras; na tela, o resultado é a maior letra, depois a conta, depois a nota (18 e 21 px), e o nome é o menor (dono, 30/12: o que importa é maior)', () => {
     for (const m of C.linha.M) expect(m.fala.replace(/[.:]/g, '').split(/\s+/).length, m.fala).toBeLessThanOrEqual(6);
     const px = (svg: string, c: string) => [...svg.matchAll(new RegExp(`<text class="${c}[^>]*font-size:([\\d.]+)px`, 'g'))].map((m) => +m[1]);
-    for (const z of [1, 0.87, 0.776]) for (const m of C.linha.M) for (const v of px(C.nota(330, est(C.linha, m.fim - 0.01), 'lado', { z, extra: 0 }), 'f-mao')) expect(Math.min(Math.abs(v * z - 18), Math.abs(v * z - 21)), `${v * z}`).toBeLessThan(0.2);
+    for (const z of [1, 0.87, 0.776]) for (const m of C.linha.M) for (const v of px(nota(330, est(C.linha, m.fim - 0.01), z), 'f-mao')) expect(Math.min(Math.abs(v * z - 18), Math.abs(v * z - 21)), `${v * z}`).toBeLessThan(0.2);
     for (const [H, z] of [[C.alturas[0], 1.007], [C.alturas[0], 0.888], [C.alturas.at(-1)!, 0.785]]) { const Q = C.desenho(H), nome = px(Q, 'f-t').map((v) => v * z), mao = px(Q, 'f-mao').map((v) => v * z), maior = Math.max(...mao), conta = mao.filter((v) => v < maior), resultado = [...Q.matchAll(/<text class="f-mao t-f[^>]*>([^<]+)</g)].map((m) => m[1]).join(' ');
       expect(resultado).toMatch(/^(2 horas|4 livros)$/); expect(mao.filter((v) => v === maior)).toHaveLength(2); expect(maior / Math.max(...conta)).toBeGreaterThan(1.5); expect(Math.min(...conta)).toBeGreaterThanOrEqual(21.5); expect(Math.min(...conta) / Math.max(...nome)).toBeGreaterThan(1.5); expect(Math.min(...nome)).toBeGreaterThanOrEqual(12.4); }
   });
   it.each(C.alturas)('altura %i: a frase não sai da folha nem encosta em nome ou conta', (H) => {
     const ruins = new Set<string>();
-    for (const z of [1, 0.84]) for (let t = 0; t < C.linha.dur; t += 0.1) { const e = est(C.linha, t), F = leQuadro(C.nota(H, e, 'lado', { z, extra: 0 })).nomes, N = leQuadro(C.desenho(H, e.E)).nomes;
+    for (const z of [1, 0.84]) for (let t = 0; t < C.linha.dur; t += 0.1) { const e = est(C.linha, t), F = leQuadro(nota(H, e, z)).nomes, N = leQuadro(C.desenho(H, e.E)).nomes;
       for (const f of F) { if (f.x0 < 30 || f.x1 > 640 || f.y0 < -4 || f.y1 > H + 10) ruins.add(`${z}: "${f.s}" sai (${f.x0.toFixed(0)}–${f.x1.toFixed(0)}, ${f.y0.toFixed(0)}–${f.y1.toFixed(0)})`); for (const n of N) if (n.op > 0.3 && f.op > 0.3 && batem(f, n, 2)) ruins.add(`${z}: "${f.s}" em cima de "${n.s}"`); } }
     expect([...ruins]).toEqual([]);
   });

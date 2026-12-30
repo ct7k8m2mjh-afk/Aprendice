@@ -168,8 +168,10 @@ const atePonto = (x: number, y: number, a: [number, number], b: [number, number]
 /** todo ponto do quadro `b` (à vista) tem algum risco a menos de `max` px no quadro `a`? Devolve o pior: [distância, onde] */
 export function salto(a: Quadro, b: Quadro): { d: number; onde: string } {
   const S: [[number, number], [number, number]][] = [...a.tracos.map((t): [[number, number], [number, number]] => [[t.x1, t.y1], [t.x2, t.y2]]), ...a.areas.flatMap((x) => x.pts.map((p, i): [[number, number], [number, number]] => [p, x.pts[(i + 1) % x.pts.length]]))];
-  let d = 0, onde = '';
-  const olha = (x: number, y: number, c: string) => { let m = Infinity; for (const [p, q] of S) { const v = atePonto(x, y, p, q); if (v < m) { m = v; if (m < 0.5) break; } } if (m > d) { d = m; onde = `${c} em (${x.toFixed(0)}, ${y.toFixed(0)})`; } };
+  // o ponto que não saiu do lugar não precisa de busca, e a busca do que andou começa por onde o ponto anterior foi achado: o resultado é o mesmo, mais rápido
+  const parados = new Set(S.flatMap(([p, q]) => [p[0] + ' ' + p[1], q[0] + ' ' + q[1]]));
+  let d = 0, onde = '', dica = 0;
+  const olha = (x: number, y: number, c: string) => { if (parados.has(x + ' ' + y)) return; let m = Infinity, em = 0; for (let k = 0; k < S.length; k++) { const i = (dica + k) % S.length, [p, q] = S[i]; if (x < Math.min(p[0], q[0]) - m || x > Math.max(p[0], q[0]) + m || y < Math.min(p[1], q[1]) - m || y > Math.max(p[1], q[1]) + m) continue; const v = atePonto(x, y, p, q); if (v < m) { m = v; em = i; if (m < 0.5) break; } } dica = em; if (m > d) { d = m; onde = `${c} em (${x.toFixed(0)}, ${y.toFixed(0)})`; } };
   for (const t of b.tracos) if (t.op >= 0.5) { olha(t.x1, t.y1, t.c); olha(t.x2, t.y2, t.c); }
   for (const s of b.areas) if (s.op >= 0.5) for (const [x, y] of s.pts) olha(x, y, s.c);
   for (const p of b.pontos) if (p.op >= 0.5) { const m = Math.min(...a.pontos.map((q) => Math.hypot(p.x - q.x, p.y - q.y)), Infinity); if (m > d && p.r > 2) { d = m; onde = `ponto ${p.c} em (${p.x.toFixed(0)}, ${p.y.toFixed(0)})`; } }

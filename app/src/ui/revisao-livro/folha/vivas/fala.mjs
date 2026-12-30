@@ -47,12 +47,15 @@ export const braco = ({ x, y }, alvo, k = 0) => {
 };
 
 /**
- * O BALÃO com a fala. `pedacos` = os do estado do tempo; `ditas` = quanto de cada um já foi dito; `boca` = de onde ela sai; (x, y) = o canto de cima, à esquerda. A 1ª parte é a 1ª linha; o
+ * O BALÃO com a fala. `pedacos` = os do estado do tempo; `ditas` = quanto de cada um já foi dito; `boca` = de onde ela sai; (x, y) = o canto de cima, do lado dele (`lado`: 1 = ele olha para a direita, -1 = para a esquerda). A 1ª parte é a 1ª linha; o
  * resto, a 2ª. Na primeira fala (sem `antes`) o balão cresce
  * a partir da boca; nas outras ele continua aberto e só muda de largura, antes da primeira palavra. Enquanto ele fala, o balão não muda.
+ * `linha2`, de 0 a 1 = quanto já se abriu para a 2ª linha, quando ela demora a chegar (sem isso o balão fica meio vazio).
  */
-export const balao = (pedacos, ditas, { x, y, boca, antes, cor = '', t1, t2, salta }) => {
-  const limpa = (l) => l.map((p) => p.t.trim().replace(/\.$/, '')), limpo = limpa(pedacos), cabe = (l) => Math.max(largura(l[0], t1), largura(l.slice(1).join(' '), t2)), abre = suave(lim(pedacos[0].op * 1.25)), w = antes ? mix(cabe(limpa(antes)), cabe(limpo), abre) : cabe(limpo), px = 13, cima = 0.74 * t1 + 9, W = w + 2 * px, H = cima + salta + 0.24 * t2 + 9;
+export const balao = (pedacos, ditas, { x: xx, y, boca: bc, antes, cor = '', t1, t2, salta, lado = 1, ar = 9, folga = 0, linha2 = 1 }) => {
+  const limpa = (l) => l.map((p) => p.t.trim().replace(/\.$/, '')), limpo = limpa(pedacos), cabe = (l) => Math.max(largura(l[0], t1), largura(l.slice(1).join(' '), t2)), abre = suave(lim(pedacos[0].op * 1.25)), w = antes ? mix(cabe(limpa(antes)), cabe(limpo), abre) : cabe(limpo), px = 13, cima = 0.74 * t1 + ar, W = w + 2 * px + folga, H = cima + mix(0.24 * t1, salta + 0.24 * t2, Math.max(linha2, antes ? 1 - abre : 0)) + ar;
+  // `lado` = -1: ele está virado para a esquerda, e `x` é o canto da direita. O balão é o mesmo, virado
+  const x = lado > 0 ? xx : xx - W, boca = lado > 0 ? bc : [2 * x + W - bc[0], bc[1]], vira = (d) => (lado > 0 ? d : d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, a, b) => `${n1(2 * x + W - a)} ${b}`));
   const c = antes ? 1 : abre, X = (v) => n1(x + v), Y = (v) => n1(y + v), R = H * 0.44;
   // a ponta: 60% do caminho entre o balão e a boca
   const base = [x + 9, y + H * 0.78], ponta = [mix(base[0], boca[0], 0.62), mix(base[1], boca[1], 0.62)];
@@ -60,5 +63,5 @@ export const balao = (pedacos, ditas, { x, y, boca, antes, cor = '', t1, t2, sal
   const e = 0.3 + 0.7 * c, risco = c >= 1 ? d : d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, a, b) => `${n1(mix(boca[0], +a, e))} ${n1(mix(boca[1], +b, e))}`); // cresce a partir da boca
   // cada palavra entra quando ele a diz
   const linhas = [[], []]; pedacos.forEach((p, i) => { const s = limpo[i].split(' '), v = ditas[i]; let ja = 0; const letras = limpo[i].length; s.forEach((k, j) => { const em = ja / letras; ja += k.length + 1; linhas[i ? 1 : 0].push({ t: (j || i > 1 ? ' ' : '') + k, op: v >= 1 || (v > 0 && v >= em) ? 1 : 0 }); }); });
-  return `<path d="${risco}" style="fill:var(--folha);stroke:var(--tinta);stroke-width:1.7;stroke-linejoin:round${c < 1 ? `;opacity:${c.toFixed(2)}` : ''}"/>` + emLinhas(linhas, { x: x + px, y: y + cima, cor, t1, t2, salta }).replaceAll('style="font-size', 'style="stroke:none;font-size'); // o balão já é papel limpo: sem o halo, uma palavra não come a outra
+  return `<path d="${vira(risco)}" style="fill:var(--folha);stroke:var(--tinta);stroke-width:1.7;stroke-linejoin:round${c < 1 ? `;opacity:${c.toFixed(2)}` : ''}"/>` + emLinhas(linhas, { x: x + px, y: y + cima, cor, t1, t2, salta }).replaceAll('style="font-size', 'style="stroke:none;font-size'); // o balão já é papel limpo: sem o halo, uma palavra não come a outra
 };
