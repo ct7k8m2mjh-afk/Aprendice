@@ -33,7 +33,10 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
 - **Erros que já apareceram (procure em TODOS os campos, inclusive antes, pista, essencial, checagem e alerta):** dar como certo o que o texto
   traz com "talvez", "possivelmente", "supostamente"; afirmar sobre um desenho o que ele não mostra ("casal", "aponta") ou dar a fala ao
   personagem errado; dar a um grupo o que o texto diz de outro; "não há nenhum..." quando o texto traz; trecho de outra questão da prova sem
-  dizer de qual; tradução entre aspas sem dizer que é tradução; armadilha que aponta a própria certa.
+  dizer de qual; tradução entre aspas sem dizer que é tradução; armadilha que aponta a própria certa; regra absoluta falsa
+  ("teatro não tem narrador", "nunca", "sempre"); teste de checagem ("tire/troque a palavra e releia", "exigiria um mas") que não funciona
+  quando se faz: refaça cada um na prática; palavra tirada de frase com "não" e usada como afirmação; "primeiro trecho" ou "última
+  frase" nos passos quando isso entrega a letra pela posição.
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
 - Confira por programa, antes de gravar: nenhuma letra antes do último passo; "É a X." com a letra do gabarito; citações literais.
