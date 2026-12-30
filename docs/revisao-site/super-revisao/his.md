@@ -19,7 +19,7 @@ CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
 H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 no corretor; H03.3 no professor.
 Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
--2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454.
+-2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -143,6 +143,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - Pb7e64c43 (Acafe 2023 Verão q51, pede a incorreta, oficial A): anulada pela SR-7 (30/12): a D também é incorreta (ratos e pulgas como transmissores só no fim do século XIX); o professor às cegas marcou D.
 
 - P1a2ce454 (URCA 2025.2/2026.1 q62, H03.1, oficial E): anulada pela SR-7 (30/12): a E exige a II verdadeira (descimento como "deslocamento forçado"), mas o descimento era em tese voluntário; os dois professores às cegas marcaram B.
+
+- P3af6a54d (UFSM 2025 · questão 35, H03.3, oficial B): anulada pela SR-7 (30/12): os dois professores às cegas marcaram D; a B generaliza o que o texto não sustenta.
 
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
