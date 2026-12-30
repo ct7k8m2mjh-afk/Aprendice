@@ -34,8 +34,8 @@
    "passos": [
     {
      "faz": "Calcule o executivo 1",
-     "conta": "16h + 9h = 25h → 1h da quarta-feira",
-     "porque": "GMT (ou UTC) é a hora do meridiano de Greenwich, a linha de longitude 0° que serve de referência mundial; o número depois dele diz quantas horas o lugar tem a mais (+) ou a menos (−) que Greenwich. GMT+9 está 9 horas adiantado; ao passar de 24h, tire 24 e vire o dia: 25 − 24 = 1h da quarta.",
+     "conta": "16h + 9h = 25h; 25 − 24 = 1h da quarta-feira",
+     "porque": "GMT é a hora do meridiano de Greenwich, a linha de longitude 0°. O número depois dele diz quantas horas o lugar tem a mais (+) ou a menos (−). GMT+9 está 9 horas adiantado; ao passar de 24h, tire 24 e vire o dia.",
      "tipo": "calcular"
     },
     {
@@ -46,38 +46,38 @@
     },
     {
      "faz": "Converta os 75°",
-     "conta": "75/15 = 5 horas a leste do executivo 2",
-     "porque": "A Terra gira 360° em 24 h: 360/24 = 15° por hora, então cada 15° de longitude (distância em graus para leste ou oeste) valem 1 hora. A Terra gira de oeste para leste, então o Sol nasce antes no lugar mais a leste e o relógio de lá está adiantado. Por isso, a leste, soma-se.",
+     "conta": "360/24 = 15° por hora; 75/15 = 5 horas",
+     "porque": "A Terra gira 360° em 24 h, então cada 15° de longitude (distância em graus para leste ou oeste) valem 1 hora. Ela gira de oeste para leste: o Sol nasce antes no lugar mais a leste, e o relógio de lá está adiantado. Por isso, a leste, soma-se.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o executivo 3",
      "conta": "12h + 5h = 17h da terça-feira",
-     "porque": "O executivo 3 está no fuso GMT+1 (−4 + 5).",
+     "porque": "Os 75° são contados a partir do executivo 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o executivo 4",
      "conta": "30/15 = 2 horas; 17h + 2h = 19h da terça-feira",
-     "porque": "Está 2 horas a leste do executivo 3, no fuso GMT+3.",
+     "porque": "Os 30° são contados a partir do executivo 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
      "conta": "1h de quarta; 12h de terça; 17h de terça; 19h de terça",
-     "porque": "É a sequência da alternativa E; qualquer outra tem ao menos um horário diferente.",
+     "porque": "É a sequência da alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 1h da quarta-feira; 12h da terça-feira; 17h da terça-feira; 19h da terça-feira.",
    "checagem": "Confira os executivos 3 e 4 direto por Greenwich: o 3 está em GMT+1, 16h + 1h = 17h; o 4, em GMT+3, 16h + 3h = 19h. E a ordem tem de crescer de oeste para leste: 12h (GMT−4), 17h (GMT+1), 19h (GMT+3), 1h do dia seguinte (GMT+9).",
    "erradas": {
-    "A": "Não confere: o executivo 2, em GMT−4, tem 16 − 4 = 12h, e não 13h; e 75° valem 5 horas, o que não leva de 13h a 22h.",
+    "A": "O executivo 2, em GMT−4, tem 16 − 4 = 12h, e não 13h. E 75° valem 5 horas, não as 9 que separam 13h de 22h.",
     "B": "Acerta os executivos 1 e 2, mas 21h sai de 16h + 5h: contou os 75° a partir de Greenwich, e não do executivo 2. Daí 21h + 2h = 23h.",
-    "C": "Não confere: GMT+9 dá 16 + 9 = 25, ou 1h da quarta-feira, e não 23h da terça; e GMT−4 fica atrás de Greenwich: 12h, e não 19h.",
-    "D": "Não confere: em GMT−4 são 16 − 4 = 12h, e não 14h; e entre 19h e 22h há 3 horas, mas os 30° valem 2 horas."
+    "C": "GMT+9 dá 16 + 9 = 25, ou 1h da quarta-feira, e não 23h da terça. E GMT−4 fica atrás de Greenwich, não à frente.",
+    "D": "Em GMT−4 são 16 − 4 = 12h, e não 14h. E 30° valem 2 horas, não as 3 que separam 19h de 22h."
    },
-   "armadilha": "Calcular bem os executivos 1 e 2 e contar os 75° a partir de Greenwich, e não do executivo 2: 16h + 5h = 21h, o que leva à B.",
+   "armadilha": "Contar os 75° a partir de Greenwich, e não do executivo 2, o que leva à alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "os horários dos quatro executivos quando são 16h de terça em Greenwich",
@@ -173,27 +173,15 @@
      "tipo": "comparar"
     },
     {
-     "faz": "Ache a alternativa com conclusão e causa certas",
-     "conta": "C: “impossível, em razão do formato geoide que o planeta possui”",
-     "porque": "A alternativa C diz que a carta ideal é impossível e dá como causa a forma curva da Terra, exatamente o que o passo anterior mostrou.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Descarte D e E",
-     "conta": "D: possível | E: viável",
-     "porque": "Juntar projeções não elimina as deformações de cada uma. A projeção de Robinson é afilática: não conserva exatamente nem forma, nem área, nem distância; só reparte e reduz as distorções.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Descarte A e B",
-     "conta": "A: modelo simplificado e parcelas segmentadas | B: pouco provável, impede coordenadas UTM",
-     "porque": "A causa não é a simplificação nem o recorte do mapa. E as coordenadas UTM (sistema de coordenadas em metros, usado em mapas topográficos) existem e são de uso corrente.",
+     "faz": "Elimine as outras",
+     "conta": "D: possível | E: viável | A e B: causa errada",
+     "porque": "Todo mapa plano tem alguma deformação, seja qual for a projeção. E a causa é a curvatura da Terra, não o recorte do mapa nem as coordenadas UTM (sistema de coordenadas em metros, usado em mapas topográficos).",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
      "conta": "impossível + formato geoide = alternativa C",
-     "porque": "Conclusão certa (impossível) com a causa certa (a forma curva do planeta).",
+     "porque": "Conclusão certa com a causa certa: a forma curva da Terra.",
      "tipo": "concluir"
     }
    ],
@@ -201,11 +189,11 @@
    "checagem": "O único mapa sem deformação é o globo, que não é plano: ele conserva formas, áreas e distâncias justamente porque repete a curvatura da Terra. Isso mostra que o obstáculo é a forma do planeta.",
    "erradas": {
     "A": "A conclusão se aproxima, mas a causa está errada: a deformação vem da curvatura da Terra, não de o mapa ser simplificado ou mostrar só partes do planeta.",
-    "B": "Não é “pouco provável”: é impossível; e a forma da Terra não impede as coordenadas UTM, que são de uso corrente.",
-    "D": "Integrar várias projeções num mapa não elimina as deformações de cada uma; não existe mapa plano sem deformidades.",
-    "E": "A projeção afilática de Robinson não conserva formas, áreas nem distâncias; apenas reduz as distorções."
+    "B": "Não é “pouco provável”: é impossível. E as coordenadas UTM existem e são de uso corrente.",
+    "D": "Integrar várias projeções num mapa não elimina as deformações de cada uma.",
+    "E": "A projeção de Robinson é afilática: não conserva exatamente nem forma, nem área, nem distância; só reduz as distorções."
    },
-   "armadilha": "Marcar a A por começar com “inviável”, que parece certo: a justificativa dela é falsa, e só a C dá a causa verdadeira.",
+   "armadilha": "Marcar a alternativa A por começar com “inviável”, que parece certo: a justificativa dela é falsa, e só a alternativa C dá a causa verdadeira.",
    "alerta": "A alternativa B escreve UTM como “Unidade Transversa de Mercator”; o nome correto é Universal Transversa de Mercator. Isso não muda a resposta.",
    "essencial": {
     "pede": "a condição para uma projeção com as três propriedades",
