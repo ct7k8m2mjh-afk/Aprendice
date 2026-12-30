@@ -19,8 +19,9 @@ lote = sys.argv[1]
 base = os.path.join(sr3.TRAB, lote)
 corr = sr3.ler(base + ('.final.json' if os.path.exists(base + '.final.json') else '.correcoes.json'), [])
 raiz = os.path.join(AQUI, '..', '..')
-tot = com = 0
-for e in sr3.ler(base + '.json'):
+
+
+def uma(e):
     r = copy.deepcopy(sr3.res_atual(e))
     for c in corr:
         if c['id'] == e['id'] and not c.get('apagar'):
@@ -34,8 +35,12 @@ for e in sr3.ler(base + '.json'):
     if f and e.get('print') and C.shutil.which('tesseract'):
         t.append(C.le_print(os.path.join(raiz, e['print'])))
         f = [x for x in C.faltam(r, t) if x[2][0] < .97]
-    tot += 1
-    com += bool(f)
+    return e['id'], f
+
+
+with C.ThreadPoolExecutor(max(1, (os.cpu_count() or 2) - 1)) as ex:
+    res = list(ex.map(uma, sr3.ler(base + '.json')))
+for i, f in res:
     for campo, z, b in f:
-        print(e['id'], campo, round(b[0], 2), '|', z[:160], '| na prova:', b[1][:160])
-print(lote, tot, 'questões;', com, 'com citação para conferir')
+        print(i, campo, round(b[0], 2), '|', z[:160], '| na prova:', b[1][:160])
+print(lote, len(res), 'questões;', sum(1 for _, f in res if f), 'com citação para conferir')
