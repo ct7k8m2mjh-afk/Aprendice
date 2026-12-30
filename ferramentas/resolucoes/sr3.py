@@ -308,6 +308,9 @@ def cmd_registra(lote):
                         'problema': k.get('problema', ''), 'correcao': k['como_deve_ficar'] if isinstance(k['como_deve_ficar'], str) else 'lista nova',
                         'status': 'corrigido'})
     for r in ler(base + '.rejeitados.json', []):
+        if isinstance(r, str):  # linha solta "Pxxxx (papel): motivo"
+            mm = re.match(r'(P[0-9a-f]+)\s*(?:\(([^)]*)\))?:?\s*(.*)', r, re.S)
+            r = {'id': mm.group(1), 'papel': mm.group(2) or '', 'motivo': mm.group(3)} if mm else {'motivo': r}
         out.append({'id': r.get('id', ''), 'sub': sub, 'papel': r.get('papel', ''), 'campo': r.get('campo', ''),
                     'problema': r.get('apontamento', r.get('problema', '')), 'correcao': r.get('motivo', r.get('porque', '')),
                     'status': 'não procede'})
@@ -333,6 +336,15 @@ def cmd_final(lote):
     """<lote>.final.json = correções com a versão do professor novo onde ele recusou (ok=false)."""
     base = os.path.join(TRAB, lote)
     conf = {(c['id'], c['campo']): c for c in ler(base + '.conferencia.json', [])}
+    # conferência só das mudanças do auditor (30/12): ajuste substitui; recusa sem texto descarta a mudança
+    for c2 in ler(base + '.conferencia2.json', []):
+        k = conf.get((c2['id'], c2['campo']))
+        if not k:
+            continue
+        if c2.get('como_deve_ficar') is not None:
+            k['como_deve_ficar'] = c2['como_deve_ficar']
+        elif not c2.get('ok', True):
+            conf.pop((c2['id'], c2['campo']))
     out, troc = [], 0
     for c in ler(base + '.correcoes.json', []):
         k = conf.get((c['id'], c['campo']))
@@ -413,12 +425,12 @@ def cmd_modelo(m, sub, n=15):
     print(out, len(ent), 'questões para converter ao modelo')
 
 
-_VERBO = r'(?:diz|dizem|fala|falam|afirma|afirmam|cai|caem|fica|ficam|erra|erram|serve|servem|troca|inverte|exagera|generaliza|confunde|traz|tem|têm|é|são|está|estão|junta|vale|valem|resume|sobra|sobram|resta|sem|só|também|usa|pede|mostra|aponta|descreve|atribui|põe|reduz|nega|acerta|mistura|amplia|restringe|contradiz|confere|conferem|contraria|contrariam|era|eram|fecha|bate|batem|repete|copia|aparece|aparecem)'
+_VERBO = r'(?:diz|dizem|fala|falam|afirma|afirmam|cai|caem|fica|ficam|erra|erram|serve|servem|troca|inverte|exagera|generaliza|confunde|traz|tem|têm|é|são|está|estão|junta|vale|valem|resume|sobra|sobram|resta|só|também|usa|pede|mostra|aponta|descreve|atribui|põe|reduz|nega|acerta|mistura|amplia|restringe|contradiz|confere|conferem|contraria|contrariam|era|eram|fecha|bate|batem|repete|copia|aparece|aparecem|lê|leem|prende|apaga|deixa|deixam|liga|ligam|afasta|cita|citam|fala)'
 _LETRA = [
     re.compile(r'(?<![\wÀ-ÿ])(?<![A-Z]\. )(?<![A-Z]\.)([BCD])(?![\wÀ-ÿ])(?!\.[A-Z])(?!\. (?:Sebastião|Pedro|João|Maria|Manuel|Afonso|Quixote|Casmurro|Isabel|Carolina|Ana|Inês|Leonor|Dinis|Fernando|Duarte|Henrique|Miguel|Luís|Francisco|Antônio|Benedita|Glória|Plácida|Severina|Eusébia))'),
-    re.compile(r'(?:(?<=\ba )|(?<=\bda )|(?<=\bna )|(?<=à )|(?<=\be )|(?<=com )|(?<=\bou )|(?<=nem )|(?<=tiva )|(?<=tivas )'
-               r'|(?<=letra )|(?<=letras )|(?<=opção )|(?<=gabarito )|(?<=, )|(?<=; )|(?<=\( )|(?<=· ))([AE])(?![\wÀ-ÿ])'),
-    re.compile(r'(?<![\wÀ-ÿ])(?<!“)(?<!/ )(?<!")([AE])(?=\s*[✓✗·,.;:)]|\)| e \[[^\]]{1,2}\]| e [BCD]\b| ' + _VERBO + r'\b)'),
+    re.compile(r'(?:(?<=\bde )|(?<=char )|(?<=rcar )|(?<=olher )|(?<=\ba )|(?<=\bda )|(?<=\bna )|(?<=à )|(?<=\be )|(?<=com )|(?<=\bou )|(?<=nem )|(?<=tiva )|(?<=tivas )'
+               r'|(?<=letra )|(?<=letras )|(?<=opção )|(?<=gabarito )|(?<=, )|(?<=; )|(?<=\( )|(?<=· ))([AE])(?![\wÀ-ÿ])(?! a Z\b)'),
+    re.compile(r'(?<![\wÀ-ÿ])(?<!“)(?<!/ )(?<!")([AE])(?=\s*[✓✗·,.;:)]|\)| e \[[^\]]{1,2}\]| e [BCD]\b| ' + _VERBO + r'\b(?! por\b))'),
     re.compile(r'(?<=\()([AE])(?=\))'),
     # SR-7 (03/12): "A (opinião...)", "Descarte A", "derruba A (1876)", "Escolher A por..." vazavam a letra
     re.compile(r'(?<![\wÀ-ÿ\[])([AE])(?=\s*\(|$)'),

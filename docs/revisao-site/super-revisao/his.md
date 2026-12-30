@@ -15,10 +15,11 @@ segundo professor só com sinal de risco → corretor (`.correcoes.json`; `aplic
 (`.conferencia.json`) → `final` → `aplica` → `registra` → leigo novo nas que falharam (até 3 tentativas) → commit.
 Crítico de tela (`sonnet`) por conteúdo.
 
-CONTINUAR DE (30/12, retomada depois da parada de 03/12): H02.1 revisto (49; leigo fechou todas); H02.2 (42) no corretor
-(lote 3) e no professor novo (lotes 1–2); AUDITORIA nova (APRENDIZADOS 30/12: auditor que não participou, em 100% das
-questões, com até 7 buscas na web por lote) em curso desde H01.1 — arquivos `trabalho/<lote>aud.json`, montados por
-`scratchpad/aud.py` (sem as anuladas). Anuladas pela coordenação no intervalo: P27384f69 (H01.3) e Pe49c4e55 (H01.8).
+CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18) fechados
+(auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
+H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71, 5 lotes): corretor (lotes 1–3) ; P1a2ce454 anulada.
+Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
+-2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -63,6 +64,19 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 - Não procedem (registrados no jsonl como "para a coordenação" por engano do corretor): P33d35acd, Paef22cf0,
   Pacf48244, P3865415b — `~~texto~~` é a marca do itálico da prova, não tachado.
 
+- H02.4–H02.5 (30/12): P6aba63f1 (lixo de OCR da figura; "Mussa |" por "Mussa I"; "reaise"); P3e22293e (PUC-SP 2024 q28:
+  texto-base e comando ilegíveis, outra codificação, e lixo no fim da E); Pbaeb7f5f ("{49}" no início; título sem
+  itálico); P56831bbb (falta negrito de EXCETO e itálico de jacqueries); Pa4d89432, P25144b6a, P807888c6 (número da
+  questão ou fonte colados no fim da E); P6952446b, P3cdeb992, Pec6eec3b (hifenização de fim de linha); Pc43e047f
+  (Unifor 2027 q39: conferir o fim da E no print; e o texto-base da própria prova cita o Brasil Escola como fonte, com
+  nome e link: o CLAUDE.md proíbe o nome no site — decisão da coordenação/dono).
+
+- H02.6 (30/12): Pb3cbd71c (texto_da_prova é OCR ilegível da imagem (letras soltas antes da legenda); o print está correto); Pf5419ff3 (alternativa D quebrada em uma palavra por linha na transcrição ("meditação, / que / propõe ...")); P012a65d7 (alternativa E com lixo de OCR no fim: "aumento do poder religioso. p ç p ,"); P60b96ab8 (Alternativa E termina com "Questão 29" colado (número da questão do rodapé)); P7eb9dc77 (Alternativa D com hifenização de quebra de linha: "Anti- guidade"); Pa422edc5 (Comando perdeu as lacunas: "é o , caracterizado pela ." (no print há espaços em branco a preencher)); P5d3ce9ce (Sem campo de alternativas: as sequências A–E ("A V – V – V." ...) estão coladas no fim do texto da prova; o qu).
+
+- H02.8 (30/12): Pff700ee0 (transcrição com sobra de OCR: linhas "25" e "AA" soltas antes do comando, e hifenização quebrada nas); P6efc279d (a transcrição (e o print) começam com "26.", numeração da seção da prova; no banco é a questão 146); Pa5cc07f3 (alternativas A–D coladas no texto da prova ("A ( ) ..."), sem o campo de alternativas separado; "Utr); Pea782e5c (alternativas A–E coladas no texto da prova, sem o campo de alternativas separado; afirmativas marcad); Pc4391c21 (a transcrição começa com "37", número diferente da questão 47 do banco; hifenização quebrada na E ("); P8009cbcc (hifenização quebrada na E ("monar- quia")).
+
+- H02.9 (30/12): P9ccb02e4 (alternativa E traz colado o crédito do mapa ("Fonte das Informações: FERRÃO, J. E. M. ... p.287. 14"); P04342443 (alternativa E termina com letra solta "Í" (sobra de OCR)).
+
 ## Para a coordenação
 - H01.7, aluno leigo sem acerto após 3 tentativas: Padf39945 e P41a80e47 (gabaritos discutíveis, já com alerta) e P36b72538 (afirmativa IV).
 - P39d662a6 (H01.4, gabarito D): aluno leigo sem acerto após 3 tentativas.
@@ -74,6 +88,12 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   a lista de questões do conteúdo não foi percorrida (o crítico não achou a rota; `#/m/his/escada/H01.1` abre a capa).
 
 ## Crítico de tela
+- H02.1 e H02.2 (30/12): Pcc43938f, P61886c50, P263a9bfb, Pd0d00db1, P89dee0cd e mais uma, e as listas H02.1/H02.2, em
+  1280 e 1440 px, claro e escuro: sem marca crua, sem rolagem lateral, sem erro no console. Achados de tela para a
+  coordenação: (1) P89dee0cd: print numa caixa de altura fixa que corta na alternativa D, com a E escondida e sem sinal
+  de rolagem (média); (2) Pcc43938f: títulos de livros em itálico nas alternativas e sem itálico em "Por que eu errei"
+  e "Resposta correta" (baixa); (3) 1440 px: a correção em carrossel deixa um espaço vazio grande entre o conteúdo e
+  os botões (baixa).
 - H01.2 (03/12): P65a0e0b5, Pf572ea95, P93c1a220 em 390 e 1280 px, claro e escuro: 4 blocos certos, sem rolagem
   lateral nem erro no console. Achados de tela para a coordenação: (1) lista `#/m/his/escada/H01.2` mostra 11
   questões (6 básicas, 5 intermediárias), mas o conteúdo tem 17 no banco (8 de nível 2–3, 9 de nível 4–5) e o cabeçalho
@@ -113,7 +133,23 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P881983dc (UECE 2020.2 – 2ª fase q151, oficial A): a oficial A exige como verdadeira a 2ª afirmativa (Njoya teria evitado que Bamun sucumbisse aos britânicos), mas os britânicos tomaram Fumban em dezembro de 1915; o trecho da prova não permite julgar as afirmativas, e os dois professores se dividiram entre A e C.
 - Pe49c4e55 (UEG 2025/2 q40, oficial E): os dois professores marcaram D, não a oficial E: o Concílio de Niceia (325) não criou a Igreja nem marca o seu início histórico, que é anterior.
 
+- P4837704b (PUCPR Medicina 2024/1 q47, oficial D): anulada pela SR-7 (30/12): a D exige a III verdadeira ("a partir do século XVI"), mas a transmissão da medicina islâmica ao Ocidente começou nos séculos XI e XII; dois de três professores às cegas marcaram B.
+
+- Pd3f20a6e (URCA 2024.2 q62, oficial D): anulada pela SR-7 (30/12): o comando pede o primeiro império do ouro, Gana (B); os dois professores às cegas marcaram B.
+
+- Pb7e64c43 (Acafe 2023 Verão q51, pede a incorreta, oficial A): anulada pela SR-7 (30/12): a D também é incorreta (ratos e pulgas como transmissores só no fim do século XIX); o professor às cegas marcou D.
+
+- P1a2ce454 (URCA 2025.2/2026.1 q62, H03.1, oficial E): anulada pela SR-7 (30/12): a E exige a II verdadeira (descimento como "deslocamento forçado"), mas o descimento era em tese voluntário; os dois professores às cegas marcaram B.
+
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- Pa24ab15c (Acafe 2024, H02.9, C): professor e auditor marcaram C; a A também se defende em parte; alerta na resolução.
+
+- P2b911fbb (Unicentro 2027 q66, H02.9, D): dois de três professores às cegas marcaram D; a A é defensável se a III ("Américas") for lida como restrita; alerta na resolução.
+- P044f569e (PUCPR 2023/2 q47, H02.9, B): dois de três professores às cegas marcaram B; a A é defensável pela data do Estado da Índia (1505); alerta na resolução.
+
+- P9ec0f024 (UERR 2024, H02.7, E): professor e auditor, às cegas, marcaram E; a B é defensável em parte (Lutero manteve batismo e ceia); alerta na resolução.
+- P68cc4949 (UEG 2022, H02.7, B): professor e auditor marcaram B; o enunciado põe o Concílio de Constança "na Suíça" (Constança fica na Alemanha), sem mudar a resposta; alerta na resolução.
 
 - P03b7cbfa (FMJ 2023 q31, E)
 - Padf39945 (Famema 2026 q26, C)
@@ -133,4 +169,6 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - P93ea5ea1 (UFRR 2025 q47, C)
 - P8bc6ca9b (UFT 2022/2 q33, C)
 - Pcca4a29f (URCA 2023.2 q62, C)
+- H02.3 (SR-7, 30/12; dois professores às cegas na letra oficial): Pf3010891 (UECE 2023.1 q28, B), P81b78b91 (Acafe 2023 q55, D; o enunciado põe a ocupação árabe da Península Ibérica no século VII, foi em 711, alerta), P65e0aa02 (UDESC 2026.2 q82, D; a D exagera o "amplo apoio popular" à iconoclastia, alerta), P313991d1 (UEMA 2021 q14, E), Pb661d6e4 (UEG 2025/1 q43, C; o mapa não se liga à resposta).
+- H02.4: P3c640aa5 (PUCPR 2025/2 q43, D; a III troca a ordem: Mvemba a Nzinga foi batizado em 1491, antes da disputa de 1506; alerta).
 - P78151718 (Unespar 2025 q38, D)
