@@ -72,6 +72,9 @@ realidade. O que eu digo sobre realista é voce fazer os movimentos e seguir os 
 no joelho e no cotovelo. O pé que está no chão fica parado no lugar até o outro pousar, e a mão fica no que ela segura. A agenda de cada um está em
 `obra.mjs`. Folha de poses prontas não serve: trocar de pose faz o pé deslizar.
 
+**Mover e virar x²** (M05.3, página 3): **sem objeto**, desde 30/12/2026, 17h40 ("Eu quero que ensine a equeacao e a resolucao porque voce esta indicando papel
+VEGETAL"?????). Quem ensina é a conta, resolvida linha por linha ao lado do gráfico. A tabela abaixo, do papel vegetal, fica só como registro: não usar.
+
 **O papel vegetal** (M05.3, página 3): o papel ajuda a entender porque a curva anda **sem mudar de forma**, e virar o papel é o que o sinal de menos faz.
 
 | Objeto | O que pesquisei | Link | O que tirei dali | Como se mexe |

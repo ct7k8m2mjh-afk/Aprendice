@@ -1,79 +1,112 @@
 /**
- * Mover e virar: a curva x² copiada em papel vegetal. Quem anda é o papel, e a curva vai junto sem mudar de forma: sobe 2, vai 2 para a
- * direita, 2 para a esquerda, e no fim o papel vira pelo eixo x. A tracejada, embaixo, é x² no lugar de sempre. Só depois de o vértice
- * parar em cima do número é que o número sai do gráfico e entra na fórmula (dono, 30/12/2026).
- * O DESENHO: papel vegetal e lápis em 2D (peças em ilustracoes/cenas/mover/); a curva é riscada em cima do papel, na escala do gráfico.
+ * Mover e virar x²: quem ensina é a equação (dono, 30/12/2026: "Eu quero que ensine a equeacao e a resolucao"). Um gráfico só, grande, e a
+ * conta ao lado, linha por linha, como no quadro: troca o x, resolve, marca o ponto, e a curva vai junto. O número sai do gráfico para a
+ * conta e o resultado volta para o eixo, onde vira o ponto novo. Dentro do parêntese, o termo atravessa o igual e troca de sinal.
  */
-import { texto, mao, some, seg, seta, ponto, viaja, caixinha, deixa, caminho, ret } from './ferramentas.mjs';
-import { ilustra } from './ilustra.mjs';
-import { aoLado, fimDe, tamanhos } from './nota.mjs';
+import { texto, mao, some, seg, seta, ponta, ponto, viaja, caixinha, deixa, caminho, ret } from './ferramentas.mjs';
+import { aoLado, largura } from './nota.mjs';
+import { letras, TELA } from './letras.mjs';
 import { monta } from './tempo.mjs';
 export const cena = 'M05.3-3';
-export const desc = 'Quatro gráficos pequenos. O tracejado é x², e a mesma curva está copiada num papel vegetal. Em f(x) + 2, o papel sobe 2. Em f(x − 2), vai 2 para a direita, até o x em que o parêntese dá 0. Em f(x + 2), vai 2 para a esquerda. Em −f(x), o papel vira pelo eixo x, e a curva fica de cabeça para baixo.';
+export const desc = 'O gráfico de x² e, ao lado, quatro contas. x² + 2: em x = 1, 1² + 2 dá 3, e a curva sobe 2. (x − 2)²: o parêntese dá 0 em x = 2, e a curva anda 2 para a direita. (x + 2)²: o parêntese dá 0 em x = −2, e ela anda 2 para a esquerda. −x²: em x = 1 a altura é −1, e a curva vira para baixo.';
 export const alturas = [300, 270];
-export const pecas = ['mover/papel', 'mover/lapis'];
-const K = 2, R = 2; // R: até onde a curva foi copiada, para os dois lados
-export const numeros = () => ({ k: K, menos: -K, zero: 0, um: 1, menosUm: -1 });
-export const dados = ['k', 'zero']; // o que a frase dá de saída
-const G = (i) => ({ ['g' + i]: { ate: 1, em: 1.3, reto: true }, ['v' + i]: { ate: 1, em: 1.1, reto: true, conta: 0.6, depois: 'g' + i } });
+export const letra = TELA.nota[0];
+const K = 2;
+export const numeros = () => ({ um: 1, k: K, menosK: -K, zero: 0, y1: 1 ** 2, y2: 1 ** 2 + K, x3: 0 + K, x4: 0 - K, y5: -(1 ** 2), expoente: 2 });
+export const dados = ['um', 'k', 'zero']; // o que a frase dá de saída
+const L = (em, depois, conta = 0.15) => ({ ate: 1, em, reto: true, conta, ...(depois ? { depois } : {}) });
+const parentese = (i, fala) => ({ fala, luz: { ['l' + i]: 1 }, move: { ['e' + i]: L(0.5, null, 0.9), ['t' + i]: L(1.9, 'e' + i, 0.9), ['n' + i]: L(1.75, 't' + i), ['s' + i]: L(1.3, 'n' + i, 0.6) } });
 export const roteiro = {
-  comeco: { chega: 0, copia: 0, a1: 0, a2: 0, a3: 0, a4: 0, g1: 0, g2: 0, g3: 0, g4: 0, v1: 0, v2: 0, v3: 0, z2: 0, z3: 0, f4: 0 },
+  comeco: { l1: 0, l2: 0, l3: 0, l4: 0, l5: 0, x1: 0, r1: 0, y1: 0, p1: 0, c1: 0, x2: 0, k2: 0, r2: 0, y2: 0, s2: 0, e3: 0, t3: 0, n3: 0, s3: 0, e4: 0, t4: 0, n4: 0, s4: 0, x5: 0, r5: 0, y5: 0, s5: 0, eixoX: 0, fim: 0 },
   momentos: [
-    { fala: ['Copie x²', { com: 'copia', t: ' num papel vegetal.' }], luz: { chega: 1 }, move: { copia: { ate: 1, em: 1.8, reto: true } } },
-    { fala: ['Mais {k} fora:', { com: 'g1', t: ' sobe {k}.' }], luz: { a1: 1 }, move: G(1) },
-    { fala: ['Menos {k} dentro:', { com: 'g2', t: ' {k} à direita.' }], luz: { a2: 1 }, move: { ...G(2), z2: { ate: 1, em: 0.5, reto: true, conta: true, depois: 'v2' } } },
-    { fala: ['Mais {k} dentro:', { com: 'g3', t: ' {k} à esquerda.' }], luz: { a3: 1 }, move: { ...G(3), z3: { ate: 1, em: 0.5, reto: true, conta: true, depois: 'v3' } } },
-    { fala: ['Menos na frente:', { com: 'g4', t: ' vira para baixo.' }], luz: { a4: 1 }, move: { g4: { ate: 1, em: 2, reto: true }, f4: { ate: 1, em: 0.5, reto: true, conta: 0.6, depois: 'g4' } } },
+    { fala: ['Troque x por {um}:', { com: 'r1', t: ' dá {y1}.' }], luz: { l1: 1 }, move: { x1: L(1.2), r1: L(0.5, 'x1', 0.7), y1: L(1.3, 'r1'), p1: L(0.6, 'y1'), c1: L(1.2, 'p1', 0.5) } },
+    { fala: ['Soma fora:', { com: 'r2', t: ' a altura sobe {k}.' }], luz: { l2: 1 }, move: { x2: L(1.1), k2: L(0.8, 'x2'), r2: L(0.5, 'k2', 0.9), y2: L(1.4, 'r2'), s2: L(1.3, 'y2', 0.6) } },
+    parentese(3, ['Vértice: parêntese dá {zero},', { com: 't3', t: ' x = {x3}.' }]),
+    parentese(4, ['Vértice: parêntese dá {zero},', { com: 't4', t: ' x = {x4}.' }]),
+    { fala: ['Menos na frente:', { com: 'r5', t: ' troca o sinal.' }], luz: { l5: 1 }, move: { x5: L(1.1), r5: L(0.5, 'x5', 0.9), y5: L(1.35, 'r5'), s5: L(1.7, 'y5'), eixoX: L(0.3, 's5', 0.6) } },
+    { fala: ['Fora: altura.', { com: 'fim', t: ' Dentro: lado contrário.' }], move: { fim: L(1, null, 2.2) } },
   ],
 };
 export const linha = monta(roteiro, numeros);
 
-const lim = (x) => Math.max(0, Math.min(1, x)), fase = (q, a, b) => lim((q - a) / (b - a)), suave = (p) => p * p * (3 - 2 * p);
-/** o palco: quatro colunas; ex, ey = px por unidade; y0 = o eixo x; f = a linha das fórmulas; t = a base da frase */
-export const medidas = (H, extra = 0) => { const L = 138 + extra / 4, f = H - 77, ey = (f - 28) / 11.4, y0 = 6 + 6.6 * ey; return { ex: 14, ey, y0, L, f, t: f + 33, c: (i) => 44 - extra / 2 + L * (i + 0.5) }; };
+const lim = (x) => Math.max(0, Math.min(1, x)), fase = (q, a, b) => lim((q - a) / (b - a)), suave = (p) => p * p * (3 - 2 * p), mix = (a, b, p) => a + (b - a) * p, sin = (v) => String(v).replace('-', '−');
+const ALTO = 6.2, BAIXO = -3.7, TN = 2.9;
+/** o palco: o gráfico à esquerda (ex, ey = px por unidade), a conta à direita (x0; yl = a base de cada linha) e a frase embaixo dela */
+export const medidas = (H, extra = 0, z = 1) => {
+  const LT = letras(z), esq = 38 - extra / 2, w = 286 + extra * 0.4, ey = (H - 18) / (ALTO - BAIXO), y0 = 8 + ALTO * ey, nota = H - 12 - LT.salta, y1 = 14 + LT.conta * 0.7, passo = (nota - LT.t1 * 2.35 - y1) / 4;
+  return { ex: w / 9, ey, cx: esq + w / 2, y0, x0: esq + w + 26, nota, linhas: [0, 1, 2, 3, 4].map((i) => y1 + passo * i), passo, LT };
+};
+/** as peças de uma conta escrita à mão a partir de x: [texto, começo, meio, fim] de cada uma */
+const pecas = (x, tam, l) => { let a = x, r0 = 0; return l.map((s) => { const colado = s.startsWith('~'), t = s.replace('~', ''); if (a > x) a += (colado ? (/[²()1]/.test(t) ? 0.15 : 0) : 0.242) * tam; if (l[r0++ - 1] === '~²' && !colado) a += 0.12 * tam; const w = largura(t, tam), r = { t, a, m: a + w / 2, b: a + w }; a += w; return r; }); };
 
-export const desenho = (H, E = linha.fim, extra = 0) => {
-  const M = medidas(H, extra), { ex, ey, y0, c, f } = M, N = numeros();
-  let o = '', papeis = '', letras = '', voo = '', pts = '';
-  for (let i = 0; i < 4; i++) {
-    const cx = c(i), X = (x) => cx + x * ex, Y = (y) => y0 - y * ey, n = i + 1, g = E['g' + n], v = i < 3 ? E['v' + n] : E.f4, luz = E['a' + n], q = suave(g);
-    const risca = (fn, a, b, cls) => caminho(Array.from({ length: 41 }, (_, j) => { const x = a + (b - a) * j / 40; return (j ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(fn(x)).toFixed(1); }).join(''), cls);
-    o += seg(X(-4.2), y0, X(4.2), y0, 'f-ax') + seg(cx, Y(i === 3 ? -4.4 : -0.9), cx, Y(6.3), 'f-ax') + risca((x) => x * x, -R, R, 'f-pj').replace('fill:none', 'fill:none;stroke-width:2');
-    // o papel com a curva: anda inteiro, ou vira pelo eixo x (a = a altura que sobra dele durante a virada)
-    const dx = i === 1 ? K * q : i === 2 ? -K * q : 0, dy = i === 0 ? K * q : 0, a = i === 3 ? 1 - 2 * q : 1, tem = i === 0 ? Math.max(E.chega, E.copia > 0 ? 1 : 0) : Math.max(luz, g > 0 ? 1 : 0), riscado = i === 0 ? E.copia : 1;
-    const alto = 5.05 * ey; // o papel vai de −0,35 a 4,7: a borda de baixo não risca os números do eixo
-    papeis += ilustra('mover/papel', { x: X(dx), y: Y(dy), w: 5.4 * ex + 3, h: alto + 3, px: 0.5, py: 4.7 / 5.05, sy: Math.abs(a) < 0.02 ? 0.02 : a, op: tem });
-    // na virada a imagem achata e as bordas de cima e de baixo sumiriam: elas são riscadas aqui, sempre da mesma grossura
-    if (i === 3 && g > 0 && g < 1) for (const y of [4.7, -0.35]) papeis += some([['rgba(252,250,245,.6)', 3.2], ['#301c16', 1.4]].map(([cor, w]) => seg(cx - 2.7 * ex, Y(a * y), cx + 2.7 * ex, Y(a * y), 'f-ax').replace('<line ', `<line style="stroke:${cor};stroke-width:${w}" `)).join(''), 1 - fase(Math.abs(a), 0.85, 1));
-    const ate = -R + 2 * R * riscado; if (riscado > 0) papeis += some(risca((x) => a * (x - dx) ** 2 + dy, dx - R, dx + ate, 'f-arco').replace('fill:none', 'fill:none;stroke-width:3.6'), tem);
-    if (i === 0 && E.copia > 0 && E.copia < 1) papeis += ilustra('mover/lapis', { x: X(ate), y: Y(ate * ate), w: 49, h: 48.5, px: 0.06, py: 0.94, op: Math.min(1, E.copia * 10, (1 - E.copia) * 10) });
-    // a seta mostra quanto o vértice andou
-    if (i === 0) pts += some(seta(cx, y0, cx, Y(Math.max(dy, 0.9)) + 5, 'f-arco'), fase(g, 0.4, 0.7)); if (i === 1 || i === 2) pts += some(seta(cx, y0, X(i === 1 ? Math.max(dx, 1) : Math.min(dx, -1)) + (i === 1 ? -5 : 5), y0, 'f-arco'), fase(g, 0.4, 0.7));
-    pts += some(ponto(X(dx), Y(dy), 'f-A', 4.5), i === 0 ? fase(E.copia, 0.45, 0.6) : tem);
-    const y21 = y0 + 23, cor = luz > 0 ? 'm semh' : 'm p semh', visto = Math.max(luz, g > 0 ? 1 : 0);
-    letras += some(texto(i === 1 ? cx - 11 : cx + 11, y21, N.zero, { c: 'semh', solto: true }), i === 3 ? 1 - fase(g, 0.02, 0.15) : 1);
-    if (i === 3) { // os dois pontos da altura 1 descem para a altura −1, e só então o − entra na fórmula
-      pts += [-1, 1].map((x) => some(ponto(X(x), Y(a), 'f-A', 4), visto)).join(''); letras += some(texto(cx + 52, Y(1) + 6, N.um, { c: 'semh', solto: true }), visto * (1 - fase(g, 0, 0.2))) + some(texto(cx + 54, Y(-1) + 7, '−1', { c: 'semh', solto: true }), fase(g, 0.75, 0.95)); o += some(seg(X(1), Y(1), cx + 44, Y(1), 'f-pj'), visto * (1 - fase(g, 0, 0.2))) + some(seg(X(1), Y(-1), cx + 42, Y(-1), 'f-pj'), fase(g, 0.75, 0.95));
-      o += some(ret(cx - 28, f - 20, 15, 25, 'f-vez', 5), luz); letras += some(texto(cx - 11.5, f, 'f(x)', { c: cor, a: 'start', solto: true }), visto) + some(texto(cx - 20.4, f, '−', { c: cor, solto: true }), v); continue;
-    }
-    // no gráfico, o número do eixo em que o vértice vai parar; na fórmula, o lugar dele vazio, até ele chegar
-    const alvo = i === 0 ? { x: cx - 50, y: Y(K) + 7, l: 'n' } : { x: i === 1 ? X(K) : X(-K) + 5, y: y21, l: 'n' }, largo = i === 2 ? 10 : 0;
-    if (i === 0) o += some(seg(cx - 38, Y(K), cx, Y(K), 'f-pj'), visto);
-    o += some(ret(alvo.x - 9.5 - largo, alvo.y - 20, 19 + largo, 25, 'f-vez', 5), luz); letras += some(i === 2 ? texto(alvo.x + 5.1, alvo.y, `−${N.k}`, { c: 'semh', a: 'end', solto: true }) : texto(alvo.x, alvo.y, N.k, { c: 'semh', solto: true }), visto * (i === 2 ? 1 : deixa(v)));
-    const [pre, xk, pos] = [['f(x) +', cx + 33, ''], ['f(x −', cx + 24, ')'], ['f(x +', cx + 24, ')']][i];
-    letras += some(texto(xk - 11, f, pre, { c: cor, a: 'end', solto: true }) + (pos ? texto(xk + 8.5, f, pos, { c: cor, a: 'start', solto: true }) : ''), i === 0 ? fase(visto, 0.5, 1) : visto) + (v >= 1 ? texto(xk, f, N.k, { c: cor, solto: true }) : '');
-    o += some(caixinha(xk, f), luz);
-    if (i === 0) letras += some(texto(cx, f, 'f(x) = x²', { c: 'm semh', solto: true }), Math.max(E.chega, E.copia > 0 ? 1 : 0) * (1 - fase(Math.max(luz, g > 0 ? 1 : 0), 0, 0.5)));
-    // por que ele para ali: com o número do vértice no lugar do x, o parêntese dá 0
-    if (i > 0) letras += some(mao(cx, f - 27, i === 1 ? `${N.k} − ${N.k} = ${N.zero}` : `−${N.k} + ${N.k} = ${N.zero}`, { c: 'semh' }), E['z' + n]);
-    voo += viaja(v, alvo, { x: xk, y: f, l: 'm' }, N.k, i === 0 ? { sai: [0, 80], chega: [0, -48] } : { sai: [0, 26], chega: [0, -26] });
+export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
+  const M = medidas(H, extra, z), { ex, ey, cx, y0, x0, linhas, LT } = M, N = numeros(), X = (x) => cx + x * ex, Y = (y) => y0 - y * ey, U = LT.u;
+  let o = '', cur = '', nomes = '', voo = '', pts = '';
+  const risca = (fn, a, b, cls, w) => { const P = []; for (let j = 0; j <= 72; j++) { const x = a + (b - a) * j / 72, y = fn(x); if (y <= ALTO + 0.02 && y >= BAIXO - 0.02) P.push(`${X(x).toFixed(1)} ${Y(y).toFixed(1)}`); } return P.length > 1 ? caminho('M' + P.join('L'), cls).replace('fill:none', `fill:none;stroke-width:${w}`) : ''; };
+  // os eixos, com os números de que a conta precisa
+  o += seg(X(-4.4), y0, X(4.4), y0, 'f-ax') + ponta(X(4.4), y0, 0, 'f-setax') + seg(cx, Y(BAIXO), cx, Y(ALTO), 'f-ax') + ponta(cx, Y(ALTO), 90, 'f-setax');
+  const eixo = (s, x, y, op = 1, luz = 0) => some(texto(x, y, sin(s), { c: luz > 0 ? 'semh' : '', solto: true, t: LT.rot }), op), xe = (v) => ({ x: X(v) + (v < 0 ? -2 : 0), y: y0 + LT.rot * 1.25, l: 'n', t: LT.rot }), ye = (v) => ({ x: cx - LT.rot * 0.85, y: Y(v) + LT.rot * 0.36, l: 'n', t: LT.rot });
+  for (const v of [-2, -1, 1, 2]) o += seg(X(v), y0 - 3.5, X(v), y0 + 3.5, 'f-ax'); for (const v of [-1, 1, 3]) o += seg(cx - 3.5, Y(v), cx + 3.5, Y(v), 'f-ax');
+  const saindo = (...p) => Math.min(...p.map(deixa));
+  const vira = suave(E.s5), F = suave(fase(E.fim, 0.2, 1)), antes = 1 - fase(vira, 0, 0.12), livre = antes + E.eixoX; // na virada a curva varre os números do eixo x: eles saem e voltam (o 1 e o −1, do outro lado do eixo)
+  nomes += eixo(1, xe(1).x, xe(1).y, saindo(E.x1, E.x2, E.x5) * antes, E.l1 + E.l2 + E.l5) + eixo(-1, xe(-1).x, xe(-1).y, antes) + eixo(1, X(1), y0 - 7, E.eixoX * (1 - fase(E.fim, 0, 0.18))) + eixo(-1, X(-1) - 2, y0 - 7, E.eixoX * (1 - fase(E.fim, 0, 0.18))) + eixo(2, xe(2).x, xe(2).y, livre, E.l3) + eixo(-2, xe(-2).x, xe(-2).y, livre, E.l4) + eixo(1, ye(1).x, ye(1).y, 1 - fase(E.s2, 0, 0.1), E.l1) + eixo(3, ye(3).x, ye(3).y, fase(E.r2, 0, 1) * (1 - fase(E.e3, 0, 0.6)), E.l2) + eixo(-1, ye(-1).x, ye(-1).y, fase(E.r5, 0, 1), E.l5); // o número da altura só fica enquanto a conta fala dele: a curva passa por ali
+  const acesa = (l, s, op) => some(caixinha(l.x, l.y, s, l.t / 18), op); // de onde o número sai e onde ele chega
+  o += acesa(xe(1), 1, E.l1 * (1 - fase(E.r1, 0, 1)) + E.l2 * (1 - fase(E.k2, 0, 1)) + E.l5 * (1 - fase(E.r5, 0, 1))) + acesa(ye(1), 1, E.l1 * fase(E.y1, 0.7, 0.95)) + acesa(ye(3), 3, E.l2 * fase(E.y2, 0.7, 0.95)) + acesa(xe(K), K, E.l3 * fase(E.n3, 0.7, 0.95)) + acesa(xe(-K), '00', E.l4 * fase(E.n4, 0.7, 0.95)) + acesa(ye(-1), '00', E.l5 * fase(E.y5, 0.7, 0.95));
+  // x²: três pontos e a curva; depois ela fica tracejada, para comparar
+  const S2 = suave(E.s2), S3 = suave(E.s3), S4 = suave(E.s4), S5 = suave(E.s5);
+  const base = (x) => x * x, R = Math.sqrt(ALTO), fundo = fase(E.s2, 0, 0.15);
+  if (E.c1 > 0) cur += some(risca(base, -R * E.c1, R * E.c1, 'f-arco', 3.2), 1 - fundo) + some(risca(base, -R, R, 'f-pj', 2), fundo);
+  /** a curva da vez e os pontos dela; a de antes sai quando a próxima começa, e no fim voltam todas */
+  const vez = [null, [E.s2, (x) => x * x + K * S2, 0, K * S2, Math.sqrt(ALTO - K * S2)], [E.s3, (x) => (x - K * S3) ** 2, K * S3, 0, R], [E.s4, (x) => (x + K * S4) ** 2, -K * S4, 0, R], [E.s5, (x) => (1 - 2 * S5) * x * x, 0, 0, null]];
+  const sai = [0, E.e3, E.e4, E.x5, 0], entra = [0, 1, fase(E.e3, 0.2, 1), fase(E.e4, 0.2, 1), fase(E.x5, 0.1, 0.5)];
+  for (let i = 1; i < 5; i++) {
+    const [p, fn, vx, vy, r] = vez[i]; if (i === 1 ? p <= 0 : entra[i] <= 0) continue;
+    const vivo = i === 4 ? 1 : 1 - fase(sai[i], 0, 0.7), chega = i === 1 ? lim(p * 12) : entra[i], op = i === 4 ? mix(1, 0.45, F) : Math.max(vivo, F * 0.45), largo = r ?? Math.min(R, Math.sqrt(-BAIXO / Math.max(0.12, 2 * S5 - 1)));
+    cur += some(risca(fn, vx - Math.min(3.9, largo), vx + Math.min(3.9, largo), 'f-arco', 3.2), op * chega);
+    const marcas = i === 1 ? [-1, 0, 1] : i === 4 ? [-1, 0, 1] : [0]; for (const m of marcas) pts += some(ponto(X(vx + m), Y(fn(vx + m)), 'f-P', i === 1 && m === 1 || i === 4 && m === 1 || marcas.length === 1 ? 5.5 : 4), (m === 0 ? Math.max(vivo, F) : vivo * (1 - F)) * chega);
+    // quanto o ponto andou
+    if (i === 1) pts += some(seta(X(1) + 9, Y(1), X(1) + 9, Math.min(Y(1) - 14, Y(1 + K * S2)), 'f-arco'), fase(p, 0.3, 0.6) * vivo); if (i === 2 || i === 3) pts += some(seta(X(0), y0 - 9, i === 2 ? Math.max(X(0) + 14, X(vx) - 7) : Math.min(X(0) - 14, X(vx) + 7), y0 - 9, 'f-arco'), fase(p, 0.3, 0.6) * Math.max(vivo, F));
   }
-  return o + papeis + letras + voo + pts;
+  // os pontos de x²
+  const p0 = 1 - Math.max(fase(E.s2, 0, 0.1)); [0, -1, 1].forEach((m, j) => { pts += some(ponto(X(m), Y(m * m), 'f-P', m === 1 ? 5.5 : 4), (m === 1 ? fase(E.p1, 0, 0.35) : fase(E.p1, 0.35 + 0.2 * j, 0.7 + 0.15 * j)) * p0); });
+  const guia = (v, q, fimG) => some(seg(X(1), Y(v), cx, Y(v), 'f-pj') + seg(X(1), y0, X(1), Y(v), 'f-pj'), q * fimG);
+  o += guia(1, fase(E.y1, 0.85, 1), 1 - fase(E.x2, 0, 0.25)) + guia(3, fase(E.y2, 0.85, 1), 1 - fase(E.e3, 0, 0.6)) + guia(-1, fase(E.y5, 0.85, 1), 1 - F);
+
+  // no fim, o nome de cada curva ao lado dela
+  const nomeDe = (v, x, y, a = 'middle') => some(texto(x, y, v, { c: 'p', a, solto: true, t: LT.rot }), F);
+  nomes += nomeDe('x² + 2', X(0), Y(1.42) + LT.rot * 0.5) + nomeDe('(x − 2)²', X(3), Y(-1.35)) + nomeDe('(x + 2)²', X(-3), Y(-1.35)) + nomeDe('−x²', X(1.95), Y(-3.1), 'start');
+
+  // ---- a conta, linha por linha
+  const tl = LT.num, t = LT.conta, xb = x0 + Math.max(...['(x − 2)²', '(x + 2)²'].map((s) => s.length)) * tl * 0.475 + 12, W = (i, l) => pecas(xb, t, l).map((q) => ({ ...q, y: linhas[i] })), pos = (q) => ({ x: q.m, y: q.y, l: 'mao', dx: TN * U, t }), esc = (q, op = 1) => some(mao(q.a, q.y, q.t, { c: 'semh', a: 'start', t }), op), cx1 = (q, op) => some(caixinha(q.m + TN * U, q.y, sin(q.t), U), op);
+  const rot = (i, s, op) => some(texto(x0, linhas[i], s, { c: 'p semh', a: 'start', solto: true, t: tl }), op), visto = (l, p) => Math.max(l, p > 0 ? 1 : 0), brilho = (v, luz) => Math.min(1, v * 12) * luz;
+  // x²: 1² = 1
+  { const [a, , b, d] = W(0, ['1', '~²', '=', '1']), v = visto(E.l1, E.x1);
+    nomes += rot(0, 'x²', v) + (E.x1 >= 1 ? esc(a) : '') + some(mao(a.b + 0.15 * t, a.y, '²', { c: 'semh', a: 'start', t }), fase(E.x1, 0.85, 1)) + esc(b, fase(E.r1, 0, 0.4)) + esc(d, fase(E.r1, 0.4, 1) * deixa(E.y1)); o += cx1(a, brilho(E.x1, E.l1)) + cx1(d, fase(E.r1, 0.4, 1) * E.l1);
+    voo += viaja(E.x1, xe(1), pos(a), 1, { sai: [-4, 90], chega: [-90, 60] }) + viaja(E.y1, pos(d), ye(1), 1, { sai: [-10, 40], chega: [70, -30] }); }
+  // x² + 2: 1² + 2 = 3
+  { const [a, , m, k, b, d] = W(1, ['1', '~²', '+', '2', '=', '3']), v = visto(E.l2, E.x2), kr = { x: x0 + tl * 2.16, y: linhas[1], l: 'n', t: tl };
+    nomes += rot(1, 'x² +', v) + some(texto(kr.x, kr.y, K, { c: E.l2 > 0 ? 'semh' : 'p semh', solto: true, t: tl }), v * deixa(E.k2)) + (E.x2 >= 1 ? esc(a) : '') + some(mao(a.b + 0.15 * t, a.y, '²', { c: 'semh', a: 'start', t }), fase(E.x2, 0.85, 1)) + esc(m, fase(E.k2, 0, 0.3)) + (E.k2 >= 1 ? esc(k) : '') + esc(b, fase(E.r2, 0, 0.4)) + esc(d, fase(E.r2, 0.4, 1) * deixa(E.y2)); o += acesa(kr, K, E.l2 * (1 - fase(E.r2, 0, 1))) + cx1(a, brilho(E.x2, E.l2)) + cx1(k, brilho(E.k2, E.l2)) + cx1(d, fase(E.r2, 0.4, 1) * E.l2);
+    voo += viaja(E.x2, xe(1), pos(a), 1, { sai: [2, 70], chega: [-40, 60] }) + viaja(E.k2, kr, pos(k), K, { sai: [10, 34], chega: [0, 34] }) + viaja(E.y2, pos(d), ye(3), 3, { sai: [-10, 44], chega: [80, 4] }); }
+  // o parêntese dá 0: o termo passa por baixo do igual e troca de sinal
+  [[2, 3, '−', '+', K], [3, 4, '+', '−', -K]].forEach(([i, n, de, para, res]) => {
+    const e = E['e' + n], tr = E['t' + n], nx = E['n' + n], luz = E['l' + n], v = visto(luz, e), [x, sg, k, ig, ze] = W(i, ['x', de, '2', '=', '0']), xc = ze.b + t * 0.95, f = pecas(xc, t, ['x', '=', ...(res < 0 ? ['−', '~2'] : ['2'])]).map((q) => ({ ...q, y: linhas[i] })), d = f.at(-1), ld = d.m, q = suave(tr), meio = tr > 0 && tr < 1;
+    const de0 = pos(k), pa = pos(d), px = mix(de0.x, ld, q), py = linhas[i] + Math.min(1, 1.9 * Math.sin(Math.PI * q)) * t, caixa = (x, y, so, op) => { const w = mix(30.5, 19, so) * U; return some(ret(x + TN * U + 9.5 * U - w, y - 20 * U, w, 25 * U, 'f-vez', 5 * U), op); }, sinal = (s, op) => some(mao(px - t * 0.5, py, s, { c: 'semh t', t }), op);
+    nomes += rot(i, `(x ${de} 2)²`, v) + [x, ig, ze].map((p) => esc(p, e)).join('') + esc(sg, e * deixa(tr)) + esc(k, e * deixa(tr)) + esc(f[0], fase(tr, 0.3, 0.5)) + esc(f[1], fase(tr, 0.4, 0.6)) + (tr >= 1 ? (res < 0 ? esc(f[2], deixa(nx)) : '') + esc(d, deixa(nx)) : '');
+    if (meio) voo += caixa(px, py, res > 0 ? fase(tr, 0.76, 1) : 0, 1) + sinal(de, 1 - fase(tr, 0.4, 0.5)) + sinal(para, fase(tr, 0.5, 0.6) * (res > 0 ? 1 - fase(tr, 0.76, 0.84) : 1)) + `<text class="f-mao t-semh t-viaja" style="font-size:${t.toFixed(1)}px" x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="middle">2</text>`;
+    o += caixa(k.m, linhas[i], 0, fase(e, 0.5, 1) * luz * (1 - fase(tr, 0, 0.25))) + caixa(d.m, d.y, res > 0 ? 1 : 0, (tr >= 1 ? 1 : 0) * luz);
+    voo += viaja(nx, { ...pa, x: res < 0 ? (f[2].a + d.b) / 2 : pa.x }, xe(res), sin(res), { sai: [-2, 60], chega: [20, 60] });
+  });
+  // −x²: −(1²) = −1
+  { const [s, a, , f, b, m, d] = W(4, ['−(', '~1', '~²', '~)', '=', '−', '~1']), v = visto(E.l5, E.x5), r = { x: (m.a + d.b) / 2, y: linhas[4], l: 'mao', dx: TN * U, t };
+    nomes += rot(4, '−x²', v) + esc(s, fase(E.r5, 0, 0.3)) + (E.x5 >= 1 ? esc(a) : '') + some(mao(a.b + 0.15 * t, a.y, '²', { c: 'semh', a: 'start', t }), fase(E.x5, 0.85, 1)) + esc(f, fase(E.r5, 0, 0.3)) + esc(b, fase(E.r5, 0, 0.4)) + esc({ ...m, t: '−1' }, fase(E.r5, 0.4, 1) * deixa(E.y5)); o += some(caixinha(a.m + TN * U, a.y, 1, U * 0.82), brilho(E.x5, E.l5)) + some(caixinha(r.x + TN * U, r.y, '00', U), fase(E.r5, 0.4, 1) * E.l5);
+    voo += viaja(E.x5, xe(1), pos(a), 1, { sai: [2, 62], chega: [-26, 28] }) + viaja(E.y5, r, ye(-1), '−1', { sai: [-1, 43], chega: [90, 24] }); }
+  return o + cur + pts + nomes + voo;
 };
 
-/** a frase, embaixo do gráfico da vez, com a seta até o papel */
+/** a frase, embaixo da conta; a seta vai até o ponto que ela explica, e só aparece quando ele existe */
 export const nota = (H, { k: m, pedacos, E }, { z = 1, extra = 0 } = {}) => {
-  const { ex, ey, y0, c, t } = medidas(H, extra), { t1, t2, salta } = tamanhos(z), i = Math.max(0, m - 1), cx = c(i), larga = Math.max(fimDe(0, pedacos[0].t, t1), fimDe(0, pedacos[1].t, t2)), x = Math.min(cx - 64, 622 + extra / 2 - Math.max(larga, fimDe(0, pedacos[0].t, t1) + 24));
-  const e = fimDe(x, pedacos[0].t, t1) + 8, q = suave(m ? E['g' + m] : 0), /* a ponta da seta vai junto com o papel */ px = cx + (i === 1 ? 2 * q : i === 2 ? -2 * q : 0) * ex + 2.7 * ex + 5, py = y0 - (i === 0 && m ? 2 * q : 0) * ey - (i === 3 ? 2.6 * (1 - 2 * q) : 0.9) * ey;
-  return aoLado(pedacos, { x, y: t, cor: m ? 'sen' : '', seta: [[e, t - 8], i === 1 || i === 2 ? [e + 16, py + 14] : [Math.max(e, px) + 16, t - 14], [px, py]], t1, t2, salta });
+  const { x0, nota: y, LT, ex, ey, cx, y0 } = medidas(H, extra, z), P = [[1, 1], [1, 1 + K * suave(E.s2)], [K * suave(E.s3), 0], [-K * suave(E.s4), 0], [1, 1 - 2 * suave(E.s5)], null][m], noEixo = m === 2 || m === 3;
+  const alvo = P && [cx + P[0] * ex + (noEixo ? 16 : m === 1 ? 20 : 12), y0 - P[1] * ey + (noEixo ? 9 : 2)], de = [x0 - 7, y - LT.t1 * 0.28], op = [fase(E.p1, 0, 0.6), 1, fase(E.e3, 0.3, 1), fase(E.e4, 0.3, 1), fase(E.x5, 0.85, 1), 0][m];
+  const flecha = P ? aoLado([{ t: '', op: op * pedacos[0].op }, { t: '', op: 0 }], { x: x0, y, seta: [de, noEixo ? [(de[0] + alvo[0]) / 2 + 20, de[1] + 4] : [de[0] - 22, alvo[1] + 6], alvo], t1: LT.t1 }) : '';
+  return flecha + aoLado(pedacos, { x: x0, y, cor: 'sen', t1: LT.t1, t2: LT.t2, salta: LT.salta });
 };
