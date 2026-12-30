@@ -153,7 +153,7 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
                 </button>
               )}
               {extra && <button type="button" className="btn bar-comecar bar-treinar" onClick={(e) => { e.stopPropagation(); comecaTudo(); }}><Icone nome="cartas" />Treinar mesmo assim</button>}
-              <p className="bar-det num">{!n ? (extra && tudo.volta ? <>O próximo cartão volta {emDias(tudo.volta)}.<br />Acertar não muda as datas.</> : volta)
+              <p className="bar-det num">{!n ? (extra && tudo.volta ? <>O próximo cartão volta {emDias(tudo.volta)}.<br />Só o que você errar volta antes.</> : volta)
                 : novato ? <>{espera > n ? `${n} por vez. ` : ''}Você escreve a resposta em uma palavra.</>
                 : [espera > n && `${n} por vez`, tudo.venc > 0 && tudo.novos > 0 && `Depois, ${plural(tudo.novos, 'novo', 'novos')}`].filter(Boolean).join('. ')}</p>
             </div>
