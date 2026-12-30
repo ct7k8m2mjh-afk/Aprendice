@@ -2,13 +2,14 @@ import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as TeclaReact } from 'react';
 import { materia as infoMateria } from '../dados/materias';
 import { carregaFolhas, carregaLicao, useFolhas, useGeral, useIndiceRevisao, useLicao } from '../dados/revisao';
+import { toleraErro, usePalavras } from '../dados/palavrasDeVerdade';
 import type { MateriaId } from '../dados/tipos';
 import { atualizaMateria, useEstado, useMateriaEstado } from '../estado/loja';
 import { agrupaPorCapitulo, alternaLido, type Capitulo, type TopicoGeral } from '../logica/revisaoGeral';
 import { textoFolha, type RegraFolha } from '../logica/folha';
 import {
   abreParada, abreTopico, achaParadas, achaTopicos, apagaMarca, chaveMarca, fichasVespera, levaVespera, marcaLida, marcaTrecho, paginaParada, paradaDaPagina, realca, refazConfira, respondeConfira, rotaLivro, rotaSumario,
-  lugarConfira, lugaresConfira, spreadsDaLicao, temLivro, tokens, topicoInicial, vistaDaLicao, type AchadoParada, type Spread, type VistaLicao,
+  lugarConfira, lugaresConfira, spreadsDaLicao, temLivro, tokens, tokensCertos, topicoInicial, vistaDaLicao, vocabularioDaLicao, vocabularioDosCapitulos, type AchadoParada, type Spread, type VistaLicao,
 } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
 import { Carregando, useTitulo } from '../ui/comum';
@@ -203,7 +204,10 @@ export function RevisaoLivroTela() {
   useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(null), aviso.botao ? 6500 : 2600); return () => clearTimeout(t); }, [aviso]);
 
   /* ---------- busca ---------- */
-  const toks = useMemo(() => tokens(q.trim()), [q]);
+  // a palavra que não existe no livro nem na lição aberta vira a mais parecida ("bascara" acha Bhaskara; 30/12/2026)
+  const vocs = useMemo(() => [vocabularioDosCapitulos(caps), ...(licao ? [vocabularioDaLicao(licao)] : [])], [caps, licao]);
+  const palavras = usePalavras(!!q);
+  const toks = useMemo(() => tokensCertos(tokens(q.trim()), vocs, toleraErro([palavras])), [q, vocs, palavras]);
   const achTop = useMemo(() => achaTopicos(caps, toks), [caps, toks]);
   const achPar: AchadoParada[] = useMemo(() => (licao ? achaParadas(licao, toks) : []), [licao, toks]);
   const topsOrd = useMemo(() => [...achTop].sort((a, b) => b.peso - a.peso || a.ci - b.ci), [achTop]);

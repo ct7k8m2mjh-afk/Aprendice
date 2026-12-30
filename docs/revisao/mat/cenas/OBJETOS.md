@@ -197,3 +197,13 @@ O dono, sobre a cena irmã: "Eu quero que ensine a equeacao e a resolucao" e "ER
 - Média: 1.º "4 livros"; 2.º a soma e a divisão por 5; 3.º o desenho; por último os rótulos e a frase.
 
 Em 1440 × 900 (peças em `figuras/escala.mjs`): resultado 46 (carros) e 52 (média); conta 28; nota 18 e 21; nomes e números do desenho 14. A entrelinha da nota (0,82) não mudou. Na prova do borrão, "2 horas" e "4 livros" são o texto da figura que ainda se lê.
+
+## Média: como ficou (30/12/2026, Aprovo do dono às 21h59)
+
+Peças, pedidos e recortes: `pecas/media/` (o recorte é o dos carros, que ainda não está neste ramo). Cena: `folhas/figuras/M14.1.mjs`, com os tamanhos de letra de `escala.mjs`. Prova: `app/src/testes/cena-media.test.ts`. Os carros continuam em outra rodada (o dono pediu o camaleão explicando).
+
+A sequência, na ordem da vida (referência: a [livraria que mudou de endereço com uma corrente humana](https://www.npr.org/2018/10/30/662134671/how-do-you-move-a-bookstore-with-a-human-chain-book-by-book)): cinco amigos atrás do balcão com 7, 2, 6, 2 e 3 livros; cada um leva a própria pilha para o lugar dela, do menor ao maior; os dois com 2 livros levantam a mão (moda), depois o do meio (mediana); quem tem mais entrega livro por livro, de mão em mão, até todos terem 4; uma régua pousa em cima das cinco pilhas.
+
+A conta fica até o fim numa linha só: 2 + 2 + 3 + 6 + 7 = 20; média = 20 sobre 5 = 4 livros. O maior da figura é "4 livros"; depois a conta; depois o desenho; por último os rótulos e a frase.
+
+Antes de ir ao ar (30/12, revisor à parte): a seta de "Some todos" só entra com o 20, que é o que ela mostra; o fio claro saiu da gola e do alto do balcão (`pecas/media/sem-fio.py`), onde riscava o pescoço e as mãos; "amigos" não encosta mais na caixinha do 5; no tema escuro os braços têm o mesmo fio claro das outras peças.

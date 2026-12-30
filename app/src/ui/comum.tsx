@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type KeyboardEvent as TeclaReact, type ReactNode } from 'react';
 import { LOGO, RISCO } from './logo-path';
 import { MATERIAS, type Tons } from '../dados/materias';
 
@@ -42,6 +42,10 @@ export function EstiloMaterias() {
     `[data-theme='dark'] .m-${m.id}{${tons(m.escuro)};--t-texto:${m.letra.escuro}}`).join('\n');
   return <style>{css}</style>;
 }
+
+/** Enter segurado: a repetição da tecla não aciona o botão (onKeyDown dos botões que corrigem ou avançam). O foco fica no botão,
+ *  e um toque só não pode passar por várias partes, questões ou cartões (30/12/2026). */
+export const seguraEnter = (e: TeclaReact) => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); };
 
 export function Carregando({ texto = 'Carregando' }: { texto?: string }) {
   return <div className="carregando" role="status"><div className="giro" /><span className="sr">{texto}</span></div>;

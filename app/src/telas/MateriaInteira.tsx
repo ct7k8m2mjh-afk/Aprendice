@@ -2,11 +2,12 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as TeclaReact } from 'react';
 import { materia as infoMateria } from '../dados/materias';
 import { carregaLicao, useGeral, useIndiceRevisao } from '../dados/revisao';
+import { toleraErro, usePalavras } from '../dados/palavrasDeVerdade';
 import type { MateriaId } from '../dados/tipos';
 import { atualizaMateria, useEstado, useMateriaEstado } from '../estado/loja';
 import { agrupaPorCapitulo } from '../logica/revisaoGeral';
 import { agrupaEmAreas, areasDe, buscaMateria, caminhoCurto, capitulosCurtos, montaMateria, topicoParaContinuar, type CasaMateria } from '../logica/materiaInteira';
-import { paginaParada, paradaDaPagina, realca, rotaLivro, rotaSumario, tokens, trocaCurto } from '../logica/revisaoLivro';
+import { paginaParada, paradaDaPagina, realca, rotaLivro, rotaSumario, trocaCurto } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
 import { useTitulo } from '../ui/comum';
 import { IcoSep, SetaE, useCobreCasca } from '../ui/revisao-livro/comum';
@@ -71,8 +72,9 @@ export function MateriaInteiraTela() {
   const focaDepois = useRef<{ n: number; top: string | null } | null>(null);
   const buscaRef = useRef<HTMLInputElement>(null), resRef = useRef<HTMLDivElement>(null), mainRef = useRef<HTMLDivElement>(null);
 
-  const r = useMemo(() => (mi ? buscaMateria(mi, q) : null), [mi, q]);
-  const toks = useMemo(() => tokens(q.trim()), [q]);
+  const palavras = usePalavras(!!q);
+  const r = useMemo(() => (mi ? buscaMateria(mi, q, toleraErro([palavras])) : null), [mi, q, palavras]);
+  const toks = r?.toks || [];
   const filtro = r && r.ativa ? r.conj : null;
   const itens = r ? [...r.casas.slice(0, 4).map((c) => ({ c, top: null as string | null, pag: 0 })), ...r.topicos.slice(0, 6).map((x) => ({ c: x.casa, top: x.top.t.id, pag: x.pag }))] : [];
   const mostraRes = resAberto && !!filtro;

@@ -164,14 +164,23 @@ export const atePar = (Q: Quadro, [x, y]: [number, number], s: string) => {
 };
 
 /* ---------- nada pula */
-const atePonto = (x: number, y: number, a: [number, number], b: [number, number]) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
-/** todo ponto do quadro `b` (à vista) tem algum risco a menos de `max` px no quadro `a`? Devolve o pior: [distância, onde] */
+/** todo ponto do quadro `b` (à vista) tem algum risco a menos de `max` px no quadro `a`? Devolve o pior: [distância, onde]. Primeiro olha o risco que
+ * serviu ao ponto anterior (as peças vêm na mesma ordem); depois só os riscos da vizinhança, numa grade de 16 px; o quadro inteiro, só se ali não
+ * houver nada (a média com livros, de 2 mil riscos por quadro, levava mais de 10 minutos) */
 export function salto(a: Quadro, b: Quadro): { d: number; onde: string } {
-  const S: [[number, number], [number, number]][] = [...a.tracos.map((t): [[number, number], [number, number]] => [[t.x1, t.y1], [t.x2, t.y2]]), ...a.areas.flatMap((x) => x.pts.map((p, i): [[number, number], [number, number]] => [p, x.pts[(i + 1) % x.pts.length]]))];
-  // o ponto que não saiu do lugar não precisa de busca, e a busca do que andou começa por onde o ponto anterior foi achado: o resultado é o mesmo, mais rápido
-  const parados = new Set(S.flatMap(([p, q]) => [p[0] + ' ' + p[1], q[0] + ' ' + q[1]]));
-  let d = 0, onde = '', dica = 0;
-  const olha = (x: number, y: number, c: string) => { if (parados.has(x + ' ' + y)) return; let m = Infinity, em = 0; for (let k = 0; k < S.length; k++) { const i = (dica + k) % S.length, [p, q] = S[i]; if (x < Math.min(p[0], q[0]) - m || x > Math.max(p[0], q[0]) + m || y < Math.min(p[1], q[1]) - m || y > Math.max(p[1], q[1]) + m) continue; const v = atePonto(x, y, p, q); if (v < m) { m = v; em = i; if (m < 0.5) break; } } dica = em; if (m > d) { d = m; onde = `${c} em (${x.toFixed(0)}, ${y.toFixed(0)})`; } };
+  const S: number[][] = [...a.tracos.map((t) => [t.x1, t.y1, t.x2, t.y2]), ...a.areas.flatMap((x) => x.pts.map((p, i) => [...p, ...x.pts[(i + 1) % x.pts.length]]))], N = S.length;
+  const L = 16, casa = (v: number) => Math.floor(v / L), grade = new Map<number, number[]>(), chave = (i: number, j: number) => i * 4096 + j;
+  S.forEach(([x1, y1, x2, y2], n) => { for (let i = casa(Math.min(x1, x2)); i <= casa(Math.max(x1, x2)); i++) for (let j = casa(Math.min(y1, y2)); j <= casa(Math.max(y1, y2)); j++) { const k = chave(i, j), v = grade.get(k); if (v) v.push(n); else grade.set(k, [n]); } });
+  const q2 = (x: number, y: number, [x1, y1, x2, y2]: number[]) => { const dx = x2 - x1, dy = y2 - y1, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / l)) : 0, u = x - x1 - t * dx, v = y - y1 - t * dy; return u * u + v * v; };
+  let d = 0, onde = '', ini = 0;
+  const olha = (x: number, y: number, c: string) => {
+    let m = Infinity; const serve = (n: number) => { const q = q2(x, y, S[n]); if (q < m) { m = q; if (m < 0.25) ini = n; } return m < 0.25; };
+    if (N && !serve(ini) && !serve((ini + 1) % N)) {
+      const i = casa(x), j = casa(y); perto: for (let u = i - 1; u <= i + 1; u++) for (let v = j - 1; v <= j + 1; v++) for (const n of grade.get(chave(u, v)) || []) if (serve(n)) break perto;
+      if (m > L * L) for (let n = 0; n < N; n++) if (serve(n)) break;
+    }
+    m = Math.sqrt(m); if (m > d) { d = m; onde = `${c} em (${x.toFixed(0)}, ${y.toFixed(0)})`; }
+  };
   for (const t of b.tracos) if (t.op >= 0.5) { olha(t.x1, t.y1, t.c); olha(t.x2, t.y2, t.c); }
   for (const s of b.areas) if (s.op >= 0.5) for (const [x, y] of s.pts) olha(x, y, s.c);
   for (const p of b.pontos) if (p.op >= 0.5) { const m = Math.min(...a.pontos.map((q) => Math.hypot(p.x - q.x, p.y - q.y)), Infinity); if (m > d && p.r > 2) { d = m; onde = `ponto ${p.c} em (${p.x.toFixed(0)}, ${p.y.toFixed(0)})`; } }

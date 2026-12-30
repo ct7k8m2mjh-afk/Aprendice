@@ -340,3 +340,23 @@ describe('"Tenho pouco tempo" (Aprovo do dono, 28/12/2026)', () => {
     expect([...capitulosCurtos(pub!.caiu, ['enem'])!].sort()).toEqual(['Análise combinatória', 'Equações e sistemas', 'Estatística', 'Funções', 'Geometria espacial', 'Matemática financeira', 'Probabilidade', 'Razão e proporção', 'Sequências numéricas', 'Áreas e polígonos'].sort());
   });
 });
+
+describe('busca do tabuleiro: palavra escrita errada (30/12/2026)', () => {
+  const mi = montaMateria(ag, {});
+  const titulos = (q: string) => buscaMateria(mi, q).topicos.map((x) => x.top.t.titulo);
+  it('acha o mesmo que a palavra certa, e a marca vai na palavra certa', () => {
+    for (const [errada, certa] of [['pitagoraz', 'pitagoras'], ['logaritimo', 'logaritmo'], ['porcentajem', 'porcentagem'], ['trigonometira', 'trigonometria'], ['progressao aritimetica', 'progressao aritmetica']]) {
+      expect(titulos(certa).length + buscaMateria(mi, certa).casas.length, certa).toBeGreaterThan(0);
+      expect(titulos(errada), errada).toEqual(titulos(certa));
+      expect(buscaMateria(mi, errada).toks.join(' '), errada).toBe(certa);
+    }
+  });
+  it('"bascara" acha a equação do 2.º grau, como "bhaskara"', () => {
+    for (const q of ['bascara', 'báscara', 'bhascara']) expect(buscaMateria(mi, q).topicos.map((x) => x.top.t.id), q).toContain('M04.2');
+  });
+  it('palavra que existe no livro não muda, e a que não tem parecida continua sem achar nada', () => {
+    expect(buscaMateria(mi, 'seno').toks).toEqual(['seno']);
+    expect(buscaMateria(mi, 'trigono').toks).toEqual(['trigono']);
+    expect(buscaMateria(mi, 'fotossíntese').topicos).toEqual([]);
+  });
+});

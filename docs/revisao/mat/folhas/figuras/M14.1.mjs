@@ -54,12 +54,14 @@ const CAPAS = ['verde', 'mostarda', 'vinho'], capa = (i, k) => CAPAS[(i * 2 + k)
 const GENTE = { 4: [1, '#83553b', '#dca536'], 0: [2, '#f7bc9e', '#778e52'], 3: [4, '#6b4b3a', '#308687'], 1: [5, '#f7c5a6', '#8e2a40'], 2: [3, '#cc936b', '#f8efd4'] };
 const CABECA = { 1: [79.33, 95.33, 0.5022], 2: [64, 92.67, 0.5003], 3: [76, 93.67, 0.4155], 4: [64.33, 90.67, 0.5012], 5: [75.33, 92.67, 0.4995] };
 /** o braço, do ombro à mão; o cotovelo cai sempre para baixo e para fora, como o de gente, e nunca na frente do rosto (`lado` −1 = o da esquerda): pele com contorno, e a manga por cima da ponta de cima */
-const braco = ([sx, sy], [hx, hy], lado, [, pele, camisa], r) => {
+const FIO = 'var(--fo-fio,none)';
+const braco = ([sx, sy], [hx, hy], lado, [, pele, camisa], r, fio = false) => {
   const dx = hx - sx, dy = hy - sy, d = Math.max(1, Math.hypot(dx, dy)), a = Math.max(31.5 * r, d / 2 + 0.2), h = Math.min(17 * r, Math.sqrt(a * a - d * d / 4));
   // para onde o cotovelo aponta: para baixo e um pouco para fora, tirado o que vai na direção da mão; com a mão erguida, abre mais para fora, e com a mão no ombro, só pende
   const fora = 0.33 + 0.3 * lim(-dy / (26 * r)), px = fora * lado, py = Math.sqrt(1 - fora * fora), k = (px * dx + py * dy) / d, qx = px - k * dx / d, qy = py - k * dy / d, g = Math.min(2.6, 1 / Math.max(1e-6, Math.hypot(qx, qy))), w = macio(d / (46 * r)), ex = sx + dx / 2 + h * mix(px, qx * g, w), ey = sy + dy / 2 + h * mix(py, qy * g, w);
   const m = 15 * r / Math.hypot(ex - sx, ey - sy), mx = sx + (ex - sx) * m, my = sy + (ey - sy) * m, t = (cam, w, c, pta = 'round') => `<path class="f-est" style="fill:none;stroke:${c};stroke-width:${n1(w * r)};stroke-linecap:${pta};stroke-linejoin:round" d="${cam}"/>`;
   const B = `M${n1(sx)} ${n1(sy)}L${n1(ex)} ${n1(ey)}L${n1(hx)} ${n1(hy)}`, M = `M${n1(sx)} ${n1(sy)}L${n1(mx)} ${n1(my)}`;
+  if (fio) return t(B, 13.6, FIO) + t(M, 20.6, FIO) + `<ellipse class="f-est" style="fill:${FIO}" cx="${n1(hx)}" cy="${n1(hy)}" rx="${n1(8.2 * r)}" ry="${n1(7.4 * r)}"/>`;
   return t(B, 11.4, '#3A2418') + t(B, 9.2, pele) + t(M, 18.4, '#3A2418') + t(M, 16.2, camisa) + mao5(hx, hy, pele, r);
 };
 const mao5 = (x, y, pele, r) => `<ellipse class="f-est" style="fill:${pele};stroke:#3A2418;stroke-width:${n1(1.1 * r)}" cx="${n1(x)}" cy="${n1(y)}" rx="${n1(6.6 * r)}" ry="${n1(5.8 * r)}"/>`;
@@ -100,14 +102,15 @@ export const desenho = (H, E = linha.fim) => {
     if (w > 0) { const M = LW / 2 + 1, y = y0 - na.alto - U / 2, vai = (de, e, baixo) => [mix(de[0], na.x + e * M, w), mix(de[1], y + baixo * U * 0.55, w)]; mE = vai(mE, eE, yE); mD = vai(mD, eD, yD); }
     // a mão levantada: os dois da moda; depois, a da mediana
     const ergue = i < 2 ? E.c2 * (1 - E.c3) : i === 2 ? E.c3 * (1 - macio(E.s0 * 1.8)) : 0;
-    if (ergue > 0) { const alvo = i === 0 ? [x - 35 * r, y0 - 122 * r] : [x + 38 * r, y0 - 122 * r]; if (i === 0) mE = [mix(mE[0], alvo[0], ergue) - 10 * Math.sin(Math.PI * ergue), mix(mE[1], alvo[1], ergue)]; else mD = [mix(mD[0], alvo[0], ergue) + 26 * Math.sin(Math.PI * ergue), mix(mD[1], alvo[1], ergue)]; }
+    if (ergue > 0) { const alvo = i === 0 ? [x - 35 * r, y0 - 122 * r] : [x + 38 * r, y0 - 122 * r]; if (i === 0) mE = [mix(mE[0], alvo[0], ergue) - 8 * Math.sin(Math.PI * ergue), mix(mE[1], alvo[1], ergue)]; else mD = [mix(mD[0], alvo[0], ergue) + 26 * Math.sin(Math.PI * ergue), mix(mD[1], alvo[1], ergue)]; }
     if (i === 2 && pega > 0) { const y = y0 - RY - 8; mE = [mix(mE[0], 235 - 41 * r, pega), mix(mE[1], y, pega)]; mD = [mix(mD[0], 235 + 41 * r, pega), mix(mD[1], y, pega)]; }
     const [k] = G, [cw, ch, cx] = CABECA[k], corpo = ilustra('media/tronco' + k, { x, y: Y + 5, w: 76 * r, h: 87.5 * r, px: 0.5, py: 0.977 }) , cab = ilustra('media/cabeca' + k, { x: x + 2.5 * olha, y: Y - 73 * r, w: cw * r, h: ch * r, px: cx, py: 0.965, gira: 7 * olha });
     // o pescoço entra na gola: a cabeça vai por baixo do tronco
     const alto = Array.from({ length: V[i] }, (_, z) => z + 1).filter((a) => { const j = PASSA.findIndex(([c, b]) => c === i && b === a); return j < 0 || P[j] <= 0; });
     const assenta = na && na.d === i ? Math.sin(Math.PI * na.fora) * 0.9 : 0, pilha = alto.map((a) => livro(capa(i, a), x0, (a - 1) * U + sobeu - passo - (a === 1 ? 0 : assenta))).join('') + PASSA.map(([c, a, d, b], j) => (d === i && P[j] >= 1 ? livro(capa(c, a), CX(i), (b - 1) * U) : '')).join('');
-    return { i, corpo: cab + corpo, pilha, bracos: braco(ombro(-1), mE, -1, G, r) + braco(ombro(1), mD, 1, G, r), maos: mao5(...mE, G[1], r) + mao5(...mD, G[1], r), dedos: w > 0.5 ? [mE, mD] : null, pele: G[1], indo };
+    return { i, corpo: cab + corpo, pilha, fio: braco(ombro(-1), mE, -1, G, r, true) + braco(ombro(1), mD, 1, G, r, true), bracos: braco(ombro(-1), mE, -1, G, r) + braco(ombro(1), mD, 1, G, r), maos: mao5(...mE, G[1], r) + mao5(...mD, G[1], r), dedos: w > 0.5 ? [mE, mD] : null, pele: G[1], indo };
   });
+  o += gente.map((g) => g.fio).join('');
   if (agora < 0 && E.ordem < 1) o += [0, 1, 2, 3, 4].map((i) => gente[i].corpo + gente[i].pilha + gente[i].bracos).join('');
   else {
     const j = (k) => gente.map((g) => g[k]).join(''); o += j('corpo') + (q <= 0 ? j('pilha') + j('bracos') : q < 0.62 ? j('bracos') + regua + (pega > 0.5 ? gente[2].maos : '') + j('pilha') : j('bracos') + j('pilha') + regua + (pega > 0.5 ? gente[2].maos : ''));
@@ -124,7 +127,7 @@ export const desenho = (H, E = linha.fim) => {
   n += some(rot((CX(0) + CX(1)) / 2, NOME, 'moda', TN, { cor: 'cos' }), E.n2 * fica) + some(rot(CX(2), NOME, 'mediana', TN, { cor: 'sen' }), E.n3 * fica);
   // quantos amigos são: do lado do balcão, para não parecer mais uma pilha
   const LX = 460, LY = y0 + 25;
-  f += some(caixa(LX, LY, N.n, TN, true), E.a5); n += some(rot(LX, LY, N.n, TN), deixa(E.v5)) + rot(LX + TN * 0.55, LY, 'amigos', TN, { a: 'start' });
+  f += some(caixa(LX, LY, N.n, TN, true), E.a5); n += some(rot(LX, LY, N.n, TN), deixa(E.v5)) + rot(LX + TN * 0.78, LY, 'amigos', TN, { a: 'start' });
   // a conta: a soma, e à direita a média, com o resultado na maior letra
   const { L1, L2 } = linhas(H), PA = TC * 1.24, S = (i) => 58 + i * PA, SI = S(4) + TC * 0.55, S20 = SI + TC * 1.2, MX = S20 + TC * 1.9, IG = MX + largura('média', TC) + TC * 0.3, FX = IG + TC * 1.35, IG2 = FX + TC * 0.85, XR = IG2 + TC * 0.75 + largura('4', TM) / 2, m = (x, y, q, op = {}) => escreve(x, y, q, TC, op), em = (x, y) => ({ x, y, l: 'mao', dx: TC * 0.1, T: TC }), qd = (x, y, q) => caixa(x + TC * 0.1, y, q, TC), YA = L2 - TC * 0.5, YB = L2 + TC * 0.5;
   V.forEach((q, i) => {
@@ -149,7 +152,7 @@ export const nota = (H, { k, pedacos, E }, _estilo = frase, { z = 1 } = {}) => {
   if (k === 0) return la(60, 26, '');
   if (k === 1) return la(60, 26, 'cos', [[116, 26 + fim - 2], [108, 26 + fim + 8], [110, y0 - 126 * r]]);
   if (k === 2) return la(300, 26, 'sen', [[292, 30], [262, 32], [CX(2) + 14, alto - 4]]);
-  if (k === 3) { const x = 58 + 28 * 7.4 + 46; return la(x, L1 - 2, '', [[x - 8, L1 - 8], [x - 20, L1 - 11], [x - 34, L1 - 9]]); };
+  if (k === 3) { const x = 58 + 28 * 7.4 + 46; return aoLado(pedacos, { x, y: L1 - 2, seta: [[x - 8, L1 - 8], [x - 20, L1 - 11], [x - 34, L1 - 9]], depois: true, ...t }); } // a seta entra com o 20, que é o que ela mostra
   if (k === 4) return la(468, 108, '', [[506, 108 + fim], [518, y0 - 40], [500, y0 + 4]]);
   return la(466, y0 - 4 * U - 58, '', [[506, y0 - 4 * U - 58 + fim], [500, y0 - 4 * U - 10], [438, y0 - 4 * U - 9]]);
 };

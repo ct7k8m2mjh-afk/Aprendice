@@ -1,6 +1,6 @@
 import { avisoGabarito, type Letra, type Questao, type Resolucao } from '../dados/tipos';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Paginas, type Peca } from './Paginas';
+import { Paginas, type AvancaParte, type Peca } from './Paginas';
 import { Icone } from './Icone';
 import { MATERIAS_ANIMADAS } from '../dados/revisao';
 import { ResolucaoAnimada } from './ResolucaoAnimada';
@@ -137,7 +137,7 @@ function Trecho({ conta, materia }: { conta: string; materia?: string }) {
 export function ResolucaoView({ q, r, marcada, materia, origem, partes, segunda }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
   /** computador, painel ao lado (dono, 02/12/2026): a correção em partes, sem rolagem, com "Anterior" e "Próxima";
    *  `fim` é o botão da próxima questão (na última parte) e `inicio` o da anterior (na primeira) */
-  partes?: { fim: ReactNode; inicio?: ReactNode };
+  partes?: { fim: ReactNode; inicio?: ReactNode; /** o botão de avançar pelo teclado (ui/Paginas.tsx) */ avanca?: AvancaParte };
   /** a letra é a da segunda tentativa: o acerto diz "Agora sim: é a C." */ segunda?: boolean;
   /** matéria quando a questão não tem código de conteúdo (Questão Aprendice da revisão essencial) */ materia?: string;
   /** linha de origem no cabeçalho no lugar da do gabarito e da prova (Questão Aprendice) */ origem?: ReactNode;
@@ -217,7 +217,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes, segunda 
         </div>
       </header>
 
-      {partes ? <Paginas pecas={pecas} fim={partes.fim} inicio={partes.inicio} chave={q.id + (marcada || '')} /> : (
+      {partes ? <Paginas pecas={pecas} fim={partes.fim} inicio={partes.inicio} avanca={partes.avanca} chave={q.id + (marcada || '')} /> : (
         <>
           {!r && <p className="miolo">A resolução comentada desta questão está em revisão pela banca do Aprendice. O gabarito acima já está confirmado.</p>}
           {/* 1. Por que eu errei: o que faltou no raciocínio de quem marcou esta letra (só quando errou) */}

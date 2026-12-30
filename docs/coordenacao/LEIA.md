@@ -50,7 +50,7 @@ ENTREGA
 ramo: <ramo da sessão>
 commit: <os 9 primeiros caracteres>
 tipo: lógica | conteúdo | visual
-permissão: <id da proposta com "Aprovo" na página de aprovação> | ordem direta do dono: "<frase dele>" | não é visual
+permissão: <id da proposta com "Aprovo" na página de aprovação> | ordem direta do dono: "<frase dele>" | correção de erro: <o erro, em uma linha> | não é visual
 o que mudou: <uma linha>
 telas para olhar: <rotas, ex.: #/flashcards?carta=qui-d002 (digitar SO4, esperar "Foi quase")>
 já conferido: <confere.sh OK; 1280 e 1440, claro e escuro; revisor independente; Lighthouse>, ou o que ficou sem conferir
@@ -69,7 +69,11 @@ Regras da entrega:
    `node ferramentas/visual/borrao.cjs <endereço> <saida.png> <seletor>` e uma linha com as informações da tela em ordem de prioridade. Se
    no borrão o que se destaca não é o primeiro da lista, refaz antes de mandar. A coordenação devolve sem olhar o resto.
 3. **Visual só com permissão:** Aprovo na página de aprovação, ou ordem direta do dono descrevendo aquela mudança, com a frase
-   dele citada ("pode fazer" e "resolva" não contam). Sem isso, a entrega volta.
+   dele citada ("pode fazer" e "resolva" não contam). Sem isso, a entrega volta. **Exceção, correção de erro** (dono, 30/12/2026:
+   "Correcoes de erros nao precisa da minha aprovacao apenas da sua."): o que está cortado, escondido, ilegível, sobreposto, repetido,
+   errado, quebrado ou que entrega a resposta vem direto para a coordenação, com foto do antes e do depois e a medida (em quantas telas
+   ou questões acontecia e em quantas ainda acontece). Usa o desenho que já existe. Se precisa de desenho novo ou desfaz uma decisão
+   dele, vai à página.
 4. **Um assunto por entrega.** Duas mudanças sem relação são duas entregas (uma pode ir ao ar sem esperar a outra).
 5. **Decisão nova do dono** dita na conversa da sessão: a sessão registra em `docs/pedidos-do-dono.md` no próprio ramo,
    com as palavras dele entre aspas, e avisa na entrega. A coordenação aplica nos outros arquivos (regra de manutenção).
