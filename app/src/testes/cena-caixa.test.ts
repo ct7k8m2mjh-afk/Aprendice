@@ -52,7 +52,7 @@ describe('a caixa ilustrada', () => {
   });
   it('a figura pronta: 3/5 · 2/4 = 6/20, 2/5 · 1/4 = 2/20, e 6 + 2 sobre 20 = 8/20 = 2/5', () => {
     const N = q(L.dur).nomes.filter((n) => n.c.includes('f-mao') && n.op > 0.9 && /^\d+$/.test(n.s)), pares: string[] = [];
-    for (const n of N) { const e = N.find((m) => Math.abs(m.y - n.y - 34 * M.u) < 1 && Math.abs((m.x0 + m.x1) / 2 - (n.x0 + n.x1) / 2) < 6); if (e) pares.push(`${n.s}/${e.s}`); }
+    for (const n of N) { const e = N.find((m) => [34, 44].some((d) => Math.abs(m.y - n.y - d * M.u) < 1) && Math.abs((m.x0 + m.x1) / 2 - (n.x0 + n.x1) / 2) < 6); if (e) pares.push(`${n.s}/${e.s}`); }
     expect(pares.sort()).toEqual(['3/5', '2/4', '6/20', '2/5', '1/4', '2/20', '8/20', '2/5'].sort());
     expect((3 / 5) * (2 / 4)).toBeCloseTo(6 / 20); expect((2 / 5) * (1 / 4)).toBeCloseTo(2 / 20); expect(6 / 20 + 2 / 20).toBeCloseTo(8 / 20); expect(8 / 20).toBeCloseTo(2 / 5);
   });

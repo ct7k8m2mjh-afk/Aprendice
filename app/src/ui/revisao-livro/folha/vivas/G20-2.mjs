@@ -18,7 +18,7 @@ export const desc = 'Uma caixa com 3 bolas azuis e 2 laranja; um camaleão tira 
 export const alturas = [330];
 export const pecas = ['caixa-lisa', 'frente-lisa', 'azul', 'laranja', 'azul-fio', 'laranja-fio', 'bandeja', 'bandeja-frente'].map((x) => 'caixa/' + x).concat(doBicho);
 /** a língua sai num estalo: a ponta dela anda até 50 px por quadro (as bolas, até 12: cena-caixa.test.ts) */
-export const rapido = 50;
+export const rapido = 60;
 /** a 1ª linha da frase, na tela */
 export const letra = TELA.nota[0];
 const AZ = 3, LA = 2;
@@ -33,16 +33,16 @@ export const roteiro = {
     { fala: ['Primeira azul:', { com: 'a1', t: ' são {az}' }, { com: 'a2', t: ' em {t}.' }], luz: { cAz: 1, cT: 1 }, move: { a1: { ...V(1.5), apos: 0.55 }, a2: V(1.2, 'a1') } },
     { fala: ['Tiro uma:', { com: 'a3', t: ' sobram {az2}' }, { com: 'a4', t: ' em {t2}.' }], luz: { m1: 1, cAz: 1, cT: 1 }, move: { sai: SAI(), a3: V(1.95, 'sai'), a4: V(1.5, 'a3') } },
     { fala: ['E outra azul:', { com: 'pa', t: ' multiplico.' }], luz: { m2: 1, cAz: 1, cT: 1 }, move: { saiB: SAI(), pa: { ate: 1, em: 1, reto: true, conta: true, depois: 'saiB' } } },
-    { fala: ['Primeira laranja:', { com: 'l1', t: ' são {la}' }, { com: 'l2', t: ' em {t}.' }], luz: { duo: 1, cLa: 1, cT: 1 }, move: { volta: VOLTA(), l1: V(1.5, 'volta'), l2: V(1.2, 'l1') } },
+    { fala: ['Caixa cheia:', { com: 'l1', t: ' {la} laranja' }, { com: 'l2', t: ' em {t}.' }], luz: { duo: 1, cLa: 1, cT: 1 }, move: { volta: VOLTA(), l1: V(1.5, 'volta'), l2: V(1.2, 'l1') } },
     { fala: ['Tiro uma:', { com: 'l3', t: ' sobra {la2}' }, { com: 'l4', t: ' em {t2}.' }], luz: { m3: 1, cLa: 1, cT: 1 }, move: { sai2: SAI(), l3: V(1.7, 'sai2'), l4: V(1.4, 'l3') } },
     { fala: ['E outra laranja:', { com: 'pl', t: ' multiplico.' }], luz: { m4: 1, cLa: 1, cT: 1 }, move: { sai3: SAI(), pl: { ate: 1, em: 0.8, reto: true, conta: true, depois: 'sai3' } } },
-    { fala: ['Somo as duas:', { com: 'fim', t: ' {s1} em {s2}.' }], luz: { res: 1 }, move: { volta2: VOLTA(), s1: V(0.5, 'volta2'), s2: V(0.5, 's1'), s20: { ate: 1, em: 0.7, reto: true, conta: 1, depois: 's2' }, fim: { ate: 1, em: 0.8, reto: true, depois: 's20' } } },
+    { fala: ['Um ou outro:', { com: 's1', t: ' somo.' }], luz: { res: 1 }, move: { volta2: VOLTA(), s1: V(0.5, 'volta2'), s2: V(0.5, 's1'), s20: { ate: 1, em: 0.7, reto: true, conta: 1, depois: 's2' }, fim: { ate: 1, em: 0.8, reto: true, depois: 's20' } } },
   ],
 };
 const lim = (x) => Math.max(0, Math.min(1, x)), fase = (q, a, b) => lim((q - a) / (b - a)), mix = (a, b, p) => a + (b - a) * p, suave = (p) => p * p * (3 - 2 * p), CX = 0.74;
 /** a cor diz de que caso ele fala: azul, laranja, e verde quando soma os dois. `vai` = onde ele está no galho: 1 na ponta, em cima da bandeja, para tirar ou devolver a bola; 0 um passo atrás, para contar */
 const VAI = ['vai', 1, 0.05, 0.6], VOLTA_A_CONTAR = (b) => ['vai', 0, b + 0.05, b + 0.6];
-const PLANO = [() => [], () => [['az', 1, 0, 0.5]], (b) => [VAI, VOLTA_A_CONTAR(b('sai'))], () => [VAI], (b) => [['az', 0, 0.1, 0.8], ['la', 1, 0.1, 0.8], VOLTA_A_CONTAR(b('volta'))], (b) => [VAI, VOLTA_A_CONTAR(b('sai2'))], () => [VAI], (b) => [['la', 0, 0, 0.5], VOLTA_A_CONTAR(b('volta2'))]];
+const PLANO = [() => [], () => [['az', 1, 0, 0.5]], (b) => [VAI, VOLTA_A_CONTAR(b('sai'))], () => [VAI], (b) => [['az', 0, 0.1, 0.45], ['la', 1, 0.1, 0.45], VOLTA_A_CONTAR(b('volta'))], (b) => [VAI, VOLTA_A_CONTAR(b('sai2'))], () => [VAI], (b) => [['la', 0, 0, 0.5], VOLTA_A_CONTAR(b('volta2'))]];
 export const linha = junto(comVoz(monta(roteiro, numeros)), (m, k) => PLANO[k]((nome) => m.trilhas.find((x) => x.nome === nome).b));
 
 /** A conta é a informação que mais importa, e por isso é a maior letra da cena, até onde o lugar deixa (dono, 30/12/2026: "entender quais infrmacoes tem prioridade deixando as com uma fonte maior que as outras"). O palco: o galho (y = a linha em que ele pisa; A e B = onde fica o nariz dele, atrás e na ponta), a bandeja, a borda da parede da frente da caixa (bx, by), as contagens e as linhas da conta. A largura a mais da folha separa os dois lados */
@@ -80,7 +80,8 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
   const conta = (x, l, k) => l.map(([v, op]) => some(texto(x, c, v, { c: 'm semh', solto: true, t: LT.num }), op * k)).join(''), ny = M.nome, fica = (...l) => l.reduce((r, q) => r * deixa(noAr(q)), 1);
   nomes += texto(cx.az, ny, 'azuis', { c: 'sen', solto: true, t: LT.rot }) + texto(cx.la, ny, 'laranja', { c: 'cos', solto: true, t: LT.rot }) + texto(cx.t, ny, 'total', { solto: true, t: LT.rot });
   const pronta = 1 - E.duo * (1 - fase(E.volta, 0.92, 1)); // depois das azuis, as contagens só acendem com a caixa cheia de novo
-  const luzes = some(caixinha(cx.az, c, 0, kn), E.cAz) + some(caixinha(cx.la, c, 0, kn), E.cLa * pronta) + some(caixinha(cx.t, c, 0, kn), E.cT * pronta);
+  const usou = (q, m) => 1 - lim(q * 8) * lim(m * 3), fimAz = usou(E.saiB, E.m2), fimLa = usou(E.sai3, E.m4); // a 2.ª bola saiu: o que resta na caixa já não entra na conta
+  const luzes = some(caixinha(cx.az, c, 0, kn), E.cAz * fimAz) + some(caixinha(cx.la, c, 0, kn), E.cLa * pronta * fimLa) + some(caixinha(cx.t, c, 0, kn), E.cT * pronta * fimAz * fimLa);
   nomes += conta(cx.az, valendo(N.az, az), fica(E.a1, E.a3)) + conta(cx.la, valendo(N.la, la), fica(E.l1, E.l3)) + conta(cx.t, valendo(N.t, tt), fica(E.a2, E.a4, E.l2, E.l4));
 
   // onde está a boca: enquanto leva um número ele abaixa um pouco a cabeça
@@ -101,7 +102,7 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
     nomes += some(bola([M.ico[0], y], i0, 0.6 * u, '-fio') + bola([M.ico[1], y], i0, 0.6 * u, '-fio'), i0 ? Math.max(aberto[0], E.duo) : aberto[0]);
     o += some(barra(F1, y), aberto[0]) + some(barra(F2, y), aberto[2]) + L.map((d, i) => some(quadro(d), aberto[i < 2 ? 0 : 2] * (i < 2 ? 1 - aberto[2] : 1) * some1)).join('');
     // a 1.ª fração, por cima ou por baixo das duas bolinhas; a 2.ª, por cima ou por baixo da 1.ª fração
-    const V1 = [y - 22 * u, y + 21 * u, y - 43 * u, y + 40 * u];
+    const V1 = [y - 22 * u, y + 27 * u, y - 43 * u, y + 40 * u];
     L.forEach((d, i) => { leva(P[i], i % 2 ? 't' : col, d, X[i], [...porta, [GX, V1[i]], ...(i < 2 ? [] : [[F2 + TN, V1[i]]])]); nomes += noAr(P[i]) >= 1 ? esc(d.x, d.y, X[i]) : ''; });
     const topo = cima(F3, y), pe = baixo(F3, y), q = 1 - E.res * (1 - E.fim);
     nomes += some(mao((F1 + F2) / 2 - 1 * u, y + 11.5 * u, '·', { c: 'semh', t: 1.6 * t }), aberto[2]) + some(sinal(F2 + 33 * u, y, '='), fase(res, 0, 0.2)) + some(cor2(topo, X[4], cs, q), fase(res, 0.05, 0.3)) + some(barra(F3, y, 18) + cor2(pe, N.pt, cs, q), fase(res, 0.1, 0.35));
@@ -110,12 +111,12 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
   linhaDaConta(y1, 0, [E.a1, E.a2, E.a3, E.a4], [N.az, N.t, N.az2, N.t2, N.pa], E.pa, 'sen', 'az');
   linhaDaConta(y2, 3, [E.l1, E.l2, E.l3, E.l4], [N.la, N.t, N.la2, N.t2, N.pl], E.pl, 'cos', 'la');
   // um caso ou o outro: com o 6 e o 2 acesos lá em cima, a soma se escreve embaixo, cada um na cor do caso dele
-  { const y = y3, X = (v) => G + v * u, d6 = cima(X(-20), y), d2 = cima(X(20), y), d20 = baixo(X(2), y), r5 = [cima(X(126), y), baixo(X(126), y)];
-    o += some(r5.map((d) => quadro(d)).join(''), E.fim) + some(barra(G, y, 26), E.s1);
-    nomes += some(cor2(d6, N.pa, 'sen', 1), E.s1) + some(esc(X(2), y - 10 * u, '+') + cor2(d2, N.pl, 'cos', 1), E.s2) + some(esc(d20.x, d20.y, N.pt), E.s2) + some(sinal(X(40.5), y, '=') + esc(X(68), y - 10 * u, N.soma) + barra(X(66), y, 14) + esc(X(68), y + 24 * u, N.pt), fase(E.s20, 0, 0.35)) + some(sinal(X(95), y, '=') + esc(r5[0].x, r5[0].y, N.s1) + barra(X(124), y, 12) + esc(r5[1].x, r5[1].y, N.s2), E.fim); }
+  { const y = y3, X = (v) => G + v * u, d6 = cima(X(-20), y), d2 = cima(X(20), y), d20 = baixo(X(2), y), k5 = 1.5, r5 = [y - 10 * u, y + 34 * u].map((yy) => ({ x: X(126.5), y: yy, l: 'mao', dx: TN, t: t * k5 })), esc5 = (d, s) => mao(d.x, d.y, s, { c: 'semh', t: t * k5 }); // a resposta é a maior letra da conta
+    o += some(r5.map((d) => caixinha(d.x + TN, d.y, 0, u * k5)).join(''), E.fim) + some(barra(G, y, 26), E.s1);
+    nomes += some(cor2(d6, N.pa, 'sen', 1), E.s1) + some(esc(X(2), y - 10 * u, '+') + cor2(d2, N.pl, 'cos', 1), E.s2) + some(esc(d20.x, d20.y, N.pt), E.s2) + some(sinal(X(39), y, '=') + esc(X(69), y - 10 * u, N.soma) + barra(X(67), y, 13) + esc(X(69), y + 24 * u, N.pt), fase(E.s20, 0, 0.35)) + some(sinal(X(95), y, '=') + esc5(r5[0], N.s1) + barra(X(126), y, 15) + esc5(r5[1], N.s2), E.fim); }
 
   // para onde olha o olho de cá: a bola, o número ou a conta que aparece; o de lá fica no aluno. Com a pálpebra fechada, ele sorteia sem ver
-  const O = [b0[0] - 16 * Z, b0[1] - 15 * Z], rumo = ([x, y], k) => { const D = Math.hypot(x - O[0], y - O[1]) || 1; return [(x - O[0]) / D * k, (y - O[1]) / D * k]; }, ALVOS = [[E.pa, [F3, y1]], [E.pl, [F3, y2]], [E.s1, [F3, y1]], [E.s2, [F3, y2]], [E.s20, [G + 66 * u, y3]], [E.fim, [G + 126 * u, y3]]];
+  const O = [b0[0] - 16 * Z, b0[1] - 15 * Z], rumo = ([x, y], k) => { const D = Math.hypot(x - O[0], y - O[1]) || 1; return [(x - O[0]) / D * k, (y - O[1]) / D * k]; }, ALVOS = [[E.pa, [F3, y1]], [E.pl, [F3, y2]], [E.s1, [F3, y1]], [E.s2, [F3, y2]], [E.s20, [G + 67 * u, y3]], [E.fim, [G + 126 * u, y3]]];
   let olhar = [0.12, 0.04]; const soma = (ponto, k) => { const r = rumo(ponto, 1); olhar = [mix(olhar[0], r[0], k), mix(olhar[1], r[1], k)]; };
   for (const [q, ponto] of ALVOS) soma(ponto, envolve(q)); if (ato) soma(ato.alvo, envolve(qAto)); if (alvo) soma(alvo.onde, quem);
   const pisca = (q, em) => { const d = Math.abs(q - em) / 0.1; return d < 1 ? 1 - d : 0; };
@@ -128,6 +129,6 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
 export const nota = (H, { k: m, pedacos, E }, { z = 1, extra = 0 } = {}) => {
   const M = medidas(H, extra, z), { t1, t2, salta } = letras(z), alto = 0.74 * t1 + salta + 0.24 * t2 + 18, b = boca(pose(H, E, extra, z));
   // o balão nasce com uma linha e cresce junto com a segunda, para nunca parecer que falta texto
-  const linha2 = [1, 1, E.sai, E.saiB, E.volta, E.sai2, E.sai3, E.s20].map((q, i) => (i < 2 ? 1 : lim(q * 8 - 6.8)))[m];
+  const linha2 = [1, 1, E.sai, E.saiB, E.volta, E.sai2, E.sai3, E.volta2].map((q, i) => (i < 2 ? 1 : lim(q * 8 - 6.8)))[m];
   return balao(pedacos, dito(linha.M[m], E), { linha2, antes: linha.M[m - 1]?.partes, x: M.B + 14, y: M.galho - 38 - alto, boca: [b[0] + 2, b[1] - 1], cor: ['', 'sen', 'sen', 'sen', 'cos', 'cos', 'cos', ''][m], t1, t2, salta });
 };
