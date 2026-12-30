@@ -93,6 +93,9 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
   (imprecisão da banca); as outras têm erro claro de conceito. Mantida; a resolução reconhece a falta do dado.
 - P06ec908f (UFPR 2020 q79, S05.1, oficial A): ANULADA pelo Aprendice. Professor e segundo professor às cegas (e o aluno leigo)
   marcaram D, que repete o que o texto de Lebrun diz (a tese de Foucault tem limites e não vale para o Terceiro Mundo).
+- Pc52badcf (Unitins 2023/1 q20, S05.3, oficial A): professor e segundo professor às cegas marcaram A. As afirmativas II e III são
+  objetivos da República (art. 3º), não direitos políticos em sentido estrito; leitura polêmica em que os dois chegam à oficial: mantida,
+  explicada na resolução.
 - P74d6e0cf (Unicamp, S01.2): o auditor marcou B às cegas; o professor marcou A (oficial) com certeza alta. Mantida.
 - P3002827e (Unicamp 2026 q23, S01.3, oficial D): professor e auditor às cegas marcaram D. O aluno leigo ficava entre C e D:
   a resolução agora mostra por que a C erra no final. Dado para a coordenação: o auditor achou o mesmo item na Unicamp 2025;
