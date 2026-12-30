@@ -27,7 +27,14 @@ export interface Controle {
   cancela(): void;
   /** resolve true quando o passo termina sozinho; false se for cancelado */
   fim: Promise<boolean>;
+  /** o aluno rolou a folha durante este passo: quem anima não mexe mais na rolagem */
+  naMao?(): boolean;
 }
+
+/** Pausar para só o que está andando, e tocar retoma só o que foi pausado: `play()` numa animação que já acabou a recomeça do
+ *  zero, e o passo se apagava e se escrevia outra vez por cima do que o aluno estava lendo (30/12/2026). */
+const paraTodas = (vs: Animation[]) => { for (const a of vs) { try { if (a.playState === 'running') a.pause(); } catch { /* ok */ } } };
+const segueTodas = (vs: Animation[]) => { for (const a of vs) { try { if (a.playState === 'paused') a.play(); } catch { /* ok */ } } };
 
 const CURVA = 'cubic-bezier(.4,0,.2,1)';
 const VOO = 'cubic-bezier(.45,0,.25,1)';
@@ -100,7 +107,7 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
   const segue = (el: Element, quando: number) => {
     // acompanha a escrita: rola até a linha quando ela começa (respeita pausa: é uma animação vazia)
     const a = anima(el, [], { duration: 1, delay: quando, fill: 'none' });
-    if (a) a.onfinish = () => { try { (el as HTMLElement).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch { /* sem rolagem */ } };
+    if (a) a.onfinish = () => { if (!naMao) try { (el as HTMLElement).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch { /* sem rolagem */ } };
   };
 
   /** escreve à mão: a tinta corre da esquerda para a direita */
@@ -593,11 +600,12 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
   if (relogio) relogio.onfinish = () => termina(true);
   else termina(true);
   return {
-    pausa() { for (const a of vivas) { try { a.pause(); } catch { /* ok */ } } },
-    toca() { for (const a of vivas) { try { a.play(); } catch { /* ok */ } } },
+    pausa() { paraTodas(vivas); },
+    toca() { segueTodas(vivas); },
     velocidade(v: number) { ritmo = v; for (const a of vivas) { try { a.updatePlaybackRate(v); } catch { /* ok */ } } },
     cancela() { termina(false); },
     fim,
+    naMao: () => naMao,
   };
 }
 
@@ -613,8 +621,8 @@ function controleDe(vivas: Animation[], total: number, el: HTMLElement): Control
   const rel = el.animate ? el.animate([], { duration: Math.max(1, total), fill: 'none' }) : null;
   if (rel) { vivas.push(rel); rel.onfinish = () => termina(true); } else termina(true);
   return {
-    pausa() { for (const a of vivas) { try { a.pause(); } catch { /* ok */ } } },
-    toca() { for (const a of vivas) { try { a.play(); } catch { /* ok */ } } },
+    pausa() { paraTodas(vivas); },
+    toca() { segueTodas(vivas); },
     velocidade(v: number) { for (const a of vivas) { try { a.updatePlaybackRate(v); } catch { /* ok */ } } },
     cancela() { termina(false); },
     fim,
