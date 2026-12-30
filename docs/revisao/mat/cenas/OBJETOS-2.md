@@ -46,14 +46,31 @@ Peças em `pecas/<cena>/` (pedidos, brutos e o programa que recorta). O que segu
 | Mão | "mao pegando objeto pinca desenho 2d cartoon" | [busca](https://br.pinterest.com/search/pins/?q=mao%20pegando%20objeto%20pinca%20desenho%202d%20cartoon) | mão que vem de cima, com punho, aberta e fechada em volta da bola | desce aberta, fecha, leva, abre, sai de lado e some |
 | Bandeja | "pratinho prato raso desenho 2d flat" | [busca](https://br.pinterest.com/search/pins/?q=pratinho%20prato%20raso%20desenho%202d%20flat) | borda baixa, vista um pouco do alto, larga para duas bolas | parada |
 
-**O muro** (M02.2, página 1)
+**O muro** (M02.2, página 1), refeito em 30/12/2026 depois da resposta do dono: "voce precisa fazer as pessoas trocarem de lugar na fila e seguir a
+realidade. O que eu digo sobre realista é voce fazer os movimentos e seguir os movimentos/sequencia de cada dessnhos de acordo com o mundo real".
 
-| Objeto | O que pesquisei | Link | O que tirei dali | Como se mexe |
-|---|---|---|---|---|
-| Pedreiros | "pedreiro assentando tijolo desenho 2d cartoon" | [busca](https://br.pinterest.com/search/pins/?q=pedreiro%20assentando%20tijolo%20desenho%202d%20cartoon) | capacete, camiseta e macacão de cores chapadas; seis pessoas diferentes | bloco na mão, braço esticado, bloco na mão, uma vez por dia |
-| Dois que vão embora | "homem andando de lado walk cycle 2d cartoon" | [busca](https://br.pinterest.com/search/pins/?q=homem%20andando%20de%20lado%20walk%20cycle%202d%20cartoon) | os dois quadros do passo: perna aberta e perna passando | viram, andam para a esquerda e somem |
-| Muro | "muro de blocos de concreto desenho 2d cartoon" | [busca](https://br.pinterest.com/search/pins/?q=muro%20de%20blocos%20de%20concreto%20desenho%202d%20cartoon) | juntas desencontradas, faixa clara em cima do bloco, três cinzas misturados | cada bloco desce no lugar dele: 6 por dia, depois 4 |
-| Folhinha | "calendario de parede folhinha desenho 2d" | [busca](https://br.pinterest.com/search/pins/?q=calendario%20de%20parede%20folhinha%20desenho%202d) | faixa vermelha com duas argolas e a página em branco, onde o programa escreve o dia | o número troca a cada dia |
+*A sequência, na ordem da vida* (a cena segue esta lista; a prova é um agente que só vê o vídeo e escreve o que viu):
+1. O primeiro da fila sai com o bloco nas mãos, passa pela pilha e vai até a ponta do muro, com passo de quem leva peso. A fila anda um lugar.
+2. Ele abaixa, segura o bloco de lado, passa a massa com a colher e assenta o bloco com as duas mãos.
+3. Bate de leve com a colher e levanta.
+4. Volta por trás, pega outro bloco na pilha, vai até o fim da fila, vira e entra nela.
+5. Enquanto isso o próximo já saiu. O muro começa pelas duas pontas e fecha no meio; a fiada de cima só entra depois da de baixo, meio bloco para o lado.
+6. Quando os seis assentaram, a folhinha vira o dia. Do terceiro dia em diante o rodízio é o mesmo, em câmera rápida: ninguém mais espera na fila.
+7. A pilha acaba junto com o muro. Os seis voltam para a fila de mãos vazias.
+8. Dois acenam, viram e saem andando; a fila fecha o buraco.
+9. Os quatro andam até o terreno ao lado, onde há outra pilha e outro muro igual para fazer. O muro pronto fica para trás, inteiro.
+10. Cada um pega o bloco na pilha e o rodízio recomeça, agora com 4 por dia.
+
+| O que olhei | Link | O que tirei dali |
+|---|---|---|
+| Assentar blocos, JLC | [passo a passo](https://www.jlconline.com/how-to/foundations/block-laying-basics_o?o=1) (abri; a página mostra só a primeira fiada) | cantos primeiro, depois o meio; massa com a colher antes do bloco |
+| Assentar blocos, Lowe's | [passo a passo](https://www.lowes.com/n/how-to/laying-block) (não abriu daqui; só na busca) | massa em cima da fiada pronta, pontas antes do meio |
+| Peso, arco e tempo | [Lasseter, princípios da animação](https://www.evl.uic.edu/aej/527/papers/lasseter.pdf) (indicado pela coordenação; não abri) | arrancar e frear; o pesado demora mais |
+| Pedreiros e muro | as buscas do Pinterest da primeira versão: [pedreiro](https://br.pinterest.com/search/pins/?q=pedreiro%20assentando%20tijolo%20desenho%202d%20cartoon), [passo](https://br.pinterest.com/search/pins/?q=homem%20andando%20de%20lado%20walk%20cycle%202d%20cartoon) | roupa, capacete, a perna aberta e a perna que passa |
+
+*Como o corpo se mexe:* o tronco com a cabeça é ilustração; pernas e braços são riscados pelo programa no mesmo traço (`pedreiro.mjs`), para dobrarem
+no joelho e no cotovelo. O pé que está no chão fica parado no lugar até o outro pousar, e a mão fica no que ela segura. A agenda de cada um está em
+`obra.mjs`. Folha de poses prontas não serve: trocar de pose faz o pé deslizar.
 
 **O papel vegetal** (M05.3, página 3): o papel ajuda a entender porque a curva anda **sem mudar de forma**, e virar o papel é o que o sinal de menos faz.
 

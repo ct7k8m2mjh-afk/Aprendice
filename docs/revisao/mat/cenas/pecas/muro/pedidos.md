@@ -10,3 +10,12 @@ e o fim de cada pedido são os mesmos do vaso (`../vaso/pedidos.md`): traço, um
 
 Gasto: 4 imagens, 8 créditos. Na folha do passo, a calça e a bota da pedreira vieram verde e bege: `muro.py` pinta de marrom, sem gerar de
 novo, e deixa de fora a pessoa que sobrou. O bloco veio bege: foi para o mesmo cinza do bloco que eles seguram.
+
+## Segunda versão: a fila anda (30/12/2026)
+
+5. **`torsos`** (16:9, com `bruto-seis` como imagem de referência): os mesmos seis, só capacete, cabeça, pescoço e tronco. Voltou com os braços; serviu de base para o 6.
+6. **`bruto-troncos`** (16:9, a partir do 5): "The FIRST person is already correct: no arm at all. Make the other FIVE people exactly like that: erase the arm, the sleeve
+   and the elbow of each one and fill the place with the plain fabric of the same shirt and overalls." É a folha que o site usa.
+
+Gasto: 2 imagens, 4 créditos. `troncos.py` corta no quadril e mede quadril, ombro e cores; pernas e braços são riscados por `figuras/pedreiro.mjs`.
+As folhas `bruto-assenta` e `bruto-anda` (e as peças tem, poe e anda) saíram do site.

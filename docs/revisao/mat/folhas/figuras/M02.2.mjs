@@ -9,7 +9,7 @@ import { texto, mao, some, viaja, caixinha, deixa, seg, ret } from './ferramenta
 import { ilustra } from './ilustra.mjs';
 import { aoLado, fimDe, tamanhos } from './nota.mjs';
 import { monta } from './tempo.mjs';
-import { agenda, BH, BW, cena as gente, FIADA, FIADAS, FUNDO, lugarDoBloco, lugarNaPilha, naPilha, PALCO, TEMPO4, TEMPO6, vira } from './obra.mjs';
+import { agenda, BH, BW, poses as gente, FIADA, FIADAS, FUNDO, lugarDoBloco, lugarNaPilha, naPilha, PALCO, TEMPO4, TEMPO6, vira } from './obra.mjs';
 import { pedreiro } from './pedreiro.mjs';
 export const cena = 'M02.2';
 export const desc = 'Pedreiros levantam um muro de 60 blocos, cada um põe 1 bloco por dia. Com 6 pedreiros, o muro fica pronto em 10 dias: 6 vezes 10 dá 60 blocos. Dois vão embora. Com 4, o mesmo muro leva 60 sobre 4, que dá 15 dias. Menos gente, mais dias, e 6 vezes 10 é igual a 4 vezes 15: é inversa.';
@@ -23,7 +23,7 @@ export const numeros = () => { const total = P * D, ficam = P - S; return { um: 
 export const dados = ['um', 'p', 'saem']; // o que a frase dá de saída
 /** as duas obras: os seis no primeiro muro; os quatro que ficam, no muro do terreno ao lado */
 export const FICAM = [0, 2, 4, 5], SAEM = [1, 3], OBRA6 = agenda({ quem: [0, 1, 2, 3, 4, 5], comBloco: true, tempo: TEMPO6 }), OBRA4 = agenda({ quem: FICAM, comBloco: false, tempo: TEMPO4 });
-const UM = OBRA6.postos[0][0] + 0.25, FIM6 = OBRA6.fim + 0.18, FIM4 = OBRA4.fim + 0.18, r2 = (x) => Math.ceil(x * 100) / 100, NOVO = 520; // NOVO = a distância até o terreno ao lado
+const UM = OBRA6.postos[0][0] + 0.42, FIM6 = OBRA6.fim + 0.18, FIM4 = OBRA4.fim + 0.18, r2 = (x) => Math.ceil(x * 100) / 100, NOVO = 520; // NOVO = a distância até o terreno ao lado
 const V = (em, depois) => ({ ate: 1, em, reto: true, conta: 0.1, ...(depois ? { depois } : {}) });
 export const roteiro = {
   comeco: { so: 0, um: 0, umJa: 0, seis: 0, todos: 0, dias: 0, dezJa: 0, dez: 0, sess: 0, volta: 0, vp: 0, vd: 0, vt: 0, dois: 0, sai: 0, saiJa: 0, quatro: 0, muda: 0, dias4: 0, quinzeJa: 0, volta4: 0, par: 0, div: 0, va: 0, vf: 0, vq: 0, un: 0, i4: 0, i15: 0, un2: 0 },
@@ -41,7 +41,7 @@ export const linha = monta(roteiro, numeros);
 
 const lim = (x) => Math.max(0, Math.min(1, x)), fase = (q, a, b) => lim((q - a) / (b - a)), mix = (a, b, p) => a + (b - a) * p, suave = (p) => p * p * (3 - 2 * p), TN = 2.9;
 /** o palco: g = a linha do chão, a primeira pessoa, o canto do muro, as contagens, a folhinha e a conta. A largura a mais da folha afasta os dois lados */
-export const medidas = (H, extra = 0) => { const s = extra / 4; return { g: 122, c: 192, cx: { p: 139, b: 411, d: 592 + s }, conta: { p: 372 + s, d: 412 + s, t: 470 + s, y: 229, f: 386 + s, yf: 278, r: 456 + s }, s }; };
+export const medidas = (H, extra = 0) => { const s = extra / 4; return { g: 122, c: 192, cx: { p: 131, b: 411, d: 592 + s }, conta: { p: 372 + s, d: 412 + s, t: 470 + s, y: 229, f: 386 + s, yf: 278, r: 456 + s }, s }; };
 /** onde fica o bloco i do muro (o meio dele), de baixo para cima, com as juntas desencontradas */
 export const lugar = (M, i) => { const { x, h } = lugarDoBloco(i); return [x, M.g - h]; };
 /** quando os números trocam: [tempo, valor], um de cada vez. No primeiro dia, bloco a bloco; depois, no fim de cada dia */
@@ -50,6 +50,9 @@ const trocas = (A) => { const blocos = separa([...A.postos.slice(0, A.n).map(([t
 const TROCA6 = trocas(OBRA6), TROCA4 = trocas(OBRA4), GASTA = 0.08;
 /** o número escrito no tempo t: o velho some antes de o novo entrar */
 const valendo = (l, t, primeiro) => { let o = [[primeiro, 1]]; for (const [a, v] of l) { if (t < a) break; const p = (t - a) / GASTA; o = p >= 2 ? [[v, 1]] : p < 1 ? [[o.at(-1)[0], 1 - p]] : [[v, p - 1]]; } return o; };
+
+/** quem sai de cena passa por trás da beirada do chão, como numa janela: não some no ar */
+const recorta = (svg, a, b, g) => `<svg class="f-corte" x="${a}" y="-20" width="${b - a}" height="${g + 60}" overflow="hidden" style="overflow:hidden"><g transform="translate(${-a} 20)">${svg}</g></svg>`;
 
 export const desenho = (H, E = linha.fim, extra = 0) => {
   const M = medidas(H, extra), { g, c, cx, conta: K, s } = M, N = numeros();
@@ -79,14 +82,14 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
     const q = fase(E.sai, 0.42 + 0.06 * k, 0.72 + 0.06 * k), de = i, k1 = mix(de, k, suave(q)), n = de - k; return { i, x: fila(k1), y: 8, passo: m > 0 ? passeio * 2 * Math.round(NV / 76) : suave(q) * 2 * n, d: m > 0 ? NV / (2 * Math.round(NV / 76)) : PALCO.passo / 2, alto: m > 0 ? embalo : lim(4 * Math.min(q, 1 - q)) * (n ? 1 : 0), desce: 1, inclina: 7 * embalo * (m > 0 ? 1 : 0) };
   }) : gente(OBRA6, t);
   if (E.sai > 0 && E.sai < 1) SAEM.forEach((i, j) => { // acenam, viram e saem andando
-    const q = E.sai - 0.05 * (1 - j), a = fase(q, 0, 0.09) * (1 - fase(q, 0.27, 0.34)), gira = fase(q, 0.3, 0.4), w = fase(q, 0.34, 0.95), de = fila(i), ate = x0 + 14, L = de - ate, n = Math.round(L / 27), an = w < 0.12 ? w * w / 0.2256 : (w - 0.06) / 0.94, x = de - L * an;
-    poses.push({ i, x, y: mix(8, 3, gira), vira: vira(1, -1, gira).vira, passo: an * n, d: L / n, alto: lim(w / 0.08), desce: 1, op: lim((x - ate) / 22), ...(a > 0 ? { mao: [mix(4, 13 + 4 * Math.sin(q * 62), suave(a)), mix(-42, -83, suave(a))] } : {}) });
+    const q = E.sai - 0.05 * (1 - j), a = fase(q, 0, 0.09) * (1 - fase(q, 0.27, 0.34)), gira = fase(q, 0.3, 0.4), w = fase(q, 0.34, 0.95), de = fila(i), ate = x0 - 20, L = de - ate, n = Math.round(L / 27), an = w < 0.12 ? w * w / 0.2256 : (w - 0.06) / 0.94, x = de - L * an;
+    poses.push({ i, x, y: mix(8, 3, gira), vira: vira(1, -1, gira).vira, passo: an * n, d: L / n, alto: lim(w / 0.08), desce: 1, corta: true, ...(a > 0 ? { mao: [mix(4, 17 + 5 * Math.sin(q * 62), suave(a)), mix(-42, -79, suave(a))] } : {}) });
   });
   poses.sort((a, b) => a.y - b.y || b.x - a.x);
   for (const q of poses) {
     if (q.massa) { const [x, y] = lugar(M, q.massa.bloco), l = BW * Math.min(1, q.massa.p * 1.15); if (l > 1) atras += `<path d="M${(x - BW / 2 + 1.5).toFixed(1)} ${(y + BH / 2 - 0.8).toFixed(1)}h${(l - 2).toFixed(1)}" style="fill:none;stroke:#301c16;stroke-width:4;stroke-linecap:round"/><path d="M${(x - BW / 2 + 1.5).toFixed(1)} ${(y + BH / 2 - 0.8).toFixed(1)}h${(l - 2).toFixed(1)}" style="fill:none;stroke:#d3cdc0;stroke-width:2.2;stroke-linecap:round"/>`; }
     const y = g + q.y, r = pedreiro(q.i, { ...q, y }), b = q.bloco ? bloco(q.x + q.bloco.dx * q.vira, y - q.bloco.h, true) : '', op = (q.op ?? 1) * (q.i === 0 ? 1 : 1 - 0.55 * (1 - E.todos));
-    corpos += some(r.atras + b + r.frente, op);
+    const corpo = some(r.atras + b + r.frente, op); corpos += q.corta ? recorta(corpo, x0, x1, g) : corpo;
   }
   // as três contagens: pedreiros, blocos e a folhinha com o dia
   nomes += texto(cx.p, c - 28, 'pedreiros', { solto: true }) + texto(cx.b, c - 28, 'blocos', { solto: true }) + texto(cx.d - 36, c - 1, 'dias', { a: 'end', solto: true });

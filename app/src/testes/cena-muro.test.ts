@@ -16,7 +16,7 @@ const pronto = blocos(q(L.dur)), noLugar = (Q: Quadro) => blocos(Q).filter((b) =
 /** cada pedreiro à vista e onde ele está */
 const gente = (Q: Quadro, op = 0.3) => Q.imagens.filter((i) => /tronco\d/.test(i.src) && i.op > op).map((i) => ({ n: +/tronco(\d)/.exec(i.src)![1], x: i.eixo[0] })), pessoas = (Q: Quadro) => gente(Q).length;
 interface Agenda { n: number; quem: number[]; postos: [number, number][]; dias: number[]; fim: number; volta: number; vez: { i: number; v: number; de: number; ate: number }[] }
-const { OBRA6, OBRA4 } = cenaMjs as { OBRA6: Agenda; OBRA4: Agenda }, O = obraMjs as { FIADA: number; TOTAL: number; naPilha: (A: Agenda, s: number) => number; cena: (A: Agenda, s: number) => { i: number; x: number; bloco?: object }[] };
+const { OBRA6, OBRA4 } = cenaMjs as { OBRA6: Agenda; OBRA4: Agenda }, O = obraMjs as { FIADA: number; TOTAL: number; naPilha: (A: Agenda, s: number) => number; poses: (A: Agenda, s: number) => { i: number; x: number; bloco?: object }[] };
 /** o número escrito embaixo de "pedreiros" e de "blocos", e o da folhinha */
 const escrito = (Q: Quadro, onde: 'pedreiros' | 'blocos' | 'dias') => { const n = Q.nomes.find((k) => k.s === onde)!, x = onde === 'dias' ? ret(Q.imagens.find((i) => /folhinha/.test(i.src))!) : n, m = (x.x0 + x.x1) / 2, k = Q.nomes.filter((v) => !voa(v) && v.op > 0.9 && /^\d+$/.test(v.s) && v.y > n.y - 3 && v.y < n.y + 32 && Math.abs((v.x0 + v.x1) / 2 - m) < 5); return k.length === 1 ? +k[0].s : null; };
 
@@ -43,13 +43,13 @@ describe('o muro ilustrado', () => {
     const naOrdem = (t: number) => gente(q(t)).sort((a, b) => b.x - a.x).map((p) => p.n);
     expect(naOrdem(0)).toEqual([1, 2, 3, 4, 5, 6]);
     const segunda = OBRA6.vez.filter((v) => v.v >= 6 && v.v < 12).sort((a, b) => a.v - b.v); expect(segunda.map((v) => v.i)).toEqual([0, 1, 2, 3, 4, 5]); // no dia 2, a mesma ordem
-    for (const v of segunda) { const la = O.cena(OBRA6, v.de + 0.02), eu = la.find((p) => p.i === v.i)!, esperando = OBRA6.vez.filter((w) => w.v < v.v && w.v >= 0 && w.de <= v.de && w.ate > v.de).map((w) => la.find((p) => p.i === w.i)!.x); esperando.forEach((x) => expect(eu.x, `pedreiro ${v.i + 1} entra atrás`).toBeLessThan(x - 20)); }
+    for (const v of segunda) { const la = O.poses(OBRA6, v.de + 0.02), eu = la.find((p) => p.i === v.i)!, esperando = OBRA6.vez.filter((w) => w.v < v.v && w.v >= 0 && w.de <= v.de && w.ate > v.de).map((w) => la.find((p) => p.i === w.i)!.x); esperando.forEach((x) => expect(eu.x, `pedreiro ${v.i + 1} entra atrás`).toBeLessThan(x - 20)); }
   });
   it.each([['seis', 6], ['quatro', 4]])('com %s: cada um põe 1 bloco por dia, sempre apoiado nos de baixo, e nenhum bloco surge nem some', (_, n) => {
     const A = n === 6 ? OBRA6 : OBRA4, tem = new Set<number>(), F = O.FIADA; expect(A.postos.length).toBe(60); expect(A.dias.length).toBe(60 / n);
     A.postos.forEach(([, b]) => { const f = Math.floor(b / F), k = b % F; if (f) (f % 2 ? [k, k + 1] : [k - 1, k]).filter((v) => v >= 0 && v < F).forEach((v) => expect(tem.has((f - 1) * F + v), `bloco ${b}`).toBe(true)); tem.add(b); }); expect(tem.size).toBe(60);
     A.dias.forEach((t, d) => expect(A.postos.filter(([h]) => h <= t).length).toBe((d + 1) * n));
-    for (let t = 0; t <= A.volta; t += 1 / 30) { const mao = O.cena(A, t).filter((p) => p.bloco).length, muro = A.postos.filter(([h]) => h <= t).length, soma = mao + muro + O.naPilha(A, t); expect(Math.abs(soma - 60), `${t.toFixed(2)} s: ${muro} no muro, ${mao} na mão`).toBeLessThanOrEqual(t < A.dias[1] ? 1 : 2); }
+    for (let t = 0; t <= A.volta; t += 1 / 30) { const mao = O.poses(A, t).filter((p) => p.bloco).length, muro = A.postos.filter(([h]) => h <= t).length, soma = mao + muro + O.naPilha(A, t); expect(Math.abs(soma - 60), `${t.toFixed(2)} s: ${muro} no muro, ${mao} na mão`).toBeLessThanOrEqual(t < A.dias[1] ? 1 : 2); }
   });
   it('as contas: 6 · 10 = 60 e 60 sobre 4 = 15, e cada número sai do lugar dele no desenho', () => {
     const V = viagens(q, L.dur); expect(V.map((v) => v.s)).toEqual(['6', '10', '60', '60', '4', '15', '4', '15']);
