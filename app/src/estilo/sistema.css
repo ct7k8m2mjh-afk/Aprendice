@@ -1053,3 +1053,31 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 
 /* print ainda carregando (telas/Questao.tsx, q-espera): o que fica abaixo dele espera invisível, para não ser empurrado (CLS) */
 .questao-tela.q-espera .q-print-pe, .questao-tela.q-espera .q-ver-txt, .questao-tela.q-espera .q-lado { visibility: hidden; }
+
+/* ===================== questão em texto no computador: responder sempre à vista (30/12/2026; proposta `questao-alternativas-a-vista`) ===================== */
+/* 1280 px com o menu aberto: a questão em texto também abre em duas colunas (o print continua em uma, para não encolher) */
+@media (min-width: 1260px) and (max-width: 1344px) { .casca:not(.menu-fechado):not(.foco) .q-grade.em-texto { grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr); } }
+/* alternativas compridas: colunas iguais */
+@media (min-width: 1260px) { .casca:not(.menu-fechado):not(.foco) .q-grade.em-texto.alts-longas { grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr); } }
+@media (min-width: 1165px) { .casca.menu-fechado .q-grade.em-texto.alts-longas { grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr); } }
+@media (min-width: 1101px) { .casca.foco .q-grade.em-texto.alts-longas { grid-template-columns: minmax(0, 1fr) minmax(420px, 1fr); } }
+/* texto à esquerda; à direita, no painel, as alternativas e o "Confirmar" preso no pé (como nas provas digitais) */
+.q-lado-corpo:has(> .q-resp.no-painel) { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.q-resp.no-painel { flex: 1; min-height: 0; display: flex; flex-direction: column; position: static; margin: 0; padding: 0; border-radius: 0; background: none; }
+.q-resp.no-painel .q-bolhas { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 18px 20px; }
+.q-resp.no-painel .q-bolhas::before { content: none; }
+.q-resp.no-painel .q-bolhas .alts { gap: 10px; }
+.q-dica-aberta { flex: none; max-height: 42%; overflow-y: auto; margin: 0 20px 14px; }
+.q-lado .q-dica-aberta .pista { margin: 0; }
+/* texto comprido: a pergunta (último parágrafo) fica aqui, em cima das alternativas; as palavras e os negritos são os da prova */
+.q-resp.no-painel .q-pergunta { margin: 0 0 16px; font-size: 19px; line-height: 1.42; font-weight: 500; color: var(--tinta); overflow-wrap: anywhere; }
+.q-resp.no-painel .q-bolhas.juntas .q-pergunta { margin-bottom: 12px; font-size: 18px; line-height: 1.36; }
+.q-resp.no-painel .q-bolhas.juntas { padding-block: 12px; }
+.q-resp.no-painel .q-bolhas.juntas .alts { gap: 7px; }
+.q-resp.no-painel .q-bolhas.juntas .alt { min-height: 44px; padding-block: 7px; font-size: 15px; }
+.q-resp.no-painel .q-bolhas.juntas .alt-t { line-height: 1.38; }
+.questao-tela.q-fixa .q-resp.no-painel .q-acoes { position: static; flex: none; margin: 0 20px; padding: 14px 0 16px; border-top: 1px solid var(--linha); }
+/* depois de responder, embaixo do texto: a linha de "Próxima questão" acompanha o pé do cartão também quando o aluno volta ao começo do texto */
+.questao-tela.q-fixa .q-resp.com-texto:not(.no-painel) { display: contents; }
+.questao-tela.q-fixa .q-resp.com-texto:not(.no-painel) > .q-bolhas { margin-top: auto; padding-top: 24px; }
+.questao-tela.q-fixa .q-resp.com-texto:not(.no-painel) > .q-acoes { margin: 10px calc(-1 * var(--qc)) 0; padding: 10px var(--qc) 14px; }
