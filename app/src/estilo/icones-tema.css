@@ -24,13 +24,13 @@
 :is(a, button):focus-visible .ic-tema { transform: translateY(-3px) scale(1.06);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent), 0 2px 4px rgba(20, 22, 30, .08), 0 12px 22px -10px rgba(20, 22, 30, .3); }
 /* ícones pequenos (filtros e listas): sobe só 1 px */
-@media (hover: hover) { :is(.fl-tema, .fl-area, .busca-item):hover .ic-tema { transform: translateY(-1px) scale(1.06); } }
-:is(.fl-tema, .fl-area, .busca-item):focus-visible .ic-tema { transform: translateY(-1px) scale(1.06); }
+@media (hover: hover) { .busca-item:hover .ic-tema { transform: translateY(-1px) scale(1.06); } }
+.busca-item:focus-visible .ic-tema { transform: translateY(-1px) scale(1.06); }
 
 @media (prefers-reduced-motion: reduce) {
   .ic-tema { transition: none; }
   :is(a, button):hover .ic-tema, :is(a, button):focus-visible .ic-tema,
-  :is(.fl-tema, .fl-area, .busca-item):hover .ic-tema, :is(.fl-tema, .fl-area, .busca-item):focus-visible .ic-tema {
+  .busca-item:hover .ic-tema, .busca-item:focus-visible .ic-tema {
     transform: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 70%, transparent); }
   .ft-item:hover { transform: none; } /* o cartão da faixa também não sobe */
 }
@@ -57,7 +57,7 @@
 .ic-tema, .circ-mat { transition: transform .38s cubic-bezier(.34, 1.56, .64, 1); will-change: transform; }
 @media (hover: hover) {
   :is(a, button):hover .ic-tema, :is(a, button):hover .circ-mat { transform: translateY(-10px) scale(1.04); box-shadow: none !important; }
-  :is(.fl-tema, .fl-area, .busca-item):hover .ic-tema { transform: translateY(-4px) scale(1.04); }
+  .busca-item:hover .ic-tema { transform: translateY(-4px) scale(1.04); }
 }
 :is(a, button):focus-visible .ic-tema, :is(a, button):focus-visible .circ-mat { transform: translateY(-10px) scale(1.04); box-shadow: none !important; }
 @media (prefers-reduced-motion: reduce) {

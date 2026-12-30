@@ -501,48 +501,9 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
    usava 13,5 px / 17 px): a diferença sai do respiro, não da letra */
 .lado .grupo { padding: 16px 12px 5px; }
 
-/* ---------- flashcards: lista (protótipo #v-revisao, aba Flashcards) ----------
-   cabeçalho da matéria, capa lavada (mesma da tela do tema) com os números à direita e Começar de 60 px,
-   folha "Área" com chips de ícone e folha "Tema" em lista; coluna igual à das outras telas da matéria */
-.fl-capa-g { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 40px; align-items: start; }
+/* capa lavada com o texto (Revisão essencial, telas/RevisaoEssencial.tsx) */
 .fl-capa-txt { min-width: 0; }
 .fl-capa-txt p { max-width: 620px; margin-top: 8px; color: var(--lapis); }
-.fl-capa .fl-resumo { display: flex; flex-wrap: nowrap; gap: 28px; padding: 0; margin-top: 4px; }
-.fl-capa .fl-resumo > div { display: flex; flex-direction: column; min-width: 76px; }
-.fl-capa .fl-resumo > div span { margin-top: 4px; color: var(--lapis); }
-.fl-capa .fl-resumo > .ven b { color: var(--t-texto); }
-.fl-capa .tp-acoes { margin-top: 22px; }
-.fl-bloco { padding-bottom: 14px; }
-.fl-bloco .tp-h { margin-bottom: 12px; border-bottom: 1px solid var(--linha); }
-.fl-areas { display: flex; flex-wrap: wrap; gap: 8px; }
-.fl-area { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; max-width: 100%; padding: 6px 18px 6px 10px; border: 0; border-radius: 999px;
-  background: color-mix(in srgb, var(--tinta) 6%, transparent); color: var(--tinta); font-weight: 500; text-align: left; }
-.fl-area:hover { background: color-mix(in srgb, var(--tinta) 10%, transparent); }
-.fl-area .ic3d { width: 28px !important; height: 28px !important; flex: none; }
-.fl-area-ic { width: 28px; height: 28px; display: grid; place-items: center; flex: none; }
-.fl-area-ic .ic { width: 20px; height: 20px; }
-.fl-area[aria-pressed='true'] { background: var(--c); color: var(--ink); font-weight: 600; }
-.fl-temas { display: flex; flex-direction: column; }
-.fl-tema { width: 100%; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 10px; border: 0; border-bottom: 1px solid var(--linha); border-radius: 0;
-  background: transparent; color: var(--tinta); text-align: left; }
-.fl-tema:last-child { border-bottom: 0; }
-@media (hover: hover) { .fl-tema:hover:not([aria-pressed='true']) { background: color-mix(in srgb, var(--tinta) 4%, transparent); } }
-.fl-tema[aria-pressed='true'] { border-radius: 12px; border-bottom-color: transparent; background: var(--sv); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent); }
-.fl-tema .ic3d { width: 36px !important; height: 36px !important; }
-.fl-tema-ic { width: 36px; height: 36px; display: grid; place-items: center; color: var(--t); }
-.fl-tema-ic .ic { width: 22px; height: 22px; }
-.fl-tema .t { min-width: 0; }
-.fl-tema .t b { display: block; font-weight: 600; }
-.fl-tema .t small { display: block; margin-top: 4px; color: var(--lapis); }
-.fl-tema .t .barra { max-width: 420px; height: 6px; margin-top: 8px; }
-.fl-nota { margin-top: 20px; }
-@media (max-width: 700px) {
-  .fl-capa-g { grid-template-columns: minmax(0, 1fr); }
-  .fl-capa .fl-resumo { gap: 20px; margin-top: 14px; }
-  .fl-capa .fl-resumo > div { min-width: 0; }
-  .fl-capa .tp-comp { flex-basis: 100%; }
-  .fl-area { padding-right: 14px; }
-}
 
 /* ---------- flashcards: sessão ----------
    o cartão tem até 920 px, centrado na coluna (protótipo #v-flash), faixa do tema no topo, rótulo da resposta, caixa de 118 px
