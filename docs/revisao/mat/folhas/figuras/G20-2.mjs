@@ -43,7 +43,7 @@ export const linha = monta(roteiro, numeros);
 const lim = (x) => Math.max(0, Math.min(1, x)), fase = (q, a, b) => lim((q - a) / (b - a)), mix = (a, b, p) => a + (b - a) * p, suave = (p) => p * p * (3 - 2 * p), CX = 0.74;
 /** A conta é a informação que mais importa, e por isso é a maior letra da cena, até onde o lugar deixa (dono, 30/12/2026: "entender quais infrmacoes tem prioridade deixando as com uma fonte maior que as outras"). O palco: o bicho (x = o meio dele, y = o galho), a bandeja, a borda da parede da frente da caixa (bx, by), as contagens e as linhas da conta. A largura a mais da folha separa os dois lados */
 export const medidas = (H, extra = 0, z = 1) => {
-  const LT = letras(z), e = -extra / 2, a = 0.75 * e, chao = 204, bx = 321 + a * 0.6, by = chao - 37, esq = 410 + a * 0.3, u = Math.min(LT.u * 1.16, (614 - e - esq) / 204), y0 = 34 * u + (292 - 236 * u) / 2, L = esq + (614 - e - esq - 204 * u) / 2;
+  const LT = letras(z), e = -extra / 2, a = 0.75 * e, chao = 204, bx = 321 + a * 0.6, by = chao - 37, esq = 410 + a * 0.3, u = Math.min(LT.u * 1.16, (607 - e - esq) / 204), y0 = 34 * u + (292 - 236 * u) / 2, L = esq + (607 - e - esq - 204 * u) / 2;
   return { u, chao, bicho: { x: 107.5 + e * 0.9, y: 113 }, bx, by, R: 16.5 * CX, bolaY: by - 7.4, band: { x: 193 + a * 0.85, y: chao - 29.8, bola: chao - 24 }, nome: chao + 5 + 0.78 * LT.rot, c: chao + 5 + 0.78 * LT.rot + 1.3 * LT.num, cx: { az: bx - 66, la: bx, t: bx + 66 }, y1: y0, y2: y0 + 82 * u, y3: y0 + 166 * u, F: [L + 59 * u, L + 113 * u, L + 179 * u], ico: [L + 9 * u, L + 28 * u], G: L + 53 * u };
 };
 /** o valor escrito que troca à vista: `muda` = [[quanto andou, em que ponto troca, valor novo], …] na ordem; o velho some antes de o novo entrar */
@@ -104,7 +104,7 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
   linhaDaConta(y2, 3, [E.l1, E.l2, E.l3, E.l4], [N.la, N.t, N.la2, N.t2, N.pl], E.pl, 'cos', 'la');
   // um caso ou o outro: o 6 e o 2 vão para a soma, embaixo
   { const y = y3, X = (v) => G + v * u, d6 = cima(X(-20), y), d2 = cima(X(20), y), d20 = baixo(X(2), y), ab = Math.min(1, E.s1 * 10), luz = E.res * (1 - E.fim), r5 = [cima(X(126), y), baixo(X(126), y)];
-    voo += viaja(E.s1, cima(F3, y1), d6, N.pa, { sai: [94 * u, 46 * u], chega: [226 * u, 4 * u] }) + viaja(E.s2, cima(F3, y2), d2, N.pl, { sai: [70 * u, 20 * u], chega: [109 * u, 4 * u] }) + viaja(E.s3, baixo(F3, y2), d20, N.pt, { sai: [20 * u, 60 * u], chega: [80 * u, 16 * u] });
+    voo += viaja(E.s1, cima(F3, y1), d6, N.pa, { sai: [73 * u, 60 * u], chega: [226 * u, 4 * u] }) + viaja(E.s2, cima(F3, y2), d2, N.pl, { sai: [70 * u, 20 * u], chega: [109 * u, 4 * u] }) + viaja(E.s3, baixo(F3, y2), d20, N.pt, { sai: [20 * u, 60 * u], chega: [80 * u, 16 * u] });
     o += some(quadro(baixo(F3, y2), N.pt) + quadro(cima(F3, y1)) + quadro(cima(F3, y2)), luz) + some(quadro(d6) + quadro(d2), ab * (1 - E.fim)) + some(quadro(d20, N.pt), Math.min(1, E.s3 * 10) * (1 - E.fim)) + some(r5.map((d) => quadro(d)).join(''), E.fim) + some(barra(G, y, 26), ab);
     nomes += (E.s1 >= 1 ? cor2(d6, N.pa, 'sen', E.fim) : '') + (E.s2 >= 1 ? cor2(d2, N.pl, 'cos', E.fim) : '') + some(esc(X(2), y - 10 * u, '+'), Math.min(1, E.s2 * 10)) + chega(E.s3, d20, N.pt) + some(sinal(X(40.5), y, '=') + esc(X(68), y - 10 * u, N.soma) + barra(X(66), y, 14) + esc(X(68), y + 24 * u, N.pt), fase(E.s20, 0, 0.35)) + some(sinal(X(95), y, '=') + esc(r5[0].x, r5[0].y, N.s1) + barra(X(124), y, 12) + esc(r5[1].x, r5[1].y, N.s2), E.fim); }
   return o + nomes + voo;
