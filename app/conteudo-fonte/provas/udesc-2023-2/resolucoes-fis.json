@@ -822,21 +822,27 @@
    "pista": "Leia um ciclo completo no eixo x (mm) e converta as unidades.",
    "passos": [
     {
-     "faz": "Leia λ",
-     "conta": "um ciclo de 0 a 1 mm → λ = 10⁻³ m",
-     "porque": "Quatro ciclos em 4 mm.",
+     "faz": "Leia o comprimento de onda no gráfico",
+     "conta": "λ = 1 mm → λ = 10⁻³ m",
+     "porque": "O eixo x está em milímetros. A curva faz uma onda completa (sobe, desce e volta ao zero subindo) de 0 a 1 mm. Essa distância é λ. Mili vale 10⁻³.",
      "tipo": "localizar"
     },
     {
-     "faz": "Converta v",
-     "conta": "10 km/s = 10⁴ m/s",
-     "porque": "Quilo = 10³.",
+     "faz": "Converta a velocidade",
+     "conta": "v = 10 km/s → v = 10 × 10³ m/s → v = 10⁴ m/s",
+     "porque": "A velocidade vem do enunciado. Quilo vale 10³. Assim, tudo fica em metros e segundos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule f",
-     "conta": "f = 10⁴/10⁻³ = 10⁷ Hz = 10 MHz",
-     "porque": "É a alternativa A.",
+     "faz": "Calcule a frequência",
+     "conta": "v = λ × f → f = v/λ → f = 10⁴/10⁻³ → f = 10⁷ Hz",
+     "porque": "A frequência f é o número de ondas por segundo. Em 1 s passam f ondas de comprimento λ, então v = λ × f. Na divisão, 4 − (−3) = 7.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para mega-hertz",
+     "conta": "f = 10 × 10⁶ Hz → f = 10 MHz",
+     "porque": "Mega vale 10⁶. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -844,11 +850,11 @@
    "checagem": "Pelo período: T = λ/v = 10⁻³/10⁴ = 10⁻⁷ s; f = 1/T = 10⁷ Hz = 10 MHz.",
    "erradas": {
     "B": "Sai de dividir sem converter as unidades: 10 (km/s)/1 (mm) = 10.",
-    "C": "Não confere: 15 MHz exigiria λ = 10⁴/(1,5 × 10⁷) ≈ 0,67 mm, e o gráfico mostra λ = 1 mm.",
-    "D": "Não confere: 1,5 MHz exigiria λ = 10⁴/(1,5 × 10⁶) ≈ 6,7 mm, e o gráfico mostra λ = 1 mm.",
-    "E": "Não confere: 15 Hz daria λ ≈ 667 m, muito longe de 1 mm."
+    "C": "Sai de usar a amplitude, 1,5, que é a altura da onda: 1,5 × 10⁷ Hz = 15 MHz. A altura não entra na conta; só λ = 1 mm, lido no eixo x.",
+    "D": "O 1,5 é a amplitude, a altura da onda no eixo vertical. Ela não entra na frequência. Teste: com λ = 1 mm, 1,5 × 10⁶ Hz × 10⁻³ m = 1 500 m/s, e não 10 000 m/s.",
+    "E": "Junta dois enganos: usa a amplitude 1,5, que não entra na conta, e não converte as unidades: 10 × 1,5 = 15. O certo é 10⁴/10⁻³ = 10⁷ Hz."
    },
-   "armadilha": "Ler a amplitude (1,5) no lugar do comprimento de onda.",
+   "armadilha": "Dividir 10 por 1 sem converter km/s e mm: dá 10 Hz, a alternativa B. Em metros, são 10⁴/10⁻³ = 10⁷ Hz.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência da onda da Figura 5.",
@@ -864,16 +870,20 @@
   ],
   "quadro": [
    {
-    "linha": "λ = 1 mm = 10⁻³ m",
-    "nota": "gráfico"
+    "linha": "λ = 10⁻³ m",
+    "nota": "uma onda completa no eixo x: 1 mm"
    },
    {
     "linha": "v = 10⁴ m/s",
-    "nota": "converte"
+    "nota": "quilo = 10³"
    },
    {
-    "linha": "f = 10⁴/10⁻³ = 10⁷ Hz",
-    "nota": "10 MHz"
+    "linha": "f = v/λ",
+    "nota": "isola a frequência"
+   },
+   {
+    "linha": "f = 10 MHz",
+    "nota": "mega = 10⁶"
    }
   ],
   "visual": null,
@@ -886,7 +896,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3079e9e8": {
   "n": "57",
