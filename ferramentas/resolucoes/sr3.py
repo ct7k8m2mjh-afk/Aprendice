@@ -339,11 +339,11 @@ def cmd_final(lote):
     # conferência só das mudanças do auditor (30/12): ajuste substitui; recusa sem texto descarta a mudança
     for c2 in ler(base + '.conferencia2.json', []):
         k = conf.get((c2['id'], c2['campo']))
-        if not k or c2.get('ok', True):
+        if not k:
             continue
         if c2.get('como_deve_ficar') is not None:
             k['como_deve_ficar'] = c2['como_deve_ficar']
-        else:
+        elif not c2.get('ok', True):
             conf.pop((c2['id'], c2['campo']))
     out, troc = [], 0
     for c in ler(base + '.correcoes.json', []):
