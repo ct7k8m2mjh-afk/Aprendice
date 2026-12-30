@@ -167,7 +167,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
     const cartao = pr?.closest<HTMLElement>('.q-cartao');
     const img = pr?.querySelector('img');
     if (!pr || !cartao || !img) return;
-    let respMax = 0, atual = 0;
+    let respMax = 0, atual = 0, desistiu = '';
     const tira = () => { atual = 0; cartao.style.removeProperty('--q-pw'); };
     const ajusta = () => {
       const resp = cartao.querySelector<HTMLElement>('.q-resp');
@@ -200,7 +200,11 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       // Print que nem assim caberia não encolhe: fica na largura de leitura e rola, com A–E e "Confirmar" presos no pé (30/12/2026;
       // antes ele ia a 40%, com letra de ~8 px, e rolava do mesmo jeito)
       const legivel = Math.min(alvo, (passo < 0 ? 0.6 : 0.5) * nw);
-      const pw = Math.max(320, Math.round(cabe >= legivel ? Math.min(alvo, cabe) : alvo));
+      // estreitar o print pode quebrar o pé dele em duas linhas e aí ele deixa de caber: nesse caso fica largo de vez nesta tela, senão
+      // iria e voltaria sem parar
+      const tela = `${Math.round(col)}x${innerHeight}`;
+      if (atual && cabe < legivel) desistiu = tela;
+      const pw = Math.max(320, Math.round(cabe >= legivel && desistiu !== tela ? Math.min(alvo, cabe) : alvo));
       if (pw >= col - 1) { tira(); return; }
       if (!atual || Math.abs(pw - atual) > 24) { atual = pw; cartao.style.setProperty('--q-pw', pw + 'px'); }   // sem tremer por poucos pixels
       // cartão que só rola por causa do respiro do topo (print já na largura mínima): fica sem o respiro
