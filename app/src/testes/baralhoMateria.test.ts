@@ -1,4 +1,4 @@
-// O baralho da matéria (proposta de 30/12/2026): a conta de cada montinho e as colunas da grade
+// O baralho da matéria (aprovado pelo dono em 30/12/2026, flash-baralho): a conta de cada montinho e as colunas da grade
 import { describe, expect, it } from 'vitest';
 import { resumoBaralho } from '../logica/sessaoFlash';
 import { colunasBaralho } from '../ui/BaralhoMateria';

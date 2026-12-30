@@ -13,7 +13,7 @@ import { corSuave, principalSuave } from '../logica/corCartao';
 import { emDias } from '../logica/revisao';
 import { resumoBaralho, type ResumoBaralho } from '../logica/sessaoFlash';
 
-/* A tela Flashcards de uma matéria (PROPOSTA de 30/12/2026, chave baralho=1; o dono autorizou preparar: "Pode"): em vez do
+/* A tela Flashcards de uma matéria (aprovada pelo dono em 30/12/2026, flash-baralho): em vez do
    painel com números e duas listas de filtro, o baralho da matéria. Em cima, a capa: o flashcard aprovado, com as cartas
    em leque, o desenho do primeiro cartão de hoje no quadro e, no lugar da pergunta, quantos esperam o aluno e o botão.
    Embaixo, cada tema é um montinho de cartas (mais cartas, montinho mais alto) com o desenho do primeiro cartão dele;
@@ -163,7 +163,7 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
           </ul>
         </section>
       )}
-      <p className="fraco fl-nota bar-nota">Errou, o cartão volta hoje. Quase acertou, volta amanhã. Acertou, volta cada vez mais tarde: em 1, 3, 7, 16, 35 e 80 dias, ou antes, se a prova estiver perto. Acento ou letra errada não tira o acerto: o site só avisa.{ocultos ? ` ${plural(ocultos, 'cartão marcado', 'cartões marcados')} com “Não” ${ocultos === 1 ? 'sai' : 'saem'} das próximas sessões.` : ''}</p>
+      <p className="fraco bar-nota">Errou, o cartão volta hoje. Quase acertou, volta amanhã. Acertou, volta cada vez mais tarde: em 1, 3, 7, 16, 35 e 80 dias, ou antes, se a prova estiver perto. Acento ou letra errada não tira o acerto: o site só avisa.{ocultos ? ` ${plural(ocultos, 'cartão marcado', 'cartões marcados')} com “Não” ${ocultos === 1 ? 'sai' : 'saem'} das próximas sessões.` : ''}</p>
     </div>
   );
 }
