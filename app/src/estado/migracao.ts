@@ -69,6 +69,13 @@ export function mesclaRevs(a: Record<string, RevisaoConteudo> = {}, b: Record<st
   return out;
 }
 
+/** o voto de cada cartão: fica o mais recente (o aluno pode ter tirado num aparelho e trazido de volta em outro) */
+function mesclaGosto(a: EstadoMateria['flg'], b: EstadoMateria['flg']): EstadoMateria['flg'] {
+  const out = { ...b, ...a };
+  for (const id of Object.keys(a)) if (b[id] && (b[id].ts || 0) > (a[id].ts || 0)) out[id] = b[id];
+  return out;
+}
+
 export function mesclaMateria(a: EstadoMateria, b: Partial<EstadoMateria>): EstadoMateria {
   const sessoes = [...a.sessoes, ...(b.sessoes || [])];
   const vis = new Set<number>();
@@ -83,7 +90,7 @@ export function mesclaMateria(a: EstadoMateria, b: Partial<EstadoMateria>): Esta
     ult: a.ult || b.ult || null,
     sims: mesclaSims(a.sims, Array.isArray(b.sims) ? b.sims : []),
     flash: mesclaFlash(a.flash, obj<Record<string, FlashRec>>(b.flash) || {}),
-    flg: { ...(obj(b.flg) || {}), ...a.flg },
+    flg: mesclaGosto(a.flg, obj<EstadoMateria['flg']>(b.flg) || {}),
     sessoes: sessoes.filter((s) => s && !vis.has(s.ts) && (vis.add(s.ts), true)).sort((p, q) => p.ts - q.ts).slice(-200),
   };
 }

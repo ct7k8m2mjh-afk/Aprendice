@@ -7,7 +7,9 @@ import { estadoMateriaVazio } from '../estado/tipos';
 import { pegaEstado, useEstado } from '../estado/loja';
 import { minutosFlash, montaRodadaFlash, montaSessaoMateria, montaTreinoFlash, N_SESSAO_FLASH, comRodada, lidasRodadas, resumoBaralho, retomaRodada, type ItemRodada, type PedidoFlash, type RodadaGuardada } from '../logica/sessaoFlash';
 import { emDias } from '../logica/revisao';
-import { BaralhoGeral, BaralhoMateria } from '../ui/BaralhoMateria';
+import { propostaTirados } from '../logica/proposta';
+import { trazDeVolta } from '../estado/tirados';
+import { BaralhoGeral, BaralhoMateria, BaralhoVazio } from '../ui/BaralhoMateria';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { FlashcardView, type Nota } from '../ui/Cartoes';
 import { FimRodada, type ItemFim } from '../ui/FimRodada';
@@ -192,10 +194,12 @@ export function FlashcardsGeral() {
   );
   const voltando = recarregou || !!estadoNav?.volta;
   const doBaralho = (m: MateriaId) => ({ m, nome: infoMateria(m)?.nome || m, cartoes: ativosDe(m), flash: (e.materias[m] || estadoMateriaVazio()).flash });
+  /** os que o aluno tirou das sessões, com o "Não" de "Curtiu este cartão?" */
+  const tiradosDe = (m: MateriaId) => (cartoesDe[m] || []).filter((c) => (pegaEstado().materias[m] || estadoMateriaVazio()).flg[c.id]?.g === -1);
   if (conteudos && uma && naMesa) return (
     <div className="conteudo fcard-tela"><div className="fcard-col">
       {cab}
-      <BaralhoMateria key={uma} {...doBaralho(uma)} temas={temas} voltando={voltando} ocultos={(cartoesDe[uma] || []).length - ativosDe(uma).length} aoComecar={(mod, s) => comeca(mod, s || 'novos')} />
+      <BaralhoMateria key={uma} {...doBaralho(uma)} temas={temas} voltando={voltando} tirados={tiradosDe(uma)} aoEscolherOutra={propostaTirados() ? () => setMenu(true) : undefined} aoComecar={(mod, s) => comeca(mod, s || 'novos')} />
     </div></div>
   );
   if (!conteudos || !rodada || rodada.k !== chave) return <div className="conteudo fcard-tela"><div className="fcard-col">{cab}<Carregando /></div></div>;
@@ -205,6 +209,15 @@ export function FlashcardsGeral() {
     <div className="conteudo fcard-tela"><div className="fcard-col">
       {cab}
       <BaralhoGeral nome={nomeFiltro(escolhidasDisp, disponiveis)} materias={ativas.map(doBaralho)} voltando={voltando} aoComecar={() => comeca('', 'treino')} aoEscolher={(m) => vai([m])} />
+    </div></div>
+  );
+  // várias matérias, ou todas, com todos os cartões tirados: a mesma capa da matéria (proposta flash-tirados)
+  const semCartao = tudoEmDia && propostaTirados() && ativas.find((m) => tiradosDe(m).length);
+  if (semCartao) return (
+    <div className="conteudo fcard-tela"><div className="fcard-col">
+      {cab}
+      <BaralhoVazio m={semCartao} c={tiradosDe(semCartao)[0]} nome={nomeFiltro(escolhidasDisp, disponiveis)} aoEscolherOutra={escolhidasDisp.length ? () => setMenu(true) : undefined}
+        aoTrazer={() => { for (const m of ativas) trazDeVolta(m, tiradosDe(m).map((c) => c.id)); novaRodada(); window.scrollTo(0, 0); }} />
     </div></div>
   );
   const { fila, i } = rodada;
@@ -287,11 +300,12 @@ type PropsMenu = { habilitadas: MateriaId[]; inicial: MateriaId[]; contagem: (m:
 
 /** Esc e clique fora fecham; ao abrir, o foco vai para o primeiro controle do menu. */
 function useFechaMenu(caixa: React.RefObject<HTMLDivElement | null>, aoFechar: () => void) {
+  const deOnde = useRef(document.activeElement as HTMLElement | null);
   useEffect(() => { caixa.current?.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled)')?.focus({ preventScroll: true }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    // Esc devolve o foco ao botão "Escolha sua matéria"
+    // Esc devolve o foco ao botão que abriu ("Escolha sua matéria", ou "Outra matéria" na capa sem cartões)
     const botao = () => caixa.current?.parentElement?.querySelector<HTMLElement>('.fcard-esc');
-    const tecla = (ev: KeyboardEvent) => { if (ev.key === 'Escape') { ev.preventDefault(); botao()?.focus({ preventScroll: true }); aoFechar(); } };
+    const tecla = (ev: KeyboardEvent) => { if (ev.key === 'Escape') { ev.preventDefault(); (deOnde.current?.isConnected && deOnde.current !== document.body ? deOnde.current : botao())?.focus({ preventScroll: true }); aoFechar(); } };
     const fora = (ev: MouseEvent) => { const t = ev.target as Node; if (caixa.current && !caixa.current.contains(t) && !botao()?.contains(t)) aoFechar(); };
     addEventListener('keydown', tecla);
     addEventListener('mousedown', fora);
@@ -325,6 +339,8 @@ function MenuMaterias(props: PropsMenu) {
   const { todas, ids, eTodas, antes, sel, setSel, conta, hoje, mudou } = useEscolha(props);
   const [junta, setJunta] = useState(false);
   const caixa = useRef<HTMLDivElement>(null);
+  // aberto por "Outra matéria", o seletor nasce embaixo do ponteiro: o segundo clique de um clique duplo não escolhe nada
+  const abriu = useRef(performance.now());
   useFechaMenu(caixa, aoFechar);
   const trocaJunta = (on: boolean) => { setJunta(on); if (!on) setSel(antes); };
   const clica = (ev: React.MouseEvent, m: MateriaId) => {
@@ -333,7 +349,8 @@ function MenuMaterias(props: PropsMenu) {
   const vale = junta && sel.length ? sel : eTodas ? ids : inicial;
   const n = hoje(vale);
   return (
-    <div className={'fcard-menu fcard-mb' + (junta ? ' fcard-juntando' : '')} role="dialog" aria-label="Matérias desta rodada" ref={caixa}>
+    <div className={'fcard-menu fcard-mb' + (junta ? ' fcard-juntando' : '')} role="dialog" aria-label="Matérias desta rodada" ref={caixa}
+      onClickCapture={(ev) => { if (ev.detail > 1 && performance.now() - abriu.current < 500) { ev.preventDefault(); ev.stopPropagation(); } }}>
       <div className="fcard-menu-cab"><b>Matérias desta rodada</b><span className="fcard-conta num"><b>{plural(n, 'cartão', 'cartões')}</b>{n > 0 && ` · ≈ ${minutosFlash(n)} min`}</span></div>
       <button type="button" className={'fcard-bt fcard-btodas' + (eTodas && !junta ? ' fcard-sel' : '')} aria-pressed={eTodas && !junta} onClick={() => aoAplicar([])}>
         <Icone nome="cartas" tam={20} className="fcard-mi" /><span className="fcard-mn">Todas as matérias</span>

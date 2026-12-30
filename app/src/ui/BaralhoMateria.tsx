@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { Icone, type NomeIcone } from './Icone';
 import { plural } from './comum';
@@ -9,6 +9,7 @@ import { DESENHOS_2D, urlDesenho2D } from '../dados/ilustracoesFlash';
 import { MATERIAS, materia as infoMateria } from '../dados/materias';
 import type { Flashcard, MateriaId } from '../dados/tipos';
 import type { FlashRec } from '../estado/tipos';
+import { tiraDeNovo, trazDeVolta } from '../estado/tirados';
 import { corSuave, principalSuave } from '../logica/corCartao';
 import { emDias } from '../logica/revisao';
 import { montaTreinoFlash, resumoBaralho, type ResumoBaralho } from '../logica/sessaoFlash';
@@ -118,10 +119,19 @@ function Fio() {
   );
 }
 
-export function BaralhoMateria({ m, nome, cartoes, flash, temas, ocultos, voltando, aoComecar }: MateriaBaralho & {
-  temas: Tema[]; /** quantos cartões ele tirou das sessões */ ocultos: number; /** o aluno está saindo de uma sessão (Voltar da tela ou do navegador) */ voltando: boolean;
+export function BaralhoMateria({ m, nome, cartoes, flash, temas, tirados, voltando, aoEscolherOutra, aoComecar }: MateriaBaralho & {
+  temas: Tema[]; /** os cartões que ele tirou das sessões ("Não" em "Curtiu este cartão?") */ tirados: Flashcard[]; /** abre o seletor de matérias (proposta flash-tirados: liga o "Trazer de volta") */ aoEscolherOutra?: () => void; /** o aluno está saindo de uma sessão (Voltar da tela ou do navegador) */ voltando: boolean;
   /** começa a sessão (do tema, ou da matéria toda); so: só os que estão para rever, ou o treino extra */ aoComecar: (mod: string, so: So) => void;
 }) {
+  const ocultos = tirados.length, vazia = !!aoEscolherOutra && !cartoes.length && ocultos > 0;
+  const [voltaram, setVoltaram] = useState<{ ids: string[]; /** pela capa: a linha com o Desfazer fica logo embaixo dela */ capa: boolean } | null>(null);
+  // depois de trazer ou desfazer, outro botão nasce no lugar daquele: o segundo clique de um clique duplo não vale, e o foco
+  // vai para a linha nova (ou para o nome da matéria, quando a capa muda)
+  const mexeu = useRef(-1e9), focar = useRef<'' | '.bar-elo' | '#bar-tit'>('');
+  const cedo = () => performance.now() - mexeu.current < 600;
+  const traz = () => { if (cedo()) return; mexeu.current = performance.now(); focar.current = vazia ? '#bar-tit' : '.bar-elo'; const ids = tirados.map((c) => c.id); trazDeVolta(m, ids); setVoltaram({ ids, capa: vazia }); };
+  const desfaz = () => { if (cedo() || !voltaram) return; mexeu.current = performance.now(); focar.current = voltaram.capa ? '#bar-tit' : '.bar-elo'; tiraDeNovo(m, voltaram.ids); setVoltaram(null); };
+  useLayoutEffect(() => { const e = focar.current && raiz.current?.querySelector<HTMLElement>(focar.current); if (e) { e.focus(); e.scrollIntoView({ block: 'nearest' }); focar.current = ''; } });
   const tudo = useMemo(() => resumoBaralho(cartoes, flash), [cartoes, flash]);
   const montes = useMemo(() => temas.map((t) => ({ t, r: resumoBaralho(cartoes.filter((c) => c.mod === t.id), flash) })).filter((x) => x.r.total), [cartoes, flash, temas]);
   const estilo = useMemo(() => cores(m), [m]);
@@ -148,13 +158,22 @@ export function BaralhoMateria({ m, nome, cartoes, flash, temas, ocultos, voltan
     }, 80);
     return () => clearTimeout(t);
   }, [m]); // eslint-disable-line react-hooks/exhaustive-deps
-  const comeca = (carta: HTMLElement | null, mod: string, so: So) => { guardaVolta(m, mod); comecaCom(carta, () => aoComecar(mod, so)); };
+  const comeca = (carta: HTMLElement | null, mod: string, so: So) => { if (cedo()) return; guardaVolta(m, mod); comecaCom(carta, () => aoComecar(mod, so)); };
   const soDe = (r: ResumoBaralho<Flashcard>): So => (r.venc ? 'venc' : r.novos ? '' : 'treino');
   const extra = !n && tudo.total > 0;
   const abre = n > 0 || extra;
   const comecaTudo = () => { if (abre) comeca(raiz.current?.querySelector<HTMLElement>('.bar-capa') || null, '', soDe(tudo)); };
+  // um botão só, que muda de texto: o foco do teclado continua nele
+  const linha = (voltaram || ocultos > 0) && !!aoEscolherOutra && (
+    <p className="bar-tirados" role="status">
+      <span>{ocultos ? `Você respondeu “Não” em ${plural(ocultos, 'cartão', 'cartões')}, e ${ocultos === 1 ? 'ele saiu' : 'eles saíram'} das sessões.`
+        : `${voltaram!.ids.length === 1 ? 'O cartão voltou' : `Os ${voltaram!.ids.length} cartões voltaram`} para as sessões.`}</span>{' '}
+      <button type="button" className="bar-elo" onClick={ocultos ? traz : desfaz}>{ocultos ? 'Trazer de volta' : 'Desfazer'}</button>
+    </p>
+  );
+  if (vazia) return <BaralhoVazio m={m} c={tirados[0]} nome={nome} raiz={raiz} aoTrazer={traz} aoEscolherOutra={aoEscolherOutra} />;
   return (
-    <div className={`bar m-${m}`} style={estilo} ref={raiz}>
+    <div className={`bar m-${m}` + (voltaram?.capa ? ' bar-voltou' : '')} style={estilo} ref={raiz}>
       <Fio />
 
       <section className="bar-mesa" aria-labelledby="bar-tit">
@@ -184,6 +203,7 @@ export function BaralhoMateria({ m, nome, cartoes, flash, temas, ocultos, voltan
         </div>
       </section>
 
+      {voltaram?.capa && linha}
       {montes.length > 1 && (
         <section className="bar-temas" aria-labelledby="bar-tem">
           <div className="bar-cab"><h2 id="bar-tem">{n ? 'Escolha um tema' : 'Temas'}</h2><span className="bar-legenda num"><i className="bar-fios" aria-hidden><i style={{ width: `${(tudo.firmes / tudo.total) * 100}%` }} /></i>{tudo.firmes} de {tudo.total} na memória</span></div>
@@ -192,7 +212,32 @@ export function BaralhoMateria({ m, nome, cartoes, flash, temas, ocultos, voltan
           </ul>
         </section>
       )}
-      <p className="fraco bar-nota">Errou, o cartão volta hoje. Quase acertou, volta amanhã. Acertou, volta cada vez mais tarde: em <span className="bar-junto">1, 3, 7, 16, 35 e 80 dias</span>, ou antes, se a prova estiver perto.{montes.some((x) => !x.r.sessao) ? ' No treino extra, acertar não muda a data.' : ''} Acento ou letra errada não tira o acerto: o site só avisa.{ocultos ? ` ${plural(ocultos, 'cartão marcado', 'cartões marcados')} com “Não” ${ocultos === 1 ? 'sai' : 'saem'} das próximas sessões.` : ''}</p>
+      {!voltaram?.capa && linha}
+      <p className="fraco bar-nota">Errou, o cartão volta hoje. Quase acertou, volta amanhã. Acertou, volta cada vez mais tarde: em <span className="bar-junto">1, 3, 7, 16, 35 e 80 dias</span>, ou antes, se a prova estiver perto.{montes.some((x) => !x.r.sessao) ? ' No treino extra, acertar não muda a data.' : ''} Acento ou letra errada não tira o acerto: o site só avisa.{ocultos && !aoEscolherOutra ? ` ${plural(ocultos, 'cartão marcado', 'cartões marcados')} com “Não” ${ocultos === 1 ? 'sai' : 'saem'} das próximas sessões.` : ''}</p>
+    </div>
+  );
+}
+
+/** O aluno tirou todos os cartões (de uma matéria, ou das escolhidas): a capa sem o leque, com o desenho apagado, diz isso,
+ *  traz os cartões de volta e leva a outra matéria (proposta flash-tirados). */
+export function BaralhoVazio({ m, c, nome, raiz, aoTrazer, aoEscolherOutra }: { m: MateriaId; /** um dos cartões tirados, para o desenho */ c: Flashcard; nome: string; raiz?: RefObject<HTMLDivElement>; aoTrazer: () => void; aoEscolherOutra?: () => void }) {
+  return (
+    <div className={`bar bar-vazia m-${m}`} style={cores(m)} ref={raiz}>
+      <Fio />
+      <section className="bar-mesa" aria-labelledby="bar-tit">
+        <div className="bar-capa">
+          <DesCapa m={m} c={c} />
+          <div className="bar-lado">
+            <h2 id="bar-tit" className="bar-nome" tabIndex={-1}>{nome}</h2>
+            <p className="bar-dia bar-tirou">Você tirou<br />todos os cartões</p>
+            <div className="bar-acoes">
+              <button type="button" className="btn bar-comecar" onClick={aoTrazer}><Icone nome="repetir" />Trazer de volta</button>
+              {aoEscolherOutra && <button type="button" className="btn bar-comecar bar-treinar" aria-haspopup="dialog" onClick={aoEscolherOutra}>Outra matéria</button>}
+            </div>
+          </div>
+        </div>
+      </section>
+      <p className="bar-tirados">Eles saíram porque você respondeu “Não” em “Curtiu este cartão?”.</p>
     </div>
   );
 }
