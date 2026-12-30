@@ -150,6 +150,11 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.2 (lote 61, fluxo de 30/12, com auditor) | 15 | 11 | 4 (3 passaram na 2ª; P9e52cccb anulada) | 1 |
 | P01.2 (lote 62, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
 
+## À espera de gabarito (SR-3, 30/12/2026)
+
+- P1555f957, P25dfface e P64c597c1 (EMESCAM 2022/1 q56, q59, q60): sem gabarito definitivo publicado; dois especialistas às cegas e o preliminar deram C, A e C. Entram com o gabarito do Aprendice.
+- Pe24503bc e P2b2aa288 (UFRR 2026 q4, q9) e P298602be (UFT 2023.2 q14): o gabarito oficial definitivo existe, mas os sites das bancas estão bloqueados nesta rede. Especialistas às cegas: q4 A e A (preliminar C); q9 A e D (preliminar A); UFT A e A (preliminar B). Ficam fora do ar até ler o oficial (coordenação avisada).
+
 ## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
 
 Dois professores resolveram cada questão às cegas, só pela imagem da prova. Critério: `docs/coordenacao/LEIA.md`, seção 1.
