@@ -141,6 +141,7 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.2 (lote 52, fluxo de 30/12, com auditor) | 15 | 12 | 3 (Pd5ab7316 e Pf8906165 passaram na 2ª; P9ebdbfd2 anulada) | 1 |
 | P01.2 (lote 53, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
 | P01.2 (lote 54, fluxo de 30/12, com auditor) | 15 | 12 | 3 (passaram na 2ª tentativa; P4d921ea9 anulada) | 1 |
+| P01.2 (lote 55, fluxo de 30/12, com auditor) | 15 | 12 | 3 (P0bb5f278 e P23221f2e passaram na 2ª; P3ed58df5 anulada) | 1 |
 | P01.2 (lote 56, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
 
 ## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
