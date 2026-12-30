@@ -17,7 +17,7 @@ Crítico de tela (`sonnet`) por conteúdo.
 
 CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18) fechados
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
-H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 no corretor; H02.8 no professor; H02.9 no leigo.
+H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 no professor; H02.9 no leigo.
 Depois: H02.6 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
 -2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
@@ -136,6 +136,9 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - Pb7e64c43 (Acafe 2023 Verão q51, pede a incorreta, oficial A): anulada pela SR-7 (30/12): a D também é incorreta (ratos e pulgas como transmissores só no fim do século XIX); o professor às cegas marcou D.
 
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- P9ec0f024 (UERR 2024, H02.7, E): professor e auditor, às cegas, marcaram E; a B é defensável em parte (Lutero manteve batismo e ceia); alerta na resolução.
+- P68cc4949 (UEG 2022, H02.7, B): professor e auditor marcaram B; o enunciado põe o Concílio de Constança "na Suíça" (Constança fica na Alemanha), sem mudar a resposta; alerta na resolução.
 
 - P03b7cbfa (FMJ 2023 q31, E)
 - Padf39945 (Famema 2026 q26, C)
