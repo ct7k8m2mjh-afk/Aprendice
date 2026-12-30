@@ -1,4 +1,35 @@
-# Peças ilustradas de três cenas: muro, caixa e gráfico que se move
+# Peças ilustradas das cenas: o que ilustrar, de onde veio a ideia e como se mexe
+
+**O estilo é o dos desenhos dos flashcards** (`referencias/estilo-2d-aprovado.jpg`): 2D, contorno fino marrom-escuro, cor chapada, no
+máximo um tom de sombra e um brilho por peça. O dono, em 30/12/2026: "Nao é realista. É 2D". Onde uma lista abaixo ainda falar em lápis,
+aquarela ou vidro realista, vale isto.
+
+## 0. O vaso (M05.3, página 2): o molde das outras cenas
+
+As buscas do Pinterest abrem em `https://br.pinterest.com/search/pins/?q=<busca>`. Olhei o jeito de desenhar; nada foi copiado.
+
+| Objeto | O que pesquisei | Link | O que tirei dali | Como se mexe |
+|---|---|---|---|---|
+| Água parada | "copo com agua desenho 2d colorido contorno" | [busca](https://br.pinterest.com/search/pins/?q=copo%20com%20agua%20desenho%202d%20colorido%20contorno) e o cubo de água do estilo aprovado | um azul só na frente, um azul mais escuro no lado da caixa, a parte vazia quase branca | a imagem da água é recortada na altura do gráfico |
+| Superfície | "onda superficie agua desenho 2d" | [busca](https://br.pinterest.com/search/pins/?q=onda%20superficie%20agua%20desenho%202d) | faixa clara em cima, vista um pouco do alto, com contorno; uma segunda onda mais clara logo embaixo | balança enquanto a água entra e fica reta em 0,7 s quando a torneira fecha |
+| Jato | "torneira com agua desenho 2d colorido"; "water pouring animation frames 2d cartoon stream" | [busca](https://br.pinterest.com/search/pins/?q=torneira%20com%20agua%20desenho%202d%20colorido) | coluna lisa com contorno dos dois lados, um azul claro, um azul de sombra à direita, um brilho comprido | desce até bater (0,5 s), engrossa ao abrir, afina ao fechar, e o brilho corre para baixo |
+| Respingo e anéis | "respingo agua cartoon 2d splash frames" | [busca](https://br.pinterest.com/search/pins/?q=respingo%20agua%20cartoon%202d%20splash%20frames) e [respingo quadro a quadro](https://lesterbanks.com/2020/01/animating-the-perfect-water-splash-frame-by-frame/) | a ordem dos quadros: monte baixo, coroa, coroa aberta com gotas, anel | três quadros em roda, 8 por minuto do gráfico; o quarto só quando fecha |
+| Bolhas | "bolhas de ar na agua desenho 2d" | [busca](https://br.pinterest.com/search/pins/?q=bolhas%20de%20ar%20na%20agua%20desenho%202d) | círculo claro, contorno azul, um brilho | quatro, sobem de onde o jato bate e somem perto da superfície |
+| Vidro | "aquario de vidro vazio desenho 2d flat" | [busca](https://br.pinterest.com/search/pins/?q=aquario%20de%20vidro%20vazio%20desenho%202d%20flat) | borda dupla (a grossura do vidro), arestas de trás mais claras, dois riscos de brilho no alto, à esquerda | parado; a parede da frente passa por cima da água e do jato |
+| Torneira de metal | "torneira com agua desenho 2d colorido" | [busca](https://br.pinterest.com/search/pins/?q=torneira%20com%20agua%20desenho%202d%20colorido) | de lado, flange na parede, corpo mais gordo no meio, bico que curva e boca à vista | o cabo gira meia volta quando abre e quando fecha |
+| Papel do caderno | a própria página do livro | `app/src/estilo/folha.css` | a pauta passa atrás do desenho, sem moldura nem fundo | parado |
+| Nota à mão | "anotacao caderno handwritten note arrow highlight lettering" | [busca](https://br.pinterest.com/search/pins/?q=anotacao%20caderno%20handwritten%20note%20arrow%20highlight%20lettering), [seta com nota](https://21st.dev/@xevrion/components/xevrion-arrow-callout), [resposta à mão](https://21st.dev/@crafterui/components/handwritten-response) e [texto ao lado do que muda](https://u.osu.edu/multimedialearning/sample-page/4-the-spatial-contiguity-principle) | uma linha pequena e uma grande colorida, com seta curva até a coisa | a seta é riscada, e a segunda linha entra junto com o movimento |
+
+**Geometria.** O vaso é uma caixa: a mesma profundidade em cima e embaixo, a parte larga com o dobro da largura, as duas com 8 cm. As
+imagens nasceram de um molde exato (`pecas/vaso/molde.py`), e `pecas/vaso/pecas.py` recorta cada peça na medida. Os pedidos ao gerador
+estão em `pecas/vaso/pedidos.md`.
+
+**Tema escuro.** O fio claro fino de fora (a solução já aprovada nos flashcards) vai dentro da própria imagem: na folha clara ele não
+aparece, e na escura solta o contorno sem pesar no quadro.
+
+---
+
+# As outras três cenas: muro, caixa e gráfico que se move
 
 Escrito em 30/12/2026 pelo designer da Revisão, a pedido da coordenação geral. É só a lista do que ilustrar. O estilo do desenho, o
 lugar e a letra do texto saem do guia que o dono aprovar.

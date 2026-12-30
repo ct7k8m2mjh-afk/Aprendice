@@ -16,7 +16,7 @@ import { monta } from './tempo.mjs';
 export const cena = 'M05.3-2';
 export const desc = 'À esquerda, uma torneira em cima de um vaso de vidro com a parte de baixo larga, de base 50 centímetros quadrados, e a de cima estreita, de base 25. Entram 100 centímetros cúbicos de água por minuto. À direita, na mesma altura, o gráfico da altura da água pelo tempo: sobe devagar, 100 sobre 50, 2 centímetros por minuto, até 8 centímetros no minuto 4; fica parada até o minuto 6, com a torneira fechada; e sobe rápido, 100 sobre 25, 4 centímetros por minuto, até 16 centímetros no minuto 8.';
 export const alturas = [360, 330, 300, 270];
-export const pecas = ['fundo', 'agua', 'frente', 'torneira', 'cabo', 'respingo-1', 'respingo-2', 'respingo-3', 'respingo-4', 'bolha'].map((x) => 'vaso/' + x);
+export const pecas = ['fundo', 'agua', 'frente', 'torneira', 'cabo', 'respingo-1', 'respingo-3', 'respingo-4', 'bolha'].map((x) => 'vaso/' + x);
 export const numeros = () => ({ v: 100, b1: 50, b2: 25, r1: 100 / 50, r2: 100 / 25, t1: 4, t2: 6, t3: 8, h1: 8, h2: 16 });
 export const dados = ['v', 'b1', 'b2', 't1', 't2', 't3', 'h1', 'h2'];
 const N = numeros(), FIM = 8, lim = (x) => Math.max(0, Math.min(1, x)), n1 = (x) => (Math.round(x * 10) / 10).toString();
@@ -54,29 +54,31 @@ export const vaso = ({ cx, y0, k, ey }, { t, j, calma }) => {
   let o = p('torneira', { x: DX / 2, y: BOCA, w: 86, h: 52.67, px: 0.8704, py: 0.9074 }) + p('cabo', { x: DX / 2 - 27.1, y: BOCA - 44.5, w: 60, h: 27, px: 0.4994, py: 0.9201, sx: Math.max(0.3, giro) }) + p('fundo', vidro);
   const seco = o; o = '';
   if (nivel > 0.2) {
-    const e = h > 8 ? E : L, onda = (x) => balanca * k * (1.5 * Math.sin((x - cx) / k * 0.2 - fase) + 0.8 * Math.sin((x - cx) / k * 0.11 + fase * 1.7)), xs = Array.from({ length: 15 }, (_, i) => U(-e + 2 * e * i / 14)), frente = xs.map((x) => [x, yn + onda(x)]), pe = Math.min(3 * k, nivel);
-    const lado = (e, a, b) => P([[U(e), a], [U(e + DX), a - DY * k], [U(e + DX), b - DY * k], [U(e), b]], 'f-ag2');
-    // o que se vê da água pelo lado e por cima do vidro
-    o += lado(L, h > 8 ? Y(8) : yn, y0) + (h > 8 ? lado(E, yn, Y(8)) + P([[U(-L), Y(8)], [U(L), Y(8)], [U(L + DX), Y(8) - DY * k], [U(-L + DX), Y(8) - DY * k]], 'f-ag3') : '');
+    const e = h > 8 ? E : L, onda = (x) => balanca * k * (1.1 * Math.sin((x - cx) / k * 0.15 - fase) + 0.5 * Math.sin((x - cx) / k * 0.09 + fase * 1.7)), xs = Array.from({ length: 15 }, (_, i) => U(-e + 2 * e * i / 14)), frente = xs.map((x) => [x, yn + onda(x)]), pe = Math.min(3 * k, nivel);
+    // o lado da água vai da parede da frente até o canto de trás do vidro e encontra a superfície no mesmo canto
+    const F = e + 15.4, lado = (u, a, b, c) => P([[U(u), a], [U(u + 15.4), a - DY * k], [U(u + 15.4), Math.max(c, a - DY * k)], [U(u + 5), b], [U(u), b]], 'f-ag2');
+    o += lado(L, h > 8 ? Y(8) : yn, y0 + 4 * k, V(-14)) + (h > 8 ? lado(E, yn, Y(8), Y(8) - DY * k) + P([[U(-L), Y(8)], [U(L), Y(8)], [U(L + 15.4), Y(8) - DY * k], [U(-L + DX), Y(8) - DY * k]], 'f-ag3') : '');
     // a superfície, clara, vista um pouco de cima, e a água da frente, com a borda em onda
-    o += P([...frente, ...xs.map((x) => [x + DX * k, yn - DY * k + onda(x + 9 * k)]).reverse()], 'f-ag3 f-agc');
+    o += P([...frente, [U(e + 5), yn], ...xs.map((x, i) => [U(-e + DX + (F + e - DX) * i / 14), yn - DY * k + (i % 14 ? onda(x + 9 * k) : 0)]).reverse()], 'f-ag3 f-agc');
     if (nivel > pe) o += p('agua', { x: -56.39, y: -CHEIA, w: 112.9, h: 224.49, corte: { y0: 1 - (nivel - pe) / k / 224.49 } });
-    o += P([...frente, [U(e), yn + pe + 0.6], [U(-e), yn + pe + 0.6]], 'f-ag1') + P([...frente.filter(([x]) => x >= U(h > 8 ? 21.8 : 46)), [U(e), yn + pe + 0.6], [U(h > 8 ? 21.8 : 46), yn + pe + 0.6]], 'f-ag2') + `<polyline class="f-agl" points="${frente.map((v) => v.map(n1).join(',')).join(' ')}"/>`;
+    o += P([...frente, [U(e), yn + pe + 0.6], [U(-e), yn + pe + 0.6]], 'f-ag1')
+      // a faixa clara embaixo da borda, que balança em outro ritmo
+      + P([...frente, ...xs.map((x) => [x, yn + Math.min(9 * k, nivel) + (nivel > 14 * k ? onda(x * 1.3 + 40) * 1.6 : 0)]).reverse()], 'f-ag4') + `<polyline class="f-agl" points="${frente.map((v) => v.map(n1).join(',')).join(' ')}"/>`;
     // bolhas que sobem de onde o jato bate
-    if (nivel > 20 * k) [[-9, 0, 0.9], [13, 0.37, 0.65], [3, 0.7, 0.75], [-17, 0.55, 0.55]].forEach(([u, f, g]) => { const c = (t * 1.1 + f) % 1, fundo = Math.min(nivel / k - 9, 58); o += p('bolha', { x: DX / 2 + u + 1.6 * Math.sin(c * 9 + f * 7), y: -(nivel / k) + 7 + fundo * (1 - c), w: 12 * g, h: 12 * g, px: 0.5, py: 0.5, op: balanca * lim(c * 5) * lim((1 - c) * 6) * lim((nivel / k - 20) / 10) }); });
+    if (nivel > 20 * k) [[-10, 0, 1.15], [13, 0.4, 0.85], [2, 0.72, 0.95]].forEach(([u, f, g]) => { const c = (t * 1.1 + f) % 1, fundo = Math.min(nivel / k - 9, 58); o += p('bolha', { x: DX / 2 + u + 1.6 * Math.sin(c * 9 + f * 7), y: -(nivel / k) + 7 + fundo * (1 - c), w: 12 * g, h: 12 * g, px: 0.5, py: 0.5, op: balanca * lim(c * 5) * lim((1 - c) * 6) * lim((nivel / k - 20) / 10) }); });
   }
   o = seco + some(o, lim(nivel / 3));
   if (q > 0) {
     // o jato: sai da boca, engrossa quando abre, afina e se solta quando fecha; as listras e os brilhos descem
-    const a = V(BOCA), b = yn - DY / 2 * k, y1 = a + (b - a) * (1 - solta), y2 = a + (b - a) * abre, m = 5 * k * (0.35 + 0.65 * q);
+    const a = V(BOCA), b = yn - DY / 2 * k, y1 = a + (b - a) * (1 - solta), y2 = a + (b - a) * abre, m = 5.4 * k * (0.35 + 0.65 * q);
     if (y2 - y1 > 2) {
-      const M = 14, borda = (s, f = 1) => Array.from({ length: M + 1 }, (_, i) => { const y = y1 + (y2 - y1) * i / M; return [xj + s * m * f + 0.7 * k * Math.sin(y / k * 0.13 - fase * 2.4 + s), y]; }), ps = (a) => a.map((v) => v.map(n1).join(',')).join(' ');
-      let jato = P([...borda(-1), ...borda(1).reverse()], 'f-agj') + P([...borda(0.25), ...borda(0.72).reverse()], 'f-ag2') + `<polyline class="f-agl" points="${ps(borda(-1))}"/><polyline class="f-agl" points="${ps(borda(1))}"/>`;
-      for (let i = 0; i < 9; i++) { const C = (10 + 5 * (i % 3)) * k, y0 = a - C + ((i / 9 + t * 1.9 + j * 0.6) % 1) * (b - a + C), y = Math.max(y1, y0), z = Math.min(y2, y0 + C); if (z - y > 1) jato += `<line class="f-agb" style="opacity:${lim((z - y - 1) / 12).toFixed(2)}" x1="${n1(xj - m * 0.45 * (i % 2 ? 1 : 0.1))}" y1="${n1(y)}" x2="${n1(xj - m * 0.45 * (i % 2 ? 1 : 0.1))}" y2="${n1(z)}"/>`; }
+      const M = 14, borda = (s, f = 1) => Array.from({ length: M + 1 }, (_, i) => { const y = y1 + (y2 - y1) * i / M; const z = (y - a) / (b - a); return [xj + s * m * f * (1 - 0.18 * z) + 0.5 * k * (1 - z) * Math.sin(y / k * 0.05 - fase * 2.4 + s * 0.4), y]; }), ps = (a) => a.map((v) => v.map(n1).join(',')).join(' ');
+      let jato = P([...borda(-1), ...borda(1).reverse()], 'f-agj') + P([...borda(0.45), ...borda(1).reverse()], 'f-ag2') + `<polyline class="f-agl" points="${ps(borda(-1))}"/><polyline class="f-agl" points="${ps(borda(1))}"/>`;
+      for (let i = 0; i < 3; i++) { const C = 58 * k, y0 = a - C + ((i / 3 + t * 1.5 + j * 0.6) % 1) * (b - a + C), y = Math.max(y1, y0), z = Math.min(y2, y0 + C); if (z - y > 1) jato += `<line class="f-agb" style="opacity:${lim((z - y - 1) / 12).toFixed(2)}" x1="${n1(xj - m * 0.42)}" y1="${n1(y)}" x2="${n1(xj - m * 0.42)}" y2="${n1(z)}"/>`; }
       o += some(jato, Math.min(lim(abre * 7), lim(solta * 6)));
     }
     // o respingo, quadro a quadro, onde o jato bate
-    if (abre >= 1) { const nasce = lim((t <= 4 ? t : t - 6) * 10), i = solta < 1 ? 4 : 1 + Math.floor(t * 8) % 3, R = [[57.33, 32, 0.5066, 0.9375], [57.33, 35.67, 0.5066, 0.9439], [71, 33.33, 0.5051, 0.94], [57.33, 27.67, 0.5066, 0.9277]][i - 1], g = 0.55 + 0.35 * nasce, corta = h > 8 && i === 3 ? { x0: 0.14, x1: 0.86 } : {}; o += p('respingo-' + i, { x: DX / 2, y: -(nivel / k) - DY / 2 + 2.5, w: R[0] * g, h: R[1] * g, px: R[2], py: R[3], op: Math.min(solta, nasce), corte: corta }); }
+    if (abre >= 1) { const nasce = lim((t <= 4 ? t : t - 6) * 10), i = solta < 1 ? 4 : [1, 4, 1, 3][Math.floor(t * 7) % 4], R = [[57.33, 32, 0.5066, 0.9375], [57.33, 35.67, 0.5066, 0.9439], [71, 33.33, 0.5051, 0.94], [57.33, 27.67, 0.5066, 0.9277]][i - 1], g = 0.55 + 0.35 * nasce, corta = h > 8 && i === 3 ? { x0: 0.14, x1: 0.86 } : {}; o += p('respingo-' + i, { x: DX / 2, y: -(nivel / k) - DY / 2 + 2.5, w: R[0] * g, h: R[1] * g, px: R[2], py: R[3], op: Math.min(solta, nasce), corte: corta }); }
   }
   return o + p('frente', vidro);
 };
@@ -98,7 +100,7 @@ export const desenho = (H, E = linha.fim) => {
   f += some(caixinha(X(4), y0 + 28, 4), E.m4); // a torneira fecha no minuto 4
   // as três medidas do desenho que entram na conta
   const medida = (x, y, antes, s, depois, luz, v, op = 1) => { const w = 10.2 * String(s).length, x0 = x + (antes ? 47 : 0); f += some(caixinha(x0 + w / 2, y, s), luz); n += some((antes ? texto(x, y, antes, { c: 'semh', a: 'start', solto: true }) : '') + some(texto(x0 + w / 2, y, s, { c: 'semh', solto: true }), deixa(v)) + texto(x0 + w + 7, y, depois, { c: 'semh', a: 'start', solto: true }), op); return { x: x0 + w / 2, y, l: 'n' }; };
-  const dV = medida(cx + 20 * k + 6, y0 + (BOCA + 2) * k, '', N.v, 'cm³ por min', E.aV * (1 - E.r2), E.v1 < 1 ? E.v1 : E.v2, 1 - E.m4), d1 = medida(cx - 48, y0 + 28, 'base', N.b1, 'cm²', E.a1, E.d1), d2 = medida(fora(28 + DX) + 18, Y(8) - 10 * k - 6, 'base', N.b2, 'cm²', E.a2 * (1 - E.r2), E.d2);
+  const dV = medida(cx + 20 * k + 6, y0 + (BOCA + 2) * k, '', N.v, 'cm³ por min', E.aV * (1 - E.r2), E.v1 < 1 ? E.v1 : E.v2, 1 - E.m4), d1 = medida(cx - 48, y0 + 28, 'base', N.b1, 'cm²', E.a1, E.d1), d2 = medida(fora(28 + DX) + 23, Y(8) - 10 * k - 6, 'base', N.b2, 'cm²', E.a2 * (1 - E.r2), E.d2);
   // as duas contas, cada uma ao lado do pedaço da linha que ela explica
   let v = '';
   [[X0 + (baixa ? 118 : 107), y0 - (baixa ? 24 : 35), E.v1, E.d1, E.r1, N.b1, N.r1, d1, { sai: [4, 116 * k], chega: [223, -121 * k] }, { sai: [0, -52], chega: [-220, 0] }, 'sen'], [X0 + 34, Y(baixa ? 12.2 : 12.8) + 1, E.v2, E.d2, E.r2, N.b2, N.r2, d2, { sai: [-34, 106 * k], chega: [-42, 56 * k] }, { sai: [0, -38], chega: [-90, 0] }, 'cos']].forEach(([x, y, a, b, r, base, dá, de, c1, c2, cor]) => {
@@ -118,7 +120,7 @@ export const nota = (H, { k: m, pedacos, E }, estilo = frase) => {
   const { y0, ey, k, baixa } = medidas(H), Y = (v) => y0 - v * ey, cor = ['', 'sen', 'sen', '', 'cos', 'cos'][m], h = altura(E.t), larga = CX + (L + DX + VIDRO) * k, estreita = CX + (28 + DX + VIDRO) * k;
   if (estilo === 'alto') return noAlto(pedacos, { x: 150, y: baixa ? 27 : 33, w1: LARG.alto[m][0], w2: LARG.alto[m][1], cor });
   if (estilo === 'papel') return noPapel(pedacos, baixa ? { x: 464, y: 4, w: 404, h: 45, cor, fino: LARG.papel[m] } : { x: 514, y: 10, w: 236, h: 90, cor });
-  const [x, y] = m === 1 || m === 2 ? [larga + 14, Y(8) + 40 * k + 4] : [estreita + (baixa ? 14 : 20), Y(16) + (H < 300 ? 21 : baixa ? 27 : 34)];
+  const [x, y] = m === 1 || m === 2 ? [larga + 14, Y(8) + 40 * k + 4] : [estreita + (baixa ? 14 : 20), Y(16) + (H < 300 ? 20 : baixa ? 27 : 32)];
   const alvo = m === 0 || m === 3 ? null : [[x - 4, y + 20], [x - 16, y + 22], [m < 3 ? larga - 6 : estreita - 4, Math.max(Y(h) + 6, m < 3 ? Y(7.6) : Y(15.6))]];
-  return aoLado(pedacos, { x, y, cor, seta: alvo, ...(baixa ? { t1: 26, t2: 29, salta: 27 } : {}) });
+  return aoLado(pedacos, { x, y, cor, seta: alvo, ...(baixa ? { t1: 26, t2: 29, salta: H < 300 ? 27 : 29 } : {}) });
 };

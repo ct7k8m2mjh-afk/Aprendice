@@ -21,6 +21,7 @@ from PIL import ImageFilter
 def fio(A, px, op=.62, cor=(252,250,245), so=None):
     """fio claro fino por fora do desenho (solução aprovada nos flashcards): some na folha clara e solta o contorno na escura"""
     a=A[...,3]/255.; cheio=ndimage.binary_fill_holes(ndimage.binary_closing(np.pad(a>.3,8),iterations=4))[8:-8,8:-8]; d=ndimage.distance_transform_edt(~cheio); r=np.clip(px+.5-d,0,1)*op; r[cheio]=0
+    if so is not None: r[~so]=0
     t=a+r*(1-a); F=A[...,:3].astype(float); C=(F*a[...,None]+np.array(cor)*(r*(1-a))[...,None])/np.maximum(t,1e-6)[...,None]
     return np.dstack([np.clip(C,0,255),t*255]).round().astype(np.uint8)
 def salva(A, larg, esc, nome, q=88, margem=6, anel=True):

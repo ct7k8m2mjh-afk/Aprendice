@@ -125,7 +125,7 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
   // só em desenvolvimento: leva a cena a um instante (as fotos e a conferência no navegador)
   useEffect(() => {
     if (!import.meta.env.DEV || !L) return;
-    const w = window as unknown as { __cena?: unknown }, eu = { nome, H, linha: L, r, estado: (t: number) => TP.estado(L, t), pronta: cena!.desenho(H), ir: (t: number) => { larga(); tomaVez(vez.current); mostra(t); setModo(t >= L.dur ? 'fim' : 'meio'); }, tocadas: TOCADAS };
+    const w = window as unknown as { __cena?: unknown }, eu = { nome, H, linha: L, r, estado: (t: number) => TP.estado(L, t), pronta: cena!.desenho(H) + (cena!.nota ? cena!.nota(H, TP.estado(L, L.dur), ESTILO()) : ''), ir: (t: number) => { larga(); tomaVez(vez.current); mostra(t); setModo(t >= L.dur ? 'fim' : 'meio'); }, tocadas: TOCADAS };
     w.__cena = eu; return () => { if (w.__cena === eu) delete w.__cena; };
   });
 

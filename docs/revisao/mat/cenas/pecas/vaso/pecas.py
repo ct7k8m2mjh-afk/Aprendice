@@ -11,10 +11,10 @@ A=tira('vazio.png'); alfa=A[...,3]/255.; cor=A[...,:3].astype(float)
 Li,Ld,Ei,Ed,y8,topo=437.5,1355,667.5,1125.5,1342.5,338
 dentro=masc([(Ei,topo),(Ei,y8),(Li,y8),(Li,2262.5),(Ld,2262.5),(Ld,y8),(Ed,y8),(Ed,topo)],sh)
 g=40; fora=masc([(Ei-g-6,topo-3),(Ei-g-6,y8-g-5),(Li-g-6,y8-g-5),(Li-g-6,2310),(Ld+g+7,2310),(Ld+g+7,y8-g-5),(Ed+g+7,y8-g-5),(Ed+g+7,topo-3)],sh)
-nucleo=masc([(Ei+4,topo-20),(Ei+4,y8+4),(Li+4,y8+4),(Li+4,2258),(Ld-4,2258),(Ld-4,y8+4),(Ed-4,y8+4),(Ed-4,topo-20)],sh)
+nucleo=masc([(Ei+4,topo+7),(Ei+4,y8+4),(Li+4,y8+4),(Li+4,2258),(Ld-4,2258),(Ld-4,y8+4),(Ed-4,y8+4),(Ed-4,topo+7)],sh)
 boca=masc([(620,topo-3),(690,290),(1270,290),(1170,topo-3)],sh)
 luz=V.sum(-1); escuro=np.clip((430-luz)/230,0,1); escuro[(V[...,0]-V[...,1]>60)&(V[...,2]-V[...,1]>40)]=0   # quanto é contorno
-VAZIO=np.array([203,232,247.])
+VAZIO=np.array([211,235,247.])
 # --- FUNDO: o de dentro do vidro (parede de trás) e a boca. O preenchimento é meio transparente: a folha aparece através
 F=cor.copy(); a=np.zeros(sh); reg=nucleo|boca
 brilho=np.clip((np.minimum(np.minimum(V[...,0],V[...,1]),V[...,2])-243)/9,0,1)*nucleo; brilho=ndimage.gaussian_filter(ndimage.binary_opening(brilho>.4,iterations=2).astype(float),1.0)*(ndimage.binary_dilation(brilho>.4,iterations=5))
@@ -23,16 +23,22 @@ fill=np.where((alfa<.5)[...,None]|br[...,None],VAZIO,cor)
 # borda rosada das peças de dentro: onde o alfa é parcial, mistura com o claro
 part=(alfa>=.5)&(alfa<.999); fill[part]=cor[part]*alfa[part,None]+VAZIO*(1-alfa[part,None])
 e=np.where(br,0,escuro)
-a[reg]=(.90+(1-.90)*e)[reg]; FU=np.dstack([fill,a*255])
+# por dentro, só dois tons: a parede de trás e o chão da caixa (sem as arestas de trás, que confundiam com outro vidro)
+fill[nucleo]=VAZIO; chao=masc([(437,2262),(500+0,2120),(1355,2120),(1355,2262)],sh)&nucleo; fill[chao]=np.array([178,216,236.]); fill=ndimage.gaussian_filter(fill,(1,1,0)); a[reg]=.92; FU=np.dstack([fill,a*255])
 # --- FRENTE: a moldura de vidro, o contorno, os brilhos e o lado (claro, meio transparente)
 fr=fora&~nucleo; lado=(alfa>.02)&~fora&~boca&~nucleo; G=cor.copy(); b=np.zeros(sh)
-b[fr]=np.maximum(alfa,0)[fr]; b[lado]=(alfa*(.70+.30*escuro))[lado]
-b=np.where(nucleo,brilho*.92,b); G[nucleo]=255
-FR=np.dstack([G,b*255])
+b[fr]=np.maximum(alfa,0)[fr]; b[lado]=(alfa*(.34+.66*escuro))[lado]
+b=np.where(nucleo,brilho*.62,b); G[nucleo]=255
+# brilho: um risco curto e arredondado no alto de cada parte, à esquerda, como nos outros desenhos
+im=Image.new('L',(sh[1],sh[0]),0); dd=ImageDraw.Draw(im)
+for x,y0,y1 in((725,470,640),(725,690,712),(500,1420,1610),(500,1660,1684)): dd.line([(x,y0),(x,y1)],fill=255,width=20); [dd.ellipse([x-10,q-10,x+10,q+10],fill=255) for q in(y0,y1)]
+b=np.where(nucleo,ndimage.gaussian_filter(np.asarray(im)/255.,1)*.85,b)
+m=(escuro*~nucleo)[...,None]; G=G*(1-m)+np.array([58,44,36.])*m; claro=(fr&(escuro<.1))[...,None]; G=np.where(claro,G*.6+np.array([238,247,252.])*.4,G); bo=masc([(Ei+2,topo-12),(Ed-2,topo-12),(Ed-2,topo+22),(Ei+2,topo+22)],sh); b[bo]=0; im=Image.new('L',(sh[1],sh[0]),0); ImageDraw.Draw(im).line([(Ei-4,topo),(Ed+4,topo)],fill=255,width=7); ln=np.asarray(im)/255.; b=np.maximum(b,ln); G[ln>0]=np.array([58,44,36.]); FR=np.dstack([G,b*255])
 # --- ÁGUA: o de dentro do vaso cheio
 W=np.dstack([C,(dentro*255.)]); W[:426][...,3]=0
 W[..., :3][masc([(462,440),(520,440),(520,2090),(462,2090)],sh)]=np.array([145,204,239.])
 W[..., :3][masc([(680,440),(732,440),(732,1110),(680,1110)],sh)]=np.array([145,204,239.])
+W[...,:3]=np.array([145,204,239.])
 bx=(376,284,1512,2322)
 FORA=None
 def corta(M,nome,bx,q=88,fioext=False):
@@ -42,6 +48,8 @@ def corta(M,nome,bx,q=88,fioext=False):
     if fioext: P=fio(P,1.1*ESC,so=FORA)
     Image.fromarray(P).save(f'out/{nome}.webp','WEBP',quality=q,method=6,alpha_quality=92)
     info[nome]=dict(x=round((bx[0]-CX)/UX,2),y=round((bx[1]-BY)/UY,2),w=round(lw,2),h=round(lh,2)); print(nome,info[nome],P.shape,os.path.getsize(f'out/{nome}.webp')//1024,'KB'); return P
+# o fio claro não passa por dentro da boca do vaso
+z=ndimage.binary_dilation(masc([(600,topo+6),(690,288),(1262,288),(1175,topo+6)],sh),iterations=2)[bx[1]:bx[3],bx[0]:bx[2]]; lw,lh=round((bx[2]-bx[0])/UX*ESC),round((bx[3]-bx[1])/UY*ESC); FORA=~(np.asarray(Image.fromarray((z*255).astype(np.uint8)).resize((lw,lh)))>90)
 corta(FU,'fundo',bx); corta(W,'agua',(436,422,1358,2264)); corta(FR,'frente',bx,fioext=True)
 # --- TORNEIRA
 T=tira('torneira.png'); t=.14*1100/2400; m=int(T.shape[1]*.585)

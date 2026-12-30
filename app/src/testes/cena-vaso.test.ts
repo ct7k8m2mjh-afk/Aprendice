@@ -58,6 +58,7 @@ describe('a frase dentro do desenho', () => {
     const ruim = new Set<string>();
     for (const t of cada(6)) {
       const Q = q(H, t), F = nota(H, t, e), fr: Nome[] = F.nomes.filter((n) => n.op > 0.3); if (!fr.length) continue;
+      if (fr.length > 1 && batem(fr[0], fr[1], 0)) ruim.add(`"${fr[0].s}" encosta em "${fr[1].s}"`);
       for (const n of fr) {
         if (n.x0 < 40 || n.x1 > (e === 'papel' ? 662 : 640) || n.y0 < 0 || n.y1 > H) ruim.add(`"${n.s}" sai da figura (${n.x0.toFixed(0)} a ${n.x1.toFixed(0)})`);
         for (const o of Q.nomes) if (o.op > 0.3 && !o.c.includes('t-viaja') && batem(n, o, 1.5)) ruim.add(`"${n.s}" bate em "${o.s}"`);
