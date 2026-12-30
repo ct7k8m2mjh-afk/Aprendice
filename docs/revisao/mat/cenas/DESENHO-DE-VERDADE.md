@@ -234,3 +234,80 @@ Telas: as três páginas em 1440 claro, uma no escuro, uma em janela de notebook
 4. Nada cortado e nada abaixo de 13 px, claro e escuro.
 
 Depois do Aprovo, as outras 72 folhas recebem a palavra forte marcada uma a uma, com conferente: isso é com a coordenação.
+
+## Rodada 5 (30/12/2026, 21h27): a letra das explicações, e o camaleão que explica
+
+### A. A letra das explicações (URGENTE, Designer — revisão)
+**O dono, em `rev-prioridade-caderno` (Peço mudanças):** "Busque referencias de fontes urgente. Esta esta com cara de ia e esta estragando tudo. Digo os textos pequenos explicativos cinza. Horriveis"
+
+**Leitura da coordenação.** A ordem de importância ficou certa: título, regra, conta e resposta não têm reparo e não mudam. O que estraga é o texto pequeno que explica: letra sem serifa de aplicativo (Familjen Grotesk), fina, cinza (`--lapis`), entre letras fortes. Essa mistura (letra "grotesk" + texto miúdo cinza) é a marca mais citada de tela feita por IA. Num caderno de verdade a explicação tem a tinta da caneta; num livro de escola, a tinta preta do livro. Nunca cinza.
+
+**Onde troca:** o parágrafo de abertura, a frase pequena dentro da regra, a legenda da fórmula, o texto dos passos, "Por que…", o resto do "Cuidado", os rótulos e os cabeçalhos dos quadros, os nomes dentro do desenho e "Levar para a véspera". Só no caderno da Revisão; o resto do site não muda.
+
+**Referência antes de desenhar (com foto e endereço, na pasta `referencias/`):** pelo menos seis, reais: três livros de escola ou apostilas (como o parágrafo que explica convive com a fórmula) e três cadernos de aluno ou de professor de verdade, fotografados. Pontos de partida já achados:
+- letra clássica de livro didático: Century Schoolbook e Bembo, https://creativebloq.com/design/fonts-typography/the-best-fonts-for-books ;
+- letra ao lado de fórmula: https://type.today/en/journal/mathfonts e https://chalkdustmagazine.com/blog/is-there-a-perfect-maths-font/ ;
+- o que dá cara de IA: https://www.925studios.co/blog/ai-slop-design-tells ;
+- caderno impresso de Matemática: a série "Big Fat Notebook" (Workman), https://www.hachettebookgroup.com/titles/workman-publishing/everything-you-need-to-ace-math-in-one-big-fat-notebook/9780761160960 (veja as páginas de dentro);
+- 21st, Handwritten Response: https://21st.dev/@crafterui/components/handwritten-response .
+
+**Três caminhos, cada um com a melhor letra que você achar para ele** (licença livre, arquivo no próprio site, com ã, ç, é, ², ³, −, ×, ·, √, ≈, ≤):
+1. **Livro de escola:** serifa de livro didático, da família da Century Schoolbook.
+2. **Letra de caderno:** letra de forma à mão, firme e fácil de ler em 17 px. Tem de ser outra mão, diferente da Caveat da conta, para a conta continuar sendo a estrela.
+3. **Letra de professor:** sem serifa, mas desenhada para ensinar a ler, com a, g, l e 1 inconfundíveis. Nada de grotesk de aplicativo.
+Teste pelo menos quatro letras por caminho na página real antes de escolher; guarde a prancha dos testes.
+
+**Cor:** a mesma tinta do texto principal. O texto pequeno fica menos importante pelo tamanho, nunca por ser cinza. Vale no claro e no escuro.
+
+**Tamanho:** cada letra tem altura própria; acerte para o texto parecer do tamanho de hoje (a letra "x" com a mesma altura), sem aumentar a página.
+
+**Prova de sim ou não**
+1. Recorte só os textos pequenos, sem título nem conta, e mostre a um agente que não viu nada: "isto saiu de um livro, de um caderno ou de um site feito por IA?". "Site feito por IA" ou "de um aplicativo" é NÃO.
+2. `borrao.cjs`: a regra e a resposta continuam sendo o que sobra.
+3. Nenhum texto do caderno em cinza (meça a cor na tela, não no código).
+4. Em 1366 × 657 e 1280 × 720 dá para ler sem esforço, e nada passa da folha.
+
+**Entrega:** uma proposta com as três opções lado a lado (`opcoes`), nas mesmas páginas (Logaritmo, Mover o gráfico, Regra de três), em 1440, janela de notebook e escuro, mais uma foto de perto do texto pequeno: é nela que ele vai decidir. Diga na frase qual você escolheria e por quê. Nome: `rev-letra-explicacao`.
+
+### B. O camaleão explica (Designer — animações da Revisão)
+**O dono, em `rev-desenho-caixa-2` (Aprovo):** "Eu quero que o camaleao explique"
+
+A cena aprovada vai ao ar como está (a coordenação cuida). Em cima dela, a proposta nova `rev-camaleao-explica`: quem ensina é ele.
+- **Leitura:** hoje a frase aparece escrita ao lado e o camaleão só pega as bolas. Agora a frase é a fala dele: sai dele, ele olha para o aluno quando fala e aponta para o número de que está falando (com a mão, o rabo ou a língua), na hora em que esse número muda na conta.
+- **A fala ensina a conta**, não narra o desenho: "Tirei uma azul: sobram 2 azuis em 4", e não "olha eu pegando a bola". Uma ideia por fala, curta, no máximo duas linhas, e a conta continua sendo a maior letra.
+- **É o mascote oficial** (seção 4 deste arquivo e `docs/mascote/` do ramo `claude/compassionate-galileo-r6foxn`): mesmas cores e proporções. As peças prontas da cena estão no ramo `revisao-motor-imagem` (`camaleao.mjs`, `bote.mjs`, `G20-2.mjs`).
+- **Ele tem rosto:** olhos que se movem cada um para um lado (como o bicho de verdade), pálpebra, boca que abre só enquanto fala. Entre uma fala e outra, quieto: quem se mexe sem motivo distrai da conta.
+- **Referência antes:** três personagens que explicam em desenho 2D (como o balão nasce da boca, para onde o personagem olha, quanto tempo a fala fica) e dois vídeos de camaleão de verdade (olho, mão, língua).
+- **Sem som**, sem pausa, com "Assistir de novo"; "reduzir movimento" mostra a figura final com a última fala.
+- **Prova de sim ou não:** quem vê só o vídeo, sem o texto da página, diz de onde saiu cada número da conta e responde "quem explicou?" com "o camaleão".
+- Só nesta cena por enquanto. Se tiver Aprovo, a coordenação pergunta ao dono se ele explica também as outras.
+
+## Rodada 6 (30/12/2026, 21h43): o camaleão é o professor das cenas (Designer — animações da Revisão)
+**O dono, em `rev-desenho-carros-2` (Peço mudanças):** "Eu quero que o camaleao explique m. Voce precisa estudar forma de colocar no mapa explicando de forma natural e original do app."
+**E em `rev-desenho-caixa-2` (Aprovo), 16 minutos antes:** "Eu quero que o camaleao explique"
+
+**E em `rev-desenho-media-2` (Aprovo), 21h59:** "O camaleao precisa explicar tudo anpartir de agora". Vale para toda animação que ensina; a média aprovada vai ao ar e ganha o camaleão junto com as outras.
+
+**Leitura da coordenação.** Pediu a mesma coisa em duas cenas: não é um enfeite numa delas, é o jeito de o Aprendice ensinar. "No mapa" é dentro do desenho (a estrada, a régua, o gráfico), e não ao lado, como um apresentador num canto. "Natural": ele faz o que um camaleão faz. "Original do app": ninguém mais explica assim, e quem vê reconhece o Aprendice. Isto substitui a parte B da Rodada 5 e vale para a regra "objeto só entra quando o problema fala dele": o camaleão não é objeto, é quem ensina.
+
+**Antes de desenhar, estude** `docs/mascote/README.md` e `docs/mascote/direcao-de-movimento.md` (ramo `claude/compassionate-galileo-r6foxn`): é a ficha do personagem, com o que o dono já decidiu. Dali valem: no chão, sem lápis nem objeto; só gestos do animal; olho antes da cabeça, cabeça antes do corpo; pequeno (ele reclamou do tamanho: 140 px ou menos ao lado de conteúdo); nunca cobre conteúdo. Depois, três referências de personagem que ensina **dentro** do diagrama, com o que cada uma ensina a você, e dois vídeos do animal andando num galho.
+
+**O jeito dele de explicar (ponto de partida; melhore com o estudo).** Quatro gestos que só um camaleão tem, cada um com um significado que não muda de uma cena para outra:
+1. **Muda de cor para dizer de quem está falando.** Fala do carro azul, a pele fica azul; do laranja, laranja; do total, volta ao verde dele. O aluno liga a fala ao desenho sem precisar de seta. É o gesto mais original que ele tem.
+2. **Anda pelo desenho, com os pés nele.** Na régua dos 300 km, na linha do eixo, na borda da mesa: ele vai até a parte de que fala e agarra ali. Não flutua nem aparece do nada.
+3. **Leva o número com a língua.** O número que hoje viaja sozinho do desenho para a conta vai grudado na ponta da língua. Vale a regra: nada se mexe sozinho.
+4. **Um olho no aluno, outro no número.** Os olhos dele giram separados: é natural dele, e diz ao aluno para onde olhar.
+A fala é escrita à mão, sai dele (rabinho curto até a boca), uma ideia por vez, e ensina a conta. A boca só abre enquanto fala. Entre as falas, quieto.
+
+**Nos carros:** ele está na régua embaixo da estrada. A cada hora, percorre um pedaço azul (60) ou laranja (90) e muda de cor junto; quando os carros se encontram, ele está no ponto do encontro; leva o 60, o 90 e o 300 para a equação. A conta e o "2 horas" continuam sendo as maiores letras, e o carro continua sendo do problema: o camaleão não toma o lugar dele. **Na caixa:** os mesmos quatro gestos; ele já tira as bolas com a língua.
+
+**Prova de sim ou não**
+1. Quem vê só o vídeo diz de onde saiu cada número, e responde "quem explicou?" com "o camaleão".
+2. Tampe a fala: pela cor e pelo lugar dele, dá para saber de que carro ele está falando?
+3. Tire o camaleão: a explicação perde alguma coisa? Se não perde, ele está enfeitando.
+4. Borrão: a resposta e a conta ainda ganham dele.
+5. Ele nunca cobre número, carro nem conta, e nada passa por cima da fala.
+6. Troque a cabeça dele pela de outro bicho: a cena ainda funcionaria igual? Se sim, falta originalidade.
+
+**Entrega:** primeiro os carros, com uma versão decidida, e a caixa com o mesmo jeito, na mesma aba (`rev-camaleao-carros` e `rev-camaleao-caixa`). Título e no máximo 2 frases. Teto: 30 créditos. Se tiver Aprovo, vira o molde de todas as cenas.
+

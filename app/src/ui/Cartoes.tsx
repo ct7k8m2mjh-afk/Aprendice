@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import type { Completar, Flashcard, MateriaId } from '../dados/tipos';
 import { confereCompletarDet, criaCorretor, type Correcao, type Veredito } from '../logica/correcao';
 import type { Grafia } from '../logica/grafia';
-import { agendaDe, quandoVolta } from '../logica/revisao';
+import { agendaDe, quandoVolta, quandoVoltaTreino } from '../logica/revisao';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { EH_PREVIA, urlFlashImg } from '../dados/conteudo';
 import { MATERIAS, materia as infoMateria } from '../dados/materias';
@@ -16,6 +16,7 @@ import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { partesFracao } from '../logica/fracao';
 import { Protecao } from './Protecao';
+import { seguraEnter } from './comum';
 
 export type Nota = 'a' | 'q' | 'e';
 
@@ -74,11 +75,25 @@ export function BotoesNota({ aoNotar, sugestao, rec, foca }: { aoNotar: (n: Nota
       scrollBy({ top: Math.max(0, Math.min(falta, max)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   }, [foca]);
+  // Enter fora de botão (o aluno clicou na frase já corrigida ou no fundo) segue com a nota sugerida, como no flashcard. O
+  // Enter que corrigiu não passa daqui: ele chega com o padrão já impedido, e a tecla segurada (repeat) não conta
+  useEffect(() => {
+    if (!foca) return;
+    const f = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.repeat || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const alvo = e.target as HTMLElement | null;
+      if (alvo?.closest?.('button, a, summary, textarea, input:not([readonly]), [role="button"]') || document.querySelector('[aria-modal="true"]')) return;
+      e.preventDefault();
+      grupo.current?.querySelector<HTMLButtonElement>('.nota.sugerida')?.click();
+    };
+    addEventListener('keydown', f);
+    return () => removeEventListener('keydown', f);
+  }, [foca]);
   return (
     <div className="notas" role="group" aria-label="Como foi" ref={grupo}>
       <span className="fraco">Como foi?</span>
       {([['e', 'Errei', 1], ['q', 'Quase', 2], ['a', 'Acertei', 3]] as [Nota, string, number][]).map(([n, t, k]) => (
-        <button key={n} className={'nota n-' + n + (sugestao === n ? ' sugerida' : '')} onClick={() => aoNotar(n)}>
+        <button key={n} className={'nota n-' + n + (sugestao === n ? ' sugerida' : '')} onClick={() => aoNotar(n)} onKeyDown={seguraEnter}>
           <b>{t}</b>{sugestao === n && <i className="nota-sug">sugerido</i>}<small>{quandoVolta(rec, n, Date.now(), agendaDe(pegaEstado()))}</small><kbd>{k}</kbd>
         </button>
       ))}
@@ -427,11 +442,54 @@ export function ajustaFaixa(art: HTMLElement) {
   faixa.style.setProperty('--fk', String(+(fk * Math.max(0.5, (nat - falta) / nat)).toFixed(4)));
 }
 
+const varsCm = (cm: CorCartao, s = '', v?: Veredito): Record<string, string> => ({
+  ['--fc-bg' + s]: cm.fundo, ['--fc-tx' + s]: cm.texto, ['--fc-fraco' + s]: cm.fraco,
+  ['--fc-faixa' + s]: cm.faixa, ['--fc-faixa-tx' + s]: cm.faixaTx, ['--fc-faixa-fraco' + s]: cm.faixaFraco, ['--fc-campo' + s]: cm.campo, ['--fc-campo-ph' + s]: cm.campoPh,
+  ['--fc-acao' + s]: cm.acao, ['--fc-acao-tx' + s]: cm.acaoTx,
+  // a letra que faltou e o aviso num tom da própria matéria (uma cor só no cartão: dono, 18/12/2026)
+  ['--fc-grafia' + s]: cm.letra,
+  ...(cm.nome ? { ['--fc-nome' + s]: cm.nome } : {}),
+  ...(cm.traco ? { ['--fc-traco' + s]: cm.traco } : {}),
+  ...(v ? { ['--vk' + s]: cm.texto, ['--vf' + s]: cm.res[v].f, ['--vr' + s]: cm.res[v].f, ['--fc-ic' + s]: cm.res[v].ic, ['--fc-icg' + s]: cm.res[v].icg } : {}),
+});
+/** As cores do cartão de uma matéria (v = o resultado, só na correção), nos dois temas. O cartão num tom suave da cor da
+ *  matéria, um para cada tema (aprovado pelo dono em 21/12/2026; logica/corCartao.ts, corSuave); o CSS (.fcard-tom)
+ *  escolhe o do tema aberto. No cartão novo (22/12/2026, flash-cartao-foco), o tom forte e a caixa de resposta. */
+export function coresCartao(m: MateriaId, v?: Veredito): CSSProperties {
+  const p = (infoMateria(m) || MATERIAS[0]).paleta, principal = principalSuave(m, p.principal), bt = botaoNaFolha(principal);
+  return { ...varsCm(corSuave(principal, p.fundoClaro, p.fundoEscuro, 'forte', 'claro', m), '-c', v), ...varsCm(corSuave(principal, p.fundoClaro, p.fundoEscuro, 'forte', 'escuro', m), '-e', v),
+    '--fc-cx-bg-c': bt.c.bg, '--fc-cx-tx-c': bt.c.tx, '--fc-cx-bg-e': bt.e.bg, '--fc-cx-tx-e': bt.e.tx } as CSSProperties;
+}
+/** As cartas em leque atrás do cartão (aprovado pelo dono em 22/12/2026, flash-leque): cada uma no tom forte da matéria de
+ *  um dos próximos 3 cartões. */
+export function Leque({ ms, anda = false }: { ms: MateriaId[]; anda?: boolean }) {
+  return (
+    <div className={'fcard-leque' + (anda ? ' fcard-leque-anda' : '')} aria-hidden>
+      {ms.slice(0, 3).map((m, k) => {
+        const p = (infoMateria(m) || MATERIAS[0]).paleta, pp = principalSuave(m, p.principal);
+        return <i key={k} className={'fcard-lq fcard-lq-' + (k + 1)} style={{ '--k-c': corSuave(pp, p.fundoClaro, p.fundoEscuro, 'forte', 'claro', m).fundo, '--k-e': corSuave(pp, p.fundoClaro, p.fundoEscuro, 'forte', 'escuro', m).fundo } as CSSProperties} />;
+      })}
+    </div>
+  );
+}
+
+/** A pergunta em linhas equilibradas (ajustaPergunta). A de 5 linhas ou mais, e a que nenhuma quebra boa serve (sobraria uma
+ *  palavra sozinha na última linha), desce um degrau de tamanho (fcard-perg-longa) e é medida de novo. Com o cartão reto:
+ *  medida no giro da chegada, nenhuma quebra conferia e a pergunta saía sempre no degrau menor. */
+export function acertaPergunta(cartao: HTMLElement, perg: HTMLElement) {
+  semGiro(cartao, () => {
+    perg.classList.remove('fcard-perg-longa');
+    const boa = ajustaPergunta(perg);
+    const cs = getComputedStyle(perg), lh = parseFloat(cs.lineHeight) || 0;
+    if (lh && (!boa || (perg.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0)) / lh >= 4.5)) { perg.classList.add('fcard-perg-longa'); ajustaPergunta(perg); }
+  });
+}
+
 /** Embaixo da pergunta, na frente: a figura do cartão com imagem (faz parte da pergunta, inteira, sem recorte) ou o
  *  desenho 2D do cartão (sem fundo, direto sobre a cor do cartão; na entrada, revelado por uma caneta). Cartão sem
  *  nenhum dos dois (ou a imagem do desenho falhou): nada, e a pergunta fica sozinha (nunca uma faixa vazia nem a arte
  *  da matéria). Na correção, nada (a resposta é o foco). */
-function Palco({ m, c, parado }: { m: MateriaId; c: Flashcard; /** na correção: o desenho já pronto, sem a caneta */ parado?: boolean }) {
+export function Palco({ m, c, parado, escala }: { m: MateriaId; c: Flashcard; /** na correção: o desenho já pronto, sem a caneta */ parado?: boolean; /** no cartão encolhido dos botões */ escala?: number }) {
   const fig = c.img && !EH_PREVIA ? urlFlashImg(m, c.img) : null;
   const d2 = fig ? undefined : DESENHOS_2D[c.id];
   const dados2 = useDesenho2D(d2 ? c.id : null);
@@ -445,7 +503,7 @@ function Palco({ m, c, parado }: { m: MateriaId; c: Flashcard; /** na correção
   if (!d2 || dados2 === null) return null;
   return (
     <figure className="fcard-faixa fcard-2d" aria-hidden={!dados2 || undefined}>
-      {dados2 && <Desenho2D key={dados2.src} dados={dados2} alt={d2.alt} anima={!parado && !reduzMovimento() && !document.documentElement.classList.contains('bar-vai')} semente={c.id} />}
+      {dados2 && <Desenho2D key={dados2.src} dados={dados2} alt={d2.alt} anima={!parado && !reduzMovimento() && !document.documentElement.classList.contains('bar-vai')} semente={c.id} escala={escala} />}
     </figure>
   );
 }
@@ -468,7 +526,7 @@ function origemDaPista(b: HTMLElement): OrigemPista | null {
 
 /** Flashcard: pergunta curta, resposta de uma palavra; o site corrige na hora (aceita acento ou letra trocada, com aviso)
  *  e o aluno pode discordar da nota. */
-function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0, rotuloProximo = 'Próximo cartão', semLinha = false }: {
+function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0, rotuloProximo = 'Próximo cartão', semLinha = false, treino = false }: {
   m: MateriaId; c: Flashcard; todos: Flashcard[];
   /** dicionário da matéria (sinônimos e formas): entra no corretor */ dic?: { termo?: string; formas?: string[] }[];
   aoNotar: (n: Nota, origem: string) => void;
@@ -477,6 +535,8 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
   proximos?: ProximoNaPilha[]; resto?: number;
   /** a aba Flashcards mostra o próximo e a quantidade na barra do pé da tela: aqui a linha embaixo do cartão não aparece */
   semLinha?: boolean;
+  /** treino extra, com tudo em dia: acertar antes da hora não muda a data (logica/revisao.ts) */
+  treino?: boolean;
   /** o nome (aria-label) do botão da seta depois de responder: "Próximo cartão" na aba Flashcards; no Treino geral o que
    *  vem pode não ser cartão */
   rotuloProximo?: string;
@@ -520,7 +580,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
   const grafia = cor?.grafia && cor.grafia.tipos.length ? cor.grafia : undefined;
   const certa = grafia ? grafia.certa : c.verso;
   const rec = s.flash[c.id];
-  const volta = (n: Nota) => quandoVolta(rec, n, Date.now(), agendaDe(pegaEstado()));
+  const volta = (n: Nota) => (treino ? quandoVoltaTreino : quandoVolta)(rec, n, Date.now(), agendaDe(pegaEstado()));
   const g = s.flg[c.id]?.g;
   const vota = (x: 1 | -1) => atualizaMateria(m, (st) => ({ ...st, flg: { ...st.flg, [c.id]: { g: x, tipo: c.tipo || (c.img ? 'imagem' : 'conceito'), mod: c.mod, ts: Date.now() } } }));
 
@@ -635,18 +695,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
     let larg = -1;
     const f = (forca = false) => {
       const w = perg.clientWidth;
-      if (forca || w !== larg) {
-        larg = w;
-        // pergunta de 5 linhas ou mais desce um degrau de tamanho (fcard-perg-longa) e é medida de novo
-        // e a pergunta em que nenhuma quebra boa coube (sobraria uma palavra sozinha na última linha) também
-        // (com o cartão reto: medida no giro da chegada, nenhuma quebra conferia e a pergunta saía sempre no degrau menor)
-        semGiro(el, () => {
-          perg.classList.remove('fcard-perg-longa');
-          const boa = ajustaPergunta(perg);
-          const cs = getComputedStyle(perg), lh = parseFloat(cs.lineHeight) || 0;
-          if (lh && (!boa || (perg.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0)) / lh >= 4.5)) { perg.classList.add('fcard-perg-longa'); ajustaPergunta(perg); }
-        });
-      }
+      if (forca || w !== larg) { larg = w; acertaPergunta(el, perg); }
       if (temFaixa) ajustaFaixa(el);
     };
     f();
@@ -681,7 +730,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const alvo = e.target as HTMLElement | null;
       if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA' || alvo.isContentEditable)) return;
-      if (e.key === 'Enter' && (!alvo || !alvo.closest('button, a, [role="button"]'))) { e.preventDefault(); proximo(); }
+      if (e.key === 'Enter' && !e.repeat && (!alvo || !alvo.closest('button, a, [role="button"]'))) { e.preventDefault(); proximo(); }
     };
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
@@ -692,41 +741,14 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
     : '';
   const tam = tamanhoPalavra(certa);
   const info = infoMateria(m) || MATERIAS[0];
-  const varsCm = (cm: CorCartao, s = ''): Record<string, string> => ({
-    ['--fc-bg' + s]: cm.fundo, ['--fc-tx' + s]: cm.texto, ['--fc-fraco' + s]: cm.fraco,
-    ['--fc-faixa' + s]: cm.faixa, ['--fc-faixa-tx' + s]: cm.faixaTx, ['--fc-faixa-fraco' + s]: cm.faixaFraco, ['--fc-campo' + s]: cm.campo, ['--fc-campo-ph' + s]: cm.campoPh,
-    ['--fc-acao' + s]: cm.acao, ['--fc-acao-tx' + s]: cm.acaoTx,
-    // a letra que faltou e o aviso num tom da própria matéria (uma cor só no cartão: dono, 18/12/2026)
-    ['--fc-grafia' + s]: cm.letra,
-    ...(cm.nome ? { ['--fc-nome' + s]: cm.nome } : {}),
-    ...(cm.traco ? { ['--fc-traco' + s]: cm.traco } : {}),
-    ...(fase === 'verso' ? { ['--vk' + s]: cm.texto, ['--vf' + s]: cm.res[v].f, ['--vr' + s]: cm.res[v].f, ['--fc-ic' + s]: cm.res[v].ic, ['--fc-icg' + s]: cm.res[v].icg } : {}),
-  });
-  const p = info.paleta;
-  // o cartão num tom suave da cor da matéria, um para cada tema (aprovado pelo dono em 21/12/2026, com o nome da matéria
-  // no canto; logica/corCartao.ts, corSuave); o CSS (.fcard-tom) escolhe o do tema aberto
-  const principal = principalSuave(m, p.principal);
-  // o cartão novo (aprovado pelo dono em 22/12/2026, flash-cartao-foco): tom forte da matéria e a caixa de resposta
-  const bt = botaoNaFolha(principal);
-  const estiloCm = { ...varsCm(corSuave(principal, p.fundoClaro, p.fundoEscuro, 'forte', 'claro', m), '-c'), ...varsCm(corSuave(principal, p.fundoClaro, p.fundoEscuro, 'forte', 'escuro', m), '-e'),
-    '--fc-cx-bg-c': bt.c.bg, '--fc-cx-tx-c': bt.c.tx, '--fc-cx-bg-e': bt.e.bg, '--fc-cx-tx-e': bt.e.tx } as CSSProperties;
+  const estiloCm = coresCartao(m, fase === 'verso' ? v : undefined);
   const palavra = <p ref={palRef} className={'fcard-pal fcard-pal-' + tam} lang="pt-BR"><span className="fcard-pal-in"><PalavraCerta texto={certa} grafia={grafia} /></span></p>;
   const prox0 = proximos.length ? infoMateria(proximos[0].m) : undefined;
-  // as cartas em leque atrás do cartão (aprovado pelo dono em 22/12/2026, flash-leque): cada uma no tom forte da
-  // matéria de um dos próximos 3 cartões
-  const leque = proximos.slice(0, 3).map((x) => {
-    const pi = (infoMateria(x.m) || MATERIAS[0]).paleta, pp = principalSuave(x.m, pi.principal);
-    return { '--k-c': corSuave(pp, pi.fundoClaro, pi.fundoEscuro, 'forte', 'claro', x.m).fundo, '--k-e': corSuave(pp, pi.fundoClaro, pi.fundoEscuro, 'forte', 'escuro', x.m).fundo } as CSSProperties;
-  });
 
   return (
     <div className={'fcard-area' + (saindo ? ' fcard-saindo' : '')}>
       <div className={'fcard-mesa' + (proximos.length ? ' fcard-mesa-leque' : ' fcard-sem-pilha' + (lista ? ' fcard-ultimo' : ''))}>
-        {leque.length > 0 && (
-          <div key={'lq-' + c.id} className={'fcard-leque' + (chegada === 'sobe' ? ' fcard-leque-anda' : '')} aria-hidden>
-            {leque.map((st, k) => <i key={k} className={'fcard-lq fcard-lq-' + (k + 1)} style={st} />)}
-          </div>
-        )}
+        {proximos.length > 0 && <Leque key={'lq-' + c.id} ms={proximos.map((x) => x.m)} anda={chegada === 'sobe'} />}
         <article ref={art} aria-labelledby={'fcard-p-' + c.id}
           className={'fcard fcard-tom fcard-com-nome fcard-n' + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente' + (pista ? ' fcard-com-pista' : '')) + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
           style={estiloCm}
@@ -784,7 +806,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
               <div className="fcard-palrow">
                 {palavra}
                 <div className="fcard-pxw">
-                  <button type="button" ref={prox} className="fcard-px" aria-keyshortcuts="Enter" aria-label={rotuloProximo} onClick={proximo}
+                  <button type="button" ref={prox} className="fcard-px" aria-keyshortcuts="Enter" aria-label={rotuloProximo} onClick={proximo} onKeyDown={seguraEnter}
                     onMouseEnter={(e) => redesenhaSeta(e.currentTarget)} onFocus={(e) => redesenhaSeta(e.currentTarget)}>
                     <svg viewBox="0 0 64 64" aria-hidden focusable="false">
                       <circle className="fcard-px-anel" cx={32} cy={32} r={31} pathLength={1} />
@@ -852,7 +874,7 @@ function CompletarCartao({ m, c, aoNotar }: { m: MateriaId; c: Completar; aoNota
         {comFracoes(a)}
         <input ref={inp} className={'cz-in' + (ver ? (ver === 'certo' ? ' ok' : ver === 'quase' ? ' qs' : ' er') : '')} style={{ width: `${larg}ch` }}
           value={resp} readOnly={!!ver} onChange={(e) => setResp(e.target.value)} aria-label="Palavra que falta"
-          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (!ver) corrigir(); } }} />
+          onKeyDown={(e) => { if (e.key === 'Enter' && !ver) { e.preventDefault(); corrigir(); } }} />
         {b !== undefined && comFracoes(b)}
       </p>
       {!ver && (
@@ -869,7 +891,8 @@ function CompletarCartao({ m, c, aoNotar }: { m: MateriaId; c: Completar; aoNota
             <p>A palavra é <b>{grafia ? <PalavraCerta texto={grafia.certa} grafia={grafia} /> : c.resp}</b>{(() => { const outras = (c.aceita || []).filter((x) => x.trim().toLowerCase() !== c.resp.trim().toLowerCase()); return outras.length ? ` (também vale: ${outras.join(', ')})` : ''; })()}.</p>
           </div>
           <Gosto m={m} id={c.id} tipo="completar" mod={c.mod} />
-          <BotoesNota aoNotar={(n) => aoNotar(n, naoSei ? 'nao-sei' : 'local')} sugestao={ver === 'certo' ? 'a' : ver === 'quase' ? 'q' : 'e'} rec={s.flash[c.id]} />
+          {/* foca: o foco vai à nota sugerida, e Enter confirma e avança (30/12/2026: sem isso, o Enter não fazia nada) */}
+          <BotoesNota foca aoNotar={(n) => aoNotar(n, naoSei ? 'nao-sei' : 'local')} sugestao={ver === 'certo' ? 'a' : ver === 'quase' ? 'q' : 'e'} rec={s.flash[c.id]} />
         </div>
       )}
     </article>

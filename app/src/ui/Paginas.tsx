@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import { Icone } from './Icone';
+import { seguraEnter } from './comum';
 
 /**
  * Correção em partes (dono, 02/12/2026): no computador, a resolução cabe inteira no painel da direita, sem rolagem.
@@ -49,7 +50,11 @@ export function janela(total: number, atual: number): [number, number] {
   return [ini, Math.min(total, ini + BOLINHAS) - 1];
 }
 
-export function Paginas({ pecas, fim, inicio, chave }: { pecas: Peca[]; fim: ReactNode;
+/** O que o botão de avançar faz agora, para o Enter da tela da questão: ir à parte seguinte; null na última parte, quando o
+ *  botão já é o da próxima questão (`fim`). */
+export type AvancaParte = MutableRefObject<(() => void) | null>;
+
+export function Paginas({ pecas, fim, inicio, chave, avanca }: { pecas: Peca[]; fim: ReactNode; avanca?: AvancaParte;
   /** botão à esquerda na última parte quando só há uma (questão anterior) */ inicio?: ReactNode;
   /** muda a cada questão: volta à primeira parte */ chave: string }) {
   const corpo = useRef<HTMLDivElement>(null);
@@ -82,6 +87,11 @@ export function Paginas({ pecas, fim, inicio, chave }: { pecas: Peca[]; fim: Rea
   const total = pags?.length || 1;
   const atual = Math.min(pag, total - 1);
   const vai = (k: number) => { setPag(k); const lc = corpo.current?.closest('.q-lado-corpo'); if (lc) { lc.scrollTop = 0; lc.scrollLeft = 0; } corpo.current?.querySelector<HTMLElement>('.pg-pagina')?.scrollTo?.({ top: 0 }); };
+  useLayoutEffect(() => {
+    if (!avanca) return;
+    avanca.current = atual < total - 1 ? () => vai(atual + 1) : null;
+    return () => { avanca.current = null; };
+  });
   // ao trocar de questão, `pags` ainda é o da questão anterior até o próximo cálculo: ignora índices que não existem mais
   const daPagina = pags ? (pags[atual] || []).map((i) => pecas[i]).filter(Boolean) : [];
   const [de, ate] = janela(total, atual);
@@ -102,7 +112,7 @@ export function Paginas({ pecas, fim, inicio, chave }: { pecas: Peca[]; fim: Rea
       </div>
       <nav className="pg-pe" aria-label="Partes da resolução">
         {atual > 0
-          ? <button type="button" className="btn sec" onClick={() => vai(atual - 1)}><Icone nome="esquerda" /> Anterior</button>
+          ? <button type="button" className="btn sec" onClick={() => vai(atual - 1)} onKeyDown={seguraEnter}><Icone nome="esquerda" /> Anterior</button>
           : inicio ?? <span />}
         {total > 1 ? (
           <span className="pg-pontos">
@@ -116,7 +126,7 @@ export function Paginas({ pecas, fim, inicio, chave }: { pecas: Peca[]; fim: Rea
           </span>
         ) : <span />}
         {atual < total - 1
-          ? <button type="button" className="btn" onClick={() => vai(atual + 1)}>{rotuloParte(pecas[pags?.[atual + 1]?.[0] ?? -1]?.id)} <Icone nome="direita" /></button>
+          ? <button type="button" className="btn" onClick={() => vai(atual + 1)} onKeyDown={seguraEnter}>{rotuloParte(pecas[pags?.[atual + 1]?.[0] ?? -1]?.id)} <Icone nome="direita" /></button>
           : fim}
       </nav>
     </div>

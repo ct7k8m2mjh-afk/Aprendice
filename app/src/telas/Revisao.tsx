@@ -4,6 +4,7 @@ import { MATERIAS_ATIVAS, nomeMateria } from '../dados/materias';
 import type { MateriaId } from '../dados/tipos';
 import { useEstado } from '../estado/loja';
 import { filaRetirada, questoesVencidas, resumoMateria } from '../logica/estatisticas';
+import { feita } from '../logica/respostas';
 import { agendaDe, filaDe, emDias, DIA, iniDia, SAIDA } from '../logica/revisao';
 import { AgendaRevisao } from '../ui/revisao/AgendaRevisao';
 import { PainelDominio } from '../ui/revisao/PainelDominio';
@@ -12,6 +13,7 @@ import { Icone, type NomeIcone } from '../ui/Icone';
 import { areasDe, rotaMateria } from '../logica/materiaInteira';
 import { estadoMateriaVazio } from '../estado/tipos';
 import { revisoesVencidas } from '../logica/cicloRevisao';
+import { linkFlash } from '../logica/sessaoFlash';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { conceitoMarcada } from '../logica/escada';
 import { FiltroRegiaoChips, defineFiltroRegiao, useRegiao } from '../ui/FiltroRegiao';
@@ -182,7 +184,7 @@ function RevisaoComDados() {
             const x = porMat.find((y) => y.mc.id === m.id);
             if (!x || !(x.mc.conteudo.flash.length + x.mc.conteudo.flashImg.length)) return null;
             return (
-              <Link key={m.id} to={`/m/${m.id}/flashcards`} className={`cartao-obj m-${m.id}`}>
+              <Link key={m.id} to={linkFlash(m.id)} className={`cartao-obj m-${m.id}`}>
                 <span className="mini"><Icone nome="cartas" /></span>
                 <span><b>{m.nome}</b><small>{x.r.flashVencidos ? plural(x.r.flashVencidos, 'cartão para hoje', 'cartões para hoje') : 'Nada para hoje'} · {x.r.flashNovos} novos</small></span>
                 <Icone nome="direita" />
@@ -215,7 +217,7 @@ function RevisaoComDados() {
             return (
               <Link key={q.id} to={`/m/${mc.id}/q/${q.id}?ctx=escada`} className={`linha-lista m-${mc.id}`}>
                 <span className="mini"><Icone nome="marcador" /></span>
-                <span><span className="tit" style={{ fontSize: 15 }}>{fonteDaQuestao(q)}</span><br /><span className="det">{[nomeMateria(mc.id), conceitoMarcada(q, !!s.q[q.id]?.tent.length), f ? `volta ${emDias(f.vence)}` : ''].filter(Boolean).join(' · ')}</span></span>
+                <span><span className="tit" style={{ fontSize: 15 }}>{fonteDaQuestao(q)}</span><br /><span className="det">{[nomeMateria(mc.id), conceitoMarcada(q, feita(s.q[q.id])), f ? `volta ${emDias(f.vence)}` : ''].filter(Boolean).join(' · ')}</span></span>
                 <Icone nome="direita" />
               </Link>
             );

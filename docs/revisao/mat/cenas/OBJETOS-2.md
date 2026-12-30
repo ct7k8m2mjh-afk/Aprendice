@@ -37,14 +37,26 @@ aparece, e na escura solta o contorno sem pesar no quadro.
 
 Peças em `pecas/<cena>/` (pedidos, brutos e o programa que recorta). O que segue abaixo do traço é a lista antiga, de antes do vaso; vale esta.
 
-**A caixa** (G20, página 2)
+**A caixa** (G20, página 2), refeita em 30/12/2026 depois da resposta do dono: "Coloque um mascote camaleao fazendo isso. Pode fazer ele de
+forma simples e depois nos aprimoramos." A mão saiu; quem tira as bolas é o mascote do Aprendice, em 2D (`pecas/camaleao/`).
+
+*A sequência, na ordem da vida* (a cena segue esta lista; está em `figuras/bote.mjs`):
+1. O camaleão está no galho, com os pés presos e a cauda enrolada. O olho vira para a caixa e a cabeça acompanha.
+2. Ele fecha o olho: sorteio é sem olhar.
+3. Abre a boca e a língua sai num estalo até uma bola.
+4. A língua volta mais devagar, com a bola grudada na ponta. Quando a bola passa da borda, o número de bolas da caixa muda.
+5. A bola balança, pendurada na boca, e ele abaixa a cabeça.
+6. Ele solta: a bola cai na bandeja, quica, rola e para. Ela fica ali.
+7. Ele abre o olho e vê a cor. Enquanto os números viajam para a conta, o olho os acompanha.
+8. Repete com a segunda bola.
+9. Para o outro caso, ele pega as duas da bandeja com a língua, uma por vez, e as solta na caixa; a contagem sobe uma por uma.
+10. Tira duas laranja do mesmo jeito, devolve, e a conta inteira fica na tela.
 
 | Objeto | O que pesquisei | Link | O que tirei dali | Como se mexe |
 |---|---|---|---|---|
-| Caixa de papelão | "caixa de papelao aberta desenho 2d flat contorno" | [busca](https://br.pinterest.com/search/pins/?q=caixa%20de%20papelao%20aberta%20desenho%202d%20flat%20contorno) | abas para fora, miolo mais escuro, parede da frente baixa para as bolas aparecerem | parada; a parede da frente é peça à parte e passa por cima da bola e da mão |
-| Bola | "bola brilhante desenho 2d cartoon contorno" | [busca](https://br.pinterest.com/search/pins/?q=bola%20brilhante%20desenho%202d%20cartoon%20contorno) | um brilho oval em cima à esquerda e uma meia-lua escura embaixo à direita | sai na mão, uma por vez, e volta sozinha para o caso seguinte |
-| Mão | "mao pegando objeto pinca desenho 2d cartoon" | [busca](https://br.pinterest.com/search/pins/?q=mao%20pegando%20objeto%20pinca%20desenho%202d%20cartoon) | mão que vem de cima, com punho, aberta e fechada em volta da bola | desce aberta, fecha, leva, abre, sai de lado e some |
-| Bandeja | "pratinho prato raso desenho 2d flat" | [busca](https://br.pinterest.com/search/pins/?q=pratinho%20prato%20raso%20desenho%202d%20flat) | borda baixa, vista um pouco do alto, larga para duas bolas | parada |
+| Camaleão | o mascote oficial e a direção de movimento dele | `docs/mascote/` | capacete alto com a listra lima, olho em torre âmbar sem branco, faixas, três manchas, cauda em caracol, pés em pinça | cabeça e mandíbula giram, a cauda balança, o olho segue as coisas em saltos, a pálpebra fecha; os pés não saem do galho |
+| Língua | medidas do bote do animal | [estudo](https://pmc.ncbi.nlm.nih.gov/articles/PMC4900812) | cerca de 20 ms para lançar e 330 ms para recolher; ponta gorda que gruda | sai em 70 ms (4 quadros, para dar para ver) e volta em 440 ms |
+| Caixa, bolas e bandeja | as de antes | `pecas/caixa/` | caixa sem as abas dos lados, para a língua passar | a bola fica atrás da parede da caixa e atrás da borda da bandeja |
 
 **O muro** (M02.2, página 1), refeito em 30/12/2026 depois da resposta do dono: "voce precisa fazer as pessoas trocarem de lugar na fila e seguir a
 realidade. O que eu digo sobre realista é voce fazer os movimentos e seguir os movimentos/sequencia de cada dessnhos de acordo com o mundo real".
@@ -71,6 +83,9 @@ realidade. O que eu digo sobre realista é voce fazer os movimentos e seguir os 
 *Como o corpo se mexe:* o tronco com a cabeça é ilustração; pernas e braços são riscados pelo programa no mesmo traço (`pedreiro.mjs`), para dobrarem
 no joelho e no cotovelo. O pé que está no chão fica parado no lugar até o outro pousar, e a mão fica no que ela segura. A agenda de cada um está em
 `obra.mjs`. Folha de poses prontas não serve: trocar de pose faz o pé deslizar.
+
+**Mover e virar x²** (M05.3, página 3): **sem objeto**, desde 30/12/2026, 17h40 ("Eu quero que ensine a equeacao e a resolucao porque voce esta indicando papel
+VEGETAL"?????). Quem ensina é a conta, resolvida linha por linha ao lado do gráfico. A tabela abaixo, do papel vegetal, fica só como registro: não usar.
 
 **O papel vegetal** (M05.3, página 3): o papel ajuda a entender porque a curva anda **sem mudar de forma**, e virar o papel é o que o sinal de menos faz.
 

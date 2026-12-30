@@ -106,8 +106,10 @@ function marcadorRetirada(id: string, sub: string, dif: number): Questao {
 }
 
 const cache = new Map<MateriaId, Promise<MateriaCarregada>>();
+/** as que já chegaram: quem passa de uma matéria a outra (revisão do dia) não vê "carregando" de novo */
+const prontas = new Map<MateriaId, MateriaCarregada>();
 // entrar ou sair do modo administrador monta as matérias de novo (com ou sem o que é oculto para o aluno)
-inscreveAdmin(() => cache.clear());
+inscreveAdmin(() => { cache.clear(); prontas.clear(); });
 /** Print das questões que vieram das provas completas (id -> caminho dentro de conteudo/). */
 const PRINTS_PROVA = new Map<string, string>();
 
@@ -157,13 +159,16 @@ export function carregaMateria(id: MateriaId): Promise<MateriaCarregada> {
       ]);
       return monta(id, banco, conteudo);
     })();
-    cache.set(id, p);
-    p.catch(() => cache.delete(id));
+    const esta = p;
+    cache.set(id, esta);
+    esta.then((x) => { if (cache.get(id) === esta) prontas.set(id, x); }, () => cache.delete(id));
   }
   return p;
 }
 
 const cacheConteudo = new Map<MateriaId, Promise<MateriaConteudo>>();
+/** o que já chegou, para a tela abrir pronta (sem um quadro de "Carregando") quando o arquivo já foi baixado na visita */
+const conteudoPronto = new Map<MateriaId, MateriaConteudo>();
 /** Só o materia.json (temas, flashcards, dicionário), sem o banco de questões: a aba Flashcards junta os cartões das
  *  nove matérias sem baixar os nove bancos. A matéria completa (carregaMateria) usa o mesmo arquivo já baixado. */
 export function carregaConteudoMateria(id: MateriaId): Promise<MateriaConteudo> {
@@ -171,14 +176,14 @@ export function carregaConteudoMateria(id: MateriaId): Promise<MateriaConteudo> 
   if (!p) {
     p = (PREVIA ? pacote().then((pk) => pk.materias[id].materia) : fetch(BASE + id + '/materia.json').then((r) => r.json() as Promise<MateriaConteudo>));
     cacheConteudo.set(id, p);
-    p.catch(() => cacheConteudo.delete(id));
+    p.then((c) => conteudoPronto.set(id, c), () => cacheConteudo.delete(id));
   }
   return p;
 }
 
 /** Os flashcards (e o dicionário) das matérias pedidas; matéria que não abriu fica de fora. */
 export function useConteudoMaterias(ids: MateriaId[] = MATERIAS_COM_CONTEUDO): Partial<Record<MateriaId, MateriaConteudo>> | null {
-  const [d, setD] = useState<Partial<Record<MateriaId, MateriaConteudo>> | null>(null);
+  const [d, setD] = useState<Partial<Record<MateriaId, MateriaConteudo>> | null>(() => (ids.every((id) => conteudoPronto.has(id)) ? Object.fromEntries(ids.map((id) => [id, conteudoPronto.get(id)!])) : null));
   const chave = ids.join(',');
   useEffect(() => {
     let vivo = true;
@@ -238,6 +243,20 @@ export function useQuestaoComTexto(m: MateriaId, q: Questao | undefined): Questa
   return mapa ? comTexto(q, mapa[q.id]) : null;
 }
 
+/** Traz antes da hora a questão que vem a seguir (matéria, texto e print), para ela abrir sem espera. */
+export function adiantaQuestao(m: MateriaId, id: string): void {
+  if (!MATERIAS_COM_CONTEUDO.includes(m)) return;
+  carregaMateria(m).then((mc) => {
+    const q = mc.porId.get(id);
+    if (!q) return;
+    if (q.txt && !PREVIA) void carregaTextos(m, q.sub);
+    adiantaPrint(urlPrint(m, id));
+  }).catch(() => { /* sem rede: a questão carrega quando abrir */ });
+}
+
+/** Baixa um print sem mostrar. */
+export function adiantaPrint(url: string | null | undefined): void { if (url && typeof Image !== 'undefined') new Image().src = url; }
+
 const cacheFig = new Map<MateriaId, Promise<Record<string, Figura[]>>>();
 export function carregaFiguras(m: MateriaId): Promise<Record<string, Figura[]>> {
   let p = cacheFig.get(m);
@@ -290,7 +309,8 @@ export function useMateria(id: MateriaId | null | undefined): MateriaCarregada |
     if (id && MATERIAS_COM_CONTEUDO.includes(id)) carregaMateria(id).then((x) => vivo && setD(x));
     return () => { vivo = false; };
   }, [id, admin]);
-  return d;
+  // ao trocar de matéria na mesma tela, a anterior nunca vale para a nova
+  return (d && d.id === id ? d : id && prontas.get(id)) || null;
 }
 
 export function useTodasMaterias(): MateriaCarregada[] | null {

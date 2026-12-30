@@ -7,13 +7,13 @@ import { feitaHoje, flashVencido } from '../logica/revisao';
 import { RODADA, composicaoRodada, semItensQueSairam } from '../logica/rodadaTreino';
 import { Carregando, cap, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
-import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
+import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, questaoEmTexto, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
 import { CartaoTeoriaView } from './Tema';
 import { ResolucaoView } from '../ui/Resolucao';
 import { CompletarView, FlashcardView, type Nota } from '../ui/Cartoes';
 import { registraTentativa } from './Questao';
 import { esqueceRespostas, marcaRespondida, respostaDaVisita } from '../logica/historico';
-import { notaFlash } from './Flashcards';
+import { notaFlash } from '../estado/notaFlash';
 import type { Letra, MateriaId, Questao } from '../dados/tipos';
 import { estadoMateriaVazio, type SessaoTreino } from '../estado/tipos';
 import { FiltroRegiaoChips, regiaoDoEstado, useRegiao } from '../ui/FiltroRegiao';
@@ -87,7 +87,7 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }:
       if (e.key === 'Enter' && (e.target as HTMLElement)?.closest?.('button:not([role="radio"]), a, summary, [role="button"]')) return;
       if (!revelado && 'ABCDE'.includes(k) && k.length === 1) { if (q.alts[k as Letra] !== undefined || !Object.keys(q.alts).length) setEscolha(k as Letra); }
       // um Enter logo depois de confirmar não pula a correção (mesma espera de 900 ms da tela da questão)
-      else if (e.key === 'Enter') { e.preventDefault(); if (!revelado) confirma(); else if (Date.now() - reveladoEm.current > 900) termina(); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (e.repeat) return; if (!revelado) confirma(); else if (Date.now() - reveladoEm.current > 900) termina(); }
     };
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
@@ -95,19 +95,20 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }:
   const mod = mc.conteudo.modulos.find((x) => x.id === q.modulo);
   const sub = mod?.subs.find((x) => x.id === q.sub);
   const cartoes = (() => { const l = mod?.cartoes.filter((c) => c.sub === q.sub) || []; return l.length ? l : mod?.cartoes || []; })();
+  const emTexto = questaoEmTexto(q, urlPrint(m, q.id));
   return (
     <div className={'q-grade' + (revelado ? ' respondida' : '')}>
       <article className="folha q-cartao">
-        <EnunciadoQuestao m={m} q={q} numero="Questão real" fonteEmBaixo={!urlPrint(m, q.id)} depois={sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>} />
+        <EnunciadoQuestao m={m} q={q} numero="Questão real" fonteEmBaixo={emTexto} depois={sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>} />
         <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
-          aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={!urlPrint(m, q.id)}>
+          aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={emTexto}>
           {!revelado ? (
-            <button className="btn btn-conf" disabled={!escolha} onClick={confirma}>Confirmar resposta</button>
+            <button key="confirma" className="btn btn-conf" disabled={!escolha} onClick={confirma}>Confirmar resposta</button>
           ) : (
-            <button className="btn btn-conf" onClick={termina}>Continuar <Icone nome="direita" /></button>
+            <button key="continua" className="btn btn-conf" onClick={termina}>Continuar <Icone nome="direita" /></button>
           )}
         </RespostaCartao>
-        {!urlPrint(m, q.id) && <LinhaFonte q={q} />}
+        {emTexto && <LinhaFonte q={q} />}
       </article>
       <aside className="folha q-lado" id="q-lado" aria-label="Resolução, teoria e fonte">
         <AbasPainel aba={aba} aoMudar={setAba} />
