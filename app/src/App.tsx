@@ -29,6 +29,7 @@ import { Abertura } from './ui/Abertura';
 import { defineTelaCheia, useTelaCheia } from './ui/telaCheia';
 import { useEffect } from 'react';
 import { useConta } from './estado/sessao';
+import { useTrazSimulados } from './estado/trazSimulados';
 import { Privacidade } from './telas/Privacidade';
 import { NaoEncontrada } from './telas/NaoEncontrada';
 import { MateriaDoTexto } from './ui/Fracao';
@@ -36,6 +37,7 @@ import { MateriaDoTexto } from './ui/Fracao';
 function Rotas() {
   const e = useEstado();
   const loc = useLocation();
+  useTrazSimulados(e.simuladosFeitos);
   // sistema do protótipo: o menu continua visível no estudo e no simulado em andamento; some só na "Tela cheia" escolhida pelo aluno
   const telaCheia = useTelaCheia();
   const estudo = /^\/m\/\w+\/(q|treino|revisao|essencial\/)/.test(loc.pathname) || loc.pathname.includes('/flashcards/sessao') || loc.pathname === '/flashcards' || loc.pathname.startsWith('/simulado/agora') || loc.pathname === '/hoje/sessao';

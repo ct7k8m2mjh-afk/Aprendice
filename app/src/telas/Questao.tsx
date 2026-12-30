@@ -6,6 +6,7 @@ import { useIndiceRevisao, useMateria, useQuestaoComTexto, useResolucoes, type M
 import { materia as infoMateria } from '../dados/materias';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { questoesVencidas } from '../logica/estatisticas';
+import { respostas } from '../logica/respostas';
 import { retirada } from '../estado/migracao';
 import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { ehNivel, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
@@ -232,7 +233,7 @@ export function QuestaoTela() {
   const r = res?.[q.id];
   const textoPista = q.pista || r?.pista;
   const eq = s.q[q.id];
-  const anteriores = (eq?.tent.length || 0) - (revelado ? 1 : 0);
+  const anteriores = respostas(eq).length - (revelado ? 1 : 0);
   const f = filaDe(eq, agendaDe(pegaEstado()));
 
   const nomeMat = infoMateria(m)?.nome || '';

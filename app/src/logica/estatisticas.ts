@@ -2,6 +2,7 @@ import type { EstadoMateria, Estado } from '../estado/tipos';
 import type { MateriaCarregada, MateriaRevisao } from '../dados/conteudo';
 import type { MateriaId, Questao } from '../dados/tipos';
 import { filaDe, flashVencido, iniDia, DIA, SEM_AGENDA, type Agenda, type Fila } from './revisao';
+import { feita, respostas, ultimaResposta } from './respostas';
 
 /** Questões em que o aluno pode ter histórico: as do banco e as de site retiradas sem equivalente (comando 21),
  *  que não aparecem mais mas continuam contando no desempenho (nunca mostrar a lista: use mc.banco para isso). */
@@ -22,7 +23,7 @@ export function filaRetirada(mc: MateriaRevisao, s: EstadoMateria, r: Questao, a
 export interface ResumoMateria {
   total: number;
   feitas: number;
-  acertos: number; // questões cuja última tentativa foi certa
+  acertos: number; // questões cuja última resposta foi certa
   tentativas: number;
   acertoTentativas: number;
   vencidas: number;
@@ -33,12 +34,12 @@ export interface ResumoMateria {
 export function resumoMateria(mc: MateriaCarregada, s: EstadoMateria, agora = Date.now(), ag: Agenda = SEM_AGENDA): ResumoMateria {
   let feitas = 0, acertos = 0, tentativas = 0, acertoTentativas = 0;
   for (const q of comHistorico(mc)) {
-    const eq = s.q[q.id];
-    if (!eq || !eq.tent.length) continue;
+    const t = respostas(s.q[q.id]);
+    if (!t.length) continue;
     feitas++;
-    if (eq.tent[eq.tent.length - 1].ok) acertos++;
-    tentativas += eq.tent.length;
-    acertoTentativas += eq.tent.filter((t) => t.ok).length;
+    if (t[t.length - 1].ok) acertos++;
+    tentativas += t.length;
+    acertoTentativas += t.filter((x) => x.ok).length;
   }
   const vencidas = questoesVencidas(mc, s, agora, ag).length;
   const cartoes = cartoesAtivos(mc, s);
@@ -74,8 +75,8 @@ export function questoesVencidas(mc: MateriaRevisao, s: EstadoMateria, ate = Dat
 
 /** Progresso de uma escada: degraus distintos e quantos já foram acertados. */
 export function progressoEscada(qs: Questao[], s: EstadoMateria) {
-  const feitas = qs.filter((q) => s.q[q.id]?.tent.length).length;
-  const certas = qs.filter((q) => { const t = s.q[q.id]?.tent; return t && t.length && t[t.length - 1].ok; }).length;
+  const feitas = qs.filter((q) => feita(s.q[q.id])).length;
+  const certas = qs.filter((q) => ultimaResposta(s.q[q.id])?.ok).length;
   return { total: qs.length, feitas, certas };
 }
 

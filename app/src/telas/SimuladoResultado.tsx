@@ -5,18 +5,31 @@ import { nomeMateria } from '../dados/materias';
 import { useEstado } from '../estado/loja';
 import { Anel, Barra, Carregando, formataTempo, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
-import { EnunciadoQuestao } from '../ui/QuestaoCartao';
+import { EnunciadoQuestao, RespostaCartao } from '../ui/QuestaoCartao';
 import { useProvaCompleta } from '../dados/provasCompletas';
 import { CabQuestaoSim, grupoDoItem, nomeConteudoDoItem, ordenaGrupos, questaoDoItem } from './SimuladoExec';
 import { ResolucaoView } from '../ui/Resolucao';
 import { NumeroDaProva } from '../logica/numeroProva';
-import { classeCorSimulado, casasDaFolha, posDoItem } from '../logica/simulados';
-import type { MateriaId, Resolucao } from '../dados/tipos';
+import { classeCorSimulado, casasDaFolha, posDoItem, ultimoDaFolha } from '../logica/simulados';
+import { entraramNaRevisao } from '../logica/tentativasSimulado';
+import { useIrmas } from '../dados/irmas';
+import type { Letra, MateriaId, Resolucao } from '../dados/tipos';
+
+const SEM_RISCO: Set<Letra> = new Set();
+const nada = () => {};
+
+/** O que o simulado mandou para a revisão espaçada (o mesmo texto na prova inteira e no simulado por conteúdo). */
+export function fraseDaRevisao(erros: number, naRevisao: number): string {
+  if (!erros) return 'Nenhum erro e nenhuma questão em branco.';
+  if (!naRevisao) return 'Nenhuma questão entrou na sua revisão.';
+  return naRevisao === 1 ? '1 questão entrou na sua revisão (erro ou em branco).' : `${naRevisao.toLocaleString('pt-BR')} questões entraram na sua revisão, entre erros e em branco.`;
+}
 
 export function SimuladoResultado() {
   const { ts } = useParams();
   const e = useEstado();
   const todas = useTodasMaterias();
+  const irmas = useIrmas();
   const f = e.simuladosFeitos.find((x) => String(x.ts) === ts);
   const [aberta, setAberta] = useState<string | null>(null);
   const [filtro, setFiltro] = useState<'todas' | 'erros'>('todas');
@@ -29,6 +42,8 @@ export function SimuladoResultado() {
   const prova = useProvaCompleta(f?.itens[0]?.p);
   // anuladas no lugar delas no gabarito (dono, 16/12/2026): "Anulada" no lugar do número, sem abrir
   const casas = useMemo(() => (f ? casasDaFolha(f.itens, f.itens[0]?.p ? prova : null, f.sid) : []), [f, prova]);
+  // na prova inteira, só as que têm casa no banco entram na revisão (as de Artes ou Educação Física ficam no resultado)
+  const nRev = useMemo(() => (f && todas ? entraramNaRevisao(f.itens, todas, irmas) : 0), [f, todas, irmas]);
   const itAberto = f?.itens.find((x) => x.id === aberta);
   const qqAberta = questaoDoItem(itAberto, prova, todas);
   const qAberta = qqAberta?.q;
@@ -72,9 +87,9 @@ export function SimuladoResultado() {
   }, [comCorrecao]);
 
   if (!f) return <div className="conteudo vazio"><h3>Resultado não encontrado</h3><p>Este simulado não está no seu histórico. Os que você entregou ficam na aba Histórico.</p><Link className="btn sec" to="/simulados?aba=historico">Ver o histórico</Link></div>;
-  if (!todas) return <div className="conteudo"><Carregando /></div>;
+  if (!todas || irmas === undefined) return <div className="conteudo"><Carregando /></div>;
   const pct = f.total ? f.acertos / f.total : 0;
-  const nRev = f.itens.filter((x) => !x.ok).length;
+  const nErros = f.itens.filter((x) => !x.ok).length;
   // prova completa: acertos por matéria contados na hora pelos itens (a classificação da questão, não a área impressa
   // na prova; dono, 27/11/2026), o que corrige também os resultados já salvos
   const gruposBrutos = f.itens[0]?.p
@@ -95,7 +110,7 @@ export function SimuladoResultado() {
         <div>
           <h1>{f.titulo}</h1>
           <p className="miolo num"><span>{f.acertos} de {f.total} certas</span>{'\u00a0· '}<span>{formataTempo(f.seg)}</span>{'\u00a0· '}<span>{new Date(f.ts).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}</span></p>
-          <p className="fraco" style={{ fontSize: 14, marginTop: 6 }}>{f.itens[0]?.p ? 'Selecione uma questão para ver a imagem da prova e o gabarito. A resolução comentada entra depois de aprovada pela banca do Aprendice.' : (nRev === 0 ? 'Nenhum erro e nenhuma questão em branco.' : nRev === 1 ? '1 questão entrou na sua revisão (erro ou em branco).' : `${nRev.toLocaleString('pt-BR')} questões entraram na sua revisão, entre erros e em branco.`)}</p>
+          <p className="fraco" style={{ fontSize: 14, marginTop: 6 }}>{fraseDaRevisao(nErros, nRev)}</p>
         </div>
       </div>
       <section className={'secao' + corMat}>
@@ -112,7 +127,7 @@ export function SimuladoResultado() {
       </section>
       <section className="secao">
         <div className="cab-sec"><h2>Questões</h2>
-          <div className="chips"><button className="chip" aria-pressed={filtro === 'todas'} onClick={() => setFiltro('todas')}>Todas</button><button className="chip" aria-pressed={filtro === 'erros'} onClick={() => setFiltro('erros')}>Só erros ({f.itens.filter((x) => !x.ok).length})</button></div>
+          <div className="chips"><button className="chip" aria-pressed={filtro === 'todas'} onClick={() => setFiltro('todas')}>Todas</button><button className="chip" aria-pressed={filtro === 'erros'} onClick={() => setFiltro('erros')}>Só erros ({nErros})</button></div>
         </div>
         <div className="gabarito-grade">
           {lista.map((x) => x.anulada ? (
@@ -128,13 +143,16 @@ export function SimuladoResultado() {
           <div className={itAberto.m ? `m-${itAberto.m}` : ''} style={{ marginTop: 18 }}>
             <div className="sr-nav" ref={navRef} role="group" aria-label="Passar de uma questão para outra">
               <button type="button" className="btn sec peq" onClick={() => passa(antId)} disabled={!antId} aria-label="Questão anterior" title="Questão anterior (←)"><Icone nome="esquerda" tam={16} /><span>Anterior</span></button>
-              <span className="sr-pos num" aria-live="polite"><b>Questão {posDoItem(casas, f.itens.indexOf(itAberto))}</b> de {casas.length || f.itens.length}</span>
+              <span className="sr-pos num" aria-live="polite"><b>Questão {posDoItem(casas, f.itens.indexOf(itAberto))}</b> de {ultimoDaFolha(casas) || f.itens.length}</span>
               <button type="button" className="btn sec peq" onClick={() => passa(proxId)} disabled={!proxId} aria-label="Próxima questão" title="Próxima questão (→)"><span>Próxima</span><Icone nome="direita" tam={16} /></button>
             </div>
             {/* número no print só na prova inteira (dono, 07/12/2026) */}
             <NumeroDaProva.Provider value={!!itAberto.p}><article className="folha q-cartao"><EnunciadoQuestao q={qAberta} print={qqAberta?.print ?? null} {...(itAberto.p
                 ? { semFonte: true, antes: <CabQuestaoSim n={posDoItem(casas, f.itens.indexOf(itAberto))} grupo={itAberto.m ? nomeMateria(itAberto.m) : grupoDoItem(itAberto)} nome={nomeConteudoDoItem(itAberto, qAberta.sub, todas)} /> }
-                : { numero: grupoDoItem(itAberto) })} /></article></NumeroDaProva.Provider>
+                : { numero: grupoDoItem(itAberto) })} />
+              {/* questão em texto: as alternativas da tela da questão, já corrigidas; no print elas já estão na imagem */}
+              {(!!qAberta.transcricao || !qqAberta?.print) && <RespostaCartao q={qAberta} escolha={itAberto.letra} revelado riscadas={SEM_RISCO} aoEscolher={nada} aoRiscar={nada} mostrarTexto />}
+            </article></NumeroDaProva.Provider>
             <ResolucaoView q={qAberta} r={qAberta.res || res[qAberta.id]} marcada={itAberto.letra} />
           </div>
         )}
@@ -142,8 +160,8 @@ export function SimuladoResultado() {
       <div className="fc-acoes sr-acoes" style={{ marginTop: 28 }}>
         {/* "Refazer erradas" (proposta 2 aprovada pelo dono, 02/12/2026): simulado novo só com as erradas e as em branco;
             some quando não houve erro */}
-        {nRev > 0 && <Link to={`/simulados/refazer/${f.ts}`} className="btn sec sr-refazer">Refazer erradas</Link>}
-        <Link to="/revisao" className="btn sec">Ir para a revisão</Link><Link to={f.itens.some((x) => x.p) ? '/simulados' : '/simulados?aba=conteudo'} className="btn">Outro simulado</Link></div>
+        {nErros > 0 && <Link to={`/simulados/refazer/${f.ts}`} className="btn sec sr-refazer">Refazer erradas</Link>}
+        <Link to="/inicio/revisar" className="btn sec">Ir para a revisão</Link><Link to={f.itens.some((x) => x.p) ? '/simulados' : '/simulados?aba=conteudo'} className="btn">Outro simulado</Link></div>
     </div>
   );
 }

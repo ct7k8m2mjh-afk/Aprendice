@@ -7,6 +7,7 @@ import { CAIXA_CAPA } from '../dados/capas';
 import { MATERIAS, ORDEM_MENU, materia as infoMateria } from '../dados/materias';
 import { useEstado, useMateriaEstado } from '../estado/loja';
 import { progressoEscada, resumoMateria } from '../logica/estatisticas';
+import { feita, ultimaResposta } from '../logica/respostas';
 import { agendaDe, diasEntre, SAIDA, type Agenda } from '../logica/revisao';
 import { resumoErros, type ErroAluno } from '../logica/resumoErros';
 import { folhaErros } from '../logica/folhaErros';
@@ -400,14 +401,14 @@ export function CapaTreinoGeral({ mc, s, conj, aoComecar }: { mc: MateriaCarrega
   const { abc, nAbc, nComp, nFlash } = contaTreino(mc, conj);
   // questões do treino geral na região do aluno (+ ENEM), as mesmas que a rodada sorteia (logica/regiao.ts)
   // contadores da capa do treino geral (protótipo: .ad-tg-n) e a composição de uma rodada (logica/rodadaTreino.ts: 6 questões, 4 frases, 5 flashcards; sem frases e flashcards, mais questões)
-  const feitoAbc = abc.filter((id) => s.q[id]?.tent.length).length;
+  const feitoAbc = abc.filter((id) => feita(s.q[id])).length;
   const feitoComp = mc.conteudo.essencial.completar.filter((c) => s.flash[c.id]).length;
   const feitoFlash = [...mc.conteudo.flash, ...mc.conteudo.flashImg].filter((c) => s.flash[c.id]).length;
   // quantidade de questões só nos conteúdos (CLAUDE.md, vocabulário; revisão 20/11, matérias 1): o contador de questões
   // mostra as feitas e a barra, nunca "x de N"
   // acertos (última resposta certa): quarta linha de cada contador, como no protótipo
   const ultFlashOk = (id: string) => { const h = s.flash[id]?.hist; return !!h?.length && h[h.length - 1].v === 'a'; };
-  const okAbc = abc.filter((id) => { const t = s.q[id]?.tent; return !!t?.length && t[t.length - 1].ok; }).length;
+  const okAbc = abc.filter((id) => ultimaResposta(s.q[id])?.ok).length;
   const okComp = mc.conteudo.essencial.completar.filter((c) => ultFlashOk(c.id)).length;
   const okFlash = [...mc.conteudo.flash, ...mc.conteudo.flashImg].filter((c) => ultFlashOk(c.id)).length;
   const { q: nRq, c: nRc, f: nRf } = composicaoRodada(nAbc, nFlash, nComp), porRodada = nRq + nRc + nRf;

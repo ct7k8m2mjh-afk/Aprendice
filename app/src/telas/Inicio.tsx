@@ -9,6 +9,7 @@ import { useIndiceProvas } from '../dados/provasCompletas';
 import { filaRetirada, progressoEscada, questoesVencidas, atividadeRecente, semana } from '../logica/estatisticas';
 import { desempenhoPeriodo, diasDeConstancia, ondeParouLeve, preparacao } from '../logica/inicio';
 import { destinoDaRevisao } from '../logica/planoEstudos';
+import { feita, respostas } from '../logica/respostas';
 import { catalogoDaQuestao } from '../dados/provas';
 import { metaDoDia } from '../logica/perfil';
 export { metaDoDia };
@@ -40,7 +41,7 @@ export function ondeParou(todas: MateriaCarregada[], e: Estado) {
   const f = filtraRegiao(todasRegioes, regiaoDoEstado(e).conj).l;
   const escada = f.some((x) => x.id === q.id) ? f : todasRegioes;
   const s = e.materias[mc.id]!;
-  const prox = escada.find((x) => !s.q[x.id]?.tent.length) || q;
+  const prox = escada.find((x) => !feita(s.q[x.id])) || q;
   const mod = mc.conteudo.modulos.find((x) => x.id === q.modulo);
   const sub = mod?.subs.find((x) => x.id === q.sub);
   return { m: mc.id, q, prox, escada, mod, sub, prog: progressoEscada(escada, s) };
@@ -121,7 +122,7 @@ const pct = (a: number, n: number) => (n ? Math.round((a / n) * 100) : 0);
 function acertoJanela(e: Estado, ini: number, fim: number): { n: number; a: number } {
   let n = 0, a = 0;
   for (const s of Object.values(e.materias)) if (s) for (const eq of Object.values(s.q)) {
-    const t = eq.tent.filter((x) => x.ts >= ini && x.ts <= fim);
+    const t = respostas(eq).filter((x) => x.ts >= ini && x.ts <= fim);
     if (!t.length) continue;
     n++; if (t[t.length - 1].ok) a++;
   }
