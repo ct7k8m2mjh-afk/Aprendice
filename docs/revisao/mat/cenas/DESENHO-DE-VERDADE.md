@@ -286,6 +286,8 @@ A cena aprovada vai ao ar como está (a coordenação cuida). Em cima dela, a pr
 **O dono, em `rev-desenho-carros-2` (Peço mudanças):** "Eu quero que o camaleao explique m. Voce precisa estudar forma de colocar no mapa explicando de forma natural e original do app."
 **E em `rev-desenho-caixa-2` (Aprovo), 16 minutos antes:** "Eu quero que o camaleao explique"
 
+**E em `rev-desenho-media-2` (Aprovo), 21h59:** "O camaleao precisa explicar tudo anpartir de agora". Vale para toda animação que ensina; a média aprovada vai ao ar e ganha o camaleão junto com as outras.
+
 **Leitura da coordenação.** Pediu a mesma coisa em duas cenas: não é um enfeite numa delas, é o jeito de o Aprendice ensinar. "No mapa" é dentro do desenho (a estrada, a régua, o gráfico), e não ao lado, como um apresentador num canto. "Natural": ele faz o que um camaleão faz. "Original do app": ninguém mais explica assim, e quem vê reconhece o Aprendice. Isto substitui a parte B da Rodada 5 e vale para a regra "objeto só entra quando o problema fala dele": o camaleão não é objeto, é quem ensina.
 
 **Antes de desenhar, estude** `docs/mascote/README.md` e `docs/mascote/direcao-de-movimento.md` (ramo `claude/compassionate-galileo-r6foxn`): é a ficha do personagem, com o que o dono já decidiu. Dali valem: no chão, sem lápis nem objeto; só gestos do animal; olho antes da cabeça, cabeça antes do corpo; pequeno (ele reclamou do tamanho: 140 px ou menos ao lado de conteúdo); nunca cobre conteúdo. Depois, três referências de personagem que ensina **dentro** do diagrama, com o que cada uma ensina a você, e dois vídeos do animal andando num galho.
