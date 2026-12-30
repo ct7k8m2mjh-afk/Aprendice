@@ -83,13 +83,16 @@ export function objetoDe(m: MateriaId, tema?: string): string {
 }
 
 export const urlObjeto = (nome: string) => `${BASE_INICIO}pro/${nome}.webp`;
+/** O mesmo endereço, inteiro, para a máscara do CSS: um url(./…) guardado em variável é resolvido a partir da folha de
+ *  estilo (/assets/), e no site montado a imagem não era achada (30/12/2026: a tarefa feita não ficava verde). */
+export const urlObjetoCss = (nome: string) => (typeof document === 'undefined' ? urlObjeto(nome) : new URL(urlObjeto(nome), document.baseURI).href);
 export const medidasObjeto = (nome: string): [number, number] => MEDIDAS[nome] || [420, 420];
 
 /** O objeto 3D com a sombra por baixo e o sinal de certo, que aparece quando a tarefa é feita. */
 export function Objeto({ nome }: { nome: string }) {
   const [w, h] = medidasObjeto(nome);
   return (
-    <span className="bp-obj" style={{ '--obj': `url(${urlObjeto(nome)})` } as CSSProperties}>
+    <span className="bp-obj" style={{ '--obj': `url("${urlObjetoCss(nome)}")` } as CSSProperties}>
       <img className="bp-so" src={`${BASE_INICIO}pro/s-${nome}.webp`} alt="" draggable={false} />
       <span className="bp-ob"><img src={urlObjeto(nome)} alt="" width={w} height={h} draggable={false} /></span>
       <i className="bp-certo" aria-hidden="true"><IcCerto /></i>
