@@ -78,6 +78,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F11.2 | 73 | 528 | 525 | 73 | 14 de 73 (1ª); 2ª: letras certas em todas, 35 de 59 só com a resolução; 23 tiveram 3ª correção | P10f927ec (UFAM 2023, E) discutível, o dono decide; as demais conferem |
 | F10.7 | 21 | 145 | 145 | 21 | 12 de 21 (1ª); 2ª: letras certas em todas, 8 de 9 só com a resolução; 1 teve 3ª correção | todas conferem |
 | F10.8 | 36 | 258 | 258 | 36 | 4 de 36 (1ª); 2ª: letras certas em todas, 32 de 32 só com a resolução | todas conferem; Pbd5ed9e7 (UFJF 2020, E) confirmado por 2 professores |
+| F11.4 | 61 | 397 | 396 | 61 | 24 de 61 (1ª); 2ª: letras certas em todas, 30 de 37 só com a resolução; 7 tiveram 3ª correção | P98399e41 (UDESC 2024.2, C) suspeito, o dono decide; as demais conferem |
+| F11.6 | 90 | 570 | 564 | 90 | 26 de 90 (1ª); 2ª: letras certas em todas, 61 de 64 só com a resolução; 3 tiveram 3ª correção | todas conferem; P4de453e6 e Pc292916a com ressalva |
 
 ## Para a coordenação
 
@@ -396,6 +398,6 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F11.4 a F11.6 (2ª rodada do leigo), F11.7, F11.8 e F12.2 (professor novo), F11.9 e F12.1 (corretor), F12.3 a F12.5 (professor); no fim: professor novo nos patch3, varrer frações soltas (trabalho/barra.ts), tela, testes
+## CONTINUAR DE: F11.5, F11.7, F11.8 e F12.2 (2ª rodada do leigo), F11.9 e F12.1 (professor novo), F12.2 a F12.5 (corretor); no fim: professor novo nos patch3, varrer frações soltas (trabalho/barra.ts), tela, testes
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
