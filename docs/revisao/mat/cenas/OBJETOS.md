@@ -151,3 +151,44 @@ Peças, pedidos e recortes: `pecas/carros/` e `pecas/media/`. Cenas: `folhas/fig
 
 - **Carros:** cada um na sua faixa, para se cruzarem e não baterem. As rodas giram o que o carro anda. Um relógio dá a volta a cada hora. A barra de 300 km fica embaixo da estrada e se pinta até o para-choque da frente de cada carro. O ponto de encontro não tem marco de km.
 - **Média:** livros vistos com a capa, a lombada e as folhas (só a lombada parecia giz de cera). As pilhas começam na ordem da lista e se arrumam. A moda e a mediana trocam a cor da capa. Os livros mudam de pilha um a um, deixando o contorno, e uma régua pousa em cima das cinco pilhas iguais. O apoio é uma tábua, sem pés.
+
+## Rodada 2: a sequência do mundo real (30/12/2026)
+
+O dono, sobre o muro: "O que eu digo sobre realista é voce fazer os movimentos e seguir os movimentos/sequencia de cada dessnhos de acordo com o mundo real". O traço continua 2D. O que se move segue a vida, nesta ordem.
+
+**Carros** (referência: [por que o carro abaixa a frente ao frear](https://www.theautopian.com/why-your-cars-nose-drops-when-you-brake-and-lifts-when-you-accelerate-and-why-it-matters/))
+
+1. Os dois estão parados, cada um na sua cidade, com motorista.
+2. Arrancam juntos, devagar: a traseira abaixa um pouco. A roda gira só o que o carro anda.
+3. Ganham velocidade e a mantêm; o corpo volta ao nível.
+4. Perto do fim da 1.ª hora, freiam: a luz de trás acende e a frente abaixa.
+5. Param, e o corpo assenta. O relógio marca 1 h; o azul está no km 60, o laranja a 90 km da cidade dele.
+6. Arrancam de novo e fazem a 2.ª hora do mesmo jeito.
+7. Freiam e param frente a frente, cada um na sua pista: km 120, 2 h.
+
+O relógio e a barra andam junto com os carros: em todo quadro a posição é a da conta (60 e 90 km por hora).
+
+**Média** (referência: a [livraria que mudou de endereço com uma corrente humana](https://www.npr.org/2018/10/30/662134671/how-do-you-move-a-bookstore-with-a-human-chain-book-by-book), livro por livro, de mão em mão)
+
+1. Cinco amigos atrás do balcão, cada um com a sua pilha: 7, 2, 6, 2 e 3.
+2. Cada um pega a própria pilha com as duas mãos e anda até o lugar dele, do menor ao maior.
+3. Os dois que têm 2 livros levantam a mão (moda). Depois, o do meio levanta a mão (mediana).
+4. Quem tem mais pega o livro de cima com as duas mãos.
+5. Vira para o vizinho e entrega na mão dele. Se o livro é para alguém mais longe, o vizinho passa adiante, de mão em mão.
+6. Quem precisa põe o livro em cima da própria pilha; o livro assenta.
+7. Um livro de cada vez, cinco vezes, até todos terem 4.
+8. O amigo do meio tira a régua de trás do balcão, com as duas mãos, e a deita em cima das cinco pilhas.
+
+**Prova de quem só viu o vídeo (30/12/2026):** dois agentes, sem ler nada, descreveram as cenas; as duas sequências bateram com as listas acima. O que eles estranharam e foi corrigido: a inclinação do carro não se notava (agora 2° na arrancada e 3,4° na freada); a seta de "Uma hora" cruzava o "km/h" (agora aponta o relógio); na caminhada ninguém segurava a pilha (agora as mãos a seguram e há passo); a régua atravessava os corpos (agora sobe entre a amiga e a pilha); cotovelos na frente do rosto e do vizinho (agora caem para baixo); "Todos juntos" estava longe da soma (agora ao lado).
+
+**Medidas que o teste confere** (`app/src/testes/cena-carros-media.test.ts`): a velocidade do carro nunca volta para trás; a roda rola sem escorregar; a posição é a da conta; todo livro no ar tem mão encostada; cada pilha anda com o dono; há sempre 20 livros.
+
+## Rodada 3: a equação ensina, e as letras diminuem (30/12/2026)
+
+O dono, sobre a cena irmã: "Eu quero que ensine a equeacao e a resolucao" e "ERRO de TAMANHOS DE TEXTOS MUITO GRANDES E IGUAIS [...] nao precisa serGRANDE". O guia é DESENHO-DE-VERDADE.md, "Rodada 3".
+
+**Carros:** depois do encontro, a equação do Exemplo é montada com os números do desenho e resolvida, com os iguais um embaixo do outro: 60t + 90t = 300; 150t = 300; t = 300 sobre 150 = 2 h. Fica na tela até o fim, junto com 60 · 2 = 120 km e 90 · 2 = 180 km.
+
+**Média:** duas linhas que ficam até o fim: 2 + 2 + 3 + 6 + 7 = 20; média = 20 sobre 5 = 4.
+
+**Letras** (peças em `figuras/letras.mjs`, sem mexer no motor), em 1440 × 900: nota 18 e 21; conta à mão 22; nomes e números do desenho 14. A entrelinha da nota (0,82) não mudou. Na folha baixa, o nome e a conta crescem um pouco dentro da figura, porque ela encolhe na tela: nenhum nome fica abaixo de 12,5 px nem a conta abaixo de 18,8.
