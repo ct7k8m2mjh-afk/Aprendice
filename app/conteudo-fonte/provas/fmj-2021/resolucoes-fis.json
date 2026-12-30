@@ -1086,8 +1086,8 @@
    "antes": {
     "texto": "A questão não dá a velocidade da onda sísmica, mas dá o comprimento de onda e a frequência: v = λ · f. Com a velocidade constante, o tempo para a frente de onda percorrer os 115 km é distância dividida por velocidade. Trabalhe em km e km/s para não converter nada.",
     "formulas": [
-     "v = λ · f",
-     "Δt = Δs ÷ v"
+     "v = λ × f",
+     "Δt = Δs/v"
     ],
     "simbolos": [
      [
@@ -1112,53 +1112,47 @@
    "passos": [
     {
      "faz": "Calcule a velocidade da onda",
-     "conta": "v = 15 km × 0,20 Hz → v = 3 km/s",
-     "porque": "Hz é 1/s, então km × 1/s dá km/s; não é preciso passar para metro.",
+     "conta": "v = λ × f → v = 15 × 0,20 → v = 3 km/s",
+     "porque": "A cada oscilação a onda anda um comprimento de onda (λ), e a frequência f é o número de oscilações por segundo: por isso v = λ × f. λ = 15 km e f = 0,20 Hz são do enunciado. Hertz é oscilação por segundo: o resultado sai em km/s.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o tempo de percurso",
-     "conta": "Δt = (115 km)/(3 km/s) → Δt ≈ 38,3 s",
-     "porque": "Com velocidade constante, tempo é distância dividida por velocidade; km cancela com km e sobra segundo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "38,3 s ≈ 38 s → D",
-     "porque": "O enunciado pede valor aproximado, e 38 s é o mais próximo.",
+     "conta": "v = d/Δt → Δt = d/v → Δt = 115/3 → Δt ≈ 38 s",
+     "porque": "A velocidade é constante, então vale distância dividida por tempo. d = 115 km é a distância entre as cidades; km cancela com km. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — aproximadamente 38 s.",
    "checagem": "Substitua de volta: em 38 s, a 3 km/s, a onda anda 114 km, praticamente os 115 km entre as cidades.",
    "erradas": {
-    "A": "42 s não confere: exigiria v = 115/42 ≈ 2,7 km/s, mas λ · f = 15 × 0,20 = 3 km/s.",
-    "B": "50 s não confere: exigiria v = 115/50 = 2,3 km/s, diferente dos 3 km/s de λ · f.",
-    "C": "56 s não confere: exigiria v ≈ 2,05 km/s, diferente dos 3 km/s de λ · f.",
-    "E": "15 s não confere: exigiria v ≈ 7,7 km/s; 15 é o comprimento de onda em km, não um tempo."
+    "A": "42 s não confere: exigiria v = 115/42 ≈ 2,7 km/s, mas λ × f = 15 × 0,20 = 3 km/s.",
+    "B": "50 s não confere: exigiria v = 115/50 = 2,3 km/s, diferente dos 3 km/s de λ × f.",
+    "C": "56 s não confere: exigiria v = 115/56 ≈ 2,05 km/s, diferente dos 3 km/s de λ × f.",
+    "E": "Quem marca E pega o número 15 do enunciado como se fosse tempo. Mas 15 km é o comprimento de onda; ele serve para achar a velocidade, 15 × 0,20 = 3 km/s."
    },
-   "armadilha": "Usar o comprimento de onda ou a frequência como se fossem a velocidade; a velocidade é o produto dos dois.",
+   "armadilha": "Tomar o 15 do comprimento de onda como resposta em segundos e marcar E. Ele entra na velocidade: v = 15 × 0,20 = 3 km/s.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo para a onda sísmica ir de Amargosa a Feira de Santana.",
-    "chave": "v = 15 × 0,20 = 3 km/s; Δt = 115 ÷ 3 ≈ 38 s.",
+    "chave": "v = 15 × 0,20 = 3 km/s; Δt = 115/3 ≈ 38 s.",
     "cuidado": "Calcular a velocidade antes e manter km com km/s."
    }
   },
   "caminhos": [
    {
     "nome": "em períodos",
-    "ideia": "A onda anda 1 λ = 15 km por período (T = 1 ÷ 0,20 = 5 s); 115 ÷ 15 ≈ 7,67 períodos × 5 s ≈ 38 s."
+    "ideia": "A onda anda 1 λ = 15 km por período (T = 1/0,20 = 5 s); 115/15 ≈ 7,67 períodos × 5 s ≈ 38 s."
    }
   ],
   "quadro": [
    {
-    "linha": "v = 15 × 0,20 → v = 3 km/s",
-    "nota": "v = λ · f"
+    "linha": "v = λ × f → v = 15 × 0,20 → v = 3 km/s",
+    "nota": "λ em km e f em Hz: v em km/s"
    },
    {
-    "linha": "Δt = 115/3 → Δt ≈ 38,3 s",
-    "nota": "tempo = distância dividida pela velocidade"
+    "linha": "v = d/Δt → Δt = d/v → Δt = 115/3 → Δt ≈ 38 s",
+    "nota": "distância dividida pela velocidade"
    }
   ],
   "visual": null,
@@ -1173,6 +1167,7 @@
    "lote": "fis-0061"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]
