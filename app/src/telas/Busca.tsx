@@ -2,20 +2,15 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { useTodasMaterias } from '../dados/conteudo';
-import { MATERIAS, ORDEM_MENU, nomeMateria } from '../dados/materias';
-import { CATALOGO } from '../dados/provas';
 import { useIndiceProvas } from '../dados/provasCompletas';
+import { montaIndiceBusca, type ResultadoBusca } from '../dados/indiceBusca';
 import { norm } from '../logica/correcao';
-import { ordenaBusca } from '../logica/busca';
+import { existeNaBusca, indiceDe, ordenaBusca } from '../logica/busca';
 import { IcTema } from '../ui/IconeTema';
 import { useRegiao } from '../ui/FiltroRegiao';
-import { deFiltro, filtraRegiao } from '../logica/regiao';
-import type { MateriaId } from '../dados/tipos';
-import { useGeral } from '../dados/revisao';
+import { useGeral, useTopicosGerais } from '../dados/revisao';
 import { agrupaPorCapitulo } from '../logica/revisaoGeral';
-import { achaTopicos, paradaDaPagina, rotaLivro, tokens } from '../logica/revisaoLivro';
-
-interface Resultado { grupo: string; titulo: string; det: string; ir: string; m?: MateriaId; ic?: string }
+import { achaTopicos, paradaDaPagina, rotaLivro, tokens, tokensCertos, vocabularioDosCapitulos } from '../logica/revisaoLivro';
 
 export function Busca({ aoFechar }: { aoFechar: () => void }) {
   const todas = useTodasMaterias();
@@ -43,45 +38,27 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
     return () => removeEventListener('keydown', f, true);
   }, [aoFechar]);
 
-  const indice = useMemo<Resultado[]>(() => {
-    const r: Resultado[] = [];
-    // as telas do site também aparecem na busca (antes "simulado", "revisão" ou "configurações" não achavam nada; revisão 02/12)
-    for (const [titulo, det, ir] of [['Simulados', 'Provas inteiras e simulado por conteúdo', '/simulados'], ['Revisão', 'O que volta hoje e a revisão geral', '/revisao'],
-      ['Configurações', 'Tema, cópia do progresso e créditos', '/config'], ['Provas e faculdades', 'Catálogo de vestibulares de todo o Brasil', '/provas'],
-      ['Privacidade', 'Como seus dados são tratados', '/privacidade']] as const) r.push({ grupo: 'Páginas', titulo, det, ir });
-    // na ordem do menu e com o ícone de cada matéria, como no menu (varredura de 05/12/2026)
-    for (const id of ORDEM_MENU) { const m = MATERIAS.find((x) => x.id === id); if (m) r.push({ grupo: 'Matérias', titulo: m.nome, det: m.ativa ? m.descricao : 'Em preparação', ir: `/m/${m.id}`, m: m.id }); }
-    if (!todas) return r;
-    for (const mc of todas) {
-      for (const mod of mc.conteudo.modulos) {
-        r.push({ grupo: 'Temas', titulo: mod.nome, det: nomeMateria(mc.id), ir: `/m/${mc.id}/tema/${mod.id}`, m: mc.id, ic: mod.id });
-        for (const s of mod.subs) {
-          const fr = filtraRegiao(mc.porSub.get(s.id) || [], rg.conj), n = fr.l.length;
-          // a contagem diz de onde são as questões quando segue o filtro de região (revisão de 20/11/2026, casca 29)
-          const onde = rg.conj ? ` ${fr.reserva ? 'de outras regiões' : deFiltro(rg.filtro, rg.minhas)}` : '';
-          if (n) r.push({ grupo: 'Conteúdos', titulo: s.nome.charAt(0).toUpperCase() + s.nome.slice(1), det: `${nomeMateria(mc.id)} · ${mod.nome} · ${n} ${n === 1 ? 'questão' : 'questões'}${onde}`, ir: `/m/${mc.id}/escada/${s.id}`, m: mc.id, ic: s.id });
-        }
-      }
-      for (const c of mc.conteudo.flash) r.push({ grupo: 'Flashcards', titulo: c.frente, det: `Flashcard · ${nomeMateria(mc.id)}`, ir: `/m/${mc.id}/flashcards/sessao?c=${c.id}`, m: mc.id });
-    }
-    for (const e of provasCompletas || []) r.push({ grupo: 'Simulados', titulo: e.titulo, det: `Prova completa · ${e.questoes} questões`, ir: `/simulados/prova/${encodeURIComponent(e.id)}` });
-    for (const p of CATALOGO) r.push({ grupo: 'Provas e faculdades', titulo: `${p.prova} · ${p.sigla || p.instituicao}`, det: [p.cidade, p.uf].filter(Boolean).join(' · ') || p.regiao, ir: `/provas/${p.id}` });
-    return r;
-  }, [todas, provasCompletas, rg.conj, rg.filtro, rg.minhas]);
+  // os termos de busca da revisão geral ("Bhaskara", "MRU", "Era Vargas") chegam depois das matérias, sem atrasar a lista
+  const gerais = useTopicosGerais(!!todas);
+  const indice = useMemo<ResultadoBusca[]>(() => montaIndiceBusca({ todas, provas: provasCompletas, regiao: { conj: rg.conj, filtro: rg.filtro, minhas: rg.minhas }, gerais }),
+    [todas, provasCompletas, rg.conj, rg.filtro, rg.minhas, gerais]);
+  // o índice é preparado fora da digitação: nenhuma tecla paga por ele
+  useEffect(() => { const x = setTimeout(() => indiceDe(indice), 0); return () => clearTimeout(x); }, [indice]);
+  const vocLivro = useMemo(() => [vocabularioDosCapitulos(caps)], [caps]);
 
   const lista = useMemo(() => {
     const q = norm(t);
     if (!q) return indice.filter((x) => x.grupo === 'Matérias' || x.grupo === 'Temas').slice(0, 14);
-    // singular e plural casam, e a ordem é por relevância com conteúdos e temas antes dos cartões (logica/busca.ts)
+    // singular e plural casam, erro de grafia é tolerado, e a ordem é por relevância com conteúdos e temas antes dos cartões (logica/busca.ts)
     const site = ordenaBusca(indice, t);
     // as páginas do livro de revisão, com a mesma busca do livro (acha pelo assunto da página, não só pelo título)
-    const livro: Resultado[] = achaTopicos(caps, tokens(t)).sort((a, b) => b.peso - a.peso || a.ci - b.ci).slice(0, 3)
+    const livro: ResultadoBusca[] = achaTopicos(caps, tokensCertos(tokens(t), vocLivro, (k) => existeNaBusca(indice, k))).sort((a, b) => b.peso - a.peso || a.ci - b.ci).slice(0, 3)
       .map((x) => ({ grupo: 'Revisão', titulo: (x.pag > 0 && x.t.pags?.[x.pag]?.t) || x.t.titulo, det: `Livro de Matemática · ${x.c.capitulo}`, ir: rotaLivro('mat', x.t.id, paradaDaPagina(x.pag)), m: 'mat', ic: x.t.id.includes('.') ? x.t.id : x.t.id + '.' }));
     if (naRevisao) return [...livro, ...site];
     // nas outras telas, duas páginas logo depois do primeiro grupo: mais embaixo, a lista cheia as esconde
     const i = site.findIndex((x) => x.grupo !== site[0].grupo);
     return i < 0 ? [...site, ...livro.slice(0, 2)] : [...site.slice(0, i), ...livro.slice(0, 2), ...site.slice(i)];
-  }, [t, indice, caps, naRevisao]);
+  }, [t, indice, caps, vocLivro, naRevisao]);
 
   useEffect(() => setSel(0), [t]);
   // com as setas, o item escolhido fica sempre à vista na lista (revisão funcional de 15/12/2026)
@@ -93,7 +70,7 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
     corpo.current?.querySelector('.busca-item.sel')?.scrollIntoView({ block: 'nearest' });
   }, [sel]);
 
-  const vai = (r: Resultado) => { foi.current = true; aoFechar(); nav(r.ir); };
+  const vai = (r: ResultadoBusca) => { foi.current = true; aoFechar(); nav(r.ir); };
 
   let grupoAnt = '';
   return (
