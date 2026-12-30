@@ -22,6 +22,9 @@ Conferências (cada uma vira um aviso com campo e motivo):
               não avisa quando o trecho com "÷" é citação da prova (está no enunciado ou nas alternativas)
   ordinal     "1o parágrafo", "2a estrofe": o certo é "1º", "2ª" (varredura de 30/12/2026)
   dois-pontos dois-pontos seguidos na mesma frase ("A alternativa C erra: Conhecimento de História: ...")
+  sem-motivo  "Por que eu errei" que só diz quais itens entraram ou ficaram de fora ("Inclui a II, falsa, e deixa de fora a
+              III."): leve à letra o motivo, que está nos passos (varredura de 30/12/2026)
+  passo-raso  dois ou mais passos cujo porquê é só veredito ("Correta.", "Erradas."), ou porquês que somam menos de 60 letras
   sobrescrito expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"), em Química e Biologia
 Risco: alto = algum aviso, conta em algum passo, figura/print, ou nível >= 7; baixo = o resto.
 """
@@ -41,6 +44,18 @@ OCULTO = re.compile(r'\b(ver|veja|vide|confira|consulte)\s+(o|a|no|na)?\s*(alert
 
 ORDINAL = re.compile(r'\b\d{1,2}[oa]\s+(?:par[áa]grafo|estrofe|verso|quadrinho|per[íi]odo|texto|linha|lei|fase|etapa|guerra|rep[úu]blica|reinado)', re.I)
 DOIS_PONTOS = re.compile(r':\s+Conhecimento de [^:."]{3,30}:\s')
+
+# palavras que só dizem quais itens a letra traz; se quase nada sobra sem elas, a explicação não tem o motivo
+SO_ITENS = re.compile(r'\b(inclui|incluem|deixam?|de fora|fic(?:ou|aram)|fora|falta(?:m|ram)?|faltou|também|que|é|são|está|estão|corret[ao]s?|fals[ao]s?|'
+                      r'verdadeir[ao]s?|errad[ao]s?|cert[ao]s?|[ao]s?|e|amb[ao]s|tod[ao]s?|únic[ao]s?|mas|só|apenas|somente|considera|aceita|marca|ite(?:m|ns)|'
+                      r'afirma(?:ção|ções|tiva|tivas)|assertivas?|proposi(?:ção|ções)|esquece|sem|nem|além|disso|alternativa|já|troca|n[ao]|d[ao]|como|tem|traz|'
+                      r'rejeita|descarta|exclui|não|ou|se|para|por|conta|poupa|deixar|incluir|el[ae]s?|duas|dois|três|quatro|uma?|outr[ao]s?|lista|reúne|junta|'
+                      r'põe|toma|leva|contém|inteira|sequência|ordem|posição|primeir[ao]|segund[ao]|terceir[ao]|quart[ao]|quint[ao]|[IVX]+|F|\d[ªº]?)\b', re.I)
+TEM_ITEM = re.compile(r'\b(?:I{1,3}|IV|VI{0,3}|\d[ªº])(?!\w)|\b(?:primeir|segund|terceir|quart|quint)[ao]\b|\bafirma(?:tiva|ção)')
+
+
+def sem_motivo(t):
+    return bool(TEM_ITEM.search(t)) and not re.search(r'\d{2}|=', t) and len(re.sub(r'\W', '', SO_ITENS.sub('', t))) <= 14
 
 
 def ler(f, p=None):
@@ -212,6 +227,12 @@ def checa(q, r):
             av.append((c, 'ordinal', f'escreva com º ou ª: "{trecho}"'))
         if DOIS_PONTOS.search(t):
             av.append((c, 'dois-pontos', f'dois-pontos seguidos: "{DOIS_PONTOS.search(t).group(0).strip()}"'))
+    for L, txt in err.items():
+        if L != gab and txt and sem_motivo(str(txt)):
+            av.append((f'erradas.{L}', 'sem-motivo', f'diz quais itens, sem o motivo: "{txt}"'))
+    porques = [re.sub(r'\W', '', str(p.get('porque') or '')) for p in r.get('passos') or []]
+    if porques and (sum(map(len, porques)) < 60 or sum(len(x) <= 10 for x in porques[:-1]) >= 2):
+        av.append(('passos', 'passo-raso', 'porquês que só dão o veredito ou quase vazios'))
     # expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"): o certo é "3d⁴", "Na⁺", "CaCl₂" (SR-5, 03/12);
     # só em Química e Biologia, onde o padrão é de fórmula química; o texto citado da prova (entre aspas) não conta
     if q.get('id') and (q.get('materia') in ('qui', 'bio') or str(q.get('sub', ''))[:1] in ('Q', 'B')):

@@ -47,6 +47,21 @@ def test_citacao_da_prova_nao_avisa():
     assert 'divisao' not in tipos(r, q)
 
 
+def test_sem_motivo():
+    for ruim in ('Inclui a II, falsa, e deixa de fora a III.', 'A II e a V são falsas.', 'Só a III é verdadeira.', 'Deixa de fora a I e a III, que também estão corretas.'):
+        assert 'sem-motivo' in tipos(res(erradas={'A': ruim})), ruim
+    for bom in ('Inclui a II, mas a glicólise ocorre no citosol.', '1 sai de esquecer o 2.', 'Inclui a I, falsa: são 64 códons, não 16.'):
+        assert 'sem-motivo' not in tipos(res(erradas={'A': bom})), bom
+
+
+def test_passo_raso():
+    veredito = [{'faz': 'Teste A', 'conta': 'x', 'porque': 'Errada.'}, {'faz': 'Teste B', 'conta': 'x', 'porque': 'Correta.'},
+                {'faz': 'Conclua', 'conta': 'B', 'porque': 'A B é a única que combina com o texto do enunciado e com o gráfico dado.'}]
+    assert 'passo-raso' in tipos(res(passos=veredito))
+    bom = [dict(p, porque='O oxigênio é o aceptor final de elétrons, e isso acontece nas cristas.') for p in veredito]
+    assert 'passo-raso' not in tipos(res(passos=bom))
+
+
 if __name__ == '__main__':
     for n, f in list(globals().items()):
         if n.startswith('test_'):
