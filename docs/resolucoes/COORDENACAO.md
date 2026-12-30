@@ -361,3 +361,17 @@ Sim do dono na página de aprovação. Desde 21/12 (dono): problema visual sem s
 
 
 - 01/12: o dono pediu, na sessão SR-2 (session_01Tq253WeYmtSmdQzbwAuQSt), para RETOMAR a super revisão de Biologia → Química → Geografia (resposta à pergunta da sessão, depois do cancelamento de 27/11). Só a SR-2; andamento em docs/revisao-site/super-revisao/bio.md.
+
+## Super revisão: matérias que voltaram a ser corrigidas (30/12/2026)
+
+Pedido do dono: "Desarquive as sessoes das materias que faltam corrigir e peça para continuarem as correções". Contagem no banco do
+ramo, comparada com as listas `<m>-revisadas.json` e os registros:
+
+| Matéria | No site | Falta revisar | Sessão |
+|---|---|---|---|
+| Português | 5.161 | 4.256 (P01.2 em diante) | SR-3, retomada |
+| História | 2.531 | 2.228 (H02.2 em diante) | SR-7, retomada |
+| Filosofia e Sociologia | 1.477 | 890 (só Sociologia) e a tela de L05 a L08 | SR-9, desarquivada; espera o dono dizer nela que pode retomar, porque ele a interrompeu em 09/12 |
+| Geografia e Inglês | 2.655 e 2.567 | 1 de cada (`P8468a4fb` e `P0d18e438`) | SR-6 faz as duas |
+
+Biologia, Química, Matemática e Física estão completas.

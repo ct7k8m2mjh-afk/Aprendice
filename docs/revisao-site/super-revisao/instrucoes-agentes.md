@@ -3,8 +3,8 @@
 > Nota de 22/12/2026 (coordenação geral): **tela** só no computador, em 1280 e 1440 px, claro e escuro (regra do dono de
 > 13/12/2026; nada de 390); `app/scripts/prints.cjs` já usa só essas larguras. **Caminhos:** onde está
 > `/home/user/Aprendice`, leia a raiz do repositório nesta sessão (`git rev-parse --show-toplevel`); o site local sobe com
-> `cd app && npx vite --port 5173` a partir dela. **Aluno leigo:** o texto diz `sonnet` numa seção e `haiku` na outra
-> ("FLUXO NOVO"); qual vale está em aberto, e esta nota não muda o modelo.
+> `cd app && npx vite --port 5173` a partir dela. **Aluno leigo:** vale `sonnet` (coordenação das super
+> revisões, 30/12/2026), também onde a seção "FLUXO NOVO" diz `haiku`.
 
 Base: `docs/revisao-site/super-revisao/PROTOCOLO.md`. Os arquivos de lote ficam em
 `docs/revisao-site/super-revisao/trabalho/` (gerados por `ferramentas/resolucoes/sr3.py lote <m> <sub> <k>`).
