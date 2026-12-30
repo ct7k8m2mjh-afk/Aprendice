@@ -7,7 +7,6 @@ import { estadoMateriaVazio } from '../estado/tipos';
 import { pegaEstado, useEstado } from '../estado/loja';
 import { minutosFlash, montaRodadaFlash, montaSessaoMateria, montaTreinoFlash, N_SESSAO_FLASH, comRodada, lidasRodadas, resumoBaralho, retomaRodada, type ItemRodada, type PedidoFlash, type RodadaGuardada } from '../logica/sessaoFlash';
 import { emDias } from '../logica/revisao';
-import { propostaTirados } from '../logica/proposta';
 import { trazDeVolta } from '../estado/tirados';
 import { BaralhoGeral, BaralhoMateria, BaralhoVazio } from '../ui/BaralhoMateria';
 import { Carregando, plural, useTitulo } from '../ui/comum';
@@ -199,7 +198,7 @@ export function FlashcardsGeral() {
   if (conteudos && uma && naMesa) return (
     <div className="conteudo fcard-tela"><div className="fcard-col">
       {cab}
-      <BaralhoMateria key={uma} {...doBaralho(uma)} temas={temas} voltando={voltando} tirados={tiradosDe(uma)} aoEscolherOutra={propostaTirados() ? () => setMenu(true) : undefined} aoComecar={(mod, s) => comeca(mod, s || 'novos')} />
+      <BaralhoMateria key={uma} {...doBaralho(uma)} temas={temas} voltando={voltando} tirados={tiradosDe(uma)} aoEscolherOutra={() => setMenu(true)} aoComecar={(mod, s) => comeca(mod, s || 'novos')} />
     </div></div>
   );
   if (!conteudos || !rodada || rodada.k !== chave) return <div className="conteudo fcard-tela"><div className="fcard-col">{cab}<Carregando /></div></div>;
@@ -211,8 +210,8 @@ export function FlashcardsGeral() {
       <BaralhoGeral nome={nomeFiltro(escolhidasDisp, disponiveis)} materias={ativas.map(doBaralho)} voltando={voltando} aoComecar={() => comeca('', 'treino')} aoEscolher={(m) => vai([m])} />
     </div></div>
   );
-  // várias matérias, ou todas, com todos os cartões tirados: a mesma capa da matéria (proposta flash-tirados)
-  const semCartao = tudoEmDia && propostaTirados() && ativas.find((m) => tiradosDe(m).length);
+  // várias matérias, ou todas, com todos os cartões tirados: a mesma capa da matéria
+  const semCartao = tudoEmDia && ativas.find((m) => tiradosDe(m).length);
   if (semCartao) return (
     <div className="conteudo fcard-tela"><div className="fcard-col">
       {cab}

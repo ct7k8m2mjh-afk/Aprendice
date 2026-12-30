@@ -4,7 +4,6 @@ import type { Completar, Flashcard, MateriaId } from '../dados/tipos';
 import { confereCompletarDet, criaCorretor, type Correcao, type Veredito } from '../logica/correcao';
 import type { Grafia } from '../logica/grafia';
 import { agendaDe, quandoVolta, quandoVoltaTreino } from '../logica/revisao';
-import { propostaTirados } from '../logica/proposta';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { EH_PREVIA, urlFlashImg } from '../dados/conteudo';
 import { MATERIAS, materia as infoMateria } from '../dados/materias';
@@ -799,7 +798,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
                       <g className="fcard-px-seta"><path className="fcard-px-haste" d="M20.5 32H43" pathLength={1} /><path className="fcard-px-ponta" d="M34 23l9 9-9 9" pathLength={1} /></g>
                     </svg>
                   </button>
-                  <p className="fcard-pxv">{g === -1 && propostaTirados() ? 'Sai das sessões' : maiuscula(volta(notaDa))}</p>
+                  <p className="fcard-pxv">{g === -1 ? 'Sai das sessões' : maiuscula(volta(notaDa))}</p>
                 </div>
               </div>
               {v !== 'certo' && (

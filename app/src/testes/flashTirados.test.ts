@@ -1,4 +1,4 @@
-// Os cartões que o aluno tirou com "Não": trazer de volta, desfazer e juntar com a nuvem (proposta flash-tirados)
+// Os cartões que o aluno tirou com "Não": trazer de volta, desfazer e juntar com a nuvem (aprovado pelo dono em 30/12/2026, flash-tirados)
 import { describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -30,7 +30,7 @@ describe('cartões tirados', () => {
     // só num dos lados: não se perde
     expect(mesclaMateria(estadoMateriaVazio(), com(-1, 10)).flg.a.g).toBe(-1);
   });
-  const desenha = (cartoes: Flashcard[], tirados: Flashcard[], aoEscolherOutra?: () => void) => {
+  const desenha = (cartoes: Flashcard[], tirados: Flashcard[], aoEscolherOutra = () => {}) => {
     const el = document.createElement('div'); document.body.appendChild(el);
     act(() => createRoot(el).render(createElement(BaralhoMateria, { m: 'bio', nome: 'Biologia', cartoes, tirados, flash: {}, temas: [{ id: 'B01', nome: 'Citologia' }], voltando: false, aoEscolherOutra, aoComecar: () => {} })));
     return el;
@@ -43,13 +43,8 @@ describe('cartões tirados', () => {
     act(() => bt[0].click()); expect(['bio-t1', 'bio-t2'].map((id) => pegaEstado().materias.bio!.flg[id].g)).toEqual([0, 0]);
   });
   it('alguns tirados: a linha no pé, no singular e no plural', () => {
-    const um = desenha([cartao('x')], [cartao('bio-t3')], () => {}), dois = desenha([cartao('x')], [cartao('bio-t3'), cartao('bio-t4')], () => {});
+    const um = desenha([cartao('x')], [cartao('bio-t3')]), dois = desenha([cartao('x')], [cartao('bio-t3'), cartao('bio-t4')]);
     expect([um, dois].map((e) => e.querySelector('.bar-tirados')!.textContent)).toEqual(['Você respondeu “Não” em 1 cartão, e ele saiu das sessões. Trazer de volta', 'Você respondeu “Não” em 2 cartões, e eles saíram das sessões. Trazer de volta']);
-    expect(desenha([cartao('x')], [], () => {}).querySelector('.bar-tirados')).toBeNull();
-  });
-  it('sem a chave da proposta, a tela é a de hoje', () => {
-    const el = desenha([cartao('x')], [cartao('bio-t3')]);
-    expect(el.querySelector('.bar-tirados')).toBeNull();
-    expect(el.querySelector('.bar-nota')!.textContent).toContain('1 cartão marcado com “Não” sai das próximas sessões.');
+    expect(desenha([cartao('x')], []).querySelector('.bar-tirados')).toBeNull();
   });
 });

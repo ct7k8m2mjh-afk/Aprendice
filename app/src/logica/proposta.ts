@@ -11,7 +11,8 @@
  * e, no tema escuro, o contorno claro e fino em volta do desenho ("contorno=1"); em 22/12/2026 o cartão novo ("fc=a": tom
  * forte, quadro do desenho à esquerda, pergunta e caixa de resposta à direita, desenho também na correção), a caixa de
  * resposta ("caixa=1") e as cartas em leque atrás do cartão ("leque=1"); em 30/12/2026 o baralho da matéria dentro da aba
- * Flashcards ("aba=a"; a opção "b", direto no cartão com um seletor de temas, saiu).
+ * Flashcards ("aba=a"; a opção "b", direto no cartão com um seletor de temas, saiu) e o "Trazer de volta" dos cartões
+ * tirados ("tirados=1").
  */
 export interface Proposta {
   carta?: string;
@@ -31,16 +32,4 @@ export function lePropostaDe(texto: string | null | undefined): Proposta {
 /** As chaves da página aberta agora (nada fora do navegador, como nos testes). */
 export function propostaAtual(): Proposta {
   return typeof location === 'undefined' ? {} : lePropostaDe(location.hash);
-}
-
-/** tirados=1 (proposta flash-tirados, 30/12/2026): trazer de volta os cartões marcados com "Não". Vale a visita toda;
- *  tirados=0 desliga. */
-const CHAVE_TIRADOS = 'ap-proposta-tirados';
-export function propostaTirados(): boolean {
-  if (typeof location === 'undefined' || typeof sessionStorage === 'undefined') return false;
-  try {
-    const v = /[?&]tirados=([01])/.exec(location.hash)?.[1];
-    if (v) sessionStorage.setItem(CHAVE_TIRADOS, v);
-    return sessionStorage.getItem(CHAVE_TIRADOS) === '1';
-  } catch { return false; }
 }

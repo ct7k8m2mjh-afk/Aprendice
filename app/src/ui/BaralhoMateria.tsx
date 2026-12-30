@@ -120,10 +120,10 @@ function Fio() {
 }
 
 export function BaralhoMateria({ m, nome, cartoes, flash, temas, tirados, voltando, aoEscolherOutra, aoComecar }: MateriaBaralho & {
-  temas: Tema[]; /** os cartões que ele tirou das sessões ("Não" em "Curtiu este cartão?") */ tirados: Flashcard[]; /** abre o seletor de matérias (proposta flash-tirados: liga o "Trazer de volta") */ aoEscolherOutra?: () => void; /** o aluno está saindo de uma sessão (Voltar da tela ou do navegador) */ voltando: boolean;
+  temas: Tema[]; /** os cartões que ele tirou das sessões ("Não" em "Curtiu este cartão?") */ tirados: Flashcard[]; /** abre o seletor de matérias */ aoEscolherOutra: () => void; /** o aluno está saindo de uma sessão (Voltar da tela ou do navegador) */ voltando: boolean;
   /** começa a sessão (do tema, ou da matéria toda); so: só os que estão para rever, ou o treino extra */ aoComecar: (mod: string, so: So) => void;
 }) {
-  const ocultos = tirados.length, vazia = !!aoEscolherOutra && !cartoes.length && ocultos > 0;
+  const ocultos = tirados.length, vazia = !cartoes.length && ocultos > 0;
   const [voltaram, setVoltaram] = useState<{ ids: string[]; /** pela capa: a linha com o Desfazer fica logo embaixo dela */ capa: boolean } | null>(null);
   // depois de trazer ou desfazer, outro botão nasce no lugar daquele: o segundo clique de um clique duplo não vale, e o foco
   // vai para a linha nova (ou para o nome da matéria, quando a capa muda)
@@ -164,7 +164,7 @@ export function BaralhoMateria({ m, nome, cartoes, flash, temas, tirados, voltan
   const abre = n > 0 || extra;
   const comecaTudo = () => { if (abre) comeca(raiz.current?.querySelector<HTMLElement>('.bar-capa') || null, '', soDe(tudo)); };
   // um botão só, que muda de texto: o foco do teclado continua nele
-  const linha = (voltaram || ocultos > 0) && !!aoEscolherOutra && (
+  const linha = (voltaram || ocultos > 0) && (
     <p className="bar-tirados" role="status">
       <span>{ocultos ? `Você respondeu “Não” em ${plural(ocultos, 'cartão', 'cartões')}, e ${ocultos === 1 ? 'ele saiu' : 'eles saíram'} das sessões.`
         : `${voltaram!.ids.length === 1 ? 'O cartão voltou' : `Os ${voltaram!.ids.length} cartões voltaram`} para as sessões.`}</span>{' '}
@@ -213,13 +213,13 @@ export function BaralhoMateria({ m, nome, cartoes, flash, temas, tirados, voltan
         </section>
       )}
       {!voltaram?.capa && linha}
-      <p className="fraco bar-nota">Errou, o cartão volta hoje. Quase acertou, volta amanhã. Acertou, volta cada vez mais tarde: em <span className="bar-junto">1, 3, 7, 16, 35 e 80 dias</span>, ou antes, se a prova estiver perto.{montes.some((x) => !x.r.sessao) ? ' No treino extra, acertar não muda a data.' : ''} Acento ou letra errada não tira o acerto: o site só avisa.{ocultos && !aoEscolherOutra ? ` ${plural(ocultos, 'cartão marcado', 'cartões marcados')} com “Não” ${ocultos === 1 ? 'sai' : 'saem'} das próximas sessões.` : ''}</p>
+      <p className="fraco bar-nota">Errou, o cartão volta hoje. Quase acertou, volta amanhã. Acertou, volta cada vez mais tarde: em <span className="bar-junto">1, 3, 7, 16, 35 e 80 dias</span>, ou antes, se a prova estiver perto.{montes.some((x) => !x.r.sessao) ? ' No treino extra, acertar não muda a data.' : ''} Acento ou letra errada não tira o acerto: o site só avisa.</p>
     </div>
   );
 }
 
 /** O aluno tirou todos os cartões (de uma matéria, ou das escolhidas): a capa sem o leque, com o desenho apagado, diz isso,
- *  traz os cartões de volta e leva a outra matéria (proposta flash-tirados). */
+ *  traz os cartões de volta e leva a outra matéria (aprovado pelo dono em 30/12/2026, flash-tirados). */
 export function BaralhoVazio({ m, c, nome, raiz, aoTrazer, aoEscolherOutra }: { m: MateriaId; /** um dos cartões tirados, para o desenho */ c: Flashcard; nome: string; raiz?: RefObject<HTMLDivElement>; aoTrazer: () => void; aoEscolherOutra?: () => void }) {
   return (
     <div className={`bar bar-vazia m-${m}`} style={cores(m)} ref={raiz}>
