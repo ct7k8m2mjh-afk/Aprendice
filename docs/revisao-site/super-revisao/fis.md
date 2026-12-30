@@ -169,6 +169,12 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   entre 110 °C e 20 °C (23,5%); a letra não muda.
 - **Transcrição** P9312c3cf (Fatec 2020, F09.1): a alternativa E traz grudados o texto de apoio e o "37"; Pb806c4e7 (UECE
   2024, F09.1): a alternativa D traz grudada a nota "H é a distância...".
+- **Transcrição** (F09.5; prints certos): alternativas vazias em Pb89e7458 (UEL 2020, com "22 / 27" na E) e Pc7435958 (ITA 2022, com
+  resto da questão vizinha no fim); número de página grudado em P3d68b43c (UERJ 2022, D "12 36", e "66 5 cm" por 66/5 cm);
+  sinais ilegíveis em P3d95b694 (UFPR 2025); frações quebradas em P2afa80e2 (UFAM 2026, B a D) e Pf55764d7 (Famerp 2024, A e E);
+  letras da figura soltas em P272dcf3b (PUC-Campinas 2023).
+- **Gabarito preliminar conferido** (F09.5): P7aee87b6 (UECE), P600246b2 e P4cea0727 (IME). Pd79eec0b: oficial D mantida; só fecha
+  lendo "à direita" da afirmativa III como "direita". P20ee137e (UFRR 2025): anulações do definitivo não conferidas.
 - **Transcrição** (F09.4; prints certos): P171eff8f (Fatec 2025) a 1ª lacuna sai "sofrem ()", sem o traço; falta o √ do índice em P8caf995d (√3), Pe8167324 (√2) e P3e48cf43 (√2);
   texto e alternativas embaralhados em P3e48cf43 e Pdd874c02; alternativas vazias em P8e7cdb06, P3e48cf43 e P861dfd20; sobra na
   alternativa E de Pc00d6225 ("Dado: índice..."), Pbcbb3398 ("#####") e Pecd60126 ("Questão 17"); n₁ e n₂ trocados por
