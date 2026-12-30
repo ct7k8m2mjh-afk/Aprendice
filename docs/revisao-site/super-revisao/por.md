@@ -180,6 +180,7 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P8fcbd41d (UECE 2021.1 – 2ª fase q17, oficial C): os dois professores marcaram D, não a oficial C: em "Entender essa dinâmica é o primeiro passo", a oração é o sujeito (subjetiva), e a D a chama de predicativa.
 - P21c3fe9b (UECE 2022.2 – 2ª fase q11, oficial B): os dois professores marcaram A, não a oficial B: as aspas em "muito robustos" marcam a fala de outra pessoa, a pesquisadora citada.
 - P803806ac (UEG 2024/1 q11, oficial C): os dois professores marcaram B (dualidade), não a oficial C (redundância): a obra põe em par a hora da razão e a hora do coração.
+- P873b8ebc (UECE 2023.2 q2, oficial B): dois de três professores às cegas marcaram D (I, II e III corretas); o QConcursos também lista D: conferir o gabarito gravado contra o Comunicado 51/2023-CEV (site bloqueado nesta sessão).
 - P71b86b2c (UEMA PAES 2021 q7, oficial D): duas alternativas defensáveis: o "Senão" do poema vale "do contrário", que a gramática classifica como alternância (E), e a oficial é a D, adversidade.
 - P92847288 (UFT 2024/1 q2, oficial A): pede a alternativa incorreta e há duas: a A (oficial) e a C, porque o texto diz que a contradição e o conflito são justamente negados ao velho.
 - P0445f0c3 (URCA 2023.2 q93, oficial B): duas respostas defensáveis: a oficial B (irrigação da fazenda) e a D (diminuição dos leitos dos rios), e o texto não diz qual delas afeta a comunidade citada.
