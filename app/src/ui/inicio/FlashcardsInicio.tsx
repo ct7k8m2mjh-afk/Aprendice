@@ -1,15 +1,16 @@
 /**
  * Flashcards no Início (Aaron, rodada 15 da proposta; no site em 24/12/2026): o cartão inteiro leva à aba Flashcards.
- * A contagem é a de verdade (cartões vencidos e novos de hoje, das nove matérias) e os quatro cartões do palco são
- * perguntas reais do site, uma de cada matéria, trocando a cada dia.
+ * A contagem é a de verdade (cartões vencidos e novos de hoje, das nove matérias) e os cartões do palco são os de verdade,
+ * encolhidos (ui/CartaoVitrine.tsx; dono, 30/12/2026), um de cada matéria, cada um na sua cor, trocando a cada dia.
  */
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { MATERIAS_ATIVAS } from '../../dados/materias';
 import type { MateriaConteudo, MateriaId } from '../../dados/tipos';
 import type { Estado } from '../../estado/tipos';
 import { previasFlash } from '../../logica/previasFlash';
 import { N_SESSAO_FLASH, vencidosENovos } from '../../logica/sessaoFlash';
-import { IcLapis } from './pecas';
+import { N_VITRINE, PalcoCartoes, type ItemVitrine } from '../CartaoVitrine';
 
 /**
  * Os cartões de hoje, pela mesma conta da aba Flashcards (cartões que o aluno tirou com "Não curti" ficam de fora):
@@ -37,31 +38,24 @@ export function linhaFlashcards(c: { vencidos: number; novos: number; jaUsou: bo
   return 'Tudo em dia por hoje';
 }
 
-/** Quatro cartões para o palco: um de cada matéria, começando por uma matéria diferente a cada dia. */
-export function cartoesDoPalco(conteudos: Partial<Record<MateriaId, MateriaConteudo>>, dia = Math.floor(Date.now() / 864e5)): { m: MateriaId; nome: string; frente: string }[] {
-  const com = MATERIAS_ATIVAS.map((m) => ({ m, p: conteudos[m.id] ? previasFlash(conteudos[m.id]!.flash, conteudos[m.id]!.modulos, dia)[0] : undefined })).filter((x) => x.p);
-  if (!com.length) return [];
-  return [0, 1, 2, 3].map((i) => com[(dia * 4 + i) % com.length]).map((x) => ({ m: x.m.id, nome: x.m.nome, frente: x.p!.c.frente }));
+/** Os cartões do palco: um de cada matéria, começando por uma matéria diferente a cada dia. */
+export function cartoesDoPalco(conteudos: Partial<Record<MateriaId, MateriaConteudo>>, dia = Math.floor(Date.now() / 864e5)): ItemVitrine[] {
+  const com = MATERIAS_ATIVAS.flatMap((m) => { const c = conteudos[m.id] && previasFlash(conteudos[m.id]!.flash, 1, dia)[0]; return c ? [{ m: m.id, c }] : []; });
+  return Array.from({ length: Math.min(N_VITRINE, com.length) }, (_, i) => com[(dia * N_VITRINE + i) % com.length]);
 }
 
 export function FlashcardsInicio({ e, conteudos }: { e: Estado; conteudos: Partial<Record<MateriaId, MateriaConteudo>> | null }) {
   const conta = conteudos ? contaFlashcards(conteudos, e) : null;
-  const palco = conteudos ? cartoesDoPalco(conteudos) : [];
+  const palco = useMemo(() => (conteudos ? cartoesDoPalco(conteudos) : []), [conteudos]);
   const linha = conta ? linhaFlashcards(conta) : '';
   return (
     <Link className="grande-item fl15" to="/flashcards" data-bloco="flashcards">
       <span className="grande-txt">
         <b className="grande-tit tt"><span className="t2">Flashcards</span></b>
-        <span className="grande-p">Responda com suas palavras e memorize cada conteúdo.</span>
+        <span className="grande-p">Responda com uma palavra e memorize cada conteúdo.</span>
         <span className="grande-pe"><span className="grande-seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg></span><span className="grande-num">{linha}</span></span>
       </span>
-      <span className="grande-palco fp-palco" aria-hidden="true">
-        {palco.map((c, i) => (
-          <span key={i} className={`fp-cartao m-${c.m}`} style={{ '--i': i } as React.CSSProperties}>
-            <span className="fp-tema"><i />{c.nome}</span><span className="fp-frente">{c.frente}</span><span className="fp-resp"><IcLapis />Sua resposta</span>
-          </span>
-        ))}
-      </span>
+      <PalcoCartoes itens={palco} />
     </Link>
   );
 }

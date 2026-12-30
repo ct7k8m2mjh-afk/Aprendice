@@ -12,6 +12,7 @@ import { Icone, type NomeIcone } from '../ui/Icone';
 import { areasDe, rotaMateria } from '../logica/materiaInteira';
 import { estadoMateriaVazio } from '../estado/tipos';
 import { revisoesVencidas } from '../logica/cicloRevisao';
+import { linkFlash } from '../logica/sessaoFlash';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { conceitoMarcada } from '../logica/escada';
 import { FiltroRegiaoChips, defineFiltroRegiao, useRegiao } from '../ui/FiltroRegiao';
@@ -182,7 +183,7 @@ function RevisaoComDados() {
             const x = porMat.find((y) => y.mc.id === m.id);
             if (!x || !(x.mc.conteudo.flash.length + x.mc.conteudo.flashImg.length)) return null;
             return (
-              <Link key={m.id} to={`/m/${m.id}/flashcards`} className={`cartao-obj m-${m.id}`}>
+              <Link key={m.id} to={linkFlash(m.id)} className={`cartao-obj m-${m.id}`}>
                 <span className="mini"><Icone nome="cartas" /></span>
                 <span><b>{m.nome}</b><small>{x.r.flashVencidos ? plural(x.r.flashVencidos, 'cartão para hoje', 'cartões para hoje') : 'Nada para hoje'} · {x.r.flashNovos} novos</small></span>
                 <Icone nome="direita" />

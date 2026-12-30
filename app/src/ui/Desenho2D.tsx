@@ -79,7 +79,7 @@ export function useDesenho2D(id: string | null): Desenho2DDados | null | undefin
 }
 
 /** O desenho, centrado na faixa: revelado pela caneta ao entrar, ou pronto e parado (movimento reduzido). */
-export function Desenho2D({ dados, alt, anima, semente = '' }: { dados: Desenho2DDados; alt?: string; anima: boolean; semente?: string }) {
+export function Desenho2D({ dados, alt, anima, semente = '', escala = 1 }: { dados: Desenho2DDados; alt?: string; anima: boolean; semente?: string; /** o cartão encolhido dos botões (ui/CartaoVitrine.tsx): quanto do tamanho real aparece na tela */ escala?: number }) {
   const inicio = PENA_INICIO, dur = PENA_DUR;
   const id = 'fcard-pena-' + useId().replace(/[^a-zA-Z0-9]/g, '');
   // com a abertura do site (ui/Abertura.tsx) na frente, a caneta espera ela sair para começar (senão desenharia escondida)
@@ -107,11 +107,26 @@ export function Desenho2D({ dados, alt, anima, semente = '' }: { dados: Desenho2
   // arquivos têm tamanhos diferentes). Conta como desenho tudo com mais de 1/6 de opacidade, para o fio não entrar nas
   // partes meio transparentes (pele, cabelo e roupas ficavam cor de creme com a sombra de antes).
   const raio = +(1.3 / Math.min(440 / w, 436 / h)).toFixed(2);
+  // no cartão encolhido o fio também encolhe, até um mínimo que ainda se vê, e é alisado: neste tamanho o corte seco de
+  // cima sairia picotado. Cada desenho com o seu filtro (há vários na mesma tela, com arquivos de tamanhos diferentes)
+  const mini = escala < 1, px = (raio / 1.3) / escala;
+  const n = (v: number) => +(v * px).toFixed(2);
   const passo = h / pena.passadas;
   return (
     <svg className={'fcard-d2' + (mascara ? ' fcard-d2-anima' : '') + (mascara && espera ? ' fcard-d2-espera' : '')} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid meet"
       role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : true} focusable="false">
       <defs>
+        {mini ? (
+        <filter id={id + '-fio'} x="-4%" y="-6%" width="108%" height="112%" colorInterpolationFilters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation={n(0.45)} result="s" />
+          <feComponentTransfer in="s" result="a"><feFuncA type="table" tableValues="0 .75 1 1 1" /></feComponentTransfer>
+          <feMorphology in="a" operator="dilate" radius={n(0.55)} result="d" />
+          <feGaussianBlur in="d" stdDeviation={n(0.25)} result="d2" />
+          <feFlood className="fcard-d2-fio" result="cor" />
+          <feComposite in="cor" in2="d2" operator="in" result="fio" />
+          <feMerge><feMergeNode in="fio" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+        ) : (
         <filter id="fcard-contorno" x="-4%" y="-6%" width="108%" height="112%" colorInterpolationFilters="sRGB">
           {/* a mancha do desenho, alisada (sombra e brilho suaves têm ruído: sem alisar, o fio saía picotado) */}
           <feGaussianBlur in="SourceAlpha" stdDeviation={+(raio * 0.6).toFixed(2)} result="s" />
@@ -124,6 +139,7 @@ export function Desenho2D({ dados, alt, anima, semente = '' }: { dados: Desenho2
           <feComposite in="cor" in2="anel" operator="in" result="fio" />
           <feMerge><feMergeNode in="fio" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
+        )}
       </defs>
       {mascara && (
         <defs>
@@ -138,7 +154,7 @@ export function Desenho2D({ dados, alt, anima, semente = '' }: { dados: Desenho2
           </mask>
         </defs>
       )}
-      <image href={dados.src} x={0} y={0} width={w} height={h} preserveAspectRatio="none" mask={mascara ? `url(#${id})` : undefined} />
+      <image href={dados.src} x={0} y={0} width={w} height={h} preserveAspectRatio="none" mask={mascara ? `url(#${id})` : undefined} style={mini ? { '--fio': `url(#${id}-fio)` } as CSSProperties : undefined} />
     </svg>
   );
 }

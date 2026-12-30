@@ -20,6 +20,32 @@ export function vencidosENovos<T extends Pick<Flashcard, 'id' | 'peso'>>(cartoes
 
 export interface ItemRodada { m: MateriaId; id: string }
 
+/** O endereço da aba Flashcards numa matéria só (o botão da matéria, a revisão); c = o cartão que abre a rodada (a busca). */
+export function linkFlash(m: string, c?: string | null): string {
+  return '/flashcards?' + new URLSearchParams({ m, ...(c ? { c } : {}) });
+}
+
+export interface RodadaGuardada<N = string> { /** o pedido: as matérias da rodada (e o cartão da busca) */ k: string; fila: ItemRodada[]; i: number; res: Record<string, N> }
+/** quantas rodadas a visita guarda: a de todas as matérias não se perde quando o aluno abre a de uma só */
+const N_GUARDADAS = 4;
+/** As rodadas guardadas, da mais nova para a mais antiga. Aceita o formato de antes, de uma rodada só. */
+export function lidasRodadas<N>(texto: string | null): RodadaGuardada<N>[] {
+  try {
+    const x = JSON.parse(texto || 'null'), l = Array.isArray(x) ? x : [x];
+    return l.filter((r) => r && typeof r.k === 'string' && Array.isArray(r.fila) && r.fila.length > 0 && typeof r.i === 'number');
+  } catch { return []; }
+}
+/** A lista com esta rodada na frente (a vazia não se guarda: ao voltar, a aba olha de novo o que há para rever). */
+export function comRodada<N>(l: RodadaGuardada<N>[], r: RodadaGuardada<N>): RodadaGuardada<N>[] {
+  return [...(r.fila.length ? [r] : []), ...l.filter((x) => x.k !== r.k)].slice(0, N_GUARDADAS);
+}
+/** A rodada guardada deste pedido continua de onde parou; a que já terminou só vale ao recarregar a página: quem chega de
+ *  novo pelo botão ou pelo menu começa outra, em vez de rever o "Rodada concluída". */
+export function retomaRodada<N>(l: RodadaGuardada<N>[], k: string, recarregou: boolean): RodadaGuardada<N> | null {
+  const r = l.find((x) => x.k === k);
+  return r && (r.i < r.fila.length || recarregou) ? r : null;
+}
+
 /** A rodada da aba Flashcards: os vencidos de todas as matérias pela data em que venceram, depois os novos, uma matéria
  *  de cada vez (na ordem do menu), até n cartões. */
 export function montaRodadaFlash(materias: { m: MateriaId; cartoes: Pick<Flashcard, 'id' | 'peso'>[]; flash: Record<string, FlashRec | undefined> }[], n = N_SESSAO_FLASH, agora = Date.now(),
