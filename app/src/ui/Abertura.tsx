@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { LOGO, LOGO_GLIFOS } from './logo-path';
-import { FiltroGiz, RISCO, riscoCheio } from './comum';
+import { FiltroGiz, RISCO } from './comum';
 
 /** Abertura do site (enviada pelo dono, 05/11/2026): "Aprendice" é escrito à mão no centro (~1,1 s, traço em velocidade
  *  constante, letra por letra, com a palavra já cheia e ligada, em cursiva; letra refeita pelo dono em 03/12/2026), a escrita vira o
@@ -91,7 +91,7 @@ export function Abertura() {
           </defs>
           <path d={LOGO.d} fill="currentColor" mask="url(#ab-mascara)" />
           <path className="ab-ch" d={LOGO.d} fill="currentColor" opacity={0} />
-          <g className="ab-giz" mask="url(#ab-giz-m)"><path d={RISCO.d} fill={RISCO.cor} {...riscoCheio()} filter="url(#ab-giz-f)" /></g>
+          <g className="ab-giz" mask="url(#ab-giz-m)"><path d={RISCO.d} fill={RISCO.cor} filter="url(#ab-giz-f)" /></g>
         </svg>
       </div>
     </div>
