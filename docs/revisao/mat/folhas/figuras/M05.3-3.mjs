@@ -21,8 +21,8 @@ export const roteiro = {
   momentos: [
     { fala: ['Troque x por {um}:', { com: 'r1', t: ' dá {y1}.' }], luz: { l1: 1 }, move: { x1: L(1.2), r1: L(0.5, 'x1', 0.7), y1: L(1.3, 'r1'), p1: L(0.6, 'y1'), c1: L(1.2, 'p1', 0.5) } },
     { fala: ['Soma fora:', { com: 'r2', t: ' a altura sobe {k}.' }], luz: { l2: 1 }, move: { x2: L(1.1), k2: L(0.8, 'x2'), r2: L(0.5, 'k2', 0.9), y2: L(1.4, 'r2'), s2: L(1.3, 'y2', 0.6) } },
-    parentese(3, ['Vértice: parêntese dá {zero},', { com: 't3', t: ' x = {x3}.' }]),
-    parentese(4, ['Parêntese dá {zero}:', { com: 't4', t: ' x = {x4}.' }]),
+    parentese(3, ['O parêntese dá {zero} em', { com: 't3', t: ' x = {x3}.' }]),
+    parentese(4, ['O parêntese dá {zero} em', { com: 't4', t: ' x = {x4}.' }]),
     { fala: ['Menos na frente:', { com: 'r5', t: ' troca o sinal.' }], luz: { l5: 1 }, move: { x5: L(1.1), r5: L(0.5, 'x5', 0.9), y5: L(1.35, 'r5'), s5: L(1.7, 'y5'), eixoX: L(0.3, 's5', 0.6) } },
     { fala: ['Fora: altura.', { com: 'fim', t: ' Dentro: lado contrário.' }], move: { fim: L(1, null, 2.2) } },
   ],
@@ -33,11 +33,11 @@ const lim = (x) => Math.max(0, Math.min(1, x)), fase = (q, a, b) => lim((q - a) 
 const ALTO = 6.2, BAIXO = -3.7, TN = 2.9;
 /** o palco: o gráfico à esquerda (ex, ey = px por unidade), a conta à direita (x0; yl = a base de cada linha) e a frase embaixo dela */
 export const medidas = (H, extra = 0, z = 1) => {
-  const LT = letras(z), esq = 38 - extra / 2, w = 286 + extra * 0.4, ey = (H - 18) / (ALTO - BAIXO), y0 = 8 + ALTO * ey, nota = H - 12 - LT.salta, y1 = 14 + LT.conta * 0.7, passo = (nota - LT.t1 * 2.35 - y1) / 4;
+  const LT = letras(z), esq = 50 - extra / 2, w = 286 + extra * 0.4, ey = (H - 18) / (ALTO - BAIXO), y0 = 8 + ALTO * ey, nota = H - 12 - LT.salta, y1 = 14 + LT.conta * 0.7, passo = (nota - LT.t1 * 2.35 - y1) / 4;
   return { ex: w / 9, ey, cx: esq + w / 2, y0, x0: esq + w + 26, nota, linhas: [0, 1, 2, 3, 4].map((i) => y1 + passo * i), passo, LT };
 };
 /** as peças de uma conta escrita à mão a partir de x: [texto, começo, meio, fim] de cada uma */
-const pecas = (x, tam, l) => { let a = x, r0 = 0; return l.map((s) => { const colado = s.startsWith('~'), t = s.replace('~', ''); if (a > x) a += (colado ? (/[²()1]/.test(t) ? 0.15 : 0) : 0.242) * tam; if (l[r0++ - 1] === '~²' && !colado) a += 0.12 * tam; const w = largura(t, tam), r = { t, a, m: a + w / 2, b: a + w }; a += w; return r; }); };
+const pecas = (x, tam, l) => { let a = x, r0 = 0; return l.map((s) => { const colado = s.startsWith('~'), t = s.replace('~', ''); if (a > x) a += (colado ? (t === '²' ? 0.05 : /[()1]/.test(t) ? 0.15 : 0) : 0.242) * tam; if (l[r0++ - 1] === '~²' && !colado) a += 0.12 * tam; const w = largura(t, tam), r = { t, a, m: a + w / 2, b: a + w }; a += w; return r; }); };
 
 export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
   const M = medidas(H, extra, z), { ex, ey, cx, y0, x0, linhas, LT } = M, N = numeros(), X = (x) => cx + x * ex, Y = (y) => y0 - y * ey, U = LT.u;
@@ -81,11 +81,11 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
   const rot = (i, s, op) => some(texto(x0, linhas[i], s, { c: 'p semh', a: 'start', solto: true, t: tl }), op), visto = (l, p) => Math.max(l, p > 0 ? 1 : 0), brilho = (v, luz) => Math.min(1, v * 12) * luz;
   // x²: 1² = 1
   { const [a, , b, d] = W(0, ['1', '~²', '=', '1']), v = visto(E.l1, E.x1);
-    nomes += rot(0, 'x²', v) + (E.x1 >= 1 ? esc(a) : '') + some(mao(a.b + 0.15 * t, a.y, '²', { c: 'semh', a: 'start', t }), fase(E.x1, 0.85, 1)) + esc(b, fase(E.r1, 0, 0.4)) + esc(d, fase(E.r1, 0.4, 1) * deixa(E.y1)); o += cx1(a, brilho(E.x1, E.l1)) + cx1(d, fase(E.r1, 0.4, 1) * E.l1);
+    nomes += rot(0, 'x²', v) + (E.x1 >= 1 ? esc(a) : '') + some(mao(a.b + 0.05 * t, a.y, '²', { c: 'semh', a: 'start', t }), fase(E.x1, 0.85, 1)) + esc(b, fase(E.r1, 0, 0.4)) + esc(d, fase(E.r1, 0.4, 1) * deixa(E.y1)); o += cx1(a, brilho(E.x1, E.l1)) + cx1(d, fase(E.r1, 0.4, 1) * E.l1);
     voo += viaja(E.x1, xe(1), pos(a), 1, { sai: [-4, 90], chega: [-90, 60] }) + viaja(E.y1, pos(d), ye(1), 1, { sai: [-10, 40], chega: [70, -30] }); }
   // x² + 2: 1² + 2 = 3
   { const [a, , m, k, b, d] = W(1, ['1', '~²', '+', '2', '=', '3']), v = visto(E.l2, E.x2), kr = { x: x0 + tl * 2.16, y: linhas[1], l: 'n', t: tl };
-    nomes += rot(1, 'x² +', v) + some(texto(kr.x, kr.y, K, { c: E.l2 > 0 ? 'semh' : 'p semh', solto: true, t: tl }), v * deixa(E.k2)) + (E.x2 >= 1 ? esc(a) : '') + some(mao(a.b + 0.15 * t, a.y, '²', { c: 'semh', a: 'start', t }), fase(E.x2, 0.85, 1)) + esc(m, fase(E.k2, 0, 0.3)) + (E.k2 >= 1 ? esc(k) : '') + esc(b, fase(E.r2, 0, 0.4)) + esc(d, fase(E.r2, 0.4, 1) * deixa(E.y2)); o += acesa(kr, K, E.l2 * (1 - fase(E.r2, 0, 1))) + cx1(a, brilho(E.x2, E.l2)) + cx1(k, brilho(E.k2, E.l2)) + cx1(d, fase(E.r2, 0.4, 1) * E.l2);
+    nomes += rot(1, 'x² +', v) + some(texto(kr.x, kr.y, K, { c: E.l2 > 0 ? 'semh' : 'p semh', solto: true, t: tl }), v * deixa(E.k2)) + (E.x2 >= 1 ? esc(a) : '') + some(mao(a.b + 0.05 * t, a.y, '²', { c: 'semh', a: 'start', t }), fase(E.x2, 0.85, 1)) + esc(m, fase(E.k2, 0, 0.3)) + (E.k2 >= 1 ? esc(k) : '') + esc(b, fase(E.r2, 0, 0.4)) + esc(d, fase(E.r2, 0.4, 1) * deixa(E.y2)); o += acesa(kr, K, E.l2 * (1 - fase(E.r2, 0, 1))) + cx1(a, brilho(E.x2, E.l2)) + cx1(k, brilho(E.k2, E.l2)) + cx1(d, fase(E.r2, 0.4, 1) * E.l2);
     voo += viaja(E.x2, xe(1), pos(a), 1, { sai: [2, 70], chega: [-40, 60] }) + viaja(E.k2, kr, pos(k), K, { sai: [10, 34], chega: [0, 34] }) + viaja(E.y2, pos(d), ye(3), 3, { sai: [-10, 44], chega: [80, 4] }); }
   // o parêntese dá 0: o termo passa por baixo do igual e troca de sinal
   [[2, 3, '−', '+', K], [3, 4, '+', '−', -K]].forEach(([i, n, de, para, res]) => {
@@ -98,7 +98,7 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
   });
   // −x²: −(1²) = −1
   { const [s, a, , f, b, m, d] = W(4, ['−(', '~1', '~²', '~)', '=', '−', '~1']), v = visto(E.l5, E.x5), r = { x: (m.a + d.b) / 2, y: linhas[4], l: 'mao', dx: TN * U, t };
-    nomes += rot(4, '−x²', v) + esc(s, fase(E.r5, 0, 0.3)) + (E.x5 >= 1 ? esc(a) : '') + some(mao(a.b + 0.15 * t, a.y, '²', { c: 'semh', a: 'start', t }), fase(E.x5, 0.85, 1)) + esc(f, fase(E.r5, 0, 0.3)) + esc(b, fase(E.r5, 0, 0.4)) + esc({ ...m, t: '−1' }, fase(E.r5, 0.4, 1) * deixa(E.y5)); o += some(caixinha(a.m + TN * U, a.y, 1, U * 0.82), brilho(E.x5, E.l5)) + some(caixinha(r.x + TN * U, r.y, '00', U), fase(E.r5, 0.4, 1) * E.l5);
+    nomes += rot(4, '−x²', v) + esc(s, fase(E.r5, 0, 0.3)) + (E.x5 >= 1 ? esc(a) : '') + some(mao(a.b + 0.05 * t, a.y, '²', { c: 'semh', a: 'start', t }), fase(E.x5, 0.85, 1)) + esc(f, fase(E.r5, 0, 0.3)) + esc(b, fase(E.r5, 0, 0.4)) + esc({ ...m, t: '−1' }, fase(E.r5, 0.4, 1) * deixa(E.y5)); o += some(caixinha(a.m + TN * U, a.y, 1, U * 0.82), brilho(E.x5, E.l5)) + some(caixinha(r.x + TN * U, r.y, '00', U), fase(E.r5, 0.4, 1) * E.l5);
     voo += viaja(E.x5, xe(1), pos(a), 1, { sai: [2, 62], chega: [-26, 28] }) + viaja(E.y5, r, ye(-1), '−1', { sai: [-1, 43], chega: [90, 24] }); }
   return o + cur + pts + nomes + voo;
 };
@@ -108,7 +108,7 @@ export const nota = (H, { k: m, pedacos, E }, { z = 1, extra = 0 } = {}) => {
   const { x0, nota: y, LT, ex, ey, cx, y0 } = medidas(H, extra, z), P = [[1, 1], [1, 1 + K * suave(E.s2)], [K * suave(E.s3), 0], [-K * suave(E.s4), 0], [1, 1 - 2 * suave(E.s5)], null][m], noEixo = m === 2 || m === 3;
   const op = [fase(E.p1, 0, 0.6), 1, fase(E.e3, 0.3, 1), fase(E.e4, 0.3, 1), fase(E.x5, 0.85, 1), 0][m];
   if (noEixo) { // embaixo do vértice que ela explica, com a seta curta
-    const X = m === 2 ? cx + 0.45 * ex : cx - 0.35 * ex - Math.max(largura(pedacos[0].t, LT.t1), 3.4 * ex), y1 = y0 + Math.max(2.15 * ey, LT.rot * 1.25 + LT.t1 * 0.85 + 25), ponta = [cx + P[0] * ex + (m === 2 ? 14 : -2), y0 + LT.rot * 1.25 + 9], de = [m === 2 ? X + 30 : X + 26, y1 - LT.t1 * 0.85];
+    const X = m === 2 ? cx + 0.45 * ex : Math.max(41 - extra / 2, cx - 0.35 * ex - Math.max(largura(pedacos[0].t, LT.t1), 3.4 * ex)), y1 = y0 + Math.max(2.15 * ey, LT.rot * 1.25 + LT.t1 * 0.85 + 25), ponta = [cx + P[0] * ex + (m === 2 ? 14 : -2), y0 + LT.rot * 1.25 + 9], de = [m === 2 ? X + 30 : X + 26, y1 - LT.t1 * 0.85];
     return aoLado([{ t: '', op: op * pedacos[0].op }, { t: '', op: 0 }], { x: X, y: y1, seta: [de, [(de[0] + ponta[0]) / 2 + 6, (de[1] + ponta[1]) / 2 + 2], ponta], t1: LT.t1 }) + aoLado(pedacos, { x: X, y: y1, cor: 'sen', t1: LT.t1, t2: LT.t2, salta: LT.salta });
   }
   const alvo = P && [cx + P[0] * ex + (m === 1 ? 20 : 12), y0 - P[1] * ey + 2], de = [x0 - 7, y - LT.t1 * 0.28];

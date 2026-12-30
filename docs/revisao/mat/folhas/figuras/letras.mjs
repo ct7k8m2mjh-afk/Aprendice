@@ -5,4 +5,4 @@
  */
 export const TELA = { rotulo: 14, numero: 18, conta: 23, nota: [18, 21] };
 /** os mesmos tamanhos em px do desenho: `z` = quanto a folha encolhe a figura. `u` = a conta comparada com a letra à mão cheia (28) */
-export const letras = (z = 1) => { const k = 1 / z, [t1, t2] = TELA.nota.map((v) => v * k); return { rot: TELA.rotulo * k, num: TELA.numero * k, conta: TELA.conta * k, u: (TELA.conta * k) / 28, t1, t2, salta: t2 * 0.82 }; };
+export const letras = (z = 1) => { const k = ((globalThis.__foTexto || 17) / 17) / z, [t1, t2] = TELA.nota.map((v) => v * k); return { rot: TELA.rotulo * k, num: TELA.numero * k, conta: TELA.conta * k, u: (TELA.conta * k) / 28, t1, t2, salta: t2 * 0.82 }; };
