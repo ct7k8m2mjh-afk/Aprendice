@@ -530,39 +530,45 @@
    "pista": "Calcule kq = 9 × 10⁹ × 8 × 10⁻⁹ = 72 V·m primeiro.",
    "passos": [
     {
-     "faz": "Fator",
-     "conta": "k × |q| = 9 × 10⁹ × 8,0 × 10⁻⁹ = 72 V·m",
-     "porque": "Mesmo módulo.",
+     "faz": "Ache as distâncias",
+     "conta": "A: 0,4 m de q₁ e 0,6 m de q₂ | B: 0,6 m de q₁ e 0,4 m de q₂",
+     "porque": "q₁ está na origem e q₂ a 1,0 m dela. A está a 40 cm da origem, então faltam 60 cm até q₂; com B é o contrário.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Prepare a equação do potencial",
+     "conta": "V = k × q/r | k × |q| = 9 × 10⁹ × 8,0 × 10⁻⁹ → k × |q| = 72",
+     "porque": "Essa é a equação do potencial de uma carga pontual: q é a carga, com o sinal, e r é a distância até ela. A constante k vale 9 × 10⁹ no SI (a prova não a dá). As duas cargas têm o mesmo módulo, então o 72 serve para as duas.",
      "tipo": "calcular"
     },
     {
-     "faz": "V_A",
-     "conta": "V_A = 72 × (−1/0,4 + 1/0,6) = 72 × (−2,5 + 1,67) = −60 V",
-     "porque": "q₁ perto.",
+     "faz": "Some os potenciais em A",
+     "conta": "V_A = −72/0,4 + 72/0,6 → V_A = −180 + 120 → V_A = −60 V",
+     "porque": "Potencial não tem direção: some os valores com o sinal da carga. q₁ é negativa e está a 0,4 m; q₂ é positiva e está a 0,6 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "V_B",
-     "conta": "V_B = 72 × (−1/0,6 + 1/0,4) = +60 V",
-     "porque": "q₂ perto.",
+     "faz": "Some os potenciais em B",
+     "conta": "V_B = −72/0,6 + 72/0,4 → V_B = −120 + 180 → V_B = 60 V",
+     "porque": "Agora q₁ está a 0,6 m e q₂ a 0,4 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Diferença",
-     "conta": "V_B − V_A = 60 − (−60) = 120 V",
-     "porque": "É a alternativa E.",
+     "faz": "Faça a diferença pedida",
+     "conta": "V_B − V_A = 60 − (−60) → V_B − V_A = 60 + 60 → V_B − V_A = 120 V",
+     "porque": "Subtrair um número negativo é somar. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 120,0.",
    "checagem": "Pela simetria: A e B estão em posições espelhadas em relação ao ponto médio, e as cargas são opostas; então V_B = −V_A. Basta calcular V_B = 60 V: a diferença é 2 × 60 = 120 V.",
    "erradas": {
-    "A": "Não confere: V_B − V_A = 60 − (−60) = 120 V, não 10 V.",
-    "B": "Não confere: V_B − V_A = 60 − (−60) = 120 V, não 30 V.",
-    "C": "Não confere: V_B − V_A = 60 − (−60) = 120 V, não 50 V.",
-    "D": "Não confere: V_B − V_A = 60 − (−60) = 120 V, não 80 V."
+    "A": "10 V não confere: como B é o espelho de A com as cargas trocadas, V_B = −V_A, e os potenciais teriam de ser 5 V e −5 V. As contas dão 60 V e −60 V.",
+    "B": "30 V não confere: os potenciais teriam de ser 15 V e −15 V, e são 60 V e −60 V. O engano comum é parar no potencial de um ponto só, que já é 60 V.",
+    "C": "Quem marca C calcula só o potencial de B, 60 V, não o encontra na lista e escolhe o valor mais próximo. Falta subtrair V_A = −60 V: 60 − (−60) = 120 V.",
+    "D": "80 V não confere: os potenciais teriam de ser 40 V e −40 V. Com 72/0,4 = 180 e 72/0,6 = 120, eles são 60 V e −60 V, e a diferença é 120 V."
    },
-   "armadilha": "Calcular só o potencial de um ponto (60 V) e esquecer o sinal do outro.",
+   "armadilha": "Parar em V_B = 60 V. Como 60 não aparece na lista, a C (50,0) parece servir por ser a mais próxima. Falta subtrair V_A, que é negativo.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença de potencial V_B − V_A.",
@@ -578,20 +584,20 @@
   ],
   "quadro": [
    {
-    "linha": "kq = 72 V·m",
-    "nota": "fator"
+    "linha": "V = k × q/r",
+    "nota": "potencial de carga pontual"
    },
    {
-    "linha": "V_A = 72(−2,5 + 1,67) = −60 V",
-    "nota": "A"
+    "linha": "V_A = −60 V",
+    "nota": "a negativa está mais perto"
    },
    {
-    "linha": "V_B = +60 V",
-    "nota": "B"
+    "linha": "V_B = 60 V",
+    "nota": "a positiva está mais perto"
    },
    {
     "linha": "V_B − V_A = 120 V",
-    "nota": "E"
+    "nota": "menos com menos dá mais"
    }
   ],
   "visual": null,
@@ -604,7 +610,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P475c2bc7": {
   "n": "69",

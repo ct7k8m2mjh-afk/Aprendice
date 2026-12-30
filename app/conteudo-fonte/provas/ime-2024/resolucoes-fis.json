@@ -1785,38 +1785,44 @@
    "passos": [
     {
      "faz": "Ache o potencial no ponto inicial",
-     "conta": "x = −3a: fora da casca, carga total −Q → V(−3a) = −kQ/(3a)",
-     "porque": "Fora de uma distribuição esférica, tudo age como se a carga total (−Q + 0 da casca) estivesse no centro.",
+     "conta": "V = −k × Q/r | V(−3a) = −kQ/(3a)",
+     "porque": "O potencial de uma carga −Q à distância r é −k × Q/r, e V(−3a) é o valor em x = −3a, de onde a partícula sai. Fora da casca, que é neutra (enunciado), tudo age como se só houvesse −Q no centro.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache o potencial na superfície de fora do metal",
+     "conta": "V(−2a) = −kQ/(2a)",
+     "porque": "O raio externo é 2a (enunciado), e esse ponto ainda segue a mesma regra.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o potencial em x = −a",
-     "conta": "x = −a: superfície interna, mesmo potencial do metal → V(−a) = V(2a) = −kQ/(2a)",
-     "porque": "x = −a fica na parede interna do condutor, onde o potencial é o mesmo do metal todo; na superfície externa (r = 2a) vale −kQ/(2a). Somando as três cargas em r = a: −kQ/a + kQ/a − kQ/(2a) dá o mesmo valor.",
+     "faz": "Atravesse o metal",
+     "conta": "V(−a) = V(−2a) → V(−a) = −kQ/(2a)",
+     "porque": "Dentro do metal em equilíbrio o campo elétrico é zero. Sem campo, o potencial não muda: a face interna, em −a, tem o mesmo valor da externa.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Calcule a energia cinética ganha",
+     "conta": "Ec = q × (V(−3a) − V(−a)) → Ec = q × (−kQ/(3a) + kQ/(2a)) → Ec = kqQ/(6a)",
+     "porque": "A energia é a carga vezes a queda de potencial. Nas frações, 1/2 − 1/3 = 1/6.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia ganha pela partícula",
-     "conta": "q·(V(−3a) − V(−a)) = q·(−kQ/(3a) + kQ/(2a)) → kqQ·(1/2 − 1/3)/a = kqQ/(6a)",
-     "porque": "A partícula positiva vai para um potencial mais baixo, então perde energia potencial e ganha a mesma quantidade em energia cinética.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Iguale à energia cinética e isole v²",
-     "conta": "m·v²/2 = kqQ/(6a) → v² = 2kqQ/(6a·m) → v² = kqQ/(3am)",
-     "porque": "Partiu do repouso, então toda a energia potencial perdida virou energia cinética.",
+     "faz": "Isole v²",
+     "conta": "(m × v²)/2 = kqQ/(6a) → v² = 2kqQ/(6am) → v² = kqQ/(3am)",
+     "porque": "(m × v²)/2 é a energia cinética, e a partícula partiu do repouso. O 2 passa multiplicando e o m, dividindo; 2/6 = 1/3. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — v² = kqQ/(3am)",
    "checagem": "Sem a casca, o potencial em x = −a seria −kQ/a, e o ganho seria kqQ·(1 − 1/3)/a = 2kqQ/(3a), quatro vezes mais. Faz sentido que o resultado com casca seja menor: dentro do metal o campo é nulo, e de −2a a −a o túnel não acelera a partícula; só o trecho de −3a a −2a conta, e ele dá kqQ·(1/2 − 1/3)/a = kqQ/(6a).",
    "erradas": {
-    "A": "Não confere: daria m·v²/2 = kqQ/(4a), mas a queda de potencial de −kQ/(3a) para −kQ/(2a) fornece só kqQ/(6a).",
-    "C": "Sai de ignorar a casca e usar V(−a) = −kQ/a: m·v²/2 = kqQ·(1 − 1/3)/a = 2kqQ/(3a), e v² = 4kqQ/(3am).",
+    "A": "Quem marca A usa só kQ/(2a), como se a partícula viesse do infinito, e ainda esquece o 2 de (m × v²)/2. Ela sai de −3a, onde o potencial é −kQ/(3a), e só a diferença conta.",
+    "C": "Quem marca C ignora a casca e usa V(−a) = −kQ/a: a energia seria 2kqQ/(3a), e v² = 4kqQ/(3am). Dentro do metal o campo é zero, e a partícula não ganha energia de −2a até −a.",
     "D": "Não confere: daria m·v²/2 = 3kqQ/(4a), mais que os 2kqQ/(3a) que a partícula ganharia até sem a casca, o que é impossível.",
     "E": "Sai de tomar o potencial inicial como zero (como se a partícula viesse do infinito): m·v²/2 = kqQ/(2a), e v² = kqQ/(am). Ela parte de x = −3a, onde V = −kQ/(3a)."
    },
-   "armadilha": "Em x = −a a partícula está na parede interna do metal: o potencial ali é o do condutor, −kQ/(2a), e não −kQ/a da carga central sozinha.",
+   "armadilha": "Usar −kQ/a em x = −a, como se a casca não existisse, leva à C. No metal o potencial não muda: vale −kQ/(2a) nas duas faces.",
    "alerta": "",
    "essencial": {
     "pede": "v² da partícula positiva ao chegar em x = −a, partindo do repouso em x = −3a.",
@@ -1833,19 +1839,15 @@
   "quadro": [
    {
     "linha": "V(−3a) = −kQ/(3a)",
-    "nota": "fora da casca: só a carga total −Q"
+    "nota": "fora da casca"
    },
    {
     "linha": "V(−a) = −kQ/(2a)",
-    "nota": "parede interna: potencial do metal"
+    "nota": "mesmo potencial em todo o metal"
    },
    {
-    "linha": "ΔEp = kqQ·(1/2 − 1/3)/a = kqQ/(6a)",
-    "nota": "energia perdida pela partícula"
-   },
-   {
-    "linha": "m·v²/2 = kqQ/(6a)",
-    "nota": "vira energia cinética"
+    "linha": "Ec = kqQ/(6a)",
+    "nota": "carga vezes queda de potencial"
    },
    {
     "linha": "v² = kqQ/(3am)",
@@ -1870,7 +1872,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P798a0821": {
   "n": "22",

@@ -805,25 +805,19 @@
     {
      "faz": "Veja onde está o ponto médio",
      "conta": "D > 2 · (R1 + R2) → D/2 > R1 + R2",
-     "porque": "O ponto médio fica fora das duas esferas, onde cada uma age como carga pontual no centro; o raio não entra.",
+     "porque": "D é a distância entre os centros (enunciado). O ponto médio fica a D/2 de cada centro, mais longe do que os raios alcançam: está fora das duas esferas.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva os dois potenciais",
-     "conta": "V1 = k · Q/(D/2) | V2 = k · Q/(D/2) → V2 = V1",
-     "porque": "Mesma carga Q e mesma distância D/2 do ponto médio: os dois potenciais são iguais.",
+     "conta": "V = k · Q/d | V1 = k · Q/(D/2) | V2 = k · Q/(D/2)",
+     "porque": "Fora da esfera, ela age como se toda a carga estivesse no centro. O potencial V depende da carga Q e da distância d até o centro; k é uma constante. O raio não aparece. As duas têm a mesma carga Q e estão à mesma distância D/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os potenciais",
-     "conta": "V_total = V1 + V1 → V_total = 2V1",
-     "porque": "Potencial é escalar e as duas cargas têm o mesmo sinal, então os valores somam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "V_total = 2V1",
-     "porque": "É a alternativa C.",
+     "faz": "Compare e some",
+     "conta": "V2 = V1 | V_total = V1 + V2 → V_total = V1 + V1 → V_total = 2V1",
+     "porque": "Potencial não tem direção: os valores só se somam, e as duas cargas têm o mesmo sinal. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -831,11 +825,11 @@
    "checagem": "Compare com o campo: no ponto médio, os dois campos teriam o mesmo módulo e sentidos opostos e dariam zero. O potencial não tem sentido, por isso não se cancela: dobra. Quem marca 0 confundiu as duas grandezas.",
    "erradas": {
     "A": "Sai de achar que a esfera 2, com metade do raio, gera o dobro do potencial (V = k · Q/R): V1 + 2V1 = 3V1. Mas no ponto médio a distância é D/2 para as duas, e o raio não entra.",
-    "B": "Não confere: V1/2 é menor que o potencial da esfera 1 sozinha, mas somar o potencial positivo da esfera 2 só pode aumentar o total.",
-    "D": "Não confere: V1/3 é menor que V1, e acrescentar uma segunda carga de mesmo sinal aumenta o potencial, nunca reduz.",
-    "E": "Sai de tratar o potencial como o campo: no ponto médio os campos das duas cargas se cancelam, mas o potencial, escalar, soma e dá 2V1."
+    "B": "Quem marca B acha que o potencial se reparte entre as duas esferas. É o contrário: cada uma contribui com V1, e o total cresce para 2V1.",
+    "D": "Quem marca D reparte pelo raio: a esfera 2 teria R/(2R + R) = 1/3. O raio não entra no potencial fora da esfera, e as contribuições se somam: V1 + V1 = 2V1.",
+    "E": "Quem marca E trata o potencial como o campo elétrico. No ponto médio, os campos têm sentidos opostos e se cancelam. O potencial não tem direção: soma e dá 2V1."
    },
-   "armadilha": "O raio diferente é isca: fora das esferas, cada uma age como carga pontual no centro, e no ponto médio as distâncias são iguais.",
+   "armadilha": "O raio diferente é a isca: quem o põe no lugar da distância acha que a esfera 2 gera 2V1 e soma 3V1 (A). Fora das esferas, conta a distância até o centro, igual para as duas.",
    "alerta": "",
    "essencial": {
     "pede": "O potencial total no ponto médio entre duas esferas de mesma carga e raios diferentes.",
@@ -855,16 +849,16 @@
     "nota": "ponto médio fora das esferas"
    },
    {
-    "linha": "V1 = k · Q/(D/2)",
-    "nota": "esfera 1"
+    "linha": "V = k · Q/d",
+    "nota": "d é a distância ao centro, não o raio"
    },
    {
-    "linha": "V2 = k · Q/(D/2) = V1",
-    "nota": "esfera 2: mesma carga e distância"
+    "linha": "V2 = V1",
+    "nota": "mesma carga e mesma distância"
    },
    {
-    "linha": "V_total = V1 + V2 = 2V1",
-    "nota": "soma escalar"
+    "linha": "V_total = 2V1",
+    "nota": "potenciais se somam"
    }
   ],
   "visual": null,
@@ -877,7 +871,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P955995a1": {
   "n": "35",
@@ -923,38 +920,38 @@
    "passos": [
     {
      "faz": "Escreva a ddp na situação 1",
-     "conta": "paralelo a E: U = E · d → reta passando pela origem",
-     "porque": "Com E constante, cada centímetro andado ao longo do campo acrescenta a mesma ddp: U é proporcional a d.",
+     "conta": "situação 1: U = E · d",
+     "porque": "U é a ddp entre a partida e a chegada (o V dos gráficos). O campo uniforme E diz quantos volts há em cada metro andado na direção dele. Como E não muda, U cresce igual a cada centímetro: o gráfico é uma reta que sai do zero.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a ddp na situação 2",
-     "conta": "perpendicular a E: U = 0 para qualquer d",
-     "porque": "Andar perpendicular ao campo é andar sobre uma equipotencial; é por isso que o enunciado diz que não há trabalho (W = q · U = 0).",
+     "conta": "situação 2: W = q · U → 0 = 0,4 · U → U = 0",
+     "porque": "O trabalho W é a carga vezes a ddp. O enunciado diz que não há trabalho, e a carga é 0,4 C; então a ddp é zero, por maior que seja a distância.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste os gráficos de W e de E",
-     "conta": "A: W constante e negativo na situação 2 | B: W constante contra V | E: campo nulo na situação 1",
-     "porque": "Na situação 2 o trabalho é zero, não negativo (A); na 1, W = q · E · d cresce com a distância, não é constante (A e B); o campo é o mesmo nas duas situações e não é nulo (E).",
+     "conta": "A: trabalho negativo na situação 2, falso | B: trabalho igual para qualquer ddp, falso | E: campo diferente nas duas situações, falso",
+     "porque": "Na situação 2 o trabalho é zero. Na situação 1, W = q · U cresce com a ddp. E o campo é o mesmo nas duas.",
      "tipo": "eliminar"
     },
     {
      "faz": "Compare os gráficos de V",
-     "conta": "C: situação 1 reta crescente e situação 2 em zero | D: situação 1 constante, situação 2 negativa",
-     "porque": "Só C mostra a ddp crescendo linearmente com a distância na situação 1 e nula na situação 2.",
+     "conta": "C: reta que sobe, depois zero | D: valor fixo, depois negativo",
+     "porque": "Só C mostra a ddp crescendo com a distância na situação 1 e nula na situação 2.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — o gráfico V × distância em que a situação 1 é uma reta crescente a partir da origem e a situação 2 fica em zero.",
    "checagem": "Confira com o trabalho: com q = 0,4 C, W = 0,4 · U. Se U cresce em reta com a distância, W também cresce em reta, e o enunciado diz que na situação 1 há trabalho; na situação 2, U = 0 dá W = 0, exatamente o que o enunciado afirma. Os dois dados batem com o gráfico C.",
    "erradas": {
-    "A": "A mostra o trabalho constante na situação 1 e negativo na situação 2; o trabalho cresce com a distância (W = q · E · d) e, perpendicular ao campo, é zero, não negativo.",
-    "B": "B põe o trabalho constante em função da ddp na situação 1, mas W = q · U cresce em proporção à ddp; uma linha horizontal contradiz essa relação.",
-    "D": "D mostra V constante na situação 1 e negativo na situação 2; ao longo do campo a ddp cresce com a distância, e perpendicular a ele é nula.",
-    "E": "E mostra o campo nulo na situação 1 e negativo na 2; o campo é o mesmo campo uniforme nas duas situações, e não é nulo, já que há trabalho na situação 1."
+    "A": "Quem marca A lê \"há um trabalho W\" como um valor fixo. O trabalho cresce com a distância andada (W = q · E · d), e na situação 2 ele é zero, não negativo.",
+    "B": "Quem marca B se apoia no zero da situação 2, que está certo. Mas na 1 o gráfico mostra o mesmo trabalho para qualquer ddp, e W = q · U cresce junto com ela.",
+    "D": "Quem marca D acha que campo uniforme quer dizer ddp constante. O que não muda é o campo; a ddp cresce com a distância. E na situação 2 ela é zero, não negativa.",
+    "E": "Quem marca E acha que o campo muda com a direção do movimento. O campo é o mesmo nas duas situações, e não é zero na 1: sem campo, não haveria trabalho."
    },
-   "armadilha": "Trabalho e ddp crescem com a distância ao longo do campo: uma linha horizontal na situação 1 parece 'trabalho W' mas ignora que W depende de quanto a carga andou.",
+   "armadilha": "A B acerta o trabalho zero na situação 2 e parece mostrar \"o trabalho W\" na 1. Mas linha horizontal quer dizer trabalho igual para qualquer ddp, e W = q · U cresce com ela.",
    "alerta": "No gráfico C, o eixo V deve ser lido como a diferença de potencial, em módulo, entre o ponto de partida e o ponto alcançado: andando no sentido do campo o potencial cai, e o gráfico mostra o quanto ele variou. É a leitura que torna a alternativa C coerente com o enunciado, e é o gabarito oficial.",
    "essencial": {
     "pede": "Qual gráfico representa a carga deslocada paralela (com trabalho) e perpendicular (sem trabalho) a um campo uniforme.",
@@ -971,19 +968,15 @@
   "quadro": [
    {
     "linha": "situação 1: U = E · d",
-    "nota": "paralelo ao campo"
+    "nota": "reta que sai do zero"
    },
    {
-    "linha": "U ∝ d → reta pela origem",
-    "nota": "E constante"
+    "linha": "U = 0",
+    "nota": "situação 2: sem trabalho"
    },
    {
-    "linha": "situação 2: U = 0",
-    "nota": "equipotencial"
-   },
-   {
-    "linha": "W = q · U = 0",
-    "nota": "sem trabalho, como diz o texto"
+    "linha": "C: reta que sobe, depois zero",
+    "nota": "o gráfico certo"
    }
   ],
   "visual": null,
@@ -996,7 +989,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P78bfe63d": {
   "n": "36",
