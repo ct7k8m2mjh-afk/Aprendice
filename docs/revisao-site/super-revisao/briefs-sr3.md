@@ -8,6 +8,8 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
 - Super revisão de Português do Aprendice, site de estudos para ENEM e vestibular. Trabalhe só com arquivos (e busca na
   web, se o papel permitir). Não use ferramentas de sessão, não faça commit, não edite arquivos-fonte. Quando houver
   vários lotes, trate cada um separado, com a saída de cada um.
+- Arquivo temporário: só numa pasta sua, com o lote e o papel no nome (ex.: `/tmp/claude-0/s/591221784503/scratchpad/ag/por-P03.1-1-professor/`).
+  A pasta temporária é dividida com outros agentes: nunca grave na raiz dela nem mexa no que não criou.
 - `print` é o caminho da imagem da prova, relativo à raiz: abra com Read. Se o arquivo pedido ainda não existir, espere
   alguns segundos e tente de novo.
 - Na transcrição, `~~texto~~` é ITÁLICO da prova (não é riscado) e `**texto**` é negrito.
@@ -31,7 +33,10 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
 - **Erros que já apareceram (procure em TODOS os campos, inclusive antes, pista, essencial, checagem e alerta):** dar como certo o que o texto
   traz com "talvez", "possivelmente", "supostamente"; afirmar sobre um desenho o que ele não mostra ("casal", "aponta") ou dar a fala ao
   personagem errado; dar a um grupo o que o texto diz de outro; "não há nenhum..." quando o texto traz; trecho de outra questão da prova sem
-  dizer de qual; tradução entre aspas sem dizer que é tradução; armadilha que aponta a própria certa.
+  dizer de qual; tradução entre aspas sem dizer que é tradução; armadilha que aponta a própria certa; regra absoluta falsa
+  ("teatro não tem narrador", "nunca", "sempre"); teste de checagem ("tire/troque a palavra e releia", "exigiria um mas") que não funciona
+  quando se faz: refaça cada um na prática; palavra tirada de frase com "não" e usada como afirmação; "primeiro trecho" ou "última
+  frase" nos passos quando isso entrega a letra pela posição.
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
 - Confira por programa, antes de gravar: nenhuma letra antes do último passo; "É a X." com a letra do gabarito; citações literais.
