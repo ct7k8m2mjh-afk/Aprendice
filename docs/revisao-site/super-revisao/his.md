@@ -15,10 +15,11 @@ segundo professor só com sinal de risco → corretor (`.correcoes.json`; `aplic
 (`.conferencia.json`) → `final` → `aplica` → `registra` → leigo novo nas que falharam (até 3 tentativas) → commit.
 Crítico de tela (`sonnet`) por conteúdo.
 
-CONTINUAR DE (30/12, retomada depois da parada de 03/12): H02.1 revisto (49; leigo fechou todas); H02.2 (42) no corretor
-(lote 3) e no professor novo (lotes 1–2); AUDITORIA nova (APRENDIZADOS 30/12: auditor que não participou, em 100% das
-questões, com até 7 buscas na web por lote) em curso desde H01.1 — arquivos `trabalho/<lote>aud.json`, montados por
-`scratchpad/aud.py` (sem as anuladas). Anuladas pela coordenação no intervalo: P27384f69 (H01.3) e Pe49c4e55 (H01.8).
+CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18): correções
+aplicadas nos arquivos-fonte, auditor em curso (`trabalho/<lote>aud.*`), depois conferente, registra, leigo 2–3 e commit.
+H02.5 (37): professor feito; 3 questões com professor às cegas (Pb7e64c43, P55587e73, P25144b6a); falta corretor.
+Depois: H02.6 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
+-2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -74,6 +75,12 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   a lista de questões do conteúdo não foi percorrida (o crítico não achou a rota; `#/m/his/escada/H01.1` abre a capa).
 
 ## Crítico de tela
+- H02.1 e H02.2 (30/12): Pcc43938f, P61886c50, P263a9bfb, Pd0d00db1, P89dee0cd e mais uma, e as listas H02.1/H02.2, em
+  1280 e 1440 px, claro e escuro: sem marca crua, sem rolagem lateral, sem erro no console. Achados de tela para a
+  coordenação: (1) P89dee0cd: print numa caixa de altura fixa que corta na alternativa D, com a E escondida e sem sinal
+  de rolagem (média); (2) Pcc43938f: títulos de livros em itálico nas alternativas e sem itálico em "Por que eu errei"
+  e "Resposta correta" (baixa); (3) 1440 px: a correção em carrossel deixa um espaço vazio grande entre o conteúdo e
+  os botões (baixa).
 - H01.2 (03/12): P65a0e0b5, Pf572ea95, P93c1a220 em 390 e 1280 px, claro e escuro: 4 blocos certos, sem rolagem
   lateral nem erro no console. Achados de tela para a coordenação: (1) lista `#/m/his/escada/H01.2` mostra 11
   questões (6 básicas, 5 intermediárias), mas o conteúdo tem 17 no banco (8 de nível 2–3, 9 de nível 4–5) e o cabeçalho
@@ -116,6 +123,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P4837704b (PUCPR Medicina 2024/1 q47, oficial D): anulada pela SR-7 (30/12): a D exige a III verdadeira ("a partir do século XVI"), mas a transmissão da medicina islâmica ao Ocidente começou nos séculos XI e XII; dois de três professores às cegas marcaram B.
 
 - Pd3f20a6e (URCA 2024.2 q62, oficial D): anulada pela SR-7 (30/12): o comando pede o primeiro império do ouro, Gana (B); os dois professores às cegas marcaram B.
+
+- Pb7e64c43 (Acafe 2023 Verão q51, pede a incorreta, oficial A): anulada pela SR-7 (30/12): a D também é incorreta (ratos e pulgas como transmissores só no fim do século XIX); o professor às cegas marcou D.
 
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
