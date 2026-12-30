@@ -29,6 +29,8 @@ Passos curtos, um assunto por passo (coordenação, 03/12: no computador a corre
 "Próxima" no painel da direita e sem rolagem; passo longo não cabe).
 Palavra da base da letra certa nunca fica só na nota do último passo: ela vai num passo anterior (lote 35 de P01.2).
 
+Revisores de fora (coordenação, 30/12): ordinais sempre com º e ª ("1º parágrafo", "2ª estrofe", nunca "1o"/"2a"); ao encaixar citação na frase, reler a frase inteira para a concordância (ex.: "as meninas 'ríamos'" quebra a frase).
+
 ## PROFESSOR (lote de até 15 questões)
 Você é professor experiente da matéria, de cursinho de ponta. Leia antes `.claude/skills/resolucao-exercicios/SKILL.md`
 e o guia da matéria em `.claude/skills/resolucao-exercicios/materias/`.

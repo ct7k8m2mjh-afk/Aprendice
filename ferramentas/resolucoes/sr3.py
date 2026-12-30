@@ -339,7 +339,9 @@ def cmd_final(lote):
     # conferência só das mudanças do auditor (30/12): ajuste substitui; recusa sem texto descarta a mudança
     for c2 in ler(base + '.conferencia2.json', []):
         k = conf.get((c2['id'], c2['campo']))
-        if not k:
+        if not k:  # item novo de quem conferiu o auditor: entra também (30/12, lote 4 de P02.2)
+            if c2.get('como_deve_ficar') is not None:
+                conf[(c2['id'], c2['campo'])] = dict(c2, ok=False)
             continue
         if c2.get('como_deve_ficar') is not None:
             k['como_deve_ficar'] = c2['como_deve_ficar']
@@ -356,9 +358,16 @@ def cmd_final(lote):
             troc += 1
         out.append(c)
     # o professor novo também pode propor correção fora da lista (`fora_das_correcoes`): entra com o valor atual como `antes`
+    # (vale pelo campo não estar na lista, com ou sem a marca: sem a marca a mudança se perdia calada)
     lote_ent = {e['id']: e for e in ler(base.split('.leigo')[0] + '.json', [])}
+    na_lista = {(c['id'], c['campo']) for c in ler(base + '.correcoes.json', [])}
     for k in conf.values():
-        if k.get('fora_das_correcoes') and k.get('como_deve_ficar') and k['id'] in lote_ent:
+        if (k['id'], k['campo']) in na_lista or k.get('ok', True):
+            continue
+        if not k.get('como_deve_ficar'):
+            print('SEM TEXTO (não aplicado):', k['id'], k['campo'], '-', k.get('problema', '')[:120])
+            continue
+        if k['id'] in lote_ent:
             e = lote_ent[k['id']]
             if not re.match(r'^[A-Za-z_]+(\.[A-Za-z0-9_]+)*$', k['campo']):  # "dados (transcrição…)" não é campo da resolução
                 print('FORA DAS CORREÇÕES sem campo da resolução (não aplicado):', k['id'], k['campo'])
@@ -430,7 +439,7 @@ _LETRA = [
     re.compile(r'(?<![\wÀ-ÿ])(?<![A-Z]\. )(?<![A-Z]\.)([BCD])(?![\wÀ-ÿ])(?!\.[A-Z])(?!\. (?:Sebastião|Pedro|João|Maria|Manuel|Afonso|Quixote|Casmurro|Isabel|Carolina|Ana|Inês|Leonor|Dinis|Fernando|Duarte|Henrique|Miguel|Luís|Francisco|Antônio|Benedita|Glória|Plácida|Severina|Eusébia))'),
     re.compile(r'(?:(?<=\bde )|(?<=char )|(?<=rcar )|(?<=olher )|(?<=\ba )|(?<=\bda )|(?<=\bna )|(?<=à )|(?<=\be )|(?<=com )|(?<=\bou )|(?<=nem )|(?<=tiva )|(?<=tivas )'
                r'|(?<=letra )|(?<=letras )|(?<=opção )|(?<=gabarito )|(?<=, )|(?<=; )|(?<=\( )|(?<=· ))([AE])(?![\wÀ-ÿ])(?! a Z\b)'),
-    re.compile(r'(?<![\wÀ-ÿ])(?<!“)(?<!/ )(?<!")([AE])(?=\s*[✓✗·,.;:)]|\)| e \[[^\]]{1,2}\]| e [BCD]\b| ' + _VERBO + r'\b(?! por\b))'),
+    re.compile(r'(?<![\wÀ-ÿ])(?<!“)(?<!/ )(?<!")([AE])(?=\s*[✓✗·,.;:)]|\)| e \[[^\]]{1,2}\]| e [BCD]\b| ' + _VERBO + r'\b(?! (?:por|de|do|da|dos|das|entre|em|no|na)\b))'),
     re.compile(r'(?<=\()([AE])(?=\))'),
     re.compile(r'(?<=\()([AE])(?= (?:ou|e) )'),  # "(A ou C)" na pegadinha (lote 7 de P01.4)
     # SR-7 (03/12): "A (opinião...)", "Descarte A", "derruba A (1876)", "Escolher A por..." vazavam a letra

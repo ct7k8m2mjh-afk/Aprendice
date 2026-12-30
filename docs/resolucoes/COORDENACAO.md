@@ -394,6 +394,6 @@ A SR-4 fechou as que tinham entrado no meio da revisão (a6569e900), foi conferi
 História (1.769) e Filosofia e Sociologia (619 e 1 à espera), com as sessões trabalhando.
 Pendente de recorte: P17aea30d (UFRR 2022 q13), print sem a alternativa E (cos 2x); a resolução diz o que ela é.
 
-**Publicação em andamento (30/12, 18h30 UTC), por ordem direta do dono: "Revise e publique as correções no site".** A coordenação das super
-revisões confere e publica o que está no ramo até `054ac07e0` (correções, 174 questões anuladas, o vaso aprovado e os consertos da resolução
-animada). Coordenação geral: não comece outra publicação até o registro desta em `publicacao.json`.
+**Publicado em 30/12, 18h52 UTC (`fbca86200`), por ordem direta do dono: "Revise e publique as correções no site".** A coordenação geral pode
+publicar de novo. O que as sessões gravaram depois das 18h21 vai na próxima. Pendentes de print: P5d2ae0b5 (UFT 2022/1 q8, falta o Texto I;
+com a SR-3) e P17aea30d (UFRR 2022 q13, falta a alternativa E).

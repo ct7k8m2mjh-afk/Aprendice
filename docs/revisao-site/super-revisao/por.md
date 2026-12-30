@@ -10,7 +10,7 @@ dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
 Escopo (coordenação, 03/12): esta sessão (SR-3) fica só com Português até o fim; História passou para a SR-7 e Inglês
 para a SR-8.
 
-CONTINUAR DE (30/12): P01.1 concluído; P01.2 concluído: lotes 1–63 gravados (45–63 com auditor); P01.3 concluído (lotes 1–2); P01.4 concluído (lotes 1–7, todos com auditor); P01.5 concluído (lotes 1–2, com auditor); P02.1 começou (lotes 1–2 no professor); lote 64 de P01.2 gravado com auditor; conversão ao modelo concluída (`modelo` diz "nada a
+CONTINUAR DE (30/12): P01.1 concluído; P01.2 concluído: lotes 1–63 gravados (45–63 com auditor); P01.3 concluído (lotes 1–2); P01.4 concluído (lotes 1–7, todos com auditor); P01.5 concluído (lotes 1–2, com auditor); P02.1 concluído (lotes 1–7, com auditor; P873b8ebc anulada); P02.2 concluído (lotes 1–6, com auditor; P5ee38996 anulada); P02.3 em andamento (lotes 1–4); lote 64 de P01.2 gravado com auditor; conversão ao modelo concluída (`modelo` diz "nada a
 converter"). Lotes 45–48 remontados em 30/12 (o disco da sessão se perdeu antes de gravá-los). Fluxo de 30/12: professor +
 leigo (sonnet) → professor2 só com risco → corretor → AUDITOR (`sr3.py auditor <lote>`, confere as questões inteiras e
 confirma na web 3–4 fatos) → conferência só do que o auditor mudou → `final`/`aplica`/`registra` → commit → leigo novo nas
@@ -18,7 +18,7 @@ falhas. As já revisadas de P01.1 e P01.2 passam pelo auditor no fim da matéria
 (`sr3.py lote por <sub> 0` monta o próximo lote só com questões fora dessa lista).
 Direitos (para o dono): o print de P8a92fa5 (Unesp 2022) tem marca d'água do Objetivo; o Texto 8 da UDESC (Pda751756) cita o Brasil Escola como fonte do próprio texto da prova (a resolução não cita o site).
 Print cortado (para a coordenação): ufu-2026/q/003.webp (P24cf47ff), a última linha da alternativa D sai cortada ao meio.
-Transcrição estragada (para a coordenação): P2c7558f5 (alternativas da questão 2 gravadas nela; o site mostra o print), Pa1672287 (OCR do Texto 2 na alternativa E); P930b3687 (PUC-SP 2024 q44, texto ilegível; P28dd1ccf e P5eb62821 com número da questão colado na alternativa D); P87b60c52 e Pf06032f2 (P01.4; texto quebrado, comando ilegível), P376996c7 (texto do box colado na alternativa D), P8a92fa5 (alternativa E cortada em "nos quais ninguém pensa"); Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
+Transcrição estragada (para a coordenação): P5736856e (Unifor 2025/1 q48, "Questão 48" colado na alternativa E), P25a625a3 ("conformista 21" na alternativa D); P2c7558f5 (alternativas da questão 2 gravadas nela; o site mostra o print), Pa1672287 (OCR do Texto 2 na alternativa E); P930b3687 (PUC-SP 2024 q44, texto ilegível; P28dd1ccf e P5eb62821 com número da questão colado na alternativa D); P87b60c52 e Pf06032f2 (P01.4; texto quebrado, comando ilegível), P376996c7 (texto do box colado na alternativa D), P8a92fa5 (alternativa E cortada em "nos quais ninguém pensa"); Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
 (resíduos "13", "01", "#####" nas alternativas), P2f2c8bc1 (trecho de Capitães da Areia colado na alternativa E),
 P54279fd0 (números romanos e grifo perdidos), P789b2ec7 (UERJ: o conto "Cena antiga" falta no print e no texto; só
 aparece na questão 13, P8d051273), Pead22660 e P476d1428 (alternativas sem letra no texto transcrito), P88dd1905 (trecho do romance colado na
@@ -182,6 +182,7 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P21c3fe9b (UECE 2022.2 – 2ª fase q11, oficial B): os dois professores marcaram A, não a oficial B: as aspas em "muito robustos" marcam a fala de outra pessoa, a pesquisadora citada.
 - P803806ac (UEG 2024/1 q11, oficial C): os dois professores marcaram B (dualidade), não a oficial C (redundância): a obra põe em par a hora da razão e a hora do coração.
 - P873b8ebc (UECE 2023.2 q2, oficial B): dois de três professores às cegas marcaram D (I, II e III corretas); o QConcursos também lista D: conferir o gabarito gravado contra o Comunicado 51/2023-CEV (site bloqueado nesta sessão).
+- P5ee38996 (ENEM 2020 q34, oficial A): dois de três professores às cegas marcaram D (memória); o texto sustenta as duas leituras.
 - P71b86b2c (UEMA PAES 2021 q7, oficial D): duas alternativas defensáveis: o "Senão" do poema vale "do contrário", que a gramática classifica como alternância (E), e a oficial é a D, adversidade.
 - P92847288 (UFT 2024/1 q2, oficial A): pede a alternativa incorreta e há duas: a A (oficial) e a C, porque o texto diz que a contradição e o conflito são justamente negados ao velho.
 - P0445f0c3 (URCA 2023.2 q93, oficial B): duas respostas defensáveis: a oficial B (irrigação da fazenda) e a D (diminuição dos leitos dos rios), e o texto não diz qual delas afeta a comunidade citada.
