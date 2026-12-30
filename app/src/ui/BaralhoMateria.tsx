@@ -91,8 +91,8 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
   /** começa a sessão (do tema, ou da matéria toda); so: só os que estão para rever, ou o treino extra */ aoComecar: (mod: string, so: So) => void;
   /** com tudo em dia, a capa e os temas oferecem o treino extra (proposta de 30/12/2026) */ treinar?: boolean;
 }) {
-  const tudo = useMemo(() => resumoBaralho(cartoes, flash), [cartoes, flash]);
-  const montes = useMemo(() => temas.map((t) => ({ t, r: resumoBaralho(cartoes.filter((c) => c.mod === t.id), flash) })).filter((x) => x.r.total), [cartoes, flash, temas]);
+  const tudo = useMemo(() => resumoBaralho(cartoes, flash, undefined, undefined, treinar), [cartoes, flash, treinar]);
+  const montes = useMemo(() => temas.map((t) => ({ t, r: resumoBaralho(cartoes.filter((c) => c.mod === t.id), flash, undefined, undefined, treinar) })).filter((x) => x.r.total), [cartoes, flash, temas, treinar]);
   const estilo = useMemo(() => cores(m), [m]);
   const novato = tudo.novos === tudo.total;
   const n = tudo.sessao, espera = tudo.venc || tudo.novos;
@@ -114,7 +114,8 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
   }, [m]); // eslint-disable-line react-hooks/exhaustive-deps
   const comeca = (carta: HTMLElement | null, mod: string, so: So) => { guardaVolta(m, mod); comecaCom(carta, () => aoComecar(mod, so)); };
   const soDe = (r: ResumoBaralho<Flashcard>): So => (r.venc ? 'venc' : r.novos ? '' : 'treino');
-  const abre = n > 0 || treinar;
+  const extra = treinar && !n && tudo.total > 0;
+  const abre = n > 0 || extra;
   const comecaTudo = () => { if (abre) comeca(raiz.current?.querySelector<HTMLElement>('.bar-capa') || null, '', soDe(tudo)); };
   return (
     <div className="bar" style={estilo} ref={raiz}>
@@ -151,8 +152,8 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
                   <Icone nome="cartas" />{tudo.venc ? 'Revisar agora' : 'Começar'}
                 </button>
               )}
-              {!n && treinar && <button type="button" className="btn bar-comecar bar-treinar" onClick={(e) => { e.stopPropagation(); comecaTudo(); }}><Icone nome="cartas" />Treinar mesmo assim</button>}
-              <p className="bar-det num">{!n ? (treinar && tudo.volta ? <>O próximo cartão volta {emDias(tudo.volta)}.<br />Acertar não muda essa data.</> : volta)
+              {extra && <button type="button" className="btn bar-comecar bar-treinar" onClick={(e) => { e.stopPropagation(); comecaTudo(); }}><Icone nome="cartas" />Treinar mesmo assim</button>}
+              <p className="bar-det num">{!n ? (extra && tudo.volta ? <>O próximo cartão volta {emDias(tudo.volta)}.<br />Acertar não muda as datas.</> : volta)
                 : novato ? <>{espera > n ? `${n} por vez. ` : ''}Você escreve a resposta em uma palavra.</>
                 : [espera > n && `${n} por vez`, tudo.venc > 0 && tudo.novos > 0 && `Depois, ${plural(tudo.novos, 'novo', 'novos')}`].filter(Boolean).join('. ')}</p>
             </div>
@@ -168,7 +169,7 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
           </ul>
         </section>
       )}
-      <p className="fraco bar-nota">Errou, o cartão volta hoje. Quase acertou, volta amanhã. Acertou, volta cada vez mais tarde: em 1, 3, 7, 16, 35 e 80 dias, ou antes, se a prova estiver perto. Acento ou letra errada não tira o acerto: o site só avisa.{ocultos ? ` ${plural(ocultos, 'cartão marcado', 'cartões marcados')} com “Não” ${ocultos === 1 ? 'sai' : 'saem'} das próximas sessões.` : ''}</p>
+      <p className="fraco bar-nota">Errou, o cartão volta hoje. Quase acertou, volta amanhã. Acertou, volta cada vez mais tarde: em 1, 3, 7, 16, 35 e 80 dias, ou antes, se a prova estiver perto.{treinar && montes.some((x) => !x.r.sessao) ? ' No treino extra, acertar não muda a data.' : ''} Acento ou letra errada não tira o acerto: o site só avisa.{ocultos ? ` ${plural(ocultos, 'cartão marcado', 'cartões marcados')} com “Não” ${ocultos === 1 ? 'sai' : 'saem'} das próximas sessões.` : ''}</p>
     </div>
   );
 }

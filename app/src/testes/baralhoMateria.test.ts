@@ -52,4 +52,9 @@ describe('treino extra, com tudo em dia (proposta de 30/12/2026)', () => {
     const f = { a: rec(2, AG + 5 * D), b: rec(2, AG + D), c: { ...rec(2, AG + 2 * D), hist: [{ ts: AG - 1000, v: 'a' as const }] } };
     expect(filaTreino([c('a'), c('b'), c('c')], f, AG).map((x) => x.id)).toEqual(['b', 'a', 'c']);
   });
+  it('sem o treino, a capa segue como hoje (o que volta antes, mesmo respondido hoje); com ele, mostra o que abre o treino', () => {
+    const f = { a: { ...rec(1, AG + D), hist: [{ ts: AG - 1000, v: 'a' as const }] }, b: rec(2, AG + 4 * D) };
+    expect(resumoBaralho([c('a'), c('b')], f, AG).primeiro?.id).toBe('a');
+    expect(resumoBaralho([c('a'), c('b')], f, AG, 20, true).primeiro?.id).toBe('b');
+  });
 });
