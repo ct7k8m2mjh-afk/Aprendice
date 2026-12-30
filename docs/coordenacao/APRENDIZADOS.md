@@ -25,7 +25,7 @@ também colhe da página de aprovação as respostas com porquê. A lição que 
 
 - **Decide pela imagem, em segundos.** Quando escreve por que recusou, o motivo mais comum é "não entendi de primeira" ou "tem coisa demais".
 - **Quer menos coisa.** Manda tirar rótulo, contagem, selo, frase óbvia e bloco repetido, na tela, na página de aprovação e na resposta.
-- **Quer ver primeiro o que importa.** Recusa tela toda padronizada, com blocos iguais e textos do mesmo tamanho; pede maior o que é importante e menor o texto de apoio.
+- **Quer ver primeiro o que importa.** Recusa tela toda padronizada, com blocos iguais e textos do mesmo tamanho; pede maior o que é importante e menor o texto de apoio. Já repetiu isso em 13/12, 21/12 e três vezes em 30/12, e em 30/12 ficou bravo com razão: a coordenação pediu "letra menor", e a sessão encolheu tudo por igual, até o caderno. "Menor" nunca é a tarefa; a tarefa é decidir o que é importante (`CLAUDE.md`, princípio 8).
 - **Aprova ideia tirada do mundo do estudante, com conteúdo de verdade:** cartas em leque, fichário, tabuleiro da matéria, o erro real do aluno na folha de prova.
 - **Cor no meio-termo.** Tom da própria matéria, nem forte que briga com o texto, nem fraco que some no fundo.
 - **Ajusta em passos pequenos** ("um pouco", "menor ainda") e, na mesma frase, separa o que está bom do que não está: mexa só no que ele apontou.
