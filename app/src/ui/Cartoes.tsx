@@ -813,7 +813,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
                       <g className="fcard-px-seta"><path className="fcard-px-haste" d="M20.5 32H43" pathLength={1} /><path className="fcard-px-ponta" d="M34 23l9 9-9 9" pathLength={1} /></g>
                     </svg>
                   </button>
-                  <p className="fcard-pxv">{maiuscula(volta(notaDa))}</p>
+                  <p className="fcard-pxv">{g === -1 ? 'Sai das sessões' : maiuscula(volta(notaDa))}</p>
                 </div>
               </div>
               {v !== 'certo' && (

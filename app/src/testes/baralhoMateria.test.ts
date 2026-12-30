@@ -82,7 +82,7 @@ describe('os flashcards na aba Flashcards (aprovado pelo dono em 30/12/2026, fla
     const tela = (vence: number[]) => {
       const pedidos: string[] = [], el = document.createElement('div');
       document.body.appendChild(el);
-      act(() => createRoot(el).render(createElement(BaralhoMateria, { m: 'bio', nome: 'Biologia', cartoes: l, flash: Object.fromEntries(l.map((x, i) => [x.id, rec(2, agora + vence[i] * D)])), temas: [{ id: 'B01', nome: 'Citologia' }, { id: 'B02', nome: 'Bioquímica' }], ocultos: 0, voltando: false, aoComecar: (mod, so) => pedidos.push(mod + '|' + so) })));
+      act(() => createRoot(el).render(createElement(BaralhoMateria, { m: 'bio', nome: 'Biologia', cartoes: l, flash: Object.fromEntries(l.map((x, i) => [x.id, rec(2, agora + vence[i] * D)])), temas: [{ id: 'B01', nome: 'Citologia' }, { id: 'B02', nome: 'Bioquímica' }], tirados: [], aoEscolherOutra: () => {}, voltando: false, aoComecar: (mod, so) => pedidos.push(mod + '|' + so) })));
       act(() => { el.querySelector<HTMLButtonElement>('.bar-comecar')!.click(); el.querySelectorAll<HTMLButtonElement>('.bar-monte').forEach((x) => x.click()); });
       return [el.querySelector('.bar-comecar')!.textContent, pedidos];
     };
