@@ -172,6 +172,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 
 - P4d921ea9 (PUCPR Medicina 2023/1 q4, oficial B; SR-3, 30/12): os dois professores às cegas marcaram A: o exemplo do militar que espera os tártaros "que nunca chegam" ilustra a inutilidade do preparo sem fim.
 
+- P3ed58df5 (UFSM 2024 q60, oficial E; SR-3, 30/12): dois de três professores às cegas marcaram A; a leitura mais segura (V, F, V, F) não está entre as alternativas.
+
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
 - Pa718264f (Cederj 2025.1 q1, A)
@@ -186,3 +188,5 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - P4cd29465 (UFAM 2026 PSC 3ª etapa q11, E), P5779b76b (Unifor 2026/2 q31, E) e P7d418719 (Unifor 2026/1 q48, D): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); a resolução explica o ponto discutível.
 - Pbba3bb2e (UFSM 2026 q67, B), P1870753d (Unitins 2020/1 q34, B) e Pd5ab7316 (Unitins 2021/1 q32, C): os dois professores chegaram à oficial (SR-3, 30/12). Em Pbba3bb2e a prova diz "brain fog" onde a palavra de Oxford 2024 foi "brain rot"; em P1870753d a afirmativa I põe Itabira no Vale do Aço (fica no Quadrilátero Ferrífero); nenhuma das duas muda a resposta.
 - P478d6869 (UEMA 2022, E) e P993eb9a9 (Unitins 2022/1, D): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); em P993eb9a9 a afirmativa II fala em "vida atarefada", que o texto não cita; a resolução explica a leitura da banca.
+- Pc9911ec9 (UFSM 2023 q62, B): dois de três professores às cegas chegaram à oficial (o primeiro marcou C) (SR-3, 30/12); a resolução explica por que a C é mais fraca.
+- P9efb2f59 (UFT 2024/2 q12, D), Pa04f1e0d (UFSM 2024 q115, D), Pe5678a5c (UNIRG 2024/1 q14, B) e P3dcf698d (Fatec 2025/1 q25, A): os dois professores chegaram à oficial (SR-3, 30/12); em P9efb2f59 a A ("campo de fartura") também força o poema, e em Pa04f1e0d a 1ª afirmativa é discutível; a resolução explica a leitura da banca.
