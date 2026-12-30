@@ -43,7 +43,7 @@ const S = [
   ['"é a volta da base" antes de os pontos andarem', A, "borda: { ate: 1, em: 0.3, depois: 'corre', conta: 1.2 }", "borda: { ate: 1, em: 0.3, conta: 1.2 }"],
   ['a volta da base só pela metade', A, 'lasca, volta: E.pontos }', 'lasca }'],
   ['o ponto some atrás', A, 'mix(1, 0.7, tras)', 'mix(1, 0.2, tras)'],
-  ['"quase um triângulo" sem fatia acesa', A, "uma: { ate: 1, em: 0.4 }", "uma: { ate: 1, em: 0.4, apos: 0.6 }"],
+  ['"quase um triângulo" sem fatia acesa', A, "['Cada fatia', { com: 'uma', t: ' é quase um triângulo.' }]", "['Cada fatia é quase um triângulo.', { com: 'uma', t: '' }]"],
   ['a fatia acesa não é a do meio', A, 'f1 = raioDe((FATIAS - 1) / 2), f2 = raioDe((FATIAS + 1) / 2)', 'f1 = raioDe((FATIAS + 1) / 2), f2 = raioDe((FATIAS + 3) / 2)'],
   ['fatias grossas demais para serem triângulos', A, 'FATIAS = 13', 'FATIAS = 5'],
   ['a base muda de lugar quando vira 2πr', A, 'conta(x0 + 0.5, by - 17,', 'conta(x0 + 9, by - 17,'],
