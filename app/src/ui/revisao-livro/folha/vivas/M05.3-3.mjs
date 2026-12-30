@@ -22,7 +22,7 @@ export const roteiro = {
     { fala: ['Troque x por {um}:', { com: 'r1', t: ' dá {y1}.' }], luz: { l1: 1 }, move: { x1: L(1.2), r1: L(0.5, 'x1', 0.7), y1: L(1.3, 'r1'), p1: L(0.6, 'y1'), c1: L(1.2, 'p1', 0.5) } },
     { fala: ['Soma fora:', { com: 'r2', t: ' a altura sobe {k}.' }], luz: { l2: 1 }, move: { x2: L(1.1), k2: L(0.8, 'x2'), r2: L(0.5, 'k2', 0.9), y2: L(1.4, 'r2'), s2: L(1.3, 'y2', 0.6) } },
     parentese(3, ['Vértice: parêntese dá {zero},', { com: 't3', t: ' x = {x3}.' }]),
-    parentese(4, ['Vértice: parêntese dá {zero},', { com: 't4', t: ' x = {x4}.' }]),
+    parentese(4, ['Parêntese dá {zero}:', { com: 't4', t: ' x = {x4}.' }]),
     { fala: ['Menos na frente:', { com: 'r5', t: ' troca o sinal.' }], luz: { l5: 1 }, move: { x5: L(1.1), r5: L(0.5, 'x5', 0.9), y5: L(1.35, 'r5'), s5: L(1.7, 'y5'), eixoX: L(0.3, 's5', 0.6) } },
     { fala: ['Fora: altura.', { com: 'fim', t: ' Dentro: lado contrário.' }], move: { fim: L(1, null, 2.2) } },
   ],
@@ -94,7 +94,7 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
     nomes += rot(i, `(x ${de} 2)²`, v) + [x, ig, ze].map((p) => esc(p, e)).join('') + esc(sg, e * deixa(tr)) + esc(k, e * deixa(tr)) + esc(f[0], fase(tr, 0.3, 0.5)) + esc(f[1], fase(tr, 0.4, 0.6)) + (tr >= 1 ? (res < 0 ? esc(f[2], deixa(nx)) : '') + esc(d, deixa(nx)) : '');
     if (meio) voo += caixa(px, py, res > 0 ? fase(tr, 0.76, 1) : 0, 1) + sinal(de, 1 - fase(tr, 0.4, 0.5)) + sinal(para, fase(tr, 0.5, 0.6) * (res > 0 ? 1 - fase(tr, 0.76, 0.84) : 1)) + `<text class="f-mao t-semh t-viaja" style="font-size:${t.toFixed(1)}px" x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="middle">2</text>`;
     o += caixa(k.m, linhas[i], 0, fase(e, 0.5, 1) * luz * (1 - fase(tr, 0, 0.25))) + caixa(d.m, d.y, res > 0 ? 1 : 0, (tr >= 1 ? 1 : 0) * luz);
-    voo += viaja(nx, { ...pa, x: res < 0 ? (f[2].a + d.b) / 2 : pa.x }, xe(res), sin(res), { sai: [-2, 60], chega: [20, 60] });
+    voo += viaja(nx, { ...pa, x: res < 0 ? (f[2].a + d.b) / 2 : pa.x }, xe(res), sin(res), res > 0 ? { sai: [-2, 60], chega: [110, 6] } : { sai: [-2, 60], chega: [120, 50] });
   });
   // −x²: −(1²) = −1
   { const [s, a, , f, b, m, d] = W(4, ['−(', '~1', '~²', '~)', '=', '−', '~1']), v = visto(E.l5, E.x5), r = { x: (m.a + d.b) / 2, y: linhas[4], l: 'mao', dx: TN * U, t };
@@ -106,7 +106,12 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
 /** a frase, embaixo da conta; a seta vai até o ponto que ela explica, e só aparece quando ele existe */
 export const nota = (H, { k: m, pedacos, E }, { z = 1, extra = 0 } = {}) => {
   const { x0, nota: y, LT, ex, ey, cx, y0 } = medidas(H, extra, z), P = [[1, 1], [1, 1 + K * suave(E.s2)], [K * suave(E.s3), 0], [-K * suave(E.s4), 0], [1, 1 - 2 * suave(E.s5)], null][m], noEixo = m === 2 || m === 3;
-  const alvo = P && [cx + P[0] * ex + (noEixo ? 16 : m === 1 ? 20 : 12), y0 - P[1] * ey + (noEixo ? 9 : 2)], de = [x0 - 7, y - LT.t1 * 0.28], op = [fase(E.p1, 0, 0.6), 1, fase(E.e3, 0.3, 1), fase(E.e4, 0.3, 1), fase(E.x5, 0.85, 1), 0][m];
-  const flecha = P ? aoLado([{ t: '', op: op * pedacos[0].op }, { t: '', op: 0 }], { x: x0, y, seta: [de, noEixo ? [(de[0] + alvo[0]) / 2 + 20, de[1] + 4] : [de[0] - 22, alvo[1] + 6], alvo], t1: LT.t1 }) : '';
+  const op = [fase(E.p1, 0, 0.6), 1, fase(E.e3, 0.3, 1), fase(E.e4, 0.3, 1), fase(E.x5, 0.85, 1), 0][m];
+  if (noEixo) { // embaixo do vértice que ela explica, com a seta curta
+    const X = m === 2 ? cx + 0.45 * ex : cx - 0.35 * ex - Math.max(largura(pedacos[0].t, LT.t1), 3.4 * ex), y1 = y0 + Math.max(2.15 * ey, LT.rot * 1.25 + LT.t1 * 0.85 + 25), ponta = [cx + P[0] * ex + (m === 2 ? 14 : -2), y0 + LT.rot * 1.25 + 9], de = [m === 2 ? X + 30 : X + 26, y1 - LT.t1 * 0.85];
+    return aoLado([{ t: '', op: op * pedacos[0].op }, { t: '', op: 0 }], { x: X, y: y1, seta: [de, [(de[0] + ponta[0]) / 2 + 6, (de[1] + ponta[1]) / 2 + 2], ponta], t1: LT.t1 }) + aoLado(pedacos, { x: X, y: y1, cor: 'sen', t1: LT.t1, t2: LT.t2, salta: LT.salta });
+  }
+  const alvo = P && [cx + P[0] * ex + (m === 1 ? 20 : 12), y0 - P[1] * ey + 2], de = [x0 - 7, y - LT.t1 * 0.28];
+  const flecha = P ? aoLado([{ t: '', op: op * pedacos[0].op }, { t: '', op: 0 }], { x: x0, y, seta: [de, [de[0] - 22, alvo[1] + 6], alvo], t1: LT.t1 }) : '';
   return flecha + aoLado(pedacos, { x: x0, y, cor: 'sen', t1: LT.t1, t2: LT.t2, salta: LT.salta });
 };
