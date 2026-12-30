@@ -99,6 +99,8 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
 - P0690e67b (S05.2, eleição dos EUA de 2016, oficial C): professor e auditor às cegas marcaram C, só porque A, B e D erram no
   que o mapa mostra; as duas partes da C pedem dados que a prova não dá ("maioria absoluta no Golfo" só vale somando os estados;
   "menos populosos" só como média por estado). Mantida pela regra (os dois chegam à oficial); a resolução explica os dois sentidos.
+- P68367da8 (UPE 2021 SSA3 · questão 95, S06.1, oficial C): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram D
+  (institucionalização, a rotinização do carisma de Weber); "substancialização" não é termo da sociologia dos movimentos sociais.
 - P74d6e0cf (Unicamp, S01.2): o auditor marcou B às cegas; o professor marcou A (oficial) com certeza alta. Mantida.
 - P3002827e (Unicamp 2026 q23, S01.3, oficial D): professor e auditor às cegas marcaram D. O aluno leigo ficava entre C e D:
   a resolução agora mostra por que a C erra no final. Dado para a coordenação: o auditor achou o mesmo item na Unicamp 2025;
