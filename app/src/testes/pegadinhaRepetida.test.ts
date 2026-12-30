@@ -23,11 +23,9 @@ describe('"Por que eu errei" e "A pegadinha" uma vez só quando contam o mesmo e
       armadilha: 'Esquecer os 80%: 1 100/50 = 22 kg, a alternativa B. Usar o gás de 1 hora em vez de 30 min dobra o resultado: 35,2 kg, a alternativa C.' };
     expect(erroEPegadinha(r, 'A', 'C')).toBeNull();
   });
-  it('sem letra citada, só vale para a alternativa mais parecida', () => {
-    const r = { erradas: { D: '12 é a turma da manhã antes das transferências. Depois de saírem 2 alunos, são 10.', A: '8 é a turma da tarde depois das transferências.' },
-      armadilha: 'Parar em 12, a turma da manhã antes das transferências.' };
-    expect(erroEPegadinha(r, 'B', 'D')).toBe(r.erradas.D);
-    expect(erroEPegadinha(r, 'B', 'A')).toBeNull();
+  it('sem letra citada, os dois blocos ficam: a semelhança sozinha juntava erros diferentes', () => {
+    const r = { erradas: { D: '12 é a turma da manhã antes das transferências. Depois de saírem 2 alunos, são 10.' }, armadilha: 'Parar em 12, a turma da manhã antes das transferências.' };
+    expect(erroEPegadinha(r, 'B', 'D')).toBeNull();
   });
   it('nada se perde: texto que traz algo a mais continua separado', () => {
     const r = { erradas: { D: 'A característica da eutética é a fusão a temperatura constante; falar em ebulição com temperatura aumentando não descreve a eutética.' },
