@@ -41,17 +41,20 @@ describe.skipIf(!montado)('questões de outra matéria (fora das 9 do site)', ()
 
   it('...mas continua no simulado da prova inteira, na posição e no número originais', () => {
     const prova = ler<ProvaCompleta>(join(PUB, 'provas', 'ueg-2026-2', 'prova.json'));
-    const fonte = ler<ProvaCompleta>(join(APP, 'conteudo-fonte', 'provas', 'ueg-2026-2', 'prova.json'));
+    // a anulada pelo Aprendice e a indisponível saem da prova publicada (anuladasAprendice.test.ts): a revisão pode anular outra
+    // questão desta prova a qualquer dia, e a posição se conta sem ela
+    const saiu = new Set(['anuladas-aprendice.json', 'indisponiveis.json'].flatMap((f) => Object.keys(ler<{ questoes: Record<string, unknown> }>(join(APP, 'conteudo-fonte', f)).questoes)));
+    const daFonte = ler<ProvaCompleta>(join(APP, 'conteudo-fonte', 'provas', 'ueg-2026-2', 'prova.json')).questoes.filter((q) => !saiu.has(q.id));
     const i = prova.questoes.findIndex((q) => q.id === 'P82bbfc0a');
-    expect(i).toBe(fonte.questoes.findIndex((q) => q.id === 'P82bbfc0a'));
-    expect(prova.questoes).toHaveLength(fonte.questoes.length);
+    expect(i).toBe(daFonte.findIndex((q) => q.id === 'P82bbfc0a'));
+    expect(prova.questoes.map((q) => q.id)).toEqual(daFonte.map((q) => q.id));
     const qp = prova.questoes[i];
     expect(qp.n).toBe(11);
     expect(qp.outraMateria).toBe('Artes');
     expect(comoQuestao(prova, qp).id).toBe('P82bbfc0a');
     const plano = planoDaProva(prova);
     expect(plano.itens[i]).toMatchObject({ id: 'P82bbfc0a', p: 'ueg-2026-2' });
-    expect(plano.itens).toHaveLength(fonte.questoes.length);
+    expect(plano.itens).toHaveLength(daFonte.length);
   });
 
   it('nenhuma questão da lista aparece em matéria nenhuma (banco, conteúdos, treino geral); todas seguem em uma prova', () => {
