@@ -30,6 +30,8 @@ export function T({ t, mao, faixas, toks, c, tag: Tag = 'span', ...resto }: { t:
  *  Enquanto o dono não aprovar, só existe no site de desenvolvimento: localStorage['fo-prio'] = 1 */
 const PRIO: boolean = import.meta.env.DEV && typeof localStorage !== 'undefined' && localStorage.getItem('fo-prio') === '1';
 if (PRIO) (globalThis as { __foPrio?: boolean }).__foPrio = true; // as cenas também põem a resposta maior
+/** teste da segunda letra (rev-letra-explicacao): localStorage['fo-letra'] = 2 */
+const LETRA2: boolean = PRIO && localStorage.getItem('fo-letra') === '2';
 /** o apoio: 0,8 do texto de hoje, sem passar de 14,8 px na tela para baixo */
 const miudo = (k0: number) => (PRIO ? Math.min(1, Math.max(0.8, 14.8 / (21 * k0))) : 1);
 
@@ -94,6 +96,19 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
       if (tem > cabe) h.style.fontSize = Math.max(24, Math.floor(cheio * cabe / tem * 2) / 2) + 'px';
       medeRisco(h);
     });
+    // janela baixa: se a folha da direita passa por uma ou duas linhas, os passos do exemplo cedem a sobra que têm em cima e embaixo; a letra não muda
+    if (PRIO) raiz.current?.querySelectorAll<HTMLElement>('.fo-dir').forEach((d) => {
+      d.querySelectorAll<HTMLElement>('li[data-justo]').forEach((l) => { l.style.height = l.dataset.justo!; l.removeAttribute('data-justo'); });
+      d.classList.remove('fo-cheia');
+      const passa = () => Math.ceil((d.scrollHeight - d.clientHeight - 1) / 30) * 30;
+      const cede = (falta: number) => {
+        const lis = [...d.querySelectorAll<HTMLElement>('.fo-ex li')].map((l) => { const h = l.offsetHeight; return { l, h, sobra: Math.max(0, h - Math.max(48, (l.children[1] as HTMLElement).offsetHeight + 2, (l.children[2] as HTMLElement).offsetHeight + 2)) }; });
+        const total = lis.reduce((a, x) => a + x.sobra, 0), tira = Math.min(falta, Math.floor(total / 30) * 30);
+        if (tira > 0) lis.forEach(({ l, h, sobra }) => { l.dataset.justo ??= l.style.height; l.style.height = h - tira * sobra / total + 'px'; });
+      };
+      if (passa() > 0) cede(passa());
+      if (passa() > 0) { d.classList.add('fo-cheia'); cede(passa()); }
+    });
     // a regra à mão é a maior letra da página: só diminui quando não cabe na linha
     if (PRIO) raiz.current?.querySelectorAll<HTMLElement>('.fo-regra .fo-g').forEach((g) => {
       g.style.fontSize = '';
@@ -107,7 +122,7 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
       const txt = q.classList.contains('fo-txt'), poe = (px: number, alta: number, min: boolean) => { q.style.setProperty('--rg', px + 'px'); q.style.setProperty('--rga', alta + 'px'); q.classList.toggle('fo-rg-min', min); };
       if (PRIO) { // a regra ocupa duas pautas por linha; a letra só diminui quando a linha não cabe
         q.style.removeProperty('--rg');
-        for (let d = 54; d >= 30; d -= 2) { q.style.setProperty('--rt', d + 'px'); t.style.width = 'auto'; const ok = t.offsetWidth <= q.clientWidth; t.style.width = ''; if (ok) return; }
+        for (let d = txt ? 54 : 50; d >= (txt ? 24 : 30); d -= 2) { q.style.setProperty('--rt', d + 'px'); t.style.width = 'auto'; const ok = t.offsetWidth <= q.clientWidth; t.style.width = ''; if (ok) return; }
         return;
       }
       const minimo = () => poe(txt ? 19 : 26, 31, true); minimo();
@@ -119,7 +134,7 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
   const ys = [100 / M.m, Hf / 2, Hf - 100 / M.m];
   return (
     <div className="fo-mesa">
-      <div className={kf('fich', PRIO && 'prio', PRIO && Hf < 810 && 'curta', Hf < 725 && 'baixa')} ref={raiz} onClick={aoClicar} style={{ ['--Wf' as string]: Wf + 'px', ['--H' as string]: Hf + 'px', width: 2 * Wf + 1, height: Hf, zoom: k, ...(PRIO ? { ['--k' as string]: k, ['--m' as string]: M.m } : {}) }}>
+      <div className={kf('fich', PRIO && 'prio', LETRA2 && 'letra2', PRIO && Hf < 810 && 'curta', Hf < 725 && 'baixa')} ref={raiz} onClick={aoClicar} style={{ ['--Wf' as string]: Wf + 'px', ['--H' as string]: Hf + 'px', width: 2 * Wf + 1, height: Hf, zoom: k, ...(PRIO ? { ['--k' as string]: k, ['--m' as string]: M.m } : {}) }}>
         <div className="fo-capa" />
         <section className="fo-folha fo-esq">{esq}</section><i className="fo-fio" /><section className="fo-folha fo-dir">{dir}</section>
         <svg className="fo-argolas" viewBox={`0 0 72 ${Hf}`} aria-hidden="true">
@@ -159,6 +174,16 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
   useLayoutEffect(() => {
     const fe = ref.current, fo = fe?.closest<HTMLElement>('.fo-folha');
     if (!fe || !fo) return;
+    if (PRIO) { // a regra pode acabar no meio de uma pauta: o desenho começa na linha seguinte
+      // a fórmula alta (fração dentro de fração, matriz, parêntese grande) ganha as pautas de que precisa: não desce em cima da nota
+      const g = fe.previousElementSibling?.querySelector<HTMLElement>(':scope.fo-alta > .fo-g, :scope.fo-mao > .fo-g');
+      if (g) {
+        g.style.height = ''; const G = g.getBoundingClientRect(), xs = [...g.querySelectorAll('.fo-fr,.fo-mz')].map((e) => e.getBoundingClientRect());
+        if (xs.length) { const alto = Math.max(...xs.map((r) => r.bottom), G.top) - Math.min(...xs.map((r) => r.top), G.bottom), falta = alto / M.k + 14 - g.offsetHeight; if (falta > 0) { const h = g.offsetHeight + Math.ceil(falta / 15) * 15; g.style.height = g.style.lineHeight = h + 'px'; } else g.style.lineHeight = ''; }
+      }
+      fe.style.marginTop = ''; const d = (((fe.offsetTop - 2) % 30) + 30) % 30;
+      if (d > 1.6 && d < 28.4 && !fe.classList.contains('fo-topo0')) fe.style.marginTop = (d <= 10 ? 30 - d : 60 - d) + 'px';
+    }
     const resto = ([...fo.children] as HTMLElement[]).filter((e) => e !== fe && fe.compareDocumentPosition(e) & 4)
       .reduce((a, e) => a + e.offsetHeight + (e.classList.contains('fo-sec') ? 30 : 0), 0);
     const livre = fo.clientHeight - fe.offsetTop - resto - 10 - pe, larga = fe.clientWidth;
@@ -218,6 +243,15 @@ export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: M
   };
   useLayoutEffect(() => {
     const q = ref.current?.previousElementSibling as HTMLElement | null;
+    if (PRIO) { // a folha anterior usa os mesmos elementos: o aperto dela (Caderno, janela baixa) sai antes de medir esta
+      cx.current?.closest('.fo-dir')?.classList.remove('fo-cheia'); ref.current?.querySelectorAll('li[data-justo]').forEach((l) => l.removeAttribute('data-justo'));
+      // a resposta é a maior letra, mas cabe na caixa
+      const fim = (cx.current?.clientWidth || 0) - 12;
+      ref.current?.querySelectorAll<HTMLElement>('u.fo-r').forEach((u) => {
+        u.style.fontSize = ''; const c = u.closest<HTMLElement>('.fo-conta')!, r = document.createRange(); r.selectNodeContents(c);
+        for (let t = parseFloat(getComputedStyle(u).fontSize) - 4; t >= 32 && (r.getBoundingClientRect().right - cx.current!.getBoundingClientRect().left) / M.k > fim; t -= 4) u.style.fontSize = t + 'px';
+      });
+    }
     if (q) { q.style.height = ''; q.style.height = Math.max(1, Math.round((q.offsetHeight - 15) / 30 + .3)) * 30 + 15 + 'px'; }
     ref.current?.querySelectorAll('li').forEach((l) => {
       const alt = Math.max((l.children[1] as HTMLElement).offsetHeight, (l.children[2] as HTMLElement).offsetHeight);

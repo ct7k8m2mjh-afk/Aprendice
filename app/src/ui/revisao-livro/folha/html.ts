@@ -31,6 +31,8 @@ const GL: Record<string, [string, string]> = {
   '≡': ['0 0 13 17', 'M1.8 6h9.4M1.8 10.2h9.4M1.8 14.4h9.4'], '⊢': ['0 0 13 17', 'M2.2 4v11.4M2.2 9.7h9'],
   // a barra do módulo da Caveat é inclinada e parece uma divisão
   '|': ['0 0 6 17', 'M3 .8v17.4'],
+  // o apóstrofo da Caveat parece aspas: S’ virava S”
+  '’': ['0 0 5 17', 'M3.9-3.4 2.3 1.8'],
   '⟂': ['0 0 14 17', 'M7 3.4v11.8M1.8 15.2h10.4'], '⊥': ['0 0 14 17', 'M7 3.4v11.8M1.8 15.2h10.4'],
 };
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -48,8 +50,12 @@ interface Pos { p: number; o: OpHtml }
 /** o traço em cima do algarismo que se repete na dízima: a letra da página não tem lugar para o sinal combinado, que saía de lado */
 const TRACO = /(\d)\u0305/g;
 const comTraco = (h: string) => h.replace(TRACO, '<span class="fo-ov">$1</span>');
+/** o que não se separa no fim da linha: palavra de uma letra ("a", "x"), sinal e os números dele ("b + d", "= 15"), número e unidade ("50 mg").
+ *  Entra com os tamanhos por importância (Caderno.tsx, PRIO). Troca o espaço por um que não quebra: o texto tem as mesmas letras, na mesma posição */
+const UNE: [RegExp, string][] = [[/(^|[\s(“])([A-Za-zÀ-ú]) (?=\S)/g, '$1$2\u00A0'], [/ (?=[=≈≠≤≥<>·+−×÷] )/g, '\u00A0'], [/([·+−×÷]) (?=\S)/g, '$1\u00A0'], [/(\d) (?=(?:m|cm|mm|km|dm|L|mL|kg|g|mg|h|min|s|km\/h|m\/s|mg\/mL|g\/cm³|m[²³]|cm[²³]|km²)(?![A-Za-zÀ-ú]))/g, '$1\u00A0']];
+const juntaLetra = (v: string) => ((globalThis as { __foPrio?: boolean }).__foPrio ? UNE.reduce((a, [r, t]) => a.replace(r, t), v) : v);
 function letras(v: string, d: Pos): string {
-  if (!d.o.mao) return comTraco(esc(v));
+  if (!d.o.mao) return comTraco(esc(juntaLetra(v)));
   let out = '';
   for (const ch of v) {
     const g = GL[ch], h = !g ? GLIFOS_MAO[ch] : undefined;
