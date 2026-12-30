@@ -181,6 +181,9 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   P08dd210d (UNIRG 2024/2, C; "inferiores a 10⁻¹¹ m" deixaria a D caber ao pé da letra). O segundo professor marcou as mesmas letras.
 - **Gabarito com ressalva** P3f17afef (Acafe 2026 inverno q35, F10.5; oficial B): dois professores às cegas marcaram C, porque
   "aproximadamente uniforme" (afirmativa V) é subjetivo. A curva do cerúmen varia cerca de 17 dB, o que sustenta a V falsa e a letra B.
+- **Gabarito discutível — o dono decide** P10f927ec (UFAM 2023, F11.2; oficial E): dois professores às cegas marcaram B. A III diz que a
+  carga positiva no ponto médio está em equilíbrio estável: só vale para desvios ao longo da reta que une as cargas, e o enunciado não
+  diz isso. A E se sustenta nessa leitura; mantida, com a ressalva dita no passo e em erradas.B.
 - **Transcrição** (F09.5; prints certos): alternativas vazias em Pb89e7458 (UEL 2020, com "22 / 27" na E) e Pc7435958 (ITA 2022, com
   resto da questão vizinha no fim); número de página grudado em P3d68b43c (UERJ 2022, D "12 36", e "66 5 cm" por 66/5 cm);
   sinais ilegíveis em P3d95b694 (UFPR 2025); frações quebradas em P2afa80e2 (UFAM 2026, B a D) e Pf55764d7 (Famerp 2024, A e E);
