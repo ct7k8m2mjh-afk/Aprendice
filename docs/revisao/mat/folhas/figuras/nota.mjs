@@ -25,7 +25,8 @@ export const aoLado = ([um, dois], { x, y, a = 'start', cor = '', seta, t1 = LET
   let r = '';
   if (seta && (depois ? dois : um).op > 0.01) {
     const p = 1 - (1 - lim((depois ? dois : um).op)) ** 2, [A, B, C] = seta, q = (t) => [0, 1].map((i) => (1 - t) ** 2 * A[i] + 2 * t * (1 - t) * B[i] + t * t * C[i]), P = Array.from({ length: 13 }, (_, i) => q(p * i / 12)), g = Math.atan2(P[12][1] - P[10][1], P[12][0] - P[10][0]), f = (d) => `${n(P[12][0] - 10 * Math.cos(g + d))} ${n(P[12][1] - 10 * Math.sin(g + d))}`;
-    r = `<path class="f-traco" d="M${P.map((v) => v.map(n).join(' ')).join('L')}"/>` + (p > 0.6 ? `<path class="f-traco" d="M${f(0.55)}L${P[12].map(n).join(' ')}L${f(-0.55)}"/>` : '');
+    const gr = t1 < LETRA - 1 ? ` style="stroke-width:${n(Math.max(1.6, t1 * 0.085))}"` : ''; // letra menor, seta mais fina
+    r = `<path class="f-traco"${gr} d="M${P.map((v) => v.map(n).join(' ')).join('L')}"/>` + (p > 0.6 ? `<path class="f-traco"${gr} d="M${f(0.55)}L${P[12].map(n).join(' ')}L${f(-0.55)}"/>` : '');
   }
   return r + op(letra('f-mao f-nota', x, y, um.t, t1, a), um.op) + op(letra(`f-mao${cor && ' t-f'} f-nota${cor && ' t-' + cor}`, x, y + salta, dois.t, t2, a), dois.op);
 };

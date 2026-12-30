@@ -17,7 +17,9 @@ const cl = (c = '') => c.split(' ').filter(Boolean).map((x) => ' t-' + x).join('
  * (apagado), 'semh' (sem o contorno que limpa o fundo; use dentro de áreas pintadas). `a`: 'start' | 'middle' | 'end'.
  * Por padrão senta na pauta; `solto: true` usa o y exato (só para nome de ponto que não cabe na pauta).
  */
-export const texto = (x, y, s, { c = '', a = 'middle', solto = false } = {}) => `<text class="f-t${cl(c)}" x="${n1(x)}" y="${n1(solto ? y : base(y))}" text-anchor="${a}">${String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
+/** `t`: o tamanho da letra, em px do desenho (letras.mjs); sem ele, vale o do estilo */
+const tam = (t) => (t ? ` style="font-size:${n1(t)}px"` : '');
+export const texto = (x, y, s, { c = '', a = 'middle', solto = false, t = 0 } = {}) => `<text class="f-t${cl(c)}"${tam(t)} x="${n1(x)}" y="${n1(solto ? y : base(y))}" text-anchor="${a}">${String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
 /** fração pequena com a barra em y (o numerador e o denominador ocupam 50px de altura) */
 export const fracao = (x, y, a, b, { c = '', m = 12 } = {}) => texto(x, y - 6, a, { c, solto: true }) + `<line class="f-r" style="stroke-width:1.8" x1="${n1(x - m)}" y1="${n1(y)}" x2="${n1(x + m)}" y2="${n1(y)}"/>` + texto(x, y + 19, b, { c, solto: true });
 /** segmento. estilos: 'f-r' traço principal · 'f-ax' eixo · 'f-pj' tracejado · 'f-cos' grosso terracota · 'f-sen' grosso azul · 'f-arco' médio azul */
@@ -57,7 +59,7 @@ export const plano = ({ x0, y0, ex = 60, ey = 30, de = -1, ate = 6, baixo = -1, 
 };
 /* ---- peças das cenas (tempo.mjs) */
 /** conta à mão dentro do desenho (Caveat 28). `c`: 'f' o resultado (mais forte, na cor da matéria), 'cos', 'sen', 'l' (apagado) */
-export const mao = (x, y, s, { c = '', a = 'middle' } = {}) => `<text class="f-mao${cl(c)}" x="${n1(x)}" y="${n1(y)}" text-anchor="${a}">${String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
+export const mao = (x, y, s, { c = '', a = 'middle', t = 0 } = {}) => `<text class="f-mao${cl(c)}"${tam(t)} x="${n1(x)}" y="${n1(y)}" text-anchor="${a}">${String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
 /** a peça entrando ou saindo: p de 0 (não existe) a 1 (inteira) */
 export const some = (svg, p) => (p <= 0.01 || !svg ? '' : p >= 0.999 ? svg : `<g style="opacity:${p.toFixed(2)}">${svg}</g>`);
 /** a peça da vez: o mesmo tom, mais forte, por cima dela. p de 0 a 1; `c`: 'f-vez' azul · 'f-vez-c' terracota */
@@ -79,10 +81,10 @@ export const viaja = (p, de, ate, s, { sai, chega } = {}) => {
   for (let i = 1; i <= N; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
   const K = 0.18, q = (p < K ? p * p / (2 * K) : p > 1 - K ? 1 - K - (1 - p) ** 2 / (2 * K) : p - K / 2) / (1 - K), falta = q * L[N]; let i = 1; while (i < N && L[i] < falta) i++;
   const r = L[i] > L[i - 1] ? (falta - L[i - 1]) / (L[i] - L[i - 1]) : 0, x = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * r, y = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * r, dx = (de.dx || 0) + ((ate.dx || 0) - (de.dx || 0)) * q, t = String(s);
-  const letra = ({ l, dx: d = 0 }) => `<text class="${l === 'mao' ? 'f-mao' : l === 'm' ? 'f-t t-m' : 'f-t'} t-semh t-viaja" x="${n1(x + dx - d)}" y="${n1(y)}" text-anchor="middle">${t}</text>`, troca = Math.max(0, Math.min(1, (q - 0.44) / 0.12));
-  return caixinha(x + dx, y, t) + (de.l === ate.l ? letra(de) : some(letra(de), 1 - troca) + some(letra(ate), troca));
+  const CHEIA = { mao: 28, m: 21, n: 18 }, k = (o) => (o.t ? o.t / CHEIA[o.l] : 1), letra = ({ l, dx: d = 0, t: px }) => `<text class="${l === 'mao' ? 'f-mao' : l === 'm' ? 'f-t t-m' : 'f-t'} t-semh t-viaja"${tam(px)} x="${n1(x + dx - d)}" y="${n1(y)}" text-anchor="middle">${t}</text>`, troca = Math.max(0, Math.min(1, (q - 0.44) / 0.12));
+  return caixinha(x + dx, y, t, k(de) + (k(ate) - k(de)) * q) + (de.l === ate.l && de.t === ate.t ? letra(de) : some(letra(de), 1 - troca) + some(letra(ate), troca));
 };
 /** o quadradinho azul da vez em volta de um número (x = o meio da tinta, y = a base) */
-export const caixinha = (x, y, s = '0') => { const w = 7.5 + 11.5 * String(s).length; return ret(x - w / 2, y - 20, w, 25, 'f-vez', 5); };
+export const caixinha = (x, y, s = '0', k = 1) => { const w = (7.5 + 11.5 * String(s).length) * k; return ret(x - w / 2, y - 20 * k, w, 25 * k, 'f-vez', 5 * k); };
 /** quanto se vê do número no lugar de onde ele saiu, com a viagem em `p`: some quando o que viaja descola e volta aos poucos */
 export const deixa = (p) => (p <= 0 || p >= 1 ? 1 : Math.max(0, Math.min(1, (p - 0.35) / 0.2)));

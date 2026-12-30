@@ -31,9 +31,9 @@ const reparte = (n) => {
   }
   return dias;
 };
-/** quantos blocos aparecem na frente da pilha: 3 colunas de 5, com 4 de fundo (3 · 5 · 4 = 60). O de cima, do lado da fila, sai primeiro */
-export const FUNDO = 4;
-export const lugarNaPilha = (v) => ({ x: PALCO.pilha + (1 - (v % 3)) * BW, h: (Math.floor(v / 3) + 0.5) * BH });
+/** a pilha tem os 60 blocos à vista: 3 colunas de 5, com 4 de fundo, os de trás um pouco para cima e para a direita. Sai primeiro o da frente, de cima. `n` = o lugar do bloco, de 0 (o último a sair) a 59 */
+const FUNDO = 4;
+export const lugarNaPilha = (n) => { const v = Math.floor(n / FUNDO), tras = FUNDO - 1 - (n % FUNDO); return { x: PALCO.pilha - 4 + (1 - (v % 3)) * BW + tras * 2.2, h: (Math.floor(v / 3) + 0.5) * BH + tras * 2, tras }; };
 
 /**
  * A agenda de um muro. `quem` = as pessoas, na ordem da fila; `comBloco` = já começam com o bloco na mão; `tempo` = os ritmos.
@@ -91,24 +91,24 @@ export const poses = (A, s) => A.quem.map((i, r) => {
   if (q) {
     const k = q.fixo ?? A.naFila(q.v, s), k0 = q.fixo ?? A.naFila(q.v, s - 0.02), anda = lim((k0 - k) * PALCO.passo / 0.02 / 40), g = q.de > 0 ? lim((s - q.de) / 0.14) : 1, tem = q.fixo === undefined && (A.comBloco || q.v >= A.n);
     const giro = vira(-1, 1, g), peso = Math.sin(s * 1.7 + r * 1.9);
-    return { i, x: vaga(k), y: mix(3, 8, g), vira: giro.vira, passo: -k * 2, d: PALCO.passo / 2, alto: anda, desce: 0.5 + 0.4 * peso, inclina: 0.8 * peso + 3 * anda, ...(tem ? segurando(giro.leva) : {}) };
+    return { i, x: vaga(k), y: mix(3, 8, g), vira: giro.vira, passo: -k * 2, d: PALCO.passo / 2, alto: anda, desce: 0.2 + 0.2 * peso, inclina: 0.8 * peso + 3 * anda, ...(tem ? segurando(giro.leva) : {}) };
   }
   const o = A.T[i].findLast((e) => s >= e.a) || A.T[i][0], p = lim((s - o.a) / (o.b - o.a)), v = Math.abs((o.x1 ?? o.x) - (o.x0 ?? o.x)) / (o.b - o.a);
   if (o.tipo === 'leva' || o.tipo === 'volta' || o.tipo === 'entra') {
-    const rapido = lim((v - 200) / 250), [e, emb] = andar(p, mix(0.2, 0.1, rapido)), L = Math.abs(o.x1 - o.x0), N = Math.max(1, Math.round(L / mix(25, 40, rapido))), frente = o.tipo === 'leva' ? 1 : -1, tem = o.tipo === 'leva' || o.leva, tg = Math.min(0.5, 0.13 / (o.b - o.a));
+    const rapido = lim((v - 200) / 250), [e, emb] = andar(p, mix(0.2, 0.1, rapido)), L = Math.abs(o.x1 - o.x0), N = Math.max(1, Math.round(L / mix(25, 35, rapido))), frente = o.tipo === 'leva' ? 1 : -1, tem = o.tipo === 'leva' || o.leva, tg = Math.min(0.5, 0.13 / (o.b - o.a));
     const giro = frente < 0 ? vira(o.tipo === 'entra' && o.leva ? -1 : 1, -1, p / tg) : vira(o.x0 === DIR ? -1 : 1, 1, p / tg), y = frente < 0 ? mix(o.tipo === 'entra' && o.leva ? 3 : 8, 3, lim(p * 4)) : mix(o.x0 === DIR ? 3 : 8, 8, lim(p * 4));
     return { i, x: mix(o.x0, o.x1, e), y, vira: giro.vira, passo: e * N, d: L / N, alto: emb, desce: tem ? 1.5 : 0, inclina: (tem ? -2 : 3) * emb + 8 * rapido * emb, ...(tem ? segurando(giro.leva) : {}) };
   }
   if (o.tipo === 'pega') { // estende os braços até o bloco de cima da pilha e traz para a barriga
-    const quando = A.pegos.reduce((a, b) => (Math.abs(b - (o.a + o.b) / 2) < Math.abs(a - (o.a + o.b) / 2) ? b : a), Infinity), resta = 60 - (A.comBloco ? A.n : 0) - A.pegos.filter((x) => x < quando).length, topo = lugarNaPilha(Math.max(0, Math.ceil(resta / FUNDO) - 1)), anda = o.x0 !== o.x1 ? suave(lim(p / 0.4)) : 1, x = mix(o.x0, o.x1, anda), alto0 = Math.abs(topo.x - o.x1), curto = o.b - o.a < 0.1 ? Math.min(1, 34 / Math.hypot(alto0 - 17, topo.h - 46)) : 1, alto = mix(17, alto0, curto), ht = mix(46, topo.h, curto), vai = suave(lim(p / 0.45)), vem = suave(lim((p - 0.45) / 0.55)), k = vai * (1 - vem), B = curto * lim((52 - topo.h) / 45);
+    const quando = A.pegos.reduce((a, b) => (Math.abs(b - (o.a + o.b) / 2) < Math.abs(a - (o.a + o.b) / 2) ? b : a), Infinity), resta = 60 - (A.comBloco ? A.n : 0) - A.pegos.filter((x) => x < quando).length, topo = lugarNaPilha(Math.max(0, resta - 1)), anda = o.x0 !== o.x1 ? suave(lim(p / 0.4)) : 1, x = mix(o.x0, o.x1, anda), alto0 = Math.abs(topo.x - o.x1), curto = o.b - o.a < 0.1 ? Math.min(1, 34 / Math.hypot(alto0 - 17, topo.h - 46)) : 1, alto = mix(17, alto0, curto), ht = mix(46, topo.h, curto), vai = suave(lim(p / 0.45)), vem = suave(lim((p - 0.45) / 0.55)), k = vai * (1 - vem), B = curto * lim((52 - topo.h) / 45);
     const dx = mix(mix(17, alto, vai), 17, vem), h = mix(mix(46, ht, vai), 46, vem);
     return { i, x, y: 5, vira: o.lado, passo: anda * (o.x0 !== o.x1 ? 1 : 0), d: Math.max(8, Math.abs(o.x1 - o.x0)), alto: anda < 1 ? 1 : 0, desce: 1.5 + 13 * B * k, inclina: 36 * B * k + 6 * k, mao: [dx - 7, -h + 4], maoTras: [dx + 8, -h + 4], ...(p >= 0.45 ? { bloco: { dx, h } } : {}) };
   }
   // assenta: (massa), abaixa com o bloco, solta, bate de leve e levanta
   const { f, h } = lugarDoBloco(o.bloco), B = lim((58 - h) / 52), dur = o.t - o.a, M = o.massa ? 0.46 : 0, u = lim((s - o.a) / dur), chao = 13; // o bloco apoia na linha do chão, 8 acima da sola
   const abaixa = suave(lim(u / (M || 0.01) * 2.2)), desce = (dur < 0.1 ? (v) => v : suave)(lim((u - M) / ((dur < 0.1 ? 1 : 0.86) - M))), sobe = suave(lim((s - o.t - (o.b - o.t) * 0.35) / ((o.b - o.t) * 0.65))), k = (o.massa ? Math.max(abaixa * 0.86, desce) : desce) * (1 - sobe), solto = s >= o.t;
-  const alvo = { dx: 21, h: h + 8 }, dx = mix(17, alvo.dx, desce), hh = mix(o.massa ? mix(46, Math.max(alvo.h + 24, 34), abaixa) : 46, alvo.h, desce), base = { i, x: o.x, y: 8, vira: 1, passo: 0, d: 20, alto: 0, desce: 1.5 + 15 * B * k, inclina: 46 * B * k };
-  if (o.massa && u < M) { const c = lim((u / M - 0.35) / 0.65), mx = mix(8, 32, 0.5 - 0.5 * Math.cos(c * 2 * Math.PI) ); return { ...base, mao: [mix(10, mx, abaixa), mix(-42, -13 - h + BH / 2, abaixa)], maoTras: [dx + 6, -hh + 5], ...(abaixa > 0.3 ? { colher: { g: 18 } } : {}), bloco: { dx: dx - 2, h: hh, atras: true }, massa: { p: c, bloco: o.bloco } }; }
+  const alvo = { dx: 21, h: h + 8 }, dx = mix(17, alvo.dx, desce), hh = mix(o.massa ? mix(46, Math.max(alvo.h + 24, 34), abaixa) : 46, alvo.h, desce), base = { i, x: o.x, y: 8, vira: 1, passo: 0, d: 20, alto: 0, desce: 1.5 + (dur < 0.1 ? 11 : 15) * B * k, inclina: 46 * B * k };
+  if (o.massa && u < M) { const c = lim((u / M - 0.35) / 0.65), mx = mix(8, 32, 0.5 - 0.5 * Math.cos(c * 2 * Math.PI) ); return { ...base, mao: abaixa < 0.35 ? [mix(10, -5, abaixa / 0.35), mix(-42, -36, abaixa / 0.35)] : [mix(-5, mx, (abaixa - 0.35) / 0.65), mix(-36, -13 - h + BH / 2, (abaixa - 0.35) / 0.65)], maoTras: [dx + 6, -hh + 5], ...(abaixa > 0.33 ? { colher: { g: 18 } } : {}), bloco: { dx: dx - 2, h: hh, atras: true }, massa: { p: c, bloco: o.bloco } }; }
   if (!solto) return { ...base, mao: [dx - 7, -hh + 4], maoTras: [dx + 8, -hh + 4], bloco: { dx, h: hh }, ...(o.massa ? { massa: { p: 1, bloco: o.bloco } } : {}) };
   const w = lim((s - o.t) / (o.b - o.t)), bate = o.b - o.t > 0.3 && w < 0.5 ? Math.abs(Math.sin(w * 4 * Math.PI)) : 0, larga = suave(lim(w * 1.6));
   return { ...base, mao: [mix(dx - 5, 7, larga * (w > 0.5 ? 1 : 0.2)), mix(-alvo.h - 9 - 7 * bate, -20 - 22 * sobe, w > 0.5 ? suave((w - 0.5) * 2) : 0)], maoTras: [mix(dx + 6, 9, larga), mix(-alvo.h - 6, -24 - 14 * sobe, larga)], ...(o.massa && w < 0.55 ? { colher: { g: -50 } } : {}) };
@@ -119,5 +119,5 @@ const segurando = (k) => ({ mao: [10 * k, -42], maoTras: [25 * k, -42], bloco: {
 /** quantos blocos há na pilha no tempo s */
 export const naPilha = (A, s) => TOTAL - (A.comBloco ? A.n : 0) - A.pegos.filter((t) => s >= t).length;
 /** OS RITMOS, em segundos e px por segundo. `dias` = em quantos dias ainda há fila; `entre` = o tempo entre uma saída da fila e a outra; `corre` = a velocidade no acelerado; `pega` = quanto leva para pegar o bloco, no acelerado */
-export const TEMPO6 = { dias: 2, entre: (d, r) => (d ? (r ? 0.2 : 0.4) : r === 0 ? 0.05 : r === 1 ? 2.53 : 0.32), corre: 680, pega: 0.05, poe: (d, r) => (d > 1 ? 0.05 : d ? 0.2 : r ? 0.36 : 1.45), sai: (d, r) => (d > 1 ? 0.015 : d ? 0.08 : r ? 0.16 : 0.42), massa: (d, r) => !d && !r, vai: (d, r) => (d ? 390 : r ? 250 : 118), volta: (d) => (d ? 420 : 300), fila: 330, fim: 560 };
+export const TEMPO6 = { dias: 2, entre: (d, r) => (d ? (r ? 0.2 : 0.4) : r === 0 ? 0.05 : r === 1 ? 2.62 : 0.32), corre: 680, pega: 0.05, poe: (d, r) => (d > 1 ? 0.05 : d ? 0.2 : r ? 0.36 : 1.45), sai: (d, r) => (d > 1 ? 0.015 : d ? 0.08 : r ? 0.16 : 0.42), massa: (d, r) => !d && !r, vai: (d, r) => (d ? 390 : r ? 250 : 118), volta: (d) => (d ? 420 : 300), fila: 330, fim: 560 };
 export const TEMPO4 = { dias: 1, entre: (d, r) => (r ? 0.3 : 0.05), corre: 680, pega: 0.05, poe: (d) => (d ? 0.045 : 0.2), sai: (d) => (d ? 0.015 : 0.08), massa: () => false, vai: () => 390, volta: () => 420, fila: 330, fim: 560 };

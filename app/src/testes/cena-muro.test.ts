@@ -23,7 +23,7 @@ const escrito = (Q: Quadro, onde: 'pedreiros' | 'blocos' | 'dias') => { const n 
 describe('o muro ilustrado', () => {
   it('o muro tem 60 blocos, em 6 fiadas de 10 com as juntas desencontradas', () => {
     expect(pronto.length).toBe(60); const ys = [...new Set(pronto.map((b) => b.y))].sort((a, b) => b - a); expect(ys.length).toBe(6);
-    const f = ys.map((y) => pronto.filter((b) => b.y === y).map((b) => b.x).sort((a, b) => a - b)); f.forEach((r) => expect(r.length).toBe(10)); for (let i = 1; i < 6; i++) expect(Math.abs(f[i][0] - f[i - 1][0])).toBeCloseTo(9.5, 0);
+    const f = ys.map((y) => pronto.filter((b) => b.y === y).map((b) => b.x).sort((a, b) => a - b)); f.forEach((r) => expect(r.length).toBe(10)); for (let i = 1; i < 6; i++) expect(Math.abs(f[i][0] - f[i - 1][0])).toBeCloseTo(11.4, 0);
   });
   it('em todo quadro, o número de blocos escrito é o que está no muro, e é o número de pedreiros vezes o de dias', () => {
     const vistos = { 6: new Set<number>(), 4: new Set<number>() } as Record<number, Set<number>>;
