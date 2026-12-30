@@ -13,7 +13,7 @@ explicação — Peefb896f, P9b2d07a5, Pa8bd2834 —, 2 linha repetida); tratado
 
 Correção em massa (03/12): "A C diz" -> "A alternativa C diz" em 579 textos de 132 arquivos (441 questões).
 
-CONTINUAR DE (30/12): FILOSOFIA (L01–L08) completa; falta o crítico de tela de L05–L08 e o auditor das já revisadas (no fim da matéria). SOCIOLOGIA: fluxo de 30/12 (professor + leigo sonnet → professor2 só com risco → corretor → AUDITOR com `sr3.py auditor` e 3–4 fatos na web → conferência só do que o auditor mudou → final/aplica/registra → leigo novo nas falhas). Prompts e preparo em `ferramentas/super-revisao/fluxo-fs/` (`prep.py LOTE…`, `pr.sh PAPEL "LOTES"`). 80 lotes S montados (fs-S01.1-1 … fs-S08.5-1); S01.1–S01.2 no corretor. Anuladas tiradas dos lotes: Pf4b461c5, P99321ba3, P7283c45f.
+CONTINUAR DE (30/12, noite): FILOSOFIA e SOCIOLOGIA revisadas (`falta.py fs`: TERMINADO, 1470 no ar). Telas de L05–L08 varridas em 1280 e 1440, claro e escuro (307 questões, `fluxo-fs/varre.cjs`), sem defeito. Em curso: AUDITORIA das 587 de Filosofia já revisadas (`fluxo-fs/monta_aud.py` monta os lotes `fs-<sub>-audK` e `trabalho/aud-grupos.txt`; auditor → conf2 → `fecha.sh`); feito o que tiver commit "auditoria de L0x". Depois: citações (`citacoes.py fs todos`), letra solta ("a B erra" → "a alternativa B erra"), varredura de tela de tudo, tsc, vitest e resumo à coordenação.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Corrigidas | Achados (erro/falta/confuso) | Leigo de primeira | Crítico de tela |
