@@ -105,3 +105,19 @@
 @media (max-width: 1360px) { .bar-vai::view-transition-group(baralho), .bar-vai::view-transition-old(baralho), .bar-vai::view-transition-new(baralho) { border-radius: 29.7px; } }
 @keyframes bar-entra { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .bar-lq, .bar-carta, .bar-tras { transition: none; } }
+
+/* os cartões que o aluno tirou (aprovado pelo dono em 30/12/2026, flash-tirados): a capa sem leque, com o desenho apagado, e a linha no pé */
+.bar-vazia .bar-des > * { opacity: .38; }
+.bar-lado .bar-tirou { font-size: calc(44px * var(--fk)); line-height: 1.02; }
+.bar-tirados { margin: calc(34px * var(--fk)) 0 0 !important; font: 500 calc(15px * var(--fk))/1.4 var(--fonte); color: var(--tinta); }
+.bar-elo { scroll-margin-bottom: 24px; padding: 0; border: 0; background: none; font: 700 1em/1.4 var(--fonte); color: var(--t-texto); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bar-elo:hover { text-decoration-thickness: 2px; }
+/* os cartões voltam: o leque abre de trás da capa, uma vez */
+@media (prefers-reduced-motion: no-preference) { .bar-voltou .bar-lq { animation: bar-abre 380ms var(--ease); } }
+@keyframes bar-abre { from { transform: none; } }
+.bar-vazia .bar-mesa { margin-bottom: 0; }
+.bar-vazia .bar-tirados { margin-top: calc(24px * var(--fk)) !important; }
+.bar-mesa + .bar-tirados:not(.bar-vazia *) { margin: calc(-6px * var(--fk)) 0 calc(28px * var(--fk)) !important; }
+/* em janela baixa a margem da capa é menor: a linha desce, para não encostar nas cartas do leque */
+@media (max-height: 820px) { .bar-mesa + .bar-tirados:not(.bar-vazia *) { margin-top: calc(43px * var(--fk)) !important; } }
+.bar-tirados + .bar-nota { margin-top: calc(12px * var(--fk)); }
