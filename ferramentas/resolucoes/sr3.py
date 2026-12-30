@@ -308,6 +308,9 @@ def cmd_registra(lote):
                         'problema': k.get('problema', ''), 'correcao': k['como_deve_ficar'] if isinstance(k['como_deve_ficar'], str) else 'lista nova',
                         'status': 'corrigido'})
     for r in ler(base + '.rejeitados.json', []):
+        if isinstance(r, str):  # linha solta "Pxxxx (papel): motivo"
+            mm = re.match(r'(P[0-9a-f]+)\s*(?:\(([^)]*)\))?:?\s*(.*)', r, re.S)
+            r = {'id': mm.group(1), 'papel': mm.group(2) or '', 'motivo': mm.group(3)} if mm else {'motivo': r}
         out.append({'id': r.get('id', ''), 'sub': sub, 'papel': r.get('papel', ''), 'campo': r.get('campo', ''),
                     'problema': r.get('apontamento', r.get('problema', '')), 'correcao': r.get('motivo', r.get('porque', '')),
                     'status': 'não procede'})
@@ -418,7 +421,7 @@ _LETRA = [
     re.compile(r'(?<![\wÀ-ÿ])(?<![A-Z]\. )(?<![A-Z]\.)([BCD])(?![\wÀ-ÿ])(?!\.[A-Z])(?!\. (?:Sebastião|Pedro|João|Maria|Manuel|Afonso|Quixote|Casmurro|Isabel|Carolina|Ana|Inês|Leonor|Dinis|Fernando|Duarte|Henrique|Miguel|Luís|Francisco|Antônio|Benedita|Glória|Plácida|Severina|Eusébia))'),
     re.compile(r'(?:(?<=\ba )|(?<=\bda )|(?<=\bna )|(?<=à )|(?<=\be )|(?<=com )|(?<=\bou )|(?<=nem )|(?<=tiva )|(?<=tivas )'
                r'|(?<=letra )|(?<=letras )|(?<=opção )|(?<=gabarito )|(?<=, )|(?<=; )|(?<=\( )|(?<=· ))([AE])(?![\wÀ-ÿ])'),
-    re.compile(r'(?<![\wÀ-ÿ])(?<!“)(?<!/ )(?<!")([AE])(?=\s*[✓✗·,.;:)]|\)| e \[[^\]]{1,2}\]| e [BCD]\b| ' + _VERBO + r'\b)'),
+    re.compile(r'(?<![\wÀ-ÿ])(?<!“)(?<!/ )(?<!")([AE])(?=\s*[✓✗·,.;:)]|\)| e \[[^\]]{1,2}\]| e [BCD]\b| ' + _VERBO + r'\b(?! por\b))'),
     re.compile(r'(?<=\()([AE])(?=\))'),
     # SR-7 (03/12): "A (opinião...)", "Descarte A", "derruba A (1876)", "Escolher A por..." vazavam a letra
     re.compile(r'(?<![\wÀ-ÿ\[])([AE])(?=\s*\(|$)'),
