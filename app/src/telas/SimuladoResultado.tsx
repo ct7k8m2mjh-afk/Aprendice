@@ -12,15 +12,18 @@ import { ResolucaoView } from '../ui/Resolucao';
 import { NumeroDaProva } from '../logica/numeroProva';
 import { classeCorSimulado, casasDaFolha, posDoItem, ultimoDaFolha } from '../logica/simulados';
 import { entraramNaRevisao } from '../logica/tentativasSimulado';
+import { useRegiao } from '../ui/FiltroRegiao';
 import { useIrmas } from '../dados/irmas';
 import type { Letra, MateriaId, Resolucao } from '../dados/tipos';
 
 const SEM_RISCO: Set<Letra> = new Set();
 const nada = () => {};
 
-/** O que o simulado mandou para a revisão espaçada (o mesmo texto na prova inteira e no simulado por conteúdo). */
-export function fraseDaRevisao(erros: number, naRevisao: number): string {
+/** O que o simulado mandou para a revisão espaçada (o mesmo texto na prova inteira e no simulado por conteúdo). A prova de
+ *  fora da região do aluno não entra na Revisão de hoje do Início: a frase diz onde os erros dela voltam. */
+export function fraseDaRevisao(erros: number, naRevisao: number, soNaMateria = 0): string {
   if (!erros) return 'Nenhum erro e nenhuma questão em branco.';
+  if (!naRevisao && soNaMateria) return soNaMateria === 1 ? '1 questão (erro ou em branco) volta em “Revise seus erros”, na página da matéria.' : `${soNaMateria.toLocaleString('pt-BR')} questões, entre erros e em branco, voltam em “Revise seus erros”, na página de cada matéria.`;
   if (!naRevisao) return 'Nenhuma questão entrou na sua revisão.';
   return naRevisao === 1 ? '1 questão entrou na sua revisão (erro ou em branco).' : `${naRevisao.toLocaleString('pt-BR')} questões entraram na sua revisão, entre erros e em branco.`;
 }
@@ -43,7 +46,8 @@ export function SimuladoResultado() {
   // anuladas no lugar delas no gabarito (dono, 16/12/2026): "Anulada" no lugar do número, sem abrir
   const casas = useMemo(() => (f ? casasDaFolha(f.itens, f.itens[0]?.p ? prova : null, f.sid) : []), [f, prova]);
   // na prova inteira, só as que têm casa no banco entram na revisão (as de Artes ou Educação Física ficam no resultado)
-  const nRev = useMemo(() => (f && todas ? entraramNaRevisao(f.itens, todas, irmas) : 0), [f, todas, irmas]);
+  const { conj } = useRegiao();
+  const rev = useMemo(() => (f && todas ? entraramNaRevisao(f.itens, todas, irmas, conj) : null), [f, todas, irmas, conj]);
   const itAberto = f?.itens.find((x) => x.id === aberta);
   const qqAberta = questaoDoItem(itAberto, prova, todas);
   const qAberta = qqAberta?.q;
@@ -110,7 +114,7 @@ export function SimuladoResultado() {
         <div>
           <h1>{f.titulo}</h1>
           <p className="miolo num"><span>{f.acertos} de {f.total} certas</span>{'\u00a0· '}<span>{formataTempo(f.seg)}</span>{'\u00a0· '}<span>{new Date(f.ts).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}</span></p>
-          <p className="fraco" style={{ fontSize: 14, marginTop: 6 }}>{fraseDaRevisao(nErros, nRev)}</p>
+          <p className="fraco" style={{ fontSize: 14, marginTop: 6 }}>{fraseDaRevisao(nErros, rev?.noInicio || 0, rev?.soNaMateria)}</p>
         </div>
       </div>
       <section className={'secao' + corMat}>

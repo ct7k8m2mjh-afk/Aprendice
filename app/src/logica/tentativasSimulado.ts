@@ -12,8 +12,10 @@
  * (estado/migracao.ts, mesclaQ) nunca a repete.
  */
 import type { MateriaId } from '../dados/tipos';
+import type { MateriaRevisao } from '../dados/conteudo';
 import type { Estado, EstadoQuestao, ItemSimulado, SimuladoFeito, Tentativa } from '../estado/tipos';
 import { estadoMateriaVazio } from '../estado/tipos';
+import { passa, type RegiaoId } from './regiao';
 
 /** id da questão no ar -> matéria dela */
 export type Casas = ReadonlyMap<string, MateriaId>;
@@ -51,12 +53,18 @@ export function tentativasDoSimulado(f: Pick<SimuladoFeito, 'ts' | 'itens'>, cas
   return out;
 }
 
-/** Quantas questões erradas ou em branco de um resultado entraram na revisão: na prova inteira, só as que têm casa. */
-export function entraramNaRevisao(itens: SimuladoFeito['itens'], mats: { id: MateriaId; banco: { id: string }[] }[], irmas: Irmas | null | undefined): number {
-  const erros = itens.filter((x) => !x.ok);
-  if (!erros.some((x) => x.p)) return erros.length;
+/** Onde voltam as questões erradas ou em branco de um resultado (na prova inteira, só as que têm casa). `noInicio`: as que a
+ *  Revisão de hoje mostra, pela mesma conta dela, só a região do aluno (`conj`; dono, 07/12/2026). `soNaMateria`: as de
+ *  prova de outra região, que voltam só em "Revise seus erros" da matéria, onde não há filtro de região. */
+export function entraramNaRevisao(itens: SimuladoFeito['itens'], mats: Pick<MateriaRevisao, 'id' | 'banco' | 'retiradas'>[], irmas: Irmas | null | undefined, conj: Set<RegiaoId> | null): { noInicio: number; soNaMateria: number } {
   const casas = casasDoBanco(mats);
-  return new Set(erros.map((x) => (x.p ? casaDoItem(x, casas, irmas)?.id : x.id)).filter(Boolean)).size;
+  const erradas = new Set(itens.filter((x) => !x.ok).map((x) => (x.p ? casaDoItem(x, casas, irmas)?.id : x.id)));
+  const n = { noInicio: 0, soNaMateria: 0 };
+  for (const mc of mats) {
+    for (const q of mc.banco) if (erradas.has(q.id)) n[passa(q, conj) ? 'noInicio' : 'soNaMateria']++;
+    n.noInicio += (mc.retiradas || []).filter((q) => erradas.has(q.id)).length; // no lugar dela volta outra do conteúdo
+  }
+  return n;
 }
 
 /** Junta uma tentativa ao histórico da questão, em ordem de tempo; a que já está lá (mesmo momento) não entra de novo. */

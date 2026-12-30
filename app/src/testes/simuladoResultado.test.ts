@@ -8,9 +8,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ProvaCompleta, QuestaoProva } from '../dados/provasCompletas';
 import { comoQuestao } from '../dados/provasCompletas';
-import { substituiSemMarcar } from '../estado/loja';
+import { pegaEstado, substituiSemMarcar } from '../estado/loja';
 import { estadoVazio, type SimuladoAndamento, type SimuladoFeito } from '../estado/tipos';
 import { andamentoNaFolha, casasDaFolha, planoDaProva, posDoItem, ultimoDaFolha } from '../logica/simulados';
+import { App } from '../App';
 import { SimuladoExec } from '../telas/SimuladoExec';
 import { SimuladoResultado } from '../telas/SimuladoResultado';
 import { ImgPrint } from '../ui/QuestaoCartao';
@@ -104,5 +105,70 @@ describe('telas do simulado de prova inteira', () => {
     expect((el.querySelector('.q-barq .p i') as HTMLElement).style.width).toBe('25%');
     expect([...el.querySelectorAll('.folha-resp .fr-q .num')].map((x) => x.textContent)).toEqual(['91', '92', '94']);
     expect(imagens.some((u) => u.endsWith('provas/enem-x/q/92.webp'))).toBe(true);
+  });
+
+  const emAndamento = (i: number, resp: SimuladoAndamento['resp'] = {}): SimuladoAndamento => { const p = planoDaProva(prova, 'd2'); return { sid: p.sid, titulo: p.titulo, modo: 'prova', itens: p.itens, resp, marcadas: [], i, limiteSeg: null, usadoSeg: 0, iniciadoEm: 1, pausado: false }; };
+
+  it('o print já entra na tela com o tamanho dele, e a largura do cartão é a certa antes de a imagem chegar', async () => {
+    vi.stubGlobal('innerWidth', 1440); vi.stubGlobal('innerHeight', 900);
+    const largura = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(1000);
+    const estilo = document.createElement('style'); estilo.textContent = '.q-cartao{padding:0}'; document.head.appendChild(estilo);
+    substituiSemMarcar({ ...estadoVazio(), simulado: emAndamento(1) });
+    abre('/simulado/agora');
+    await espera(() => !!el.querySelector('.q-print img'));
+    const img = el.querySelector('.q-print img') as HTMLImageElement;
+    expect(img.naturalWidth).toBe(0); // a imagem não chegou (o jsdom não baixa)
+    expect([img.getAttribute('width'), img.getAttribute('height')]).toEqual(['500', '300']);
+    // 500 px de print, na folga de leitura de 1,3x: cabe na coluna de 672
+    expect((el.querySelector('.q-cartao') as HTMLElement).style.getPropertyValue('--q-pw')).toBe('650px');
+    largura.mockRestore(); estilo.remove();
+  });
+
+  it('entregar pela tela: a resposta vai à questão irmã na mesma hora e o resultado sai marcado', async () => {
+    substituiSemMarcar({ ...estadoVazio(), simulado: emAndamento(1, { P91: { letra: 'A', seg: 5, ts: 1 }, P92: { letra: 'C', seg: 7, ts: 2 } }) });
+    abre('/simulado/agora');
+    await espera(() => !!el.querySelector('.q-cab-n'));
+    await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); // a lista das irmãs chega à parte
+    const botao = (t: string) => [...el.querySelectorAll('button')].find((b) => b.textContent === t) as HTMLButtonElement;
+    act(() => botao('Entregar').click());
+    act(() => botao('Entregar e ver resultado').click());
+    const e = pegaEstado();
+    expect(e.simuladosFeitos.map((f) => f.naRevisao)).toEqual([1]);
+    expect(Object.keys(e.materias.mat!.q).sort()).toEqual(['P91', 'velha']);
+    expect(e.materias.mat!.q.velha.tent).toEqual([{ letra: 'C', ok: false, ts: 2, seg: 7, ctx: 'simulado' }]);
+    await espera(() => !!el.querySelector('.gabarito-grade'));
+    expect(el.textContent).toContain('1 questão entrou na sua revisão');
+  });
+
+  it('prova de fora da região do aluno: a frase diz que os erros voltam na matéria, e não no Início', async () => {
+    const deSP = { ...prova, escola: 'Unesp' }, f = globalThis.fetch;
+    vi.stubGlobal('fetch', (u: string) => String(u).endsWith('mat/banco.json') ? Promise.resolve({ ok: true, json: () => Promise.resolve([{ id: 'P91', sub: 'M01.1', dif: 3, escola: 'Unesp', rg: 'sp' }, { id: 'velha', sub: 'M01.1', dif: 3, escola: 'Unesp', rg: 'sp' }]) })
+      : String(u).endsWith('prova.json') ? Promise.resolve({ ok: true, json: () => Promise.resolve(deSP) }) : f(u));
+    vi.resetModules(); // o banco das matérias fica guardado no módulo: carrega de novo, com a região
+    const [{ SimuladoResultado: Tela }, loja, rr] = await Promise.all([import('../telas/SimuladoResultado'), import('../estado/loja'), import('react-router-dom')]);
+    const perfil = (provasAlvo: string[]) => ({ nome: 'Ana', email: 'a@a', provasAlvo, meta: 100, criadoEm: 1 });
+    loja.substituiSemMarcar({ ...estadoVazio(), perfil: perfil(['enem']), simuladosFeitos: [feito] });
+    const { createElement: ce } = await import('react'), { createRoot: cr } = await import('react-dom/client');
+    act(() => { raiz = cr(el); raiz.render(ce(rr.MemoryRouter, { initialEntries: ['/simulado/resultado/5'] }, ce(rr.Routes, null, ce(rr.Route, { path: '/simulado/resultado/:ts', element: ce(Tela) })))); });
+    await espera(() => !!el.querySelector('.gabarito-grade'));
+    expect(el.textContent).toContain('2 questões, entre erros e em branco, voltam em “Revise seus erros”, na página de cada matéria.');
+    expect(el.textContent).not.toContain('entraram na sua revisão');
+    act(() => loja.substituiSemMarcar({ ...estadoVazio(), perfil: perfil(['unesp']), simuladosFeitos: [feito] }));
+    expect(el.textContent).toContain('2 questões entraram na sua revisão, entre erros e em branco.');
+  });
+
+  it('o site aberto traz sozinho o simulado já entregue às matérias, uma vez só', async () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
+    vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} });
+    vi.stubGlobal('scrollTo', () => {});
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
+    const antigo: SimuladoFeito = { ...feito, naRevisao: undefined };
+    substituiSemMarcar({ ...estadoVazio(), perfil: { nome: 'Ana', email: 'a@a', provasAlvo: ['enem'], meta: 100, criadoEm: 1 }, simuladosFeitos: [antigo] });
+    location.hash = '#/config'; // qualquer tela serve: quem traz é o App
+    act(() => { raiz = createRoot(el); raiz.render(createElement(App)); });
+    await espera(() => !!pegaEstado().simuladosFeitos[0].naRevisao);
+    const q = pegaEstado().materias.mat!.q;
+    expect(Object.fromEntries(Object.entries(q).map(([id, x]) => [id, x.tent.map((t) => [t.letra, t.ts, t.ctx])]))).toEqual({ P91: [['B', 5, 'simulado']], velha: [[null, 5, 'simulado']] });
+    location.hash = '';
   });
 });

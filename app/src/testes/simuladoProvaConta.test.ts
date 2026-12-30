@@ -15,7 +15,10 @@ import { progressoEscada, resumoMateria, semana } from '../logica/estatisticas';
 import { desempenhoPeriodo, diasDeConstancia, ondeParouLeve } from '../logica/inicio';
 import { dominioMateria, feitasDe } from '../logica/dominio';
 import { desempenhoPorNivel } from '../logica/nivel';
-import { filaDe } from '../logica/revisao';
+import { DIA, SEM_AGENDA, filaDe } from '../logica/revisao';
+import { vencidasDeTodas } from '../logica/revisaoDoDia';
+import { fraseDaRevisao } from '../telas/SimuladoResultado';
+import { regiaoDoEstado } from '../ui/FiltroRegiao';
 import { resumoErros } from '../logica/resumoErros';
 import { casaDoItem, casasDoBanco, entraramNaRevisao, trazSimulados } from '../logica/tentativasSimulado';
 
@@ -51,7 +54,26 @@ describe('simulado de prova inteira entra na revisão', () => {
     for (const id of ['Perrada', 'Pbranco', 'antiga']) expect(filaDe(s.mat!.q[id]), id).not.toBeNull();
     // o resultado da prova não muda: 5 questões com gabarito, 1 certa; e diz a verdade sobre a revisão (a de Artes fica fora)
     expect([f.total, f.acertos, f.naRevisao]).toEqual([5, 1, 1]);
-    expect(entraramNaRevisao(f.itens, mats(), IRMAS)).toBe(3);
+    expect(entraramNaRevisao(f.itens, mats(), IRMAS, null)).toEqual({ noInicio: 3, soNaMateria: 0 });
+  });
+
+  it('prova de fora da região do aluno: os erros não contam como os da Revisão de hoje (a mesma conta do Início)', () => {
+    const f = finaliza(sim(), mats(), prova, IRMAS), agora = f.ts + 3 * DIA;
+    // a prova (e a irmã "antiga") é de São Paulo; a do ENEM é a nacional
+    const sp = mats().map((mc) => ({ ...mc, banco: mc.banco.map((x) => ({ ...x, escola: 'Unesp', rg: 'sp' })) as Questao[] }));
+    const conj = (ids: string[]) => regiaoDoEstado({ pref: estadoVazio().pref, perfil: { nome: 'Ana', email: 'a', provasAlvo: ids, meta: 100, criadoEm: 1 } }).conj;
+    const conta = (ids: string[]) => ({ ...entraramNaRevisao(f.itens, sp, IRMAS, conj(ids)), inicio: vencidasDeTodas(sp, pegaEstado(), agora, SEM_AGENDA, conj(ids)).length });
+    expect(conta(['enem'])).toEqual({ noInicio: 0, soNaMateria: 3, inicio: 0 });
+    expect(conta(['unesp'])).toEqual({ noInicio: 3, soNaMateria: 0, inicio: 3 });
+    // eles voltam em "Revise seus erros" da matéria, que não tem filtro de região: é o que a frase diz
+    expect(resumoErros(sp[0], pegaEstado().materias.mat!, agora)).toMatchObject({ emRevisao: 3, hoje: 3 });
+    expect(fraseDaRevisao(3, 0, 3)).toBe('3 questões, entre erros e em branco, voltam em “Revise seus erros”, na página de cada matéria.');
+    expect(fraseDaRevisao(1, 0, 1)).toBe('1 questão (erro ou em branco) volta em “Revise seus erros”, na página da matéria.');
+    expect(fraseDaRevisao(3, 0, 0)).toBe('Nenhuma questão entrou na sua revisão.');
+    // simulado por conteúdo: a mesma conta (sem questões da região, o sorteio usa as de fora)
+    const cont = [{ m: 'mat' as const, id: 'Perrada', letra: 'C' as const, ok: false }, { m: 'mat' as const, id: 'Pcerta', letra: 'A' as const, ok: true }];
+    expect(entraramNaRevisao(cont, sp, IRMAS, conj(['enem']))).toEqual({ noInicio: 0, soNaMateria: 1 });
+    expect(entraramNaRevisao(cont, sp, IRMAS, null)).toEqual({ noInicio: 1, soNaMateria: 0 });
   });
 
   it('entregue sem a lista das irmãs: o que falta entra depois, e nada entra duas vezes', () => {
