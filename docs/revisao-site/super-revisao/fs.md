@@ -107,3 +107,5 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
 - P3002827e (Unicamp 2026 q23, S01.3, oficial D): professor e auditor às cegas marcaram D. O aluno leigo ficava entre C e D:
   a resolução agora mostra por que a C erra no final. Dado para a coordenação: o auditor achou o mesmo item na Unicamp 2025;
   conferir se o ano da prova está certo.
+- P33a9d1ef (UPE SSA3 2026, S07.1, oficial D): professor e segundo professor às cegas marcaram D, com certeza média (o texto não cita
+  ações interrompidas; as outras não tratam do que a questão pede). Mantida; a resolução diz isso ao aluno.
