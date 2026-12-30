@@ -5,16 +5,16 @@
  * O que é só de uma cena fica em cena-<nome>.test.ts (ou em `provas`, no arquivo dela). As peças de leitura: quadro.ts.
  */
 import { describe, expect, it } from 'vitest';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { batem, CHEIOS, corta, dentro, igualdades, leQuadro, linhasDe, mede, numerosDe, salto, tapa, viagens, voa, atePar, type Nome, type Quadro } from './quadro';
+import { batem, CHEIOS, corta, dentro, igualdades, leQuadro, linhasDe, mede, numerosDe, queixasDeImagem, salto, tapa, viagens, voa, atePar, type Nome, type Quadro } from './quadro';
 
 const FIG = join(resolve(__dirname, '../../..'), 'docs/revisao/mat/folhas/figuras');
 type Valores = Record<string, number>;
 interface Trilha { nome: string; de: number; para: number; a: number; b: number; luz?: boolean; conta?: number }
 interface Momento { k: number; fala: string; partes: { t: string; a: number; com?: string }[]; espera: number; dur: number; ini: number; fim: number; trilhas: Trilha[]; antes: Valores; depois: Valores }
 interface Linha { M: Momento[]; dur: number; fim: Valores }
-interface CenaLivro { cena: string; desc: string; alturas: number[]; linha: Linha; numeros: () => Record<string, number | string | number[]>; /** nomes de numeros() que a frase dá de saída (não são resultado) */ dados?: string[]; desenho: (H: number, E?: Valores) => string; provas?: Record<string, () => void> }
+interface CenaLivro { cena: string; desc: string; alturas: number[]; linha: Linha; numeros: () => Record<string, number | string | number[]>; /** nomes de numeros() que a frase dá de saída (não são resultado) */ dados?: string[]; desenho: (H: number, E?: Valores) => string; /** as imagens que ela usa (ilustra.mjs) */ pecas?: string[]; provas?: Record<string, () => void> }
 
 const FIGURAS = import.meta.glob('../../../docs/revisao/mat/folhas/figuras/*.mjs'), abre = (f: string) => FIGURAS['../../../docs/revisao/mat/folhas/figuras/' + f]();
 const T = await abre('tempo.mjs') as { LETRAS: number; CENA: number; GIRO: number; RESPIRO: number; RESPIRO_FIM: number; MOMENTOS: number[]; ACENDE: number; PARADA: number; TELA: number; estado: (L: Linha, t: number) => { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores }; limpa: (s: string) => string };
@@ -149,6 +149,12 @@ describe.each(CENAS)('%s', (_, C) => {
       if (v.t1 - v.t0 < 0.7) q.diz('pressa' + d, `${d} anda em ${(v.t1 - v.t0).toFixed(2)} s: ninguém acompanha`);
     }
     expect(q.lista).toEqual([]);
+  });
+  it('as imagens da cena: todas na lista `pecas`, com o arquivo no site e leves; nenhuma cobre nome, sai do palco, pula ou aparece de uma vez', () => {
+    const usadas = new Set<string>(), PUB = join(resolve(__dirname, '../..'), 'public');
+    for (const H of [...new Set([H0, Math.min(...C.alturas)])]) { const Qs = quadros(L, 60).map((t) => ({ t, Q: le(H, t) })); Qs.forEach(({ Q }) => Q.imagens.forEach((i) => usadas.add(i.src))); expect(queixasDeImagem(Qs, H), `altura ${H}`).toEqual([]); }
+    expect([...usadas].sort()).toEqual((C.pecas || []).map((p) => `ilustracoes/cenas/${p}.webp`).sort());
+    let soma = 0; for (const u of usadas) { const f = join(PUB, u); expect(existsSync(f), `falta o arquivo ${u}`).toBe(true); const k = statSync(f).size / 1024; soma += k; expect(k, `${u}: KB`).toBeLessThanOrEqual(150); } expect(soma, 'KB de imagem na cena').toBeLessThanOrEqual(700);
   });
   it('os quadros são leves (até 40 mil letras de SVG e poucos milésimos de segundo)', () => {
     const ts = quadros(L, 5), tempos = ts.map((t) => { const a = performance.now(), s = svg(H0, t); expect(s.length).toBeLessThan(40000); return performance.now() - a; }).sort((x, y) => x - y);

@@ -10,13 +10,15 @@ dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
 Escopo (coordenação, 03/12): esta sessão (SR-3) fica só com Português até o fim; História passou para a SR-7 e Inglês
 para a SR-8.
 
-CONTINUAR DE (30/12): P01.1 concluído; P01.2 lotes 1–44 gravados; conversão ao modelo concluída (`modelo` diz "nada a
+CONTINUAR DE (30/12): P01.1 concluído; P01.2 concluído: lotes 1–63 gravados (45–63 com auditor); P01.3 concluído (lotes 1–2); P01.4 concluído (lotes 1–7, todos com auditor); P01.5 concluído (lotes 1–2, com auditor); P02.1 começou (lotes 1–2 no professor); lote 64 de P01.2 gravado com auditor; conversão ao modelo concluída (`modelo` diz "nada a
 converter"). Lotes 45–48 remontados em 30/12 (o disco da sessão se perdeu antes de gravá-los). Fluxo de 30/12: professor +
 leigo (sonnet) → professor2 só com risco → corretor → AUDITOR (`sr3.py auditor <lote>`, confere as questões inteiras e
 confirma na web 3–4 fatos) → conferência só do que o auditor mudou → `final`/`aplica`/`registra` → commit → leigo novo nas
 falhas. As já revisadas de P01.1 e P01.2 passam pelo auditor no fim da matéria. Questões já revistas: `por-revisadas.json`
 (`sr3.py lote por <sub> 0` monta o próximo lote só com questões fora dessa lista).
-Transcrição estragada (para a coordenação): Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
+Direitos (para o dono): o print de P8a92fa5 (Unesp 2022) tem marca d'água do Objetivo; o Texto 8 da UDESC (Pda751756) cita o Brasil Escola como fonte do próprio texto da prova (a resolução não cita o site).
+Print cortado (para a coordenação): ufu-2026/q/003.webp (P24cf47ff), a última linha da alternativa D sai cortada ao meio.
+Transcrição estragada (para a coordenação): P2c7558f5 (alternativas da questão 2 gravadas nela; o site mostra o print), Pa1672287 (OCR do Texto 2 na alternativa E); P930b3687 (PUC-SP 2024 q44, texto ilegível; P28dd1ccf e P5eb62821 com número da questão colado na alternativa D); P87b60c52 e Pf06032f2 (P01.4; texto quebrado, comando ilegível), P376996c7 (texto do box colado na alternativa D), P8a92fa5 (alternativa E cortada em "nos quais ninguém pensa"); Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
 (resíduos "13", "01", "#####" nas alternativas), P2f2c8bc1 (trecho de Capitães da Areia colado na alternativa E),
 P54279fd0 (números romanos e grifo perdidos), P789b2ec7 (UERJ: o conto "Cena antiga" falta no print e no texto; só
 aparece na questão 13, P8d051273), Pead22660 e P476d1428 (alternativas sem letra no texto transcrito), P88dd1905 (trecho do romance colado na
@@ -131,6 +133,34 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.2 (lote 42, fluxo novo) | 15 | 14 | 1 (P3373e7cf sem acerto pleno após 3 tentativas: a B extrapola o texto, questão discutível) | 1 |
 | P01.2 (lote 43, fluxo novo) | 15 | 13 | 2 (passaram na 2ª tentativa; P92847288 e P9e46b252 com gabarito discutível) | 2 |
 | P01.2 (lote 44, fluxo novo) | 15 | 11 | 4 (passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 45, fluxo de 30/12, com auditor) | 15 | 14 | 1 (P29e9a656 passou na 2ª; P2fc68023 e P5d2ae0b5 texto-base-d12) | 0 |
+| P01.2 (lote 46, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 47, fluxo de 30/12, com auditor) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 48, fluxo de 30/12, com auditor) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 49, fluxo de 30/12, com auditor) | 15 | 14 | 1 (Pab81cab4: a letra vazou no teste; passou na 2ª; P5bc8e4d7 anulada) | 1 |
+| P01.2 (lote 50, fluxo de 30/12, com auditor) | 15 | 13 | 2 (Pafeeb46b passou na 2ª; P4cd29465 teve a letra vazada na 1ª e na 2ª e passou na 3ª) | 0 |
+| P01.2 (lote 51, fluxo de 30/12, com auditor) | 15 | 14 | 1 (P1870753d passou na 2ª) | 0 |
+| P01.2 (lote 52, fluxo de 30/12, com auditor) | 15 | 12 | 3 (Pd5ab7316 e Pf8906165 passaram na 2ª; P9ebdbfd2 anulada) | 1 |
+| P01.2 (lote 53, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 54, fluxo de 30/12, com auditor) | 15 | 12 | 3 (passaram na 2ª tentativa; P4d921ea9 anulada) | 1 |
+| P01.2 (lote 55, fluxo de 30/12, com auditor) | 15 | 12 | 3 (P0bb5f278 e P23221f2e passaram na 2ª; P3ed58df5 anulada) | 1 |
+| P01.2 (lote 56, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 57, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 58, fluxo de 30/12, com auditor) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 59, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 60, fluxo de 30/12, com auditor) | 15 | 15 | 0 | 1 (Pc219e9fe anulada) |
+| P01.2 (lote 61, fluxo de 30/12, com auditor) | 15 | 11 | 4 (3 passaram na 2ª; P9e52cccb anulada) | 1 |
+| P01.2 (lote 62, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 63, fluxo de 30/12, com auditor) | 15 | 14 | 1 (Pd3e768dd passou na 2ª) | 0 |
+| P01.3 (lote 1, fluxo de 30/12, com auditor) | 15 | 8 | 7 (a resposta aparecia antes do último passo; passaram na 2ª, depois da correção) | 0 |
+| P01.3 (lote 2, fluxo de 30/12, com auditor) | 12 | 8 | 4 (idem; passaram na 2ª) | 0 |
+
+## À espera de gabarito (SR-3, 30/12/2026)
+
+- P1555f957, P25dfface e P64c597c1 (EMESCAM 2022/1 q56, q59, q60): sem gabarito definitivo publicado; dois especialistas às cegas e o preliminar deram C, A e C. Entram com o gabarito do Aprendice.
+- UFRR 2026 (decisão da coordenação, 30/12, pela busca na web sobre o Edital 93/25-CPV; PDF não lido): q2 (P65edf099) e q9 (P2b2aa288) anuladas pela banca; q4 (Pe24503bc) teve o gabarito alterado (letra nova não conhecida): dois especialistas às cegas marcaram A e A, diferente do preliminar C; entra com o gabarito do Aprendice A (resolução a escrever).
+- P298602be (UFT 2023.2 q14): definitivo publicado em 15/05/2023, ainda não lido; especialistas A e A, preliminar B: anulada pelo Aprendice.
+- Sem resolução escrita (lote por-extra-1, 30/12): Pe24503bc (UFRR q4, A), P888a1ba3 (UDESC 2020.1, B) e Pe350965f (UNIRG 2021.1, C) receberam resolução e passaram pelo auditor. **Pendentes, sem resolução no site:** P448cc999 (PUCPR 2026.2, novela "Viver é prejudicial à saúde", de Jamil Snege) e Pd7b11d0e (UNIRG 2020.1, crônica sobre a felicidade): a letra oficial (B e D) não se explica só com o que a prova mostra, e a web não confirmou os fatos do livro (quem é Harry, Joana, Lucimara, Marcelo e o prefeito; o que a crônica diz da felicidade). Para fechar: ler a novela e o livro, ou liberar imperiossagrados.medium.com na rede da sessão.
 
 ## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
 
@@ -151,12 +181,25 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P8fcbd41d (UECE 2021.1 – 2ª fase q17, oficial C): os dois professores marcaram D, não a oficial C: em "Entender essa dinâmica é o primeiro passo", a oração é o sujeito (subjetiva), e a D a chama de predicativa.
 - P21c3fe9b (UECE 2022.2 – 2ª fase q11, oficial B): os dois professores marcaram A, não a oficial B: as aspas em "muito robustos" marcam a fala de outra pessoa, a pesquisadora citada.
 - P803806ac (UEG 2024/1 q11, oficial C): os dois professores marcaram B (dualidade), não a oficial C (redundância): a obra põe em par a hora da razão e a hora do coração.
+- P873b8ebc (UECE 2023.2 q2, oficial B): dois de três professores às cegas marcaram D (I, II e III corretas); o QConcursos também lista D: conferir o gabarito gravado contra o Comunicado 51/2023-CEV (site bloqueado nesta sessão).
 - P71b86b2c (UEMA PAES 2021 q7, oficial D): duas alternativas defensáveis: o "Senão" do poema vale "do contrário", que a gramática classifica como alternância (E), e a oficial é a D, adversidade.
 - P92847288 (UFT 2024/1 q2, oficial A): pede a alternativa incorreta e há duas: a A (oficial) e a C, porque o texto diz que a contradição e o conflito são justamente negados ao velho.
 - P0445f0c3 (URCA 2023.2 q93, oficial B): duas respostas defensáveis: a oficial B (irrigação da fazenda) e a D (diminuição dos leitos dos rios), e o texto não diz qual delas afeta a comunidade citada.
 - P750336e1 (URCA 2025.2 q94, oficial A): duas alternativas certas: a oficial A descreve bem o sufixo -al, e a E descreve bem o sufixo -ção.
 - P56cd835f (URCA 2025.2 q98, oficial E): duas alternativas certas: a oficial E e a A trazem, as duas, a classe correta de todas as palavras; e duas palavras da E ("ainda" e "sem") nem aparecem no trecho.
 - Pc176f9c9 (Unifesp Medicina 2020 q2, oficial B): nenhuma alternativa bate com o texto: a oficial B atribui aos brasileiros a máscara da polidez, e o autor diz que o convívio brasileiro é "justamente o contrário da polidez".
+
+- P5bc8e4d7 (PUCPR Medicina 2025/2 q3, oficial B; SR-3, 30/12): dois de três professores às cegas marcaram A, não a oficial B: o texto diz que a Caderneta "apresenta baixa adesão ou escassez de informações", e a B chama a Caderneta, ferramenta de coleta, de aspecto a cuidar.
+
+- P9ebdbfd2 (Unitins 2021/2 q40, oficial E; SR-3, 30/12): dois de três professores às cegas marcaram D (I e II): a III chama de "elogio falso" o eufemismo "Marrom"; E e D foram vistas como defensáveis.
+
+- P4d921ea9 (PUCPR Medicina 2023/1 q4, oficial B; SR-3, 30/12): os dois professores às cegas marcaram A: o exemplo do militar que espera os tártaros "que nunca chegam" ilustra a inutilidade do preparo sem fim.
+
+- P3ed58df5 (UFSM 2024 q60, oficial E; SR-3, 30/12): dois de três professores às cegas marcaram A; a leitura mais segura (V, F, V, F) não está entre as alternativas.
+
+- Pc219e9fe (PUC Minas Medicina 2024/1 q14, oficial C; SR-3, 30/12): dois de três professores às cegas marcaram D: a afirmativa I erra a época das epidemias (o texto diz 1850 e 1855).
+
+- P9e52cccb (PUC Minas Medicina 2027/1 q9, oficial C; SR-3, 30/12): enunciado com erro: a III põe o "assim" na segunda estrofe, e ele está na primeira; lida como está, só I e IV são corretas e não há essa alternativa.
 
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
@@ -169,3 +212,11 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - P266a38b3 (PUC-Campinas 2022 q7, A)
 - P6bd0fd04 (UDESC 2025.1 q43, C): a C é a única sequência possível; o alerta já explica a ironia da 1ª proposição.
 - P9e46b252 (UFSM 2025 q105, A)
+- P4cd29465 (UFAM 2026 PSC 3ª etapa q11, E), P5779b76b (Unifor 2026/2 q31, E) e P7d418719 (Unifor 2026/1 q48, D): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); a resolução explica o ponto discutível.
+- Pbba3bb2e (UFSM 2026 q67, B), P1870753d (Unitins 2020/1 q34, B) e Pd5ab7316 (Unitins 2021/1 q32, C): os dois professores chegaram à oficial (SR-3, 30/12). Em Pbba3bb2e a prova diz "brain fog" onde a palavra de Oxford 2024 foi "brain rot"; em P1870753d a afirmativa I põe Itabira no Vale do Aço (fica no Quadrilátero Ferrífero); nenhuma das duas muda a resposta.
+- P478d6869 (UEMA 2022, E) e P993eb9a9 (Unitins 2022/1, D): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); em P993eb9a9 a afirmativa II fala em "vida atarefada", que o texto não cita; a resolução explica a leitura da banca.
+- Pc9911ec9 (UFSM 2023 q62, B): dois de três professores às cegas chegaram à oficial (o primeiro marcou C) (SR-3, 30/12); a resolução explica por que a C é mais fraca.
+- P6b71b6f7 (UVA 2025.1 q2, A) e P6ca850ea (Unicentro 2026 q1, C): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); em P6ca850ea a III fala em "inclusão digital", que o texto só cita no último parágrafo; a resolução explica a leitura da banca.
+- P9efb2f59 (UFT 2024/2 q12, D), Pa04f1e0d (UFSM 2024 q115, D), Pe5678a5c (UNIRG 2024/1 q14, B) e P3dcf698d (Fatec 2025/1 q25, A): os dois professores chegaram à oficial (SR-3, 30/12); em P9efb2f59 a A ("campo de fartura") também força o poema, e em Pa04f1e0d a 1ª afirmativa é discutível; a resolução explica a leitura da banca.
+- P6fc623d9 (PUC Minas q2, D) e Paf8093b5 (PUC Minas q9, D): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); a resolução explica a leitura da banca.
+- Pd2b080d9 (Unitins q33, B), Pf0dda522 (Unitins q39, D) e P1c5b534d (PUC Minas q8, A): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); em Pf0dda522 a IV fala de "sobrenome dos seus ancestrais africanos", que o texto não traz; a resolução explica a leitura da banca. P56418163 (Unespar 2024 q5, C) e P6b791c1d (UEMA 2024 q2, E): os dois professores chegaram à oficial, com certeza média; a resolução explica a leitura da banca. P1c5b534d não é texto-base-d12: o print traz o artigo citado.

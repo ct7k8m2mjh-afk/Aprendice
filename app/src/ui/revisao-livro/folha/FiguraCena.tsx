@@ -14,21 +14,31 @@ import { reduz, SetaDeNovo } from '../comum';
 import { Icone } from '../../Icone';
 import type { FigPronta } from '../../../logica/folha';
 import { LARGURA_PRONTA, svgDaFigura } from './figura';
+import { emenda } from './emenda';
 import { htmlFolha } from './html';
 import { ocupada, soltaVez, tomaVez } from './vez';
 // @ts-expect-error motor em .mjs, o mesmo que gera a figura pronta
 import * as tempoMjs from './vivas/tempo.mjs';
 
 type Valores = Record<string, number>;
+interface Estado { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores }
 interface Linha { M: { ini: number; fim: number; fala: string }[]; dur: number }
-interface Cena { linha: Linha; desenho: (H: number, E?: Valores) => string }
+interface Cena { linha: Linha; desenho: (H: number, E?: Valores, /** quanto a folha é mais larga que os 668 px da figura */ extra?: number) => string; /** imagens da cena (figuras/ilustra.mjs) */ pecas?: string[]; /** a frase escrita dentro do desenho, no lugar da linha do pé (figuras/nota.mjs) */ nota?: (H: number, e: Estado, tela: { z: number; extra: number }) => string }
 const TP = tempoMjs as {
-  PASSO: number; estado: (L: Linha, t: number) => { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores };
+  PASSO: number; estado: (L: Linha, t: number) => Estado;
   volta: (L: Linha, t: number) => number; avanca: (L: Linha, t: number) => number; pronto: (L: Linha, k: number) => number;
   assenta: (L: Linha, t: number) => number; arrasta: (L: Linha, t: number, d: number) => number;
 };
-const CENAS = import.meta.glob(['./vivas/*.mjs', '!./vivas/{tempo,solido,ferramentas,M05.3-2}.mjs']) as Record<string, () => Promise<Cena>>;
+const CENAS = import.meta.glob(['./vivas/*.mjs', '!./vivas/{tempo,solido,ferramentas,ilustra,nota}.mjs']) as Record<string, () => Promise<Cena>>;
 const arquivo = (nome: string) => `./vivas/${nome}.mjs`;
+/** as imagens já abertas ficam aqui: o navegador não as solta, e cada quadro as pinta na hora */
+const ABERTAS = new Map<string, HTMLImageElement>();
+/** a história só começa com todas as imagens prontas para pintar; faltou uma, fica a figura parada. Cena sem imagem não espera nada */
+const comImagens = (c: Cena): Cena | Promise<Cena> => (!c.pecas?.length ? c : Promise.all(c.pecas.map((p) => {
+  const u = `ilustracoes/cenas/${p}.webp`, i = ABERTAS.get(u) || new Image();
+  if (!i.src) i.src = u;
+  return i.decode().then(() => { ABERTAS.set(u, i); });
+})).then(() => c));
 /** a linha da frase e dos botões, no pé da figura: uma pauta */
 export const PE_CENA = 30;
 export const temCena = (f: unknown): boolean => arquivo((f as FigPronta).cena || '') in CENAS;
@@ -43,14 +53,17 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
   const nome = f.cena!, svg = useRef<SVGSVGElement>(null), g = useRef<SVGGElement>(null), frase = useRef<HTMLParagraphElement>(null), voz = useRef<HTMLDivElement>(null), caixa = useRef<HTMLDivElement>(null);
   const [cena, setCena] = useState<Cena | null>(null), [falhou, setFalhou] = useState(false), [parado, setParado] = useState(reduz);
   const [voltas, setVoltas] = useState(0), [modo, setModo] = useState<Modo>(() => (reduz() || TOCADAS.has(nome) ? 'fim' : 'toca')), [k, setK] = useState(0);
-  const r = useRef({ t: 0, k: -1, anda: false, espera: false, id: 0, ant: 0, desde: 0 }).current, L = cena?.linha;
+  const r = useRef({ t: 0, k: -1, anda: false, espera: false, id: 0, ant: 0, desde: 0, z: 0 }).current, L = cena?.linha;
 
+  /** o desenho e, quando a cena escreve a frase dentro dele, a frase (com o tamanho certo para a escala da folha) */
+  const quadro = (c: Cena, e: Estado) => (c.nota ? c.desenho(H, e.E, W - LARGURA_PRONTA) + c.nota(H, e, { z: r.z, extra: W - LARGURA_PRONTA }) : c.desenho(H, e.E));
   /** o único lugar que escreve na tela */
   const mostra = (x: number, avisa = false) => {
     if (!cena || !L || !g.current || !frase.current || !svg.current) return;
     r.t = Math.max(0, Math.min(L.dur, x));
     const e = TP.estado(L, r.t), p = frase.current;
-    g.current.innerHTML = cena.desenho(H, e.E);
+    if (!r.z) r.z = svg.current.getBoundingClientRect().width / W || 1; // só quando a folha muda de tamanho
+    if (cena.pecas?.length) emenda(g.current, quadro(cena, e)); else g.current.innerHTML = quadro(cena, e);
     if (e.k !== r.k || !p.children.length) {
       r.k = e.k; setK(e.k);
       p.innerHTML = e.pedacos.map((q) => `<span>${htmlFolha(q.t)}</span>`).join('');
@@ -93,7 +106,7 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
   useEffect(() => {
     let vivo = true;
     const fim = (c: Cena | null) => { if (!vivo) return; vivo = false; clearTimeout(z); if (c) setCena(c); else setFalhou(true); }, z = window.setTimeout(() => fim(null), CARGA);
-    CENAS[arquivo(nome)]().then(fim, () => fim(null));
+    CENAS[arquivo(nome)]().then(comImagens).then(fim, () => fim(null));
     return () => { vivo = false; clearTimeout(z); };
   }, [nome]);
   // começa: tocando (a cada visita, uma vez) ou pronta
@@ -107,14 +120,15 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
   }, [L, nome, r]);
   // desenha antes de a tela pintar: na chegada da cena e quando a folha muda de tamanho
   useLayoutEffect(() => {
+    r.z = 0;
     if (L) { if (r.k < 0) r.t = reduz() || TOCADAS.has(nome) ? L.dur : 0; ac.current.mostra(r.t); }
     // enquanto a cena vem, a figura pronta só aparece se ela não for sair do começo
-    else if (g.current) g.current.innerHTML = falhou || modo === 'fim' ? f.svgs.find((s) => s.alt === H)?.svg || svgDaFigura(f, LARGURA_PRONTA, H) : '';
+    else if (g.current) g.current.innerHTML = falhou || (modo === 'fim' && !f.nota) ? f.svgs.find((s) => s.alt === H)?.svg || svgDaFigura(f, LARGURA_PRONTA, H) : '';
   }, [L, falhou, W, H]); // eslint-disable-line react-hooks/exhaustive-deps
   // só em desenvolvimento: leva a cena a um instante (as fotos e a conferência no navegador)
   useEffect(() => {
     if (!import.meta.env.DEV || !L) return;
-    const w = window as unknown as { __cena?: unknown }, eu = { nome, H, linha: L, r, estado: (t: number) => TP.estado(L, t), pronta: cena!.desenho(H), ir: (t: number) => { larga(); tomaVez(vez.current); mostra(t); setModo(t >= L.dur ? 'fim' : 'meio'); }, tocadas: TOCADAS };
+    const w = window as unknown as { __cena?: unknown }, eu = { nome, H, linha: L, r, estado: (t: number) => TP.estado(L, t), pronta: quadro(cena!, TP.estado(L, L.dur)), ir: (t: number) => { larga(); tomaVez(vez.current); mostra(t); setModo(t >= L.dur ? 'fim' : 'meio'); }, tocadas: TOCADAS };
     w.__cena = eu; return () => { if (w.__cena === eu) delete w.__cena; };
   });
 
@@ -165,7 +179,7 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
         <g ref={g} transform={`translate(${(W - LARGURA_PRONTA) / 2} 0)`} />
       </svg>
       <div className="fo-cena-pe" style={viva ? undefined : { visibility: 'hidden' }}>
-        <p ref={frase} aria-hidden="true" />
+        <p ref={frase} aria-hidden="true" style={cena?.nota ? { visibility: 'hidden' } : undefined} />
         {parado ? <>
           <button type="button" className="fo-cena-seta" onClick={() => { if (!primeiro) momento(-1); }} aria-disabled={primeiro} aria-label="Passo anterior" title="Passo anterior"><Icone nome="esquerda" tam={18} /></button>
           <button type="button" className="fo-cena-seta" onClick={() => { if (!ultimo) momento(1); }} aria-disabled={ultimo} aria-label="Próximo passo" title="Próximo passo"><Icone nome="direita" tam={18} /></button>

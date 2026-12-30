@@ -470,3 +470,9 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
 - P210886d9 (PUC Minas Medicina 2022/2 q27, D)
 
 Anuladas pela própria banca no gabarito oficial da URCA 2027.1, de 13/11/2026: P55d984ca (questão 10 (1º dia)), P23e9cfdf (questão 15 (1º dia)), P38572747 (questão 2 (1º dia)).
+
+## Questões que entraram no meio da revisão (30/12/2026, ordem do dono: "GARANTE QUE TODAS TERMINEM TODAS AS QUESTOES")
+Feito pela SR-4, no fluxo com auditor. 3 questões: Pf96232f8 (F02.1), P807832da (F02.2) e P58d32c58 (F11.5).
+Professor às cegas: todas as letras iguais à oficial. Aluno leigo (sonnet): todas certas só com a resolução. Auditor em cada resolução
+inteira e outro agente nas mudanças dele: nada a refazer. Tela, 47 questões das quatro matérias: 1440 claro e 1280 escuro, sem erro de console nem
+rolagem lateral; oito animações vistas do início ao fim. `falta.py` dá zero.

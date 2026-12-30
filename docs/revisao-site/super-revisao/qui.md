@@ -200,3 +200,7 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - P50c83f17 (UEMA PAES 2024 q56, C): a banca chama de empírica a fórmula molecular; não muda a letra, e o alerta já explica.
 
 Anuladas pela própria banca no gabarito oficial da URCA 2027.1, de 13/11/2026: Pdd1c6db5 (questão 37 (1º dia)), Pbda63ed6 (questão 36 (1º dia)).
+
+## P0ffb2963 anulada pelo Aprendice (30/12/2026)
+EMESCAM Medicina 2022/1 q21 (cetamina, Q11.4), à espera de gabarito do Aprendice: dois especialistas às cegas marcaram B, e o preliminar é C, que tem ligação
+dupla no anel que o enunciado pede saturado. Sem gabarito definitivo achado na web. Motivo em `app/conteudo-fonte/anuladas-aprendice.json`.

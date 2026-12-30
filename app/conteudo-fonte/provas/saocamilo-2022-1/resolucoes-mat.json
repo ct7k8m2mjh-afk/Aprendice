@@ -12,7 +12,7 @@
    "antes": {
     "texto": "A taxa total de fumantes é uma média ponderada: cada sexo pesa pela fatia que ocupa na população adulta. Os dados de 1989 servem só para descobrir esses pesos; a questão diz que eles não mudaram em 2019.",
     "formulas": [
-     "total = h · (taxa dos homens) + (1 − h) · (taxa das mulheres)"
+     "total = h × (taxa dos homens) + (1 − h) × (taxa das mulheres)"
     ],
     "simbolos": [
      [
@@ -28,45 +28,45 @@
    "pista": "Use a linha de 1989, que está completa, para descobrir quanto da população é de homens.",
    "passos": [
     {
-     "faz": "Monte a média de 1989",
-     "conta": "35 = 43h + 27(1 − h)",
-     "porque": "O total de 35% mistura 43% dos homens e 27% das mulheres, cada um com o seu peso.",
+     "faz": "Monte a conta do total",
+     "conta": "total = h × homens + (1 − h) × mulheres",
+     "porque": "“Homens” e “mulheres” são as taxas de fumantes de cada sexo; h é a fração de homens na população adulta, e 1 − h, a de mulheres. É uma média ponderada: cada taxa pesa conforme o tamanho do grupo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Use a linha de 1989",
+     "conta": "35 = 43h + 27(1 − h) → 35 = 43h + 27 − 27h → 35 = 27 + 16h",
+     "porque": "As três taxas de 1989 estão na tabela. O 27 multiplica os dois termos do parêntese, e 43h − 27h = 16h.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a fração de homens",
-     "conta": "35 = 27 + 16h → 8 = 16h → h = 8/16 = 0,5",
-     "porque": "O 27 passa subtraindo e o 16 passa dividindo: metade da população adulta é de homens.",
+     "conta": "16h = 35 − 27 → 16h = 8 → h = 8/16 = 0,5",
+     "porque": "O 27 passa subtraindo e o 16 passa dividindo. Então 1 − h também é 0,5.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a média de 2019",
-     "conta": "13 = 0,5 · 16 + 0,5 · x → 13 = 8 + 0,5x",
-     "porque": "Os pesos são os mesmos de 1989, como manda o enunciado.",
+     "faz": "Use a linha de 2019",
+     "conta": "13 = 0,5 × 16 + 0,5 × x → 13 = 8 + 0,5x",
+     "porque": "O 13 e o 16 vêm da tabela, e x é a taxa das mulheres. O enunciado diz que os pesos são os de 1989.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole x",
-     "conta": "0,5x = 5 → x = 5/0,5 = 10",
-     "porque": "O 8 passa subtraindo e o 0,5 passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "x = 10 → 10%",
-     "porque": "É a alternativa A.",
+     "conta": "0,5x = 13 − 8 → 0,5x = 5 → x = 5/0,5 = 10",
+     "porque": "O 8 passa subtraindo e o 0,5 passa dividindo. São 10%: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 10%.",
    "checagem": "Com pesos iguais, o total é a média simples: (16 + 10)/2 = 13. Fecha com a tabela.",
    "erradas": {
-    "B": "B não confere: com 8%, o total seria 0,5 · 16 + 0,5 · 8 = 12%, e não 13%.",
-    "C": "C não confere: com 6%, o total seria 0,5 · 16 + 0,5 · 6 = 11%.",
-    "D": "D não confere: com 9%, o total seria 0,5 · 16 + 0,5 · 9 = 12,5%.",
-    "E": "E não confere: com 7%, o total seria 0,5 · 16 + 0,5 · 7 = 11,5%."
+    "B": "Sai de parar em 0,5 × 16 = 8, a parte dos homens no total. Faltam 13 − 8 = 5, que vêm das mulheres, metade da população: x = 5/0,5 = 10.",
+    "C": "Não confere: com 6%, o total seria 0,5 × 16 + 0,5 × 6 = 11%, e não 13%.",
+    "D": "Não confere: com 9%, o total seria 0,5 × 16 + 0,5 × 9 = 12,5%, e não 13%.",
+    "E": "Não confere: com 7%, o total seria 0,5 × 16 + 0,5 × 7 = 11,5%, e não 13%."
    },
-   "armadilha": "O total não é a soma nem a diferença das taxas: é uma média ponderada, e o peso de cada sexo sai de 1989.",
+   "armadilha": "Parar em 0,5 × 16 = 8 e marcar B. Esses 8 são a parte dos homens no total de 13%, não a taxa das mulheres.",
    "alerta": "",
    "essencial": {
     "pede": "a taxa de mulheres fumantes em 2019",
@@ -77,25 +77,25 @@
   "caminhos": [
    {
     "nome": "média simples",
-    "ideia": "35 é exatamente a média de 43 e 27, logo os grupos têm o mesmo tamanho; então 13 é a média de 16 e x, e x = 2 · 13 − 16 = 10."
+    "ideia": "35 é exatamente a média de 43 e 27, logo os grupos têm o mesmo tamanho; então 13 é a média de 16 e x, e x = 2 × 13 − 16 = 10."
    }
   ],
   "quadro": [
    {
     "linha": "35 = 43h + 27(1 − h)",
-    "nota": "média ponderada de 1989"
+    "nota": "total, homens e mulheres"
    },
    {
-    "linha": "8 = 16h → h = 0,5",
-    "nota": "o 27 passa subtraindo, o 16 dividindo"
+    "linha": "h = 8/16 = 0,5",
+    "nota": "metade são homens"
    },
    {
-    "linha": "13 = 0,5 · 16 + 0,5x",
-    "nota": "mesmos pesos em 2019"
+    "linha": "13 = 0,5 × 16 + 0,5 × x",
+    "nota": "mesmos pesos de 1989"
    },
    {
-    "linha": "0,5x = 5 → x = 10",
-    "nota": "o 8 passa subtraindo, o 0,5 dividindo"
+    "linha": "x = 5/0,5 = 10",
+    "nota": "% de mulheres fumantes"
    }
   ],
   "visual": {
@@ -113,7 +113,11 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0083"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pbb68969f": {
   "n": "37",

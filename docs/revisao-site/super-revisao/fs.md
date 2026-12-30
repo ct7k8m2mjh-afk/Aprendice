@@ -13,7 +13,7 @@ explicação — Peefb896f, P9b2d07a5, Pa8bd2834 —, 2 linha repetida); tratado
 
 Correção em massa (03/12): "A C diz" -> "A alternativa C diz" em 579 textos de 132 arquivos (441 questões).
 
-CONTINUAR DE: FILOSOFIA (L01–L08) completa, falta só o crítico de tela de L05–L08. SOCIOLOGIA: S01.1 no leigo; S01.2–S01.3 no professor; S01.4/S01.5-1 no professor (+ 2º professor de Pf4b461c5); demais lotes S montados (sr3.py lote fs <sub> k).
+CONTINUAR DE (30/12): FILOSOFIA (L01–L08) completa; falta o crítico de tela de L05–L08 e o auditor das já revisadas (no fim da matéria). SOCIOLOGIA: fluxo de 30/12 (professor + leigo sonnet → professor2 só com risco → corretor → AUDITOR com `sr3.py auditor` e 3–4 fatos na web → conferência só do que o auditor mudou → final/aplica/registra → leigo novo nas falhas). Prompts e preparo em `ferramentas/super-revisao/fluxo-fs/` (`prep.py LOTE…`, `pr.sh PAPEL "LOTES"`). 80 lotes S montados (fs-S01.1-1 … fs-S08.5-1); S01.1–S01.2 no corretor. Anuladas tiradas dos lotes: Pf4b461c5, P99321ba3, P7283c45f.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Corrigidas | Achados (erro/falta/confuso) | Leigo de primeira | Crítico de tela |
@@ -44,6 +44,8 @@ CONTINUAR DE: FILOSOFIA (L01–L08) completa, falta só o crítico de tela de L0
   palavra por linha).
 - Ferramenta `sr3.py leigo`: escondia o "C" de "a.C." como se fosse letra; consertado em 03/12 (a.C./d.C. preservados).
 
+- Pa0828cd6 (S04.4): o texto da prova diz que o Código Eleitoral é de 1934; é de 1932 (Decreto 21.076). A resolução avisa o aluno.
+
 ## Leigo sem acerto pleno após 3 tentativas (avisado à coordenação)
 - Pf015575a (L04.1) e P148f6d2a (L04.2): o leigo acerta, mas só aceitando o nome que a banca dá (identidade para o que é
   não contradição; silogismo para uma generalização de uma premissa). Imprecisão da prova, registrada no alerta; leigo-limite.
@@ -66,3 +68,32 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
 - P9c49f6ab (UECE 2020.2 – 2ª fase q166, A)
 - Pde589954 (UECE 2021.1 – 2ª fase q165, B)
 - P6ebde10e (Unicentro 2022 q91, D)
+
+## Sociologia: gabaritos com divergência (fluxo de 30/12)
+- P5395e274 (UFSM 2026 q26, S01.5, oficial C): ANULADA pelo Aprendice (em `anuladas-aprendice.json`). Três professores às
+  cegas (professor, segundo professor e auditor) marcaram B (I e III); a II admite leitura como tese falsa. A letra não muda e
+  nada se apaga; a resolução ficou corrigida na fonte.
+- P8ac04bd2 (UFSM 2025 q109, S01.6, oficial E = I, II e IV): professor e segundo professor às cegas marcaram B (I e IV), em
+  dúvida só sobre a II (Engels "clássico"). Mantida pela exceção da seção 1 do `LEIA.md`: um fato conferível prova a II
+  (o Manifesto do Partido Comunista, 1848, de Marx e Engels, descreve a concentração do capital e da propriedade em poucas
+  mãos); a III é falsa (para Weber a desigualdade tem classe, status e partido, não só luta de classes). A resolução mostra isso.
+- P0d5d34ee (UPE SSA3 2020 q99, S02.4, oficial B): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram C;
+  a diferença (afirmativas IV e V) depende de leitura ampla da banca, sem fato conferível. Gabarito definitivo em `prova.json`.
+- P3bb3adc1 (Unicentro 2024 Vestibular · questão 95, S03.3, oficial E): ANULADA pelo Aprendice. Nenhuma alternativa certa: a banca marca F a 1ª afirmativa,
+  que Durkheim afirma em Da divisão do trabalho social (livro I); professor, corretor e auditor apontaram, o auditor conferiu a obra.
+- P278c9417 (UEL 2020 q56, S03.5, oficial B): professor e segundo professor às cegas marcaram D. Mantida pela exceção da seção 1
+  do `LEIA.md`: a D diz que as empresas tomaram o lugar dos Estados, e um fato conferível a derruba (a reforma trabalhista foi
+  feita pelo próprio Estado, Lei 13.467/2017, aprovada pelo Congresso); a UEL publicou comentário oficial ("A UEL comenta suas
+  provas 2020", Sociologia). A resolução mostra isso na erradas.D e na armadilha.
+- P045d8ef7 (UERJ 2024 1º EQ q59, S03.6, oficial A): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram D;
+  A (esforço braçal) e D (informalidade) descrevem, as duas, aspectos estruturais das atividades citadas.
+- P4d8adffc (UPE SSA3 2024, S04.1, oficial E): o professor marcou A (certeza baixa); o segundo professor às cegas marcou E. Mantida.
+- P00a0c56a (Unimontes 2024 q25, S03.1): o professor marcou B (certeza baixa); o segundo professor às cegas marcou D (oficial). Mantida.
+- P05d3c1cf (S04.3, oficial C): professor e auditor às cegas marcaram C. A C diz "têm se acentuado" e os quadros trazem um ano só
+  (imprecisão da banca); as outras têm erro claro de conceito. Mantida; a resolução reconhece a falta do dado.
+- P06ec908f (UFPR 2020 q79, S05.1, oficial A): ANULADA pelo Aprendice. Professor e segundo professor às cegas (e o aluno leigo)
+  marcaram D, que repete o que o texto de Lebrun diz (a tese de Foucault tem limites e não vale para o Terceiro Mundo).
+- P74d6e0cf (Unicamp, S01.2): o auditor marcou B às cegas; o professor marcou A (oficial) com certeza alta. Mantida.
+- P3002827e (Unicamp 2026 q23, S01.3, oficial D): professor e auditor às cegas marcaram D. O aluno leigo ficava entre C e D:
+  a resolução agora mostra por que a C erra no final. Dado para a coordenação: o auditor achou o mesmo item na Unicamp 2025;
+  conferir se o ano da prova está certo.

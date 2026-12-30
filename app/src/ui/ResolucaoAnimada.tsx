@@ -179,6 +179,11 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
   }, [atual, rt, arranjo]);
 
   const cena = useRef<{ rt: Roteiro; atual: number; rodada: number } | null>(null);
+  // acabou: o último passo cresce um pouco (a grade se assenta); a folha que rola vai até o fim dele, a não ser que o aluno
+  // tenha rolado durante o passo: aí ela fica onde ele deixou
+  const naMao = useRef(false);
+  useLayoutEffect(() => { const f = folha.current; if (encaixada && !menos && atual >= n && f && !naMao.current) f.scrollTop = f.scrollHeight; }, [encaixada, menos, atual, n, folhas]);
+
   useLayoutEffect(() => {
     if (menos || atual < 0 || atual >= n || !folha.current) return;
     const el = folha.current.querySelector<HTMLElement>(`[data-passo="${atual}"]`);
@@ -193,11 +198,13 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
     }
     const c = animaPasso(el, folha.current, rt, atual, vel);
     ctl.current = c;
+    naMao.current = false;
     setAnimando(true);
     if (!tocandoRef.current) c.pausa();
     let vivo = true;
     c.fim.then((ok) => {
       if (!vivo) return;
+      if (ok) naMao.current = !!c.naMao?.();
       setAnimando(false);
       if (ok && tocandoRef.current) {
         if (atual + 1 >= n) { setTocando(false); setAtual(n); } else setAtual(atual + 1);

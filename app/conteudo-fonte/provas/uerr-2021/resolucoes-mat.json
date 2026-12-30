@@ -31,44 +31,44 @@
    "passos": [
     {
      "faz": "Traduza o conjunto pedido",
-     "conta": "(A ∩ B) − C: soma dos algarismos = 4 | no máximo um 0 | até 4 algarismos",
-     "porque": "Tirar C, os números com mais de quatro algarismos, deixa só os de 1 a 4 algarismos.",
+     "conta": "soma dos algarismos = 4 | no máximo um zero | até 4 algarismos",
+     "porque": "A ∩ B são os números que estão em A e em B ao mesmo tempo. O “− C” tira os que têm mais de quatro algarismos: ficam os de 1 a 4.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os de 1 e de 2 algarismos",
-     "conta": "1 algarismo: 4 | 2 algarismos: 13, 22, 31, 40 → 1 + 4 = 5",
-     "porque": "Com dois algarismos, o primeiro vai de 1 a 4 e o segundo completa a soma; 40 tem um zero só, então fica.",
+     "conta": "1 algarismo: só o 4 (1 número) | 2 algarismos: 13, 22, 31, 40 (4 números) | 1 + 4 = 5",
+     "porque": "Com dois algarismos, o primeiro vai de 1 a 4 e o segundo completa a soma 4. O 40 tem um zero só, então fica.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os de 3 algarismos",
-     "conta": "103, 112, 121, 130, 202, 211, 220, 301, 310 (400 sai) → 9",
-     "porque": "Os de 3 algarismos com soma 4 são 10, mas 400 tem dois zeros e B não deixa.",
+     "conta": "começa com 1: 103, 112, 121, 130 | começa com 2: 202, 211, 220 | começa com 3: 301, 310 | 4 + 3 + 2 = 9",
+     "porque": "Fixe o primeiro algarismo e faça os outros dois somarem o que falta para 4. Começando com 4 só há o 400, que sai porque tem dois zeros.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os de 4 algarismos",
-     "conta": "1012, 1021, 1102, 1111, 1120, 1201, 1210, 2011, 2101, 2110 → 10",
-     "porque": "Com soma 4 há 20 números de 4 algarismos; saem os 10 com dois ou mais zeros (1003, 1030, 1300, 2002, 2020, 2200, 3001, 3010, 3100, 4000).",
+     "conta": "começa com 1: 1012, 1021, 1102, 1111, 1120, 1201, 1210 | começa com 2: 2011, 2101, 2110 | 7 + 3 = 10",
+     "porque": "Mesmo método: depois do 1, os outros três somam 3; depois do 2, somam 2. Só fica quem tem no máximo um zero. Começando com 3 ou 4 (3001, 3010, 3100, 4000), sobram zeros demais.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os grupos",
-     "conta": "1 + 4 + 9 + 10 = 24 → alternativa A",
-     "porque": "Cada número foi contado uma vez, no grupo do seu tamanho.",
+     "conta": "1 + 4 + 9 + 10 = 24",
+     "porque": "Cada número foi contado uma vez, no grupo do seu tamanho. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 24 elementos",
    "checagem": "Conte pelo complemento: sem a restrição de B, os números de até 4 algarismos com soma 4 são 1 + 4 + 10 + 20 = 35. Os que têm dois ou mais zeros são 400 e os 10 de quatro algarismos listados no passo 4, 11 ao todo. 35 − 11 = 24.",
    "erradas": {
-    "B": "26 não confere: exigiria 2 números a mais que os 24 listados, e a contagem completa (35) menos os 11 com dois ou mais zeros dá exatamente 24.",
+    "B": "26 não confere: esquecer que o 400 tem dois zeros leva a 24 + 1 = 25, não a 26. A lista completa tem 1 + 4 + 9 + 10 = 24 números.",
     "C": "28 sai de esquecer de tirar C: os números de cinco algarismos 10111, 11011, 11101 e 11110 também têm soma 4 e um zero só, e 24 + 4 = 28. Mas eles têm mais de quatro algarismos e ficam fora.",
-    "D": "30 não confere: a lista por tamanho tem 1 + 4 + 9 + 10 = 24 números; não há outros com soma 4, até 4 algarismos e no máximo um zero.",
-    "E": "32 não confere: mesmo esquecendo só o 400, a conta daria 25; para 32 faltariam números que não existem com essas três condições."
+    "D": "30 não confere: esquecer de tirar C dá 28, e esquecer o limite de zeros dá 35. Com as três condições são 24.",
+    "E": "32 não confere: esquecer o limite de zeros dá 1 + 4 + 10 + 20 = 35 números. Sem os 11 que têm dois ou mais zeros, ficam 24."
    },
-   "armadilha": "A restrição \"no máximo um zero\" corta muitos números de 4 algarismos (como 1003 e 4000), e é fácil esquecer de aplicá-la também ao 400.",
+   "armadilha": "Esquecer que “− C” tira os números de cinco algarismos: 10111, 11011, 11101 e 11110 entram na conta, e 24 + 4 = 28 (C).",
    "alerta": "",
    "essencial": {
     "pede": "Quantos inteiros positivos têm soma dos algarismos 4, no máximo um zero e até quatro algarismos.",
@@ -84,24 +84,20 @@
   ],
   "quadro": [
    {
-    "linha": "1 algarismo: 4 → 1",
-    "nota": "só o próprio 4"
+    "linha": "1 + 4 = 5",
+    "nota": "de 1 e de 2 algarismos"
    },
    {
-    "linha": "2 algarismos: 13, 22, 31, 40 → 4",
-    "nota": "o 1º vai de 1 a 4"
+    "linha": "4 + 3 + 2 = 9",
+    "nota": "de 3 algarismos, sem o 400"
    },
    {
-    "linha": "3 algarismos: 10 − 1 (400) = 9",
-    "nota": "400 tem dois zeros"
-   },
-   {
-    "linha": "4 algarismos: 20 − 10 = 10",
-    "nota": "saem os de dois ou mais zeros"
+    "linha": "7 + 3 = 10",
+    "nota": "de 4 algarismos, com até um zero"
    },
    {
     "linha": "1 + 4 + 9 + 10 = 24",
-    "nota": "soma dos grupos"
+    "nota": "total de elementos"
    }
   ],
   "visual": null,
@@ -114,7 +110,11 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pb8bfc85b": {
   "n": "27",

@@ -32,7 +32,7 @@ function mede() {
   if (svg) {
     const s = svg.getBoundingClientRect(), fo = svg.closest('.fo-folha').getBoundingClientRect(), ts = [...svg.querySelectorAll('text')].map((t) => ({ t, b: t.getBoundingClientRect() }));
     for (const { t, b } of ts) { if (b.left < fo.left + 8 * k || b.right > fo.right - 8 * k || b.top < s.top - 14 * k || b.bottom > Math.min(s.bottom + 24 * k, fo.bottom - 6 * k)) P.push(`figura: "${nome(t)}" sai do desenho`); }
-    for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i].b, b = ts[j].b, w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (w > 3 * k && h > 9 * k) P.push(`figura: "${nome(ts[i].t)}" em cima de "${nome(ts[j].t)}"`); }
+    for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) { const a = ts[i].b, b = ts[j].b, w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); if (w > 3 * k && h > 9 * k && !(ts[i].t.matches('.f-nota') && ts[j].t.matches('.f-nota'))) P.push(`figura: "${nome(ts[i].t)}" em cima de "${nome(ts[j].t)}"`); }
     const g = svg.querySelector('g').getBoundingClientRect(); if (g.bottom > s.bottom + 24 * k || g.top < s.top - 16 * k) P.push('figura: o desenho passa da altura dela');
   } else P.push('sem figura');
   const saida = { k: +k.toFixed(3), fig: svg ? svg.closest('.fo-figura').offsetHeight : 0, livre: (() => { const f = fich.querySelector('.fo-esq'), u = f.lastElementChild; return Math.round((f.getBoundingClientRect().bottom - u.getBoundingClientRect().bottom) / k); })(), P };

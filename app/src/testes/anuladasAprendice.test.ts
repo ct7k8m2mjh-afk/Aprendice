@@ -29,7 +29,8 @@ describe('lista de anuladas pelo Aprendice', () => {
     for (const [id, v] of Object.entries(LISTA)) {
       expect(id).toMatch(/^P[0-9a-f]{8}$/);
       expect(v.motivo.length, id).toBeGreaterThan(20);
-      expect(v.decisao, id).toMatch(/dono/);
+      // a decisão cita o dono ou a regra que ele deu em 30/12/2026 ("Voce sabe quando se deve anular, nao me pergunte"), escrita no LEIA.md da coordenação
+      expect(v.decisao, id).toMatch(/dono|docs\/coordenacao\/LEIA\.md/);
     }
   });
 });

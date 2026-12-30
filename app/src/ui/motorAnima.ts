@@ -27,7 +27,17 @@ export interface Controle {
   cancela(): void;
   /** resolve true quando o passo termina sozinho; false se for cancelado */
   fim: Promise<boolean>;
+  /** o aluno rolou a folha durante este passo: quem anima não mexe mais na rolagem */
+  naMao?(): boolean;
 }
+
+/** Pausar para só o que está andando, e tocar retoma só o que foi pausado: `play()` numa animação que já acabou a recomeça do
+ *  zero, e o passo se apagava e se escrevia outra vez por cima do que o aluno estava lendo (30/12/2026). */
+const paraTodas = (vs: Animation[]) => { for (const a of vs) { try { if (a.playState === 'running') a.pause(); } catch { /* ok */ } } };
+/** a pausa só vale no quadro seguinte: a que estava no último instante para já no fim, e aí é dada por acabada */
+const segueTodas = (vs: Animation[]) => {
+  for (const a of [...vs]) { try { if (a.playState === 'paused') { if (Number(a.currentTime) >= Number(a.effect?.getComputedTiming().endTime ?? Infinity)) a.finish(); else a.play(); } } catch { /* ok */ } }
+};
 
 const CURVA = 'cubic-bezier(.4,0,.2,1)';
 const VOO = 'cubic-bezier(.45,0,.25,1)';
@@ -53,7 +63,12 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
     vivas.push(a);
     return a;
   };
+  // quem rola com o mouse passa a mandar na folha: a animação não puxa de volta
+  let naMao = false;
+  const pega = () => { naMao = true; };
+  folha.addEventListener('wheel', pega, { passive: true });
   const limpa = () => {
+    folha.removeEventListener('wheel', pega);
     for (const a of vivas) { try { a.cancel(); } catch { /* já foi */ } }
     vivas.length = 0;
     for (const f of fantasmas) f.remove();
@@ -95,7 +110,7 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
   const segue = (el: Element, quando: number) => {
     // acompanha a escrita: rola até a linha quando ela começa (respeita pausa: é uma animação vazia)
     const a = anima(el, [], { duration: 1, delay: quando, fill: 'none' });
-    if (a) a.onfinish = () => { try { (el as HTMLElement).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch { /* sem rolagem */ } };
+    if (a) a.onfinish = () => { if (!naMao) try { (el as HTMLElement).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch { /* sem rolagem */ } };
   };
 
   /** escreve à mão: a tinta corre da esquerda para a direita */
@@ -565,8 +580,20 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
   let leitura = 600;
   if (porque) {
     anima(porque, [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: t, easing: CURVA });
-    leitura = Math.max(900, Math.min(2800, 300 + (porque.textContent || '').length * 22));
-    segue(porque, t);
+    const letras = (porque.textContent || '').length, el = porque as HTMLElement;
+    leitura = Math.max(900, Math.min(2800, 300 + letras * 22));
+    // explicação mais alta que a folha: a folha desce linha a linha, no tempo de ler, até o fim (antes trocava de passo no meio do texto)
+    const cabe = folha.clientHeight, ate = el.offsetTop + el.offsetHeight + 14 - cabe, de = Math.max(0, Math.min(el.offsetTop - 8, ate));
+    if (folha.classList.contains('ra-folha') && ate > de + 2) {
+      leitura = Math.max(leitura, 300 + letras * 36);
+      const passos = Math.ceil((ate - de) / 27), ini = t + leitura * Math.min(0.6, (0.7 * cabe) / el.offsetHeight), fimLer = t + leitura * 0.95;
+      const vai = (topo: number, quando: number) => {
+        const a = anima(passoEl, [], { duration: 1, delay: quando, fill: 'none' });
+        if (a) a.onfinish = () => { if (!naMao) try { folha.scrollTo({ top: topo, behavior: 'smooth' }); } catch { /* sem rolagem */ } };
+      };
+      vai(de, t);
+      for (let i = 1; i <= passos; i++) vai(de + ((ate - de) * i) / passos, ini + ((fimLer - ini) * i) / passos);
+    } else segue(porque, t);
   }
   const relogio = anima(passoEl, [], { duration: t + leitura, fill: 'none' });
   const termina = (ok: boolean) => {
@@ -576,11 +603,12 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
   if (relogio) relogio.onfinish = () => termina(true);
   else termina(true);
   return {
-    pausa() { for (const a of vivas) { try { a.pause(); } catch { /* ok */ } } },
-    toca() { for (const a of vivas) { try { a.play(); } catch { /* ok */ } } },
+    pausa() { paraTodas(vivas); },
+    toca() { segueTodas(vivas); },
     velocidade(v: number) { ritmo = v; for (const a of vivas) { try { a.updatePlaybackRate(v); } catch { /* ok */ } } },
     cancela() { termina(false); },
     fim,
+    naMao: () => naMao,
   };
 }
 
@@ -596,8 +624,8 @@ function controleDe(vivas: Animation[], total: number, el: HTMLElement): Control
   const rel = el.animate ? el.animate([], { duration: Math.max(1, total), fill: 'none' }) : null;
   if (rel) { vivas.push(rel); rel.onfinish = () => termina(true); } else termina(true);
   return {
-    pausa() { for (const a of vivas) { try { a.pause(); } catch { /* ok */ } } },
-    toca() { for (const a of vivas) { try { a.play(); } catch { /* ok */ } } },
+    pausa() { paraTodas(vivas); },
+    toca() { segueTodas(vivas); },
     velocidade(v: number) { for (const a of vivas) { try { a.updatePlaybackRate(v); } catch { /* ok */ } } },
     cancela() { termina(false); },
     fim,

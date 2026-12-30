@@ -7,11 +7,13 @@ import LETRAS from './letras-figura.json';
 
 type Medidas = Record<string, number[]>;
 const FONTES = LETRAS as unknown as Record<'n' | 'm' | 'c' | 'cf' | 'f' | 'fn', Medidas>;
-export interface Nome { s: string; c: string[]; x: number; y: number; op: number; x0: number; x1: number; y0: number; y1: number }
+export interface Nome { s: string; c: string[]; x: number; y: number; op: number; x0: number; x1: number; y0: number; y1: number; /** a ordem em que foi pintado: o maior fica por cima */ z?: number }
 export interface Traco { x1: number; y1: number; x2: number; y2: number; /** meia espessura */ e: number; c: string; op: number }
 export interface Ponto { x: number; y: number; r: number; c: string; op: number }
 export interface Area { pts: [number, number][]; c: string; op: number }
-export interface Quadro { nomes: Nome[]; tracos: Traco[]; pontos: Ponto[]; areas: Area[] }
+/** peça ilustrada (ilustra.mjs): os quatro cantos do que aparece, já girados e recortados; `eixo` = onde ela se apoia */
+export interface Imagem { src: string; pts: [number, number][]; eixo: [number, number]; op: number; z: number }
+export interface Quadro { nomes: Nome[]; tracos: Traco[]; pontos: Ponto[]; areas: Area[]; imagens: Imagem[] }
 
 /** largura de um texto numa das letras da folha: 'n' nome (600), 'm' nome maior (700), 'c' à mão, 'cf' à mão forte, 'f' frase, 'fn' frase em negrito */
 export function mede(s: string, fonte: keyof typeof FONTES, tam: number): { w: number; sobe: number; desce: number } {
@@ -55,8 +57,9 @@ export function pontosDoCaminho(d: string): [number, number][][] {
 /** lê o SVG do quadro. Peça desconhecida, número quebrado ou letra sem medida: erro */
 export function leQuadro(svg: string): Quadro {
   if (/NaN|Infinity|undefined|null/.test(svg)) throw new Error('número quebrado no desenho: ' + /.{0,40}(?:NaN|Infinity|undefined|null).{0,20}/.exec(svg)![0]);
-  const q: Quadro = { nomes: [], tracos: [], pontos: [], areas: [] };
-  type G = { op: number; dx: number; dy: number; esp?: number }; const pilha: G[] = [{ op: 1, dx: 0, dy: 0 }];
+  const q: Quadro = { nomes: [], tracos: [], pontos: [], areas: [], imagens: [] }; let z = 0;
+  /** giro e tamanho (só imagem pode girar) e a janelinha do recorte */ type Vira = { g: number; sx: number; sy: number }; type Janela = { x: number; y: number; w: number; h: number };
+  type G = { op: number; dx: number; dy: number; esp?: number; vira?: Vira; janela?: Janela }; const pilha: G[] = [{ op: 1, dx: 0, dy: 0 }];
   let texto: { a: Record<string, string>; g: G; ped: { s: string; k: number }[]; k: number } | null = null;
   const attrs = (s: string) => Object.fromEntries([...s.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
   const css = (a: Record<string, string>, p: string) => { const m = new RegExp(`(?:^|;)\\s*${p}:\\s*([-\\d.]+)`).exec(a.style || ''); return m ? +m[1] : undefined; };
@@ -64,7 +67,21 @@ export function leQuadro(svg: string): Quadro {
     const G = pilha[pilha.length - 1];
     if (m[5] !== undefined) { if (texto) texto.ped.push({ s: m[5].replace(/&lt;/g, '<').replace(/&amp;/g, '&'), k: texto.k }); continue; }
     const [, fim, tag, resto] = m, a = attrs(resto), n = (k: string) => { const v = +a[k]; if (!Number.isFinite(v)) throw new Error(`<${tag}> sem ${k}`); return v; };
-    if (tag === 'g') { if (fim) pilha.pop(); else { const t = a.transform ? /^translate\(([-\d.]+)[ ,]+([-\d.]+)\)$/.exec(a.transform) : null; if (a.transform && !t) throw new Error('só translate(x y) no desenho: ' + a.transform); pilha.push({ op: G.op * (css(a, 'opacity') ?? 1), dx: G.dx + (t ? +t[1] : 0), dy: G.dy + (t ? +t[2] : 0), esp: css(a, 'stroke-width') ?? G.esp }); } continue; }
+    if (tag === 'g') {
+      if (fim) { pilha.pop(); continue; }
+      const t = a.transform ? /^translate\(([-\d.]+)[ ,]+([-\d.]+)\)(?: rotate\(([-\d.]+)\))?(?: scale\(([-\d.]+)[ ,]+([-\d.]+)\))?$/.exec(a.transform) : null; if (a.transform && !t) throw new Error('só translate(x y), com rotate e scale na imagem: ' + a.transform);
+      if (t && G.vira) throw new Error('grupo com posição dentro de imagem girada');
+      const vira = t && (t[3] || t[4]) ? { g: +(t[3] || 0), sx: +(t[4] || 1), sy: +(t[5] || 1) } : G.vira;
+      pilha.push({ op: G.op * (css(a, 'opacity') ?? 1), dx: G.dx + (t ? +t[1] : 0), dy: G.dy + (t ? +t[2] : 0), esp: css(a, 'stroke-width') ?? G.esp, vira }); continue;
+    }
+    if (tag === 'svg') { if (fim) pilha.pop(); else { if (a.overflow !== 'hidden' || G.janela) throw new Error('<svg> dentro do desenho é só a janelinha do recorte (ilustra.mjs)'); pilha.push({ ...G, janela: { x: n('x'), y: n('y'), w: n('width'), h: n('height') } }); } continue; }
+    if (tag === 'image') {
+      const J = G.janela, X = (J?.x ?? 0) + n('x'), Y = (J?.y ?? 0) + n('y'); let [x0, y0, x1, y1] = [X, Y, X + n('width'), Y + n('height')];
+      if (J) { x0 = Math.max(x0, J.x); y0 = Math.max(y0, J.y); x1 = Math.min(x1, J.x + J.w); y1 = Math.min(y1, J.y + J.h); }
+      const { g, sx, sy } = G.vira || { g: 0, sx: 1, sy: 1 }, co = Math.cos(g * Math.PI / 180), se = Math.sin(g * Math.PI / 180);
+      q.imagens.push({ src: a.href, eixo: [G.dx, G.dy], op: G.op * (css(a, 'opacity') ?? 1), z: ++z, pts: ([[x0, y0], [x1, y0], [x1, y1], [x0, y1]] as [number, number][]).map(([u, v]) => [G.dx + u * sx * co - v * sy * se, G.dy + u * sx * se + v * sy * co]) }); continue;
+    }
+    if (G.vira && !fim) throw new Error(`<${tag}> dentro de grupo girado: só imagem gira`);
     if (tag === 'tspan') { if (texto) texto.k = fim ? 1 : /font-size:([.\d]+)em/.test(a.style || '') ? +/font-size:([.\d]+)em/.exec(a.style)![1] : 1; continue; }
     if (tag === 'text') {
       if (!fim) { texto = { a, g: G, ped: [], k: 1 }; continue; }
@@ -73,7 +90,7 @@ export function leQuadro(svg: string): Quadro {
       const ms = t.ped.map((p) => mede(p.s, fonte, tam * p.k)), w = ms.reduce((s, x) => s + x.w, 0), s = t.ped.map((p) => p.s).join('');
       if (!s.trim()) continue;
       const x = +t.a.x + t.g.dx, y = +t.a.y + t.g.dy, x0 = t.a['text-anchor'] === 'middle' ? x - w / 2 : t.a['text-anchor'] === 'end' ? x - w : x;
-      q.nomes.push({ s, c, x, y, op: t.g.op * (css(t.a, 'opacity') ?? 1), x0, x1: x0 + w, y0: y - Math.max(...ms.map((v) => v.sobe)), y1: y + Math.max(...ms.map((v) => v.desce)) });
+      q.nomes.push({ z: ++z, s, c, x, y, op: t.g.op * (css(t.a, 'opacity') ?? 1), x0, x1: x0 + w, y0: y - Math.max(...ms.map((v) => v.sobe)), y1: y + Math.max(...ms.map((v) => v.desce)) });
       continue;
     }
     const c = a.class || '', op = G.op * (css(a, 'opacity') ?? 1), e = (css(a, 'stroke-width') ?? G.esp ?? ESPESSURA[c] ?? 0) / 2, { dx, dy } = G;
@@ -159,4 +176,31 @@ export function raio(p: number[], d: number[], [a, b, c]: number[][]): { l: numb
   const e1 = s(b, a), e2 = s(c, a), h = X(d, e2), k = D(e1, h); if (Math.abs(k) < 1e-9) return null;
   const q = s(p, a), u = D(q, h) / k, r = X(q, e1), v = D(d, r) / k;
   return u < -1e-9 || v < -1e-9 || u + v > 1 + 1e-9 ? null : { l: D(e2, r) / k, borda: Math.min(u, v, 1 - u - v) };
+}
+
+/* ---------- a peça ilustrada (ilustra.mjs) */
+const caixaDe = (P: [number, number][]) => { const x = P.map((p) => p[0]), y = P.map((p) => p[1]); return { x0: Math.min(...x), x1: Math.max(...x), y0: Math.min(...y), y1: Math.max(...y) }; };
+/** a imagem e o nome dividem algum pedaço de papel? (o nome é olhado em 5 × 3 pontos, dentro da forma girada) */
+const pega = (i: Imagem, n: Nome) => [0.04, 0.27, 0.5, 0.73, 0.96].some((u) => [0.1, 0.5, 0.9].some((v) => dentro({ pts: i.pts, c: '', op: 1 }, n.x0 + (n.x1 - n.x0) * u, n.y0 + (n.y1 - n.y0) * v)));
+/**
+ * O que toda cena com imagem tem de cumprir, com os quadros em ordem (60 por segundo): a imagem não sai do palco, não cobre número
+ * nem nome, não pula (até 9 px por quadro) e não aparece nem some de uma vez. Trocar de pose no mesmo lugar pode; o recorte que
+ * ainda é uma tirinha, também.
+ */
+export function queixasDeImagem(Qs: { t: number; Q: Quadro }[], H: number): string[] {
+  const o = new Map<string, string>(), diz = (k: string, f: string) => { if (!o.has(k)) o.set(k, f); }, nome = (i: Imagem) => i.src.replace(/^.*cenas\//, '').replace('.webp', '');
+  const longe = (a: Imagem, b: Imagem) => Math.hypot(a.eixo[0] - b.eixo[0], a.eixo[1] - b.eixo[1]), fina = (i: Imagem) => { const c = caixaDe(i.pts); return Math.min(c.x1 - c.x0, c.y1 - c.y0) < 9; };
+  let ant: { t: number; Q: Quadro } | null = null;
+  for (const q of Qs) {
+    const s = `${q.t.toFixed(2)} s`;
+    for (const i of q.Q.imagens) {
+      const c = caixaDe(i.pts); if (i.op < 0.3) continue;
+      if (c.x0 < 24 || c.x1 > 640 || c.y0 < -2 || c.y1 > H + 2) diz('fora ' + i.src, `${s}: ${nome(i)} sai do palco (${c.x0.toFixed(0)} a ${c.x1.toFixed(0)}, ${c.y0.toFixed(0)} a ${c.y1.toFixed(0)})`);
+      for (const n of q.Q.nomes) if (n.op >= 0.3 && (n.z ?? 0) < i.z && pega(i, n)) diz('cobre ' + i.src + n.s, `${s}: ${nome(i)} cobre "${n.s}"`);
+    }
+    if (ant) for (const [de, para, que] of [[ant.Q, q.Q, 'aparece de uma vez ou pula'], [q.Q, ant.Q, 'some de uma vez']] as [Quadro, Quadro, string][])
+      for (const i of para.imagens) if (i.op > 0.5 && !fina(i) && !de.imagens.some((v) => (v.src === i.src && longe(v, i) <= 9 && i.op - v.op <= 0.5) || (v.src !== i.src && longe(v, i) <= 2 && v.op > 0.5))) diz(que + i.src, `${s}: ${nome(i)} ${que}`);
+    ant = q;
+  }
+  return [...o.values()];
 }

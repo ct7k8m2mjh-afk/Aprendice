@@ -1133,7 +1133,7 @@
    "antes": {
     "texto": "A tensão da fonte e a corrente desejada já dizem quanto deve valer a resistência total: é a lei de Ohm. Depois é montar esse valor com cinco resistores iguais. Em série, as resistências somam. Em paralelo, resistores iguais valem juntos a resistência de um deles dividida pela quantidade.",
     "formulas": [
-     "U = R × i, logo R = U/i",
+     "U = R_t × i, logo R_t = U/i",
      "série: soma das resistências",
      "n resistores iguais em paralelo: R/n"
     ],
@@ -1148,15 +1148,19 @@
      ],
      [
       "R",
-      "resistência, em ohms (Ω)"
+      "resistência de cada resistor, 150 Ω"
+     ],
+     [
+      "R_t",
+      "resistência total: o valor de um resistor só que faria o mesmo papel do conjunto"
+     ],
+     [
+      "R_s e R_p",
+      "resistência do conjunto em série e do conjunto em paralelo"
      ],
      [
       "mA",
       "miliampère: 1 000 mA = 1 A"
-     ],
-     [
-      "resistência total",
-      "o valor de um resistor só que faria o mesmo papel do conjunto"
      ]
     ]
    },
@@ -1170,25 +1174,25 @@
     },
     {
      "faz": "Ache a resistência total necessária",
-     "conta": "U = R × i → R = U/i → R = 7/0,02 → R = 350 Ω",
-     "porque": "Em U = R × i, a corrente multiplica R; para isolar R, ela passa dividindo a tensão. Esse é o valor que a montagem dos cinco resistores precisa dar.",
+     "conta": "U = R_t × i → R_t = U/i → R_t = 7/0,02 → R_t = 350 Ω",
+     "porque": "A lei de Ohm liga a tensão da fonte (U = 7 V, do enunciado), a corrente (i = 0,02 A) e a resistência total (R_t). O i, que multiplica R_t, passa dividindo. A montagem precisa dar 350 Ω.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o conjunto em série",
-     "conta": "2 resistores em série: 150 + 150 = 300 Ω",
-     "porque": "Em série, a corrente atravessa um resistor depois do outro, então as resistências somam. Três em série já dariam 450 Ω, e outro conjunto em série só aumentaria o total. Por isso são dois.",
+     "conta": "R_s = R + R → R_s = 150 + 150 → R_s = 300 Ω",
+     "porque": "Em série, a corrente atravessa um resistor depois do outro, então as resistências somam (R = 150 Ω é a de cada resistor). São dois, como na D: três, como na B, já dariam 450 Ω, mais que os 350 Ω.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o conjunto em paralelo",
-     "conta": "350 − 300 = 50 Ω | 3 resistores iguais em paralelo: 150/3 = 50 Ω",
-     "porque": "Faltam 50 Ω e sobraram três resistores. Em paralelo, a corrente se divide por três caminhos iguais, e o conjunto resiste três vezes menos do que um resistor sozinho.",
+     "conta": "350 − 300 = 50 Ω | R_p = R/n → R_p = 150/3 → R_p = 50 Ω",
+     "porque": "Faltam 50 Ω e sobraram três resistores. Em paralelo, a corrente se divide entre n caminhos iguais, e o conjunto resiste n vezes menos que um resistor sozinho; aqui, n = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os dois conjuntos em série",
-     "conta": "300 + 50 = 350 Ω",
+     "conta": "R_t = R_s + R_p → R_t = 300 + 50 → R_t = 350 Ω",
      "porque": "Os conjuntos ficam um depois do outro, então os valores somam. Deu os 350 Ω pedidos: é a alternativa D.",
      "tipo": "concluir"
     }
@@ -1205,7 +1209,7 @@
    "alerta": "O enunciado não considera a queda de tensão nos próprios LEDs e trata o circuito como se só tivesse os resistores. A frase da C também se contradiz, porque associa o quinto resistor em paralelo e depois fala em ligar os conjuntos em série; em qualquer leitura, ela não chega a 350 Ω.",
    "essencial": {
     "pede": "A montagem de cinco resistores de 150 Ω que deixa passar 20 mA com 7 V.",
-    "chave": "R = 7/0,02 = 350 Ω = 300 Ω (dois em série) + 50 Ω (três em paralelo).",
+    "chave": "R_t = 7/0,02 = 350 Ω = 300 Ω (dois em série) + 50 Ω (três em paralelo).",
     "cuidado": "Passar mA para A antes de usar a lei de Ohm."
    }
   },
@@ -1217,20 +1221,44 @@
   ],
   "quadro": [
    {
-    "linha": "R = 7/0,02 = 350 Ω",
-    "nota": "lei de Ohm: o que o circuito precisa"
+    "linha": "20 mA = 20/1000 A = 0,02 A",
+    "nota": "mili: dividido por mil"
    },
    {
-    "linha": "150 + 150 = 300 Ω",
+    "linha": "R_t = U/i",
+    "nota": "lei de Ohm"
+   },
+   {
+    "linha": "R_t = 7/0,02",
+    "nota": "volts sobre ampères"
+   },
+   {
+    "linha": "R_t = 350 Ω",
+    "nota": "o que a montagem precisa dar"
+   },
+   {
+    "linha": "R_s = 150 + 150",
     "nota": "dois em série somam"
    },
    {
-    "linha": "150/3 = 50 Ω",
+    "linha": "R_s = 300 Ω",
+    "nota": "ainda abaixo de 350 Ω"
+   },
+   {
+    "linha": "350 − 300 = 50 Ω",
+    "nota": "o que falta"
+   },
+   {
+    "linha": "R_p = 150/3",
     "nota": "três iguais em paralelo"
    },
    {
-    "linha": "300 + 50 = 350 Ω",
-    "nota": "conjuntos em série"
+    "linha": "R_p = 50 Ω",
+    "nota": "completa o que faltava"
+   },
+   {
+    "linha": "R_t = 300 + 50",
+    "nota": "conjuntos um depois do outro"
    }
   ],
   "visual": null,
@@ -1248,6 +1276,9 @@
    ],
    "data": "2026-12-30",
    "lote": "coordenacao-ufrr-2025-q36"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
