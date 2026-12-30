@@ -230,6 +230,16 @@ export function quandoVolta(x: FlashRec | undefined, v: 'a' | 'q' | 'e', agora =
   return t;
 }
 
+/** Treino extra ("Treinar mesmo assim", com tudo em dia): o cartão é respondido antes da hora. Acertar assim prova pouco e
+ *  não adianta a escala: a data e a etapa ficam como estavam. Quase e erro valem como sempre (voltam amanhã e hoje). */
+export function marcaFlashTreino(x: FlashRec | undefined, v: 'a' | 'q' | 'e', ts: number, origem?: string, ag: Agenda = SEM_AGENDA): FlashRec {
+  const nova = marcaFlash(x, v, ts, origem, ag);
+  return v === 'a' && x && x.hist?.length && x.vence > ts ? { ...nova, etapa: x.etapa, vence: x.vence } : nova;
+}
+export function quandoVoltaTreino(x: FlashRec | undefined, v: 'a' | 'q' | 'e', agora = Date.now(), ag: Agenda = SEM_AGENDA): string {
+  return v === 'a' && x && x.hist?.length && x.vence > agora ? `volta ${emDias(x.vence, agora)}, como estava` : quandoVolta(x, v, agora, ag);
+}
+
 export function flashVencido(x: FlashRec | undefined, agora = Date.now()): boolean {
   return !!(x && x.hist && x.hist.length && x.vence <= agora);
 }

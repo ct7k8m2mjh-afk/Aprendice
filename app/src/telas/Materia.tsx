@@ -19,7 +19,8 @@ import { COPIAS_CICLO, propsCopia, useRoloHorizontal } from '../ui/rolo';
 import type { Letra, MateriaId } from '../dados/tipos';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { previasFlash } from '../logica/previasFlash';
-import { comFracoes } from '../ui/Fracao';
+import { linkFlash } from '../logica/sessaoFlash';
+import { PalcoCartoes } from '../ui/CartaoVitrine';
 import { cap } from '../ui/comum';
 import type { EstadoMateria } from '../estado/tipos';
 import { composicaoRodada, descreveTreino } from '../logica/rodadaTreino';
@@ -219,17 +220,18 @@ export function Materia() {
         <ProgressoMateria mc={mc} s={s} />
         </div>
         {/* Atalhos da matéria (dono, 12 e 13/12/2026): a barra de quatro atalhos saiu; ficam Flashcards e a revisão dos erros.
-            Flashcards é um botão grande, com prévias dos cartões da matéria passando dentro dele (aprovado em 13/12).
+            Flashcards é um botão grande, com os cartões da matéria passando dentro dele (aprovado em 13/12); ele chama a
+            aba Flashcards, já na matéria, que é onde se estuda (dono, 30/12/2026).
             "Revise seus erros" fica ao lado dele (aprovado em 16/12/2026), na cor da matéria quando há questão para hoje. */}
         <nav className="mat-grandes em-par" aria-label={`Flashcards e revisão dos erros de ${info.nome}`}>
           {nFlash > 0 && (
-          <Link to={`/m/${m}/flashcards`} className="grande-item">
+          <Link to={linkFlash(m)} className="grande-item">
             <span className="grande-txt">
               <b className="grande-tit">Flashcards</b>
               <span className="grande-p">Responda com uma palavra e memorize cada conteúdo.</span>
               <span className="grande-pe">
                 <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>
-                <span className="grande-num">{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : plural(r.flashNovos, 'cartão novo', 'cartões novos')}</span>
+                <span className="grande-num">{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : !r.flashNovos ? 'Tudo em dia' : plural(r.flashNovos, 'cartão novo', 'cartões novos')}</span>
               </span>
             </span>
             <PreviasFlash mc={mc} />
@@ -350,34 +352,10 @@ function podeAnimar(m: string): boolean {
 }
 function marcaAnimado(m: string) { try { sessionStorage.setItem('er-riscado-' + m, '1'); } catch { /* sem armazenamento: só não marca */ } }
 
+/** Os cartões de verdade, encolhidos, dentro do botão Flashcards (ui/CartaoVitrine.tsx). */
 function PreviasFlash({ mc }: { mc: MateriaCarregada }) {
-  const previas = useMemo(() => previasFlash(mc.conteudo.flash, mc.conteudo.modulos), [mc]);
-  if (!previas.length) return <span className="grande-palco fp-vazio" aria-hidden><DesenhoPilha /></span>;
-  return (
-    <span className="grande-palco fp-palco" aria-hidden>
-      {previas.map((x, i) => (
-        <span className="fp-cartao" key={i} style={{ ['--i' as string]: i } as CSSProperties}>
-          <span className="fp-tema"><i className="ponto-sub" /><span>{x.tema}</span></span>
-          <span className="fp-frente">{comFracoes(x.c.frente)}</span>
-          <span className="fp-resp"><Icone nome="caneta" tam={14} />Sua resposta</span>
-        </span>
-      ))}
-    </span>
-  );
-}
-
-/** Pilha de cartões desenhada na cor da matéria: entra no botão de Flashcards quando a matéria não tem pergunta curta para a prévia. */
-function DesenhoPilha() {
-  return (
-    <svg className="grande-des" viewBox="0 0 72 72" aria-hidden>
-      <rect x="14" y="10" width="40" height="50" rx="7" transform="rotate(-12 34 35)" fill="var(--p)" stroke="none" opacity=".28" />
-      <rect x="18" y="11" width="40" height="50" rx="7" transform="rotate(-3 38 36)" fill="var(--p)" stroke="none" opacity=".55" />
-      <rect x="22" y="13" width="40" height="50" rx="7" transform="rotate(7 42 38)" fill="var(--folha)" stroke="var(--p)" strokeWidth="2.5" />
-      <g transform="rotate(7 42 38)" stroke="var(--p)" strokeWidth="3" strokeLinecap="round">
-        <path d="M30 27h24" /><path d="M30 36h17" opacity=".55" /><path d="M30 45h21" opacity=".55" />
-      </g>
-    </svg>
-  );
+  const itens = useMemo(() => previasFlash(mc.conteudo.flash).map((c) => ({ m: mc.id, c })), [mc]);
+  return <PalcoCartoes key={mc.id} itens={itens} />;
 }
 
 /** quantas questões, frases e flashcards a matéria tem para o treino geral (na região do aluno) */

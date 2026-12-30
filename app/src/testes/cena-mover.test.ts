@@ -36,6 +36,23 @@ describe.each(C.alturas)('mover x², altura %i', (H) => {
   });
 });
 describe('a frase', () => {
+  it('"x = 2" e a seta só entram quando a conta chegou ao 2, e a seta aponta para ele no eixo (antes ela apontava para o 0)', () => {
+    const N = (cenaMjs as { nota: (H: number, e: { k: number; pedacos: { t: string; op: number }[]; E: Record<string, number> }) => string }).nota, M = C.medidas(300);
+    for (const [k, n, v] of [[2, 'n3', 2], [3, 'n4', -2]]) {
+      const cheia = (E: Record<string, number>) => N(300, { k: k as number, pedacos: [{ t: 'O parêntese dá 0 em', op: 1 }, { t: ` x = ${v}`, op: 0 }], E });
+      const { ini, fim } = L.M[k as number]; let pousou = false;
+      for (let t = ini + 0.02; t < fim; t += 0.05) {
+        const { E, pedacos } = est(t); if (E[n] <= 0) expect(pedacos[1].op, `${t.toFixed(2)} s`).toBe(0);
+        const seta = /class="f-traco"[^>]* d="([^"]+)"/.exec(cheia(E)); if (E[n] < 0.8) { expect(seta, `${t.toFixed(2)} s`).toBeNull(); continue; }
+        if (E[n] < 1) continue; pousou = true; const p = [...seta![1].matchAll(/([\d.-]+) ([\d.-]+)/g)].at(-1)!; expect(Math.abs(+p[1] - (M.cx + (v as number) * M.ex)), `${t.toFixed(2)} s`).toBeLessThan(16);
+      }
+      expect(pousou).toBe(true);
+    }
+  });
+  it.each([[300, 1.007, 0], [300, 0.888, 0], [270, 0.776, 151], [300, 0.785, 87], [300, 1.101, 151]])('altura %i, escala %f, mais %i px: no fim, o nome de cada curva fica abaixo do número do eixo', (H, z, extra) => {
+    const nomes = leQuadro((C.desenho as (H: number, E?: Record<string, number>, extra?: number, z?: number) => string)(H, undefined, extra, z)).nomes, de = (s: string) => nomes.find((n) => n.s === s && n.op > 0.9)!;
+    for (const [nome, num] of [['(x − 2)²', '2'], ['(x + 2)²', '−2']]) expect(de(nome).y - de(num).y, nome).toBeGreaterThan(14 / z * 1.4);
+  });
   it.each([[300, 1.007, 0], [300, 0.888, 0], [300, 0.874, 101], [300, 0.847, 82], [300, 0.785, 87], [270, 0.776, 151], [300, 1.101, 151]])('altura %i, escala %f, mais %i px: não encosta em nada', (...tela) => {
     expect(frase(C, est, tela, () => [])).toEqual([]);
   }, 30000);

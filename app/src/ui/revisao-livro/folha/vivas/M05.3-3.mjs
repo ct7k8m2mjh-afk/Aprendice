@@ -21,8 +21,8 @@ export const roteiro = {
   momentos: [
     { fala: ['Troque x por {um}:', { com: 'r1', t: ' dá {y1}.' }], luz: { l1: 1 }, move: { x1: L(1.2), r1: L(0.5, 'x1', 0.7), y1: L(1.3, 'r1'), p1: L(0.6, 'y1'), c1: L(1.2, 'p1', 0.5) } },
     { fala: ['Soma fora:', { com: 'r2', t: ' a altura sobe {k}.' }], luz: { l2: 1 }, move: { x2: L(1.1), k2: L(0.8, 'x2'), r2: L(0.5, 'k2', 0.9), y2: L(1.4, 'r2'), s2: L(1.3, 'y2', 0.6) } },
-    parentese(3, ['O parêntese dá {zero} em', { com: 't3', t: ' x = {x3}.' }]),
-    parentese(4, ['O parêntese dá {zero} em', { com: 't4', t: ' x = {x4}.' }]),
+    parentese(3, ['O parêntese dá {zero} em', { com: 'n3', t: ' x = {x3}.' }]),
+    parentese(4, ['O parêntese dá {zero} em', { com: 'n4', t: ' x = {x4}.' }]),
     { fala: ['Menos na frente:', { com: 'r5', t: ' troca o sinal.' }], luz: { l5: 1 }, move: { x5: L(1.1), r5: L(0.5, 'x5', 0.9), y5: L(1.35, 'r5'), s5: L(1.7, 'y5'), eixoX: L(0.3, 's5', 0.6) } },
     { fala: ['Fora: altura.', { com: 'fim', t: ' Dentro: lado contrário.' }], move: { fim: L(1, null, 2.2) } },
   ],
@@ -49,7 +49,7 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
   for (const v of [-2, -1, 1, 2]) o += seg(X(v), y0 - 3.5, X(v), y0 + 3.5, 'f-ax'); for (const v of [-1, 1, 3]) o += seg(cx - 3.5, Y(v), cx + 3.5, Y(v), 'f-ax');
   const saindo = (...p) => Math.min(...p.map(deixa));
   const vira = suave(E.s5), F = suave(fase(E.fim, 0.2, 1)), antes = 1 - fase(vira, 0, 0.12), livre = antes + E.eixoX; // na virada a curva varre os números do eixo x: eles saem e voltam (o 1 e o −1, do outro lado do eixo)
-  nomes += eixo(1, xe(1).x, xe(1).y, saindo(E.x1, E.x2, E.x5) * antes, E.l1 + E.l2 + E.l5) + eixo(-1, xe(-1).x, xe(-1).y, antes * (1 - fase(E.n4, 0.4, 0.55) + fase(E.s4, 0, 0.2))) + eixo(1, X(1), y0 - 7, E.eixoX * (1 - fase(E.fim, 0, 0.18))) + eixo(-1, X(-1) - 2, y0 - 7, E.eixoX * (1 - fase(E.fim, 0, 0.18))) + eixo(2, xe(2).x, xe(2).y, livre, E.l3) + eixo(-2, xe(-2).x, xe(-2).y, livre, E.l4) + eixo(1, ye(1).x, ye(1).y, 1 - fase(E.s2, 0, 0.1), E.l1) + eixo(3, ye(3).x, ye(3).y, fase(E.r2, 0, 1) * (1 - fase(E.e3, 0, 0.6)), E.l2) + eixo(-1, ye(-1).x, ye(-1).y, fase(E.r5, 0, 1), E.l5); // o número da altura só fica enquanto a conta fala dele: a curva passa por ali
+  nomes += eixo(1, xe(1).x, xe(1).y, saindo(E.x1, E.x2, E.x5) * antes, E.l1 + E.l2 + E.l5) + eixo(-1, xe(-1).x, xe(-1).y, antes * (1 - fase(E.n4, 0.4, 0.55) + fase(E.s4, 0, 0.2)), E.l5) + eixo(1, X(1), y0 - 7, E.eixoX * (1 - fase(E.fim, 0, 0.18))) + eixo(-1, X(-1) - 2, y0 - 7, E.eixoX * (1 - fase(E.fim, 0, 0.18))) + eixo(2, xe(2).x, xe(2).y, livre, E.l3) + eixo(-2, xe(-2).x, xe(-2).y, livre, E.l4) + eixo(1, ye(1).x, ye(1).y, 1 - fase(E.s2, 0, 0.1), E.l1) + eixo(3, ye(3).x, ye(3).y, fase(E.r2, 0, 1) * (1 - fase(E.e3, 0, 0.6)), E.l2) + eixo(-1, ye(-1).x, ye(-1).y, fase(E.r5, 0, 1), E.l5); // o número da altura só fica enquanto a conta fala dele: a curva passa por ali
   const acesa = (l, s, op) => some(caixinha(l.x, l.y, s, l.t / 18), op); // de onde o número sai e onde ele chega
   o += acesa(xe(1), 1, E.l1 * (1 - fase(E.r1, 0, 1)) + E.l2 * (1 - fase(E.k2, 0, 1)) + E.l5 * (1 - fase(E.r5, 0, 1))) + acesa(ye(1), 1, E.l1 * fase(E.y1, 0.7, 0.95)) + acesa(ye(3), 3, E.l2 * fase(E.y2, 0.7, 0.95)) + acesa(xe(K), K, E.l3 * fase(E.n3, 0.7, 0.95)) + acesa(xe(-K), '00', E.l4 * fase(E.n4, 0.7, 0.95)) + acesa(ye(-1), '00', E.l5 * fase(E.y5, 0.7, 0.95));
   // x²: três pontos e a curva; depois ela fica tracejada, para comparar
@@ -69,12 +69,13 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
   }
   // os pontos de x²
   const p0 = 1 - Math.max(fase(E.s2, 0, 0.1)); [0, -1, 1].forEach((m, j) => { pts += some(ponto(X(m), Y(m * m), 'f-P', m === 1 ? 5.5 : 4), (m === 1 ? fase(E.p1, 0, 0.35) : fase(E.p1, 0.35 + 0.2 * j, 0.7 + 0.15 * j)) * p0); });
-  const guia = (v, q, fimG) => some(seg(X(1), Y(v), cx, Y(v), 'f-pj') + seg(X(1), y0, X(1), Y(v), 'f-pj'), q * fimG);
-  o += guia(1, fase(E.y1, 0.85, 1), 1 - fase(E.x2, 0, 0.25)) + guia(3, fase(E.y2, 0.85, 1), 1 - fase(E.e3, 0, 0.6)) + guia(-1, fase(E.y5, 0.85, 1), 1 - F);
+  const guia = (v, q, fimG, desce = q) => some(seg(X(1), Y(v), cx, Y(v), 'f-pj'), q * fimG) + some(seg(X(1), y0, X(1), Y(v), 'f-pj'), desce * fimG);
+  o += guia(1, fase(E.y1, 0.85, 1), 1 - fase(E.x2, 0, 0.25)) + guia(3, fase(E.y2, 0.85, 1), 1 - fase(E.e3, 0, 0.6)) + guia(-1, fase(E.y5, 0.85, 1), 1 - F, fase(vira, 0.12, 0.3));
 
   // no fim, o nome de cada curva ao lado dela
+  const yn = Math.max(Y(-1.35), y0 + LT.rot * 2.75); // abaixo do −2 e do 2 do eixo, também na folha baixa, em que a letra cresce
   const nomeDe = (v, x, y, a = 'middle') => some(texto(x, y, v, { c: 'p', a, solto: true, t: LT.rot }), F);
-  nomes += nomeDe('x² + 2', X(0), Y(1.42) + LT.rot * 0.5) + nomeDe('(x − 2)²', X(3), Y(-1.35)) + nomeDe('(x + 2)²', X(-3), Y(-1.35)) + nomeDe('−x²', X(1.95), Y(-3.1), 'start');
+  nomes += nomeDe('x² + 2', X(0), Y(1.42) + LT.rot * 0.5) + nomeDe('(x − 2)²', X(3), yn) + nomeDe('(x + 2)²', X(-3), yn) + nomeDe('−x²', X(1.95), Y(-3.1), 'start');
 
   // ---- a conta, linha por linha
   const tl = LT.num, t = LT.conta, xb = x0 + Math.max(...['(x − 2)²', '(x + 2)²'].map((s) => s.length)) * tl * 0.475 + 12, W = (i, l) => pecas(xb, t, l).map((q) => ({ ...q, y: linhas[i] })), pos = (q) => ({ x: q.m, y: q.y, l: 'mao', dx: TN * U, t }), esc = (q, op = 1) => some(mao(q.a, q.y, q.t, { c: 'semh', a: 'start', t }), op), cx1 = (q, op) => some(caixinha(q.m + TN * U, q.y, sin(q.t), U), op);
@@ -105,9 +106,9 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
 
 /** a frase, embaixo da conta; a seta vai até o ponto que ela explica, e só aparece quando ele existe */
 export const nota = (H, { k: m, pedacos, E }, { z = 1, extra = 0 } = {}) => {
-  const { x0, nota: y, LT, ex, ey, cx, y0 } = medidas(H, extra, z), P = [[1, 1], [1, 1 + K * suave(E.s2)], [K * suave(E.s3), 0], [-K * suave(E.s4), 0], [1, 1 - 2 * suave(E.s5)], null][m], noEixo = m === 2 || m === 3;
-  const op = [fase(E.p1, 0, 0.6), 1, fase(E.e3, 0.3, 1), fase(E.e4, 0.3, 1), fase(E.x5, 0.85, 1), 0][m];
-  if (noEixo) { // embaixo do vértice que ela explica, com a seta curta
+  const { x0, nota: y, LT, ex, ey, cx, y0 } = medidas(H, extra, z), P = [[1, 1], [1, 1 + K * suave(E.s2)], [K, 0], [-K, 0], [1, 1 - 2 * suave(E.s5)], null][m], noEixo = m === 2 || m === 3;
+  const op = [fase(E.p1, 0, 0.6), 1, fase(E.n3, 0.8, 1), fase(E.n4, 0.8, 1), fase(E.x5, 0.85, 1), 0][m];
+  if (noEixo) { // embaixo do número que ela explica, com a seta curta; ela só entra quando ele pousa no eixo (antes apontaria para o 0)
     const X = m === 2 ? cx + 0.45 * ex : Math.max(41 - extra / 2, cx - 0.35 * ex - Math.max(largura(pedacos[0].t, LT.t1), 3.4 * ex)), y1 = y0 + Math.max(2.15 * ey, LT.rot * 1.25 + LT.t1 * 0.85 + 25), ponta = [cx + P[0] * ex + (m === 2 ? 14 : -2), y0 + LT.rot * 1.25 + 9], de = [m === 2 ? X + 30 : X + 26, y1 - LT.t1 * 0.85];
     return aoLado([{ t: '', op: op * pedacos[0].op }, { t: '', op: 0 }], { x: X, y: y1, seta: [de, [(de[0] + ponta[0]) / 2 + 6, (de[1] + ponta[1]) / 2 + 2], ponta], t1: LT.t1 }) + aoLado(pedacos, { x: X, y: y1, cor: 'sen', t1: LT.t1, t2: LT.t2, salta: LT.salta });
   }
