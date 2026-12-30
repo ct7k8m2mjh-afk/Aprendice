@@ -1,6 +1,6 @@
 /** A caixa e o camaleão (G20 p. 2): em todo quadro as contagens escritas batem com as bolas que estão na caixa, e bola nenhuma anda sozinha. O que vale para toda cena está em cenasLivro.test.ts. */
 import { describe, expect, it } from 'vitest';
-import { leQuadro, viagens, voa, type Quadro } from './quadro';
+import { batem, leQuadro, viagens, voa, type Quadro } from './quadro';
 import { frase, ret, type CenaComFrase, type Estado } from './fraseCena';
 // @ts-expect-error cena em .mjs
 import * as cenaMjs from '../ui/revisao-livro/folha/vivas/G20-2.mjs';
@@ -59,5 +59,14 @@ describe('a caixa ilustrada', () => {
   });
   it.each([[330, 1.007, 0], [330, 0.888, 0], [330, 0.874, 101], [330, 0.847, 82], [330, 0.785, 87], [330, 0.776, 151], [330, 1.101, 151]])('altura %i, escala %f, mais %i px: a frase é grande e não encosta em nada', (...tela) => {
     expect(frase(C, est, tela, (Q) => Q.imagens.filter((i) => i.op > 0.1).map((i) => ({ nome: i.src.split('/').at(-1)!, ...ret(i) })))).toEqual([]);
+  }, 30000);
+  it.each([[1.007, 0], [0.888, 0], [0.874, 101], [0.847, 82], [0.785, 87], [0.776, 151], [1.101, 151]])('escala %f, mais %i px: o número que viaja não passa por cima de outro número nem entra atrás da argola', (z, extra) => {
+    const D = C.desenho as (H: number, E?: Estado['E'], extra?: number, z?: number) => string, sobre = new Set<string>();
+    for (let t = 0; t <= L.dur; t += 1 / 30) {
+      const N = leQuadro(D(H, est(t).E, extra, z)).nomes, v = N.find(voa); if (!v) continue;
+      expect(v.x1 + 5, `${t.toFixed(2)} s: na argola`).toBeLessThan(635 + extra / 2);
+      for (const n of N) if (!voa(n) && n.op > 0.5 && n.s !== v.s && /^[\d]+$/.test(n.s) && batem(v, n, 1)) sobre.add(`${v.s} sobre ${n.s} em ${t.toFixed(1)} s`);
+    }
+    expect([...sobre]).toEqual([]);
   }, 30000);
 });

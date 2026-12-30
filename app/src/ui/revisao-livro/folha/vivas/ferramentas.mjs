@@ -72,18 +72,25 @@ export const acende = (pontos, p, c = 'f-vez') => some(area(pontos, c), p);
  * 'm' nome maior, 'mao' à mão) e quanto a tinta dela fica à direita do meio (3 na letra à mão). O caminho é uma curva: `sai` = para
  * onde ele parte e `chega` = de onde ele vem, em px a partir de cada ponta (assim ele desvia dos outros nomes); sem isso, sobe ou
  * desce reto e atravessa no meio. O passo é igual no caminho todo. No começo e no fim não devolve nada: ali quem desenha o número é
- * a cena. Um nome anda até 12 px por quadro: conte 1 s para cada 280 px de caminho.
+ * a cena. Um nome anda até 12 px por quadro: conte 1 s para cada 280 px de caminho. `por`: o caminho pronto, em pontos (esquinas()), quando a curva
+ * não basta para desviar.
  */
-export const viaja = (p, de, ate, s, { sai, chega } = {}) => {
+export const viaja = (p, de, ate, s, { sai, chega, por } = {}) => {
   if (p <= 0 || p >= 1) return '';
   const meio = (ate.y - de.y) / 2, a = [de.x, de.y], d = [ate.x, ate.y], b = [a[0] + (sai ? sai[0] : 0), a[1] + (sai ? sai[1] : meio)], c = [d[0] + (chega ? chega[0] : 0), d[1] + (chega ? chega[1] : -meio)];
-  const em = (t) => [0, 1].map((i) => (1 - t) ** 3 * a[i] + 3 * t * (1 - t) ** 2 * b[i] + 3 * t * t * (1 - t) * c[i] + t ** 3 * d[i]), N = 40, P = Array.from({ length: N + 1 }, (_, i) => em(i / N)), L = [0];
+  const em = (t) => [0, 1].map((i) => (1 - t) ** 3 * a[i] + 3 * t * (1 - t) ** 2 * b[i] + 3 * t * t * (1 - t) * c[i] + t ** 3 * d[i]), P = por || Array.from({ length: 41 }, (_, i) => em(i / 40)), N = P.length - 1, L = [0];
   for (let i = 1; i <= N; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
   const K = 0.18, q = (p < K ? p * p / (2 * K) : p > 1 - K ? 1 - K - (1 - p) ** 2 / (2 * K) : p - K / 2) / (1 - K), falta = q * L[N]; let i = 1; while (i < N && L[i] < falta) i++;
   const r = L[i] > L[i - 1] ? (falta - L[i - 1]) / (L[i] - L[i - 1]) : 0, x = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * r, y = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * r, dx = (de.dx || 0) + ((ate.dx || 0) - (de.dx || 0)) * q, t = String(s);
   const CHEIA = { mao: 28, m: 21, n: 18 }, k = (o) => (o.t ? o.t / CHEIA[o.l] : 1), letra = ({ l, dx: d = 0, t: px }) => `<text class="${l === 'mao' ? 'f-mao' : l === 'm' ? 'f-t t-m' : 'f-t'} t-semh t-viaja"${tam(px)} x="${n1(x + dx - d)}" y="${n1(y)}" text-anchor="middle">${t}</text>`, troca = Math.max(0, Math.min(1, (q - 0.44) / 0.12));
   return caixinha(x + dx, y, t, k(de) + (k(ate) - k(de)) * q) + (de.l === ate.l && de.t === ate.t ? letra(de) : some(letra(de), 1 - troca) + some(letra(ate), troca));
 };
+/** um caminho reto com os cantos redondos (raio `r`), em pontos, para `viaja`: passa por todos os `pts` menos os do meio, que ele arredonda */
+export const esquinas = (pts, r) => pts.flatMap((p, i) => {
+  if (!i || i === pts.length - 1) return [p];
+  const perto = (o) => { const d = Math.hypot(o[0] - p[0], o[1] - p[1]), k = Math.min(r, d / 2) / d; return [p[0] + (o[0] - p[0]) * k, p[1] + (o[1] - p[1]) * k]; }, a = perto(pts[i - 1]), b = perto(pts[i + 1]);
+  return Array.from({ length: 13 }, (_, j) => { const t = j / 12; return [0, 1].map((c) => (1 - t) ** 2 * a[c] + 2 * t * (1 - t) * p[c] + t * t * b[c]); });
+});
 /** o quadradinho azul da vez em volta de um número (x = o meio da tinta, y = a base) */
 export const caixinha = (x, y, s = '0', k = 1) => { const w = (7.5 + 11.5 * String(s).length) * k; return ret(x - w / 2, y - 20 * k, w, 25 * k, 'f-vez', 5 * k); };
 /** quanto se vê do número no lugar de onde ele saiu, com a viagem em `p`: some quando o que viaja descola e volta aos poucos */

@@ -7,7 +7,7 @@
  * começa a falar e aponta o número na hora em que ele vai para a conta (fala.mjs).
  * O bicho está em camaleao.mjs; a sequência do bote, em bote.mjs e OBJETOS-2.md; os tamanhos de letra, em letras.mjs.
  */
-import { texto, mao, some, viaja, caixinha, deixa } from './ferramentas.mjs';
+import { texto, mao, some, viaja, esquinas, caixinha, deixa } from './ferramentas.mjs';
 import { ilustra } from './ilustra.mjs';
 import { letras, TELA } from './letras.mjs';
 import { monta } from './tempo.mjs';
@@ -96,21 +96,23 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
   /** número colorido que fica na cor da tinta enquanto está no quadradinho azul (q = quanto da cor) */
   const cor2 = (d, s, k, q) => (q >= 1 ? esc(d.x, d.y, s, k) : esc(d.x, d.y, s).replace('style="', `style="fill:color-mix(in srgb,var(--lv-${k}) ${Math.round(100 * q)}%,var(--cad-tinta));`));
   const chega = (q, d, s) => (q >= 1 ? esc(d.x, d.y, s) : ''), daqui = (col) => ({ x: cx[col], y: c, l: 'm', t: LT.num });
+  /** o número de cima passa por baixo das contagens, sem tocar em nenhuma, e sobe à direita da fração */
+  const sob = c + 1.5 + 25 * kn, porBaixo = (de, d) => esquinas([[de.x, de.y], [de.x, sob], [d.x + 30 * u, sob], [d.x + 30 * u, d.y], [d.x, d.y]], 18);
   const linhaDaConta = (y, i0, P, X, res, cs, col) => {
     const L = [cima(F1, y), baixo(F1, y), cima(F2, y), baixo(F2, y)], aberto = P.map((q) => Math.min(1, q * 12)), some1 = 1 - Math.min(1, res * 3);
     nomes += some(bola([M.ico[0], y], i0, 0.6 * u, '-fio') + bola([M.ico[1], y], i0, 0.6 * u, '-fio'), i0 ? Math.max(aberto[0], E.duo) : aberto[0]);
     o += some(barra(F1, y), aberto[0]) + some(barra(F2, y), aberto[2]) + L.map((d, i) => some(quadro(d), aberto[i < 2 ? 0 : 2] * (i < 2 ? 1 - aberto[2] : 1) * some1)).join('');
     const de = [daqui(col), daqui('t'), daqui(col), daqui('t')];
-    // o de cima dá a volta pela direita e o de baixo entra por baixo: nenhum passa pelo lugar do outro
-    L.forEach((d, i) => { voo += viaja(P[i], de[i], d, X[i], i % 2 ? { sai: [70, 16], chega: [-4, 280 - d.y] } : { sai: [96, 74], chega: [104 * u, 232 - d.y] }); nomes += chega(P[i], d, X[i]); });
+    // o de cima dá a volta por baixo das contagens e o de baixo entra por baixo: nenhum passa pelo lugar do outro
+    L.forEach((d, i) => { voo += viaja(P[i], de[i], d, X[i], i % 2 ? { sai: [70, 16], chega: [-4, 280 - d.y] } : { por: porBaixo(de[i], d) }); nomes += chega(P[i], d, X[i]); });
     const topo = cima(F3, y), pe = baixo(F3, y), q = 1 - E.res * (1 - E.fim);
     nomes += some(mao((F1 + F2) / 2 - 1 * u, y + 11.5 * u, '·', { c: 'semh', t: 1.6 * t }), aberto[2]) + some(sinal(F2 + 33 * u, y, '='), fase(res, 0, 0.2)) + some(cor2(topo, X[4], cs, q), fase(res, 0.05, 0.3) * (cs === 'sen' ? deixa(E.s1) : deixa(E.s2))) + some(barra(F3, y, 18) + (cs === 'cos' ? some(cor2(pe, N.pt, cs, q), deixa(E.s3)) : esc(pe.x, pe.y, N.pt, cs)), fase(res, 0.1, 0.35));
   };
   linhaDaConta(y1, 0, [E.a1, E.a2, E.a3, E.a4], [N.az, N.t, N.az2, N.t2, N.pa], E.pa, 'sen', 'az');
   linhaDaConta(y2, 3, [E.l1, E.l2, E.l3, E.l4], [N.la, N.t, N.la2, N.t2, N.pl], E.pl, 'cos', 'la');
-  // um caso ou o outro: o 6 e o 2 vão para a soma, embaixo
+  // um caso ou o outro: o 6 e o 2 vão para a soma, embaixo; o 6 desce entre o 2 sobre 20 e a argola do caderno
   { const y = y3, X = (v) => G + v * u, d6 = cima(X(-20), y), d2 = cima(X(20), y), d20 = baixo(X(2), y), ab = Math.min(1, E.s1 * 10), luz = E.res * (1 - E.fim), r5 = [cima(X(126), y), baixo(X(126), y)];
-    voo += viaja(E.s1, cima(F3, y1), d6, N.pa, { sai: [73 * u, 60 * u], chega: [226 * u, 4 * u] }) + viaja(E.s2, cima(F3, y2), d2, N.pl, { sai: [70 * u, 20 * u], chega: [109 * u, 4 * u] }) + viaja(E.s3, baixo(F3, y2), d20, N.pt, { sai: [20 * u, 60 * u], chega: [80 * u, 16 * u] });
+    voo += viaja(E.s1, cima(F3, y1), d6, N.pa, { por: esquinas([[F3, y1 - 10 * u], [F3 + 30.5 * u, y1 - 10 * u], [F3 + 30.5 * u, d6.y], [d6.x, d6.y]], 24 * u) }) + viaja(E.s2, cima(F3, y2), d2, N.pl, { sai: [40 * u, -30 * u], chega: [190 * u, 30 * u] }) + viaja(E.s3, baixo(F3, y2), d20, N.pt, { sai: [20 * u, 60 * u], chega: [80 * u, 16 * u] });
     o += some(quadro(baixo(F3, y2), N.pt) + quadro(cima(F3, y1)) + quadro(cima(F3, y2)), luz) + some(quadro(d6) + quadro(d2), ab * (1 - E.fim)) + some(quadro(d20, N.pt), Math.min(1, E.s3 * 10) * (1 - E.fim)) + some(r5.map((d) => quadro(d)).join(''), E.fim) + some(barra(G, y, 26), ab);
     nomes += (E.s1 >= 1 ? cor2(d6, N.pa, 'sen', E.fim) : '') + (E.s2 >= 1 ? cor2(d2, N.pl, 'cos', E.fim) : '') + some(esc(X(2), y - 10 * u, '+'), Math.min(1, E.s2 * 10)) + chega(E.s3, d20, N.pt) + some(sinal(X(40.5), y, '=') + esc(X(68), y - 10 * u, N.soma) + barra(X(66), y, 14) + esc(X(68), y + 24 * u, N.pt), fase(E.s20, 0, 0.35)) + some(sinal(X(95), y, '=') + esc(r5[0].x, r5[0].y, N.s1) + barra(X(124), y, 12) + esc(r5[1].x, r5[1].y, N.s2), E.fim); }
   return o + nomes + voo;
