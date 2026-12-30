@@ -33,9 +33,51 @@ flashcards é lisa: quem dá vida é o movimento, não o detalhe.
 **Tema escuro.** O fio claro fino de fora (a solução já aprovada nos flashcards) vai dentro da própria imagem: na folha clara ele não
 aparece, e na escura solta o contorno sem pesar no quadro.
 
+## 0b. A caixa, o muro e o papel vegetal (as três seguintes, no mesmo molde)
+
+Peças em `pecas/<cena>/` (pedidos, brutos e o programa que recorta). O que segue abaixo do traço é a lista antiga, de antes do vaso; vale esta.
+
+**A caixa** (G20, página 2)
+
+| Objeto | O que pesquisei | Link | O que tirei dali | Como se mexe |
+|---|---|---|---|---|
+| Caixa de papelão | "caixa de papelao aberta desenho 2d flat contorno" | [busca](https://br.pinterest.com/search/pins/?q=caixa%20de%20papelao%20aberta%20desenho%202d%20flat%20contorno) | abas para fora, miolo mais escuro, parede da frente baixa para as bolas aparecerem | parada; a parede da frente é peça à parte e passa por cima da bola e da mão |
+| Bola | "bola brilhante desenho 2d cartoon contorno" | [busca](https://br.pinterest.com/search/pins/?q=bola%20brilhante%20desenho%202d%20cartoon%20contorno) | um brilho oval em cima à esquerda e uma meia-lua escura embaixo à direita | sai na mão, uma por vez, e volta sozinha para o caso seguinte |
+| Mão | "mao pegando objeto pinca desenho 2d cartoon" | [busca](https://br.pinterest.com/search/pins/?q=mao%20pegando%20objeto%20pinca%20desenho%202d%20cartoon) | mão que vem de cima, com punho, aberta e fechada em volta da bola | desce aberta, fecha, leva, abre, sai de lado e some |
+| Bandeja | "pratinho prato raso desenho 2d flat" | [busca](https://br.pinterest.com/search/pins/?q=pratinho%20prato%20raso%20desenho%202d%20flat) | borda baixa, vista um pouco do alto, larga para duas bolas | parada |
+
+**O muro** (M02.2, página 1)
+
+| Objeto | O que pesquisei | Link | O que tirei dali | Como se mexe |
+|---|---|---|---|---|
+| Pedreiros | "pedreiro assentando tijolo desenho 2d cartoon" | [busca](https://br.pinterest.com/search/pins/?q=pedreiro%20assentando%20tijolo%20desenho%202d%20cartoon) | capacete, camiseta e macacão de cores chapadas; seis pessoas diferentes | bloco na mão, braço esticado, bloco na mão, uma vez por dia |
+| Dois que vão embora | "homem andando de lado walk cycle 2d cartoon" | [busca](https://br.pinterest.com/search/pins/?q=homem%20andando%20de%20lado%20walk%20cycle%202d%20cartoon) | os dois quadros do passo: perna aberta e perna passando | viram, andam para a esquerda e somem |
+| Muro | "muro de blocos de concreto desenho 2d cartoon" | [busca](https://br.pinterest.com/search/pins/?q=muro%20de%20blocos%20de%20concreto%20desenho%202d%20cartoon) | juntas desencontradas, faixa clara em cima do bloco, três cinzas misturados | cada bloco desce no lugar dele: 6 por dia, depois 4 |
+| Folhinha | "calendario de parede folhinha desenho 2d" | [busca](https://br.pinterest.com/search/pins/?q=calendario%20de%20parede%20folhinha%20desenho%202d) | faixa vermelha com duas argolas e a página em branco, onde o programa escreve o dia | o número troca a cada dia |
+
+**O papel vegetal** (M05.3, página 3): o papel ajuda a entender porque a curva anda **sem mudar de forma**, e virar o papel é o que o sinal de menos faz.
+
+| Objeto | O que pesquisei | Link | O que tirei dali | Como se mexe |
+|---|---|---|---|---|
+| Papel vegetal | "papel vegetal transparente folha desenho 2d fita adesiva" | [busca](https://br.pinterest.com/search/pins/?q=papel%20vegetal%20transparente%20folha%20desenho%202d%20fita%20adesiva) | miolo translúcido, contorno inteiro, um canto dobrado | sobe, vai para a direita, vai para a esquerda e vira pelo eixo x |
+| Lápis | sem busca própria: veio na mesma imagem do papel | nenhum | corpo azul facetado, ponta apontada, borracha | risca a curva no papel, no começo |
+
+**O que os olhares de fora ensinaram**
+
+- O número da frase só entra depois que o desenho chegou nele: com "1 em 4" escrito, têm de estar lá o 1 e o 4; "10 dias" só aparece com a folhinha no 10.
+- Se a frase fala de uma pessoa, a contagem embaixo diz 1, e não 6.
+- Dizer "é inversa" não basta: a última conta mostra que o produto não muda (6 · 10 = 60 = 4 · 15).
+- "Menos 2 vai para a direita" é a pegadinha: a cena mostra o porquê (2 − 2 = 0, o parêntese zera ali).
+- A bola passa por trás da parede da caixa até o fundo dela passar da borda. A borda do papel não risca os números do eixo.
+- A seta nasce logo depois do fim da frase, em toda janela (`fimDe`, em `nota.mjs`), e nunca aponta para algo que ainda não existe. Nas contas não
+  há seta, para os números passarem.
+- Peça que se repete muito (o bloco, 60 vezes) tem de ser lisa: lasca repetida parece falha. Peça que encolhe muito precisa do contorno
+  engrossado antes (`grossa`, em `pecas/muro/muro.py`), senão o traço some.
+- Poses da mesma pessoa se alinham pelo capacete, e a troca é quase imediata: mistura lenta mostra dois braços.
+
 ---
 
-# As outras três cenas: muro, caixa e gráfico que se move
+# Lista antiga: as outras três cenas: muro, caixa e gráfico que se move
 
 Escrito em 30/12/2026 pelo designer da Revisão, a pedido da coordenação geral. É só a lista do que ilustrar. O estilo do desenho, o
 lugar e a letra do texto saem do guia que o dono aprovar.

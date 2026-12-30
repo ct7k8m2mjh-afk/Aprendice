@@ -7,6 +7,7 @@
  * acende no eixo, no 3, e é de lá que o 3 sai para a fração. Nenhum número aparece do nada: a peça da viagem é `viaja`, de ferramentas.mjs.
  */
 import { PA, texto, mao, some, seg, ponto, ret, plano, caminho, viaja, caixinha, deixa } from './ferramentas.mjs';
+import { emLinhas, tamanhos } from './nota.mjs';
 import { monta } from './tempo.mjs';
 export const cena = 'M05.2';
 export const desc = 'Parábola de x² − 6x + 5. Corta o eixo x em 1 e em 5, corta o eixo y em 5 e tem o vértice em (3, −4). O x do vértice é o meio das raízes: 1 mais 5, sobre 2, que dá 3. O eixo de simetria, tracejado, passa por ele.';
@@ -28,14 +29,14 @@ export const dados = ['dois', 'x0']; // o que a frase dá de saída
 export const roteiro = {
   comeco: { a2: 0, nome: 0, minis: 0, reta: 0, para: 0, apaga: 0, eixos: 0, vez: 0, aX: 0, a0: 0, a1: 0, a3: 0, ...Object.fromEntries(CONTAS.flatMap((x) => ['v', 'c', 'y'].map((k) => [k + x, 0]))), c5: 0, aOutros: 0, outros: 0, mais: 0, lapis: 0, aRaiz: 0, raizes: 0, aMeio: 0, soma: 0, metade: 0, meia: 0, tres: 0, eixo: 0, vertice: 0 },
   momentos: [
-    { fala: 'O maior expoente do x é {dois}.', luz: { a2: 1, nome: 1 } },
-    { fala: ['Expoente 1 dá reta,', { com: 'para', t: ' e {dois} dá parábola.' }], luz: { minis: 1 }, move: { reta: { ate: 1, em: 0.4, reto: true }, para: { ate: 1, em: 0.7, apos: 0.3, depois: 'reta', reto: true }, apaga: { ate: 1, em: 0.3, apos: -0.1, depois: 'para' } } },
-    { fala: ['Leve o {x0} até cada x:', { com: 'y0', t: ' o y dá {y0}' }, { com: 'c5', t: ', o **c**.' }], luz: { aX: 1, vez: 1, a0: 1 }, move: { eixos: { ate: 1, em: 0.3 }, ...passo(0, 3.5, { depois: 'eixos' }), c5: { ate: 1, em: 0.3, reto: true, conta: 0.8, depois: 'y0' } } },
-    { fala: ['Agora o {x1}:', { com: 'y1', t: ' o y dá {y1}.' }], luz: { aX: 1, vez: 1, a1: 1 }, move: passo(1, 2.6) },
-    { fala: ['Agora o {x3}:', { com: 'y3', t: ' o y dá {y3}.' }], luz: { aX: 1, vez: 1, a3: 1 }, move: passo(3, 2.6) },
-    { fala: ['Faça com {outros}:', { com: 'lapis', t: ' é a **parábola**.' }], luz: { aOutros: 1 }, move: { outros: { ate: 1, em: 1.4, reto: true, conta: 0.1 }, mais: { ate: 1, em: 0.4, reto: true, depois: 'outros' }, lapis: { ate: 1, em: 1.45, depois: 'mais', reto: true } } },
-    { fala: ['Onde o y é {zero},', { com: 'raizes', t: ' estão as [sen:raízes].' }], luz: { aRaiz: 1 }, move: { raizes: { ate: 1, em: 0.25 } } },
-    { fala: ['A metade de {r1} + {r5}', { com: 'vertice', t: ' é o x do [cos:vértice].' }], luz: { aRaiz: 1, aMeio: 1 }, move: { soma: { ate: 1, em: 1.9, reto: true, conta: 0.3 }, metade: { ate: 1, em: 0.3, reto: true, conta: 0.4, depois: 'soma' }, meia: { ate: 1, em: 0.7, reto: true, conta: 0.7, depois: 'metade' }, tres: { ate: 1, em: 1, reto: true, conta: 0.7, depois: 'meia' }, eixo: { ate: 1, em: 0.3, depois: 'tres', reto: true }, vertice: { ate: 1, em: 0.5, reto: true, depois: 'eixo', apos: 0.1 } } },
+    { fala: ['O maior expoente', ' é {dois}.'], luz: { a2: 1, nome: 1 } },
+    { fala: ['Com 1: reta,', { com: 'para', t: ' com {dois}: parábola.' }], luz: { minis: 1 }, move: { reta: { ate: 1, em: 0.4, reto: true }, para: { ate: 1, em: 0.7, apos: 0.3, depois: 'reta', reto: true }, apaga: { ate: 1, em: 0.3, apos: -0.1, depois: 'para' } } },
+    { fala: ['x = {x0}:', { com: 'y0', t: ' y = {y0}' }, { com: 'c5', t: ', o c.' }], luz: { aX: 1, vez: 1, a0: 1 }, move: { eixos: { ate: 1, em: 0.3 }, ...passo(0, 3.5, { depois: 'eixos' }), c5: { ate: 1, em: 0.3, reto: true, conta: 0.8, depois: 'y0' } } },
+    { fala: ['x = {x1}:', { com: 'y1', t: ' y = {y1}.' }], luz: { aX: 1, vez: 1, a1: 1 }, move: passo(1, 2.6) },
+    { fala: ['x = {x3}:', { com: 'y3', t: ' y = {y3}.' }], luz: { aX: 1, vez: 1, a3: 1 }, move: passo(3, 2.6) },
+    { fala: ['Faça os outros:', { com: 'lapis', t: ' é a parábola.' }], luz: { aOutros: 1 }, move: { outros: { ate: 1, em: 1.4, reto: true, conta: 0.1 }, mais: { ate: 1, em: 0.4, reto: true, depois: 'outros' }, lapis: { ate: 1, em: 1.45, depois: 'mais', reto: true } } },
+    { fala: ['Onde y = {zero}:', { com: 'raizes', t: ' as raízes.' }], luz: { aRaiz: 1 }, move: { raizes: { ate: 1, em: 0.25 } } },
+    { fala: ['No meio delas:', { com: 'vertice', t: ' o vértice.' }], luz: { aRaiz: 1, aMeio: 1 }, move: { soma: { ate: 1, em: 1.9, reto: true, conta: 0.3 }, metade: { ate: 1, em: 0.3, reto: true, conta: 0.4, depois: 'soma' }, meia: { ate: 1, em: 0.7, reto: true, conta: 0.7, depois: 'metade' }, tres: { ate: 1, em: 1, reto: true, conta: 0.7, depois: 'meia' }, eixo: { ate: 1, em: 0.3, depois: 'tres', reto: true }, vertice: { ate: 1, em: 0.5, reto: true, depois: 'eixo', apos: 0.1 } } },
   ],
 };
 export const linha = monta(roteiro, numeros);
@@ -131,7 +132,7 @@ export const desenho = (H, E = linha.fim) => {
     let c = some(T.S.map((s) => caixinha(s + TN, L2)).join('') + esc(T.ini, L2, 'f(') + esc(T.fecha, L2, ') =') + esc(T.S[1] + 6.3, L2, '²') + esc(T.menos, L2, '− 6 ·') + esc(T.mais, L2, '+ 5'), cheia);
     T.S.forEach((s, j) => {
       const pj = fase(q, ...voos[j]);
-      if (pj >= 1) c += some(mao(s, L2, k, { c: 'semh' }), cheia); else voo += viaja(pj, noEixo(k), { x: s, y: L2, l: 'mao', dx: TN }, k, { sai: [0, L3 + 27 - y0 - NY], chega: [0, 78] });
+      if (pj >= 1) c += some(mao(s, L2, k, { c: 'semh' }), cheia); else voo += viaja(pj, noEixo(k), { x: s, y: L2, l: 'mao', dx: TN }, k, { sai: [0, L3 + 27 - y0 - NY], chega: [j ? 0 : 9, 78] });
       if (k && velha) c += some(mao(s, L2, ant, { c: 'semh' }), velha);
     });
     // a linha de baixo: cada termo desce de onde saiu, e o resultado por último; a do x anterior sai antes de o novo chegar
@@ -145,4 +146,14 @@ export const desenho = (H, E = linha.fim) => {
     const azul = (x, op) => some(caixinha(T.res + (f(x) < 0 ? T.sinal : 0) + TN, L3, num(f(x))), op * E.vez); fundo += azul(k, fase(E['y' + k], ...JUNTOS)); if (k && velha) fundo += azul(ant, velha);
     return c;
   }
+};
+
+/**
+ * A frase ao lado do que muda: em cima, ao lado da função; nas três contas, embaixo do eixo, com a seta no x da vez; depois, à direita da
+ * curva, embaixo do nome dela, na cor da raiz e do vértice.
+ */
+export const nota = (H, { k: m, pedacos: p }, { z = 1 } = {}) => {
+  const { t1, t2, salta } = tamanhos(z), { x0, ex, y0, L1 } = medidas(H), vez = CONTAS[m - 2], X = x0 + vez * ex + (vez ? 0 : -14), alto = L1 > 40;
+  const [x, y] = m < 2 ? [alto || !m ? 444 : 511, Math.max(28, L1 - 14)] : m < 5 ? [492, y0 + 82] : [458, y0 + 98], alvo = m === 0 ? alto && [323, L1 - 20] : m > 1 && m < 5 ? [X + 12, y0 + NY + 8] : null;
+  return emLinhas([[p[0]], p.slice(1)], { x, y, cor: m === 6 ? 'sen' : m === 7 ? 'cos' : '', alvo, meio: m === 0 ? [390, L1 - 40] : alvo && [X + 40, y + 2], lado: 'esq', t1, t2, salta });
 };

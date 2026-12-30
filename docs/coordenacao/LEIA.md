@@ -20,6 +20,18 @@ informações está retardando seu trabalho… melhore"). Vale para toda sessão
 - **Publicar**: só a coordenação geral. Outra sessão publica apenas com ordem direta do dono, pelo mesmo passo a passo
   (seção 5), e avisa a coordenação antes de começar, para não haver duas publicações ao mesmo tempo.
 - **Problema visual sem sessão responsável**: vai ao Ateliê (dono, 21/12/2026).
+- **Dúvida não para o trabalho** (dono, 30/12/2026: "Eu nao quero que as sessoes parem de corrigir por falta da minha resposta.
+  Voce que deve responde-las para ter um trabalho contimuo"): a sessão pergunta à coordenação, não ao dono, e segue com o que não
+  depende da resposta. Nas super revisões e no conteúdo das questões responde a coordenação das super revisões; no resto, a
+  coordenação geral. Com o dono fica só o que o `CLAUDE.md` reserva a ele: mudança visual, apagar conteúdo ou progresso, gasto acima
+  do teto e risco novo de direito autoral.
+- **Anular questão** (dono, 30/12/2026: "Voce sabe quando se deve anular, nao me pergunte"): não se pergunta ao dono. Dois professores
+  resolvem às cegas, só pela imagem da prova. Anula-se quando eles não chegam à letra oficial, quando há duas respostas certas ou
+  nenhuma, ou quando o enunciado tem erro, dado faltando ou premissa impossível. A super revisão da matéria anula e registra o motivo
+  em `app/conteudo-fonte/anuladas-aprendice.json`; a letra não se troca e nada se apaga. Leitura polêmica em que os dois chegam à letra
+  oficial não se anula: explica-se na resolução. Também não se anula quando os dois erram, mas um fato, uma conta ou uma medida que
+  qualquer um pode conferir prova que a oficial está certa e é a única (`Pd4ca228f`, Santa Casa 2024 q40, e `Pd331313a`, UPE 2020
+  q86): a prova vai para a resolução.
 
 ## 2. A entrega (uma mensagem, neste formato)
 

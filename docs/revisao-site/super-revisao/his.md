@@ -98,3 +98,36 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   P86995d55 `erradas.D/E` confusas (corrigidas, professor novo conferiu); caixa do print em 390 px (acima).
 
 ## Pendências do dono
+
+## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
+
+Dois professores resolveram cada questão às cegas, só pela imagem da prova. Critério: `docs/coordenacao/LEIA.md`, seção 1.
+Vale sobre qualquer "para o dono decidir" ou "gabarito discutível" escrito acima.
+
+Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem na próxima publicação):
+
+- P27384f69 (UDESC 2025.1 q79, oficial A): nenhuma alternativa é correta; a oficial A diz que a Lei Mosaica proibia a escravização de hebreus, mas ela regulava a servidão por dívida de hebreus, com libertação no sétimo ano.
+- P881983dc (UECE 2020.2 – 2ª fase q151, oficial A): a oficial A exige como verdadeira a 2ª afirmativa (Njoya teria evitado que Bamun sucumbisse aos britânicos), mas os britânicos tomaram Fumban em dezembro de 1915; o trecho da prova não permite julgar as afirmativas, e os dois professores se dividiram entre A e C.
+- Pe49c4e55 (UEG 2025/2 q40, oficial E): os dois professores marcaram D, não a oficial E: o Concílio de Niceia (325) não criou a Igreja nem marca o seu início histórico, que é anterior.
+
+Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- P03b7cbfa (FMJ 2023 q31, E)
+- Padf39945 (Famema 2026 q26, C)
+- P13706c1d (Fatec 2026/1 q19, E)
+- P044f569e (PUCPR Medicina 2023/2 q47, B): os dois marcaram a B; um deles acha frágeis a I e a III; o alerta já explica a data do Estado da Índia e a mortalidade.
+- P36b72538 (PUCRS 2025 q58, D)
+- P668e60a1 (São Camilo 2025/2 q11, E)
+- P8e312166 (UDESC 2024.2 q82, A)
+- P90d95b73 (UDESC 2026.1 q81, E)
+- P1104c005 (UECE 2023.2 q28, C)
+- P22d4899d (UECE 2024.1 q28, B)
+- P500e9b93 (UECE 2026.1 q23, C)
+- P41a80e47 (UEG 2024/1 q40, B)
+- P996b021b (UEL 2024 q34, A)
+- P7591887e (UFPR 2025 q47, D)
+- Pbe77f8e3 (UFRR 2024 q47, A)
+- P93ea5ea1 (UFRR 2025 q47, C)
+- P8bc6ca9b (UFT 2022/2 q33, C)
+- Pcca4a29f (URCA 2023.2 q62, C)
+- P78151718 (Unespar 2025 q38, D)

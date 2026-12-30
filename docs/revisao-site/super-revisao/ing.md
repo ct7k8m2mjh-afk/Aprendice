@@ -155,3 +155,49 @@ nenhuma questão de Inglês no ar aparece sem o texto ou a imagem de que depende
 
 ## Pendências do dono
 - Itens 1 e 2 acima (texto-base que o aluno não vê): decidir como o site mostra o texto-base das questões em grupo.
+
+## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
+
+Dois professores resolveram cada questão às cegas, só pela imagem da prova. Critério: `docs/coordenacao/LEIA.md`, seção 1.
+Vale sobre qualquer "para o dono decidir" ou "gabarito discutível" escrito acima.
+
+Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem na próxima publicação):
+
+- P5ca769f5 (FCM-MG 2025/1 q21, oficial D): os dois professores marcaram C (They), não a oficial D (These): em "These tools", these é determinante; o pronome que retoma os recursos é they.
+- P7eadb039 (Famema 2024 q33, oficial B): os dois professores marcaram A (as = já que), não a oficial B (à medida que): a alta das viagens é o motivo da urgência; as duas leituras de as cabem no trecho.
+- Pfd5348f6 (ITA 2024 q36, oficial B): os dois professores marcaram C, não a oficial B: o texto diz que o assassinato levou as mulheres às ruas ("The murder prompted South Korean women to come together"); o tema da B é o de outros protestos, de 2018.
+- Pa6f4c42d (PUCPR Medicina 2023/1 q60, oficial A): nenhuma alternativa bate com o texto: a oficial A fala em questões psicológicas, e o texto diz "physiological" (fisiológicas).
+- P3d65af12 (PUCRS 2025 q2, oficial C): os dois professores marcaram D, não a oficial C: a pergunta da D inverte o que o texto diz e fica sem resposta nele; a da C é respondida quando o texto fala em "enrich and enhance".
+- P1e7f40a5 (PUCRS 2025 q3, oficial B): os dois professores chegaram a V, F, F (A), não à oficial B: a 3ª afirmativa diz que os críticos reconheceram a amplitude do gênero, e o texto fala em "overly narrow understanding".
+- P48e20b1d (São Camilo 2022/1 q10, oficial A): nenhuma alternativa bate com o texto: a oficial A atribui à pandemia o gosto pelo café, e o texto o atribui à classe média em expansão.
+- P7012e51c (UDESC 2025.1 q31, oficial A): nenhuma alternativa é fiel ao poema: a oficial A lê "I am innocent of similes" como comparação, e o verso nega as comparações.
+- Pb35bd16d (UDESC 2025.1 q33, oficial A): nenhuma alternativa traz a sequência certa: em "as they are", "as" é conjunção, e a oficial A conta como verdadeira a afirmação que o chama de preposição.
+- P31283777 (UEMA PAES 2022 q17, oficial D): dado faltando: o texto não diz quantas milhas a BeltLine já tinha; as 13 milhas da oficial D misturam duas obras diferentes (33 da BeltLine menos 20 de ciclovias).
+- Pc707a5a9 (UEMA PAES 2024 q18, oficial C): duas alternativas certas: a oficial C (desertificação) e a A (desmatamento); o texto cita as duas lado a lado e não diz qual é a principal.
+- P4561bf5c (UFAM PSC 2022 – 3ª etapa q14, oficial D): duas alternativas incorretas, e o comando pede uma: a oficial D e a E, que diz que a técnica "requer" luz e calor artificiais, quando o texto diz "may require".
+- P2c805092 (UFPR 2021 q2, oficial B): duas alternativas certas: a oficial B e a D, porque o texto conta que ele lutou para manter vivo o amigo ("fought to keep someone alive").
+- P2f93adf8 (UFRR 2022 q69, oficial D): duas respostas defensáveis (C e D), e o enunciado não dá critério para separar os dois versos.
+- Pd7f07c77 (UFT 2024/1 q19, oficial D): os dois professores marcaram B, não a oficial D: a afirmativa I ("são consideradas menos eficientes") é verdadeira, porque o texto relata essa preocupação.
+- P456c8bf7 (UFU 2020 q42, oficial A): nenhuma alternativa traz as afirmativas certas: I, III e V são verdadeiras, e a oficial A diz "Apenas I e III".
+- Pf2aab3c7 (UFU 2020 q48, oficial D): nenhuma alternativa traz as afirmativas certas: I, IV e V são verdadeiras, e a oficial D diz "Apenas I e IV".
+- P2d86f349 (UFU 2024 q41, oficial A): nenhuma alternativa é correta: a oficial A exige aceitar "most children" para 42%, que é o maior grupo, mas não a maioria.
+- P01b3312c (UNIRG Medicina 2021/1 – Paraíso q15, oficial D): os dois professores marcaram C, não a oficial D: o eixo do resumo é a superstição dos moradores contra a realidade que o doutor encontra; os rótulos das alternativas são vagos.
+- Pda679b63 (UNIRG Medicina 2023/2 q17, oficial C): mais de uma resposta certa: com "in 2014", o present perfect também não pode substituir took, então A, B e C servem; há ainda erro de impressão nas alternativas ("seifed").
+- Pc3122786 (URCA 2025.1 q117, oficial E): os dois professores marcaram C (confiança na própria capacidade), não a oficial E: a fala é "Of course I can text and drive at the same time!", e a figura não fala de leis de trânsito.
+- P909dc42a (UTFPR 2025 q17, oficial B): nenhuma alternativa é incorreta, como o comando pede: a oficial B só seria errada por uma regra escolar simplificada, porque "somebody" aparece em frase negativa no inglês real.
+- P36144168 (Unicamp 2025 q16, oficial D): os dois professores marcaram C (gírias de várias classes de palavras), não a oficial D: a característica principal da nova fala é a gíria; nenhuma das duas alternativas descreve bem a finalidade da fala.
+- P288bc128 (Unicentro 2023 q12, oficial A): nenhuma alternativa é correta: o trecho sublinhado ("made by the BBC and Red Bull Studios") é oração adjetiva reduzida de particípio, entre vírgulas, e não aposto especificativo (a oficial A).
+- P17e9e576 (Unifesp Medicina 2021 q23, oficial D): os dois professores marcaram C (certeza), não a oficial D (possibilidade): "we will all be inclined to be" apresenta o resultado como previsão segura; possibilidade pediria may, might ou could.
+
+Ficam no site com a letra oficial (os dois professores chegaram a ela):
+
+- P74df0c1b (Santa Casa 2022 q16, E)
+- P6e84e909 (UECE 2022.2 – 2ª fase q29, D)
+- P533b5a89 (UERJ 2021 – Exame Único q15, C)
+- Pe28d98bb (UFU 2024 q47, C)
+- Pceb4d43b (Unifesp Medicina 2023 q22, E)
+- P588e5f9c (Unifor 2026.2 q60, C)
+- P0f311948 (Unimontes 2024 (PS 1/2024) q19, C)
+- P9bee525d (Unitins 2021/1 q48, E)
+
+Anuladas pela própria banca no gabarito oficial da URCA 2027.1, de 13/11/2026: Pa96f997d (questão 57 (2º dia)).

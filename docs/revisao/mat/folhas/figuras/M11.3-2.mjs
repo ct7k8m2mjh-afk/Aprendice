@@ -8,6 +8,7 @@
  */
 import { texto, mao, some, seg, area, ponto, base } from './ferramentas.mjs';
 import { olho, soma, vez, dot } from './solido.mjs';
+import { emLinhas, tamanhos } from './nota.mjs';
 import { monta, suave } from './tempo.mjs';
 export const cena = 'M11.3-2';
 export const desc = 'Cone com raio 3, altura 4 e geratriz 5, que formam um triângulo retângulo. Ao lado, a lateral aberta: um pedaço de círculo de raio g, com a borda de comprimento 2πr, dividido em fatias finas. Cada fatia é quase um triângulo de altura g, com a base na borda. A área da lateral é 2πr vezes g, dividido por 2: πrg.';
@@ -26,20 +27,20 @@ const azul = { g: 1 };
 export const roteiro = {
   comeco: { ang: 0, eixo: 1, aTri: 0, ponta: 0, aCone: 0, g: 0, medidas: 0, c1: 0, c2: 0, c3: 0, c4: 0, c5: 0, aPele: 0, sai: 0, corte: 0, abre: 0, nomes: 0, pontos: 0, corre: 0, borda: 0, fatias: 0, forte: 0, uma: 0, base: 0, aDela: 0, vezes: 0, metade: 0, junta: 0, troca: 0, corta: 0, area: 0, todas: 0 },
   momentos: [
-    { fala: ['Gire o triângulo:', { com: 'aCone', t: ' ele forma um cone.' }], luz: { aTri: 1, ponta: 1 }, move: { ang: { ate: 360, em: 1.8, reto: true, giro: true }, aCone: { ate: 1, em: 0.4, depois: 'ang', apos: -0.15 } } },
+    { fala: ['Gire o triângulo:', { com: 'aCone', t: ' vira um cone.' }], luz: { aTri: 1, ponta: 1 }, move: { ang: { ate: 360, em: 1.8, reto: true, giro: true }, aCone: { ate: 1, em: 0.4, depois: 'ang', apos: -0.15 } } },
     // a linha da geratriz, as medidas de onde ela sai e a conta, uma linha por vez
-    { fala: ['A geratriz', { com: 'c1', t: ' sai por Pitágoras:' }, { com: 'c5', t: ' g = {geratriz}.' }], luz: azul, sai: ['aCone'], move: { eixo: { ate: 0, em: 0.3 }, medidas: { ate: 1, em: 0.3 },
+    { fala: ['A geratriz,', { com: 'c1', t: ' por Pitágoras:' }, { com: 'c5', t: ' g = {geratriz}.' }], luz: azul, sai: ['aCone'], move: { eixo: { ate: 0, em: 0.3 }, medidas: { ate: 1, em: 0.3 },
       c1: { ate: 1, em: 0.9, depois: 'medidas', apos: 0.3, conta: true }, c2: { ate: 1, em: 0.6, depois: 'c1', conta: 1 }, c3: { ate: 1, em: 0.3, depois: 'c2', conta: true }, c4: { ate: 1, em: 0.4, depois: 'c3', conta: 1 }, c5: { ate: 1, em: 0.3, depois: 'c4', conta: true } } },
     // a parede acende e se solta: o cone para um lado, ela para o outro; depois o corte, atrás, e ela se abre
-    { fala: ['Tire a lateral,', { com: 'corte', t: ' corte atrás' }, { com: 'abre', t: ' e abra.' }], luz: { ...azul, aPele: 1 }, sai: ['c1', 'c2', 'c3', 'c4', 'c5'],
+    { fala: ['Tire a lateral,', { com: 'corte', t: ' corte' }, { com: 'abre', t: ' e abra.' }], luz: { ...azul, aPele: 1 }, sai: ['c1', 'c2', 'c3', 'c4', 'c5'],
       move: { sai: { ate: 1, em: 0.8 }, corte: { ate: 1, em: 0.5, depois: 'sai', apos: 0.2 }, abre: { ate: 1, em: 1.8, depois: 'corte', apos: 0.35, reto: true, giro: true }, nomes: { ate: 1, em: 0.3, depois: 'abre' } } },
-    { fala: ['A borda', { com: 'corre', t: ' mede a volta da base:' }, { com: 'borda', t: ' {dois}πr.' }], luz: { ...azul, pontos: 1 }, move: { corre: { ate: 1, em: 1.4, reto: true, giro: true }, borda: { ate: 1, em: 0.3, depois: 'corre', conta: 1.2 } } },
+    { fala: ['A borda', { com: 'corre', t: ' é a volta:' }, { com: 'borda', t: ' {dois}πr.' }], luz: { ...azul, pontos: 1 }, move: { corre: { ate: 1, em: 1.4, reto: true, giro: true }, borda: { ate: 1, em: 0.3, depois: 'corre', conta: 1.2 } } },
     // por que "sobre 2": é o do triângulo. A conta de uma fatia e a de todas têm a mesma forma; só a base vira a borda
     { fala: ['Cada fatia', { com: 'uma', t: ' é quase um triângulo.' }], luz: { ...azul, fatias: 1, forte: 1 }, move: { uma: { ate: 1, em: 0.4 }, base: { ate: 1, em: 0.4, depois: 'uma', apos: 0.3, conta: 1.2 } } },
-    { fala: ['A área dela é', { com: 'vezes', t: ' base vezes g,' }, { com: 'metade', t: ' sobre {dois}.' }], luz: { ...azul, fatias: 1, forte: 1, aDela: 1 }, move: { vezes: { ate: 1, em: 0.8, conta: 1 }, metade: { ate: 1, em: 0.4, depois: 'vezes', conta: true } } },
+    { fala: ['Área dela:', { com: 'vezes', t: ' base · g,' }, { com: 'metade', t: ' sobre {dois}.' }], luz: { ...azul, fatias: 1, forte: 1, aDela: 1 }, move: { vezes: { ate: 1, em: 0.8, conta: 1 }, metade: { ate: 1, em: 0.4, depois: 'vezes', conta: true } } },
     // a luz passa de uma fatia para todas, e a base cresce até ser a borda: a conta deixa de ser a de uma e passa a ser a da lateral toda
-    { fala: ['Juntas, as bases', { com: 'junta', t: ' dão a borda:' }, { com: 'troca', t: ' {dois}πr.' }], luz: { ...azul, fatias: 1, forte: 1, todas: 1 }, move: { junta: { ate: 1, em: 0.8 }, troca: { ate: 1, em: 0.6, depois: 'junta', apos: 0.4, conta: true } } },
-    { fala: ['Corte os dois {dois}:', { com: 'area', t: ' a área lateral é πrg.' }], luz: { ...azul, fatias: 1, todas: 1 }, move: { corta: { ate: 1, em: 0.9, conta: true }, area: { ate: 1, em: 0.4, depois: 'corta', conta: true } } },
+    { fala: ['Todas as bases:', { com: 'junta', t: ' a borda,' }, { com: 'troca', t: ' {dois}πr.' }], luz: { ...azul, fatias: 1, forte: 1, todas: 1 }, move: { junta: { ate: 1, em: 0.8 }, troca: { ate: 1, em: 0.6, depois: 'junta', apos: 0.4, conta: true } } },
+    { fala: ['Corte os {dois}:', { com: 'area', t: ' área lateral πrg.' }], luz: { ...azul, fatias: 1, todas: 1 }, move: { corta: { ate: 1, em: 0.9, conta: true }, area: { ate: 1, em: 0.4, depois: 'corta', conta: true } } },
   ],
 };
 export const linha = monta(roteiro, numeros);
@@ -127,11 +128,11 @@ export function casca(S, P, { luz = 0, corte = 'f-sen', reta = 0, lasca = [0, 0]
  * partem do mesmo lugar e andam juntos, com os vértices sempre na mesma altura: C é onde o vértice da lateral para, D onde ele está agora.
  */
 export function palco(H, { sai = 1 } = {}) {
-  const s0 = H >= 300 ? 33 : H >= 270 ? 32 : 31.4, y0 = Math.max(69, Math.min(H - 39 - G * s0, (H - 1.309 * G * s0) / 2 + 0.309 * G * s0)), s1 = Math.min(51, (H - 14) / (HC + 1.65));
+  const s0 = H >= 300 ? 33 : H >= 270 ? 32 : 31.4, y0 = H >= 300 ? 76 : H >= 270 ? 72 : 69 /* encostado em cima: embaixo fica a frase */, s1 = Math.min(51, (H - 14) / (HC + 1.65));
   const s = mix(s1, s0, sai), X = mix(320, 46 + R * s0, sai), Y = mix((H - (HC + 1.65) * s1) / 2 + (HC + 0.5) * s1, y0 + HC * s0, sai), cx = 604 - G * s0;
   return { s, X, Y, C: [cx, y0], D: [mix(320, cx, sai), Y - HC * s], P: (p) => { const [x, y] = CAM.tela(p); return [X + s * x, Y - s * y]; } };
 }
-/** `semLateral`: o mesmo quadro sem a lateral solta (é por ele que os testes sabem que riscos são dela) */
+/** `semLateral` (só `true`; na página, vem ali a largura a mais da folha): o mesmo quadro sem a lateral solta (é por ele que os testes sabem que riscos são dela) */
 export const desenho = (H, E = linha.fim, semLateral = false) => {
   const N = numeros(), { s, X, Y, C, D, P } = palco(H, E), f = E.ang, r = R * s, h = HC * s, A = gr(f), tri = [R * Math.cos(A), R * Math.sin(A), 0], lig = (a, b, c) => { const p = P(a), q = P(b); return seg(p[0], p[1], q[0], q[1], c); };
   // o chão, o eixo e a parede que o triângulo já varreu (ela cobre o eixo quando passa pela frente)
@@ -146,7 +147,7 @@ export const desenho = (H, E = linha.fim, semLateral = false) => {
   const ger = E.g > 0.01 ? lig(V, tri.map((x, i) => mix(V[i], x, E.g)), 'f-sen') : ''; o += lig(O, tri) + lig(O, V) + lig(V, tri) + ger;
   const l = 14 / s, k = (u, z) => P([l * u * Math.cos(A), l * u * Math.sin(A), l * z]), m = [k(1, 0), k(1, 1), k(0, 1)]; o += `<path class="f-r" style="fill:none;stroke-width:1.8" d="M${m.map((p) => n1(p[0]) + ' ' + n1(p[1])).join('L')}"/>`;
   // as medidas saem quando a parede acende (ela passa por cima) e voltam juntas quando o cone está parando
-  const L = lateral(E), livre = 1 - E.aPele * (1 - lim((E.sai - 0.8) / 0.2)), solta = semLateral ? 0 : E.sai > 0 ? 1 : E.aPele, PL = (p) => { const [x, y] = P(p); return [x + D[0] - X, y]; };
+  const L = lateral(E), livre = 1 - E.aPele * (1 - lim((E.sai - 0.8) / 0.2)), solta = semLateral === true ? 0 : E.sai > 0 ? 1 : E.aPele, PL = (p) => { const [x, y] = P(p); return [x + D[0] - X, y]; };
   // o raio, embaixo do raio: no meio do vão entre ele e a borda da frente, que é estreito quando o cone está pequeno
   const xr = X + 0.265 * r, vao = EL * r * Math.sqrt(1 - ((xr + 17.5 - X) / r) ** 2) - 3; o += some(texto(xr, Y + Math.min(19, (1.2 + vao) / 2 + 5.7), `r = ${N.raio}`, { c: 'semh', solto: true }), E.medidas * livre);
   o += some(texto(X - 8, Y - h * 0.3, `h = ${N.altura}`, { c: 'semh', a: 'end', solto: true }), E.medidas * livre);
@@ -194,4 +195,16 @@ const raiz = (x, y, w) => `<path class="f-r" style="fill:none;stroke:var(--cad-t
 const escreve = (x, y, termos, p) => {
   const n = termos.length, op = (i) => lim(p * n - i).toFixed(2); if (p <= 0) return ''; if (p >= 1) return mao(x, y, termos.join(''), { a: 'start' });
   return some(mao(x, y, '@', { a: 'start' }).replace('@', termos.map((t, i) => (i ? `<tspan style="fill-opacity:${op(i)};stroke-opacity:${op(i)}">${t}</tspan>` : t)).join('')), lim(p * n));
+};
+
+/**
+ * A frase ao lado do que muda: em cima, à esquerda do cone grande; depois, embaixo do cone pequeno, com a seta na lateral aberta. Nas contas
+ * (Área dela, Corte os 2) não há seta.
+ */
+export const nota = (H, { k: m, pedacos: p, E }, { z = 1, extra = 0 } = {}) => {
+  const { t1, t2, salta } = tamanhos(z), { s, X, Y, C } = palco(H, E), g = G * s, h = HC * s, x = 48 - extra / 2, junto = m > 1 && H < 300;
+  const L = m === 1 ? [[p[0], p[1]], [p[2]]] : [[p[0]], p.slice(1)], y = m < 2 ? 44 : junto ? H - 13 : H - 46;
+  // a ponta: o lado do cone, a geratriz, a borda da lateral e a base da fatia
+  const borda = [C[0] - (junto ? 0.5 : 0.74) * (g + 9), C[1] + (junto ? 0.866 : 0.67) * (g + 9)], alvo = [[X - 0.3 * R * s - 8, Y - 0.7 * h - 4], [X + 0.16 * R * s + 8, Y - 0.84 * h - 3], borda, borda, [C[0] - 30, C[1] + g + 5], null, borda, null][m];
+  return emLinhas(L, { x, y, cor: [5, 7].includes(m) ? 'sen' : m === 3 || m === 6 ? 'cos' : '', alvo, meio: m === 1 ? [alvo[0] + 6, y - 16] : null, t1, t2, salta, junto, some: m === 2 ? lim(E.abre * 3 - 1.6) : 1 });
 };

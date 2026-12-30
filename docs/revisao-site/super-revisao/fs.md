@@ -48,3 +48,21 @@ CONTINUAR DE: FILOSOFIA (L01–L08) completa, falta só o crítico de tela de L0
 - Pf015575a (L04.1) e P148f6d2a (L04.2): o leigo acerta, mas só aceitando o nome que a banca dá (identidade para o que é
   não contradição; silogismo para uma generalização de uma premissa). Imprecisão da prova, registrada no alerta; leigo-limite.
 - Pfcfafa43 (L01.1): marca a A certa, mas só por eliminação; falta a ponte "princípio ordenador" -> aproximação com a ciência.
+
+## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
+
+Dois professores resolveram cada questão às cegas, só pela imagem da prova. Critério: `docs/coordenacao/LEIA.md`, seção 1.
+Vale sobre qualquer "para o dono decidir" ou "gabarito discutível" escrito acima.
+
+Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem na próxima publicação):
+
+- P2802a900 (UEG 2025/1 q50, oficial D): duas respostas certas: além da oficial D (serenidade interior e prazeres contidos, o epicurismo), a E descreve o estoicismo, viver em harmonia com a natureza, que também é ética helenística.
+- P99321ba3 (UFT 2023/2 q50, oficial C): nenhuma alternativa é correta: a afirmativa II é falsa, porque a transfobia é punida pela lei penal (STF, 2019), não pelo Código Civil, e não há alternativa com I, III e IV.
+- P7283c45f (UPE SSA3 2020 q98, oficial C): duas alternativas certas: a oficial C (reforma agrária) e a E (moradia) são, as duas, lutas por redistribuição.
+- Pf4b461c5 (UPE SSA3 2026 q37, oficial B): os dois professores marcaram A (endoculturação), não a oficial B (aculturação): o texto mostra as mulheres mantendo a crença da cultura de origem, o contrário da mudança pelo contato com a cultura nova.
+
+Ficam no site com a letra oficial (os dois professores chegaram a ela):
+
+- P9c49f6ab (UECE 2020.2 – 2ª fase q166, A)
+- Pde589954 (UECE 2021.1 – 2ª fase q165, B)
+- P6ebde10e (Unicentro 2022 q91, D)

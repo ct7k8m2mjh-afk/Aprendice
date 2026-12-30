@@ -431,8 +431,42 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 ## Anuladas pelo Aprendice (dono, 30/12/2026)
 Dois professores novos resolveram as oito questões só pela imagem, sem ver gabarito; nenhum chegou à letra oficial em nenhuma delas:
 P215e58ff (B), P78bf7103 (A), Pa2da1a43 (nenhuma), P98399e41 (A), P37b733c8 (nenhuma), P10f927ec (B), Pd9c1dfbd (E), P18fe5b0f (C).
+Entraram depois, pela coordenação e com o mesmo critério: Pcfc0006a (PUC-Rio 2025), Pf32f80b2 (UPE SSA3 2021) e P3ec4878b (UNIRG 2021/1).
 Motivos em `app/conteudo-fonte/anuladas-aprendice.json`; nada foi apagado, e tirar a linha devolve a questão.
+
+### Segunda leva (30/12/2026)
+A coordenação pediu o mesmo teste nas outras com ressalva. Foram 25: todas em que algum professor às cegas não tinha chegado à oficial e as de
+enunciado com defeito. Dois professores novos, só pela imagem. Letras (professor 1, professor 2) contra a oficial:
+- **Anuladas, 15:** Pdaa444fc (B, B; D), P5c3428af (C, C; A), Ped0dc1fd (A, A; D), Ped1f3d2d (B, B; A), P00f118ba (D, D; C), Peeafb65b (nenhuma certa),
+  P614466eb (A, A; D), P4e91097e (C, C; E), Pc292916a (E, E; B), Pd1159c8b (D, B; D), P6b7b7c37 (E, E; C), P78bfe63d (A, A; D),
+  Pcf8a74a9 e P4de453e6 (os dois só chegam à oficial adivinhando a intenção; como está escrito, nenhuma certa), Pbeca3447 (A e E certas).
+- **Ficam, 10 (os dois na oficial):** Pca5f62a3 (B), P3f17afef (B), Pc0e0d5a1 (E), P7af99cc3 (C), Pe1bf4a77 (A), P0e87de45 (B), P193cf99a (B),
+  P5ed062ee (B), Pf3199817 (C), P1f070e95 (B). Em Pe1bf4a77, P0e87de45 e P193cf99a os números são irreais, mas a resposta pedida é única.
+- **Anuladas por dado faltando, 2:** P475c2bc7 (UPE) e P2c788e44 (UFAM): os cadernos não abrem nesta rede; voltam quando o print for refeito.
+- P8de70adc (Fatec 2025/1 q26): a transcrição já está completa, com os 95 °F. Nada a fazer.
+Estas linhas valem sobre as notas antigas de "gabarito com ressalva" acima.
+
+### Terceira leva: os 23 alertas com ressalva séria (30/12/2026)
+Lista da coordenação, tirada do campo `alerta`.
+- **Só redação ou aproximação, resposta única, ficam sem novo teste (8):** Pb899e1ed, Pc7e7dfd3, P4b53d389, P2c0e1fa4, Pd6e5803f, P6c5e303f, Pebd84039, P877ce3aa.
+- **Teste às cegas (15, com 2 de controle, P55917de2 e Pcfb42904):** os dois professores marcaram a letra oficial em todas e não viram defeito nas de controle.
+  - **Anuladas (5):** P710ce698, Pea649ba9, Pa8ac08bb, P999381f0 (os dois: a rigor não há alternativa certa, por erro de física ou dado faltando) e P08dd210d
+    (os dois: ao pé da letra, só a D cumpre o enunciado).
+  - **Ficam (10):** P621070f0, Pcca211b2, Pd64fa892, Pfbe39950, Pa6cf7d38, Pdf9f53fa, P4bd9fa8f, Pc0cd74da, P2aace0af, P5f7ff111. A resposta é única. Conferido
+    que o aluno vê a ressalva no passo ou na pegadinha em Pcca211b2 (sinal de A), Pd64fa892 (falta Bernoulli), Pfbe39950 (barco com o pescador),
+    Pa6cf7d38 (microscópio) e Pc0cd74da (pressão total).
 
 ## CONCLUÍDA em 30/12/2026: 74 conteúdos, 2.895 questões; telas conferidas e testes do site passando
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
+
+## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
+
+Dois professores resolveram cada questão às cegas, só pela imagem da prova. Critério: `docs/coordenacao/LEIA.md`, seção 1.
+Vale sobre qualquer "para o dono decidir" ou "gabarito discutível" escrito acima.
+
+Ficam no site com a letra oficial (os dois professores chegaram a ela):
+
+- P210886d9 (PUC Minas Medicina 2022/2 q27, D)
+
+Anuladas pela própria banca no gabarito oficial da URCA 2027.1, de 13/11/2026: P55d984ca (questão 10 (1º dia)), P23e9cfdf (questão 15 (1º dia)), P38572747 (questão 2 (1º dia)).

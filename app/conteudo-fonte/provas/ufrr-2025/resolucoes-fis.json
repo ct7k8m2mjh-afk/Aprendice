@@ -77,7 +77,7 @@
     "E": "Quem marca E supõe o fio a 45° e dá a tração, √2 × Mg, em vez de F. Com x = h/2, o ângulo é outro, e F = Mg/2."
    },
    "armadilha": "Inverter a tangente e usar h/x = 2 leva à letra B, F = 2Mg. F está para o peso assim como x está para h.",
-   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial localizado. A letra coincide com a do gabarito preliminar da UFRR (D).",
+   "alerta": "",
    "essencial": {
     "pede": "A força horizontal que mantém o corpo afastado x = h/2 da vertical.",
     "chave": "F/(Mg) = tg θ = x/h = 1/2, logo F = Mg/2.",
@@ -1119,5 +1119,135 @@
    "2026-11-23",
    "2026-11-23"
   ]
+ },
+ "P58d32c58": {
+  "n": "36",
+  "conceito": "Resistência equivalente em associação mista: em série as resistências somam; n resistores iguais em paralelo valem R/n.",
+  "equivocos": {
+   "A": "F11.5:resistencia-equivalente-errada",
+   "B": "F11.5:resistencia-equivalente-errada",
+   "C": "F11.5:paralelo-ignorado",
+   "E": "F11.5:resistencia-equivalente-errada"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "A tensão da fonte e a corrente desejada já dizem quanto deve valer a resistência total: é a lei de Ohm. Depois é montar esse valor com cinco resistores iguais. Em série, as resistências somam. Em paralelo, resistores iguais valem juntos a resistência de um deles dividida pela quantidade.",
+    "formulas": [
+     "U = R × i, logo R = U/i",
+     "série: soma das resistências",
+     "n resistores iguais em paralelo: R/n"
+    ],
+    "simbolos": [
+     [
+      "U",
+      "tensão da fonte, em volts (V)"
+     ],
+     [
+      "i",
+      "corrente no circuito, em ampères (A)"
+     ],
+     [
+      "R",
+      "resistência, em ohms (Ω)"
+     ],
+     [
+      "mA",
+      "miliampère: 1 000 mA = 1 A"
+     ],
+     [
+      "resistência total",
+      "o valor de um resistor só que faria o mesmo papel do conjunto"
+     ]
+    ]
+   },
+   "pista": "Antes de olhar as montagens, descubra quantos ohms o circuito inteiro precisa ter.",
+   "passos": [
+    {
+     "faz": "Passe a corrente para ampère",
+     "conta": "20 mA = 20/1000 A = 0,02 A",
+     "porque": "A lei de Ohm usa volt, ohm e ampère. Mili quer dizer dividido por mil.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a resistência total necessária",
+     "conta": "U = R × i → R = U/i → R = 7/0,02 → R = 350 Ω",
+     "porque": "Em U = R × i, a corrente multiplica R; para isolar R, ela passa dividindo a tensão. Esse é o valor que a montagem dos cinco resistores precisa dar.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o conjunto em série",
+     "conta": "2 resistores em série: 150 + 150 = 300 Ω",
+     "porque": "Em série, a corrente atravessa um resistor depois do outro, então as resistências somam. Três em série já dariam 450 Ω, e outro conjunto em série só aumentaria o total. Por isso são dois.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o conjunto em paralelo",
+     "conta": "350 − 300 = 50 Ω | 3 resistores iguais em paralelo: 150/3 = 50 Ω",
+     "porque": "Faltam 50 Ω e sobraram três resistores. Em paralelo, a corrente se divide por três caminhos iguais, e o conjunto resiste três vezes menos do que um resistor sozinho.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Junte os dois conjuntos em série",
+     "conta": "300 + 50 = 350 Ω",
+     "porque": "Os conjuntos ficam um depois do outro, então os valores somam. Deu os 350 Ω pedidos: é a alternativa D.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa D — dois resistores em série e três em paralelo, com os dois conjuntos em série: 350 Ω.",
+   "checagem": "Pelas tensões: com 0,02 A, os dois em série ficam com 300 × 0,02 = 6 V, e o trio em paralelo, com 50 × 0,02 = 1 V. A soma é 7 V, a tensão da fonte.",
+   "erradas": {
+    "A": "Faltou comparar com os 350 Ω: cinco em série somam 5 × 150 = 750 Ω. A corrente seria 7/750, cerca de 9,3 mA, menos da metade dos 20 mA.",
+    "B": "Trocou os números dos conjuntos: três em série já dão 450 Ω, e os dois em paralelo somam mais 150/2 = 75 Ω. Com 525 Ω, a corrente seria cerca de 13,3 mA, não 20 mA.",
+    "C": "Faltou ver que o paralelo derruba a resistência: o total fica sempre abaixo do menor valor. Com 600 Ω (quatro em série) e 150 Ω em paralelo, produto dividido pela soma: (600 × 150)/(600 + 150) = 120 Ω, longe dos 350 Ω.",
+    "E": "Faltou ver que o paralelo só diminui a resistência: cinco iguais valem 150/5 = 30 Ω, muito abaixo dos 350 Ω. A corrente, em vez de ficar em 20 mA, chegaria a cerca de 233 mA."
+   },
+   "armadilha": "Trocar os conjuntos leva à B: três em série já passam de 350 Ω. São dois em série e três em paralelo.",
+   "alerta": "O enunciado não considera a queda de tensão nos próprios LEDs e trata o circuito como se só tivesse os resistores. A frase da C também se contradiz, porque associa o quinto resistor em paralelo e depois fala em ligar os conjuntos em série; em qualquer leitura, ela não chega a 350 Ω.",
+   "essencial": {
+    "pede": "A montagem de cinco resistores de 150 Ω que deixa passar 20 mA com 7 V.",
+    "chave": "R = 7/0,02 = 350 Ω = 300 Ω (dois em série) + 50 Ω (três em paralelo).",
+    "cuidado": "Passar mA para A antes de usar a lei de Ohm."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "pela parte que falta",
+    "ideia": "350 Ω são dois resistores inteiros (300 Ω) mais 50 Ω. E 50 Ω é um terço de 150 Ω: três em paralelo."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "R = 7/0,02 = 350 Ω",
+    "nota": "lei de Ohm: o que o circuito precisa"
+   },
+   {
+    "linha": "150 + 150 = 300 Ω",
+    "nota": "dois em série somam"
+   },
+   {
+    "linha": "150/3 = 50 Ω",
+    "nota": "três iguais em paralelo"
+   },
+   {
+    "linha": "300 + 50 = 350 Ω",
+    "nota": "conjuntos em série"
+   }
+  ],
+  "visual": null,
+  "fontes": [
+   {
+    "nome": "UFRR, Edital 97/24-CPV, gabarito oficial do Vestibular 2025",
+    "url": "https://editais.ufrr.br/editais/arquivo/568/edital-n-97-24-gabarito-oficial-vestibular-2025.pdf"
+   }
+  ],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "conferente-fatos-e-didatica"
+   ],
+   "data": "2026-12-30",
+   "lote": "coordenacao-ufrr-2025-q36"
+  }
  }
 }

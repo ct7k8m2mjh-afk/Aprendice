@@ -1,6 +1,6 @@
 /**
  * O vaso ilustrado (M05.3 p. 2): a matemática de cada quadro, lida do desenho em pixels e refeita aqui por outro caminho, e a frase
- * dentro do desenho nas três soluções. O que vale para toda cena está em cenasLivro.test.ts.
+ * dentro do desenho. O que vale para toda cena está em cenasLivro.test.ts.
  */
 import { describe, expect, it } from 'vitest';
 import { batem, corta, CHEIOS, leQuadro, tapa, viagens, type Area, type Imagem, type Nome, type Quadro } from './quadro';
@@ -11,7 +11,7 @@ import * as tempoMjs from '../ui/revisao-livro/folha/vivas/tempo.mjs';
 
 type Valores = Record<string, number>;
 interface Estado { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores }
-interface Cena { alturas: number[]; linha: { M: { ini: number; fim: number; fala: string }[]; dur: number }; numeros: () => Record<string, number>; desenho: (H: number, E?: Valores, extra?: number) => string; nota: (H: number, e: Estado, estilo: string, tela?: { z: number; extra: number }) => string }
+interface Cena { alturas: number[]; linha: { M: { ini: number; fim: number; fala: string }[]; dur: number }; numeros: () => Record<string, number>; desenho: (H: number, E?: Valores, extra?: number) => string; nota: (H: number, e: Estado, tela: { z: number; extra: number }) => string }
 const estado = (tempoMjs as { estado: (L: unknown, t: number) => Estado }).estado, C = vasoMjs as Cena;
 const E = (t: number) => estado(C.linha, t).E, q = (H: number, t: number): Quadro => leQuadro(C.desenho(H, E(t))), cada = (n = 10) => Array.from({ length: Math.floor(C.linha.dur * n) + 1 }, (_, i) => i / n);
 const xs = (a: Area | Imagem) => a.pts.map((p) => p[0]), ys = (a: Area | Imagem) => a.pts.map((p) => p[1]), peca = (Q: Quadro, n: string) => Q.imagens.filter((i) => i.src.includes(`vaso/${n}.webp`));
@@ -51,27 +51,30 @@ describe('o vaso ilustrado', () => {
 /** as folhas de verdade: [altura, escala na tela, largura a mais], medidas em 1440x900, 1280x800, 1440x789, 1366x768, 1280x720, 1366x657 e 1920x945 */
 const TELAS = [[360, 1.007, 0], [360, 0.888, 0], [360, 0.874, 101], [360, 0.847, 82], [360, 0.785, 87], [270, 0.776, 151], [330, 1.101, 151]];
 describe('a frase dentro do desenho', () => {
-  const estilos = ['lado', 'alto', 'papel'];
+  it('as duas linhas são um bloco só: em toda folha, 26 px na tela em cima, 1,15 vez isso embaixo, e entrelinha de 0,82 (a prancha de espaços)', () => {
+    for (const [H, z, extra] of TELAS) for (const m of C.linha.M) {
+      const T = [...C.nota(H, estado(C.linha, m.fim - 0.01), { z, extra }).matchAll(/<text[^>]*font-size:([\d.]+)px" x="[^"]+" y="([\d.]+)"/g)].map((x) => [+x[1], +x[2]]); expect(T).toHaveLength(2);
+      expect(T[0][0] * z, `${H} ${z}`).toBeCloseTo(26.2, 0); expect(T[1][0] / T[0][0]).toBeCloseTo(1.15, 2); expect((T[1][1] - T[0][1]) / T[1][0]).toBeCloseTo(0.82, 1); expect(T[1][1] - T[0][1]).toBeLessThan(T[1][0] * 0.84);
+    }
+  });
   it('até 6 palavras, e 26 px ou mais na tela, em toda folha', () => {
     for (const m of C.linha.M) expect(m.fala.split(/\s+/).length, m.fala).toBeLessThanOrEqual(6);
-    for (const e of estilos) for (const [H, z, extra] of TELAS) for (const m of C.linha.M) for (const x of C.nota(H, estado(C.linha, m.fim - 0.01), e, { z, extra }).matchAll(/<text[^>]*font-size:([\d.]+)px/g)) expect(+x[1] * z, `${e} ${H} ${z}`).toBeGreaterThanOrEqual(26);
+    for (const [H, z, extra] of TELAS) for (const m of C.linha.M) for (const x of C.nota(H, estado(C.linha, m.fim - 0.01), { z, extra }).matchAll(/<text[^>]*font-size:([\d.]+)px/g)) expect(+x[1] * z, `${H} ${z}`).toBeGreaterThanOrEqual(26);
   });
-  it.each(estilos.flatMap((e) => TELAS.map((T) => [e, ...T] as [string, number, number, number])))('%s, altura %i, escala %f, mais %i px: a frase não encosta em nome, linha, ponto, número que passa nem peça', (e, H, z, extra) => {
+  it.each(TELAS)('altura %i, escala %f, mais %i px: a frase não encosta em nome, linha, ponto, número que passa nem peça', (H, z, extra) => {
     const ruim = new Set<string>(), e0 = 40 - extra / 2, e1 = 636 + extra / 2;
     for (const t of cada(12)) {
-      const Q = leQuadro(C.desenho(H, E(t), extra)), F = leQuadro(C.nota(H, estado(C.linha, t), e, { z, extra })), fr: Nome[] = F.nomes.filter((n) => n.op > 0.3); if (!fr.length) continue;
-      if (fr.length > 1 && batem(fr[0], fr[1], 0)) ruim.add(`"${fr[0].s}" encosta em "${fr[1].s}"`);
+      const Q = leQuadro(C.desenho(H, E(t), extra)), F = leQuadro(C.nota(H, estado(C.linha, t), { z, extra })), fr: Nome[] = F.nomes.filter((n) => n.op > 0.3); if (!fr.length) continue;
       for (const n of fr) {
         if (n.x0 < e0 || n.x1 > e1 || n.y0 < 0 || n.y1 > H) ruim.add(`"${n.s}" sai da figura (${n.x0.toFixed(0)} a ${n.x1.toFixed(0)}, ${n.y0.toFixed(0)} a ${n.y1.toFixed(0)})`);
         for (const o of Q.nomes) if (o.op > 0.3 && batem(n, o, 1)) ruim.add(`"${n.s}" bate em "${o.s}"${o.c.includes('t-viaja') ? ' (que passa)' : ''}`);
-        for (const s of Q.tracos) if (s.op > 0.3 && (CHEIOS.has(s.c) || (s.c === 'f-ax' && e !== 'alto')) && corta(n, s)) ruim.add(`"${n.s}" cortado por ${s.c}`);
+        for (const s of Q.tracos) if (s.op > 0.3 && (CHEIOS.has(s.c) || s.c === 'f-ax') && corta(n, s)) ruim.add(`"${n.s}" cortado por ${s.c}`);
         for (const p of Q.pontos) if (p.op > 0.3 && tapa(n, p)) ruim.add(`"${n.s}" tapado pelo ponto`);
         // o vaso e a torneira: a parte de cima do vaso é mais estreita que a caixa da imagem
         const v = peca(Q, 'frente')[0], w = Math.max(...xs(v)) - Math.min(...xs(v)), alto = n.y1 < Math.min(...ys(v)) + 0.49 * (Math.max(...ys(v)) - Math.min(...ys(v)));
         if (n.y1 > Math.min(...ys(v)) && n.x0 < Math.max(...xs(v)) - (alto ? 0.2 : 0.02) * w) ruim.add(`"${n.s}" em cima do vaso`);
         for (const i of [...peca(Q, 'torneira'), ...peca(Q, 'cabo')]) if (n.x0 < Math.max(...xs(i)) - 2 && n.y0 < Math.max(...ys(i)) && n.y1 < Math.min(...ys(v))) ruim.add(`"${n.s}" em cima da torneira`);
       }
-      for (const p of F.imagens) for (const o of Q.nomes) if (o.op > 0.3 && o.x1 > Math.min(...xs(p)) + 5 && o.x0 < Math.max(...xs(p)) - 5 && o.y1 > Math.min(...ys(p)) + 5 && o.y0 < Math.max(...ys(p)) - 5) ruim.add(`o papel cobre "${o.s}"`);
     }
     expect([...ruim]).toEqual([]);
   }, 30000);
