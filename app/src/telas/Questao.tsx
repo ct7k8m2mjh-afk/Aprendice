@@ -207,8 +207,13 @@ export function QuestaoTela() {
       const l = l0 && q && (q.alts[l0] !== undefined || !Object.keys(q.alts).length) ? l0 : undefined;
       if (l && !revelado) {
         e.preventDefault();
-        if (dupla && aba !== 'res' && emTexto) setAba('res'); // as alternativas estão no painel: a tecla volta para elas
-        requestAnimationFrame(() => document.querySelector(`.q-resp.no-painel .alts > :nth-child(${'ABCDE'.indexOf(l) + 1})`)?.scrollIntoView({ block: 'nearest' }));
+        const voltou = dupla && aba !== 'res' && emTexto; // as alternativas estão no painel: a tecla volta para elas, com o foco nelas
+        if (voltou) setAba('res');
+        requestAnimationFrame(() => {
+          const alt = document.querySelectorAll<HTMLElement>('.q-resp.no-painel [role="radio"]')['ABCDE'.indexOf(l)];
+          alt?.scrollIntoView({ block: 'nearest' });
+          if (voltou) alt?.focus({ preventScroll: true });
+        });
         if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; });
         else setEscolha(l);
       } else if (e.key === 'Enter') { e.preventDefault(); if (!revelado) { if (dupla && aba !== 'res' && emTexto) setAba('res'); else confirma(); } else if (Date.now() - reveladoEm.current > 900) vaiPara(prox); }
@@ -300,7 +305,9 @@ export function QuestaoTela() {
       ) : (
         <>
           {ant && <button className="q-ant" onClick={() => vaiPara(ant, true)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
-          <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+          {/* Enter (ou Espaço) duas vezes seguidas, ou segurado, não pula a correção: a mesma espera da tecla global; o mouse não espera */}
+          <button className="btn btn-conf" onKeyDown={(e) => { if (e.repeat) e.preventDefault(); }}
+            onClick={(e) => { if (e.detail === 0 && Date.now() - reveladoEm.current <= 900) return; vaiPara(prox); }}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
         </>
       )}
     </RespostaCartao>

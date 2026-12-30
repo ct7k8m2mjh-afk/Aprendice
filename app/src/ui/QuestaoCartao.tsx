@@ -112,7 +112,7 @@ function EnunciadoTexto({ q, semPergunta }: { q: Questao; /** a pergunta (últim
 /** A pergunta da questão em cima das alternativas, no painel do computador (texto comprido; ver `perguntaNoFim`). */
 export function PerguntaNoPainel({ q }: { q: Questao }) {
   const t = perguntaNoFim(q.transcricao);
-  return t ? <p className="q-pergunta"><TextoBanca t={juntaQuebrasDoPdf(t, materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub))} /></p> : null;
+  return t ? <p className={'q-pergunta' + (t.length > 180 ? ' longa' : '')}><TextoBanca t={juntaQuebrasDoPdf(t, materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub))} /></p> : null;
 }
 
 /** Largura do print (regra do protótipo, app-atual/design/materia.js: ajustaPrint). Acima de 700 px:
@@ -328,18 +328,22 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
     const el = lista.current;
     if (!p.noPainel || !el) return;
     const passa = () => el.scrollHeight > el.clientHeight + 1;
+    // há alternativa embaixo da dobra: o pé da lista ganha uma sombra (.tem-mais)
+    const sinal = () => el.classList.toggle('tem-mais', el.scrollHeight - el.scrollTop - el.clientHeight > 6);
     const mede = () => {
-      if (el.parentElement?.querySelector('.q-dica-aberta')) return;
+      if (el.parentElement?.querySelector('.q-dica-aberta')) { sinal(); return; }
       el.classList.remove('juntas');
       if (passa()) { el.classList.add('juntas'); if (passa()) el.classList.remove('juntas'); }
+      sinal();
     };
+    el.addEventListener('scroll', sinal, { passive: true });
     mede();
     document.fonts?.ready.then(mede);
-    if (typeof ResizeObserver === 'undefined') return;
+    if (typeof ResizeObserver === 'undefined') return () => el.removeEventListener('scroll', sinal);
     const ro = new ResizeObserver(mede), mo = new MutationObserver(mede); // a pergunta entra e sai da lista
     ro.observe(el);
     mo.observe(el, { childList: true });
-    return () => { ro.disconnect(); mo.disconnect(); };
+    return () => { ro.disconnect(); mo.disconnect(); el.removeEventListener('scroll', sinal); };
   }, [p.noPainel, p.q.id]);
   return (
     <div className={'q-resp' + (p.mostrarTexto ? ' com-texto' : '') + (p.noPainel ? ' no-painel' : '')}>

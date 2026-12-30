@@ -92,6 +92,8 @@ export function perguntaNoFim(tr: Transcricao | undefined): string | null {
   if (/^(?:[IVX]{1,5}(?:\s?[.)–—-]|\s+[A-ZÀ-Ú“"])|\d{1,2}\s?[.)–-]|[a-z]\)|\(\s*[VF]?\s*\)|[•–—-]\s)/.test(t)) return null; // item de uma lista
   if (/^\(|https?:|dispon[ií]vel em|available (?:in|at|from)|acess(?:o|ado) em|adaptad[oa]/i.test(t) || /^(?:dados?|considere|use|adote|note e adote)\b[^?]*:?\s*$/i.test(t) && !COMANDO.test(t.replace(/^considere\b/i, ''))) return null; // fonte do texto e dados da conta
   if (/^dados?\s*:/i.test(t)) return null;
+  // "Essa passagem inicia…" fala do parágrafo de cima: longe dele não se entende
+  if (/^(?:[nd]?ess[ea]s?|[nd]?est[ea]s?|[nd]iss?t?o|isso|isto)\s+(?:segmento|trecho|passagem|fala|fragmento|excerto|frase|per[ií]odo|ora[cç][aã]o|versos?|estrofe|par[aá]grafo|cita[cç][aã]o|afirma[cç][aã]o|declara[cç][aã]o|enunciado|coment[aá]rio)/i.test(t)) return null;
   const aberta = !/[.!”"’»]\s*$/.test(t) || /(?:\.{3}|…)[”"’»]?\s*$/.test(t);                        // frase a completar, ou que termina em ":" ou "?"
   if (!aberta && !COMANDO.test(t) && !/\b(?:qual|quais|correta?s?|verdadeir[ao]s?|fals[ao]s?)\b/i.test(t)) return null;
   // a abertura "Leia o texto para responder às questões 1 a 5" não é comando desta questão
