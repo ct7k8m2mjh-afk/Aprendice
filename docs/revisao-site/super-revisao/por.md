@@ -164,6 +164,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 
 - P5bc8e4d7 (PUCPR Medicina 2025/2 q3, oficial B; SR-3, 30/12): dois de três professores às cegas marcaram A, não a oficial B: o texto diz que a Caderneta "apresenta baixa adesão ou escassez de informações", e a B chama a Caderneta, ferramenta de coleta, de aspecto a cuidar.
 
+- P9ebdbfd2 (Unitins 2021/2 q40, oficial E; SR-3, 30/12): dois de três professores às cegas marcaram D (I e II): a III chama de "elogio falso" o eufemismo "Marrom"; E e D foram vistas como defensáveis.
+
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
 - Pa718264f (Cederj 2025.1 q1, A)
@@ -176,3 +178,4 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - P6bd0fd04 (UDESC 2025.1 q43, C): a C é a única sequência possível; o alerta já explica a ironia da 1ª proposição.
 - P9e46b252 (UFSM 2025 q105, A)
 - P4cd29465 (UFAM 2026 PSC 3ª etapa q11, E), P5779b76b (Unifor 2026/2 q31, E) e P7d418719 (Unifor 2026/1 q48, D): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); a resolução explica o ponto discutível.
+- Pbba3bb2e (UFSM 2026 q67, B), P1870753d (Unitins 2020/1 q34, B) e Pd5ab7316 (Unitins 2021/1 q32, C): os dois professores chegaram à oficial (SR-3, 30/12). Em Pbba3bb2e a prova diz "brain fog" onde a palavra de Oxford 2024 foi "brain rot"; em P1870753d a afirmativa I põe Itabira no Vale do Aço (fica no Quadrilátero Ferrífero); nenhuma das duas muda a resposta.
