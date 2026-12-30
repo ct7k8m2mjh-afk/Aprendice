@@ -89,6 +89,13 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   Ao rever, conferir a linha "Física 2" no PDF do edital (site bloqueado aqui).
 - **Gabarito com ressalva** P5ed062ee (ITA 2024 q4, F06.3; B): o enunciado não dá velocidade de escape nem raio; dois professores chegam a 0,98.
 - **Gabarito com ressalva** P6035f079 (URCA 2023.2 q5, F07.1; E): exige volume constante (casca rígida), que a prova não diz; dois professores: E.
+- **URGENTE, PRINT CORTADO: A QUESTÃO FICA SEM SOLUÇÃO** P475c2bc7 (UPE SSA3 2022 q69, F11.7): o print perdeu os valores do eixo horizontal
+  (5 Ω para 40 W e 20 Ω para 16 W, caderno oficial p. 15). Refazer o recorte pelo caderno oficial:
+  https://processodeingresso.upe.pe.gov.br/processo2022/arquivos/ssa3/CADERNO-DE-PROVAS-SSA3-2DIA-29-10.pdf (site bloqueado nesta
+  sessão). Até lá a resolução informa os dois valores; depois do recorte, tirar do passo a frase que fala do corte.
+- **Transcrição** (F11.6; prints certos): sobras da página no fim de uma alternativa em P95868c83 (UERJ 2023, D "...chuveiro elétrico 37"),
+  P2e49765a (UERJ 2025-2, "200 39") e P8aa8e5e0 (PUC-Campinas 2027, "História − Geografia"); alternativas de P2b5c93a0 (UERJ 2025-2) são
+  restos dos rótulos dos gráficos.
 - **URGENTE, TEXTO QUE O ALUNO VÊ, CORTADO** P8de70adc (Fatec 2025/1 q26, F08.1): a `transcricao` perdeu o fim das linhas e o dado
   "95°F"; sem ele a questão não se resolve. O `texto` e o print estão certos. Correto: "Nos Estados Unidos, uma criança está doente e sua mãe
   mede a temperatura. A temperatura registrada é de 95°F. Sabendo que a temperatura corporal normal em Celsius é aproximadamente 37°C, a
