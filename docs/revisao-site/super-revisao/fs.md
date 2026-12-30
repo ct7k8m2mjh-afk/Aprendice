@@ -113,3 +113,5 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
   achado (busca de 30/12). Dois especialistas às cegas marcaram C, igual ao preliminar: entra com o gabarito do Aprendice.
 - P66cf9396 (Unicentro 2026 q68, S08.2, oficial A): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram E; a A atribui
   às culturas o que a frase citada diz dos meios de comunicação. Não foi possível abrir o artigo original de Santaella (rede bloqueada).
+- P87fad896 (Unesp 2024 meio de ano q58, S08.3, oficial B): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram D
+  (o texto 2 leva ao fim da comunicação); a escolha pela B é de interpretação, sem fato conferível.
