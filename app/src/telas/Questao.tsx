@@ -169,9 +169,13 @@ export function QuestaoTela() {
       // texto comprido: as alternativas, com a certa e a marcada, voltam para baixo dele; o cartão desce até as duas
       const c = document.querySelector<HTMLElement>('.q-fixa .q-cartao');
       if (!c?.querySelector('.q-resp.com-texto')) return;
-      c.scrollTop = c.scrollHeight;
-      const alto = Math.min(...[...c.querySelectorAll('.alt.certa, .alt.errada')].map((e) => e.getBoundingClientRect().top)) - c.getBoundingClientRect().top - 14;
-      if (Number.isFinite(alto) && alto < 0) c.scrollTop += alto;
+      const duas = [...c.querySelectorAll('.alt.certa, .alt.errada')], cx = () => duas.map((e) => e.getBoundingClientRect());
+      const alto = c.getBoundingClientRect().top, pe = c.querySelector('.q-acoes')?.getBoundingClientRect().top ?? Infinity;
+      if (cx().some((r) => r.top < alto || r.bottom > pe)) {
+        c.scrollTop = c.scrollHeight;
+        const falta = Math.min(...cx().map((r) => r.top)) - alto - 14;
+        if (Number.isFinite(falta) && falta < 0) c.scrollTop += falta;
+      }
       // o botão "Confirmar" saiu do painel: o foco de quem usa o teclado segue para "Próxima questão", como antes
       if (noBotao) c.querySelector<HTMLElement>('.q-acoes .btn-conf')?.focus({ preventScroll: true });
     });
