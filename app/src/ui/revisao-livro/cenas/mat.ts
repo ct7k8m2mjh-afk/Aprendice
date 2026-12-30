@@ -64,7 +64,7 @@ const funcaoIntro: Cena = {
 /** Equações e sistemas: o que troca de lado troca de operação */
 const equacoes: Cena = {
   dur: 6.0,
-  legenda: 'O que soma passa subtraindo; o\u00a0que multiplica passa dividindo.',
+  legenda: 'O que soma passa subtraindo; o\u00a0que multiplica, dividindo.',
   // nenhum quadro do meio mostra conta falsa: a linha 2 só aparece quando o − 3 chega (nunca se lê "2x = 11"); o 8 sobe e a
   // barra abre do centro antes de o 2 se soltar do x (nunca se lê "−8" nem "x = 8")
   desc: 'A equação 2x mais 3 igual a 11 resolvida em passos: o 3 passa para o outro lado subtraindo, 2x igual a 11 menos 3; a conta dá 2x igual a 8; o 2 passa dividindo, x igual a 8 sobre 2; x igual a 4.',
