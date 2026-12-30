@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { LOGO, LOGO_GLIFOS } from './logo-path';
-import { FiltroGiz, RISCO } from './comum';
+import { FiltroGiz, RISCO, riscoCheio } from './comum';
 
 /** Abertura do site (enviada pelo dono, 05/11/2026): "Aprendice" é escrito à mão no centro (~1,1 s, traço em velocidade
  *  constante, letra por letra, com a palavra já cheia e ligada, em cursiva; letra refeita pelo dono em 03/12/2026), a escrita vira o
@@ -85,13 +85,13 @@ export function Abertura() {
               </g>
             </mask>
             <mask id="ab-giz-m" maskUnits="userSpaceOnUse" x={900} y={700} width={2900} height={500}>
-              <path className="ab-giz-guia" d={RISCO.guia} fill="none" stroke="#fff" strokeLinecap="butt" strokeWidth={170} strokeDasharray="0 99999" />
+              <path className="ab-giz-guia" d={RISCO.guia} fill="none" stroke="#fff" strokeLinecap="butt" strokeWidth={200} strokeDasharray="0 99999" />
             </mask>
             <FiltroGiz id="ab-giz-f" />
           </defs>
           <path d={LOGO.d} fill="currentColor" mask="url(#ab-mascara)" />
           <path className="ab-ch" d={LOGO.d} fill="currentColor" opacity={0} />
-          <g className="ab-giz" mask="url(#ab-giz-m)"><path d={RISCO.d} fill={RISCO.cor} filter="url(#ab-giz-f)" /></g>
+          <g className="ab-giz" mask="url(#ab-giz-m)"><path d={RISCO.d} fill={RISCO.cor} {...riscoCheio()} filter="url(#ab-giz-f)" /></g>
         </svg>
       </div>
     </div>
