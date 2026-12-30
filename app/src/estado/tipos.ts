@@ -133,6 +133,20 @@ export interface SessaoMisto { it: { m: MateriaId; id: string }[]; i: number; re
  *  Mesmo formato do Treino geral (SessaoMisto) + de onde veio e o dia em que foi montada (no dia seguinte, refaz). */
 export interface SessaoHoje extends SessaoMisto { tipo: 'hoje' | 'escudo'; dia: number }
 
+/** Plano de estudos do Início (Aaron, 24/12/2026): o que o aluno escolheu estudar hoje. Vale só no dia em que foi
+ *  montado (`dia` = início do dia, no fuso do aparelho); no dia seguinte começa vazio. `itens`: 'rev' (a revisão do dia)
+ *  ou "<matéria>|<id do tema>", na ordem em que entraram, até 4; `feitas`: os que o aluno marcou como feitos. */
+export interface MarcoPlano {
+  /** quando o item entrou no plano (ms) */
+  t: number;
+  /** tamanho da sessão do item quando entrou: questões do tema (até 10) ou revisões do dia */
+  n: number;
+  /** o site já marcou este item como feito sozinho uma vez (se o aluno desmarcar, não marca de novo) */
+  a?: 1;
+}
+
+export interface PlanoEstudos { dia: number; itens: string[]; feitas: string[]; marcos?: Record<string, MarcoPlano> }
+
 export interface Preferencias {
   tema: 'claro' | 'escuro' | 'sistema'; menuFechado: boolean; ultimaMateria: MateriaId | null;
   /** questões por rodada do Treino geral de todas as matérias ("Personalizar"; padrão 15) */
@@ -170,6 +184,9 @@ export interface Estado {
   simuladosPendentes?: SimuladoAndamento[];
   /** sessão da tela Hoje / Escudo TRI em andamento (fase 3). Opcional: estados antigos não têm, e nada se perde */
   sessaoHoje?: SessaoHoje | null;
+  /** plano de estudos do dia, montado no Início (logica/planoEstudos.ts). Opcional: estados antigos não têm, e nada
+   *  muda para eles; não é progresso (nenhuma resposta depende dele) */
+  planoEstudos?: PlanoEstudos | null;
   /** perfil guardado ao sair da conta (revisão de 19/11/2026, casca 38): nome, provas-alvo, datas e meta voltam ao entrar
    *  de novo. Opcional: estados antigos não têm, e nada muda para eles */
   perfilSalvo?: Perfil | null;
@@ -191,7 +208,7 @@ export interface Estado {
 }
 
 /** O que é de cada aluno no modo de demonstração (o resto, como tema e menu recolhido, é do aparelho). */
-export type ProgressoConta = Pick<Estado, 'materias' | 'simulado' | 'simuladosFeitos' | 'treino' | 'treinoMisto' | 'simuladosPendentes' | 'sessaoHoje' | 'revisaoDesde'>;
+export type ProgressoConta = Pick<Estado, 'materias' | 'simulado' | 'simuladosFeitos' | 'treino' | 'treinoMisto' | 'simuladosPendentes' | 'sessaoHoje' | 'revisaoDesde' | 'planoEstudos'>;
 
 export function estadoMateriaVazio(): EstadoMateria {
   return { q: {}, ult: null, sims: [], flash: {}, flg: {}, sessoes: [], revs: {}, geral: {} };

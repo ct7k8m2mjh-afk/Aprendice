@@ -1,9 +1,10 @@
 /**
  * O gráfico que nasce da conta: x² − 6x + 5. Primeiro, o que o maior expoente do x já conta: com 1 dá reta, com 2 dá parábola. Depois,
- * o que o dono pediu em 30/12/2026 ("Você precisa tirar o numero do grafico"): o x SAI do eixo e viaja até cada lugar do x na conta; a
- * conta se faz à mão, um termo por vez; o resultado SAI da conta e viaja até a altura dele no gráfico, onde nasce o ponto. São três
- * contas devagar (0, 1 e 3) e os outros x vêm juntos. O 5 da função vai até c = 5; as raízes 1 e 5 vão do eixo para a fração, e o 3
- * volta dela para o eixo. Nenhum número aparece do nada: a peça da viagem é `viaja`, de ferramentas.mjs.
+ * o que o dono pediu em 30/12/2026 ("Você precisa tirar o numero do grafico" e "Tem que aparecer primeiro no grafico e depois na
+ * equacao ou ao mesmo tempo"): o x acende no eixo, SAI dele e viaja até cada lugar do x na conta, que só então se escreve; a conta se faz à
+ * mão, um termo por vez; o ponto sobe até a altura dele, e o y se escreve no gráfico e na conta no mesmo instante. São três contas devagar
+ * (0, 1 e 3) e os outros x vêm juntos. O 5 da função e o c = 5 acendem juntos. As raízes 1 e 5 vão do eixo para a fração; o meio delas
+ * acende no eixo, no 3, e é de lá que o 3 sai para a fração. Nenhum número aparece do nada: a peça da viagem é `viaja`, de ferramentas.mjs.
  */
 import { PA, texto, mao, some, seg, ponto, ret, plano, caminho, viaja, caixinha, deixa } from './ferramentas.mjs';
 import { monta } from './tempo.mjs';
@@ -21,20 +22,20 @@ export const numeros = () => { const r = Math.sqrt(B * B - 4 * C), raizes = [(B 
  * resultado viaja até a altura dele. `h` = a haste vai do eixo até ali e o ponto nasce. O motor segura 1,6 s com a conta pronta na tela.
  */
 const LIMPA = 0.12, VOO0 = [[0.02, 0.35], [0.33, 0.67], [0.64, 1]], VOO = [[0.1, 0.42], [0.38, 0.7], [0.65, 1]];
-const TERMO = { quadrado: [0, 0.14], produto: [0.28, 0.42], soma: [0.56, 0.7], conta: [0.86, 1] };
-const passo = (x, em, antes) => ({ ['v' + x]: { ate: 1, em, reto: true, conta: 0.15, ...antes }, ['c' + x]: { ate: 1, em: 1.45, reto: true, conta: true, depois: 'v' + x }, ['r' + x]: { ate: 1, em: x ? 1.1 : 1.3, reto: true, depois: 'c' + x }, ['h' + x]: { ate: 1, em: 0.35, reto: true, depois: 'r' + x } });
+const TERMO = { quadrado: [0, 0.18], produto: [0.41, 0.59], soma: [0.82, 1] }, JUNTOS = [0.1, 0.45]; // JUNTOS: o y no gráfico e o resultado na conta, na mesma hora
+const passo = (x, em, antes) => ({ ['v' + x]: { ate: 1, em, reto: true, conta: 0.15, ...antes }, ['c' + x]: { ate: 1, em: 1.9, reto: true, conta: 0.7, depois: 'v' + x }, ['y' + x]: { ate: 1, em: 0.55, reto: true, conta: true, depois: 'c' + x } });
 export const dados = ['dois', 'x0']; // o que a frase dá de saída
 export const roteiro = {
-  comeco: { a2: 0, nome: 0, minis: 0, reta: 0, para: 0, apaga: 0, eixos: 0, vez: 0, aX: 0, a0: 0, a1: 0, a3: 0, ...Object.fromEntries(CONTAS.flatMap((x) => ['v', 'c', 'r', 'h'].map((k) => [k + x, 0]))), c5: 0, aOutros: 0, outros: 0, mais: 0, lapis: 0, aRaiz: 0, raizes: 0, aMeio: 0, soma: 0, metade: 0, tres: 0, volta: 0, eixo: 0, vertice: 0 },
+  comeco: { a2: 0, nome: 0, minis: 0, reta: 0, para: 0, apaga: 0, eixos: 0, vez: 0, aX: 0, a0: 0, a1: 0, a3: 0, ...Object.fromEntries(CONTAS.flatMap((x) => ['v', 'c', 'y'].map((k) => [k + x, 0]))), c5: 0, aOutros: 0, outros: 0, mais: 0, lapis: 0, aRaiz: 0, raizes: 0, aMeio: 0, soma: 0, metade: 0, meia: 0, tres: 0, eixo: 0, vertice: 0 },
   momentos: [
     { fala: 'O maior expoente do x é {dois}.', luz: { a2: 1, nome: 1 } },
     { fala: ['Expoente 1 dá reta,', { com: 'para', t: ' e {dois} dá parábola.' }], luz: { minis: 1 }, move: { reta: { ate: 1, em: 0.4, reto: true }, para: { ate: 1, em: 0.7, apos: 0.3, depois: 'reta', reto: true }, apaga: { ate: 1, em: 0.3, apos: -0.1, depois: 'para' } } },
-    { fala: ['Leve o {x0} até cada x:', { com: 'r0', t: ' o y dá {y0}' }, { com: 'c5', t: ', o **c**.' }], luz: { aX: 1, vez: 1, a0: 1 }, move: { eixos: { ate: 1, em: 0.3 }, ...passo(0, 3.5, { depois: 'eixos' }), c5: { ate: 1, em: 1.6, reto: true, depois: 'h0', apos: 0.25 } } },
-    { fala: ['Agora o {x1}:', { com: 'r1', t: ' o y dá {y1}.' }], luz: { aX: 1, vez: 1, a1: 1 }, move: passo(1, 2.6) },
-    { fala: ['Agora o {x3}:', { com: 'r3', t: ' o y dá {y3}.' }], luz: { aX: 1, vez: 1, a3: 1 }, move: passo(3, 2.6) },
+    { fala: ['Leve o {x0} até cada x:', { com: 'y0', t: ' o y dá {y0}' }, { com: 'c5', t: ', o **c**.' }], luz: { aX: 1, vez: 1, a0: 1 }, move: { eixos: { ate: 1, em: 0.3 }, ...passo(0, 3.5, { depois: 'eixos' }), c5: { ate: 1, em: 0.3, reto: true, conta: 0.8, depois: 'y0' } } },
+    { fala: ['Agora o {x1}:', { com: 'y1', t: ' o y dá {y1}.' }], luz: { aX: 1, vez: 1, a1: 1 }, move: passo(1, 2.6) },
+    { fala: ['Agora o {x3}:', { com: 'y3', t: ' o y dá {y3}.' }], luz: { aX: 1, vez: 1, a3: 1 }, move: passo(3, 2.6) },
     { fala: ['Faça com {outros}:', { com: 'lapis', t: ' é a **parábola**.' }], luz: { aOutros: 1 }, move: { outros: { ate: 1, em: 1.4, reto: true, conta: 0.1 }, mais: { ate: 1, em: 0.4, reto: true, depois: 'outros' }, lapis: { ate: 1, em: 1.45, depois: 'mais', reto: true } } },
     { fala: ['Onde o y é {zero},', { com: 'raizes', t: ' estão as [sen:raízes].' }], luz: { aRaiz: 1 }, move: { raizes: { ate: 1, em: 0.25 } } },
-    { fala: ['A metade de {r1} + {r5}', { com: 'vertice', t: ' é o x do [cos:vértice].' }], luz: { aRaiz: 1, aMeio: 1 }, move: { soma: { ate: 1, em: 1.9, reto: true, conta: 0.3 }, metade: { ate: 1, em: 0.3, reto: true, conta: 0.4, depois: 'soma' }, tres: { ate: 1, em: 0.25, depois: 'metade', conta: 0.9 }, volta: { ate: 1, em: 0.8, reto: true, conta: 0.1, depois: 'tres' }, eixo: { ate: 1, em: 0.3, depois: 'volta', reto: true }, vertice: { ate: 1, em: 0.5, reto: true, depois: 'eixo', apos: 0.1 } } },
+    { fala: ['A metade de {r1} + {r5}', { com: 'vertice', t: ' é o x do [cos:vértice].' }], luz: { aRaiz: 1, aMeio: 1 }, move: { soma: { ate: 1, em: 1.9, reto: true, conta: 0.3 }, metade: { ate: 1, em: 0.3, reto: true, conta: 0.4, depois: 'soma' }, meia: { ate: 1, em: 0.7, reto: true, conta: 0.7, depois: 'metade' }, tres: { ate: 1, em: 1, reto: true, conta: 0.7, depois: 'meia' }, eixo: { ate: 1, em: 0.3, depois: 'tres', reto: true }, vertice: { ate: 1, em: 0.5, reto: true, depois: 'eixo', apos: 0.1 } } },
   ],
 };
 export const linha = monta(roteiro, numeros);
@@ -58,27 +59,27 @@ export const desenho = (H, E = linha.fim) => {
   const passou = (x) => (E.lapis > 0 ? lim((fim - x) * ex / Math.min(20, (3 + l - x) * ex * 0.9)) : 0); // 1 depois que o lápis passou por x
   // onde fica cada número do eixo: o 1 e o 5, 0,9 px para fora da curva
   const xis = (x) => (x ? X(x) + (x === N.r1 ? -0.9 : x === N.r5 ? 0.9 : 0) : X(0) - 14), noEixo = (x) => ({ x: xis(x), y: y0 + NY, l: 'n' });
-  // onde fica o y de cada x que foi para a conta: ao lado, em cima ou embaixo do ponto dele
-  const yDe = (x) => (x === N.xv ? { x: X(x), y: Y(N.yv) + 32, l: 'm' } : f(x) ? { x: X(x) + 22, y: Y(f(x)) + 7, l: 'm' } : { x: X(x) + 17, y: y0 - 11, l: 'm' });
+  // onde fica o y de cada x que foi para a conta: ao lado, em cima ou embaixo do ponto dele. O do 0 já nasce no lugar do c
+  const yDe = (x) => (x === N.xv ? { x: X(x), y: Y(N.yv) + 32, l: 'm' } : !x ? { x: X(0) - 20.5, y: Y(C) + 7, l: 'm' } : f(x) ? { x: X(x) + 22, y: Y(f(x)) + 7, l: 'm' } : { x: X(x) + 17, y: y0 - 11, l: 'm' });
   // o quadradinho azul: no x da vez, no eixo, e em cada lugar do x na função
   CONTAS.forEach((x) => { fundo += some(caixinha(xis(x), y0 + NY), E['a' + x] * E.eixos); });
   fundo += some(T.x1.map((x) => ret(x + TX - 6.5, L1 - 19, 13, 20, 'f-vez', 5)).join(''), E.aX) + some(ret(309, L1 - 22, 12, 17, 'f-vez', 4), Math.max(E.a2, E.minis * lim(E.para * 4)));
-  fundo += some(OUTROS.map((x) => caixinha(xis(x), y0 + NY)).join(''), E.aOutros) + some(N.raizes.map((x) => caixinha(xis(x), y0 + NY)).join(''), E.aMeio * (1 - E.vertice)) + (E.volta >= 1 ? some(caixinha(xis(N.xv), y0 + NY), 1 - E.vertice) : '');
+  fundo += some(OUTROS.map((x) => caixinha(xis(x), y0 + NY)).join(''), E.aOutros) + some(N.raizes.map((x) => caixinha(xis(x), y0 + NY)).join(''), E.aMeio * (1 - E.vertice)) + some(caixinha(xis(N.xv), y0 + NY), fase(E.meia, 0.7, 1) * (1 - E.vertice));
   // os números do eixo
-  const riscos = XS.slice(1).map((x) => seg(X(x), y0 - 5, X(x), y0 + 5, 'f-ax')).join('') + [-4, -3, -2, -1, 1, 2, 3, 4, 5].map((y) => seg(X(0) - (y === -1 ? 0 : 4), Y(y), X(0) + 4, Y(y), 'f-ax')).join(''), saindo = (x) => (x === k && E.vez > 0 ? Math.min(...(k ? VOO : VOO0).map((w) => deixa(fase(v(k), ...w)))) : 1) * (x === N.r1 ? deixa(fase(E.soma, 0, 0.55)) : x === N.r5 ? deixa(fase(E.soma, 0.42, 1)) : 1), numeracao = XS.map((x) => some(texto(xis(x), y0 + NY, num(x), { c: 'semh', solto: true }), saindo(x))).join('');
+  const riscos = XS.slice(1).map((x) => seg(X(x), y0 - 5, X(x), y0 + 5, 'f-ax')).join('') + [-4, -3, -2, -1, 1, 2, 3, 4, 5].map((y) => seg(X(0) - (y === -1 ? 0 : 4), Y(y), X(0) + 4, Y(y), 'f-ax')).join(''), saindo = (x) => (x === k && E.vez > 0 ? Math.min(...(k ? VOO : VOO0).map((w) => deixa(fase(v(k), ...w)))) : 1) * (x === N.r1 ? deixa(fase(E.soma, 0, 0.55)) : x === N.r5 ? deixa(fase(E.soma, 0.42, 1)) : x === N.xv ? deixa(E.tres) : 1), numeracao = XS.map((x) => some(texto(xis(x), y0 + NY, num(x), { c: 'semh', solto: true }), saindo(x))).join('');
   // a haste de um x: do eixo até a altura h. Para baixo, ela passa por trás do número (some do meio dele)
   const haste = (x, h, grossa) => { const e = grossa ? 'f-r" style="stroke-width:5' : 'f-ax', a = h < 0 ? y0 + 35 : y0, b = Y(h); return Math.abs(b - y0) < 1 ? '' : h < 0 ? seg(X(x), y0, X(x), Math.min(b, y0 + 9), e) + (b > a ? seg(X(x), a, X(x), b, e) : '') : seg(X(x), y0, X(x), b, e); };
   // o ponto de cada x inteiro: a haste sobe (ou desce) até a altura dele e o ponto nasce na ponta. Dos x da conta, a haste da vez é forte
   XS.forEach((x) => {
-    const j = OUTROS.indexOf(x), w = j < 0 ? E['h' + x] : fase(E.outros, j * 0.24, j * 0.24 + 0.28), al = macio(w); if (!w) return;
+    const j = OUTROS.indexOf(x), w = j < 0 ? fase(E['y' + x], 0, 0.6) : fase(E.outros, j * 0.24, j * 0.24 + 0.28), al = macio(w); if (!w) return;
     const alvo = f(x), h = alvo * al, tem = x === N.xv || x === 0 || N.raizes.includes(x), fica = 1 - passou(x), prox = j < 0 ? CONTAS[CONTAS.indexOf(x) + 1] : 0;
-    const luz = j < 0 ? lim(w * 8) * E.vez * (prox ? 1 - fase(v(prox), 0, LIMPA) : 1) * (x ? 1 : 1 - fase(E.c5, 0.05, 0.2)) : 0;
+    const luz = j < 0 ? lim(w * 8) * E.vez * (prox ? 1 - fase(v(prox), 0, LIMPA) : 1) : 0;
     fundo += some(haste(x, h, false), fica) + some(haste(x, h, true), luz);
     const a0 = 38 / (Math.abs(alvo) * ey), nasce = alvo < 0 ? lim((al - a0) / (1 - a0) * 1.4) : lim(al * (alvo ? 5 : 2));
     pts += some(ponto(X(x), Y(h), 'f-A', mix(1.9, PO + 1.5 * luz, nasce)), lim(nasce * 1.7) * (tem ? 1 : fica));
   });
-  // o y que chegou da conta fica escrito ao lado do ponto: o do 0 até a parábola passar (à esquerda já está c = 5), o do 3 até virar o vértice
-  CONTAS.forEach((x) => { if (E['r' + x] < 1) return; const d = yDe(x), fica = x === N.xv ? 1 - fase(E.vertice, 0, 0.4) : x ? 1 - E.aMeio : 1 - fase(E.c5, 0, 0.12); nomes += some(texto(d.x, d.y, num(f(x)), { c: 'm', solto: true }), fica); fundo += some(caixinha(d.x, d.y, num(f(x))), 1 - fase(E['h' + x], 0.2, 1)); });
+  // o y se escreve ao lado do ponto na mesma hora em que o resultado se escreve na conta. O do 0 fica: é o c; o do 3, até virar o vértice
+  CONTAS.forEach((x) => { const op = fase(E['y' + x], ...JUNTOS); if (!op) return; const d = yDe(x), prox = CONTAS[CONTAS.indexOf(x) + 1], fica = x === N.xv ? 1 - fase(E.vertice, 0, 0.4) : x ? 1 - E.aMeio : 1; nomes += some(texto(d.x, d.y, num(f(x)), { c: 'm semh', solto: true }), op * fica); fundo += some(caixinha(d.x, d.y, num(f(x))), op * E.vez * (prox ? 1 - fase(v(prox), 0, LIMPA) : 1)); });
   // mais um ponto entre cada dois; o lápis passa e fica só a curva
   if (E.mais > 0 && E.lapis < 1) for (let x = 0.5; x < 6; x++) {
     const a = (x / 6) * 0.35, al = macio(fase(E.mais, a, a + 0.65)), fica = 1 - passou(x); if (!al || !fica) continue;
@@ -87,19 +88,20 @@ export const desenho = (H, E = linha.fim) => {
   if (E.lapis > 0) o += traco.svg;
   if (rabisca) pts += some(ponto(X(fim), Y(f(fim)), 'f-A', LAPIS), lim(E.lapis * 20) * lim((1 - E.lapis) * 20));
   // a função, à mão; logo abaixo dela, a conta do x da vez e a passagem
-  nomes += mao(T.ini, L1, 'f(x) = x² − 6x +', { a: 'start', c: 'semh' }) + some(mao(T.c1, L1, C, { c: 'semh' }), deixa(fase(E.c5, 0.12, 1)));
+  nomes += mao(T.ini, L1, 'f(x) = x² − 6x +', { a: 'start', c: 'semh' }) + mao(T.c1, L1, C, { c: 'semh' });
   nomes += some(texto(315, L2, `expoente ${N.dois}`, { c: 'semh', solto: true }), E.nome);
   if (E.minis > 0) o += some(minis(), E.minis);
   if (E.vez > 0) nomes += some(conta(), E.vez);
-  // o + 5 da função vai até o y do ponto do 0: é o c
-  { const d = { x: X(0) - 20.5, y: Y(C) + 7 }; voo += viaja(fase(E.c5, 0.12, 1), { x: T.c1, y: L1, l: 'mao', dx: TN }, { ...d, l: 'm' }, C, { sai: [10, 66], chega: [0, 80] }); fundo += some(caixinha(T.c1 + TN, L1), fase(E.c5, 0, 0.1) * (1 - fase(v(1), 0, LIMPA))); if (E.c5 >= 1) nomes += texto(d.x, d.y, C, { c: 'm semh', solto: true }); nomes += some(texto(d.x - 11.5, d.y, 'c =', { c: 'm', a: 'end', solto: true }), fase(E.c5, 0.8, 0.98)); if (E.c5 >= 1) fundo += some(caixinha(d.x, d.y), 1 - fase(v(1), 0, LIMPA)); }
+  // o y do 0 é o + 5 da função: o 5 dela acende junto com o "c =" ao lado do 5 do gráfico
+  { const d = yDe(0); fundo += some(caixinha(T.c1 + TN, L1), E.c5 * (1 - fase(v(1), 0, LIMPA))); nomes += some(texto(d.x - 11.5, d.y, 'c =', { c: 'm', a: 'end', solto: true }), E.c5); }
   // o nome da curva, ao lado dela, quando o lápis passa por ali: é o tipo do gráfico, e fica até o fim
   nomes += some(texto(X(3 + Math.sqrt(4 - 43 / ey)) + 28, y0 + 58, 'parábola', { a: 'start', solto: true }), lim((fim - 4.5) * 1.5));
   // as raízes: o y é 0. O nome fica do lado de fora da curva: por dentro passam os números
   if (E.aRaiz > 0) pts += N.raizes.map((x) => some(ponto(X(x), y0, 'f-P', mix(PO, 8, E.aRaiz)), E.aRaiz)).join('');
   nomes += some(texto(X(N.r5) - 17, y0 - 11, N.zero, { c: 'm', solto: true }), E.aRaiz * (1 - E.aMeio)); // a outra raiz: ali o y também é 0
   nomes += some(texto(X(N.r1) - 22, y0 - 9, 'raiz', { c: 'p', a: 'end', solto: true }) + texto(X(N.r5) + 22, y0 - 9, 'raiz', { c: 'p', a: 'start', solto: true }), E.raizes);
-  // a metade da soma: o 1 e o 5 saem do eixo e entram na fração; o 3 sai dela e volta para o eixo; dali sobe o eixo de simetria
+  // a metade da soma: o 1 e o 5 saem do eixo e entram na fração. No eixo, das raízes até o meio há a mesma distância: o 3 acende ali e vai para a fração
+  if (E.meia > 0) fundo += some(N.raizes.map((x) => seg(X(x), y0, X(mix(x, N.xv, macio(fase(E.meia, 0, 0.75)))), y0, 'f-r" style="stroke-width:5')).join(''), lim(E.meia * 8) * (1 - E.vertice));
   { const b = H < 270 ? L3 - 14 : L3, fx = 238, cima2 = b - 17, m1 = { x: fx - 19.2, y: cima2, l: 'mao', dx: TN }, m5 = { x: fx + 19.2, y: cima2, l: 'mao', dx: TN }, m3 = { x: fx + 58, y: b, l: 'mao', dx: TN };
     // a cor entra quando o quadradinho azul sai
     const tinge = (t, c) => (E.vertice > 0 && E.vertice < 1 ? t.replace('<text ', `<text style="fill:color-mix(in srgb,var(--lv-${c}) ${Math.round(100 * E.vertice)}%,var(--cad-tinta))" `) : t);
@@ -107,8 +109,8 @@ export const desenho = (H, E = linha.fim) => {
     voo += viaja(q1, noEixo(N.r1), m1, N.r1, { sai: [48, -8], chega: [0, 50] }) + viaja(q5, noEixo(N.r5), m5, N.r5, { sai: [-50, -26], chega: [10, 60] });
     nomes += chega(q1, m1, N.r1, 'sen') + chega(q5, m5, N.r5, 'sen') + some(mao(fx, cima2, '+', { c: 'semh' }), fase(E.soma, 0.6, 0.75));
     nomes += some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.9" x1="${fx - 28}" y1="${b - 7}" x2="${fx + 28}" y2="${b - 7}"/>` + mao(fx, b + 13, N.dois, { c: 'semh' }), E.metade);
-    nomes += some(mao(fx + 36, b, '=', { a: 'start', c: 'semh' }) + some(tinge(mao(m3.x, b, num(N.xv), { c: E.vertice >= 1 ? 'cos semh' : 'semh' }), 'cos'), deixa(E.volta)), E.tres); fundo += some(caixinha(m3.x + TN, b, num(N.xv)), E.tres * (1 - E.vertice));
-    voo += viaja(E.volta, m3, noEixo(N.xv), N.xv); }
+    const abre = fase(E.tres, 0, 0.1); nomes += some(mao(fx + 36, b, '=', { a: 'start', c: 'semh' }), abre) + (E.tres >= 1 ? tinge(mao(m3.x, b, num(N.xv), { c: E.vertice >= 1 ? 'cos semh' : 'semh' }), 'cos') : ''); fundo += some(caixinha(m3.x + TN, b, num(N.xv)), abre * (1 - E.vertice));
+    voo += viaja(E.tres, noEixo(N.xv), m3, N.xv); }
   if (E.eixo > 0) { const x = X(N.xv), topo = mix(y0, L1 + 11, E.eixo), pe = mix(y0, Y(N.yv), E.eixo); o += seg(x, topo, x, Math.min(pe, y0 + 12), 'f-pj') + (pe > y0 + 34 ? some(seg(x, y0 + 34, x, pe, 'f-pj'), lim((pe - y0 - 34) / 30)) : ''); }
   pts += some(ponto(X(N.xv), Y(N.yv), 'f-b2', mix(PO, 9, E.vertice)), E.vertice);
   nomes += some(texto(X(N.xv), Y(N.yv) + 32, `vértice (${num(N.xv)}, ${num(N.yv)})`, { c: 'm cos', solto: true }), fase(E.vertice, 0.45, 1)) + some(texto(X(N.xv) + 10, L2, 'eixo de simetria', { c: 'l', a: 'start', solto: true }), E.vertice);
@@ -124,8 +126,8 @@ export const desenho = (H, E = linha.fim) => {
   /** as duas linhas da conta do x da vez: a de cima já está escrita, com o lugar de cada x vazio, e o número chega do eixo */
   function conta() {
     const esc = (x, y, s, op = 1) => some(mao(x, y, s, { a: 'start', c: 'semh' }), op), q = v(k), voos = k ? VOO : VOO0, velha = k ? 1 - fase(q, 0, LIMPA) : 0, ant = CONTAS[i - 1];
-    // a conta do 0 abre caminho para o 5 da função passar, e volta quando ele chega
-    const cheia = k === 0 ? Math.max(1 - fase(E.c5, 0, 0.12), fase(E.c5, 0.86, 1)) : 1, res = (x, op) => some(mao(T.res + (f(x) < 0 ? T.sinal : 0), L3, num(f(x)), { c: 'semh' }), op * (x === k ? deixa(E['r' + x]) : 1));
+    // a conta do 0 só se escreve quando o 0 sai do eixo (dono, 30/12: nada aparece antes na conta)
+    const cheia = k ? 1 : fase(q, 0, 0.05), res = (x, op) => some(mao(T.res + (f(x) < 0 ? T.sinal : 0), L3, num(f(x)), { c: 'semh' }), op);
     let c = some(T.S.map((s) => caixinha(s + TN, L2)).join('') + esc(T.ini, L2, 'f(') + esc(T.fecha, L2, ') =') + esc(T.S[1] + 6.3, L2, '²') + esc(T.menos, L2, '− 6 ·') + esc(T.mais, L2, '+ 5'), cheia);
     T.S.forEach((s, j) => {
       const pj = fase(q, ...voos[j]);
@@ -133,16 +135,14 @@ export const desenho = (H, E = linha.fim) => {
       if (k && velha) c += some(mao(s, L2, ant, { c: 'semh' }), velha);
     });
     // a linha de baixo: cada termo desce de onde saiu, e o resultado por último; a do x anterior sai antes de o novo chegar
-    const baixo = (x, w, op) => {
+    const baixo = (x, w, z, op) => {
       const desce = (px, t, quando, a = 'start') => { const d = fase(w, ...quando); return some(mao(px, L3 - 10 * (1 - macio(d)), t, { a, c: 'semh' }), d); };
-      return some(desce(T.S[1], num(N.quadrados[x]), TERMO.quadrado, 'middle') + desce(T.menos + (N.produtos[x] < 10 ? 7 : 0), '−', TERMO.produto) + desce(T.prod, num(N.produtos[x]), TERMO.produto, 'middle') + desce(T.mais, '+ 5', TERMO.soma) + esc(T.um, L3, '=', fase(w, ...TERMO.quadrado)) + esc(T.igual, L3, '=', fase(w, ...TERMO.conta)) + res(x, fase(w, ...TERMO.conta)), op);
+      return some(desce(T.S[1], num(N.quadrados[x]), TERMO.quadrado, 'middle') + desce(T.menos + (N.produtos[x] < 10 ? 7 : 0), '−', TERMO.produto) + desce(T.prod, num(N.produtos[x]), TERMO.produto, 'middle') + desce(T.mais, '+ 5', TERMO.soma) + esc(T.um, L3, '=', fase(w, ...TERMO.quadrado)) + esc(T.igual, L3, '=', z) + res(x, z), op);
     };
-    if (k && velha) c += baixo(ant, 1, velha);
-    if (E['c' + k]) c += baixo(k, E['c' + k], cheia);
-    // o resultado sai da conta e vai até a altura dele; o quadradinho azul acende em volta dele quando a conta fecha
-    const d = yDe(k), de = { x: T.res + (f(k) < 0 ? T.sinal : 0), y: L3, l: 'mao', dx: TN }, y = num(f(k));
-    fundo += some(caixinha(de.x + TN, L3, y), E.vez * fase(E['c' + k], ...TERMO.conta) * (1 - fase(E['h' + k], 0, 0.8)));
-    voo += viaja(E['r' + k], de, d, y, k === N.xv ? { sai: [4, d.y - L3], chega: [130, 0] } : { sai: [12, 57], chega: [0, L3 + 57 - d.y] });
+    if (k && velha) c += baixo(ant, 1, 1, velha);
+    if (E['c' + k]) c += baixo(k, E['c' + k], fase(E['y' + k], ...JUNTOS), cheia);
+    // o quadradinho azul acende em volta do resultado na mesma hora em que acende em volta do y, no gráfico
+    const azul = (x, op) => some(caixinha(T.res + (f(x) < 0 ? T.sinal : 0) + TN, L3, num(f(x))), op * E.vez); fundo += azul(k, fase(E['y' + k], ...JUNTOS)); if (k && velha) fundo += azul(ant, velha);
     return c;
   }
 };

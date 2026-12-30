@@ -790,8 +790,8 @@
    "antes": {
     "texto": "O feixe entra pelo lado XY e refrata, aproximando-se da normal. Dentro da lâmina ele vai até o lado de cima, WY, e ali o ângulo de incidência passa do ângulo limite: há reflexão total, e o feixe não sai por WY. Ele só sai pelo lado WZ, perto do vértice W. O trabalho real é seguir o raio com a geometria do quadrado.",
     "formulas": [
-     "n₁ · sen i = n₂ · sen r (lei de Snell)",
-     "sen L = n_menor ÷ n_maior (ângulo limite)",
+     "n₁ × sen i = n₂ × sen r (lei de Snell)",
+     "sen L = n_menor/n_maior (ângulo limite)",
      "tg 30° = (√3)/3"
     ],
     "simbolos": [
@@ -812,49 +812,49 @@
    "pista": "Depois de achar o ângulo de refração, veja se o raio consegue mesmo sair pelo primeiro lado que ele toca.",
    "passos": [
     {
-     "faz": "Aplique Snell na entrada, lado XY",
-     "conta": "1 · sen 45° = √2 · sen r → (√2)/2 = √2 · sen r → sen r = 1/2 → r = 30°",
-     "porque": "O feixe passa do ar para a lâmina, mais refringente, e se aproxima da normal: de 45° para 30°.",
+     "faz": "Ache o ângulo dentro da lâmina",
+     "conta": "n_ar × sen i = n × sen r → 1 × sen 45° = √2 × sen r → (√2)/2 = √2 × sen r → sen r = 1/2 → r = 30°",
+     "porque": "O índice de refração n diz quantas vezes a luz é mais lenta no meio do que no vácuo. Ao mudar de meio, vale a lei de Snell: índice × seno do ângulo com a normal (a perpendicular ao lado) é igual nos dois lados. Os índices e o 45° são dados; sen 45° = (√2)/2 e sen 30° = 1/2 vêm da tabela de ângulos notáveis.",
      "tipo": "calcular"
     },
     {
-     "faz": "Siga o raio até o lado WY",
-     "conta": "sobe 10 cm → anda 10/(tg 30°) = 10√3 ≈ 17 cm para a esquerda → toca WY a 20 − 17 = 3 cm de W",
-     "porque": "O ponto de entrada fica no meio de XY, a 10 cm de WY. Subindo 10 cm com inclinação de 30° em relação à horizontal, o raio avança 10√3 cm na horizontal.",
+     "faz": "Ache onde o raio toca o lado WY",
+     "conta": "tg 30° = 10/x → x = 10/(tg 30°) → x = 10√3 → x ≈ 17 cm | distância até W = 20 − 17 = 3 cm",
+     "porque": "A entrada é no meio do lado de 20 cm, então o raio sobe 10 cm até WY enquanto anda x para a esquerda, a 30° da horizontal. A tangente é o lado oposto (10) dividido pelo vizinho (x); da tabela, tg 30° = (√3)/3, e dividir por (√3)/3 é o mesmo que multiplicar por √3. O enunciado dá √3 = 1,7, e WY mede 20 cm.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare o ângulo em WY com o limite",
-     "conta": "em WY: incidência = 60°; sen L = 1/√2 → L = 45° → 60° > 45° → reflexão total",
-     "porque": "Em WY a normal é vertical e o raio faz 60° com ela. Como 60° passa do ângulo limite de 45°, o raio não sai: volta inteiro para dentro.",
+     "faz": "Veja se o raio sai por WY",
+     "conta": "incidência em WY = 90° − 30° = 60° | √2 × sen L = 1 × sen 90° → sen L = 1/√2 → L = 45° | 60° > 45°",
+     "porque": "A normal de WY é vertical, por isso o ângulo com ela é 60°. No ângulo limite L, a luz sairia rasando o lado, a 90° da normal; 1/√2 é o mesmo que (√2)/2, o seno de 45°. Como 60° passa do limite, o raio não sai e volta todo para dentro: é a reflexão total.",
      "tipo": "comparar"
     },
     {
      "faz": "Leve o raio refletido até o lado WZ",
-     "conta": "faltam 3 cm na horizontal → desce 3 · tg 30° = 3 · (√3)/3 = √3 ≈ 1,7 cm",
-     "porque": "Refletido, o raio desce com a mesma inclinação de 30°. Em WZ ele chega com 30° da normal, abaixo do limite, e sai para o ar a √3 cm abaixo de W.",
+     "conta": "tg 30° = y/3 → y = 3 × (√3)/3 → y = √3 → y ≈ 1,7 cm",
+     "porque": "Na reflexão, o raio volta com o mesmo ângulo com que chegou: desce a 30° da horizontal. Ele ainda anda os 3 cm que faltam até WZ, e y é quanto desce.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua a distância até W",
-     "conta": "distância de W = √3 ≈ 1,7 cm → alternativa A",
-     "porque": "O ponto de saída está no lado WZ, a 1,7 cm do vértice W.",
+     "faz": "Confira a saída por WZ",
+     "conta": "30° < 45°",
+     "porque": "A normal de WZ é horizontal, então o raio chega a 30° dela, abaixo do limite, e sai para o ar. O ponto de saída está 1,7 cm abaixo de W: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1,7 cm.",
-   "checagem": "Confira os ângulos pelo outro lado: em WZ o raio chega com 30° da normal; pela Snell de dentro para fora, √2 · sen 30° = (√2)/2 = sen 45°, então ele sai a 45° — o mesmo ângulo de entrada, como esperado em lâmina de faces paralelas (WZ é paralelo a XY). Saída real, sem reflexão total, confirma que o feixe deixa a lâmina por WZ.",
+   "checagem": "Confira os ângulos pelo outro lado: em WZ o raio chega com 30° da normal; pela Snell de dentro para fora, √2 × sen 30° = (√2)/2 = sen 45°, então ele sai a 45° — o mesmo ângulo de entrada, como esperado em lâmina de faces paralelas (WZ é paralelo a XY). Saída real, sem reflexão total, confirma que o feixe deixa a lâmina por WZ.",
    "erradas": {
     "B": "Sai de esquecer a reflexão total: achar que o raio sai por WY, a 20 − 17 = 3 cm de W. Lá a incidência é 60°, acima do limite de 45°.",
     "C": "Não confere: os pontos da trajetória ficam a 3 cm de W (em WY) e a 1,7 cm de W (em WZ); nenhum está a 5 cm.",
     "D": "Sai de ignorar a refração na entrada: seguindo a 45°, o raio chegaria a WY a 10 cm de W. Na lâmina ele vai a 30°.",
     "E": "Sai de pegar o deslocamento horizontal até WY, 10√3 ≈ 17 cm: essa é a distância de Y ao ponto em WY, não de W ao ponto de saída."
    },
-   "armadilha": "Achar que o raio sai no primeiro lado que toca: em WY a incidência de 60° passa do ângulo limite de 45° e há reflexão total.",
-   "alerta": "Com √3 exato, a distância é 20/√3 − 10 ≈ 1,55 cm; com as aproximações que a prova manda usar (√3 = 1,7), a conta 20 − 17 = 3 cm e 3 · tg 30° = √3 dá 1,7 cm, a alternativa A.",
+   "armadilha": "Achar que o raio sai no primeiro lado que toca, WY, a 3 cm de W (alternativa B). Ali a incidência é 60°, acima do ângulo limite de 45°: há reflexão total, e ele só sai por WZ.",
+   "alerta": "Com √3 exato, a distância é 20/√3 − 10 ≈ 1,55 cm; com as aproximações que a prova manda usar (√3 = 1,7), a conta 20 − 17 = 3 cm e 3 × tg 30° = √3 dá 1,7 cm, a alternativa A.",
    "essencial": {
     "pede": "A distância entre o vértice W e o ponto em que o feixe deixa a lâmina.",
-    "chave": "Snell na entrada (r = 30°), reflexão total em WY (60° > 45°) e saída por WZ a 3 · tg 30° ≈ 1,7 cm de W.",
+    "chave": "Snell na entrada (r = 30°), reflexão total em WY (60° > 45°) e saída por WZ a 3 × tg 30° ≈ 1,7 cm de W.",
     "cuidado": "Comparar o ângulo com o limite antes de deixar o raio sair."
    }
   },
@@ -866,20 +866,20 @@
   ],
   "quadro": [
    {
-    "linha": "1 · sen 45° = √2 · sen r → sen r = 1/2 → r = 30°",
-    "nota": "Snell na entrada"
+    "linha": "1 × sen 45° = √2 × sen r → sen r = 1/2 → r = 30°",
+    "nota": "lei de Snell na entrada"
    },
    {
-    "linha": "Δx = 10/(tg 30°) = 10√3 ≈ 17 cm → 20 − 17 = 3 cm de W",
-    "nota": "onde o raio toca WY"
+    "linha": "x = 10/(tg 30°) → x = 10√3 → x ≈ 17 cm",
+    "nota": "até tocar WY"
    },
    {
-    "linha": "60° > L = 45° → reflexão total em WY",
-    "nota": "o raio não sai por cima"
+    "linha": "60° > 45°",
+    "nota": "reflexão total em WY"
    },
    {
-    "linha": "Δy = 3 · tg 30° = √3 ≈ 1,7 cm",
-    "nota": "desce até WZ e sai a 1,7 cm de W"
+    "linha": "y = 3 × (√3)/3 → y = √3 → y ≈ 1,7 cm",
+    "nota": "desce até sair por WZ"
    }
   ],
   "visual": null,
@@ -894,6 +894,7 @@
    "lote": "fis-0060"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]
@@ -940,39 +941,33 @@
    "pista": "Antes de pôr números, decida se a frequência percebida fica maior ou menor que 1 080 Hz; isso fixa os sinais.",
    "passos": [
     {
-     "faz": "Monte os sinais pelo afastamento",
-     "conta": "observador se afasta: v − v_o | fonte se afasta: v + v_f",
-     "porque": "Afastamento reduz a frequência: o numerador diminui e o denominador aumenta.",
+     "faz": "Ache a distância entre as ondas",
+     "conta": "λ = (v + v_f)/f",
+     "porque": "Em 1 s a sirene emite f ondas. Nesse tempo a primeira avança v (velocidade do som) e a ambulância recua v_f: as f ondas ocupam v + v_f metros. λ é o espaço de cada uma.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache quantas ondas o motorista recebe por segundo",
+     "conta": "f' = (v − v_o)/λ → f' = f × (v − v_o)/(v + v_f)",
+     "porque": "O automóvel foge do som a v_o, então o som o alcança a v − v_o. Dividir pelo espaço λ de cada onda dá as ondas recebidas por segundo, f'. É o efeito Doppler.",
      "tipo": "localizar"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "f' = 1080 · (340 − 30)/(340 + 20) → f' = 1080 · 310/360",
-     "porque": "v_o = 30 m/s (automóvel) e v_f = 20 m/s (ambulância).",
+     "conta": "f' = 1080 × (340 − 30)/(340 + 20) → f' = 1080 × 310/360 → f' = 3 × 310 → f' = 930 Hz",
+     "porque": "Do enunciado: f = 1080 Hz, v = 340 m/s, v_o = 30 m/s (automóvel) e v_f = 20 m/s (ambulância). 1080/360 = 3. Deu menos que 1080 Hz, como o afastamento exige: alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Simplifique a fração",
-     "conta": "1080/360 = 3 → f' = 3 · 310 = 930 Hz",
-     "porque": "O 360 divide o 1 080 exatamente, o que poupa conta.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "f' = 930 Hz < 1080 Hz",
-     "porque": "Menor que a emitida, como o afastamento exige: alternativa A.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 930 Hz.",
    "checagem": "Faça um fator de cada vez: o observador multiplica por 310/340 ≈ 0,912 e a fonte por 340/360 ≈ 0,944; 1 080 × 0,912 × 0,944 ≈ 930 Hz. O resultado é menor que 1 080 Hz, coerente com o afastamento.",
    "erradas": {
-    "B": "Sai de usar 20 m/s nas duas velocidades: 1080 · (340 − 20)/(340 + 20) = 960 Hz. O automóvel anda a 30 m/s.",
-    "C": "Sai de pôr a diferença das velocidades (30 − 20 = 10) no observador: 1080 · (340 − 10)/360 = 990 Hz.",
-    "D": "Sai de considerar só o movimento da ambulância: 1080 · 340/360 = 1 020 Hz, esquecendo o afastamento do automóvel.",
-    "E": "É a frequência emitida: ignora o efeito Doppler, que existe porque os dois se movem."
+    "B": "Sai de usar 20 m/s nas duas velocidades: 1080 × (340 − 20)/(340 + 20) = 960 Hz. O automóvel anda a 30 m/s.",
+    "C": "Sai de pôr a diferença das velocidades (30 − 20 = 10) no observador: 1080 × (340 − 10)/360 = 990 Hz.",
+    "D": "Sai de considerar só o movimento da ambulância: 1080 × 340/360 = 1 020 Hz, esquecendo o afastamento do automóvel.",
+    "E": "Quem marca E acha que a frequência ouvida é sempre a emitida. Isso só vale se a distância não muda; aqui os dois se afastam, e chegam menos ondas por segundo."
    },
-   "armadilha": "Esquecer que o observador também se move ou trocar as velocidades da fonte e do observador.",
+   "armadilha": "Usar só a velocidade da ambulância leva à D: 1080 × 340/360 = 1020 Hz. O automóvel também se afasta, e a velocidade dele entra no numerador.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência da sirene percebida pelo motorista que se afasta da ambulância.",
@@ -988,20 +983,16 @@
   ],
   "quadro": [
    {
-    "linha": "f' = f · (v − v_o)/(v + v_f)",
-    "nota": "afastamento dos dois"
+    "linha": "f' = f × (v − v_o)/(v + v_f)",
+    "nota": "os dois se afastam"
    },
    {
-    "linha": "f' = 1080 · (340 − 30)/(340 + 20)",
-    "nota": "substituir"
+    "linha": "f' = 1080 × 310/360",
+    "nota": "valores do enunciado"
    },
    {
-    "linha": "f' = 1080 · 310/360",
-    "nota": "somar e subtrair"
-   },
-   {
-    "linha": "f' = 3 · 310 = 930 Hz",
-    "nota": "1080/360 = 3"
+    "linha": "f' = 930 Hz",
+    "nota": "menor que 1080 Hz"
    }
   ],
   "visual": null,
@@ -1014,7 +1005,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pebba239c": {
   "n": "68",

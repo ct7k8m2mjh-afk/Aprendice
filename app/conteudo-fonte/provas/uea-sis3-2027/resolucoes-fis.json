@@ -241,27 +241,39 @@
    "pista": "Índice maior significa luz mais lenta: divida ou multiplique pela razão?",
    "passos": [
     {
-     "faz": "Escreva a relação",
-     "conta": "1,60 = v_vidro/v_diamante",
-     "porque": "n = c/v: os índices são inversos das velocidades.",
+     "faz": "Escreva o índice relativo",
+     "conta": "n_d,v = n_d/n_v",
+     "porque": "“Índice do diamante em relação ao vidro” é o índice do diamante (d) dividido pelo do vidro (v), nessa ordem.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque os índices por velocidades",
+     "conta": "n_d,v = (c/v_d)/(c/v_v) → n_d,v = v_v/v_d",
+     "porque": "O índice de um meio é n = c/v: a velocidade da luz no vácuo dividida pela velocidade no meio. Aqui, v_d é a velocidade no diamante e v_v, no vidro. O c se cancela, e a razão das velocidades fica invertida.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole v_diamante",
-     "conta": "v_diamante = (2,00 × 10⁸)/1,60 = 1,25 × 10⁸ m/s",
-     "porque": "É a alternativa C.",
+     "faz": "Ponha os valores e isole v_d",
+     "conta": "1,60 = (2,00 × 10⁸)/v_d → v_d = (2,00 × 10⁸)/1,60",
+     "porque": "Do enunciado: índice relativo 1,60 e luz no vidro a 2,00 × 10⁸ m/s. O v_d sobe multiplicando e o 1,60 desce dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule",
+     "conta": "v_d = 1,25 × 10⁸ m/s",
+     "porque": "2,00/1,60 = 1,25. A luz é mais lenta no diamante, como o índice maior pedia. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1,25 × 10⁸ m/s.",
    "checagem": "Confira: 1,60 × 1,25 = 2,00. A luz no vidro é 1,60 vez mais rápida que no diamante, como manda o índice relativo.",
    "erradas": {
-    "A": "Não confere: com 0,75 × 10⁸ m/s, a razão v_vidro/v_diamante seria 2,00/0,75 ≈ 2,67, não 1,60.",
-    "B": "Não confere: com 1,00 × 10⁸ m/s, a razão seria 2,00, não 1,60.",
-    "D": "Não confere: com 1,50 × 10⁸ m/s, a razão seria cerca de 1,33, não 1,60.",
-    "E": "Não confere: com 1,75 × 10⁸ m/s, a razão seria cerca de 1,14, não 1,60."
+    "A": "Quem marca A responde quanto a velocidade cai, e não a velocidade: 2,00 − 1,25 = 0,75. No diamante, a luz anda a (2,00 × 10⁸)/1,60 = 1,25 × 10⁸ m/s.",
+    "B": "1,00 não confere: 1,60 × 1,00 = 1,60, e não 2,00. Quem marca B arredonda o índice para 2 e corta a velocidade pela metade; ele é 1,60, e 2,00/1,60 = 1,25.",
+    "D": "Quem marca D calcula o índice do vidro: (3 × 10⁸)/(2,00 × 10⁸) = 1,50. Esse número não é velocidade. A velocidade no diamante é (2,00 × 10⁸)/1,60 = 1,25 × 10⁸ m/s.",
+    "E": "1,75 não confere: 1,60 × 1,75 = 2,80, e não 2,00. Quem marca E reduz pouco a velocidade: a luz no diamante é 1,60 vez mais lenta que no vidro."
    },
-   "armadilha": "Multiplicar pelo índice relativo: no meio mais refringente a luz é mais lenta.",
+   "armadilha": "Achar o índice do vidro, 3/2,00 = 1,50, e parar aí: leva à alternativa D. A pergunta é a velocidade no diamante.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade da luz no diamante, sabendo n_diamante,vidro = 1,60 e v_vidro = 2,00 × 10⁸ m/s.",
@@ -277,15 +289,19 @@
   ],
   "quadro": [
    {
-    "linha": "1,60 = v_vidro/v_diamante",
+    "linha": "n_d,v = n_d/n_v",
     "nota": "índice relativo"
    },
    {
-    "linha": "v_diamante = 2,00 × 10⁸/1,60",
-    "nota": "isola"
+    "linha": "n_d,v = (c/v_d)/(c/v_v) → n_d,v = v_v/v_d",
+    "nota": "com as velocidades"
    },
    {
-    "linha": "= 1,25 × 10⁸ m/s",
+    "linha": "1,60 = (2,00 × 10⁸)/v_d → v_d = (2,00 × 10⁸)/1,60",
+    "nota": "valores"
+   },
+   {
+    "linha": "v_d = 1,25 × 10⁸ m/s",
     "nota": "resultado"
    }
   ],
@@ -299,7 +315,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8d713f3d": {
   "n": "50",
@@ -332,20 +351,32 @@
    "pista": "Em que região a lupa precisa estar em relação ao objeto?",
    "passos": [
     {
+     "faz": "Leia o que se pede",
+     "conta": "pedido: imagem virtual, direita e ampliada",
+     "porque": "A lente já é convergente. Falta a posição da peça: p é a distância dela à lente, e f, a distância focal (da lente ao foco).",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Descarte além do foco",
-     "conta": "A, B, C: objeto além do foco → real e invertida",
-     "porque": "Todas dão imagem invertida.",
+     "conta": "p > f: imagem real e invertida",
+     "porque": "Além do foco, os raios se cruzam de verdade do outro lado da lente, e a imagem sai de cabeça para baixo. A, B e C caem: o ponto antiprincipal fica a 2f da lente, mais longe que o foco.",
      "tipo": "eliminar"
     },
     {
      "faz": "Descarte o foco",
-     "conta": "D: p = f → raios saem paralelos, sem imagem",
-     "porque": "Imagem no infinito.",
+     "conta": "p = f: raios saem paralelos",
+     "porque": "Raios paralelos não se cruzam: não se forma imagem para observar. D cai.",
      "tipo": "eliminar"
     },
     {
+     "faz": "Fique com a região da lupa",
+     "conta": "p < f: imagem virtual, direita e ampliada",
+     "porque": "Com a peça perto da lente, os raios saem se abrindo, e só os prolongamentos deles se cruzam, atrás da peça. Por isso a imagem é virtual, de pé e maior.",
+     "tipo": "comparar"
+    },
+    {
      "faz": "Conclua",
-     "conta": "entre o foco e o centro → virtual, direita, ampliada",
+     "conta": "peça entre o foco e o centro da lente",
      "porque": "É a alternativa E.",
      "tipo": "concluir"
     }
@@ -358,7 +389,7 @@
     "C": "Quem marca C lembra que entre o antiprincipal e o foco a imagem sai ampliada, mas esquece que ela é real e invertida, como num projetor. Imagem direita e virtual só com a peça entre o foco e a lente.",
     "D": "Quem marca D acha que a ampliação é máxima com a peça no foco. Nessa posição os raios saem paralelos da lente e a imagem vai para o infinito: não se forma imagem para observar."
    },
-   "armadilha": "Pôr a peça entre o foco e o ponto antiprincipal: a imagem fica maior, mas invertida.",
+   "armadilha": "Pôr a peça entre o foco e o ponto antiprincipal (alternativa C): a imagem fica maior, mas real e invertida.",
    "alerta": "",
    "essencial": {
     "pede": "Onde pôr a peça para obter imagem virtual, direita e ampliada numa lente convergente.",
@@ -374,16 +405,20 @@
   ],
   "quadro": [
    {
-    "linha": "p > f → invertida",
-    "nota": "A, B, C"
+    "linha": "pedido: imagem virtual, direita e ampliada",
+    "nota": "enunciado"
    },
    {
-    "linha": "p = f → sem imagem",
+    "linha": "p > f: imagem real e invertida",
+    "nota": "A, B e C"
+   },
+   {
+    "linha": "p = f: raios saem paralelos",
     "nota": "D"
    },
    {
-    "linha": "p < f → lupa",
-    "nota": "E"
+    "linha": "p < f: imagem virtual, direita e ampliada",
+    "nota": "lupa"
    }
   ],
   "visual": null,
@@ -396,7 +431,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0030"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7a1c5668": {
   "n": "48",
@@ -428,33 +466,33 @@
    "pista": "Qual defeito embaça o longe? E qual aparece com a idade e atrapalha a leitura?",
    "passos": [
     {
-     "faz": "Defeito da infância",
-     "conta": "vê perto, não vê longe → miopia",
-     "porque": "Elimina A, B e E.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Defeito da idade",
-     "conta": "não lê o celular aos 70 anos → presbiopia",
-     "porque": "Ligado ao envelhecimento.",
+     "faz": "Ache o defeito da infância",
+     "conta": "via bem de perto e mal de longe: miopia",
+     "porque": "No olho míope, a luz que vem de longe se junta antes da retina, a camada do fundo do olho que recebe a imagem. Por isso o que está longe fica embaçado.",
      "tipo": "localizar"
     },
     {
-     "faz": "Conclua",
+     "faz": "Ache o defeito da idade",
+     "conta": "aos 70 anos, vê mal de perto: presbiopia",
+     "porque": "Com a idade, o cristalino (a lente do olho) endurece e perde a capacidade de focalizar o que está perto. É a presbiopia, ou vista cansada.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Junte na ordem pedida",
      "conta": "miopia e presbiopia",
-     "porque": "É a alternativa D.",
+     "porque": "Primeiro o defeito de criança, depois o do envelhecimento: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — miopia e presbiopia.",
    "checagem": "O texto diz que o segundo defeito veio \"devido ao envelhecimento\": entre os nomes das alternativas, só a presbiopia é causada pela idade.",
    "erradas": {
-    "A": "Sai de trocar os sintomas: hipermetropia é dificuldade de perto, e a pessoa via bem de perto quando criança.",
+    "A": "Quem marca A troca os sintomas: a hipermetropia atrapalha mais a visão de perto, e a criança via bem de perto. E a dificuldade de perto que vem com a idade é a presbiopia, não a miopia.",
     "B": "Quem marca B acerta a presbiopia, mas troca o defeito da infância: hipermetropia embaça o que está perto. A pessoa via bem de perto e mal de longe, e isso é miopia.",
-    "C": "Sai de chamar de hipermetropia a dificuldade de perto que veio com a idade; essa é a presbiopia.",
+    "C": "Quem marca C acerta a miopia, mas chama de hipermetropia toda dificuldade de perto. A que aparece com o envelhecimento, porque o cristalino endurece, é a presbiopia.",
     "E": "Quem marca E inverte a ordem pedida pelo \"respectivamente\": presbiopia é o defeito da idade, não da infância. E ver mal de longe quando criança é miopia, não hipermetropia."
    },
-   "armadilha": "Chamar a vista cansada da idade de hipermetropia.",
+   "armadilha": "Ver mal de perto lembra hipermetropia, e isso leva à alternativa C. Mas o texto diz que a dificuldade veio com o envelhecimento: é presbiopia.",
    "alerta": "",
    "essencial": {
     "pede": "Os defeitos da infância e do envelhecimento.",
@@ -470,16 +508,16 @@
   ],
   "quadro": [
    {
-    "linha": "criança: mal de longe → miopia",
-    "nota": "1º"
+    "linha": "via bem de perto e mal de longe: miopia",
+    "nota": "defeito da infância"
    },
    {
-    "linha": "70 anos: mal de perto → presbiopia",
-    "nota": "2º"
+    "linha": "aos 70 anos, vê mal de perto: presbiopia",
+    "nota": "vista cansada"
    },
    {
-    "linha": "D",
-    "nota": "conclusão"
+    "linha": "miopia e presbiopia",
+    "nota": "na ordem pedida"
    }
   ],
   "visual": null,
@@ -492,7 +530,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0030"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfc751034": {
   "n": "51",
@@ -524,27 +565,27 @@
    "pista": "Divida as potências de 10 e converta para centímetros.",
    "passos": [
     {
-     "faz": "Calcule λ",
-     "conta": "λ = (3 × 10⁸)/(3 × 10¹⁰) = 10⁻² m",
-     "porque": "λ = c/f.",
+     "faz": "Calcule o comprimento de onda em metros",
+     "conta": "v = λ × f → λ = v/f → λ = (3 × 10⁸)/(3 × 10¹⁰) → λ = 1 × 10⁻² m",
+     "porque": "λ é o comprimento de onda e f, a frequência: o número de ondas por segundo. Em 1 s saem f ondas de comprimento λ; por isso a onda anda v = λ × f em 1 s. O enunciado dá v = 3 × 10⁸ m/s e f = 3 × 10¹⁰ Hz. Os dois 3 se cancelam, e 8 − 10 = −2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta",
-     "conta": "10⁻² m = 1,0 cm",
-     "porque": "É a alternativa C.",
+     "faz": "Passe para centímetros",
+     "conta": "λ = 1 × 10⁻² m → λ = 0,01 × 100 cm → λ = 1,0 cm",
+     "porque": "As alternativas estão em centímetros, e 1 m tem 100 cm. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1,0 cm.",
    "checagem": "De volta: 0,01 m × 3 × 10¹⁰ Hz = 3 × 10⁸ m/s. E 1 cm está na faixa das micro-ondas (de milímetros a decímetros), como diz o enunciado.",
    "erradas": {
-    "A": "Não confere: 0,3 cm × 3 × 10¹⁰ Hz = 9 × 10⁷ m/s, menos que c.",
-    "B": "Não confere: 0,9 cm daria 2,7 × 10⁸ m/s.",
+    "A": "Sai de dois enganos: não cancelar o 3 (3 × 10⁻² m) e passar para centímetro multiplicando por 10. São 100 cm em 1 m, e 3/3 = 1.",
+    "B": "O 9 sai de multiplicar 3 × 3 em vez de dividir. Em λ = v/f, os dois 3 se cancelam: 3/3 = 1.",
     "D": "Sai de dividir só os números 3 × 10⁸ por 10¹⁰ sem cancelar o 3: 3 × 10⁻² m = 3,0 cm.",
-    "E": "Não confere: 6,0 cm daria 1,8 × 10⁹ m/s, mais que a velocidade da luz."
+    "E": "O 6 sai de somar 3 + 3 em vez de dividir. Teste: 0,06 m × 3 × 10¹⁰ Hz = 1,8 × 10⁹ m/s, mais que a velocidade da luz."
    },
-   "armadilha": "Não cancelar o fator 3 do numerador com o do denominador.",
+   "armadilha": "Não cancelar o 3 de cima com o 3 de baixo: (3 × 10⁸)/10¹⁰ = 3 × 10⁻² m leva a 3,0 cm, a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "O comprimento de onda da micro-onda de 3 × 10¹⁰ Hz.",
@@ -560,12 +601,16 @@
   ],
   "quadro": [
    {
-    "linha": "λ = 3 × 10⁸/(3 × 10¹⁰)",
-    "nota": "λ = c/f"
+    "linha": "λ = v/f",
+    "nota": "isola o comprimento de onda"
    },
    {
-    "linha": "= 10⁻² m = 1,0 cm",
-    "nota": "unidade"
+    "linha": "λ = 1 × 10⁻² m",
+    "nota": "3/3 = 1 e 8 − 10 = −2"
+   },
+   {
+    "linha": "λ = 1,0 cm",
+    "nota": "1 m = 100 cm"
    }
   ],
   "visual": null,
@@ -578,7 +623,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P412c75c1": {
   "n": "46",

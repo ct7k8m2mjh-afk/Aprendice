@@ -34,7 +34,7 @@ Ordem do dono, na coordenação geral, em 30/12: "Voce deve mandar essad tarefas
 - Vai à página de aprovação como proposta nova `rev-mexe3-grafico` (antes: `npaD`, o que ele viu; depois: a nova), com vídeo de perto e "Mexer".
 
 ## Entrega 3: as próximas cenas
-As 20 do `PLANO.md`, seção 7, na ordem, com a regra nova de todas: **todo número de uma conta sai, à vista, do desenho.** Primeiro lote: 1 a 6 da tabela. Leve à página de aprovação em grupos de até três por decisão (`grupo`), assim que cada grupo ficar pronto, sem esperar os outros.
+As 20 do `PLANO.md`, seção 7, na ordem, com a regra nova de todas: **todo número de uma conta sai, à vista, do desenho, e aparece primeiro nele (ou nos dois ao mesmo tempo), nunca primeiro na conta.** Primeiro lote: 1 a 6 da tabela. Leve à página de aprovação em grupos de até três por decisão (`grupo`), assim que cada grupo ficar pronto, sem esperar os outros.
 
 ## Página de aprovação
 Artefato `ff434726-e97d-4f61-b65e-c3283346f80d` (link no `CLAUDE.md`). Ler a versão no ar, mudar só a linha `const P = [...]`, proposta nova no fim, título e no máximo duas frases, só computador, claro e escuro. São 427 arquivos hoje, e o limite é 512. A página mostra as 3 últimas decisões. Campos que ela já entende: `grupo`, `antes`, `depois`, `perto` (mp4), `abrir` (proto/…html), `foco`, `opcoes`; veja as entradas `rev-mexe2-*`.

@@ -69,8 +69,8 @@ describe.each(process.env.SABOTA ? [C.alturas[0], C.alturas.at(-1)!] : C.alturas
   });
   it('TODO NÚMERO DA CONTA SAI DO DESENHO (dono, 30/12): cada viagem sai de um número igual já escrito e chega onde ele fica escrito', () => {
     const V = viagens(H), eixo = (x: number): [number, number] => [x ? X(x) : X(0) - 14, Y(0) + 29], y1 = leQuadro(C.desenho(H)).nomes.find((n) => n.s.startsWith('f(x)'))!.y;
-    // o que se espera: três lugares por conta, a volta do resultado, o c, as duas raízes e o 3
-    const quer = [...CONTAS.flatMap(([x]) => [String(x), String(x), String(x), num(g(x))]), '5', '1', '5', '3']; expect(V.map((v) => v.s).sort()).toEqual(quer.sort());
+    // o que se espera: três lugares por conta, as duas raízes e o 3. O y não viaja: aparece no gráfico e na conta na mesma hora
+    const quer = [...CONTAS.flatMap(([x]) => [String(x), String(x), String(x)]), '1', '5', '3']; expect(V.map((v) => v.s).sort()).toEqual(quer.sort());
     for (const v of V) {
       const a = escrito(H, v.t0 - 0.05, v.de, v.s), b = escrito(H, Math.min(L.dur, v.t1 + 0.1), v.ate, v.s), d = `o ${v.s} que sai aos ${v.t0.toFixed(2)} s`;
       expect(a?.d ?? 99, `${d} não sai de um ${v.s} escrito`).toBeLessThan(6); expect(b?.d ?? 99, `${d} não chega a um ${v.s} escrito`).toBeLessThan(6);
@@ -80,17 +80,27 @@ describe.each(process.env.SABOTA ? [C.alturas[0], C.alturas.at(-1)!] : C.alturas
       const ida = V.filter((v) => v.s === String(x) && v.t0 >= M[k].ini && v.t0 < M[k].ini + M[k].trilhas.find((y) => y.nome === 'v' + x)!.b).sort((a, b) => a.t0 - b.t0); expect(ida.length, `x = ${x}: três lugares`).toBe(3);
       for (const v of ida) { expect(Math.hypot(v.de[0] - eixo(x)[0], v.de[1] - eixo(x)[1]), `x = ${x}: sai do número do eixo`).toBeLessThan(6); expect(Math.abs(v.ate[1] - (y1 + 30)), `x = ${x}: chega na linha da conta`).toBeLessThan(6); }
       expect(ida[0].ate[0]).toBeLessThan(ida[1].ate[0]); expect(ida[1].ate[0]).toBeLessThan(ida[2].ate[0]);
-      // a volta: sai do resultado, no fim da linha de baixo, e chega ao lado do ponto (x, y), que só nasce depois
-      const volta = V.find((v) => v.t0 > ida[2].t1 && v.s === num(g(x)) && v.t0 < M[k].fim)!; expect(Math.abs(volta.de[1] - (y1 + 60)), `x = ${x}: o resultado sai da conta`).toBeLessThan(5); expect(Math.hypot(volta.ate[0] - X(x), volta.ate[1] - 7 - Y(g(x))), `x = ${x}: chega à altura dele`).toBeLessThan(34);
-      const P = (t: number) => q(H, t).pontos.some((p) => p.op > 0.04 && Math.abs(p.x - X(x)) < 0.2); expect(P(volta.t1 - 0.02), `x = ${x}: o ponto nasce antes de o y chegar`).toBe(false); expect(P(M[k].ini + M[k].trilhas.find((y) => y.nome === 'h' + x)!.b)).toBe(true);
     }
-    // o + 5 da função vai até c = 5, na altura 5; o 1 e o 5 saem das raízes; o 3 volta para o 3 do eixo
-    const c5 = V.find((v) => v.s === '5' && v.t0 > trilha(ZERO, 'h0').b && v.t0 < M[UM].ini)!; expect(Math.abs(c5.de[1] - y1)).toBeLessThan(5); expect(Math.abs(c5.ate[1] - 7 - Y(5))).toBeLessThan(5); expect(c5.ate[0]).toBeLessThan(X(0));
-    const F = V.filter((v) => v.t0 > M[MEIO].ini); expect(F.map((v) => v.s)).toEqual(['1', '5', '3']); [1, 5].forEach((r, i) => expect(Math.hypot(F[i].de[0] - X(r), F[i].de[1] - eixo(r)[1])).toBeLessThan(7)); expect(Math.hypot(F[2].ate[0] - X(3), F[2].ate[1] - eixo(3)[1])).toBeLessThan(5);
+    // as duas raízes saem do eixo e o 3 também: do meio delas, no eixo, para o fim da fração
+    const F = V.filter((v) => v.t0 > M[MEIO].ini); expect(F.map((v) => v.s)).toEqual(['1', '5', '3']); [1, 5, 3].forEach((r, i) => expect(Math.hypot(F[i].de[0] - X(r), F[i].de[1] - eixo(r)[1])).toBeLessThan(7)); expect(Math.abs(F[2].ate[1] - F[0].ate[1])).toBeLessThan(24); expect(F[2].ate[1]).toBeLessThan(Y(0) - 20);
+    const meia = trilha(MEIO, 'meia'), Q = q(H, meia.b), linhaDe = Q.tracos.filter((r) => r.c === 'f-r' && r.op > 0.9 && Math.abs(r.y1 - Y(0)) < 0.2 && Math.abs(r.y2 - Y(0)) < 0.2).map((r) => [Math.min(r.x1, r.x2), Math.max(r.x1, r.x2)]).sort((m, n) => m[0] - n[0]); expect(linhaDe.length, 'da raiz ao meio, dos dois lados').toBe(2); [X(1), X(3), X(3), X(5)].forEach((x, i) => px(linhaDe.flat()[i], x, 0.2, 'as duas metades são iguais')); expect(F[2].t0).toBeGreaterThanOrEqual(meia.b);
+  });
+  it('O NÚMERO NUNCA APARECE PRIMEIRO NA CONTA (dono, 30/12: "primeiro no grafico e depois na equacao ou ao mesmo tempo")', () => {
+    const y1 = leQuadro(C.desenho(H)).nomes.find((n) => n.s.startsWith('f(x)'))!.y, op = (N: Nome[]) => Math.max(0, ...N.map((n) => n.op));
+    for (const t of cada(60, M[ZERO].ini)) {
+      const Q = q(H, t), mao = Q.nomes.filter((n) => n.c.includes('f-mao') && !voa(n) && n.y > y1 + 10), fig = Q.nomes.filter((n) => !n.c.includes('f-mao')), d = `${t.toFixed(2)} s`;
+      for (const [x, k] of CONTAS) { if (t < M[k].ini || t > M[k].fim) continue; // o x: a linha da conta só existe com ele já aceso no eixo; o y: junto, com a mesma força
+        if (k === ZERO && mao.length) expect(op(fig.filter((n) => +n.s === x || (voa(n) && n.s === String(x)))), `${d}: a conta antes do ${x} no eixo`).toBeGreaterThan(0.45);
+        const conta = op(mao.filter((n) => n.s === num(g(x)) && n.x0 > 455 && Math.abs(n.y - y1 - 60) < 1)), graf = op(fig.filter((n) => n.s === num(g(x)) && n.c.includes('t-m') && Math.hypot(meio(n) - X(x), (n.y0 + n.y1) / 2 - Y(g(x))) < 34));
+        if (t >= M[k].ini + 0.7 && t < trilha(k, 'y' + x).b) expect(graf, `${d}: o ${num(g(x))} na conta antes de estar no gráfico`).toBeGreaterThanOrEqual(conta - 0.001); }
+      if (t > M[MEIO].ini && mao.some((n) => n.s === '3')) expect(t).toBeGreaterThan(trilha(MEIO, 'meia').b);
+    }
+    // o c: o 5 da função e o "c =" acendem no mesmo instante
+    const c = trilha(ZERO, 'c5'), aceso = (t: number) => { const Q = q(H, t); return [op(Q.nomes.filter((n) => n.s === 'c =')), Math.max(0, ...Q.areas.filter((z) => z.c === 'f-vez' && z.pts[0][0] > 385 && z.pts[0][0] < 400 && z.pts[2][1] > y1 && z.pts[0][1] < y1).map((z) => z.op))]; }; expect(aceso(c.a)).toEqual([0, 0]); for (const t of cada(60, c.a, c.b)) { const [m, n] = aceso(t); expect(Math.abs(m - n), `${t.toFixed(2)} s`).toBeLessThan(0.02); } expect(aceso(c.b)).toEqual([1, 1]);
   });
   it('cada x da conta: o número nos três lugares, a passagem refeita embaixo, a haste até o y certo, o ponto e o valor ao lado', () => {
     for (const [x, k] of CONTAS) {
-      const Q = q(H, trilha(k, 'h' + x).b + 0.02), v = g(x), S = linhas(Q, 0.9); expect(S.filter((s) => !s.startsWith('f(x)')), `x = ${x}`).toEqual([conta(x), passagem(x)]);
+      const Q = q(H, trilha(k, 'y' + x).b + 0.02), v = g(x), S = linhas(Q, 0.9); expect(S.filter((s) => !s.startsWith('f(x)')), `x = ${x}`).toEqual([conta(x), passagem(x)]);
       expect(x * x - 6 * x + 5).toBeCloseTo(v, 9);
       expect(Q.pontos.some((p) => p.op > 0.9 && Math.abs(p.x - X(x)) < 0.2 && Math.abs(p.y - Y(v)) < 0.6), `x = ${x}: o ponto em (${x}, ${v})`).toBe(true);
       const ys = Q.tracos.filter((r) => r.c === 'f-r' && r.op > 0.9 && Math.abs(r.x1 - X(x)) < 0.2).flatMap((r) => [r.y1, r.y2]); if (v) { px(v > 0 ? Math.max(...ys) : Math.min(...ys), Y(0), 0.2, `x = ${x}: a haste sai do eixo`); px(v > 0 ? Math.min(...ys) : Math.max(...ys), Y(v), 0.6, `x = ${x}: a haste chega na altura`); } else expect(ys).toEqual([]);
@@ -140,18 +150,18 @@ describe.each(process.env.SABOTA ? [C.alturas[0], C.alturas.at(-1)!] : C.alturas
     expect(igual.x0).toBeGreaterThan(barra[0].x2 + 4); expect(tres.x0).toBeGreaterThan(igual.x1); expect(tres.x1).toBeLessThan(X(3) - 5);
     for (const n of [a, mais, b, dois, igual, tres]) { const cx = { ...n, x0: n.x0 - 5, x1: n.x1 + 5, y0: n.y0 - 4, y1: n.y1 + 4 }; for (const r of Q.tracos) if (r !== barra[0]) expect(corta(cx, r), `"${n.s}" perto de ${r.c}`).toBe(false); }
     for (const r of Q.tracos) if (r.c === 'f-pj') { px(r.x1, X(3), 0.1, 'eixo de simetria'); px(r.x2, X(3), 0.1, 'eixo de simetria'); }
-    expect(Q.pontos.length && trilha(MEIO, 'eixo').a, 'o eixo sobe só depois de o 3 chegar').toBeGreaterThanOrEqual(trilha(MEIO, 'volta').b);
+    expect(Q.pontos.length && trilha(MEIO, 'eixo').a, 'o eixo sobe só depois de o 3 chegar').toBeGreaterThanOrEqual(trilha(MEIO, 'tres').b);
     const r = Q.nomes.filter((n) => n.s === 'raiz'); expect(r.length).toBe(2); expect(X(1) - r[0].x1).toBeGreaterThan(8); expect(r[1].x0 - X(5)).toBeGreaterThan(8); for (const n of r) expect(Q.nomes.some((v) => v !== n && batem(n, v))).toBe(false);
   });
   it('nada do desenho desce até a frase', () => {
     for (const t of cada(12)) { const Q = q(H, t), fundo = Math.max(0, ...Q.nomes.map((n) => n.y1), ...Q.tracos.flatMap((r) => [r.y1 + r.e, r.y2 + r.e]), ...Q.pontos.map((p) => p.y + p.r), ...Q.areas.map((a) => a.pts[2][1])); expect(fundo, `${t.toFixed(2)} s: desce até ${fundo.toFixed(1)}`).toBeLessThanOrEqual(H - 3); }
   });
 });
-it('dá para acompanhar: um termo por vez, a conta pronta fica 2 s na tela, e o resultado só viaja 1,6 s depois de escrito', () => {
+it('dá para acompanhar: um termo por vez, os três termos ficam na tela antes do resultado, e a conta pronta fica 2 s', () => {
   const H = C.alturas[0];
   for (const [x, k] of CONTAS) {
-    const c = trilha(k, 'c' + x), r = trilha(k, 'r' + x), sai = x === 0 ? trilha(ZERO, 'c5').a : M[k].fim; expect(r.a - c.b).toBeGreaterThanOrEqual(1.55); expect(sai - c.b, `x = ${x}: a conta pronta na tela`).toBeGreaterThanOrEqual(2);
-    const quando = [String(x * x), '−', '+ 5', passagem(x)].map((_, i) => { for (const t of cada(120, c.a, c.b)) { const s = linhas(q(H, t), 0.9).find((v) => v.startsWith('= ')) ?? ''; if (i < 3 ? s.split(' ').length >= [2, 4, 6][i] : s === passagem(x)) return t; } return c.b; });
+    const c = trilha(k, 'c' + x), y = trilha(k, 'y' + x); expect(y.a - c.b, `x = ${x}: tempo de ler os termos`).toBeGreaterThanOrEqual(0.65); expect(M[k].fim - y.b, `x = ${x}: a conta pronta na tela`).toBeGreaterThanOrEqual(x === 0 ? 2.5 : 2);
+    const quando = [String(x * x), '−', '+ 5', passagem(x)].map((_, i) => { for (const t of cada(120, c.a, y.b)) { const s = linhas(q(H, t), 0.9).find((v) => v.startsWith('= ')) ?? ''; if (i < 3 ? s.split(' ').length >= [2, 4, 6][i] : s === passagem(x)) return t; } return y.b; });
     for (let i = 1; i < 4; i++) expect(quando[i] - quando[i - 1], `x = ${x}: termo ${i + 1}`).toBeGreaterThanOrEqual(0.35);
   }
   for (const [x] of CONTAS) expect(igualdades(passagem(x).slice(2)).every(([, a, b]) => a === b)).toBe(true);

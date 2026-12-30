@@ -85,7 +85,7 @@ export function Abertura() {
               </g>
             </mask>
             <mask id="ab-giz-m" maskUnits="userSpaceOnUse" x={900} y={700} width={2900} height={500}>
-              <path className="ab-giz-guia" d={RISCO.guia} fill="none" stroke="#fff" strokeLinecap="butt" strokeWidth={170} strokeDasharray="0 99999" />
+              <path className="ab-giz-guia" d={RISCO.guia} fill="none" stroke="#fff" strokeLinecap="butt" strokeWidth={200} strokeDasharray="0 99999" />
             </mask>
             <FiltroGiz id="ab-giz-f" />
           </defs>

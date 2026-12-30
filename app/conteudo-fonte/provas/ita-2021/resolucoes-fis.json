@@ -163,39 +163,39 @@
    "pista": "Descubra qual é a maior ordem m que ainda cabe em 30° e depois conte dos dois lados.",
    "passos": [
     {
-     "faz": "Calcule a razão d/λ",
-     "conta": "d/λ = (16 × 10⁻⁶ m)/(500 × 10⁻⁹ m) = 32",
-     "porque": "Converta tudo para metro: µ = 10⁻⁶ e n = 10⁻⁹. A razão diz quantos comprimentos de onda cabem na separação.",
+     "faz": "Escreva a condição de máximo",
+     "conta": "d × sen θ = m × λ",
+     "porque": "d é a separação entre as fendas. Na direção θ, a luz de uma fenda anda d × sen θ a mais. Há máximo (ponto brilhante) quando essa diferença é um número inteiro m de comprimentos de onda λ. Cada inteiro m dá um máximo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Isole m e ponha os dados",
+     "conta": "m = (d × sen θ)/λ → m = (16 × 10⁻⁶ × sen θ)/(500 × 10⁻⁹) → m = 32 × sen θ",
+     "porque": "O λ passa dividindo. d = 16 µm e λ = 500 nm vêm do enunciado, em metro: µ vale 10⁻⁶ e n vale 10⁻⁹.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a maior ordem dentro da faixa",
-     "conta": "m = (d/λ) · sen θ ≤ 32 × sen 30° = 32 × 0,5 = 16",
-     "porque": "O λ que multiplica m passa dividindo; como sen 30° = 0,5, a ordem vai até 16, e 30° está incluído (≤).",
+     "faz": "Ache o maior m da faixa",
+     "conta": "m = 32 × sen 30° → m = 32 × 0,5 → m = 16",
+     "porque": "sen 30° = 0,5 é valor de tabela. O seno cresce com o ângulo, então o maior m está na borda da faixa, em 30°. O sinal ≤ do enunciado inclui a borda. Do outro lado, em −30°, m = −16.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conte as ordens dos dois lados",
-     "conta": "m = −16, ..., −1, 0, 1, ..., 16 → 16 + 1 + 16 = 33",
-     "porque": "Há 16 máximos de cada lado mais o central.",
+     "faz": "Conte todos os máximos",
+     "conta": "16 + 1 + 16 = 33",
+     "porque": "São 16 de um lado, 16 do outro e o central (m = 0). É a alternativa E.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "33 máximos",
-     "porque": "É a alternativa E.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 33 máximos.",
    "checagem": "Conte de outro jeito: de m = −16 a m = 16 são 16 − (−16) + 1 = 33 inteiros. Ordem de grandeza: com d 32 vezes maior que λ, os máximos ficam perto um do outro (sen θ cresce de 1/32 em 1/32), então dezenas de máximos em ±30° é plausível.",
    "erradas": {
-    "A": "Não confere: só de um lado já cabem 16 ordens (m = 1 a 16), mais que 8.",
-    "B": "Sai de contar só um lado e sem o central: m = 1, 2, ..., 16 → 16. A faixa vai de −30° a 30°.",
-    "C": "Sai de contar só um lado com o central: m = 0 a 16 → 17. Faltam os 16 máximos do lado negativo.",
+    "A": "Não confere: em 30° já se tem m = 32 × 0,5 = 16, ou seja, 16 máximos de um lado só. 8 é a metade disso.",
+    "B": "Sai de contar só um lado e sem o central: de m = 1 a m = 16 são 16 máximos. A faixa vai de −30° a 30°.",
+    "C": "Sai de contar só um lado com o central: de m = 0 a m = 16 são 17 máximos. Faltam os 16 do lado negativo.",
     "D": "Sai de contar os dois lados e esquecer o máximo central (m = 0): 16 + 16 = 32."
    },
-   "armadilha": "Esquecer o máximo central ou o outro lado: a faixa é simétrica, de −30° a 30°, e m = 0 também é máximo.",
+   "armadilha": "Esquecer o máximo central (m = 0) leva à D (32). Contar um lado só leva à B (16) ou, com o central, à C (17).",
    "alerta": "",
    "essencial": {
     "pede": "Quantos máximos de interferência há entre −30° e 30° numa dupla fenda com d = 16 µm e λ = 500 nm.",
@@ -211,20 +211,16 @@
   ],
   "quadro": [
    {
-    "linha": "d/λ = (16 × 10⁻⁶)/(500 × 10⁻⁹) = 32",
-    "nota": "razão adimensional"
+    "linha": "m = 32 × sen θ",
+    "nota": "condição de máximo"
    },
    {
-    "linha": "m = (d/λ) · sen θ",
-    "nota": "o λ passa dividindo"
+    "linha": "m = 16",
+    "nota": "borda da faixa, 30°"
    },
    {
-    "linha": "m ≤ 32 × 0,5 = 16",
-    "nota": "sen 30° = 0,5"
-   },
-   {
-    "linha": "−16 ≤ m ≤ 16 → 16 + 1 + 16 = 33",
-    "nota": "alternativa E"
+    "linha": "16 + 1 + 16 = 33",
+    "nota": "dois lados e o central"
    }
   ],
   "visual": null,
@@ -242,7 +238,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P45b00767": {
   "n": "8",
@@ -286,39 +286,45 @@
    "pista": "Escreva a fórmula da frequência da corda e veja onde entra cada grandeza citada; cuidado com a raiz.",
    "passos": [
     {
-     "faz": "Julgue I (corda mais fina)",
-     "conta": "mais fina → μ menor → √(T/μ) maior → f maior: V",
-     "porque": "Com a mesma tensão e o mesmo comprimento, menos massa por metro deixa a onda mais rápida e a nota mais aguda.",
+     "faz": "Escreva a frequência da corda",
+     "conta": "f = v/(2L) | v = √(T/μ) | f = (1/(2L)) × √(T/μ)",
+     "porque": "A corda presa nas pontas forma um arco, meia onda, então λ = 2L e f = v/(2L). A velocidade da onda na corda depende da tensão T e de μ, a massa por metro.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Julgue a I",
+     "conta": "μ menor: f maior | I: corda fina soa mais aguda: verdadeira",
+     "porque": "Corda mais fina tem menos massa por metro. Como μ está embaixo na fração, a frequência sobe.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue II (tensão 1% maior)",
-     "conta": "f ∝ √T → √1,01 ≈ 1,005 → f sobe ≈ 0,5%: F",
-     "porque": "A tensão está dentro da raiz quadrada: 1% a mais de tensão dá só cerca de metade disso na frequência.",
+     "faz": "Julgue a II",
+     "conta": "√1,01 ≈ 1,005 | II: diz que a frequência sobe 1,00%: falsa",
+     "porque": "Tensão 1% maior é T multiplicada por 1,01. Como T está dentro da raiz, a frequência é multiplicada por √1,01: sobe só 0,5%.",
      "tipo": "calcular"
     },
     {
-     "faz": "Julgue III e IV",
-     "conta": "III: materiais diferentes → harmônicos diferentes → timbres distintos: V | IV: L menor → f maior → λ_som = v_ar/f menor: V",
-     "porque": "Mesma nota não quer dizer mesmo timbre. E encurtar a corda sobe a frequência; no ar, com v fixa, o comprimento de onda do som cai.",
+     "faz": "Julgue a III",
+     "conta": "III: nylon e aço têm timbres diferentes: verdadeira",
+     "porque": "Junto com a nota principal, a corda emite outras frequências (harmônicos). A mistura muda com o material, e é ela que dá o timbre, o som próprio de cada corda.",
      "tipo": "comparar"
     },
     {
-     "faz": "Monte a sequência",
-     "conta": "I V | II F | III V | IV V → V F V V",
-     "porque": "É a alternativa C.",
+     "faz": "Julgue a IV",
+     "conta": "L menor: f maior | λ = v/f: f maior, λ menor | IV: verdadeira",
+     "porque": "O dedo encurta a parte que vibra, e a frequência sobe. No ar a velocidade do som não muda, então o comprimento de onda do som cai. A ordem V F V V é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — V F V V.",
    "checagem": "Teste numérico de II: T = 100 N dá √100 = 10; T = 101 N dá √101 ≈ 10,05, um aumento de 0,5%. Para a frequência subir 1%, a tensão teria de subir cerca de 2% (1,01² ≈ 1,0201).",
    "erradas": {
-    "A": "V V V V considera II verdadeira; mas f ∝ √T, e 1% a mais de tensão sobe f só cerca de 0,5%.",
-    "B": "F V V V erra em I e em II: corda mais fina tem μ menor e soa mais aguda, e a frequência cresce com a raiz da tensão, não na mesma proporção.",
-    "D": "V V F V erra em II e em III: nylon e aço na mesma nota têm harmônicos diferentes, logo timbres distintos.",
-    "E": "V V V F erra em II e em IV: pressionar encurta a corda, a frequência sobe e, no ar, o comprimento de onda do som diminui."
+    "A": "Quem marca A aceita a II por achar que tensão e frequência sobem juntas na mesma proporção. A tensão está dentro da raiz: √1,01 ≈ 1,005, só 0,5% a mais.",
+    "B": "Quem marca B acha que corda fina soa mais grave e que a frequência sobe na mesma proporção da tensão. Corda fina tem menos massa por metro e soa mais aguda (I é V); a II é F.",
+    "D": "Quem marca D acha que a mesma nota soa igual em qualquer corda, e aceita a II. A mistura de harmônicos muda do nylon para o aço (III é V); a II é F.",
+    "E": "Quem marca E acerta que a frequência sobe, mas acha que o comprimento de onda sobe junto. Com a velocidade do som fixa, λ = v/f diminui (IV é V). E aceita a II, falsa."
    },
-   "armadilha": "Tratar a frequência como proporcional à tensão: ela é proporcional à raiz da tensão.",
+   "armadilha": "Tratar a frequência como proporcional à tensão e aceitar a II: leva à A (V V V V). A tensão está dentro da raiz: 1% a mais nela dá só 0,5% na frequência.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar quatro afirmações sobre como o violão gera sons.",
@@ -334,24 +340,48 @@
   ],
   "quadro": [
    {
-    "linha": "f = (1/(2L)) · √(T/μ)",
-    "nota": "frequência fundamental da corda"
+    "linha": "f = v/(2L)",
+    "nota": "escreva a frequência da corda"
    },
    {
-    "linha": "I: μ ↓ → f ↑ → V",
-    "nota": "corda fina mais aguda"
+    "linha": "v = √(T/μ)",
+    "nota": "escreva a frequência da corda"
    },
    {
-    "linha": "II: √1,01 ≈ 1,005 → F",
-    "nota": "só 0,5% a mais"
+    "linha": "f = (1/(2L)) × √(T/μ)",
+    "nota": "escreva a frequência da corda"
    },
    {
-    "linha": "III: V | IV: L ↓ → f ↑ → λ ↓ → V",
-    "nota": "timbre e dedo no braço"
+    "linha": "μ menor: f maior",
+    "nota": "julgue a I"
    },
    {
-    "linha": "V F V V",
-    "nota": "alternativa C"
+    "linha": "I: corda fina soa mais aguda: verdadeira",
+    "nota": "julgue a I"
+   },
+   {
+    "linha": "√1,01 ≈ 1,005",
+    "nota": "julgue a II"
+   },
+   {
+    "linha": "II: diz que a frequência sobe 1,00%: falsa",
+    "nota": "julgue a II"
+   },
+   {
+    "linha": "III: nylon e aço têm timbres diferentes: verdadeira",
+    "nota": "julgue a III"
+   },
+   {
+    "linha": "L menor: f maior",
+    "nota": "julgue a IV"
+   },
+   {
+    "linha": "λ = v/f: f maior, λ menor",
+    "nota": "julgue a IV"
+   },
+   {
+    "linha": "IV: verdadeira",
+    "nota": "julgue a IV"
    }
   ],
   "visual": null,
@@ -364,7 +394,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pecbdc26a": {
   "n": "15",
@@ -1155,7 +1188,7 @@
    "antes": {
     "texto": "O comportamento da lente depende do índice dela comparado ao do meio. Aqui a lente (1,2) é menos refringente que a água (1,3), então o fator (n_lente/n_meio − 1) fica negativo: a biconvexa vira divergente. Lente divergente com objeto real sempre dá imagem virtual, direita e menor. Falta só conferir os números da afirmativa III.",
     "formulas": [
-     "1/f = (n_lente/n_meio − 1) · (1/R₁ + 1/R₂) (biconvexa)",
+     "1/f = (n_lente/n_meio − 1) × (1/R₁ + 1/R₂) (biconvexa)",
      "Gauss: 1/f = 1/p + 1/p'",
      "aumento: A = −p'/p"
     ],
@@ -1181,33 +1214,33 @@
    "pista": "Antes de qualquer conta, compare o índice da lente com o da água.",
    "passos": [
     {
-     "faz": "Calcule a vergência",
-     "conta": "1/f = (1,2/1,3 − 1)(1/5 + 1/2) = (−1/13)(7/10) → f ≈ −18,6 cm",
-     "porque": "O fator negativo, vindo do índice relativo menor que 1, torna a lente divergente.",
+     "faz": "Calcule a distância focal",
+     "conta": "1/f = (n_lente/n_meio − 1) × (1/R₁ + 1/R₂) → 1/f = (1,2/1,3 − 1) × (1/5 + 1/2) → 1/f = (−1/13) × (7/10) → 1/f = −7/130 → f ≈ −18,6 cm",
+     "porque": "É a equação dos fabricantes de lentes: usa os índices de refração (n) e os raios das faces (R), todos do enunciado. O meio é a água. Na biconvexa, os dois raios entram positivos.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue I e II",
-     "conta": "lente divergente + objeto real → imagem virtual: I falsa, II verdadeira",
-     "porque": "Divergente nunca forma imagem real de objeto real.",
+     "conta": "f negativo: lente divergente",
+     "porque": "Lente divergente com objeto real só forma imagem virtual. I diz convergente e imagem real: falsa. II diz divergente e imagem virtual: verdadeira.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Calcule a imagem para III",
-     "conta": "1/p' = 1/f − 1/p = −0,0538 − 0,0100 → p' ≈ −15,7 cm",
-     "porque": "O objeto está a 1,0 m = 100 cm; p' negativo confirma a imagem virtual.",
+     "faz": "Ache a posição da imagem",
+     "conta": "1/f = 1/p + 1/p′ → 1/p′ = 1/f − 1/p → 1/p′ = −7/130 − 1/100 → 1/p′ ≈ −0,05385 − 0,01 → 1/p′ ≈ −0,06385 → p′ ≈ −15,66 cm",
+     "porque": "A equação de Gauss, 1/f = 1/p + 1/p′, liga a distância focal (f), a distância do objeto (p) e a da imagem (p′). O objeto está a p = 1,0 m = 100 cm. O sinal negativo confirma a imagem virtual.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a altura da imagem",
-     "conta": "A = −p'/p = 15,7/100 ≈ 0,157 → h' = 0,157 · 80 ≈ 12,5 cm",
-     "porque": "A imagem fica a 15,7 cm e tem 12,5 cm, não 31 cm e 25 cm: III falsa.",
+     "faz": "Ache a altura da imagem",
+     "conta": "h′/h = |p′|/p → h′ = 80 × 15,66/100 → h′ ≈ 12,5 cm",
+     "porque": "Os tamanhos seguem a razão das distâncias; o objeto tem h = 80 cm, e h′ é a altura da imagem. III diz 31 cm da lente e 25 cm de altura: falsa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "I F, II V, III F → alternativa B",
-     "porque": "Só a afirmativa II se sustenta.",
+     "faz": "Junte os julgamentos",
+     "conta": "I: F | II: V | III: F",
+     "porque": "A sequência é F V F: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1219,7 +1252,7 @@
     "D": "I e II não podem ser verdadeiras juntas: uma diz convergente, a outra divergente. A lente diverge, então I é falsa.",
     "E": "Acerta I e II, mas aceita III: a imagem fica a 15,7 cm da lente e tem 12,5 cm de altura, não 31 cm e 25 cm."
    },
-   "armadilha": "Biconvexa não é sempre convergente: dentro de um meio mais refringente que ela, a lente diverge.",
+   "armadilha": "Achar que toda lente biconvexa é convergente leva à alternativa A. Dentro da água, de índice maior (1,3) que o da lente (1,2), ela diverge.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar o tipo da lente, a natureza da imagem e a posição e altura da imagem.",
@@ -1235,20 +1268,32 @@
   ],
   "quadro": [
    {
-    "linha": "1/f = (1,2/1,3 − 1)(1/5 + 1/2)",
-    "nota": "fabricante com índice relativo"
+    "linha": "f ≈ −18,6 cm",
+    "nota": "equação dos fabricantes"
    },
    {
-    "linha": "1/f = (−1/13)(7/10) → f ≈ −18,6 cm",
-    "nota": "fator negativo: divergente"
+    "linha": "f negativo: lente divergente",
+    "nota": "I falsa, II verdadeira"
    },
    {
-    "linha": "1/p' = 1/f − 1/100 → p' ≈ −15,7 cm",
-    "nota": "Gauss, o 1/p passa subtraindo"
+    "linha": "p′ ≈ −15,66 cm",
+    "nota": "imagem virtual"
    },
    {
-    "linha": "h' = 80 · 15,7/100 ≈ 12,5 cm",
-    "nota": "aumento A = −p'/p"
+    "linha": "h′ ≈ 12,5 cm",
+    "nota": "III falsa"
+   },
+   {
+    "linha": "I: F",
+    "nota": "não é convergente"
+   },
+   {
+    "linha": "II: V",
+    "nota": "divergente, imagem virtual"
+   },
+   {
+    "linha": "III: F",
+    "nota": "valores não batem"
    }
   ],
   "visual": null,
@@ -1261,7 +1306,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Peb8bbfb7": {
   "n": "7",
@@ -1301,39 +1349,45 @@
    "pista": "Escreva a razão f′/f: a constante k e o 2π somem, e sobra uma potência de (1 + m/M).",
    "passos": [
     {
-     "faz": "Escreva a razão entre as frequências",
-     "conta": "f′/f = √(M/(M + m)) → f′/f = (1 + m/M)^(−1/2)",
-     "porque": "A mola não muda, então k e 2π cancelam na razão; só a massa fica, dentro da raiz e no denominador.",
+     "faz": "Escreva a frequência do massa-mola",
+     "conta": "f = (1/(2π)) × √(k/M) | f′ = (1/(2π)) × √(k/(M + m))",
+     "porque": "k é a constante da mola, que não muda. f′ é a frequência depois que a massa m é presa: massa maior, oscilação mais lenta.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Divida uma pela outra",
+     "conta": "f′/f = √(M/(M + m)) → f′/f = 1/√(1 + m/M) → f′/f = (1 + m/M)^(−1/2)",
+     "porque": "1/(2π) e k cancelam. Dividindo em cima e embaixo por M, sobra 1 + m/M. Raiz no denominador é expoente −1/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a aproximação do enunciado",
-     "conta": "(1 + m/M)^(−1/2) → 1 − m/(2M)",
-     "porque": "Δf pequeno significa m/M pequeno, e com n = −1/2 a potência vira 1 + n·x = 1 − m/(2M).",
+     "faz": "Use a aproximação do enunciado",
+     "conta": "f′/f ≈ 1 − m/(2M)",
+     "porque": "Na fórmula (1 + x)ⁿ ≈ 1 + n × x, x = m/M e n = −1/2. Ela vale porque a queda Δf é pequena, então m é pequena perto de M.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva Δf em função de f",
-     "conta": "f′ = f − f·m/(2M) → Δf = f − f′ → Δf = f·m/(2M)",
-     "porque": "A frequência nova perde exatamente a parcela f·m/(2M); essa parcela é a redução Δf.",
+     "faz": "Compare com a redução",
+     "conta": "f′/f = (f − Δf)/f → f′/f = 1 − Δf/f | Δf/f = m/(2M)",
+     "porque": "A nova frequência é f menos Δf. As duas formas de f′/f são iguais, então as partes subtraídas também são.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole f e marque",
-     "conta": "Δf = f·m/(2M) → f = 2M·Δf/m",
-     "porque": "O 2M que divide passa multiplicando e o m que multiplica passa dividindo.",
-     "tipo": "concluir"
+     "faz": "Isole f",
+     "conta": "Δf × 2M = f × m → f = (2 × M × Δf)/m",
+     "porque": "Multiplique em cruz e passe o m dividindo. É a alternativa E.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa E — f = 2MΔf/m.",
    "checagem": "Teste com números: M = 100, m = 1 e f = 1 Hz dão f′ = √(100/101) = 0,99504 Hz e Δf = 0,004963 Hz; então 2MΔf/m = 0,9926, praticamente o f = 1 Hz de partida. A unidade também fecha: kg · Hz/kg = Hz.",
    "erradas": {
-    "A": "Sai de usar f proporcional a 1/M² (quadrado no lugar da raiz): Δf/f = 2m/M dá f = MΔf/(2m). No teste com M = 100 e m = 1, daria 0,248 Hz, e não 1 Hz.",
-    "B": "Não confere: no teste com M = 100, m = 1 e f = 1 Hz, √2·MΔf/(2m) = 0,351 Hz. Nenhum √2 aparece, porque o expoente da massa é −1/2, que vira o fator 1/2.",
-    "C": "Sai de esquecer a raiz e usar f proporcional a 1/M: Δf/f = m/M dá f = MΔf/m. No teste daria 0,496 Hz, metade do valor certo.",
-    "D": "Não confere: no teste com M = 100, m = 1 e f = 1 Hz, √2·MΔf/m = 0,702 Hz. A raiz de 2 não sai da aproximação, que só produz o fator 1/2."
+    "A": "Sai de pôr o 2 do lado errado ao isolar f. De Δf/f = m/(2M), o 2M que divide passa multiplicando: f = 2MΔf/m.",
+    "B": "Não confere: nenhum √2 aparece na conta. A raiz da fórmula vira o expoente −1/2, e a aproximação o transforma em 1/2, não em raiz de 2. E o 2 fica em cima: f = 2MΔf/m.",
+    "C": "Sai de esquecer a raiz: com f proporcional a 1/massa, Δf/f = m/M e f = MΔf/m. Com a raiz, a queda é metade disso, m/(2M), e aparece o 2.",
+    "D": "Quem marca D põe a raiz no 2. A raiz era da massa e já virou o expoente −1/2; na aproximação ela dá o fator 1/2, sem raiz: f = 2MΔf/m."
    },
-   "armadilha": "Esquecer que f depende da raiz da massa: o expoente −1/2 é que gera o fator 2 da resposta.",
+   "armadilha": "Esquecer a raiz da fórmula leva à C. É o expoente −1/2 que faz a queda ser m/(2M) e põe o 2 na resposta.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência f, sabendo a pequena redução Δf causada pela massa m acrescentada a M.",
@@ -1349,24 +1403,20 @@
   ],
   "quadro": [
    {
-    "linha": "f′/f = √(M/(M + m))",
-    "nota": "k e 2π cancelam"
-   },
-   {
     "linha": "f′/f = (1 + m/M)^(−1/2)",
-    "nota": "raiz vira expoente −1/2"
+    "nota": "mesma mola"
    },
    {
     "linha": "f′/f ≈ 1 − m/(2M)",
-    "nota": "aproximação do enunciado, n = −1/2"
+    "nota": "aproximação do enunciado"
    },
    {
-    "linha": "Δf = f·m/(2M)",
-    "nota": "a parcela perdida é Δf"
+    "linha": "Δf/f = m/(2M)",
+    "nota": "redução da frequência"
    },
    {
-    "linha": "f = 2M·Δf/m",
-    "nota": "2M passa multiplicando, m passa dividindo"
+    "linha": "f = (2 × M × Δf)/m",
+    "nota": "isola f"
    }
   ],
   "visual": null,
@@ -1379,7 +1429,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0a80ed9f": {
   "n": "11",

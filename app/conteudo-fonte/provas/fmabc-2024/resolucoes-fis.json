@@ -704,33 +704,39 @@
    "pista": "A frequência depende de μ ou de √μ?",
    "passos": [
     {
-     "faz": "Relação",
-     "conta": "f = (1/(2L)) × √(T/μ) → f ∝ 1/√μ",
-     "porque": "T e L fixos.",
+     "faz": "Ache λ no modo fundamental",
+     "conta": "L = λ/2 → λ = 2L",
+     "porque": "Modo fundamental é o mais simples: a corda forma um arco só, como na figura. Um arco é meia onda. O comprimento L não muda, então λ também não.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a frequência",
+     "conta": "v = λ × f → f = v/λ → f₀ = v/(2L)",
+     "porque": "Em 1 s saem f ondas de comprimento λ, por isso v = λ × f. Com L fixo, a frequência acompanha a velocidade: metade da velocidade, metade da frequência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique",
-     "conta": "μ' = 4μ → √μ' = 2√μ → f = f₀/2",
-     "porque": "Raiz de 4 é 2.",
+     "faz": "Quadruplique a densidade",
+     "conta": "v = √(T/μ) → v₂ = √(T/(4μ)) → v₂ = (1/2) × √(T/μ) → v₂ = v/2",
+     "porque": "A fórmula da velocidade vem do enunciado. A tração T é a mesma e a densidade linear μ vira 4μ. A raiz de 4 é 2, e o 2 sai da raiz dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "f₀/2",
-     "porque": "É a alternativa D.",
+     "conta": "f₂ = v₂/(2L) → f₂ = (1/2) × v/(2L) → f₂ = f₀/2",
+     "porque": "Troque v₂ por metade de v. Sobra v/(2L), que é f₀: a frequência também cai à metade. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — f₀/2.",
    "checagem": "Pela velocidade: v' = √(T/(4μ)) = v/2; com o mesmo λ = 2L, f' = v'/(2L) = f₀/2.",
    "erradas": {
-    "A": "Sai de esquecer a raiz: tomar f proporcional a 1/μ dá f₀/4.",
-    "B": "Sai de inverter a relação: μ maior deixa a onda mais lenta e a frequência menor, não 2f₀.",
-    "C": "Sai de inverter a relação e esquecer a raiz: 4f₀.",
-    "E": "Não confere: f₀/8 exigiria μ 64 vezes maior."
+    "A": "Sai de esquecer a raiz: quem divide direto por 4 acha f₀/4. A densidade está dentro da raiz, e √4 = 2.",
+    "B": "Quem marca B acerta a raiz, mas acha que corda mais pesada vibra mais rápido. Ela é mais lenta: μ está embaixo na fração, e f cai para f₀/2.",
+    "C": "Junta dois enganos: acha que mais massa aumenta a frequência e esquece a raiz. O certo é dividir por √4 = 2.",
+    "E": "Quem marca E divide por 4 (sem a raiz) e ainda por 2, contando o 2 duas vezes. Só a raiz de 4 conta: f₀/2."
    },
-   "armadilha": "Esquecer a raiz quadrada da fórmula de Taylor.",
+   "armadilha": "Esquecer a raiz quadrada: densidade 4 vezes maior parece dar frequência 4 vezes menor, f₀/4, a alternativa A. Como √4 = 2, a frequência só cai à metade.",
    "alerta": "",
    "essencial": {
     "pede": "A nova frequência fundamental com μ quadruplicado.",
@@ -746,16 +752,20 @@
   ],
   "quadro": [
    {
-    "linha": "f ∝ 1/√μ",
-    "nota": "Taylor"
+    "linha": "λ = 2L",
+    "nota": "ache λ no modo fundamental"
    },
    {
-    "linha": "√(4μ) = 2√μ",
-    "nota": "raiz"
+    "linha": "f₀ = v/(2L)",
+    "nota": "escreva a frequência"
    },
    {
-    "linha": "f = f₀/2",
-    "nota": "D"
+    "linha": "v₂ = v/2",
+    "nota": "quadruplique a densidade"
+   },
+   {
+    "linha": "f₂ = f₀/2",
+    "nota": "conclua"
    }
   ],
   "visual": null,
@@ -768,7 +778,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P04a456aa": {
   "n": "60",
@@ -1061,38 +1074,32 @@
    "passos": [
     {
      "faz": "Iguale a força elétrica ao peso",
-     "conta": "k · Q²/d² = P → d² = k · Q²/P",
-     "porque": "A questão pede a distância em que a repulsão \"terá intensidade igual a P\"; isolar d² antes de substituir deixa a conta limpa.",
+     "conta": "F = (k × Q × Q)/d² | (k × Q²)/d² = P → d² = (k × Q²)/P",
+     "porque": "É a lei de Coulomb, a força entre duas cargas à distância d. A questão quer a distância em que ela é igual ao peso P. O d² passa multiplicando, e o P, dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "d² = (9 × 10⁹ · 1²)/625 → d² = 9 × 10⁹/625",
-     "porque": "Com Q = 1 C, o fator Q² vale 1 e sobra só k dividido pelo peso.",
+     "conta": "d² = (9 × 10⁹ × 1²)/625 → d² = 1,44 × 10⁷",
+     "porque": "k, Q = 1 C e P = 625 N vêm do enunciado. 9/625 = 0,0144.",
      "tipo": "calcular"
     },
     {
-     "faz": "Tire a raiz usando √10 = 3,1",
-     "conta": "d = √(90 × 10⁸)/25 → d = (3 · 3,1 · 10⁴)/25",
-     "porque": "9 × 10⁹ = 90 × 10⁸, e √90 = 3√10; o expoente par 10⁸ sai da raiz como 10⁴, e √625 = 25.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Faça a divisão e ligue à letra",
-     "conta": "d = 93000/25 → d = 3 720 m",
-     "porque": "3 × 3,1 × 10⁴ = 93 000; dividido por 25 dá 3 720 m, a alternativa A.",
+     "faz": "Tire a raiz",
+     "conta": "d = √(1,44 × 10⁶ × 10) → d = 1,2 × 10³ × √10 → d = 1 200 × 3,1 → d = 3 720 m",
+     "porque": "O expoente 7 é ímpar: separe um 10, que fica como √10. A raiz de 1,44 é 1,2, a de 10⁶ é 10³, e a prova dá √10 = 3,1. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — d = 3 720 m.",
    "checagem": "Volte com d = 3 720 m na lei de Coulomb: F = 9 × 10⁹/3 720² ≈ 650 N, perto dos 625 N (a diferença vem de arredondar √10 para 3,1). Nenhuma outra alternativa chega perto: com 1 200 m a força já seria 6 250 N.",
    "erradas": {
-    "B": "Não confere: com d = 1 440 m, F = 9 × 10⁹/1 440² ≈ 4 340 N, quase sete vezes o peso de 625 N.",
-    "C": "Não confere: com d = 2 250 m, F = 9 × 10⁹/2 250² ≈ 1 778 N, quase três vezes o peso.",
-    "D": "Não confere: com d = 3 360 m, F = 9 × 10⁹/3 360² ≈ 797 N, acima dos 625 N.",
-    "E": "Sai de tirar a raiz de 1,44 × 10⁶ em vez de 1,44 × 10⁷: d² = 9 × 10⁹/625 = 1,44 × 10⁷, e a raiz certa usa √10, não dá 1 200 m (que daria F = 6 250 N)."
+    "B": "Sai de achar os algarismos de d², 1,44, e não tirar a raiz. d² = 1,44 × 10⁷, e a raiz dá d = 1 200 × 3,1 = 3 720 m.",
+    "C": "2 250 m não confere: a essa distância a força seria (9 × 10⁹)/2 250² ≈ 1 778 N, quase três vezes o peso. É preciso afastar mais as pessoas.",
+    "D": "3 360 m não confere: a essa distância a força seria (9 × 10⁹)/3 360² ≈ 797 N, ainda maior que 625 N. Confira a conta final: 1 200 × 3,1 = 3 720.",
+    "E": "Sai de tirar a raiz de 1,44 × 10⁶ e esquecer o 10 que sobra: d² é 1,44 × 10⁷. Faltou multiplicar 1 200 por √10 = 3,1."
    },
-   "armadilha": "Tirar a raiz de uma potência de dez com expoente ímpar sem reescrevê-la: 10⁹ precisa virar 10 × 10⁸ para usar o √10 dado.",
+   "armadilha": "Tirar a raiz de 1,44 × 10⁷ como se o expoente fosse 6 dá 1 200 m e leva à E. O 10 que sobra sai como √10 = 3,1.",
    "alerta": "Com a raiz exata, d ≈ 3 795 m; o valor 3 720 m sai do arredondamento √10 = 3,1 que a própria prova manda usar.",
    "essencial": {
     "pede": "A distância em que a repulsão entre duas cargas de 1 C iguala um peso de 625 N.",
@@ -1108,24 +1115,16 @@
   ],
   "quadro": [
    {
-    "linha": "k · Q²/d² = P",
+    "linha": "d² = (k × Q²)/P",
     "nota": "força elétrica igual ao peso"
    },
    {
-    "linha": "d² = 9 × 10⁹/625",
-    "nota": "Q = 1 C, isolar d²"
+    "linha": "d² = 1,44 × 10⁷",
+    "nota": "Q = 1 C"
    },
    {
-    "linha": "d = √(90 × 10⁸)/25",
-    "nota": "10⁹ = 10 × 10⁸; √625 = 25"
-   },
-   {
-    "linha": "d = (3 · 3,1 · 10⁴)/25",
-    "nota": "√90 = 3√10 = 9,3"
-   },
-   {
-    "linha": "d = 93000/25 = 3 720 m",
-    "nota": "alternativa A"
+    "linha": "d = 3 720 m",
+    "nota": "√10 = 3,1"
    }
   ],
   "visual": null,
@@ -1138,6 +1137,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

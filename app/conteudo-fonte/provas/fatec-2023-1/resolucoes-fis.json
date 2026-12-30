@@ -227,7 +227,7 @@
    "antes": {
     "texto": "Onda de rádio no ar anda a cerca de 3,0 × 10⁸ m/s, e o enunciado dá o comprimento de onda: 22 m. A frequência sai direto de v = λ · f. O trabalho real é a potência de dez: o resultado vem em hertz e a pergunta quer em mega-hertz (10⁶ Hz). O intervalo de 0,1 ns é dado da questão 32 e não entra aqui.",
     "formulas": [
-     "v = λ · f, logo f = v ÷ λ",
+     "v = λ × f, logo f = v/λ",
      "1 MHz = 10⁶ Hz"
     ],
     "simbolos": [
@@ -248,43 +248,37 @@
    "pista": "Isole a frequência na fórmula do quadro e só depois pense na potência de dez do mega.",
    "passos": [
     {
-     "faz": "Separe os dados com unidade",
-     "conta": "v: 3,0 × 10⁸ m/s | λ: 22 m",
-     "porque": "Só a velocidade e o comprimento de onda entram; o tempo de 0,1 ns serve para a outra questão do mesmo texto.",
-     "tipo": "localizar"
-    },
-    {
      "faz": "Isole a frequência",
-     "conta": "v = λ · f → f = v/λ",
-     "porque": "O λ que multiplica a frequência passa para o outro lado dividindo.",
+     "conta": "v = λ × f → f = v/λ",
+     "porque": "A cada oscilação a onda anda um comprimento de onda (λ), e a frequência f é o número de oscilações por segundo: por isso v = λ × f. A fórmula está no quadro da prova. O λ que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "f = (3,0 × 10⁸)/22 → f ≈ 0,136 × 10⁸ Hz → f ≈ 13,6 × 10⁶ Hz",
-     "porque": "3/22 ≈ 0,136; reescrever com 10⁶ deixa o número pronto para virar mega.",
+     "conta": "f = (3,0 × 10⁸)/22 → f ≈ 0,136 × 10⁸ Hz",
+     "porque": "v = 3,0 × 10⁸ m/s está no texto e λ = 22 m, na pergunta. O 0,1 ns não entra: é da outra questão do texto. 3,0/22 ≈ 0,136.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe para MHz e marque",
-     "conta": "13,6 × 10⁶ Hz = 13,6 MHz → alternativa C",
-     "porque": "Mega vale 10⁶, então o fator 10⁶ vira o prefixo M.",
+     "faz": "Passe para MHz",
+     "conta": "f ≈ 0,136 × 10⁸ → f ≈ 13,6 × 10⁶ Hz → f ≈ 13,6 MHz",
+     "porque": "Mega (M) é 10⁶. De 10⁸ para 10⁶ a potência fica 100 vezes menor; então 0,136 fica 100 vezes maior. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — cerca de 13,6 MHz.",
-   "checagem": "Volte com a resposta: λ = v ÷ f = 3,0 × 10⁸ ÷ 13,6 × 10⁶ ≈ 22 m, o comprimento de onda dado. A ordem de grandeza também confere: dezenas de metros de λ correspondem a dezenas de MHz.",
+   "checagem": "Volte com a resposta: λ = v/f = (3,0 × 10⁸)/(13,6 × 10⁶) ≈ 22 m, o comprimento de onda dado. A ordem de grandeza também confere: dezenas de metros de λ correspondem a dezenas de MHz.",
    "erradas": {
     "A": "10,6 não confere: com f = 10,6 MHz, λ = (3,0 × 10⁸)/(10,6 × 10⁶) ≈ 28,3 m, e não 22 m.",
     "B": "11,5 não confere: com f = 11,5 MHz, λ = (3,0 × 10⁸)/(11,5 × 10⁶) ≈ 26,1 m, e não 22 m.",
-    "D": "15,5 não confere: com f = 15,5 MHz, λ = (3,0 × 10⁸)/(15,5 × 10⁶) ≈ 19,4 m, e não 22 m.",
+    "D": "Quem marca D arredonda 22 m para 20 m: (3,0 × 10⁸)/20 = 15 × 10⁶ Hz, perto de 15,5 MHz. As opções são próximas, então divida por 22: 13,6 MHz.",
     "E": "17,6 não confere: com f = 17,6 MHz, λ = (3,0 × 10⁸)/(17,6 × 10⁶) ≈ 17,0 m, e não 22 m."
    },
-   "armadilha": "Errar a potência de dez: 3/22 dá 0,136, e é preciso reescrever 0,136 × 10⁸ como 13,6 × 10⁶ para ler em MHz.",
+   "armadilha": "Arredondar 22 m para 20 m: (3,0 × 10⁸)/20 = 15 × 10⁶ Hz, 15 MHz, leva à alternativa D. As opções são próximas: divida por 22, 3,0/22 ≈ 0,136.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência, em MHz, de uma onda de rádio de 22 m de comprimento de onda.",
-    "chave": "f = v ÷ λ = 3,0 × 10⁸ ÷ 22 ≈ 13,6 × 10⁶ Hz = 13,6 MHz.",
+    "chave": "f = v/λ = (3,0 × 10⁸)/22 ≈ 13,6 × 10⁶ Hz = 13,6 MHz.",
     "cuidado": "Ajustar a potência de dez para 10⁶ antes de ler o valor em MHz."
    }
   },
@@ -296,16 +290,16 @@
   ],
   "quadro": [
    {
-    "linha": "v = λ · f → f = v/λ",
+    "linha": "v = λ × f → f = v/λ",
     "nota": "o λ passa dividindo"
    },
    {
-    "linha": "f = (3,0 × 10⁸)/22 ≈ 0,136 × 10⁸ Hz",
-    "nota": "substitui os valores"
+    "linha": "f = (3,0 × 10⁸)/22 → f ≈ 0,136 × 10⁸ Hz",
+    "nota": "v do texto e λ da pergunta"
    },
    {
-    "linha": "0,136 × 10⁸ Hz = 13,6 × 10⁶ Hz = 13,6 MHz",
-    "nota": "ajusta para 10⁶ e lê em mega"
+    "linha": "f ≈ 0,136 × 10⁸ → f ≈ 13,6 × 10⁶ Hz → f ≈ 13,6 MHz",
+    "nota": "mega é 10⁶"
    }
   ],
   "visual": null,
@@ -320,6 +314,7 @@
    "lote": "fis-0061"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

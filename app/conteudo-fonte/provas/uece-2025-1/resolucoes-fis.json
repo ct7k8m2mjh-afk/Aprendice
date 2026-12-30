@@ -724,21 +724,21 @@
    "pista": "Escreva o comprimento de cada trecho em função do ponto de entrada a.",
    "passos": [
     {
-     "faz": "Calcule a subida",
-     "conta": "do ponto (a; 0) até o cateto y = x: sobe a",
-     "porque": "O raio é vertical; encontra o cateto em (a; a).",
+     "faz": "Ache a subida até o primeiro cateto",
+     "conta": "tg 45° = subida/a → 1 = subida/a → subida = a",
+     "porque": "Chame de a a distância entre o ponto de entrada e a ponta mais próxima da hipotenusa. O raio entra perpendicular, então não desvia. No triângulo retângulo isósceles, cada cateto faz 45° com a hipotenusa; a tangente é o lado oposto (subida) dividido pelo vizinho (a), e tg 45° = 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a travessia",
-     "conta": "horizontal de (a; a) até o cateto y = L − x, em (L − a; a): L − 2a",
-     "porque": "Reflexão a 45° torna o raio horizontal.",
+     "faz": "Ache a travessia até o outro cateto",
+     "conta": "travessia = L − a − a → travessia = L − 2a",
+     "porque": "O raio bate no cateto a 45° da normal (a perpendicular ao cateto) e volta com o mesmo ângulo, do outro lado dela: gira 45° + 45° = 90° e segue paralelo à hipotenusa, na altura a. Nessa altura, o outro cateto também está a uma distância a da outra ponta. Desconte as duas pontas de L.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a descida e some",
-     "conta": "desce a → total = a + (L − 2a) + a = L",
-     "porque": "O ponto de entrada some da conta. É a alternativa C.",
+     "faz": "Some subida, travessia e descida",
+     "conta": "total = a + (L − 2a) + a → total = L",
+     "porque": "Na segunda reflexão o raio gira mais 90° e desce a mesma altura a. A soma pedida é a dos três trechos, e os a se cancelam: dá L para qualquer ponto de entrada. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -746,10 +746,10 @@
    "checagem": "Caso particular: raio entrando perto da borda (a quase 0): sobe quase nada, atravessa quase toda a hipotenusa (≈ L) e desce quase nada. Total ≈ L, confirmando.",
    "erradas": {
     "A": "Quem marca A usa a altura do prisma (L/2) na subida e na descida e ainda põe a travessia igual à hipotenusa inteira: L/2 + L + L/2 = 2L. Os trechos dependem um do outro: se sobe a, atravessa L − 2a.",
-    "B": "Não confere: o caminho interno é sempre L, para qualquer ponto de entrada; 1,5L exigiria trechos maiores que a própria hipotenusa.",
+    "B": "Quem marca B soma três trechos de L/2: subida, travessia e descida. Mas, se o raio sobe L/2, ele chega ao vértice e a travessia é zero: L/2 + 0 + L/2 = L.",
     "D": "Quem marca D mede só a subida do meio da hipotenusa até o vértice, a altura L/2 do prisma. Faltam a travessia horizontal e a descida depois das duas reflexões totais."
    },
-   "armadilha": "Achar que o caminho depende de onde o raio entra: a soma dá sempre L.",
+   "armadilha": "Somar a maior subida, a maior travessia e a maior descida, L/2 + L + L/2 = 2L (alternativa A). Elas não acontecem juntas: quanto mais o raio sobe, menos ele atravessa.",
    "alerta": "",
    "essencial": {
     "pede": "A soma das distâncias percorridas pelo raio dentro do prisma de reflexão total.",
@@ -765,20 +765,16 @@
   ],
   "quadro": [
    {
-    "linha": "subida: a",
-    "nota": "até o cateto"
+    "linha": "subida = a",
+    "nota": "até o primeiro cateto"
    },
    {
-    "linha": "travessia: L − 2a",
-    "nota": "horizontal"
+    "linha": "travessia = L − 2a",
+    "nota": "paralela à hipotenusa"
    },
    {
-    "linha": "descida: a",
-    "nota": "até a hipotenusa"
-   },
-   {
-    "linha": "total: L",
-    "nota": "C"
+    "linha": "total = a + (L − 2a) + a → total = L",
+    "nota": "soma com a descida"
    }
   ],
   "visual": null,
@@ -791,7 +787,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5986513c": {
   "n": "42",

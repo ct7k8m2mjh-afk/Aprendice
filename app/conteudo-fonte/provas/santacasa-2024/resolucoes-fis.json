@@ -687,33 +687,39 @@
    "pista": "Escreva a condição de reflexão total na segunda face e substitua o que já sabe da primeira face.",
    "passos": [
     {
-     "faz": "Escreva Snell na primeira face",
-     "conta": "n_S × sen r = n_R × sen δ = 2,50 × 0,60 = 1,50",
-     "porque": "O produto n × sen se conserva ao atravessar a lâmina.",
+     "faz": "Escreva a lei de Snell na entrada",
+     "conta": "n_R × sen δ = n_S × sen r",
+     "porque": "O raio passa do meio R para a lâmina S. Essa lei liga os ângulos com a normal (a perpendicular à face) ao índice de refração n (n = c/v: quantas vezes a luz é mais lenta ali que no vácuo). r é o ângulo dentro da lâmina.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ponha os valores",
+     "conta": "n_S × sen r = 2,50 × 0,60 = 1,50",
+     "porque": "O enunciado dá n_R = 2,50 e sen δ = 0,60. Não é preciso saber n_S nem r separados: basta o produto.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva a condição de reflexão total",
-     "conta": "n_T ≤ n_S × sen r = 1,50",
-     "porque": "Se n_T fosse maior, existiria ângulo de refração em T e a luz passaria.",
-     "tipo": "calcular"
+     "faz": "Escreva o caso limite na outra face",
+     "conta": "n_S × sen r = n_T × sen 90°",
+     "porque": "As faces são paralelas: o raio chega lá com o mesmo r. No limite da reflexão total, a luz sairia em T rente à face, a 90° da normal.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Conclua",
-     "conta": "n_T máximo = 1,50",
-     "porque": "É a alternativa D.",
+     "faz": "Ache o índice de T no limite",
+     "conta": "1,50 = n_T × 1 → n_T = 1,50",
+     "porque": "sen 90° = 1. Com n_T maior que 1,50, haveria um ângulo de saída e a luz passaria; com menor, o seno passaria de 1 e a reflexão é total. O máximo é 1,50: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 1,50.",
    "checagem": "Teste com n_T = 1,50: Snell na face S–T daria n_T × sen θ_T = 1,50, ou seja, sen θ_T = 1 e θ_T = 90°: é o caso limite. Para qualquer n_T menor, sen θ_T passaria de 1, impossível: reflexão total.",
    "erradas": {
-    "A": "Não confere: 1,37 também dá reflexão total (é menor que 1,50), mas não é o MÁXIMO.",
-    "B": "Sai de dividir em vez de multiplicar: 2,50/0,60 ≈ 4,17. O produto n × sen δ é que se conserva.",
-    "C": "Quem marca C soma os dados, 2,50 + 0,60 = 3,10, e acha que a reflexão total pede T de índice maior. É o contrário: ela só ocorre indo para índice menor. Acima de 1,50, a luz passa para T.",
-    "E": "Não confere: 1,23 também dá reflexão total, mas não é o máximo; o limite é 1,50."
+    "A": "Testa 1,37, vê que há reflexão total (é menor que 1,50) e para aí. A pergunta é o MAIOR valor que ainda serve: 1,50.",
+    "B": "Divide em vez de multiplicar: 2,50/0,60 ≈ 4,17. Na lei de Snell, o índice multiplica o seno: 2,50 × 0,60 = 1,50.",
+    "C": "Soma os dados, 2,50 + 0,60 = 3,10, e acha que a reflexão total pede T de índice maior. É o contrário: ela só ocorre indo para índice menor. Acima de 1,50, a luz passa para T.",
+    "E": "Escolhe o menor valor, porque índice pequeno em T facilita a reflexão total. Com 1,23 ela ocorre, mas a pergunta é o MÁXIMO: 1,50."
    },
-   "armadilha": "Achar que é preciso conhecer o índice de S: o produto n × sen se conserva entre as faces paralelas.",
+   "armadilha": "Ver que índice menor em T garante a reflexão total e marcar 1,23 (E) ou 1,37 (A). A pergunta é o maior valor que ainda serve: 1,50.",
    "alerta": "",
    "essencial": {
     "pede": "O maior índice de T para haver reflexão total na face S–T.",
@@ -729,16 +735,20 @@
   ],
   "quadro": [
    {
+    "linha": "n_R × sen δ = n_S × sen r",
+    "nota": "entrada na lâmina"
+   },
+   {
     "linha": "n_S × sen r = 2,50 × 0,60 = 1,50",
-    "nota": "Snell"
+    "nota": "valores"
    },
    {
-    "linha": "n_T ≤ 1,50",
-    "nota": "reflexão total"
+    "linha": "n_S × sen r = n_T × sen 90°",
+    "nota": "limite da reflexão total"
    },
    {
-    "linha": "máximo = 1,50",
-    "nota": "resultado"
+    "linha": "1,50 = n_T × 1 → n_T = 1,50",
+    "nota": "máximo"
    }
   ],
   "visual": null,
@@ -751,7 +761,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf87c0a2a": {
   "n": "68",
@@ -783,33 +796,33 @@
    "pista": "O som do carro fica mais agudo ou mais grave quando ele passa e se afasta?",
    "passos": [
     {
-     "faz": "Aproximação",
-     "conta": "ondas comprimidas → f′ maior",
-     "porque": "Mais agudo.",
-     "tipo": "localizar"
+     "faz": "Pense no carro chegando",
+     "conta": "aproxima: ondas mais juntas, frequência captada maior",
+     "porque": "Frequência é quantas ondas chegam por segundo. O carro anda atrás do próprio som: cada onda sai de mais perto do microfone, e elas chegam uma logo após a outra. O som fica mais agudo.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Afastamento",
-     "conta": "ondas espaçadas → f′ menor",
-     "porque": "Mais grave.",
-     "tipo": "localizar"
+     "faz": "Pense no carro indo embora",
+     "conta": "afasta: ondas mais espaçadas, frequência captada menor",
+     "porque": "Agora cada onda sai de mais longe que a anterior e demora mais a chegar. Chegam menos ondas por segundo: som mais grave. É o efeito Doppler.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Conclua",
+     "faz": "Junte na ordem pedida",
      "conta": "maior e menor",
-     "porque": "É a alternativa C.",
+     "porque": "A pergunta quer primeiro a aproximação, depois o afastamento. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — maior e menor.",
    "checagem": "Pela fórmula com observador parado: f′ = f × v/(v − v_f) na aproximação (denominador menor, f′ maior) e f′ = f × v/(v + v_f) no afastamento (f′ menor).",
    "erradas": {
-    "A": "Não confere: na aproximação a frequência captada já é maior, não igual; e no afastamento é menor.",
+    "A": "Quem marca A toma o som da chegada como o próprio som do motor e acha que ele sobe quando o carro sai. Na chegada a frequência captada já é maior; na saída ela é menor.",
     "B": "Quem marca B nota só a queda do som quando o carro passa e toma o som da chegada como o próprio som do motor. Na aproximação a frequência captada já é maior que a emitida.",
-    "D": "Não confere: na aproximação a frequência captada é maior, e no afastamento também muda (fica menor), não fica igual.",
-    "E": "Sai de inverter o efeito: aproximação dá frequência maior, afastamento menor."
+    "D": "Quem marca D acha que o carro só altera o som quando chega, e ainda para menos. Na aproximação a frequência captada é maior, e no afastamento ela também muda: fica menor.",
+    "E": "Quem marca E inverte o efeito: associa a chegada a som grave e a saída a som agudo. Chegando, as ondas se juntam (frequência maior); saindo, se espaçam (menor)."
    },
-   "armadilha": "Inverter o efeito Doppler.",
+   "armadilha": "Achar que na chegada se ouve o som “normal” do motor leva à B. A frequência captada já é maior que a emitida enquanto o carro se aproxima.",
    "alerta": "",
    "essencial": {
     "pede": "As frequências captadas na aproximação e no afastamento.",
@@ -825,16 +838,12 @@
   ],
   "quadro": [
    {
-    "linha": "aproxima → f′ > f",
-    "nota": "maior"
+    "linha": "aproxima: ondas mais juntas, frequência captada maior",
+    "nota": "mais agudo"
    },
    {
-    "linha": "afasta → f′ < f",
-    "nota": "menor"
-   },
-   {
-    "linha": "C",
-    "nota": "conclusão"
+    "linha": "afasta: ondas mais espaçadas, frequência captada menor",
+    "nota": "mais grave"
    }
   ],
   "visual": null,
@@ -847,7 +856,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pecf09afb": {
   "n": "69",

@@ -1,24 +1,28 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
-import { useIndiceRevisao, type MateriaCarregada, type MateriaRevisao } from '../dados/conteudo';
-import { DATAS_PROVA, type StatusData } from '../dados/datasProvas';
-import { createPortal } from 'react-dom';
-import { atualiza, pegaEstado, useEstado } from '../estado/loja';
-import { EscolhaProvas } from './EscolhaProvas';
+import { useConteudoMaterias, useIndiceRevisao, type MateriaCarregada, type MateriaRevisao } from '../dados/conteudo';
+import { useEstado } from '../estado/loja';
 import { Icone } from '../ui/Icone';
-import { DataProvaNoLugar } from '../ui/DataProvaNoLugar';
-import { EscritaSimulado } from '../ui/EscritaSimulado';
-import { AnosDaProva } from '../ui/AnosDaProva';
-import { agendaDe, DIA, diaDaData, diasEntre, emNDias, filaDe, iniDia, type Agenda } from '../logica/revisao';
+import { agendaDe, DIA, emNDias, filaDe, iniDia, type Agenda } from '../logica/revisao';
 import { minutosDe, segPorQuestao } from '../logica/hoje';
 import { useIndiceProvas } from '../dados/provasCompletas';
 import { filaRetirada, progressoEscada, questoesVencidas, atividadeRecente, semana } from '../logica/estatisticas';
-import { desempenhoPeriodo, diasDeConstancia } from '../logica/inicio';
+import { desempenhoPeriodo, diasDeConstancia, ondeParouLeve, preparacao } from '../logica/inicio';
+import { destinoDaRevisao } from '../logica/planoEstudos';
+import { catalogoDaQuestao } from '../dados/provas';
 import { metaDoDia } from '../logica/perfil';
 export { metaDoDia };
 import { MATERIAS_ATIVAS } from '../dados/materias';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { nomeProva } from '../ui/revisao/AgendaRevisao';
+import { CartaoProva, useProvaAberta } from '../ui/inicio/CartaoProva';
+import { BoasVindas, Continuar } from '../ui/inicio/Continuar';
+import { FlashcardsInicio } from '../ui/inicio/FlashcardsInicio';
+import { MetaSemana } from '../ui/inicio/MetaSemana';
+import { movimentoReduzido } from '../ui/inicio/pecas';
+import { PistaResultados } from '../ui/inicio/PistaResultados';
+import { PlanoEstudos } from '../ui/inicio/PlanoEstudos';
+import { Preparacao } from '../ui/inicio/Preparacao';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
 import { filtraRegiao, soDaRegiao } from '../logica/regiao';
 import { estadoMateriaVazio, type Estado, type EstadoMateria } from '../estado/tipos';
@@ -42,131 +46,7 @@ export function ondeParou(todas: MateriaCarregada[], e: Estado) {
   return { m: mc.id, q, prox, escada, mod, sub, prog: progressoEscada(escada, s) };
 }
 
-const DIA_MES = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' });
-const DATA_CURTA = (t: number) => DIA_MES.format(t).replace(' de ', ' ').replace(/\.$/, '') + '.';
 const SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-
-/** Data da prova para o ingresso: a do aluno (perfil) vale acima da tabela; só datas depois de hoje. */
-function dataDaProva(id: string, e: Estado, agora: number): { dia: number; status: StatusData | 'sua'; rotulo: string; edicao: string } | null {
-  const hoje = iniDia(agora);
-  const doAluno = diaDaData(e.perfil?.datasProva?.[id]);
-  const tab = DATAS_PROVA[id];
-  if (doAluno != null && doAluno >= hoje) return { dia: doAluno, status: 'sua', rotulo: DIA_MES.format(doAluno), edicao: tab && diaDaData(tab.dia) === doAluno ? tab.edicao : nomeProva(id) };
-  const d = tab ? diaDaData(tab.dia) : null;
-  if (tab && d != null && d >= hoje) return { dia: d, status: tab.status, rotulo: tab.rotulo, edicao: tab.edicao };
-  return null;
-}
-
-/** Janela (não ocupa a tela inteira) para o aluno marcar as provas que vai fazer; cada marca já vale no perfil. */
-function JanelaProvas({ e, aoFechar }: { e: Estado; aoFechar: () => void }) {
-  const valor = e.perfil?.provasAlvo || [];
-  const muda = (v: string[]) => atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, provasAlvo: v } } : x));
-  // fechar (Esc, X ou clique fora) com nenhuma prova marcada devolve as provas de quando a janela abriu,
-  // como o "Pronto", que fica bloqueado sem prova (revisão funcional de 15/12/2026)
-  const inicial = useRef(valor);
-  const fecha = useRef(aoFechar);
-  fecha.current = () => {
-    if (!(pegaEstado().perfil?.provasAlvo || []).length && inicial.current.length) muda(inicial.current);
-    aoFechar();
-  };
-  useEffect(() => {
-    const tecla = (ev: KeyboardEvent) => { if (ev.key === 'Escape') fecha.current(); };
-    window.addEventListener('keydown', tecla);
-    return () => window.removeEventListener('keydown', tecla);
-  }, []);
-  // vai para o fim da página: dentro do Início, os blocos de cima cobririam a janela
-  return createPortal(
-    <div className="veu" onMouseDown={(ev) => { if (ev.target === ev.currentTarget) fecha.current(); }}>
-      <div className="janela in2-janela" role="dialog" aria-modal="true" aria-labelledby="in2-jan-tit">
-        <div className="cab">
-          <h2 id="in2-jan-tit">Provas que você vai fazer</h2>
-          <button className="btn-ic" onClick={() => fecha.current()} aria-label="Fechar"><Icone nome="fechar" /></button>
-        </div>
-        <div className="corpo"><EscolhaProvas valor={valor} aoMudar={muda} /></div>
-        <div className="in2-jan-pe"><button type="button" className="btn" onClick={aoFechar} disabled={!valor.length}>Pronto</button></div>
-      </div>
-    </div>,
-    document.body,
-  );
-}
-
-const CHAVE_ABA = 'aprendice.inicio.aba';
-/** Abas de pasta com as provas do aluno, unidas ao ingresso da prova aberta. */
-function ProvaEmDestaque({ e }: { e: Estado }) {
-  const indice = useIndiceProvas();
-  const agora = Date.now();
-  const alvos = e.perfil?.provasAlvo?.length ? e.perfil.provasAlvo : ['enem'];
-  // a aba escolhida sobrevive ao Voltar do navegador (revisão funcional de 15/12/2026): fica guardada nesta aba do navegador
-  const [aberta, setAbertaJa] = useState<string>(() => { try { return sessionStorage.getItem(CHAVE_ABA) || alvos[0]; } catch { return alvos[0]; } });
-  const setAberta = (p: string) => { setAbertaJa(p); try { sessionStorage.setItem(CHAVE_ABA, p); } catch { /* sem armazenamento */ } };
-  const [janela, setJanela] = useState(false);
-  const id = alvos.includes(aberta) ? aberta : alvos[0];
-  const nome = nomeProva(id);
-  const data = dataDaProva(id, e, agora);
-  const titulo = data?.edicao || nome;
-  const ano = /\s(\d{4})$/.exec(titulo);
-  // anos de provas anteriores desta prova, cada um abre o simulado daquele ano (dono, 03/12/2026: no lugar de "Treinar só")
-  const edicoes = (indice || []).filter((x) => x.catalogoId === id).sort((a, b) => b.ano.localeCompare(a.ano) || a.fase.localeCompare(b.fase));
-  const dias = data ? diasEntre(agora, data.dia) : null;
-  const semanas = dias != null && dias > 21;
-  // setas trocam de aba e levam o foco junto (padrão de abas do WAI-ARIA)
-  const teclaAba = (ev: React.KeyboardEvent) => {
-    const k = alvos.indexOf(id);
-    const novo = ev.key === 'ArrowRight' ? (k + 1) % alvos.length : ev.key === 'ArrowLeft' ? (k - 1 + alvos.length) % alvos.length
-      : ev.key === 'Home' ? 0 : ev.key === 'End' ? alvos.length - 1 : null;
-    if (novo == null) return;
-    ev.preventDefault();
-    setAberta(alvos[novo]);
-    requestAnimationFrame(() => document.getElementById(`in2-aba-${alvos[novo]}`)?.focus());
-  };
-  return (
-    <div className="in2-pasta">
-      {/* abas de verdade para o leitor de tela e o teclado (setas, Home, End); o "+" fica fora da lista de abas */}
-      <div className="in2-abas">
-        <div className="in2-abas-l" role="tablist" aria-label="Suas provas" onKeyDown={teclaAba}>
-          {alvos.map((p) => {
-            const d = dataDaProva(p, e, agora);
-            return (
-              <button key={p} id={`in2-aba-${p}`} type="button" role="tab" aria-selected={p === id} aria-controls="in2-ingresso" tabIndex={p === id ? 0 : -1}
-                className={'in2-aba' + (p === id ? ' on' : '')} onClick={() => setAberta(p)}>
-                {nomeProva(p)}{d && d.status !== 'prevista' && <small>{DATA_CURTA(d.dia)}</small>}
-              </button>
-            );
-          })}
-        </div>
-        <button type="button" className="in2-aba mais" aria-label="Adicionar ou trocar provas" aria-haspopup="dialog" onClick={() => setJanela(true)}>+</button>
-      </div>
-      {janela && <JanelaProvas e={e} aoFechar={() => setJanela(false)} />}
-      <section id="in2-ingresso" className="in2-ingresso" role="tabpanel" aria-labelledby={`in2-aba-${id}`}>
-        <div className="in2-ing-a">
-          <span className="in2-olho">Sua prova</span>
-          <h1>{ano ? <>{titulo.slice(0, ano.index)} <span>{ano[1]}</span></> : titulo}</h1>
-          {edicoes.length > 0 ? (<>
-            {/* chamada escrita à mão, que se escreve ao abrir (dono, 03/12/2026: "texto animado e diferente") */}
-            <p className="in2-chamada"><span className="in2-escrita"><span className="sr">Faça um simulado</span><EscritaSimulado /></span><svg className="in2-seta" viewBox="0 0 66 56" aria-hidden><path d="M4 8 C 30 2, 52 12, 50 44" /><path d="M40 36 L 50 46 L 58 34" /></svg></p>
-            <AnosDaProva key={id} edicoes={edicoes} rotulo={`Anos das provas anteriores ${id === 'enem' ? 'do ENEM' : `da ${nome}`}`} />
-          </>) : (
-            <div className="in2-acoes"><Link to={`/provas/${id}`} className="in2-btn p">Ver a prova</Link><Link to="/simulados" className="in2-btn s">Simulado</Link></div>
-          )}
-        </div>
-        <div className="in2-ing-b">
-          {data && dias != null ? (<>
-            <div>
-              <span className="in2-k">{dias === 0 ? 'a prova é' : semanas ? 'faltam cerca de' : dias === 1 ? 'falta' : 'faltam'}</span>
-              <div className="in2-cont"><b className="num">{dias === 0 ? 'hoje' : semanas ? Math.round(dias / 7) : dias}</b>{dias > 0 && <span className="in2-u">{semanas ? 'semanas' : dias === 1 ? 'dia' : 'dias'}</span>}</div>
-            </div>
-            {data.status === 'sua'
-              ? <DataProvaNoLugar id={id} valor={e.perfil?.datasProva?.[id]} className="in2-sel in2-link" rotuloAcessivel={`Trocar a data da prova ${nome}`} rotulo={<><i className="cheio" />sua data: {data.rotulo}</>} />
-              : <span className="in2-sel"><i className={data.status === 'prevista' ? '' : 'cheio'} />{data.status === 'prevista' ? 'previsto' : 'oficial'}: {data.rotulo}</span>}
-          </>) : (<>
-            <div><span className="in2-k">data da prova</span><div className="in2-cont"><b className="in2-sem">a definir</b></div></div>
-            <DataProvaNoLugar id={id} className="in2-sel in2-link" rotuloAcessivel={`Informar a data da prova ${nome}`} rotulo="Informar a data" />
-          </>)}
-        </div>
-      </section>
-    </div>
-  );
-}
 
 /** Revisão de cada um dos próximos 7 dias, pela MESMA conta da tela Revisão (filtro de região do aluno; pedido do dono,
  *  09/11/2026): hoje = as vencidas que "Revisar agora" abre; os outros dias = as que voltam naquele dia. */
@@ -320,16 +200,74 @@ export function RevisarHoje() {
   return <Navigate replace to="/" />;
 }
 
+/** Leva a tela até um bloco do Início (suave, a não ser com "reduzir movimento") e põe o foco no que o aluno vai usar. */
+function levaAte(bloco: string, foco: string) {
+  const el = document.querySelector<HTMLElement>(bloco);
+  if (!el) return;
+  el.scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'center' });
+  el.querySelector<HTMLElement>(foco)?.focus({ preventScroll: true });
+}
+
+/**
+ * Início (Aaron, 24/12/2026: a tela da proposta "Cartões", com todos os botões ligados ao site). De cima para baixo:
+ * o cartão da prova (anos, data, inscrição), as boas-vindas ou "Continue de onde parou", o plano de estudos do dia,
+ * Flashcards e Meta da semana, Meus resultados e Sua preparação. No fim continuam a Revisão de hoje e Seu desempenho,
+ * como eram (nada some do site). Os estilos novos estão em estilo/inicio3.css e só valem com a classe `ini3` na
+ * raiz da página, posta enquanto o Início está aberto.
+ */
 export function Inicio() {
   useTitulo('Início');
   const e = useEstado();
-  // índice leve (07/12/2026): a revisão do Início não precisa do banco inteiro das 9 matérias
+  // índice leve (07/12/2026): o Início não precisa do banco inteiro das 9 matérias
   const todas = useIndiceRevisao();
-  if (!todas) return <div className="conteudo"><Carregando /></div>;
+  // temas e flashcards das 9 matérias (materia.json): chegam depois, sem segurar a tela
+  const conteudos = useConteudoMaterias();
+  const indice = useIndiceProvas();
+  const alvos = e.perfil?.provasAlvo || [];
+  const [aberta, setAberta] = useProvaAberta(alvos);
+  const conj = regiaoDoEstado(e).conj;
+  const chaveRegiao = conj ? [...conj].join(',') : '';
+  const onde = useMemo(() => (todas ? ondeParouLeve(todas, e, (l) => filtraRegiao(l, conj).l) : null), [todas, e.materias, chaveRegiao]); // eslint-disable-line react-hooks/exhaustive-deps
+  const prep = useMemo(() => (todas ? preparacao(todas, e, aberta ? (q) => catalogoDaQuestao(q) === aberta : null, (l) => soDaRegiao(l, conj)) : null), [todas, e.materias, aberta, chaveRegiao]); // eslint-disable-line react-hooks/exhaustive-deps
+  const revisao = useMemo(() => {
+    if (!todas) return { n: 0, destino: '/revisao' };
+    const agora = Date.now();
+    const fila = semanaDeRevisao(todas, e, agora, agendaDe(e, agora))[0].n;
+    const n = sessaoDeHoje(fila, e.perfil?.meta, semana(e, agora).hoje);
+    return { n, destino: destinoDaRevisao(n, fila) };
+  }, [todas, e]);
+  // os estilos do Início novo só valem enquanto ele está aberto
+  const novo = !!todas && !onde;
+  useLayoutEffect(() => {
+    const r = document.documentElement;
+    r.classList.add('ini3');
+    return () => { r.classList.remove('ini3'); delete r.dataset.inicioAluno; };
+  }, []);
+  useLayoutEffect(() => { document.documentElement.dataset.inicioAluno = novo ? 'novo' : 'ativo'; }, [novo]);
+  const [pronto, setPronto] = useState(false);
+  useEffect(() => { const q = requestAnimationFrame(() => setPronto(true)); return () => cancelAnimationFrame(q); }, []);
+  // os blocos do Início ficam a 22 px um do outro (medida da proposta), sem ir para as linhas do caderno (ui/gradeTexto.ts)
+  const semGrade = (el: HTMLDivElement | null) => { if (el) for (const f of Array.from(el.children)) f.setAttribute('data-gt-livre', ''); };
+  if (!todas || !prep) return <div className="conteudo"><Carregando /></div>;
+  const temPlano = !!e.planoEstudos?.itens.length && e.planoEstudos.dia === iniDia(Date.now());
   return (
-    <div className="conteudo inicio-novo in2">
-      <div className="in2-fundo" aria-hidden><i /></div>
-      <ProvaEmDestaque e={e} />
+    <div className={'conteudo inicio-novo in2 pz nv' + (pronto ? ' pz-pronto' : '')} data-plano="vitrine" data-op="b" ref={semGrade}>
+      <CartaoProva e={e} id={aberta} alvos={alvos} aoAbrir={setAberta} indice={indice} />
+      {onde
+        ? <Continuar onde={onde} conteudo={conteudos?.[onde.m]} />
+        : <BoasVindas comBotao={!temPlano} aoEscolher={() => levaAte('[data-bloco="plano"]', '.s9-m[data-mat], .bp-p[aria-current="true"] .pz-tecla')} />}
+      <div className="op" id="op" data-op="b">
+        <PlanoEstudos e={e} todas={todas} conteudos={conteudos} revisao={revisao} />
+        <div className="op-sec r15-duo r15-l1">
+          <FlashcardsInicio e={e} conteudos={conteudos} />
+          <MetaSemana e={e} />
+        </div>
+        <div className="op-sec r15-duo r15-l2">
+          <PistaResultados e={e} prova={aberta ? nomeProva(aberta) : null} />
+          <Preparacao prep={prep} prova={aberta} aoEscolherProva={() => levaAte('.in2-pasta', '#sp18-campo')} />
+        </div>
+      </div>
+      {/* os dois blocos de antes continuam no fim da tela (Aaron, 24/12/2026: nada some do site) */}
       <RevisaoDeHoje todas={todas} e={e} />
       <DesempenhoGeral e={e} />
     </div>

@@ -1325,9 +1325,10 @@
    "antes": {
     "texto": "O marinheiro vê o submarino por um raio que vem da água e refrata na superfície. Pela figura, no ar esse raio desce 9 m enquanto avança 12 m, então dá para achar o ângulo e, por Snell, o ângulo na água; com 4 m de profundidade, isso localiza o submarino. A carga cai na água com aceleração constante dada por (peso − empuxo)/massa. O submarino percorre a distância até o ponto de impacto no mesmo tempo da queda.",
     "formulas": [
-     "n_ar · sen i = n_água · sen r",
-     "a = (P − E)/m, com E = d · V · g",
-     "Δy = a · t²/2; v = Δx/t"
+     "n_ar × sen i = n_água × sen r",
+     "a = (P − E)/m, com E = μ × V × g",
+     "h = (a × t²)/2",
+     "v = d/t"
     ],
     "simbolos": [
      [
@@ -1340,60 +1341,76 @@
      ],
      [
       "E",
-      "empuxo: d · V · g"
+      "empuxo: μ × V × g, com μ a massa específica da água"
      ],
      [
       "P",
-      "peso da carga: m · g"
+      "peso da carga: m × g"
      ],
      [
-      "v_sub",
+      "v",
       "velocidade do submarino"
+     ],
+     [
+      "d",
+      "distância que o submarino percorre"
      ]
     ]
    },
    "pista": "Use o triângulo do raio no ar (9 m por 12 m) para achar sen i; o submarino não está no prolongamento reto desse raio.",
    "passos": [
     {
-     "faz": "Ache o ângulo no ar e refrate",
-     "conta": "sen i = 12/15 = 0,8 → 1 · 0,8 = (4/3) · sen r → sen r = 0,6 → tg r = 0,6/0,8 = 3/4",
-     "porque": "No ar, catetos 12 m e 9 m dão hipotenusa 15 m; na água o raio se aproxima da normal.",
+     "faz": "Ache o ângulo do raio no ar",
+     "conta": "D² = 9² + 12² → D² = 225 → D = 15 m | sen i = 12/D → sen i = 12/15 → sen i = 0,8",
+     "porque": "Na figura, o raio que chega ao marinheiro forma no ar um triângulo com 9 m na vertical e 12 m na horizontal; D é a hipotenusa. O ângulo i é medido com a normal (a perpendicular à água, que é vertical). O seno é o lado oposto, de 12 m, dividido pela hipotenusa.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Aplique a lei de Snell na superfície",
+     "conta": "n_ar × sen i = n_água × sen r → 1 × 0,8 = (4/3) × sen r → sen r = (0,8 × 3)/4 → sen r = 0,6",
+     "porque": "O índice de refração diz quantas vezes a luz é mais lenta no meio do que no vácuo. Ao mudar de meio, a luz desvia, e índice × seno do ângulo com a normal é igual nos dois lados. Por isso o submarino não está no prolongamento reto do raio. Os índices 1 e 4/3 são dados.",
      "tipo": "calcular"
     },
     {
      "faz": "Localize o submarino",
-     "conta": "Δx na água = 4 · 3/4 → Δx = 3 m → distância até a carga = 12 + 3 → 15 m",
-     "porque": "O submarino está 3 m além do ponto de entrada do raio, e a carga foi solta 12 m do outro lado: ele precisa andar 15 m.",
+     "conta": "cos² r = 1 − 0,6² → cos² r = 0,64 → cos r = 0,8 | tg r = 0,6/0,8 → tg r = 0,75 | tg r = x/4 → x = 4 × 0,75 → x = 3 m | d = 12 + 3 = 15 m",
+     "porque": "O cosseno sai de sen² r + cos² r = 1, e a tangente é seno dividido por cosseno. No triângulo da água, ela também é o lado oposto a r, x, dividido pelo vizinho, a profundidade de 4 m. O submarino está x além do ponto em que o raio cruza a superfície: até a vertical da carga, são d = 15 m.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o peso e o empuxo da carga",
+     "conta": "P = m × g → P = 1,8 × 10 → P = 18 N | E = μ × V × g → E = 1000 × 0,001 × 10 → E = 10 N",
+     "porque": "Na água, a carga é puxada para baixo pelo peso P e empurrada para cima pelo empuxo E, que é o peso da água deslocada: massa específica da água μ × volume da carga V × g. O enunciado dá a massa m = 1,8 kg, μ = 1000 kg/m³, V = 0,001 m³ e g = 10 m/s².",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a aceleração da carga",
-     "conta": "P = 1,8 · 10 = 18 N | E = 1000 · 0,001 · 10 = 10 N → a = (18 − 10)/1,8 → a = 40/9 m/s²",
-     "porque": "A carga afunda sob a resultante peso − empuxo, constante pela observação do enunciado.",
+     "conta": "P − E = m × a → a = (P − E)/m → a = (18 − 10)/1,8 → a = 8/1,8 → a = 40/9 m/s²",
+     "porque": "Pela segunda lei de Newton, a força resultante (peso menos empuxo) é massa × aceleração.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o tempo de queda",
-     "conta": "4 = (40/9) · t²/2 → t² = 8 · 9/40 → t² = 1,8 → t ≈ 1,342 s",
-     "porque": "Parte do repouso na superfície e desce os 4 m até a profundidade do submarino.",
+     "faz": "Ache o tempo de descida",
+     "conta": "h = (a × t²)/2 → 2 × h = a × t² → 2 × 4 = (40/9) × t² → t² = (8 × 9)/40 → t² = 1,8",
+     "porque": "A carga parte do repouso com aceleração constante; nesse caso, a distância percorrida é h = (a × t²)/2. Ela desce h = 4 m até a profundidade do submarino.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a velocidade e marque",
-     "conta": "v = 15/√1,8 → v ≈ 11,18 m/s = 5√5 m/s",
-     "porque": "5√5 = √125 ≈ 11,18, o mesmo valor: alternativa A.",
+     "faz": "Calcule a velocidade do submarino",
+     "conta": "v = d/t → v² = d²/t² → v² = 15²/1,8 → v² = 225/1,8 → v² = 125 → v = √125 → v = 5√5 m/s",
+     "porque": "Com velocidade constante, v é distância dividida por tempo: o submarino anda os 15 m no mesmo tempo da descida. Elevar ao quadrado evita a raiz de 1,8. E √125 = √(25 × 5) = 5√5: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 5√5 m/s.",
-   "checagem": "Ao quadrado, sem raízes: v² = 15²/1,8 = 225/1,8 = 125, e (5√5)² = 25 · 5 = 125. Fecha.",
+   "checagem": "Ao quadrado, sem raízes: v² = 15²/1,8 = 225/1,8 = 125, e (5√5)² = 25 × 5 = 125. Fecha.",
    "erradas": {
-    "B": "5√3 ≈ 8,66 m/s não confere: com 15 m, exigiria t = √3 ≈ 1,73 s, ou seja, a = 8/3 m/s², diferente dos 40/9 m/s² de (18 − 10)/1,8.",
-    "C": "6√5 ≈ 13,42 m/s não confere: no tempo de √1,8 s, o submarino teria de percorrer 18 m, mas Snell dá 12 + 3 = 15 m.",
-    "D": "6√3 ≈ 10,39 m/s não confere: v² = 108, enquanto 15²/1,8 = 125.",
-    "E": "4√3 ≈ 6,93 m/s não confere: v² = 48, menos da metade de 15²/1,8 = 125."
+    "B": "Perto de B chega quem esquece os 3 m do trecho na água: 12/√1,8 ≈ 8,9 m/s, e 5√3 ≈ 8,7. O submarino está a 12 + 3 = 15 m da vertical da carga: 15/√1,8 = 5√5 ≈ 11,2 m/s.",
+    "C": "Perto de C chega quem prolonga o raio em linha reta na água: (4 × 12)/9 ≈ 5,3 m em vez de 3 m, e v = 17,3/√1,8 ≈ 12,9 m/s (6√5 ≈ 13,4). Pela lei de Snell são 15 m e v = 5√5 ≈ 11,2 m/s.",
+    "D": "Não confere: 6√3 ≈ 10,4 m/s. Com esse valor, em √1,8 ≈ 1,34 s o submarino andaria 13,9 m, e ele precisa andar 12 + 3 = 15 m.",
+    "E": "Não confere: 4√3 ≈ 6,9 m/s. Com esse valor, em √1,8 ≈ 1,34 s o submarino andaria só 9,3 m, e ele precisa andar 12 + 3 = 15 m."
    },
-   "armadilha": "Prolongar o raio em linha reta na água ou esquecer o empuxo: a posição do submarino sai de Snell (3 m, não 16/3 m) e a aceleração é (P − E)/m, não g.",
+   "armadilha": "Prolongar o raio em linha reta dentro da água. O submarino ficaria a 17,3 m, e a velocidade, perto de 12,9 m/s, empurra para a C (6√5 ≈ 13,4). A lei de Snell dá 3 m na água e 15 m no total.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade do submarino para ser atingido pela carga solta no instante em que é avistado.",
@@ -1404,29 +1421,33 @@
   "caminhos": [
    {
     "nome": "trabalhar com v²",
-    "ideia": "v² = D² · a/(2h) = 225 · (40/9)/8 = 125, logo v = 5√5 sem calcular raízes no meio."
+    "ideia": "v² = (d² × a)/(2 × h) = (225 × 40/9)/8 = 125, logo v = 5√5 sem calcular raízes no meio."
    }
   ],
   "quadro": [
    {
-    "linha": "sen i = 12/15 = 0,8 → sen r = 0,8/(4/3) = 0,6",
-    "nota": "Snell na superfície"
+    "linha": "sen i = 12/15 → sen i = 0,8",
+    "nota": "raio no ar"
    },
    {
-    "linha": "Δx = 4 · 3/4 = 3 m → D = 12 + 3 = 15 m",
-    "nota": "distância que o submarino anda"
+    "linha": "1 × 0,8 = (4/3) × sen r → sen r = 0,6",
+    "nota": "lei de Snell"
    },
    {
-    "linha": "a = (18 − 10)/1,8 = 40/9 m/s²",
+    "linha": "x = 4 × 0,75 → x = 3 m",
+    "nota": "trecho na água"
+   },
+   {
+    "linha": "a = (18 − 10)/1,8 → a = 40/9 m/s²",
     "nota": "peso menos empuxo"
    },
    {
-    "linha": "4 = (40/9) · t²/2 → t² = 1,8",
-    "nota": "tempo de queda até 4 m"
+    "linha": "2 × 4 = (40/9) × t² → t² = 1,8",
+    "nota": "descida de 4 m"
    },
    {
-    "linha": "v = 15/√1,8 → v² = 125 → v = 5√5 m/s",
-    "nota": "alternativa A"
+    "linha": "v² = 225/1,8 → v² = 125 → v = 5√5 m/s",
+    "nota": "velocidade do submarino"
    }
   ],
   "visual": null,
@@ -1447,7 +1468,11 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P600246b2": {
   "n": "26",
@@ -1488,44 +1513,44 @@
    "passos": [
     {
      "faz": "Ache a posição da imagem 'a'",
-     "conta": "espelho a 18 m; 'b' a 6 m atrás → 'a' a 6 m na frente → p' = 18 − 6 = 12 m",
-     "porque": "O espelho plano forma a imagem simétrica: 'a' e 'b' ficam à mesma distância do espelho, em lados opostos.",
+     "conta": "p₁′ = 18 − 6 → p₁′ = 12 m",
+     "porque": "No espelho plano, 'a' e 'b' ficam à mesma distância dele, em lados opostos. A figura dá 'b' a 6 m atrás do espelho, então 'a' está 6 m na frente. O espelho está a 18 m da lente.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a posição do objeto",
-     "conta": "1/4 = 1/p + 1/12 → 1/p = 1/4 − 1/12 = 2/12 → p = 6 m",
-     "porque": "A imagem 'a' é a imagem real do objeto pela lente; o 1/12 passa para o outro lado subtraindo.",
+     "conta": "1/f = 1/p₁ + 1/p₁′ → 1/p₁ = 1/f − 1/p₁′ → 1/p₁ = 1/4 − 1/12 → 1/p₁ = 3/12 − 1/12 → 1/p₁ = 2/12 → p₁ = 6 m",
+     "porque": "A equação de Gauss liga a distância focal (f = 4 m, dada) às distâncias do objeto (p₁) e da imagem 'a' (p₁′) até a lente.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a imagem 'c' na volta",
-     "conta": "'b' a 18 + 6 = 24 m da lente → 1/4 = 1/24 + 1/p' → 1/p' = 5/24 → p' = 24/5 = 4,8 m",
-     "porque": "A luz refletida volta para a esquerda como se viesse de 'b', que funciona como objeto real a 24 m; 'c' sai real, à esquerda da lente.",
+     "faz": "Ache a distância de 'b' à lente",
+     "conta": "p₂ = 18 + 6 → p₂ = 24 m",
+     "porque": "A luz refletida volta para a lente como se saísse de 'b', que faz o papel de novo objeto. Ele está 6 m além do espelho.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a posição da imagem 'c'",
+     "conta": "1/p₂′ = 1/f − 1/p₂ → 1/p₂′ = 1/4 − 1/24 → 1/p₂′ = 6/24 − 1/24 → 1/p₂′ = 5/24 → p₂′ = 24/5 → p₂′ = 4,8 m",
+     "porque": "Mesma lente, mesma equação. A luz agora anda para a esquerda, e 'c' se forma desse lado, a 4,8 m da lente.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule d e converta",
-     "conta": "d = 6 − 4,8 = 1,2 m → d = 120 cm",
-     "porque": "Objeto e 'c' estão do mesmo lado (à esquerda); a distância entre eles é a diferença das posições, e a resposta é pedida em centímetros.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "d = 120 cm → alternativa B",
-     "porque": "A figura confirma: 'c' fica entre o objeto e a lente, mais perto da lente.",
+     "conta": "d = p₁ − p₂′ → d = 6 − 4,8 → d = 1,2 m → d = 120 cm",
+     "porque": "Na figura, d vai do objeto até 'c', os dois à esquerda da lente. Como 1 m tem 100 cm, são 120 cm: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — d = 120 cm.",
    "checagem": "Confira cada imagem por Gauss ao contrário: 1/6 + 1/12 = 3/12 = 1/4 e 1/24 + 5/24 = 6/24 = 1/4. As duas fecham com f = 4 m, e 'c' (4,8 m) fica mais perto da lente que o objeto (6 m), como na figura.",
    "erradas": {
-    "A": "Não confere: d = 80 cm poria 'c' a 6 − 0,8 = 5,2 m da lente, e Gauss com 'b' a 24 m dá 4,8 m.",
+    "A": "Fica perto do que se acha usando 'b' a 18 m da lente: 1/p₂′ = 1/4 − 1/18 = 7/36, p₂′ ≈ 5,14 m e d ≈ 86 cm. Mas 'b' está 6 m atrás do espelho, a 24 m da lente: 'c' fica a 4,8 m e d = 120 cm.",
     "C": "Não confere: d = 180 cm poria 'c' a 6 − 1,8 = 4,2 m da lente, e Gauss com 'b' a 24 m dá 4,8 m.",
     "D": "Sai de responder a distância de 'c' à lente, 4,8 m = 480 cm, em vez da distância entre o objeto e 'c'.",
     "E": "Sai de responder a distância do objeto à lente, 6 m = 600 cm, em vez da distância entre o objeto e 'c'."
    },
-   "armadilha": "Os 6 m da figura são de 'b' ao espelho: a imagem 'a' está 6 m na frente dele (12 m da lente), e 'b' está a 24 m da lente, não a 18 m.",
+   "armadilha": "Usar 18 m, a distância do espelho, como distância de 'b' à lente: 'c' ficaria a 36/7 ≈ 5,14 m e d seria cerca de 86 cm, perto da alternativa A. 'b' está 6 m atrás do espelho, a 24 m da lente.",
    "alerta": "",
    "essencial": {
     "pede": "A distância, em cm, entre o objeto e a imagem final 'c'.",
@@ -1536,33 +1561,29 @@
   "caminhos": [
    {
     "nome": "equação de Newton",
-    "ideia": "Medindo dos focos: x · x' = f²; 'a' a 8 m além do foco dá objeto a 16/8 = 2 m antes do foco (6 m); 'b' a 20 m além do foco dá 'c' a 16/20 = 0,8 m do foco (4,8 m)."
+    "ideia": "Medindo dos focos: x × x' = f²; 'a' a 8 m além do foco dá objeto a 16/8 = 2 m antes do foco (6 m); 'b' a 20 m além do foco dá 'c' a 16/20 = 0,8 m do foco (4,8 m)."
    }
   ],
   "quadro": [
    {
-    "linha": "p'a = 18 − 6 = 12 m",
-    "nota": "simetria do espelho plano"
+    "linha": "p₁′ = 12 m",
+    "nota": "'a' na frente do espelho"
    },
    {
-    "linha": "1/p = 1/4 − 1/12 = 2/12",
-    "nota": "o 1/12 passa subtraindo"
+    "linha": "p₁ = 6 m",
+    "nota": "equação de Gauss"
    },
    {
-    "linha": "p = 6 m",
-    "nota": "posição do objeto"
+    "linha": "p₂ = 24 m",
+    "nota": "'b' atrás do espelho"
    },
    {
-    "linha": "1/p'c = 1/4 − 1/24 = 5/24",
-    "nota": "'b' a 24 m é o objeto da volta"
+    "linha": "p₂′ = 4,8 m",
+    "nota": "imagem 'c'"
    },
    {
-    "linha": "p'c = 24/5 = 4,8 m",
-    "nota": "inverter a fração"
-   },
-   {
-    "linha": "d = 6 − 4,8 = 1,2 m = 120 cm",
-    "nota": "diferença das posições"
+    "linha": "d = 120 cm",
+    "nota": "do objeto até 'c'"
    }
   ],
   "visual": null,
@@ -1583,7 +1604,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6f60a2e4": {
   "n": "18",
@@ -1632,39 +1656,45 @@
    "pista": "Compare quantos comprimentos de onda cabem na espessura d dentro da película e no vácuo.",
    "passos": [
     {
-     "faz": "Conte os comprimentos de onda em cada trecho",
-     "conta": "vácuo: d/λ | película: d/(λ/n) = n · d/λ",
-     "porque": "Dentro da película, a frequência não muda e a velocidade cai para c/n, então o comprimento de onda vira λ/n.",
+     "faz": "Ache o comprimento de onda na película",
+     "conta": "no vácuo: λ = c/f | na película: λ_p = λ/n",
+     "porque": "A velocidade é λ × f, daí λ = c/f. O índice de refração n diz quantas vezes a luz é mais lenta na película; como a frequência f não muda, o comprimento de onda fica n vezes menor.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Conte as ondas em cada caminho",
+     "conta": "raio de cima: d/λ | raio de baixo: d/(λ/n) → raio de baixo: (n × d)/λ",
+     "porque": "No mesmo comprimento d cabem mais ondas na película, porque ali elas são mais curtas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a diferença em número de ondas",
-     "conta": "n · d/λ − d/λ → (n − 1) · d/λ",
-     "porque": "Cada comprimento de onda a mais equivale a uma volta completa de fase (2π).",
+     "faz": "Calcule a diferença",
+     "conta": "(n × d)/λ − d/λ → ((n − 1) × d)/λ",
+     "porque": "É quantas ondas o raio de baixo fez a mais.",
      "tipo": "calcular"
     },
     {
-     "faz": "Troque λ por c/f",
-     "conta": "(n − 1) · d/λ = (n − 1) · d · f/c",
-     "porque": "O enunciado dá a frequência e c, não λ.",
+     "faz": "Troque λ pelos dados",
+     "conta": "((n − 1) × d)/(c/f) → ((n − 1) × d × f)/c",
+     "porque": "O enunciado dá f e c, não λ. Dividir por c/f é multiplicar por f/c.",
      "tipo": "calcular"
     },
     {
      "faz": "Imponha a condição de fase",
-     "conta": "(n − 1) · d · f/c = k (inteiro)",
-     "porque": "Em fase significa diferença de fase múltipla de 2π, ou seja, número inteiro de ondas de atraso; vale nos dois sentidos, então é necessária e suficiente.",
+     "conta": "((n − 1) × d × f)/c = número inteiro",
+     "porque": "Em fase quer dizer crista junto com crista. Isso ocorre se, e só se, um raio fez um número inteiro de ondas a mais. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — (n − 1)·d·f/c deve ser um número inteiro.",
+   "resposta": "Alternativa C — ((n − 1) × d × f)/c deve ser um número inteiro.",
    "checagem": "Caso extremo: com n = 1, a película é igual ao vácuo e a expressão vale 0, que é inteiro: os raios seguem em fase, como deve ser. Unidades: (m · 1/s)/(m/s) = adimensional.",
    "erradas": {
-    "A": "Não confere: com n = 1,5 e d = 2λ os raios ficam em fase (atraso 0,5 · 2λ = λ), mas (n² − 1) · d · f/c = 2,5 não é inteiro. O atraso usa n − 1.",
-    "B": "Não confere: o mesmo teste (n = 1,5 e d = 2λ, raios em fase) dá (n² − 1) · d · f/c = 2,5, que não é inteiro par.",
-    "D": "Sai de confundir em fase com oposição de fase: 2(n − 1) · d · f/c ímpar significa atraso de (2k + 1) · λ/2, meio comprimento de onda a mais, que é interferência destrutiva.",
-    "E": "Não confere: com n = 1,3 e d = 10λ/3, o atraso é 0,3 · 10λ/3 = λ (em fase), mas 2(n + 1) · d · f/c = 2 · 2,3 · 10/3 ≈ 15,3 não é inteiro."
+    "A": "Não confere: a luz é n vezes mais lenta na película, então a conta usa n − 1, sem quadrado. Com n = 1,5 e d = 2λ, o raio de baixo faz 0,5 × 2 = 1 onda a mais (em fase), mas ((n² − 1) × d × f)/c = 1,25 × 2 = 2,5.",
+    "B": "Não confere: além de elevar n ao quadrado, exige número par. Com n = 1,5 e d = 2λ, os raios saem em fase, com 0,5 × 2 = 1 onda a mais, e ((n² − 1) × d × f)/c = 1,25 × 2 = 2,5, que não é inteiro.",
+    "D": "Sai de confundir em fase com oposição de fase. Se (2 × (n − 1) × d × f)/c é ímpar, o raio de baixo fez meia onda a mais (ou 3, 5... meias): crista cai com vale, e os raios se cancelam.",
+    "E": "Não confere: soma 1 a n em vez de descontar a onda que segue no vácuo. Com n = 1,3 e d = (10 × λ)/3, o raio de baixo faz 1 onda a mais (em fase), mas (2 × (n + 1) × d × f)/c ≈ 15,3, que não é inteiro."
    },
-   "armadilha": "Trocar a condição de em fase (atraso inteiro de λ) pela de oposição de fase (atraso de meio λ a mais), que é a alternativa D.",
+   "armadilha": "Usar a condição de cancelamento (número ímpar de meias ondas) leva à D. Continuar em fase pede um número inteiro de ondas a mais.",
    "alerta": "",
    "essencial": {
     "pede": "A condição para os dois raios saírem em fase depois de um deles cruzar a película.",
@@ -1680,19 +1710,15 @@
   ],
   "quadro": [
    {
-    "linha": "ondas no vácuo: d/λ | na película: n · d/λ",
-    "nota": "λ encolhe para λ/n"
+    "linha": "na película: λ_p = λ/n",
+    "nota": "ondas mais curtas"
    },
    {
-    "linha": "diferença = (n − 1) · d/λ",
-    "nota": "atraso em número de ondas"
+    "linha": "((n − 1) × d)/λ",
+    "nota": "ondas a mais"
    },
    {
-    "linha": "λ = c/f → (n − 1) · d · f/c",
-    "nota": "troca λ pelos dados"
-   },
-   {
-    "linha": "(n − 1) · d · f/c = k inteiro",
+    "linha": "((n − 1) × d × f)/c = número inteiro",
     "nota": "em fase"
    }
   ],
@@ -1714,7 +1740,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4ada453c": {
   "n": "29",
