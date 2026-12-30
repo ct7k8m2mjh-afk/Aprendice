@@ -54,6 +54,11 @@ export function cartoesAtivos(mc: MateriaCarregada, s: EstadoMateria) {
 }
 
 export function questoesVencidas(mc: MateriaRevisao, s: EstadoMateria, ate = Date.now(), ag: Agenda = SEM_AGENDA): Questao[] {
+  return vencidasComData(mc, s, ate, ag).map((x) => x.q);
+}
+
+/** As questões vencidas de uma matéria com o dia em que venceram, da mais antiga à mais nova. */
+export function vencidasComData(mc: MateriaRevisao, s: EstadoMateria, ate = Date.now(), ag: Agenda = SEM_AGENDA): { q: Questao; vence: number }[] {
   const l = mc.banco
     .map((q) => ({ q, f: filaDe(s.q[q.id], ag) }))
     .map(({ q, f }) => ({ q, vence: f?.vence }))
@@ -70,7 +75,7 @@ export function questoesVencidas(mc: MateriaRevisao, s: EstadoMateria, ate = Dat
     l.push({ q, vence: f.vence });
   }
   // a que venceu há mais tempo primeiro (a prioridade do "errou com certeza" saiu com a certeza, dono 02/12/2026)
-  return l.sort((a, b) => a.vence - b.vence).map((x) => x.q);
+  return l.sort((a, b) => a.vence - b.vence);
 }
 
 /** Progresso de uma escada: degraus distintos e quantos já foram acertados. */
