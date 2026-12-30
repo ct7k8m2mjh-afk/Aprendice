@@ -432,6 +432,7 @@ _LETRA = [
                r'|(?<=letra )|(?<=letras )|(?<=opção )|(?<=gabarito )|(?<=, )|(?<=; )|(?<=\( )|(?<=· ))([AE])(?![\wÀ-ÿ])(?! a Z\b)'),
     re.compile(r'(?<![\wÀ-ÿ])(?<!“)(?<!/ )(?<!")([AE])(?=\s*[✓✗·,.;:)]|\)| e \[[^\]]{1,2}\]| e [BCD]\b| ' + _VERBO + r'\b(?! por\b))'),
     re.compile(r'(?<=\()([AE])(?=\))'),
+    re.compile(r'(?<=\()([AE])(?= (?:ou|e) )'),  # "(A ou C)" na pegadinha (lote 7 de P01.4)
     # SR-7 (03/12): "A (opinião...)", "Descarte A", "derruba A (1876)", "Escolher A por..." vazavam a letra
     re.compile(r'(?<![\wÀ-ÿ\[])([AE])(?=\s*\(|$)'),
     re.compile(r'(?:(?<=[Dd]escarte )|(?<=[Dd]escarta )|(?<=derruba )|(?<=derrubam )|(?<=[Ee]scolher )|(?<=[Ee]scolhe )'

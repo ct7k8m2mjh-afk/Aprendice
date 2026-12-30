@@ -10,13 +10,14 @@ dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
 Escopo (coordenação, 03/12): esta sessão (SR-3) fica só com Português até o fim; História passou para a SR-7 e Inglês
 para a SR-8.
 
-CONTINUAR DE (30/12): P01.1 concluído; P01.2 concluído: lotes 1–63 gravados (45–63 com auditor); P01.3 concluído (lotes 1–2); P01.4 começou (lotes 1–2); lote 64 de P01.2 com as 2 da EMESCAM e 2 novas; conversão ao modelo concluída (`modelo` diz "nada a
+CONTINUAR DE (30/12): P01.1 concluído; P01.2 concluído: lotes 1–63 gravados (45–63 com auditor); P01.3 concluído (lotes 1–2); P01.4 em andamento (lotes 1–4 de 7 gravados com auditor; 5, 6 e 7 no professor); lote 64 de P01.2 gravado com auditor; conversão ao modelo concluída (`modelo` diz "nada a
 converter"). Lotes 45–48 remontados em 30/12 (o disco da sessão se perdeu antes de gravá-los). Fluxo de 30/12: professor +
 leigo (sonnet) → professor2 só com risco → corretor → AUDITOR (`sr3.py auditor <lote>`, confere as questões inteiras e
 confirma na web 3–4 fatos) → conferência só do que o auditor mudou → `final`/`aplica`/`registra` → commit → leigo novo nas
 falhas. As já revisadas de P01.1 e P01.2 passam pelo auditor no fim da matéria. Questões já revistas: `por-revisadas.json`
 (`sr3.py lote por <sub> 0` monta o próximo lote só com questões fora dessa lista).
-Transcrição estragada (para a coordenação): Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
+Direitos (para o dono): o print de P8a92fa5 (Unesp 2022) tem marca d'água do Objetivo; o Texto 8 da UDESC (Pda751756) cita o Brasil Escola como fonte do próprio texto da prova (a resolução não cita o site).
+Transcrição estragada (para a coordenação): P87b60c52 e Pf06032f2 (P01.4; texto quebrado, comando ilegível), P376996c7 (texto do box colado na alternativa D), P8a92fa5 (alternativa E cortada em "nos quais ninguém pensa"); Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
 (resíduos "13", "01", "#####" nas alternativas), P2f2c8bc1 (trecho de Capitães da Areia colado na alternativa E),
 P54279fd0 (números romanos e grifo perdidos), P789b2ec7 (UERJ: o conto "Cena antiga" falta no print e no texto; só
 aparece na questão 13, P8d051273), Pead22660 e P476d1428 (alternativas sem letra no texto transcrito), P88dd1905 (trecho do romance colado na

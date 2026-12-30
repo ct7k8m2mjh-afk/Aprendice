@@ -77,6 +77,16 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
   mãos); a III é falsa (para Weber a desigualdade tem classe, status e partido, não só luta de classes). A resolução mostra isso.
 - P0d5d34ee (UPE SSA3 2020 q99, S02.4, oficial B): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram C;
   a diferença (afirmativas IV e V) depende de leitura ampla da banca, sem fato conferível. Gabarito definitivo em `prova.json`.
+- P3bb3adc1 (Unicentro 2024 Vestibular · questão 95, S03.3, oficial E): ANULADA pelo Aprendice. Nenhuma alternativa certa: a banca marca F a 1ª afirmativa,
+  que Durkheim afirma em Da divisão do trabalho social (livro I); professor, corretor e auditor apontaram, o auditor conferiu a obra.
+- P278c9417 (UEL 2020 q56, S03.5, oficial B): professor e segundo professor às cegas marcaram D. Mantida pela exceção da seção 1
+  do `LEIA.md`: a D diz que as empresas tomaram o lugar dos Estados, e um fato conferível a derruba (a reforma trabalhista foi
+  feita pelo próprio Estado, Lei 13.467/2017, aprovada pelo Congresso); a UEL publicou comentário oficial ("A UEL comenta suas
+  provas 2020", Sociologia). A resolução mostra isso na erradas.D e na armadilha.
+- P045d8ef7 (UERJ 2024 1º EQ q59, S03.6, oficial A): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram D;
+  A (esforço braçal) e D (informalidade) descrevem, as duas, aspectos estruturais das atividades citadas.
+- P4d8adffc (UPE SSA3 2024, S04.1, oficial E): o professor marcou A (certeza baixa); o segundo professor às cegas marcou E. Mantida.
+- P00a0c56a (Unimontes 2024 q25, S03.1): o professor marcou B (certeza baixa); o segundo professor às cegas marcou D (oficial). Mantida.
 - P74d6e0cf (Unicamp, S01.2): o auditor marcou B às cegas; o professor marcou A (oficial) com certeza alta. Mantida.
 - P3002827e (Unicamp 2026 q23, S01.3, oficial D): professor e auditor às cegas marcaram D. O aluno leigo ficava entre C e D:
   a resolução agora mostra por que a C erra no final. Dado para a coordenação: o auditor achou o mesmo item na Unicamp 2025;
