@@ -437,33 +437,39 @@
    "pista": "Qual resistor fica entre os pontos 2 e 3?",
    "passos": [
     {
-     "faz": "Antes",
+     "faz": "Escreva a potência original",
      "conta": "P_ot = U²/(4R)",
-     "porque": "4 em série.",
+     "porque": "P = U²/R é a forma da potência que usa a tensão, e ela serve aqui porque U é a mesma antes e depois. Os 4 resistores estão um depois do outro (série), e as resistências somam: 4R.",
      "tipo": "calcular"
     },
     {
-     "faz": "Depois",
-     "conta": "resistor entre 2 e 3 em curto → 3R → P = U²/(3R)",
-     "porque": "Fio ideal.",
+     "faz": "Veja o efeito do fio",
+     "conta": "R_novo = 4R − R = 3R",
+     "porque": "O fio soldado liga os dois lados do resistor que está entre 2 e 3. A corrente vai pelo fio, sem resistência, e esse resistor sai do circuito (curto-circuito).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a nova potência",
+     "conta": "P = U²/(3R)",
+     "porque": "Mesma fórmula, mesma U, agora com 3R.",
      "tipo": "calcular"
     },
     {
-     "faz": "Razão",
-     "conta": "P/P_ot = 4R/(3R) = 4/3",
-     "porque": "É a alternativa D.",
-     "tipo": "concluir"
+     "faz": "Compare as duas",
+     "conta": "P/P_ot = (U²/(3R)) × (4R/U²) → P/P_ot = 4/3 → P = (4/3) × P_ot",
+     "porque": "Dividir por uma fração é multiplicar pela inversa. U² e R cancelam. É a alternativa D.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa D — (4/3) × P_ot.",
    "checagem": "Com números: U = 12 V, R = 1 Ω; antes, P = 144/4 = 36 W; depois, 144/3 = 48 W; 48/36 = 4/3.",
    "erradas": {
-    "A": "Não confere: 3/2 exigiria a resistência total cair para 8R/3, e ela cai para 3R.",
-    "B": "Não confere: a resistência diminui, então a potência aumenta; 2/3 seria uma diminuição.",
+    "A": "Quem marca A conta 3 resistores antes e 2 depois: 3R/(2R) = 3/2. Na figura são 4 em série, e o fio tira só o que está entre 2 e 3: 4R/(3R) = 4/3.",
+    "B": "Quem marca B acha que tirar um resistor diminui a potência. Com a tensão fixa, P = U²/R: menos resistência deixa passar mais corrente, e a potência aumenta. 2/3 seria uma queda.",
     "C": "Não confere: 1/2 seria uma diminuição, e com menos resistência a potência sobe.",
     "E": "Não confere: 1/3 seria uma diminuição grande; a potência aumenta."
    },
-   "armadilha": "Achar que menos resistência diminui a potência com tensão fixa.",
+   "armadilha": "Achar que menos resistores dão menos potência leva a uma queda, como a da B (2/3). Com a tensão fixa, P = U²/R: a resistência cai e a potência sobe.",
    "alerta": "",
    "essencial": {
     "pede": "A nova potência do aquecedor.",
@@ -480,15 +486,15 @@
   "quadro": [
    {
     "linha": "P_ot = U²/(4R)",
-    "nota": "antes"
+    "nota": "4 em série"
    },
    {
     "linha": "P = U²/(3R)",
-    "nota": "depois"
+    "nota": "3 em série"
    },
    {
-    "linha": "4/3",
-    "nota": "D"
+    "linha": "P = (4/3) × P_ot",
+    "nota": "razão"
    }
   ],
   "visual": null,
@@ -501,6 +507,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

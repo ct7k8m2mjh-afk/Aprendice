@@ -394,44 +394,44 @@
    "passos": [
     {
      "faz": "Teste I: compare as resistências",
-     "conta": "boiler: 220²/2200 = 22 Ω | ferro: 127/9 ≈ 14,1 Ω → 22/14,1 ≈ 1,56",
-     "porque": "A razão é cerca de 1,56, não 3. A afirmativa I é falsa.",
+     "conta": "boiler: R = U²/P | 220²/2200 = 22 Ω | ferro: R = U/i | 127/9 ≈ 14,1 Ω | 22/14,1 ≈ 1,56",
+     "porque": "Escolha a fórmula da resistência R pelos dados do quadro: do boiler temos tensão U e potência P; do ferro, tensão U e corrente i. A I diz que a resistência do boiler é o triplo: falsa.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste II: calcule a potência do ferro",
-     "conta": "P = 127 × 9 → P = 1143 W",
-     "porque": "O ferro trabalha em 127 V com 9 A; 1980 W é a potência do ar-condicionado de 18000 Btus. II é falsa.",
+     "conta": "P = U × i | P = 127 × 9 = 1143 W",
+     "porque": "Potência é tensão vezes corrente. A II diz que a potência do ferro é 1980 W: falsa.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache as correntes que faltam",
+     "conta": "i = P/U | boiler: 2200/220 = 10 A | ar de 18000 Btus: 1980/220 = 9 A",
+     "porque": "O quadro não dá a corrente desses dois, só potência e tensão. De P = U × i, a tensão passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste III: some as correntes",
-     "conta": "0,5 + 2200/220 + 9 + 3 + 6 + 1980/220 + 32 → 0,5 + 10 + 9 + 3 + 6 + 9 + 32 = 69,5 A",
-     "porque": "O boiler e o ar de 18000 Btus não trazem corrente no quadro: sai de i = P/U.",
+     "conta": "0,5 + 10 + 9 + 3 + 6 + 9 + 32 = 69,5 A | 69,5 − 63 = 6,5 A",
+     "porque": "Tudo ligado ao mesmo tempo, as correntes se somam no disjuntor. Passa 6,5 A do limite de 63 A e ele desarma: III é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com o disjuntor",
-     "conta": "69,5 − 63 → 6,5 A acima do limite",
-     "porque": "Passa 6,5 A do limite de 63 A: o disjuntor desarma. III é verdadeira.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Teste IV e conclua",
-     "conta": "ferro: 127/9 ≈ 14 Ω → III e IV corretas",
-     "porque": "A resistência do ferro já calculada é cerca de 14 Ω: IV é verdadeira. Só III e IV ficam.",
+     "faz": "Teste IV: volte à resistência do ferro",
+     "conta": "14,1 Ω ≈ 14 Ω",
+     "porque": "É o valor do primeiro passo: IV é verdadeira. Só III e IV ficam: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — Somente as afirmativas III e IV são corretas.",
    "checagem": "Pelo consumo do ferro: com 14,1 Ω em 127 V, P = 127²/14,1 ≈ 1143 W, o mesmo de 127 × 9; isso confirma IV e derruba II pelo mesmo número.",
    "erradas": {
-    "A": "I e II são falsas: o boiler tem 22 Ω, cerca de 1,56 vez os 14,1 Ω do ferro, e o ferro tem 127 × 9 = 1143 W.",
-    "B": "I é falsa: 22 Ω/14,1 Ω ≈ 1,56, e não 3. Quem divide as tensões (220 e 127) ou as correntes não chega a 3.",
-    "D": "I e II são falsas: a razão das resistências é cerca de 1,56, e 1980 W é a potência do ar de 18000 Btus, não a do ferro (1143 W).",
-    "E": "II é falsa: 1980 W é a potência do ar-condicionado de 18000 Btus; o ferro tem 127 × 9 = 1143 W."
+    "A": "Quem marca A usa 220 V no ferro, 220 × 9 = 1980 W, e aceita a II. E aceita a I pela razão das tensões ao quadrado, (220/127)² ≈ 3. Mas os aparelhos têm potências diferentes: 22 Ω contra 14,1 Ω.",
+    "B": "Quem marca B aceita a I pela razão das tensões ao quadrado: (220/127)² ≈ 3. Isso só valeria se os dois tivessem a mesma potência. As resistências são 22 Ω e 14,1 Ω: 1,56 vez.",
+    "D": "Quem marca D acerta a III, mas aceita a I e a II. A I vem de (220/127)² ≈ 3, que supõe potências iguais. A II vem de usar 220 V no ferro: 220 × 9 = 1980 W. O ferro é de 127 V.",
+    "E": "Quem marca E acerta III e IV, mas aceita a II: usa a tensão da casa, 220 × 9 = 1980 W. No quadro o ferro é de 127 V, e 127 × 9 = 1143 W."
    },
-   "armadilha": "Ler 1980 W como potência do ferro e esquecer de calcular a corrente do boiler e do ar de 18000 Btus antes de somar.",
+   "armadilha": "Usar 220 V no ferro dá 220 × 9 = 1980 W e faz a II parecer certa: alternativa E. No quadro, o ferro é de 127 V: 127 × 9 = 1143 W.",
    "alerta": "",
    "essencial": {
     "pede": "quais afirmativas sobre resistências, potência e corrente total estão corretas",
@@ -447,24 +447,36 @@
   ],
   "quadro": [
    {
-    "linha": "R(boiler) = 220²/2200 = 22 Ω",
-    "nota": "I: resistência do boiler"
+    "linha": "220²/2200 = 22 Ω",
+    "nota": "resistência do boiler"
    },
    {
-    "linha": "R(ferro) = 127/9 ≈ 14,1 Ω",
-    "nota": "I e IV: resistência do ferro"
+    "linha": "127/9 ≈ 14,1 Ω",
+    "nota": "resistência do ferro"
    },
    {
-    "linha": "P(ferro) = 127 × 9 = 1143 W",
-    "nota": "II: potência do ferro"
+    "linha": "22/14,1 ≈ 1,56",
+    "nota": "I falsa: não é o triplo"
    },
    {
-    "linha": "i = 0,5 + 10 + 9 + 3 + 6 + 9 + 32 = 69,5 A",
-    "nota": "III: corrente total"
+    "linha": "P = 127 × 9 = 1143 W",
+    "nota": "II falsa: não é 1980 W"
+   },
+   {
+    "linha": "i = P/U",
+    "nota": "correntes que faltam no quadro"
+   },
+   {
+    "linha": "0,5 + 10 + 9 + 3 + 6 + 9 + 32 = 69,5 A",
+    "nota": "soma das correntes"
    },
    {
     "linha": "69,5 − 63 = 6,5 A",
-    "nota": "III: excesso sobre o disjuntor"
+    "nota": "III verdadeira"
+   },
+   {
+    "linha": "14,1 Ω ≈ 14 Ω",
+    "nota": "IV verdadeira"
    }
   ],
   "visual": null,
@@ -477,6 +489,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

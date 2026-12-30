@@ -374,45 +374,33 @@
    "pista": "Onde a esfera está em t = 0? Isso escolhe entre seno e cosseno.",
    "passos": [
     {
-     "faz": "Monte a equação",
-     "conta": "parte de y = +0,4 m em repouso → y = 0,4 × cos(ω t)",
-     "porque": "Começa no extremo de cima.",
+     "faz": "Escreva a posição no MHS",
+     "conta": "y = A × cos(ω × t)",
+     "porque": "A é a amplitude, o maior afastamento do centro. Usa-se o cosseno porque ele vale 1 em t = 0, e a esfera é solta parada no ponto mais alto, Q. ω é o ângulo do ciclo percorrido por segundo.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule ω",
-     "conta": "ω = 2π/(π/2) → ω = 4 rad/s",
-     "porque": "ω = 2π/T.",
+     "faz": "Leia a amplitude e ache ω",
+     "conta": "A = 0,4 m | ω = 2π/T → ω = 2π/(π/2) → ω = 4 rad/s",
+     "porque": "Na figura, o centro P está em 0 e Q em +0,4 m. T = π/2 s é o período do enunciado: em cada período o ângulo dá uma volta, 2π.",
      "tipo": "calcular"
     },
     {
-     "faz": "Substitua t = π/3",
-     "conta": "y = 0,4 × cos(4 × π/3) → y = 0,4 × cos(4π/3)",
-     "porque": "4π/3 é 240°.",
+     "faz": "Substitua t = π/3 s",
+     "conta": "y = 0,4 × cos(4 × π/3) → y = 0,4 × (−1/2) → y = −0,2 m",
+     "porque": "4π/3 são 240°. O cosseno de 240° tem o mesmo tamanho do de 60°, 1/2, mas é negativo: a esfera está abaixo do centro. É a alternativa E.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Calcule",
-     "conta": "cos(4π/3) = −1/2 → y = 0,4 × (−1/2) = −0,2 m",
-     "porque": "240° está no 3º quadrante, cosseno negativo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "y = −0,2 m",
-     "porque": "É a alternativa E.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — −0,2 m.",
    "checagem": "Por frações de período: π/3 s dividido por π/2 s = 2/3 do período. Em meio período a esfera chega a R (−0,4 m); em 2/3 já voltou parte do caminho. A posição no ciclo é 240°: abaixo do zero, na metade da amplitude.",
    "erradas": {
-    "A": "0,1 m não confere: 0,4 × cos θ = 0,1 exigiria cos θ = 1/4, que não é o cosseno de 240°.",
-    "B": "−0,3 m não confere: exigiria cos θ = −3/4, e cos 240° = −1/2.",
-    "C": "−0,1 m não confere: exigiria cos θ = −1/4.",
-    "D": "0,2 m é o valor com o sinal trocado: cos 240° é negativo."
+    "A": "Não confere: y = 0,1 m exigiria cosseno igual a 1/4, e o cosseno de 240° é −1/2.",
+    "B": "Não confere, mas chega perto quem usa seno em vez de cosseno: 0,4 × sen 240° ≈ −0,35 m. O seno vale 0 em t = 0; a esfera parte de +0,4 m, então a função é cosseno.",
+    "C": "Não confere, mas chega perto quem supõe velocidade constante: em 2/3 do período a esfera estaria em cerca de −0,13 m. No MHS ela é mais lenta perto dos extremos: y = 0,4 × cos 240° = −0,2 m.",
+    "D": "Sai de usar cos 240° = +1/2, como o de 60°. Entre 90° e 270° o cosseno é negativo: y = 0,4 × (−1/2) = −0,2 m."
    },
-   "armadilha": "Trocar o sinal do cosseno de 240° e marcar +0,2 m.",
+   "armadilha": "Esquecer que o cosseno de 240° é negativo leva à D (+0,2 m). A esfera já passou pelo centro e está abaixo dele.",
    "alerta": "",
    "essencial": {
     "pede": "A posição da esfera em t = π/3 s.",
@@ -428,36 +416,16 @@
   ],
   "quadro": [
    {
-    "linha": "y = 0,4 × cos(ω t)",
-    "nota": "parte do extremo em repouso"
-   },
-   {
-    "linha": "ω = 2π/T",
-    "nota": "frequência angular"
-   },
-   {
-    "linha": "ω = 2π/(π/2)",
-    "nota": "substitui T = π/2 s"
+    "linha": "y = A × cos(ω × t)",
+    "nota": "solta no ponto mais alto"
    },
    {
     "linha": "ω = 4 rad/s",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "y = 0,4 × cos(4 × π/3)",
-    "nota": "substitui t = π/3 s"
-   },
-   {
-    "linha": "y = 0,4 × cos(4π/3)",
-    "nota": "ângulo de 240°"
-   },
-   {
-    "linha": "y = 0,4 × (−1/2)",
-    "nota": "cos 240° = −1/2"
+    "nota": "período π/2 s"
    },
    {
     "linha": "y = −0,2 m",
-    "nota": "multiplica"
+    "nota": "em t = π/3 s"
    }
   ],
   "visual": null,
@@ -470,7 +438,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P0143644f": {
   "n": "35",
@@ -502,45 +474,39 @@
    "pista": "Na posição muito quente, quantos resistores estão no caminho da corrente?",
    "passos": [
     {
-     "faz": "Leia o circuito",
-     "conta": "M: 3R | Q: 2R | MQ: R",
-     "porque": "A chave escolhe quantos resistores ficam em série.",
+     "faz": "Conte os resistores no caminho",
+     "conta": "M: 3R | MQ: R",
+     "porque": "Siga a corrente, da fonte até a chave. Com a chave em M (morna), ela passa pelos três resistores, um depois do outro: soma 3R. Em MQ (muito quente), passa só pelo primeiro: R.",
      "tipo": "localizar"
     },
     {
-     "faz": "Potências",
-     "conta": "P_M = U²/(3R) | P_MQ = U²/R",
-     "porque": "P = U²/R.",
+     "faz": "Escreva a energia",
+     "conta": "P = U²/R | E = P × Δt",
+     "porque": "A tensão U é sempre a mesma, então use a potência com U e a resistência do caminho: P = U × i, com i = U/R. A energia E (Δε no enunciado) é a potência vezes o tempo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Energias",
-     "conta": "Δε_jan = U²/(3R) × T | Δε_jul = U²/R × T/4",
-     "porque": "Energia = potência × tempo.",
+     "faz": "Calcule cada mês",
+     "conta": "janeiro: U²/(3R) × T → (U² × T)/(3R) | julho: U²/R × T/4 → (U² × T)/(4R)",
+     "porque": "Janeiro: 3R durante o tempo T. Julho: R durante o tempo T/4 (enunciado).",
      "tipo": "calcular"
     },
     {
-     "faz": "Razão",
-     "conta": "Δε_jul/Δε_jan = (1/4)/(1/3) → 3/4 = 0,75",
-     "porque": "U²T/R cancela.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Δε_jul = 0,75 × Δε_jan",
-     "porque": "É a alternativa C.",
+     "faz": "Divida julho por janeiro",
+     "conta": "(1/4)/(1/3) → 1/4 × 3 → 3/4 → 0,75",
+     "porque": "U², T e R aparecem nas duas energias e se cancelam: sobram 1/4 em julho e 1/3 em janeiro. Então a energia de julho é 0,75 da de janeiro. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — Δε_julho = 0,75 × Δε_janeiro.",
    "checagem": "Com números: U²/R = 12 e T = 1. Janeiro: 12/3 × 1 = 4. Julho: 12 × 1/4 = 3. A razão 3/4 = 0,75 confere.",
    "erradas": {
-    "A": "0,50 não confere: a razão é (1/4)/(1/3) = 0,75.",
-    "B": "0,25 sai de olhar só o tempo (T/4) e esquecer que a potência em MQ é 3 vezes a de M.",
-    "D": "Δε_jan = 0,60 × Δε_jul daria Δε_jul ≈ 1,67 × Δε_jan; o certo é Δε_jan = 4/3 × Δε_jul.",
-    "E": "Δε_jan = 0,40 × Δε_jul daria Δε_jul = 2,5 × Δε_jan; o certo é Δε_jul = 0,75 × Δε_jan."
+    "A": "Sai de usar em janeiro a posição Q, com dois resistores, no lugar da M: (1/4)/(1/2) = 0,50. Na posição morna, a corrente passa pelos três: (1/4)/(1/3) = 0,75.",
+    "B": "Sai de olhar só o tempo, que caiu para 1/4 = 0,25. Em MQ a resistência é 3 vezes menor que em M, e a potência é 3 vezes maior: 3 × 0,25 = 0,75.",
+    "D": "0,60 não confere: diria que julho gastou mais que janeiro. Julho teve 3 vezes a potência, mas só 1/4 do tempo: 3 × 1/4 = 0,75, menos que janeiro. O engano comum é achar que \"muito quente\" sempre gasta mais.",
+    "E": "0,40 não confere: diria que julho gastou 2,5 vezes a energia de janeiro. Julho teve 3 vezes a potência, mas só 1/4 do tempo: 3 × 1/4 = 0,75. O engano comum é quase não contar o tempo menor."
    },
-   "armadilha": "Considerar só o tempo (T/4) e esquecer que a potência em MQ é 3 vezes maior.",
+   "armadilha": "Olhar só o tempo, T/4 = 0,25 T, leva à alternativa B. Em MQ, a potência é 3 vezes maior: 3 × 0,25 = 0,75.",
    "alerta": "",
    "essencial": {
     "pede": "A relação entre as energias de julho e janeiro.",
@@ -556,36 +522,28 @@
   ],
   "quadro": [
    {
-    "linha": "P_M = U²/(3R)",
-    "nota": "chave em M: 3R"
+    "linha": "M: 3R",
+    "nota": "três resistores"
    },
    {
-    "linha": "P_MQ = U²/R",
-    "nota": "chave em MQ: R"
+    "linha": "MQ: R",
+    "nota": "um resistor"
    },
    {
-    "linha": "Δε_jan = U²/(3R) × T",
-    "nota": "potência × tempo"
+    "linha": "(U² × T)/(3R)",
+    "nota": "energia de janeiro"
    },
    {
-    "linha": "Δε_jul = U²/R × T/4",
-    "nota": "potência × tempo"
+    "linha": "(U² × T)/(4R)",
+    "nota": "energia de julho"
    },
    {
-    "linha": "Δε_jul/Δε_jan = (1/4)/(1/3)",
-    "nota": "cancela U²T/R"
+    "linha": "(1/4)/(1/3)",
+    "nota": "julho dividido por janeiro"
    },
    {
-    "linha": "Δε_jul/Δε_jan = 3/4",
-    "nota": "divide as frações"
-   },
-   {
-    "linha": "Δε_jul/Δε_jan = 0,75",
-    "nota": "em decimal"
-   },
-   {
-    "linha": "Δε_jul = 0,75 × Δε_jan",
-    "nota": "isola Δε_jul"
+    "linha": "0,75",
+    "nota": "razão pedida"
    }
   ],
   "visual": null,
@@ -600,6 +558,7 @@
    "lote": "fis-0009"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  }

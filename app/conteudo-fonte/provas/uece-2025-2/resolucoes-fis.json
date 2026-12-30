@@ -411,36 +411,30 @@
     {
      "faz": "Escreva a energia do primeiro sistema",
      "conta": "U = (k × A²)/2",
-     "porque": "Amplitude A.",
+     "porque": "Na distância máxima A o bloco para, e toda a energia está na mola. A energia da mola é k vezes a deformação ao quadrado, dividido por 2; k é a dureza dela.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a energia do segundo",
-     "conta": "(k × (2A)²)/2 = 4 × (k × A²)/2 = 4U",
-     "porque": "Dobrar a amplitude quadruplica a energia.",
+     "conta": "E₂ = (k × (2A)²)/2 → E₂ = 4 × (k × A²)/2 → E₂ = 4U",
+     "porque": "A mola é a mesma, e a amplitude é 2A. O 2 também é elevado ao quadrado: (2A)² = 4A².",
      "tipo": "calcular"
     },
     {
      "faz": "Compare as frequências",
-     "conta": "mesma massa e mesma mola → mesma frequência X",
-     "porque": "A frequência não depende da amplitude.",
+     "conta": "f = (1/(2π)) × √(k/m)",
+     "porque": "A frequência do massa-mola só tem k e a massa m; a amplitude não aparece. Os sistemas são idênticos, então a do segundo também é X. É a alternativa B.",
      "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "4U e X → alternativa B",
-     "porque": "É o par da alternativa B.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 4U e X.",
    "checagem": "Com números: k = 100 N/m. Com A = 0,1 m, energia (100 × 0,01)/2 = 0,5 J; com A = 0,2 m, (100 × 0,04)/2 = 2 J, quatro vezes mais.",
    "erradas": {
-    "A": "A frequência está certa, mas a energia não dobra: ela depende do quadrado da amplitude e quadruplica.",
-    "C": "A energia quadruplica (não dobra), e a frequência não muda com a amplitude.",
-    "D": "A energia está certa, mas a frequência não dobra: ela depende só da massa e da mola."
+    "A": "Quem marca A acerta a frequência, mas acha que a energia dobra junto com a amplitude. A energia depende da amplitude ao quadrado: 2² = 4 vezes.",
+    "C": "Quem marca C dobra tudo porque a amplitude dobrou. A energia vai com o quadrado (4 vezes), e a frequência não depende da amplitude.",
+    "D": "Quem marca D acerta a energia, mas acha que oscilar mais longe muda a frequência. O bloco percorre o dobro com o dobro da velocidade: o tempo de cada oscilação é o mesmo."
    },
-   "armadilha": "Achar que oscilar com amplitude maior muda a frequência: o percurso é maior, mas a velocidade também, e o tempo de cada oscilação é o mesmo.",
+   "armadilha": "Achar que oscilar com amplitude maior muda a frequência leva à D. O percurso dobra, mas a velocidade também, e o tempo é o mesmo.",
    "alerta": "",
    "essencial": {
     "pede": "A energia mecânica e a frequência do segundo sistema.",
@@ -457,27 +451,15 @@
   "quadro": [
    {
     "linha": "U = (k × A²)/2",
-    "nota": "energia do primeiro"
-   },
-   {
-    "linha": "E₂ = (k × (2A)²)/2",
-    "nota": "amplitude 2A"
-   },
-   {
-    "linha": "E₂ = 4 × (k × A²)/2",
-    "nota": "(2A)² = 4A²"
+    "nota": "amplitude A"
    },
    {
     "linha": "E₂ = 4U",
-    "nota": "substitui U"
+    "nota": "amplitude 2A"
    },
    {
-    "linha": "f = √(k/m)/(2π)",
-    "nota": "não depende de A"
-   },
-   {
-    "linha": "f₂ = f₁ = X",
-    "nota": "mesmos k e m"
+    "linha": "f = (1/(2π)) × √(k/m)",
+    "nota": "não depende da amplitude"
    }
   ],
   "visual": null,
@@ -500,7 +482,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paebb5bd5": {
   "n": "45",
@@ -786,21 +771,27 @@
    "pista": "Calcule o fator (n_lente/n_meio − 1) no ar e na água.",
    "passos": [
     {
-     "faz": "Fator no ar",
-     "conta": "(3/2)/1 − 1 = 1/2",
-     "porque": "n_meio = 1.",
+     "faz": "Escreva a equação da lente",
+     "conta": "1/f = (n_lente/n_meio − 1) × G",
+     "porque": "É a equação dos fabricantes de lentes. Ela serve aqui porque relaciona a distância focal (f) aos índices de refração (n) do vidro e do meio. G reúne a curvatura das faces, igual no ar e na água.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule no ar",
+     "conta": "1/X = (3/2 − 1) × G → 1/X = G/2 → X = 2/G",
+     "porque": "No ar, f = X e n_meio = 1, então n_lente/n_meio é o próprio 3/2 do vidro (enunciado).",
      "tipo": "calcular"
     },
     {
-     "faz": "Fator na água",
-     "conta": "(3/2)/(4/3) − 1 = 9/8 − 1 = 1/8",
-     "porque": "n_meio = 4/3.",
+     "faz": "Calcule na água",
+     "conta": "1/Y = ((3/2)/(4/3) − 1) × G → 1/Y = (9/8 − 1) × G → 1/Y = G/8 → Y = 8/G",
+     "porque": "Na água, f = Y e n_meio = 4/3 (enunciado). Dividir por 4/3 é multiplicar por 3/4: 3/2 × 3/4 = 9/8.",
      "tipo": "calcular"
     },
     {
-     "faz": "Relacione as distâncias",
-     "conta": "1/X ∝ 1/2 e 1/Y ∝ 1/8 → X/Y = (1/8)/(1/2) = 1/4",
-     "porque": "Distância focal é o inverso da vergência. É a alternativa D.",
+     "faz": "Divida X por Y",
+     "conta": "X/Y = (2/G)/(8/G) → X/Y = 2/8 → X/Y = 1/4",
+     "porque": "G é o mesmo nos dois meios e cancela. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -809,9 +800,9 @@
    "erradas": {
     "A": "Quem marca A trata a distância focal como propriedade só da lente, ligada à forma do vidro. Ela depende também do meio: na água a diferença de índices é menor, a lente converge menos e a focal aumenta.",
     "B": "Não confere: X/Y = 2 diria que a focal diminui na água, mas a lente fica menos convergente, e a focal aumenta.",
-    "C": "Não confere: X/Y = 1/2 exigiria o fator da água igual a 1/4, mas (3/2)/(4/3) − 1 = 1/8."
+    "C": "Quem marca C para na conta do ar, 3/2 − 1 = 1/2, como se já fosse a razão. Falta a conta da água, 9/8 − 1 = 1/8, e dividir: a distância focal é o inverso, então X/Y = (1/8)/(1/2) = 1/4."
    },
-   "armadilha": "Achar que a distância focal da lente não depende do meio.",
+   "armadilha": "Achar que a distância focal depende só da lente: daria X = Y e razão 1, a alternativa A. Na água a lente desvia menos a luz e a distância focal cresce.",
    "alerta": "",
    "essencial": {
     "pede": "A razão X/Y entre as distâncias focais da lente no ar e na água.",
@@ -827,16 +818,20 @@
   ],
   "quadro": [
    {
-    "linha": "ar: 3/2 − 1 = 1/2",
-    "nota": "fator"
+    "linha": "1/f = (n_lente/n_meio − 1) × G",
+    "nota": "equação dos fabricantes"
    },
    {
-    "linha": "água: 9/8 − 1 = 1/8",
-    "nota": "fator"
+    "linha": "X = 2/G",
+    "nota": "no ar"
    },
    {
-    "linha": "X/Y = (1/8)/(1/2) = 1/4",
-    "nota": "razão"
+    "linha": "Y = 8/G",
+    "nota": "na água"
+   },
+   {
+    "linha": "X/Y = 1/4",
+    "nota": "G cancela"
    }
   ],
   "visual": null,
@@ -857,7 +852,10 @@
    "fontes_web": [],
    "data": "2026-11-12",
    "lote": "fis-0030"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P06314d41": {
   "n": "42",
@@ -892,44 +890,44 @@
    "pista": "A força magnética depende do ângulo entre v e B? Para qual ângulo ela é máxima?",
    "passos": [
     {
-     "faz": "A",
-     "conta": "carga parada: F = q·E ≠ 0",
-     "porque": "A força elétrica não depende da velocidade.",
+     "faz": "Separe as duas forças",
+     "conta": "F_e = q × E | F_m = q × v × B × sen θ",
+     "porque": "A equação do enunciado soma duas forças: a elétrica, q × E, e a magnética, q × v × B. O tamanho da magnética depende do ângulo θ entre a velocidade v e o campo magnético B.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Teste a A",
+     "conta": "v = 0: F_m = 0, mas F_e = q × E",
+     "porque": "A diz que a carga parada não sofre nenhuma força: falsa. A força elétrica não depende da velocidade.",
      "tipo": "eliminar"
     },
     {
-     "faz": "B",
-     "conta": "v ∥ B → F_m = |q|·v·B·sen 0° = 0",
-     "porque": "Força magnética nula, não máxima.",
+     "faz": "Teste a B",
+     "conta": "v paralela ao campo: sen 0° = 0, F_m = 0",
+     "porque": "B diz que a força é máxima com a velocidade paralela ao campo: falsa. Nesse caso a parte magnética some.",
      "tipo": "eliminar"
     },
     {
-     "faz": "C",
-     "conta": "F_m depende de sen θ",
-     "porque": "O módulo muda com o ângulo; não é \"independentemente\".",
+     "faz": "Teste a C",
+     "conta": "sen 30° = 0,5 | sen 90° = 1",
+     "porque": "C diz que o ângulo entre a velocidade e o campo não importa: falsa. Com 30°, a força magnética é metade da que se tem com 90°.",
      "tipo": "eliminar"
     },
     {
-     "faz": "D",
-     "conta": "mesmo sentido + θ = 90° → F_e + F_m máximo",
-     "porque": "As duas no máximo e somando.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Alternativa D",
-     "porque": "Única correta.",
+     "faz": "Confirme a D",
+     "conta": "sen 90° = 1: F_m = q × v × B | F = F_e + F_m",
+     "porque": "Com 90°, a força magnética tem o maior valor. Com mesma direção e mesmo sentido, as duas se somam por inteiro. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — A força resultante é máxima quando os vetores forças elétrica e magnética estão na mesma direção e no mesmo sentido e, ainda, quando a direção entre o vetor velocidade e o vetor campo magnético formam um ângulo de 90 graus.",
    "checagem": "Teste com números: q·E = 2 e |q|·v·B = 3 (com θ = 90°). Mesmo sentido: 2 + 3 = 5; com θ = 30°, a parte magnética cai para 3 · 1/2 = 1,5 e o total para 3,5. O máximo exige os dois requisitos.",
    "erradas": {
-    "A": "Quem marca A lembra que a força magnética exige velocidade (q·v·B) e estende isso à força inteira. A parte elétrica, q·E, não depende de v e age mesmo com a carga parada.",
+    "A": "Quem marca A lembra que a força magnética exige velocidade (q × v × B) e estende isso à força inteira. A parte elétrica, q × E, não depende de v e age mesmo com a carga parada.",
     "B": "Quem marca B troca sen θ por cos θ: com v paralela a B, sen 0° = 0 e a força magnética é nula. O máximo da força magnética é com v perpendicular a B.",
-    "C": "Quem marca C pensa só na soma dos vetores: alinhar as forças maximiza a soma se os módulos forem fixos. Mas a força magnética, |q|·v·B·sen θ, muda com o ângulo e só é máxima com θ = 90°."
+    "C": "Quem marca C pensa só na soma dos vetores: alinhar as forças maximiza a soma se os módulos forem fixos. Mas a força magnética, q × v × B × sen θ, muda com o ângulo e só é máxima com θ = 90°."
    },
-   "armadilha": "Achar que a força magnética é máxima com v paralela a B; ela é nula nesse caso.",
+   "armadilha": "Achar que a força magnética é máxima com a velocidade paralela ao campo leva à alternativa B. Nesse caso sen 0° = 0 e ela é nula; o máximo é com 90°.",
    "alerta": "A banca publicou só o gabarito preliminar (D) desta prova; a resposta acima foi conferida por dois especialistas de forma independente e coincide com ele.",
    "essencial": {
     "pede": "Qual descrição da força de Lorentz é correta.",
@@ -949,20 +947,36 @@
   ],
   "quadro": [
    {
-    "linha": "A: F_e = q·E ≠ 0 → F",
-    "nota": "carga parada"
+    "linha": "F_e = q × E",
+    "nota": "força elétrica"
    },
    {
-    "linha": "B: sen 0° = 0 → F_m = 0 → F",
-    "nota": "v ∥ B"
+    "linha": "F_m = q × v × B × sen θ",
+    "nota": "força magnética"
    },
    {
-    "linha": "C: F_m depende de sen θ → F",
-    "nota": "ângulo importa"
+    "linha": "v = 0: F_m = 0, mas F_e = q × E",
+    "nota": "a A é falsa"
    },
    {
-    "linha": "D: mesmo sentido e θ = 90° → V",
-    "nota": "alternativa D"
+    "linha": "v paralela ao campo: sen 0° = 0, F_m = 0",
+    "nota": "a B é falsa"
+   },
+   {
+    "linha": "sen 30° = 0,5",
+    "nota": "metade"
+   },
+   {
+    "linha": "sen 90° = 1",
+    "nota": "máximo: a C é falsa"
+   },
+   {
+    "linha": "sen 90° = 1: F_m = q × v × B",
+    "nota": "maior valor"
+   },
+   {
+    "linha": "F = F_e + F_m",
+    "nota": "mesmo sentido: somam"
    }
   ],
   "visual": null,
@@ -983,6 +997,9 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "fis-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

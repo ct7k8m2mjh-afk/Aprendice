@@ -740,39 +740,39 @@
    "pista": "Pergunte qual medida do capacitor faz o papel da largura da fenda na difração.",
    "passos": [
     {
-     "faz": "Identifique a fenda",
-     "conta": "largura da fenda = distância entre as placas = d",
-     "porque": "A luz passa paralela às placas, pelo vão entre elas; esse vão é a abertura que difrata a luz.",
+     "faz": "Comece pelo que se pede",
+     "conta": "C = (ε₀ × A)/d",
+     "porque": "C é a capacitância, quanta carga o capacitor guarda por volt. No capacitor de placas paralelas ela depende da permissividade ε₀, da área A e da distância d entre as placas. Só falta d.",
      "tipo": "localizar"
     },
     {
-     "faz": "Use o primeiro mínimo da fenda simples",
-     "conta": "d · sen θ = λ → d = λ/(sen θ)",
-     "porque": "No primeiro mínimo, a diferença de caminho entre as bordas da fenda é um comprimento de onda; o sen θ que multiplica d passa dividindo.",
+     "faz": "Ache a fenda",
+     "conta": "largura da fenda = d",
+     "porque": "A luz entra paralela às placas e passa pelo vão entre elas. Esse vão age como uma fenda simples, e a luz se difrata (se espalha) ao sair.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Use o primeiro mínimo para achar d",
+     "conta": "d × sen θ = λ → d = λ/(sen θ)",
+     "porque": "Mínimo é ponto escuro. O primeiro ocorre quando as luzes das duas bordas têm diferença de caminho λ: aí cada ponto de uma metade da fenda cancela um ponto da outra metade.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua d na capacitância",
-     "conta": "C = ε0 · A/d = ε0 · A/(λ/sen θ) → C = ε0 · A · sen θ/λ",
-     "porque": "Dividir por uma fração é multiplicar pelo inverso: o sen θ sobe para o numerador.",
+     "conta": "C = (ε₀ × A)/(λ/(sen θ)) → C = (ε₀ × A × sen θ)/λ",
+     "porque": "Dividir por uma fração é multiplicar pelo inverso dela: o sen θ sobe. É a alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue a expressão à alternativa",
-     "conta": "C = (ε0 · A · sen θ)/λ",
-     "porque": "É exatamente a expressão da alternativa B.",
-     "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — C = (ε0 · A · sen θ)/λ",
+   "resposta": "Alternativa B — C = (ε₀ × A × sen θ)/λ",
    "checagem": "Unidades: λ/sen θ tem dimensão de comprimento, então ε0 · A · sen θ/λ tem a forma ε0 · A/distância, que é capacitância (farad). Caso extremo: placas mais afastadas (d maior) dão θ menor, sen θ menor e C menor, como deve ser.",
    "erradas": {
-    "A": "Sai de usar a condição do segundo mínimo, d · sen θ = 2λ: d = 2λ/sen θ e C = ε0 · A · sen θ/(2λ). O enunciado fala do primeiro mínimo.",
+    "A": "Sai de usar a condição do segundo mínimo, d × sen θ = 2λ: d = (2λ)/(sen θ) e C = (ε₀ × A × sen θ)/(2λ). O enunciado fala do primeiro mínimo.",
     "C": "Sai de trocar sen θ por cos θ e ainda usar 2λ. A condição de mínimo da fenda simples usa sen θ.",
-    "D": "Sai de trocar sen θ por cos θ na condição de mínimo. O mínimo vem de d · sen θ = λ; cos θ cresceria quando θ diminui, o que inverte a dependência.",
-    "E": "Não confere: a condição de mínimo envolve sen θ, não sen 2θ. Para θ = 30°, E daria 0,433 · ε0A/λ, e o certo é 0,5 · ε0A/λ."
+    "D": "Sai de trocar sen θ por cos θ na condição de mínimo: d × cos θ = λ. A luz de uma borda anda d × sen θ a mais que a da outra, e é essa diferença que vale λ.",
+    "E": "Não confere: a condição de mínimo usa só o sen θ. Esta expressão pediria um cos θ a mais, d × sen θ × cos θ = λ, porque sen θ × cos θ = (sen 2θ)/2."
    },
-   "armadilha": "Achar que falta dado: a distância entre as placas não é dada porque vem da difração, já que o vão do capacitor é a própria fenda.",
+   "armadilha": "Usar 2λ, a condição do segundo mínimo, leva à A. O enunciado fala do primeiro mínimo: d × sen θ = λ.",
    "alerta": "",
    "essencial": {
     "pede": "A capacitância de um capacitor plano cujo vão difrata a luz, com o primeiro mínimo no ângulo θ.",
@@ -788,24 +788,16 @@
   ],
   "quadro": [
    {
-    "linha": "fenda = vão entre as placas = d",
-    "nota": "a luz passa pelo vão"
+    "linha": "C = (ε₀ × A)/d",
+    "nota": "capacitor de placas paralelas"
    },
    {
-    "linha": "d · sen θ = λ",
-    "nota": "primeiro mínimo, fenda simples"
+    "linha": "d × sen θ = λ",
+    "nota": "primeiro mínimo"
    },
    {
-    "linha": "d = λ/(sen θ)",
-    "nota": "o sen θ passa dividindo"
-   },
-   {
-    "linha": "C = ε0 · A/d",
-    "nota": "capacitor plano"
-   },
-   {
-    "linha": "C = (ε0 · A · sen θ)/λ",
-    "nota": "substitui d: alternativa B"
+    "linha": "C = (ε₀ × A × sen θ)/λ",
+    "nota": "resposta"
    }
   ],
   "visual": null,
@@ -818,7 +810,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P81a4824e": {
   "n": "19",
@@ -864,44 +859,44 @@
    "passos": [
     {
      "faz": "Ache a resistência de cada trecho de fio",
-     "conta": "R = ρ · L/A = 0,4 · L/2 → R = 0,2 · L | 25 m: 0,2 · 25 = 5 Ω | 10 m: 0,2 · 10 = 2 Ω",
-     "porque": "A unidade Ω·mm²/m dividida por mm² dá Ω/m: o fio tem 0,2 Ω por metro. Há dois trechos de 25 m (ida e volta) e dois de 10 m.",
+     "conta": "R = (ρ × L)/S → R = (0,4 × L)/2 → R = 0,2 × L | 25 m: 0,2 × 25 = 5 Ω | 10 m: 0,2 × 10 = 2 Ω",
+     "porque": "É a resistência de um fio: ρ é a resistividade (0,4 Ω mm²/m), L o comprimento em metros e S a área da seção (2 mm²). Há dois trechos de 25 m e dois de 10 m na figura.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte o ramo da direita e o paralelo",
-     "conta": "ramo de B: 2 + 116 + 2 = 120 Ω | paralelo com 40 Ω: (40 · 120)/(40 + 120) = 4800/160 = 30 Ω",
-     "porque": "Os dois fios de 10 m estão em série com o resistor de 116 Ω, e esse ramo inteiro fica em paralelo com o de 40 Ω, entre os pontos A e o de baixo.",
+     "faz": "Junte o ramo da direita com o de 40 Ω",
+     "conta": "R_ramo = 2 + 116 + 2 = 120 Ω | R_p = (40 × 120)/(40 + 120) = 4800/160 = 30 Ω",
+     "porque": "Os dois fios de 10 m estão em série com o resistor de 116 Ω: somam. Esse ramo fica em paralelo com o de 40 Ω; para dois em paralelo, vale o produto dividido pela soma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os fios de 25 m e ache a corrente total",
-     "conta": "R_total = 5 + 30 + 5 = 40 Ω → i = 200/40 = 5 A",
-     "porque": "Os dois fios de 25 m estão em série com o paralelo; a bateria de 200 V empurra a corrente por esse conjunto.",
+     "faz": "Ache a corrente total",
+     "conta": "R_total = 5 + 30 + 5 = 40 Ω | i = U/R_total → i = 200/40 = 5 A",
+     "porque": "Os dois fios de 25 m estão em série com o paralelo. Depois, lei de Ohm com os 200 V da bateria.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a corrente no ramo de 116 Ω",
-     "conta": "U_paralelo = 30 · 5 = 150 V → i_ramo = 150/120 = 1,25 A",
-     "porque": "O paralelo recebe 150 V; o ramo da direita, com 120 Ω, leva só uma parte da corrente total.",
+     "faz": "Ache a corrente no ramo da direita",
+     "conta": "U_p = R_p × i → U_p = 30 × 5 = 150 V | i_ramo = U_p/R_ramo → i_ramo = 150/120 = 1,25 A",
+     "porque": "O paralelo recebe 150 V, e o ramo de 120 Ω tem essa mesma tensão. Por ele passa só parte dos 5 A.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a queda no fio de A até B",
-     "conta": "U_AB = 2 Ω · 1,25 A = 2,5 V",
-     "porque": "Entre A e B há só o fio de 10 m de cima, com 2 Ω, percorrido pela corrente do ramo de 116 Ω. Essa queda é a ddp pedida: alternativa B.",
-     "tipo": "concluir"
+     "faz": "Calcule a tensão no fio de A até B",
+     "conta": "U_AB = R_AB × i_ramo → U_AB = 2 × 1,25 = 2,5 V",
+     "porque": "Entre A e B há só o fio de 10 m de cima, de 2 Ω, percorrido pela corrente do ramo. É a alternativa B.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa B — a ddp entre A e B é 2,5 V.",
    "checagem": "Some as quedas na malha da direita: 2,5 V no fio de 10 m de cima + 116 · 1,25 = 145 V no resistor + 2,5 V no fio de baixo = 150 V, exatamente a tensão do resistor de 40 Ω (40 · 3,75 A = 150 V). E 3,75 A + 1,25 A = 5 A, a corrente total.",
    "erradas": {
-    "A": "Sai de parar na resistência do fio: 0,4 · 10/2 = 2,0 Ω é a resistência do trecho de A até B, não a ddp; falta multiplicar pela corrente do ramo: 2 Ω × 1,25 A = 2,5 V.",
+    "A": "Sai de parar na resistência do fio de A até B: (0,4 × 10)/2 = 2,0 Ω. A ddp é ela vezes a corrente do ramo: 2 × 1,25 = 2,5 V.",
     "C": "3,0 V não confere: exigiria 1,5 A no ramo, 180 V no paralelo e 6 A no total; com 6 A nos 10 Ω dos fios de 25 m sobrariam só 140 V para o paralelo.",
     "D": "3,5 V não confere: exigiria 1,75 A no ramo, 210 V no paralelo (mais que os 200 V da bateria), o que é impossível.",
     "E": "4,5 V não confere: exigiria 2,25 A no ramo e 270 V no paralelo, mais que os 200 V da bateria."
    },
-   "armadilha": "A e B estão ligados só por fio, e quem trata o fio como ideal acha ddp zero e não sabe por onde começar; o fio de 10 m tem 2 Ω.",
+   "armadilha": "Ver 2,0 Ω no fio de A até B e marcar 2,0 leva à A. Esse é o valor da resistência; a ddp é ela vezes a corrente do ramo, 2 × 1,25 = 2,5 V.",
    "alerta": "",
    "essencial": {
     "pede": "A ddp entre A e B, ligados por 10 m de fio com resistência.",
@@ -917,28 +912,28 @@
   ],
   "quadro": [
    {
-    "linha": "R = 0,4 · L/2 = 0,2 · L",
+    "linha": "R = 0,2 × L",
     "nota": "ohms por metro de fio"
    },
    {
-    "linha": "2 + 116 + 2 = 120 Ω",
-    "nota": "ramo de B com os fios de 10 m"
+    "linha": "R_ramo = 2 + 116 + 2 = 120 Ω",
+    "nota": "ramo da direita"
    },
    {
-    "linha": "(40 · 120)/(40 + 120) = 30 Ω",
+    "linha": "R_p = (40 × 120)/(40 + 120) = 4800/160 = 30 Ω",
     "nota": "paralelo"
    },
    {
-    "linha": "5 + 30 + 5 = 40 Ω → i = 200/40 = 5 A",
+    "linha": "i = 200/40 = 5 A",
     "nota": "corrente total"
    },
    {
-    "linha": "150/120 = 1,25 A",
-    "nota": "corrente no ramo de B"
+    "linha": "i_ramo = 150/120 = 1,25 A",
+    "nota": "ramo da direita"
    },
    {
-    "linha": "U_AB = 2 · 1,25 = 2,5 V",
-    "nota": "queda no fio de A até B"
+    "linha": "U_AB = 2 × 1,25 = 2,5 V",
+    "nota": "fio de A até B"
    }
   ],
   "visual": null,
@@ -951,7 +946,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3793c002": {
   "n": "18",

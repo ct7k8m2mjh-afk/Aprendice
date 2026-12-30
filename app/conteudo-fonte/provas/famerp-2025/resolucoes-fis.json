@@ -897,33 +897,33 @@
    "pista": "Converta 110 W para kW.",
    "passos": [
     {
-     "faz": "Horas no mês",
-     "conta": "36,3/0,11 = 330 h",
-     "porque": "Δt = E/P.",
+     "faz": "Passe a potência para quilowatt",
+     "conta": "P = 110 W → P = 110/1000 → P = 0,11 kW",
+     "porque": "O consumo está em kWh, que é quilowatt vezes hora. 1 kW vale 1000 W.",
      "tipo": "calcular"
     },
     {
-     "faz": "Por dia",
-     "conta": "330/30 = 11 h",
-     "porque": "30 dias.",
+     "faz": "Ache as horas no mês",
+     "conta": "E = P × Δt → Δt = E/P → Δt = 36,3/0,11 → Δt = 330 h",
+     "porque": "A energia E é a potência P vezes o tempo Δt ligado; para achar o tempo, P passa dividindo. E = 36,3 kWh por mês (enunciado).",
      "tipo": "calcular"
     },
     {
-     "faz": "Marque",
-     "conta": "11 h",
-     "porque": "É a alternativa D.",
+     "faz": "Divida pelos dias",
+     "conta": "330/30 → 11 h",
+     "porque": "As 330 h são do mês inteiro, e o mês tem 30 dias (enunciado). É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 11 h.",
    "checagem": "De volta: 0,11 kW × 11 h × 30 = 36,3 kWh.",
    "erradas": {
-    "A": "Não confere: 8 h por dia dariam 0,11 × 8 × 30 = 26,4 kWh.",
-    "B": "Não confere: 12 h por dia dariam 39,6 kWh.",
-    "C": "Não confere: 9 h por dia dariam 29,7 kWh.",
-    "E": "Não confere: 10 h por dia dariam 33 kWh."
+    "A": "8 h não confere: em 30 dias seriam 240 h, e o consumo seria 0,11 × 240 = 26,4 kWh, não 36,3. O engano comum é estimar o tempo sem usar o consumo dado.",
+    "B": "Sai de arredondar 0,11 kW para 0,10 kW: 36,3/0,10 = 363 h, e 363/30 = 12,1. Com o valor certo, são 330 h no mês e 11 h por dia.",
+    "C": "9 h não confere: em 30 dias seriam 270 h, e o consumo seria 0,11 × 270 = 29,7 kWh, não 36,3. O engano comum é não conferir o tempo com o consumo dado.",
+    "E": "Sai de arredondar 0,11 kW para 0,12 kW: 36,3/0,12 = 302,5 h, e 302,5/30 ≈ 10. Com o valor certo, são 330 h no mês e 11 h por dia."
    },
-   "armadilha": "Não converter watts em quilowatts.",
+   "armadilha": "Arredondar 0,11 kW para 0,10 kW: 36,3/0,10 = 363 h no mês, e 363/30 = 12,1 leva à alternativa B. As opções estão a 1 h uma da outra: use 0,11.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo médio diário de funcionamento do compressor.",
@@ -939,12 +939,24 @@
   ],
   "quadro": [
    {
-    "linha": "36,3/0,11 = 330 h",
-    "nota": "mês"
+    "linha": "P = 0,11 kW",
+    "nota": "em quilowatt"
    },
    {
-    "linha": "330/30 = 11 h",
-    "nota": "dia"
+    "linha": "Δt = E/P",
+    "nota": "isola o tempo"
+   },
+   {
+    "linha": "Δt = 36,3/0,11",
+    "nota": "energia e potência"
+   },
+   {
+    "linha": "Δt = 330 h",
+    "nota": "no mês"
+   },
+   {
+    "linha": "11 h",
+    "nota": "por dia"
    }
   ],
   "visual": null,
@@ -957,7 +969,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pe4110729": {
   "n": "69",
@@ -989,33 +1005,27 @@
    "pista": "Qual o ângulo entre a força magnética e a velocidade? Uma força assim realiza trabalho?",
    "passos": [
     {
-     "faz": "Direção da força",
-     "conta": "F ⊥ v",
-     "porque": "Sempre, pela regra do produto vetorial.",
+     "faz": "Veja a direção da força",
+     "conta": "F perpendicular a v",
+     "porque": "A força magnética é sempre perpendicular à velocidade: empurra o próton de lado, nunca para a frente nem para trás.",
      "tipo": "localizar"
     },
     {
-     "faz": "Trabalho",
-     "conta": "τ = F·d·cos 90° = 0",
-     "porque": "Força perpendicular ao deslocamento.",
+     "faz": "Calcule o trabalho",
+     "conta": "trabalho = F × d × cos 90° = 0",
+     "porque": "Trabalho é a energia que a força dá ou tira do corpo: força, vezes distância, vezes o cosseno do ângulo entre elas. Com 90°, o cosseno é 0.",
      "tipo": "calcular"
     },
     {
-     "faz": "Energia cinética",
-     "conta": "ΔEc = τ = 0 → |v| constante",
-     "porque": "Teorema da energia cinética.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Direção de v",
-     "conta": "muda: a força desvia o próton",
-     "porque": "Resultante não nula perpendicular a v.",
+     "faz": "Veja o módulo da velocidade",
+     "conta": "ΔEc = trabalho = 0 | Ec = (m × v²)/2 constante: v constante",
+     "porque": "Sem trabalho, a energia cinética Ec (a do movimento) não varia. A massa m não muda, então o valor de v também não.",
      "tipo": "comparar"
     },
     {
-     "faz": "Conclua",
-     "conta": "módulo constante, direção muda",
-     "porque": "Alternativa C.",
+     "faz": "Veja a direção da velocidade",
+     "conta": "F ≠ 0 e de lado: a direção de v muda",
+     "porque": "Há força, então o próton não segue em linha reta: ele curva. O módulo fica igual e a direção muda: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1027,7 +1037,7 @@
     "D": "Quem marca D imagina a força magnética freando o próton, como um atrito na direção do movimento. Ela é perpendicular a v: não freia, só muda a direção.",
     "E": "Quem marca E imagina o campo empurrando o próton ao longo do movimento, como um campo elétrico paralelo a v. A força magnética é perpendicular a v: não acelera, só desvia."
    },
-   "armadilha": "Achar que toda força muda a rapidez; força perpendicular à velocidade só muda a direção.",
+   "armadilha": "Achar que toda força muda a rapidez leva à alternativa A. Força perpendicular à velocidade muda só a direção.",
    "alerta": "",
    "essencial": {
     "pede": "O efeito da força magnética sobre a velocidade do próton.",
@@ -1047,20 +1057,24 @@
   ],
   "quadro": [
    {
-    "linha": "F ⊥ v",
-    "nota": "força magnética"
+    "linha": "F perpendicular a v",
+    "nota": "empurra de lado"
    },
    {
-    "linha": "τ = F·d·cos 90° = 0",
-    "nota": "sem trabalho"
+    "linha": "trabalho = F × d × cos 90° = 0",
+    "nota": "cos 90° = 0"
    },
    {
-    "linha": "ΔEc = 0 → |v| constante",
-    "nota": "módulo"
+    "linha": "ΔEc = trabalho = 0",
+    "nota": "sem trabalho, energia igual"
    },
    {
-    "linha": "Resposta: C",
-    "nota": "só a direção muda"
+    "linha": "Ec = (m × v²)/2 constante: v constante",
+    "nota": "o módulo não muda"
+   },
+   {
+    "linha": "F ≠ 0 e de lado: a direção de v muda",
+    "nota": "o próton curva"
    }
   ],
   "visual": null,
@@ -1073,6 +1087,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -475,7 +475,7 @@
    "antes": {
     "texto": "A frequência de uma onda é imposta pela fonte, que aqui é a mão de Pedro: cada balanço gera um pulso, dos dois lados da emenda. Por isso a frequência é a mesma na corda fina e na grossa. O que muda de um meio para outro é a velocidade, e com ela o comprimento de onda, pela relação v = λ · f.",
     "formulas": [
-     "v = λ · f, logo λ = v ÷ f",
+     "v = λ × f, logo λ = v/f",
      "mudança de meio: f constante; v e λ mudam juntos"
     ],
     "simbolos": [
@@ -497,61 +497,55 @@
    "passos": [
     {
      "faz": "Fixe a frequência",
-     "conta": "f (Pedro) = f (Maria) = frequência da mão de Pedro",
-     "porque": "Cada oscilação da mão gera um pulso que atravessa a emenda; quantos pulsos passam por segundo não muda de um lado para o outro.",
-     "tipo": "localizar"
+     "conta": "f_Pedro = f_Maria",
+     "porque": "A frequência f é quantas oscilações passam por segundo. Quem a decide é a mão de Pedro: cada balanço gera um pulso, que atravessa a emenda. Isso elimina A e B.",
+     "tipo": "eliminar"
     },
     {
      "faz": "Isole o comprimento de onda",
-     "conta": "v = λ · f → λ = v/f",
-     "porque": "O f, que multiplica o λ, passa para o outro lado dividindo. Com f igual nos dois lados, λ é proporcional a v.",
+     "conta": "v = λ × f → λ = v/f",
+     "porque": "A cada oscilação a onda anda um comprimento de onda (λ), e são f oscilações por segundo: por isso v = λ × f. O f que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare os dois lados",
-     "conta": "v(Pedro) > v(Maria) → λ(Pedro) = v(Pedro)/f > λ(Maria) = v(Maria)/f",
-     "porque": "Mesmo denominador f: a fração com numerador maior é maior. O enunciado diz que a velocidade é maior do lado de Pedro.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "f igual e λ maior do lado de Pedro → C",
-     "porque": "É exatamente o que a C afirma.",
+     "conta": "v_Pedro/f > v_Maria/f | λ_Pedro > λ_Maria",
+     "porque": "O enunciado diz que a velocidade é maior do lado de Pedro. Com o mesmo f embaixo, a fração de v maior é a maior. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a frequência é a mesma dos dois lados, mas o comprimento de onda é maior do lado de Pedro.",
    "checagem": "Pense num caso numérico: se f = 2 Hz e as velocidades forem 6 m/s (Pedro) e 4 m/s (Maria), os comprimentos de onda saem 3 m e 2 m: maior do lado de Pedro, como na C.",
    "erradas": {
-    "A": "Supõe λ fixo e f variando, mas a frequência é imposta pela fonte e não muda na emenda; quem muda com a velocidade é o λ.",
-    "B": "Além de fixar λ por engano, põe a frequência maior do lado mais lento: com λ fixo, f = v/λ seria até menor do lado de Maria.",
-    "D": "Acerta a frequência igual, mas inverte o λ: λ = v/f é maior onde v é maior, e v é maior do lado de Pedro."
+    "A": "Quem marca A pensa que, se a onda anda mais rápido do lado de Pedro, oscila mais vezes por segundo. Mas a frequência vem da mão de Pedro e é a mesma; o que cresce com a velocidade é λ.",
+    "B": "Quem marca B acha que Maria compensa a velocidade menor com mais oscilações. A frequência vem da mão de Pedro e é a mesma dos dois lados; o que diminui com a velocidade é λ.",
+    "D": "Quem marca D acerta a frequência, mas pensa que na corda mais grossa a onda também é mais comprida. Como λ = v/f e f é igual, λ é maior onde v é maior: do lado de Pedro."
    },
-   "armadilha": "Achar que na mudança de meio a frequência muda; ela é da fonte e fica a mesma, e v e λ variam juntos.",
+   "armadilha": "Achar que na parte mais rápida a corda oscila mais vezes e marcar A. A frequência vem da mão de Pedro e não muda; quem muda com v é λ.",
    "alerta": "",
    "essencial": {
     "pede": "Comparar frequência e comprimento de onda nos dois lados de uma corda com emenda.",
-    "chave": "f é da fonte e não muda; λ = v ÷ f é maior onde v é maior.",
+    "chave": "f é da fonte e não muda; λ = v/f é maior onde v é maior.",
     "cuidado": "Não inverter: velocidade maior dá comprimento de onda maior."
    }
   },
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "Frequência só depende da fonte: elimina A e B; entre C e D, λ = v ÷ f acompanha a velocidade, maior do lado de Pedro."
+    "ideia": "Frequência só depende da fonte: elimina A e B; entre C e D, λ = v/f acompanha a velocidade, maior do lado de Pedro."
    }
   ],
   "quadro": [
    {
-    "linha": "f(Pedro) = f(Maria)",
-    "nota": "a fonte impõe a frequência"
+    "linha": "f_Pedro = f_Maria",
+    "nota": "a mão de Pedro decide a frequência"
    },
    {
-    "linha": "v = λ · f → λ = v/f",
+    "linha": "v = λ × f → λ = v/f",
     "nota": "f passa dividindo"
    },
    {
-    "linha": "v(Pedro) > v(Maria) → λ(Pedro) > λ(Maria)",
+    "linha": "v_Pedro/f > v_Maria/f | λ_Pedro > λ_Maria",
     "nota": "mesmo f: λ acompanha v"
    }
   ],
@@ -567,6 +561,7 @@
    "lote": "fis-0061"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]
@@ -609,15 +604,15 @@
    "pista": "Descubra primeiro I e a ddp em cada resistor na ligação em série.",
    "passos": [
     {
-     "faz": "Ache a corrente em série",
-     "conta": "I = P/U → I = 24/12 = 2 A",
-     "porque": "Em série a corrente é a mesma nos dois, e a potência total é U × I do conjunto.",
+     "faz": "Ache a corrente na série",
+     "conta": "P = U × I → I = P/U → I = 24/12 = 2 A",
+     "porque": "P = U × I dá a potência elétrica. Os 24 W e os 12 V são do conjunto. Em série, a corrente é a mesma nos dois.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache cada resistência",
-     "conta": "R_total = 12/2 = 6 Ω → R = 6/2 = 3 Ω",
-     "porque": "Os dois resistores são idênticos e estão em série.",
+     "faz": "Ache a resistência de cada um",
+     "conta": "R_total = U/I → R_total = 12/2 = 6 Ω | R = 6/2 = 3 Ω",
+     "porque": "Lei de Ohm, U = R × I, no conjunto em série. Em série as resistências somam; como os dois são idênticos, cada um tem a metade.",
      "tipo": "calcular"
     },
     {
@@ -628,25 +623,19 @@
     },
     {
      "faz": "Calcule P₂",
-     "conta": "I total = 2 + 2 = 4 A → P₂ = 6 × 4 = 24 W",
-     "porque": "A fonte fornece a corrente dos dois ramos com 6 V.",
+     "conta": "I_total = 2 + 2 = 4 A | P₂ = V₂ × I_total → P₂ = 6 × 4 = 24 W",
+     "porque": "Em paralelo, a fonte fornece a corrente dos dois ramos. De novo P = U × I, agora com 6 V e 4 A. É a alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "V₂ = 6 V | P₂ = 24 W",
-     "porque": "É a alternativa A.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 6 V e 24 W.",
    "checagem": "Por resistor: cada um dissipa R × I² = 3 × 2² = 12 W nas duas ligações, porque a corrente nele é a mesma. Dois resistores: 24 W, em série e em paralelo.",
    "erradas": {
     "B": "Sai de contar a potência de um resistor só: 6 V × 2 A = 12 W. No paralelo são dois ramos, 4 A no total, 24 W.",
-    "C": "Não confere: com 12 V em cada resistor de 3 Ω, a corrente seria 12/3 = 4 A, o dobro de I.",
-    "D": "Não confere: 12 V em cada resistor dariam 4 A e 48 W por resistor; nem a tensão nem a potência mantêm a corrente I."
+    "C": "Quem marca C mantém no paralelo os 12 V da série. Mas aí cada resistor de 3 Ω recebe os 12 V inteiros e leva 12/3 = 4 A, o dobro de I. Para manter 2 A bastam 6 V.",
+    "D": "Quem marca D mantém os 12 V e conta a potência de um resistor só da série (12 W). Em paralelo, 12 V em cada resistor de 3 Ω dariam 4 A, o dobro de I. Para manter 2 A bastam 6 V."
    },
-   "armadilha": "Manter os 12 V no paralelo: em paralelo cada resistor recebe a ddp inteira do conjunto, então para ter a mesma corrente basta a ddp que ele tinha na série, 6 V.",
+   "armadilha": "Manter os 12 V no paralelo leva à C. Ali cada resistor recebe a tensão inteira do conjunto; para levar a mesma corrente, basta a que ele tinha na série, 6 V.",
    "alerta": "",
    "essencial": {
     "pede": "A ddp V₂ e a potência P₂ de dois resistores iguais em paralelo com a mesma corrente I de cada um em série.",
@@ -663,18 +652,18 @@
   "quadro": [
    {
     "linha": "I = 24/12 = 2 A",
-    "nota": "série: potência total dividida pela ddp"
+    "nota": "corrente na série"
    },
    {
-    "linha": "R = (12/2)/2 = 3 Ω",
+    "linha": "R = 6/2 = 3 Ω",
     "nota": "cada resistor"
    },
    {
     "linha": "V₂ = 3 × 2 = 6 V",
-    "nota": "mesma corrente I em cada"
+    "nota": "mesma corrente em cada um"
    },
    {
-    "linha": "P₂ = 6 × (2 + 2) = 24 W",
+    "linha": "P₂ = 6 × 4 = 24 W",
     "nota": "dois ramos de 2 A"
    }
   ],
@@ -690,6 +679,7 @@
    "lote": "fis-0064"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  }

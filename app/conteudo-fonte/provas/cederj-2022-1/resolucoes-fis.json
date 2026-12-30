@@ -632,31 +632,31 @@
    "passos": [
     {
      "faz": "Escolha a ligação",
-     "conta": "amperímetro: mesma corrente do trecho → série",
-     "porque": "Só em série toda a corrente do trecho atravessa o aparelho; isso elimina B e D.",
+     "conta": "i do amperímetro = i do trecho",
+     "porque": "O amperímetro mede a corrente que passa por dentro dele. Em série, no mesmo caminho, passa por ele toda a corrente do trecho. Saem B e D.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Veja o efeito de RA na corrente",
-     "conta": "i = U/Re → i' = U/(Re + RA)",
-     "porque": "Em série, a resistência do amperímetro se soma à do trecho e reduz a corrente que se quer medir.",
+     "faz": "Veja a corrente sem e com o aparelho",
+     "conta": "sem: i = U/Re | com: i = U/(Re + RA)",
+     "porque": "Pela lei de Ohm, corrente é tensão U sobre resistência. Em série as resistências se somam: o aparelho aumenta o total e diminui a corrente que se quer medir.",
      "tipo": "comparar"
     },
     {
      "faz": "Compare RA com Re",
-     "conta": "RA ≪ Re → i' ≈ U/Re = i",
-     "porque": "Se RA for desprezível perto de Re, a corrente quase não muda e a leitura é fiel. Alternativa C.",
+     "conta": "Re = 100 Ω | RA = 0,1 Ω | Re + RA = 100,1 Ω",
+     "porque": "Com estes valores de exemplo, a soma quase não muda, e a corrente também não. Por isso RA tem de ser muito menor que Re. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — em série, com RA muito menor que Re.",
    "checagem": "Exemplo: trecho de 100 Ω em 10 V. Sem aparelho, 0,1 A. Com RA = 0,1 Ω, i = 10/100,1 ≈ 0,0999 A (quase igual); com RA = 1 000 Ω, i = 10/1 100 ≈ 0,009 A, a corrente cai a menos de um décimo.",
    "erradas": {
-    "A": "Acerta a série mas erra a resistência: RA muito maior que Re somaria muito ao trecho e derrubaria a corrente que se quer medir.",
-    "B": "Em paralelo, o amperímetro de resistência pequena desviaria quase toda a corrente do trecho, como um curto, e não mediria a corrente dele.",
-    "D": "É a ligação do voltímetro: em paralelo e com resistência muito grande mede tensão, não corrente do trecho."
+    "A": "Quem marca A acerta a série, mas pensa que resistência grande protege o aparelho. Ela se soma à do trecho e derruba a corrente que se quer medir. RA tem de ser quase zero.",
+    "B": "Quem marca B lembra da resistência pequena, mas liga em paralelo. Aí quase toda a corrente desvia pelo aparelho, como num curto, e a leitura não é a do trecho.",
+    "D": "Quem marca D usa a regra do voltímetro: em paralelo e com resistência enorme, o aparelho mede tensão. Para medir corrente, ele vai em série e com resistência quase zero."
    },
-   "armadilha": "Trocar as regras do amperímetro (série, resistência quase zero) com as do voltímetro (paralelo, resistência enorme).",
+   "armadilha": "Usar no amperímetro a regra do voltímetro, em paralelo e com resistência enorme, leva à D. Amperímetro: em série e com resistência quase zero.",
    "alerta": "",
    "essencial": {
     "pede": "Como ligar o amperímetro e como deve ser RA para ele se comportar como ideal.",
@@ -672,16 +672,28 @@
   ],
   "quadro": [
    {
-    "linha": "amperímetro → série",
-    "nota": "mesma corrente do trecho"
+    "linha": "i do amperímetro = i do trecho",
+    "nota": "escolha a ligação"
    },
    {
-    "linha": "i' = U/(Re + RA)",
-    "nota": "RA soma ao trecho"
+    "linha": "sem: i = U/Re",
+    "nota": "veja a corrente sem e com o aparelho"
    },
    {
-    "linha": "RA ≪ Re → i' ≈ U/Re",
-    "nota": "a corrente quase não muda"
+    "linha": "com: i = U/(Re + RA)",
+    "nota": "veja a corrente sem e com o aparelho"
+   },
+   {
+    "linha": "Re = 100 Ω",
+    "nota": "compare RA com Re"
+   },
+   {
+    "linha": "RA = 0,1 Ω",
+    "nota": "compare RA com Re"
+   },
+   {
+    "linha": "Re + RA = 100,1 Ω",
+    "nota": "compare RA com Re"
    }
   ],
   "visual": null,
@@ -694,6 +706,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

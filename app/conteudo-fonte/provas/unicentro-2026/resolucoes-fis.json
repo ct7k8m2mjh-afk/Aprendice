@@ -662,27 +662,27 @@
    "pista": "Compare a equação dada com a forma A · sen(kx − ωt): qual número faz o papel de k e qual faz o papel de ω?",
    "passos": [
     {
-     "faz": "Identifique k e ω na equação",
-     "conta": "sen(89,8x − 4,41t) → k = 89,8 rad/m | ω = 4,41 rad/s",
-     "porque": "O coeficiente de x é o número de onda e o de t é a frequência angular; a amplitude 0,00327 m fica de fora.",
+     "faz": "Identifique os números da equação",
+     "conta": "k = 89,8 rad/m | ω = 4,41 rad/s",
+     "porque": "A onda tem a forma y = A × sen(k × x − ω × t). O número que multiplica x é k (número de onda), e o que multiplica t é ω (frequência angular). O 0,00327 é a amplitude A e não entra.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a velocidade em m/s",
-     "conta": "v = ω/k = 4,41/89,8 → v ≈ 0,0491 m/s",
-     "porque": "Como ω = 2πf e k = 2π/λ, a razão ω/k é λ · f, que é a velocidade da onda; o 2π se cancela.",
+     "faz": "Ache a fórmula da velocidade",
+     "conta": "v = λ × f → v = (2π/k) × (ω/(2π)) → v = ω/k",
+     "porque": "A onda anda um λ em cada oscilação, f vezes por segundo: v = λ × f. Como k = 2π/λ e ω = 2π × f, saem λ = 2π/k e f = ω/(2π). O 2π cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta para cm/s",
-     "conta": "0,0491 m/s × 100 → 4,91 cm/s",
-     "porque": "Um metro tem 100 centímetros, então o número fica 100 vezes maior em cm/s.",
+     "faz": "Calcule",
+     "conta": "v = 4,41/89,8 → v ≈ 0,0491 m/s",
+     "porque": "Com k em rad/m e ω em rad/s, o resultado sai em m/s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "v ≈ 4,91 cm/s",
-     "porque": "É o valor da alternativa D.",
+     "faz": "Passe para cm/s",
+     "conta": "v ≈ 0,0491 × 100 → v ≈ 4,91 cm/s",
+     "porque": "A pergunta pede em cm/s, e 1 m tem 100 cm. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -691,10 +691,10 @@
    "erradas": {
     "A": "Não confere: ω/k dá 0,0491 m/s; 0,00491 é dez vezes menor que esse valor, e nenhuma conversão de m/s para cm/s divide o número.",
     "B": "Sai de parar em m/s: 4,41/89,8 ≈ 0,0491 m/s. A pergunta pede cm/s, e faltou multiplicar por 100.",
-    "C": "Não confere: 0,491 seria o valor em m/s multiplicado só por 10; como 1 m = 100 cm, a conversão multiplica por 100.",
+    "C": "Quem marca C faz a conta certa, 0,0491 m/s, mas multiplica por 10 na conversão. Isso seria decímetro; um metro tem 100 centímetros: 4,91 cm/s.",
     "E": "Sai de converter para mm/s em vez de cm/s: 0,0491 m/s × 1 000 = 49,1 mm/s. Em centímetros o fator é 100."
    },
-   "armadilha": "Acertar v = ω/k em m/s e marcar 0,0491 sem converter: a pergunta pede a velocidade em cm/s.",
+   "armadilha": "Parar em v ≈ 0,0491, que está em m/s, e marcar B. A pergunta pede em cm/s: multiplique por 100.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade, em cm/s, de uma onda dada por y = 0,00327 · sen(89,8x − 4,41t) no SI.",
@@ -710,20 +710,20 @@
   ],
   "quadro": [
    {
-    "linha": "k = 89,8 | ω = 4,41",
-    "nota": "coeficientes de x e de t"
+    "linha": "k = 89,8 rad/m | ω = 4,41 rad/s",
+    "nota": "k multiplica x, ω multiplica t"
    },
    {
-    "linha": "v = ω/k = 4,41/89,8",
-    "nota": "razão entre ω e k"
+    "linha": "v = λ × f → v = (2π/k) × (ω/(2π)) → v = ω/k",
+    "nota": "o 2π cancela"
    },
    {
-    "linha": "v ≈ 0,0491 m/s",
-    "nota": "resultado no SI"
+    "linha": "v = 4,41/89,8 → v ≈ 0,0491 m/s",
+    "nota": "velocidade em m/s"
    },
    {
-    "linha": "0,0491 × 100 = 4,91 cm/s",
-    "nota": "m para cm: × 100"
+    "linha": "v ≈ 0,0491 × 100 → v ≈ 4,91 cm/s",
+    "nota": "1 m = 100 cm"
    }
   ],
   "visual": null,
@@ -736,7 +736,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe486a966": {
   "n": "51",
@@ -776,38 +779,38 @@
    "passos": [
     {
      "faz": "Escreva a resistência original",
-     "conta": "R = ρL/A",
-     "porque": "Mesmo material, mesma ρ: só L e A mudam.",
+     "conta": "R = (ρ × L)/A",
+     "porque": "Essa fórmula liga a resistência às medidas do fio: L é o comprimento, A a área da seção e ρ a resistividade, que só depende do material. O cobre não muda, então ρ é a mesma.",
      "tipo": "localizar"
     },
     {
-     "faz": "Substitua as mudanças",
-     "conta": "R' = ρ(2L)/(A/2)",
-     "porque": "O comprimento dobra (2L) e a área cai à metade (A/2).",
+     "faz": "Ponha as medidas novas",
+     "conta": "R' = (ρ × 2L)/(A/2)",
+     "porque": "O enunciado dobra o comprimento (2L) e reduz a área à metade (A/2).",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique a fração",
-     "conta": "R' = ρ(2L)/(A/2) → R' = 4ρL/A",
-     "porque": "Dividir por A/2 é multiplicar por 2/A; 2 × 2 = 4.",
+     "conta": "R' = ρ × 2L × (2/A) → R' = 4 × (ρ × L)/A",
+     "porque": "Dividir por A/2 é multiplicar por 2/A. Juntando os dois fatores: 2 × 2 = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com R",
-     "conta": "R' = 4 × (ρL/A) → R' = 4R",
-     "porque": "O fator 2 do comprimento e o fator 2 da área aumentam a resistência: os dois fatores 2 se multiplicam: 2 × 2 = 4.",
+     "conta": "R' = 4R",
+     "porque": "O que sobrou depois do 4, (ρ × L)/A, é a resistência original R. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 4R.",
    "checagem": "Pense em pedaços: emendar dois fios iguais em série dá 2R; um fio com metade da área conduz como metade de um par de fios em paralelo, e cada metade sozinha tem o dobro da resistência. 2 × 2 = 4R.",
    "erradas": {
-    "A": "Sai de inverter a proporção: (A/2)/(2L) daria R/4. A resistência cresce com o comprimento, não diminui.",
+    "A": "Quem marca A acha que fio mais comprido e mais fino conduz melhor e divide duas vezes por 2: R/4. É o contrário: a resistência cresce com o comprimento e com a redução da área.",
     "B": "Sai de achar que os efeitos se cancelam (multiplicar por 2 e dividir por 2). Mas a área está no denominador: dividir A por 2 também multiplica R por 2.",
     "C": "Sai de considerar só o comprimento: 2L dá 2R. Faltou o fator 2 da área menor.",
     "E": "Sai de reduzir o raio à metade em vez da área: área A/4 e comprimento 2L dão 2 × 4 = 8R. O enunciado reduz a área, não o raio."
    },
-   "armadilha": "Achar que dobrar o comprimento e dividir a área por 2 se compensam: os dois efeitos aumentam a resistência.",
+   "armadilha": "Achar que dobrar o comprimento e reduzir a área à metade se compensam leva à alternativa B (R). Os dois efeitos aumentam a resistência.",
    "alerta": "",
    "essencial": {
     "pede": "A nova resistência de um fio de cobre com o dobro do comprimento e metade da área.",
@@ -823,16 +826,16 @@
   ],
   "quadro": [
    {
-    "linha": "R = ρL/A",
-    "nota": "segunda lei de Ohm"
+    "linha": "R = (ρ × L)/A",
+    "nota": "resistência original"
    },
    {
-    "linha": "R' = ρ(2L)/(A/2)",
-    "nota": "dobra L, área à metade"
+    "linha": "R' = (ρ × 2L)/(A/2)",
+    "nota": "comprimento 2L, área A/2"
    },
    {
-    "linha": "R' = 4ρL/A",
-    "nota": "dividir por A/2 é multiplicar por 2/A"
+    "linha": "R' = 4 × (ρ × L)/A",
+    "nota": "2 × 2 = 4"
    },
    {
     "linha": "R' = 4R",
@@ -849,7 +852,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbeca3447": {
   "n": "48",

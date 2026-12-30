@@ -738,39 +738,39 @@
    "pista": "Conte os fusos para achar λ em função de L.",
    "passos": [
     {
-     "faz": "Ache λ",
-     "conta": "3 fusos: L = 3λ/2 → λ = 2L/3",
-     "porque": "Cada fuso é λ/2.",
+     "faz": "Ache o comprimento de onda",
+     "conta": "L = 3 × (λ/2) → λ = 2L/3",
+     "porque": "Um arco entre dois pontos parados (nós) mede meia onda, λ/2. Na figura há 3 arcos no comprimento L.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a velocidade",
+     "conta": "v = λ × f → v = (2L/3) × f → v = 2Lf/3",
+     "porque": "Em 1 s saem f ondas de comprimento λ, por isso v = λ × f. f é a frequência dada no enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Velocidade",
-     "conta": "v = λf = 2Lf/3",
-     "porque": "Equação da onda.",
+     "faz": "Isole a tração",
+     "conta": "v = √(T/μ) → v² = T/μ → T = μ × v²",
+     "porque": "A fórmula vem do enunciado. Elevar ao quadrado tira a raiz, e o μ que divide passa multiplicando.",
      "tipo": "calcular"
     },
     {
-     "faz": "Tração",
-     "conta": "T = (m/L) × (2Lf/3)² = (m/L) × 4L²f²/9 = 4mLf²/9",
-     "porque": "Taylor.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "T = 4mLf²/9",
-     "porque": "É a alternativa D.",
+     "faz": "Substitua",
+     "conta": "μ = m/L | T = (m/L) × (2Lf/3)² → T = (m/L) × (4L²f²/9) → T = 4mLf²/9",
+     "porque": "μ é a massa por metro: a massa m dividida pelo comprimento L. O quadrado vale para o 2, o L, o f e o 3; um L cancela. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — T = 4 × m × L × f²/9.",
    "checagem": "Teste de unidades: kg × m × s⁻² = N. Teste numérico: com m = 0,9 kg, L = 1 m e f = 3 Hz, λ = 2/3 m, v = 2 m/s, μ = 0,9 kg/m e T = 0,9 × 4 = 3,6 N; a fórmula dá 4 × 0,9 × 1 × 9/9 = 3,6 N.",
    "erradas": {
-    "A": "Sai de tomar λ = 3L/2 e não elevar 3/2 ao quadrado: (m/L) × (3/2) × L²f² = 3mLf²/2.",
-    "B": "Sai de usar λ = 2L/3 sem elevar ao quadrado: (m/L) × (2L/3) × L × f² = 2mLf²/3.",
-    "C": "Não confere: mLf²/3 corresponderia a v² = L²f²/3, que não sai de λ = 2L/3.",
-    "E": "Sai de tomar λ = 3L/2 (fusos invertidos): T = (m/L) × (3Lf/2)² = 9mLf²/4."
+    "A": "Dois enganos: usa λ = 3L/2 e não eleva o 3/2 ao quadrado, o que dá 3mLf²/2. O certo é λ = 2L/3 e (2/3)² = 4/9.",
+    "B": "Quem marca B acha λ = 2L/3, mas não eleva o 2/3 ao quadrado e fica com 2mLf²/3. O certo é (2/3)² = 4/9.",
+    "C": "Dois enganos: toma cada arco como uma onda inteira (λ = L/3) e não eleva o 1/3 ao quadrado. Cada arco é meia onda: λ = 2L/3.",
+    "E": "Sai de inverter a relação e usar λ = 3L/2: (3/2)² = 9/4. Com 3 arcos, L = 3λ/2, então λ = 2L/3 e (2/3)² = 4/9."
    },
-   "armadilha": "Inverter a relação entre λ e L: com 3 fusos, λ = 2L/3.",
+   "armadilha": "Inverter a relação da figura e usar λ = 3L/2: dá T = 9mLf²/4, a alternativa E. Com 3 arcos na corda, a onda é menor que ela: λ = 2L/3.",
    "alerta": "",
    "essencial": {
     "pede": "A tração na corda em função de m, L e f.",
@@ -786,20 +786,24 @@
   ],
   "quadro": [
    {
-    "linha": "L = 3λ/2 → λ = 2L/3",
-    "nota": "fusos"
+    "linha": "λ = 2L/3",
+    "nota": "ache o comprimento de onda"
    },
    {
     "linha": "v = 2Lf/3",
-    "nota": "v = λf"
+    "nota": "escreva a velocidade"
    },
    {
-    "linha": "T = (m/L) × 4L²f²/9",
-    "nota": "Taylor"
+    "linha": "T = μ × v²",
+    "nota": "isole a tração"
+   },
+   {
+    "linha": "μ = m/L",
+    "nota": "substitua"
    },
    {
     "linha": "T = 4mLf²/9",
-    "nota": "D"
+    "nota": "substitua"
    }
   ],
   "visual": null,
@@ -812,7 +816,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6daa6751": {
   "n": "67",
@@ -848,33 +855,39 @@
    "pista": "Quantas molas estão deformadas no ponto de partida?",
    "passos": [
     {
-     "faz": "Energia inicial",
-     "conta": "Ep = 2 × 8 × 0,5²/2 = 2 J",
-     "porque": "Uma comprimida e outra esticada, 0,5 m cada.",
+     "faz": "Escreva a energia de uma mola",
+     "conta": "E = (k × x²)/2 → E = (8 × 0,5²)/2 → E = 1 J",
+     "porque": "É a energia guardada numa mola deformada. O enunciado dá k = 8 N/m; x = 0,5 m é a deformação.",
      "tipo": "calcular"
     },
     {
-     "faz": "No centro",
-     "conta": "0,2 × v²/2 = 2 → v² = 20",
-     "porque": "Toda a energia vira cinética.",
+     "faz": "Some as duas molas",
+     "conta": "E_total = 2 × E → E_total = 2 × 1 → E_total = 2 J",
+     "porque": "Na figura 2, ao comprimir uma mola em 0,5 m, o bloco estica a outra em 0,5 m. As duas guardam a mesma energia.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule v",
-     "conta": "v = √20 = 2√5 m/s",
-     "porque": "É a alternativa B.",
-     "tipo": "concluir"
+     "faz": "Use a conservação da energia",
+     "conta": "(m × v²)/2 = E_total → (0,2 × v²)/2 = 2 → v² = 20",
+     "porque": "Sem atrito, a energia só troca de forma. A velocidade é máxima no centro, com as molas relaxadas: ali toda a energia é de movimento (cinética), (m × v²)/2. Do enunciado, m = 200 g = 0,2 kg.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire a raiz",
+     "conta": "v = √20 → v = √(4 × 5) → v = 2√5 m/s",
+     "porque": "A raiz de 4 sai como 2. É a alternativa B.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa B — 2√5 m/s.",
    "checagem": "Pelo MHS: as duas molas agem juntas, k_eq = 16 N/m; ω = √(16/0,2) = √80 = 4√5 rad/s; v_máx = ω × A = 4√5 × 0,5 = 2√5 m/s.",
    "erradas": {
-    "A": "Quem marca A acerta a energia das duas molas (2 J), mas converte 200 g em 2 kg: 2 × v²/2 = 2 → v = √2 m/s. A massa certa é 0,2 kg.",
+    "A": "Quem marca A acerta a energia das duas molas (2 J), mas converte 200 g em 2 kg: (2 × v²)/2 = 2 dá v = √2 m/s. A massa certa é 0,2 kg.",
     "C": "Não confere: 2√2 m/s daria 0,8 J de energia cinética, não 2 J.",
     "D": "Não confere: √3 m/s daria 0,3 J.",
-    "E": "Não confere: √5 m/s daria 0,5 J."
+    "E": "Sai de repartir os 0,5 m entre as molas, 0,25 m em cada: 2 × (8 × 0,25²)/2 = 0,5 J e v = √5 m/s. Mas o bloco anda 0,5 m, e cada mola se deforma 0,5 m."
    },
-   "armadilha": "Contar só a mola comprimida e esquecer a esticada.",
+   "armadilha": "Repartir os 0,5 m entre as duas molas leva à E. O bloco anda 0,5 m: uma mola encurta 0,5 m e a outra estica 0,5 m.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade máxima do bloco preso às duas molas.",
@@ -890,16 +903,16 @@
   ],
   "quadro": [
    {
-    "linha": "Ep = 2 × 8 × 0,25/2 = 2 J",
-    "nota": "duas molas"
+    "linha": "E_total = 2 J",
+    "nota": "as duas molas"
    },
    {
-    "linha": "0,2 × v²/2 = 2",
-    "nota": "conservação"
+    "linha": "(m × v²)/2 = E_total",
+    "nota": "conservação da energia"
    },
    {
-    "linha": "v = √20 = 2√5 m/s",
-    "nota": "B"
+    "linha": "v = 2√5 m/s",
+    "nota": "velocidade no centro"
    }
   ],
   "visual": null,
@@ -912,7 +925,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P747f4387": {
   "n": "69",
@@ -945,33 +962,45 @@
    "pista": "Calcule a corrente total pela potência.",
    "passos": [
     {
-     "faz": "Corrente",
-     "conta": "i = 14,4/12 = 1,2 A",
-     "porque": "P = Ui.",
+     "faz": "Calcule a corrente total",
+     "conta": "P = U × i | i = P/U → i = 14,4/12 = 1,2 A",
+     "porque": "Potência é tensão vezes corrente. O enunciado dá a potência total, 14,4 W, e a figura, os 12 V do gerador.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resistência total",
-     "conta": "12/1,2 = 10 Ω → paralelo = 10 − 2 = 8 Ω",
-     "porque": "Série com 2 Ω.",
+     "faz": "Calcule a resistência total",
+     "conta": "R_total = U/i → R_total = 12/1,2 = 10 Ω",
+     "porque": "É a resistência que, com 12 V, deixa passar 1,2 A.",
      "tipo": "calcular"
     },
     {
-     "faz": "R_x",
-     "conta": "R_x × 12/(R_x + 12) = 8 → 12R_x = 8R_x + 96 → R_x = 24 Ω",
-     "porque": "É a alternativa E.",
+     "faz": "Desconte o resistor de 2 Ω",
+     "conta": "R_p = 10 − 2 = 8 Ω",
+     "porque": "Toda a corrente passa pelo 2 Ω: ele está em série e soma. O resto, R_p, é o conjunto em paralelo da direita.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Monte o paralelo",
+     "conta": "6 + 6 = 12 Ω | (R_x × 12)/(R_x + 12) = R_p → (R_x × 12)/(R_x + 12) = 8",
+     "porque": "Os dois de 6 Ω estão um depois do outro: um caminho só, de 12 Ω. Ele está em paralelo com R_x, e dois em paralelo dão produto dividido pela soma.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole R_x",
+     "conta": "12 × R_x = 8 × (R_x + 12) → 12 × R_x = 8 × R_x + 96 → 4 × R_x = 96 → R_x = 24 Ω",
+     "porque": "R_x + 12 dividia e passa multiplicando; 8 × R_x muda de lado subtraindo. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 24 Ω.",
    "checagem": "De volta: 24 ∥ 12 = 24 × 12/36 = 8 Ω; 8 + 2 = 10 Ω; P = 12²/10 = 14,4 W.",
    "erradas": {
-    "A": "Não confere: com 18 Ω, o paralelo dá 7,2 Ω, o total 9,2 Ω e P ≈ 15,7 W.",
-    "B": "Não confere: com 6 Ω, o paralelo dá 4 Ω, o total 6 Ω e P = 24 W.",
-    "C": "Não confere: com 12 Ω, o paralelo dá 6 Ω, o total 8 Ω e P = 18 W.",
+    "A": "Não confere: com 18 Ω, o paralelo dá (18 × 12)/30 = 7,2 Ω, o total 9,2 Ω e a potência 144/9,2 ≈ 15,7 W. O 18 aparece para quem soma 12 + 6 e conta um dos 6 Ω duas vezes.",
+    "B": "Não confere: com 6 Ω, o paralelo dá (6 × 12)/18 = 4 Ω, o total 6 Ω e a potência 144/6 = 24 W. É o engano de repetir em R_x o valor dos outros dois resistores.",
+    "C": "Quem marca C acha os 8 Ω do paralelo e desconta o 2 Ω outra vez: 6 Ω, que é o paralelo de 12 Ω com 12 Ω. Com R_x = 12 Ω, o total seria 8 Ω e a potência, 144/8 = 18 W.",
     "D": "Quem marca D liga R_x em paralelo só com o 6 Ω de cima e põe o outro 6 Ω em série com o 2 Ω. Total de 10 Ω: sobra 10 − 8 = 2 Ω para o paralelo, e R_x = 3 Ω. Mas os dois 6 Ω formam um ramo só, de 12 Ω."
    },
-   "armadilha": "Esquecer o resistor de 2 Ω em série.",
+   "armadilha": "Descontar o 2 Ω duas vezes deixa 6 Ω para o paralelo, e R_x = 12 Ω: alternativa C. Os 8 Ω já são só do paralelo.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de R_x para potência total de 14,4 W.",
@@ -988,15 +1017,27 @@
   "quadro": [
    {
     "linha": "i = 14,4/12 = 1,2 A",
-    "nota": "corrente"
+    "nota": "corrente total"
    },
    {
-    "linha": "10 − 2 = 8 Ω",
-    "nota": "paralelo"
+    "linha": "R_total = 12/1,2 = 10 Ω",
+    "nota": "resistência total"
    },
    {
-    "linha": "12R_x = 8R_x + 96 → R_x = 24 Ω",
-    "nota": "E"
+    "linha": "R_p = 10 − 2 = 8 Ω",
+    "nota": "sem o 2 Ω em série"
+   },
+   {
+    "linha": "6 + 6 = 12 Ω",
+    "nota": "caminho dos dois 6 Ω"
+   },
+   {
+    "linha": "(R_x × 12)/(R_x + 12) = 8",
+    "nota": "R_x em paralelo com 12 Ω"
+   },
+   {
+    "linha": "R_x = 24 Ω",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -1009,7 +1050,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P544b9df4": {
   "n": "70",

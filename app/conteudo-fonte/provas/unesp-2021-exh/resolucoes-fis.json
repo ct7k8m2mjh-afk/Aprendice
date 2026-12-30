@@ -738,37 +738,43 @@
     {
      "faz": "Leia os dois medidores",
      "conta": "01.07: 320251 kWh | 30.07: 320287 kWh",
-     "porque": "Os medidores marcam a energia acumulada, e o visor indica a unidade kWh.",
+     "porque": "O medidor vai somando a energia gasta. O último dígito é vermelho, mas o visor não tem vírgula e traz a unidade kWh: leia todos os dígitos como número inteiro.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a energia gasta no período",
-     "conta": "320287 − 320251 = 36 kWh",
-     "porque": "A diferença das leituras é o que foi consumido enquanto a família esteve fora.",
+     "conta": "E = 320287 − 320251 → E = 36 kWh",
+     "porque": "A diferença das leituras é o que os aparelhos gastaram com a família fora.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe o tempo para hora",
-     "conta": "30 dias × 24 h = 720 h",
-     "porque": "A energia está em kWh, então o tempo tem de estar em hora.",
+     "conta": "Δt = 30 × 24 → Δt = 720 h",
+     "porque": "O enunciado dá 30 dias. A energia está em kWh, então o tempo vai em hora.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida energia por tempo",
-     "conta": "P = 36 kWh/720 h = 0,05 kW → 0,05 × 1000 = 50 W",
-     "porque": "Potência é energia por tempo; kWh/h dá kW, e 0,05 kW são 50 W.",
+     "faz": "Divida a energia pelo tempo",
+     "conta": "E = P × Δt → P = E/Δt | P = 36/720 → P = 0,05 kW",
+     "porque": "Energia é potência vezes tempo. Como falta a potência, o tempo passa dividindo; kWh dividido por h dá kW.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para watt",
+     "conta": "0,05 × 1 000 = 50 W",
+     "porque": "1 kW = 1 000 W. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 50 W.",
    "checagem": "Volte com o resultado: 50 W ligados 720 h dão 50 × 720 = 36 000 Wh = 36 kWh, exatamente a diferença entre as duas leituras.",
    "erradas": {
-    "A": "20 W não confere: em 720 h, 20 W consomem 20 × 720 = 14 400 Wh = 14,4 kWh, e o medidor andou 36 kWh.",
-    "C": "2,0 W não confere: 2 × 720 = 1 440 Wh = 1,44 kWh, bem menos que os 36 kWh do medidor.",
-    "D": "0,5 W não confere: 0,5 × 720 = 360 Wh = 0,36 kWh, cem vezes menos que os 36 kWh do medidor.",
-    "E": "Sai de ler o último dígito (o vermelho) como décimo de kWh: (3,6 kWh)/(720 h) = 0,005 kW = 5 W. O visor indica kWh para o número inteiro."
+    "A": "Quem marca A inverte a divisão: 720/36 = 20. Potência é energia dividida pelo tempo: 36/720 = 0,05 kW = 50 W.",
+    "C": "Quem marca C inverte a divisão (720/36 = 20) e ainda erra a vírgula. O certo é 36/720 = 0,05 kW = 50 W. Com 2,0 W o gasto seria 2 × 720 = 1 440 Wh = 1,44 kWh.",
+    "D": "Quem marca D faz a divisão certa, 36/720 = 0,05 kW, mas erra a passagem para watt: multiplica por 10. Quilo quer dizer mil: 0,05 × 1 000 = 50 W.",
+    "E": "Quem marca E lê o último dígito, o vermelho, como décimo de kWh, como em alguns medidores reais: 3,6/720 = 0,005 kW = 5 W. Aqui o visor não tem vírgula e indica kWh: a diferença é 36 kWh."
    },
-   "armadilha": "Ler o dígito vermelho como casa decimal e usar 3,6 kWh em vez de 36 kWh.",
+   "armadilha": "Em alguns medidores reais o dígito vermelho é casa decimal: seriam 3,6 kWh, e isso leva à E, 5,0 W. Aqui o visor não tem vírgula, e o gabarito oficial conta 36 kWh.",
    "alerta": "O enunciado chama de 30 dias o intervalo entre as leituras de 01.07 e 30.07; a resolução usa os 30 dias que a questão dá.",
    "essencial": {
     "pede": "A potência total dos aparelhos que ficaram em espera durante 30 dias.",
@@ -784,20 +790,24 @@
   ],
   "quadro": [
    {
-    "linha": "320287 − 320251 = 36 kWh",
-    "nota": "energia consumida no período"
+    "linha": "E = 36 kWh",
+    "nota": "diferença das leituras"
    },
    {
-    "linha": "30 × 24 = 720 h",
-    "nota": "tempo em hora"
+    "linha": "Δt = 720 h",
+    "nota": "30 dias de 24 h"
    },
    {
-    "linha": "P = 36/720 = 0,05 kW",
-    "nota": "energia dividida por tempo"
+    "linha": "P = E/Δt",
+    "nota": "o tempo passa dividindo"
    },
    {
-    "linha": "0,05 kW × 1000 = 50 W",
-    "nota": "passa kW para W"
+    "linha": "P = 0,05 kW",
+    "nota": "36/720"
+   },
+   {
+    "linha": "0,05 × 1 000 = 50 W",
+    "nota": "1 kW = 1 000 W"
    }
   ],
   "visual": null,
@@ -812,6 +822,8 @@
    "lote": "fis-pend-0003"
   },
   "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
    "2026-11-23"
   ]
  }

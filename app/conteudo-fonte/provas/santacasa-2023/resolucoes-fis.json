@@ -921,22 +921,16 @@
    "pista": "Quantos pulsos cabem em 10 ms se há 2000 por segundo?",
    "passos": [
     {
-     "faz": "Converta o tempo",
-     "conta": "10 ms = 0,01 s",
-     "porque": "Mili = 10⁻³.",
+     "faz": "Converta a duração do grupo",
+     "conta": "Δt = 10 ms → Δt = 10 × 10⁻³ s → Δt = 0,01 s",
+     "porque": "A figura mostra que um grupo dura 10 ms. Mili vale 10⁻³. Hertz conta pulsos por segundo, então o tempo vai para segundos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule N",
-     "conta": "N = 2000 × 0,01 = 20",
-     "porque": "Só o tempo do grupo conta; a pausa não tem pulsos.",
+     "faz": "Calcule o número de pulsos",
+     "conta": "f = N/Δt → N = f × Δt → N = 2 000 × 0,01 → N = 20",
+     "porque": "A frequência f é o número de pulsos N dividido pelo tempo. O enunciado dá f = 2 000 Hz. A pausa não entra, porque nela não há pulsos. É a alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Marque",
-     "conta": "20 pulsos",
-     "porque": "É a alternativa D.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 20.",
@@ -947,7 +941,7 @@
     "C": "Quem marca C divide em vez de multiplicar: 10 ms por 2 kHz, 10/2 = 5. O número de pulsos é frequência × tempo: 2000 × 0,010 = 20.",
     "E": "Quem marca E lê 2000 Hz como 2 pulsos por milissegundo e para aí, sem multiplicar pelos 10 ms do grupo: 2 × 10 = 20 pulsos."
    },
-   "armadilha": "Contar os 20 ms do grupo mais a pausa: a pausa não tem pulsos.",
+   "armadilha": "Dividir em vez de multiplicar: 10/2 = 5, a alternativa C. São 2 000 pulsos por segundo, ou 2 por milissegundo; em 10 ms cabem 2 × 10 = 20.",
    "alerta": "",
    "essencial": {
     "pede": "O número de pulsos em cada grupo de 10 ms a 2000 Hz.",
@@ -963,12 +957,16 @@
   ],
   "quadro": [
    {
-    "linha": "Δt = 10 ms = 0,01 s",
-    "nota": "converte"
+    "linha": "Δt = 0,01 s",
+    "nota": "só o grupo, sem a pausa"
    },
    {
-    "linha": "N = 2000 × 0,01 = 20",
-    "nota": "pulsos"
+    "linha": "N = f × Δt",
+    "nota": "pulsos por segundo vezes o tempo"
+   },
+   {
+    "linha": "N = 20",
+    "nota": "alternativa D"
    }
   ],
   "visual": null,
@@ -981,7 +979,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P27b09886": {
   "n": "69",
@@ -1012,33 +1013,33 @@
    "pista": "Leia a tensão do LED para 20 mA.",
    "passos": [
     {
-     "faz": "LED",
-     "conta": "i = 20 mA → U = 2,4 V",
-     "porque": "Curva.",
+     "faz": "Leia a tensão do LED no gráfico",
+     "conta": "i = 20 mA | U_LED = 2,4 V",
+     "porque": "A corrente do circuito é 20 mA. No eixo vertical, vá do 20 até a curva e desça: ela está sobre 2,4 V.",
      "tipo": "localizar"
     },
     {
-     "faz": "Resistor",
-     "conta": "330 × 0,020 = 6,6 V",
-     "porque": "Ohm.",
+     "faz": "Calcule a tensão no resistor",
+     "conta": "20 mA = 0,020 A | U_R = R × i | U_R = 330 × 0,020 = 6,6 V",
+     "porque": "Em série, a corrente do resistor é a mesma do LED. Pela lei de Ohm, tensão é resistência vezes corrente, com a corrente em ampere: mili é a milésima parte.",
      "tipo": "calcular"
     },
     {
-     "faz": "Fem",
-     "conta": "2,4 + 6,6 = 9,0 V",
-     "porque": "É a alternativa C.",
+     "faz": "Some as duas tensões",
+     "conta": "ε = U_LED + U_R | ε = 2,4 + 6,6 = 9,0 V",
+     "porque": "Em série, a tensão da bateria se reparte entre os dois. Como ela é ideal, nada se perde dentro dela: a força eletromotriz ε é a soma. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 9,0 V.",
    "checagem": "De volta: com 9,0 V, se o LED fica com 2,4 V, sobram 6,6 V no resistor, e 6,6/330 = 20 mA, a corrente dada.",
    "erradas": {
-    "A": "Não confere: 3,6 V deixaria só 1,2 V para o resistor, corrente de cerca de 3,6 mA.",
-    "B": "Sai de dar só a tensão no resistor: 6,6 V.",
-    "D": "Sai de dar só a tensão no LED: 2,4 V.",
+    "A": "3,6 V não confere: tirando os 2,4 V do LED, sobraria 1,2 V no resistor, e a corrente seria 1,2/330 ≈ 0,0036 A, bem menos que os 20 mA do enunciado.",
+    "B": "Quem marca B acha a tensão do resistor, 330 × 0,020 = 6,6 V, e para aí. O LED está em série e fica com mais 2,4 V: a bateria fornece 9,0 V.",
+    "D": "Quem marca D lê 2,4 V na curva e responde. Essa é a tensão só do LED. O resistor, em série, fica com mais 6,6 V: a bateria fornece 9,0 V.",
     "E": "Quem marca E acha 6,6 V no resistor (330 × 0,020) e tira os 2,4 V do LED, como se o LED fosse contra a bateria: 6,6 − 2,4 = 4,2 V. Em série, as tensões se somam: 6,6 + 2,4 = 9,0 V."
    },
-   "armadilha": "Esquecer uma das tensões em série.",
+   "armadilha": "Calcular só o resistor, 330 × 0,020 = 6,6 V, e parar leva à B. A bateria também alimenta o LED: some os 2,4 V da curva.",
    "alerta": "",
    "essencial": {
     "pede": "A fem da bateria.",
@@ -1054,16 +1055,32 @@
   ],
   "quadro": [
    {
+    "linha": "i = 20 mA",
+    "nota": "leia a tensão do LED no gráfico"
+   },
+   {
     "linha": "U_LED = 2,4 V",
-    "nota": "curva"
+    "nota": "leia a tensão do LED no gráfico"
    },
    {
-    "linha": "U_R = 6,6 V",
-    "nota": "Ohm"
+    "linha": "20 mA = 0,020 A",
+    "nota": "calcule a tensão no resistor"
    },
    {
-    "linha": "ε = 9,0 V",
-    "nota": "C"
+    "linha": "U_R = R × i",
+    "nota": "calcule a tensão no resistor"
+   },
+   {
+    "linha": "U_R = 330 × 0,020 = 6,6 V",
+    "nota": "calcule a tensão no resistor"
+   },
+   {
+    "linha": "ε = U_LED + U_R",
+    "nota": "some as duas tensões"
+   },
+   {
+    "linha": "ε = 2,4 + 6,6 = 9,0 V",
+    "nota": "some as duas tensões"
    }
   ],
   "visual": null,
@@ -1076,6 +1093,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

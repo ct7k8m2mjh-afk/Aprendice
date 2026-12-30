@@ -207,44 +207,38 @@
    "passos": [
     {
      "faz": "Leia os dois gráficos",
-     "conta": "I: 2 A de 0 a 3 h, cai linearmente até 0 em 5 h | V: 6 V de 0 a 5 h",
-     "porque": "A tensão é constante, então só a corrente muda ao longo da carga.",
+     "conta": "corrente: 2 A de 0 a 3 h | corrente: de 2 A até 0, de 3 h a 5 h | tensão: 6 V o tempo todo",
+     "porque": "A tensão não muda, então basta juntar a corrente ao longo do tempo.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a carga pela área sob I × t",
-     "conta": "Q = 2 × 3 + (2 × 2)/2 → Q = 6 + 2 → Q = 8 A·h",
-     "porque": "Retângulo de 3 h por 2 A mais o triângulo de base 2 h e altura 2 A.",
+     "faz": "Calcule a carga pela área",
+     "conta": "Q = I × Δt | Q = 2 × 3 + (2 × 2)/2 → Q = 6 + 2 → Q = 8 Ah",
+     "porque": "A carga Q é corrente vezes tempo: no gráfico, a área embaixo da linha. Até 3 h há um retângulo (2 A por 3 h); de 3 h a 5 h, um triângulo de base 2 h e altura 2 A (base vezes altura, dividido por 2). A unidade é o ampère-hora (Ah).",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pela tensão",
-     "conta": "E = 6 V × 8 A·h → E = 48 Wh",
-     "porque": "Com V constante, a energia é V vezes a carga; volt vezes ampère-hora dá watt-hora.",
+     "conta": "E = V × Q | E = 6 × 8 = 48 Wh",
+     "porque": "Energia é tensão vezes corrente vezes tempo, ou seja, tensão vezes carga. Volt vezes ampère dá watt; vezes hora, watt-hora (Wh).",
      "tipo": "calcular"
     },
     {
      "faz": "Converta para kJ",
-     "conta": "E = 48 × 3,6 kJ → E = 172,8 kJ",
-     "porque": "1 Wh = 1 W × 3 600 s = 3 600 J = 3,6 kJ.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "172,8 kJ",
-     "porque": "É a energia fornecida pelo carregador em 5 h: alternativa B.",
+     "conta": "1 Wh = 3 600 J = 3,6 kJ | E = 48 × 3,6 → E = 172,8 kJ",
+     "porque": "Watt é joule por segundo e 1 h tem 3 600 s. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 172,8 kJ.",
    "checagem": "Por limites: se a corrente ficasse em 2 A as 5 h, seriam 6 × 2 × 5 = 60 Wh = 216 kJ (teto); só as 3 primeiras horas dão 6 × 2 × 3 = 36 Wh = 129,6 kJ (piso). A resposta tem de ficar entre 129,6 e 216 kJ, e só 172,8 kJ está nesse intervalo.",
    "erradas": {
-    "A": "Não confere: 345,6 kJ passa do teto de 216 kJ, que seria a energia com 2 A durante as 5 h inteiras (6 × 2 × 5 = 60 Wh).",
+    "A": "Sai de esquecer a divisão por 2 na área do trapézio: (5 + 3) × 2 = 16 Ah, e 6 × 16 = 96 Wh = 345,6 kJ. Nem com 2 A nas 5 h inteiras daria tanto: 6 × 2 × 5 = 60 Wh = 216 kJ.",
     "C": "Sai de contar só o retângulo das 3 primeiras horas: 6 × 2 × 3 = 36 Wh = 129,6 kJ. Faltou o triângulo de 3 h a 5 h, em que ainda passa corrente.",
-    "D": "Não confere: 86,4 kJ é menos que só as 3 primeiras horas já dão (129,6 kJ), e a energia total não pode ser menor que a de uma parte.",
-    "E": "Não confere: 36,0 kJ é menos que o piso de 129,6 kJ das 3 primeiras horas. 36 é o valor em Wh dessas 3 horas, não em kJ."
+    "D": "Quem marca D conta só o trecho de 3 h a 5 h, e como retângulo: 6 × 2 × 2 = 24 Wh = 86,4 kJ. Falta o começo, de 0 a 3 h, e o trecho final é um triângulo.",
+    "E": "Quem marca E conta só as 3 primeiras horas, 6 × 2 × 3 = 36, e lê o valor como kJ. Ele está em Wh: falta multiplicar por 3,6. Falta também o triângulo de 3 h a 5 h."
    },
-   "armadilha": "A corrente não fica em 2 A o tempo todo: de 3 h a 5 h ela cai até zero, e essa parte entra como triângulo (metade de base × altura), não como retângulo nem como zero.",
+   "armadilha": "Parar nas 3 primeiras horas dá 6 × 2 × 3 = 36 Wh = 129,6 kJ e leva à C. De 3 h a 5 h a corrente cai, mas ainda entra energia: falta o triângulo.",
    "alerta": "",
    "essencial": {
     "pede": "A energia, em kJ, que o carregador fornece em 5 h com V = 6 V constante e a corrente do gráfico.",
@@ -260,19 +254,27 @@
   ],
   "quadro": [
    {
-    "linha": "Q = 2 × 3 + (2 × 2)/2",
-    "nota": "área sob I × t: retângulo + triângulo"
+    "linha": "Q = I × Δt",
+    "nota": "carga é a área do gráfico"
    },
    {
-    "linha": "Q = 6 + 2 = 8 A·h",
-    "nota": "carga entregue em 5 h"
+    "linha": "Q = 2 × 3 + (2 × 2)/2",
+    "nota": "retângulo mais triângulo"
+   },
+   {
+    "linha": "Q = 8 Ah",
+    "nota": "carga em 5 h"
+   },
+   {
+    "linha": "E = V × Q",
+    "nota": "tensão vezes carga"
    },
    {
     "linha": "E = 6 × 8 = 48 Wh",
-    "nota": "V constante: E = V × Q"
+    "nota": "tensão constante"
    },
    {
-    "linha": "E = 48 × 3,6 = 172,8 kJ",
+    "linha": "E = 172,8 kJ",
     "nota": "1 Wh = 3,6 kJ"
    }
   ],
@@ -312,7 +314,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7ee5ebb6": {
   "n": "25",
@@ -1460,44 +1465,44 @@
    "passos": [
     {
      "faz": "Localize a imagem",
-     "conta": "objeto no infinito → i = f = k/(n − 1)",
-     "porque": "Raios paralelos ao eixo convergem no foco da lente convergente.",
+     "conta": "i = f",
+     "porque": "O objeto está muito distante, então os raios chegam paralelos e se juntam no foco. A posição da imagem (i) é a distância focal (f).",
      "tipo": "localizar"
     },
     {
-     "faz": "Escreva o novo foco",
-     "conta": "f' = k/(n + Δn − 1) → f' = k/[(n − 1)(1 + Δn/(n − 1))] → f' = f · (1 + Δn/(n − 1))⁻¹",
-     "porque": "Pôr (n − 1) em evidência isola f e deixa um fator perto de 1, pronto para a aproximação dada.",
+     "faz": "Escreva f em função de n",
+     "conta": "f = k/(n − 1)",
+     "porque": "O enunciado diz que f é proporcional a (n − 1)⁻¹, isto é, a 1/(n − 1). k é a constante dessa proporção e só depende da forma da lente.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a nova distância focal",
+     "conta": "f′ = k/(n + Δn − 1) → f′ = k/((n − 1) × (1 + Δn/(n − 1))) → f′ = f × (1 + Δn/(n − 1))⁻¹",
+     "porque": "n virou n + Δn. Pondo (n − 1) em evidência, reaparece f = k/(n − 1), e o fator que sobra é quase 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a aproximação",
-     "conta": "(1 + Δn/(n − 1))⁻¹ ≈ 1 − Δn/(n − 1) → f' ≈ f − fΔn/(n − 1)",
-     "porque": "É a observação do enunciado com x = −Δn/(n − 1), que é muito pequeno porque Δn é ínfimo.",
+     "faz": "Aplique a aproximação dada",
+     "conta": "(1 − x)⁻¹ ≈ 1 + x | f′ ≈ f × (1 − Δn/(n − 1)) → f′ ≈ f − fΔn/(n − 1)",
+     "porque": "Aqui x = −Δn/(n − 1), muito pequeno porque Δn é ínfimo. Então o fator com expoente −1 vira 1 − Δn/(n − 1).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule Δi",
-     "conta": "Δi = f' − f → Δi ≈ −fΔn/(n − 1)",
-     "porque": "A imagem continua no foco, então a variação da imagem é a variação do foco.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "Δi ≈ −fΔn/(n − 1) → alternativa C",
-     "porque": "Sinal negativo: com n maior, a lente converge mais e a imagem se aproxima dela.",
+     "faz": "Calcule a variação",
+     "conta": "Δi = f′ − f → Δi ≈ −fΔn/(n − 1)",
+     "porque": "A imagem continua no foco, então ela se desloca tanto quanto o foco. O sinal negativo diz que, se n aumenta, a imagem se aproxima da lente. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — Δi ≈ −fΔn/(n − 1).",
-   "checagem": "Teste com números: n = 1,5, f = 10 cm e Δn = 0,001. Exato: f' = 10 · 0,5/0,501 ≈ 9,98004 cm, Δi ≈ −0,01996 cm. Pela fórmula: −10 · 0,001/0,5 = −0,02 cm. Bate.",
+   "checagem": "Teste com números: n = 1,5, f = 10 cm e Δn = 0,001. Exato: f' = 10 × 0,5/0,501 ≈ 9,98004 cm, Δi ≈ −0,01996 cm. Pela fórmula: −10 × 0,001/0,5 = −0,02 cm. Bate.",
    "erradas": {
-    "A": "Não confere: o denominador seria n, mas f depende de (n − 1); além disso o sinal positivo diz que a imagem se afasta, e ela se aproxima quando n cresce.",
+    "A": "Sai de tratar f como proporcional a n: aí f cresceria na mesma razão, Δi/f = Δn/n. O enunciado diz que f é proporcional a (n − 1)⁻¹: o denominador é n − 1 e o sinal é negativo.",
     "B": "Sinal trocado: o módulo está certo, mas com n maior a vergência aumenta, f diminui e a imagem se aproxima da lente; Δi é negativo.",
     "D": "Não confere: (n² − 1) apareceria se f dependesse de 1/(n² − 1); o enunciado diz que f é proporcional a (n − 1)⁻¹. No teste n = 1,5, f = 10 cm, Δn = 0,001, D dá −0,008 cm, e o certo é −0,02 cm.",
-    "E": "Não confere: tem o denominador (n² − 1), que não vem de f ∝ (n − 1)⁻¹, e o sinal positivo, que contradiz a imagem se aproximando."
+    "E": "Não confere: o denominador (n² − 1) não vem de f = k/(n − 1), e o sinal positivo diria que a imagem se afasta da lente. Com n maior, f diminui e a imagem se aproxima."
    },
-   "armadilha": "Esquecer o sinal: aumentar n encurta a distância focal, então Δi é negativo.",
+   "armadilha": "Esquecer o sinal leva à alternativa B. Aumentar n faz a lente desviar mais a luz e encurta a distância focal: Δi é negativo.",
    "alerta": "",
    "essencial": {
     "pede": "A variação da posição da imagem de um objeto distante quando n passa a n + Δn.",
@@ -1513,24 +1518,28 @@
   ],
   "quadro": [
    {
-    "linha": "i = f = k/(n − 1)",
-    "nota": "objeto no infinito: imagem no foco"
+    "linha": "i = f",
+    "nota": "imagem no foco"
    },
    {
-    "linha": "f' = k/(n − 1 + Δn)",
-    "nota": "troca n por n + Δn"
+    "linha": "f = k/(n − 1)",
+    "nota": "dado do enunciado"
    },
    {
-    "linha": "f' = f · (1 + Δn/(n − 1))⁻¹",
-    "nota": "(n − 1) em evidência"
+    "linha": "f′ = f × (1 + Δn/(n − 1))⁻¹",
+    "nota": "n virou n + Δn"
    },
    {
-    "linha": "f' ≈ f · (1 − Δn/(n − 1))",
-    "nota": "(1 − x)⁻¹ ≈ 1 + x, com x = −Δn/(n − 1)"
+    "linha": "(1 − x)⁻¹ ≈ 1 + x",
+    "nota": "aproximação dada"
    },
    {
-    "linha": "Δi = f' − f ≈ −fΔn/(n − 1)",
-    "nota": "a imagem acompanha o foco"
+    "linha": "f′ ≈ f − fΔn/(n − 1)",
+    "nota": "com x = −Δn/(n − 1)"
+   },
+   {
+    "linha": "Δi ≈ −fΔn/(n − 1)",
+    "nota": "sinal negativo: aproxima-se"
    }
   ],
   "visual": null,
@@ -1551,7 +1560,11 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pa0db8474": {
   "n": "24",
@@ -1592,39 +1605,45 @@
    "pista": "Escreva o caminho óptico como a integral de n(x) e tire a raiz de 2L para fora.",
    "passos": [
     {
-     "faz": "Monte o caminho óptico no bloco",
-     "conta": "∫₀ᴸ √(2L/(L + x)) dx → √(2L) · ∫₀ᴸ (L + x)^(−1/2) dx",
-     "porque": "O 2L é constante para a integral, então sai da raiz.",
-     "tipo": "calcular"
+     "faz": "Escreva a condição de cancelamento",
+     "conta": "caminho óptico no bloco − L = λ/2",
+     "porque": "Num trecho com índice n a luz é n vezes mais lenta: é como se andasse n vezes a distância no vácuo. Isso é o caminho óptico. O outro feixe anda L no vácuo. Crista cai com vale quando o atraso é meio λ; o menor L pede esse menor atraso.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Monte o caminho óptico",
+     "conta": "caminho = ∫₀ᴸ n(x) dx → caminho = √(2L) × ∫₀ᴸ (1/√(L + x)) dx",
+     "porque": "Como n muda ao longo do bloco, soma-se n vezes cada pedacinho dx, de x = 0 a x = L: é a integral. n(x) vem do enunciado, e √(2L) não depende de x, por isso sai da integral.",
+     "tipo": "localizar"
     },
     {
      "faz": "Integre",
-     "conta": "√(2L) · 2 · (√(2L) − √L) → 4L − 2√2 · L → L · (4 − 2√2)",
-     "porque": "A primitiva de (L + x)^(−1/2) é 2√(L + x), avaliada de x = 0 (√L) a x = L (√(2L)).",
+     "conta": "caminho = √(2L) × 2 × (√(2L) − √L) → caminho = 4L − 2√2 × L → caminho = (4 − 2√2) × L",
+     "porque": "A função cuja derivada é 1/√(L + x) é 2√(L + x). Ela vale 2√(2L) em x = L e 2√L em x = 0; subtrai-se uma da outra. √(2L) × √(2L) = 2L e √(2L) × √L = √2 × L.",
      "tipo": "calcular"
     },
     {
-     "faz": "Desconte o caminho do outro feixe",
-     "conta": "atraso = L · (4 − 2√2) − L → atraso = L · (3 − 2√2)",
-     "porque": "O feixe de cima anda L no vácuo, com caminho óptico L.",
+     "faz": "Calcule o atraso",
+     "conta": "atraso = (4 − 2√2) × L − L → atraso = (3 − 2√2) × L",
+     "porque": "Desconta-se o L do feixe que vai pelo vácuo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Imponha a destrutiva de menor L",
-     "conta": "L · (3 − 2√2) = λ/2 → L = λ/(2 · (3 − 2√2))",
-     "porque": "Destrutiva pede atraso de (k + 1/2)·λ; o menor L vem de k = 0.",
-     "tipo": "concluir"
+     "faz": "Isole L",
+     "conta": "(3 − 2√2) × L = λ/2 → L = λ/(2 × (3 − 2√2))",
+     "porque": "O (3 − 2√2) passa dividindo. É a alternativa E.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa E — L = λ/(2(3 − 2√2)).",
    "checagem": "Com λ = 1, L = 1/(2 · 0,1716) ≈ 2,914; a integral numérica de √(2L/(L + x)) de 0 a L dá ≈ 3,414, e 3,414 − 2,914 = 0,500 = λ/2. Ainda: n vai de √2 ≈ 1,41 a 1, então o índice médio ≈ 1,17 está entre os dois, como deve.",
    "erradas": {
-    "A": "Não confere: com L = λ/(2(2 + 3√2)) ≈ 0,080λ, o atraso L · (3 − 2√2) ≈ 0,014λ, longe de λ/2.",
-    "B": "Não confere: com L = λ/(3(2√2 − 2)) ≈ 0,402λ, o atraso L · (3 − 2√2) ≈ 0,069λ, não λ/2.",
-    "C": "Não confere: com L = λ/(3(2 − √2)) ≈ 0,569λ, o atraso L · (3 − 2√2) ≈ 0,098λ, não λ/2.",
-    "D": "Não confere: tem o sinal trocado no denominador; L = λ/(2(3 + 2√2)) ≈ 0,086λ dá atraso L · (3 − 2√2) ≈ 0,015λ, não λ/2."
+    "A": "Não confere: L = λ/(2 × (2 + 3√2)) ≈ 0,080λ daria atraso de (3 − 2√2) × L ≈ 0,014λ, longe de λ/2. No denominador entra 3 − 2√2, e aqui o 2 e o 3 aparecem trocados e somados.",
+    "B": "Não confere: L = λ/(3 × (2√2 − 2)) ≈ 0,402λ daria atraso de (3 − 2√2) × L ≈ 0,069λ, longe de λ/2.",
+    "C": "Não confere: L = λ/(3 × (2 − √2)) ≈ 0,569λ daria atraso de (3 − 2√2) × L ≈ 0,098λ, longe de λ/2.",
+    "D": "Sai de trocar o sinal na integral, somando 2√2 em vez de subtrair. L seria λ/(2(3 + 2√2)) ≈ 0,086λ, e o atraso daria só 0,015λ, longe de λ/2."
    },
-   "armadilha": "Esquecer de descontar o caminho L do feixe que vai pelo vácuo: a interferência depende do atraso L · (3 − 2√2), não do caminho óptico inteiro.",
+   "armadilha": "Errar o sinal do termo com √2 leva à D. A integral vai de x = 0 a x = L: o valor em x = 0 se subtrai, e por isso fica 3 − 2√2.",
    "alerta": "",
    "essencial": {
     "pede": "O menor comprimento L do bloco para interferência destrutiva.",
@@ -1640,20 +1659,20 @@
   ],
   "quadro": [
    {
-    "linha": "∫₀ᴸ √(2L/(L + x)) dx = √(2L) · 2 · (√(2L) − √L)",
-    "nota": "primitiva 2√(L + x)"
+    "linha": "caminho óptico no bloco − L = λ/2",
+    "nota": "cancelamento"
    },
    {
-    "linha": "= L · (4 − 2√2)",
-    "nota": "caminho óptico no bloco"
+    "linha": "caminho = (4 − 2√2) × L",
+    "nota": "integral de n(x)"
    },
    {
-    "linha": "atraso = L · (4 − 2√2) − L = L · (3 − 2√2)",
-    "nota": "desconta o feixe livre"
+    "linha": "atraso = (3 − 2√2) × L",
+    "nota": "desconta o outro feixe"
    },
    {
-    "linha": "L · (3 − 2√2) = λ/2 → L = λ/(2(3 − 2√2))",
-    "nota": "destrutiva, menor L"
+    "linha": "L = λ/(2 × (3 − 2√2))",
+    "nota": "menor L"
    }
   ],
   "visual": null,
@@ -1679,7 +1698,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5fb1646c": {
   "n": "21",
@@ -1719,39 +1741,45 @@
    "pista": "Em cada ponto, decomponha a velocidade da fonte na direção do observador o.",
    "passos": [
     {
-     "faz": "Analise o ponto 3",
-     "conta": "no topo: v horizontal | linha 3 → o vertical → v_r = 0 → f3 = ff",
-     "porque": "No ponto mais alto só resta vx, perpendicular à linha que desce até o observador, logo não há aproximação nem afastamento.",
+     "faz": "Separe o que importa",
+     "conta": "fonte se aproxima: f > f_f | fonte se afasta: f < f_f | nem um nem outro: f = f_f",
+     "porque": "É o efeito Doppler: f é a frequência ouvida e f_f, a emitida. Só conta a parte da velocidade da fonte que aponta para o observador; quanto maior ela for, mais a frequência muda.",
      "tipo": "localizar"
     },
     {
-     "faz": "Compare os pontos 1 e 2",
-     "conta": "ponto 1: linha 1 → o horizontal → v_r = vx | ponto 2: v_r = vx · cos α − vy · sen α < vx",
-     "porque": "Em 1, a linha até o observador é horizontal e toda a vx aproxima. Em 2, a linha desce (ângulo α com a horizontal) e a vy para cima afasta um pouco: a aproximação é menor, mas ainda positiva na trajetória da figura.",
+     "faz": "Olhe o ponto 3",
+     "conta": "velocidade horizontal, observador embaixo: f3 = f_f",
+     "porque": "No ponto mais alto a velocidade é só horizontal, e o observador está na vertical do ponto. A fonte não se aproxima nem se afasta.",
      "tipo": "comparar"
     },
     {
-     "faz": "Compare os pontos 4 e 5 por simetria",
-     "conta": "ponto 4: v_r = −(vx · cos α − vy · sen α) | ponto 5: v_r = −vx",
-     "porque": "A descida é o espelho da subida: as mesmas componentes passam a afastar a fonte, e o afastamento é máximo em 5.",
+     "faz": "Olhe os pontos 1 e 2",
+     "conta": "f1 ≥ f2 ≥ f_f",
+     "porque": "A fonte sobe indo para o lado do observador: aproxima-se. Em 1, toda a velocidade horizontal aponta para ele. Em 2, a linha até ele já está inclinada, só parte dela aponta para ele, e a subida ainda afasta: a aproximação é menor.",
      "tipo": "comparar"
     },
     {
-     "faz": "Ordene as frequências e marque",
-     "conta": "v_r: 1 > 2 > 3 = 0 > 4 > 5 → f1 ≥ f2 ≥ f3 = ff ≥ f4 ≥ f5",
-     "porque": "Quanto maior a aproximação, maior a frequência; o ponto 3 é a fronteira em que f = ff.",
+     "faz": "Olhe os pontos 4 e 5",
+     "conta": "f_f ≥ f4 ≥ f5",
+     "porque": "Depois do topo tudo se repete como num espelho, mas agora a fonte se afasta: pouco em 4 e mais em 5.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Junte a ordem",
+     "conta": "f1 ≥ f2 ≥ f3 = f_f ≥ f4 ≥ f5",
+     "porque": "É a alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — f1 ≥ f2 ≥ f3 = ff ≥ f4 ≥ f5.",
+   "resposta": "Alternativa A — f1 ≥ f2 ≥ f3 = f_f ≥ f4 ≥ f5.",
    "checagem": "Teste qualitativo: a fonte chega ao observador pela esquerda e vai embora pela direita, como uma sirene que passa. Antes de passar, frequências acima de ff; na passagem (ponto 3), ff; depois, abaixo de ff. Só a alternativa A tem essa forma.",
    "erradas": {
-    "B": "Põe f1 = f5, mas em 1 a fonte se aproxima com vx e em 5 se afasta com vx: f1 > ff > f5. A simetria das alturas não iguala as frequências.",
-    "C": "Põe f1 = f5 e f3 como a maior, mas em 3 não há aproximação (f3 = ff), enquanto em 1 a fonte se aproxima: f1 > f3.",
-    "D": "Põe f5 ≥ ff, mas em 5 a fonte se afasta do observador com vx, então f5 < ff.",
-    "E": "Põe f2 = f4, mas em 2 a fonte se aproxima e em 4 se afasta com a mesma componente: f2 > ff > f4."
+    "B": "Quem marca B acha que pontos de mesma altura dão a mesma frequência. Em 1 a fonte chega (f1 > f_f) e em 5 ela vai embora (f5 < f_f): a altura é igual, o sentido do movimento não.",
+    "C": "Quem marca C pensa que, quanto mais perto do observador, maior a frequência. O que conta é a aproximação, não a distância: em 1 a fonte se aproxima, e f1 é maior que f3 = f_f.",
+    "D": "Quem marca D percebe que a frequência só cai, mas para em f_f. A partir do ponto 4 a fonte se afasta, e a frequência ouvida fica menor que a emitida: f5 < f_f.",
+    "E": "Quem marca E iguala os pontos de mesma altura, 1 com 5 e 2 com 4. Mas em 1 e 2 a fonte se aproxima (f maior que f_f) e em 4 e 5 se afasta (f menor)."
    },
-   "armadilha": "Achar que pontos de mesma altura (1 e 5, 2 e 4) dão a mesma frequência: a altura é igual, mas um lado aproxima e o outro afasta.",
+   "armadilha": "Achar que pontos de mesma altura dão a mesma frequência leva à B. De um lado a fonte se aproxima; do outro, se afasta.",
    "alerta": "A ordem f2 ≥ f3 e f3 ≥ f4 vale para a trajetória da figura, em que a parábola é mais larga que alta: ali a fonte ainda se aproxima do observador no ponto 2.",
    "essencial": {
     "pede": "A ordem das frequências percebidas em cinco pontos de um lançamento oblíquo, com o observador sob o topo.",
@@ -1767,24 +1795,16 @@
   ],
   "quadro": [
    {
-    "linha": "f ≈ ff · (1 + v_r/c)",
-    "nota": "fonte lenta"
+    "linha": "f1 ≥ f2 ≥ f_f",
+    "nota": "aproximação"
    },
    {
-    "linha": "ponto 1: v_r = vx; ponto 2: v_r = vx · cos α − vy · sen α",
-    "nota": "aproxima, cada vez menos"
+    "linha": "velocidade horizontal, observador embaixo: f3 = f_f",
+    "nota": "topo"
    },
    {
-    "linha": "ponto 3: v_r = 0 → f3 = ff",
-    "nota": "velocidade perpendicular à linha"
-   },
-   {
-    "linha": "pontos 4 e 5: v_r < 0, mais negativo em 5",
-    "nota": "afasta"
-   },
-   {
-    "linha": "f1 ≥ f2 ≥ f3 = ff ≥ f4 ≥ f5",
-    "nota": "alternativa A"
+    "linha": "f_f ≥ f4 ≥ f5",
+    "nota": "afastamento"
    }
   ],
   "visual": null,
@@ -1805,7 +1825,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P877ce3aa": {
   "n": "17",
@@ -1846,33 +1869,33 @@
    "pista": "Ponha eixos na partícula pendurada e escreva cada força como componentes x e y antes de somar.",
    "passos": [
     {
-     "faz": "Liste as três forças na partícula",
-     "conta": "+q de cima: F₀ para baixo | −q à esquerda: F₀ para a esquerda | +q na diagonal: F₀/2 para fora, a 45°",
-     "porque": "Cargas iguais se repelem e opostas se atraem; a diagonal mede L√2, então a força dela é kq²/(2L²) = F₀/2.",
+     "faz": "Liste as forças na partícula pendurada",
+     "conta": "F = (k × |q₁| × |q₂|)/d² | +q de cima: F₀ = (k × q²)/L², para baixo | −q da esquerda: F₀, para a esquerda | +q da diagonal: (k × q²)/(L√2)² = F₀/2, para baixo e para a direita",
+     "porque": "É a lei de Coulomb, a força entre duas cargas à distância d. Cargas iguais se repelem; opostas se atraem. Chame de F₀ a força entre vizinhas de lado, à distância L. A diagonal do quadrado mede L√2, e (L√2)² = 2L².",
      "tipo": "localizar"
     },
     {
-     "faz": "Some as componentes horizontais",
-     "conta": "Fx = −F₀ + (F₀/2)·(√2/2) → Fx = −F₀·(1 − √2/4) ≈ −0,646 F₀",
-     "porque": "A atração da −q puxa para a esquerda e a parte horizontal da repulsão diagonal empurra para a direita.",
+     "faz": "Some as partes horizontais",
+     "conta": "F_x = F₀ − (F₀/2) × √2/2 → F_x = F₀ × (1 − √2/4)",
+     "porque": "A força da diagonal é inclinada: vale por uma parte horizontal e uma vertical. Como faz 45° com os lados, cada parte é o módulo vezes √2/2 (cos 45° = sen 45°). Na horizontal, −q puxa para a esquerda e a diagonal empurra para a direita: subtraem.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as componentes verticais",
-     "conta": "Fy = −F₀ − (F₀/2)·(√2/2) → Fy = −F₀·(1 + √2/4) ≈ −1,354 F₀",
-     "porque": "A repulsão da carga de cima e a parte vertical da diagonal apontam ambas para baixo.",
+     "faz": "Some as partes verticais",
+     "conta": "F_y = F₀ + (F₀/2) × √2/2 → F_y = F₀ × (1 + √2/4)",
+     "porque": "Na vertical, a carga de cima e a da diagonal empurram para baixo: somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o módulo da resultante",
-     "conta": "F² = F₀²·[(1 − √2/4)² + (1 + √2/4)²] → F² = F₀²·(2 + 2·(1/8)) = (9/4)·F₀² → F = (3/2)·F₀",
-     "porque": "Na soma dos quadrados, os termos cruzados ±√2/2 se cancelam e sobra 2 + 1/4 = 9/4.",
+     "faz": "Junte as duas partes por Pitágoras",
+     "conta": "R² = F_x² + F_y² → R² = F₀² × (1 − √2/2 + 1/8 + 1 + √2/2 + 1/8) → R² = (9/4) × F₀² → R = (3/2) × F₀",
+     "porque": "As partes são perpendiculares: a força total R é a hipotenusa. Ao abrir os quadrados, os termos com √2/2 se cancelam e sobra 2 + 1/4 = 9/4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale a tração à resultante",
-     "conta": "T = (3/2)·kq²/L²",
-     "porque": "A partícula está em equilíbrio: o fio puxa com força oposta e de mesmo módulo que a resultante elétrica.",
+     "faz": "Iguale à tração",
+     "conta": "T = R → T = (3/2) × (k × q²)/L²",
+     "porque": "A partícula está parada: o fio puxa com força igual e contrária à das cargas. A prova não dá a massa, e nenhuma alternativa tem m × g: o peso é desprezado. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1880,11 +1903,11 @@
    "checagem": "Direção: a tração tem componentes 0,646 F₀ para a direita e 1,354 F₀ para cima, ou seja, aponta para cima e para a direita, como o fio da figura. Unidade: kq²/L² é força (N), e o fator 1,5 fica entre 1,354 (só a vertical) e a soma dos módulos 2,5, como deve.",
    "erradas": {
     "A": "2 sai de somar os módulos das duas forças dos vizinhos de lado (F₀ + F₀) como se tivessem a mesma direção, esquecendo a diagonal; elas são perpendiculares.",
-    "B": "9/4 é F²/F₀², o quadrado da resultante: faltou tirar a raiz, √(9/4) = 3/2.",
+    "B": "9/4 é R²/F₀², o quadrado da resultante: faltou tirar a raiz, √(9/4) = 3/2.",
     "D": "(4 + √2)/4 = 1 + √2/4 é só a componente vertical da resultante; faltou compor com a horizontal 1 − √2/4.",
-    "E": "(2 + √2)/4 ≈ 0,854 não confere: é menor que a componente vertical sozinha, 1,354 F₀, e o módulo de um vetor nunca é menor que uma de suas componentes."
+    "E": "(2 + √2)/4 é 1/2 + √2/4: conta só a parte vertical e ainda usa F₀/2 para a carga de cima, que está à distância L e faz força F₀. Falta também a parte horizontal."
    },
-   "armadilha": "Parar numa componente ou somar módulos: as forças têm direções diferentes e precisam ser compostas.",
+   "armadilha": "Parar na parte vertical, 1 + √2/4 = (4 + √2)/4, leva à D. A resultante junta as partes vertical e horizontal por Pitágoras.",
    "alerta": "A questão não dá a massa da partícula; como nenhuma alternativa tem m·g, o peso é tratado como desprezível e a tração equilibra só as forças elétricas.",
    "essencial": {
     "pede": "A tração no fio que segura a carga pendurada em equilíbrio.",
@@ -1900,24 +1923,20 @@
   ],
   "quadro": [
    {
-    "linha": "F₀ = kq²/L²; diagonal: kq²/(2L²) = F₀/2",
-    "nota": "módulos das forças"
+    "linha": "F_x = F₀ × (1 − √2/4)",
+    "nota": "para a esquerda"
    },
    {
-    "linha": "Fx = −F₀ + (F₀/2)(√2/2) = −F₀(1 − √2/4)",
-    "nota": "soma horizontal"
+    "linha": "F_y = F₀ × (1 + √2/4)",
+    "nota": "para baixo"
    },
    {
-    "linha": "Fy = −F₀ − (F₀/2)(√2/2) = −F₀(1 + √2/4)",
-    "nota": "soma vertical"
+    "linha": "R² = (9/4) × F₀²",
+    "nota": "os termos com √2/2 se cancelam"
    },
    {
-    "linha": "F² = F₀²(2 + 1/4) = (9/4)F₀²",
-    "nota": "cruzados se cancelam"
-   },
-   {
-    "linha": "T = F = (3/2)·kq²/L²",
-    "nota": "tração equilibra"
+    "linha": "T = (3/2) × (k × q²)/L²",
+    "nota": "a tração equilibra"
    }
   ],
   "visual": null,
@@ -1938,7 +1957,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb9b4cfe3": {
   "n": "30",
@@ -1974,39 +1996,39 @@
    "pista": "Comece pela superfície: cos(3π/2) zera o termo com A, e o que sobra decide o raio.",
    "passos": [
     {
-     "faz": "Imponha campo contínuo na superfície",
-     "conta": "E(R) = A·cos(3π/2) + (2 − R)²/R − 1 = 0 → (2 − R)²/R − 1 = 0",
-     "porque": "Sem carga na superfície, o campo de dentro em r = R precisa igualar o de fora, que é zero; cos(3π/2) = 0 elimina o A.",
+     "faz": "Imponha campo zero na superfície",
+     "conta": "em r = R: A × cos(3π/2) + (2 − R)²/R − 1 = 0 → (2 − R)²/R − 1 = 0",
+     "porque": "Fora da esfera o campo é zero. A carga está espalhada pelo volume, sem camada na superfície, e por isso o campo não dá salto: em r = R ele também é zero. Trocando r por R, o ângulo fica 3π/2, cujo cosseno é 0, e o A some.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva para o raio",
-     "conta": "(2 − R)² = R → R² − 5R + 4 = 0 → R = 1 m ou R = 4 m",
-     "porque": "A observação R < 3 m descarta R = 4 m, então R = 1 m.",
+     "conta": "(2 − R)² = R → 4 − 4R + R² = R → R² − 5R + 4 = 0 | raízes: R = 1 m e R = 4 m",
+     "porque": "O −1 passa somando e o R passa multiplicando. As raízes têm soma 5 e produto 4. O enunciado diz R < 3 m: fica R = 1 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Imponha campo nulo no centro",
-     "conta": "E(0) = A·cos 0 + (2 − 0)²/R − 1 = 0 → A + 4/R − 1 = 0",
-     "porque": "No centro todas as direções radiais são equivalentes; um campo radial não nulo ali não teria direção definida.",
+     "faz": "Imponha campo zero no centro",
+     "conta": "em r = 0: A × cos 0 + (2 − 0)²/R − 1 = 0 → A + 4/R − 1 = 0",
+     "porque": "No centro, a carga é igual para todos os lados: nenhum sentido é preferido, e o campo é zero. cos 0 = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua R = 1 m",
-     "conta": "A + 4/1 − 1 = 0 → A = −3 V/m",
-     "porque": "Com o raio fixado pela superfície, sobra uma equação de primeiro grau em A.",
+     "conta": "A + 4/1 − 1 = 0 → A + 3 = 0 → A = −3 V/m",
+     "porque": "O 3 passa para o outro lado com sinal trocado. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — A = −3 V/m.",
    "checagem": "Com A = −3 e R = 1: E(0) = −3 + 4 − 1 = 0 e E(1) = −3·cos(3π/2) + 1 − 1 = 0. As duas condições fecham, e E = 0 fora da esfera é compatível com carga total nula.",
    "erradas": {
-    "A": "−2 não confere: com R = 1 m, E(0) = −2 + 4 − 1 = 1 V/m, campo não nulo no centro.",
-    "B": "2 não confere: E(0) = 2 + 4 − 1 = 5 V/m, campo não nulo no centro.",
+    "A": "−2 não confere: com R = 1 m, o campo no centro seria −2 + 4 − 1 = 1 V/m. Ali ele tem de ser zero, porque a carga é igual para todos os lados.",
+    "B": "2 não confere: com R = 1 m, o campo no centro seria 2 + 4 − 1 = 5 V/m. Ali ele tem de ser zero, porque a carga é igual para todos os lados.",
     "D": "3 sai do sinal trocado ao isolar A: de A + 4 − 1 = 0 escreveu A = 4 − 1 = 3; o certo é A = 1 − 4 = −3.",
     "E": "0 sai de usar a raiz R = 4 m: A = 1 − 4/4 = 0; mas a observação exige R < 3 m."
    },
-   "armadilha": "Esquecer que o campo tem de ser contínuo na superfície; é essa condição que fixa R = 1 m antes de achar A.",
+   "armadilha": "Ficar com a raiz R = 4 m dá A = 1 − 4/4 = 0 e leva à E. O enunciado exige R < 3 m, e só R = 1 m serve.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de A que torna o campo fisicamente possível.",
@@ -2022,20 +2044,20 @@
   ],
   "quadro": [
    {
-    "linha": "E(R) = 0 + (2 − R)²/R − 1 = 0",
-    "nota": "continuidade na superfície"
+    "linha": "(2 − R)²/R − 1 = 0",
+    "nota": "campo zero na superfície"
    },
    {
-    "linha": "R² − 5R + 4 = 0 → R = 1 m",
-    "nota": "R < 3 m descarta 4"
+    "linha": "raízes: R = 1 m e R = 4 m",
+    "nota": "R < 3 m deixa só 1 m"
    },
    {
-    "linha": "E(0) = A + 4/R − 1 = 0",
-    "nota": "campo nulo no centro"
+    "linha": "A + 4/R − 1 = 0",
+    "nota": "campo zero no centro"
    },
    {
-    "linha": "A = 1 − 4 = −3 V/m",
-    "nota": "isolar A"
+    "linha": "A = −3 V/m",
+    "nota": "com R = 1 m"
    }
   ],
   "visual": null,
@@ -2056,7 +2078,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P68243a65": {
   "n": "22",

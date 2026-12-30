@@ -662,8 +662,8 @@
    "passos": [
     {
      "faz": "Compare a distância com o raio",
-     "conta": "r = 80 cm | R = 100 cm → r < R: ponto dentro",
-     "porque": "Dentro da esfera a fórmula kQ/r² não vale: só a carga interna ao ponto conta.",
+     "conta": "r = 80 cm e R = 100 cm: r < R, ponto dentro",
+     "porque": "A carga está espalhada por toda a esfera. Num ponto de dentro, só a carga mais perto do centro do que ele (a carga interna) cria campo.",
      "tipo": "localizar"
     },
     {
@@ -674,32 +674,26 @@
     },
     {
      "faz": "Aplique o campo interno",
-     "conta": "E = kQr/R³ → E = 9,0 × 10⁹ × 10 × 0,8/1³",
-     "porque": "A carga interna é Q × (r/R)³; dividida por r², sobra kQr/R³.",
+     "conta": "Q interna = Q × r³/R³ | E = k × (Q interna)/r² → E = k × Q × r/R³ → E = (9,0 × 10⁹ × 10 × 0,8)/1³",
+     "porque": "Carga uniforme: a parte interna é proporcional ao volume, e volume de esfera cresce com r³. Ela age como se estivesse no centro: E = k × carga/r². r³ dividido por r² deixa r. k e Q = 10 C vêm do texto.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a conta",
-     "conta": "9,0 × 10⁹ × 8 = 72 × 10⁹ → E = 7,2 × 10¹⁰ N/C",
-     "porque": "10 × 0,8 = 8, e R³ = 1 não muda nada.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "E = 7,2 × 10¹⁰ N/C",
-     "porque": "É exatamente o valor da alternativa E.",
+     "conta": "E = 9,0 × 10⁹ × 8 → E = 72 × 10⁹ → E = 7,2 × 10¹⁰ N/C",
+     "porque": "10 × 0,8 = 8, e R³ = 1 não muda nada. É o valor da alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 7,2 × 10¹⁰ N/C.",
    "checagem": "Por proporção: na superfície (r = R = 1 m) o campo é kQ/R² = 9,0 × 10¹⁰ N/C. Dentro, E cresce linear com r, então em 0,8 R vale 0,8 × 9,0 × 10¹⁰ = 7,2 × 10¹⁰ N/C.",
    "erradas": {
-    "A": "4,2 × 10¹⁰ não confere: como E dentro é proporcional a r, 4,2/9,0 ≈ 0,47 exigiria o ponto a cerca de 47 cm do centro, não a 80 cm.",
-    "B": "5,6 × 10¹⁰ não confere: 5,6/9,0 ≈ 0,62 exigiria r ≈ 62 cm; com r = 0,8 m, kQr/R³ dá 7,2 × 10¹⁰.",
-    "C": "6,0 × 10¹⁰ não confere: seria 2/3 do campo na superfície (r ≈ 67 cm); o ponto está a 0,8 R.",
-    "D": "6,6 × 10¹⁰ não confere: 6,6/9,0 ≈ 0,73 exigiria r ≈ 73 cm; com r = 0,8 m o campo é 7,2 × 10¹⁰."
+    "A": "Não confere: na superfície da esfera, E = k × Q/R² = 9,0 × 10¹⁰ N/C, e dentro o campo cresce junto com r. 4,2/9,0 ≈ 0,47 pediria um ponto a cerca de 47 cm do centro, não a 80 cm.",
+    "B": "Quem marca B eleva 0,8 ao quadrado: 9,0 × 10¹⁰ × 0,8² ≈ 5,8 × 10¹⁰, perto de 5,6 × 10¹⁰. Dentro da esfera o campo cresce com r, sem quadrado: 9,0 × 10¹⁰ × 0,8 = 7,2 × 10¹⁰.",
+    "C": "Não confere: seria 2/3 do campo na superfície (9,0 × 10¹⁰ N/C), o que pediria um ponto a cerca de 67 cm do centro. O ponto está a 80 cm.",
+    "D": "Não confere: 6,6/9,0 ≈ 0,73 do campo na superfície (9,0 × 10¹⁰ N/C) pediria um ponto a cerca de 73 cm do centro. A 80 cm, o campo é 0,8 × 9,0 × 10¹⁰ = 7,2 × 10¹⁰ N/C."
    },
-   "armadilha": "Usar kQ/r² como se toda a carga estivesse no centro: dentro da esfera só conta a carga interna, e o campo cresce com r.",
+   "armadilha": "Usar kQ/r² com a carga toda: dá 1,4 × 10¹¹ N/C, que nem está nas alternativas. Quem acerta que só conta a parte interna, mas usa 0,8² no lugar de 0,8, chega a 5,8 × 10¹⁰ e marca a mais próxima, B.",
    "alerta": "",
    "essencial": {
     "pede": "O campo da carga Q num ponto a 80 cm do centro de uma esfera carregada de raio 100 cm.",
@@ -715,20 +709,28 @@
   ],
   "quadro": [
    {
-    "linha": "r = 0,8 m < R = 1 m",
-    "nota": "o ponto está dentro da esfera"
+    "linha": "r = 80 cm e R = 100 cm: r < R, ponto dentro",
+    "nota": "só conta a carga interna"
    },
    {
-    "linha": "E = kQr/R³",
-    "nota": "só a carga interna conta"
+    "linha": "r = 0,8 m",
+    "nota": "em metro"
    },
    {
-    "linha": "E = 9,0 × 10⁹ × 10 × 0,8/1³",
-    "nota": "substitui os dados em metro"
+    "linha": "R = 1 m",
+    "nota": "em metro"
+   },
+   {
+    "linha": "Q interna = Q × r³/R³",
+    "nota": "proporção de volumes"
+   },
+   {
+    "linha": "E = (9,0 × 10⁹ × 10 × 0,8)/1³",
+    "nota": "dados substituídos"
    },
    {
     "linha": "E = 7,2 × 10¹⁰ N/C",
-    "nota": "resultado"
+    "nota": "alternativa E"
    }
   ],
   "visual": null,
@@ -741,7 +743,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P3a4d6a63": {
   "n": "61",
@@ -785,44 +791,38 @@
    "passos": [
     {
      "faz": "Veja onde está a carga q",
-     "conta": "d = 125 cm > R = 100 cm → q fora da esfera",
+     "conta": "d = 125 cm e R = 100 cm: d > R, q fora da esfera",
      "porque": "Fora da esfera, toda a carga Q age como se estivesse concentrada no centro O.",
      "tipo": "localizar"
     },
     {
      "faz": "Converta e eleve ao quadrado",
-     "conta": "d = 1,25 m → d² = 1,5625 m²",
+     "conta": "d = 125 cm = 1,25 m | d² = 1,25 × 1,25 = 1,5625 m²",
      "porque": "k está em N·m²/C², por isso a distância vai em metro.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique Coulomb",
-     "conta": "F = kQq/d² → F = 9,0 × 10⁹ × 10 × 0,5/1,5625",
-     "porque": "A força depende do produto das cargas e cai com o quadrado da distância ao centro.",
+     "conta": "F = k × Q × q/d² → F = (9,0 × 10⁹ × 10 × 0,5)/1,5625",
+     "porque": "Lei de Coulomb, com Q agindo no centro (passo 1). Do texto: k = 9,0 × 10⁹, Q = 10 C e q = 0,5 C; d² é o do passo 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a conta",
-     "conta": "9,0 × 10⁹ × 5 = 4,5 × 10¹⁰ → 4,5 × 10¹⁰/1,5625 = 2,88 × 10¹⁰ N",
-     "porque": "Dividir por 1,5625 é o mesmo que multiplicar por 0,64.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "F = 2,88 × 10¹⁰ N",
-     "porque": "É o valor da alternativa E.",
+     "conta": "F = (4,5 × 10¹⁰)/1,5625 → F = 2,88 × 10¹⁰ N",
+     "porque": "9,0 × 10⁹ × 10 × 0,5 = 4,5 × 10¹⁰, e 4,5/1,5625 = 2,88. É o valor da alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 2,88 × 10¹⁰ N.",
    "checagem": "Pelo campo: fora da esfera, E = kQ/d² = 9,0 × 10⁹ × 10/1,5625 = 5,76 × 10¹⁰ N/C, e F = qE = 0,5 × 5,76 × 10¹⁰ = 2,88 × 10¹⁰ N.",
    "erradas": {
-    "A": "2,66 × 10¹⁰ não confere: com kQq = 4,5 × 10¹⁰, essa força exigiria d ≈ 1,30 m, e a carga está a 1,25 m do centro.",
-    "B": "2,72 × 10¹⁰ não confere: exigiria d ≈ 1,29 m; com d = 1,25 m, kQq/d² dá 2,88 × 10¹⁰ N.",
-    "C": "2,80 × 10¹⁰ não confere: exigiria d ≈ 1,27 m; com d² = 1,5625 m² a conta dá 2,88 × 10¹⁰ N.",
-    "D": "2,82 × 10¹⁰ não confere: exigiria d ≈ 1,26 m; com d = 1,25 m o resultado é 2,88 × 10¹⁰ N."
+    "A": "Não confere: k × Q × q = 4,5 × 10¹⁰, e essa força pediria uma distância de cerca de 1,30 m. A carga está a 1,25 m do centro.",
+    "B": "Não confere: essa força pediria uma distância de cerca de 1,29 m. Com 1,25 m, a conta dá 2,88 × 10¹⁰ N.",
+    "C": "Sai de arredondar d² = 1,5625 para 1,6: (4,5 × 10¹⁰)/1,6 ≈ 2,8 × 10¹⁰ N. Com 1,5625, dá 2,88 × 10¹⁰ N.",
+    "D": "Sai de arredondar d² = 1,5625 para 1,6 e marcar o valor mais perto de 2,81 × 10¹⁰ N. Com 1,5625, dá 2,88 × 10¹⁰ N."
    },
-   "armadilha": "As alternativas são muito próximas: qualquer arredondamento de 1,25² = 1,5625 leva a outra letra.",
+   "armadilha": "Arredondar 1,5625 para 1,6: (4,5 × 10¹⁰)/1,6 ≈ 2,81 × 10¹⁰ N, colado em C (2,80) e D (2,82). As alternativas são próximas: use 1,5625.",
    "alerta": "",
    "essencial": {
     "pede": "A força da esfera carregada (Q = 10 C) sobre a carga q = 0,5 C a 1,25 m do centro.",
@@ -838,20 +838,24 @@
   ],
   "quadro": [
    {
-    "linha": "d = 1,25 m > R = 1 m",
-    "nota": "q fora: Q age como pontual no centro"
+    "linha": "d = 125 cm e R = 100 cm: d > R, q fora da esfera",
+    "nota": "Q age no centro O"
    },
    {
-    "linha": "F = kQq/d²",
+    "linha": "d = 125 cm = 1,25 m",
+    "nota": "em metro"
+   },
+   {
+    "linha": "d² = 1,25 × 1,25 = 1,5625 m²",
+    "nota": "ao quadrado"
+   },
+   {
+    "linha": "F = (9,0 × 10⁹ × 10 × 0,5)/1,5625",
     "nota": "lei de Coulomb"
    },
    {
-    "linha": "F = 9,0 × 10⁹ × 10 × 0,5/1,5625",
-    "nota": "substitui; d² = 1,5625 m²"
-   },
-   {
-    "linha": "F = 4,5 × 10¹⁰ × 0,64 = 2,88 × 10¹⁰ N",
-    "nota": "dividir por 1,5625 é multiplicar por 0,64"
+    "linha": "F = 2,88 × 10¹⁰ N",
+    "nota": "alternativa E"
    }
   ],
   "visual": null,
@@ -864,7 +868,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pad8fe9e4": {
   "n": "59",

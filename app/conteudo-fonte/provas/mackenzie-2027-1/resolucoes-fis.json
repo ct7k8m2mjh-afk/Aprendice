@@ -732,34 +732,28 @@
    "pista": "Qual tensão chega no ramo do amperímetro? Precisa de R4 para isso?",
    "passos": [
     {
-     "faz": "Paralelo R1, R2",
-     "conta": "8 ∥ 8 = 8/2 = 4 Ω",
-     "porque": "Dois iguais em paralelo: R/2.",
+     "faz": "Junte R₁ e R₂",
+     "conta": "R₁₂ = R/2 → R₁₂ = 8/2 = 4 Ω",
+     "porque": "R₁ e R₂ ligam os mesmos dois pontos: estão em paralelo. Dois resistores iguais em paralelo valem a metade de um.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ramo do amperímetro",
-     "conta": "4 + 6 = 10 Ω",
-     "porque": "Série com R3; amperímetro ideal tem resistência nula.",
+     "faz": "Some o ramo do amperímetro",
+     "conta": "R_ramo = R₁₂ + R₃ → R_ramo = 4 + 6 = 10 Ω",
+     "porque": "O conjunto R₁₂, o R₃ e o amperímetro estão em série, e as resistências somam. O amperímetro ideal tem resistência zero.",
      "tipo": "calcular"
     },
     {
-     "faz": "Tensão no ramo",
+     "faz": "Veja a tensão no ramo",
      "conta": "U_ramo = 50 V",
-     "porque": "O ramo liga os dois polos da fonte ideal.",
+     "porque": "O ramo liga os dois polos da fonte. O R₄ também liga, em outro caminho (paralelo), por isso não muda essa tensão.",
      "tipo": "localizar"
     },
     {
-     "faz": "Corrente",
-     "conta": "i = 50/10 = 5,0 A",
-     "porque": "Lei de Ohm no ramo.",
+     "faz": "Calcule a corrente",
+     "conta": "i = U_ramo/R_ramo → i = 50/10 = 5,0 A",
+     "porque": "Lei de Ohm no ramo. O amperímetro mede só a corrente que passa por ele. É a alternativa C.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "5,0 A",
-     "porque": "Alternativa C.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 5,0 A.",
@@ -770,7 +764,7 @@
     "D": "Não confere: 7,5 A no ramo de 10 Ω exigiria 75 V, mais que a fonte.",
     "E": "Sai de tomar a corrente total da fonte: 50/5 = 10 A, que se divide entre os dois ramos; o amperímetro mede só um deles."
    },
-   "armadilha": "Confundir a corrente total da fonte com a corrente do ramo onde está o amperímetro.",
+   "armadilha": "Dar a corrente total da fonte leva à E (10 A). Ela se divide entre os dois ramos, e o amperímetro mede só a do ramo de R₃.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente no ramo de R3.",
@@ -790,20 +784,16 @@
   ],
   "quadro": [
    {
-    "linha": "8 ∥ 8 = 4 Ω",
-    "nota": "R1 com R2"
+    "linha": "R₁₂ = 8/2 = 4 Ω",
+    "nota": "R₁ com R₂"
    },
    {
-    "linha": "4 + 6 = 10 Ω",
+    "linha": "R_ramo = 4 + 6 = 10 Ω",
     "nota": "ramo do amperímetro"
    },
    {
-    "linha": "i = 50/10",
-    "nota": "ramo recebe os 50 V"
-   },
-   {
-    "linha": "i = 5,0 A",
-    "nota": "alternativa C"
+    "linha": "i = 50/10 = 5,0 A",
+    "nota": "lei de Ohm"
    }
   ],
   "visual": null,
@@ -816,7 +806,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7eb6e290": {
   "n": "22",

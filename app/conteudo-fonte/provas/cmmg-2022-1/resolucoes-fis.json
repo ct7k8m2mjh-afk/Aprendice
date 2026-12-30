@@ -263,7 +263,7 @@
     "texto": "A equação de Gauss liga a posição do objeto, a da imagem e a distância focal. Calcule a imagem antes e depois do movimento e subtraia. Como as distâncias estão em metros e as alternativas em centímetros, a conversão no fim é parte do trabalho.",
     "formulas": [
      "1/f = 1/p + 1/p′ (equação de Gauss)",
-     "p′ = p · f/(p − f)",
+     "p′ = (p × f)/(p − f)",
      "1 m = 100 cm"
     ],
     "simbolos": [
@@ -285,37 +285,31 @@
    "passos": [
     {
      "faz": "Ache a imagem com a pessoa a 6,0 m",
-     "conta": "1/1 = 1/6 + 1/p′ → 1/p′ = 1 − 1/6 = 5/6 → p′ = 6/5 = 1,20 m",
-     "porque": "Basta isolar 1/p′ na equação de Gauss e inverter no fim.",
+     "conta": "1/f = 1/p₁ + 1/p₁′ → 1/p₁′ = 1/f − 1/p₁ → 1/p₁′ = 1/1 − 1/6 → 1/p₁′ = 5/6 → p₁′ = 6/5 → p₁′ = 1,20 m",
+     "porque": "A equação de Gauss liga a distância focal (f) às distâncias do objeto (p₁) e da imagem (p₁′) até a lente. Do enunciado, f = 1,0 m e p₁ = 6,0 m.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a imagem com a pessoa a 5,0 m",
-     "conta": "1/1 = 1/5 + 1/p′ → 1/p′ = 1 − 1/5 = 4/5 → p′ = 5/4 = 1,25 m",
-     "porque": "Aproximar-se 1,0 m leva a pessoa de 6,0 m para 5,0 m da lente.",
+     "conta": "1/p₂′ = 1/f − 1/p₂ → 1/p₂′ = 1/1 − 1/5 → 1/p₂′ = 4/5 → p₂′ = 5/4 → p₂′ = 1,25 m",
+     "porque": "A pessoa se aproxima 1,0 m: p₂ = 6,0 − 1,0 = 5,0 m. A lente é a mesma, então f continua 1,0 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Subtraia e converta para centímetro",
-     "conta": "Δp′ = 1,25 − 1,20 → Δp′ = 0,05 m → 0,05 × 100 = 5 cm",
-     "porque": "O afastamento da imagem é a diferença entre as duas posições; as alternativas estão em cm.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "imagem se afasta 5 cm → C",
-     "porque": "O valor bate exatamente com a alternativa C.",
+     "faz": "Subtraia as duas posições",
+     "conta": "Δp′ = p₂′ − p₁′ → Δp′ = 1,25 − 1,20 → Δp′ = 0,05 m → Δp′ = 5 cm",
+     "porque": "O afastamento é a diferença entre as duas distâncias. Como 1 m tem 100 cm, 0,05 m são 5 cm: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — A imagem se afasta 5 cm da lente.",
    "checagem": "Confira o sentido: quando o objeto se aproxima do foco de uma convergente, a imagem real se afasta da lente; de fato p′ passou de 1,20 m para 1,25 m. E as duas imagens ficam um pouco além do foco (1,0 m), como se espera para um objeto distante.",
    "erradas": {
-    "A": "Não confere: 2 cm exigiria a imagem final a 1,22 m; com p = 5,0 m, 1/p′ = 1 − 1/5 = 4/5 dá p′ = 1,25 m.",
+    "A": "Não confere: 2 cm exigiria a imagem final a 1,22 m; com p₂ = 5,0 m, 1/p₂′ = 1 − 1/5 = 4/5 dá p₂′ = 1,25 m.",
     "B": "Não confere: 4 cm exigiria imagem final a 1,24 m; a equação de Gauss dá 1,25 m, ou seja, 5 cm de afastamento.",
-    "D": "Não confere: 6 cm exigiria imagem final a 1,26 m; com p = 5,0 m e f = 1,0 m, p′ = 5/4 = 1,25 m."
+    "D": "Não confere: 6 cm exigiria imagem final a 1,26 m; com p₂ = 5,0 m e f = 1,0 m, p₂′ = 5/4 = 1,25 m."
    },
-   "armadilha": "Achar que a imagem se move tanto quanto o objeto: a pessoa anda 1,0 m, mas a imagem só se desloca 5 cm.",
+   "armadilha": "Achar que a imagem anda tanto quanto a pessoa: daria 1,0 m = 100 cm, valor que nem aparece. É preciso calcular a imagem nas duas posições e subtrair.",
    "alerta": "",
    "essencial": {
     "pede": "Quanto a imagem se afasta da lente (f = 1,0 m) quando a pessoa vai de 6,0 m para 5,0 m.",
@@ -326,24 +320,20 @@
   "caminhos": [
    {
     "nome": "fórmula pronta",
-    "ideia": "p′ = p · f/(p − f): 6 · 1/5 = 1,20 m e 5 · 1/4 = 1,25 m; diferença de 5 cm."
+    "ideia": "p′ = (p × f)/(p − f): (6 × 1)/5 = 1,20 m e (5 × 1)/4 = 1,25 m; diferença de 5 cm."
    }
   ],
   "quadro": [
    {
-    "linha": "1/p′ = 1/f − 1/p",
-    "nota": "isola a imagem em Gauss"
-   },
-   {
-    "linha": "1/p′ = 1 − 1/6 = 5/6 → p′ = 1,20 m",
+    "linha": "p₁′ = 1,20 m",
     "nota": "pessoa a 6,0 m"
    },
    {
-    "linha": "1/p′ = 1 − 1/5 = 4/5 → p′ = 1,25 m",
+    "linha": "p₂′ = 1,25 m",
     "nota": "pessoa a 5,0 m"
    },
    {
-    "linha": "1,25 − 1,20 = 0,05 m = 5 cm",
+    "linha": "Δp′ = 5 cm",
     "nota": "afastamento da imagem"
    }
   ],
@@ -357,7 +347,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3c9b6c70": {
   "n": "45",
@@ -397,37 +390,31 @@
    "passos": [
     {
      "faz": "Calcule a diferença de caminhos",
-     "conta": "Δd = 62 cm − 60 cm = 2 cm",
-     "porque": "O que importa para a interferência não é cada distância, mas quanto uma onda anda a mais que a outra.",
+     "conta": "Δd = 62 − 60 → Δd = 2 cm",
+     "porque": "Δd é quanto a onda de S2 anda a mais que a de S1 até P. É essa diferença que decide se elas se reforçam ou se cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a condição de linha nodal",
-     "conta": "Δd = λ/2 (primeira linha nodal)",
-     "porque": "Com fontes em fase, cancelamento exige que uma onda chegue meio ciclo atrasada em relação à outra.",
+     "conta": "Δd = λ/2",
+     "porque": "Linha nodal é a linha dos pontos em que as ondas se cancelam. As fontes estão em fase (criam cristas juntas); para uma crista encontrar um vale em P, uma onda tem de chegar meio comprimento de onda (λ/2) atrasada.",
      "tipo": "localizar"
     },
     {
-     "faz": "Isole o comprimento de onda",
-     "conta": "2 = λ/2 → λ = 2 × 2 = 4 cm",
-     "porque": "O 2 que divide o λ passa para o outro lado multiplicando.",
+     "faz": "Isole λ",
+     "conta": "2 = λ/2 → λ = 2 × 2 → λ = 4 cm",
+     "porque": "O 2 que divide passa multiplicando. Também há cancelamento com 3 ou 5 meios comprimentos de onda, mas aí λ seria 1,33 cm ou menos, fora das alternativas. É a alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "λ = 4 cm",
-     "porque": "Linha nodal com diferença de 2 cm corresponde a λ = 4 cm: alternativa B.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 4 cm.",
    "checagem": "Teste as alternativas na condição geral λ = 2 · Δd ÷ (2n − 1) = 4 ÷ (2n − 1): dá 4 cm (n = 1), 1,33 cm (n = 2), 0,8 cm (n = 3)... Das opções, só 4 cm aparece. Volte ao ponto: com λ = 4 cm, 2 cm é exatamente meio comprimento de onda, crista encontrando vale.",
    "erradas": {
-    "A": "Sai de igualar a diferença de caminhos a um comprimento de onda inteiro: Δd = λ → λ = 2 cm. Essa é a condição de reforço (linha ventral), não de cancelamento.",
-    "C": "Não confere: com λ = 6 cm, Δd = 2 cm seria 1/3 de comprimento de onda, que não é meio-múltiplo ímpar; em P não haveria cancelamento.",
-    "D": "Não confere: com λ = 8 cm, Δd = 2 cm seria 1/4 de comprimento de onda; a condição de linha nodal exige 1/2, 3/2, 5/2... de λ."
+    "A": "Sai de igualar a diferença de caminhos a um comprimento de onda inteiro: Δd = λ, que dá λ = 2 cm. Essa é a condição de reforço, não de cancelamento.",
+    "C": "Não confere: com λ = 6 cm, a diferença de 2 cm seria 1/3 de comprimento de onda. Para a crista encontrar o vale em P, ela tem de ser 1/2 (ou 3/2, 5/2...).",
+    "D": "Sai de usar Δd = λ/4: λ = 4 × 2 = 8 cm. Um quarto de onda separa a crista do ponto zero; para crista com vale a diferença é λ/2."
    },
-   "armadilha": "Trocar as condições: cancelamento é diferença de meio comprimento de onda; diferença de um comprimento inteiro dá reforço.",
+   "armadilha": "Usar a condição de reforço, Δd = λ, leva à A (2 cm). Linha nodal é cancelamento: Δd = λ/2.",
    "alerta": "O enunciado não diz qual linha nodal passa por P. Tomando a primeira (n = 1), λ = 4 cm; nas seguintes, λ seria 1,33 cm ou menos, valores que não estão nas alternativas. Por isso a B é a única possível.",
    "essencial": {
     "pede": "O comprimento de onda a partir das distâncias de P às duas fontes, com P numa linha nodal.",
@@ -443,20 +430,16 @@
   ],
   "quadro": [
    {
-    "linha": "Δd = 62 − 60 = 2 cm",
+    "linha": "Δd = 2 cm",
     "nota": "diferença de caminhos"
    },
    {
-    "linha": "linha nodal: Δd = λ/2",
-    "nota": "primeira linha de cancelamento"
-   },
-   {
-    "linha": "2 = λ/2 → λ = 2 × 2",
-    "nota": "o 2 passa multiplicando"
+    "linha": "Δd = λ/2",
+    "nota": "cancelamento"
    },
    {
     "linha": "λ = 4 cm",
-    "nota": "alternativa B"
+    "nota": "comprimento de onda"
    }
   ],
   "visual": null,
@@ -469,7 +452,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pe438ff56": {
   "n": "44",

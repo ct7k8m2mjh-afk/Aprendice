@@ -290,32 +290,26 @@
    "passos": [
     {
      "faz": "Calcule a velocidade do som na água",
-     "conta": "v = λ · f = 0,015 m × 10⁵ Hz = 1500 m/s",
-     "porque": "Converta mm para m e kHz para Hz antes de multiplicar.",
+     "conta": "v = λ × f → v = 0,015 × 100000 → v = 1500 m/s",
+     "porque": "Em 1 s passam f ondas de comprimento λ, então o som avança λ × f. Do enunciado: λ = 15 mm = 0,015 m e f = 100 kHz = 100 000 Hz.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o tempo com o golfinho parado",
-     "conta": "t = (1500 + 1500)/1500 = 2 s",
-     "porque": "Ida até a montanha e volta: 3 000 m a 1 500 m/s.",
+     "conta": "t = (2 × d)/v → t = (2 × 1500)/1500 → t = 2 s",
+     "porque": "O som iria até a montanha, a d = 1500 m, e voltaria a mesma distância. Tempo é distância dividida pela velocidade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Corrija pelo movimento do golfinho",
-     "conta": "golfinho avança → encontra o eco antes de voltar a 1500 m → t < 2 s",
-     "porque": "Ele continua nadando em direção à montanha, então o eco percorre menos que 1 500 m na volta.",
+     "faz": "Corrija o tempo",
+     "conta": "golfinho avança: a volta é menor que 1500 m e t < 2 s",
+     "porque": "Ele continua nadando para a montanha e encontra o eco no caminho. Saem A e C, que dizem 2 s, e B, que diz mais de 2 s.",
      "tipo": "comparar"
     },
     {
      "faz": "Julgue a frequência do eco",
-     "conta": "emissor se aproxima → montanha recebe f' > f | golfinho se aproxima do eco → ouve f'' > f' > 100 kHz",
-     "porque": "Há aproximação nas duas etapas, e cada uma aumenta a frequência percebida.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "f > 100 kHz e t < 2 s",
-     "porque": "Só a alternativa E reúne as duas conclusões.",
+     "conta": "golfinho se aproxima: frequência captada maior que 100 kHz",
+     "porque": "Efeito Doppler, duas vezes: na ida o golfinho emite cada onda de mais perto da montanha; na volta ele vai ao encontro do eco. Nas duas, chegam mais ondas por segundo. Sai D; fica a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -323,11 +317,11 @@
    "checagem": "Caso extremo: se o golfinho fosse rápido como o som, ele chegaria à montanha junto com o estalido e o \"eco\" seria imediato, com t → 1 s. Qualquer velocidade intermediária dá t entre 1 s e 2 s, logo menor que 2 s.",
    "erradas": {
     "A": "Trata o golfinho como parado: com ele parado, t seria 2 s e não haveria Doppler. Mas ele se aproxima.",
-    "B": "Inverte as duas coisas: aproximação aumenta a frequência e encurta o tempo, porque o golfinho vai ao encontro do eco.",
+    "B": "Quem marca B trata o golfinho como se ele se afastasse da montanha: aí o eco demoraria mais e viria com frequência menor. Ele se aproxima, e as duas coisas se invertem.",
     "C": "Acerta a frequência maior, mas mantém 2 s, que é o tempo do golfinho parado.",
     "D": "Acerta o tempo menor, mas esquece o Doppler: com aproximação, a frequência percebida não fica igual a 100 kHz."
    },
-   "armadilha": "Calcular 2 s com a distância inicial e esquecer que o golfinho continua nadando em direção ao eco.",
+   "armadilha": "Calcular 2 s com a ida e a volta inteiras leva à C. O golfinho continua nadando e encontra o eco antes de 2 s.",
    "alerta": "",
    "essencial": {
     "pede": "Comparar a frequência do eco e o tempo de ida e volta com 100 kHz e 2 s.",
@@ -343,20 +337,16 @@
   ],
   "quadro": [
    {
-    "linha": "v = λ · f = 0,015 × 10⁵ = 1500 m/s",
-    "nota": "velocidade do som na água"
+    "linha": "v = 1500 m/s",
+    "nota": "som na água"
    },
    {
-    "linha": "t parado = 3000/1500 = 2 s",
-    "nota": "ida e volta"
+    "linha": "t = 2 s",
+    "nota": "se o golfinho ficasse parado"
    },
    {
-    "linha": "golfinho avança → t < 2 s",
-    "nota": "encontra o eco antes"
-   },
-   {
-    "linha": "aproximação → f eco > 100 kHz",
-    "nota": "logo, E"
+    "linha": "golfinho se aproxima: frequência captada maior que 100 kHz",
+    "nota": "efeito Doppler"
    }
   ],
   "visual": null,
@@ -369,7 +359,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7e32f45c": {
   "n": "39",
@@ -414,39 +407,45 @@
    "pista": "Divida o gráfico em três trechos de 2 s e pense na figura geométrica que cada um forma.",
    "passos": [
     {
+     "faz": "Passe de tensão para carga",
+     "conta": "i = U/R | Q = área sob i × t → Q = (área sob U × t)/R",
+     "porque": "A carga Q é a corrente i vezes o tempo, ou seja, a área do gráfico i × t. O gráfico dado é de tensão U. Pela lei de Ohm, i = U/R, e R não muda (200 Ω): basta dividir a área dele por R.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Calcule a área do 1º trecho",
-     "conta": "0 a 2 s: 6 V × 2 s = 12 V·s",
-     "porque": "Tensão constante: retângulo.",
+     "conta": "A₁ = 6 × 2 = 12 V × s",
+     "porque": "De 0 a 2 s a tensão fica em 6 V: é um retângulo de base 2 s e altura 6 V.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do 2º trecho",
-     "conta": "2 a 4 s: (6 + 12)/2 × 2 = 18 V·s",
-     "porque": "A tensão sobe em linha reta de 6 V a 12 V: trapézio.",
+     "conta": "A₂ = (6 + 12)/2 × 2 = 18 V × s",
+     "porque": "De 2 s a 4 s a tensão sobe em linha reta de 6 V a 12 V: é um trapézio, a média dos dois lados vezes a base de 2 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do 3º trecho",
-     "conta": "4 a 6 s: 12 V × 2 s = 24 V·s",
-     "porque": "Tensão constante de novo: retângulo.",
+     "conta": "A₃ = 12 × 2 = 24 V × s",
+     "porque": "De 4 s a 6 s a tensão fica em 12 V: retângulo de novo.",
      "tipo": "calcular"
     },
     {
      "faz": "Some e divida por R",
-     "conta": "Q = (12 + 18 + 24)/200 = 54/200 = 0,27 C",
-     "porque": "Em cada instante i = U/R; dividir a área total de U × t por 200 Ω dá a área de i × t, que é a carga.",
+     "conta": "Q = (A₁ + A₂ + A₃)/R → Q = (12 + 18 + 24)/200 → Q = 54/200 → Q = 0,27 C",
+     "porque": "R = 200 Ω vem do enunciado. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 0,27 C.",
    "checagem": "Limites: com 6 V o tempo todo, Q = 6 × 6/200 = 0,18 C; com 12 V o tempo todo, Q = 12 × 6/200 = 0,36 C. A resposta tem de ficar entre os dois. Mais ainda: a tensão média no intervalo é 54/6 = 9 V, e 9 × 6/200 = 0,27 C.",
    "erradas": {
-    "A": "Não confere: 0,16 C é menor que 0,18 C, a carga que passaria se a tensão ficasse em 6 V o tempo todo.",
-    "C": "Não confere: 0,34 C exigiria área de 0,34 × 200 = 68 V·s sob U × t, mas a área do gráfico é 54 V·s.",
-    "D": "Não confere: 0,42 C é maior que 0,36 C, a carga com 12 V o tempo todo.",
-    "E": "Não confere: 0,78 C é mais que o dobro do máximo possível, 0,36 C com 12 V durante os 6 s."
+    "A": "Não confere: 0,16 × 200 = 32 V × s de área, e o gráfico tem 54. Chega perto quem esquece o trecho inclinado: (12 + 24)/200 = 0,18 C.",
+    "C": "Não confere: 0,34 × 200 = 68 V × s de área, e o gráfico tem 54. Chega perto quem não divide por 2 no trapézio: (6 + 12) × 2 = 36, e (12 + 36 + 24)/200 = 0,36 C.",
+    "D": "Não confere: 0,42 C passa de 12 × 6/200 = 0,36 C, a carga com 12 V o tempo todo. O 42 aparece como área de quem conta só o triângulo no trecho inclinado (12 + 6 + 24 = 42), mas 42/200 = 0,21 C.",
+    "E": "Não confere: 0,78 C é mais que o dobro de 0,36 C, a carga com 12 V nos 6 s. Mesmo quem erra o trapézio e não divide por 2 chega só a 72/200 = 0,36 C."
    },
-   "armadilha": "O gráfico é de tensão, não de corrente: a área dele está em V·s e só vira carga depois de dividir pela resistência.",
+   "armadilha": "No trecho inclinado, esquecer de dividir (6 + 12) por 2 dobra a área: 72/200 = 0,36 C, valor que empurra para a alternativa C (0,34 C). O trapézio usa a média dos lados.",
    "alerta": "",
    "essencial": {
     "pede": "A carga que atravessa o fio de 0 a 6 s, com U × t dado e R = 200 Ω.",
@@ -462,20 +461,24 @@
   ],
   "quadro": [
    {
-    "linha": "A1 = 6 × 2 = 12 V·s",
-    "nota": "retângulo, 0 a 2 s"
+    "linha": "Q = (área sob U × t)/R",
+    "nota": "a ideia que resolve"
    },
    {
-    "linha": "A2 = (6 + 12)/2 × 2 = 18 V·s",
-    "nota": "trapézio, 2 a 4 s"
+    "linha": "A₁ = 6 × 2 = 12 V × s",
+    "nota": "de 0 a 2 s, retângulo"
    },
    {
-    "linha": "A3 = 12 × 2 = 24 V·s",
-    "nota": "retângulo, 4 a 6 s"
+    "linha": "A₂ = (6 + 12)/2 × 2 = 18 V × s",
+    "nota": "de 2 s a 4 s, trapézio"
    },
    {
-    "linha": "Q = (12 + 18 + 24)/200 = 0,27 C",
-    "nota": "área/R → B"
+    "linha": "A₃ = 12 × 2 = 24 V × s",
+    "nota": "de 4 s a 6 s, retângulo"
+   },
+   {
+    "linha": "Q = 0,27 C",
+    "nota": "área total dividida por R"
    }
   ],
   "visual": null,
@@ -490,6 +493,7 @@
    "lote": "fis-0064"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -537,38 +541,38 @@
    "passos": [
     {
      "faz": "Escreva a potência com a tensão fixa",
-     "conta": "P = U · i e i = E/R → P = E²/R",
-     "porque": "A bateria é ideal, então a tensão no resistor é E. A corrente não é dada: depende da escolha do resistor.",
+     "conta": "P = E × i | i = E/R | P = E²/R",
+     "porque": "Quem aquece o líquido é a potência. A bateria é ideal: mantém a tensão E no resistor. A corrente i não é dada; pela lei de Ohm ela vale E/R, e trocando i na primeira fórmula sobra só E e R.",
      "tipo": "localizar"
     },
     {
-     "faz": "Compare as quatro combinações bateria e resistor",
-     "conta": "12²/1000 = 0,144 W | 12²/1800 = 0,08 W | 6²/1000 = 0,036 W | 6²/1800 = 0,02 W",
-     "porque": "E entra ao quadrado no numerador e R no denominador: a maior potência é a de 12 V com 1,0 kΩ, ou seja, B2 com R1.",
+     "faz": "Escolha a bateria e o resistor",
+     "conta": "B2 e R1: 12²/1000 = 0,144 W | B2 e R2: 12²/1800 = 0,08 W | B1 e R1: 6²/1000 = 0,036 W | B1 e R2: 6²/1800 = 0,02 W",
+     "porque": "As tensões e resistências estão no enunciado (1 kΩ = 1 000 Ω). A maior potência é a de B2 com R1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha o líquido pelo calor específico",
-     "conta": "Δθ = (P · Δt)/(m · c) → mesmo P, Δt e m: Δθ maior com c = 0,47 cal/(g · °C)",
-     "porque": "Com a mesma energia e a mesma massa, o líquido que precisa de menos calor por grau é o que esquenta mais: o óleo de soja.",
+     "faz": "Escolha o líquido",
+     "conta": "Q = m × c × Δθ → Δθ = Q/(m × c)",
+     "porque": "É a fórmula do calor que muda a temperatura: calor Q, massa m, calor específico c e aumento de temperatura Δθ. O calor Q e a massa (300 g) são os mesmos, e c divide. O menor c esquenta mais: óleo, 0,47, contra 1 da água.",
      "tipo": "comparar"
     },
     {
      "faz": "Junte as três escolhas",
-     "conta": "B2 (12 V) + R1 (1,0 kΩ) + óleo de soja",
-     "porque": "É a combinação com maior potência e menor calor específico. Alternativa D.",
+     "conta": "B2, R1 e óleo de soja",
+     "porque": "É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — bateria B2, resistor R1 e óleo de soja.",
    "checagem": "Compare só razões. Trocar R1 por R2 multiplica a potência por 1000/1800 ≈ 0,56; trocar B2 por B1 multiplica por (6/12)² = 0,25; trocar óleo por água multiplica o Δθ por 0,47. Toda troca diminui o aquecimento, então a combinação D não tem rival.",
    "erradas": {
-    "A": "B2, R2 e óleo: com 1,8 kΩ a potência cai para 12²/1800 = 0,08 W, menos que os 0,144 W com R1. Resistência maior, com tensão fixa, aquece menos.",
-    "B": "B1, R1 e óleo: com 6 V a potência é 6²/1000 = 0,036 W, um quarto dos 0,144 W da bateria de 12 V.",
-    "C": "B1, R2 e água junta as três piores escolhas: 6²/1800 = 0,02 W e o líquido de maior calor específico, que esquenta menos.",
-    "E": "B2, R2 e água: 0,08 W em vez de 0,144 W, e a água (c = 1 cal/(g · °C)) sobe menos de temperatura que o óleo com o mesmo calor."
+    "A": "Quem marca A acerta a bateria e o líquido, mas acha que resistência maior aquece mais. Com a tensão fixa a potência cai: 12²/1800 = 0,08 W com R2, contra 12²/1000 = 0,144 W com R1.",
+    "B": "Quem marca B acerta o resistor e o líquido, mas escolhe a bateria de menor tensão. A tensão entra ao quadrado: 6²/1000 = 0,036 W, um quarto dos 0,144 W com 12 V.",
+    "C": "Quem marca C inverte as três escolhas: menor tensão, maior resistência e maior calor específico. A potência fica em 6²/1800 = 0,02 W, a menor de todas, e a água precisa de mais calor para cada grau.",
+    "E": "Quem marca E acha que resistência maior e calor específico maior aquecem mais. É o contrário nos dois: R2 dá 0,08 W contra 0,144 W de R1, e a água precisa de mais calor por grau que o óleo."
    },
-   "armadilha": "Pensar em P = R · i² e achar que a resistência maior aquece mais: aqui a tensão é que fica fixa, então vale P = E²/R e ganha o resistor de MENOR resistência.",
+   "armadilha": "Pensar em P = R × i² e achar que a resistência maior aquece mais leva à A. Com a tensão da bateria fixa vale P = E²/R, e ganha o resistor de menor resistência.",
    "alerta": "",
    "essencial": {
     "pede": "Bateria, resistor e líquido que dão o maior aumento de temperatura no mesmo tempo.",
@@ -585,19 +589,19 @@
   "quadro": [
    {
     "linha": "P = E²/R",
-    "nota": "bateria ideal: tensão fixa no resistor"
+    "nota": "a tensão da bateria é fixa"
    },
    {
-    "linha": "P = 12²/1000 = 0,144 W",
-    "nota": "B2 com R1: a maior potência"
+    "linha": "B2 e R1: 12²/1000 = 0,144 W",
+    "nota": "a maior potência"
    },
    {
-    "linha": "Δθ = (P · Δt)/(m · c)",
-    "nota": "mesmo Δt e mesma massa"
+    "linha": "Δθ = Q/(m × c)",
+    "nota": "o menor c esquenta mais"
    },
    {
-    "linha": "c óleo = 0,47 < c água = 1",
-    "nota": "óleo esquenta mais: B2, R1 e óleo"
+    "linha": "B2, R1 e óleo de soja",
+    "nota": "as três escolhas"
    }
   ],
   "visual": null,
@@ -615,6 +619,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

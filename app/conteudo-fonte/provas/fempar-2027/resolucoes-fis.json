@@ -941,39 +941,33 @@
    "pista": "Antes de pôr números, decida se a frequência percebida fica maior ou menor que 1 080 Hz; isso fixa os sinais.",
    "passos": [
     {
-     "faz": "Monte os sinais pelo afastamento",
-     "conta": "observador se afasta: v − v_o | fonte se afasta: v + v_f",
-     "porque": "Afastamento reduz a frequência: o numerador diminui e o denominador aumenta.",
+     "faz": "Ache a distância entre as ondas",
+     "conta": "λ = (v + v_f)/f",
+     "porque": "Em 1 s a sirene emite f ondas. Nesse tempo a primeira avança v (velocidade do som) e a ambulância recua v_f: as f ondas ocupam v + v_f metros. λ é o espaço de cada uma.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache quantas ondas o motorista recebe por segundo",
+     "conta": "f' = (v − v_o)/λ → f' = f × (v − v_o)/(v + v_f)",
+     "porque": "O automóvel foge do som a v_o, então o som o alcança a v − v_o. Dividir pelo espaço λ de cada onda dá as ondas recebidas por segundo, f'. É o efeito Doppler.",
      "tipo": "localizar"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "f' = 1080 · (340 − 30)/(340 + 20) → f' = 1080 · 310/360",
-     "porque": "v_o = 30 m/s (automóvel) e v_f = 20 m/s (ambulância).",
+     "conta": "f' = 1080 × (340 − 30)/(340 + 20) → f' = 1080 × 310/360 → f' = 3 × 310 → f' = 930 Hz",
+     "porque": "Do enunciado: f = 1080 Hz, v = 340 m/s, v_o = 30 m/s (automóvel) e v_f = 20 m/s (ambulância). 1080/360 = 3. Deu menos que 1080 Hz, como o afastamento exige: alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Simplifique a fração",
-     "conta": "1080/360 = 3 → f' = 3 · 310 = 930 Hz",
-     "porque": "O 360 divide o 1 080 exatamente, o que poupa conta.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "f' = 930 Hz < 1080 Hz",
-     "porque": "Menor que a emitida, como o afastamento exige: alternativa A.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 930 Hz.",
    "checagem": "Faça um fator de cada vez: o observador multiplica por 310/340 ≈ 0,912 e a fonte por 340/360 ≈ 0,944; 1 080 × 0,912 × 0,944 ≈ 930 Hz. O resultado é menor que 1 080 Hz, coerente com o afastamento.",
    "erradas": {
-    "B": "Sai de usar 20 m/s nas duas velocidades: 1080 · (340 − 20)/(340 + 20) = 960 Hz. O automóvel anda a 30 m/s.",
-    "C": "Sai de pôr a diferença das velocidades (30 − 20 = 10) no observador: 1080 · (340 − 10)/360 = 990 Hz.",
-    "D": "Sai de considerar só o movimento da ambulância: 1080 · 340/360 = 1 020 Hz, esquecendo o afastamento do automóvel.",
-    "E": "É a frequência emitida: ignora o efeito Doppler, que existe porque os dois se movem."
+    "B": "Sai de usar 20 m/s nas duas velocidades: 1080 × (340 − 20)/(340 + 20) = 960 Hz. O automóvel anda a 30 m/s.",
+    "C": "Sai de pôr a diferença das velocidades (30 − 20 = 10) no observador: 1080 × (340 − 10)/360 = 990 Hz.",
+    "D": "Sai de considerar só o movimento da ambulância: 1080 × 340/360 = 1 020 Hz, esquecendo o afastamento do automóvel.",
+    "E": "Quem marca E acha que a frequência ouvida é sempre a emitida. Isso só vale se a distância não muda; aqui os dois se afastam, e chegam menos ondas por segundo."
    },
-   "armadilha": "Esquecer que o observador também se move ou trocar as velocidades da fonte e do observador.",
+   "armadilha": "Usar só a velocidade da ambulância leva à D: 1080 × 340/360 = 1020 Hz. O automóvel também se afasta, e a velocidade dele entra no numerador.",
    "alerta": "",
    "essencial": {
     "pede": "A frequência da sirene percebida pelo motorista que se afasta da ambulância.",
@@ -989,20 +983,16 @@
   ],
   "quadro": [
    {
-    "linha": "f' = f · (v − v_o)/(v + v_f)",
-    "nota": "afastamento dos dois"
+    "linha": "f' = f × (v − v_o)/(v + v_f)",
+    "nota": "os dois se afastam"
    },
    {
-    "linha": "f' = 1080 · (340 − 30)/(340 + 20)",
-    "nota": "substituir"
+    "linha": "f' = 1080 × 310/360",
+    "nota": "valores do enunciado"
    },
    {
-    "linha": "f' = 1080 · 310/360",
-    "nota": "somar e subtrair"
-   },
-   {
-    "linha": "f' = 3 · 310 = 930 Hz",
-    "nota": "1080/360 = 3"
+    "linha": "f' = 930 Hz",
+    "nota": "menor que 1080 Hz"
    }
   ],
   "visual": null,
@@ -1015,7 +1005,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pebba239c": {
   "n": "68",
@@ -1052,45 +1045,45 @@
    "pista": "Comece pelo resistor cuja corrente é dada: ela diz qual é a tensão sobre o paralelo de cima.",
    "passos": [
     {
-     "faz": "Ache a tensão no paralelo de cima",
-     "conta": "U = 5 × 4 → U = 20 V; i(20 Ω) = 20/20 → 1 A",
-     "porque": "No paralelo, o 20 Ω recebe a mesma tensão do 5 Ω.",
+     "faz": "Ache a tensão no par 5 Ω e 20 Ω",
+     "conta": "U = R × i → U = 5 × 4 = 20 V",
+     "porque": "Tensão é resistência vezes corrente. O enunciado dá 4 A no 5 Ω. O 20 Ω está em paralelo com ele: recebe os mesmos 20 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a tensão total entre X e Z",
-     "conta": "i = 4 + 1 → 5 A; U(2 Ω) = 2 × 5 → 10 V; U(XZ) = 20 + 10 → 30 V",
-     "porque": "Toda a corrente do ramo de cima passa pelo 2 Ω, que está em série com o paralelo.",
+     "faz": "Ache a corrente do ramo de cima",
+     "conta": "i₂₀ = 20/20 = 1 A | i_cima = 4 + 1 = 5 A",
+     "porque": "A corrente do 20 Ω é a tensão dividida pela resistência. As duas se juntam e seguem pelo 2 Ω.",
      "tipo": "calcular"
     },
     {
-     "faz": "Reduza o ramo de baixo",
-     "conta": "6 ∥ 3 → (6 × 3)/(6 + 3) → 2 Ω; 2 + 8 → 10 Ω",
-     "porque": "O 6 Ω e o 3 Ω ficam entre X e Y; o 8 Ω fica em série, entre Y e Z.",
+     "faz": "Ache a tensão entre X e Z",
+     "conta": "U_XZ = 20 + 2 × 5 = 30 V",
+     "porque": "O par e o 2 Ω estão um depois do outro: as tensões somam. No 2 Ω, resistência vezes corrente dá 2 × 5 = 10 V.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a corrente do ramo de baixo",
-     "conta": "i = 30/10 → i = 3 A",
-     "porque": "O ramo de baixo recebe os mesmos 30 V, porque também liga X a Z.",
+     "conta": "R_XY = (6 × 3)/(6 + 3) = 2 Ω | R_baixo = 2 + 8 = 10 Ω | i_baixo = 30/10 = 3 A",
+     "porque": "O 6 Ω e o 3 Ω estão em paralelo: produto dividido pela soma. O 8 Ω vem depois: soma. O ramo também liga X a Z, então recebe os 30 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a ddp entre X e Y",
-     "conta": "U(XY) = 2 × 3 → U(XY) = 6 V",
-     "porque": "Entre X e Y está o paralelo equivalente a 2 Ω, percorrido pelos 3 A.",
+     "faz": "Calcule a tensão entre X e Y",
+     "conta": "U_XY = R_XY × i_baixo → U_XY = 2 × 3 = 6 V",
+     "porque": "Entre X e Y está só o par de 6 Ω e 3 Ω, que vale 2 Ω. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 6 V.",
    "checagem": "Confira pelo outro trecho do ramo de baixo: o 8 Ω leva 3 A e fica com 8 × 3 = 24 V; somando, 6 + 24 = 30 V, a tensão entre X e Z. E no paralelo, 6/6 + 6/3 = 1 + 2 = 3 A, a corrente do ramo.",
    "erradas": {
-    "A": "Sai de parar na resistência equivalente do paralelo, 6 ∥ 3 = 2 Ω, e tomá-la como tensão; faltou multiplicar pela corrente de 3 A.",
+    "A": "Quem marca A para na resistência equivalente do 6 Ω com o 3 Ω, que é 2 Ω, e a toma como tensão. Falta multiplicar pela corrente do ramo: 2 × 3 = 6 V.",
     "C": "Sai de usar só o 3 Ω no lugar do paralelo: 3 Ω × 3 A = 9 V. Entre X e Y estão o 6 Ω e o 3 Ω juntos, que equivalem a 2 Ω.",
     "D": "Sai de pegar a tensão do 2 Ω do ramo de cima: 2 × 5 = 10 V. Esse resistor não fica entre X e Y.",
-    "E": "Não confere: com 3 A no ramo de baixo, o 8 Ω fica com 24 V; 12 + 24 = 36 V passaria dos 30 V entre X e Z."
+    "E": "Quem marca E usa no 3 Ω os 4 A dados para o 5 Ω: 3 × 4 = 12 V. Os 4 A são do ramo de cima; no de baixo passam 3 A, divididos entre o 6 Ω e o 3 Ω."
    },
-   "armadilha": "O ramo de cima serve só para achar a tensão de 30 V entre X e Z; a resposta sai do ramo de baixo.",
+   "armadilha": "Dar a tensão do 2 Ω do ramo de cima, 2 × 5 = 10 V, leva à alternativa D. Esse resistor não fica entre X e Y.",
    "alerta": "",
    "essencial": {
     "pede": "A ddp entre X e Y no ramo de baixo.",
@@ -1107,26 +1100,34 @@
   "quadro": [
    {
     "linha": "U = 5 × 4 = 20 V",
-    "nota": "tensão no paralelo de cima"
+    "nota": "par de cima"
    },
    {
-    "linha": "i = 4 + 20/20 = 5 A",
-    "nota": "corrente que passa no 2 Ω"
+    "linha": "i₂₀ = 20/20 = 1 A",
+    "nota": "corrente no 20 Ω"
    },
    {
-    "linha": "U(XZ) = 20 + 2 × 5 = 30 V",
-    "nota": "tensão total"
+    "linha": "i_cima = 4 + 1 = 5 A",
+    "nota": "corrente no 2 Ω"
    },
    {
-    "linha": "R = (6 × 3)/(6 + 3) + 8 = 10 Ω",
-    "nota": "ramo de baixo"
+    "linha": "U_XZ = 20 + 2 × 5 = 30 V",
+    "nota": "tensão dos dois ramos"
    },
    {
-    "linha": "i = 30/10 = 3 A",
+    "linha": "R_XY = (6 × 3)/(6 + 3) = 2 Ω",
+    "nota": "6 Ω e 3 Ω em paralelo"
+   },
+   {
+    "linha": "R_baixo = 2 + 8 = 10 Ω",
+    "nota": "com o 8 Ω em série"
+   },
+   {
+    "linha": "i_baixo = 30/10 = 3 A",
     "nota": "corrente de baixo"
    },
    {
-    "linha": "U(XY) = 2 × 3 = 6 V",
+    "linha": "U_XY = 2 × 3 = 6 V",
     "nota": "resultado"
    }
   ],
@@ -1140,7 +1141,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa118287c": {
   "n": "69",
@@ -1185,38 +1189,38 @@
    "passos": [
     {
      "faz": "Leia os diâmetros na figura",
-     "conta": "P₁: X → Z, D₁ = XZ | P₂: Y → X, D₂ = XY",
-     "porque": "Cada partícula descreve meia circunferência; entrada e saída ficam nas pontas do diâmetro.",
+     "conta": "P₁ vai de X a Z: D₁ = XZ | P₂ vai de Y a X: D₂ = XY",
+     "porque": "Cada partícula faz meia circunferência. A distância entre a entrada e a saída é o diâmetro D dela.",
      "tipo": "localizar"
     },
     {
      "faz": "Use XY = YZ",
-     "conta": "XZ = XY + YZ → XZ = 2 · XY",
-     "porque": "Y é o ponto médio de XZ, então o diâmetro de P₁ é o dobro do de P₂.",
+     "conta": "XZ = XY + YZ = 2 × XY | D₁ = 2 × D₂",
+     "porque": "O enunciado diz que XY = YZ. O diâmetro de P₁ é o dobro do de P₂, então o raio R₁ também é o dobro de R₂.",
      "tipo": "calcular"
     },
     {
      "faz": "Relacione velocidade e raio",
-     "conta": "v = (R · |q| · B)/m → v₁/v₂ = R₁/R₂",
-     "porque": "Com m, |q| e B iguais, tudo se cancela na razão e sobra só a dos raios.",
+     "conta": "q × v × B = (m × v²)/R → v = (q × B × R)/m",
+     "porque": "A força magnética, q × v × B, aponta para o centro e faz o papel da força centrípeta, (m × v²)/R, a que mantém o círculo. Aqui q é o módulo da carga. Um v cancela; R passa multiplicando e m, dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a razão",
-     "conta": "v₁/v₂ = (2 · XY)/XY → v₁/v₂ = 2",
-     "porque": "A razão dos raios é a dos diâmetros; o XY se cancela.",
+     "conta": "v₁/v₂ = R₁/R₂ = 2",
+     "porque": "O enunciado diz que massas e módulos das cargas são iguais, e o campo é o mesmo: q, B e m cancelam. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 2.",
    "checagem": "Pela figura, a semicircunferência de P₁ é visivelmente o dobro da de P₂ em largura. Mais veloz, mais difícil de curvar: a partícula mais rápida faz a curva maior, coerente com v₁ > v₂.",
    "erradas": {
-    "A": "Sai de inverter a razão: v₂/v₁ = XY/(2 · XY) = 1/2.",
-    "B": "Sai de achar que o raio não depende da velocidade; mas R = m·v/(|q|·B) cresce com v, e os raios aqui são diferentes.",
-    "C": "Não confere: 3/2 exigiria XZ = 1,5 · XY, mas XY = YZ dá XZ = 2 · XY.",
-    "E": "Não confere: R é proporcional a v, não a v²; 4 exigiria diâmetros na razão 4, e a razão é 2."
+    "A": "Sai de inverter a razão: v₂/v₁ = XY/(2 × XY) = 1/2.",
+    "B": "Sai de misturar raio com diâmetro: metade de XZ (igual a XY) como raio de P₁ e XY inteiro como raio de P₂. Dá XY/XY = 1. Mas XY é o diâmetro de P₂.",
+    "C": "Não confere: 3/2 exigiria XZ = 1,5 × XY. É o engano de comparar as curvas a olho; o enunciado dá XY = YZ, então XZ = 2 × XY.",
+    "E": "Sai de misturar diâmetro com raio: 2 × XY inteiro como raio de P₁ e metade de XY como raio de P₂. Dá 2/0,5 = 4. As duas distâncias são diâmetros, e a razão é 2."
    },
-   "armadilha": "Tomar a distância entre entrada e saída como raio de uma e diâmetro de outra; as duas são diâmetros, e a razão sai direto.",
+   "armadilha": "Usar XY como raio de P₂ e metade de XZ como raio de P₁ dá razão 1, alternativa B. XY e XZ são os dois diâmetros: compare diâmetro com diâmetro.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre as velocidades de duas partículas em campo magnético a partir das trajetórias.",
@@ -1232,20 +1236,28 @@
   ],
   "quadro": [
    {
-    "linha": "D₁ = XZ | D₂ = XY",
-    "nota": "entrada e saída = diâmetro"
+    "linha": "P₁ vai de X a Z: D₁ = XZ",
+    "nota": "meia circunferência"
    },
    {
-    "linha": "XZ = XY + YZ = 2 · XY",
-    "nota": "usar XY = YZ"
+    "linha": "P₂ vai de Y a X: D₂ = XY",
+    "nota": "meia circunferência"
    },
    {
-    "linha": "R = (m · v)/(|q| · B) → v ∝ R",
-    "nota": "m, |q| e B iguais"
+    "linha": "XZ = XY + YZ = 2 × XY",
+    "nota": "XY = YZ"
    },
    {
-    "linha": "v₁/v₂ = (2 · XY)/XY = 2",
-    "nota": "XY se cancela"
+    "linha": "D₁ = 2 × D₂",
+    "nota": "diâmetro dobrado, raio dobrado"
+   },
+   {
+    "linha": "q × v × B = (m × v²)/R → v = (q × B × R)/m",
+    "nota": "magnética = centrípeta"
+   },
+   {
+    "linha": "v₁/v₂ = R₁/R₂ = 2",
+    "nota": "m, q e B cancelam"
    }
   ],
   "visual": null,
@@ -1258,6 +1270,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

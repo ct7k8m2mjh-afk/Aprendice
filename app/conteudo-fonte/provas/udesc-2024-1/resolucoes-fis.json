@@ -768,14 +768,14 @@
    "passos": [
     {
      "faz": "A com B",
-     "conta": "(Q + 0)/2 = Q/2 → A = Q/2, B = Q/2",
-     "porque": "Média.",
+     "conta": "q = (q₁ + q₂)/2 | (Q + 0)/2 = Q/2 | A = Q/2 e B = Q/2",
+     "porque": "Condutores idênticos que se tocam dividem por igual a carga total: q = (q₁ + q₂)/2. A tem +Q e B é neutro (0), do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "B com C",
-     "conta": "(Q/2 − Q)/2 = −Q/4 → B = −Q/4, C = −Q/4",
-     "porque": "Média.",
+     "conta": "(Q/2 − Q)/2 → (−Q/2)/2 → −Q/4 | B = −Q/4 e C = −Q/4",
+     "porque": "B já não é neutro: chega com Q/2 do passo anterior. C tem −Q (enunciado). Soma: Q/2 − Q = −Q/2, metade para cada um. A não participa e continua com Q/2.",
      "tipo": "calcular"
     },
     {
@@ -788,12 +788,12 @@
    "resposta": "Alternativa E — Q/2, −Q/4 e −Q/4.",
    "checagem": "Conservação: no início a soma é Q + 0 − Q = 0; no fim, Q/2 − Q/4 − Q/4 = 0. Confere.",
    "erradas": {
-    "A": "Não confere: com A = Q/2, B = Q/4 e C = −Q/4, a soma seria Q/2, e a soma inicial é zero; além disso, B e C, que se tocaram por último, teriam de ficar iguais.",
+    "A": "Quem marca A acerta o valor Q/4, mas deixa B positivo, como estava antes de tocar C. A soma Q/2 − Q é negativa, e B e C, idênticos, saem iguais: −Q/4 cada.",
     "B": "Quem marca B passa toda a carga de C para B: Q/2 − Q = −Q/2 em B, e C fica neutro. Condutores idênticos dividem a soma: (Q/2 − Q)/2 = −Q/4 para cada um.",
     "C": "Quem marca C faz B entregar toda a sua carga +Q/2 a C: B fica neutro e C com −Q + Q/2 = −Q/2. No contato, os dois idênticos ficam iguais: −Q/4 cada.",
     "D": "Sai de imaginar os três em contato ao mesmo tempo: (Q + 0 − Q)/3 = 0; mas os contatos foram em sequência, dois a dois."
    },
-   "armadilha": "Imaginar que os três condutores se tocam ao mesmo tempo.",
+   "armadilha": "Imaginar que os três se tocam ao mesmo tempo: (Q + 0 − Q)/3 = 0 para todos, alternativa D. Os contatos foram dois a dois, em sequência.",
    "alerta": "",
    "essencial": {
     "pede": "As cargas finais de A, B e C.",
@@ -809,16 +809,28 @@
   ],
   "quadro": [
    {
-    "linha": "A e B: (Q + 0)/2 = Q/2",
+    "linha": "q = (q₁ + q₂)/2",
+    "nota": "condutores idênticos"
+   },
+   {
+    "linha": "(Q + 0)/2 = Q/2",
     "nota": "1º contato"
    },
    {
-    "linha": "B e C: (Q/2 − Q)/2 = −Q/4",
+    "linha": "A = Q/2 e B = Q/2",
+    "nota": "A não muda mais"
+   },
+   {
+    "linha": "−Q/4",
     "nota": "2º contato"
    },
    {
-    "linha": "Q/2, −Q/4, −Q/4",
-    "nota": "E"
+    "linha": "B = −Q/4 e C = −Q/4",
+    "nota": "B e C iguais"
+   },
+   {
+    "linha": "A = Q/2, B = −Q/4, C = −Q/4",
+    "nota": "alternativa E"
    }
   ],
   "visual": null,
@@ -831,7 +843,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8a0f1740": {
   "n": "58",
@@ -864,21 +879,21 @@
    "pista": "O que faz a água fluir: o volume do reservatório ou a diferença de altura?",
    "passos": [
     {
-     "faz": "Tensão",
-     "conta": "diferença de altura entre A e B",
-     "porque": "Causa do fluxo.",
+     "faz": "Ache o que faz a água andar",
+     "conta": "tensão: diferença de altura entre A e B",
+     "porque": "A água desce porque A está mais alto que B. No fio, quem faz as cargas andarem é a tensão, a diferença de potencial entre dois pontos.",
      "tipo": "localizar"
     },
     {
-     "faz": "Corrente",
-     "conta": "fluxo de água no cano",
-     "porque": "O que circula.",
+     "faz": "Ache o que passa pelo cano",
+     "conta": "corrente: fluxo de água no cano",
+     "porque": "A corrente elétrica é a carga que passa por segundo. No cano, é a água que passa por segundo.",
      "tipo": "localizar"
     },
     {
-     "faz": "Resistência",
-     "conta": "redutor (estreitamento)",
-     "porque": "Dificulta a passagem. É a alternativa D.",
+     "faz": "Ache o que atrapalha a passagem",
+     "conta": "resistência: redutor",
+     "porque": "A resistência elétrica dificulta a passagem da corrente. No cano, quem faz isso é o redutor, que estreita o caminho da água. Na ordem pedida: altura, fluxo e redutor, a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -886,11 +901,11 @@
    "checagem": "Teste do desnível: se os reservatórios estivessem na mesma altura, a água não fluiria, por maior que fosse o volume de A. Assim como não há corrente sem diferença de potencial.",
    "erradas": {
     "A": "Quem marca A pensa que mais água guardada empurra mais, e toma o volume como tensão; depois troca as outras duas. Quem empurra é o desnível; o fluxo é a corrente e o redutor, a resistência.",
-    "B": "Sai de trocar corrente e resistência: o redutor dificulta o fluxo (resistência), e o fluxo é a corrente.",
+    "B": "Quem marca B acerta a tensão, mas inverte as outras duas: vê o redutor, por onde a água passa, como corrente. A corrente é a própria água passando; o redutor estreita o caminho e a dificulta, como a resistência.",
     "C": "Quem marca C acerta corrente e resistência, mas associa a tensão à quantidade de água guardada. A água flui por causa do desnível entre A e B, como as cargas fluem pela diferença de potencial.",
     "E": "Quem marca E vê o desnível como o próprio movimento da água (corrente) e o volume como o que empurra. O desnível é a causa, a tensão; o efeito, o fluxo no cano, é a corrente."
    },
-   "armadilha": "Associar a tensão ao volume de água.",
+   "armadilha": "Achar que mais água guardada empurra mais e tomar o volume como tensão leva à C. Com a água no mesmo nível nos dois reservatórios, não haveria fluxo, por maior que fosse o volume.",
    "alerta": "",
    "essencial": {
     "pede": "A analogia para tensão, corrente e resistência.",
@@ -906,16 +921,16 @@
   ],
   "quadro": [
    {
-    "linha": "tensão ↔ desnível",
-    "nota": "1º"
+    "linha": "tensão: diferença de altura entre A e B",
+    "nota": "faz a água andar"
    },
    {
-    "linha": "corrente ↔ fluxo",
-    "nota": "2º"
+    "linha": "corrente: fluxo de água no cano",
+    "nota": "o que passa"
    },
    {
-    "linha": "resistência ↔ redutor",
-    "nota": "3º"
+    "linha": "resistência: redutor",
+    "nota": "dificulta a passagem"
    }
   ],
   "visual": null,
@@ -928,7 +943,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7ae5d755": {
   "n": "60",
@@ -959,33 +977,27 @@
    "pista": "No instante inicial só uma força age. O que acontece quando a partícula ganha velocidade?",
    "passos": [
     {
-     "faz": "Início",
-     "conta": "v = 0 → só F_e",
-     "porque": "Força magnética nula em repouso.",
+     "faz": "Veja a força no início",
+     "conta": "F_e = q × E | v = 0: F_m = 0",
+     "porque": "O campo elétrico E empurra a carga q mesmo parada. A força magnética F_m só age em carga que se move. A partícula sai na direção de E.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ganha velocidade",
-     "conta": "surge F_m ⊥ v",
-     "porque": "Curva a trajetória.",
+     "faz": "Veja o que muda quando ela anda",
+     "conta": "v ≠ 0: F_m perpendicular a v",
+     "porque": "Com velocidade, surge a força magnética, sempre de lado em relação ao movimento. Ela não freia nem acelera: só entorta o caminho, cada vez mais, porque v cresce.",
      "tipo": "comparar"
     },
     {
-     "faz": "Volta ao repouso",
-     "conta": "a curva leva a velocidade a zero de novo",
-     "porque": "Forma arcos que se repetem.",
+     "faz": "Siga a curva até o fim",
+     "conta": "F_e acelera na ida e freia na volta, até v = 0",
+     "porque": "A curva faz a partícula virar e andar contra a força elétrica, que agora a freia. Ela para, já deslocada para o lado.",
      "tipo": "comparar"
     },
     {
-     "faz": "Forma",
-     "conta": "arcos repetidos deslocando de lado → cicloide",
-     "porque": "Como o ponto de uma roda rolando.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "cicloide",
-     "porque": "Alternativa C.",
+     "faz": "Repita e dê nome à curva",
+     "conta": "arcos iguais, um ao lado do outro: cicloide",
+     "porque": "Parada, ela está como no início e tudo recomeça. Essa fila de arcos é a cicloide, a curva feita por um ponto da borda de uma roda que rola. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -997,7 +1009,7 @@
     "D": "Quem marca hélice lembra que carga em campo magnético pode girar e avançar ao mesmo tempo. Hélice exige velocidade ao longo de B; aqui as forças ficam no plano perpendicular a B: a curva é plana.",
     "E": "Sai de considerar só o campo elétrico: a partícula aceleraria em linha reta; mas a força magnética curva a trajetória."
    },
-   "armadilha": "Ignorar a força magnética porque a partícula parte do repouso; ela surge logo que a partícula se move.",
+   "armadilha": "Esquecer a força magnética, porque a partícula parte do repouso, leva à alternativa E (linha reta). Assim que ela anda, essa força surge e curva o caminho.",
    "alerta": "",
    "essencial": {
     "pede": "A trajetória da partícula solta em E e B cruzados.",
@@ -1017,20 +1029,24 @@
   ],
   "quadro": [
    {
-    "linha": "v = 0 → F = q·E",
-    "nota": "início"
+    "linha": "F_e = q × E",
+    "nota": "força elétrica"
    },
    {
-    "linha": "v ≠ 0 → F_m = q·v × B curva",
-    "nota": "força magnética aparece"
+    "linha": "v = 0: F_m = 0",
+    "nota": "parada, sem força magnética"
    },
    {
-    "linha": "arcos repetidos → cicloide",
-    "nota": "forma"
+    "linha": "v ≠ 0: F_m perpendicular a v",
+    "nota": "só entorta o caminho"
    },
    {
-    "linha": "Resposta: C",
-    "nota": "cicloide"
+    "linha": "F_e acelera na ida e freia na volta, até v = 0",
+    "nota": "anda contra a força elétrica"
+   },
+   {
+    "linha": "arcos iguais, um ao lado do outro: cicloide",
+    "nota": "tudo recomeça"
    }
   ],
   "visual": null,
@@ -1043,7 +1059,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P621070f0": {
   "n": "64",
@@ -1327,45 +1346,39 @@
    "pista": "Veja entre quais pontos R2 e R3 estão ligados quando a chave fecha, e o que sobra de R2 quando ela abre.",
    "passos": [
     {
-     "faz": "Monte o circuito com a chave fechada",
-     "conta": "R2 ∥ R3 = R/2 → Req = R + R/2 = 3R/2",
-     "porque": "A chave liga o canto de cima ao topo de R2; R2 e R3 vão do canto de cima ao canto de baixo à direita, em paralelo, e o bloco fica em série com R1.",
+     "faz": "Chave fechada: ache a resistência",
+     "conta": "R_fechada = R/2 + R = 3R/2",
+     "porque": "Os três resistores valem R. Com a chave fechada, R2 e R3 ligam os mesmos dois pontos (paralelo): dois iguais valem R/2. Esse par está em série com R1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache i_f",
-     "conta": "i_f = E/(3R/2) → i_f = 2E/(3R)",
-     "porque": "R1 está em série com o gerador e leva a corrente total.",
+     "conta": "i_f = E/R_fechada → i_f = E/(3R/2) → i_f = 2E/(3R)",
+     "porque": "Lei de Ohm no circuito todo; E é a tensão do gerador. R1 está em série com ele e leva a corrente total.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte o circuito com a chave aberta",
-     "conta": "Req = R1 + R3 → Req = 2R | i_a = E/(2R)",
-     "porque": "Sem a chave, R2 não fecha caminho e não conduz; sobram R3 e R1 em série.",
+     "faz": "Chave aberta: ache i_a",
+     "conta": "R_aberta = R + R = 2R | i_a = E/(2R)",
+     "porque": "Sem a chave, não passa corrente por R2. Sobram R3 e R1 em série.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a razão",
-     "conta": "i_a/i_f = (E/(2R))/(2E/(3R)) → (1/2) · (3/2) = 3/4",
-     "porque": "E e R se cancelam.",
+     "conta": "i_a/i_f = (E/(2R)) × (3R/(2E)) → i_a/i_f = 3/4",
+     "porque": "Dividir por uma fração é multiplicar pela inversa. E e R cancelam. É a alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "i_a/i_f = 3/4",
-     "porque": "É o valor da alternativa D.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 3/4.",
    "checagem": "Sentido do efeito: abrir a chave tira um caminho em paralelo, a resistência total sobe de 3R/2 para 2R e a corrente tem de cair. Razão menor que 1 confere, e 3/4 é exatamente (3R/2)/(2R).",
    "erradas": {
-    "A": "2/3 não confere: exigiria Req aberta = (3/2) · (3R/2) = 9R/4, e nenhuma associação dos três resistores iguais dá esse valor.",
+    "A": "Sai de parar em i_f = 2E/(3R) e ler só o número 2/3. Falta comparar com a chave aberta, i_a = E/(2R): a razão i_a/i_f é 3/4.",
     "B": "4/3 é a razão invertida, i_f/i_a = (2E/(3R))/(E/(2R)); a pedida é i_a/i_f.",
     "C": "3/2 sai de achar que, com a chave aberta, só R1 fica no circuito: i_a = E/R e (E/R)/(2E/(3R)) = 3/2. Mas R3 continua em série com R1.",
     "E": "1 supõe que a chave não muda nada; ao abrir, R2 sai do circuito e a resistência sobe de 3R/2 para 2R."
    },
-   "armadilha": "Inverter a razão: a pedida é i_a/i_f, a corrente aberta sobre a fechada.",
+   "armadilha": "Inverter a razão leva à B (4/3). A pedida é i_a sobre i_f: com a chave aberta a resistência é maior e a corrente, menor.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre a corrente em R1 com a chave aberta e com ela fechada.",
@@ -1381,20 +1394,20 @@
   ],
   "quadro": [
    {
-    "linha": "fechada: R/2 + R = 3R/2",
-    "nota": "R2 ∥ R3 em série com R1"
+    "linha": "R_fechada = R/2 + R = 3R/2",
+    "nota": "R2 e R3 em paralelo"
    },
    {
-    "linha": "i_f = E/(3R/2) = 2E/(3R)",
-    "nota": "corrente total"
+    "linha": "i_f = 2E/(3R)",
+    "nota": "chave fechada"
    },
    {
-    "linha": "aberta: R + R = 2R → i_a = E/(2R)",
-    "nota": "R2 fora do circuito"
+    "linha": "i_a = E/(2R)",
+    "nota": "R2 fora"
    },
    {
-    "linha": "i_a/i_f = (1/2)/(2/3) = 3/4",
-    "nota": "E e R cancelam"
+    "linha": "i_a/i_f = 3/4",
+    "nota": "razão"
    }
   ],
   "visual": null,
@@ -1407,7 +1420,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Ped0dc1fd": {
   "n": "52",

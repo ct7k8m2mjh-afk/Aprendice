@@ -628,38 +628,32 @@
    "pista": "Passe cada potência para corrente antes de combinar os aparelhos: são as correntes que se somam no fusível.",
    "passos": [
     {
-     "faz": "Calcule a corrente de cada aparelho",
-     "conta": "secador: i = 1980/220 → i = 9 A | lâmpada: i = 11/220 → i = 0,05 A | aquecedor: i = 880/220 → i = 4 A | chuveiro: i = 5500/220 → i = 25 A",
-     "porque": "Todos recebem os mesmos 220 V, porque estão em paralelo; dividir a potência pela tensão dá a corrente de cada um.",
+     "faz": "Ache a corrente de cada aparelho",
+     "conta": "P = U × i → i = P/U | secador: 1 980/220 = 9 A | lâmpada: 11/220 = 0,05 A | aquecedor: 880/220 = 4 A | chuveiro: 5 500/220 = 25 A",
+     "porque": "Potência é tensão vezes corrente; a tensão passa dividindo. Os aparelhos estão em paralelo, ligados aos mesmos dois fios: todos recebem 220 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as correntes de cada combinação",
-     "conta": "A: 4 + 0,05 + 9 → 13,05 A | B: 4 + 9 → 13 A | C: 25 + 4 → 29 A | D: 25 + 0,05 → 25,05 A",
-     "porque": "O fusível está no fio comum: por ele passa a soma das correntes dos aparelhos ligados juntos.",
+     "faz": "Some as correntes de cada opção",
+     "conta": "A: 4 + 0,05 + 9 = 13,05 A | B: 4 + 9 = 13 A | C: 25 + 4 = 29 A | D: 25 + 0,05 = 25,05 A",
+     "porque": "O fusível está no fio comum, antes de todos: por ele passa a soma das correntes.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com a corrente de ruptura",
-     "conta": "29 A > 28 A → queima | 25,05 A < 28 A → não queima",
-     "porque": "Só a combinação que passa de 28 A derrete o fusível; as outras ficam abaixo do limite.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Marque a combinação que queima",
-     "conta": "chuveiro + aquecedor = 29 A → alternativa C",
-     "porque": "É a única soma acima de 28 A.",
+     "faz": "Compare com o fusível",
+     "conta": "29 A > 28 A",
+     "porque": "Ele queima acima de 28 A. Só chuveiro com aquecedor passa disso. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — chuveiro e aquecedor (29 A, acima dos 28 A do fusível).",
    "checagem": "Pela potência total: o fusível aguenta 28 × 220 = 6160 W. Chuveiro e aquecedor somam 5500 + 880 = 6380 W, acima do limite; chuveiro e lâmpada somam 5511 W, abaixo.",
    "erradas": {
-    "A": "Não confere: 880 + 11 + 1980 = 2871 W dão 2871/220 = 13,05 A, bem abaixo de 28 A. Três aparelhos não significam mais corrente que o chuveiro sozinho.",
-    "B": "Não confere: aquecedor e secador dão 4 + 9 = 13 A, bem abaixo dos 28 A do fusível.",
-    "D": "Não confere: chuveiro e lâmpada dão 25 + 0,05 = 25,05 A, ainda abaixo de 28 A. A lâmpada de 11 W quase não pesa na soma."
+    "A": "Quem marca A se guia pelo número de aparelhos: são três. Mas a soma é 4 + 0,05 + 9 = 13,05 A, menos da metade do que o fusível aguenta, 28 A.",
+    "B": "Quem marca B junta dois aparelhos que esquentam e supõe que gastam mais. A soma é 4 + 9 = 13 A, bem abaixo de 28 A. O chuveiro sozinho puxa 25 A.",
+    "D": "Quem marca D acha que, com o chuveiro ligado, qualquer aparelho a mais queima o fusível. A lâmpada puxa só 0,05 A: a soma é 25,05 A, abaixo de 28 A."
    },
-   "armadilha": "Contar aparelhos em vez de somar correntes: a combinação com mais aparelhos (A) puxa só 13,05 A, e quem decide é o chuveiro de 25 A.",
+   "armadilha": "Escolher a opção com mais aparelhos leva à A, que soma só 13,05 A. O que conta é a soma das correntes, e só o chuveiro já puxa 25 A.",
    "alerta": "",
    "essencial": {
     "pede": "Qual combinação, ligada ao mesmo tempo, passa a corrente de 28 A do fusível.",
@@ -675,24 +669,44 @@
   ],
   "quadro": [
    {
-    "linha": "i = P/U",
-    "nota": "corrente de cada aparelho"
+    "linha": "P = U × i → i = P/U",
+    "nota": "ache a corrente de cada aparelho"
    },
    {
-    "linha": "i_chuveiro = 5500/220 → 25 A",
-    "nota": "chuveiro"
+    "linha": "secador: 1 980/220 = 9 A",
+    "nota": "ache a corrente de cada aparelho"
    },
    {
-    "linha": "i_aquecedor = 880/220 → 4 A",
-    "nota": "aquecedor"
+    "linha": "lâmpada: 11/220 = 0,05 A",
+    "nota": "ache a corrente de cada aparelho"
    },
    {
-    "linha": "i_total = 25 + 4 → 29 A",
-    "nota": "correntes em paralelo se somam"
+    "linha": "aquecedor: 880/220 = 4 A",
+    "nota": "ache a corrente de cada aparelho"
+   },
+   {
+    "linha": "chuveiro: 5 500/220 = 25 A",
+    "nota": "ache a corrente de cada aparelho"
+   },
+   {
+    "linha": "A: 4 + 0,05 + 9 = 13,05 A",
+    "nota": "some as correntes de cada opção"
+   },
+   {
+    "linha": "B: 4 + 9 = 13 A",
+    "nota": "some as correntes de cada opção"
+   },
+   {
+    "linha": "C: 25 + 4 = 29 A",
+    "nota": "some as correntes de cada opção"
+   },
+   {
+    "linha": "D: 25 + 0,05 = 25,05 A",
+    "nota": "some as correntes de cada opção"
    },
    {
     "linha": "29 A > 28 A",
-    "nota": "o fusível queima"
+    "nota": "compare com o fusível"
    }
   ],
   "visual": null,
@@ -710,6 +724,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

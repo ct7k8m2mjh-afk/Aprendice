@@ -761,7 +761,7 @@
     {
      "faz": "Teste a afirmação I",
      "conta": "n_ar × sen i = n_vidro × sen r → 1,0 × 0,87 = 1,5 × sen r → sen r = 0,87/1,5 → sen r = 0,58",
-     "porque": "I diz que o raio refratado faz mais de 60° com a normal. Pela lei de Snell, índice × seno do ângulo com a normal é igual nos dois meios; r é o ângulo no vidro. Os índices são dados, e sen 60° ≈ 0,87 vem da tabela de ângulos notáveis. Seno menor é ângulo menor: como 0,58 < 0,87, r é menor que 60° (cerca de 35°). I é falsa.",
+     "porque": "I diz que o raio refratado faz mais de 60° com a normal. O índice de refração diz quantas vezes a luz é mais lenta no meio do que no vácuo. Pela lei de Snell, índice × seno do ângulo com a normal é igual nos dois meios; r é o ângulo no vidro. Os índices são dados, e sen 60° ≈ 0,87 vem da tabela de ângulos notáveis. Seno menor é ângulo menor: como 0,58 < 0,87, r é menor que 60° (cerca de 35°). I é falsa.",
      "tipo": "calcular"
     },
     {
@@ -773,7 +773,7 @@
     {
      "faz": "Teste a afirmação III",
      "conta": "n = c/v → v = c/n → v = c/1,5 → v = (2/3) × c",
-     "porque": "III diz que a velocidade no vidro é 2/3 da velocidade no ar. O índice n diz quantas vezes a luz é mais lenta no meio (v) do que no vácuo (c); no ar, de índice 1,0, a velocidade é c. Como 1,5 = 3/2, dividir por 1,5 é multiplicar por 2/3: verdadeira.",
+     "porque": "III diz que a velocidade no vidro é 2/3 da velocidade no ar. O índice n é a velocidade no vácuo (c) dividida pela velocidade no meio (v); no ar, de índice 1,0, a velocidade é c. Como 1,5 = 3/2, dividir por 1,5 é multiplicar por 2/3: verdadeira.",
      "tipo": "calcular"
     },
     {
@@ -837,6 +837,7 @@
   "super_revisao": [
    "2026-11-23",
    "2026-11-23",
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -874,27 +875,27 @@
    "pista": "Desenhe as duas forças sobre uma das cargas e meça o ângulo entre elas.",
    "passos": [
     {
-     "faz": "Calcule cada força",
-     "conta": "F = kQ²/L² (cada vizinha, a distância L)",
-     "porque": "As três cargas são iguais e todas as distâncias valem L.",
+     "faz": "Calcule a força de cada vizinha",
+     "conta": "F = (k × |Q₁| × |Q₂|)/d² → F = (k × Q × Q)/L² → F = kQ²/L²",
+     "porque": "É a lei de Coulomb, a força entre duas cargas à distância d. As três cargas valem Q, e os lados do triângulo equilátero valem L: cada partícula recebe duas forças iguais.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o ângulo entre as forças",
-     "conta": "repulsão: cada força continua a linha lado → ângulo entre elas = 60°",
-     "porque": "O ângulo interno do triângulo equilátero é 60°, e as forças de repulsão estão nos prolongamentos dos lados.",
+     "conta": "ângulo entre as duas forças: 60°",
+     "porque": "Cargas iguais se repelem: cada força empurra a partícula para fora, no prolongamento do lado que vem da vizinha. Os prolongamentos formam o mesmo ângulo dos lados, 60° no triângulo equilátero.",
      "tipo": "localizar"
     },
     {
      "faz": "Some as duas forças",
-     "conta": "R = 2 · F · cos 30° → R = 2 · F · √3/2 → R = √3 · kQ²/L²",
-     "porque": "Cada força se projeta na bissetriz com cos 30°; as componentes perpendiculares à bissetriz se cancelam.",
+     "conta": "R = 2 × F × cos 30° → R = 2 × F × √3/2 → R = √3 × F",
+     "porque": "A soma R fica no meio das duas, a 30° de cada uma. Cada força contribui com a parte ao longo dessa linha, F × cos 30°; as partes de lado se anulam. A prova dá cos 30° = √3/2, e o 2 cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "R = √3 · kQ²/L² → alternativa E",
-     "porque": "Só E tem o fator √3 e a distância ao quadrado.",
+     "faz": "Troque F pelo valor",
+     "conta": "R = √3 × kQ²/L²",
+     "porque": "F = kQ²/L², do primeiro passo. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -902,11 +903,11 @@
    "checagem": "Pela lei dos cossenos: R² = F² + F² + 2F² cos 60° = 3F², logo R = √3 F. Unidade: k · Q²/L² é força, o que já descarta B e D, que têm L sem quadrado.",
    "erradas": {
     "A": "kQ²/L² é a força de uma só vizinha; faltou somar a segunda.",
-    "B": "Soma os módulos como se as forças fossem paralelas e ainda tira o quadrado da distância: 2kQ²/L não é unidade de força.",
+    "B": "Sai de dois enganos: somar as forças como se fossem paralelas (2F) e dividir por L em vez de L². Elas formam 60°, e na lei de Coulomb a distância é elevada ao quadrado.",
     "C": "2kQ²/L² sai de somar os módulos como se as duas forças estivessem na mesma direção; elas formam 60°.",
     "D": "Tem o fator √3 certo, mas L sem quadrado: a lei de Coulomb divide pela distância ao quadrado."
    },
-   "armadilha": "Somar 2F direto: as duas forças formam 60°, então a resultante é √3·F.",
+   "armadilha": "Somar os módulos direto, F + F = 2F, leva à C. As duas forças formam 60°, e a soma vale √3 × F.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo da força sobre uma carga devida às outras duas no triângulo equilátero.",
@@ -926,15 +927,11 @@
     "nota": "cada vizinha"
    },
    {
-    "linha": "ângulo entre as forças = 60°",
+    "linha": "ângulo entre as duas forças: 60°",
     "nota": "triângulo equilátero"
    },
    {
-    "linha": "R = 2 · F · cos 30°",
-    "nota": "componentes ao longo da bissetriz"
-   },
-   {
-    "linha": "R = 2 · F · √3/2 → R = √3 · kQ²/L²",
+    "linha": "R = √3 × F",
     "nota": "o 2 cancela"
    }
   ],
@@ -948,7 +945,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P82d98eb9": {
   "n": "25",
@@ -986,27 +986,27 @@
    "passos": [
     {
      "faz": "Ache a tensão no paralelo",
-     "conta": "U(R3) = 4,0 kΩ × 2,0 mA → U = 8 V",
-     "porque": "kΩ vezes mA dá volt direto (10³ × 10⁻³ = 1). R2 recebe a mesma tensão, porque está em paralelo com R3.",
+     "conta": "U = R3 × i3 → U = 4,0 × 2,0 = 8 V",
+     "porque": "Lei de Ohm em R3, com a corrente do enunciado. kΩ vezes mA dá volt direto (mil vezes um milésimo). R2 liga os mesmos dois pontos (paralelo): tem os mesmos 8 V.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a corrente em R2",
-     "conta": "i(R2) = 8 V/2,0 kΩ → i(R2) = 4 mA",
-     "porque": "Com a mesma tensão e metade da resistência, R2 leva o dobro da corrente de R3.",
+     "conta": "i2 = U/R2 → i2 = 8/2,0 = 4 mA",
+     "porque": "Lei de Ohm em R2. Volt dividido por kΩ dá mA.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as correntes",
-     "conta": "i(R1) = 2 + 4 → i(R1) = 6 mA",
-     "porque": "A corrente que passa por R1 se divide entre R2 e R3.",
+     "conta": "i1 = i2 + i3 → i1 = 4 + 2 = 6 mA",
+     "porque": "A corrente que passa por R1 é a que depois se divide entre R2 e R3.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a tensão em R1 e a da fonte",
-     "conta": "U(R1) = 1,0 kΩ × 6 mA → 6 V; ε = 6 + 8 → ε = 14 V",
-     "porque": "A fonte alimenta R1 em série com o paralelo, então a tensão dela é a soma das duas.",
-     "tipo": "concluir"
+     "conta": "U1 = R1 × i1 → U1 = 1,0 × 6 = 6 V | ε = U1 + U → ε = 6 + 8 = 14 V",
+     "porque": "ε é a tensão da fonte. R1 está em série com o paralelo, então as tensões somam. É a alternativa C.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa C — 14 V.",
@@ -1014,10 +1014,10 @@
    "erradas": {
     "A": "Sai de parar na tensão do paralelo: 4,0 kΩ × 2,0 mA = 8 V. Faltou somar a tensão em R1.",
     "B": "Sai de usar em R1 só a corrente de R2: 1,0 kΩ × 4 mA = 4 V, e 8 + 4 = 12 V. Por R1 passam as duas correntes, 6 mA.",
-    "D": "Não confere: 16 V exigiria 8 V em R1, isto é, 8 mA nele; mas a corrente de R1 é a soma 2 + 4 = 6 mA.",
-    "E": "Não confere: 18 V exigiria 10 V em R1, isto é, 10 mA nele; a corrente de R1 é 6 mA."
+    "D": "Sai de dar a R1 a mesma tensão do paralelo: 8 + 8 = 16 V. R1 está em série, então a tensão dele depende da própria corrente: 1,0 kΩ × 6 mA = 6 V.",
+    "E": "Sai de pôr R2 em série com R1 e usar a corrente total: (1,0 + 2,0) × 6 = 18 V. Por R2 passam só 4 mA; os 6 mA passam apenas por R1."
    },
-   "armadilha": "A corrente dada é só a de R3; por R1 passa a soma das correntes de R2 e R3.",
+   "armadilha": "Usar em R1 só a corrente de R2 leva à B (8 + 4 = 12 V). Por R1 passam as duas correntes, a de R2 e a de R3: 6 mA.",
    "alerta": "",
    "essencial": {
     "pede": "A tensão da fonte sabendo a corrente em R3.",
@@ -1033,20 +1033,16 @@
   ],
   "quadro": [
    {
-    "linha": "U = 4 × 2 = 8 V",
-    "nota": "kΩ × mA = V"
+    "linha": "U = 4,0 × 2,0 = 8 V",
+    "nota": "paralelo"
    },
    {
-    "linha": "i(R2) = 8/2 = 4 mA",
-    "nota": "mesma tensão no paralelo"
+    "linha": "i2 = 8/2,0 = 4 mA",
+    "nota": "corrente em R2"
    },
    {
-    "linha": "i(R1) = 2 + 4 = 6 mA",
-    "nota": "soma das correntes"
-   },
-   {
-    "linha": "U(R1) = 1 × 6 = 6 V",
-    "nota": "queda em R1"
+    "linha": "i1 = 4 + 2 = 6 mA",
+    "nota": "corrente em R1"
    },
    {
     "linha": "ε = 6 + 8 = 14 V",
@@ -1063,6 +1059,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
