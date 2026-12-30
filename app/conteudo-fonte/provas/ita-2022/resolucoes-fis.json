@@ -1479,38 +1479,44 @@
    "passos": [
     {
      "faz": "Separe o que age na vertical",
-     "conta": "B em z → q·v×B horizontal | E_y horizontal | em z: q·E_z (para cima) e m·g (para baixo)",
-     "porque": "O produto vetorial v×B é perpendicular a B; com B vertical, a força magnética nunca tem componente vertical.",
+     "conta": "força magnética: horizontal | força do campo E_y: horizontal | na vertical z: q × E_z para cima e m × g para baixo",
+     "porque": "A força magnética é sempre perpendicular ao campo B. Como B está em z, na vertical, ela não mexe na altura. E_y (que os dados chamam de E_x) também é horizontal. Só interessam E_z e o peso.",
      "tipo": "localizar"
     },
     {
+     "faz": "Calcule as duas forças",
+     "conta": "q × E_z = 20 × 10⁻⁶ × 800 = 0,016 N | m × g = 1,0 × 10⁻³ × 10 = 0,010 N",
+     "porque": "Converta: 20 µC = 20 × 10⁻⁶ C e 1,0 g = 1,0 × 10⁻³ kg. Força elétrica é carga vezes campo; o g não foi dado, e vale 10 m/s².",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Calcule a aceleração vertical",
-     "conta": "a_z = (20·10⁻⁶ × 800 − 1,0·10⁻³ × 10)/(1,0·10⁻³) = (0,016 − 0,010)/(1,0·10⁻³) = 6 m/s²",
-     "porque": "Massa em kg (1,0 g = 10⁻³ kg) e carga em C (20 µC = 20·10⁻⁶ C) para a força sair em newton.",
+     "conta": "a = (q × E_z − m × g)/m | a = (0,016 − 0,010)/(1,0 × 10⁻³) = 6 m/s²",
+     "porque": "Força total dividida pela massa (2ª lei de Newton). As forças têm sentidos opostos, por isso se subtraem.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a equação horária em z",
-     "conta": "1,0 = 2,0·t + (6/2)·t² → 3t² + 2t − 1 = 0",
-     "porque": "A velocidade inicial em z é v∥ = 2,0 m/s, a componente paralela a B, e a aceleração é constante.",
+     "faz": "Monte a equação da altura",
+     "conta": "z = v∥ × t + (a × t²)/2 | 1,0 = 2,0 × t + (6 × t²)/2 → 3t² + 2t − 1 = 0",
+     "porque": "Forças constantes dão aceleração constante, e essa é a equação da posição nesse caso. A velocidade inicial na vertical é a parte paralela a B, v∥ = 2,0 m/s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva e fique com a raiz positiva",
-     "conta": "t = (−2 ± √(4 + 12))/6 = (−2 ± 4)/6 → t = 1/3 s ≈ 0,33 s (a outra raiz, −1 s, é negativa)",
-     "porque": "Tempo negativo não tem sentido físico aqui: a partícula parte da origem em t = 0.",
+     "faz": "Resolva por Bhaskara",
+     "conta": "Δ = 2² − 4 × 3 × (−1) = 16 | t = (−2 ± 4)/(2 × 3) | t = 2/6 ≈ 0,33 s",
+     "porque": "A outra raiz é −6/6 = −1 s: tempo negativo, antes da partida, não serve. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 0,33 s.",
    "checagem": "Substitua t = 1/3 s: z = 2,0 × 1/3 + 3 × (1/3)² = 2/3 + 1/3 = 1,0 m. Com g = 9,8 m/s², a_z = 6,2 m/s² e a raiz positiva dá t ≈ 0,331 s: continua 0,33 s.",
    "erradas": {
-    "B": "0,66 s não confere: com t = 2/3 s, z = 2,0 × 2/3 + 3 × (2/3)² = 4/3 + 4/3 ≈ 2,67 m, bem além de 1,0 m.",
+    "B": "Sai de dividir por 3 em vez de 2 × 3 na fórmula de Bhaskara: (−2 + 4)/3 = 2/3 s, o 0,66 s da alternativa. O denominador é 2 vezes o número que acompanha t².",
     "C": "Sai de tomar a outra raiz, t = −1 s, sem o sinal: |−1| = 1,00 s. Essa raiz é negativa e não é um instante depois da partida.",
-    "D": "1,33 s não confere: com t = 4/3 s, z = 2,0 × 4/3 + 3 × (4/3)² ≈ 8,0 m, muito além de 1,0 m.",
-    "E": "1,66 s não confere: com t = 5/3 s, z = 2,0 × 5/3 + 3 × (5/3)² ≈ 11,7 m, muito além de 1,0 m."
+    "D": "Não confere: em 1,33 s a altura seria 2,0 × 1,33 + 3 × 1,33² ≈ 8,0 m, muito além de 1,0 m.",
+    "E": "Não confere: em 1,66 s a altura seria 2,0 × 1,66 + 3 × 1,66² ≈ 11,6 m, muito além de 1,0 m."
    },
-   "armadilha": "Gastar tempo com o movimento helicoidal: B vertical não tem força em z, e a questão vira um MUV vertical com a = (qE_z − mg)/m.",
+   "armadilha": "Achar as raízes 1/3 e −1 e ficar com a segunda, sem o sinal, leva à alternativa C (1,00 s). Raiz negativa se descarta, não se troca o sinal.",
    "alerta": "O enunciado escreve E = E_y j + E_z k, mas dá o valor como \"Ex = 100 N/C\"; é a componente horizontal E_y, que não entra no cálculo do tempo em z.",
    "essencial": {
     "pede": "O tempo até a partícula atingir z = 1,0 m.",
@@ -1526,24 +1532,52 @@
   ],
   "quadro": [
    {
-    "linha": "B ∥ z → F_mag ⊥ z",
-    "nota": "força magnética só no plano horizontal"
+    "linha": "força magnética: horizontal",
+    "nota": "perpendicular a B"
    },
    {
-    "linha": "a_z = (20·10⁻⁶ · 800 − 10⁻³ · 10)/10⁻³ = 6 m/s²",
-    "nota": "resultante vertical sobre a massa"
+    "linha": "força do campo E_y: horizontal",
+    "nota": "não mexe na altura"
    },
    {
-    "linha": "1,0 = 2,0·t + 3·t² → 3t² + 2t − 1 = 0",
-    "nota": "equação horária em z"
+    "linha": "na vertical z: q × E_z para cima e m × g para baixo",
+    "nota": "só estas contam"
    },
    {
-    "linha": "t = (−2 ± 4)/6",
-    "nota": "Bhaskara: Δ = 4 + 12 = 16"
+    "linha": "q × E_z = 20 × 10⁻⁶ × 800 = 0,016 N",
+    "nota": "força elétrica"
    },
    {
-    "linha": "t = 1/3 s ≈ 0,33 s",
-    "nota": "raiz positiva"
+    "linha": "m × g = 1,0 × 10⁻³ × 10 = 0,010 N",
+    "nota": "peso, g = 10 m/s²"
+   },
+   {
+    "linha": "a = (q × E_z − m × g)/m",
+    "nota": "2ª lei de Newton"
+   },
+   {
+    "linha": "a = (0,016 − 0,010)/(1,0 × 10⁻³) = 6 m/s²",
+    "nota": "para cima"
+   },
+   {
+    "linha": "z = v∥ × t + (a × t²)/2",
+    "nota": "aceleração constante"
+   },
+   {
+    "linha": "1,0 = 2,0 × t + (6 × t²)/2 → 3t² + 2t − 1 = 0",
+    "nota": "dados do enunciado"
+   },
+   {
+    "linha": "Δ = 2² − 4 × 3 × (−1) = 16",
+    "nota": "equação do 2º grau"
+   },
+   {
+    "linha": "t = (−2 ± 4)/(2 × 3)",
+    "nota": "√16 = 4"
+   },
+   {
+    "linha": "t = 2/6 ≈ 0,33 s",
+    "nota": "só o tempo positivo"
    }
   ],
   "visual": null,
@@ -1561,7 +1595,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6c1badec": {
   "n": "14",
