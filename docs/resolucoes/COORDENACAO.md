@@ -374,4 +374,9 @@ ramo, comparada com as listas `<m>-revisadas.json` e os registros:
 | Filosofia e Sociologia | 1.477 | 890 (só Sociologia) e a tela de L05 a L08 | SR-9, retomada em 30/12 (dono: "pode retomar Filosofia e Sociologia até o fim") |
 | Geografia e Inglês | 2.655 e 2.567 | nada: as 2 que sobravam (`P8468a4fb` e `P0d18e438`) foram feitas pela SR-6 em 30/12 (954142d6d) | completas |
 
-Biologia, Química, Matemática e Física estão completas.
+Química está completa na revisão. Em Biologia, Matemática e Física, 45 questões entraram no site no meio da revisão e não tinham registro
+(14, 28 e 3); a SR-4 faz essas e mais 3 à espera do gabarito do Aprendice (Biologia, Geografia e Química).
+
+Dono, no mesmo dia: "Arquive sessoes que ja terminaram E GARANTE QUE TODAS TERMINEM TODAS AS QUESTOES". A SR-6 (Geografia) foi
+arquivada. Matéria só termina quando `python3 ferramentas/super-revisao/falta.py <m>` dá zero; a coordenação confere a cada 6 horas,
+retoma a sessão que parar e arquiva a que terminar.
