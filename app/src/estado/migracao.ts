@@ -69,7 +69,7 @@ export function mesclaRevs(a: Record<string, RevisaoConteudo> = {}, b: Record<st
   return out;
 }
 
-/** o voto de cada cartão: fica o mais recente (o aluno pode ter tirado num aparelho e trazido de volta em outro) */
+/** o voto de cada cartão: fica o mais recente (o aluno pode ter mudado de ideia em outro aparelho) */
 function mesclaGosto(a: EstadoMateria['flg'], b: EstadoMateria['flg']): EstadoMateria['flg'] {
   const out = { ...b, ...a };
   for (const id of Object.keys(a)) if (b[id] && (b[id].ts || 0) > (a[id].ts || 0)) out[id] = b[id];
