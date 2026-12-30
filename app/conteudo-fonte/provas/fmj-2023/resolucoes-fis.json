@@ -1195,26 +1195,20 @@
    "passos": [
     {
      "faz": "Identifique a ligação",
-     "conta": "resistor ∥ LED ∥ bateria: U = 3,0 V em cada ramo",
-     "porque": "Os três estão entre os mesmos dois fios, então todos ficam sob a mesma tensão da bateria ideal.",
+     "conta": "resistor e LED: em paralelo com a bateria | U = 3,0 V em cada um",
+     "porque": "Os três ligam os mesmos dois fios, então a tensão é a mesma: a da bateria, 3,0 V.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a corrente do resistor",
-     "conta": "i_R = 3,0/100 → i_R = 0,030 A → i_R = 30 mA",
-     "porque": "Lei de Ohm no resistor: tensão dividida pela resistência; depois passe de ampere para miliampere.",
+     "conta": "i_R = U/R → i_R = 3,0/100 → i_R = 0,030 A → i_R = 30 mA",
+     "porque": "Corrente é tensão dividida por resistência. Só dá para fazer essa conta no resistor: a resistência do LED não foi dada. 1 A = 1 000 mA.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida a corrente total",
-     "conta": "50 = 30 + i_LED → i_LED = 50 − 30 → i_LED = 20 mA",
-     "porque": "A corrente da bateria se divide entre os dois ramos; o 30 passa para o outro lado subtraindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "i_LED = 20 mA → alternativa A",
-     "porque": "É a parte da corrente que sobra para o LED.",
+     "faz": "Ache a corrente do LED",
+     "conta": "i_total = i_R + i_LED → 50 = 30 + i_LED → i_LED = 50 − 30 → i_LED = 20 mA",
+     "porque": "A corrente da bateria, 50 mA no enunciado, se divide entre os dois ramos. O que não passa pelo resistor passa pelo LED: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1222,11 +1216,11 @@
    "checagem": "Pela potência: a bateria entrega 3,0 V × 0,050 A = 0,15 W; o resistor dissipa 3,0 × 0,030 = 0,09 W; sobram 0,06 W para o LED, e 0,06 ÷ 3,0 = 0,020 A = 20 mA.",
    "erradas": {
     "B": "Sai de dividir a corrente igualmente entre os dois ramos: 50/2 = 25 mA. Isso só vale se os dois ramos tivessem a mesma resistência; o LED não é um resistor de 100 Ω.",
-    "C": "C é a corrente do resistor (3,0/100 = 30 mA), não a do LED: faltou subtrair da corrente total.",
-    "D": "Não confere: com 30 mA no resistor e 50 mA na bateria, sobram 20 mA para o LED, não 10 mA.",
-    "E": "Não confere: com 40 mA no LED, o resistor teria só 10 mA, e a lei de Ohm exige 3,0/100 = 30 mA nele."
+    "C": "Sai de parar na corrente do resistor, 3,0/100 = 0,030 A = 30 mA. A do LED é o que sobra dos 50 mA da bateria: 20 mA.",
+    "D": "Não confere: com 10 mA no LED, o resistor teria 40 mA, e a tensão nele seria 100 × 0,040 = 4 V, mais que os 3,0 V da bateria. Chega perto quem erra a subtração 50 − 30.",
+    "E": "Não confere: com 40 mA no LED, o resistor teria só 10 mA, e a tensão nele seria 100 × 0,010 = 1 V, não 3,0 V. É o engano de achar que quase toda a corrente vai para o LED."
    },
-   "armadilha": "Responder a corrente do resistor (30 mA) em vez de subtraí-la da corrente total.",
+   "armadilha": "Parar na corrente do resistor, 30 mA, leva à alternativa C. A do LED é o que sobra dos 50 mA da bateria.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente no LED, ligado em paralelo com um resistor de 100 Ω numa bateria de 3,0 V que fornece 50 mA.",
@@ -1242,24 +1236,20 @@
   ],
   "quadro": [
    {
-    "linha": "i_R = U/R",
-    "nota": "lei de Ohm no resistor"
+    "linha": "resistor e LED: em paralelo com a bateria",
+    "nota": "mesmos dois fios"
    },
    {
-    "linha": "i_R = 3,0/100 = 0,030 A",
-    "nota": "substituir"
+    "linha": "U = 3,0 V em cada um",
+    "nota": "tensão da bateria"
    },
    {
     "linha": "i_R = 30 mA",
-    "nota": "ampere para miliampere"
+    "nota": "corrente no resistor"
    },
    {
-    "linha": "50 = 30 + i_LED",
-    "nota": "a corrente da bateria se divide"
-   },
-   {
-    "linha": "i_LED = 50 − 30 = 20 mA",
-    "nota": "o 30 passa subtraindo"
+    "linha": "i_LED = 20 mA",
+    "nota": "o que sobra"
    }
   ],
   "visual": null,
@@ -1274,6 +1264,7 @@
    "lote": "fis-0080"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  }

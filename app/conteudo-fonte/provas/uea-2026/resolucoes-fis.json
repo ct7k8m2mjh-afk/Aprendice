@@ -1066,20 +1066,26 @@
    "pista": "Com fonte ideal, abrir um ramo muda a tensão nos outros?",
    "passos": [
     {
-     "faz": "Ramos que ficam",
-     "conta": "L₁ e L₂ continuam com E → i₁ = i₂ = 20 mA",
-     "porque": "Fonte ideal.",
+     "faz": "Identifique a ligação",
+     "conta": "L₁, L₂ e L₃: em paralelo com a fonte E",
+     "porque": "Cada lâmpada está ligada direto aos dois fios da fonte, com seu próprio caminho. A fonte ideal mantém a mesma tensão neles.",
      "tipo": "localizar"
     },
     {
-     "faz": "Corrente na fonte",
-     "conta": "i_E = 20 + 20 = 40 mA",
-     "porque": "Soma.",
+     "faz": "Veja as lâmpadas que ficam",
+     "conta": "i₁ = 20 mA | i₂ = 20 mA",
+     "porque": "Abrir c₃ só corta o caminho de L₃. L₁ e L₂ continuam com a mesma tensão e a mesma resistência: a corrente (i = U/R) não muda.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Some a corrente na fonte",
+     "conta": "i_E = i₁ + i₂ → i_E = 20 + 20 = 40 mA",
+     "porque": "A fonte fornece a soma das correntes dos caminhos ligados. Antes eram três de 20 mA; agora são dois.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "40, 20 e 20 mA",
+     "faz": "Ponha na ordem pedida",
+     "conta": "i_E, i₁ e i₂: 40 mA, 20 mA e 20 mA",
      "porque": "É a alternativa A.",
      "tipo": "concluir"
     }
@@ -1088,11 +1094,11 @@
    "checagem": "Pela resistência: cada lâmpada tem R = E/20 mA. Com três ramos, R_eq = R/3 e i_E = 60 mA; com dois, R_eq = R/2 e i_E = 40 mA.",
    "erradas": {
     "B": "Sai de achar que a fonte mantém 60 mA e a corrente de L₃ passa para L₂; com fonte ideal, a tensão (e não a corrente) é que se mantém.",
-    "C": "Não confere: L₁ e L₂ são idênticas e continuam com a mesma tensão; não ficam com correntes diferentes.",
-    "D": "Não confere: a tensão em L₁ e L₂ não muda, então as correntes continuam 20 mA.",
+    "C": "Quem marca C acerta os 40 mA da fonte, mas acha que eles se dividem de forma desigual. L₁ e L₂ são idênticas e têm a mesma tensão: 20 mA em cada.",
+    "D": "Quem marca D acha que, sem L₃, a corrente das outras duas também cai à metade. Cada lâmpada tem seu caminho e a tensão da fonte não muda: continuam 20 mA em cada e 40 mA na fonte.",
     "E": "Sai de achar que a fonte mantém 60 mA, divididos entre L₁ e L₂."
    },
-   "armadilha": "Achar que a fonte fornece sempre a mesma corrente.",
+   "armadilha": "Achar que a fonte manda sempre 60 mA e dividir por duas lâmpadas dá 30 mA em cada e leva à alternativa E. A fonte ideal mantém a tensão, não a corrente.",
    "alerta": "",
    "essencial": {
     "pede": "As correntes depois de abrir c₃.",
@@ -1108,16 +1114,20 @@
   ],
   "quadro": [
    {
-    "linha": "i₁ = i₂ = 20 mA",
-    "nota": "ramos"
+    "linha": "L₁, L₂ e L₃: em paralelo com a fonte E",
+    "nota": "cada uma com seu caminho"
    },
    {
-    "linha": "i_E = 40 mA",
-    "nota": "soma"
+    "linha": "i₁ = 20 mA",
+    "nota": "continua igual"
    },
    {
-    "linha": "A",
-    "nota": "conclusão"
+    "linha": "i₂ = 20 mA",
+    "nota": "continua igual"
+   },
+   {
+    "linha": "i_E = 20 + 20 = 40 mA",
+    "nota": "soma dos dois caminhos"
    }
   ],
   "visual": null,
@@ -1130,6 +1140,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

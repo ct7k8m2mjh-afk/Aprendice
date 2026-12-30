@@ -862,7 +862,7 @@
     },
     {
      "faz": "Some as duas molas",
-     "conta": "E_total = 2 × 1 = 2 J",
+     "conta": "E_total = 2 × E → E_total = 2 × 1 → E_total = 2 J",
      "porque": "Na figura 2, ao comprimir uma mola em 0,5 m, o bloco estica a outra em 0,5 m. As duas guardam a mesma energia.",
      "tipo": "calcular"
     },
@@ -903,7 +903,7 @@
   ],
   "quadro": [
    {
-    "linha": "E_total = 2 × 1 = 2 J",
+    "linha": "E_total = 2 J",
     "nota": "as duas molas"
    },
    {
@@ -927,6 +927,7 @@
    "lote": "fis-0034"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -961,33 +962,45 @@
    "pista": "Calcule a corrente total pela potência.",
    "passos": [
     {
-     "faz": "Corrente",
-     "conta": "i = 14,4/12 = 1,2 A",
-     "porque": "P = Ui.",
+     "faz": "Calcule a corrente total",
+     "conta": "P = U × i | i = P/U → i = 14,4/12 = 1,2 A",
+     "porque": "Potência é tensão vezes corrente. O enunciado dá a potência total, 14,4 W, e a figura, os 12 V do gerador.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resistência total",
-     "conta": "12/1,2 = 10 Ω → paralelo = 10 − 2 = 8 Ω",
-     "porque": "Série com 2 Ω.",
+     "faz": "Calcule a resistência total",
+     "conta": "R_total = U/i → R_total = 12/1,2 = 10 Ω",
+     "porque": "É a resistência que, com 12 V, deixa passar 1,2 A.",
      "tipo": "calcular"
     },
     {
-     "faz": "R_x",
-     "conta": "R_x × 12/(R_x + 12) = 8 → 12R_x = 8R_x + 96 → R_x = 24 Ω",
-     "porque": "É a alternativa E.",
+     "faz": "Desconte o resistor de 2 Ω",
+     "conta": "R_p = 10 − 2 = 8 Ω",
+     "porque": "Toda a corrente passa pelo 2 Ω: ele está em série e soma. O resto, R_p, é o conjunto em paralelo da direita.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Monte o paralelo",
+     "conta": "6 + 6 = 12 Ω | (R_x × 12)/(R_x + 12) = R_p → (R_x × 12)/(R_x + 12) = 8",
+     "porque": "Os dois de 6 Ω estão um depois do outro: um caminho só, de 12 Ω. Ele está em paralelo com R_x, e dois em paralelo dão produto dividido pela soma.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Isole R_x",
+     "conta": "12 × R_x = 8 × (R_x + 12) → 12 × R_x = 8 × R_x + 96 → 4 × R_x = 96 → R_x = 24 Ω",
+     "porque": "R_x + 12 dividia e passa multiplicando; 8 × R_x muda de lado subtraindo. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 24 Ω.",
    "checagem": "De volta: 24 ∥ 12 = 24 × 12/36 = 8 Ω; 8 + 2 = 10 Ω; P = 12²/10 = 14,4 W.",
    "erradas": {
-    "A": "Não confere: com 18 Ω, o paralelo dá 7,2 Ω, o total 9,2 Ω e P ≈ 15,7 W.",
-    "B": "Não confere: com 6 Ω, o paralelo dá 4 Ω, o total 6 Ω e P = 24 W.",
-    "C": "Não confere: com 12 Ω, o paralelo dá 6 Ω, o total 8 Ω e P = 18 W.",
+    "A": "Não confere: com 18 Ω, o paralelo dá (18 × 12)/30 = 7,2 Ω, o total 9,2 Ω e a potência 144/9,2 ≈ 15,7 W. O 18 aparece para quem soma 12 + 6 e conta um dos 6 Ω duas vezes.",
+    "B": "Não confere: com 6 Ω, o paralelo dá (6 × 12)/18 = 4 Ω, o total 6 Ω e a potência 144/6 = 24 W. É o engano de repetir em R_x o valor dos outros dois resistores.",
+    "C": "Quem marca C acha os 8 Ω do paralelo e desconta o 2 Ω outra vez: 6 Ω, que é o paralelo de 12 Ω com 12 Ω. Com R_x = 12 Ω, o total seria 8 Ω e a potência, 144/8 = 18 W.",
     "D": "Quem marca D liga R_x em paralelo só com o 6 Ω de cima e põe o outro 6 Ω em série com o 2 Ω. Total de 10 Ω: sobra 10 − 8 = 2 Ω para o paralelo, e R_x = 3 Ω. Mas os dois 6 Ω formam um ramo só, de 12 Ω."
    },
-   "armadilha": "Esquecer o resistor de 2 Ω em série.",
+   "armadilha": "Descontar o 2 Ω duas vezes deixa 6 Ω para o paralelo, e R_x = 12 Ω: alternativa C. Os 8 Ω já são só do paralelo.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de R_x para potência total de 14,4 W.",
@@ -1004,15 +1017,27 @@
   "quadro": [
    {
     "linha": "i = 14,4/12 = 1,2 A",
-    "nota": "corrente"
+    "nota": "corrente total"
    },
    {
-    "linha": "10 − 2 = 8 Ω",
-    "nota": "paralelo"
+    "linha": "R_total = 12/1,2 = 10 Ω",
+    "nota": "resistência total"
    },
    {
-    "linha": "12R_x = 8R_x + 96 → R_x = 24 Ω",
-    "nota": "E"
+    "linha": "R_p = 10 − 2 = 8 Ω",
+    "nota": "sem o 2 Ω em série"
+   },
+   {
+    "linha": "6 + 6 = 12 Ω",
+    "nota": "caminho dos dois 6 Ω"
+   },
+   {
+    "linha": "(R_x × 12)/(R_x + 12) = 8",
+    "nota": "R_x em paralelo com 12 Ω"
+   },
+   {
+    "linha": "R_x = 24 Ω",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -1025,7 +1050,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P544b9df4": {
   "n": "70",

@@ -891,26 +891,32 @@
    "pista": "Compare a resistência ligada em série com a lâmpada em cada circuito com R.",
    "passos": [
     {
-     "faz": "Circuito 1",
-     "conta": "R_D + R_D = R em série com L → i = V/(R + L) → não passa do limite",
-     "porque": "Não queima.",
+     "faz": "Traduza o limite",
+     "conta": "i = V/R_eq | limite: V/(R + L)",
+     "porque": "Corrente é tensão dividida pela resistência do caminho. V é igual nos três circuitos: a lâmpada, de resistência L, queima se a resistência no caminho dela for menor que R + L.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Analise o circuito 1",
+     "conta": "R/2 + R/2 + L = R + L",
+     "porque": "Os dois resistores (R_D = R/2) e a lâmpada estão em série: somam. A corrente fica igual ao limite, e o enunciado diz \"superior\": não queima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Circuito 2",
-     "conta": "R_D ∥ R_D = R/4 em série com L → i = V/(R/4 + L) > limite",
-     "porque": "Queima.",
+     "faz": "Analise o circuito 2",
+     "conta": "R_D em paralelo com R_D: (R/2)/2 = R/4 | R/4 + L < R + L",
+     "porque": "Dois resistores iguais em paralelo valem metade de um. Esse par está em série com a lâmpada. Menos resistência, mais corrente: queima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Circuito 3",
-     "conta": "ramo da lâmpada: R_D + L = R/2 + L, ligado direto a V → i = V/(R/2 + L) > limite",
-     "porque": "Queima.",
+     "faz": "Analise o circuito 3",
+     "conta": "caminho da lâmpada: R/2 + L < R + L",
+     "porque": "O caminho com um resistor e a lâmpada está ligado direto à bateria e recebe a tensão V inteira; o outro resistor não interfere nele. A corrente passa do limite: queima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "2 e 3",
+     "faz": "Junte",
+     "conta": "queima em 2 e 3",
      "porque": "É a alternativa D.",
      "tipo": "concluir"
     }
@@ -918,12 +924,12 @@
    "resposta": "Alternativa D — 2 e 3, apenas.",
    "checagem": "Com números (V = 12 V, R = 4 Ω, L = 2 Ω): limite 12/6 = 2 A. Circuito 1: 12/(4 + 2) = 2 A (igual, não superior). Circuito 2: 12/(1 + 2) = 4 A. Circuito 3: 12/(2 + 2) = 3 A.",
    "erradas": {
-    "A": "Sai de achar que o circuito 1 queima; nele a corrente é exatamente o limite, não superior.",
-    "B": "Deixa de fora o circuito 3, em que o ramo da lâmpada tem só R/2 + L e a corrente passa do limite.",
-    "C": "Inclui o 1 (corrente igual ao limite) e deixa de fora o 2.",
-    "E": "Inclui o 1, em que a corrente é igual ao limite, não superior."
+    "A": "Quem marca A acha que dois resistores com defeito em série somam o problema. Somam a resistência: R/2 + R/2 = R, como no projeto, e a corrente fica igual ao limite. Queimam o 2 e o 3.",
+    "B": "Quem marca B acerta o 2, mas acha que no 3 a corrente dividida alivia a lâmpada. O caminho dela recebe a tensão V inteira e tem só R/2 + L: a corrente passa do limite.",
+    "C": "Quem marca C acha que, no 2, os dois resistores em paralelo compensam o defeito. Eles valem só R/4, e a corrente sobe ainda mais. No 1, a soma dá R e a corrente fica igual ao limite, não superior.",
+    "E": "Quem marca E acha que todo resistor com defeito queima a lâmpada. No 1, dois de R/2 em série somam R: a corrente é igual ao limite, e o enunciado pede superior."
    },
-   "armadilha": "Achar que corrente igual ao limite já queima: precisa ser superior.",
+   "armadilha": "No circuito 1 a corrente é igual ao limite. Quem acha que o limite já queima inclui o 1 e marca a alternativa E; o enunciado diz \"superior\".",
    "alerta": "",
    "essencial": {
     "pede": "Em quais circuitos a lâmpada queima.",
@@ -939,16 +945,20 @@
   ],
   "quadro": [
    {
-    "linha": "1: R + L → igual ao limite",
-    "nota": "não queima"
+    "linha": "limite: V/(R + L)",
+    "nota": "limite da lâmpada"
    },
    {
-    "linha": "2: R/4 + L",
-    "nota": "queima"
+    "linha": "R/2 + R/2 + L = R + L",
+    "nota": "circuito 1: igual ao limite, não queima"
    },
    {
-    "linha": "3: R/2 + L",
-    "nota": "queima"
+    "linha": "R/4 + L < R + L",
+    "nota": "circuito 2: queima"
+   },
+   {
+    "linha": "caminho da lâmpada: R/2 + L < R + L",
+    "nota": "circuito 3: queima"
    }
   ],
   "visual": null,
@@ -961,7 +971,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9ead74d0": {
   "n": "76",

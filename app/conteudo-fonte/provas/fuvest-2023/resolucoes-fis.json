@@ -1006,38 +1006,38 @@
    "passos": [
     {
      "faz": "Ache a resistência mínima",
-     "conta": "R = 5/0,010 → R = 500 Ω = 0,5 kΩ",
-     "porque": "Com 5 V fixos, I = 5/R; para I não passar de 10 mA, R tem de ficar acima de 500 Ω.",
+     "conta": "V = R × I → R = V/I → R = 5/0,010 → R = 500 Ω → R = 0,5 kΩ",
+     "porque": "A relação vem no \"Note e adote\". A bateria dá 5 V e a corrente máxima é 10 mA = 0,010 A. Com V fixo, resistência menor dá corrente maior: R não pode ficar abaixo de 500 Ω.",
      "tipo": "calcular"
     },
     {
      "faz": "Localize 0,5 kΩ no gráfico",
-     "conta": "R = 0,5 kΩ → T ≈ 40 °C",
-     "porque": "A curva cruza 0,5 kΩ por volta de 40 °C.",
+     "conta": "R = 0,5 kΩ em T ≈ 40 °C",
+     "porque": "No eixo vertical, em kΩ (1 kΩ = 1 000 Ω), siga a linha de 0,5 até a curva e desça ao eixo da temperatura.",
      "tipo": "localizar"
     },
     {
      "faz": "Decida o lado seguro",
-     "conta": "T < 40 °C → R > 0,5 kΩ → I < 10 mA",
-     "porque": "A resistência cai com a temperatura: abaixo de 40 °C ela é maior que 0,5 kΩ e a corrente fica abaixo do limite.",
+     "conta": "abaixo de 40 °C: R > 0,5 kΩ e I < 10 mA | acima de 40 °C: R < 0,5 kΩ e I > 10 mA",
+     "porque": "A curva desce: quanto mais quente, menor a resistência e maior a corrente. O lado frio é o seguro.",
      "tipo": "comparar"
     },
     {
-     "faz": "Escolha a faixa toda abaixo de 40 °C",
+     "faz": "Escolha a faixa",
      "conta": "10 °C < T < 35 °C",
-     "porque": "É a única faixa inteira abaixo de 40 °C: alternativa A.",
+     "porque": "É a única faixa que fica inteira abaixo de 40 °C: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 10 °C < T < 35 °C.",
    "checagem": "Teste as pontas da faixa: a 10 °C, R ≈ 2 kΩ e I = 5/2 000 = 2,5 mA; a 35 °C, R está acima de 0,5 kΩ e I fica abaixo de 10 mA. A 45 °C, R já está abaixo de 0,5 kΩ e I passaria de 10 mA.",
    "erradas": {
-    "B": "Vai até 45 °C: acima de 40 °C a resistência fica abaixo de 0,5 kΩ e a corrente passa de 5/500 = 10 mA, rompendo o termistor.",
-    "C": "Vai até 55 °C: de 40 °C a 55 °C, R < 0,5 kΩ e I > 10 mA.",
-    "D": "Fica toda acima de 40 °C: R < 0,5 kΩ em toda a faixa, corrente acima de 10 mA. É o lado errado do gráfico.",
-    "E": "Toda acima de 40 °C, onde R < 0,5 kΩ e a corrente passa do limite; quem escolhe a faixa mais quente inverte o sentido em que R varia."
+    "B": "Quem marca B confere só a ponta fria: a 20 °C, R ≈ 1 kΩ e I = 5/1 000 = 0,005 A = 5 mA, tudo bem. Mas a faixa vai até 45 °C, e acima de 40 °C a corrente passa de 10 mA.",
+    "C": "Quem marca C confere só os 30 °C, onde R ainda é maior que 0,5 kΩ. A faixa precisa funcionar sempre, e de 40 °C a 55 °C a resistência é menor que 0,5 kΩ: a corrente passa de 10 mA.",
+    "D": "Quem marca D acha o limite de 40 °C, mas escolhe o lado errado: pensa que a resistência aumenta com a temperatura. A curva desce, e acima de 40 °C a corrente passa de 10 mA na faixa toda.",
+    "E": "Quem marca E acha que quanto mais quente, mais seguro, e pega a faixa mais alta. A 50 °C, R ≈ 0,4 kΩ e I = 5/400 = 0,0125 A = 12,5 mA: o termistor se rompe."
    },
-   "armadilha": "Achar que temperatura alta é mais segura: no termistor a resistência cai ao esquentar, e com 5 V fixos a corrente sobe.",
+   "armadilha": "Achar que o lado quente é o seguro leva à alternativa D. No termistor a resistência cai ao esquentar e, com 5 V fixos, a corrente sobe.",
    "alerta": "",
    "essencial": {
     "pede": "A faixa de temperatura em que o termistor ligado a 5 V não passa de 10 mA.",
@@ -1053,20 +1053,24 @@
   ],
   "quadro": [
    {
-    "linha": "R = V/I = 5/0,010",
-    "nota": "corrente máxima de 10 mA"
-   },
-   {
-    "linha": "R = 500 Ω = 0,5 kΩ",
+    "linha": "R = 0,5 kΩ",
     "nota": "resistência mínima"
    },
    {
-    "linha": "R = 0,5 kΩ → T ≈ 40 °C",
+    "linha": "R = 0,5 kΩ em T ≈ 40 °C",
     "nota": "leitura do gráfico"
    },
    {
-    "linha": "T < 40 °C → R > 0,5 kΩ → I < 10 mA",
-    "nota": "R cai quando T sobe"
+    "linha": "abaixo de 40 °C: R > 0,5 kΩ e I < 10 mA",
+    "nota": "lado seguro"
+   },
+   {
+    "linha": "acima de 40 °C: R < 0,5 kΩ e I > 10 mA",
+    "nota": "o termistor se rompe"
+   },
+   {
+    "linha": "10 °C < T < 35 °C",
+    "nota": "faixa inteira no lado seguro"
    }
   ],
   "visual": null,
@@ -1079,7 +1083,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5e8f83b1": {
   "n": "13",

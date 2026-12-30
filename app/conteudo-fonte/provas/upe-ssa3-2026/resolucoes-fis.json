@@ -660,46 +660,46 @@
    "pista": "Antes de qualquer conta, decida: 3000 mAh é corrente ou é carga?",
    "passos": [
     {
-     "faz": "Passe a capacidade para coulombs",
-     "conta": "Q = 3000 mAh → Q = 3 A · 3600 s = 10 800 C",
-     "porque": "1 mAh = 0,001 A durante 3600 s; a capacidade é a carga da bateria cheia.",
+     "faz": "Passe a capacidade para coulomb",
+     "conta": "Q = i × Δt → Q = 3 × 3 600 → Q = 10 800 C",
+     "porque": "Carga Q é corrente i vezes tempo Δt, e mAh é isso: miliampère vezes hora. 3000 mAh é a carga de 3 000 mA = 3 A durante 1 h = 3 600 s, o que cabe na bateria cheia.",
      "tipo": "calcular"
     },
     {
-     "faz": "Tome a fração carregada em 7 horas",
-     "conta": "Q7 = 0,9408 · 10 800 → Q7 ≈ 10 161 C",
-     "porque": "Segundo o texto, \"7 horas recarregando em ambientes internos implica 94,08 % da capacidade\".",
+     "faz": "Ache a carga das 7 horas",
+     "conta": "Q₇ = 0,9408 × 10 800 → Q₇ ≈ 10 161 C",
+     "porque": "O texto diz que 7 horas de recarga dão 94,08 % da capacidade total. Por isso não se multiplica por 7.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os elétrons",
-     "conta": "n = 10161/(1,6 · 10^-19) → n ≈ 6,35 · 10^22 elétrons",
-     "porque": "Cada elétron leva 1,6 · 10^-19 C; o número de elétrons é a carga total dividida por essa carga.",
+     "conta": "n = Q₇/e → n = 10 161/(1,6 × 10⁻¹⁹) → n ≈ 6,35 × 10²² elétrons",
+     "porque": "Cada elétron leva a carga e = 1,6 × 10⁻¹⁹ C, dada no enunciado. Dividir a carga total por ela dá o número de elétrons.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta para mol",
-     "conta": "mols = (6,35 · 10^22)/(6,02 · 10^23) → mols ≈ 0,105",
-     "porque": "Um mol tem 6,02 · 10^23 partículas.",
+     "faz": "Passe para mols",
+     "conta": "mols = n/(6,02 × 10²³) → mols = (6,35 × 10²²)/(6,02 × 10²³) → mols ≈ 0,105",
+     "porque": "Um mol tem 6,02 × 10²³ partículas (constante de Avogadro). A prova não dá esse número: é preciso saber.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "0,105 mol ≈ 0,1 mol",
-     "porque": "A questão pede uma estimativa; o valor mais próximo é 0,1.",
+     "faz": "Arredonde",
+     "conta": "0,105 ≈ 0,1",
+     "porque": "A questão pede uma estimativa, e 0,1 é o valor mais próximo: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — cerca de 0,1 mol de elétrons.",
    "checagem": "Teto físico: mesmo a bateria inteira (10 800 C) dá 10800/96320 ≈ 0,112 mol. Nenhuma carga parcial pode passar disso, então só 0,1 cabe.",
    "erradas": {
-    "B": "0,2 não confere: exigiria cerca de 19 300 C, quase o dobro dos 10 800 C da bateria cheia.",
-    "C": "0,3 não confere: exigiria cerca de 28 900 C, quase o triplo da carga que a bateria inteira guarda.",
-    "D": "0,5 não confere: exigiria cerca de 48 200 C, mais de quatro vezes a capacidade de 10 800 C.",
-    "E": "0,8 sai de tratar 3000 mA como corrente durante 7 h: 3 A · 25 200 s = 75 600 C, que dá cerca de 0,78 mol."
+    "B": "Quem marca B faz a conta certa, 0,105, e arredonda para cima. O valor mais próximo é 0,1; 0,2 mol pediria cerca de 19 300 C, quase o dobro da bateria cheia (10 800 C).",
+    "C": "Não confere: 0,3 mol pediria cerca de 28 900 C, quase o triplo dos 10 800 C da bateria cheia. O 3 vem da capacidade (3000 mAh), que é carga em outra unidade, não número de mols.",
+    "D": "Quem marca D mistura a tensão na conta: 10 800 × 3,7 = 39 960, que é energia, e acha cerca de 0,41 mol, perto de 0,5. Para contar elétrons, use só a carga.",
+    "E": "Quem marca E trata 3000 mA como corrente durante as 7 h: 3 × 25 200 = 75 600 C, que dá cerca de 0,78 mol. Mas 3000 mAh já é a carga da bateria cheia."
    },
-   "armadilha": "Ler 3000 mAh como uma corrente que dura as 7 horas, em vez da carga total da bateria.",
-   "alerta": "A constante de Avogadro não vem no enunciado; usa-se o valor de tabela, 6,02 · 10^23 por mol.",
+   "armadilha": "Ler 3000 mAh como uma corrente de 3 A que dura as 7 horas dá cerca de 0,8 mol e leva à alternativa E. mAh já é carga.",
+   "alerta": "A constante de Avogadro não vem no enunciado; usa-se o valor de tabela, 6,02 × 10²³ por mol. Na carga, os elétrons são levados do polo positivo para o negativo, ao contrário do que diz o enunciado; isso não muda a conta.",
    "essencial": {
     "pede": "Quantos mols de elétrons passam na carga de 7 horas.",
     "chave": "Q = 0,9408 · 10 800 C ≈ 10 161 C; 10161/(1,6 · 10^-19 · 6,02 · 10^23) ≈ 0,105 mol ≈ 0,1.",
@@ -714,23 +714,23 @@
   ],
   "quadro": [
    {
-    "linha": "Q = 3 A · 3600 s = 10 800 C",
-    "nota": "3000 mAh em coulombs"
+    "linha": "Q = 10 800 C",
+    "nota": "bateria cheia"
    },
    {
-    "linha": "Q7 = 0,9408 · 10 800 ≈ 10 161 C",
+    "linha": "Q₇ ≈ 10 161 C",
     "nota": "94,08 % da capacidade"
    },
    {
-    "linha": "n = 10161/(1,6 · 10^-19) ≈ 6,35 · 10^22",
+    "linha": "n ≈ 6,35 × 10²² elétrons",
     "nota": "número de elétrons"
    },
    {
-    "linha": "mols = (6,35 · 10^22)/(6,02 · 10^23) ≈ 0,105",
-    "nota": "divide por Avogadro"
+    "linha": "mols ≈ 0,105",
+    "nota": "dividido por Avogadro"
    },
    {
-    "linha": "0,105 ≈ 0,1 mol",
+    "linha": "0,105 ≈ 0,1",
     "nota": "estimativa pedida"
    }
   ],
@@ -744,7 +744,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pddcf205f": {
   "n": "93",

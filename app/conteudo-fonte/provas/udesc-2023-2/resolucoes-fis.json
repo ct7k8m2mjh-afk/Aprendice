@@ -1039,33 +1039,39 @@
    "pista": "Quais resistores ficam em lados opostos do losango?",
    "passos": [
     {
-     "faz": "Opostos",
-     "conta": "R₁ (cima, esquerda) ↔ R_x (baixo, direita) ; R₂ ↔ R₃",
-     "porque": "Figura.",
+     "faz": "Use a leitura zero",
+     "conta": "tensão entre A e B = 0 | tensão em R₁ = tensão em R₃ | tensão em R₂ = tensão em R_x",
+     "porque": "A e B estão no mesmo potencial. Então, do topo até A cai o mesmo que do topo até B, e de A até a base cai o mesmo que de B até a base.",
      "tipo": "localizar"
     },
     {
-     "faz": "Equilíbrio",
-     "conta": "R₁ × R_x = R₂ × R₃",
-     "porque": "Ponte de Wheatstone.",
+     "faz": "Escreva as tensões",
+     "conta": "R₁ × i₁ = R₃ × i₃ | R₂ × i₁ = R_x × i₃",
+     "porque": "Tensão é resistência vezes corrente. Não passa corrente de A para B: a mesma i₁ passa por R₁ e R₂, e a mesma i₃, por R₃ e R_x.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Divida uma igualdade pela outra",
+     "conta": "(R₂ × i₁)/(R₁ × i₁) = (R_x × i₃)/(R₃ × i₃)",
+     "porque": "Divida a segunda pela primeira: i₁ cancela com i₁ e i₃ com i₃. Por isso a questão não precisa dar corrente nenhuma.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole R_x",
-     "conta": "R_x = R₂ × R₃/R₁",
-     "porque": "É a alternativa C.",
+     "conta": "R₂/R₁ = R_x/R₃ → R₁ × R_x = R₂ × R₃ → R_x = (R₂ × R₃)/R₁",
+     "porque": "Sobram só as resistências. Multiplicando em cruz, ficam iguais os produtos dos resistores opostos da ponte. O R₁ que multiplica passa dividindo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — R_x = R₂R₃/R₁.",
    "checagem": "Pela divisão de tensão: o potencial de A depende de R₁/(R₁ + R₂) e o de B de R₃/(R₃ + R_x). Iguais quando R₁/R₂ = R₃/R_x, o que dá a mesma fórmula.",
    "erradas": {
-    "A": "Quem marca A acha que tensão nula entre A e B exige os dois resistores de baixo iguais, e faz Rx = R2. O equilíbrio exige R1 × Rx = R2 × R3; Rx = R2 só se R1 = R3.",
+    "A": "Quem marca A acha que tensão nula entre A e B exige os dois resistores de baixo iguais e faz R_x = R₂. O equilíbrio exige R₁ × R_x = R₂ × R₃; R_x = R₂ só se R₁ = R₃.",
     "B": "Sai de multiplicar resistores do mesmo lado (R₁ e R₂) em vez dos opostos.",
     "D": "Sai de trocar os pares: R₁R₃/R₂ corresponde a R₂R_x = R₁R₃, que não é a condição desta ponte.",
-    "E": "Quem marca E lembra que a ponte relaciona resistores opostos, mas iguala Rx ao seu oposto, R1. Os opostos entram em produtos: R1 × Rx = R2 × R3."
+    "E": "Quem marca E lembra que a ponte relaciona resistores opostos, mas iguala R_x ao seu oposto, R₁. Os opostos entram em produtos: R₁ × R_x = R₂ × R₃."
    },
-   "armadilha": "Multiplicar resistores adjacentes em vez de opostos.",
+   "armadilha": "Multiplicar resistores do mesmo lado, R₁ × R₂, leva à alternativa B. No equilíbrio são iguais os produtos dos opostos: R₁ × R_x = R₂ × R₃.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de R_x com a ponte equilibrada.",
@@ -1081,12 +1087,20 @@
   ],
   "quadro": [
    {
-    "linha": "R₁ × R_x = R₂ × R₃",
-    "nota": "equilíbrio"
+    "linha": "R₁ × i₁ = R₃ × i₃",
+    "nota": "de cima até A e até B"
    },
    {
-    "linha": "R_x = R₂R₃/R₁",
-    "nota": "C"
+    "linha": "R₂ × i₁ = R_x × i₃",
+    "nota": "de A e de B até embaixo"
+   },
+   {
+    "linha": "R₁ × R_x = R₂ × R₃",
+    "nota": "as correntes cancelam"
+   },
+   {
+    "linha": "R_x = (R₂ × R₃)/R₁",
+    "nota": "R₁ passa dividindo"
    }
   ],
   "visual": null,
@@ -1099,7 +1113,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0796eb20": {
   "n": "59",

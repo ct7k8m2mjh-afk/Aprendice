@@ -1239,33 +1239,33 @@
    "pista": "Qual montagem dá a menor resistência equivalente?",
    "passos": [
     {
-     "faz": "Opções",
-     "conta": "série: 30 Ω | só R₂: 20 Ω | só R₁: 10 Ω | paralelo: ≈ 6,7 Ω",
-     "porque": "Figuras.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Menor R_eq",
-     "conta": "paralelo, ≈ 6,7 Ω",
-     "porque": "P = V²/R.",
+     "faz": "Escolha a equação",
+     "conta": "P = V²/R_eq",
+     "porque": "A potência P é a energia por segundo. Use a forma com V² porque a bateria ideal mantém a tensão V fixa em todos os circuitos. R_eq, a resistência do conjunto, divide: a maior potência vem da menor R_eq.",
      "tipo": "localizar"
     },
     {
-     "faz": "Conclua",
-     "conta": "circuito C (R₁ e R₂ em paralelo)",
-     "porque": "É a alternativa C.",
+     "faz": "Calcule a resistência de cada circuito",
+     "conta": "A e E, em série: 10 + 20 = 30 Ω | B, só R₂: 20 Ω | D, só R₁: 10 Ω | C, em paralelo: (10 × 20)/(10 + 20) ≈ 6,7 Ω",
+     "porque": "Em série as resistências somam. Dois resistores em paralelo: produto dividido pela soma. Os valores de R₁ e R₂ vêm do enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escolha a menor",
+     "conta": "menor R_eq: 6,7 Ω, no circuito C",
+     "porque": "Em paralelo a corrente tem dois caminhos, e a resistência fica menor que a do menor resistor. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — R₁ e R₂ ligados em paralelo com a bateria.",
    "checagem": "Com V = 30 V: série 900/30 = 30 W; só R₂ 45 W; só R₁ 90 W; paralelo 900/6,67 = 135 W, a maior.",
    "erradas": {
-    "A": "Quem marca A pensa em P = R·i^2 e acha que somar os resistores em série aumenta a potência. Mas a tensão é fixa e a corrente cai: com 30 Ω, P = V^2/30, a menor de todas.",
-    "B": "Quem marca B escolhe o resistor maior pensando em P = R·i^2. Com a tensão fixa, vale P = V^2/R: só R2 dá V^2/20, metade de só R1, e o paralelo dá ainda mais.",
+    "A": "Quem marca A pensa em P = R × i² e acha que somar os resistores em série aumenta a potência. Mas a tensão é fixa e a corrente cai: com 30 Ω, P = V²/30, a menor de todas.",
+    "B": "Quem marca B escolhe o resistor maior pensando em P = R × i². Com a tensão fixa, vale P = V²/R: só R₂ dá V²/20, metade de só R₁, e o paralelo dá ainda mais.",
     "D": "Sai de achar que o menor resistor sozinho dá a maior potência; em paralelo a resistência fica ainda menor (≈ 6,7 Ω).",
-    "E": "Quem marca E acha que mais resistência no circuito dá mais potência. É a mesma série de A, só com R2 em cima: 30 Ω, P = V^2/30, a menor potência possível."
+    "E": "Quem marca E acha que mais resistência no circuito dá mais potência. É a mesma série de A, só com R₂ em cima: 30 Ω, P = V²/30, a menor potência possível."
    },
-   "armadilha": "Escolher o menor resistor sozinho em vez do paralelo.",
+   "armadilha": "Achar que o menor resistor sozinho (10 Ω) dá a maior potência leva à alternativa D. Em paralelo a resistência fica ainda menor, cerca de 6,7 Ω.",
    "alerta": "",
    "essencial": {
     "pede": "O circuito de maior potência.",
@@ -1281,12 +1281,28 @@
   ],
   "quadro": [
    {
-    "linha": "paralelo: 200/30 ≈ 6,7 Ω",
-    "nota": "menor R"
+    "linha": "P = V²/R_eq",
+    "nota": "V fixa"
    },
    {
-    "linha": "P = V²/R máxima",
-    "nota": "C"
+    "linha": "A e E, em série: 10 + 20 = 30 Ω",
+    "nota": "10 Ω e 20 Ω somados"
+   },
+   {
+    "linha": "B, só R₂: 20 Ω",
+    "nota": "só um resistor"
+   },
+   {
+    "linha": "D, só R₁: 10 Ω",
+    "nota": "só um resistor"
+   },
+   {
+    "linha": "C, em paralelo: (10 × 20)/(10 + 20) ≈ 6,7 Ω",
+    "nota": "produto dividido pela soma"
+   },
+   {
+    "linha": "menor R_eq: 6,7 Ω, no circuito C",
+    "nota": "maior potência"
    }
   ],
   "visual": null,
@@ -1299,6 +1315,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

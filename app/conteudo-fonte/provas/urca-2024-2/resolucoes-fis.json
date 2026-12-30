@@ -1049,8 +1049,8 @@
    "erradas": {
     "A": "Sai de dobrar a carga e esquecer de dobrar o raio: k × 2Q/R = 2kQ/R.",
     "B": "Sai de dobrar o raio e esquecer de dobrar a carga: k × Q/(2R) = kQ/(2R).",
-    "D": "Quem marca D usa a equação do campo elétrico, k × Q/R², com o raio ao quadrado. No potencial, o raio não tem quadrado.",
-    "E": "Quem marca E faz 2Q virar Q². Dobrar a carga é multiplicar por 2, não elevar ao quadrado; e esse 2 se cancela com o do raio."
+    "D": "O R2 do print é R². Quem marca D usa a equação do campo elétrico, k × Q/R², com o raio ao quadrado. No potencial, o raio não tem quadrado.",
+    "E": "O Q2 do print é Q². Quem marca E faz 2Q virar Q². Dobrar a carga é multiplicar por 2, não elevar ao quadrado; e esse 2 se cancela com o do raio."
    },
    "armadilha": "Os dois fatores 2 se cancelam: quem aplica só um deles cai em A ou B.",
    "alerta": "Nas alternativas D e E, o print mostra \"R2\" e \"kQ2\" sem expoente visível; foram lidas como R² e Q², e nenhuma das duas leituras muda a resposta.",
@@ -1092,6 +1092,7 @@
    "lote": "fis-0064"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -1125,37 +1126,37 @@
    "pista": "No paralelo, use 120 como denominador comum: 40, 60 e 120 cabem todos nele.",
    "passos": [
     {
-     "faz": "Some as resistências em série",
-     "conta": "R_s = 40 + 60 + 120 → R_s = 220 Ω",
-     "porque": "Em série a corrente passa por um depois do outro, e as oposições se somam.",
+     "faz": "Some em série",
+     "conta": "R_s = R₁ + R₂ + R₃ → R_s = 40 + 60 + 120 = 220 Ω",
+     "porque": "Em série a corrente passa por um resistor depois do outro, e as resistências somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os inversos no paralelo",
-     "conta": "1/R_p = 1/40 + 1/60 + 1/120 → 1/R_p = 3/120 + 2/120 + 1/120 → 1/R_p = 6/120",
-     "porque": "Com o denominador comum 120, os inversos viram frações fáceis de somar.",
+     "faz": "Some os inversos em paralelo",
+     "conta": "1/R_p = 1/R₁ + 1/R₂ + 1/R₃ → 1/R_p = 1/40 + 1/60 + 1/120 → 1/R_p = 3/120 + 2/120 + 1/120 → 1/R_p = 6/120",
+     "porque": "Em paralelo a corrente tem três caminhos. Com a mesma tensão, cada um deixa passar corrente na proporção de 1/R, e as correntes somam: por isso somam-se os inversos. O denominador comum é 120.",
      "tipo": "calcular"
     },
     {
-     "faz": "Inverta para achar R_p",
-     "conta": "1/R_p = 6/120 → R_p = 120/6 → R_p = 20 Ω",
-     "porque": "A soma dá o inverso da resistência; falta virar a fração.",
+     "faz": "Vire a fração",
+     "conta": "R_p = 120/6 = 20 Ω",
+     "porque": "A soma deu 1 dividido por R_p; virando a fração, sai R_p.",
      "tipo": "calcular"
     },
     {
-     "faz": "Confira a ordem pedida",
-     "conta": "série: 220 Ω | paralelo: 20 Ω → alternativa A",
-     "porque": "O enunciado pede série e paralelo, nessa ordem.",
+     "faz": "Ponha na ordem pedida",
+     "conta": "série: 220 Ω | paralelo: 20 Ω",
+     "porque": "O enunciado pede série e paralelo, nessa ordem: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 220 ohms em série e 20 ohms em paralelo.",
    "checagem": "O paralelo tem de dar menos que o menor resistor (40 Ω): 20 Ω passa no teste. E com 120 V no paralelo: 3 A + 2 A + 1 A = 6 A, e 120/6 = 20 Ω.",
    "erradas": {
-    "B": "Traz os mesmos números na ordem trocada: 20 Ω em série é impossível, pois a série nunca é menor que o maior resistor (120 Ω).",
-    "C": "Não confere: a soma em série é 40 + 60 + 120 = 220 Ω, não 330 Ω; e 30 Ω não é o paralelo, que dá 120/6 = 20 Ω.",
-    "D": "Não confere: 30 Ω não é a série (que dá 220 Ω) nem 330 Ω é o paralelo, que tem de ser menor que 40 Ω.",
-    "E": "Não confere: a série tem de ser maior que o maior resistor (120 Ω), e 1 Ω não é; o paralelo, 20 Ω, também não é 2 Ω."
+    "B": "Quem marca B faz as contas certas e troca a ordem. O enunciado pede primeiro a série. Em série, o valor é sempre maior que o do maior resistor (120 Ω): 220 Ω.",
+    "C": "Não confere: 40 + 60 + 120 = 220 Ω, não 330 Ω, e o paralelo dá 120/6 = 20 Ω. Chega perto dos 30 Ω quem esquece o resistor de 120 Ω no paralelo: 120/5 = 24 Ω.",
+    "D": "Não confere: além dos valores errados, põe a menor resistência na série. Série dá 220 Ω, mais que o maior resistor; paralelo dá 20 Ω, menos que o menor (40 Ω).",
+    "E": "Quem marca E acha que juntar resistores sempre diminui a resistência. Isso só vale em paralelo, e dá 20 Ω, não 2 Ω. Em série elas somam: 220 Ω."
    },
    "armadilha": "Trocar a ordem (paralelo antes de série) e cair na alternativa B, que tem os mesmos números.",
    "alerta": "",
@@ -1174,11 +1175,7 @@
   "quadro": [
    {
     "linha": "R_s = 40 + 60 + 120 = 220 Ω",
-    "nota": "série: soma"
-   },
-   {
-    "linha": "1/R_p = 3/120 + 2/120 + 1/120",
-    "nota": "paralelo: denominador 120"
+    "nota": "série"
    },
    {
     "linha": "1/R_p = 6/120",
@@ -1186,7 +1183,7 @@
    },
    {
     "linha": "R_p = 120/6 = 20 Ω",
-    "nota": "inverte a fração"
+    "nota": "fração virada"
    }
   ],
   "visual": null,
@@ -1199,7 +1196,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P799cb33c": {
   "n": "2",

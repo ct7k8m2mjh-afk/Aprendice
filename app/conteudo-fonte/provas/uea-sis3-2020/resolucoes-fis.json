@@ -336,39 +336,39 @@
    "pista": "Marque com a mesma cor todos os pontos ligados só por fio.",
    "passos": [
     {
-     "faz": "Nó N",
-     "conta": "fios do meio unem topo, centro e base",
-     "porque": "Mesmo potencial.",
+     "faz": "Junte os pontos ligados só por fio",
+     "conta": "N: fio da esquerda em cima, fio horizontal do centro e fio vertical do meio",
+     "porque": "Pontos unidos por fio, sem resistor entre eles, são um ponto só para a corrente. Chame de N tudo o que esses três fios ligam.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ramo da direita",
-     "conta": "resistores da direita ligados ao resto só pelo nó N → sem corrente",
-     "porque": "Saem da conta.",
+     "faz": "Descarte os resistores sem corrente",
+     "conta": "resistor de cima, no meio: as duas pontas em N | quatro resistores da direita: ligados só a N",
+     "porque": "A corrente precisa entrar por um ponto e sair por outro. Esses cinco começam e terminam em N: não passa corrente e eles saem da conta.",
      "tipo": "eliminar"
     },
     {
-     "faz": "De N a B",
-     "conta": "dois de 200 Ω em paralelo → 100 Ω",
-     "porque": "Mesmos nós N e B.",
+     "faz": "Calcule de N até B",
+     "conta": "R_NB = 200/2 = 100 Ω",
+     "porque": "Sobram dois resistores entre N e B: o vertical da esquerda e o de baixo. Ligam os mesmos dois pontos: paralelo. Dois iguais em paralelo valem metade de um.",
      "tipo": "calcular"
     },
     {
-     "faz": "Total",
-     "conta": "200 + 100 = 300 Ω",
-     "porque": "É a alternativa A.",
+     "faz": "Some com o resistor de A até N",
+     "conta": "R_AB = R_AN + R_NB → R_AB = 200 + 100 = 300 Ω",
+     "porque": "Toda a corrente passa primeiro pelo resistor de A até N e depois pelo par: em série, somam. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 300 Ω.",
    "checagem": "Pela corrente: com 300 V entre A e B, passa 1 A no resistor de A (200 V) e o restante, 100 V, aparece entre N e B, onde dois resistores de 200 Ω conduzem 0,5 A cada. Somando: 1 A, coerente.",
    "erradas": {
-    "B": "Sai de considerar só um dos resistores entre N e B: 200 + 200 = 400 Ω.",
-    "C": "Não confere: 500 Ω não sai de nenhuma combinação dos resistores que conduzem.",
-    "D": "Sai de pôr em série o resistor de A com os dois de N a B: 200 + 200 + 200 = 600 Ω.",
-    "E": "Não confere: 800 Ω exigiria quatro resistores em série no caminho, e só três conduzem, com dois deles em paralelo."
+    "B": "Quem marca B vê só um caminho de N até B: 200 + 200 = 400 Ω. São dois resistores ligando N a B, o da esquerda e o de baixo; em paralelo, valem 100 Ω.",
+    "C": "Quem marca C inclui o resistor de cima do meio: 200 + 200 + 100 = 500 Ω. As duas pontas dele estão unidas por fio, no mesmo ponto N, e nenhuma corrente passa por ele.",
+    "D": "Quem marca D põe em série os três que conduzem: 200 + 200 + 200 = 600 Ω. Os dois entre N e B estão em paralelo e valem 100 Ω juntos.",
+    "E": "Quem marca E põe quatro em série: o de A, o de cima do meio, o da esquerda e o de baixo, 4 × 200 = 800 Ω. O de cima do meio não conduz, e os dois últimos estão em paralelo."
    },
-   "armadilha": "Contar os resistores da direita, que não conduzem.",
+   "armadilha": "Deixar na conta o resistor de cima do meio, que tem as duas pontas unidas por fio, dá 200 + 200 + 100 = 500 Ω e leva à alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência equivalente entre A e B.",
@@ -384,16 +384,20 @@
   ],
   "quadro": [
    {
-    "linha": "A–N: 200 Ω",
-    "nota": "série"
+    "linha": "resistor de cima, no meio: as duas pontas em N",
+    "nota": "sem corrente"
    },
    {
-    "linha": "N–B: 200 ∥ 200 = 100 Ω",
-    "nota": "paralelo"
+    "linha": "quatro resistores da direita: ligados só a N",
+    "nota": "sem corrente"
    },
    {
-    "linha": "300 Ω",
-    "nota": "A"
+    "linha": "R_NB = 200/2 = 100 Ω",
+    "nota": "dois iguais em paralelo"
+   },
+   {
+    "linha": "R_AB = 200 + 100 = 300 Ω",
+    "nota": "em série"
    }
   ],
   "visual": null,
@@ -406,7 +410,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5ff54184": {
   "n": "50",

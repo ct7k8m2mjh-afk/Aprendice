@@ -407,39 +407,45 @@
    "pista": "Divida o gráfico em três trechos de 2 s e pense na figura geométrica que cada um forma.",
    "passos": [
     {
+     "faz": "Passe de tensão para carga",
+     "conta": "i = U/R | Q = área sob i × t → Q = (área sob U × t)/R",
+     "porque": "A carga Q é a corrente i vezes o tempo, ou seja, a área do gráfico i × t. O gráfico dado é de tensão U. Pela lei de Ohm, i = U/R, e R não muda (200 Ω): basta dividir a área dele por R.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Calcule a área do 1º trecho",
-     "conta": "0 a 2 s: 6 V × 2 s = 12 V·s",
-     "porque": "Tensão constante: retângulo.",
+     "conta": "A₁ = 6 × 2 = 12 V × s",
+     "porque": "De 0 a 2 s a tensão fica em 6 V: é um retângulo de base 2 s e altura 6 V.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do 2º trecho",
-     "conta": "2 a 4 s: (6 + 12)/2 × 2 = 18 V·s",
-     "porque": "A tensão sobe em linha reta de 6 V a 12 V: trapézio.",
+     "conta": "A₂ = (6 + 12)/2 × 2 = 18 V × s",
+     "porque": "De 2 s a 4 s a tensão sobe em linha reta de 6 V a 12 V: é um trapézio, a média dos dois lados vezes a base de 2 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do 3º trecho",
-     "conta": "4 a 6 s: 12 V × 2 s = 24 V·s",
-     "porque": "Tensão constante de novo: retângulo.",
+     "conta": "A₃ = 12 × 2 = 24 V × s",
+     "porque": "De 4 s a 6 s a tensão fica em 12 V: retângulo de novo.",
      "tipo": "calcular"
     },
     {
      "faz": "Some e divida por R",
-     "conta": "Q = (12 + 18 + 24)/200 = 54/200 = 0,27 C",
-     "porque": "Em cada instante i = U/R; dividir a área total de U × t por 200 Ω dá a área de i × t, que é a carga.",
+     "conta": "Q = (A₁ + A₂ + A₃)/R → Q = (12 + 18 + 24)/200 → Q = 54/200 → Q = 0,27 C",
+     "porque": "R = 200 Ω vem do enunciado. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 0,27 C.",
    "checagem": "Limites: com 6 V o tempo todo, Q = 6 × 6/200 = 0,18 C; com 12 V o tempo todo, Q = 12 × 6/200 = 0,36 C. A resposta tem de ficar entre os dois. Mais ainda: a tensão média no intervalo é 54/6 = 9 V, e 9 × 6/200 = 0,27 C.",
    "erradas": {
-    "A": "Não confere: 0,16 C é menor que 0,18 C, a carga que passaria se a tensão ficasse em 6 V o tempo todo.",
-    "C": "Não confere: 0,34 C exigiria área de 0,34 × 200 = 68 V·s sob U × t, mas a área do gráfico é 54 V·s.",
-    "D": "Não confere: 0,42 C é maior que 0,36 C, a carga com 12 V o tempo todo.",
-    "E": "Não confere: 0,78 C é mais que o dobro do máximo possível, 0,36 C com 12 V durante os 6 s."
+    "A": "Não confere: 0,16 × 200 = 32 V × s de área, e o gráfico tem 54. Chega perto quem esquece o trecho inclinado: (12 + 24)/200 = 0,18 C.",
+    "C": "Não confere: 0,34 × 200 = 68 V × s de área, e o gráfico tem 54. Chega perto quem não divide por 2 no trapézio: (6 + 12) × 2 = 36, e (12 + 36 + 24)/200 = 0,36 C.",
+    "D": "Não confere: 0,42 C passa de 12 × 6/200 = 0,36 C, a carga com 12 V o tempo todo. O 42 aparece como área de quem conta só o triângulo no trecho inclinado (12 + 6 + 24 = 42), mas 42/200 = 0,21 C.",
+    "E": "Não confere: 0,78 C é mais que o dobro de 0,36 C, a carga com 12 V nos 6 s. Mesmo quem erra o trapézio e não divide por 2 chega só a 72/200 = 0,36 C."
    },
-   "armadilha": "O gráfico é de tensão, não de corrente: a área dele está em V·s e só vira carga depois de dividir pela resistência.",
+   "armadilha": "No trecho inclinado, esquecer de dividir (6 + 12) por 2 dobra a área: 72/200 = 0,36 C, valor que empurra para a alternativa C (0,34 C). O trapézio usa a média dos lados.",
    "alerta": "",
    "essencial": {
     "pede": "A carga que atravessa o fio de 0 a 6 s, com U × t dado e R = 200 Ω.",
@@ -455,20 +461,24 @@
   ],
   "quadro": [
    {
-    "linha": "A1 = 6 × 2 = 12 V·s",
-    "nota": "retângulo, 0 a 2 s"
+    "linha": "Q = (área sob U × t)/R",
+    "nota": "a ideia que resolve"
    },
    {
-    "linha": "A2 = (6 + 12)/2 × 2 = 18 V·s",
-    "nota": "trapézio, 2 a 4 s"
+    "linha": "A₁ = 6 × 2 = 12 V × s",
+    "nota": "de 0 a 2 s, retângulo"
    },
    {
-    "linha": "A3 = 12 × 2 = 24 V·s",
-    "nota": "retângulo, 4 a 6 s"
+    "linha": "A₂ = (6 + 12)/2 × 2 = 18 V × s",
+    "nota": "de 2 s a 4 s, trapézio"
    },
    {
-    "linha": "Q = (12 + 18 + 24)/200 = 0,27 C",
-    "nota": "área/R → B"
+    "linha": "A₃ = 12 × 2 = 24 V × s",
+    "nota": "de 4 s a 6 s, retângulo"
+   },
+   {
+    "linha": "Q = 0,27 C",
+    "nota": "área total dividida por R"
    }
   ],
   "visual": null,
@@ -483,6 +493,7 @@
    "lote": "fis-0064"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

@@ -1045,45 +1045,45 @@
    "pista": "Comece pelo resistor cuja corrente é dada: ela diz qual é a tensão sobre o paralelo de cima.",
    "passos": [
     {
-     "faz": "Ache a tensão no paralelo de cima",
-     "conta": "U = 5 × 4 → U = 20 V; i(20 Ω) = 20/20 → 1 A",
-     "porque": "No paralelo, o 20 Ω recebe a mesma tensão do 5 Ω.",
+     "faz": "Ache a tensão no par 5 Ω e 20 Ω",
+     "conta": "U = R × i → U = 5 × 4 = 20 V",
+     "porque": "Tensão é resistência vezes corrente. O enunciado dá 4 A no 5 Ω. O 20 Ω está em paralelo com ele: recebe os mesmos 20 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a tensão total entre X e Z",
-     "conta": "i = 4 + 1 → 5 A; U(2 Ω) = 2 × 5 → 10 V; U(XZ) = 20 + 10 → 30 V",
-     "porque": "Toda a corrente do ramo de cima passa pelo 2 Ω, que está em série com o paralelo.",
+     "faz": "Ache a corrente do ramo de cima",
+     "conta": "i₂₀ = 20/20 = 1 A | i_cima = 4 + 1 = 5 A",
+     "porque": "A corrente do 20 Ω é a tensão dividida pela resistência. As duas se juntam e seguem pelo 2 Ω.",
      "tipo": "calcular"
     },
     {
-     "faz": "Reduza o ramo de baixo",
-     "conta": "6 ∥ 3 → (6 × 3)/(6 + 3) → 2 Ω; 2 + 8 → 10 Ω",
-     "porque": "O 6 Ω e o 3 Ω ficam entre X e Y; o 8 Ω fica em série, entre Y e Z.",
+     "faz": "Ache a tensão entre X e Z",
+     "conta": "U_XZ = 20 + 2 × 5 = 30 V",
+     "porque": "O par e o 2 Ω estão um depois do outro: as tensões somam. No 2 Ω, resistência vezes corrente dá 2 × 5 = 10 V.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a corrente do ramo de baixo",
-     "conta": "i = 30/10 → i = 3 A",
-     "porque": "O ramo de baixo recebe os mesmos 30 V, porque também liga X a Z.",
+     "conta": "R_XY = (6 × 3)/(6 + 3) = 2 Ω | R_baixo = 2 + 8 = 10 Ω | i_baixo = 30/10 = 3 A",
+     "porque": "O 6 Ω e o 3 Ω estão em paralelo: produto dividido pela soma. O 8 Ω vem depois: soma. O ramo também liga X a Z, então recebe os 30 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a ddp entre X e Y",
-     "conta": "U(XY) = 2 × 3 → U(XY) = 6 V",
-     "porque": "Entre X e Y está o paralelo equivalente a 2 Ω, percorrido pelos 3 A.",
+     "faz": "Calcule a tensão entre X e Y",
+     "conta": "U_XY = R_XY × i_baixo → U_XY = 2 × 3 = 6 V",
+     "porque": "Entre X e Y está só o par de 6 Ω e 3 Ω, que vale 2 Ω. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 6 V.",
    "checagem": "Confira pelo outro trecho do ramo de baixo: o 8 Ω leva 3 A e fica com 8 × 3 = 24 V; somando, 6 + 24 = 30 V, a tensão entre X e Z. E no paralelo, 6/6 + 6/3 = 1 + 2 = 3 A, a corrente do ramo.",
    "erradas": {
-    "A": "Sai de parar na resistência equivalente do paralelo, 6 ∥ 3 = 2 Ω, e tomá-la como tensão; faltou multiplicar pela corrente de 3 A.",
+    "A": "Quem marca A para na resistência equivalente do 6 Ω com o 3 Ω, que é 2 Ω, e a toma como tensão. Falta multiplicar pela corrente do ramo: 2 × 3 = 6 V.",
     "C": "Sai de usar só o 3 Ω no lugar do paralelo: 3 Ω × 3 A = 9 V. Entre X e Y estão o 6 Ω e o 3 Ω juntos, que equivalem a 2 Ω.",
     "D": "Sai de pegar a tensão do 2 Ω do ramo de cima: 2 × 5 = 10 V. Esse resistor não fica entre X e Y.",
-    "E": "Não confere: com 3 A no ramo de baixo, o 8 Ω fica com 24 V; 12 + 24 = 36 V passaria dos 30 V entre X e Z."
+    "E": "Quem marca E usa no 3 Ω os 4 A dados para o 5 Ω: 3 × 4 = 12 V. Os 4 A são do ramo de cima; no de baixo passam 3 A, divididos entre o 6 Ω e o 3 Ω."
    },
-   "armadilha": "O ramo de cima serve só para achar a tensão de 30 V entre X e Z; a resposta sai do ramo de baixo.",
+   "armadilha": "Dar a tensão do 2 Ω do ramo de cima, 2 × 5 = 10 V, leva à alternativa D. Esse resistor não fica entre X e Y.",
    "alerta": "",
    "essencial": {
     "pede": "A ddp entre X e Y no ramo de baixo.",
@@ -1100,26 +1100,34 @@
   "quadro": [
    {
     "linha": "U = 5 × 4 = 20 V",
-    "nota": "tensão no paralelo de cima"
+    "nota": "par de cima"
    },
    {
-    "linha": "i = 4 + 20/20 = 5 A",
-    "nota": "corrente que passa no 2 Ω"
+    "linha": "i₂₀ = 20/20 = 1 A",
+    "nota": "corrente no 20 Ω"
    },
    {
-    "linha": "U(XZ) = 20 + 2 × 5 = 30 V",
-    "nota": "tensão total"
+    "linha": "i_cima = 4 + 1 = 5 A",
+    "nota": "corrente no 2 Ω"
    },
    {
-    "linha": "R = (6 × 3)/(6 + 3) + 8 = 10 Ω",
-    "nota": "ramo de baixo"
+    "linha": "U_XZ = 20 + 2 × 5 = 30 V",
+    "nota": "tensão dos dois ramos"
    },
    {
-    "linha": "i = 30/10 = 3 A",
+    "linha": "R_XY = (6 × 3)/(6 + 3) = 2 Ω",
+    "nota": "6 Ω e 3 Ω em paralelo"
+   },
+   {
+    "linha": "R_baixo = 2 + 8 = 10 Ω",
+    "nota": "com o 8 Ω em série"
+   },
+   {
+    "linha": "i_baixo = 30/10 = 3 A",
     "nota": "corrente de baixo"
    },
    {
-    "linha": "U(XY) = 2 × 3 = 6 V",
+    "linha": "U_XY = 2 × 3 = 6 V",
     "nota": "resultado"
    }
   ],
@@ -1133,7 +1141,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa118287c": {
   "n": "69",

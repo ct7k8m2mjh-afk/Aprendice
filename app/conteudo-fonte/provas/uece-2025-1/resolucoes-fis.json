@@ -825,33 +825,27 @@
    "pista": "Percorra a malha de uma associação em série: quanto a fonte fornece e quanto cada resistor consome?",
    "passos": [
     {
-     "faz": "Série: o que é igual",
-     "conta": "i igual em todos",
-     "porque": "Só há um caminho para a corrente.",
-     "tipo": "localizar"
+     "faz": "Julgue A: corrente em série",
+     "conta": "série: mesma corrente i em todos",
+     "porque": "Há um caminho só, então a corrente que passa por um resistor passa por todos. A diz que ela é diferente em cada um: falsa.",
+     "tipo": "eliminar"
     },
     {
-     "faz": "Série: o que se soma",
-     "conta": "U = U1 + U2 + U3",
-     "porque": "Lei das malhas: a fonte fornece o que os resistores consomem.",
-     "tipo": "localizar"
+     "faz": "Julgue B: corrente em paralelo",
+     "conta": "paralelo: mesma tensão U | i = U/R em cada ramo",
+     "porque": "Os ramos ligam os mesmos dois pontos: igual é a tensão. A corrente muda com a resistência R do ramo. B diz que ela é constante: falsa.",
+     "tipo": "eliminar"
     },
     {
-     "faz": "Paralelo: o que é igual",
-     "conta": "U igual em todos os ramos",
-     "porque": "Todos os ramos ligam os mesmos dois pontos.",
-     "tipo": "localizar"
+     "faz": "Julgue C: resistência em paralelo",
+     "conta": "2 Ω e 3 Ω em paralelo: R_eq = (2 × 3)/(2 + 3) = 1,2 Ω",
+     "porque": "R_eq, a resistência equivalente, é a única que faria o papel do conjunto. Veja um exemplo: com dois em paralelo, é o produto dividido pela soma. Deu 1,2 Ω, menos que os 2 Ω do menor, porque cada ramo é mais um caminho para a corrente. C diz que fica maior: falsa.",
+     "tipo": "eliminar"
     },
     {
-     "faz": "Paralelo: equivalente",
-     "conta": "1/Req = 1/R1 + 1/R2 → Req < menor R",
-     "porque": "Cada ramo novo abre mais um caminho.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Alternativa D",
-     "porque": "É a única afirmação que bate com as leis de Ohm e Kirchhoff.",
+     "faz": "Julgue D: tensões em série",
+     "conta": "U = U₁ + U₂ + U₃",
+     "porque": "A energia que a fonte dá a cada carga é toda gasta nos resistores do caminho. As quedas de tensão somam a tensão da fonte: é a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -862,7 +856,7 @@
     "B": "Quem marca B leva para o paralelo a regra da série. Em paralelo, o que é igual em todos os ramos é a tensão; a corrente de cada ramo é U/R e muda com a resistência.",
     "C": "Quem marca C acha que juntar resistores sempre aumenta a resistência, como em série. Em paralelo cada ramo abre mais um caminho, e o equivalente fica menor que a menor resistência."
    },
-   "armadilha": "Trocar o que é constante em série (corrente) com o que é constante em paralelo (tensão).",
+   "armadilha": "Trocar o que é igual em cada ligação leva à alternativa B: corrente igual em todos é da série; em paralelo, igual é a tensão.",
    "alerta": "",
    "essencial": {
     "pede": "Qual afirmação sobre série e paralelo é verdadeira.",
@@ -882,20 +876,20 @@
   ],
   "quadro": [
    {
-    "linha": "Série: i igual; U = U1 + U2 + U3",
-    "nota": "tensões se somam"
+    "linha": "série: mesma corrente i em todos",
+    "nota": "A é falsa"
    },
    {
-    "linha": "Paralelo: U igual; i = i1 + i2",
-    "nota": "correntes se somam"
+    "linha": "i = U/R em cada ramo",
+    "nota": "B é falsa"
    },
    {
-    "linha": "1/Req = 1/R1 + 1/R2 → Req < menor R",
-    "nota": "equivalente em paralelo"
+    "linha": "2 Ω e 3 Ω em paralelo: R_eq = (2 × 3)/(2 + 3) = 1,2 Ω",
+    "nota": "C é falsa"
    },
    {
-    "linha": "Resposta: D",
-    "nota": "soma das quedas = tensão da fonte"
+    "linha": "U = U₁ + U₂ + U₃",
+    "nota": "D é verdadeira"
    }
   ],
   "visual": null,
@@ -908,6 +902,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

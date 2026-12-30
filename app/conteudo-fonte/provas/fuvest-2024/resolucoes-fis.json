@@ -785,33 +785,39 @@
    "pista": "Quais resistores ligam os mesmos dois nós?",
    "passos": [
     {
-     "faz": "Paralelo",
-     "conta": "R₂ ∥ R₃ = 100/2 = 50 kΩ",
-     "porque": "Mesmos nós.",
+     "faz": "Leia a ligação na foto",
+     "conta": "R₂ e R₃: em paralelo | R₁: em série com esse par",
+     "porque": "Os furos dentro de um retângulo amarelo são um ponto só. R₂ e R₃ ligam os mesmos dois retângulos: paralelo. R₁ liga o do meio ao do cabo vermelho: toda a corrente passa por ele.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o par em paralelo",
+     "conta": "R₂₃ = 100/2 = 50 kΩ",
+     "porque": "Dois resistores iguais em paralelo valem metade de um. Os 100 kΩ vêm do enunciado (k quer dizer mil).",
      "tipo": "calcular"
     },
     {
-     "faz": "Série",
-     "conta": "R_eq = 150 + 50 = 200 kΩ",
-     "porque": "R₁ em série.",
+     "faz": "Some com R₁",
+     "conta": "R_eq = R₁ + R₂₃ → R_eq = 150 + 50 = 200 kΩ",
+     "porque": "Em série, as resistências somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Corrente",
-     "conta": "i = 5/(200 × 10³) = 25 × 10⁻⁶ A = 25,0 µA",
-     "porque": "É a alternativa C.",
+     "faz": "Calcule a corrente",
+     "conta": "i = U/R_eq → i = 5/(200 × 10³) → i = 25 × 10⁻⁶ A → i = 25,0 µA",
+     "porque": "Corrente é tensão (5 V da fonte) dividida pela resistência total. µ quer dizer milionésimo, 10⁻⁶. É essa corrente que passa por R₁: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 25,0 µA.",
    "checagem": "Pelas tensões: com 25 µA, R₁ fica com 150 × 10³ × 25 × 10⁻⁶ = 3,75 V, e o par com 50 × 10³ × 25 × 10⁻⁶ = 1,25 V; soma 5 V.",
    "erradas": {
-    "A": "Sai de dar a corrente em R₂ (ou R₃): o total de 25 µA se divide igualmente, 12,5 µA em cada.",
+    "A": "Quem marca A dá a corrente de R₂ ou de R₃: os 25 µA se dividem igualmente, 12,5 µA em cada um. R₁ fica antes da divisão e recebe os 25 µA inteiros.",
     "B": "Sai de pôr os três em série: 5/(350 × 10³) ≈ 14,3 µA.",
-    "D": "Não confere: 37,5 µA exigiria R_eq ≈ 133 kΩ, que não sai da associação.",
+    "D": "Quem marca D soma a corrente total com a de um dos ramos: 25,0 + 12,5 = 37,5 µA. Os 12,5 µA de R₂ já fazem parte dos 25 µA que passam por R₁.",
     "E": "Sai de ignorar R₁ e ligar a fonte só a um resistor de 100 kΩ: 5/(100 × 10³) = 50 µA."
    },
-   "armadilha": "Ligar os três resistores em série.",
+   "armadilha": "Ligar os três em série dá 5/(350 × 10³) ≈ 14,3 × 10⁻⁶ A e leva à alternativa B. Na foto, R₂ e R₃ dividem os mesmos dois retângulos: estão em paralelo.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente no resistor R₁.",
@@ -827,16 +833,20 @@
   ],
   "quadro": [
    {
-    "linha": "R₂ ∥ R₃ = 50 kΩ",
-    "nota": "paralelo"
+    "linha": "R₂ e R₃: em paralelo",
+    "nota": "mesmos dois retângulos"
    },
    {
-    "linha": "R_eq = 200 kΩ",
-    "nota": "série"
+    "linha": "R₂₃ = 100/2 = 50 kΩ",
+    "nota": "metade de 100 kΩ"
    },
    {
-    "linha": "i = 5/200000 = 25 µA",
-    "nota": "C"
+    "linha": "R_eq = 150 + 50 = 200 kΩ",
+    "nota": "com R₁ em série"
+   },
+   {
+    "linha": "i = 25,0 µA",
+    "nota": "corrente em R₁"
    }
   ],
   "visual": null,
@@ -849,7 +859,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P649ea70d": {
   "n": "24",
