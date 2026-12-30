@@ -340,8 +340,6 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: PAUSADA por ordem do dono (22/12/2026). Só retomar quando ele mandar.
-Na retomada: F09.3 (patches e ajustes gravados; falta a 2ª rodada do leigo, 30 questões), F09.4 (patches prontos em `pausa-fis/`, NÃO
-aplicados; aplicar e passar ao professor novo), F09.5 (professor e leigo prontos em `pausa-fis/`; falta o corretor); depois rebuild,
-checa.py e tela de F08.6 em diante.
+## CONTINUAR DE: F09.3 (2ª rodada do leigo), F09.4 (professor novo), F09.5 (corretor)
+Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

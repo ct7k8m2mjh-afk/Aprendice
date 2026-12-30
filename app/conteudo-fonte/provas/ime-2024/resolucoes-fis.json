@@ -1325,9 +1325,10 @@
    "antes": {
     "texto": "O marinheiro vê o submarino por um raio que vem da água e refrata na superfície. Pela figura, no ar esse raio desce 9 m enquanto avança 12 m, então dá para achar o ângulo e, por Snell, o ângulo na água; com 4 m de profundidade, isso localiza o submarino. A carga cai na água com aceleração constante dada por (peso − empuxo)/massa. O submarino percorre a distância até o ponto de impacto no mesmo tempo da queda.",
     "formulas": [
-     "n_ar · sen i = n_água · sen r",
-     "a = (P − E)/m, com E = d · V · g",
-     "Δy = a · t²/2; v = Δx/t"
+     "n_ar × sen i = n_água × sen r",
+     "a = (P − E)/m, com E = μ × V × g",
+     "h = (a × t²)/2",
+     "v = d/t"
     ],
     "simbolos": [
      [
@@ -1340,60 +1341,76 @@
      ],
      [
       "E",
-      "empuxo: d · V · g"
+      "empuxo: μ × V × g, com μ a massa específica da água"
      ],
      [
       "P",
-      "peso da carga: m · g"
+      "peso da carga: m × g"
      ],
      [
-      "v_sub",
+      "v",
       "velocidade do submarino"
+     ],
+     [
+      "d",
+      "distância que o submarino percorre"
      ]
     ]
    },
    "pista": "Use o triângulo do raio no ar (9 m por 12 m) para achar sen i; o submarino não está no prolongamento reto desse raio.",
    "passos": [
     {
-     "faz": "Ache o ângulo no ar e refrate",
-     "conta": "sen i = 12/15 = 0,8 → 1 · 0,8 = (4/3) · sen r → sen r = 0,6 → tg r = 0,6/0,8 = 3/4",
-     "porque": "No ar, catetos 12 m e 9 m dão hipotenusa 15 m; na água o raio se aproxima da normal.",
+     "faz": "Ache o ângulo do raio no ar",
+     "conta": "D² = 9² + 12² → D² = 225 → D = 15 m | sen i = 12/D → sen i = 12/15 → sen i = 0,8",
+     "porque": "Na figura, o raio que chega ao marinheiro forma no ar um triângulo com 9 m na vertical e 12 m na horizontal; D é a hipotenusa. O ângulo i é medido com a normal (a perpendicular à água, que é vertical). O seno é o lado oposto, de 12 m, dividido pela hipotenusa.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Aplique a lei de Snell na superfície",
+     "conta": "n_ar × sen i = n_água × sen r → 1 × 0,8 = (4/3) × sen r → sen r = (0,8 × 3)/4 → sen r = 0,6",
+     "porque": "O índice de refração diz quantas vezes a luz é mais lenta no meio do que no vácuo. Ao mudar de meio, a luz desvia, e índice × seno do ângulo com a normal é igual nos dois lados. Por isso o submarino não está no prolongamento reto do raio. Os índices 1 e 4/3 são dados.",
      "tipo": "calcular"
     },
     {
      "faz": "Localize o submarino",
-     "conta": "Δx na água = 4 · 3/4 → Δx = 3 m → distância até a carga = 12 + 3 → 15 m",
-     "porque": "O submarino está 3 m além do ponto de entrada do raio, e a carga foi solta 12 m do outro lado: ele precisa andar 15 m.",
+     "conta": "cos² r = 1 − 0,6² → cos² r = 0,64 → cos r = 0,8 | tg r = 0,6/0,8 → tg r = 0,75 | tg r = x/4 → x = 4 × 0,75 → x = 3 m | d = 12 + 3 = 15 m",
+     "porque": "O cosseno sai de sen² r + cos² r = 1, e a tangente é seno dividido por cosseno. No triângulo da água, ela também é o lado oposto a r, x, dividido pelo vizinho, a profundidade de 4 m. O submarino está x além do ponto em que o raio cruza a superfície: até a vertical da carga, são d = 15 m.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o peso e o empuxo da carga",
+     "conta": "P = m × g → P = 1,8 × 10 → P = 18 N | E = μ × V × g → E = 1000 × 0,001 × 10 → E = 10 N",
+     "porque": "Na água, a carga é puxada para baixo pelo peso P e empurrada para cima pelo empuxo E, que é o peso da água deslocada: massa específica da água μ × volume da carga V × g. O enunciado dá a massa m = 1,8 kg, μ = 1000 kg/m³, V = 0,001 m³ e g = 10 m/s².",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a aceleração da carga",
-     "conta": "P = 1,8 · 10 = 18 N | E = 1000 · 0,001 · 10 = 10 N → a = (18 − 10)/1,8 → a = 40/9 m/s²",
-     "porque": "A carga afunda sob a resultante peso − empuxo, constante pela observação do enunciado.",
+     "conta": "P − E = m × a → a = (P − E)/m → a = (18 − 10)/1,8 → a = 8/1,8 → a = 40/9 m/s²",
+     "porque": "Pela segunda lei de Newton, a força resultante (peso menos empuxo) é massa × aceleração.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o tempo de queda",
-     "conta": "4 = (40/9) · t²/2 → t² = 8 · 9/40 → t² = 1,8 → t ≈ 1,342 s",
-     "porque": "Parte do repouso na superfície e desce os 4 m até a profundidade do submarino.",
+     "faz": "Ache o tempo de descida",
+     "conta": "h = (a × t²)/2 → 2 × h = a × t² → 2 × 4 = (40/9) × t² → t² = (8 × 9)/40 → t² = 1,8",
+     "porque": "A carga parte do repouso com aceleração constante; nesse caso, a distância percorrida é h = (a × t²)/2. Ela desce h = 4 m até a profundidade do submarino.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a velocidade e marque",
-     "conta": "v = 15/√1,8 → v ≈ 11,18 m/s = 5√5 m/s",
-     "porque": "5√5 = √125 ≈ 11,18, o mesmo valor: alternativa A.",
+     "faz": "Calcule a velocidade do submarino",
+     "conta": "v = d/t → v² = d²/t² → v² = 225/1,8 → v² = 125 → v = √125 → v = 5√5 m/s",
+     "porque": "Com velocidade constante, v é distância dividida por tempo: o submarino anda os 15 m no mesmo tempo da descida. Elevar ao quadrado evita a raiz de 1,8. E √125 = √(25 × 5) = 5√5: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 5√5 m/s.",
-   "checagem": "Ao quadrado, sem raízes: v² = 15²/1,8 = 225/1,8 = 125, e (5√5)² = 25 · 5 = 125. Fecha.",
+   "checagem": "Ao quadrado, sem raízes: v² = 15²/1,8 = 225/1,8 = 125, e (5√5)² = 25 × 5 = 125. Fecha.",
    "erradas": {
-    "B": "5√3 ≈ 8,66 m/s não confere: com 15 m, exigiria t = √3 ≈ 1,73 s, ou seja, a = 8/3 m/s², diferente dos 40/9 m/s² de (18 − 10)/1,8.",
-    "C": "6√5 ≈ 13,42 m/s não confere: no tempo de √1,8 s, o submarino teria de percorrer 18 m, mas Snell dá 12 + 3 = 15 m.",
-    "D": "6√3 ≈ 10,39 m/s não confere: v² = 108, enquanto 15²/1,8 = 125.",
-    "E": "4√3 ≈ 6,93 m/s não confere: v² = 48, menos da metade de 15²/1,8 = 125."
+    "B": "Perto de B chega quem esquece os 3 m do trecho na água: 12/√1,8 ≈ 8,9 m/s, e 5√3 ≈ 8,7. O submarino está a 12 + 3 = 15 m da vertical da carga: 15/√1,8 = 5√5 ≈ 11,2 m/s.",
+    "C": "Perto de C chega quem prolonga o raio em linha reta na água: (4 × 12)/9 ≈ 5,3 m em vez de 3 m, e v = 17,3/√1,8 ≈ 12,9 m/s (6√5 ≈ 13,4). Pela lei de Snell são 15 m e v = 5√5 ≈ 11,2 m/s.",
+    "D": "Não confere: 6√3 ≈ 10,4 m/s. Com esse valor, em √1,8 ≈ 1,34 s o submarino andaria 13,9 m, e ele precisa andar 12 + 3 = 15 m.",
+    "E": "Não confere: 4√3 ≈ 6,9 m/s. Com esse valor, em √1,8 ≈ 1,34 s o submarino andaria só 9,3 m, e ele precisa andar 12 + 3 = 15 m."
    },
-   "armadilha": "Prolongar o raio em linha reta na água ou esquecer o empuxo: a posição do submarino sai de Snell (3 m, não 16/3 m) e a aceleração é (P − E)/m, não g.",
+   "armadilha": "Prolongar o raio em linha reta dentro da água. O submarino ficaria a 17,3 m, e a velocidade, perto de 12,9 m/s, empurra para a C (6√5 ≈ 13,4). A lei de Snell dá 3 m na água e 15 m no total.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade do submarino para ser atingido pela carga solta no instante em que é avistado.",
@@ -1404,29 +1421,33 @@
   "caminhos": [
    {
     "nome": "trabalhar com v²",
-    "ideia": "v² = D² · a/(2h) = 225 · (40/9)/8 = 125, logo v = 5√5 sem calcular raízes no meio."
+    "ideia": "v² = (d² × a)/(2 × h) = (225 × 40/9)/8 = 125, logo v = 5√5 sem calcular raízes no meio."
    }
   ],
   "quadro": [
    {
-    "linha": "sen i = 12/15 = 0,8 → sen r = 0,8/(4/3) = 0,6",
-    "nota": "Snell na superfície"
+    "linha": "sen i = 12/15 → sen i = 0,8",
+    "nota": "raio no ar"
    },
    {
-    "linha": "Δx = 4 · 3/4 = 3 m → D = 12 + 3 = 15 m",
-    "nota": "distância que o submarino anda"
+    "linha": "1 × 0,8 = (4/3) × sen r → sen r = 0,6",
+    "nota": "lei de Snell"
    },
    {
-    "linha": "a = (18 − 10)/1,8 = 40/9 m/s²",
+    "linha": "x = 4 × 0,75 → x = 3 m",
+    "nota": "trecho na água"
+   },
+   {
+    "linha": "a = (18 − 10)/1,8 → a = 40/9 m/s²",
     "nota": "peso menos empuxo"
    },
    {
-    "linha": "4 = (40/9) · t²/2 → t² = 1,8",
-    "nota": "tempo de queda até 4 m"
+    "linha": "2 × 4 = (40/9) × t² → t² = 1,8",
+    "nota": "descida de 4 m"
    },
    {
-    "linha": "v = 15/√1,8 → v² = 125 → v = 5√5 m/s",
-    "nota": "alternativa A"
+    "linha": "v² = 225/1,8 → v² = 125 → v = 5√5 m/s",
+    "nota": "velocidade do submarino"
    }
   ],
   "visual": null,
@@ -1447,7 +1468,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P600246b2": {
   "n": "26",

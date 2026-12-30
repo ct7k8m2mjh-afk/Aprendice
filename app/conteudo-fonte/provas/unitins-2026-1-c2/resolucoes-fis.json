@@ -280,8 +280,8 @@
    "antes": {
     "texto": "A razão entre o seno do ângulo de incidência e o do ângulo de refração é a razão entre os índices: sen i/sen r = n_líquido/n_ar. Como o ar tem n = 1, essa razão já é o índice de cada líquido. Com o mesmo ângulo de incidência nos dois experimentos, o líquido de índice maior desvia mais e dá ângulo de refração menor.",
     "formulas": [
-     "n_ar · sen i = n_líquido · sen r (lei de Snell)",
-     "sen i/sen r = n_líquido/n_ar"
+     "n_ar × sen i = n_líquido × sen r (lei de Snell)",
+     "(sen i)/(sen r) = n_líquido/n_ar"
     ],
     "simbolos": [
      [
@@ -301,45 +301,51 @@
    "pista": "Transforme as razões 1,2 e 1,7 em índices de refração dos líquidos, lembrando que o ar tem n = 1.",
    "passos": [
     {
-     "faz": "Transforme as razões em índices",
-     "conta": "sen i/sen r = n_líq/n_ar → n₁ = 1,2 × 1 = 1,2 | n₂ = 1,7 × 1 = 1,7",
-     "porque": "Como o ar tem índice 1, a razão dos senos é o próprio índice do líquido. Logo o líquido 2 tem índice MAIOR: a afirmação I está errada.",
+     "faz": "Escreva a lei de Snell",
+     "conta": "n_ar × sen i = n_líquido × sen r",
+     "porque": "O raio passa do ar para o líquido e desvia. Essa lei liga os ângulos de incidência i e de refração r, medidos da normal N (a perpendicular à superfície), ao índice de refração n (n = c/v: quantas vezes a luz é mais lenta ali que no vácuo).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Transforme em razão de senos",
+     "conta": "(sen i)/(sen r) = n_líquido/n_ar",
+     "porque": "É a razão que o enunciado dá. O índice do ar é 1, então essa razão já é o índice do líquido.",
      "tipo": "calcular"
     },
     {
-     "faz": "Julgue a afirmação II",
-     "conta": "n₂ = 1,7 > n_ar = 1 → sen r < sen i → r < i: II correta",
-     "porque": "A luz passa do ar para um meio mais refringente, então o raio refratado se aproxima da normal.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Julgue a afirmação IV",
-     "conta": "sen r = sen i/1,2 (exp. 1) | sen r = sen i/1,7 (exp. 2) → r₂ < r₁: IV correta",
-     "porque": "Com o mesmo sen i, dividir por um número maior dá seno menor, e ângulo menor.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Julgue a afirmação III",
-     "conta": "ar → líquido: r só chegaria ao ângulo limite com i = 90°; na figura i < 90° → III errada",
-     "porque": "O ângulo limite na refração ar → líquido corresponde à incidência rasante; com o raio inclinado da figura, o refratado fica abaixo do limite.",
+     "faz": "Julgue a I",
+     "conta": "n₁ = 1,2 | n₂ = 1,7",
+     "porque": "São as razões dadas para os experimentos 1 e 2. A I diz que o índice do líquido 2 é menor: falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "II e IV corretas → D",
-     "porque": "Só a alternativa D reúne exatamente II e IV.",
+     "faz": "Julgue a II e a IV",
+     "conta": "sen r₁ = (sen i)/1,2 | sen r₂ = (sen i)/1,7",
+     "porque": "O i é o mesmo nos dois. Dividir por 1,7 diminui o seno: r₂ fica menor que i, e o raio se aproxima da normal (II correta). E, dividindo por mais, r₂ é menor que r₁ (IV correta).",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Julgue a III",
+     "conta": "III: diz que r chegou ao ângulo limite: falsa",
+     "porque": "Aqui, o limite é o maior r possível, que só aparece com o raio chegando rente à superfície (i = 90°). Na figura, ele chega inclinado.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Junte os resultados",
+     "conta": "corretas: II e IV",
+     "porque": "É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — Estão corretas apenas II e IV.",
    "checagem": "Teste com um ângulo concreto: com i = 30°, sen r = 0,5/1,2 ≈ 0,42 (r ≈ 25°) no experimento 1 e sen r = 0,5/1,7 ≈ 0,29 (r ≈ 17°) no experimento 2. Os dois são menores que 30° (aproximam-se da normal) e o do experimento 2 é o menor.",
    "erradas": {
-    "A": "Fica só com a II e esquece a IV, que também está certa: com o mesmo sen i, o índice 1,7 dá ângulo de refração menor que o índice 1,2.",
-    "B": "Inclui a I, mas a razão dos senos é o índice do líquido: n₂ = 1,7 é maior que n₁ = 1,2, e não menor.",
-    "C": "Inclui a III, mas indo do ar para o líquido o refratado só atinge o ângulo limite com incidência rasante (90°), o que a figura não mostra.",
-    "E": "Inclui a III, que está errada (não há incidência rasante), e deixa de fora a II, que está certa."
+    "A": "Acerta a II e para. Falta comparar os experimentos: com o mesmo sen i, dividir por 1,7 dá um ângulo menor que dividir por 1,2; a IV também é correta.",
+    "B": "Acerta a IV, mas pensa que ângulo menor quer dizer índice menor. É o contrário: a razão dos senos é o índice, 1,7 no líquido 2 e 1,2 no líquido 1.",
+    "C": "Acerta a II, mas toma o ângulo do experimento 1, o maior dos dois, por limite. O limite só aparece com o raio chegando rente à superfície; aqui ele chega inclinado.",
+    "E": "Acerta a IV, mas aceita o ângulo limite na III, que pediria raio rente à superfície. E deixa de fora a II: indo do ar para o líquido, o raio se aproxima da normal."
    },
-   "armadilha": "Inverter a leitura da razão dos senos: 1,7 é o índice do líquido 2, maior que o 1,2 do líquido 1.",
+   "armadilha": "Achar que ângulo de refração menor quer dizer índice menor, aceitar a I e marcar B. A razão dos senos é o índice: 1,7 é maior que 1,2.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar quatro afirmações sobre a refração ar → líquido em dois experimentos com a mesma incidência.",
@@ -355,24 +361,36 @@
   ],
   "quadro": [
    {
-    "linha": "sen i/sen r = n_líq/n_ar",
-    "nota": "lei de Snell em razão"
+    "linha": "n_ar × sen i = n_líquido × sen r",
+    "nota": "lei de Snell"
    },
    {
-    "linha": "n₁ = 1,2 | n₂ = 1,7",
-    "nota": "ar com n = 1: I errada"
+    "linha": "(sen i)/(sen r) = n_líquido/n_ar",
+    "nota": "razão do enunciado"
    },
    {
-    "linha": "n_líq > 1 → r < i",
-    "nota": "aproxima da normal: II certa"
+    "linha": "n₁ = 1,2",
+    "nota": "índice do líquido 1"
    },
    {
-    "linha": "sen i/1,7 < sen i/1,2 → r₂ < r₁",
-    "nota": "IV certa"
+    "linha": "n₂ = 1,7",
+    "nota": "índice do líquido 2"
    },
    {
-    "linha": "i < 90° → r abaixo do limite",
-    "nota": "III errada → D"
+    "linha": "sen r₁ = (sen i)/1,2",
+    "nota": "experimento 1"
+   },
+   {
+    "linha": "sen r₂ = (sen i)/1,7",
+    "nota": "experimento 2"
+   },
+   {
+    "linha": "III: diz que r chegou ao ângulo limite: falsa",
+    "nota": "raio chega inclinado"
+   },
+   {
+    "linha": "corretas: II e IV",
+    "nota": "conclusão"
    }
   ],
   "visual": null,
@@ -385,7 +403,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4adc3920": {
   "n": "1",

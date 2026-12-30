@@ -144,9 +144,9 @@
    "antes": {
     "texto": "O feixe sai perpendicular à superfície, ou seja, paralelo ao eixo do espelho. Nas condições de Gauss, o raio que sai paralelo ao eixo é o que chegou ao espelho passando pelo foco. Então o raio refratado vai da borda do recipiente até o foco, e a geometria dá o seno do ângulo de refração.",
     "formulas": [
-     "f = R ÷ 2 (foco do espelho esférico)",
+     "f = R/2 (foco do espelho esférico)",
      "raio que passa pelo foco reflete paralelo ao eixo",
-     "n_ar · sen θ = n · sen r (lei de Snell)"
+     "n_ar × sen θ = n × sen r (lei de Snell)"
     ],
     "simbolos": [
      [
@@ -159,7 +159,7 @@
      ],
      [
       "condições de Gauss",
-      "aproximação em que o espelho esférico forma imagens nítidas e vale f = R ÷ 2"
+      "aproximação em que o espelho esférico forma imagens nítidas e vale f = R/2"
      ],
      [
       "θ",
@@ -175,63 +175,67 @@
    "passos": [
     {
      "faz": "Localize o foco do espelho",
-     "conta": "f = R/2 = 6/2 = 3 cm → foco a 11 − 3 = 8 cm abaixo da superfície",
-     "porque": "O vértice do espelho está 5 + 6 = 11 cm abaixo da superfície; o foco fica 3 cm acima do vértice, no eixo central.",
+     "conta": "f = R/2 → f = 6/2 → f = 3 cm | profundidade do foco = 5 + 6 − 3 = 8 cm",
+     "porque": "O fundo é um espelho esférico de raio R = 6 cm. O foco é o ponto por onde passam os raios que o espelho devolve paralelos ao eixo (a vertical do centro). Nas condições de Gauss, dadas, ele fica a f = R/2 do fundo do espelho. Pela figura, o fundo está 5 + 6 = 11 cm abaixo da superfície, e o foco, 3 cm acima dele.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte o triângulo do raio refratado",
-     "conta": "da borda (6 cm do eixo) até o foco (8 cm de profundidade) → hipotenusa = √(6² + 8²) = 10 cm",
-     "porque": "Para sair paralelo ao eixo depois da reflexão, o raio refratado tem de passar pelo foco. O triângulo tem catetos 6 cm e 8 cm.",
+     "faz": "Monte o triângulo do raio no líquido",
+     "conta": "h² = 6² + 8² → h² = 100 → h = 10 cm",
+     "porque": "O feixe sai perpendicular à superfície, ou seja, volta do espelho paralelo ao eixo: antes de bater nele, passou pelo foco. Da borda, onde entra, até o foco são 6 cm na horizontal (metade dos 12 cm) e 8 cm na vertical; h é a hipotenusa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o seno do ângulo de refração",
-     "conta": "sen r = (cateto oposto)/hipotenusa → sen r = 6/10 → sen r = 0,6",
-     "porque": "O ângulo r é medido com a normal, que é vertical; o lado oposto a ele é o horizontal, de 6 cm.",
+     "faz": "Ache o seno do ângulo no líquido",
+     "conta": "sen r = 6/h → sen r = 6/10 → sen r = 0,6",
+     "porque": "O ângulo r é medido com a normal (a perpendicular à superfície, que é vertical). O seno é o lado oposto, o horizontal de 6 cm, dividido pela hipotenusa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique Snell e conclua",
-     "conta": "1 · 0,75 = n · 0,6 → n = 0,75/0,6 → n = 1,25 → alternativa B",
-     "porque": "Na entrada, o produto n · sen do ângulo se conserva.",
+     "faz": "Aplique a lei de Snell na entrada",
+     "conta": "n_ar × sen θ = n × sen r → 1 × 0,75 = n × 0,6 → n = 0,75/0,6 → n = 1,25",
+     "porque": "O índice de refração n diz quantas vezes a luz é mais lenta no meio do que no vácuo. Ao passar do ar para o líquido, índice × seno do ângulo com a normal é igual nos dois lados: é a lei de Snell. n_ar = 1 e sen θ = 0,75 são dados. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1,25.",
-   "checagem": "Teste o caminho de volta: com n = 1,25, sen r = 0,75 ÷ 1,25 = 0,6 e tg r = 0,6 ÷ 0,8 = 0,75; partindo da borda, a 6 cm do eixo, o raio cruza o eixo a 6 ÷ 0,75 = 8 cm de profundidade, exatamente no foco.",
+   "checagem": "Teste o caminho de volta: com n = 1,25, sen r = 0,75/1,25 = 0,6 e tg r = 0,6/0,8 = 0,75; partindo da borda, a 6 cm do eixo, o raio cruza o eixo a 6/0,75 = 8 cm de profundidade, exatamente no foco.",
    "erradas": {
     "A": "Não confere: com n = 1,20, sen r = 0,625 e o raio cruzaria o eixo a 7,5 cm de profundidade, fora do foco (8 cm).",
-    "C": "Não confere: com n = 1,50, sen r = 0,5 e o raio cruzaria o eixo a 10,4 cm de profundidade, não no foco a 8 cm.",
+    "C": "Perto de C chega quem mira o raio no ponto mais baixo do espelho, a 11 cm: sen r = 6/12,5 ≈ 0,48 e n ≈ 1,57. O raio tem de passar pelo foco, a 8 cm: sen r = 0,6 e n = 1,25.",
     "D": "Não confere: com n = 1,75, sen r ≈ 0,43 e o raio cruzaria o eixo a 12,6 cm, abaixo do próprio fundo (11 cm).",
     "E": "Não confere: com n = 2,00, sen r = 0,375 e o raio cruzaria o eixo a 14,8 cm, abaixo do fundo do recipiente."
    },
-   "armadilha": "Medir a profundidade do foco a partir do centro ou da superfície: o foco fica a R/2 = 3 cm do vértice, ou seja, 8 cm abaixo da superfície.",
-   "alerta": "O raio entra na borda, a 6 cm do eixo, longe do que as condições de Gauss pedem; a própria questão manda considerá-las satisfeitas, e é com f = R ÷ 2 que se chega a 1,25.",
+   "armadilha": "Mirar o raio no ponto mais baixo do espelho, a 11 cm de profundidade, em vez do foco, a 8 cm: sen r ≈ 0,48 e n ≈ 1,57, o que empurra para a C (1,50). Quem volta paralelo ao eixo passou pelo foco.",
+   "alerta": "O raio entra na borda, a 6 cm do eixo, longe do que as condições de Gauss pedem; a própria questão manda considerá-las satisfeitas, e é com f = R/2 que se chega a 1,25.",
    "essencial": {
     "pede": "O índice de refração do líquido a partir do raio que sai perpendicular à superfície.",
-    "chave": "Raio que sai paralelo ao eixo passou pelo foco: triângulo 6-8-10, sen r = 0,6 e n = 0,75 ÷ 0,6 = 1,25.",
+    "chave": "Raio que sai paralelo ao eixo passou pelo foco: triângulo 6-8-10, sen r = 0,6 e n = 0,75/0,6 = 1,25.",
     "cuidado": "Localizar o foco a 3 cm do vértice, isto é, 8 cm abaixo da superfície."
    }
   },
   "caminhos": [
    {
     "nome": "triângulo 3-4-5",
-    "ideia": "Catetos 6 e 8 formam o triângulo 3-4-5 dobrado: hipotenusa 10, sen r = 0,6 sem raiz; n = 0,75 ÷ 0,6."
+    "ideia": "Catetos 6 e 8 formam o triângulo 3-4-5 dobrado: hipotenusa 10, sen r = 0,6 sem raiz; n = 0,75/0,6."
    }
   ],
   "quadro": [
    {
-    "linha": "f = 6/2 = 3 cm → foco a 11 − 3 = 8 cm da superfície",
-    "nota": "onde está o foco"
+    "linha": "f = 6/2 → f = 3 cm",
+    "nota": "foco do espelho"
    },
    {
-    "linha": "hip = √(6² + 8²) = 10 cm → sen r = 6/10 = 0,6",
-    "nota": "geometria do raio refratado"
+    "linha": "h² = 6² + 8² → h² = 100 → h = 10 cm",
+    "nota": "raio da borda até o foco"
    },
    {
-    "linha": "1 · 0,75 = n · 0,6 → n = 0,75/0,6 = 1,25",
-    "nota": "Snell: B"
+    "linha": "sen r = 6/10 → sen r = 0,6",
+    "nota": "ângulo no líquido"
+   },
+   {
+    "linha": "1 × 0,75 = n × 0,6 → n = 0,75/0,6 → n = 1,25",
+    "nota": "lei de Snell"
    }
   ],
   "visual": null,
@@ -246,6 +250,7 @@
    "lote": "fis-0060"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
