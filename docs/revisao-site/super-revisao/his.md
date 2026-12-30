@@ -17,7 +17,7 @@ Crítico de tela (`sonnet`) por conteúdo.
 
 CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18) fechados
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
-H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71, 5 lotes): corretor (lotes 1–3) ; P1a2ce454 anulada.
+H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 no corretor; H03.3 no professor.
 Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
 -2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
