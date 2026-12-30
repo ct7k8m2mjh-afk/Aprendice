@@ -17,9 +17,9 @@ Crítico de tela (`sonnet`) por conteúdo.
 
 CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18) fechados
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
-H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 (31) fechado (auditado; P7191635b anulada; leigo fechou todas); H03.3 (19) fechado (auditado; P3af6a54d anulada; leigo fechou todas). H03.4 (20) fechado (auditado; leigo fechou todas). H03.5 (85) no professor; H03.6 e H03.7 no professor e no leigo.
+H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 (31) fechado (auditado; P7191635b anulada; leigo fechou todas); H03.3 (19) fechado (auditado; P3af6a54d anulada; leigo fechou todas). H03.4 (20) fechado (auditado; leigo fechou todas). H03.6 (13) e H03.7 (30) fechados (auditados; Pe42eec00 anulada; leigo fechou todas). H03.5 (85) fechado (auditado; Pb1506373 anulada; leigo fechou todas). H03.8 (37) fechado (auditado; P0238205b anulada; leigo fechou todas). H03.9 (19) e H04.1 (15) fechados (auditados; leigo fechou todas). H04.2 (39) e H04.3 (24) fechados (auditados; leigo fechou todas). H04.4 (26) fechado (auditado; leigo fechou todas); H04.5 (34) fechado (auditado; leigo fechou todas); H04.6 (21) e H04.7 (14) fechados (auditados; P0cecd7e4 anulada; leigo fechou todas); H04.8 lotes 1–2 fechados (30), lotes 3–4 e H04.9 no corretor; H05.1 e H05.2 no corretor.
 Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
--2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b, P570c434c, Pe42eec00, Pb1506373.
+-2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b, P570c434c, Pe42eec00, Pb1506373, P0238205b, P0cecd7e4, P5660bcdb, P2b636d46, Pfe4894eb.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -83,7 +83,16 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 - H03.3 (30/12): P7738d1b5 (Número da questão diferente do print: o lote diz "questão 49", o print mostra "39"); P1d0d3a3a (Número da questão diferente do print: o lote diz "questão 51", o print mostra "41"); P8f4c8b9e (Número da questão diferente do print: o lote diz "questão 53", o print mostra "43").
 
+- H03.5 a H03.7 (30/12): P4352f909 (Alternativa D termina com o número da página colado: "valorizar a ação de protag); P88af7158 (Alternativa C com hifenização de quebra de linha: "liber- tos"); Pa97a030a (O print traz "Questão 35"; o número no site é 85); P24d733ed (Alternativa E com OCR ruim ("XVil e XVilltornou") e texto de outra questão colad); Pfa0f1de0 (Código da prova colado no texto: "<UERR225001A06E3419>"); P9b82071a (Alternativas com restos de OCR do caderno: "()" e "( )" no início de A a E, ")" ); P87b53c3b (Hifenização do caderno colada nas alternativas: "agricul- tura" (A) e "escravi- ); Pa2a8a40c (Transcrição misturada com a questão vizinha (garrafa de água, palitos): o início); Pd57ac2bf (Tabela transcrita célula por célula, uma por linha (sem colunas); a questão apar); Pc3900118 (A legenda da imagem do caderno ("Bolsa de mandinga anexada ao processo da Inquis).
+
+- H03.5 (lotes 4–6) e H03.8 (30/12): P4479c526 (Alternativas com hifenização de quebra de linha colada: "devi- do", "A); P35859e30 (Enunciado com uma palavra por linha ("Quando/olhamos/para/as/atividade); P10e610b5 (Alternativa E termina com "Questão 05" colado (texto da prova seguinte); P852c8d24 (Alternativa D com hifenização colada: "caracterizou- se"); P3059d2cb (Texto começa com "Questão 29" e o código "<UERR225001A06E3419>"; alter); P9c49abe9 (Número "11" solto no meio do texto); P4710e411 (Número "19" solto no começo do texto); Pc9662f92 (Referência com marcas quebradas: "G**~~.~~ A escrita da história~~.~~*); P1bfb4b17 (Alternativa C quebrada em uma palavra por linha; texto começa com "Que); Pc3fc2b51 (Texto começa com "08. (URCA/2025.1)" e uma palavra por linha; hifeniza); P1f1ead42 (Número "25" solto no começo; trecho "sua/aquarela/\"Mercado/de/Escravo); P67db3874 (Número "47" no texto (a questão é a 57 no banco) e eixos do gráfico tr); P497c1019 (Alternativas com hifenização colada ("monopó- lio", "autoriza- do", "e); P211b8904 (Texto começa com "47." e a imagem de Debret não está descrita na trans); P2b123cac (Número "25" solto no começo do texto (a questão é a 105)); Pe86f6a27 (Alternativa B quebrada em uma palavra por linha; texto começa com "Que); Pfcf6493c (Texto começa com "20." colado); P547bfde3 ("Questão 29." no texto; trecho "África/onde/se/inicia/a/epopeia/de/Zam); P3478fd03 (Texto começa com "11. (URCA/2024.2)"; hifenização colada ("desta- cado); P71e8bb6a (Texto começa com "20." solto); P1821cbb0 (Comando com marcas misturadas "**__CORRETA__**"); Pbeb70eb7 (Número "13" solto no começo (a questão é a 53); hifenização colada ("m); P90f80efd ("Questão 38" no texto; nota de rodapé com "escrevendo e. 1660" (erro d); P72d3989f (Referência com marcas quebradas: "**CIDADE, Hermani (org.), ~~Padre Vi); P10921f4c (Texto começa com "20. (URCA/2023.1)"; hifenização colada ("im- plantad); Pacade06f (Duplicata de P5e323375: a mesma questão da Unitins 2025/1 em dois cade); P8d8f2397 (Transcrição do comando quebrada com uma palavra por linha ("Assinale /); Pa01c94e7 (Transcrição com uma palavra por linha ("Sobre\n\na\n\nmineração..."), ).
+
+- H03.9 a H04.2 (30/12): Pb1c95b28 (texto_da_prova com quebras de linha soltas no primeiro parágrafo (uma ); P8a4f5a5c (alternativa E termina com lixo de OCR: "... das províncias açucareiras); P77a2032b (afirmativa III com quebras de linha soltas ("planejada / com / meses /); P64ea0e18 (Alternativas B e D com hífen de quebra de linha colado: "repú- blica",); P7792a79f (Alternativa D termina com o número da página/questão colado: "continui); Pc4ce7e60 (Alternativa B com hífen de quebra de linha colado: "devi- do"); Pc5d21772 (Referência com negrito partido: "**História do B**rasil" (deveria ser ); P6abebe4a (Alternativas A, B, D e E com hífen de quebra de linha colado: "consti-).
+
+- H04.3 a H04.5 (30/12): Pafca298d (Transcrição: o começo da alternativa D ("Pedro I até a maioridade de s); P75103e07 (Transcrição das alternativas com lixo de leitura: A termina em ", . E").
+
 ## Para a coordenação
+- Questão duplicada no banco: Pacade06f (Unitins 2025/1, caderno 2, q19) e P5e323375 (caderno 1, q20) são a mesma questão (texto, alternativas, gabarito C e resolução iguais). Nada foi apagado; as duas foram revisadas.
 - P7636c995 (UEL 2024, H03.1, gabarito E): professor e auditor chegaram à E às cegas, mas a E traz detalhes que o mapa não confirma ("seis reduções", Tibagi); fica com alerta. Aluno leigo só fecha por eliminação (tentativa 2).
 - H01.7, aluno leigo sem acerto após 3 tentativas: Padf39945 e P41a80e47 (gabaritos discutíveis, já com alerta) e P36b72538 (afirmativa IV).
 - P39d662a6 (H01.4, gabarito D): aluno leigo sem acerto após 3 tentativas.
@@ -162,7 +171,25 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 
 - Pb1506373 (UERJ 2026 2º EQ q60, H03.5, oficial D): anulada pela SR-7 (30/12): os dois professores às cegas marcaram B.
 
+- P0238205b (UEG 2026/1 q32, H03.8, oficial B): anulada pela SR-7 (30/12): os dois professores às cegas marcaram E; o excerto não sustenta a B.
+
+- P0cecd7e4 (UVA 2024.1 q16, H04.7, oficial C): anulada pela SR-7 (30/12): dois de três professores às cegas marcaram A; a C erra ao dizer que os três aliados tiveram presidentes militares logo depois (o Brasil seguiu monarquia até 1889).
+
+- P5660bcdb (PUC-Rio 2025 G4 q53, H04.8, oficial E): anulada pela SR-7 (30/12): duas alternativas verdadeiras (A e E), apontadas pelos dois professores às cegas. Número no print: 43.
+
+- P2b636d46 (UERR 2023 q62, H05.2, oficial D): anulada pela SR-7 (30/12): nenhuma alternativa rigorosamente correta (a seringueira é sangrada, não derrubada); professores às cegas não chegaram à D com segurança.
+
+- Pfe4894eb (URCA 2023.1 q75, H05.2, oficial E): anulada pela SR-7 (30/12): B e E defensáveis; professores às cegas divididos (B e E).
+
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- P78151718 (Unespar 2025 G1 q38, H05.2, D): os dois professores às cegas marcaram D; a D fala em "valorização da moeda" e o texto de Celso Furtado, em depreciação cambial; alerta na resolução.
+
+- Pc4ce7e60 (Famerp 2023, H04.2, B): dois de três professores às cegas marcaram B com certeza alta (pico de 1829 e queda até 1831 no gráfico); fica sem ressalva maior.
+
+- Pe722b678 (URCA 2024.2 q65, H03.7, D): dois de três professores às cegas marcaram D; a afirmativa II erra o ano do Rio Grande do Norte (dezembro de 1633, não 1634), e a C seria defensável por isso; alerta na resolução.
+
+- P246b7251 (Mackenzie 2022/2 q52, H03.5, E): dois de três professores às cegas marcaram E; a própria E traz 22,5 milhões de escravizados, acima da estimativa atual (cerca de 12,5 milhões embarcados); alerta na resolução.
 
 - Pad1cae3c (UFT 2023/2 q17 da tarde, H07.7): só há gabarito preliminar (D); dois especialistas às cegas marcaram D → entra com o gabarito do Aprendice (`gabarito_aprendice` na resolução; aviso no site).
 

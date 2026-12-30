@@ -122,6 +122,6 @@ export const nota = (H, { k: m, pedacos, E }, { z = 1, extra = 0 } = {}) => {
   // a frase fica perto da parte de que fala; nas duas contas, no espaço livre de baixo, sem seta, para os números passarem; por isso ela diz de que parte é
   const longe = H < 300 && extra > 100, embaixo = m === 1 || m === 2 || m === 5 || (longe && m !== 4); // na janela baixa, em cima encostava no 16 do eixo
   const [x, y] = embaixo ? [larga + 14, Y(8) + (H < 300 ? 40 : 46 * k)] : [estreita + (longe ? 138 : 14), Y(16) + (H < 300 ? (longe ? 31 : 20) : baixa ? 27 : a1 + 4)];
-  const seta = m === 1 || m === 4 ? [[x - 4, longe ? y - 7 : y + salta - 11], [x - 18, longe ? y - 7 : y + salta - 9], [(m === 1 ? larga : estreita) - 10, Math.max(Y(h) + 6, m === 1 ? Y(7.6) : Y(15.6))]] : null;
+  const seta = m === 1 || m === 4 ? [[x - 4, longe ? y - 7 : y + salta - 11], [x - 18, longe ? y - 7 : y + salta - 9], [(m === 1 ? larga : estreita) - 10, Math.min(Math.max(Y(h) + 6, m === 1 ? Y(7.6) : Y(15.6)), longe && m === 4 ? Y(12) : 1e4)]] : null; // na janela baixa a seta vem de longe: não desce até o nome da base
   return aoLado(pedacos, { x, y, cor, seta, t1: a1, t2: a2, salta });
 };

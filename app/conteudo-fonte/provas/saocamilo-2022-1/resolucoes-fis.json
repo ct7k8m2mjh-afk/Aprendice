@@ -12,8 +12,8 @@
    "antes": {
     "texto": "A moto entra na área de frenagem a 50 m/s e para em 50 m, com desaceleração uniforme. Não há tempo nem aceleração no enunciado, mas com aceleração constante a velocidade média é a média entre a inicial e a final. Como a final é zero, a média é 25 m/s, e o tempo sai direto da distância.",
     "formulas": [
-     "no MUV: v média = (v₀ + v) ÷ 2",
-     "Δs = v média × t, logo t = Δs ÷ v média"
+     "no MUV: v_m = (v₀ + v)/2",
+     "Δs = v_m × t, logo t = Δs/v_m"
     ],
     "simbolos": [
      [
@@ -23,6 +23,10 @@
      [
       "v",
       "velocidade final, zero na parada"
+     ],
+     [
+      "v_m",
+      "velocidade média na frenagem"
      ],
      [
       "Δs",
@@ -39,41 +43,35 @@
     {
      "faz": "Anote os dados",
      "conta": "v₀: 50 m/s | v: 0 | Δs: 50 m",
-     "porque": "A parada total significa velocidade final zero; a desaceleração é uniforme, então vale o MUV.",
+     "porque": "v₀ é a velocidade inicial, v é a final (zero, porque a moto para) e Δs é a distância da frenagem.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a velocidade média",
-     "conta": "v média = (50 + 0)/2 → v média = 25 m/s",
-     "porque": "Com aceleração constante, a velocidade cai de modo uniforme, e a média é a metade do caminho entre 50 e 0.",
+     "conta": "v_m = (v₀ + v)/2 → v_m = (50 + 0)/2 → v_m = 25 m/s",
+     "porque": "Com desaceleração uniforme, a velocidade cai sempre no mesmo ritmo. Por isso a velocidade média (v_m) é a soma da inicial com a final, dividida por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o tempo",
-     "conta": "50 = 25 × t → t = 50/25 → t = 2,0 s",
-     "porque": "Distância é velocidade média vezes tempo; o 25 que multiplica o t passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "t = 2,0 s",
-     "porque": "O tempo da velocidade inicial até a parada total é 2,0 s, a alternativa B.",
+     "conta": "Δs = v_m × t → t = Δs/v_m → t = 50/25 → t = 2,0 s",
+     "porque": "Distância é velocidade média vezes tempo (t); o v_m, que multiplica o t, passa dividindo. Aqui o 50 é a distância, em metros, e o 25 é a média do passo anterior. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 2,0 s.",
-   "checagem": "Pela aceleração: Torricelli dá 0 = 50² − 2 × a × 50, logo a = 25 m/s². Perdendo 25 m/s a cada segundo, os 50 m/s acabam em 50 ÷ 25 = 2 s.",
+   "checagem": "Pela aceleração: Torricelli dá 0 = 50² − 2 × a × 50, logo a = 25 m/s². Perdendo 25 m/s a cada segundo, os 50 m/s acabam em 50/25 = 2 s.",
    "erradas": {
     "A": "2,5 s não confere: com velocidade média de 25 m/s, em 2,5 s a moto andaria 25 × 2,5 = 62,5 m, não 50 m.",
     "C": "Sai de tratar o movimento como uniforme: (50 m)/(50 m/s) = 1,0 s. A moto vai freando, então sua média é só 25 m/s.",
     "D": "3,5 s não confere: com média de 25 m/s, a moto andaria 25 × 3,5 = 87,5 m até parar, não 50 m.",
     "E": "3,0 s não confere: com média de 25 m/s, a moto andaria 25 × 3,0 = 75 m até parar, não 50 m."
    },
-   "armadilha": "Dividir 50 m por 50 m/s como se a velocidade fosse constante: na frenagem uniforme a média é a metade da inicial.",
+   "armadilha": "Dividir 50 m por 50 m/s, como se a velocidade não mudasse, dá 1,0 s e leva à C. Na frenagem uniforme até parar, a velocidade média é a metade da inicial: 25 m/s.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo para a moto ir de 50 m/s até parar em 50 m, com desaceleração uniforme.",
-    "chave": "No MUV até parar, v média = 50 ÷ 2 = 25 m/s; t = 50 ÷ 25 = 2 s.",
+    "chave": "No MUV até parar, v_m = 50/2 = 25 m/s; t = 50/25 = 2 s.",
     "cuidado": "Não usar 50 m/s como se fosse constante: ela vai caindo até zero."
    }
   },
@@ -85,20 +83,32 @@
   ],
   "quadro": [
    {
-    "linha": "v média = (50 + 0)/2",
+    "linha": "v₀: 50 m/s | v: 0 | Δs: 50 m",
+    "nota": "dados da frenagem"
+   },
+   {
+    "linha": "v_m = (v₀ + v)/2",
     "nota": "média entre a inicial e a final"
    },
    {
-    "linha": "v média = 25 m/s",
-    "nota": "resultado da média"
+    "linha": "v_m = (50 + 0)/2",
+    "nota": "na parada, v = 0"
    },
    {
-    "linha": "50 = 25 × t",
+    "linha": "v_m = 25 m/s",
+    "nota": "metade da inicial"
+   },
+   {
+    "linha": "Δs = v_m × t",
     "nota": "distância = média × tempo"
    },
    {
+    "linha": "t = Δs/v_m",
+    "nota": "a média passa dividindo"
+   },
+   {
     "linha": "t = 50/25",
-    "nota": "o 25 passa dividindo"
+    "nota": "metros sobre m/s"
    },
    {
     "linha": "t = 2,0 s",
@@ -117,6 +127,7 @@
    "lote": "fis-0079"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

@@ -201,3 +201,9 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - P5cea29bf (UFAM PSC 2020 – 3ª etapa q35, A): a I e a IV dependem da definição adotada; o alerta já explica.
 - P111d3092 (UFAM PSC 2021 – 3ª etapa q34, C)
 - P76e0b713 (UFJF PISM 2023 – Módulo III q14, C)
+
+## Questões que entraram no meio da revisão (30/12/2026, ordem do dono: "GARANTE QUE TODAS TERMINEM TODAS AS QUESTOES")
+Feito pela SR-4, no fluxo com auditor. 15 questões: 14 sem revisão (B01.4 a B05.6) e P5894717e (IME 2025 q35), que ganhou o gabarito do Aprendice: dois especialistas às cegas marcaram D, igual ao preliminar.
+Professor às cegas: todas as letras iguais à oficial. Aluno leigo (sonnet): todas certas só com a resolução. Auditor em cada resolução
+inteira e outro agente nas mudanças dele: nada a refazer. Tela, 47 questões das quatro matérias: 1440 claro e 1280 escuro, sem erro de console nem
+rolagem lateral; oito animações vistas do início ao fim. `falta.py` dá zero.
