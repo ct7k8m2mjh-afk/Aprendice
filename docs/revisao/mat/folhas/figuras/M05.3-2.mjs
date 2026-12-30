@@ -37,10 +37,10 @@ export const roteiro = {
     { fala: ['Entram {v} cm³', ' por minuto.'], luz: { aV: 1 } },
     // a torneira abre, a água cai, e só quando bate no fundo o nível começa a subir; depois que fecha, a superfície se acalma
     { fala: ['Parte larga:', { com: 't', t: ' sobe devagar.' }], luz: { a1: 1 }, move: { j: [{ ate: 1, em: CAI, reto: true }, { ate: 2, em: 0.4, reto: true, apos: ENCHE }], t: { ate: 4, em: ENCHE, reto: true, conta: 0.6, apos: CAI }, calma: [{ ate: 0, em: 0.3, apos: CAI }, { ate: 1, em: 0.7, apos: ENCHE - 0.2 }] } },
-    { fala: ['Quanto sobe?', { com: 'r1', t: ' {r1} cm por min.' }], luz: { aV: 1, a1: 1 }, move: { v1: { ...VAI, em: 1.8, conta: 0.3 }, d1: { ...VAI, em: 1.4, conta: 0.5, depois: 'v1' }, r1: { ate: 1, em: 0.4, depois: 'd1', conta: true } } },
+    { fala: ['Parte larga:', { com: 'r1', t: ' {r1} cm por min.' }], luz: { aV: 1, a1: 1 }, move: { v1: { ...VAI, em: 1.8, conta: 0.3 }, d1: { ...VAI, em: 1.4, conta: 0.5, depois: 'v1' }, r1: { ate: 1, em: 0.4, depois: 'd1', conta: true } } },
     { fala: ['Torneira fechada:', { com: 't', t: ' linha deitada.' }], luz: { m4: 1 }, move: { t: { ate: 6, em: SOBE, reto: true, conta: 0.8 } } },
     { fala: ['Parte estreita:', { com: 't', t: ' sobe rápido.' }], luz: { a2: 1 }, move: { j: [{ ate: 3, em: CAI, reto: true }, { ate: 4, em: 0.4, reto: true, apos: SOBE }], t: { ate: FIM, em: SOBE, reto: true, conta: 0.8, apos: CAI }, calma: [{ ate: 0, em: 0.3, apos: CAI }, { ate: 1, em: 0.7, apos: SOBE - 0.2 }] } },
-    { fala: ['Quanto sobe?', { com: 'r2', t: ' {r2} cm por min.' }], luz: { aV: 1, a2: 1 }, move: { v2: { ...VAI, em: 1.4, conta: 0.3 }, d2: { ...VAI, em: 1, conta: 0.5, depois: 'v2' }, r2: { ate: 1, em: 0.4, depois: 'd2', conta: true } } },
+    { fala: ['Parte estreita:', { com: 'r2', t: ' {r2} cm por min.' }], luz: { aV: 1, a2: 1 }, move: { v2: { ...VAI, em: 1.4, conta: 0.3 }, d2: { ...VAI, em: 1, conta: 0.5, depois: 'v2' }, r2: { ate: 1, em: 0.4, depois: 'd2', conta: true } } },
   ],
 };
 export const linha = monta(roteiro, numeros);
@@ -119,13 +119,13 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
 /** a frase dentro do desenho (nota.mjs), no lugar da linha do pé */
 export const frase = 'lado';
 /** largura de cada pedaço com 10 px de letra: no alto (Inter Tight 800) e no papel (Familjen 700) */
-const LARG = { alto: [[72.4, 50.2], [52.8, 62.1], [64.1, 59.5], [80.7, 58.6], [64.8, 53.8], [64.1, 59.5]], papel: [[70.4, 50.5], [52.7, 60.4], [60.8, 57], [79.2, 58.5], [63.1, 52.3], [60.8, 57]] };
+const LARG = { alto: [[72.4, 50.2], [52.8, 62.1], [52.8, 59.5], [80.7, 58.6], [64.8, 53.8], [64.8, 59.5]], papel: [[70.4, 50.5], [52.7, 60.4], [52.7, 57], [79.2, 58.5], [63.1, 52.3], [63.1, 57]] };
 /** `z` = quanto a folha encolhe a figura na tela: a letra cresce para nunca ficar com menos de 26 px à vista */
 export const nota = (H, { k: m, pedacos, E }, estilo = frase, { z = 1, extra = 0 } = {}) => {
   const { y0, ey, k, baixa } = medidas(H), { cx } = lugar(extra), Y = (v) => y0 - v * ey, cor = ['', 'sen', 'sen', '', 'cos', 'cos'][m], h = altura(E.t), larga = cx + (L + DX + VIDRO) * k, estreita = cx + (28 + DX + VIDRO) * k, min = Math.min(34, 26.2 / z), t1 = Math.max(26, min);
   if (estilo === 'alto') { const tam = Math.max(29, min); return noAlto(pedacos, { x: cx + 42, y: baixa ? 27 : 31, tam, w1: LARG.alto[m][0] * tam / 10, w2: LARG.alto[m][1] * tam / 10, cor }); }
   if (estilo === 'papel') { const f = LARG.papel[m].map((x) => x * t1 / 10); return noPapel(pedacos, baixa || t1 > 27 ? { x: 632 + extra / 2 - 9.6 * t1 / 2 * 1.53, y: 2, w: 14.7 * t1, h: 1.42 * t1, cor, tam: t1, fino: f } : { x: 516, y: 7, w: 232, h: 78, cor, tam: t1 }); }
-  // ao lado: a frase fica perto da parte de que fala; nas duas perguntas, no espaço livre de baixo, sem seta, para os números passarem
+  // ao lado: a frase fica perto da parte de que fala; nas duas contas, no espaço livre de baixo, sem seta, para os números passarem; por isso ela diz de que parte é
   const embaixo = m === 1 || m === 2 || m === 5, longe = H < 300 && extra > 100, a1 = Math.max(baixa ? 26 : 28, min), a2 = Math.max(baixa ? 29 : 33, min), salta = Math.max(H < 300 ? 27 : baixa ? 29 : 35, a2);
   const [x, y] = embaixo ? [larga + 14, Y(8) + (H < 300 ? 30 : 42 * k)] : [estreita + (longe ? 146 : 14), Y(16) + (H < 300 ? (longe ? 31 : 20) : baixa ? 27 : a1 + 4)];
   const seta = m === 1 || m === 4 ? [[x - 4, longe ? y - 7 : y + salta - 11], [x - 18, longe ? y - 7 : y + salta - 9], [(m === 1 ? larga : estreita) - 10, Math.max(Y(h) + 6, m === 1 ? Y(7.6) : Y(15.6))]] : null;
