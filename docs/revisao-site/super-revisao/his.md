@@ -17,7 +17,7 @@ Crítico de tela (`sonnet`) por conteúdo.
 
 CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18) fechados
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
-H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48, 4 lotes): professor e leigo em curso.
+H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 no corretor; H02.8 no professor; H02.9 no leigo.
 Depois: H02.6 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
 -2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
@@ -70,6 +70,8 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   questão ou fonte colados no fim da E); P6952446b, P3cdeb992, Pec6eec3b (hifenização de fim de linha); Pc43e047f
   (Unifor 2027 q39: conferir o fim da E no print; e o texto-base da própria prova cita o Brasil Escola como fonte, com
   nome e link: o CLAUDE.md proíbe o nome no site — decisão da coordenação/dono).
+
+- H02.6 (30/12): Pb3cbd71c (texto_da_prova é OCR ilegível da imagem (letras soltas antes da legenda); o print está correto); Pf5419ff3 (alternativa D quebrada em uma palavra por linha na transcrição ("meditação, / que / propõe ...")); P012a65d7 (alternativa E com lixo de OCR no fim: "aumento do poder religioso. p ç p ,"); P60b96ab8 (Alternativa E termina com "Questão 29" colado (número da questão do rodapé)); P7eb9dc77 (Alternativa D com hifenização de quebra de linha: "Anti- guidade"); Pa422edc5 (Comando perdeu as lacunas: "é o , caracterizado pela ." (no print há espaços em branco a preencher)); P5d3ce9ce (Sem campo de alternativas: as sequências A–E ("A V – V – V." ...) estão coladas no fim do texto da prova; o qu).
 
 ## Para a coordenação
 - H01.7, aluno leigo sem acerto após 3 tentativas: Padf39945 e P41a80e47 (gabaritos discutíveis, já com alerta) e P36b72538 (afirmativa IV).
