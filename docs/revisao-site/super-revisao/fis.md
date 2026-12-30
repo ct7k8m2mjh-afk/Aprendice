@@ -208,6 +208,9 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - **Gabarito com ressalva** (F11.6): P4de453e6 (Unemat 2022/2; oficial A) só fecha lendo "reduzida de um terço" como "a um terço"; ao pé da letra
   nenhuma alternativa serve (1,5P); o 2º professor também marcou A. Pc292916a (Unesp 2021; oficial B): o dígito vermelho do medidor
   poderia ser décimo (daria E), mas o visor não tem vírgula; o 2º professor marcou B. As duas leituras estão ditas nos passos.
+- **Gabarito com ressalva** (redação ruim da banca; dois professores às cegas marcaram a mesma letra): P78bfe63d (ufrr-2022 q36; oficial D), "carga total" com
+  unidade impressa errada nas alternativas; P32811ab0 (mackenzie-2026-3 q22; oficial C), norte magnético × norte geográfico;
+  P35c39459 (uel-2020 q54; oficial D), a 1ª afirmativa pode ser lida como falando da Terra.
 - **Transcrição** (F09.5; prints certos): alternativas vazias em Pb89e7458 (UEL 2020, com "22 / 27" na E) e Pc7435958 (ITA 2022, com
   resto da questão vizinha no fim); número de página grudado em P3d68b43c (UERJ 2022, D "12 36", e "66 5 cm" por 66/5 cm);
   sinais ilegíveis em P3d95b694 (UFPR 2025); frações quebradas em P2afa80e2 (UFAM 2026, B a D) e Pf55764d7 (Famerp 2024, A e E);
