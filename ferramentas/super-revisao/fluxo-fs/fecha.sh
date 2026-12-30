@@ -13,7 +13,7 @@ if isinstance(d,dict): d.pop('proibidas',None); open(p,'w').write(json.dumps(d,e
 git add app/conteudo-fonte/provas/*/resolucoes*.json docs/revisao-site/super-revisao/fs-achados.jsonl docs/revisao-site/super-revisao/fs-revisadas.json docs/revisao-site/super-revisao/fs.md ferramentas/super-revisao/fluxo-fs
 git commit -q -m "$M
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01Tq253VSZv2j66AZtsJD6G1"
 for i in 1 2 3 4 5 6; do git pull -q --rebase origin app-prototipo-completo 2>/dev/null && git push -q -u origin app-prototipo-completo 2>/dev/null && { echo ENVIADO; break; }; [ -d .git/rebase-merge ] && git rebase --abort; sleep $((2+i*3)); done
 git log --oneline -1
