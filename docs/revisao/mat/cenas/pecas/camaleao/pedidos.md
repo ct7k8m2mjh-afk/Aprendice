@@ -15,5 +15,5 @@ pescoço que fica escondido, engrossa o contorno e faz o fio claro do tema escur
    pernas. Gasto: 1 imagem, 2 créditos.
 
 `camaleao-anda.py` tira a linha que sobrou na barriga e solta cauda, corpo, cabeça e mandíbula em três peles: verde (os dois juntos), azul (o
-carro azul) e laranja (o carro laranja). As pernas são riscadas por `figuras/camaleao-anda.mjs`, com quadril e joelho: o pé que pisou não
+carro azul) e laranja (o carro laranja). As pernas são riscadas por `figuras/camaleao.mjs`, com quadril e joelho: o pé que pisou não
 escorrega. A língua (`linguaPor`) faz curva para passar pelos vãos entre os números.

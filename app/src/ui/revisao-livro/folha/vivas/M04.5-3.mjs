@@ -2,7 +2,7 @@
  * QUEM EXPLICA É O CAMALEÃO, DE DENTRO DO DESENHO (dono, 30/12/2026: "Eu quero que o camaleao explique", "estudar forma de colocar no mapa
  * explicando de forma natural e original do app"). Ele anda na régua dos 300 km, embaixo da estrada: na 1.ª hora acompanha o carro azul e
  * fica azul; atravessa até o laranja, fica laranja, pega o 90 e volta com o carro na 2.ª; para no ponto do encontro. O 300, o 60, o 90 e o
- * 150 vão para a conta na língua dele, pelos vãos: nem ela nem o número passam por cima de outro número. Verde é quando fala dos dois juntos. Um olho segue o número; o outro, o aluno (camaleao-anda.mjs, fala.mjs).
+ * 150 vão para a conta na língua dele, pelos vãos: nem ela nem o número passam por cima de outro número. Verde é quando fala dos dois juntos. Um olho segue o número; o outro, o aluno (camaleao.mjs, fala.mjs).
  * Dois carros vão um ao encontro do outro: 300 km, a 60 e a 90 km/h. A frente do carro é o lugar dele: a faixa dos 300 km, embaixo da
  * estrada, está na mesma escala e se pinta até onde cada carro chegou. O ponteiro grande do relógio dá uma volta por hora. Primeiro eles se
  * encontram; depois a equação do Exemplo da página é montada e resolvida, linha por linha, com os números que saem do desenho, e fica na
@@ -16,7 +16,7 @@ import { some, seg, ret, deixa, esquinas } from './ferramentas.mjs';
 import { letras, nota2, rot, conta, caixa, anda as voa } from './escala.mjs';
 import { ilustra } from './ilustra.mjs';
 import { largura } from './nota.mjs';
-import { camaleao, boca, lado, linguaPor, pecas as doBicho } from './camaleao-anda.mjs';
+import { camaleao, boca, lado, linguaPor, levando, junto, noAr, envolve, SAI, SOLTA, pecas as doBicho } from './camaleao.mjs';
 import { comVoz, dito, falando, balao } from './fala.mjs';
 import { monta } from './tempo.mjs';
 export const cena = 'M04.5-3';
@@ -39,7 +39,7 @@ const L21 = { 0: 0.6553, 1: 0.3994, 2: 0.5972, 3: 0.627, 5: 0.6138, 6: 0.6299, 8
 const EX = (C) => 56 + C * 4.1, ACABA = (C) => EX(C) + C * 2.1;
 
 /** o número que sai volta ao lugar dele só quando a cópia já está longe */
-const volta = (p) => (p <= 0 || p >= 1 ? 1 : lim((p - 0.6) / 0.25)), caixaDe = ([x, y, w, h]) => ret(n1(x - w / 2), n1(y - h / 2), n1(w), n1(h), 'f-vez', 4);
+const volta = (p) => (p <= 0 || p >= 1 ? 1 : lim((p - 0.6) / 0.25));
 /** ao se virar ele gira em volta do nariz: a cauda corre mais que o resto; e a língua, só ela, dispara */
 export const rapido = 28;
 const VOLTA = { reto: true, conta: 0.3 }, VIRA = { em: 0.75, conta: 0.05 }, LEVA = { reto: true, conta: 0.15 };
@@ -57,12 +57,8 @@ export const roteiro = {
   ],
 };
 /** a cor diz de quem ele fala: azul, o carro azul; laranja, o laranja; verde, os dois juntos. A pele muda devagar, junto com a fala */
-const tinge = (L) => {
-  const agora = { az: 0, la: 0 }, t = (k, nome) => L.M[k].trilhas.find((x) => x.nome === nome), plano = [[], [['az', 1, 0, 0.5]], [['az', 0, 0.1, 0.8], ['la', 1, 0.1, 0.8]], [['la', 0, 0, 0.5]], [['az', 1, 0, 0.5], ['az', 0, t(4, 'voz').b + 0.3, t(4, 'voz').b + 0.8], ['la', 1, t(4, 'voz').b + 0.3, t(4, 'voz').b + 0.8]], [['la', 0, 0, 0.5]], [], [['az', 1, 0.1, 0.6], ['az', 0, t(7, 'c2').a - 0.1, t(7, 'c2').a + 0.4], ['la', 1, t(7, 'c2').a - 0.1, t(7, 'c2').a + 0.4], ['la', 0, t(7, 's2').b + 0.8, t(7, 's2').b + 1.3]]];
-  L.M.forEach((m, k) => { m.antes = { ...m.antes, ...agora }; for (const [nome, para, a, b] of plano[k]) { m.trilhas.push({ nome, de: agora[nome], para, a, b, luz: true }); agora[nome] = para; } m.depois = { ...m.depois, ...agora }; });
-  L.fim = { ...L.fim, ...agora }; return L;
-};
-export const linha = tinge(comVoz(monta(roteiro, numeros), []));
+const PELE = [() => [], () => [['az', 1, 0, 0.5]], () => [['az', 0, 0.1, 0.8], ['la', 1, 0.1, 0.8]], () => [['la', 0, 0, 0.5]], (t) => [['az', 1, 0, 0.5], ['az', 0, t('voz').b + 0.3, t('voz').b + 0.8], ['la', 1, t('voz').b + 0.3, t('voz').b + 0.8]], () => [['la', 0, 0, 0.5]], () => [], (t) => [['az', 1, 0.1, 0.6], ['az', 0, t('c2').a - 0.1, t('c2').a + 0.4], ['la', 1, t('c2').a - 0.1, t('c2').a + 0.4], ['la', 0, t('s2').b + 0.8, t('s2').b + 1.3]]];
+export const linha = junto(comVoz(monta(roteiro, numeros)), (m, k) => PELE[k]((nome) => m.trilhas.find((x) => x.nome === nome)));
 
 /** a hora de estrada: 30% do tempo acelerando, 28% na mesma velocidade, 30% freando; no resto o carro já parou e a carroceria assenta */
 const AC = 0.3, FR = 0.3, FIM = 0.88, area = (s) => s ** 3 - s ** 4 / 2, PICO = 1 / (FIM - (AC + FR) / 2);
@@ -87,10 +83,6 @@ const RX = 490, RY = (H) => (H < 330 ? 55 : 58);
 const PASSO_KM = 20;
 export const km = (E) => V1 * anda(E.t1) + (D - V2 - V1) * E.n2 - V2 * anda(E.t2);
 export const pose = (H, E) => { const { BAR, Z } = medidas(H), c = (V1 * anda(E.t1) + (D - V2 - V1) * E.n2 + V2 * anda(E.t2)) / PASSO_KM; return { x: X(km(E)), y: BAR, s: Z, k: lado(E.vira), c, passo: PASSO_KM * KM, az: E.az, la: E.la, /* no começo a cauda cai na ponta da régua; quando ele anda, ela sobe e equilibra */ cauda: 8 + 49 * lim((E.t1 + E.n2) * 1.4 - 0.2) }; };
-/** o número na língua: ela sai, gruda, leva (`v` de 0 a 1 é o caminho do número) e volta para a boca */
-const SAI = 0.12, SOLTA = 0.88, noAr = (p) => lim((p - SAI) / (SOLTA - SAI)), estica = (p) => (p <= 0 || p >= 1 ? 0 : p < SAI ? p / SAI : p > SOLTA ? (1 - p) / (1 - SOLTA) : 1);
-const envolve = (p) => { const q = lim(Math.min(p, 1 - p) / 0.14); return q * q * (3 - 2 * q); };
-
 export const desenho = (H, E = linha.fim) => {
   const { R, CA, LA, BAR, KMS, L1, L2, L3, Z } = medidas(H), { R: T, C, M: TM } = letras(H), ESP = T * 0.2, t = anda(E.t1) + anda(E.t2), pe = E.t2 > 0 ? E.t2 : E.t1, [a, b] = lugar(t).map(X), CH = R - 31;
   let f = '', o = '', n = '', v = ''; const V = { v3: noAr(E.v3), p1: noAr(E.p1), p2: noAr(E.p2 * SOLTA), q2: E.q2 > 0 ? noAr(SAI + E.q2 * (1 - SAI)) : 0, v300: noAr(E.v300), v150: noAr(E.v150) }, NOVE = V.p2 >= 1 ? 0.5 + V.q2 / 2 : V.p2 / 2;
@@ -141,10 +133,8 @@ export const desenho = (H, E = linha.fim) => {
   const B = pose(H, E), quem = Math.max(...['v3', 'p1', 'p2', 'q2', 'v300', 'v150'].map((x) => envolve(E[x]))), cabeca = 13 * quem; B.cabeca = cabeca;
   const b0 = boca(B), segura = { x: b0[0] + 21 * B.k, y: b0[1] + 9, l: 'm', T }, L300 = M(x300, L2), F3 = M(FX, L3 - C * 0.5), F1 = M(FX, L3 + C * 0.5), fundo = Math.min(L2 + C * 1.05, H - 1);
   // `via` = por onde a língua passa da boca até o número (os vãos entre os nomes); a ponta gruda na beirada dele, do lado de onde ela chega
-  let alvo = null; const leva = (p, a, z, s, op, via = () => [], raio = 14) => { if (p <= 0 || p >= 1) return; const q = noAr(p), Tq = a.T + (z.T - a.T) * q, larga = larg(s, Tq) * mix(1, 0.78, q) + mix(7, 1.5, q); let svg = voa(q, a, z, s, op); const r = /<rect[^>]*x="([-\d.]+)" y="([-\d.]+)" width="([-\d.]+)" height="([-\d.]+)"/.exec(svg), k = r ? r.slice(1).map(Number) : null, tam = q >= 1 ? z.T : a.T, pt = q >= 1 ? z : a, c = k ? [k[0] + k[2] / 2, k[1] + k[3] / 2, Math.max(k[2], larga), Math.max(k[3], Tq)] : [pt.x + (q >= 1 ? z.dx || 0 : 0), pt.y - tam * 0.34, larga, tam];
-    // a caixinha cobre o número inteiro, em cima do papel: ele se lê até quando passa pela régua
-    if (k) { const cx = caixaDe(c); svg = svg.replace(/<rect[^>]*\/>/, cx.replace('class="f-vez"', 'style="fill:var(--folha)"') + cx); }
-    const meio = via(c), u = meio.length ? meio[meio.length - 1] : b0, dx = u[0] - c[0], dy = u[1] - c[1], e = Math.min(1, 1 / Math.max(Math.abs(dx) / (c[2] / 2 + 4), Math.abs(dy) / (c[3] / 2 + 4))); v += svg; alvo = { onde: c, pts: [b0, ...meio, [c[0] + dx * e, c[1] + dy * e]], sai: estica(p), raio }; };
+  let alvo = null; const leva = (p, a, z, s, op, via, raio) => { if (p <= 0 || p >= 1) return; const q = noAr(p), Tq = a.T + (z.T - a.T) * q, larga = larg(s, Tq) * mix(1, 0.78, q) + mix(7, 1.5, q), pt = q >= 1 ? z : a, tam = pt.T;
+    alvo = levando(p, voa(q, a, z, s, op), [pt.x + (q >= 1 ? z.dx || 0 : 0), pt.y - tam * 0.34, larga, tam], [larga, Tq], b0, via); alvo.raio = raio; v += alvo.svg; };
   // os vãos: por cima da régua até a ponta dela; por baixo dos dois "60 km"; ao lado do "= 300"; e por baixo da 2.ª linha
   const PONTA = x90 - 10, desce = Math.min(b0[0] - 8, X(V1 * 2) - 6), BAIXO = KMS + (L1 - KMS - C * 0.72) / 2 + 2, LADO = (x300 + W(D) / 2 + TX) / 2 + 2;
   leva(E.v3, { x: x3, y: KMS, l: 'm', T }, M(x300, L1), D, { sai: [-40, 6], chega: [50, -4] }, () => [[b0[0] + 9, BAR + 8]]);
