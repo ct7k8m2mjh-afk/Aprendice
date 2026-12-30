@@ -113,6 +113,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P881983dc (UECE 2020.2 – 2ª fase q151, oficial A): a oficial A exige como verdadeira a 2ª afirmativa (Njoya teria evitado que Bamun sucumbisse aos britânicos), mas os britânicos tomaram Fumban em dezembro de 1915; o trecho da prova não permite julgar as afirmativas, e os dois professores se dividiram entre A e C.
 - Pe49c4e55 (UEG 2025/2 q40, oficial E): os dois professores marcaram D, não a oficial E: o Concílio de Niceia (325) não criou a Igreja nem marca o seu início histórico, que é anterior.
 
+- P4837704b (PUCPR Medicina 2024/1 q47, oficial D): anulada pela SR-7 (30/12): a D exige a III verdadeira ("a partir do século XVI"), mas a transmissão da medicina islâmica ao Ocidente começou nos séculos XI e XII; dois de três professores às cegas marcaram B.
+
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
 - P03b7cbfa (FMJ 2023 q31, E)
@@ -133,4 +135,5 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - P93ea5ea1 (UFRR 2025 q47, C)
 - P8bc6ca9b (UFT 2022/2 q33, C)
 - Pcca4a29f (URCA 2023.2 q62, C)
+- H02.3 (SR-7, 30/12; dois professores às cegas na letra oficial): Pf3010891 (UECE 2023.1 q28, B), P81b78b91 (Acafe 2023 q55, D; o enunciado põe a ocupação árabe da Península Ibérica no século VII, foi em 711, alerta), P65e0aa02 (UDESC 2026.2 q82, D; a D exagera o "amplo apoio popular" à iconoclastia, alerta), P313991d1 (UEMA 2021 q14, E), Pb661d6e4 (UEG 2025/1 q43, C; o mapa não se liga à resposta).
 - P78151718 (Unespar 2025 q38, D)
