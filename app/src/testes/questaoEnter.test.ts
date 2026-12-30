@@ -119,11 +119,13 @@ describe('Enter na correção passa as partes antes da próxima questão', () =>
     act(() => { (t.el.querySelectorAll('[role="radio"]')[0] as HTMLElement).click(); });
     act(() => t.el.querySelector<HTMLButtonElement>('.btn-conf')!.click());
     relogio += 120;
-    act(() => [...t.el.querySelectorAll<HTMLElement>('.pg-pe .btn')].pop()!.click());
-    act(() => t.el.querySelector<HTMLElement>('.q-cartao .btn-conf')!.click());
+    // o navegador conta os cliques: o segundo de um clique duplo chega com detail 2, mesmo que o botão embaixo dele já seja outro
+    const clica = (b: HTMLElement, detail: number) => act(() => { b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail })); });
+    const proxima = () => t.el.querySelector<HTMLElement>('.q-cartao .btn-conf')!;
+    clica([...t.el.querySelectorAll<HTMLElement>('.pg-pe .btn')].pop()!, 2);
+    clica(proxima(), 2);
     expect([onde, t.parte()]).toEqual(['/m/mat/q/PQ1', 'Parte 1 de 4']);
-    relogio += 600;
-    act(() => t.el.querySelector<HTMLElement>('.q-cartao .btn-conf')!.click());
+    clica(proxima(), 1); // um clique novo, mesmo rápido, vale
     expect(onde).toBe('/m/mat/q/PQ2');
   });
   it('Enter segurado com o foco no botão do painel, ou no da próxima questão, não passa nada', async () => {

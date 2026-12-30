@@ -357,7 +357,7 @@ export function QuestaoTela() {
         </div>
       ) : (
         // clique duplo em "Confirmar" (30/12/2026): o segundo clique caía no botão que nasce no mesmo lugar e pulava a correção
-        <div onClickCapture={(ev) => { if (revelado && Date.now() - reveladoEm.current < 500) { ev.stopPropagation(); ev.preventDefault(); } }}
+        <div onClickCapture={(ev) => { if (ev.detail > 1 && revelado && Date.now() - reveladoEm.current < 900) { ev.stopPropagation(); ev.preventDefault(); } }}
           className={'q-grade' + (altTexto ? ' em-texto' : '') + (altsLongas ? ' alts-longas' : '') + (revelado ? ' respondida' : '')}>
           <article className="folha q-cartao">
             <EnunciadoQuestao m={m} q={q} fonteEmBaixo={altTexto} semPergunta={respNoPainel && perguntaAoLado}
