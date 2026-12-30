@@ -6,6 +6,7 @@
 import type { MateriaId, Questao } from '../dados/tipos';
 import type { EstadoMateria, MarcoPlano, PlanoEstudos } from '../estado/tipos';
 import { iniDia } from './revisao';
+import { feita as questaoFeita, respostas } from './respostas';
 import { filtraTema, type RegiaoId } from './regiao';
 import { minutosDe } from './hoje';
 import { MATERIAS } from '../dados/materias';
@@ -112,7 +113,7 @@ export interface TarefaTema {
  */
 export function tarefaDoTema(subs: string[], questoesDe: (sub: string) => QuestaoLeve[], s: EstadoMateria | undefined, conj: Set<RegiaoId> | null, segPorQuestao: number, marco?: MarcoPlano): TarefaTema {
   const ft = filtraTema(subs, questoesDe, conj);
-  const feita = (id: string) => !!s?.q[id]?.tent.length;
+  const feita = (id: string) => questaoFeita(s?.q[id]);
   let alvo: string | null = null, primeira: string | null = null, porFazer = 0;
   for (const sub of subs) {
     const l = ft.porSub.get(sub)?.l || [];
@@ -123,7 +124,7 @@ export function tarefaDoTema(subs: string[], questoesDe: (sub: string) => Questa
   const sessao = Math.min(QUESTOES_POR_TEMA, porFazer || total);
   // respondidas desde que o tema entrou no plano (em qualquer região: o que vale é ter estudado o tema)
   let respondidas = 0;
-  if (marco && s) for (const sub of subs) for (const q of questoesDe(sub)) if (s.q[q.id]?.tent.some((t) => t.ts >= marco.t)) respondidas++;
+  if (marco && s) for (const sub of subs) for (const q of questoesDe(sub)) if (respostas(s.q[q.id]).some((t) => t.ts >= marco.t)) respondidas++;
   // com o tema já no plano, a sessão é a de quando ele entrou e o cartão mostra o que falta dela
   const questoes = marco && marco.n > 0 ? (respondidas >= marco.n ? marco.n : Math.max(1, Math.min(marco.n - respondidas, porFazer || marco.n))) : sessao;
   return { destino: alvo || primeira, questoes, minutos: questoes ? minutosDe(questoes, segPorQuestao) : 0, porFazer, sessao, respondidas };

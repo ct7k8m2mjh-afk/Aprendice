@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { MateriaCarregada } from '../dados/conteudo';
 import type { EstadoMateria } from '../estado/tipos';
 import { DIA, iniDia } from '../logica/revisao';
+import { respostas } from '../logica/respostas';
 
 /** "Meu progresso" da matéria (pedido do dono, 06/11/2026): não é botão, só mostra. Sem o total de questões da matéria
  *  (CLAUDE.md: quantidade de questões só nos conteúdos; revisão de 19/11/2026, item 4): o que o aluno já resolveu.
@@ -28,13 +29,13 @@ export function ProgressoMateria({ mc, s, agora = Date.now() }: { mc: MateriaCar
   const iniSemana = hoje - dow * DIA;
   let semana = 0;
   for (const q of mc.banco) {
-    const eq = s.q[q.id];
-    if (!eq?.tent.length) continue;
+    const resp = respostas(s.q[q.id]);
+    if (!resp.length) continue;
     feitas++;
-    if (eq.tent[eq.tent.length - 1].ok) acertos++;
+    if (resp[resp.length - 1].ok) acertos++;
     const k = NIVEIS.findIndex((n) => q.dif >= n.de && q.dif <= n.ate);
     if (k >= 0) porNivel[k]++;
-    for (const t of eq.tent) {
+    for (const t of resp) {
       seg += t.seg || 0;
       if (t.ts >= iniSemana) semana++;
       const i = Math.round((iniDia(t.ts) - dias[0].d) / DIA);
