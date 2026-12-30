@@ -75,19 +75,19 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F10.6 | 37 | 279 | 279 | 37 | 0 de 37 (1ª); 2ª: letras certas em todas, 36 de 37 só com a resolução; 1 teve 3ª correção | todas conferem |
 | F11.1 | 22 | 171 | 170 | 22 | 13 de 22 (1ª); 2ª: letras certas em todas, 7 de 9 só com a resolução; 1 teve 3ª correção | todas conferem |
 | F11.3 | 45 | 297 | 292 | 45 | 23 de 45 (1ª); 2ª: letras certas em todas, 19 de 22 só com a resolução; o que resta é nome escondido pela ferramenta, constante conhecida ou nível ITA | todas conferem |
-| F11.2 | 73 | 528 | 525 | 73 | 14 de 73 (1ª); 2ª: letras certas em todas, 35 de 59 só com a resolução; 23 tiveram 3ª correção | P10f927ec (UFAM 2023, E) discutível, o dono decide; as demais conferem |
+| F11.2 | 73 | 528 | 525 | 73 | 14 de 73 (1ª); 2ª: letras certas em todas, 35 de 59 só com a resolução; 23 tiveram 3ª correção | P10f927ec (UFAM 2023, E) anulada pelo Aprendice (dono, 30/12/2026); as demais conferem |
 | F10.7 | 21 | 145 | 145 | 21 | 12 de 21 (1ª); 2ª: letras certas em todas, 8 de 9 só com a resolução; 1 teve 3ª correção | todas conferem |
 | F10.8 | 36 | 258 | 258 | 36 | 4 de 36 (1ª); 2ª: letras certas em todas, 32 de 32 só com a resolução | todas conferem; Pbd5ed9e7 (UFJF 2020, E) confirmado por 2 professores |
-| F11.4 | 61 | 397 | 396 | 61 | 24 de 61 (1ª); 2ª: letras certas em todas, 30 de 37 só com a resolução; 7 tiveram 3ª correção | P98399e41 (UDESC 2024.2, C) suspeito, o dono decide; as demais conferem |
+| F11.4 | 61 | 397 | 396 | 61 | 24 de 61 (1ª); 2ª: letras certas em todas, 30 de 37 só com a resolução; 7 tiveram 3ª correção | P98399e41 (UDESC 2024.2, C) anulada pelo Aprendice (dono, 30/12/2026); as demais conferem |
 | F11.6 | 90 | 570 | 564 | 90 | 26 de 90 (1ª); 2ª: letras certas em todas, 61 de 64 só com a resolução; 3 tiveram 3ª correção | todas conferem; P4de453e6 e Pc292916a com ressalva |
 | F11.7 | 36 | 232 | 230 | 36 | 12 de 36 (1ª); 2ª: letras certas em todas, 21 de 24 só com a resolução; 2 tiveram 3ª correção | todas conferem; P475c2bc7 (UPE 2022) com print cortado, urgente |
 | F11.8 | 12 | 69 | 68 | 12 | 9 de 12 (1ª); 2ª: letras certas em todas, 2 de 3 só com a resolução | todas conferem |
 | F11.5 | 86 | 504 | 502 | 86 | 4 de 86 (1ª); 2ª: letras certas em todas, 78 de 82 só com a resolução; exceção: P8b03c753, letra errada também na 2ª, passo reescrito (3ª tentativa pedida); 4 tiveram 3ª correção | todas conferem |
 | F11.9 | 35 | 242 | 241 | 35 | 8 de 35 (1ª); 2ª: letras certas em todas, 26 de 27 só com a resolução | todas conferem; P78bfe63d (UFRR 2022, D) com ressalva |
 | F12.1 | 22 | 127 | 127 | 22 | 16 de 22 (1ª); 2ª: letras certas em todas, 6 de 6 só com a resolução; 1 pegadinha corrigida | todas conferem; P32811ab0 e P35c39459 com ressalva |
-| F12.4 | 46 | 304 | 301 | 46 | 21 de 46 (1ª); 2ª: letras certas em todas, 22 de 25 só com a resolução; o que resta está explicado no passo | Pd9c1dfbd (UFSM, C) discutível, o dono decide; Pd1159c8b com ressalva; as demais conferem |
-| F12.2 | 64 | 455 | 450 | 64 | 0 de 64 (1ª); 2ª: letras certas em todas, 55 de 64 só com a resolução; P42817189 só acertou na 3ª tentativa; 6 tiveram 3ª correção | P37b733c8 (UEA 2021, E) suspeito, o dono decide; P2c788e44 com dados só no cabeçalho; as demais conferem |
-| F12.3 | 27 | 192 | 190 | 27 | 5 de 27 (1ª); 2ª: letras certas em todas, 20 de 22 só com a resolução; 2 tiveram 3ª correção | P18fe5b0f (UECE 2022, D) discutível, o dono decide; Pbeca3447 com ressalva; as demais conferem |
+| F12.4 | 46 | 304 | 301 | 46 | 21 de 46 (1ª); 2ª: letras certas em todas, 22 de 25 só com a resolução; o que resta está explicado no passo | Pd9c1dfbd (UFSM, C) anulada pelo Aprendice (dono, 30/12/2026); Pd1159c8b com ressalva; as demais conferem |
+| F12.2 | 64 | 455 | 450 | 64 | 0 de 64 (1ª); 2ª: letras certas em todas, 55 de 64 só com a resolução; P42817189 só acertou na 3ª tentativa; 6 tiveram 3ª correção | P37b733c8 (UEA 2021, E) anulada pelo Aprendice (dono, 30/12/2026); P2c788e44 com dados só no cabeçalho; as demais conferem |
+| F12.3 | 27 | 192 | 190 | 27 | 5 de 27 (1ª); 2ª: letras certas em todas, 20 de 22 só com a resolução; 2 tiveram 3ª correção | P18fe5b0f (UECE 2022, D) anulada pelo Aprendice (dono, 30/12/2026); Pbeca3447 com ressalva; as demais conferem |
 | F12.5 | 3 | 24 | 23 | 3 | 0 de 3 (1ª); 2ª: letras certas em todas, 2 de 3 só com a resolução; 1 teve 3ª correção | todas conferem |
 
 ## Para a coordenação
@@ -123,21 +123,21 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - **Gabarito conferido** Pca5f62a3 (UEA 2027 Exatas q16, F08.3; oficial B): dois professores marcaram E às cegas e, revendo, B é a mais correta: calor
   específico e calor latente são do material; a capacidade térmica (m × c) é do corpo. A letra vem do PDF de gabarito da Vunesp.
 - **Gabarito com ressalva** P210886d9 (PUC Minas 2022/2 q27, F08.3; D): "a ebulição é um processo de resfriamento" só vale para o líquido que fica; dois professores: D.
-- **GABARITO CONTESTADO, O DONO DECIDE** P215e58ff (UFRR 2024 q32, F08.4; gravado A, do edital definitivo 90/23): dois professores, sozinhos, chegam à B.
+- **GABARITO CONTESTADO: ANULADA PELO APRENDICE (dono, 30/12/2026)** P215e58ff (UFRR 2024 q32, F08.4; gravado A, do edital definitivo 90/23): dois professores, sozinhos, chegam à B.
   A frase de Carla (variação de temperatura inversa ao calor específico) é falsa nesse experimento: água e recipiente partem juntos de 80 °C,
   variam o mesmo tanto e têm calores específicos diferentes. Só valeria com calor e massa iguais. Uma resolução publicada também indica B e
   registra que o preliminar da banca é A (visto só no resumo da busca: ricardobastos.com.br). Conferir a letra da 32 no PDF do definitivo
   (site bloqueado aqui). A letra não foi mudada; a explicação diz em que leitura a banca aceitou a frase.
   Mesmo com o aviso, o aluno leigo marcou B na 2ª tentativa: sem justificativa física para a A, o texto não leva à letra oficial. Pela regra de 13 e 19/11/2026,
   é candidata a "Questão indisponível" ou "anulada pelo Aprendice" (listas em `app/conteudo-fonte/`); não entrei nas listas: cada caso é decisão do dono.
-- **GABARITO CONTESTADO, O DONO DECIDE** P78bf7103 (Unicamp Indígena 2022 q19, F08.5; oficial D, acima da vela por condução): dois professores, sozinhos,
+- **GABARITO CONTESTADO: ANULADA PELO APRENDICE (dono, 30/12/2026)** P78bf7103 (Unicamp Indígena 2022 q19, F08.5; oficial D, acima da vela por condução): dois professores, sozinhos,
   chegam à A (acima, por convecção), com certeza alta: ar quente que sobe é convecção, e o ar conduz mal. A D acerta a posição e erra o processo; só
   valeria para um objeto encostado na chama, que o enunciado não cita. Não achamos errata (site da Comvest bloqueado aqui). Mesma candidata a
   "Questão indisponível" ou "anulada pelo Aprendice". A letra não foi mudada; o texto avisa o aluno. O aluno leigo, com esse texto, marcou A na 2ª tentativa.
 - **Gabarito com ressalva** P7af99cc3 (Acafe 2025 Inverno q35, F08.5; oficial C): a V (soro frio, convecção) é discutível e se choca com a IV; o 1º
   professor marcou C, com certeza média, e o 2º, D, com certeza baixa a média. A C vale lendo a V só como a troca no contato.
 - **Gabarito com ressalva** P1fe9a918 (URCA 2025.1 q5, F08.5; B): dois professores: B; a prova diz "final da manhã" onde caberia o começo dela.
-- **ENUNCIADO COM PREMISSA IMPOSSÍVEL, O DONO DECIDE** Pa2da1a43 (UNIRG 2022/2 q26, F08.6; oficial A, 5%): dois professores chegam à A só tratando o vapor como
+- **ENUNCIADO COM PREMISSA IMPOSSÍVEL: ANULADA PELO APRENDICE (dono, 30/12/2026)** Pa2da1a43 (UNIRG 2022/2 q26, F08.6; oficial A, 5%): dois professores chegam à A só tratando o vapor como
   gás de quantidade fixa (393/373). Com água fervendo, a pressão de vapor a 120 °C é cerca de 1,96 atm (96% a mais), sem alternativa; e "CNTP" é 0 °C,
   em que a água não ferve. Candidata a "anulada pelo Aprendice" ou "Questão indisponível". Antes, conferir o gabarito definitivo da UnirG por tipo de
   prova: o resumo da busca sugere uma anulação no item 26 do tipo 3, sem confirmar que é esta (indício fraco; site bloqueado aqui):
@@ -210,25 +210,25 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   P08dd210d (UNIRG 2024/2, C; "inferiores a 10⁻¹¹ m" deixaria a D caber ao pé da letra). O segundo professor marcou as mesmas letras.
 - **Gabarito com ressalva** P3f17afef (Acafe 2026 inverno q35, F10.5; oficial B): dois professores às cegas marcaram C, porque
   "aproximadamente uniforme" (afirmativa V) é subjetivo. A curva do cerúmen varia cerca de 17 dB, o que sustenta a V falsa e a letra B.
-- **Gabarito discutível — o dono decide** Pd9c1dfbd (ufsm-2024 q99; oficial C), alto-falante, F12.4: dois professores às cegas marcaram E, aceitando a III ("o cone
+- **Gabarito discutível: anulada pelo Aprendice (dono, 30/12/2026)** Pd9c1dfbd (ufsm-2024 q99; oficial C), alto-falante, F12.4: dois professores às cegas marcaram E, aceitando a III ("o cone
   amplifica o som"), que é a linguagem comum. No rigor o cone irradia o som, não o amplifica, e a C oficial se sustenta. Letra mantida.
 - **Gabarito com ressalva** Pd1159c8b (ufjf-pism3-2025 q22; oficial D), fogão de indução, F12.4: o 1º professor marcou B, o 2º marcou D; o enunciado não diz o que fica
   constante. Letra mantida; a ressalva está no alerta.
 - **Falta dado no print** P2c788e44 (ufam-psc3-2024 q48; oficial C), F12.2/F12.3: as constantes (carga e massa do elétron, π = 3) estão no cabeçalho da prova. Sem elas a conta dá
   86 mT e o aluno não decide entre as letras; o 2º professor marcou D. A resolução informa os valores; o ideal é mostrar o cabeçalho com a questão.
-- **Gabarito discutível — o dono decide** P18fe5b0f (uece-ead-2022 q32; oficial D): o 2º professor marcou C, porque ser ferromagnético não basta (o objeto teria de estar
+- **Gabarito discutível: anulada pelo Aprendice (dono, 30/12/2026)** P18fe5b0f (uece-ead-2022 q32; oficial D): o 2º professor marcou C, porque ser ferromagnético não basta (o objeto teria de estar
   imantado) e o enunciado não diz isso. A letra oficial supõe o objeto imantado. Letra mantida, com a ressalva no passo.
 - **Gabarito com ressalva** Pbeca3447 (unicentro-2026 q48; oficial A): a lei de Biot-Savart também leva ao campo do fio longo (E defensável); o 2º professor marcou A.
 - **Gabarito com ressalva** P1f070e95 (aceleração "linear" no giro uniforme; oficial B): a A também valeria se "linear" fosse a tangencial. Dito no passo.
 - **Avisos que o aluno não via (30/12):** o campo `alerta` não aparece na correção. Conferidos os 328 alertas que falam do enunciado, da banca ou
   da figura: em 30 o aviso essencial não estava em campo visível e foi para o passo; nos outros já estava ou não fazia falta.
-- **Gabarito discutível — o dono decide** P10f927ec (UFAM 2023, F11.2; oficial E): dois professores às cegas marcaram B. A III diz que a
+- **Gabarito discutível: anulada pelo Aprendice (dono, 30/12/2026)** P10f927ec (UFAM 2023, F11.2; oficial E): dois professores às cegas marcaram B. A III diz que a
   carga positiva no ponto médio está em equilíbrio estável: só vale para desvios ao longo da reta que une as cargas, e o enunciado não
   diz isso. A E se sustenta nessa leitura; mantida, com a ressalva dita no passo e em erradas.B.
-- **Gabarito suspeito — o dono decide ("Questão indisponível"?)** P37b733c8 (UEA SIS III 2021 q51, F12.2; oficial E): na figura a espira está
+- **Gabarito suspeito: anulada pelo Aprendice (dono, 30/12/2026)** P37b733c8 (UEA SIS III 2021 q51, F12.2; oficial E): na figura a espira está
   deitada, paralela ao campo, posição em que o torque é máximo, o contrário do "nenhum efeito mecânico" do enunciado. Dois professores
   às cegas só chegam à E por eliminação, com certeza baixa; nenhuma letra é rigorosamente certa. Letra mantida.
-- **Gabarito suspeito — o dono decide ("Questão indisponível"?)** P98399e41 (UDESC 2024.2, chuveiro, F11.4; oficial C, razão 2): dois professores às
+- **Gabarito suspeito: anulada pelo Aprendice (dono, 30/12/2026)** P98399e41 (UDESC 2024.2, chuveiro, F11.4; oficial C, razão 2): dois professores às
   cegas chegam a A (razão 4), com certeza alta. A C só sai supondo a mesma potência nas duas posições, o que o enunciado contradiz
   (a resistência muda "a fim de regular a temperatura da água"). Letra mantida; a resolução explica a hipótese da banca.
 - **Transcrição** P935f2531 (UFPR 2020 q33, F10.1; print certo): "T = 20 s" no texto de busca; o print diz 20 µs.
@@ -427,6 +427,11 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   Sugestão a quem mantém o `sr.py`: usar outros símbolos (★, ◆...) nos conteúdos que usam letras gregas.
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
+
+## Anuladas pelo Aprendice (dono, 30/12/2026)
+Dois professores novos resolveram as oito questões só pela imagem, sem ver gabarito; nenhum chegou à letra oficial em nenhuma delas:
+P215e58ff (B), P78bf7103 (A), Pa2da1a43 (nenhuma), P98399e41 (A), P37b733c8 (nenhuma), P10f927ec (B), Pd9c1dfbd (E), P18fe5b0f (C).
+Motivos em `app/conteudo-fonte/anuladas-aprendice.json`; nada foi apagado, e tirar a linha devolve a questão.
 
 ## CONCLUÍDA em 30/12/2026: 74 conteúdos, 2.895 questões; telas conferidas e testes do site passando
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").

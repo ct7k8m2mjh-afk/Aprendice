@@ -1,5 +1,7 @@
 # Tarefas da Revisão de Matemática (30/12/2026)
 
+**AGORA, antes de qualquer outra cena:** [`DESENHO-DE-VERDADE.md`](DESENHO-DE-VERDADE.md) (respostas do dono de 30/12, 12h30). As cenas novas param até o Aprovo do vaso.
+
 Ordem do dono, na coordenação geral, em 30/12: "Voce deve mandar essad tarefas para o designer revisao". Quem faz é o designer da Revisão; a coordenação geral confere a junção e publica. Nada de pull request.
 
 **Base:** ramo `revisao-mat-acontece` (já traz o motor, as três cenas, este guia e as ferramentas). Junte nele `marca-acesa` (verde no caderno e os 18 desenhos) e `app-prototipo-completo`. Trabalhe num ramo novo a partir daí: `revisao-figuras`.
