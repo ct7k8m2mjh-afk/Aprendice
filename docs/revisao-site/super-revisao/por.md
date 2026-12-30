@@ -10,7 +10,7 @@ dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
 Escopo (coordenação, 03/12): esta sessão (SR-3) fica só com Português até o fim; História passou para a SR-7 e Inglês
 para a SR-8.
 
-CONTINUAR DE (30/12): P01.1 concluído; P01.2 lotes 1–58 gravados (45–58 com auditor); conversão ao modelo concluída (`modelo` diz "nada a
+CONTINUAR DE (30/12): P01.1 concluído; P01.2 lotes 1–58 e 60 gravados (45–60 com auditor; 59 no auditor); conversão ao modelo concluída (`modelo` diz "nada a
 converter"). Lotes 45–48 remontados em 30/12 (o disco da sessão se perdeu antes de gravá-los). Fluxo de 30/12: professor +
 leigo (sonnet) → professor2 só com risco → corretor → AUDITOR (`sr3.py auditor <lote>`, confere as questões inteiras e
 confirma na web 3–4 fatos) → conferência só do que o auditor mudou → `final`/`aplica`/`registra` → commit → leigo novo nas
@@ -145,6 +145,7 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.2 (lote 56, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
 | P01.2 (lote 57, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
 | P01.2 (lote 58, fluxo de 30/12, com auditor) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 60, fluxo de 30/12, com auditor) | 15 | 15 | 0 | 1 (Pc219e9fe anulada) |
 
 ## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
 
