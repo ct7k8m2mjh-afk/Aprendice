@@ -85,7 +85,7 @@ Depois: `node app/scripts/figuras_folha.mjs <ID>` (põe o desenho no JSON).
 - Alturas: a maior entre 270 e 420, a menor que ainda se lê bem (180 a 300). A folha esquerda tem espaço para cerca de 645px no total (título 60, cada linha de texto 30, caixa da regra 45 a 250).
 
 ### A figura em que a matemática acontece (cena)
-Pedido do dono em 29/12/2026: "conforme os movimento de cada informação vai acontecendo a explicação vai aparecendo juntamente na sequencia e tempo correto". O arquivo da figura vira uma cena quando exporta também `cena`, `roteiro`, `numeros` e `linha`; a página toca, com a frase e os botões numa pauta no pé (`app/src/ui/revisao-livro/folha/FiguraCena.tsx`). O último quadro **é** a figura pronta: sai do mesmo `desenho`.
+Pedido do dono em 29/12/2026: "conforme os movimento de cada informação vai acontecendo a explicação vai aparecendo juntamente na sequencia e tempo correto". O arquivo da figura vira uma cena quando exporta também `cena`, `roteiro`, `numeros` e `linha`; a página toca, com o botão numa pauta no pé e a frase dentro do desenho (nas cenas antigas, também no pé; `app/src/ui/revisao-livro/folha/FiguraCena.tsx`). O último quadro **é** a figura pronta: sai do mesmo `desenho`.
 ```js
 import { texto, mao, some, acende } from './ferramentas.mjs';
 import { monta } from './tempo.mjs';            // sólidos: também './solido.mjs'
@@ -110,6 +110,14 @@ export const desenho = (H, E = linha.fim) => '…';                    // E: os 
 - Um botão só, "Assistir de novo", sem pausa (dono, 29/12/2026). Aprovadas em 30/12/2026 e modelo para as próximas: `M11.1-2` (o cubo que se abre) e `M11.3-2` (o cone).
 - **Todo número de uma conta sai, à vista, do desenho** (dono, 30/12/2026, sobre o gráfico: "Você precisa tirar o numero do grafico, mesmo com a linha nao consigo compreender muito bem de onde os numeros da equacao vieram"). Vale para as cenas novas.
 - `node app/scripts/figuras_folha.mjs <ID>` grava o desenho e as frases no JSON e copia a cena para `app/src/ui/revisao-livro/folha/vivas/`. Os testes de todas as cenas: `CENA=<nome> npx vitest run src/testes/cenasLivro.test.ts`; os de uma só vão em `app/src/testes/cena-<nome>.test.ts`.
+
+### O desenho e a frase da cena (dono, 30/12/2026)
+"NAO desenhe apenas riscos e cores eu quero DESENHO REAL" · "Nao é realista. É 2D" · "voce ira precisa desenhar uma agua, pesquisa referencia desenho agua 2D, e assim adiante para tudo o que voce precisa". Modelo aprovado: `M05.3-2` (o vaso).
+- **Referência antes de desenhar**, uma linha por objeto em `docs/revisao/mat/cenas/OBJETOS-2.md`: o que pesquisou, link, o que tirou dali, como se mexe.
+- **Ilustração 2D, como nos flashcards:** contorno fino marrom-escuro, cor chapada, uma sombra e um brilho por peça, luz de cima à esquerda, fio claro por fora no tema escuro. Objeto como ele é, com a medida certa: se a conta fala em dobro, o desenho tem o dobro.
+- **O que se mexe sozinho é peça separada** (`figuras/ilustra.mjs`; lista em `export const pecas`). O que muda de forma a cada quadro (jato, onda) é desenhado pela cena, nas cores das peças. Eixos, linhas, números e contas continuam por cima, feitos pelo programa.
+- **A frase fica ao lado do que muda** (`figuras/nota.mjs`; a cena exporta `nota(H, e, { z, extra })`): à mão, com seta, 26 px ou mais na tela, até 6 palavras, em dois pedaços. Não encosta em nome, linha, peça nem número que viaja. Se tiver de ficar longe da parte de que fala, ela diz o nome da parte e fica sem seta.
+- **Prova antes de mostrar:** um agente que não conhece a cena vê um quadro sem texto e diz o que está acontecendo; o desenho ao lado de `cenas/referencias/estilo-2d-aprovado.jpg` parece da mesma mão.
 
 ## Conferir (obrigatório antes de entregar)
 ```
