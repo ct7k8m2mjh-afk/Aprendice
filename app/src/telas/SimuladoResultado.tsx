@@ -5,7 +5,7 @@ import { nomeMateria } from '../dados/materias';
 import { useEstado } from '../estado/loja';
 import { Anel, Barra, Carregando, formataTempo, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
-import { EnunciadoQuestao, RespostaCartao } from '../ui/QuestaoCartao';
+import { EnunciadoQuestao, RespostaCartao, questaoEmTexto } from '../ui/QuestaoCartao';
 import { useProvaCompleta } from '../dados/provasCompletas';
 import { CabQuestaoSim, grupoDoItem, nomeConteudoDoItem, ordenaGrupos, questaoDoItem } from './SimuladoExec';
 import { ResolucaoView } from '../ui/Resolucao';
@@ -155,7 +155,7 @@ export function SimuladoResultado() {
                 ? { semFonte: true, antes: <CabQuestaoSim n={posDoItem(casas, f.itens.indexOf(itAberto))} grupo={itAberto.m ? nomeMateria(itAberto.m) : grupoDoItem(itAberto)} nome={nomeConteudoDoItem(itAberto, qAberta.sub, todas)} /> }
                 : { numero: grupoDoItem(itAberto) })} />
               {/* questão em texto: as alternativas da tela da questão, já corrigidas; no print elas já estão na imagem */}
-              {(!!qAberta.transcricao || !qqAberta?.print) && <RespostaCartao q={qAberta} escolha={itAberto.letra} revelado riscadas={SEM_RISCO} aoEscolher={nada} aoRiscar={nada} mostrarTexto />}
+              {questaoEmTexto(qAberta, qqAberta?.print) && <RespostaCartao q={qAberta} escolha={itAberto.letra} revelado riscadas={SEM_RISCO} aoEscolher={nada} aoRiscar={nada} mostrarTexto />}
             </article></NumeroDaProva.Provider>
             <ResolucaoView q={qAberta} r={qAberta.res || res[qAberta.id]} marcada={itAberto.letra} />
           </div>

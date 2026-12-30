@@ -16,7 +16,7 @@ import { materiaDoCodigo } from '../logica/fracao';
 import { nivelDe, nomeNivel } from '../logica/nivel';
 import { Carregando, cap, plural, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
-import { BotaoTelaCheia, EnunciadoQuestao, LinhaFonte, RespostaCartao } from '../ui/QuestaoCartao';
+import { BotaoTelaCheia, EnunciadoQuestao, LinhaFonte, RespostaCartao, questaoEmTexto } from '../ui/QuestaoCartao';
 import { ResolucaoView } from '../ui/Resolucao';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { urlPrint } from '../dados/conteudo';
@@ -266,6 +266,7 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
     );
   }
   const ultima = i + 1 >= ids.length;
+  const emTexto = questaoEmTexto(q, urlPrint(m, q.id));
   return (
     <div className="rv-q">
       <div className="rv-intro">
@@ -277,10 +278,10 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
       </div>
       <div className={'q-grade' + (feita && fase === 3 ? ' respondida' : '')}>
         <article className="folha q-cartao">
-          <EnunciadoQuestao m={m} q={q} fonteEmBaixo={!!q.transcricao || !urlPrint(m, q.id)} antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>} />
+          <EnunciadoQuestao m={m} q={q} fonteEmBaixo={emTexto} antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>} />
           <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={!!feita} riscadas={riscadas}
             aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
-            mostrarTexto={!!q.transcricao || !urlPrint(m, q.id)}>
+            mostrarTexto={emTexto}>
             {!feita ? (
               <>
                 <button className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
@@ -289,7 +290,7 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
               <button className="btn btn-conf" onClick={segue}>{ultima ? (fase === 0 ? <>Ver os slides <Icone nome="direita" /></> : <>Concluir <Icone nome="direita" /></>) : <>Próxima questão <Icone nome="direita" /></>}</button>
             )}
           </RespostaCartao>
-          {(!!q.transcricao || !urlPrint(m, q.id)) && <LinhaFonte q={q} />}
+          {emTexto && <LinhaFonte q={q} />}
         </article>
         {feita && (fase === 0 ? (
           <aside className={'folha rv-veredito ' + (feita.ok ? 'ok' : 'err')} aria-live="polite">

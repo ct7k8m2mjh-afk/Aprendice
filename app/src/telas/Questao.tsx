@@ -11,9 +11,9 @@ import { respostas } from '../logica/respostas';
 import { retirada } from '../estado/migracao';
 import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { ehNivel, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
-import { Carregando, cap, formataTempo, useTitulo } from '../ui/comum';
+import { Carregando, cap, formataTempo, seguraEnter, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
-import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
+import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, questaoEmTexto, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
 import { CartaoTeoriaView } from './Tema';
 import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
 import { ResolucaoView } from '../ui/Resolucao';
@@ -149,6 +149,9 @@ export function QuestaoTela() {
 
   // Enter logo depois de confirmar não pula a correção (Enter-Enter passava direto; revisão 02/12)
   const reveladoEm = useRef(0);
+  // Enter na correção faz o que o botão principal dela faz: passa as partes e só na última vai à próxima questão
+  // (30/12/2026: antes ele pulava a resolução inteira)
+  const avancaParte = useRef<(() => void) | null>(null);
   const confirma = () => {
     if (!q || !escolha || revelado) return;
     registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
@@ -186,7 +189,16 @@ export function QuestaoTela() {
         e.preventDefault();
         if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; });
         else setEscolha(l);
-      } else if (e.key === 'Enter') { e.preventDefault(); if (!revelado) confirma(); else if (Date.now() - reveladoEm.current > 900) vaiPara(prox); }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (e.repeat) return; // tecla segurada: um toque, um passo
+        if (!revelado) confirma();
+        else if (Date.now() - reveladoEm.current > 900) {
+          // com a Teoria ou a Fonte abertas ao lado, primeiro volta à resolução, que ainda pode ter partes por ver
+          if (dupla && aba !== 'res') setAba('res');
+          else if (avancaParte.current) avancaParte.current(); else vaiPara(prox);
+        }
+      }
       else if (k === 'H' && !revelado) { setPista(true); setAba('res'); }
       else if (k === 'P' && !revelado) crono.alterna();
       else if (e.key === 'ArrowRight' && revelado) vaiPara(prox);
@@ -199,7 +211,7 @@ export function QuestaoTela() {
   // print ainda carregando: o que fica abaixo dele (pé do print, painel) espera invisível, para não ser empurrado quando a
   // imagem chega (CLS 0,18 da questão no celular; auditoria da coordenação, 07/12/2026). No máximo 4 s (na rede do site no ar o print levava ~1,9 s).
   // (antes de qualquer return: os hooks rodam sempre na mesma ordem)
-  const srcPrint = q && !q.transcricao ? urlPrint(m, q.id) || null : null;
+  const srcPrint = q && !questaoEmTexto(q, urlPrint(m, q.id)) ? urlPrint(m, q.id) : null;
   const [printPronto, setPrintPronto] = useState<string | null>(null);
   useEffect(() => {
     if (!srcPrint) return;
@@ -239,7 +251,7 @@ export function QuestaoTela() {
   const cartoesTeoria = (() => { const l = mod?.cartoes.filter((c) => c.sub === q.sub) || []; return l.length ? l : mod?.cartoes || []; })();
   const pedeDica = () => { setPista(true); setAba('res'); requestAnimationFrame(() => mostraPainel()); };
   // alternativas em texto: a linha da fonte vai embaixo delas; com o print, no pé do print (dono, 02/12/2026)
-  const altTexto = !!q.transcricao || !urlPrint(m, q.id);
+  const altTexto = questaoEmTexto(q, urlPrint(m, q.id));
 
   return (
     <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '') + (esperaPrint ? ' q-espera' : '')}>
@@ -282,12 +294,13 @@ export function QuestaoTela() {
               {!revelado ? (
                 <>
                   {textoPista && <button className="q-dica" onClick={pedeDica} disabled={pista} title="Dica (H)"><Icone nome="lampada" /> Dica</button>}
-                  <button className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
+                  {/* key: "Próxima questão" é outro botão; sem ela o foco de quem clicou aqui ficava nele, e o Enter seguinte pulava a correção */}
+                  <button key="confirma" className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
                 </>
               ) : (
                 <>
-                  {ant && <button className="q-ant" onClick={() => vaiPara(ant)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
-                  <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>
+                  {ant && <button className="q-ant" onClick={() => vaiPara(ant)} onKeyDown={seguraEnter} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
+                  <button key="proxima" className="btn btn-conf" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>
                 </>
               )}
             </RespostaCartao>
@@ -300,13 +313,14 @@ export function QuestaoTela() {
               {aba === 'res' && (revelado ? (
                 dupla ? (
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
-                    fim: <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>,
+                    avanca: avancaParte,
+                    fim: <button className="btn" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>,
                   }} />
                 ) : <>
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
                   <div className="q-lado-fim">
-                    {ant ? <button className="btn sec" onClick={() => vaiPara(ant)}><Icone nome="esquerda" /> Anterior</button> : <span />}
-                    <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>
+                    {ant ? <button className="btn sec" onClick={() => vaiPara(ant)} onKeyDown={seguraEnter}><Icone nome="esquerda" /> Anterior</button> : <span />}
+                    <button className="btn" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>
                   </div>
                 </>
               ) : (
@@ -407,7 +421,7 @@ function QuestaoIndisponivel({ m, q, mc, mod, sub, ctx, aoVoltar, etq }: { m: Ma
             depois={<>{sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etq}</>}
             acao={<button className={'q-marca' + (eq?.rev ? ' marcado' : '')} onClick={() => alternaMarcada(m, q.id)} aria-pressed={!!eq?.rev} aria-label="Revisar depois" title="Revisar depois"><Icone nome="marcador" /></button>} />
           {/* o pé da questão normal ("Sua resposta" + letras), com o rótulo "Questão indisponível" e uma linha no lugar das letras */}
-          <div className={'q-resp q-indisp' + (q.transcricao || !urlPrint(m, q.id) ? ' com-texto' : '')}>
+          <div className={'q-resp q-indisp' + (questaoEmTexto(q, urlPrint(m, q.id)) ? ' com-texto' : '')}>
             <div className="q-bolhas" role="status" aria-label={q.indisponivel ? 'Questão indisponível' : ETIQUETA_OCULTO}><p className="q-indisp-txt">{q.indisponivel ? 'Erro no gabarito oficial, sem errata da banca. Apenas para consulta.' : `Oculta para o aluno: ${q.pendente || 'fora do ar'}.`}</p></div>
           </div>
         </article>

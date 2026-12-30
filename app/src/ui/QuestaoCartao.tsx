@@ -13,6 +13,13 @@ import { defineTelaCheia, useTelaCheia } from './telaCheia';
 
 const LETRAS: Letra[] = ['A', 'B', 'C', 'D', 'E'];
 
+/** A questão aparece em texto (transcrição, ou sem print para mostrar)? Aí as alternativas também vão em texto e a linha da
+ *  fonte fica embaixo delas. Regra única de todas as telas (30/12/2026: o Treino geral decidia sozinho, só pela falta do
+ *  print, e a questão transcrita saía sem as alternativas): nenhuma tela refaz esta conta (testes/questaoEmTexto.test.ts). */
+export function questaoEmTexto(q: Questao, print: string | null | undefined): boolean {
+  return !!q.transcricao || !print;
+}
+
 /** Texto alternativo do print: o enunciado transcrito e as alternativas (princípio 1: o texto serve para acessibilidade e busca). */
 export function textoAlternativo(q: Questao, comNumero = false) {
   const enun = textoDoPrint(q.enun, { numero: q.n, comNumero, materia: materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub) });

@@ -53,8 +53,8 @@ export function TemaSeg({ escuro, className = '' }: { escuro: boolean; className
 
 function ItemMateria({ m, atual }: { m: MateriaInfo; atual?: string }) {
   const loc = useLocation();
-  // um destino ativo só: na sessão de revisão (/m/<m>/q/…?ctx=revisao) a matéria não fica marcada junto com "Revisão"
-  const ativa = destinoAtivo(loc.pathname, loc.search) === '/materias' && (materiaAtivaNoMenu(loc.pathname, loc.search, m.id) || atual === m.id);
+  // um destino ativo só; a questão para refazer (/m/<m>/q/…?ctx=revisao) é da matéria, não da aba Revisão (dono, 07/12/2026)
+  const ativa = destinoAtivo(loc.pathname) === '/materias' && (materiaAtivaNoMenu(loc.pathname, m.id) || atual === m.id);
   return (
     <NavLink to={`/m/${m.id}`} className={() => `item-nav mat m-${m.id}` + (ativa ? ' ativo' : '')} title={m.nome}>
       <Icone nome={`m_${m.id}` as NomeIcone} className="ic-mat" /><span className="rotulo">{m.nome}</span>
@@ -64,7 +64,7 @@ function ItemMateria({ m, atual }: { m: MateriaInfo; atual?: string }) {
 
 function ItemNav({ para, icone, children, fim, extra, destaque }: { para: string; icone: NomeIcone; children: ReactNode; fim?: boolean; extra?: ReactNode; destaque?: boolean }) {
   const loc = useLocation();
-  const ativoExtra = para !== '/materias' && destinoAtivo(loc.pathname, loc.search) === para;
+  const ativoExtra = para !== '/materias' && destinoAtivo(loc.pathname) === para;
   return (
     <NavLink to={para} end={fim} className={({ isActive }) => 'item-nav' + (destaque ? ' nav-inicio' : '') + (destaque && isActive ? ' nav-destaque' : '') + (isActive || ativoExtra ? ' ativo' : '')} title={typeof children === 'string' ? children : undefined}>
       <Icone nome={icone} /><span className="rotulo">{children}</span>{extra}
@@ -171,7 +171,7 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
 
       <nav className="tabs" aria-label="Navegação principal">
         {([['/', 'inicio', 'Início'], ['/materias', 'livro', 'Matérias'], ['/simulados', 'relogio', 'Simulados'], ['/revisao', 'repetir', 'Revisão']] as const).map(([p, ic, t]) => (
-          <NavLink key={p} to={p} end={p === '/'} className={() => (p === '/' && destinoAba(loc.pathname, loc.search) === '/' ? 'nav-destaque ' : '') + (destinoAba(loc.pathname, loc.search) === p ? 'ativo' : '')}>
+          <NavLink key={p} to={p} end={p === '/'} className={() => (p === '/' && destinoAba(loc.pathname) === '/' ? 'nav-destaque ' : '') + (destinoAba(loc.pathname) === p ? 'ativo' : '')}>
             <span className="bolha-ic"><Icone nome={ic} /></span>{t}
           </NavLink>
         ))}

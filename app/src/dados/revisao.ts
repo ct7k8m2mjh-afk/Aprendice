@@ -5,7 +5,8 @@
  */
 import { useEffect, useState } from 'react';
 import type { CartaoTeoria, MateriaId } from './tipos';
-import type { RevisaoGeral } from '../logica/revisaoGeral';
+import { MATERIAS_COM_CONTEUDO } from './conteudo';
+import type { RevisaoGeral, TopicoGeral } from '../logica/revisaoGeral';
 import type { FolhasTopico } from '../logica/folha';
 import type { Licao } from '../logica/revisaoLivro';
 
@@ -203,6 +204,20 @@ export function useGeral(m: MateriaId | null | undefined): RevisaoGeral | null |
     carregaGeral(m).then((r) => { if (vivo) setX(r); });
     return () => { vivo = false; };
   }, [m]);
+  return x;
+}
+
+/** Os tópicos da revisão geral de todas as matérias, para os termos de busca deles (telas/Busca.tsx). Só começa a baixar com
+ *  `ativo`, e chega de uma vez (o índice da busca é refeito uma vez só). */
+export function useTopicosGerais(ativo: boolean): Partial<Record<MateriaId, TopicoGeral[]>> | undefined {
+  const [x, setX] = useState<Partial<Record<MateriaId, TopicoGeral[]>> | undefined>(undefined);
+  useEffect(() => {
+    if (!ativo) return;
+    let vivo = true;
+    Promise.all(MATERIAS_COM_CONTEUDO.map((m) => carregaGeral(m).then((g) => [m, g?.topicos || []] as const, () => [m, []] as const)))
+      .then((l) => { if (vivo) setX(Object.fromEntries(l) as Partial<Record<MateriaId, TopicoGeral[]>>); });
+    return () => { vivo = false; };
+  }, [ativo]);
   return x;
 }
 

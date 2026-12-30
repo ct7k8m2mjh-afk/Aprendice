@@ -77,6 +77,7 @@ Tira os prints das telas do site nos temas claro e escuro, em 1280 e 1440 px (s�
 | Pasta | O que tem |
 |---|---|
 | `scripts/converte.py` | conversor do protótipo; os ids nunca mudam |
+| `scripts/palavras-de-verdade.ts` | gera a lista de palavras escritas certo que a busca não corrige; rodar de novo quando entrar muito conteúdo |
 | `conteudo-fonte/catalogo-vestibulares.json` | catálogo nacional de 75 vestibulares, com fonte |
 | `src/dados/` | tipos do conteúdo, carregamento, matérias (cores) e provas |
 | `src/estado/` | progresso do aluno: loja, formato salvo e migração do protótipo |
