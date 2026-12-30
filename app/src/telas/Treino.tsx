@@ -98,7 +98,7 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }:
   return (
     <div className={'q-grade' + (revelado ? ' respondida' : '')}>
       <article className="folha q-cartao">
-        <EnunciadoQuestao m={m} q={q} numero="Questão real" fonteEmBaixo={!urlPrint(m, q.id)} depois={sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>} />
+        <EnunciadoQuestao m={m} q={q} numero="Questão real" fonteEmBaixo={!urlPrint(m, q.id)} depois={revelado && sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>} />
         <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
           aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={!urlPrint(m, q.id)}>
           {!revelado ? (
