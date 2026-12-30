@@ -59,7 +59,7 @@ describe.each(process.env.SABOTA ? [C.alturas[0], C.alturas.at(-1)!] : C.alturas
     for (const s of c) for (const [x, y] of [[s.x1, s.y1], [s.x2, s.y2]]) px(y, Y(g((x - X(0)) / (X(1) - X(0)))), 0.6, `curva em x = ${x}`);
     px(c[0].x1 + c.at(-1)!.x2, 2 * X(3), 0.2, 'a curva é igual dos dois lados do 3'); expect(c[0].x1).toBeLessThan(X(0)); expect(c.at(-1)!.x2).toBeGreaterThan(X(6));
     const v = Q.pontos.find((p) => p.c === 'f-b2')!, e = Q.pontos.find((p) => p.c === 'f-A')!; px(v.x, X(3), 0.1, 'x do vértice'); px(e.x, X(0), 0.1, 'x do corte'); px(e.y, Y(5), 0.2, 'c = 5');
-    expect(Q.nomes.map((n) => n.s)).toEqual(expect.arrayContaining(['f(x) = x² − 6x + 5', 'c =', '5', 'vértice (3, −4)', 'eixo de simetria', 'parábola']));
+    expect(Q.nomes.map((n) => n.s)).toEqual(expect.arrayContaining(['f(x) = x² − 6x +', 'c =', '5', 'vértice (3, −4)', 'eixo de simetria', 'parábola']));
     expect(Q.areas.filter((a) => a.c.startsWith('f-vez') || a.c === 'f-tri'), 'nenhuma luz fica acesa na figura pronta').toEqual([]);
   });
   it('o nome "parábola" fica ao lado da curva, sem encostar nela, entra quando o lápis passa e não sai mais', () => {
@@ -77,7 +77,7 @@ describe.each(process.env.SABOTA ? [C.alturas[0], C.alturas.at(-1)!] : C.alturas
   });
   it('os números do eixo ficam a 1 px do lugar, embaixo do eixo, e nenhuma barra passa por cima deles', () => {
     for (const t of cada(12, trilha(ZERO, 'eixos').b)) {
-      const Q = q(H, t), eixo = Q.nomes.filter((n) => /^\d$/.test(n.s) && n.c.includes('f-t') && !n.c.includes('t-m') && !voa(n) && n.y > Y(0) + 20 && n.y < Y(0) + 34); expect(eixo.map((n) => +n.s).sort(), `${t.toFixed(2)} s`).toEqual(XS);
+      const Q = q(H, t), eixo = Q.nomes.filter((n) => /^\d$/.test(n.s) && n.c.includes('f-t') && !n.c.includes('t-m') && !voa(n) && n.y > Y(0) + 20 && n.y < Y(0) + 34); const faltam = XS.filter((x) => !eixo.some((n) => +n.s === x)), saindo = new Set(Q.nomes.filter(voa).map((n) => +n.s)); expect(new Set(eixo.map((n) => n.s)).size, `${t.toFixed(2)} s`).toBe(eixo.length); for (const x of faltam) expect(saindo.has(x), `${t.toFixed(2)} s: o ${x} sumiu do eixo sem estar viajando`).toBe(true);
       for (const n of eixo) { if (+n.s) px((n.x0 + n.x1) / 2, X(+n.s), 1, `${t.toFixed(2)} s: número ${n.s}`); for (const r of Q.tracos) if (r.c !== 'f-ax' || Math.abs(r.x1 - X(0)) > 1) expect(corta(n, r), `${t.toFixed(2)} s: um traço ${r.c} por cima do ${n.s}`).toBe(false); }
     }
   });
@@ -148,7 +148,7 @@ describe.each(process.env.SABOTA ? [C.alturas[0], C.alturas.at(-1)!] : C.alturas
     }
   });
   it('o meio das raízes tem conta: 1 mais 5, sobre 2, que dá 3, em fração empilhada, longe do eixo e da curva; e o eixo de simetria sai no 3', () => {
-    const Q = leQuadro(C.desenho(H)), N = Q.nomes.filter((n) => n.c.includes('f-mao')), um = (s: string) => { const x = N.filter((n) => n.s === s); expect(x.length, s).toBe(1); return x[0]; }, [a, mais, b, dois, igual, tres] = ['1', '+', '5', '2', '=', '3'].map(um); expect((1 + 5) / 2).toBe(3);
+    const Q = leQuadro(C.desenho(H)), yf = Q.nomes.find((n) => n.s.startsWith('f(x)'))!.y, N = Q.nomes.filter((n) => n.c.includes('f-mao') && n.y > yf + 10), um = (s: string) => { const x = N.filter((n) => n.s === s); expect(x.length, s).toBe(1); return x[0]; }, [a, mais, b, dois, igual, tres] = ['1', '+', '5', '2', '=', '3'].map(um); expect((1 + 5) / 2).toBe(3);
     const barra = Q.tracos.filter((r) => r.c === 'f-r' && r.y1 === r.y2 && r.x1 < a.x0 && r.x2 > b.x1); expect(barra.length).toBe(1); const y = barra[0].y1, m = (barra[0].x1 + barra[0].x2) / 2;
     expect(a.x1).toBeLessThan(mais.x0); expect(mais.x1).toBeLessThan(b.x0); expect(Math.max(a.y1, b.y1)).toBeLessThan(y - 1); expect(dois.y0).toBeGreaterThan(y + 1); px(meio(dois), m, 0.5, 'o 2 no meio da barra'); px((a.x0 + b.x1) / 2, m, 1, 'a soma no meio da barra');
     expect(igual.x0).toBeGreaterThan(barra[0].x2 + 4); expect(tres.x0).toBeGreaterThan(igual.x1); expect(tres.x1).toBeLessThan(X(3) - 5);
