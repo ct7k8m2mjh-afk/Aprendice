@@ -78,7 +78,8 @@ export function FlashcardsGeral() {
     const l = montaRodadaFlash(ativas.map((m) => ({ m, cartoes: ativosDe(m), flash: (pegaEstado().materias[m] || estadoMateriaVazio()).flash })), N_SESSAO_FLASH);
     return comPedido && pedido ? [pedido, ...l.filter((x) => x.id !== pedido.id)].slice(0, N_SESSAO_FLASH) : l;
   };
-  useEffect(() => {
+  // antes de pintar: com os cartões já baixados, a aba abre direto no cartão, sem um quadro de "Carregando"
+  useLayoutEffect(() => {
     if (!conteudos) return;
     setRodada((r) => {
       if (r && r.k === chave) return r;
