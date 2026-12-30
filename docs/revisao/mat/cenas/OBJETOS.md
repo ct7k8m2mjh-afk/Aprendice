@@ -58,43 +58,81 @@ O que ele pediu:
 | Estrada | asfalto visto de lado, com acostamento e faixa tracejada | 450 x 16 | não |
 | Cidade da esquerda e cidade da direita | poucas casas, pequenas, diferentes entre si | 60 x 45 | não |
 | Fundo | duas ou três árvores e um morro, bem claros | 450 x 50 | não; é o primeiro a sair se atrapalhar os números |
+| Marco de km | placa pequena num poste, na beira da estrada, sem número (o site escreve) | 14 x 26 | um fica parado em cada ponta; o do encontro aparece quando os carros se tocam |
 
 **De trás para a frente:** fundo, cidades, estrada, sombra, pneus, carroceria, calotas. Números e a barra dos 300 km por cima, em lugar limpo.
 
 **Cuidado:** as duas cidades têm de caber nos 640 junto com a estrada; hoje a cena já usa quase toda a largura. Os carros não estão na escala da estrada, e tudo bem: só os para-choques contam.
 
-**Referências**
-1. [Axiom Academy, The Meeting Point](https://theaxiomacademy.org/learn/prealg-meeting-point-finder-two-animated-cars-starting-from) (aberto): um carro azul e um vermelho, de lado, numa estrada com marcas de distância e um relógio. Aproveitar as marcas embaixo da estrada e a hora à vista; o desenho dele é um ícone, simples demais.
-2. [Drawing For All, carro de lado](https://www.drawingforall.net/how-to-draw-a-car-for-beginners/) (aberto): carro de lado a lápis, do esboço às rodas com sombra. Aproveitar a proporção de verdade e a sombra das rodas.
-3. [The Virtual Instructor, carro com lápis de cor e caneta](https://thevirtualinstructor.com/members/car-with-markers-and-colored-pencils) (só a capa; o curso é pago): lápis de cor sobre cor chapada. Aproveitar o brilho na lataria e o grão do lápis.
-4. [I Want 2 Study, Two-Object Motion](https://www.iwant2study.moe.edu.sg/resources/lookangejss/02_newtonianmechanics_2kinematics/ejss_model_PriMathSpeedV8/) (só a tela inicial; um anúncio cobre a simulação): a distância sai de uma cidade desenhada em cada ponta. Aproveitar as duas cidades; os móveis dele são bolas.
+**Referências, objeto por objeto**
+1. **Carro:** [Art in Context, como desenhar um carro](https://artincontext.org/how-to-draw-a-car) (aberto). **A mais próxima do que o dono pediu:** carro azul de lado, do esboço a lápis até a cor, com lápis de cor ao lado do papel. O que tirei: contorno fino e escuro, vidro escuro com reflexo claro, vinco claro na lateral, roda com raios e sombra embaixo. Nela o carro olha para a esquerda; o nosso azul olha para a direita.
+2. **Proporção e rodas:** [Drawing For All, carro de lado](https://www.drawingforall.net/how-to-draw-a-car-for-beginners/) (aberto): o mesmo ângulo, em lápis. O que tirei: a caixa da roda abraça o pneu, e o teto desce em curva até o porta-malas.
+3. **Estrada:** [Easy Drawing Guides, estrada](https://easydrawingguides.com/how-to-draw-a-road/) (aberto): asfalto cinza, faixa tracejada, morros, árvore e arbusto. O que tirei: quais elementos fazem ler "estrada". O traço é de desenho infantil e a estrada vai para o fundo; a nossa é de lado.
+4. **Casas das cidades:** [Art in Context, como desenhar uma casa](https://artincontext.org/how-to-draw-a-house/) (aberto): casa em aquarela com traço a caneta, e montanhas ao fundo. O que tirei: contorno solto com a cor passando um pouco dele, telhado quente, morros quase apagados.
+5. **Árvore:** [Art in Context, como desenhar uma árvore](https://artincontext.org/how-to-draw-a-tree/) (aberto): carvalho num caderno de desenho. O que tirei: copa de tufos com vãos entre os galhos, não uma bola verde.
+6. **A cena toda:** [Axiom Academy, The Meeting Point](https://theaxiomacademy.org/learn/prealg-meeting-point-finder-two-animated-cars-starting-from) (aberto): carro azul e vermelho nas pontas, marcas de distância e relógio. O que tirei: as marcas embaixo da estrada e a hora à vista; o desenho é um ícone.
+
+Do 21st, [o rodapé com caminhão na estrada](https://21st.dev/@kedhareswer/components/dune-haul-footer) (vi a imagem): morros em camadas, os de trás mais apagados. Serve só para a profundidade do fundo.
+
+**Marco de km: sem referência boa.** Não consegui ver uma imagem confiável da placa brasileira, e as descrições que achei se contradizem na cor. Conferir no manual do DNIT antes de desenhar.
 
 ## 3. Média que iguala as colunas (M14.1, página 1)
 
-**Objeto sugerido:** blocos de madeira de brinquedo, empilhados em 5 torres (2, 2, 3, 6 e 7). São 20 blocos; cada um vale 1 ano. Bloco é coisa que se pega e se passa de uma torre para outra, então "igualar" vira um gesto de verdade. A página continua com o mesmo exemplo das idades.
+### A ideia: cinco pilhas de livros
 
-**Ângulo:** de frente, com um fio da face de cima e do lado. Todos do mesmo tamanho, porque a altura da torre é o número.
+Cinco amigos põem seus livros na mesa: pilhas de 2, 2, 3, 6 e 7. Quem tem mais passa livros para quem tem menos, até todos ficarem com 4. **Isso é a média: quanto cada um teria se a divisão fosse igual.** Nada some e nada aparece: são 20 livros no começo e 20 no fim.
+
+Por que livro:
+- Deitado, com a lombada para a frente, ele já é um retângulo baixo e largo, do tamanho de uma casa da coluna. A pilha **é** a coluna, sem forçar.
+- Livro se empresta e se divide. Idade não: ninguém passa um ano de vida para o outro.
+- É da mesa de quem estuda e cada lombada pode ter uma cor, então deixa de ser retângulo cinza.
+
+**O que acontece**
+1. As pilhas estão na ordem da lista (7, 2, 6, 2, 3) e se arrumam da menor para a maior.
+2. A do meio, com 3, acende: mediana. As duas pilhas de 2 acendem: moda.
+3. A conta vai somando enquanto cada pilha acende: 2 + 2 + 3 + 6 + 7 = 20.
+4. Um livro de cada vez sobe do topo das pilhas altas, passa por cima e pousa nas baixas, com um pequeno assentar. No lugar de onde saiu fica só o contorno a lápis.
+5. Uma régua de madeira desce e encosta nas cinco pilhas ao mesmo tempo: todas têm 4. Só então, ou junto, a conta mostra $\frac{20}{5}$ = 4.
+
+**Precisa de uma mudança de texto.** O exemplo da página é "Idades: 7, 2, 6, 2 e 3. Ache as três medidas." Passaria a ser "Livros de cinco amigos: 7, 2, 6, 2 e 3. Ache as três medidas." Números, passos e respostas não mudam. A troca passa pela lente antes.
+
+**Comparação dos objetos**
+
+| objeto | a favor | contra |
+|---|---|---|
+| **Livros** (recomendo) | a pilha já é a coluna; faz sentido dividir; muita cor | pede a mudança de texto acima |
+| Blocos de madeira | mantém as idades (1 bloco = 1 ano); há ótima referência a lápis de cor | brinquedo de criança; bloco baixo e largo parece tábua |
+| Moedas | faz sentido dividir | de lado são fios finos, difíceis de contar; a pilha de 7 fica baixa |
+
+### Peças
+
+**Ângulo:** de frente, com um fio da capa de cima. Todos os livros com a **mesma grossura e largura**, porque a altura da pilha é o número.
 
 | peça | como é | tamanho | se move? |
 |---|---|---|---|
-| Bloco cru | madeira clara, com veio e cantos gastos; 3 ou 4 variações para não parecer carimbo | 60 x 22 | sim: 5 blocos mudam de torre |
-| Bloco terracota (moda) | a mesma madeira pintada | 60 x 22 | não |
-| Bloco azul (mediana) | a mesma madeira pintada | 60 x 22 | não |
-| Sombra do bloco | separada: colada na torre ou solta quando ele está no ar | 64 x 8 | acompanha o bloco |
+| Livro comum | lombada para a frente, capa gasta, dois filetes na lombada, sem título; 4 cores apagadas | 60 x 22 | sim: 5 livros mudam de pilha |
+| Livro terracota (moda) | o mesmo livro, na cor da moda | 60 x 22 | não |
+| Livro azul (mediana) | o mesmo livro, na cor da mediana | 60 x 22 | não |
+| Sombra do livro | colada na pilha, ou solta quando ele está no ar | 64 x 8 | acompanha o livro |
+| Contorno a lápis | o lugar de onde o livro saiu | 60 x 22 | aparece quando ele sai |
 | Mesa | tampo de madeira, visto de frente | 450 x 14 | não |
-| Mão (opcional) | mão que segura o bloco por cima, com lápis de cor | 70 x 60 | leva cada bloco |
-| Régua ou barbante | marca a altura da média no fim | 430 x 8 | entra uma vez, nivelada |
+| Régua de madeira | sem números | 430 x 10 | desce uma vez, no fim |
 
-**De trás para a frente:** mesa, sombras, torres (cada bloco de baixo antes do de cima), bloco que viaja, mão, linha da média.
+As 4 cores comuns não podem se confundir com terracota nem com azul: sugiro verde-musgo, mostarda, vinho e creme, a provar nas duas folhas.
 
-**Conta dos blocos:** saem 2 da torre de 6 e 3 da torre de 7; entram 2 em cada torre de 2 e 1 na de 3. Todas ficam com 4.
+**De trás para a frente:** mesa, sombras, contornos, pilhas (o livro de baixo antes do de cima), livro que viaja, régua.
 
-**Cuidado:** a mão é o que mais pode ficar estranho e a peça mais cara de acertar. Fazer primeiro sem ela, com o bloco subindo, passando e pousando.
+**Conta dos livros:** saem 2 da pilha de 6 e 3 da pilha de 7; entram 2 em cada pilha de 2 e 1 na de 3. Todas ficam com 4.
 
-**Referências**
-1. [PhET, Mean: Share and Balance, tela Distribute](https://phet.colorado.edu/sims/html/mean-share-and-balance/latest/mean-share-and-balance_all.html?screens=2) (aberto): a melhor das três. Embaixo, pessoas e barras de chocolate na mesa; em cima, um **caderno de argolas** com as mesmas barras, que se arrastam até igualar. Aproveitar o objeto real ligado à conta no caderno.
-2. [Cindy DeRosier, blocos de alfabeto a lápis de cor](https://www.cindyderosier.com/2022/07/alphabet-block-name-art-drawing.html) (aberto): torre de blocos com veio da madeira e tampo da mesa, tudo a lápis de cor no papel. É a referência mais próxima do "desenho real" de caderno; aproveitar o veio, as bordas pintadas e a mesa.
-3. [GeoGebra, método "Leveling Out"](https://www.geogebra.org/m/pktypabv) (aberto): torres de quadrados para deixar da mesma altura. Aproveitar só a ideia; o desenho é cru.
+**Referências, objeto por objeto**
+1. **A cena:** [PhET, Mean: Share and Balance, tela Distribute](https://phet.colorado.edu/sims/html/mean-share-and-balance/latest/mean-share-and-balance_all.html?screens=2) (aberto): pessoas com barras de chocolate na mesa e, em cima, um **caderno de argolas** com as mesmas barras, que se arrastam até igualar. O que tirei: dividir um objeto de verdade é a própria explicação da média.
+2. **Pilha de livros:** [I Heart Crafty Things, pilha de livros](https://iheartcraftythings.com/?p=45639) (aberto): seis etapas, a última colorida. O que tirei: cada livro de uma cor, folhas claras entre as capas e filetes na lombada. Lá os livros ficam tortos; os nossos ficam alinhados para dar para contar.
+3. **Construção do livro:** [My Modern Met, livro e pilha de livros](https://mymodernmet.com/how-to-draw-a-book) (aberto): lápis e depois caneta. O que tirei: lombada levemente arredondada e capa que passa um pouco das folhas.
+4. **Traço e cor:** [Cindy DeRosier, blocos a lápis de cor](https://www.cindyderosier.com/2022/07/alphabet-block-name-art-drawing.html) (aberto): torre de blocos e mesa, no papel. O que tirei: o grão do lápis aparece, a cor é forte na borda e falha no meio, a mesa é só uma faixa marrom. É também a referência se o objeto escolhido for o bloco.
+5. **Mesa e régua:** [Concepts, texturas de madeira](https://concepts.app/en/tutorials/how-to-draw-wood-textures/) (aberto): cor de base, depois veios, depois lápis escuro por cima. O que tirei: essa ordem de camadas.
+6. **Moeda, para comparar:** [Easy Drawing Guides, moeda](https://easydrawingguides.com/how-to-draw-a-coin/) (aberto): foi o que mostrou que, de lado, sobra só a borda fina.
+
+O 21st não tem nada de objetos empilhados que sirva: só cartões de site.
 
 ## A frase da figura (só observações; quem decide é o guia)
 
@@ -105,4 +143,6 @@ O que ele pediu:
 
 - [GeoGebra, Filling the Vase](https://www.geogebra.org/m/krfqgvxd): a página só tem um texto e links para uma atividade do Desmos que foi aposentada. **Na ENTREGA de 30/12 eu a citei como referência do vaso sem ter aberto: retiro.**
 - Graphing Stories: o site não abriu daqui.
+- Busca de imagens (Bing, Openverse e Wikimedia): veio vazia, fora do assunto ou bloqueada. As imagens acima foram vistas nas próprias páginas.
+- Nano Banana 2: não usei; nenhuma imagem é gerada antes do Aprovo do estilo.
 - Não achei vídeo de professor que desenha no caderno nem página de livro didático brasileiro para estas três cenas.
