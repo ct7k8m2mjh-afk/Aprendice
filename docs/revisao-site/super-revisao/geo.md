@@ -97,6 +97,8 @@ TERMINADA a revisão em 30/12/2026: 2.684 questões em todas as etapas. Segunda 
 | G13.1 | 50 | 4 | 203 | 14/85/105 | Pdfbdfbc5 C discutível (oficial mantida, alerta explica) | 48 / 2 |
 | G13.2 | 20 | 2 | 95 | 4/30/55 | — | 20 / 0 |
 
+Depois do fechamento (30/12): P8468a4fb (URCA 2027.1 q60 do 1º dia, G04.1), que tinha ficado fora das revisadas, passou pelo fluxo completo e pela auditoria, sem pendência.
+
 ## Anuladas pelo Aprendice (30/12/2026)
 Critério (`docs/coordenacao/LEIA.md`, seção 1): anula quando dois professores às cegas, só pela imagem, não chegam à letra oficial, quando há duas respostas certas ou nenhuma, ou quando o enunciado tem erro ou dado faltando. A letra não se troca e nada se apaga: a questão sai do site e volta se a linha sair de `anuladas-aprendice.json`, onde está o motivo por extenso.
 31 anuladas: 29 das 38 da lista de discutíveis e 2 do pente-fino das 34 ressalvas.
@@ -172,3 +174,9 @@ Lista completa, questão por questão, em `geo-achados.jsonl` (linhas com `"pape
 - Tela G01.1–G01.2 (03/12, trabalho/geo-G01.1-G01.2.tela.json): (1) "5 000 cm / 1 250" com milhar por espaço quebrava a fração empilhada; conteúdo de Geo corrigido (ponto de milhar, 15 campos), o motor pode tratar "d ddd" como um número; (2) Revisão mostra "Questões 0 / Conteúdos 0" ao lado de "4 questões voltam". Enviados à coordenação.
 - Leigo-limite G01.1 (revisto a pedido da coordenação, 03/12): as 10 marcadas antes voltaram à correção nos passos em que o haiku travou (localizar ponto pelas coordenadas, o que fazer com os dados de voo, por que as outras não servem); 2 passaram com o haiku. As 8 restantes (P045279bf, P3af906c1, P4c6fa416, P2346bc9c, Pc668b928, Pcf48cf9d, Pb6a86179, P37a9146c) e P818d9658 (refeita após o vazamento de letra do leigo.py) só falham porque o haiku pede a origem de fatos de atlas que a resolução já dá; a prova sonnet acertou todas. A coordenação aceitou "leigo-limite (dado de atlas)" com duas condições: o fato escrito no passo em que é usado, com o valor exato, e dito como dado que a prova espera que o aluno saiba ou leia no mapa. Conferido nas 9: 1 já cumpria, 8 corrigidas (23 campos; valores conferidos pelo professor novo, trópicos em 23°26′).
 - leigo.py (03/12): mesmo depois do 1edfb9e5, as letras vazavam na conta e no porque ("As alternativas A, C e D", "derruba B e C", rótulo "E: ..."); ampliado. 7 questões de G01 que tinham passado com letra visível foram refeitas (6 passaram; P818d9658 corrigida).
+
+## Questões que entraram no meio da revisão (30/12/2026, ordem do dono: "GARANTE QUE TODAS TERMINEM TODAS AS QUESTOES")
+Feito pela SR-4, no fluxo com auditor. P77e99026 (UECE 2025.2 q76, G10.1) ganhou o gabarito do Aprendice: dois especialistas às cegas marcaram B, igual ao preliminar.
+Professor às cegas: todas as letras iguais à oficial. Aluno leigo (sonnet): todas certas só com a resolução. Auditor em cada resolução
+inteira e outro agente nas mudanças dele: nada a refazer. Tela, 47 questões das quatro matérias: 1440 claro e 1280 escuro, sem erro de console nem
+rolagem lateral; oito animações vistas do início ao fim. `falta.py` dá zero.

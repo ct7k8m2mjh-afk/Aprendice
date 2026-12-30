@@ -308,6 +308,9 @@ def cmd_registra(lote):
                         'problema': k.get('problema', ''), 'correcao': k['como_deve_ficar'] if isinstance(k['como_deve_ficar'], str) else 'lista nova',
                         'status': 'corrigido'})
     for r in ler(base + '.rejeitados.json', []):
+        if isinstance(r, str):  # linha solta "Pxxxx (papel): motivo"
+            mm = re.match(r'(P[0-9a-f]+)\s*(?:\(([^)]*)\))?:?\s*(.*)', r, re.S)
+            r = {'id': mm.group(1), 'papel': mm.group(2) or '', 'motivo': mm.group(3)} if mm else {'motivo': r}
         out.append({'id': r.get('id', ''), 'sub': sub, 'papel': r.get('papel', ''), 'campo': r.get('campo', ''),
                     'problema': r.get('apontamento', r.get('problema', '')), 'correcao': r.get('motivo', r.get('porque', '')),
                     'status': 'não procede'})
@@ -333,6 +336,17 @@ def cmd_final(lote):
     """<lote>.final.json = correções com a versão do professor novo onde ele recusou (ok=false)."""
     base = os.path.join(TRAB, lote)
     conf = {(c['id'], c['campo']): c for c in ler(base + '.conferencia.json', [])}
+    # conferência só das mudanças do auditor (30/12): ajuste substitui; recusa sem texto descarta a mudança
+    for c2 in ler(base + '.conferencia2.json', []):
+        k = conf.get((c2['id'], c2['campo']))
+        if not k:  # item novo de quem conferiu o auditor: entra também (30/12, lote 4 de P02.2)
+            if c2.get('como_deve_ficar') is not None:
+                conf[(c2['id'], c2['campo'])] = dict(c2, ok=False)
+            continue
+        if c2.get('como_deve_ficar') is not None:
+            k['como_deve_ficar'] = c2['como_deve_ficar']
+        elif not c2.get('ok', True):
+            conf.pop((c2['id'], c2['campo']))
     out, troc = [], 0
     for c in ler(base + '.correcoes.json', []):
         k = conf.get((c['id'], c['campo']))
@@ -344,9 +358,16 @@ def cmd_final(lote):
             troc += 1
         out.append(c)
     # o professor novo também pode propor correção fora da lista (`fora_das_correcoes`): entra com o valor atual como `antes`
+    # (vale pelo campo não estar na lista, com ou sem a marca: sem a marca a mudança se perdia calada)
     lote_ent = {e['id']: e for e in ler(base.split('.leigo')[0] + '.json', [])}
+    na_lista = {(c['id'], c['campo']) for c in ler(base + '.correcoes.json', [])}
     for k in conf.values():
-        if k.get('fora_das_correcoes') and k.get('como_deve_ficar') and k['id'] in lote_ent:
+        if (k['id'], k['campo']) in na_lista or k.get('ok', True):
+            continue
+        if not k.get('como_deve_ficar'):
+            print('SEM TEXTO (não aplicado):', k['id'], k['campo'], '-', k.get('problema', '')[:120])
+            continue
+        if k['id'] in lote_ent:
             e = lote_ent[k['id']]
             if not re.match(r'^[A-Za-z_]+(\.[A-Za-z0-9_]+)*$', k['campo']):  # "dados (transcrição…)" não é campo da resolução
                 print('FORA DAS CORREÇÕES sem campo da resolução (não aplicado):', k['id'], k['campo'])
@@ -413,13 +434,14 @@ def cmd_modelo(m, sub, n=15):
     print(out, len(ent), 'questões para converter ao modelo')
 
 
-_VERBO = r'(?:diz|dizem|fala|falam|afirma|afirmam|cai|caem|fica|ficam|erra|erram|serve|servem|troca|inverte|exagera|generaliza|confunde|traz|tem|têm|é|são|está|estão|junta|vale|valem|resume|sobra|sobram|resta|sem|só|também|usa|pede|mostra|aponta|descreve|atribui|põe|reduz|nega|acerta|mistura|amplia|restringe|contradiz|confere|conferem|contraria|contrariam|era|eram|fecha|bate|batem|repete|copia|aparece|aparecem)'
+_VERBO = r'(?:diz|dizem|fala|falam|afirma|afirmam|cai|caem|fica|ficam|erra|erram|serve|servem|troca|inverte|exagera|generaliza|confunde|traz|tem|têm|é|são|está|estão|junta|vale|valem|resume|sobra|sobram|resta|só|também|usa|pede|mostra|aponta|descreve|atribui|põe|reduz|nega|acerta|mistura|amplia|restringe|contradiz|confere|conferem|contraria|contrariam|era|eram|fecha|bate|batem|repete|copia|aparece|aparecem|lê|leem|prende|apaga|deixa|deixam|liga|ligam|afasta|cita|citam|fala|falha|falham)'
 _LETRA = [
     re.compile(r'(?<![\wÀ-ÿ])(?<![A-Z]\. )(?<![A-Z]\.)([BCD])(?![\wÀ-ÿ])(?!\.[A-Z])(?!\. (?:Sebastião|Pedro|João|Maria|Manuel|Afonso|Quixote|Casmurro|Isabel|Carolina|Ana|Inês|Leonor|Dinis|Fernando|Duarte|Henrique|Miguel|Luís|Francisco|Antônio|Benedita|Glória|Plácida|Severina|Eusébia))'),
-    re.compile(r'(?:(?<=\ba )|(?<=\bda )|(?<=\bna )|(?<=à )|(?<=\be )|(?<=com )|(?<=\bou )|(?<=nem )|(?<=tiva )|(?<=tivas )'
-               r'|(?<=letra )|(?<=letras )|(?<=opção )|(?<=gabarito )|(?<=, )|(?<=; )|(?<=\( )|(?<=· ))([AE])(?![\wÀ-ÿ])'),
-    re.compile(r'(?<![\wÀ-ÿ])(?<!“)(?<!/ )(?<!")([AE])(?=\s*[✓✗·,.;:)]|\)| e \[[^\]]{1,2}\]| e [BCD]\b| ' + _VERBO + r'\b)'),
+    re.compile(r'(?:(?<=\bde )|(?<=char )|(?<=rcar )|(?<=olher )|(?<=\ba )|(?<=\bda )|(?<=\bna )|(?<=à )|(?<=\be )|(?<=com )|(?<=\bou )|(?<=nem )|(?<=tiva )|(?<=tivas )'
+               r'|(?<=letra )|(?<=letras )|(?<=opção )|(?<=gabarito )|(?<=, )|(?<=; )|(?<=\( )|(?<=· ))([AE])(?![\wÀ-ÿ])(?! a Z\b)'),
+    re.compile(r'(?<![\wÀ-ÿ])(?<!“)(?<!/ )(?<!")([AE])(?=\s*[✓✗·,.;:)]|\)| e \[[^\]]{1,2}\]| e [BCD]\b| ' + _VERBO + r'\b(?! (?:por|de|do|da|dos|das|entre|em|no|na)\b))'),
     re.compile(r'(?<=\()([AE])(?=\))'),
+    re.compile(r'(?<=\()([AE])(?= (?:ou|e) )'),  # "(A ou C)" na pegadinha (lote 7 de P01.4)
     # SR-7 (03/12): "A (opinião...)", "Descarte A", "derruba A (1876)", "Escolher A por..." vazavam a letra
     re.compile(r'(?<![\wÀ-ÿ\[])([AE])(?=\s*\(|$)'),
     re.compile(r'(?:(?<=[Dd]escarte )|(?<=[Dd]escarta )|(?<=derruba )|(?<=derrubam )|(?<=[Ee]scolher )|(?<=[Ee]scolhe )'
@@ -447,10 +469,11 @@ def esconde_letra(o):
     """Aluno leigo: some a letra da resposta (e das outras) do texto da resolução."""
     if isinstance(o, str):
         o = re.sub(r'\b([ad])\.C\.', lambda m: m.group(1) + '.\x00.', o)  # "a.C."/"d.C." não é letra de alternativa
+        o = re.sub(r'(?i:\b(vitaminas?|hepatite|influenza|classes?|tipos?|grupos?|turma|fator)) ([A-E])\b', lambda m: m.group(1) + ' \x01' + m.group(2).lower(), o)
         for rx in _LETRA:
             o = rx.sub(lambda m: m.group(0) if _APELIDO and m.group(1) not in _APELIDO else m.group(0)[:m.start(1) - m.start(0)] + _APELIDO.get(m.group(1), '[?]')
                        + m.group(0)[m.end(1) - m.start(0):], o)
-        return o.replace('.\x00.', '.C.')
+        return re.sub('\x01([a-e])', lambda m: m.group(1).upper(), o.replace('.\x00.', '.C.'))
     if isinstance(o, list):
         return [esconde_letra(x) for x in o]
     if isinstance(o, dict):
@@ -520,6 +543,39 @@ def cmd_leigo_placar(lote):
         t += 1
 
 
+def cmd_auditor(lote):
+    """AUDITOR (coordenação das super revisões, 30/12/2026): no lugar do professor novo. Grava <lote>.auditor.json com
+    cada questão INTEIRA e a resolução como ficará depois das correções do corretor (aplicadas só aqui, em memória),
+    com a lista dos campos que o corretor mudou. O auditor responde em <lote>.conferencia.json (formato do professor
+    novo; mudança fora da lista com "fora_das_correcoes": true)."""
+    import copy
+    base = os.path.join(TRAB, lote)
+    corr = ler(base + '.correcoes.json', [])
+    out = []
+    for e in ler(base + '.json'):
+        r = copy.deepcopy(res_atual(e))
+        mud = []
+        for c in corr:
+            if c['id'] != e['id']:
+                continue
+            pai, ch = caminho(r, c['campo'])
+            if c.get('apagar'):
+                pai.pop(ch) if isinstance(pai, list) else pai.pop(ch, None)
+            elif isinstance(pai, list) and ch == len(pai):
+                pai.append(norm_alt(c['novo']))
+            else:
+                pai[ch] = norm_alt(c['novo'])
+            mud.append(c['campo'])
+        q = {x: e[x] for x in ('id', 'prova', 'gabarito_oficial', 'texto_da_prova', 'alternativas', 'print',
+                                'ler_o_print', 'ocr_do_print', 'url_da_fonte') if x in e}
+        q['campos_mudados_pelo_corretor'] = mud
+        q['resolucao_depois_das_correcoes'] = {k: r[k] for k in ('erradas', 'resposta', 'armadilha', 'passos', 'antes', 'pista', 'checagem',
+                                                          'alerta', 'essencial', 'caminhos') if k in r}
+        out.append(q)
+    gravar(base + '.auditor.json', out)
+    print(base + '.auditor.json', len(out), 'questões;', len(corr), 'correções aplicadas em memória')
+
+
 SECO = '--seco' in sys.argv
 
 if __name__ == '__main__':
@@ -536,6 +592,8 @@ if __name__ == '__main__':
         cmd_leigo(a[1], int(a[2]) if len(a) > 2 else 1)
     elif a[0] == 'leigo-placar':
         cmd_leigo_placar(a[1])
+    elif a[0] == 'auditor':
+        cmd_auditor(a[1])
     elif a[0] == 'final':
         cmd_final(a[1])
     elif a[0] == 'registra':

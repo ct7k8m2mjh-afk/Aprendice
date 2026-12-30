@@ -484,35 +484,7 @@ html.ini3 .grande-num { font-size: 15px; font-weight: 600; line-height: 1.3; whi
 @media (hover: hover) { html.ini3 .grande-item:hover { border-color: var(--borda2); transform: translateY(-1px); } html.ini3 .grande-item:hover .grande-seta { transform: translateX(4px); } }
 html.ini3 a.grande-item:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
 html.ini3 .grande-palco { position: relative; border-radius: 14px; overflow: hidden; background: linear-gradient(120deg, color-mix(in srgb, var(--marca-lima) 20%, var(--folha)), color-mix(in srgb, var(--marca-lima) 6%, var(--folha)) 72%); }
-html.ini3 .fp-palco { flex: 0 1 420px; min-width: 0; min-height: 220px; --fw: min(320px, calc(100% - 72px)); }
-html.ini3 .fp-cartao { position: absolute; top: calc((100% - 180px) / 2); left: calc((100% - var(--fw) - 40px) / 2 + 2px); width: var(--fw); height: 164px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
-  border-radius: 12px; background: color-mix(in srgb, var(--c) 15%, var(--folha)); border: 1px solid color-mix(in srgb, var(--c) 38%, var(--folha)); box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .3);
-  transform-origin: 50% 100%; will-change: transform, opacity; animation: r15-fp-passa 20s cubic-bezier(.4, 0, .2, 1) infinite; animation-delay: calc(var(--i) * 5s - 20s); }
-html.ini3 .fp-cartao:nth-child(1) { z-index: 4; }
-html.ini3 .fp-cartao:nth-child(2) { z-index: 3; transform: translate(14px, 6px) rotate(2deg); }
-html.ini3 .fp-cartao:nth-child(3) { z-index: 2; transform: translate(28px, 12px) rotate(4deg); }
-html.ini3 .fp-cartao:nth-child(4) { z-index: 1; opacity: 0; }
-@keyframes r15-fp-passa {
-  0%, 21% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 4; }
-  21.01% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 5; }
-  23% { opacity: 1; }
-  25% { transform: translate(-112%, 4px) rotate(-5deg); opacity: 0; z-index: 5; }
-  25.01%, 46% { transform: translate(28px, 12px) rotate(4deg); opacity: 0; z-index: 1; }
-  50%, 71% { transform: translate(28px, 12px) rotate(4deg); opacity: 1; z-index: 2; }
-  75%, 96% { transform: translate(14px, 6px) rotate(2deg); opacity: 1; z-index: 3; }
-  100% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 4; }
-}
-html.ini3 .fp-cartao > * { animation: r15-fp-texto 20s cubic-bezier(.4, 0, .2, 1) infinite; animation-delay: inherit; }
-html.ini3 .fp-cartao:nth-child(n+2) > * { opacity: 0; }
-@keyframes r15-fp-texto { 0%, 21% { opacity: 1; } 25%, 96% { opacity: 0; } 100% { opacity: 1; } }
-@media (hover: hover) { html.ini3 .grande-item:hover .fp-cartao, html.ini3 .grande-item:hover .fp-cartao > * { animation-play-state: paused; } }
-html.ini3 .grande-item:focus-visible .fp-cartao, html.ini3 .grande-item:focus-visible .fp-cartao > * { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { html.ini3 .fp-cartao, html.ini3 .fp-cartao > * { animation: none !important; } }
-html.ini3 .fp-tema { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html.ini3 .fp-tema i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
-html.ini3 .fp-frente { flex: 1; min-height: 0; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; color: var(--tinta); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-html.ini3 .fp-resp { display: flex; align-items: center; gap: 7px; min-height: 28px; padding: 0 10px; border-radius: 8px; background: color-mix(in srgb, var(--folha) 78%, transparent); border: 1px solid color-mix(in srgb, var(--c) 26%, var(--folha)); font-size: 15px; color: var(--lapis); }
-html.ini3 .fp-resp svg { flex: none; width: 14px; height: 14px; fill: none; stroke: var(--t-texto); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html.ini3 .fv-palco { flex: 0 1 420px; min-width: 0; min-height: 220px; }
 html.ini3 .in2.pz.nv .m15 { display: flex; flex-direction: column; min-width: 0; padding: 18px 22px; border-radius: var(--r-dest); background: var(--folha); border: 1px solid var(--linha); box-shadow: var(--sombra-folha); --mp: var(--p); }
 html.ini3 .in2.pz.nv .m15 .mp-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin: 2px 0 10px; }
 html.ini3 .in2.pz.nv .m15 .mp-total b { font: 700 clamp(34px, 2.6vw, 42px)/1 var(--fonte); letter-spacing: -0.03em; color: var(--tinta); font-variant-numeric: tabular-nums; }
@@ -568,7 +540,6 @@ html.ini3 .in2.pz.nv .p15 .bq-tecla { min-height: 44px; padding: 0 16px; font-si
   html.ini3.ini3 .in2.pz.nv :is(h2, h3).tt.mp-tit { font-size: 22px; }
   html.ini3.ini3 .in2.pz.nv .tt:not(.mp-tit)::before, html.ini3.ini3 .grande-tit.tt::before { width: 48px; height: 48px; }
   html.ini3.ini3 .in2.pz.nv .tt.mp-tit::before { width: 42px; height: 42px; }
-  html.ini3 .fp-frente { font-size: 15px; }
   html.ini3 .grande-txt { flex-basis: 196px; }
   html.ini3 .in2.pz.nv .pc15 .bp-corpo { grid-template-columns: 124px minmax(0, 1fr); gap: 20px; padding: 0 22px 0 20px; }
   html.ini3 .in2.pz.nv .pc15 .bp-corpo > .bp-obj { width: 124px; }

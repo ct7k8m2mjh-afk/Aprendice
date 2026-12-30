@@ -9,7 +9,7 @@
  * sua pista (o azul na de cá, o laranja na de lá): quando se encontram, um passa pelo outro, não batem.
  */
 import { some, seg, ret, deixa } from './ferramentas.mjs';
-import { letras, nota2, rot, conta, caixa, anda as voa } from './letras.mjs';
+import { letras, nota2, rot, conta, caixa, anda as voa } from './escala.mjs';
 import { ilustra } from './ilustra.mjs';
 import { aoLado, largura } from './nota.mjs';
 import { monta } from './tempo.mjs';
@@ -24,13 +24,13 @@ export const numeros = () => { const junto = V1 + V2, h = D / junto; return { D,
 export const dados = ['D', 'v1', 'v2'];
 const N = numeros(), lim = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, p) => a + (b - a) * p, n1 = (x) => (Math.round(x * 10) / 10).toString();
 
-/** o palco: 1,5 px por km. R = o pé da estrada, BAR = o alto da faixa dos 300 km, KMS = a base dos km de cada um, L1 a L3 = as três linhas da conta */
+/** o palco: 1,5 px por km. R = o pé da estrada, BAR = o alto da faixa dos 300 km, KMS = a base dos km de cada um, L1 e L2 = as linhas da equação, à esquerda; L3 = a do resultado, à direita e maior */
 export const KM = 1.5, X0 = 114, X = (km) => X0 + km * KM, ALTO = 12;
-export const medidas = (H) => { const R = H >= 330 ? 172 : H >= 300 ? 158 : 134, K = R + (H >= 330 ? 38 : 39), [a, b, c] = H >= 330 ? [32, 58, 91] : H >= 300 ? [25, 49, 83] : [23, 45, 80]; return { R, CA: R - 5, LA: R - 20, BAR: R + 9, KMS: K, L1: K + a, L2: K + b, L3: K + c }; };
+export const medidas = (H) => { const R = H >= 330 ? 172 : H >= 300 ? 158 : 134, K = R + (H >= 330 ? 38 : 39), [a, b, c] = H >= 330 ? [38, 76, 84] : H >= 300 ? [34, 70, 84] : [32, 66, 78]; return { R, CA: R - 5, LA: R - 20, BAR: R + 9, KMS: K, L1: K + a, L2: K + b, L3: K + c }; };
 /** largura dos números e nomes (Inter Tight 700), por px de letra: para o número de um nome sair do lugar exato dele */
 const L21 = { 0: 0.6553, 1: 0.3994, 2: 0.5972, 3: 0.627, 5: 0.6138, 6: 0.6299, 8: 0.6313, 9: 0.6299 }, larg = (s, T) => [...String(s)].reduce((w, q) => w + L21[q] * T, 0);
-/** a coluna da conta: os três sinais de igual ficam em EX, um embaixo do outro */
-const EX = 204;
+/** os iguais da equação ficam em EX, um embaixo do outro; ACABA = onde ela termina */
+const EX = (C) => 114 + C * 4.1, ACABA = (C) => EX(C) + C * 2.1;
 
 const VOLTA = { reto: true, conta: 0.3 };
 export const roteiro = {
@@ -68,7 +68,7 @@ const relogio = (x, y, t) => { const c = y - 22.6, p = (g, l, w) => `<line class
 const RX = 490, RY = (H) => (H < 300 ? 58 : 66);
 
 export const desenho = (H, E = linha.fim) => {
-  const { R, CA, LA, BAR, KMS, L1, L2, L3 } = medidas(H), { R: T, C } = letras(H), ESP = T * 0.2, t = anda(E.t1) + anda(E.t2), pe = E.t2 > 0 ? E.t2 : E.t1, [a, b] = lugar(t).map(X), CH = R - 31;
+  const { R, CA, LA, BAR, KMS, L1, L2, L3 } = medidas(H), { R: T, C, M: TM } = letras(H), ESP = T * 0.2, t = anda(E.t1) + anda(E.t2), pe = E.t2 > 0 ? E.t2 : E.t1, [a, b] = lugar(t).map(X), CH = R - 31;
   let f = '', o = '', n = '', v = '';
   const nome = (x, y, s, cor = '', luz = 0, a = 'start') => rot(x, y, s, T, { a, cor, luz }), quadro = (x, y, s) => caixa(x, y, s, T, true);
   // a paisagem: morros, árvores e as duas cidades
@@ -96,22 +96,22 @@ export const desenho = (H, E = linha.fim) => {
   [[E.k1, V1, V1 / 2, V1 * N.h / 2, 'sen', E.p1, E.m1, E.h1, E.c1, N.d1, E.aK1, 1], [E.k2, V2, D - V2 / 2, D - V2 * N.h / 2, 'cos', E.p2, E.m2, E.h2, E.c2, N.d2, E.aK2, 2]].forEach(([k, s, km1, km2, cor, q, m, h, r, d, luz, i]) => {
     const w = larg(s, T), x = mix(X(km1) - (w + km) / 2, X(km2) - T * 3.9, m), z = x + w + T * 1.05; de[i] = { x: x + w / 2, y: KMS, l: 'm', T }; alvoH[i] = { x: z, y: KMS, l: 'm', T };
     if (k <= 0) return; f += some(quadro(x + w / 2, KMS, s), Math.min(k, Math.max(luz * (1 - r), E.aS * (1 - lim(q * 5))))) + (h >= 1 ? some(quadro(z, KMS, N.h), 1 - r) : '');
-    n += some(some(nome(x, KMS, s, cor, Math.max(luz * (1 - r), E.aS)), deixa(q)) + some(nome(x + w + ESP, KMS, 'km', cor), 1 - lim(m * 3)) + some(nome(x + w + T * 0.5, KMS, '·', cor, 0, 'middle'), lim(h * 5 - 1)) + (h >= 1 ? nome(z, KMS, N.h, cor, 1 - r, 'middle') : '') + some(nome(z + T * 0.55, KMS, `= ${d} km`, cor), r), k);
+    n += some(some(nome(x, KMS, s, cor, Math.max(luz * (1 - r), E.aS)), deixa(q)) + some(nome(x + w + ESP, KMS, 'km', cor), 1 - lim(m * 3)) + some(nome(x + w + T * 0.38, KMS, '·', cor, 0, 'middle'), lim(h * 5 - 1)) + (h >= 1 ? nome(z, KMS, N.h, cor, 1 - r, 'middle') : '') + some(nome(z + T * 0.55, KMS, `= ${d} km`, cor), r), k);
   });
   // a conta, linha por linha: os três iguais ficam um embaixo do outro
-  const W = (s) => largura(String(s), C), m = (x, y, s, op = {}) => conta(x, y, s, C, op), F = EX - 13, G = EX + 13, wt = W('t'), M = (x, y) => ({ x, y, l: 'mao', dx: C * 0.1, T: C });
-  const x90 = F - wt - 1 - W(V2) / 2, xm = x90 - W(V2) / 2 - 12, x60 = xm - 12 - wt - 1 - W(V1) / 2, x150 = F - wt - 1 - W(N.junto) / 2, x300 = G + W(D) / 2, FX = G + 21, IG = FX + 34, HX = IG + 13 + W(N.h) / 2, qd = (x, y, s) => caixa(x + C * 0.1, y, s, C);
+  const W = (s) => largura(String(s), C), m = (x, y, s, op = {}) => conta(x, y, s, C, op), EQ = EX(C), F = EQ - C * 0.58, G = EQ + C * 0.58, SN = C * 0.55, wt = W('t'), M = (x, y) => ({ x, y, l: 'mao', dx: C * 0.1, T: C });
+  const x90 = F - wt - 1 - W(V2) / 2, xm = x90 - W(V2) / 2 - SN, x60 = xm - SN - wt - 1 - W(V1) / 2, x150 = F - wt - 1 - W(N.junto) / 2, x300 = G + W(D) / 2, TX = ACABA(C) + 34, IT = TX + wt + C * 0.55, FX = IT + C * 1.45, IG = FX + C * 1.35, HX = IG + C * 0.5 + largura(String(N.h), TM) / 2, qd = (x, y, s) => caixa(x + C * 0.1, y, s, C);
   const l1 = [[E.p1, V1, x60, 'sen', E.p2], [E.p2, V2, x90, 'cos', E.v3]];
   l1.forEach(([q, s, x, cor, prox], i) => { if (q < 1) return; const luz = 1 - lim(prox * 6), j = Math.max(luz, E.aJ * (1 - E.soma)); n += m(x, L1, s, { cor, luz: j }) + some(m(x + W(s) / 2 + 1, L1, 't', { a: 'start', cor }), i ? lim(E.v3 * 6) : lim(E.p2 * 6)); f += some(qd(x, L1, s), j); });
-  n += some(m(xm, L1, '+'), lim(E.p2 * 6)) + some(m(EX, L1, '='), lim(E.v3 * 6)) + (E.v3 >= 1 ? m(x300, L1, D) : ''); f += E.v3 >= 1 ? some(qd(x300, L1, D), 1 - lim(Math.max(E.aJ, E.soma) * 4)) : '';
-  n += some(some(m(x150, L2, N.junto), deixa(E.v150)) + m(F, L2, 't', { a: 'end' }) + m(EX, L2, '=') + some(m(x300, L2, D), deixa(E.v300)), E.soma);
+  n += some(m(xm, L1, '+'), lim(E.p2 * 6)) + some(m(EQ, L1, '='), lim(E.v3 * 6)) + (E.v3 >= 1 ? m(x300, L1, D) : ''); f += E.v3 >= 1 ? some(qd(x300, L1, D), 1 - lim(Math.max(E.aJ, E.soma) * 4)) : '';
+  n += some(some(m(x150, L2, N.junto), deixa(E.v150)) + m(F, L2, 't', { a: 'end' }) + m(EQ, L2, '=') + some(m(x300, L2, D), deixa(E.v300)), E.soma);
   f += some(some(qd(x150, L2, N.junto), 1 - lim(E.v150 * 5)) + some(qd(x300, L2, D), 1 - lim(E.v300 * 5)), E.aD * E.soma);
-  n += some(m(F, L3, 't', { a: 'end' }) + m(EX, L3, '='), E.tig) + some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.6" x1="${n1(FX - 19)}" y1="${n1(L3 - C * 0.26)}" x2="${n1(FX + 19)}" y2="${n1(L3 - C * 0.26)}"/>`, lim(E.v300 * 5 - 1)) + (E.v300 >= 1 ? m(FX, L3 - C * 0.5, D) : '') + (E.v150 >= 1 ? m(FX, L3 + C * 0.5, N.junto) : '');
-  n += some(m(IG, L3, '=') + conta(HX, L3, N.h, C, { cor: 'f' }) + conta(HX + W(N.h) / 2 + 3, L3, 'h', C, { cor: 'f', a: 'start' }), E.horas);
+  n += some(m(TX, L3 - 2, 't', { a: 'start' }) + m(IT, L3 - 2, '='), E.tig) + some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.6" x1="${n1(FX - C * 0.85)}" y1="${n1(L3 - C * 0.26)}" x2="${n1(FX + C * 0.85)}" y2="${n1(L3 - C * 0.26)}"/>`, lim(E.v300 * 5 - 1)) + (E.v300 >= 1 ? m(FX, L3 - C * 0.5, D) : '') + (E.v150 >= 1 ? m(FX, L3 + C * 0.5, N.junto) : '');
+  n += some(m(IG, L3 - 2, '=') + conta(HX, L3 + TM * 0.12, N.h, TM, { cor: 'f' }) + conta(HX + largura(String(N.h), TM) / 2 + TM * 0.22, L3 + TM * 0.12, 'horas', TM, { cor: 'f', a: 'start' }), E.horas);
   f += (E.v300 >= 1 ? some(qd(FX, L3 - C * 0.5, D), 1 - lim(E.v150 * 6)) : '') + (E.v150 >= 1 ? some(qd(FX, L3 + C * 0.5, N.junto), 1 - lim(E.horas * 6)) : '');
   // quem está a caminho
   v += voa(E.p1, de[1], M(x60, L1), V1) + voa(E.p2, de[2], M(x90, L1), V2, { sai: [-20, 18], chega: [120, KMS + 18 - L1] }) + voa(E.v3, { x: x3, y: KMS, l: 'm', T }, M(x300, L1), D, { sai: [-50, 2], chega: [14, -18] });
-  v += voa(E.v300, M(x300, L2), M(FX, L3 - C * 0.5), D, { sai: [46, 4], chega: [46, -4] }) + voa(E.v150, M(x150, L2), M(FX, L3 + C * 0.5), N.junto, { sai: [-14, 36], chega: [-46, 2] });
+  v += voa(E.v300, M(x300, L2), M(FX, L3 - C * 0.5), D, { sai: [40, -10], chega: [-40, -4] }) + voa(E.v150, M(x150, L2), M(FX, L3 + C * 0.5), N.junto, { sai: [-6, C * 1.25], chega: [-80, L2 + C * 1.1 - L3 - C * 0.5] });
   const daH = { x: hx, y: hy, l: 'm', T }; v += voa(E.h1, daH, alvoH[1], N.h, { sai: [-40, 90], chega: [90, -60] }) + voa(E.h2, daH, alvoH[2], N.h, { sai: [0, 60], chega: [0, -40] });
   return o + f + n + v;
 };
@@ -127,7 +127,10 @@ export const nota = (H, { k, pedacos, E }, _estilo = frase, { z = 1 } = {}) => {
   if (k === 1) return la(250, alto, [[250 + largura('Uma hora:', t.t1) + 9, alto - 6], [400, alto - 6], [RX - 62, RY(H) - 28]]);
   if (k === 2) return la(230, alto, [[300, fim], [304, fim + 14], [X(V1 * N.h) - 2, LA - 46]], true);
   // ao lado da conta: a seta curta aponta a linha
-  if (k < 6) { const y = [L1, L2, L3][k - 3] + (k === 5 ? -4 : 0), x = k === 5 ? 352 : 312; return la(x, k === 3 ? KMS + (H < 330 ? 40 : 42) : H < 330 && k === 5 ? y - 6 : y, k === 3 ? [[x - 8, KMS + 36], [x - 22, KMS + 34], [x - 36, L1 - 3]] : [[x - 8, y - 6], [x - 20, y - 9], [x - 34, y - 7]], k === 3); }
+  const { C, M: TM } = letras(H), x = ACABA(C) + 50;
+  if (k === 3) return la(x, KMS + (H < 330 ? 40 : 42), [[x - 8, KMS + 36], [x - 20, KMS + 34], [x - 34, L1 - 5]], true);
+  if (k === 4) return la(x, L2 - 6, [[x - 8, L2 - 12], [x - 20, L2 - 14], [x - 34, L2 - 9]]);
+  if (k === 5) { const u = ACABA(C) + 34 + C * 3.9; return la(u, KMS + (H < 330 ? 25 : 27), [[u - 8, KMS + 21], [u - 22, KMS + 20], [u - 34, L3 - C * 1.25]]); }
   if (k === 7) return la(290, alto, [[340, fim], [350, fim + 8], [b + 34, LA - 42]]);
   return la(180, alto, [[208, fim], [202, fim + 14], [a - 42, CA - 40]]);
 };

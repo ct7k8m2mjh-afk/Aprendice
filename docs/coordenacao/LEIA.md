@@ -17,6 +17,11 @@ informações está retardando seu trabalho… melhore"). Vale para toda sessão
   prompt e o que eu peço para a outra sessao"): se é de desenho ou de tela, a coordenação não faz. Ela melhora o pedido e
   passa à sessão da área: as palavras dele, a leitura do que ele quer, a referência já buscada, o que não mudar, a prova
   de que ficou bom e o formato da entrega. Modelo: `docs/revisao/mat/cenas/DESENHO-DE-VERDADE.md`.
+- **Enquanto o dono não responde, a coordenação não espera parada** (dono, 30/12/2026: "Voce pode revisar mais coisas enquanto eu
+  nao respondo . Me trazer novas opcoes pensar em coisas novas"): revisa o site como aluno, conserta o que não muda o visual e leva
+  ideia nova à página de aprovação. Ideia só vai a ele se: muda o que o aluno faz; vem com questão real do banco e a contagem de
+  quantas ela alcança; outro agente tentou derrubar e não conseguiu; e cabe numa imagem que se entende em segundos. No máximo três
+  por vez, nunca repetida nem já recusada.
 - **Publicar**: só a coordenação geral. Outra sessão publica apenas com ordem direta do dono, pelo mesmo passo a passo
   (seção 5), e avisa a coordenação antes de começar, para não haver duas publicações ao mesmo tempo.
 - **Problema visual sem sessão responsável**: vai ao Ateliê (dono, 21/12/2026).
@@ -32,6 +37,11 @@ informações está retardando seu trabalho… melhore"). Vale para toda sessão
   oficial não se anula: explica-se na resolução. Também não se anula quando os dois erram, mas um fato, uma conta ou uma medida que
   qualquer um pode conferir prova que a oficial está certa e é a única (`Pd4ca228f`, Santa Casa 2024 q40, e `Pd331313a`, UPE 2020
   q86): a prova vai para a resolução.
+
+- **Erro achado se procura em todas** (dono, 30/12/2026: "Precisa verificar as questoes que ja foram publicadas, isso deve ser regra. Se
+  for achado algum erro que pode ter sido cometido anteriormente tem que ser revisado todas novamente para corrigilo"): quem acha um erro
+  que pode se repetir avisa a coordenação das super revisões, que procura o mesmo tipo de erro em todas as questões publicadas, das nove
+  matérias, corrige e registra. Passo a passo e situação de cada busca: `docs/revisao-site/super-revisao/VARREDURAS.md`.
 
 ## 2. A entrega (uma mensagem, neste formato)
 
@@ -55,6 +65,9 @@ Regras da entrega:
    própria sessão. A coordenação só é chamada para entrega, bloqueio ou pergunta que só o dono responde.
 2. **Antes de entregar, atualizar o ramo** com o `app-prototipo-completo` (rebase ou merge) e rodar
    `ferramentas/coordenacao/confere.sh`. A junção fica direta e o teste já vale para o que vai ao ar.
+   **Prova do borrão** (dono, 30/12/2026; `CLAUDE.md`, princípio 8): toda proposta ou entrega visual leva a imagem de
+   `node ferramentas/visual/borrao.cjs <endereço> <saida.png> <seletor>` e uma linha com as informações da tela em ordem de prioridade. Se
+   no borrão o que se destaca não é o primeiro da lista, refaz antes de mandar. A coordenação devolve sem olhar o resto.
 3. **Visual só com permissão:** Aprovo na página de aprovação, ou ordem direta do dono descrevendo aquela mudança, com a frase
    dele citada ("pode fazer" e "resolva" não contam). Sem isso, a entrega volta.
 4. **Um assunto por entrega.** Duas mudanças sem relação são duas entregas (uma pode ir ao ar sem esperar a outra).

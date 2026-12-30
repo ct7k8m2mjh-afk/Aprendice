@@ -189,6 +189,11 @@ O dono, sobre a cena irmã: "Eu quero que ensine a equeacao e a resolucao" e "ER
 
 **Carros:** depois do encontro, a equação do Exemplo é montada com os números do desenho e resolvida, com os iguais um embaixo do outro: 60t + 90t = 300; 150t = 300; t = 300 sobre 150 = 2 h. Fica na tela até o fim, junto com 60 · 2 = 120 km e 90 · 2 = 180 km.
 
-**Média:** duas linhas que ficam até o fim: 2 + 2 + 3 + 6 + 7 = 20; média = 20 sobre 5 = 4.
+**Média:** a conta fica até o fim: 2 + 2 + 3 + 6 + 7 = 20; média = 20 sobre 5 = 4 livros.
 
-**Letras** (peças em `figuras/letras.mjs`, sem mexer no motor), em 1440 × 900: nota 18 e 21; conta à mão 22; nomes e números do desenho 14. A entrelinha da nota (0,82) não mudou. Na folha baixa, o nome e a conta crescem um pouco dentro da figura, porque ela encolhe na tela: nenhum nome fica abaixo de 12,5 px nem a conta abaixo de 18,8.
+**O que importa é maior** (o dono, 30/12, 19h38: "organizar e entender quais infrmacoes tem prioridade deixando as com uma fonte maior que as outras"):
+
+- Carros: 1.º "2 horas"; 2.º a equação; 3.º o desenho; por último os rótulos e a frase.
+- Média: 1.º "4 livros"; 2.º a soma e a divisão por 5; 3.º o desenho; por último os rótulos e a frase.
+
+Em 1440 × 900 (peças em `figuras/escala.mjs`): resultado 46 (carros) e 52 (média); conta 28; nota 18 e 21; nomes e números do desenho 14. A entrelinha da nota (0,82) não mudou. Na prova do borrão, "2 horas" e "4 livros" são o texto da figura que ainda se lê.

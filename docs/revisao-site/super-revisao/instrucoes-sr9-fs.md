@@ -23,7 +23,7 @@ termo técnico (arché, logos, mais-valia, fato social...) explicado em poucas p
 Passos curtos, um assunto por passo. PROIBIDO INFLAR: texto só cresce se faltava algo de que o aluno precisou.
 
 Papéis e saídas (fluxo novo): PROFESSOR → `<lote>.professor.json` (formato do FLUXO NOVO em `instrucoes-agentes.md`);
-ALUNO LEIGO (`haiku`) → `<lote>.leigo<t>.json` (formato da seção ALUNO LEIGO); CORRETOR → `<lote>.correcoes.json`,
+ALUNO LEIGO (`sonnet`) → `<lote>.leigo<t>.json` (formato da seção ALUNO LEIGO); CORRETOR → `<lote>.correcoes.json`,
 `.rejeitados.json`, `.dados.json`, `.gabarito.json` (seção CORRETOR; usa `professor.json` e `leigo1.json`; papel
 "professor" ou "aluno-leigo"); PROFESSOR NOVO → `<lote>.conferencia.json`. Depois a sessão roda `aplica --seco`,
 `final`, `aplica`, `registra`, e o leigo novo (`leigo <lote> 2`) refaz as que falharam (até 3 tentativas).

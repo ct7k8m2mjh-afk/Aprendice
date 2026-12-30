@@ -3,12 +3,12 @@
  * movimentos/sequencia de cada dessnhos de acordo com o mundo real"): cada um leva a própria pilha até o lugar da ordem; os da moda e a da
  * mediana levantam a mão; na divisão, quem tem mais pega o livro de cima e entrega na mão do vizinho, que passa adiante até quem tem menos
  * (corrente humana, como a mudança de uma livraria); a régua sai de trás do balcão nas mãos da amiga do meio. A sequência, passo a passo,
- * está em cenas/OBJETOS.md, "Rodada 2". Todo número da conta sai do desenho, e a conta inteira fica na tela até o fim, em duas linhas: a soma
- * (2 + 2 + 3 + 6 + 7 = 20) e a média (20 sobre 5 = 4).
+ * está em cenas/OBJETOS.md, "Rodada 2". Todo número da conta sai do desenho, e a conta inteira fica na tela até o fim, lado a lado: a soma
+ * (2 + 2 + 3 + 6 + 7 = 20) e a média (20 sobre 5 = 4), com o 4 na maior letra.
  * O DESENHO é ilustração 2D (ilustracoes/cenas/media/): cabeça e tronco são peças; o braço dobra no cotovelo e é traçado aqui, no mesmo traço.
  */
 import { some, deixa } from './ferramentas.mjs';
-import { letras, nota2, rot, conta as escreve, caixa, anda as voa } from './letras.mjs';
+import { letras, nota2, rot, conta as escreve, caixa, anda as voa } from './escala.mjs';
 import { ilustra } from './ilustra.mjs';
 import { aoLado, largura } from './nota.mjs';
 import { monta } from './tempo.mjs';
@@ -33,14 +33,14 @@ const PEGA = 0.28, ERGUE = 0.27, DA = 0.72, POE = 0.3, SOLTA = 0.15, PARTES = PA
 
 const VAI = { ate: 1, reto: true };
 export const roteiro = {
-  comeco: { ordem: 0, a0: 0, aF: 0, a2: 0, a3: 0, c2: 0, c3: 0, n2: 0, n3: 0, a5: 0, aT: 0, s0: 0, s1: 0, s2: 0, s3: 0, s4: 0, soma: 0, v20: 0, v5: 0, b0: 0, b1: 0, b2: 0, b3: 0, b4: 0, desce: 0, res: 0 },
+  comeco: { ordem: 0, a0: 0, aF: 0, a2: 0, a3: 0, c2: 0, c3: 0, n2: 0, n3: 0, a5: 0, aT: 0, s0: 0, s1: 0, s2: 0, s3: 0, s4: 0, soma: 0, v20: 0, v5: 0, tig: 0, b0: 0, b1: 0, b2: 0, b3: 0, b4: 0, desce: 0, res: 0 },
   momentos: [
     { fala: ['Em ordem:', { com: 'ordem', t: ' do menor ao maior.' }], luz: { a0: 1 }, move: { ordem: { ate: 1, em: 3.6, reto: true, conta: 0.6 } } },
     { fala: ['O que mais aparece:', { com: 'c2', t: ' moda {moda}.' }], luz: { a2: 1 }, move: { c2: { ate: 1, em: 0.5 }, n2: { ate: 1, em: 0.3, depois: 'c2', conta: 0.8 } } },
     { fala: ['O do meio:', { com: 'c3', t: ' mediana {mediana}.' }], luz: { a3: 1 }, move: { c3: { ate: 1, em: 0.5 }, n3: { ate: 1, em: 0.3, depois: 'c3', conta: 0.8 } } },
     { fala: ['Some todos:', { com: 'soma', t: ' {s} livros.' }], luz: { aT: 1 }, move: { ...Object.fromEntries(V.map((_, i) => ['s' + i, { ...VAI, em: [1.15, 1.15, 1.2, 1.35, 1.5][i], conta: 0.1, ...(i ? { depois: 's' + (i - 1) } : {}) }])), soma: { ate: 1, em: 0.4, depois: 's4', conta: true } } },
-    { fala: ['Divida por {n}:', { com: 'b0', t: ' pilhas iguais.' }], luz: { a5: 1 }, move: { v20: { ...VAI, em: 0.8, conta: 0.2 }, v5: { ...VAI, em: 2.2, conta: 0.4, depois: 'v20' }, ...Object.fromEntries(PASSA.map((_, i) => ['b' + i, { ...VAI, em: Math.round(100 * PARTES[i] * JEITO[i]) / 100, conta: 0.1, depois: i ? 'b' + (i - 1) : 'v5' }])) } },
-    { fala: ['A média é', { com: 'res', t: ' {media} livros.' }], luz: { aF: 1 }, move: { desce: { ate: 1, em: 1.9, reto: true, conta: 0.2 }, res: { ate: 1, em: 0.5, depois: 'desce', conta: true } } },
+    { fala: ['Divida por {n}:', { com: 'b0', t: ' pilhas iguais.' }], luz: { a5: 1 }, move: { v20: { ...VAI, em: 0.8, conta: 0.2 }, v5: { ...VAI, em: 2.2, conta: 0.2, depois: 'v20' }, tig: { ate: 1, em: 0.4, conta: 0.4, depois: 'v5' }, ...Object.fromEntries(PASSA.map((_, i) => ['b' + i, { ...VAI, em: Math.round(100 * PARTES[i] * JEITO[i]) / 100, conta: 0.1, depois: i ? 'b' + (i - 1) : 'tig' }])) } },
+    { fala: ['Cada um ficou', { com: 'res', t: ' com {media} livros.' }], luz: { aF: 1 }, move: { desce: { ate: 1, em: 1.9, reto: true, conta: 0.2 }, res: { ate: 1, em: 0.5, depois: 'desce', conta: true } } },
   ],
 };
 export const linha = monta(roteiro, numeros);
@@ -74,10 +74,10 @@ const caminho = (j, p, U, tem) => {
   return { c, d, x: mix(CX(c - q), CX(c - q - 1), s), alto: s < 0.5 ? mix(A, M, macio(2 * s)) : mix(M, B, macio(2 * s - 1)), dentro, fora };
 };
 
-/** as duas linhas da conta */
-const linhas = (H) => (H >= 330 ? { L1: 24, L2: 58 } : { L1: 21, L2: 53 });
+/** a base da soma, à esquerda, e a da média, à direita e maior */
+const linhas = (H) => (H >= 330 ? { L1: 32, L2: 42 } : { L1: 30, L2: 38 });
 export const desenho = (H, E = linha.fim) => {
-  const { y0, r, U, LW } = medidas(H), { R: TN, C: TC } = letras(H), NUM = y0 + 54, NOME = y0 + 71, C = ['cos', 'cos', 'sen', '', ''], fica = 1 - lim(E.v20 * 1.6), T = [E.c2, E.c2, E.c3, 0, 0].map((p) => p * fica);
+  const { y0, r, U, LW } = medidas(H), { R: TN } = letras(H), TC = 28, TM = 52, NUM = y0 + 54, NOME = y0 + 71, C = ['cos', 'cos', 'sen', '', ''], fica = 1 - lim(E.v20 * 1.6), T = [E.c2, E.c2, E.c3, 0, 0].map((p) => p * fica);
   let f = '', o = '', n = '', v = '';
   const P = PASSA.map((_, i) => E['b' + i]), L = lugares(E.ordem), agora = P.findIndex((p) => p > 0 && p < 1);
   // quantos livros há na pilha de cada um (o que está na mão não conta)
@@ -125,20 +125,20 @@ export const desenho = (H, E = linha.fim) => {
   // quantos amigos são: do lado do balcão, para não parecer mais uma pilha
   const LX = 460, LY = y0 + 25;
   f += some(caixa(LX, LY, N.n, TN, true), E.a5); n += some(rot(LX, LY, N.n, TN), deixa(E.v5)) + rot(LX + TN * 0.55, LY, 'amigos', TN, { a: 'start' });
-  // a conta, em duas linhas: a soma, e embaixo a média
-  const { L1, L2 } = linhas(H), S = (i) => 58 + i * 28, SI = S(4) + 13, S20 = SI + 27, MX = 52, IG = MX + largura('média', TC) + 6, FX = IG + 31, IG2 = FX + 19, m = (x, y, q, op = {}) => escreve(x, y, q, TC, op), em = (x, y) => ({ x, y, l: 'mao', dx: TC * 0.1, T: TC }), qd = (x, y, q) => caixa(x + TC * 0.1, y, q, TC), YA = L2 - TC * 0.5, YB = L2 + TC * 0.5;
+  // a conta: a soma, e à direita a média, com o resultado na maior letra
+  const { L1, L2 } = linhas(H), PA = TC * 1.24, S = (i) => 58 + i * PA, SI = S(4) + TC * 0.55, S20 = SI + TC * 1.2, MX = S20 + TC * 1.9, IG = MX + largura('média', TC) + TC * 0.3, FX = IG + TC * 1.35, IG2 = FX + TC * 0.85, XR = IG2 + TC * 0.75 + largura('4', TM) / 2, m = (x, y, q, op = {}) => escreve(x, y, q, TC, op), em = (x, y) => ({ x, y, l: 'mao', dx: TC * 0.1, T: TC }), qd = (x, y, q) => caixa(x + TC * 0.1, y, q, TC), YA = L2 - TC * 0.5, YB = L2 + TC * 0.5;
   V.forEach((q, i) => {
     const p = E['s' + i], prox = i < 4 ? E['s' + (i + 1)] : E.soma; if (p <= 0) return;
-    n += (i ? some(m(S(i) - 14, L1, '+'), lim(p * 5 - 1)) : '') + (p >= 1 ? m(S(i), L1, q) : ''); f += p >= 1 ? some(qd(S(i), L1, q), 1 - lim(prox * 6)) : '';
+    n += (i ? some(m(S(i) - PA / 2, L1, '+'), lim(p * 5 - 1)) : '') + (p >= 1 ? m(S(i), L1, q) : ''); f += p >= 1 ? some(qd(S(i), L1, q), 1 - lim(prox * 6)) : '';
     v += voa(p, { x: CX(i), y: NUM, l: 'm', T: TN }, em(S(i), L1), q);
   });
   n += some(m(SI, L1, '=', { a: 'start' }) + some(m(S20, L1, N.s), deixa(E.v20)), E.soma);
   f += some(qd(S20, L1, N.s), E.a5 * (1 - lim((E.v20 - 0.6) * 4)));
-  n += some(m(MX, L2, 'média', { a: 'start' }) + m(IG, L2, '=', { a: 'start' }) + `<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.6" x1="${n1(FX - 13)}" y1="${n1(L2 - TC * 0.26)}" x2="${n1(FX + 13)}" y2="${n1(L2 - TC * 0.26)}"/>`, lim(E.v20 * 5 - 1)) + (E.v20 >= 1 ? m(FX, YA, N.s) : '') + (E.v5 >= 1 ? m(FX, YB, N.n) : '');
+  n += some(m(MX, L2, 'média', { a: 'start' }) + m(IG, L2, '=', { a: 'start' }), E.tig) + some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.6" x1="${n1(FX - TC * 0.6)}" y1="${n1(L2 - TC * 0.26)}" x2="${n1(FX + TC * 0.6)}" y2="${n1(L2 - TC * 0.26)}"/>`, lim(E.v20 * 5 - 1)) + (E.v20 >= 1 ? m(FX, YA, N.s) : '') + (E.v5 >= 1 ? m(FX, YB, N.n) : '');
   f += E.v20 >= 1 ? some(qd(FX, YA, N.s), 1 - lim(E.v5 * 6)) : ''; f += E.v5 >= 1 ? some(qd(FX, YB, N.n), 1 - lim(E.b0 * 6)) : '';
-  v += voa(E.v20, em(S20, L1), em(FX, YA), N.s, { sai: [14, 12], chega: [26, 2] }) + voa(E.v5, { x: LX, y: LY, l: 'm', T: TN }, em(FX, YB), N.n);
+  v += voa(E.v20, em(S20, L1), em(FX, YA), N.s, { sai: [40, -6], chega: [-40, 0] }) + voa(E.v5, { x: LX, y: LY, l: 'm', T: TN }, em(FX, YB), N.n, { sai: [-14, -70], chega: [446 - FX, 50] });
   f += some(qd(FX, YA, N.s) + qd(FX, YB, N.n), E.aF * (1 - E.res));
-  n += some(m(IG2, L2, '=', { a: 'start' }) + m(IG2 + 24, L2, N.media, { cor: 'f' }), E.res);
+  n += some(m(IG2, L2, '=', { a: 'start' }) + escreve(XR, L2 + TM * 0.12, N.media, TM, { cor: 'f' }) + escreve(XR + largura('4', TM) / 2 + TM * 0.2, L2 + TM * 0.12, 'livros', TM, { cor: 'f', a: 'start' }), E.res);
   return o + f + n + v;
 };
 
@@ -149,7 +149,7 @@ export const nota = (H, { k, pedacos, E }, _estilo = frase, { z = 1 } = {}) => {
   if (k === 0) return la(60, 26, '');
   if (k === 1) return la(60, 26, 'cos', [[116, 26 + fim - 2], [108, 26 + fim + 8], [110, y0 - 126 * r]]);
   if (k === 2) return la(300, 26, 'sen', [[292, 30], [262, 32], [CX(2) + 14, alto - 4]]);
-  if (k === 3) return la(270, L1, '', [[262, L1 - 6], [250, L1 - 9], [236, L1 - 7]]);
-  if (k === 4) return la(452, 108, '', [[506, 108 + fim], [518, y0 - 40], [500, y0 + 4]]);
+  if (k === 3) { const x = 58 + 28 * 7.4 + 46; return la(x, L1 - 2, '', [[x - 8, L1 - 8], [x - 20, L1 - 11], [x - 34, L1 - 9]]); };
+  if (k === 4) return la(468, 108, '', [[506, 108 + fim], [518, y0 - 40], [500, y0 + 4]]);
   return la(466, y0 - 4 * U - 58, '', [[506, y0 - 4 * U - 58 + fim], [500, y0 - 4 * U - 10], [438, y0 - 4 * U - 9]]);
 };

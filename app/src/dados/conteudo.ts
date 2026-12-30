@@ -164,6 +164,8 @@ export function carregaMateria(id: MateriaId): Promise<MateriaCarregada> {
 }
 
 const cacheConteudo = new Map<MateriaId, Promise<MateriaConteudo>>();
+/** o que já chegou, para a tela abrir pronta (sem um quadro de "Carregando") quando o arquivo já foi baixado na visita */
+const conteudoPronto = new Map<MateriaId, MateriaConteudo>();
 /** Só o materia.json (temas, flashcards, dicionário), sem o banco de questões: a aba Flashcards junta os cartões das
  *  nove matérias sem baixar os nove bancos. A matéria completa (carregaMateria) usa o mesmo arquivo já baixado. */
 export function carregaConteudoMateria(id: MateriaId): Promise<MateriaConteudo> {
@@ -171,14 +173,14 @@ export function carregaConteudoMateria(id: MateriaId): Promise<MateriaConteudo> 
   if (!p) {
     p = (PREVIA ? pacote().then((pk) => pk.materias[id].materia) : fetch(BASE + id + '/materia.json').then((r) => r.json() as Promise<MateriaConteudo>));
     cacheConteudo.set(id, p);
-    p.catch(() => cacheConteudo.delete(id));
+    p.then((c) => conteudoPronto.set(id, c), () => cacheConteudo.delete(id));
   }
   return p;
 }
 
 /** Os flashcards (e o dicionário) das matérias pedidas; matéria que não abriu fica de fora. */
 export function useConteudoMaterias(ids: MateriaId[] = MATERIAS_COM_CONTEUDO): Partial<Record<MateriaId, MateriaConteudo>> | null {
-  const [d, setD] = useState<Partial<Record<MateriaId, MateriaConteudo>> | null>(null);
+  const [d, setD] = useState<Partial<Record<MateriaId, MateriaConteudo>> | null>(() => (ids.every((id) => conteudoPronto.has(id)) ? Object.fromEntries(ids.map((id) => [id, conteudoPronto.get(id)!])) : null));
   const chave = ids.join(',');
   useEffect(() => {
     let vivo = true;
