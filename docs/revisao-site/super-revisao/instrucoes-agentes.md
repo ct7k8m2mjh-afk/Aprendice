@@ -3,8 +3,8 @@
 > Nota de 22/12/2026 (coordenação geral): **tela** só no computador, em 1280 e 1440 px, claro e escuro (regra do dono de
 > 13/12/2026; nada de 390); `app/scripts/prints.cjs` já usa só essas larguras. **Caminhos:** onde está
 > `/home/user/Aprendice`, leia a raiz do repositório nesta sessão (`git rev-parse --show-toplevel`); o site local sobe com
-> `cd app && npx vite --port 5173` a partir dela. **Aluno leigo:** o texto diz `sonnet` numa seção e `haiku` na outra
-> ("FLUXO NOVO"); qual vale está em aberto, e esta nota não muda o modelo.
+> `cd app && npx vite --port 5173` a partir dela. **Aluno leigo:** vale `sonnet` (coordenação das super
+> revisões, 30/12/2026), também onde a seção "FLUXO NOVO" diz `haiku`.
 
 Base: `docs/revisao-site/super-revisao/PROTOCOLO.md`. Os arquivos de lote ficam em
 `docs/revisao-site/super-revisao/trabalho/` (gerados por `ferramentas/resolucoes/sr3.py lote <m> <sub> <k>`).
@@ -133,6 +133,18 @@ Saída curta, só JSON, `<lote>.professor.json`: `{"<id>": {"minha_letra", "stat
 (em Português, se a resolução está fora do modelo, um problema `passos` com a lista proposta em `correcao`).
 Segundo professor (`<lote>.professor2.json`) só com sinal de risco: certeza baixa, letra diferente do gabarito, achado
 de `erro`, ou aviso `conta`/`gabarito`/`resp-valor` do programa; resolve sem ver o primeiro.
+
+## AUDITOR (coordenação das super revisões, 30/12/2026; no lugar do PROFESSOR NOVO) — ver `FLUXO-NOVO.md`
+Agente que não participou do lote. A sessão monta `<lote>.auditor.json` com `sr3.py auditor <lote>`: cada questão inteira
+(texto, alternativas, print, gabarito) e a resolução como ficará depois das correções (`resolucao_depois_das_correcoes`),
+com `campos_mudados_pelo_corretor`. O auditor confere as questões INTEIRAS, não só o que mudou (fatos, citação literal,
+letra, modelo de Português, o que o leigo precisa), e confirma na web os 3 ou 4 fatos mais arriscados do lote (obra e autor
+citados, regra gramatical, trecho citado), registrando a fonte. Grava `<lote>.conferencia.json`:
+`[{"id", "campo", "ok": bool, "problema": "", "como_deve_ficar": <valor final completo, do mesmo tipo>}]`; mudança em
+campo que o corretor não mexeu leva `"fora_das_correcoes": true`. Se o corretor trocou `passos` inteiro, mudança em passo
+vem como campo `passos` com a lista completa. E `<lote>.auditor-fontes.json`: `[{"fato", "fonte"}]`.
+Se o auditor mudou algo, outro agente confere só essa mudança (`<lote>.conferencia2.json`, mesmo formato; `ok: false`
+sem `como_deve_ficar` = descartar a mudança do auditor). Sem mais rodadas. Depois: `final` → `aplica` → `registra`.
 
 ## CRÍTICO DE TELA (por conteúdo)
 Ver PROTOCOLO.md, papel 3. Site local: `cd /home/user/Aprendice/app && npx vite --port 5173` (em segundo plano) e

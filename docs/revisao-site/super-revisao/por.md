@@ -10,12 +10,12 @@ dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
 Escopo (coordenação, 03/12): esta sessão (SR-3) fica só com Português até o fim; História passou para a SR-7 e Inglês
 para a SR-8.
 
-CONTINUAR DE (02/12, noite): P01.2 lotes 1–16 gravados (11–16 no MODELO NOVO); lote 17 no corretor, lote 18 no aluno.
-Conversão ao modelo das questões revistas antes dele: P01.1 m1–m3 gravados, m4 no professor novo; gerar os próximos
-com `sr3.py modelo por P01.1` e depois `sr3.py modelo por P01.2` (lotes 1–10). Questões já revistas: `por-revisadas.json`
-(versionado; `sr3.py lote por <sub> 0` monta o próximo lote só com questões fora dessa lista). Lote sem `.final.json`
-ainda não foi gravado. P01.1 ganhou 8 questões novas em 27/11: fazer um lote novo de P01.1 (`sr3.py lote por P01.1 0`).
-`sr3.py aplica` grava "A alternativa X" no lugar de "A X" (regra da revisão funcional de 02/12) e aceita `antes` antigo.
+CONTINUAR DE (30/12): P01.1 concluído; P01.2 lotes 1–44 gravados; conversão ao modelo concluída (`modelo` diz "nada a
+converter"). Lotes 45–48 remontados em 30/12 (o disco da sessão se perdeu antes de gravá-los). Fluxo de 30/12: professor +
+leigo (sonnet) → professor2 só com risco → corretor → AUDITOR (`sr3.py auditor <lote>`, confere as questões inteiras e
+confirma na web 3–4 fatos) → conferência só do que o auditor mudou → `final`/`aplica`/`registra` → commit → leigo novo nas
+falhas. As já revisadas de P01.1 e P01.2 passam pelo auditor no fim da matéria. Questões já revistas: `por-revisadas.json`
+(`sr3.py lote por <sub> 0` monta o próximo lote só com questões fora dessa lista).
 Transcrição estragada (para a coordenação): Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
 (resíduos "13", "01", "#####" nas alternativas), P2f2c8bc1 (trecho de Capitães da Areia colado na alternativa E),
 P54279fd0 (números romanos e grifo perdidos), P789b2ec7 (UERJ: o conto "Cena antiga" falta no print e no texto; só

@@ -15,7 +15,10 @@ segundo professor só com sinal de risco → corretor (`.correcoes.json`; `aplic
 (`.conferencia.json`) → `final` → `aplica` → `registra` → leigo novo nas que falharam (até 3 tentativas) → commit.
 Crítico de tela (`sonnet`) por conteúdo.
 
-CONTINUAR DE: H02.1 (49; lotes 1–2 gravados, leigo 2ª tentativa: P782d343e no corretor; lotes 3–4 no professor novo) e H02.2 (42; professor). H01.1 a H01.8 fechados (tema H01 completo).
+CONTINUAR DE (30/12, retomada depois da parada de 03/12): H02.1 revisto (49; leigo fechou todas); H02.2 (42) no corretor
+(lote 3) e no professor novo (lotes 1–2); AUDITORIA nova (APRENDIZADOS 30/12: auditor que não participou, em 100% das
+questões, com até 7 buscas na web por lote) em curso desde H01.1 — arquivos `trabalho/<lote>aud.json`, montados por
+`scratchpad/aud.py` (sem as anuladas). Anuladas pela coordenação no intervalo: P27384f69 (H01.3) e Pe49c4e55 (H01.8).
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
