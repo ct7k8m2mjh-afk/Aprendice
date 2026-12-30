@@ -1,6 +1,6 @@
 # Objetos para ilustrar: vaso, carros e média
 
-Lista de peças para as três cenas que o dono devolveu em 30/12/2026. Ainda **sem estilo definido**: o desenho, o lugar e a letra da frase esperam o guia da coordenação, com o Aprovo dele. Aqui está só o que cada cena precisa e de onde tirar ideias.
+Lista de peças para as três cenas que o dono devolveu em 30/12/2026. **O estilo é o de `DESENHO-DE-VERDADE.md`** (a correção dele que vale: "Nao é realista. É 2D"): a ilustração 2D dos flashcards, com contorno fino marrom-escuro, cor chapada, no máximo uma sombra e um brilho por peça, sem textura de lápis, aquarela ou madeira. O vaso é da sessão "Designer — revisão"; carros e média esperam o Aprovo dele.
 
 O que ele pediu:
 - Vaso (Peço mudanças): "Eu quero que o desenho da agua e as ilustrações pareca de fato o que é. A agua precisa parecer agua e nao um risco e cor azul subindo"
@@ -10,13 +10,15 @@ O que ele pediu:
 
 ## Vale para as três
 
-- **Ilustrado x desenhado pelo site.** Objeto (vaso, água, torneira, carro, bloco) é ilustração. Número, conta, eixo e linha do gráfico continuam desenhados pelo site: precisam ser exatos e legíveis. Nenhuma ilustração traz número ou letra.
+- **Ilustrado x desenhado pelo site.** Objeto (vaso, água, torneira, carro, livro) é ilustração. Número, conta, eixo e linha do gráfico continuam desenhados pelo site: precisam ser exatos e legíveis. Nenhuma ilustração traz número ou letra.
 - **Arquivo.** Cada peça sozinha, fundo transparente, sem sombra colada (a sombra é peça à parte). As medidas abaixo são da folha, que tem 640 de largura; entregar com 3 vezes esse tamanho.
 - **Uma luz só:** de cima, à esquerda, em todas as peças. Por isso peça virada para o outro lado é desenhada de novo, não espelhada.
-- **Claro e escuro.** A folha escura é quase preta: contorno a lápis escuro some nela. Provar cada peça nas duas folhas antes de fazer o lote; se não servir nas duas, fazer duas versões.
+- **Claro e escuro.** A folha escura é quase preta: contorno escuro some nela. Usar o fio claro por fora, como nos flashcards (`app/src/ui/Desenho2D.tsx`), e provar uma peça nas duas folhas antes do lote.
 - **Pequeno.** O carro tem uns 56 de largura na folha. Detalhe que some nesse tamanho não ajuda: provar no tamanho real, não ampliado.
 
 ## 1. Vaso que enche (M05.3, página 2)
+
+De quem desenha: a sessão "Designer — revisão". Onde as referências falam em lápis ou caneta, vale só a forma; o acabamento é o 2D.
 
 **Cuidado com a conta.** A base de baixo tem 50 cm² e a de cima, 25 cm². O desenho tem o dobro da largura embaixo. Isso só está certo se o vaso for uma **caixa de vidro**, com a mesma profundidade em cima e embaixo. Num vaso redondo, o dobro da largura daria 4 vezes a base, e a figura mentiria. As duas partes têm a mesma altura (8 cm cada).
 
@@ -54,27 +56,24 @@ O que ele pediu:
 | Carro azul, virado para a direita | carroceria com vidros, porta, farol e brilho no teto; sem as rodas | 56 x 30 | anda |
 | Carro terracota, virado para a esquerda | outro modelo, para não parecer cópia; mesma luz | 56 x 30 | anda |
 | Rodas de cada carro | pneu parado (com a sombra) e calota separada | 16 x 16 | só a calota gira |
-| Sombra de cada carro | mancha macia no chão | 60 x 6 | anda junto |
+| Sombra de cada carro | mancha chapada e fina no chão | 60 x 6 | anda junto |
 | Estrada | asfalto visto de lado, com acostamento e faixa tracejada | 450 x 16 | não |
 | Cidade da esquerda e cidade da direita | poucas casas, pequenas, diferentes entre si | 60 x 45 | não |
 | Fundo | duas ou três árvores e um morro, bem claros | 450 x 50 | não; é o primeiro a sair se atrapalhar os números |
-| Marco de km | placa pequena num poste, na beira da estrada, sem número (o site escreve) | 14 x 26 | um fica parado em cada ponta; o do encontro aparece quando os carros se tocam |
 
 **De trás para a frente:** fundo, cidades, estrada, sombra, pneus, carroceria, calotas. Números e a barra dos 300 km por cima, em lugar limpo.
 
 **Cuidado:** as duas cidades têm de caber nos 640 junto com a estrada; hoje a cena já usa quase toda a largura. Os carros não estão na escala da estrada, e tudo bem: só os para-choques contam.
 
 **Referências, objeto por objeto**
-1. **Carro:** [Art in Context, como desenhar um carro](https://artincontext.org/how-to-draw-a-car) (aberto). **A mais próxima do que o dono pediu:** carro azul de lado, do esboço a lápis até a cor, com lápis de cor ao lado do papel. O que tirei: contorno fino e escuro, vidro escuro com reflexo claro, vinco claro na lateral, roda com raios e sombra embaixo. Nela o carro olha para a esquerda; o nosso azul olha para a direita.
-2. **Proporção e rodas:** [Drawing For All, carro de lado](https://www.drawingforall.net/how-to-draw-a-car-for-beginners/) (aberto): o mesmo ângulo, em lápis. O que tirei: a caixa da roda abraça o pneu, e o teto desce em curva até o porta-malas.
-3. **Estrada:** [Easy Drawing Guides, estrada](https://easydrawingguides.com/how-to-draw-a-road/) (aberto): asfalto cinza, faixa tracejada, morros, árvore e arbusto. O que tirei: quais elementos fazem ler "estrada". O traço é de desenho infantil e a estrada vai para o fundo; a nossa é de lado.
-4. **Casas das cidades:** [Art in Context, como desenhar uma casa](https://artincontext.org/how-to-draw-a-house/) (aberto): casa em aquarela com traço a caneta, e montanhas ao fundo. O que tirei: contorno solto com a cor passando um pouco dele, telhado quente, morros quase apagados.
-5. **Árvore:** [Art in Context, como desenhar uma árvore](https://artincontext.org/how-to-draw-a-tree/) (aberto): carvalho num caderno de desenho. O que tirei: copa de tufos com vãos entre os galhos, não uma bola verde.
-6. **A cena toda:** [Axiom Academy, The Meeting Point](https://theaxiomacademy.org/learn/prealg-meeting-point-finder-two-animated-cars-starting-from) (aberto): carro azul e vermelho nas pontas, marcas de distância e relógio. O que tirei: as marcas embaixo da estrada e a hora à vista; o desenho é um ícone.
+1. **Carro, o ponto de partida:** `referencias/estilo-2d-aprovado.jpg` e os prompts `fis-d005.txt`, `fis-d008.txt` e `fis-d068.txt` em `app/conteudo-fonte/desenhos-flash/`. Carros de lado que o dono já aprovou, com estrada cinza. O que tirei: contorno, vidro creme, roda preta com miolo claro, para-choque claro. As imagens antigas não servem prontas: a roda precisa ser peça separada para girar.
+2. **Carro, a forma:** [Pinterest, "carro de lado desenho 2d colorido"](https://br.pinterest.com/search/pins/?q=carro%20de%20lado%20desenho%202d%20colorido) (visto): carros inteiros de lado, em cor chapada. O que tirei: os dois carros têm silhuetas diferentes (um comprido, um curto e alto) e não só cores diferentes.
+3. **Proporção e sombra das rodas, só isso:** [Art in Context](https://artincontext.org/how-to-draw-a-car) e [Drawing For All](https://www.drawingforall.net/how-to-draw-a-car-for-beginners/) (abertos). A caixa da roda abraça o pneu, e há uma sombra fina embaixo. O acabamento deles não vale.
+4. **Estrada e fundo:** [Pinterest, "estrada de lado desenho 2d carro paisagem"](https://br.pinterest.com/search/pins/?q=estrada%20de%20lado%20desenho%202d%20carro%20paisagem) (visto): faixa cinza horizontal com tracejado, grama fina, morros claros e poucas árvores. É a nossa composição. O que tirei: no máximo três camadas atrás da estrada, cada uma mais clara. Na nossa não há céu: o papel do caderno é o fundo.
+5. **Cidades:** [Pinterest, "casas cidade pequena desenho 2d colorido"](https://br.pinterest.com/search/pins/?q=casas%20cidade%20pequena%20desenho%202d%20colorido) (visto): casinhas de frente, em fila, de telhados diferentes. O que tirei: 3 casas baixas de um lado e 3 prédios estreitos do outro, para as cidades não parecerem a mesma.
+6. **A cena toda:** [Axiom Academy, The Meeting Point](https://theaxiomacademy.org/learn/prealg-meeting-point-finder-two-animated-cars-starting-from) (aberto): carros nas pontas, marcas de distância embaixo da estrada e a hora à vista.
 
-Do 21st, [o rodapé com caminhão na estrada](https://21st.dev/@kedhareswer/components/dune-haul-footer) (vi a imagem): morros em camadas, os de trás mais apagados. Serve só para a profundidade do fundo.
-
-**Marco de km: sem referência boa.** Não consegui ver uma imagem confiável da placa brasileira, e as descrições que achei se contradizem na cor. Conferir no manual do DNIT antes de desenhar.
+**Sem marco de km** (decisão da coordenação, 30/12): as cidades e os números já dizem a distância.
 
 ## 3. Média que iguala as colunas (M14.1, página 1)
 
@@ -91,32 +90,32 @@ Por que livro:
 1. As pilhas estão na ordem da lista (7, 2, 6, 2, 3) e se arrumam da menor para a maior.
 2. A do meio, com 3, acende: mediana. As duas pilhas de 2 acendem: moda.
 3. A conta vai somando enquanto cada pilha acende: 2 + 2 + 3 + 6 + 7 = 20.
-4. Um livro de cada vez sobe do topo das pilhas altas, passa por cima e pousa nas baixas, com um pequeno assentar. No lugar de onde saiu fica só o contorno a lápis.
-5. Uma régua de madeira desce e encosta nas cinco pilhas ao mesmo tempo: todas têm 4. Só então, ou junto, a conta mostra $\frac{20}{5}$ = 4.
+4. Um livro de cada vez sobe do topo das pilhas altas, passa por cima e pousa nas baixas, com um pequeno assentar. No lugar de onde saiu fica só um contorno tracejado.
+5. Uma régua amarela desce e encosta nas cinco pilhas ao mesmo tempo: todas têm 4. Só então, ou junto, a conta mostra $\frac{20}{5}$ = 4.
 
-**Precisa de uma mudança de texto.** O exemplo da página é "Idades: 7, 2, 6, 2 e 3. Ache as três medidas." Passaria a ser "Livros de cinco amigos: 7, 2, 6, 2 e 3. Ache as três medidas." Números, passos e respostas não mudam. A troca passa pela lente antes.
+**Mudança de texto que vem junto** (a coordenação aceitou em 30/12; o dono vê o texto e a cena na mesma proposta): "Idades: 7, 2, 6, 2 e 3. Ache as três medidas." passa a ser "Livros de cinco amigos: 7, 2, 6, 2 e 3. Ache as três medidas." Números, passos e respostas não mudam. Passa pela conferência de fatos antes.
 
 **Comparação dos objetos**
 
 | objeto | a favor | contra |
 |---|---|---|
-| **Livros** (recomendo) | a pilha já é a coluna; faz sentido dividir; muita cor | pede a mudança de texto acima |
-| Blocos de madeira | mantém as idades (1 bloco = 1 ano); há ótima referência a lápis de cor | brinquedo de criança; bloco baixo e largo parece tábua |
-| Moedas | faz sentido dividir | de lado são fios finos, difíceis de contar; a pilha de 7 fica baixa |
+| **Livros** (escolhido) | a pilha já é a coluna; faz sentido dividir; muita cor | pede a mudança de texto acima |
+| Blocos de madeira | mantém as idades (1 bloco = 1 ano) | brinquedo de criança; bloco baixo e largo parece tábua |
+| Moedas | faz sentido dividir; já existe no estilo aprovado | uma cor só: moda e mediana ficam difíceis de mostrar |
 
 ### Peças
 
-**Ângulo:** de frente, com um fio da capa de cima. Todos os livros com a **mesma grossura e largura**, porque a altura da pilha é o número.
+**Ângulo:** de frente, só as lombadas. Todos os livros com a **mesma grossura e largura**, porque a altura da pilha é o número.
 
 | peça | como é | tamanho | se move? |
 |---|---|---|---|
-| Livro comum | lombada para a frente, capa gasta, dois filetes na lombada, sem título; 4 cores apagadas | 60 x 22 | sim: 5 livros mudam de pilha |
+| Livro comum | só a lombada, de frente, com as pontas arredondadas, dois filetes e um brilho, sem título; 4 cores chapadas | 60 x 22 | sim: 5 livros mudam de pilha |
 | Livro terracota (moda) | o mesmo livro, na cor da moda | 60 x 22 | não |
 | Livro azul (mediana) | o mesmo livro, na cor da mediana | 60 x 22 | não |
 | Sombra do livro | colada na pilha, ou solta quando ele está no ar | 64 x 8 | acompanha o livro |
-| Contorno a lápis | o lugar de onde o livro saiu | 60 x 22 | aparece quando ele sai |
-| Mesa | tampo de madeira, visto de frente | 450 x 14 | não |
-| Régua de madeira | sem números | 430 x 10 | desce uma vez, no fim |
+| Contorno tracejado | o lugar de onde o livro saiu | 60 x 22 | aparece quando ele sai |
+| Mesa | tampo marrom-claro chapado, visto de frente | 450 x 14 | não |
+| Régua | amarela, com tracinhos e sem números | 430 x 10 | desce uma vez, no fim |
 
 As 4 cores comuns não podem se confundir com terracota nem com azul: sugiro verde-musgo, mostarda, vinho e creme, a provar nas duas folhas.
 
@@ -126,11 +125,10 @@ As 4 cores comuns não podem se confundir com terracota nem com azul: sugiro ver
 
 **Referências, objeto por objeto**
 1. **A cena:** [PhET, Mean: Share and Balance, tela Distribute](https://phet.colorado.edu/sims/html/mean-share-and-balance/latest/mean-share-and-balance_all.html?screens=2) (aberto): pessoas com barras de chocolate na mesa e, em cima, um **caderno de argolas** com as mesmas barras, que se arrastam até igualar. O que tirei: dividir um objeto de verdade é a própria explicação da média.
-2. **Pilha de livros:** [I Heart Crafty Things, pilha de livros](https://iheartcraftythings.com/?p=45639) (aberto): seis etapas, a última colorida. O que tirei: cada livro de uma cor, folhas claras entre as capas e filetes na lombada. Lá os livros ficam tortos; os nossos ficam alinhados para dar para contar.
-3. **Construção do livro:** [My Modern Met, livro e pilha de livros](https://mymodernmet.com/how-to-draw-a-book) (aberto): lápis e depois caneta. O que tirei: lombada levemente arredondada e capa que passa um pouco das folhas.
-4. **Traço e cor:** [Cindy DeRosier, blocos a lápis de cor](https://www.cindyderosier.com/2022/07/alphabet-block-name-art-drawing.html) (aberto): torre de blocos e mesa, no papel. O que tirei: o grão do lápis aparece, a cor é forte na borda e falha no meio, a mesa é só uma faixa marrom. É também a referência se o objeto escolhido for o bloco.
-5. **Mesa e régua:** [Concepts, texturas de madeira](https://concepts.app/en/tutorials/how-to-draw-wood-textures/) (aberto): cor de base, depois veios, depois lápis escuro por cima. O que tirei: essa ordem de camadas.
-6. **Moeda, para comparar:** [Easy Drawing Guides, moeda](https://easydrawingguides.com/how-to-draw-a-coin/) (aberto): foi o que mostrou que, de lado, sobra só a borda fina.
+2. **Pilha de livros:** [Pinterest, "pilha de livros desenho 2d colorido"](https://br.pinterest.com/search/pins/?q=pilha%20de%20livros%20desenho%202d%20colorido) (visto): entre as primeiras há uma pilha **de frente, só lombadas**, com contorno preto e cor chapada em tons claros. É a nossa peça. O que tirei: pontas arredondadas, uma etiqueta ou dois filetes por livro, e a cor muda a cada um. Lá as grossuras variam; aqui são todas iguais.
+3. **Livro por dentro da forma:** [I Heart Crafty Things](https://iheartcraftythings.com/?p=45639) e [My Modern Met](https://mymodernmet.com/how-to-draw-a-book) (abertos): lombada levemente arredondada, com filetes nas duas pontas. O ângulo inclinado deles não serve: esconde a contagem.
+4. **Régua:** o prompt `fis-d008.txt` já tem uma régua só com tracinhos, no estilo aprovado.
+5. **Moeda, para comparar:** `referencias/estilo-2d-aprovado.jpg` tem pilhas de moedas já aprovadas. É a melhor reserva se o dono não gostar dos livros: nesse estilo a moeda é grossa e dá para contar.
 
 O 21st não tem nada de objetos empilhados que sirva: só cartões de site.
 
@@ -143,6 +141,6 @@ O 21st não tem nada de objetos empilhados que sirva: só cartões de site.
 
 - [GeoGebra, Filling the Vase](https://www.geogebra.org/m/krfqgvxd): a página só tem um texto e links para uma atividade do Desmos que foi aposentada. **Na ENTREGA de 30/12 eu a citei como referência do vaso sem ter aberto: retiro.**
 - Graphing Stories: o site não abriu daqui.
-- Busca de imagens (Bing, Openverse e Wikimedia): veio vazia, fora do assunto ou bloqueada. As imagens acima foram vistas nas próprias páginas.
+- Bing, Openverse e Wikimedia: vieram vazios, fora do assunto ou bloqueados. O Pinterest abriu; o link é o da busca, e a ordem das imagens pode mudar.
 - Nano Banana 2: não usei; nenhuma imagem é gerada antes do Aprovo do estilo.
 - Não achei vídeo de professor que desenha no caderno nem página de livro didático brasileiro para estas três cenas.
