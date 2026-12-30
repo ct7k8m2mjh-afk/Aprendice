@@ -8,6 +8,7 @@ import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { questoesVencidas } from '../logica/estatisticas';
 import { anotaResposta, enderecoDaRevisao, sessaoAberta, type ItemRevisao } from '../logica/revisaoDoDia';
 import { respostas } from '../logica/respostas';
+import { ESPERA_DEPOIS_DE_CONFIRMAR, letraDaTecla } from '../logica/teclas';
 import { retirada } from '../estado/migracao';
 import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { ehNivel, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
@@ -202,8 +203,7 @@ export function QuestaoTela() {
       // as alternativas (role="radio") ficam de fora: com o foco numa delas, Enter confirma a marcada (revisão de 15/12/2026)
       // e a aba já aberta também: quem abriu a Teoria com o mouse fica com o foco nela, e o Enter volta à Resolução (30/12/2026)
       if (e.key === 'Enter' && alvo?.closest('button:not([role="radio"]):not([role="tab"][aria-selected="true"]), a, summary, [role="button"]')) return;
-      const mapa: Record<string, Letra> = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
-      const l0 = (['A', 'B', 'C', 'D', 'E'].includes(k) ? k : mapa[k]) as Letra | undefined;
+      const l0 = letraDaTecla(e.key);
       const l = l0 && q && (q.alts[l0] !== undefined || !Object.keys(q.alts).length) ? l0 : undefined;
       if (l && !revelado) {
         e.preventDefault();
@@ -219,8 +219,10 @@ export function QuestaoTela() {
       } else if (e.key === 'Enter') {
         e.preventDefault();
         if (e.repeat) return; // tecla segurada: um toque, um passo
+        // o foco sai da aba que fechou: senão o Enter seguinte abria a Teoria de novo, e a resposta nunca era confirmada (30/12/2026)
+        if (alvo?.closest('[role="tab"]')) requestAnimationFrame(() => document.querySelector<HTMLElement>('.q-lado [role="tab"][aria-selected="true"]')?.focus({ preventScroll: true }));
         if (!revelado) { if (dupla && aba !== 'res' && emTexto) setAba('res'); else confirma(); }
-        else if (Date.now() - reveladoEm.current > 900) {
+        else if (Date.now() - reveladoEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) {
           // com a Teoria ou a Fonte abertas ao lado, primeiro volta à resolução, que ainda pode ter partes por ver
           if (aba !== 'res') setAba('res');
           else if (avancaParte.current) avancaParte.current(); else vaiPara(prox);
@@ -357,7 +359,7 @@ export function QuestaoTela() {
         </div>
       ) : (
         // clique duplo em "Confirmar" (30/12/2026): o segundo clique caía no botão que nasce no mesmo lugar e pulava a correção
-        <div onClickCapture={(ev) => { if (ev.detail > 1 && revelado && Date.now() - reveladoEm.current < 900) { ev.stopPropagation(); ev.preventDefault(); } }}
+        <div onClickCapture={(ev) => { if (ev.detail > 1 && revelado && Date.now() - reveladoEm.current < ESPERA_DEPOIS_DE_CONFIRMAR) { ev.stopPropagation(); ev.preventDefault(); } }}
           className={'q-grade' + (altTexto ? ' em-texto' : '') + (altsLongas ? ' alts-longas' : '') + (revelado ? ' respondida' : '')}>
           <article className="folha q-cartao">
             <EnunciadoQuestao m={m} q={q} fonteEmBaixo={altTexto} semPergunta={respNoPainel && perguntaAoLado}
@@ -393,7 +395,7 @@ export function QuestaoTela() {
               ))}
               {aba === 'teo' && (
                 <div className="q-teoria">
-                  <p className="q-teo-rot"><i className="ponto-sub" aria-hidden /><span>Teoria desta questão · <b>{cap(sub?.nome || mod?.nome || '')}</b></span></p>
+                  <p className="q-teo-rot"><i className="ponto-sub" aria-hidden /><span>Teoria desta questão{revelado && <> · <b>{cap(sub?.nome || mod?.nome || '')}</b></>}</span></p>
                   {cartoesTeoria.length ? cartoesTeoria.map((c, i) => <CartaoTeoriaView key={i} c={c} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
                 </div>
               )}
