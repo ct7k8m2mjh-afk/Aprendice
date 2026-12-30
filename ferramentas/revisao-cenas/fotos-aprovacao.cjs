@@ -2,7 +2,8 @@
 const fs = require('fs'), path = require('path'), { navegador, abre, cenaPronta } = require('./pagina.cjs'), I = path.join(__dirname, 'saida');
 const EST = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'aluno-exemplo.json')))['aprendice.v1'];
 const TUDO = { ncu: ['M11.1?p=2', { pc: 6.4, note: 8.2, escuro: 28.4 }, [3.7, 8.2, 13.4, 28.4]], npa: ['M05.2?p=1', JSON.parse(process.env.NPA || '{"pc":20,"note":12,"escuro":999}'), JSON.parse(process.env.NPAP || '[5,14,30,999]')], nco: ['M11.3?p=2', JSON.parse(process.env.NCO || '{"pc":2,"note":14,"escuro":999}'), JSON.parse(process.env.NCOP || '[2,10,16,999]')], nvv: ['M05.3?p=2', { pc: 6, note: 20.9, escuro: 20.9 }, [4.6, 11.8, 17.4, 20.9]],
-  nvc: ['G20?p=2', { pc: 8.2, note: 18.6, escuro: 45.3 }, [8.2, 13, 18.6, 45.3]] };
+  nvc: ['G20?p=2', { pc: 8.2, note: 18.6, escuro: 45.3 }, [8.2, 13, 18.6, 45.3]],
+  nvm: ['M02.2?p=1', { pc: 7.58, note: 25.12, escuro: 42.7 }, [3.2, 7.58, 18.4, 42.7]], nvp: ['M05.3?p=3', JSON.parse(process.env.NVP || '{"pc":12.5,"note":18.8,"escuro":23.6}'), JSON.parse(process.env.NVPP || '[2,6.4,18.8,23.6]')] };
 const C = Object.fromEntries(process.argv.slice(2).map((k) => [k, TUDO[k]]));
 const T = { pc: [1440, 900, 'claro'], note: [1366, 768, 'claro'], escuro: [1440, 900, 'escuro'] };
 const icone = async () => {};

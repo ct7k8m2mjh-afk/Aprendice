@@ -60,11 +60,20 @@ Peças em `pecas/<cena>/` (pedidos, brutos e o programa que recorta). O que segu
 | Objeto | O que pesquisei | Link | O que tirei dali | Como se mexe |
 |---|---|---|---|---|
 | Papel vegetal | "papel vegetal transparente folha desenho 2d fita adesiva" | [busca](https://br.pinterest.com/search/pins/?q=papel%20vegetal%20transparente%20folha%20desenho%202d%20fita%20adesiva) | miolo translúcido, contorno inteiro, um canto dobrado | sobe, vai para a direita, vai para a esquerda e vira pelo eixo x |
-| Lápis | "lapis desenho 2d cartoon contorno" | [busca](https://br.pinterest.com/search/pins/?q=lapis%20desenho%202d%20cartoon%20contorno) | corpo azul facetado, ponta apontada, borracha | risca a curva no papel, no começo |
+| Lápis | sem busca própria: veio na mesma imagem do papel | nenhum | corpo azul facetado, ponta apontada, borracha | risca a curva no papel, no começo |
 
-**O que os olhares de fora ensinaram:** quando a frase diz "1 em 4", o desenho tem de mostrar 1 e 4 naquele instante (a segunda bola só sai na
-frase seguinte); a bola passa por trás da parede da caixa até o fundo dela passar da borda; seta que aponta para uma conta que ainda não
-existe só entra junto com a conta; e a seta nasce logo depois do fim da frase, em toda janela (`fimDe`, em `nota.mjs`).
+**O que os olhares de fora ensinaram**
+
+- O número da frase só entra depois que o desenho chegou nele: com "1 em 4" escrito, têm de estar lá o 1 e o 4; "10 dias" só aparece com a folhinha no 10.
+- Se a frase fala de uma pessoa, a contagem embaixo diz 1, e não 6.
+- Dizer "é inversa" não basta: a última conta mostra que o produto não muda (6 · 10 = 60 = 4 · 15).
+- "Menos 2 vai para a direita" é a pegadinha: a cena mostra o porquê (2 − 2 = 0, o parêntese zera ali).
+- A bola passa por trás da parede da caixa até o fundo dela passar da borda. A borda do papel não risca os números do eixo.
+- A seta nasce logo depois do fim da frase, em toda janela (`fimDe`, em `nota.mjs`), e nunca aponta para algo que ainda não existe. Nas contas não
+  há seta, para os números passarem.
+- Peça que se repete muito (o bloco, 60 vezes) tem de ser lisa: lasca repetida parece falha. Peça que encolhe muito precisa do contorno
+  engrossado antes (`grossa`, em `pecas/muro/muro.py`), senão o traço some.
+- Poses da mesma pessoa se alinham pelo capacete, e a troca é quase imediata: mistura lenta mostra dois braços.
 
 ---
 
