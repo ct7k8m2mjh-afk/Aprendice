@@ -522,45 +522,45 @@
    "pista": "Calcule o equivalente antes e depois; um capacitor em curto se comporta como um fio.",
    "passos": [
     {
-     "faz": "Antes, cima",
-     "conta": "400/2 = 200 mF",
-     "porque": "Dois iguais em série.",
+     "faz": "Calcule o ramo de cima",
+     "conta": "C₁ = 400/2 → C₁ = 200 mF",
+     "porque": "Na figura, o fio de cima passa por um capacitor de 400 mF e depois pelo outro: estão em série. Em série, capacitores iguais dão o valor de um dividido pela quantidade: aqui, 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Antes, baixo",
-     "conta": "600/3 = 200 mF",
-     "porque": "Três iguais em série.",
+     "faz": "Calcule o ramo de baixo antes da falha",
+     "conta": "C₂ = 600/3 → C₂ = 200 mF",
+     "porque": "São três de 600 mF em série.",
      "tipo": "calcular"
     },
     {
-     "faz": "Antes, total",
-     "conta": "200 + 200 = 400 mF",
-     "porque": "Ramos em paralelo.",
+     "faz": "Some os dois ramos",
+     "conta": "C = C₁ + C₂ → C = 200 + 200 → C = 400 mF",
+     "porque": "Os dois ramos ligam P a Q, lado a lado: é paralelo, e em paralelo as capacitâncias se somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Depois",
-     "conta": "600/2 = 300 mF ; total 200 + 300 = 500 mF",
-     "porque": "Sobram dois de 600 mF no ramo de baixo.",
+     "faz": "Refaça com um capacitor em curto",
+     "conta": "C₂′ = 600/2 → C₂′ = 300 mF | C′ = 200 + 300 → C′ = 500 mF",
+     "porque": "Em curto, o capacitor vira um pedaço de fio: a carga passa por ele sem se acumular. Sobram dois de 600 mF em série no ramo de baixo. O ramo de cima não muda.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "500 − 400 = 100 mF a mais",
-     "porque": "Alternativa A.",
+     "faz": "Compare depois com antes",
+     "conta": "C′ − C = 500 − 400 → C′ − C = 100 mF",
+     "porque": "O valor subiu 100 mF. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — aumentada em 100 mF.",
    "checagem": "Raciocínio qualitativo: em série, menos capacitores dá equivalente maior; o ramo de baixo sobe de 200 para 300 mF e o de cima não muda, então o total sobe exatamente 100 mF.",
    "erradas": {
-    "B": "Não confere: aumentar 200 mF exigiria total de 600 mF, mas o novo total é 200 + 300 = 500 mF.",
+    "B": "Quem marca B percebe o aumento, mas dá o valor de um ramo antes da falha (200 mF), não a variação. O total vai de 400 para 500 mF: sobe 100 mF.",
     "C": "Quem marca C acerta o tamanho da variação, 100 mF, mas trata os capacitores como resistores, em que tirar um da série diminui o total. Em capacitores, 1/C = 1/600 + 1/600: o ramo sobe de 200 para 300 mF.",
     "D": "Quem marca D trata o curto como ramo interrompido: o ramo de baixo (200 mF) sairia e o total cairia de 400 para 200 mF. Curto é fio: o capacitor some, mas o ramo continua, agora com 300 mF.",
-    "E": "Não confere: o equivalente aumenta; uma queda de 300 mF levaria a 100 mF."
+    "E": "Quem marca E calcula o novo ramo de baixo, 600/2 = 300 mF, e o trata como queda. Ele é o valor do ramo depois da falha: antes era 200 mF. O total sobe 100 mF."
    },
-   "armadilha": "Achar que perder um capacitor sempre diminui a capacitância; em série, tirar um aumenta o equivalente.",
+   "armadilha": "Tratar o curto como fio cortado: o ramo de baixo sairia e o total cairia 200 mF, a alternativa D. Curto é o contrário: o capacitor vira fio e o ramo continua.",
    "alerta": "",
    "essencial": {
     "pede": "Como muda a capacitância equivalente entre P e Q.",
@@ -580,20 +580,28 @@
   ],
   "quadro": [
    {
-    "linha": "Antes: 400/2 + 600/3 = 200 + 200 = 400 mF",
-    "nota": "equivalente inicial"
+    "linha": "C₁ = 200 mF",
+    "nota": "ramo de cima"
    },
    {
-    "linha": "Depois: 400/2 + 600/2 = 200 + 300 = 500 mF",
-    "nota": "um capacitor em curto"
+    "linha": "C₂ = 200 mF",
+    "nota": "ramo de baixo, antes"
    },
    {
-    "linha": "500 − 400 = 100 mF",
-    "nota": "variação"
+    "linha": "C = 400 mF",
+    "nota": "total antes"
    },
    {
-    "linha": "Resposta: A",
-    "nota": "aumentada em 100 mF"
+    "linha": "C₂′ = 300 mF",
+    "nota": "ramo de baixo, com um em curto"
+   },
+   {
+    "linha": "C′ = 500 mF",
+    "nota": "total depois"
+   },
+   {
+    "linha": "C′ − C = 100 mF",
+    "nota": "aumento"
    }
   ],
   "visual": null,
@@ -606,7 +614,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P37b733c8": {
   "n": "51",

@@ -416,39 +416,39 @@
    "pista": "Ache no texto quanto cada grama oferece de capacitância e qual é a tensão máxima; depois passe 1 kg para grama.",
    "passos": [
     {
-     "faz": "Localize os dados no texto",
-     "conta": "capacitância específica: 210 F por grama | tensão máxima: 2,7 V",
-     "porque": "O texto diz \"tipicamente de capacitância específica de 210 F por grama\" e que a tensão máxima \"é normalmente limitada a 2,7 V\".",
+     "faz": "Calcule a capacitância de 1 kg",
+     "conta": "C = 210 × 1000 → C = 210 000 F",
+     "porque": "O texto dá 210 F por grama. 1 kg tem 1000 g, e cada grama contribui com 210 F.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva a energia de um capacitor",
+     "conta": "E = (C × V²)/2",
+     "porque": "E é a energia guardada, C é a capacitância e V é a tensão. Supercapacitor é um capacitor de capacitância muito grande: a fórmula é a mesma.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a capacitância de 1 kg",
-     "conta": "C = 210 × 1 000 → C = 210 000 F",
-     "porque": "1 kg são 1 000 g, e cada grama contribui com 210 F.",
+     "faz": "Troque pelos valores",
+     "conta": "E = (210 000 × 2,7²)/2 → E = (210 000 × 7,29)/2 → E = 765 450 J",
+     "porque": "O texto diz que a tensão máxima é 2,7 V. Com ela, a energia guardada é a maior possível.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia armazenada",
-     "conta": "E = (210000 × 2,7²)/2 → E = (210000 × 7,29)/2 → E = 765450 J",
-     "porque": "A energia do capacitor cresce com o quadrado da tensão; por isso o 2,7 vai ao quadrado antes de multiplicar.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Passe para kJ e ligue à alternativa",
-     "conta": "(765 450 J)/1 000 → ≈ 765 kJ",
-     "porque": "Mil joules formam um quilojoule, a unidade das alternativas.",
+     "faz": "Passe para kJ",
+     "conta": "E = 765 450/1000 → E ≈ 765 kJ",
+     "porque": "1 kJ são 1000 J. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — cerca de 765 kJ.",
    "checagem": "Pela carga: Q = C × V = 210000 × 2,7 = 567000 C; a energia também é Q × V/2 = 567000 × 2,7/2 = 765450 J.",
    "erradas": {
-    "A": "Quem marca A esquece a tensão e faz só capacitância/2: 210 000/2 = 105 000 J = 105 kJ. A energia é capacitância vezes tensão ao quadrado, dividido por 2, com a tensão de 2,7 V do texto.",
+    "A": "Quem marca A esquece a tensão e só divide a capacitância por 2: 210 000/2 = 105 000 J = 105 kJ. A energia é a capacitância vezes a tensão ao quadrado, dividido por 2, com a tensão de 2,7 V do texto.",
     "B": "Sai de esquecer o quadrado da tensão: 210000 × 2,7/2 = 283500 J ≈ 284 kJ.",
-    "C": "362 kJ não confere: para dar esse valor com 210 000 F, a tensão teria de ser cerca de 1,86 V, e o texto dá 2,7 V.",
-    "D": "535 kJ não confere: com 210 000 F, a tensão teria de ser cerca de 2,26 V; com 2,7 V a conta dá 765 450 J."
+    "C": "362 kJ não confere: pediria cerca de 1,86 V, e o texto dá 2,7 V. O engano comum é dividir por 2 duas vezes, que dá 383 kJ, e aceitar o valor mais próximo.",
+    "D": "535 kJ não confere: pediria cerca de 2,26 V, e o texto dá 2,7 V. O engano comum é arredondar 2,7² para baixo; 2,7² = 7,29, e a conta dá 765 kJ."
    },
-   "armadilha": "Esquecer o quadrado da tensão na energia do capacitor (E = C × V/2 dá 284 kJ).",
+   "armadilha": "Esquecer o quadrado da tensão: (210 000 × 2,7)/2 dá 284 kJ, a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "a energia armazenada em 1 kg de supercapacitores",
@@ -464,20 +464,20 @@
   ],
   "quadro": [
    {
-    "linha": "C = 210 × 1 000 = 210 000 F",
-    "nota": "1 kg = 1 000 g"
+    "linha": "C = 210 000 F",
+    "nota": "capacitância de 1 kg"
    },
    {
-    "linha": "E = (210000 × 2,7²)/2",
+    "linha": "E = (C × V²)/2",
     "nota": "energia do capacitor"
    },
    {
-    "linha": "E = (210000 × 7,29)/2 = 765450 J",
-    "nota": "2,7² = 7,29"
+    "linha": "E = (210 000 × 7,29)/2",
+    "nota": "tensão de 2,7 V"
    },
    {
     "linha": "E ≈ 765 kJ",
-    "nota": "divide por 1 000"
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -492,6 +492,7 @@
    "lote": "fis-0069"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

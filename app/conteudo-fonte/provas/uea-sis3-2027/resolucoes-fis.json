@@ -760,39 +760,33 @@
    "pista": "Reduza por partes: primeiro o par de 100 µF, depois o paralelo com 150 µF, por fim a série com 200 µF.",
    "passos": [
     {
-     "faz": "Par de 100 µF em série",
-     "conta": "(100 · 100)/(100 + 100) = 50 µF",
-     "porque": "Dois iguais em série: C/2.",
+     "faz": "Junte os dois de 100 µF, em série",
+     "conta": "C₁₂ = (C₁ × C₂)/(C₁ + C₂) → C₁₂ = (100 × 100)/(100 + 100) → C₁₂ = 50 µF",
+     "porque": "Na figura, um vem logo depois do outro, no mesmo fio: estão em série. Em série, a capacitância C de dois capacitores é o produto dividido pela soma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Paralelo com 150 µF",
-     "conta": "50 + 150 = 200 µF",
-     "porque": "Caminhos entre os mesmos pontos.",
+     "faz": "Some com o de 150 µF, em paralelo",
+     "conta": "C₁₂₃ = C₁₂ + C₃ → C₁₂₃ = 50 + 150 → C₁₂₃ = 200 µF",
+     "porque": "O fio que sai de P se divide: um caminho passa pelo par, o outro pelo de 150 µF, e os dois se juntam depois. Isso é paralelo, e em paralelo as capacitâncias se somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Série com 200 µF",
-     "conta": "(200 · 200)/(200 + 200) = 100 µF",
-     "porque": "Um bloco depois do outro.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "C_eq = 100 µF",
-     "porque": "Alternativa A.",
+     "faz": "Junte com o de 200 µF, em série",
+     "conta": "C = (C₁₂₃ × C₄)/(C₁₂₃ + C₄) → C = (200 × 200)/(200 + 200) → C = 100 µF",
+     "porque": "O capacitor de 200 µF da figura vem depois do conjunto, no único fio que vai até Q: série de novo. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 100 µF.",
    "checagem": "Pelos inversos no último passo: 1/C_eq = 1/200 + 1/200 = 2/200 = 1/100, então C_eq = 100 µF. Em série, o resultado fica abaixo do menor bloco (200 µF), como deve ser.",
    "erradas": {
-    "B": "Não confere: 150 µF é só um dos capacitores; a série final com 200 µF dá 100 µF.",
+    "B": "150 µF é só o capacitor do caminho de baixo. Faltou juntar o par de cima (50 µF, em paralelo) e o de 200 µF (em série): o conjunto dá 100 µF.",
     "C": "Sai de parar no paralelo e esquecer a série com o de 200 µF: 50 + 150 = 200 µF.",
-    "D": "Não confere: 250 µF é maior que o bloco de 200 µF em série; o equivalente de uma série é menor que cada parte.",
+    "D": "Sai de esquecer o de 150 µF e somar o resto: 50 + 200 = 250 µF. Além de faltar um capacitor, o de 200 µF está em série, e em série não se soma.",
     "E": "Sai de somar o de 200 µF como se estivesse em paralelo: 50 + 150 + 200 = 400 µF."
    },
-   "armadilha": "Somar capacitâncias em série como se fossem resistências.",
+   "armadilha": "Parar no meio: o par com o de 150 µF dá 200 µF, a alternativa C. Ainda falta o capacitor de 200 µF, em série, antes de Q.",
    "alerta": "",
    "essencial": {
     "pede": "A capacitância equivalente entre P e Q.",
@@ -812,20 +806,20 @@
   ],
   "quadro": [
    {
-    "linha": "(100 · 100)/(100 + 100) = 50 µF",
-    "nota": "par de cima"
+    "linha": "C₁₂ = 50 µF",
+    "nota": "par de cima, em série"
    },
    {
-    "linha": "50 + 150 = 200 µF",
-    "nota": "paralelo"
+    "linha": "C₁₂₃ = 200 µF",
+    "nota": "paralelo com 150 µF"
    },
    {
-    "linha": "(200 · 200)/(200 + 200) = 100 µF",
-    "nota": "série com 200"
+    "linha": "C = (200 × 200)/(200 + 200)",
+    "nota": "série com o de 200 µF"
    },
    {
-    "linha": "Resposta: A",
-    "nota": "100 µF"
+    "linha": "C = 100 µF",
+    "nota": "entre P e Q"
    }
   ],
   "visual": null,
@@ -838,6 +832,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

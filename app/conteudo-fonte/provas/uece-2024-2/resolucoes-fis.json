@@ -799,44 +799,44 @@
    "pista": "Qual associação dá o maior valor e qual dá o menor? Daí saem a soma e o produto.",
    "passos": [
     {
-     "faz": "Máximo: paralelo",
+     "faz": "Monte a equação do valor máximo",
      "conta": "X + Y = 13",
-     "porque": "Em paralelo as capacitâncias se somam.",
+     "porque": "Ligar em paralelo (lado a lado) soma as capacitâncias, e por isso dá o maior valor. O enunciado diz que o máximo é 13 pF.",
      "tipo": "localizar"
     },
     {
-     "faz": "Mínimo: série",
-     "conta": "X·Y/(X + Y) = 36/13",
-     "porque": "Em série, produto sobre soma.",
+     "faz": "Monte a equação do valor mínimo",
+     "conta": "(X × Y)/(X + Y) = 36/13",
+     "porque": "Ligar em série (um depois do outro) dá um valor menor que cada um. Para dois capacitores, é o produto dividido pela soma. O mínimo do enunciado é 36/13 pF.",
      "tipo": "localizar"
     },
     {
-     "faz": "Produto",
-     "conta": "X·Y = 36/13 · 13 = 36",
-     "porque": "Usa X + Y = 13.",
+     "faz": "Ache o produto",
+     "conta": "(X × Y)/13 = 36/13 → X × Y = 36",
+     "porque": "No lugar de X + Y entra 13. O 13 divide dos dois lados e se cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Soma 13 e produto 36",
-     "conta": "X = 9 e Y = 4",
-     "porque": "9 + 4 = 13 e 9 · 4 = 36.",
+     "faz": "Ache os dois números",
+     "conta": "X = 9 | Y = 4",
+     "porque": "Procure dois números que, multiplicados, dão 36: 2 e 18, 3 e 12, 4 e 9, 6 e 6. Só 4 e 9 têm soma 13. X é o maior dos dois.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "9/4",
-     "porque": "Alternativa A.",
+     "faz": "Divida o maior pelo menor",
+     "conta": "X/Y = 9/4",
+     "porque": "A questão pede o maior dividido pelo menor. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 9/4.",
    "checagem": "Volte: 9 e 4 em paralelo dão 13 pF; em série, 36/13 pF (≈ 2,8 pF). Os dois valores do enunciado.",
    "erradas": {
-    "B": "Não confere: 18/13 não é razão entre dois números de soma 13 e produto 36 (só 9 e 4 servem).",
-    "C": "Não confere: 23/13 não sai de nenhum par com soma 13 e produto 36.",
-    "D": "Não confere: com razão 3/2 e soma 13, os valores seriam 7,8 e 5,2, de produto 40,56, não 36."
+    "B": "Sai de dividir 36/13 por 2, como se o mínimo fosse repartido entre os dois capacitores. O 36/13 é o valor da série: (X × Y)/(X + Y). Dele sai X × Y = 36.",
+    "C": "Sai de tirar 13 de 36 e manter o 13 embaixo: (36 − 13)/13 = 23/13. Mas 36 é o produto X × Y e 13 é a soma: os números são 9 e 4.",
+    "D": "Sai de tirar a raiz da resposta: 9 = 3² e 4 = 2². As capacitâncias são 9 e 4, não 3 e 2: com 3/2 e soma 13, o produto seria 40,56, e não 36."
    },
-   "armadilha": "Trocar qual associação dá o máximo: paralelo soma (máximo), série reduz (mínimo).",
+   "armadilha": "Ler 13 e 36/13 como se já fossem X e Y e operar com eles, como em 23/13 (alternativa C). Eles são a soma e o produto dividido pela soma.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre o maior e o menor capacitor.",
@@ -857,19 +857,27 @@
   "quadro": [
    {
     "linha": "X + Y = 13",
-    "nota": "paralelo (máximo)"
+    "nota": "paralelo, o máximo"
    },
    {
-    "linha": "X·Y/(X + Y) = 36/13 → X·Y = 36",
-    "nota": "série (mínimo)"
+    "linha": "(X × Y)/(X + Y) = 36/13",
+    "nota": "série, o mínimo"
    },
    {
-    "linha": "soma 13 e produto 36 → 9 e 4",
-    "nota": "9 + 4 = 13; 9 · 4 = 36"
+    "linha": "X × Y = 36",
+    "nota": "produto"
    },
    {
-    "linha": "9/4",
-    "nota": "alternativa A"
+    "linha": "X = 9",
+    "nota": "o maior"
+   },
+   {
+    "linha": "Y = 4",
+    "nota": "o menor"
+   },
+   {
+    "linha": "X/Y = 9/4",
+    "nota": "razão pedida"
    }
   ],
   "visual": null,
@@ -882,6 +890,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

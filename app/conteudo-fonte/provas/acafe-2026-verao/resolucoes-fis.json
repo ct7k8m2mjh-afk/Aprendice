@@ -838,44 +838,44 @@
    "pista": "Pergunte primeiro: depois que o capacitor enche, ainda passa corrente no ramo dele? Isso decide a tensão sobre cada capacitor e a corrente na fonte.",
    "passos": [
     {
-     "faz": "Teste a afirmativa I",
-     "conta": "ramos 1 e 2 sem corrente | i = 300 V/(4 kΩ + 6 kΩ) = 300/10 000 = 0,03 A = 30 mA",
-     "porque": "Capacitor carregado age como ramo aberto; só o ramo 3 conduz, com R3 e R4 em série. I é verdadeira.",
+     "faz": "Teste a I: corrente na fonte",
+     "conta": "i = U/(R₃ + R₄) → i = 300/(4000 + 6000) → i = 0,03 A → i = 30 mA",
+     "porque": "Entre as placas de um capacitor há um isolante: carregado, ele não deixa passar corrente. Só o ramo 3 conduz, com R₃ e R₄ em série, que se somam. É a lei de Ohm, U = R × i (tensão = resistência vezes corrente). A I é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste a afirmativa II",
-     "conta": "E1 = C1 × U²/2 = 10 × 10⁻⁶ × 300²/2 = 0,45 J = 450 mJ",
-     "porque": "Sem corrente no ramo 1, R1 não tem queda de tensão e C1 fica com os 300 V. II é verdadeira.",
+     "faz": "Teste a III: tensão nos capacitores",
+     "conta": "U em R₂ = R₂ × 0 → U em R₂ = 0 | U em C₂ = 300 V",
+     "porque": "Sem corrente no ramo, o resistor não fica com tensão nenhuma: os 300 V da fonte ficam todos no capacitor. A III diz que ele tem menos de 300 V: falsa.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Teste a II: energia em C₁",
+     "conta": "E = (C₁ × U²)/2 → E = (10 × 10⁻⁶ × 300²)/2 → E = 0,45 J → E = 450 mJ",
+     "porque": "É a energia E de um capacitor de capacitância C ligado à tensão U. C₁ = 10 µF = 10 × 10⁻⁶ F e também tem os 300 V, pelo mesmo motivo de C₂. A II é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste a afirmativa III",
-     "conta": "i em R2 = 0 → U em R2 = 0 → U em C2 = 300 V",
-     "porque": "Resistor sem corrente não consome tensão; C2 fica com 300 V, não menos. III é falsa.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Teste a afirmativa IV",
-     "conta": "Q = (10 + 20) × 10⁻⁶ × 300 = 9 × 10⁻³ C = 9 mC",
-     "porque": "Os dois capacitores estão em paralelo com a fonte, cada um a 300 V: 3 mC em C1 e 6 mC em C2. IV é verdadeira.",
+     "faz": "Teste a IV: carga total",
+     "conta": "Q = (C₁ + C₂) × U → Q = (10 + 20) × 10⁻⁶ × 300 → Q = 9 × 10⁻³ C → Q = 9 mC",
+     "porque": "A capacitância diz quanta carga Q se guarda por volt, e os dois capacitores têm 300 V: 3 mC em C₁ e 6 mC em C₂. A IV é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste V e conclua",
-     "conta": "chave aberta: C1-R1, C2-R2 e R3-R4 ainda formam malha fechada → há corrente de descarga | corretas: I, II, IV → B",
-     "porque": "Abrir a chave só tira a fonte; os capacitores carregados descarregam pelos resistores dos três ramos. V é falsa.",
+     "faz": "Teste a V: chave aberta",
+     "conta": "verdadeiras: I, II e IV",
+     "porque": "A V diz que não há corrente com a chave aberta: falsa. A chave só tira a fonte; os capacitores carregados se descarregam pelos resistores, que continuam ligados a eles. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — somente as afirmativas I, II e IV estão corretas.",
    "checagem": "Confira IV capacitor por capacitor: Q1 = 10 µF × 300 V = 3 mC e Q2 = 20 µF × 300 V = 6 mC; 3 + 6 = 9 mC, a carga total da afirmativa IV.",
    "erradas": {
-    "A": "Inclui V e exclui I: com a chave aberta há corrente de descarga pela malha dos três ramos, e a corrente na fonte é 300/10 000 = 30 mA.",
-    "C": "Inclui V: abrir a chave tira só a fonte; os capacitores descarregam pelos resistores, então há corrente no circuito RC.",
-    "D": "Inclui III e exclui II: sem corrente, R2 não tem queda de tensão e C2 fica com 300 V; C1 guarda 10 × 10⁻⁶ × 300²/2 = 450 mJ."
+    "A": "Quem marca A acha que, com capacitores no circuito, a fonte não tem corrente, e nega a I. O ramo 3 só tem resistores: 300/10 000 = 0,03 A, ou 30 mA. E a V é falsa: com a chave aberta, os capacitores se descarregam.",
+    "C": "Quem marca C pensa que chave aberta corta toda a corrente. Ela só tira a fonte. Os capacitores carregados se descarregam pelos resistores dos três ramos: há corrente, e a V é falsa.",
+    "D": "Quem marca D acha que R₂ fica com parte dos 300 V. Sem corrente, a tensão no resistor é R × 0 = 0, e C₂ fica com 300 V. A II, que você negou, é verdadeira: 450 mJ."
    },
-   "armadilha": "Achar que o resistor em série \"rouba\" tensão do capacitor carregado: sem corrente, a queda no resistor é zero.",
+   "armadilha": "Achar que o resistor em série tira tensão do capacitor já carregado e aceitar a III, a alternativa D. Sem corrente, a tensão no resistor é zero.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre o circuito RC com capacitores totalmente carregados estão corretas.",
@@ -891,24 +891,24 @@
   ],
   "quadro": [
    {
-    "linha": "i = 300/(4 000 + 6 000) = 300/10 000 = 0,03 A = 30 mA",
-    "nota": "só o ramo 3 conduz (I verdadeira)"
+    "linha": "i = 30 mA",
+    "nota": "I verdadeira"
    },
    {
-    "linha": "E1 = 10 × 10⁻⁶ × 300²/2 = 0,45 J = 450 mJ",
-    "nota": "C1 com os 300 V (II verdadeira)"
+    "linha": "U em C₂ = 300 V",
+    "nota": "a III diz menos de 300 V: falsa"
    },
    {
-    "linha": "i em R2 = 0 → U em C2 = 300 V",
-    "nota": "III falsa"
+    "linha": "E = 450 mJ",
+    "nota": "II verdadeira"
    },
    {
-    "linha": "Q = 30 × 10⁻⁶ × 300 = 9 × 10⁻³ C = 9 mC",
+    "linha": "Q = 9 mC",
     "nota": "IV verdadeira"
    },
    {
-    "linha": "chave aberta → descarga pela malha",
-    "nota": "V falsa → I, II, IV"
+    "linha": "verdadeiras: I, II e IV",
+    "nota": "a V nega a descarga: falsa"
    }
   ],
   "visual": null,
@@ -921,7 +921,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pef6c0fcf": {
   "n": "53",

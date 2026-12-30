@@ -765,45 +765,39 @@
    "pista": "Agrupe os capacitores que ligam os mesmos dois fios; depois veja como os grupos se ligam entre si.",
    "passos": [
     {
-     "faz": "Grupo de cima",
-     "conta": "C + C = 2C",
-     "porque": "Ligam A ao fio do meio.",
+     "faz": "Some o grupo de cima",
+     "conta": "C₁ = C + C → C₁ = 2C",
+     "porque": "Na figura, os dois de cima ligam o fio de A ao fio do meio. Estão entre os mesmos dois fios: é paralelo, e em paralelo as capacitâncias se somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Grupo de baixo",
-     "conta": "C + C + C + C = 4C",
-     "porque": "Ligam o fio do meio a B.",
+     "faz": "Some o grupo de baixo",
+     "conta": "C₂ = C + C + C + C → C₂ = 4C",
+     "porque": "Os quatro de baixo ligam o fio do meio ao fio de B: também estão em paralelo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Série dos grupos",
-     "conta": "C_eq = (2C · 4C)/(2C + 4C) = 8C²/6C",
-     "porque": "Um grupo depois do outro.",
+     "faz": "Junte os dois grupos em série",
+     "conta": "1/(Ceq) = 1/C₁ + 1/C₂ → Ceq = (C₁ × C₂)/(C₁ + C₂) → Ceq = (2C × 4C)/(2C + 4C)",
+     "porque": "De A até B, passa-se por um grupo e depois pelo outro: é série. Em série somam-se os inversos; para dois, isso dá o produto dividido pela soma.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique",
-     "conta": "C_eq = 4C/3",
-     "porque": "8/6 = 4/3.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "4C/3",
-     "porque": "Alternativa B.",
+     "conta": "Ceq = 8C²/6C → Ceq = (4/3) × C",
+     "porque": "8/6 = 4/3 e C²/C = C. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — (4/3)·C.",
+   "resposta": "Alternativa B — (4/3) × C.",
    "checagem": "Pelos inversos: 1/C_eq = 1/(2C) + 1/(4C) = 2/(4C) + 1/(4C) = 3/(4C), logo C_eq = 4C/3. O resultado é menor que o menor grupo (2C), como deve ser em série.",
    "erradas": {
-    "A": "Não confere: (1/3)·C é menor que C, mas a série de 2C com 4C dá 4C/3, maior que C.",
-    "C": "Sai de trocar série e paralelo: os de cima em série dão C/2, os de baixo em série dão C/4, e somados dão C/2 + C/4 = 3C/4.",
-    "D": "Não confere: 3C seria a média dos grupos; em série o equivalente fica abaixo de 2C.",
-    "E": "Não confere: mesmo com os seis capacitores em paralelo o máximo seria 6C; 12C passa do maior valor possível com seis capacitores iguais."
+    "A": "Sai de dividir só um grupo pela soma: 2C/(2C + 4C) = 1/3. Em cima vai o produto dos dois grupos: (2C × 4C)/(2C + 4C) = 4C/3.",
+    "C": "Sai de somar os inversos e parar: 1/(Ceq) = 1/(2C) + 1/(4C) = 3/(4C). O 3/4 é do inverso; falta inverter, e Ceq = 4C/3.",
+    "D": "Sai de fazer a média dos dois grupos: (2C + 4C)/2 = 3C. Em série não se faz média: o resultado tem de ser menor que o menor grupo, 2C.",
+    "E": "12C não confere: mesmo com os seis capacitores em paralelo, o máximo seria 6C. O engano comum é multiplicar ou somar valores sem ver que os grupos estão em série."
    },
-   "armadilha": "Esquecer de inverter a soma dos inversos na série.",
+   "armadilha": "Somar os inversos e esquecer de inverter no fim: sai 3/4, a alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "A capacitância equivalente entre A e B.",
@@ -823,20 +817,20 @@
   ],
   "quadro": [
    {
-    "linha": "2C e 4C",
-    "nota": "grupos em paralelo"
+    "linha": "C₁ = 2C",
+    "nota": "grupo de cima"
    },
    {
-    "linha": "C_eq = (2C · 4C)/(2C + 4C)",
-    "nota": "série"
+    "linha": "C₂ = 4C",
+    "nota": "grupo de baixo"
    },
    {
-    "linha": "C_eq = 8C²/6C = 4C/3",
-    "nota": "simplifica"
+    "linha": "Ceq = (2C × 4C)/(2C + 4C)",
+    "nota": "grupos em série"
    },
    {
-    "linha": "Resposta: B",
-    "nota": "(4/3)·C"
+    "linha": "Ceq = (4/3) × C",
+    "nota": "capacitância entre A e B"
    }
   ],
   "visual": null,
@@ -849,6 +843,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

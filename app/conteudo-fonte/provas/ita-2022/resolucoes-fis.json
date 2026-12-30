@@ -1356,27 +1356,27 @@
    "pista": "Os quatro vértices que não são A nem B têm algo em comum: veja o que a simetria diz sobre o potencial deles.",
    "passos": [
     {
-     "faz": "Use a simetria nos outros 4 vértices",
-     "conta": "V_A = V | V_B = 0 → V₁ = V₂ = V₃ = V₄ = V/2",
-     "porque": "Cada um dos 4 está ligado a A por um C e a B por um C, do mesmo jeito; nada distingue um do outro, então têm o mesmo potencial.",
+     "faz": "Conte os capacitores",
+     "conta": "vértices: 6 | A e B: vizinhos | outros vértices: 4",
+     "porque": "Um octaedro tem 6 vértices (pontas). A pergunta é entre dois vizinhos: chame-os de A e B. Sobram 4, cada um ligado a A por um capacitor C e a B por outro.",
      "tipo": "localizar"
     },
     {
-     "faz": "Retire os capacitores entre os 4",
-     "conta": "6 capacitores com tensão 0 → carga 0 → saem do circuito",
-     "porque": "Sem diferença de potencial, esses capacitores não guardam carga e não mudam a equivalente.",
+     "faz": "Tire os capacitores entre os 4",
+     "conta": "U entre eles = 0 | Q = C × U → Q = C × 0 → Q = 0",
+     "porque": "Os 4 estão ligados a A e a B do mesmo jeito; por isso ficam com o mesmo potencial. Sem diferença de potencial entre eles, os capacitores que os ligam não guardam carga: podem sair.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Some os caminhos que sobram",
-     "conta": "direto: C | cada caminho A → k → B: C·C/(C + C) → C/2 | 4 caminhos: 4 · C/2 → 2C",
-     "porque": "Cada vértice intermediário forma dois capacitores iguais em série, e os 4 caminhos ficam em paralelo.",
+     "faz": "Calcule um caminho por fora",
+     "conta": "C′ = (C × C)/(C + C) → C′ = C²/(2C) → C′ = C/2",
+     "porque": "Ir de A até um dos 4 e dele até B passa por dois capacitores em série. Para dois em série, vale o produto dividido pela soma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Junte o direto e marque",
-     "conta": "C_eq = C + 2C → C_eq = 3C",
-     "porque": "O capacitor direto está em paralelo com os 4 caminhos.",
+     "faz": "Some tudo o que liga A a B",
+     "conta": "Ceq = C + 4 × (C/2) → Ceq = C + 2C → Ceq = 3C",
+     "porque": "São 5 caminhos lado a lado, em paralelo: o capacitor direto, C, e 4 caminhos com C/2 cada. Em paralelo, as capacitâncias se somam. Ceq é a equivalente, a do conjunto. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1384,11 +1384,11 @@
    "checagem": "Confira pela carga: com tensão V entre A e B, o capacitor direto guarda C·V e cada um dos 4 capacitores que saem de A guarda C·(V/2). A carga total em A é C·V + 4·C·V/2 = 3C·V, logo C_eq = 3C. Bate também com a regra de n pontos todos ligados entre si: C_eq = n·C/2 = 6C/2.",
    "erradas": {
     "A": "Sai de contar só o capacitor direto entre A e B e esquecer os 4 caminhos pelos outros vértices.",
-    "B": "Sai de contar só os 4 caminhos indiretos, 4 · C/2 = 2C, e esquecer o capacitor direto entre os dois vértices.",
-    "D": "Não confere: 8C/3 exigiria que os 4 caminhos por fora somassem 5C/3, mas 4 caminhos de C/2 em paralelo dão 2C, e C + 2C = 3C.",
-    "E": "Não confere: a carga de A sai pelos 5 capacitores ligados a ele, cada um com tensão no máximo V, então C_eq não passa de 5C; 8C é impossível."
+    "B": "Sai de contar só os 4 caminhos por fora, 4 × (C/2) = 2C, e esquecer o capacitor que liga A e B direto. Com ele, C + 2C = 3C.",
+    "D": "8C/3 não confere: os 4 caminhos por fora teriam de somar 5C/3, e eles somam 4 × (C/2) = 2C. O engano que atrapalha é achar que os capacitores entre os 4 vértices mudam a conta: neles a tensão é zero.",
+    "E": "Sai de somar os capacitores que estão em série: cada caminho valeria 2C, e 4 × 2C = 8C. Em série, C com C dá C/2. E falta o capacitor direto."
    },
-   "armadilha": "Esquecer que vizinhos também se ligam pelos outros vértices, ou o contrário: contar os caminhos indiretos e deixar de fora o capacitor direto.",
+   "armadilha": "Esquecer o capacitor que liga os dois vértices direto: ficam só os 4 caminhos por fora, 2C, a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "A capacitância equivalente entre dois vértices vizinhos de um octaedro com todos os pares ligados por C.",
@@ -1404,20 +1404,20 @@
   ],
   "quadro": [
    {
-    "linha": "V₁ = V₂ = V₃ = V₄ = V/2",
-    "nota": "simetria"
+    "linha": "U entre eles = 0",
+    "nota": "os 4 vértices, por simetria"
    },
    {
-    "linha": "C·C/(C + C) → C/2",
-    "nota": "cada caminho A → k → B"
+    "linha": "C′ = C/2",
+    "nota": "cada caminho por fora"
    },
    {
-    "linha": "4 · C/2 → 2C",
-    "nota": "quatro caminhos em paralelo"
+    "linha": "Ceq = C + 4 × (C/2)",
+    "nota": "direto mais 4 caminhos"
    },
    {
-    "linha": "C_eq = C + 2C → 3C",
-    "nota": "mais o capacitor direto"
+    "linha": "Ceq = 3C",
+    "nota": "entre vizinhos"
    }
   ],
   "visual": null,
@@ -1435,7 +1435,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdb41fab8": {
   "n": "12",

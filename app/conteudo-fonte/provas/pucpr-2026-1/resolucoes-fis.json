@@ -455,39 +455,39 @@
    "pista": "Tire o capacitor carregado do caminho da corrente e veja entre quais pontos do circuito ele está ligado.",
    "passos": [
     {
-     "faz": "Reduza R2 e R3 em paralelo",
-     "conta": "R23 = (6 × 12)/(6 + 12) → R23 = 72/18 → R23 = 4 Ω",
-     "porque": "R2 e R3 ligam os mesmos dois fios (o nó de cima e o fio de baixo), então estão em paralelo.",
+     "faz": "Junte R₂ e R₃, em paralelo",
+     "conta": "R₂₃ = (R₂ × R₃)/(R₂ + R₃) → R₂₃ = (6 × 12)/(6 + 12) → R₂₃ = 4 Ω",
+     "porque": "Na figura, R₂ e R₃ ligam o mesmo fio de cima ao mesmo fio de baixo: é paralelo. Para dois resistores, a resistência é o produto dividido pela soma.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a corrente da bateria",
-     "conta": "R_eq = 2 + 4 = 6 Ω → i = 12/6 → i = 2 A",
-     "porque": "Sem corrente no ramo do capacitor, a corrente passa por R1 e depois pelo paralelo, que ficam em série.",
+     "conta": "i = U/(R₁ + R₂₃) → i = 12/(2 + 4) → i = 2 A",
+     "porque": "É a lei de Ohm, U = R × i (tensão = resistência vezes corrente), com o i isolado; U = 12 V é da bateria. Entre as placas do capacitor há um isolante: carregado, ele não deixa passar corrente. Ela passa por R₁ e depois por R₂ e R₃: em série, as resistências se somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a tensão no capacitor",
-     "conta": "U_C = R23 × i → U_C = 4 × 2 → U_C = 8 V",
-     "porque": "O capacitor está ligado entre os mesmos pontos que o paralelo R2 e R3, então tem a mesma tensão.",
+     "faz": "Ache a tensão Uc no capacitor",
+     "conta": "Uc = R₂₃ × i → Uc = 4 × 2 → Uc = 8 V",
+     "porque": "O capacitor liga os mesmos dois fios que R₂ e R₃. Por isso tem a mesma tensão que eles.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a carga",
-     "conta": "Q = 4 μF × 8 V → Q = 32 μC",
-     "porque": "Com C em microfarad e U em volt, a carga sai em microcoulomb; é a alternativa D.",
+     "conta": "Q = C × Uc → Q = 4 × 8 → Q = 32 μC",
+     "porque": "A carga Q é a capacitância C, que diz quanta carga se guarda por volt, vezes a tensão. Com C = 4 μF (enunciado), a carga sai em μC. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 32 μC.",
    "checagem": "Some as tensões em volta: R1 recebe 2 × 2 = 4 V e o paralelo recebe 8 V, que dão os 12 V da bateria. A corrente se divide em 8/6 ≈ 1,33 A em R2 e 8/12 ≈ 0,67 A em R3, somando os 2 A.",
    "erradas": {
-    "A": "Sai de usar a tensão em R1: 2 Ω × 2 A = 4 V, e 4 μF × 4 V = 16 μC. O capacitor está em paralelo com R2 e R3, não com R1.",
-    "B": "Não confere: 18 μC exigiria 4,5 V no capacitor, e nenhum trecho do circuito tem essa tensão (R1 tem 4 V e o paralelo, 8 V).",
-    "C": "Não confere: com C em μF e U em volt, a carga sai em μC; um valor em mC seria mil vezes maior do que o circuito permite (o máximo, com 12 V, é 48 μC).",
+    "A": "Sai de usar a tensão em R₁: 2 Ω × 2 A = 4 V, e 4 μF × 4 V = 16 μC. O capacitor está em paralelo com R₂ e R₃, não com R₁.",
+    "B": "18 μC não confere: pediria 18/4 = 4,5 V no capacitor. R₁ tem 4 V, e R₂ e R₃ têm 8 V. O engano comum é calcular a tensão sem antes juntar R₂ e R₃.",
+    "C": "Sai de multiplicar 12 V pela corrente de 2 A: 24. Isso é potência, em watts, não carga. A carga é C × U = 4 × 8 = 32, em μC.",
     "E": "Sai de usar a tensão inteira da bateria, 4 μF × 12 V = 48 μC, e ainda trocar micro por mili. O capacitor só recebe os 8 V do paralelo."
    },
-   "armadilha": "Achar que o capacitor recebe os 12 V da bateria ou a tensão de R1; pela figura, ele está em paralelo com R2 e R3.",
+   "armadilha": "Usar a tensão de R₁: 2 × 2 = 4 V dão 16 μC, a alternativa A. O capacitor está ligado aos mesmos fios que R₂ e R₃, com 8 V.",
    "alerta": "",
    "essencial": {
     "pede": "A carga do capacitor de 4 μF completamente carregado no circuito.",
@@ -503,24 +503,24 @@
   ],
   "quadro": [
    {
-    "linha": "R23 = (6 × 12)/(6 + 12) = 4 Ω",
-    "nota": "R2 e R3 em paralelo"
+    "linha": "R₂₃ = 4 Ω",
+    "nota": "R₂ e R₃ em paralelo"
    },
    {
-    "linha": "R_eq = 2 + 4 = 6 Ω",
-    "nota": "R1 em série com o paralelo"
-   },
-   {
-    "linha": "i = 12/6 = 2 A",
+    "linha": "i = 2 A",
     "nota": "corrente da bateria"
    },
    {
-    "linha": "U_C = 4 × 2 = 8 V",
-    "nota": "tensão do paralelo = tensão do capacitor"
+    "linha": "Uc = 8 V",
+    "nota": "tensão no capacitor"
    },
    {
-    "linha": "Q = 4 μF × 8 V = 32 μC",
-    "nota": "carga armazenada"
+    "linha": "Q = C × Uc",
+    "nota": "carga do capacitor"
+   },
+   {
+    "linha": "Q = 32 μC",
+    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -533,7 +533,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbc777b2d": {
   "n": "41",

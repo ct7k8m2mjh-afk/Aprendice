@@ -1840,44 +1840,38 @@
    "pista": "Com V fixo, a carga depende de quê? O que acontece com C/(1 + kd) quando d cresce?",
    "passos": [
     {
-     "faz": "Carga com bolha",
-     "conta": "Q(d) = C·V/(1 + kd)",
-     "porque": "Q = C'·V com a capacitância dada.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Numerador",
-     "conta": "C·V constante",
-     "porque": "Nada nele depende de d.",
+     "faz": "Escreva a carga do capacitor",
+     "conta": "Q = C′ × V",
+     "porque": "Q é a carga, C′ é a capacitância com a bolha e V é a tensão aplicada. A capacitância diz quanta carga o capacitor guarda por volt; por isso as duas se multiplicam.",
      "tipo": "localizar"
     },
     {
-     "faz": "Denominador",
-     "conta": "d maior → 1 + kd maior",
-     "porque": "k > 0: com a bolha a capacitância diminui, então C/(1 + kd) < C.",
+     "faz": "Ponha a capacitância do enunciado",
+     "conta": "C′ = C/(1 + k × d) | Q = (C × V)/(1 + k × d)",
+     "porque": "O enunciado dá C′ com a bolha. Trocando em Q = C′ × V, a carga fica em função do diâmetro d.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Veja o que muda com d",
+     "conta": "C × V: não muda | 1 + k × d: cresce com d",
+     "porque": "C, V e k são constantes. k é positivo, porque a bolha (gás no lugar do líquido) diminui a capacitância.",
      "tipo": "comparar"
     },
     {
-     "faz": "Efeito",
-     "conta": "denominador maior → Q menor",
-     "porque": "Fração com numerador fixo.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Q decresce com d",
-     "porque": "Alternativa B.",
+     "faz": "Conclua sobre a carga",
+     "conta": "d aumenta: Q diminui",
+     "porque": "Em cima fica o mesmo valor e embaixo um valor cada vez maior: a fração diminui. A função é decrescente, a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — uma função decrescente.",
    "checagem": "Teste com números: C·V = 10 e k = 1. Para d = 0, Q = 10; para d = 1, Q = 10/2 = 5; para d = 4, Q = 10/5 = 2. A carga cai conforme d aumenta.",
    "erradas": {
-    "A": "Quem marca A vê d crescer e 1 + kd crescer e passa isso direto para Q, sem notar que 1 + kd está no denominador. Q = C·V/(1 + kd) diminui.",
-    "C": "Quem marca C vê que V é constante e conclui que a carga também é. Mas Q = C'·V, e C' = C/(1 + kd) cai quando d aumenta.",
-    "D": "Quem marca D pensa que, como nenhuma corrente atravessa o tubo entre as placas, não há carga. Mas a carga fica acumulada nas placas: Q = C'·V, maior que zero."
+    "A": "Quem marca A vê d crescer e 1 + k × d crescer e passa isso direto para Q, sem notar que 1 + k × d está no denominador. Q = (C × V)/(1 + k × d) diminui.",
+    "C": "Quem marca C vê que V é constante e conclui que a carga também é. Mas Q = C′ × V, e a capacitância com a bolha, C′ = C/(1 + k × d), cai quando d aumenta.",
+    "D": "Quem marca D pensa que, como nenhuma corrente atravessa o tubo entre as placas, não há carga. Mas a carga fica acumulada nas placas: Q = C′ × V, maior que zero."
    },
-   "armadilha": "Achar que bolha maior aumenta a carga; ela reduz a capacitância e, com V fixo, a carga.",
+   "armadilha": "Ver que V é constante e concluir que a carga também é, a alternativa C. A capacitância muda com a bolha, e a carga muda junto.",
    "alerta": "",
    "essencial": {
     "pede": "Como a carga varia com o diâmetro da bolha.",
@@ -1897,19 +1891,19 @@
   ],
   "quadro": [
    {
-    "linha": "Q = C'·V",
-    "nota": "carga"
+    "linha": "Q = C′ × V",
+    "nota": "carga do capacitor"
    },
    {
-    "linha": "Q(d) = C·V/(1 + kd)",
-    "nota": "capacitância com bolha"
+    "linha": "Q = (C × V)/(1 + k × d)",
+    "nota": "com a bolha"
    },
    {
-    "linha": "d ↑ → 1 + kd ↑ → Q ↓",
-    "nota": "decresce"
+    "linha": "1 + k × d: cresce com d",
+    "nota": "denominador"
    },
    {
-    "linha": "Resposta: B",
+    "linha": "d aumenta: Q diminui",
     "nota": "função decrescente"
    }
   ],
@@ -1923,7 +1917,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb8401cba": {
   "n": "89",
@@ -1947,27 +1944,21 @@
    "pista": "Pode haver duas direções de campo no mesmo ponto? E os polos magnéticos se chamam positivo e negativo?",
    "passos": [
     {
-     "faz": "Cruzamento",
-     "conta": "nunca se cruzam",
-     "porque": "Em cada ponto, o campo tem uma só direção.",
+     "faz": "Teste o cruzamento",
+     "conta": "duas linhas nunca se cruzam",
+     "porque": "A linha mostra a direção do campo em cada ponto. Se duas se cruzassem, o campo teria duas direções no mesmo lugar, o que não existe. Saem A e C.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Nome dos polos",
-     "conta": "norte e sul, não positivo/negativo/neutro",
-     "porque": "Esses nomes são de carga elétrica.",
+     "faz": "Teste os nomes dos polos",
+     "conta": "polos do ímã: norte e sul",
+     "porque": "Positivo, negativo e neutro são nomes de carga elétrica. Sai também a B.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Caminho das linhas",
-     "conta": "saem de um polo e chegam ao outro",
-     "porque": "Do norte para o sul, por fora do ímã.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Alternativa D",
-     "porque": "Única sem erro.",
+     "faz": "Confira o caminho das linhas",
+     "conta": "as linhas saem de um polo e chegam ao outro",
+     "porque": "Por fora do ímã, saem do norte e chegam ao sul. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1978,7 +1969,7 @@
     "B": "Quem marca B acerta que as linhas não se cruzam, mas leva os nomes da eletricidade para o ímã e toma a zona neutra, no meio do ímã, por polo. Fora do ímã, as linhas saem do norte e chegam ao sul.",
     "C": "Quem marca C copia a regra do campo elétrico (linhas saem do positivo e chegam ao negativo) e acha que as linhas se cruzam entre os polos. Polos magnéticos são norte e sul; as linhas nunca se cruzam."
    },
-   "armadilha": "Usar positivo e negativo, nomes de carga elétrica, para polos magnéticos.",
+   "armadilha": "Copiar a regra das cargas elétricas (do positivo para o negativo) e marcar C. Polos magnéticos são norte e sul, e as linhas não se cruzam.",
    "alerta": "",
    "essencial": {
     "pede": "O que é correto sobre linhas de campo magnético.",
@@ -1998,16 +1989,16 @@
   ],
   "quadro": [
    {
-    "linha": "linhas não se cruzam",
-    "nota": "uma direção por ponto"
+    "linha": "duas linhas nunca se cruzam",
+    "nota": "uma direção em cada ponto"
    },
    {
-    "linha": "polos: N e S",
-    "nota": "não positivo/negativo"
+    "linha": "polos do ímã: norte e sul",
+    "nota": "não positivo e negativo"
    },
    {
-    "linha": "Resposta: D",
-    "nota": "nunca se cruzam; de um polo a outro"
+    "linha": "as linhas saem de um polo e chegam ao outro",
+    "nota": "do norte para o sul, por fora"
    }
   ],
   "visual": null,
@@ -2020,7 +2011,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6b6b1b22": {
   "n": "97",

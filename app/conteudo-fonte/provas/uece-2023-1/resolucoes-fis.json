@@ -713,44 +713,38 @@
    "pista": "Com a bateria desligada, o que fica constante: a tensão ou a carga?",
    "passos": [
     {
-     "faz": "Carga inicial",
-     "conta": "Q = (C + 2C) · V = 3C·V",
-     "porque": "Paralelo: capacitâncias somam.",
+     "faz": "Ache a carga antes de desligar",
+     "conta": "Q = Ceq × V → Q = (C + 2C) × V → Q = 3C × V",
+     "porque": "A carga Q de um conjunto é a capacitância total vezes a tensão V da bateria. Em paralelo, as capacitâncias C e 2C se somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Bateria desligada",
-     "conta": "Q conservada",
-     "porque": "Não há caminho para a carga sair.",
+     "faz": "Veja o que não muda",
+     "conta": "Q = 3C × V (não muda)",
+     "porque": "Com a bateria desligada, a carga não tem para onde ir: a carga total fica a mesma. A tensão é que muda.",
      "tipo": "localizar"
     },
     {
-     "faz": "Nova capacitância",
-     "conta": "C_eq' = K·C + 2C = C · (K + 2)",
-     "porque": "Só o capacitor C recebe o dielétrico.",
+     "faz": "Some com o dielétrico",
+     "conta": "C′eq = K × C + 2C → C′eq = C × (K + 2)",
+     "porque": "Um dielétrico (material isolante) de constante K entre as placas multiplica a capacitância por K. Ele entrou só no capacitor C; o 2C não muda.",
      "tipo": "calcular"
     },
     {
-     "faz": "Nova tensão",
-     "conta": "V' = Q/C_eq' = 3C·V/(C · (K + 2)) = 3V/(K + 2)",
-     "porque": "C se cancela.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "V' = 3V/(K + 2)",
-     "porque": "Alternativa D.",
+     "faz": "Ache a nova tensão",
+     "conta": "V′ = Q/(C′eq) → V′ = (3C × V)/(C × (K + 2)) → V′ = (3 × V)/(K + 2)",
+     "porque": "É a mesma fórmula, Q = C′eq × V′, com V′ isolado. O C aparece em cima e embaixo e se cancela. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 3V/(K+2).",
    "checagem": "Caso-limite: sem dielétrico, K = 1, e V' = 3V/3 = V, a tensão original, como deve ser.",
    "erradas": {
-    "A": "Sai de usar só a carga do capacitor 2C: 2C·V/(C · (K + 2)) = 2V/(K + 2).",
-    "B": "Sai de somar K·C às capacitâncias originais sem tirar o C: C_eq' = 3C + K·C, logo V' = 3C·V/(C · (K + 3)) = 3V/(K + 3).",
-    "C": "Sai de usar só a carga do capacitor C: C·V/(C · (K + 2)) = V/(K + 2)."
+    "A": "Sai de usar só a carga do capacitor 2C: (2C × V)/(C × (K + 2)) = 2V/(K + 2). A carga total soma os dois capacitores: 3C × V.",
+    "B": "Sai de somar K × C sem tirar o C antigo: 3C + K × C = C × (K + 3), e a tensão fica 3V/(K + 3). O capacitor C virou K × C: o total é K × C + 2C.",
+    "C": "Sai de usar só a carga do capacitor C: (C × V)/(C × (K + 2)) = V/(K + 2). A carga total soma os dois capacitores: 3C × V."
    },
-   "armadilha": "Achar que a tensão continua V depois de desligar a bateria, ou usar a carga de um capacitor só.",
+   "armadilha": "Usar a carga de um capacitor só: com a do 2C sai 2V/(K + 2), a alternativa A; com a do C sai V/(K + 2), a C.",
    "alerta": "",
    "essencial": {
     "pede": "A nova tensão do conjunto.",
@@ -770,20 +764,20 @@
   ],
   "quadro": [
    {
-    "linha": "Q = 3C·V",
+    "linha": "Q = 3C × V",
     "nota": "carga inicial"
    },
    {
-    "linha": "C_eq' = K·C + 2C = C · (K + 2)",
-    "nota": "com dielétrico"
+    "linha": "C′eq = C × (K + 2)",
+    "nota": "com o dielétrico em C"
    },
    {
-    "linha": "V' = 3C·V/(C · (K + 2))",
-    "nota": "carga conservada"
+    "linha": "V′ = (3C × V)/(C × (K + 2))",
+    "nota": "mesma carga"
    },
    {
-    "linha": "V' = 3V/(K + 2)",
-    "nota": "alternativa D"
+    "linha": "V′ = (3 × V)/(K + 2)",
+    "nota": "nova tensão"
    }
   ],
   "visual": null,
@@ -796,6 +790,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

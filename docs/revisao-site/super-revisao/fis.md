@@ -199,6 +199,10 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   P08dd210d (UNIRG 2024/2, C; "inferiores a 10⁻¹¹ m" deixaria a D caber ao pé da letra). O segundo professor marcou as mesmas letras.
 - **Gabarito com ressalva** P3f17afef (Acafe 2026 inverno q35, F10.5; oficial B): dois professores às cegas marcaram C, porque
   "aproximadamente uniforme" (afirmativa V) é subjetivo. A curva do cerúmen varia cerca de 17 dB, o que sustenta a V falsa e a letra B.
+- **Gabarito discutível — o dono decide** Pd9c1dfbd (ufsm-2024 q99; oficial C), alto-falante, F12.4: dois professores às cegas marcaram E, aceitando a III ("o cone
+  amplifica o som"), que é a linguagem comum. No rigor o cone irradia o som, não o amplifica, e a C oficial se sustenta. Letra mantida.
+- **Gabarito com ressalva** Pd1159c8b (ufjf-pism3-2025 q22; oficial D), fogão de indução, F12.4: o 1º professor marcou B, o 2º marcou D; o enunciado não diz o que fica
+  constante. Letra mantida; a ressalva está no alerta.
 - **Gabarito discutível — o dono decide** P10f927ec (UFAM 2023, F11.2; oficial E): dois professores às cegas marcaram B. A III diz que a
   carga positiva no ponto médio está em equilíbrio estável: só vale para desvios ao longo da reta que une as cargas, e o enunciado não
   diz isso. A E se sustenta nessa leitura; mantida, com a ressalva dita no passo e em erradas.B.

@@ -1812,45 +1812,45 @@
    "pista": "Comece pelo que o regime permanente proíbe: em corrente contínua estável, um capacitor no caminho da corrente zera essa corrente.",
    "passos": [
     {
-     "faz": "Elimine o capacitor em série",
-     "conta": "(A) e (B): capacitor entre X e Y → i = 0 ≠ 10 A",
-     "porque": "Em regime permanente o capacitor é chave aberta; se ele está no caminho da fonte até a carga, nenhuma corrente chega ao resistor de 8 Ω.",
+     "faz": "Elimine A e B",
+     "conta": "A e B: capacitor no caminho da corrente: corrente 0",
+     "porque": "Muito tempo depois de fechar a chave (t tende a infinito), o capacitor já carregou e, com o isolante entre as placas, não deixa passar corrente; o indutor (bobina) funciona como um fio. Em A e B, os 10 A não passariam.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ache o resistor em série da caixa",
-     "conta": "8 Ω · 10 A = 80 V → 100 V − 80 V = 20 V → R = 20/10 → R = 2 Ω",
-     "porque": "Toda a corrente passa pelo 8 Ω; a tensão que falta até 100 V fica no resistor da caixa. Isso já derruba (C), que tem 4 Ω e daria i = 100/12 ≈ 8,33 A.",
+     "faz": "Ache o resistor da caixa",
+     "conta": "U_R = 100 − 80 → U_R = 20 V | R = (U_R)/i → R = 20/10 → R = 2 Ω",
+     "porque": "A fonte dá 100 V e o resistor de 8 Ω fica com V₁ = 80 V: o resto, U_R, fica no resistor R da caixa. Pela lei de Ohm, U_R = R × i, e i = 10 A. A C tem 4 Ω: está fora.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia em (D)",
-     "conta": "V_C = 100 − 2·10 → V_C = 80 V | E = 1·10²/2 + 0,1·80²/2 → E = 50 + 320 → E = 370 J",
-     "porque": "Em (D) o capacitor fica depois do resistor de 2 Ω, então sente os 80 V; o indutor de 1 H leva os 10 A.",
+     "faz": "Escreva a energia guardada",
+     "conta": "E = (L × i²)/2 + (C × U²)/2",
+     "porque": "A primeira parte é do indutor, que guarda energia por causa da corrente i. A segunda é do capacitor, que guarda por causa da tensão U.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Teste D",
+     "conta": "E = (1 × 10²)/2 + (0,1 × 80²)/2 → E = 50 + 320 → E = 370 J",
+     "porque": "Em D, o capacitor vem depois do resistor de 2 Ω e fica com 100 − 20 = 80 V. L = 1 H e C = 0,1 F estão na figura. Bate com o enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com (E)",
-     "conta": "V_C = 100 V | E = 1·10²/2 + 0,1·100²/2 → E = 50 + 500 → E = 550 J",
-     "porque": "Em (E) o capacitor fica logo depois do indutor, que não tem queda, e sente os 100 V da fonte: energia demais.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Marque a topologia que fecha 370 J",
-     "conta": "(D): 2 Ω em série, capacitor 0,1 F em derivação, indutor 1 H em série",
-     "porque": "É a única que dá IA = 10 A, V1 = 80 V e 370 J ao mesmo tempo.",
+     "faz": "Teste E",
+     "conta": "E = (1 × 10²)/2 + (0,1 × 100²)/2 → E = 50 + 500 → E = 550 J",
+     "porque": "Em E, o capacitor vem antes do resistor e fica com os 100 V da fonte. Passa dos 370 J. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — resistor de 2 Ω em série na entrada, capacitor de 0,1 F entre o meio do circuito e a linha de baixo, e indutor de 1 H em série na saída.",
    "checagem": "Confira (D) pela malha completa: 100 V = 2 Ω · 10 A + 0 (indutor) + 8 Ω · 10 A = 20 + 80. O capacitor fica em paralelo com o trecho indutor + 8 Ω, que tem 0 + 80 = 80 V: é a tensão usada na energia.",
    "erradas": {
-    "A": "Não confere: o capacitor de 0,1 F está em série entre X e Y; em regime permanente ele bloqueia a corrente e IA seria 0, não 10 A.",
-    "B": "Não confere: o capacitor de 0,1 F está em série no ramo de X para Y, então em regime permanente nenhuma corrente chega ao 8 Ω e IA seria 0, não 10 A.",
-    "C": "Não confere: com 4 Ω em série, i = 100/12 ≈ 8,33 A e V1 ≈ 66,7 V; a energia daria 83,3 + 250 = 333,3 J, e não 370 J.",
-    "E": "Sai de pôr o capacitor antes do resistor: ele sente 100 V, e 1·10²/2 + 0,1·100²/2 = 550 J, não 370 J."
+    "A": "Quem marca A não vê o que ocorre depois de muito tempo: o capacitor, no caminho entre X e Y, carrega e não deixa passar corrente. A corrente seria 0, não 10 A.",
+    "B": "Quem marca B vê o resistor certo, 2 Ω, mas não a posição do capacitor: ele está no caminho entre X e Y e, carregado, não deixa passar corrente. Ela seria 0, não 10 A.",
+    "C": "Quem marca C não testa o resistor. Com 4 Ω em série com os 8 Ω, a corrente seria 100/(4 + 8) ≈ 8,33 A, e não 10 A, e V₁ seria 8 × 8,33 ≈ 66,7 V, e não 80 V.",
+    "E": "Sai de não notar a posição do capacitor: antes do resistor, ele fica com 100 V, e a energia é (1 × 10²)/2 + (0,1 × 100²)/2 = 550 J, não 370 J."
    },
-   "armadilha": "Achar que o capacitor sempre fica com a tensão da carga: a posição dele em relação ao resistor de 2 Ω muda a tensão de 80 V para 100 V e a energia de 370 J para 550 J.",
+   "armadilha": "Marcar E, que tem os mesmos componentes de D. Lá o capacitor fica antes do resistor, com 100 V em vez de 80 V, e a energia vai a 550 J.",
    "alerta": "",
    "essencial": {
     "pede": "Qual montagem de R, L e C na caixa dá IA = 10 A, V1 = 80 V e 370 J em t → ∞.",
@@ -1866,24 +1866,20 @@
   ],
   "quadro": [
    {
-    "linha": "capacitor: aberto | indutor: fio",
-    "nota": "regime permanente"
+    "linha": "R = 2 Ω",
+    "nota": "resistor da caixa"
    },
    {
-    "linha": "100 − 8·10 = 20 V",
-    "nota": "tensão que sobra para a caixa"
+    "linha": "E = (L × i²)/2 + (C × U²)/2",
+    "nota": "energia do indutor e do capacitor"
    },
    {
-    "linha": "R = 20/10 → 2 Ω",
-    "nota": "resistor em série"
+    "linha": "E = 370 J",
+    "nota": "em D: o valor do enunciado"
    },
    {
-    "linha": "E = 1·10²/2 + 0,1·80²/2",
-    "nota": "energias em (D)"
-   },
-   {
-    "linha": "E = 50 + 320 → 370 J",
-    "nota": "fecha com o enunciado"
+    "linha": "E = 550 J",
+    "nota": "em E: energia demais"
    }
   ],
   "visual": null,
@@ -1901,7 +1897,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2382f20b": {
   "n": "23",

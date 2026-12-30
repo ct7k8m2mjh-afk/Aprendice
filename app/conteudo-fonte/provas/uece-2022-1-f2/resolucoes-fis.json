@@ -1807,44 +1807,32 @@
    "pista": "Primeiro a energia guardada; depois quanto dela sai por segundo no pulso.",
    "passos": [
     {
-     "faz": "Energia",
-     "conta": "E = (40 × 10⁻⁶ · 3000²)/2",
-     "porque": "3000² = 9 × 10⁶.",
+     "faz": "Calcule a energia guardada",
+     "conta": "E = (C × V²)/2 → E = (40 × 10⁻⁶ × 3000²)/2 → E = (40 × 10⁻⁶ × 9 × 10⁶)/2 → E = 360/2 → E = 180 J",
+     "porque": "E é a energia de um capacitor de capacitância C ligado a uma tensão V. Do enunciado: C = 40 µF = 40 × 10⁻⁶ F e V = 3000 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule",
-     "conta": "E = (40 × 10⁻⁶ · 9 × 10⁶)/2 = 360/2 = 180 J",
-     "porque": "10⁻⁶ · 10⁶ = 1.",
+     "faz": "Divida a energia pelo tempo",
+     "conta": "P = E/(Δt) → P = 180/(2 × 10⁻³) → P = 90 000 W",
+     "porque": "Potência média é a energia entregue dividida pelo tempo Δt. Toda a energia passa ao paciente em 2 ms = 2 × 10⁻³ s (mili é a milésima parte).",
      "tipo": "calcular"
     },
     {
-     "faz": "Potência",
-     "conta": "P = 180/(2 × 10⁻³) = 90000 W",
-     "porque": "Energia por tempo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Em kW",
-     "conta": "P = 90 kW",
-     "porque": "1 kW = 1000 W.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "90 kW",
-     "porque": "Alternativa B.",
+     "faz": "Passe para kW",
+     "conta": "P = 90 000/1000 → P = 90 kW",
+     "porque": "1 kW são 1000 W, e a questão pede em kW. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 90.",
    "checagem": "Volte da resposta: 90 kW · 2 × 10⁻³ s = 90000 · 0,002 = 180 J, e (40 × 10⁻⁶ · 3000²)/2 = 360/2 = 180 J. Confere.",
    "erradas": {
-    "A": "Sai de esquecer o 2 da energia: C·V² = 360 J; 360/(2 × 10⁻³) = 180000 W = 180 kW.",
-    "C": "Não confere: 30 kW em 2 ms daria só 60 J, e o capacitor guarda 180 J.",
-    "D": "Não confere: 360 kW em 2 ms daria 720 J, quatro vezes a energia guardada."
+    "A": "Sai de esquecer o 2 da energia: C × V² = 360 J; 360/(2 × 10⁻³) = 180000 W = 180 kW.",
+    "C": "Sai de esquecer o quadrado da tensão: (40 × 10⁻⁶ × 3000)/2 = 0,06 J, e 0,06/(2 × 10⁻³) = 30, que seriam watts. A tensão entra ao quadrado na energia.",
+    "D": "Sai de parar em C × V² = 360, sem dividir por 2 e sem dividir pelo tempo. Isso está em joules, não em kW. A energia é 180 J, e 180/(2 × 10⁻³) = 90 000 W, ou 90 kW."
    },
-   "armadilha": "Esquecer o 2 na energia do capacitor ou errar a conversão de ms.",
+   "armadilha": "Esquecer o 2 da energia: com 360 J no lugar de 180 J, a potência sai 180 kW, a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A potência média do pulso em kW.",
@@ -1864,20 +1852,20 @@
   ],
   "quadro": [
    {
-    "linha": "E = (40 × 10⁻⁶ · 9 × 10⁶)/2",
-    "nota": "energia"
+    "linha": "E = (C × V²)/2",
+    "nota": "energia do capacitor"
    },
    {
-    "linha": "E = 360/2 = 180 J",
-    "nota": "conta"
+    "linha": "E = 180 J",
+    "nota": "energia guardada"
    },
    {
-    "linha": "P = 180/(2 × 10⁻³) = 90000 W",
-    "nota": "potência média"
+    "linha": "P = 180/(2 × 10⁻³)",
+    "nota": "energia dividida pelo tempo"
    },
    {
     "linha": "P = 90 kW",
-    "nota": "alternativa B"
+    "nota": "potência média"
    }
   ],
   "visual": null,
@@ -1890,7 +1878,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf78fcd82": {
   "n": "93",
