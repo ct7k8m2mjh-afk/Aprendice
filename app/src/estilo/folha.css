@@ -447,17 +447,40 @@
 .lv .fo-tocando u.fo-r::after{clip-path:inset(0 100% 0 0)}
 .lv .fo-tocando u.fo-r.fo-acesa::after{clip-path:inset(0 0 0 0);transition:clip-path .35s}
 
-/* ---------- a letra nova do caderno (proposta rev-tamanhos-caderno): seis tamanhos, cada um pelo menos 1,14 vez o de baixo.
-   Texto 21 = a escala inteira (escala.ts); título, conta, subtítulo, texto, detalhe, rótulo. A pauta continua 30 e encolhe junto. ---------- */
-.lv .fo-nova{--l-tit:37px;--l-conta:28.5px;--l-sub:24px;--l-det:18.3px;--l-rot:max(16px,calc(13px / var(--k)))}
-.lv .fo-nova h1{font-size:var(--l-tit)}
-.lv .fo-nova h2{font-size:var(--l-sub)}
-.lv .fo-nova .fo-regra .fo-t{font-size:var(--l-sub)}
-.lv .fo-nova .fo-regra .fo-g{font-size:34px}
-.lv .fo-nova .fo-regra .fo-n,.lv .fo-nova .fo-ex li>span,.lv .fo-nova .fo-cuid,.lv .fo-nova .fo-txt tbody td,.lv .fo-nova .fo-regra.fo-quadro tbody th,.lv .fo-nova tbody th{font-size:var(--l-det)}
-.lv .fo-nova thead th{font-size:var(--l-rot)}
-.lv .fo-nova .fo-bt-ir,.lv .fo-nova .fo-bt-2,.lv .fo-nova .fo-toc,.lv .fo-nova .fo-cena-de,.lv .fo-nova .fo-cena-seta{zoom:max(1,calc(var(--inv)*.92))}
-.lv .fo-nova .fo-figura .f-t{font-size:var(--ft)}
-.lv .fo-nova .fo-figura .f-t.t-m{font-size:calc(var(--ft)*1.25)}
-.lv .fo-nova .fo-figura .f-mao{font-size:var(--fm)}
-.lv .fo-nova .fo-fio{width:calc(1px / var(--k));z-index:1}
+/* ---------- A LETRA SEGUE A IMPORTÂNCIA (rev-tamanhos-caderno-2; dono, 30/12/2026). O caderno, a pauta (30) e os lugares não mudam.
+   1 o que se leva para a prova: a regra (48, 33 na tabela, 29 em frase) e a resposta (35)
+   2 a conta que leva até lá (28,5) e o título da página (36)
+   3 a ideia (20) e a pergunta (19, mais forte)
+   4 o apoio: explicação, passo, cuidado (16,8) · 5 cabeçalho e rótulo (15) ---------- */
+.lv .fo-prio{--p-apoio:max(16.8px,calc(14px/var(--k)));--p-nota:max(15px,calc(13px/var(--k)))}
+.lv .fo-prio .fo-regra .fo-t{font-size:29px;letter-spacing:-.026em}
+.lv .fo-prio .fo-regra .fo-n{font-size:var(--p-apoio);color:color-mix(in srgb,var(--tinta) 82%,var(--folha))}
+.lv .fo-prio .fo-regra .fo-n .fo-fr{font-size:1em}
+.lv .fo-prio u.fo-r{font-size:1.23em;font-weight:700;line-height:1;margin-block:-8px}
+.lv .fo-prio u.fo-r:has(.fo-fr){font-size:1.2em}
+.lv .fo-prio .fo-esq .fo-ideia p{font-size:20px}
+.lv .fo-prio .fo-ideia p>b,.lv .fo-prio .fo-ideia p>strong{font-size:1.1em;line-height:0}
+.lv .fo-prio .fo-regra.fo-mao:has(.fo-n):not(.fo-alta) .fo-g{top:-14px}
+.lv .fo-prio .fo-regra.fo-mao:has(.fo-n):not(.fo-alta)::before{inset:-28px 0 -8px}
+.lv .fo-prio h2{font-size:20px}
+.lv .fo-prio .fo-dir p,.lv .fo-prio .fo-cuid{font-size:var(--p-apoio)}
+.lv .fo-prio .fo-ex .fo-q{font-size:19px}
+.lv .fo-prio .fo-ex li>span{font-size:var(--p-apoio);line-height:21px}
+.lv .fo-prio thead th,.lv .fo-prio.fo-baixa thead th{font-size:var(--p-nota)}
+.lv .fo-prio.fo-baixa .fo-regra .fo-n{font-size:var(--p-apoio)}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro tbody th,.lv .fo-prio tbody th{font:600 var(--p-apoio)/29px var(--fonte)}
+.lv .fo-prio .fo-folha td.fo-fala,.lv .fo-fich.fo-prio .fo-regra.fo-quadro:not(.fo-txt) tbody td.fo-fala.fo-fala{font:400 var(--p-apoio)/29px var(--fonte);color:var(--tinta)}
+/* tabela de frases: o que se procura (a 1ª coluna) é grande; o que ela quer dizer é apoio */
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt tbody th{font:600 var(--p-apoio)/29px var(--fonte);letter-spacing:0}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt tbody td{font:700 var(--rt,21px)/29px var(--titulo);letter-spacing:-.014em}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt.fo-nome tbody th{font:700 var(--rt,23px)/29px var(--titulo);letter-spacing:-.018em}
+.lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt.fo-nome tbody td{font:500 max(18px,calc(14.5px/var(--k)))/29px var(--fonte);letter-spacing:0}
+.lv .fo-prio .fo-tab.fo-txt tbody td{font-size:var(--p-apoio)}
+.lv .fo-prio .fo-figura .f-t{font-size:max(16px,calc(13px/var(--k)))}
+.lv .fo-prio .fo-figura .f-t.t-m{font-size:19.5px}
+/* duas contas na mesma linha do exemplo: a resposta cresce menos, para o traço não encostar na conta de baixo */
+.lv .fo-prio .fo-ex .fo-conta:has(br) u.fo-r{font-size:1.1em}
+.lv .fo-prio .fo-ex .fo-conta:has(br):has(u.fo-r){position:relative;top:-3px}
+.lv .fo-prio .fo-ex .fo-conta:has(br) u.fo-r::after{bottom:-6px;height:10px}
+.lv .fo-prio .fo-ex li:last-child .fo-conta:has(br):has(u.fo-r){top:-5px}
+.lv .fo-prio .fo-ex li:last-child .fo-conta:has(br) u.fo-r::after{bottom:-4px;height:9px}

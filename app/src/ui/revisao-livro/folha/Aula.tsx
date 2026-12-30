@@ -7,6 +7,8 @@ import type { ReactNode } from 'react';
 import { minuscula, type Folha, type RegraFolha, type TabFolha } from '../../../logica/folha';
 import { Exemplo, Figura, IcSeta, kf, T, type Mesa } from './Caderno';
 
+/** célula que explica com palavras ("base vezes altura"): não é conta, e a letra dela é a do apoio */
+const eFala = (x: string) => { const t = x.replace(/\$[^$]*\$/g, ' ').replace(/\[(?:sen|cos|r|n):/g, ' '); return !/=/.test(t) && (t.match(/\p{L}{3,}/gu) || []).some((p) => !/^(sen|cos|tg|log|sec|cotg|cossec|arc|det)$/i.test(p)); };
 const comFracao = (x: string) => /\\frac|\[[mdb]:/.test(x);
 export function Tabela({ t, toks }: { t: TabFolha; toks?: string[] }) {
   const mao = !t.txt;
@@ -16,17 +18,19 @@ export function Tabela({ t, toks }: { t: TabFolha; toks?: string[] }) {
       <tbody>
         {t.lin.map((l, j) => (
           <tr key={j} className={l.some(comFracao) ? 'fo-alta' : undefined}>
-            {l.map((x, i) => (i || t.sem1 ? <T key={i} tag="td" c={/^(\[(sen|cos):)?[+−]\]?$/.test(x) ? 'sinal' : undefined} t={x} mao={mao} toks={toks} /> : <T key={i} tag="th" t={x} scope="row" toks={toks} />))}
+            {l.map((x, i) => (i || t.sem1 ? <T key={i} tag="td" c={/^(\[(sen|cos):)?[+−]\]?$/.test(x) ? 'sinal' : mao && eFala(x) ? 'fala' : undefined} t={x} mao={mao} toks={toks} /> : <T key={i} tag="th" t={x} scope="row" toks={toks} />))}
           </tr>
         ))}
       </tbody>
     </table>
   );
 }
+/** tabela de frases em que a 1ª coluna é um nome curto ("Direta", "f(x) + k"): é ele que se guarda. Com nome comprido, o que se guarda é a outra coluna */
+const nomeCurto = (t?: TabFolha) => !!t?.txt && !t.sem1 && t.lin.every((l) => l[0].replace(/\$|\[(?:sen|cos|r|n):|\]|\*\*/g, '').length <= 14);
 /** a regra: a conta à mão, a frase para guardar ou a tabela para decorar */
 export function Regra({ r, toks }: { r: RegraFolha; toks?: string[] }) {
   return (
-    <div className={kf('regra', r.tabela ? 'quadro' : r.conta ? 'mao' : '', r.tabela?.larga && 'larga', r.tabela?.txt && 'txt', r.alta && 'alta')}>
+    <div className={kf('regra', r.tabela ? 'quadro' : r.conta ? 'mao' : '', r.tabela?.larga && 'larga', r.tabela?.txt && 'txt', nomeCurto(r.tabela) && 'nome', r.alta && 'alta')}>
       {r.conta && <T tag="div" c="g" t={r.conta} mao />}
       {r.txt && <T tag="div" c="t" t={r.txt} toks={toks} />}
       {r.tabela && <Tabela t={r.tabela} toks={toks} />}

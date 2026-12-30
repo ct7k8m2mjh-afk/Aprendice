@@ -13,7 +13,6 @@ import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assi
 import { FiguraCena, PE_CENA, temCena } from './FiguraCena';
 import { soltaVez, tomaVez } from './vez';
 import { Icone } from '../../Icone';
-import { TEXTO } from './escala';
 
 /** nomes de classe da folha: todos levam o prefixo fo- */
 export const kf = (...n: (string | false | null | undefined)[]): string => n.filter(Boolean).map((x) => (x as string).split(' ').filter(Boolean).map((y) => 'fo-' + y).join(' ')).join(' ');
@@ -25,18 +24,20 @@ export function T({ t, mao, faixas, toks, c, tag: Tag = 'span', ...resto }: { t:
   return <Tag className={c ? kf(c) : undefined} dangerouslySetInnerHTML={{ __html: htmlFolha(t, { mao, faixas, toks }) }} {...resto} />;
 }
 
+/** A LETRA SEGUE A IMPORTÂNCIA (proposta `rev-tamanhos-caderno-2`; dono, 30/12/2026: "Voce deve organizar e entender quais infrmacoes tem prioridade
+ *  deixando as com uma fonte maior que as outras"). O caderno e a pauta não mudam; os tamanhos estão em folha.css, `.fo-prio`. Enquanto ele não aprovar,
+ *  só existe no site de desenvolvimento: localStorage['fo-prio'] = 1 */
+const PRIO: boolean = import.meta.env.DEV && typeof localStorage !== 'undefined' && localStorage.getItem('fo-prio') === '1';
+
 /* ---------- a mesa ---------- */
 const TOPO = 56, MARGEM = 28, PE = 30, LADO = 32, ABAS = 62, FOLHA_W = 668, FOLHA_H = 700, ZOOM_MAX = 1.25;
-export interface Mesa { k: number; /** quanto a letra encolheu em relação ao livro de hoje (1 = nada) */ inv?: number; /** quanto o livro se afasta do canto, para ficar no meio da janela */ x?: number; y?: number; Wf: number; Hf: number; vez: number }
+export interface Mesa { k: number; Wf: number; Hf: number; vez: number }
 /** a escala do livro e o tamanho da folha, na medida em que ela é desenhada. A folha estreita (668) quebra mais linhas e precisa de
  *  772 de altura; a de 700 só serve com 819 de largura. As abas crescem com o livro, e o lugar delas também */
 export function medidasDaMesa(w: number, h: number): Omit<Mesa, 'vez'> {
   const W = Math.max(600, w - LADO - Math.max(ABAS, (w - LADO) * ABAS / (2 * FOLHA_W + ABAS))), H = Math.max(380, h - TOPO - MARGEM - PE);
-  const k0 = Math.min(ZOOM_MAX, Math.max(Math.min(W / 2 / FOLHA_W, H / 772), Math.min(W / 2 / 819, H / FOLHA_H)));
-  const k = TEXTO ? Math.min(k0, TEXTO / 21) : k0;
-  const Wf = Math.floor(W / 2 / k), Hf = Math.floor(H / k);
-  // letra menor, livro menor: a folha não estica para encher a janela (ele fica no meio dela)
-  return { k, inv: k0 / k, Wf: TEXTO ? Math.min(Wf, 800) : Wf, Hf: TEXTO ? Math.min(Hf, 868) : Hf, ...(TEXTO ? { x: Math.max(0, (Wf - 800) * k), y: Math.max(0, (Hf - 868) * k / 2) } : {}) };
+  const k = Math.min(ZOOM_MAX, Math.max(Math.min(W / 2 / FOLHA_W, H / 772), Math.min(W / 2 / 819, H / FOLHA_H)));
+  return { k, Wf: Math.floor(W / 2 / k), Hf: Math.floor(H / k) };
 }
 /** acompanha a janela; quando as letras chegam, a folha é medida de novo */
 export function useMesa(): Mesa {
@@ -84,25 +85,35 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
   useLayoutEffect(() => {
     raiz.current?.querySelectorAll<HTMLElement>('h1').forEach((h) => {
       h.style.fontSize = '';
-      const cabe = h.clientWidth, tem = h.scrollWidth, cheio = parseFloat(getComputedStyle(h).fontSize);
-      if (tem > cabe) h.style.fontSize = Math.max(24, Math.floor(cheio * cabe / tem * 2) / 2) + 'px';
+      const cabe = h.clientWidth, tem = h.scrollWidth;
+      if (tem > cabe) h.style.fontSize = Math.max(24, Math.floor(36 * cabe / tem * 2) / 2) + 'px';
       medeRisco(h);
+    });
+    // a regra à mão é a maior letra da página: só diminui quando não cabe na linha
+    if (PRIO) raiz.current?.querySelectorAll<HTMLElement>('.fo-regra .fo-g').forEach((g) => {
+      const alta = !!g.closest('.fo-alta'); g.style.fontSize = '';
+      for (let d = alta ? 46 : 48; d >= 36; d--) { g.style.fontSize = d + 'px'; if (g.scrollWidth <= g.clientWidth) return; }
+      g.style.fontSize = '';
     });
     // a regra em tabela é a maior conta da folha (dono, 28/12/2026); a letra só diminui quando a linha não cabe
     raiz.current?.querySelectorAll<HTMLElement>('.fo-regra.fo-quadro').forEach((q) => {
       const t = q.querySelector('table'); if (!t) return;
       // linha de uma pauta: até 30, para as contas de linhas seguidas não se tocarem; linha alta (fração): até 33
       const txt = q.classList.contains('fo-txt'), poe = (px: number, alta: number, min: boolean) => { q.style.setProperty('--rg', px + 'px'); q.style.setProperty('--rga', alta + 'px'); q.classList.toggle('fo-rg-min', min); };
-      const minimo = () => poe(txt ? (TEXTO ? 18.3 : 19) : 26, 31, true); minimo(); if (TEXTO && txt) return;
+      if (PRIO && txt) { // a coluna que se guarda vai de 23 a 18: diminui só quando a linha não cabe
+        for (let d = q.classList.contains('fo-nome') ? 23 : 21; d >= 17; d--) { q.style.setProperty('--rt', d + 'px'); if (t.scrollWidth <= q.clientWidth && t.offsetWidth <= q.clientWidth) return; }
+        return;
+      }
+      const minimo = () => poe(txt ? 19 : 26, 31, true); minimo();
       const alt = t.offsetHeight, cabe = () => { t.style.width = 'auto'; const ok = t.offsetWidth <= q.clientWidth && t.offsetHeight <= alt; t.style.width = ''; return ok; };
-      for (let d = 0; d < (txt ? 2 : 4); d++) { poe(txt ? 21 - d : 30 - d, Math.max(31, 33 - d), false); if (cabe()) return; }
+      const topo = PRIO ? 33 : 30; for (let d = 0; d < (txt ? 2 : topo - 26); d++) { poe(txt ? 21 - d : topo - d, Math.max(31, (PRIO ? 35 : 33) - d), false); if (cabe()) return; }
       minimo();
     });
   });
   const ys = [100, Hf / 2, Hf - 100];
   return (
     <div className="fo-mesa">
-      <div className={kf('fich', !!TEXTO && 'nova', Hf < 725 && 'baixa')} ref={raiz} onClick={aoClicar} style={{ ['--Wf' as string]: Wf + 'px', ['--H' as string]: Hf + 'px', width: 2 * Wf + 1, height: Hf, zoom: k, ...(TEXTO ? { ['--k' as string]: k, ['--inv' as string]: M.inv, marginLeft: (M.x || 0) / k, marginTop: (M.y || 0) / k } : {}) }}>
+      <div className={kf('fich', PRIO && 'prio', Hf < 725 && 'baixa')} ref={raiz} onClick={aoClicar} style={{ ['--Wf' as string]: Wf + 'px', ['--H' as string]: Hf + 'px', width: 2 * Wf + 1, height: Hf, zoom: k, ...(PRIO ? { ['--k' as string]: k } : {}) }}>
         <div className="fo-capa" />
         <section className="fo-folha fo-esq">{esq}</section><i className="fo-fio" /><section className="fo-folha fo-dir">{dir}</section>
         <svg className="fo-argolas" viewBox={`0 0 72 ${Hf}`} aria-hidden="true">
@@ -136,7 +147,7 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
  */
 export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */ c?: string }) {
   const ref = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null);
-  const [t, setT] = useState<{ W: number; H: number; s: number } | null>(null);
+  const [t, setT] = useState<{ W: number; H: number } | null>(null);
   const gira = podeGirar(f), pe = temCena(f) ? PE_CENA : 0, alvo = (f as FigViva).ang || 0;
   const [ang, setAng] = useState(alvo);
   useLayoutEffect(() => {
@@ -144,13 +155,8 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     if (!fe || !fo) return;
     const resto = ([...fo.children] as HTMLElement[]).filter((e) => e !== fe && fe.compareDocumentPosition(e) & 4)
       .reduce((a, e) => a + e.offsetHeight + (e.classList.contains('fo-sec') ? 30 : 0), 0);
-    const livre = fo.clientHeight - fe.offsetTop - resto - 10 - pe, larga = fe.clientWidth;
-    let s = 1, H = Math.max(90, alturaDaFigura(f, livre));
-    if (TEXTO) { // a letra encolheu, o desenho não: ele ocupa o lugar que sobrou
-      const cabe = Math.floor(livre / 30) * 30, alts = f.tipo === 'svg' ? (f as FigPronta).svgs.map((x) => x.alt) : [H], ate = Math.min(larga / 668, 1.1 / M.k);
-      const servem = alts.filter((a) => a <= cabe), m = (servem.length ? servem : [Math.min(...alts)]).map((alt) => ({ alt, s: Math.max(1, Math.min(ate, cabe / alt)) })).sort((a, b) => b.s * b.alt - a.s * a.alt || b.alt - a.alt)[0]; H = m.alt; s = m.s;
-    }
-    const W = larga / s; setT((a) => (a && a.W === W && a.H === H && a.s === s ? a : { W, H, s }));
+    const H = Math.max(90, alturaDaFigura(f, fo.clientHeight - fe.offsetTop - resto - 10 - pe)), W = fe.clientWidth;
+    setT((a) => (a && a.W === W && a.H === H ? a : { W, H }));
   }, [f, M, pe]);
   useEffect(() => {
     if (!gira || reduz()) { setAng(alvo); return; }
@@ -170,10 +176,10 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
   };
   const P = gira && t ? (() => { const { cx, cy, Rr } = medidasDoCiclo(f as FigViva, t.W, t.H), a = ang * Math.PI / 180; return { x: cx + Rr * Math.cos(a), y: cy - Rr * Math.sin(a) }; })() : null;
   return (
-    <div className={kf('figura', c)} ref={ref} style={t ? { height: Math.ceil(t.H * t.s / (TEXTO ? 30 : 1)) * (TEXTO ? 30 : 1) + pe, ...(TEXTO ? { ['--ft' as string]: `${Math.min(18, 14 * TEXTO / 17 / (t.s * M.k))}px`, ['--fm' as string]: `${Math.min(28, 23 * TEXTO / 17 / (t.s * M.k))}px` } : {}) } : { height: 90 }}>
-      {t && pe > 0 && <FiguraCena key={(f as FigPronta).cena} f={f as FigPronta} W={t.W} H={t.H} s={t.s} />}
+    <div className={kf('figura', c)} ref={ref} style={t ? { height: t.H + pe } : { height: 90 }}>
+      {t && pe > 0 && <FiguraCena key={(f as FigPronta).cena} f={f as FigPronta} W={t.W} H={t.H} />}
       {t && !pe && (
-        <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W * t.s} height={t.H * t.s} viewBox={`0 0 ${t.W} ${t.H}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
+        <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W} height={t.H} viewBox={`0 0 ${t.W} ${t.H}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
           onPointerDown={gira ? (e) => { e.currentTarget.setPointerCapture(e.pointerId); vira(e); } : undefined} onPointerMove={gira ? (e) => { if (e.buttons) vira(e); } : undefined}>
           <g dangerouslySetInnerHTML={{ __html: svgDaFigura(f, t.W, t.H, gira ? ang : undefined) }} />
           {P && <circle className="f-alvo" cx={P.x} cy={P.y} r="16" tabIndex={0} role="slider" aria-label="Ponto P" aria-valuemin={0} aria-valuemax={360} aria-valuenow={Math.round(ang)} aria-valuetext={`${Math.round(ang)} graus`}

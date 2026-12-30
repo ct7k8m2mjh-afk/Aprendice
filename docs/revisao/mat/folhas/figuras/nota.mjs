@@ -13,8 +13,7 @@
  * distância entre as duas é 0,82 da letra da 2ª. O que é outra coisa fica a pelo menos o dobro disso.
  */
 export const LETRA = 26.2, MAIOR = 1.15, ENTRELINHA = 0.82;
-import { letras } from './letras.mjs';
-export const tamanhos = (z = 1) => { if (globalThis.__foTexto) return letras(z); const t1 = Math.min(34, LETRA / z), t2 = t1 * MAIOR; return { t1, t2, salta: t2 * ENTRELINHA }; };
+export const tamanhos = (z = 1) => { const t1 = Math.min(34, LETRA / z), t2 = t1 * MAIOR; return { t1, t2, salta: t2 * ENTRELINHA }; };
 const n = (x) => (Math.round(x * 10) / 10).toString(), lim = (x) => Math.max(0, Math.min(1, x));
 const op = (svg, p) => (p <= 0.01 ? '' : p >= 0.999 ? svg : `<g style="opacity:${p.toFixed(2)}">${svg}</g>`);
 const letra = (c, x, y, s, tam, a = 'start') => !s.trim() ? '' : `<text class="${c}" style="font-size:${tam}px" x="${n(x)}" y="${n(y)}" text-anchor="${a}">${s.trim().replace(/\.$/, '').replace('³', '<tspan style="font-size:.6em" dy="-.55em">3</tspan>')}</text>`;
