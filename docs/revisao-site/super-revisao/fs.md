@@ -13,7 +13,7 @@ explicação — Peefb896f, P9b2d07a5, Pa8bd2834 —, 2 linha repetida); tratado
 
 Correção em massa (03/12): "A C diz" -> "A alternativa C diz" em 579 textos de 132 arquivos (441 questões).
 
-CONTINUAR DE: FILOSOFIA (L01–L08) completa, falta só o crítico de tela de L05–L08. SOCIOLOGIA: S01.1 no leigo; S01.2–S01.3 no professor; S01.4/S01.5-1 no professor (+ 2º professor de Pf4b461c5); demais lotes S montados (sr3.py lote fs <sub> k).
+CONTINUAR DE (30/12): FILOSOFIA (L01–L08) completa; falta o crítico de tela de L05–L08 e o auditor das já revisadas (no fim da matéria). SOCIOLOGIA: fluxo de 30/12 (professor + leigo sonnet → professor2 só com risco → corretor → AUDITOR com `sr3.py auditor` e 3–4 fatos na web → conferência só do que o auditor mudou → final/aplica/registra → leigo novo nas falhas). Prompts e preparo em `ferramentas/super-revisao/fluxo-fs/` (`prep.py LOTE…`, `pr.sh PAPEL "LOTES"`). 80 lotes S montados (fs-S01.1-1 … fs-S08.5-1); S01.1–S01.2 no corretor. Anuladas tiradas dos lotes: Pf4b461c5, P99321ba3, P7283c45f.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Corrigidas | Achados (erro/falta/confuso) | Leigo de primeira | Crítico de tela |
@@ -66,3 +66,13 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
 - P9c49f6ab (UECE 2020.2 – 2ª fase q166, A)
 - Pde589954 (UECE 2021.1 – 2ª fase q165, B)
 - P6ebde10e (Unicentro 2022 q91, D)
+
+## Sociologia: gabaritos com divergência (fluxo de 30/12)
+- P5395e274 (UFSM 2026 q26, S01.5, oficial C): os dois professores às cegas marcaram B (I e III). Mantida a C, pela exceção da
+  seção 1 do `LEIA.md`: o próprio texto prova que a I é falsa (o fóssil está num museu de paleontologia, não "como obra de Arte")
+  e a II só descreve o que a Síndrome do Vira-Lata diz ("Conforme a Síndrome..."). Gabarito definitivo de 23/01/2026 (edital
+  049/2025, PROGRAD-UFSM) registrado em `prova.json`; o PDF não abre nesta rede. A resolução explica a pegadinha.
+- P74d6e0cf (Unicamp, S01.2): o auditor marcou B às cegas; o professor marcou A (oficial) com certeza alta. Mantida.
+- P3002827e (Unicamp 2026 q23, S01.3, oficial D): professor e auditor às cegas marcaram D. O aluno leigo ficava entre C e D:
+  a resolução agora mostra por que a C erra no final. Dado para a coordenação: o auditor achou o mesmo item na Unicamp 2025;
+  conferir se o ano da prova está certo.

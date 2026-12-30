@@ -17,9 +17,9 @@ Crítico de tela (`sonnet`) por conteúdo.
 
 CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18) fechados
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
-H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 (31) fechado (auditado; P7191635b anulada; leigo fechou todas); H03.3 no professor.
+H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 (31) fechado (auditado; P7191635b anulada; leigo fechou todas); H03.3 (19) fechado (auditado; P3af6a54d anulada; leigo fechou todas). H03.4 (20) fechado (auditado; leigo fechou todas). H03.5 (85) no professor; H03.6 e H03.7 no professor e no leigo.
 Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
--2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b.
+-2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b, P570c434c.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -81,6 +81,8 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 - H03.2 (30/12): Pcf08bd36 (Texto da prova com uma palavra por linha (quebras de linha da extração do PDF)); Peee700d4 (Início do texto com uma palavra por linha ("A / historiografia / aponta / que / as")); P44574d84 (Trechos do texto com uma palavra por linha (quebras da extração do PDF)); P42f68376 (Trechos do texto e da referência com uma palavra por linha (quebras da extração do PDF)); P353f79da (O texto começa com "01", mas a questão é a 41 da prova).
 
+- H03.3 (30/12): P7738d1b5 (Número da questão diferente do print: o lote diz "questão 49", o print mostra "39"); P1d0d3a3a (Número da questão diferente do print: o lote diz "questão 51", o print mostra "41"); P8f4c8b9e (Número da questão diferente do print: o lote diz "questão 53", o print mostra "43").
+
 ## Para a coordenação
 - P7636c995 (UEL 2024, H03.1, gabarito E): professor e auditor chegaram à E às cegas, mas a E traz detalhes que o mapa não confirma ("seis reduções", Tibagi); fica com alerta. Aluno leigo só fecha por eliminação (tentativa 2).
 - H01.7, aluno leigo sem acerto após 3 tentativas: Padf39945 e P41a80e47 (gabaritos discutíveis, já com alerta) e P36b72538 (afirmativa IV).
@@ -93,6 +95,10 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   a lista de questões do conteúdo não foi percorrida (o crítico não achou a rota; `#/m/his/escada/H01.1` abre a capa).
 
 ## Crítico de tela
+- H02.3 a H02.6 (30/12): 8 questões e 4 listas em 1280 e 1440 px, claro e escuro: sem marca crua, "→" ou "·" fora da
+  regra, texto cortado, rolagem lateral nem erro no console. Achados de tela para a coordenação (média): (1) a 1440 px
+  aparece "resolução em revisão pela banca" enquanto a resolução ainda carrega, sem estado de carregamento;
+  (2) P6aba63f1 a 1440 px no escuro: caixa do print vazia (a 1280 o print aparece).
 - H02.1 e H02.2 (30/12): Pcc43938f, P61886c50, P263a9bfb, Pd0d00db1, P89dee0cd e mais uma, e as listas H02.1/H02.2, em
   1280 e 1440 px, claro e escuro: sem marca crua, sem rolagem lateral, sem erro no console. Achados de tela para a
   coordenação: (1) P89dee0cd: print numa caixa de altura fixa que corta na alternativa D, com a E escondida e sem sinal
@@ -150,7 +156,11 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 
 - P7191635b (UFSM 2024 q33, H03.2, oficial E): anulada pela SR-7 (30/12): a afirmativa I (porcos "preteridos") é exagerada; dois especialistas às cegas marcaram E e dois marcaram D: duas alternativas defensáveis.
 
+- P570c434c (UFSM 2024 q27, H03.1, oficial D; estava no ar sem resolução): anulada pela SR-7 (30/12): as afirmativas I e IV trazem restrições que não se confirmam; o especialista às cegas marcou B e o auditor não chegou à D. A resolução escrita fica no arquivo-fonte.
+
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- Pad1cae3c (UFT 2023/2 q17 da tarde, H07.7): só há gabarito preliminar (D); dois especialistas às cegas marcaram D → entra com o gabarito do Aprendice (`gabarito_aprendice` na resolução; aviso no site).
 
 - P5a87d16d (H03.4, C): os dois professores às cegas marcaram C (certeza baixa); a IV erra o rei (D. João III) e a causa do Governo-Geral, e a V tem anacronismo (café e cacau no século XVI); a C é a única sem a IV; alerta na resolução.
 

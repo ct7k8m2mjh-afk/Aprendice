@@ -10,7 +10,7 @@ dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
 Escopo (coordenação, 03/12): esta sessão (SR-3) fica só com Português até o fim; História passou para a SR-7 e Inglês
 para a SR-8.
 
-CONTINUAR DE (30/12): P01.1 concluído; P01.2 lotes 1–62 gravados (45–62 com auditor); P01.3 em andamento; conversão ao modelo concluída (`modelo` diz "nada a
+CONTINUAR DE (30/12): P01.1 concluído; P01.2 concluído: lotes 1–63 gravados (45–63 com auditor); P01.3 concluído (lotes 1–2); P01.4 começou (lotes 1–2); lote 64 de P01.2 com as 2 da EMESCAM e 2 novas; conversão ao modelo concluída (`modelo` diz "nada a
 converter"). Lotes 45–48 remontados em 30/12 (o disco da sessão se perdeu antes de gravá-los). Fluxo de 30/12: professor +
 leigo (sonnet) → professor2 só com risco → corretor → AUDITOR (`sr3.py auditor <lote>`, confere as questões inteiras e
 confirma na web 3–4 fatos) → conferência só do que o auditor mudou → `final`/`aplica`/`registra` → commit → leigo novo nas
@@ -148,6 +148,16 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.2 (lote 59, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
 | P01.2 (lote 60, fluxo de 30/12, com auditor) | 15 | 15 | 0 | 1 (Pc219e9fe anulada) |
 | P01.2 (lote 61, fluxo de 30/12, com auditor) | 15 | 11 | 4 (3 passaram na 2ª; P9e52cccb anulada) | 1 |
+| P01.2 (lote 62, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 63, fluxo de 30/12, com auditor) | 15 | 14 | 1 (Pd3e768dd passou na 2ª) | 0 |
+| P01.3 (lote 1, fluxo de 30/12, com auditor) | 15 | 8 | 7 (a resposta aparecia antes do último passo; passaram na 2ª, depois da correção) | 0 |
+| P01.3 (lote 2, fluxo de 30/12, com auditor) | 12 | 8 | 4 (idem; passaram na 2ª) | 0 |
+
+## À espera de gabarito (SR-3, 30/12/2026)
+
+- P1555f957, P25dfface e P64c597c1 (EMESCAM 2022/1 q56, q59, q60): sem gabarito definitivo publicado; dois especialistas às cegas e o preliminar deram C, A e C. Entram com o gabarito do Aprendice.
+- UFRR 2026 (decisão da coordenação, 30/12, pela busca na web sobre o Edital 93/25-CPV; PDF não lido): q2 (P65edf099) e q9 (P2b2aa288) anuladas pela banca; q4 (Pe24503bc) teve o gabarito alterado (letra nova não conhecida): dois especialistas às cegas marcaram A e A, diferente do preliminar C; entra com o gabarito do Aprendice A (resolução a escrever).
+- P298602be (UFT 2023.2 q14): definitivo publicado em 15/05/2023, ainda não lido; especialistas A e A, preliminar B: anulada pelo Aprendice.
 
 ## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
 
