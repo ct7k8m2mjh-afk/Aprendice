@@ -5,6 +5,7 @@ import { carregaFiguras, useMateria } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
 import { useMateriaEstado } from '../estado/loja';
 import { progressoEscada } from '../logica/estatisticas';
+import { feita } from '../logica/respostas';
 import { desempenhoPorNivel, nomeNivel } from '../logica/nivel';
 import { Barra, Carregando, cap, plural, useCelular, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
@@ -242,7 +243,7 @@ export function Tema() {
   const aba = abaPedida === 'teoria' && temTeoria ? 'teoria' : abaPedida === 'revisao' && temRev ? 'revisao' : 'conteudos';
   // Começar: o primeiro conteúdo com questão por fazer, na ordem do mais fácil ao mais difícil
   let alvo: string | undefined;
-  for (const sub of subs) { const q = qsDe(sub.id).find((x) => !s.q[x.id]?.tent.length); if (q) { alvo = q.id; break; } }
+  for (const sub of subs) { const q = qsDe(sub.id).find((x) => !feita(s.q[x.id])); if (q) { alvo = q.id; break; } }
   const primeira = subs.length ? qsDe(subs[0].id)[0].id : undefined;
   const destino = alvo || primeira;
 

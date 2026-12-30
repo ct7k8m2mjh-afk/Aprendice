@@ -2,10 +2,12 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import { anteriorE, marcaRespondida, respostaDaVisita } from '../logica/historico';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
-import { useIndiceRevisao, useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
+import { adiantaQuestao, useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { questoesVencidas } from '../logica/estatisticas';
+import { anotaResposta, enderecoDaRevisao, sessaoAberta, type ItemRevisao } from '../logica/revisaoDoDia';
+import { respostas } from '../logica/respostas';
 import { retirada } from '../estado/migracao';
 import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { ehNivel, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
@@ -17,7 +19,7 @@ import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
 import { ResolucaoView } from '../ui/Resolucao';
 import { urlPrint } from '../dados/conteudo';
 import { ehQuestaoAprendice, type Letra, type MateriaId, type Modulo, type Questao } from '../dados/tipos';
-import { estadoMateriaVazio, type Tentativa } from '../estado/tipos';
+import type { Tentativa } from '../estado/tipos';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
 import { filtraRegiao, passa, soDaRegiao } from '../logica/regiao';
 
@@ -72,14 +74,10 @@ export function QuestaoTela() {
   const ctx = qs.get('ctx') || 'escada';
   const nvParam = qs.get('nv');
   const nv = ctx === 'nivel' && ehNivel(nvParam) ? nvParam : null;
-  // sessão do "Revisar agora" (dono, 03/12/2026): matérias já percorridas nesta sessão, para seguir para a próxima
-  const seguir = ctx === 'revisao' ? qs.get('seguir') : null;
-  // sessão do dia com tamanho definido no Início (&n=): quantas questões faltam, contando esta; 0 = a fila inteira
-  const faltam = seguir != null ? Math.max(0, Math.floor(Number(qs.get('n')) || 0)) : 0;
-  const nSeg = faltam > 1 ? `&n=${faltam - 1}` : '';
+  // Revisão de hoje (dono, 03/12/2026; `seguir` é a marca dela no endereço): a sessão montada ao abrir pelo Início, com
+  // questões de várias matérias (logica/revisaoDoDia.ts). A posição e o total são os dela, não os da fila da matéria.
+  const doDia = ctx === 'revisao' && qs.has('seguir') ? sessaoAberta() : null;
   const nav = useNavigate();
-  // só na revisão do dia: decide se a última questão da fila diz "Continuar a revisão" ou "Concluir"
-  const indiceRev = useIndiceRevisao(seguir != null);
   const mc = useMateria(m);
   const s = useMateriaEstado(m);
   // questão indisponível (dono, 19/11/2026): fora do banco, aberta só para consulta (print e selo, sem responder)
@@ -108,8 +106,10 @@ export function QuestaoTela() {
   // revisão: a lista da sessão fica guardada enquanto o aluno anda por ela (a questão respondida sai das vencidas, mas
   // não da sessão; o contador segue "2 de 4", e não volta a "1 de 3"; revisão de 19/11/2026, casca 30)
   const filaRev = useRef<{ m: string; l: Questao[] } | null>(null);
+  // as respostas desta passagem pela revisão da matéria (as da sessão do dia ficam na própria sessão)
+  const dadasRev = useRef(new Map<string, Letra>());
   const fila = useMemo<Questao[]>(() => {
-    if (!mc || !q) return [];
+    if (!mc || !q || doDia) return [];
     if (mc.ocultas?.has(q.id)) return [q];
     if (ctx === 'revisao') {
       const g = filaRev.current;
@@ -127,26 +127,24 @@ export function QuestaoTela() {
     const f = filtraRegiao(l, regiaoDoEstado(pegaEstado()).conj).l;
     return f.some((x) => x.id === q.id) ? f : l;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mc, q?.sub, q?.id, ctx, nv]);
+  }, [mc, q?.sub, q?.id, ctx, nv, !!doDia]);
 
   useEffect(() => {
     setPista(false); setRiscadas(new Set()); setAba('res');
-    // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12)
-    const r = ctx !== 'revisao' ? respostaDaVisita(id) : null;
-    setEscolha((r?.letra as Letra) || null); setRevelado(!!r);
-  }, [id, ctx]);
+    // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12). Na
+    // revisão vale só a resposta dada nela: a questão que o aluno errou antes, no conteúdo, abre em branco (30/12/2026)
+    const dada = ctx !== 'revisao' ? respostaDaVisita(id)?.letra as Letra | undefined
+      : doDia ? doDia.find((x) => x.m === m && x.id === id)?.letra : dadasRev.current.get(id);
+    setEscolha(dada || null); setRevelado(!!dada);
+  }, [id, ctx]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const pos = fila.findIndex((x) => x.id === id);
-  const prox = pos >= 0 && faltam !== 1 ? fila[pos + 1] : undefined;
-  // "Continuar a revisão" só quando outra matéria ainda tem questão vencida; senão a revisão acaba aqui ("Concluir")
-  // (revisão funcional de 15/12/2026: antes, a última questão da fila dizia "Continuar" e voltava ao Início)
-  const continuaRevisao = useMemo(() => seguir != null && faltam !== 1 && !prox && (() => {
-    if (!indiceRev) return true;
-    const est = pegaEstado(), agora = Date.now(), ag = agendaDe(est, agora), conj = regiaoDoEstado(est).conj;
-    const feitas = new Set([...seguir.split(','), m].filter(Boolean));
-    return indiceRev.some((mc) => !feitas.has(mc.id) && soDaRegiao(questoesVencidas(mc, est.materias[mc.id] || estadoMateriaVazio(), agora, ag), conj).length > 0);
-  })(), [indiceRev, seguir, faltam, prox, m]);
-  const ant = pos > 0 ? fila[pos - 1] : undefined;
+  const lista: ItemRevisao[] = doDia || fila.map((x) => ({ m, id: x.id }));
+  const pos = lista.findIndex((x) => x.m === m && x.id === id);
+  const prox = pos >= 0 ? lista[pos + 1] : undefined;
+  const ant = pos > 0 ? lista[pos - 1] : undefined;
+  // a próxima da sessão pode ser de outra matéria: ela chega antes, enquanto o aluno resolve esta
+  const chaveProx = doDia && prox ? `${prox.m}/${prox.id}` : '';
+  useEffect(() => { if (chaveProx) adiantaQuestao(...(chaveProx.split('/') as [MateriaId, string])); }, [chaveProx]);
   const voltarPara = ctx === 'revisao' ? '/' : q ? `/m/${m}/escada/${q.sub}` : `/m/${m}`;
 
   // Enter logo depois de confirmar não pula a correção (Enter-Enter passava direto; revisão 02/12)
@@ -155,18 +153,16 @@ export function QuestaoTela() {
     if (!q || !escolha || revelado) return;
     registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
     marcaRespondida(q.id, escolha);
+    if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') dadasRev.current.set(q.id, escolha);
     reveladoEm.current = Date.now();
     setRevelado(true);
     setAba('res');
     requestAnimationFrame(() => mostraPainel(true));
   };
   const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
-  const vaiPara = (x?: Questao, voltando = false) => {
-    // voltar à anterior não encerra a sessão do dia nem gasta uma vaga dela: devolve a vaga
-    if (voltando && x) nav(`/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}${seguir != null ? `&seguir=${encodeURIComponent(seguir)}${faltam ? `&n=${faltam + 1}` : ''}` : ''}`, { replace: true });
-    else if (faltam === 1) nav('/', { replace: true }); // a sessão do dia acabou: volta ao Início, o resto fica na fila
-    else if (x) nav(`/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}${seguir != null ? `&seguir=${encodeURIComponent(seguir)}${nSeg}` : ''}`, { replace: true });
-    else if (seguir != null) nav(`/inicio/revisar?seguir=${encodeURIComponent([...seguir.split(','), m].filter(Boolean).join(','))}${nSeg}`, { replace: true });
+  const vaiPara = (x?: ItemRevisao) => {
+    if (x) nav(doDia ? enderecoDaRevisao(x) : `/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}`, { replace: true });
+    else if (doDia) nav('/', { replace: true }); // a sessão do dia acabou: volta ao Início, o resto fica na fila
     else volta();
   };
 
@@ -215,6 +211,9 @@ export function QuestaoTela() {
     return () => { vivo = false; clearTimeout(t); };
   }, [srcPrint]);
   const esperaPrint = !!srcPrint && printPronto !== srcPrint;
+  // endereço da sessão do dia sem a sessão (outra aba, histórico, endereço guardado): monta a de hoje, a mesma do Início;
+  // só o endereço antigo diz de quantas questões ela é (`n`)
+  if (doDia && pos < 0) return <Navigate replace to={'/inicio/revisar' + (qs.has('n') ? `?${qs.toString()}` : '')} />;
   if (!mc || (q0 && qTexto === null)) return <div className="conteudo"><Carregando /></div>;
   if (!q) {
     // questão de site retirada (comando 21): o link antigo leva à questão de prova equivalente, ou ao conteúdo dela
@@ -232,7 +231,7 @@ export function QuestaoTela() {
   const r = res?.[q.id];
   const textoPista = q.pista || r?.pista;
   const eq = s.q[q.id];
-  const anteriores = (eq?.tent.length || 0) - (revelado ? 1 : 0);
+  const anteriores = respostas(eq).length - (revelado ? 1 : 0);
   const f = filaDe(eq, agendaDe(pegaEstado()));
 
   const nomeMat = infoMateria(m)?.nome || '';
@@ -245,14 +244,14 @@ export function QuestaoTela() {
   return (
     <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '') + (esperaPrint ? ' q-espera' : '')}>
       {/* título da tela para o leitor de tela (auditoria da coordenação, 07/12/2026); não aparece */}
-      <h1 className="sr">{ctx === 'revisao' ? 'Revisão' : nomeMat}: questão {pos + 1} de {fila.length}</h1>
+      <h1 className="sr">{ctx === 'revisao' ? 'Revisão' : nomeMat}: questão {pos + 1} de {lista.length}</h1>
       <div className="q-barra">
         <button className="q-volta" onClick={volta} aria-label="Voltar" title="Voltar (Esc)"><Icone nome="esquerda" /><span>Voltar</span></button>
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
           <span className="n">{ctx === 'revisao' ? 'Revisão' : nomeMat}</span>
-          <TopoTexto nome={cap(mod?.nome || sub?.nome || '')} nivel={nv ? nomeNivel(nv) : ctx !== 'revisao' ? nomeNivel(nivelDe(q.dif)) : ''} n={pos + 1} de={fila.length} />
-          <span className="p" aria-hidden><i style={{ width: `${fila.length ? ((pos + 1) / fila.length) * 100 : 0}%` }} /></span>
+          <TopoTexto nome={cap(mod?.nome || sub?.nome || '')} nivel={nv ? nomeNivel(nv) : ctx !== 'revisao' ? nomeNivel(nivelDe(q.dif)) : ''} n={pos + 1} de={lista.length} />
+          <span className="p" aria-hidden><i style={{ width: `${lista.length ? ((pos + 1) / lista.length) * 100 : 0}%` }} /></span>
         </div>
         <span className="q-ajuda" role="img" tabIndex={0} title={TECLAS} aria-label={TECLAS}><Icone nome="teclado" /></span>
         <span className="crono-tot num" title="Tempo total desta sessão"><small>Total</small> {formataTempo(totalSeg)}</span>
@@ -287,8 +286,8 @@ export function QuestaoTela() {
                 </>
               ) : (
                 <>
-                  {ant && <button className="q-ant" onClick={() => vaiPara(ant, true)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
-                  <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+                  {ant && <button className="q-ant" onClick={() => vaiPara(ant)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
+                  <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>
                 </>
               )}
             </RespostaCartao>
@@ -301,13 +300,13 @@ export function QuestaoTela() {
               {aba === 'res' && (revelado ? (
                 dupla ? (
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
-                    fim: <button className={'btn' + (!prox && continuaRevisao ? ' longo' : '')} onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>,
+                    fim: <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>,
                   }} />
                 ) : <>
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
                   <div className="q-lado-fim">
-                    {ant ? <button className="btn sec" onClick={() => vaiPara(ant, true)}><Icone nome="esquerda" /> Anterior</button> : <span />}
-                    <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+                    {ant ? <button className="btn sec" onClick={() => vaiPara(ant)}><Icone nome="esquerda" /> Anterior</button> : <span />}
+                    <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>
                   </div>
                 </>
               ) : (

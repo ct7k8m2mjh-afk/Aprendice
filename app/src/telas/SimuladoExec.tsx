@@ -5,16 +5,19 @@ import { carregaResolucoes, urlPrint, useMateria, useTodasMaterias, type Materia
 import { nomeMateria, ORDEM_MENU } from '../dados/materias';
 import { comoQuestao, urlPrintProva, useProvaCompleta, type ProvaCompleta } from '../dados/provasCompletas';
 import { atualiza, atualizaMateria, useEstado } from '../estado/loja';
-import { planoDaProva, planoDoConteudo, planoRefazer, tempoPorQuestao, classeCorSimulado, sidConteudoSemQtd, tituloDaBarra, ehParteEnem, temPartes, ORDEM_PARTES, casasDaFolha, posDoItem, type ParteEnem, type PlanoSimulado } from '../logica/simulados';
+import { planoDaProva, planoDoConteudo, planoRefazer, tempoPorQuestao, classeCorSimulado, sidConteudoSemQtd, tituloDaBarra, ehParteEnem, temPartes, ORDEM_PARTES, casasDaFolha, posDoItem, ultimoDaFolha, andamentoNaFolha, type ParteEnem, type PlanoSimulado } from '../logica/simulados';
 import { EscolhaParte } from '../ui/EscolhaParte';
 import { abreSimulado, andamentoDaProva, emAndamento } from '../logica/simuladosAndamento';
 import { deFiltro, filtraRegiao } from '../logica/regiao';
 import { useRegiao } from '../ui/FiltroRegiao';
 import { Carregando, formataTempo, plural, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
-import { BotaoTelaCheia, EnunciadoQuestao, RespostaCartao, mostraPainel } from '../ui/QuestaoCartao';
+import { BotaoTelaCheia, EnunciadoQuestao, RespostaCartao, adiantaPrintMedido, mostraPainel } from '../ui/QuestaoCartao';
 import { ResolucaoView } from '../ui/Resolucao';
 import { NumeroDaProva } from '../logica/numeroProva';
+import { feita } from '../logica/respostas';
+import { casasDoBanco, gravaTentativas, tentativasDoSimulado, type Irmas } from '../logica/tentativasSimulado';
+import { useIrmas } from '../dados/irmas';
 import { defineTelaCheia } from '../ui/telaCheia';
 import type { Letra, MateriaId, Questao, Resolucao } from '../dados/tipos';
 import type { ItemSimulado, SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
@@ -166,7 +169,7 @@ export function SimuladoConteudo() {
     feitoPara.current = pedido;
     const nomes = Object.fromEntries(mc.conteudo.modulos.flatMap((x) => x.subs).map((x) => [x.id, x.nome.charAt(0).toUpperCase() + x.nome.slice(1)]));
     const pool = filtraRegiao(mc.banco.filter((q) => subs.includes(q.sub)), rg.conj).l;
-    const respondidas = new Set(Object.entries(e.materias[m]?.q || {}).filter(([, v]) => v.tent.length).map(([id]) => id));
+    const respondidas = new Set(Object.entries(e.materias[m]?.q || {}).filter(([, v]) => feita(v)).map(([id]) => id));
     setPlano(planoDoConteudo(m, pool, subs, n, nomes, { respondidas }));
   }, [mc, pedido]); // eslint-disable-line react-hooks/exhaustive-deps
   useTitulo(plano?.titulo || 'Simulado por conteúdo');
@@ -219,7 +222,10 @@ export function SimuladoRefazer() {
   return <ConfigSimulado plano={plano} volta={{ rotulo: 'Resultado', para: `/simulado/resultado/${f.ts}` }} />;
 }
 
-export function finaliza(sim: SimuladoAndamento, todas: MateriaCarregada[], prova: ProvaCompleta | null | undefined): SimuladoFeito {
+/** Corrige o simulado entregue e leva as respostas às matérias (revisão espaçada, meta, desempenho). Na prova inteira, só
+ *  as questões que têm casa no banco (logica/tentativasSimulado.ts); sem a lista das irmãs (`irmas`), o resultado sai sem
+ *  a marca e o site completa depois (estado/trazSimulados.ts). */
+export function finaliza(sim: SimuladoAndamento, todas: MateriaCarregada[], prova: ProvaCompleta | null | undefined, irmas?: Irmas | null): SimuladoFeito {
   const ts = Date.now();
   const itens: SimuladoFeito['itens'] = [];
   const porMateria: SimuladoFeito['porMateria'] = {};
@@ -230,7 +236,7 @@ export function finaliza(sim: SimuladoAndamento, todas: MateriaCarregada[], prov
     if (!qq || !qq.q.gab) continue;
     const r = sim.resp[it.id];
     const ok = !!r && r.letra === qq.q.gab;
-    itens.push({ m: it.m, id: it.id, letra: r?.letra || null, ok, p: it.p, a: it.a });
+    itens.push({ m: it.m, id: it.id, letra: r?.letra || null, ok, p: it.p, a: it.a, ...(it.p && r?.ts ? { ts: r.ts } : {}) });
     const g = grupoDoItem(it);
     const pa = porArea[g] || { acertos: 0, total: 0 };
     pa.total++; if (ok) pa.acertos++;
@@ -258,7 +264,11 @@ export function finaliza(sim: SimuladoAndamento, todas: MateriaCarregada[], prov
       return { ...s, q, sims: [...s.sims, { nome: sim.titulo, acertos: pm.acertos, total: pm.total, seg: sim.usadoSeg, ts }] };
     });
   }
-  return { sid: sim.sid, titulo: sim.titulo, modo: sim.modo, ts, seg: sim.usadoSeg, acertos, total: itens.length, porMateria, porArea, itens };
+  const feito: SimuladoFeito = { sid: sim.sid, titulo: sim.titulo, modo: sim.modo, ts, seg: sim.usadoSeg, acertos, total: itens.length, porMateria, porArea, itens };
+  // prova inteira: a mesma conta, na questão do banco que é a mesma da prova
+  const daProva = tentativasDoSimulado(feito, casasDoBanco(todas), irmas, (id) => sim.resp[id]?.seg || 0);
+  if (daProva.length) atualiza((e) => ({ ...e, materias: gravaTentativas(e.materias, daProva) }));
+  return irmas && itens.some((x) => x.p) ? { ...feito, naRevisao: 1 } : feito;
 }
 
 /** Quando a folha de respostas mostra certo/errado. */
@@ -281,9 +291,10 @@ export function SimuladoExec() {
 
   const it = sim?.itens[sim.i];
   const prova = useProvaCompleta(sim?.itens[0]?.p);
+  const irmas = useIrmas();
   const qq = questaoDoItem(it, prova, todas);
   const q = qq?.q;
-  // anuladas no lugar delas na folha (dono, 16/12/2026): o número de cada questão conta as anuladas antes dela
+  // anuladas no lugar delas na folha (dono, 16/12/2026); o número de cada questão é o oficial da prova
   const casas = useMemo(() => (sim ? casasDaFolha(sim.itens, sim.itens[0]?.p ? prova : null, sim.sid) : []), [sim?.itens, sim?.sid, prova]);
 
   useEffect(() => {
@@ -295,6 +306,11 @@ export function SimuladoExec() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sim?.i, sim?.sid]);
   useEffect(() => { if (q && it?.m && !it.p && sim?.modo === 'treino') carregaResolucoes(it.m, q.sub).then(setRes); }, [q, sim?.modo, it]);
+
+  // o print da próxima questão chega antes, enquanto o aluno resolve esta (a questão em texto não usa o print)
+  const prox = sim ? questaoDoItem(sim.itens[sim.i + 1], prova, todas) : undefined;
+  const printProx = prox && !prox.q.transcricao ? prox.print : null;
+  useEffect(() => adiantaPrintMedido(printProx), [printProx]);
 
   // relógio do simulado (conta enquanto não está pausado e a aba está visível)
   useEffect(() => {
@@ -309,7 +325,7 @@ export function SimuladoExec() {
 
   const termina = () => {
     if (!sim || !todas) return;
-    const f = finaliza(sim, todas, prova);
+    const f = finaliza(sim, todas, prova, irmas);
     atualiza((x) => ({ ...x, simulado: null, simuladosFeitos: [...x.simuladosFeitos, f] }));
     nav(`/simulado/resultado/${f.ts}`, { replace: true });
   };
@@ -366,8 +382,8 @@ export function SimuladoExec() {
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome="arquivo" /></span>
           <span className="n" title={sim.titulo}>{tituloDaBarra(sim)}</span>
-          <span className="t num"><span className="lg">Questão </span><b>{posDoItem(casas, sim.i)}</b> de {casas.length || sim.itens.length} · {respondidas} <span className="lg">respondidas</span><span className="cu">resp.</span></span>
-          <span className="p" aria-hidden><i style={{ width: `${(posDoItem(casas, sim.i) / (casas.length || sim.itens.length)) * 100}%` }} /></span>
+          <span className="t num"><span className="lg">Questão </span><b>{posDoItem(casas, sim.i)}</b> de {ultimoDaFolha(casas) || sim.itens.length} · {respondidas} <span className="lg">respondidas</span><span className="cu">resp.</span></span>
+          <span className="p" aria-hidden><i style={{ width: `${andamentoNaFolha(casas, sim.i) * 100}%` }} /></span>
         </div>
         {/* pausado: questões escondidas, e a folha e o Entregar também param (revisão de 19/11/2026, casca 22) */}
         <button className="btn sec peq folha-btn" onClick={() => mostraPainel()} disabled={sim.pausado} aria-label="Folha de respostas"><Icone nome="lista" tam={16} /><span>Folha de respostas</span></button>
