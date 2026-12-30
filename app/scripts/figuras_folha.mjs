@@ -33,7 +33,7 @@ function junta(svg) {
   }
   // conta com raiz desenhada: os pedaços ao lado dela guardam o tamanho em que foram medidos
   const E = [...svg.matchAll(/<text\b[^>]*>(?:(?!<\/text>).)*<\/text>|<[a-z]+\b[^>]*\/>|<[^>]+>/g)].map((m) => ({ i: m.index, s: m[0], y: +at(m[0], 'y') })), marca = new Set();
-  E.forEach((e, k) => { const r = e.s.match(/ d="M[\d.]+ ([\d.]+)l[\d.]+ -[\d.]+ [\d.]+ [\d.]+ [\d.]+ -[\d.]+H/); if (!r) return; for (const d of [-1, 1]) for (let q = k + d; E[q]?.s.startsWith('<text') && Math.abs(E[q].y - r[1] - 6) < 18; q += d) marca.add(q); });
+  E.forEach((e, k) => { const r = e.s.match(/ d="M[\d.]+ ([\d.]+)l[\d.]+ -[\d.]+ ?(?:l?[\d.]+ [\d.]+l?) ?[\d.]+ -[\d.]+[Hh]/); if (!r) return; for (const d of [-1, 1]) for (let q = k + d; E[q]?.s.startsWith('<text') && Math.abs(E[q].y - r[1] - 6) < 18; q += d) marca.add(q); });
   for (const q of [...marca].sort((a, b) => b - a)) { const { i, s: t } = E[q]; svg = svg.slice(0, i) + t.replace(/class="([^"]*)"/, 'class="$1 t-raiz"') + svg.slice(i + t.length); }
   return svg;
 }

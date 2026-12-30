@@ -57,7 +57,10 @@ const juntaLetra = (v: string) => ((globalThis as { __foPrio?: boolean }).__foPr
 function letras(v: string, d: Pos): string {
   if (!d.o.mao) return comTraco(esc(juntaLetra(v)));
   let out = '';
+  // o L vem de outra letra e tem o pé comprido: em "XLIX" ficava um vão que parecia separar dois números
+  v = v.replace(/L(?=[A-Z])/g, '\u0001');
   for (const ch of v) {
+    if (ch === '\u0001') { out += '<span style="letter-spacing:-.11em">L</span>'; continue; }
     const g = GL[ch], h = !g ? GLIFOS_MAO[ch] : undefined;
     if (g) out += `<svg class="fo-gl" viewBox="${g[0]}" aria-hidden="true"><path d="${g[1]}"/></svg><span class="sr">${ch}</span>`;
     else if (h) out += `<svg class="mao-g" viewBox="0 0 ${h.w} 100" aria-hidden="true" style="width:${h.w / 100}em"><path d="${h.d}"/></svg><span class="sr">${ch}</span>`;
