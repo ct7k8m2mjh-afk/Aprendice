@@ -49,7 +49,7 @@ export const desenho = (H, E = linha.fim) => {
   for (let l = 0; l < P; l++) {
     const op = E.gente * (l < N.ficam ? 1 : 1 - E.sai), y = Y(l) + ch / 2, k = Math.min(1, ch / 26), some1 = l === P - 1 ? deixa(E.vp) : l === N.ficam - 1 ? deixa(E.vf) : 1;
     o += some(ponto(90, y - 6 * k, 'f-A', 4.6 * k) + `<path class="f-A" d="M${(90 - 8 * k).toFixed(1)} ${(y + 10 * k).toFixed(1)}a${(8 * k).toFixed(1)} ${(9 * k).toFixed(1)} 0 0 1 ${(16 * k).toFixed(1)} 0Z"/>`, op);
-    const aponta = l >= N.ficam ? E.dois * (1 - E.sai) : 0, luz = Math.max(aponta, l === 0 ? E.um : l === P - 1 ? Math.max(E.seis, E.vp > 0 ? 1 - E.sai : 0) : l === N.ficam - 1 ? Math.max(E.fim4, E.quatro, E.fim) : l < N.ficam ? E.quatro : 0);
+    const aponta = l >= N.ficam ? E.dois * (1 - E.sai) : 0, luz = Math.max(aponta, l === 0 ? Math.max(E.um, E.quatro) : l === P - 1 ? Math.max(E.seis, E.vp > 0 ? 1 - E.sai : 0) : l === N.ficam - 1 ? Math.max(E.fim4, E.quatro, E.fim) : l < N.ficam ? E.quatro : 0);
     o += some(caixinha(118, base(l)), luz);
     nomes += some(texto(118, base(l), l + 1, { c: 'semh', solto: true }), op * some1);
   }
@@ -59,7 +59,7 @@ export const desenho = (H, E = linha.fim) => {
     const luz = c === 0 ? E.um : c === D - 1 ? E.dez : c === N.dias - 1 ? fase(E.volta, 0.999, 1) : 0;
     o += some(caixinha(cx(c), 23, c + 1), luz); nomes += some(texto(cx(c), 23, c + 1, { c: 'semh', solto: true }), op * some1);
   }
-  nomes += some(texto(44, 23, 'pedreiros', { c: 'l', a: 'start', solto: true }), E.gente) + some(texto(598, 23, 'dias', { c: 'l', a: 'start', solto: true }), E.gente);
+  nomes += some(texto(44, 23, 'pedreiros', { c: 'l', a: 'start', solto: true }), E.gente) + some(texto(mix(X(D), X(N.dias), suave(fase(E.passa, 0, 0.36))) + 8, 23, 'dias', { c: 'l', a: 'start', solto: true }), E.gente); // anda junto com a última coluna
   // a conta do muro: 6 · 10 = 60. O 6 sai da última linha e o 10, da última coluna
   const chega = (p, d, s) => (p >= 1 ? mao(d.x, d.y, s, { c: 'semh' }) : ''), lp = { x: 160, y: b, l: 'mao', dx: TN }, ld = { x: 200, y: b, l: 'mao', dx: TN }, lt = { x: 254, y: b, l: 'mao', dx: TN };
   o += some(caixinha(lp.x + TN, b) + caixinha(ld.x + TN, b, N.d), Math.min(1, E.vp * 12) * (1 - fase(E.sai, 0, 0.6))) + some(caixinha(lt.x + TN, b, N.total), E.sessenta);

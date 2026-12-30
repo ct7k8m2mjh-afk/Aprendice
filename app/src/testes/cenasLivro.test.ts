@@ -128,7 +128,7 @@ describe.each(CENAS)('%s', (_, C) => {
   it('todo número escrito sai de numeros(), toda conta foi refeita, e o resultado aparece no desenho antes de aparecer na frase', () => {
     const N = C.numeros(), ok = new Set(Object.values(N).flatMap(sinal).map((v) => +v.toFixed(6))), dados = new Set((C.dados || []).flatMap((n) => { expect(N, `dados: ${n}`).toHaveProperty(n); return sinal(N[n]).map((v) => +v.toFixed(6)); }));
     const q = new Queixas(), textos = new Map<string, number>(); L.M.forEach((m) => textos.set(m.fala, m.ini));
-    const noDesenho = (H: number, t: number) => new Set(le(H, t).nomes.filter((n) => n.op >= 0.495).flatMap((n) => numerosDe(n.s)).flat().map((v) => +v.toFixed(6)));
+    const noDesenho = (H: number, t: number) => new Set(le(H, t).nomes.filter((n) => n.op >= 0.495).flatMap((n, _, V) => /^\d/.test(n.s) && V.some((m) => m.s === '−' && Math.abs(m.y - n.y) < 1 && Math.abs(n.x0 - m.x1) < 5) ? numerosDe('−' + n.s) : numerosDe(n.s)).flat().map((v) => +v.toFixed(6))); // o − pode ser uma peça à parte, encostada no número: ele entra depois de o número chegar
     for (const t of quadros(L, 30)) for (const s of linhasDe(le(H0, t).nomes.filter((n) => n.op > 0.04))) if (!textos.has(s)) textos.set(s, t);
     for (const [s, t] of textos) {
       const res = new Set<number>(); for (const [conta, escrito, certo] of igualdades(s)) { if (Math.abs(escrito - certo) > 1e-9) q.diz(conta, `${s2(t)}: ${conta}, e a conta dá ${certo}`); res.add(certo); }

@@ -1,7 +1,7 @@
 // fotos da página de aprovação: "antes" no site no ar, "depois" no site de desenvolvimento, no instante pedido
 const fs = require('fs'), path = require('path'), { navegador, abre, cenaPronta } = require('./pagina.cjs'), I = path.join(__dirname, 'saida');
 const EST = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'aluno-exemplo.json')))['aprendice.v1'];
-const TUDO = { ncu: ['M11.1?p=2', { pc: 6.4, note: 8.2, escuro: 28.4 }, [3.7, 8.2, 13.4, 28.4]], npa: ['M05.2?p=1', JSON.parse(process.env.NPA || '{"pc":20,"note":12,"escuro":999}'), JSON.parse(process.env.NPAP || '[5,14,30,999]')], nco: ['M11.3?p=2', JSON.parse(process.env.NCO || '{"pc":2,"note":14,"escuro":999}'), JSON.parse(process.env.NCOP || '[2,10,16,999]')] };
+const TUDO = { ped: ['M02.2?p=1', { pc: 18.5, note: 999, escuro: 25 }, [4.5, 11.5, 17, 999]], box: ['G20?p=2', { pc: 13.4, note: 999, escuro: 28.6 }, [6, 9.6, 14, 999]], mov: ['M05.3?p=3', { pc: 10.6, note: 999, escuro: 14.6 }, [5.6, 9.6, 13.6, 999]], ncu: ['M11.1?p=2', { pc: 6.4, note: 8.2, escuro: 28.4 }, [3.7, 8.2, 13.4, 28.4]], npa: ['M05.2?p=1', JSON.parse(process.env.NPA || '{"pc":20,"note":12,"escuro":999}'), JSON.parse(process.env.NPAP || '[5,14,30,999]')], nco: ['M11.3?p=2', JSON.parse(process.env.NCO || '{"pc":2,"note":14,"escuro":999}'), JSON.parse(process.env.NCOP || '[2,10,16,999]')] };
 const C = Object.fromEntries(process.argv.slice(2).map((k) => [k, TUDO[k]]));
 const T = { pc: [1440, 900, 'claro'], note: [1366, 768, 'claro'], escuro: [1440, 900, 'escuro'] };
 const icone = async () => {};
