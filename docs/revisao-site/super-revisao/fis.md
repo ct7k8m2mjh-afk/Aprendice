@@ -74,6 +74,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F10.5 | 19 | 135 | 135 | 19 | 4 de 19 (1ª); 2ª: letras certas em todas, 13 de 15 só com a resolução; 2 tiveram 3ª correção | P3f17afef (Acafe 2026, B) com ressalva; as demais conferem |
 | F10.6 | 37 | 279 | 279 | 37 | 0 de 37 (1ª); 2ª: letras certas em todas, 36 de 37 só com a resolução; 1 teve 3ª correção | todas conferem |
 | F11.1 | 22 | 171 | 170 | 22 | 13 de 22 (1ª); 2ª: letras certas em todas, 7 de 9 só com a resolução; 1 teve 3ª correção | todas conferem |
+| F11.3 | 45 | 297 | 292 | 45 | 23 de 45 (1ª); 2ª: letras certas em todas, 19 de 22 só com a resolução; o que resta é nome escondido pela ferramenta, constante conhecida ou nível ITA | todas conferem |
 
 ## Para a coordenação
 
@@ -388,6 +389,6 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F10.7, F10.8, F11.2 a F11.4 (2ª rodada do leigo), F11.5 e F11.6 (professor novo), F11.7, F11.8 e F12.2 (corretor), F11.9, F12.1, F12.3 a F12.5 (professor); no fim, varrer frações soltas (trabalho/barra.ts)
+## CONTINUAR DE: x
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
