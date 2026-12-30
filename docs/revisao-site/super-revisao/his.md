@@ -17,7 +17,7 @@ Crítico de tela (`sonnet`) por conteúdo.
 
 CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18) fechados
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
-H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71, 5 lotes): corretor (lotes 1–3) ; P1a2ce454 anulada.
+H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 no corretor; H03.3 no professor.
 Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
 -2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
@@ -77,7 +77,10 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 - H02.9 (30/12): P9ccb02e4 (alternativa E traz colado o crédito do mapa ("Fonte das Informações: FERRÃO, J. E. M. ... p.287. 14"); P04342443 (alternativa E termina com letra solta "Í" (sobra de OCR)).
 
+- H03.1 (30/12): P01c156ca (texto_da_prova com as alternativas coladas ao enunciado e restos de OCR das bolinhas ("OQ"); Pef480692 (o print traz "Questão 32", e a prova registra questão 82 (numeração do caderno diferente)); P3a53ef8f (o print traz "Questão 31", e a prova registra questão 81; afirmativas com parênteses e pal); Pbe7addf0 (o print traz "Questão 31", e a prova registra questão 81; na alternativa B, "Túpac Amaru I); Pa152c438 (alternativas com hifenização de fim de linha do PDF ("étni- cos", "po- vos", "missioná- ri); P7636c995 (alternativas com hifenização de fim de linha do PDF ("confis- são", "ma- loqueiros", "Para); P074a4eef (texto com palavras quebradas em linhas soltas pelo OCR ("Plantavam / feijão / milho / abób); P025c2f3f (texto_da_prova ilegível: OCR misturou as alternativas com lixo ("períoJo", ":04R", "o reco); P1386025f (o print traz o número 36, e a prova registra questão 46); P78758ae0 (o texto traz "05. (URCA 2026.1/2026.2)", e a prova registra questão 65; alternativas com h); P557ab4c5 (o texto traz "04. (URCA/2023.2)", e a prova registra questão 64; alternativas com hifeniza); P5d32eaf2 (aspas trocadas por caracteres errados na alternativa C e na E ("―aculturados‖", "―pagãos‖"); Pef43343b (texto e afirmativas com hifenização de fim de linha ("fragmen- tada", "obje- tivo") e parê).
+
 ## Para a coordenação
+- P7636c995 (UEL 2024, H03.1, gabarito E): professor e auditor chegaram à E às cegas, mas a E traz detalhes que o mapa não confirma ("seis reduções", Tibagi); fica com alerta. Aluno leigo só fecha por eliminação (tentativa 2).
 - H01.7, aluno leigo sem acerto após 3 tentativas: Padf39945 e P41a80e47 (gabaritos discutíveis, já com alerta) e P36b72538 (afirmativa IV).
 - P39d662a6 (H01.4, gabarito D): aluno leigo sem acerto após 3 tentativas.
 - P4c116c6c (H01.1, gabarito A, sem suspeita): aluno leigo sem acerto após 3 tentativas (marcou A, mas pede a ligação
@@ -142,6 +145,10 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P1a2ce454 (URCA 2025.2/2026.1 q62, H03.1, oficial E): anulada pela SR-7 (30/12): a E exige a II verdadeira (descimento como "deslocamento forçado"), mas o descimento era em tese voluntário; os dois professores às cegas marcaram B.
 
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
+
+- Ped7cb4b3 (URCA 2023.1 q65, H03.1, A) e P2a3c0693 (URCA 2023.1 q64, H03.1, B): dois de três professores às cegas chegaram à oficial; em P2a3c0693 a afirmativa III (Tabajara vindos do litoral da Bahia) é duvidosa (a bibliografia aponta Pernambuco e Paraíba), mas a B é a única alternativa possível; alerta na resolução.
+
+- P7191635b (UFSM 2024 q33, H03.2, E): dois de três professores às cegas marcaram E; a afirmativa I (porcos "preteridos" em favor do boi, leitura de Crosby) é exagerada, e a D seria defensável; alerta na resolução.
 
 - Pa24ab15c (Acafe 2024, H02.9, C): professor e auditor marcaram C; a A também se defende em parte; alerta na resolução.
 
