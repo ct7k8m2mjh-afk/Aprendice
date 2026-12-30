@@ -6,10 +6,11 @@ import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import type { Letra, MateriaId } from '../dados/tipos';
-import { substituiSemMarcar } from '../estado/loja';
+import { pegaEstado, substituiSemMarcar } from '../estado/loja';
+import { marcaRespondida } from '../logica/historico';
 import { estadoMateriaVazio, estadoVazio, type Estado } from '../estado/tipos';
 import { montaLeve, type LinhaIndice } from '../dados/conteudo';
-import { alternaMaterias, guardaSessao, sessaoAberta, sessaoDoDia } from '../logica/revisaoDoDia';
+import { alternaMaterias, enderecoDaRevisao, guardaSessao, sessaoAberta, sessaoDoDia } from '../logica/revisaoDoDia';
 import { DIA, SEM_AGENDA } from '../logica/revisao';
 import { RevisarHoje } from '../telas/Inicio';
 import { QuestaoTela } from '../telas/Questao';
@@ -103,9 +104,56 @@ describe('a questão aberta pela Revisão de hoje', () => {
     await espera(() => cont() === '1 de 14'); // meta de 98 por semana: 14 por dia
   });
 
-  it('endereço de uma questão sem a sessão aberta monta a de hoje', async () => {
+  it('endereço de uma questão sem a sessão aberta (outra aba, histórico) monta a de hoje, e não a fila inteira', async () => {
+    guardaSessao([]);
+    abre(enderecoDaRevisao({ m: 'mat', id: 'mat7' }));
+    await espera(() => !!cont());
+    expect(cont()).toBe('1 de 14'); // a fila tem 27
+  });
+  it('o endereço antigo, que dizia de quantas questões era a sessão, continua valendo', async () => {
     guardaSessao([]);
     abre('/m/mat/q/mat7?ctx=revisao&seguir=&n=5');
     await espera(() => cont() === '1 de 5');
+  });
+
+  const corrigida = () => [...el.querySelectorAll('.alts .alt')].map((x) => (/certa/.test(x.className) ? 'certa' : /errada/.test(x.className) ? 'errada' : ''));
+  const anterior = () => act(async () => { (el.querySelector('.q-ant') as HTMLElement).click(); });
+  it('"Questão anterior" e F5 reabrem corrigida a que o aluno acabou de responder, sem outra tentativa', async () => {
+    abre('/inicio/revisar?seguir=&n=3');
+    await espera(() => cont() === '1 de 3');
+    await tecla('b'); await tecla('Enter'); await tecla('ArrowRight');
+    await espera(() => cont() === '2 de 3');
+    expect(corrigida()).toEqual(['', '']); // a seguinte abre em branco
+    await tecla('a'); await tecla('Enter');
+    await anterior();
+    await espera(() => cont() === '1 de 3');
+    expect(corrigida()).toEqual(['certa', 'errada']);
+    expect(el.textContent).not.toContain('Confirmar resposta');
+    // F5: a tela é montada de novo no mesmo endereço, com o que ficou na aba
+    act(() => raiz?.unmount());
+    abre(onde.atual);
+    await espera(() => cont() === '1 de 3' && corrigida()[0] === 'certa');
+    expect(JSON.parse(sessionStorage.getItem('aprendice.revisaoDoDia')!).map((x: { letra?: string }) => x.letra)).toEqual(['B', 'A', undefined]);
+    await tecla('ArrowRight');
+    await espera(() => cont() === '2 de 3' && corrigida()[0] === 'certa');
+    expect(pegaEstado().materias.bio!.q.bio4.tent).toHaveLength(2); // o erro antigo e a resposta de hoje
+  });
+  it('a questão respondida antes, no conteúdo, abre em branco na revisão', async () => {
+    marcaRespondida('bio4', 'B');
+    abre('/inicio/revisar?seguir=&n=3');
+    await espera(() => cont() === '1 de 3');
+    expect(corrigida()).toEqual(['', '']);
+    expect(el.textContent).toContain('Confirmar resposta');
+  });
+  it('na revisão de uma matéria ("Revise seus erros"), "Questão anterior" também reabre corrigida', async () => {
+    abre('/m/mat/q/mat0?ctx=revisao');
+    await espera(() => cont() === '1 de 20');
+    await tecla('b'); await tecla('Enter'); await tecla('ArrowRight');
+    await espera(() => cont() === '2 de 20');
+    await tecla('a'); await tecla('Enter');
+    await anterior();
+    await espera(() => cont() === '1 de 20');
+    expect(corrigida()).toEqual(['certa', 'errada']);
+    expect(pegaEstado().materias.mat!.q.mat0.tent).toHaveLength(2);
   });
 });

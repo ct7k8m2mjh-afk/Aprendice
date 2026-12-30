@@ -9,14 +9,15 @@
  * A sessão é montada uma vez, ao abrir, e fica guardada na aba do navegador: o contador ("3 de 14") e a barra são os da
  * sessão prometida no Início, e responder não muda a lista no meio do caminho. Não é progresso do aluno.
  */
-import type { MateriaId } from '../dados/tipos';
+import type { Letra, MateriaId } from '../dados/tipos';
 import type { MateriaRevisao } from '../dados/conteudo';
 import { estadoMateriaVazio, type Estado } from '../estado/tipos';
 import { vencidasComData } from './estatisticas';
 import { iniDia, type Agenda } from './revisao';
 import { soDaRegiao, type RegiaoId } from './regiao';
 
-export interface ItemRevisao { m: MateriaId; id: string }
+/** `letra`: a resposta dada nesta sessão (só na sessão aberta) */
+export interface ItemRevisao { m: MateriaId; id: string; letra?: Letra }
 interface Vencida extends ItemRevisao { vence: number }
 
 /** As vencidas de todas as matérias, na ordem em que entram na sessão do dia. */
@@ -69,6 +70,12 @@ export function sessaoAberta(): ItemRevisao[] {
     } catch { aberta = []; }
   }
   return aberta;
+}
+
+/** A resposta fica junto da questão, na sessão: "Questão anterior" e F5 a reabrem corrigida, sem pedir outra resposta. A
+ *  sessão nova começa sem respostas; por isso não serve a resposta da visita (logica/historico.ts), que pode ser de ontem. */
+export function anotaResposta(m: MateriaId, id: string, letra: Letra): void {
+  guardaSessao(sessaoAberta().map((x) => (x.m === m && x.id === id ? { ...x, letra } : x)));
 }
 
 /** Endereço de uma questão da sessão do dia (`seguir` é a marca dela; sem a marca, a revisão é só da matéria). */

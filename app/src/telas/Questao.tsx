@@ -6,7 +6,7 @@ import { adiantaQuestao, useMateria, useQuestaoComTexto, useResolucoes, type Mat
 import { materia as infoMateria } from '../dados/materias';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { questoesVencidas } from '../logica/estatisticas';
-import { enderecoDaRevisao, sessaoAberta, type ItemRevisao } from '../logica/revisaoDoDia';
+import { anotaResposta, enderecoDaRevisao, sessaoAberta, type ItemRevisao } from '../logica/revisaoDoDia';
 import { respostas } from '../logica/respostas';
 import { retirada } from '../estado/migracao';
 import { agendaDe, filaDe, emDias } from '../logica/revisao';
@@ -106,6 +106,8 @@ export function QuestaoTela() {
   // revisão: a lista da sessão fica guardada enquanto o aluno anda por ela (a questão respondida sai das vencidas, mas
   // não da sessão; o contador segue "2 de 4", e não volta a "1 de 3"; revisão de 19/11/2026, casca 30)
   const filaRev = useRef<{ m: string; l: Questao[] } | null>(null);
+  // as respostas desta passagem pela revisão da matéria (as da sessão do dia ficam na própria sessão)
+  const dadasRev = useRef(new Map<string, Letra>());
   const fila = useMemo<Questao[]>(() => {
     if (!mc || !q || doDia) return [];
     if (mc.ocultas?.has(q.id)) return [q];
@@ -129,10 +131,12 @@ export function QuestaoTela() {
 
   useEffect(() => {
     setPista(false); setRiscadas(new Set()); setAba('res');
-    // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12)
-    const r = ctx !== 'revisao' ? respostaDaVisita(id) : null;
-    setEscolha((r?.letra as Letra) || null); setRevelado(!!r);
-  }, [id, ctx]);
+    // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12). Na
+    // revisão vale só a resposta dada nela: a questão que o aluno errou antes, no conteúdo, abre em branco (30/12/2026)
+    const dada = ctx !== 'revisao' ? respostaDaVisita(id)?.letra as Letra | undefined
+      : doDia ? doDia.find((x) => x.m === m && x.id === id)?.letra : dadasRev.current.get(id);
+    setEscolha(dada || null); setRevelado(!!dada);
+  }, [id, ctx]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const lista: ItemRevisao[] = doDia || fila.map((x) => ({ m, id: x.id }));
   const pos = lista.findIndex((x) => x.m === m && x.id === id);
@@ -149,6 +153,7 @@ export function QuestaoTela() {
     if (!q || !escolha || revelado) return;
     registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
     marcaRespondida(q.id, escolha);
+    if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') dadasRev.current.set(q.id, escolha);
     reveladoEm.current = Date.now();
     setRevelado(true);
     setAba('res');
@@ -206,8 +211,9 @@ export function QuestaoTela() {
     return () => { vivo = false; clearTimeout(t); };
   }, [srcPrint]);
   const esperaPrint = !!srcPrint && printPronto !== srcPrint;
-  // endereço da sessão do dia sem a sessão (outra aba, endereço guardado): monta a de hoje
-  if (doDia && pos < 0) return <Navigate replace to={`/inicio/revisar?${qs.toString()}`} />;
+  // endereço da sessão do dia sem a sessão (outra aba, histórico, endereço guardado): monta a de hoje, a mesma do Início;
+  // só o endereço antigo diz de quantas questões ela é (`n`)
+  if (doDia && pos < 0) return <Navigate replace to={'/inicio/revisar' + (qs.has('n') ? `?${qs.toString()}` : '')} />;
   if (!mc || (q0 && qTexto === null)) return <div className="conteudo"><Carregando /></div>;
   if (!q) {
     // questão de site retirada (comando 21): o link antigo leva à questão de prova equivalente, ou ao conteúdo dela
