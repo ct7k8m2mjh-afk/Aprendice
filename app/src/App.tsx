@@ -12,6 +12,8 @@ import { QuestaoTela } from './telas/Questao';
 import { Treino } from './telas/Treino';
 import { TreinoMisto } from './telas/TreinoMisto';
 import { Flashcards } from './telas/Flashcards';
+import { abaFlash } from './logica/proposta';
+import { enderecoAba } from './logica/sessaoFlash';
 import { FlashcardsGeral } from './telas/FlashcardsGeral';
 import { NovaPorVisita } from './ui/novaPorVisita';
 import { Simulados } from './telas/Simulados';
@@ -74,8 +76,8 @@ function Rotas() {
         {/* Matemática abre no livro de revisão (dono, 13/12/2026); as outras matérias continuam na tela de tópicos */}
         <Route path="/m/:m/geral" element={<RevisaoGeralRota />} />
         <Route path="/m/:m/geral/:parte" element={<RevisaoGeralRota />} />
-        <Route path="/m/:m/flashcards" element={<NovaPorVisita><Flashcards /></NovaPorVisita>} />
-        <Route path="/m/:m/flashcards/sessao" element={<NovaPorVisita><Flashcards sessao /></NovaPorVisita>} />
+        <Route path="/m/:m/flashcards" element={<FlashMateria />} />
+        <Route path="/m/:m/flashcards/sessao" element={<FlashMateria sessao />} />
         <Route path="/simulados" element={<Simulados />} />
         <Route path="/simulados/prova/:chave" element={<SimuladoNovo />} />
         <Route path="/simulados/conteudo" element={<SimuladoConteudo />} />
@@ -103,6 +105,13 @@ function Rotas() {
       </MateriaDoTexto.Provider>
     </Casca>
   );
+}
+
+/** Os flashcards de uma matéria. Com a proposta aba=1, moram na aba Flashcards, e estes endereços levam para lá. */
+function FlashMateria({ sessao = false }: { sessao?: boolean }) {
+  const { pathname, search } = useLocation();
+  if (abaFlash()) return <Navigate to={enderecoAba(pathname.split('/')[2], sessao, search)} replace />;
+  return <NovaPorVisita><Flashcards sessao={sessao} /></NovaPorVisita>;
 }
 
 export function App() {

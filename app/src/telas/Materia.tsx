@@ -19,6 +19,7 @@ import { COPIAS_CICLO, propsCopia, useRoloHorizontal } from '../ui/rolo';
 import type { Letra, MateriaId } from '../dados/tipos';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { previasFlash } from '../logica/previasFlash';
+import { linkFlash } from '../logica/proposta';
 import { comFracoes } from '../ui/Fracao';
 import { cap } from '../ui/comum';
 import type { EstadoMateria } from '../estado/tipos';
@@ -223,7 +224,7 @@ export function Materia() {
             "Revise seus erros" fica ao lado dele (aprovado em 16/12/2026), na cor da matéria quando há questão para hoje. */}
         <nav className="mat-grandes em-par" aria-label={`Flashcards e revisão dos erros de ${info.nome}`}>
           {nFlash > 0 && (
-          <Link to={`/m/${m}/flashcards`} className="grande-item">
+          <Link to={linkFlash(m)} className="grande-item">
             <span className="grande-txt">
               <b className="grande-tit">Flashcards</b>
               <span className="grande-p">Responda com uma palavra e memorize cada conteúdo.</span>

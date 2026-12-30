@@ -3,13 +3,16 @@
    A capa é o flashcard aprovado (tom forte da matéria, quadro do desenho à esquerda a 46%, grade de 14, cantos 28 e 18,
    cartas em leque atrás); embaixo, um montinho de cartas por tema. Tudo × --fk, como o cartão.
    ============================================================================================================ */
-.bar { --fk: 1.2; --ease: cubic-bezier(.2, .7, .2, 1); --k: var(--k-c); --kt: var(--kt-c); --bt: color-mix(in srgb, var(--bt-c) 93%, #2B2722); --btx: var(--btx-c); --palco: color-mix(in oklab, var(--k) 30%, #FFFDF7); }
-[data-theme='dark'] .bar { --k: var(--k-e); --kt: var(--kt-e); --bt: var(--bt-e); --btx: var(--btx-e); --palco: color-mix(in oklab, var(--k) 58%, #0B0A08); }
+.bar { --fk: 1.2; --ease: cubic-bezier(.2, .7, .2, 1); }
+.bar, .bar-cor { --k: var(--k-c); --kt: var(--kt-c); --bt: color-mix(in srgb, var(--bt-c) 93%, #2B2722); --btx: var(--btx-c); --palco: color-mix(in oklab, var(--k) 30%, #FFFDF7); }
+[data-theme='dark'] .bar, [data-theme='dark'] .bar-cor { --k: var(--k-e); --kt: var(--kt-e); --bt: var(--bt-e); --btx: var(--btx-e); --palco: color-mix(in oklab, var(--k) 58%, #0B0A08); }
 @media (max-width: 1360px), (max-height: 820px) { .bar { --fk: 1.06; } }
 @media (max-height: 820px) { .bar .bar-capa { height: calc(236px * var(--fk)); } .bar .bar-mesa { margin-bottom: calc(34px * var(--fk)); } }
 
 /* a capa */
 .bar { padding-top: calc(20px * var(--fk)); }
+/* na aba Flashcards: o título da tela é Flashcards, a capa leva o nome da matéria e começa onde o cartão da sessão começa */
+.bar-aba { padding: calc(34px * var(--fk)) 0 calc(24px * var(--fk)); }
 .bar-mesa { position: relative; margin: 0 0 calc(44px * var(--fk)); }
 .bar-lq { position: absolute; inset: 0; border-radius: calc(28px * var(--fk)); background: var(--k); transform: var(--pose);
   box-shadow: 0 3px 10px -3px rgba(20, 18, 14, .32), inset 0 0 0 1px rgba(255, 255, 255, .3); transition: transform 220ms var(--ease); }
@@ -30,7 +33,7 @@
 .bar-des { position: relative; }
 .bar-des .fcard-d2 { left: calc(18px * var(--fk)); top: calc(18px * var(--fk)); width: calc(100% - 36px * var(--fk)); height: calc(100% - 36px * var(--fk)); }
 .bar-lado { display: flex; flex-direction: column; min-width: 0; padding: calc(8px * var(--fk)) calc(22px * var(--fk)) calc(10px * var(--fk)); }
-.bar-lado h1 { margin: 0; font: 800 calc(24px * var(--fk))/1.2 var(--titulo); letter-spacing: -0.02em; color: var(--kt); }
+.bar-lado h1, .bar-lado .bar-nome { margin: 0; font: 800 calc(24px * var(--fk))/1.2 var(--titulo); letter-spacing: -0.02em; color: var(--kt); }
 .bar-num { display: flex; align-items: center; gap: calc(16px * var(--fk)); margin: auto 0 !important; color: var(--kt); }
 .bar-num b { font: 850 calc(104px * var(--fk))/.86 var(--titulo); letter-spacing: -0.045em; }
 .bar-num span { font: 750 calc(27px * var(--fk))/1.12 var(--titulo); letter-spacing: -0.02em; }
@@ -40,7 +43,7 @@
 .bar-det { margin: 0 !important; font: 500 calc(13.5px * var(--fk))/1.35 var(--fonte); color: var(--kt); }
 .bar-viva { cursor: pointer; }
 [data-theme='dark'] .bar .bar-comecar:hover { filter: none; background: color-mix(in srgb, var(--bt) 90%, var(--k)); }
-.bar-lado h1:focus { outline: none; }
+.bar-lado h1:focus, .bar-lado .bar-nome:focus { outline: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .bar-mesa:has(.bar-viva:hover) .bar-lq { transform: var(--abre); } }
 
 /* os temas: um montinho de cartas por tema */

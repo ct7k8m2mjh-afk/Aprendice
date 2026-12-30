@@ -1,6 +1,6 @@
 // O baralho da matéria (aprovado pelo dono em 30/12/2026, flash-baralho): a conta de cada montinho e as colunas da grade
 import { describe, expect, it } from 'vitest';
-import { filaTreino, resumoBaralho } from '../logica/sessaoFlash';
+import { enderecoAba, filaTreino, montaSessaoMateria, montaTreinoFlash, resumoBaralho } from '../logica/sessaoFlash';
 import { marcaFlash, marcaFlashTreino, quandoVoltaTreino } from '../logica/revisao';
 import { colunasBaralho } from '../ui/BaralhoMateria';
 import type { FlashRec } from '../estado/tipos';
@@ -56,5 +56,25 @@ describe('treino extra, com tudo em dia (proposta de 30/12/2026)', () => {
     const f = { a: { ...rec(1, AG + D), hist: [{ ts: AG - 1000, v: 'a' as const }] }, b: rec(2, AG + 4 * D) };
     expect(resumoBaralho([c('a'), c('b')], f, AG).primeiro?.id).toBe('a');
     expect(resumoBaralho([c('a'), c('b')], f, AG, 20, true).primeiro?.id).toBe('b');
+  });
+});
+
+describe('os flashcards na aba Flashcards (proposta de 30/12/2026)', () => {
+  it('treino de todas as matérias: uma de cada vez, começando pela que tem o cartão que volta antes', () => {
+    const l = montaTreinoFlash([
+      { m: 'bio', cartoes: [c('b1'), c('b2')], flash: { b1: rec(2, AG + 3 * D), b2: rec(2, AG + 4 * D) } },
+      { m: 'qui', cartoes: [c('q1'), c('q2'), c('q3')], flash: { q1: rec(2, AG + D), q2: rec(2, AG + 2 * D), q3: rec(2, AG + 9 * D) } },
+    ], 20, AG);
+    expect(l.map((x) => x.id)).toEqual(['q1', 'b1', 'q2', 'b2', 'q3']);
+  });
+  it('a sessão de uma matéria: só os vencidos, os vencidos e os novos, o treino, um tema e o cartão da busca', () => {
+    const l = [{ ...c('v'), mod: 'B01' }, { ...c('n', 2), mod: 'B02' }, { ...c('d'), mod: 'B01' }];
+    const f = { v: rec(1, AG - D), d: rec(2, AG + D) }, p = (so: '' | 'venc' | 'novos' | 'treino', mod = '', id = '') => montaSessaoMateria(l, f, { so, mod, c: id }, 20, AG);
+    expect([p('venc'), p('novos'), p('treino', 'B01'), p('novos', '', 'd')]).toEqual([['v'], ['v', 'n'], ['v', 'd'], ['d', 'v', 'n']]);
+  });
+  it('os endereços de dentro da matéria levam para a aba, com o tema, o tipo e o cartão pedidos', () => {
+    expect(enderecoAba('bio')).toBe('/flashcards?m=bio');
+    expect(enderecoAba('bio', true, '?mod=B01&so=venc')).toBe('/flashcards?m=bio&mod=B01&so=venc');
+    expect(enderecoAba('mat', true, '?c=mat-d010')).toBe('/flashcards?m=mat&c=mat-d010&so=novos');
   });
 });

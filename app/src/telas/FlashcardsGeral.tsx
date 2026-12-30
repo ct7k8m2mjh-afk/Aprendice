@@ -1,15 +1,17 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
 import { EH_PREVIA, MATERIAS_COM_CONTEUDO, useConteudoMaterias } from '../dados/conteudo';
 import { MATERIAS_MENU, materia as infoMateria } from '../dados/materias';
 import type { Flashcard, MateriaId } from '../dados/tipos';
 import { estadoMateriaVazio } from '../estado/tipos';
 import { pegaEstado, useEstado } from '../estado/loja';
-import { minutosFlash, montaRodadaFlash, N_SESSAO_FLASH, paraHoje, type ItemRodada } from '../logica/sessaoFlash';
+import { minutosFlash, montaRodadaFlash, montaSessaoMateria, montaTreinoFlash, N_SESSAO_FLASH, paraHoje, type ItemRodada, type PedidoFlash } from '../logica/sessaoFlash';
 import { emDias } from '../logica/revisao';
+import { abaFlash } from '../logica/proposta';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { FlashcardView, type Nota } from '../ui/Cartoes';
 import { FimRodada, type ItemFim } from '../ui/FimRodada';
+import { BaralhoGeral, BaralhoMateria } from '../ui/BaralhoMateria';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
 import { notaFlash } from './Flashcards';
@@ -63,19 +65,36 @@ export function FlashcardsGeral() {
   const disponiveis = useMemo(() => (conteudos ? MATERIAS_COM_CONTEUDO.filter((m) => (cartoesDe[m] || []).length) : MATERIAS_COM_CONTEUDO), [conteudos, cartoesDe]);
   const escolhidasDisp = escolhidas.filter((m) => disponiveis.includes(m));
   const ativas = escolhidasDisp.length ? escolhidasDisp : disponiveis;
-  const chave = ativas.join(',');
+  // proposta aba=1: com uma matéria só, a aba abre no baralho dela (a capa e os temas); a sessão, com o tema e o tipo
+  // pedidos, roda aqui mesmo. Várias matérias seguem direto no cartão
+  const aba = abaFlash();
+  const uma = aba && escolhidasDisp.length === 1 ? escolhidasDisp[0] : null;
+  const so = qs.get('so') || '';
+  const pedido: PedidoFlash = { so: aba && (so === 'treino' || (uma && (so === 'venc' || so === 'novos'))) ? so as PedidoFlash['so'] : '', mod: (uma && qs.get('mod')) || '', c: (uma && qs.get('c')) || '' };
+  const treino = pedido.so === 'treino';
+  const naMesa = !!uma && !pedido.so && !pedido.c;
+  const chave = [ativas.join(','), pedido.so, pedido.mod, pedido.c].join('|').replace(/\|+$/, '');
+  const nav = useNavigate();
+  const loc = useLocation();
+  const tipoNav = useNavigationType();
   const ativosDe = (m: MateriaId) => (cartoesDe[m] || []).filter((c) => (pegaEstado().materias[m] || estadoMateriaVazio()).flg[c.id]?.g !== -1);
 
   // a rodada é montada ao abrir (e ao trocar as matérias) e fica guardada na visita: F5 volta ao mesmo cartão
   const [rodada, setRodada] = useState<Rodada | null>(null);
+  const estadoDe = (m: MateriaId) => pegaEstado().materias[m] || estadoMateriaVazio();
+  const montaFila = (): ItemRodada[] => {
+    // ?c= de um cartão que não existe (link antigo): abre a sessão normal, sem cartão em branco
+    if (uma) return montaSessaoMateria(ativosDe(uma), estadoDe(uma).flash, { ...pedido, c: (cartoesDe[uma] || []).some((c) => c.id === pedido.c) ? pedido.c : '' }).map((id) => ({ m: uma, id }));
+    const l = ativas.map((m) => ({ m, cartoes: ativosDe(m), flash: estadoDe(m).flash }));
+    return treino ? montaTreinoFlash(l) : montaRodadaFlash(l, N_SESSAO_FLASH);
+  };
   useEffect(() => {
-    if (!conteudos) return;
+    if (!conteudos || naMesa) return;
     setRodada((r) => {
       if (r && r.k === chave) return r;
       const salva = leRodada(chave);
       if (salva) return salva;
-      const fila = montaRodadaFlash(ativas.map((m) => ({ m, cartoes: ativosDe(m), flash: (pegaEstado().materias[m] || estadoMateriaVazio()).flash })), N_SESSAO_FLASH);
-      return { k: chave, fila, i: 0, res: {} };
+      return { k: chave, fila: montaFila(), i: 0, res: {} };
     });
   }, [conteudos, chave]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (rodada) gravaRodada(rodada); }, [rodada]);
@@ -95,10 +114,22 @@ export function FlashcardsGeral() {
 
   const novaRodada = () => {
     try { sessionStorage.removeItem(CHAVE_RODADA); } catch { /* sem armazenamento */ }
-    const fila = montaRodadaFlash(ativas.map((m) => ({ m, cartoes: ativosDe(m), flash: (pegaEstado().materias[m] || estadoMateriaVazio()).flash })), N_SESSAO_FLASH);
-    setRodada({ k: chave, fila, i: 0, res: {} });
+    setRodada({ k: chave, fila: montaFila(), i: 0, res: {} });
+  };
+  /** o endereço da aba com as matérias escolhidas (todas: sem nada) */
+  const enderecoDe = (l: MateriaId[]) => '/flashcards' + (l.length && l.length !== disponiveis.length ? '?' + new URLSearchParams({ m: l.join(',') }) : '');
+  const comeca = (x: { mod?: string; so: string }) => {
+    try { sessionStorage.removeItem(CHAVE_RODADA); } catch { /* sem armazenamento */ }
+    setRodada(null);
+    const de = enderecoDe(escolhidasDisp), q = new URLSearchParams({ ...(x.mod ? { mod: x.mod } : {}), so: x.so || 'novos' });
+    nav(de + (de.includes('?') ? '&' : '?') + q);
   };
   const aplica = (l: MateriaId[]) => {
+    if (aba) {
+      try { sessionStorage.removeItem(CHAVE_RODADA); } catch { /* sem armazenamento */ }
+      setRodada(null); setMenu(false); nav(enderecoDe(l)); window.scrollTo(0, 0);
+      return;
+    }
     const n = new URLSearchParams(qs);
     if (!l.length || l.length === disponiveis.length) n.delete('m'); else n.set('m', l.join(','));
     try { sessionStorage.removeItem(CHAVE_RODADA); } catch { /* sem armazenamento */ }
@@ -111,13 +142,14 @@ export function FlashcardsGeral() {
     <header className="fcard-cab">
       <h1>Flashcards</h1>
       <div className="fcard-acts">
+        {aba && !naMesa && (uma || treino) && !(rodada && rodada.k === chave && rodada.i >= rodada.fila.length) && <button type="button" className="fcard-esc fcard-volta" onClick={() => nav(enderecoDe(escolhidasDisp), { state: { volta: true } })}><Icone nome="esquerda" tam={18} /><span>Voltar</span></button>}
         <div className="fcard-escw">
-          <button type="button" className={'fcard-esc' + (menu ? ' fcard-aberto' : '') + (primeira ? ' fcard-destaque' : '')} aria-haspopup="dialog" aria-expanded={menu}
+          <button type="button" className={'fcard-esc' + (menu ? ' fcard-aberto' : '') + (primeira && !uma ? ' fcard-destaque' : '')} aria-haspopup="dialog" aria-expanded={menu}
             onClick={() => { setMenu((x) => !x); if (primeira) entendi(); }}>
             <svg className="ic" width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" aria-hidden><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4" /></svg>
             <span>Escolha sua matéria</span><Icone nome="baixo" tam={16} className="fcard-seta" />
           </button>
-          {primeira && !menu && (
+          {primeira && !menu && !uma && (
             <div className="fcard-balao" role="status">
               <p><b>Escolha as matérias desta rodada.</b> Por enquanto: {escolhidasDisp.length ? nomeFiltro(escolhidasDisp, disponiveis).toLowerCase() : 'todas'}.</p>
               <button type="button" className="fcard-entendi" onClick={entendi}>Entendi</button>
@@ -134,9 +166,26 @@ export function FlashcardsGeral() {
 
   // uma coluna só dentro da .conteudo: o cabeçalho, a faixa e o cartão ficam nas medidas do cartão aprovado (a grade do
   // caderno só alinha o topo da coluna; ui/gradeTexto.ts)
-  if (!conteudos || !rodada) return <div className="conteudo fcard-tela"><div className="fcard-col">{cab}<Carregando /></div></div>;
+  if (conteudos && uma && naMesa) return (
+    <div className="conteudo fcard-tela"><div className="fcard-col">
+      {cab}
+      <BaralhoMateria key={uma} aba treinar m={uma} cartoes={ativosDe(uma)} flash={(e.materias[uma] || estadoMateriaVazio()).flash} temas={conteudos[uma]?.modulos || []}
+        voltando={tipoNav === 'POP' || !!(loc.state as { volta?: boolean } | null)?.volta} volta="Nenhum cartão disponível agora." ocultos={(cartoesDe[uma] || []).length - ativosDe(uma).length}
+        aoComecar={(mod, s) => comeca({ mod, so: s })} />
+    </div></div>
+  );
+  if (!conteudos || !rodada || rodada.k !== chave) return <div className="conteudo fcard-tela"><div className="fcard-col">{cab}<Carregando /></div></div>;
   const { fila, i } = rodada;
   const total = fila.length;
+  // sem cartão nenhum para agora: a matéria volta ao baralho dela; várias, a capa "Tudo em dia" com o treino extra
+  if (!total && uma) return <Navigate to={enderecoDe([uma])} replace />;
+  if (!total && aba && ativas.some((m) => ativosDe(m).length)) return (
+    <div className="conteudo fcard-tela"><div className="fcard-col">
+      {cab}
+      <BaralhoGeral nome={nomeFiltro(escolhidasDisp, disponiveis)} materias={ativas.map((m) => ({ m, nome: infoMateria(m)?.nome || m, cartoes: ativosDe(m), flash: (e.materias[m] || estadoMateriaVazio()).flash }))}
+        aoComecar={() => comeca({ so: 'treino' })} aoEscolher={(m) => aplica([m])} />
+    </div></div>
+  );
   if (!total || i >= total) {
     const v = Object.values(rodada.res);
     const proxVolta = (() => {
@@ -149,8 +198,13 @@ export function FlashcardsGeral() {
       <div className="conteudo fcard-tela"><div className="fcard-col">
         {cab}
         <FimRodada itens={itens}>
-          <button type="button" className="btn" onClick={novaRodada}>Nova rodada</button>
-          <Link to="/" className="btn sec">Ir para o início</Link>
+          {uma ? (<>
+            <Link to={enderecoDe([uma])} state={{ volta: true }} className="btn">Voltar aos flashcards</Link>
+            <Link to={`/m/${uma}`} className="btn sec">Ir para {infoMateria(uma)?.nome}</Link>
+          </>) : (<>
+            <button type="button" className="btn" onClick={novaRodada}>Nova rodada</button>
+            <Link to="/" className="btn sec">Ir para o início</Link>
+          </>)}
         </FimRodada>
       </div></div>
     );
@@ -187,8 +241,8 @@ export function FlashcardsGeral() {
     <div className="conteudo fcard-tela"><div className="fcard-col" ref={col}>
       {cab}
       {c && mc ? (
-        <FlashcardView m={it.m} c={c} todos={todos} dic={mc.dic} proximos={fila.slice(i + 1, i + 4).map((x) => ({ m: x.m }))} resto={resto} semLinha
-          aoNotar={(n, origem) => { notaFlash(it.m, c.id, n, origem); avanca(n); }} />
+        <FlashcardView m={it.m} c={c} todos={todos} dic={mc.dic} proximos={fila.slice(i + 1, i + 4).map((x) => ({ m: x.m }))} resto={resto} semLinha treino={treino}
+          aoNotar={(n, origem) => { notaFlash(it.m, c.id, n, origem, treino); avanca(n); }} />
       ) : (
         <div className="vazio"><p>Este cartão não está mais disponível.</p><button type="button" className="btn sec" onClick={() => setRodada((r) => (r ? { ...r, i: r.i + 1 } : r))}>Pular</button></div>
       )}
@@ -196,9 +250,9 @@ export function FlashcardsGeral() {
           horizontal encostando na linha do pc no horizonte"); o próximo e o "+N" já são lidos dentro do cartão */}
       <p className="fcard-info fcard-pe num">
         <Icone nome="cartas" />
-        <span>Cartão <b>{i + 1}</b> de {total}</span>
+        <span>{treino && 'Treino extra · '}Cartão <b>{i + 1}</b> de {total}</span>
         <i className="fcard-prog" role="progressbar" aria-label="Progresso da rodada" aria-valuemin={0} aria-valuemax={total} aria-valuenow={i + 1}><i style={{ width: `${((i + 1) / total) * 100}%` }} /></i>
-        <i className="fcard-sep" aria-hidden>·</i><span>{nomeFiltro(escolhidasDisp, disponiveis)}</span>
+        <i className="fcard-sep" aria-hidden>·</i><span>{nomeFiltro(escolhidasDisp, disponiveis)}{pedido.mod && ` · ${mc?.modulos.find((x) => x.id === pedido.mod)?.nome || ''}`}</span>
         {prox && <span className="fcard-pe-prox" aria-hidden style={{ '--k': prox.paleta.principal } as CSSProperties}><i />Próximo: <b>{prox.nome}</b></span>}
         {resto > 0 && <span className="fcard-pe-mais" aria-hidden>+{resto} {resto === 1 ? 'cartão' : 'cartões'}</span>}
       </p>

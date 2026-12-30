@@ -5,8 +5,7 @@ import { materia as infoMateria } from '../dados/materias';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { cartoesAtivos } from '../logica/estatisticas';
 import { agendaDe, emDias, marcaFlash, marcaFlashTreino } from '../logica/revisao';
-import { propostaAtual } from '../logica/proposta';
-import { filaTreino, N_SESSAO_FLASH, vencidosENovos } from '../logica/sessaoFlash';
+import { N_SESSAO_FLASH, vencidosENovos } from '../logica/sessaoFlash';
 import { Carregando, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { BotaoTelaCheia } from '../ui/QuestaoCartao';
@@ -36,8 +35,6 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
 
   // a sessão é montada uma vez ao abrir: vencidos primeiro, depois novos. Ela fica guardada nesta visita (F5 volta ao
   // mesmo cartão, com as notas já dadas; revisão funcional de 15/12/2026); uma visita nova (Começar) monta outra
-  const treino = qs.get('so') === 'treino';
-  const daLista = `/m/${m}/flashcards${propostaAtual().treinar ? '?treinar=1' : ''}`;
   const loc = useLocation();
   const tipoNav = useNavigationType();
   const chaveSessao = `${m}|${loc.key}|${loc.search}`;
@@ -59,7 +56,6 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
     const est = pegaEstado().materias[m] || s;
     const daArea = mc.conteudo.areas.find((a) => a.id === qs.get('area'))?.mods;
     const base = ativos.filter((c) => (!qs.get('mod') || c.mod === qs.get('mod')) && (!daArea || daArea.includes(c.mod)));
-    if (treino && !um) { fila.push(...filaTreino(base, est.flash).slice(0, N_SESSAO).map((c) => c.id)); return fila; }
     const { venc, novos } = vencidosENovos(base, est.flash);
     // "Revisar agora" (so=venc): só os vencidos; os novos ficam para o "Começar" seguinte (antes vinham juntos até 20)
     const l = (um ? [um] : []).concat([...venc, ...(qs.get('so') === 'venc' ? [] : novos)].map((c) => c.id).filter((x) => x !== um)).slice(0, N_SESSAO);
@@ -98,14 +94,13 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
       {/* faixa de temas sempre no topo da matéria (CLAUDE.md; revisão de 19/11/2026, item 14) */}
       <FaixaTemas mc={mc} s={s} compacta />
       <BaralhoMateria m={m} cartoes={ativos} flash={s.flash} temas={mc.conteudo.modulos} voltando={tipoNav === 'POP' || !!(loc.state as { volta?: boolean } | null)?.volta} volta={voltaTxt(s)} ocultos={todos.filter((c) => s.flg[c.id]?.g === -1).length}
-        treinar={propostaAtual().treinar}
-        aoComecar={(t, so) => { const q = new URLSearchParams({ ...(t ? { mod: t } : {}), ...(so ? { so } : {}), ...(propostaAtual().treinar ? { treinar: '1' } : {}) }).toString(); nav(`/m/${m}/flashcards/sessao${q ? `?${q}` : ''}`); }} />
+        aoComecar={(t, soVenc) => { const q = new URLSearchParams({ ...(t ? { mod: t } : {}), ...(soVenc ? { so: 'venc' } : {}) }).toString(); nav(`/m/${m}/flashcards/sessao${q ? `?${q}` : ''}`); }} />
     </div>
   );
 
   const ids = montada;
   if (!ids.length) return (
-    <div className={`conteudo estreito m-${m}`}><div className="vazio"><h3>Nenhum cartão para agora</h3><p>{voltaTxt(pegaEstado().materias[m] || s)}</p><Link to={daLista} className="btn sec">Voltar</Link></div></div>
+    <div className={`conteudo estreito m-${m}`}><div className="vazio"><h3>Nenhum cartão para agora</h3><p>{voltaTxt(pegaEstado().materias[m] || s)}</p><Link to={`/m/${m}/flashcards`} className="btn sec">Voltar</Link></div></div>
   );
   const fim = i >= ids.length;
   if (fim) {
@@ -115,11 +110,11 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
     if (itens.length) return (
       <div className={`questao-tela m-${m}`}>
         <div className="q-barra">
-          <button className="q-volta" onClick={() => nav(daLista, { state: { volta: true } })} aria-label="Sair da sessão" title="Sair da sessão"><Icone nome="esquerda" /><span>Voltar</span></button>
+          <button className="q-volta" onClick={() => nav(`/m/${m}/flashcards`, { state: { volta: true } })} aria-label="Sair da sessão" title="Sair da sessão"><Icone nome="esquerda" /><span>Voltar</span></button>
           <div className="q-barq">
             <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
             <span className="n">{info.nome}</span>
-            <span className="t num"><b>{treino ? 'Treino extra' : 'Flashcards'}</b> · <b>{ids.length}</b> de {ids.length}</span>
+            <span className="t num"><b>Flashcards</b> · <b>{ids.length}</b> de {ids.length}</span>
             <span className="p" aria-hidden><i style={{ width: '100%' }} /></span>
           </div>
           <div className="q-progresso" aria-hidden>{ids.map((x) => <i key={x} className={(res[x] ? (res[x] === 'a' ? 'ok' : res[x] === 'q' ? 'qs' : 'err') : '')} />)}</div>
@@ -128,7 +123,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
         <div className="q-corpo">
           <FimRodada titulo="Sessão concluída" itens={itens}>
             <Link to={`/m/${m}`} className="btn">Ir para {info.nome}</Link>
-            <Link to={daLista} state={{ volta: true }} className="btn sec">Voltar aos flashcards</Link>
+            <Link to={`/m/${m}/flashcards`} state={{ volta: true }} className="btn sec">Voltar aos flashcards</Link>
           </FimRodada>
         </div>
       </div>
@@ -143,7 +138,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
             <div className="er"><b className="num">{v.filter((x) => x === 'e').length}</b><span>Errei</span></div>
           </div>
           <p className="miolo">Os cartões que você errou voltam ainda hoje; os demais, na data marcada.</p>
-          <div className="fc-acoes"><Link to={daLista} className="btn sec">Voltar aos flashcards</Link><Link to={`/m/${m}`} className="btn">Ir para {info.nome}</Link></div>
+          <div className="fc-acoes"><Link to={`/m/${m}/flashcards`} className="btn sec">Voltar aos flashcards</Link><Link to={`/m/${m}`} className="btn">Ir para {info.nome}</Link></div>
         </div>
       </div>
     );
@@ -152,19 +147,19 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
   return (
     <div className={`questao-tela m-${m}`}>
       <div className="q-barra">
-        <button className="q-volta" onClick={() => nav(daLista, { state: { volta: true } })} aria-label="Sair da sessão" title="Sair da sessão"><Icone nome="esquerda" /><span>Voltar</span></button>
+        <button className="q-volta" onClick={() => nav(`/m/${m}/flashcards`, { state: { volta: true } })} aria-label="Sair da sessão" title="Sair da sessão"><Icone nome="esquerda" /><span>Voltar</span></button>
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
           <span className="n">{info.nome}</span>
-          <span className="t num"><b>{treino ? 'Treino extra' : 'Flashcards'}</b> · <b>{i + 1}</b> de {ids.length}</span>
+          <span className="t num"><b>Flashcards</b> · <b>{i + 1}</b> de {ids.length}</span>
           <span className="p" aria-hidden><i style={{ width: `${((i + 1) / ids.length) * 100}%` }} /></span>
         </div>
         <div className="q-progresso" aria-hidden>{ids.map((x, k) => <i key={x} className={(k === i ? 'atual ' : '') + (res[x] ? (res[x] === 'a' ? 'ok' : res[x] === 'q' ? 'qs' : 'err') : '')} />)}</div>
         <BotaoTelaCheia />
       </div>
       <div className="q-corpo">
-        {c && <FlashcardView m={m} c={c} todos={todos} dic={mc.conteudo.dic} proximos={ids.slice(i + 1, i + 4).map(() => ({ m }))} resto={Math.max(0, ids.length - i - 2)} treino={treino}
-          aoNotar={(n, origem) => { notaFlash(m, c.id, n, origem, treino); setRes((r) => ({ ...r, [c.id]: n })); setI((k) => k + 1); }} />}
+        {c && <FlashcardView m={m} c={c} todos={todos} dic={mc.conteudo.dic} proximos={ids.slice(i + 1, i + 4).map(() => ({ m }))} resto={Math.max(0, ids.length - i - 2)}
+          aoNotar={(n, origem) => { notaFlash(m, c.id, n, origem); setRes((r) => ({ ...r, [c.id]: n })); setI((k) => k + 1); }} />}
       </div>
     </div>
   );

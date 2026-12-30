@@ -11,7 +11,7 @@ import type { Flashcard, MateriaId } from '../dados/tipos';
 import type { FlashRec } from '../estado/tipos';
 import { corSuave, principalSuave } from '../logica/corCartao';
 import { emDias } from '../logica/revisao';
-import { resumoBaralho, type ResumoBaralho } from '../logica/sessaoFlash';
+import { montaTreinoFlash, resumoBaralho, type ResumoBaralho } from '../logica/sessaoFlash';
 
 /* A tela Flashcards de uma matéria (aprovada pelo dono em 30/12/2026, flash-baralho): em vez do
    painel com números e duas listas de filtro, o baralho da matéria. Em cima, a capa: o flashcard aprovado, com as cartas
@@ -85,8 +85,31 @@ function esqueceVolta() { try { sessionStorage.removeItem(CHAVE_VOLTA); } catch 
 /** quantas cartas aparecem atrás da primeira no montinho do tema */
 const atras = (n: number) => (n <= 1 ? 0 : n <= 3 ? 1 : n <= 7 ? 2 : 3);
 
-export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, voltando, treinar = false, aoComecar }: {
-  m: MateriaId; /** os cartões que o aluno não tirou */ cartoes: Flashcard[]; flash: Record<string, FlashRec | undefined>; temas: Tema[];
+/** as duas cores do baralho e a cor do texto da matéria (na aba Flashcards a tela não é da matéria) */
+const daCor = (m: MateriaId) => ({ className: `bar-cor m-${m}`, style: cores(m) });
+
+/** o fio creme em volta dos desenhos no tema escuro */
+function Fio() {
+  return (
+    <svg className="ffim-fio" aria-hidden focusable="false">
+      <filter id="bar-fio" x="-6%" y="-6%" width="112%" height="112%" colorInterpolationFilters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation={0.5} result="s" />
+        <feComponentTransfer in="s" result="a"><feFuncA type="table" tableValues="0 .75 1 1 1" /></feComponentTransfer>
+        <feMorphology in="a" operator="dilate" radius={0.9} result="d" />
+        <feComponentTransfer in="SourceAlpha" result="t"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1 1 1" /></feComponentTransfer>
+        {/* alisado por fora: sem isso o fio sai picotado neste tamanho */}
+        <feGaussianBlur in="d" stdDeviation={0.3} result="d2" />
+        <feComposite in="d2" in2="t" operator="out" result="anel" />
+        <feFlood floodColor="#FCFAF5" floodOpacity={0.82} result="cor" />
+        <feComposite in="cor" in2="anel" operator="in" result="fio" />
+        <feMerge><feMergeNode in="fio" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    </svg>
+  );
+}
+
+export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, voltando, treinar = false, aba = false, aoComecar }: {
+  m: MateriaId; /** na aba Flashcards: a capa leva o nome da matéria, porque o título da tela já é Flashcards */ aba?: boolean; /** os cartões que o aluno não tirou */ cartoes: Flashcard[]; flash: Record<string, FlashRec | undefined>; temas: Tema[];
   /** "O próximo cartão que você já viu volta amanhã." */ volta: string; ocultos: number; /** o aluno está saindo de uma sessão (Voltar da tela ou do navegador) */ voltando: boolean;
   /** começa a sessão (do tema, ou da matéria toda); so: só os que estão para rever, ou o treino extra */ aoComecar: (mod: string, so: So) => void;
   /** com tudo em dia, a capa e os temas oferecem o treino extra (proposta de 30/12/2026) */ treinar?: boolean;
@@ -108,7 +131,7 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
       const k = montes.findIndex((x) => x.dataset.mod === de.mod);
       // o tema que ficou em dia não recebe foco: vai para o próximo que tem cartão; sem nenhum, para o título
       const alvo = de.mod ? [...montes.slice(k), ...montes.slice(0, Math.max(0, k))].find((x) => !x.disabled) : raiz.current?.querySelector<HTMLElement>('.bar-comecar');
-      (alvo || raiz.current?.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
+      (alvo || raiz.current?.querySelector<HTMLElement>('#bar-tit'))?.focus({ preventScroll: true });
     }, 80);
     return () => clearTimeout(t);
   }, [m]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -118,21 +141,8 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
   const abre = n > 0 || extra;
   const comecaTudo = () => { if (abre) comeca(raiz.current?.querySelector<HTMLElement>('.bar-capa') || null, '', soDe(tudo)); };
   return (
-    <div className="bar" style={estilo} ref={raiz}>
-      <svg className="ffim-fio" aria-hidden focusable="false">
-        <filter id="bar-fio" x="-6%" y="-6%" width="112%" height="112%" colorInterpolationFilters="sRGB">
-          <feGaussianBlur in="SourceAlpha" stdDeviation={0.5} result="s" />
-          <feComponentTransfer in="s" result="a"><feFuncA type="table" tableValues="0 .75 1 1 1" /></feComponentTransfer>
-          <feMorphology in="a" operator="dilate" radius={0.9} result="d" />
-          <feComponentTransfer in="SourceAlpha" result="t"><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1 1 1" /></feComponentTransfer>
-          {/* alisado por fora: sem isso o fio sai picotado neste tamanho */}
-          <feGaussianBlur in="d" stdDeviation={0.3} result="d2" />
-          <feComposite in="d2" in2="t" operator="out" result="anel" />
-          <feFlood floodColor="#FCFAF5" floodOpacity={0.82} result="cor" />
-          <feComposite in="cor" in2="anel" operator="in" result="fio" />
-          <feMerge><feMergeNode in="fio" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-      </svg>
+    <div className={'bar' + (aba ? ` bar-aba m-${m}` : '')} style={estilo} ref={raiz}>
+      <Fio />
 
       <section className="bar-mesa" aria-labelledby="bar-tit">
         {[3, 2, 1].map((k) => <i key={k} className={`bar-lq bar-lq-${k}`} aria-hidden />)}
@@ -140,7 +150,7 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
         <div className={'bar-capa' + (abre ? ' bar-viva' : '')} onClick={comecaTudo}>
           <DesCapa m={m} c={tudo.primeiro} />
           <div className="bar-lado">
-            <h1 id="bar-tit" tabIndex={-1}>Flashcards</h1>
+            {aba ? <h2 id="bar-tit" className="bar-nome" tabIndex={-1}>{(infoMateria(m) || MATERIAS[0]).nome}</h2> : <h1 id="bar-tit" tabIndex={-1}>Flashcards</h1>}
             {n ? (
               <p className="bar-num"><b className="num">{tudo.venc || tudo.novos}</b><span>{tudo.venc
                 ? <>{tudo.venc === 1 ? 'cartão' : 'cartões'} para<br />rever hoje</>
@@ -174,7 +184,7 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, volta
   );
 }
 
-function Monte({ m, nome, mod, r, i, volta, treinar, aoComecar }: { m: MateriaId; nome: string; mod: string; r: ResumoBaralho<Flashcard>; i: number; /** com tudo em dia: quando volta o próximo */ volta?: number; treinar: boolean; aoComecar: (carta: HTMLElement | null) => void }) {
+function Monte({ m, nome, mod, r, i, volta, treinar, convite = 'Treinar mesmo assim', aoComecar }: { m: MateriaId; nome: string; mod: string; r: ResumoBaralho<Flashcard>; i: number; /** com tudo em dia: quando volta o próximo */ volta?: number; treinar: boolean; /** o que aparece no lugar da data, com o mouse ou o foco */ convite?: string; aoComecar: (carta: HTMLElement | null) => void }) {
   const treino = treinar && !r.sessao;
   const estado = r.venc ? `${r.venc} para rever` : r.novos ? plural(r.novos, 'novo', 'novos') : volta ? `volta ${emDias(volta)}` : 'em dia';
   return (
@@ -185,7 +195,52 @@ function Monte({ m, nome, mod, r, i, volta, treinar, aoComecar }: { m: MateriaId
       </span>
       <i className="bar-fios" aria-hidden><i style={{ width: `${(r.firmes / r.total) * 100}%` }} /></i>
       <b>{nomeInteiro(nome)}</b>
-      <small className="num"><span className={r.sessao ? undefined : 'sr'}>{plural(r.total, 'cartão', 'cartões')}</span><span className="bar-est">{r.sessao ? null : <Icone nome="check" tam={14} />}{estado}</span>{treino && <span className="bar-est bar-vai-treinar">Treinar mesmo assim</span>}<span className="sr">{r.firmes} na memória</span></small>
+      <small className="num"><span className={r.sessao ? undefined : 'sr'}>{plural(r.total, 'cartão', 'cartões')}</span><span className="bar-est">{r.sessao ? null : <Icone nome="check" tam={14} />}{estado}</span>{treino && <span className="bar-est bar-vai-treinar">{convite}</span>}<span className="sr">{r.firmes} na memória</span></small>
     </button>
+  );
+}
+
+export type MateriaBaralho = { m: MateriaId; nome: string; cartoes: Flashcard[]; flash: Record<string, FlashRec | undefined> };
+/** A aba Flashcards com todas as matérias em dia: a mesma capa, com o treino extra, e um montinho por matéria, cada um na
+ *  cor dela; clicar abre o baralho da matéria, com os temas. */
+export function BaralhoGeral({ nome, materias, aoComecar, aoEscolher }: { /** "Todas as matérias", "Biologia e Química" */ nome: string; materias: MateriaBaralho[]; aoComecar: () => void; aoEscolher: (m: MateriaId) => void }) {
+  const montes = useMemo(() => materias.map((x) => ({ x, r: resumoBaralho(x.cartoes, x.flash, undefined, undefined, true) })).filter((y) => y.r.total), [materias]);
+  const abre = useMemo(() => {
+    const id = montaTreinoFlash(materias, 1)[0];
+    const x = id && materias.find((y) => y.m === id.m);
+    return x ? { m: x.m, c: x.cartoes.find((c) => c.id === id.id) } : null;
+  }, [materias]);
+  const raiz = useRef<HTMLDivElement>(null);
+  if (!abre) return null;
+  const datas = montes.flatMap((y) => (y.r.volta ? [y.r.volta] : []));
+  const firmes = montes.reduce((a, y) => a + y.r.firmes, 0), total = montes.reduce((a, y) => a + y.r.total, 0);
+  const comeca = () => comecaCom(raiz.current?.querySelector<HTMLElement>('.bar-capa') || null, aoComecar);
+  const cor = daCor(abre.m);
+  return (
+    <div className="bar bar-aba" ref={raiz}>
+      <Fio />
+      <section className={`bar-mesa ${cor.className}`} style={cor.style} aria-labelledby="bar-tit">
+        {[3, 2, 1].map((k) => <i key={k} className={`bar-lq bar-lq-${k}`} aria-hidden />)}
+        <div className="bar-capa bar-viva" onClick={comeca}>
+          <DesCapa m={abre.m} c={abre.c} />
+          <div className="bar-lado">
+            <h2 id="bar-tit" className="bar-nome" tabIndex={-1}>{nome}</h2>
+            <p className="bar-dia">Tudo em dia</p>
+            <div className="bar-acoes">
+              <button type="button" className="btn bar-comecar bar-treinar" onClick={(e) => { e.stopPropagation(); comeca(); }}><Icone nome="cartas" />Treinar mesmo assim</button>
+              {datas.length > 0 && <p className="bar-det num">O próximo cartão volta {emDias(Math.min(...datas))}.<br />Só o que você errar volta antes.</p>}
+            </div>
+          </div>
+        </div>
+      </section>
+      {montes.length > 1 && (
+        <section className="bar-temas" aria-labelledby="bar-tem">
+          <div className="bar-cab"><h2 id="bar-tem">Matérias</h2><span className="bar-legenda num"><i className="bar-fios" aria-hidden><i style={{ width: `${(firmes / total) * 100}%` }} /></i>{firmes} de {total} na memória</span></div>
+          <ul style={{ '--cols': colunasBaralho(montes.length) } as CSSProperties}>
+            {montes.map(({ x, r }, i) => { const k = daCor(x.m); return <li key={x.m} className={k.className} style={k.style}><Monte m={x.m} nome={x.nome} r={r} i={i} mod={x.m} volta={r.volta} treinar convite="Ver os temas" aoComecar={() => aoEscolher(x.m)} /></li>; })}
+          </ul>
+        </section>
+      )}
+    </div>
   );
 }

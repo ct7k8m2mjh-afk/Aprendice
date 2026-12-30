@@ -55,6 +55,36 @@ export function filaTreino<T extends Pick<Flashcard, 'id'>>(cartoes: T[], flash:
   });
 }
 
+/** O treino extra de várias matérias: a fila de cada uma, uma matéria de cada vez, começando pela que tem o cartão que volta
+ *  antes, para a rodada misturar as matérias. */
+export function montaTreinoFlash(materias: { m: MateriaId; cartoes: Pick<Flashcard, 'id'>[]; flash: Record<string, FlashRec | undefined> }[], n = N_SESSAO_FLASH, agora = Date.now()): ItemRodada[] {
+  const flash = Object.assign({}, ...materias.map((x) => x.flash)) as Record<string, FlashRec | undefined>;
+  const filas = materias.map((x) => filaTreino(x.cartoes.map((c) => ({ m: x.m, id: c.id })), x.flash, agora)).filter((l) => l.length);
+  const ordem = filaTreino(filas.map((l) => l[0]), flash, agora).map((x) => filas.find((l) => l[0] === x)!);
+  const out: ItemRodada[] = [];
+  for (let k = 0; out.length < n && ordem.some((l) => k < l.length); k++) for (const l of ordem) if (k < l.length && out.length < n) out.push(l[k]);
+  return out;
+}
+
+/** O que a sessão de uma matéria pede: so = só os vencidos, os vencidos e os novos, ou o treino extra; mod = um tema; c = um
+ *  cartão que abre a sessão (busca). */
+export interface PedidoFlash { so: '' | 'venc' | 'novos' | 'treino'; mod: string; c: string }
+/** Os cartões da sessão de uma matéria, na ordem. */
+export function montaSessaoMateria(cartoes: Pick<Flashcard, 'id' | 'peso' | 'mod'>[], flash: Record<string, FlashRec | undefined>, { so, mod, c }: PedidoFlash, n = N_SESSAO_FLASH, agora = Date.now()): string[] {
+  const base = mod ? cartoes.filter((x) => x.mod === mod) : cartoes;
+  const { venc, novos } = vencidosENovos(base, flash, agora);
+  const fila = so === 'treino' ? filaTreino(base, flash, agora) : [...venc, ...(so === 'venc' ? [] : novos)];
+  return [...(c ? [c] : []), ...fila.map((x) => x.id).filter((x) => x !== c)].slice(0, n);
+}
+
+/** O endereço, na aba Flashcards, das telas antigas de dentro da matéria (/m/bio/flashcards e a sessão dela). */
+export function enderecoAba(m: string, sessao = false, busca = ''): string {
+  const de = new URLSearchParams(busca), q = new URLSearchParams({ m });
+  for (const k of ['mod', 'c']) if (de.get(k)) q.set(k, de.get(k)!);
+  if (sessao) q.set('so', ['venc', 'treino'].includes(de.get('so') || '') ? de.get('so')! : 'novos');
+  return '/flashcards?' + q.toString();
+}
+
 export interface ResumoBaralho<T> { total: number; venc: number; novos: number; /** na memória: 2 acertos espaçados ou mais e fora da hora de rever */ firmes: number; /** quantos entram na próxima sessão */ sessao: number; /** o cartão que abre a sessão */ primeiro?: T; /** quando volta o próximo cartão já visto */ volta?: number }
 /** O baralho de uma matéria ou de um tema: quantos estão para rever, quantos são novos, quantos já estão na memória, e o
  *  cartão que abre a próxima sessão, pela mesma regra dela: só os vencidos, se houver; senão, os novos. Com tudo em dia,
