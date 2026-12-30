@@ -10,7 +10,7 @@ dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
 Escopo (coordenação, 03/12): esta sessão (SR-3) fica só com Português até o fim; História passou para a SR-7 e Inglês
 para a SR-8.
 
-CONTINUAR DE (30/12): P01.1 concluído; P01.2 lotes 1–57 gravados (45–57 com auditor); conversão ao modelo concluída (`modelo` diz "nada a
+CONTINUAR DE (30/12): P01.1 concluído; P01.2 lotes 1–58 gravados (45–58 com auditor); conversão ao modelo concluída (`modelo` diz "nada a
 converter"). Lotes 45–48 remontados em 30/12 (o disco da sessão se perdeu antes de gravá-los). Fluxo de 30/12: professor +
 leigo (sonnet) → professor2 só com risco → corretor → AUDITOR (`sr3.py auditor <lote>`, confere as questões inteiras e
 confirma na web 3–4 fatos) → conferência só do que o auditor mudou → `final`/`aplica`/`registra` → commit → leigo novo nas
@@ -143,6 +143,8 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.2 (lote 54, fluxo de 30/12, com auditor) | 15 | 12 | 3 (passaram na 2ª tentativa; P4d921ea9 anulada) | 1 |
 | P01.2 (lote 55, fluxo de 30/12, com auditor) | 15 | 12 | 3 (P0bb5f278 e P23221f2e passaram na 2ª; P3ed58df5 anulada) | 1 |
 | P01.2 (lote 56, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 57, fluxo de 30/12, com auditor) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 58, fluxo de 30/12, com auditor) | 15 | 15 | 0 | 0 |
 
 ## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
 
@@ -196,3 +198,4 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - P6b71b6f7 (UVA 2025.1 q2, A) e P6ca850ea (Unicentro 2026 q1, C): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); em P6ca850ea a III fala em "inclusão digital", que o texto só cita no último parágrafo; a resolução explica a leitura da banca.
 - P9efb2f59 (UFT 2024/2 q12, D), Pa04f1e0d (UFSM 2024 q115, D), Pe5678a5c (UNIRG 2024/1 q14, B) e P3dcf698d (Fatec 2025/1 q25, A): os dois professores chegaram à oficial (SR-3, 30/12); em P9efb2f59 a A ("campo de fartura") também força o poema, e em Pa04f1e0d a 1ª afirmativa é discutível; a resolução explica a leitura da banca.
 - P6fc623d9 (PUC Minas q2, D) e Paf8093b5 (PUC Minas q9, D): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); a resolução explica a leitura da banca.
+- Pd2b080d9 (Unitins q33, B), Pf0dda522 (Unitins q39, D) e P1c5b534d (PUC Minas q8, A): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); em Pf0dda522 a IV fala de "sobrenome dos seus ancestrais africanos", que o texto não traz; a resolução explica a leitura da banca. P1c5b534d não é texto-base-d12: o print traz o artigo citado.
