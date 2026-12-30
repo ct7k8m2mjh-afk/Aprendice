@@ -1,22 +1,17 @@
-import type { Flashcard, Modulo } from '../dados/tipos';
+import { DESENHOS_2D } from '../dados/ilustracoesFlash';
+import type { Flashcard } from '../dados/tipos';
 
-/** maior pergunta que cabe em três linhas no cartão pequeno do botão de Flashcards */
-export const MAX_PREVIA = 72;
-/** maior nome de tema que cabe numa linha do cartão pequeno */
-export const MAX_TEMA = 26;
+/** maior pergunta que ainda dá para ler no cartão encolhido do botão de Flashcards (até quatro linhas, na letra grande) */
+export const MAX_PREVIA = 64;
 
-/** Os cartões que passam dentro do botão de Flashcards da matéria: 4 perguntas curtas e sem figura, uma por tema enquanto
- *  houver temas, trocando a cada dia. Com menos de 4 cartões curtos, eles se repetem; sem nenhum, a lista vem vazia. */
-export function previasFlash(flash: Flashcard[], modulos: Pick<Modulo, 'id' | 'nome'>[], dia = Math.floor(Date.now() / 864e5)): { c: Flashcard; tema: string }[] {
-  const nomeTema = new Map(modulos.map((x) => [x.id, x.nome]));
-  let curtos = flash.filter((c) => !c.img && c.frente.length <= MAX_PREVIA);
-  if (!curtos.length) return [];
-  // nome de tema comprido não cabe na linha do cartão pequeno: fica de fora enquanto sobrarem 4 cartões
-  const nomeCabe = curtos.filter((c) => (nomeTema.get(c.mod) || '').length <= MAX_TEMA);
-  if (nomeCabe.length >= 4) curtos = nomeCabe;
+/** Os cartões que passam dentro do botão de Flashcards da matéria: perguntas curtas, com o desenho pronto e sem figura, uma
+ *  por tema enquanto houver temas, trocando a cada dia. Matéria sem desenho pronto: as perguntas curtas, sem desenho, como
+ *  na aba. Com menos cartões do que o pedido, vêm os que há; sem nenhum, a lista vem vazia. */
+export function previasFlash(flash: Flashcard[], n = 5, dia = Math.floor(Date.now() / 864e5), comDesenho: (id: string) => boolean = (id) => !!DESENHOS_2D[id]): Flashcard[] {
+  const curtos = flash.filter((c) => !c.img && c.frente.length <= MAX_PREVIA);
+  const l = curtos.some((c) => comDesenho(c.id)) ? curtos.filter((c) => comDesenho(c.id)) : curtos;
   const umPorTema: Flashcard[] = [], resto: Flashcard[] = [], vistos = new Set<string>();
-  for (const c of curtos) { if (vistos.has(c.mod)) resto.push(c); else { vistos.add(c.mod); umPorTema.push(c); } }
-  const gira = <T,>(l: T[], n: number) => (l.length ? l.slice(n % l.length).concat(l.slice(0, n % l.length)) : l);
-  const fila = gira(umPorTema, dia).concat(gira(resto, dia));
-  return [0, 1, 2, 3].map((i) => fila[i % fila.length]).map((c) => ({ c, tema: nomeTema.get(c.mod) || '' }));
+  for (const c of l) { if (vistos.has(c.mod)) resto.push(c); else { vistos.add(c.mod); umPorTema.push(c); } }
+  const gira = <T,>(x: T[]) => (x.length ? x.slice(dia % x.length).concat(x.slice(0, dia % x.length)) : x);
+  return gira(umPorTema).concat(gira(resto)).slice(0, n);
 }

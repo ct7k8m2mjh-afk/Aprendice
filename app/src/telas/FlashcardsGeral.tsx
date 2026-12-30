@@ -1,34 +1,33 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
 import { EH_PREVIA, MATERIAS_COM_CONTEUDO, useConteudoMaterias } from '../dados/conteudo';
 import { MATERIAS_MENU, materia as infoMateria } from '../dados/materias';
 import type { Flashcard, MateriaId } from '../dados/tipos';
 import { estadoMateriaVazio } from '../estado/tipos';
 import { pegaEstado, useEstado } from '../estado/loja';
-import { minutosFlash, montaRodadaFlash, N_SESSAO_FLASH, paraHoje, type ItemRodada } from '../logica/sessaoFlash';
+import { minutosFlash, montaRodadaFlash, N_SESSAO_FLASH, paraHoje, comRodada, lidasRodadas, retomaRodada, type ItemRodada, type RodadaGuardada } from '../logica/sessaoFlash';
 import { emDias } from '../logica/revisao';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { FlashcardView, type Nota } from '../ui/Cartoes';
 import { FimRodada, type ItemFim } from '../ui/FimRodada';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
-import { notaFlash } from './Flashcards';
+import { notaFlash } from '../estado/notaFlash';
 import { alterna, ehTodas, marcadasIniciais, mudouEscolha, naOrdem } from '../logica/menuMaterias';
 
 /**
  * Aba Flashcards (cartão aprovado pelo dono em 16/12/2026, modelo "Camadas"): abre direto no cartão, com os cartões
- * vencidos e novos de todas as matérias (ou das escolhidas em "Escolha sua matéria"), na mesma agenda da sessão por
- * matéria. Em cima: o título, "Escolha sua matéria" (com destaque calmo só na primeira visita) e a tela cheia; no pé da
- * janela, encostada na borda de baixo, a barra com o progresso, o próximo e "+N cartões" (dono, 22/12/2026).
+ * vencidos e novos de todas as matérias (ou das escolhidas em "Escolha sua matéria"). É o único lugar em que o aluno
+ * estuda flashcards (dono, 30/12/2026): o botão da matéria abre a aba já nela (?m=bio) e a busca, num cartão (&c=).
+ * Em cima: o título, "Escolha sua matéria" (com destaque calmo só na primeira visita) e a tela cheia; no pé da janela,
+ * encostada na borda de baixo, a barra com o progresso, o próximo e "+N cartões" (dono, 22/12/2026).
  */
 
-type Rodada = { k: string; fila: ItemRodada[]; i: number; res: Record<string, Nota> };
+type Rodada = RodadaGuardada<Nota>;
 const CHAVE_RODADA = 'ap-flash-rodada';
 const CHAVE_VISTO = 'ap-flash-escolha-vista';
-function leRodada(k: string): Rodada | null {
-  try { const x = JSON.parse(sessionStorage.getItem(CHAVE_RODADA) || 'null'); return x && x.k === k && Array.isArray(x.fila) ? x : null; } catch { return null; }
-}
-function gravaRodada(r: Rodada) { try { sessionStorage.setItem(CHAVE_RODADA, JSON.stringify(r)); } catch { /* sem armazenamento */ } }
+function leRodadas(): Rodada[] { try { return lidasRodadas<Nota>(sessionStorage.getItem(CHAVE_RODADA)); } catch { return []; } }
+function gravaRodada(r: Rodada) { try { sessionStorage.setItem(CHAVE_RODADA, JSON.stringify(comRodada(leRodadas(), r))); } catch { /* sem armazenamento */ } }
 function jaViuEscolha() { try { return localStorage.getItem(CHAVE_VISTO) === '1'; } catch { return true; } }
 function marcaViuEscolha() { try { localStorage.setItem(CHAVE_VISTO, '1'); } catch { /* sem armazenamento */ } }
 
@@ -42,12 +41,15 @@ function nomeFiltro(ids: MateriaId[], todas: MateriaId[]): string {
 export function FlashcardsGeral() {
   useTitulo('Flashcards');
   const e = useEstado();
-  const conteudos = useConteudoMaterias();
   const [qs, setQs] = useSearchParams();
   const escolhidas = useMemo(() => {
     const l = (qs.get('m') || '').split(',').filter((m): m is MateriaId => MATERIAS_COM_CONTEUDO.includes(m as MateriaId));
     return l.length ? MATERIAS_COM_CONTEUDO.filter((m) => l.includes(m)) : [];
   }, [qs]);
+  // com a matéria escolhida, o cartão abre assim que os dela chegam, sem esperar as nove; as outras servem ao seletor
+  const nove = useConteudoMaterias();
+  const daEscolha = useConteudoMaterias(escolhidas.length ? escolhidas : undefined);
+  const conteudos = nove || (escolhidas.length ? daEscolha : null);
 
   // os cartões de cada matéria que o aluno não tirou ("Curtiu? Não" tira o cartão das próximas sessões)
   const cartoesDe = useMemo(() => {
@@ -60,27 +62,34 @@ export function FlashcardsGeral() {
     return out;
   }, [conteudos]);
   // só as matérias que já têm cartões (as que ainda não têm o conjunto de uma palavra ficam fora: dados/conteudo.ts)
-  const disponiveis = useMemo(() => (conteudos ? MATERIAS_COM_CONTEUDO.filter((m) => (cartoesDe[m] || []).length) : MATERIAS_COM_CONTEUDO), [conteudos, cartoesDe]);
+  const disponiveis = useMemo(() => (nove ? MATERIAS_COM_CONTEUDO.filter((m) => (cartoesDe[m] || []).length) : MATERIAS_COM_CONTEUDO), [nove, cartoesDe]);
   const escolhidasDisp = escolhidas.filter((m) => disponiveis.includes(m));
   const ativas = escolhidasDisp.length ? escolhidasDisp : disponiveis;
-  const chave = ativas.join(',');
+  // o cartão que a busca pediu abre a rodada, mesmo fora da hora de rever (link com cartão que não existe: rodada normal)
+  const pedido = (() => { const c = qs.get('c'), m = c && conteudos ? ativas.find((x) => (cartoesDe[x] || []).some((k) => k.id === c)) : undefined; return m ? { m, id: c! } : null; })();
+  const visita = useLocation().key;
+  const chave = ativas.join(',') + (pedido ? `|${pedido.id}|${visita}` : '');
+  const recarregou = useNavigationType() === 'POP';
   const ativosDe = (m: MateriaId) => (cartoesDe[m] || []).filter((c) => (pegaEstado().materias[m] || estadoMateriaVazio()).flg[c.id]?.g !== -1);
 
   // a rodada é montada ao abrir (e ao trocar as matérias) e fica guardada na visita: F5 volta ao mesmo cartão
   const [rodada, setRodada] = useState<Rodada | null>(null);
-  useEffect(() => {
+  const montaFila = (comPedido = false): ItemRodada[] => {
+    const l = montaRodadaFlash(ativas.map((m) => ({ m, cartoes: ativosDe(m), flash: (pegaEstado().materias[m] || estadoMateriaVazio()).flash })), N_SESSAO_FLASH);
+    return comPedido && pedido ? [pedido, ...l.filter((x) => x.id !== pedido.id)].slice(0, N_SESSAO_FLASH) : l;
+  };
+  // antes de pintar: com os cartões já baixados, a aba abre direto no cartão, sem um quadro de "Carregando"
+  useLayoutEffect(() => {
     if (!conteudos) return;
     setRodada((r) => {
       if (r && r.k === chave) return r;
-      const salva = leRodada(chave);
-      if (salva) return salva;
-      const fila = montaRodadaFlash(ativas.map((m) => ({ m, cartoes: ativosDe(m), flash: (pegaEstado().materias[m] || estadoMateriaVazio()).flash })), N_SESSAO_FLASH);
-      return { k: chave, fila, i: 0, res: {} };
+      return retomaRodada(leRodadas(), chave, recarregou) || { k: chave, fila: montaFila(true), i: 0, res: {} };
     });
   }, [conteudos, chave]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (rodada) gravaRodada(rodada); }, [rodada]);
 
-  const [primeira, setPrimeira] = useState(() => !jaViuEscolha());
+  // a dica de escolher a matéria não aparece para quem já chegou com ela escolhida (o botão da matéria, a busca)
+  const [primeira, setPrimeira] = useState(() => !jaViuEscolha() && !qs.get('m'));
   const entendi = () => { setPrimeira(false); marcaViuEscolha(); };
   const [menu, setMenu] = useState(false);
   const telaCheia = useTelaCheia();
@@ -93,18 +102,19 @@ export function FlashcardsGeral() {
     return () => removeEventListener('resize', mede);
   });
 
-  const novaRodada = () => {
-    try { sessionStorage.removeItem(CHAVE_RODADA); } catch { /* sem armazenamento */ }
-    const fila = montaRodadaFlash(ativas.map((m) => ({ m, cartoes: ativosDe(m), flash: (pegaEstado().materias[m] || estadoMateriaVazio()).flash })), N_SESSAO_FLASH);
-    setRodada({ k: chave, fila, i: 0, res: {} });
-  };
+  const novaRodada = () => setRodada({ k: chave, fila: montaFila(), i: 0, res: {} });
   const aplica = (l: MateriaId[]) => {
+    setMenu(false);
+    // a mesma escolha de agora: a rodada continua (antes, "Todas as matérias" com todas já escolhidas ficava carregando)
+    const nova = l.length ? disponiveis.filter((m) => l.includes(m)) : disponiveis;
+    if (nova.join(',') === ativas.join(',')) return;
     const n = new URLSearchParams(qs);
+    n.delete('c');
     if (!l.length || l.length === disponiveis.length) n.delete('m'); else n.set('m', l.join(','));
-    try { sessionStorage.removeItem(CHAVE_RODADA); } catch { /* sem armazenamento */ }
+    // escolher no seletor começa uma rodada nova daquelas matérias
+    try { sessionStorage.setItem(CHAVE_RODADA, JSON.stringify(leRodadas().filter((r) => r.k !== nova.join(',')))); } catch { /* sem armazenamento */ }
     setRodada(null);
     setQs(n, { replace: true });
-    setMenu(false);
   };
 
   const cab = (
@@ -123,7 +133,7 @@ export function FlashcardsGeral() {
               <button type="button" className="fcard-entendi" onClick={entendi}>Entendi</button>
             </div>
           )}
-          {menu && conteudos && <MenuMaterias habilitadas={disponiveis} inicial={escolhidasDisp} contagem={(m) => paraHoje(ativosDe(m), (e.materias[m] || estadoMateriaVazio()).flash)} aoAplicar={aplica} aoFechar={() => setMenu(false)} />}
+          {menu && nove && <MenuMaterias habilitadas={disponiveis} inicial={escolhidasDisp} contagem={(m) => paraHoje(ativosDe(m), (e.materias[m] || estadoMateriaVazio()).flash)} aoAplicar={aplica} aoFechar={() => setMenu(false)} />}
         </div>
         <button type="button" className="fcard-tc" onClick={() => defineTelaCheia(!telaCheia)} aria-pressed={telaCheia} aria-label={telaCheia ? 'Sair da tela cheia' : 'Tela cheia'} title={telaCheia ? 'Sair da tela cheia (Esc)' : 'Tela cheia'}>
           <Icone nome={telaCheia ? 'sair' : 'tela'} />
@@ -134,6 +144,12 @@ export function FlashcardsGeral() {
 
   // uma coluna só dentro da .conteudo: o cabeçalho, a faixa e o cartão ficam nas medidas do cartão aprovado (a grade do
   // caderno só alinha o topo da coluna; ui/gradeTexto.ts)
+  // a matéria pedida não abriu (rede): nunca os cartões das outras no lugar dela
+  if (conteudos && escolhidas.length > 0 && !escolhidas.some((m) => (cartoesDe[m] || []).length)) return (
+    <div className="conteudo fcard-tela"><div className="fcard-col">{cab}
+      <div className="vazio"><p>Não foi possível abrir os flashcards de {nomeFiltro(escolhidas, MATERIAS_COM_CONTEUDO)}.</p><button type="button" className="btn sec" onClick={() => location.reload()}>Tentar de novo</button></div>
+    </div></div>
+  );
   if (!conteudos || !rodada) return <div className="conteudo fcard-tela"><div className="fcard-col">{cab}<Carregando /></div></div>;
   const { fila, i } = rodada;
   const total = fila.length;
