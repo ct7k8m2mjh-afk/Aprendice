@@ -2,7 +2,7 @@
 # grava.sh "mensagem" arquivos... : commit e push com a mesma trava do passo.sh
 S=$(dirname $0); cd /home/user/Aprendice; M=$1; shift
 ( flock -w 900 9 || { echo TRAVA; exit 5; }
-git add "$@" && git commit -q -m "$M
+for k in 1 2 3 4 5 6; do git add "$@" && break; sleep 2; done; git commit -q -m "$M
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01Tq253VjRC77KLtdMgDR3UB"
