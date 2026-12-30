@@ -396,7 +396,9 @@ export const MapaProvas = forwardRef<MapaProvasApi, MapaProvasProps>(function Ma
   };
 
   return (
-    <section className={'sbr-palco' + (nacional ? ' enem' : '')} ref={palco} data-nivel={nivel.uf ? 'uf' : 'br'} aria-labelledby="sbr-tit-mapa">
+    <section className={'sbr-palco' + (nacional ? ' enem' : '')} ref={palco} data-nivel={nivel.uf ? 'uf' : 'br'} aria-labelledby="sbr-tit-mapa"
+      /* Enter segurado na busca não aperta o botão que acabou de ganhar o foco ("Continuar", "Começar") */
+      onKeyDownCapture={(ev) => { if (ev.key === 'Enter' && ev.repeat) ev.preventDefault(); }}>
       <svg className="sbr-mapa" ref={svg} viewBox={`0 0 ${dim ? dim.W : 1000} ${dim ? dim.H : 680}`} aria-hidden="true" focusable="false"
         onPointerMove={moveNoMapa} onPointerLeave={() => passaSobre(null)} onPointerDown={dedoNoMapa} onPointerCancel={() => passaSobre(null)} onClick={cliqueNoMapa}>
         <g ref={gGrade} className="sbr-g-grade"><path d={grades.g} /></g>
@@ -464,7 +466,7 @@ export const MapaProvas = forwardRef<MapaProvasApi, MapaProvasProps>(function Ma
               const b = corpo.current?.querySelector<HTMLElement>('.sbr-sug button');
               if (!b) return;
               ev.preventDefault();
-              if (ev.key === 'Enter') b.click(); else b.focus();
+              if (ev.key === 'Enter') { if (!ev.repeat) b.click(); } else b.focus();
             }} />
           {busca && <button type="button" className="sbr-busca-x" aria-label="Apagar a busca" onClick={() => { foco.current = () => campo.current; vai(nivel); }}><Icone nome="fechar" tam={18} /></button>}
         </label>
@@ -491,7 +493,7 @@ export const MapaProvas = forwardRef<MapaProvasApi, MapaProvasProps>(function Ma
                 <span className="sbr-leg-u">
                   {r.ufs.map((x) => (
                     // o estado da lista levanta no mapa quando o mouse passa ou o foco do teclado chega; o toque entra nele
-                    <button key={x.uf} type="button" className="sbr-chip" data-k={`leg:${x.uf}`} aria-label={`${x.nome}, ${quantosVestibulares(x.n)}`}
+                    <button key={x.uf} type="button" className="sbr-chip" data-k={`leg:${x.uf}`} aria-label={`${x.uf}, ${x.nome}, ${quantosVestibulares(x.n)}` /* começa pela sigla que está escrita no botão */}
                       onPointerEnter={(ev) => { if (ev.pointerType !== 'touch') passaSobre(x.uf); }} onPointerLeave={() => passaSobre(null)}
                       onFocus={(ev) => { if (ev.currentTarget.matches(':focus-visible')) passaSobre(x.uf); }} onBlur={() => passaSobre(null)}
                       onClick={() => { setSobre(null); foco.current = primeiroPino; vaiUf(x.uf); }}>{x.uf}</button>

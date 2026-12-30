@@ -415,9 +415,15 @@
 /* os ingressos das pontas crescem para dentro, sem sair da coluna */
 .sbr-bi:first-child { transform-origin: left center; }
 .sbr-bi:last-child { transform-origin: right center; }
+/* um resultado só: é a primeira e a última ao mesmo tempo; cresce para a direita, onde há espaço, e fica na coluna */
+.sbr-bi:only-child { transform-origin: left center; }
 /* fechado, o canhoto da melhor nota fica um tom abaixo: quem chama é o ingresso aberto */
 .sbr-bi.melhor[aria-checked='false'] .sbr-bd { background: color-mix(in srgb, var(--sbr-lima) 48%, var(--folha)); }
+/* no escuro esse tom fica escuro demais para a letra escura do canhoto (2,98:1): a letra clareia */
+[data-theme='dark'] .sbr-bi.melhor[aria-checked='false'] .sbr-bd { color: var(--tinta); }
 .sbr-bi:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; border-radius: 18px; }
+/* quem chega pelo Tab vê o contorno inteiro, longe do pé da janela */
+.sbr-bi { scroll-margin: 20px 0 28px; }
 /* o detalhe: lima no canto, como no visual 1 que o Aaron deixou marcado */
 .sbr-r-det { position: relative; margin-top: 30px; padding: 24px 28px 28px; border: 1px solid var(--linha); border-radius: 18px; background: linear-gradient(315deg, var(--sbr-lima-suave) 0%, var(--folha) 44%); box-shadow: var(--sombra-cartao); }
 .sbr-r-det::before { content: ''; position: absolute; top: -13px; left: calc((100% - 44px) / 3 * (var(--sbr-sel) + .5) + var(--sbr-sel) * 22px); width: 24px; height: 24px; margin-left: -12px; border-left: 1px solid var(--linha); border-top: 1px solid var(--linha); border-radius: 3px 0 0 0; background: var(--folha); transform: rotate(45deg); }
