@@ -77,6 +77,8 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
   mãos); a III é falsa (para Weber a desigualdade tem classe, status e partido, não só luta de classes). A resolução mostra isso.
 - P0d5d34ee (UPE SSA3 2020 q99, S02.4, oficial B): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram C;
   a diferença (afirmativas IV e V) depende de leitura ampla da banca, sem fato conferível. Gabarito definitivo em `prova.json`.
+- P3bb3adc1 (Unicentro 2024 Vestibular · questão 95, S03.3, oficial E): ANULADA pelo Aprendice. Nenhuma alternativa certa: a banca marca F a 1ª afirmativa,
+  que Durkheim afirma em Da divisão do trabalho social (livro I); professor, corretor e auditor apontaram, o auditor conferiu a obra.
 - P74d6e0cf (Unicamp, S01.2): o auditor marcou B às cegas; o professor marcou A (oficial) com certeza alta. Mantida.
 - P3002827e (Unicamp 2026 q23, S01.3, oficial D): professor e auditor às cegas marcaram D. O aluno leigo ficava entre C e D:
   a resolução agora mostra por que a C erra no final. Dado para a coordenação: o auditor achou o mesmo item na Unicamp 2025;
