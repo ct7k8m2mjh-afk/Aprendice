@@ -29,9 +29,16 @@ describe('"Por que eu errei" e "A pegadinha" uma vez só quando contam o mesmo e
     expect(erroEPegadinha(r, 'B', 'D')).toBe(r.erradas.D);
     expect(erroEPegadinha(r, 'B', 'A')).toBeNull();
   });
+  it('nada se perde: texto que traz algo a mais continua separado', () => {
+    const r = { erradas: { D: 'A característica da eutética é a fusão a temperatura constante; falar em ebulição com temperatura aumentando não descreve a eutética.' },
+      armadilha: 'Trocar eutética com azeotrópica: eutética é fusão constante; azeotrópica é ebulição constante.' };
+    expect(erroEPegadinha(r, 'B', 'D')).toBeNull();
+  });
   it('acha as letras citadas sem confundir conta e artigo', () => {
     expect(letrasCitadas('Marcar a alternativa D, aceitando a II.')).toEqual(['D']);
     expect(letrasCitadas('o arranjo A(3,2) e a energia E = mc²')).toEqual([]);
+    expect(letrasCitadas('Marcar a E porque ela fala de paz.')).toEqual(['E']);
+    expect(letrasCitadas('Quem marca C (II e III) esquece a I.')).toEqual(['C']);
     expect(letrasCitadas('leva a 15 m/s, a alternativa A, e à C')).toEqual(['A', 'C']);
   });
 });
