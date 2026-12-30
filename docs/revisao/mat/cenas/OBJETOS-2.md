@@ -58,6 +58,22 @@ forma simples e depois nos aprimoramos." A mão saiu; quem tira as bolas é o ma
 | Língua | medidas do bote do animal | [estudo](https://pmc.ncbi.nlm.nih.gov/articles/PMC4900812) | cerca de 20 ms para lançar e 330 ms para recolher; ponta gorda que gruda | sai em 70 ms (4 quadros, para dar para ver) e volta em 440 ms |
 | Caixa, bolas e bandeja | as de antes | `pecas/caixa/` | caixa sem as abas dos lados, para a língua passar | a bola fica atrás da parede da caixa e atrás da borda da bandeja |
 
+**O camaleão explica** (30/12/2026, 21h27: "Eu quero que o camaleao explique"). A frase é a fala dele (`fala.mjs`).
+
+*O que mais importa, em ordem:* 1. a conta (23 px, com o 2/5 marcado no fim); 2. a fala (18 e 21 px, na tinta da caneta, nunca cinza); 3. o bicho, a caixa e as bolas; 4. "azuis, laranja, total" (14 px).
+
+*A sequência:* ele olha para o aluno e começa a falar; a boca abre uma vez por sílaba e cada palavra entra quando é dita; quando fala do número, a mão de trás solta o galho, aponta, e o olho vai junto; a mão fica apontando enquanto o aluno lê e desce quando ele volta a falar; na hora da língua, ele não fala nem aponta.
+
+| O que olhei | Link | O que tirei dali |
+|---|---|---|
+| Balão de quadrinho | [Blambot](https://blambot.com/articles_grammar.shtml) (pela busca) | a cauda mira a boca e para a uns 60% do caminho |
+| Boca em desenho 2D | [Figma, lip sync](https://www.figma.com/resource-library/lip-sync-animation/) (pela busca) | boca em repouso entre as falas; umas sílabas abrem mais que outras |
+| Personagem que ensina | [Li, Wang e Mayer](https://escholarship.org/content/qt9rk0m1x3/qt9rk0m1x3.pdf?t=pbad7r) (pela busca) | apontar para a peça de que se fala é o gesto que ajuda; só olhar, não |
+| Mão do camaleão | [Mental Floss](https://www.mentalfloss.com/animals/reptiles/10-colorful-facts-about-chameleons) (pela busca) | dois feixes de dedos em pinça; o de cima estica e mostra |
+| Olho e pose do mascote | `docs/mascote/direcao-de-movimento.md` | olho antes da mão, em saltos; nada de objeto na mão |
+
+No 21st não havia balão que servisse (o mais perto, [Doodle Callout](https://21st.dev/@adrielzimbril/components/doodle-callout), é só seta e texto).
+
 **O muro** (M02.2, página 1), refeito em 30/12/2026 depois da resposta do dono: "voce precisa fazer as pessoas trocarem de lugar na fila e seguir a
 realidade. O que eu digo sobre realista é voce fazer os movimentos e seguir os movimentos/sequencia de cada dessnhos de acordo com o mundo real".
 

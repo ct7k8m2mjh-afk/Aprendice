@@ -8,6 +8,7 @@ import { ilustra } from './ilustra.mjs';
 const U = 0.156, RAD = Math.PI / 180, TINTA = '#301c16', FIO = 'rgba(252,250,245,.62)';
 const PECA = {
   cauda: { w: 47.25, h: 81.75, px: 0.7012, py: 0.2099, em: [318, 462] }, corpo: { w: 104.25, h: 82.25, px: 0.5049, py: 0.9, em: [600, 645] }, pes: { w: 67.75, h: 21.5, px: 0.542, py: 0.6206, em: [600, 645] },
+  'corpo-fala': { w: 104.25, h: 82.25, px: 0.5049, py: 0.9, em: [600, 645] },
   cabeca: { w: 56, h: 80.25, px: 0.1799, py: 0.8161, em: [800, 440] }, mandibula: { w: 39.75, h: 20.25, px: 0.0417, py: 0.051, em: [846, 398] },
 };
 export const pecas = ['cauda', 'corpo', 'cabeca', 'mandibula'].flatMap((x) => [x, x + '-fio']).concat('pes').map((x) => 'camaleao/' + x);
@@ -31,13 +32,14 @@ export const lingua = (a, b, verga = 0) => {
 };
 /**
  * o bicho inteiro. o = { x, y, cabeca, boca: 0 a 1, olhar: [x, y] de -1 a 1, fecha: 0 a 1 (a pálpebra), cauda: graus }; `galho` = o SVG do galho,
- * que passa por trás dos pés de cá; `naBoca` = o que fica entre a mandíbula e a cabeça (a língua)
+ * que passa por trás dos pés de cá; `naBoca` = o que fica entre a mandíbula e a cabeça (a língua);
+ * `braco` = { fio, svg } do braço de trás que aponta (fala.mjs): com ele, o corpo é o que não tem esse braço
  */
-export const camaleao = (o, galho = '', naBoca = '') => {
+export const camaleao = (o, galho = '', naBoca = '', braco = null) => {
   const { x, y, cabeca = 0, boca: ab = 0, olhar = [0, 0], fecha = 0, cauda = 0 } = o;
   const p = (nome, g, em, fio = '') => { const k = PECA[nome]; return ilustra('camaleao/' + nome + fio, { x: em[0], y: em[1], w: k.w, h: k.h, px: k.px, py: k.py, gira: g }); };
   const solto = (nome) => [x + (PECA[nome].em[0] - 600) * U, y + (PECA[nome].em[1] - 645) * U], H = (u) => naCabeca(u, o), canto = H(CANTO), mand = cabeca + ABRE * ab;
-  const bicho = (fio) => p('cauda', cauda, solto('cauda'), fio) + p('corpo', 0, solto('corpo'), fio), rosto = (fio) => p('mandibula', mand, canto, fio), cara = (fio) => p('cabeca', cabeca, solto('cabeca'), fio);
+  const corpo = braco ? 'corpo-fala' : 'corpo', bicho = (fio) => p('cauda', cauda, solto('cauda'), fio) + (braco ? (fio ? braco.fio : braco.svg) : '') + p(corpo, 0, solto(corpo), fio), rosto = (fio) => p('mandibula', mand, canto, fio), cara = (fio) => p('cabeca', cabeca, solto('cabeca'), fio);
   // o vão da boca: entre a linha de cima e a mandíbula aberta
   let vao = ''; if (ab > 0.02) { const L = [[850, 398], [900, 420], [945, 420], [1000, 412], [1072, 402]], b = L.map((u) => H(gira([u[0] - 6, u[1] + 6], CANTO, ABRE * ab))); vao = `<path d="${liga([...L.map(H), ...b.reverse()])}Z" ${T('#8a3038', 1, '#8a3038')}/>`; }
   // o olho em torre: um anel verde, a íris âmbar e a pupila; a pálpebra fecha de cima e de baixo
