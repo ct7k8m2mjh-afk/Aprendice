@@ -11,13 +11,13 @@ import { batem, CHEIOS, corta, dentro, igualdades, leQuadro, linhasDe, mede, num
 
 const FIG = join(resolve(__dirname, '../../..'), 'docs/revisao/mat/folhas/figuras');
 type Valores = Record<string, number>;
-interface Trilha { nome: string; de: number; para: number; a: number; b: number; luz?: boolean }
+interface Trilha { nome: string; de: number; para: number; a: number; b: number; luz?: boolean; conta?: number }
 interface Momento { k: number; fala: string; partes: { t: string; a: number; com?: string }[]; espera: number; dur: number; ini: number; fim: number; trilhas: Trilha[]; antes: Valores; depois: Valores }
 interface Linha { M: Momento[]; dur: number; fim: Valores }
 interface CenaLivro { cena: string; desc: string; alturas: number[]; linha: Linha; numeros: () => Record<string, number | string | number[]>; /** nomes de numeros() que a frase dá de saída (não são resultado) */ dados?: string[]; desenho: (H: number, E?: Valores) => string; provas?: Record<string, () => void> }
 
 const FIGURAS = import.meta.glob('../../../docs/revisao/mat/folhas/figuras/*.mjs'), abre = (f: string) => FIGURAS['../../../docs/revisao/mat/folhas/figuras/' + f]();
-const T = await abre('tempo.mjs') as { LETRAS: number; CENA: number; MOMENTOS: number[]; ACENDE: number; PARADA: number; TELA: number; estado: (L: Linha, t: number) => { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores }; limpa: (s: string) => string };
+const T = await abre('tempo.mjs') as { LETRAS: number; CENA: number; GIRO: number; RESPIRO: number; RESPIRO_FIM: number; MOMENTOS: number[]; ACENDE: number; PARADA: number; TELA: number; estado: (L: Linha, t: number) => { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores }; limpa: (s: string) => string };
 const so = process.env.CENA; // CENA=M11.1-2 npx vitest run src/testes/cenasLivro.test.ts: só uma
 const arqs = readdirSync(FIG).filter((f) => f.endsWith('.mjs') && (!so || f === so + '.mjs') && /^export const cena\b/m.test(readFileSync(join(FIG, f), 'utf-8')));
 const CENAS: [string, CenaLivro][] = await Promise.all(arqs.map(async (f): Promise<[string, CenaLivro]> => [f.slice(0, -4), await abre(f) as CenaLivro]));
@@ -39,7 +39,7 @@ describe.each(CENAS)('%s', (_, C) => {
   const sinal = (x: number[] | string | number) => (Array.isArray(x) ? x : typeof x === 'number' ? [x] : numerosDe(x).map((v) => v[0]));
   const lidos = new Map<string, Quadro>(), le = (H: number, t: number) => { const s = svg(H, t); let q = lidos.get(s); if (!q) { if (lidos.size > 400) lidos.clear(); q = leQuadro(s); lidos.set(s, q); } return q; };
 
-  it('tamanho: de 4 a 6 momentos, até 26 s, frase de uma linha com até 38 letras', () => {
+  it('tamanho: de 4 a 8 momentos, até 50 s, frase de uma linha com até 38 letras', () => {
     expect(L.M.length).toBeGreaterThanOrEqual(T.MOMENTOS[0]); expect(L.M.length).toBeLessThanOrEqual(T.MOMENTOS[1]);
     expect(L.dur).toBeLessThanOrEqual(T.CENA);
     for (const m of L.M) {
@@ -69,10 +69,18 @@ describe.each(CENAS)('%s', (_, C) => {
       const parado = svg(H0, m.fim - T.PARADA + 0.005); for (const d of [0.6, 0.3, 0.01]) expect(svg(H0, m.fim - d) === parado, `"${m.fala}": mexe na parada`).toBe(true);
     }
   });
-  it('algo acende ou anda até 0,3 s de cada frase, e o desenho fica parado no máximo metade do tempo', () => {
+  it('ritmo (dono, 29/12): o que só se move é rápido, e a conta pronta fica parada na tela antes de outra coisa acontecer', () => {
+    for (const m of L.M) for (const x of m.trilhas) if (!x.luz) {
+      const comFrase = m.partes.some((p) => p.com === x.nome);
+      if (!x.conta && !comFrase) expect(x.b - x.a, `"${m.fala}": ${x.nome} só se move`).toBeLessThanOrEqual(T.GIRO + 1e-6);
+      if ((x.conta ?? 0) >= T.RESPIRO) { for (const y of m.trilhas) if (!y.luz && y.a > x.a + 1e-9) expect(y.a, `"${m.fala}": ${y.nome} anda antes de dar tempo de ler ${x.nome}`).toBeGreaterThanOrEqual(x.b + T.RESPIRO - 0.05); expect(m.dur - x.b, `"${m.fala}": ${x.nome} sai da tela sem dar tempo`).toBeGreaterThanOrEqual(T.RESPIRO_FIM - 0.01); }
+    }
+  });
+  it('algo acende ou anda até 0,3 s de cada frase, e, fora o tempo de ler a conta, o desenho fica parado no máximo metade do tempo', () => {
     for (const m of L.M) expect(svg(H0, m.ini + 0.3) !== svg(H0, m.ini), `"${m.fala}": nada muda até 0,3 s`).toBe(true);
-    const ts = quadros(L, 30); let parados = 0; for (let i = 1; i < ts.length; i++) if (svg(H0, ts[i]) === svg(H0, ts[i - 1])) parados++;
-    expect(parados / (ts.length - 1), 'parte do tempo com o desenho parado').toBeLessThanOrEqual(0.5);
+    const ts = quadros(L, 30); let parados = 0, total = 0; const lendo = (t: number) => L.M.some((m) => m.trilhas.some((x) => x.conta && t > m.ini + x.b && t <= m.ini + x.b + x.conta));
+    for (let i = 1; i < ts.length; i++) if (!lendo(ts[i])) { total++; if (svg(H0, ts[i]) === svg(H0, ts[i - 1])) parados++; }
+    expect(parados / total, 'parte do tempo com o desenho parado').toBeLessThanOrEqual(0.5);
   });
   it('o último quadro é a figura pronta, em todas as alturas, e o mesmo instante dá sempre o mesmo desenho', () => {
     for (const H of C.alturas) { expect(H % 30).toBe(0); expect(svg(H, L.dur) === C.desenho(H), `altura ${H}`).toBe(true); const t = L.dur * 0.37, a = svg(H, t); svg(H, L.dur * 0.8); expect(svg(H, t) === a).toBe(true); }

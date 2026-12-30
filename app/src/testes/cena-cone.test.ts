@@ -7,12 +7,12 @@ import { corta, dentro, igualdades, leQuadro, linhasDe, mede, raio, type Nome, t
 type P3 = number[];
 interface Casca { v: P3; a: P3; e1: P3; e2: P3; al: number; de: number; ate: number }
 type Valores = Record<string, number>;
-interface Trilha { nome: string; de: number; para: number; a: number; b: number; luz?: boolean }
+interface Trilha { nome: string; de: number; para: number; a: number; b: number; luz?: boolean; conta?: number }
 interface Cena {
-  linha: { M: { ini: number; fim: number; fala: string; partes: { t: string; a: number; com?: string }[]; trilhas: Trilha[] }[]; dur: number }; alturas: number[]; desenho: (H: number, E?: Valores) => string; numeros: () => Record<string, number | number[]>; ANGULO: number; FATIAS: number;
+  linha: { M: { espera: number; ini: number; fim: number; fala: string; partes: { t: string; a: number; com?: string }[]; trilhas: Trilha[] }[]; dur: number }; alturas: number[]; desenho: (H: number, E?: Valores, semLateral?: boolean) => string; numeros: () => Record<string, number | number[]>; ANGULO: number; FATIAS: number;
   R: number; HC: number; G: number; EL: number; PSI: number; V: P3; CAM: { d: P3; tela: (p: P3) => [number, number] };
   naCasca: (S: Casca, ro: number, th: number) => P3; varrida: (f: number) => Casca; lateral: (E: Valores) => Casca; contorno: (S: Casca) => number[]; deFora: (S: Casca, th: number) => boolean; tapado: (S: Casca, ro: number, th: number) => boolean;
-  palco: (H: number, E: Valores) => { s: number; X: number; Y: number; C: [number, number]; P: (p: P3) => [number, number] };
+  palco: (H: number, E: Valores) => { s: number; X: number; Y: number; C: [number, number]; D: [number, number]; P: (p: P3) => [number, number] };
 }
 const F = import.meta.glob('../../../docs/revisao/mat/folhas/figuras/{M11.3-2,M11.1,tempo}.mjs'), abre = (f: string) => F[`../../../docs/revisao/mat/folhas/figuras/${f}.mjs`]();
 const C = await abre('M11.3-2') as Cena, M111 = await abre('M11.1') as { EL: number }, T = await abre('tempo') as { estado: (L: Cena['linha'], t: number) => { k: number; E: Valores } };
@@ -36,7 +36,7 @@ describe('o giro', () => {
       expect(Math.hypot((p[0].x - X) / (3 * s), (p[0].y - Y) / (3 * s * C.EL))).toBeCloseTo(1, 1);
       expect(p[0].x).toBeCloseTo(X + 3 * s * Math.cos(e.ang * PI / 180), 0);
     }
-    const x = L.M[0].trilhas.find((y) => y.nome === 'ang')!, v = todos(60, 0).map((t) => E(t).ang).filter((a) => a > 0 && a < 360); expect([x.de, x.para]).toEqual([0, 360]); expect(x.b - x.a).toBeGreaterThanOrEqual(3.2); expect(x.b - x.a).toBeLessThanOrEqual(3.6);
+    const x = L.M[0].trilhas.find((y) => y.nome === 'ang')!, v = todos(60, 0).map((t) => E(t).ang).filter((a) => a > 0 && a < 360); expect([x.de, x.para]).toEqual([0, 360]); expect(x.b - x.a, 'o que só se move é rápido').toBeLessThanOrEqual(1.8 + 1e-9);
     for (let i = 2; i < v.length; i++) expect(v[i] - v[i - 1]).toBeCloseTo(v[1] - v[0], 6);
   });
   it('a parede varrida é a superfície do cone: todo ponto da borda a 5 do vértice e a 3 do eixo, no chão', () => {
@@ -71,17 +71,16 @@ describe('o giro', () => {
 describe('a frase e o desenho dizem a mesma coisa', () => {
   const depois = (s: string, antes: string) => { const m = new RegExp(antes + '\\s*(\\d+)').exec(s); expect(m, `"${s}" não diz o número de "${antes.trim()}"`).not.toBeNull(); return m![1]; };
   const rotulo = (k: number, letra: string) => { const n = linhasDe(leQuadro(C.desenho(360, E(L.M[k].fim - 0.05))).nomes.filter((x) => x.op > 0.95 && !x.c.includes('f-mao'))).filter((x) => new RegExp(`^${letra} = \\d+$`).test(x)); expect(n.length, `rótulo ${letra} =`).toBe(1); return depois(n[0], '= '); };
-  it('raio é o r do desenho, altura é o h, e g é o da conta', () => {
-    const f = L.M[1].fala; expect(depois(f, 'Raio ')).toBe(rotulo(1, 'r')); expect(depois(f, 'altura ')).toBe(rotulo(1, 'h')); expect(depois(f, 'g = ')).toBe(rotulo(2, 'g'));
-    expect([rotulo(1, 'r'), rotulo(1, 'h'), rotulo(2, 'g')].map(Number)).toEqual([C.R, C.HC, C.G]);
+  it('g da frase é o da conta e o do desenho; r e h são os do triângulo', () => {
+    expect(depois(L.M[1].fala, 'g = ')).toBe(rotulo(2, 'g')); expect([rotulo(1, 'r'), rotulo(1, 'h'), rotulo(2, 'g')].map(Number)).toEqual([C.R, C.HC, C.G]);
   });
   /** a trilha do momento k que se move (não a luz) */
   const tri = (k: number, nome: string) => L.M[k].trilhas.find((x) => x.nome === nome && !x.luz)!, pedaco = (k: number, re: RegExp) => { const p = L.M[k].partes.filter((x) => re.test(x.t)); expect(p.length, `${re} em um pedaço só`).toBe(1); return p[0]; };
   const op = (t: number, s: string, H = 360) => Math.max(0, ...leQuadro(C.desenho(H, E(t))).nomes.filter((n) => n.s === s).map((n) => n.op));
-  it('"tire", "corte" e "abra" entram cada um com o seu movimento, um depois do outro, e o corte fica à vista antes de abrir', () => {
-    const m = L.M[2], sai = tri(2, 'sai'), corte = tri(2, 'corte'), abre = tri(2, 'abre'); expect(m.partes.length).toBe(4); expect(m.partes[0].t, 'enquanto o cone vai para o lado, a frase só diz de que peça se fala').toBe('A lateral:');
-    expect(pedaco(2, /tire/i).a).toBe(sai.a); expect(pedaco(2, /cort/i).a).toBe(corte.a); expect(pedaco(2, /abr/i).a).toBe(abre.a);
-    expect(corte.a).toBeGreaterThanOrEqual(sai.b); expect(abre.a - corte.b).toBeGreaterThanOrEqual(0.34); expect(abre.b - abre.a).toBeGreaterThanOrEqual(2.39); expect(sai.b - sai.a).toBeGreaterThanOrEqual(1);
+  it('a parede acende com "tire a lateral"; "corte" e "abra" entram com o movimento deles, um depois do outro, e o corte fica à vista antes de abrir', () => {
+    const m = L.M[2], sai = tri(2, 'sai'), corte = tri(2, 'corte'), abre = tri(2, 'abre'); expect(m.partes.length).toBe(3); expect(m.partes[0].t).toBe('Tire a lateral,'); expect(E(m.ini + 0.25).aPele, 'a parede acende com a frase').toBe(1); expect(sai.a - m.espera, 'e sai assim que a espera acaba').toBeCloseTo(0, 6);
+    expect(pedaco(2, /cort/i).a).toBe(corte.a); expect(pedaco(2, /abr/i).a).toBe(abre.a);
+    expect(corte.a).toBeGreaterThanOrEqual(sai.b); expect(abre.a - corte.b).toBeGreaterThanOrEqual(0.34); expect(abre.b - abre.a).toBeLessThanOrEqual(1.8 + 1e-9); expect(sai.b - sai.a).toBeLessThanOrEqual(0.8 + 1e-9);
     for (const t of todos(60, 2)) { const e = E(t), s = t - m.ini; if (s <= sai.a) expect(e.sai).toBe(0); if (s <= corte.a) expect(e.corte).toBe(0); if (s <= abre.a) expect(e.abre).toBe(0); }
   });
   it('o corte é um risco azul de tamanho g que sobe da borda ao vértice, no meio da lateral, atrás, visto pela parede de vidro', () => {
@@ -93,15 +92,21 @@ describe('a frase e o desenho dizem a mesma coisa', () => {
     }
   });
   it('em toda frase, o pedaço que diz o resultado entra com a peça que o mostra, e a peça já se vê quando ele acaba de acender', () => {
-    const casos: [number, RegExp, string, string][] = [[1, /geratriz/, 'g', 'g'], [1, /g = /, 'c5', '= 5'], [2, /corte atrás/, 'corte', 'g'], [3, /volta da base, 2πr/, 'borda', 'borda 2πr'], [5, /borda vezes g, sobre 2/, 'troca', '2πr'], [5, /πrg/, 'area', '= πrg']];
-    for (const [k, re, com, nome] of casos) { const p = pedaco(k, re), x = tri(k, com), t = L.M[k].ini + p.a; expect(p.com, `${re}`).toBe(com); expect(p.a).toBe(x.a); if (k !== 2) expect(op(t, nome), `${nome} antes da hora`).toBe(0); expect(op(t + 0.25, nome), `${nome} atrasado`).toBeGreaterThanOrEqual(0.495); }
-    // "raio 3, altura 4" acende com as medidas; "forma um cone" só fica inteira com a volta fechada
-    for (const s of ['r = 3', 'h = 4']) expect(op(L.M[1].ini + 0.25, s), s).toBe(1);
-    const cone = pedaco(0, /forma um cone/); expect(E(cone.a).ang, 'o cone quase fechado').toBeGreaterThan(325); expect(E(cone.a + 0.25).ang).toBe(360);
-    // "é a volta da base" só depois de os dois pontos andarem quase tudo (a volta fecha enquanto a frase acende)
-    const volta = L.M[3].ini + pedaco(3, /volta da base/).a; expect(E(volta).corre).toBeGreaterThan(0.85); expect(E(volta + 0.25).corre).toBe(1);
+    const casos: [number, RegExp, string, string][] = [[1, /Pitágoras/, 'c1', 'g² = 3² + 4²'], [1, /g = /, 'c5', '= 5'], [2, /corte atrás/, 'corte', 'g'], [3, /2πr/, 'borda', 'borda 2πr'], [5, /base vezes g/, 'vezes', 'base'], [5, /sobre 2/, 'metade', '2'], [6, /2πr/, 'troca', '2πr'], [7, /πrg/, 'area', '= πrg']];
+    for (const [k, re, com, nome] of casos) { const p = pedaco(k, re), x = tri(k, com), t = L.M[k].ini + p.a; expect(p.com, `${re}`).toBe(com); expect(p.a).toBe(x.a); if (k !== 2 && nome !== 'base') expect(op(t, nome), `${nome} antes da hora`).toBe(0); if (com !== 'troca') expect(op(t + 0.25, nome), `${nome} atrasado`).toBeGreaterThanOrEqual(0.495); }
+    // "a geratriz" acende a linha azul com a frase; "ele forma um cone" só fica inteira com a volta fechada
+    expect(E(L.M[1].ini + 0.25).g).toBe(1); const cone = pedaco(0, /forma um cone/); expect(E(cone.a).ang, 'o cone quase fechado').toBeGreaterThan(325); expect(E(cone.a + 0.25).ang).toBe(360);
+    // "mede a volta" entra quando os dois pontos começam a andar; o 2πr, só com a volta fechada
+    expect(pedaco(3, /mede a volta da base/).a).toBe(tri(3, 'corre').a); expect(E(L.M[3].ini + pedaco(3, /2πr/).a).corre).toBe(1);
+    // "dão a borda" entra quando as bases começam a crescer; o 2πr, com a borda inteira
+    expect(pedaco(6, /dão a borda/).a).toBe(tri(6, 'junta').a); expect(E(L.M[6].ini + pedaco(6, /2πr/).a).junta).toBe(1);
     // e nenhum resultado escapa para o pedaço que entra no segundo 0
-    expect(L.M.map((m) => m.partes[0].t)).toEqual(['O triângulo gira', 'Raio 3, altura 4:', 'A lateral:', 'Siga a borda:', 'Cada fatia', 'Juntas:']);
+    expect(L.M.map((m) => m.partes[0].t)).toEqual(['Gire o triângulo:', 'A geratriz', 'Tire a lateral,', 'A borda', 'Cada fatia', 'A área dela é', 'Juntas, as bases', 'Corte os dois 2:']);
+  });
+  it('a conta é devagar: cada linha pronta fica parada ao menos 1,6 s antes de a seguinte entrar, e cada passagem no meio da linha, 1 s', () => {
+    const c = ['c1', 'c2', 'c3', 'c4', 'c5'].map((n) => tri(1, n)), vao = c.slice(1).map((x, i) => x.a - c[i].b); vao.forEach((v, i) => expect(v, `depois de c${i + 1}`).toBeGreaterThanOrEqual([1.6, 1, 1.6, 1][i] - 1e-3));
+    expect(tri(5, 'metade').a - tri(5, 'vezes').b).toBeGreaterThanOrEqual(1 - 1e-3); expect(tri(7, 'area').a - tri(7, 'corta').b).toBeGreaterThanOrEqual(1.6 - 1e-3);
+    for (const [k, n] of [[1, 'c5'], [5, 'metade'], [6, 'troca'], [7, 'area']] as [number, string][]) expect(L.M[k].fim - L.M[k].ini - tri(k, n).b, `${n} no fim do momento`).toBeGreaterThanOrEqual(2.19);
   });
   it('a conta à mão senta na pauta da folha, uma linha embaixo da outra', () => {
     for (const H of C.alturas) { const y = [...new Set(todos(10, 1).flatMap((t) => leQuadro(C.desenho(H, E(t))).nomes.filter((n) => n.c.includes('f-mao')).map((n) => n.y)))].sort((a, b) => a - b); expect(y.length, `${H}`).toBe(3); y.forEach((v, i) => { expect((v - 23) % 30, `${H}: base em ${v}`).toBe(0); expect(v - y[0]).toBe(30 * i); }); }
@@ -128,10 +133,11 @@ describe('a lateral se abre sem esticar', () => {
     expect((Z.ate - Z.de) * 180 / PI).toBeCloseTo(216, 9);
     for (let i = 0; i <= 30; i++) { const p = C.naCasca(Z, 5, meio(Z.de, Z.ate, i / 30)), g = (Math.atan2(p[2] - C.HC, p[0]) * 180 / PI + 360) % 360; expect(p[1]).toBeCloseTo(0, 9); expect(g > 161.99 || g < 18.01).toBe(true); }
   });
-  it('a abertura só cresce, e a câmera e a peça não andam juntas', () => {
-    let al = 0, w = 0; for (const t of abrindo) { const S = C.lateral(E(t)); expect(S.al).toBeGreaterThanOrEqual(al - 1e-12); expect(S.a[1]).toBeGreaterThanOrEqual(w - 1e-12); al = S.al; w = S.a[1]; }
-    const x = (n: string) => L.M[2].trilhas.filter((y) => y.nome === n && !y.luz)[0]; expect(x('longe').b).toBeLessThanOrEqual(x('sai').a + 1e-9);
-    for (let k = 0; k < L.M.length; k++) if (k !== 2) expect(L.M[k].trilhas.some((y) => y.nome === 'longe')).toBe(false);
+  it('a abertura só cresce, e só começa com o cone parado', () => {
+    let al = 0, w = 0; for (const t of abrindo) { const e = E(t), S = C.lateral(e); expect(S.al).toBeGreaterThanOrEqual(al - 1e-12); expect(S.a[1]).toBeGreaterThanOrEqual(w - 1e-12); al = S.al; w = S.a[1]; if (e.abre > 0) expect(e.sai).toBe(1); }
+  });
+  it('o cone e a lateral partem do mesmo lugar ao mesmo tempo, um para cada lado, com os vértices sempre na mesma altura', () => {
+    for (const H of C.alturas) { let x0 = 320, x1 = 320; for (const t of abrindo) { const { s, X, Y, D, C: c } = C.palco(H, E(t)); expect(X).toBeLessThanOrEqual(x0 + 1e-9); expect(D[0]).toBeGreaterThanOrEqual(x1 - 1e-9); expect(D[1]).toBeCloseTo(Y - 4 * s, 9); x0 = X; x1 = D[0]; if (E(t).sai === 0) expect([X, D[0]]).toEqual([320, 320]); if (E(t).sai === 1) expect(D[0]).toBeCloseTo(c[0], 9); } }
   });
   it('dá para seguir a peça: a frente da borda fica no lugar, a volta nunca vira uma linha, e as duas beiras do corte só sobem', () => {
     const tela = (S: Casca, th: number) => { const p = C.CAM.tela(C.naCasca(S, 5, th)), v = C.CAM.tela(S.v); return [p[0] - v[0], p[1] - v[1]]; }; let sobe = -1e9, larga = 0;
@@ -150,7 +156,7 @@ describe('a lateral se abre sem esticar', () => {
 });
 
 describe('linha escondida e ordem de pintura', () => {
-  const vistas: [string, Casca][] = [...Array.from({ length: 48 }, (_, i): [string, Casca] => [`giro ${7.3 * i + 8}°`, C.varrida(7.3 * i + 8)]), ...abrindo.filter((t, i) => i % 3 === 0 && E(t).longe === 1).map((t): [string, Casca] => [`${t.toFixed(2)} s`, C.lateral(E(t))])];
+  const vistas: [string, Casca][] = [...Array.from({ length: 48 }, (_, i): [string, Casca] => [`giro ${7.3 * i + 8}°`, C.varrida(7.3 * i + 8)]), ...abrindo.filter((t, i) => i % 3 === 0 && E(t).sai === 1).map((t): [string, Casca] => [`${t.toFixed(2)} s`, C.lateral(E(t))])];
   it('a borda e o corte estão tapados onde o raio lançado contra 720 triângulos diz que estão', () => {
     let n = 0; const ruins: string[] = [];
     for (const [onde, S] of vistas) {
@@ -169,10 +175,10 @@ describe('linha escondida e ordem de pintura', () => {
     expect(n).toBeGreaterThan(300);
   });
   /** os riscos da lateral aberta, no desenho: os que ficam depois da última área */
-  const daLateral = (H: number, e: Valores) => { const s = C.desenho(H, e), sem = C.desenho(H, { ...e, pele: 0 }), a = leQuadro(s).tracos, b = new Set(leQuadro(sem).tracos.map((x) => JSON.stringify(x))); return a.filter((x) => !b.has(JSON.stringify(x))); };
+  const daLateral = (H: number, e: Valores) => { const s = C.desenho(H, e), sem = C.desenho(H, e, true), a = leQuadro(s).tracos, b = new Set(leQuadro(sem).tracos.map((x) => JSON.stringify(x))); return a.filter((x) => !b.has(JSON.stringify(x))); };
   it('no desenho, a borda cheia está à vista e a tracejada está tapada, em todo quadro da abertura', () => {
     for (const H of [360, 270]) for (const t of abrindo.filter((x, i) => i % 4 === 0 && E(x).sai > 0.25)) {
-      const e = E(t), S = C.lateral(e), { s, X, Y, C: alvo, P } = C.palco(H, e), dx = (alvo[0] - X) * e.sai, dy = (alvo[1] - Y + 4 * s) * e.sai, pts = Array.from({ length: 721 }, (_, i) => { const th = meio(S.de, S.ate, i / 720), [x, y] = P(C.naCasca(S, 5, th)); return { x: x + dx, y: y + dy, tapa: C.tapado(S, 5, th) }; });
+      const e = E(t), S = C.lateral(e), { X, D, P } = C.palco(H, e), dx = D[0] - X, dy = 0, pts = Array.from({ length: 721 }, (_, i) => { const th = meio(S.de, S.ate, i / 720), [x, y] = P(C.naCasca(S, 5, th)); return { x: x + dx, y: y + dy, tapa: C.tapado(S, 5, th) }; });
       const perto = (q: { x: number; y: number }, tapa: boolean) => Math.min(...pts.filter((p) => p.tapa === tapa).map((p) => Math.hypot(p.x - q.x, p.y - q.y)), Infinity), G = daLateral(H, e);
       for (const g of G) { const m = { x: (g.x1 + g.x2) / 2, y: (g.y1 + g.y2) / 2 }; if (g.c === 'f-cos') expect(perto(m, false), `${H}, ${t.toFixed(2)} s`).toBeLessThan(2.2); if (g.c === 'f-pj') expect(perto(m, true), `${H}, ${t.toFixed(2)} s`).toBeLessThan(2.2); }
       // e nada falta: todo ponto à vista da borda tem risco cheio por perto (a folga é a ponta redonda)
@@ -181,8 +187,8 @@ describe('linha escondida e ordem de pintura', () => {
   });
   const seg = distR;
   it('quando a lateral acende, ela está exatamente em cima do cone: nada se desloca', () => {
-    const ts = abrindo.filter((t) => E(t).pele > 0.02 && E(t).sai === 0); expect(ts.length).toBeGreaterThan(8);
-    for (const H of C.alturas) for (const t of ts.filter((_, i) => i % 3 === 0 || i === ts.length - 1)) { const e = E(t), base = leQuadro(C.desenho(H, { ...e, pele: 0 })).tracos; for (const g of daLateral(H, e)) for (const p of [{ x: g.x1, y: g.y1 }, { x: g.x2, y: g.y2 }]) expect(Math.min(...base.map((b) => seg(p, b))), `${H}, ${t}: ${g.c} (${p.x}, ${p.y})`).toBeLessThan(1); }
+    const ts = abrindo.filter((t) => E(t).aPele > 0.02 && E(t).sai === 0); expect(ts.length).toBeGreaterThan(8);
+    for (const H of C.alturas) for (const t of ts.filter((_, i) => i % 3 === 0 || i === ts.length - 1)) { const e = E(t), base = leQuadro(C.desenho(H, e, true)).tracos; for (const g of daLateral(H, e)) for (const p of [{ x: g.x1, y: g.y1 }, { x: g.x2, y: g.y2 }]) expect(Math.min(...base.map((b) => seg(p, b))), `${H}, ${t}: ${g.c} (${p.x}, ${p.y})`).toBeLessThan(1); }
   });
 });
 
@@ -210,7 +216,7 @@ describe('a borda é a volta da base', () => {
       expect(arco.length).toBeGreaterThan(50); expect(c[1]).toBeCloseTo(Y - 4 * s, 6);
       const a = arco.flatMap((t) => [[t.x1, t.y1], [t.x2, t.y2]]).map(([x, y]) => (Math.atan2(c[1] - y, x - c[0]) * 180 / PI + 360 - 90 + 360) % 360).map((v) => v + 90); expect(Math.min(...a)).toBeCloseTo(162, 0); expect(Math.max(...a)).toBeCloseTo(378, 0);
       const azul = Q.tracos.filter((t) => t.c === 'f-sen'); expect(azul.length).toBe(3); for (const t of azul) expect(Math.hypot(t.x1 - t.x2, t.y1 - t.y2) / s).toBeCloseTo(5, 1);
-      expect(X - 3 * s).toBeCloseTo(46, 6); expect(Q.pontos.length).toBe(0); expect(Q.nomes.map((n) => n.s).sort()).toEqual(['2', '2πr', '= 5', '= πrg', 'borda 2πr', 'g', 'g', 'g', 'g', 'h = 4', 'lateral aberta', 'r = 3', '·']);
+      expect(X - 3 * s).toBeCloseTo(46, 6); expect(Q.pontos.length).toBe(0); expect(Q.nomes.map((n) => n.s).sort()).toEqual(['2', '2πr', '= 5', '= πrg', 'borda 2πr', 'g', 'g', 'g', 'g', 'g', 'h = 4', 'lateral aberta', 'r = 3', '·']);
     }
   });
 });
@@ -230,21 +236,21 @@ describe('as medidas do cone', () => {
       expect(n).toBeGreaterThan(200); expect(Math.max(...lugar) - Math.min(...lugar)).toBeLessThan(0.01);
     }
   });
-  it('o cone vai para o lado com as medidas à vista; só saem enquanto a lateral passa por cima (até 1,3 s), todas juntas, e voltam juntas para ficar', () => {
-    const m = L.M[2], pele = m.trilhas.find((x) => x.nome === 'pele' && !x.luz)!, longe = m.trilhas.find((x) => x.nome === 'longe')!; expect(pele.a).toBeGreaterThanOrEqual(longe.b - 0.2 - 1e-9);
+  it('as medidas saem quando a parede acende e voltam todas juntas, para ficar, assim que o cone para (fora da tela até 1,3 s)', () => {
+    const m = L.M[2], sai = m.trilhas.find((x) => x.nome === 'sai')!;
     for (const H of H2) for (const q of ['r', 'h', 'g'] as const) {
-      const v = todos(60, 2).concat(todos(30, 3), todos(30, 4), todos(30, 5)).map((t) => { const x = medida(leQuadro(C.desenho(H, E(t))), 0)[q]; return [t - m.ini, x ? x.op : 0]; }), falta = v.filter(([s, o]) => s > 0.3 && o < 0.6);
-      for (const [s, o] of v) if ((s >= 0.26 && s <= pele.a) || s >= pele.a + 1.7) expect(o, `${H}, ${q}, ${s.toFixed(2)} s`).toBe(1);
-      expect(falta.length / 60, `${H}: ${q} fora da tela`).toBeLessThanOrEqual(1.3); expect(falta.at(-1)![0] - falta[0][0]).toBeCloseTo((falta.length - 1) / 60, 1);
+      const v = todos(60, 2).concat(...[3, 4, 5, 6, 7].map((k) => todos(30, k))).map((t) => { const x = medida(leQuadro(C.desenho(H, E(t))), 0)[q]; return [t - m.ini, x ? x.op : 0]; }), falta = v.filter(([, o]) => o < 0.6);
+      for (const [s, o] of v) if (s >= sai.b) expect(o, `${H}, ${q}, ${s.toFixed(2)} s`).toBe(1);
+      expect(falta.length / 60, `${H}: ${q} fora da tela`).toBeLessThanOrEqual(1.31);
     }
     for (const t of todos(60, 2).filter((x) => x > m.ini + 0.26)) { const x = medida(leQuadro(C.desenho(360, E(t))), 0), o = [x.r, x.h, x.g].map((n) => n?.op ?? 0); expect(Math.max(...o) - Math.min(...o), `${t.toFixed(2)} s: ${o}`).toBeLessThan(0.02); }
   });
-  it('o g fica azul inteiro enquanto a lateral sai: nada passa por cima dele', () => {
-    for (const H of H2) for (const t of todos(60, 2)) { const e = E(t), { P } = C.palco(H, e), [a, b] = [P([0, 0, 4]), P([3, 0, 0])], svg = C.desenho(H, e), k = [...svg.matchAll(/<line class="f-sen"[^>]*>/g)].filter((m) => { const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map((n) => +new RegExp(`${n}="([-\\d.]+)"`).exec(m[0])![1]); return Math.hypot(x1 - a[0], y1 - a[1], x2 - b[0], y2 - b[1]) < 0.3; }).at(-1); expect(k, `${H}, ${t.toFixed(2)} s`).toBeTruthy(); if (e.pele > 0.02 && e.sai < 0.3) expect(svg.lastIndexOf('<polygon class="f-tri"'), 'a parede que sai fica embaixo do g').toBeLessThan(k!.index!); }
+  it('a lateral sai pela frente: o g do cone fica atrás dela até ela passar', () => {
+    for (const H of H2) for (const t of todos(60, 2)) { const e = E(t), { P } = C.palco(H, e), [a, b] = [P([0, 0, 4]), P([3, 0, 0])], svg = C.desenho(H, e), k = [...svg.matchAll(/<line class="f-sen"[^>]*>/g)].filter((m) => { const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map((n) => +new RegExp(`${n}="([-\\d.]+)"`).exec(m[0])![1]); return Math.hypot(x1 - a[0], y1 - a[1], x2 - b[0], y2 - b[1]) < 0.3; }); expect(k.length, `${H}, ${t.toFixed(2)} s`).toBeGreaterThan(0); if (e.sai >= 0.12) { expect(k.length, `${H}, ${t.toFixed(2)} s: g por cima da lateral`).toBe(1); expect(svg.lastIndexOf('<polygon class="f-tri"')).toBeGreaterThan(k[0].index!); } }
   });
   it('enquanto fechada, a lateral é uma parede só: nenhuma emenda no meio dela', () => {
-    for (const H of H2) for (const t of abrindo.filter((x, i) => i % 3 === 0 && E(x).pele === 1 && E(x).corte < 1)) {
-      const e = E(t), { X, Y, s, C: c } = C.palco(H, e), v = [X + (c[0] - X) * e.sai, Y - 4 * s], Q = leQuadro(C.desenho(H, e)), sem = new Set(leQuadro(C.desenho(H, { ...e, pele: 0 })).areas.map((a) => JSON.stringify(a))), A = Q.areas.filter((a) => !sem.has(JSON.stringify(a))), lados = Q.tracos.filter((g) => g.c === 'f-r');
+    for (const H of H2) for (const t of abrindo.filter((x, i) => i % 3 === 0 && E(x).sai > 0 && E(x).corte < 1)) {
+      const e = E(t), { D: v } = C.palco(H, e), Q = leQuadro(C.desenho(H, e)), sem = new Set(leQuadro(C.desenho(H, e, true)).areas.map((a) => JSON.stringify(a))), A = Q.areas.filter((a) => !sem.has(JSON.stringify(a))), lados = Q.tracos.filter((g) => g.c === 'f-r');
       expect(A.length).toBeGreaterThan(0); for (const a of A) { expect(Math.hypot(a.pts[0][0] - v[0], a.pts[0][1] - v[1])).toBeLessThan(0.2); for (const p of [a.pts[1], a.pts.at(-1)!]) expect(Math.min(...lados.map((g) => Math.hypot(g.x2 - p[0], g.y2 - p[1]))), `${H}, ${t.toFixed(2)} s: emenda até (${p[0]}, ${p[1]})`).toBeLessThan(1); }
     }
   });
@@ -273,27 +279,27 @@ describe('as contas à mão', () => {
       const { s, c } = setor(H), Q = leQuadro(C.desenho(H)), raios = Q.tracos.filter((g) => g.c === 'f-ax' && Math.hypot(g.x1 - c[0], g.y1 - c[1]) < 0.2), ang = (g: Traco) => { const x = (Math.atan2(c[1] - g.y2, g.x2 - c[0]) * 180 / PI + 360) % 360; return x < 90 ? x + 360 : x; }, a = raios.map(ang).sort((x, y) => x - y); expect(a.length).toBe(n - 1);
       a.forEach((v, i) => expect(v, `${H}: fatia ${i}`).toBeCloseTo(162 + cada * (i + 1), 0)); for (const g of raios) expect(Math.hypot(g.x2 - c[0], g.y2 - c[1])).toBeGreaterThan(5 * s - 6);
       const lados = Q.tracos.filter((g) => g.c === 'f-arco').map(ang).sort((x, y) => x - y); expect(lados.length, 'os dois lados da fatia da vez').toBe(2); expect(lados[0]).toBeCloseTo(270 - cada / 2, 0); expect(lados[1]).toBeCloseTo(270 + cada / 2, 0);
-      const luz = Q.areas.filter((x) => x.c === 'f-vez'); expect(luz.length, 'na figura pronta, só a fatia do meio acesa').toBe(1); for (const [u, v] of luz[0].pts) { expect(Math.abs(u - c[0]) * 2).toBeLessThan(5 * s * 2 * Math.sin(cada / 2 * PI / 180) + 1); expect(v).toBeGreaterThanOrEqual(c[1] - 0.1); }
+      const luz = (t: number) => leQuadro(C.desenho(H, E(t))).areas.filter((x) => x.c === 'f-vez' && x.op === 1), uma = luz(L.M[5].fim - 0.1); expect(luz(L.dur).length, 'na figura pronta, nenhuma fatia mais acesa que as outras').toBe(0); expect(uma.length, 'na conta de uma fatia, só ela no máximo').toBe(1); for (const [u, v] of uma[0].pts) { expect(Math.abs(u - c[0]) * 2).toBeLessThan(5 * s * 2 * Math.sin(cada / 2 * PI / 180) + 1); expect(v).toBeGreaterThanOrEqual(c[1] - 0.1); }
       const A = Q.areas.filter((x) => x.c === 'f-tri' && Math.hypot(x.pts[0][0] - c[0], x.pts[0][1] - c[1]) < 0.2).reduce((x, b) => x + Math.abs(b.pts.reduce((k, [u, v], i) => { const [w, z] = b.pts[(i + 1) % b.pts.length]; return k + u * z - w * v; }, 0)) / 2, 0); expect(A / s ** 2 / (15 * PI), `${H}`).toBeCloseTo(1, 2);
-      for (const t of todos(10, 4).concat(todos(10, 5))) { const q = leQuadro(C.desenho(H, E(t))), r = q.tracos.filter((g) => g.c === 'f-ax'); for (const m of q.nomes) for (const g of r) expect(corta(m, g), `${H}: uma fatia passa por "${m.s}"`).toBe(false); }
+      for (const t of todos(10, 4).concat(todos(10, 5), todos(10, 6), todos(10, 7))) { const q = leQuadro(C.desenho(H, E(t))), r = q.tracos.filter((g) => g.c === 'f-ax'); for (const m of q.nomes) for (const g of r) expect(corta(m, g), `${H}: uma fatia passa por "${m.s}"`).toBe(false); }
     }
   });
   it('a conta: base vezes g, sobre 2; depois a base vira 2πr no mesmo lugar, e só então = πrg', () => {
-    ordem(4, ['base', '2']); ordem(5, ['2πr', '= πrg']); for (const t of todos(10).filter((x) => x < L.M[5].ini)) expect(mao(leQuadro(C.desenho(360, E(t)))).some((n) => /π/.test(n.s)), '2πr só no último momento').toBe(false);
-    for (const t of todos(60, 4).concat(todos(60, 5))) { const Q = leQuadro(C.desenho(360, E(t))), N = mao(Q), o = (s: string) => N.find((n) => n.s === s)?.op ?? 0, barra = Q.tracos.filter((g) => g.c === 'f-r' && g.y1 === g.y2 && Math.abs(g.x2 - g.x1) === 82); expect(barra.length ? barra[0].op : 0, 'a barra entra com o 2').toBe(o('2')); expect(Math.min(o('base'), o('2πr')), `${t.toFixed(2)} s: um em cima do outro`).toBe(0); if (o('2πr')) expect(o('g')).toBe(1); }
-    const a = um(mao(leQuadro(C.desenho(360, E(L.M[4].fim - 0.1)))), 'base'), b = um(mao(leQuadro(C.desenho(360))), '2πr'); expect(b.y).toBe(a.y); expect(Math.abs(b.x0 + b.x1 - a.x0 - a.x1) / 2, '2πr no lugar da base').toBeLessThan(1);
+    ordem(5, ['base', '·', 'g', '2']); ordem(7, ['2πr', '= πrg']); for (const t of todos(10).filter((x) => x < L.M[6].ini)) expect(mao(leQuadro(C.desenho(360, E(t)))).some((n) => /π/.test(n.s)), '2πr só com "juntas"').toBe(false);
+    for (const t of todos(60, 5).concat(todos(60, 6), todos(60, 7))) { const Q = leQuadro(C.desenho(360, E(t))), N = mao(Q), o = (s: string) => N.find((n) => n.s === s)?.op ?? 0, barra = Q.tracos.filter((g) => g.c === 'f-r' && g.y1 === g.y2 && Math.abs(g.x2 - g.x1) === 82); expect(barra.length ? barra[0].op : 0, 'a barra entra com o 2').toBe(o('2')); expect(Math.min(o('base'), o('2πr')), `${t.toFixed(2)} s: um em cima do outro`).toBe(0); if (o('2πr')) expect(o('g')).toBe(1); }
+    const a = um(mao(leQuadro(C.desenho(360, E(L.M[5].fim - 0.1)))), 'base'), b = um(mao(leQuadro(C.desenho(360))), '2πr'); expect(b.y).toBe(a.y); expect(Math.abs(b.x0 + b.x1 - a.x0 - a.x1) / 2, '2πr no lugar da base').toBeLessThan(1);
     for (const n of [a, b]) expect(n.c, 'a base é um pedaço da borda: a mesma cor').toContain('t-cos'); expect(um(mao(leQuadro(C.desenho(360))), 'g').c).toContain('t-sen');
   });
   it('os dois 2 são riscados, só eles, antes de sair o πrg; e a base da fatia tem o nome embaixo dela só enquanto a conta é a da fatia', () => {
-    const area = L.M[5].ini + L.M[5].trilhas.find((x) => x.nome === 'area')!.a, troca = L.M[5].trilhas.find((x) => x.nome === 'troca')!;
+    const area = L.M[7].ini + L.M[7].trilhas.find((x) => x.nome === 'area')!.a, junta = L.M[6].ini + L.M[6].trilhas.find((x) => x.nome === 'junta')!.b;
     for (const H of C.alturas) for (const t of todos(20)) {
       const Q = leQuadro(C.desenho(H, E(t))), r = Q.tracos.filter((g) => /f-risca/.test(g.c)), b = Q.nomes.filter((n) => n.s === 'base' && !n.c.includes('f-mao')), onde = `${H}, ${t.toFixed(2)} s`;
-      if (t < L.M[5].ini + troca.b) expect(r.length, `${onde}: riscou cedo`).toBe(0); if (t >= area) expect(r.length, onde).toBe(2);
+      if (t < L.M[7].ini) expect(r.length, `${onde}: riscou cedo`).toBe(0); if (t >= area) expect(r.length, onde).toBe(2);
       if (r.length === 2 && t >= area) { const N = mao(Q), pi = um(N, '2πr'), d = um(N, '2'), dois = mede('2', 'c', 28).w; for (const [g, x0, x1, y] of [[r[0], pi.x0, pi.x0 + dois, pi.y], [r[1], d.x0, d.x1, d.y]] as [Traco, number, number, number][]) { expect((g.x1 + g.x2) / 2, `${onde}: o risco passa no 2`).toBeGreaterThan(x0); expect((g.x1 + g.x2) / 2).toBeLessThan(x1); expect(g.x2, 'e não chega ao π').toBeLessThan(x1 + 5); expect(Math.max(g.y1, g.y2)).toBeGreaterThan(y); expect(Math.min(g.y1, g.y2)).toBeLessThan(y - 16); } }
-      if (H < 300 || t < L.M[4].ini || t > L.M[5].ini + troca.b) expect(b.length, onde).toBe(0);
+      if (H < 270 || t < L.M[4].ini || t > junta) expect(b.length, onde).toBe(0); else if (t > L.M[5].ini && t < L.M[6].ini) expect(b.length, onde).toBe(1);
       for (const n of b) { const { s, C: c } = C.palco(H, E(t)); expect((n.x0 + n.x1) / 2, 'no meio da fatia').toBeCloseTo(c[0], 0); expect(n.y0 - (c[1] + 5 * s), 'fora da borda').toBeGreaterThan(3); expect(n.c).toContain('t-cos'); }
     }
-    expect(leQuadro(C.desenho(360, E(L.M[4].fim - 0.1))).nomes.filter((n) => n.s === 'base').length, 'na conta e embaixo da fatia').toBe(2);
+    expect(leQuadro(C.desenho(360, E(L.M[5].fim - 0.1))).nomes.filter((n) => n.s === 'base').length, 'na conta e embaixo da fatia').toBe(2);
   });
   it('enquanto está atrás da parede, o corte é tracejado, como toda linha escondida; aberto, é cheio', () => {
     const tr = (t: number) => (C.desenho(360, E(t)).match(/stroke-dasharray:9 [\d.]+/g) ?? []).map((x) => +x.split(' ')[1]), m = L.M[2], corte = m.ini + tri3('corte').b;
@@ -301,7 +307,7 @@ describe('as contas à mão', () => {
     let ant = 7; for (const t of todos(60, 2).filter((x) => x > corte)) for (const v of tr(t)) { expect(v, `${t.toFixed(2)} s: o vão só fecha`).toBeLessThanOrEqual(ant); ant = v; }
   });
   it('a fração é empilhada: numerador em cima, barra no meio, 2 embaixo, no mesmo eixo; nunca na mesma linha', () => {
-    for (const H of C.alturas) for (const [t, palavra] of [[L.M[4].fim - 0.1, 'base'], [L.dur, '2πr']] as [number, string][]) {
+    for (const H of C.alturas) for (const [t, palavra] of [[L.M[5].fim - 0.1, 'base'], [L.dur, '2πr']] as [number, string][]) {
       const Q = leQuadro(C.desenho(H, E(t))), N = mao(Q), n = um(N, palavra), g = um(N, 'g'), d = um(N, '2'), b = Q.tracos.filter((r) => r.c === 'f-r' && r.y1 === r.y2 && Math.abs(r.x2 - r.x1) === 82); expect(b.length).toBe(1); const y = b[0].y1, eixo = (b[0].x1 + b[0].x2) / 2;
       expect(Math.max(n.y1, g.y1)).toBeLessThan(y - 1); expect(d.y0).toBeGreaterThan(y + 1); expect(Math.abs((n.x0 + g.x1) / 2 - eixo)).toBeLessThan(1.5); expect((d.x0 + d.x1) / 2).toBeCloseTo(eixo, 1); expect(b[0].x1).toBeLessThan(n.x0); expect(b[0].x2).toBeGreaterThan(g.x1);
       if (t < L.dur) continue; const z = um(N, '= πrg'), igual = mede('=', 'cf', 28); expect(z.x0 - b[0].x2).toBeGreaterThan(5); expect(Math.abs(z.y - (igual.sobe - igual.desce) / 2 - y), 'a barra na altura do sinal de igual').toBeLessThan(1.5); expect((z.y - 23) % 30, 'o resultado senta na pauta').toBe(0);
@@ -309,7 +315,7 @@ describe('as contas à mão', () => {
     for (const t of todos(10)) for (const n of leQuadro(C.desenho(360, E(t))).nomes) expect(n.s).not.toMatch(/[/÷]/);
   });
   it('a conta da área tem folga de todos os lados, em todas as alturas', () => {
-    for (const H of C.alturas) for (const t of todos(10, 4).concat(todos(10, 5))) {
+    for (const H of C.alturas) for (const t of todos(10, 5).concat(todos(10, 6), todos(10, 7))) {
       const Q = leQuadro(C.desenho(H, E(t))), N = mao(Q), F = H === 240 ? 5.5 : 8; for (const n of N) { // (nenhuma janela usa a de 240)
         expect(n.y0, `${H}: "${n.s}" em cima`).toBeGreaterThanOrEqual(6); expect(n.x0).toBeGreaterThanOrEqual(44); const c = { ...n, x0: n.x0 - F, x1: n.x1 + F, y0: n.y0 - F, y1: n.y1 + F };
         for (const g of Q.tracos) if (!(g.c === 'f-r' && g.y1 === g.y2 && Math.abs(g.x2 - g.x1) === 82) && !/f-risca/.test(g.c)) expect(corta(c, g), `${H}: "${n.s}" a menos de ${F} px de ${g.c}`).toBe(false);
@@ -317,10 +323,17 @@ describe('as contas à mão', () => {
       }
     }
   });
-  it('a fatia acende com a frase dela, e o setor inteiro com "Juntas"; na figura pronta fica só a fatia', () => {
+  it('a fatia acende com a frase dela, mais forte com "a área dela"; com "juntas", todas acendem por igual, e ficam assim', () => {
     const luz = (t: number, dx: number, dy: number) => { const e = E(t), { s, C: c } = C.palco(360, e); return Math.max(0, ...leQuadro(C.desenho(360, e)).areas.filter((a) => a.c === 'f-vez' && dentro(a, c[0] + dx * s, c[1] + dy * s)).map((a) => a.op)); }, fatia = (t: number) => luz(t, 0, 3), resto = (t: number) => luz(t, -2, 1.5);
-    const p = L.M[4].ini + L.M[4].partes[1].a, m = L.M[5], area = m.trilhas.find((x) => x.nome === 'area')!; expect(fatia(p)).toBe(0); expect(fatia(p + 0.25)).toBeGreaterThanOrEqual(0.7);
-    for (const t of todos(30, 4)) expect(resto(t), `${t.toFixed(2)} s`).toBe(0); for (const t of todos(30, 5)) { const s = t - m.ini; if (s >= 0.25 && s <= area.b) expect(resto(t), `${s.toFixed(2)} s`).toBe(1); } expect([resto(L.dur), fatia(L.dur)]).toEqual([0, 1]);
+    const p = L.M[4].ini + L.M[4].partes[1].a; expect(fatia(p)).toBe(0); expect(fatia(L.M[4].fim - 0.1)).toBe(0.5); expect(fatia(L.M[5].ini + 0.25)).toBe(1);
+    for (const t of todos(30, 4).concat(todos(30, 5))) expect(resto(t), `${t.toFixed(2)} s: só uma fatia de cada vez`).toBe(0);
+    for (const t of todos(30, 6).concat(todos(30, 7), L.dur)) if (t > L.M[6].ini + 0.25) { expect(resto(t), `${t.toFixed(2)} s`).toBe(0.6); expect(fatia(t), `${t.toFixed(2)} s: iguais`).toBe(0.6); }
+  });
+  it('"juntas": a base da fatia cresce, igual para os dois lados e sem sair da borda, até ser a borda inteira', () => {
+    for (const H of C.alturas) { let antes = 0; for (const t of todos(30, 6)) { const e = E(t), { s, C: c } = C.palco(H, e), G = leQuadro(C.desenho(H, e)).tracos.filter((g) => g.c === 'f-cos' && g.e === 5); expect(G.length).toBeGreaterThan(0); const a = G.flatMap((g) => [[g.x1, g.y1], [g.x2, g.y2]]).map(([x, y]) => { expect(Math.abs(Math.hypot(x - c[0], y - c[1]) - 5 * s)).toBeLessThan(0.2); return (Math.atan2(c[1] - y, x - c[0]) * 180 / PI + 630) % 360 - 180; }), abre = Math.max(...a) - Math.min(...a); expect(Math.max(...a) + Math.min(...a)).toBeCloseTo(0, 0); expect(abre).toBeGreaterThanOrEqual(antes - 0.1); antes = abre; } expect(antes).toBeCloseTo(216, 0); }
+  });
+  it('a conta de Pitágoras sai inteira, de uma vez: nenhum termo some antes dos outros', () => {
+    for (const t of todos(60, 2)) { const N = mao(leQuadro(C.desenho(360, E(t)))); if (t > L.M[2].ini + 0.25) expect(N.length, `${t.toFixed(2)} s`).toBe(0); else if (N.length) { expect(N.map((n) => n.s)).toEqual(expect.arrayContaining(['g² = 3² + 4²', '= 9 + 16', '= 25'])); expect(new Set(N.map((n) => n.op.toFixed(2))).size, `${t.toFixed(2)} s`).toBe(1); } }
   });
   it('nada na tela sem frase que explique: o ângulo da lateral fica só na folha da direita', () => { for (const t of todos(10)) expect(C.desenho(360, E(t))).not.toMatch(/°/); });
   it('sobra folga entre o desenho e a linha da frase, em toda altura e em todo quadro', () => {

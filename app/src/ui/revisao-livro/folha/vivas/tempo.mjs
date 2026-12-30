@@ -16,8 +16,16 @@
  * `move`  { ate: valor final, em: segundos, apos: atraso, depois: 'outra trilha', reto: true = ritmo constante }. O atraso
  *         conta de quando o movimento do momento começa (já depois da espera) ou, com `depois`, de quando a outra acaba.
  *         Uma lista [{…}, {…}] move a mesma trilha mais de uma vez: cada item sai quando o anterior acaba.
+ *         `conta: true` = a trilha escreve uma conta: quem vem `depois` dela espera RESPIRO, e o fim do momento espera RESPIRO_FIM
+ *         (um número no lugar do true = os segundos de respiro, para o termo que ainda não fecha a conta).
+ *         `giro: true` = uma volta inteira, que pode durar até GIRO.
+ *
+ * O RITMO (dono, 29/12/2026: "Os movimentos quando nao te se introduz texto devem ser mais rapidos"; "deixar a conta sendo feita
+ * mais devagar"; "não consigo acompanhar as contas"): o que só se move, sem frase nova nem conta, anda depressa, em até SOLTO; a
+ * conta anda devagar e fica parada na tela, pronta, antes de qualquer outra coisa acontecer.
  */
-export const LETRAS = 38, MOMENTOS = [4, 6], CENA = 26;
+export const LETRAS = 38, MOMENTOS = [4, 8], CENA = 50;
+export const SOLTO = 0.8, GIRO = 1.8, RESPIRO = 1.6, RESPIRO_FIM = 2.2;
 /** frase e luz entram em 0,25 s; a espera é letras ÷ 24 (de 0,6 a 1,3 s); no fim, 0,8 s parado; no mínimo letras ÷ 13 na tela */
 export const ACENDE = 0.25, LER = 24, ESPERA = [0.6, 1.3], PARADA = 0.8, TELA = 13;
 /** no arrasto, o tempo parado pesa um quarto; o passo do relógio por quadro nunca passa de 0,05 s */
@@ -40,7 +48,7 @@ export function monta({ comeco, momentos }, numeros = {}) {
     const troca = (s) => s.replace(/\{([^{}]+)\}/g, (_, n) => (n in N ? br(N[n]) : erro(k, `{${n}} não está em numeros()`)));
     const falas = (Array.isArray(m.fala) ? m.fala : [m.fala]).map((p) => (typeof p === 'string' ? { t: troca(p) } : { com: p.com, t: troca(p.t) }));
     if (falas[0].com) erro(k, 'o primeiro pedaço da frase entra no segundo 0: não leva "com"');
-    const antes = { ...agora }, trilhas = [], acaba = {};
+    const antes = { ...agora }, trilhas = [], acaba = {}, folga = {};
     const poe = (nome, ate, a, b, op) => {
       if (!(nome in comeco)) erro(k, `"${nome}" não está no começo`);
       if (typeof ate !== 'number' || !(b > a)) erro(k, `"${nome}": falta o valor final ou a duração`);
@@ -58,14 +66,16 @@ export function monta({ comeco, momentos }, numeros = {}) {
     for (const [nome, v] of Object.entries(m.move || {})) {
       let de = e;
       for (const x of Array.isArray(v) ? v : [v]) {
-        if (x.depois != null) { if (!(x.depois in acaba)) erro(k, `"${nome}" vem depois de "${x.depois}", que ainda não andou neste momento`); de = Math.max(e, acaba[x.depois]); }
-        const a = de + (x.apos || 0); poe(nome, x.ate, a, a + x.em, { reto: !!x.reto }); de = a + x.em;
+        if (x.depois != null) { if (!(x.depois in acaba)) erro(k, `"${nome}" vem depois de "${x.depois}", que ainda não andou neste momento`); de = Math.max(e, acaba[x.depois] + (folga[x.depois] || 0)); }
+        const a = de + (x.apos || 0), respiro = x.conta === true ? RESPIRO : x.conta || 0;
+        if (!respiro && !falas.some((p) => p.com === nome) && x.em > (x.giro ? GIRO : SOLTO) + 1e-9) erro(k, `"${nome}" anda sem texto novo durante ${x.em} s: o que só se move leva até ${SOLTO} s (${GIRO} s com giro: true)`);
+        poe(nome, x.ate, a, a + x.em, { reto: !!x.reto, ...(respiro ? { conta: respiro } : {}) }); folga[nome] = respiro; de = a + x.em + respiro;
       }
     }
     if (!trilhas.length) erro(k, 'frase sem nada que se mova ou acenda');
     const partes = falas.map((p) => { if (!p.com) return { t: p.t, a: 0 }; const x = trilhas.find((y) => y.nome === p.com && !y.luz); if (!x) erro(k, `o pedaço "${p.t}" entra com "${p.com}", que não anda neste momento`); return { t: p.t, a: x.a, com: p.com }; });
     const letras = (p) => limpa(p.t).length, fala = limpa(falas.map((p) => p.t).join('')).trim();
-    const dur = Math.ceil(100 * Math.max(...trilhas.map((x) => x.b + PARADA), fala.length / TELA, ...partes.map((p) => p.a + letras(p) / TELA)) - 1e-6) / 100;
+    const dur = Math.ceil(100 * Math.max(...trilhas.map((x) => x.b + (x.conta ? Math.max(PARADA, x.conta >= RESPIRO ? RESPIRO_FIM : x.conta) : PARADA)), fala.length / TELA, ...partes.map((p) => p.a + letras(p) / TELA)) - 1e-6) / 100;
     M.push({ k, fala, partes, espera: e, dur, ini: r3(ini), fim: r3(ini + dur), trilhas, antes, depois: { ...agora } });
     ini = r3(ini + dur);
   });

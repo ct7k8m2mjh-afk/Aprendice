@@ -111,13 +111,13 @@ describe('o cubo que se abre', () => {
     expect(nomesDe(acesas(H, hora(4, 'cBase')))).toEqual(['base', 'lateral', 'lateral', 'lateral', 'lateral', 'tampa']);
     expect(acesas(H, hora(5, 'nove', 0)), 'a primeira face medida é a que tem os dois 3 nos lados').toEqual([ESQ]);
   });
-  it('a quantidade por extenso é a do desenho: cai o que a frase diz, e só isso, e quem deita se chama face, nunca "lado" (que é também a medida do quadrado)', () => {
+  it('a quantidade por extenso é a do desenho: cai o que a frase diz, e só isso, e quem deita se chama lateral, nunca "lado" (que é também a medida do quadrado)', () => {
     const anda = (k: number) => { const a = faces(em(L.M[k].ini)), b = faces(em(L.M[k].fim - 0.01)); return a.flatMap((f, i) => (f.some((p, j) => dist(p, b[i][j]) > 1e-6) ? [i] : [])); };
     const porExtenso = (k: number) => (L.M[k].fala.toLowerCase().match(/[a-zà-ú]+/g) || []).filter((p) => p in EXTENSO).map((p) => EXTENSO[p]);
     expect(nomesDe(anda(1))).toEqual(['tampa']); expect(nomesDe(anda(2))).toEqual(['lateral', 'lateral', 'lateral']); expect(nomesDe(anda(3))).toEqual(['lateral', 'tampa']);
-    expect(L.M[2].fala).toBe('Três faces deitam.'); expect(L.M[3].fala).toMatch(/^A última deita/); expect(L.M[4].fala, 'a câmera ainda vai subir: só diz de onde se olha').toMatch(/^De cima:/);
+    expect(L.M[2].fala).toBe('Abaixe três laterais.'); expect(L.M[3].fala).toMatch(/^A última leva a tampa/); expect(L.M[4].fala, 'a câmera ainda vai subir: só diz de onde se olha').toMatch(/^De cima, são 4 laterais/);
     expect(porExtenso(2), `"${L.M[2].fala}"`).toEqual([anda(2).length]); expect(acesas(300, L.M[2].ini + 0.3)).toHaveLength(anda(2).length);
-    for (const k of [0, 1, 3, 4, 5]) expect(porExtenso(k), `"${L.M[k].fala}"`).toEqual([]);
+    for (const k of [0, 1, 3, 4, 5, 6]) expect(porExtenso(k), `"${L.M[k].fala}"`).toEqual([]);
     expect(faces(em(L.M[3].ini)).filter((f, i) => C.NOMES[i] === 'lateral' && f.some((p) => p[2] > 1e-6)), '"a última": só um lado de pé').toHaveLength(1);
   });
   it.each(C.alturas as number[])('altura %i: cada medida fica no meio da aresta dela, e nenhum nome encosta no tracejado', (H) => {
@@ -125,33 +125,31 @@ describe('o cubo que se abre', () => {
     expect(lado).toHaveLength(1); expect(baixo).toHaveLength(1); const [l, b] = [lado[0], baixo[0]];
     expect(Math.abs((b.x0 + b.x1) / 2 - meioDe(x)), 'o nome de baixo').toBeLessThanOrEqual(5); expect(Math.max(...x) - b.x1, 'longe da face vizinha').toBeGreaterThanOrEqual(9); expect(b.y0 - Math.max(...y)).toBeGreaterThan(3); expect(b.y0 - Math.max(...y)).toBeLessThan(14);
     expect(Math.abs((l.y0 + l.y1) / 2 - meioDe(y)), 'o 3 do lado').toBeLessThanOrEqual(1); expect(Math.min(...x) - l.x1).toBeGreaterThan(3); expect(Math.min(...x) - l.x1).toBeLessThan(14);
-    // no cubo fechado: as duas de baixo no meio da aresta, a de pé ao lado dela e solta dentro da face
-    const t1 = L.M[1].ini - 0.1, q = C.palco(H, em(t1)), O = q.P([0, 0, 0]) as number[], N = (leQuadro(C.desenho(H, em(t1))) as Quadro).nomes;
-    for (const [s, p] of [['a = 3 cm', [A, 0, 0]], ['3', [0, A, 0]]] as [string, P3][]) { const v = q.P(p) as number[], m = [(O[0] + v[0]) / 2, (O[1] + v[1]) / 2], n = N.filter((k) => k.s === s && !k.c.includes('t-semh'))[0], d = dist(v, O); expect(Math.abs(((n.x0 + n.x1) / 2 - m[0]) * (v[0] - O[0]) + ((n.y0 + n.y1) / 2 - m[1]) * (v[1] - O[1])) / d, `"${s}" no meio da aresta`).toBeLessThanOrEqual(1.5); }
-    const pe = N.find((n) => n.c.includes('t-semh'))!, topo = (q.P([0, 0, A]) as number[])[1]; expect(pe.x0 - O[0]).toBeGreaterThan(5); expect(pe.x0 - O[0]).toBeLessThan(14); expect(pe.y0).toBeGreaterThan(topo + 4); expect(pe.y1).toBeLessThan(O[1] - 4);
+    // no cubo fechado, o nome acompanha a aresta azul enquanto o cubo gira: no meio dela e a mesma distância do traço
+    for (const t of quando(30, 0.3, L.M[1].ini - 0.01)) { const q = C.palco(H, em(t)), O = q.P([0, 0, 0]) as number[], v = q.P([A, 0, 0]) as number[], n = le(H, t).nomes.find((k) => k.s === 'a = 3 cm')!, d = dist(v, O); expect(Math.abs(((n.x0 + n.x1) / 2 - (O[0] + v[0]) / 2) * (v[0] - O[0]) + ((n.y0 + n.y1) / 2 - (O[1] + v[1]) / 2) * (v[1] - O[1])) / d, `${t.toFixed(2)} s: "a = 3 cm" no meio da aresta`).toBeLessThanOrEqual(1.5); }
     for (const t of quando(30)) { const Q = leQuadro(C.desenho(H, em(t))) as Quadro; for (const n of Q.nomes) if (n.op >= 0.3) for (const r of Q.tracos) if (r.c === 'f-pj') for (let k = 0; k <= 40; k++) { const X = r.x1 + (r.x2 - r.x1) * k / 40, Y = r.y1 + (r.y2 - r.y1) * k / 40, d = Math.hypot(Math.max(n.x0 - X, 0, X - n.x1), Math.max(n.y0 - Y, 0, Y - n.y1)); if (d < 8) throw new Error(`${t.toFixed(2)} s: "${n.s}" a ${d.toFixed(1)} px do tracejado`); } }
   });
   it('uma cor, um sentido: só o resultado é colorido, no desenho e na regra da página; e toda área tem a unidade na frase', () => {
     for (const t of quando(10)) for (const n of (leQuadro(C.desenho(300, em(t))) as Quadro).nomes) expect(n.c.filter((c) => /^t-(sen|cos|p|f)$/.test(c)), `${t.toFixed(2)} s: "${n.s}"`).toEqual(n.s === '54 cm²' ? ['t-f'] : []);
     const regra = JSON.stringify(JSON.parse(readFileSync(resolve(__dirname, '../../../docs/revisao/mat/folhas/M11.1.json'), 'utf-8')).folhas[1].regra); expect(regra).toContain('S = 6$a^{2}$'); expect(regra).not.toMatch(/\[(sen|cos):/);
-    for (const { fala } of L.M) expect(fala, 'área sem cm²').not.toMatch(/(?<![\d,])(?:9|54)(?! cm²)/); expect(L.M[5].fala).toMatch(/9 cm².*54 cm²/);
+    for (const { fala } of L.M) expect(fala, 'área sem cm²').not.toMatch(/(?<![\d,])(?:9|54)(?! cm²| = )/); expect(L.M[5].fala).toMatch(/= 9 cm²\.$/); expect(L.M[6].fala).toMatch(/= 54 cm²\.$/);
   });
-  it('as três arestas de 3 cm saem do mesmo canto; no fim, as seis faces têm 9 cm² e a conta está inteira', () => {
+  it('no começo, uma aresta só, azul e com o nome dela; no fim, as seis faces têm 9 cm² e a conta está inteira', () => {
     const q = leQuadro(C.desenho(300, em(L.M[1].ini - 0.1))) as Quadro, az = q.tracos.filter((x) => x.c === 'f-arco'), O = C.palco(300, em(L.M[1].ini - 0.1)).P([0, 0, 0]);
-    expect(az).toHaveLength(3); for (const x of az) expect(Math.min(dist([x.x1, x.y1], O), dist([x.x2, x.y2], O))).toBeLessThan(0.1);
-    expect(q.nomes.filter((n) => n.op === 1).map((n) => n.s).sort()).toEqual(['3', '3', 'a = 3 cm']);
+    expect(az).toHaveLength(1); expect(Math.min(dist([az[0].x1, az[0].y1], O), dist([az[0].x2, az[0].y2], O))).toBeLessThan(0.1);
+    expect(q.nomes.map((n) => n.s)).toEqual(['a = 3 cm']);
     const f = leQuadro(C.desenho(300)) as Quadro, s = f.nomes.map((n) => n.s); expect(s.filter((x) => x === '9 cm²')).toHaveLength(6); expect(aMao(300, L.dur).map(escreve)).toEqual(['S = 6 · a²', 'S = 6 · 3² = 6 · 9 = 54 cm²']);
   });
   it.each(C.alturas as number[])('altura %i: a frase não adianta o desenho: cada pedaço só acende junto (ou depois) da peça e do número dele', (H) => {
     const op = (t: number, s: string) => le(H, t).nomes.filter((n) => n.s === s).map((n) => n.op).sort((a, b) => b - a), lados = [1, 2, 3, 4].map((i) => (C.NOMES[i] === 'lateral' ? i : NaN));
     // o que cada pedaço diz, e a parte menos acesa daquilo no desenho
     const DIZ: Record<string, (t: number) => number> = {
-      ' 4 laterais,': (t) => Math.min(...lados.map((i) => luzes(H, t)[i]), op(t, 'lateral')[3] ?? 0, op(t, '4')[0] ?? 0),
+      ' são 4 laterais,': (t) => Math.min(...lados.map((i) => luzes(H, t)[i]), op(t, 'lateral')[3] ?? 0, op(t, '4')[0] ?? 0),
       ' tampa': (t) => Math.min(luzes(H, t)[TAMPA], op(t, 'tampa')[0] ?? 0, op(t, '+ 1')[0] ?? 0),
       ' e base.': (t) => Math.min(luzes(H, t)[BASE], op(t, 'base')[0] ?? 0, op(t, '+ 1')[1] ?? 0),
       ' = 9 cm².': (t) => Math.min(op(t, '9 cm²')[0] ?? 0, op(t, 'a = 3 cm').concat(op(t, 'a = 3'))[0] ?? 0, op(t, '3')[0] ?? 0),
-      ' As 6:': (t) => Math.min(op(t, '9 cm²')[5] ?? 0, op(t, 'S = 6 ·')[0] ?? 0),
-      ' 54 cm².': (t) => Math.min(op(t, '= 6 · 9')[0] ?? 0, op(t, '54 cm²')[0] ?? 0),
+      ': 6 · 9': (t) => Math.min(...luzes(H, t), op(t, '9 cm²')[5] ?? 0, op(t, 'S = 6 ·')[1] ?? 0, op(t, '3²')[0] ?? 0, op(t, '= 6 · 9')[0] ?? 0),
+      ' = 54 cm².': (t) => Math.min(op(t, '= 6 · 9')[0] ?? 0, op(t, '54 cm²')[0] ?? 0),
     };
     const vistos = new Set<string>();
     for (const t of quando(40, L.M[4].ini)) for (const p of estado(L, t).pedacos as { t: string; op: number }[]) { const s = limpa(p.t) as string; if (!DIZ[s] || p.op <= 0) continue; vistos.add(s); expect(DIZ[s](t), `${t.toFixed(2)} s: "${s}" a ${p.op.toFixed(2)}`).toBeGreaterThanOrEqual(p.op - 0.03); }
@@ -178,8 +176,8 @@ describe('o cubo que se abre', () => {
     expect(passos.filter((p) => !/· \/|·$/.test(p))).toEqual(['4', '4 + 1', '4 + 1 + 1', '4 + 1 + 1 = 6 faces', 'S = 6 · a²', 'S = 6 · a² / S = 6 · 3²', 'S = 6 · a² / S = 6 · 3² = 6 · 9', 'S = 6 · a² / S = 6 · 3² = 6 · 9 = 54 cm²']);
     expect([A ** 2, 6 * A ** 2]).toEqual([9, 54]);
   });
-  it('a aresta se chama a do começo ao fim: a = 3 cm na frase, na aresta azul do cubo e na figura pronta, e a regra da página usa o mesmo a', () => {
-    expect(L.M[0].fala).toContain('a = 3 cm'); expect(C.desc).toMatch(/aresta a igual a 3 centímetros.*6 vezes a², ou seja, 6 vezes 3 ao quadrado: 6 vezes 9, que dá 54/);
+  it('a aresta se chama a do começo ao fim: a = 3 cm na aresta azul do cubo e na figura pronta, e a regra da página usa o mesmo a', () => {
+    expect(L.M[0].fala).toBe('Este cubo tem aresta de 3 cm.'); expect(C.desc).toMatch(/aresta a igual a 3 centímetros.*6 vezes a², ou seja, 6 vezes 3 ao quadrado: 6 vezes 9, que dá 54/);
     expect(JSON.parse(readFileSync(resolve(__dirname, '../../../docs/revisao/mat/folhas/M11.1.json'), 'utf-8')).folhas[1].regra.tabela.cab, 'o a da regra').toContain('cubo de aresta a');
     for (const t of [L.M[0].ini + 0.26, L.M[1].ini - 0.1]) expect((leQuadro(C.desenho(300, em(t))) as Quadro).nomes.filter((n) => n.s === 'a = 3 cm' && n.op === 1)).toHaveLength(1);
     for (const H of C.alturas as number[]) {
@@ -190,20 +188,28 @@ describe('o cubo que se abre', () => {
       expect(az.some((r) => igual(r, [X, Y, X2, Y])), 'o de baixo, com o nome a').toBe(true); expect(az.some((r) => igual(r, [X, Y0, X, Y])), 'o da esquerda, com o 3').toBe(true);
     }
   });
-  it('dá tempo de contar: um lado a cada 0,3 s ou mais, e no fim uma face a cada 0,4 s ou mais', () => {
-    const INST = (k: number) => quando(60, L.M[k].ini + 0.3, L.M[k].fim - 0.02).map((t): [number, number[]] => [t, luzes(300, t)]);
-    const quandoAcende = (k: number) => { const I = INST(k); return faces(em(0)).map((_, i) => I.find(([, l]) => l[i] >= 0.5)![0]); }, emFila = (v: number[]) => [...v].sort((a, b) => a - b), passos = (v: number[]) => v.slice(1).map((x, i) => x - v[i]);
-    const cima = emFila(quandoAcende(4)); for (const d of passos(cima)) expect(d).toBeGreaterThan(0.3);
-    const area = quandoAcende(5); for (const d of passos(emFila(area))) expect(d).toBeGreaterThan(0.4);
-    // a luz e o "9 cm²" chegam juntos na mesma face, da esquerda para a direita
-    const ordem = [ESQ, FUNDO, BASE, FRENTE, DIR, TAMPA]; expect(ordem.map((i) => area[i])).toEqual(emFila(area));
-    for (const t of quando(30, L.M[5].ini + 0.3)) { const n = le(300, t).nomes.filter((x) => x.s === '9 cm²' && x.op >= 0.5).length, u = ordem.findIndex((i) => luzes(300, t)[i] >= 0.9); if (u > 0) expect([u + 1, u + 2], `${t.toFixed(2)} s`).toContain(n); }
+  it('dá para contar: os quatro lados acendem um depois do outro e ficam acesos; a tampa e a base vêm cada uma na sua vez', () => {
+    const I = quando(60, L.M[4].ini + 0.3, L.M[4].fim - 0.02).map((t): [number, number[]] => [t, luzes(300, t)]), v = faces(em(0)).map((_, i) => I.find(([, l]) => l[i] >= 0.5)![0]).sort((a, b) => a - b), passo = v.slice(1).map((x, i) => x - v[i]);
+    for (const d of passo.slice(0, 3)) expect(d).toBeGreaterThan(0.15); for (const d of passo.slice(3)) expect(d).toBeGreaterThan(0.4);
+    for (let i = 1; i < I.length; i++) I[i][1].forEach((l, f) => expect(l, `${I[i][0].toFixed(2)} s: a face ${f} apaga no meio da conta`).toBeGreaterThanOrEqual(I[i - 1][1][f]));
   });
-  it('o 9 da conta é o 9 cm² das faces: as seis acendem juntas quando ele entra, e ele fica meio segundo na tela antes do 54', () => {
-    const tem = (t: number, s: string) => aMao(300, t).flat().find((n) => n.s === s)?.op ?? 0, T = quando(60, hora(5, 'regra', 0)), entra = T.find((t) => tem(t, '= 6 · 9') > 0)!, inteiro = T.find((t) => tem(t, '= 6 · 9') === 1)!, soma = T.find((t) => tem(t, '54 cm²') > 0)!;
-    expect(inteiro - entra).toBeLessThan(0.35); expect(soma - inteiro, 'tempo de ler 6 · 9').toBeGreaterThanOrEqual(0.5);
-    for (const t of T) { const l = luzes(300, t); expect(Math.max(...l) - Math.min(...l), `${t.toFixed(2)} s: as seis juntas`).toBeLessThan(0.02); if (t < entra - 0.02 || t >= soma) expect(Math.max(...l), `${t.toFixed(2)} s`).toBe(0); }
-    expect(acesas(300, inteiro + 0.05)).toHaveLength(6);
+  it('a face que continua na vez não pisca: a da esquerda fica acesa da contagem até o fim, também nas trocas de momento', () => {
+    for (const t of quando(60, hora(4, 'conta4'))) expect(luzes(300, t)[ESQ], `${t.toFixed(2)} s`).toBeGreaterThan(0.99);
+  });
+  it('o 9 cm² aparece na face medida, fica 1 s sozinho e logo vai para as outras cinco, da esquerda para a direita', () => {
+    const { P } = C.palco(300, em(L.dur)), T = quando(60, L.M[5].ini, L.M[5].fim), tem = (t: number, i: number) => { const [x, y] = P(meio(aberto[i])) as number[]; return le(300, t).nomes.find((n) => n.s === '9 cm²' && Math.abs(n.x - x) < 1 && Math.abs(n.y - y) < 20)?.op ?? 0; };
+    const v = [ESQ, FUNDO, BASE, FRENTE, DIR, TAMPA].map((i) => T.find((t) => tem(t, i) >= 0.99)!); expect(v).toEqual([...v].sort((a, b) => a - b));
+    expect(T.find((t) => tem(t, FUNDO) > 0)! - v[0], 'tempo de ler 3 · 3 = 9').toBeGreaterThanOrEqual(0.95); expect(v[5] - v[0]).toBeLessThan(1.9);
+    for (const t of T) if (t > L.M[5].ini + 0.3) expect(acesas(300, t), 'só a face medida fica acesa').toEqual([ESQ]);
+  });
+  it('a conta anda devagar: "S = 6 · a²", "6 · 3²", "6 · 9" e "54 cm²" ficam pelo menos 1,5 s na tela, prontos e parados, com as seis faces acesas', () => {
+    const tem = (t: number, s: string) => aMao(300, t).flat().find((n) => n.s === s)?.op ?? 0, T = quando(60, L.M[6].ini + 0.3), nomes = ['a²', '3²', '= 6 · 9', '54 cm²'], trilhas = ['regra', 'tres', 'seis9', 'total'], entra = trilhas.map((n) => hora(6, n, 0)), inteiro = nomes.map((s, i) => T.find((t) => t >= hora(6, trilhas[i]) && tem(t, s) === 1)!);
+    inteiro.forEach((t, i) => { const ate = i < 3 ? entra[i + 1] : L.dur; expect(ate - t, `"${nomes[i]}"`).toBeGreaterThanOrEqual(1.5); expect(C.desenho(300, em(t + 0.02))).toBe(C.desenho(300, em(ate - 0.05))); });
+    for (const t of T) expect(acesas(300, t), `${t.toFixed(2)} s`).toHaveLength(6);
+  });
+  it('abrir o cubo é rápido: de 0,5 a 0,8 s por movimento; só a volta da câmera, que arrasta a cruz inteira, passa disso', () => {
+    for (const [k, n] of [[0, 'az'], [1, 'tampa'], [2, 'lados'], [3, 'ultimo'], [4, 'conta4']] as [number, string][]) { const d = hora(k, n) - hora(k, n, 0); expect(d, n).toBeGreaterThan(0.499); expect(d, n).toBeLessThan(0.801); }
+    expect(hora(4, 'el') - hora(4, 'el', 0)).toBeLessThan(1.11); expect(L.dur).toBeLessThan(30);
   });
   it.each(C.alturas as number[])('altura %i: entre o desenho e a frase há 16 px livres na tela, mesmo na janela mais baixa, em todo quadro', (H) => {
     // na janela mais baixa (1366x657) a folha encolhe para 0,775; as letras da frase começam 4 px abaixo do pé do desenho

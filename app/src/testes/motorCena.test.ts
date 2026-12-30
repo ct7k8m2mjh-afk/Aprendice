@@ -17,8 +17,8 @@ import * as solido from '../ui/revisao-livro/folha/vivas/solido.mjs';
 
 const { monta, estado, volta, avanca, arrasta, espera, br, limpa, pronto, assenta, suave } = tempo as Record<string, (...a: any[]) => any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 const R = { comeco: { a: 0, luzA: 0, luzB: 0, soma: 0 }, momentos: [
-  { fala: 'A tampa levanta.', luz: { luzA: 1 }, move: { a: { ate: 90, em: 1 } } },
-  { fala: ['Seis faces', { com: 'soma', t: ' somam {total} cm².' }], luz: ['luzB'], move: { a: [{ ate: 0, em: 1, reto: true }, { ate: 10, em: 0.5, apos: 0.2 }], soma: { ate: 1, em: 0.4, depois: 'a' } } },
+  { fala: 'A tampa levanta.', luz: { luzA: 1 }, move: { a: { ate: 90, em: 1, giro: true } } },
+  { fala: ['Seis faces', { com: 'soma', t: ' somam {total} cm².' }], luz: ['luzB'], move: { a: [{ ate: 0, em: 1, reto: true, giro: true }, { ate: 10, em: 0.5, apos: 0.2 }], soma: { ate: 1, em: 0.4, depois: 'a' } } },
 ] };
 
 describe('o tempo da cena', () => {
@@ -54,9 +54,15 @@ describe('o tempo da cena', () => {
     let ant = -1; for (let d = 0; d <= 1.0001; d += 0.002) { const t = assenta(L, arrasta(L, 0, d)); expect(estado(L, t).pedacos[0].op).toBe(1); expect(t).toBeGreaterThanOrEqual(ant); ant = t; }
     expect(ant).toBe(L.dur); expect(assenta(L, arrasta(L, 3, -9))).toBe(0.25);
   });
+  it('o ritmo (dono, 29/12): o que só se move leva até 0,8 s; a conta pronta fica parada 1,6 s, e 2,2 s no fim do momento', () => {
+    const com = (move: object) => monta({ comeco: { a: 0, b: 0 }, momentos: [{ fala: ['Oi.', { com: 'b', t: ' Tchau.' }], move }] }, {}).M[0];
+    expect(() => com({ a: { ate: 1, em: 0.9 }, b: { ate: 1, em: 0.3 } })).toThrow('sem texto novo'); expect(() => com({ a: { ate: 1, em: 1.9, giro: true }, b: { ate: 1, em: 0.3 } })).toThrow('sem texto novo');
+    const m = com({ a: { ate: 1, em: 2, conta: true }, b: { ate: 1, em: 0.4, depois: 'a', conta: true } }), [a, b] = m.trilhas; expect(b.a - a.b).toBeCloseTo(1.6, 6); expect(m.dur - b.b).toBeCloseTo(2.2, 1);
+    const n = com({ a: { ate: 1, em: 1, conta: 0.3 }, b: { ate: 1, em: 0.4, depois: 'a' } }).trilhas; expect(n[1].a - n[0].b).toBeCloseTo(0.3, 6);
+  });
   it('erro de quem escreve aparece na hora', () => {
     const com = (m: object) => () => monta({ comeco: { a: 0 }, momentos: [{ fala: 'Oi.', ...m }] }, {});
-    expect(com({ move: { b: { ate: 1, em: 1 } } })).toThrow('"b" não está no começo'); expect(com({})).toThrow('sem nada'); expect(com({ fala: 'São {x}.', luz: { a: 1 } })).toThrow('{x}');
+    expect(com({ move: { b: { ate: 1, em: 0.5 } } })).toThrow('"b" não está no começo'); expect(com({})).toThrow('sem nada'); expect(com({ fala: 'São {x}.', luz: { a: 1 } })).toThrow('{x}');
     expect(com({ fala: ['Oi', { com: 'a', t: ' b.' }], luz: { a: 1 } })).toThrow('não anda'); expect(com({ move: { a: { ate: 1 } } })).toThrow('duração'); expect(com({ move: { a: { ate: 1, em: 1, depois: 'z' } } })).toThrow('"z"');
   });
   it('número escrito como na folha', () => { expect([br(-4), br(0.5), br(1250), br(54), br('216°')]).toEqual(['−4', '0,5', '1\u2009250', '54', '216°']); expect(limpa('A [sen:raiz] é **0**.')).toBe('A raiz é 0.'); });
@@ -111,7 +117,7 @@ describe('o tocador', () => {
     for (let i = 0; i < 70 && !el.querySelector('.fo-gira'); i++) await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
     expect(el.querySelector('.fo-gira'), 'a cena carregou').not.toBeNull();
   };
-  const frase = () => el.querySelector('.fo-cena-pe p')!.textContent, botao = () => el.querySelector('.fo-cena-de')?.getAttribute('aria-label'), desenho = () => el.querySelector('.fo-gira>g')!.innerHTML, clica = async (s: string) => act(async () => { el.querySelector<HTMLElement>(s)!.click(); });
+  const frase = () => el.querySelector('.fo-cena-pe p')!.textContent, botao = () => el.querySelector('.fo-cena-de')?.textContent, DE_NOVO = 'Assistir de novo', desenho = () => el.querySelector('.fo-gira>g')!.innerHTML, clica = async (s: string) => act(async () => { el.querySelector<HTMLElement>(s)!.click(); });
   beforeEach(() => { (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true; fila = new Map(); agora = 1000; n = 0; vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => { fila.set(++n, f); return n; }); vi.stubGlobal('cancelAnimationFrame', (i: number) => { fila.delete(i); }); el = document.body.appendChild(document.createElement('div')); raiz = createRoot(el); });
   afterEach(async () => { await act(async () => { raiz.unmount(); }); el.remove(); document.querySelector('.abertura')?.remove(); vi.unstubAllGlobals(); expect(ocupada()).toBe(false); });
 
@@ -120,16 +126,18 @@ describe('o tocador', () => {
     expect(desenho()).toBe(fim); expect(botao()).toBeUndefined(); expect(frase()).toMatch(/54/);
     await clica('.fo-cena-pe button'); const um = desenho(); await relogio(1); expect(desenho()).toBe(um); expect(um).not.toBe(fim); expect(frase()).not.toMatch(/54/);
   });
-  it('espera a abertura do site sair e mais meio segundo; travado, anda só um passo; pausa, encerra e não toca sozinha de novo', async () => {
+  it('espera a abertura do site sair e mais meio segundo; travado, anda só um passo; não tem pausa; "Assistir de novo" recomeça; não toca sozinha de novo', async () => {
     const veu = document.body.appendChild(document.createElement('div')); veu.className = 'abertura';
     await nasce(); const primeiro = desenho(); await relogio(1); expect(desenho()).toBe(primeiro);
-    veu.remove(); await relogio(0.45); expect(desenho()).toBe(primeiro); await relogio(0.6); expect(desenho()).not.toBe(primeiro); expect(botao()).toBe('Pausar');
+    veu.remove(); await relogio(0.45); expect(desenho()).toBe(primeiro); await relogio(0.6); expect(desenho()).not.toBe(primeiro); expect(botao()).toBe(DE_NOVO); expect(el.querySelectorAll('.fo-cena-pe button').length, 'um botão só').toBe(1);
     const L = (window as unknown as { __cena: { r: { t: number }; linha: { dur: number } } }).__cena, t = L.r.t; agora += 1500; await relogio(1 / 60); expect(L.r.t - t).toBeLessThanOrEqual(0.0501);
-    await clica('.fo-cena-de'); const parado = desenho(); await relogio(1); expect(desenho()).toBe(parado); expect(botao()).toBe('Continuar');
+    // clicar no desenho não para nada; o botão volta ao começo e segue tocando
+    const g0 = el.querySelector('.fo-gira') as SVGSVGElement; g0.setPointerCapture = () => {}; await act(async () => { for (const x of ['pointerdown', 'pointerup']) g0.dispatchEvent(new MouseEvent(x, { bubbles: true, clientX: 100, button: 0 })); }); const antes = L.r.t; await relogio(0.5); expect(L.r.t).toBeGreaterThan(antes + 0.4);
+    await relogio(2); await clica('.fo-cena-de'); expect(L.r.t).toBeLessThan(0.1); await relogio(1); expect(L.r.t).toBeCloseTo(1, 1);
     // o "Assistir" do exemplo começou: a figura fica pronta
-    const exemplo = () => {}; await act(async () => { tomaVez(exemplo); }); expect(L.r.t).toBe(L.linha.dur); expect(botao()).toBe('Tocar de novo'); soltaVez(exemplo);
-    await act(async () => { raiz.unmount(); }); raiz = createRoot(el); await nasce(); const volta = desenho(); await relogio(2); expect(desenho()).toBe(volta); expect(botao()).toBe('Tocar de novo');
-    await clica('.fo-cena-de'); await relogio(0.6); expect(desenho()).not.toBe(volta); expect(botao()).toBe('Pausar');
+    const exemplo = () => {}; await act(async () => { tomaVez(exemplo); }); expect(L.r.t).toBe(L.linha.dur); soltaVez(exemplo);
+    await act(async () => { raiz.unmount(); }); raiz = createRoot(el); await nasce(); const volta = desenho(); await relogio(2); expect(desenho()).toBe(volta);
+    await clica('.fo-cena-de'); await relogio(0.6); expect(desenho()).not.toBe(volta);
   });
   const cena = () => (window as unknown as { __cena: { r: { t: number; anda: boolean }; linha: { dur: number } } }).__cena;
   /** `false`: a figura ficou com a tecla (o livro não reage a ela) */
@@ -140,9 +148,7 @@ describe('o tocador', () => {
     // num campo de texto ou com a lista da véspera aberta por cima, a história segue
     const campo = document.body.appendChild(document.createElement('input')), lista = document.createElement('div'); lista.className = 'lv-vesp-pop';
     expect(await esc(campo)).toBe(true); campo.remove(); document.body.append(lista); expect(await esc(document.body)).toBe(true); lista.remove(); expect(L.r.anda).toBe(true);
-    expect(await esc(document.body)).toBe(false); expect(L.r.t).toBe(L.linha.dur); expect(botao()).toBe('Tocar de novo'); expect(await esc(document.body)).toBe(true); expect(await esc(el.querySelector('.fo-cena-de')!)).toBe(true);
-    // pausada no meio, também
-    await daCapo(); await clica('.fo-cena-de'); expect(botao()).toBe('Continuar'); expect(await esc(document.body)).toBe(false); expect(botao()).toBe('Tocar de novo');
+    expect(await esc(document.body)).toBe(false); expect(L.r.t).toBe(L.linha.dur); expect(await esc(document.body)).toBe(true); expect(await esc(el.querySelector('.fo-cena-de')!)).toBe(true);
   });
   it('com "reduzir movimento", o Esc só é da figura com o foco nela', async () => {
     await nasce(true); await clica('.fo-cena-pe button'); expect(await esc(document.body)).toBe(true); expect(await esc(el.querySelector('.fo-gira')!)).toBe(false); expect(cena().r.t).toBe(cena().linha.dur);
@@ -152,6 +158,8 @@ describe('o tocador', () => {
     g.setPointerCapture = () => {}; g.getBoundingClientRect = () => ({ x: 0, y: 0, left: 0, top: 0, right: 668, bottom: 300, width: 668, height: 300, toJSON() {} });
     const mao = async (tipo: string, x: number) => act(async () => { g.dispatchEvent(new MouseEvent(tipo, { bubbles: true, clientX: x, button: 0 })); });
     await mao('pointerdown', 600); for (let x = 590; x >= 20; x -= 10) { await mao('pointermove', x); expect((el.querySelector('.fo-cena-pe p span') as HTMLElement).style.opacity).toBe(''); }
-    expect(L.r.t).toBe(tempo.ACENDE); for (let x = 30; x <= 620; x += 10) await mao('pointermove', x); expect(L.r.t).toBe(L.linha.dur); await mao('pointerup', 620); expect(botao()).toBe('Tocar de novo');
+    expect(L.r.t).toBe(tempo.ACENDE); for (let x = 30; x <= 620; x += 10) await mao('pointermove', x); expect(L.r.t).toBe(L.linha.dur); await mao('pointerup', 620);
+    // soltou no meio: a história segue dali, sozinha
+    await mao('pointerdown', 600); for (let x = 590; x >= 300; x -= 10) await mao('pointermove', x); const t = L.r.t; await relogio(0.5); expect(L.r.t, 'na mão, fica').toBe(t); await mao('pointerup', 300); await relogio(0.5); expect(L.r.t).toBeGreaterThan(t + 0.4);
   });
 });

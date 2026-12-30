@@ -4,8 +4,10 @@
  * (docs/revisao/mat/folhas/figuras/<nome>.mjs, com a cópia em vivas/ conferida por teste) e só é baixada quando a página abre.
  * UM número manda em tudo: `t`, em segundos. `mostra(t)` escreve na mesma passada o desenho, a frase e o que o leitor de tela
  * ouve; a frase não tem relógio próprio e por isso não adianta nem atrasa (tempo.mjs).
- * Toca sozinha uma vez por visita, depois que a abertura do site sai; termina na figura pronta. O aluno arrasta o desenho para
- * a frente e para trás, clica para pausar, anda de momento em momento com ‹ e ›. Com "reduzir movimento", abre pronta.
+ * Toca sozinha uma vez por visita, depois que a abertura do site sai; termina na figura pronta. NÃO TEM PAUSA (dono, 29/12/2026:
+ * "Eu não quero que tenha a opcao de pausar o video […] em vez de pausar, coloque no lugar, um  botao \"assistir de novo\""):
+ * o único botão é esse. Quem quer rever um pedaço puxa o desenho com o mouse; ao soltar, a história segue dali. Pelo teclado, com o
+ * foco no desenho, as setas andam de momento em momento. Com "reduzir movimento", abre pronta, e ‹ › mostram cada momento parado.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as Tecla, type PointerEvent as Mao } from 'react';
 import { reduz } from '../comum';
@@ -33,13 +35,17 @@ export const temCena = (f: unknown): boolean => arquivo((f as FigPronta).cena ||
 /** as que já tocaram nesta visita: voltar à página mostra a figura pronta */
 const TOCADAS = new Set<string>();
 /** espera depois da abertura do site (ms), limite da carga (ms), quanto da largura da figura vale a história inteira no arrasto */
+/** a seta do "Assistir de novo", de um traço só, como se faz à mão (traço próprio; referências: folha de setas do Nano Banana 2 para o
+ *  gesto e o Refresh Button do 21st.dev, https://21st.dev/@starc007/components/beui-refresh-button, para a volta que ela dá no clique) */
+const SETA = 'M15.1 5.7C17.4 8 17.3 12.3 14.9 14.9C12.5 17.5 8.3 18.1 5.5 16.2C2.5 14.1 2.2 9.9 4.2 7.1C5.9 4.8 8.7 3.9 12.4 4.2M9.2 1.5L12.8 4.2L9.9 7.3';
 const ESPERA = 500, CARGA = 2000, MAO = 0.72, FOLGA = 4;
-type Modo = 'toca' | 'pausa' | 'fim';
+/** `meio`: parada num instante (só com "reduzir movimento" e nas fotos) */
+type Modo = 'toca' | 'meio' | 'fim';
 
 export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) {
   const nome = f.cena!, svg = useRef<SVGSVGElement>(null), g = useRef<SVGGElement>(null), frase = useRef<HTMLParagraphElement>(null), voz = useRef<HTMLDivElement>(null), caixa = useRef<HTMLDivElement>(null);
   const [cena, setCena] = useState<Cena | null>(null), [falhou, setFalhou] = useState(false), [parado, setParado] = useState(reduz);
-  const [modo, setModo] = useState<Modo>(() => (reduz() || TOCADAS.has(nome) ? 'fim' : 'toca')), [k, setK] = useState(0);
+  const [voltas, setVoltas] = useState(0), [modo, setModo] = useState<Modo>(() => (reduz() || TOCADAS.has(nome) ? 'fim' : 'toca')), [k, setK] = useState(0);
   const r = useRef({ t: 0, k: -1, anda: false, espera: false, id: 0, ant: 0, desde: 0 }).current, L = cena?.linha;
 
   /** o único lugar que escreve na tela */
@@ -58,8 +64,6 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
     if (avisa && voz.current) voz.current.textContent = e.fala;
   };
   const larga = () => { r.anda = r.espera = false; cancelAnimationFrame(r.id); };
-  /** para onde está; perto do começo de um momento, com a frase já acesa */
-  const pausa = () => { if (!L) return; larga(); mostra(TP.assenta(L, r.t)); setModo(r.t >= L.dur ? 'fim' : 'pausa'); };
   const encerra = () => { if (!L) return; larga(); TOCADAS.add(nome); mostra(L.dur); setModo('fim'); soltaVez(vez.current); };
   const passo = (agora: number) => {
     if (!r.anda || !L) return;
@@ -76,12 +80,12 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
     if (r.t >= L.dur) encerra();
   };
   const toca = (de: number, avisa = false) => { if (!L) return; larga(); TOCADAS.add(nome); tomaVez(vez.current); mostra(de, avisa); r.anda = true; r.ant = 0; setModo('toca'); r.id = requestAnimationFrame((a) => ac.current.passo(a)); };
-  /** o botão redondo, o clique no desenho e a barra de espaço */
-  const botao = () => { if (!L || parado) return; if (r.anda) pausa(); else toca(r.t >= L.dur ? 0 : r.t); };
+  /** o botão "Assistir de novo" e a barra de espaço */
+  const deNovo = () => { if (L && !parado) toca(0, true); };
   /** ‹ e ›: o momento toca de novo desde o começo; com "reduzir movimento", aparece pronto, parado */
   const momento = (d: 1 | -1) => {
     if (!L) return;
-    if (parado) { const n = Math.max(0, Math.min(L.M.length - 1, r.k + d)); larga(); mostra(TP.pronto(L, n), true); setModo(n === L.M.length - 1 ? 'fim' : 'pausa'); return; }
+    if (parado) { const n = Math.max(0, Math.min(L.M.length - 1, r.k + d)); larga(); mostra(TP.pronto(L, n), true); setModo(n === L.M.length - 1 ? 'fim' : 'meio'); return; }
     const x = d > 0 ? TP.avanca(L, r.t) : TP.volta(L, r.t);
     if (x >= L.dur) { encerra(); if (voz.current) voz.current.textContent = L.M[L.M.length - 1].fala; } else toca(x, true);
   };
@@ -113,7 +117,7 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
   // só em desenvolvimento: leva a cena a um instante (as fotos e a conferência no navegador)
   useEffect(() => {
     if (!import.meta.env.DEV || !L) return;
-    const w = window as unknown as { __cena?: unknown }, eu = { nome, H, linha: L, r, estado: (t: number) => TP.estado(L, t), pronta: cena!.desenho(H), ir: (t: number) => { larga(); tomaVez(vez.current); mostra(t); setModo(t >= L.dur ? 'fim' : 'pausa'); }, tocadas: TOCADAS };
+    const w = window as unknown as { __cena?: unknown }, eu = { nome, H, linha: L, r, estado: (t: number) => TP.estado(L, t), pronta: cena!.desenho(H), ir: (t: number) => { larga(); tomaVez(vez.current); mostra(t); setModo(t >= L.dur ? 'fim' : 'meio'); }, tocadas: TOCADAS };
     w.__cena = eu; return () => { if (w.__cena === eu) delete w.__cena; };
   });
 
@@ -129,17 +133,17 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
     addEventListener('keydown', f, true); return () => removeEventListener('keydown', f, true);
   }, [L, parado, modo]);
 
-  /* a mão no desenho: arrastar leva a história; clicar sem arrastar é o botão redondo */
+  /* a mão no desenho: arrastar leva a história para a frente e para trás; ao soltar, ela segue dali */
   const mao = useRef<{ x: number; t: number; moveu: boolean } | null>(null);
   const pega = (e: Mao) => { if (e.button || !L) return; e.currentTarget.setPointerCapture(e.pointerId); mao.current = { x: e.clientX, t: r.t, moveu: false }; };
   const leva = (e: Mao) => {
     const m = mao.current; if (!m || !L) return;
-    if (!m.moveu) { if (Math.abs(e.clientX - m.x) < FOLGA) return; m.moveu = true; m.x = e.clientX; m.t = r.t; larga(); TOCADAS.add(nome); tomaVez(vez.current); setModo('pausa'); }
+    if (!m.moveu) { if (Math.abs(e.clientX - m.x) < FOLGA) return; m.moveu = true; m.x = e.clientX; m.t = r.t; larga(); TOCADAS.add(nome); tomaVez(vez.current); setModo('meio'); }
     const x = TP.arrasta(L, m.t, (e.clientX - m.x) / (svg.current!.getBoundingClientRect().width * MAO));
     mostra(TP.assenta(L, x)); // no começo de um momento, a frase e a luz dele já aparecem acesas
     if (x <= 0 || x >= L.dur) { m.x = e.clientX; m.t = x; } // chegou à ponta: a volta responde na hora
   };
-  const solta = () => { const m = mao.current; mao.current = null; if (!m || !L) return; if (!m.moveu) botao(); else if (r.t >= L.dur) encerra(); else pausa(); };
+  const solta = () => { const m = mao.current; mao.current = null; if (!m?.moveu || !L) return; if (r.t >= L.dur || parado) { if (r.t >= L.dur) encerra(); } else toca(r.t); };
 
   /* o teclado, só com o foco no desenho ou num botão da figura (o Esc, em qualquer lugar: acima) */
   const tecla = (e: Tecla) => {
@@ -151,11 +155,11 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
     }
     if (d) { e.preventDefault(); momento(d as 1 | -1); }
     else if (e.key === 'Escape' && parado && modo !== 'fim') { e.preventDefault(); encerra(); }
-    else if (noDesenho && e.key === ' ') { e.preventDefault(); botao(); }
+    else if (noDesenho && e.key === ' ') { e.preventDefault(); deNovo(); }
     else if (noDesenho && e.key === 'Home') { e.preventDefault(); if (parado) mostra(TP.pronto(L, 0), true); else toca(0, true); }
     else if (noDesenho && e.key === 'End') { e.preventDefault(); encerra(); }
   };
-  const viva = !!L && !falhou, n = L?.M.length || f.falas?.length || 1, rot = modo === 'toca' ? 'Pausar' : modo === 'fim' ? 'Tocar de novo' : 'Continuar';
+  const viva = !!L && !falhou, n = L?.M.length || f.falas?.length || 1;
   const primeiro = parado && k <= 0, ultimo = modo === 'fim';
   return (
     <div className="fo-cena" ref={caixa} role="group" aria-label={f.desc} onKeyDown={tecla}>
@@ -165,11 +169,12 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
       </svg>
       <div className="fo-cena-pe" style={viva ? undefined : { visibility: 'hidden' }}>
         <p ref={frase} aria-hidden="true" />
-        <button type="button" onClick={() => { if (!primeiro) momento(-1); }} aria-disabled={primeiro} aria-label="Passo anterior" title="Passo anterior"><Icone nome="esquerda" tam={18} /></button>
-        {!parado && <button type="button" className="fo-cena-de" onClick={botao} aria-label={rot} title={rot}>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d={modo === 'toca' ? 'M7.4 5.2v9.6M12.6 5.2v9.6' : modo === 'fim' ? 'M15.6 6.2A6.6 6.6 0 1 0 16.6 10M15.9 2.6v3.9H12' : 'M7 4.8l8 5.2-8 5.2z'} /></svg>
+        {parado ? <>
+          <button type="button" className="fo-cena-seta" onClick={() => { if (!primeiro) momento(-1); }} aria-disabled={primeiro} aria-label="Passo anterior" title="Passo anterior"><Icone nome="esquerda" tam={18} /></button>
+          <button type="button" className="fo-cena-seta" onClick={() => { if (!ultimo) momento(1); }} aria-disabled={ultimo} aria-label="Próximo passo" title="Próximo passo"><Icone nome="direita" tam={18} /></button>
+        </> : <button type="button" className="fo-cena-de" onClick={() => { deNovo(); setVoltas((v) => v + 1); }}>
+          <svg key={voltas} className={voltas ? 'gira' : undefined} viewBox="0 0 20 20" aria-hidden="true"><path d={SETA} /></svg>Assistir de novo
         </button>}
-        <button type="button" onClick={() => { if (!ultimo) momento(1); }} aria-disabled={ultimo} aria-label="Próximo passo" title="Próximo passo"><Icone nome="direita" tam={18} /></button>
       </div>
       <ol className="sr">{(f.falas || []).map((x, i) => <li key={i}>{x}</li>)}</ol>
       <div className="sr" ref={voz} aria-live="polite" />
