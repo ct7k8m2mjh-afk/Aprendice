@@ -197,6 +197,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P2118aaac (UEG 2026/1 q13, oficial A; SR-3, 30/12; questão de artes que está em P03.1): os dois professores marcaram D; a prova não define "suporte" no sentido estrito que a A pede.
 - P26c0caa4 (UECE 2020.2 q3, oficial A; SR-3, 30/12): dois de três professores às cegas marcaram B (argumentativa); só os três primeiros versos do poema narram.
 - Pd6c6e867 (UEG 2026/2 q5, oficial C; SR-3, 30/12): os dois professores às cegas marcaram D (expositiva); o texto expõe estudos e hipóteses de pesquisadores.
+- Pee47b572 (UFSM 2026 q90, P10.2; SR-3, 30/12): duas certas, A e C; os dois professores às cegas concordam.
+- Confirmada, não anulada: Pe96d3de9 (Fuvest 2027 q8, oficial D): os dois professores às cegas marcaram D com certeza alta.
 - P71b86b2c (UEMA PAES 2021 q7, oficial D): duas alternativas defensáveis: o "Senão" do poema vale "do contrário", que a gramática classifica como alternância (E), e a oficial é a D, adversidade.
 - P92847288 (UFT 2024/1 q2, oficial A): pede a alternativa incorreta e há duas: a A (oficial) e a C, porque o texto diz que a contradição e o conflito são justamente negados ao velho.
 - P0445f0c3 (URCA 2023.2 q93, oficial B): duas respostas defensáveis: a oficial B (irrigação da fazenda) e a D (diminuição dos leitos dos rios), e o texto não diz qual delas afeta a comunidade citada.
