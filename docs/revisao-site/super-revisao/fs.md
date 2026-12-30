@@ -75,6 +75,8 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
   dúvida só sobre a II (Engels "clássico"). Mantida pela exceção da seção 1 do `LEIA.md`: um fato conferível prova a II
   (o Manifesto do Partido Comunista, 1848, de Marx e Engels, descreve a concentração do capital e da propriedade em poucas
   mãos); a III é falsa (para Weber a desigualdade tem classe, status e partido, não só luta de classes). A resolução mostra isso.
+- P0d5d34ee (UPE SSA3 2020 q99, S02.4, oficial B): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram C;
+  a diferença (afirmativas IV e V) depende de leitura ampla da banca, sem fato conferível. Gabarito definitivo em `prova.json`.
 - P74d6e0cf (Unicamp, S01.2): o auditor marcou B às cegas; o professor marcou A (oficial) com certeza alta. Mantida.
 - P3002827e (Unicamp 2026 q23, S01.3, oficial D): professor e auditor às cegas marcaram D. O aluno leigo ficava entre C e D:
   a resolução agora mostra por que a C erra no final. Dado para a coordenação: o auditor achou o mesmo item na Unicamp 2025;
