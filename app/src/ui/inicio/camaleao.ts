@@ -22,7 +22,7 @@ const CORRE = 2.5;        // ...e o laço fecha um pouco mais depressa, sem dar 
 const SEM_VIDEO = 2500;   // se o vídeo demorar mais que isso, ele aparece sem acenar e acena quando o vídeo chegar
 const F0 = 0.085, FIM_F = 1.42, MOLE = 0.12, JIT = 0.0009;
 const ALFA = 0.5, CLARO0 = 0.74, CLARO1 = 0.0022, LUME = 30;
-const PAPEL = [237, 233, 222], TOPO = [230, 242, 156], PE = [203, 230, 59];
+const PAPEL = [237, 233, 222], TOPO = [233, 253, 160], PE = [217, 250, 49];
 const OX = M.olho[0], OY = M.olho[1], MAIOR = Math.hypot(Math.max(OX, W - OX), Math.max(OY, H - OY));
 
 type Fonte = HTMLVideoElement | Uint8ClampedArray;

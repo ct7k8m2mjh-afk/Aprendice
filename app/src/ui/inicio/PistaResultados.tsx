@@ -36,7 +36,7 @@ export function PistaResultados({ e, prova }: { e: Estado; prova: string | null 
           <defs>
             <pattern id="pv-xz" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#FCFAF5" /><rect width="8" height="8" fill="#2B2722" /><rect x="8" y="8" width="8" height="8" fill="#2B2722" /></pattern>
             <linearGradient id="pv-g-creme" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFEFA" /><stop offset=".6" stopColor="#F6F0E2" /><stop offset="1" stopColor="#E4DAC4" /></linearGradient>
-            <linearGradient id="pv-g-lima" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#D3EC3F" /><stop offset=".6" stopColor="#B6D312" /><stop offset="1" stopColor="#93AD08" /></linearGradient>
+            <linearGradient id="pv-g-lima" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#DCFE31" /><stop offset=".6" stopColor="var(--marca-lima)" /><stop offset="1" stopColor="#ACC800" /></linearGradient>
             <linearGradient id="pv-mad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#C99A62" /><stop offset=".55" stopColor="#A9794A" /><stop offset="1" stopColor="#7E5632" /></linearGradient>
           </defs>
         </svg>

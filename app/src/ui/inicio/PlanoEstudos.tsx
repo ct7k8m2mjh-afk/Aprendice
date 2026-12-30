@@ -189,7 +189,7 @@ export function PlanoEstudos({ e, todas, conteudos, revisao }: {
     const p = fila.current?.querySelector<HTMLElement>('.bp-p[aria-current="true"]');
     if (!p) return;
     const cs = getComputedStyle(p);
-    setBarra(itens[iAtual]?.casa ? '#B6D312' : cs.getPropertyValue('--p').trim() || cs.getPropertyValue('--c').trim());
+    setBarra(itens[iAtual]?.casa ? 'var(--marca-lima)' : cs.getPropertyValue('--p').trim() || cs.getPropertyValue('--c').trim());
   }, [iAtual, NT, naEscolha, itens[iAtual]?.k]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // a passagem: troca a cada 10 s; para com o mouse em cima dos cartões, com o foco do teclado dentro, no botão de pausar,
