@@ -86,6 +86,9 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F11.9 | 35 | 242 | 241 | 35 | 8 de 35 (1ª); 2ª: letras certas em todas, 26 de 27 só com a resolução | todas conferem; P78bfe63d (UFRR 2022, D) com ressalva |
 | F12.1 | 22 | 127 | 127 | 22 | 16 de 22 (1ª); 2ª: letras certas em todas, 6 de 6 só com a resolução; 1 pegadinha corrigida | todas conferem; P32811ab0 e P35c39459 com ressalva |
 | F12.4 | 46 | 304 | 301 | 46 | 21 de 46 (1ª); 2ª: letras certas em todas, 22 de 25 só com a resolução; o que resta está explicado no passo | Pd9c1dfbd (UFSM, C) discutível, o dono decide; Pd1159c8b com ressalva; as demais conferem |
+| F12.2 | 64 | 455 | 450 | 64 | 0 de 64 (1ª); 2ª: letras certas em todas, 55 de 64 só com a resolução; P42817189 só acertou na 3ª tentativa; 6 tiveram 3ª correção | P37b733c8 (UEA 2021, E) suspeito, o dono decide; P2c788e44 com dados só no cabeçalho; as demais conferem |
+| F12.3 | 27 | 192 | 190 | 27 | 5 de 27 (1ª); 2ª: letras certas em todas, 20 de 22 só com a resolução; 2 tiveram 3ª correção | P18fe5b0f (UECE 2022, D) discutível, o dono decide; Pbeca3447 com ressalva; as demais conferem |
+| F12.5 | 3 | 24 | 23 | 3 | 0 de 3 (1ª); 2ª: letras certas em todas, 2 de 3 só com a resolução; 1 teve 3ª correção | todas conferem |
 
 ## Para a coordenação
 
@@ -417,6 +420,6 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F12.2, F12.3 e F12.5 (2ª rodada do leigo); tela de F09.5 em diante, checa.py e testes
+## CONTINUAR DE: TODOS OS CONTEÚDOS FECHADOS; falta a tela de F09.5 em diante e os testes
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
