@@ -26,7 +26,7 @@ const TELAS = [
   ['treino-geral', '#/treino-geral'],
   ['flashcards', '#/flashcards'],
   ['flashcards-materia', '#/flashcards?m=qui'],
-  ['flash-corrigido', '#/flashcards?m=bio', { digitar: 'mitose' }],
+  ['flash-corrigido', '#/flashcards?m=bio&so=novos', { digitar: 'mitose' }],
   ['simulados', '#/simulados'],
   ['simulados-conteudo', '#/simulados?aba=conteudo'],
   ['simulado-prova', '#/simulados/prova/enem-2025'],

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import type { Completar, Flashcard, MateriaId } from '../dados/tipos';
 import { confereCompletarDet, criaCorretor, type Correcao, type Veredito } from '../logica/correcao';
 import type { Grafia } from '../logica/grafia';
-import { agendaDe, quandoVolta } from '../logica/revisao';
+import { agendaDe, quandoVolta, quandoVoltaTreino } from '../logica/revisao';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { EH_PREVIA, urlFlashImg } from '../dados/conteudo';
 import { MATERIAS, materia as infoMateria } from '../dados/materias';
@@ -511,7 +511,7 @@ function origemDaPista(b: HTMLElement): OrigemPista | null {
 
 /** Flashcard: pergunta curta, resposta de uma palavra; o site corrige na hora (aceita acento ou letra trocada, com aviso)
  *  e o aluno pode discordar da nota. */
-function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0, rotuloProximo = 'Próximo cartão', semLinha = false }: {
+function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0, rotuloProximo = 'Próximo cartão', semLinha = false, treino = false }: {
   m: MateriaId; c: Flashcard; todos: Flashcard[];
   /** dicionário da matéria (sinônimos e formas): entra no corretor */ dic?: { termo?: string; formas?: string[] }[];
   aoNotar: (n: Nota, origem: string) => void;
@@ -520,6 +520,8 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
   proximos?: ProximoNaPilha[]; resto?: number;
   /** a aba Flashcards mostra o próximo e a quantidade na barra do pé da tela: aqui a linha embaixo do cartão não aparece */
   semLinha?: boolean;
+  /** treino extra, com tudo em dia: acertar antes da hora não muda a data (logica/revisao.ts) */
+  treino?: boolean;
   /** o nome (aria-label) do botão da seta depois de responder: "Próximo cartão" na aba Flashcards; no Treino geral o que
    *  vem pode não ser cartão */
   rotuloProximo?: string;
@@ -563,7 +565,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos: lista, resto = 0
   const grafia = cor?.grafia && cor.grafia.tipos.length ? cor.grafia : undefined;
   const certa = grafia ? grafia.certa : c.verso;
   const rec = s.flash[c.id];
-  const volta = (n: Nota) => quandoVolta(rec, n, Date.now(), agendaDe(pegaEstado()));
+  const volta = (n: Nota) => (treino ? quandoVoltaTreino : quandoVolta)(rec, n, Date.now(), agendaDe(pegaEstado()));
   const g = s.flg[c.id]?.g;
   const vota = (x: 1 | -1) => atualizaMateria(m, (st) => ({ ...st, flg: { ...st.flg, [c.id]: { g: x, tipo: c.tipo || (c.img ? 'imagem' : 'conceito'), mod: c.mod, ts: Date.now() } } }));
 

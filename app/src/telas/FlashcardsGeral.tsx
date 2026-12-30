@@ -1,12 +1,13 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
 import { EH_PREVIA, MATERIAS_COM_CONTEUDO, useConteudoMaterias } from '../dados/conteudo';
 import { MATERIAS_MENU, materia as infoMateria } from '../dados/materias';
 import type { Flashcard, MateriaId } from '../dados/tipos';
 import { estadoMateriaVazio } from '../estado/tipos';
 import { pegaEstado, useEstado } from '../estado/loja';
-import { minutosFlash, montaRodadaFlash, N_SESSAO_FLASH, paraHoje, comRodada, lidasRodadas, retomaRodada, type ItemRodada, type RodadaGuardada } from '../logica/sessaoFlash';
+import { minutosFlash, montaRodadaFlash, montaSessaoMateria, montaTreinoFlash, N_SESSAO_FLASH, comRodada, lidasRodadas, resumoBaralho, retomaRodada, type ItemRodada, type PedidoFlash, type RodadaGuardada } from '../logica/sessaoFlash';
 import { emDias } from '../logica/revisao';
+import { BaralhoGeral, BaralhoMateria } from '../ui/BaralhoMateria';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { FlashcardView, type Nota } from '../ui/Cartoes';
 import { FimRodada, type ItemFim } from '../ui/FimRodada';
@@ -19,6 +20,9 @@ import { alterna, ehTodas, marcadasIniciais, mudouEscolha, naOrdem } from '../lo
  * Aba Flashcards (cartão aprovado pelo dono em 16/12/2026, modelo "Camadas"): abre direto no cartão, com os cartões
  * vencidos e novos de todas as matérias (ou das escolhidas em "Escolha sua matéria"). É o único lugar em que o aluno
  * estuda flashcards (dono, 30/12/2026): o botão da matéria abre a aba já nela (?m=bio) e a busca, num cartão (&c=).
+ * Com uma matéria só, a aba abre no baralho dela (aprovado em 30/12/2026, flash-aba-temas, "Baralho na aba"): a capa e os
+ * temas em montinhos; a sessão corre aqui mesmo (&so=venc|novos|treino, &mod= o tema) e "Voltar" traz o baralho. Com tudo
+ * em dia, a capa diz isso e oferece "Treinar mesmo assim", de uma matéria, de um tema ou de todas.
  * Em cima: o título, "Escolha sua matéria" (com destaque calmo só na primeira visita) e a tela cheia; no pé da janela,
  * encostada na borda de baixo, a barra com o progresso, o próximo e "+N cartões" (dono, 22/12/2026).
  */
@@ -41,7 +45,7 @@ function nomeFiltro(ids: MateriaId[], todas: MateriaId[]): string {
 export function FlashcardsGeral() {
   useTitulo('Flashcards');
   const e = useEstado();
-  const [qs, setQs] = useSearchParams();
+  const [qs] = useSearchParams();
   const escolhidas = useMemo(() => {
     const l = (qs.get('m') || '').split(',').filter((m): m is MateriaId => MATERIAS_COM_CONTEUDO.includes(m as MateriaId));
     return l.length ? MATERIAS_COM_CONTEUDO.filter((m) => l.includes(m)) : [];
@@ -67,25 +71,37 @@ export function FlashcardsGeral() {
   const ativas = escolhidasDisp.length ? escolhidasDisp : disponiveis;
   // o cartão que a busca pediu abre a rodada, mesmo fora da hora de rever (link com cartão que não existe: rodada normal)
   const pedido = (() => { const c = qs.get('c'), m = c && conteudos ? ativas.find((x) => (cartoesDe[x] || []).some((k) => k.id === c)) : undefined; return m ? { m, id: c! } : null; })();
-  const visita = useLocation().key;
-  const chave = ativas.join(',') + (pedido ? `|${pedido.id}|${visita}` : '');
-  const recarregou = useNavigationType() === 'POP';
+  const loc = useLocation(), visita = loc.key, tipoNav = useNavigationType(), nav = useNavigate();
+  const recarregou = tipoNav === 'POP';
+  const uma = escolhidasDisp.length === 1 ? escolhidasDisp[0] : null;
+  const so = (() => { const x = qs.get('so') || ''; return x === 'treino' || (uma && (x === 'venc' || x === 'novos')) ? x : ''; })() as PedidoFlash['so'];
+  const temas = (uma && conteudos?.[uma]?.modulos) || [];
+  const tema = temas.find((t) => t.id === qs.get('mod'));
+  const treino = so === 'treino';
+  /** a tela é o baralho da matéria, ainda sem sessão */
+  const naMesa = !!uma && !so && !pedido;
+  const chave = ativas.join(',') + (so || tema ? `|${so}|${tema?.id || ''}` : '') + (pedido ? `|${pedido.id}|${visita}` : '');
   const ativosDe = (m: MateriaId) => (cartoesDe[m] || []).filter((c) => (pegaEstado().materias[m] || estadoMateriaVazio()).flg[c.id]?.g !== -1);
 
   // a rodada é montada ao abrir (e ao trocar as matérias) e fica guardada na visita: F5 volta ao mesmo cartão
   const [rodada, setRodada] = useState<Rodada | null>(null);
+  const flashDe = (m: MateriaId) => (pegaEstado().materias[m] || estadoMateriaVazio()).flash;
   const montaFila = (comPedido = false): ItemRodada[] => {
-    const l = montaRodadaFlash(ativas.map((m) => ({ m, cartoes: ativosDe(m), flash: (pegaEstado().materias[m] || estadoMateriaVazio()).flash })), N_SESSAO_FLASH);
+    if (uma) return montaSessaoMateria(ativosDe(uma), flashDe(uma), { so, mod: tema?.id || '', c: (comPedido && pedido?.id) || '' }).map((id) => ({ m: uma, id }));
+    const mats = ativas.map((m) => ({ m, cartoes: ativosDe(m), flash: flashDe(m) }));
+    if (treino) return montaTreinoFlash(mats);
+    const l = montaRodadaFlash(mats, N_SESSAO_FLASH);
     return comPedido && pedido ? [pedido, ...l.filter((x) => x.id !== pedido.id)].slice(0, N_SESSAO_FLASH) : l;
   };
   // antes de pintar: com os cartões já baixados, a aba abre direto no cartão, sem um quadro de "Carregando"
   useLayoutEffect(() => {
-    if (!conteudos) return;
+    if (!conteudos || naMesa) return;
     setRodada((r) => {
-      if (r && r.k === chave) return r;
+      // a rodada vazia se refaz a cada visita: pode ter chegado a hora de algum cartão
+      if (r && r.k === chave && r.fila.length) return r;
       return retomaRodada(leRodadas(), chave, recarregou) || { k: chave, fila: montaFila(true), i: 0, res: {} };
     });
-  }, [conteudos, chave]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [conteudos, chave, naMesa, visita]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (rodada) gravaRodada(rodada); }, [rodada]);
 
   // a dica de escolher a matéria não aparece para quem já chegou com ela escolhida (o botão da matéria, a busca)
@@ -103,37 +119,54 @@ export function FlashcardsGeral() {
   });
 
   const novaRodada = () => setRodada({ k: chave, fila: montaFila(), i: 0, res: {} });
+  /** o endereço da aba com estas matérias (todas: sem nada) e, com uma só, o tema */
+  const enderecoDe = (l: MateriaId[], mod = '', tipo = '') => {
+    const q = new URLSearchParams({ ...(l.length && l.length !== disponiveis.length ? { m: l.join(',') } : {}), ...(mod ? { mod } : {}), ...(tipo ? { so: tipo } : {}) }).toString();
+    return '/flashcards' + (q ? '?' + q : '');
+  };
+  const esquece = (k: string) => { try { sessionStorage.setItem(CHAVE_RODADA, JSON.stringify(leRodadas().filter((r) => r.k !== k))); } catch { /* sem armazenamento */ } };
+  /** começa uma sessão nova da matéria, do tema ou do treino extra */
+  const comeca = (mod: string, tipo: string) => {
+    esquece(ativas.join(',') + (tipo || mod ? `|${tipo}|${mod}` : ''));
+    setRodada(null);
+    nav(enderecoDe(escolhidasDisp, mod, tipo));
+  };
+  /** as matérias pedidas: uma abre no baralho dela; várias, ou todas, começam uma rodada nova */
+  const vai = (l: MateriaId[]) => {
+    esquece((l.length ? disponiveis.filter((m) => l.includes(m)) : disponiveis).join(','));
+    setRodada(null);
+    nav(enderecoDe(l));
+    window.scrollTo(0, 0);
+  };
   const aplica = (l: MateriaId[]) => {
     setMenu(false);
-    // a mesma escolha de agora: a rodada continua (antes, "Todas as matérias" com todas já escolhidas ficava carregando)
-    const nova = l.length ? disponiveis.filter((m) => l.includes(m)) : disponiveis;
-    if (nova.join(',') === ativas.join(',')) return;
-    const n = new URLSearchParams(qs);
-    n.delete('c');
-    if (!l.length || l.length === disponiveis.length) n.delete('m'); else n.set('m', l.join(','));
-    // escolher no seletor começa uma rodada nova daquelas matérias
-    try { sessionStorage.setItem(CHAVE_RODADA, JSON.stringify(leRodadas().filter((r) => r.k !== nova.join(',')))); } catch { /* sem armazenamento */ }
-    setRodada(null);
-    setQs(n, { replace: true });
+    // a mesma escolha de agora: nada muda (antes, "Todas as matérias" com todas já escolhidas ficava carregando)
+    if (!so && !pedido && (l.length ? disponiveis.filter((m) => l.includes(m)) : disponiveis).join(',') === ativas.join(',')) return;
+    vai(l);
   };
 
+  // nada para rever agora: a capa "Tudo em dia", com o treino extra, no lugar do cartão
+  const tudoEmDia = !!rodada && rodada.k === chave && !rodada.fila.length;
   const cab = (
     <header className="fcard-cab">
       <h1>Flashcards</h1>
       <div className="fcard-acts">
+        {((uma && !naMesa) || treino) && !(rodada && rodada.k === chave && rodada.i >= rodada.fila.length) && (
+          <button type="button" className="fcard-esc fcard-volta" onClick={() => { setMenu(false); nav(enderecoDe(escolhidasDisp), { state: { volta: true } }); }}><Icone nome="esquerda" tam={18} /><span>Voltar</span></button>
+        )}
         <div className="fcard-escw">
           <button type="button" className={'fcard-esc' + (menu ? ' fcard-aberto' : '') + (primeira ? ' fcard-destaque' : '')} aria-haspopup="dialog" aria-expanded={menu}
             onClick={() => { setMenu((x) => !x); if (primeira) entendi(); }}>
             <svg className="ic" width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" aria-hidden><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4" /></svg>
             <span>Escolha sua matéria</span><Icone nome="baixo" tam={16} className="fcard-seta" />
           </button>
-          {primeira && !menu && (
+          {primeira && !menu && !tudoEmDia && (
             <div className="fcard-balao" role="status">
               <p><b>Escolha as matérias desta rodada.</b> Por enquanto: {escolhidasDisp.length ? nomeFiltro(escolhidasDisp, disponiveis).toLowerCase() : 'todas'}.</p>
               <button type="button" className="fcard-entendi" onClick={entendi}>Entendi</button>
             </div>
           )}
-          {menu && nove && <MenuMaterias habilitadas={disponiveis} inicial={escolhidasDisp} contagem={(m) => paraHoje(ativosDe(m), (e.materias[m] || estadoMateriaVazio()).flash)} aoAplicar={aplica} aoFechar={() => setMenu(false)} />}
+          {menu && nove && <MenuMaterias habilitadas={disponiveis} inicial={escolhidasDisp} contagem={(m) => resumoBaralho(ativosDe(m), flashDe(m)).sessao} aoAplicar={aplica} aoFechar={() => setMenu(false)} />}
         </div>
         <button type="button" className="fcard-tc" onClick={() => defineTelaCheia(!telaCheia)} aria-pressed={telaCheia} aria-label={telaCheia ? 'Sair da tela cheia' : 'Tela cheia'} title={telaCheia ? 'Sair da tela cheia (Esc)' : 'Tela cheia'}>
           <Icone nome={telaCheia ? 'sair' : 'tela'} />
@@ -150,7 +183,23 @@ export function FlashcardsGeral() {
       <div className="vazio"><p>Não foi possível abrir os flashcards de {nomeFiltro(escolhidas, MATERIAS_COM_CONTEUDO)}.</p><button type="button" className="btn sec" onClick={() => location.reload()}>Tentar de novo</button></div>
     </div></div>
   );
-  if (!conteudos || !rodada) return <div className="conteudo fcard-tela"><div className="fcard-col">{cab}<Carregando /></div></div>;
+  const voltando = recarregou || !!(loc.state as { volta?: boolean } | null)?.volta;
+  const doBaralho = (m: MateriaId) => ({ m, nome: infoMateria(m)?.nome || m, cartoes: ativosDe(m), flash: (e.materias[m] || estadoMateriaVazio()).flash });
+  if (conteudos && uma && naMesa) return (
+    <div className="conteudo fcard-tela"><div className="fcard-col">
+      {cab}
+      <BaralhoMateria key={uma} {...doBaralho(uma)} temas={temas} voltando={voltando} ocultos={(cartoesDe[uma] || []).length - ativosDe(uma).length} aoComecar={(mod, s) => comeca(mod, s || 'novos')} />
+    </div></div>
+  );
+  if (!conteudos || !rodada || rodada.k !== chave) return <div className="conteudo fcard-tela"><div className="fcard-col">{cab}<Carregando /></div></div>;
+  // sessão sem cartão (endereço antigo) volta ao baralho; todas em dia, a capa de todas
+  if (tudoEmDia && uma) return <Navigate to={enderecoDe([uma])} replace />;
+  if (tudoEmDia && ativas.some((m) => ativosDe(m).length)) return (
+    <div className="conteudo fcard-tela"><div className="fcard-col">
+      {cab}
+      <BaralhoGeral nome={nomeFiltro(escolhidasDisp, disponiveis)} materias={ativas.map(doBaralho)} voltando={voltando} aoComecar={() => comeca('', 'treino')} aoEscolher={(m) => vai([m])} />
+    </div></div>
+  );
   const { fila, i } = rodada;
   const total = fila.length;
   if (!total || i >= total) {
@@ -165,8 +214,13 @@ export function FlashcardsGeral() {
       <div className="conteudo fcard-tela"><div className="fcard-col">
         {cab}
         <FimRodada itens={itens}>
-          <button type="button" className="btn" onClick={novaRodada}>Nova rodada</button>
-          <Link to="/" className="btn sec">Ir para o início</Link>
+          {uma ? (<>
+            <Link to={enderecoDe([uma])} state={{ volta: true }} className="btn">Voltar ao baralho</Link>
+            <Link to={`/m/${uma}`} className="btn sec">Ir para {infoMateria(uma)?.nome}</Link>
+          </>) : (<>
+            <button type="button" className="btn" onClick={novaRodada}>Nova rodada</button>
+            <Link to="/" className="btn sec">Ir para o início</Link>
+          </>)}
         </FimRodada>
       </div></div>
     );
@@ -203,8 +257,8 @@ export function FlashcardsGeral() {
     <div className="conteudo fcard-tela"><div className="fcard-col" ref={col}>
       {cab}
       {c && mc ? (
-        <FlashcardView m={it.m} c={c} todos={todos} dic={mc.dic} proximos={fila.slice(i + 1, i + 4).map((x) => ({ m: x.m }))} resto={resto} semLinha
-          aoNotar={(n, origem) => { notaFlash(it.m, c.id, n, origem); avanca(n); }} />
+        <FlashcardView m={it.m} c={c} todos={todos} dic={mc.dic} proximos={fila.slice(i + 1, i + 4).map((x) => ({ m: x.m }))} resto={resto} semLinha treino={treino}
+          aoNotar={(n, origem) => { notaFlash(it.m, c.id, n, origem, treino); avanca(n); }} />
       ) : (
         <div className="vazio"><p>Este cartão não está mais disponível.</p><button type="button" className="btn sec" onClick={() => setRodada((r) => (r ? { ...r, i: r.i + 1 } : r))}>Pular</button></div>
       )}
@@ -212,9 +266,9 @@ export function FlashcardsGeral() {
           horizontal encostando na linha do pc no horizonte"); o próximo e o "+N" já são lidos dentro do cartão */}
       <p className="fcard-info fcard-pe num">
         <Icone nome="cartas" />
-        <span>Cartão <b>{i + 1}</b> de {total}</span>
+        <span>{treino && 'Treino extra · '}Cartão <b>{i + 1}</b> de {total}</span>
         <i className="fcard-prog" role="progressbar" aria-label="Progresso da rodada" aria-valuemin={0} aria-valuemax={total} aria-valuenow={i + 1}><i style={{ width: `${((i + 1) / total) * 100}%` }} /></i>
-        <i className="fcard-sep" aria-hidden>·</i><span>{nomeFiltro(escolhidasDisp, disponiveis)}</span>
+        <i className="fcard-sep" aria-hidden>·</i><span>{tema ? tema.nome : nomeFiltro(escolhidasDisp, disponiveis)}</span>
         {prox && <span className="fcard-pe-prox" aria-hidden style={{ '--k': prox.paleta.principal } as CSSProperties}><i />Próximo: <b>{prox.nome}</b></span>}
         {resto > 0 && <span className="fcard-pe-mais" aria-hidden>+{resto} {resto === 1 ? 'cartão' : 'cartões'}</span>}
       </p>
@@ -229,8 +283,9 @@ function useFechaMenu(caixa: React.RefObject<HTMLDivElement | null>, aoFechar: (
   useEffect(() => { caixa.current?.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled)')?.focus({ preventScroll: true }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     // Esc devolve o foco ao botão "Escolha sua matéria"
-    const tecla = (ev: KeyboardEvent) => { if (ev.key === 'Escape') { ev.preventDefault(); document.querySelector<HTMLElement>('.fcard-esc')?.focus({ preventScroll: true }); aoFechar(); } };
-    const fora = (ev: MouseEvent) => { const t = ev.target as Node; if (caixa.current && !caixa.current.contains(t) && !(t as HTMLElement).closest?.('.fcard-esc')) aoFechar(); };
+    const botao = () => caixa.current?.parentElement?.querySelector<HTMLElement>('.fcard-esc');
+    const tecla = (ev: KeyboardEvent) => { if (ev.key === 'Escape') { ev.preventDefault(); botao()?.focus({ preventScroll: true }); aoFechar(); } };
+    const fora = (ev: MouseEvent) => { const t = ev.target as Node; if (caixa.current && !caixa.current.contains(t) && !botao()?.contains(t)) aoFechar(); };
     addEventListener('keydown', tecla);
     addEventListener('mousedown', fora);
     return () => { removeEventListener('keydown', tecla); removeEventListener('mousedown', fora); };
@@ -272,7 +327,7 @@ function MenuMaterias(props: PropsMenu) {
   const n = hoje(vale);
   return (
     <div className={'fcard-menu fcard-mb' + (junta ? ' fcard-juntando' : '')} role="dialog" aria-label="Matérias desta rodada" ref={caixa}>
-      <div className="fcard-menu-cab"><b>Matérias desta rodada</b><span className="fcard-conta num"><b>{plural(n, 'cartão', 'cartões')}</b> · ≈ {minutosFlash(n)} min</span></div>
+      <div className="fcard-menu-cab"><b>Matérias desta rodada</b><span className="fcard-conta num"><b>{plural(n, 'cartão', 'cartões')}</b>{n > 0 && ` · ≈ ${minutosFlash(n)} min`}</span></div>
       <button type="button" className={'fcard-bt fcard-btodas' + (eTodas && !junta ? ' fcard-sel' : '')} aria-pressed={eTodas && !junta} onClick={() => aoAplicar([])}>
         <Icone nome="cartas" tam={20} className="fcard-mi" /><span className="fcard-mn">Todas as matérias</span>
         <span className="fcard-mq num">{hoje(ids)} hoje</span>
