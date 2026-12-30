@@ -65,6 +65,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F09.3 | 38 | 255 | 224 | 38 | 8 de 38 (1ª); 2ª: letras certas em todas; as faltas que restam são convenção de sinal e leis enunciadas nos passos (leigo-limite); 1 teve 3ª correção | todas conferem |
 | F09.4 | 67 | 522 | 484 | 67 | 23 de 67 (1ª); 2ª: letras certas em todas, 18 de 44 só com a resolução; o resto é tabela de ângulos notáveis ou lei enunciada no passo; 2 tiveram 3ª correção | todas conferem |
 | F09.5 | 53 | 289 | 283 | 53 | 16 de 53 (1ª); 2ª: letras certas em todas, 37 de 37 só com a resolução | todas conferem; Pd79eec0b e preliminares com nota abaixo |
+| F09.6 | 27 | 163 | 162 | 27 | 21 de 27 (1ª); 2ª: letras certas em todas, 6 de 6 só com a resolução | todas conferem |
+| F09.7 | 12 | 69 | 69 | 12 | 8 de 12 (1ª); 2ª: letras certas em todas, 4 de 4 só com a resolução | todas conferem |
 
 ## Para a coordenação
 
@@ -177,6 +179,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   cria comprimento de onda. A C é o engano esperado, explicado em erradas.C. Sem pedido de anulação.
 - **Gabarito confirmado com ressalva** (F10.1): Pc33b0c88 (Acafe 2024, B; micro-ondas como exemplo de ressonância não é rigoroso) e
   P08dd210d (UNIRG 2024/2, C; "inferiores a 10⁻¹¹ m" deixaria a D caber ao pé da letra). O segundo professor marcou as mesmas letras.
+- **Gabarito com ressalva** P3f17afef (Acafe 2026 inverno q35, F10.5; oficial B): dois professores às cegas marcaram C, porque
+  "aproximadamente uniforme" (afirmativa V) é subjetivo. A curva do cerúmen varia cerca de 17 dB, o que sustenta a V falsa e a letra B.
 - **Transcrição** (F09.5; prints certos): alternativas vazias em Pb89e7458 (UEL 2020, com "22 / 27" na E) e Pc7435958 (ITA 2022, com
   resto da questão vizinha no fim); número de página grudado em P3d68b43c (UERJ 2022, D "12 36", e "66 5 cm" por 66/5 cm);
   sinais ilegíveis em P3d95b694 (UFPR 2025); frações quebradas em P2afa80e2 (UFAM 2026, B a D) e Pf55764d7 (Famerp 2024, A e E);
@@ -354,6 +358,6 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F09.6 e F09.7 (2ª rodada do leigo), F10.1 a F10.4 (corretor), F10.5 a F11.3 (professor)
+## CONTINUAR DE: F10.1 a F10.6 (corretor e professor novo), F10.7 a F11.4 (professor)
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
