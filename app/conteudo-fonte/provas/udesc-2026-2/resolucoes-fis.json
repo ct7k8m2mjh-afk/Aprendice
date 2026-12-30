@@ -934,7 +934,7 @@
     {
      "faz": "Compare os sensores",
      "conta": "RADAR: interação fraca | LIDAR: interação significativa",
-     "porque": "O sensor precisa que a onda vá até o obstáculo e volte. Quem interage menos com a neblina funciona melhor: o RADAR. É a alternativa B.",
+     "porque": "A onda do sensor vai até o obstáculo e volta. As gotículas da neblina espalham a onda com que interagem, e aí volta menos sinal. A do RADAR quase não é espalhada: ele funciona melhor. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -982,6 +982,7 @@
    "lote": "fis-0033"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -1380,27 +1381,21 @@
    "passos": [
     {
      "faz": "Calcule a corrente no voltímetro",
-     "conta": "i(V) = 2,0/2000 → i(V) = 0,001 A = 1 mA",
-     "porque": "O voltímetro real, ligado entre X e Y, também conduz corrente.",
+     "conta": "i_V = U/R_V → i_V = 2,0/2000 = 0,001 A = 1 mA",
+     "porque": "Lei de Ohm. O voltímetro está sob os 2,0 V que ele mesmo mede e tem 2000 Ω: não é ideal, então passa corrente por ele. 1 A tem 1000 mA.",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte da corrente total",
-     "conta": "i(R) = 21 − 1 → i(R) = 20 mA = 0,020 A",
-     "porque": "O amperímetro mede a soma das correntes que chegam a Y, pelo resistor e pelo voltímetro.",
+     "conta": "i_R = i_total − i_V → i_R = 21 − 1 = 20 mA",
+     "porque": "O amperímetro mede a corrente toda que passa por Y: a do resistor mais a do voltímetro.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a lei de Ohm em R",
-     "conta": "R = 2,0/0,020 → R = 100 Ω",
-     "porque": "R está sob os mesmos 2,0 V do voltímetro.",
+     "conta": "R = U/i_R → R = 2,0/0,020 = 100 Ω",
+     "porque": "R liga X e Y, como o voltímetro (paralelo): tem os mesmos 2,0 V. 20 mA = 0,020 A. É a alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "R = 100 Ω",
-     "porque": "É o valor da resistência R.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 100 Ω.",
@@ -1408,10 +1403,10 @@
    "erradas": {
     "A": "Não confere: com R = 55 Ω, a corrente total seria 2,0/55 + 0,001 ≈ 37 mA, e não 21 mA.",
     "B": "Sai de tratar o voltímetro como ideal: 2,0/0,021 ≈ 95 Ω. Esse é o equivalente de R com o voltímetro.",
-    "C": "Sai de somar a corrente do voltímetro em vez de subtrair: 2,0/0,019 ≈ 105 Ω.",
+    "C": "Sai de descontar 2 mA em vez de 1 mA: 2,0/0,019 ≈ 105 Ω. O 2,0 da leitura é em volts; a corrente do voltímetro é 2,0/2000 = 0,001 A, 1 mA.",
     "E": "Não confere: com R = 110 Ω, a corrente total seria 2,0/110 + 0,001 ≈ 19,2 mA, e não 21 mA."
    },
-   "armadilha": "Dividir 2,0 V por 21 mA, como se o voltímetro fosse ideal; 1 mA dos 21 passa por ele.",
+   "armadilha": "Dividir 2,0 V pelos 21 mA leva à B (95 Ω). Dos 21 mA, 1 mA passa pelo voltímetro; em R passam só 20 mA.",
    "alerta": "",
    "essencial": {
     "pede": "o valor da resistência R",
@@ -1427,12 +1422,12 @@
   ],
   "quadro": [
    {
-    "linha": "i(V) = 2,0/2000 = 1 mA",
-    "nota": "corrente no voltímetro"
+    "linha": "i_V = 2,0/2000 = 0,001 A = 1 mA",
+    "nota": "no voltímetro"
    },
    {
-    "linha": "i(R) = 21 − 1 = 20 mA",
-    "nota": "o 1 mA passa subtraindo"
+    "linha": "i_R = 21 − 1 = 20 mA",
+    "nota": "no resistor"
    },
    {
     "linha": "R = 2,0/0,020 = 100 Ω",
@@ -1449,6 +1444,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

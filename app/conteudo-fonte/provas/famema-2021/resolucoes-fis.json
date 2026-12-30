@@ -447,33 +447,39 @@
    "pista": "Por quanto do fio a corrente passa quando o anel toca a 4 cm de A?",
    "passos": [
     {
-     "faz": "Trecho de 4 cm",
-     "conta": "R = 3/0,05 = 60 Ω",
-     "porque": "Lei de Ohm.",
+     "faz": "Ache o trecho por onde a corrente passa",
+     "conta": "trecho usado: 4 cm",
+     "porque": "A corrente sai da fonte, entra em A, anda pelo fio só até o anel e volta pelo amperímetro. O resto do fio, até B, fica fora do circuito.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a resistência desse trecho",
+     "conta": "U = R × i → R = U/i → R = 3/0,05 → R = 60 Ω",
+     "porque": "É a lei de Ohm: U = 3 V é a tensão da fonte e i = 0,05 A é a corrente do amperímetro (enunciado). Só o fio resistivo tem resistência; o resto é ideal.",
      "tipo": "calcular"
     },
     {
-     "faz": "Proporção",
-     "conta": "60 cm/4 cm = 15",
-     "porque": "R ∝ L.",
+     "faz": "Veja quantas vezes o fio é maior",
+     "conta": "60/4 = 15",
+     "porque": "O fio inteiro tem 60 cm, e o trecho, 4 cm. São 15 trechos iguais.",
      "tipo": "calcular"
     },
     {
-     "faz": "Fio inteiro",
-     "conta": "R = 60 × 15 = 900 Ω",
-     "porque": "É a alternativa A.",
+     "faz": "Calcule o fio inteiro",
+     "conta": "R_fio = 15 × 60 → R_fio = 900 Ω",
+     "porque": "É a 2ª lei de Ohm, R = (ρ × L)/A: o material (ρ) e a espessura (área A) são os mesmos no fio todo, e a resistência cresce na mesma proporção do comprimento L. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 900 Ω.",
    "checagem": "Por resistência por centímetro: 60 Ω/4 cm = 15 Ω/cm; 15 × 60 = 900 Ω.",
    "erradas": {
-    "B": "Não confere: 300 Ω seria 5 Ω/cm, e o trecho de 4 cm teria 20 Ω, com corrente de 0,15 A.",
-    "C": "Não confere: 450 Ω seria 7,5 Ω/cm, e os 4 cm teriam 30 Ω, com corrente de 0,1 A.",
-    "D": "Não confere: 150 Ω seria 2,5 Ω/cm; os 4 cm teriam 10 Ω e a corrente seria 0,3 A.",
-    "E": "Não confere: 600 Ω seria 10 Ω/cm; os 4 cm teriam 40 Ω e a corrente seria 0,075 A."
+    "B": "300 Ω não confere: cada trecho de 4 cm teria 300/15 = 20 Ω, e a corrente seria 3/20 = 0,15 A, o triplo da medida. Cabem 15 trechos em 60 cm, não 5.",
+    "C": "Sai de errar a proporção pela metade: 60 × 7,5 = 450. Em 60 cm cabem 60/4 = 15 trechos de 4 cm, cada um com 60 Ω: 15 × 60 = 900 Ω.",
+    "D": "150 Ω não confere: cada trecho de 4 cm teria 150/15 = 10 Ω, e a corrente seria 3/10 = 0,3 A. Quem acha os 15 Ω por centímetro precisa multiplicar por 60 cm, não por 10.",
+    "E": "Sai de multiplicar os 60 Ω por 10 em vez de 15. Em 60 cm cabem 60/4 = 15 trechos de 4 cm: 15 × 60 = 900 Ω."
    },
-   "armadilha": "Achar que a corrente atravessa o fio inteiro, de A a B.",
+   "armadilha": "Os 3/0,05 = 60 Ω são só do trecho de 4 cm, não do fio inteiro. E em 60 cm cabem 15 trechos: quem conta 10 acha 600 Ω e marca E.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência do fio resistivo inteiro.",
@@ -489,16 +495,20 @@
   ],
   "quadro": [
    {
-    "linha": "R = 3/0,05 = 60 Ω",
-    "nota": "4 cm"
+    "linha": "trecho usado: 4 cm",
+    "nota": "de A até o anel"
+   },
+   {
+    "linha": "R = 60 Ω",
+    "nota": "resistência de 4 cm"
    },
    {
     "linha": "60/4 = 15",
-    "nota": "proporção"
+    "nota": "15 trechos iguais"
    },
    {
-    "linha": "R = 900 Ω",
-    "nota": "A"
+    "linha": "R_fio = 900 Ω",
+    "nota": "fio inteiro"
    }
   ],
   "visual": null,
@@ -511,6 +521,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

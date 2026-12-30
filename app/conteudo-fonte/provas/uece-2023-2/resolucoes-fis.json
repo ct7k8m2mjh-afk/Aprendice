@@ -633,27 +633,27 @@
    "pista": "Calcule G1 e G2 de cada alternativa e combine em série. Qual dá 10/11?",
    "passos": [
     {
-     "faz": "Teste D",
-     "conta": "G1: 5 · 2 = 10 µF · G2: 2/2 = 1 µF",
-     "porque": "5 em paralelo; 2 em série.",
+     "faz": "Lembre as duas regras",
+     "conta": "paralelo: C = C₁ + C₂ | série: C = (C₁ × C₂)/(C₁ + C₂)",
+     "porque": "Em paralelo, as capacitâncias se somam; em série, valem os inversos, e para dois capacitores isso dá o produto dividido pela soma. Com n capacitores iguais em série, C é o valor de um dividido por n.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule os grupos da alternativa D",
+     "conta": "G1 = 5 × 2 → G1 = 10 µF | G2 = 2/2 → G2 = 1 µF",
+     "porque": "G1 tem 5 capacitores de 2 µF em paralelo: somam. G2 tem 2 capacitores de 2 µF em série: 2 µF dividido por 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Série dos grupos",
-     "conta": "(10 · 1)/(10 + 1) = 10/11 µF",
-     "porque": "Produto sobre soma.",
+     "faz": "Junte os grupos em série",
+     "conta": "C = (G1 × G2)/(G1 + G2) → C = (10 × 1)/(10 + 1) → C = 10/11 µF",
+     "porque": "O enunciado diz que G1 e G2 são ligados em série. O valor é o que o técnico precisa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com as outras",
-     "conta": "A: 4/11 · B: 6/13 · C: 8/13",
-     "porque": "Nenhuma dá 10/11.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "5 em paralelo e 2 em série",
-     "porque": "Alternativa D.",
+     "faz": "Confira as outras do mesmo jeito",
+     "conta": "A: (4 × 0,4)/(4 + 0,4) = 4/11 µF | B: (6 × 0,5)/(6 + 0,5) = 6/13 µF | C: (8 × 2/3)/(8 + 2/3) = 8/13 µF",
+     "porque": "Nenhuma dá 10/11 µF. Só a alternativa D serve.",
      "tipo": "concluir"
     }
    ],
@@ -661,10 +661,10 @@
    "checagem": "Pelo formato do alvo: 10/11 tem a forma (a·b)/(a + b) com a = 10 e b = 1, ou seja, um grupo de 10 µF (5 em paralelo) e outro de 1 µF (2 em série), usando 5 + 2 = 7 capacitores.",
    "erradas": {
     "A": "Quem marca A troca as regras nos grupos: 2 em paralelo viram 1 µF (regra da série) e 5 em série viram 10 µF (regra do paralelo), e sai 10/11 µF. Em paralelo, as capacitâncias somam.",
-    "B": "Não confere: G1 = 6 µF e G2 = 2/4 = 0,5 µF dão (6 · 0,5)/(6 + 0,5) = 6/13 µF.",
-    "C": "Não confere: G1 = 8 µF e G2 = 2/3 µF dão (8 · 2/3)/(8 + 2/3) = 8/13 µF."
+    "B": "Não confere: 3 × 2 = 6 µF em paralelo e 2/4 = 0,5 µF em série dão 6/13 µF, não 10/11. O engano comum é ver que 3 + 4 = 7 capacitores e não calcular os grupos.",
+    "C": "Não confere: 4 × 2 = 8 µF em paralelo e 2/3 µF em série dão 8/13 µF, não 10/11. O engano comum é ver que 4 + 3 = 7 capacitores e não calcular os grupos."
    },
-   "armadilha": "Trocar as regras: em capacitores, paralelo soma e série reduz.",
+   "armadilha": "Usar as regras dos resistores: com 2 em paralelo valendo 1 µF e 5 em série valendo 10 µF, também sai 10/11, a alternativa A. Em capacitores, paralelo soma.",
    "alerta": "",
    "essencial": {
     "pede": "Qual divisão dá 10/11 µF.",
@@ -684,20 +684,20 @@
   ],
   "quadro": [
    {
-    "linha": "G1 = 5 · 2 = 10 µF",
-    "nota": "paralelo"
+    "linha": "G1 = 10 µF",
+    "nota": "5 em paralelo"
    },
    {
-    "linha": "G2 = 2/2 = 1 µF",
-    "nota": "série"
+    "linha": "G2 = 1 µF",
+    "nota": "2 em série"
    },
    {
-    "linha": "(10 · 1)/(10 + 1) = 10/11 µF",
+    "linha": "C = (10 × 1)/(10 + 1)",
     "nota": "grupos em série"
    },
    {
-    "linha": "Resposta: D",
-    "nota": "5 em paralelo e 2 em série"
+    "linha": "C = 10/11 µF",
+    "nota": "o valor pedido"
    }
   ],
   "visual": null,
@@ -710,6 +710,9 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

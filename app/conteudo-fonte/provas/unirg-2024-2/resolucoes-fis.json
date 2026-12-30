@@ -628,27 +628,21 @@
    "pista": "O mAh já tem hora dentro: coloque os 120 minutos na mesma unidade antes de dividir.",
    "passos": [
     {
-     "faz": "Converta o tempo para hora",
-     "conta": "(120 min)/60 → 2 h",
-     "porque": "A capacidade está em mAh, então o tempo tem de estar em hora para a hora cancelar.",
+     "faz": "Passe os minutos para hora",
+     "conta": "Δt = 120 min → Δt = 120/60 → Δt = 2 h",
+     "porque": "A carga da bateria está em mAh, miliampère vezes hora. Por isso o tempo entra em hora: 60 minutos cada uma.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida a carga pelo tempo",
-     "conta": "i = 200 mAh/2 h → i = 100 mA",
-     "porque": "A corrente média é a carga que sai da bateria dividida pelo tempo de descarga.",
+     "conta": "i = Q/Δt → i = 200/2 → i = 100 mA",
+     "porque": "A corrente média i é a carga Q que passa dividida pelo tempo Δt. Q = 200 mAh é a capacidade da bateria (rótulo). mAh dividido por h dá mA.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para ampère",
-     "conta": "(100 mA)/1000 → 0,1 A",
-     "porque": "As alternativas estão em ampère, e um ampère tem mil miliampères.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a corrente",
-     "conta": "i = 0,1 A → alternativa A",
-     "porque": "É a corrente média durante as duas horas de uso.",
+     "conta": "i = 100/1000 → i = 0,1 A",
+     "porque": "Um ampère tem mil miliampères. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -656,10 +650,10 @@
    "checagem": "Volte do resultado: 0,1 A = 100 mA durante 2 h esvazia 100 × 2 = 200 mAh, exatamente a capacidade da bateria.",
    "erradas": {
     "B": "Sai de dividir os 200 mAh por 1 h em vez de 2 h: 200 mA = 0,2 A. Os 120 minutos são duas horas.",
-    "C": "0,5 A não confere: 0,5 A = 500 mA durante 2 h gastaria 1000 mAh, cinco vezes a capacidade da bateria.",
-    "D": "Sai de dividir 200 por 120 minutos sem converter: 200/120 ≈ 1,67, que não é ampère (a unidade seria mAh por minuto)."
+    "C": "0,5 A não confere: 500 mA durante 2 h gastariam 1 000 mAh, cinco vezes a capacidade da bateria. O caminho é dividir a carga pelo tempo: 200/2 = 100 mA.",
+    "D": "Sai de dividir 200 por 120 sem passar os minutos para hora: 200/120 ≈ 1,67, perto de 1,6. O h do mAh só cancela com hora: 200/2 = 100 mA = 0,1 A."
    },
-   "armadilha": "Dividir mAh por minutos: o tempo tem de estar em hora para cancelar com o h do mAh.",
+   "armadilha": "O mAh já traz a hora. Quem divide por 120 minutos acha cerca de 1,67 e marca D; passe para 2 h antes de dividir.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente média de um aparelho com bateria de 200 mAh que dura 120 minutos.",
@@ -675,16 +669,16 @@
   ],
   "quadro": [
    {
-    "linha": "Δt = 120/60 = 2 h",
-    "nota": "minutos para hora"
+    "linha": "Δt = 2 h",
+    "nota": "tempo de uso"
    },
    {
-    "linha": "i = Q/Δt = 200 mAh/2 h",
+    "linha": "i = 100 mA",
     "nota": "carga dividida pelo tempo"
    },
    {
-    "linha": "i = 100 mA = 0,1 A",
-    "nota": "miliampère para ampère"
+    "linha": "i = 0,1 A",
+    "nota": "em ampère"
    }
   ],
   "visual": null,
@@ -699,6 +693,7 @@
    "lote": "fis-0065"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  }

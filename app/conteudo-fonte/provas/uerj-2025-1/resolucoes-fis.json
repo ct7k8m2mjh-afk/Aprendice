@@ -444,32 +444,38 @@
    "pista": "Divida a área de Y em um triângulo e um retângulo.",
    "passos": [
     {
-     "faz": "Condutor X",
-     "conta": "Q_X = 5 × 12/2 = 30 C",
-     "porque": "Triângulo.",
+     "faz": "Transforme carga em área",
+     "conta": "i = Q/Δt → Q = i × Δt",
+     "porque": "A corrente i é a carga Q que passa por segundo; o Δt que divide passa multiplicando. No gráfico, i é a altura e Δt é a base. Por isso a carga é a área entre a linha e o eixo do tempo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a área de X até 5 s",
+     "conta": "Q_X = (5 × 12)/2 → Q_X = 30 C",
+     "porque": "A linha de X sobe da origem até 12 A em 5 s: é um triângulo de base 5 e altura 12. Área do triângulo é base vezes altura, dividido por 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Condutor Y",
-     "conta": "Q_Y = 2 × 12/2 + 3 × 12 = 12 + 36 = 48 C",
-     "porque": "Triângulo + retângulo.",
+     "faz": "Calcule a área de Y até 5 s",
+     "conta": "Q_Y = (2 × 12)/2 + 3 × 12 → Q_Y = 12 + 36 → Q_Y = 48 C",
+     "porque": "Y sobe até 12 A em 2 s (triângulo de base 2) e depois fica em 12 A de 2 s a 5 s (retângulo de base 3).",
      "tipo": "calcular"
     },
     {
-     "faz": "Diferença",
-     "conta": "|30 − 48| = 18 C",
-     "porque": "É a alternativa C.",
+     "faz": "Faça a diferença",
+     "conta": "Q_Y − Q_X = 48 − 30 → Q_Y − Q_X = 18 C",
+     "porque": "O módulo da diferença é o valor sem sinal: a maior menos a menor. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 18.",
    "checagem": "Pela área entre as curvas: de 0 a 5 s, a diferença é o triângulo entre as retas, com vértices (0, 0), (2, 12) e (5, 12): área = 3 × 12/2 = 18 C.",
    "erradas": {
-    "A": "Não confere: 22 C exigiria Q_Y = 30 + 22 = 52 C, e a área de Y até 5 s é 12 + 36 = 48 C.",
-    "B": "Não confere: 20 C exigiria Q_Y = 50 C, e a área de Y até 5 s é 48 C.",
-    "D": "Não confere: 16 C exigiria Q_Y = 46 C, e a área de Y até 5 s é 48 C."
+    "A": "22 C não confere: Y teria de levar 30 + 22 = 52 C, e a área dele até 5 s é 12 + 36 = 48 C. O engano comum é errar a base do triângulo ou do retângulo: são 2 s e 3 s.",
+    "B": "20 C não confere: Y teria de levar 30 + 20 = 50 C, e a área dele até 5 s é 48 C. Confira o retângulo de Y: vai de 2 s a 5 s, base 3, e vale 3 × 12 = 36.",
+    "D": "16 C não confere: Y teria de levar 30 + 16 = 46 C, e a área dele até 5 s é 48 C. Confira o triângulo de Y: base 2, altura 12, área 12."
    },
-   "armadilha": "Esquecer o triângulo inicial de Y e contar só o retângulo.",
+   "armadilha": "Y não é um triângulo só nem um retângulo só. Tudo como retângulo dá 60 − 30 = 30; só o retângulo de 2 s a 5 s dá 36 − 30 = 6. Esses valores não estão nas opções, o que avisa do erro: some as duas partes, 12 + 36 = 48.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença entre as cargas em t = 5 s.",
@@ -485,16 +491,16 @@
   ],
   "quadro": [
    {
-    "linha": "Q_X = 5 × 12/2 = 30 C",
-    "nota": "X"
+    "linha": "Q_X = 30 C",
+    "nota": "triângulo"
    },
    {
-    "linha": "Q_Y = 12 + 36 = 48 C",
-    "nota": "Y"
+    "linha": "Q_Y = 48 C",
+    "nota": "triângulo mais retângulo"
    },
    {
-    "linha": "48 − 30 = 18 C",
-    "nota": "C"
+    "linha": "Q_Y − Q_X = 18 C",
+    "nota": "diferença"
    }
   ],
   "visual": null,
@@ -507,6 +513,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

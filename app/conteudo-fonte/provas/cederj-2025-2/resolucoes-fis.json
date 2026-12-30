@@ -410,7 +410,7 @@
     {
      "faz": "Decida os sinais",
      "conta": "q1 e q2 de sinais opostos",
-     "porque": "Para q3 ficar parada, as duas forças sobre ela têm de ser opostas. De q3, as duas cargas estão do mesmo lado: com sinais iguais, ambas puxariam ou ambas empurrariam. Uma precisa puxar e a outra empurrar.",
+     "porque": "Para q3 ficar parada, uma força tem de anular a outra: sentidos opostos e módulos iguais. Cargas de mesmo sinal se repelem; de sinais opostos se atraem. Como q1 e q2 estão do mesmo lado de q3, uma precisa puxar e a outra empurrar: os sinais são contrários.",
      "tipo": "eliminar"
     },
     {
@@ -478,6 +478,7 @@
   },
   "super_revisao": [
    "2026-11-23",
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -518,27 +519,21 @@
    "pista": "Escreva a mesma potência P nas duas redes e compare as duas expressões da corrente.",
    "passos": [
     {
-     "faz": "Escreva a potência nas duas redes",
-     "conta": "P = 110 × I110 | P = 220 × I220",
-     "porque": "O aparelho funciona do mesmo jeito nas duas redes, então a potência P é a mesma.",
+     "faz": "Escreva a potência em cada rede",
+     "conta": "P = U × I | P = 110 × I110 | P = 220 × I220",
+     "porque": "Potência elétrica é tensão U vezes corrente I: é a fórmula que liga a tensão da rede à corrente pedida. \"Bivolt\" quer dizer que o aparelho funciona igual em 110 V e em 220 V, com a mesma potência P.",
      "tipo": "localizar"
     },
     {
      "faz": "Iguale as duas expressões",
      "conta": "110 × I110 = 220 × I220",
-     "porque": "As duas expressões valem o mesmo P.",
+     "porque": "As duas valem o mesmo P.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole I110",
-     "conta": "I110 = (220 × I220)/110 → I110 = 2 I220",
-     "porque": "O 110 que multiplica I110 passa dividindo para o outro lado, e 220/110 = 2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "I110 = 2 I220",
-     "porque": "Na rede de menor tensão, a corrente é o dobro: alternativa B.",
+     "conta": "I110 = (220 × I220)/110 → I110 = 2 × I220",
+     "porque": "O 110 que multiplica I110 passa dividindo, e 220/110 = 2. Na rede de menor tensão a corrente é o dobro: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -547,9 +542,9 @@
    "erradas": {
     "A": "Sai de achar que a corrente fica igual porque o aparelho é o mesmo. Com P fixa, 110 × I110 = 220 × I220 só fecha se I110 for o dobro.",
     "C": "Sai de supor a mesma resistência nas duas redes: com R fixa, I = U/R e a corrente em 110 V seria a metade. Mas o bivolt mantém a potência, não a resistência.",
-    "D": "Não confere: 4 é a razão entre as resistências de funcionamento (R = U²/P, e 220²/110² = 4), não entre as correntes. Com P fixa, a razão das correntes é 220/110 = 2."
+    "D": "Quem marca D eleva a razão das tensões ao quadrado: (220/110)² = 4. O quadrado aparece em P = U²/R, com a resistência fixa. Aqui o que não muda é P, e em P = U × I a razão das correntes é só 220/110 = 2."
    },
-   "armadilha": "O que fica igual no aparelho bivolt é a potência, não a resistência: com P fixa, metade da tensão exige o dobro da corrente.",
+   "armadilha": "O bivolt mantém a potência, não a resistência. Quem usa I = U/R com R fixa acha metade da corrente em 110 V e marca C.",
    "alerta": "",
    "essencial": {
     "pede": "A relação entre as correntes de um aparelho bivolt de potência P em 110 V e em 220 V.",
@@ -565,7 +560,11 @@
   ],
   "quadro": [
    {
-    "linha": "P = 110 × I110 = 220 × I220",
+    "linha": "P = U × I",
+    "nota": "tensão vezes corrente"
+   },
+   {
+    "linha": "110 × I110 = 220 × I220",
     "nota": "mesma potência nas duas redes"
    },
    {
@@ -573,7 +572,7 @@
     "nota": "o 110 passa dividindo"
    },
    {
-    "linha": "I110 = 2 I220",
+    "linha": "I110 = 2 × I220",
     "nota": "220/110 = 2"
    }
   ],
@@ -589,6 +588,7 @@
    "lote": "fis-0065"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -635,21 +635,21 @@
    "passos": [
     {
      "faz": "Monte o triângulo dos campos",
-     "conta": "B∥ para o Norte | b na direção Leste-Oeste → perpendiculares → Br é a hipotenusa",
-     "porque": "A agulha se alinha com o campo resultante; o giro de 15° mede o quanto a resultante se afastou do Norte.",
+     "conta": "tg 15° = b/B∥",
+     "porque": "A agulha segue a soma de dois campos: B∥, da Terra, para o norte, e b, do ímã, na direção leste-oeste. Eles formam 90° e são os catetos (os dois lados menores). O giro de 15° é o ângulo entre a soma e o norte.",
      "tipo": "localizar"
     },
     {
-     "faz": "Compare b com B∥ pela tangente",
-     "conta": "tg 15° = b/B∥ → b = tg 15° · B∥ → b ≈ 0,268 · B∥ → b < B∥",
-     "porque": "O cateto oposto ao ângulo de 15° é b. Abaixo de 45° a tangente é menor que 1, então b é menor que B∥.",
-     "tipo": "comparar"
+     "faz": "Compare b com B∥",
+     "conta": "b = tg 15° × B∥ → b ≈ 0,27 × B∥ → b < B∥",
+     "porque": "O B∥ que divide passa multiplicando. A tangente de 45° é 1; abaixo de 45°, ela é menor que 1. Por isso b é menor, sem precisar do valor exato.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Compare Br com B∥ pelo cosseno",
-     "conta": "Br = B∥/cos 15° → Br ≈ 1,035 · B∥ → Br > B∥",
-     "porque": "Br é a hipotenusa e B∥ um cateto; como cos 15° < 1, Br é maior que B∥.",
-     "tipo": "comparar"
+     "faz": "Compare Br com B∥",
+     "conta": "Br² = B∥² + b² → Br > B∥",
+     "porque": "Br é a soma dos dois campos: a hipotenusa (o lado maior) do triângulo. Pelo teorema de Pitágoras, ela é sempre maior que cada cateto.",
+     "tipo": "calcular"
     },
     {
      "faz": "Junte as duas relações",
@@ -661,11 +661,11 @@
    "resposta": "Alternativa C — b < B∥ e Br > B∥.",
    "checagem": "Teste o caso de 45°: se b fosse igual a B∥, a agulha giraria 45°. Ela girou só 15°, menos que isso, então b é menor que B∥. E 0,268² + 1 = 1,0718, que é 1,035²: os dois números fecham com Pitágoras.",
    "erradas": {
-    "A": "Não confere: b > B∥ daria tg θ > 1, isto é, um giro maior que 45°, e o giro foi de 15°.",
-    "B": "Não confere: b > B∥ exigiria giro maior que 45°, e Br < B∥ é impossível, pois Br é a hipotenusa e B∥ um cateto.",
-    "D": "Acerta b < B∥, mas Br < B∥ é impossível: somar b, perpendicular a B∥, só aumenta o módulo, Br² = B∥² + b²."
+    "A": "Quem marca A acha que, se a agulha saiu do norte, o campo do ímã venceu o da Terra. Para isso o giro passaria de 45°. Ele foi de 15°: b é menor que B∥.",
+    "B": "Quem marca B acha que o ímã é mais forte e que tira força do campo da Terra. O giro de 15°, menor que 45°, mostra b menor; e a soma de campos a 90° é maior que cada um.",
+    "D": "Quem marca D acerta que b é menor, mas acha que o campo do ímã desconta do campo da Terra. Eles formam 90°: Br² = B∥² + b², e Br é maior que B∥."
    },
-   "armadilha": "Achar que a resultante de dois campos pode ficar menor que um deles: com campos perpendiculares, a resultante é a hipotenusa e sempre supera cada cateto.",
+   "armadilha": "Achar que o campo do ímã desconta do campo da Terra e marcar D. Com campos a 90°, a soma é a hipotenusa, sempre maior que cada um.",
    "alerta": "",
    "essencial": {
     "pede": "Comparar o campo do ímã e o campo resultante com o campo da Terra, sabendo que a agulha girou 15°.",
@@ -681,16 +681,24 @@
   ],
   "quadro": [
    {
-    "linha": "B∥ ⊥ b → Br hipotenusa",
-    "nota": "campos perpendiculares"
+    "linha": "tg 15° = b/B∥",
+    "nota": "triângulo dos campos"
    },
    {
-    "linha": "tg 15° = b/B∥ ≈ 0,268 → b < B∥",
-    "nota": "giro abaixo de 45°"
+    "linha": "b < B∥",
+    "nota": "giro menor que 45°"
    },
    {
-    "linha": "Br = B∥/cos 15° ≈ 1,035 · B∥ → Br > B∥",
-    "nota": "hipotenusa maior que cateto"
+    "linha": "Br² = B∥² + b²",
+    "nota": "teorema de Pitágoras"
+   },
+   {
+    "linha": "Br > B∥",
+    "nota": "a hipotenusa é o lado maior"
+   },
+   {
+    "linha": "b < B∥ e Br > B∥",
+    "nota": "conclusão"
    }
   ],
   "visual": null,
@@ -708,6 +716,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

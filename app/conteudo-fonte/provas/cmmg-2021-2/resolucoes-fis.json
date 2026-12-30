@@ -524,37 +524,43 @@
    "passos": [
     {
      "faz": "Diga o que cada lâmpada precisa",
-     "conta": "lâmpada com 40 W → um pino na fase (pelo interruptor) | outro pino no neutro",
-     "porque": "Só assim a lâmpada recebe a tensão inteira da rede, a mesma da ligação da figura do enunciado.",
+     "conta": "um pino no fio que vem do interruptor (F) | outro pino no fio do neutro (N)",
+     "porque": "Só assim a lâmpada recebe a tensão inteira da rede, como na figura do enunciado, e dá os 40 W. Quatro lâmpadas ligadas assim estão em paralelo.",
      "tipo": "localizar"
     },
     {
-     "faz": "Siga os fios em A e B",
-     "conta": "A: F → interruptor → lâmpada de cima → lâmpada de baixo → N (série de 2) | B: N → par de cima → par de baixo → interruptor → F",
-     "porque": "Em A, o pino de baixo da lâmpada de cima vai ao pino de cima da lâmpada de baixo; em B, os dois pares em paralelo ficam em série. Nos dois casos, cada lâmpada recebe só parte da tensão e brilha menos.",
+     "faz": "Siga os fios em A",
+     "conta": "A: F, interruptor, lâmpada de cima, lâmpada de baixo, N",
+     "porque": "O pino de baixo da lâmpada de cima vai ao pino de cima da outra: duas em série. Cada uma recebe metade da tensão e brilha menos.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Siga os fios em B",
+     "conta": "B: F, interruptor, par de baixo, par de cima, N",
+     "porque": "As lâmpadas de cada par estão lado a lado, mas os pares ficam um depois do outro. Cada lâmpada recebe metade da tensão.",
      "tipo": "eliminar"
     },
     {
      "faz": "Siga os fios em D",
-     "conta": "D: lâmpadas de cima → os dois pinos no N | lâmpadas de baixo → N e F",
-     "porque": "Nas duas lâmpadas de cima, os dois pinos caem no neutro, então não há tensão nelas e ficam apagadas.",
+     "conta": "D, lâmpadas de cima: os dois pinos no N",
+     "porque": "Sem diferença de tensão entre os pinos, essas duas ficam apagadas. Só as de baixo acendem.",
      "tipo": "eliminar"
     },
     {
      "faz": "Confirme C",
-     "conta": "C: pino de cima das de cima e pino de baixo das de baixo → interruptor → F | pinos do meio → fio que vai ao N",
-     "porque": "Cada uma das quatro lâmpadas tem um pino no fio do interruptor e o outro no fio do neutro: as quatro estão em paralelo.",
+     "conta": "C, pinos de fora: no F | C, pinos de dentro: no N",
+     "porque": "Cada uma das quatro lâmpadas tem um pino no fio do interruptor e outro no neutro: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — as quatro lâmpadas ligadas em paralelo, cada uma com um pino no fio que vem do interruptor (fase) e o outro no neutro.",
    "checagem": "Conte as lâmpadas acesas com brilho total em cada esquema: A dá 0 (duas séries de 2), B dá 0 (dois paralelos em série), D dá só 2 (as de cima ficam com os dois pinos no neutro) e C dá 4. Só C atende ao pedido.",
    "erradas": {
-    "A": "Liga as lâmpadas duas a duas em série: o pino de baixo da lâmpada de cima vai direto ao pino de cima da de baixo. Cada uma recebe metade da tensão e não dá os 40 W.",
-    "B": "Os dois pares em paralelo ficam em série entre si: do N passa pelo par de cima, depois pelo par de baixo e só então chega ao interruptor. Cada lâmpada recebe metade da tensão.",
-    "D": "As duas lâmpadas de cima têm os dois pinos ligados ao neutro, então ficam sem tensão e apagadas; só as duas de baixo acendem."
+    "A": "Quem marca A vê duas colunas lado a lado e pensa em paralelo. Mas em cada coluna uma lâmpada está depois da outra, em série: cada uma recebe metade da tensão e não dá os 40 W.",
+    "B": "Quem marca B vê as lâmpadas de cada par lado a lado e para aí. Os dois pares ficam um depois do outro entre F e N: cada lâmpada recebe metade da tensão.",
+    "D": "Quem marca D vê vários fios chegando ao N e acha que todas estão ligadas a F e N. As duas de cima têm os dois pinos no neutro: ficam sem tensão e apagadas."
    },
-   "armadilha": "Desenho simétrico parece paralelo, mas em A e B há lâmpadas em série; é preciso seguir cada pino até o F ou o N.",
+   "armadilha": "O desenho simétrico da A parece paralelo e leva a marcá-la, mas nela as lâmpadas estão duas a duas em série. É preciso seguir cada pino até o F ou o N.",
    "alerta": "",
    "essencial": {
     "pede": "Qual esquema faz as quatro lâmpadas de 40 W funcionarem com brilho total num só interruptor.",
@@ -570,24 +576,24 @@
   ],
   "quadro": [
    {
-    "linha": "lâmpada: pino 1 → F (pelo interruptor) | pino 2 → N",
-    "nota": "condição para os 40 W"
+    "linha": "A: F, interruptor, lâmpada de cima, lâmpada de baixo, N",
+    "nota": "em série, metade da tensão"
    },
    {
-    "linha": "A: série de 2 → U/2 em cada",
-    "nota": "eliminada"
+    "linha": "B: F, interruptor, par de baixo, par de cima, N",
+    "nota": "pares em série, metade da tensão"
    },
    {
-    "linha": "B: 2 paralelos em série → U/2 em cada",
-    "nota": "eliminada"
+    "linha": "D, lâmpadas de cima: os dois pinos no N",
+    "nota": "duas apagadas"
    },
    {
-    "linha": "D: lâmpadas de cima N–N → U = 0",
-    "nota": "eliminada"
+    "linha": "C, pinos de fora: no F",
+    "nota": "um pino de cada lâmpada"
    },
    {
-    "linha": "C: as 4 entre F e N → U em cada",
-    "nota": "resposta"
+    "linha": "C, pinos de dentro: no N",
+    "nota": "o outro pino"
    }
   ],
   "visual": null,
@@ -600,6 +606,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

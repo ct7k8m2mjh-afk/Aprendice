@@ -777,14 +777,14 @@
    "passos": [
     {
      "faz": "Traduza as três exigências",
-     "conta": "i: ramo próprio com interruptor para 1 | ii: 2 e 3 com um interruptor comum | iii: as três na tensão U",
-     "porque": "Ligar e desligar sozinha exige ramo próprio; potências iguais em lâmpadas iguais exigem a mesma tensão nas três.",
+     "conta": "i: 1 em ramo próprio | ii: 2 e 3 no mesmo interruptor | iii: as três com a mesma tensão",
+     "porque": "A lâmpada 1 só liga e desliga sozinha se tiver caminho e interruptor próprios. Lâmpadas iguais têm a mesma potência quando recebem a mesma tensão.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a potência em série e em paralelo",
-     "conta": "paralelo: P = U²/R | duas em série: P = (U/2)²/R → P = U²/(4R)",
-     "porque": "Em série a tensão da rede se divide; cada lâmpada fica com menos tensão e dissipa menos.",
+     "faz": "Compare a potência em paralelo e em série",
+     "conta": "em paralelo: P = U²/R | duas em série: P = (U/2)²/R = U²/(4R)",
+     "porque": "P = U²/R dá a potência pela tensão, e R é igual nas três. Em paralelo cada lâmpada recebe a tensão U da rede; duas em série dividem U ao meio.",
      "tipo": "calcular"
     },
     {
@@ -795,8 +795,8 @@
     },
     {
      "faz": "Confira D",
-     "conta": "1 // 2 // 3 na rede; interruptor da 1 sozinho; interruptor comum para 2 e 3",
-     "porque": "Cada lâmpada recebe a tensão U, a 1 tem o seu interruptor e o outro interruptor liga 2 e 3 juntas. Atende às três exigências.",
+     "conta": "D: 1, 2 e 3 em paralelo",
+     "porque": "Cada lâmpada recebe a tensão U. A 1 tem o seu interruptor, e o outro liga 2 e 3 juntas. Atende às três exigências: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -807,7 +807,7 @@
     "B": "A lâmpada 1 está no caminho da corrente de 2 e 3: com ela apagada as outras não acendem (falha ii) e, com todas acesas, a 1 leva a soma das correntes e brilha mais (falha iii).",
     "C": "As lâmpadas 2 e 3 estão em série entre si: cada uma recebe U/2 e dissipa U²/(4R), um quarto da potência da lâmpada 1 (falha iii)."
    },
-   "armadilha": "Achar que basta ter dois interruptores: é a forma da ligação (série ou paralelo) que decide se as lâmpadas são independentes e se têm a mesma potência.",
+   "armadilha": "Ver os dois interruptores certos e parar aí leva à C. Nela, 2 e 3 estão em série e dividem a tensão: cada uma tem um quarto da potência da 1.",
    "alerta": "",
    "essencial": {
     "pede": "O esquema que liga três lâmpadas iguais com a 1 independente, 2 e 3 juntas e potências iguais.",
@@ -823,20 +823,16 @@
   ],
   "quadro": [
    {
-    "linha": "paralelo: tensão U em cada lâmpada",
-    "nota": "exigência iii"
+    "linha": "em paralelo: P = U²/R",
+    "nota": "cada uma com U"
    },
    {
-    "linha": "P = U²/R para as três",
+    "linha": "duas em série: P = (U/2)²/R = U²/(4R)",
+    "nota": "um quarto"
+   },
+   {
+    "linha": "D: 1, 2 e 3 em paralelo",
     "nota": "potências iguais"
-   },
-   {
-    "linha": "série de duas: P = (U/2)²/R = U²/(4R)",
-    "nota": "por que C falha"
-   },
-   {
-    "linha": "D: 1 // 2 // 3",
-    "nota": "interruptor próprio para a 1, comum para 2 e 3"
    }
   ],
   "visual": null,
@@ -854,6 +850,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

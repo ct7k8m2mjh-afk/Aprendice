@@ -738,38 +738,32 @@
    "pista": "Comece no gráfico: suba a partir de 40% no eixo horizontal e leia a corrente nessa altura.",
    "passos": [
     {
-     "faz": "Leia a corrente a 40%",
-     "conta": "concentração 40% → corrente 12 mA",
-     "porque": "No gráfico, o ponto sobre 40% está na linha de 12 mA; a reta passa por (20; 6), (40; 12), (60; 18) e (80; 24).",
+     "faz": "Leia a corrente em 40%",
+     "conta": "concentração: 40% | corrente: 12 mA",
+     "porque": "O sensor é acionado em 40% (enunciado). No gráfico, suba a partir de 40% até a reta: o ponto está na linha de 12 mA.",
      "tipo": "localizar"
     },
     {
-     "faz": "Converta as unidades",
-     "conta": "i: 12 mA = 0,012 A | R: 0,5 kΩ = 500 Ω",
-     "porque": "A lei de Ohm em volt pede ampère e ohm.",
+     "faz": "Passe para ampère e ohm",
+     "conta": "i = 12 mA → i = 0,012 A | R = 0,5 kΩ → R = 500 Ω",
+     "porque": "Para a tensão sair em volt, a corrente entra em ampère e a resistência em ohm. O m de mA vale 1/1000, e o k de kΩ vale 1000. R vem do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a lei de Ohm",
-     "conta": "V = R · i → V = 500 × 0,012 → V = 6,0 V",
-     "porque": "Num resistor ôhmico, a tensão é a resistência vezes a corrente.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "V = 6,0 V → alternativa B",
-     "porque": "É a diferença de potencial no momento em que o sensor é acionado.",
+     "conta": "U = R × i → U = 500 × 0,012 → U = 6,0 V",
+     "porque": "O enunciado diz que o sensor é ôhmico: a tensão U (diferença de potencial) é a resistência R vezes a corrente i. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 6,0 V.",
    "checagem": "Sem converter nada: mA vezes kΩ dá volt direto (10⁻³ × 10³ = 1). Então 12 mA × 0,5 kΩ = 6 V, o mesmo valor.",
    "erradas": {
-    "A": "12,0 V não confere a 40%: dá i = 12/500 = 0,024 A = 24 mA, que é a corrente do gráfico a 80%, não a 40%.",
-    "C": "4,8 V não confere: dá i = 4,8/500 = 9,6 mA, corrente que no gráfico corresponde a 32%, não a 40%.",
-    "D": "3,5 V não confere: dá i = 3,5/500 = 7 mA, corrente de cerca de 23% no gráfico, abaixo dos 40% de acionamento."
+    "A": "Sai de parar na leitura do gráfico e tomar o 12 como tensão. Ele é a corrente, 12 mA; falta multiplicar pela resistência: 500 × 0,012 = 6,0 V.",
+    "C": "Sai de multiplicar a corrente pela concentração: 12 × 0,40 = 4,8. A concentração serve só para achar a corrente no gráfico; a tensão é resistência vezes corrente.",
+    "D": "3,5 V não confere: daria i = 3,5/500 = 0,007 A = 7 mA, e em 40% o gráfico marca 12 mA. Quem lê o ponto de 20% (6 mA) chega perto, a 3,0 V."
    },
-   "armadilha": "Misturar mA com kΩ como se fossem A e Ω ou ler a corrente no ponto errado do gráfico.",
+   "armadilha": "O 12 do gráfico é a corrente em mA, não a tensão. Quem para na leitura marca 12,0 V, a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A tensão no sensor ôhmico de 0,5 kΩ quando a concentração de CO2 chega a 40%.",
@@ -785,24 +779,20 @@
   ],
   "quadro": [
    {
-    "linha": "40% → i = 12 mA",
-    "nota": "leitura do gráfico"
+    "linha": "i = 12 mA",
+    "nota": "lida no gráfico, em 40%"
    },
    {
-    "linha": "i = 0,012 A | R = 500 Ω",
-    "nota": "unidades do SI"
+    "linha": "i = 0,012 A",
+    "nota": "em ampère"
    },
    {
-    "linha": "V = R · i",
+    "linha": "R = 500 Ω",
+    "nota": "em ohm"
+   },
+   {
+    "linha": "U = 6,0 V",
     "nota": "lei de Ohm"
-   },
-   {
-    "linha": "V = 500 · 0,012",
-    "nota": "substituir"
-   },
-   {
-    "linha": "V = 6,0 V",
-    "nota": "tensão de acionamento"
    }
   ],
   "visual": null,
@@ -817,6 +807,7 @@
    "lote": "fis-0064"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

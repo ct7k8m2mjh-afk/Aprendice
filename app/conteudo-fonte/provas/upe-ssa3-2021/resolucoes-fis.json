@@ -627,33 +627,33 @@
    "pista": "Trace uma vertical (mesma corrente) e compare as potências.",
    "passos": [
     {
-     "faz": "Mesma corrente",
-     "conta": "P₁ > P₂ > P₃ > P₄ numa vertical",
-     "porque": "Leitura do gráfico.",
+     "faz": "Escolha a fórmula com P, R e i",
+     "conta": "P = U × i | U = R × i | P = R × i²",
+     "porque": "O gráfico mostra a potência P e a corrente i. Potência é tensão U vezes corrente, e U = R × i (lei de Ohm). Trocando, a fórmula fica só com a resistência R e a corrente i.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare na mesma corrente",
+     "conta": "P₁ > P₂ > P₃ > P₄",
+     "porque": "Trace uma linha vertical no gráfico: nela, a corrente i é a mesma para todos. A curva de R₁ é a mais alta, depois R₂, R₃ e R₄.",
      "tipo": "localizar"
     },
     {
-     "faz": "Resistências",
-     "conta": "P = Ri² → R₁ > R₂ > R₃ > R₄",
-     "porque": "Proporcional a P com i fixa.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Teste as alternativas",
-     "conta": "R₂ > R₃ é a única verdadeira",
-     "porque": "É a alternativa B.",
+     "faz": "Passe para as resistências",
+     "conta": "R₁ > R₂ > R₃ > R₄",
+     "porque": "Com o mesmo i, em P = R × i² só R muda: quem tem mais potência tem mais resistência. Então R₂ > R₃. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — R₂ > R₃.",
    "checagem": "Por uma reta horizontal (mesma potência P): R₁ atinge P com a menor corrente, e R = P/i² sai maior; R₄ precisa da maior corrente, e R sai menor. Mesma ordem: R₁ > R₂ > R₃ > R₄.",
    "erradas": {
-    "A": "Quem marca A olha a origem, onde as quatro curvas se encontram, e conclui que R1 = R4. Ali a potência é nula só porque i = 0. Numa mesma corrente, a curva de R1 fica acima: R1 > R4.",
-    "C": "Sai de inverter a leitura: a curva de R₃ é mais alta que a de R₄, então R₃ > R₄.",
-    "D": "Sai de inverter a leitura: R₄ é a curva mais baixa, portanto a menor resistência.",
-    "E": "Sai de inverter a leitura: R₁ é a mais alta, portanto maior que R₂."
+    "A": "Quem marca A olha a origem, onde as quatro curvas se encontram, e conclui que R₁ = R₄. Ali a potência é nula só porque i = 0. Numa mesma corrente, a curva de R₁ fica acima: R₁ > R₄.",
+    "C": "Quem marca C acha que a curva mais deitada tem resistência maior. Na mesma corrente, a curva de R₃ está acima da de R₄: a potência é maior, então R₃ > R₄.",
+    "D": "Quem marca D acha que a curva mais deitada tem resistência maior. Na mesma corrente, a curva de R₄ é a mais baixa de todas: R₄ é a menor resistência.",
+    "E": "Quem marca E lê o gráfico na horizontal: na mesma potência, R₁ tem a menor corrente. Mas menos corrente com a mesma potência quer dizer resistência maior: R₁ > R₂."
    },
-   "armadilha": "Achar que a curva mais baixa tem resistência maior.",
+   "armadilha": "Achar que a curva mais baixa tem resistência maior leva à alternativa D (R₄ > R₁). Na mesma corrente, curva mais alta é resistência maior.",
    "alerta": "",
    "essencial": {
     "pede": "A comparação correta entre as resistências.",
@@ -669,16 +669,16 @@
   ],
   "quadro": [
    {
-    "linha": "i fixa: P₁ > P₂ > P₃ > P₄",
-    "nota": "gráfico"
+    "linha": "P = R × i²",
+    "nota": "potência com resistência e corrente"
+   },
+   {
+    "linha": "P₁ > P₂ > P₃ > P₄",
+    "nota": "na mesma corrente"
    },
    {
     "linha": "R₁ > R₂ > R₃ > R₄",
-    "nota": "P = Ri²"
-   },
-   {
-    "linha": "R₂ > R₃",
-    "nota": "B"
+    "nota": "mesma ordem"
    }
   ],
   "visual": null,
@@ -691,7 +691,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd98a0aae": {
   "n": "66",
@@ -841,45 +844,39 @@
    "pista": "Separe o custo em duas partes e calcule cada uma; a figura com as quatro impressoras só mostra a ligação.",
    "passos": [
     {
-     "faz": "Calcule a energia de 1000 protetores",
-     "conta": "E = 0,4 kW × 1,5 h × 1000 → E = 600 kWh",
-     "porque": "Cada protetor gasta uma impressora de 400 W = 0,4 kW por 1,5 h; as quatro em paralelo dividem o trabalho, sem mudar a energia total.",
+     "faz": "Calcule a energia",
+     "conta": "P = 400/1 000 → P = 0,4 kW | E = P × Δt | E = 0,4 × 1,5 × 1000 → E = 600 kWh",
+     "porque": "Energia é potência vezes tempo. Cada protetor ocupa uma impressora de 400 W por 1,5 h, e são 1000. Quatro impressoras só dividem o trabalho; a energia total é a mesma.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o custo da energia",
-     "conta": "600 × 1,10 → R$ 660",
-     "porque": "O preço é por kWh, por isso a energia tinha de estar em kWh.",
+     "conta": "600 × 1,10 = 660 reais",
+     "porque": "Cada kWh custa R$ 1,10.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o custo do filamento",
-     "conta": "1000 × 25 g = 25 kg → 25 × 120 = R$ 3000",
-     "porque": "O preço do PLA é por quilograma: 25 000 g são 25 kg.",
+     "conta": "1000 × 25 = 25000 g | 25000/1 000 = 25 kg | 25 × 120 = 3000 reais",
+     "porque": "Cada protetor usa 25 g, e o preço é R$ 120,00 por quilograma.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as duas partes",
-     "conta": "660 + 3000 → R$ 3660",
-     "porque": "O valor total para produzir é energia mais material.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "R$ 3660",
-     "porque": "É o valor estimado para os 1000 protetores.",
+     "conta": "660 + 3000 = 3660 reais",
+     "porque": "O valor para produzir é energia mais material. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — R$ 3660.",
    "checagem": "Por protetor: energia 0,4 × 1,5 = 0,6 kWh, R$ 0,66; filamento 0,025 kg × 120 = R$ 3,00; R$ 3,66 por protetor, vezes 1000 dá R$ 3660.",
    "erradas": {
-    "A": "Não confere: só o filamento custa R$ 3000; R$ 720 fica abaixo dele e não cobre nem o material.",
+    "A": "Quem marca A conta só a energia: 600 × 1,10 = 660 reais, perto de 720. Falta o filamento, que sozinho custa 25 × 120 = 3000 reais.",
     "B": "Não confere: R$ 1450 é menor que os R$ 3000 do filamento, então não pode ser o total.",
-    "C": "Não confere: R$ 2840 é menor que os R$ 3000 do filamento, então não pode ser o total.",
+    "C": "Quem marca C conta só o filamento, 25 × 120 = 3000 reais, e escolhe o valor mais próximo. Falta somar a energia, 660 reais, e o total passa de 3000.",
     "E": "Não confere: daria R$ 1210 de energia, isto é, 1100 kWh, e os 1000 protetores gastam 600 kWh."
    },
-   "armadilha": "Esquecer uma das duas parcelas do custo ou multiplicar a energia pelas quatro impressoras.",
+   "armadilha": "Contar só o material dá R$ 3.000 e empurra para a C, o valor mais próximo. Falta a energia das impressoras: mais R$ 660.",
    "alerta": "",
    "essencial": {
     "pede": "o custo total de 1000 protetores: energia e filamento",
@@ -895,20 +892,32 @@
   ],
   "quadro": [
    {
-    "linha": "E = 0,4 × 1,5 × 1000 = 600 kWh",
-    "nota": "energia dos 1000 protetores"
+    "linha": "P = 0,4 kW",
+    "nota": "o preço é por kWh"
    },
    {
-    "linha": "600 × 1,10 = 660",
-    "nota": "custo da energia, R$"
+    "linha": "E = P × Δt",
+    "nota": "potência vezes tempo"
    },
    {
-    "linha": "25 × 120 = 3000",
-    "nota": "custo do filamento, R$"
+    "linha": "E = 600 kWh",
+    "nota": "1000 protetores"
    },
    {
-    "linha": "660 + 3000 = 3660",
-    "nota": "total, R$"
+    "linha": "600 × 1,10 = 660 reais",
+    "nota": "energia"
+   },
+   {
+    "linha": "25000/1 000 = 25 kg",
+    "nota": "o preço é por kg"
+   },
+   {
+    "linha": "25 × 120 = 3000 reais",
+    "nota": "filamento"
+   },
+   {
+    "linha": "660 + 3000 = 3660 reais",
+    "nota": "total"
    }
   ],
   "visual": null,
@@ -921,7 +930,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf32f80b2": {
   "n": "72",

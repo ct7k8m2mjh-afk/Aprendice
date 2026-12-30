@@ -796,10 +796,6 @@
    {
     "linha": "X² + d² = 2d²",
     "nota": "Pitágoras"
-   },
-   {
-    "linha": "X = d",
-    "nota": "alternativa A"
    }
   ],
   "visual": null,
@@ -814,6 +810,7 @@
    "lote": "fis-0035"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -846,33 +843,33 @@
    "pista": "Monte uma equação para o paralelo e outra para a série; depois resolva o sistema.",
    "passos": [
     {
-     "faz": "Paralelo",
-     "conta": "100M + 1000N = 2300 → M + 10N = 23",
-     "porque": "Divide por 100.",
+     "faz": "Monte a equação do paralelo",
+     "conta": "100 × M + 1000 × N = 2300 → M + 10 × N = 23",
+     "porque": "Em paralelo, as capacitâncias se somam: M capacitores de 100 µF e N de 1000 µF dão 2300 µF (enunciado). Depois, tudo foi dividido por 100.",
      "tipo": "calcular"
     },
     {
-     "faz": "Série",
-     "conta": "M/100 + N/1000 = 1/31,25 = 0,032 → 10M + N = 32",
-     "porque": "Multiplica por 1000.",
+     "faz": "Monte a equação da série",
+     "conta": "M/100 + N/1000 = 1/31,25 → M/100 + N/1000 = 0,032 → 10 × M + N = 32",
+     "porque": "Em série, somam-se os inversos: 1/C é a soma de 1/100 (M vezes) com 1/1000 (N vezes). O total medido é 31,25 µF. Depois, tudo foi multiplicado por 1000.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva",
-     "conta": "M = 23 − 10N → 10 · (23 − 10N) + N = 32 → 99N = 198",
-     "porque": "Substituição.",
+     "faz": "Isole M na primeira e troque na segunda",
+     "conta": "M = 23 − 10 × N → 10 × (23 − 10 × N) + N = 32 → 230 − 99 × N = 32",
+     "porque": "As duas equações valem ao mesmo tempo. Trocando M na segunda, sobra só N: −100 × N + N = −99 × N.",
      "tipo": "calcular"
     },
     {
-     "faz": "Valores",
-     "conta": "N = 2 e M = 3",
-     "porque": "198/99 = 2.",
+     "faz": "Ache N e M",
+     "conta": "99 × N = 230 − 32 → N = 198/99 → N = 2 | M = 23 − 10 × 2 → M = 3",
+     "porque": "O 99 × N passa somando e o 32 passa subtraindo. Com N = 2, volte à primeira equação para achar M.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
+     "faz": "Monte a razão",
      "conta": "M/N = 3/2",
-     "porque": "Alternativa C.",
+     "porque": "São 3 capacitores do tipo A e 2 do tipo B. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -880,10 +877,10 @@
    "checagem": "Volte: 3 de 100 µF e 2 de 1000 µF em paralelo dão 300 + 2000 = 2300 µF; em série, 3/100 + 2/1000 = 0,032, e 1/0,032 = 31,25 µF. Confere.",
    "erradas": {
     "A": "Quem marca 32/23 divide os segundos membros das equações, 10M + N = 32 e M + 10N = 23, como se fossem M e N. Cada equação mistura M e N; resolvendo o sistema, M = 3 e N = 2.",
-    "B": "Sai de dividir as capacitâncias dos tipos: 100/1000 = 1/10.",
+    "B": "Sai de dividir os valores dos capacitores: 100/1000 = 1/10. Mas M e N são quantidades de capacitores, não capacitâncias: M = 3 e N = 2.",
     "D": "Quem marca 23/10 lê a equação do paralelo, M + 10N = 23, como M = 23 e N = 10, e ignora a série. Resolvendo as duas equações juntas, M = 3 e N = 2."
    },
-   "armadilha": "Esquecer que em série se somam os inversos.",
+   "armadilha": "Usar só o paralelo: quem lê M + 10 × N = 23 como M = 23 e N = 10 marca D. São duas incógnitas: precisa também da equação da série.",
    "alerta": "",
    "essencial": {
     "pede": "A razão M/N.",
@@ -903,20 +900,24 @@
   ],
   "quadro": [
    {
-    "linha": "M + 10N = 23",
+    "linha": "M + 10 × N = 23",
     "nota": "paralelo"
    },
    {
-    "linha": "10M + N = 32",
+    "linha": "10 × M + N = 32",
     "nota": "série"
    },
    {
-    "linha": "99N = 198 → N = 2; M = 3",
-    "nota": "solução"
+    "linha": "N = 2",
+    "nota": "número de capacitores do tipo B"
+   },
+   {
+    "linha": "M = 3",
+    "nota": "número de capacitores do tipo A"
    },
    {
     "linha": "M/N = 3/2",
-    "nota": "alternativa C"
+    "nota": "razão pedida"
    }
   ],
   "visual": null,
@@ -929,6 +930,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

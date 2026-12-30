@@ -1042,7 +1042,7 @@
     {
      "faz": "Some os dois restos",
      "conta": "E = 2 × (k₀Q/ℓ²) × cos 30° → E = 2 × (k₀Q/ℓ²) × √3/2 → E = √3 × k₀Q/ℓ²",
-     "porque": "A soma aponta para baixo, no meio dos 60°, a 30° de cada resto. As partes horizontais se anulam, e cada resto contribui com a parte vertical, o módulo vezes cos 30° = √3/2. É a alternativa E.",
+     "porque": "A soma aponta para baixo, no meio dos 60°, a 30° de cada resto. A parte de cada resto nessa direção é o módulo vezes cos 30° = √3/2. As partes horizontais são iguais, uma para a esquerda e outra para a direita, e se anulam. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1098,6 +1098,7 @@
    "lote": "fis-0063"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -1136,45 +1137,45 @@
    "pista": "Repare que o 15 Ω liga E direto a F: ele recebe 12 V sozinho. Trabalhe só o outro caminho.",
    "passos": [
     {
-     "faz": "Reduza o paralelo entre E e M",
-     "conta": "(2 + 4) ∥ 3 → (6 × 3)/(6 + 3) → 2 Ω",
-     "porque": "O caminho 2 Ω + 4 Ω vai de E até M, e o 3 Ω também vai de E até M: são dois ramos entre os mesmos nós.",
+     "faz": "Separe os caminhos",
+     "conta": "M: ponto entre o 4 Ω e o 8 Ω | 15 Ω: ligado direto de E a F",
+     "porque": "O 15 Ω recebe os 12 V sozinho e não interfere no resto. O outro caminho vai de E até M e de M até F.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Junte os resistores entre E e M",
+     "conta": "2 + 4 = 6 Ω | R_EM = (6 × 3)/(6 + 3) = 2 Ω",
+     "porque": "O 2 Ω e o 4 Ω estão um depois do outro: somam. Esse caminho de 6 Ω e o 3 Ω ligam os mesmos pontos, E e M: em paralelo, produto dividido pela soma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some o 8 Ω em série",
-     "conta": "2 Ω + 8 Ω → 10 Ω",
-     "porque": "Toda a corrente que sai do paralelo passa pelo 8 Ω para chegar a F.",
+     "faz": "Ache a corrente do caminho",
+     "conta": "i = U/R → i = 12/(2 + 8) = 1,2 A",
+     "porque": "Tudo o que passa entre E e M segue pelo 8 Ω: em série, 2 + 8 = 10 Ω. A tensão entre E e F é 12 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a corrente desse caminho",
-     "conta": "i = 12/10 → i = 1,2 A",
-     "porque": "Esse caminho recebe os 12 V entre E e F, como o 15 Ω.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ache a tensão no paralelo",
-     "conta": "U = 2 × 1,2 → U = 2,4 V",
-     "porque": "O 3 Ω e o caminho 2 Ω + 4 Ω estão em paralelo: os dois recebem essa mesma tensão.",
+     "faz": "Ache a tensão entre E e M",
+     "conta": "U_EM = R_EM × i → U_EM = 2 × 1,2 = 2,4 V",
+     "porque": "Tensão é resistência vezes corrente. O 3 Ω e o caminho de 6 Ω recebem essa mesma tensão.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a corrente no amperímetro",
-     "conta": "i(3 Ω) = 2,4/3 → i = 0,8 A",
-     "porque": "O amperímetro está em série com o 3 Ω, então marca a corrente desse resistor.",
+     "conta": "i_A = U_EM/3 → i_A = 2,4/3 = 0,8 A",
+     "porque": "O amperímetro está no mesmo fio do 3 Ω e mede a corrente que passa por ele. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 0,8 A.",
    "checagem": "Confira pelos nós: no caminho 2 Ω + 4 Ω passam 2,4/6 = 0,4 A; somando com os 0,8 A do amperímetro dá 1,2 A, exatamente a corrente que atravessa o 8 Ω (8 × 1,2 = 9,6 V; 9,6 + 2,4 = 12 V).",
    "erradas": {
-    "A": "Não confere: com 0,2 A no 3 Ω, a tensão do paralelo seria 0,6 V e a do 8 Ω teria de ser 11,4 V, o que exigiria 1,425 A nele, e não 0,2 + 0,1 = 0,3 A.",
+    "A": "Sai de dividir a corrente total pelos 6 Ω do outro caminho: 1,2/6 = 0,2. Corrente é tensão dividida por resistência: no 3 Ω, 2,4/3 = 0,8 A.",
     "B": "Sai de calcular a corrente do outro ramo do paralelo: 2,4 V/(2 Ω + 4 Ω) = 0,4 A. Essa corrente não passa pelo amperímetro.",
-    "C": "Não confere: com 0,6 A no 3 Ω, o paralelo teria 1,8 V e o 8 Ω levaria 0,9 A (7,2 V); 1,8 + 7,2 = 9 V, e não 12 V.",
+    "C": "Quem marca C divide 1,2 A em partes iguais: 0,6 A em cada caminho. Mas os caminhos têm 3 Ω e 6 Ω: o de menor resistência leva mais corrente, 0,8 A contra 0,4 A.",
     "E": "Sai de parar na corrente total do caminho: 12/10 = 1,2 A. Ela se divide no paralelo antes de chegar ao amperímetro."
    },
-   "armadilha": "A corrente de 1,2 A do caminho se divide entre o 3 Ω e o 2 Ω + 4 Ω; o amperímetro mede só a parte do 3 Ω.",
+   "armadilha": "Parar em 12/10 = 1,2 A leva à alternativa E. Essa corrente se divide entre o 3 Ω e o caminho de 6 Ω; o amperímetro mede só a parte do 3 Ω.",
    "alerta": "",
    "essencial": {
     "pede": "A leitura do amperímetro em série com o resistor de 3 Ω.",
@@ -1190,24 +1191,32 @@
   ],
   "quadro": [
    {
-    "linha": "(2 + 4) ∥ 3 = (6 × 3)/(6 + 3) = 2 Ω",
-    "nota": "paralelo entre E e M"
+    "linha": "M: ponto entre o 4 Ω e o 8 Ω",
+    "nota": "fim do paralelo"
    },
    {
-    "linha": "2 + 8 = 10 Ω",
-    "nota": "série com o 8 Ω"
+    "linha": "15 Ω: ligado direto de E a F",
+    "nota": "não interfere"
    },
    {
-    "linha": "i = 12/10 = 1,2 A",
-    "nota": "corrente do caminho"
+    "linha": "2 + 4 = 6 Ω",
+    "nota": "um depois do outro"
    },
    {
-    "linha": "U = 2 × 1,2 = 2,4 V",
-    "nota": "tensão no paralelo"
+    "linha": "R_EM = (6 × 3)/(6 + 3) = 2 Ω",
+    "nota": "par em paralelo"
    },
    {
-    "linha": "i(A) = 2,4/3 = 0,8 A",
-    "nota": "corrente no amperímetro"
+    "linha": "i = 12/(2 + 8) = 1,2 A",
+    "nota": "corrente no 8 Ω"
+   },
+   {
+    "linha": "U_EM = 2 × 1,2 = 2,4 V",
+    "nota": "tensão no 3 Ω"
+   },
+   {
+    "linha": "i_A = 2,4/3 = 0,8 A",
+    "nota": "amperímetro"
    }
   ],
   "visual": null,
@@ -1220,6 +1229,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

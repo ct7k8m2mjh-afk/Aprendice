@@ -1002,26 +1002,26 @@
    "passos": [
     {
      "faz": "Localize os dados",
-     "conta": "U: 2,5 V (texto de apoio) | i: 20 mA | Δt: 40 s",
-     "porque": "A tensão do LED está no texto comum às questões 58 e 59; sem ela não dá para achar a potência.",
+     "conta": "U = 2,5 V | i = 20 mA | Δt = 40 s",
+     "porque": "A tensão U do LED está no texto comum às questões 58 e 59; a corrente i e o tempo Δt estão na questão.",
      "tipo": "localizar"
     },
     {
      "faz": "Converta a corrente",
-     "conta": "i = 20 mA → i = 20 × 10⁻³ A → i = 0,020 A",
-     "porque": "Volt vezes ampère dá watt; com mA, a potência sairia mil vezes maior.",
+     "conta": "i = 20/1 000 → i = 0,020 A",
+     "porque": "Mili quer dizer milésimo: divida os 20 mA por 1 000. A corrente vai em ampère porque volt vezes ampère dá watt.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a potência",
-     "conta": "P = U · i → P = 2,5 × 0,020 → P = 0,05 W",
-     "porque": "A potência diz quanta energia a lâmpada usa por segundo.",
+     "conta": "P = U × i | P = 2,5 × 0,020 = 0,05 W",
+     "porque": "Potência é a energia usada por segundo, e na eletricidade ela é tensão vezes corrente, os dois dados que temos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia e conclua",
-     "conta": "E = P · Δt → E = 0,05 × 40 → E = 2,0 J → alternativa E",
-     "porque": "Watt é joule por segundo; vezes 40 s, sobra joule. O valor bate com a alternativa E.",
+     "faz": "Calcule a energia",
+     "conta": "E = P × Δt | E = 0,05 × 40 = 2,0 J",
+     "porque": "Watt é joule por segundo: multiplicar pelos 40 s dá a energia em joule. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1030,10 +1030,10 @@
    "erradas": {
     "A": "Sai de calcular só i · Δt = 0,020 × 40 = 0,80, que é a carga em coulomb; faltou multiplicar pela tensão de 2,5 V.",
     "B": "Não confere: com P = 0,05 W, 1,2 J corresponderia a 24 s de uso, e não a 40 s.",
-    "C": "Não confere: com P = 0,05 W, 1,6 J corresponderia a 32 s de uso, e não a 40 s.",
-    "D": "Não confere: com P = 0,05 W, 1,0 J corresponderia a 20 s de uso, metade do tempo dado."
+    "C": "Sai de arredondar a tensão de 2,5 V para 2 V: 2 × 0,020 × 40 = 1,6 J. Com o valor do texto, 2,5 × 0,020 × 40 = 2,0 J.",
+    "D": "1,0 J é a energia de só 20 s: 0,05 × 20 = 1,0. Chega aí quem lê o 20 da corrente como tempo. O tempo é 40 s, e 0,05 × 40 = 2,0 J."
    },
-   "armadilha": "Esquecer a tensão, que está só no texto de apoio, e ficar com 0,80, que é a carga e não a energia.",
+   "armadilha": "Esquecer a tensão, que está só no texto de apoio, dá 0,020 × 40 = 0,80, que é carga elétrica e não energia: alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A energia consumida pela lâmpada de 2,5 V, com 20 mA, em 40 s.",
@@ -1049,16 +1049,24 @@
   ],
   "quadro": [
    {
-    "linha": "i = 20 mA = 0,020 A",
-    "nota": "converte a corrente"
+    "linha": "i = 0,020 A",
+    "nota": "mili é milésimo"
+   },
+   {
+    "linha": "P = U × i",
+    "nota": "tensão vezes corrente"
    },
    {
     "linha": "P = 2,5 × 0,020 = 0,05 W",
-    "nota": "P = U · i"
+    "nota": "energia por segundo"
+   },
+   {
+    "linha": "E = P × Δt",
+    "nota": "potência vezes tempo"
    },
    {
     "linha": "E = 0,05 × 40 = 2,0 J",
-    "nota": "E = P · Δt"
+    "nota": "energia em 40 s"
    }
   ],
   "visual": null,
@@ -1071,7 +1079,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5a542505": {
   "n": "57",

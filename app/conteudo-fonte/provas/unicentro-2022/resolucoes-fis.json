@@ -719,45 +719,39 @@
    "pista": "Pergunte primeiro o que não muda quando o seletor desliza: a tensão ou a corrente?",
    "passos": [
     {
-     "faz": "Ligue comprimento à potência",
-     "conta": "P = U²/R e R ∝ ℓ → P = U²/(k · ℓ) → ℓ ∝ 1/P",
-     "porque": "A tensão da rede é fixa e o fio é o mesmo (mesma resistividade e área), então só o comprimento muda a resistência.",
+     "faz": "Ligue o comprimento à potência",
+     "conta": "R = ρ × ℓ/A | P = U²/R",
+     "porque": "Pela 2ª lei de Ohm, a resistência R cresce junto com o comprimento ℓ do fio (ρ é do material e A é a área do corte, que não mudam). E, com a tensão U da rede fixa, quanto menor R, maior a potência P.",
      "tipo": "comparar"
     },
     {
      "faz": "Ache o maior comprimento",
-     "conta": "menor potência: P1 = 3300 W → ℓ1 é o maior",
-     "porque": "Se ℓ e P são inversamente proporcionais, a posição de menor potência usa o resistor mais comprido.",
+     "conta": "menor potência: P1 = 3300 W | maior comprimento: ℓ1",
+     "porque": "Menor potência pede maior resistência, e maior resistência pede mais fio.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule ℓ2 em relação a ℓ1",
-     "conta": "ℓ2/ℓ1 = P1/P2 = 3300/4700 ≈ 0,70 → 70%",
-     "porque": "Na proporção inversa, a razão dos comprimentos é a razão das potências de cabeça para baixo.",
+     "faz": "Compare ℓ2 com ℓ1",
+     "conta": "ℓ2/ℓ1 = P1/P2 | ℓ2/ℓ1 = 3300/4700 ≈ 0,70",
+     "porque": "Se a potência fica 2 vezes maior, o fio fica 2 vezes menor: a razão dos comprimentos é a das potências invertida. 0,70 é 70%.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule ℓ3 em relação a ℓ1",
-     "conta": "ℓ3/ℓ1 = P1/P3 = 3300/5500 = 0,60 → 60%",
-     "porque": "Mesmo raciocínio para a posição de maior potência.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Feche a alternativa",
-     "conta": "ℓ1 maior; ℓ2 = 70% e ℓ3 = 60% de ℓ1 → alternativa B",
-     "porque": "Só a B traz ℓ1 como maior com 70% e 60%.",
+     "faz": "Compare ℓ3 com ℓ1",
+     "conta": "ℓ3/ℓ1 = P1/P3 | ℓ3/ℓ1 = 3300/5500 = 0,60",
+     "porque": "Mesma ideia: 60%. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — ℓ1 tem o maior comprimento; ℓ2 tem 70% e ℓ3 tem 60% do comprimento de ℓ1.",
    "checagem": "Substitua de volta: se ℓ3 = 0,6 · ℓ1, a resistência cai para 0,6 da original e a potência sobe para 3300 ÷ 0,6 = 5500 W, que é P3.",
    "erradas": {
-    "A": "Não confere: ℓ2/ℓ1 = 3300/4700 ≈ 0,70, não 0,66; e ℓ3/ℓ1 = 3300/5500 = 0,60, não 0,42.",
-    "C": "Não confere: 85% é 4700/5500, a razão entre P2 e P3, que não compara nada com ℓ1; o certo é ℓ2 = 70% e ℓ3 = 60% de ℓ1.",
+    "A": "Quem marca A acerta que ℓ1 é o maior, mas erra as razões. O 42% sai de multiplicar 0,70 × 0,60 = 0,42. Cada comprimento se compara direto com ℓ1: 3300/4700 ≈ 0,70 e 3300/5500 = 0,60.",
+    "C": "Quem marca C compara as potências vizinhas: 4700/5500 ≈ 0,85 e 3300/4700 ≈ 0,70. A pergunta compara os dois com ℓ1: 3300/4700 ≈ 0,70 para ℓ2 e 3300/5500 = 0,60 para ℓ3.",
     "D": "Põe ℓ3 como o maior, como se mais potência pedisse mais fio. Com U fixa, P = U²/R: mais potência exige menos resistência, logo menos fio.",
     "E": "Tem os percentuais 70% e 60%, mas inverte quem é o maior: a maior potência (P3) vem do menor comprimento, não do maior."
    },
-   "armadilha": "Achar que mais potência vem de mais fio: com a tensão da tomada fixa, é o contrário.",
+   "armadilha": "Achar que mais potência vem de mais fio leva à E, com ℓ3 como o maior. Com a tensão fixa é o contrário: menos fio, menos resistência, mais potência.",
    "alerta": "",
    "essencial": {
     "pede": "Qual posição usa o resistor mais comprido e quanto medem os outros dois em relação a ele.",
@@ -773,16 +767,28 @@
   ],
   "quadro": [
    {
-    "linha": "P = U²/R, R ∝ ℓ",
-    "nota": "U fixa"
+    "linha": "R = ρ × ℓ/A",
+    "nota": "mais fio, mais resistência"
    },
    {
-    "linha": "ℓ ∝ 1/P",
-    "nota": "proporção inversa"
+    "linha": "P = U²/R",
+    "nota": "tensão da rede fixa"
+   },
+   {
+    "linha": "maior comprimento: ℓ1",
+    "nota": "menor potência"
+   },
+   {
+    "linha": "ℓ2/ℓ1 = P1/P2",
+    "nota": "razão invertida"
    },
    {
     "linha": "ℓ2/ℓ1 = 3300/4700 ≈ 0,70",
     "nota": "70%"
+   },
+   {
+    "linha": "ℓ3/ℓ1 = P1/P3",
+    "nota": "razão invertida"
    },
    {
     "linha": "ℓ3/ℓ1 = 3300/5500 = 0,60",
@@ -799,7 +805,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P883d654e": {
   "n": "51",

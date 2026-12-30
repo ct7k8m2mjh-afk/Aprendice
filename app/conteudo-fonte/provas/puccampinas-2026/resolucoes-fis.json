@@ -561,33 +561,39 @@
    "pista": "Calcule a área de um dente e multiplique pelo número de dentes em 1 s.",
    "passos": [
     {
-     "faz": "Um dente",
-     "conta": "2,0 × 10⁻³ × 50 × 10⁻³/2 = 5,0 × 10⁻⁵ C",
-     "porque": "Triângulo.",
+     "faz": "Ligue a carga ao gráfico",
+     "conta": "Q = área sob o gráfico i × t",
+     "porque": "Carga é corrente vezes tempo. Num gráfico com a corrente na vertical e o tempo na horizontal, esse produto é a área embaixo da linha.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a carga de um dente",
+     "conta": "Q₁ = (base × altura)/2 → Q₁ = (2,0 × 10⁻³ × 50 × 10⁻³)/2 → Q₁ = 5,0 × 10⁻⁵ C",
+     "porque": "Cada dente é um triângulo. No gráfico, a base vale 2,0 ms = 2,0 × 10⁻³ s e a altura, 50 mA = 50 × 10⁻³ A (m quer dizer milésimo).",
      "tipo": "calcular"
     },
     {
-     "faz": "Dentes em 1 s",
-     "conta": "1/(2,0 × 10⁻³) = 500",
-     "porque": "Período 2 ms.",
+     "faz": "Conte os dentes em 1 segundo",
+     "conta": "N = 1/(2,0 × 10⁻³) → N = 500",
+     "porque": "Cada dente dura 2,0 × 10⁻³ s, e a pergunta é a carga a cada segundo: veja quantas vezes essa duração cabe em 1 s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Carga em 1 s",
-     "conta": "500 × 5,0 × 10⁻⁵ = 0,025 C",
-     "porque": "É a alternativa C.",
+     "faz": "Some a carga dos dentes",
+     "conta": "Q = N × Q₁ → Q = 500 × 5,0 × 10⁻⁵ → Q = 0,025 C",
+     "porque": "Todos os dentes são iguais, então basta multiplicar. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 0,025 C.",
    "checagem": "Pela corrente média: num triângulo que sobe de 0 a 50 mA, a média é 50/2 = 25 mA = 0,025 A; em 1 s, Q = 0,025 C.",
    "erradas": {
-    "A": "Não confere: 0,010 C em 1 s seria corrente média de 10 mA, e a média da rampa de 0 a 50 mA é 25 mA.",
-    "B": "Não confere: 0,090 C exigiria 90 mA de média, acima do pico.",
-    "D": "Não confere: 0,075 C exigiria 75 mA de média, acima do pico de 50 mA.",
+    "A": "Não confere: 0,010 C em 1 s pede corrente média de 10 mA, e a média de uma rampa de 0 a 50 mA é 25 mA. Chega perto quem faz 50 × 2,0 = 100, a área de um retângulo, e erra a potência de dez.",
+    "B": "Não confere: 0,090 C em 1 s pede 90 mA de média, e a corrente nunca passa de 50 mA. Chega a valor alto demais quem soma dentes sem ver quanto tempo cada um dura.",
+    "D": "Quem marca D soma as médias dos três dentes desenhados: 3 × 0,025 = 0,075. Os dentes vêm um depois do outro, não ao mesmo tempo: a média continua 25 mA, menor que o pico de 50 mA.",
     "E": "Sai de usar o pico (50 mA) como se fosse a corrente constante: 0,050 C."
    },
-   "armadilha": "Usar o valor de pico em vez da média.",
+   "armadilha": "Usar o pico de 50 mA como se a corrente fosse constante dá 0,050 C e leva à alternativa E. A corrente sobe de 0 a 50 mA: em média, vale metade disso.",
    "alerta": "",
    "essencial": {
     "pede": "A carga que atravessa o condutor a cada segundo.",
@@ -603,16 +609,20 @@
   ],
   "quadro": [
    {
-    "linha": "um dente: 2 × 10⁻³ × 50 × 10⁻³/2 = 5 × 10⁻⁵ C",
-    "nota": "área"
+    "linha": "Q = área sob o gráfico i × t",
+    "nota": "por que usar a área"
    },
    {
-    "linha": "500 dentes",
-    "nota": "1 s"
+    "linha": "Q₁ = 5,0 × 10⁻⁵ C",
+    "nota": "carga de um dente"
    },
    {
-    "linha": "0,025 C",
-    "nota": "C"
+    "linha": "N = 500",
+    "nota": "dentes em 1 s"
+   },
+   {
+    "linha": "Q = 0,025 C",
+    "nota": "carga em 1 s"
    }
   ],
   "visual": null,
@@ -625,6 +635,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

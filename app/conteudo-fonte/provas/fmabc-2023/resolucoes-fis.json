@@ -824,33 +824,39 @@
    "pista": "Fechada a chave, por qual caminho a corrente evita uma das lâmpadas?",
    "passos": [
     {
-     "faz": "Aberta",
-     "conta": "série: R_total = 2R → P = ε²/(2R)",
-     "porque": "Duas lâmpadas.",
+     "faz": "Escolha a equação",
+     "conta": "P = ε²/R_total",
+     "porque": "A potência P é a energia que o circuito gasta por segundo. Use essa forma porque ε, a tensão do gerador, não muda. Quem muda é a resistência total R_total, que divide.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule com a chave aberta",
+     "conta": "R_total = R + R → R_total = 2R | P = ε²/(2R)",
+     "porque": "Chame de R a resistência de cada lâmpada. Com a chave aberta só há um caminho, que passa pelas duas: em série, as resistências somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Fechada",
-     "conta": "lâmpada da direita em curto → R_total = R → P′ = ε²/R",
-     "porque": "Fio diagonal.",
+     "faz": "Calcule com a chave fechada",
+     "conta": "R_total = R | P' = ε²/R",
+     "porque": "O fio diagonal, sem resistência, une as duas pontas da lâmpada da direita. A corrente vai toda pelo fio e essa lâmpada apaga (curto-circuito): sobra uma lâmpada só.",
      "tipo": "calcular"
     },
     {
-     "faz": "Razão",
-     "conta": "P′ = 2P",
-     "porque": "É a alternativa D.",
+     "faz": "Compare as potências",
+     "conta": "P'/P = (ε²/R) × (2R/ε²) → P'/P = 2 | P' = 2P",
+     "porque": "Metade da resistência, com a mesma tensão, dá o dobro da potência: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 2P.",
    "checagem": "Pela lâmpada que fica acesa: antes ela recebia ε/2 e dissipava (ε/2)²/R = ε²/(4R); depois recebe ε e dissipa ε²/R, quatro vezes mais. Mas o total antes era 2 × ε²/(4R) = ε²/(2R); o total depois, ε²/R: o dobro.",
    "erradas": {
-    "A": "Sai de inverter o efeito: com menos resistência e tensão fixa, a potência aumenta.",
+    "A": "Quem marca A pensa que uma lâmpada só gasta metade de duas. Mas a que sobra recebe a tensão inteira: a resistência cai de 2R para R, e em P = ε²/R_total a potência dobra.",
     "B": "Quem marca B acha que fechar a chave não muda nada. O fio da chave liga as pontas da lâmpada da direita: ela entra em curto, a resistência cai à metade e a potência dobra.",
     "C": "Sai de olhar só a lâmpada que fica acesa: ela passa a dissipar 4 vezes mais, mas a pergunta é a potência do circuito, que dobra.",
-    "E": "Não confere: 3P/2 exigiria a resistência total cair para 4R/3, e ela cai para R."
+    "E": "Sai de juntar P/2 da lâmpada da direita, como se ela continuasse acesa, com P da outra: P/2 + P = 3P/2. A da direita apaga, e a que sobra passa de P/2 para 2P."
    },
-   "armadilha": "Comparar a potência de uma lâmpada com a do circuito inteiro.",
+   "armadilha": "Olhar só para a lâmpada que fica acesa, que passa a gastar 4 vezes mais, leva à alternativa C. P é a potência do circuito inteiro, com as duas lâmpadas.",
    "alerta": "",
    "essencial": {
     "pede": "A potência do circuito com a chave fechada.",
@@ -866,16 +872,24 @@
   ],
   "quadro": [
    {
-    "linha": "aberta: ε²/(2R)",
-    "nota": "série"
+    "linha": "R_total = 2R",
+    "nota": "duas lâmpadas em série"
    },
    {
-    "linha": "fechada: ε²/R",
-    "nota": "curto"
+    "linha": "P = ε²/(2R)",
+    "nota": "chave aberta"
    },
    {
-    "linha": "P′ = 2P",
-    "nota": "D"
+    "linha": "R_total = R",
+    "nota": "uma lâmpada só"
+   },
+   {
+    "linha": "P' = ε²/R",
+    "nota": "chave fechada"
+   },
+   {
+    "linha": "P' = 2P",
+    "nota": "o dobro"
    }
   ],
   "visual": null,
@@ -888,7 +902,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P79ebe916": {
   "n": "54",

@@ -695,22 +695,28 @@
    "pista": "Comece pela corrente do ramo A.",
    "passos": [
     {
-     "faz": "Ramo A",
-     "conta": "i_A = 12/24 = 0,5 A",
-     "porque": "Ohm.",
+     "faz": "Ache a corrente no ramo A",
+     "conta": "i_A = U/R_A → i_A = 12/24 = 0,5 A",
+     "porque": "O enunciado diz que U é proporcional a i, com constante R: U = R × i, então i = U/R. Os dois ramos ligam os mesmos pontos, por isso cada um recebe os 12 V da figura. R_A = 24 Ω.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ramo B",
-     "conta": "i_B = 3 × 0,5 = 1,5 A → R_B = 12/1,5 = 8 Ω",
-     "porque": "Mesma tensão.",
+     "faz": "Ache a corrente no ramo B",
+     "conta": "i_B = 3 × i_A → i_B = 3 × 0,5 = 1,5 A",
+     "porque": "O enunciado dá i_B/i_A = 3.",
      "tipo": "calcular"
     },
     {
-     "faz": "R_B2",
-     "conta": "8 − 6 = 2,0 Ω",
-     "porque": "É a alternativa A.",
-     "tipo": "concluir"
+     "faz": "Ache a resistência total do ramo B",
+     "conta": "R_B = U/i_B → R_B = 12/1,5 = 8 Ω",
+     "porque": "É a mesma relação U = R × i, com R isolado. Vale para o ramo B inteiro, que também recebe 12 V.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire o resistor conhecido",
+     "conta": "R_B = R_B1 + R_B2 → R_B2 = R_B − R_B1 → R_B2 = 8 − 6 = 2,0 Ω",
+     "porque": "No ramo B os dois resistores estão em série, e o enunciado diz que as resistências se somam. R_B1 = 6,0 Ω vem da figura. É a alternativa A.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa A — 2,0 Ω.",
@@ -718,9 +724,9 @@
    "erradas": {
     "B": "Você achou certo a resistência total do trecho B, 12/1,5 = 8 Ω. Mas somou o resistor de 6 Ω em vez de subtrair: 8 + 6 = 14 Ω. Em série, 8 = 6 + R_B2, logo R_B2 = 2 Ω.",
     "C": "Você esqueceu que a corrente em B é o triplo da corrente em A. Por isso usou em B a mesma resistência de A, 24 Ω, e fez 24 − 6 = 18 Ω. Com a mesma tensão e o triplo da corrente, a resistência cai para 24/3 = 8 Ω.",
-    "D": "Sai de tomar R_B = 3 × 24 = 72 Ω (inverter a proporção): R_B2 = 72 − 6 = 66 Ω."
+    "D": "Quem marca D triplica a resistência junto com a corrente: 3 × 24 = 72 Ω e 72 − 6 = 66 Ω. Com a mesma tensão, o triplo da corrente pede um terço da resistência: 24/3 = 8 Ω."
    },
-   "armadilha": "Achar que corrente maior exige resistência maior.",
+   "armadilha": "Achar que corrente 3 vezes maior pede resistência 3 vezes maior leva à D (66 Ω). Com a mesma tensão é o contrário: mais corrente, menos resistência.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de R_B2.",
@@ -740,12 +746,16 @@
     "nota": "ramo A"
    },
    {
-    "linha": "i_B = 1,5 A → R_B = 8 Ω",
-    "nota": "ramo B"
+    "linha": "i_B = 3 × 0,5 = 1,5 A",
+    "nota": "o triplo"
    },
    {
-    "linha": "R_B2 = 8 − 6 = 2 Ω",
-    "nota": "A"
+    "linha": "R_B = 12/1,5 = 8 Ω",
+    "nota": "ramo B inteiro"
+   },
+   {
+    "linha": "R_B2 = 8 − 6 = 2,0 Ω",
+    "nota": "tira R_B1"
    }
   ],
   "visual": null,
@@ -758,7 +768,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3b071a96": {
   "n": "34",

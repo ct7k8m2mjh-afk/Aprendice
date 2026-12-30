@@ -682,35 +682,35 @@
    "passos": [
     {
      "faz": "Ache o campo dentro",
-     "conta": "d < R → E = 0",
-     "porque": "Em equilíbrio as cargas estão paradas; isso só acontece se não houver campo no interior do condutor.",
+     "conta": "dentro (d < R): E = 0",
+     "porque": "O campo elétrico E empurra cargas. No condutor em equilíbrio as cargas estão paradas; se houvesse campo no interior, elas andariam. R é o raio e d, a distância ao centro.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache o campo fora",
-     "conta": "d > R → E = k × Q/d²",
-     "porque": "Do lado de fora, a carga distribuída na superfície produz o mesmo campo de uma carga pontual Q no centro: uma curva que cai com 1/d², não uma reta.",
+     "conta": "fora (d > R): E = k × Q/d²",
+     "porque": "Do lado de fora, a carga Q da casca age como se estivesse toda no centro; k é uma constante. O d está embaixo e ao quadrado: quando d dobra, o campo cai para um quarto. Isso dá uma curva que desce, não uma reta.",
      "tipo": "calcular"
     },
     {
      "faz": "Elimine os gráficos",
-     "conta": "A: constante dentro | C: constante e depois reta | D: reta subindo",
-     "porque": "A e C dão campo diferente de zero no interior; C e D desenham reta fora, quando a dependência é 1/d².",
+     "conta": "A e C: campo diferente de zero dentro | D: campo crescendo fora",
+     "porque": "Dentro tem de ser zero, e fora tem de diminuir.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue ao gráfico",
-     "conta": "zero até R, salto e curva descendo → B",
-     "porque": "Só o gráfico B tem E = 0 dentro e a curva decrescente a partir de R.",
+     "conta": "zero até R, depois uma curva que desce",
+     "porque": "Em R o campo salta de zero para o maior valor, porque ali está a carga. É o gráfico B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — o campo é nulo de 0 até R e, a partir de R, cai em curva (com 1/d²).",
    "checagem": "Teste por pontos: em d = 2R o campo deve ser 1/4 do valor junto à superfície, e em d = 3R, 1/9. Uma reta não passa por esses valores; a curva do gráfico B sim. E no centro, por simetria, as forças das cargas da casca se anulam.",
    "erradas": {
-    "A": "Sai de confundir campo com potencial: o potencial é que fica constante dentro do condutor e cai com 1/d fora. O campo dentro é zero.",
-    "C": "Não confere: põe campo constante dentro (deveria ser zero) e queda em reta fora, que chegaria a zero a uma distância finita; o campo k × Q/d² nunca zera.",
-    "D": "Acerta o zero dentro, mas desenha campo crescendo com a distância fora. Pela k × Q/d², o campo diminui quando d aumenta."
+    "A": "Quem marca A troca campo por potencial. O potencial é que fica constante dentro do condutor e cai em curva fora. O campo dentro é zero.",
+    "C": "Quem marca C acha que o campo é constante dentro e cai em reta fora. Dentro ele é zero. Fora, E = k × Q/d² é uma curva que se aproxima de zero sem chegar lá.",
+    "D": "Quem marca D acerta o zero dentro, mas acha que o campo cresce com a distância. Em E = k × Q/d², o d está embaixo: quanto mais longe, menor o campo."
    },
    "armadilha": "O gráfico A é o do potencial: quem troca campo por potencial marca a figura com patamar constante no interior.",
    "alerta": "",
@@ -728,16 +728,16 @@
   ],
   "quadro": [
    {
-    "linha": "d < R: E = 0",
-    "nota": "condutor em equilíbrio"
+    "linha": "dentro (d < R): E = 0",
+    "nota": "cargas paradas"
    },
    {
-    "linha": "d > R: E = k × Q/d²",
-    "nota": "como carga pontual no centro"
+    "linha": "fora (d > R): E = k × Q/d²",
+    "nota": "como se a carga estivesse no centro"
    },
    {
-    "linha": "d = 2R → E/4",
-    "nota": "cai com o quadrado: curva, não reta"
+    "linha": "zero até R, depois uma curva que desce",
+    "nota": "forma do gráfico"
    }
   ],
   "visual": null,
@@ -750,7 +750,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P593ce691": {
   "n": "54",
@@ -790,44 +793,44 @@
    "pista": "Primeiro decida o lado do desvio com a mão direita e corrija pelo sinal; só depois faça a conta do raio, com B em tesla.",
    "passos": [
     {
-     "faz": "Ache a força sobre carga positiva",
-     "conta": "v para cima × B entrando → F para a esquerda",
-     "porque": "Mão direita espalmada: polegar para cima (v), dedos para dentro do papel (B), a palma empurra para a esquerda.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Corrija pelo sinal",
-     "conta": "Q < 0 → F para a direita → trajetória b",
-     "porque": "Carga negativa sofre força oposta: ela curva para a direita, que é a trajetória b.",
+     "faz": "Ache a força em carga positiva",
+     "conta": "v para cima e B entrando: F para a esquerda",
+     "porque": "Mão direita aberta: polegar em v (para cima), dedos em B (entrando na folha, ×); a palma empurra a carga positiva para a esquerda.",
      "tipo": "comparar"
     },
     {
+     "faz": "Corrija pelo sinal",
+     "conta": "carga negativa: F para a direita, trajetória b",
+     "porque": "Na carga negativa, a força tem o sentido contrário.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Ache a fórmula do raio",
+     "conta": "Q × v × B = (m × v²)/R → R = (m × v)/(Q × B)",
+     "porque": "A força magnética, Q × v × B, faz o papel da força centrípeta, (m × v²)/R, que mantém o círculo. Um v cancela, e R fica isolado.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Converta o campo",
-     "conta": "B = 500 mT → B = 500 · 10⁻³ T → B = 0,5 T",
-     "porque": "Na fórmula do raio, B precisa estar em tesla.",
+     "conta": "B = 500 mT = 500 × 10⁻³ T = 0,5 T",
+     "porque": "A fórmula pede tesla, e mili (m) é 10⁻³.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o raio",
-     "conta": "R = (4,0 · 10⁻¹⁸ · 6,0 · 10⁴)/(12,0 · 10⁻¹² · 0,5) → R = (2,4 · 10⁻¹³)/(6,0 · 10⁻¹²) → R = 0,04 m",
-     "porque": "Numerador: 4 × 6 = 24, ou 2,4 · 10⁻¹³. Denominador: 12 × 0,5 = 6. A divisão dá 0,4 · 10⁻¹ = 0,04 m.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Converta e conclua",
-     "conta": "R = 0,04 m → R = 4 cm | trajetória b",
-     "porque": "0,04 m vezes 100 dá 4 cm; com o desvio para b, a resposta é b e 4 cm.",
+     "conta": "m × v = 4,0 × 10⁻¹⁸ × 6,0 × 10⁴ = 2,4 × 10⁻¹³ | Q × B = 12,0 × 10⁻¹² × 0,5 = 6,0 × 10⁻¹² | R = (2,4 × 10⁻¹³)/(6,0 × 10⁻¹²) = 0,04 m = 4 cm",
+     "porque": "Massa, velocidade e carga (em módulo) são do enunciado. 2,4/6,0 = 0,4 e 10⁻¹³/10⁻¹² = 10⁻¹. Trajetória b e 4 cm: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — trajetória b; R = 4 cm.",
    "checagem": "Substitua R = 0,04 m na igualdade da força centrípeta: |Q|·v·B = 12 · 10⁻¹² · 6 · 10⁴ · 0,5 = 3,6 · 10⁻⁷ N e m·v²/R = 4 · 10⁻¹⁸ · 3,6 · 10⁹/0,04 = 3,6 · 10⁻⁷ N. Fecha.",
    "erradas": {
-    "A": "Acerta o raio, mas trata a carga como positiva: a regra da mão direita aponta para a esquerda (a), e a carga negativa vai para o lado oposto, b.",
-    "C": "Erra o lado (a é o desvio da carga positiva) e o raio: R = (4 · 10⁻¹⁸ · 6 · 10⁴)/(12 · 10⁻¹² · 0,5) = 0,04 m = 4 cm, não 1 cm.",
-    "D": "Acerta o lado, mas o raio não confere: R = m·v/(|Q|·B) = 0,04 m = 4 cm, não 1 cm."
+    "A": "Quem marca A acerta o raio, mas trata a carga como positiva. A mão direita dá a esquerda (a); como a carga é negativa, ela vai para o outro lado, b.",
+    "C": "Quem marca C soma dois enganos: trata a carga como positiva, que iria para a, e esquece o 4 da massa na conta do raio. O certo é b, com (4 × 6)/(12 × 0,5) = 4, ou seja, 4 cm.",
+    "D": "Quem marca D acerta o lado, mas esquece o 4 da massa: 6/(12 × 0,5) = 1. Com a massa, (4 × 6)/(12 × 0,5) = 4, ou seja, 4 cm."
    },
-   "armadilha": "Aplicar a regra da mão direita e esquecer de inverter o sentido para a carga negativa.",
+   "armadilha": "Aplicar a mão direita e esquecer que a carga é negativa leva à alternativa A. A trajetória a é a da carga positiva.",
    "alerta": "",
    "essencial": {
     "pede": "O lado do desvio de uma carga negativa e o raio da trajetória.",
@@ -843,24 +846,32 @@
   ],
   "quadro": [
    {
-    "linha": "v para cima × B entrando → F para a esquerda (q > 0)",
-    "nota": "regra da mão direita"
+    "linha": "v para cima e B entrando: F para a esquerda",
+    "nota": "mão direita aberta"
    },
    {
-    "linha": "Q < 0 → F para a direita → b",
-    "nota": "carga negativa inverte"
+    "linha": "carga negativa: F para a direita, trajetória b",
+    "nota": "o sinal inverte"
    },
    {
-    "linha": "R = (4,0 · 10⁻¹⁸ · 6,0 · 10⁴)/(12,0 · 10⁻¹² · 0,5)",
-    "nota": "B = 500 mT = 0,5 T"
+    "linha": "Q × v × B = (m × v²)/R → R = (m × v)/(Q × B)",
+    "nota": "magnética = centrípeta"
    },
    {
-    "linha": "R = (2,4 · 10⁻¹³)/(6,0 · 10⁻¹²)",
-    "nota": "multiplicar em cima e embaixo"
+    "linha": "B = 500 mT = 500 × 10⁻³ T = 0,5 T",
+    "nota": "mili é 10⁻³"
    },
    {
-    "linha": "R = 0,04 m = 4 cm",
-    "nota": "metro para centímetro"
+    "linha": "m × v = 4,0 × 10⁻¹⁸ × 6,0 × 10⁴ = 2,4 × 10⁻¹³",
+    "nota": "em cima"
+   },
+   {
+    "linha": "Q × B = 12,0 × 10⁻¹² × 0,5 = 6,0 × 10⁻¹²",
+    "nota": "embaixo"
+   },
+   {
+    "linha": "R = (2,4 × 10⁻¹³)/(6,0 × 10⁻¹²) = 0,04 m = 4 cm",
+    "nota": "1 m = 100 cm"
    }
   ],
   "visual": null,
@@ -873,7 +884,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P45210cac": {
   "n": "57",

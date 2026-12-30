@@ -1221,38 +1221,38 @@
    "passos": [
     {
      "faz": "Escreva a resistência antes da queima",
-     "conta": "R_total = Rp + Rp + Rp → R_total = 3 · Rp",
-     "porque": "Os três conjuntos são iguais e estão em série; cada um fica com um terço da tensão da fonte.",
+     "conta": "R_antes = R_p + R_p + R_p = 3 × R_p",
+     "porque": "R_p é a resistência de um conjunto, lâmpada e resistor R em paralelo. Os três conjuntos são iguais e estão em série: somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a resistência depois da queima",
-     "conta": "conjunto do meio: Rp → R | R_total = 3 · Rp → R_total = 2 · Rp + R",
-     "porque": "Sem L2, o ramo dela fica aberto e o conjunto do meio é só R, maior que Rp. A resistência total aumenta.",
+     "conta": "R_depois = 2 × R_p + R",
+     "porque": "Sem L₂, no conjunto do meio só passa corrente por R. Em paralelo o conjunto vale menos que cada parte, então R é maior que R_p: a resistência total aumentou.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare a tensão no conjunto de L1",
-     "conta": "antes: U/3 | depois: U · Rp/(2 · Rp + R) < U/3, pois R > Rp",
-     "porque": "A corrente total cai, e o mesmo Rp de L1 (e de L3) passa a receber uma parte menor da tensão da fonte.",
+     "faz": "Compare a corrente",
+     "conta": "i = U/R_total",
+     "porque": "A tensão U da fonte não muda. Com a resistência total maior, a corrente i diminui em todo o circuito em série.",
      "tipo": "comparar"
     },
     {
-     "faz": "Conclua sobre o brilho",
-     "conta": "U em L1 e L3 diminui → P = U²/RL diminui → menos intensos → alternativa C",
-     "porque": "L1 e L3 estão em conjuntos iguais, na mesma corrente da série; as duas perdem tensão e potência na mesma medida.",
-     "tipo": "concluir"
+     "faz": "Veja L₁ e L₃",
+     "conta": "U₁ = R_p × i | P = U₁²/R_L",
+     "porque": "Os conjuntos de L₁ e L₃ não mudaram, mas recebem menos corrente, e a tensão neles cai. O brilho depende da potência P da lâmpada, de resistência R_L: cai nas duas. É a alternativa C.",
+     "tipo": "comparar"
     }
    ],
    "resposta": "Alternativa C — menos intensos (L1 e L3 brilham menos).",
    "checagem": "Pense no caso extremo: se R fosse enorme, queimar L2 seria quase abrir o circuito, e L1 e L3 quase apagariam. Um R finito dá o mesmo sentido, só que menor: os brilhos caem.",
    "erradas": {
-    "A": "Os brilhos só ficariam iguais se a resistência total não mudasse; mas o conjunto do meio passa de Rp para R, maior, e a corrente cai.",
+    "A": "Os brilhos só ficariam iguais se a resistência total não mudasse; mas o conjunto do meio passa de R_p para R, maior, e a corrente cai.",
     "B": "Sai de achar que a tensão que era de L2 vai para as outras. Na verdade, a resistência do meio cresce e fica com mais tensão, sobrando menos para L1 e L3.",
-    "D": "L1 e L3 estão em conjuntos idênticos na mesma série, com a mesma corrente; não há como uma mudar e a outra não.",
-    "E": "Pelo mesmo motivo de D, L1 e L3 mudam juntas e no mesmo sentido; não podem ir em sentidos opostos."
+    "D": "Quem marca D acha que a queima só afeta a lâmpada que vem antes de L₂. Em série a corrente é a mesma em todo o circuito: ela diminui, e L₁ e L₃ perdem brilho por igual.",
+    "E": "Quem marca E acha que a corrente se acumula antes de L₂ e falta depois. Em série ela é a mesma em todo o circuito: L₁ e L₃, em conjuntos iguais, perdem brilho por igual."
    },
-   "armadilha": "Achar que, ao queimar L2, sobra mais energia para as outras, quando a resistência total aumenta e a corrente diminui.",
+   "armadilha": "Achar que a energia de L₂ sobra para as outras leva à B. Sem L₂ a resistência total aumenta, a corrente diminui e L₁ e L₃ brilham menos.",
    "alerta": "",
    "essencial": {
     "pede": "O que acontece com o brilho de L1 e L3 depois que L2 queima.",
@@ -1268,20 +1268,20 @@
   ],
   "quadro": [
    {
-    "linha": "antes: R_total = 3 · Rp; U em cada = U/3",
-    "nota": "três conjuntos iguais em série"
+    "linha": "R_antes = R_p + R_p + R_p = 3 × R_p",
+    "nota": "três conjuntos em série"
    },
    {
-    "linha": "depois: R_total = 2 · Rp + R, com R > Rp",
-    "nota": "sem L2, o meio vira só R"
+    "linha": "R_depois = 2 × R_p + R",
+    "nota": "sem L₂"
    },
    {
-    "linha": "U em L1 = U · Rp/(2 · Rp + R) < U/3",
-    "nota": "menos tensão em L1 e L3"
+    "linha": "i = U/R_total",
+    "nota": "corrente menor"
    },
    {
-    "linha": "P = U²/RL menor → brilho menor",
-    "nota": "resposta C"
+    "linha": "P = U₁²/R_L",
+    "nota": "brilho menor"
    }
   ],
   "visual": null,
@@ -1294,7 +1294,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P68f89e6f": {
   "n": "108",

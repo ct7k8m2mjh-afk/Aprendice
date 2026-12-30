@@ -29,21 +29,27 @@
    "pista": "Em série, se as resistências forem iguais, as tensões ficam iguais?",
    "passos": [
     {
-     "faz": "A e B",
-     "conta": "geradores em série somam fem → tensão e corrente no resistor aumentam → erradas",
-     "porque": "Não ficam iguais.",
+     "faz": "Teste A e B: geradores em série",
+     "conta": "U = E + E = 2E | i = U/R | i = (2E)/R",
+     "porque": "Com o + de um ligado ao − do outro, as tensões E dos dois geradores se somam. O resistor recebe o dobro da tensão e, por isso, mais corrente do que com um só. A e B dizem que ficam iguais: falsas.",
      "tipo": "eliminar"
     },
     {
-     "faz": "C e D",
-     "conta": "paralelo: tensão igual, independe de R | série: corrente igual, independe de R → erradas",
-     "porque": "Propriedades.",
+     "faz": "Teste C: resistores em paralelo",
+     "conta": "U₁ = U₂ = U",
+     "porque": "Em paralelo, os dois resistores estão ligados aos mesmos dois pontos do gerador, então têm a mesma tensão. A C diz que ela depende de cada resistência: falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "E",
-     "conta": "série com R iguais: U = Ri igual nos dois → certa",
-     "porque": "Mesma corrente e mesma R.",
+     "faz": "Teste D: resistores em série",
+     "conta": "i₁ = i₂ = i",
+     "porque": "Em série há um só caminho, e a mesma corrente passa pelos dois. A D diz que a corrente depende de cada resistência: falsa.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Teste E: série com resistências iguais",
+     "conta": "U₁ = R × i | U₂ = R × i | U₁ = U₂",
+     "porque": "Pela lei de Ohm, a tensão em cada resistor é R × i. Em série, i é a mesma; com R também igual, as tensões são iguais. A alternativa E é a correta.",
      "tipo": "concluir"
     }
    ],
@@ -55,7 +61,7 @@
     "C": "Quem marca C troca série por paralelo: é na série que a tensão de cada resistor depende da sua resistência. Em paralelo, os dois resistores estão ligados aos mesmos dois pontos e têm a mesma tensão.",
     "D": "Quem marca D troca série por paralelo: é no paralelo que a corrente de cada resistor depende da sua resistência. Em série há um só caminho, e a mesma corrente passa pelos dois resistores."
    },
-   "armadilha": "Achar que em paralelo a tensão depende da resistência.",
+   "armadilha": "Levar para o paralelo o que só vale na série, que a tensão de cada resistor depende da sua resistência, leva à C. Em paralelo a tensão é a mesma.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre associações.",
@@ -71,16 +77,36 @@
   ],
   "quadro": [
    {
-    "linha": "A, B: fem somam",
-    "nota": "F"
+    "linha": "U = E + E = 2E",
+    "nota": "teste A e B: geradores em série"
    },
    {
-    "linha": "C, D: propriedades trocadas",
-    "nota": "F"
+    "linha": "i = U/R",
+    "nota": "teste A e B: geradores em série"
    },
    {
-    "linha": "E: U = Ri igual",
-    "nota": "V"
+    "linha": "i = (2E)/R",
+    "nota": "teste A e B: geradores em série"
+   },
+   {
+    "linha": "U₁ = U₂ = U",
+    "nota": "teste C: resistores em paralelo"
+   },
+   {
+    "linha": "i₁ = i₂ = i",
+    "nota": "teste D: resistores em série"
+   },
+   {
+    "linha": "U₁ = R × i",
+    "nota": "teste E: série com resistências iguais"
+   },
+   {
+    "linha": "U₂ = R × i",
+    "nota": "teste E: série com resistências iguais"
+   },
+   {
+    "linha": "U₁ = U₂",
+    "nota": "teste E: série com resistências iguais"
    }
   ],
   "visual": null,
@@ -93,7 +119,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P45af8ed0": {
   "n": "46",
@@ -125,33 +154,27 @@
    "pista": "Quantas pilhas em série dão 3 V? E como usar as seis ao mesmo tempo?",
    "passos": [
     {
-     "faz": "Tensão pedida",
-     "conta": "3 = 2 × 1,5",
-     "porque": "São dois degraus de 1,5 V em série.",
+     "faz": "Veja quantas pilhas em série dão 3 V",
+     "conta": "1,5 + 1,5 = 3 V",
+     "porque": "Em série, o + de uma ligado ao − da outra, as tensões se somam. São precisos dois degraus de 1,5 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Usar as seis",
-     "conta": "6 pilhas em 2 degraus → 3 pilhas por degrau",
-     "porque": "Cada degrau com três pilhas em paralelo mantém 1,5 V e triplica a carga.",
+     "faz": "Distribua as seis pilhas nos degraus",
+     "conta": "6/2 = 3 pilhas em cada degrau",
+     "porque": "O enunciado pede a maior carga possível: use todas. Em paralelo, + com + e − com −, a tensão continua 1,5 V, mas a carga das pilhas se soma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Leia o esquema C",
-     "conta": "(3 em paralelo) em série com (3 em paralelo)",
-     "porque": "Os negativos de 1, 2 e 3 vão a Q; os positivos de 1, 2 e 3 se ligam aos negativos de 4, 5 e 6; os positivos de 4, 5 e 6 vão a P.",
+     "faz": "Procure o esquema com dois grupos de três",
+     "conta": "pilhas 1, 2, 3 em paralelo | pilhas 4, 5, 6 em paralelo | um grupo em série com o outro",
+     "porque": "No esquema C, os − de 1, 2 e 3 vão a Q; os + delas vão aos − de 4, 5 e 6; os + de 4, 5 e 6 vão a P.",
      "tipo": "comparar"
     },
     {
-     "faz": "Tensão entre P e Q",
-     "conta": "1,5 + 1,5 = 3 V",
-     "porque": "Dois degraus em série.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "Esquema C",
-     "porque": "3 V com as seis pilhas fornecendo carga.",
+     "faz": "Compare com os outros esquemas",
+     "conta": "A e B: 1,5 V | D: 6 × 1,5 = 9 V | E: 3 × 1,5 = 4,5 V",
+     "porque": "A e B têm tudo em paralelo; D tem tudo em série; E tem três degraus. Só o C dá 3 V com as seis pilhas. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -163,7 +186,7 @@
     "D": "Quem marca D acha que encadear as seis pilhas aproveita mais carga. Em série, positivo de uma no negativo da seguinte, as tensões se somam: 6 × 1,5 = 9 V, o triplo do pedido.",
     "E": "Quem marca E usa a ideia certa, grupos em paralelo ligados em série, mas monta três grupos de duas pilhas: 3 × 1,5 = 4,5 V. Para 3 V são dois grupos, de três pilhas cada."
    },
-   "armadilha": "Achar que \"mais carga\" significa mais tensão; a carga disponível aumenta com pilhas em paralelo, a tensão com pilhas em série.",
+   "armadilha": "Pensar só na maior carga e pôr as seis pilhas em paralelo leva à A: a tensão fica em 1,5 V. São precisos dois grupos em série.",
    "alerta": "",
    "essencial": {
     "pede": "O esquema que dá 3 V com a maior carga disponível.",
@@ -183,20 +206,36 @@
   ],
   "quadro": [
    {
-    "linha": "3 V = 2 × 1,5 V",
-    "nota": "dois degraus em série"
+    "linha": "1,5 + 1,5 = 3 V",
+    "nota": "veja quantas pilhas em série dão 3 V"
    },
    {
-    "linha": "6 pilhas / 2 degraus = 3 por degrau",
-    "nota": "três em paralelo por degrau"
+    "linha": "6/2 = 3 pilhas em cada degrau",
+    "nota": "distribua as seis pilhas nos degraus"
    },
    {
-    "linha": "A, B: 1,5 V · D: 9 V · E: 4,5 V",
-    "nota": "os outros esquemas"
+    "linha": "pilhas 1, 2, 3 em paralelo",
+    "nota": "procure o esquema com dois grupos de três"
    },
    {
-    "linha": "Resposta: C",
-    "nota": "3 V com as seis pilhas"
+    "linha": "pilhas 4, 5, 6 em paralelo",
+    "nota": "procure o esquema com dois grupos de três"
+   },
+   {
+    "linha": "um grupo em série com o outro",
+    "nota": "procure o esquema com dois grupos de três"
+   },
+   {
+    "linha": "A e B: 1,5 V",
+    "nota": "compare com os outros esquemas"
+   },
+   {
+    "linha": "D: 6 × 1,5 = 9 V",
+    "nota": "compare com os outros esquemas"
+   },
+   {
+    "linha": "E: 3 × 1,5 = 4,5 V",
+    "nota": "compare com os outros esquemas"
    }
   ],
   "visual": null,
@@ -209,7 +248,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc461371f": {
   "n": "47",
@@ -248,45 +290,39 @@
    "pista": "Os dois geradores empurram no mesmo sentido ou em sentidos opostos?",
    "passos": [
     {
-     "faz": "Polaridades",
-     "conta": "30 V: − à esquerda · 50 V: + à esquerda",
-     "porque": "Os sinais estão invertidos: geradores em oposição.",
+     "faz": "Compare os polos dos geradores",
+     "conta": "30 V: − à esquerda, + à direita | 50 V: + à esquerda, − à direita",
+     "porque": "Olhe os sinais na figura. Os lados estão trocados: cada gerador empurra a corrente para um sentido. Eles estão em oposição.",
      "tipo": "comparar"
     },
     {
-     "faz": "Fem efetiva",
-     "conta": "50 − 30 = 20 V",
-     "porque": "Em oposição, as fem se subtraem.",
+     "faz": "Ache a tensão que sobra",
+     "conta": "ε = ε₁ − ε₂ | ε = 50 − 30 = 20 V",
+     "porque": "A força eletromotriz ε é a tensão que o gerador produz. Um contra o outro, elas se subtraem, e vence o de 50 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resistência total",
-     "conta": "60 + 40 + 100 = 200 Ω",
-     "porque": "Malha única: tudo em série.",
+     "faz": "Some as resistências",
+     "conta": "R_total = 60 + 40 + 100 = 200 Ω",
+     "porque": "Há um só caminho, então tudo está em série. A corrente também passa pelas resistências internas, 60 Ω e 40 Ω.",
      "tipo": "calcular"
     },
     {
-     "faz": "Corrente",
-     "conta": "i = 20/200 = 0,1 A",
-     "porque": "Lei de Pouillet.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "0,1 A",
-     "porque": "Alternativa A.",
+     "faz": "Calcule a corrente",
+     "conta": "i = ε/R_total | i = 20/200 = 0,1 A",
+     "porque": "Pela lei de Ohm no circuito inteiro, a corrente é a tensão que sobra dividida pela resistência total. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 0,1 A.",
    "checagem": "Lei das malhas com i = 0,1 A: quedas 60 × 0,1 = 6 V, 40 × 0,1 = 4 V e 100 × 0,1 = 10 V, somando 20 V; e 50 − 30 = 20 V. A malha fecha.",
    "erradas": {
-    "B": "Sai de usar a fem efetiva e esquecer as resistências internas: 20/100 = 0,2 A.",
-    "C": "Sai de somar as fem como se estivessem a favor: (30 + 50)/200 = 0,4 A.",
+    "B": "Sai de achar os 20 V que sobram e dividir só pelos 100 Ω, esquecendo as resistências internas: 20/100 = 0,2 A. A corrente também passa por elas: 20/200 = 0,1 A.",
+    "C": "Sai de somar as tensões como se os geradores empurrassem para o mesmo lado: (30 + 50)/200 = 0,4 A. Os polos estão invertidos: 50 − 30 = 20 V.",
     "D": "Sai de usar só o gerador de 50 V e só o resistor externo: 50/100 = 0,5 A.",
-    "E": "Sai de somar as fem e ignorar as resistências internas: 80/100 = 0,8 A."
+    "E": "Sai de somar as tensões e ainda ignorar as resistências internas: 80/100 = 0,8 A."
    },
-   "armadilha": "Somar as fem sem olhar a polaridade; aqui os geradores estão em oposição.",
+   "armadilha": "Somar 30 + 50 = 80 V sem olhar os polos leva à C: 80/200 = 0,4 A. Aqui um gerador empurra contra o outro: subtraia.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente no resistor de 100 Ω.",
@@ -306,20 +342,32 @@
   ],
   "quadro": [
    {
+    "linha": "30 V: − à esquerda, + à direita",
+    "nota": "compare os polos dos geradores"
+   },
+   {
+    "linha": "50 V: + à esquerda, − à direita",
+    "nota": "compare os polos dos geradores"
+   },
+   {
+    "linha": "ε = ε₁ − ε₂",
+    "nota": "ache a tensão que sobra"
+   },
+   {
     "linha": "ε = 50 − 30 = 20 V",
-    "nota": "geradores em oposição"
+    "nota": "ache a tensão que sobra"
    },
    {
-    "linha": "R total = 60 + 40 + 100 = 200 Ω",
-    "nota": "tudo em série"
+    "linha": "R_total = 60 + 40 + 100 = 200 Ω",
+    "nota": "some as resistências"
    },
    {
-    "linha": "i = 20/200",
-    "nota": "Pouillet"
+    "linha": "i = ε/R_total",
+    "nota": "calcule a corrente"
    },
    {
-    "linha": "i = 0,1 A",
-    "nota": "alternativa A"
+    "linha": "i = 20/200 = 0,1 A",
+    "nota": "calcule a corrente"
    }
   ],
   "visual": null,
@@ -332,7 +380,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P150129b7": {
   "n": "48",
@@ -364,27 +415,21 @@
    "pista": "Fontes iguais em paralelo somam tensão? E o caminho de 20 Ω com os dois de 10 Ω está em série com quem?",
    "passos": [
     {
-     "faz": "Fontes",
-     "conta": "40 V ∥ 40 V → 40 V",
-     "porque": "Fontes iguais em paralelo mantêm a tensão.",
+     "faz": "Junte as duas fontes",
+     "conta": "U = 40 V",
+     "porque": "As duas fontes de 40 V estão ligadas aos mesmos dois fios: paralelo. Fontes iguais em paralelo mantêm a tensão de uma só.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ramo da direita",
-     "conta": "20 + 10 + 10 = 40 Ω",
-     "porque": "Um caminho só: série.",
+     "faz": "Some o ramo da direita",
+     "conta": "R_ramo = 20 + 10 + 10 = 40 Ω",
+     "porque": "Os três resistores estão no mesmo caminho, um depois do outro: em série, as resistências se somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Paralelo com o de 40 Ω",
-     "conta": "Req = (40 · 40)/(40 + 40) = 20 Ω",
-     "porque": "Os dois ramos ligam os mesmos fios.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "40 V e 20 Ω",
-     "porque": "Alternativa B.",
+     "faz": "Junte com o resistor de 40 Ω",
+     "conta": "R_eq = (R₁ × R₂)/(R₁ + R₂) | R_eq = (40 × 40)/(40 + 40) = 1 600/80 = 20 Ω",
+     "porque": "O resistor de 40 Ω e o ramo de 40 Ω ligam os mesmos dois fios: paralelo. Para dois resistores, use produto dividido pela soma; se são iguais, dá a metade. Fonte de 40 V com 20 Ω: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -393,10 +438,10 @@
    "erradas": {
     "A": "Quem marca A soma as tensões como se as fontes estivessem em série: 40 + 40 = 80 V. Ligadas aos mesmos dois fios, elas estão em paralelo e mantêm 40 V. E o resistor equivalente é 20 Ω, não 60 Ω.",
     "C": "Quem marca C divide a tensão entre as duas fontes iguais em paralelo (40/2 = 20 V), como se fossem resistores iguais. Em paralelo, a tensão continua 40 V; e o resistor equivalente é 20 Ω, não 60 Ω.",
-    "D": "Você acertou o resistor (20 Ω), mas tratou as fontes iguais em paralelo como resistores e dividiu a tensão: 40/2 = 20 V. Fontes iguais em paralelo mantêm a tensão de cada uma: 40 V.",
+    "D": "Quem marca D acerta o resistor de 20 Ω, mas divide a tensão entre as fontes: 40/2 = 20 V. Fontes iguais em paralelo mantêm a tensão de cada uma: 40 V.",
     "E": "Quem marca E soma as tensões como em série (80 V) e para no ramo 20 + 10 + 10 = 40 Ω. Falta o paralelo desse ramo com o resistor de 40 Ω, que resulta em 20 Ω. E fontes em paralelo mantêm 40 V."
    },
-   "armadilha": "Somar as tensões de fontes em paralelo como se estivessem em série.",
+   "armadilha": "Somar as duas fontes, 40 + 40 = 80 V, leva à A ou à E. Elas estão em paralelo, ligadas aos mesmos dois fios: a tensão continua 40 V.",
    "alerta": "",
    "essencial": {
     "pede": "O circuito equivalente: uma fonte e um resistor.",
@@ -416,20 +461,20 @@
   ],
   "quadro": [
    {
-    "linha": "40 V ∥ 40 V = 40 V",
-    "nota": "fontes iguais em paralelo"
+    "linha": "U = 40 V",
+    "nota": "junte as duas fontes"
    },
    {
-    "linha": "20 + 10 + 10 = 40 Ω",
-    "nota": "ramo em série"
+    "linha": "R_ramo = 20 + 10 + 10 = 40 Ω",
+    "nota": "some o ramo da direita"
    },
    {
-    "linha": "(40 · 40)/(40 + 40) = 1600/80 = 20 Ω",
-    "nota": "paralelo de dois iguais"
+    "linha": "R_eq = (R₁ × R₂)/(R₁ + R₂)",
+    "nota": "junte com o resistor de 40 Ω"
    },
    {
-    "linha": "Resposta: 40 V e 20 Ω",
-    "nota": "alternativa B"
+    "linha": "R_eq = (40 × 40)/(40 + 40) = 1 600/80 = 20 Ω",
+    "nota": "junte com o resistor de 40 Ω"
    }
   ],
   "visual": null,
@@ -442,7 +487,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P38e152da": {
   "n": "45",
@@ -474,45 +522,45 @@
    "pista": "Calcule o equivalente antes e depois; um capacitor em curto se comporta como um fio.",
    "passos": [
     {
-     "faz": "Antes, cima",
-     "conta": "400/2 = 200 mF",
-     "porque": "Dois iguais em série.",
+     "faz": "Calcule o ramo de cima",
+     "conta": "C₁ = 400/2 → C₁ = 200 mF",
+     "porque": "Na figura, o fio de cima passa por um capacitor de 400 mF e depois pelo outro: estão em série. Em série, capacitores iguais dão o valor de um dividido pela quantidade: aqui, 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Antes, baixo",
-     "conta": "600/3 = 200 mF",
-     "porque": "Três iguais em série.",
+     "faz": "Calcule o ramo de baixo antes da falha",
+     "conta": "C₂ = 600/3 → C₂ = 200 mF",
+     "porque": "São três de 600 mF em série.",
      "tipo": "calcular"
     },
     {
-     "faz": "Antes, total",
-     "conta": "200 + 200 = 400 mF",
-     "porque": "Ramos em paralelo.",
+     "faz": "Some os dois ramos",
+     "conta": "C = C₁ + C₂ → C = 200 + 200 → C = 400 mF",
+     "porque": "Os dois ramos ligam P a Q, lado a lado: é paralelo, e em paralelo as capacitâncias se somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Depois",
-     "conta": "600/2 = 300 mF ; total 200 + 300 = 500 mF",
-     "porque": "Sobram dois de 600 mF no ramo de baixo.",
+     "faz": "Refaça com um capacitor em curto",
+     "conta": "C₂′ = 600/2 → C₂′ = 300 mF | C′ = 200 + 300 → C′ = 500 mF",
+     "porque": "Em curto, o capacitor vira um pedaço de fio: a carga passa por ele sem se acumular. Sobram dois de 600 mF em série no ramo de baixo. O ramo de cima não muda.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "500 − 400 = 100 mF a mais",
-     "porque": "Alternativa A.",
+     "faz": "Compare depois com antes",
+     "conta": "C′ − C = 500 − 400 → C′ − C = 100 mF",
+     "porque": "O valor subiu 100 mF. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — aumentada em 100 mF.",
    "checagem": "Raciocínio qualitativo: em série, menos capacitores dá equivalente maior; o ramo de baixo sobe de 200 para 300 mF e o de cima não muda, então o total sobe exatamente 100 mF.",
    "erradas": {
-    "B": "Não confere: aumentar 200 mF exigiria total de 600 mF, mas o novo total é 200 + 300 = 500 mF.",
+    "B": "Quem marca B percebe o aumento, mas dá o valor de um ramo antes da falha (200 mF), não a variação. O total vai de 400 para 500 mF: sobe 100 mF.",
     "C": "Quem marca C acerta o tamanho da variação, 100 mF, mas trata os capacitores como resistores, em que tirar um da série diminui o total. Em capacitores, 1/C = 1/600 + 1/600: o ramo sobe de 200 para 300 mF.",
     "D": "Quem marca D trata o curto como ramo interrompido: o ramo de baixo (200 mF) sairia e o total cairia de 400 para 200 mF. Curto é fio: o capacitor some, mas o ramo continua, agora com 300 mF.",
-    "E": "Não confere: o equivalente aumenta; uma queda de 300 mF levaria a 100 mF."
+    "E": "Quem marca E calcula o novo ramo de baixo, 600/2 = 300 mF, e o trata como queda. Ele é o valor do ramo depois da falha: antes era 200 mF. O total sobe 100 mF."
    },
-   "armadilha": "Achar que perder um capacitor sempre diminui a capacitância; em série, tirar um aumenta o equivalente.",
+   "armadilha": "Tratar o curto como fio cortado: o ramo de baixo sairia e o total cairia 200 mF, a alternativa D. Curto é o contrário: o capacitor vira fio e o ramo continua.",
    "alerta": "",
    "essencial": {
     "pede": "Como muda a capacitância equivalente entre P e Q.",
@@ -532,20 +580,28 @@
   ],
   "quadro": [
    {
-    "linha": "Antes: 400/2 + 600/3 = 200 + 200 = 400 mF",
-    "nota": "equivalente inicial"
+    "linha": "C₁ = 200 mF",
+    "nota": "ramo de cima"
    },
    {
-    "linha": "Depois: 400/2 + 600/2 = 200 + 300 = 500 mF",
-    "nota": "um capacitor em curto"
+    "linha": "C₂ = 200 mF",
+    "nota": "ramo de baixo, antes"
    },
    {
-    "linha": "500 − 400 = 100 mF",
-    "nota": "variação"
+    "linha": "C = 400 mF",
+    "nota": "total antes"
    },
    {
-    "linha": "Resposta: A",
-    "nota": "aumentada em 100 mF"
+    "linha": "C₂′ = 300 mF",
+    "nota": "ramo de baixo, com um em curto"
+   },
+   {
+    "linha": "C′ = 500 mF",
+    "nota": "total depois"
+   },
+   {
+    "linha": "C′ − C = 100 mF",
+    "nota": "aumento"
    }
   ],
   "visual": null,
@@ -558,7 +614,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P37b733c8": {
   "n": "51",
@@ -590,46 +649,46 @@
    "pista": "As forças nos lados se anulam; mas forças opostas em linhas diferentes podem girar a espira. Do que depende esse giro?",
    "passos": [
     {
-     "faz": "Força resultante",
-     "conta": "forças nos lados opostos se anulam",
-     "porque": "Campo uniforme.",
+     "faz": "Veja quais lados sofrem força",
+     "conta": "F = B × i × L nos lados perpendiculares ao campo",
+     "porque": "Entre os ímãs há campo B, de um polo ao polo oposto do outro ímã. Um lado de comprimento L com corrente i, perpendicular a ele, sofre força.",
      "tipo": "localizar"
     },
     {
-     "faz": "Efeito possível",
-     "conta": "torque τ = B·i·A·sen θ",
-     "porque": "Forças opostas em linhas diferentes formam um binário.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Sem efeito",
-     "conta": "τ = 0 → sen θ = 0",
-     "porque": "Normal da espira alinhada ao campo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Interpretação",
-     "conta": "sem efeito ⇔ posição com sen θ = 0",
-     "porque": "É o ângulo da espira, não o tipo de corrente, que decide.",
+     "faz": "Compare os lados opostos",
+     "conta": "correntes opostas: forças opostas | soma das forças = 0",
+     "porque": "Num par de lados opostos, a corrente vai num sentido em um e volta no outro. A espira não sai do lugar, mas ainda poderia girar.",
      "tipo": "comparar"
     },
     {
-     "faz": "Conclua",
-     "conta": "Alternativa E",
-     "porque": "O ângulo explica a ausência de efeito.",
+     "faz": "Veja quando ela gira",
+     "conta": "torque = B × i × A × sen θ",
+     "porque": "Torque é o efeito de giro. A é a área da espira, e θ é o ângulo entre o campo e a reta perpendicular à espira (a normal).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Compare com a figura",
+     "conta": "na figura: campo no plano da espira, θ = 90° | sen 90° = 1: torque máximo",
+     "porque": "Atenção: a figura não combina com o enunciado. Nela a espira está deitada, e o campo vai de um ímã ao outro ao longo dela. Nessa posição, a espira giraria.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Siga o enunciado",
+     "conta": "nenhum efeito: torque = 0 | torque = 0 pede sen θ = 0",
+     "porque": "O texto diz que nada acontece. Como B, i e A não são zero, só a posição da espira, o ângulo θ, pode zerar o torque. É a alternativa E, a do gabarito oficial.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — o ângulo em que a espira está posicionada, em relação às faces dos ímãs, não favorece o surgimento de torque.",
    "checagem": "Contraexemplo: num motor de corrente contínua, uma espira com corrente constante entre dois ímãs gira; então corrente contínua não impede o efeito. O que zera o torque é uma posição com sen θ = 0, isto é, a normal da espira paralela ao campo.",
    "erradas": {
-    "A": "Quem marca A acha que só corrente alternada faz a espira girar. Corrente contínua também gera torque em campo magnético: é o princípio do motor de corrente contínua. Aqui, o torque é nulo por causa do ângulo.",
+    "A": "Quem marca A acha que só corrente alternada faz a espira girar. Corrente contínua também gera torque em campo magnético: é o princípio do motor de corrente contínua. Pelo enunciado, o que impede o giro é o ângulo da espira.",
     "B": "Quem marca B acha que o campo entre os ímãs se cancela e que seria preciso inverter um deles. Na figura, polos diferentes ficam de frente um para o outro, e o campo entre eles existe e é reforçado.",
     "C": "Quem marca C acha que o campo magnético precisa de um material na região para agir. O campo dos ímãs existe no ar e até no vácuo, e exerce força sobre a corrente da espira.",
-    "D": "Quem marca D vê a força resultante nula e conclui que não há efeito, esquecendo o torque. Forças opostas em lados opostos da espira podem fazê-la girar; aqui o torque é nulo por causa do ângulo."
+    "D": "Quem marca D vê a força resultante nula e conclui que não há efeito, esquecendo o torque. Forças opostas em lados opostos da espira podem fazê-la girar. Pelo enunciado, o que impede o giro é o ângulo da espira."
    },
-   "armadilha": "Achar que força resultante nula significa nenhum efeito; forças opostas podem girar a espira.",
-   "alerta": "Na figura, a espira parece estar no plano horizontal; o gabarito oficial (E) atribui a falta de efeito à posição da espira, em que o torque τ = B·i·A·sen θ seria nulo (normal paralela ao campo).",
+   "armadilha": "Ver que as forças se anulam em pares e parar aí leva à alternativa D. Forças opostas em lados diferentes ainda podem girar a espira: falta olhar o torque.",
+   "alerta": "Na figura, a espira parece deitada, com o plano paralelo ao campo entre os ímãs. Nessa posição, θ = 90° e o torque seria máximo, ao contrário do que o enunciado afirma. A resolução segue o enunciado (\"nenhum efeito\") e o gabarito oficial (E).",
    "essencial": {
     "pede": "Por que a espira com corrente não se mexe.",
     "chave": "Força resultante sempre nula; torque nulo pela posição da espira.",
@@ -648,20 +707,36 @@
   ],
   "quadro": [
    {
-    "linha": "F_resultante = 0",
-    "nota": "campo uniforme"
+    "linha": "F = B × i × L nos lados perpendiculares ao campo",
+    "nota": "força em cada lado"
    },
    {
-    "linha": "τ = B·i·A·sen θ",
-    "nota": "torque"
+    "linha": "correntes opostas: forças opostas",
+    "nota": "lados opostos"
    },
    {
-    "linha": "τ = 0 ⇔ sen θ = 0",
-    "nota": "normal ∥ B"
+    "linha": "soma das forças = 0",
+    "nota": "a espira não sai do lugar"
    },
    {
-    "linha": "Resposta: E",
-    "nota": "posição sem torque"
+    "linha": "torque = B × i × A × sen θ",
+    "nota": "efeito de giro"
+   },
+   {
+    "linha": "na figura: campo no plano da espira, θ = 90°",
+    "nota": "a figura não combina com o texto"
+   },
+   {
+    "linha": "sen 90° = 1: torque máximo",
+    "nota": "a espira giraria"
+   },
+   {
+    "linha": "nenhum efeito: torque = 0",
+    "nota": "o que diz o enunciado"
+   },
+   {
+    "linha": "torque = 0 pede sen θ = 0",
+    "nota": "só o ângulo pode zerar"
    }
   ],
   "visual": null,
@@ -674,7 +749,11 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P150e3560": {
   "n": "52",
@@ -819,39 +898,39 @@
    "pista": "Na figura 2, trate o cruzamento como um ponto único e veja o que fica entre P e esse ponto.",
    "passos": [
     {
-     "faz": "Calcule o circuito original",
-     "conta": "vermelho: 400 + 400 = 800 Ω | azul: 600 + 600 = 1200 Ω → (800 · 1200)/(800 + 1200) = 480 Ω",
-     "porque": "Figura 1: dois ramos em série, ligados em paralelo entre P e Q.",
+     "faz": "Figura 1: some cada ramo",
+     "conta": "vermelho: 400 + 400 = 800 Ω | azul: 600 + 600 = 1200 Ω",
+     "porque": "Em cada ramo os dois resistores estão um depois do outro (série): as resistências somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o bloco entre P e o cruzamento",
-     "conta": "(400 · 600)/(400 + 600) → 240 Ω",
-     "porque": "Com o contato no cruzamento, o vermelho e o azul da esquerda vão de P ao mesmo nó: ficam em paralelo.",
+     "faz": "Figura 1: junte os ramos",
+     "conta": "R₁ = (800 × 1200)/(800 + 1200) = 960000/2000 = 480 Ω",
+     "porque": "Os dois ramos ligam P a Q (paralelo): produto dividido pela soma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os dois blocos",
-     "conta": "240 + 240 → 480 Ω",
-     "porque": "Do cruzamento até Q há outro par vermelho e azul em paralelo, também 240 Ω, em série com o primeiro.",
+     "faz": "Figura 2: ache um bloco",
+     "conta": "R_bloco = (400 × 600)/(400 + 600) = 240000/1000 = 240 Ω",
+     "porque": "Os fios que se cruzam se tocam: o cruzamento é um ponto só. O vermelho e o azul da esquerda ligam P a esse ponto (paralelo). Do cruzamento até Q há outro par igual.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare",
-     "conta": "480 Ω (figura 2) = 480 Ω (figura 1)",
-     "porque": "As duas configurações têm a mesma resistência equivalente.",
-     "tipo": "concluir"
+     "faz": "Figura 2: some os dois blocos",
+     "conta": "R₂ = 240 + 240 = 480 Ω",
+     "porque": "A corrente passa por um bloco e depois pelo outro (série). Deu o mesmo valor da figura 1: igual, alternativa C.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa C — igual.",
    "checagem": "Pela corrente: com 480 V entre P e Q, na figura 1 os ramos levam 480/800 = 0,6 A e 480/1200 = 0,4 A, total 1 A. Na figura 2, cada bloco de 240 Ω recebe 240 V e conduz 240/400 + 240/600 = 0,6 + 0,4 = 1 A. A mesma corrente total, a mesma resistência.",
    "erradas": {
-    "A": "Quem marca A calcula só o primeiro bloco, 400 Ω em paralelo com 600 Ω: (400 · 600)/1000 = 240 Ω. Falta somar o segundo bloco, igual e em série: 240 + 240 = 480 Ω, o mesmo do original.",
+    "A": "Quem marca A calcula só o primeiro bloco, 400 Ω em paralelo com 600 Ω: (400 × 600)/1000 = 240 Ω. Falta somar o segundo bloco, igual e em série: 240 + 240 = 480 Ω, o mesmo do original.",
     "B": "Quem marca B acha que o contato no cruzamento curto-circuita o circuito e zera a resistência (480 − 480 = 0). O cruzamento só liga os dois blocos de 240 Ω em série: 240 + 240 = 480 Ω.",
     "D": "Quem marca D calcula o original como um só paralelo de 400 Ω com 600 Ω (240 Ω) e esquece que cada ramo tem dois resistores em série. Ramos de 800 Ω e 1200 Ω em paralelo resultam em 480 Ω.",
     "E": "Maior em 480 Ω não confere: exigiria 960 Ω na figura 2; os blocos somam 240 + 240 = 480 Ω."
    },
-   "armadilha": "Achar que o contato no cruzamento muda a resistência, sem calcular as duas configurações até o fim.",
+   "armadilha": "Parar no primeiro bloco da figura 2 (240 Ω) leva à A. Falta somar o segundo bloco, igual e em série: 480 Ω, o mesmo da figura 1.",
    "alerta": "",
    "essencial": {
     "pede": "Comparar a resistência entre P e Q nas figuras 2 e 1.",
@@ -867,20 +946,16 @@
   ],
   "quadro": [
    {
-    "linha": "800 ∥ 1200 = (800 · 1200)/(800 + 1200) = 480 Ω",
+    "linha": "R₁ = (800 × 1200)/(800 + 1200) = 960000/2000 = 480 Ω",
     "nota": "figura 1"
    },
    {
-    "linha": "400 ∥ 600 = (400 · 600)/(400 + 600) = 240 Ω",
-    "nota": "bloco de cada lado do nó"
+    "linha": "R_bloco = (400 × 600)/(400 + 600) = 240000/1000 = 240 Ω",
+    "nota": "cada bloco da figura 2"
    },
    {
-    "linha": "240 + 240 = 480 Ω",
+    "linha": "R₂ = 240 + 240 = 480 Ω",
     "nota": "figura 2"
-   },
-   {
-    "linha": "480 Ω = 480 Ω",
-    "nota": "iguais"
    }
   ],
   "visual": null,
@@ -893,6 +968,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

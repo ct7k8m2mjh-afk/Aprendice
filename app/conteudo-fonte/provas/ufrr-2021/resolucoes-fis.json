@@ -898,26 +898,14 @@
    "passos": [
     {
      "faz": "Calcule o tempo de viagem",
-     "conta": "Δt = (135 km)/(90 km/h) → Δt = 1,5 h",
-     "porque": "Com velocidade constante, tempo é distância dividida por velocidade; km cancela com km e sobra hora.",
+     "conta": "v = d/Δt → Δt = d/v → Δt = 135/90 → Δt = 1,5 h",
+     "porque": "Autonomia é a distância d que o carro roda até a bateria acabar: 135 km. A velocidade constante é v = 90 km/h. Dividindo km por km/h, sobra hora.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ponha a carga na relação com a corrente",
-     "conta": "Q = i · Δt → 60 Ah = i · 1,5 h",
-     "porque": "A bateria fornece seus 60 Ah ao longo das 1,5 h da viagem, com corrente constante.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Isole a corrente",
-     "conta": "i = 60 Ah/1,5 h → i = 40 A",
-     "porque": "O 1,5 h que multiplica passa dividindo; hora cancela com hora e sobra ampère.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "i = 40 A → alternativa C",
-     "porque": "A corrente constante que esgota a bateria exatamente no fim da autonomia é 40 A.",
+     "faz": "Divida a carga pelo tempo",
+     "conta": "i = Q/Δt → i = 60/1,5 → i = 40 A",
+     "porque": "Ah é ampère vezes hora, uma unidade de carga: Q = 60 Ah (enunciado). A corrente i é a carga dividida pelo tempo; Ah dividido por h dá ampère. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -925,11 +913,11 @@
    "checagem": "Substitua de volta: 40 A durante 1,5 h fornecem 40 × 1,5 = 60 Ah, exatamente a carga da bateria.",
    "erradas": {
     "A": "Sai de ler 60 Ah como 60 A, como se a bateria durasse 1 h; mas a viagem dura 1,5 h, e 60 A × 1,5 h = 90 Ah, mais do que a bateria tem.",
-    "B": "75 A não confere: 75 A × 1,5 h = 112,5 Ah, quase o dobro dos 60 Ah da bateria.",
-    "D": "120 A não confere: 120 A × 1,5 h = 180 Ah; com essa corrente a bateria acabaria em meia hora, a 45 km.",
-    "E": "150 A não confere: 150 A × 1,5 h = 225 Ah, bem acima dos 60 Ah disponíveis."
+    "B": "75 A não confere: em 1,5 h gastaria 75 × 1,5 = 112,5 Ah, quase o dobro da carga. Quem multiplica em vez de dividir também passa do valor: 60 × 1,5 = 90.",
+    "D": "Sai de dividir por meia hora, só o que passa de 1 h: 60/0,5 = 120 A. O tempo inteiro é 1,5 h. Com 120 A a bateria acabaria em meia hora, depois de 45 km.",
+    "E": "Sai de somar os números do enunciado: 60 + 90 = 150. Carga e velocidade são grandezas diferentes e não se somam; 90 km/h serve para achar o tempo de viagem."
    },
-   "armadilha": "Tomar o 60 Ah como corrente de 60 A: Ah é carga, e ela se divide pelo tempo real de viagem, 1,5 h.",
+   "armadilha": "Ah não é ampère: é carga, ampère vezes hora. Quem lê 60 Ah como 60 A marca A; falta dividir pelas 1,5 h de viagem.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente constante de uma bateria de 60 Ah num carro que roda 135 km a 90 km/h.",
@@ -945,20 +933,12 @@
   ],
   "quadro": [
    {
-    "linha": "Δt = 135/90",
-    "nota": "tempo = distância dividida pela velocidade"
-   },
-   {
     "linha": "Δt = 1,5 h",
-    "nota": "km cancela com km"
-   },
-   {
-    "linha": "60 = i · 1,5",
-    "nota": "Q = i · Δt, com Q em Ah"
+    "nota": "tempo até a bateria acabar"
    },
    {
     "linha": "i = 60/1,5",
-    "nota": "o 1,5 passa dividindo"
+    "nota": "carga dividida pelo tempo"
    },
    {
     "linha": "i = 40 A",
@@ -977,6 +957,7 @@
    "lote": "fis-0064"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]
@@ -1015,39 +996,33 @@
    "pista": "Antes de usar qualquer número, pergunte qual é o ângulo entre a força magnética e o deslocamento.",
    "passos": [
     {
-     "faz": "Veja se há força magnética",
-     "conta": "v: eixo z | B: eixo x → v ⊥ B → F ≠ 0",
-     "porque": "A velocidade é perpendicular ao campo, então a carga sofre força e a trajetória curva, como diz o enunciado.",
+     "faz": "Veja a direção da força",
+     "conta": "v no eixo z | B no eixo x | F perpendicular a v",
+     "porque": "As direções são do enunciado. A força magnética é sempre perpendicular à velocidade: empurra a carga de lado e só muda o rumo dela.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule o trabalho da força",
-     "conta": "F ⊥ deslocamento → trabalho = F · d · cos 90° → trabalho = 0",
-     "porque": "Em cada trecho a força aponta de lado em relação ao movimento; cos 90° = 0 e o trabalho é nulo.",
+     "faz": "Calcule o trabalho",
+     "conta": "trabalho = F × d × cos 90° = F × d × 0 = 0",
+     "porque": "Trabalho é a energia que uma força dá ou tira de um corpo: força, vezes distância, vezes o cosseno do ângulo entre elas. Em cada pedacinho do caminho, esse ângulo é 90°, e cos 90° = 0.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique o teorema da energia cinética",
-     "conta": "ΔEc = trabalho total → ΔEc = 0",
-     "porque": "Só a força magnética atua; sem trabalho, a energia cinética sai igual aos 400 J com que entrou.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "ΔEc = 0 | trabalho = 0",
-     "porque": "Os dois valores pedidos são zero.",
+     "faz": "Ache a variação da energia cinética",
+     "conta": "ΔEc = trabalho total = 0",
+     "porque": "Energia cinética é a do movimento, e só muda se alguma força realizar trabalho (teorema da energia cinética). A carga sai com os mesmos 400 J com que entrou. Variação 0 e trabalho 0: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 0 e 0.",
    "checagem": "Conferência pelos números: Ec = 400 J com m = 20 μg = 2 · 10⁻⁸ kg dá v = 2 · 10⁵ m/s. A força magnética só muda a direção dessa velocidade, não o módulo, então a energia na saída continua 400 J.",
    "erradas": {
-    "A": "Sai de tomar a energia cinética inicial, 400 J, como variação; mas a carga sai com os mesmos 400 J, ΔEc = 0.",
-    "C": "Não confere: a força magnética não realiza trabalho, e mesmo o produto F · d (180 000 N · 2 m) daria 360 000 N·m, não 360 N·m.",
-    "D": "Sai de tomar F · d = 180 000 N · 2 m = 360 kJ como trabalho, mas F ⊥ deslocamento e o trabalho é 0; e ΔEc é 0, não 20 × 10⁻⁴ J.",
-    "E": "E soma dois erros: 400 J como variação e F · d = 180 000 N · 2 m = 360 kN·m como trabalho, que é zero porque F ⊥ v."
+    "A": "Quem marca A acerta o trabalho, mas toma a energia cinética inicial, 400 J, como variação. Sem trabalho, a carga sai com os mesmos 400 J: a variação é 0.",
+    "C": "Quem marca C acerta a variação, mas faz F × d e ainda perde o \"mil\": 180 000 N × 2 m = 360 000 N.m. E esse produto não é o trabalho: a força é perpendicular ao movimento, e o trabalho é 0.",
+    "D": "Quem marca D copia o 20 da massa na energia e toma F × d = 180 000 N × 2 m = 360 kJ como trabalho. A força é perpendicular ao movimento: o trabalho é 0, e a variação da energia também.",
+    "E": "Quem marca E soma dois enganos: 400 J, a energia inicial, como variação, e F × d = 180 000 N × 2 m = 360 kN.m como trabalho. A força é perpendicular ao movimento: os dois valores são 0."
    },
-   "armadilha": "Multiplicar a força magnética pela distância de 2 m: força perpendicular ao movimento não realiza trabalho.",
+   "armadilha": "Achar a força (F = q × v × B, que dá 180 000 N) e multiplicar pelos 2 m leva às alternativas D e E, com trabalho de 360 mil joules. A força é perpendicular ao movimento: o trabalho é zero.",
    "alerta": "O enunciado traz 'é submetia' (erro de digitação por 'é submetida'), sem efeito na resolução.",
    "essencial": {
     "pede": "A variação da energia cinética e o trabalho da força magnética sobre a carga.",
@@ -1063,20 +1038,24 @@
   ],
   "quadro": [
    {
-    "linha": "F magnética ⊥ v",
-    "nota": "a força só muda a direção"
+    "linha": "v no eixo z",
+    "nota": "enunciado"
    },
    {
-    "linha": "trabalho = F · d · cos 90° = 0",
+    "linha": "B no eixo x",
+    "nota": "enunciado"
+   },
+   {
+    "linha": "F perpendicular a v",
+    "nota": "sempre de lado"
+   },
+   {
+    "linha": "trabalho = F × d × cos 90° = F × d × 0 = 0",
     "nota": "cos 90° = 0"
    },
    {
-    "linha": "ΔEc = trabalho = 0",
-    "nota": "teorema da energia cinética"
-   },
-   {
-    "linha": "0 e 0",
-    "nota": "alternativa B"
+    "linha": "ΔEc = trabalho total = 0",
+    "nota": "sai com os mesmos 400 J"
    }
   ],
   "visual": null,
@@ -1089,6 +1068,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

@@ -889,7 +889,7 @@
     {
      "faz": "Some as duas forças",
      "conta": "R = 2 × F × cos 30° → R = 2 × F × √3/2 → R = √3 × F",
-     "porque": "A soma R fica no meio das duas, a 30° de cada uma. Cada força contribui com a parte ao longo dessa linha, F × cos 30°; as partes de lado se anulam. A prova dá cos 30° = √3/2, e o 2 cancela.",
+     "porque": "A soma R fica no meio das duas, a 30° de cada uma. A parte de cada força nessa direção é F × cos do ângulo entre elas; as partes de lado são iguais e opostas e se anulam. A prova dá cos 30° = √3/2, e o 2 cancela.",
      "tipo": "calcular"
     },
     {
@@ -947,6 +947,7 @@
    "lote": "fis-0063"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -986,27 +987,27 @@
    "passos": [
     {
      "faz": "Ache a tensão no paralelo",
-     "conta": "U(R3) = 4,0 kΩ × 2,0 mA → U = 8 V",
-     "porque": "kΩ vezes mA dá volt direto (10³ × 10⁻³ = 1). R2 recebe a mesma tensão, porque está em paralelo com R3.",
+     "conta": "U = R3 × i3 → U = 4,0 × 2,0 = 8 V",
+     "porque": "Lei de Ohm em R3, com a corrente do enunciado. kΩ vezes mA dá volt direto (mil vezes um milésimo). R2 liga os mesmos dois pontos (paralelo): tem os mesmos 8 V.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a corrente em R2",
-     "conta": "i(R2) = 8 V/2,0 kΩ → i(R2) = 4 mA",
-     "porque": "Com a mesma tensão e metade da resistência, R2 leva o dobro da corrente de R3.",
+     "conta": "i2 = U/R2 → i2 = 8/2,0 = 4 mA",
+     "porque": "Lei de Ohm em R2. Volt dividido por kΩ dá mA.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as correntes",
-     "conta": "i(R1) = 2 + 4 → i(R1) = 6 mA",
-     "porque": "A corrente que passa por R1 se divide entre R2 e R3.",
+     "conta": "i1 = i2 + i3 → i1 = 4 + 2 = 6 mA",
+     "porque": "A corrente que passa por R1 é a que depois se divide entre R2 e R3.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a tensão em R1 e a da fonte",
-     "conta": "U(R1) = 1,0 kΩ × 6 mA → 6 V; ε = 6 + 8 → ε = 14 V",
-     "porque": "A fonte alimenta R1 em série com o paralelo, então a tensão dela é a soma das duas.",
-     "tipo": "concluir"
+     "conta": "U1 = R1 × i1 → U1 = 1,0 × 6 = 6 V | ε = U1 + U → ε = 6 + 8 = 14 V",
+     "porque": "ε é a tensão da fonte. R1 está em série com o paralelo, então as tensões somam. É a alternativa C.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa C — 14 V.",
@@ -1014,10 +1015,10 @@
    "erradas": {
     "A": "Sai de parar na tensão do paralelo: 4,0 kΩ × 2,0 mA = 8 V. Faltou somar a tensão em R1.",
     "B": "Sai de usar em R1 só a corrente de R2: 1,0 kΩ × 4 mA = 4 V, e 8 + 4 = 12 V. Por R1 passam as duas correntes, 6 mA.",
-    "D": "Não confere: 16 V exigiria 8 V em R1, isto é, 8 mA nele; mas a corrente de R1 é a soma 2 + 4 = 6 mA.",
-    "E": "Não confere: 18 V exigiria 10 V em R1, isto é, 10 mA nele; a corrente de R1 é 6 mA."
+    "D": "Sai de dar a R1 a mesma tensão do paralelo: 8 + 8 = 16 V. R1 está em série, então a tensão dele depende da própria corrente: 1,0 kΩ × 6 mA = 6 V.",
+    "E": "Sai de pôr R2 em série com R1 e usar a corrente total: (1,0 + 2,0) × 6 = 18 V. Por R2 passam só 4 mA; os 6 mA passam apenas por R1."
    },
-   "armadilha": "A corrente dada é só a de R3; por R1 passa a soma das correntes de R2 e R3.",
+   "armadilha": "Usar em R1 só a corrente de R2 leva à B (8 + 4 = 12 V). Por R1 passam as duas correntes, a de R2 e a de R3: 6 mA.",
    "alerta": "",
    "essencial": {
     "pede": "A tensão da fonte sabendo a corrente em R3.",
@@ -1033,20 +1034,16 @@
   ],
   "quadro": [
    {
-    "linha": "U = 4 × 2 = 8 V",
-    "nota": "kΩ × mA = V"
+    "linha": "U = 4,0 × 2,0 = 8 V",
+    "nota": "paralelo"
    },
    {
-    "linha": "i(R2) = 8/2 = 4 mA",
-    "nota": "mesma tensão no paralelo"
+    "linha": "i2 = 8/2,0 = 4 mA",
+    "nota": "corrente em R2"
    },
    {
-    "linha": "i(R1) = 2 + 4 = 6 mA",
-    "nota": "soma das correntes"
-   },
-   {
-    "linha": "U(R1) = 1 × 6 = 6 V",
-    "nota": "queda em R1"
+    "linha": "i1 = 4 + 2 = 6 mA",
+    "nota": "corrente em R1"
    },
    {
     "linha": "ε = 6 + 8 = 14 V",
@@ -1063,6 +1060,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

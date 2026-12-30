@@ -503,7 +503,7 @@
     {
      "faz": "Ligue a diferença às intensidades",
      "conta": "Δβ = 10 × log(I₂/I₁) → 30 = 10 × log(I₂/I₁) → log(I₂/I₁) = 30/10",
-     "porque": "Essa é a definição do decibel: 10 vezes o logaritmo da razão entre as intensidades. I₂/I₁ é quantas vezes a medida supera a aceitável, o que a questão pede.",
+     "porque": "O nível em decibéis é 10 vezes o logaritmo da intensidade comparada com um valor de referência. Ao subtrair dois níveis, a referência some e fica só a razão entre as duas intensidades. I₂/I₁ é quantas vezes a medida supera a aceitável, o que a questão pede.",
      "tipo": "calcular"
     },
     {
@@ -560,6 +560,7 @@
    "lote": "fis-0062"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -599,38 +600,26 @@
    "pista": "Releia o fim da frase: qual das duas tensões da faixa a questão manda usar?",
    "passos": [
     {
-     "faz": "Escolha a tensão pedida",
-     "conta": "faixa 30 V a 3 000 V → máxima: U = 3 000 V",
-     "porque": "O enunciado pede a corrente considerando a diferença de potencial máxima do desfibrilador.",
+     "faz": "Escolha a tensão",
+     "conta": "tensão máxima: U = 3 000 V",
+     "porque": "A tensão vai de 30 a 3 000 V, e a pergunta manda usar a máxima.",
      "tipo": "localizar"
     },
     {
-     "faz": "Aplique a lei de Ohm",
-     "conta": "U = R · i → 3 000 = 50 · i",
-     "porque": "A resistência do tórax é tratada como um resistor de 50 Ω.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Isole a corrente",
-     "conta": "i = 3000/50 → i = 60 A",
-     "porque": "O 50 que multiplica passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "i = 60 A → alternativa C",
-     "porque": "É a corrente que atravessa o corpo com a tensão máxima.",
+     "faz": "Calcule a corrente",
+     "conta": "U = R × i → i = U/R → i = 3 000/50 → i = 60 A",
+     "porque": "É a lei de Ohm: tensão é resistência vezes corrente, e o R que multiplica passa dividindo. R = 50 Ω é a resistência do tórax (enunciado). É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 60 A.",
    "checagem": "Substitua de volta: 50 Ω × 60 A = 3 000 V, a tensão máxima. E com a mínima, 30 V ÷ 50 Ω = 0,6 A, valor que não está entre as alternativas, o que confirma que a pergunta é sobre a máxima.",
    "erradas": {
-    "A": "10 A não confere: 10 A × 50 Ω = 500 V, que não é a tensão máxima de 3 000 V.",
-    "B": "30 A não confere: 30 A × 50 Ω = 1 500 V, metade da tensão máxima.",
-    "D": "90 A não confere: 90 A × 50 Ω = 4 500 V, acima do máximo que o aparelho produz."
+    "A": "10 A não confere: exigiria U = 50 × 10 = 500 V. A pergunta manda usar a tensão máxima, 3 000 V, seis vezes maior.",
+    "B": "Sai de usar a média da faixa: (30 + 3 000)/2 = 1 515 V, e 1 515/50 ≈ 30 A. A pergunta pede a diferença de potencial máxima, 3 000 V.",
+    "D": "90 A não confere: exigiria U = 50 × 90 = 4 500 V, mais do que o aparelho produz. O máximo é 3 000 V, que dá 60 A."
    },
-   "armadilha": "Usar outro valor da faixa de tensões em vez da máxima de 3 000 V que a pergunta pede.",
+   "armadilha": "A tensão vai de 30 a 3 000 V. Quem usa a média, cerca de 1 500 V, acha 30 A e marca B. A pergunta pede a máxima.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente no tórax de 50 Ω com a tensão máxima de 3 000 V do desfibrilador.",
@@ -646,16 +635,12 @@
   ],
   "quadro": [
    {
-    "linha": "U = 3 000 V | R = 50 Ω",
-    "nota": "tensão máxima e resistência do tórax"
+    "linha": "tensão máxima: U = 3 000 V",
+    "nota": "a que a pergunta pede"
    },
    {
-    "linha": "3 000 = 50 · i",
-    "nota": "U = R · i"
-   },
-   {
-    "linha": "i = 3000/50",
-    "nota": "o 50 passa dividindo"
+    "linha": "i = 3 000/50",
+    "nota": "tensão dividida pela resistência"
    },
    {
     "linha": "i = 60 A",
@@ -672,6 +657,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -792,13 +792,13 @@
     {
      "faz": "Ache a parte vertical da força de uma lateral",
      "conta": "cos θ = (12a)/(13a) → cos θ = 12/13 | F_v = kQ²/(13a)² × 12/13 → F_v = (12/13³) × kQ²/a²",
-     "porque": "θ é o ângulo entre a força e a haste; o cosseno é o cateto vertical dividido pela hipotenusa. Só a parte vertical comprime a haste: as horizontais das duas laterais são iguais e opostas e se anulam.",
+     "porque": "θ é o ângulo entre a força e a haste; o cosseno é o cateto vertical dividido pela hipotenusa. A parte da força na direção da haste é a força vezes cos θ. As partes horizontais das duas laterais são iguais e opostas e se anulam.",
      "tipo": "calcular"
     },
     {
      "faz": "Some tudo",
      "conta": "F = F₀ + 2 × F_v → F = (1/12² + 24/13³) × kQ²/a²",
-     "porque": "São duas laterais: 2 × 12 = 24. As três cargas puxam −Q para baixo contra a haste, que fica comprimida com essa força. É a alternativa A.",
+     "porque": "São duas laterais: 2 × 12 = 24. A haste fica embaixo de −Q, apoiada na carga central, que é fixa. As três cargas puxam −Q para baixo e a apertam contra a haste, que fica comprimida com essa força. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -854,6 +854,7 @@
    "lote": "fis-0063"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -897,45 +898,51 @@
    "pista": "Comece pela fonte: com a potência e a tensão dela, ache a resistência que o circuito inteiro oferece.",
    "passos": [
     {
-     "faz": "Ache a corrente e a resistência equivalente",
-     "conta": "i = 22,5/15 → i = 1,5 A; R(eq) = 15/1,5 → R(eq) = 10 Ω",
-     "porque": "A potência da fonte é tensão vezes corrente; a resistência equivalente é tensão sobre corrente.",
+     "faz": "Ache a corrente da fonte",
+     "conta": "P = U × i → i = P/U → i = 22,5/15 = 1,5 A",
+     "porque": "P = U × i dá a potência elétrica. Os 22,5 W e os 15 V da fonte são do enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a resistência do circuito todo",
+     "conta": "R_eq = U/i → R_eq = 15/1,5 = 10 Ω",
+     "porque": "Lei de Ohm no circuito inteiro. R_eq é a resistência equivalente, a do conjunto.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o 4 Ω em série",
-     "conta": "R(paralelo) + 4 = 10 → R(paralelo) = 10 − 4 → 6 Ω",
-     "porque": "O 4 Ω está em série com o conjunto 10 Ω ∥ termistor.",
+     "conta": "R_p + 4 = 10 → R_p = 10 − 4 = 6 Ω",
+     "porque": "O termistor está em paralelo com o 10 Ω; esse par (R_p) está em série com o 4 Ω, e em série as resistências somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o termistor no paralelo",
      "conta": "(10 × R)/(10 + R) = 6 → 10R = 60 + 6R → 4R = 60 → R = 15 Ω",
-     "porque": "O denominador passa multiplicando para o outro lado, e os termos com R se juntam de um lado só.",
+     "porque": "R é a resistência do termistor. Dois em paralelo: produto dividido pela soma. O denominador passa multiplicando o 6, e os termos com R se juntam de um lado.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a reta do gráfico",
-     "conta": "inclinação = (5 − 30)/(100 − 0) → −0,25 Ω/°C → R = 30 − 0,25 × T",
-     "porque": "A resistência cai 25 Ω em 100 °C, de forma linear.",
-     "tipo": "calcular"
+     "conta": "queda por grau = (30 − 5)/100 = 0,25 | R = 30 − 0,25 × T",
+     "porque": "A reta sai de 30 Ω em 0 °C e chega a 5 Ω em 100 °C: perde 0,25 Ω a cada grau.",
+     "tipo": "localizar"
     },
     {
      "faz": "Ache a temperatura",
-     "conta": "15 = 30 − 0,25 × T → 0,25 × T = 15 → T = 15/0,25 → T = 60 °C",
-     "porque": "O 30 passa subtraindo para o lado do 15, e o 0,25 que multiplica T passa dividindo.",
-     "tipo": "concluir"
+     "conta": "15 = 30 − 0,25 × T → 0,25 × T = 30 − 15 → T = 15/0,25 → T = 60 °C",
+     "porque": "O termo com T passa somando para um lado e o 15 subtraindo para o outro; o 0,25 passa dividindo. É a alternativa C.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa C — 60 °C.",
    "checagem": "Substitua de volta: com 60 °C, R = 30 − 0,25 × 60 = 15 Ω; 10 ∥ 15 = 150/25 = 6 Ω; 6 + 4 = 10 Ω; P = 15²/10 = 225/10 = 22,5 W, o valor do enunciado.",
    "erradas": {
-    "A": "Não confere: a 100 °C o termistor vale 5 Ω; 10 ∥ 5 ≈ 3,33 Ω, R(eq) ≈ 7,33 Ω e P = 225/7,33 ≈ 30,7 W, não 22,5 W.",
-    "B": "Não confere: a 80 °C o termistor vale 10 Ω; 10 ∥ 10 = 5 Ω, R(eq) = 9 Ω e P = 225/9 = 25 W, não 22,5 W.",
+    "A": "Não confere: a 100 °C o termistor vale 5 Ω; em paralelo com 10 Ω dá 50/15 ≈ 3,33 Ω; com o 4 Ω, 7,33 Ω, e P = 225/7,33 ≈ 30,7 W. A potência medida é 22,5 W.",
+    "B": "Sai de usar os 10 Ω do circuito todo como se fossem do termistor: 10 = 30 − 0,25 × T dá T = 80 °C. Falta tirar o 4 Ω em série e separar o 10 Ω em paralelo: o termistor tem 15 Ω.",
     "D": "Sai de ler o gráfico ao contrário, com a resistência subindo a partir de 5 Ω: 15 = 5 + 0,25 × T dá T = 40 °C. No gráfico, R começa em 30 Ω e cai.",
-    "E": "Não confere: a 20 °C o termistor vale 25 Ω; 10 ∥ 25 ≈ 7,14 Ω, R(eq) ≈ 11,14 Ω e P ≈ 20,2 W, não 22,5 W."
+    "E": "Não confere: a 20 °C o termistor vale 25 Ω; em paralelo com 10 Ω dá 250/35 ≈ 7,14 Ω; com o 4 Ω, 11,14 Ω, e P = 225/11,14 ≈ 20,2 W. A potência medida é 22,5 W."
    },
-   "armadilha": "A reta do gráfico não vai a zero: ela cai de 30 Ω para 5 Ω, então a inclinação é 25/100 = 0,25 Ω por grau.",
+   "armadilha": "Usar os 10 Ω do circuito todo como resistência do termistor leva à B (80 °C). Tire antes o 4 Ω em série e o 10 Ω em paralelo.",
    "alerta": "",
    "essencial": {
     "pede": "A temperatura do cômodo a partir da potência da fonte e do gráfico do termistor.",
@@ -955,20 +962,28 @@
     "nota": "corrente da fonte"
    },
    {
-    "linha": "R(eq) = 15/1,5 = 10 Ω",
-    "nota": "resistência equivalente"
+    "linha": "R_eq = 15/1,5 = 10 Ω",
+    "nota": "circuito todo"
    },
    {
-    "linha": "R(paralelo) = 10 − 4 = 6 Ω",
+    "linha": "R_p = 10 − 4 = 6 Ω",
     "nota": "tira o 4 Ω em série"
    },
    {
-    "linha": "(10 × R)/(10 + R) = 6 → R = 15 Ω",
-    "nota": "isola o termistor"
+    "linha": "(10 × R)/(10 + R) = 6",
+    "nota": "termistor em paralelo com 10 Ω"
    },
    {
-    "linha": "15 = 30 − 0,25 × T → T = 60 °C",
-    "nota": "lê no gráfico"
+    "linha": "R = 15 Ω",
+    "nota": "termistor"
+   },
+   {
+    "linha": "15 = 30 − 0,25 × T",
+    "nota": "reta do gráfico"
+   },
+   {
+    "linha": "T = 60 °C",
+    "nota": "temperatura"
    }
   ],
   "visual": null,
@@ -981,7 +996,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P61e4b23d": {
   "n": "24",

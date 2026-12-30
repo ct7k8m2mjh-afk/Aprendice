@@ -785,33 +785,39 @@
    "pista": "Quais resistores ligam os mesmos dois nós?",
    "passos": [
     {
-     "faz": "Paralelo",
-     "conta": "R₂ ∥ R₃ = 100/2 = 50 kΩ",
-     "porque": "Mesmos nós.",
+     "faz": "Leia a ligação na foto",
+     "conta": "R₂ e R₃: em paralelo | R₁: em série com esse par",
+     "porque": "Os furos dentro de um retângulo amarelo são um ponto só. R₂ e R₃ ligam os mesmos dois retângulos: paralelo. R₁ liga o do meio ao do cabo vermelho: toda a corrente passa por ele.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule o par em paralelo",
+     "conta": "R₂₃ = 100/2 = 50 kΩ",
+     "porque": "Dois resistores iguais em paralelo valem metade de um. Os 100 kΩ vêm do enunciado (k quer dizer mil).",
      "tipo": "calcular"
     },
     {
-     "faz": "Série",
-     "conta": "R_eq = 150 + 50 = 200 kΩ",
-     "porque": "R₁ em série.",
+     "faz": "Some com R₁",
+     "conta": "R_eq = R₁ + R₂₃ → R_eq = 150 + 50 = 200 kΩ",
+     "porque": "Em série, as resistências somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Corrente",
-     "conta": "i = 5/(200 × 10³) = 25 × 10⁻⁶ A = 25,0 µA",
-     "porque": "É a alternativa C.",
+     "faz": "Calcule a corrente",
+     "conta": "i = U/R_eq → i = 5/(200 × 10³) → i = 25 × 10⁻⁶ A → i = 25,0 µA",
+     "porque": "Corrente é tensão (5 V da fonte) dividida pela resistência total. µ quer dizer milionésimo, 10⁻⁶. É essa corrente que passa por R₁: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 25,0 µA.",
    "checagem": "Pelas tensões: com 25 µA, R₁ fica com 150 × 10³ × 25 × 10⁻⁶ = 3,75 V, e o par com 50 × 10³ × 25 × 10⁻⁶ = 1,25 V; soma 5 V.",
    "erradas": {
-    "A": "Sai de dar a corrente em R₂ (ou R₃): o total de 25 µA se divide igualmente, 12,5 µA em cada.",
+    "A": "Quem marca A dá a corrente de R₂ ou de R₃: os 25 µA se dividem igualmente, 12,5 µA em cada um. R₁ fica antes da divisão e recebe os 25 µA inteiros.",
     "B": "Sai de pôr os três em série: 5/(350 × 10³) ≈ 14,3 µA.",
-    "D": "Não confere: 37,5 µA exigiria R_eq ≈ 133 kΩ, que não sai da associação.",
+    "D": "Quem marca D soma a corrente total com a de um dos ramos: 25,0 + 12,5 = 37,5 µA. Os 12,5 µA de R₂ já fazem parte dos 25 µA que passam por R₁.",
     "E": "Sai de ignorar R₁ e ligar a fonte só a um resistor de 100 kΩ: 5/(100 × 10³) = 50 µA."
    },
-   "armadilha": "Ligar os três resistores em série.",
+   "armadilha": "Ligar os três em série dá 5/(350 × 10³) ≈ 14,3 × 10⁻⁶ A e leva à alternativa B. Na foto, R₂ e R₃ dividem os mesmos dois retângulos: estão em paralelo.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente no resistor R₁.",
@@ -827,16 +833,20 @@
   ],
   "quadro": [
    {
-    "linha": "R₂ ∥ R₃ = 50 kΩ",
-    "nota": "paralelo"
+    "linha": "R₂ e R₃: em paralelo",
+    "nota": "mesmos dois retângulos"
    },
    {
-    "linha": "R_eq = 200 kΩ",
-    "nota": "série"
+    "linha": "R₂₃ = 100/2 = 50 kΩ",
+    "nota": "metade de 100 kΩ"
    },
    {
-    "linha": "i = 5/200000 = 25 µA",
-    "nota": "C"
+    "linha": "R_eq = 150 + 50 = 200 kΩ",
+    "nota": "com R₁ em série"
+   },
+   {
+    "linha": "i = 25,0 µA",
+    "nota": "corrente em R₁"
    }
   ],
   "visual": null,
@@ -849,7 +859,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P649ea70d": {
   "n": "24",
@@ -1269,39 +1282,45 @@
    "pista": "Compare os números do texto (2) com as cores do mapa e converta nanotesla em tesla antes de julgar a alternativa A.",
    "passos": [
     {
-     "faz": "Localize os valores no texto",
-     "conta": "\"66 mil nT nos polos e 22 mil nT sobre uma faixa do hemisfério Sul que vai da África à América do Sul\"",
-     "porque": "O texto já diz onde o campo é mais forte e onde é mais fraco; o mapa confirma, com azul-escuro sobre o Brasil.",
+     "faz": "Ache os valores no texto (2)",
+     "conta": "polos: 66 000 nT | África à América do Sul: 22 000 nT",
+     "porque": "nT é nanotesla, unidade de campo magnético: nano vale 10⁻⁹. O campo é três vezes maior nos polos. No mapa, o azul-escuro (campo fraco) cobre o Brasil.",
      "tipo": "localizar"
     },
     {
-     "faz": "Teste A pela conversão",
-     "conta": "Equador: de cerca de 25 000 nT (Brasil) a cerca de 40 000 nT → variação ~ 15 000 nT = 1,5 × 10⁻⁵ T > 10⁻⁶ T",
-     "porque": "Ao longo do Equador o mapa passa do azul-escuro ao verde; a variação é dezenas de vezes maior que 10⁻⁶ T = 1 000 nT.",
+     "faz": "Teste a A",
+     "conta": "10⁻⁶ T = 1000 × 10⁻⁹ T → 10⁻⁶ T = 1000 nT | variação ≈ 40 000 − 25 000 → variação ≈ 15 000 nT",
+     "porque": "A alternativa diz que a variação no Equador é menor que 10⁻⁶ T. Compare as cores do Equador com a escala sob o mapa: azul-escuro no Brasil, cerca de 25 000 nT; verde no lado oposto, cerca de 40 000 nT. Varia muito mais que 1000 nT: falsa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Descarte B, C e E",
-     "conta": "B: cores mudam ao longo de Greenwich | C: mapa não uniforme | E: carga parada não gera campo magnético",
-     "porque": "O mapa muda de cor do polo ao Equador em qualquer meridiano; o campo varia de ponto a ponto; e o texto (1) atribui o campo ao \"movimento do ferro líquido\".",
+     "faz": "Teste B e C",
+     "conta": "as cores mudam de um lugar para outro",
+     "porque": "No meridiano de Greenwich (linha que vai de um polo ao outro, passando pela Inglaterra), há vermelho, amarelo e azul: o valor não é constante. E campo uniforme teria uma cor só. As duas são falsas.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conclua",
-     "conta": "polos: 66 000 nT | Brasil: 22 000 nT → D",
-     "porque": "D diz exatamente o que o texto e o mapa mostram: campo maior nos polos e bem menor sobre o Brasil e arredores.",
+     "faz": "Teste a E",
+     "conta": "\"resultado do movimento do ferro líquido\"",
+     "porque": "O texto (1) fala em movimento. Cargas paradas (distribuição estática) não criam campo magnético. Falsa.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Confira a D",
+     "conta": "polos: campo maior | Brasil: campo menor",
+     "porque": "É o que o texto (2) e o mapa mostram. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — o campo magnético terrestre é mais intenso nas regiões polares e consideravelmente menos intenso sobre o Brasil e arredores.",
-   "checagem": "Pela razão dos valores do texto: 66 000 ÷ 22 000 = 3, ou seja, nos polos o campo é três vezes mais intenso que na faixa sobre o Brasil, o que confirma o \"consideravelmente menor\" de D.",
+   "checagem": "66 000/22 000 = 3: nos polos, o campo é três vezes mais intenso que na faixa sobre o Brasil, o que confirma o \"consideravelmente menor\" da D.",
    "erradas": {
-    "A": "Quem marca A não converte as unidades: 10^-6 T é só 1 000 nT (nanotesla). No mapa, o Equador vai de cerca de 25 000 a 40 000 nT. A variação, 1,5 × 10^-5 T, é bem maior.",
+    "A": "Quem marca A não converte as unidades: 10⁻⁶ T são só 1000 nT (nanotesla). No mapa, o Equador vai de cerca de 25 000 a 40 000 nT. A variação, 1,5 × 10⁻⁵ T, é bem maior.",
     "B": "Quem marca B ignora a escala de cores do mapa. Ao longo do meridiano de Greenwich as cores mudam, do vermelho perto do polo norte ao azul e ao verde no hemisfério Sul: o módulo varia.",
     "C": "Quem marca C trata a Terra como um dipolo ideal e uniforme. O mapa mostra de 20 000 a 60 000 nT conforme o lugar, e nem o campo de um dipolo é uniforme: é mais intenso nos polos.",
-    "E": "Carga parada gera só campo elétrico; o texto (1) atribui o campo ao \"movimento do ferro líquido\", ou seja, a cargas em movimento."
+    "E": "Quem marca E lê \"ferro sólido\" no núcleo interno e põe ali cargas paradas. Carga parada não cria campo magnético. O texto (1) diz que o campo vem do movimento do ferro líquido."
    },
-   "armadilha": "Julgar a alternativa A sem converter: 10⁻⁶ T parece pequeno, mas é só 1 000 nT, muito menos que a variação vista no mapa.",
+   "armadilha": "Achar que 10⁻⁶ T é muito e aceitar a A sem converter. São só 1000 nT, e no Equador o mapa mostra uma variação de cerca de 15 000 nT.",
    "alerta": "",
    "essencial": {
     "pede": "Qual afirmação sobre o campo magnético terrestre é compatível com os textos e o mapa.",
@@ -1317,20 +1336,28 @@
   ],
   "quadro": [
    {
-    "linha": "polos: 66 000 nT | Brasil: 22 000 nT",
-    "nota": "valores do texto (2)"
+    "linha": "polos: 66 000 nT",
+    "nota": "texto (2)"
    },
    {
-    "linha": "66 000/22 000 = 3",
-    "nota": "nos polos, três vezes mais intenso"
+    "linha": "África à América do Sul: 22 000 nT",
+    "nota": "texto (2)"
    },
    {
-    "linha": "10⁻⁶ T = 1 000 nT",
-    "nota": "conversão para testar A"
+    "linha": "10⁻⁶ T = 1000 nT",
+    "nota": "limite dado na A"
    },
    {
-    "linha": "Equador: ~ 15 000 nT = 1,5 × 10⁻⁵ T > 10⁻⁶ T",
-    "nota": "A é falsa"
+    "linha": "variação ≈ 15 000 nT",
+    "nota": "no Equador, pelo mapa: A falsa"
+   },
+   {
+    "linha": "polos: campo maior",
+    "nota": "conclusão"
+   },
+   {
+    "linha": "Brasil: campo menor",
+    "nota": "conclusão"
    }
   ],
   "visual": null,
@@ -1343,6 +1370,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

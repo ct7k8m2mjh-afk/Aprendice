@@ -207,44 +207,38 @@
    "passos": [
     {
      "faz": "Leia os dois gráficos",
-     "conta": "I: 2 A de 0 a 3 h, cai linearmente até 0 em 5 h | V: 6 V de 0 a 5 h",
-     "porque": "A tensão é constante, então só a corrente muda ao longo da carga.",
+     "conta": "corrente: 2 A de 0 a 3 h | corrente: de 2 A até 0, de 3 h a 5 h | tensão: 6 V o tempo todo",
+     "porque": "A tensão não muda, então basta juntar a corrente ao longo do tempo.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a carga pela área sob I × t",
-     "conta": "Q = 2 × 3 + (2 × 2)/2 → Q = 6 + 2 → Q = 8 A·h",
-     "porque": "Retângulo de 3 h por 2 A mais o triângulo de base 2 h e altura 2 A.",
+     "faz": "Calcule a carga pela área",
+     "conta": "Q = I × Δt | Q = 2 × 3 + (2 × 2)/2 → Q = 6 + 2 → Q = 8 Ah",
+     "porque": "A carga Q é corrente vezes tempo: no gráfico, a área embaixo da linha. Até 3 h há um retângulo (2 A por 3 h); de 3 h a 5 h, um triângulo de base 2 h e altura 2 A (base vezes altura, dividido por 2). A unidade é o ampère-hora (Ah).",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pela tensão",
-     "conta": "E = 6 V × 8 A·h → E = 48 Wh",
-     "porque": "Com V constante, a energia é V vezes a carga; volt vezes ampère-hora dá watt-hora.",
+     "conta": "E = V × Q | E = 6 × 8 = 48 Wh",
+     "porque": "Energia é tensão vezes corrente vezes tempo, ou seja, tensão vezes carga. Volt vezes ampère dá watt; vezes hora, watt-hora (Wh).",
      "tipo": "calcular"
     },
     {
      "faz": "Converta para kJ",
-     "conta": "E = 48 × 3,6 kJ → E = 172,8 kJ",
-     "porque": "1 Wh = 1 W × 3 600 s = 3 600 J = 3,6 kJ.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "172,8 kJ",
-     "porque": "É a energia fornecida pelo carregador em 5 h: alternativa B.",
+     "conta": "1 Wh = 3 600 J = 3,6 kJ | E = 48 × 3,6 → E = 172,8 kJ",
+     "porque": "Watt é joule por segundo e 1 h tem 3 600 s. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 172,8 kJ.",
    "checagem": "Por limites: se a corrente ficasse em 2 A as 5 h, seriam 6 × 2 × 5 = 60 Wh = 216 kJ (teto); só as 3 primeiras horas dão 6 × 2 × 3 = 36 Wh = 129,6 kJ (piso). A resposta tem de ficar entre 129,6 e 216 kJ, e só 172,8 kJ está nesse intervalo.",
    "erradas": {
-    "A": "Não confere: 345,6 kJ passa do teto de 216 kJ, que seria a energia com 2 A durante as 5 h inteiras (6 × 2 × 5 = 60 Wh).",
+    "A": "Sai de esquecer a divisão por 2 na área do trapézio: (5 + 3) × 2 = 16 Ah, e 6 × 16 = 96 Wh = 345,6 kJ. Nem com 2 A nas 5 h inteiras daria tanto: 6 × 2 × 5 = 60 Wh = 216 kJ.",
     "C": "Sai de contar só o retângulo das 3 primeiras horas: 6 × 2 × 3 = 36 Wh = 129,6 kJ. Faltou o triângulo de 3 h a 5 h, em que ainda passa corrente.",
-    "D": "Não confere: 86,4 kJ é menos que só as 3 primeiras horas já dão (129,6 kJ), e a energia total não pode ser menor que a de uma parte.",
-    "E": "Não confere: 36,0 kJ é menos que o piso de 129,6 kJ das 3 primeiras horas. 36 é o valor em Wh dessas 3 horas, não em kJ."
+    "D": "Quem marca D conta só o trecho de 3 h a 5 h, e como retângulo: 6 × 2 × 2 = 24 Wh = 86,4 kJ. Falta o começo, de 0 a 3 h, e o trecho final é um triângulo.",
+    "E": "Quem marca E conta só as 3 primeiras horas, 6 × 2 × 3 = 36, e lê o valor como kJ. Ele está em Wh: falta multiplicar por 3,6. Falta também o triângulo de 3 h a 5 h."
    },
-   "armadilha": "A corrente não fica em 2 A o tempo todo: de 3 h a 5 h ela cai até zero, e essa parte entra como triângulo (metade de base × altura), não como retângulo nem como zero.",
+   "armadilha": "Parar nas 3 primeiras horas dá 6 × 2 × 3 = 36 Wh = 129,6 kJ e leva à C. De 3 h a 5 h a corrente cai, mas ainda entra energia: falta o triângulo.",
    "alerta": "",
    "essencial": {
     "pede": "A energia, em kJ, que o carregador fornece em 5 h com V = 6 V constante e a corrente do gráfico.",
@@ -260,19 +254,27 @@
   ],
   "quadro": [
    {
-    "linha": "Q = 2 × 3 + (2 × 2)/2",
-    "nota": "área sob I × t: retângulo + triângulo"
+    "linha": "Q = I × Δt",
+    "nota": "carga é a área do gráfico"
    },
    {
-    "linha": "Q = 6 + 2 = 8 A·h",
-    "nota": "carga entregue em 5 h"
+    "linha": "Q = 2 × 3 + (2 × 2)/2",
+    "nota": "retângulo mais triângulo"
+   },
+   {
+    "linha": "Q = 8 Ah",
+    "nota": "carga em 5 h"
+   },
+   {
+    "linha": "E = V × Q",
+    "nota": "tensão vezes carga"
    },
    {
     "linha": "E = 6 × 8 = 48 Wh",
-    "nota": "V constante: E = V × Q"
+    "nota": "tensão constante"
    },
    {
-    "linha": "E = 48 × 3,6 = 172,8 kJ",
+    "linha": "E = 172,8 kJ",
     "nota": "1 Wh = 3,6 kJ"
    }
   ],
@@ -312,7 +314,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7ee5ebb6": {
   "n": "25",
@@ -1750,7 +1755,7 @@
     {
      "faz": "Olhe os pontos 1 e 2",
      "conta": "f1 ≥ f2 ≥ f_f",
-     "porque": "A fonte sobe indo para o lado do observador: aproxima-se. Em 1, toda a velocidade horizontal aponta para ele. Em 2, a linha até ele já está inclinada, só parte dela aponta para ele, e a subida ainda afasta: a aproximação é menor.",
+     "porque": "A fonte anda para o lado do observador: aproxima-se nos dois pontos. Em 1, toda a velocidade horizontal aponta para ele. Em 2, só uma parte aponta, e a velocidade de subida leva a fonte um pouco para longe. Ela ainda se aproxima, mas mais devagar: f2 fica entre f1 e f_f.",
      "tipo": "comparar"
     },
     {
@@ -1822,6 +1827,7 @@
    "lote": "fis-0075"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -1993,7 +1999,7 @@
     {
      "faz": "Imponha campo zero na superfície",
      "conta": "em r = R: A × cos(3π/2) + (2 − R)²/R − 1 = 0 → (2 − R)²/R − 1 = 0",
-     "porque": "Fora da esfera o campo é zero. A carga está espalhada pelo volume, sem camada na superfície, e por isso o campo não dá salto: em r = R ele também é zero. Trocando r por R, o ângulo fica 3π/2, cujo cosseno é 0, e o A some.",
+     "porque": "Fora da esfera o campo é zero. A carga está espalhada pelo volume, sem camada na superfície, e por isso o campo não dá salto: em r = R ele também é zero. Trocando r por R, o ângulo fica 3π/2 = 270°, o ponto mais baixo do círculo trigonométrico, de cosseno 0: o A some.",
      "tipo": "calcular"
     },
     {
@@ -2075,6 +2081,7 @@
    "lote": "fis-0076"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

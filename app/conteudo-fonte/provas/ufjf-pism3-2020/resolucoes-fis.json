@@ -262,7 +262,7 @@
     {
      "faz": "Ligue o caso certo à alternativa",
      "conta": "bastões positivos: Sérgio ganhou",
-     "porque": "Só nos casos de mesmo sinal dá para afirmar quem venceu, e com os dois positivos o vencedor é Sérgio.",
+     "porque": "Só nos casos de mesmo sinal dá para afirmar quem venceu, e com os dois positivos o vencedor é Sérgio: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -326,6 +326,7 @@
    "lote": "fis-0063"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -363,39 +364,39 @@
    "pista": "Primeiro descubra quanto ficou o trecho depois que o técnico pôs o capacitor de 20 µF em paralelo.",
    "passos": [
     {
-     "faz": "Some o capacitor posto em paralelo",
-     "conta": "C_p = 100 + 20 → C_p = 120 µF",
-     "porque": "Em paralelo as capacitâncias se somam: o erro levou o trecho de 100 µF para 120 µF.",
+     "faz": "Some o capacitor do técnico",
+     "conta": "Cp = 100 + 20 → Cp = 120 µF",
+     "porque": "O enunciado diz que ele foi ligado em paralelo ao trecho de 100 µF. Em paralelo, as capacitâncias se somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a série com o capacitor novo",
-     "conta": "1/20 = 1/120 + 1/Cx",
-     "porque": "O conjunto final, de 20 µF, é o trecho de 120 µF em série com Cx; em série somam-se os inversos.",
+     "conta": "1/C = 1/(Cp) + 1/(Cx) → 1/20 = 1/120 + 1/(Cx)",
+     "porque": "Em série somam-se os inversos. O conjunto tem de valer C = 20 µF (enunciado); Cx é o capacitor que falta achar.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole 1/Cx",
-     "conta": "1/Cx = 1/20 − 1/120 → 1/Cx = 6/120 − 1/120 → 1/Cx = 5/120",
-     "porque": "O 1/120 passa para o outro lado subtraindo; o denominador comum de 20 e 120 é 120.",
+     "faz": "Isole 1/(Cx)",
+     "conta": "1/(Cx) = 1/20 − 1/120 → 1/(Cx) = 6/120 − 1/120 → 1/(Cx) = 5/120",
+     "porque": "O 1/120 passa para o outro lado subtraindo. Para subtrair, use o mesmo denominador: 1/20 = 6/120.",
      "tipo": "calcular"
     },
     {
-     "faz": "Inverta e conclua",
+     "faz": "Inverta a fração",
      "conta": "Cx = 120/5 → Cx = 24 µF",
-     "porque": "Basta inverter a fração. É a alternativa C.",
+     "porque": "Se 1/(Cx) é 5/120, Cx é 120/5. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 24 µF.",
    "checagem": "Use a regra (C₁·C₂)/(C₁ + C₂), que vale para dois capacitores em série: (120 · 24)/(120 + 24) = 2880/144 = 20 µF. Fecha com o valor desejado.",
    "erradas": {
-    "A": "Não confere: 120 µF em série com 26 µF dá (120 · 26)/146 ≈ 21,4 µF, acima dos 20 µF desejados.",
-    "B": "Repete o valor desejado, 20 µF, mas em série com 120 µF ele dá (120 · 20)/140 ≈ 17,1 µF, abaixo do que se quer.",
-    "D": "Não confere: 120 µF em série com 14 µF dá (120 · 14)/134 ≈ 12,5 µF.",
-    "E": "Não confere: 120 µF em série com 12 µF dá (120 · 12)/132 ≈ 10,9 µF."
+    "A": "26 µF não confere: em série com 120 µF dá 21,4 µF. Chega perto quem esquece o capacitor do técnico e usa 100 µF: 1/20 − 1/100 = 4/100, e Cx = 25 µF.",
+    "B": "Quem marca B repete o valor desejado, 20 µF. Mas em série com 120 µF ele dá (120 × 20)/(120 + 20) ≈ 17,1 µF, abaixo do que se quer.",
+    "D": "14 µF não confere: em série, o conjunto é sempre menor que cada capacitor. Com 14 µF, ele ficaria em 12,5 µF e nunca chegaria aos 20 µF. O novo tem de ter mais de 20 µF.",
+    "E": "12 µF não confere: em série, o conjunto é sempre menor que cada capacitor. Com 12 µF, ele ficaria em 10,9 µF. O engano comum é achar que em série as capacitâncias se somam."
    },
-   "armadilha": "Esquecer que o trecho já não é 100 µF: com o capacitor do técnico em paralelo ele virou 120 µF, e é esse valor que entra na série.",
+   "armadilha": "Colocar um capacitor de 20 µF porque se quer 20 µF, a alternativa B. Em série o conjunto fica menor que cada um: daria 17,1 µF.",
    "alerta": "No caderno da prova, a questão aparece como Questão 02 do 2º dia.",
    "essencial": {
     "pede": "O capacitor a ligar em série para que o trecho, que ficou com 120 µF, volte a 20 µF.",
@@ -411,20 +412,20 @@
   ],
   "quadro": [
    {
-    "linha": "C_p = 100 + 20 = 120 µF",
-    "nota": "paralelo soma"
+    "linha": "Cp = 120 µF",
+    "nota": "trecho com o capacitor do técnico"
    },
    {
-    "linha": "1/20 = 1/120 + 1/Cx",
-    "nota": "série: inversos"
+    "linha": "1/20 = 1/120 + 1/(Cx)",
+    "nota": "série com o novo"
    },
    {
-    "linha": "1/Cx = 6/120 − 1/120 = 5/120",
-    "nota": "1/120 passa subtraindo"
+    "linha": "1/(Cx) = 5/120",
+    "nota": "1/(Cx) isolado"
    },
    {
-    "linha": "Cx = 120/5 = 24 µF",
-    "nota": "inverte a fração"
+    "linha": "Cx = 24 µF",
+    "nota": "fração invertida"
    }
   ],
   "visual": null,
@@ -442,7 +443,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1e319823": {
   "n": "24",

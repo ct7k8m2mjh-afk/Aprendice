@@ -943,7 +943,7 @@
     {
      "faz": "Escreva as forças no objeto",
      "conta": "força resultante = m × a | q × E − m × g = m × a",
-     "porque": "A segunda lei de Newton diz que a resultante das forças é a massa vezes a aceleração. Sobre o objeto agem a força elétrica, q × E (carga vezes campo), para cima, e o peso, m × g, para baixo. Como a aceleração é para cima, a elétrica vence.",
+     "porque": "A segunda lei de Newton diz que a resultante das forças é a massa vezes a aceleração. Sobre o objeto agem a força elétrica, q × E (carga vezes campo), para cima, e o peso, m × g, para baixo; g é a aceleração da gravidade. A aceleração é para cima: a elétrica vence.",
      "tipo": "calcular"
     },
     {
@@ -955,7 +955,7 @@
     {
      "faz": "Substitua os valores",
      "conta": "q = 10⁻⁴ × (10 + 0,2)/200 → q = 1,02 × 10⁻³/200 → q = 5,1 × 10⁻⁶ C → q = 5,1 µC",
-     "porque": "a = 0,2 m/s² e E = 200 N/C vêm do enunciado. A prova não dá g; use 10 m/s², o valor usual. O µ (micro) é 10⁻⁶. É a alternativa D.",
+     "porque": "a = 0,2 m/s² e E = 200 N/C vêm do enunciado. A prova não dá o valor de g: use 10 m/s², a gravidade da Terra arredondada. O µ (micro) é 10⁻⁶. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1007,6 +1007,7 @@
    "lote": "fis-0035"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -1039,33 +1040,39 @@
    "pista": "Quais resistores ficam em lados opostos do losango?",
    "passos": [
     {
-     "faz": "Opostos",
-     "conta": "R₁ (cima, esquerda) ↔ R_x (baixo, direita) ; R₂ ↔ R₃",
-     "porque": "Figura.",
+     "faz": "Use a leitura zero",
+     "conta": "tensão entre A e B = 0 | tensão em R₁ = tensão em R₃ | tensão em R₂ = tensão em R_x",
+     "porque": "A e B estão no mesmo potencial. Então, do topo até A cai o mesmo que do topo até B, e de A até a base cai o mesmo que de B até a base.",
      "tipo": "localizar"
     },
     {
-     "faz": "Equilíbrio",
-     "conta": "R₁ × R_x = R₂ × R₃",
-     "porque": "Ponte de Wheatstone.",
+     "faz": "Escreva as tensões",
+     "conta": "R₁ × i₁ = R₃ × i₃ | R₂ × i₁ = R_x × i₃",
+     "porque": "Tensão é resistência vezes corrente. Não passa corrente de A para B: a mesma i₁ passa por R₁ e R₂, e a mesma i₃, por R₃ e R_x.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Divida uma igualdade pela outra",
+     "conta": "(R₂ × i₁)/(R₁ × i₁) = (R_x × i₃)/(R₃ × i₃)",
+     "porque": "Divida a segunda pela primeira: i₁ cancela com i₁ e i₃ com i₃. Por isso a questão não precisa dar corrente nenhuma.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole R_x",
-     "conta": "R_x = R₂ × R₃/R₁",
-     "porque": "É a alternativa C.",
+     "conta": "R₂/R₁ = R_x/R₃ → R₁ × R_x = R₂ × R₃ → R_x = (R₂ × R₃)/R₁",
+     "porque": "Sobram só as resistências. Multiplicando em cruz, ficam iguais os produtos dos resistores opostos da ponte. O R₁ que multiplica passa dividindo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — R_x = R₂R₃/R₁.",
    "checagem": "Pela divisão de tensão: o potencial de A depende de R₁/(R₁ + R₂) e o de B de R₃/(R₃ + R_x). Iguais quando R₁/R₂ = R₃/R_x, o que dá a mesma fórmula.",
    "erradas": {
-    "A": "Quem marca A acha que tensão nula entre A e B exige os dois resistores de baixo iguais, e faz Rx = R2. O equilíbrio exige R1 × Rx = R2 × R3; Rx = R2 só se R1 = R3.",
+    "A": "Quem marca A acha que tensão nula entre A e B exige os dois resistores de baixo iguais e faz R_x = R₂. O equilíbrio exige R₁ × R_x = R₂ × R₃; R_x = R₂ só se R₁ = R₃.",
     "B": "Sai de multiplicar resistores do mesmo lado (R₁ e R₂) em vez dos opostos.",
     "D": "Sai de trocar os pares: R₁R₃/R₂ corresponde a R₂R_x = R₁R₃, que não é a condição desta ponte.",
-    "E": "Quem marca E lembra que a ponte relaciona resistores opostos, mas iguala Rx ao seu oposto, R1. Os opostos entram em produtos: R1 × Rx = R2 × R3."
+    "E": "Quem marca E lembra que a ponte relaciona resistores opostos, mas iguala R_x ao seu oposto, R₁. Os opostos entram em produtos: R₁ × R_x = R₂ × R₃."
    },
-   "armadilha": "Multiplicar resistores adjacentes em vez de opostos.",
+   "armadilha": "Multiplicar resistores do mesmo lado, R₁ × R₂, leva à alternativa B. No equilíbrio são iguais os produtos dos opostos: R₁ × R_x = R₂ × R₃.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de R_x com a ponte equilibrada.",
@@ -1081,12 +1088,20 @@
   ],
   "quadro": [
    {
-    "linha": "R₁ × R_x = R₂ × R₃",
-    "nota": "equilíbrio"
+    "linha": "R₁ × i₁ = R₃ × i₃",
+    "nota": "de cima até A e até B"
    },
    {
-    "linha": "R_x = R₂R₃/R₁",
-    "nota": "C"
+    "linha": "R₂ × i₁ = R_x × i₃",
+    "nota": "de A e de B até embaixo"
+   },
+   {
+    "linha": "R₁ × R_x = R₂ × R₃",
+    "nota": "as correntes cancelam"
+   },
+   {
+    "linha": "R_x = (R₂ × R₃)/R₁",
+    "nota": "R₁ passa dividindo"
    }
   ],
   "visual": null,
@@ -1099,7 +1114,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0796eb20": {
   "n": "59",
@@ -1132,33 +1150,33 @@
    "pista": "Em qual campo cada componente guarda energia: elétrico ou magnético?",
    "passos": [
     {
-     "faz": "Afirmativa I",
-     "conta": "indutor → campo magnético",
-     "porque": "Falsa: não é energia eletrostática.",
+     "faz": "Teste o que se diz do indutor",
+     "conta": "I: indutor com energia eletrostática: falsa",
+     "porque": "O indutor é uma bobina de fio. A corrente que passa nele cria um campo magnético, e é aí que a energia fica guardada. Energia eletrostática é a de cargas paradas.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Afirmativas II e III",
-     "conta": "efeito Joule · U = R·i",
-     "porque": "Verdadeiras: o resistor aquece e provoca queda de tensão.",
+     "faz": "Teste o que se diz da resistência",
+     "conta": "II: resistência aquece: verdadeira | III: resistência altera a ddp: verdadeira",
+     "porque": "A corrente aquece a resistência (efeito Joule). E, pela lei de Ohm, U = R × i: ao passar por ela, a corrente i encontra uma queda de tensão U, que muda a ddp (diferença de potencial) daquela parte do circuito.",
      "tipo": "comparar"
     },
     {
-     "faz": "Afirmativa IV",
-     "conta": "capacitor → campo elétrico",
-     "porque": "Falsa: não é campo magnético.",
+     "faz": "Teste o que se diz do capacitor",
+     "conta": "IV: capacitor com campo magnético: falsa",
+     "porque": "O capacitor guarda cargas +Q e −Q em duas placas. Entre elas há um campo elétrico, e é nele que fica a energia.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Afirmativa V",
-     "conta": "energia no indutor = trabalho para estabelecer a corrente",
-     "porque": "Verdadeira.",
+     "faz": "Teste a energia do indutor",
+     "conta": "V: energia do indutor = trabalho para criar a corrente: verdadeira",
+     "porque": "O indutor se opõe ao aumento da corrente. A fonte realiza trabalho para vencer essa oposição, e esse trabalho fica guardado como energia.",
      "tipo": "comparar"
     },
     {
-     "faz": "Conclua",
-     "conta": "II, III e V",
-     "porque": "Alternativa A.",
+     "faz": "Junte as verdadeiras",
+     "conta": "verdadeiras: II, III e V",
+     "porque": "É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1170,7 +1188,7 @@
     "D": "Quem marca D troca os campos dos dois componentes: põe o indutor com energia eletrostática (I) e o capacitor com campo magnético (IV). É o contrário: capacitor, campo elétrico; indutor, campo magnético.",
     "E": "Quem marca E aceita IV, dando ao capacitor um campo magnético, e descarta II. O capacitor guarda energia no campo elétrico entre as placas, e o resistor converte energia elétrica em calor (efeito Joule)."
    },
-   "armadilha": "Trocar os campos: capacitor guarda energia no campo elétrico; indutor, no campo magnético.",
+   "armadilha": "Trocar os campos do indutor e do capacitor: quem troca aceita I e IV e marca D. Capacitor guarda energia no campo elétrico; indutor, no campo magnético.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas são verdadeiras.",
@@ -1190,16 +1208,24 @@
   ],
   "quadro": [
    {
-    "linha": "I: F · II: V · III: V",
-    "nota": "indutor magnético; resistor"
+    "linha": "I: indutor com energia eletrostática: falsa",
+    "nota": "a energia dele é magnética"
    },
    {
-    "linha": "IV: F · V: V",
-    "nota": "capacitor elétrico; indutor"
+    "linha": "II: resistência aquece: verdadeira",
+    "nota": "efeito Joule"
    },
    {
-    "linha": "Resposta: A",
-    "nota": "II, III e V"
+    "linha": "III: resistência altera a ddp: verdadeira",
+    "nota": "U = R × i"
+   },
+   {
+    "linha": "IV: capacitor com campo magnético: falsa",
+    "nota": "o campo dele é elétrico"
+   },
+   {
+    "linha": "verdadeiras: II, III e V",
+    "nota": "conclusão"
    }
   ],
   "visual": null,
@@ -1212,7 +1238,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P06a95d54": {
   "n": "52",

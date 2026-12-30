@@ -153,33 +153,33 @@
    "passos": [
     {
      "faz": "Ache a resistência de cada pedaço",
-     "conta": "(36 Ω)/4 = 9 Ω",
-     "porque": "Fio homogêneo cortado em quatro partes iguais: cada parte tem um quarto do comprimento, logo um quarto da resistência.",
+     "conta": "R = 36/4 = 9 Ω",
+     "porque": "Em um fio homogêneo, a resistência é proporcional ao comprimento: um quarto do fio tem um quarto dos 36 Ω.",
      "tipo": "calcular"
     },
     {
      "faz": "Reduza o trecho entre C e B",
-     "conta": "C–D–B: 9 + 9 = 18 Ω | em paralelo com C–B: (9 · 18)/(9 + 18) → 162/27 = 6 Ω",
-     "porque": "Entre C e B há o fio direto e o caminho por D, que soma dois pedaços em série; os dois caminhos ligam os mesmos pontos, então estão em paralelo.",
+     "conta": "R_CDB = 9 + 9 = 18 Ω | R_CB = (9 × 18)/(9 + 18) = 162/27 = 6 Ω",
+     "porque": "De C a B há dois caminhos: o fio direto (9 Ω) e o que passa por D (dois pedaços em série, soma). Eles ligam os mesmos pontos (paralelo): produto dividido pela soma.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a corrente total",
-     "conta": "R_eq = 9 + 6 = 15 Ω → i = 45/15 = 3 A",
-     "porque": "O pedaço A–C fica em série com o bloco de 6 Ω, e a fonte ideal de 45 V alimenta tudo.",
+     "conta": "R_eq = 9 + 6 = 15 Ω | i = U/R_eq → i = 45/15 = 3 A",
+     "porque": "O pedaço A–C está em série com o bloco de 6 Ω. Depois, lei de Ohm com os 45 V da fonte.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a tensão entre C e B",
-     "conta": "U_CB = 6 Ω × 3 A = 18 V",
-     "porque": "Toda a corrente passa pelo bloco equivalente de 6 Ω, e a tensão nele é a mesma no fio direto C–B.",
+     "conta": "U_CB = R_CB × i → U_CB = 6 × 3 = 18 V",
+     "porque": "Os 3 A passam pelo bloco todo, de 6 Ω. O fio direto C–B tem essa mesma tensão.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a potência no fio C–B",
-     "conta": "P = U²/R → P = 18²/9 = 324/9 = 36 W",
-     "porque": "O fio C–B tem 9 Ω e está submetido a 18 V; com a tensão conhecida, P = U²/R é a forma direta.",
-     "tipo": "concluir"
+     "conta": "P = U_CB²/R → P = 18²/9 = 324/9 = 36 W",
+     "porque": "P = U²/R dá a potência a partir da tensão. O fio direto tem 9 Ω e está sob 18 V. É a alternativa C.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa C — 36 W.",
@@ -187,10 +187,10 @@
    "erradas": {
     "A": "0 W não confere: só haveria zero se C e B estivessem no mesmo potencial, mas entre eles há 18 V e passa 2 A no fio C–B.",
     "B": "Sai de calcular a potência no caminho C–D–B em vez do fio direto: 18²/18 = 18 W.",
-    "D": "Sai de calcular a potência no pedaço A–C: 9 × 3² = 81 W. Por A–C passa a corrente toda, mas a pergunta é sobre C–B.",
+    "D": "Sai de usar a corrente total no fio C–B: 9 × 3² = 81 W. Os 3 A passam só por A–C; em C eles se dividem, e pelo fio direto vão 18/9 = 2 A.",
     "E": "Sai de calcular a potência total fornecida pela fonte: 45 V × 3 A = 135 W."
    },
-   "armadilha": "Achar que o fio direto C–B está em série com o resto: ele está em paralelo com o caminho por D, e só recebe 2 dos 3 A.",
+   "armadilha": "Usar a corrente total de 3 A no fio C–B leva à D (81 W). Em C ela se divide: parte vai pelo fio direto (2 A) e parte por D (1 A).",
    "alerta": "",
    "essencial": {
     "pede": "A potência dissipada no pedaço C–B de um fio de 36 Ω cortado em quatro e montado em triângulo, sob 45 V entre A e B.",
@@ -210,24 +210,24 @@
     "nota": "cada pedaço"
    },
    {
-    "linha": "C–D–B = 9 + 9 = 18 Ω",
-    "nota": "série"
+    "linha": "R_CB = (9 × 18)/(9 + 18) = 162/27 = 6 Ω",
+    "nota": "fio direto em paralelo com 9 + 9 = 18 Ω"
    },
    {
-    "linha": "(9 · 18)/(9 + 18) = 6 Ω",
-    "nota": "paralelo com C–B"
+    "linha": "R_eq = 9 + 6 = 15 Ω",
+    "nota": "com o pedaço A–C"
    },
    {
-    "linha": "R_eq = 9 + 6 = 15 Ω → i = 45/15 = 3 A",
+    "linha": "i = 45/15 = 3 A",
     "nota": "corrente total"
    },
    {
     "linha": "U_CB = 6 × 3 = 18 V",
-    "nota": "tensão no paralelo"
+    "nota": "tensão entre C e B"
    },
    {
-    "linha": "P = 18²/9 = 36 W",
-    "nota": "potência em C–B"
+    "linha": "P = 18²/9 = 324/9 = 36 W",
+    "nota": "fio direto"
    }
   ],
   "visual": null,
@@ -242,6 +242,8 @@
    "lote": "fis-0065"
   },
   "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]
@@ -290,32 +292,32 @@
    "passos": [
     {
      "faz": "Ache a diferença de potencial",
-     "conta": "U = 300 V − 200 V → U = 100 V",
-     "porque": "A passa pela equipotencial de 300 V e B pela de 200 V.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Calcule a distância d",
-     "conta": "U = E·d → d = U/E = 100/40 → d = 2,5 m",
-     "porque": "Em campo uniforme a ddp entre duas equipotenciais é E·d; o 40 passa dividindo.",
+     "conta": "U = 300 − 200 → U = 100 V",
+     "porque": "A está na linha de 300 V e B na de 200 V (figura). U é a diferença entre os dois potenciais.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta massa e carga",
-     "conta": "m = 0,1 mg = 0,1·10⁻⁶ kg = 10⁻⁷ kg | q = 50 nC = 50·10⁻⁹ C = 5·10⁻⁸ C",
-     "porque": "A energia sai em joule só com massa em kg e carga em C.",
+     "faz": "Calcule a distância",
+     "conta": "U = E × d → d = U/E → d = 100/40 → d = 2,5 m",
+     "porque": "O campo E = 40 N/C (enunciado) é o mesmo que 40 volts em cada metro. Volts por metro vezes metros dá a ddp. O E passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Converta a massa e a carga",
+     "conta": "m = 0,1 mg → m = 0,1 × 10⁻⁶ kg → m = 10⁻⁷ kg | q = 50 nC → q = 50 × 10⁻⁹ C → q = 5 × 10⁻⁸ C",
+     "porque": "Para a energia sair em joule, a massa vai em kg e a carga em C. Miligrama é 10⁻³ g, e grama é 10⁻³ kg: juntos, 10⁻⁶. Nano (n) é 10⁻⁹.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o trabalho da força elétrica",
-     "conta": "τ = q·U = 5·10⁻⁸·100 → τ = 5·10⁻⁶ J",
-     "porque": "A partícula vai no sentido do campo, do potencial maior para o menor; sendo positiva, a força elétrica realiza trabalho positivo.",
+     "conta": "τ = q × U → τ = 5 × 10⁻⁸ × 100 → τ = 5 × 10⁻⁶ J",
+     "porque": "A ddp é a energia que cada coulomb recebe; vezes a carga, dá o trabalho τ.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale à energia cinética",
-     "conta": "10⁻⁷·v²/2 = 5·10⁻⁶ → v² = 2·5·10⁻⁶/10⁻⁷ = 100 → v = 10 m/s",
-     "porque": "Parte do repouso, então todo o trabalho vira energia cinética. Com d = 2,5 m e v = 10 m/s, a alternativa é a D.",
+     "faz": "Ache a velocidade",
+     "conta": "(m × v²)/2 = τ → v² = (2 × τ)/m → v² = (2 × 5 × 10⁻⁶)/10⁻⁷ → v² = 100 → v = 10 m/s",
+     "porque": "Parte do repouso: todo o trabalho vira energia cinética, a energia do movimento, (m × v²)/2. O 2 passa multiplicando e o m, dividindo. Com 2,5 m e 10 m/s, é a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -323,11 +325,11 @@
    "checagem": "Pela dinâmica: F = q·E = 5·10⁻⁸·40 = 2·10⁻⁶ N; a = F/m = 2·10⁻⁶/10⁻⁷ = 20 m/s². Torricelli: v² = 2·a·d = 2·20·2,5 = 100, v = 10 m/s. Mesmo resultado.",
    "erradas": {
     "A": "Não confere: d = 1,5 m daria E·d = 40·1,5 = 60 V, mas entre as equipotenciais há 100 V; e 15 m/s exigiria Ec = 1,125·10⁻⁵ J, mais que os 5·10⁻⁶ J fornecidos.",
-    "B": "Acerta a velocidade, mas d = 2,0 m daria E·d = 40·2,0 = 80 V, não os 100 V entre 300 V e 200 V.",
+    "B": "2,0 m não confere: 40 V em cada metro dariam 80 V, e há 100 V entre as linhas. A velocidade está certa; o erro é na divisão, 100/40 = 2,5.",
     "C": "Não confere: d = 2,0 m daria 80 V, e 15 m/s exigiria Ec = 1,125·10⁻⁵ J, mais que o trabalho de 5·10⁻⁶ J.",
-    "E": "Acerta d, mas 20 é a aceleração, a = q·E/m = 5·10⁻⁸·40/10⁻⁷ = 20 m/s², e não a velocidade; 20 m/s exigiria Ec = 10⁻⁷·400/2 = 2·10⁻⁵ J, quatro vezes o trabalho de 5·10⁻⁶ J."
+    "E": "Quem marca E acerta a distância, mas responde com a aceleração: a = (q × E)/m = (5 × 10⁻⁸ × 40)/10⁻⁷ = 20 m/s². A velocidade sai de (m × v²)/2 = 5 × 10⁻⁶, que dá 10 m/s."
    },
-   "armadilha": "0,1 mg é 10⁻⁷ kg (mili = 10⁻³ de grama, e grama = 10⁻³ kg): errar essa conversão muda a velocidade.",
+   "armadilha": "O 20 aparece na conta da aceleração (20 m/s²), e isso leva à E. A pergunta é a velocidade em B, que é 10 m/s.",
    "alerta": "",
    "essencial": {
     "pede": "A distância entre as equipotenciais de 300 V e 200 V e a velocidade da partícula em B.",
@@ -343,24 +345,24 @@
   ],
   "quadro": [
    {
-    "linha": "U = 300 − 200 = 100 V",
-    "nota": "ddp entre A e B"
+    "linha": "U = 100 V",
+    "nota": "diferença entre A e B"
    },
    {
-    "linha": "d = U/E = 100/40 = 2,5 m",
-    "nota": "o campo passa dividindo"
+    "linha": "d = 2,5 m",
+    "nota": "volts por metro"
    },
    {
-    "linha": "τ = q·U = 5·10⁻⁸·100 = 5·10⁻⁶ J",
-    "nota": "trabalho da força elétrica"
+    "linha": "τ = 5 × 10⁻⁶ J",
+    "nota": "carga vezes ddp"
    },
    {
-    "linha": "10⁻⁷·v²/2 = 5·10⁻⁶",
+    "linha": "(m × v²)/2 = τ",
     "nota": "trabalho vira energia cinética"
    },
    {
-    "linha": "v² = 100 → v = 10 m/s",
-    "nota": "isola v e tira a raiz"
+    "linha": "v = 10 m/s",
+    "nota": "raiz de 100"
    }
   ],
   "visual": null,
@@ -373,7 +375,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7ab45b17": {
   "n": "45",
@@ -415,44 +420,44 @@
    "passos": [
     {
      "faz": "Teste a afirmativa I",
-     "conta": "C1, C2 e C3 em série → Q1 = Q2 = Q3 = 25 µC → I verdadeira",
-     "porque": "Em série, a carga que entra numa placa induz a mesma carga em todas as outras.",
-     "tipo": "eliminar"
+     "conta": "I: Q₁ = Q₂ = Q₃ = 25 µC: verdadeira",
+     "porque": "Na figura, os três estão no mesmo fio, em série. Em série, a carga que sai de uma placa vai para a placa seguinte: todos ficam com a mesma carga.",
+     "tipo": "localizar"
     },
     {
      "faz": "Teste a afirmativa IV",
-     "conta": "1/C_eq = 1/5 + 1/10 + 1/2 → 1/C_eq = 0,8 → C_eq = 1,25 µF → IV verdadeira",
-     "porque": "Em série somam-se os inversos; no fim, inverte-se o resultado.",
+     "conta": "1/(Ceq) = 1/C₁ + 1/C₂ + 1/C₃ → 1/(Ceq) = 1/5 + 1/10 + 1/2 → 1/(Ceq) = 8/10 → Ceq = 10/8 → Ceq = 1,25 µF",
+     "porque": "Ceq é a capacitância equivalente, a do conjunto. Em série somam-se os inversos. Com denominador 10: 2/10 + 1/10 + 5/10 = 8/10. No fim, inverta a fração. A IV é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmativa II",
-     "conta": "U_AD = Q/C_eq → U_AD = 25/1,25 → U_AD = 20 V → II verdadeira",
-     "porque": "A associação inteira se comporta como um capacitor de 1,25 µF com 25 µC.",
+     "conta": "U = Q/(Ceq) → U = 25/1,25 → U = 20 V",
+     "porque": "A capacitância é a carga dividida pela tensão, C = Q/U; isolando, U = Q/C. O conjunto vale como um capacitor de 1,25 µF com 25 µC. A II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmativa III",
-     "conta": "U_AB = 25/5 → 5 V | U_BC = 25/10 → 2,5 V | U_CD = 25/2 → 12,5 V → U_BC < U_AB → III falsa",
-     "porque": "Com a mesma carga, a tensão é maior no capacitor de menor capacitância; C2 é o maior, então U_BC é a menor.",
+     "conta": "U₁ = 25/5 → U₁ = 5 V | U₂ = 25/10 → U₂ = 2,5 V | U₃ = 25/2 → U₃ = 12,5 V",
+     "porque": "É a mesma conta, U = Q/C, em cada capacitor. A III diz que a primeira tensão é menor que a segunda, mas 5 V é maior que 2,5 V: falsa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Marque I, II e IV",
-     "conta": "I V | II V | III F | IV V → alternativa B",
-     "porque": "Só a alternativa B reúne exatamente as três verdadeiras.",
+     "faz": "Junte as verdadeiras",
+     "conta": "verdadeiras: I, II e IV",
+     "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — somente as afirmativas I, II e IV são verdadeiras.",
    "checagem": "Some as tensões parciais: 5 + 2,5 + 12,5 = 20 V, igual a U_AD da afirmativa II. Em série, as tensões se somam até dar a tensão total.",
    "erradas": {
-    "A": "Inclui a III, que é falsa (U_BC = 2,5 V é menor que U_AB = 5 V), e deixa de fora a IV, que é verdadeira.",
-    "C": "Deixa de fora a II, que é verdadeira: U_AD = 25/1,25 = 20 V.",
-    "D": "Deixa de fora a I, que é verdadeira: em série, os três ficam com os mesmos 25 µC.",
-    "E": "Inclui a III, que é falsa, e exclui a I e a II, que são verdadeiras."
+    "A": "Quem marca A acha que a tensão cresce na ordem da figura e aceita a III. Com a mesma carga, U = Q/C dá 5 V, 2,5 V e 12,5 V. E a IV é verdadeira: Ceq = 1,25 µF.",
+    "C": "Quem marca C acerta a carga e a capacitância, mas não chega à tensão total. É só dividir: U = Q/(Ceq) = 25/1,25 = 20 V. A II é verdadeira.",
+    "D": "Quem marca D pensa que os 25 µC se dividem entre os três, como em paralelo. Em série, a mesma carga aparece em todos: a I é verdadeira.",
+    "E": "Quem marca E acha que a tensão cresce na ordem da figura e que a carga se divide. Em série, a carga é a mesma, e U = Q/C dá 5 V, 2,5 V e 12,5 V: a III é falsa."
    },
-   "armadilha": "Achar que a tensão cresce na ordem em que os capacitores aparecem: em série ela depende de 1/C, e o C2 de 10 µF fica com a menor tensão.",
+   "armadilha": "Achar que a tensão cresce na ordem da figura e aceitar a III, marcando A ou E. A tensão é Q/C: o capacitor de 10 µF, no meio, fica com a menor.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas valem para C1 = 5 µF, C2 = 10 µF e C3 = 2 µF em série com 25 µC.",
@@ -468,24 +473,24 @@
   ],
   "quadro": [
    {
-    "linha": "1/C_eq = 1/5 + 1/10 + 1/2",
-    "nota": "série: inversos se somam"
+    "linha": "Ceq = 1,25 µF",
+    "nota": "afirmativa IV"
    },
    {
-    "linha": "1/C_eq = 0,8 → C_eq = 1,25 µF",
-    "nota": "inverte o resultado"
+    "linha": "U = 20 V",
+    "nota": "afirmativa II"
    },
    {
-    "linha": "U_AD = 25/1,25 → 20 V",
-    "nota": "tensão total"
+    "linha": "U₁ = 5 V",
+    "nota": "entre A e B"
    },
    {
-    "linha": "U_AB = 5 V | U_BC = 2,5 V | U_CD = 12,5 V",
-    "nota": "U = Q/C em cada um"
+    "linha": "U₂ = 2,5 V",
+    "nota": "entre B e C: menor que a de A e B"
    },
    {
-    "linha": "5 + 2,5 + 12,5 = 20 V",
-    "nota": "fecha com a total"
+    "linha": "verdadeiras: I, II e IV",
+    "nota": "conclusão"
    }
   ],
   "visual": null,
@@ -503,7 +508,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P69c968f1": {
   "n": "46",
@@ -540,45 +548,45 @@
    "pista": "Comece apagando o ramo do capacitor: em corrente contínua, depois de carregado, ele não deixa passar corrente.",
    "passos": [
     {
-     "faz": "Calcule a corrente do ramo de cima",
-     "conta": "i = 12/(4 + 4) → i = 12/8 → i = 1,5 A | U_AB = 4 · 1,5 → U_AB = 6 V → I verdadeira",
-     "porque": "O ramo A–B–D recebe os 12 V da fonte inteiros, porque está em paralelo com ela.",
+     "faz": "Veja por onde passa corrente",
+     "conta": "corrente no capacitor = 0",
+     "porque": "Entre as placas do capacitor há um isolante: carregado, ele não deixa passar corrente. Sobram dois caminhos entre A e D, cada um ligado aos 12 V da bateria: o de cima, por B, e o de baixo, por C.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a tensão entre A e B",
+     "conta": "i₁ = U/(R₁ + R₂) → i₁ = 12/(4 + 4) → i₁ = 1,5 A | U_AB = R₁ × i₁ → U_AB = 4 × 1,5 → U_AB = 6 V",
+     "porque": "É a lei de Ohm, U = R × i: tensão = resistência vezes corrente. No caminho de cima há dois resistores de 4 Ω em série, que se somam. A I é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a corrente do ramo de baixo",
-     "conta": "i = 12/(2 + 10) → i = 12/12 → i = 1 A | U_AC = 2 · 1 → U_AC = 2 V",
-     "porque": "O ramo A–C–D também recebe os 12 V.",
+     "faz": "Ache a tensão entre A e C",
+     "conta": "i₂ = 12/(2 + 10) → i₂ = 1 A | U_AC = 2 × 1 → U_AC = 2 V",
+     "porque": "A mesma conta no caminho de baixo, com 2 Ω e 10 Ω (figura).",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a tensão entre C e B",
-     "conta": "U_CB = U_AB − U_AC → U_CB = 6 − 2 → U_CB = 4 V → II verdadeira",
-     "porque": "Partindo de A, o potencial cai 6 V até B e só 2 V até C; a diferença entre B e C é 4 V.",
+     "conta": "U_CB = U_AB − U_AC → U_CB = 6 − 2 → U_CB = 4 V",
+     "porque": "De A até B a tensão cai 6 V; de A até C, só 2 V. A diferença entre B e C é 4 V. A II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a carga do capacitor",
-     "conta": "Q = C·U → Q = 5 µF · 4 V → Q = 20 µC → III verdadeira",
-     "porque": "O capacitor está ligado entre B e C, então fica com os 4 V.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque todas",
-     "conta": "I V | II V | III V → alternativa E",
-     "porque": "As três contas confirmam as três afirmativas.",
+     "conta": "Q = C × U_CB → Q = 5 × 4 → Q = 20 µC",
+     "porque": "A capacitância C diz quanta carga Q se guarda por volt. O capacitor de 5 µF está entre B e C, com 4 V. A III também é verdadeira: é a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — todas as afirmativas são verdadeiras.",
    "checagem": "Confira pelo outro lado do circuito: de B até D caem 4 · 1,5 = 6 V e de C até D caem 10 · 1 = 10 V. A diferença é 10 − 6 = 4 V, a mesma U_CB, agora calculada a partir de D.",
    "erradas": {
-    "A": "Exclui a I e a III, que são verdadeiras: U_AB = 4 · 1,5 = 6 V e Q = 5 µF · 4 V = 20 µC.",
-    "B": "Exclui a I e a II, que são verdadeiras: U_AB = 6 V e U_CB = 6 − 2 = 4 V.",
-    "C": "Exclui a II, que é verdadeira: U_CB = 6 − 2 = 4 V, justamente a tensão que dá os 20 µC da III.",
-    "D": "Exclui a I, que é verdadeira: no ramo de cima, i = 12/8 = 1,5 A e U_AB = 4 · 1,5 = 6 V."
+    "A": "Quem marca A aceita os 4 V, mas não vê que eles saem de 6 − 2: a I também vale. E, com 4 V, a carga é 5 × 4 = 20 µC: a III também.",
+    "B": "Quem marca B aceita os 20 µC, mas eles só existem com 4 V no capacitor (20/5): a II vale. E os 4 V saem de 6 − 2: a I também vale.",
+    "C": "Quem marca C aceita os 20 µC, mas nega os 4 V. Um depende do outro: a tensão no capacitor é Q/C = 20/5 = 4 V, justamente o que a II diz.",
+    "D": "Quem marca D aceita os 4 V, mas nega os 6 V entre A e B. No caminho de cima, i = 12/(4 + 4) = 1,5 A, e 4 × 1,5 = 6 V. É de 6 − 2 que saem os 4 V."
    },
-   "armadilha": "Achar que passa corrente pelo capacitor ou que ele fica com os 12 V da fonte: depois de carregado o ramo dele não conduz, e ele fica com a diferença entre B e C.",
+   "armadilha": "Dar ao capacitor os 12 V da bateria: a carga daria 60 µC, e o aluno negaria a II e a III. O capacitor fica só com a diferença entre B e C, 4 V.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre U_AB, U_CB e a carga do capacitor de 5 µF são verdadeiras.",
@@ -594,24 +602,24 @@
   ],
   "quadro": [
    {
-    "linha": "capacitor carregado → i = 0 no ramo B–C",
-    "nota": "regime estacionário"
+    "linha": "corrente no capacitor = 0",
+    "nota": "capacitor carregado"
    },
    {
-    "linha": "i = 12/8 → 1,5 A | U_AB = 6 V",
-    "nota": "ramo de cima"
+    "linha": "U_AB = 6 V",
+    "nota": "afirmativa I"
    },
    {
-    "linha": "i = 12/12 → 1 A | U_AC = 2 V",
-    "nota": "ramo de baixo"
+    "linha": "U_AC = 2 V",
+    "nota": "caminho de baixo"
    },
    {
-    "linha": "U_CB = 6 − 2 → 4 V",
-    "nota": "tensão no capacitor"
+    "linha": "U_CB = 4 V",
+    "nota": "afirmativa II"
    },
    {
-    "linha": "Q = 5 · 4 → 20 µC",
-    "nota": "carga"
+    "linha": "Q = 20 µC",
+    "nota": "afirmativa III"
    }
   ],
   "visual": null,
@@ -629,7 +637,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P34a32e83": {
   "n": "48",

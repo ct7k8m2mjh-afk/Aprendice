@@ -244,32 +244,32 @@
    "passos": [
     {
      "faz": "Calcule a corrente do chuveiro",
-     "conta": "i = P/U → i = 7500/220 ≈ 34,1 A",
-     "porque": "Com potência e tensão conhecidas, a corrente sai de dividir uma pela outra.",
+     "conta": "P = U × i → i = P/U | i = 7500/220 → i ≈ 34,1 A",
+     "porque": "Potência é tensão vezes corrente. O enunciado dá P = 7500 W e U = 220 V e o disjuntor é escolhido pela corrente i: a tensão passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Descarte os disjuntores fracos",
-     "conta": "25 A < 34,1 A | 32 A < 34,1 A → A e B não servem",
-     "porque": "Disjuntor abaixo da corrente do chuveiro desarmaria sempre que o chuveiro fosse ligado; o de 32 A é justamente o atual.",
+     "conta": "A: 25 A < 34,1 A | B: 32 A < 34,1 A",
+     "porque": "O disjuntor desliga o circuito quando a corrente passa do limite dele. A e B desarmariam com o chuveiro ligado.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Escolha o menor que suporta",
-     "conta": "40 A > 34,1 A → C; D (50 A) e E (60 A) custam mais",
-     "porque": "C já suporta a corrente com folga e é o mais barato entre os que suportam; os maiores só aumentam o custo.",
+     "faz": "Escolha o mais barato que suporta",
+     "conta": "C: 40 A > 34,1 A",
+     "porque": "C, D (50 A) e E (60 A) suportam, mas na tabela o preço sobe de A para E. O mais barato entre os que servem é o C, e o limite mais próximo também protege melhor a fiação.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — o disjuntor C, de 40 A.",
    "checagem": "Pela potência máxima de cada um em 220 V: o de 32 A aguenta 220 × 32 = 7 040 W, menos que 7 500 W; o de 40 A aguenta 220 × 40 = 8 800 W, mais que 7 500 W.",
    "erradas": {
-    "A": "Suporta 25 A, abaixo dos 34,1 A do chuveiro: desarmaria toda vez que o chuveiro fosse ligado.",
-    "B": "É o disjuntor de 32 A que já estava instalado: aguenta só 220 × 32 = 7 040 W, menos que os 7 500 W do chuveiro.",
-    "D": "50 A suporta a corrente, mas custa mais que o de 40 A, que já basta: perde no custo-benefício.",
+    "A": "Quem marca A olha só o preço: é o mais barato da tabela. Mas ele suporta 25 A, menos que os 34,1 A do chuveiro, e desarmaria sempre.",
+    "B": "Quem marca B mantém o disjuntor de 32 A que já está instalado, sem calcular a corrente. O chuveiro pede 7500/220 ≈ 34,1 A, mais que 32 A.",
+    "D": "Quem marca D quer uma folga maior. O de 50 A suporta os 34,1 A, mas custa mais que o de 40 A, que já basta: perde no custo-benefício.",
     "E": "60 A suporta a corrente, mas é o mais caro da tabela, e o de 40 A já resolve: perde no custo-benefício."
    },
-   "armadilha": "Escolher o maior disjuntor 'por segurança': o de 40 A já protege, e os maiores só custam mais.",
+   "armadilha": "Escolher o maior disjuntor \"por segurança\" leva à E. O de 40 A já aguenta os 34,1 A, custa menos e desarma antes se houver excesso.",
    "alerta": "",
    "essencial": {
     "pede": "Qual disjuntor escolher para um chuveiro de 7 500 W em 220 V, pensando em segurança e custo.",
@@ -285,20 +285,24 @@
   ],
   "quadro": [
    {
-    "linha": "i = P/U = 7500/220",
-    "nota": "corrente do chuveiro"
+    "linha": "i = P/U",
+    "nota": "a tensão passa dividindo"
    },
    {
     "linha": "i ≈ 34,1 A",
-    "nota": "resultado"
+    "nota": "corrente do chuveiro"
    },
    {
-    "linha": "25 A e 32 A < 34,1 A",
-    "nota": "A e B desarmam"
+    "linha": "A: 25 A < 34,1 A",
+    "nota": "desarma"
    },
    {
-    "linha": "40 A > 34,1 A → C",
-    "nota": "o menor que suporta"
+    "linha": "B: 32 A < 34,1 A",
+    "nota": "desarma"
+   },
+   {
+    "linha": "C: 40 A > 34,1 A",
+    "nota": "o mais barato que suporta"
    }
   ],
   "visual": null,
@@ -311,7 +315,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe2eff0bf": {
   "n": "27",

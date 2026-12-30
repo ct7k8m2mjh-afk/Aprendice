@@ -1065,39 +1065,33 @@
    "pista": "Procure no gráfico o ponto em que o voltímetro marca zero. O que isso diz sobre os potenciais de C e B?",
    "passos": [
     {
-     "faz": "Leia no gráfico onde V = 0",
-     "conta": "V(C,B) = 0 V → R2 = 60 Ω",
-     "porque": "O ponto do gráfico em R2 = 60 Ω está exatamente na linha de 0 V: nessa situação a ponte está equilibrada.",
+     "faz": "Leia no gráfico onde a voltagem é zero",
+     "conta": "V_CB = 0 em R2 = 60 Ω",
+     "porque": "É o ponto que está exatamente na linha do zero. Ali C e B têm o mesmo potencial.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a condição de equilíbrio",
-     "conta": "Rx/R3 = R1/R2 → Rx = R1·R3/R2",
-     "porque": "Com C e B no mesmo potencial, Rx e R1 recebem a mesma tensão e R3 e R2 também; as duas divisões de tensão são iguais.",
+     "conta": "Rx/R3 = R1/R2 → Rx = (R1 × R3)/R2",
+     "porque": "Os dois ramos ligam A a D e recebem os mesmos 12 V. Em série, a tensão se divide na proporção das resistências. Se C e B têm o mesmo potencial, os dois ramos dividem a tensão na mesma proporção. R3 passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "Rx = 20·30/60 → Rx = 600/60 = 10 Ω",
-     "porque": "R1 = 20 Ω, R3 = 30 Ω e R2 = 60 Ω no equilíbrio.",
+     "conta": "Rx = (20 × 30)/60 → Rx = 600/60 = 10 Ω",
+     "porque": "R1 = 20 Ω e R3 = 30 Ω são do enunciado; R2 = 60 Ω veio do gráfico. É a alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "Rx = 10 Ω",
-     "porque": "É o valor da alternativa B.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 10 Ω",
    "checagem": "Teste outro ponto do gráfico com Rx = 10 Ω. Em R2 = 10 Ω: sobre Rx, 12·10/(10 + 30) = 3 V; sobre R1, 12·20/(20 + 10) = 8 V; a diferença é 3 − 8 = −5 V, exatamente o primeiro ponto do gráfico. Em R2 = 100 Ω: 3 − 12·20/120 = 3 − 2 = 1 V, o último ponto.",
    "erradas": {
-    "A": "Não confere: com Rx = 4 Ω, a tensão em R2 = 60 Ω seria 12·4/34 − 12·20/80 ≈ 1,41 − 3 = −1,59 V, e não zero como mostra o gráfico.",
-    "C": "Não confere: com Rx = 12 Ω, em R2 = 60 Ω a leitura seria 12·12/42 − 3 ≈ 0,43 V, não zero; e em R2 = 10 Ω daria −4,57 V, não −5 V.",
-    "D": "Não confere: Rx = 20 Ω igualaria Rx a R1, mas o equilíbrio exige Rx·R2 = R1·R3; com R2 = 60 Ω, 20·60 = 1 200 é diferente de 20·30 = 600.",
-    "E": "Não confere: Rx = 50 Ω é a soma R1 + R3, que não tem papel na ponte; em R2 = 60 Ω a leitura seria 12·50/80 − 3 = 4,5 V, longe de zero."
+    "A": "Não confere: com Rx = 4 Ω e R2 = 60 Ω, a voltagem seria (12 × 4)/34 − (12 × 20)/80 ≈ 1,41 − 3 = −1,59 V, e o gráfico mostra zero.",
+    "C": "Sai de ler o zero no ponto anterior do gráfico, R2 = 50 Ω: (20 × 30)/50 = 12 Ω. Nesse ponto a voltagem ainda é cerca de −0,4 V; o zero está em 60 Ω.",
+    "D": "Quem marca D iguala Rx a R1 (20 Ω). Isso só zeraria o voltímetro se R2 fosse igual a R3, 30 Ω. No gráfico, com R2 = 30 Ω a voltagem é cerca de −1,8 V, não zero.",
+    "E": "Sai de somar R1 + R3 = 20 + 30 = 50 Ω, como se estivessem em série. Eles estão em ramos diferentes; o que vale no zero é a proporção Rx/R3 = R1/R2."
    },
-   "armadilha": "Multiplicar resistências vizinhas ou usar um ponto do gráfico com V ≠ 0: a ponte só equilibra onde o voltímetro marca zero (R2 = 60 Ω), e aí Rx·R2 = R1·R3.",
+   "armadilha": "Ler o zero no ponto de 50 Ω leva à C (600/50 = 12 Ω). A voltagem só é zero no ponto de R2 = 60 Ω.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência Rx a partir da curva da tensão entre C e B em função de R2.",
@@ -1113,23 +1107,19 @@
   ],
   "quadro": [
    {
-    "linha": "V(C,B) = 0 → R2 = 60 Ω",
-    "nota": "leitura do gráfico"
+    "linha": "V_CB = 0 em R2 = 60 Ω",
+    "nota": "gráfico"
    },
    {
     "linha": "Rx/R3 = R1/R2",
-    "nota": "ponte equilibrada"
+    "nota": "mesma divisão nos dois ramos"
    },
    {
-    "linha": "Rx·R2 = R1·R3",
-    "nota": "multiplicação cruzada"
+    "linha": "Rx = (20 × 30)/60",
+    "nota": "substitui"
    },
    {
-    "linha": "Rx = 20·30/60",
-    "nota": "o 60 passa dividindo"
-   },
-   {
-    "linha": "Rx = 10 Ω",
+    "linha": "Rx = 600/60 = 10 Ω",
     "nota": "resultado"
    }
   ],
@@ -1143,7 +1133,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1c143527": {
   "n": "23",
@@ -1308,45 +1301,51 @@
    "pista": "Antes de qualquer capacitor, descubra quanto do cubo está no óleo: é a flutuação que dá as áreas.",
    "passos": [
     {
-     "faz": "Ache a altura do cubo no óleo",
-     "conta": "0,90·h + 1,0·(L − h) = 0,92·L → L − 0,1·h = 0,92·L → 0,1·h = 0,08·L → h = 0,8·L",
-     "porque": "O peso do cubo é equilibrado pelo empuxo do óleo na parte de cima e da água na parte de baixo.",
+     "faz": "Ache a altura h no óleo",
+     "conta": "d_o × h + d_a × (L − h) = d_c × L → 0,90 × h + 1,0 × (L − h) = 0,92 × L → 0,1 × h = 0,08 × L → h = 0,8 × L",
+     "porque": "O cubo flutua: o empuxo equilibra o peso. O empuxo é o peso do líquido que o cubo desloca, densidade × volume × gravidade. Gravidade e área da base aparecem em tudo e se cancelam: sobram as densidades do enunciado vezes as alturas. Na água fica o resto, 0,2 × L.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache as folgas",
-     "conta": "lados: ((L + a) − L)/2 → a/2 | fundo: (L + a) − L → a",
-     "porque": "O cubo está centralizado: a folga lateral a se divide entre os dois lados. Em cima ele está na altura da borda, então toda a folga vertical fica no fundo.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Calcule as faces laterais",
-     "conta": "óleo: 4 · κo·ε₀·(L · 0,8L)/(a/2) → 6,4·κo·ε₀L²/a | água: 4 · κa·ε₀·(L · 0,2L)/(a/2) → 1,6·κa·ε₀L²/a",
-     "porque": "Cada face lateral é dividida em uma faixa no óleo e outra na água, e as 4 faces são iguais.",
+     "conta": "folga do lado = ((L + a) − L)/2 → folga do lado = a/2 | folga do fundo = (L + a) − L → folga do fundo = a",
+     "porque": "O cubo está no centro: a sobra a se divide entre os dois lados. Em cima ele está na altura da borda; toda a sobra vertical fica embaixo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some o fundo",
-     "conta": "fundo: κa·ε₀·L²/a → 1,6·κa + 1·κa → 2,6·κa",
-     "porque": "O fundo do cubo está inteiro na água, a uma distância a do fundo do tanque.",
+     "faz": "Calcule os lados no óleo",
+     "conta": "C = (κ × ε₀ × S)/f → C₁ = (κo × ε₀ × 4 × 0,8 × L²)/(a/2) → C₁ = (6,4 × κo × ε₀ × L²)/a",
+     "porque": "É a capacitância C de duas placas de área S, com folga f e um material de constante κ no meio; ε₀ é uma constante. São 4 lados, cada um com área L × 0,8L no óleo. Dividir por a/2 é multiplicar por 2/a.",
      "tipo": "calcular"
     },
     {
-     "faz": "Junte tudo e marque",
-     "conta": "C = (ε₀L²/a)·(6,4·κo + 2,6·κa) → alternativa A",
-     "porque": "Todos os pedaços ligam o cubo ao tanque, por isso estão em paralelo e somam. A face de cima está fora, porque o tanque é aberto.",
+     "faz": "Calcule os lados na água",
+     "conta": "C₂ = (κa × ε₀ × 4 × 0,2 × L²)/(a/2) → C₂ = (1,6 × κa × ε₀ × L²)/a",
+     "porque": "A mesma conta, com a constante da água e a altura 0,2 × L.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o fundo",
+     "conta": "C₃ = (κa × ε₀ × L²)/a",
+     "porque": "O fundo do cubo tem área L × L, está todo na água e tem folga a.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some as partes",
+     "conta": "C = C₁ + C₂ + C₃ → C = ((ε₀ × L²)/a) × (6,4κo + 1,6κa + κa) → C = ((ε₀ × L²)/a) × (6,4κo + 2,6κa)",
+     "porque": "Todas as partes ligam o cubo ao tanque: estão em paralelo e se somam. A face de cima não conta, porque o tanque é aberto. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — C = (ε₀L²/a)·(6,4κo + 2,6κa).",
+   "resposta": "Alternativa A — C = ((ε₀ × L²)/a) × (6,4κo + 2,6κa).",
    "checagem": "Confira a flutuação pelo empuxo: 0,90 · 0,8 + 1,0 · 0,2 = 0,72 + 0,20 = 0,92, igual à densidade do cubo. E as áreas: 0,8L + 0,2L = L em cada face lateral.",
    "erradas": {
-    "B": "Sai de esquecer o fundo do cubo: só as faces laterais dão 6,4κo + 1,6κa. O fundo, imerso na água a uma distância a, soma mais 1·κa.",
-    "C": "Sai de usar a folga a nos lados (em vez de a/2) e esquecer o fundo: 4 · 0,8 = 3,2 no óleo e 4 · 0,2 = 0,8 na água.",
-    "D": "Sai de usar a folga a nos lados, em vez de a/2: 4 · 0,8 = 3,2 no óleo e 4 · 0,2 + 1 = 1,8 na água, já com o fundo.",
-    "E": "Sai de inverter as alturas, pondo 0,8L na água e 0,2L no óleo, e esquecer o fundo: 4 · 0,2 · 2 = 1,6 no óleo e 4 · 0,8 · 2 = 6,4 na água."
+    "B": "Sai de esquecer o fundo do cubo: só os lados dão 6,4κo + 1,6κa. O fundo está na água, com folga a, e soma mais 1κa: 1,6 + 1 = 2,6.",
+    "C": "Sai de usar a folga a nos lados, em vez de a/2, e ainda esquecer o fundo: 4 × 0,8 = 3,2 no óleo e 4 × 0,2 = 0,8 na água.",
+    "D": "Sai de usar a folga a nos lados, em vez de a/2: 4 × 0,8 = 3,2 no óleo e 4 × 0,2 + 1 = 1,8 na água, já com o fundo.",
+    "E": "Sai de trocar as alturas, com 0,8 × L na água e 0,2 × L no óleo, e esquecer o fundo: 8 × 0,2 = 1,6 no óleo e 8 × 0,8 = 6,4 na água."
    },
-   "armadilha": "A folga lateral é a/2, não a: o cubo de lado L está centralizado num tanque de lado L + a, e isso dobra a capacitância das faces laterais.",
+   "armadilha": "Usar a folga a nos lados: a conta dá 3,2κo + 1,8κa, a alternativa D. O cubo está no centro, e cada lado tem só a/2, o que dobra a capacitância dos lados.",
    "alerta": "",
    "essencial": {
     "pede": "A capacitância entre o cubo flutuante e o tanque, com óleo e água como dielétricos.",
@@ -1362,27 +1361,31 @@
   ],
   "quadro": [
    {
-    "linha": "0,90·h + 1,0·(L − h) = 0,92·L",
-    "nota": "flutuação"
+    "linha": "0,90 × h + 1,0 × (L − h) = 0,92 × L",
+    "nota": "o cubo flutua"
    },
    {
-    "linha": "h = 0,8·L",
+    "linha": "h = 0,8 × L",
     "nota": "altura no óleo"
    },
    {
-    "linha": "lados: 4 · κo·0,8L²/(a/2) → 6,4κo",
-    "nota": "folga a/2"
+    "linha": "folga do lado = a/2",
+    "nota": "cubo no centro"
    },
    {
-    "linha": "lados: 4 · κa·0,2L²/(a/2) → 1,6κa",
-    "nota": "parte na água"
+    "linha": "C₁ = (6,4 × κo × ε₀ × L²)/a",
+    "nota": "4 lados, no óleo"
    },
    {
-    "linha": "fundo: κa·L²/a → 1,6κa + 1κa = 2,6κa",
-    "nota": "fundo inteiro na água"
+    "linha": "C₂ = (1,6 × κa × ε₀ × L²)/a",
+    "nota": "4 lados, na água"
    },
    {
-    "linha": "C = (ε₀L²/a)(6,4κo + 2,6κa)",
+    "linha": "C₃ = (κa × ε₀ × L²)/a",
+    "nota": "fundo, na água"
+   },
+   {
+    "linha": "C = ((ε₀ × L²)/a) × (6,4κo + 2,6κa)",
     "nota": "tudo em paralelo"
    }
   ],
@@ -1401,7 +1404,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7a724d10": {
   "n": "36",

@@ -492,44 +492,44 @@
    "passos": [
     {
      "faz": "Elimine o resistor de 10 Ω",
-     "conta": "lado esquerdo = espelho do direito → cantos de cima com o mesmo potencial → i(10 Ω) = 0",
-     "porque": "Sem diferença de potencial entre os extremos, não passa corrente, e o resistor pode ser tirado.",
+     "conta": "i no de 10 Ω = 0",
+     "porque": "O lado esquerdo do circuito é o espelho do direito. Por isso as duas pontas do 10 Ω têm o mesmo potencial. Sem diferença de potencial não passa corrente, e ele pode ser retirado.",
      "tipo": "comparar"
     },
     {
      "faz": "Reduza o trecho de cima de um lado",
-     "conta": "1 + 3 → 4 Ω; 4 ∥ 12 → (4 × 12)/(4 + 12) → 3 Ω",
-     "porque": "Do polo de cima até o nó do meio há dois caminhos: o 12 Ω direto e o 1 Ω seguido do 3 Ω.",
+     "conta": "1 + 3 = 4 Ω | R_cima = (4 × 12)/(4 + 12) = 48/16 = 3 Ω",
+     "porque": "Do polo de cima até o nó do meio há dois caminhos: o de 12 Ω e o de 1 Ω seguido do de 3 Ω (série, soma). São dois em paralelo: produto dividido pela soma.",
      "tipo": "calcular"
     },
     {
      "faz": "Reduza o trecho de baixo de um lado",
-     "conta": "2 + 4 → 6 Ω; 6 ∥ 30 → (6 × 30)/(6 + 30) → 5 Ω",
-     "porque": "Do nó do meio até o polo de baixo há o 30 Ω direto e o 2 Ω seguido do 4 Ω.",
+     "conta": "2 + 4 = 6 Ω | R_baixo = (6 × 30)/(6 + 30) = 180/36 = 5 Ω",
+     "porque": "Do nó do meio até o polo de baixo é igual: o de 30 Ω em paralelo com o de 2 Ω seguido do de 4 Ω.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as duas metades",
-     "conta": "3 + 5 → 8 Ω por lado; 8 ∥ 8 → 4 Ω",
-     "porque": "Os trechos de um lado ficam em série; os dois lados iguais ficam em paralelo na fonte.",
+     "conta": "R_lado = 3 + 5 = 8 Ω | R_eq = 8/2 = 4 Ω",
+     "porque": "Em cada lado, os trechos de cima e de baixo estão em série. Os dois lados ligam os polos da fonte (paralelo): dois iguais valem a metade.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a potência da fonte",
-     "conta": "P = 12²/4 → P = 144/4 → P = 36 W",
-     "porque": "A fonte de 12 V vê só a resistência equivalente de 4 Ω.",
-     "tipo": "concluir"
+     "conta": "P = U²/R_eq → P = 12²/4 → P = 144/4 = 36 W",
+     "porque": "P = U × i, e i = U/R_eq; juntando, P = U²/R_eq. U = 12 V é a da fonte. É a alternativa B.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa B — 36 W.",
    "checagem": "Confira pela corrente: i = 12/4 = 3 A e P = 12 × 3 = 36 W. Pelos potenciais (polo de baixo em 0 V), cada nó do meio fica em 12 × 5/8 = 7,5 V e cada canto de cima em 7,5 + 4,5 × 3/4 = 10,875 V, igual dos dois lados: o 10 Ω de fato não tem corrente.",
    "erradas": {
     "A": "Sai de contar só uma das metades: 12²/8 = 144/8 = 18 W. Os dois lados de 8 Ω estão em paralelo na fonte, e a potência total é o dobro.",
-    "C": "Não confere: 54 W exigiria R(eq) = 144/54 ≈ 2,67 Ω; com duas metades de 8 Ω em paralelo, a equivalente é 4 Ω.",
-    "D": "Não confere: 72 W exigiria R(eq) = 144/72 = 2 Ω, que só sairia se cada metade valesse 4 Ω, e não 3 + 5 = 8 Ω.",
-    "E": "Não confere: 96 W exigiria R(eq) = 144/96 = 1,5 Ω; cada metade tem no mínimo os 3 Ω do trecho de cima mais os 5 Ω do de baixo."
+    "C": "Não confere: 54 W exigiria R_eq = 144/54 ≈ 2,67 Ω; com duas metades de 8 Ω em paralelo, a equivalente é 4 Ω.",
+    "D": "Não confere: 72 W exigiria R_eq = 144/72 = 2 Ω, que só sairia se cada metade valesse 4 Ω, e não 3 + 5 = 8 Ω.",
+    "E": "Não confere: 96 W exigiria R_eq = 144/96 = 1,5 Ω, isto é, 3 Ω em cada metade; mas cada uma soma 3 + 5 = 8 Ω."
    },
-   "armadilha": "O resistor de 10 Ω assusta, mas pela simetria não tem corrente; incluí-lo só complica a conta.",
+   "armadilha": "Calcular só um dos lados do circuito leva à A (144/8 = 18 W). Os dois lados, de 8 Ω cada, estão em paralelo na fonte: 4 Ω no total e 36 W.",
    "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial localizado para esta questão. O circuito e as alternativas são idênticos aos da questão 27 do IME 2022/2023, cujo gabarito oficial é B (36 W).",
    "essencial": {
     "pede": "A potência fornecida pela fonte de 12 V ao circuito simétrico.",
@@ -545,23 +545,23 @@
   ],
   "quadro": [
    {
-    "linha": "i(10 Ω) = 0",
-    "nota": "simetria: cantos com o mesmo potencial"
+    "linha": "R_cima = (4 × 12)/(4 + 12) = 48/16 = 3 Ω",
+    "nota": "1 + 3 = 4 Ω, em paralelo com 12 Ω"
    },
    {
-    "linha": "(1 + 3) ∥ 12 = (4 × 12)/(4 + 12) = 3 Ω",
-    "nota": "trecho de cima"
+    "linha": "R_baixo = (6 × 30)/(6 + 30) = 180/36 = 5 Ω",
+    "nota": "2 + 4 = 6 Ω, em paralelo com 30 Ω"
    },
    {
-    "linha": "(2 + 4) ∥ 30 = (6 × 30)/(6 + 30) = 5 Ω",
-    "nota": "trecho de baixo"
+    "linha": "R_lado = 3 + 5 = 8 Ω",
+    "nota": "um lado"
    },
    {
-    "linha": "3 + 5 = 8 Ω; 8 ∥ 8 = 4 Ω",
-    "nota": "um lado e os dois lados"
+    "linha": "R_eq = 8/2 = 4 Ω",
+    "nota": "os dois lados"
    },
    {
-    "linha": "P = 12²/4 = 36 W",
+    "linha": "P = 144/4 = 36 W",
     "nota": "potência da fonte"
    }
   ],
@@ -583,7 +583,11 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pbdfc7e79": {
   "n": "30",
@@ -1785,38 +1789,44 @@
    "passos": [
     {
      "faz": "Ache o potencial no ponto inicial",
-     "conta": "x = −3a: fora da casca, carga total −Q → V(−3a) = −kQ/(3a)",
-     "porque": "Fora de uma distribuição esférica, tudo age como se a carga total (−Q + 0 da casca) estivesse no centro.",
+     "conta": "V = −k × Q/r | V(−3a) = −kQ/(3a)",
+     "porque": "O potencial de uma carga −Q à distância r é −k × Q/r, e V(−3a) é o valor em x = −3a, de onde a partícula sai. Fora da casca, que é neutra (enunciado), tudo age como se só houvesse −Q no centro.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache o potencial na superfície de fora do metal",
+     "conta": "V(−2a) = −kQ/(2a)",
+     "porque": "O raio externo é 2a (enunciado), e esse ponto ainda segue a mesma regra.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o potencial em x = −a",
-     "conta": "x = −a: superfície interna, mesmo potencial do metal → V(−a) = V(2a) = −kQ/(2a)",
-     "porque": "x = −a fica na parede interna do condutor, onde o potencial é o mesmo do metal todo; na superfície externa (r = 2a) vale −kQ/(2a). Somando as três cargas em r = a: −kQ/a + kQ/a − kQ/(2a) dá o mesmo valor.",
+     "faz": "Atravesse o metal",
+     "conta": "V(−a) = V(−2a) → V(−a) = −kQ/(2a)",
+     "porque": "Dentro do metal em equilíbrio o campo elétrico é zero. Sem campo, o potencial não muda: a face interna, em −a, tem o mesmo valor da externa.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Calcule a energia cinética ganha",
+     "conta": "Ec = q × (V(−3a) − V(−a)) → Ec = q × (−kQ/(3a) + kQ/(2a)) → Ec = kqQ/(6a)",
+     "porque": "A energia é a carga vezes a queda de potencial. Nas frações, 1/2 − 1/3 = 1/6.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a energia ganha pela partícula",
-     "conta": "q·(V(−3a) − V(−a)) = q·(−kQ/(3a) + kQ/(2a)) → kqQ·(1/2 − 1/3)/a = kqQ/(6a)",
-     "porque": "A partícula positiva vai para um potencial mais baixo, então perde energia potencial e ganha a mesma quantidade em energia cinética.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Iguale à energia cinética e isole v²",
-     "conta": "m·v²/2 = kqQ/(6a) → v² = 2kqQ/(6a·m) → v² = kqQ/(3am)",
-     "porque": "Partiu do repouso, então toda a energia potencial perdida virou energia cinética.",
+     "faz": "Isole v²",
+     "conta": "(m × v²)/2 = kqQ/(6a) → v² = 2kqQ/(6am) → v² = kqQ/(3am)",
+     "porque": "(m × v²)/2 é a energia cinética, e a partícula partiu do repouso. O 2 passa multiplicando e o m, dividindo; 2/6 = 1/3. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — v² = kqQ/(3am)",
    "checagem": "Sem a casca, o potencial em x = −a seria −kQ/a, e o ganho seria kqQ·(1 − 1/3)/a = 2kqQ/(3a), quatro vezes mais. Faz sentido que o resultado com casca seja menor: dentro do metal o campo é nulo, e de −2a a −a o túnel não acelera a partícula; só o trecho de −3a a −2a conta, e ele dá kqQ·(1/2 − 1/3)/a = kqQ/(6a).",
    "erradas": {
-    "A": "Não confere: daria m·v²/2 = kqQ/(4a), mas a queda de potencial de −kQ/(3a) para −kQ/(2a) fornece só kqQ/(6a).",
-    "C": "Sai de ignorar a casca e usar V(−a) = −kQ/a: m·v²/2 = kqQ·(1 − 1/3)/a = 2kqQ/(3a), e v² = 4kqQ/(3am).",
+    "A": "Quem marca A usa só kQ/(2a), como se a partícula viesse do infinito, e ainda esquece o 2 de (m × v²)/2. Ela sai de −3a, onde o potencial é −kQ/(3a), e só a diferença conta.",
+    "C": "Quem marca C ignora a casca e usa V(−a) = −kQ/a: a energia seria 2kqQ/(3a), e v² = 4kqQ/(3am). Dentro do metal o campo é zero, e a partícula não ganha energia de −2a até −a.",
     "D": "Não confere: daria m·v²/2 = 3kqQ/(4a), mais que os 2kqQ/(3a) que a partícula ganharia até sem a casca, o que é impossível.",
     "E": "Sai de tomar o potencial inicial como zero (como se a partícula viesse do infinito): m·v²/2 = kqQ/(2a), e v² = kqQ/(am). Ela parte de x = −3a, onde V = −kQ/(3a)."
    },
-   "armadilha": "Em x = −a a partícula está na parede interna do metal: o potencial ali é o do condutor, −kQ/(2a), e não −kQ/a da carga central sozinha.",
+   "armadilha": "Usar −kQ/a em x = −a, como se a casca não existisse, leva à C. No metal o potencial não muda: vale −kQ/(2a) nas duas faces.",
    "alerta": "",
    "essencial": {
     "pede": "v² da partícula positiva ao chegar em x = −a, partindo do repouso em x = −3a.",
@@ -1833,19 +1843,15 @@
   "quadro": [
    {
     "linha": "V(−3a) = −kQ/(3a)",
-    "nota": "fora da casca: só a carga total −Q"
+    "nota": "fora da casca"
    },
    {
     "linha": "V(−a) = −kQ/(2a)",
-    "nota": "parede interna: potencial do metal"
+    "nota": "mesmo potencial em todo o metal"
    },
    {
-    "linha": "ΔEp = kqQ·(1/2 − 1/3)/a = kqQ/(6a)",
-    "nota": "energia perdida pela partícula"
-   },
-   {
-    "linha": "m·v²/2 = kqQ/(6a)",
-    "nota": "vira energia cinética"
+    "linha": "Ec = kqQ/(6a)",
+    "nota": "carga vezes queda de potencial"
    },
    {
     "linha": "v² = kqQ/(3am)",
@@ -1870,7 +1876,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P798a0821": {
   "n": "22",
@@ -1907,45 +1916,45 @@
    "pista": "Olhe a figura e conte quantos isoladores seguram cada cabo antes de igualar as forças.",
    "passos": [
     {
-     "faz": "Ache a força máxima de um isolador",
-     "conta": "625·10⁴ N/m² × 10·10⁻⁶ m² = 62,5 N",
-     "porque": "O dado vem como força por área; a área de 10 mm² precisa estar em m² (10 mm² = 10·10⁻⁶ m²) para o produto sair em newton.",
+     "faz": "Ache a força que um isolador aguenta",
+     "conta": "A = 10 mm² = 10 × 10⁻⁶ m² | F = 625 × 10⁴ × 10 × 10⁻⁶ = 62,5 N",
+     "porque": "O limite do enunciado é força por área, 625 × 10⁴ N/m². Vezes a área A, dá a força. Como 1 mm = 10⁻³ m, 1 mm² = 10⁻⁶ m².",
      "tipo": "calcular"
     },
     {
      "faz": "Some os isoladores de um cabo",
-     "conta": "2 isoladores × 62,5 N = 125 N",
-     "porque": "Na figura cada cabo é preso por dois isoladores, um em cada extremidade; juntos eles seguram a força magnética sobre aquele cabo.",
+     "conta": "F máxima no cabo = 2 × 62,5 = 125 N",
+     "porque": "Na figura, cada cabo é preso por dois isoladores, um em cada ponta. Os dois dividem a força.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escreva a força entre os cabos",
+     "conta": "B = (µ × I)/(2π × d) | F = B × I × L | F = (µ × I² × L)/(2π × d)",
+     "porque": "O primeiro é o campo que um fio longo com corrente I cria à distância d; µ é a permeabilidade do meio. O segundo é a força desse campo no outro cabo, de comprimento L.",
      "tipo": "localizar"
     },
     {
-     "faz": "Escreva a força magnética entre os cabos",
-     "conta": "F = (8π·10⁻⁷ × I² × 10)/(2π × 0,05) = 8·10⁻⁵·I²",
-     "porque": "Correntes iguais no mesmo sentido: os cabos se atraem com F = μ·I²·L/(2π·d); o π de cima cancela com o de baixo.",
+     "faz": "Ponha os números",
+     "conta": "F = (8π × 10⁻⁷ × I² × 10)/(2π × 0,05) = 8 × 10⁻⁵ × I²",
+     "porque": "µ, L = 10 m e d = 5 cm = 0,05 m são do enunciado. O π cancela, e (8 × 10)/(2 × 0,05) = 800.",
      "tipo": "calcular"
     },
     {
-     "faz": "Iguale ao limite e isole I",
-     "conta": "8·10⁻⁵·I² = 125 → I² = 125/(8·10⁻⁵) = 1 562 500 → I = 1 250 A",
-     "porque": "A maior corrente é a que leva a força magnética exatamente ao limite dos dois isoladores.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "I = 1 250 A",
-     "porque": "É o valor da alternativa D.",
+     "faz": "Iguale ao limite e ache I",
+     "conta": "8 × 10⁻⁵ × I² = 125 → I² = 125/(8 × 10⁻⁵) = 1 562 500 | I = √1 562 500 = 1 250 A",
+     "porque": "A maior corrente é a que leva a força ao limite dos dois isoladores. A raiz se confere multiplicando: 1 250 × 1 250 = 1 562 500. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 1250 A.",
    "checagem": "Substitua de volta: com I = 1 250 A, F = 8·10⁻⁵ × 1 250² = 125 N por cabo, ou 62,5 N em cada isolador, exatamente o limite de 625·10⁴ N/m² × 10⁻⁵ m².",
    "erradas": {
-    "A": "625/√2 A não confere: dá F = 8·10⁻⁵ × (625/√2)² = 15,625 N por cabo, muito abaixo dos 125 N que os dois isoladores aguentam.",
-    "B": "625 A não confere: dá F = 31,25 N por cabo, 1/4 da força que os dois isoladores suportam; ainda caberia mais corrente.",
-    "C": "625√3 A não confere: dá F = 93,75 N por cabo, abaixo do limite de 125 N.",
-    "E": "2 500 A não confere: dá F = 500 N por cabo, 4 vezes o que os dois isoladores aguentam; eles romperiam."
+    "A": "Sai de repartir os 62,5 N pelos quatro isoladores da figura: 62,5/4 ≈ 15,6 N dá I = 625/√2 ≈ 442 A. O certo é somar os dois isoladores de cada cabo: 125 N.",
+    "B": "Sai de dividir 62,5 N por 2 em vez de multiplicar: 31,25 N dá I² = 31,25/(8 × 10⁻⁵) = 390 625 e I = 625 A. São dois isoladores por cabo: a força máxima é o dobro, 125 N.",
+    "C": "Não confere: com 625√3 A, a força no cabo seria 93,75 N, abaixo dos 125 N que ele aguenta. Chega perto quem conta um isolador só: 62,5 N dá I = 625√2 ≈ 884 A.",
+    "E": "Sai de somar as correntes dos dois cabos: 1 250 + 1 250 = 2 500 A. A pergunta é a corrente em cada cabo. Com 2 500 A em cada um, a força seria 500 N, 4 vezes o limite."
    },
-   "armadilha": "Esquecer que cada cabo tem dois isoladores: com um só (62,5 N), a corrente sairia cerca de 884 A, valor que nem está nas alternativas.",
+   "armadilha": "Somar as correntes dos dois cabos, 1 250 + 1 250, leva à alternativa E. A pergunta é a corrente em cada um.",
    "alerta": "",
    "essencial": {
     "pede": "A maior corrente em cada cabo sem romper os isoladores.",
@@ -1961,24 +1970,40 @@
   ],
   "quadro": [
    {
-    "linha": "F_isolador = 625·10⁴ × 10·10⁻⁶ = 62,5 N",
-    "nota": "mm² em m²"
+    "linha": "A = 10 mm² = 10 × 10⁻⁶ m²",
+    "nota": "1 mm² = 10⁻⁶ m²"
    },
    {
-    "linha": "F_cabo = 2 × 62,5 = 125 N",
-    "nota": "dois isoladores por cabo"
+    "linha": "F = 625 × 10⁴ × 10 × 10⁻⁶ = 62,5 N",
+    "nota": "um isolador"
    },
    {
-    "linha": "F = (8π·10⁻⁷ · I² · 10)/(2π · 0,05) = 8·10⁻⁵·I²",
+    "linha": "F máxima no cabo = 2 × 62,5 = 125 N",
+    "nota": "dois isoladores"
+   },
+   {
+    "linha": "B = (µ × I)/(2π × d)",
+    "nota": "campo de um cabo no outro"
+   },
+   {
+    "linha": "F = B × I × L",
+    "nota": "força no outro cabo"
+   },
+   {
+    "linha": "F = (µ × I² × L)/(2π × d)",
+    "nota": "junte as duas"
+   },
+   {
+    "linha": "F = (8π × 10⁻⁷ × I² × 10)/(2π × 0,05) = 8 × 10⁻⁵ × I²",
     "nota": "o π cancela"
    },
    {
-    "linha": "8·10⁻⁵·I² = 125 → I² = 1 562 500",
-    "nota": "o 8·10⁻⁵ passa dividindo"
+    "linha": "8 × 10⁻⁵ × I² = 125 → I² = 125/(8 × 10⁻⁵) = 1 562 500",
+    "nota": "força igual ao limite"
    },
    {
-    "linha": "I = 1 250 A",
-    "nota": "raiz quadrada"
+    "linha": "I = √1 562 500 = 1 250 A",
+    "nota": "1 250 × 1 250 = 1 562 500"
    }
   ],
   "visual": null,
@@ -2004,7 +2029,11 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pe183d00e": {
   "n": "19",

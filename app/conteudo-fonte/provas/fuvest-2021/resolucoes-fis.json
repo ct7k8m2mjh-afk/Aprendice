@@ -835,21 +835,27 @@
    "pista": "Que ligação mantém a mesma tensão em cada lâmpada, acesas juntas ou sozinhas?",
    "passos": [
     {
-     "faz": "Tensão nominal sempre",
-     "conta": "lâmpadas em paralelo com a fonte",
-     "porque": "Cada uma com a tensão total.",
+     "faz": "Garanta o brilho sempre igual",
+     "conta": "lâmpadas em paralelo: U₁ = U₂ = U da fonte",
+     "porque": "O brilho depende da potência, P = U²/R, e R não muda. Então cada lâmpada precisa receber sempre a tensão toda da fonte. Isso acontece em paralelo: cada uma ligada direto aos dois polos.",
      "tipo": "localizar"
     },
     {
-     "faz": "Acender individualmente",
+     "faz": "Descarte a ligação em série",
+     "conta": "em série: U₁ + U₂ = U da fonte",
+     "porque": "Uma lâmpada depois da outra divide a tensão, e cada uma brilha menos quando as duas estão acesas. É o que ocorre nos circuitos (3) e (4).",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Garanta que cada uma acenda sozinha",
      "conta": "uma chave em cada ramo",
-     "porque": "Independência.",
-     "tipo": "localizar"
+     "porque": "No circuito (1), uma chave só comanda as duas. No (5), um fio sem resistência liga os dois lados da 2ª lâmpada: a corrente vai por ele e ela nunca acende (curto-circuito).",
+     "tipo": "eliminar"
     },
     {
-     "faz": "Escolha",
-     "conta": "circuito 2: dois ramos em paralelo, cada um com sua chave",
-     "porque": "É a alternativa B.",
+     "faz": "Escolha o circuito",
+     "conta": "circuito (2): dois ramos em paralelo, cada um com sua chave",
+     "porque": "É o único que cumpre as duas exigências: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -861,7 +867,7 @@
     "D": "Quem marca D vê duas chaves e supõe independência. Mas, com as duas acesas, a 2ª lâmpada fica em série com a 1ª, e cada uma recebe só parte da tensão. E a 2ª nunca acende sozinha.",
     "E": "Quem marca E lê o fio lateral como mais um ramo em paralelo. Esse fio liga o ponto abaixo da 1ª lâmpada ao polo negativo, e a corrente toda passa por ele. A 2ª fica em curto-circuito, sem tensão, e não acende."
    },
-   "armadilha": "Escolher a ligação em série, que divide a tensão.",
+   "armadilha": "Ver uma chave para cada lâmpada e parar aí leva à C. No circuito (3) elas estão em série: juntas, dividem a tensão, e nenhuma acende sozinha.",
    "alerta": "",
    "essencial": {
     "pede": "O circuito com lâmpadas independentes e brilho constante.",
@@ -877,16 +883,12 @@
   ],
   "quadro": [
    {
-    "linha": "paralelo → tensão nominal",
-    "nota": "brilho fixo"
+    "linha": "lâmpadas em paralelo: U₁ = U₂ = U da fonte",
+    "nota": "brilho sempre igual"
    },
    {
-    "linha": "uma chave por ramo",
-    "nota": "independência"
-   },
-   {
-    "linha": "circuito 2",
-    "nota": "B"
+    "linha": "uma chave em cada ramo",
+    "nota": "acender sozinha"
    }
   ],
   "visual": null,
@@ -899,7 +901,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf7efcfb5": {
   "n": "55",

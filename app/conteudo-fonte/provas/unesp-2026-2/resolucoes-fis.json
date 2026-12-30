@@ -471,33 +471,33 @@
    "pista": "A fcem do motor soma ou subtrai da fem da bateria?",
    "passos": [
     {
-     "faz": "Subtraia as forças",
+     "faz": "Desconte a tensão do motor",
      "conta": "E − E′ = 14 − 10 = 4 V",
-     "porque": "Receptor se opõe.",
+     "porque": "A força contraeletromotriz E′ = 10 V é a tensão que o motor usa para girar. Ela se opõe à da bateria, E = 14 V. O que sobra empurra a corrente pelas resistências.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as resistências",
      "conta": "r + r′ = 2 + 2 = 4 Ω",
-     "porque": "Série.",
+     "porque": "Bateria e motor estão em série, no mesmo caminho: a corrente passa pelas duas resistências internas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Corrente",
-     "conta": "i = 4/4 = 1,0 A",
-     "porque": "É a alternativa E.",
+     "faz": "Calcule a corrente",
+     "conta": "i = (E − E′)/(r + r′) | i = 4/4 = 1,0 A",
+     "porque": "Pela lei de Ohm, a corrente é a tensão que sobra dividida pela resistência total. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 1,0 A.",
    "checagem": "Pelas tensões: a bateria entrega U = 14 − 2 × 1 = 12 V; o motor recebe U = 10 + 2 × 1 = 12 V. Os valores batem.",
    "erradas": {
-    "A": "Não confere: com 0,5 A, a bateria entregaria 13 V e o motor exigiria só 11 V; não fecha.",
-    "B": "Não confere: com 1,5 A, a bateria entregaria 11 V e o motor exigiria 13 V.",
-    "C": "Sai de usar só a resistência da bateria: (14 − 10)/2 = 2 A.",
+    "A": "Quem marca A chega a 1,0 A e reparte entre a bateria e o motor: 0,5 A. Em série a corrente não se divide: a mesma, 1,0 A, passa pelos dois.",
+    "B": "1,5 A não confere: a bateria entregaria 14 − 2 × 1,5 = 11 V, e o motor precisaria de 10 + 2 × 1,5 = 13 V. Os dois valores têm de ser iguais, e só são com 1,0 A.",
+    "C": "Quem marca C desconta os 10 V, mas usa só uma resistência interna: (14 − 10)/2 = 2,0 A. A corrente passa pela bateria e pelo motor: 4/(2 + 2) = 1,0 A.",
     "D": "Quem marca D divide os 10 V do motor pela resistência total: 10/(2 + 2) = 2,5 A. Faltou ver que esses 10 V se opõem aos 14 V da bateria. Sobram só 14 − 10 = 4 V."
    },
-   "armadilha": "Somar a fcem à fem em vez de subtrair.",
+   "armadilha": "Usar só uma das resistências internas, 4/2 = 2,0 A, leva à C. A corrente passa pela bateria e pelo motor: some 2 + 2 = 4 Ω.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente no eletroventilador.",
@@ -513,16 +513,20 @@
   ],
   "quadro": [
    {
-    "linha": "E − E′ = 4 V",
-    "nota": "forças"
+    "linha": "E − E′ = 14 − 10 = 4 V",
+    "nota": "desconte a tensão do motor"
    },
    {
-    "linha": "r + r′ = 4 Ω",
-    "nota": "resistências"
+    "linha": "r + r′ = 2 + 2 = 4 Ω",
+    "nota": "some as resistências"
+   },
+   {
+    "linha": "i = (E − E′)/(r + r′)",
+    "nota": "calcule a corrente"
    },
    {
     "linha": "i = 4/4 = 1,0 A",
-    "nota": "E"
+    "nota": "calcule a corrente"
    }
   ],
   "visual": null,
@@ -535,7 +539,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcb70175a": {
   "n": "82",

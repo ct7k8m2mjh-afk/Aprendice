@@ -432,38 +432,38 @@
    "passos": [
     {
      "faz": "Identifique a associação",
-     "conta": "R1 em série com o paralelo de R2 e R3",
-     "porque": "Leitura do circuito.",
+     "conta": "R₁: em série com a bateria | R₂ e R₃: em paralelo",
+     "porque": "Toda a corrente que sai da bateria passa por R₁, sem desvio: série. Depois o fio se abre em dois caminhos, R₂ e R₃, que se juntam de novo embaixo: paralelo.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva as correntes",
-     "conta": "i(bateria) = i1 = i2 + i3",
-     "porque": "A corrente se divide no nó.",
+     "conta": "i_bateria = i₁ | i₁ = i₂ + i₃ | i_bateria = i₂ + i₃",
+     "porque": "Em série, a corrente é a mesma. No ponto em que o fio se abre (nó), a corrente se divide, e as partes somam o que chegou.",
      "tipo": "comparar"
     },
     {
      "faz": "Escreva as tensões",
-     "conta": "ε = U1 + U2, com U2 = U3",
-     "porque": "Um caminho fechado passa por R1 e por um dos outros dois.",
+     "conta": "U₂ = U₃ | ε = U₁ + U₂",
+     "porque": "Em paralelo, a tensão é a mesma. Um caminho fechado passa por R₁ e por só um dos outros dois: somar as três tensões conta demais.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "corrente da bateria = i2 + i3 → alternativa B",
-     "porque": "Única afirmação correta.",
+     "conta": "bateria: soma das correntes em R₂ e R₃",
+     "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — a corrente elétrica na bateria é igual à soma das correntes elétricas em cada um dos resistores R2 e R3.",
+   "resposta": "Alternativa B — a corrente elétrica na bateria é igual à soma das correntes elétricas em cada um dos resistores R₂ e R₃.",
    "checagem": "Com números: ε = 12 V, R1 = 2 Ω, R2 = R3 = 4 Ω. O paralelo vale 2 Ω, o total 4 Ω, a corrente da bateria 3 A. Em R2 e R3 passam 1,5 A cada: 1,5 + 1,5 = 3 A. Tensões: U1 = 6 V e U2 = U3 = 6 V; 6 + 6 = 12 V.",
    "erradas": {
-    "A": "Somar também i1 conta a mesma corrente duas vezes: i1 já é a corrente da bateria.",
-    "C": "A tensão da bateria é U1 + U2, e não U1 + U2 + U3: R2 e R3 estão em paralelo e dividem a mesma tensão.",
-    "D": "A tensão em R2 e R3 é a da bateria menos a queda em R1; só seria igual à da bateria sem R1.",
-    "E": "As correntes só seriam iguais em uma associação toda em série; aqui i1 = i2 + i3."
+    "A": "Quem marca A trata os três como se estivessem em paralelo. R₁ está antes da divisão: i₁ já é a corrente da bateria, e somá-la de novo com i₂ e i₃ conta a mesma corrente duas vezes.",
+    "C": "Quem marca C trata os três como se estivessem em série. R₂ e R₃ estão em paralelo e têm a mesma tensão: a da bateria é U₁ + U₂, sem somar U₃.",
+    "D": "Quem marca D lembra que em paralelo a tensão é igual, mas esquece R₁ no caminho. R₁ fica com uma parte da tensão da bateria; R₂ e R₃ ficam com o resto.",
+    "E": "Quem marca E acha que a corrente é a mesma no circuito todo. Isso só vale em série; aqui ela se divide depois de R₁: i₁ = i₂ + i₃."
    },
-   "armadilha": "R1 fica no caminho de toda a corrente; R2 e R3 a dividem.",
+   "armadilha": "Somar a tensão dos três resistores, como se todos estivessem em série, leva à alternativa C. R₂ e R₃ têm a mesma tensão: conta-se uma vez só.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre correntes e tensões no circuito.",
@@ -479,28 +479,32 @@
   ],
   "quadro": [
    {
-    "linha": "R_eq = R1 + (R2 ∥ R3)",
-    "nota": "R1 em série com o paralelo"
+    "linha": "R₁: em série com a bateria",
+    "nota": "mesmo caminho"
    },
    {
-    "linha": "i(bateria) = i1",
-    "nota": "série: mesma corrente"
+    "linha": "R₂ e R₃: em paralelo",
+    "nota": "dois caminhos"
    },
    {
-    "linha": "i1 = i2 + i3",
-    "nota": "divide no nó"
+    "linha": "i_bateria = i₁",
+    "nota": "série"
    },
    {
-    "linha": "U2 = U3",
-    "nota": "paralelo: mesma tensão"
+    "linha": "i₁ = i₂ + i₃",
+    "nota": "a corrente se divide"
    },
    {
-    "linha": "ε = U1 + U2",
+    "linha": "i_bateria = i₂ + i₃",
+    "nota": "corrente da bateria"
+   },
+   {
+    "linha": "U₂ = U₃",
+    "nota": "paralelo"
+   },
+   {
+    "linha": "ε = U₁ + U₂",
     "nota": "caminho fechado"
-   },
-   {
-    "linha": "i(bateria) = i2 + i3",
-    "nota": "substitui i1"
    }
   ],
   "visual": null,
@@ -513,6 +517,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

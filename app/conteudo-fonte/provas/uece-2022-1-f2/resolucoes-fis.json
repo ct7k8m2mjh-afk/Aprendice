@@ -1617,7 +1617,7 @@
    "erradas": {
     "A": "Não confere: com m = 3,2 kg, (T₂/T₁)² = 5,2/3,2 = 1,625, e (3/2)² = 2,25.",
     "B": "Não confere: com m = 2 kg a massa total seria o dobro, e o período iria a 2 × √2 ≈ 2,8 s, não 3 s. O engano é repetir os 2 kg acrescentados.",
-    "D": "Sai de tomar T proporcional a m, sem a raiz: 3/2 = (m + 2)/m → m = 4 kg."
+    "D": "Sai de tomar T proporcional a m, sem a raiz: 3/2 = (m + 2)/m daria m = 4 kg. Quem cresce na proporção da massa é T²."
    },
    "armadilha": "Esquecer a raiz e escrever 3/2 = (m + 2)/m leva à D (4 kg). Quem é proporcional à massa é o quadrado do período.",
    "alerta": "",
@@ -1659,6 +1659,7 @@
    "lote": "fis-0034"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -1691,38 +1692,38 @@
    "pista": "Do lado de qual carga fica o ponto de campo nulo?",
    "passos": [
     {
-     "faz": "Posição de P",
-     "conta": "1/x² = 4/(x + d)² → x + d = 2x → x = d",
-     "porque": "Raiz positiva.",
+     "faz": "Descubra onde P está",
+     "conta": "P: fora do trecho entre as cargas, do lado de Q",
+     "porque": "Entre cargas de sinais opostos, os dois campos apontam para o mesmo lado e se somam. Do lado de fora eles são opostos. Para se igualarem, P tem de ficar mais perto da carga menor, Q. Chame de x a distância de P até Q; até −4Q, ela é x + d.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Iguale os dois campos",
+     "conta": "E = K × |q|/r² | K × Q/x² = K × 4Q/(x + d)² → 1/x² = 4/(x + d)² → (x + d)² = 4x²",
+     "porque": "E é o campo de uma carga q a uma distância r; K é a constante do enunciado. Para o campo total ser zero, os dois têm o mesmo valor em P. K e Q se cancelam. Depois, multiplique em cruz.",
      "tipo": "calcular"
     },
     {
-     "faz": "Potencial de Q",
-     "conta": "KQ/d",
-     "porque": "Distância d.",
+     "faz": "Ache x",
+     "conta": "x + d = 2x → d = 2x − x → x = d",
+     "porque": "Tire a raiz dos dois lados; distância é positiva. P fica a d de Q e a 2d de −4Q.",
      "tipo": "calcular"
     },
     {
-     "faz": "Potencial de −4Q",
-     "conta": "−4KQ/(2d) = −2KQ/d",
-     "porque": "Distância 2d.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Soma",
-     "conta": "V = KQ/d − 2KQ/d = −KQ/d",
-     "porque": "É a alternativa C.",
+     "faz": "Some os potenciais",
+     "conta": "V = K × q/r | V = K × Q/d + K × (−4Q)/(2d) → V = KQ/d − 2KQ/d → V = −KQ/d",
+     "porque": "No potencial de uma carga, q entra com o sinal e a distância não vai ao quadrado. Ele não tem direção, então é só somar os dois. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — −KQ/d.",
    "checagem": "Conferindo o campo em P: de Q, KQ/d²; de −4Q, 4KQ/(2d)² = KQ/d². Iguais e, do lado de fora, opostos: o campo é nulo de fato.",
    "erradas": {
-    "A": "Sai de considerar só o potencial da carga Q (KQ/d), esquecendo o de −4Q.",
-    "B": "Sai de usar a carga −4Q à distância d em vez de 2d: −4KQ/d.",
-    "D": "Sai de somar KQ/d com −4KQ/d (distância d para as duas cargas): −3KQ/d."
+    "A": "Quem marca A conta só o potencial da carga Q, KQ/d. A carga −4Q também cria potencial em P: −4KQ/(2d) = −2KQ/d. A soma é −KQ/d.",
+    "B": "Quem marca B conta só a carga −4Q e ainda usa a distância d. P está a 2d dela, o que dá −2KQ/d, e falta somar KQ/d da carga Q.",
+    "D": "Quem marca D usa a mesma distância d para as duas cargas: KQ/d − 4KQ/d = −3KQ/d. O d é a distância até Q; até −4Q são 2d."
    },
-   "armadilha": "Usar a mesma distância d para as duas cargas.",
+   "armadilha": "O d é a distância entre as cargas, mas P está a 2d de −4Q. Usar d para as duas dá −3KQ/d (D).",
    "alerta": "",
    "essencial": {
     "pede": "O potencial no ponto de campo nulo.",
@@ -1738,16 +1739,20 @@
   ],
   "quadro": [
    {
-    "linha": "x + d = 2x → x = d",
-    "nota": "posição"
+    "linha": "(x + d)² = 4x²",
+    "nota": "campos iguais em P"
    },
    {
-    "linha": "V = KQ/d − 4KQ/(2d)",
-    "nota": "potenciais"
+    "linha": "x = d",
+    "nota": "P está a d de Q e a 2d de −4Q"
+   },
+   {
+    "linha": "V = KQ/d − 2KQ/d",
+    "nota": "soma com sinal"
    },
    {
     "linha": "V = −KQ/d",
-    "nota": "C"
+    "nota": "potencial em P"
    }
   ],
   "visual": null,
@@ -1760,7 +1765,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7d533c94": {
   "n": "90",
@@ -1799,44 +1807,32 @@
    "pista": "Primeiro a energia guardada; depois quanto dela sai por segundo no pulso.",
    "passos": [
     {
-     "faz": "Energia",
-     "conta": "E = (40 × 10⁻⁶ · 3000²)/2",
-     "porque": "3000² = 9 × 10⁶.",
+     "faz": "Calcule a energia guardada",
+     "conta": "E = (C × V²)/2 → E = (40 × 10⁻⁶ × 3000²)/2 → E = (40 × 10⁻⁶ × 9 × 10⁶)/2 → E = 360/2 → E = 180 J",
+     "porque": "E é a energia de um capacitor de capacitância C ligado a uma tensão V. Do enunciado: C = 40 µF = 40 × 10⁻⁶ F e V = 3000 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule",
-     "conta": "E = (40 × 10⁻⁶ · 9 × 10⁶)/2 = 360/2 = 180 J",
-     "porque": "10⁻⁶ · 10⁶ = 1.",
+     "faz": "Divida a energia pelo tempo",
+     "conta": "P = E/(Δt) → P = 180/(2 × 10⁻³) → P = 90 000 W",
+     "porque": "Potência média é a energia entregue dividida pelo tempo Δt. Toda a energia passa ao paciente em 2 ms = 2 × 10⁻³ s (mili é a milésima parte).",
      "tipo": "calcular"
     },
     {
-     "faz": "Potência",
-     "conta": "P = 180/(2 × 10⁻³) = 90000 W",
-     "porque": "Energia por tempo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Em kW",
-     "conta": "P = 90 kW",
-     "porque": "1 kW = 1000 W.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "90 kW",
-     "porque": "Alternativa B.",
+     "faz": "Passe para kW",
+     "conta": "P = 90 000/1000 → P = 90 kW",
+     "porque": "1 kW são 1000 W, e a questão pede em kW. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 90.",
    "checagem": "Volte da resposta: 90 kW · 2 × 10⁻³ s = 90000 · 0,002 = 180 J, e (40 × 10⁻⁶ · 3000²)/2 = 360/2 = 180 J. Confere.",
    "erradas": {
-    "A": "Sai de esquecer o 2 da energia: C·V² = 360 J; 360/(2 × 10⁻³) = 180000 W = 180 kW.",
-    "C": "Não confere: 30 kW em 2 ms daria só 60 J, e o capacitor guarda 180 J.",
-    "D": "Não confere: 360 kW em 2 ms daria 720 J, quatro vezes a energia guardada."
+    "A": "Sai de esquecer o 2 da energia: C × V² = 360 J; 360/(2 × 10⁻³) = 180000 W = 180 kW.",
+    "C": "Sai de esquecer o quadrado da tensão: (40 × 10⁻⁶ × 3000)/2 = 0,06 J, e 0,06/(2 × 10⁻³) = 30, que seriam watts. A tensão entra ao quadrado na energia.",
+    "D": "Sai de parar em C × V² = 360, sem dividir por 2 e sem dividir pelo tempo. Isso está em joules, não em kW. A energia é 180 J, e 180/(2 × 10⁻³) = 90 000 W, ou 90 kW."
    },
-   "armadilha": "Esquecer o 2 na energia do capacitor ou errar a conversão de ms.",
+   "armadilha": "Esquecer o 2 da energia: com 360 J no lugar de 180 J, a potência sai 180 kW, a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A potência média do pulso em kW.",
@@ -1856,20 +1852,20 @@
   ],
   "quadro": [
    {
-    "linha": "E = (40 × 10⁻⁶ · 9 × 10⁶)/2",
-    "nota": "energia"
+    "linha": "E = (C × V²)/2",
+    "nota": "energia do capacitor"
    },
    {
-    "linha": "E = 360/2 = 180 J",
-    "nota": "conta"
+    "linha": "E = 180 J",
+    "nota": "energia guardada"
    },
    {
-    "linha": "P = 180/(2 × 10⁻³) = 90000 W",
-    "nota": "potência média"
+    "linha": "P = 180/(2 × 10⁻³)",
+    "nota": "energia dividida pelo tempo"
    },
    {
     "linha": "P = 90 kW",
-    "nota": "alternativa B"
+    "nota": "potência média"
    }
   ],
   "visual": null,
@@ -1882,7 +1878,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf78fcd82": {
   "n": "93",
@@ -1913,38 +1912,32 @@
    "pista": "Qual o ângulo entre a força magnética e o deslocamento em cada instante?",
    "passos": [
     {
-     "faz": "Ângulo",
-     "conta": "F ⊥ v em todo instante",
-     "porque": "Força magnética.",
+     "faz": "Veja a direção da força",
+     "conta": "F perpendicular a v",
+     "porque": "A força magnética é sempre perpendicular à velocidade. No círculo, ela aponta para o centro, e a partícula anda de lado para ela.",
      "tipo": "localizar"
     },
     {
-     "faz": "Trabalho em cada trecho",
-     "conta": "τ = F·d·cos 90° = 0",
-     "porque": "cos 90° = 0.",
+     "faz": "Calcule o trabalho num pedacinho",
+     "conta": "trabalho = F × d × cos 90° = 0",
+     "porque": "Trabalho é a energia que a força dá ou tira do corpo: força, vezes distância, vezes o cosseno do ângulo entre elas. Com 90°, o cosseno é 0.",
      "tipo": "calcular"
     },
     {
-     "faz": "Em uma volta",
-     "conta": "soma de zeros = 0",
-     "porque": "Todos os trechos dão zero.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "nulo",
-     "porque": "Alternativa D.",
+     "faz": "Some a volta inteira",
+     "conta": "trabalho na volta = 0 + 0 + ... + 0 = 0",
+     "porque": "Em todos os pedacinhos o ângulo é 90°, e a soma de zeros é zero. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — nulo.",
    "checagem": "Pela energia: a partícula faz movimento circular uniforme, com velocidade de módulo constante; a energia cinética não muda, e pelo teorema da energia cinética o trabalho total é zero.",
    "erradas": {
-    "A": "Sai de multiplicar a força pelo diâmetro: q·v·B · 2R, como se a força fosse paralela ao deslocamento.",
-    "B": "Não confere: mv²R nem tem unidade de energia (sobra um metro), e a força magnética é perpendicular ao deslocamento, então o trabalho é nulo.",
-    "C": "Não confere: qualquer valor não nulo contradiz a força perpendicular ao deslocamento em todos os instantes."
+    "A": "Sai de multiplicar a força pelo diâmetro: q × v × B × 2R, como se a força fosse paralela ao deslocamento.",
+    "B": "Quem marca B parte da força centrípeta, (m × v²)/R, e tenta multiplicar por uma distância, mas põe o R no lugar errado. O resultado nem é energia. E a força é perpendicular ao movimento: trabalho nulo.",
+    "C": "Quem marca C sabe que a força é q × v × B e divide pelo diâmetro 2R, em vez de olhar o ângulo. Trabalho não é força dividida por distância; e, com 90° entre força e movimento, ele é nulo."
    },
-   "armadilha": "Calcular trabalho como força vezes distância sem olhar o ângulo.",
+   "armadilha": "Multiplicar a força q × v × B pelo diâmetro 2R leva à alternativa A. A força é perpendicular ao movimento: o trabalho é zero.",
    "alerta": "",
    "essencial": {
     "pede": "O trabalho da força magnética numa volta.",
@@ -1964,20 +1957,16 @@
   ],
   "quadro": [
    {
-    "linha": "F ⊥ v",
-    "nota": "força magnética"
+    "linha": "F perpendicular a v",
+    "nota": "aponta para o centro"
    },
    {
-    "linha": "τ = F·d·cos 90° = 0",
-    "nota": "cada trecho"
+    "linha": "trabalho = F × d × cos 90° = 0",
+    "nota": "cos 90° = 0"
    },
    {
-    "linha": "τ_volta = 0",
-    "nota": "soma"
-   },
-   {
-    "linha": "Resposta: D",
-    "nota": "nulo"
+    "linha": "trabalho na volta = 0 + 0 + ... + 0 = 0",
+    "nota": "soma de zeros"
    }
   ],
   "visual": null,
@@ -1990,7 +1979,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2edc455f": {
   "n": "88",
@@ -2135,27 +2127,21 @@
    "passos": [
     {
      "faz": "Ache a resistência do pedaço curto",
-     "conta": "R1 = 32 · (1/4) → R1 = 8 Ω",
-     "porque": "Com o mesmo ρ e a mesma A, um quarto do comprimento tem um quarto da resistência.",
+     "conta": "R = (ρ × L)/A | R₁ = 32 × (1/4) = 8 Ω",
+     "porque": "É a resistência de um fio: ρ é a resistividade do material e A, a área. Os dois não mudam, então R é proporcional ao comprimento L: um quarto do fio tem um quarto dos 32 Ω.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a resistência do pedaço longo",
-     "conta": "R2 = 32 · (3/4) → R2 = 24 Ω",
-     "porque": "Três quartos do comprimento, três quartos da resistência; 8 + 24 = 32 Ω.",
+     "conta": "R₂ = 32 × (3/4) = 24 Ω",
+     "porque": "Três quartos do comprimento têm três quartos da resistência.",
      "tipo": "calcular"
     },
     {
      "faz": "Associe em paralelo",
-     "conta": "Req = (8 · 24)/(8 + 24) → 192/32 = 6 Ω",
-     "porque": "Os dois pedaços foram ligados em paralelo à mesma fonte.",
+     "conta": "R_eq = (R₁ × R₂)/(R₁ + R₂) → R_eq = (8 × 24)/(8 + 24) = 192/32 = 6 Ω",
+     "porque": "O enunciado diz que as partes foram ligadas em paralelo. Para dois resistores, vale o produto dividido pela soma. É a alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "Req = 6 Ω",
-     "porque": "É o valor da alternativa D.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 6 Ω.",
@@ -2165,7 +2151,7 @@
     "B": "8 Ω é só o pedaço de L/4; em paralelo com o de 24 Ω o equivalente fica menor que 8 Ω.",
     "C": "24 Ω é só o pedaço de 3L/4; o paralelo com o de 8 Ω reduz o valor para 6 Ω."
    },
-   "armadilha": "Esquecer que, em paralelo, a resistência equivalente é menor que a menor das resistências.",
+   "armadilha": "Somar os pedaços, como se estivessem em série, leva à A (8 + 24 = 32 Ω). Em paralelo o resultado é menor que o menor pedaço, 8 Ω.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência equivalente dos dois pedaços em paralelo.",
@@ -2181,20 +2167,16 @@
   ],
   "quadro": [
    {
-    "linha": "R1 = 32 · 1/4 = 8 Ω",
+    "linha": "R₁ = 32 × (1/4) = 8 Ω",
     "nota": "pedaço de L/4"
    },
    {
-    "linha": "R2 = 32 · 3/4 = 24 Ω",
+    "linha": "R₂ = 32 × (3/4) = 24 Ω",
     "nota": "pedaço de 3L/4"
    },
    {
-    "linha": "Req = (8 · 24)/(8 + 24) = 192/32",
+    "linha": "R_eq = (8 × 24)/(8 + 24) = 192/32 = 6 Ω",
     "nota": "paralelo"
-   },
-   {
-    "linha": "Req = 6 Ω",
-    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -2207,6 +2189,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

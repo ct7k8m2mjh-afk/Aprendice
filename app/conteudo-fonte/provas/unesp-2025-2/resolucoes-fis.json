@@ -604,27 +604,33 @@
    "pista": "Monte um circuito série para cada jogador.",
    "passos": [
     {
-     "faz": "Jogador 1",
-     "conta": "i₁ = 20/(5 + 25 + 10) = 0,5 A → P₁ = 10 × 0,25 = 2,5 W",
-     "porque": "Série.",
+     "faz": "Calcule a corrente do jogador 1",
+     "conta": "i = E/(r + R + RL) | i₁ = 20/(5 + 25 + 10) = 0,5 A",
+     "porque": "Com a chave C1 fechada, a corrente i tem um caminho único: gerador (r = 5 Ω), resistor R1 (25 Ω) e lâmpada (RL = 10 Ω). Em série (em fila) as resistências se somam. A corrente é a tensão do gerador, E = 20 V, dividida pela soma: lei de Ohm.",
      "tipo": "calcular"
     },
     {
-     "faz": "Tempo e energia 1",
-     "conta": "4 × 2 s = 8 s → 2,5 × 8 = 20 J",
-     "porque": "Quatro acionamentos.",
+     "faz": "Calcule a potência da lâmpada 1",
+     "conta": "P = RL × i² | P₁ = 10 × 0,5² = 2,5 W",
+     "porque": "Temos a resistência da lâmpada e a corrente nela. Essa fórmula dá a potência P que só a lâmpada dissipa, sem o resto do circuito.",
      "tipo": "calcular"
     },
     {
-     "faz": "Jogador 2",
-     "conta": "i₂ = 20/(5 + 35 + 10) = 0,4 A → P₂ = 1,6 W; 6 × 2 s = 12 s → 19,2 J",
-     "porque": "Seis acionamentos.",
+     "faz": "Calcule a energia da lâmpada 1",
+     "conta": "energia = P × Δt | 4 × 2 = 8 s | lâmpada 1: 2,5 × 8 = 20 J",
+     "porque": "Energia é potência vezes tempo aceso. Foram 4 acionamentos de 2 s cada um.",
      "tipo": "calcular"
     },
     {
-     "faz": "Total",
+     "faz": "Repita para o jogador 2",
+     "conta": "i₂ = 20/(5 + 35 + 10) = 0,4 A | P₂ = 10 × 0,4² = 1,6 W | 6 × 2 = 12 s | lâmpada 2: 1,6 × 12 = 19,2 J",
+     "porque": "Com C2 fechada, o caminho passa por R2 = 35 Ω. Foram 6 acionamentos de 2 s.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some as energias",
      "conta": "20 + 19,2 = 39,2 J",
-     "porque": "É a alternativa B.",
+     "porque": "A pergunta é o total das duas lâmpadas. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -633,10 +639,10 @@
    "erradas": {
     "A": "Quem marca A soma dois erros. Usa a potência total do gerador (E × i), não só a da lâmpada. E conta 1 s por acionamento, em vez de 2 s: 20 × 0,5 × 4 + 20 × 0,4 × 6 = 40 + 48 = 88 J.",
     "C": "Quem marca C multiplica a potência de cada lâmpada pelo número de acionamentos e esquece os 2 s de cada um: 2,5 × 4 + 1,6 × 6 = 10 + 9,6 = 19,6 J. Os tempos certos são 8 s e 12 s.",
-    "D": "Não confere: 94,5 J não sai das potências 2,5 W e 1,6 W com os tempos de 8 s e 12 s.",
+    "D": "94,5 J não confere e passa do possível. Nenhuma lâmpada dissipa mais que 2,5 W, e elas ficam acesas 8 + 12 = 20 s no total: no máximo 2,5 × 20 = 50 J. Só passa disso quem inclui a energia de outras partes do circuito.",
     "E": "Sai de usar a potência total do gerador (E × i) em vez da potência nas lâmpadas: 20 × 0,5 × 8 + 20 × 0,4 × 12 = 80 + 96 = 176 J."
    },
-   "armadilha": "Calcular a energia de todo o circuito, não só das lâmpadas.",
+   "armadilha": "Usar a potência do gerador inteiro (E × i) em vez da potência da lâmpada (RL × i²) leva à E, 176 J. A pergunta é só das lâmpadas.",
    "alerta": "",
    "essencial": {
     "pede": "A energia total dissipada pelas duas lâmpadas.",
@@ -652,16 +658,32 @@
   ],
   "quadro": [
    {
-    "linha": "i₁ = 20/40 = 0,5 A ; P₁ = 2,5 W",
-    "nota": "jogador 1"
+    "linha": "i₁ = 20/(5 + 25 + 10) = 0,5 A",
+    "nota": "jogador 1: passa por R1"
    },
    {
-    "linha": "i₂ = 20/50 = 0,4 A ; P₂ = 1,6 W",
-    "nota": "jogador 2"
+    "linha": "P₁ = 10 × 0,5² = 2,5 W",
+    "nota": "só a lâmpada"
    },
    {
-    "linha": "2,5 × 8 + 1,6 × 12 = 39,2 J",
-    "nota": "B"
+    "linha": "lâmpada 1: 2,5 × 8 = 20 J",
+    "nota": "potência vezes tempo"
+   },
+   {
+    "linha": "i₂ = 20/(5 + 35 + 10) = 0,4 A",
+    "nota": "jogador 2: passa por R2"
+   },
+   {
+    "linha": "P₂ = 10 × 0,4² = 1,6 W",
+    "nota": "só a lâmpada"
+   },
+   {
+    "linha": "lâmpada 2: 1,6 × 12 = 19,2 J",
+    "nota": "potência vezes tempo"
+   },
+   {
+    "linha": "20 + 19,2 = 39,2 J",
+    "nota": "as duas lâmpadas"
    }
   ],
   "visual": null,
@@ -674,7 +696,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6ffc283e": {
   "n": "78",

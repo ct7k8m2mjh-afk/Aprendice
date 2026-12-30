@@ -557,13 +557,13 @@
     {
      "faz": "Leia o ponto",
      "conta": "d = 1,0 m: F = 36 × 10⁻⁵ N",
-     "porque": "No eixo de F, os valores estão em 10⁻⁵ N. O ponto de 1,0 m está bem em cima da marca, com 36,00: é o mais seguro de ler.",
+     "porque": "No eixo de F, os valores estão em 10⁻⁵ N. Use o ponto de 1,0 m, ligado a 36,00. Os outros saíram fora do lugar no desenho da prova: pela lei de Coulomb, 9,00, 4,00 e 2,25 são as forças a 2, 3 e 4 m.",
      "tipo": "localizar"
     },
     {
      "faz": "Razão",
      "conta": "F × d² = k × q² (não muda) | F₂ × (6 × 10⁻³)² = 36 × 10⁻⁵ × 1²",
-     "porque": "Lei de Coulomb: F = k × q²/d², com k constante e q a carga. O gráfico mostra o quadrado: d dobra de 1 para 2 m e F cai 4 vezes, de 36 para 9. Cargas e meio são os mesmos, então F × d² é igual nas duas distâncias. Em metro: 6 mm = 6 × 10⁻³ m.",
+     "porque": "Lei de Coulomb: F = k × q²/d², com k constante e q a carga. Passando o d² para o outro lado, F × d² = k × q². As cargas e o meio são os mesmos, então F × d² é igual nas duas distâncias. Em metro: 6 mm = 6 × 10⁻³ m.",
      "tipo": "calcular"
     },
     {
@@ -624,6 +624,7 @@
    "lote": "fis-0035"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -663,21 +664,21 @@
    "pista": "A maior potência nem sempre dá a maior corrente: veja a tensão.",
    "passos": [
     {
-     "faz": "Geladeira e ferro",
-     "conta": "360/120 = 3 A ; 2520/120 = 21 A",
-     "porque": "120 V.",
+     "faz": "Isole a corrente",
+     "conta": "P = U × i → i = P/U",
+     "porque": "A potência P é a tensão U vezes a corrente i. A tabela dá P e U de cada aparelho; para achar i, U passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ar e chuveiro",
-     "conta": "3300/220 = 15 A ; 4400/220 = 20 A",
-     "porque": "220 V.",
+     "faz": "Calcule a corrente de cada aparelho",
+     "conta": "geladeira: 360/120 → 3 A | ferro: 2520/120 → 21 A | ar-condicionado: 3300/220 → 15 A | chuveiro: 4400/220 → 20 A",
+     "porque": "Potência dividida pela tensão, com os valores da linha de cada aparelho na tabela.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare",
-     "conta": "maior: ferro, 21 A",
-     "porque": "É a alternativa B.",
+     "conta": "21 A > 20 A > 15 A > 3 A",
+     "porque": "A maior corrente é a do ferro elétrico, 21 A, mesmo com potência menor que a do chuveiro, porque a tensão dele é menor. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -685,10 +686,10 @@
    "checagem": "O chuveiro tem a maior potência, mas funciona em 220 V; o ferro, em 120 V, precisa de mais corrente: 21 A contra 20 A.",
    "erradas": {
     "A": "Quem marca A inverte a fórmula e faz i = U/P: a geladeira fica com 120/360, cerca de 0,33, o maior valor. A corrente é i = P/U: a geladeira tem só 3 A.",
-    "C": "Não confere: o ar-condicionado consome 3300/220 = 15 A.",
+    "C": "Quem marca C olha só a tensão alta, 220 V, e a potência grande. O ar-condicionado tem 3300/220 = 15 A, menos que os 21 A do ferro (2520/120).",
     "D": "Sai de escolher a maior potência: o chuveiro tem 4400 W, mas em 220 V a corrente é 20 A, menor que os 21 A do ferro."
    },
-   "armadilha": "Escolher o aparelho de maior potência sem olhar a tensão.",
+   "armadilha": "Escolher a maior potência: o chuveiro, com 4400 W, leva à alternativa D. Ele funciona em 220 V e puxa 20 A; o ferro, em 120 V, puxa 21 A.",
    "alerta": "",
    "essencial": {
     "pede": "O aparelho de maior corrente.",
@@ -704,16 +705,20 @@
   ],
   "quadro": [
    {
-    "linha": "3 A ; 21 A",
-    "nota": "120 V"
+    "linha": "i = P/U",
+    "nota": "isola a corrente"
    },
    {
-    "linha": "15 A ; 20 A",
-    "nota": "220 V"
+    "linha": "21 A",
+    "nota": "ferro elétrico"
    },
    {
-    "linha": "ferro",
-    "nota": "B"
+    "linha": "20 A",
+    "nota": "chuveiro"
+   },
+   {
+    "linha": "21 A > 20 A > 15 A > 3 A",
+    "nota": "o ferro tem a maior"
    }
   ],
   "visual": null,
@@ -726,6 +731,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

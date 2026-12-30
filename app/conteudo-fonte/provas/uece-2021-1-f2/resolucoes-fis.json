@@ -1887,26 +1887,32 @@
    "pista": "Que tensão o resistor tem de \"segurar\"?",
    "passos": [
     {
-     "faz": "Tensão no resistor",
-     "conta": "12 − 4 = 8 V",
-     "porque": "Série.",
+     "faz": "Ache a tensão no resistor",
+     "conta": "U = U_L + U_R → 12 = 4 + U_R → U_R = 8 V",
+     "porque": "LED e resistor estão em série: a mesma corrente passa pelos dois, e as tensões deles somam a da fonte, U = 12 V. O LED fica com no máximo U_L = 4 V (enunciado); o resto, U_R, fica no resistor.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resistência mínima",
-     "conta": "R = 8/0,020 = 400 Ω",
-     "porque": "É a alternativa A.",
+     "faz": "Passe a corrente para ampère",
+     "conta": "i = 20 mA → i = 0,020 A",
+     "porque": "O m (mili) divide por 1000. A lei de Ohm pede ampère para a resistência sair em ohm.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a resistência mínima",
+     "conta": "U_R = R × i → R = U_R/i → R = 8/0,020 → R = 400 Ω",
+     "porque": "É a lei de Ohm no resistor, com a corrente máxima do LED. Uma resistência menor deixaria passar mais que 20 mA; por isso 400 Ω é o mínimo. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 400 Ω.",
    "checagem": "Teste de um valor menor: com 200 Ω, se o LED ficasse com 4 V, o resistor teria 8 V e a corrente seria 8/200 = 40 mA, o dobro do máximo. Por isso 400 Ω é o mínimo.",
    "erradas": {
-    "B": "Não confere: com 80 Ω e 8 V no resistor, a corrente seria 0,1 A, cinco vezes o máximo.",
-    "C": "Sai de usar a tensão do LED no resistor: 4/0,020 = 200 Ω.",
-    "D": "Não confere: com 120 Ω e 8 V no resistor, a corrente seria cerca de 67 mA."
+    "B": "Sai de multiplicar os números do LED: 4 × 20 = 80. A resistência é tensão dividida por corrente, e a tensão é a do resistor: 8/0,020 = 400 Ω.",
+    "C": "Sai de usar no resistor a tensão do LED: 4/0,020 = 200 Ω. O resistor fica com o que sobra da fonte: 12 − 4 = 8 V.",
+    "D": "120 Ω não confere: com 8 V no resistor, a corrente seria 8/120 ≈ 0,067 A = 67 mA, mais que o triplo do máximo do LED. O valor sai de dividir os 8 V do resistor por 0,020 A: 400 Ω."
    },
-   "armadilha": "Usar a tensão do LED (4 V) no resistor.",
+   "armadilha": "Usar no resistor os 4 V do LED dá 200 Ω, a alternativa C. O resistor fica com o resto da fonte: 12 − 4 = 8 V.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência mínima em série com o LED.",
@@ -1922,12 +1928,16 @@
   ],
   "quadro": [
    {
-    "linha": "U_R = 12 − 4 = 8 V",
-    "nota": "série"
+    "linha": "U_R = 8 V",
+    "nota": "o que sobra da fonte"
    },
    {
-    "linha": "R = 8/0,020 = 400 Ω",
-    "nota": "A"
+    "linha": "i = 0,020 A",
+    "nota": "corrente máxima"
+   },
+   {
+    "linha": "R = 400 Ω",
+    "nota": "lei de Ohm"
    }
   ],
   "visual": null,
@@ -1940,7 +1950,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5c263a26": {
   "n": "97",
@@ -1976,21 +1989,27 @@
    "pista": "O que acontece com a área quando o diâmetro cai para d/2?",
    "passos": [
     {
-     "faz": "Nova resistência",
-     "conta": "A₂ = A/4 → R₂ = 4R",
-     "porque": "R ∝ 1/A.",
+     "faz": "Ache a área do segundo fio",
+     "conta": "A = (π × d²)/4 | A₂ = (π × (d/2)²)/4 → A₂ = A/4",
+     "porque": "A seção do fio é um círculo de diâmetro d. O diâmetro cai à metade e entra ao quadrado: a área cai a 1/4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Nova potência",
-     "conta": "P₂ = (2U)²/(4R) = 4U²/(4R) = U²/R",
-     "porque": "Os fatores se cancelam.",
+     "faz": "Ache a resistência do segundo fio",
+     "conta": "R = (ρ × L)/A | R₂ = (ρ × L)/(A/4) → R₂ = 4R",
+     "porque": "Essa fórmula liga a resistência às medidas do fio. O material (resistividade ρ) e o comprimento L são os mesmos; a área divide, então área 4 vezes menor dá resistência 4 vezes maior.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "P₂ = 200 W",
-     "porque": "É a alternativa B.",
+     "faz": "Escreva as duas potências",
+     "conta": "P = U²/R | P₁ = U²/R → P₁ = 200 W | P₂ = (2U)²/(4R)",
+     "porque": "A potência P é a energia dissipada por segundo. Use P = U²/R porque o enunciado dá a tensão U (voltagem) aplicada no fio. No segundo, a tensão é 2U e a resistência, 4R.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Simplifique",
+     "conta": "P₂ = 4U²/(4R) → P₂ = U²/R → P₂ = 200 W",
+     "porque": "O 2 também é elevado ao quadrado e vira 4, que cancela com o 4 da resistência. Sobra a potência do primeiro fio: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -2001,7 +2020,7 @@
     "C": "Sai de considerar só a tensão dobrada: 200 × 4 = 800 W, esquecendo que a resistência fica 4 vezes maior.",
     "D": "Sai de tomar a área proporcional ao diâmetro (R × 2): 200 × 4/2 = 400 W."
    },
-   "armadilha": "Achar que a área é proporcional ao diâmetro, e não ao quadrado dele.",
+   "armadilha": "Achar que metade do diâmetro dá metade da área faz a resistência só dobrar: (200 × 4)/2 = 400 W, alternativa D. A área depende do diâmetro ao quadrado e cai a 1/4.",
    "alerta": "",
    "essencial": {
     "pede": "A potência no segundo fio.",
@@ -2017,16 +2036,20 @@
   ],
   "quadro": [
    {
+    "linha": "A₂ = A/4",
+    "nota": "metade do diâmetro"
+   },
+   {
     "linha": "R₂ = 4R",
-    "nota": "área A/4"
+    "nota": "área 4 vezes menor"
    },
    {
     "linha": "P₂ = (2U)²/(4R)",
-    "nota": "P = U²/R"
+    "nota": "tensão dobrada"
    },
    {
-    "linha": "= 200 W",
-    "nota": "B"
+    "linha": "P₂ = 200 W",
+    "nota": "o 4 cancela"
    }
   ],
   "visual": null,
@@ -2039,7 +2062,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8b293615": {
   "n": "99",
@@ -2069,27 +2095,27 @@
    "pista": "Um próton em movimento é uma corrente. Duas correntes paralelas de mesmo sentido se atraem ou se repelem?",
    "passos": [
     {
-     "faz": "Campo do fio",
-     "conta": "B circular em volta do fio",
-     "porque": "Perpendicular à velocidade do próton.",
+     "faz": "Desenhe e ache o campo",
+     "conta": "fio em pé, corrente para cima, próton à direita | B entra na folha (⊗)",
+     "porque": "Corrente cria campo em círculos em volta do fio. Mão direita fechada no fio, polegar na corrente: à direita, os dedos entram na folha.",
      "tipo": "localizar"
     },
     {
-     "faz": "Exemplo",
-     "conta": "fio ao longo de +y, próton em +x: B ⊗; v ↑",
-     "porque": "Mão direita.",
+     "faz": "Leia a velocidade",
+     "conta": "v para cima",
+     "porque": "O próton vai no mesmo sentido da corrente. O campo entra na folha, então v e B são perpendiculares e há força.",
      "tipo": "localizar"
     },
     {
-     "faz": "Força",
-     "conta": "v (↑) × B (⊗) → para −x (rumo ao fio)",
-     "porque": "y × (−z) = −x; q > 0.",
-     "tipo": "calcular"
+     "faz": "Ache a força",
+     "conta": "v para cima e B entrando: F para a esquerda",
+     "porque": "Mão direita aberta: polegar em v, dedos em B; a palma empurra a carga positiva, como o próton, para a esquerda, onde está o fio.",
+     "tipo": "comparar"
     },
     {
      "faz": "Conclua",
      "conta": "o próton se aproxima do fio",
-     "porque": "Alternativa C.",
+     "porque": "A força puxa o próton para o fio. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -2100,7 +2126,7 @@
     "B": "Quem marca B pensa em repulsão elétrica: próton positivo perto de corrente \"positiva\". Mas o fio é neutro e a força é magnética. O próton andando é como uma corrente no mesmo sentido, e essas se atraem.",
     "D": "Quem marca D acha que, andando paralelo ao fio, o próton anda paralelo ao campo e não sofre força. Mas o campo do fio circula em volta dele: é perpendicular a v, e a força não é nula."
    },
-   "armadilha": "Achar que velocidade paralela ao fio é paralela ao campo; o campo do fio é circular, perpendicular a v.",
+   "armadilha": "Achar que andar paralelo ao fio é andar paralelo ao campo leva à alternativa D (sem desvio). O campo dá voltas no fio e é perpendicular à velocidade.",
    "alerta": "",
    "essencial": {
     "pede": "O que acontece com a trajetória do próton.",
@@ -2120,16 +2146,24 @@
   ],
   "quadro": [
    {
-    "linha": "B do fio: circular",
-    "nota": "perpendicular a v"
+    "linha": "fio em pé, corrente para cima, próton à direita",
+    "nota": "desenhe assim"
    },
    {
-    "linha": "F = q·v × B → rumo ao fio",
-    "nota": "q > 0"
+    "linha": "B entra na folha (⊗)",
+    "nota": "mão direita fechada no fio"
    },
    {
-    "linha": "Resposta: C",
-    "nota": "se aproxima"
+    "linha": "v para cima",
+    "nota": "mesmo sentido da corrente"
+   },
+   {
+    "linha": "v para cima e B entrando: F para a esquerda",
+    "nota": "mão direita aberta"
+   },
+   {
+    "linha": "o próton se aproxima do fio",
+    "nota": "puxado para o fio"
    }
   ],
   "visual": null,
@@ -2142,6 +2176,9 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

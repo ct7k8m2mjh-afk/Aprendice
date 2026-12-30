@@ -1306,27 +1306,21 @@
    "pista": "Percorra a malha no sentido da corrente e anote o que cada elemento ganha ou perde de ddp.",
    "passos": [
     {
-     "faz": "Percorra a malha",
-     "conta": "+ε − r · i − R1 · i − R2 · i − ε′ − r′ · i = 0",
-     "porque": "Lei das malhas: a bateria eleva o potencial em ε; o motor e todas as resistências o fazem cair.",
-     "tipo": "calcular"
+     "faz": "Some as tensões na volta",
+     "conta": "ε − r × i − R₁ × i − R₂ × i − ε′ − r′ × i = 0",
+     "porque": "Numa volta completa, o que se ganha de tensão é igual ao que se gasta. A bateria fornece ε (eletromotância é a força eletromotriz). Cada resistência gasta R × i, e o motor gasta ε′ para girar.",
+     "tipo": "localizar"
     },
     {
      "faz": "Junte os termos com i",
-     "conta": "ε − r · i − R1 · i − R2 · i − ε′ − r′ · i = 0 → ε − ε′ = (R1 + R2 + r + r′) · i",
-     "porque": "Os termos com i passam para um lado; a corrente é a mesma em todos, então ela fica em evidência.",
+     "conta": "ε − ε′ = r × i + R₁ × i + R₂ × i + r′ × i → ε − ε′ = (R₁ + R₂ + r + r′) × i",
+     "porque": "Os termos com i passam somando. O circuito é em série, então i é a mesma em todos e pode ficar em evidência.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole i",
-     "conta": "ε − ε′ = (R1 + R2 + r + r′) · i → i = (ε − ε′)/(R1 + R2 + r + r′)",
-     "porque": "A soma das resistências, que multiplica i, passa para o outro lado dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "numerador ε − ε′ | denominador com todas as resistências somadas",
-     "porque": "É exatamente a expressão da alternativa E.",
+     "conta": "i = (ε − ε′)/(R₁ + R₂ + r + r′)",
+     "porque": "A soma das resistências, que multiplica i, passa dividindo. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1338,7 +1332,7 @@
     "C": "Inverte o numerador (ε′ − ε, que daria corrente negativa, já que a bateria é quem move o circuito) e subtrai r′ no denominador.",
     "D": "O numerador ε − ε′ está certo, mas o denominador subtrai R2 e r′: em série, as quatro resistências se somam."
    },
-   "armadilha": "Esquecer que a contraeletromotriz do motor se SUBTRAI da fem, ou deixar de fora as resistências internas da bateria e do motor no denominador.",
+   "armadilha": "Somar ε com ε′ como se o motor também empurrasse a corrente leva à A. O motor gasta energia para girar: ε′ entra subtraindo.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão da corrente num circuito série com bateria, dois resistores e um motor.",
@@ -1354,16 +1348,16 @@
   ],
   "quadro": [
    {
-    "linha": "ε − r · i − R1 · i − R2 · i − ε′ − r′ · i = 0",
-    "nota": "lei das malhas"
+    "linha": "ε − r × i − R₁ × i − R₂ × i − ε′ − r′ × i = 0",
+    "nota": "some as tensões na volta"
    },
    {
-    "linha": "ε − ε′ = (R1 + R2 + r + r′) · i",
-    "nota": "termos com i para um lado"
+    "linha": "ε − ε′ = r × i + R₁ × i + R₂ × i + r′ × i → ε − ε′ = (R₁ + R₂ + r + r′) × i",
+    "nota": "junte os termos com i"
    },
    {
-    "linha": "i = (ε − ε′)/(R1 + R2 + r + r′)",
-    "nota": "a soma passa dividindo"
+    "linha": "i = (ε − ε′)/(R₁ + R₂ + r + r′)",
+    "nota": "isole i"
    }
   ],
   "visual": null,
@@ -1381,7 +1375,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paaf25064": {
   "n": "11",

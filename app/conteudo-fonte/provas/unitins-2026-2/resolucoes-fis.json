@@ -297,7 +297,7 @@
    "erradas": {
     "A": "Quem marca A acha que dobrar a distância só divide a força por 2 e julga a II falsa. A distância entra ao quadrado: F3 = F1/4, então F1 = 4F3, e a II é correta.",
     "B": "Quem marca B acha que a força só dobra se as duas cargas dobrarem e julga a I falsa. O que conta é o produto: q × 2q = 2q², o dobro de q × q. A I é correta.",
-    "C": "Quem marca C acha que dobrar a carga e dobrar a distância têm o mesmo efeito. Dobrar a carga aumenta a força (F2 = 2F1); dobrar a distância diminui (F3 = F1/4). Então F2 = 8F3.",
+    "C": "Quem marca C olha só o que mudou: numa situação dobrou a carga, na outra dobrou a distância, e por isso iguala F2 a F3, sem comparar cada uma com F1. Comparando, F2 = 2F1 e F1 = 4F3: a I e a II são corretas, e F2 = 8F3.",
     "E": "Quem marca E acerta a I, mas acha que dobrar a distância muda a força tanto quanto dobrar a carga e iguala F2 a F3. Como F3 = F1/4, a II é correta e a III é falsa: F2 = 8F3."
    },
    "armadilha": "A distância entra ao quadrado: dobrar d divide a força por 4, não por 2. Quem divide por 2 julga a II falsa e marca A.",
@@ -340,6 +340,7 @@
    "lote": "fis-0064"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -383,44 +384,38 @@
    "passos": [
     {
      "faz": "Calcule a potência máxima do filtro",
-     "conta": "P_máx = 220 V × 20 A = 4400 W",
-     "porque": "Somar potências equivale a somar correntes, porque a tensão é a mesma para todos.",
+     "conta": "P = U × i | P = 220 × 20 = 4400 W",
+     "porque": "Potência é tensão vezes corrente. A rede é de 220 V e o filtro suporta até 20 A. Se a soma das potências ligadas passar de 4400 W, o fusível queima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Julgue I: notebook + cafeteira",
-     "conta": "88 + 1500 = 1588 W → i = 1588/220 ≈ 7,2 A < 20 A → I correta",
-     "porque": "Abaixo do limite, o fusível não queima.",
+     "faz": "Julgue I: notebook e cafeteira",
+     "conta": "88 + 1500 = 1588 W | 1588 W < 4400 W",
+     "porque": "As potências estão no quadro da questão e se somam. Abaixo do limite, o fusível não queima: I é verdadeira.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue II: notebook + forno",
-     "conta": "88 + 2400 = 2488 W → i = 2488/220 ≈ 11,3 A < 20 A → II correta",
-     "porque": "Ainda abaixo de 20 A.",
+     "faz": "Julgue II: notebook e forno",
+     "conta": "88 + 2400 = 2488 W | 2488 W < 4400 W",
+     "porque": "Também fica abaixo do limite, e o fusível não queima: II é verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Julgue III: os três juntos",
-     "conta": "88 + 2400 + 1500 = 3988 W → i = 3988/220 ≈ 18,1 A < 20 A → III errada",
-     "porque": "Mesmo com tudo ligado, a corrente não passa de 20 A, então o fusível não queima.",
+     "conta": "88 + 2400 + 1500 = 3988 W | 3988 W < 4400 W",
+     "porque": "A III diz que o fusível queimará. Como 3988 W ainda cabem no filtro, ela é falsa. Só I e II são verdadeiras: alternativa A.",
      "tipo": "eliminar"
-    },
-    {
-     "faz": "Feche a alternativa",
-     "conta": "I e II corretas, III errada → alternativa A",
-     "porque": "Só a A traz exatamente I e II.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — I e II apenas.",
    "checagem": "Por aparelho: notebook 0,4 A, forno ≈ 10,9 A, cafeteira ≈ 6,8 A; os três somam ≈ 18,1 A, abaixo dos 20 A do fusível.",
    "erradas": {
-    "B": "Inclui a III, mas os três juntos puxam 3988/220 ≈ 18,1 A, abaixo de 20 A: o fusível não queima. E deixa de fora a II, que é correta.",
-    "C": "Deixa de fora a I, que é correta: notebook e cafeteira puxam só 1588/220 ≈ 7,2 A.",
-    "D": "Inclui a III, que é errada (18,1 A < 20 A), e exclui a I, que é correta (7,2 A).",
+    "B": "Quem marca B acha que o forno, de 2400 W, já queima o fusível sozinho com o notebook, e por isso nega a II e aceita a III. Mas 2488 W e 3988 W ficam abaixo dos 4400 W do filtro.",
+    "C": "Quem marca C acerta que os três não queimam o fusível, mas nega a I. Notebook e cafeteira somam 1588 W, menos ainda que o par da II: se a II é verdadeira, a I também é.",
+    "D": "Quem marca D nega a I e aceita a III. Notebook e cafeteira somam só 1588 W, e os três juntos, 3988 W: nos dois casos o filtro aguenta (4400 W).",
     "E": "Inclui a III: os três juntos dão 3988 W, menos que os 4400 W que o filtro aguenta, então o fusível não queima."
    },
-   "armadilha": "Achar que três aparelhos ligados juntos queimam o fusível sem fazer a conta: 3988 W ainda cabem em 4400 W.",
+   "armadilha": "Achar que três aparelhos juntos sempre queimam o fusível, sem fazer a conta, leva a aceitar a III e marcar E. Os 3988 W ainda cabem nos 4400 W.",
    "alerta": "",
    "essencial": {
     "pede": "Quais combinações de aparelhos queimam o fusível de 20 A de um filtro de linha em 220 V.",
@@ -436,20 +431,20 @@
   ],
   "quadro": [
    {
-    "linha": "P_máx = 220 × 20 = 4400 W",
-    "nota": "limite do fusível"
+    "linha": "P = 220 × 20 = 4400 W",
+    "nota": "limite do filtro"
    },
    {
-    "linha": "I: 1588/220 ≈ 7,2 A < 20 A",
-    "nota": "não queima"
+    "linha": "1588 W < 4400 W",
+    "nota": "I: não queima"
    },
    {
-    "linha": "II: 2488/220 ≈ 11,3 A < 20 A",
-    "nota": "não queima"
+    "linha": "2488 W < 4400 W",
+    "nota": "II: não queima"
    },
    {
-    "linha": "III: 3988/220 ≈ 18,1 A < 20 A",
-    "nota": "também não queima"
+    "linha": "3988 W < 4400 W",
+    "nota": "III: também não queima"
    }
   ],
   "visual": null,
@@ -462,6 +457,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

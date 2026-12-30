@@ -800,45 +800,45 @@
    "pista": "Qual é a maior potência total que a régua aguenta? Quanto já está em uso com o computador e o condicionador de ar?",
    "passos": [
     {
-     "faz": "Calcule a potência máxima",
-     "conta": "20 × 110 = 2 200 W",
-     "porque": "P = U · i, com i = 20 A.",
+     "faz": "Calcule a potência máxima da régua",
+     "conta": "P = U × i | P = 110 × 20 = 2 200 W",
+     "porque": "Potência é tensão vezes corrente. A rede é de 110 V, e a régua aguenta até 20 A. Acima disso, o fusível queima.",
      "tipo": "calcular"
     },
     {
      "faz": "Some o que fica sempre ligado",
      "conta": "250 + 1 100 = 1 350 W",
-     "porque": "Computador e condicionador de ar.",
+     "porque": "São o computador e o condicionador de ar. Aparelhos ligados juntos somam as potências. Os valores estão no quadro.",
      "tipo": "calcular"
     },
     {
-     "faz": "1ª atividade: impressora",
+     "faz": "Teste a 1ª atividade: impressora",
      "conta": "1 350 + 660 = 2 010 W",
-     "porque": "Menor que 2 200 W: funciona.",
+     "porque": "2 010 W é menor que 2 200 W: a impressão funciona.",
      "tipo": "calcular"
     },
     {
-     "faz": "2ª atividade: cafeteira",
+     "faz": "Teste a 2ª atividade: cafeteira",
      "conta": "1 350 + 900 = 2 250 W",
-     "porque": "Maior que 2 200 W: o fusível queima.",
+     "porque": "As atividades são uma por vez, então a impressora sai da soma. 2 250 W passa de 2 200 W: o fusível queima.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "1 atividade realizada",
-     "porque": "Com o fusível queimado, a régua fica inutilizada. É a alternativa D.",
+     "faz": "Conte as atividades feitas",
+     "conta": "1 atividade",
+     "porque": "Com o fusível queimado, a régua para de funcionar, e as outras duas não acontecem. Só a impressão deu certo: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D: só a impressão é possível (2 010 W); ao ligar a cafeteira, a potência vai a 2 250 W, acima de 2 200 W, e o fusível queima.",
    "checagem": "Em corrente: 2 010 ÷ 110 ≈ 18,3 A, abaixo de 20 A; 2 250 ÷ 110 ≈ 20,5 A, acima de 20 A.",
    "erradas": {
-    "A": "4 exigiria que todas coubessem. A cafeteira leva o total a 2 250 W, acima do limite de 2 200 W.",
-    "B": "3 seria o número de atividades que cabem se testadas uma a uma: impressão, luminária e secador. Mas a cafeteira, a 2ª, queima o fusível, e a régua para.",
+    "A": "Quem marca A testa cada atividade sozinha e esquece os 1 350 W do computador e do condicionador de ar, sempre ligados. Com eles, a cafeteira leva o total a 2 250 W, acima de 2 200 W.",
+    "B": "Quem marca B conta as três que cabem quando testadas uma a uma: impressão, luminária e secador. Mas a ordem importa: a cafeteira, a 2ª, queima o fusível, e a régua para.",
     "C": "Quem marca C conta também a cafeteira, como se o café ficasse pronto antes de o fusível romper. Mas, ao ligá-la, o total vai a 2 250 W, acima de 2 200 W (20 A × 110 V), e o fusível rompe na hora. Só a impressão foi realizada.",
     "E": "Quem marca E soma todos os aparelhos juntos: 3 665 W, cerca de 33,3 A. Mas as atividades são uma por vez. A impressora leva o total a 2 010 W, abaixo de 2 200 W (20 A × 110 V)."
    },
-   "armadilha": "Continuar testando a luminária e o secador depois da cafeteira; com o fusível queimado, nada mais funciona na régua.",
+   "armadilha": "Pular a cafeteira e contar as três que caberiam, impressora, luminária e secador, leva à B. O fusível queima na 2ª, e a régua para.",
    "alerta": "",
    "essencial": {
     "pede": "quantas atividades são feitas antes de o fusível queimar",
@@ -854,20 +854,28 @@
   ],
   "quadro": [
    {
-    "linha": "P máx = 20 × 110 = 2 200 W",
-    "nota": "limite da régua"
+    "linha": "P = U × i",
+    "nota": "calcule a potência máxima da régua"
+   },
+   {
+    "linha": "P = 110 × 20 = 2 200 W",
+    "nota": "calcule a potência máxima da régua"
    },
    {
     "linha": "250 + 1 100 = 1 350 W",
-    "nota": "sempre ligados"
+    "nota": "some o que fica sempre ligado"
    },
    {
     "linha": "1 350 + 660 = 2 010 W",
-    "nota": "com a impressora: cabe"
+    "nota": "teste a 1ª atividade: impressora"
    },
    {
     "linha": "1 350 + 900 = 2 250 W",
-    "nota": "com a cafeteira: passa do limite"
+    "nota": "teste a 2ª atividade: cafeteira"
+   },
+   {
+    "linha": "1 atividade",
+    "nota": "conte as atividades feitas"
    }
   ],
   "visual": {
@@ -885,7 +893,10 @@
    ],
    "data": "2026-11-11",
    "lote": "fis-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4e604a49": {
   "n": "122",
@@ -1259,38 +1270,38 @@
    "passos": [
     {
      "faz": "Descarte a ligação em paralelo",
-     "conta": "paralelo: U(C) = U(fonte) = 1,2 U",
-     "porque": "Em paralelo o aparelho continua ligado direto na fonte e recebe os 20% a mais; isso derruba A e B.",
+     "conta": "em paralelo: U_C = 1,2 × U",
+     "porque": "U é a tensão recomendada; a fonte dá 20% a mais, 1,2 × U. Em paralelo o aparelho liga direto na fonte e recebe esse excesso. Saem A e B: o resistor vai em série.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ache a tensão que sobra para R(P)",
-     "conta": "U(P) = 1,2 U − U → U(P) = 0,2 U",
-     "porque": "Em série, a tensão da fonte se reparte: o aparelho fica com U e o resistor com o excesso.",
+     "faz": "Ache a tensão que sobra para R_P",
+     "conta": "U_P = 1,2 × U − U → U_P = 0,2 × U",
+     "porque": "Em série, a tensão da fonte se reparte: o aparelho precisa ficar com U, e o resistor de proteção fica com o excesso.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use a mesma corrente para achar R(P)",
-     "conta": "R(P)/R(C) = U(P)/U(C) = 0,2U/U → R(P) = 0,2 R(C)",
-     "porque": "A corrente é a mesma nos dois; o U de cima cancela com o de baixo e sobra 0,2.",
+     "faz": "Use a mesma corrente nos dois",
+     "conta": "i = U_P/R_P = U/R_C → R_P/R_C = U_P/U → R_P/R_C = 0,2 → R_P = 0,2 × R_C",
+     "porque": "Em série a corrente é a mesma, e pela lei de Ohm i = tensão/resistência. U cancela, e R_C passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o circuito",
-     "conta": "série com R(P) = 0,2 R(C)",
-     "porque": "É o circuito E.",
+     "conta": "R_P em série, com 0,2 × R_C",
+     "porque": "É a alternativa E.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa E — resistor de proteção em série com o equipamento, com R(P) = 0,2 R(C).",
+   "resposta": "Alternativa E — resistor de proteção em série com o equipamento, com R_P = 0,2 R_C.",
    "checagem": "Substitua: em série, R(total) = 1,2 R(C) e i = 1,2U/1,2R(C) = U/R(C); a tensão no aparelho fica R(C) × U/R(C) = U, exatamente a recomendada.",
    "erradas": {
-    "A": "O valor 0,2 R(C) está certo, mas em paralelo o aparelho continua com a tensão inteira da fonte, 1,2 U.",
-    "B": "Em paralelo o aparelho recebe 1,2 U qualquer que seja R(P); e 1,2 R(C) seria errado até em série.",
+    "A": "O valor 0,2 R_C está certo, mas em paralelo o aparelho continua com a tensão inteira da fonte, 1,2 U.",
+    "B": "Em paralelo o aparelho recebe 1,2 U qualquer que seja R_P; e 1,2 R_C seria errado até em série.",
     "C": "Sai de usar o 1,2 da tensão da fonte como se fosse a razão das resistências: em série, o aparelho ficaria com 1,2U/2,2 ≈ 0,55 U, quase metade do necessário.",
-    "D": "Sai de somar R(C) à razão 1,2: 1,2 R(C) + R(C) = 2,2 R(C). Em série, o aparelho ficaria com 1,2U/3,2 = 0,375 U, muito abaixo do recomendado."
+    "D": "Sai de somar R_C à razão 1,2: 1,2 R_C + R_C = 2,2 R_C. Em série, o aparelho ficaria com 1,2U/3,2 = 0,375 U, muito abaixo do recomendado."
    },
-   "armadilha": "O resistor tem de absorver só o excesso, 0,2 U, e não 1,2 U: a resistência de proteção é 0,2 R(C).",
+   "armadilha": "Usar o 1,2 da fonte como valor do resistor leva à C. Só o excesso, 0,2 × U, cai na proteção; por isso R_P = 0,2 × R_C.",
    "alerta": "",
    "essencial": {
     "pede": "Como ligar o resistor de proteção e qual o seu valor para o aparelho receber a tensão certa de uma fonte 20% maior.",
@@ -1306,20 +1317,16 @@
   ],
   "quadro": [
    {
-    "linha": "U(fonte) = 1,2 U",
-    "nota": "20% acima da recomendada"
+    "linha": "U_P = 0,2 × U",
+    "nota": "excesso da fonte"
    },
    {
-    "linha": "U(P) = 1,2 U − U = 0,2 U",
-    "nota": "o excesso cai no resistor em série"
+    "linha": "R_P/R_C = 0,2",
+    "nota": "mesma corrente em série"
    },
    {
-    "linha": "R(P)/R(C) = 0,2U/U",
-    "nota": "mesma corrente: tensões proporcionais às resistências"
-   },
-   {
-    "linha": "R(P) = 0,2 R(C)",
-    "nota": "o U cancela"
+    "linha": "R_P = 0,2 × R_C",
+    "nota": "resistor de proteção"
    }
   ],
   "visual": null,
@@ -1332,7 +1339,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pec09032f": {
   "n": "119",
@@ -1373,26 +1383,26 @@
    "passos": [
     {
      "faz": "Calcule a resistência interna de uma placa",
-     "conta": "r = (40 − 34)/7,5 → r = 6/7,5 → r = 0,8 Ω",
-     "porque": "Os 6 V que somem quando a placa fornece 7,5 A caem dentro dela, na resistência interna.",
+     "conta": "U = ε − r × i → r = (ε − U)/i | r = (40 − 34)/7,5 = 6/7,5 = 0,8 Ω",
+     "porque": "Em circuito aberto não passa corrente e nada se perde: 40 V é a força eletromotriz (f.e.m.) ε. Com i = 7,5 A, chegam U = 34 V. Os 6 V que faltam ficam na resistência interna r.",
      "tipo": "calcular"
+    },
+    {
+     "faz": "Ache a faixa de tensão da bomba",
+     "conta": "100 − 5 = 95 V | 100 + 5 = 105 V",
+     "porque": "A bomba usa 100 V e aceita variar até 5 V para menos ou para mais.",
+     "tipo": "localizar"
     },
     {
      "faz": "Ache o menor número de placas",
      "conta": "2 placas: 2 × 34 = 68 V | 3 placas: 3 × 34 = 102 V",
-     "porque": "Em série, as tensões de operação se somam; 68 V não chega a 95 V, e 102 V está entre 95 V e 105 V.",
+     "porque": "Para aumentar a tensão, ligue as placas em série, onde as tensões se somam. Use 34 V, a tensão com a placa funcionando. Só 3 placas caem entre 95 V e 105 V.",
      "tipo": "comparar"
     },
     {
-     "faz": "Monte o gerador equivalente",
-     "conta": "ε = 3 × 40 = 120 V | r = 3 × 0,8 = 2,4 Ω",
-     "porque": "Em série, as f.e.m. e as resistências internas se somam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Confira e escolha o diagrama",
-     "conta": "U = 120 − 2,4 × 7,5 → U = 120 − 18 → U = 102 V",
-     "porque": "O gerador de 120 V e 2,4 Ω entrega 102 V, dentro da faixa da bomba: é o diagrama B.",
+     "faz": "Monte o gerador único",
+     "conta": "ε_total = 3 × 40 = 120 V | r_total = 3 × 0,8 = 2,4 Ω",
+     "porque": "O diagrama mostra a força eletromotriz e a resistência interna. Em série, as duas se somam. 120 V com 2,4 Ω é a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1404,7 +1414,7 @@
     "D": "Sai de pôr como f.e.m. a soma das tensões de operação, 3 × 34 = 102 V; com 2,4 Ω, a bomba ficaria com 102 − 18 = 84 V, abaixo de 95 V.",
     "E": "Junta os dois erros: 102 V (tensão de operação no lugar da f.e.m.) e 5,3 Ω (40/7,5, f.e.m. de uma placa dividida pela corrente)."
    },
-   "armadilha": "Os 40 V em circuito aberto são a f.e.m.; os 34 V são a tensão que sobra depois da queda na resistência interna.",
+   "armadilha": "Pôr no símbolo do gerador os 102 V de operação leva à D. Ali vai a força eletromotriz, a tensão sem corrente: 3 × 40 = 120 V.",
    "alerta": "",
    "essencial": {
     "pede": "O gerador equivalente ao menor número de placas em série que alimenta a bomba entre 95 V e 105 V.",
@@ -1420,24 +1430,36 @@
   ],
   "quadro": [
    {
-    "linha": "r = (40 − 34)/7,5",
-    "nota": "queda interna dividida pela corrente"
+    "linha": "U = ε − r × i → r = (ε − U)/i",
+    "nota": "calcule a resistência interna de uma placa"
    },
    {
-    "linha": "r = 6/7,5 = 0,8 Ω",
-    "nota": "resistência interna de uma placa"
+    "linha": "r = (40 − 34)/7,5 = 6/7,5 = 0,8 Ω",
+    "nota": "calcule a resistência interna de uma placa"
    },
    {
-    "linha": "3 × 34 = 102 V",
-    "nota": "3 placas: entre 95 V e 105 V"
+    "linha": "100 − 5 = 95 V",
+    "nota": "ache a faixa de tensão da bomba"
    },
    {
-    "linha": "ε = 3 × 40 = 120 V; r = 3 × 0,8 = 2,4 Ω",
-    "nota": "série: tudo soma"
+    "linha": "100 + 5 = 105 V",
+    "nota": "ache a faixa de tensão da bomba"
    },
    {
-    "linha": "U = 120 − 2,4 × 7,5 = 102 V",
-    "nota": "conferência no gerador equivalente"
+    "linha": "2 placas: 2 × 34 = 68 V",
+    "nota": "ache o menor número de placas"
+   },
+   {
+    "linha": "3 placas: 3 × 34 = 102 V",
+    "nota": "ache o menor número de placas"
+   },
+   {
+    "linha": "ε_total = 3 × 40 = 120 V",
+    "nota": "monte o gerador único"
+   },
+   {
+    "linha": "r_total = 3 × 0,8 = 2,4 Ω",
+    "nota": "monte o gerador único"
    }
   ],
   "visual": null,
@@ -1450,7 +1472,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P90afe8de": {
   "n": "113",
@@ -1500,7 +1525,7 @@
     {
      "faz": "Leve o desvio até a tela",
      "conta": "sem força: ponto 5 | com força para baixo: ponto 2",
-     "porque": "Sem o campo, o feixe seguiria reto até o centro da tela, o ponto 5. A força só muda o movimento na vertical: ele sai das placas inclinado para baixo, segue reto e chega abaixo do centro, no ponto 2, alternativa B.",
+     "porque": "Sem o campo, o feixe seguiria reto até o centro da tela, o ponto 5. A força empurra o elétron para baixo, e ele sai das placas inclinado. Depois delas não há força que mude a direção: ele segue reto, descendo, e chega abaixo do centro, no ponto 2, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1552,6 +1577,7 @@
    "lote": "fis-0068"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

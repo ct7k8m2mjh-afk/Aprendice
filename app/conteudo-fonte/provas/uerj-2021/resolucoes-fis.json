@@ -581,32 +581,38 @@
    "pista": "O que acontece com a tensão nos terminais quando a corrente aumenta?",
    "passos": [
     {
-     "faz": "Equação",
-     "conta": "U = ε − ri: reta de inclinação −r",
-     "porque": "r constante e não nula.",
+     "faz": "Escreva a equação do gerador",
+     "conta": "U = ε − r × i",
+     "porque": "A força eletromotriz ε é a tensão total que o gerador produz e não muda. Uma parte, r × i, se perde na resistência interna r. U é o que sobra nos terminais.",
      "tipo": "localizar"
     },
     {
-     "faz": "Extremos",
-     "conta": "i = 0 → U = ε ; U = 0 → i = ε/r",
-     "porque": "Corta os dois eixos.",
+     "faz": "Ache onde a reta começa",
+     "conta": "i = 0 | U = ε − r × 0 = ε",
+     "porque": "Sem corrente não há perda interna: a tensão é a maior possível. O gráfico começa no alto do eixo U.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "reta decrescente",
-     "porque": "É a alternativa A.",
+     "faz": "Ache onde a reta termina",
+     "conta": "U = 0 | 0 = ε − r × i → i = ε/r",
+     "porque": "Quando toda a tensão se perde dentro do gerador, U chega a zero. O gráfico toca o eixo i nesse ponto.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Escolha o gráfico",
+     "conta": "i aumenta | U diminui",
+     "porque": "Como r é constante, cada ampere a mais tira sempre a mesma tensão: é uma reta que desce. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — reta decrescente.",
    "checagem": "Com números: ε = 12 V, r = 2 Ω → i = 1 A dá 10 V, i = 3 A dá 6 V, i = 6 A dá 0. A tensão cai com a corrente.",
    "erradas": {
-    "B": "Quem marca B pensa que o gerador fornece sempre a mesma corrente. Na verdade, a resistência interna consome parte da tensão: U = ε − r·i (ε é a tensão sem corrente). U cai quando i aumenta.",
-    "C": "Sai de inverter o sinal da queda interna: U = ε + ri descreveria um receptor, não um gerador.",
-    "D": "Sai de esquecer a resistência interna: U constante = ε só vale para gerador ideal (r = 0)."
+    "B": "Quem marca B pensa que o gerador fornece sempre a mesma corrente. Mas a resistência interna consome parte da tensão, U = ε − r × i (ε é a tensão sem corrente): U cai quando i aumenta.",
+    "C": "Quem marca C pensa que mais corrente significa mais tensão, como num resistor, e troca o sinal: U = ε + r × i. No gerador, a resistência interna tira tensão: U = ε − r × i.",
+    "D": "Quem marca D esquece a resistência interna e deixa U sempre igual a ε. Isso só vale para o gerador ideal, com r = 0, e o enunciado diz que r não é nula."
    },
-   "armadilha": "Tratar o gerador real como ideal.",
+   "armadilha": "Tratar o gerador como ideal, com tensão fixa, leva à D. O enunciado avisa que r não é nula: parte da tensão se perde quando há corrente.",
    "alerta": "",
    "essencial": {
     "pede": "O gráfico U × i de um gerador real.",
@@ -622,12 +628,32 @@
   ],
   "quadro": [
    {
-    "linha": "U = ε − ri",
-    "nota": "equação"
+    "linha": "U = ε − r × i",
+    "nota": "escreva a equação do gerador"
    },
    {
-    "linha": "reta decrescente",
-    "nota": "A"
+    "linha": "i = 0",
+    "nota": "ache onde a reta começa"
+   },
+   {
+    "linha": "U = ε − r × 0 = ε",
+    "nota": "ache onde a reta começa"
+   },
+   {
+    "linha": "U = 0",
+    "nota": "ache onde a reta termina"
+   },
+   {
+    "linha": "0 = ε − r × i → i = ε/r",
+    "nota": "ache onde a reta termina"
+   },
+   {
+    "linha": "i aumenta",
+    "nota": "escolha o gráfico"
+   },
+   {
+    "linha": "U diminui",
+    "nota": "escolha o gráfico"
    }
   ],
   "visual": null,
@@ -640,7 +666,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P97432828": {
   "n": "38",
@@ -676,44 +705,38 @@
    "pista": "Iguale a força magnética à centrípeta e escreva a velocidade como ω·R.",
    "passos": [
     {
-     "faz": "Força magnética = centrípeta",
-     "conta": "|q|·v·B = m·v²/R",
-     "porque": "A força magnética mantém o círculo.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Isole v/R",
-     "conta": "v/R = |q|·B/m",
-     "porque": "Divide por m·v.",
+     "faz": "Iguale as duas forças",
+     "conta": "F magnética = q × v × B | F centrípeta = (m × v²)/R | q × v × B = (m × v²)/R",
+     "porque": "A primeira é a força do campo B sobre a carga q (sem o sinal) com velocidade v perpendicular a ele. A segunda é a força para o centro que mantém a massa m num círculo de raio R. Aqui a magnética faz esse papel.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use v = ω·R",
-     "conta": "ω = v/R = (|q|/m)·B",
-     "porque": "Velocidade angular.",
+     "faz": "Isole v/R",
+     "conta": "q × B = (m × v)/R → v/R = (q × B)/m",
+     "porque": "Um v cancela dos dois lados, e m passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Troque v/R por ω",
+     "conta": "ω = v/R | ω = (q/m) × B",
+     "porque": "A velocidade angular ω diz quantos radianos o elétron gira por segundo. É a velocidade v dividida pelo raio R. Por isso não faz falta saber v nem R.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua",
-     "conta": "ω = 1,6 × 10¹¹ · 3 × 10⁻⁵ = 4,8 × 10⁶ rad/s",
-     "porque": "1,6 · 3 = 4,8; 10¹¹ · 10⁻⁵ = 10⁶.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "4,8 × 10⁶ rad/s",
-     "porque": "Alternativa A.",
+     "conta": "ω = 1,6 × 10¹¹ × 3 × 10⁻⁵ = 4,8 × 10⁶ rad/s",
+     "porque": "q/m e B são do enunciado. 1,6 × 3 = 4,8 e 10¹¹ × 10⁻⁵ = 10⁶. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 4,8 × 10⁶.",
    "checagem": "Confira as unidades e a ordem de grandeza: (C/kg)·T = (C/kg)·kg/(C·s) = 1/s, unidade de velocidade angular; e 1,6 · 3 = 4,8 com 10¹¹ · 10⁻⁵ = 10⁶.",
    "erradas": {
-    "B": "Não confere: 4,6 × 10⁶ não sai do produto (|q|/m)·B = 4,8 × 10⁶.",
-    "C": "Não confere: 1,8 × 10⁶ exigiria B = 1,125 × 10⁻⁵ T, não 3 × 10⁻⁵ T.",
-    "D": "Não confere: 1,4 × 10⁶ não sai do produto 1,6 × 10¹¹ · 3 × 10⁻⁵."
+    "B": "Sai de somar os números em vez de multiplicar: 1,6 + 3 = 4,6. A fórmula é um produto, (q/m) × B: 1,6 × 3 = 4,8.",
+    "C": "Sai de dividir em vez de multiplicar: 3/1,6 = 1,875, cortado em 1,8. A fórmula é um produto, (q/m) × B: 1,6 × 3 = 4,8.",
+    "D": "Sai de subtrair os números em vez de multiplicar: 3 − 1,6 = 1,4. Só os expoentes se somam (11 − 5 = 6); os números se multiplicam: 1,6 × 3 = 4,8."
    },
-   "armadilha": "Procurar o raio ou a velocidade, que não são dados; ω depende só de |q|/m e B.",
+   "armadilha": "Acertar a fórmula e somar os números em vez de multiplicar (1,6 + 3 = 4,6) leva à alternativa B. ω é o produto de q/m por B.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade angular do elétron.",
@@ -733,20 +756,32 @@
   ],
   "quadro": [
    {
-    "linha": "|q|·v·B = m·v²/R",
-    "nota": "magnética = centrípeta"
+    "linha": "F magnética = q × v × B",
+    "nota": "campo na carga"
    },
    {
-    "linha": "ω = v/R = (|q|/m)·B",
-    "nota": "isola"
+    "linha": "F centrípeta = (m × v²)/R",
+    "nota": "mantém o círculo"
    },
    {
-    "linha": "ω = 1,6 × 10¹¹ · 3 × 10⁻⁵",
-    "nota": "substitui"
+    "linha": "q × v × B = (m × v²)/R",
+    "nota": "a magnética faz o papel da centrípeta"
    },
    {
-    "linha": "ω = 4,8 × 10⁶ rad/s",
-    "nota": "alternativa A"
+    "linha": "q × B = (m × v)/R → v/R = (q × B)/m",
+    "nota": "um v cancela"
+   },
+   {
+    "linha": "ω = v/R",
+    "nota": "velocidade angular"
+   },
+   {
+    "linha": "ω = (q/m) × B",
+    "nota": "junte as duas"
+   },
+   {
+    "linha": "ω = 1,6 × 10¹¹ × 3 × 10⁻⁵ = 4,8 × 10⁶ rad/s",
+    "nota": "1,6 × 3 = 4,8"
    }
   ],
   "visual": null,
@@ -759,6 +794,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

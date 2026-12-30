@@ -538,26 +538,32 @@
    "pista": "Para cada asserção, veja o que fica fixo (i ou U) e escolha a forma certa de P.",
    "passos": [
     {
-     "faz": "I",
-     "conta": "i fixa: P = i²ρL/A ∝ L → V",
-     "porque": "Diretamente proporcional.",
-     "tipo": "calcular"
+     "faz": "Escreva a resistência e a potência",
+     "conta": "R = (ρ × L)/A | P = V × i",
+     "porque": "A 2ª lei de Ohm dá a resistência R do fio: ρ é a resistividade do material (a letra r do enunciado), L o comprimento e A a área da seção. A energia dissipada por tempo é a potência P: voltagem V vezes corrente i.",
+     "tipo": "localizar"
     },
     {
-     "faz": "II",
-     "conta": "U fixa: P = U²A/(ρL) ∝ 1/L → V",
-     "porque": "Inversamente proporcional.",
-     "tipo": "calcular"
+     "faz": "Teste a I: corrente fixa",
+     "conta": "P = (R × i) × i → P = R × i² → P = (ρ × L × i²)/A",
+     "porque": "Pela 1ª lei de Ohm, V = R × i. Trocando V, a potência fica só com i, que está fixa. O L multiplica: dobrou L, dobrou P. A I é correta.",
+     "tipo": "comparar"
     },
     {
-     "faz": "III e IV",
-     "conta": "U × i = P depende de L → F | i = UA/(ρL) ∝ 1/ρ → F",
-     "porque": "Ambas falsas.",
+     "faz": "Teste a II: voltagem fixa",
+     "conta": "P = V × (V/R) → P = V²/R → P = (V² × A)/(ρ × L)",
+     "porque": "Agora V está fixa: troque i por V/R. O L divide: dobrou L, P cai à metade. A II é correta.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Teste a III e a IV",
+     "conta": "i = V/R → i = (V × A)/(ρ × L)",
+     "porque": "III: diz que V × i não muda com L, mas V × i é a potência, que muda com L. IV: diz que i cresce com a resistividade, mas ρ divide. As duas são falsas.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conclua",
-     "conta": "I e II",
+     "faz": "Junte as corretas",
+     "conta": "corretas: I e II",
      "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
@@ -565,11 +571,11 @@
    "resposta": "Alternativa B — I e II.",
    "checagem": "Com números (U = 10 V, R = 5 Ω para L e 10 Ω para 2L): P = 20 W e 10 W, ou seja, dobrar L com U fixa divide P por 2 (II). Com i = 2 A fixa: P = 20 W e 40 W (I).",
    "erradas": {
-    "A": "Inclui a III, falsa: U × i é a potência, que muda com L.",
-    "C": "Inclui a IV, falsa: com U fixa, i é inversamente proporcional a ρ; e deixa de fora a I.",
-    "D": "Inclui a III, falsa, e deixa de fora a I."
+    "A": "Quem marca A acerta a I, mas acha que o fio dissipa sempre o mesmo, qualquer que seja o tamanho. V × i é a potência, e ela muda com L: a III é falsa.",
+    "C": "Quem marca C acerta a II, mas acha que mais resistividade dá mais corrente. É o contrário: ρ maior, resistência maior, corrente menor. A IV é falsa, e a I ficou de fora.",
+    "D": "Quem marca D acerta a II, mas toma V × i como fixo. Se V não muda e L aumenta, a corrente cai, e o produto também. A III é falsa, e a I ficou de fora."
    },
-   "armadilha": "Usar P = i²R quando a tensão é que está fixa.",
+   "armadilha": "Na II, quem está fixa é a voltagem. Usar P = R × i², como na I, faz a II parecer falsa e leva à A. Com V fixa, use P = V²/R.",
    "alerta": "",
    "essencial": {
     "pede": "Quais asserções sobre o fio ôhmico são verdadeiras.",
@@ -585,16 +591,20 @@
   ],
   "quadro": [
    {
-    "linha": "I: P = i²ρL/A ∝ L",
-    "nota": "V"
+    "linha": "P = (ρ × L × i²)/A",
+    "nota": "I correta: L multiplica"
    },
    {
-    "linha": "II: P = U²A/(ρL) ∝ 1/L",
-    "nota": "V"
+    "linha": "P = (V² × A)/(ρ × L)",
+    "nota": "II correta: L divide"
    },
    {
-    "linha": "III, IV: F",
-    "nota": "B"
+    "linha": "i = (V × A)/(ρ × L)",
+    "nota": "IV falsa: ρ divide"
+   },
+   {
+    "linha": "corretas: I e II",
+    "nota": "III falsa: V × i é a potência"
    }
   ],
   "visual": null,
@@ -607,7 +617,11 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P28977a79": {
   "n": "23",
@@ -799,37 +813,37 @@
    "passos": [
     {
      "faz": "Descarte a força elétrica",
-     "conta": "fio com corrente → eletricamente neutro → força elétrica = 0",
-     "porque": "Os elétrons que se movem no fio são compensados pelos íons positivos fixos; não há carga líquida para atrair ou repelir.",
+     "conta": "fio neutro: força elétrica = 0",
+     "porque": "No fio com corrente, os elétrons andam, mas há a mesma quantidade de carga positiva parada. No total ele é neutro e não atrai nem repele a carga.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ache o campo no lugar da carga",
-     "conta": "i para cima | carga à esquerda → mão direita → B saindo do papel",
-     "porque": "Polegar na corrente; à esquerda do fio os dedos saem do papel.",
+     "faz": "Ache o campo do fio na carga",
+     "conta": "corrente para cima, carga à esquerda do fio | B sai da folha (⊙)",
+     "porque": "Corrente cria campo magnético B em círculos em volta do fio. Mão direita fechada no fio, polegar na corrente (para cima): à esquerda, os dedos saem da folha.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a força magnética",
-     "conta": "v para a direita | B para fora | q < 0 → F para cima, perpendicular a v",
-     "porque": "Para carga positiva, v × B apontaria para baixo; a carga negativa inverte: força para cima, paralela à corrente.",
-     "tipo": "calcular"
+     "conta": "v para a direita e B saindo: palma para baixo | carga negativa: F para cima",
+     "porque": "Mão direita aberta: polegar em v, dedos em B. A palma dá a força em carga positiva; a carga é negativa, e o sentido se inverte.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Conclua sobre a velocidade",
-     "conta": "F ⊥ v → trabalho = 0 → módulo de v constante, trajetória desviada → C",
-     "porque": "A força só curva a trajetória; não acelera nem freia a carga.",
+     "faz": "Veja o efeito na velocidade",
+     "conta": "F perpendicular a v: muda a direção, não o módulo",
+     "porque": "Força de lado não empurra para a frente nem para trás: não realiza trabalho. A carga é desviada e o valor de v se mantém: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a carga será desviada magneticamente, mantendo o módulo da velocidade.",
    "checagem": "Pela energia: o trabalho de uma força é F × d × cos 90° = 0 quando a força é perpendicular ao deslocamento; sem trabalho, a energia cinética, e portanto o módulo da velocidade, não muda.",
    "erradas": {
-    "A": "O fio com corrente é neutro, sem força elétrica; e uma repulsão contra a aproximação diminuiria a velocidade, não aumentaria.",
-    "B": "A força magnética aqui aponta para cima, perpendicular a v e paralela ao fio, não para o fio; e, perpendicular a v, não muda o módulo da velocidade.",
-    "D": "A carga se move num campo magnético não paralelo a v (v para a direita, B saindo do papel), então sofre força magnética."
+    "A": "Quem marca A imagina o fio carregado, repelindo a carga negativa. O fio com corrente é neutro: não há força elétrica. E uma repulsão frearia a carga que se aproxima.",
+    "B": "Quem marca B lembra que fios com corrente podem se atrair. Aqui a carga anda rumo ao fio, e a força magnética é perpendicular a esse movimento: ela desvia para cima, sem mudar o módulo de v.",
+    "D": "Quem marca D para no fio neutro, sem força elétrica, e esquece o campo magnético que a corrente cria. A carga se move perpendicular a esse campo e sofre força magnética."
    },
-   "armadilha": "Achar que o fio atrai ou repele a carga eletricamente, quando o fio é neutro e a força é só magnética e perpendicular a v.",
+   "armadilha": "Achar que o fio puxa a carga e a acelera leva à alternativa B. A força magnética é perpendicular à velocidade: só desvia.",
    "alerta": "",
    "essencial": {
     "pede": "O que acontece com uma carga negativa que se aproxima de um fio com corrente.",
@@ -845,20 +859,28 @@
   ],
   "quadro": [
    {
-    "linha": "fio com corrente → neutro → F elétrica = 0",
-    "nota": "não há atração nem repulsão elétrica"
+    "linha": "fio neutro: força elétrica = 0",
+    "nota": "sem carga total"
    },
    {
-    "linha": "i para cima, carga à esquerda → B para fora",
-    "nota": "regra da mão direita"
+    "linha": "corrente para cima, carga à esquerda do fio",
+    "nota": "da figura"
    },
    {
-    "linha": "v direita, B para fora, q < 0 → F para cima",
-    "nota": "força magnética perpendicular a v"
+    "linha": "B sai da folha (⊙)",
+    "nota": "mão direita fechada no fio"
    },
    {
-    "linha": "F ⊥ v → trabalho = 0 → |v| constante",
-    "nota": "só desvia → C"
+    "linha": "v para a direita e B saindo: palma para baixo",
+    "nota": "força em carga positiva"
+   },
+   {
+    "linha": "carga negativa: F para cima",
+    "nota": "o sinal inverte"
+   },
+   {
+    "linha": "F perpendicular a v: muda a direção, não o módulo",
+    "nota": "só desvia"
    }
   ],
   "visual": null,
@@ -871,6 +893,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

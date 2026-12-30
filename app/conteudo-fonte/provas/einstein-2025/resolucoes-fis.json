@@ -486,21 +486,21 @@
    "pista": "Qual a resistência de cada pedaço? E dos três em paralelo?",
    "passos": [
     {
-     "faz": "Cada pedaço",
-     "conta": "comprimento L/3 → R/3",
-     "porque": "R ∝ L.",
+     "faz": "Ache a resistência de cada pedaço",
+     "conta": "R = (ρ × L)/A | R_pedaço = (ρ × (L/3))/A → R_pedaço = R/3",
+     "porque": "Essa fórmula liga a resistência ao material (ρ), ao comprimento L e à área A do fio. No corte, só o comprimento muda: cai a um terço, e a resistência também.",
      "tipo": "calcular"
     },
     {
-     "faz": "Paralelo",
-     "conta": "três de R/3 → (R/3)/3 = R/9",
-     "porque": "Iguais em paralelo.",
+     "faz": "Junte os três em paralelo",
+     "conta": "R₂ = (R/3)/3 → R₂ = R/9",
+     "porque": "Na figura 2, os três pedaços ligam os mesmos dois fios: paralelo. A corrente ganha três caminhos iguais, e a resistência do conjunto é um terço da de um pedaço. R₂ é a resistência do segundo circuito.",
      "tipo": "calcular"
     },
     {
-     "faz": "Corrente",
-     "conta": "i₂ = U/(R/9) = 9U/R = 9i₁",
-     "porque": "É a alternativa D.",
+     "faz": "Compare as correntes",
+     "conta": "i₁ = U/R | i₂ = U/(R/9) → i₂ = 9 × U/R → i₂ = 9i₁",
+     "porque": "Corrente é tensão dividida por resistência, e o gerador é o mesmo: U não muda. Resistência 9 vezes menor, corrente 9 vezes maior: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -509,10 +509,10 @@
    "erradas": {
     "A": "Quem marca A pensa que, sendo o mesmo fio, a resistência total não muda. Mas cada pedaço tem R/3 e, ligados em paralelo, os três equivalem a R/9: a corrente fica 9 vezes maior.",
     "B": "Sai de considerar só um dos dois efeitos (o encurtamento para L/3 ou a ligação em paralelo): cada um sozinho multiplica a corrente por 3.",
-    "C": "Sai de inverter o efeito: a resistência diminui, então a corrente aumenta, não cai para i₁/3.",
-    "E": "Sai de inverter o efeito: R/9 aumenta a corrente 9 vezes; não a divide por 9."
+    "C": "Quem marca C acha que três fios atrapalham mais que um e que a corrente cai para um terço. Em paralelo, mais caminhos diminuem a resistência: a corrente aumenta.",
+    "E": "Quem marca E acha certo o fator 9, mas passa da resistência para a corrente sem inverter. Em i = U/R, resistência 9 vezes menor dá corrente 9 vezes maior."
    },
-   "armadilha": "Considerar só o paralelo e esquecer que cada pedaço tem R/3.",
+   "armadilha": "Considerar só o paralelo e esquecer que cada pedaço ficou com R/3 dá i₂ = 3i₁, alternativa B. São dois efeitos: 3 × 3 = 9.",
    "alerta": "",
    "essencial": {
     "pede": "A relação entre i₁ e i₂.",
@@ -528,16 +528,20 @@
   ],
   "quadro": [
    {
-    "linha": "pedaço: R/3",
-    "nota": "R ∝ L"
+    "linha": "R_pedaço = R/3",
+    "nota": "um terço do comprimento"
    },
    {
-    "linha": "três em paralelo: R/9",
-    "nota": "paralelo"
+    "linha": "R₂ = R/9",
+    "nota": "três em paralelo"
+   },
+   {
+    "linha": "i₁ = U/R",
+    "nota": "figura 1"
    },
    {
     "linha": "i₂ = 9i₁",
-    "nota": "D"
+    "nota": "figura 2"
    }
   ],
   "visual": null,
@@ -550,6 +554,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
