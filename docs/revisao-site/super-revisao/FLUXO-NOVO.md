@@ -1,9 +1,18 @@
 # Super revisão — fluxo novo (dono, 02/12/2026)
 
 > Nota de 22/12/2026 (coordenação geral): **tela** ("como antes", passo 5) é só no computador, em 1280 e 1440 px, claro e
-> escuro (regra do dono de 13/12/2026; nada de 390). **Aluno leigo:** aqui está `haiku`, mas `papeis-sr5.md` diz
-> `sonnet` (coordenação, 03/12), e o fluxo de Geografia (`ferramentas/super-revisao/fluxo-geo/`) usa `sonnet`; qual vale, e
-> para quais matérias, está em aberto, e esta nota não muda o modelo.
+> escuro (regra do dono de 13/12/2026; nada de 390). **Aluno leigo:** vale `sonnet`, em todas as matérias
+> (coordenação das super revisões, 30/12/2026), no lugar do `haiku` escrito abaixo.
+
+> **Auditor no lugar do professor novo (coordenação das super revisões, 30/12/2026), em Português, História e Filosofia e
+> Sociologia.** Em Geografia, a auditoria de todas as questões ainda corrigiu mais de 700 trechos depois das outras etapas
+> (`docs/coordenacao/APRENDIZADOS.md`). Por isso o passo 4 passa a ser feito por um **auditor** que não participou do lote:
+> 1. antes de gravar, ele confere as questões **inteiras** do lote, com as correções já aplicadas ao texto, e não só o que mudou;
+> 2. confirma na web os 3 ou 4 fatos mais arriscados do lote e registra a fonte;
+> 3. se ele mudar alguma coisa, outro agente confere só essa mudança. Sem mais rodadas além dessa.
+>
+> Ordem: primeiro as questões que ninguém revisou; as já revisadas sem auditor passam por ele no fim da matéria. Continuam
+> valendo no máximo 4 agentes ao mesmo tempo e as 200 buscas por turno.
 
 Vale para todas as matérias a partir do próximo lote. Substitui o ciclo "professor + aluno (2 etapas)" do
 `PROTOCOLO.md`; o resto do protocolo continua (o que se revisa é o SITE, regras de correção, registro, fim de matéria).

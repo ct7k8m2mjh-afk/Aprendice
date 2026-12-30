@@ -97,6 +97,8 @@ TERMINADA a revisão em 30/12/2026: 2.684 questões em todas as etapas. Segunda 
 | G13.1 | 50 | 4 | 203 | 14/85/105 | Pdfbdfbc5 C discutível (oficial mantida, alerta explica) | 48 / 2 |
 | G13.2 | 20 | 2 | 95 | 4/30/55 | — | 20 / 0 |
 
+Depois do fechamento (30/12): P8468a4fb (URCA 2027.1 q60 do 1º dia, G04.1), que tinha ficado fora das revisadas, passou pelo fluxo completo e pela auditoria, sem pendência.
+
 ## Anuladas pelo Aprendice (30/12/2026)
 Critério (`docs/coordenacao/LEIA.md`, seção 1): anula quando dois professores às cegas, só pela imagem, não chegam à letra oficial, quando há duas respostas certas ou nenhuma, ou quando o enunciado tem erro ou dado faltando. A letra não se troca e nada se apaga: a questão sai do site e volta se a linha sair de `anuladas-aprendice.json`, onde está o motivo por extenso.
 31 anuladas: 29 das 38 da lista de discutíveis e 2 do pente-fino das 34 ressalvas.

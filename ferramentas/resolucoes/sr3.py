@@ -520,6 +520,38 @@ def cmd_leigo_placar(lote):
         t += 1
 
 
+def cmd_auditor(lote):
+    """AUDITOR (coordenação das super revisões, 30/12/2026): no lugar do professor novo. Grava <lote>.auditor.json com
+    cada questão INTEIRA e a resolução como ficará depois das correções do corretor (aplicadas só aqui, em memória),
+    com a lista dos campos que o corretor mudou. O auditor responde em <lote>.conferencia.json (formato do professor
+    novo; mudança fora da lista com "fora_das_correcoes": true)."""
+    import copy
+    base = os.path.join(TRAB, lote)
+    corr = ler(base + '.correcoes.json', [])
+    out = []
+    for e in ler(base + '.json'):
+        r = copy.deepcopy(res_atual(e))
+        mud = []
+        for c in corr:
+            if c['id'] != e['id']:
+                continue
+            pai, ch = caminho(r, c['campo'])
+            if c.get('apagar'):
+                pai.pop(ch) if isinstance(pai, list) else pai.pop(ch, None)
+            elif isinstance(pai, list) and ch == len(pai):
+                pai.append(norm_alt(c['novo']))
+            else:
+                pai[ch] = norm_alt(c['novo'])
+            mud.append(c['campo'])
+        q = {x: e[x] for x in ('id', 'prova', 'gabarito_oficial', 'texto_da_prova', 'alternativas', 'print',
+                                'ler_o_print', 'ocr_do_print', 'url_da_fonte') if x in e}
+        q['campos_mudados_pelo_corretor'] = mud
+        q['resolucao_depois_das_correcoes'] = {k: r[k] for k in ('erradas', 'resposta', 'armadilha', 'passos') if k in r}
+        out.append(q)
+    gravar(base + '.auditor.json', out)
+    print(base + '.auditor.json', len(out), 'questões;', len(corr), 'correções aplicadas em memória')
+
+
 SECO = '--seco' in sys.argv
 
 if __name__ == '__main__':
@@ -536,6 +568,8 @@ if __name__ == '__main__':
         cmd_leigo(a[1], int(a[2]) if len(a) > 2 else 1)
     elif a[0] == 'leigo-placar':
         cmd_leigo_placar(a[1])
+    elif a[0] == 'auditor':
+        cmd_auditor(a[1])
     elif a[0] == 'final':
         cmd_final(a[1])
     elif a[0] == 'registra':
