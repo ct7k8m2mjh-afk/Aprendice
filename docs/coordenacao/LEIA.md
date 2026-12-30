@@ -29,7 +29,9 @@ informações está retardando seu trabalho… melhore"). Vale para toda sessão
   resolvem às cegas, só pela imagem da prova. Anula-se quando eles não chegam à letra oficial, quando há duas respostas certas ou
   nenhuma, ou quando o enunciado tem erro, dado faltando ou premissa impossível. A super revisão da matéria anula e registra o motivo
   em `app/conteudo-fonte/anuladas-aprendice.json`; a letra não se troca e nada se apaga. Leitura polêmica em que os dois chegam à letra
-  oficial não se anula: explica-se na resolução.
+  oficial não se anula: explica-se na resolução. Também não se anula quando os dois erram, mas um fato, uma conta ou uma medida que
+  qualquer um pode conferir prova que a oficial está certa e é a única (`Pd4ca228f`, Santa Casa 2024 q40, e `Pd331313a`, UPE 2020
+  q86): a prova vai para a resolução.
 
 ## 2. A entrega (uma mensagem, neste formato)
 

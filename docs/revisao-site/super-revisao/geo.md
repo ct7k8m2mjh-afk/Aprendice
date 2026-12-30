@@ -139,6 +139,7 @@ Mantidas da lista de discutíveis (9):
 - Os dois professores chegaram à letra oficial; a ressalva fica explicada na resolução: P7c3d1af6, Pb1991949, P04bcb0e4, Pd4c8ba61, P5cbe9c3a, Pf2f395bf, Pca41f424.
 - Pd331313a (UPE 2020 SSA3 q86): às cegas não fecharam na oficial, mas há prova de fato: a afirmativa 3 é falsa, porque Camarões não fica nos Grandes Lagos. A resolução explica.
 - Pd4ca228f (Santa Casa 2024 q40): três professores marcaram D às cegas, mas a medida dos mapas dá razão à C. No D os paralelos são igualmente espaçados (cilíndrica equidistante, não conforme); no C os raios seguem a estereográfica polar, que é conforme. A resolução ensina essa armadilha.
+- A coordenação conferiu as duas nas imagens em 30/12 e confirmou: ficam (exceção escrita em `docs/coordenacao/LEIA.md`, seção 1). A Pc6512b1e (FMJ) segue anulada: os dois professores apontaram duas certas.
 
 Pente-fino das 34 com ressalva séria no alerta: 18 ficam sem novo teste (redação imprecisa, resposta única, professores já na letra oficial); 16 foram às cegas com 2 questões de controle (as duas acertadas): 14 ficam e 2 foram anuladas. Ficam: P785654ae, Pabc60caf, P25690525, Pf4f68cc1, P7b0a1301, P89f346e0, Pc159040a (três marcaram A; um achou a B também certa), P3d04a6ff, P3d13e8bf, P9688242b, P1e59caca, P2e82ddd2, Peb94e0d6, Pda434a60.
 
