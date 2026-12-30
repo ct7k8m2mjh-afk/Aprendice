@@ -9,6 +9,7 @@
  *   estava salvo como "Entendi" ('ok') ou "Ainda não" ('dep') é lido como lida, sem mexer no que está salvo.
  * Os ids de tópico e de parada não mudam: são a chave do progresso (princípio 7).
  */
+import { existeNoVocabulario, montaVocabulario, parecidas, type Tolera, type Vocabulario } from './parecidas';
 import { camposDaFolha, paragrafosDaFolha, textoFolha, validaFolha, type Folha } from './folha';
 import type { MateriaId } from '../dados/tipos';
 import type { Capitulo, TopicoGeral, PaginaBusca } from './revisaoGeral';
@@ -107,6 +108,25 @@ export function nrm(s: string): string { return String(s).toLowerCase().normaliz
 /** as palavras da busca, sem a pontuação das pontas; o ordinal e o grau valem como o número ("1º grau" acha "1.º grau") */
 export function tokens(s: string): string[] {
   return nrm(s).replace(/(\d)\.?[ºª°]/g, '$1').split(/\s+/).map((k) => k.replace(/^[,;:.…!?"“”]+|[,;:.…!?"“”]+$/g, '')).filter(Boolean);
+}
+
+const partes = (s: string): string[] => nrm(s).split(/[^a-z0-9]+/);
+/** As palavras em que a busca do livro procura: títulos, nomes de página, termos de busca e capítulos. */
+export function vocabularioDosCapitulos(caps: Capitulo[]): Vocabulario {
+  return montaVocabulario(caps.flatMap((c) => [c.capitulo, ...c.topicos.flatMap((t) => [t.titulo, ...t.busca, ...(t.pags || []).flatMap((p) => [p.t, ...(p.b || [])])])]).flatMap(partes));
+}
+/** As palavras das paradas de uma lição. */
+export function vocabularioDaLicao(l: Licao): Vocabulario {
+  return montaVocabulario(l.blocos.flatMap((b) => [b.pergunta, ...camposDaFolha(b).map(textoFolha)]).flatMap(partes));
+}
+/** As palavras digitadas, com a que não existe em nenhum dos vocabulários trocada pela mais parecida do livro ("bascara" vira
+ *  "bhaskara"; a mesma tolerância da busca do topo, logica/parecidas.ts). `tolera`: a palavra escrita certo, ou que existe em
+ *  outro lugar do site ("mitose", na busca do topo), não é erro de grafia. A que não tem parecida fica como foi escrita. */
+export function tokensCertos(toks: string[], vocs: Vocabulario[], tolera?: Tolera): string[] {
+  return toks.map((k) => {
+    if (vocs.some((v) => existeNoVocabulario(v, k)) ) return k;
+    return vocs.flatMap((v) => parecidas(v, k)).filter((x) => !tolera || tolera(k, x.w)).sort((a, b) => a.custo - b.custo)[0]?.w ?? k;
+  });
 }
 
 const LETRA = /[a-z0-9]/;

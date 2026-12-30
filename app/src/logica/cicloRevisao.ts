@@ -15,6 +15,7 @@ import type { Questao } from '../dados/tipos';
 import type { Slide, TemaRevisao } from '../dados/revisao';
 import type { AndamentoRevisao, EstadoMateria, Lembrou, RespRevisao, RevisaoConteudo, SessaoRevisao } from '../estado/tipos';
 import { nivelDe, NIVEIS, type Nivel } from './nivel';
+import { ultimaResposta } from './respostas';
 import { emNDias, intervalo, SEM_AGENDA, type Agenda } from './revisao';
 
 export const TEMPOS = ['Pergunta primeiro', 'Ver acontecer', 'Lembrar sem olhar', 'Aplicar', 'Voltar'] as const;
@@ -33,10 +34,10 @@ export function nivelDoAluno(qs: Questao[], s: EstadoMateria | undefined): Nivel
     if (!l.length) continue;
     let feitas = 0, certas = 0;
     for (const q of l) {
-      const t = s?.q[q.id]?.tent;
-      if (!t?.length) continue;
+      const t = ultimaResposta(s?.q[q.id]);
+      if (!t) continue;
       feitas++;
-      if (t[t.length - 1].ok) certas++;
+      if (t.ok) certas++;
     }
     if (!feitas || certas / feitas < 0.7) return id;
   }
@@ -48,7 +49,7 @@ const ORDEM_NIVEL: Nivel[] = ['basico', 'intermediario', 'avancado'];
 /** Ordena para escolher: nível mais perto do alvo, nunca respondida antes, respondida há mais tempo, mais fácil, id. */
 function ordenaPara(qs: Questao[], alvo: Nivel, s: EstadoMateria | undefined): Questao[] {
   const ia = ORDEM_NIVEL.indexOf(alvo);
-  const ult = (q: Questao) => { const t = s?.q[q.id]?.tent; return t?.length ? t[t.length - 1].ts : 0; };
+  const ult = (q: Questao) => ultimaResposta(s?.q[q.id])?.ts || 0;
   return [...qs].sort((a, b) => {
     const da = Math.abs(ORDEM_NIVEL.indexOf(nivelDe(a.dif)) - ia), db = Math.abs(ORDEM_NIVEL.indexOf(nivelDe(b.dif)) - ia);
     return da - db || ult(a) - ult(b) || a.dif - b.dif || a.id.localeCompare(b.id);

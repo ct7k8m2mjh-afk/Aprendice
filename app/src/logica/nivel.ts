@@ -6,6 +6,7 @@
  */
 import type { Questao } from '../dados/tipos';
 import type { EstadoMateria } from '../estado/tipos';
+import { ultimaResposta } from './respostas';
 
 export type Nivel = 'basico' | 'intermediario' | 'avancado';
 
@@ -36,7 +37,7 @@ export interface DesempenhoNivel {
   nivel: Nivel;
   total: number;
   feitas: number;
-  /** questões cuja última tentativa foi certa */
+  /** questões cuja última resposta foi certa */
   certas: number;
   /** acerto sobre as feitas (null sem respostas) */
   acerto: number | null;
@@ -47,10 +48,10 @@ export function desempenhoPorNivel(qs: Questao[], s: EstadoMateria): DesempenhoN
     const l = qs.filter((q) => nivelDe(q.dif) === id);
     let feitas = 0, certas = 0;
     for (const q of l) {
-      const t = s.q[q.id]?.tent;
-      if (!t?.length) continue;
+      const t = ultimaResposta(s.q[q.id]);
+      if (!t) continue;
       feitas++;
-      if (t[t.length - 1].ok) certas++;
+      if (t.ok) certas++;
     }
     return { nivel: id, total: l.length, feitas, certas, acerto: feitas ? certas / feitas : null };
   });

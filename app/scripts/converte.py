@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import icones_tema  # noqa: E402  (ícones de tema do dono: docs/icones/)
 import capas  # noqa: E402  (capas e ícone da matéria do dono: docs/capas/, comando 32)
 import revisao  # noqa: E402  (revisão em slides: docs/revisao/<m>/<TEMA>.json, comandos 24 e 26)
+import resolucao_irma  # noqa: E402  (resolução da questão antiga na prova completa, 30/12/2026)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(AQUI)
@@ -282,9 +283,9 @@ def questao(q):
     }
 
 
-def converte_materia(m, amostra_ids=None):
-    src = os.path.join(ORIGEM, m)
-    d = ler(os.path.join(src, 'dados.json'))
+def banco_antigo(m, d=None):
+    """As questões de prova do protótipo no formato do site, com o texto da prova corrigido."""
+    d = d or ler(os.path.join(ORIGEM, m, 'dados.json'))
     # comando 21: as questões de sites didáticos ficam só em app-atual/ (não vão ao site)
     banco = [questao(q) for q in d['banco'] if (q.get('tipo') or 'prova') != 'site']
     # super revisão SR-T (03/12/2026): texto da prova (enunciado/alternativas) corrigido contra o print, para as questões
@@ -296,6 +297,21 @@ def converte_materia(m, amostra_ids=None):
             c = corr_enun.get(q['id'])
             if c:
                 q.update({k: v for k, v in c.items() if k in ('enun', 'alts')})
+    return banco
+
+
+def resolucoes_das_irmas(saida=None):
+    """30/12/2026: a questão da prova completa que ficou no banco com o id antigo recebe a resolução dele, só quando as
+    duas são a mesma questão com as alternativas na mesma ordem (scripts/resolucao_irma.py). `fora` é a lista das que não
+    bateram ou não puderam ser conferidas pelo texto: elas continuam com o aviso de resolução em revisão."""
+    antigas = {f"{m}/{q['id']}": q for m in MATERIAS for q in banco_antigo(m)}
+    return resolucao_irma.embute(DESTINO, antigas, saida)
+
+
+def converte_materia(m, amostra_ids=None):
+    src = os.path.join(ORIGEM, m)
+    d = ler(os.path.join(src, 'dados.json'))
+    banco = banco_antigo(m, d)
     troca = sub_troca()
     sub_antes = {}
     for q in banco:
@@ -1520,6 +1536,9 @@ def main():
     print('questões por capítulo em cada prova (Tenho pouco tempo)', relatorio['caiu_na_prova'])
     relatorio['com_resolucao'] = marca_resolvidas()
     print('questões com resolução', relatorio['com_resolucao'])
+    relatorio['resolucoes_das_irmas'] = resolucoes_das_irmas()
+    print('resolução da questão antiga nas provas completas', relatorio['resolucoes_das_irmas']['embutidas'],
+          '| fora, para conferir (relatorio.json):', len(relatorio['resolucoes_das_irmas']['fora']))
     relatorio['treino_geral'] = treino_geral_novas()
     print('treino geral das matérias novas', {m: v['questoes'] for m, v in relatorio['treino_geral'].items()})
     gravar(os.path.join(DESTINO, 'relatorio.json'), relatorio)

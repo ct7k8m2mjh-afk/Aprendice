@@ -8,6 +8,7 @@
 import type { MateriaCarregada } from '../dados/conteudo';
 import type { EstadoMateria } from '../estado/tipos';
 import { comHistorico } from './estatisticas';
+import { feita } from './respostas';
 import { dominioDe, memoriaDe, projetaAte, retencao, SEM_AGENDA, type Agenda } from './revisao';
 
 export interface ContaDominio {
@@ -44,7 +45,8 @@ export function dominioMateria(mc: MateriaCarregada, s: EstadoMateria, ag: Agend
   for (const q of comHistorico(mc)) {
     const c = pega(q.sub);
     if (noBanco.has(q.id)) c.total++;
-    const m = memoriaDe(s.q[q.id], ag);
+    // só em branco num simulado: está na revisão, mas ainda não foi feita (logica/respostas.ts)
+    const m = feita(s.q[q.id]) ? memoriaDe(s.q[q.id], ag) : null;
     if (!m) { if (noBanco.has(q.id)) c.nunca++; continue; }
     c[dominioDe(m, agora)]++;
     if (ag.prova) { const dia = Math.max(agora, ag.prova); c.somaR += retencao(projetaAte(m, dia, ag, agora), dia); c.nR++; }

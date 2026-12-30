@@ -5,6 +5,7 @@ import { useMateria } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
 import { pegaEstado, useMateriaEstado } from '../estado/loja';
 import { progressoEscada } from '../logica/estatisticas';
+import { feita, ultimaResposta } from '../logica/respostas';
 import { NIVEIS, desempenhoPorNivel, feedbackNiveis, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
 import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { Barra, Carregando, cap, plural, useCelular, useTitulo } from '../ui/comum';
@@ -81,7 +82,7 @@ export function Escada() {
     </div>
   );
   const p = progressoEscada(l, s);
-  const prox = l.find((q) => !s.q[q.id]?.tent.length);
+  const prox = l.find((q) => !feita(s.q[q.id]));
   const proxConteudo = (() => {
     const ordem = mc.conteudo.modulos.flatMap((md) => md.subs.filter((x) => mc.porSub.get(x.id)?.length));
     const i = ordem.findIndex((x) => x.id === sub);
@@ -148,7 +149,7 @@ export function Escada() {
             const lv = l.filter((q) => nivelDe(q.dif) === d.nivel);
             // nível sem questão da região: o botão treina o nível com as de outras regiões (nunca sem questão)
             const lvOutras = lv.length ? [] : todasRegioes.filter((q) => nivelDe(q.dif) === d.nivel);
-            const pv = lv.find((q) => !s.q[q.id]?.tent.length) || lv[0] || lvOutras[0];
+            const pv = lv.find((q) => !feita(s.q[q.id])) || lv[0] || lvOutras[0];
             const fraco = d.acerto !== null && d.feitas >= 3 && d.acerto < 0.6;
             return (
               // apagado só o nível sem questão nenhuma (sem botão); o que treina com as de outras regiões fica normal, com a frase
@@ -201,8 +202,7 @@ export function Escada() {
                     </Link>
                   </li>
                 );
-                const t = s.q[q.id]?.tent || [];
-                const ult = t[t.length - 1];
+                const ult = ultimaResposta(s.q[q.id]);
                 const f = filaDe(s.q[q.id], ag);
                 // o conceito só depois de responder (não entrega a resposta antes; logica/escada.ts)
                 const tx = textoDegrau(q, !!ult);

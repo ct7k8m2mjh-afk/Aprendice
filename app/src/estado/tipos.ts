@@ -120,7 +120,11 @@ export interface SimuladoFeito {
   porMateria: Partial<Record<MateriaId, { acertos: number; total: number }>>;
   /** resultado por área da prova (provas completas) */
   porArea?: Record<string, { acertos: number; total: number }>;
-  itens: { m?: MateriaId; id: string; letra: Letra | null; ok: boolean; p?: string; a?: string }[];
+  /** `ts`: momento da resposta (prova inteira, desde 30/12/2026). Opcional: resultados antigos não têm, e vale a entrega */
+  itens: { m?: MateriaId; id: string; letra: Letra | null; ok: boolean; p?: string; a?: string; ts?: number }[];
+  /** prova inteira: as respostas já estão nas matérias, como tentativas (30/12/2026; logica/tentativasSimulado.ts). Sem
+   *  ele, o resultado é de antes e o site as leva uma vez (estado/trazSimulados.ts) */
+  naRevisao?: 1;
 }
 
 export interface SessaoTreino { it: { k: 'q' | 'f' | 'c'; id: string }[]; i: number; res: Record<string, 'a' | 'q' | 'e'>; t0: number }

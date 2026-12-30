@@ -1,7 +1,8 @@
 /**
  * Sua preparação para a prova, no Início (Aaron, rodadas 15 a 19 da proposta; no site em 24/12/2026): quantos dos
  * temas que mais caem na prova aberta o aluno já treinou (rosca por matéria) e as três matérias onde falta mais, cada
- * uma com "Treinar", que leva à aba da matéria. Sem prova escolhida, chama para escolher a prova.
+ * uma com "Treinar", que leva ao Treino geral daquela matéria, o que já sorteia dos temas que mais caem (30/12/2026: antes
+ * só abria a página da matéria). Vai à abertura do treino, como toda entrada de fora da matéria. Sem prova escolhida, chama para escolher a prova.
  * A conta está em logica/inicio.ts (preparacao).
  */
 import { useState, type CSSProperties } from 'react';
@@ -56,7 +57,7 @@ export function Preparacao({ prep, prova, aoEscolherProva }: { prep: Prep; prova
                 {prep.comProgresso
                   ? <span>{x.temas - x.treinados === 1 ? 'falta' : 'faltam'} <b>{x.temas - x.treinados}</b> de {x.temas} {x.temas === 1 ? 'tema' : 'temas'}</span>
                   : <span><b>{x.temas}</b> {x.temas === 1 ? 'tema que mais cai' : 'temas que mais caem'}</span>}</p>
-              <button type="button" className="pz-tecla pz-tecla-mat bq-tecla" aria-label={`Treinar ${nomeMateria(x.m)}`} onClick={() => vai(`/m/${x.m}`)}>Treinar</button>
+              <button type="button" className="pz-tecla pz-tecla-mat bq-tecla" aria-label={`Treinar ${nomeMateria(x.m)}`} onClick={() => vai(`/m/${x.m}/treino`)}>Treinar</button>
             </li>
           ))}
         </ul>
