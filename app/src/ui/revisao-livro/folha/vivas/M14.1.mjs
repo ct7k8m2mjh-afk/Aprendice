@@ -35,7 +35,7 @@ export const roteiro = {
     { fala: ['O que mais aparece:', { com: 'c2', t: ' moda {moda}.' }], luz: { a2: 1 }, move: { c2: { ate: 1, em: 0.5 }, n2: { ate: 1, em: 0.3, depois: 'c2', conta: 0.8 } } },
     { fala: ['O do meio:', { com: 'c3', t: ' mediana {mediana}.' }], luz: { a3: 1 }, move: { c3: { ate: 1, em: 0.5 }, n3: { ate: 1, em: 0.3, depois: 'c3', conta: 0.8 } } },
     { fala: ['Todos juntos:', { com: 'soma', t: ' {s} livros.' }], luz: { aT: 1 }, move: { ...Object.fromEntries(V.map((_, i) => ['s' + i, { ...VAI, em: [1.15, 1.15, 1.2, 1.35, 1.5][i], conta: 0.1, ...(i ? { depois: 's' + (i - 1) } : {}) }])), soma: { ate: 1, em: 0.4, depois: 's4', conta: true } } },
-    { fala: ['Dividir por {n}:', { com: 'b0', t: ' pilhas iguais.' }], luz: { a5: 1 }, move: { v20: { ...VAI, em: 0.8, conta: 0.2 }, v5: { ...VAI, em: 1.9, conta: 0.4, depois: 'v20' }, ...Object.fromEntries(PASSA.map(([, , , , em], i) => ['b' + i, { ...VAI, em, conta: 0.1, depois: i ? 'b' + (i - 1) : 'v5' }])) } },
+    { fala: ['Dividir por {n}:', { com: 'b0', t: ' pilhas iguais.' }], luz: { a5: 1 }, move: { v20: { ...VAI, em: 0.8, conta: 0.2 }, v5: { ...VAI, em: 2.2, conta: 0.4, depois: 'v20' }, ...Object.fromEntries(PASSA.map(([, , , , em], i) => ['b' + i, { ...VAI, em, conta: 0.1, depois: i ? 'b' + (i - 1) : 'v5' }])) } },
     { fala: ['A média é', { com: 'res', t: ' {media} livros.' }], luz: { aF: 1 }, move: { desce: { ate: 1, em: 0.7 }, res: { ate: 1, em: 0.5, depois: 'desce', conta: true } } },
   ],
 };
@@ -67,8 +67,8 @@ export const desenho = (H, E = linha.fim) => {
   // os números, embaixo das pilhas, e o nome da moda e da mediana
   const luzDe = [E.a2, E.a2, E.a3, 0, 0].map((l, i) => Math.max(l, E.aT * (1 - lim((E['s' + i] - 0.6) * 4))));
   // na hora de dividir, os nomes saem, e o número passa a contar os livros que estão na pilha: termina em 4 nas cinco
-  const tem = (i) => V[i] - PASSA.filter(([c], j) => c === i && P[j] > 0).length + PASSA.filter(([, , d], j) => d === i && P[j] >= 1).length;
-  V.forEach((_, i) => { const q = tem(i), cx = X(E.ordem < 0.5 ? DE[i] : i) + LW / 2, vis = lim(Math.abs(E.ordem - 0.5) * 12 - 5), t = texto(cx, NUM, q, { c: 'm semh', solto: true }); f += some(caixinha(cx, NUM, q), Math.max(luzDe[i], E.a0 * vis)); n += some(C[i] && T[i] > 0.5 ? cor(t, C[i], luzDe[i]) : t, deixa(E['s' + i]) * vis); });
+  const conta = (i) => { let q = V[i], op = 1; PASSA.forEach(([c, , d], j) => { const s = c === i ? lim(P[j] / 0.2) : d === i ? lim((P[j] - 0.8) / 0.2) : 0; if (s >= 0.5) q += d === i ? 1 : -1; if (s > 0 && s < 1) op = Math.abs(2 * s - 1); }); return [q, op]; };
+  V.forEach((_, i) => { const [q, troca] = conta(i), cx = X(E.ordem < 0.5 ? DE[i] : i) + LW / 2, vis = lim(Math.abs(E.ordem - 0.5) * 12 - 5), t = texto(cx, NUM, q, { c: 'm semh', solto: true }); f += some(caixinha(cx, NUM, q), Math.max(luzDe[i], E.a0 * vis)); n += some(C[i] && T[i] > 0.5 ? cor(t, C[i], luzDe[i]) : t, deixa(E['s' + i]) * vis * troca); });
   n += some(cor(texto((X(0) + X(1) + LW) / 2, NOME, 'moda', { c: 'm semh', solto: true }), 'cos', 0), E.n2 * fica) + some(cor(texto(X(2) + LW / 2, NOME, 'mediana', { c: 'm semh', solto: true }), 'sen', 0), E.n3 * fica);
   // quantos amigos são: noutra linha, para não parecer mais uma pilha
   const LX = X(4) + LW + 34;
@@ -95,7 +95,7 @@ export const frase = 'lado';
 export const nota = (H, { k, pedacos, E }, _estilo = frase, { z = 1 } = {}) => {
   const { y0 } = medidas(H), topo = (q) => y0 - q * U - 11, min = Math.min(34, 26.2 / z), t1 = Math.max(27, min), t2 = Math.max(32, min), salta = Math.max(31, t2 - 1);
   const la = (x, y, c, seta) => aoLado(pedacos, { x, y, cor: c, seta, t1, t2, salta });
-  if (k === 0) return la(330, 34, '');
+  if (k === 0) return la(330, H < 330 ? 28 : 34, '');
   if (k === 1) return la(52, topo(2) - 34 - salta, 'cos', [[104, topo(2) - 26], [106, topo(2) - 16], [X(0) + LW, topo(2) - 4]]);
   if (k === 2) return la(150, topo(3) - 34 - salta, 'sen', [[236, topo(3) - 26], [252, topo(3) - 18], [X(2) + LW / 2, topo(3) - 4]]);
   if (k === 3) return la(326, 30, '', [[320, 22], [310, 16], [288, 19]]);

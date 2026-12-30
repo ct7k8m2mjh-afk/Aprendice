@@ -95,7 +95,7 @@ export const desenho = (H, E = linha.fim) => {
   const chegou = (p, x, y, s, q) => (p >= 1 ? some(caixinha(x + TN, y, s), 1 - lim(q * 6)) : ''); f += chegou(E.p1, S1, A, V1, E.p2) + chegou(E.p2, S2, A, V2, E.soma) + chegou(E.v300, FX, A - 17, D, E.v150) + chegou(E.v150, FX, A + 13, N.junto, E.horas);
   // quem está a caminho
   const na = (x, y) => ({ x, y, l: 'mao', dx: TN });
-  v += viaja(E.p1, de[1], na(S1, A), V1) + viaja(E.p2, de[2], na(S2, A), V2, { sai: [-70, 22], chega: [50, -56] }) + viaja(E.v300, { x: dx + w3 / 2, y: KMS, l: 'm' }, na(FX, A - 17), D, { sai: [0, 44], chega: [10, -30] }) + viaja(E.v150, na(S3, A), na(FX, A + 13), N.junto, { sai: [0, -70], chega: [-100, -48] });
+  v += viaja(E.p1, de[1], na(S1, A), V1) + viaja(E.p2, de[2], na(S2, A), V2, H < 300 ? { sai: [-20, 36], chega: [50, -42] } : { sai: [0, 46], chega: [100, -54] }) + viaja(E.v300, { x: dx + w3 / 2, y: KMS, l: 'm' }, na(FX, A - 17), D, { sai: [0, 44], chega: [10, -30] }) + viaja(E.v150, na(S3, A), na(FX, A + 13), N.junto, H < 330 ? { sai: [0, -48], chega: [-90, -34] } : { sai: [0, -70], chega: [-100, -48] });
   v += viaja(E.h1, { x: hx, y: hy, l: 'm' }, alvoH[1], N.h, { sai: [-40, 90], chega: [90, -60] }) + viaja(E.h2, { x: hx, y: hy, l: 'm' }, alvoH[2], N.h, { sai: [0, 60], chega: [0, -40] });
   return o + f + n + v;
 };
@@ -107,7 +107,7 @@ export const nota = (H, { k, pedacos, E }, _estilo = frase, { z = 1 } = {}) => {
   // a seta passa por cima dos morros: um fio da cor da folha por baixo dela, para se ver no claro e no escuro
   const aura = (svg) => svg.replace(/<path class="f-traco" d="([^"]*)"\/>/g, (r, d) => `<path class="f-traco" style="stroke:var(--cad-papel);stroke-width:6.5" d="${d}"/>`) + (svg.match(/<path class="f-traco"[^>]*>/g) || []).join('');
   const la = (x, y, seta) => aura(aoLado(pedacos, { x, y, cor, seta, t1, t2, salta }));
-  if (k === 2) return la(284, A - (H < 300 ? 10 : 14));
+  if (k === 2) return la(H < 330 ? 340 : 312, A - (H < 330 ? 4 : 10));
   if (k === 4) return la(498, A - 20, [[492, A - 26], [478, A - 30], [456, A - 17]]);
   const base = alto + salta;
   if (k === 0) return la(236, alto, [[300, base + 8], [306, base + 26], [328, R - 36]]);
