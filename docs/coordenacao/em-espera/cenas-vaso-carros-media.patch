@@ -1,0 +1,929 @@
+diff --git a/DESIGN.md b/DESIGN.md
+index bba8596e8..642777d51 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -370,7 +370,6 @@ círculo "i" 22px (`--nota-i`), texto Familjen 14px `--nota`. As outras matéria
+ - **As seis ideias aprovadas em 28/12/2026** (`rev-ideia-*`, "Aprovo" em todas; regras puras em `logica/materiaInteira.ts` e `logica/revisaoLivro.ts`):
+   - **A regra em destaque** (opção "Maior e com a cor do desenho"): na regra em tabela, a conta à mão vai a 30px (linha com fração, 33px) e a frase, a 21px, em peso 700/500; a letra só diminui quando a linha não cabe (mínimo 26, 31 e 19). O nome da linha fica em Familjen Grotesk 600 18px. O pedaço da conta que está no desenho leva a mesma cor dele, na regra e nos passos: azul `--lv-sen` ou terracota `--lv-cos` (na caixa da regra, com 9% de tinta, para ter 4,5 de contraste), no máximo dois termos por linha (quando pintar: `docs/revisao/FORMATO-LICAO.md`).
+   - **Assistir** (`folha/assistir.ts`): botão de texto na linha do título "Exemplo", só onde um termo muda de lugar, é cortado ou o sinal vira. A solução fica na tela, o passo que ainda não tocou espera em tom claro, e cada clique em "Próximo" (ou →) mostra um passo; "‹" (ou ←) volta, "Mostrar tudo" (ou Esc) sai, e o número do passo toca aquele passo de novo. Com "reduzir movimento", o botão não aparece.
+-  - **Figura que se mexe** (`folha/FiguraViva.tsx`): toca uma vez ao abrir a página, termina completa e fica parada; o aluno arrasta o ponto do gráfico ou usa as setas. O desenho é o mesmo arquivo da figura pronta (`export const viva` no `.mjs`, cópia em `folha/vivas/`, conferida por teste). Hoje: "Uma história em gráfico" (M05.3 p.2).
+   - **Figura que conta uma história, a cena** (`folha/FiguraCena.tsx`; aprovada pelo dono em 30/12/2026, `rev-mexe2-cubo` e `rev-mexe2-cone`): o desenho acontece e, ao mesmo tempo, a frase diz o que está acontecendo, numa pauta no pé da figura (Familjen Grotesk 18, uma linha). Toca sozinha uma vez por visita ao livro, 0,5 s depois de o véu de abertura sair, e termina na figura pronta, parada. O que só se move é rápido (até 0,8 s; uma volta, até 1,8 s); a conta é devagar, uma passagem por vez. **Sem pausa** (dono, 29/12/2026: "em vez de pausar, coloque no lugar, um  botao "assistir de novo""): um botão só, "Assistir de novo", de texto, com a seta que dá uma volta a cada clique (`SetaDeNovo`, em `ui/revisao-livro/comum.tsx`). Arrastar o desenho leva a história para a frente e para trás; soltar continua dali. Com "reduzir movimento", abre pronta e os botões ‹ › mostram cada momento parado. Hoje: "O cubo que se abre" (M11.1 p.2) e "O cone que nasce do giro" (M11.3 p.2). Como escrever: `docs/revisao/FORMATO-LICAO.md`.
+   - **"Assistir de novo" nas animações do tabuleiro** (30/12/2026): o mesmo botão de texto, com a mesma seta, no lugar do botão redondo. Fica sempre à vista no pé da cena, à direita da legenda quando cabe na última linha dela; quando não cabe, na linha de baixo, à direita (14,5px; 13,5px até 840 de altura), e a legenda continua com no máximo duas linhas. Com "reduzir movimento", não aparece.
+   - **O verde da marca no caderno** (dono, 30/12/2026, `rev-caderno-verde`, opção "Pequenos espaços"): só dois lugares, em `--marca-lima`: um risco de giz embaixo do fim do título da página (18px de altura, quatro traços que se revezam) e o sublinhado à mão da resposta do exemplo (13px, três traços). O traço fica atrás da letra e nunca tinge o texto. Nenhum outro lugar do caderno leva o verde, fora o marca-texto do aluno.
+diff --git a/app/scripts/figuras_folha.mjs b/app/scripts/figuras_folha.mjs
+index c5e1357d0..aeef676b7 100644
+--- a/app/scripts/figuras_folha.mjs
++++ b/app/scripts/figuras_folha.mjs
+@@ -1,7 +1,7 @@
+ /**
+  * Põe na folha (docs/revisao/mat/folhas/<ID>.json) o desenho feito em figuras/<ID>.mjs (a 2.ª página dupla: <ID>-2.mjs).
+  *   node app/scripts/figuras_folha.mjs <ID> ...   (sem ID: todas; com --confere, só diz qual JSON está diferente do desenho)
+- * Figura que se mexe (`export const cena` ou `viva`): grava também o nome e as frases, e copia o arquivo, com os que ele
++ * Figura que se mexe (`export const cena`): grava também o nome e as frases, e copia o arquivo, com os que ele
+  * importa, para app/src/ui/revisao-livro/folha/vivas/ (é de lá que a página toca; folha.test.ts confere que são iguais).
+  */
+ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+@@ -22,8 +22,8 @@ for (const id of ids) {
+     if (!existsSync(f)) { if (d.folhas[i].fig?.tipo === 'svg' || !d.folhas[i].fig) { console.log(`${id}: falta ${f}`); process.exitCode = 1; } continue; }
+     const m = await import(pathToFileURL(f).href);
+     if (m.cena && m.cena !== basename(f, '.mjs')) { console.log(`${id}: a cena de ${basename(f)} tem de se chamar "${basename(f, '.mjs')}"`); process.exitCode = 1; continue; }
+-    d.folhas[i].fig = { tipo: 'svg', ...(m.viva ? { viva: m.viva } : {}), ...(m.cena ? { cena: m.cena, falas: m.linha.M.map((x) => x.fala) } : {}), desc: m.desc, svgs: m.alturas.map((alt) => ({ alt, svg: m.desenho(alt) })) };
+-    if (!confere && (m.viva || m.cena)) { mkdirSync(VIVAS, { recursive: true }); for (const x of comOsDele(f)) copia(x, join(VIVAS, basename(x))); }
++    d.folhas[i].fig = { tipo: 'svg', ...(m.cena ? { cena: m.cena, falas: m.linha.M.map((x) => x.fala) } : {}), desc: m.desc, svgs: m.alturas.map((alt) => ({ alt, svg: m.desenho(alt) })) };
++    if (!confere && m.cena) { mkdirSync(VIVAS, { recursive: true }); for (const x of comOsDele(f)) copia(x, join(VIVAS, basename(x))); }
+   }
+   if (confere) { if (JSON.stringify(d) !== antes) { console.log(`${id}: o JSON não está de acordo com o desenho (rode figuras_folha.mjs ${id})`); process.exitCode = 1; } continue; }
+   writeFileSync(arq, JSON.stringify(d, null, 1) + '\n');
+diff --git a/app/src/logica/folha.ts b/app/src/logica/folha.ts
+index 1d5440859..c3bc9c089 100644
+--- a/app/src/logica/folha.ts
++++ b/app/src/logica/folha.ts
+@@ -26,7 +26,7 @@ export interface RegraFolha {
+ /** figura desenhada pelo site a partir de poucos dados (folha/figura.ts) */
+ export interface FigViva { tipo: string; ang?: number; [k: string]: unknown }
+ /** figura pronta, em um ou mais tamanhos: entra a maior que couber na folha */
+-export interface FigPronta { tipo: 'svg'; /** nome do desenho que a página toca ao abrir (folha/FiguraViva.tsx) */ viva?: string; /** a cena que a página toca: nome do arquivo em figuras/ e vivas/ (folha/FiguraCena.tsx) */ cena?: string; /** as frases da cena, na ordem, com os números no lugar */ falas?: string[]; desc: string; svgs: { alt: number; svg: string }[] }
++export interface FigPronta { tipo: 'svg'; /** a cena que a página toca: nome do arquivo em figuras/ e vivas/ (folha/FiguraCena.tsx) */ cena?: string; /** as frases da cena, na ordem, com os números no lugar */ falas?: string[]; desc: string; svgs: { alt: number; svg: string }[] }
+ export type FigFolha = FigViva | FigPronta;
+ export interface ExemploFolha { p: string; passos: { faz: string; conta: string }[] }
+ export interface Folha {
+diff --git a/app/src/testes/cenas-carros-vaso-media.test.ts b/app/src/testes/cenas-carros-vaso-media.test.ts
+new file mode 100644
+index 000000000..5084bf94e
+--- /dev/null
++++ b/app/src/testes/cenas-carros-vaso-media.test.ts
+@@ -0,0 +1,80 @@
++/**
++ * Os dois carros (M04.5 p. 3), o vaso (M05.3 p. 2) e a média nas colunas (M14.1 p. 1): a matemática de cada quadro, lida do desenho
++ * em pixels e refeita aqui por outro caminho. O que vale para toda cena está em cenasLivro.test.ts.
++ */
++import { describe, expect, it } from 'vitest';
++import { leQuadro, viagens, type Area, type Quadro } from './quadro';
++// @ts-expect-error cena em .mjs
++import * as carrosMjs from '../ui/revisao-livro/folha/vivas/M04.5-3.mjs';
++// @ts-expect-error cena em .mjs
++import * as vasoMjs from '../ui/revisao-livro/folha/vivas/M05.3-2.mjs';
++// @ts-expect-error cena em .mjs
++import * as mediaMjs from '../ui/revisao-livro/folha/vivas/M14.1.mjs';
++// @ts-expect-error motor em .mjs
++import * as tempoMjs from '../ui/revisao-livro/folha/vivas/tempo.mjs';
++
++type Valores = Record<string, number>;
++interface Cena { alturas: number[]; linha: { M: { ini: number; fim: number; trilhas: { nome: string; a: number; b: number }[] }[]; dur: number }; numeros: () => Record<string, number>; desenho: (H: number, E?: Valores) => string }
++const estado = (tempoMjs as { estado: (L: unknown, t: number) => { E: Valores } }).estado;
++const ferra = (C: Cena) => ({ q: (H: number, t: number): Quadro => leQuadro(C.desenho(H, estado(C.linha, t).E)), E: (t: number) => estado(C.linha, t).E, cada: (n = 10) => Array.from({ length: Math.floor(C.linha.dur * n) + 1 }, (_, i) => i / n) });
++const xs = (a: Area) => a.pts.map((p) => p[0]), ys = (a: Area) => a.pts.map((p) => p[1]), larg = (a: Area) => Math.max(...xs(a)) - Math.min(...xs(a)), alt = (a: Area) => Math.max(...ys(a)) - Math.min(...ys(a));
++/** os números que viajam, na ordem em que saem */
++const quem = (C: Cena, H: number) => viagens((t) => ferra(C).q(H, t), C.linha.dur).map((v) => v.s);
++
++describe('os dois carros', () => {
++  const C = carrosMjs as Cena, { q, E, cada } = ferra(C);
++  it('300 km a 60 e 90 km/h: 150 km por hora, 2 horas, 120 e 180 km', () => {
++    const N = C.numeros(); expect([N.junto, N.h, N.d1, N.d2]).toEqual([150, 2, 120, 180]); expect(N.d1 + N.d2).toBe(N.D);
++  });
++  it.each(C.alturas)('altura %i: em todo instante a frente de cada carro está no km dele, e a estrada pintada vai até lá', (H) => {
++    for (const t of cada()) {
++      const Q = q(H, t), h = E(t).t1 + E(t).t2, r = Q.tracos.find((s) => s.c === 'f-r' && Math.abs(s.x2 - s.x1) > 400)!, k = (r.x2 - r.x1) / 300;
++      const a = Q.areas.find((x) => x.c === 'f-b1' && x.pts.length > 8)!, b = Q.areas.find((x) => x.c === 'f-b2' && x.pts.length > 8)!;
++      expect(Math.max(...xs(a)), `${t} s`).toBeCloseTo(r.x1 + 60 * h * k, 0); expect(Math.min(...xs(b)), `${t} s`).toBeCloseTo(r.x2 - 90 * h * k, 0);
++      if (h > 0) { expect(Q.tracos.find((s) => s.c === 'f-sen')!.x2).toBeCloseTo(r.x1 + 60 * h * k, 0); expect(Q.tracos.find((s) => s.c === 'f-cos')!.x1).toBeCloseTo(r.x2 - 90 * h * k, 0); }
++    }
++  });
++  it.each(C.alturas)('altura %i: a barra enche de 150 em 150 km e fecha em 300, sem sobra', (H) => {
++    const Q = q(H, C.linha.dur), barra = Q.areas.find((a) => a.c === 'f-b0')!, k = larg(barra) / 300, p = Q.areas.filter((a) => /^f-b[12]$/.test(a.c) && a.pts.length === 4).sort((a, b) => Math.min(...xs(a)) - Math.min(...xs(b)));
++    expect(p.map((a) => Math.round(larg(a) / k))).toEqual([60, 90, 60, 90]);
++    let x = Math.min(...xs(barra)); for (const a of p) { expect(Math.min(...xs(a))).toBeCloseTo(x, 0); x += larg(a); } expect(x).toBeCloseTo(Math.max(...xs(barra)), 0);
++  });
++  it('os números saem do desenho nesta ordem', () => { expect(quem(C, C.alturas[0])).toEqual(['60', '90', '300', '150', '2', '2']); });
++});
++
++describe('o vaso', () => {
++  const C = vasoMjs as Cena, { q, E, cada } = ferra(C);
++  it('100 cm³ por minuto: 2 cm por min na base de 50, 4 na de 25', () => { const N = C.numeros(); expect([N.r1 * N.b1, N.r2 * N.b2]).toEqual([N.v, N.v]); expect(N.b1 * 8 + N.b2 * 8).toBe(100 * (8 - 2)); });
++  it.each(C.alturas)('altura %i: o nível da água, somado o volume, é o que entrou, e o ponto do gráfico está na mesma altura', (H) => {
++    const F = q(H, C.linha.dur), y16 = F.nomes.find((n) => n.s === '16')!.y, y8 = F.nomes.find((n) => n.s === '8' && n.x < 300)!.y, cm = (y8 - y16) / 8, n4 = F.nomes.find((n) => n.s === '4')!.x, n6 = F.nomes.find((n) => n.s === '6')!.x, porMin = (n6 - n4) / 2;
++    for (const t of cada()) {
++      const Q = q(H, t), m = E(t).t, agua = Q.areas.filter((a) => /^f-b[12]$/.test(a.c)), entrou = 100 * (Math.min(m, 4) + Math.max(0, m - 6));
++      const tem = agua.reduce((s, a) => s + alt(a) / cm * (a.c === 'f-b1' ? 50 : 25), 0); expect(Math.abs(tem - entrou), `${t} s: ${tem} e entraram ${entrou}`).toBeLessThan(4);
++      const p = Q.pontos.at(-1)!; expect(p.x).toBeCloseTo(n4 + (m - 4) * porMin, 0); if (agua.length) expect(p.y).toBeCloseTo(Math.min(...agua.flatMap(ys)), 0);
++    }
++  });
++  it('a história para nos minutos 4, 6 e 8, e a água só corre com a torneira aberta', () => {
++    const fim = C.linha.M.map((m) => E(m.fim - 0.01).t); expect(fim).toEqual([0, 4, 4, 6, 8, 8]);
++    for (const t of cada()) { const m = E(t).t; expect(q(C.alturas[0], t).tracos.some((s) => s.c === 'f-arco'), `minuto ${m}`).toBe((m > 0.01 && m < 3.99) || (m > 6.01 && m < 7.99)); }
++  });
++  it('os números saem do desenho nesta ordem', () => { expect(quem(C, C.alturas[0])).toEqual(['100', '50', '100', '25']); });
++});
++
++describe('a média nas colunas', () => {
++  const C = mediaMjs as Cena, { q, E, cada } = ferra(C), H = C.alturas[0], blocos = (Q: Quadro) => Q.areas.filter((a) => /^f-b[012]$/.test(a.c));
++  const colunas = (Q: Quadro) => { const c: Record<number, number> = {}; for (const a of blocos(Q)) { const x = Math.round(Math.min(...xs(a))); c[x] = (c[x] || 0) + 1; } return Object.keys(c).map(Number).sort((a, b) => a - b).map((x) => c[x]); };
++  it('moda 2, mediana 3, soma 20 e média 4', () => { const N = C.numeros(); expect([N.moda, N.mediana, N.s, N.n, N.media]).toEqual([2, 3, 20, 5, 4]); });
++  it('começa com 2, 2, 3, 6 e 7 blocos, nunca perde nem ganha um, e termina com 4 em cada coluna', () => {
++    expect(colunas(q(H, 0))).toEqual([2, 2, 3, 6, 7]); expect(colunas(q(H, C.linha.dur))).toEqual([4, 4, 4, 4, 4]);
++    for (const t of cada()) expect(blocos(q(H, t)).length, `${t} s`).toBe(20);
++  });
++  it('um bloco por vez, e no fim nenhum fica em cima de outro', () => {
++    for (const t of cada(30)) expect(Object.entries(E(t)).filter(([k, v]) => /^b\d$/.test(k) && v > 0 && v < 1).length).toBeLessThanOrEqual(1);
++    const cantos = blocos(q(H, C.linha.dur)).map((a) => `${Math.round(Math.min(...xs(a)))},${Math.round(Math.min(...ys(a)))}`); expect(new Set(cantos).size).toBe(20);
++  });
++  it('a linha da média passa em cima dos quatro andares, e o 4 da linha entra junto com o 4 da conta', () => {
++    const Q = q(H, C.linha.dur), l = Q.tracos.find((s) => s.c === 'f-r' && s.x2 - s.x1 > 300)!; expect(Math.min(...blocos(Q).flatMap(ys))).toBeCloseTo(l.y1 + 1, 0);
++    for (const t of cada(20)) { const n = q(H, t).nomes, a = n.find((x) => x.s === 'média')?.op ?? 0, b = n.find((x) => x.s === '4' && x.c.includes('f-mao'))?.op ?? 0; expect(a).toBeCloseTo(b, 2); }
++  });
++  it('os números saem do desenho nesta ordem; só o 20, que nasce na soma, vai da conta para a conta', () => { expect(quem(C, H)).toEqual(['2', '2', '3', '6', '7', '20', '5']); });
++});
+diff --git a/app/src/testes/folha.test.ts b/app/src/testes/folha.test.ts
+index 74abe47e8..54a5f4e90 100644
+--- a/app/src/testes/folha.test.ts
++++ b/app/src/testes/folha.test.ts
+@@ -11,7 +11,6 @@ import type { Licao } from '../logica/revisaoLivro';
+ import type { RevisaoGeral } from '../logica/revisaoGeral';
+ import { FIGURAS_VIVAS, svgDaFigura } from '../ui/revisao-livro/folha/figura';
+ import { htmlFolha } from '../ui/revisao-livro/folha/html';
+-import { temViva } from '../ui/revisao-livro/folha/FiguraViva';
+ import { temCena } from '../ui/revisao-livro/folha/FiguraCena';
+ import { nomeCurto } from '../ui/revisao-livro/Topico';
+ 
+@@ -57,11 +56,6 @@ describe('a figura que se mexe', () => {
+   it('o desenho que a página toca (cenas, motores e peças) é o mesmo que fez a figura pronta', () => {
+     for (const a of readdirSync(aqui)) expect(readFileSync(join(aqui, a), 'utf-8') === readFileSync(join(figs, a), 'utf-8'), `${a} mudou: rode node app/scripts/figuras_folha.mjs <ID>`).toBe(true);
+   });
+-  it('toda figura marcada como viva existe no tocador, e nenhuma do tocador ficou sem página', () => {
+-    const marcadas = FOLHAS.map(([, f]) => (f.fig as { viva?: string }).viva).filter(Boolean);
+-    expect(marcadas).toEqual(['vaso']);
+-    expect(FOLHAS.filter(([, f]) => (f.fig as { viva?: string }).viva && !temViva(f.fig))).toEqual([]);
+-  });
+   it('toda cena de figuras/ está na página dela, com a cópia que o site toca e tudo o que ela importa', () => {
+     const cenas = readdirSync(figs).filter((a) => a.endsWith('.mjs') && /^export const cena\b/m.test(readFileSync(join(figs, a), 'utf-8'))).map((a) => a.slice(0, -4)).sort();
+     const nasPaginas = FOLHAS.filter(([, f]) => (f.fig as FigPronta).cena);
+diff --git a/app/src/ui/revisao-livro/folha/Caderno.tsx b/app/src/ui/revisao-livro/folha/Caderno.tsx
+index 41872c3ff..3807fba56 100644
+--- a/app/src/ui/revisao-livro/folha/Caderno.tsx
++++ b/app/src/ui/revisao-livro/folha/Caderno.tsx
+@@ -10,7 +10,6 @@ import type { ExemploFolha, FigFolha, FigPronta, FigViva } from '../../../logica
+ import { reduz } from '../comum';
+ import { htmlFolha } from './html';
+ import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
+-import { FiguraViva, temViva } from './FiguraViva';
+ import { FiguraCena, PE_CENA, temCena } from './FiguraCena';
+ import { soltaVez, tomaVez } from './vez';
+ import { Icone } from '../../Icone';
+@@ -164,8 +163,7 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
+   return (
+     <div className={kf('figura', c)} ref={ref} style={t ? { height: t.H + pe } : { height: 90 }}>
+       {t && pe > 0 && <FiguraCena key={(f as FigPronta).cena} f={f as FigPronta} W={t.W} H={t.H} />}
+-      {t && temViva(f) && <FiguraViva nome={(f as { viva: string }).viva} desc={descricaoDaFigura(f)} W={t.W} H={t.H} />}
+-      {t && !pe && !temViva(f) && (
++      {t && !pe && (
+         <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W} height={t.H} viewBox={`0 0 ${t.W} ${t.H}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
+           onPointerDown={gira ? (e) => { e.currentTarget.setPointerCapture(e.pointerId); vira(e); } : undefined} onPointerMove={gira ? (e) => { if (e.buttons) vira(e); } : undefined}>
+           <g dangerouslySetInnerHTML={{ __html: svgDaFigura(f, t.W, t.H, gira ? ang : undefined) }} />
+diff --git a/app/src/ui/revisao-livro/folha/FiguraCena.tsx b/app/src/ui/revisao-livro/folha/FiguraCena.tsx
+index f041b4c32..441cd7367 100644
+--- a/app/src/ui/revisao-livro/folha/FiguraCena.tsx
++++ b/app/src/ui/revisao-livro/folha/FiguraCena.tsx
+@@ -27,7 +27,7 @@ const TP = tempoMjs as {
+   volta: (L: Linha, t: number) => number; avanca: (L: Linha, t: number) => number; pronto: (L: Linha, k: number) => number;
+   assenta: (L: Linha, t: number) => number; arrasta: (L: Linha, t: number, d: number) => number;
+ };
+-const CENAS = import.meta.glob(['./vivas/*.mjs', '!./vivas/{tempo,solido,ferramentas,M05.3-2}.mjs']) as Record<string, () => Promise<Cena>>;
++const CENAS = import.meta.glob(['./vivas/*.mjs', '!./vivas/{tempo,solido,ferramentas}.mjs']) as Record<string, () => Promise<Cena>>;
+ const arquivo = (nome: string) => `./vivas/${nome}.mjs`;
+ /** a linha da frase e dos botões, no pé da figura: uma pauta */
+ export const PE_CENA = 30;
+diff --git a/app/src/ui/revisao-livro/folha/FiguraViva.tsx b/app/src/ui/revisao-livro/folha/FiguraViva.tsx
+deleted file mode 100644
+index 5f5ef020f..000000000
+--- a/app/src/ui/revisao-livro/folha/FiguraViva.tsx
++++ /dev/null
+@@ -1,46 +0,0 @@
+-/**
+- * Figura que anda no tempo: o desenho pronto da folha também sabe se desenhar no instante `t` (vivas/<página>.mjs, cópia do
+- * arquivo que gera a figura em docs/revisao; o teste confere que são iguais).
+- * Ao abrir a página ela toca UMA vez, em ritmo constante, termina completa e fica parada. O aluno pode arrastar o ponto do
+- * gráfico (ou usar as setas do teclado) para ver o vaso naquele minuto. Com "reduzir movimento", já aparece completa.
+- */
+-import { useEffect, useRef, useState } from 'react';
+-import { reduz } from '../comum';
+-// @ts-expect-error desenho em .mjs, o mesmo que gera a figura pronta
+-import * as vaso from './vivas/M05.3-2.mjs';
+-
+-const VIVAS: Record<string, { desenho: (H: number, t?: number) => string; FIM: number; X0: number; EX: number; altura: (t: number) => number; medidas: (H: number) => { y0: number; ey: number } }> = { vaso };
+-export const temViva = (f: unknown): boolean => ((f as { viva?: string }).viva || '') in VIVAS;
+-const SEG_POR_MIN = 0.62, ESPERA = 500;
+-
+-export function FiguraViva({ nome, desc, W, H }: { nome: string; desc: string; W: number; H: number }) {
+-  const v = VIVAS[nome], svg = useRef<SVGSVGElement>(null), id = useRef(0), dx = (W - 668) / 2;
+-  const [t, setT] = useState(() => (reduz() ? v.FIM : 0));
+-  useEffect(() => {
+-    if (reduz()) return;
+-    let t0 = performance.now() + ESPERA;
+-    // com a abertura do site na frente, espera ela sair
+-    const passo = (a: number) => { if (document.querySelector('.abertura:not(.sai)')) { t0 = a + ESPERA; id.current = requestAnimationFrame(passo); return; } const x = Math.max(0, Math.min(v.FIM, (a - t0) / 1000 / SEG_POR_MIN)); setT(x); if (x < v.FIM) id.current = requestAnimationFrame(passo); };
+-    id.current = requestAnimationFrame(passo);
+-    return () => cancelAnimationFrame(id.current);
+-  }, [v]);
+-  const leva = (e: React.PointerEvent) => {
+-    const r = svg.current!.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width - dx;
+-    cancelAnimationFrame(id.current);
+-    let n = Math.max(0, Math.min(v.FIM, (x - v.X0) / v.EX));
+-    const perto = Math.round(n); if (Math.abs(perto - n) < 0.12) n = perto;
+-    setT(n);
+-  };
+-  const { y0, ey } = v.medidas(H), h = v.altura(t), fala = `${t.toFixed(1).replace('.', ',')} minutos: água a ${h.toFixed(1).replace('.', ',')} centímetros`;
+-  return (
+-    <svg ref={svg} className="fo-gira" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={desc}
+-      onPointerDown={(e) => { const r = e.currentTarget.getBoundingClientRect(); if ((e.clientX - r.left) * W / r.width - dx < v.X0 - 20) return; e.currentTarget.setPointerCapture(e.pointerId); leva(e); }}
+-      onPointerMove={(e) => { if (e.buttons && e.currentTarget.hasPointerCapture(e.pointerId)) leva(e); }}>
+-      <g transform={`translate(${dx} 0)`}>
+-        <g dangerouslySetInnerHTML={{ __html: v.desenho(H, t) }} />
+-        <circle className="f-alvo" cx={v.X0 + v.EX * t} cy={y0 - h * ey} r="16" tabIndex={0} role="slider" aria-label="Minuto" aria-valuemin={0} aria-valuemax={v.FIM} aria-valuenow={+t.toFixed(1)} aria-valuetext={fala}
+-          onKeyDown={(e) => { const d = e.key === 'ArrowUp' || e.key === 'ArrowRight' ? 0.5 : e.key === 'ArrowDown' || e.key === 'ArrowLeft' ? -0.5 : 0; if (d) { e.preventDefault(); e.stopPropagation(); cancelAnimationFrame(id.current); setT((a) => Math.max(0, Math.min(v.FIM, Math.round(a * 2) / 2 + d))); } }} />
+-      </g>
+-    </svg>
+-  );
+-}
+diff --git a/app/src/ui/revisao-livro/folha/vivas/M04.5-3.mjs b/app/src/ui/revisao-livro/folha/vivas/M04.5-3.mjs
+new file mode 100644
+index 000000000..569ee17fc
+--- /dev/null
++++ b/app/src/ui/revisao-livro/folha/vivas/M04.5-3.mjs
+@@ -0,0 +1,89 @@
++/**
++ * Dois carros vão um ao encontro do outro: 300 km, a 60 e a 90 km/h. A estrada e a barra dos 300 km estão na mesma escala, e a frente do
++ * carro é o lugar dele. Em 1 hora cada carro pinta o seu pedaço, e a barra enche com os dois juntos: 150 km. Na hora
++ * seguinte, mais 150, a barra fica cheia e os carros se encontram. Só então vem a conta, 300 sobre 150. Todo número de uma conta sai,
++ * à vista, do desenho (dono, 30/12/2026).
++ */
++import { texto, mao, some, seg, ponto, circulo, ret, viaja, caixinha, deixa } from './ferramentas.mjs';
++import { monta } from './tempo.mjs';
++export const cena = 'M04.5-3';
++export const desc = 'Estrada de 300 km. Um carro sai da esquerda a 60 km/h e outro da direita a 90 km/h. Em 1 hora, juntos, andam 150 km. Como 300 sobre 150 dá 2, eles se encontram em 2 horas: o primeiro andou 120 km e o segundo, 180 km.';
++export const alturas = [270, 240];
++const V1 = 60, V2 = 90, D = 300;
++/** onde está cada carro depois de t horas, em km a partir da esquerda */
++export const lugar = (t) => [V1 * t, D - V2 * t];
++export const numeros = () => { const junto = V1 + V2, h = D / junto; return { D, v1: V1, v2: V2, um: 1, junto, h, d1: V1 * h, d2: V2 * h }; };
++export const dados = ['D', 'v1', 'v2'];
++const N = numeros(), lim = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, p) => a + (b - a) * p;
++
++/** o palco: 1,5 px por km. VEL = a base das velocidades, R = a estrada, KMS = a base dos km de cada um, BAR = o alto da barra, LEG = a legenda dela, A = a conta */
++export const KM = 1.5, X0 = 95, X = (km) => X0 + km * KM, ALTO = 16;
++export const medidas = (H) => { const d = H >= 270 ? 30 : 0; return { VEL: 23 + d, R: 68 + d, KMS: 96 + d, BAR: 107 + d, LEG: 143 + d, A: 201 + d }; };
++/** largura dos nomes maiores (Inter Tight 21): para o número de um nome sair do lugar exato dele */
++const L21 = { 0: 0.6553, 1: 0.3994, 2: 0.5972, 3: 0.627, 5: 0.6138, 6: 0.6299, 8: 0.6313, 9: 0.6299, ' ': 0.1992 }, larg = (s) => [...String(s)].reduce((w, q) => w + L21[q] * 21, 0);
++/* a conta: a soma e a fração */
++const S1 = 58, S2 = 114, S3 = 179, FX = 356, HX = 424, TN = 2.9;
++
++export const roteiro = {
++  comeco: { a300: 0, aV: 0, t1: 0, k1: 0, k2: 0, aK1: 0, aK2: 0, p1: 0, p2: 0, soma: 0, t2: 0, enc: 0, v300: 0, v150: 0, horas: 0, m1: 0, h1: 0, c1: 0, m2: 0, h2: 0, c2: 0 },
++  momentos: [
++    { fala: 'Saem juntos, separados por {D} km.', luz: { a300: 1 } },
++    { fala: ['Em uma hora,', { com: 't1', t: ' andam {v1} km e {v2} km.' }], luz: { aV: 1 }, move: { t1: { ate: 1, em: 1.2, reto: true, conta: 0.2 }, k1: { ate: 1, em: 0.4, depois: 't1' }, k2: { ate: 1, em: 0.4, depois: 'k1', conta: 0.4 } } },
++    { fala: ['Juntos, andam {v1} + {v2}', { com: 'soma', t: ' = {junto} km.' }], luz: { aK1: 1, aK2: 1 }, move: { p1: { ate: 1, em: 0.9, reto: true, conta: 0.1 }, p2: { ate: 1, em: 1.5, reto: true, conta: 0.5, depois: 'p1' }, soma: { ate: 1, em: 0.4, depois: 'p2', conta: true } } },
++    { fala: ['Mais uma hora,', { com: 'enc', t: ' e eles se encontram.' }], luz: { aV: 1 }, move: { t2: { ate: 1, em: 1.2, reto: true, conta: 0.2 }, enc: { ate: 1, em: 0.4, depois: 't2', conta: 0.8 } } },
++    { fala: ['Quantos {junto} cabem em {D}?', { com: 'horas', t: ' São {h} horas.' }], luz: { a300: 1 }, move: { v300: { ate: 1, em: 1.1, reto: true, conta: 0.2 }, v150: { ate: 1, em: 0.9, reto: true, conta: 0.6, depois: 'v300' }, horas: { ate: 1, em: 0.45, depois: 'v150', conta: true } } },
++    { fala: ['O primeiro andou {v1} · {h}', { com: 'c1', t: ' = {d1} km.' }], luz: { aK1: 1 }, move: { m1: { ate: 1, em: 0.5 }, h1: { ate: 1, em: 0.9, reto: true, conta: 0.4, depois: 'm1' }, c1: { ate: 1, em: 0.4, depois: 'h1', conta: true } } },
++    { fala: ['O segundo andou {v2} · {h}', { com: 'c2', t: ' = {d2} km.' }], luz: { aK2: 1 }, move: { m2: { ate: 1, em: 0.5 }, h2: { ate: 1, em: 0.9, reto: true, conta: 0.4, depois: 'm2' }, c2: { ate: 1, em: 0.4, depois: 'h2', conta: true } } },
++  ],
++};
++export const linha = monta(roteiro, numeros);
++
++/** carro visto de lado, com 56 de comprimento: x = a frente, y = a estrada, d = para onde vai (1 direita, −1 esquerda) */
++const carro = (x, y, d, c) => { const k = 0.72, u = (a) => (Math.round((x - d * (39 - a) * k) * 10) / 10), h = (b) => Math.round((y - b * k) * 10) / 10, p = [[-39, 10], [-39, 24], [-34, 30], [-22, 31], [-12, 45], [10, 46], [24, 31], [35, 29], [39, 23], [39, 10]]; return `<path class="${c}" d="M${p.map(([a, b]) => `${u(a)} ${h(b)}`).join('L')}Z"/>` + circulo(u(-21), h(9), 6.6, 'f-A') + circulo(u(20), h(9), 6.6, 'f-A'); };
++/** o nome na cor do carro; com o quadradinho azul aceso (`luz`), ele vai para a cor da tinta, que tem contraste */
++const tom = (svg, c, luz) => (luz <= 0 ? svg.replace(' t-semh', ` t-${c} t-semh`) : svg.replace('<text ', `<text style="fill:color-mix(in srgb,var(--lv-${c}) ${Math.round(100 * (1 - luz))}%,var(--cad-tinta))" `));
++
++export const desenho = (H, E = linha.fim) => {
++  const { VEL, R, KMS, BAR, LEG, A } = medidas(H), [a, b] = lugar(E.t1 + E.t2).map(X), t = E.t1 + E.t2;
++  let f = '', o = '', n = '', v = '';
++  const nome = (x, y, s, c, luz, w = {}) => tom(texto(x, y, s, { c: 'm semh', solto: true, ...w }), c, luz);
++  // as velocidades, em cima de onde cada um saiu
++  const w1 = larg(V1), w2 = larg(V2), vx1 = X0 - 10, vx2 = X(D) - 72;
++  f += some(caixinha(vx1 + w1 / 2, VEL, V1) + caixinha(vx2 + w2 / 2, VEL, V2), E.aV);
++  n += nome(vx1, VEL, V1, 'sen', E.aV, { a: 'start' }) + nome(vx1 + w1 + 7, VEL, 'km/h', 'sen', 0, { a: 'start' }) + nome(vx2, VEL, V2, 'cos', E.aV, { a: 'start' }) + nome(vx2 + w2 + 7, VEL, 'km/h', 'cos', 0, { a: 'start' });
++  // a estrada: cada carro pinta o que já andou; um risco marca onde acabou a 1.ª hora
++  o += seg(X(0), R, X(D), R, 'f-r') + (t > 0 ? seg(X(0), R, a, R, 'f-sen') + seg(b, R, X(D), R, 'f-cos') : '');
++  o += some(lugar(1).map((k) => seg(X(k), R - 7, X(k), R + 7, 'f-ax')).join(''), lim(E.t2 * 5));
++  o += carro(a, R - 2, 1, 'f-b1') + carro(b, R - 2, -1, 'f-b2');
++  // a barra dos 300 km, com o que os dois já andaram em cada hora, lado a lado: a barra enche enquanto eles andam
++  f += ret(X(0), BAR, D * KM, ALTO, 'f-b0', 0);
++  [[E.t1, 0], [E.t2, 1]].forEach(([p, k]) => { if (p <= 0) return; const x = X(k * N.junto), m = V1 * KM * p; f += ret(x, BAR, m, ALTO, 'f-b1', 0) + ret(x + m, BAR, V2 * KM * p, ALTO, 'f-b2', 0); });
++  const w3 = larg(D), dx = X(D) + 10; f += some(caixinha(dx + w3 / 2, BAR + 15, D), E.a300);
++  n += some(texto(dx, BAR + 15, D, { c: 'm semh', a: 'start', solto: true }), deixa(E.v300)) + texto(dx + w3 + 5, BAR + 15, 'km', { c: 'm semh', a: 'start', solto: true });
++  // a legenda de cada parte da barra
++  const parte = (i, s, op, luz, sai) => { const cx = X((i + 0.5) * N.junto) + i * 8; f += some(caixinha(cx + 14, LEG, N.junto), Math.min(op, luz)); return some(texto(cx - 14, LEG, `${s} ${N.um} h:`, { c: 'semh', a: 'end', solto: true }) + texto(cx + 35, LEG, 'km', { c: 'semh', a: 'start', solto: true }) + some(texto(cx + 14, LEG, N.junto, { c: 'semh', solto: true }), sai), op); };
++  n += parte(0, 'em', E.soma, lim(E.v300 * 5) * (1 - E.aK1) * (1 - E.aK2), deixa(E.v150)) + parte(1, 'mais', E.enc, 0, 1);
++  // os km de cada um: os de 1 hora, que depois viram a conta das 2 horas
++  const alvoH = {}, de = {};
++  [[E.k1, V1, X(V1 / 2), X(V1), 'sen', E.p1, E.m1, E.h1, E.c1, N.d1, E.aK1, 1], [E.k2, V2, X(D - V2 / 2), X(D - V2), 'cos', E.p2, E.m2, E.h2, E.c2, N.d2, E.aK2, 2]].forEach(([k, s, x1, x2, c, p, m, h, r, d, luz, i]) => {
++    const w = larg(s), x = mix(x1 - 31, x2 - 73, m), z = x + w + 18; de[i] = { x: x + w / 2, y: KMS, l: 'm' }; alvoH[i] = { x: z + 6.3, y: KMS, l: 'm' };
++    if (k <= 0) return; f += some(caixinha(x + w / 2, KMS, s), Math.min(k, luz * (1 - r)));
++    n += some(some(nome(x, KMS, s, c, luz * (1 - r), { a: 'start' }), deixa(p)) + some(nome(x + w + 7, KMS, 'km', c, 0, { a: 'start' }), 1 - lim(m * 3)) + some(nome(x + w + 9.5, KMS, '·', c, 0), lim(h * 5 - 1)) + (h >= 1 ? nome(z + 6.3, KMS, N.h, c, 0) : '') + some(nome(z + 17, KMS, `= ${d} km`, c, 0, { a: 'start' }), r), k);
++  });
++  // o encontro, com as horas: o 2 se escreve ali na mesma hora em que se escreve na conta
++  const ex = a - 20 * E.horas; o += some(ponto(a, R, 'f-A', 7.5), E.enc);
++  n += some(texto(ex, VEL, 'encontro', { c: 'm semh', solto: true }), E.enc);
++  const hx = ex + 44 + 4 + 40; f += some(caixinha(hx, VEL, N.h), E.horas * (1 - E.c2)); n += some(texto(hx - 11, VEL, 'em', { c: 'm semh', a: 'end', solto: true }) + some(texto(hx, VEL, N.h, { c: 'm semh', solto: true }), deixa(E.h1) * deixa(E.h2)) + texto(hx + 10.5, VEL, 'h', { c: 'm semh', a: 'start', solto: true }), E.horas);
++  // a conta
++  const m = (x, y, s, w = {}) => mao(x, y, s, { c: 'semh', ...w });
++  n += (E.p1 >= 1 ? m(S1, A, V1) + some(m((S1 + S2) / 2 + 1, A, '+'), lim(E.p2 * 6)) : '') + (E.p2 >= 1 ? m(S2, A, V2) : '') + some(m(S2 + 20, A, '=', { a: 'start' }) + m(S3, A, N.junto) + m(S3 + 25, A, 'km', { a: 'start' }), E.soma);
++  n += some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.9" x1="${FX - 26}" y1="${A - 7}" x2="${FX + 26}" y2="${A - 7}"/>`, lim(E.v300 * 5 - 1)) + (E.v300 >= 1 ? m(FX, A - 17, D) : '') + (E.v150 >= 1 ? m(FX, A + 13, N.junto) : '');
++  n += some(m(FX + 36, A, '=', { a: 'start' }) + mao(HX, A, N.h, { c: 'f semh' }) + mao(HX + 14, A, 'horas', { c: 'f semh', a: 'start' }), E.horas);
++  // quem acabou de chegar à conta fica no quadradinho azul até o próximo sair
++  const chegou = (p, x, y, s, q) => (p >= 1 ? some(caixinha(x + TN, y, s), 1 - lim(q * 6)) : ''); f += chegou(E.p1, S1, A, V1, E.p2) + chegou(E.p2, S2, A, V2, E.soma) + chegou(E.v300, FX, A - 17, D, E.v150) + chegou(E.v150, FX, A + 13, N.junto, E.horas);
++  // quem está a caminho
++  const na = (x, y) => ({ x, y, l: 'mao', dx: TN });
++  v += viaja(E.p1, de[1], na(S1, A), V1) + viaja(E.p2, de[2], na(S2, A), V2, { sai: [0, 62], chega: [90, -10] }) + viaja(E.v300, { x: dx + w3 / 2, y: BAR + 15, l: 'm' }, na(FX, A - 17), D, { sai: [0, 50], chega: [80, 0] }) + viaja(E.v150, { x: X(0.5 * N.junto) + 14, y: LEG, l: 'n' }, na(FX, A + 13), N.junto, { sai: [2, 44], chega: [-62, -14] });
++  v += viaja(E.h1, { x: hx, y: VEL, l: 'm' }, alvoH[1], N.h, { sai: [8, 100], chega: [176, 0] }) + viaja(E.h2, { x: hx, y: VEL, l: 'm' }, alvoH[2], N.h, { sai: [0, 50], chega: [0, -26] });
++  return f + o + n + v;
++};
+diff --git a/app/src/ui/revisao-livro/folha/vivas/M05.3-2.mjs b/app/src/ui/revisao-livro/folha/vivas/M05.3-2.mjs
+index 6419e9757..941a6cc39 100644
+--- a/app/src/ui/revisao-livro/folha/vivas/M05.3-2.mjs
++++ b/app/src/ui/revisao-livro/folha/vivas/M05.3-2.mjs
+@@ -1,43 +1,71 @@
+ /**
+- * Uma história em gráfico: o vaso enche ao lado do gráfico da altura da água, na MESMA escala em pé.
+- * O nível da água e o ponto do gráfico ficam sempre na mesma linha: a altura no vaso é o y do gráfico.
+- *   desenho(H)     a figura pronta (8 minutos): é a que fica na folha
+- *   desenho(H, t)  a figura no minuto t (0 a 8): serve para tocar uma vez ao abrir e para o aluno arrastar o ponto
++ * Uma história em gráfico: o vaso enche ao lado do gráfico da altura da água, na MESMA escala em pé, e a história para nos minutos
++ * 4, 6 e 8. O nível da água e o ponto do gráfico ficam sempre na mesma linha: a altura no vaso é o y do gráfico.
+  * Contas: entram 100 cm³ por minuto. Base de 50 cm²: 100/50 = 2 cm por min. Base de 25 cm²: 100/25 = 4 cm por min.
+  * Parte larga: 8 cm em 4 min (400 cm³). Torneira fechada: do minuto 4 ao 6. Parte estreita: 8 cm em 2 min (200 cm³).
++ * O 100 sai da torneira e o 50 e o 25 saem da base: todo número da conta vem, à vista, do desenho (dono, 30/12/2026).
+  */
+-import { texto, seg, ret, ponto, caminho, plano } from './ferramentas.mjs';
+-export const desc = 'À esquerda, um vaso com a parte de baixo larga, de base 50 centímetros quadrados, e a de cima estreita, de base 25. À direita, na mesma altura, o gráfico da altura da água pelo tempo: sobe devagar até 8 centímetros no minuto 4, fica parada até o minuto 6, com a torneira fechada, e sobe rápido até 16 centímetros no minuto 8.';
+-export const alturas = [390, 360, 330, 300];
+-/** a página toca esta figura (app/src/ui/revisao-livro/folha/FiguraViva.tsx) */
+-export const viva = 'vaso';
+-export const FIM = 8;
++import { texto, mao, some, seg, ret, ponto, caminho, plano, viaja, caixinha, deixa } from './ferramentas.mjs';
++import { monta } from './tempo.mjs';
++export const cena = 'M05.3-2';
++export const desc = 'À esquerda, um vaso com a parte de baixo larga, de base 50 centímetros quadrados, e a de cima estreita, de base 25. Entram 100 centímetros cúbicos de água por minuto. À direita, na mesma altura, o gráfico da altura da água pelo tempo: sobe devagar, 100 sobre 50, 2 centímetros por minuto, até 8 centímetros no minuto 4; fica parada até o minuto 6, com a torneira fechada; e sobe rápido, 100 sobre 25, 4 centímetros por minuto, até 16 centímetros no minuto 8.';
++export const alturas = [360, 330, 300, 270];
++export const numeros = () => ({ v: 100, b1: 50, b2: 25, r1: 100 / 50, r2: 100 / 25, t1: 4, t2: 6, t3: 8, h1: 8, h2: 16 });
++export const dados = ['v', 'b1', 'b2', 't1', 't2', 't3', 'h1', 'h2'];
++const N = numeros(), FIM = 8, lim = (x) => Math.max(0, Math.min(1, x));
+ /** altura da água, em cm, no minuto t */
+-export const altura = (t) => (t <= 4 ? 2 * t : t <= 6 ? 8 : 8 + 4 * (t - 6));
++export const altura = (t) => (t <= 4 ? N.r1 * t : t <= 6 ? 8 : 8 + N.r2 * (t - 6));
+ export const X0 = 302, EX = 33;
+-export const medidas = (H) => ({ y0: H - 65, ey: H >= 360 ? 15 : 11.25 });
+-export const desenho = (H, t = FIM) => {
+-  const { y0, ey } = medidas(H), p = plano({ x0: X0, y0, ex: EX, ey, de: -0.3, ate: 8.7, baixo: -0.6, cima: (y0 - 18) / ey, nx: '', ny: 'altura (cm)' }), X = p.X, Y = p.Y;
+-  const cx = 128, l = 70, e = 35, h = altura(t), yn = Y(h), aberta = (t > 0 && t < 4) || (t > 6 && t < FIM), yt = Y(16) - 34;
++export const medidas = (H) => ({ y0: H - 35, ey: H >= 330 ? 15 : 11.25 });
++
++const VAI = { ate: 1, reto: true };
++export const roteiro = {
++  comeco: { aV: 0, a1: 0, a2: 0, m4: 0, t: 0, v1: 0, d1: 0, r1: 0, fecha: 0, v2: 0, d2: 0, r2: 0 },
++  momentos: [
++    { fala: 'Entram {v} cm³ de água por minuto.', luz: { aV: 1 } },
++    { fala: ['Na parte larga,', { com: 't', t: ' a água sobe devagar.' }], luz: { a1: 1 }, move: { t: { ate: 4, em: 3.4, reto: true, conta: 0.6 } } },
++    { fala: ['{v} cm³ sobre {b1} cm²', { com: 'r1', t: ' sobem {r1} cm.' }], luz: { aV: 1, a1: 1 }, move: { v1: { ...VAI, em: 1.5, conta: 0.3 }, d1: { ...VAI, em: 1.4, conta: 0.5, depois: 'v1' }, r1: { ate: 1, em: 0.4, depois: 'd1', conta: true } } },
++    { fala: ['Torneira fechada:', { com: 't', t: ' linha deitada.' }], luz: { m4: 1 }, move: { fecha: { ate: 1, em: 0.3 }, t: { ate: 6, em: 1.7, reto: true, depois: 'fecha', conta: 0.8 } } },
++    { fala: ['Na parte estreita,', { com: 't', t: ' ela sobe rápido.' }], luz: { a2: 1 }, move: { fecha: { ate: 0, em: 0.3 }, t: { ate: FIM, em: 1.7, reto: true, depois: 'fecha', conta: 0.8 } } },
++    { fala: ['{v} cm³ sobre {b2} cm²', { com: 'r2', t: ' sobem {r2} cm.' }], luz: { aV: 1, a2: 1 }, move: { v2: { ...VAI, em: 1.1, conta: 0.3 }, d2: { ...VAI, em: 0.8, conta: 0.5, depois: 'v2' }, r2: { ate: 1, em: 0.4, depois: 'd2', conta: true } } },
++  ],
++};
++export const linha = monta(roteiro, numeros);
++
++export const desenho = (H, E = linha.fim) => {
++  const { t } = E, { y0, ey } = medidas(H), p = plano({ x0: X0, y0, ex: EX, ey, de: -0.3, ate: 8.7, baixo: -0.6, cima: (y0 - 18) / ey, nx: '', ny: 'altura (cm)' }), X = p.X, Y = p.Y;
++  const cx = 128, l = 70, e = 35, h = altura(t), yn = Y(h), yt = Y(16) - 34;
+   const agua = (x, y, w, a, c) => (a > 0.2 ? ret(x, y, w, a, c, 0).replace('/>', ' style="opacity:.42"/>') : '');
+   // a água: azul na parte larga, terracota na estreita, como os pedaços da linha
+-  let o = agua(cx - l, Y(Math.min(h, 8)), 2 * l, Math.min(h, 8) * ey, 'f-b1') + agua(cx - e, yn, 2 * e, Math.max(0, h - 8) * ey, 'f-b2');
+-  // a torneira e o fio de água
+-  o += `<path class="f-ax" d="M${cx - 52} ${yt}H${cx}V${yt + 14}" style="fill:none;stroke-width:9;stroke-linejoin:round"/>` + texto(cx + 16, yt + 7, t >= 4 && t <= 6 ? 'fechada' : '100 cm³ por min', { c: 'l', a: 'start', solto: true });
+-  if (aberta) o += seg(cx, yt + 20, cx, yn - 2, 'f-arco');
++  let f = '', o = agua(cx - l, Y(Math.min(h, 8)), 2 * l, Math.min(h, 8) * ey, 'f-b1') + agua(cx - e, yn, 2 * e, Math.max(0, h - 8) * ey, 'f-b2');
++  // a torneira e o fio de água, que corre enquanto o tempo anda e ela está aberta
++  o += `<path class="f-ax" d="M${cx - 52} ${yt}H${cx}V${yt + 14}" style="fill:none;stroke-width:9;stroke-linejoin:round"/>`;
++  o += some(seg(cx, yt + 20, cx, yn - 2, 'f-arco'), t <= 4 ? lim(Math.min(t, 4 - t) * 5) : t >= 6 ? lim(Math.min(t - 6, FIM - t) * 5) : 0);
+   o += caminho(`M${cx - e} ${Y(16)}V${Y(8)}H${cx - l}V${y0}H${cx + l}V${Y(8)}H${cx + e}V${Y(16)}`, 'f-c').replace('style="fill:none"', 'style="fill:none;stroke-width:3.2;stroke-linejoin:round"');
+   // as alturas 8 e 16 atravessam do vaso para o gráfico
+   o += seg(cx + l + 6, Y(8), X(4), Y(8), 'f-pj') + seg(cx + e + 6, Y(16), X(8), Y(16), 'f-pj') + p.eixos;
+-  o += p.marcaY(8) + p.marcaY(16) + [4, 6, 8].map((x) => p.marcaX(x, String(x), { c: 'm' })).join('') + texto(X(8) + 14, y0 + 28, 'min', { c: 'l', a: 'start' });
++  o += p.marcaY(8) + p.marcaY(16) + [4, 6, 8].map((x) => some(p.marcaX(x, String(x), { c: 'm semh' }), lim((t - x) * 3 + 1.01))).join('') + texto(X(8) + 14, y0 + 28, 'min', { c: 'l', a: 'start' });
+   // o nível da água e o ponto estão na mesma altura (de 4 a 6 min, é a própria linha do 8)
+-  if (t < FIM && (t < 4 || t > 6) && Math.abs(h - 8) * ey > 9 && (16 - h) * ey > 9) o += seg(cx + (h > 8 ? e : l) + 6, yn, X(t), yn, 'f-pj');
++  if (t < FIM && (t < 4 || t > 6)) o += some(seg(cx + (h > 8 ? e : l) + 6, yn, X(t), yn, 'f-pj'), lim((Math.min(Math.abs(h - 8), 16 - h) * ey - 6) / 6));
+   // a linha, até o minuto t
+   const ate = (a, b) => Math.min(Math.max(t, a), b);
+   if (t > 6) o += seg(X(6), Y(8), X(t), yn, 'f-cos');
+   if (t > 4) o += seg(X(4), Y(8), X(ate(4, 6)), Y(8), 'f-r').replace('/>', ' style="stroke-width:6"/>');
+   if (t > 0) o += seg(X(0), Y(0), X(ate(0, 4)), Y(altura(ate(0, 4))), 'f-sen');
+-  const nome = (x, y, s, c, a, q) => (q <= 0 ? '' : texto(x, y, s, { c, a, solto: true }).replace('<text', `<text style="opacity:${Math.min(1, q).toFixed(2)}"`));
+-  o += nome(X(2) + 16, Y(3) + 2, 'devagar', 'm sen', 'start', t - 1.6) + nome(X(5), Y(8) - 14, 'parada', 'm', 'middle', (t - 4.4) * 1.6) + nome(X(7) - 12, Y(12) - 2, 'rápido', 'm cos', 'end', (t - 6.6) * 1.6);
+-  o += texto(cx, y0 + 28, 'base 50 cm²') + texto(cx + e + 12, Y(12) + 7, 'base 25 cm²', { a: 'start', solto: true });
+-  return (o + ponto(X(t), yn, t <= 4 ? 'f-P' : t <= 6 ? 'f-A' : 'f-b2', 8)).replace(/<text[^>]*><\/text>/g, ''); // o eixo deitado não leva nome: a unidade está ao lado do 8
++  let n = some(texto(X(2) - 14, y0 - 12, 'devagar', { c: 'm sen', a: 'start', solto: true }), lim(t - 1.8)) + some(texto(X(5) - 13, Y(8) - 14, 'parada', { c: 'm', solto: true }), lim(t * 1.4 - 6.2)) + some(texto(X(7) + 14, Y(10.5) + 7, 'rápido', { c: 'm cos', a: 'start', solto: true }), lim(t * 1.4 - 9.4));
++  f += some(caixinha(X(4), y0 + 28, 4), E.m4); // a torneira fecha no minuto 4
++  // as três medidas do desenho que entram na conta
++  const medida = (x, y, antes, s, depois, luz, v, op = 1) => { const w = 10.2 * String(s).length, x0 = x + (antes ? 47 : 0); f += some(caixinha(x0 + w / 2, y, s), Math.min(luz, op)); n += some((antes ? texto(x, y, antes, { c: 'semh', a: 'start', solto: true }) : '') + some(texto(x0 + w / 2, y, s, { c: 'semh', solto: true }), deixa(v)) + texto(x0 + w + 7, y, depois, { c: 'semh', a: 'start', solto: true }), op); return { x: x0 + w / 2, y, l: 'n' }; };
++  const dV = medida(cx + 16, yt + 7, '', N.v, 'cm³ por min', E.aV * (1 - E.r2), E.v1 < 1 ? E.v1 : E.v2, 1 - lim(E.fecha * 2)), d1 = medida(cx - 52, y0 + 28, 'base', N.b1, 'cm²', E.a1, E.d1), d2 = medida(cx + e + 12, Y(12) + 7, 'base', N.b2, 'cm²', E.a2 * (1 - E.r2), E.d2);
++  n += some(texto(cx + 16, yt + 7, 'fechada', { a: 'start', solto: true }), lim(E.fecha * 2 - 1));
++  // as duas contas, cada uma ao lado do pedaço da linha que ela explica
++  let v = '';
++  [[X(4) + 27, y0 - 32, E.v1, E.d1, E.r1, N.b1, N.r1, d1, { sai: [0, 84], chega: [70, Y(8) - y0 - 61] }, { sai: [0, -110], chega: [-90, -50] }, 'sen'], [X(1) - 1, Y(12) + 1, E.v2, E.d2, E.r2, N.b2, N.r2, d2, { sai: [0, 66], chega: [-110, 0] }, { sai: [-4, 44], chega: [-80, 16] }, 'cos']].forEach(([x, y, a, b, r, base, dá, de, c1, c2, cor]) => {
++    if (a <= 0) return; const m = (u, w, s, k = {}) => mao(u, w, s, { c: 'semh', ...k }), na = (w) => ({ x, y: w, l: 'mao', dx: 2.9 });
++    n += some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.9" x1="${x - 25}" y1="${y - 7}" x2="${x + 25}" y2="${y - 7}"/>`, lim(a * 5 - 1)) + (a >= 1 ? m(x, y - 17, N.v) : '') + (b >= 1 ? m(x, y + 13, base) : '');
++    f += (a >= 1 ? some(caixinha(x + 2.9, y - 17, N.v), 1 - lim(b * 6)) : '') + (b >= 1 ? some(caixinha(x + 2.9, y + 13, base), 1 - lim(r * 6)) : '');
++    n += some(m(x + 28, y, '=', { a: 'start' }) + (mao(x + 48, y, dá, { c: 'f semh' }) + mao(x + 59, y, 'cm por min', { c: 'f semh', a: 'start' })).replace(/<text /g, `<text style="fill:var(--lv-${cor})" `), r);
++    v += viaja(a, dV, na(y - 17), N.v, c1) + viaja(b, de, na(y + 13), base, c2);
++  });
++  return f + (o + ponto(X(t), yn, t <= 4 ? 'f-P' : t <= 6 ? 'f-A' : 'f-b2', 8)).replace(/<text[^>]*><\/text>/g, '') + n + v; // o eixo deitado não leva nome: a unidade está ao lado do 8
+ };
+diff --git a/app/src/ui/revisao-livro/folha/vivas/M14.1.mjs b/app/src/ui/revisao-livro/folha/vivas/M14.1.mjs
+new file mode 100644
+index 000000000..c106db5e5
+--- /dev/null
++++ b/app/src/ui/revisao-livro/folha/vivas/M14.1.mjs
+@@ -0,0 +1,68 @@
++/**
++ * Média, mediana e moda em colunas de blocos: 2, 2, 3, 6 e 7. A moda e a mediana só acendem. A média acontece: os números sobem para a
++ * soma, e, na hora de dividir por 5, os blocos que sobram nas colunas altas passam para as baixas, um por vez, até as cinco ficarem com 4.
++ * O bloco que saiu deixa o contorno, e a coluna de antes continua à vista. Todo número da conta sai do desenho (dono, 30/12/2026).
++ */
++import { texto, mao, some, seg, ret, viaja, caixinha, deixa } from './ferramentas.mjs';
++import { monta } from './tempo.mjs';
++export const cena = 'M14.1';
++export const desc = 'Colunas de 2, 2, 3, 6 e 7 blocos. A moda é 2, que aparece duas vezes, e a mediana é 3, a do meio. A soma é 20. Os blocos que sobram nas colunas altas passam para as baixas até as 5 colunas ficarem com 4 blocos: a média é 20 sobre 5, que dá 4.';
++export const alturas = [300];
++export const V = [2, 2, 3, 6, 7];
++export const numeros = () => { const s = V.reduce((a, b) => a + b, 0), n = V.length; return { a: V[0], b: V[1], c: V[2], d: V[3], e: V[4], moda: 2, mediana: [...V].sort((x, y) => x - y)[(n - 1) / 2], s, n, media: s / n }; };
++export const dados = ['a', 'b', 'c', 'd', 'e'];
++const N = numeros(), lim = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, p) => a + (b - a) * p, macio = (p) => { const x = lim(p); return x * x * (3 - 2 * x); };
++/** quem passa: [coluna e andar de onde sai, coluna e andar aonde chega, segundos] */
++export const PASSA = [[3, 6, 2, 4, 0.8], [3, 5, 1, 3, 0.9], [4, 7, 1, 4, 1], [4, 6, 0, 3, 1.15], [4, 5, 0, 4, 1.15]];
++
++const VAI = { ate: 1, reto: true };
++export const roteiro = {
++  comeco: { a2: 0, a3: 0, n2: 0, n3: 0, a5: 0, aT: 0, s0: 0, s1: 0, s2: 0, s3: 0, s4: 0, soma: 0, v20: 0, v5: 0, b0: 0, b1: 0, b2: 0, b3: 0, b4: 0, res: 0 },
++  momentos: [
++    { fala: 'A moda é {moda}: é o que mais aparece.', luz: { a2: 1 }, move: { n2: { ate: 1, em: 0.25 } } },
++    { fala: 'Em ordem, o do meio é a mediana: {mediana}.', luz: { a3: 1 }, move: { n3: { ate: 1, em: 0.25 } } },
++    { fala: ['Somando todos,', { com: 'soma', t: ' são {s} blocos.' }], luz: { aT: 1 }, move: { ...Object.fromEntries(V.map((_, i) => ['s' + i, { ...VAI, em: [0.9, 0.95, 1, 1.15, 1.3][i], conta: 0.1, ...(i ? { depois: 's' + (i - 1) } : {}) }])), soma: { ate: 1, em: 0.4, depois: 's4', conta: true } } },
++    { fala: ['Dividir por {n}', { com: 'b0', t: ' é igualar as colunas.' }], luz: { a5: 1 }, move: { v20: { ...VAI, em: 0.8, conta: 0.2 }, v5: { ...VAI, em: 1.9, conta: 0.4, depois: 'v20' }, ...Object.fromEntries(PASSA.map(([, , , , em], i) => ['b' + i, { ...VAI, em, conta: 0.1, depois: i ? 'b' + (i - 1) : 'v5' }])) } },
++    { fala: ['Todas ficam com', { com: 'res', t: ' {media}: essa é a média.' }], move: { res: { ate: 1, em: 0.5, conta: true } } },
++  ],
++};
++export const linha = monta(roteiro, numeros);
++
++/** o palco: a coluna i começa em X(i), o andar k tem o alto em Y(k) */
++export const LW = 62, U = 24, X = (i) => 58 + i * 84;
++export const medidas = (H) => ({ y0: H - 65 });
++const cor = (svg, c, luz) => (luz <= 0 ? svg.replace(' t-semh', ` t-${c} t-semh`) : svg.replace('<text ', `<text style="fill:color-mix(in srgb,var(--lv-${c}) ${Math.round(100 * (1 - luz))}%,var(--cad-tinta))" `));
++
++export const desenho = (H, E = linha.fim) => {
++  const { y0 } = medidas(H), Y = (k) => y0 - k * U, NUM = y0 + 23, NOME = y0 + 53, C = ['cos', 'cos', 'sen', '', ''], F = ['f-b2', 'f-b2', 'f-b1', 'f-b0', 'f-b0'];
++  let f = '', o = '', n = '', v = '', passa = '';
++  const bloco = (x, y, c) => { const r = ret(x, y + 1, LW, U - 2, c, 3); return c === 'f-b0' ? r.replace('/>', ' style="fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))"/>') : r; }, P = PASSA.map((_, i) => E['b' + i]);
++  // os blocos; de onde um saiu fica o contorno
++  V.forEach((q, i) => { for (let k = 1; k <= q; k++) { const j = PASSA.findIndex(([c, a]) => c === i && a === k); if (j < 0 || P[j] <= 0) o += bloco(X(i), Y(k), F[i]); else o += some(`<path class="f-pj" style="fill:none" d="M${X(i) + 1} ${Y(k) + 2}h${LW - 2}v${U - 4}h${2 - LW}Z"/>`, lim(P[j] * 4 - 0.6)); } });
++  // quem passa vai pela altura do 5.º andar, por cima das colunas que já estão prontas, e desce no lugar dele
++  PASSA.forEach(([c, a, d, b], j) => { const p = P[j]; if (p <= 0) return; const y = p < 0.5 ? mix(Y(a), Y(5), macio(p / 0.45)) : mix(Y(5), Y(b), macio((p - 0.62) / 0.38)); passa += bloco(mix(X(c), X(d), macio((p - 0.08) / 0.84)), y, F[c]); });
++  o += seg(X(0) - 14, y0, X(4) + LW + 14, y0, 'f-ax') + passa;
++  // a média: a linha na altura em que todas ficaram
++  o += some(seg(X(0) - 14, Y(N.media), X(4) + LW + 14, Y(N.media), 'f-r'), E.res);
++  const LX = X(4) + LW + 22;
++  n += some(texto(LX, Y(N.media) + 7, 'média', { c: 'm semh', a: 'start', solto: true }) + texto(LX + 73, Y(N.media) + 7, N.media, { c: 'm semh', solto: true }), E.res);
++  // os números, embaixo das colunas, e o nome da moda e da mediana
++  const luzDe = [E.a2, E.a2, E.a3, 0, 0].map((l, i) => Math.max(l, E.aT * (1 - lim((E['s' + i] - 0.6) * 4))));
++  V.forEach((q, i) => { const x = X(i) + LW / 2, t = texto(x, NUM, q, { c: 'm semh', solto: true }); f += some(caixinha(x, NUM, q), luzDe[i]); n += some(C[i] ? cor(t, C[i], luzDe[i]) : t, deixa(E['s' + i])); });
++  n += some(cor(texto((X(0) + X(1) + LW) / 2, NOME, 'moda', { c: 'm semh', solto: true }), 'cos', 0), E.n2) + some(cor(texto(X(2) + LW / 2, NOME, 'mediana', { c: 'm semh', solto: true }), 'sen', 0), E.n3);
++  f += some(caixinha(LX + 6, NUM, N.n), E.a5); n += some(texto(LX + 6, NUM, N.n, { c: 'm semh', solto: true }), deixa(E.v5)) + texto(LX + 18, NUM, 'números', { c: 'm semh', a: 'start', solto: true });
++  // a conta
++  const S = (i) => 62 + i * 38, A = 40, FX = 82, B = 92, m = (x, y, s, w = {}) => mao(x, y, s, { c: 'semh', ...w }), na = (x, y) => ({ x, y, l: 'mao', dx: 2.9 });
++  V.forEach((q, i) => {
++    const p = E['s' + i], prox = i < 4 ? E['s' + (i + 1)] : E.soma; if (p <= 0) return;
++    n += (i ? some(m(S(i) - 18, A, '+'), lim(p * 5 - 1)) : '') + (p >= 1 ? m(S(i), A, q) : ''); f += p >= 1 ? some(caixinha(S(i) + 2.9, A, q), 1 - lim(prox * 6)) : '';
++    v += viaja(p, { x: X(i) + LW / 2, y: NUM, l: 'm' }, na(S(i), A), q);
++  });
++  n += some(m(S(4) + 17, A, '=', { a: 'start' }) + some(m(S(4) + 56, A, N.s), deixa(E.v20)), E.soma);
++  f += some(caixinha(S(4) + 58.9, A, N.s), E.a5 * (1 - lim((E.v20 - 0.6) * 4)));
++  n += some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.9" x1="${FX - 20}" y1="${B - 7}" x2="${FX + 20}" y2="${B - 7}"/>`, lim(E.v20 * 5 - 1)) + (E.v20 >= 1 ? m(FX, B - 17, N.s) : '') + (E.v5 >= 1 ? m(FX, B + 13, N.n) : '');
++  f += E.v20 >= 1 ? some(caixinha(FX + 2.9, B - 17, N.s), 1 - lim(E.v5 * 6)) : ''; f += E.v5 >= 1 ? some(caixinha(FX + 2.9, B + 13, N.n), 1 - lim(E.b0 * 6)) : '';
++  v += viaja(E.v20, na(S(4) + 56, A), na(FX, B - 17), N.s, { sai: [0, 46], chega: [70, 0] }) + viaja(E.v5, { x: LX + 6, y: NUM, l: 'm' }, na(FX, B + 13), N.n);
++  n += some(m(FX + 28, B, '=', { a: 'start' }) + mao(FX + 56, B, N.media, { c: 'f semh' }), E.res);
++  return f + o + n + v;
++};
+diff --git a/docs/revisao/mat/cenas/CONTRATO.md b/docs/revisao/mat/cenas/CONTRATO.md
+index bd9668442..bf9b61469 100644
+--- a/docs/revisao/mat/cenas/CONTRATO.md
++++ b/docs/revisao/mat/cenas/CONTRATO.md
+@@ -63,7 +63,7 @@ Os roteiros podem ser melhorados por quem constrói, desde que cumpram as seçõ
+ 
+ ## 5. Código
+ - `docs/revisao/mat/folhas/figuras/tempo.mjs` e `solido.mjs` (motor), as cenas em `figuras/<ID>-<n>.mjs` (`export const cena = '<ID>-<n>'`, `desc`, `alturas`, `roteiro`, `numeros`, `linha`, `desenho(H, E = linha.fim)`, funções puras), cópia igual em `app/src/ui/revisao-livro/folha/vivas/` (o teste confere). `app/scripts/figuras_folha.mjs` grava no JSON `fig.cena` e `fig.falas` (texto pronto, com os números trocados).
+-- Tocador: `app/src/ui/revisao-livro/folha/FiguraCena.tsx`. O vaso (`FiguraViva.tsx`, `viva: 'vaso'`) fica como está nesta rodada.
++- Tocador: `app/src/ui/revisao-livro/folha/FiguraCena.tsx`. O vaso (M05.3 p. 2) virou cena em 30/12/2026, e o tocador antigo dele (`FiguraViva.tsx`) saiu.
+ - Um relógio só: `estado(linha, t)` → `{ k, fala, pedacos, E }`. O passo do relógio por quadro é no máximo 0,05 s (computador travado não pula a história). Frase, cor e desenho saem na mesma passada. Proibido setTimeout para frase ou cor.
+ - CSS em `app/src/estilo/folha.css`, com prefixo `fo-` (casca) e `f-` (peças), tokens existentes, claro e escuro.
+ - Todo o resto do livro fica igual: nenhuma outra figura pode mudar (nem a altura escolhida).
+diff --git a/docs/revisao/mat/folhas/M04.5.json b/docs/revisao/mat/folhas/M04.5.json
+index 8d909d913..4c337c17a 100644
+--- a/docs/revisao/mat/folhas/M04.5.json
++++ b/docs/revisao/mat/folhas/M04.5.json
+@@ -168,15 +168,25 @@
+    },
+    "fig": {
+     "tipo": "svg",
+-    "desc": "Estrada de 300 km. Um carro sai da esquerda a 60 km/h e outro da direita a 90 km/h. Em 2 horas, o primeiro anda 120 km, o segundo 180 km, e eles se encontram.",
++    "cena": "M04.5-3",
++    "falas": [
++     "Saem juntos, separados por 300 km.",
++     "Em uma hora, andam 60 km e 90 km.",
++     "Juntos, andam 60 + 90 = 150 km.",
++     "Mais uma hora, e eles se encontram.",
++     "Quantos 150 cabem em 300? São 2 horas.",
++     "O primeiro andou 60 · 2 = 120 km.",
++     "O segundo andou 90 · 2 = 180 km."
++    ],
++    "desc": "Estrada de 300 km. Um carro sai da esquerda a 60 km/h e outro da direita a 90 km/h. Em 1 hora, juntos, andam 150 km. Como 300 sobre 150 dá 2, eles se encontram em 2 horas: o primeiro andou 120 km e o segundo, 180 km.",
+     "svgs": [
+      {
+       "alt": 270,
+-      "svg": "<line class=\"f-sen\" x1=\"50\" y1=\"145\" x2=\"266\" y2=\"145\"/><line class=\"f-cos\" x1=\"266\" y1=\"145\" x2=\"590\" y2=\"145\"/><path class=\"f-b1\" d=\"M53 132v-14q0 -7 8 -7h9l11 -15q2 -3 6 -3h14q4 0 6 3l10 15h8q6 0 6 7v14Z\"/><circle class=\"f-A\" cx=\"71\" cy=\"131\" r=\"9\"/><circle class=\"f-A\" cx=\"112\" cy=\"131\" r=\"9\"/><path class=\"f-b2\" d=\"M509 132v-14q0 -7 8 -7h9l11 -15q2 -3 6 -3h14q4 0 6 3l10 15h8q6 0 6 7v14Z\"/><circle class=\"f-A\" cx=\"527\" cy=\"131\" r=\"9\"/><circle class=\"f-A\" cx=\"568\" cy=\"131\" r=\"9\"/><line class=\"f-r\" x1=\"142\" y1=\"117\" x2=\"184\" y2=\"117\"/><polygon class=\"f-seta\" points=\"193,117 179.6,112.2 179.6,121.8\"/><line class=\"f-r\" x1=\"498\" y1=\"117\" x2=\"431\" y2=\"117\"/><polygon class=\"f-seta\" points=\"422,117 435.4,121.8 435.4,112.2\"/><text class=\"f-t t-m t-sen\" x=\"50\" y=\"83\" text-anchor=\"start\">60 km/h</text><text class=\"f-t t-m t-cos\" x=\"590\" y=\"83\" text-anchor=\"end\">90 km/h</text><circle class=\"f-A\" cx=\"266\" cy=\"145\" r=\"9\"/><text class=\"f-t t-m\" x=\"266\" y=\"83\" text-anchor=\"middle\">encontro</text><line class=\"f-pj\" x1=\"266\" y1=\"93\" x2=\"266\" y2=\"131\"/><text class=\"f-t t-m t-sen\" x=\"158\" y=\"173\" text-anchor=\"middle\">60 · 2 = 120 km</text><text class=\"f-t t-m t-cos\" x=\"428\" y=\"173\" text-anchor=\"middle\">90 · 2 = 180 km</text><line class=\"f-ax\" x1=\"50\" y1=\"205\" x2=\"590\" y2=\"205\"/><line class=\"f-ax\" x1=\"50\" y1=\"197\" x2=\"50\" y2=\"213\"/><line class=\"f-ax\" x1=\"590\" y1=\"197\" x2=\"590\" y2=\"213\"/><text class=\"f-t t-m\" x=\"320\" y=\"233\" text-anchor=\"middle\">300 km</text>"
++      "svg": "<rect class=\"f-b0\" x=\"95\" y=\"137\" width=\"450\" height=\"16\" rx=\"0\"/><rect class=\"f-b1\" x=\"95\" y=\"137\" width=\"90\" height=\"16\" rx=\"0\"/><rect class=\"f-b2\" x=\"185\" y=\"137\" width=\"135\" height=\"16\" rx=\"0\"/><rect class=\"f-b1\" x=\"320\" y=\"137\" width=\"90\" height=\"16\" rx=\"0\"/><rect class=\"f-b2\" x=\"410\" y=\"137\" width=\"135\" height=\"16\" rx=\"0\"/><line class=\"f-r\" x1=\"95\" y1=\"98\" x2=\"545\" y2=\"98\"/><line class=\"f-sen\" x1=\"95\" y1=\"98\" x2=\"275\" y2=\"98\"/><line class=\"f-cos\" x1=\"275\" y1=\"98\" x2=\"545\" y2=\"98\"/><line class=\"f-ax\" x1=\"185\" y1=\"91\" x2=\"185\" y2=\"105\"/><line class=\"f-ax\" x1=\"410\" y1=\"91\" x2=\"410\" y2=\"105\"/><path class=\"f-b1\" d=\"M218.8 88.8L218.8 78.7L222.4 74.4L231.1 73.7L238.3 63.6L254.1 62.9L264.2 73.7L272.1 75.1L275 79.4L275 88.8Z\"/><circle class=\"f-A\" cx=\"231.8\" cy=\"89.5\" r=\"6.6\"/><circle class=\"f-A\" cx=\"261.3\" cy=\"89.5\" r=\"6.6\"/><path class=\"f-b2\" d=\"M331.2 88.8L331.2 78.7L327.6 74.4L318.9 73.7L311.7 63.6L295.9 62.9L285.8 73.7L277.9 75.1L275 79.4L275 88.8Z\"/><circle class=\"f-A\" cx=\"318.2\" cy=\"89.5\" r=\"6.6\"/><circle class=\"f-A\" cx=\"288.7\" cy=\"89.5\" r=\"6.6\"/><circle class=\"f-A\" cx=\"275\" cy=\"98\" r=\"7.5\"/><text class=\"f-t t-m t-sen t-semh\" x=\"85\" y=\"53\" text-anchor=\"start\">60</text><text class=\"f-t t-m t-sen t-semh\" x=\"119\" y=\"53\" text-anchor=\"start\">km/h</text><text class=\"f-t t-m t-cos t-semh\" x=\"473\" y=\"53\" text-anchor=\"start\">90</text><text class=\"f-t t-m t-cos t-semh\" x=\"507\" y=\"53\" text-anchor=\"start\">km/h</text><text class=\"f-t t-m t-semh\" x=\"555\" y=\"152\" text-anchor=\"start\">300</text><text class=\"f-t t-m t-semh\" x=\"600.7\" y=\"152\" text-anchor=\"start\">km</text><text class=\"f-t t-semh\" x=\"193.5\" y=\"173\" text-anchor=\"end\">em 1 h:</text><text class=\"f-t t-semh\" x=\"242.5\" y=\"173\" text-anchor=\"start\">km</text><text class=\"f-t t-semh\" x=\"221.5\" y=\"173\" text-anchor=\"middle\">150</text><text class=\"f-t t-semh\" x=\"426.5\" y=\"173\" text-anchor=\"end\">mais 1 h:</text><text class=\"f-t t-semh\" x=\"475.5\" y=\"173\" text-anchor=\"start\">km</text><text class=\"f-t t-semh\" x=\"454.5\" y=\"173\" text-anchor=\"middle\">150</text><text class=\"f-t t-m t-sen t-semh\" x=\"112\" y=\"126\" text-anchor=\"start\">60</text><text class=\"f-t t-m t-sen t-semh\" x=\"148.5\" y=\"126\" text-anchor=\"middle\">·</text><text class=\"f-t t-m t-sen t-semh\" x=\"163.3\" y=\"126\" text-anchor=\"middle\">2</text><text class=\"f-t t-m t-sen t-semh\" x=\"174\" y=\"126\" text-anchor=\"start\">= 120 km</text><text class=\"f-t t-m t-cos t-semh\" x=\"337\" y=\"126\" text-anchor=\"start\">90</text><text class=\"f-t t-m t-cos t-semh\" x=\"373.5\" y=\"126\" text-anchor=\"middle\">·</text><text class=\"f-t t-m t-cos t-semh\" x=\"388.3\" y=\"126\" text-anchor=\"middle\">2</text><text class=\"f-t t-m t-cos t-semh\" x=\"399\" y=\"126\" text-anchor=\"start\">= 180 km</text><text class=\"f-t t-m t-semh\" x=\"255\" y=\"53\" text-anchor=\"middle\">encontro</text><text class=\"f-t t-m t-semh\" x=\"332\" y=\"53\" text-anchor=\"end\">em</text><text class=\"f-t t-m t-semh\" x=\"343\" y=\"53\" text-anchor=\"middle\">2</text><text class=\"f-t t-m t-semh\" x=\"353.5\" y=\"53\" text-anchor=\"start\">h</text><text class=\"f-mao t-semh\" x=\"58\" y=\"231\" text-anchor=\"middle\">60</text><text class=\"f-mao t-semh\" x=\"87\" y=\"231\" text-anchor=\"middle\">+</text><text class=\"f-mao t-semh\" x=\"114\" y=\"231\" text-anchor=\"middle\">90</text><text class=\"f-mao t-semh\" x=\"134\" y=\"231\" text-anchor=\"start\">=</text><text class=\"f-mao t-semh\" x=\"179\" y=\"231\" text-anchor=\"middle\">150</text><text class=\"f-mao t-semh\" x=\"204\" y=\"231\" text-anchor=\"start\">km</text><line class=\"f-r\" style=\"stroke:var(--cad-tinta);stroke-width:1.9\" x1=\"330\" y1=\"224\" x2=\"382\" y2=\"224\"/><text class=\"f-mao t-semh\" x=\"356\" y=\"214\" text-anchor=\"middle\">300</text><text class=\"f-mao t-semh\" x=\"356\" y=\"244\" text-anchor=\"middle\">150</text><text class=\"f-mao t-semh\" x=\"392\" y=\"231\" text-anchor=\"start\">=</text><text class=\"f-mao t-f t-semh\" x=\"424\" y=\"231\" text-anchor=\"middle\">2</text><text class=\"f-mao t-f t-semh\" x=\"438\" y=\"231\" text-anchor=\"start\">horas</text>"
+      },
+      {
+       "alt": 240,
+-      "svg": "<line class=\"f-sen\" x1=\"50\" y1=\"115\" x2=\"266\" y2=\"115\"/><line class=\"f-cos\" x1=\"266\" y1=\"115\" x2=\"590\" y2=\"115\"/><path class=\"f-b1\" d=\"M53 102v-14q0 -7 8 -7h9l11 -15q2 -3 6 -3h14q4 0 6 3l10 15h8q6 0 6 7v14Z\"/><circle class=\"f-A\" cx=\"71\" cy=\"101\" r=\"9\"/><circle class=\"f-A\" cx=\"112\" cy=\"101\" r=\"9\"/><path class=\"f-b2\" d=\"M509 102v-14q0 -7 8 -7h9l11 -15q2 -3 6 -3h14q4 0 6 3l10 15h8q6 0 6 7v14Z\"/><circle class=\"f-A\" cx=\"527\" cy=\"101\" r=\"9\"/><circle class=\"f-A\" cx=\"568\" cy=\"101\" r=\"9\"/><line class=\"f-r\" x1=\"142\" y1=\"87\" x2=\"184\" y2=\"87\"/><polygon class=\"f-seta\" points=\"193,87 179.6,82.2 179.6,91.8\"/><line class=\"f-r\" x1=\"498\" y1=\"87\" x2=\"431\" y2=\"87\"/><polygon class=\"f-seta\" points=\"422,87 435.4,91.8 435.4,82.2\"/><text class=\"f-t t-m t-sen\" x=\"50\" y=\"53\" text-anchor=\"start\">60 km/h</text><text class=\"f-t t-m t-cos\" x=\"590\" y=\"53\" text-anchor=\"end\">90 km/h</text><circle class=\"f-A\" cx=\"266\" cy=\"115\" r=\"9\"/><text class=\"f-t t-m\" x=\"266\" y=\"53\" text-anchor=\"middle\">encontro</text><line class=\"f-pj\" x1=\"266\" y1=\"63\" x2=\"266\" y2=\"101\"/><text class=\"f-t t-m t-sen\" x=\"158\" y=\"143\" text-anchor=\"middle\">60 · 2 = 120 km</text><text class=\"f-t t-m t-cos\" x=\"428\" y=\"143\" text-anchor=\"middle\">90 · 2 = 180 km</text><line class=\"f-ax\" x1=\"50\" y1=\"175\" x2=\"590\" y2=\"175\"/><line class=\"f-ax\" x1=\"50\" y1=\"167\" x2=\"50\" y2=\"183\"/><line class=\"f-ax\" x1=\"590\" y1=\"167\" x2=\"590\" y2=\"183\"/><text class=\"f-t t-m\" x=\"320\" y=\"203\" text-anchor=\"middle\">300 km</text>"
++      "svg": "<rect class=\"f-b0\" x=\"95\" y=\"107\" width=\"450\" height=\"16\" rx=\"0\"/><rect class=\"f-b1\" x=\"95\" y=\"107\" width=\"90\" height=\"16\" rx=\"0\"/><rect class=\"f-b2\" x=\"185\" y=\"107\" width=\"135\" height=\"16\" rx=\"0\"/><rect class=\"f-b1\" x=\"320\" y=\"107\" width=\"90\" height=\"16\" rx=\"0\"/><rect class=\"f-b2\" x=\"410\" y=\"107\" width=\"135\" height=\"16\" rx=\"0\"/><line class=\"f-r\" x1=\"95\" y1=\"68\" x2=\"545\" y2=\"68\"/><line class=\"f-sen\" x1=\"95\" y1=\"68\" x2=\"275\" y2=\"68\"/><line class=\"f-cos\" x1=\"275\" y1=\"68\" x2=\"545\" y2=\"68\"/><line class=\"f-ax\" x1=\"185\" y1=\"61\" x2=\"185\" y2=\"75\"/><line class=\"f-ax\" x1=\"410\" y1=\"61\" x2=\"410\" y2=\"75\"/><path class=\"f-b1\" d=\"M218.8 58.8L218.8 48.7L222.4 44.4L231.1 43.7L238.3 33.6L254.1 32.9L264.2 43.7L272.1 45.1L275 49.4L275 58.8Z\"/><circle class=\"f-A\" cx=\"231.8\" cy=\"59.5\" r=\"6.6\"/><circle class=\"f-A\" cx=\"261.3\" cy=\"59.5\" r=\"6.6\"/><path class=\"f-b2\" d=\"M331.2 58.8L331.2 48.7L327.6 44.4L318.9 43.7L311.7 33.6L295.9 32.9L285.8 43.7L277.9 45.1L275 49.4L275 58.8Z\"/><circle class=\"f-A\" cx=\"318.2\" cy=\"59.5\" r=\"6.6\"/><circle class=\"f-A\" cx=\"288.7\" cy=\"59.5\" r=\"6.6\"/><circle class=\"f-A\" cx=\"275\" cy=\"68\" r=\"7.5\"/><text class=\"f-t t-m t-sen t-semh\" x=\"85\" y=\"23\" text-anchor=\"start\">60</text><text class=\"f-t t-m t-sen t-semh\" x=\"119\" y=\"23\" text-anchor=\"start\">km/h</text><text class=\"f-t t-m t-cos t-semh\" x=\"473\" y=\"23\" text-anchor=\"start\">90</text><text class=\"f-t t-m t-cos t-semh\" x=\"507\" y=\"23\" text-anchor=\"start\">km/h</text><text class=\"f-t t-m t-semh\" x=\"555\" y=\"122\" text-anchor=\"start\">300</text><text class=\"f-t t-m t-semh\" x=\"600.7\" y=\"122\" text-anchor=\"start\">km</text><text class=\"f-t t-semh\" x=\"193.5\" y=\"143\" text-anchor=\"end\">em 1 h:</text><text class=\"f-t t-semh\" x=\"242.5\" y=\"143\" text-anchor=\"start\">km</text><text class=\"f-t t-semh\" x=\"221.5\" y=\"143\" text-anchor=\"middle\">150</text><text class=\"f-t t-semh\" x=\"426.5\" y=\"143\" text-anchor=\"end\">mais 1 h:</text><text class=\"f-t t-semh\" x=\"475.5\" y=\"143\" text-anchor=\"start\">km</text><text class=\"f-t t-semh\" x=\"454.5\" y=\"143\" text-anchor=\"middle\">150</text><text class=\"f-t t-m t-sen t-semh\" x=\"112\" y=\"96\" text-anchor=\"start\">60</text><text class=\"f-t t-m t-sen t-semh\" x=\"148.5\" y=\"96\" text-anchor=\"middle\">·</text><text class=\"f-t t-m t-sen t-semh\" x=\"163.3\" y=\"96\" text-anchor=\"middle\">2</text><text class=\"f-t t-m t-sen t-semh\" x=\"174\" y=\"96\" text-anchor=\"start\">= 120 km</text><text class=\"f-t t-m t-cos t-semh\" x=\"337\" y=\"96\" text-anchor=\"start\">90</text><text class=\"f-t t-m t-cos t-semh\" x=\"373.5\" y=\"96\" text-anchor=\"middle\">·</text><text class=\"f-t t-m t-cos t-semh\" x=\"388.3\" y=\"96\" text-anchor=\"middle\">2</text><text class=\"f-t t-m t-cos t-semh\" x=\"399\" y=\"96\" text-anchor=\"start\">= 180 km</text><text class=\"f-t t-m t-semh\" x=\"255\" y=\"23\" text-anchor=\"middle\">encontro</text><text class=\"f-t t-m t-semh\" x=\"332\" y=\"23\" text-anchor=\"end\">em</text><text class=\"f-t t-m t-semh\" x=\"343\" y=\"23\" text-anchor=\"middle\">2</text><text class=\"f-t t-m t-semh\" x=\"353.5\" y=\"23\" text-anchor=\"start\">h</text><text class=\"f-mao t-semh\" x=\"58\" y=\"201\" text-anchor=\"middle\">60</text><text class=\"f-mao t-semh\" x=\"87\" y=\"201\" text-anchor=\"middle\">+</text><text class=\"f-mao t-semh\" x=\"114\" y=\"201\" text-anchor=\"middle\">90</text><text class=\"f-mao t-semh\" x=\"134\" y=\"201\" text-anchor=\"start\">=</text><text class=\"f-mao t-semh\" x=\"179\" y=\"201\" text-anchor=\"middle\">150</text><text class=\"f-mao t-semh\" x=\"204\" y=\"201\" text-anchor=\"start\">km</text><line class=\"f-r\" style=\"stroke:var(--cad-tinta);stroke-width:1.9\" x1=\"330\" y1=\"194\" x2=\"382\" y2=\"194\"/><text class=\"f-mao t-semh\" x=\"356\" y=\"184\" text-anchor=\"middle\">300</text><text class=\"f-mao t-semh\" x=\"356\" y=\"214\" text-anchor=\"middle\">150</text><text class=\"f-mao t-semh\" x=\"392\" y=\"201\" text-anchor=\"start\">=</text><text class=\"f-mao t-f t-semh\" x=\"424\" y=\"201\" text-anchor=\"middle\">2</text><text class=\"f-mao t-f t-semh\" x=\"438\" y=\"201\" text-anchor=\"start\">horas</text>"
+      }
+     ]
+    },
+diff --git a/docs/revisao/mat/folhas/M05.3.json b/docs/revisao/mat/folhas/M05.3.json
+index 288fd8266..0ebb1d7ed 100644
+--- a/docs/revisao/mat/folhas/M05.3.json
++++ b/docs/revisao/mat/folhas/M05.3.json
+@@ -118,24 +118,32 @@
+    },
+    "fig": {
+     "tipo": "svg",
+-    "viva": "vaso",
+-    "desc": "À esquerda, um vaso com a parte de baixo larga, de base 50 centímetros quadrados, e a de cima estreita, de base 25. À direita, na mesma altura, o gráfico da altura da água pelo tempo: sobe devagar até 8 centímetros no minuto 4, fica parada até o minuto 6, com a torneira fechada, e sobe rápido até 16 centímetros no minuto 8.",
++    "cena": "M05.3-2",
++    "falas": [
++     "Entram 100 cm³ de água por minuto.",
++     "Na parte larga, a água sobe devagar.",
++     "100 cm³ sobre 50 cm² sobem 2 cm.",
++     "Torneira fechada: linha deitada.",
++     "Na parte estreita, ela sobe rápido.",
++     "100 cm³ sobre 25 cm² sobem 4 cm."
++    ],
++    "desc": "À esquerda, um vaso com a parte de baixo larga, de base 50 centímetros quadrados, e a de cima estreita, de base 25. Entram 100 centímetros cúbicos de água por minuto. À direita, na mesma altura, o gráfico da altura da água pelo tempo: sobe devagar, 100 sobre 50, 2 centímetros por minuto, até 8 centímetros no minuto 4; fica parada até o minuto 6, com a torneira fechada; e sobe rápido, 100 sobre 25, 4 centímetros por minuto, até 16 centímetros no minuto 8.",
+     "svgs": [
+-     {
+-      "alt": 390,
+-      "svg": "<rect class=\"f-b1\" x=\"58\" y=\"205\" width=\"140\" height=\"120\" rx=\"0\" style=\"opacity:.42\"/><rect class=\"f-b2\" x=\"93\" y=\"85\" width=\"70\" height=\"120\" rx=\"0\" style=\"opacity:.42\"/><path class=\"f-ax\" d=\"M76 51H128V65\" style=\"fill:none;stroke-width:9;stroke-linejoin:round\"/><text class=\"f-t t-l\" x=\"144\" y=\"58\" text-anchor=\"start\">100 cm³ por min</text><path class=\"f-c\" d=\"M93 85V205H58V325H198V205H163V85\" style=\"fill:none;stroke-width:3.2;stroke-linejoin:round\"/><line class=\"f-pj\" x1=\"204\" y1=\"205\" x2=\"434\" y2=\"205\"/><line class=\"f-pj\" x1=\"169\" y1=\"85\" x2=\"566\" y2=\"85\"/><line class=\"f-ax\" x1=\"292.1\" y1=\"325\" x2=\"589.1\" y2=\"325\"/><polygon class=\"f-setax\" points=\"596.1,325 582.7,320.2 582.7,329.8\"/><line class=\"f-ax\" x1=\"302\" y1=\"334\" x2=\"302\" y2=\"18\"/><polygon class=\"f-setax\" points=\"302,11 297.2,24.4 306.8,24.4\"/><text class=\"f-t t-l\" x=\"314\" y=\"24\" text-anchor=\"start\">altura (cm)</text><line class=\"f-ax\" x1=\"297\" y1=\"205\" x2=\"307\" y2=\"205\"/><text class=\"f-t\" x=\"290\" y=\"212\" text-anchor=\"end\">8</text><line class=\"f-ax\" x1=\"297\" y1=\"85\" x2=\"307\" y2=\"85\"/><text class=\"f-t\" x=\"290\" y=\"92\" text-anchor=\"end\">16</text><line class=\"f-ax\" x1=\"434\" y1=\"320\" x2=\"434\" y2=\"330\"/><text class=\"f-t t-m\" x=\"434\" y=\"353\" text-anchor=\"middle\">4</text><line class=\"f-ax\" x1=\"500\" y1=\"320\" x2=\"500\" y2=\"330\"/><text class=\"f-t t-m\" x=\"500\" y=\"353\" text-anchor=\"middle\">6</text><line class=\"f-ax\" x1=\"566\" y1=\"320\" x2=\"566\" y2=\"330\"/><text class=\"f-t t-m\" x=\"566\" y=\"353\" text-anchor=\"middle\">8</text><text class=\"f-t t-l\" x=\"580\" y=\"353\" text-anchor=\"start\">min</text><line class=\"f-cos\" x1=\"500\" y1=\"205\" x2=\"566\" y2=\"85\"/><line class=\"f-r\" x1=\"434\" y1=\"205\" x2=\"500\" y2=\"205\" style=\"stroke-width:6\"/><line class=\"f-sen\" x1=\"302\" y1=\"325\" x2=\"434\" y2=\"205\"/><text style=\"opacity:1.00\" class=\"f-t t-m t-sen\" x=\"384\" y=\"282\" text-anchor=\"start\">devagar</text><text style=\"opacity:1.00\" class=\"f-t t-m\" x=\"467\" y=\"191\" text-anchor=\"middle\">parada</text><text style=\"opacity:1.00\" class=\"f-t t-m t-cos\" x=\"521\" y=\"143\" text-anchor=\"end\">rápido</text><text class=\"f-t\" x=\"128\" y=\"353\" text-anchor=\"middle\">base 50 cm²</text><text class=\"f-t\" x=\"175\" y=\"152\" text-anchor=\"start\">base 25 cm²</text><circle class=\"f-b2\" cx=\"566\" cy=\"85\" r=\"8\"/>"
+-     },
+      {
+       "alt": 360,
+-      "svg": "<rect class=\"f-b1\" x=\"58\" y=\"175\" width=\"140\" height=\"120\" rx=\"0\" style=\"opacity:.42\"/><rect class=\"f-b2\" x=\"93\" y=\"55\" width=\"70\" height=\"120\" rx=\"0\" style=\"opacity:.42\"/><path class=\"f-ax\" d=\"M76 21H128V35\" style=\"fill:none;stroke-width:9;stroke-linejoin:round\"/><text class=\"f-t t-l\" x=\"144\" y=\"28\" text-anchor=\"start\">100 cm³ por min</text><path class=\"f-c\" d=\"M93 55V175H58V295H198V175H163V55\" style=\"fill:none;stroke-width:3.2;stroke-linejoin:round\"/><line class=\"f-pj\" x1=\"204\" y1=\"175\" x2=\"434\" y2=\"175\"/><line class=\"f-pj\" x1=\"169\" y1=\"55\" x2=\"566\" y2=\"55\"/><line class=\"f-ax\" x1=\"292.1\" y1=\"295\" x2=\"589.1\" y2=\"295\"/><polygon class=\"f-setax\" points=\"596.1,295 582.7,290.2 582.7,299.8\"/><line class=\"f-ax\" x1=\"302\" y1=\"304\" x2=\"302\" y2=\"18\"/><polygon class=\"f-setax\" points=\"302,11 297.2,24.4 306.8,24.4\"/><text class=\"f-t t-l\" x=\"314\" y=\"24\" text-anchor=\"start\">altura (cm)</text><line class=\"f-ax\" x1=\"297\" y1=\"175\" x2=\"307\" y2=\"175\"/><text class=\"f-t\" x=\"290\" y=\"182\" text-anchor=\"end\">8</text><line class=\"f-ax\" x1=\"297\" y1=\"55\" x2=\"307\" y2=\"55\"/><text class=\"f-t\" x=\"290\" y=\"62\" text-anchor=\"end\">16</text><line class=\"f-ax\" x1=\"434\" y1=\"290\" x2=\"434\" y2=\"300\"/><text class=\"f-t t-m\" x=\"434\" y=\"323\" text-anchor=\"middle\">4</text><line class=\"f-ax\" x1=\"500\" y1=\"290\" x2=\"500\" y2=\"300\"/><text class=\"f-t t-m\" x=\"500\" y=\"323\" text-anchor=\"middle\">6</text><line class=\"f-ax\" x1=\"566\" y1=\"290\" x2=\"566\" y2=\"300\"/><text class=\"f-t t-m\" x=\"566\" y=\"323\" text-anchor=\"middle\">8</text><text class=\"f-t t-l\" x=\"580\" y=\"323\" text-anchor=\"start\">min</text><line class=\"f-cos\" x1=\"500\" y1=\"175\" x2=\"566\" y2=\"55\"/><line class=\"f-r\" x1=\"434\" y1=\"175\" x2=\"500\" y2=\"175\" style=\"stroke-width:6\"/><line class=\"f-sen\" x1=\"302\" y1=\"295\" x2=\"434\" y2=\"175\"/><text style=\"opacity:1.00\" class=\"f-t t-m t-sen\" x=\"384\" y=\"252\" text-anchor=\"start\">devagar</text><text style=\"opacity:1.00\" class=\"f-t t-m\" x=\"467\" y=\"161\" text-anchor=\"middle\">parada</text><text style=\"opacity:1.00\" class=\"f-t t-m t-cos\" x=\"521\" y=\"113\" text-anchor=\"end\">rápido</text><text class=\"f-t\" x=\"128\" y=\"323\" text-anchor=\"middle\">base 50 cm²</text><text class=\"f-t\" x=\"175\" y=\"122\" text-anchor=\"start\">base 25 cm²</text><circle class=\"f-b2\" cx=\"566\" cy=\"55\" r=\"8\"/>"
++      "svg": "<rect class=\"f-b1\" x=\"58\" y=\"205\" width=\"140\" height=\"120\" rx=\"0\" style=\"opacity:.42\"/><rect class=\"f-b2\" x=\"93\" y=\"85\" width=\"70\" height=\"120\" rx=\"0\" style=\"opacity:.42\"/><path class=\"f-ax\" d=\"M76 51H128V65\" style=\"fill:none;stroke-width:9;stroke-linejoin:round\"/><path class=\"f-c\" d=\"M93 85V205H58V325H198V205H163V85\" style=\"fill:none;stroke-width:3.2;stroke-linejoin:round\"/><line class=\"f-pj\" x1=\"204\" y1=\"205\" x2=\"434\" y2=\"205\"/><line class=\"f-pj\" x1=\"169\" y1=\"85\" x2=\"566\" y2=\"85\"/><line class=\"f-ax\" x1=\"292.1\" y1=\"325\" x2=\"589.1\" y2=\"325\"/><polygon class=\"f-setax\" points=\"596.1,325 582.7,320.2 582.7,329.8\"/><line class=\"f-ax\" x1=\"302\" y1=\"334\" x2=\"302\" y2=\"18\"/><polygon class=\"f-setax\" points=\"302,11 297.2,24.4 306.8,24.4\"/><text class=\"f-t t-l\" x=\"314\" y=\"24\" text-anchor=\"start\">altura (cm)</text><line class=\"f-ax\" x1=\"297\" y1=\"205\" x2=\"307\" y2=\"205\"/><text class=\"f-t\" x=\"290\" y=\"212\" text-anchor=\"end\">8</text><line class=\"f-ax\" x1=\"297\" y1=\"85\" x2=\"307\" y2=\"85\"/><text class=\"f-t\" x=\"290\" y=\"92\" text-anchor=\"end\">16</text><line class=\"f-ax\" x1=\"434\" y1=\"320\" x2=\"434\" y2=\"330\"/><text class=\"f-t t-m t-semh\" x=\"434\" y=\"353\" text-anchor=\"middle\">4</text><line class=\"f-ax\" x1=\"500\" y1=\"320\" x2=\"500\" y2=\"330\"/><text class=\"f-t t-m t-semh\" x=\"500\" y=\"353\" text-anchor=\"middle\">6</text><line class=\"f-ax\" x1=\"566\" y1=\"320\" x2=\"566\" y2=\"330\"/><text class=\"f-t t-m t-semh\" x=\"566\" y=\"353\" text-anchor=\"middle\">8</text><text class=\"f-t t-l\" x=\"580\" y=\"353\" text-anchor=\"start\">min</text><line class=\"f-cos\" x1=\"500\" y1=\"205\" x2=\"566\" y2=\"85\"/><line class=\"f-r\" x1=\"434\" y1=\"205\" x2=\"500\" y2=\"205\" style=\"stroke-width:6\"/><line class=\"f-sen\" x1=\"302\" y1=\"325\" x2=\"434\" y2=\"205\"/><circle class=\"f-b2\" cx=\"566\" cy=\"85\" r=\"8\"/><text class=\"f-t t-m t-sen\" x=\"354\" y=\"313\" text-anchor=\"start\">devagar</text><text class=\"f-t t-m\" x=\"454\" y=\"191\" text-anchor=\"middle\">parada</text><text class=\"f-t t-m t-cos\" x=\"547\" y=\"174.5\" text-anchor=\"start\">rápido</text><text class=\"f-t t-semh\" x=\"159.3\" y=\"58\" text-anchor=\"middle\">100</text><text class=\"f-t t-semh\" x=\"181.6\" y=\"58\" text-anchor=\"start\">cm³ por min</text><text class=\"f-t t-semh\" x=\"76\" y=\"353\" text-anchor=\"start\">base</text><text class=\"f-t t-semh\" x=\"133.2\" y=\"353\" text-anchor=\"middle\">50</text><text class=\"f-t t-semh\" x=\"150.4\" y=\"353\" text-anchor=\"start\">cm²</text><text class=\"f-t t-semh\" x=\"175\" y=\"152\" text-anchor=\"start\">base</text><text class=\"f-t t-semh\" x=\"232.2\" y=\"152\" text-anchor=\"middle\">25</text><text class=\"f-t t-semh\" x=\"249.4\" y=\"152\" text-anchor=\"start\">cm²</text><line class=\"f-r\" style=\"stroke:var(--cad-tinta);stroke-width:1.9\" x1=\"436\" y1=\"286\" x2=\"486\" y2=\"286\"/><text class=\"f-mao t-semh\" x=\"461\" y=\"276\" text-anchor=\"middle\">100</text><text class=\"f-mao t-semh\" x=\"461\" y=\"306\" text-anchor=\"middle\">50</text><text class=\"f-mao t-semh\" x=\"489\" y=\"293\" text-anchor=\"start\">=</text><text style=\"fill:var(--lv-sen)\" class=\"f-mao t-f t-semh\" x=\"509\" y=\"293\" text-anchor=\"middle\">2</text><text style=\"fill:var(--lv-sen)\" class=\"f-mao t-f t-semh\" x=\"520\" y=\"293\" text-anchor=\"start\">cm por min</text><line class=\"f-r\" style=\"stroke:var(--cad-tinta);stroke-width:1.9\" x1=\"309\" y1=\"139\" x2=\"359\" y2=\"139\"/><text class=\"f-mao t-semh\" x=\"334\" y=\"129\" text-anchor=\"middle\">100</text><text class=\"f-mao t-semh\" x=\"334\" y=\"159\" text-anchor=\"middle\">25</text><text class=\"f-mao t-semh\" x=\"362\" y=\"146\" text-anchor=\"start\">=</text><text style=\"fill:var(--lv-cos)\" class=\"f-mao t-f t-semh\" x=\"382\" y=\"146\" text-anchor=\"middle\">4</text><text style=\"fill:var(--lv-cos)\" class=\"f-mao t-f t-semh\" x=\"393\" y=\"146\" text-anchor=\"start\">cm por min</text>"
+      },
+      {
+       "alt": 330,
+-      "svg": "<rect class=\"f-b1\" x=\"58\" y=\"175\" width=\"140\" height=\"90\" rx=\"0\" style=\"opacity:.42\"/><rect class=\"f-b2\" x=\"93\" y=\"85\" width=\"70\" height=\"90\" rx=\"0\" style=\"opacity:.42\"/><path class=\"f-ax\" d=\"M76 51H128V65\" style=\"fill:none;stroke-width:9;stroke-linejoin:round\"/><text class=\"f-t t-l\" x=\"144\" y=\"58\" text-anchor=\"start\">100 cm³ por min</text><path class=\"f-c\" d=\"M93 85V175H58V265H198V175H163V85\" style=\"fill:none;stroke-width:3.2;stroke-linejoin:round\"/><line class=\"f-pj\" x1=\"204\" y1=\"175\" x2=\"434\" y2=\"175\"/><line class=\"f-pj\" x1=\"169\" y1=\"85\" x2=\"566\" y2=\"85\"/><line class=\"f-ax\" x1=\"292.1\" y1=\"265\" x2=\"589.1\" y2=\"265\"/><polygon class=\"f-setax\" points=\"596.1,265 582.7,260.2 582.7,269.8\"/><line class=\"f-ax\" x1=\"302\" y1=\"271.8\" x2=\"302\" y2=\"18\"/><polygon class=\"f-setax\" points=\"302,11 297.2,24.4 306.8,24.4\"/><text class=\"f-t t-l\" x=\"314\" y=\"24\" text-anchor=\"start\">altura (cm)</text><line class=\"f-ax\" x1=\"297\" y1=\"175\" x2=\"307\" y2=\"175\"/><text class=\"f-t\" x=\"290\" y=\"182\" text-anchor=\"end\">8</text><line class=\"f-ax\" x1=\"297\" y1=\"85\" x2=\"307\" y2=\"85\"/><text class=\"f-t\" x=\"290\" y=\"92\" text-anchor=\"end\">16</text><line class=\"f-ax\" x1=\"434\" y1=\"260\" x2=\"434\" y2=\"270\"/><text class=\"f-t t-m\" x=\"434\" y=\"293\" text-anchor=\"middle\">4</text><line class=\"f-ax\" x1=\"500\" y1=\"260\" x2=\"500\" y2=\"270\"/><text class=\"f-t t-m\" x=\"500\" y=\"293\" text-anchor=\"middle\">6</text><line class=\"f-ax\" x1=\"566\" y1=\"260\" x2=\"566\" y2=\"270\"/><text class=\"f-t t-m\" x=\"566\" y=\"293\" text-anchor=\"middle\">8</text><text class=\"f-t t-l\" x=\"580\" y=\"293\" text-anchor=\"start\">min</text><line class=\"f-cos\" x1=\"500\" y1=\"175\" x2=\"566\" y2=\"85\"/><line class=\"f-r\" x1=\"434\" y1=\"175\" x2=\"500\" y2=\"175\" style=\"stroke-width:6\"/><line class=\"f-sen\" x1=\"302\" y1=\"265\" x2=\"434\" y2=\"175\"/><text style=\"opacity:1.00\" class=\"f-t t-m t-sen\" x=\"384\" y=\"233.3\" text-anchor=\"start\">devagar</text><text style=\"opacity:1.00\" class=\"f-t t-m\" x=\"467\" y=\"161\" text-anchor=\"middle\">parada</text><text style=\"opacity:1.00\" class=\"f-t t-m t-cos\" x=\"521\" y=\"128\" text-anchor=\"end\">rápido</text><text class=\"f-t\" x=\"128\" y=\"293\" text-anchor=\"middle\">base 50 cm²</text><text class=\"f-t\" x=\"175\" y=\"137\" text-anchor=\"start\">base 25 cm²</text><circle class=\"f-b2\" cx=\"566\" cy=\"85\" r=\"8\"/>"
++      "svg": "<rect class=\"f-b1\" x=\"58\" y=\"175\" width=\"140\" height=\"120\" rx=\"0\" style=\"opacity:.42\"/><rect class=\"f-b2\" x=\"93\" y=\"55\" width=\"70\" height=\"120\" rx=\"0\" style=\"opacity:.42\"/><path class=\"f-ax\" d=\"M76 21H128V35\" style=\"fill:none;stroke-width:9;stroke-linejoin:round\"/><path class=\"f-c\" d=\"M93 55V175H58V295H198V175H163V55\" style=\"fill:none;stroke-width:3.2;stroke-linejoin:round\"/><line class=\"f-pj\" x1=\"204\" y1=\"175\" x2=\"434\" y2=\"175\"/><line class=\"f-pj\" x1=\"169\" y1=\"55\" x2=\"566\" y2=\"55\"/><line class=\"f-ax\" x1=\"292.1\" y1=\"295\" x2=\"589.1\" y2=\"295\"/><polygon class=\"f-setax\" points=\"596.1,295 582.7,290.2 582.7,299.8\"/><line class=\"f-ax\" x1=\"302\" y1=\"304\" x2=\"302\" y2=\"18\"/><polygon class=\"f-setax\" points=\"302,11 297.2,24.4 306.8,24.4\"/><text class=\"f-t t-l\" x=\"314\" y=\"24\" text-anchor=\"start\">altura (cm)</text><line class=\"f-ax\" x1=\"297\" y1=\"175\" x2=\"307\" y2=\"175\"/><text class=\"f-t\" x=\"290\" y=\"182\" text-anchor=\"end\">8</text><line class=\"f-ax\" x1=\"297\" y1=\"55\" x2=\"307\" y2=\"55\"/><text class=\"f-t\" x=\"290\" y=\"62\" text-anchor=\"end\">16</text><line class=\"f-ax\" x1=\"434\" y1=\"290\" x2=\"434\" y2=\"300\"/><text class=\"f-t t-m t-semh\" x=\"434\" y=\"323\" text-anchor=\"middle\">4</text><line class=\"f-ax\" x1=\"500\" y1=\"290\" x2=\"500\" y2=\"300\"/><text class=\"f-t t-m t-semh\" x=\"500\" y=\"323\" text-anchor=\"middle\">6</text><line class=\"f-ax\" x1=\"566\" y1=\"290\" x2=\"566\" y2=\"300\"/><text class=\"f-t t-m t-semh\" x=\"566\" y=\"323\" text-anchor=\"middle\">8</text><text class=\"f-t t-l\" x=\"580\" y=\"323\" text-anchor=\"start\">min</text><line class=\"f-cos\" x1=\"500\" y1=\"175\" x2=\"566\" y2=\"55\"/><line class=\"f-r\" x1=\"434\" y1=\"175\" x2=\"500\" y2=\"175\" style=\"stroke-width:6\"/><line class=\"f-sen\" x1=\"302\" y1=\"295\" x2=\"434\" y2=\"175\"/><circle class=\"f-b2\" cx=\"566\" cy=\"55\" r=\"8\"/><text class=\"f-t t-m t-sen\" x=\"354\" y=\"283\" text-anchor=\"start\">devagar</text><text class=\"f-t t-m\" x=\"454\" y=\"161\" text-anchor=\"middle\">parada</text><text class=\"f-t t-m t-cos\" x=\"547\" y=\"144.5\" text-anchor=\"start\">rápido</text><text class=\"f-t t-semh\" x=\"159.3\" y=\"28\" text-anchor=\"middle\">100</text><text class=\"f-t t-semh\" x=\"181.6\" y=\"28\" text-anchor=\"start\">cm³ por min</text><text class=\"f-t t-semh\" x=\"76\" y=\"323\" text-anchor=\"start\">base</text><text class=\"f-t t-semh\" x=\"133.2\" y=\"323\" text-anchor=\"middle\">50</text><text class=\"f-t t-semh\" x=\"150.4\" y=\"323\" text-anchor=\"start\">cm²</text><text class=\"f-t t-semh\" x=\"175\" y=\"122\" text-anchor=\"start\">base</text><text class=\"f-t t-semh\" x=\"232.2\" y=\"122\" text-anchor=\"middle\">25</text><text class=\"f-t t-semh\" x=\"249.4\" y=\"122\" text-anchor=\"start\">cm²</text><line class=\"f-r\" style=\"stroke:var(--cad-tinta);stroke-width:1.9\" x1=\"436\" y1=\"256\" x2=\"486\" y2=\"256\"/><text class=\"f-mao t-semh\" x=\"461\" y=\"246\" text-anchor=\"middle\">100</text><text class=\"f-mao t-semh\" x=\"461\" y=\"276\" text-anchor=\"middle\">50</text><text class=\"f-mao t-semh\" x=\"489\" y=\"263\" text-anchor=\"start\">=</text><text style=\"fill:var(--lv-sen)\" class=\"f-mao t-f t-semh\" x=\"509\" y=\"263\" text-anchor=\"middle\">2</text><text style=\"fill:var(--lv-sen)\" class=\"f-mao t-f t-semh\" x=\"520\" y=\"263\" text-anchor=\"start\">cm por min</text><line class=\"f-r\" style=\"stroke:var(--cad-tinta);stroke-width:1.9\" x1=\"309\" y1=\"109\" x2=\"359\" y2=\"109\"/><text class=\"f-mao t-semh\" x=\"334\" y=\"99\" text-anchor=\"middle\">100</text><text class=\"f-mao t-semh\" x=\"334\" y=\"129\" text-anchor=\"middle\">25</text><text class=\"f-mao t-semh\" x=\"362\" y=\"116\" text-anchor=\"start\">=</text><text style=\"fill:var(--lv-cos)\" class=\"f-mao t-f t-semh\" x=\"382\" y=\"116\" text-anchor=\"middle\">4</text><text style=\"fill:var(--lv-cos)\" class=\"f-mao t-f t-semh\" x=\"393\" y=\"116\" text-anchor=\"start\">cm por min</text>"
+      },
+      {
+       "alt": 300,
+-      "svg": "<rect class=\"f-b1\" x=\"58\" y=\"145\" width=\"140\" height=\"90\" rx=\"0\" style=\"opacity:.42\"/><rect class=\"f-b2\" x=\"93\" y=\"55\" width=\"70\" height=\"90\" rx=\"0\" style=\"opacity:.42\"/><path class=\"f-ax\" d=\"M76 21H128V35\" style=\"fill:none;stroke-width:9;stroke-linejoin:round\"/><text class=\"f-t t-l\" x=\"144\" y=\"28\" text-anchor=\"start\">100 cm³ por min</text><path class=\"f-c\" d=\"M93 55V145H58V235H198V145H163V55\" style=\"fill:none;stroke-width:3.2;stroke-linejoin:round\"/><line class=\"f-pj\" x1=\"204\" y1=\"145\" x2=\"434\" y2=\"145\"/><line class=\"f-pj\" x1=\"169\" y1=\"55\" x2=\"566\" y2=\"55\"/><line class=\"f-ax\" x1=\"292.1\" y1=\"235\" x2=\"589.1\" y2=\"235\"/><polygon class=\"f-setax\" points=\"596.1,235 582.7,230.2 582.7,239.8\"/><line class=\"f-ax\" x1=\"302\" y1=\"241.8\" x2=\"302\" y2=\"18\"/><polygon class=\"f-setax\" points=\"302,11 297.2,24.4 306.8,24.4\"/><text class=\"f-t t-l\" x=\"314\" y=\"24\" text-anchor=\"start\">altura (cm)</text><line class=\"f-ax\" x1=\"297\" y1=\"145\" x2=\"307\" y2=\"145\"/><text class=\"f-t\" x=\"290\" y=\"152\" text-anchor=\"end\">8</text><line class=\"f-ax\" x1=\"297\" y1=\"55\" x2=\"307\" y2=\"55\"/><text class=\"f-t\" x=\"290\" y=\"62\" text-anchor=\"end\">16</text><line class=\"f-ax\" x1=\"434\" y1=\"230\" x2=\"434\" y2=\"240\"/><text class=\"f-t t-m\" x=\"434\" y=\"263\" text-anchor=\"middle\">4</text><line class=\"f-ax\" x1=\"500\" y1=\"230\" x2=\"500\" y2=\"240\"/><text class=\"f-t t-m\" x=\"500\" y=\"263\" text-anchor=\"middle\">6</text><line class=\"f-ax\" x1=\"566\" y1=\"230\" x2=\"566\" y2=\"240\"/><text class=\"f-t t-m\" x=\"566\" y=\"263\" text-anchor=\"middle\">8</text><text class=\"f-t t-l\" x=\"580\" y=\"263\" text-anchor=\"start\">min</text><line class=\"f-cos\" x1=\"500\" y1=\"145\" x2=\"566\" y2=\"55\"/><line class=\"f-r\" x1=\"434\" y1=\"145\" x2=\"500\" y2=\"145\" style=\"stroke-width:6\"/><line class=\"f-sen\" x1=\"302\" y1=\"235\" x2=\"434\" y2=\"145\"/><text style=\"opacity:1.00\" class=\"f-t t-m t-sen\" x=\"384\" y=\"203.3\" text-anchor=\"start\">devagar</text><text style=\"opacity:1.00\" class=\"f-t t-m\" x=\"467\" y=\"131\" text-anchor=\"middle\">parada</text><text style=\"opacity:1.00\" class=\"f-t t-m t-cos\" x=\"521\" y=\"98\" text-anchor=\"end\">rápido</text><text class=\"f-t\" x=\"128\" y=\"263\" text-anchor=\"middle\">base 50 cm²</text><text class=\"f-t\" x=\"175\" y=\"107\" text-anchor=\"start\">base 25 cm²</text><circle class=\"f-b2\" cx=\"566\" cy=\"55\" r=\"8\"/>"
++      "svg": "<rect class=\"f-b1\" x=\"58\" y=\"175\" width=\"140\" height=\"90\" rx=\"0\" style=\"opacity:.42\"/><rect class=\"f-b2\" x=\"93\" y=\"85\" width=\"70\" height=\"90\" rx=\"0\" style=\"opacity:.42\"/><path class=\"f-ax\" d=\"M76 51H128V65\" style=\"fill:none;stroke-width:9;stroke-linejoin:round\"/><path class=\"f-c\" d=\"M93 85V175H58V265H198V175H163V85\" style=\"fill:none;stroke-width:3.2;stroke-linejoin:round\"/><line class=\"f-pj\" x1=\"204\" y1=\"175\" x2=\"434\" y2=\"175\"/><line class=\"f-pj\" x1=\"169\" y1=\"85\" x2=\"566\" y2=\"85\"/><line class=\"f-ax\" x1=\"292.1\" y1=\"265\" x2=\"589.1\" y2=\"265\"/><polygon class=\"f-setax\" points=\"596.1,265 582.7,260.2 582.7,269.8\"/><line class=\"f-ax\" x1=\"302\" y1=\"271.8\" x2=\"302\" y2=\"18\"/><polygon class=\"f-setax\" points=\"302,11 297.2,24.4 306.8,24.4\"/><text class=\"f-t t-l\" x=\"314\" y=\"24\" text-anchor=\"start\">altura (cm)</text><line class=\"f-ax\" x1=\"297\" y1=\"175\" x2=\"307\" y2=\"175\"/><text class=\"f-t\" x=\"290\" y=\"182\" text-anchor=\"end\">8</text><line class=\"f-ax\" x1=\"297\" y1=\"85\" x2=\"307\" y2=\"85\"/><text class=\"f-t\" x=\"290\" y=\"92\" text-anchor=\"end\">16</text><line class=\"f-ax\" x1=\"434\" y1=\"260\" x2=\"434\" y2=\"270\"/><text class=\"f-t t-m t-semh\" x=\"434\" y=\"293\" text-anchor=\"middle\">4</text><line class=\"f-ax\" x1=\"500\" y1=\"260\" x2=\"500\" y2=\"270\"/><text class=\"f-t t-m t-semh\" x=\"500\" y=\"293\" text-anchor=\"middle\">6</text><line class=\"f-ax\" x1=\"566\" y1=\"260\" x2=\"566\" y2=\"270\"/><text class=\"f-t t-m t-semh\" x=\"566\" y=\"293\" text-anchor=\"middle\">8</text><text class=\"f-t t-l\" x=\"580\" y=\"293\" text-anchor=\"start\">min</text><line class=\"f-cos\" x1=\"500\" y1=\"175\" x2=\"566\" y2=\"85\"/><line class=\"f-r\" x1=\"434\" y1=\"175\" x2=\"500\" y2=\"175\" style=\"stroke-width:6\"/><line class=\"f-sen\" x1=\"302\" y1=\"265\" x2=\"434\" y2=\"175\"/><circle class=\"f-b2\" cx=\"566\" cy=\"85\" r=\"8\"/><text class=\"f-t t-m t-sen\" x=\"354\" y=\"253\" text-anchor=\"start\">devagar</text><text class=\"f-t t-m\" x=\"454\" y=\"161\" text-anchor=\"middle\">parada</text><text class=\"f-t t-m t-cos\" x=\"547\" y=\"153.9\" text-anchor=\"start\">rápido</text><text class=\"f-t t-semh\" x=\"159.3\" y=\"58\" text-anchor=\"middle\">100</text><text class=\"f-t t-semh\" x=\"181.6\" y=\"58\" text-anchor=\"start\">cm³ por min</text><text class=\"f-t t-semh\" x=\"76\" y=\"293\" text-anchor=\"start\">base</text><text class=\"f-t t-semh\" x=\"133.2\" y=\"293\" text-anchor=\"middle\">50</text><text class=\"f-t t-semh\" x=\"150.4\" y=\"293\" text-anchor=\"start\">cm²</text><text class=\"f-t t-semh\" x=\"175\" y=\"137\" text-anchor=\"start\">base</text><text class=\"f-t t-semh\" x=\"232.2\" y=\"137\" text-anchor=\"middle\">25</text><text class=\"f-t t-semh\" x=\"249.4\" y=\"137\" text-anchor=\"start\">cm²</text><line class=\"f-r\" style=\"stroke:var(--cad-tinta);stroke-width:1.9\" x1=\"436\" y1=\"226\" x2=\"486\" y2=\"226\"/><text class=\"f-mao t-semh\" x=\"461\" y=\"216\" text-anchor=\"middle\">100</text><text class=\"f-mao t-semh\" x=\"461\" y=\"246\" text-anchor=\"middle\">50</text><text class=\"f-mao t-semh\" x=\"489\" y=\"233\" text-anchor=\"start\">=</text><text style=\"fill:var(--lv-sen)\" class=\"f-mao t-f t-semh\" x=\"509\" y=\"233\" text-anchor=\"middle\">2</text><text style=\"fill:var(--lv-sen)\" class=\"f-mao t-f t-semh\" x=\"520\" y=\"233\" text-anchor=\"start\">cm por min</text><line class=\"f-r\" style=\"stroke:var(--cad-tinta);stroke-width:1.9\" x1=\"309\" y1=\"124\" x2=\"359\" y2=\"124\"/><text class=\"f-mao t-semh\" x=\"334\" y=\"114\" text-anchor=\"middle\">100</text><text class=\"f-mao t-semh\" x=\"334\" y=\"144\" text-anchor=\"middle\">25</text><text class=\"f-mao t-semh\" x=\"362\" y=\"131\" text-anchor=\"start\">=</text><text style=\"fill:var(--lv-cos)\" class=\"f-mao t-f t-semh\" x=\"382\" y=\"131\" text-anchor=\"middle\">4</text><text style=\"fill:var(--lv-cos)\" class=\"f-mao t-f t-semh\" x=\"393\" y=\"131\" text-anchor=\"start\">cm por min</text>"
++     },
++     {
++      "alt": 270,
++      "svg": "<rect class=\"f-b1\" x=\"58\" y=\"145\" width=\"140\" height=\"90\" rx=\"0\" style=\"opacity:.42\"/><rect class=\"f-b2\" x=\"93\" y=\"55\" width=\"70\" height=\"90\" rx=\"0\" style=\"opacity:.42\"/><path class=\"f-ax\" d=\"M76 21H128V35\" style=\"fill:none;stroke-width:9;stroke-linejoin:round\"/><path class=\"f-c\" d=\"M93 55V145H58V235H198V145H163V55\" style=\"fill:none;stroke-width:3.2;stroke-linejoin:round\"/><line class=\"f-pj\" x1=\"204\" y1=\"145\" x2=\"434\" y2=\"145\"/><line class=\"f-pj\" x1=\"169\" y1=\"55\" x2=\"566\" y2=\"55\"/><line class=\"f-ax\" x1=\"292.1\" y1=\"235\" x2=\"589.1\" y2=\"235\"/><polygon class=\"f-setax\" points=\"596.1,235 582.7,230.2 582.7,239.8\"/><line class=\"f-ax\" x1=\"302\" y1=\"241.8\" x2=\"302\" y2=\"18\"/><polygon class=\"f-setax\" points=\"302,11 297.2,24.4 306.8,24.4\"/><text class=\"f-t t-l\" x=\"314\" y=\"24\" text-anchor=\"start\">altura (cm)</text><line class=\"f-ax\" x1=\"297\" y1=\"145\" x2=\"307\" y2=\"145\"/><text class=\"f-t\" x=\"290\" y=\"152\" text-anchor=\"end\">8</text><line class=\"f-ax\" x1=\"297\" y1=\"55\" x2=\"307\" y2=\"55\"/><text class=\"f-t\" x=\"290\" y=\"62\" text-anchor=\"end\">16</text><line class=\"f-ax\" x1=\"434\" y1=\"230\" x2=\"434\" y2=\"240\"/><text class=\"f-t t-m t-semh\" x=\"434\" y=\"263\" text-anchor=\"middle\">4</text><line class=\"f-ax\" x1=\"500\" y1=\"230\" x2=\"500\" y2=\"240\"/><text class=\"f-t t-m t-semh\" x=\"500\" y=\"263\" text-anchor=\"middle\">6</text><line class=\"f-ax\" x1=\"566\" y1=\"230\" x2=\"566\" y2=\"240\"/><text class=\"f-t t-m t-semh\" x=\"566\" y=\"263\" text-anchor=\"middle\">8</text><text class=\"f-t t-l\" x=\"580\" y=\"263\" text-anchor=\"start\">min</text><line class=\"f-cos\" x1=\"500\" y1=\"145\" x2=\"566\" y2=\"55\"/><line class=\"f-r\" x1=\"434\" y1=\"145\" x2=\"500\" y2=\"145\" style=\"stroke-width:6\"/><line class=\"f-sen\" x1=\"302\" y1=\"235\" x2=\"434\" y2=\"145\"/><circle class=\"f-b2\" cx=\"566\" cy=\"55\" r=\"8\"/><text class=\"f-t t-m t-sen\" x=\"354\" y=\"223\" text-anchor=\"start\">devagar</text><text class=\"f-t t-m\" x=\"454\" y=\"131\" text-anchor=\"middle\">parada</text><text class=\"f-t t-m t-cos\" x=\"547\" y=\"123.9\" text-anchor=\"start\">rápido</text><text class=\"f-t t-semh\" x=\"159.3\" y=\"28\" text-anchor=\"middle\">100</text><text class=\"f-t t-semh\" x=\"181.6\" y=\"28\" text-anchor=\"start\">cm³ por min</text><text class=\"f-t t-semh\" x=\"76\" y=\"263\" text-anchor=\"start\">base</text><text class=\"f-t t-semh\" x=\"133.2\" y=\"263\" text-anchor=\"middle\">50</text><text class=\"f-t t-semh\" x=\"150.4\" y=\"263\" text-anchor=\"start\">cm²</text><text class=\"f-t t-semh\" x=\"175\" y=\"107\" text-anchor=\"start\">base</text><text class=\"f-t t-semh\" x=\"232.2\" y=\"107\" text-anchor=\"middle\">25</text><text class=\"f-t t-semh\" x=\"249.4\" y=\"107\" text-anchor=\"start\">cm²</text><line class=\"f-r\" style=\"stroke:var(--cad-tinta);stroke-width:1.9\" x1=\"436\" y1=\"196\" x2=\"486\" y2=\"196\"/><text class=\"f-mao t-semh\" x=\"461\" y=\"186\" text-anchor=\"middle\">100</text><text class=\"f-mao t-semh\" x=\"461\" y=\"216\" text-anchor=\"middle\">50</text><text class=\"f-mao t-semh\" x=\"489\" y=\"203\" text-anchor=\"start\">=</text><text style=\"fill:var(--lv-sen)\" class=\"f-mao t-f t-semh\" x=\"509\" y=\"203\" text-anchor=\"middle\">2</text><text style=\"fill:var(--lv-sen)\" class=\"f-mao t-f t-semh\" x=\"520\" y=\"203\" text-anchor=\"start\">cm por min</text><line class=\"f-r\" style=\"stroke:var(--cad-tinta);stroke-width:1.9\" x1=\"309\" y1=\"94\" x2=\"359\" y2=\"94\"/><text class=\"f-mao t-semh\" x=\"334\" y=\"84\" text-anchor=\"middle\">100</text><text class=\"f-mao t-semh\" x=\"334\" y=\"114\" text-anchor=\"middle\">25</text><text class=\"f-mao t-semh\" x=\"362\" y=\"101\" text-anchor=\"start\">=</text><text style=\"fill:var(--lv-cos)\" class=\"f-mao t-f t-semh\" x=\"382\" y=\"101\" text-anchor=\"middle\">4</text><text style=\"fill:var(--lv-cos)\" class=\"f-mao t-f t-semh\" x=\"393\" y=\"101\" text-anchor=\"start\">cm por min</text>"
+      }
+     ]
+    },
+diff --git a/docs/revisao/mat/folhas/M14.1.json b/docs/revisao/mat/folhas/M14.1.json
+index 5856b49f1..acac436e2 100644
+--- a/docs/revisao/mat/folhas/M14.1.json
++++ b/docs/revisao/mat/folhas/M14.1.json
+@@ -27,7 +27,22 @@
+     "nota": "Na média, um valor repetido entra na soma quantas vezes aparece."
+    },
+    "fig": {
+-    "tipo": "colunas"
++    "tipo": "svg",
++    "cena": "M14.1",
++    "falas": [
++     "A moda é 2: é o que mais aparece.",
++     "Em ordem, o do meio é a mediana: 3.",
++     "Somando todos, são 20 blocos.",
++     "Dividir por 5 é igualar as colunas.",
++     "Todas ficam com 4: essa é a média."
++    ],
++    "desc": "Colunas de 2, 2, 3, 6 e 7 blocos. A moda é 2, que aparece duas vezes, e a mediana é 3, a do meio. A soma é 20. Os blocos que sobram nas colunas altas passam para as baixas até as 5 colunas ficarem com 4 blocos: a média é 20 sobre 5, que dá 4.",
++    "svgs": [
++     {
++      "alt": 300,
++      "svg": "<rect class=\"f-b2\" x=\"58\" y=\"212\" width=\"62\" height=\"22\" rx=\"3\"/><rect class=\"f-b2\" x=\"58\" y=\"188\" width=\"62\" height=\"22\" rx=\"3\"/><rect class=\"f-b2\" x=\"142\" y=\"212\" width=\"62\" height=\"22\" rx=\"3\"/><rect class=\"f-b2\" x=\"142\" y=\"188\" width=\"62\" height=\"22\" rx=\"3\"/><rect class=\"f-b1\" x=\"226\" y=\"212\" width=\"62\" height=\"22\" rx=\"3\"/><rect class=\"f-b1\" x=\"226\" y=\"188\" width=\"62\" height=\"22\" rx=\"3\"/><rect class=\"f-b1\" x=\"226\" y=\"164\" width=\"62\" height=\"22\" rx=\"3\"/><rect class=\"f-b0\" x=\"310\" y=\"212\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><rect class=\"f-b0\" x=\"310\" y=\"188\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><rect class=\"f-b0\" x=\"310\" y=\"164\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><rect class=\"f-b0\" x=\"310\" y=\"140\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><path class=\"f-pj\" style=\"fill:none\" d=\"M311 117h60v20h-60Z\"/><path class=\"f-pj\" style=\"fill:none\" d=\"M311 93h60v20h-60Z\"/><rect class=\"f-b0\" x=\"394\" y=\"212\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><rect class=\"f-b0\" x=\"394\" y=\"188\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><rect class=\"f-b0\" x=\"394\" y=\"164\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><rect class=\"f-b0\" x=\"394\" y=\"140\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><path class=\"f-pj\" style=\"fill:none\" d=\"M395 117h60v20h-60Z\"/><path class=\"f-pj\" style=\"fill:none\" d=\"M395 93h60v20h-60Z\"/><path class=\"f-pj\" style=\"fill:none\" d=\"M395 69h60v20h-60Z\"/><line class=\"f-ax\" x1=\"44\" y1=\"235\" x2=\"470\" y2=\"235\"/><rect class=\"f-b0\" x=\"226\" y=\"140\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><rect class=\"f-b0\" x=\"142\" y=\"164\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><rect class=\"f-b0\" x=\"142\" y=\"140\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><rect class=\"f-b0\" x=\"58\" y=\"164\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><rect class=\"f-b0\" x=\"58\" y=\"140\" width=\"62\" height=\"22\" rx=\"3\" style=\"fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))\"/><line class=\"f-r\" x1=\"44\" y1=\"139\" x2=\"470\" y2=\"139\"/><text class=\"f-t t-m t-semh\" x=\"478\" y=\"146\" text-anchor=\"start\">média</text><text class=\"f-t t-m t-semh\" x=\"551\" y=\"146\" text-anchor=\"middle\">4</text><text class=\"f-t t-m t-cos t-semh\" x=\"89\" y=\"258\" text-anchor=\"middle\">2</text><text class=\"f-t t-m t-cos t-semh\" x=\"173\" y=\"258\" text-anchor=\"middle\">2</text><text class=\"f-t t-m t-sen t-semh\" x=\"257\" y=\"258\" text-anchor=\"middle\">3</text><text class=\"f-t t-m t-semh\" x=\"341\" y=\"258\" text-anchor=\"middle\">6</text><text class=\"f-t t-m t-semh\" x=\"425\" y=\"258\" text-anchor=\"middle\">7</text><text class=\"f-t t-m t-cos t-semh\" x=\"131\" y=\"288\" text-anchor=\"middle\">moda</text><text class=\"f-t t-m t-sen t-semh\" x=\"257\" y=\"288\" text-anchor=\"middle\">mediana</text><text class=\"f-t t-m t-semh\" x=\"484\" y=\"258\" text-anchor=\"middle\">5</text><text class=\"f-t t-m t-semh\" x=\"496\" y=\"258\" text-anchor=\"start\">números</text><text class=\"f-mao t-semh\" x=\"62\" y=\"40\" text-anchor=\"middle\">2</text><text class=\"f-mao t-semh\" x=\"82\" y=\"40\" text-anchor=\"middle\">+</text><text class=\"f-mao t-semh\" x=\"100\" y=\"40\" text-anchor=\"middle\">2</text><text class=\"f-mao t-semh\" x=\"120\" y=\"40\" text-anchor=\"middle\">+</text><text class=\"f-mao t-semh\" x=\"138\" y=\"40\" text-anchor=\"middle\">3</text><text class=\"f-mao t-semh\" x=\"158\" y=\"40\" text-anchor=\"middle\">+</text><text class=\"f-mao t-semh\" x=\"176\" y=\"40\" text-anchor=\"middle\">6</text><text class=\"f-mao t-semh\" x=\"196\" y=\"40\" text-anchor=\"middle\">+</text><text class=\"f-mao t-semh\" x=\"214\" y=\"40\" text-anchor=\"middle\">7</text><text class=\"f-mao t-semh\" x=\"231\" y=\"40\" text-anchor=\"start\">=</text><text class=\"f-mao t-semh\" x=\"270\" y=\"40\" text-anchor=\"middle\">20</text><line class=\"f-r\" style=\"stroke:var(--cad-tinta);stroke-width:1.9\" x1=\"62\" y1=\"85\" x2=\"102\" y2=\"85\"/><text class=\"f-mao t-semh\" x=\"82\" y=\"75\" text-anchor=\"middle\">20</text><text class=\"f-mao t-semh\" x=\"82\" y=\"105\" text-anchor=\"middle\">5</text><text class=\"f-mao t-semh\" x=\"110\" y=\"92\" text-anchor=\"start\">=</text><text class=\"f-mao t-f t-semh\" x=\"138\" y=\"92\" text-anchor=\"middle\">4</text>"
++     }
++    ]
+    },
+    "exemplo": {
+     "p": "Idades: 7, 2, 6, 2 e 3. Ache as três medidas.",
+diff --git a/docs/revisao/mat/folhas/figuras/M04.5-3.mjs b/docs/revisao/mat/folhas/figuras/M04.5-3.mjs
+index 892ed5cd1..569ee17fc 100644
+--- a/docs/revisao/mat/folhas/figuras/M04.5-3.mjs
++++ b/docs/revisao/mat/folhas/figuras/M04.5-3.mjs
+@@ -1,13 +1,89 @@
+-import { texto, seg, ponto, seta, circulo } from './ferramentas.mjs';
+-export const desc = 'Estrada de 300 km. Um carro sai da esquerda a 60 km/h e outro da direita a 90 km/h. Em 2 horas, o primeiro anda 120 km, o segundo 180 km, e eles se encontram.';
++/**
++ * Dois carros vão um ao encontro do outro: 300 km, a 60 e a 90 km/h. A estrada e a barra dos 300 km estão na mesma escala, e a frente do
++ * carro é o lugar dele. Em 1 hora cada carro pinta o seu pedaço, e a barra enche com os dois juntos: 150 km. Na hora
++ * seguinte, mais 150, a barra fica cheia e os carros se encontram. Só então vem a conta, 300 sobre 150. Todo número de uma conta sai,
++ * à vista, do desenho (dono, 30/12/2026).
++ */
++import { texto, mao, some, seg, ponto, circulo, ret, viaja, caixinha, deixa } from './ferramentas.mjs';
++import { monta } from './tempo.mjs';
++export const cena = 'M04.5-3';
++export const desc = 'Estrada de 300 km. Um carro sai da esquerda a 60 km/h e outro da direita a 90 km/h. Em 1 hora, juntos, andam 150 km. Como 300 sobre 150 dá 2, eles se encontram em 2 horas: o primeiro andou 120 km e o segundo, 180 km.';
+ export const alturas = [270, 240];
+-/** carro visto de lado, com 78 de comprimento, em cima da linha y */
+-const carro = (x, y, c) => `<path class="${c}" d="M${x - 39} ${y - 10}v-14q0 -7 8 -7h9l11 -15q2 -3 6 -3h14q4 0 6 3l10 15h8q6 0 6 7v14Z"/>` + circulo(x - 21, y - 11, 9, 'f-A') + circulo(x + 20, y - 11, 9, 'f-A');
+-export const desenho = (H) => {
+-  const y = H >= 270 ? 145 : 115, x0 = 50, x1 = 590, m = x0 + (x1 - x0) * 0.4;
+-  let o = seg(x0, y, m, y, 'f-sen') + seg(m, y, x1, y, 'f-cos') + carro(x0 + 42, y - 3, 'f-b1') + carro(x1 - 42, y - 3, 'f-b2');
+-  o += seta(x0 + 92, y - 28, x0 + 142, y - 28, 'f-r') + seta(x1 - 92, y - 28, x1 - 167, y - 28, 'f-r');
+-  o += texto(x0, y - 60, '60 km/h', { c: 'm sen', a: 'start' }) + texto(x1, y - 60, '90 km/h', { c: 'm cos', a: 'end' }) + ponto(m, y, 'f-A', 9) + texto(m, y - 60, 'encontro', { c: 'm' }) + seg(m, y - 52, m, y - 14, 'f-pj');
+-  o += texto((x0 + m) / 2, y + 28, '60 · 2 = 120 km', { c: 'm sen' }) + texto((m + x1) / 2, y + 28, '90 · 2 = 180 km', { c: 'm cos' });
+-  return o + seg(x0, y + 60, x1, y + 60, 'f-ax') + seg(x0, y + 52, x0, y + 68, 'f-ax') + seg(x1, y + 52, x1, y + 68, 'f-ax') + texto((x0 + x1) / 2, y + 88, '300 km', { c: 'm' });
++const V1 = 60, V2 = 90, D = 300;
++/** onde está cada carro depois de t horas, em km a partir da esquerda */
++export const lugar = (t) => [V1 * t, D - V2 * t];
++export const numeros = () => { const junto = V1 + V2, h = D / junto; return { D, v1: V1, v2: V2, um: 1, junto, h, d1: V1 * h, d2: V2 * h }; };
++export const dados = ['D', 'v1', 'v2'];
++const N = numeros(), lim = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, p) => a + (b - a) * p;
++
++/** o palco: 1,5 px por km. VEL = a base das velocidades, R = a estrada, KMS = a base dos km de cada um, BAR = o alto da barra, LEG = a legenda dela, A = a conta */
++export const KM = 1.5, X0 = 95, X = (km) => X0 + km * KM, ALTO = 16;
++export const medidas = (H) => { const d = H >= 270 ? 30 : 0; return { VEL: 23 + d, R: 68 + d, KMS: 96 + d, BAR: 107 + d, LEG: 143 + d, A: 201 + d }; };
++/** largura dos nomes maiores (Inter Tight 21): para o número de um nome sair do lugar exato dele */
++const L21 = { 0: 0.6553, 1: 0.3994, 2: 0.5972, 3: 0.627, 5: 0.6138, 6: 0.6299, 8: 0.6313, 9: 0.6299, ' ': 0.1992 }, larg = (s) => [...String(s)].reduce((w, q) => w + L21[q] * 21, 0);
++/* a conta: a soma e a fração */
++const S1 = 58, S2 = 114, S3 = 179, FX = 356, HX = 424, TN = 2.9;
++
++export const roteiro = {
++  comeco: { a300: 0, aV: 0, t1: 0, k1: 0, k2: 0, aK1: 0, aK2: 0, p1: 0, p2: 0, soma: 0, t2: 0, enc: 0, v300: 0, v150: 0, horas: 0, m1: 0, h1: 0, c1: 0, m2: 0, h2: 0, c2: 0 },
++  momentos: [
++    { fala: 'Saem juntos, separados por {D} km.', luz: { a300: 1 } },
++    { fala: ['Em uma hora,', { com: 't1', t: ' andam {v1} km e {v2} km.' }], luz: { aV: 1 }, move: { t1: { ate: 1, em: 1.2, reto: true, conta: 0.2 }, k1: { ate: 1, em: 0.4, depois: 't1' }, k2: { ate: 1, em: 0.4, depois: 'k1', conta: 0.4 } } },
++    { fala: ['Juntos, andam {v1} + {v2}', { com: 'soma', t: ' = {junto} km.' }], luz: { aK1: 1, aK2: 1 }, move: { p1: { ate: 1, em: 0.9, reto: true, conta: 0.1 }, p2: { ate: 1, em: 1.5, reto: true, conta: 0.5, depois: 'p1' }, soma: { ate: 1, em: 0.4, depois: 'p2', conta: true } } },
++    { fala: ['Mais uma hora,', { com: 'enc', t: ' e eles se encontram.' }], luz: { aV: 1 }, move: { t2: { ate: 1, em: 1.2, reto: true, conta: 0.2 }, enc: { ate: 1, em: 0.4, depois: 't2', conta: 0.8 } } },
++    { fala: ['Quantos {junto} cabem em {D}?', { com: 'horas', t: ' São {h} horas.' }], luz: { a300: 1 }, move: { v300: { ate: 1, em: 1.1, reto: true, conta: 0.2 }, v150: { ate: 1, em: 0.9, reto: true, conta: 0.6, depois: 'v300' }, horas: { ate: 1, em: 0.45, depois: 'v150', conta: true } } },
++    { fala: ['O primeiro andou {v1} · {h}', { com: 'c1', t: ' = {d1} km.' }], luz: { aK1: 1 }, move: { m1: { ate: 1, em: 0.5 }, h1: { ate: 1, em: 0.9, reto: true, conta: 0.4, depois: 'm1' }, c1: { ate: 1, em: 0.4, depois: 'h1', conta: true } } },
++    { fala: ['O segundo andou {v2} · {h}', { com: 'c2', t: ' = {d2} km.' }], luz: { aK2: 1 }, move: { m2: { ate: 1, em: 0.5 }, h2: { ate: 1, em: 0.9, reto: true, conta: 0.4, depois: 'm2' }, c2: { ate: 1, em: 0.4, depois: 'h2', conta: true } } },
++  ],
++};
++export const linha = monta(roteiro, numeros);
++
++/** carro visto de lado, com 56 de comprimento: x = a frente, y = a estrada, d = para onde vai (1 direita, −1 esquerda) */
++const carro = (x, y, d, c) => { const k = 0.72, u = (a) => (Math.round((x - d * (39 - a) * k) * 10) / 10), h = (b) => Math.round((y - b * k) * 10) / 10, p = [[-39, 10], [-39, 24], [-34, 30], [-22, 31], [-12, 45], [10, 46], [24, 31], [35, 29], [39, 23], [39, 10]]; return `<path class="${c}" d="M${p.map(([a, b]) => `${u(a)} ${h(b)}`).join('L')}Z"/>` + circulo(u(-21), h(9), 6.6, 'f-A') + circulo(u(20), h(9), 6.6, 'f-A'); };
++/** o nome na cor do carro; com o quadradinho azul aceso (`luz`), ele vai para a cor da tinta, que tem contraste */
++const tom = (svg, c, luz) => (luz <= 0 ? svg.replace(' t-semh', ` t-${c} t-semh`) : svg.replace('<text ', `<text style="fill:color-mix(in srgb,var(--lv-${c}) ${Math.round(100 * (1 - luz))}%,var(--cad-tinta))" `));
++
++export const desenho = (H, E = linha.fim) => {
++  const { VEL, R, KMS, BAR, LEG, A } = medidas(H), [a, b] = lugar(E.t1 + E.t2).map(X), t = E.t1 + E.t2;
++  let f = '', o = '', n = '', v = '';
++  const nome = (x, y, s, c, luz, w = {}) => tom(texto(x, y, s, { c: 'm semh', solto: true, ...w }), c, luz);
++  // as velocidades, em cima de onde cada um saiu
++  const w1 = larg(V1), w2 = larg(V2), vx1 = X0 - 10, vx2 = X(D) - 72;
++  f += some(caixinha(vx1 + w1 / 2, VEL, V1) + caixinha(vx2 + w2 / 2, VEL, V2), E.aV);
++  n += nome(vx1, VEL, V1, 'sen', E.aV, { a: 'start' }) + nome(vx1 + w1 + 7, VEL, 'km/h', 'sen', 0, { a: 'start' }) + nome(vx2, VEL, V2, 'cos', E.aV, { a: 'start' }) + nome(vx2 + w2 + 7, VEL, 'km/h', 'cos', 0, { a: 'start' });
++  // a estrada: cada carro pinta o que já andou; um risco marca onde acabou a 1.ª hora
++  o += seg(X(0), R, X(D), R, 'f-r') + (t > 0 ? seg(X(0), R, a, R, 'f-sen') + seg(b, R, X(D), R, 'f-cos') : '');
++  o += some(lugar(1).map((k) => seg(X(k), R - 7, X(k), R + 7, 'f-ax')).join(''), lim(E.t2 * 5));
++  o += carro(a, R - 2, 1, 'f-b1') + carro(b, R - 2, -1, 'f-b2');
++  // a barra dos 300 km, com o que os dois já andaram em cada hora, lado a lado: a barra enche enquanto eles andam
++  f += ret(X(0), BAR, D * KM, ALTO, 'f-b0', 0);
++  [[E.t1, 0], [E.t2, 1]].forEach(([p, k]) => { if (p <= 0) return; const x = X(k * N.junto), m = V1 * KM * p; f += ret(x, BAR, m, ALTO, 'f-b1', 0) + ret(x + m, BAR, V2 * KM * p, ALTO, 'f-b2', 0); });
++  const w3 = larg(D), dx = X(D) + 10; f += some(caixinha(dx + w3 / 2, BAR + 15, D), E.a300);
++  n += some(texto(dx, BAR + 15, D, { c: 'm semh', a: 'start', solto: true }), deixa(E.v300)) + texto(dx + w3 + 5, BAR + 15, 'km', { c: 'm semh', a: 'start', solto: true });
++  // a legenda de cada parte da barra
++  const parte = (i, s, op, luz, sai) => { const cx = X((i + 0.5) * N.junto) + i * 8; f += some(caixinha(cx + 14, LEG, N.junto), Math.min(op, luz)); return some(texto(cx - 14, LEG, `${s} ${N.um} h:`, { c: 'semh', a: 'end', solto: true }) + texto(cx + 35, LEG, 'km', { c: 'semh', a: 'start', solto: true }) + some(texto(cx + 14, LEG, N.junto, { c: 'semh', solto: true }), sai), op); };
++  n += parte(0, 'em', E.soma, lim(E.v300 * 5) * (1 - E.aK1) * (1 - E.aK2), deixa(E.v150)) + parte(1, 'mais', E.enc, 0, 1);
++  // os km de cada um: os de 1 hora, que depois viram a conta das 2 horas
++  const alvoH = {}, de = {};
++  [[E.k1, V1, X(V1 / 2), X(V1), 'sen', E.p1, E.m1, E.h1, E.c1, N.d1, E.aK1, 1], [E.k2, V2, X(D - V2 / 2), X(D - V2), 'cos', E.p2, E.m2, E.h2, E.c2, N.d2, E.aK2, 2]].forEach(([k, s, x1, x2, c, p, m, h, r, d, luz, i]) => {
++    const w = larg(s), x = mix(x1 - 31, x2 - 73, m), z = x + w + 18; de[i] = { x: x + w / 2, y: KMS, l: 'm' }; alvoH[i] = { x: z + 6.3, y: KMS, l: 'm' };
++    if (k <= 0) return; f += some(caixinha(x + w / 2, KMS, s), Math.min(k, luz * (1 - r)));
++    n += some(some(nome(x, KMS, s, c, luz * (1 - r), { a: 'start' }), deixa(p)) + some(nome(x + w + 7, KMS, 'km', c, 0, { a: 'start' }), 1 - lim(m * 3)) + some(nome(x + w + 9.5, KMS, '·', c, 0), lim(h * 5 - 1)) + (h >= 1 ? nome(z + 6.3, KMS, N.h, c, 0) : '') + some(nome(z + 17, KMS, `= ${d} km`, c, 0, { a: 'start' }), r), k);
++  });
++  // o encontro, com as horas: o 2 se escreve ali na mesma hora em que se escreve na conta
++  const ex = a - 20 * E.horas; o += some(ponto(a, R, 'f-A', 7.5), E.enc);
++  n += some(texto(ex, VEL, 'encontro', { c: 'm semh', solto: true }), E.enc);
++  const hx = ex + 44 + 4 + 40; f += some(caixinha(hx, VEL, N.h), E.horas * (1 - E.c2)); n += some(texto(hx - 11, VEL, 'em', { c: 'm semh', a: 'end', solto: true }) + some(texto(hx, VEL, N.h, { c: 'm semh', solto: true }), deixa(E.h1) * deixa(E.h2)) + texto(hx + 10.5, VEL, 'h', { c: 'm semh', a: 'start', solto: true }), E.horas);
++  // a conta
++  const m = (x, y, s, w = {}) => mao(x, y, s, { c: 'semh', ...w });
++  n += (E.p1 >= 1 ? m(S1, A, V1) + some(m((S1 + S2) / 2 + 1, A, '+'), lim(E.p2 * 6)) : '') + (E.p2 >= 1 ? m(S2, A, V2) : '') + some(m(S2 + 20, A, '=', { a: 'start' }) + m(S3, A, N.junto) + m(S3 + 25, A, 'km', { a: 'start' }), E.soma);
++  n += some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.9" x1="${FX - 26}" y1="${A - 7}" x2="${FX + 26}" y2="${A - 7}"/>`, lim(E.v300 * 5 - 1)) + (E.v300 >= 1 ? m(FX, A - 17, D) : '') + (E.v150 >= 1 ? m(FX, A + 13, N.junto) : '');
++  n += some(m(FX + 36, A, '=', { a: 'start' }) + mao(HX, A, N.h, { c: 'f semh' }) + mao(HX + 14, A, 'horas', { c: 'f semh', a: 'start' }), E.horas);
++  // quem acabou de chegar à conta fica no quadradinho azul até o próximo sair
++  const chegou = (p, x, y, s, q) => (p >= 1 ? some(caixinha(x + TN, y, s), 1 - lim(q * 6)) : ''); f += chegou(E.p1, S1, A, V1, E.p2) + chegou(E.p2, S2, A, V2, E.soma) + chegou(E.v300, FX, A - 17, D, E.v150) + chegou(E.v150, FX, A + 13, N.junto, E.horas);
++  // quem está a caminho
++  const na = (x, y) => ({ x, y, l: 'mao', dx: TN });
++  v += viaja(E.p1, de[1], na(S1, A), V1) + viaja(E.p2, de[2], na(S2, A), V2, { sai: [0, 62], chega: [90, -10] }) + viaja(E.v300, { x: dx + w3 / 2, y: BAR + 15, l: 'm' }, na(FX, A - 17), D, { sai: [0, 50], chega: [80, 0] }) + viaja(E.v150, { x: X(0.5 * N.junto) + 14, y: LEG, l: 'n' }, na(FX, A + 13), N.junto, { sai: [2, 44], chega: [-62, -14] });
++  v += viaja(E.h1, { x: hx, y: VEL, l: 'm' }, alvoH[1], N.h, { sai: [8, 100], chega: [176, 0] }) + viaja(E.h2, { x: hx, y: VEL, l: 'm' }, alvoH[2], N.h, { sai: [0, 50], chega: [0, -26] });
++  return f + o + n + v;
+ };
+diff --git a/docs/revisao/mat/folhas/figuras/M05.3-2.mjs b/docs/revisao/mat/folhas/figuras/M05.3-2.mjs
+index 6419e9757..941a6cc39 100644
+--- a/docs/revisao/mat/folhas/figuras/M05.3-2.mjs
++++ b/docs/revisao/mat/folhas/figuras/M05.3-2.mjs
+@@ -1,43 +1,71 @@
+ /**
+- * Uma história em gráfico: o vaso enche ao lado do gráfico da altura da água, na MESMA escala em pé.
+- * O nível da água e o ponto do gráfico ficam sempre na mesma linha: a altura no vaso é o y do gráfico.
+- *   desenho(H)     a figura pronta (8 minutos): é a que fica na folha
+- *   desenho(H, t)  a figura no minuto t (0 a 8): serve para tocar uma vez ao abrir e para o aluno arrastar o ponto
++ * Uma história em gráfico: o vaso enche ao lado do gráfico da altura da água, na MESMA escala em pé, e a história para nos minutos
++ * 4, 6 e 8. O nível da água e o ponto do gráfico ficam sempre na mesma linha: a altura no vaso é o y do gráfico.
+  * Contas: entram 100 cm³ por minuto. Base de 50 cm²: 100/50 = 2 cm por min. Base de 25 cm²: 100/25 = 4 cm por min.
+  * Parte larga: 8 cm em 4 min (400 cm³). Torneira fechada: do minuto 4 ao 6. Parte estreita: 8 cm em 2 min (200 cm³).
++ * O 100 sai da torneira e o 50 e o 25 saem da base: todo número da conta vem, à vista, do desenho (dono, 30/12/2026).
+  */
+-import { texto, seg, ret, ponto, caminho, plano } from './ferramentas.mjs';
+-export const desc = 'À esquerda, um vaso com a parte de baixo larga, de base 50 centímetros quadrados, e a de cima estreita, de base 25. À direita, na mesma altura, o gráfico da altura da água pelo tempo: sobe devagar até 8 centímetros no minuto 4, fica parada até o minuto 6, com a torneira fechada, e sobe rápido até 16 centímetros no minuto 8.';
+-export const alturas = [390, 360, 330, 300];
+-/** a página toca esta figura (app/src/ui/revisao-livro/folha/FiguraViva.tsx) */
+-export const viva = 'vaso';
+-export const FIM = 8;
++import { texto, mao, some, seg, ret, ponto, caminho, plano, viaja, caixinha, deixa } from './ferramentas.mjs';
++import { monta } from './tempo.mjs';
++export const cena = 'M05.3-2';
++export const desc = 'À esquerda, um vaso com a parte de baixo larga, de base 50 centímetros quadrados, e a de cima estreita, de base 25. Entram 100 centímetros cúbicos de água por minuto. À direita, na mesma altura, o gráfico da altura da água pelo tempo: sobe devagar, 100 sobre 50, 2 centímetros por minuto, até 8 centímetros no minuto 4; fica parada até o minuto 6, com a torneira fechada; e sobe rápido, 100 sobre 25, 4 centímetros por minuto, até 16 centímetros no minuto 8.';
++export const alturas = [360, 330, 300, 270];
++export const numeros = () => ({ v: 100, b1: 50, b2: 25, r1: 100 / 50, r2: 100 / 25, t1: 4, t2: 6, t3: 8, h1: 8, h2: 16 });
++export const dados = ['v', 'b1', 'b2', 't1', 't2', 't3', 'h1', 'h2'];
++const N = numeros(), FIM = 8, lim = (x) => Math.max(0, Math.min(1, x));
+ /** altura da água, em cm, no minuto t */
+-export const altura = (t) => (t <= 4 ? 2 * t : t <= 6 ? 8 : 8 + 4 * (t - 6));
++export const altura = (t) => (t <= 4 ? N.r1 * t : t <= 6 ? 8 : 8 + N.r2 * (t - 6));
+ export const X0 = 302, EX = 33;
+-export const medidas = (H) => ({ y0: H - 65, ey: H >= 360 ? 15 : 11.25 });
+-export const desenho = (H, t = FIM) => {
+-  const { y0, ey } = medidas(H), p = plano({ x0: X0, y0, ex: EX, ey, de: -0.3, ate: 8.7, baixo: -0.6, cima: (y0 - 18) / ey, nx: '', ny: 'altura (cm)' }), X = p.X, Y = p.Y;
+-  const cx = 128, l = 70, e = 35, h = altura(t), yn = Y(h), aberta = (t > 0 && t < 4) || (t > 6 && t < FIM), yt = Y(16) - 34;
++export const medidas = (H) => ({ y0: H - 35, ey: H >= 330 ? 15 : 11.25 });
++
++const VAI = { ate: 1, reto: true };
++export const roteiro = {
++  comeco: { aV: 0, a1: 0, a2: 0, m4: 0, t: 0, v1: 0, d1: 0, r1: 0, fecha: 0, v2: 0, d2: 0, r2: 0 },
++  momentos: [
++    { fala: 'Entram {v} cm³ de água por minuto.', luz: { aV: 1 } },
++    { fala: ['Na parte larga,', { com: 't', t: ' a água sobe devagar.' }], luz: { a1: 1 }, move: { t: { ate: 4, em: 3.4, reto: true, conta: 0.6 } } },
++    { fala: ['{v} cm³ sobre {b1} cm²', { com: 'r1', t: ' sobem {r1} cm.' }], luz: { aV: 1, a1: 1 }, move: { v1: { ...VAI, em: 1.5, conta: 0.3 }, d1: { ...VAI, em: 1.4, conta: 0.5, depois: 'v1' }, r1: { ate: 1, em: 0.4, depois: 'd1', conta: true } } },
++    { fala: ['Torneira fechada:', { com: 't', t: ' linha deitada.' }], luz: { m4: 1 }, move: { fecha: { ate: 1, em: 0.3 }, t: { ate: 6, em: 1.7, reto: true, depois: 'fecha', conta: 0.8 } } },
++    { fala: ['Na parte estreita,', { com: 't', t: ' ela sobe rápido.' }], luz: { a2: 1 }, move: { fecha: { ate: 0, em: 0.3 }, t: { ate: FIM, em: 1.7, reto: true, depois: 'fecha', conta: 0.8 } } },
++    { fala: ['{v} cm³ sobre {b2} cm²', { com: 'r2', t: ' sobem {r2} cm.' }], luz: { aV: 1, a2: 1 }, move: { v2: { ...VAI, em: 1.1, conta: 0.3 }, d2: { ...VAI, em: 0.8, conta: 0.5, depois: 'v2' }, r2: { ate: 1, em: 0.4, depois: 'd2', conta: true } } },
++  ],
++};
++export const linha = monta(roteiro, numeros);
++
++export const desenho = (H, E = linha.fim) => {
++  const { t } = E, { y0, ey } = medidas(H), p = plano({ x0: X0, y0, ex: EX, ey, de: -0.3, ate: 8.7, baixo: -0.6, cima: (y0 - 18) / ey, nx: '', ny: 'altura (cm)' }), X = p.X, Y = p.Y;
++  const cx = 128, l = 70, e = 35, h = altura(t), yn = Y(h), yt = Y(16) - 34;
+   const agua = (x, y, w, a, c) => (a > 0.2 ? ret(x, y, w, a, c, 0).replace('/>', ' style="opacity:.42"/>') : '');
+   // a água: azul na parte larga, terracota na estreita, como os pedaços da linha
+-  let o = agua(cx - l, Y(Math.min(h, 8)), 2 * l, Math.min(h, 8) * ey, 'f-b1') + agua(cx - e, yn, 2 * e, Math.max(0, h - 8) * ey, 'f-b2');
+-  // a torneira e o fio de água
+-  o += `<path class="f-ax" d="M${cx - 52} ${yt}H${cx}V${yt + 14}" style="fill:none;stroke-width:9;stroke-linejoin:round"/>` + texto(cx + 16, yt + 7, t >= 4 && t <= 6 ? 'fechada' : '100 cm³ por min', { c: 'l', a: 'start', solto: true });
+-  if (aberta) o += seg(cx, yt + 20, cx, yn - 2, 'f-arco');
++  let f = '', o = agua(cx - l, Y(Math.min(h, 8)), 2 * l, Math.min(h, 8) * ey, 'f-b1') + agua(cx - e, yn, 2 * e, Math.max(0, h - 8) * ey, 'f-b2');
++  // a torneira e o fio de água, que corre enquanto o tempo anda e ela está aberta
++  o += `<path class="f-ax" d="M${cx - 52} ${yt}H${cx}V${yt + 14}" style="fill:none;stroke-width:9;stroke-linejoin:round"/>`;
++  o += some(seg(cx, yt + 20, cx, yn - 2, 'f-arco'), t <= 4 ? lim(Math.min(t, 4 - t) * 5) : t >= 6 ? lim(Math.min(t - 6, FIM - t) * 5) : 0);
+   o += caminho(`M${cx - e} ${Y(16)}V${Y(8)}H${cx - l}V${y0}H${cx + l}V${Y(8)}H${cx + e}V${Y(16)}`, 'f-c').replace('style="fill:none"', 'style="fill:none;stroke-width:3.2;stroke-linejoin:round"');
+   // as alturas 8 e 16 atravessam do vaso para o gráfico
+   o += seg(cx + l + 6, Y(8), X(4), Y(8), 'f-pj') + seg(cx + e + 6, Y(16), X(8), Y(16), 'f-pj') + p.eixos;
+-  o += p.marcaY(8) + p.marcaY(16) + [4, 6, 8].map((x) => p.marcaX(x, String(x), { c: 'm' })).join('') + texto(X(8) + 14, y0 + 28, 'min', { c: 'l', a: 'start' });
++  o += p.marcaY(8) + p.marcaY(16) + [4, 6, 8].map((x) => some(p.marcaX(x, String(x), { c: 'm semh' }), lim((t - x) * 3 + 1.01))).join('') + texto(X(8) + 14, y0 + 28, 'min', { c: 'l', a: 'start' });
+   // o nível da água e o ponto estão na mesma altura (de 4 a 6 min, é a própria linha do 8)
+-  if (t < FIM && (t < 4 || t > 6) && Math.abs(h - 8) * ey > 9 && (16 - h) * ey > 9) o += seg(cx + (h > 8 ? e : l) + 6, yn, X(t), yn, 'f-pj');
++  if (t < FIM && (t < 4 || t > 6)) o += some(seg(cx + (h > 8 ? e : l) + 6, yn, X(t), yn, 'f-pj'), lim((Math.min(Math.abs(h - 8), 16 - h) * ey - 6) / 6));
+   // a linha, até o minuto t
+   const ate = (a, b) => Math.min(Math.max(t, a), b);
+   if (t > 6) o += seg(X(6), Y(8), X(t), yn, 'f-cos');
+   if (t > 4) o += seg(X(4), Y(8), X(ate(4, 6)), Y(8), 'f-r').replace('/>', ' style="stroke-width:6"/>');
+   if (t > 0) o += seg(X(0), Y(0), X(ate(0, 4)), Y(altura(ate(0, 4))), 'f-sen');
+-  const nome = (x, y, s, c, a, q) => (q <= 0 ? '' : texto(x, y, s, { c, a, solto: true }).replace('<text', `<text style="opacity:${Math.min(1, q).toFixed(2)}"`));
+-  o += nome(X(2) + 16, Y(3) + 2, 'devagar', 'm sen', 'start', t - 1.6) + nome(X(5), Y(8) - 14, 'parada', 'm', 'middle', (t - 4.4) * 1.6) + nome(X(7) - 12, Y(12) - 2, 'rápido', 'm cos', 'end', (t - 6.6) * 1.6);
+-  o += texto(cx, y0 + 28, 'base 50 cm²') + texto(cx + e + 12, Y(12) + 7, 'base 25 cm²', { a: 'start', solto: true });
+-  return (o + ponto(X(t), yn, t <= 4 ? 'f-P' : t <= 6 ? 'f-A' : 'f-b2', 8)).replace(/<text[^>]*><\/text>/g, ''); // o eixo deitado não leva nome: a unidade está ao lado do 8
++  let n = some(texto(X(2) - 14, y0 - 12, 'devagar', { c: 'm sen', a: 'start', solto: true }), lim(t - 1.8)) + some(texto(X(5) - 13, Y(8) - 14, 'parada', { c: 'm', solto: true }), lim(t * 1.4 - 6.2)) + some(texto(X(7) + 14, Y(10.5) + 7, 'rápido', { c: 'm cos', a: 'start', solto: true }), lim(t * 1.4 - 9.4));
++  f += some(caixinha(X(4), y0 + 28, 4), E.m4); // a torneira fecha no minuto 4
++  // as três medidas do desenho que entram na conta
++  const medida = (x, y, antes, s, depois, luz, v, op = 1) => { const w = 10.2 * String(s).length, x0 = x + (antes ? 47 : 0); f += some(caixinha(x0 + w / 2, y, s), Math.min(luz, op)); n += some((antes ? texto(x, y, antes, { c: 'semh', a: 'start', solto: true }) : '') + some(texto(x0 + w / 2, y, s, { c: 'semh', solto: true }), deixa(v)) + texto(x0 + w + 7, y, depois, { c: 'semh', a: 'start', solto: true }), op); return { x: x0 + w / 2, y, l: 'n' }; };
++  const dV = medida(cx + 16, yt + 7, '', N.v, 'cm³ por min', E.aV * (1 - E.r2), E.v1 < 1 ? E.v1 : E.v2, 1 - lim(E.fecha * 2)), d1 = medida(cx - 52, y0 + 28, 'base', N.b1, 'cm²', E.a1, E.d1), d2 = medida(cx + e + 12, Y(12) + 7, 'base', N.b2, 'cm²', E.a2 * (1 - E.r2), E.d2);
++  n += some(texto(cx + 16, yt + 7, 'fechada', { a: 'start', solto: true }), lim(E.fecha * 2 - 1));
++  // as duas contas, cada uma ao lado do pedaço da linha que ela explica
++  let v = '';
++  [[X(4) + 27, y0 - 32, E.v1, E.d1, E.r1, N.b1, N.r1, d1, { sai: [0, 84], chega: [70, Y(8) - y0 - 61] }, { sai: [0, -110], chega: [-90, -50] }, 'sen'], [X(1) - 1, Y(12) + 1, E.v2, E.d2, E.r2, N.b2, N.r2, d2, { sai: [0, 66], chega: [-110, 0] }, { sai: [-4, 44], chega: [-80, 16] }, 'cos']].forEach(([x, y, a, b, r, base, dá, de, c1, c2, cor]) => {
++    if (a <= 0) return; const m = (u, w, s, k = {}) => mao(u, w, s, { c: 'semh', ...k }), na = (w) => ({ x, y: w, l: 'mao', dx: 2.9 });
++    n += some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.9" x1="${x - 25}" y1="${y - 7}" x2="${x + 25}" y2="${y - 7}"/>`, lim(a * 5 - 1)) + (a >= 1 ? m(x, y - 17, N.v) : '') + (b >= 1 ? m(x, y + 13, base) : '');
++    f += (a >= 1 ? some(caixinha(x + 2.9, y - 17, N.v), 1 - lim(b * 6)) : '') + (b >= 1 ? some(caixinha(x + 2.9, y + 13, base), 1 - lim(r * 6)) : '');
++    n += some(m(x + 28, y, '=', { a: 'start' }) + (mao(x + 48, y, dá, { c: 'f semh' }) + mao(x + 59, y, 'cm por min', { c: 'f semh', a: 'start' })).replace(/<text /g, `<text style="fill:var(--lv-${cor})" `), r);
++    v += viaja(a, dV, na(y - 17), N.v, c1) + viaja(b, de, na(y + 13), base, c2);
++  });
++  return f + (o + ponto(X(t), yn, t <= 4 ? 'f-P' : t <= 6 ? 'f-A' : 'f-b2', 8)).replace(/<text[^>]*><\/text>/g, '') + n + v; // o eixo deitado não leva nome: a unidade está ao lado do 8
+ };
+diff --git a/docs/revisao/mat/folhas/figuras/M14.1.mjs b/docs/revisao/mat/folhas/figuras/M14.1.mjs
+new file mode 100644
+index 000000000..c106db5e5
+--- /dev/null
++++ b/docs/revisao/mat/folhas/figuras/M14.1.mjs
+@@ -0,0 +1,68 @@
++/**
++ * Média, mediana e moda em colunas de blocos: 2, 2, 3, 6 e 7. A moda e a mediana só acendem. A média acontece: os números sobem para a
++ * soma, e, na hora de dividir por 5, os blocos que sobram nas colunas altas passam para as baixas, um por vez, até as cinco ficarem com 4.
++ * O bloco que saiu deixa o contorno, e a coluna de antes continua à vista. Todo número da conta sai do desenho (dono, 30/12/2026).
++ */
++import { texto, mao, some, seg, ret, viaja, caixinha, deixa } from './ferramentas.mjs';
++import { monta } from './tempo.mjs';
++export const cena = 'M14.1';
++export const desc = 'Colunas de 2, 2, 3, 6 e 7 blocos. A moda é 2, que aparece duas vezes, e a mediana é 3, a do meio. A soma é 20. Os blocos que sobram nas colunas altas passam para as baixas até as 5 colunas ficarem com 4 blocos: a média é 20 sobre 5, que dá 4.';
++export const alturas = [300];
++export const V = [2, 2, 3, 6, 7];
++export const numeros = () => { const s = V.reduce((a, b) => a + b, 0), n = V.length; return { a: V[0], b: V[1], c: V[2], d: V[3], e: V[4], moda: 2, mediana: [...V].sort((x, y) => x - y)[(n - 1) / 2], s, n, media: s / n }; };
++export const dados = ['a', 'b', 'c', 'd', 'e'];
++const N = numeros(), lim = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, p) => a + (b - a) * p, macio = (p) => { const x = lim(p); return x * x * (3 - 2 * x); };
++/** quem passa: [coluna e andar de onde sai, coluna e andar aonde chega, segundos] */
++export const PASSA = [[3, 6, 2, 4, 0.8], [3, 5, 1, 3, 0.9], [4, 7, 1, 4, 1], [4, 6, 0, 3, 1.15], [4, 5, 0, 4, 1.15]];
++
++const VAI = { ate: 1, reto: true };
++export const roteiro = {
++  comeco: { a2: 0, a3: 0, n2: 0, n3: 0, a5: 0, aT: 0, s0: 0, s1: 0, s2: 0, s3: 0, s4: 0, soma: 0, v20: 0, v5: 0, b0: 0, b1: 0, b2: 0, b3: 0, b4: 0, res: 0 },
++  momentos: [
++    { fala: 'A moda é {moda}: é o que mais aparece.', luz: { a2: 1 }, move: { n2: { ate: 1, em: 0.25 } } },
++    { fala: 'Em ordem, o do meio é a mediana: {mediana}.', luz: { a3: 1 }, move: { n3: { ate: 1, em: 0.25 } } },
++    { fala: ['Somando todos,', { com: 'soma', t: ' são {s} blocos.' }], luz: { aT: 1 }, move: { ...Object.fromEntries(V.map((_, i) => ['s' + i, { ...VAI, em: [0.9, 0.95, 1, 1.15, 1.3][i], conta: 0.1, ...(i ? { depois: 's' + (i - 1) } : {}) }])), soma: { ate: 1, em: 0.4, depois: 's4', conta: true } } },
++    { fala: ['Dividir por {n}', { com: 'b0', t: ' é igualar as colunas.' }], luz: { a5: 1 }, move: { v20: { ...VAI, em: 0.8, conta: 0.2 }, v5: { ...VAI, em: 1.9, conta: 0.4, depois: 'v20' }, ...Object.fromEntries(PASSA.map(([, , , , em], i) => ['b' + i, { ...VAI, em, conta: 0.1, depois: i ? 'b' + (i - 1) : 'v5' }])) } },
++    { fala: ['Todas ficam com', { com: 'res', t: ' {media}: essa é a média.' }], move: { res: { ate: 1, em: 0.5, conta: true } } },
++  ],
++};
++export const linha = monta(roteiro, numeros);
++
++/** o palco: a coluna i começa em X(i), o andar k tem o alto em Y(k) */
++export const LW = 62, U = 24, X = (i) => 58 + i * 84;
++export const medidas = (H) => ({ y0: H - 65 });
++const cor = (svg, c, luz) => (luz <= 0 ? svg.replace(' t-semh', ` t-${c} t-semh`) : svg.replace('<text ', `<text style="fill:color-mix(in srgb,var(--lv-${c}) ${Math.round(100 * (1 - luz))}%,var(--cad-tinta))" `));
++
++export const desenho = (H, E = linha.fim) => {
++  const { y0 } = medidas(H), Y = (k) => y0 - k * U, NUM = y0 + 23, NOME = y0 + 53, C = ['cos', 'cos', 'sen', '', ''], F = ['f-b2', 'f-b2', 'f-b1', 'f-b0', 'f-b0'];
++  let f = '', o = '', n = '', v = '', passa = '';
++  const bloco = (x, y, c) => { const r = ret(x, y + 1, LW, U - 2, c, 3); return c === 'f-b0' ? r.replace('/>', ' style="fill:color-mix(in srgb,var(--tinta) 30%,var(--cad-papel))"/>') : r; }, P = PASSA.map((_, i) => E['b' + i]);
++  // os blocos; de onde um saiu fica o contorno
++  V.forEach((q, i) => { for (let k = 1; k <= q; k++) { const j = PASSA.findIndex(([c, a]) => c === i && a === k); if (j < 0 || P[j] <= 0) o += bloco(X(i), Y(k), F[i]); else o += some(`<path class="f-pj" style="fill:none" d="M${X(i) + 1} ${Y(k) + 2}h${LW - 2}v${U - 4}h${2 - LW}Z"/>`, lim(P[j] * 4 - 0.6)); } });
++  // quem passa vai pela altura do 5.º andar, por cima das colunas que já estão prontas, e desce no lugar dele
++  PASSA.forEach(([c, a, d, b], j) => { const p = P[j]; if (p <= 0) return; const y = p < 0.5 ? mix(Y(a), Y(5), macio(p / 0.45)) : mix(Y(5), Y(b), macio((p - 0.62) / 0.38)); passa += bloco(mix(X(c), X(d), macio((p - 0.08) / 0.84)), y, F[c]); });
++  o += seg(X(0) - 14, y0, X(4) + LW + 14, y0, 'f-ax') + passa;
++  // a média: a linha na altura em que todas ficaram
++  o += some(seg(X(0) - 14, Y(N.media), X(4) + LW + 14, Y(N.media), 'f-r'), E.res);
++  const LX = X(4) + LW + 22;
++  n += some(texto(LX, Y(N.media) + 7, 'média', { c: 'm semh', a: 'start', solto: true }) + texto(LX + 73, Y(N.media) + 7, N.media, { c: 'm semh', solto: true }), E.res);
++  // os números, embaixo das colunas, e o nome da moda e da mediana
++  const luzDe = [E.a2, E.a2, E.a3, 0, 0].map((l, i) => Math.max(l, E.aT * (1 - lim((E['s' + i] - 0.6) * 4))));
++  V.forEach((q, i) => { const x = X(i) + LW / 2, t = texto(x, NUM, q, { c: 'm semh', solto: true }); f += some(caixinha(x, NUM, q), luzDe[i]); n += some(C[i] ? cor(t, C[i], luzDe[i]) : t, deixa(E['s' + i])); });
++  n += some(cor(texto((X(0) + X(1) + LW) / 2, NOME, 'moda', { c: 'm semh', solto: true }), 'cos', 0), E.n2) + some(cor(texto(X(2) + LW / 2, NOME, 'mediana', { c: 'm semh', solto: true }), 'sen', 0), E.n3);
++  f += some(caixinha(LX + 6, NUM, N.n), E.a5); n += some(texto(LX + 6, NUM, N.n, { c: 'm semh', solto: true }), deixa(E.v5)) + texto(LX + 18, NUM, 'números', { c: 'm semh', a: 'start', solto: true });
++  // a conta
++  const S = (i) => 62 + i * 38, A = 40, FX = 82, B = 92, m = (x, y, s, w = {}) => mao(x, y, s, { c: 'semh', ...w }), na = (x, y) => ({ x, y, l: 'mao', dx: 2.9 });
++  V.forEach((q, i) => {
++    const p = E['s' + i], prox = i < 4 ? E['s' + (i + 1)] : E.soma; if (p <= 0) return;
++    n += (i ? some(m(S(i) - 18, A, '+'), lim(p * 5 - 1)) : '') + (p >= 1 ? m(S(i), A, q) : ''); f += p >= 1 ? some(caixinha(S(i) + 2.9, A, q), 1 - lim(prox * 6)) : '';
++    v += viaja(p, { x: X(i) + LW / 2, y: NUM, l: 'm' }, na(S(i), A), q);
++  });
++  n += some(m(S(4) + 17, A, '=', { a: 'start' }) + some(m(S(4) + 56, A, N.s), deixa(E.v20)), E.soma);
++  f += some(caixinha(S(4) + 58.9, A, N.s), E.a5 * (1 - lim((E.v20 - 0.6) * 4)));
++  n += some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.9" x1="${FX - 20}" y1="${B - 7}" x2="${FX + 20}" y2="${B - 7}"/>`, lim(E.v20 * 5 - 1)) + (E.v20 >= 1 ? m(FX, B - 17, N.s) : '') + (E.v5 >= 1 ? m(FX, B + 13, N.n) : '');
++  f += E.v20 >= 1 ? some(caixinha(FX + 2.9, B - 17, N.s), 1 - lim(E.v5 * 6)) : ''; f += E.v5 >= 1 ? some(caixinha(FX + 2.9, B + 13, N.n), 1 - lim(E.b0 * 6)) : '';
++  v += viaja(E.v20, na(S(4) + 56, A), na(FX, B - 17), N.s, { sai: [0, 46], chega: [70, 0] }) + viaja(E.v5, { x: LX + 6, y: NUM, l: 'm' }, na(FX, B + 13), N.n);
++  n += some(m(FX + 28, B, '=', { a: 'start' }) + mao(FX + 56, B, N.media, { c: 'f semh' }), E.res);
++  return f + o + n + v;
++};
+diff --git a/ferramentas/revisao-cenas/fotos-aprovacao.cjs b/ferramentas/revisao-cenas/fotos-aprovacao.cjs
+index a61b468e7..f304acbba 100644
+--- a/ferramentas/revisao-cenas/fotos-aprovacao.cjs
++++ b/ferramentas/revisao-cenas/fotos-aprovacao.cjs
+@@ -1,7 +1,7 @@
+ // fotos da página de aprovação: "antes" no site no ar, "depois" no site de desenvolvimento, no instante pedido
+ const fs = require('fs'), path = require('path'), { navegador, abre, cenaPronta } = require('./pagina.cjs'), I = path.join(__dirname, 'saida');
+ const EST = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'aluno-exemplo.json')))['aprendice.v1'];
+-const TUDO = { ncu: ['M11.1?p=2', { pc: 6.4, note: 8.2, escuro: 28.4 }, [3.7, 8.2, 13.4, 28.4]], npa: ['M05.2?p=1', JSON.parse(process.env.NPA || '{"pc":20,"note":12,"escuro":999}'), JSON.parse(process.env.NPAP || '[5,14,30,999]')], nco: ['M11.3?p=2', JSON.parse(process.env.NCO || '{"pc":2,"note":14,"escuro":999}'), JSON.parse(process.env.NCOP || '[2,10,16,999]')] };
++const TUDO = { nca: ['M04.5?p=3', { pc: 8, note: 14.9, escuro: 999 }, [4.6, 8, 14.9, 999]], nva: ['M05.3?p=2', { pc: 5.2, note: 9, escuro: 999 }, [5.2, 9, 17, 999]], nme: ['M14.1?p=1', { pc: 11, note: 20, escuro: 999 }, [4.2, 11, 20, 999]], ncu: ['M11.1?p=2', { pc: 6.4, note: 8.2, escuro: 28.4 }, [3.7, 8.2, 13.4, 28.4]], npa: ['M05.2?p=1', JSON.parse(process.env.NPA || '{"pc":20,"note":12,"escuro":999}'), JSON.parse(process.env.NPAP || '[5,14,30,999]')], nco: ['M11.3?p=2', JSON.parse(process.env.NCO || '{"pc":2,"note":14,"escuro":999}'), JSON.parse(process.env.NCOP || '[2,10,16,999]')] };
+ const C = Object.fromEntries(process.argv.slice(2).map((k) => [k, TUDO[k]]));
+ const T = { pc: [1440, 900, 'claro'], note: [1366, 768, 'claro'], escuro: [1440, 900, 'escuro'] };
+ const icone = async () => {};

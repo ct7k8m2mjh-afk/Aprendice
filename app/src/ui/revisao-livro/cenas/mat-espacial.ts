@@ -53,7 +53,7 @@ export const isometrias: Cena = {
 /** Geometria espacial (M11.6): três cones de água enchem o cilindro de mesma base e mesma altura */
 export const coneCilindro: Cena = {
   dur: 6.0,
-  legenda: 'Três cones enchem o cilindro de\u00a0mesma base A e mesma altura h.',
+  legenda: 'Três cones enchem o cilindro de\u00a0mesma base A e altura h.',
   desc: 'Um cone com a ponta para baixo, em cima de um cilindro de mesma base, de área A, e mesma altura h. A água do cone, despejada três vezes, enche o cilindro. O volume do cone é A vezes h sobre 3.',
   quadro: (s) => {
     const r = 42, ry = 8, h = 70, cx = 74, y0 = 20, yp = y0 + h, yc = 108, yb = yc + h, d = 0.95, ini = em(s, 0, 0.6), v = (x: number) => +x.toFixed(2);
