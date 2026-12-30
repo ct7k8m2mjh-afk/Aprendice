@@ -11,7 +11,7 @@ import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { ehNivel, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
 import { Carregando, cap, formataTempo, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
-import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
+import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, PerguntaNoPainel, RespostaCartao, mostraPainel, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
 import { CartaoTeoriaView } from './Tema';
 import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
 import { ResolucaoView } from '../ui/Resolucao';
@@ -20,6 +20,7 @@ import { ehQuestaoAprendice, type Letra, type MateriaId, type Modulo, type Quest
 import { estadoMateriaVazio, type Tentativa } from '../estado/tipos';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
 import { filtraRegiao, passa, soDaRegiao } from '../logica/regiao';
+import { perguntaNoFim } from '../logica/transcricao';
 
 export function registraTentativa(m: MateriaId, id: string, t: Tentativa) {
   atualizaMateria(m, (s) => {
@@ -158,7 +159,12 @@ export function QuestaoTela() {
     reveladoEm.current = Date.now();
     setRevelado(true);
     setAba('res');
-    requestAnimationFrame(() => mostraPainel(true));
+    requestAnimationFrame(() => {
+      mostraPainel(true);
+      // texto comprido: as alternativas, com a certa e a marcada, voltam para baixo dele; o cartão desce até elas
+      const c = document.querySelector<HTMLElement>('.q-fixa .q-cartao');
+      if (c?.querySelector('.q-resp.com-texto')) c.scrollTop = c.scrollHeight;
+    });
   };
   const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
   const vaiPara = (x?: Questao, voltando = false) => {
@@ -215,6 +221,22 @@ export function QuestaoTela() {
     return () => { vivo = false; clearTimeout(t); };
   }, [srcPrint]);
   const esperaPrint = !!srcPrint && printPronto !== srcPrint;
+
+  // texto que não cabe inteiro no cartão (computador): a pergunta vai para o painel, junto das alternativas (30/12/2026)
+  const [perguntaAoLado, setPerguntaAoLado] = useState(false);
+  const pergunta = perguntaNoFim(q?.transcricao);
+  useLayoutEffect(() => {
+    if (!dupla || revelado || !pergunta) { setPerguntaAoLado(false); return; }
+    let vivo = true;
+    // mede com a pergunta no lugar dela, no texto; se o cartão rola, ela muda de lado e fica lá até a tela mudar de tamanho
+    const mede = () => { const c = document.querySelector('.q-fixa .q-cartao'); if (vivo && c?.querySelector('.q-transcricao') && c.scrollHeight > c.clientHeight + 2) setPerguntaAoLado(true); };
+    const refaz = () => { setPerguntaAoLado(false); requestAnimationFrame(mede); };
+    setPerguntaAoLado(false);
+    mede();
+    document.fonts?.ready.then(mede);
+    window.addEventListener('resize', refaz);
+    return () => { vivo = false; window.removeEventListener('resize', refaz); };
+  }, [id, dupla, revelado, pergunta, telaCheia]);
   if (!mc || (q0 && qTexto === null)) return <div className="conteudo"><Carregando /></div>;
   if (!q) {
     // questão de site retirada (comando 21): o link antigo leva à questão de prova equivalente, ou ao conteúdo dela
@@ -241,6 +263,34 @@ export function QuestaoTela() {
   const pedeDica = () => { setPista(true); setAba('res'); requestAnimationFrame(() => mostraPainel()); };
   // alternativas em texto: a linha da fonte vai embaixo delas; com o print, no pé do print (dono, 02/12/2026)
   const altTexto = !!q.transcricao || !urlPrint(m, q.id);
+  // questão em texto no computador (30/12/2026): até a resposta, as alternativas e o "Confirmar" ficam no painel da direita, que
+  // estava vazio, e o texto fica à esquerda. Antes, em texto comprido, o aluno abria a questão sem ver nenhuma alternativa.
+  // Depois de responder, o painel é da correção e as alternativas, com a certa e a marcada, voltam para baixo do texto.
+  const respNoPainel = dupla && altTexto && !revelado;
+  // alternativas compridas: as duas colunas ficam da mesma largura, para caberem mais delas à vista
+  const altsLongas = altTexto && Object.values(q.alts).reduce((n, t) => n + (t || '').length, 0) > 380;
+  const jaRespondida = anteriores > 0 && (
+    <p className="q-antes fraco"><Icone nome="repetir" tam={15} /> Você já respondeu esta questão {anteriores === 1 ? 'uma vez' : `${anteriores} vezes`}{f ? `; ela volta ${emDias(f.vence)}` : ''}.</p>
+  );
+  const dicaAberta = pista && textoPista && <div className="pista"><Icone nome="lampada" tam={18} /><p>{textoPista}</p></div>;
+  const resposta = (
+    <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
+      aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
+      mostrarTexto={altTexto} noPainel={respNoPainel}
+      antes={respNoPainel ? <>{jaRespondida}{perguntaAoLado && <PerguntaNoPainel q={q} />}</> : undefined} depois={respNoPainel ? dicaAberta : undefined}>
+      {!revelado ? (
+        <>
+          {textoPista && <button className="q-dica" onClick={pedeDica} disabled={pista} title="Dica (H)"><Icone nome="lampada" /> Dica</button>}
+          <button className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
+        </>
+      ) : (
+        <>
+          {ant && <button className="q-ant" onClick={() => vaiPara(ant, true)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
+          <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+        </>
+      )}
+    </RespostaCartao>
+  );
 
   return (
     <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '') + (esperaPrint ? ' q-espera' : '')}>
@@ -271,34 +321,20 @@ export function QuestaoTela() {
           <button className="btn" onClick={crono.alterna}>Continuar <Icone nome="play" tam={16} /></button>
         </div>
       ) : (
-        <div className={'q-grade' + (revelado ? ' respondida' : '')}>
+        <div className={'q-grade' + (altTexto ? ' em-texto' : '') + (altsLongas ? ' alts-longas' : '') + (revelado ? ' respondida' : '')}>
           <article className="folha q-cartao">
-            <EnunciadoQuestao m={m} q={q} fonteEmBaixo={altTexto}
+            <EnunciadoQuestao m={m} q={q} fonteEmBaixo={altTexto} semPergunta={respNoPainel && perguntaAoLado}
               antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>}
               depois={<>{sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etqOculta}</>}
               acao={<button className={'q-marca' + (eq?.rev ? ' marcado' : '')} onClick={() => alternaMarcada(m, q.id)} aria-pressed={!!eq?.rev} aria-label="Revisar depois" title="Revisar depois"><Icone nome="marcador" /></button>} />
-            <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
-              aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
-              mostrarTexto={altTexto}>
-              {!revelado ? (
-                <>
-                  {textoPista && <button className="q-dica" onClick={pedeDica} disabled={pista} title="Dica (H)"><Icone nome="lampada" /> Dica</button>}
-                  <button className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
-                </>
-              ) : (
-                <>
-                  {ant && <button className="q-ant" onClick={() => vaiPara(ant, true)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
-                  <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
-                </>
-              )}
-            </RespostaCartao>
+            {!respNoPainel && resposta}
             {altTexto && <LinhaFonte q={q} />}
           </article>
 
           <aside className="folha q-lado" id="q-lado" aria-label="Resolução, teoria e fonte">
-            <AbasPainel aba={aba} aoMudar={setAba} sem={ehQuestaoAprendice(q) ? ['fon'] : undefined} />
+            <AbasPainel aba={aba} aoMudar={setAba} sem={ehQuestaoAprendice(q) ? ['fon'] : undefined} responder={respNoPainel} />
             <div className="q-lado-corpo" id="q-lado-corpo">
-              {aba === 'res' && (revelado ? (
+              {aba === 'res' && (respNoPainel ? resposta : revelado ? (
                 dupla ? (
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
                     fim: <button className={'btn' + (!prox && continuaRevisao ? ' longo' : '')} onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>,
@@ -312,11 +348,9 @@ export function QuestaoTela() {
                 </>
               ) : (
                 <>
-                  {anteriores > 0 && (
-                    <p className="q-antes fraco"><Icone nome="repetir" tam={15} /> Você já respondeu esta questão {anteriores === 1 ? 'uma vez' : `${anteriores} vezes`}{f ? `; ela volta ${emDias(f.vence)}` : ''}.</p>
-                  )}
+                  {jaRespondida}
                   <div className="q-trava"><Icone nome="lampada" /><div><b>A resolução aparece depois da sua resposta</b><p>Marque uma alternativa e confirme. Se precisar, peça uma dica: ela indica o caminho sem revelar a resposta.</p></div></div>
-                  {pista && textoPista && <div className="pista"><Icone nome="lampada" tam={18} /><p>{textoPista}</p></div>}
+                  {dicaAberta}
                 </>
               ))}
               {aba === 'teo' && (

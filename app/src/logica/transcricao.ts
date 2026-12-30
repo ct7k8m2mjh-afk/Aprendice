@@ -73,3 +73,17 @@ export function blocosDoParagrafo(t: string): string[] {
   if (atual.length) out.push(atual.join('\n'));
   return out.filter((x) => x.trim());
 }
+
+/**
+ * A pergunta da questão, quando ela é o último parágrafo do texto da prova (30/12/2026). Em texto comprido, no computador, ela aparece
+ * no painel, logo acima das alternativas, para o aluno não ter de rolar o texto até o fim para saber o que se pede. Nada é reescrito:
+ * o parágrafo só muda de lugar na tela. Nulo quando o último parágrafo é a fonte do texto, um item de lista (I, II, III…) ou é comprido demais.
+ */
+export function perguntaNoFim(tr: Transcricao | undefined): string | null {
+  if (!tr || tr.enun.length < 2) return null;
+  const u = tr.enun[tr.enun.length - 1], t = limpa(u.t).trim();
+  if (u.a !== 'e' || !t || t.length > 420) return null;
+  if (/^(?:[IVX]{1,5}\s?[.)–—-]|\d{1,2}\s?[.)–-]|[a-z]\)|\(\s*[VF]?\s*\)|[•–—-]\s)/.test(t)) return null; // item de uma lista
+  if (/^\(|https?:|dispon[ií]vel em|available (?:in|at|from)|acess(?:o|ado) em|adaptad[oa]/i.test(t)) return null; // fonte do texto
+  return u.t;
+}

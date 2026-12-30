@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Letra, MateriaId, Questao } from '../dados/tipos';
 import { avisoGabarito, ehQuestaoAprendice, numeroQuestao, origemGabarito } from '../dados/tipos';
 import { creditoProva } from '../logica/creditoProva';
 import { rotuloNumero, useNumeroDaProva } from '../logica/numeroProva';
 import { origemDoLink } from '../logica/origemLink';
-import { blocosDoParagrafo, juntaQuebrasDoPdf, perdeDestaque } from '../logica/transcricao';
+import { blocosDoParagrafo, juntaQuebrasDoPdf, perdeDestaque, perguntaNoFim } from '../logica/transcricao';
 import { textoDoPrint, textoIncompleto } from '../logica/textoDoPrint';
 import { materiaDoCodigo } from '../logica/fracao';
 import { urlPrint } from '../dados/conteudo';
@@ -92,14 +92,14 @@ export function TextoBanca({ t }: { t: string }) {
 }
 
 /** Questão só de texto: transcrição da prova oficial, organizada como a banca organizou, com a fonte entre parênteses. */
-function EnunciadoTexto({ q }: { q: Questao }) {
+function EnunciadoTexto({ q, semPergunta }: { q: Questao; /** a pergunta (último parágrafo) está no painel, junto das alternativas */ semPergunta?: boolean }) {
   const tr = q.transcricao!;
   // quebras do PDF no meio da frase viram espaço; verso e quebra de propósito ficam (logica/transcricao.ts)
   const mat = materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub);
   return (
     <div className="q-transcricao">
       {/* o bloco de versos dentro do parágrafo sai como bloco próprio, como na prova (N13) */}
-      {tr.enun.flatMap((p, i) => blocosDoParagrafo(juntaQuebrasDoPdf(p.t, mat)).map((b, j) => (
+      {(semPergunta ? tr.enun.slice(0, -1) : tr.enun).flatMap((p, i) => blocosDoParagrafo(juntaQuebrasDoPdf(p.t, mat)).map((b, j) => (
         <p key={`${i}-${j}`} className={'tr-' + p.a}>
           {i === 0 && j === 0 && !ehQuestaoAprendice(q) && <b className="tr-fonte">({q.escola} {q.ano}) </b>}
           <TextoBanca t={b} />
@@ -107,6 +107,12 @@ function EnunciadoTexto({ q }: { q: Questao }) {
       )))}
     </div>
   );
+}
+
+/** A pergunta da questão em cima das alternativas, no painel do computador (texto comprido; ver `perguntaNoFim`). */
+export function PerguntaNoPainel({ q }: { q: Questao }) {
+  const t = perguntaNoFim(q.transcricao);
+  return t ? <p className="q-pergunta"><TextoBanca t={juntaQuebrasDoPdf(t, materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub))} /></p> : null;
 }
 
 /** Largura do print (regra do protótipo, app-atual/design/materia.js: ajustaPrint). Acima de 700 px:
@@ -243,7 +249,7 @@ export function LinhaFonte({ q, noPe }: { q: Questao; noPe?: boolean }) {
  *  direita; o print em papel branco com o pé "Ampliar" e a linha da fonte (link do site oficial da banca).
  *  `fonteEmBaixo`: quem chama põe a linha da fonte embaixo das alternativas (questão com alternativas em texto); sem ele,
  *  a linha vai no pé do print ou logo abaixo do texto. `semFonte` (simulado): sem a linha embaixo do texto. */
-export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, semFonte, fonteEmBaixo }: { m?: MateriaId; q: Questao; numero?: string; print?: string | null; antes?: ReactNode; depois?: ReactNode; acao?: ReactNode; semFonte?: boolean; fonteEmBaixo?: boolean }) {
+export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, semFonte, fonteEmBaixo, semPergunta }: { m?: MateriaId; q: Questao; numero?: string; print?: string | null; antes?: ReactNode; depois?: ReactNode; acao?: ReactNode; semFonte?: boolean; fonteEmBaixo?: boolean; semPergunta?: boolean }) {
   const [lupa, setLupa] = useState(false);
   const [txt, setTxt] = useState(false);
   const src = print !== undefined ? print : m ? urlPrint(m, q.id) : null;
@@ -275,7 +281,7 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
       {avisoGabarito(q) && <p className="q-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>}
       {q.transcricao && !original ? (
         <>
-          <EnunciadoTexto q={q} />
+          <EnunciadoTexto q={q} semPergunta={semPergunta} />
           {linhaTexto}
           {src && <button className="q-ver-txt" onClick={() => setOriginal(true)}><Icone nome="arquivo" tam={15} /> Ver a questão original (print da prova)</button>}
         </>
@@ -312,11 +318,29 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
 /** Resposta dentro do cartão (sistema do protótipo): "Sua resposta" + as cinco letras numa linha e, embaixo, a linha de ações
  *  (dica, confirmar / próxima). Presa ao pé da tela enquanto o print rola. */
 export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
-  riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; children?: ReactNode }) {
+  riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; children?: ReactNode;
+  /** no painel do computador (questão em texto, antes de responder): as alternativas rolam e as ações ficam presas embaixo */ noPainel?: boolean;
+  /** antes e depois das alternativas, no painel (a dica, o aviso de questão já respondida) */ antes?: ReactNode; depois?: ReactNode }) {
+  const lista = useRef<HTMLDivElement>(null);
+  // no painel, alternativas compridas ganham letra e respiro um pouco menores quando só assim cabem todas à vista
+  useLayoutEffect(() => {
+    const el = lista.current;
+    if (!p.noPainel || !el) return;
+    const mede = () => { el.classList.remove('juntas'); if (el.scrollHeight > el.clientHeight + 1) el.classList.add('juntas'); };
+    mede();
+    document.fonts?.ready.then(mede);
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(mede), mo = new MutationObserver(mede); // a dica e a pergunta entram e saem da lista
+    ro.observe(el);
+    mo.observe(el, { childList: true });
+    return () => { ro.disconnect(); mo.disconnect(); };
+  }, [p.noPainel, p.q.id]);
   return (
-    <div className={'q-resp' + (p.mostrarTexto ? ' com-texto' : '')}>
-      <div className="q-bolhas">
+    <div className={'q-resp' + (p.mostrarTexto ? ' com-texto' : '') + (p.noPainel ? ' no-painel' : '')}>
+      <div className="q-bolhas" ref={lista}>
+        {p.antes}
         <Alternativas q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} />
+        {p.depois}
       </div>
       {children && <div className="q-acoes">{children}</div>}
     </div>
@@ -326,8 +350,8 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
 export type AbaPainel = 'res' | 'teo' | 'fon';
 
 /** Abas do painel da questão: Resolução · Teoria · Fonte. */
-export function AbasPainel({ aba, aoMudar, sem }: { aba: AbaPainel; aoMudar: (a: AbaPainel) => void; sem?: AbaPainel[] }) {
-  const l = ([['res', 'Resolução'], ['teo', 'Teoria'], ['fon', 'Fonte']] as [AbaPainel, string][]).filter(([k]) => !sem?.includes(k));
+export function AbasPainel({ aba, aoMudar, sem, responder }: { aba: AbaPainel; aoMudar: (a: AbaPainel) => void; sem?: AbaPainel[]; /** as alternativas estão no painel: a 1ª aba é "Responder" até a resposta */ responder?: boolean }) {
+  const l = ([['res', responder ? 'Responder' : 'Resolução'], ['teo', 'Teoria'], ['fon', 'Fonte']] as [AbaPainel, string][]).filter(([k]) => !sem?.includes(k));
   return (
     <div className="q-abas" role="tablist" aria-label="Resolução, teoria e fonte">
       {l.map(([k, t]) => (
