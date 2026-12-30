@@ -1202,27 +1202,69 @@
    },
    "passos": [
     {
-     "faz": "Leia o comando",
-     "conta": "\"podem ser respondidas apenas pela leitura do texto 3, EXCETO\"",
-     "porque": "Procura-se a pergunta cuja resposta não está no texto.",
-     "tipo": "localizar"
+     "faz": "Leia o comando: procure a pergunta sem resposta",
+     "conta": "'podem ser respondidas apenas pela leitura do texto 3, EXCETO'",
+     "onde": "Comando",
+     "porque": "Três perguntas têm resposta escrita no texto. \"EXCETO\" manda marcar a única que o texto não responde.",
+     "tipo": "localizar",
+     "notas": [
+      [
+       "EXCETO",
+       "com exceção de; pede a alternativa que não segue o que o comando afirma"
+      ]
+     ]
     },
     {
-     "faz": "Responda A, B e D pelo texto",
-     "conta": "\"Nova Délhi acusa o país vizinho de apoiar o grupo\" · \"autodenominado “Resistência da Caxemira”\" · \"na Caxemira, região disputada por ambos os países\"",
-     "porque": "A acusação (A), o nome do grupo (B) e a região disputada (D) estão escritos no texto.",
+     "faz": "Teste a A",
+     "conta": "'Nova Délhi acusa o país vizinho de apoiar o grupo responsável pela ação'",
+     "onde": "Texto 3 · linhas 06 e 07",
+     "porque": "Nova Délhi é a Índia, e o país vizinho é o Paquistão. A acusação é apoiar o grupo do ataque: a A tem resposta.",
+     "tipo": "eliminar",
+     "notas": [
+      [
+       "Nova Délhi",
+       "capital da Índia; o texto usa o nome da capital para falar do governo indiano"
+      ]
+     ]
+    },
+    {
+     "faz": "Teste a B",
+     "conta": "'autodenominado “Resistência da Caxemira”'",
+     "onde": "Texto 3 · linha 08",
+     "porque": "O nome do grupo está escrito no texto: a B tem resposta.",
+     "tipo": "eliminar",
+     "notas": [
+      [
+       "autodenominado",
+       "que dá a si mesmo esse nome"
+      ]
+     ]
+    },
+    {
+     "faz": "Teste a D",
+     "conta": "'na Caxemira, região disputada por ambos os países'",
+     "onde": "Texto 3 · linhas 05 e 06",
+     "porque": "A região disputada é a Caxemira: a D tem resposta.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste a C",
-     "conta": "\"As tensões entre a Índia e o Paquistão se intensificaram desde a semana passada\"",
-     "porque": "\"Intensificaram\" diz que as tensões aumentaram, não quando começaram: elas já existiam antes.",
-     "tipo": "comparar"
+     "conta": "'As tensões entre a Índia e o Paquistão se intensificaram desde a semana passada'",
+     "onde": "Texto 3 · linhas 02 e 03",
+     "porque": "Intensificar é aumentar algo que já existia. O texto diz quando as tensões cresceram, não quando começaram.",
+     "tipo": "comparar",
+     "notas": [
+      [
+       "intensificar",
+       "tornar mais forte, aumentar"
+      ]
+     ]
     },
     {
      "faz": "Conclua",
-     "conta": "só a C fica sem resposta",
-     "porque": "O início das tensões não é informado.",
+     "conta": "C: 'Quando foi o início das tensões entre Índia e Paquistão?'",
+     "onde": "Alternativa C",
+     "porque": "A alternativa C pergunta pelo começo das tensões. O texto só informa que elas aumentaram na semana passada, depois do ataque. É a única pergunta sem resposta no texto. É a C.",
      "tipo": "concluir"
     }
    ],
@@ -1273,7 +1315,7 @@
    "armadilha": "Ligar \"idiossincrasia\" à espera do parágrafo seguinte, quando ela retoma a intolerância à guerra dita na mesma frase.",
    "checagem": "Basta o primeiro item para eliminar C e D (que começam com F) e o segundo para eliminar B (V – F...): sobra a A, que fecha com os dois F do fim.",
    "erradas": {
-    "B": "Marca F para \"Os pacifistas se revoltam contra a guerra\", que o texto afirma (\"nos rebelar contra ela\"), e V para o último item, que inverte a frase final.",
+    "B": "Marca F para \"Os pacifistas se revoltam contra a guerra\", que o texto afirma (\"nos rebelar contra ela\"), V para o terceiro item, que liga a idiossincrasia à espera das linhas 19 e 20, e V para o último, que inverte a frase final.",
     "C": "Marca F para o primeiro item, mas o texto diz que o intelecto \"está começando a governar a vida do instinto\".",
     "D": "Erra os quatro: nega os dois itens que o texto sustenta e aceita a troca de referente do terceiro e a inversão do quarto."
    },
@@ -1284,33 +1326,74 @@
    },
    "passos": [
     {
-     "faz": "Teste o primeiro item",
-     "conta": "\"o fortalecimento do intelecto, que está começando a governar a vida do instinto\"",
-     "porque": "O texto apresenta isso como característica da civilização: intelecto que passa a governar o instinto. Item verdadeiro.",
+     "faz": "Leia o comando: V ou F para cada inferência",
+     "conta": "'Assinale V (verdadeiro) ou F (falso) para as inferências feitas a partir de informações contidas no texto 2'",
+     "onde": "Comando",
+     "porque": "Cada item é uma conclusão tirada do texto. É V se uma linha do texto a sustenta; é F se liga uma palavra ao trecho errado ou diz o contrário do texto.",
+     "tipo": "localizar",
+     "notas": [
+      [
+       "inferência",
+       "conclusão tirada do que o texto diz"
+      ]
+     ]
+    },
+    {
+     "faz": "Julgue o 1º item",
+     "conta": "'o fortalecimento do intelecto, que está começando a governar a vida do instinto'",
+     "onde": "Texto 2 · linhas 03 e 04",
+     "porque": "Esse fortalecimento é uma das características da civilização. Intelecto que passa a governar o instinto é intelecto que se sobrepõe a ele. 1º item: V.",
+     "tipo": "localizar",
+     "notas": [
+      [
+       "intelecto",
+       "capacidade de pensar e raciocinar"
+      ],
+      [
+       "sobrepor-se",
+       "ficar por cima, dominar"
+      ]
+     ]
+    },
+    {
+     "faz": "Julgue o 2º item",
+     "conta": "'não podemos evitar de nos rebelar contra ela'",
+     "onde": "Texto 2 · linhas 09 e 10",
+     "porque": "\"Ela\" é a guerra, e quem fala se inclui entre os pacifistas na linha 12. Rebelar-se contra a guerra é revoltar-se contra ela; a linha 17 repete: \"nossa revolta\". 2º item: V.",
      "tipo": "localizar"
     },
     {
-     "faz": "Teste o segundo item",
-     "conta": "\"não podemos evitar de nos rebelar contra ela\" · \"Nós, os pacifistas, temos uma intolerância constitucional à guerra\"",
-     "porque": "Rebelar-se contra a guerra e ter intolerância a ela é revoltar-se. Item verdadeiro.",
-     "tipo": "localizar"
+     "faz": "Julgue o 3º item",
+     "conta": "'temos uma intolerância constitucional à guerra, digamos, uma idiossincrasia exacerbada no mais alto grau'",
+     "onde": "Texto 2 · linhas 12 a 14",
+     "porque": "\"Digamos\" apresenta a idiossincrasia como outro nome da intolerância à guerra, na mesma frase. A espera pelo resto da humanidade só aparece nas linhas 19 e 20, em outro parágrafo. 3º item: F.",
+     "tipo": "comparar",
+     "notas": [
+      [
+       "idiossincrasia",
+       "reação própria e muito forte de alguém; aqui, a aversão à guerra"
+      ],
+      [
+       "exacerbada",
+       "levada ao exagero"
+      ],
+      [
+       "constitucional",
+       "que faz parte do jeito de ser da pessoa"
+      ]
+     ]
     },
     {
-     "faz": "Teste o terceiro item",
-     "conta": "\"uma intolerância constitucional à guerra, digamos, uma idiossincrasia exacerbada no mais alto grau\"",
-     "porque": "A idiossincrasia é outro nome da intolerância à guerra; a espera pelo resto da humanidade só aparece no parágrafo seguinte. Item falso.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Teste o quarto item",
-     "conta": "\"tudo o que estimula o crescimento da civilização trabalha simultaneamente contra a guerra\"",
-     "porque": "O texto diz o oposto: o crescimento da civilização age contra a guerra. Item falso.",
+     "faz": "Julgue o 4º item",
+     "conta": "'tudo o que estimula o crescimento da civilização trabalha simultaneamente contra a guerra'",
+     "onde": "Texto 2 · linhas 29 e 30",
+     "porque": "O crescimento da civilização trabalha contra a guerra. O item diz que ele estimula a guerra: o contrário do texto. 4º item: F.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a sequência",
      "conta": "V – V – F – F",
-     "porque": "Só uma alternativa traz essa ordem.",
+     "porque": "A alternativa A traz V – V – F – F, a mesma ordem dos quatro itens julgados de cima para baixo. É a A.",
      "tipo": "concluir"
     }
    ],
