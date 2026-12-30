@@ -62,6 +62,18 @@ def test_passo_raso():
     assert 'passo-raso' not in tipos(res(passos=bom))
 
 
+def test_campo_oculto():
+    assert 'campo-oculto' in tipos(res(armadilha='A E é discutível (veja o alerta).'))
+    assert 'campo-oculto' not in tipos(res(armadilha='Confira a pista do limoneno.'))
+
+
+def test_valor_com_espaco_e_indice():
+    q = dict(Q, alts={'A': '5000', 'B': '2'})
+    assert 'alt-valor' not in tipos(res(erradas={'A': 'Dobra o valor: 2 500 × 2 = 5 000.'}), q)
+    q = dict(Q, alts={'A': 'C3H4O3', 'B': '2'})
+    assert 'alt-valor' not in tipos(res(erradas={'A': 'C₃H₄O₃ é a fórmula do ácido pirúvico.'}), q)
+
+
 if __name__ == '__main__':
     for n, f in list(globals().items()):
         if n.startswith('test_'):

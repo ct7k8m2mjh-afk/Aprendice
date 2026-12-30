@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 NUM = r'\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?'
 # ✓ e ✗ (U+2713, U+2717) marcam conta certa e errada no modelo aprovado pelo dono: não são emoji (SR-3, 02/12)
 EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-✒✔-✖✘-➿\U0001F000-\U0001F2FF]')
-OCULTO = re.compile(r'\b(ver|veja|vide|confira|consulte)\s+(o|a|no|na)?\s*(alerta|checagem|essencial|antes|pista)\b', re.I)
+OCULTO = re.compile(r'\b(ver|veja|vide|confira|consulte)\s+(o|a|no|na)?\s*(alerta|checagem|essencial|antes|pista)\b(?=\s*(?:[).;:,]|$|"))', re.I)
 
 
 ORDINAL = re.compile(r'\b\d{1,2}[oa]\s+(?:par[áa]grafo|estrofe|verso|quadrinho|per[íi]odo|texto|linha|lei|fase|etapa|guerra|rep[úu]blica|reinado)', re.I)
@@ -134,6 +134,8 @@ def confere_conta(linha):
 
 
 def valores(t):
+    # "5 000" é o mesmo valor que "5.000", e "C₃H₆O₃" traz os mesmos números que "C3H6O3"
+    t = re.sub(r'(?<=\d) (?=\d{3}(?!\d))', '', str(t or '')).translate(str.maketrans('₀₁₂₃₄₅₆₇₈₉', '0123456789'))
     return {num(x) for x in re.findall(NUM, str(t or '')) if num(x) is not None}
 
 
