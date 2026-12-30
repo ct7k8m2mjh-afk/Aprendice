@@ -20,14 +20,15 @@ import { ocupada, soltaVez, tomaVez } from './vez';
 import * as tempoMjs from './vivas/tempo.mjs';
 
 type Valores = Record<string, number>;
+interface Estado { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores }
 interface Linha { M: { ini: number; fim: number; fala: string }[]; dur: number }
-interface Cena { linha: Linha; desenho: (H: number, E?: Valores) => string; /** imagens da cena (figuras/ilustra.mjs) */ pecas?: string[] }
+interface Cena { linha: Linha; desenho: (H: number, E?: Valores) => string; /** imagens da cena (figuras/ilustra.mjs) */ pecas?: string[]; /** a frase escrita dentro do desenho, no lugar da linha do pé (figuras/nota.mjs) */ nota?: (H: number, e: Estado, estilo?: string) => string }
 const TP = tempoMjs as {
-  PASSO: number; estado: (L: Linha, t: number) => { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores };
+  PASSO: number; estado: (L: Linha, t: number) => Estado;
   volta: (L: Linha, t: number) => number; avanca: (L: Linha, t: number) => number; pronto: (L: Linha, k: number) => number;
   assenta: (L: Linha, t: number) => number; arrasta: (L: Linha, t: number, d: number) => number;
 };
-const CENAS = import.meta.glob(['./vivas/*.mjs', '!./vivas/{tempo,solido,ferramentas,M05.3-2}.mjs']) as Record<string, () => Promise<Cena>>;
+const CENAS = import.meta.glob(['./vivas/*.mjs', '!./vivas/{tempo,solido,ferramentas,ilustra,nota}.mjs']) as Record<string, () => Promise<Cena>>;
 const arquivo = (nome: string) => `./vivas/${nome}.mjs`;
 /** as imagens já abertas ficam aqui: o navegador não as solta, e cada quadro as pinta na hora */
 const ABERTAS = new Map<string, HTMLImageElement>();
@@ -37,6 +38,8 @@ const comImagens = (c: Cena): Cena | Promise<Cena> => (!c.pecas?.length ? c : Pr
   if (!i.src) i.src = u;
   return i.decode().then(() => { ABERTAS.set(u, i); });
 })).then(() => c));
+/** só em desenvolvimento: ?frase=lado|alto|papel mostra as três soluções para o dono escolher */
+const ESTILO = () => (import.meta.env.DEV ? /[?&]frase=(\w+)/.exec(location.hash)?.[1] : undefined);
 /** a linha da frase e dos botões, no pé da figura: uma pauta */
 export const PE_CENA = 30;
 export const temCena = (f: unknown): boolean => arquivo((f as FigPronta).cena || '') in CENAS;
@@ -58,7 +61,7 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
     if (!cena || !L || !g.current || !frase.current || !svg.current) return;
     r.t = Math.max(0, Math.min(L.dur, x));
     const e = TP.estado(L, r.t), p = frase.current;
-    g.current.innerHTML = cena.desenho(H, e.E);
+    g.current.innerHTML = cena.desenho(H, e.E) + (cena.nota ? cena.nota(H, e, ESTILO()) : '');
     if (e.k !== r.k || !p.children.length) {
       r.k = e.k; setK(e.k);
       p.innerHTML = e.pedacos.map((q) => `<span>${htmlFolha(q.t)}</span>`).join('');
@@ -173,7 +176,7 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
         <g ref={g} transform={`translate(${(W - LARGURA_PRONTA) / 2} 0)`} />
       </svg>
       <div className="fo-cena-pe" style={viva ? undefined : { visibility: 'hidden' }}>
-        <p ref={frase} aria-hidden="true" />
+        <p ref={frase} aria-hidden="true" style={cena?.nota ? { visibility: 'hidden' } : undefined} />
         {parado ? <>
           <button type="button" className="fo-cena-seta" onClick={() => { if (!primeiro) momento(-1); }} aria-disabled={primeiro} aria-label="Passo anterior" title="Passo anterior"><Icone nome="esquerda" tam={18} /></button>
           <button type="button" className="fo-cena-seta" onClick={() => { if (!ultimo) momento(1); }} aria-disabled={ultimo} aria-label="Próximo passo" title="Próximo passo"><Icone nome="direita" tam={18} /></button>

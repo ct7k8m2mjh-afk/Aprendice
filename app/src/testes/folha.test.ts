@@ -11,7 +11,6 @@ import type { Licao } from '../logica/revisaoLivro';
 import type { RevisaoGeral } from '../logica/revisaoGeral';
 import { FIGURAS_VIVAS, svgDaFigura } from '../ui/revisao-livro/folha/figura';
 import { htmlFolha } from '../ui/revisao-livro/folha/html';
-import { temViva } from '../ui/revisao-livro/folha/FiguraViva';
 import { temCena } from '../ui/revisao-livro/folha/FiguraCena';
 import { nomeCurto } from '../ui/revisao-livro/Topico';
 
@@ -57,11 +56,6 @@ describe('a figura que se mexe', () => {
   it('o desenho que a página toca (cenas, motores e peças) é o mesmo que fez a figura pronta', () => {
     for (const a of readdirSync(aqui)) expect(readFileSync(join(aqui, a), 'utf-8') === readFileSync(join(figs, a), 'utf-8'), `${a} mudou: rode node app/scripts/figuras_folha.mjs <ID>`).toBe(true);
   });
-  it('toda figura marcada como viva existe no tocador, e nenhuma do tocador ficou sem página', () => {
-    const marcadas = FOLHAS.map(([, f]) => (f.fig as { viva?: string }).viva).filter(Boolean);
-    expect(marcadas).toEqual(['vaso']);
-    expect(FOLHAS.filter(([, f]) => (f.fig as { viva?: string }).viva && !temViva(f.fig))).toEqual([]);
-  });
   it('toda cena de figuras/ está na página dela, com a cópia que o site toca e tudo o que ela importa', () => {
     const cenas = readdirSync(figs).filter((a) => a.endsWith('.mjs') && /^export const cena\b/m.test(readFileSync(join(figs, a), 'utf-8'))).map((a) => a.slice(0, -4)).sort();
     const nasPaginas = FOLHAS.filter(([, f]) => (f.fig as FigPronta).cena);
@@ -105,6 +99,8 @@ describe('texto com marcas', () => {
     expect(muda((x) => { x.cuidado = 'Veja <b>x</b>.'; })).toContain('HTML');
     expect(muda((x) => { x.exemplo.passos.forEach((p) => { p.conta = p.conta.replace(/\[r:/g, '[n:'); }); })).toContain('resposta');
     expect(muda((x) => { x.fig = { tipo: 'svg', desc: 'x', svgs: [{ alt: 300, svg: '<script>1</script>' }] }; })).toContain('não é de desenho');
+    expect(muda((x) => { x.fig = { tipo: 'svg', desc: 'x', svgs: [{ alt: 300, svg: '<image class="f-img" href="https://fora.com/x.webp" x="0"/>' }] }; })).toContain('não é de desenho');
+    expect(muda((x) => { x.fig = { tipo: 'svg', desc: 'x', svgs: [{ alt: 300, svg: '<image class="f-img" href="ilustracoes/cenas/vaso/agua.webp" x="0"/>' }] }; })).not.toContain('não é de desenho');
     expect(muda((x) => { x.fig = { tipo: 'svg', desc: 'x', svgs: [{ alt: 310, svg: '<path d=""/>' }] }; })).toContain('pauta');
   });
 });

@@ -26,7 +26,7 @@ export interface RegraFolha {
 /** figura desenhada pelo site a partir de poucos dados (folha/figura.ts) */
 export interface FigViva { tipo: string; ang?: number; [k: string]: unknown }
 /** figura pronta, em um ou mais tamanhos: entra a maior que couber na folha */
-export interface FigPronta { tipo: 'svg'; /** nome do desenho que a página toca ao abrir (folha/FiguraViva.tsx) */ viva?: string; /** a cena que a página toca: nome do arquivo em figuras/ e vivas/ (folha/FiguraCena.tsx) */ cena?: string; /** as frases da cena, na ordem, com os números no lugar */ falas?: string[]; desc: string; svgs: { alt: number; svg: string }[] }
+export interface FigPronta { tipo: 'svg'; /** a cena que a página toca: nome do arquivo em figuras/ e vivas/ (folha/FiguraCena.tsx) */ cena?: string; /** as frases da cena, na ordem, com os números no lugar */ falas?: string[]; desc: string; svgs: { alt: number; svg: string }[] }
 export type FigFolha = FigViva | FigPronta;
 export interface ExemploFolha { p: string; passos: { faz: string; conta: string }[] }
 export interface Folha {
@@ -187,8 +187,10 @@ export function validaFolha(x: unknown, onde = 'folha', figuras?: readonly strin
       if (!txtOk(p.cena) || !Array.isArray(p.falas) || p.falas.length < 4 || p.falas.length > 8 || !p.falas.every(txtOk)) er.push(`${onde}: cena sem nome ou sem as 4 a 8 frases`);
       else for (const x of p.falas) if (x.length > 38 || /\*\*|[{}]|\[(?:sen|cos):/.test(x)) er.push(`${onde}: frase da cena com mais de 38 letras ou com marca ("${x}")`);
     }
+    /* a peça ilustrada (figuras/ilustra.mjs) é a única imagem que entra: um arquivo de ilustracoes/cenas, com ou sem a janelinha do recorte */
+    const soDesenho = (x: string) => x.replace(/<image class="f-img" href="ilustracoes\/cenas\/[\w-]+\/[\w-]+\.webp" /g, '<rect ').replace(/<svg (?=[^>]*overflow="hidden")/g, '<g ').replace(/<\/svg>/g, '</g>');
     if (!Array.isArray(p.svgs) || !p.svgs.length || p.svgs.some((s) => !txtOk(s.svg) || !(s.alt > 0) || s.alt % 30)) er.push(`${onde}: figura com altura fora da pauta (múltiplo de 30) ou sem desenho`);
-    else if (p.svgs.some((s) => /<(?!\/?(?:g|path|line|circle|ellipse|rect|polygon|polyline|text|tspan)\b)|\son\w+=|href|style="[^"]*url/i.test(s.svg))) er.push(`${onde}: figura com peça que não é de desenho`);
+    else if (p.svgs.some((s) => /<(?!\/?(?:g|path|line|circle|ellipse|rect|polygon|polyline|text|tspan)\b)|\son\w+=|href|style="[^"]*url/i.test(soDesenho(s.svg)))) er.push(`${onde}: figura com peça que não é de desenho`);
   } else if (figuras && !figuras.includes(g.tipo)) er.push(`${onde}: figura "${g.tipo}" não existe`);
   if (f.porque && (!txtOk(f.porque.tit) || !Array.isArray(f.porque.txt) || !f.porque.txt.every(txtOk))) er.push(`${onde}: "porque" sem título ou sem frase`);
   if (f.tabela) confereTab(f.tabela, `${onde}, tabela`, er);

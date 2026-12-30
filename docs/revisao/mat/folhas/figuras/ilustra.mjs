@@ -20,7 +20,7 @@ export const ilustra = (nome, { x, y, w, h, px = 0.5, py = 0.5, gira = 0, sx = 1
   if (op <= 0.01 || b - a < 0.001 || d - c < 0.001 || !sx || !sy) return '';
   const img = (ix, iy) => `<image class="f-img" href="${arquivo(nome)}" x="${n2(ix)}" y="${n2(iy)}" width="${n2(w)}" height="${n2(h)}" preserveAspectRatio="none"/>`, X = -px * w, Y = -py * h;
   // o recorte é uma janelinha com a imagem atrás: sem `id`, para duas peças iguais na mesma página não se atrapalharem
-  const miolo = a === 0 && b === 1 && c === 0 && d === 1 ? img(X, Y) : `<svg x="${n2(X + a * w)}" y="${n2(Y + c * h)}" width="${n2((b - a) * w)}" height="${n2((d - c) * h)}" overflow="hidden">${img(-a * w, -c * h)}</svg>`;
+  const miolo = a === 0 && b === 1 && c === 0 && d === 1 ? img(X, Y) : `<svg x="${n2(X + a * w)}" y="${n2(Y + c * h)}" width="${n2((b - a) * w)}" height="${n2((d - c) * h)}" overflow="hidden" style="overflow:hidden">${img(-a * w, -c * h)}</svg>`;
   return `<g transform="translate(${n2(x)} ${n2(y)})${gira ? ` rotate(${n2(gira)})` : ''}${sx !== 1 || sy !== 1 ? ` scale(${n2(sx)} ${n2(sy)})` : ''}"${op < 0.999 ? ` style="opacity:${op.toFixed(2)}"` : ''}>${miolo}</g>`;
 };
 /** ENTRAR: a peça chega ao lugar dela vindo de (dx, dy) e fica nítida na primeira metade do caminho. p de 0 a 1 */
