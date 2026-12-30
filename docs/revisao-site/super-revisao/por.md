@@ -182,6 +182,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 
 - Pc219e9fe (PUC Minas Medicina 2024/1 q14, oficial C; SR-3, 30/12): dois de três professores às cegas marcaram D: a afirmativa I erra a época das epidemias (o texto diz 1850 e 1855).
 
+- P9e52cccb (PUC Minas Medicina 2027/1 q9, oficial C; SR-3, 30/12): enunciado com erro: a III põe o "assim" na segunda estrofe, e ele está na primeira; lida como está, só I e IV são corretas e não há essa alternativa.
+
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
 - Pa718264f (Cederj 2025.1 q1, A)
