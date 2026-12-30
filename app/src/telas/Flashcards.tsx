@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useNavigationType, useParams, useSearchParams } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 import { EH_PREVIA, useMateria } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
@@ -44,6 +44,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
   // a sessão é montada uma vez ao abrir: vencidos primeiro, depois novos. Ela fica guardada nesta visita (F5 volta ao
   // mesmo cartão, com as notas já dadas; revisão funcional de 15/12/2026); uma visita nova (Começar) monta outra
   const loc = useLocation();
+  const tipoNav = useNavigationType();
   const chaveSessao = `${m}|${loc.key}|${loc.search}`;
   const [salva] = useState(() => (sessao ? leSessaoFlash(chaveSessao) : null));
   const [fila] = useState<string[]>(() => (salva ? [...salva.fila] : []));
@@ -98,7 +99,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
     <div className={`conteudo m-${m}`}>
       <CabMateria m={m} nome={info.nome} titulo={false} />
       <FaixaTemas mc={mc} s={s} compacta />
-      <BaralhoMateria m={m} cartoes={ativos} flash={s.flash} temas={mc.conteudo.modulos} volta={voltaTxt(s)} ocultos={todos.filter((c) => s.flg[c.id]?.g === -1).length}
+      <BaralhoMateria m={m} cartoes={ativos} flash={s.flash} temas={mc.conteudo.modulos} voltando={tipoNav === 'POP' || !!(loc.state as { volta?: boolean } | null)?.volta} volta={voltaTxt(s)} ocultos={todos.filter((c) => s.flg[c.id]?.g === -1).length}
         aoComecar={(t, soVenc) => nav(`/m/${m}/flashcards/sessao?${new URLSearchParams({ baralho: '1', ...(t ? { mod: t } : {}), ...(soVenc ? { so: 'venc' } : {}) })}`)} />
     </div>
   );
@@ -185,7 +186,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
     if (itens.length) return (
       <div className={`questao-tela m-${m}`}>
         <div className="q-barra">
-          <button className="q-volta" onClick={() => nav(`/m/${m}/flashcards${filtroUrl ? `?${filtroUrl}` : ''}`)} aria-label="Sair da sessão" title="Sair da sessão"><Icone nome="esquerda" /><span>Voltar</span></button>
+          <button className="q-volta" onClick={() => nav(`/m/${m}/flashcards${filtroUrl ? `?${filtroUrl}` : ''}`, { state: { volta: true } })} aria-label="Sair da sessão" title="Sair da sessão"><Icone nome="esquerda" /><span>Voltar</span></button>
           <div className="q-barq">
             <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
             <span className="n">{info.nome}</span>
@@ -198,7 +199,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
         <div className="q-corpo">
           <FimRodada titulo="Sessão concluída" itens={itens}>
             <Link to={`/m/${m}`} className="btn">Ir para {info.nome}</Link>
-            <Link to={`/m/${m}/flashcards${filtroUrl ? `?${filtroUrl}` : ''}`} className="btn sec">Voltar aos flashcards</Link>
+            <Link to={`/m/${m}/flashcards${filtroUrl ? `?${filtroUrl}` : ''}`} state={{ volta: true }} className="btn sec">Voltar aos flashcards</Link>
           </FimRodada>
         </div>
       </div>
@@ -222,7 +223,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
   return (
     <div className={`questao-tela m-${m}`}>
       <div className="q-barra">
-        <button className="q-volta" onClick={() => nav(`/m/${m}/flashcards${filtroUrl ? `?${filtroUrl}` : ''}`)} aria-label="Sair da sessão" title="Sair da sessão"><Icone nome="esquerda" /><span>Voltar</span></button>
+        <button className="q-volta" onClick={() => nav(`/m/${m}/flashcards${filtroUrl ? `?${filtroUrl}` : ''}`, { state: { volta: true } })} aria-label="Sair da sessão" title="Sair da sessão"><Icone nome="esquerda" /><span>Voltar</span></button>
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
           <span className="n">{info.nome}</span>

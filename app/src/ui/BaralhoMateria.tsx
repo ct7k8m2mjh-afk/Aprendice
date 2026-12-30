@@ -33,7 +33,7 @@ function desenho(m: MateriaId, c?: Flashcard): string | null {
 }
 function Des({ m, c, cedo = false }: { m: MateriaId; c?: Flashcard; cedo?: boolean }) {
   const src = desenho(m, c);
-  return <span className="bar-des" aria-hidden>{src
+  return <span className={'bar-des' + (c?.img ? ' bar-fig' : '')} aria-hidden>{src
     ? <img src={src} alt="" decoding="async" loading={cedo ? 'eager' : 'lazy'} draggable={false} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
     : <Icone nome={`m_${m}` as NomeIcone} tam={48} />}</span>;
 }
@@ -73,19 +73,20 @@ function nomeInteiro(nome: string): ReactNode[] {
   return nome.replace(/ ([—–])/g, '\u00a0$1').split(/( )/).map((p, k) => (p.includes('-') ? <span key={k} className="bar-junto">{p}</span> : p));
 }
 
-/** de onde o aluno começou a sessão: ao voltar, o foco e a rolagem caem ali */
+/** de onde o aluno começou a sessão (o tema e a rolagem): ao voltar dela, a tela e o foco ficam ali; visita nova abre no alto */
 const CHAVE_VOLTA = 'ap-baralho-volta';
-function guardaVolta(m: MateriaId, mod: string) { try { sessionStorage.setItem(CHAVE_VOLTA, m + '|' + mod); } catch { /* sem armazenamento */ } }
-function pegaVolta(m: MateriaId): string | null {
-  try { const x = sessionStorage.getItem(CHAVE_VOLTA); return x && x.startsWith(m + '|') ? x.slice(m.length + 1) : null; } catch { return null; }
+function guardaVolta(m: MateriaId, mod: string) { try { sessionStorage.setItem(CHAVE_VOLTA, JSON.stringify({ m, mod, y: Math.round(scrollY) })); } catch { /* sem armazenamento */ } }
+function leVolta(m: MateriaId): { mod: string; y: number } | null {
+  try { const x = JSON.parse(sessionStorage.getItem(CHAVE_VOLTA) || 'null'); return x && x.m === m && typeof x.mod === 'string' ? { mod: x.mod, y: +x.y || 0 } : null; } catch { return null; }
 }
+function esqueceVolta() { try { sessionStorage.removeItem(CHAVE_VOLTA); } catch { /* sem armazenamento */ } }
 
 /** quantas cartas aparecem atrás da primeira no montinho do tema */
 const atras = (n: number) => (n <= 1 ? 0 : n <= 3 ? 1 : n <= 7 ? 2 : 3);
 
-export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, aoComecar }: {
+export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, voltando, aoComecar }: {
   m: MateriaId; /** os cartões que o aluno não tirou */ cartoes: Flashcard[]; flash: Record<string, FlashRec | undefined>; temas: Tema[];
-  /** "O próximo cartão que você já viu volta amanhã." */ volta: string; ocultos: number;
+  /** "O próximo cartão que você já viu volta amanhã." */ volta: string; ocultos: number; /** o aluno está saindo de uma sessão (Voltar da tela ou do navegador) */ voltando: boolean;
   /** começa a sessão (do tema, ou da matéria toda); soVenc: só os que estão para rever */ aoComecar: (mod: string, soVenc: boolean) => void;
 }) {
   const tudo = useMemo(() => resumoBaralho(cartoes, flash), [cartoes, flash]);
@@ -95,18 +96,20 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, aoCom
   const n = tudo.sessao, espera = tudo.venc || tudo.novos;
   const raiz = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const de = pegaVolta(m);
-    if (de == null) return;
+    const de = voltando ? leVolta(m) : null;
+    if (!de) { esqueceVolta(); return; }
     // depois de a tela se acomodar (gradeTexto.ts alinha os blocos no quadro seguinte)
     const t = setTimeout(() => {
-      try { sessionStorage.removeItem(CHAVE_VOLTA); } catch { /* sem armazenamento */ }
-      const b = raiz.current?.querySelector<HTMLButtonElement>(de ? `[data-mod="${CSS.escape(de)}"]` : '.bar-comecar');
-      if (!b) return;
-      if (de) b.scrollIntoView({ block: 'center', behavior: 'instant' });
-      b.focus({ preventScroll: true });
+      esqueceVolta();
+      window.scrollTo({ top: de.y, behavior: 'instant' });
+      const montes = [...(raiz.current?.querySelectorAll<HTMLButtonElement>('.bar-monte') || [])];
+      const k = montes.findIndex((x) => x.dataset.mod === de.mod);
+      // o tema que ficou em dia não recebe foco: vai para o próximo que tem cartão; sem nenhum, para o título
+      const alvo = de.mod ? [...montes.slice(k), ...montes.slice(0, Math.max(0, k))].find((x) => !x.disabled) : raiz.current?.querySelector<HTMLElement>('.bar-comecar');
+      (alvo || raiz.current?.querySelector<HTMLElement>('h1'))?.focus({ preventScroll: true });
     }, 80);
     return () => clearTimeout(t);
-  }, [m]);
+  }, [m]); // eslint-disable-line react-hooks/exhaustive-deps
   const comeca = (carta: HTMLElement | null, mod: string, soVenc: boolean) => { guardaVolta(m, mod); comecaCom(carta, () => aoComecar(mod, soVenc)); };
   const comecaTudo = () => { if (n) comeca(raiz.current?.querySelector<HTMLElement>('.bar-capa') || null, '', tudo.venc > 0); };
   return (
@@ -132,7 +135,7 @@ export function BaralhoMateria({ m, cartoes, flash, temas, volta, ocultos, aoCom
         <div className={'bar-capa' + (n ? ' bar-viva' : '')} onClick={comecaTudo}>
           <DesCapa m={m} c={tudo.primeiro} />
           <div className="bar-lado">
-            <h1 id="bar-tit">Flashcards</h1>
+            <h1 id="bar-tit" tabIndex={-1}>Flashcards</h1>
             {n ? (
               <p className="bar-num"><b className="num">{tudo.venc || tudo.novos}</b><span>{tudo.venc
                 ? <>{tudo.venc === 1 ? 'cartão' : 'cartões'} para<br />rever hoje</>
@@ -173,9 +176,9 @@ function Monte({ m, nome, mod, r, i, volta, aoComecar }: { m: MateriaId; nome: s
         {Array.from({ length: atras(r.total) }, (_, k) => <i key={k} className={`bar-tras bar-tras-${k + 1}`} />)}
         <span className="bar-carta"><Des m={m} c={r.primeiro} cedo={i < 8} /></span>
       </span>
+      <i className="bar-fios" aria-hidden><i style={{ width: `${(r.firmes / r.total) * 100}%` }} /></i>
       <b>{nomeInteiro(nome)}</b>
       <small className="num"><span className={r.sessao ? undefined : 'sr'}>{plural(r.total, 'cartão', 'cartões')}</span><span className="bar-est">{r.sessao ? null : <Icone nome="check" tam={14} />}{estado}</span><span className="sr">{r.firmes} na memória</span></small>
-      <i className="bar-fios" aria-hidden><i style={{ width: `${(r.firmes / r.total) * 100}%` }} /></i>
     </button>
   );
 }
