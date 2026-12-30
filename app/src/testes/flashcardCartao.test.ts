@@ -207,6 +207,10 @@ describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
     expect(el.querySelectorAll('.fcard-forca i').length).toBe(8);
     expect(el.querySelector('.fcard-caixa [role="status"]')?.textContent).toBe('Pista: a palavra tem 8 letras.');
     expect(document.activeElement).toBe(el.querySelector('.fcard-linha'));
+    // a forca completa: o que o aluno digita aparece em cima dos traços, uma letra em cada
+    const campo = el.querySelector<HTMLInputElement>('.fcard-linha')!;
+    act(() => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(campo, 'hemo'); campo.dispatchEvent(new Event('input', { bubbles: true })); });
+    expect([...el.querySelectorAll('.fcard-forca i')].map((i) => i.textContent || '_').join('')).toBe('hemo____');
     // movimento reduzido: sem a cena da lâmpada, os traços já prontos
     expect(el.querySelector('.fcard-cena')).toBeNull();
     expect(el.querySelector('.fcard-corr')).toBeNull();

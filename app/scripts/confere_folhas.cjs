@@ -57,7 +57,7 @@ function mede() {
         const r = await pg.evaluate(mede).catch((e) => ({ P: ['não abriu: ' + String(e).slice(0, 200)] }));
         if (r.P.length) ruins++;
         console.log(`${r.P.length ? 'RUIM' : 'ok  '} ${id}${p ? ' ' + p : ''} ${w}x${h} figura ${r.fig}px, sobra ${r.livre}px na esquerda${r.P.map((x) => '\n     - ' + x).join('')}`);
-        if (fotos) { fs.mkdirSync(fotos, { recursive: true }); await pg.screenshot({ path: path.join(fotos, `${id}${p ? '-' + p : ''}-${w}${tema === 'escuro' ? '-escuro' : ''}.png`) }); }
+        if (fotos) { fs.mkdirSync(fotos, { recursive: true }); await pg.screenshot({ path: path.join(fotos, `${id}${p ? '-' + p : ''}-${w}${h === 900 ? '' : 'x' + h}${tema === 'escuro' ? '-escuro' : ''}.png`) }); }
       }
     }
   }

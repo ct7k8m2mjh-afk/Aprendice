@@ -1,5 +1,5 @@
 import { texto, ret, circulo, areaLivre } from './ferramentas.mjs';
-export const desc = 'Três círculos: inglês, espanhol e francês. No centro 3. Nos pares 4, 3 e 2. Só em um: 10, 9 e 7. Fora dos círculos: 7.';
+export const desc = 'Três círculos: inglês, com 20, espanhol, com 18, e francês, com 15. No centro 3. Nos pares 4, 3 e 2. Só em um: 10, 9 e 7. Fora dos círculos: 12.';
 export const alturas = [390, 360, 330, 300, 270];
 export const desenho = (H) => {
   const t = 6, b = H - 10, n = (x) => x.toFixed(1), r = Math.min(103, (b - t - 34) / (2 + .62 * Math.sqrt(3))), l = r * .62, k = l * Math.sqrt(3), y1 = (t + b) / 2 - l * Math.sqrt(3) / 2, y2 = y1 + k, cx = 318, A = [cx - l, y1], B = [cx + l, y1], C = [cx, y2], z = Math.max(20, Math.min(27, r * .27));
@@ -17,6 +17,7 @@ export const desenho = (H) => {
   s += num(g[0], g[1], '3', 'fill:var(--lv-p-ink)');
   for (const [P, v] of [[A, '10'], [B, '9'], [C, '7']]) { const q = dir(P, 1.95); s += num(q[0], q[1], v, 'fill:var(--lv-p)'); }
   for (const [P, v] of [[C, '4'], [B, '3'], [A, '2']]) { const q = dir(P, -1.02); s += num(q[0], q[1], v, 'fill:var(--lv-cos)'); }
-  s += texto(A[0] - r - 10, y1 - r * .45, 'inglês', { c: 'm semh', a: 'end', solto: true }) + texto(B[0] + r + 10, y1 - r * .45, 'espanhol', { c: 'm semh', a: 'start', solto: true }) + texto(cx - r - 8, y2 + r * .55, 'francês', { c: 'm semh', a: 'end', solto: true });
-  return s + texto(568, y2 + r * .55, 'nenhum: 7', { c: 'm semh', a: 'end', solto: true });
+  const nx = r * .52 + 14, ny = y1 - r * .92 + 7;
+  s += texto(A[0] - nx, ny, 'inglês: 20', { c: 'm semh', a: 'end', solto: true }) + texto(B[0] + nx, ny, 'espanhol: 18', { c: 'm semh', a: 'start', solto: true }) + texto(cx - r - 8, y2 + r * .55, 'francês: 15', { c: 'm semh', a: 'end', solto: true });
+  return s + texto(568, y2 + r * .55, 'nenhum: 12', { c: 'm semh', a: 'end', solto: true });
 };

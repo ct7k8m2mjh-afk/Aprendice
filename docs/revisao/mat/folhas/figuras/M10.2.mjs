@@ -23,6 +23,6 @@ export const desenho = (H) => {
   return circulo(cx, cy, R) + area([A, B, C], 'f-q') + angulo(A, B, C, 50 * k, true) + angulo(B, A, C, 46 * k, false) + arco(C[0], C[1], 38 * k, da, db, 'f-c')
     + s2(O, Q, 'f-pj') + ponto(cx, cy, 'f-A', 4) + linha(A, B, 'f-r') + linha(B, C, 'f-sen') + linha(C, A, 'f-cos')
     + nome(A, B, C, 'A', 'm sen semh', 72 * k) + nome(B, A, C, 'B', 'm cos semh', 68 * k) + nome(C, A, B, 'C', 'm semh', 58 * k)
-    + texto(...lado(B, C, 24), 'a', { c: 'm sen', solto: true }) + texto(...lado(C, A, 26), 'b', { c: 'm cos', solto: true }) + texto(cx - R * .42, lado(A, B, 24)[1], 'c', { c: 'm', solto: true })
+    + texto(...lado(B, C, H < 270 ? 16 : 24), 'a', { c: 'm sen', solto: true }) + texto(...lado(C, A, 26), 'b', { c: 'm cos', solto: true }) + texto(cx - R * .42, lado(A, B, 24)[1], 'c', { c: 'm', solto: true })
     + texto(cx + R * .2 + 18, cy + R * .7, 'R', { c: 'm l', solto: true });
 };

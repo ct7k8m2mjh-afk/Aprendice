@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { useTodasMaterias } from '../dados/conteudo';
 import { MATERIAS, ORDEM_MENU, nomeMateria } from '../dados/materias';
@@ -11,6 +11,9 @@ import { IcTema } from '../ui/IconeTema';
 import { useRegiao } from '../ui/FiltroRegiao';
 import { deFiltro, filtraRegiao } from '../logica/regiao';
 import type { MateriaId } from '../dados/tipos';
+import { useGeral } from '../dados/revisao';
+import { agrupaPorCapitulo } from '../logica/revisaoGeral';
+import { achaTopicos, paradaDaPagina, rotaLivro, tokens } from '../logica/revisaoLivro';
 
 interface Resultado { grupo: string; titulo: string; det: string; ir: string; m?: MateriaId; ic?: string }
 
@@ -19,6 +22,9 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
   const rg = useRegiao();
   const provasCompletas = useIndiceProvas();
   const nav = useNavigate();
+  const naRevisao = useLocation().pathname === '/revisao';
+  const geral = useGeral('mat'); // o livro de revisão (só Matemática, por enquanto)
+  const caps = useMemo(() => (geral ? agrupaPorCapitulo(geral.topicos) : []), [geral]);
   const [t, setT] = useState('');
   const [sel, setSel] = useState(0);
   const inp = useRef<HTMLInputElement>(null);
@@ -67,8 +73,15 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
     const q = norm(t);
     if (!q) return indice.filter((x) => x.grupo === 'Matérias' || x.grupo === 'Temas').slice(0, 14);
     // singular e plural casam, e a ordem é por relevância com conteúdos e temas antes dos cartões (logica/busca.ts)
-    return ordenaBusca(indice, t);
-  }, [t, indice]);
+    const site = ordenaBusca(indice, t);
+    // as páginas do livro de revisão, com a mesma busca do livro (acha pelo assunto da página, não só pelo título)
+    const livro: Resultado[] = achaTopicos(caps, tokens(t)).sort((a, b) => b.peso - a.peso || a.ci - b.ci).slice(0, 3)
+      .map((x) => ({ grupo: 'Revisão', titulo: (x.pag > 0 && x.t.pags?.[x.pag]?.t) || x.t.titulo, det: `Livro de Matemática · ${x.c.capitulo}`, ir: rotaLivro('mat', x.t.id, paradaDaPagina(x.pag)), m: 'mat', ic: x.t.id.includes('.') ? x.t.id : x.t.id + '.' }));
+    if (naRevisao) return [...livro, ...site];
+    // nas outras telas, duas páginas logo depois do primeiro grupo: mais embaixo, a lista cheia as esconde
+    const i = site.findIndex((x) => x.grupo !== site[0].grupo);
+    return i < 0 ? [...site, ...livro.slice(0, 2)] : [...site.slice(0, i), ...livro.slice(0, 2), ...site.slice(i)];
+  }, [t, indice, caps, naRevisao]);
 
   useEffect(() => setSel(0), [t]);
   // com as setas, o item escolhido fica sempre à vista na lista (revisão funcional de 15/12/2026)

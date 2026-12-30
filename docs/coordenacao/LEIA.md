@@ -55,7 +55,9 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
 1. **Leia o que já se aprendeu**, na versão mais nova: `git fetch origin app-prototipo-completo && git show
    origin/app-prototipo-completo:docs/coordenacao/APRENDIZADOS.md` ("Como o dono decide", "Geral", "Falar com o dono" e a sua área).
 2. **Use a coisa como aluno:** abra a tela no ar (ou uma questão, um cartão do lote) e faça o que ele faria. Veja o que o dono já
-   respondeu sobre ela. Em trabalho visual, olhe 2 ou 3 referências boas, para reproduzir a ideia e nunca copiar (princípio 12).
+   respondeu sobre ela. Antes de fazer, busque referência nos conectores
+   (regra do dono, 29/12/2026, no `CLAUDE.md`): 21st para botão, componente, tela e comportamento; Nano Banana 2 para ilustração, traço
+   e textura; web para o jeito de ensinar. Reproduza a ideia, nunca copie (princípio 12), e diga na entrega qual ajudou.
 3. **Escreva 5 linhas na sua conversa e comece:**
    ```
    pedido: "<palavras do dono>" (cada verbo é uma entrega)
@@ -103,7 +105,10 @@ Rápido aqui é tirar espera e retrabalho, nunca conferência. Conserto de minut
   não passar `capabilities` (a página declara `db` e `assets`). Ela mostra só as 3 últimas da lista: **no máximo 3 propostas sem
   resposta ao mesmo tempo** (com 4, a mais antiga some para o dono). Página cheia: espere uma resposta ou combine com a coordenação.
   A página guarda no máximo 512 arquivos (chegou ao limite em 22/12/2026; tirei 140 imagens antigas sem proposta). Se a publicação falhar
-  com "manifest exceeds 512 entries", mande junto, com `null`, imagens que nenhuma proposta da lista usa mais.
+  com "manifest exceeds 512 entries", mande junto, com `null`, imagens que nenhuma proposta da lista usa mais. (Em 27/12/2026 estava em 511.)
+- **Teste cego antes de pôr na página (27/12/2026):** um agente que não fez o trabalho vê só o antes e o depois, sem texto, e diz o que mudou, o que
+  o aluno ganha e que defeito vê. O que ele não entender, conserte antes: em 27/12 ele achou 6 pontos que o autor não via. Fotos sem o mouse em cima
+  de nada; a miniatura da página corta em 16:10.
 
 ## 5. Publicar (passo a passo da coordenação)
 

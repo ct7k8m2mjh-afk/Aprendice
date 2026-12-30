@@ -68,23 +68,26 @@ export const cone = (x, y, rx, h, { cor = 'f-tri', base = '', c = 'f-r' } = {}) 
 export const esfera = (x, y, R, { cor = 'f-tri', roda: r = true } = {}) => (cor ? areaLivre(`M${n1(x - R)} ${n1(y)}a${n1(R)} ${n1(R)} 0 1 1 ${n1(2 * R)} 0a${n1(R)} ${n1(R)} 0 1 1 ${n1(-2 * R)} 0Z`, cor) : '') + (r ? roda(x, y, R) : '') + circulo(x, y, R);
 
 /* ---------------------------------------------------------------- a figura desta página */
-export const desc = 'Prisma de base triangular com lados 3, 4 e 5 e altura 6. Ao lado, o mesmo prisma aberto: um retângulo com as três faces laterais e, presas nele, as duas bases iguais.';
+export const desc = 'Prisma de base triangular com lados 3, 4 e 5 e altura 6, cortado em 6 camadas de 1 centímetro; cada camada tem 6 centímetros cúbicos. Ao lado, o mesmo prisma aberto: um retângulo com as três faces laterais e, presas nele, as duas bases iguais.';
 export const alturas = [330, 270];
 export const desenho = (H) => {
   const g = H >= 330, u = 20, s = g ? 36 : 33, yb = g ? 295 : 265, P = cav(g ? 106 : 104, yb, s);
   const b = [[0, 0], [2.4, 3.2], [-2.4, 1.8]], h = 6, V = [...b.map(([x, y]) => [x, y, 0]), ...b.map(([x, y]) => [x, y, h])];
   const pr = poliedro(P, V, [[0, 1, 2], [3, 4, 5], [0, 1, 4, 3], [1, 2, 5, 4], [2, 0, 3, 5]], { cor: 'f-q' }), p = pr.p;
-  let o = pr.fundo + area([p[0], p[1], p[2]], 'f-tc') + area([p[3], p[4], p[5]], 'f-tc') + pr.tras + pr.frente;
+  // as 6 camadas de 1 cm: a de baixo pintada, com o volume dela (base de 6 cm², 1 cm de altura)
+  const volta = (z) => [P(b[2][0], b[2][1], z), P(b[0][0], b[0][1], z), P(b[1][0], b[1][1], z)], camada = [...volta(0), ...volta(1).reverse()];
+  let o = pr.fundo + area([p[3], p[4], p[5]], 'f-tc') + area(camada, 'f-b2').replace('/>', ' style="opacity:.34"/>') + pr.tras + [1, 2, 3, 4, 5].map((z) => lin(volta(z)).replace('fill:none', 'fill:none;stroke-width:1.3')).join('') + pr.frente;
   o += reto3(P, [0, 0, h], [.6, .8, 0], [-.6 * 4 / 3, .6, 0], .5);
   const m1 = meio(p[0], p[1]), m2 = meio(p[0], p[2]);
   o += texto(m1[0] + 14, m1[1] + 26, '4', { solto: true }) + texto(m2[0] - 12, m2[1] + 24, '3', { solto: true }) + texto(p[4][0] + 12, yb - 118, 'h = 6', { a: 'start', c: 'm' });
+  o += texto(p[1][0] + 12, yb - 28, '1 camada:', { a: 'start', c: 'cos' }) + texto(p[1][0] + 12, yb + 2, '6 cm³', { a: 'start', c: 'cos' });
   o += texto(p[3][0] - 14, Math.min(p[4][1], p[5][1]) - 10, 'base', { c: 'm cos', solto: true });
   // aberto: 3 | 4 | 5, com as bases presas no lado 4
   const x0 = 344, x1 = x0 + 3 * u, x2 = x0 + 7 * u, x3 = x0 + 12 * u, ya = g ? 115 : 85, yc = ya + 6 * u;
   o += area([[x0, ya], [x3, ya], [x3, yc], [x0, yc]], 'f-tri') + area([[x1, ya], [x2, ya], [x1, ya - 3 * u]], 'f-tc') + area([[x1, yc], [x2, yc], [x1, yc + 3 * u]], 'f-tc');
   o += lin([[x0, ya], [x3, ya], [x3, yc], [x0, yc]], 'f-r', true) + seg(x1, ya, x1, yc) + seg(x2, ya, x2, yc) + lin([[x1, ya], [x1, ya - 3 * u], [x2, ya]]) + lin([[x1, yc], [x1, yc + 3 * u], [x2, yc]]);
   const T = (x, y, q, c) => texto(x, y, q, { c });
-  o += T(x0 + 30, yc - 2, '3', 'semh') + T(x1 + 40, yc - 2, '4', 'semh') + T(x2 + 50, yc - 2, '5', 'semh') + T(x0 + 30, ya + 58, 'lado', 'p semh') + T(x1 + 40, ya + 58, 'lado', 'p semh') + T(x2 + 50, ya + 58, 'lado', 'p semh') + T(x3 + 14, ya + 58, '6', '');
+  o += [[x0 + 30, '3'], [x1 + 40, '4'], [x2 + 50, '5']].map(([x, q]) => texto(x, yc - 9, q, { c: 'semh', solto: true })).join('') + T(x0 + 30, ya + 58, 'lado', 'p semh') + T(x1 + 40, ya + 58, 'lado', 'p semh') + T(x2 + 50, ya + 58, 'lado', 'p semh') + T(x3 + 14, ya + 58, '6', '');
   o += texto(x1 + 62, ya - 32, 'base', { c: 'm cos', a: 'start' }) + texto(x1 + 62, yc + 58, 'base', { c: 'm cos', a: 'start' });
   return o;
 };

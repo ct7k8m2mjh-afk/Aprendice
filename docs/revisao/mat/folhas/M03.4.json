@@ -7,7 +7,7 @@
     "São os **juros sobre juros**: todo mês, a taxa vale sobre o valor que já tem os juros dos meses anteriores."
    ],
    "regra": {
-    "conta": "M = C · $(1 + i)^{t}$",
+    "conta": "M = [sen:C] · $(1 + i)^{t}$",
     "nota": "M é o montante, o valor final; C é o capital, o valor do começo; i é a taxa em decimal; t é o tempo, na mesma unidade da taxa."
    },
    "exemplo": {
@@ -15,29 +15,25 @@
     "passos": [
      {
       "faz": "Ponha na fórmula, com a taxa em decimal.",
-      "conta": "M = 1 000 · $(1 + 0,10)^{3}$"
+      "conta": "M = [sen:1 000] · $(1 + 0,10)^{3}$"
      },
      {
-      "faz": "Some primeiro. Depois, faça a potência: [n:1,10 · 1,10 · 1,10.]",
-      "conta": "$(1,10)^{3}$ = 1,331"
+      "faz": "Some primeiro. Depois, faça a potência.",
+      "conta": "$(1,10)^{3}$ =\n1,10 · 1,10 · 1,10 = 1,331"
      },
      {
       "faz": "Multiplique pelo capital.",
-      "conta": "M = 1 000 · 1,331\n= [r:1 331 reais]"
+      "conta": "M = [sen:1 000] · 1,331\n= [r:1 331 reais]"
      }
     ]
    },
    "mais": [
     {
-     "tit": "Quando a potência é grande",
-     "txt": "A questão dá o valor pronto. A 1% ao mês por 12 meses, [n:$(1,01)^{12}$ ≈ 1,1268]: são 12,68%, e não 12%."
-    },
-    {
      "tit": "Taxa ao ano e só 6 meses",
      "txt": "6 meses são meio ano: [n:t = $\\frac{1}{2}$]. Expoente $\\frac{1}{2}$ é raiz quadrada: a 44% ao ano, [n:$\\sqrt{1,44}$ = 1,20], ou 20%."
     }
    ],
-   "cuidado": "Nos compostos, não divida a taxa: 44% ao ano não são 22% em 6 meses.",
+   "cuidado": "Não some nem divida a taxa: 1% ao mês são 12,68% ao ano, porque [n:$(1,01)^{12}$ ≈ 1,1268], valor que a questão dá.",
    "fig": {
     "tipo": "svg",
     "desc": "Cem reais a 10 por cento ao mês em juros compostos: 100, 110, 121, 133,10 e 146,41. Os juros de cada mês são maiores que os do mês anterior.",
@@ -63,6 +59,12 @@
       "svg": "<line class=\"f-ax\" x1=\"114\" y1=\"175\" x2=\"580\" y2=\"175\"/><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.6\" x=\"126\" y=\"86.2\" width=\"66\" height=\"88.8\" rx=\"3\"/><text class=\"f-t t-semh t-p\" x=\"159\" y=\"135\" text-anchor=\"middle\">100</text><text class=\"f-t t-m\" x=\"159\" y=\"76.2\" text-anchor=\"middle\">100</text><text class=\"f-t\" x=\"159\" y=\"203\" text-anchor=\"middle\">0</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.6\" x=\"220\" y=\"86.2\" width=\"66\" height=\"88.8\" rx=\"3\"/><text class=\"f-t t-semh t-p\" x=\"253\" y=\"135\" text-anchor=\"middle\">100</text><rect class=\"f-b2\" style=\"stroke:var(--lv-cos);stroke-width:1.6\" x=\"220\" y=\"77.3\" width=\"66\" height=\"8.9\" rx=\"3\"/><text class=\"f-t t-m\" x=\"253\" y=\"67.3\" text-anchor=\"middle\">110</text><text class=\"f-t\" x=\"253\" y=\"203\" text-anchor=\"middle\">1</text><text class=\"f-t t-m t-cos\" x=\"253\" y=\"233\" text-anchor=\"middle\">+10</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.6\" x=\"314\" y=\"86.2\" width=\"66\" height=\"88.8\" rx=\"3\"/><text class=\"f-t t-semh t-p\" x=\"347\" y=\"135\" text-anchor=\"middle\">100</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.6\" x=\"314\" y=\"77.3\" width=\"66\" height=\"8.9\" rx=\"3\"/><rect class=\"f-b2\" style=\"stroke:var(--lv-cos);stroke-width:1.6\" x=\"314\" y=\"67.6\" width=\"66\" height=\"9.8\" rx=\"3\"/><text class=\"f-t t-m\" x=\"347\" y=\"57.6\" text-anchor=\"middle\">121</text><text class=\"f-t\" x=\"347\" y=\"203\" text-anchor=\"middle\">2</text><text class=\"f-t t-m t-cos\" x=\"347\" y=\"233\" text-anchor=\"middle\">+11</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.6\" x=\"408\" y=\"86.2\" width=\"66\" height=\"88.8\" rx=\"3\"/><text class=\"f-t t-semh t-p\" x=\"441\" y=\"135\" text-anchor=\"middle\">100</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.6\" x=\"408\" y=\"77.3\" width=\"66\" height=\"8.9\" rx=\"3\"/><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.6\" x=\"408\" y=\"67.6\" width=\"66\" height=\"9.8\" rx=\"3\"/><rect class=\"f-b2\" style=\"stroke:var(--lv-cos);stroke-width:1.6\" x=\"408\" y=\"56.8\" width=\"66\" height=\"10.7\" rx=\"3\"/><text class=\"f-t t-m\" x=\"441\" y=\"46.8\" text-anchor=\"middle\">133,10</text><text class=\"f-t\" x=\"441\" y=\"203\" text-anchor=\"middle\">3</text><text class=\"f-t t-m t-cos\" x=\"441\" y=\"233\" text-anchor=\"middle\">+12,10</text><rect class=\"f-tri\" style=\"stroke:var(--lv-p);stroke-width:1.6\" x=\"502\" y=\"86.2\" width=\"66\" height=\"88.8\" rx=\"3\"/><text class=\"f-t t-semh t-p\" x=\"535\" y=\"135\" text-anchor=\"middle\">100</text><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.6\" x=\"502\" y=\"77.3\" width=\"66\" height=\"8.9\" rx=\"3\"/><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.6\" x=\"502\" y=\"67.6\" width=\"66\" height=\"9.8\" rx=\"3\"/><rect class=\"f-tc\" style=\"stroke:var(--lv-cos);stroke-width:1.6\" x=\"502\" y=\"56.8\" width=\"66\" height=\"10.7\" rx=\"3\"/><rect class=\"f-b2\" style=\"stroke:var(--lv-cos);stroke-width:1.6\" x=\"502\" y=\"45.0\" width=\"66\" height=\"11.8\" rx=\"3\"/><text class=\"f-t t-m\" x=\"535\" y=\"35\" text-anchor=\"middle\">146,41</text><text class=\"f-t\" x=\"535\" y=\"203\" text-anchor=\"middle\">4</text><text class=\"f-t t-m t-cos\" x=\"535\" y=\"233\" text-anchor=\"middle\">+13,31</text><text class=\"f-t t-l\" x=\"102\" y=\"203\" text-anchor=\"end\">mês</text><text class=\"f-t t-cos\" x=\"102\" y=\"233\" text-anchor=\"end\">juros</text>"
      }
     ]
+   },
+   "porque": {
+    "tit": "Por que elevar a t",
+    "txt": [
+     "Cada mês multiplica por [n:1 + i], t vezes ao todo. Quem paga 50 dos 110 do mês 1 deve 60, e o mês 2 dá [n:60 · 1,10 = 66]."
+    ]
    }
   },
   {
@@ -74,8 +76,8 @@
     "tabela": {
      "cab": [
       "",
-      "simples",
-      "compostos"
+      "[sen:simples]",
+      "[cos:compostos]"
      ],
      "lin": [
       [
@@ -94,6 +96,11 @@
        "multiplica pelo mesmo fator"
       ],
       [
+       "Progressão",
+       "aritmética (PA)",
+       "geométrica (PG)"
+      ],
+      [
        "Gráfico",
        "reta",
        "curva exponencial"
@@ -103,30 +110,30 @@
     }
    },
    "exemplo": {
-    "p": "1 000 reais, 2 anos, 10% ao ano: quanto a mais rendem os compostos?",
+    "p": "1 000 reais por 2 anos a 10% ao ano: quanto a mais dão os compostos?",
     "passos": [
      {
-      "faz": "Simples: [n:M = C · (1 + i · t).] Antes, 0,10 · 2 = 0,20.",
-      "conta": "1 000 · (1 + 0,20) = 1 200"
+      "faz": "[sen:Simples]: 2 anos de 10% somam 20%.",
+      "conta": "1 000 · (1 + 0,20) = [sen:1 200]"
      },
      {
-      "faz": "Compostos: M = C · $(1 + i)^{t}$.",
-      "conta": "1 000 · $(1,10)^{2}$ = 1 210"
+      "faz": "[cos:Compostos]: um fator por ano.",
+      "conta": "1 000 · $(1,10)^{2}$ = [cos:1 210]"
      },
      {
       "faz": "Tire um do outro.",
-      "conta": "1 210 − 1 200 = [r:10 reais]"
+      "conta": "[cos:1 210] − [sen:1 200] = [r:10 reais]"
      }
     ]
    },
    "mais": [
     {
-     "tit": "O nome de cada sequência",
-     "txt": "Somar o mesmo valor é **progressão aritmética** (PA). Multiplicar pelo mesmo fator é **progressão geométrica** (PG)."
+     "tit": "Comparar duas taxas",
+     "txt": "Ponha no mesmo tempo. Em 1 ano há 2 semestres: 10% por semestre, nos compostos, são [n:$(1,10)^{2}$ = 1,21], ou 21% ao ano."
     },
     {
-     "tit": "Comparar duas taxas",
-     "txt": "Use o mesmo tempo: nos compostos, 10% por semestre são [n:$(1,10)^{2}$ = 1,21] em 1 ano, ou 21%."
+     "tit": "Quando falta o tempo",
+     "txt": "Ele está no expoente: ache com logaritmo. Para dobrar a 4% ao mês, [n:$(1,04)^{t}$ = 2], e [n:t = $\\frac{log 2}{log 1,04}$] (veja “Mudança de base”)."
     }
    ],
    "cuidado": "Leia qual é o tipo. “Juros sobre juros” e “capitalização composta” pedem a conta dos compostos.",
@@ -161,27 +168,27 @@
    "titulo": "À vista ou a prazo",
    "ideia": [
     "Dinheiro rende. Por isso, 605 reais daqui a 1 mês valem menos que 605 reais hoje.",
-    "Leve cada parcela para a data de hoje e só então compare. É o **valor presente**."
+    "Para comparar, ache o **valor presente** de cada parcela: quanto ela vale hoje."
    ],
    "regra": {
-    "conta": "valor hoje = $\\frac{parcela}{(1 + i)^{t}}$",
+    "conta": "[sen:valor hoje] = $\\frac{parcela}{(1 + i)^{t}}$",
     "alta": true,
-    "nota": "i é a taxa em decimal e t é quanto tempo falta para pagar a parcela, na mesma unidade da taxa."
+    "nota": "i é a taxa em decimal e t é quanto tempo falta para pagar a parcela, na mesma unidade da taxa. A **entrada**, paga hoje, não se divide."
    },
    "exemplo": {
     "p": "Um celular custa 1 100 reais à vista ou 2 parcelas de 605, daqui a 1 e a 2 meses. Seu dinheiro rende 10% ao mês. O que sai mais barato?",
     "passos": [
      {
       "faz": "Leve a 1.ª parcela para hoje: falta 1 mês.",
-      "conta": "$\\frac{605}{1,10}$ = 550"
+      "conta": "$\\frac{605}{1,10}$ = [sen:550]"
      },
      {
       "faz": "Leve a 2.ª parcela: faltam 2 meses.",
-      "conta": "$\\frac{605}{(1,10)^{2}}$ = $\\frac{605}{1,21}$ = 500"
+      "conta": "$\\frac{605}{(1,10)^{2}}$ = $\\frac{605}{1,21}$ = [sen:500]"
      },
      {
       "faz": "Some: é o preço a prazo, em dinheiro de hoje.",
-      "conta": "550 + 500 = 1 050 reais"
+      "conta": "[sen:550] + [sen:500] = 1 050 reais"
      },
      {
       "faz": "Compare com 1 100 à vista.",
@@ -191,8 +198,8 @@
    },
    "mais": [
     {
-     "tit": "Para conferir",
-     "txt": "Guarde 1 050 reais. Em 1 mês, são 1 155: pague 605 e sobram 550. No mês seguinte, os 550 viram 605 e pagam a 2.ª."
+     "tit": "Os juros escondidos nas parcelas",
+     "txt": "900 reais à vista, ou 500 hoje e 500 em 1 mês. Pagando 500 hoje, você fica devendo [n:900 − 500 = 400]. Devolve 500: são 100 de juros, e [n:$\\frac{100}{400}$ = 25% ao mês]."
     }
    ],
    "cuidado": "Não compare só a soma das parcelas. Aqui, [n:605 + 605 = 1 210] parece mais caro, e não é.",

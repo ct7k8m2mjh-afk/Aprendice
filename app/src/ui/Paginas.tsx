@@ -41,6 +41,14 @@ export function reparte(pecas: Peca[], alt: Map<string, number>, H: number): num
   return pags.length ? pags : [[]];
 }
 
+/** Bolinhas à vista: com mais de 5 partes, só 5 em volta da parte atual. Todas não cabem entre "Anterior" e "Próxima questão"
+ *  no painel mais estreito (1345 a 1366 px, menu aberto): elas entravam por cima dos botões. Devolve a primeira e a última. */
+export const BOLINHAS = 5;
+export function janela(total: number, atual: number): [number, number] {
+  const ini = Math.max(0, Math.min(atual - (BOLINHAS >> 1), total - BOLINHAS));
+  return [ini, Math.min(total, ini + BOLINHAS) - 1];
+}
+
 export function Paginas({ pecas, fim, inicio, chave }: { pecas: Peca[]; fim: ReactNode;
   /** botão à esquerda na última parte quando só há uma (questão anterior) */ inicio?: ReactNode;
   /** muda a cada questão: volta à primeira parte */ chave: string }) {
@@ -76,6 +84,7 @@ export function Paginas({ pecas, fim, inicio, chave }: { pecas: Peca[]; fim: Rea
   const vai = (k: number) => { setPag(k); const lc = corpo.current?.closest('.q-lado-corpo'); if (lc) { lc.scrollTop = 0; lc.scrollLeft = 0; } corpo.current?.querySelector<HTMLElement>('.pg-pagina')?.scrollTo?.({ top: 0 }); };
   // ao trocar de questão, `pags` ainda é o da questão anterior até o próximo cálculo: ignora índices que não existem mais
   const daPagina = pags ? (pags[atual] || []).map((i) => pecas[i]).filter(Boolean) : [];
+  const [de, ate] = janela(total, atual);
   const soCheia = daPagina.length === 1 && daPagina[0].cheia;
 
   return (
@@ -96,10 +105,12 @@ export function Paginas({ pecas, fim, inicio, chave }: { pecas: Peca[]; fim: Rea
           ? <button type="button" className="btn sec" onClick={() => vai(atual - 1)}><Icone nome="esquerda" /> Anterior</button>
           : inicio ?? <span />}
         {total > 1 ? (
-          <span className="pg-pontos" aria-live="polite">
-            <span className="sr">Parte {atual + 1} de {total}</span>
-            {Array.from({ length: total }, (_, k) => (
-              <button key={k} type="button" className={'pg-ponto' + (k === atual ? ' atual' : '')} onClick={() => vai(k)}
+          <span className="pg-pontos">
+            {/* só este texto é anunciado: as bolinhas entram e saem da fila, e o leitor de tela leria o nome delas */}
+            <span className="sr" aria-live="polite">Parte {atual + 1} de {total}</span>
+            {Array.from({ length: ate - de + 1 }, (_, i) => de + i).map((k) => (
+              // a bolinha menor na ponta avisa que há mais partes daquele lado
+              <button key={k} type="button" className={'pg-ponto' + (k === atual ? ' atual' : (k === de && de > 0) || (k === ate && ate < total - 1) ? ' ponta' : '')} onClick={() => vai(k)}
                 aria-label={`Parte ${k + 1} de ${total}`} aria-current={k === atual ? 'step' : undefined} />
             ))}
           </span>

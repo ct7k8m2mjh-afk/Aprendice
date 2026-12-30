@@ -2,7 +2,7 @@ import { texto, seg, areaLivre } from './ferramentas.mjs';
 export const desc = 'Duas contas feitas com figuras. Em cima, um quadrado menos um quarto de círculo dá a parte pintada no canto. Embaixo, um retângulo mais um semicírculo dá uma janela em arco.';
 export const alturas = [390, 360, 330, 300];
 export const desenho = (H) => {
-  const L = Math.min(H / 2 - 62, 136), [a, b, c] = [58, 320 - L / 2, 582 - L], y0 = 10 + L, z0 = y0 + Math.round((H - y0) / 30) * 30 - 30, base = (y) => 23 + 30 * Math.ceil((y + 18 - 23) / 30);
+  const L = Math.min(H / 2 - 62, 136), [a, b, c] = [58, 320 - L / 2, 582 - L], y0 = 10 + L, z0 = y0 + Math.floor((H - y0) / 30) * 30 - 30, base = (y) => 23 + 30 * Math.ceil((y + 18 - 23) / 30);
   const cam = (d, cl) => (cl ? areaLivre(d, cl) : '') + `<path class="f-r" style="fill:none" d="${d}"/>`, sin = (x, y, s) => texto(x, y + 9, s, { c: 'm', solto: true });
   const y1 = y0 - L, r = L / 2, zm = z0 - r, m1 = (a + L + b) / 2, m2 = (b + L + c) / 2;
   const tira = cam(`M${a} ${y0}V${y1}H${a + L}V${y0}Z`, 'f-tri') + `<path class="f-pj" style="fill:none" d="M${b} ${y1}H${b + L}V${y0}"/>` + cam(`M${b} ${y1}A${L} ${L} 0 0 1 ${b + L} ${y0}H${b}Z`, 'f-tc')

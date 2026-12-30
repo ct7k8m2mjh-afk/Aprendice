@@ -2,7 +2,7 @@
 import { texto, seg, areaLivre, reto, ponto, circulo } from './ferramentas.mjs';
 import { roda, rodaCheia, EL } from './M11.1.mjs';
 export const desc = 'Esfera de raio R igual a 5 cortada por um plano a uma distância d igual a 3 do centro. O corte é um círculo de raio r igual a 4. Os três formam um triângulo retângulo. A parte de cima, a calota, tem altura h igual a 2.';
-export const alturas = [360, 330, 300, 270];
+export const alturas = [420, 390, 360, 330, 300, 270];
 export const desenho = (H) => {
   const s = (H - 40) / 10, R = 5 * s, cx = 262, cy = 22 + R, yc = cy - 3 * s, r = 4 * s, ry = r * EL, a = (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`; let o = '';
   o += areaLivre(`M${a(cx - R, cy)}a${R} ${R} 0 1 1 ${2 * R} 0a${R} ${R} 0 1 1 ${-2 * R} 0Z`, 'f-q') + areaLivre(`M${a(cx - r, yc)}A${R} ${R} 0 0 1 ${a(cx + r, yc)}A${r} ${ry} 0 0 1 ${a(cx - r, yc)}Z`, 'f-tc') + rodaCheia(cx, yc, r, 'f-tri');

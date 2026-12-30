@@ -3,7 +3,7 @@ export const desc = 'Barra de 1 200 reais cortada em 10 partes iguais de 120: 2 
 export const alturas = [360, 330, 300, 270, 240];
 const chave = (x1, x2, y, s) => { const m = (x1 + x2) / 2; return caminho(`M${x1} ${y}v${8 * s}H${m - 8}l8 ${8 * s}l8 ${-8 * s}H${x2}v${-8 * s}`, 'f-ax'); };
 export const desenho = (H) => {
-  const cw = 55, x0 = 45, y = H >= 330 ? 115 : H >= 300 ? 85 : 85, h = H >= 330 ? 60 : 45, x = (k) => x0 + k * cw, fim = y + h;
+  const cw = 55, x0 = 45, y = H >= 330 ? 115 : H >= 300 ? 85 : 85, h = H >= 360 ? 90 : H >= 330 ? 60 : 45, x = (k) => x0 + k * cw, fim = y + h;
   const g = [[0, 2, 'f-tri', '--lv-p', 'p', '240'], [2, 5, 'f-tc', '--lv-cos', 'cos', '360'], [5, 10, 'f-b0', '--tinta', '', '600']];
   let o = '';
   for (const [a, b, tom, cor, c, v] of g) {

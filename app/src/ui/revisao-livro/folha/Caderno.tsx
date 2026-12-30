@@ -9,6 +9,9 @@ import { podeGirar, svgDaFigura, alturaDaFigura, descricaoDaFigura, medidasDoCic
 import type { ExemploFolha, FigFolha, FigViva } from '../../../logica/folha';
 import { reduz } from '../comum';
 import { htmlFolha } from './html';
+import { abreTocador, temMovimento, type EstadoToca, type Tocador } from './assistir';
+import { FiguraViva, temViva } from './FiguraViva';
+import { Icone } from '../../Icone';
 
 /** nomes de classe da folha: todos levam o prefixo fo- */
 export const kf = (...n: (string | false | null | undefined)[]): string => n.filter(Boolean).map((x) => (x as string).split(' ').filter(Boolean).map((y) => 'fo-' + y).join(' ')).join(' ');
@@ -65,6 +68,16 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
       h.style.fontSize = '';
       const cabe = h.clientWidth, tem = h.scrollWidth;
       if (tem > cabe) h.style.fontSize = Math.max(24, Math.floor(36 * cabe / tem * 2) / 2) + 'px';
+    });
+    // a regra em tabela é a maior conta da folha (dono, 28/12/2026); a letra só diminui quando a linha não cabe
+    raiz.current?.querySelectorAll<HTMLElement>('.fo-regra.fo-quadro').forEach((q) => {
+      const t = q.querySelector('table'); if (!t) return;
+      // linha de uma pauta: até 30, para as contas de linhas seguidas não se tocarem; linha alta (fração): até 33
+      const txt = q.classList.contains('fo-txt'), poe = (px: number, alta: number, min: boolean) => { q.style.setProperty('--rg', px + 'px'); q.style.setProperty('--rga', alta + 'px'); q.classList.toggle('fo-rg-min', min); };
+      const minimo = () => poe(txt ? 19 : 26, 31, true); minimo();
+      const alt = t.offsetHeight, cabe = () => { t.style.width = 'auto'; const ok = t.offsetWidth <= q.clientWidth && t.offsetHeight <= alt; t.style.width = ''; return ok; };
+      for (let d = 0; d < (txt ? 2 : 4); d++) { poe(txt ? 21 - d : 30 - d, Math.max(31, 33 - d), false); if (cabe()) return; }
+      minimo();
     });
   });
   const ys = [100, Hf / 2, Hf - 100];
@@ -133,7 +146,8 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
   const P = gira && t ? (() => { const { cx, cy, Rr } = medidasDoCiclo(f as FigViva, t.W, t.H), a = ang * Math.PI / 180; return { x: cx + Rr * Math.cos(a), y: cy - Rr * Math.sin(a) }; })() : null;
   return (
     <div className={kf('figura', c)} ref={ref} style={t ? { height: t.H } : { height: 90 }}>
-      {t && (
+      {t && temViva(f) && <FiguraViva nome={(f as { viva: string }).viva} desc={descricaoDaFigura(f)} W={t.W} H={t.H} />}
+      {t && !temViva(f) && (
         <svg ref={svg} className={gira ? 'fo-gira' : undefined} width={t.W} height={t.H} viewBox={`0 0 ${t.W} ${t.H}`} role={gira ? 'group' : 'img'} aria-label={descricaoDaFigura(f)}
           onPointerDown={gira ? (e) => { e.currentTarget.setPointerCapture(e.pointerId); vira(e); } : undefined} onPointerMove={gira ? (e) => { if (e.buttons) vira(e); } : undefined}>
           <g dangerouslySetInnerHTML={{ __html: svgDaFigura(f, t.W, t.H, gira ? ang : undefined) }} />
@@ -145,22 +159,64 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
   );
 }
 
-/** O exemplo: a pergunta e os passos numerados; à esquerda o que fazer, à direita a conta. Cada passo ocupa pautas inteiras. */
+/** O exemplo: a pergunta e os passos numerados; à esquerda o que fazer, à direita a conta. Cada passo ocupa pautas inteiras.
+ *  "Assistir" (no título da parte) mostra os números andando de uma linha para a outra: um passo por vez, no ritmo do aluno
+ *  ("Próximo"), com a solução inteira na tela. O número do passo também é botão: toca aquele passo de novo. O botão só existe
+ *  onde a conta tem o que mostrar (temMovimento). */
 export function Exemplo({ e, toks, M }: { e: ExemploFolha; toks?: string[]; M: Mesa }) {
-  const ref = useRef<HTMLOListElement>(null);
+  const ref = useRef<HTMLOListElement>(null), cx = useRef<HTMLDivElement>(null), tit = useRef<HTMLDivElement>(null), toc = useRef<Tocador | null>(null);
+  const [st, setSt] = useState<EstadoToca | null>(null), n = e.passos.length, [move, setMove] = useState(false), vivo = move && !reduz();
+  const para = () => {
+    // o botão que o aluno apertou some: o foco do teclado vai para "Assistir"
+    const foca = !!tit.current?.contains(document.activeElement);
+    toc.current?.para(); toc.current = null; setSt(null);
+    if (foca) requestAnimationFrame(() => tit.current?.querySelector<HTMLElement>('.fo-toc-bt')?.focus({ preventScroll: true }));
+  };
   useLayoutEffect(() => {
-    // a pergunta ocupa meia pauta em cima, meia embaixo e um número inteiro de linhas no meio
     const q = ref.current?.previousElementSibling as HTMLElement | null;
     if (q) { q.style.height = ''; q.style.height = Math.max(1, Math.round((q.offsetHeight - 15) / 30 + .3)) * 30 + 15 + 'px'; }
     ref.current?.querySelectorAll('li').forEach((l) => {
       const alt = Math.max((l.children[1] as HTMLElement).offsetHeight, (l.children[2] as HTMLElement).offsetHeight);
       l.style.height = alt > 62 ? Math.ceil(alt / 30) * 30 + 'px' : '';
     });
+    setMove(temMovimento([...ref.current!.children].map((l) => l.children[2] as HTMLElement), e.passos));
+    return () => { toc.current?.para(); toc.current = null; setSt(null); };
   }, [e, M]);
+  const vai = (k: number) => { if (!cx.current || !vivo) return; toc.current ||= abreTocador(cx.current, e.passos, setSt); toc.current.vai(Math.max(0, Math.min(n - 1, k))); };
+  const k = st ? st.k : -1, fim = k >= n, ativo = !!st && !fim;
+  const ant = () => vai(fim ? n - 1 : k - 1), prox = () => vai(k + 1);
+  const ac = useRef({ ant, prox, para }); ac.current = { ant, prox, para };
+  useEffect(() => {
+    if (!st) return;
+    const f = (ev: KeyboardEvent) => {
+      const a = ev.target as HTMLElement | null;
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || (a && (/^(INPUT|TEXTAREA)$/.test(a.tagName) || a.getAttribute('role') === 'slider'))) return;
+      const dentro = !!a && (!!tit.current?.contains(a) || !!cx.current?.contains(a));
+      if (ev.key === 'Escape' && ativo) { ev.preventDefault(); ac.current.para(); }
+      // no primeiro passo, ← não faz nada: a seta só volta a virar a página do livro quando o exemplo acaba
+      else if (ev.key === 'ArrowLeft' && (ativo || (dentro && fim))) { ev.preventDefault(); if (fim || k > 0) ac.current.ant(); }
+      // no último passo, → e espaço esperam o exemplo acabar: só depois a seta volta a virar a página do livro
+      else if (ev.key === 'ArrowRight' && ativo) { ev.preventDefault(); if (k < n - 1) ac.current.prox(); }
+      else if (ev.key === ' ' && ativo && a?.tagName !== 'BUTTON' && a?.tagName !== 'A') { ev.preventDefault(); if (k < n - 1) ac.current.prox(); }
+    };
+    const mq = matchMedia('(prefers-reduced-motion: reduce)'), menos = () => { if (mq.matches) ac.current.para(); };
+    addEventListener('keydown', f, true); mq.addEventListener('change', menos);
+    return () => { removeEventListener('keydown', f, true); mq.removeEventListener('change', menos); };
+  }, [st, n, k, ativo, fim]);
   return (
-    <div className="fo-ex">
-      <T tag="div" c="q" t={e.p} toks={toks} />
-      <ol ref={ref}>{e.passos.map((p, i) => <li key={i}><i>{i + 1}</i><T t={p.faz} toks={toks} /><T tag="div" c="conta" t={p.conta} mao /></li>)}</ol>
-    </div>
+    <>
+      <div className="fo-ex-t" ref={tit}><h2>Exemplo</h2>
+        {vivo && <div className="fo-toc" role="toolbar" aria-label="Controles do exemplo">
+          {ativo && <button type="button" className="fo-toc-tudo" onClick={para} title="Mostrar tudo (Esc)">Mostrar tudo</button>}
+          {st && <button type="button" className="fo-toc-ic" onClick={() => { if (k > 0) ant(); }} aria-disabled={k <= 0} aria-label="Passo anterior" title="Passo anterior (←)"><Icone nome="esquerda" tam={18} /></button>}
+          <button type="button" className="fo-toc-bt" onClick={() => { if (!st || fim) vai(0); else if (k < n - 1) prox(); }} aria-disabled={ativo && k === n - 1} title={ativo ? 'Próximo passo (→)' : undefined}>
+            {ativo ? <>Próximo<Icone nome="direita" tam={17} /></> : <><Icone nome="play" tam={14} />{fim ? 'De novo' : 'Assistir'}</>}</button>
+        </div>}
+      </div>
+      <div className="fo-ex" ref={cx}>
+        <T tag="div" c="q" t={e.p} toks={toks} />
+        <ol ref={ref}>{e.passos.map((p, i) => <li key={i}>{vivo ? <button type="button" className="fo-num" tabIndex={st ? 0 : -1} onClick={() => vai(i)} aria-label={`Ver o passo ${i + 1}`} title="Ver este passo"><b>{i + 1}</b><Icone nome="play" tam={11} /></button> : <i>{i + 1}</i>}<T t={p.faz} toks={toks} /><T tag="div" c="conta" t={p.conta} mao /></li>)}</ol>
+      </div>
+    </>
   );
 }

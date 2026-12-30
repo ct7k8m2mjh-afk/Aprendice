@@ -348,6 +348,9 @@ def cmd_final(lote):
     for k in conf.values():
         if k.get('fora_das_correcoes') and k.get('como_deve_ficar') and k['id'] in lote_ent:
             e = lote_ent[k['id']]
+            if not re.match(r'^[A-Za-z_]+(\.[A-Za-z0-9_]+)*$', k['campo']):  # "dados (transcrição…)" não é campo da resolução
+                print('FORA DAS CORREÇÕES sem campo da resolução (não aplicado):', k['id'], k['campo'])
+                continue
             pai, ch = caminho(res_atual(e), k['campo'])
             c = {'id': k['id'], 'fonte': e['fonte'], 'campo': k['campo'], 'novo': k['como_deve_ficar'],
                  'motivo': k.get('problema', ''), 'papel': 'professor-novo'}

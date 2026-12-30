@@ -4,23 +4,22 @@
   {
    "titulo": "Fatorial e número binomial",
    "ideia": [
-    "**Fatorial** (n!) é o número vezes todos os menores que ele, até o 1: [n:4! = 4 · 3 · 2 · 1 = 24].",
+    "**Fatorial** (n!) é o número vezes todos os menores que ele, [n:até o 1]: [n:4! = 4 · 3 · 2 · 1 = 24].",
     "O **número binomial** conta de quantos jeitos se escolhem k coisas entre n."
    ],
    "regra": {
     "conta": "[b:n;k] = $\\frac{n!}{k! · (n − k)!}$",
     "alta": true,
-    "nota": "[n:0! = 1] e [n:1! = 1]. O k vai de 0 até n."
+    "nota": "Leia “n sobre k”. [n:0! = 1] e [n:1! = 1]. O k vai de 0 até n."
    },
    "porque": {
     "tit": "Quando dois binomiais são iguais",
     "txt": [
      "Com o mesmo n: ou os de baixo são iguais, ou eles somam n (são **complementares**: escolher 3 de 8 é deixar 5 fora)."
-    ],
-    "conta": "[b:n;k] = [b:n;p] se k = p ou k + p = n"
+    ]
    },
    "exemplo": {
-    "p": "O binomial de 8 sobre x é igual ao de 8 sobre 3. Quanto vale x?",
+    "p": "Os binomiais 8 sobre x e 8 sobre 3 são iguais. Ache x.",
     "passos": [
      {
       "faz": "Primeiro caso: os de baixo são iguais.",
@@ -28,19 +27,21 @@
      },
      {
       "faz": "Segundo caso: os de baixo somam 8.",
-      "conta": "x + 3 = 8"
-     },
-     {
-      "faz": "Passe o 3 para o outro lado.",
-      "conta": "x = 8 − 3 = [r:5]"
-     },
-     {
-      "faz": "Confira: nos dois a conta é a mesma.",
-      "conta": "[b:8;5] = $\\frac{8!}{5! · 3!}$ = [b:8;3] = 56"
+      "conta": "x + 3 = 8\nx = 8 − 3 = [r:5]"
      }
     ]
    },
-   "cuidado": "0! é 1, e não 0. Por isso escolher 0 coisas, ou todas as n, dá 1 jeito só.",
+   "mais": [
+    {
+     "tit": "Fatorial com letra",
+     "txt": "Abra o maior até o menor e corte: [n:$\\frac{n!}{(n − 2)!}$ = n · (n − 1)]."
+    },
+    {
+     "tit": "Caminhos na malha",
+     "txt": "Andar 4 quadras para a direita e 3 para cima são 7 passos. Escolha quais 3 sobem: [n:$C_{7,3}$ = 35] caminhos."
+    }
+   ],
+   "cuidado": "0! é 1, e não 0: escolher 0 coisas dá 1 jeito só.",
    "fig": {
     "tipo": "svg",
     "desc": "O 8! em cima e o 3! vezes 5! embaixo. O 5 · 4 · 3 · 2 · 1 aparece nos dois e se corta. Sobra 8 · 7 · 6 sobre 3 · 2 · 1, que dá 56.",
@@ -70,7 +71,7 @@
     "tabela": {
      "lin": [
       [
-       "Stifel",
+       "[cos:Stifel]",
        "[b:n;k] + [b:n;k + 1] = [b:n + 1;k + 1]"
       ],
       [
@@ -96,7 +97,7 @@
       "conta": "[b:10;4] = $\\frac{7}{4}$ · 120 = [r:210]"
      },
      {
-      "faz": "Stifel: some os dois vizinhos da linha 10.",
+      "faz": "[cos:Stifel]: some os dois vizinhos da linha 10.",
       "conta": "[b:11;4] = 120 + 210 = [r:330]"
      }
     ]
@@ -107,7 +108,7 @@
      "txt": "Some uma coluna desde o começo dela: o total fica uma linha abaixo do último e uma coluna à direita. Numa diagonal que começa na coluna 0, ele fica logo abaixo do último: [n:1 + 4 + 10 = 15]."
     }
    ],
-   "cuidado": "A 1.ª linha é a linha 0. A linha 4 é 1, 4, 6, 4, 1, e a soma dela é $2^{4}$ = 16.",
+   "cuidado": "A primeira linha é a linha 0. A linha 4 é 1, 4, 6, 4, 1, e a soma dela é $2^{4}$ = 16.",
    "fig": {
     "tipo": "svg",
     "desc": "Triângulo de Pascal da linha 0 à linha 6. Na linha 5, o 1 e o 5 somam o 6 logo abaixo do 5. Na coluna 2, 1 + 3 + 6 + 10 dá o 20 da linha 6, coluna 3.",
@@ -137,7 +138,7 @@
     "Abrir $(a + b)^{n}$ é pegar a ou b em cada um dos n parênteses e multiplicar. Juntando os iguais, ficam [n:n + 1] termos."
    ],
    "regra": {
-    "conta": "$T_{p+1}$ = [b:n;p] · $a^{n−p}$ · $b^{p}$",
+    "conta": "$T_{p+1}$ = [b:n;p] · [sen:$a^{n−p}$] · [cos:$b^{p}$]",
     "alta": true,
     "nota": "T é o termo procurado; p é o expoente do b e vai de 0 até n."
    },
@@ -146,15 +147,15 @@
     "passos": [
      {
       "faz": "Escreva o termo geral. Lembre que $\\frac{1}{x}$ = $x^{−1}$.",
-      "conta": "[b:6;p] · $(x^{2})^{6−p}$ · $(x^{−1})^{p}$"
+      "conta": "[b:6;p] · [sen:$(x^{2})^{6−p}$] · [cos:$(x^{−1})^{p}$]"
      },
      {
-      "faz": "Junte os expoentes do x: [n:2 · (6 − p) − p].",
-      "conta": "expoente = 12 − 3p"
+      "faz": "Junte os expoentes do x.",
+      "conta": "2 · (6 − p) − p\n= 12 − 2p − p = 12 − 3p"
      },
      {
       "faz": "Sem x, o expoente é 0.",
-      "conta": "12 − 3p = 0, então p = 4"
+      "conta": "12 − 3p = 0\n3p = 12, então p = 4"
      },
      {
       "faz": "Calcule o binomial.",
@@ -165,7 +166,11 @@
    "mais": [
     {
      "tit": "Soma dos coeficientes",
-     "txt": "Troque cada letra por 1. Em $(3x − 1)^{5}$: [n:$(3 − 1)^{5}$ = $2^{5}$ = 32]."
+     "txt": "**Coeficiente** é o número na frente das letras. Para somar todos, troque cada letra por 1: $(3x − 1)^{5}$ dá [n:$(3 − 1)^{5}$ = $2^{5}$ = 32]."
+    },
+    {
+     "tit": "Com sinal de menos",
+     "txt": "Em $(x − 2)^{5}$, o b é −2, com o sinal: [n:$(−2)^{3}$ = −8] e [n:$(−2)^{4}$ = 16]."
     }
    ],
    "cuidado": "O termo de ordem p + 1 usa p, e não p + 1. No 4.º termo, [n:p = 3].",
@@ -175,15 +180,15 @@
     "svgs": [
      {
       "alt": 390,
-      "svg": "<text class=\"f-t t-m\" x=\"150\" y=\"23\" text-anchor=\"middle\">(a + b)</text><text class=\"f-t t-m\" x=\"270\" y=\"23\" text-anchor=\"middle\">(a + b)</text><text class=\"f-t t-m\" x=\"390\" y=\"23\" text-anchor=\"middle\">(a + b)</text><rect class=\"f-b1\" x=\"115\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"74\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"210\" y=\"73\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"235\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"74\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"330\" y=\"73\" text-anchor=\"middle\">·</text><rect class=\"f-b2\" x=\"355\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"74\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"452\" y=\"73\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"73\" text-anchor=\"start\">a²b</text><rect class=\"f-b1\" x=\"115\" y=\"113\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"142\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"210\" y=\"141\" text-anchor=\"middle\">·</text><rect class=\"f-b2\" x=\"235\" y=\"113\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"142\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"330\" y=\"141\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"355\" y=\"113\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"142\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"452\" y=\"141\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"141\" text-anchor=\"start\">a²b</text><rect class=\"f-b2\" x=\"115\" y=\"181\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"210\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"210\" y=\"209\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"235\" y=\"181\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"210\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"330\" y=\"209\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"355\" y=\"181\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"210\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"452\" y=\"209\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"209\" text-anchor=\"start\">a²b</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"323\" text-anchor=\"middle\">um b só: 3 jeitos, 3a²b</text><text class=\"f-t t-m\" x=\"320\" y=\"383\" text-anchor=\"middle\">(a + b)³ = a³ + 3a²b + 3ab² + b³</text><text class=\"f-t t-l\" x=\"320\" y=\"353\" text-anchor=\"middle\">todos os termos juntos:</text>"
+      "svg": "<text class=\"f-t t-m\" x=\"150\" y=\"23\" text-anchor=\"middle\">(a + b)</text><text class=\"f-t t-m\" x=\"270\" y=\"23\" text-anchor=\"middle\">(a + b)</text><text class=\"f-t t-m\" x=\"390\" y=\"23\" text-anchor=\"middle\">(a + b)</text><rect class=\"f-b1\" x=\"115\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"74\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"210\" y=\"73\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"235\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"74\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"330\" y=\"73\" text-anchor=\"middle\">·</text><rect class=\"f-b2\" x=\"355\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"74\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"452\" y=\"73\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"73\" text-anchor=\"start\">a²b</text><rect class=\"f-b1\" x=\"115\" y=\"113\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"142\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"210\" y=\"141\" text-anchor=\"middle\">·</text><rect class=\"f-b2\" x=\"235\" y=\"113\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"142\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"330\" y=\"141\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"355\" y=\"113\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"142\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"452\" y=\"141\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"141\" text-anchor=\"start\">a²b</text><rect class=\"f-b2\" x=\"115\" y=\"181\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"210\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"210\" y=\"209\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"235\" y=\"181\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"210\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"330\" y=\"209\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"355\" y=\"181\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"210\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"452\" y=\"209\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"209\" text-anchor=\"start\">a²b</text><text class=\"f-t t-m\" x=\"320\" y=\"323\" text-anchor=\"middle\"><tspan style=\"fill:var(--lv-cos)\">um b só</tspan>: 3 jeitos, 3a²b</text><text class=\"f-t t-m\" x=\"320\" y=\"383\" text-anchor=\"middle\">(a + b)³ = a³ + 3a²b + 3ab² + b³</text><text class=\"f-t t-l\" x=\"320\" y=\"353\" text-anchor=\"middle\">todos os termos juntos:</text>"
      },
      {
       "alt": 330,
-      "svg": "<text class=\"f-t t-m\" x=\"150\" y=\"23\" text-anchor=\"middle\">(a + b)</text><text class=\"f-t t-m\" x=\"270\" y=\"23\" text-anchor=\"middle\">(a + b)</text><text class=\"f-t t-m\" x=\"390\" y=\"23\" text-anchor=\"middle\">(a + b)</text><rect class=\"f-b1\" x=\"115\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"74\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"210\" y=\"73\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"235\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"74\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"330\" y=\"73\" text-anchor=\"middle\">·</text><rect class=\"f-b2\" x=\"355\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"74\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"452\" y=\"73\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"73\" text-anchor=\"start\">a²b</text><rect class=\"f-b1\" x=\"115\" y=\"101\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"130\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"210\" y=\"129\" text-anchor=\"middle\">·</text><rect class=\"f-b2\" x=\"235\" y=\"101\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"130\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"330\" y=\"129\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"355\" y=\"101\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"130\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"452\" y=\"129\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"129\" text-anchor=\"start\">a²b</text><rect class=\"f-b2\" x=\"115\" y=\"157\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"186\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"210\" y=\"185\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"235\" y=\"157\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"186\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"330\" y=\"185\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"355\" y=\"157\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"186\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"452\" y=\"185\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"185\" text-anchor=\"start\">a²b</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"263\" text-anchor=\"middle\">um b só: 3 jeitos, 3a²b</text><text class=\"f-t t-m\" x=\"320\" y=\"323\" text-anchor=\"middle\">(a + b)³ = a³ + 3a²b + 3ab² + b³</text><text class=\"f-t t-l\" x=\"320\" y=\"293\" text-anchor=\"middle\">todos os termos juntos:</text>"
+      "svg": "<text class=\"f-t t-m\" x=\"150\" y=\"23\" text-anchor=\"middle\">(a + b)</text><text class=\"f-t t-m\" x=\"270\" y=\"23\" text-anchor=\"middle\">(a + b)</text><text class=\"f-t t-m\" x=\"390\" y=\"23\" text-anchor=\"middle\">(a + b)</text><rect class=\"f-b1\" x=\"115\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"74\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"210\" y=\"73\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"235\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"74\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"330\" y=\"73\" text-anchor=\"middle\">·</text><rect class=\"f-b2\" x=\"355\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"74\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"452\" y=\"73\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"73\" text-anchor=\"start\">a²b</text><rect class=\"f-b1\" x=\"115\" y=\"101\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"130\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"210\" y=\"129\" text-anchor=\"middle\">·</text><rect class=\"f-b2\" x=\"235\" y=\"101\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"130\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"330\" y=\"129\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"355\" y=\"101\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"130\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"452\" y=\"129\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"129\" text-anchor=\"start\">a²b</text><rect class=\"f-b2\" x=\"115\" y=\"157\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"186\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"210\" y=\"185\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"235\" y=\"157\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"186\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"330\" y=\"185\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"355\" y=\"157\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"186\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"452\" y=\"185\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"185\" text-anchor=\"start\">a²b</text><text class=\"f-t t-m\" x=\"320\" y=\"263\" text-anchor=\"middle\"><tspan style=\"fill:var(--lv-cos)\">um b só</tspan>: 3 jeitos, 3a²b</text><text class=\"f-t t-m\" x=\"320\" y=\"323\" text-anchor=\"middle\">(a + b)³ = a³ + 3a²b + 3ab² + b³</text><text class=\"f-t t-l\" x=\"320\" y=\"293\" text-anchor=\"middle\">todos os termos juntos:</text>"
      },
      {
       "alt": 300,
-      "svg": "<text class=\"f-t t-m\" x=\"150\" y=\"23\" text-anchor=\"middle\">(a + b)</text><text class=\"f-t t-m\" x=\"270\" y=\"23\" text-anchor=\"middle\">(a + b)</text><text class=\"f-t t-m\" x=\"390\" y=\"23\" text-anchor=\"middle\">(a + b)</text><rect class=\"f-b1\" x=\"115\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"74\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"210\" y=\"73\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"235\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"74\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"330\" y=\"73\" text-anchor=\"middle\">·</text><rect class=\"f-b2\" x=\"355\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"74\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"452\" y=\"73\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"73\" text-anchor=\"start\">a²b</text><rect class=\"f-b1\" x=\"115\" y=\"95\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"124\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"210\" y=\"123\" text-anchor=\"middle\">·</text><rect class=\"f-b2\" x=\"235\" y=\"95\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"124\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"330\" y=\"123\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"355\" y=\"95\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"124\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"452\" y=\"123\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"123\" text-anchor=\"start\">a²b</text><rect class=\"f-b2\" x=\"115\" y=\"145\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"174\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"210\" y=\"173\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"235\" y=\"145\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"174\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"330\" y=\"173\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"355\" y=\"145\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"174\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"452\" y=\"173\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"173\" text-anchor=\"start\">a²b</text><text class=\"f-t t-m t-p\" x=\"320\" y=\"233\" text-anchor=\"middle\">um b só: 3 jeitos, 3a²b</text><text class=\"f-t t-m\" x=\"320\" y=\"293\" text-anchor=\"middle\">(a + b)³ = a³ + 3a²b + 3ab² + b³</text><text class=\"f-t t-l\" x=\"320\" y=\"263\" text-anchor=\"middle\">todos os termos juntos:</text>"
+      "svg": "<text class=\"f-t t-m\" x=\"150\" y=\"23\" text-anchor=\"middle\">(a + b)</text><text class=\"f-t t-m\" x=\"270\" y=\"23\" text-anchor=\"middle\">(a + b)</text><text class=\"f-t t-m\" x=\"390\" y=\"23\" text-anchor=\"middle\">(a + b)</text><rect class=\"f-b1\" x=\"115\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"74\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"210\" y=\"73\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"235\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"74\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"330\" y=\"73\" text-anchor=\"middle\">·</text><rect class=\"f-b2\" x=\"355\" y=\"45\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"74\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"452\" y=\"73\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"73\" text-anchor=\"start\">a²b</text><rect class=\"f-b1\" x=\"115\" y=\"95\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"124\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"210\" y=\"123\" text-anchor=\"middle\">·</text><rect class=\"f-b2\" x=\"235\" y=\"95\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"124\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"330\" y=\"123\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"355\" y=\"95\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"124\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"452\" y=\"123\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"123\" text-anchor=\"start\">a²b</text><rect class=\"f-b2\" x=\"115\" y=\"145\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"150\" y=\"174\" text-anchor=\"middle\">b</text><text class=\"f-t t-m\" x=\"210\" y=\"173\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"235\" y=\"145\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"270\" y=\"174\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"330\" y=\"173\" text-anchor=\"middle\">·</text><rect class=\"f-b1\" x=\"355\" y=\"145\" width=\"70\" height=\"42\" rx=\"8\"/><text class=\"f-t t-m t-semh\" style=\"font-size:25px;fill:var(--folha)\" x=\"390\" y=\"174\" text-anchor=\"middle\">a</text><text class=\"f-t t-m\" x=\"452\" y=\"173\" text-anchor=\"middle\">=</text><text class=\"f-t t-m\" x=\"474\" y=\"173\" text-anchor=\"start\">a²b</text><text class=\"f-t t-m\" x=\"320\" y=\"233\" text-anchor=\"middle\"><tspan style=\"fill:var(--lv-cos)\">um b só</tspan>: 3 jeitos, 3a²b</text><text class=\"f-t t-m\" x=\"320\" y=\"293\" text-anchor=\"middle\">(a + b)³ = a³ + 3a²b + 3ab² + b³</text><text class=\"f-t t-l\" x=\"320\" y=\"263\" text-anchor=\"middle\">todos os termos juntos:</text>"
      }
     ]
    }

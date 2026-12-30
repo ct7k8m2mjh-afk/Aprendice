@@ -8,5 +8,5 @@ export const desenho = (H) => {
   return area(V) + areaLivre(f + 'Z', 'f-b2') + seg(...E, E[0] + 96, E[1], 'f-pj') + V.map((p, i) => seg(...p, ...V[(i + 1) % 6])).join('') + [2, 3, 4].map((i) => seg(...V[0], ...V[i], 'f-arco')).join('') + ponto(...V[0], 'f-P', 7)
     + T.map((t, i) => { const c = cen(...t.map((j) => V[j])), k = [1.02, 1.12, 1.12, 1.02][i]; return texto(V[0][0] + (c[0] - V[0][0]) * k, V[0][1] + (c[1] - V[0][1]) * k + 7, i + 1, { c: 'm semh', solto: true }); }).join('')
     + texto(E[0] + r + 14, E[1] + 28, 'externo: 60°', { c: 'm cos', a: 'start', solto: true })
-    + texto(xt, cy - 2, '6 lados', { c: 'm', a: 'start' }) + texto(xt, cy + 28, '4 triângulos', { c: 'm p', a: 'start' }) + texto(xt, cy + 58, '4 · 180° = 720°', { c: 'm', a: 'start' });
+    + texto(xt, cy - 2, '6 lados', { c: 'm', a: 'start' }) + texto(xt, cy + 28, '4 triângulos', { c: 'm p', a: 'start' }) + texto(xt, cy + 58, '# · 180° = 720°', { c: 'm', a: 'start' }).replace('#', '<tspan style="fill:var(--lv-sen)">4</tspan>');
 };

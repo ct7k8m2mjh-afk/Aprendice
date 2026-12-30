@@ -212,20 +212,20 @@ _Sem arquivos por tema nesta matéria (só `geral.json` e `resumos.json`)._
 | G02 | Conjuntos numéricos | Divisibilidade, primos, MMC e MDC (detalhe) | M01.4 |
 | M01.5 | Conjuntos numéricos | Conjuntos numéricos | M01.5 |
 | G01 | Teoria elementar dos conjuntos | Teoria dos conjuntos e operações | M01.5 |
-| M02.1 | Expressões numéricas e algébricas | Razão e proporção | M02.1 |
-| M02.2 | Expressões numéricas e algébricas | Regra de três simples e composta | M02.2 |
-| M02.3 | Expressões numéricas e algébricas | Escalas e densidade | M02.3 |
-| M02.4 | Expressões numéricas e algébricas | Grandezas direta e inversamente proporcionais | M02.4 |
-| M02.5 | Expressões numéricas e algébricas | Divisão proporcional | M02.5 |
+| M02.1 | Razão e proporção | Razão e proporção | M02.1 |
+| M02.2 | Razão e proporção | Regra de três simples e composta | M02.2 |
+| M02.3 | Razão e proporção | Escalas e densidade | M02.3 |
+| M02.4 | Razão e proporção | Grandezas direta e inversamente proporcionais | M02.4 |
+| M02.5 | Razão e proporção | Divisão proporcional | M02.5 |
 | M03.1 | Matemática financeira | Porcentagem simples | M03.1 |
 | M03.2 | Matemática financeira | Aumentos e descontos sucessivos | M03.2 |
 | M03.3 | Matemática financeira | Juros simples | M03.3 |
 | M03.4 | Matemática financeira | Juros compostos | M03.4 |
 | M03.5 | Matemática financeira | Dose, concentração e proporção aplicada à saúde | M03.5 |
 | M04.1 | Função do 1.º e do 2.º grau | Equação do 1.º grau | M04.1 |
-| G03 | Expressões numéricas e algébricas | Sentenças, equações e identidades | M04.1 |
+| G03 | Equações e sistemas | Sentenças, equações e identidades | M04.1 |
 | M04.2 | Função do 1.º e do 2.º grau | Equação do 2.º grau | M04.2 |
-| G04 | Expressões numéricas e algébricas | Fatoração e produtos notáveis | M04.2, M01.2 |
+| G04 | Equações e sistemas | Fatoração e produtos notáveis | M04.2, M01.2 |
 | M04.3 | Função do 1.º e do 2.º grau | Sistemas lineares | M04.3 |
 | M04.4 | Função do 1.º e do 2.º grau | Inequações | M04.4 |
 | G07 | Função do 1.º e 2.º grau | Inequações, estudo do sinal e forma fatorada | M04.4, M05.1, M05.2 |
@@ -256,13 +256,13 @@ _Sem arquivos por tema nesta matéria (só `geral.json` e `resumos.json`)._
 | M08.4 | Áreas e polígonos | Polígonos regulares | M08.4 |
 | M08.5 | Áreas e polígonos | Áreas compostas e hachuradas | M08.5 |
 | M08.6 | Áreas e polígonos | Áreas básicas | M08.6 |
-| M09.1 | Introdução à Geometria plana | Teorema de Pitágoras | M09.1 |
-| M09.2 | Introdução à Geometria plana | Teorema de Tales | M09.2 |
+| M09.1 | Ângulos, Pitágoras e semelhança | Teorema de Pitágoras | M09.1 |
+| M09.2 | Ângulos, Pitágoras e semelhança | Teorema de Tales | M09.2 |
 | G16 | Triângulos | Congruência e teoremas da Geometria plana | M09.2, M09.3 |
 | G32 | Razão de divisão de segmento | Divisão de segmento: média, harmônica e áurea | M09.2 |
-| M09.3 | Introdução à Geometria plana | Semelhança de triângulos | M09.3 |
-| M09.4 | Introdução à Geometria plana | Relações métricas no triângulo retângulo | M09.4 |
-| M09.5 | Introdução à Geometria plana | Ângulos e propriedades | M09.5 |
+| M09.3 | Ângulos, Pitágoras e semelhança | Semelhança de triângulos | M09.3 |
+| M09.4 | Ângulos, Pitágoras e semelhança | Relações métricas no triângulo retângulo | M09.4 |
+| M09.5 | Ângulos, Pitágoras e semelhança | Ângulos e propriedades | M09.5 |
 | G31 | Isometrias | Isometrias: translação, rotação e reflexões | M09.5 |
 | M10.1 | Trigonometria | Razões trigonométricas no triângulo retângulo | M10.1 |
 | M10.2 | Trigonometria | Lei dos senos | M10.2 |

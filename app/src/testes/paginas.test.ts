@@ -34,3 +34,24 @@ describe('rótulo do botão de avançar', () => {
     expect(rotuloParte(undefined)).toBe('Continuar');
   });
 });
+
+import { janela } from '../ui/Paginas';
+describe('bolinhas à vista (25/12/2026: com 7 partes ou mais elas passavam por cima dos botões)', () => {
+  it('até 5 partes, todas aparecem', () => {
+    for (let t = 1; t <= 5; t++) for (let a = 0; a < t; a++) expect(janela(t, a)).toEqual([0, t - 1]);
+  });
+  it('com mais de 5, são sempre 5, e a parte atual está entre elas', () => {
+    for (let t = 6; t <= 20; t++) for (let a = 0; a < t; a++) {
+      const [de, ate] = janela(t, a);
+      expect(ate - de + 1).toBe(5);
+      expect(de).toBeGreaterThanOrEqual(0);
+      expect(ate).toBeLessThan(t);
+      expect(a >= de && a <= ate).toBe(true);
+    }
+  });
+  it('a atual fica no meio, menos no começo e no fim', () => {
+    expect(janela(13, 0)).toEqual([0, 4]);
+    expect(janela(13, 6)).toEqual([4, 8]);
+    expect(janela(13, 12)).toEqual([8, 12]);
+  });
+});

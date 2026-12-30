@@ -1,18 +1,24 @@
-import { texto, seg, area, areaLivre, reto, pauta } from './ferramentas.mjs';
-export const desc = 'Em cima, o triângulo retângulo grande, de catetos 6 e 8 e hipotenusa 10, com a altura h. Embaixo, os dois triângulos menores separados: o médio, de hipotenusa 8, e o pequeno, de hipotenusa 6. Os três têm os mesmos ângulos x, y e 90 graus.';
-export const alturas = [420, 390, 360, 330, 300];
+import { texto, seg, area, areaLivre, pauta } from './ferramentas.mjs';
+export const desc = 'À esquerda, o triângulo ABC e a reta DE, paralela ao lado BC: AD mede 4, DB mede 2 e BC mede 9. O ângulo A é dos dois triângulos, e os ângulos em D e B são iguais. À direita, duas retas se cruzam em P entre as paralelas RS e TU: os ângulos em P são iguais, e os de R e U também.';
+export const alturas = [330, 300, 270, 240];
+const rad = Math.PI / 180;
+const fatia = (x, y, r, a, b, c) => { let d = `M${x.toFixed(1)} ${y.toFixed(1)}`; for (let i = 0; i <= 16; i++) { const g = (a + (b - a) * i / 16) * rad; d += `L${(x + r * Math.cos(g)).toFixed(1)} ${(y - r * Math.sin(g)).toFixed(1)}`; } return areaLivre(d + 'Z', c); };
+/** direção de p para q, em graus de 0 a 360 */
+const dir = (p, q) => (Math.atan2(p[1] - q[1], q[0] - p[0]) / rad + 360) % 360;
+const em = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+/** ABC: AB = 6, BC = 9 e AC = 7,5; D e E a dois terços de A, como no exemplo. No X, TU é o dobro de RS */
 export const desenho = (H) => {
-  const u = Math.min(36, (H - 88) / 9.6), rad = 180 / Math.PI, gx = Math.atan2(4.8, 3.6) * rad, gy = 90 - gx;
-  const fatia = (x, y, r, a, b, c) => { let d = `M${x.toFixed(1)} ${y.toFixed(1)}`; for (let i = 0; i <= 16; i++) { const g = (a + (b - a) * i / 16) / rad; d += `L${(x + r * Math.cos(g)).toFixed(1)} ${(y - r * Math.sin(g)).toFixed(1)}`; } return areaLivre(d + 'Z', c); };
-  // hipotenusa deitada: x à esquerda, y à direita, 90° em cima; k = hipotenusa em unidades
-  const um = (x, y0, k, r) => {
-    const s = k / 10 * u, A = [x, y0], B = [x + 10 * s, y0], C = [x + 3.6 * s, y0 - 4.8 * s];
-    return { A, B, C, H: [C[0], y0], o: area([A, B, C]) + fatia(...A, r, 0, gx, 'f-b2') + fatia(...B, r * 1.25, 180 - gy, 180, 'f-b1') + reto(...C, 180 + gx, 270 + gx, k < 7 ? 13 : 16) + seg(...A, ...B) + seg(...B, ...C) + seg(...A, ...C), s };
-  };
-  const m = (p, q, dx, dy, s, c = 'm', a = 'middle') => texto((p[0] + q[0]) / 2 + dx, (p[1] + q[1]) / 2 + dy, s, { c, a, solto: true });
-  const y1 = pauta(14 + 4.8 * u), x1 = 320 - 5 * u, G = um(x1, y1, 10, 30), y2 = pauta(H - 35), M = um(44, y2, 8, 28), P = um(596 - 6 * u, y2, 6, 24);
-  const ang = (T, r) => texto(T.A[0] + r, T.A[1] - r * 0.42 + 5, 'x', { c: 'm cos semh', solto: true }) + texto(T.B[0] - r * 1.45, T.B[1] - r * 0.4 + 5, 'y', { c: 'm sen semh', solto: true });
-  const nome = (T, f, s) => texto(T.A[0] + (T.B[0] - T.A[0]) * f, T.A[1] - 14, s, { c: 'l semh', solto: true });
-  return G.o + seg(...G.C, ...G.H, 'f-arco') + reto(...G.H, 0, 90, 14) + nome(G, 0.58, 'grande') + ang(G, 42) + m(G.C, G.H, 12, 14, 'h', 'm p semh', 'start') + m(G.A, G.C, -12, 0, '6', 'm', 'end') + m(G.B, G.C, 12, -2, '8', 'm', 'start') + texto(320, y1 + 28, '10', { c: 'm' })
-    + M.o + m(M.A, M.C, -10, 0, 'h', 'm p', 'end') + ang(M, 40) + texto(44 + 4 * u, y2 + 28, '8', { c: 'm' }) + P.o + m(P.B, P.C, 10, 0, 'h', 'm p', 'start') + ang(P, 34) + texto(596 - 3 * u, y2 + 28, '6', { c: 'm' }) + nome(M, 0.46, 'médio') + nome(P, 0.46, 'pequeno');
+  const y0 = pauta(H - 65), xc = (36 + 81 - 56.25) / 18, h = Math.sqrt(36 - xc * xc), u = Math.min(26, (y0 - 34) / h);
+  const xb = 60, A = [xb + xc * u, y0 - h * u], B = [xb, y0], C = [xb + 9 * u, y0], D = em(A, B, 2 / 3), E = em(A, C, 2 / 3);
+  const alt = Math.min(190, y0 - 34), y1 = y0 - alt, R = [420, y1], S = [522, y1], T = [388, y0], U = [592, y0], P = em(R, U, 1 / 3);
+  const n = (p, dx, dy, s, c = 'm', a = 'middle') => texto(p[0] + dx, p[1] + dy, s, { c, a, solto: true });
+  return area([A, B, C]) + fatia(...A, 30, dir(A, B), dir(A, C), 'f-b2') + fatia(...D, 24, 0, dir(D, A), 'f-b1') + fatia(...B, 24, 0, dir(B, A), 'f-b1')
+    + seg(...B, ...C) + seg(...A, ...B) + seg(...A, ...C) + seg(...D, ...E)
+    + n(A, 0, -12, 'A') + n(D, -12, 0, 'D', 'm', 'end') + n(E, 12, 0, 'E', 'm', 'start') + n(B, -2, 28, 'B') + n(C, 0, 28, 'C')
+    + n(em(A, B, 1 / 3), -14, 4, '4', 'm', 'end') + n(em(D, B, 0.5), -14, 8, '2', 'm', 'end') + n(em(B, C, 0.5), 0, 28, '9')
+    + texto((B[0] + C[0]) / 2, y0 + 58, 'DE e BC: paralelas')
+    + area([P, R, S]) + area([P, T, U]) + fatia(...P, 26, dir(P, S), dir(P, R), 'f-b2') + fatia(...P, 26, dir(P, T), dir(P, U), 'f-b2') + fatia(...R, 30, dir(R, U), 360, 'f-b1') + fatia(...U, 38, dir(U, R), 180, 'f-b1')
+    + seg(...R, ...S) + seg(...T, ...U) + seg(...R, ...U) + seg(...S, ...T)
+    + n(R, -4, -12, 'R') + n(S, 4, -12, 'S') + n(T, 0, 28, 'T') + n(U, 0, 28, 'U') + n(P, -30, 7, 'P', 'm', 'end')
+    + texto((T[0] + U[0]) / 2, y0 + 58, 'RS e TU: paralelas');
 };

@@ -16,7 +16,7 @@ export function Tabela({ t, toks }: { t: TabFolha; toks?: string[] }) {
       <tbody>
         {t.lin.map((l, j) => (
           <tr key={j} className={l.some(comFracao) ? 'fo-alta' : undefined}>
-            {l.map((x, i) => (i || t.sem1 ? <T key={i} tag="td" c={/^[+−]$/.test(x) ? 'sinal' : undefined} t={x} mao={mao} toks={toks} /> : <T key={i} tag="th" t={x} scope="row" toks={toks} />))}
+            {l.map((x, i) => (i || t.sem1 ? <T key={i} tag="td" c={/^(\[(sen|cos):)?[+−]\]?$/.test(x) ? 'sinal' : undefined} t={x} mao={mao} toks={toks} /> : <T key={i} tag="th" t={x} scope="row" toks={toks} />))}
           </tr>
         ))}
       </tbody>
@@ -60,7 +60,7 @@ export function aula({ f, M, toks, faixas, pe }: PropsAula): { esq: ReactNode; d
         </section>
       )}
       {f.tabela && <section className="fo-sec">{f.tabela.tit && <T tag="h2" t={f.tabela.tit} />}<div className={kf('tab', f.tabela.txt && 'txt')}><Tabela t={f.tabela} toks={toks} /></div></section>}
-      <section className="fo-sec"><h2>Exemplo</h2><Exemplo e={f.exemplo} toks={toks} M={M} /></section>
+      <section className="fo-sec"><Exemplo e={f.exemplo} toks={toks} M={M} /></section>
       {(f.mais || []).map((m, i) => <section className="fo-sec" key={i}><T tag="h2" t={m.tit} />{par(m.txt, iMais + i)}</section>)}
       <div className="fo-cuid"><b>Cuidado:</b> <T t={minuscula(f.cuidado)} toks={toks} faixas={faixas?.(iCuid)} data-i={iCuid} /></div>
       <div className="fo-pe">{pe}</div>

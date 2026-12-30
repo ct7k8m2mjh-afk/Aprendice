@@ -1,18 +1,19 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as TeclaReact } from 'react';
 import { materia as infoMateria } from '../dados/materias';
 import { carregaLicao, useGeral, useIndiceRevisao } from '../dados/revisao';
 import type { MateriaId } from '../dados/tipos';
-import { useMateriaEstado } from '../estado/loja';
+import { atualizaMateria, useEstado, useMateriaEstado } from '../estado/loja';
 import { agrupaPorCapitulo } from '../logica/revisaoGeral';
-import { agrupaEmAreas, areasDe, buscaMateria, montaMateria, topicoParaContinuar, type CasaMateria } from '../logica/materiaInteira';
-import { realca, rotaLivro, rotaSumario, tokens } from '../logica/revisaoLivro';
+import { agrupaEmAreas, areasDe, buscaMateria, caminhoCurto, capitulosCurtos, montaMateria, topicoParaContinuar, type CasaMateria } from '../logica/materiaInteira';
+import { paginaParada, paradaDaPagina, realca, rotaLivro, rotaSumario, tokens, trocaCurto } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
-import { Carregando, useTitulo } from '../ui/comum';
+import { useTitulo } from '../ui/comum';
 import { IcoSep, SetaE, useCobreCasca } from '../ui/revisao-livro/comum';
 import { Marcado, Tabuleiro } from '../ui/revisao-livro/Tabuleiro';
 import { RevisaoGeralTela } from './RevisaoGeral';
 import '../estilo/livro.css';
+import '../estilo/tabuleiro.css';
 
 /** As paradas de cada tópico com lição em passos (para saber se a lição está toda lida). */
 function useParadas(m: MateriaId, ids: readonly string[] | undefined): Record<string, string[]> | null {
@@ -45,36 +46,54 @@ export function MateriaInteiraTela() {
   const defs = areasDe(m);
 
   const ag = useMemo(() => (dados && defs ? agrupaEmAreas(agrupaPorCapitulo(dados.topicos), defs) : null), [dados, defs]);
-  const mi = useMemo(() => (ag && paradas ? montaMateria(ag, { geral: est.geral, livro: est.livro, paradas }) : null), [ag, paradas, est.geral, est.livro]);
+  const provas = useEstado().perfil?.provasAlvo;
+  /** "Tenho pouco tempo": as casas que mais caem nas provas do aluno, quando ele liga (nulo = todas); sem contagem, o botão não existe */
+  const curto = useMemo(() => caminhoCurto(dados, est.livro, provas || []), [dados, est.livro, provas]);
+  const temCurto = useMemo(() => !!capitulosCurtos(dados?.caiu, provas || []), [dados, provas]);
+  const mi = useMemo(() => (ag && paradas ? montaMateria(ag, { geral: est.geral, livro: est.livro, paradas, curto }) : null), [ag, paradas, est.geral, est.livro, curto]);
+  /** o aluno acabou de terminar este capítulo no livro: a casa dele se completa e o peão anda até a próxima */
+  const loc = useLocation(), nav = useNavigate();
+  const [acabou] = useState(() => ((loc.state || {}) as { acabou?: string }).acabou || null);
+  // a festa é uma vez só: recarregar a tela ou voltar pelo navegador não a repete
+  useEffect(() => { if (acabou) nav(loc.pathname + loc.search, { replace: true, state: null }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useTitulo(`A matéria inteira · Revisão de ${info?.nome || ''}`);
 
   const [focoN, setFocoN] = useState<number | null>(null);
   const [achado, setAchado] = useState<string | null>(null);
+  const [achadoPag, setAchadoPag] = useState(0); // a página do tópico achado que trata do que foi buscado
   const [troca, setTroca] = useState(0);
   const [q, setQ] = useState('');
   const [resAberto, setResAberto] = useState(false);
   const [sel, setSel] = useState(-1);
   // depois de escolher um resultado da busca, o foco do teclado vai para o que foi escolhido (o tópico achado na carta ou a casa)
+  /** o link "Tenho pouco tempo" é redesenhado ao ser apertado: o foco do teclado volta para ele */
+  const focaLk = useRef(false);
   const focaDepois = useRef<{ n: number; top: string | null } | null>(null);
   const buscaRef = useRef<HTMLInputElement>(null), resRef = useRef<HTMLDivElement>(null), mainRef = useRef<HTMLDivElement>(null);
 
   const r = useMemo(() => (mi ? buscaMateria(mi, q) : null), [mi, q]);
   const toks = useMemo(() => tokens(q.trim()), [q]);
   const filtro = r && r.ativa ? r.conj : null;
-  const itens = r ? [...r.casas.slice(0, 4).map((c) => ({ c, top: null as string | null })), ...r.topicos.slice(0, 6).map((x) => ({ c: x.casa, top: x.top.t.id }))] : [];
+  const itens = r ? [...r.casas.slice(0, 4).map((c) => ({ c, top: null as string | null, pag: 0 })), ...r.topicos.slice(0, 6).map((x) => ({ c: x.casa, top: x.top.t.id, pag: x.pag }))] : [];
   const mostraRes = resAberto && !!filtro;
 
   const pronto = !!info && !!mi;
   useCobreCasca(pronto);
 
-  const foca = (c: CasaMateria, top: string | null = null) => { setFocoN(c.n); setAchado(top); setTroca((t) => t + 1); };
+  const foca = (c: CasaMateria, top: string | null = null, pag = 0) => { setFocoN(c.n); setAchado(top); setAchadoPag(pag); setTroca((t) => t + 1); };
   const fecha = () => { setResAberto(false); setSel(-1); };
+  /** liga e desliga "Tenho pouco tempo"; a carta vai para onde o peão fica */
+  const aoCurto = () => {
+    atualizaMateria(m, (x) => ({ ...x, livro: trocaCurto(x.livro, !curto) }));
+    setFocoN(null); setAchado(null); setTroca((t) => t + 1); focaLk.current = true;
+  };
   const escolhe = (i: number) => {
     const it = itens[i]; if (!it) return;
-    fecha(); setQ(''); focaDepois.current = { n: it.c.n, top: it.top }; foca(it.c, it.top);
+    fecha(); setQ(''); focaDepois.current = { n: it.c.n, top: it.top }; foca(it.c, it.top, it.pag);
   };
   // a carta é remontada a cada troca: o foco só pode ir para ela depois de desenhada
   useEffect(() => {
+    if (focaLk.current) { focaLk.current = false; mainRef.current?.querySelector<HTMLElement>('.lv-ct-pe [aria-pressed]')?.focus({ preventScroll: true }); return; }
     const f = focaDepois.current; if (!f) return;
     focaDepois.current = null;
     const raiz = mainRef.current;
@@ -102,12 +121,15 @@ export function MateriaInteiraTela() {
 
   if (!info) return <div className="conteudo vazio"><h3>Matéria não encontrada</h3><Link to="/materias" className="btn sec">Ver matérias</Link></div>;
   if (dados === null) return <RevisaoGeralTela />;
-  if (!mi) return <div className="conteudo"><Carregando /></div>;
+  if (!mi) return <div key="lv" className="lv lv-mi"><header className="lv-topo" /></div>; // a tela do livro, vazia: nunca o menu do site no meio
 
   const foco = (focoN && mi.casas[focoN - 1]) || mi.atual || mi.casas[0];
   if (!foco) return <RevisaoGeralTela />;
-  const cont = topicoParaContinuar(mi);
+  const cont = topicoParaContinuar(mi, curto);
   const ult = est.livro?.ult?.id;
+  // o botão da casa atual diz para onde leva: ao capítulo seguinte ou, com tudo estudado, de volta ao começo do mesmo
+  const tudo = mi.casas.every((c) => c.estado === 'ok' || (!!curto && !curto.has(c.nome))), nCont = cont ? mi.casas.find((c) => c.topicos.some((t) => t.t.id === cont.id))?.n : undefined;
+  const rotulo = tudo ? 'Reler o capítulo' : !nCont || !mi.atual || nCont === mi.atual.n ? null : nCont > mi.atual.n ? 'Próximo capítulo' : 'Capítulo que falta';
   const temUlt = !!ult && mi.casas.some((c) => c.topicos.some((t) => t.t.id === ult));
 
   return (
@@ -152,8 +174,8 @@ export function MateriaInteiraTela() {
           )}
         </div>
         <div className="lv-ferr">
-          {temUlt
-            ? <Link className="lv-bt" to={rotaLivro(m, ult)}>Voltar ao capítulo</Link>
+          {temUlt && !acabou
+            ? <Link className="lv-bt" to={rotaLivro(m, ult, paginaParada(est.livro, ult, paradas?.[ult]))}>Voltar ao capítulo</Link>
             : <Link className="lv-bt" to={rotaSumario(m)}>Sumário do livro</Link>}
           <button type="button" className="lv-bt lv-bt-tema" aria-label="Trocar entre tema de dia e de noite" onClick={() => defineTema(escuro ? 'claro' : 'escuro')}>{escuro ? 'Dia' : 'Noite'}</button>
         </div>
@@ -161,8 +183,8 @@ export function MateriaInteiraTela() {
 
       {/* div, não <main>: a tela já fica dentro do <main id="principal"> da casca (uma região principal só para o leitor de tela) */}
       <div id="lv-conteudo" className="lv-main" tabIndex={-1} ref={mainRef}>
-        <Tabuleiro mi={mi} nomeMateria={info.nome} foco={foco} achado={achado} troca={troca} filtro={filtro}
-          rotaTopico={(id) => rotaLivro(m, id)} rotaContinuar={cont ? rotaLivro(m, cont.id) : rotaSumario(m)} onFoca={foca} />
+        <Tabuleiro mi={mi} nomeMateria={info.nome} foco={foco} achado={achado} troca={troca} filtro={filtro} comecou={temUlt || mi.total.feitos > 0}
+          rotaTopico={(id) => rotaLivro(m, id, id === achado ? paradaDaPagina(achadoPag) : id === ult ? paginaParada(est.livro, id, paradas?.[id]) : {})} rotaContinuar={tudo && mi.atual ? rotaLivro(m, mi.atual.topicos[0].t.id) : cont ? rotaLivro(m, cont.id, paginaParada(est.livro, cont.id, paradas?.[cont.id])) : rotaSumario(m)} onFoca={foca} rotulo={rotulo} curto={curto} aoCurto={temCurto ? aoCurto : undefined} acabou={acabou} />
       </div>
     </div>
   );

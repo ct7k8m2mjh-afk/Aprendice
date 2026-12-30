@@ -11,7 +11,7 @@
  */
 import { camposDaFolha, paragrafosDaFolha, textoFolha, validaFolha, type Folha } from './folha';
 import type { MateriaId } from '../dados/tipos';
-import type { Capitulo, TopicoGeral } from './revisaoGeral';
+import type { Capitulo, TopicoGeral, PaginaBusca } from './revisaoGeral';
 
 /* ============================================================ quais matérias abrem no livro */
 
@@ -104,7 +104,10 @@ export function spreadsDaLicao(l: Licao): Spread[] {
 
 /** minúsculas e sem acento, mantendo o tamanho do texto sempre que possível (para marcar o trecho no original) */
 export function nrm(s: string): string { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
-export function tokens(s: string): string[] { return nrm(s).split(/\s+/).filter(Boolean); }
+/** as palavras da busca, sem a pontuação das pontas; o ordinal e o grau valem como o número ("1º grau" acha "1.º grau") */
+export function tokens(s: string): string[] {
+  return nrm(s).replace(/(\d)\.?[ºª°]/g, '$1').split(/\s+/).map((k) => k.replace(/^[,;:.…!?"“”]+|[,;:.…!?"“”]+$/g, '')).filter(Boolean);
+}
 
 const LETRA = /[a-z0-9]/;
 /** posição de `k` em `n` como palavra inteira ou começo de palavra ("seno" não acha "cosseno"); -1 se não há */
@@ -142,27 +145,67 @@ export function realca(texto: string, toks: string[]): { t: string; marca: boole
   return out;
 }
 
-export interface AchadoTopico { t: TopicoGeral; c: Capitulo; ci: number; vias: string[]; peso: number }
+/** `pag` = página dupla do tópico que trata do que foi buscado (começa em 0; 0 = abre do começo) */
+export interface AchadoTopico { t: TopicoGeral; c: Capitulo; ci: number; vias: string[]; peso: number; pag: number }
 
-/** Tópicos do livro que têm todas as palavras: no título (peso maior), nos termos de busca ou no nome do capítulo. */
+/** A página dupla do tópico que trata do que foi buscado, com o texto em que achou (o título dela ou um termo só dela):
+ *  a que tem todas as palavras ou, se nenhuma tem, a que tem as que faltam no título do tópico. null quando não há, quando o
+ *  título do tópico já diz tudo ou quando a busca é outro nome do tópico ("PA"): aí o livro abre do começo. Quem escreve o
+ *  título inteiro de uma página ("Propriedades do logaritmo") vai para ela, mesmo que o título do tópico tenha as palavras. */
+export function paginaDoTopico(t: TopicoGeral, toks: string[]): { pag: number; via: string } | null {
+  const tit = nrm(t.titulo), falta = toks.filter((k) => !temTok(tit, k)), q = toks.join(' ');
+  if (!t.pags) return null;
+  const igual = tokens(t.titulo).join(' ') === q ? -1 : t.pags.findIndex((p) => tokens(p.t).join(' ') === q);
+  if (igual >= 0) return { pag: igual, via: t.pags[igual].t };
+  if (!falta.length) return null;
+  const acha = (ks: string[]) => {
+    for (const campo of [(p: PaginaBusca) => [p.t], (p: PaginaBusca) => p.b || []]) {
+      for (let pag = 0; pag < t.pags!.length; pag++) {
+        const via = campo(t.pags![pag]).find((x) => { const n = nrm(x); return ks.every((k) => temTok(n, k)); });
+        if (via) return { pag, via };
+      }
+    }
+    return null;
+  };
+  const r = acha(toks) || acha(falta);
+  return r && t.busca.some((b) => nrm(b) === q) && nrm(r.via) !== q ? null : r;
+}
+/** O que vai no endereço para abrir na página achada (`?p=2`); nada quando é a primeira. */
+export const paradaDaPagina = (pag: number): { p?: string } => (pag > 0 ? { p: String(pag + 1) } : {});
+
+/** A palavra aparece inteira ("reta" em "Equação da reta", e não em "retângulo")? Quem tem a palavra inteira vem antes. */
+const palavraInteira = (n: string, k: string): boolean => {
+  for (let i = achaTok(n, k); i >= 0; i = achaTok(n, k, i + 1)) if (fimPalavra(n, i + k.length) === i + k.length) return true;
+  return false;
+};
+
+/** Quanto o tópico combina com a busca: palavra no título do tópico, no título de uma página ou nos termos de busca do índice
+ *  (`capitulo`: também vale o nome do capítulo). null = falta alguma palavra. `vias` = onde achou, fora do título. */
+export function pontuaTopico(t: TopicoGeral, toks: string[], capitulo = ''): { vias: string[]; peso: number; pag: number; soTitulo: boolean } | null {
+  const tit = nrm(t.titulo), bs = t.busca.map(nrm), capN = nrm(capitulo), pg = paginaDoTopico(t, toks);
+  const vias: string[] = pg ? [pg.via] : [], pagN = pg ? nrm(pg.via) : '';
+  let peso = bs.includes(toks.join(' ')) ? 2 : 0, soTitulo = true; // o nome que o índice dá ao tópico ("PA") pesa mais
+  const exata = !!pg && tokens(pg.via).join(' ') === toks.join(' '); // o título inteiro da página vem antes de tudo
+  if (exata) peso += 6;
+  for (const k of toks) {
+    if (temTok(tit, k)) { peso += (k.length > 2 && tit.startsWith(k) ? 3 : 2) + ([tit, ...bs].some((x) => palavraInteira(x, k)) ? 1.5 : 0); continue; }
+    if (pg) { soTitulo = false; peso += 1.5 + (palavraInteira(pagN, k) ? 1.5 : 0); continue; }
+    const cheia = bs.findIndex((x) => palavraInteira(x, k)), j = cheia >= 0 ? cheia : bs.findIndex((x) => temTok(x, k));
+    if (j >= 0) { soTitulo = false; peso += 1 + (cheia >= 0 ? 1.5 : 0); if (!vias.includes(t.busca[j])) vias.push(t.busca[j]); continue; }
+    if (temTok(capN, k)) { soTitulo = false; continue; }
+    return null;
+  }
+  return { vias: vias.slice(0, 2), peso, pag: pg ? pg.pag : 0, soTitulo: soTitulo || exata };
+}
+
+/** Tópicos do livro que têm todas as palavras: no título (peso maior), no título de uma página, nos termos de busca ou no nome do capítulo. */
 export function achaTopicos(caps: Capitulo[], toks: string[]): AchadoTopico[] {
   const out: AchadoTopico[] = [];
   if (!toks.length) return out;
-  caps.forEach((c, ci) => {
-    const capN = nrm(c.capitulo);
-    c.topicos.forEach((t) => {
-      const tit = nrm(t.titulo), bs = t.busca.map(nrm), vias: string[] = [];
-      let ok = true, peso = 0;
-      for (const k of toks) {
-        if (temTok(tit, k)) { peso += tit.startsWith(k) ? 3 : 2; continue; }
-        const j = bs.findIndex((x) => temTok(x, k));
-        if (j >= 0) { peso += 1; if (!vias.includes(t.busca[j])) vias.push(t.busca[j]); continue; }
-        if (temTok(capN, k)) continue;
-        ok = false; break;
-      }
-      if (ok) out.push({ t, c, ci, vias: vias.slice(0, 2), peso });
-    });
-  });
+  caps.forEach((c, ci) => c.topicos.forEach((t) => {
+    const r = pontuaTopico(t, toks, c.capitulo);
+    if (r) out.push({ t, c, ci, vias: r.vias, peso: r.peso, pag: r.pag });
+  }));
   return out;
 }
 
@@ -214,6 +257,8 @@ export interface ProgressoLivro {
   /** fichas que o aluno levou para a Folha de véspera ("Levar para a véspera"; Fichário, 22/12/2026): por chave
    *  (`chaveFicha`), se está na véspera e o momento da mudança. Campo novo e opcional. */
   vesp?: Record<string, { on: boolean; ts: number }>;
+  /** "Tenho pouco tempo" no tabuleiro (28/12/2026): ligado ou não, e quando mudou. Campo novo e opcional. */
+  curto?: { on: boolean; ts: number };
 }
 
 const obj = (x: unknown): Record<string, unknown> | null => (x && typeof x === 'object' && !Array.isArray(x) ? (x as Record<string, unknown>) : null);
@@ -268,6 +313,8 @@ export function normalizaLivro(x: unknown): ProgressoLivro {
   const vesp: NonNullable<ProgressoLivro['vesp']> = {};
   for (const [k, v] of Object.entries(obj(o.vesp) || {})) { const e = obj(v); if (k && e && typeof e.on === 'boolean' && tempo(e.ts)) vesp[k] = { on: e.on, ts: tempo(e.ts) }; }
   if (Object.keys(vesp).length) out.vesp = vesp;
+  const c = obj(o.curto);
+  if (c && typeof c.on === 'boolean' && tempo(c.ts)) out.curto = { on: c.on, ts: tempo(c.ts) };
   return out;
 }
 
@@ -297,6 +344,8 @@ export function mesclaLivro(a: unknown, b: unknown): ProgressoLivro {
   const vesp: NonNullable<ProgressoLivro['vesp']> = { ...(x.vesp || {}) };
   for (const [k, v] of Object.entries(y.vesp || {})) if (!vesp[k] || v.ts > vesp[k].ts) vesp[k] = v;
   if (Object.keys(vesp).length) out.vesp = vesp;
+  const curto = (y.curto?.ts || 0) > (x.curto?.ts || 0) ? y.curto : x.curto;
+  if (curto) out.curto = curto;
   return out;
 }
 
@@ -342,6 +391,10 @@ export function levaVespera(p: ProgressoLivro | undefined, chave: string, on: bo
   const b = base(p);
   if (!!b.vesp?.[chave]?.on === on) return b;
   return { ...b, vesp: { ...(b.vesp || {}), [chave]: { on, ts: agora } } };
+}
+/** Liga ou desliga "Tenho pouco tempo" (o tabuleiro só com as casas que mais caem). */
+export function trocaCurto(p: ProgressoLivro | undefined, on: boolean, agora = Date.now()): ProgressoLivro {
+  return { ...base(p), curto: { on, ts: agora } };
 }
 /** As fichas que estão na véspera, na ordem em que o aluno as levou. */
 export function fichasVespera(p: ProgressoLivro | undefined): string[] {
@@ -532,6 +585,17 @@ export function rotaLivro(m: MateriaId, topico?: string | null, o: { p?: string;
   return `/m/${m}/geral${topico ? '/' + encodeURIComponent(topico) : ''}${s ? '?' + s : ''}`;
 }
 export const rotaSumario = (m: MateriaId): string => `/m/${m}/geral/sumario`;
+
+/** A página dupla (ou a parada da lição) em que o aluno parou naquele tópico: é nela que "Continuar" abre. `paradas` = os
+ *  ids das paradas, se o tópico tem lição. Sem nada guardado, abre do começo. */
+export function paginaParada(p: ProgressoLivro | undefined, topico: string, paradas?: readonly string[]): { p?: string } {
+  const id = base(p).t[topico]?.parei?.id;
+  if (!id) return {};
+  const i = paradas ? paradas.indexOf(id) : -1;
+  if (i >= 0) return { p: 's' + (i + 1) };
+  const n = /^p(\d+)$/.exec(id);
+  return n && +n[1] > 1 ? { p: n[1] } : {};
+}
 
 /** O tópico que abre ao entrar no livro: o último aberto (se ainda existe), senão o primeiro na ordem de estudo,
  *  senão nenhum (abre o sumário). `ids` = os tópicos do índice, em ordem. */

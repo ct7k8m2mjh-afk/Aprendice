@@ -4,7 +4,7 @@ export const alturas = [360, 330, 300, 270];
 const cx = (x, y, w, t, c, tom, cor, tr) => `<rect class="${tom}" style="stroke:var(${cor});stroke-width:1.8${tr ? ';stroke-dasharray:4 4' : ''}" x="${x}" y="${y}" width="${w}" height="34" rx="4"/>` + texto(x + w / 2, y + 24, t, { c: 'm semh' + c, solto: true });
 const balanca = (m, y, esq, dir) => {
   const br = 70, p = 52; let o = '';
-  const prato = (c, itens) => { const w = itens.reduce((a, i) => a + i.w + 3, -3); let x = c - w / 2; o += itens.map((i) => { const s = i.x ? cx(x, y - 36, i.w, 'x', ' p', 'f-tri', '--lv-p') : cx(x, y - 36, i.w, i.n, ' cos', i.sai ? 'f-b0' : 'f-tc', '--lv-cos', i.sai); x += i.w + 3; return s; }).join(''); o += caminho(`M${c - p - 6} ${y}H${c + p + 6}L${c + p - 14} ${y + 12}H${c - p + 14}Z`, 'f-c') + seg(c, y + 12, c, y + 34, 'f-r'); };
+  const prato = (c, itens) => { const w = itens.reduce((a, i) => a + i.w + 3, -3); let x = c - w / 2; o += itens.map((i) => { const s = i.x ? cx(x, y - 36, i.w, 'x', ' p', 'f-tri', '--lv-p') : cx(x, y - 36, i.w, i.n, i.sai ? ' cos' : '', 'f-b0', i.sai ? '--lv-cos' : '--tinta', i.sai); x += i.w + 3; return s; }).join(''); o += caminho(`M${c - p - 6} ${y}H${c + p + 6}L${c + p - 14} ${y + 12}H${c - p + 14}Z`, 'f-c') + seg(c, y + 12, c, y + 34, 'f-r'); };
   prato(m - br, esq); prato(m + br, dir);
   return o + seg(m - br, y + 34, m + br, y + 34, 'f-r') + area([[m, y + 34], [m - 20, y + 74], [m + 20, y + 74]], 'f-b0') + seg(m - 44, y + 74, m + 44, y + 74, 'f-r');
 };

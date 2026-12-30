@@ -297,6 +297,18 @@ def imagem_geral(m, tid):
     return None
 
 
+def paginas_do_topico(m, t):
+    """Páginas duplas do tópico (folhas/<id>.json), em ordem, para a busca do livro achar a página e abrir nela: o título e,
+    quando houver, os termos de busca só daquela página (busca_paginas do geral.json: {"3": ["custo e receita"]})."""
+    onde, extras = f'docs/revisao/{m}/geral.json: {t["id"]}', dict(t.get('busca_paginas') or {})
+    f = os.path.join(FONTE, m, 'folhas', t['id'] + '.json')
+    fs = (ler(f).get('folhas') or []) if os.path.exists(f) else []
+    fora = [k for k in extras if not (k.isdigit() and 1 <= int(k) <= len(fs))]
+    if fora:
+        raise ErroRevisao(f'{onde}: busca_paginas de página que não existe ({", ".join(fora)})')
+    return [{'t': x.get('titulo', ''), **({'b': extras[str(i)]} if extras.get(str(i)) else {})} for i, x in enumerate(fs, 1)]
+
+
 def geral_materia(m, saida):
     """docs/revisao/<m>/geral.json -> public/conteudo/<m>/revisao/geral.json (só os campos do site). Imagem do dono,
     quando existe, vira WebP em revisao/geral/<id>.webp e entra em imagem.img; sem ela, o site mostra o aviso
@@ -321,6 +333,9 @@ def geral_materia(m, saida):
         x['subs'] = list(x['subs'] or [])
         x['busca'] = list(x['busca'] or [])
         x['pegadinha'] = x['pegadinha'] or ''
+        pags = paginas_do_topico(m, t)
+        if pags:
+            x['pags'] = pags
         im = t.get('imagem') or {}
         img = {'descricao': im.get('descricao', '')}
         # Matemática e Inglês não têm falta_imagem: a ausência vale "imagem ainda não feita"
@@ -403,7 +418,7 @@ def licoes_materia(m, saida, ids_geral=None):
 
 def folhas_materia(m, saida, ids_geral=None):
     """Folhas dos tópicos sem lição: docs/revisao/<m>/folhas/<id>.json -> public/conteudo/<m>/revisao/folhas/<id>.json.
-    De uma a três páginas duplas por tópico, com as mesmas partes das paradas. Devolve os ids, em ordem."""
+    De uma a quatro páginas duplas por tópico, com as mesmas partes das paradas. Devolve os ids, em ordem."""
     pasta = os.path.join(FONTE, m, 'folhas')
     if not os.path.isdir(pasta):
         return []
@@ -415,8 +430,8 @@ def folhas_materia(m, saida, ids_geral=None):
             raise ErroRevisao(f'{onde}: o id ({d.get("id")}) tem de ser o nome do arquivo')
         if ids_geral is not None and d['id'] not in ids_geral:
             raise ErroRevisao(f'{onde}: {d["id"]} não é um tópico de docs/revisao/{m}/geral.json')
-        if not 1 <= len(d.get('folhas') or []) <= 3:
-            raise ErroRevisao(f'{onde}: de 1 a 3 páginas duplas')
+        if not 1 <= len(d.get('folhas') or []) <= 4:
+            raise ErroRevisao(f'{onde}: de 1 a 4 páginas duplas')
         for i, f in enumerate(d['folhas']):
             confere_folha(f, f'{onde}: página {i + 1}')
         gravar(os.path.join(saida, 'folhas', d['id'] + '.json'), {'id': d['id'], 'folhas': d['folhas']})

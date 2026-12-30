@@ -8,8 +8,8 @@
     "A **ordem** diz o tamanho: 2 × 3 quer dizer 2 linhas e 3 colunas."
    ],
    "regra": {
-    "conta": "$a_{ij}$: linha i, coluna j",
-    "nota": "$a_{23}$ é o número da linha 2, coluna 3. A linha vem sempre primeiro."
+    "conta": "$a_{ij}$: [sen:linha i], [cos:coluna j]",
+    "nota": "$a_{23}$ é o número da [sen:linha 2], [cos:coluna 3]. A linha vem sempre primeiro."
    },
    "fig": {
     "tipo": "svg",
@@ -45,12 +45,8 @@
     "tit": "Contas casa com casa",
     "lin": [
      [
-      "Somar",
+      "Somar ou subtrair",
       "[m:1|2;3|4] + [m:5|0;1|2] = [m:6|2;4|6]"
-     ],
-     [
-      "Subtrair",
-      "[m:6|2;4|6] − [m:5|0;1|2] = [m:1|2;3|4]"
      ],
      [
       "Vezes um número",
@@ -62,12 +58,12 @@
     "p": "Escreva a matriz A, de ordem 2 × 2, em que [n:$a_{ij}$ = 2i + j].",
     "passos": [
      {
-      "faz": "Linha 1: ponha 1 no lugar do i. O j é a coluna.",
-      "conta": "$a_{11}$ = 2 · 1 + 1 = 3\n$a_{12}$ = 2 · 1 + 2 = 4"
+      "faz": "Linha 1: ponha 1 no lugar do [sen:i]. O [cos:j] é a coluna.",
+      "conta": "$a_{11}$ = 2 · [sen:1] + [cos:1] = 3\n$a_{12}$ = 2 · [sen:1] + [cos:2] = 4"
      },
      {
       "faz": "Linha 2: ponha 2 no lugar do i.",
-      "conta": "$a_{21}$ = 2 · 2 + 1 = 5\n$a_{22}$ = 2 · 2 + 2 = 6"
+      "conta": "$a_{21}$ = 2 · [sen:2] + [cos:1] = 5\n$a_{22}$ = 2 · [sen:2] + [cos:2] = 6"
      },
      {
       "faz": "Ponha cada número no seu lugar.",
@@ -75,7 +71,13 @@
      }
     ]
    },
-   "cuidado": "Só dá para somar ou subtrair matrizes da mesma ordem."
+   "cuidado": "Só some ou subtraia matrizes da mesma ordem.",
+   "mais": [
+    {
+     "tit": "Se $a_{ij}$ conta quem vai de i para j",
+     "txt": "Some a linha i: é quem saiu de i. Some a coluna j: é quem chegou em j."
+    }
+   ]
   },
   {
    "titulo": "Produto de matrizes",
@@ -84,7 +86,7 @@
     "Multiplique o primeiro pelo primeiro, o segundo pelo segundo, e some tudo."
    ],
    "regra": {
-    "txt": "Linha vezes coluna, somando.",
+    "txt": "[sen:Linha] vezes [cos:coluna], somando.",
     "nota": "O número $c_{21}$ do produto sai da linha 2 de A com a coluna 1 de B."
    },
    "fig": {
@@ -121,7 +123,7 @@
       "conta": "1 · 0 + 2 · 4 = 8"
      },
      {
-      "faz": "Linha 2 de A com coluna 1 de B.",
+      "faz": "[sen:Linha 2] de A com [cos:coluna 1] de B.",
       "conta": "3 · 2 + 1 · 1 = 7"
      },
      {
@@ -134,7 +136,13 @@
      }
     ]
    },
-   "cuidado": "Não multiplique casa com casa. Isso serve para somar e subtrair, não para o produto A · B."
+   "cuidado": "Não multiplique casa com casa, nem para achar A²: [n:A² = A · A], sempre linha vezes coluna.",
+   "mais": [
+    {
+     "tit": "Quando falta uma matriz",
+     "txt": "Ponha letras no lugar dela e multiplique. Matrizes **iguais** têm os mesmos números, casa com casa: daí saem as equações."
+    }
+   ]
   },
   {
    "titulo": "Quando dá para multiplicar",
@@ -143,7 +151,7 @@
    ],
    "regra": {
     "conta": "$A_{m × n}$ · $B_{n × k}$ = $C_{m × k}$",
-    "nota": "Os números do meio (n) têm de ser iguais. Os das pontas (m e k) dão a ordem do resultado."
+    "nota": "Os números do [cos:meio (n)] têm de ser iguais. Os das [sen:pontas (m e k)] dão a ordem do resultado."
    },
    "fig": {
     "tipo": "svg",
@@ -180,11 +188,11 @@
      },
      {
       "faz": "Linha da Ana com os preços.",
-      "conta": "2 · 5 + 1 · 4 + 3 · 2 = [r:20 reais]"
+      "conta": "2 · 5 + 1 · 4 + 3 · 2\n= 10 + 4 + 6 = [r:20 reais]"
      },
      {
       "faz": "Linha do Beto com os preços.",
-      "conta": "1 · 5 + 2 · 4 + 0 · 2 = [r:13 reais]"
+      "conta": "1 · 5 + 2 · 4 + 0 · 2\n= 5 + 8 + 0 = [r:13 reais]"
      }
     ]
    },

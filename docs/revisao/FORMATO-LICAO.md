@@ -7,11 +7,13 @@ O dono recusou as versões anteriores porque estavam **confusas**: "ESTUDE COMO 
 ## Onde ficam os arquivos
 | O que | Arquivo |
 |---|---|
-| Tópico (uma a três páginas duplas) | `docs/revisao/mat/folhas/<ID>.json` |
+| Tópico (uma a quatro páginas duplas) | `docs/revisao/mat/folhas/<ID>.json` |
 | A figura de cada página | `docs/revisao/mat/folhas/figuras/<ID>.mjs` (2.ª página: `<ID>-2.mjs`; 3.ª: `<ID>-3.mjs`) |
 | Lição com mapa, paradas e Confira | `docs/revisao/mat/licoes/<ID>.json` |
 
 O `<ID>` é o do tópico em `docs/revisao/mat/geral.json` e **não muda**: é a chave do progresso do aluno (princípio 7).
+
+**Para a busca achar a página:** o título de cada página já é achado e abre nela. Palavra que o aluno procuraria e não está no título vai no `geral.json`, no tópico: em `busca` (o tópico inteiro) ou em `busca_paginas` (só uma página: `{ "3": ["custo e receita"] }`). Ao criar uma página nova, acrescente os termos dela.
 
 ## A página dupla: `{ "id": "M01.1", "folhas": [ FOLHA, … ] }`
 À esquerda o aluno **entende**; à direita ele **usa**.
@@ -30,7 +32,7 @@ O `<ID>` é o do tópico em `docs/revisao/mat/geral.json` e **não muda**: é a 
 
 Use `porque` **ou** `tabela` na direita (os dois só se couber). `regra.alta: true` quando a fórmula tem fração com raiz ou duas alturas. `regra.lembrete` (nas paradas de uma lição e nos tópicos: aparece também no painel Véspera): a condição da regra em poucas palavras, que vai ao lado da conta na Folha de véspera. Em tabelas: a 1.ª célula de cada linha é o nome dela (com `sem1: true`, não é); `txt: true` para células em texto; `larga: true` para contas compridas; na tabela dentro da `regra`, `cab` pode faltar e a `nota` vai embaixo dela.
 
-**Tópico grande demais para uma página:** divida em duas (no máximo três) páginas duplas, cada uma com um assunto e título próprio. Nunca aperte. O título da 1.ª página pode ser o do tópico; o da 2.ª diz do que ela trata.
+**Tópico grande demais para uma página:** divida em duas (no máximo quatro) páginas duplas, cada uma com um assunto e título próprio. Nunca aperte. O título da 1.ª página pode ser o do tópico; o da 2.ª diz do que ela trata.
 
 ## Como escrever
 Para um aluno que está vendo o assunto **pela primeira vez** ou que esqueceu tudo:
@@ -51,10 +53,21 @@ Valem em todo campo:
 - `[r:…]` a **resposta** do exemplo, marcada num tom suave. Todo exemplo tem ao menos uma; só a resposta final (ou cada resposta, se a pergunta pede várias).
 - `[n:…]` trecho que não pode quebrar no fim da linha: use em toda conta curta no meio de uma frase: `[n:x = 3]`, `[n:Δ > 0]`.
 - `**…**` negrito (palavra nova; no máximo 3 por página). `\n` quebra de linha (só em `faz`, `conta` e `regra.txt`).
-- `[cos:…]` terracota e `[sen:…]` azul: para ligar uma palavra ou parte da conta à mesma cor na figura (nos assuntos sem seno e cosseno também servem: por exemplo, catetos em terracota e hipotenusa em azul). Use pouco.
+- `[cos:…]` terracota e `[sen:…]` azul: a **cor do desenho** (dono, 28/12/2026; ver abaixo).
 - `[m:1|2;3|4]` matriz, `[d:1|2;3|4]` determinante, `[b:5;2]` número binomial (5 sobre 2).
 - Menos é "−" (U+2212), grau é "°", vezes é "·", decimal com vírgula, milhar com espaço (`1 110`), reais `R$` se escreve `R\u0024`: **use "reais"** (o cifrão abre conta).
 - Aspas do português “ ”. Conjuntos: `$\mathbb{R}$` só em conta à mão; em frase, escreva "números reais".
+
+## A cor do desenho na regra e no exemplo
+O dono escolheu "Maior e com a cor do desenho" (28/12/2026, `rev-ideia-regra`): o aluno olha a fórmula e acha sozinho, na figura, o que cada pedaço é. Modelos: M06.3 p.2 e M14.1 p.1.
+1. Pinte um termo **só quando ele é uma coisa que está no desenho com aquela cor** (a mesma letra, nome, número ou parte). Se a ligação precisa de explicação, não pinte.
+2. Onde: na regra e nas contas do exemplo; na ideia, no `faz` ou na `nota`, só a palavra que dá nome à cor, uma vez. Nunca no título, no `cuidado`, no `mais`, na pergunta nem dentro de `[r:…]`.
+3. A mesma coisa tem a mesma cor na página inteira, e uma cor nunca significa duas coisas. Pintou na regra, pinte o número correspondente no exemplo.
+4. No máximo dois termos com cor por linha; sinais, parênteses e vírgulas ficam na cor normal. Nunca a conta inteira.
+5. A marca vai por fora de `$…$`: `[sen:$a_{1}$]`. Se só um pedaço da fração tem cor, deixe a fração sem cor.
+6. Na figura, a linha que repete a conta pinta os mesmos termos: `<tspan style="fill:var(--lv-sen)">…</tspan>`.
+7. Figura em que a cor só enfeita ou marca a resposta não pede cor na regra.
+8. Se o desenho usa a mesma cor para duas coisas, não pinte a regra e não mude o desenho: cor de desenho é mudança visual, que o dono aprova antes.
 
 ## A figura
 Desenho próprio, em `figuras/<ID>.mjs`, com as peças de `figuras/ferramentas.mjs` (leia as notas dele). O arquivo exporta:

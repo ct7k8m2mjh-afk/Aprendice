@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { areaDe, cacosDe, centroDe, dezesseis, sorteio, tracoEm16, tracosDaPista, type Ponto, type Tracos } from '../logica/pistaForca';
+import { areaDe, cacosDe, centroDe, dezesseis, letrasNosTracos, sorteio, tracoEm16, tracosDaPista, type Ponto, type Tracos } from '../logica/pistaForca';
 
 /* A pista do flashcard (pedido do dono, 22/12/2026; aprovada em 23/12/2026): a pergunta sobe um pouco; a lâmpada do botão "Pedir pista" sai dele e
    sobe ("eu quero que a lâmpada suba, exemplificando que a dica foi usada"), acende (o filamento esquenta, o vidro pisca e
@@ -139,7 +139,7 @@ function toca(svg: SVGSVGElement, de: OrigemPista, para: { x: number; y: number;
   return () => { cancelAnimationFrame(quadro); fecha(); };
 }
 
-export function PistaForca({ verso, semente, origem, anima }: { verso: string; semente: string; origem: OrigemPista | null; anima: boolean }) {
+export function PistaForca({ verso, semente, origem, anima, texto = '' }: { verso: string; semente: string; origem: OrigemPista | null; anima: boolean; /** o que o aluno já digitou: cada letra aparece em cima do seu traço */ texto?: string }) {
   const raiz = useRef<HTMLDivElement>(null), cena = useRef<SVGSVGElement>(null), tocou = useRef(false);
   const [m, setM] = useState<{ tr: Tracos; pe: number; zona: number; fk: number }>(() => ({ tr: tracosDaPista(verso, 480, 1), pe: 0, zona: 0, fk: 1 }));
   const halo = useId();
@@ -191,12 +191,14 @@ export function PistaForca({ verso, semente, origem, anima }: { verso: string; s
   useEffect(() => () => { parar.current?.(); parar.current = null; }, []);
 
   const { tr } = m;
+  const letras = letrasNosTracos(verso, texto);
+  let peca = 0;
   const est = { paddingBottom: m.pe, '--ft': tr.traco + 'px', '--fv': tr.vao + 'px', '--fw': tr.palavra + 'px', '--fh': tr.hifen + 'px' } as CSSProperties;
   return (<>
-    <div ref={raiz} className="fcard-forca" style={est} aria-hidden>
+    <div ref={raiz} className={'fcard-forca' + (tr.linhas.length > 1 ? ' fcard-forca-2' : '')} style={est} aria-hidden>
       {tr.linhas.map((l, i) => (
         <span key={i} className="fcard-fl">
-          {l.map((p, j) => <span key={j} className={'fcard-fp' + (p.junto ? ' fcard-fj' : '')}>{Array.from({ length: p.letras }, (_, k) => <i key={k} />)}{p.hifen && <b />}</span>)}
+          {l.map((p, j) => { const ls = letras[peca++] || []; return <span key={j} className={'fcard-fp' + (p.junto ? ' fcard-fj' : '')}>{Array.from({ length: p.letras }, (_, k) => <i key={k}>{ls[k] && <em key={ls[k]}>{ls[k]}</em>}</i>)}{p.hifen && <b />}</span>; })}
         </span>
       ))}
     </div>

@@ -193,3 +193,23 @@ Mesmo formato de entrada de `para-design.md`. Entrada nova sempre no fim, hora d
 - Descrição: o Aaron disse que o Início "ainda esta muito diferente do resto do app, parece que estamos fazendo apps diferentes" e pediu os cartões do plano alternando de volta (numa caixa um pouco menor), "Meus resultados" menor ou a pista como imagem sobre o fundo (teste), algo sobre flashcards e itens na mesma linha, como na aba de Matemática. Está na página de aprovação dele (https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci, primeira proposta): plano alternando dentro da caixa, com a barra da cor da tarefa nos dois lados; Flashcards ao lado da Meta da semana; Meus resultados ao lado de Sua preparação; caixas, títulos e botões com as medidas da aba da matéria. Para o Josué decidir, quando o Aaron responder: (1) bloco Flashcards no Início é função nova nessa tela; (2) a Meta da semana fica clara e pequena (a escura sai) e a lista "As outras matérias" sai da preparação; (3) a pista de corrida com o camaleão 3D e os objetos com sombra continuam (ordens do Aaron; o DESIGN.md diz "sem sombra em nenhum ícone"); (4) na prévia dos flashcards do Início os cartões levam um tom da matéria e o painel um degradê lima, diferente do painel liso da aba da matéria.
 - Estado: aberto
 
+### 2026-12-24 17:10 (Brasília) — ENTREGA: Início e Simulados novos (telas dos artefatos do Aaron), com pedido de publicação
+- Gravidade: média
+- Tela: Início (`#/`) e Simulados (`#/simulados`), só computador
+- Descrição: o Aaron mandou pôr no site as últimas telas dos artefatos dele, com todos os botões ligados às telas reais, e hoje cobrou a publicação ("Entra logo e atualiza isso, cara"). O trabalho está pronto e conferido no ramo abaixo; não foi juntado ao `app-prototipo-completo` nem publicado, porque falta o Aprovo do dono.
+
+```
+ENTREGA
+ramo: claude/brave-lovelace-ri1go2
+commit: d158b3857
+tipo: visual
+permissão: falta. Pedido do Aaron (funcionário de design): "Pode já adicionar a tela de início que nós temos no artefato... e a última tela de simulados... no site oficial... com tudo já integrado"; o Aprovo é do dono
+o que mudou: Início na versão Cartões (prova, continuar, plano de estudos, flashcards, meta, pista dos resultados) e Simulados no mapa do Brasil (cartão da prova, simulado por conteúdo, seus simulados, resultados em ingressos), com todos os botões levando às rotas que já existem; no cartão da prova do Início, o ano é link direto
+telas para olhar: #/ (sem prova escolhida, aluno novo com Unesp, aluno com simulados feitos; clicar num ano da Unesp e do ENEM); #/simulados (abrir São Paulo, cidade, Unesp, trocar o ano, Começar; "Escolher os conteúdos"; "Meus resultados"); #/simulados?prova=unesp&ano=2025
+já conferido: confere.sh OK no ramo já atualizado com o app-prototipo-completo (112 arquivos, 2149 testes, site montado); 1280 e 1440 no claro, Noite só legível (regra do Aaron); revisor independente sem nada grave e os acertos dele aplicados (commit 7d55e8e17); Lighthouse 100 em acessibilidade e 100 em boas práticas nas duas telas; LCP 0,44 s e 0,40 s, CLS 0. Sem conferir: login real na nuvem (conta de demonstração), acabamento fino do Noite, celular e tablet (parados)
+falta decidir: o dono aprova a publicação das duas telas? Dados novos: campo opcional `planoEstudos` no estado do aluno (sem mudar a versão nem ids; a mescla entre aparelhos fica com o dia mais novo). 18 das 75 provas do catálogo ainda não têm simulado: escolhidas pela busca do Início, mostram "Ver a prova" e "Simulado", como já é hoje
+lição: nenhuma
+ideia: nenhuma
+```
+- Estado: aberto
+

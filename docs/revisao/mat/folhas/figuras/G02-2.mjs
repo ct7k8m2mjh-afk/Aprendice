@@ -21,12 +21,14 @@ export const desc = 'Quadro dos divisores de 72, que é 2 ao cubo vezes 3 ao qua
 export const alturas = [390, 360, 330, 300, 270, 240, 210];
 export const desenho = (H) => {
   const h = H >= 390 ? 84 : H >= 360 ? 74 : H >= 330 ? 64 : H >= 300 ? 54 : H >= 270 ? 45 : 36, w = 104, x0 = 150, t = 70;
-  let s = linha(320, 23, '72 = 2^{3} · 3^{2}') ;
+  const cor = (t, c) => `<tspan style="fill:var(--lv-${c})">${t}</tspan>`;
+  // o 2³ na cor das colunas e o 3² na cor das linhas
+  let s = linha(320, 23, '72 = 2^{3} · 3^{2}').replace('>72 = 2<', `>72 = ${cor('2', 'sen')}<`).replace('>3<', `>${cor('3', 'sen')}<`).replace('>· 3<', `>· ${cor('3', 'cos')}<`).replace('>2</text>', `>${cor('2', 'cos')}</text>`);
   const cx = (i) => x0 + w * i + w / 2, cy = (j) => t + h * j + h / 2 + 7;
   for (let i = 0; i < 4; i++) s += linha(cx(i), 60, `2^{${i}}`, { c: 'm p' });
   for (let j = 0; j < 3; j++) {
     s += linha(x0 - 36, cy(j), `3^{${j}}`, { c: 'm cos' });
     for (let i = 0; i < 4; i++) s += ret(x0 + w * i + 3, t + h * j + 3, w - 6, h - 6, 'f-tri', 6) + texto(cx(i), cy(j), String(2 ** i * 3 ** j), { c: 'm semh', solto: true });
   }
-  return s + texto(x0 + 2 * w, 23 + 30 * Math.ceil((t + 3 * h + 2) / 30), '4 colunas · 3 linhas = 12 divisores', { c: 'm' });
+  return s + texto(x0 + 2 * w, 23 + 30 * Math.ceil((t + 3 * h + 2) / 30), '4 colunas · 3 linhas = 12 divisores', { c: 'm' }).replace('4 colunas', cor('4 colunas', 'sen')).replace('3 linhas', cor('3 linhas', 'cos'));
 };
