@@ -57,7 +57,7 @@ Questões reais de prova com fonte e gabarito publicado (sem ele, o gabarito do 
 2. Errar ensina: a correção começa por "por que eu errei", mostra a pegadinha, traz a resolução animada (Biologia, Química, Matemática e Física) ou em texto passo a passo (demais matérias) e explica as outras alternativas (CLAUDE.md, "Como o site ensina").
 3. Rotina sem atrito: retomar, pausar, teclado, revisão espaçada.
 4. Nunca perder progresso.
-5. Zero erro em material de estudo; resoluções e teoria com fonte; flashcards e frases sem fonte no cartão (criação do Aprendice), com cada fato conferido pela lente de fatos (dono, 16/12/2026).
+5. Zero erro em material de estudo; resoluções e teoria com fonte; flashcards e frases sem fonte no cartão (criação do Aprendice), com cada fato conferido pela lente de fatos (dono, 16/12/2026). Erro achado em uma questão se procura em todas as publicadas (dono, 30/12/2026).
 
 ## Accessibility & Inclusion
 

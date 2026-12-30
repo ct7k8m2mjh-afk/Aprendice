@@ -20,6 +20,8 @@ Conferências (cada uma vira um aviso com campo e motivo):
   emoji       caractere de emoji
   divisao     "÷" no que o aluno vê (passos, resposta, pegadinha, erradas, quadro): fração sempre empilhada, a/b (CLAUDE.md);
               não avisa quando o trecho com "÷" é citação da prova (está no enunciado ou nas alternativas)
+  ordinal     "1o parágrafo", "2a estrofe": o certo é "1º", "2ª" (varredura de 30/12/2026)
+  dois-pontos dois-pontos seguidos na mesma frase ("A alternativa C erra: Conhecimento de História: ...")
   sobrescrito expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"), em Química e Biologia
 Risco: alto = algum aviso, conta em algum passo, figura/print, ou nível >= 7; baixo = o resto.
 """
@@ -35,6 +37,10 @@ NUM = r'\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?'
 # ✓ e ✗ (U+2713, U+2717) marcam conta certa e errada no modelo aprovado pelo dono: não são emoji (SR-3, 02/12)
 EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-✒✔-✖✘-➿\U0001F000-\U0001F2FF]')
 OCULTO = re.compile(r'\b(ver|veja|vide|confira|consulte)\s+(o|a|no|na)?\s*(alerta|checagem|essencial|antes|pista)\b', re.I)
+
+
+ORDINAL = re.compile(r'\b\d{1,2}[oa]\s+(?:par[áa]grafo|estrofe|verso|quadrinho|per[íi]odo|texto|linha|lei|fase|etapa|guerra|rep[úu]blica|reinado)', re.I)
+DOIS_PONTOS = re.compile(r':\s+Conhecimento de [^:."]{3,30}:\s')
 
 
 def ler(f, p=None):
@@ -201,6 +207,11 @@ def checa(q, r):
         for trecho in divisoes(t):
             if not cita_prova(trecho, q):
                 av.append((c, 'divisao', f'"÷" no lugar da fração empilhada: "{trecho}"'))
+    for c, t in visiveis(r):
+        for trecho in ORDINAL.findall(t):
+            av.append((c, 'ordinal', f'escreva com º ou ª: "{trecho}"'))
+        if DOIS_PONTOS.search(t):
+            av.append((c, 'dois-pontos', f'dois-pontos seguidos: "{DOIS_PONTOS.search(t).group(0).strip()}"'))
     # expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"): o certo é "3d⁴", "Na⁺", "CaCl₂" (SR-5, 03/12);
     # só em Química e Biologia, onde o padrão é de fórmula química; o texto citado da prova (entre aspas) não conta
     if q.get('id') and (q.get('materia') in ('qui', 'bio') or str(q.get('sub', ''))[:1] in ('Q', 'B')):
