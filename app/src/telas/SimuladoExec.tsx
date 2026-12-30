@@ -12,7 +12,7 @@ import { deFiltro, filtraRegiao } from '../logica/regiao';
 import { useRegiao } from '../ui/FiltroRegiao';
 import { Carregando, formataTempo, plural, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
-import { BotaoTelaCheia, EnunciadoQuestao, RespostaCartao, mostraPainel } from '../ui/QuestaoCartao';
+import { BotaoTelaCheia, EnunciadoQuestao, RespostaCartao, mostraPainel, questaoEmTexto } from '../ui/QuestaoCartao';
 import { ResolucaoView } from '../ui/Resolucao';
 import { NumeroDaProva } from '../logica/numeroProva';
 import { defineTelaCheia } from '../ui/telaCheia';
@@ -394,12 +394,12 @@ export function SimuladoExec() {
           <div className={'q-grade' + (revelado ? ' respondida' : '')}>
             {/* computador: resposta numa coluna ao lado do print, para a questão inteira caber na tela (dono, 27/11/2026, forma 2);
                 com alternativas em texto ela continua embaixo */}
-            <article className={'folha q-cartao' + (!q.transcricao && qq?.print ? ' q-lado-a-lado' : '') + (revelado && sim.modo === 'treino' ? ' com-correcao' : '')}>
+            <article className={'folha q-cartao' + (!questaoEmTexto(q, qq?.print) ? ' q-lado-a-lado' : '') + (revelado && sim.modo === 'treino' ? ' com-correcao' : '')}>
               <EnunciadoQuestao q={q} print={qq?.print ?? null} semFonte
                 antes={<CabQuestaoSim n={posDoItem(casas, sim.i)} grupo={it.m ? nomeMateria(it.m) : grupoDoItem(it)} nome={nomeConteudoDoItem(it, q.sub, todas)} />}
                 acao={<button className={'q-marca' + (sim.marcadas.includes(it.id) ? ' marcado' : '')} onClick={marca} aria-pressed={sim.marcadas.includes(it.id)} aria-label="Revisar depois" title={sim.marcadas.includes(it.id) ? 'Marcada para revisar' : 'Revisar depois'}><Icone nome="bandeira" /></button>} />
               <RespostaCartao q={q} escolha={escolha} aoEscolher={(l) => grava(l)} revelado={revelado} riscadas={riscadas}
-                aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={!!q.transcricao || !qq?.print}>
+                aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={questaoEmTexto(q, qq?.print)}>
                 {escolha && !revelado && sim.modo === 'prova' && <button className="btn fantasma" onClick={() => grava(null)}>Apagar resposta</button>}
                 {sim.modo === 'treino' && !revelado ? (
                   <button className="btn btn-conf" disabled={!escolha} onClick={() => setRevelado(true)}>Confirmar e ver resolução</button>

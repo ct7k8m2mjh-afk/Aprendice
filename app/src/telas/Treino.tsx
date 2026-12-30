@@ -7,7 +7,7 @@ import { feitaHoje, flashVencido } from '../logica/revisao';
 import { RODADA, composicaoRodada, semItensQueSairam } from '../logica/rodadaTreino';
 import { Carregando, cap, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
-import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
+import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, questaoEmTexto, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
 import { CartaoTeoriaView } from './Tema';
 import { ResolucaoView } from '../ui/Resolucao';
 import { CompletarView, FlashcardView, type Nota } from '../ui/Cartoes';
@@ -95,19 +95,20 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }:
   const mod = mc.conteudo.modulos.find((x) => x.id === q.modulo);
   const sub = mod?.subs.find((x) => x.id === q.sub);
   const cartoes = (() => { const l = mod?.cartoes.filter((c) => c.sub === q.sub) || []; return l.length ? l : mod?.cartoes || []; })();
+  const emTexto = questaoEmTexto(q, urlPrint(m, q.id));
   return (
     <div className={'q-grade' + (revelado ? ' respondida' : '')}>
       <article className="folha q-cartao">
-        <EnunciadoQuestao m={m} q={q} numero="Questão real" fonteEmBaixo={!urlPrint(m, q.id)} depois={sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>} />
+        <EnunciadoQuestao m={m} q={q} numero="Questão real" fonteEmBaixo={emTexto} depois={sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>} />
         <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
-          aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={!urlPrint(m, q.id)}>
+          aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={emTexto}>
           {!revelado ? (
             <button className="btn btn-conf" disabled={!escolha} onClick={confirma}>Confirmar resposta</button>
           ) : (
             <button className="btn btn-conf" onClick={termina}>Continuar <Icone nome="direita" /></button>
           )}
         </RespostaCartao>
-        {!urlPrint(m, q.id) && <LinhaFonte q={q} />}
+        {emTexto && <LinhaFonte q={q} />}
       </article>
       <aside className="folha q-lado" id="q-lado" aria-label="Resolução, teoria e fonte">
         <AbasPainel aba={aba} aoMudar={setAba} />

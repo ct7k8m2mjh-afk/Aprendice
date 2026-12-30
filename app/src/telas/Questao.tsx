@@ -11,7 +11,7 @@ import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { ehNivel, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
 import { Carregando, cap, formataTempo, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
-import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
+import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, questaoEmTexto, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
 import { CartaoTeoriaView } from './Tema';
 import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
 import { ResolucaoView } from '../ui/Resolucao';
@@ -203,7 +203,7 @@ export function QuestaoTela() {
   // print ainda carregando: o que fica abaixo dele (pé do print, painel) espera invisível, para não ser empurrado quando a
   // imagem chega (CLS 0,18 da questão no celular; auditoria da coordenação, 07/12/2026). No máximo 4 s (na rede do site no ar o print levava ~1,9 s).
   // (antes de qualquer return: os hooks rodam sempre na mesma ordem)
-  const srcPrint = q && !q.transcricao ? urlPrint(m, q.id) || null : null;
+  const srcPrint = q && !questaoEmTexto(q, urlPrint(m, q.id)) ? urlPrint(m, q.id) : null;
   const [printPronto, setPrintPronto] = useState<string | null>(null);
   useEffect(() => {
     if (!srcPrint) return;
@@ -240,7 +240,7 @@ export function QuestaoTela() {
   const cartoesTeoria = (() => { const l = mod?.cartoes.filter((c) => c.sub === q.sub) || []; return l.length ? l : mod?.cartoes || []; })();
   const pedeDica = () => { setPista(true); setAba('res'); requestAnimationFrame(() => mostraPainel()); };
   // alternativas em texto: a linha da fonte vai embaixo delas; com o print, no pé do print (dono, 02/12/2026)
-  const altTexto = !!q.transcricao || !urlPrint(m, q.id);
+  const altTexto = questaoEmTexto(q, urlPrint(m, q.id));
 
   return (
     <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '') + (esperaPrint ? ' q-espera' : '')}>
@@ -408,7 +408,7 @@ function QuestaoIndisponivel({ m, q, mc, mod, sub, ctx, aoVoltar, etq }: { m: Ma
             depois={<>{sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etq}</>}
             acao={<button className={'q-marca' + (eq?.rev ? ' marcado' : '')} onClick={() => alternaMarcada(m, q.id)} aria-pressed={!!eq?.rev} aria-label="Revisar depois" title="Revisar depois"><Icone nome="marcador" /></button>} />
           {/* o pé da questão normal ("Sua resposta" + letras), com o rótulo "Questão indisponível" e uma linha no lugar das letras */}
-          <div className={'q-resp q-indisp' + (q.transcricao || !urlPrint(m, q.id) ? ' com-texto' : '')}>
+          <div className={'q-resp q-indisp' + (questaoEmTexto(q, urlPrint(m, q.id)) ? ' com-texto' : '')}>
             <div className="q-bolhas" role="status" aria-label={q.indisponivel ? 'Questão indisponível' : ETIQUETA_OCULTO}><p className="q-indisp-txt">{q.indisponivel ? 'Erro no gabarito oficial, sem errata da banca. Apenas para consulta.' : `Oculta para o aluno: ${q.pendente || 'fora do ar'}.`}</p></div>
           </div>
         </article>
