@@ -87,6 +87,11 @@ conteúdo (as que o professor ou o aluno marcaram primeiro). Achado de código v
   `git add -A`; nunca dado pessoal em arquivo.
 
 ## Fim de cada matéria
+**Só termina com zero (dono, 30/12/2026: "garante que todas terminem todas as questões"):** depois do `converte.py`,
+`python3 ferramentas/super-revisao/falta.py <m>` tem de dar zero em "sem revisão", "sem resolução" e "à espera". Questão que entrou no
+site no meio da revisão aparece aí; o `lote` não monta as que estão sem resolução. As listas de Biologia, Matemática e Física foram
+criadas em 30/12/2026 a partir do registro de cada matéria, sem as 45 questões que entraram depois e não tinham registro.
+
 `npx tsc --noEmit` e `npx vitest run` verdes, `python3 scripts/converte.py` sem erro; resumo no `<m>.md`; aviso à
 coordenação (ela publica no ar e avisa o dono).
 
