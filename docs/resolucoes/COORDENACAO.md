@@ -380,3 +380,7 @@ Química está completa na revisão. Em Biologia, Matemática e Física, 45 ques
 Dono, no mesmo dia: "Arquive sessoes que ja terminaram E GARANTE QUE TODAS TERMINEM TODAS AS QUESTOES". A SR-6 (Geografia) foi
 arquivada. Matéria só termina quando `python3 ferramentas/super-revisao/falta.py <m>` dá zero; a coordenação confere a cada 6 horas,
 retoma a sessão que parar e arquiva a que terminar.
+
+Gabaritos definitivos que existem e ainda não foram lidos (a rede daqui não abre): UFRR 2026 (Edital 93/25-CPV; a busca na web sobre o
+próprio edital diz que na Prova Integral as questões 2 e 9 foram anuladas e a 4 mudou de letra; a SR-3 aplica) e UFT 2023.2 (Copese,
+15/05/2023, em `selecao.uft.edu.br`). Quando um deles abrir, conferir a prova inteira.
