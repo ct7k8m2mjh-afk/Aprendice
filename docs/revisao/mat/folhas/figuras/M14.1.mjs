@@ -29,7 +29,7 @@ const N = numeros(), lim = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, p) =
 /** quem dá a quem: [amigo e andar de onde o livro sai, amigo e andar aonde ele chega]. Entre os dois, ele passa pela mão de cada vizinho */
 export const PASSA = [[3, 6, 2, 4], [3, 5, 1, 3], [4, 7, 1, 4], [4, 6, 0, 3], [4, 5, 0, 4]];
 /** o tempo de cada passagem, em partes: pegar, levantar, cada entrega, pôr na pilha, soltar. A corrente pega o jeito e vai ficando mais rápida */
-const PEGA = 0.28, ERGUE = 0.27, DA = 0.72, POE = 0.3, SOLTA = 0.15, PARTES = PASSA.map(([c, , d]) => PEGA + ERGUE + DA * (c - d) + POE + SOLTA), JEITO = [1.05, 1, 1, 0.98, 0.98];
+const PEGA = 0.28, ERGUE = 0.27, DA = 0.72, POE = 0.3, SOLTA = 0.15, PARTES = PASSA.map(([c, , d]) => PEGA + ERGUE + DA * (c - d) + POE + SOLTA), JEITO = [1.1, 1.05, 1.12, 1.1, 1];
 
 const VAI = { ate: 1, reto: true };
 export const roteiro = {

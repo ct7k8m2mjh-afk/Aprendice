@@ -100,7 +100,7 @@ export const desenho = (H, E = linha.fim) => {
   });
   // a conta, linha por linha: os três iguais ficam um embaixo do outro
   const W = (s) => largura(String(s), C), m = (x, y, s, op = {}) => conta(x, y, s, C, op), EQ = EX(C), F = EQ - C * 0.58, G = EQ + C * 0.58, SN = C * 0.55, wt = W('t'), M = (x, y) => ({ x, y, l: 'mao', dx: C * 0.1, T: C });
-  const x90 = F - wt - 1 - W(V2) / 2, xm = x90 - W(V2) / 2 - SN, x60 = xm - SN - wt - 1 - W(V1) / 2, x150 = F - wt - 1 - W(N.junto) / 2, x300 = G + W(D) / 2, TX = ACABA(C) + 34, IT = TX + wt + C * 0.55, FX = IT + C * 1.45, IG = FX + C * 1.35, HX = IG + C * 0.5 + largura(String(N.h), TM) / 2, qd = (x, y, s) => caixa(x + C * 0.1, y, s, C);
+  const x90 = F - wt - 1 - W(V2) / 2, xm = x90 - W(V2) / 2 - SN, x60 = xm - SN - wt - 1 - W(V1) / 2, x150 = F - wt - 1 - W(N.junto) / 2, x300 = G + W(D) / 2, TX = ACABA(C) + (H < 300 ? 26 : 34), IT = TX + wt + C * 0.55, FX = IT + C * 1.45, IG = FX + C * 1.35, HX = IG + C * 0.5 + largura(String(N.h), TM) / 2, qd = (x, y, s) => caixa(x + C * 0.1, y, s, C);
   const l1 = [[E.p1, V1, x60, 'sen', E.p2], [E.p2, V2, x90, 'cos', E.v3]];
   l1.forEach(([q, s, x, cor, prox], i) => { if (q < 1) return; const luz = 1 - lim(prox * 6), j = Math.max(luz, E.aJ * (1 - E.soma)); n += m(x, L1, s, { cor, luz: j }) + some(m(x + W(s) / 2 + 1, L1, 't', { a: 'start', cor }), i ? lim(E.v3 * 6) : lim(E.p2 * 6)); f += some(qd(x, L1, s), j); });
   n += some(m(xm, L1, '+'), lim(E.p2 * 6)) + some(m(EQ, L1, '='), lim(E.v3 * 6)) + (E.v3 >= 1 ? m(x300, L1, D) : ''); f += E.v3 >= 1 ? some(qd(x300, L1, D), 1 - lim(Math.max(E.aJ, E.soma) * 4)) : '';
@@ -111,7 +111,7 @@ export const desenho = (H, E = linha.fim) => {
   f += (E.v300 >= 1 ? some(qd(FX, L3 - C * 0.5, D), 1 - lim(E.v150 * 6)) : '') + (E.v150 >= 1 ? some(qd(FX, L3 + C * 0.5, N.junto), 1 - lim(E.horas * 6)) : '');
   // quem está a caminho
   v += voa(E.p1, de[1], M(x60, L1), V1) + voa(E.p2, de[2], M(x90, L1), V2, { sai: [-20, 18], chega: [120, KMS + 18 - L1] }) + voa(E.v3, { x: x3, y: KMS, l: 'm', T }, M(x300, L1), D, { sai: [-50, 2], chega: [14, -18] });
-  v += voa(E.v300, M(x300, L2), M(FX, L3 - C * 0.5), D, { sai: [40, -10], chega: [-40, -4] }) + voa(E.v150, M(x150, L2), M(FX, L3 + C * 0.5), N.junto, { sai: [-6, C * 1.25], chega: [-80, L2 + C * 1.1 - L3 - C * 0.5] });
+  v += voa(E.v300, M(x300, L2), M(FX, L3 - C * 0.5), D, { sai: [40, -10], chega: [-40, -4] }) + voa(E.v150, M(x150, L2), M(FX, L3 + C * 0.5), N.junto, { sai: [-30, C * 1.3], chega: [-90, Math.min(L2 + C * 1.1, H - 4) - L3 - C * 0.5] });
   const daH = { x: hx, y: hy, l: 'm', T }; v += voa(E.h1, daH, alvoH[1], N.h, { sai: [-40, 90], chega: [90, -60] }) + voa(E.h2, daH, alvoH[2], N.h, { sai: [0, 60], chega: [0, -40] });
   return o + f + n + v;
 };
