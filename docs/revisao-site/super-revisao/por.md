@@ -158,6 +158,7 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 - P1555f957, P25dfface e P64c597c1 (EMESCAM 2022/1 q56, q59, q60): sem gabarito definitivo publicado; dois especialistas às cegas e o preliminar deram C, A e C. Entram com o gabarito do Aprendice.
 - UFRR 2026 (decisão da coordenação, 30/12, pela busca na web sobre o Edital 93/25-CPV; PDF não lido): q2 (P65edf099) e q9 (P2b2aa288) anuladas pela banca; q4 (Pe24503bc) teve o gabarito alterado (letra nova não conhecida): dois especialistas às cegas marcaram A e A, diferente do preliminar C; entra com o gabarito do Aprendice A (resolução a escrever).
 - P298602be (UFT 2023.2 q14): definitivo publicado em 15/05/2023, ainda não lido; especialistas A e A, preliminar B: anulada pelo Aprendice.
+- Sem resolução escrita (lote por-extra-1, 30/12): Pe24503bc (UFRR q4, A), P888a1ba3 (UDESC 2020.1, B) e Pe350965f (UNIRG 2021.1, C) receberam resolução e passaram pelo auditor. **Pendentes, sem resolução no site:** P448cc999 (PUCPR 2026.2, novela "Viver é prejudicial à saúde", de Jamil Snege) e Pd7b11d0e (UNIRG 2020.1, crônica sobre a felicidade): a letra oficial (B e D) não se explica só com o que a prova mostra, e a web não confirmou os fatos do livro (quem é Harry, Joana, Lucimara, Marcelo e o prefeito; o que a crônica diz da felicidade). Para fechar: ler a novela e o livro, ou liberar imperiossagrados.medium.com na rede da sessão.
 
 ## Gabaritos discutíveis: decisão da coordenação (30/12/2026)
 
