@@ -17,7 +17,7 @@ Crítico de tela (`sonnet`) por conteúdo.
 
 CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3 (28) e H02.4 (18) fechados
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
-H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 (31) fechado (auditado; P7191635b anulada; leigo fechou todas); H03.3 (19) fechado (auditado; P3af6a54d anulada; leigo fechou todas). H03.4 no auditor; H03.5 no leigo.
+H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 (31) fechado (auditado; P7191635b anulada; leigo fechou todas); H03.3 (19) fechado (auditado; P3af6a54d anulada; leigo fechou todas). H03.4 (20) fechado (auditado; leigo fechou todas). H03.5 (85) no professor; H03.6 e H03.7 no professor e no leigo.
 Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
 -2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b, P570c434c.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
@@ -95,6 +95,10 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   a lista de questões do conteúdo não foi percorrida (o crítico não achou a rota; `#/m/his/escada/H01.1` abre a capa).
 
 ## Crítico de tela
+- H02.3 a H02.6 (30/12): 8 questões e 4 listas em 1280 e 1440 px, claro e escuro: sem marca crua, "→" ou "·" fora da
+  regra, texto cortado, rolagem lateral nem erro no console. Achados de tela para a coordenação (média): (1) a 1440 px
+  aparece "resolução em revisão pela banca" enquanto a resolução ainda carrega, sem estado de carregamento;
+  (2) P6aba63f1 a 1440 px no escuro: caixa do print vazia (a 1280 o print aparece).
 - H02.1 e H02.2 (30/12): Pcc43938f, P61886c50, P263a9bfb, Pd0d00db1, P89dee0cd e mais uma, e as listas H02.1/H02.2, em
   1280 e 1440 px, claro e escuro: sem marca crua, sem rolagem lateral, sem erro no console. Achados de tela para a
   coordenação: (1) P89dee0cd: print numa caixa de altura fixa que corta na alternativa D, com a E escondida e sem sinal
