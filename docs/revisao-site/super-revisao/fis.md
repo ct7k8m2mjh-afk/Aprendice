@@ -431,6 +431,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 ## Anuladas pelo Aprendice (dono, 30/12/2026)
 Dois professores novos resolveram as oito questões só pela imagem, sem ver gabarito; nenhum chegou à letra oficial em nenhuma delas:
 P215e58ff (B), P78bf7103 (A), Pa2da1a43 (nenhuma), P98399e41 (A), P37b733c8 (nenhuma), P10f927ec (B), Pd9c1dfbd (E), P18fe5b0f (C).
+Entraram depois, pela coordenação e com o mesmo critério: Pcfc0006a (PUC-Rio 2025), Pf32f80b2 (UPE SSA3 2021) e P3ec4878b (UNIRG 2021/1).
 Motivos em `app/conteudo-fonte/anuladas-aprendice.json`; nada foi apagado, e tirar a linha devolve a questão.
 
 ## CONCLUÍDA em 30/12/2026: 74 conteúdos, 2.895 questões; telas conferidas e testes do site passando
