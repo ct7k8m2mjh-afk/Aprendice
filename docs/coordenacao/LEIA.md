@@ -33,6 +33,11 @@ informações está retardando seu trabalho… melhore"). Vale para toda sessão
   qualquer um pode conferir prova que a oficial está certa e é a única (`Pd4ca228f`, Santa Casa 2024 q40, e `Pd331313a`, UPE 2020
   q86): a prova vai para a resolução.
 
+- **Erro achado se procura em todas** (dono, 30/12/2026: "Precisa verificar as questoes que ja foram publicadas, isso deve ser regra. Se
+  for achado algum erro que pode ter sido cometido anteriormente tem que ser revisado todas novamente para corrigilo"): quem acha um erro
+  que pode se repetir avisa a coordenação das super revisões, que procura o mesmo tipo de erro em todas as questões publicadas, das nove
+  matérias, corrige e registra. Passo a passo e situação de cada busca: `docs/revisao-site/super-revisao/VARREDURAS.md`.
+
 ## 2. A entrega (uma mensagem, neste formato)
 
 ```

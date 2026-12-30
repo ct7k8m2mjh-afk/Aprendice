@@ -14,6 +14,11 @@
 > Ordem: primeiro as questões que ninguém revisou; as já revisadas sem auditor passam por ele no fim da matéria. Continuam
 > valendo no máximo 4 agentes ao mesmo tempo e as 200 buscas por turno.
 
+> **Erro achado se procura em todas (dono, 30/12/2026).** Achou um erro que pode estar em outras questões? Corrija o lote e avise a coordenação
+> no fim dele, com a questão, o erro e como procurar os iguais. O que já entrou no programa: `checa.py` (avisos `ordinal` e `dois-pontos`) e
+> `citacoes.py <m> <sub>`, que compara tudo o que está entre aspas com o texto da prova. Rode os dois em todo lote.
+> Registro das buscas: `VARREDURAS.md`.
+
 Vale para todas as matérias a partir do próximo lote. Substitui o ciclo "professor + aluno (2 etapas)" do
 `PROTOCOLO.md`; o resto do protocolo continua (o que se revisa é o SITE, regras de correção, registro, fim de matéria).
 
