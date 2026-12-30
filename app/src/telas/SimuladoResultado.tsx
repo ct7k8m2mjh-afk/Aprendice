@@ -91,20 +91,11 @@ export function SimuladoResultado() {
     <div className="conteudo estreito">
       <nav className="migalhas"><Link to="/simulados?aba=historico">Simulados</Link><Icone nome="direita" tam={14} /><span>Resultado</span></nav>
       <div className={'res-sim folha' + corMat}>
-        {/* a nota é a maior coisa da tela; o nome do simulado, a data e o tempo são apoio, e a ação forte é refazer o que errou
-            (dono, 30/12/2026, "O que importa é maior") */}
-        <Anel valor={pct} tam={estreita ? 104 : 184} espessura={estreita ? 9 : 14}><span className={'rs-nota' + (f.total > 99 ? ' tres' : '')}><b>{f.acertos}</b><small>de {f.total}</small></span></Anel>
-        <div className="sr-txt">
+        <Anel valor={pct} tam={estreita ? 76 : 112} espessura={estreita ? 8 : 10}><span style={{ fontSize: estreita ? 20 : 26 }}>{Math.round(pct * 100)}%</span></Anel>
+        <div>
           <h1>{f.titulo}</h1>
-          <p className="miolo num"><span>{Math.round(pct * 100)}% de acerto</span>{'\u00a0· '}<span>{formataTempo(f.seg)}</span>{'\u00a0· '}<span>{new Date(f.ts).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}</span></p>
+          <p className="miolo num"><span>{f.acertos} de {f.total} certas</span>{'\u00a0· '}<span>{formataTempo(f.seg)}</span>{'\u00a0· '}<span>{new Date(f.ts).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}</span></p>
           <p className="fraco" style={{ fontSize: 14, marginTop: 6 }}>{f.itens[0]?.p ? 'Selecione uma questão para ver a imagem da prova e o gabarito. A resolução comentada entra depois de aprovada pela banca do Aprendice.' : (nRev === 0 ? 'Nenhum erro e nenhuma questão em branco.' : nRev === 1 ? '1 questão entrou na sua revisão (erro ou em branco).' : `${nRev.toLocaleString('pt-BR')} questões entraram na sua revisão, entre erros e em branco.`)}</p>
-          <div className="fc-acoes sr-acoes">
-            {/* "Refazer erradas" (proposta 2 aprovada pelo dono, 02/12/2026): simulado novo só com as erradas e as em branco;
-                some quando não houve erro, e aí a ação forte é "Outro simulado" */}
-            {nRev > 0 && <Link to={`/simulados/refazer/${f.ts}`} className="btn sr-refazer">Refazer erradas</Link>}
-            <Link to={f.itens.some((x) => x.p) ? '/simulados' : '/simulados?aba=conteudo'} className={'btn' + (nRev > 0 ? ' sec' : '')}>Outro simulado</Link>
-            <Link to="/revisao" className="btn sec">Ir para a revisão</Link>
-          </div>
         </div>
       </div>
       <section className={'secao' + corMat}>
@@ -148,6 +139,11 @@ export function SimuladoResultado() {
           </div>
         )}
       </section>
+      <div className="fc-acoes sr-acoes" style={{ marginTop: 28 }}>
+        {/* "Refazer erradas" (proposta 2 aprovada pelo dono, 02/12/2026): simulado novo só com as erradas e as em branco;
+            some quando não houve erro */}
+        {nRev > 0 && <Link to={`/simulados/refazer/${f.ts}`} className="btn sec sr-refazer">Refazer erradas</Link>}
+        <Link to="/revisao" className="btn sec">Ir para a revisão</Link><Link to={f.itens.some((x) => x.p) ? '/simulados' : '/simulados?aba=conteudo'} className="btn">Outro simulado</Link></div>
     </div>
   );
 }
