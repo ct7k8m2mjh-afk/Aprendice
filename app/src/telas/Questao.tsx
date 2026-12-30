@@ -96,6 +96,9 @@ export function QuestaoTela() {
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
   const [aba, setAba] = useState<AbaPainel>('res');
   const dupla = useGradeDupla();
+  // um botão forte por vez (dono, 30/12/2026, "O que importa é maior"): quem errou é levado para a correção, no painel; quem acertou,
+  // para a próxima questão
+  const segueNoPainel = revelado && dupla && aba === 'res' && !!escolha && escolha !== q?.gab;
   const crono = useCronometro(!revelado, id);
   // tempo total da sessão (barra da questão): soma das questões já feitas nesta tela + a atual
   const acum = useRef(0);
@@ -296,7 +299,7 @@ export function QuestaoTela() {
       ) : (
         <>
           {ant && <button className="q-ant" onClick={() => vaiPara(ant, true)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
-          <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+          <button className={'btn btn-conf' + (segueNoPainel ? ' sec' : '')} onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
         </>
       )}
     </RespostaCartao>
@@ -345,7 +348,7 @@ export function QuestaoTela() {
 
           <aside className="folha q-lado" id="q-lado" aria-label={respNoPainel ? 'Responder, teoria e fonte' : 'Resolução, teoria e fonte'}>
             <AbasPainel aba={aba} aoMudar={setAba} sem={ehQuestaoAprendice(q) ? ['fon'] : undefined} responder={respNoPainel} />
-            <div className="q-lado-corpo" id="q-lado-corpo">
+            <div className={'q-lado-corpo' + (revelado && dupla && !segueNoPainel ? ' calmo' : '')} id="q-lado-corpo">
               {aba === 'res' && (respNoPainel ? resposta : revelado ? (
                 dupla ? (
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{

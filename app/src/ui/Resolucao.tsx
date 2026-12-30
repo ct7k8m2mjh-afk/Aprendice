@@ -136,6 +136,31 @@ function Trecho({ conta, materia }: { conta: string; materia?: string }) {
   return <ul className="cor-expl cor-trecho cor-itens">{itens.map((x, k) => <li key={k}>{txt(x)}</li>)}</ul>;
 }
 
+/** "Alternativa B — 3/10" vira a letra num quadro e a resposta ao lado, em letra maior quanto mais curta ela é: é o que o aluno
+ *  precisa guardar (dono, 30/12/2026, "O que importa é maior"). Texto fora desse formato ("Alternativa C (a incorreta): …") fica
+ *  inteiro, como está nos dados. */
+export function partesDaResposta(s: string): { letra: Letra | null; resto: string; porte: 'curta' | 'media' | 'longa' } {
+  const m = /^\s*(?:Alternativa|Letra)\s+([A-E])\s*(?:[—–:.-]\s*|$)([\s\S]*)$/.exec(s);
+  const resto = (m ? m[2] : s).trim();
+  return { letra: m ? (m[1] as Letra) : null, resto, porte: resto.length <= 18 ? 'curta' : resto.length <= 60 ? 'media' : 'longa' };
+}
+/** Fração comprida não quebra linha: a resposta vai para baixo do quadro da letra, na largura toda ("(4 · cos 85°)/(…)", mat/P41b3cb88). */
+const FRACAO_LARGA = /\((?:[^()]|\([^()]*\)){22,}\)\s*\/|\/\s*\((?:[^()]|\([^()]*\)){22,}\)/;
+/** Ao lado do quadro a resposta começa uma linha: "decrescentes." e "apenas a I." ganham maiúscula; conta e unidade ficam como estão. */
+const comecaResposta = (t: string) => /^(?!(?:sen|cos|tan|log|mol|mdc|mmc|det)\b)[a-zà-ú]{4,}[.,;:]?$/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : comecoDeFrase(t);
+/** O número não se separa da unidade na quebra de linha ("1,97 × 10⁸ m/s"). */
+const colaUnidade = (t: string) => t.replace(/([\d⁰¹²³⁴⁵⁶⁷⁸⁹°]) (?=(?:°C|[kcmMnµ]?(?:m|g|s|L|N|J|W|V|A|K|C|Pa|Hz|mol|cal|eV)|min|h|atm|reais|anos|dias)(?:[²³⁻·/.,;)\s]|$))/g, '$1\u00a0');
+function RespostaCerta({ s }: { s: string }) {
+  const { letra, resto, porte } = partesDaResposta(s);
+  if (!letra) return <p className="cor-resp">{txt(s)}</p>;
+  return (
+    <p className={`cor-resp com-letra ${porte}` + (FRACAO_LARGA.test(resto) ? ' larga' : '')}>
+      <span className="cor-letra"><span className="sr">Alternativa </span>{letra}</span>
+      {resto && <span className="cor-valor">{txt(colaUnidade(comecaResposta(resto)))}</span>}
+    </p>
+  );
+}
+
 export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
   /** computador, painel ao lado (dono, 02/12/2026): a correção em partes, sem rolagem, com "Anterior" e "Próxima";
    *  `fim` é o botão da próxima questão (na última parte) e `inicio` o da anterior (na primeira) */
@@ -168,7 +193,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
   const blResposta = r && (r.resposta || pegadinha) && (
     <div className="cor-bloco cor-resposta">
       <h3 className="cor-tit">Resposta correta</h3>
-      {r.resposta && <p className="cor-resp">{txt(r.resposta)}</p>}
+      {r.resposta && <RespostaCerta s={r.resposta} />}
       {pegadinha && (
         <div className="cor-pegadinha">
           <b>A pegadinha</b>
@@ -214,7 +239,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
           <Icone nome={acertou ? 'check' : marcada ? 'fechar' : 'info'} tam={18} />
         </span>
         <div>
-          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? 'Você acertou' : marcada ? `Você marcou ${marcada}. A resposta correta é ${q.gab}.` : `Gabarito: ${q.gab}`}</h2>
+          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? 'Você acertou' : marcada ? <><span className="res-voce">Você marcou {marcada}.</span> <span className="res-certa">A resposta correta é {q.gab}.</span></> : `Gabarito: ${q.gab}`}</h2>
           {/* a fonte da prova e a do gabarito ficam numa linha só, embaixo da questão (dono, 02/12/2026: nada de fonte no meio
               da correção); aqui só o aviso do gabarito do Aprendice, que o princípio 2 pede também na correção */}
           {origem ?? (avisoGabarito(q) && <p className="res-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>)}
