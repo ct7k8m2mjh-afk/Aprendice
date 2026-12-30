@@ -151,6 +151,9 @@ export function QuestaoTela() {
 
   // Enter logo depois de confirmar não pula a correção (Enter-Enter passava direto; revisão 02/12)
   const reveladoEm = useRef(0);
+  // Enter na correção faz o que o botão principal dela faz: passa as partes e só na última vai à próxima questão
+  // (30/12/2026: antes ele pulava a resolução inteira)
+  const avancaParte = useRef<(() => void) | null>(null);
   const confirma = () => {
     if (!q || !escolha || revelado) return;
     registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
@@ -190,7 +193,12 @@ export function QuestaoTela() {
         e.preventDefault();
         if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; });
         else setEscolha(l);
-      } else if (e.key === 'Enter') { e.preventDefault(); if (!revelado) confirma(); else if (Date.now() - reveladoEm.current > 900) vaiPara(prox); }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (e.repeat) return; // tecla segurada: um toque, um passo
+        if (!revelado) confirma();
+        else if (Date.now() - reveladoEm.current > 900) { if (avancaParte.current) avancaParte.current(); else vaiPara(prox); }
+      }
       else if (k === 'H' && !revelado) { setPista(true); setAba('res'); }
       else if (k === 'P' && !revelado) crono.alterna();
       else if (e.key === 'ArrowRight' && revelado) vaiPara(prox);
@@ -283,12 +291,13 @@ export function QuestaoTela() {
               {!revelado ? (
                 <>
                   {textoPista && <button className="q-dica" onClick={pedeDica} disabled={pista} title="Dica (H)"><Icone nome="lampada" /> Dica</button>}
-                  <button className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
+                  {/* key: "Próxima questão" é outro botão; sem ela o foco de quem clicou aqui ficava nele, e o Enter seguinte pulava a correção */}
+                  <button key="confirma" className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
                 </>
               ) : (
                 <>
                   {ant && <button className="q-ant" onClick={() => vaiPara(ant, true)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
-                  <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+                  <button key="proxima" className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
                 </>
               )}
             </RespostaCartao>
@@ -301,6 +310,7 @@ export function QuestaoTela() {
               {aba === 'res' && (revelado ? (
                 dupla ? (
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
+                    avanca: avancaParte,
                     fim: <button className={'btn' + (!prox && continuaRevisao ? ' longo' : '')} onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>,
                   }} />
                 ) : <>

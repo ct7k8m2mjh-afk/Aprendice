@@ -87,7 +87,7 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }:
       if (e.key === 'Enter' && (e.target as HTMLElement)?.closest?.('button:not([role="radio"]), a, summary, [role="button"]')) return;
       if (!revelado && 'ABCDE'.includes(k) && k.length === 1) { if (q.alts[k as Letra] !== undefined || !Object.keys(q.alts).length) setEscolha(k as Letra); }
       // um Enter logo depois de confirmar não pula a correção (mesma espera de 900 ms da tela da questão)
-      else if (e.key === 'Enter') { e.preventDefault(); if (!revelado) confirma(); else if (Date.now() - reveladoEm.current > 900) termina(); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (e.repeat) return; if (!revelado) confirma(); else if (Date.now() - reveladoEm.current > 900) termina(); }
     };
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
@@ -103,9 +103,9 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }:
         <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
           aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={emTexto}>
           {!revelado ? (
-            <button className="btn btn-conf" disabled={!escolha} onClick={confirma}>Confirmar resposta</button>
+            <button key="confirma" className="btn btn-conf" disabled={!escolha} onClick={confirma}>Confirmar resposta</button>
           ) : (
-            <button className="btn btn-conf" onClick={termina}>Continuar <Icone nome="direita" /></button>
+            <button key="continua" className="btn btn-conf" onClick={termina}>Continuar <Icone nome="direita" /></button>
           )}
         </RespostaCartao>
         {emTexto && <LinhaFonte q={q} />}
