@@ -162,6 +162,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P56cd835f (URCA 2025.2 q98, oficial E): duas alternativas certas: a oficial E e a A trazem, as duas, a classe correta de todas as palavras; e duas palavras da E ("ainda" e "sem") nem aparecem no trecho.
 - Pc176f9c9 (Unifesp Medicina 2020 q2, oficial B): nenhuma alternativa bate com o texto: a oficial B atribui aos brasileiros a máscara da polidez, e o autor diz que o convívio brasileiro é "justamente o contrário da polidez".
 
+- P5bc8e4d7 (PUCPR Medicina 2025/2 q3, oficial B; SR-3, 30/12): dois de três professores às cegas marcaram A, não a oficial B: o texto diz que a Caderneta "apresenta baixa adesão ou escassez de informações", e a B chama a Caderneta, ferramenta de coleta, de aspecto a cuidar.
+
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
 - Pa718264f (Cederj 2025.1 q1, A)
@@ -173,3 +175,4 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - P266a38b3 (PUC-Campinas 2022 q7, A)
 - P6bd0fd04 (UDESC 2025.1 q43, C): a C é a única sequência possível; o alerta já explica a ironia da 1ª proposição.
 - P9e46b252 (UFSM 2025 q105, A)
+- P4cd29465 (UFAM 2026 PSC 3ª etapa q11, E), P5779b76b (Unifor 2026/2 q31, E) e P7d418719 (Unifor 2026/1 q48, D): os dois professores chegaram à oficial, com certeza média (SR-3, 30/12); a resolução explica o ponto discutível.
