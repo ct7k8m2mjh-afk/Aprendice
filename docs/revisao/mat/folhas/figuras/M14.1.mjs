@@ -39,7 +39,7 @@ export const roteiro = {
     { fala: ['O que mais aparece:', { com: 'c2', t: ' moda {moda}.' }], luz: { a2: 1 }, move: { c2: { ate: 1, em: 0.5 }, n2: { ate: 1, em: 0.3, depois: 'c2', conta: 0.8 } } },
     { fala: ['O do meio:', { com: 'c3', t: ' mediana {mediana}.' }], luz: { a3: 1 }, move: { c3: { ate: 1, em: 0.5 }, n3: { ate: 1, em: 0.3, depois: 'c3', conta: 0.8 } } },
     { fala: ['Some todos:', { com: 'soma', t: ' {s} livros.' }], luz: { aT: 1 }, move: { ...Object.fromEntries(V.map((_, i) => ['s' + i, { ...VAI, em: [1.15, 1.15, 1.2, 1.35, 1.5][i], conta: 0.1, ...(i ? { depois: 's' + (i - 1) } : {}) }])), soma: { ate: 1, em: 0.4, depois: 's4', conta: true } } },
-    { fala: ['Divida por {n}:', { com: 'b0', t: ' pilhas iguais.' }], luz: { a5: 1 }, move: { v20: { ...VAI, em: 0.8, conta: 0.2 }, v5: { ...VAI, em: 2.2, conta: 0.2, depois: 'v20' }, tig: { ate: 1, em: 0.4, conta: 0.4, depois: 'v5' }, ...Object.fromEntries(PASSA.map((_, i) => ['b' + i, { ...VAI, em: Math.round(100 * PARTES[i] * JEITO[i]) / 100, conta: 0.1, depois: i ? 'b' + (i - 1) : 'tig' }])) } },
+    { fala: ['Divida por {n}:', { com: 'b0', t: ' pilhas iguais.' }], luz: { a5: 1 }, move: { v20: { ...VAI, em: 0.8, conta: 0.2 }, tig: { ate: 1, em: 0.35, depois: 'v20' }, v5: { ...VAI, em: 2.2, conta: 0.4, depois: 'tig' }, ...Object.fromEntries(PASSA.map((_, i) => ['b' + i, { ...VAI, em: Math.round(100 * PARTES[i] * JEITO[i]) / 100, conta: 0.1, depois: i ? 'b' + (i - 1) : 'v5' }])) } },
     { fala: ['Cada um ficou', { com: 'res', t: ' com {media} livros.' }], luz: { aF: 1 }, move: { desce: { ate: 1, em: 1.9, reto: true, conta: 0.2 }, res: { ate: 1, em: 0.5, depois: 'desce', conta: true } } },
   ],
 };
@@ -75,7 +75,7 @@ const caminho = (j, p, U, tem) => {
 };
 
 /** a base da soma, à esquerda, e a da média, à direita e maior */
-const linhas = (H) => (H >= 330 ? { L1: 32, L2: 42 } : { L1: 30, L2: 38 });
+const linhas = (H) => (H >= 330 ? { L1: 42, L2: 42 } : { L1: 38, L2: 38 });
 export const desenho = (H, E = linha.fim) => {
   const { y0, r, U, LW } = medidas(H), { R: TN } = letras(H), TC = 28, TM = 52, NUM = y0 + 54, NOME = y0 + 71, C = ['cos', 'cos', 'sen', '', ''], fica = 1 - lim(E.v20 * 1.6), T = [E.c2, E.c2, E.c3, 0, 0].map((p) => p * fica);
   let f = '', o = '', n = '', v = '';

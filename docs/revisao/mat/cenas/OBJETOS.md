@@ -187,9 +187,9 @@ O relógio e a barra andam junto com os carros: em todo quadro a posição é a 
 
 O dono, sobre a cena irmã: "Eu quero que ensine a equeacao e a resolucao" e "ERRO de TAMANHOS DE TEXTOS MUITO GRANDES E IGUAIS [...] nao precisa serGRANDE". O guia é DESENHO-DE-VERDADE.md, "Rodada 3".
 
-**Carros:** depois do encontro, a equação do Exemplo é montada com os números do desenho e resolvida, com os iguais um embaixo do outro: 60t + 90t = 300; 150t = 300; t = 300 sobre 150 = 2 h. Fica na tela até o fim, junto com 60 · 2 = 120 km e 90 · 2 = 180 km.
+**Carros:** depois do encontro, a equação do Exemplo é montada com os números do desenho e resolvida, com os iguais das duas primeiras linhas um embaixo do outro: 60t + 90t = 300; 150t = 300. Ao lado, na mesma linha: t = 300 sobre 150 = 2 horas. Fica na tela até o fim, junto com 60 · 2 = 120 km e 90 · 2 = 180 km.
 
-**Média:** a conta fica até o fim: 2 + 2 + 3 + 6 + 7 = 20; média = 20 sobre 5 = 4 livros.
+**Média:** a conta fica até o fim, numa linha só: 2 + 2 + 3 + 6 + 7 = 20; média = 20 sobre 5 = 4 livros.
 
 **O que importa é maior** (o dono, 30/12, 19h38: "organizar e entender quais infrmacoes tem prioridade deixando as com uma fonte maior que as outras"):
 

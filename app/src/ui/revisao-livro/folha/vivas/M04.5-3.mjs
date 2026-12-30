@@ -26,7 +26,7 @@ const N = numeros(), lim = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, p) =
 
 /** o palco: 1,5 px por km. R = o pé da estrada, BAR = o alto da faixa dos 300 km, KMS = a base dos km de cada um, L1 e L2 = as linhas da equação, à esquerda; L3 = a do resultado, à direita e maior */
 export const KM = 1.5, X0 = 114, X = (km) => X0 + km * KM, ALTO = 12;
-export const medidas = (H) => { const R = H >= 330 ? 172 : H >= 300 ? 158 : 134, K = R + (H >= 330 ? 38 : 39), [a, b, c] = H >= 330 ? [38, 76, 84] : H >= 300 ? [34, 70, 84] : [32, 66, 78]; return { R, CA: R - 5, LA: R - 20, BAR: R + 9, KMS: K, L1: K + a, L2: K + b, L3: K + c }; };
+export const medidas = (H) => { const R = H >= 330 ? 172 : H >= 300 ? 158 : 134, K = R + (H >= 330 ? 38 : 39), [a, b, c] = H >= 330 ? [38, 80, 82] : H >= 300 ? [34, 77, 79] : [32, 72, 74]; return { R, CA: R - 5, LA: R - 20, BAR: R + 9, KMS: K, L1: K + a, L2: K + b, L3: K + c }; };
 /** largura dos números e nomes (Inter Tight 700), por px de letra: para o número de um nome sair do lugar exato dele */
 const L21 = { 0: 0.6553, 1: 0.3994, 2: 0.5972, 3: 0.627, 5: 0.6138, 6: 0.6299, 8: 0.6313, 9: 0.6299 }, larg = (s, T) => [...String(s)].reduce((w, q) => w + L21[q] * T, 0);
 /** os iguais da equação ficam em EX, um embaixo do outro; ACABA = onde ela termina */
@@ -41,7 +41,7 @@ export const roteiro = {
     { fala: ['Mais uma hora:', { com: 'enc', t: ' eles se encontram.' }], luz: { aH: 1 }, move: { t2: { ate: 1, em: 2.6, ...VOLTA }, enc: { ate: 1, em: 0.4, depois: 't2', conta: 0.8 } } },
     { fala: ['Em t horas:', { com: 'v3', t: ' juntos, {D} km.' }], luz: { aS: 1 }, move: { p1: { ate: 1, em: 0.9, reto: true, conta: 0.3 }, p2: { ate: 1, em: 1.1, reto: true, conta: 0.3, depois: 'p1' }, v3: { ate: 1, em: 0.9, reto: true, conta: 0.6, depois: 'p2' } } },
     { fala: ['Junte os dois:', { com: 'junta', t: ' {junto}t = {D}.' }], luz: { aJ: 1 }, move: { soma: { ate: 1, em: 0.6 }, junta: { ate: 1, em: 0.3, depois: 'soma', conta: true } } },
-    { fala: ['Divida por {junto}:', { com: 'horas', t: ' {h} horas.' }], luz: { aD: 1 }, move: { v300: { ate: 1, em: 0.8, reto: true, conta: 0.2 }, v150: { ate: 1, em: 1, reto: true, conta: 0.2, depois: 'v300' }, tig: { ate: 1, em: 0.4, depois: 'v150', conta: 0.4 }, horas: { ate: 1, em: 0.45, depois: 'tig', conta: true } } },
+    { fala: ['Divida por {junto}:', { com: 'horas', t: ' {h} horas.' }], luz: { aD: 1 }, move: { v300: { ate: 1, em: 0.8, reto: true, conta: 0.2 }, tig: { ate: 1, em: 0.35, depois: 'v300' }, v150: { ate: 1, em: 1, reto: true, conta: 0.4, depois: 'tig' }, horas: { ate: 1, em: 0.45, depois: 'v150', conta: true } } },
     { fala: ['Carro azul:', { com: 'c1', t: ' {d1} km.' }], luz: { aK1: 1 }, move: { m1: { ate: 1, em: 0.5 }, h1: { ate: 1, em: 1.5, reto: true, conta: 0.4, depois: 'm1' }, c1: { ate: 1, em: 0.4, depois: 'h1', conta: true } } },
     { fala: ['Carro laranja:', { com: 'c2', t: ' {d2} km.' }], luz: { aK2: 1 }, move: { m2: { ate: 1, em: 0.5 }, h2: { ate: 1, em: 1.3, reto: true, conta: 0.4, depois: 'm2' }, c2: { ate: 1, em: 0.4, depois: 'h2', conta: true } } },
   ],
@@ -121,7 +121,7 @@ export const frase = 'lado';
 export const nota = (H, { k, pedacos, E }, _estilo = frase, { z = 1 } = {}) => {
   const { LA, CA, R, KMS, L1, L2, L3 } = medidas(H), [a, b] = lugar(anda(E.t1) + anda(E.t2)).map(X), t = nota2(z), alto = 22, fim = alto + t.salta + 8, cor = ['', '', '', '', '', '', 'sen', 'cos'][k];
   // a seta passa por cima dos morros: um fio da cor da folha por baixo dela, para se ver no claro e no escuro
-  const aura = (svg) => svg.replace(/<path class="f-traco" d="([^"]*)"\/>/g, (r, d) => `<path class="f-traco" style="stroke:var(--cad-papel);stroke-width:6.5" d="${d}"/>`) + (svg.match(/<path class="f-traco"[^>]*>/g) || []).join('');
+  const aura = (svg) => svg.replace(/<path class="f-traco"[^>]* d="([^"]*)"\/>/g, (r, d) => `<path class="f-traco" style="stroke:var(--cad-papel);stroke-width:6.5" d="${d}"/>`) + (svg.match(/<path class="f-traco"[^>]*>/g) || []).join('');
   const la = (x, y, seta, depois = false) => aura(aoLado(pedacos, { x, y, cor, seta, depois, ...t }));
   if (k === 0) return la(268, alto, [[312, fim], [318, fim + 20], [334, R - 36]]);
   if (k === 1) return la(250, alto, [[250 + largura('Uma hora:', t.t1) + 9, alto - 6], [400, alto - 6], [RX - 62, RY(H) - 28]]);
@@ -130,7 +130,7 @@ export const nota = (H, { k, pedacos, E }, _estilo = frase, { z = 1 } = {}) => {
   const { C, M: TM } = letras(H), x = ACABA(C) + 50;
   if (k === 3) return la(x, KMS + (H < 330 ? 40 : 42), [[x - 8, KMS + 36], [x - 20, KMS + 34], [x - 34, L1 - 5]], true);
   if (k === 4) return la(x, L2 - 6, [[x - 8, L2 - 12], [x - 20, L2 - 14], [x - 34, L2 - 9]]);
-  if (k === 5) { const u = ACABA(C) + 34 + C * 3.9; return la(u, KMS + (H < 330 ? 25 : 27), [[u - 8, KMS + 21], [u - 22, KMS + 20], [u - 34, L3 - C * 1.25]]); }
+  if (k === 5) { const u = ACABA(C) + 34 + C * 3.9; return la(u, KMS + (H < 300 ? 22 : H < 330 ? 25 : 27), [[u - 8, KMS + 21], [u - 22, KMS + 20], [u - 34, L3 - C * 1.25]]); }
   if (k === 7) return la(290, alto, [[340, fim], [350, fim + 8], [b + 34, LA - 42]]);
   return la(180, alto, [[208, fim], [202, fim + 14], [a - 42, CA - 40]]);
 };
