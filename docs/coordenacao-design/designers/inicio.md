@@ -164,7 +164,7 @@ Não contam como Sim:
   - no escuro, fundo `#1A1712` e cartão `#24201A`.
 
   A cor de matéria entra só pela classe `.m-<id>`.
-- **Cor da marca:** tinta `#2B2722` (creme `#E9E3D8` no escuro), com um único detalhe em lima `#B6D312` (sublinhado, ponto, selo, canhoto do ingresso). O lima nunca é texto sobre o creme. Verde, vermelho e âmbar ficam só para certo, errado e aviso.
+- **Cor da marca:** tinta `#2B2722` (creme `#E9E3D8` no escuro), com um único detalhe em lima `#CFF002` (sublinhado, ponto, selo, canhoto do ingresso). O lima nunca é texto sobre o creme. Verde, vermelho e âmbar ficam só para certo, errado e aviso.
 - **Fontes:**
   - títulos de tela e de bloco, nome da prova e números grandes do Início em Inter Tight (800 com 25/32 px; 700 com 19/21 px);
   - textos em Familjen Grotesk;

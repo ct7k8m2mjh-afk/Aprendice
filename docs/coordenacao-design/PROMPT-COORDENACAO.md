@@ -102,7 +102,7 @@ Ao terminar cada pedido, diga em poucas linhas o que fez.
 - O ícone que "salta 10 px" no hover (`DESIGN.md`, pedidos de 09/11) contra "ícones sem animação" (`CLAUDE.md`). Não mude nenhum dos dois até o dono decidir. Leve a questão a ele uma vez, pela caixa.
 - `docs/resolucoes/PROMPT-SESSAO-ATELIE.md` (27/11) está desatualizado: manda prints na conversa e publicar direto. **Não siga esse arquivo.**
 - `PLANO-REDESENHO.md` (29/11) fala em propostas "computador e celular" e numa página antiga de aprovação. Isso foi superado pela regra de 07/12: só computador e a página atual.
-- O `DESIGN.md` ainda descreve abas retiradas (Hoje, Desempenho, as abas antigas da Revisão) e o verde-marca antigo. A marca hoje é tinta #2B2722 com detalhe lima #B6D312.
+- O `DESIGN.md` ainda descreve abas retiradas (Hoje, Desempenho, as abas antigas da Revisão) e o verde-marca antigo. A marca hoje é tinta #2B2722 com detalhe lima #CFF002.
 
 ---
 
@@ -180,7 +180,7 @@ Ao terminar cada pedido, diga em poucas linhas o que fez.
   - correção e teoria em Literata;
   - DM Sans só no login;
   - nunca peso abaixo de 400 em texto.
-- **Marca:** tinta #2B2722 (creme #E9E3D8 no escuro) com um único detalhe em lima #B6D312, que nunca é texto sobre creme. O logo é sempre o componente `<Logo>` com `app/src/ui/logo-path.ts`. Não copie o desenho, e ele não muda sem pedido do dono.
+- **Marca:** tinta #2B2722 (creme #E9E3D8 no escuro) com um único detalhe em lima #CFF002, que nunca é texto sobre creme. O logo é sempre o componente `<Logo>` com `app/src/ui/logo-path.ts`. Não copie o desenho, e ele não muda sem pedido do dono.
 - **Proibido:** emoji, visual "de IA", glifo como ícone, rótulo-chamada acima de título, brilho ou sombra colorida, verde, vermelho ou âmbar fora de certo, errado e aviso. A sombra nunca substitui a borda.
 - **Fração sempre empilhada**, em texto, fórmula e animação.
 - **Ícones:** sem animação própria e sem sombra; no hover, o salto de 10 px aprovado pelo dono em 09/11 continua (DESIGN.md). Os aprovados ficam em `docs/icones/<matéria>/`, sempre no mesmo lugar e tamanho. Subtema não tem ícone: leva um pontinho de 8 px na cor da matéria.
