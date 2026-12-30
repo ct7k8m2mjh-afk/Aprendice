@@ -404,3 +404,11 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - Pbf412c45 (UTFPR 2025 q47, B)
 - P12681577 (Unifor 2026.1 q13, C): a letra depende de ler os 30% sobre a área acumulada; o alerta já explica.
 - P0ef1d70b (Unitins 2025/1 q15, D)
+
+## Questões que entraram no meio da revisão (30/12/2026, ordem do dono: "GARANTE QUE TODAS TERMINEM TODAS AS QUESTOES")
+Feito pela SR-4, no fluxo com auditor. 28 questões (M01.1 a M04.3 e M15.1). P17aea30d (UFRR 2022 q13) não tinha resolução: escrita e auditada. **O print dela não mostra a alternativa E (cos 2x)**; a resolução diz o que ela é. Refazer o recorte quando o caderno abrir.
+Professor às cegas: todas as letras iguais à oficial. Aluno leigo (sonnet): todas certas só com a resolução; em Pfeeddf12 faltava explicar o logaritmo, já corrigido. Auditor em cada resolução
+inteira e outro agente nas mudanças dele: nada a refazer. Tela, 47 questões das quatro matérias: 1440 claro e 1280 escuro, sem erro de console nem
+rolagem lateral; oito animações vistas do início ao fim. `falta.py` dá zero.
+De código, sem correção (já conhecidos): marca-texto no último item da lista, mesmo quando não é o resultado (P5c534dc5, Pc2408d84); frações de linhas
+seguidas quase se encostando (Pf2a416ee, Pc6b5295b); valor quebrado entre linhas, "R$ / 1 078,00" (P7fbbf1b9); palavra comum em letra de conta ("anos", "dia").

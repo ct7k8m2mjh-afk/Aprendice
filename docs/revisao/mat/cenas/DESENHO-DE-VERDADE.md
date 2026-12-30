@@ -126,3 +126,67 @@ A conta não muda: 6 · 10 = 60, 60 sobre 4 = 15 dias. Volta como `rev-desenho-m
 2. Mover. 3. Muro. 4. Caixa. Cada uma vai à página assim que fica pronta.
 Troque as propostas antigas pelas novas na página. Teto desta rodada: 40 créditos. Antes de mandar cada uma, as provas de sim ou não da primeira parte e a prova da sequência.
 Cubo, cone, gráfico e `rev-espacos-caderno` esperam estas quatro.
+
+---
+
+# Rodada 3 (resposta de 30/12, 17h40, a `rev-desenho-mover-2`)
+
+> "Eu quero que ensine a equeacao e a resolucao porque voce esta indicando papel VEGETAL”????? o espacamento esta bom entre as linhas porem continua com o ERRO de TAMANHOS DE TEXTOS MUITO GRANDES E IGUAIS. Percebe que isso sera passado ao aluno em uma tela de computador entao nao precisa serGRANDE"
+
+**O que fica:** a entrelinha da nota (0,82) está aprovada. Não mexa mais nela.
+**O que muda:** a cena ensina a equação, e as letras ficam menores e com tamanhos diferentes.
+
+## A regra que ele explicou: quem ensina é a equação
+O aluno abriu a página para aprender `f(x − 2)`, e a frase falava de papel vegetal. O objeto virou o assunto.
+- **Objeto só entra quando o problema fala dele** (água e torneira, muro e pedreiros, caixa e bolas). Assunto abstrato (função, equação, polinômio, logaritmo) não ganha objeto inventado: o desenho é o gráfico e a conta.
+- **Toda frase diz o que se faz na conta**, e não o que se faz com o desenho. Proibido: "copie", "papel", "lápis", "risque".
+- **A resolução aparece inteira**, linha por linha, do jeito que um professor faz no quadro: escreve a equação, troca o x, resolve, marca o ponto, repete, e só então liga os pontos.
+- Vale também para muro e caixa: o pedreiro e o camaleão mostram, mas quem fica na tela no fim é a conta resolvida.
+
+## 1. Mover (M05.3 p.3), de novo, sem papel e sem lápis: `rev-desenho-mover-3`
+Quatro equações, uma de cada vez; a que está sendo ensinada tem a conta ao lado. O número sai do gráfico e vai para a conta, o resultado volta e vira o ponto novo (peça `viaja`, já pronta).
+
+| Equação | A resolução na tela | O que se vê no gráfico |
+|---|---|---|
+| `f(x) = x²` | x = 1: 1² = 1 | marca (0, 0), (1, 1) e (−1, 1), depois a curva passa por eles |
+| `f(x) + 2` | 1² + 2 = 3 | o ponto (1, 1) sobe 2 e para em (1, 3); os outros sobem os mesmos 2; a curva vai junto |
+| `(x − 2)²` | x − 2 = 0, o −2 atravessa o igual e vira +2, x = 2 | o vértice anda de 0 até 2 |
+| `(x + 2)²` | x + 2 = 0, x = −2 | o vértice anda de 0 até −2 |
+| `−x²` | −(1²) = −1 | o ponto (1, 1) desce até (1, −1); a curva vira |
+
+- A passagem do termo pelo igual é a mesma do "Assistir resolução" do site: o termo anda e troca o sinal.
+- Frase curta por momento, falando da conta: "Soma fora: a altura sobe 2." "Zera o parêntese: x = 2."
+- A curva tracejada de `x²` fica parada no fundo, para comparar.
+- **Prova do cego:** quem só viu o vídeo responde "por que `(x − 2)²` vai para a direita?". A resposta tem de ser "porque o parêntese dá 0 em x = 2". Se não for, refaça.
+
+## 2. Tamanho das letras do caderno: `rev-tamanhos-caderno` (substitui `rev-espacos-caderno`)
+**Medido na M05.3, em 1440 × 900:** título 36; subtítulo 22; texto 21; regra da tabela 21; fórmulas embaixo dos gráficos 21; pergunta do exemplo 21; aviso 20; passos 18; rótulos do desenho 18; conta à mão 28,5; nota 26 e 30. São sete papéis diferentes entre 18 e 22 px: por isso parecem todos iguais. A pauta é de 30 px.
+
+**Ponto de partida, para testar, não para copiar** (o texto de curso do Duolingo no computador fica perto de 16):
+
+| Papel | Hoje | Testar |
+|---|---|---|
+| Título da página | 36 | 28 a 32 |
+| Subtítulo | 22 | 18 a 19 |
+| Texto | 21 | 16 a 17 |
+| Tabela: cabeçalho / linha | 16,5 / 21 | 13 / 15 a 16 |
+| Pergunta do exemplo | 21 | 16 a 17, mais forte |
+| Passo do exemplo | 18 | 14 a 15 |
+| Conta à mão | 28,5 | 21 a 23 (é a que mais importa: a maior depois do título) |
+| Nota do desenho | 26 e 30 | 18 e 21 |
+| Rótulo e número do eixo | 18 | 13 a 14 |
+
+- **Cada papel com um tamanho que se distingue do vizinho** (pelo menos 1,15 vez), e no máximo seis tamanhos na página. O olho deve achar, nesta ordem: título, conta, texto, detalhe.
+- **A pauta acompanha:** se o texto encolhe e a linha continua em 30, o caderno volta a ficar espalhado. Mantenha a proporção de hoje (30 ÷ 21 = 1,43), que ele aprovou: texto 17 pede pauta de 24 ou 25.
+- **O espaço que sobrar é do desenho e da conta**, não de texto novo. Não estique a página para preencher.
+- **Nada abaixo de 13 px**, e contraste de leitura no claro e no escuro.
+- **Prancha antes de propor:** a mesma página (M05.3 p.2 e p.3) em três escalas, lado a lado, no tamanho real de 1440 × 900 e em 1366 × 657. Guarde em `referencias/prancha-tamanhos.jpg`. Um agente de fora diz qual lê melhor, sem saber a sua.
+- **Tokens, não números soltos:** os tamanhos entram num lugar só do `folha.css` (e de `ferramentas.mjs`, para os desenhos), com teste que falha se uma página usar outro. Passe `confere_folhas.cjs` nas 75 folhas: nada cortado, nenhuma folha com metade vazia.
+- **Na página de aprovação:** três opções lado a lado na mesma proposta, com o antes; título e uma frase.
+
+## 3. Muro e caixa
+Já saem com a nota em 18 e 21 e os rótulos em 14, sem esperar a escala do caderno, e com a conta resolvida na tela até o fim.
+
+## Ordem e entrega
+1. `rev-desenho-mover-3`. 2. `rev-tamanhos-caderno`. 3. `rev-desenho-muro-2`. 4. `rev-desenho-caixa-2`. Cada uma vai à página assim que fica pronta, sem esperar as outras. Sem gerar imagem para o mover (não há objeto). O resto do teto da Rodada 2 continua valendo.
+Tire da página o que já tem resposta, menos as três últimas decisões (a página faz isso sozinha).
