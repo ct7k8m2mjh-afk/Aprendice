@@ -29,7 +29,7 @@ const TP = tempoMjs as {
   volta: (L: Linha, t: number) => number; avanca: (L: Linha, t: number) => number; pronto: (L: Linha, k: number) => number;
   assenta: (L: Linha, t: number) => number; arrasta: (L: Linha, t: number, d: number) => number;
 };
-const CENAS = import.meta.glob(['./vivas/*.mjs', '!./vivas/{tempo,solido,ferramentas,ilustra,nota}.mjs']) as Record<string, () => Promise<Cena>>;
+const CENAS = import.meta.glob(['./vivas/*.mjs', '!./vivas/{tempo,solido,ferramentas,ilustra,nota,letras,obra,pedreiro}.mjs']) as Record<string, () => Promise<Cena>>;
 const arquivo = (nome: string) => `./vivas/${nome}.mjs`;
 /** as imagens já abertas ficam aqui: o navegador não as solta, e cada quadro as pinta na hora */
 const ABERTAS = new Map<string, HTMLImageElement>();
