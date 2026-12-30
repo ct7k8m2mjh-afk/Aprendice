@@ -7,6 +7,7 @@ import { ResolucaoAnimada } from './ResolucaoAnimada';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { textoCorrecao } from '../logica/aspas';
 import { itensDaConta } from '../logica/motorConta';
+import { erroEPegadinha } from '../logica/pegadinhaRepetida';
 
 /** texto da correção: aspas curvas, ordinal certo e frações empilhadas (o texto dos dados não muda) */
 const txt = (s: string) => comFracoes(textoCorrecao(s));
@@ -17,6 +18,7 @@ import { materiaDaArea } from '../dados/provasCompletas';
  * Correção da questão (decisão do dono, 05/11/2026): só 4 blocos, nesta ordem —
  * 1. Por que eu errei (res.erradas[letra marcada]; some quando acerta) · 2. Resposta correta + a pegadinha
  * (res.resposta + res.armadilha) · 3. Resolução animada · 4. Por que as outras estão erradas (fechado).
+ * Se a letra marcada é a da pegadinha e os dois textos contam o mesmo erro, ele aparece uma vez só, no bloco 1 (30/12/2026).
  * Os demais campos (antes, checagem, essencial, alerta, pista, caminhos) continuam nos dados e não ocupam a correção.
  */
 /** Resolução animada (vídeo) só em Biologia, Química, Matemática e Física (dono, 09/11/2026);
@@ -154,20 +156,23 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
   useEffect(() => setAbertas(false), [q.id, marcada]);
   const animada = ANIMADAS.has(mat || '');
   const temPassos = !!r && ((r.passos && r.passos.length > 0) || (r.quadro && r.quadro.length > 0));
+  // marcou justamente a letra da pegadinha: o mesmo erro não é contado duas vezes (logica/pegadinhaRepetida.ts)
+  const caiu = erroEPegadinha(r, q.gab, marcada);
+  const pegadinha = caiu ? null : r?.armadilha;
   const blErrei = erradaTxt && (
     <div className="cor-bloco cor-errei">
-      <h3 className="cor-tit">Por que eu errei</h3>
-      <p className="cor-expl">{txt(erradaTxt)}</p>
+      <div className="cor-tit-l"><h3 className="cor-tit">Por que eu errei</h3>{caiu && <span className="etq aviso">Você caiu na pegadinha</span>}</div>
+      <p className="cor-expl">{txt(caiu ? comecoDeFrase(caiu) : erradaTxt)}</p>
     </div>
   );
-  const blResposta = r && (r.resposta || r.armadilha) && (
+  const blResposta = r && (r.resposta || pegadinha) && (
     <div className="cor-bloco cor-resposta">
       <h3 className="cor-tit">Resposta correta</h3>
       {r.resposta && <p className="cor-resp">{txt(r.resposta)}</p>}
-      {r.armadilha && (
+      {pegadinha && (
         <div className="cor-pegadinha">
           <b>A pegadinha</b>
-          <p className="cor-expl">{txt(comecoDeFrase(r.armadilha))}</p>
+          <p className="cor-expl">{txt(comecoDeFrase(pegadinha))}</p>
         </div>
       )}
     </div>
