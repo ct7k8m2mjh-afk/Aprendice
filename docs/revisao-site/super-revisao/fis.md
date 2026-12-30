@@ -434,6 +434,18 @@ P215e58ff (B), P78bf7103 (A), Pa2da1a43 (nenhuma), P98399e41 (A), P37b733c8 (nen
 Entraram depois, pela coordenação e com o mesmo critério: Pcfc0006a (PUC-Rio 2025), Pf32f80b2 (UPE SSA3 2021) e P3ec4878b (UNIRG 2021/1).
 Motivos em `app/conteudo-fonte/anuladas-aprendice.json`; nada foi apagado, e tirar a linha devolve a questão.
 
+### Segunda leva (30/12/2026)
+A coordenação pediu o mesmo teste nas outras com ressalva. Foram 25: todas em que algum professor às cegas não tinha chegado à oficial e as de
+enunciado com defeito. Dois professores novos, só pela imagem. Letras (professor 1, professor 2) contra a oficial:
+- **Anuladas, 15:** Pdaa444fc (B, B; D), P5c3428af (C, C; A), Ped0dc1fd (A, A; D), Ped1f3d2d (B, B; A), P00f118ba (D, D; C), Peeafb65b (nenhuma certa),
+  P614466eb (A, A; D), P4e91097e (C, C; E), Pc292916a (E, E; B), Pd1159c8b (D, B; D), P6b7b7c37 (E, E; C), P78bfe63d (A, A; D),
+  Pcf8a74a9 e P4de453e6 (os dois só chegam à oficial adivinhando a intenção; como está escrito, nenhuma certa), Pbeca3447 (A e E certas).
+- **Ficam, 10 (os dois na oficial):** Pca5f62a3 (B), P3f17afef (B), Pc0e0d5a1 (E), P7af99cc3 (C), Pe1bf4a77 (A), P0e87de45 (B), P193cf99a (B),
+  P5ed062ee (B), Pf3199817 (C), P1f070e95 (B). Em Pe1bf4a77, P0e87de45 e P193cf99a os números são irreais, mas a resposta pedida é única.
+- **Anuladas por dado faltando, 2:** P475c2bc7 (UPE) e P2c788e44 (UFAM): os cadernos não abrem nesta rede; voltam quando o print for refeito.
+- P8de70adc (Fatec 2025/1 q26): a transcrição já está completa, com os 95 °F. Nada a fazer.
+Estas linhas valem sobre as notas antigas de "gabarito com ressalva" acima.
+
 ## CONCLUÍDA em 30/12/2026: 74 conteúdos, 2.895 questões; telas conferidas e testes do site passando
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
