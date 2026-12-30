@@ -446,6 +446,16 @@ enunciado com defeito. Dois professores novos, só pela imagem. Letras (professo
 - P8de70adc (Fatec 2025/1 q26): a transcrição já está completa, com os 95 °F. Nada a fazer.
 Estas linhas valem sobre as notas antigas de "gabarito com ressalva" acima.
 
+### Terceira leva: os 23 alertas com ressalva séria (30/12/2026)
+Lista da coordenação, tirada do campo `alerta`.
+- **Só redação ou aproximação, resposta única, ficam sem novo teste (8):** Pb899e1ed, Pc7e7dfd3, P4b53d389, P2c0e1fa4, Pd6e5803f, P6c5e303f, Pebd84039, P877ce3aa.
+- **Teste às cegas (15, com 2 de controle, P55917de2 e Pcfb42904):** os dois professores marcaram a letra oficial em todas e não viram defeito nas de controle.
+  - **Anuladas (5):** P710ce698, Pea649ba9, Pa8ac08bb, P999381f0 (os dois: a rigor não há alternativa certa, por erro de física ou dado faltando) e P08dd210d
+    (os dois: ao pé da letra, só a D cumpre o enunciado).
+  - **Ficam (10):** P621070f0, Pcca211b2, Pd64fa892, Pfbe39950, Pa6cf7d38, Pdf9f53fa, P4bd9fa8f, Pc0cd74da, P2aace0af, P5f7ff111. A resposta é única. Conferido
+    que o aluno vê a ressalva no passo ou na pegadinha em Pcca211b2 (sinal de A), Pd64fa892 (falta Bernoulli), Pfbe39950 (barco com o pescador),
+    Pa6cf7d38 (microscópio) e Pc0cd74da (pressão total).
+
 ## CONCLUÍDA em 30/12/2026: 74 conteúdos, 2.895 questões; telas conferidas e testes do site passando
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
