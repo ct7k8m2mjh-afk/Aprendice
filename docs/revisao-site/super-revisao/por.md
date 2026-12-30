@@ -17,7 +17,7 @@ confirma na web 3–4 fatos) → conferência só do que o auditor mudou → `fi
 falhas. As já revisadas de P01.1 e P01.2 passam pelo auditor no fim da matéria. Questões já revistas: `por-revisadas.json`
 (`sr3.py lote por <sub> 0` monta o próximo lote só com questões fora dessa lista).
 Direitos (para o dono): o print de P8a92fa5 (Unesp 2022) tem marca d'água do Objetivo; o Texto 8 da UDESC (Pda751756) cita o Brasil Escola como fonte do próprio texto da prova (a resolução não cita o site).
-Transcrição estragada (para a coordenação): P87b60c52 e Pf06032f2 (P01.4; texto quebrado, comando ilegível), P376996c7 (texto do box colado na alternativa D), P8a92fa5 (alternativa E cortada em "nos quais ninguém pensa"); Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
+Transcrição estragada (para a coordenação): P930b3687 (PUC-SP 2024 q44, texto ilegível; P28dd1ccf e P5eb62821 com número da questão colado na alternativa D); P87b60c52 e Pf06032f2 (P01.4; texto quebrado, comando ilegível), P376996c7 (texto do box colado na alternativa D), P8a92fa5 (alternativa E cortada em "nos quais ninguém pensa"); Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
 (resíduos "13", "01", "#####" nas alternativas), P2f2c8bc1 (trecho de Capitães da Areia colado na alternativa E),
 P54279fd0 (números romanos e grifo perdidos), P789b2ec7 (UERJ: o conto "Cena antiga" falta no print e no texto; só
 aparece na questão 13, P8d051273), Pead22660 e P476d1428 (alternativas sem letra no texto transcrito), P88dd1905 (trecho do romance colado na
