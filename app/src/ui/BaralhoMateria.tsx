@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { Icone, type NomeIcone } from './Icone';
 import { plural } from './comum';
@@ -87,6 +87,11 @@ function leVolta(m: Onde): { mod: string; y: number } | null {
 /** só a desta tela: abrir a matéria não apaga de onde o aluno saiu na capa de todas */
 function esqueceVolta(m: Onde) { if (leVolta(m)) try { sessionStorage.removeItem(CHAVE_VOLTA); } catch { /* sem armazenamento */ } }
 
+/** ao voltar da sessão, a tela já nasce na rolagem de onde o aluno saiu, sem mostrar o alto antes */
+function useRolagemDeVolta(onde: Onde, voltando: boolean) {
+  useLayoutEffect(() => { const de = voltando ? leVolta(onde) : null; if (de) window.scrollTo({ top: de.y, behavior: 'instant' }); }, [onde]); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
 /** quantas cartas aparecem atrás da primeira no montinho do tema */
 const atras = (n: number) => (n <= 1 ? 0 : n <= 3 ? 1 : n <= 7 ? 2 : 3);
 
@@ -123,6 +128,7 @@ export function BaralhoMateria({ m, nome, cartoes, flash, temas, ocultos, voltan
   const novato = tudo.novos === tudo.total;
   const n = tudo.sessao, espera = tudo.venc || tudo.novos;
   const raiz = useRef<HTMLDivElement>(null);
+  useRolagemDeVolta(m, voltando);
   useEffect(() => {
     const de = voltando ? leVolta(m) : null;
     if (!de) {
@@ -186,7 +192,7 @@ export function BaralhoMateria({ m, nome, cartoes, flash, temas, ocultos, voltan
           </ul>
         </section>
       )}
-      <p className="fraco bar-nota">Errou, o cartão volta hoje. Quase acertou, volta amanhã. Acertou, volta cada vez mais tarde: em 1, 3, 7, 16, 35 e 80 dias, ou antes, se a prova estiver perto.{montes.some((x) => !x.r.sessao) ? ' No treino extra, acertar não muda a data.' : ''} Acento ou letra errada não tira o acerto: o site só avisa.{ocultos ? ` ${plural(ocultos, 'cartão marcado', 'cartões marcados')} com “Não” ${ocultos === 1 ? 'sai' : 'saem'} das próximas sessões.` : ''}</p>
+      <p className="fraco bar-nota">Errou, o cartão volta hoje. Quase acertou, volta amanhã. Acertou, volta cada vez mais tarde: em <span className="bar-junto">1, 3, 7, 16, 35 e 80 dias</span>, ou antes, se a prova estiver perto.{montes.some((x) => !x.r.sessao) ? ' No treino extra, acertar não muda a data.' : ''} Acento ou letra errada não tira o acerto: o site só avisa.{ocultos ? ` ${plural(ocultos, 'cartão marcado', 'cartões marcados')} com “Não” ${ocultos === 1 ? 'sai' : 'saem'} das próximas sessões.` : ''}</p>
     </div>
   );
 }
@@ -217,6 +223,7 @@ export function BaralhoGeral({ nome, materias, voltando, aoComecar, aoEscolher }
     return x ? { m: x.m, c: x.cartoes.find((c) => c.id === id.id), leque: l.slice(1).map((y) => y.m) } : null;
   }, [materias]);
   const raiz = useRef<HTMLDivElement>(null);
+  useRolagemDeVolta('todas', voltando);
   useEffect(() => {
     const de = voltando ? leVolta('todas') : null;
     const t = setTimeout(() => {

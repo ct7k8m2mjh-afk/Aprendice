@@ -73,6 +73,7 @@ export function FlashcardsGeral() {
   const pedido = (() => { const c = qs.get('c'), m = c && conteudos ? ativas.find((x) => (cartoesDe[x] || []).some((k) => k.id === c)) : undefined; return m ? { m, id: c! } : null; })();
   const loc = useLocation(), visita = loc.key, tipoNav = useNavigationType(), nav = useNavigate();
   const recarregou = tipoNav === 'POP';
+  const estadoNav = loc.state as { volta?: boolean; doBaralho?: boolean } | null;
   const uma = escolhidasDisp.length === 1 ? escolhidasDisp[0] : null;
   const so = (() => { const x = qs.get('so') || ''; return x === 'treino' || (uma && (x === 'venc' || x === 'novos')) ? x : ''; })() as PedidoFlash['so'];
   const temas = (uma && conteudos?.[uma]?.modulos) || [];
@@ -129,7 +130,13 @@ export function FlashcardsGeral() {
   const comeca = (mod: string, tipo: string) => {
     esquece(ativas.join(',') + (tipo || mod ? `|${tipo}|${mod}` : ''));
     setRodada(null);
-    nav(enderecoDe(escolhidasDisp, mod, tipo));
+    nav(enderecoDe(escolhidasDisp, mod, tipo), { state: { doBaralho: true } });
+  };
+  /** da sessão para o baralho: a sessão aberta por ele volta um passo no histórico; a de um link direto dá o lugar ao baralho.
+   *  Assim o Voltar do navegador não passa de novo pelas sessões que o aluno já deixou */
+  const volta = () => {
+    setMenu(false);
+    if (estadoNav?.doBaralho) nav(-1); else nav(enderecoDe(escolhidasDisp), { replace: true, state: { volta: true } });
   };
   /** as matérias pedidas: uma abre no baralho dela; várias, ou todas, começam uma rodada nova */
   const vai = (l: MateriaId[]) => {
@@ -152,7 +159,7 @@ export function FlashcardsGeral() {
       <h1>Flashcards</h1>
       <div className="fcard-acts">
         {((uma && !naMesa) || treino) && !(rodada && rodada.k === chave && rodada.i >= rodada.fila.length) && (
-          <button type="button" className="fcard-esc fcard-volta" onClick={() => { setMenu(false); nav(enderecoDe(escolhidasDisp), { state: { volta: true } }); }}><Icone nome="esquerda" tam={18} /><span>Voltar</span></button>
+          <button type="button" className="fcard-esc fcard-volta" onClick={volta}><Icone nome="esquerda" tam={18} /><span>Voltar</span></button>
         )}
         <div className="fcard-escw">
           <button type="button" className={'fcard-esc' + (menu ? ' fcard-aberto' : '') + (primeira ? ' fcard-destaque' : '')} aria-haspopup="dialog" aria-expanded={menu}
@@ -183,7 +190,7 @@ export function FlashcardsGeral() {
       <div className="vazio"><p>Não foi possível abrir os flashcards de {nomeFiltro(escolhidas, MATERIAS_COM_CONTEUDO)}.</p><button type="button" className="btn sec" onClick={() => location.reload()}>Tentar de novo</button></div>
     </div></div>
   );
-  const voltando = recarregou || !!(loc.state as { volta?: boolean } | null)?.volta;
+  const voltando = recarregou || !!estadoNav?.volta;
   const doBaralho = (m: MateriaId) => ({ m, nome: infoMateria(m)?.nome || m, cartoes: ativosDe(m), flash: (e.materias[m] || estadoMateriaVazio()).flash });
   if (conteudos && uma && naMesa) return (
     <div className="conteudo fcard-tela"><div className="fcard-col">
@@ -215,7 +222,7 @@ export function FlashcardsGeral() {
         {cab}
         <FimRodada itens={itens}>
           {uma ? (<>
-            <Link to={enderecoDe([uma])} state={{ volta: true }} className="btn">Voltar ao baralho</Link>
+            <button type="button" className="btn" onClick={volta}>Voltar ao baralho</button>
             <Link to={`/m/${uma}`} className="btn sec">Ir para {infoMateria(uma)?.nome}</Link>
           </>) : (<>
             <button type="button" className="btn" onClick={novaRodada}>Nova rodada</button>
