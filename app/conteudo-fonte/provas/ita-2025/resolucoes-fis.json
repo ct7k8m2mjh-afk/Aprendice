@@ -267,39 +267,45 @@
    "pista": "O que é igual nos dois pistões: a pressão, a força ou a potência? Comece pelo que o enunciado garante.",
    "passos": [
     {
-     "faz": "Fixe o que se conserva",
-     "conta": "P1 = P2 = P",
-     "porque": "A energia do pistão maior é transferida integralmente ao menor, no mesmo intervalo de tempo: a potência é a mesma.",
+     "faz": "Escreva a intensidade",
+     "conta": "I = P/A | A = π × R²",
+     "porque": "Intensidade I é a potência P do som dividida pela área A que ele atravessa. Cada pistão é um círculo de raio R, por isso A = π × R².",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache a razão das intensidades",
-     "conta": "I2/I1 = (P/(π·R2²))/(P/(π·R1²)) → I2/I1 = (R1/R2)²",
-     "porque": "P e π cancelam; a intensidade fica inversamente proporcional à área.",
+     "faz": "Iguale as potências",
+     "conta": "P = I₁ × π × R₁² | P = I₂ × π × R₂²",
+     "porque": "De I = P/A sai P = I × A. O enunciado diz que toda a energia passa do pistão maior (1) para o menor (2): a potência P é a mesma nos dois.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache quantas vezes a intensidade cresce",
+     "conta": "I₂ × π × R₂² = I₁ × π × R₁² → I₂ × R₂² = I₁ × R₁² → I₂/I₁ = R₁²/R₂² → I₂/I₁ = (R₁/R₂)²",
+     "porque": "O π aparece nos dois lados e cancela. A amplificação compara a saída (2) com a entrada (1): a mesma potência numa área menor dá intensidade maior.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para decibel",
-     "conta": "ganho = 10·log((R1/R2)²) → ganho = 10 × 2·log(R1/R2) = 20·log(R1/R2)",
-     "porque": "O expoente 2 desce para a frente do log e multiplica o 10 do decibel.",
+     "conta": "ganho = 10 × log(I₂/I₁) → ganho = 10 × log((R₁/R₂)²)",
+     "porque": "Essa é a definição do decibel (dB): 10 vezes o logaritmo da razão entre as intensidades. Troque a razão pela que você achou.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "20·log(R1/R2) → alternativa C",
-     "porque": "É a amplificação em dB em função dos raios.",
+     "faz": "Tire o expoente do log",
+     "conta": "ganho = 10 × 2 × log(R₁/R₂) → ganho = 20 × log(R₁/R₂)",
+     "porque": "Regra do logaritmo: log(x²) = 2 × log(x). O expoente 2 desce e multiplica o 10. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — 20·log(R1/R2).",
+   "resposta": "Alternativa C — 20 × log(R₁/R₂).",
    "checagem": "Teste com R1/R2 = 10: a área cai 100 vezes, a intensidade sobe 100 vezes, e 10·log 100 = 20 dB. A fórmula C dá 20·log 10 = 20 dB. Bate.",
    "erradas": {
-    "A": "Sai de esquecer o 10 do decibel: log((R1/R2)²) = 2·log(R1/R2) é o ganho em bel, não em decibel.",
-    "B": "Não confere: com R1/R2 = 10, a intensidade sobe 100 vezes, o que dá 20 dB; B daria só 4 dB.",
-    "D": "Sai de usar 20·log, que é a fórmula para razão de amplitudes, com a razão de intensidades: 20·log((R1/R2)²) = 40·log(R1/R2).",
-    "E": "Não confere: com R1/R2 = 10, E daria 80 dB, uma intensidade 10⁸ vezes maior, quando a área só cai 100 vezes."
+    "A": "Sai de esquecer o 10 do decibel: log((R₁/R₂)²) = 2 × log(R₁/R₂). Isso dá o ganho em bel; em decibel é 10 vezes maior.",
+    "B": "Junta dois enganos: esquece o 10 do decibel e conta o expoente 2 duas vezes, 2 × 2 = 4. O certo é 10 × 2 = 20.",
+    "D": "Sai de usar 20 × log, a fórmula para razão de amplitudes, com a razão de intensidades: 20 × 2 = 40. Para intensidades é 10 × log.",
+    "E": "Junta dois enganos: usa 20 × log, que é para amplitudes, e conta o expoente 2 duas vezes, 20 × 2 × 2 = 80. O certo é 10 × 2 = 20."
    },
-   "armadilha": "Aplicar 20·log (de amplitude) à razão de intensidades: o 20·log da resposta já vem do quadrado dos raios dentro de 10·log.",
+   "armadilha": "Usar 20 × log, a fórmula para razão de amplitudes, com a razão de intensidades: 20 × log((R₁/R₂)²) = 40 × log(R₁/R₂), a alternativa D. Para intensidades, o fator é 10.",
    "alerta": "",
    "essencial": {
     "pede": "A amplificação em dB do estetoscópio em função de R1 e R2.",
@@ -315,19 +321,31 @@
   ],
   "quadro": [
    {
-    "linha": "P1 = P2 → I1·π·R1² = I2·π·R2²",
-    "nota": "mesma potência nos dois pistões"
+    "linha": "I = P/A",
+    "nota": "intensidade"
    },
    {
-    "linha": "I2/I1 = R1²/R2² = (R1/R2)²",
-    "nota": "o π cancela"
+    "linha": "A = π × R²",
+    "nota": "área do pistão"
    },
    {
-    "linha": "ganho = 10·log((R1/R2)²)",
-    "nota": "definição de decibel"
+    "linha": "P = I₁ × π × R₁²",
+    "nota": "pistão maior"
    },
    {
-    "linha": "ganho = 20·log(R1/R2)",
+    "linha": "P = I₂ × π × R₂²",
+    "nota": "pistão menor, mesma potência"
+   },
+   {
+    "linha": "I₂/I₁ = (R₁/R₂)²",
+    "nota": "quanto a intensidade cresce"
+   },
+   {
+    "linha": "ganho = 10 × log((R₁/R₂)²)",
+    "nota": "definição do decibel"
+   },
+   {
+    "linha": "ganho = 20 × log(R₁/R₂)",
     "nota": "o expoente 2 sai do log"
    }
   ],
@@ -341,7 +359,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa630d7d6": {
   "n": "24",

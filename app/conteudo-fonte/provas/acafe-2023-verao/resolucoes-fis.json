@@ -765,43 +765,43 @@
    "passos": [
     {
      "faz": "Transforme decibéis em intensidade",
-     "conta": "110 = 10 · log(I/10⁻¹²) → I/10⁻¹² = 10¹¹ → I = 10⁻¹ W/m²",
-     "porque": "O nível em dB é dez vezes o logaritmo da razão entre a intensidade e o limiar.",
+     "conta": "β = 10 × log(I/I₀) → 110 = 10 × log(I/10⁻¹²) → log(I/10⁻¹²) = 11 → I = 10¹¹ × 10⁻¹² → I = 0,1 W/m²",
+     "porque": "Essa é a definição do nível sonoro β, em decibéis. O enunciado dá β = 110 dB e o limiar I₀ = 10⁻¹² W/m². Logaritmo 11 quer dizer 10¹¹; somando os expoentes, 11 − 12 = −1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a potência sonora na esfera",
-     "conta": "P_som = 0,1 × 4π × 10² → P_som = 40π ≈ 120 W (π ≈ 3)",
-     "porque": "A 10 m da fonte, a potência emitida está espalhada por uma esfera de área 4πr².",
+     "faz": "Calcule a potência do som",
+     "conta": "P_som = I × 4 × π × r² → P_som = 0,1 × 4 × 3 × 10² → P_som = 120 W",
+     "porque": "Intensidade é potência por área, então potência é intensidade vezes área. A r = 10 m o som está espalhado numa esfera, de área 4 × π × r². Use π ≈ 3, porque a prova não dá o valor.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a potência elétrica e a corrente",
-     "conta": "P_total = 120/0,8 = 150 W → i = 150/150 → i = 1,0 A",
-     "porque": "O som é 80% da energia do circuito; a bateria ideal de 150 V entrega P = U · i.",
+     "faz": "Ache a potência total",
+     "conta": "P_som = 0,8 × P → 120 = 0,8 × P → P = 120/0,8 → P = 150 W",
+     "porque": "O enunciado diz que 80% (0,8) da energia do circuito vira som.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a resistência pela parte dissipada",
-     "conta": "P_R = 0,2 × 150 = 30 W → R = 30/1,0² → R = 30 Ω",
-     "porque": "Os 20% que não viram som ficam na resistência interna, que dissipa R · i².",
+     "faz": "Ache a corrente",
+     "conta": "P = U × i → i = P/U → i = 150/150 → i = 1,0 A",
+     "porque": "A potência que a bateria entrega é a tensão U vezes a corrente i. U = 150 V vem do enunciado, e o amperímetro mede i.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "i = 1,0 A e R = 30 Ω",
-     "porque": "O par 1,0 A e 30 Ω é a alternativa B.",
+     "faz": "Ache a resistência",
+     "conta": "P_R = 0,2 × 150 → P_R = 30 W | P_R = R × i² → R = 30/1,0² → R = 30 Ω",
+     "porque": "Os 20% que não viram som viram calor na resistência R, e a potência que vira calor é R × i². O par 1,0 A e 30 Ω é a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1,0 A e 30 Ω.",
    "checagem": "Feche o balanço de energia: a bateria entrega 150 V × 1,0 A = 150 W; o resistor dissipa 30 Ω × 1,0² = 30 W; sobram 120 W de som, que a 10 m dão 120/(4π × 100) ≈ 0,1 W/m², exatamente 110 dB.",
    "erradas": {
-    "A": "Não confere: com 1,4 A a bateria entrega 150 × 1,4 = 210 W, mas 187 Ω dissipariam 187 × 1,4² ≈ 367 W, mais do que toda a potência fornecida.",
-    "C": "Não confere: com 2,0 A a potência total seria 300 W, e 60 Ω dissipariam 60 × 2,0² = 240 W, ou seja, 80% em calor e não em som, o inverso do enunciado.",
-    "D": "Não confere: 120 Ω com 2,5 A dissipariam 120 × 2,5² = 750 W, o dobro dos 150 × 2,5 = 375 W que a bateria entregaria."
+    "A": "187 sai de 150/0,8 = 187,5: dividir a tensão por 80% em vez da potência do som. E 1,4 A daria 150 × 1,4 = 210 W, mais que os 150 W do circuito.",
+    "C": "Não confere: com 2,0 A a bateria daria 150 × 2,0 = 300 W, e 60 × 2,0² = 240 W (80%) virariam calor. As partes estão trocadas: no enunciado, 80% viram som.",
+    "D": "120 Ω sai de pôr em R a potência do som em vez dos 20% restantes: 120/1,0² = 120. E 2,5 A não fecha: 120 × 2,5² = 750 W de calor, o dobro dos 150 × 2,5 = 375 W da bateria."
    },
-   "armadilha": "Calcular R por U/i (150 Ω) trata toda a energia como dissipada no resistor; pelo enunciado, só os 20% que não viram som ficam em R.",
+   "armadilha": "Achar que os 80% da energia viram calor em R. Eles são som: em R ficam só os 20%. Quem troca as partes faz R = 120/1,0² = 120 Ω, a resistência da D.",
    "alerta": "A prova não informa o valor de π. Com π ≈ 3 as contas fecham exatamente em 1,0 A e 30 Ω; com π ≈ 3,14 dão cerca de 1,05 A e 28,6 Ω, e a alternativa B continua a única compatível.",
    "essencial": {
     "pede": "A corrente no amperímetro e a resistência interna do megafone.",
@@ -817,20 +817,28 @@
   ],
   "quadro": [
    {
-    "linha": "110 = 10 · log(I/10⁻¹²) → I = 10⁻¹ W/m²",
-    "nota": "dB vira intensidade"
+    "linha": "I = 0,1 W/m²",
+    "nota": "transforme decibéis em intensidade"
    },
    {
-    "linha": "P_som = 0,1 × 4π × 100 ≈ 120 W",
-    "nota": "intensidade × área da esfera"
+    "linha": "P_som = 120 W",
+    "nota": "calcule a potência do som"
    },
    {
-    "linha": "P_total = 120/0,8 = 150 W → i = 150/150 = 1,0 A",
-    "nota": "rendimento de 80% e P = U · i"
+    "linha": "P = 150 W",
+    "nota": "ache a potência total"
    },
    {
-    "linha": "P_R = 30 W → R = 30/1,0² = 30 Ω",
-    "nota": "os 20% dissipados em R"
+    "linha": "i = 1,0 A",
+    "nota": "ache a corrente"
+   },
+   {
+    "linha": "P_R = 30 W",
+    "nota": "ache a resistência"
+   },
+   {
+    "linha": "R = 30 Ω",
+    "nota": "ache a resistência"
    }
   ],
   "visual": null,
@@ -848,6 +856,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
