@@ -31,7 +31,11 @@ Objetos do vaso: água parada, superfície da água, jato caindo, respingo e bol
 Reproduzir, nunca copiar (princípio 12).
 
 ### 2. O desenho
-- **Medida certa:** um vaso só, com a parte larga embaixo e a estreita em cima, sem fundo de vidro entre as duas: a água passa livre. Alturas 8 e 8; bases 50 e 25 cm². Em cilindro, o diâmetro de cima é 0,71 do de baixo (5,64 e 7,98 cm). Use `referencias/vaso-gabarito.png` como guia de posição na geração.
+- **Medida certa:** uma **caixa de vidro** com a mesma profundidade em cima e embaixo, vista de frente, só com um fio de profundidade na borda e no fundo. A parte de baixo tem o dobro da largura da de cima, e assim as bases ficam 50 e 25 cm² à vista. As duas têm 8 cm de altura. Vaso redondo com o dobro da largura teria 4 vezes a base, e a figura mentiria. É um vaso só, sem fundo de vidro entre as partes: a água passa livre.
+- **Água azul nas duas partes.** A cor laranja fica só na linha, na conta e no nome "rápido": água laranja não parece água.
+- **Luz sempre de cima, à esquerda;** peça virada para o outro lado é desenhada de novo, não espelhada.
+- **Tema escuro:** o contorno escuro some na folha escura. Use a solução que o dono já aprovou nos flashcards, o fio claro fino por fora do desenho (`app/src/ui/Desenho2D.tsx`). Prove uma peça nas duas folhas, no tamanho real, antes de gerar as outras.
+- **Lista de peças, tamanhos, camadas e referências abertas:** `OBJETOS.md`, da sessão de animações (ramo `revisao-cenas`, a62be765a). Onde ela fala em lápis, vale o estilo 2D daqui.
 - **Peças separadas, com fundo transparente:** torneira; vaso vazio (vidro de trás e vidro da frente); vaso cheio, com a mesma composição. A água sobe por recorte do vaso cheio, com a borda em onda e a elipse da superfície por cima; o nível no desenho e o ponto no gráfico têm a mesma altura em todo quadro (teste).
 - **Vida:** o jato engrossa ao abrir e afina ao fechar; respingo e anéis onde ele bate; a superfície balança e se acalma quando a torneira fecha; poucas bolhas subindo.
 - **No caderno:** as linhas da pauta passam atrás do desenho; no tema escuro, sem moldura branca em volta.
