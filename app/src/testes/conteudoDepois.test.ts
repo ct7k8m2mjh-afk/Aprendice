@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { CabQuestaoSim } from '../telas/SimuladoExec';
 
-const fonte = (f: string) => readFileSync(new URL(`../telas/${f}`, import.meta.url), 'utf8');
+const fonte = (f: string) => readFileSync(`src/telas/${f}`, 'utf8');
 
 describe('tema e conteúdo só aparecem depois da resposta (30/12/2026)', () => {
   it('no simulado, sem o nome, o topo mostra só o número e a matéria', () => {
