@@ -58,7 +58,7 @@ export const roteiro = {
 };
 /** a cor diz de quem ele fala: azul, o carro azul; laranja, o laranja; verde, os dois juntos. A pele muda devagar, junto com a fala */
 const tinge = (L) => {
-  const agora = { az: 0, la: 0 }, t = (k, nome) => L.M[k].trilhas.find((x) => x.nome === nome), plano = [[], [['az', 1, 0, 0.5]], [['az', 0, 0.1, 0.7], ['la', 1, 0.5, 1.1]], [['la', 0, 0, 0.5]], [['az', 1, 0, 0.5], ['az', 0, t(4, 'voz').b + 0.3, t(4, 'voz').b + 0.8], ['la', 1, t(4, 'voz').b + 0.3, t(4, 'voz').b + 0.8]], [['la', 0, 0, 0.5]], [], [['az', 1, 0.1, 0.6], ['az', 0, t(7, 'c2').a - 0.1, t(7, 'c2').a + 0.4], ['la', 1, t(7, 'c2').a - 0.1, t(7, 'c2').a + 0.4], ['la', 0, t(7, 's2').b + 0.8, t(7, 's2').b + 1.3]]];
+  const agora = { az: 0, la: 0 }, t = (k, nome) => L.M[k].trilhas.find((x) => x.nome === nome), plano = [[], [['az', 1, 0, 0.5]], [['az', 0, 0.1, 0.8], ['la', 1, 0.1, 0.8]], [['la', 0, 0, 0.5]], [['az', 1, 0, 0.5], ['az', 0, t(4, 'voz').b + 0.3, t(4, 'voz').b + 0.8], ['la', 1, t(4, 'voz').b + 0.3, t(4, 'voz').b + 0.8]], [['la', 0, 0, 0.5]], [], [['az', 1, 0.1, 0.6], ['az', 0, t(7, 'c2').a - 0.1, t(7, 'c2').a + 0.4], ['la', 1, t(7, 'c2').a - 0.1, t(7, 'c2').a + 0.4], ['la', 0, t(7, 's2').b + 0.8, t(7, 's2').b + 1.3]]];
   L.M.forEach((m, k) => { m.antes = { ...m.antes, ...agora }; for (const [nome, para, a, b] of plano[k]) { m.trilhas.push({ nome, de: agora[nome], para, a, b, luz: true }); agora[nome] = para; } m.depois = { ...m.depois, ...agora }; });
   L.fim = { ...L.fim, ...agora }; return L;
 };
@@ -141,10 +141,10 @@ export const desenho = (H, E = linha.fim) => {
   const B = pose(H, E), quem = Math.max(...['v3', 'p1', 'p2', 'q2', 'v300', 'v150'].map((x) => envolve(E[x]))), cabeca = 13 * quem; B.cabeca = cabeca;
   const b0 = boca(B), segura = { x: b0[0] + 21 * B.k, y: b0[1] + 9, l: 'm', T }, L300 = M(x300, L2), F3 = M(FX, L3 - C * 0.5), F1 = M(FX, L3 + C * 0.5), fundo = Math.min(L2 + C * 1.05, H - 1);
   // `via` = por onde a língua passa da boca até o número (os vãos entre os nomes); a ponta gruda na beirada dele, do lado de onde ela chega
-  let alvo = null; const leva = (p, a, z, s, op, via = () => []) => { if (p <= 0 || p >= 1) return; const q = noAr(p), Tq = a.T + (z.T - a.T) * q, larga = larg(s, Tq) * mix(1, 0.78, q) + mix(7, 1.5, q); let svg = voa(q, a, z, s, op); const r = /<rect[^>]*x="([-\d.]+)" y="([-\d.]+)" width="([-\d.]+)" height="([-\d.]+)"/.exec(svg), k = r ? r.slice(1).map(Number) : null, tam = q >= 1 ? z.T : a.T, pt = q >= 1 ? z : a, c = k ? [k[0] + k[2] / 2, k[1] + k[3] / 2, Math.max(k[2], larga), Math.max(k[3], Tq)] : [pt.x + (q >= 1 ? z.dx || 0 : 0), pt.y - tam * 0.34, larga, tam];
+  let alvo = null; const leva = (p, a, z, s, op, via = () => [], raio = 14) => { if (p <= 0 || p >= 1) return; const q = noAr(p), Tq = a.T + (z.T - a.T) * q, larga = larg(s, Tq) * mix(1, 0.78, q) + mix(7, 1.5, q); let svg = voa(q, a, z, s, op); const r = /<rect[^>]*x="([-\d.]+)" y="([-\d.]+)" width="([-\d.]+)" height="([-\d.]+)"/.exec(svg), k = r ? r.slice(1).map(Number) : null, tam = q >= 1 ? z.T : a.T, pt = q >= 1 ? z : a, c = k ? [k[0] + k[2] / 2, k[1] + k[3] / 2, Math.max(k[2], larga), Math.max(k[3], Tq)] : [pt.x + (q >= 1 ? z.dx || 0 : 0), pt.y - tam * 0.34, larga, tam];
     // a caixinha cobre o número inteiro, em cima do papel: ele se lê até quando passa pela régua
     if (k) { const cx = caixaDe(c); svg = svg.replace(/<rect[^>]*\/>/, cx.replace('class="f-vez"', 'style="fill:var(--folha)"') + cx); }
-    const meio = via(c), u = meio.length ? meio[meio.length - 1] : b0, dx = u[0] - c[0], dy = u[1] - c[1], e = Math.min(1, 1 / Math.max(Math.abs(dx) / (c[2] / 2 + 4), Math.abs(dy) / (c[3] / 2 + 4))); v += svg; alvo = { onde: c, pts: [b0, ...meio, [c[0] + dx * e, c[1] + dy * e]], sai: estica(p) }; };
+    const meio = via(c), u = meio.length ? meio[meio.length - 1] : b0, dx = u[0] - c[0], dy = u[1] - c[1], e = Math.min(1, 1 / Math.max(Math.abs(dx) / (c[2] / 2 + 4), Math.abs(dy) / (c[3] / 2 + 4))); v += svg; alvo = { onde: c, pts: [b0, ...meio, [c[0] + dx * e, c[1] + dy * e]], sai: estica(p), raio }; };
   // os vãos: por cima da régua até a ponta dela; por baixo dos dois "60 km"; ao lado do "= 300"; e por baixo da 2.ª linha
   const PONTA = x90 - 10, desce = Math.min(b0[0] - 8, X(V1 * 2) - 6), BAIXO = KMS + (L1 - KMS - C * 0.72) / 2 + 2, LADO = (x300 + W(D) / 2 + TX) / 2 + 2;
   leva(E.v3, { x: x3, y: KMS, l: 'm', T }, M(x300, L1), D, { sai: [-40, 6], chega: [50, -4] }, () => [[b0[0] + 9, BAR + 8]]);
@@ -153,11 +153,11 @@ export const desenho = (H, E = linha.fim) => {
   else if (E.q2 > 0 && E.q2 < 1) leva(SAI + E.q2 * (1 - SAI), segura, M(x90, L1), V2, { por: esquinas([[segura.x, segura.y], [PONTA, segura.y], [PONTA, KMS + 8], [x90, L1]], 26) }, (c) => (c[1] > segura.y + 6 ? [[PONTA + 2, segura.y - 4]] : []));
   leva(E.p1, de[V1], M(x60, L1), V1, { por: esquinas([[de[V1].x, KMS], [x60 - 13, KMS + 1], [x60, L1]], 12) }, (c) => [[desce, BAR + 7], [desce - 2, BAIXO], [c[0] + 22, BAIXO]]);
   leva(E.v300, L300, F3, D, { sai: [30, -8], chega: [-40, -6] }, () => [[desce, KMS + 6]]);
-  leva(E.v150, M(x150, L2), F1, N.junto, { por: esquinas([[x150, L2], [x150, fundo], [FX - C * 1.1, fundo], [FX, L3 + C * 0.5]], 16) }, (c) => [[desce, KMS + 6], [LADO, L1 + 4], ...(c[0] < LADO ? [[LADO, L2 + 2], [LADO - 8, L2 + C * 0.42], [c[0] + 8, L2 + C * 0.42]] : [[LADO, L2 + 2], [LADO + 6, L3 + C * 0.3]])]);
+  leva(E.v150, M(x150, L2), F1, N.junto, { por: esquinas([[x150, L2], [x150, fundo], [FX - C * 1.1, fundo], [FX, L3 + C * 0.5]], 16) }, (c) => [[desce - 4, KMS + 8], [LADO, L2 - C * 0.55], ...(c[0] < LADO ? [[LADO, L2 + C * 0.42], [c[0] + 8, L2 + C * 0.42]] : [[LADO, L3 + C * 0.42]])], 22);
   // um olho segue o número (ou o caminho); o outro fica no aluno, e os dois ficam nele enquanto ele fala parado
   const olho = [b0[0] - 13 * Z * B.k, b0[1] - 16 * Z], anda2 = Math.max(...[E.t1, E.n2, E.t2].map((x) => envolve(x))), vai = alvo ? [alvo.onde[0] - olho[0], alvo.onde[1] - olho[1]] : null, L = vai ? Math.hypot(...vai) || 1 : 1, fr = Math.sign(B.k);
   const olhar = vai ? [vai[0] / L * fr * quem, vai[1] / L * quem] : [0.75 * anda2 * (1 - E.eu), 0.1 * anda2];
-  const bicho = camaleao({ ...B, olhar, longe: [0, 0.15], boca: Math.max(falando(E), alvo ? 0.9 : 0) }, alvo ? linguaPor(alvo.pts, alvo.sai) : '');
+  const bicho = camaleao({ ...B, olhar, longe: [0, 0.15], boca: Math.max(falando(E), alvo ? 0.9 : 0) }, alvo ? linguaPor(alvo.pts, alvo.sai, alvo.raio) : '');
   return o.replace('<!--regua-->', bicho.tras) + bicho.frente + f + n + v;
 };
 

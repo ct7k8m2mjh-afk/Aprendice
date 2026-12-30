@@ -1,0 +1,308 @@
+diff --git a/app/src/estilo/segunda-chance.css b/app/src/estilo/segunda-chance.css
+new file mode 100644
+index 000000000..9e55da10f
+--- /dev/null
++++ b/app/src/estilo/segunda-chance.css
+@@ -0,0 +1,42 @@
++/* "Errou? Tente mais uma vez" (proposta de 30/12/2026). O que importa é maior: 1. o título (26 px); 2. a folha com o círculo (a conta em 30 px); 3. a dica (17 px); 4. o rótulo (14 px). */
++.sc-tit { margin: 2px 0 0; font: 700 26px/1.2 var(--titulo); letter-spacing: -.01em; color: var(--tinta); }
++.sc-rot { margin: 22px 0 10px; font: 500 14px/1.3 var(--fonte); color: var(--tinta); }
++.sc-folha { position: relative; padding: 26px 16px 22px 38px; background: var(--cad-papel); border: 1px solid var(--cad-borda); border-radius: 4px; color: var(--cad-tinta);
++  font-family: var(--mao); box-shadow: 0 12px 26px -14px rgba(20, 24, 50, .45); transform: rotate(-.6deg); }
++.sc-folha::before { content: ''; position: absolute; left: 26px; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--cad-caneta) 45%, transparent); }
++.sc-nums { display: flex; justify-content: space-between; font-size: 23px; font-weight: 500; line-height: 1.2; }
++.sc-circ { position: relative; display: inline-flex; gap: 8px; margin: 0 9px; }
++.sc-circ svg { position: absolute; left: -9px; top: -7px; width: calc(100% + 18px); height: calc(100% + 14px); overflow: visible; }
++.sc-conta { display: flex; align-items: center; gap: 10px; margin-top: 20px; font-size: 30px; font-weight: 500; }
++.sc-fr { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
++.sc-fr i { font-style: normal; padding: 0 8px; }
++.sc-fr i:first-child { border-bottom: 2px solid; padding-bottom: 4px; }
++.sc-fr i:last-child { padding-top: 4px; }
++.sc-da { position: relative; }
++.sc-da svg { position: absolute; left: -7px; top: 0; width: calc(100% + 14px); height: 100%; overflow: visible; }
++.sc-folha path { fill: none; stroke: var(--cad-caneta); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; }
++.sc-dica { display: flex; gap: 10px; margin: 20px 0 0; font: 400 17px/1.5 var(--leitura); color: var(--tinta); }
++.sc-dica .ic { flex: none; margin-top: 3px; color: var(--aviso); }
++
++/* a letra que já foi: apagada, com o risco em cor cheia por cima */
++.q-bolhas .alt.fora, .q-bolhas .alt.fora:hover { position: relative; cursor: default; opacity: 1; transform: none; }
++.q-bolhas .alt.fora > :not(.sc-risca) { opacity: .45; }
++.sc-risca { position: absolute; left: 22%; right: 22%; top: calc(50% - 1.5px); height: 3px; border-radius: 2px; background: var(--cad-caneta); rotate: -16deg; transform-origin: 0 50%; }
++.alts.com-texto .sc-risca { left: 9px; right: auto; width: 30px; }
++
++@media (prefers-reduced-motion: no-preference) {
++  .sc-risca { animation: sc-corre .3s .1s ease-out both; }
++  .q-bolhas .alt.fora > :not(.sc-risca) { animation: sc-apaga .3s .1s ease-out both; }
++  .sc-tit { animation: sc-surge .3s .2s ease-out both; }
++  .sc-rot { animation: sc-surge .3s .4s ease-out both; }
++  .sc-folha { animation: sc-pousa .3s .4s cubic-bezier(.2, .7, .3, 1) both; }
++  .sc-circ path { animation: sc-traca .5s .8s ease-in-out both; }
++  .sc-da path { animation: sc-traca .2s 1.4s ease-out both; }
++  .sc-dica { animation: sc-surge .3s .5s ease-out both; }
++  .com-folha .sc-dica { animation-delay: 1.7s; }
++}
++@keyframes sc-corre { from { transform: scaleX(0); } }
++@keyframes sc-apaga { from { opacity: 1; } }
++@keyframes sc-surge { from { opacity: 0; } }
++@keyframes sc-pousa { from { opacity: 0; transform: translateX(24px) rotate(0); } }
++@keyframes sc-traca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+diff --git a/app/src/logica/segundaChance.ts b/app/src/logica/segundaChance.ts
+new file mode 100644
+index 000000000..c670533f2
+--- /dev/null
++++ b/app/src/logica/segundaChance.ts
+@@ -0,0 +1,17 @@
++/**
++ * "Errou? Tente mais uma vez" (proposta `ideia-segunda-chance`, roteiro em docs/coordenacao/ideias/segunda-chance.md; só vai ao ar com o Aprovo
++ * do dono): quem erra a primeira resposta ganha a dica da questão e uma tentativa a mais antes da correção.
++ */
++import type { Letra } from '../dados/tipos';
++
++/** a dica que cita a letra de uma alternativa entrega ou descarta resposta: nessa questão a correção abre direto, como antes */
++const CITA_LETRA = /(?:\b(?:alternativas?|letras?|op(?:ção|ções)|it(?:em|ens)|gabarito)\s+["“(]?[A-E]\b(?!\s*[=+\-−·×/]))|\([A-E]\)/;
++export const dicaServe = (dica?: string | null): dica is string => !!dica && dica.trim().length > 0 && !CITA_LETRA.test(dica);
++
++/** A folha com a conta do engano, marcada por um especialista para aquela letra daquela questão. `circula` = do 1º ao último número circulado */
++export interface FolhaDoErro { numeros: string[]; circula: [number, number]; cima: string; baixo: string; da: string }
++const FOLHAS: Record<string, Partial<Record<Letra, FolhaDoErro>>> = {
++  // ENEM 2021, questão 148: a mediana tirada do meio do quadro, na ordem dos anos
++  P7f8a7b01: { A: { numeros: ['15', '16', '13', '15', '16', '11', '11', '18', '12', '17', '24', '20'], circula: [5, 6], cima: '11 + 11', baixo: '2', da: '11' } },
++};
++export const folhaDoErro = (id: string, l: Letra): FolhaDoErro | undefined => FOLHAS[id]?.[l];
+diff --git a/app/src/telas/Questao.tsx b/app/src/telas/Questao.tsx
+index ee739223a..263c995c7 100644
+--- a/app/src/telas/Questao.tsx
++++ b/app/src/telas/Questao.tsx
+@@ -17,6 +17,8 @@ import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte,
+ import { CartaoTeoriaView } from './Tema';
+ import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
+ import { ResolucaoView } from '../ui/Resolucao';
++import { SegundaChance } from '../ui/SegundaChance';
++import { dicaServe } from '../logica/segundaChance';
+ import { urlPrint } from '../dados/conteudo';
+ import { ehQuestaoAprendice, type Letra, type MateriaId, type Modulo, type Questao } from '../dados/tipos';
+ import type { Tentativa } from '../estado/tipos';
+@@ -89,6 +91,8 @@ export function QuestaoTela() {
+   const res = useResolucoes(m, q?.sub);
+   const [escolha, setEscolha] = useState<Letra | null>(null);
+   const [revelado, setRevelado] = useState(false);
++  // "Errou? Tente mais uma vez": a letra do primeiro erro, enquanto o aluno tenta de novo (e depois, para a correção saber que foi a segunda)
++  const [errou, setErrou] = useState<Letra | null>(null);
+   const [pista, setPista] = useState(false);
+   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
+   const [aba, setAba] = useState<AbaPainel>('res');
+@@ -130,7 +134,7 @@ export function QuestaoTela() {
+   }, [mc, q?.sub, q?.id, ctx, nv, !!doDia]);
+ 
+   useEffect(() => {
+-    setPista(false); setRiscadas(new Set()); setAba('res');
++    setPista(false); setRiscadas(new Set()); setAba('res'); setErrou(null);
+     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12). Na
+     // revisão vale só a resposta dada nela: a questão que o aluno errou antes, no conteúdo, abre em branco (30/12/2026)
+     const dada = ctx !== 'revisao' ? respostaDaVisita(id)?.letra as Letra | undefined
+@@ -154,14 +158,18 @@ export function QuestaoTela() {
+   const avancaParte = useRef<(() => void) | null>(null);
+   const confirma = () => {
+     if (!q || !escolha || revelado) return;
+-    registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
+-    marcaRespondida(q.id, escolha);
+-    if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') dadasRev.current.set(q.id, escolha);
++    // só a primeira resposta é guardada: o erro volta na revisão mesmo quando a segunda acerta
++    if (!errou) {
++      registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
++      marcaRespondida(q.id, escolha);
++      if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') dadasRev.current.set(q.id, escolha);
++    }
+     reveladoEm.current = Date.now();
+-    setRevelado(true);
++    if (!errou && q.gab && escolha !== q.gab && dicaServe(q.pista || res?.[q.id]?.pista)) { setErrou(escolha); setEscolha(null); } else setRevelado(true);
+     setAba('res');
+     requestAnimationFrame(() => mostraPainel(true));
+   };
++  const verResposta = () => { if (!errou || revelado) return; setEscolha(errou); reveladoEm.current = Date.now(); setRevelado(true); setAba('res'); requestAnimationFrame(() => mostraPainel(true)); };
+   const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
+   const vaiPara = (x?: ItemRevisao) => {
+     if (x) nav(doDia ? enderecoDaRevisao(x) : `/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}`, { replace: true });
+@@ -185,21 +193,22 @@ export function QuestaoTela() {
+       const mapa: Record<string, Letra> = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
+       const l0 = (['A', 'B', 'C', 'D', 'E'].includes(k) ? k : mapa[k]) as Letra | undefined;
+       const l = l0 && q && (q.alts[l0] !== undefined || !Object.keys(q.alts).length) ? l0 : undefined;
+-      if (l && !revelado) {
++      if (l && !revelado && l === errou) e.preventDefault(); // a letra que já foi não responde
++      else if (l && !revelado) {
+         e.preventDefault();
+         if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; });
+         else setEscolha(l);
+       } else if (e.key === 'Enter') {
+         e.preventDefault();
+         if (e.repeat) return; // tecla segurada: um toque, um passo
+-        if (!revelado) confirma();
++        if (!revelado) { if (!errou || Date.now() - reveladoEm.current > 900) confirma(); }
+         else if (Date.now() - reveladoEm.current > 900) {
+           // com a Teoria ou a Fonte abertas ao lado, primeiro volta à resolução, que ainda pode ter partes por ver
+           if (dupla && aba !== 'res') setAba('res');
+           else if (avancaParte.current) avancaParte.current(); else vaiPara(prox);
+         }
+       }
+-      else if (k === 'H' && !revelado) { setPista(true); setAba('res'); }
++      else if (k === 'H' && !revelado && !errou) { setPista(true); setAba('res'); }
+       else if (k === 'P' && !revelado) crono.alterna();
+       else if (e.key === 'ArrowRight' && revelado) vaiPara(prox);
+       else if (e.key === 'Escape') { if (telaCheia) defineTelaCheia(false); else volta(); }
+@@ -288,12 +297,12 @@ export function QuestaoTela() {
+               antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>}
+               depois={<>{sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etqOculta}</>}
+               acao={<button className={'q-marca' + (eq?.rev ? ' marcado' : '')} onClick={() => alternaMarcada(m, q.id)} aria-pressed={!!eq?.rev} aria-label="Revisar depois" title="Revisar depois"><Icone nome="marcador" /></button>} />
+-            <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
++            <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas} fora={escolha !== errou ? errou : null}
+               aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
+               mostrarTexto={altTexto}>
+               {!revelado ? (
+                 <>
+-                  {textoPista && <button className="q-dica" onClick={pedeDica} disabled={pista} title="Dica (H)"><Icone nome="lampada" /> Dica</button>}
++                  {errou ? <button className="q-dica" onClick={verResposta}>Ver a resposta</button> : textoPista && <button className="q-dica" onClick={pedeDica} disabled={pista} title="Dica (H)"><Icone nome="lampada" /> Dica</button>}
+                   {/* key: "Próxima questão" é outro botão; sem ela o foco de quem clicou aqui ficava nele, e o Enter seguinte pulava a correção */}
+                   <button key="confirma" className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
+                 </>
+@@ -312,18 +321,18 @@ export function QuestaoTela() {
+             <div className="q-lado-corpo" id="q-lado-corpo">
+               {aba === 'res' && (revelado ? (
+                 dupla ? (
+-                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
++                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} segunda={!!errou} partes={{
+                     avanca: avancaParte,
+                     fim: <button className="btn" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>,
+                   }} />
+                 ) : <>
+-                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
++                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} segunda={!!errou} />
+                   <div className="q-lado-fim">
+                     {ant ? <button className="btn sec" onClick={() => vaiPara(ant)} onKeyDown={seguraEnter}><Icone nome="esquerda" /> Anterior</button> : <span />}
+                     <button className="btn" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>
+                   </div>
+                 </>
+-              ) : (
++              ) : errou && textoPista ? <SegundaChance id={q.id} letra={errou} dica={textoPista} /> : (
+                 <>
+                   {anteriores > 0 && (
+                     <p className="q-antes fraco"><Icone nome="repetir" tam={15} /> Você já respondeu esta questão {anteriores === 1 ? 'uma vez' : `${anteriores} vezes`}{f ? `; ela volta ${emDias(f.vence)}` : ''}.</p>
+diff --git a/app/src/ui/QuestaoCartao.tsx b/app/src/ui/QuestaoCartao.tsx
+index 887052d70..b0b15bab1 100644
+--- a/app/src/ui/QuestaoCartao.tsx
++++ b/app/src/ui/QuestaoCartao.tsx
+@@ -335,11 +335,11 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
+ /** Resposta dentro do cartão (sistema do protótipo): "Sua resposta" + as cinco letras numa linha e, embaixo, a linha de ações
+  *  (dica, confirmar / próxima). Presa ao pé da tela enquanto o print rola. */
+ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
+-  riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; children?: ReactNode }) {
++  riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; fora?: Letra | null; children?: ReactNode }) {
+   return (
+     <div className={'q-resp' + (p.mostrarTexto ? ' com-texto' : '')}>
+       <div className="q-bolhas">
+-        <Alternativas q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} />
++        <Alternativas q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} fora={p.fora} />
+       </div>
+       {children && <div className="q-acoes">{children}</div>}
+     </div>
+@@ -407,9 +407,10 @@ export function BotaoTelaCheia() {
+ }
+ 
+ /** Alternativas: letra + (quando não há print) o texto. Riscar com o botão direito ou Shift+letra. */
+-export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoRiscar, mostrarTexto }: {
++export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoRiscar, mostrarTexto, fora }: {
+   q: Questao; escolhida: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
+   riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean;
++  /** a letra que o aluno já marcou e errou: riscada pela caneta, não responde mais (segunda chance) */ fora?: Letra | null;
+ }) {
+   const letras = LETRAS.filter((l) => q.alts[l] !== undefined || !Object.keys(q.alts).length);
+   return (
+@@ -417,15 +418,17 @@ export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoR
+       {letras.map((l) => {
+         const cls = ['alt'];
+         if (escolhida === l) cls.push('sel');
+-        if (riscadas.has(l)) cls.push('riscada');
++        if (riscadas.has(l) && l !== fora) cls.push('riscada');
++        if (l === fora) cls.push('fora');
+         if (revelado && l === q.gab) cls.push('certa');
+         if (revelado && escolhida === l && l !== q.gab) cls.push('errada');
+         return (
+-          <button key={l} className={cls.join(' ')} role="radio" aria-checked={escolhida === l} disabled={revelado}
++          <button key={l} className={cls.join(' ')} role="radio" aria-checked={escolhida === l} disabled={revelado || l === fora}
+             onClick={() => aoEscolher(l)} onContextMenu={(e) => { e.preventDefault(); aoRiscar(l); }}
+-            aria-label={`Alternativa ${l}${mostrarTexto && q.alts[l] ? ': ' + q.alts[l]!.replace(/\*\*|~~/g, '') : ''}${riscadas.has(l) ? ' (riscada)' : ''}`}>
++            aria-label={`Alternativa ${l}${mostrarTexto && q.alts[l] ? ': ' + q.alts[l]!.replace(/\*\*|~~/g, '') : ''}${l === fora ? ' (não é a certa)' : riscadas.has(l) ? ' (riscada)' : ''}`}>
+             <span className="alt-l">{l}</span>
+             {mostrarTexto && q.alts[l] && <span className="alt-t"><TextoBanca t={q.alts[l]!} /></span>}
++            {l === fora && <i className="sc-risca" aria-hidden />}
+           </button>
+         );
+       })}
+diff --git a/app/src/ui/Resolucao.tsx b/app/src/ui/Resolucao.tsx
+index 235ad291b..92e8daef2 100644
+--- a/app/src/ui/Resolucao.tsx
++++ b/app/src/ui/Resolucao.tsx
+@@ -134,10 +134,11 @@ function Trecho({ conta, materia }: { conta: string; materia?: string }) {
+   return <ul className="cor-expl cor-trecho cor-itens">{itens.map((x, k) => <li key={k}>{txt(x)}</li>)}</ul>;
+ }
+ 
+-export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
++export function ResolucaoView({ q, r, marcada, materia, origem, partes, segunda }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
+   /** computador, painel ao lado (dono, 02/12/2026): a correção em partes, sem rolagem, com "Anterior" e "Próxima";
+    *  `fim` é o botão da próxima questão (na última parte) e `inicio` o da anterior (na primeira) */
+   partes?: { fim: ReactNode; inicio?: ReactNode; /** o botão de avançar pelo teclado (ui/Paginas.tsx) */ avanca?: AvancaParte };
++  /** a letra é a da segunda tentativa: o acerto diz "Agora sim: é a C." */ segunda?: boolean;
+   /** matéria quando a questão não tem código de conteúdo (Questão Aprendice da revisão essencial) */ materia?: string;
+   /** linha de origem no cabeçalho no lugar da do gabarito e da prova (Questão Aprendice) */ origem?: ReactNode;
+   /** sem efeito desde 02/12/2026: a correção não tem mais rodapé de fonte (a linha da fonte fica embaixo da questão) */ semFonte?: boolean }) {
+@@ -209,7 +210,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
+           <Icone nome={acertou ? 'check' : marcada ? 'fechar' : 'info'} tam={18} />
+         </span>
+         <div>
+-          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? 'Você acertou' : marcada ? `Você marcou ${marcada}. A resposta correta é ${q.gab}.` : `Gabarito: ${q.gab}`}</h2>
++          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? (segunda ? `Agora sim: é a ${q.gab}.` : 'Você acertou') : marcada ? `Você marcou ${marcada}. A resposta correta é ${q.gab}.` : `Gabarito: ${q.gab}`}</h2>
+           {/* a fonte da prova e a do gabarito ficam numa linha só, embaixo da questão (dono, 02/12/2026: nada de fonte no meio
+               da correção); aqui só o aviso do gabarito do Aprendice, que o princípio 2 pede também na correção */}
+           {origem ?? (avisoGabarito(q) && <p className="res-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>)}
+diff --git a/app/src/ui/SegundaChance.tsx b/app/src/ui/SegundaChance.tsx
+new file mode 100644
+index 000000000..cd6169616
+--- /dev/null
++++ b/app/src/ui/SegundaChance.tsx
+@@ -0,0 +1,37 @@
++import type { Letra } from '../dados/tipos';
++import { folhaDoErro, type FolhaDoErro } from '../logica/segundaChance';
++import { Icone } from './Icone';
++import '../estilo/segunda-chance.css';
++
++/** A conta como o aluno a teria escrito, com a caneta em volta de onde o engano começa. Só o traço aparece: nem mão, nem caneta. */
++function Folha({ f }: { f: FolhaDoErro }) {
++  const [a, b] = f.circula;
++  return (
++    <div className="sc-folha" role="img" aria-label={`Números na ordem do quadro: ${f.numeros.join(', ')}. ${f.numeros.slice(a, b + 1).join(' e ')} estão circulados. Conta: ${f.cima}, sobre ${f.baixo}, igual a ${f.da}, riscado.`}>
++      <div className="sc-nums">
++        {f.numeros.slice(0, a).map((n, i) => <span key={i}>{n}</span>)}
++        <span className="sc-circ">
++          {f.numeros.slice(a, b + 1).map((n, i) => <span key={i}>{n}</span>)}
++          <svg viewBox="0 0 66 42" preserveAspectRatio="none" aria-hidden><path pathLength={1} d="M20 7C36 1 61 4 63 20C64 35 41 40 22 38C5 36 0 26 4 16C8 7 26 2 44 5" /></svg>
++        </span>
++        {f.numeros.slice(b + 1).map((n, i) => <span key={i}>{n}</span>)}
++      </div>
++      <div className="sc-conta">
++        <span className="sc-fr"><i>{f.cima}</i><i>{f.baixo}</i></span><span>=</span>
++        <span className="sc-da">{f.da}<svg viewBox="0 0 44 34" preserveAspectRatio="none" aria-hidden><path pathLength={1} d="M3 25C14 19 27 13 41 8" /></svg></span>
++      </div>
++    </div>
++  );
++}
++
++/** A parada entre o primeiro erro e a correção: o que aconteceu, onde costuma estar o engano (quando há folha) e a dica. Nunca a resposta. */
++export function SegundaChance({ id, letra, dica }: { id: string; letra: Letra; dica: string }) {
++  const f = folhaDoErro(id, letra);
++  return (
++    <section className={'sc' + (f ? ' com-folha' : '')} aria-live="polite">
++      <h2 className="sc-tit">Não é a {letra}. Tente mais uma vez.</h2>
++      {f && <><p className="sc-rot">Quem marca {letra} costuma fazer assim</p><Folha f={f} /></>}
++      <p className="sc-dica"><Icone nome="lampada" tam={20} /><span>{dica}</span></p>
++    </section>
++  );
++}
