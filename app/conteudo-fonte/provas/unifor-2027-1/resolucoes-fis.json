@@ -514,7 +514,7 @@
    "antes": {
     "texto": "A reflexão interna total acontece quando a luz vai do meio mais refringente (núcleo, 1,60) para o menos refringente (casca, 1,44). No ângulo limite, o raio refratado sairia rasante à interface, a 90° da normal. Aplicando Snell nessa situação, o seno do ângulo limite é a razão entre o índice menor e o maior.",
     "formulas": [
-     "Snell: n₁ · sen θ₁ = n₂ · sen θ₂",
+     "Snell: n₁ × sen θ₁ = n₂ × sen θ₂",
      "ângulo limite: sen θL = n_menor/n_maior"
     ],
     "simbolos": [
@@ -535,33 +535,27 @@
    "pista": "Escreva Snell para o raio que sai rasante, a 90° da normal, na casca.",
    "passos": [
     {
-     "faz": "Aplique Snell no ângulo limite",
-     "conta": "n_núcleo · sen θL = n_casca · sen 90° → 1,60 · sen θL = 1,44 · 1",
-     "porque": "No ângulo limite o raio refratado sai a 90° da normal, e sen 90° = 1.",
+     "faz": "Aplique a lei de Snell no ângulo limite",
+     "conta": "n_núcleo × sen θL = n_casca × sen 90° → 1,60 × sen θL = 1,44 × 1",
+     "porque": "O índice de refração diz quantas vezes a luz é mais lenta no meio do que no vácuo. Pela lei de Snell, índice × seno do ângulo com a normal (a perpendicular à superfície) é igual nos dois meios. Do núcleo para a casca, de índice menor, a luz se afasta da normal; no ângulo limite θL ela já sai rasando a superfície, a 90° da normal. Os índices são dados, e sen 90° = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o seno",
      "conta": "sen θL = 1,44/1,60 → sen θL = 0,90",
-     "porque": "O 1,60 que multiplica passa dividindo; a razão fica menor que 1, como todo seno.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "sen θL = 0,90 → alternativa D",
-     "porque": "Acima desse ângulo, toda a luz volta para o núcleo, que é o que guia a luz na fibra.",
+     "porque": "O 1,60 que multiplica passa dividindo. Acima desse ângulo a luz não consegue sair e volta toda para o núcleo: é a reflexão total. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — sen θL = 0,90.",
    "checagem": "Faça o caminho de volta: com sen θL = 0,90, 1,60 × 0,90 = 1,44, exatamente o índice da casca; Snell fecha com sen 90° = 1 do outro lado.",
    "erradas": {
-    "A": "Não confere: sen θL = 0,72 exigiria casca de índice 0,72 × 1,60 = 1,152, e o enunciado dá 1,44.",
+    "A": "O 0,72 é a metade de 1,44: usa só o índice da casca. O ângulo limite depende dos dois meios: sen θL = 1,44/1,60 = 0,90.",
     "B": "Não confere: sen θL = 0,75 exigiria casca de índice 0,75 × 1,60 = 1,20, e não 1,44.",
-    "C": "Não confere: sen θL = 0,80 exigiria casca de índice 0,80 × 1,60 = 1,28, e não 1,44.",
-    "E": "Não confere: sen θL = 0,96 exigiria casca de índice 0,96 × 1,60 = 1,536, e não 1,44."
+    "C": "O 0,80 é a metade de 1,60: usa só o índice do núcleo. O ângulo limite depende dos dois meios: sen θL = 1,44/1,60 = 0,90.",
+    "E": "Perto de E chega quem inverte a razão, acha 1,60/1,44 ≈ 1,11 e fica com o valor mais próximo. Seno não passa de 1: o índice menor vai em cima, 1,44/1,60 = 0,90."
    },
-   "armadilha": "Inverter a razão dá 1,60/1,44 ≈ 1,11, maior que 1, impossível para um seno: o índice menor vai em cima.",
+   "armadilha": "Inverter a razão: 1,60/1,44 ≈ 1,11, maior que qualquer seno. Quem não percebe marca o valor mais próximo, 0,96 (alternativa E). O índice menor, o da casca, vai em cima.",
    "alerta": "",
    "essencial": {
     "pede": "O seno do ângulo limite na interface núcleo (1,60) e casca (1,44).",
@@ -577,20 +571,12 @@
   ],
   "quadro": [
    {
-    "linha": "1,60 · sen θL = 1,44 · sen 90°",
-    "nota": "Snell no ângulo limite"
+    "linha": "1,60 × sen θL = 1,44 × 1",
+    "nota": "lei de Snell no ângulo limite"
    },
    {
-    "linha": "1,60 · sen θL = 1,44",
-    "nota": "sen 90° = 1"
-   },
-   {
-    "linha": "sen θL = 1,44/1,60",
+    "linha": "sen θL = 1,44/1,60 → sen θL = 0,90",
     "nota": "o 1,60 passa dividindo"
-   },
-   {
-    "linha": "sen θL = 0,90",
-    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -603,6 +589,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

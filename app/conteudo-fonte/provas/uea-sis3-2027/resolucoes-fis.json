@@ -241,27 +241,39 @@
    "pista": "Índice maior significa luz mais lenta: divida ou multiplique pela razão?",
    "passos": [
     {
-     "faz": "Escreva a relação",
-     "conta": "1,60 = v_vidro/v_diamante",
-     "porque": "n = c/v: os índices são inversos das velocidades.",
+     "faz": "Escreva o índice relativo",
+     "conta": "n_d,v = n_d/n_v",
+     "porque": "“Índice do diamante em relação ao vidro” é o índice do diamante (d) dividido pelo do vidro (v), nessa ordem.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Troque os índices por velocidades",
+     "conta": "n_d,v = (c/v_d)/(c/v_v) → n_d,v = v_v/v_d",
+     "porque": "O índice de um meio é n = c/v: a velocidade da luz no vácuo dividida pela velocidade no meio. Aqui, v_d é a velocidade no diamante e v_v, no vidro. O c se cancela, e a razão das velocidades fica invertida.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole v_diamante",
-     "conta": "v_diamante = (2,00 × 10⁸)/1,60 = 1,25 × 10⁸ m/s",
-     "porque": "É a alternativa C.",
+     "faz": "Ponha os valores e isole v_d",
+     "conta": "1,60 = (2,00 × 10⁸)/v_d → v_d = (2,00 × 10⁸)/1,60",
+     "porque": "Do enunciado: índice relativo 1,60 e luz no vidro a 2,00 × 10⁸ m/s. O v_d sobe multiplicando e o 1,60 desce dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule",
+     "conta": "v_d = 1,25 × 10⁸ m/s",
+     "porque": "2,00/1,60 = 1,25. A luz é mais lenta no diamante, como o índice maior pedia. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1,25 × 10⁸ m/s.",
    "checagem": "Confira: 1,60 × 1,25 = 2,00. A luz no vidro é 1,60 vez mais rápida que no diamante, como manda o índice relativo.",
    "erradas": {
-    "A": "Não confere: com 0,75 × 10⁸ m/s, a razão v_vidro/v_diamante seria 2,00/0,75 ≈ 2,67, não 1,60.",
-    "B": "Não confere: com 1,00 × 10⁸ m/s, a razão seria 2,00, não 1,60.",
-    "D": "Não confere: com 1,50 × 10⁸ m/s, a razão seria cerca de 1,33, não 1,60.",
-    "E": "Não confere: com 1,75 × 10⁸ m/s, a razão seria cerca de 1,14, não 1,60."
+    "A": "Quem marca A responde quanto a velocidade cai, e não a velocidade: 2,00 − 1,25 = 0,75. No diamante, a luz anda a (2,00 × 10⁸)/1,60 = 1,25 × 10⁸ m/s.",
+    "B": "1,00 não confere: 1,60 × 1,00 = 1,60, e não 2,00. Quem marca B arredonda o índice para 2 e corta a velocidade pela metade; ele é 1,60, e 2,00/1,60 = 1,25.",
+    "D": "Quem marca D calcula o índice do vidro: (3 × 10⁸)/(2,00 × 10⁸) = 1,50. Esse número não é velocidade. A velocidade no diamante é (2,00 × 10⁸)/1,60 = 1,25 × 10⁸ m/s.",
+    "E": "1,75 não confere: 1,60 × 1,75 = 2,80, e não 2,00. Quem marca E reduz pouco a velocidade: a luz no diamante é 1,60 vez mais lenta que no vidro."
    },
-   "armadilha": "Multiplicar pelo índice relativo: no meio mais refringente a luz é mais lenta.",
+   "armadilha": "Achar o índice do vidro, 3/2,00 = 1,50, e parar aí: leva à alternativa D. A pergunta é a velocidade no diamante.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade da luz no diamante, sabendo n_diamante,vidro = 1,60 e v_vidro = 2,00 × 10⁸ m/s.",
@@ -277,15 +289,19 @@
   ],
   "quadro": [
    {
-    "linha": "1,60 = v_vidro/v_diamante",
+    "linha": "n_d,v = n_d/n_v",
     "nota": "índice relativo"
    },
    {
-    "linha": "v_diamante = 2,00 × 10⁸/1,60",
-    "nota": "isola"
+    "linha": "n_d,v = (c/v_d)/(c/v_v) → n_d,v = v_v/v_d",
+    "nota": "com as velocidades"
    },
    {
-    "linha": "= 1,25 × 10⁸ m/s",
+    "linha": "1,60 = (2,00 × 10⁸)/v_d → v_d = (2,00 × 10⁸)/1,60",
+    "nota": "valores"
+   },
+   {
+    "linha": "v_d = 1,25 × 10⁸ m/s",
     "nota": "resultado"
    }
   ],
@@ -299,7 +315,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8d713f3d": {
   "n": "50",
@@ -332,20 +351,32 @@
    "pista": "Em que região a lupa precisa estar em relação ao objeto?",
    "passos": [
     {
+     "faz": "Leia o que se pede",
+     "conta": "pedido: imagem virtual, direita e ampliada",
+     "porque": "A lente já é convergente. Falta a posição da peça: p é a distância dela à lente, e f, a distância focal (da lente ao foco).",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Descarte além do foco",
-     "conta": "A, B, C: objeto além do foco → real e invertida",
-     "porque": "Todas dão imagem invertida.",
+     "conta": "p > f: imagem real e invertida",
+     "porque": "Além do foco, os raios se cruzam de verdade do outro lado da lente, e a imagem sai de cabeça para baixo. A, B e C caem: o ponto antiprincipal fica a 2f da lente, mais longe que o foco.",
      "tipo": "eliminar"
     },
     {
      "faz": "Descarte o foco",
-     "conta": "D: p = f → raios saem paralelos, sem imagem",
-     "porque": "Imagem no infinito.",
+     "conta": "p = f: raios saem paralelos",
+     "porque": "Raios paralelos não se cruzam: não se forma imagem para observar. D cai.",
      "tipo": "eliminar"
     },
     {
+     "faz": "Fique com a região da lupa",
+     "conta": "p < f: imagem virtual, direita e ampliada",
+     "porque": "Com a peça perto da lente, os raios saem se abrindo, e só os prolongamentos deles se cruzam, atrás da peça. Por isso a imagem é virtual, de pé e maior.",
+     "tipo": "comparar"
+    },
+    {
      "faz": "Conclua",
-     "conta": "entre o foco e o centro → virtual, direita, ampliada",
+     "conta": "peça entre o foco e o centro da lente",
      "porque": "É a alternativa E.",
      "tipo": "concluir"
     }
@@ -358,7 +389,7 @@
     "C": "Quem marca C lembra que entre o antiprincipal e o foco a imagem sai ampliada, mas esquece que ela é real e invertida, como num projetor. Imagem direita e virtual só com a peça entre o foco e a lente.",
     "D": "Quem marca D acha que a ampliação é máxima com a peça no foco. Nessa posição os raios saem paralelos da lente e a imagem vai para o infinito: não se forma imagem para observar."
    },
-   "armadilha": "Pôr a peça entre o foco e o ponto antiprincipal: a imagem fica maior, mas invertida.",
+   "armadilha": "Pôr a peça entre o foco e o ponto antiprincipal (alternativa C): a imagem fica maior, mas real e invertida.",
    "alerta": "",
    "essencial": {
     "pede": "Onde pôr a peça para obter imagem virtual, direita e ampliada numa lente convergente.",
@@ -374,16 +405,20 @@
   ],
   "quadro": [
    {
-    "linha": "p > f → invertida",
-    "nota": "A, B, C"
+    "linha": "pedido: imagem virtual, direita e ampliada",
+    "nota": "enunciado"
    },
    {
-    "linha": "p = f → sem imagem",
+    "linha": "p > f: imagem real e invertida",
+    "nota": "A, B e C"
+   },
+   {
+    "linha": "p = f: raios saem paralelos",
     "nota": "D"
    },
    {
-    "linha": "p < f → lupa",
-    "nota": "E"
+    "linha": "p < f: imagem virtual, direita e ampliada",
+    "nota": "lupa"
    }
   ],
   "visual": null,
@@ -396,7 +431,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0030"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7a1c5668": {
   "n": "48",

@@ -786,21 +786,27 @@
    "pista": "Calcule o fator (n_lente/n_meio − 1) no ar e na água.",
    "passos": [
     {
-     "faz": "Fator no ar",
-     "conta": "(3/2)/1 − 1 = 1/2",
-     "porque": "n_meio = 1.",
+     "faz": "Escreva a equação da lente",
+     "conta": "1/f = (n_lente/n_meio − 1) × G",
+     "porque": "É a equação dos fabricantes de lentes. Ela serve aqui porque relaciona a distância focal (f) aos índices de refração (n) do vidro e do meio. G reúne a curvatura das faces, igual no ar e na água.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule no ar",
+     "conta": "1/X = (3/2 − 1) × G → 1/X = G/2 → X = 2/G",
+     "porque": "No ar, f = X e n_meio = 1, então n_lente/n_meio é o próprio 3/2 do vidro (enunciado).",
      "tipo": "calcular"
     },
     {
-     "faz": "Fator na água",
-     "conta": "(3/2)/(4/3) − 1 = 9/8 − 1 = 1/8",
-     "porque": "n_meio = 4/3.",
+     "faz": "Calcule na água",
+     "conta": "1/Y = ((3/2)/(4/3) − 1) × G → 1/Y = (9/8 − 1) × G → 1/Y = G/8 → Y = 8/G",
+     "porque": "Na água, f = Y e n_meio = 4/3 (enunciado). Dividir por 4/3 é multiplicar por 3/4: 3/2 × 3/4 = 9/8.",
      "tipo": "calcular"
     },
     {
-     "faz": "Relacione as distâncias",
-     "conta": "1/X ∝ 1/2 e 1/Y ∝ 1/8 → X/Y = (1/8)/(1/2) = 1/4",
-     "porque": "Distância focal é o inverso da vergência. É a alternativa D.",
+     "faz": "Divida X por Y",
+     "conta": "X/Y = (2/G)/(8/G) → X/Y = 2/8 → X/Y = 1/4",
+     "porque": "G é o mesmo nos dois meios e cancela. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -809,9 +815,9 @@
    "erradas": {
     "A": "Quem marca A trata a distância focal como propriedade só da lente, ligada à forma do vidro. Ela depende também do meio: na água a diferença de índices é menor, a lente converge menos e a focal aumenta.",
     "B": "Não confere: X/Y = 2 diria que a focal diminui na água, mas a lente fica menos convergente, e a focal aumenta.",
-    "C": "Não confere: X/Y = 1/2 exigiria o fator da água igual a 1/4, mas (3/2)/(4/3) − 1 = 1/8."
+    "C": "Quem marca C para na conta do ar, 3/2 − 1 = 1/2, como se já fosse a razão. Falta a conta da água, 9/8 − 1 = 1/8, e dividir: a distância focal é o inverso, então X/Y = (1/8)/(1/2) = 1/4."
    },
-   "armadilha": "Achar que a distância focal da lente não depende do meio.",
+   "armadilha": "Achar que a distância focal depende só da lente: daria X = Y e razão 1, a alternativa A. Na água a lente desvia menos a luz e a distância focal cresce.",
    "alerta": "",
    "essencial": {
     "pede": "A razão X/Y entre as distâncias focais da lente no ar e na água.",
@@ -827,16 +833,20 @@
   ],
   "quadro": [
    {
-    "linha": "ar: 3/2 − 1 = 1/2",
-    "nota": "fator"
+    "linha": "1/f = (n_lente/n_meio − 1) × G",
+    "nota": "equação dos fabricantes"
    },
    {
-    "linha": "água: 9/8 − 1 = 1/8",
-    "nota": "fator"
+    "linha": "X = 2/G",
+    "nota": "no ar"
    },
    {
-    "linha": "X/Y = (1/8)/(1/2) = 1/4",
-    "nota": "razão"
+    "linha": "Y = 8/G",
+    "nota": "na água"
+   },
+   {
+    "linha": "X/Y = 1/4",
+    "nota": "G cancela"
    }
   ],
   "visual": null,
@@ -857,7 +867,10 @@
    "fontes_web": [],
    "data": "2026-11-12",
    "lote": "fis-0030"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P06314d41": {
   "n": "42",

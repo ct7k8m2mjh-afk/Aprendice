@@ -1460,44 +1460,44 @@
    "passos": [
     {
      "faz": "Localize a imagem",
-     "conta": "objeto no infinito → i = f = k/(n − 1)",
-     "porque": "Raios paralelos ao eixo convergem no foco da lente convergente.",
+     "conta": "i = f",
+     "porque": "O objeto está muito distante, então os raios chegam paralelos e se juntam no foco. A posição da imagem (i) é a distância focal (f).",
      "tipo": "localizar"
     },
     {
-     "faz": "Escreva o novo foco",
-     "conta": "f' = k/(n + Δn − 1) → f' = k/[(n − 1)(1 + Δn/(n − 1))] → f' = f · (1 + Δn/(n − 1))⁻¹",
-     "porque": "Pôr (n − 1) em evidência isola f e deixa um fator perto de 1, pronto para a aproximação dada.",
+     "faz": "Escreva f em função de n",
+     "conta": "f = k/(n − 1)",
+     "porque": "O enunciado diz que f é proporcional a (n − 1)⁻¹, isto é, a 1/(n − 1). k é a constante dessa proporção e só depende da forma da lente.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva a nova distância focal",
+     "conta": "f′ = k/(n + Δn − 1) → f′ = k/((n − 1) × (1 + Δn/(n − 1))) → f′ = f × (1 + Δn/(n − 1))⁻¹",
+     "porque": "n virou n + Δn. Pondo (n − 1) em evidência, reaparece f = k/(n − 1), e o fator que sobra é quase 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a aproximação",
-     "conta": "(1 + Δn/(n − 1))⁻¹ ≈ 1 − Δn/(n − 1) → f' ≈ f − fΔn/(n − 1)",
-     "porque": "É a observação do enunciado com x = −Δn/(n − 1), que é muito pequeno porque Δn é ínfimo.",
+     "faz": "Aplique a aproximação dada",
+     "conta": "(1 − x)⁻¹ ≈ 1 + x | f′ ≈ f × (1 − Δn/(n − 1)) → f′ ≈ f − fΔn/(n − 1)",
+     "porque": "Aqui x = −Δn/(n − 1), muito pequeno porque Δn é ínfimo. Então o fator com expoente −1 vira 1 − Δn/(n − 1).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule Δi",
-     "conta": "Δi = f' − f → Δi ≈ −fΔn/(n − 1)",
-     "porque": "A imagem continua no foco, então a variação da imagem é a variação do foco.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "Δi ≈ −fΔn/(n − 1) → alternativa C",
-     "porque": "Sinal negativo: com n maior, a lente converge mais e a imagem se aproxima dela.",
+     "faz": "Calcule a variação",
+     "conta": "Δi = f′ − f → Δi ≈ −fΔn/(n − 1)",
+     "porque": "A imagem continua no foco, então ela se desloca tanto quanto o foco. O sinal negativo diz que, se n aumenta, a imagem se aproxima da lente. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — Δi ≈ −fΔn/(n − 1).",
-   "checagem": "Teste com números: n = 1,5, f = 10 cm e Δn = 0,001. Exato: f' = 10 · 0,5/0,501 ≈ 9,98004 cm, Δi ≈ −0,01996 cm. Pela fórmula: −10 · 0,001/0,5 = −0,02 cm. Bate.",
+   "checagem": "Teste com números: n = 1,5, f = 10 cm e Δn = 0,001. Exato: f' = 10 × 0,5/0,501 ≈ 9,98004 cm, Δi ≈ −0,01996 cm. Pela fórmula: −10 × 0,001/0,5 = −0,02 cm. Bate.",
    "erradas": {
-    "A": "Não confere: o denominador seria n, mas f depende de (n − 1); além disso o sinal positivo diz que a imagem se afasta, e ela se aproxima quando n cresce.",
+    "A": "Sai de tratar f como proporcional a n: aí f cresceria na mesma razão, Δi/f = Δn/n. O enunciado diz que f é proporcional a (n − 1)⁻¹: o denominador é n − 1 e o sinal é negativo.",
     "B": "Sinal trocado: o módulo está certo, mas com n maior a vergência aumenta, f diminui e a imagem se aproxima da lente; Δi é negativo.",
     "D": "Não confere: (n² − 1) apareceria se f dependesse de 1/(n² − 1); o enunciado diz que f é proporcional a (n − 1)⁻¹. No teste n = 1,5, f = 10 cm, Δn = 0,001, D dá −0,008 cm, e o certo é −0,02 cm.",
     "E": "Não confere: tem o denominador (n² − 1), que não vem de f ∝ (n − 1)⁻¹, e o sinal positivo, que contradiz a imagem se aproximando."
    },
-   "armadilha": "Esquecer o sinal: aumentar n encurta a distância focal, então Δi é negativo.",
+   "armadilha": "Esquecer o sinal leva à alternativa B. Aumentar n faz a lente desviar mais a luz e encurta a distância focal: Δi é negativo.",
    "alerta": "",
    "essencial": {
     "pede": "A variação da posição da imagem de um objeto distante quando n passa a n + Δn.",
@@ -1513,24 +1513,28 @@
   ],
   "quadro": [
    {
-    "linha": "i = f = k/(n − 1)",
-    "nota": "objeto no infinito: imagem no foco"
+    "linha": "i = f",
+    "nota": "imagem no foco"
    },
    {
-    "linha": "f' = k/(n − 1 + Δn)",
-    "nota": "troca n por n + Δn"
+    "linha": "f = k/(n − 1)",
+    "nota": "dado do enunciado"
    },
    {
-    "linha": "f' = f · (1 + Δn/(n − 1))⁻¹",
-    "nota": "(n − 1) em evidência"
+    "linha": "f′ = f × (1 + Δn/(n − 1))⁻¹",
+    "nota": "n virou n + Δn"
    },
    {
-    "linha": "f' ≈ f · (1 − Δn/(n − 1))",
-    "nota": "(1 − x)⁻¹ ≈ 1 + x, com x = −Δn/(n − 1)"
+    "linha": "(1 − x)⁻¹ ≈ 1 + x",
+    "nota": "aproximação dada"
    },
    {
-    "linha": "Δi = f' − f ≈ −fΔn/(n − 1)",
-    "nota": "a imagem acompanha o foco"
+    "linha": "f′ ≈ f − fΔn/(n − 1)",
+    "nota": "com x = −Δn/(n − 1)"
+   },
+   {
+    "linha": "Δi ≈ −fΔn/(n − 1)",
+    "nota": "sinal negativo: aproxima-se"
    }
   ],
   "visual": null,
@@ -1551,7 +1555,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa0db8474": {
   "n": "24",

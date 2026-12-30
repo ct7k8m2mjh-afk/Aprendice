@@ -1440,7 +1440,7 @@
    "antes": {
     "texto": "Os raios entram paralelos a 1 mm do eixo; a lente de foco 1 mm os dobra para cruzar o eixo a 1 mm dela, então cada raio sai inclinado 45° em relação ao eixo. Antes de cruzar o eixo, o raio bate na superfície do bloco, refrata e fica menos inclinado. A conta é geométrica: a altura em que o raio toca o bloco tem de ser a que leva ao eixo exatamente em P.",
     "formulas": [
-     "Snell: sen i = n · sen r (do ar para o bloco)",
+     "Snell: sen i = n × sen r (do ar para o bloco)",
      "altura percorrida = distância horizontal × tg do ângulo com o eixo"
     ],
     "simbolos": [
@@ -1466,32 +1466,26 @@
    "passos": [
     {
      "faz": "Ache a inclinação depois da lente",
-     "conta": "altura 1 mm, foco a 1 mm → tg i = 1/1 → i = 45°",
-     "porque": "Raio paralelo passa pelo foco; desce 1 mm em 1 mm de avanço, e a normal da face do bloco é paralela ao eixo.",
+     "conta": "tg i = altura/f → tg i = 1/1 → tg i = 1 → i = 45°",
+     "porque": "Os raios estão a 2 mm um do outro, então cada um está a 1 mm do eixo. O foco é, por definição, o ponto do eixo para onde a lente desvia os raios que chegam paralelos a ele; aqui, a f = 1 mm da lente. A tangente da inclinação é a altura (1 mm) dividida pela distância f (1 mm), e tg 45° = 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Refrate na superfície do bloco",
-     "conta": "sen 45° = √2 · sen r → sen r = (√2/2)/√2 → sen r = 1/2 → r = 30°",
-     "porque": "No meio mais refringente o raio se aproxima da normal e fica menos inclinado.",
+     "faz": "Aplique a lei de Snell na face do bloco",
+     "conta": "n_ar × sen i = n × sen r → 1 × sen 45° = √2 × sen r → (√2)/2 = √2 × sen r → sen r = 1/2 → r = 30°",
+     "porque": "O índice de refração n diz quantas vezes a luz é mais lenta no meio do que no vácuo. Ao mudar de meio, índice × seno do ângulo com a normal é igual nos dois lados. A normal (perpendicular à face) é paralela ao eixo, então i já é 45°. n = √2 é dado; sen 45° = (√2)/2 e sen 30° = 1/2 vêm da tabela de ângulos notáveis.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a altura na entrada do bloco",
-     "conta": "dentro: 1 mm até P → altura = 1 · tg 30° = √3/3 mm",
-     "porque": "Dentro do bloco o raio precisa descer até o eixo em 1 mm de avanço, com inclinação de 30°.",
+     "faz": "Ache a altura do raio ao entrar no bloco",
+     "conta": "tg 30° = y/1 → y = tg 30° → y = (√3)/3 mm",
+     "porque": "Chame de y a altura do raio em relação ao eixo. O ponto P fica no eixo, a 1 mm da face: dentro do bloco, o raio desce de y até o eixo enquanto avança 1 mm. Da mesma tabela, tg 30° = (√3)/3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache L pela parte no ar",
-     "conta": "1 − L · tg 45° = √3/3 → L = 1 − √3/3 mm",
-     "porque": "No ar, a 45°, o raio desce L em L de avanço; parte da altura 1 mm e chega a √3/3 mm.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "L = (1 − √3/3) mm → alternativa E",
-     "porque": "L ≈ 0,42 mm: o bloco fica antes do foco, como precisa para o raio ainda estar acima do eixo ao entrar.",
+     "faz": "Ache L pelo trecho no ar",
+     "conta": "tg 45° = (1 − y)/L → 1 = (1 − y)/L → L = 1 − y → L = 1 − (√3)/3",
+     "porque": "No ar, o raio desce de 1 mm até y enquanto avança L. Como tg 45° = 1, o quanto desce é igual ao quanto avança. L = (1 − (√3)/3) mm, cerca de 0,42 mm: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1499,11 +1493,11 @@
    "checagem": "Confira a ordem de grandeza: sem o bloco, o foco estaria a 1 mm da lente. A refração deixa o raio menos inclinado e empurra o cruzamento para mais longe: L + 1 = 1,42 mm > 1 mm, coerente.",
    "erradas": {
     "A": "Sai de pôr o foco da lente na superfície do bloco (L = f = 1 mm), esquecendo que P está 1 mm para dentro.",
-    "B": "Não confere: com L = √2/2 ≈ 0,71 mm, o raio entra a 1 − 0,71 ≈ 0,29 mm do eixo e, a 30°, cruza o eixo a 0,29/tg 30° ≈ 0,51 mm da superfície, não a 1 mm.",
-    "C": "Não confere: com L = 1 − √2/2 ≈ 0,29 mm, o raio entra a √2/2 ≈ 0,71 mm do eixo e cruza a 0,71/tg 30° ≈ 1,22 mm da superfície, não a 1 mm.",
+    "B": "Quem marca B responde com o seno de 45°, (√2)/2, que só serve para a lei de Snell. L vem das alturas: 1 mm na lente menos (√3)/3 mm na entrada do bloco.",
+    "C": "Quem marca C monta certo L = 1 − y, mas usa y = (√2)/2, o seno de 45°. Dentro do bloco o raio está a 30° e desce até o eixo em 1 mm: y = tg 30° = (√3)/3.",
     "D": "Sai de tomar como L a altura de entrada no bloco (√3/3 mm), sem subtraí-la de 1 mm."
    },
-   "armadilha": "O raio não continua a 45° dentro do bloco: ele refrata para 30°, e é por isso que P fica além do foco da lente.",
+   "armadilha": "Parar em (√3)/3 mm (alternativa D). Essa é a altura do raio ao entrar no bloco; no ar ele desceu de 1 mm até ela, a 45°, então L = 1 − (√3)/3.",
    "alerta": "",
    "essencial": {
     "pede": "A distância L entre a lente e o bloco para focar em P, 1 mm dentro.",
@@ -1514,29 +1508,25 @@
   "caminhos": [
    {
     "nome": "dioptro plano",
-    "ideia": "Dentro do bloco as distâncias ao longo do eixo ficam esticadas; para raios a 45°, o fator é tg 45°/tg 30° = √3, então o foco virtual a 1 − L da face vira 1 mm: (1 − L)·√3 = 1."
+    "ideia": "Dentro do bloco as distâncias ao longo do eixo ficam esticadas; para raios a 45°, o fator é tg 45°/tg 30° = √3, então o foco virtual a 1 − L da face vira 1 mm: (1 − L) × √3 = 1."
    }
   ],
   "quadro": [
    {
-    "linha": "tg i = 1/1 → i = 45°",
-    "nota": "raio vai ao foco a 1 mm"
+    "linha": "tg i = 1/1 → tg i = 1 → i = 45°",
+    "nota": "raio aponta para o foco"
    },
    {
-    "linha": "sen 45° = √2 · sen r",
-    "nota": "Snell na entrada do bloco"
+    "linha": "1 × sen 45° = √2 × sen r → sen r = 1/2 → r = 30°",
+    "nota": "lei de Snell"
    },
    {
-    "linha": "sen r = 1/2 → r = 30°",
-    "nota": "o √2 passa dividindo"
-   },
-   {
-    "linha": "1 − L = 1 · tg 30° = √3/3",
+    "linha": "y = tg 30° → y = (√3)/3 mm",
     "nota": "altura na entrada do bloco"
    },
    {
-    "linha": "L = 1 − √3/3 mm",
-    "nota": "o L passa somando e o √3/3 subtraindo"
+    "linha": "L = 1 − y → L = 1 − (√3)/3",
+    "nota": "trecho no ar, em mm"
    }
   ],
   "visual": null,
@@ -1549,7 +1539,11 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P0a0bda42": {
   "n": "13",
