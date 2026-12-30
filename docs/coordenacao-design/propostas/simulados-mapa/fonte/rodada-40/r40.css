@@ -1,0 +1,22 @@
+
+/* ===== Rodada 40 (respostas do Aaron na página, 30/12/2026). Entra por cima de tudo quando a página tem data-r40="1". ===== */
+
+/* 1. Cartões de baixo (resposta da rodada 24: "Simulados por conteudo branco e seus simulados degrade", com o visual 3 escolhido):
+      "Simulado por conteúdo" fica no claro do site, liso, também com a matéria escolhida; "Seus simulados" e os resultados seguem no visual 3. */
+html[data-r40] #b2, html[data-r40] #b2[data-mat] { border: 1px solid var(--linha); background: var(--folha); }
+
+/* 2. Resultados em número de questões (resposta da rodada 25: "por numero de questoes e nao porcentagem exemplo 14/100").
+      No canhoto do ingresso: os acertos grandes e o total da prova menor, depois da barra. O canhoto alarga para caber "130/180". */
+html[data-r40] .r-bi { grid-template-columns: minmax(0, 1fr) 138px; }
+html[data-r40] .r-bn { display: inline-flex; align-items: baseline; }
+html[data-r40] .r-bn b { font-size: 38px; letter-spacing: -.045em; }
+html[data-r40] .r-bn small { margin-left: 2px; font: 700 19px/1 var(--titulo); letter-spacing: -.01em; opacity: .72; }
+@media (max-width: 1360px) {
+  html[data-r40] .r-bi { grid-template-columns: minmax(0, 1fr) 122px; }
+  html[data-r40] .r-bn b { font-size: 33px; }
+  html[data-r40] .r-bn small { font-size: 17px; }
+}
+/* o ingresso em branco do aluno novo: dois quadrinhos, a barra, dois quadrinhos */
+html[data-r40] .rz-n { align-items: center; gap: 4px; }
+html[data-r40] .rz-n i { width: 22px; height: 36px; border-radius: 8px; }
+html[data-r40] .rz-n small { margin: 0 2px; font: 800 26px/1 var(--titulo); opacity: .72; }
