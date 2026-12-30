@@ -338,8 +338,6 @@
 .lv .fo-tocando .fo-fr>i{position:relative}
 .lv .fo-tocando .fo-fr>i:last-child{border-top-color:var(--cad-tinta)}
 .lv .fo-ex .ra-fantasma{background:none;box-shadow:none}
-.lv .fo-tocando u.fo-r{background-color:transparent}
-.lv .fo-tocando u.fo-r.fo-acesa{background-color:color-mix(in srgb,var(--lv-p) 15%,var(--folha));transition:background-color .35s}
 /* tocador do exemplo: a solução fica na tela; o passo que ainda não tocou espera em tom claro */
 .lv .fo-toc{display:flex;align-items:center;gap:4px;margin-right:-14px}
 .lv .fo-toc button{border:0;background:none;height:30px;border-radius:8px;font:600 17px/24px var(--fonte);color:var(--lv-p);display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0 8px;white-space:nowrap}
@@ -369,3 +367,70 @@
 .lv .fo-fich .fo-regra.fo-quadro:not(.fo-txt):not(:has(.fo-n)){padding-bottom:7px;margin-bottom:-2px}
 .lv .fo-fich .fo-regra.fo-quadro.fo-txt tbody td{font-size:var(--rg,21px)}
 .lv .fo-fich .fo-regra.fo-quadro.fo-txt:not(.fo-rg-min) tbody td{font-weight:500}
+
+/* ---------- a figura em que a matemática acontece (ui/revisao-livro/folha/FiguraCena.tsx) ----------
+   No pé da figura, uma pauta: a frase do momento, na letra do texto, e o "Assistir de novo" (‹ e ›, com "reduzir movimento"). */
+.lv .fo-cena{width:100%;position:relative}
+.lv .fo-cena>svg{user-select:none;-webkit-user-select:none}
+.lv .fo-cena>svg:focus{outline:0}
+.lv .fo-cena>svg:focus-visible{outline:2px solid var(--tinta);outline-offset:-2px;border-radius:12px}
+.lv .fo-cena-pe{display:flex;align-items:center;gap:4px;height:30px;padding:0 72px 0 44px}
+.lv .fo-folha .fo-cena-pe p{flex:1;min-width:0;margin:0 12px 0 0;font:400 18px/30px var(--fonte);color:var(--tinta);white-space:nowrap}
+.lv .fo-cena-pe button{flex:none;height:30px;padding:0;border:0;background:none;color:var(--lv-p);cursor:pointer}
+.lv .fo-cena-pe button:focus-visible{outline:2px solid var(--tinta);outline-offset:2px;border-radius:4px}
+/* o único botão da cena: escrito, sem fundo, como o "Assistir" do exemplo (não tem pausa: dono, 29/12/2026) */
+.lv .fo-cena-de{display:inline-flex;align-items:center;gap:6px;font:600 17px/30px var(--fonte);white-space:nowrap}
+.lv .fo-cena-de:hover{text-decoration:underline;text-underline-offset:4px}
+.lv .fo-cena-de svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lv .fo-cena-de .gira{animation:fo-volta .5s cubic-bezier(.3,.6,.3,1)}
+@keyframes fo-volta{from{transform:rotate(-360deg)}}
+/* com "reduzir movimento", as setas mostram cada momento parado */
+.lv .fo-cena-seta{width:30px;display:grid;place-items:center}
+.lv .fo-cena-seta[aria-disabled=true]{opacity:.35;cursor:default}
+/* conta à mão dentro do desenho; o resultado (t-f) mais forte, na cor da matéria */
+.lv .fo-figura .f-mao{font:600 28px var(--lv-mao);fill:var(--cad-tinta);paint-order:stroke;stroke:var(--folha);stroke-width:7px;stroke-linejoin:round}
+.lv .fo-figura .f-mao.t-f{font-weight:700;fill:var(--lv-p)}
+.lv .fo-figura .f-mao.t-cos{fill:var(--lv-cos)}
+.lv .fo-figura .f-mao.t-sen{fill:var(--lv-sen)}
+.lv .fo-figura .f-mao.t-l{fill:var(--lapis)}
+.lv .fo-figura .f-mao.t-semh{stroke:none}
+/* a peça da vez: o mesmo tom, mais forte (por cima da peça, com a opacidade da luz); o lado de dentro de uma face */
+.lv .fo-figura .f-vez{fill:color-mix(in srgb,var(--lv-p) 28%,var(--folha))}
+.lv .fo-figura .f-vez-c{fill:color-mix(in srgb,var(--lv-cos) 28%,var(--folha))}
+.lv .fo-figura .f-dentro{fill:color-mix(in srgb,var(--lv-p) 5%,var(--folha))}
+
+/* ---------- o verde da marca no caderno (dono, 30/12/2026: Aprovo com "Pequenos espaços") ----------
+   Riscado à mão em dois lugares só: um risco de giz embaixo do título e o traço de quem confere embaixo da resposta do exemplo.
+   As marcas são máscaras pintadas com --lv-lima: quatro riscos de título, que se alternam de página em página (classe fo-gz1 a
+   fo-gz4, em Aula.tsx), e três traços de resposta. Nunca na figura, na fórmula nem nos números dos passos. */
+.lv{
+  --giz-t1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 18' width='200' height='18' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g' x='-10%25' y='-60%25' width='120%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='2' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.6' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.5' numOctaves='2' seed='11' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 -1.75' result='f'/%3E%3CfeComposite in='d' in2='f' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9.6Q3.6 15.6 9 16C70 13.6 130 10 193 8Q198 7.4 196.6 4.6Q195 3 190 3.2C130 3.6 66 6 9.4 7.4Q5.6 7.6 5 9.6Z' stroke='none' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
+  --giz-t2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 18' width='200' height='18' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g' x='-10%25' y='-60%25' width='120%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='2' seed='10' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.6' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.5' numOctaves='2' seed='14' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 -1.75' result='f'/%3E%3CfeComposite in='d' in2='f' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.4Q3 10.4 8 11.2C60 16.4 128 16.6 188 9.2Q196 7.8 196.4 4.8Q195.6 2.4 189 3.6C128 9.4 64 9.6 9 5Q5 4.8 4 6.4Z' stroke='none' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
+  --giz-t3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 18' width='200' height='18' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g' x='-10%25' y='-60%25' width='120%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='2' seed='13' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.6' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.5' numOctaves='2' seed='17' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 -1.75' result='f'/%3E%3CfeComposite in='d' in2='f' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 7.4C60 5.4 130 4.6 194 4.2' stroke-width='6.2'/%3E%3Cpath d='M192 6.2C160 9.6 110 11.4 58 13.4' stroke-width='4.6'/%3E%3C/g%3E%3C/svg%3E");
+  --giz-t4:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 18' width='200' height='18' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g' x='-10%25' y='-60%25' width='120%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='2' seed='16' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.6' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.5' numOctaves='2' seed='20' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 -1.75' result='f'/%3E%3CfeComposite in='d' in2='f' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.6Q4.4 13.2 9 12.6C44 9 66 14.6 100 14C140 13.4 160 9.6 192 11Q198 10.8 197 6.4Q196 3.4 190 3.6C156 3.4 138 7.8 100 9C66 10 42 5.8 8.6 8.6Q4.4 9 4 10.6Z' stroke='none' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
+  --giz-r1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' width='120' height='14' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g' x='-10%25' y='-60%25' width='120%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='2' seed='5' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='1.5' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.08 0.7' numOctaves='2' seed='9' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 -1.7' result='f'/%3E%3CfeComposite in='d' in2='f' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4.6C36 3 80 3.2 115 3.4C118 4.4 84 7.4 30 10.6' stroke-width='3.8'/%3E%3C/g%3E%3C/svg%3E");
+  --giz-r2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' width='120' height='14' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g' x='-10%25' y='-60%25' width='120%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='2' seed='8' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='1.5' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.08 0.7' numOctaves='2' seed='12' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 -1.7' result='f'/%3E%3CfeComposite in='d' in2='f' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6C40 6.4 78 4.6 116 2.6C119 3.4 88 8.8 48 10.8' stroke-width='3.8'/%3E%3C/g%3E%3C/svg%3E");
+  --giz-r3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' width='120' height='14' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g' x='-10%25' y='-60%25' width='120%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='2' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='1.5' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.08 0.7' numOctaves='2' seed='15' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 0 -1.7' result='f'/%3E%3CfeComposite in='d' in2='f' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3.6C34 5.4 82 5 114 4.2C118 5.2 78 8 22 10.8' stroke-width='3.7'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* o risco embaixo do título: o gesto do logo, embaixo da última palavra (--gz, medido em Caderno.tsx) */
+.lv .fo-folha h1>span{position:relative;display:inline-block}
+.lv .fo-folha h1>span::after{content:"";position:absolute;z-index:-1;right:-7px;bottom:-14px;width:calc(var(--gz,50%) + 12px);height:18px;background:var(--lv-lima);-webkit-mask:var(--giz-t1) 0 0/100% 100% no-repeat;mask:var(--giz-t1) 0 0/100% 100% no-repeat}
+.lv .fo-folha h1{isolation:isolate}
+.lv .fo-folha h1.fo-gz2>span::after{-webkit-mask-image:var(--giz-t2);mask-image:var(--giz-t2)}
+.lv .fo-folha h1.fo-gz3>span::after{-webkit-mask-image:var(--giz-t3);mask-image:var(--giz-t3)}
+.lv .fo-folha h1.fo-gz4>span::after{-webkit-mask-image:var(--giz-t4);mask-image:var(--giz-t4)}
+/* a resposta do exemplo: o traço de quem confere, que vai e volta */
+.lv .fo-ex u.fo-r,.lv .fo-ex u.fo-r:has(.fo-fr){position:relative;isolation:isolate;background:none;border-radius:0;padding:0 3px;margin:0 0 0 1px}
+.lv .fo-ex u.fo-r::after{content:"";position:absolute;z-index:-1;left:-3px;right:-6px;bottom:-9px;height:13px;background:var(--lv-lima);-webkit-mask:var(--giz-r1) 0 0/100% 100% no-repeat;mask:var(--giz-r1) 0 0/100% 100% no-repeat}
+.lv .fo-ex li:nth-child(3n+2) u.fo-r::after{-webkit-mask-image:var(--giz-r2);mask-image:var(--giz-r2)}
+.lv .fo-ex li:nth-child(3n) u.fo-r::after{-webkit-mask-image:var(--giz-r3);mask-image:var(--giz-r3)}
+.lv .fo-ex u.fo-r:has(.fo-fr)::after{left:-6px;right:-20px;bottom:-8px;height:10px}
+.lv .fo-ex li:last-child:has(u.fo-r .fo-fr)>*{position:relative;top:-5px}
+/* a resposta que é uma matriz: a caixa do exemplo termina logo abaixo do colchete, então ela sobe um pouco e o traço vai mais fino */
+.lv .fo-ex u.fo-r:has(.fo-mz)::after{bottom:-6px;height:9px}
+.lv .fo-ex li:last-child:has(u.fo-r .fo-mz)>*{position:relative;top:-3px}
+/* a conta da última linha com duas pautas: o traço não encosta na borda da caixa */
+.lv .fo-ex li:last-child .fo-conta:has(br) u.fo-r::after{bottom:-6px;height:11px}
+/* no "Assistir", o traço é riscado quando a resposta chega */
+.lv .fo-tocando u.fo-r::after{clip-path:inset(0 100% 0 0)}
+.lv .fo-tocando u.fo-r.fo-acesa::after{clip-path:inset(0 0 0 0);transition:clip-path .35s}

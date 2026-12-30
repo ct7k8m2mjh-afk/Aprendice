@@ -84,6 +84,32 @@ Depois: `node app/scripts/figuras_folha.mjs <ID>` (põe o desenho no JSON).
 - Proporções verdadeiras: 30° é 30°, a reta passa onde diz, a coluna 6 é o dobro da 3. Calcule as coordenadas; não chute.
 - Alturas: a maior entre 270 e 420, a menor que ainda se lê bem (180 a 300). A folha esquerda tem espaço para cerca de 645px no total (título 60, cada linha de texto 30, caixa da regra 45 a 250).
 
+### A figura em que a matemática acontece (cena)
+Pedido do dono em 29/12/2026: "conforme os movimento de cada informação vai acontecendo a explicação vai aparecendo juntamente na sequencia e tempo correto". O arquivo da figura vira uma cena quando exporta também `cena`, `roteiro`, `numeros` e `linha`; a página toca, com a frase e os botões numa pauta no pé (`app/src/ui/revisao-livro/folha/FiguraCena.tsx`). O último quadro **é** a figura pronta: sai do mesmo `desenho`.
+```js
+import { texto, mao, some, acende } from './ferramentas.mjs';
+import { monta } from './tempo.mjs';            // sólidos: também './solido.mjs'
+export const cena = 'M11.1-2';                  // o nome do arquivo, sem .mjs
+export const desc = '…'; export const alturas = [390, 330, 270];
+export const numeros = () => ({ aresta: 3, face: 9, total: 54 });   // todo número escrito, saído da conta
+export const roteiro = {
+  comeco: { tampa: 0, aTampa: 0, aFaces: 0, soma: 0 },
+  momentos: [
+    { fala: 'A tampa levanta.', luz: { aTampa: 1 }, move: { tampa: { ate: 90, em: 1.1 } } },
+    { fala: ['As 6 faces', { com: 'soma', t: ' somam {total} cm².' }], luz: { aFaces: 1 }, move: { soma: { ate: 1, em: 0.4 } } },
+  ],
+};
+export const linha = monta(roteiro, numeros);
+export const desenho = (H, E = linha.fim) => '…';                    // E: os valores do roteiro naquele instante
+```
+- Ninguém escreve o segundo em que algo acontece: só durações, atrasos dentro do momento e valores finais. Os tempos saem de `figuras/tempo.mjs` (o cabeçalho explica `luz`, `sai`, `move`, `apos`, `depois`, `reto`).
+- **Ritmo (dono, 29/12/2026):** o que só se move, sem frase nova nem conta, é rápido (até 0,8 s; uma volta inteira, até 1,8 s). A conta é devagar: aparece passagem por passagem, e cada linha pronta fica parada na tela pelo menos 1,6 s antes de qualquer outra coisa andar (2,2 s antes de sair). No roteiro, a trilha que escreve conta leva `conta: true`.
+- De 4 a 8 momentos, até 50 s, frase de uma linha com até 38 letras e uma ideia só. A frase diz o que vai se mover; o resultado entra na frase junto com o desenho (pedaço com `com`).
+- Conta dentro do desenho à mão (`mao`); medidas e nomes com `texto`. A peça da vez fica mais forte (`acende`), sem contorno grosso, brilho nem sombra.
+- Um botão só, "Assistir de novo", sem pausa (dono, 29/12/2026). Aprovadas em 30/12/2026 e modelo para as próximas: `M11.1-2` (o cubo que se abre) e `M11.3-2` (o cone).
+- **Todo número de uma conta sai, à vista, do desenho** (dono, 30/12/2026, sobre o gráfico: "Você precisa tirar o numero do grafico, mesmo com a linha nao consigo compreender muito bem de onde os numeros da equacao vieram"). Vale para as cenas novas.
+- `node app/scripts/figuras_folha.mjs <ID>` grava o desenho e as frases no JSON e copia a cena para `app/src/ui/revisao-livro/folha/vivas/`. Os testes de todas as cenas: `CENA=<nome> npx vitest run src/testes/cenasLivro.test.ts`; os de uma só vão em `app/src/testes/cena-<nome>.test.ts`.
+
 ## Conferir (obrigatório antes de entregar)
 ```
 cd app

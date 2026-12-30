@@ -62,6 +62,16 @@ function embrulha(s: Sinal[], a: number, b: number, dado: Record<string, string>
     const n = lado === 'start' ? r.startContainer : r.endContainer, sup = (n.nodeType === Node.TEXT_NODE ? n.parentElement : n as Element)?.closest('sup,sub,.fo-nw');
     if (sup && !sup.contains(lado === 'start' ? r.endContainer : r.startContainer)) { if (lado === 'start') r.setStartBefore(sup); else r.setEndAfter(sup); }
   }
+  // o mesmo com um número colorido que só começa ou só termina a peça: a cor vai inteira dentro dela
+  for (const lado of ['start', 'end'] as const) {
+    const pai = r.commonAncestorContainer; let n: Node | null = lado === 'start' ? r.startContainer : r.endContainer;
+    while (n && n !== pai && n.parentNode !== pai) n = n.parentNode;
+    if (!n || n === pai || n.nodeType === Node.TEXT_NODE) continue;
+    const fora = document.createRange(); fora.selectNodeContents(n);
+    if (lado === 'start') fora.setEnd(r.startContainer, r.startOffset); else fora.setStart(r.endContainer, r.endOffset);
+    if (fora.toString()) continue; // há letra do pedaço colorido fora da peça: não dá para levar a cor inteira
+    if (lado === 'start') r.setStartBefore(n); else r.setEndAfter(n);
+  }
   sp.className = 'fo-tk';
   Object.assign(sp.dataset, dado);
   try { r.surroundContents(sp); } catch { return null; }
@@ -219,7 +229,8 @@ export function abreTocador(caixa: HTMLElement, passos: { faz: string }[], muda:
     ctl.fim.then((ok) => {
       if (!ok || minha !== vez) return;
       contas[k].querySelectorAll('u.fo-r').forEach((r) => r.classList.add('fo-acesa'));
-      if (k === n - 1) { volta(); muda({ k: n, anda: false }); return; }
+      // o traço verde da última resposta é riscado (0,35 s) antes de a página voltar ao normal
+      if (k === n - 1) { setTimeout(() => { if (minha !== vez) return; volta(); muda({ k: n, anda: false }); }, contas[k].querySelector('u.fo-r') ? 380 : 0); return; }
       muda({ k, anda: false });
     });
   };

@@ -16,6 +16,11 @@ export const Seta = () => <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M
 export const SetaE = () => <svg viewBox="0 0 7 12" aria-hidden="true"><path d="M5.5 1.5L1.5 6l4 4.5" /></svg>;
 export const IcoSep = () => <svg className="lv-sep" viewBox="0 0 7 12" aria-hidden="true"><path d="M1.5 1.5l4 4.5-4 4.5" /></svg>;
 
+/** a seta do "Assistir de novo", de um traço só, como se faz à mão; dá uma volta a cada clique (`voltas`). A mesma na figura do livro e
+ *  na carta do tabuleiro. Traço próprio; referências: folha de setas do Nano Banana 2, para o gesto, e o Refresh Button do 21st.dev
+ *  (https://21st.dev/@starc007/components/beui-refresh-button), para a volta */
+export const SetaDeNovo = ({ voltas }: { voltas: number }) => <svg key={voltas} className={voltas ? 'gira' : undefined} viewBox="0 0 20 20" aria-hidden="true"><path d="M15.1 5.7C17.4 8 17.3 12.3 14.9 14.9C12.5 17.5 8.3 18.1 5.5 16.2C2.5 14.1 2.2 9.9 4.2 7.1C5.9 4.8 8.7 3.9 12.4 4.2M9.2 1.5L12.8 4.2L9.9 7.3" /></svg>;
+
 /** O que a folha aberta sabe fazer com o teclado (a moldura do livro chama). */
 export interface Ganchos {
   /** → (1) e ← (-1): a página de depois ou a de antes; false = não há */

@@ -1,0 +1,142 @@
+/**
+ * O que se vê em um quadro de uma cena do livro (o SVG de `desenho(H, E)`), sem navegador: nomes com a caixa exata de cada
+ * letra, traços, pontos e áreas. Serve aos testes de todas as cenas (cenasLivro.test.ts) e ao de cada uma (cena-<nome>.test.ts).
+ * As medidas das letras estão em letras-figura.json: por letra, [largura, altura acima da base, altura abaixo], em em.
+ */
+import LETRAS from './letras-figura.json';
+
+type Medidas = Record<string, number[]>;
+const FONTES = LETRAS as unknown as Record<'n' | 'm' | 'c' | 'cf' | 'f' | 'fn', Medidas>;
+export interface Nome { s: string; c: string[]; x: number; y: number; op: number; x0: number; x1: number; y0: number; y1: number }
+export interface Traco { x1: number; y1: number; x2: number; y2: number; /** meia espessura */ e: number; c: string; op: number }
+export interface Ponto { x: number; y: number; r: number; c: string; op: number }
+export interface Area { pts: [number, number][]; c: string; op: number }
+export interface Quadro { nomes: Nome[]; tracos: Traco[]; pontos: Ponto[]; areas: Area[] }
+
+/** largura de um texto numa das letras da folha: 'n' nome (600), 'm' nome maior (700), 'c' à mão, 'cf' à mão forte, 'f' frase, 'fn' frase em negrito */
+export function mede(s: string, fonte: keyof typeof FONTES, tam: number): { w: number; sobe: number; desce: number } {
+  let w = 0, sobe = 0, desce = -1;
+  for (const q of s) {
+    const m = FONTES[fonte][q]; if (!m) throw new Error(`a letra "${q}" (em "${s}") não existe na letra ${fonte[0] === 'c' ? 'à mão' : 'da figura'}`);
+    w += m[0]; if (q !== ' ') { sobe = Math.max(sobe, m[1]); desce = Math.max(desce, m[2]); }
+  }
+  return { w: w * tam, sobe: sobe * tam, desce: desce * tam };
+}
+const ESPESSURA: Record<string, number> = { 'f-r': 2.4, 'f-c': 2.4, 'f-arco': 3, 'f-cos': 6, 'f-sen': 6, 'f-ax': 1.6, 'f-pj': 1.5 };
+/** traço à vista (o eixo e o tracejado podem passar por trás de um nome: o contorno da letra limpa) */
+export const CHEIOS = new Set(['f-r', 'f-c', 'f-arco', 'f-cos', 'f-sen']);
+
+/** o caminho do SVG em pontos; cada pedaço (M…) é uma lista */
+export function pontosDoCaminho(d: string): [number, number][][] {
+  const o: [number, number][][] = []; let x = 0, y = 0, at: [number, number][] = [];
+  const poe = (a: number, b: number) => { x = a; y = b; at.push([a, b]); };
+  for (const m of d.matchAll(/([MLHVACQZmlhvacqz])([^MLHVACQZmlhvacqz]*)/g)) {
+    const r = m[1] !== m[1].toUpperCase(), C = m[1].toUpperCase(), v = (m[2].match(/-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g) || []).map(Number), X = (a: number) => (r ? x + a : a), Y = (a: number) => (r ? y + a : a);
+    if (C === 'Z') { if (at.length) poe(...at[0]); continue; }
+    const n = { M: 2, L: 2, H: 1, V: 1, A: 7, C: 6, Q: 4 }[C]!;
+    for (let i = 0; i + n <= v.length; i += n) {
+      const a = v.slice(i, i + n);
+      if (C === 'M' && !i) { at = []; o.push(at); poe(X(a[0]), Y(a[1])); }
+      else if (C === 'M' || C === 'L') poe(X(a[0]), Y(a[1]));
+      else if (C === 'H') poe(X(a[0]), y);
+      else if (C === 'V') poe(x, Y(a[0]));
+      else if (C === 'C' || C === 'Q') { const p = [[x, y], ...Array.from({ length: n / 2 }, (_, k) => [X(a[2 * k]), Y(a[2 * k + 1])])]; for (let k = 1; k <= 16; k++) { let q = p; const t = k / 16; while (q.length > 1) q = q.slice(1).map((b, j) => [q[j][0] + (b[0] - q[j][0]) * t, q[j][1] + (b[1] - q[j][1]) * t]); poe(q[0][0], q[0][1]); } }
+      else { // arco de elipse sem giro (SVG 1.1, F.6.5)
+        let [rx, ry] = a; const x1 = x, y1 = y, x2 = X(a[5]), y2 = Y(a[6]), dx = (x1 - x2) / 2, dy = (y1 - y2) / 2, l = (dx / rx) ** 2 + (dy / ry) ** 2;
+        if (l > 1) { rx *= Math.sqrt(l); ry *= Math.sqrt(l); }
+        const k = (a[3] !== a[4] ? 1 : -1) * Math.sqrt(Math.max(0, (rx * ry) ** 2 / ((rx * dy) ** 2 + (ry * dx) ** 2 || 1) - 1)), cx = k * rx * dy / ry, cy = -k * ry * dx / rx, mx = (x1 + x2) / 2 + cx, my = (y1 + y2) / 2 + cy;
+        const g0 = Math.atan2((dy - cy) / ry, (dx - cx) / rx); let g = Math.atan2((-dy - cy) / ry, (-dx - cx) / rx) - g0; if (a[4] && g < 0) g += 2 * Math.PI; if (!a[4] && g > 0) g -= 2 * Math.PI;
+        const N = Math.max(4, Math.ceil(Math.abs(g) * 14)); for (let j = 1; j <= N; j++) poe(mx + rx * Math.cos(g0 + g * j / N), my + ry * Math.sin(g0 + g * j / N));
+      }
+    }
+  }
+  return o;
+}
+/** lê o SVG do quadro. Peça desconhecida, número quebrado ou letra sem medida: erro */
+export function leQuadro(svg: string): Quadro {
+  if (/NaN|Infinity|undefined|null/.test(svg)) throw new Error('número quebrado no desenho: ' + /.{0,40}(?:NaN|Infinity|undefined|null).{0,20}/.exec(svg)![0]);
+  const q: Quadro = { nomes: [], tracos: [], pontos: [], areas: [] };
+  type G = { op: number; dx: number; dy: number; esp?: number }; const pilha: G[] = [{ op: 1, dx: 0, dy: 0 }];
+  let texto: { a: Record<string, string>; g: G; ped: { s: string; k: number }[]; k: number } | null = null;
+  const attrs = (s: string) => Object.fromEntries([...s.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+  const css = (a: Record<string, string>, p: string) => { const m = new RegExp(`(?:^|;)\\s*${p}:\\s*([-\\d.]+)`).exec(a.style || ''); return m ? +m[1] : undefined; };
+  for (const m of svg.matchAll(/<(\/?)(\w+)([^>]*?)(\/?)>|([^<]+)/g)) {
+    const G = pilha[pilha.length - 1];
+    if (m[5] !== undefined) { if (texto) texto.ped.push({ s: m[5].replace(/&lt;/g, '<').replace(/&amp;/g, '&'), k: texto.k }); continue; }
+    const [, fim, tag, resto] = m, a = attrs(resto), n = (k: string) => { const v = +a[k]; if (!Number.isFinite(v)) throw new Error(`<${tag}> sem ${k}`); return v; };
+    if (tag === 'g') { if (fim) pilha.pop(); else { const t = a.transform ? /^translate\(([-\d.]+)[ ,]+([-\d.]+)\)$/.exec(a.transform) : null; if (a.transform && !t) throw new Error('só translate(x y) no desenho: ' + a.transform); pilha.push({ op: G.op * (css(a, 'opacity') ?? 1), dx: G.dx + (t ? +t[1] : 0), dy: G.dy + (t ? +t[2] : 0), esp: css(a, 'stroke-width') ?? G.esp }); } continue; }
+    if (tag === 'tspan') { if (texto) texto.k = fim ? 1 : /font-size:([.\d]+)em/.test(a.style || '') ? +/font-size:([.\d]+)em/.exec(a.style)![1] : 1; continue; }
+    if (tag === 'text') {
+      if (!fim) { texto = { a, g: G, ped: [], k: 1 }; continue; }
+      const t = texto!, c = (t.a.class || '').split(' '); texto = null;
+      const mao = c.includes('f-mao'), grande = c.includes('t-m'), fonte = mao ? (c.includes('t-f') ? 'cf' : 'c') : grande ? 'm' : 'n', tam = css(t.a, 'font-size') ?? (mao ? 28 : grande ? 21 : 18);
+      const ms = t.ped.map((p) => mede(p.s, fonte, tam * p.k)), w = ms.reduce((s, x) => s + x.w, 0), s = t.ped.map((p) => p.s).join('');
+      if (!s.trim()) continue;
+      const x = +t.a.x + t.g.dx, y = +t.a.y + t.g.dy, x0 = t.a['text-anchor'] === 'middle' ? x - w / 2 : t.a['text-anchor'] === 'end' ? x - w : x;
+      q.nomes.push({ s, c, x, y, op: t.g.op * (css(t.a, 'opacity') ?? 1), x0, x1: x0 + w, y0: y - Math.max(...ms.map((v) => v.sobe)), y1: y + Math.max(...ms.map((v) => v.desce)) });
+      continue;
+    }
+    const c = a.class || '', op = G.op * (css(a, 'opacity') ?? 1), e = (css(a, 'stroke-width') ?? G.esp ?? ESPESSURA[c] ?? 0) / 2, { dx, dy } = G;
+    const risca = (P: [number, number][]) => { for (let i = 1; i < P.length; i++) q.tracos.push({ x1: P[i - 1][0] + dx, y1: P[i - 1][1] + dy, x2: P[i][0] + dx, y2: P[i][1] + dy, e, c, op }); };
+    if (tag === 'line') risca([[n('x1'), n('y1')], [n('x2'), n('y2')]]);
+    else if (tag === 'circle') { if (ESPESSURA[c]) risca(pontosDoCaminho(`M${n('cx') - n('r')} ${n('cy')}a${n('r')} ${n('r')} 0 1 1 ${2 * n('r')} 0a${n('r')} ${n('r')} 0 1 1 ${-2 * n('r')} 0`)[0]); else if (c !== 'f-alvo') q.pontos.push({ x: n('cx') + dx, y: n('cy') + dy, r: n('r'), c, op }); }
+    else if (tag === 'ellipse') risca(pontosDoCaminho(`M${n('cx') - n('rx')} ${n('cy')}a${n('rx')} ${n('ry')} 0 1 1 ${2 * n('rx')} 0a${n('rx')} ${n('ry')} 0 1 1 ${-2 * n('rx')} 0`)[0]);
+    else if (tag === 'rect') q.areas.push({ pts: [[n('x'), n('y')], [n('x') + n('width'), n('y')], [n('x') + n('width'), n('y') + n('height')], [n('x'), n('y') + n('height')]].map(([u, v]) => [u + dx, v + dy]), c, op });
+    else if (tag === 'polygon' || tag === 'polyline') q.areas.push({ pts: a.points.trim().split(/\s+/).map((p) => { const [u, v] = p.split(',').map(Number); return [u + dx, v + dy]; }), c, op });
+    else if (tag === 'path') { const P = pontosDoCaminho(a.d || ''); if (ESPESSURA[c]) P.forEach(risca); else P.forEach((p) => q.areas.push({ pts: p.map(([u, v]) => [u + dx, v + dy]), c, op })); }
+    else if (!fim) throw new Error(`<${tag}> não é peça de desenho`);
+  }
+  return q;
+}
+
+/* ---------- quem encosta em quem */
+export const batem = (a: Nome, b: Nome, folga = 1) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > folga && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > folga;
+/** o traço passa por dentro da caixa do nome (Liang-Barsky, com meia espessura) */
+export function corta(n: Nome, { x1, y1, x2, y2, e }: Traco): boolean {
+  let a = 0, z = 1;
+  for (const [p, q] of [[x1 - x2, x1 - n.x0 + e], [x2 - x1, n.x1 + e - x1], [y1 - y2, y1 - n.y0 + e], [y2 - y1, n.y1 + e - y1]]) { if (p === 0) { if (q <= 0) return false; continue; } const r = q / p; if (p < 0) a = Math.max(a, r); else z = Math.min(z, r); }
+  return a < z;
+}
+export const tapa = (n: Nome, p: Ponto) => Math.hypot(p.x - Math.max(n.x0, Math.min(n.x1, p.x)), p.y - Math.max(n.y0, Math.min(n.y1, p.y))) < p.r + 1;
+
+/** o ponto está dentro da área? */
+export const dentro = ({ pts }: Area, x: number, y: number) => pts.reduce((s, [x1, y1], i) => { const [x2, y2] = pts[(i + 1) % pts.length]; return (y1 > y) !== (y2 > y) && x < x1 + (x2 - x1) * (y - y1) / (y2 - y1) ? !s : s; }, false);
+
+/* ---------- números e contas escritos */
+const js = (s: string) => s.replace(/[\u2009\u00a0\u202f]/g, '').replace(/·|×/g, '*').replace(/−/g, '-').replace(/,/g, '.').replace(/²/g, '**2').replace(/³/g, '**3');
+const NUM = '\\d+(?:[\\u2009\\u00a0\\u202f]\\d{3})*(?:,\\d+)?';
+/**
+ * Toda igualdade só com números: [o texto, o que está escrito, o que a conta dá]. Do outro lado do = pode vir outra conta, e aí
+ * cada passagem é conferida: "6 · 3² = 6 · 9 = 54" são duas igualdades.
+ */
+const CONTA = `\\(?−?${NUM}[²³]?\\)?(?:\\s*[·×+−]\\s*\\(?−?${NUM}[²³]?\\)?)`, faz = (s: string) => Function(`return ${js(s).replace(/-(\d+(?:\.\d+)?)\*\*/g, '-1*$1**')}`)() as number;
+export const igualdades = (s: string): [string, number, number][] => [...s.matchAll(new RegExp(`(${CONTA}+)(?=(\\s*=\\s*)(${CONTA}*))`, 'g'))].map((m) => [m[1] + m[2] + m[3], faz(m[3]), faz(m[1])]);
+/** os números escritos; "− 6" (com espaço) vale 6 ou −6 */
+export const numerosDe = (s: string): number[][] => [...s.matchAll(new RegExp(`(−\\s?)?(${NUM})`, 'g'))].map((m) => { const v = +js(m[2]); return m[1] === '−' ? [-v] : m[1] ? [v, -v] : [v]; });
+/** as linhas de texto do quadro: nomes na mesma base, lado a lado, lidos juntos ("S = 6 · 9 =" e "54 cm²") */
+export function linhasDe(N: Nome[]): string[] {
+  const o: string[] = [], r = [...N].sort((a, b) => Math.round(a.y) - Math.round(b.y) || a.x0 - b.x0); let u: Nome | null = null;
+  for (const n of r) { if (u && Math.abs(u.y - n.y) <= 1 && n.x0 - u.x1 < 24 && n.x0 > u.x1 - 4) o[o.length - 1] += ' ' + n.s; else o.push(n.s); u = n; }
+  return o;
+}
+
+/* ---------- nada pula */
+const atePonto = (x: number, y: number, a: [number, number], b: [number, number]) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
+/** todo ponto do quadro `b` (à vista) tem algum risco a menos de `max` px no quadro `a`? Devolve o pior: [distância, onde] */
+export function salto(a: Quadro, b: Quadro): { d: number; onde: string } {
+  const S: [[number, number], [number, number]][] = [...a.tracos.map((t): [[number, number], [number, number]] => [[t.x1, t.y1], [t.x2, t.y2]]), ...a.areas.flatMap((x) => x.pts.map((p, i): [[number, number], [number, number]] => [p, x.pts[(i + 1) % x.pts.length]]))];
+  let d = 0, onde = '';
+  const olha = (x: number, y: number, c: string) => { let m = Infinity; for (const [p, q] of S) { const v = atePonto(x, y, p, q); if (v < m) { m = v; if (m < 0.5) break; } } if (m > d) { d = m; onde = `${c} em (${x.toFixed(0)}, ${y.toFixed(0)})`; } };
+  for (const t of b.tracos) if (t.op >= 0.5) { olha(t.x1, t.y1, t.c); olha(t.x2, t.y2, t.c); }
+  for (const s of b.areas) if (s.op >= 0.5) for (const [x, y] of s.pts) olha(x, y, s.c);
+  for (const p of b.pontos) if (p.op >= 0.5) { const m = Math.min(...a.pontos.map((q) => Math.hypot(p.x - q.x, p.y - q.y)), Infinity); if (m > d && p.r > 2) { d = m; onde = `ponto ${p.c} em (${p.x.toFixed(0)}, ${p.y.toFixed(0)})`; } }
+  return { d, onde };
+}
+
+/** o raio que sai de p na direção d fura o triângulo? (Möller-Trumbore: outra conta, para conferir a do desenho) */
+export function raio(p: number[], d: number[], [a, b, c]: number[][]): { l: number; borda: number } | null {
+  const s = (x: number[], y: number[]) => x.map((v, i) => v - y[i]), X = (x: number[], y: number[]) => [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]], D = (x: number[], y: number[]) => x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
+  const e1 = s(b, a), e2 = s(c, a), h = X(d, e2), k = D(e1, h); if (Math.abs(k) < 1e-9) return null;
+  const q = s(p, a), u = D(q, h) / k, r = X(q, e1), v = D(d, r) / k;
+  return u < -1e-9 || v < -1e-9 || u + v > 1 + 1e-9 ? null : { l: D(e2, r) / k, borda: Math.min(u, v, 1 - u - v) };
+}

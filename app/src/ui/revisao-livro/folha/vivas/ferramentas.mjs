@@ -55,3 +55,10 @@ export const plano = ({ x0, y0, ex = 60, ey = 30, de = -1, ate = 6, baixo = -1, 
     marcaY: (y, s = String(y).replace('.', ',').replace('-', '−'), op = {}) => seg(x0 - 5, Y(y), x0 + 5, Y(y), 'f-ax') + texto(x0 - 12, Y(y) + 7, s, { a: 'end', solto: true, ...op }),
   };
 };
+/* ---- peças das cenas (tempo.mjs) */
+/** conta à mão dentro do desenho (Caveat 28). `c`: 'f' o resultado (mais forte, na cor da matéria), 'cos', 'sen', 'l' (apagado) */
+export const mao = (x, y, s, { c = '', a = 'middle' } = {}) => `<text class="f-mao${cl(c)}" x="${n1(x)}" y="${n1(y)}" text-anchor="${a}">${String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
+/** a peça entrando ou saindo: p de 0 (não existe) a 1 (inteira) */
+export const some = (svg, p) => (p <= 0.01 || !svg ? '' : p >= 0.999 ? svg : `<g style="opacity:${p.toFixed(2)}">${svg}</g>`);
+/** a peça da vez: o mesmo tom, mais forte, por cima dela. p de 0 a 1; `c`: 'f-vez' azul · 'f-vez-c' terracota */
+export const acende = (pontos, p, c = 'f-vez') => some(area(pontos, c), p);

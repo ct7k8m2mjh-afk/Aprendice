@@ -228,7 +228,8 @@ export function RevisaoLivroTela() {
   const teclas = useRef<(e: KeyboardEvent) => void>(() => {});
   teclas.current = (e: KeyboardEvent) => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
-    const al = e.target as HTMLElement, emCampo = !!al.matches?.('input,textarea,select,[role=slider]');
+    // num campo, as teclas são do texto; no cursor de uma figura (role=slider), só as setas, o espaço, Home e End são dela
+    const al = e.target as HTMLElement, emCampo = !!al.matches?.('input,textarea,select'), noCursor = !!al.matches?.('[role=slider]');
     if (e.key === '/' && !emCampo) {
       // o campo já está na tela: o foco vai na hora, para nenhuma letra digitada em seguida se perder
       e.preventDefault(); buscaRef.current?.focus(); buscaRef.current?.select();
@@ -236,14 +237,14 @@ export function RevisaoLivroTela() {
     }
     if (e.key === 'Escape') {
       // Esc fecha primeiro o que estiver por cima (aviso, balão, lista da véspera); no mapa do capítulo (ou no resumo de um
-      // tópico), sai do livro e volta para a aba Revisão. Num campo, só tira o foco dele
+      // tópico), sai do livro e volta para a aba Revisão. Num campo ou no cursor de uma figura, só tira o foco dele
       const tinha = !!aviso || !!pop || vespAberta;
       setAviso(null); setPop(null); setVespAberta(false);
-      if (emCampo) { al.blur(); return; }
+      if (emCampo || noCursor) { al.blur(); return; }
       if (!tinha && !duvida && !noSumario && topico && (!spreads.length || sp?.id === 'mapa')) nav('/revisao');
       return;
     }
-    if (noSumario || !topico || emCampo || duvida) return;
+    if (noSumario || !topico || emCampo || duvida || (noCursor && /^(Arrow|Home|End| )/.test(e.key))) return;
     const emBotao = !!al.matches?.('button,a,[role=button],summary');
     if (e.key === 'ArrowRight') { e.preventDefault(); avanca(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); avanca(-1); }
