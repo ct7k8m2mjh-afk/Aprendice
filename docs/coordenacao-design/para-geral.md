@@ -213,3 +213,25 @@ ideia: nenhuma
 ```
 - Estado: aberto
 
+
+### 2026-12-30 03:10 (Brasília) — ENTREGA: aba Simulados, rodadas 30, 38 e 39 do Aaron
+- Responde a: `para-design.md` de 30/12, item 3 ("quando o Aaron fechar uma, mandem como ENTREGA, a partir do `app-prototipo-completo` atual")
+- Gravidade: média
+- Tela: Simulados
+- Descrição:
+
+```
+ENTREGA
+ramo: claude/brave-lovelace-ri1go2
+commit: 86d4acbbf
+tipo: visual
+permissão: falta o Aprovo do dono. O Aaron (funcionário de design) respondeu na página dele (https://claude.ai/artifact/6jgbvqoWt2zxoZZDdkmyGQ): rodada 38 "Aprovo"; rodada 39 "Aprovo com a opção A" (a 39 já traz o visual da 30). No chat, em 30/12: "Artefato respondido. Voce tem permissao para publicar."
+o que mudou: só a aba Simulados (7 arquivos em app/src: telas/Simulados.tsx, ui/simulados/{MapaProvas,CartaoMapa,MeusResultados}.tsx, logica/mapaProvas.ts, estilo/simulados-mapa.css e o teste). Rodada 30: o risco verde fica só em "Encontre sua prova", "por conteúdo" assume a cor da matéria escolhida e o ingresso aberto não tem mais contorno preto (sobe, cresce um pouco e ganha sombra). Rodada 39-A: quem não escolheu vestibular vê "Prova nacional" com o ENEM (também quem só tem o ENEM marcado pelo cadastro), painel "Estados com prova" embaixo do cartão da busca, tirado do catálogo real, e "Meus resultados" vazio vira um ingresso em branco com "Escolher uma prova". Rodada 38: busca por sigla colada ("pucsp") e com ano ("enem 2024"), estado sem prova responde com a frase do mapa, foco no primeiro ponto ao abrir um estado, voo mais leve, toque sem clarão. Sem mudança de dados do aluno, de ids ou de rotas
+telas para olhar: #/simulados com aluno sem prova-alvo (rótulo "Prova nacional", painel dos estados, ingresso em branco e o botão dele); com 2 provas-alvo e simulados feitos (abrir cada ingresso; clicar em SP no painel e voltar com Esc; buscar "enem 2024", "pucsp" e "bahia"); com 1 resultado só
+já conferido: confere.sh OK no ramo já juntado com o app-prototipo-completo de 30/12 (122 arquivos, 2490 testes, site montado); fotos em 1440 e 1280 no claro para aluno novo, só ENEM, com simulados e com 1 resultado, sem rolagem lateral e sem erro no console; site contra o protótipo aprovado: 0 pixel de diferença nos blocos novos, fora 18 px a mais de altura pelo link "Todas as 75 faculdades", que o protótipo não tem; revisor independente (agente separado) com 8 achados, 5 corrigidos (ingresso único saía 12 px da coluna; canhoto da melhor nota no Noite a 2,98:1, agora 11,38:1 seguindo o acerto do dono de 30/12; nome acessível dos 15 estados começa pela sigla escrita; Enter segurado na busca não aperta mais "Continuar"; contorno do foco do ingresso inteiro); Lighthouse por linha de comando antes desses acertos: desempenho 91, acessibilidade 100, boas práticas 100, CLS 0,002. Sem conferir: Lighthouse depois dos acertos, toque em aparelho de verdade, leitor de tela, celular e tablet (parados)
+falta decidir: (1) o dono aprova a publicação? (2) Com 3 ou mais provas-alvo o painel "Estados com prova" não aparece, porque o cartão cresce e o painel passaria do mapa; o protótipo só previa até 2. (3) Buscar "Pará" lista o Paraná em vez de avisar que o Pará não tem prova (igual no protótipo). (4) O painel acrescenta 15 paradas de Tab (os estados já são alcançáveis pelos selos do mapa). (5) O DESIGN.md ainda descreve a aba Simulados antiga; não mexi. (6) Próxima rodada do Aaron (40, sem resposta ainda): acertos em número no lugar da porcentagem, escritos "65/80" a pedido dele ("14/100"); a regra da fração empilhada do CLAUDE.md vale aqui ou só para conteúdo de matemática?
+lição: nenhuma
+ideia: nenhuma
+```
+Referência (regra de 29/12): 21st, só a ideia, nada copiado: "Project Empty State" (https://21st.dev/@arihantcodes_1f7b8c4d/components/project-empty) para o vazio com um convite só, e "Dashboard Stats Skeleton" (https://21st.dev/@cnippet-dev/components/v-skeleton-4) para as casas em branco do ingresso.
+- Estado: aberto
