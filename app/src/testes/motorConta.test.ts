@@ -323,3 +323,29 @@ describe.skipIf(!tem)('correção em 4 blocos (São Camilo 2024/2)', () => {
     expect(titulos(html)).toEqual([]);
   });
 });
+
+describe('o que se cancela e o que só se calcula (super revisão de Física, 30/12/2026)', () => {
+  const riscados = (conta: string, faz = '', materia = 'fis') => {
+    const rt = montaRoteiro({ passos: [{ faz, conta }] } as unknown as Resolucao, materia);
+    return rt.linhas.flatMap((L) => L.planos.flatMap((p) => p.riscos.map((r) => {
+      const t = rt.linhas[r.l].toks[r.i];
+      return r.p ? (r.s == null ? (r.p === 'n' ? t.n : t.d) : (r.p === 'n' ? t.nt! : t.dt!)[r.s].v) : t.v;
+    })));
+  };
+  it('fatores que só se multiplicam e dão 1 não são riscados', () => {
+    for (const c of ['f = µ × M × g = 0,1 × 200 × 10 = 200 N', 'Fat = μ × m × g = 0,1 × 2 × 10 = 2 N', 'V = π × 1² × 3 → V = 3π', '4,04 × 1² = 404 × x² → x² = 4,04/404', '1,0 × 0,87 = 1,5 × sen r → sen r = 0,87/1,5'])
+      expect(riscados(c), c).toEqual([]);
+  });
+  it('o que se cancela continua riscado', () => {
+    expect(riscados('π × R² = 1 024 × π × 1² → R² = 1 024')).toEqual(['π', 'π']);
+    expect(riscados('7 · f = 7,0 · 800 → f = 800')).toEqual(['7', '7,0']);
+    expect(riscados('(2 × v²)/2 = 13 → v² = 13')).toEqual(['2', '2']);
+  });
+  it('"V cancela" risca o V da fração da própria linha, não o da linha de cima', () => {
+    const rt = montaRoteiro({ passos: [{ faz: 'Some', conta: 'V total = 4V + 2V = 6V' }, { faz: 'Divida', conta: 'd = (30V)/(6V) = 5 g/cm³', porque: 'O V cancela.' }] } as unknown as Resolucao, 'fis');
+    expect(rt.linhas[1].planos.flatMap((p) => p.riscos.map((r) => [r.l, r.p]))).toEqual([[1, 'n'], [1, 'd']]);
+  });
+  it('dentro de parênteses, uma letra sozinha não se cancela', () => {
+    expect(riscados('pq(p + q)/((p + q)(p^2 − pq + q^2)) = 6/7', 'Cancele p + q', 'mat')).toEqual([]);
+  });
+});

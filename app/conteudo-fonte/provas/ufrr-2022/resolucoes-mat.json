@@ -830,5 +830,125 @@
   "super_revisao": [
    "2026-11-23"
   ]
+ },
+ "P17aea30d": {
+  "n": "13",
+  "conceito": "Traço do produto de duas matrizes 2 × 2 com seno e cosseno, e cosseno do arco duplo.",
+  "equivocos": {
+   "B": "M15.1:trocou-sinal-do-cosseno-ao-quadrado",
+   "C": "M15.1:confundiu-arco-duplo-do-seno-com-o-do-cosseno",
+   "D": "M15.1:trocou-sinal-do-seno-ao-quadrado",
+   "E": "M15.1:esqueceu-o-menos-do-arco-duplo"
+  },
+  "resolucao": {
+   "antes": {
+    "texto": "No produto C = AB, cada elemento junta uma linha de A com uma coluna de B: multiplica os pares na ordem e soma. A diagonal principal tem os elementos em que a linha e a coluna têm o mesmo número.",
+    "formulas": [
+     "c₁₁ = a₁₁ × b₁₁ + a₁₂ × b₂₁",
+     "c₂₂ = a₂₁ × b₁₂ + a₂₂ × b₂₂",
+     "sen²x + cos²x = 1",
+     "cos 2x = cos²x − sen²x"
+    ],
+    "simbolos": [
+     [
+      "c₁₁",
+      "elemento da linha 1 e coluna 1 de C"
+     ],
+     [
+      "c₂₂",
+      "elemento da linha 2 e coluna 2 de C"
+     ]
+    ]
+   },
+   "pista": "Só dois elementos de C interessam. Quais linhas e colunas os formam?",
+   "passos": [
+    {
+     "faz": "Ache o 1º elemento da diagonal",
+     "conta": "c₁₁ = a₁₁ × b₁₁ + a₁₂ × b₂₁ → c₁₁ = sen x × sen x + 1 × (−1) → c₁₁ = sen²x − 1",
+     "porque": "Os índices dizem a linha e a coluna. A diagonal principal de C tem c₁₁ e c₂₂. Para c₁₁, multiplique a linha 1 de A (sen x e 1) pela coluna 1 de B (sen x e −1), par a par, e some.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o 2º elemento da diagonal",
+     "conta": "c₂₂ = a₂₁ × b₁₂ + a₂₂ × b₂₂ → c₂₂ = cos x × (−cos x) + 1 × 1 → c₂₂ = −cos²x + 1",
+     "porque": "Do mesmo jeito: linha 2 de A (cos x e 1) com a coluna 2 de B (−cos x e 1).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some os dois",
+     "conta": "c₁₁ + c₂₂ = sen²x − 1 − cos²x + 1 → c₁₁ + c₂₂ = sen²x − cos²x",
+     "porque": "O −1 e o +1 se cancelam.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Use o cosseno do arco duplo",
+     "conta": "cos 2x = cos²x − sen²x | sen²x − cos²x = −(cos²x − sen²x) → sen²x − cos²x = −cos 2x",
+     "porque": "As alternativas têm 2x: use a fórmula do cosseno do dobro de um ângulo (arco duplo). Na soma achada os sinais estão trocados: ponha o menos em evidência, e o parêntese vira cos 2x. Alternativa A.",
+     "tipo": "concluir"
+    }
+   ],
+   "resposta": "Alternativa A — −cos 2x",
+   "checagem": "Teste x = 0: sen 0 = 0 e cos 0 = 1, então a soma é 0 − 1 = −1, e −cos 0 = −1. Teste x = 90°: a soma é 1 − 0 = 1, e −cos 180° = 1. Confere.",
+   "erradas": {
+    "B": "Sai de trocar o sinal de cos²x: sen²x + cos²x = 1. Mas em c₂₂ o cosseno é multiplicado por −cos x, e o termo fica −cos²x.",
+    "C": "Sai de trocar as fórmulas do arco duplo: sen 2x é 2 × sen x × cos x. A diferença entre os quadrados do seno e do cosseno dá cosseno, não seno.",
+    "D": "Sai de trocar o sinal de sen²x: −sen²x − cos²x = −1. Em c₁₁, sen x × sen x é positivo.",
+    "E": "E é cos 2x. Sai de esquecer a ordem da fórmula: cos 2x é cos²x − sen²x. A soma aqui é sen²x − cos²x, o oposto: −cos 2x."
+   },
+   "armadilha": "Esquecer a ordem dos termos na fórmula leva à E (cos 2x): cos 2x é cos²x − sen²x, e a soma aqui é sen²x − cos²x.",
+   "alerta": "",
+   "essencial": {
+    "pede": "A soma da diagonal principal de AB.",
+    "chave": "c₁₁ + c₂₂ = sen²x − cos²x = −cos 2x.",
+    "cuidado": "A ordem dos termos no arco duplo."
+   }
+  },
+  "caminhos": [
+   {
+    "nome": "testar um ângulo",
+    "ideia": "Com x = 0, A tem linhas (0, 1) e (1, 1), e B tem linhas (0, −1) e (−1, 1). A soma da diagonal de AB dá −1: ficam A e D. Com x = 90°, dá 1: fica só a A."
+   }
+  ],
+  "quadro": [
+   {
+    "linha": "c₁₁ = sen²x − 1",
+    "nota": "linha 1 de A com coluna 1 de B"
+   },
+   {
+    "linha": "c₂₂ = −cos²x + 1",
+    "nota": "linha 2 de A com coluna 2 de B"
+   },
+   {
+    "linha": "c₁₁ + c₂₂ = sen²x − cos²x",
+    "nota": "−1 e +1 se cancelam"
+   },
+   {
+    "linha": "cos 2x = cos²x − sen²x",
+    "nota": "fórmula do arco duplo"
+   },
+   {
+    "linha": "sen²x − cos²x = −(cos²x − sen²x)",
+    "nota": "sinal de menos em evidência"
+   },
+   {
+    "linha": "sen²x − cos²x = −cos 2x",
+    "nota": "o oposto de cos 2x"
+   }
+  ],
+  "visual": null,
+  "fontes": [],
+  "aprovada": true,
+  "revisao": {
+   "lentes": [
+    "resolvedor-autoconferencia",
+    "super-revisao"
+   ],
+   "data": "2026-12-30",
+   "lote": "mat-X3"
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

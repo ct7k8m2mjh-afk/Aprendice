@@ -354,6 +354,10 @@ Sim do dono na página de aprovação. Desde 21/12 (dono): problema visual sem s
 ### Da super revisão para a coordenação geral (30/12/2026)
 - **Motor da resolução animada, dois defeitos de código** (detalhe em `docs/revisao-site/super-revisao/fis.md`, seção "Tela"): ele risca termo
   que não se cancela (`P34d3dead`: em "0,1 × 200 × 10", o 0,1 sai riscado) e corta a última linha de passo comprido. O conteúdo está certo.
+  **Feito em 30/12 (ramo `motor-risco`):** fator que só se multiplica e dá 1 não é mais riscado (79 linhas do site); "V cancela" risca o V da
+  fração da própria linha. O corte era bem maior que o relatado: em janela de 1366 × 657, a folha tem 166 px de altura, e nas 8 questões
+  sorteadas todas tinham passo com o fim escondido. Agora o passo que quase cabe fica com a letra um pouco menor, e o que não cabe rola,
+  acompanhando a escrita.
 - **As anuladas só saem do site na próxima publicação.** A última, de 30/12 às 12:39 UTC, é anterior a elas.
 
 ### Pedidos do dono vindos do Ateliê
@@ -361,3 +365,35 @@ Sim do dono na página de aprovação. Desde 21/12 (dono): problema visual sem s
 
 
 - 01/12: o dono pediu, na sessão SR-2 (session_01Tq253WeYmtSmdQzbwAuQSt), para RETOMAR a super revisão de Biologia → Química → Geografia (resposta à pergunta da sessão, depois do cancelamento de 27/11). Só a SR-2; andamento em docs/revisao-site/super-revisao/bio.md.
+
+## Super revisão: matérias que voltaram a ser corrigidas (30/12/2026)
+
+Pedido do dono: "Desarquive as sessoes das materias que faltam corrigir e peça para continuarem as correções". Contagem no banco do
+ramo, comparada com as listas `<m>-revisadas.json` e os registros:
+
+| Matéria | No site | Falta revisar | Sessão |
+|---|---|---|---|
+| Português | 5.161 | 4.256 (P01.2 em diante) | SR-3, retomada |
+| História | 2.531 | 2.228 (H02.2 em diante) | SR-7, retomada |
+| Filosofia e Sociologia | 1.477 | 890 (só Sociologia) e a tela de L05 a L08 | SR-9, retomada em 30/12 (dono: "pode retomar Filosofia e Sociologia até o fim") |
+| Geografia e Inglês | 2.655 e 2.567 | nada: as 2 que sobravam (`P8468a4fb` e `P0d18e438`) foram feitas pela SR-6 em 30/12 (954142d6d) | completas |
+
+Química está completa na revisão. Em Biologia, Matemática e Física, 45 questões entraram no site no meio da revisão e não tinham registro
+(14, 28 e 3); a SR-4 faz essas e mais 3 à espera do gabarito do Aprendice (Biologia, Geografia e Química).
+
+Dono, no mesmo dia: "Arquive sessoes que ja terminaram E GARANTE QUE TODAS TERMINEM TODAS AS QUESTOES". A SR-6 (Geografia) foi
+arquivada. Matéria só termina quando `python3 ferramentas/super-revisao/falta.py <m>` dá zero; a coordenação confere a cada 6 horas,
+retoma a sessão que parar e arquiva a que terminar.
+
+Gabaritos definitivos que existem e ainda não foram lidos (a rede daqui não abre): UFRR 2026 (Edital 93/25-CPV; a busca na web sobre o
+próprio edital diz que na Prova Integral as questões 2 e 9 foram anuladas e a 4 mudou de letra; a SR-3 aplica) e UFT 2023.2 (Copese,
+15/05/2023, em `selecao.uft.edu.br`). Quando um deles abrir, conferir a prova inteira.
+
+30/12/2026, 18h UTC: Biologia, Matemática, Física, Geografia, Inglês e Química em zero no `falta.py` (sem revisão, sem resolução e à espera).
+A SR-4 fechou as que tinham entrado no meio da revisão (a6569e900), foi conferida por amostra e arquivada. Faltam Português (3.913),
+História (1.769) e Filosofia e Sociologia (619 e 1 à espera), com as sessões trabalhando.
+Pendente de recorte: P17aea30d (UFRR 2022 q13), print sem a alternativa E (cos 2x); a resolução diz o que ela é.
+
+**Publicado em 30/12, 18h52 UTC (`fbca86200`), por ordem direta do dono: "Revise e publique as correções no site".** A coordenação geral pode
+publicar de novo. O que as sessões gravaram depois das 18h21 vai na próxima. Pendentes de print: P5d2ae0b5 (UFT 2022/1 q8, falta o Texto I;
+com a SR-3) e P17aea30d (UFRR 2022 q13, falta a alternativa E).
