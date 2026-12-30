@@ -10,11 +10,11 @@ export interface CenaComFrase { linha: { M: { ini: number; fim: number; fala: st
 /** o retângulo de uma peça ilustrada */
 export const ret = (i: Imagem) => { const x = i.pts.map((p) => p[0]), y = i.pts.map((p) => p[1]); return { x0: Math.min(...x), x1: Math.max(...x), y0: Math.min(...y), y1: Math.max(...y) }; };
 
-/** tamanho da frase (até 6 palavras, sem contar os sinais da conta, 26 px ou mais na tela) e tudo o que ela encosta, na folha [altura, escala, largura a mais] */
+/** tamanho da frase (até 6 palavras, sem contar os sinais da conta nem o x, 26 px ou mais na tela) e tudo o que ela encosta, na folha [altura, escala, largura a mais] */
 export function frase(C: CenaComFrase, estado: (t: number) => Estado, [H, z, extra]: number[], pecas: (Q: Quadro) => { nome: string; x0: number; x1: number; y0: number; y1: number }[]): string[] {
   const ruim = new Set<string>(), e0 = 40 - extra / 2, e1 = 636 + extra / 2;
   for (const m of C.linha.M) {
-    if (m.fala.split(/\s+/).filter((p) => /[\p{L}\d]/u.test(p)).length > 6) ruim.add(`"${m.fala}" tem mais de 6 palavras`);
+    if (m.fala.split(/\s+/).filter((p) => /[\p{L}\d]/u.test(p) && !/^[xy]$/.test(p)).length > 6) ruim.add(`"${m.fala}" tem mais de 6 palavras`);
     // as linhas da mesma frase são um bloco só: tamanho e entrelinha da prancha de espaços
     const T = [...C.nota(H, estado(m.fim - 0.01), { z, extra }).matchAll(/<text[^>]*font-size:([\d.]+)px" x="[^"]+" y="([\d.]+)"/g)].map((v) => [+v[1], +v[2]]), ys = [...new Set(T.map((v) => v[1]))];
     if (Math.abs(T[0][0] * z - (C.letra ?? 26.2)) > 0.2 || T.some((v) => v[0] / T[0][0] > 1.18)) ruim.add(`"${m.fala}": letra fora do tamanho da prancha`);
