@@ -13,6 +13,7 @@ import { mesclaEstados } from '../estado/mescla';
 import { estadoVazio, type Estado, type SimuladoAndamento, type SimuladoFeito, type Tentativa } from '../estado/tipos';
 import { progressoEscada, resumoMateria, semana } from '../logica/estatisticas';
 import { desempenhoPeriodo, diasDeConstancia, ondeParouLeve } from '../logica/inicio';
+import { dominioMateria, feitasDe } from '../logica/dominio';
 import { desempenhoPorNivel } from '../logica/nivel';
 import { filaDe } from '../logica/revisao';
 import { resumoErros } from '../logica/resumoErros';
@@ -135,6 +136,8 @@ describe('questão em branco no simulado não é questão feita', () => {
     expect(resumoMateria(mc(), s, agora)).toMatchObject({ feitas: 3, acertos: 2, tentativas: 3 });
     expect(progressoEscada(mc().banco, s)).toEqual({ total: 4, feitas: 3, certas: 2 });
     expect(desempenhoPorNivel(mc().banco, s)[0]).toMatchObject({ feitas: 3, certas: 2 });
+    const comTema = { ...mc(), conteudo: { modulos: [{ id: 'M01', nome: 'M01', subs: [{ id: 'M01.1', nome: 'x' }] }] } } as never;
+    expect(feitasDe(dominioMateria(comTema, s, undefined, agora).c)).toBe(3);
   });
   it('na revisão ela continua sendo um erro', () => {
     expect(resumoErros(mc(), s, agora).emRevisao).toBe(3);
