@@ -79,8 +79,8 @@ export const viaja = (p, de, ate, s, { sai, chega } = {}) => {
   for (let i = 1; i <= N; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
   const K = 0.18, q = (p < K ? p * p / (2 * K) : p > 1 - K ? 1 - K - (1 - p) ** 2 / (2 * K) : p - K / 2) / (1 - K), falta = q * L[N]; let i = 1; while (i < N && L[i] < falta) i++;
   const r = L[i] > L[i - 1] ? (falta - L[i - 1]) / (L[i] - L[i - 1]) : 0, x = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * r, y = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * r, dx = (de.dx || 0) + ((ate.dx || 0) - (de.dx || 0)) * q, t = String(s);
-  const letra = (l) => `<text class="${l === 'mao' ? 'f-mao' : l === 'm' ? 'f-t t-m' : 'f-t'} t-semh t-viaja" style="fill:var(--tinta)" x="${n1(x)}" y="${n1(y)}" text-anchor="middle">${t}</text>`, troca = Math.max(0, Math.min(1, (q - 0.44) / 0.12));
-  return caixinha(x + dx, y, t) + (de.l === ate.l ? letra(de.l) : some(letra(de.l), 1 - troca) + some(letra(ate.l), troca));
+  const letra = ({ l, dx: d = 0 }) => `<text class="${l === 'mao' ? 'f-mao' : l === 'm' ? 'f-t t-m' : 'f-t'} t-semh t-viaja" x="${n1(x + dx - d)}" y="${n1(y)}" text-anchor="middle">${t}</text>`, troca = Math.max(0, Math.min(1, (q - 0.44) / 0.12));
+  return caixinha(x + dx, y, t) + (de.l === ate.l ? letra(de) : some(letra(de), 1 - troca) + some(letra(ate), troca));
 };
 /** o quadradinho azul da vez em volta de um número (x = o meio da tinta, y = a base) */
 export const caixinha = (x, y, s = '0') => { const w = 7.5 + 11.5 * String(s).length; return ret(x - w / 2, y - 20, w, 25, 'f-vez', 5); };

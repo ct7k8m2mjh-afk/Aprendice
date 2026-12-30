@@ -3,7 +3,7 @@
  * da forma fatorada, (x − 1)(x − 5), e tudo é lido do desenho, em pixels. O que vale para toda cena está em cenasLivro.test.ts.
  */
 import { describe, expect, it } from 'vitest';
-import { batem, corta, igualdades, leQuadro, linhasDe, type Nome, type Quadro } from './quadro';
+import { batem, corta, igualdades, leQuadro, linhasDe, viagens as viagensDe, voa, type Nome, type Quadro } from './quadro';
 // @ts-expect-error cena em .mjs
 import * as cenaMjs from '../ui/revisao-livro/folha/vivas/M05.2.mjs';
 // @ts-expect-error motor em .mjs
@@ -28,23 +28,9 @@ const curva = (Q: Quadro) => Q.tracos.filter((x) => x.c === 'f-arco');
 /** os momentos: o expoente · reta ou parábola · o 0 · o 1 · o 3 · os outros e a curva · as raízes · o vértice */
 const [EXPO, TIPO, ZERO, UM, TRES, CURVA, RAIZ, MEIO] = [0, 1, 2, 3, 4, 5, 6, 7], CONTAS: [number, number][] = [[0, ZERO], [1, UM], [3, TRES]];
 const conta = (x: number) => `f( ${x} ) = ${x} ² − 6 · ${x} + 5`, passagem = (x: number) => `= ${x * x} − ${6 * x} + 5 = ${num(g(x))}`;
-const voa = (n: Nome) => n.c.includes('t-viaja'), meio = (n: Nome) => (n.x0 + n.x1) / 2;
+const meio = (n: Nome) => (n.x0 + n.x1) / 2;
 const linhas = (Q: Quadro, op: number) => linhasDe(Q.nomes.filter((n) => n.op > op && n.c.includes('f-mao') && !voa(n)));
-/**
- * AS VIAGENS: todo número que anda, do primeiro ao último quadro, com de onde saiu e aonde chegou. Lido só do desenho: um número que
- * viaja (t-viaja) num quadro é o mesmo do quadro anterior se tem o mesmo texto e está a menos de 7 px (60 por segundo).
- */
-interface Viagem { s: string; t0: number; t1: number; de: [number, number]; ate: [number, number]; cam: [number, number][] }
-const viagens = (H: number) => {
-  const o: Viagem[] = []; let vivas: Viagem[] = [];
-  for (const t of cada(60)) {
-    const N = q(H, t).nomes.filter(voa), pos: [string, number, number][] = []; for (const n of N) if (!pos.some(([s, x, y]) => s === n.s && Math.hypot(x - n.x, y - n.y) < 0.2)) pos.push([n.s, n.x, n.y]);
-    const segue: Viagem[] = [], livres = [...vivas];
-    for (const [s, x, y] of pos) { let i = -1, m = 7; livres.forEach((v, j) => { const d = Math.hypot(v.ate[0] - x, v.ate[1] - y); if (v.s === s && d < m) { m = d; i = j; } }); if (i >= 0) { const v = livres.splice(i, 1)[0]; v.ate = [x, y]; v.t1 = t; v.cam.push([x, y]); segue.push(v); } else { const v: Viagem = { s, t0: t, t1: t, de: [x, y], ate: [x, y], cam: [[x, y]] }; o.push(v); segue.push(v); } }
-    vivas = segue;
-  }
-  return o;
-};
+const viagens = (H: number) => viagensDe((t) => q(H, t), L.dur);
 /** o número escrito (que não viaja) mais perto de um lugar, num instante: { s = o nome inteiro, d = distância até a tinta dele } */
 const escrito = (H: number, t: number, [x, y]: [number, number], s: string) => q(H, t).nomes.filter((n) => !voa(n) && n.op > 0.9 && n.s.includes(s)).map((n) => ({ n, d: Math.hypot(Math.max(n.x0 - x, 0, x - n.x1), y - n.y) })).sort((a, b) => a.d - b.d)[0];
 
@@ -88,7 +74,7 @@ describe.each(process.env.SABOTA ? [C.alturas[0], C.alturas.at(-1)!] : C.alturas
     for (const v of V) {
       const a = escrito(H, v.t0 - 0.05, v.de, v.s), b = escrito(H, Math.min(L.dur, v.t1 + 0.1), v.ate, v.s), d = `o ${v.s} que sai aos ${v.t0.toFixed(2)} s`;
       expect(a?.d ?? 99, `${d} não sai de um ${v.s} escrito`).toBeLessThan(6); expect(b?.d ?? 99, `${d} não chega a um ${v.s} escrito`).toBeLessThan(6);
-      const len = v.cam.reduce((s, p, i) => (i ? s + Math.hypot(p[0] - v.cam[i - 1][0], p[1] - v.cam[i - 1][1]) : 0), 0); expect(len, `${d}: caminho curto demais para se ver`).toBeGreaterThan(60); expect(v.t1 - v.t0, `${d}: depressa demais`).toBeGreaterThan(0.75);
+      const len = v.len; expect(len, `${d}: caminho curto demais para se ver`).toBeGreaterThan(60); expect(v.t1 - v.t0, `${d}: depressa demais`).toBeGreaterThan(0.75);
     }
     for (const [x, k] of CONTAS) {
       const ida = V.filter((v) => v.s === String(x) && v.t0 >= M[k].ini && v.t0 < M[k].ini + M[k].trilhas.find((y) => y.nome === 'v' + x)!.b).sort((a, b) => a.t0 - b.t0); expect(ida.length, `x = ${x}: três lugares`).toBe(3);

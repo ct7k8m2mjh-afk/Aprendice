@@ -120,6 +120,26 @@ export function linhasDe(N: Nome[]): string[] {
   return o;
 }
 
+/* ---------- o número que viaja (viaja, de ferramentas.mjs) */
+export interface Viagem { s: string; t0: number; t1: number; de: [number, number]; ate: [number, number]; /** px andados */ len: number }
+export const voa = (n: Nome) => n.c.includes('t-viaja');
+/**
+ * As viagens de uma cena, lidas só do desenho, 60 quadros por segundo: um número que viaja num quadro é o mesmo do quadro anterior
+ * se tem o mesmo texto e está a menos de 10 px (na troca de letra há dois textos, a 3 px um do outro: contam como um).
+ */
+export function viagens(q: (t: number) => Quadro, dur: number): Viagem[] {
+  const o: Viagem[] = []; let vivas: Viagem[] = [];
+  for (let i = 0; i <= Math.floor(dur * 60); i++) {
+    const t = i / 60, pos: [string, number, number][] = []; for (const n of q(t).nomes.filter(voa)) if (!pos.some(([s, x, y]) => s === n.s && Math.hypot(x - n.x, y - n.y) < 4)) pos.push([n.s, n.x, n.y]);
+    const segue: Viagem[] = [], livres = [...vivas];
+    for (const [s, x, y] of pos) { let j = -1, m = 10; livres.forEach((v, k) => { const d = Math.hypot(v.ate[0] - x, v.ate[1] - y); if (v.s === s && d < m) { m = d; j = k; } }); if (j >= 0) { const v = livres.splice(j, 1)[0]; v.len += m; v.ate = [x, y]; v.t1 = t; segue.push(v); } else { const v: Viagem = { s, t0: t, t1: t, de: [x, y], ate: [x, y], len: 0 }; o.push(v); segue.push(v); } }
+    vivas = segue;
+  }
+  return o;
+}
+/** quanto um lugar dista do número igual mais perto que está escrito (parado) num quadro */
+export const atePar = (Q: Quadro, [x, y]: [number, number], s: string) => Math.min(Infinity, ...Q.nomes.filter((n) => !voa(n) && n.op > 0.9 && numerosDe(n.s).length > 0 && n.s.includes(s)).map((n) => Math.hypot(Math.max(n.x0 - x, 0, x - n.x1), y - n.y)));
+
 /* ---------- nada pula */
 const atePonto = (x: number, y: number, a: [number, number], b: [number, number]) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
 /** todo ponto do quadro `b` (à vista) tem algum risco a menos de `max` px no quadro `a`? Devolve o pior: [distância, onde] */

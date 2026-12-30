@@ -1,18 +1,77 @@
-import { texto, seg, seta } from './ferramentas.mjs';
-export const desc = 'À esquerda, litros e reais sobem juntos: direta. À direita, os pedreiros diminuem e os dias aumentam: inversa, com uma razão virada.';
+/**
+ * Regra de três inversa: o muro inteiro à vista. Cada linha é um pedreiro, cada coluna é um dia, e cada quadradinho é o que um pedreiro
+ * faz num dia. 6 linhas por 10 colunas dão 60. Saem 2 pedreiros, e os 20 quadradinhos deles passam, um a um, para os 4 que ficam: o
+ * muro só acaba no dia 15. Os números das contas saem das linhas e das colunas (dono, 30/12/2026), e o 15 volta para a coluna dele.
+ */
+import { texto, mao, some, seg, ponto, ret, viaja, caixinha, deixa } from './ferramentas.mjs';
+import { monta } from './tempo.mjs';
+export const cena = 'M02.2';
+export const desc = 'Um muro de 60 quadradinhos: cada linha é um pedreiro e cada coluna é um dia. Com 6 pedreiros, são 10 dias. Com 4, os 20 quadradinhos dos 2 que saíram vão para o fim das outras linhas, e o muro leva 60 sobre 4, que dá 15 dias. Menos pedreiros, mais dias: é inversa.';
 export const alturas = [360, 330, 300, 270, 240];
-const fr = (x, y, a, b, c = '') => texto(x, y - 8, a, { c: 'm' + c, solto: true }) + seg(x - 17, y, x + 17, y) + texto(x, y + 24, b, { c: 'm' + c, solto: true });
-export const desenho = (H) => {
-  const y0 = H >= 330 ? 53 : 23, d = H >= 270 ? 60 : 30, v1 = y0 + 60, v2 = v1 + d, pal = v2 + 30, fy = pal + 2 + (H >= 300 ? 60 : 47);
-  const quadro = (x, tit, g1, g2, a, b, c, s1, s2, f, res) => {
-    const c1 = x + 70, c2 = x + 186, cor = (s) => (s > 0 ? 'p' : 'cos');
-    const vai = (xx, s) => (s > 0 ? seta(xx, v2 + 2, xx, v1 - 20, 'f-arco') : seg(xx, v1 - 18, xx, v2 - 6, 'f-arco" style="stroke:var(--lv-cos)') + `<polygon points="${xx - 7},${v2 - 8} ${xx + 7},${v2 - 8} ${xx},${v2 + 5}" style="fill:var(--lv-cos)"/>`);
-    return texto(x + 128, y0, tit, { c: 'm' }) + texto(c1, y0 + 30, g1, { c: 'l' }) + texto(c2, y0 + 30, g2, { c: 'l' })
-      + texto(c1, v1, a, { c: 'm' }) + texto(c1, v2, b, { c: 'm' }) + texto(c2, v1, c, { c: 'm' }) + texto(c2, v2, 'x', { c: 'm' })
-      + vai(c1 - 40, s1) + vai(c2 + 40, s2)
-      + texto(c1, pal, s1 > 0 ? 'sobe' : 'desce', { c: cor(s1) }) + texto(c2, pal, s2 > 0 ? 'sobe' : 'desce', { c: cor(s2) })
-      + fr(x + 40, fy, f[0], f[1], f[2] ? ' cos' : '') + texto(x + 78, fy + 7, '=', { c: 'm', solto: true }) + fr(x + 116, fy, c, 'x') + texto(x + 154, fy + 7, res, { c: 'm p', a: 'start', solto: true })
-      + (f[2] ? texto(x + 40, fy + 52, 'virou', { c: 'cos', solto: true }) : texto(x + 23, fy + 52, '3 · x = 5 · 18 = 90', { a: 'start', solto: true }));
-  };
-  return seg(320, y0 - 14, 320, fy + 26, 'f-pj') + quadro(44, 'direta', 'litros', 'reais', '3', '5', '18', 1, 1, ['3', '5'], 'x = 30') + quadro(340, 'inversa', 'pedreiros', 'dias', '6', '4', '10', -1, 1, ['4', '6', 1], 'x = 15');
+const P = 6, D = 10, S = 2;
+export const numeros = () => { const total = P * D, ficam = P - S; return { um: 1, p: P, d: D, saem: S, ficam, total, dias: total / ficam, linhas: Array.from({ length: P }, (_, i) => i + 1), colunas: Array.from({ length: total / ficam }, (_, i) => i + 1) }; };
+export const dados = ['um', 'p', 'd', 'saem', 'ficam']; // o que a frase dá de saída
+export const roteiro = {
+  comeco: { gente: 1, seis: 0, dez: 0, dois: 0, quatro: 0, dias: 0, um: 0, vp: 0, vd: 0, total: 0, sai: 0, passa: 0, vt: 0, vf: 0, quinze: 0, volta: 0, sessenta: 0, fim4: 0, fim: 0 },
+  momentos: [
+    { fala: ['{p} pedreiros:', { com: 'dias', t: ' o muro sai em {d} dias.' }], luz: { seis: 1 }, move: { dias: { ate: 1, em: 2.2, reto: true } } },
+    { fala: '{um} quadradinho: {um} pedreiro, {um} dia.', luz: { um: 1 } },
+    { fala: ['O muro todo: {p} · {d}', { com: 'total', t: ' = {total} quadradinhos.' }], luz: { seis: 1, dez: 1 }, move: { vp: { ate: 1, em: 0.9, reto: true, conta: 0.1 }, vd: { ate: 1, em: 1.3, reto: true, conta: 0.3, depois: 'vp' }, total: { ate: 1, em: 0.3, reto: true, conta: true, depois: 'vd' } } },
+    { fala: 'Saem {saem} pedreiros e ficam {ficam}.', luz: { dois: 1 }, move: { sai: { ate: 1, em: 0.7, reto: true } } },
+    { fala: ['O trabalho deles', { com: 'passa', t: ' vai para os {ficam}.' }], luz: { quatro: 1 }, move: { passa: { ate: 1, em: 2.6, reto: true } } },
+    { fala: ['Os {total}, divididos por {ficam}', { com: 'quinze', t: ': {dias} dias.' }], luz: { sessenta: 1, fim4: 1 }, move: { vt: { ate: 1, em: 1.1, reto: true, conta: 0.2 }, vf: { ate: 1, em: 1.5, reto: true, conta: 0.4, depois: 'vt' }, quinze: { ate: 1, em: 0.3, reto: true, conta: true, depois: 'vf' }, volta: { ate: 1, em: 1.3, reto: true, conta: 0.1, depois: 'quinze' } } },
+    { fala: 'Menos pedreiros, mais dias: **inversa**.', luz: { fim: 1 } },
+  ],
+};
+export const linha = monta(roteiro, numeros);
+
+const lim = (x) => Math.max(0, Math.min(1, x)), fase = (q, a, b) => lim((q - a) / (b - a)), mix = (a, b, p) => a + (b - a) * p, suave = (p) => p * p * (3 - 2 * p);
+const X0 = 140, CW = 30, TN = 2.9;
+/** o palco: a altura do quadradinho muda com a altura da figura; b = a base da conta à mão, embaixo do muro */
+export const medidas = (H) => { const ch = Math.min(34, Math.floor((H - 35 - 97) / P)), y0 = 33, pe = y0 + P * ch; return { y0, ch, pe, b: pe + 46 }; };
+
+export const desenho = (H, E = linha.fim) => {
+  const { y0, ch, pe, b } = medidas(H), N = numeros(), X = (c) => X0 + c * CW, Y = (l) => y0 + l * ch, base = (l) => Y(l) + ch / 2 + 6.5, cx = (c) => X(c) + CW / 2;
+  let o = '', nomes = '', voo = '';
+  const tijolo = (x, y, c) => ret(x + 2, y + 2, CW - 4, ch - 4, c, 3);
+  const naLinha = (l) => ({ x: 118, y: base(l), l: 'n' }), noDia = (c) => ({ x: cx(c), y: 23, l: 'n' });
+  // os dias passam: a cada coluna, cada pedreiro faz o quadradinho dele
+  const feito = (c) => fase(E.dias * D, c, c + 0.9);
+  for (let l = 0; l < P; l++) for (let c = 0; c < D; c++) if (l < N.ficam || E.sai < 1 || E.passa < 1) {
+    const i = (l - N.ficam) * D + c, vai = l >= N.ficam ? fase(E.passa, i * 0.03, i * 0.03 + 0.43) : 0, m = suave(vai);
+    const x = l >= N.ficam ? mix(X(c), X(D + Math.floor(i / N.ficam)), m) : X(c), y = l >= N.ficam ? mix(Y(l), Y(i % N.ficam), m) : Y(l), cor = l >= N.ficam ? E.sai : 0;
+    o += some(cor < 1 ? tijolo(x, y, 'f-tri') : '', feito(c) * (1 - cor)) + some(tijolo(x, y, 'f-vez-c'), feito(c) * cor);
+  } else { const i = (l - N.ficam) * D + c; o += tijolo(X(D + Math.floor(i / N.ficam)), Y(i % N.ficam), 'f-vez-c'); }
+  o += some(tijolo(X(0), Y(0), 'f-vez'), E.um);
+  // o lugar dos 2 que saíram
+  o += some([[X(0), Y(4), X(D), Y(4)], [X(D), Y(4), X(D), pe], [X(D), pe, X(0), pe], [X(0), pe, X(0), Y(4)]].map((s) => seg(...s, 'f-pj')).join(''), fase(E.passa, 0.2, 1));
+  // quem trabalha: um boneco e um número por linha
+  for (let l = 0; l < P; l++) {
+    const op = E.gente * (l < N.ficam ? 1 : 1 - E.sai), y = Y(l) + ch / 2, k = Math.min(1, ch / 26), some1 = l === P - 1 ? deixa(E.vp) : l === N.ficam - 1 ? deixa(E.vf) : 1;
+    o += some(ponto(90, y - 6 * k, 'f-A', 4.6 * k) + `<path class="f-A" d="M${(90 - 8 * k).toFixed(1)} ${(y + 10 * k).toFixed(1)}a${(8 * k).toFixed(1)} ${(9 * k).toFixed(1)} 0 0 1 ${(16 * k).toFixed(1)} 0Z"/>`, op);
+    const aponta = l >= N.ficam ? E.dois * (1 - E.sai) : 0, luz = Math.max(aponta, l === 0 ? E.um : l === P - 1 ? Math.max(E.seis, E.vp > 0 ? 1 - E.sai : 0) : l === N.ficam - 1 ? Math.max(E.fim4, E.quatro, E.fim) : l < N.ficam ? E.quatro : 0);
+    o += some(caixinha(118, base(l)), luz);
+    nomes += some(texto(118, base(l), l + 1, { c: 'semh', solto: true }), op * some1);
+  }
+  // os dias: o número entra com a coluna
+  for (let c = 0; c < N.dias; c++) {
+    const op = c < D ? feito(c) : fase(E.passa, ((c - D) * 4) * 0.03 + 0.22, ((c - D) * 4) * 0.03 + 0.43), some1 = c === D - 1 ? deixa(E.vd) : 1;
+    const luz = c === 0 ? E.um : c === D - 1 ? E.dez : c === N.dias - 1 ? fase(E.volta, 0.999, 1) : 0;
+    o += some(caixinha(cx(c), 23, c + 1), luz); nomes += some(texto(cx(c), 23, c + 1, { c: 'semh', solto: true }), op * some1);
+  }
+  nomes += some(texto(44, 23, 'pedreiros', { c: 'l', a: 'start', solto: true }), E.gente) + some(texto(598, 23, 'dias', { c: 'l', a: 'start', solto: true }), E.gente);
+  // a conta do muro: 6 · 10 = 60. O 6 sai da última linha e o 10, da última coluna
+  const chega = (p, d, s) => (p >= 1 ? mao(d.x, d.y, s, { c: 'semh' }) : ''), lp = { x: 160, y: b, l: 'mao', dx: TN }, ld = { x: 200, y: b, l: 'mao', dx: TN }, lt = { x: 254, y: b, l: 'mao', dx: TN };
+  o += some(caixinha(lp.x + TN, b) + caixinha(ld.x + TN, b, N.d), Math.min(1, E.vp * 12) * (1 - fase(E.sai, 0, 0.6))) + some(caixinha(lt.x + TN, b, N.total), E.sessenta);
+  voo += viaja(E.vp, naLinha(P - 1), lp, N.p) + viaja(E.vd, noDia(D - 1), ld, N.d, { sai: [0, (b - 23) * 0.55], chega: [0, -(b - 23) * 0.35] });
+  nomes += chega(E.vp, lp, N.p) + chega(E.vd, ld, N.d) + some(mao(178, b, '·', { c: 'semh' }), E.vp) + some(mao(226, b, '=', { c: 'semh' }) + some(mao(lt.x, b, N.total, { c: 'semh' }), deixa(E.vt)), E.total);
+  // 60 dividido pelos 4 que ficam. O 60 vem da conta e o 4, da última linha que ficou; o 15 volta para a coluna dele
+  const fx = 400, a = { x: fx, y: b - 17, l: 'mao', dx: TN }, f = { x: fx, y: b + 13, l: 'mao', dx: TN }, r = { x: fx + 62, y: b, l: 'mao', dx: TN };
+  o += some(caixinha(a.x + TN, a.y, N.total) + caixinha(f.x + TN, f.y), Math.min(1, E.vt * 12) * (1 - E.fim)) + some(caixinha(r.x + TN, b, N.dias), E.quinze * (1 - E.fim));
+  nomes += some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.9" x1="${fx - 18}" y1="${b - 7}" x2="${fx + 22}" y2="${b - 7}"/>`, Math.min(1, E.vt * 12));
+  voo += viaja(E.vt, lt, a, N.total, { sai: [40, -34], chega: [-60, -10] }) + viaja(E.vf, naLinha(N.ficam - 1), f, N.ficam, { sai: [150, 0], chega: [-70, 0] });
+  nomes += chega(E.vt, a, N.total) + chega(E.vf, f, N.ficam) + some(mao(fx + 36, b, '=', { c: 'semh' }) + some(mao(r.x, b, N.dias, { c: 'semh' }), deixa(E.volta)), E.quinze);
+  voo += viaja(E.volta, r, noDia(N.dias - 1), N.dias, { sai: [30, -60], chega: [0, 110] });
+  nomes += some(texto(596, b, 'inversa', { c: 'm cos', a: 'end', solto: true }), E.fim);
+  return o + nomes + voo;
 };
