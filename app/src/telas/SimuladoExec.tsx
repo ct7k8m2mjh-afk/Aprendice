@@ -46,7 +46,8 @@ export function nomeConteudoDoItem(it: { m?: MateriaId } | undefined, sub: strin
 
 /** Topo da questão no simulado de prova inteira (dono, 27/11/2026, "forma A"): número num quadradinho; ao lado, em
  *  cima, "Matéria · tema" e, embaixo, o conteúdo (subtema) em destaque. Substitui as etiquetas de número e de fonte (a
- *  fonte já está no título do simulado e no pé do print). */
+ *  fonte já está no título do simulado e no pé do print). Enquanto o aluno responde, só a matéria (`nome` nulo): tema e conteúdo podem ser a
+ *  própria resposta ("Romantismo", "Mitose") e aparecem com a correção e no resultado (30/12/2026; proposta `questao-conteudo-depois`). */
 export function CabQuestaoSim({ n, grupo, nome }: { n: number; grupo: string; nome: { tema: string; conteudo: string } | null }) {
   return (
     <div className="q-cab-sim">
@@ -396,7 +397,7 @@ export function SimuladoExec() {
                 com alternativas em texto ela continua embaixo */}
             <article className={'folha q-cartao' + (!q.transcricao && qq?.print ? ' q-lado-a-lado' : '') + (revelado && sim.modo === 'treino' ? ' com-correcao' : '')}>
               <EnunciadoQuestao q={q} print={qq?.print ?? null} semFonte
-                antes={<CabQuestaoSim n={posDoItem(casas, sim.i)} grupo={it.m ? nomeMateria(it.m) : grupoDoItem(it)} nome={nomeConteudoDoItem(it, q.sub, todas)} />}
+                antes={<CabQuestaoSim n={posDoItem(casas, sim.i)} grupo={it.m ? nomeMateria(it.m) : grupoDoItem(it)} nome={revelado ? nomeConteudoDoItem(it, q.sub, todas) : null} />}
                 acao={<button className={'q-marca' + (sim.marcadas.includes(it.id) ? ' marcado' : '')} onClick={marca} aria-pressed={sim.marcadas.includes(it.id)} aria-label="Revisar depois" title={sim.marcadas.includes(it.id) ? 'Marcada para revisar' : 'Revisar depois'}><Icone nome="bandeira" /></button>} />
               <RespostaCartao q={q} escolha={escolha} aoEscolher={(l) => grava(l)} revelado={revelado} riscadas={riscadas}
                 aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={!!q.transcricao || !qq?.print}>

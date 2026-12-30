@@ -301,6 +301,8 @@ export function QuestaoTela() {
       )}
     </RespostaCartao>
   );
+  // antes de responder, só a matéria e o nível: o nome do tema ou do conteúdo pode ser a própria resposta ("Romantismo", "Mitose").
+  // Os dois aparecem com a correção (30/12/2026; proposta `questao-conteudo-depois`)
 
   return (
     <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '') + (esperaPrint ? ' q-espera' : '')}>
@@ -311,7 +313,7 @@ export function QuestaoTela() {
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
           <span className="n">{ctx === 'revisao' ? 'Revisão' : nomeMat}</span>
-          <TopoTexto nome={cap(mod?.nome || sub?.nome || '')} nivel={nv ? nomeNivel(nv) : ctx !== 'revisao' ? nomeNivel(nivelDe(q.dif)) : ''} n={pos + 1} de={fila.length} />
+          <TopoTexto nome={revelado ? cap(mod?.nome || sub?.nome || '') : ''} nivel={nv ? nomeNivel(nv) : ctx !== 'revisao' ? nomeNivel(nivelDe(q.dif)) : ''} n={pos + 1} de={fila.length} />
           <span className="p" aria-hidden><i style={{ width: `${fila.length ? ((pos + 1) / fila.length) * 100 : 0}%` }} /></span>
         </div>
         <span className="q-ajuda" role="img" tabIndex={0} title={TECLAS} aria-label={TECLAS}><Icone nome="teclado" /></span>
@@ -335,7 +337,7 @@ export function QuestaoTela() {
           <article className="folha q-cartao">
             <EnunciadoQuestao m={m} q={q} fonteEmBaixo={altTexto} semPergunta={respNoPainel && perguntaAoLado}
               antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>}
-              depois={<>{sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etqOculta}</>}
+              depois={<>{revelado && sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etqOculta}</>}
               acao={<button className={'q-marca' + (eq?.rev ? ' marcado' : '')} onClick={() => alternaMarcada(m, q.id)} aria-pressed={!!eq?.rev} aria-label="Revisar depois" title="Revisar depois"><Icone nome="marcador" /></button>} />
             {!respNoPainel && resposta}
             {altTexto && <LinhaFonte q={q} />}
@@ -405,7 +407,7 @@ function TopoTexto({ nome, nivel, n, de }: { nome: string; nivel: string; n?: nu
   }, [nome, nivel, n, de]);
   return (
     <span ref={ref} className="t num t-partes">
-      <b className="t-nome">{nome}</b><span className="t-sep">{'\u00a0·'}</span>{' '}
+      {nome && <><b className="t-nome">{nome}</b><span className="t-sep">{'\u00a0·'}</span>{' '}</>}
       <span className="t-meta">
         {n != null ? <>{nivel && <span className="t-nivel">{nivel}{'\u00a0· '}</span>}<span className="t-cont"><b>{n}</b> de {de}</span></> : <span className="t-nivel">{nivel}</span>}
       </span>
