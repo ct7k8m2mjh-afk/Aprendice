@@ -23,7 +23,7 @@ import * as tempoMjs from './vivas/tempo.mjs';
 type Valores = Record<string, number>;
 interface Estado { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores }
 interface Linha { M: { ini: number; fim: number; fala: string }[]; dur: number }
-interface Cena { linha: Linha; desenho: (H: number, E?: Valores, /** quanto a folha é mais larga que os 668 px da figura */ extra?: number) => string; /** imagens da cena (figuras/ilustra.mjs) */ pecas?: string[]; /** a frase escrita dentro do desenho, no lugar da linha do pé (figuras/nota.mjs) */ nota?: (H: number, e: Estado, estilo?: string, tela?: { z: number; extra: number }) => string }
+interface Cena { linha: Linha; desenho: (H: number, E?: Valores, /** quanto a folha é mais larga que os 668 px da figura */ extra?: number) => string; /** imagens da cena (figuras/ilustra.mjs) */ pecas?: string[]; /** a frase escrita dentro do desenho, no lugar da linha do pé (figuras/nota.mjs) */ nota?: (H: number, e: Estado, tela: { z: number; extra: number }) => string }
 const TP = tempoMjs as {
   PASSO: number; estado: (L: Linha, t: number) => Estado;
   volta: (L: Linha, t: number) => number; avanca: (L: Linha, t: number) => number; pronto: (L: Linha, k: number) => number;
@@ -39,8 +39,6 @@ const comImagens = (c: Cena): Cena | Promise<Cena> => (!c.pecas?.length ? c : Pr
   if (!i.src) i.src = u;
   return i.decode().then(() => { ABERTAS.set(u, i); });
 })).then(() => c));
-/** só em desenvolvimento: ?frase=lado|alto|papel mostra as três soluções para o dono escolher */
-const ESTILO = () => (import.meta.env.DEV ? /[?&]frase=(\w+)/.exec(location.hash)?.[1] : undefined);
 /** a linha da frase e dos botões, no pé da figura: uma pauta */
 export const PE_CENA = 30;
 export const temCena = (f: unknown): boolean => arquivo((f as FigPronta).cena || '') in CENAS;
@@ -58,7 +56,7 @@ export function FiguraCena({ f, W, H }: { f: FigPronta; W: number; H: number }) 
   const r = useRef({ t: 0, k: -1, anda: false, espera: false, id: 0, ant: 0, desde: 0, z: 0 }).current, L = cena?.linha;
 
   /** o desenho e, quando a cena escreve a frase dentro dele, a frase (com o tamanho certo para a escala da folha) */
-  const quadro = (c: Cena, e: Estado) => (c.nota ? c.desenho(H, e.E, W - LARGURA_PRONTA) + c.nota(H, e, ESTILO(), { z: r.z, extra: W - LARGURA_PRONTA }) : c.desenho(H, e.E));
+  const quadro = (c: Cena, e: Estado) => (c.nota ? c.desenho(H, e.E, W - LARGURA_PRONTA) + c.nota(H, e, { z: r.z, extra: W - LARGURA_PRONTA }) : c.desenho(H, e.E));
   /** o único lugar que escreve na tela */
   const mostra = (x: number, avisa = false) => {
     if (!cena || !L || !g.current || !frase.current || !svg.current) return;

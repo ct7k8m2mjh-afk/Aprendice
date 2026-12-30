@@ -1,5 +1,7 @@
 GUIA PARA OS AUTORES DAS CENAS
 (Guardado aqui em 30/12/2026. A seção 1 fala das três primeiras cenas; numa cena nova, seus arquivos são o `.mjs` dela, o JSON da página e o teste próprio. V = ferramentas/revisao-cenas. REGRA NOVA, dono, 30/12: todo número de uma conta sai, à vista, do desenho, e aparece primeiro no desenho e depois na conta, ou nos dois ao mesmo tempo, nunca primeiro na conta.)
+ESTILO E FRASE (aprovados pelo dono em 30/12/2026 no vaso, M05.3-2, que é o modelo): o desenho é ilustração 2D, como a dos flashcards ("Nao é realista. É 2D"), e a frase fica à mão ao lado do que muda, com seta, nunca no pé. As regras estão em docs/revisao/FORMATO-LICAO.md, "O desenho e a frase da cena". Onde este guia fala em linha da frase no pé, em 38 letras ou em desenhar objeto com traço e área, vale o que está lá (até 6 palavras). Passo a passo das peças:
+  1. Referência por objeto em OBJETOS-2.md. 2. Molde na medida exata (pecas/vaso/molde.py), que vai ao gerador como imagem de referência, com fundo magenta liso. 3. Pedidos em pecas/<cena>/pedidos.md. 4. Recorte e fio claro por programa (pecas/vaso/chave.py e pecas.py). 5. A cena posiciona com ilustra() e exporta `pecas` e `nota`. 6. Testes: cenasLivro (gerais) e cena-<nome> (modelo: cena-vaso.test.ts, com as sete folhas de verdade).
 FIG = docs/revisao/mat/folhas/figuras
 APP = app
 V = ferramentas/revisao-cenas
