@@ -7,7 +7,7 @@
  * acende no eixo, no 3, e é de lá que o 3 sai para a fração. Nenhum número aparece do nada: a peça da viagem é `viaja`, de ferramentas.mjs.
  */
 import { PA, texto, mao, some, seg, ponto, ret, plano, caminho, viaja, caixinha, deixa } from './ferramentas.mjs';
-import { emLinhas } from './nota.mjs';
+import { emLinhas, tamanhos } from './nota.mjs';
 import { monta } from './tempo.mjs';
 export const cena = 'M05.2';
 export const desc = 'Parábola de x² − 6x + 5. Corta o eixo x em 1 e em 5, corta o eixo y em 5 e tem o vértice em (3, −4). O x do vértice é o meio das raízes: 1 mais 5, sobre 2, que dá 3. O eixo de simetria, tracejado, passa por ele.';
@@ -153,7 +153,7 @@ export const desenho = (H, E = linha.fim) => {
  * curva, embaixo do nome dela, na cor da raiz e do vértice.
  */
 export const nota = (H, { k: m, pedacos: p }, { z = 1 } = {}) => {
-  const min = Math.min(34, 26.2 / z), t1 = Math.max(28, min), t2 = Math.max(33, min), { x0, ex, y0, L1 } = medidas(H), vez = CONTAS[m - 2], X = x0 + vez * ex + (vez ? 0 : -14), alto = L1 > 40;
+  const { t1, t2, salta } = tamanhos(z), { x0, ex, y0, L1 } = medidas(H), vez = CONTAS[m - 2], X = x0 + vez * ex + (vez ? 0 : -14), alto = L1 > 40;
   const [x, y] = m < 2 ? [alto || !m ? 444 : 511, Math.max(28, L1 - 14)] : m < 5 ? [492, y0 + 82] : [458, y0 + 98], alvo = m === 0 ? alto && [323, L1 - 20] : m > 1 && m < 5 ? [X + 12, y0 + NY + 8] : null;
-  return emLinhas([[p[0]], p.slice(1)], { x, y, cor: m === 6 ? 'sen' : m === 7 ? 'cos' : '', alvo, meio: m === 0 ? [390, L1 - 40] : alvo && [X + 40, y + 2], lado: 'esq', t1, t2, salta: 34 });
+  return emLinhas([[p[0]], p.slice(1)], { x, y, cor: m === 6 ? 'sen' : m === 7 ? 'cos' : '', alvo, meio: m === 0 ? [390, L1 - 40] : alvo && [X + 40, y + 2], lado: 'esq', t1, t2, salta });
 };

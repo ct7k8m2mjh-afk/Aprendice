@@ -6,7 +6,7 @@
  */
 import { texto, mao, some, viaja, caixinha, deixa, seg, ret } from './ferramentas.mjs';
 import { ilustra } from './ilustra.mjs';
-import { aoLado, fimDe } from './nota.mjs';
+import { aoLado, fimDe, tamanhos } from './nota.mjs';
 import { monta } from './tempo.mjs';
 export const cena = 'M02.2';
 export const desc = 'Pedreiros levantam um muro de 60 blocos, cada um põe 1 bloco por dia. Com 6 pedreiros, o muro fica pronto em 10 dias: 6 vezes 10 dá 60 blocos. Dois vão embora. Com 4, o mesmo muro leva 60 sobre 4, que dá 15 dias. Menos gente, mais dias, e 6 vezes 10 é igual a 4 vezes 15: é inversa.';
@@ -111,8 +111,8 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
 
 /** a frase, embaixo dos pedreiros: a seta vai até o que muda; nas contas não há seta, para os números passarem */
 export const nota = (H, { k: m, pedacos }, { z = 1, extra = 0 } = {}) => {
-  const { c, cx, conta: K, s } = medidas(H, extra), min = Math.min(34, 26.2 / z), t1 = Math.max(28, min), t2 = Math.max(33, min), x = 48 - s, y = 250;
+  const { c, cx, conta: K, s } = medidas(H, extra), { t1, t2, salta } = tamanhos(z), x = 48 - s, y = 250;
   const e = fimDe(x, pedacos[0].t, t1) + 8, folhinha = (fundo) => [[e + (m === 4 ? 14 : 0), y - 8], [cx.d - 120, y + fundo], [cx.d - 22, c + 20]];
   const seta = [[[e, y - 8], [cx.b - 6, y - 4], [cx.b, c + 14]], folhinha(36), null, [[e, y - 8], [e + 34, c], [cx.p + 20, c - 6]], folhinha(44), null, null][m];
-  return aoLado(pedacos, { x, y, cor: m === 6 ? 'sen' : '', seta, t1, t2, salta: 35 });
+  return aoLado(pedacos, { x, y, cor: m === 6 ? 'sen' : '', seta, t1, t2, salta });
 };

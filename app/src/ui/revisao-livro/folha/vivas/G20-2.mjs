@@ -6,7 +6,7 @@
  */
 import { texto, mao, some, viaja, caixinha, deixa } from './ferramentas.mjs';
 import { ilustra } from './ilustra.mjs';
-import { aoLado, fimDe } from './nota.mjs';
+import { aoLado, fimDe, tamanhos } from './nota.mjs';
 import { monta } from './tempo.mjs';
 export const cena = 'G20-2';
 export const desc = 'Uma caixa com 3 bolas azuis e 2 laranja; uma mão tira duas, sem devolver. Azul e azul: 3 sobre 5 vezes 2 sobre 4, que dá 6 sobre 20. Laranja e laranja: 2 sobre 5 vezes 1 sobre 4, que dá 2 sobre 20. A mesma cor é um caso ou o outro: 6 mais 2, sobre 20, que dá 8 sobre 20, ou 2 sobre 5.';
@@ -101,8 +101,8 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
 
 /** a frase, embaixo da caixa: a seta vai até o que muda (as contagens, a bandeja ou a conta). `z` = quanto a folha encolhe a figura na tela */
 export const nota = (H, { k: m, pedacos }, { z = 1, extra = 0 } = {}) => {
-  const { c, cx, F: [F1, F2, F3], y1, y2, y3 } = medidas(H, extra), min = Math.min(34, 26.2 / z), t1 = Math.max(28, min), t2 = Math.max(33, min), x = 48 - extra / 2, y = 318;
+  const { c, cx, F: [F1, F2, F3], y1, y2, y3 } = medidas(H, extra), { t1, t2, salta } = tamanhos(z), x = 48 - extra / 2, y = 318;
   const e = fimDe(x, pedacos[0].t, t1) + 8, cor = ['', 'sen', 'sen', 'sen', 'cos', 'cos', 'cos', ''][m], conta = m === 3 || m === 6 || m === 7;
   const seta = !m ? null : !conta ? [[e, y - 8], [cx.t - 4, y - 8], [cx.t, c + 14]] : m === 7 ? [[e, y - 8], [(e + F1) / 2, y - 26], [F1 - 34, y3 - 4]] : [[e, y - 8], [F2 + 20, y + 4], [F3, (m === 3 ? y1 : y2) + 38]];
-  return aoLado(pedacos, { x, y, cor, seta, t1, t2, salta: 33, depois: conta });
+  return aoLado(pedacos, { x, y, cor, seta, t1, t2, salta, depois: conta });
 };

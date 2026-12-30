@@ -6,14 +6,22 @@
  * quanto a folha encolhe a figura (a letra cresce para nunca ter menos de 26 px à vista) e quanto ela é mais larga que os 668 px. A frase
  * vem em dois pedaços: o primeiro diz de que parte se fala; o segundo, o que acontece com ela, maior e na cor da linha do gráfico.
  */
+/**
+ * TAMANHO E ESPAÇO DA NOTA, um valor só para todas as cenas (dono, 30/12/2026: "quando os textos ficam muito separados isso da um aspecto
+ * puluido" e "Voce tem que testas com varios tipos de tamanhos espacos etc"). Saíram da prancha docs/revisao/mat/cenas/referencias/prancha-espacos.jpg:
+ * a mais junta em que nenhuma letra encosta na de baixo. A 1ª linha tem 26 px na tela, seja qual for a folha; a 2ª, 1,15 vez isso; e a
+ * distância entre as duas é 0,82 da letra da 2ª. O que é outra coisa fica a pelo menos o dobro disso.
+ */
+export const LETRA = 26.2, MAIOR = 1.15, ENTRELINHA = 0.82;
+export const tamanhos = (z = 1) => { const t1 = Math.min(34, LETRA / z), t2 = t1 * MAIOR; return { t1, t2, salta: t2 * ENTRELINHA }; };
 const n = (x) => (Math.round(x * 10) / 10).toString(), lim = (x) => Math.max(0, Math.min(1, x));
 const op = (svg, p) => (p <= 0.01 ? '' : p >= 0.999 ? svg : `<g style="opacity:${p.toFixed(2)}">${svg}</g>`);
 const letra = (c, x, y, s, tam, a = 'start') => !s.trim() ? '' : `<text class="${c}" style="font-size:${tam}px" x="${n(x)}" y="${n(y)}" text-anchor="${a}">${s.trim().replace(/\.$/, '').replace('³', '<tspan style="font-size:.6em" dy="-.55em">3</tspan>')}</text>`;
 /** à mão, com a seta: a linha sai do texto e chega à coisa. `seta` = [de, meio, até], em px; `p` = quanto dela já foi riscado; `depois` = ela só entra com o
  * segundo pedaço (quando aponta para algo que ainda não existe) */
 /** onde acaba o texto à mão, para a seta nascer logo depois dele */
-export const fimDe = (x, s, tam) => x + s.trim().replace(/\.$/, '').length * tam * 0.375;
-export const aoLado = ([um, dois], { x, y, a = 'start', cor = '', seta, t1 = 28, t2 = 33, salta = 35, depois = false }) => {
+export const fimDe = (x, s, tam) => x + largura(s.trim().replace(/\.$/, ''), tam);
+export const aoLado = ([um, dois], { x, y, a = 'start', cor = '', seta, t1 = LETRA, t2 = t1 * MAIOR, salta = t2 * ENTRELINHA, depois = false }) => {
   let r = '';
   if (seta && (depois ? dois : um).op > 0.01) {
     const p = 1 - (1 - lim((depois ? dois : um).op)) ** 2, [A, B, C] = seta, q = (t) => [0, 1].map((i) => (1 - t) ** 2 * A[i] + 2 * t * (1 - t) * B[i] + t * t * C[i]), P = Array.from({ length: 13 }, (_, i) => q(p * i / 12)), g = Math.atan2(P[12][1] - P[10][1], P[12][0] - P[10][0]), f = (d) => `${n(P[12][0] - 10 * Math.cos(g + d))} ${n(P[12][1] - 10 * Math.sin(g + d))}`;
@@ -30,7 +38,7 @@ export const largura = (s, tam) => [...s].reduce((a, c) => a + (LARG[c] ?? 0.45)
  * cor da tinta; as outras, t2 e a cor `cor`. A seta nasce 10 px depois da 1ª linha (ou antes dela, com `lado: 'esq'`) e vai até `alvo`; `meio` = por onde ela passa. `junto`: a 2ª linha
  * continua na 1ª (quando a folha é baixa e larga).
  */
-export const emLinhas = (linhas, { x, y, cor = '', alvo, meio, lado = 'dir', t1 = 28, t2 = 33, salta = 35, some = 1, junto = false }) => {
+export const emLinhas = (linhas, { x, y, cor = '', alvo, meio, lado = 'dir', t1 = LETRA, t2 = t1 * MAIOR, salta = t2 * ENTRELINHA, some = 1, junto = false }) => {
   const um = linhas[0], larg = largura(um.map((p) => p.t).join('').trim().replace(/\.$/, ''), t1), todo = junto ? larg + largura(' ' + linhas[1].map((p) => p.t).join('').trim().replace(/\.$/, ''), t2) : larg, A = lado === 'dir' ? [x + todo + 10, y - 8] : [x - 9, y - 8];
   const seta = alvo && aoLado([{ t: '', op: um[0].op * some }, { t: '', op: 0 }], { x, y, seta: [A, meio || [(A[0] + alvo[0]) / 2, A[1]], alvo] });
   return (seta || '') + linhas.map((l, i) => { let fim = junto && i ? x + larg + largura(' ', t2) : x; const tam = i ? t2 : t1; return l.map((p, j) => { const s = j ? p.t : p.t.trimStart(), x0 = fim + (s.startsWith(' ') ? largura(' ', tam) : 0); fim += largura(s, tam); return op(letra(`f-mao${i && cor ? ' t-f' : ''} f-nota${i && cor ? ' t-' + cor : ''}`, x0, junto ? y : y + i * salta, s, tam), p.op); }).join(''); }).join('');

@@ -8,7 +8,7 @@
 import { MEIO, PA, base, texto, mao, some, seg } from './ferramentas.mjs';
 import { camera, gira, rad, pinta, centro, areaDaFace } from './solido.mjs';
 import { monta, suave } from './tempo.mjs';
-import { emLinhas } from './nota.mjs';
+import { emLinhas, tamanhos } from './nota.mjs';
 export const cena = 'M11.1-2';
 export const desc = 'Um cubo de aresta a igual a 3 centímetros, aberto e visto de cima: seis quadrados iguais, em forma de cruz. Cada um mede 9 centímetros quadrados. Ao lado, a conta da área total: S é 6 vezes a², ou seja, 6 vezes 3 ao quadrado: 6 vezes 9, que dá 54 centímetros quadrados.';
 export const alturas = [390, 360, 330, 300, 270, 240];
@@ -108,7 +108,7 @@ export const desenho = (H, E = linha.fim) => {
  * com a cruz pronta, no canto vazio de cima, onde nada passa.
  */
 export const nota = (H, { k: m, pedacos: p, E }, { z = 1, extra = 0 } = {}) => {
-  const min = Math.min(34, 26.2 / z), t1 = Math.max(28, min), t2 = Math.max(33, min), { P, s } = palco(H, E), F = faces(E), some = 1 - lim((E.el - EL) / 12);
+  const { t1, t2, salta } = tamanhos(z), { P, s } = palco(H, E), F = faces(E), some = 1 - lim((E.el - EL) / 12);
   const L = m === 4 ? [[p[0], p[1]], [p[2], p[3]]] : [[p[0]], p.slice(1)], cruz = m >= 4, esq = m === 3 /* a última cai para a direita: a frase fica do outro lado */, x = cruz ? MEIO + s * A / 2 + 22 : esq ? 48 - extra / 4 : 470 + extra / 4, y = cruz ? Math.max(38, s * A * 0.36) : 48;
   // a ponta da seta: a aresta azul; o canto de fora da tampa; o canto mais à direita da lateral da direita
   const v = m === 0 ? P([A, 0, 0]) : m === 1 ? P(F[5][0]) : m === 3 ? P(F[5][3]) : m === 2 ? [1, 2, 3].flatMap((i) => F[i].map(P)).reduce((a, b) => (b[0] > a[0] ? b : a)) : null, alvo = v && (esq ? [v[0] - 7, v[1] - 3] : m > 1 ? [v[0], v[1] - 7] : [v[0] + 7, v[1] - 3]);

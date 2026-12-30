@@ -8,7 +8,7 @@
  */
 import { texto, mao, some, seg, area, ponto, base } from './ferramentas.mjs';
 import { olho, soma, vez, dot } from './solido.mjs';
-import { emLinhas } from './nota.mjs';
+import { emLinhas, tamanhos } from './nota.mjs';
 import { monta, suave } from './tempo.mjs';
 export const cena = 'M11.3-2';
 export const desc = 'Cone com raio 3, altura 4 e geratriz 5, que formam um triângulo retângulo. Ao lado, a lateral aberta: um pedaço de círculo de raio g, com a borda de comprimento 2πr, dividido em fatias finas. Cada fatia é quase um triângulo de altura g, com a base na borda. A área da lateral é 2πr vezes g, dividido por 2: πrg.';
@@ -202,9 +202,9 @@ const escreve = (x, y, termos, p) => {
  * (Área dela, Corte os 2) não há seta.
  */
 export const nota = (H, { k: m, pedacos: p, E }, { z = 1, extra = 0 } = {}) => {
-  const min = Math.min(34, 26.2 / z), t1 = Math.max(28, min), t2 = Math.max(33, min), { s, X, Y, C } = palco(H, E), g = G * s, h = HC * s, x = 48 - extra / 2, junto = m > 1 && H < 300;
+  const { t1, t2, salta } = tamanhos(z), { s, X, Y, C } = palco(H, E), g = G * s, h = HC * s, x = 48 - extra / 2, junto = m > 1 && H < 300;
   const L = m === 1 ? [[p[0], p[1]], [p[2]]] : [[p[0]], p.slice(1)], y = m < 2 ? 44 : junto ? H - 13 : H - 46;
   // a ponta: o lado do cone, a geratriz, a borda da lateral e a base da fatia
   const borda = [C[0] - (junto ? 0.5 : 0.74) * (g + 9), C[1] + (junto ? 0.866 : 0.67) * (g + 9)], alvo = [[X - 0.3 * R * s - 8, Y - 0.7 * h - 4], [X + 0.16 * R * s + 8, Y - 0.84 * h - 3], borda, borda, [C[0] - 30, C[1] + g + 5], null, borda, null][m];
-  return emLinhas(L, { x, y, cor: [5, 7].includes(m) ? 'sen' : m === 3 || m === 6 ? 'cos' : '', alvo, meio: m === 1 ? [alvo[0] + 6, y - 16] : null, t1, t2, salta: 34, junto, some: m === 2 ? lim(E.abre * 3 - 1.6) : 1 });
+  return emLinhas(L, { x, y, cor: [5, 7].includes(m) ? 'sen' : m === 3 || m === 6 ? 'cos' : '', alvo, meio: m === 1 ? [alvo[0] + 6, y - 16] : null, t1, t2, salta, junto, some: m === 2 ? lim(E.abre * 3 - 1.6) : 1 });
 };

@@ -6,7 +6,7 @@
  */
 import { texto, mao, some, seg, seta, ponto, viaja, caixinha, deixa, caminho, ret } from './ferramentas.mjs';
 import { ilustra } from './ilustra.mjs';
-import { aoLado, fimDe } from './nota.mjs';
+import { aoLado, fimDe, tamanhos } from './nota.mjs';
 import { monta } from './tempo.mjs';
 export const cena = 'M05.3-3';
 export const desc = 'Quatro gráficos pequenos. O tracejado é x², e a mesma curva está copiada num papel vegetal. Em f(x) + 2, o papel sobe 2. Em f(x − 2), vai 2 para a direita, até o x em que o parêntese dá 0. Em f(x + 2), vai 2 para a esquerda. Em −f(x), o papel vira pelo eixo x, e a curva fica de cabeça para baixo.';
@@ -30,7 +30,7 @@ export const linha = monta(roteiro, numeros);
 
 const lim = (x) => Math.max(0, Math.min(1, x)), fase = (q, a, b) => lim((q - a) / (b - a)), suave = (p) => p * p * (3 - 2 * p);
 /** o palco: quatro colunas; ex, ey = px por unidade; y0 = o eixo x; f = a linha das fórmulas; t = a base da frase */
-export const medidas = (H, extra = 0) => { const L = 138 + extra / 4, f = H - 77, ey = (f - 28) / 11.4, y0 = 6 + 6.6 * ey; return { ex: 14, ey, y0, L, f, t: H - 44, c: (i) => 44 - extra / 2 + L * (i + 0.5) }; };
+export const medidas = (H, extra = 0) => { const L = 138 + extra / 4, f = H - 77, ey = (f - 28) / 11.4, y0 = 6 + 6.6 * ey; return { ex: 14, ey, y0, L, f, t: f + 33, c: (i) => 44 - extra / 2 + L * (i + 0.5) }; };
 
 export const desenho = (H, E = linha.fim, extra = 0) => {
   const M = medidas(H, extra), { ex, ey, y0, c, f } = M, N = numeros();
@@ -65,7 +65,7 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
     o += some(caixinha(xk, f), luz);
     if (i === 0) letras += some(texto(cx, f, 'f(x) = x²', { c: 'm semh', solto: true }), Math.max(E.chega, E.copia > 0 ? 1 : 0) * (1 - fase(Math.max(luz, g > 0 ? 1 : 0), 0, 0.5)));
     // por que ele para ali: com o número do vértice no lugar do x, o parêntese dá 0
-    if (i > 0) letras += some(mao(cx, y0 + 52, i === 1 ? `${N.k} − ${N.k} = ${N.zero}` : `−${N.k} + ${N.k} = ${N.zero}`, { c: 'semh' }), E['z' + n]);
+    if (i > 0) letras += some(mao(cx, f - 27, i === 1 ? `${N.k} − ${N.k} = ${N.zero}` : `−${N.k} + ${N.k} = ${N.zero}`, { c: 'semh' }), E['z' + n]);
     voo += viaja(v, alvo, { x: xk, y: f, l: 'm' }, N.k, i === 0 ? { sai: [0, 80], chega: [0, -48] } : { sai: [0, 26], chega: [0, -26] });
   }
   return o + papeis + letras + voo + pts;
@@ -73,7 +73,7 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
 
 /** a frase, embaixo do gráfico da vez, com a seta até o papel */
 export const nota = (H, { k: m, pedacos, E }, { z = 1, extra = 0 } = {}) => {
-  const { ex, ey, y0, c, t } = medidas(H, extra), min = Math.min(34, 26.2 / z), t1 = Math.max(28, min), t2 = Math.max(33, min), i = Math.max(0, m - 1), cx = c(i), larga = Math.max(fimDe(0, pedacos[0].t, t1), fimDe(0, pedacos[1].t, t2)), x = Math.min(cx - 64, 622 + extra / 2 - Math.max(larga, fimDe(0, pedacos[0].t, t1) + 24));
+  const { ex, ey, y0, c, t } = medidas(H, extra), { t1, t2, salta } = tamanhos(z), i = Math.max(0, m - 1), cx = c(i), larga = Math.max(fimDe(0, pedacos[0].t, t1), fimDe(0, pedacos[1].t, t2)), x = Math.min(cx - 64, 622 + extra / 2 - Math.max(larga, fimDe(0, pedacos[0].t, t1) + 24));
   const e = fimDe(x, pedacos[0].t, t1) + 8, q = suave(m ? E['g' + m] : 0), /* a ponta da seta vai junto com o papel */ px = cx + (i === 1 ? 2 * q : i === 2 ? -2 * q : 0) * ex + 2.7 * ex + 5, py = y0 - (i === 0 && m ? 2 * q : 0) * ey - (i === 3 ? 2.6 * (1 - 2 * q) : 0.9) * ey;
-  return aoLado(pedacos, { x, y: t, cor: m ? 'sen' : '', seta: [[e, t - 8], i === 1 || i === 2 ? [e + 16, py + 14] : [Math.max(e, px) + 16, t - 14], [px, py]], t1, t2, salta: 34 });
+  return aoLado(pedacos, { x, y: t, cor: m ? 'sen' : '', seta: [[e, t - 8], i === 1 || i === 2 ? [e + 16, py + 14] : [Math.max(e, px) + 16, t - 14], [px, py]], t1, t2, salta });
 };
