@@ -706,32 +706,32 @@
    "pista": "Converta os prefixos antes de dividir.",
    "passos": [
     {
-     "faz": "Leia um ponto",
-     "conta": "U = 140 mV, i = 10 pA",
-     "porque": "Ponto da reta.",
+     "faz": "Leia um ponto da reta",
+     "conta": "U = 140 mV | i = 10 pA",
+     "porque": "Escolha um ponto em que a reta passa no cruzamento das linhas do gráfico: 140 mV no eixo da ddp e 10 pA no da corrente. A ddp é a tensão U.",
      "tipo": "localizar"
     },
     {
-     "faz": "Converta",
-     "conta": "0,14 V e 1,0 × 10⁻¹¹ A",
-     "porque": "Prefixos.",
+     "faz": "Tire os prefixos",
+     "conta": "U = 140 × 10⁻³ V | i = 10 × 10⁻¹² A",
+     "porque": "O m (mili) vale 10⁻³ e o p (pico) vale 10⁻¹². O enunciado confirma: ddp da ordem de 10⁻³ V e corrente da ordem de 10⁻¹² A.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule",
-     "conta": "R = 0,14/10⁻¹¹ = 1,4 × 10¹⁰ Ω = 14 GΩ",
-     "porque": "É a alternativa D.",
+     "faz": "Calcule a resistência",
+     "conta": "R = U/i → R = (140 × 10⁻³)/(10 × 10⁻¹²) → R = 14 × 10⁹ Ω → R = 14 GΩ",
+     "porque": "A resistência R é a tensão dividida pela corrente. 140/10 = 14. O 10⁻¹² de baixo sobe como 10¹², e 10⁻³ × 10¹² = 10⁹. O prefixo G (giga) vale 10⁹. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 14 GΩ.",
    "checagem": "Outro ponto: U = 60 mV, i ≈ 4,3 pA → R ≈ 0,06/(4,3 × 10⁻¹²) ≈ 1,4 × 10¹⁰ Ω. Mesmo valor.",
    "erradas": {
-    "A": "Sai de dividir sem converter os prefixos: 140/10 = 14.",
-    "B": "Sai de inverter a razão sem converter os prefixos: i/U = 10/140 ≈ 0,07 → 70 mΩ.",
-    "C": "Você dividiu corrente por tensão (10/140 ≈ 0,07) e multiplicou pelo fator 10⁹ dos prefixos (mV/pA). Saiu 70 MΩ. Resistência é tensão dividida por corrente: 0,14 V / 10⁻¹¹ A = 14 GΩ."
+    "A": "Sai de dividir 140 por 10 sem olhar os prefixos. mV dividido por pA é 10⁻³/10⁻¹² = 10⁹: são 14 × 10⁹ Ω, ou 14 GΩ.",
+    "B": "Sai de inverter a divisão e ignorar os prefixos: 10/140 ≈ 0,07, que vira 70 mΩ. Resistência é tensão dividida por corrente, e mV por pA dá 10⁹.",
+    "C": "Sai de inverter a divisão, 10/140 ≈ 0,07, e juntar o 10⁹ dos prefixos: 0,07 × 10⁹ Ω = 70 MΩ. O fator 10⁹ está certo, mas é tensão dividida por corrente: 140/10 = 14."
    },
-   "armadilha": "Esquecer os prefixos mV e pA.",
+   "armadilha": "Dividir 140 por 10 e esquecer os prefixos dá 14 Ω, a alternativa A. mV dividido por pA vale 10⁹: 14 GΩ.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência elétrica do sistema.",
@@ -747,12 +747,20 @@
   ],
   "quadro": [
    {
-    "linha": "U = 0,14 V ; i = 10⁻¹¹ A",
-    "nota": "converte"
+    "linha": "U = 140 mV",
+    "nota": "lida no gráfico"
    },
    {
-    "linha": "R = 0,14/10⁻¹¹ = 1,4 × 10¹⁰ Ω",
-    "nota": "14 GΩ"
+    "linha": "i = 10 pA",
+    "nota": "no mesmo ponto"
+   },
+   {
+    "linha": "R = 14 × 10⁹ Ω",
+    "nota": "tensão dividida pela corrente"
+   },
+   {
+    "linha": "R = 14 GΩ",
+    "nota": "giga vale 10⁹"
    }
   ],
   "visual": null,
@@ -765,6 +773,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

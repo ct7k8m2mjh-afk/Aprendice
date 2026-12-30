@@ -890,7 +890,7 @@
     {
      "faz": "Confira a onda que chega ao olho",
      "conta": "visão: luz, onda eletromagnética",
-     "porque": "O olho capta a luz, que se propaga até no vácuo, sem precisar de matéria. É a alternativa B.",
+     "porque": "O olho capta a luz. Ela é onda eletromagnética, feita de campos elétrico e magnético que oscilam, e por isso anda até no vácuo, sem precisar de matéria. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -942,6 +942,7 @@
    "lote": "fis-0033"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -979,15 +980,21 @@
    "pista": "Que tensão sobra para o resistor?",
    "passos": [
     {
-     "faz": "Tensão no resistor",
-     "conta": "5,0 − 1,5 = 3,5 V",
-     "porque": "Série.",
+     "faz": "Ache a tensão no resistor",
+     "conta": "U = U_L + U_R → 5,0 = 1,5 + U_R → U_R = 3,5 V",
+     "porque": "Resistor e LED estão em série: as tensões deles somam a que há entre X e Y, U = 5,0 V (enunciado). O LED fica com U_L = 1,5 V; o resto, U_R, fica no resistor.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resistência",
-     "conta": "R = 3,5/0,070 = 50 Ω",
-     "porque": "É a alternativa C.",
+     "faz": "Passe a corrente para ampère",
+     "conta": "i = 70 mA → i = 0,070 A",
+     "porque": "Em série, a mesma corrente passa pelos dois: a de 70 mA do LED. O m (mili) divide por 1000.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a resistência",
+     "conta": "U_R = R × i → R = U_R/i → R = 3,5/0,070 → R = 50 Ω",
+     "porque": "É a lei de Ohm no resistor: tensão é resistência vezes corrente, e o i passa dividindo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -995,11 +1002,11 @@
    "checagem": "De volta: com 50 Ω e 70 mA, o resistor fica com 3,5 V; somado ao 1,5 V do LED, dá os 5,0 V entre X e Y.",
    "erradas": {
     "A": "Quem marca A divide a tensão toda pela corrente, como se o resistor ficasse com os 5,0 V: 5,0/0,070 ≈ 71 Ω, e marca 70 Ω. O LED fica com 1,5 V; ao resistor sobram 3,5 V.",
-    "B": "Não confere: 90 Ω com 70 mA exigiria 6,3 V, mais que os 5,0 V disponíveis.",
-    "D": "Não confere: 10 Ω com 70 mA ficaria com 0,7 V, e o LED receberia 4,3 V.",
+    "B": "Sai de somar as tensões em vez de subtrair: 5,0 + 1,5 = 6,5 V, e 6,5/0,070 ≈ 93, perto de 90 Ω. Os 5,0 V já são o total: o resistor fica com 5,0 − 1,5 = 3,5 V.",
+    "D": "10 Ω não confere: com 0,070 A, o resistor ficaria com 0,7 V, e o LED receberia 4,3 V, quase o triplo do ideal. O resistor precisa segurar 3,5 V.",
     "E": "Quem marca E usa a tensão do LED, e não a do resistor: 1,5/0,070 ≈ 21 Ω, e marca 20 Ω. Isso é a resistência do próprio LED; o resistor fica com 5,0 − 1,5 = 3,5 V."
    },
-   "armadilha": "Usar a tensão total (5,0 V) ou a do LED no resistor.",
+   "armadilha": "Usar os 5,0 V inteiros no resistor dá 5,0/0,070 ≈ 71 e leva à A, 70 Ω. O LED já fica com 1,5 V; sobram 3,5 V.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência em série com o LED.",
@@ -1015,12 +1022,16 @@
   ],
   "quadro": [
    {
-    "linha": "U_R = 5,0 − 1,5 = 3,5 V",
-    "nota": "série"
+    "linha": "U_R = 3,5 V",
+    "nota": "o que sobra dos 5,0 V"
    },
    {
-    "linha": "R = 3,5/0,070 = 50 Ω",
-    "nota": "C"
+    "linha": "i = 0,070 A",
+    "nota": "a mesma do LED"
+   },
+   {
+    "linha": "R = 50 Ω",
+    "nota": "lei de Ohm"
    }
   ],
   "visual": null,
@@ -1033,6 +1044,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

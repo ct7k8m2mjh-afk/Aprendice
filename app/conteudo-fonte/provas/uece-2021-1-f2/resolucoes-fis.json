@@ -1887,26 +1887,32 @@
    "pista": "Que tensão o resistor tem de \"segurar\"?",
    "passos": [
     {
-     "faz": "Tensão no resistor",
-     "conta": "12 − 4 = 8 V",
-     "porque": "Série.",
+     "faz": "Ache a tensão no resistor",
+     "conta": "U = U_L + U_R → 12 = 4 + U_R → U_R = 8 V",
+     "porque": "LED e resistor estão em série: a mesma corrente passa pelos dois, e as tensões deles somam a da fonte, U = 12 V. O LED fica com no máximo U_L = 4 V (enunciado); o resto, U_R, fica no resistor.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resistência mínima",
-     "conta": "R = 8/0,020 = 400 Ω",
-     "porque": "É a alternativa A.",
+     "faz": "Passe a corrente para ampère",
+     "conta": "i = 20 mA → i = 0,020 A",
+     "porque": "O m (mili) divide por 1000. A lei de Ohm pede ampère para a resistência sair em ohm.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a resistência mínima",
+     "conta": "U_R = R × i → R = U_R/i → R = 8/0,020 → R = 400 Ω",
+     "porque": "É a lei de Ohm no resistor, com a corrente máxima do LED. Uma resistência menor deixaria passar mais que 20 mA; por isso 400 Ω é o mínimo. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 400 Ω.",
    "checagem": "Teste de um valor menor: com 200 Ω, se o LED ficasse com 4 V, o resistor teria 8 V e a corrente seria 8/200 = 40 mA, o dobro do máximo. Por isso 400 Ω é o mínimo.",
    "erradas": {
-    "B": "Não confere: com 80 Ω e 8 V no resistor, a corrente seria 0,1 A, cinco vezes o máximo.",
-    "C": "Sai de usar a tensão do LED no resistor: 4/0,020 = 200 Ω.",
-    "D": "Não confere: com 120 Ω e 8 V no resistor, a corrente seria cerca de 67 mA."
+    "B": "Sai de multiplicar os números do LED: 4 × 20 = 80. A resistência é tensão dividida por corrente, e a tensão é a do resistor: 8/0,020 = 400 Ω.",
+    "C": "Sai de usar no resistor a tensão do LED: 4/0,020 = 200 Ω. O resistor fica com o que sobra da fonte: 12 − 4 = 8 V.",
+    "D": "120 Ω não confere: com 8 V no resistor, a corrente seria 8/120 ≈ 0,067 A = 67 mA, mais que o triplo do máximo do LED. O valor sai de dividir os 8 V do resistor por 0,020 A: 400 Ω."
    },
-   "armadilha": "Usar a tensão do LED (4 V) no resistor.",
+   "armadilha": "Usar no resistor os 4 V do LED dá 200 Ω, a alternativa C. O resistor fica com o resto da fonte: 12 − 4 = 8 V.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência mínima em série com o LED.",
@@ -1922,12 +1928,16 @@
   ],
   "quadro": [
    {
-    "linha": "U_R = 12 − 4 = 8 V",
-    "nota": "série"
+    "linha": "U_R = 8 V",
+    "nota": "o que sobra da fonte"
    },
    {
-    "linha": "R = 8/0,020 = 400 Ω",
-    "nota": "A"
+    "linha": "i = 0,020 A",
+    "nota": "corrente máxima"
+   },
+   {
+    "linha": "R = 400 Ω",
+    "nota": "lei de Ohm"
    }
   ],
   "visual": null,
@@ -1940,7 +1950,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5c263a26": {
   "n": "97",

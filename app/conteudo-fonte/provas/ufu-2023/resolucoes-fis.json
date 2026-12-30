@@ -538,26 +538,32 @@
    "pista": "Para cada asserção, veja o que fica fixo (i ou U) e escolha a forma certa de P.",
    "passos": [
     {
-     "faz": "I",
-     "conta": "i fixa: P = i²ρL/A ∝ L → V",
-     "porque": "Diretamente proporcional.",
-     "tipo": "calcular"
+     "faz": "Escreva a resistência e a potência",
+     "conta": "R = (ρ × L)/A | P = V × i",
+     "porque": "A 2ª lei de Ohm dá a resistência R do fio: ρ é a resistividade do material, L o comprimento e A a área da seção. A energia dissipada por tempo é a potência P: voltagem V vezes corrente i.",
+     "tipo": "localizar"
     },
     {
-     "faz": "II",
-     "conta": "U fixa: P = U²A/(ρL) ∝ 1/L → V",
-     "porque": "Inversamente proporcional.",
-     "tipo": "calcular"
+     "faz": "Teste a I: corrente fixa",
+     "conta": "P = (R × i) × i → P = R × i² → P = (ρ × L × i²)/A",
+     "porque": "Pela 1ª lei de Ohm, V = R × i. Trocando V, a potência fica só com i, que está fixa. O L multiplica: dobrou L, dobrou P. A I é correta.",
+     "tipo": "comparar"
     },
     {
-     "faz": "III e IV",
-     "conta": "U × i = P depende de L → F | i = UA/(ρL) ∝ 1/ρ → F",
-     "porque": "Ambas falsas.",
+     "faz": "Teste a II: voltagem fixa",
+     "conta": "P = V × (V/R) → P = V²/R → P = (V² × A)/(ρ × L)",
+     "porque": "Agora V está fixa: troque i por V/R. O L divide: dobrou L, P cai à metade. A II é correta.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Teste a III e a IV",
+     "conta": "i = V/R → i = (V × A)/(ρ × L)",
+     "porque": "III: diz que V × i não muda com L, mas V × i é a potência, que muda com L. IV: diz que i cresce com a resistividade, mas ρ divide. As duas são falsas.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conclua",
-     "conta": "I e II",
+     "faz": "Junte as corretas",
+     "conta": "corretas: I e II",
      "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
@@ -565,11 +571,11 @@
    "resposta": "Alternativa B — I e II.",
    "checagem": "Com números (U = 10 V, R = 5 Ω para L e 10 Ω para 2L): P = 20 W e 10 W, ou seja, dobrar L com U fixa divide P por 2 (II). Com i = 2 A fixa: P = 20 W e 40 W (I).",
    "erradas": {
-    "A": "Inclui a III, falsa: U × i é a potência, que muda com L.",
-    "C": "Inclui a IV, falsa: com U fixa, i é inversamente proporcional a ρ; e deixa de fora a I.",
-    "D": "Inclui a III, falsa, e deixa de fora a I."
+    "A": "Quem marca A acerta a I, mas acha que o fio dissipa sempre o mesmo, qualquer que seja o tamanho. V × i é a potência, e ela muda com L: a III é falsa.",
+    "C": "Quem marca C acerta a II, mas acha que mais resistividade dá mais corrente. É o contrário: ρ maior, resistência maior, corrente menor. A IV é falsa, e a I ficou de fora.",
+    "D": "Quem marca D acerta a II, mas toma V × i como fixo. Se V não muda e L aumenta, a corrente cai, e o produto também. A III é falsa, e a I ficou de fora."
    },
-   "armadilha": "Usar P = i²R quando a tensão é que está fixa.",
+   "armadilha": "Na II, quem está fixa é a voltagem. Usar P = R × i², como na I, faz a II parecer falsa e leva à A. Com V fixa, use P = V²/R.",
    "alerta": "",
    "essencial": {
     "pede": "Quais asserções sobre o fio ôhmico são verdadeiras.",
@@ -585,16 +591,20 @@
   ],
   "quadro": [
    {
-    "linha": "I: P = i²ρL/A ∝ L",
-    "nota": "V"
+    "linha": "P = (ρ × L × i²)/A",
+    "nota": "I correta: L multiplica"
    },
    {
-    "linha": "II: P = U²A/(ρL) ∝ 1/L",
-    "nota": "V"
+    "linha": "P = (V² × A)/(ρ × L)",
+    "nota": "II correta: L divide"
    },
    {
-    "linha": "III, IV: F",
-    "nota": "B"
+    "linha": "i = (V × A)/(ρ × L)",
+    "nota": "IV falsa: ρ divide"
+   },
+   {
+    "linha": "corretas: I e II",
+    "nota": "III falsa: V × i é a potência"
    }
   ],
   "visual": null,
@@ -607,7 +617,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P28977a79": {
   "n": "23",

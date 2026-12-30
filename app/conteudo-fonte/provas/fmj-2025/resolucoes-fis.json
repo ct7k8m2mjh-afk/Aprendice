@@ -486,39 +486,39 @@
    "pista": "Use a primeira situação (60 Ω e 0,40 A) para descobrir a resistência da lâmpada antes de mexer no reostato.",
    "passos": [
     {
-     "faz": "Ache a resistência total inicial",
-     "conta": "R_total = 120/0,40 = 300 Ω",
-     "porque": "A fonte da figura é de 120 V; pela lei de Ohm, a resistência total é a tensão dividida pela corrente.",
+     "faz": "Ache a resistência total no começo",
+     "conta": "U = R × i → R = U/i → R = 120/0,40 → R = 300 Ω",
+     "porque": "É a lei de Ohm no circuito todo: U = 120 V é a tensão da fonte (figura), i = 0,40 A é a corrente (enunciado) e R é a resistência total.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole a resistência da lâmpada",
-     "conta": "R_L = 300 − 60 = 240 Ω",
-     "porque": "Em série as resistências se somam; o 60 Ω do reostato passa subtraindo.",
+     "faz": "Separe a lâmpada",
+     "conta": "R = R_v + R_L → 300 = 60 + R_L → R_L = 240 Ω",
+     "porque": "O reostato R_v e a lâmpada R_L estão em série, um depois do outro: as resistências se somam. O 60 passa subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a resistência total nova",
-     "conta": "R_total = 120/0,20 = 600 Ω",
-     "porque": "Mesma tensão com metade da corrente exige o dobro da resistência total.",
+     "conta": "R = 120/0,20 → R = 600 Ω",
+     "porque": "A tensão continua 120 V, e a corrente passa a 0,20 A. Metade da corrente exige o dobro da resistência total.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole o novo reostato",
-     "conta": "R_v = 600 − 240 = 360 Ω → C",
-     "porque": "A lâmpada continua com 240 Ω; o resto da resistência total é o reostato.",
+     "faz": "Tire a lâmpada",
+     "conta": "600 = R_v + 240 → R_v = 360 Ω",
+     "porque": "A lâmpada continua com 240 Ω (enunciado: resistência constante), e o 240 passa subtraindo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 360 Ω.",
    "checagem": "Substitua de volta: 360 Ω + 240 Ω = 600 Ω, e 120 V ÷ 600 Ω = 0,20 A, a corrente pedida. Note que o reostato não dobra (60 → 120 Ω daria 120/360 ≈ 0,33 A): é a resistência total que dobra.",
    "erradas": {
-    "A": "Não confere: com 90 Ω, a corrente seria 120/(90 + 240) ≈ 0,36 A, não 0,20 A.",
+    "A": "90 Ω não confere: o total seria 90 + 240 = 330 Ω, e a corrente, 120/330 ≈ 0,36 A. Quem aumenta só um pouco o reostato esquece que o total tem de dobrar, de 300 para 600 Ω.",
     "B": "Sai de subtrair o reostato antigo em vez da lâmpada: 600 − 60 = 540 Ω.",
     "D": "Sai de dividir o reostato por 2 porque a corrente caiu pela metade: 60/2 = 30 Ω. Menos resistência aumentaria a corrente.",
-    "E": "E é a resistência da lâmpada (300 − 60 = 240 Ω), não a nova resistência do reostato."
+    "E": "Sai de parar no meio: 300 − 60 = 240 Ω é a resistência da lâmpada. Falta achar o novo total, 600 Ω, e tirar dele os 240 Ω."
    },
-   "armadilha": "Metade da corrente exige o dobro da resistência TOTAL, não do reostato: a lâmpada de 240 Ω continua no circuito.",
+   "armadilha": "Do novo total, 600 Ω, sai a lâmpada (240 Ω), não o reostato antigo. Quem tira os 60 Ω acha 540 Ω e marca B.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência do reostato para a corrente cair de 0,40 A para 0,20 A, com a lâmpada e a tensão de 120 V fixas.",
@@ -534,20 +534,20 @@
   ],
   "quadro": [
    {
-    "linha": "R_total = 120/0,40 = 300 Ω",
-    "nota": "lei de Ohm, situação inicial"
+    "linha": "R = 300 Ω",
+    "nota": "total no começo"
    },
    {
-    "linha": "R_L = 300 − 60 = 240 Ω",
-    "nota": "o 60 passa subtraindo"
+    "linha": "R_L = 240 Ω",
+    "nota": "lâmpada"
    },
    {
-    "linha": "R_total = 120/0,20 = 600 Ω",
-    "nota": "situação nova"
+    "linha": "R = 600 Ω",
+    "nota": "total novo"
    },
    {
-    "linha": "R_v = 600 − 240 = 360 Ω",
-    "nota": "o 240 da lâmpada passa subtraindo"
+    "linha": "R_v = 360 Ω",
+    "nota": "reostato novo"
    }
   ],
   "visual": null,
@@ -562,6 +562,7 @@
    "lote": "fis-0064"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  }

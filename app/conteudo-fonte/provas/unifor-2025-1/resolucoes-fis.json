@@ -41,45 +41,39 @@
    "pista": "Olhe a unidade da carga, A·h: ela diz em que unidade o tempo da viagem precisa estar.",
    "passos": [
     {
-     "faz": "Converta a distância",
-     "conta": "240 km = 240000 m",
-     "porque": "A velocidade está em m/s, então a distância vai para metro.",
+     "faz": "Passe a distância para metro",
+     "conta": "d = 240 km → d = 240 000 m",
+     "porque": "A autonomia, 240 km, é a distância que o carro roda até gastar toda a carga. A velocidade está em m/s; por isso a distância vai para metro.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o tempo da viagem",
-     "conta": "Δt = 240000/20 → Δt = 12000 s",
-     "porque": "Movimento com velocidade média: tempo = distância/velocidade.",
+     "conta": "v = d/Δt → Δt = d/v → Δt = 240 000/20 → Δt = 12 000 s",
+     "porque": "Velocidade média é distância dividida por tempo. v = 20 m/s vem do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe o tempo para hora",
-     "conta": "12000/3600 = 10/3 h ≈ 3,33 h",
-     "porque": "A carga está em A·h, então o tempo tem de estar em hora.",
+     "conta": "Δt = 12 000/3 600 → Δt ≈ 3,3 h",
+     "porque": "A carga está em Ah, ampère vezes hora; por isso o tempo tem de estar em hora. Uma hora tem 3 600 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida a carga pelo tempo",
-     "conta": "i = 10800/(10/3) → i = 3240 A",
-     "porque": "Corrente média é carga por tempo: A·h/h = A.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Escolha a mais próxima",
-     "conta": "3240 A ≈ 3273 A",
-     "porque": "Entre as alternativas, a única na faixa de 3 mil ampères é a B; a próxima, 900 A, fica muito longe.",
+     "conta": "i = Q/Δt → i = 10 800/3,3 → i ≈ 3 273 A",
+     "porque": "A corrente média i é a carga Q = 10 800 Ah dividida pelo tempo. Ah dividido por h dá ampère. Sem arredondar o tempo daria 3 240 A; a banca arredondou para 3,3 h. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3273 A (valor aproximado).",
    "checagem": "Refaça em unidades do SI: 10800 A·h × 3600 s/h = 3,888 × 10⁷ C; dividindo por 12000 s, i = 3240 A. Mesma ordem de grandeza da B, a única alternativa compatível.",
    "erradas": {
-    "A": "Sai de dividir A·h por segundo sem converter: 10800/12000 = 0,9. A carga está em hora e o tempo em segundo.",
+    "A": "Sai de dividir a carga em Ah pelo tempo em segundos: 10 800/12 000 = 0,9. O h do Ah só cancela com hora: 12 000 s são cerca de 3,3 h.",
     "C": "Sai de dividir 240 por 20 com unidades misturadas (km por m/s), como se a viagem durasse 12 h: 10800/12 = 900 A.",
-    "D": "Não confere: 90 A durante 10/3 h dariam 300 A·h, muito menos que os 10800 A·h do banco de baterias.",
-    "E": "Não confere: 33 A durante 10/3 h dariam 110 A·h, quase cem vezes menos que a carga do banco."
+    "D": "90 A não confere: em 3,3 h gastaria só cerca de 300 Ah, e o banco tem 10 800 Ah. Quem faz 240/20 = 12 e trata como hora chega a 900 A, também longe.",
+    "E": "33 A não confere: em 3,3 h gastaria cerca de 110 Ah, e o banco tem 10 800 Ah. O 3,3 é o tempo da viagem em hora; ele divide a carga."
    },
-   "armadilha": "A carga vem em ampère-hora: o tempo da viagem precisa estar em hora, e quem divide por segundos cai em 0,9 A.",
+   "armadilha": "A carga está em ampère-hora. Quem divide pelos 12 000 s da viagem, sem passar para hora, acha 0,9 A e marca A.",
    "alerta": "A conta exata dá 3240 A (tempo de 10/3 h). O valor 3273 A da alternativa B sai de arredondar o tempo para 3,3 h (10800/3,3 ≈ 3273). Por isso o enunciado pede o valor aproximado; a B é a única próxima.",
    "essencial": {
     "pede": "A corrente média que esvazia 10800 A·h numa viagem de 240 km a 20 m/s.",
@@ -95,24 +89,20 @@
   ],
   "quadro": [
    {
-    "linha": "d = 240000 m | v = 20 m/s",
-    "nota": "dados no SI"
+    "linha": "d = 240 000 m",
+    "nota": "distância em metro"
    },
    {
-    "linha": "Δt = 240000/20 = 12000 s",
-    "nota": "tempo = distância dividida pela velocidade"
+    "linha": "Δt = 12 000 s",
+    "nota": "distância dividida pela velocidade"
    },
    {
-    "linha": "Δt = 12000/3600 = 10/3 h",
-    "nota": "casar com o A·h"
+    "linha": "Δt ≈ 3,3 h",
+    "nota": "em hora, por causa do Ah"
    },
    {
-    "linha": "i = 10800/(10/3) = 3240 A",
+    "linha": "i ≈ 3 273 A",
     "nota": "carga dividida pelo tempo"
-   },
-   {
-    "linha": "3240 A ≈ 3273 A",
-    "nota": "alternativa mais próxima"
    }
   ],
   "visual": null,
@@ -127,6 +117,7 @@
    "lote": "fis-0064"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]

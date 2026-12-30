@@ -68,6 +68,9 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F09.6 | 27 | 163 | 162 | 27 | 21 de 27 (1ª); 2ª: letras certas em todas, 6 de 6 só com a resolução | todas conferem |
 | F09.7 | 12 | 69 | 69 | 12 | 8 de 12 (1ª); 2ª: letras certas em todas, 4 de 4 só com a resolução | todas conferem |
 | F10.2 | 40 | 286 | 285 | 40 | 1 de 40 (1ª); 2ª: letras certas em todas, 37 de 39 só com a resolução; 1 teve 3ª correção | todas conferem |
+| F10.1 | 94 | 646 | 628 | 94 | 30 de 94 (1ª); 2ª: letras certas em todas, 44 de 64 só com a resolução; as faltas que restam são potência de 10 com expoente negativo ou valor usual, dito no passo; 3 tiveram 3ª correção | todas conferem; Pc33b0c88 e P08dd210d com ressalva |
+| F10.3 | 45 | 272 | 268 | 45 | 6 de 45 (1ª); 2ª: letras certas em todas, 33 de 39 só com a resolução; 2 tiveram 3ª correção, o resto é valor usual ou matemática do ITA/IME | todas conferem; Pc0e0d5a1 (ITA 2022, E) com ressalva |
+| F10.4 | 5 | 37 | 35 | 5 | 0 de 5 (1ª); 2ª: letras certas em todas, 3 de 5 só com a resolução | todas conferem |
 
 ## Para a coordenação
 
@@ -189,6 +192,9 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   cegas chegam a A (razão 4), com certeza alta. A C só sai supondo a mesma potência nas duas posições, o que o enunciado contradiz
   (a resistência muda "a fim de regular a temperatura da água"). Letra mantida; a resolução explica a hipótese da banca.
 - **Transcrição** P935f2531 (UFPR 2020 q33, F10.1; print certo): "T = 20 s" no texto de busca; o print diz 20 µs.
+- **Gabarito com ressalva** (F11.6): P4de453e6 (Unemat 2022/2; oficial A) só fecha lendo "reduzida de um terço" como "a um terço"; ao pé da letra
+  nenhuma alternativa serve (1,5P); o 2º professor também marcou A. Pc292916a (Unesp 2021; oficial B): o dígito vermelho do medidor
+  poderia ser décimo (daria E), mas o visor não tem vírgula; o 2º professor marcou B. As duas leituras estão ditas nos passos.
 - **Transcrição** (F09.5; prints certos): alternativas vazias em Pb89e7458 (UEL 2020, com "22 / 27" na E) e Pc7435958 (ITA 2022, com
   resto da questão vizinha no fim); número de página grudado em P3d68b43c (UERJ 2022, D "12 36", e "66 5 cm" por 66/5 cm);
   sinais ilegíveis em P3d95b694 (UFPR 2025); frações quebradas em P2afa80e2 (UFAM 2026, B a D) e Pf55764d7 (Famerp 2024, A e E);
@@ -366,6 +372,6 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F10.1 e F10.3 a F10.8 (em conferência), F11.1 a F11.8 (em andamento), F11.9 e F12 (não começados)
+## CONTINUAR DE: F10.5 a F10.8 e F11.1 a F11.4 (em conferência), F11.5 a F11.8 (corretor), F11.9 e F12 (professor)
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
