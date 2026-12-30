@@ -117,7 +117,7 @@ describe.each(CENAS)('%s', (_, C) => {
         const N = le(H, t).nomes;
         if (ant) {
           const perto = (n: Nome, X: Nome[]) => X.filter((v) => v.s === n.s).sort((u, v) => Math.hypot(u.x - n.x, u.y - n.y) - Math.hypot(v.x - n.x, v.y - n.y) || Math.abs(u.op - n.op) - Math.abs(v.op - n.op))[0];
-          for (const n of N) { if (voa(n) && ant.some((v) => v.s.includes(n.s) && Math.abs(v.y - n.y) < 12 && n.x > v.x0 - 2 && n.x < v.x1 + 2)) continue; /* saiu de dentro de um nome escrito ali */ if (ant.some((v) => v.s === n.s && Math.hypot(v.x - n.x, v.y - n.y) <= 12 && n.op - v.op <= 0.5)) continue; const v = perto(n, ant); if (!v) { if (n.op > 0.5) q.diz('surge ' + n.s, `${H}, ${s2(t)}: "${n.s}" aparece de uma vez`); } else if (n.op > 0.5 && (Math.hypot(v.x - n.x, v.y - n.y) > 12 || n.op - v.op > 0.5)) q.diz('pula ' + n.s, `${H}, ${s2(t)}: "${n.s}" pula ${Math.hypot(v.x - n.x, v.y - n.y).toFixed(0)} px ou acende de uma vez`); }
+          for (const n of N) { if (voa(n) && atePar({ nomes: ant } as Quadro, [n.x, n.y], n.s) < 12) continue; if (voa(n) && ant.some((v) => v.s.includes(n.s) && Math.abs(v.y - n.y) < 12 && n.x > v.x0 - 2 && n.x < v.x1 + 2)) continue; /* saiu de dentro de um nome escrito ali */ if (ant.some((v) => v.s === n.s && Math.hypot(v.x - n.x, v.y - n.y) <= 12 && n.op - v.op <= 0.5)) continue; const v = perto(n, ant); if (!v) { if (n.op > 0.5) q.diz('surge ' + n.s, `${H}, ${s2(t)}: "${n.s}" aparece de uma vez`); } else if (n.op > 0.5 && (Math.hypot(v.x - n.x, v.y - n.y) > 12 || n.op - v.op > 0.5)) q.diz('pula ' + n.s, `${H}, ${s2(t)}: "${n.s}" pula ${Math.hypot(v.x - n.x, v.y - n.y).toFixed(0)} px ou acende de uma vez`); }
           for (const v of ant) if (v.op > 0.5 && !perto(v, N)) q.diz('some ' + v.s, `${H}, ${s2(t)}: "${v.s}" some de uma vez`);
         }
         ant = N;
@@ -145,7 +145,7 @@ describe.each(CENAS)('%s', (_, C) => {
     for (const v of viagens((t) => le(H, t), L.dur)) {
       const d = `o ${v.s} que sai aos ${s2(v.t0)}`; if (atePar(le(H, Math.max(0, v.t0 - 0.05)), v.de, v.s) > 6) q.diz('de' + d, `${d} não sai de um ${v.s} escrito`); if (atePar(le(H, Math.min(L.dur, v.t1 + 0.1)), v.ate, v.s) > 6) q.diz('ate' + d, `${d} não chega a um ${v.s} escrito`);
       const maoEm = (t: number, [x, y]: [number, number]) => le(H, t).nomes.some((n) => !voa(n) && n.c.includes('f-mao') && n.s.includes(v.s) && x > n.x0 - 6 && x < n.x1 + 6 && Math.abs(n.y - y) < 6);
-      if (maoEm(Math.max(0, v.t0 - 0.05), v.de) && !maoEm(Math.min(L.dur, v.t1 + 0.1), v.ate)) q.diz('ordem' + d, `${d} vai da conta para o desenho: o número tem de aparecer primeiro no desenho (dono, 30/12)`);
+      /* o resultado volta da conta para o número do eixo, que já estava lá (dono, 30/12, Rodada 3) */ if (maoEm(Math.max(0, v.t0 - 0.05), v.de) && !maoEm(Math.min(L.dur, v.t1 + 0.1), v.ate) && atePar(le(H, Math.max(0, v.t0 - 0.05)), v.ate, v.s) > 6) q.diz('ordem' + d, `${d} vai da conta para o desenho: o número tem de aparecer primeiro no desenho (dono, 30/12)`);
       if (v.t1 - v.t0 < 0.7) q.diz('pressa' + d, `${d} anda em ${(v.t1 - v.t0).toFixed(2)} s: ninguém acompanha`);
     }
     expect(q.lista).toEqual([]);

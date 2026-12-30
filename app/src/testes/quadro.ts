@@ -158,7 +158,10 @@ export function viagens(q: (t: number) => Quadro, dur: number): Viagem[] {
   return o;
 }
 /** quanto um lugar dista do número igual mais perto que está escrito (parado) num quadro */
-export const atePar = (Q: Quadro, [x, y]: [number, number], s: string) => Math.min(Infinity, ...Q.nomes.filter((n) => !voa(n) && n.op > 0.9 && numerosDe(n.s).length > 0 && n.s.includes(s)).map((n) => Math.hypot(Math.max(n.x0 - x, 0, x - n.x1), y - n.y)));
+export const atePar = (Q: Quadro, [x, y]: [number, number], s: string) => {
+  const N = Q.nomes.filter((n) => !voa(n) && n.op > 0.9), junto = N.flatMap((n) => { const m = N.find((k) => k.s === '−' && Math.abs(k.y - n.y) < 1 && n.x0 - k.x1 > -4 && n.x0 - k.x1 < 5); return /^\d/.test(n.s) && m ? [{ ...n, s: '−' + n.s, x0: m.x0 }] : []; }); // o − e o 2 escritos juntos são um −2
+  return Math.min(Infinity, ...[...N, ...junto].filter((n) => numerosDe(n.s).length > 0 && n.s.includes(s)).map((n) => Math.hypot(Math.max(n.x0 - x, 0, x - n.x1), y - n.y)));
+};
 
 /* ---------- nada pula */
 const atePonto = (x: number, y: number, a: [number, number], b: [number, number]) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
