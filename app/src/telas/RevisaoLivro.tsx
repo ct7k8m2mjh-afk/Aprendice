@@ -8,7 +8,7 @@ import { agrupaPorCapitulo, alternaLido, type Capitulo, type TopicoGeral } from 
 import { textoFolha, type RegraFolha } from '../logica/folha';
 import {
   abreParada, abreTopico, achaParadas, achaTopicos, apagaMarca, chaveMarca, fichasVespera, levaVespera, marcaLida, marcaTrecho, paginaParada, paradaDaPagina, realca, refazConfira, respondeConfira, rotaLivro, rotaSumario,
-  lugarConfira, lugaresConfira, spreadsDaLicao, temLivro, tokens, topicoInicial, vistaDaLicao, type AchadoParada, type Spread, type VistaLicao,
+  lugarConfira, lugaresConfira, spreadsDaLicao, temLivro, tokens, tokensCertos, topicoInicial, vistaDaLicao, vocabularioDaLicao, vocabularioDosCapitulos, type AchadoParada, type Spread, type VistaLicao,
 } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
 import { Carregando, useTitulo } from '../ui/comum';
@@ -203,7 +203,9 @@ export function RevisaoLivroTela() {
   useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(null), aviso.botao ? 6500 : 2600); return () => clearTimeout(t); }, [aviso]);
 
   /* ---------- busca ---------- */
-  const toks = useMemo(() => tokens(q.trim()), [q]);
+  // a palavra que não existe no livro nem na lição aberta vira a mais parecida ("bascara" acha Bhaskara; 30/12/2026)
+  const vocs = useMemo(() => [vocabularioDosCapitulos(caps), ...(licao ? [vocabularioDaLicao(licao)] : [])], [caps, licao]);
+  const toks = useMemo(() => tokensCertos(tokens(q.trim()), vocs), [q, vocs]);
   const achTop = useMemo(() => achaTopicos(caps, toks), [caps, toks]);
   const achPar: AchadoParada[] = useMemo(() => (licao ? achaParadas(licao, toks) : []), [licao, toks]);
   const topsOrd = useMemo(() => [...achTop].sort((a, b) => b.peso - a.peso || a.ci - b.ci), [achTop]);

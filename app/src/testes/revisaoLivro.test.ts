@@ -12,8 +12,8 @@ import { join, resolve } from 'node:path';
 import {
   abreParada, abreTopico, achaParadas, achaTok, achaTopicos, apagaMarca, chaveFicha, chaveMarca, contaLidas, fichasVespera, levaVespera, marcaLida,
   marcaParada, marcaTrecho, mesclaLivro, normalizaLivro, palavrasInteiras, paradaDaPagina, PALPITE_MAX, proximaParada, realca, refazConfira,
-  respondeConfira, paginaParada, restauraLicao, rotaLivro, rotaSumario, spreadsDaLicao, temLivro, temProgresso, tokens, topicoInicial, totalMarcas,
-  trechosMarcados, validaLicao, vistaDaLicao, zeraLicao, type BlocoLicao, type Licao, type ProgressoLivro,
+  respondeConfira, paginaParada, restauraLicao, rotaLivro, rotaSumario, spreadsDaLicao, temLivro, temProgresso, tokens, tokensCertos, topicoInicial, totalMarcas,
+  trechosMarcados, validaLicao, vistaDaLicao, vocabularioDaLicao, vocabularioDosCapitulos, zeraLicao, type BlocoLicao, type Licao, type ProgressoLivro,
 } from '../logica/revisaoLivro';
 import { camposDaFolha, paragrafosDaFolha, textoFolha } from '../logica/folha';
 import { agrupaPorCapitulo, type RevisaoGeral } from '../logica/revisaoGeral';
@@ -111,6 +111,18 @@ describe('busca do livro: palavra inteira ou começo de palavra', () => {
     expect(ach.map((a) => a.b.id)).not.toContain('radiano');
     expect(achaParadas(M104, tokens('radiano')).map((a) => a.b.id)).toContain('radiano');
     expect(achaParadas(M104, [])).toEqual([]);
+  });
+  it('palavra escrita errada vale pela mais parecida do livro ou da lição aberta (30/12/2026: "bascara" não achava nada)', () => {
+    const vocs = [vocabularioDosCapitulos(caps), vocabularioDaLicao(M104)];
+    const certos = (q: string) => tokensCertos(tokens(q), vocs);
+    expect(achaTopicos(caps, tokens('bascara'))).toEqual([]);
+    expect(achaTopicos(caps, certos('bascara')).map((x) => x.t.id)).toContain('M04.2');
+    expect(certos('Teorema de Pitagoraz')).toEqual(['teorema', 'de', 'pitagoras']);
+    // só da lição: "pêndulo" não está em título nenhum
+    expect(achaParadas(M104, certos('pêmdulo')).map((a) => a.b.id)).toContain('arco');
+    // a que existe não muda, nem a que existe em outro lugar do site (busca do topo)
+    expect(certos('seno radiano 150')).toEqual(['seno', 'radiano', '150']);
+    expect(tokensCertos(['bascara'], vocs, () => true)).toEqual(['bascara']);
   });
   it('mostra o trecho onde a palavra está', () => {
     const a = achaParadas(M104, tokens('pêndulo'))[0];
