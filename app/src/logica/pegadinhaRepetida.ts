@@ -25,6 +25,8 @@ function cobertura(sai: Set<string>, fica: Set<string>): { parte: number; faltam
   return { parte: sai.size ? 1 - faltam / sai.size : 0, faltam };
 }
 
+const frases = (s: string) => s.trim().split(/[.!?;](?:\s+|$)/).filter(Boolean).length;
+
 /** Letras erradas que o texto da pegadinha cita ("alternativa E", "Marcar a E", "(D)"). */
 export function letrasCitadas(t: string, gab?: string): string[] {
   const s = new Set<string>();
@@ -41,6 +43,7 @@ export function erroEPegadinha(r: Pick<Resolucao, 'erradas' | 'armadilha'> | nul
   // sai o texto que o outro já conta; se os dois servem, fica o mais comprido
   const saiPeg = cobertura(P, E), saiErro = cobertura(E, P), ok = (c: { parte: number; faltam: number }) => c.parte > 0.8 && c.faltam <= 2;
   if (!ok(saiPeg) && !ok(saiErro)) return null;
-  if (ok(saiPeg) && ok(saiErro)) return peg.length > erro.length ? peg : erro;
-  return ok(saiPeg) ? erro : peg;
+  const fica = ok(saiPeg) && ok(saiErro) ? (peg.length > erro.length ? peg : erro) : ok(saiPeg) ? erro : peg;
+  // frase a mais no texto que sairia ("É só meia onda.") é uma explicação que se perderia: as palavras dela não têm peso na conta de cima
+  return frases(fica) < frases(fica === peg ? erro : peg) ? null : fica;
 }

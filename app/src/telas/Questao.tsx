@@ -200,7 +200,8 @@ export function QuestaoTela() {
       const k = e.key.toUpperCase();
       if (crono.pausado) { if (k === 'P') crono.alterna(); else if (e.key === 'Escape') volta(); return; }
       // as alternativas (role="radio") ficam de fora: com o foco numa delas, Enter confirma a marcada (revisão de 15/12/2026)
-      if (e.key === 'Enter' && alvo?.closest('button:not([role="radio"]), a, summary, [role="button"]')) return;
+      // e a aba já aberta também: quem abriu a Teoria com o mouse fica com o foco nela, e o Enter volta à Resolução (30/12/2026)
+      if (e.key === 'Enter' && alvo?.closest('button:not([role="radio"]):not([role="tab"][aria-selected="true"]), a, summary, [role="button"]')) return;
       const mapa: Record<string, Letra> = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
       const l0 = (['A', 'B', 'C', 'D', 'E'].includes(k) ? k : mapa[k]) as Letra | undefined;
       const l = l0 && q && (q.alts[l0] !== undefined || !Object.keys(q.alts).length) ? l0 : undefined;
@@ -221,7 +222,7 @@ export function QuestaoTela() {
         if (!revelado) { if (dupla && aba !== 'res' && emTexto) setAba('res'); else confirma(); }
         else if (Date.now() - reveladoEm.current > 900) {
           // com a Teoria ou a Fonte abertas ao lado, primeiro volta à resolução, que ainda pode ter partes por ver
-          if (dupla && aba !== 'res') setAba('res');
+          if (aba !== 'res') setAba('res');
           else if (avancaParte.current) avancaParte.current(); else vaiPara(prox);
         }
       }
@@ -355,7 +356,9 @@ export function QuestaoTela() {
           <button className="btn" onClick={crono.alterna}>Continuar <Icone nome="play" tam={16} /></button>
         </div>
       ) : (
-        <div className={'q-grade' + (altTexto ? ' em-texto' : '') + (altsLongas ? ' alts-longas' : '') + (revelado ? ' respondida' : '')}>
+        // clique duplo em "Confirmar" (30/12/2026): o segundo clique caía no botão que nasce no mesmo lugar e pulava a correção
+        <div onClickCapture={(ev) => { if (revelado && Date.now() - reveladoEm.current < 500) { ev.stopPropagation(); ev.preventDefault(); } }}
+          className={'q-grade' + (altTexto ? ' em-texto' : '') + (altsLongas ? ' alts-longas' : '') + (revelado ? ' respondida' : '')}>
           <article className="folha q-cartao">
             <EnunciadoQuestao m={m} q={q} fonteEmBaixo={altTexto} semPergunta={respNoPainel && perguntaAoLado}
               antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>}

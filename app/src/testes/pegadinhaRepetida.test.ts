@@ -31,6 +31,10 @@ describe('"Por que eu errei" e "A pegadinha" uma vez só quando contam o mesmo e
     const r = { erradas: { D: 'A característica da eutética é a fusão a temperatura constante; falar em ebulição com temperatura aumentando não descreve a eutética.' },
       armadilha: 'Trocar eutética com azeotrópica: eutética é fusão constante; azeotrópica é ebulição constante.' };
     expect(erroEPegadinha(r, 'B', 'D')).toBeNull();
+    // mat/Pbb68969f: a frase a mais é a explicação, e as palavras dela não têm peso na conta
+    const q = { erradas: { B: '64,8% sai de calcular "no máximo uma" vitória: nenhuma (0,216) + exatamente uma (3 × 0,4 × 0,36 = 0,432) = 0,648.' },
+      armadilha: 'Calcular "no máximo uma" vitória, nenhuma (0,216) + exatamente uma (0,432) = 0,648, leva a 64,8%, alternativa B. "Pelo menos uma" é 1 − P(nenhuma).' };
+    expect(erroEPegadinha(q, 'C', 'B')).toBeNull();
   });
   it('acha as letras citadas sem confundir conta e artigo', () => {
     expect(letrasCitadas('Marcar a alternativa D, aceitando a II.')).toEqual(['D']);
