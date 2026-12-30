@@ -65,6 +65,9 @@ Regras da entrega:
    própria sessão. A coordenação só é chamada para entrega, bloqueio ou pergunta que só o dono responde.
 2. **Antes de entregar, atualizar o ramo** com o `app-prototipo-completo` (rebase ou merge) e rodar
    `ferramentas/coordenacao/confere.sh`. A junção fica direta e o teste já vale para o que vai ao ar.
+   **Prova do borrão** (dono, 30/12/2026; `CLAUDE.md`, princípio 8): toda proposta ou entrega visual leva a imagem de
+   `node ferramentas/visual/borrao.cjs <endereço> <saida.png> <seletor>` e uma linha com as informações da tela em ordem de prioridade. Se
+   no borrão o que se destaca não é o primeiro da lista, refaz antes de mandar. A coordenação devolve sem olhar o resto.
 3. **Visual só com permissão:** Aprovo na página de aprovação, ou ordem direta do dono descrevendo aquela mudança, com a frase
    dele citada ("pode fazer" e "resolva" não contam). Sem isso, a entrega volta.
 4. **Um assunto por entrega.** Duas mudanças sem relação são duas entregas (uma pode ir ao ar sem esperar a outra).

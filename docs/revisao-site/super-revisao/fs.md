@@ -13,7 +13,7 @@ explicação — Peefb896f, P9b2d07a5, Pa8bd2834 —, 2 linha repetida); tratado
 
 Correção em massa (03/12): "A C diz" -> "A alternativa C diz" em 579 textos de 132 arquivos (441 questões).
 
-CONTINUAR DE (30/12, noite): FILOSOFIA e SOCIOLOGIA revisadas (`falta.py fs`: TERMINADO, 1470 no ar). Telas de L05–L08 varridas em 1280 e 1440, claro e escuro (307 questões, `fluxo-fs/varre.cjs`), sem defeito. Em curso: AUDITORIA das 587 de Filosofia já revisadas (`fluxo-fs/monta_aud.py` monta os lotes `fs-<sub>-audK` e `trabalho/aud-grupos.txt`; auditor → conf2 → `fecha.sh`); feito o que tiver commit "auditoria de L0x". Depois: citações (`citacoes.py fs todos`), letra solta ("a B erra" → "a alternativa B erra"), varredura de tela de tudo, tsc, vitest e resumo à coordenação.
+CONTINUAR DE: nada em aberto na sessão SR-9. Os itens que dependem da coordenação estão na seção "Fechamento (30/12)".
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Corrigidas | Achados (erro/falta/confuso) | Leigo de primeira | Crítico de tela |
@@ -24,6 +24,50 @@ CONTINUAR DE (30/12, noite): FILOSOFIA e SOCIOLOGIA revisadas (`falta.py fs`: TE
 | L01.4 | 2 | 7 | 0 | 2/2 | por módulo |
 | L01.5 | 5 | 19 | 0 | 4/5 (2ª ok) | por módulo |
 | L01.6 | 6 | 18 | 1 erro de conceito (P44390873: tarefa da ética chamada de sociologia) | 5/6 (2ª ok) | por módulo |
+| S01.1 | 38 | 68 correções | – | 29/38 | por varredura |
+| S01.2 | 35 | 82 correções | – | 28/35 | por varredura |
+| S01.3 | 15 | 22 correções | – | 11/15 | por varredura |
+| S01.4 | 10 | 15 correções | – | 9/10 | por varredura |
+| S01.5 | 45 | 88 correções | – | 35/45 | por varredura |
+| S01.6 | 47 | 126 correções | – | 39/47 | por varredura |
+| S01.7 | 12 | 29 correções | – | 12/12 | por varredura |
+| S02.1 | 8 | 16 correções | – | 8/8 | por varredura |
+| S02.2 | 8 | 19 correções | – | 4/8 | por varredura |
+| S02.3 | 3 | 13 correções | – | 3/3 | por varredura |
+| S02.4 | 6 | 8 correções | – | 4/6 | por varredura |
+| S03.1 | 69 | 184 correções | – | 57/69 | por varredura |
+| S03.2 | 5 | 12 correções | – | 5/5 | por varredura |
+| S03.3 | 6 | 23 correções | – | 4/6 | por varredura |
+| S03.4 | 14 | 29 correções | – | 13/14 | por varredura |
+| S03.5 | 51 | 127 correções | – | 41/51 | por varredura |
+| S03.6 | 12 | 26 correções | – | 8/12 | por varredura |
+| S04.1 | 18 | 40 correções | – | 14/18 | por varredura |
+| S04.2 | 16 | 46 correções | – | 14/16 | por varredura |
+| S04.3 | 89 | 224 correções | – | 76/89 | por varredura |
+| S04.4 | 61 | 128 correções | – | 56/61 | por varredura |
+| S04.5 | 6 | 13 correções | – | 4/6 | por varredura |
+| S04.6 | 13 | 26 correções | – | 11/13 | por varredura |
+| S05.1 | 21 | 31 correções | – | 15/21 | por varredura |
+| S05.2 | 30 | 47 correções | – | 23/30 | por varredura |
+| S05.3 | 20 | 52 correções | – | 17/20 | por varredura |
+| S05.4 | 22 | 51 correções | – | 18/22 | por varredura |
+| S05.5 | 9 | 17 correções | – | 7/9 | por varredura |
+| S05.6 | 22 | 48 correções | – | 16/22 | por varredura |
+| S06.1 | 17 | 29 correções | – | 11/17 | por varredura |
+| S06.2 | 2 | 8 correções | – | 2/2 | por varredura |
+| S06.4 | 14 | 45 correções | – | 13/14 | por varredura |
+| S06.5 | 10 | 23 correções | – | 9/10 | por varredura |
+| S06.6 | 4 | 9 correções | – | 3/4 | por varredura |
+| S07.1 | 13 | 30 correções | – | 8/13 | por varredura |
+| S07.2 | 14 | 44 correções | – | 12/14 | por varredura |
+| S07.3 | 9 | 38 correções | – | 7/9 | por varredura |
+| S07.4 | 14 | 66 correções | – | 11/14 | por varredura |
+| S07.5 | 16 | 56 correções | – | 14/16 | por varredura |
+| S08.1 | 27 | 123 correções | – | 25/27 | por varredura |
+| S08.2 | 8 | 28 correções | – | 6/8 | por varredura |
+| S08.3 | 17 | 79 correções | – | 14/17 | por varredura |
+| S08.4 | 5 | 22 correções | – | 5/5 | por varredura |
+| S08.5 | 10 | 56 correções | – | 6/10 | por varredura |
 
 ## Gabaritos para a coordenação (anular / errata)
 - Pf4b461c5 (UPE SSA3 2026 q37, S01.1): dois professores às cegas marcam A (endoculturação) contra o gabarito B (aculturação), certeza média; gabarito definitivo não localizado. Letra mantida; levar ao dono/anular?
@@ -119,3 +163,23 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
   às cegas nas duas; o professor tinha chegado à oficial nas duas. Mantidas.
 - Pce7a583a (UFPR 2020 q65, L05.2, oficial B): o auditor marcou D às cegas; o professor tinha marcado B com certeza alta. Mantida.
 - P14ca3b8e (Unitins 2022/1 q6, L06.5, oficial A): o auditor ficou entre C e A às cegas (afirmativa V ambígua); o professor marcou A. Mantida.
+
+## Fechamento (30/12)
+- `falta.py fs`: TERMINADO (1470 no ar, 0 sem revisão, 0 sem resolução, 0 à espera). Sociologia: 891 questões revisadas no fluxo novo,
+  727 com o aluno leigo aprovado de primeira. Filosofia: 587 questões auditadas de novo.
+- Anuladas nesta sessão: P5395e274, P0d5d34ee, P3bb3adc1, P045d8ef7, P06ec908f, P68367da8, P66cf9396, P87fad896 (motivos acima).
+- P9b2d07a5 (UEMG 2022 q32) entrou no ar com o gabarito do Aprendice.
+- Citações: 86 questões com aviso do `citacoes.py`, vistas uma a uma no print; 14 corrigidas, o resto é literal ou não é citação da prova.
+- Letra solta ("a B erra"): corrigida em toda a matéria, com conferência.
+- Telas: as 1470 questões abertas e respondidas errado em 1280 e 1440 px, claro e escuro. Um passo alto demais (P8495123d), dividido em dois.
+- Testes: tsc sem erro; vitest 2570 de 2570.
+- Limite: a rede da sessão bloqueia a maioria das páginas; os fatos conferidos na web foram vistos nos resumos da busca (anotado por fonte).
+
+### Para a coordenação
+1. Telas da revisão em slides e da barra da questão: 11 achados em `fs-tela-30-12/achados.json`, com o print de cada um (2 altos: S₀₈.1 à vista
+   em L07.4, slide 5; tabela que falta em S03.4, slide 5). Seis são de código e valem para o site todo.
+2. S01.7 tem 12 questões e está sem teoria, resumo, slides e frase de apresentação.
+3. Dados de prova: 145 defeitos de transcrição em `fs-achados.jsonl` (papel "dados"): lixo no fim da alternativa, hífen de quebra, texto colado.
+4. Conferir o ano de P3002827e (Unicamp 2025 ou 2026) e a primeira linha de Pcfa22e94 (UECE 2021.1).
+5. Procurar nas outras matérias: democracia tratada como forma justa em Aristóteles (P53ddcdf7; busca em todas: só esta) e "creio para compreender"
+   atribuído a Agostinho (é de Anselmo; Pccb5a950; busca em todas: só esta).

@@ -190,3 +190,47 @@ Já saem com a nota em 18 e 21 e os rótulos em 14, sem esperar a escala do cade
 ## Ordem e entrega
 1. `rev-desenho-mover-3`. 2. `rev-tamanhos-caderno`. 3. `rev-desenho-muro-2`. 4. `rev-desenho-caixa-2`. Cada uma vai à página assim que fica pronta, sem esperar as outras. Sem gerar imagem para o mover (não há objeto). O resto do teto da Rodada 2 continua valendo.
 Tire da página o que já tem resposta, menos as três últimas decisões (a página faz isso sozinha).
+
+---
+
+# Rodada 4: o que importa é maior (resposta de 30/12, 19h38, a `rev-tamanhos-caderno`)
+
+> "Eu falo as fontes nao o caderno inteiro! Voce deve organizar e entender quais infrmacoes tem prioridade deixando as com uma fonte maior que as outras para chamar mais atencao. Isso ja foi dito milhares de vez por mim e ate agora você nao aprendeu!"
+
+**O erro foi do pedido da coordenação, na Rodada 3:** falava em letra menor, e tudo diminuiu junto, até o caderno. Esqueça aquela tabela.
+
+**Como ler:** a tarefa não é tamanho, é **prioridade**. O aluno abre a página na véspera da prova e, em três segundos, o olho dele tem de cair no que ele precisa guardar. O resto está ali para quem quiser entender por quê, em letra pequena.
+
+## O que se vê hoje (medido em 30/12, no ar)
+Na M06.3 p. 2 há **15 tamanhos de letra**, e quase todos colados (36, 33, 30, 28,5, 25,5, 22, 21, 20, 18,5, 18…). Desfocando a página, sobram o título, o desenho e o botão "Continuar". A regra e a resposta somem.
+
+## A prioridade de cada bloco (os blocos das 75 folhas são sempre estes)
+| Nível | O que é | Bloco | Letra |
+|---|---|---|---|
+| **1. Guardar** | a regra ou a fórmula; a resposta do exemplo | `regra`, última conta do `exemplo` | a maior da página: 38 a 44 |
+| **2. Fazer** | as contas do exemplo; a pergunta; o erro que derruba | contas e pergunta do `exemplo`, a frase-chave do `cuidado` | 22 a 26 |
+| **3. Achar** | o título da página | `titulo` | 28 a 30: ele localiza, não ensina, e não pode vencer a regra |
+| **4. Entender** | explicação, passo a passo em palavras, blocos do lado | `ideia`, `porque`, `mais`, texto dos passos, resto do `cuidado` | 16 a 17 |
+| **5. Rótulo** | cabeçalho da tabela, nome dos eixos, botões de apoio | `cab`, rótulos, "Levar para a véspera" | 13 a 14 |
+
+- **Só estes cinco tamanhos na página**, cada um pelo menos 1,25 vez o de baixo. A diferença tem de se ver sem régua.
+- **Dentro da regra também há prioridade.** "sobe k (e f(x) − k desce k)": o que se guarda é **sobe**; o parêntese é apoio. "Uma dobra, a outra cai pela metade. Vire uma das razões": o que se guarda é **vire uma razão**. Marque no dado da folha qual é a palavra forte, em vez de adivinhar no estilo.
+- **O caderno não muda:** mesma moldura, mesma largura, mesma altura, em todas as janelas. Quem muda são as letras.
+- **Como num caderno de verdade:** a letra comum ocupa uma linha da pauta; o que é importante ocupa duas. Com a pauta em 24 ou 25, o texto de 16 a 17 fica junto (ele já aprovou essa proporção) e a regra de 40 cabe em duas linhas, sem quebrar o alinhamento. Teste também com a pauta de 30, se ficar melhor.
+- **O espaço que o texto de apoio libera é da regra, da resposta e do desenho.** Não sobra buraco e não entra texto novo.
+- O botão "Continuar" fica menor e mais calmo que a regra: hoje ele vence a página inteira.
+
+## Amostra: três páginas, uma proposta só (`rev-prioridade-caderno`)
+Ele pediu que nós decidamos ("Voce deve organizar e entender quais infrmacoes tem prioridade"): **não leve opções**, leve uma versão bem decidida, com o antes.
+1. **M06.3 p. 2, Propriedades do logaritmo.** Guardar: as três igualdades. Resposta: 1,08.
+2. **M05.3 p. 3, Mover e virar o gráfico.** Guardar: fora do parêntese, sobe ou desce; dentro, vai para o lado contrário. Resposta: (−3, −2).
+3. **M02.2 p. 1, Regra de três.** Guardar: inversa, vire uma razão. Resposta: 15 dias.
+Telas: as três páginas em 1440 claro, uma no escuro, uma em janela de notebook. Título: "O que importa ficou maior". Texto: uma frase.
+
+## Prova, antes de mandar (sem ela, a coordenação devolve)
+1. `node ferramentas/visual/borrao.cjs <endereço> <saida.png> ".fo-mesa"`: no lado desfocado, a primeira coisa que o olho acha é a regra; a segunda, a resposta. Cinco tamanhos, todos se distinguem.
+2. **Três segundos:** um agente de fora vê a página reduzida a um quarto, uma vez só, e responde "o que tenho de guardar?". Se responder outra coisa, refaça.
+3. A moldura do caderno mede o mesmo que no ar, em 1280, 1366 e 1440.
+4. Nada cortado e nada abaixo de 13 px, claro e escuro.
+
+Depois do Aprovo, as outras 72 folhas recebem a palavra forte marcada uma a uma, com conferente: isso é com a coordenação.
