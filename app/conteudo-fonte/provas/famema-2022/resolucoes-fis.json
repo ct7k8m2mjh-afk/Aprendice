@@ -515,34 +515,34 @@
    "pista": "Dê nome aos pontos: esquerda, topo, centro e direita. Veja quais deles estão ligados só por fio.",
    "passos": [
     {
-     "faz": "Junte os pontos ligados por fio",
-     "conta": "esquerda = topo → nó X | centro: O | direita: Y",
-     "porque": "O arco entre a esquerda e o topo não tem resistor; os dois pontos estão no mesmo potencial.",
+     "faz": "Junte os pontos ligados só por fio",
+     "conta": "esquerda = topo = X | centro = O | direita = Y",
+     "porque": "O arco entre a esquerda e o topo não tem resistor: os dois são o mesmo ponto do circuito.",
      "tipo": "localizar"
     },
     {
-     "faz": "Some os ramos entre X e O",
-     "conta": "6 Ω (vertical) ∥ 3 Ω → (6 · 3)/(6 + 3) = 2 Ω",
-     "porque": "O 6 Ω vertical liga o topo ao centro, e o 3 Ω liga a esquerda ao centro: ambos vão de X a O.",
+     "faz": "Junte os resistores entre X e O",
+     "conta": "R_XO = (6 × 3)/(6 + 3) = 18/9 = 2 Ω",
+     "porque": "O 6 Ω vertical vai do topo ao centro, e o 3 Ω vai da esquerda ao centro: os dois ligam X a O (paralelo). Para dois em paralelo, produto dividido pela soma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some com o 4 Ω",
-     "conta": "2 Ω + 4 Ω → 6 Ω",
-     "porque": "De O até a direita Y só há o 4 Ω, em série com o bloco de 2 Ω.",
+     "faz": "Some o 4 Ω",
+     "conta": "R_centro = 2 + 4 = 6 Ω",
+     "porque": "De O até Y há só o 4 Ω, em série com o conjunto anterior: as resistências somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Junte com o 6 Ω de baixo",
-     "conta": "6 Ω ∥ 6 Ω → (6 · 6)/(6 + 6) = 3 Ω",
-     "porque": "O 6 Ω do arco de baixo também vai de X a Y, em paralelo com o caminho pelo centro.",
+     "faz": "Junte o 6 Ω de baixo",
+     "conta": "R_eq = 6/2 = 3 Ω",
+     "porque": "O arco de baixo também vai de X a Y. São dois caminhos de 6 Ω em paralelo: dois iguais valem a metade.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a corrente no amperímetro",
-     "conta": "i = 9/3 → i = 3 A",
-     "porque": "O gerador ideal aplica 9 V entre X e Y; o amperímetro, em série com ele, mede a corrente total.",
-     "tipo": "concluir"
+     "conta": "i = U/R_eq → i = 9/3 = 3 A",
+     "porque": "Lei de Ohm. O gerador mantém 9 V entre X e Y. O amperímetro, em série com ele, mede a corrente total; pelo voltímetro ideal não passa corrente. É a alternativa B.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa B — 3 A.",
@@ -550,10 +550,10 @@
    "erradas": {
     "A": "2 A não confere: exigiria Req = 9/2 = 4,5 Ω; os dois ramos de 6 Ω em paralelo dão 3 Ω.",
     "C": "4 A não confere: exigiria Req = 9/4 = 2,25 Ω; cada ramo leva 1,5 A e a soma é 3 A.",
-    "D": "6 A sai de deixar o 4 Ω de fora: 6 ∥ 3 = 2 Ω e 2 ∥ 6 = 1,5 Ω; 9/1,5 = 6 A. Mas o 4 Ω está em série no caminho pelo centro.",
-    "E": "9 A não confere: exigiria Req = 1 Ω, menor que a do bloco 6 ∥ 3 sozinho somado ao 4 Ω."
+    "D": "Sai de deixar o 4 Ω de fora: o par 6 Ω e 3 Ω vale 2 Ω, e 2 Ω em paralelo com 6 Ω dá 12/8 = 1,5 Ω; 9/1,5 = 6 A. Mas o 4 Ω está em série no caminho pelo centro.",
+    "E": "9 A não confere: exigiria resistência total de 9/9 = 1 Ω. Os dois caminhos entre X e Y têm 6 Ω cada, e juntos valem 3 Ω."
    },
-   "armadilha": "Não perceber que o arco de cima à esquerda é só fio, o que põe o 6 Ω vertical em paralelo com o 3 Ω.",
+   "armadilha": "Esquecer o 4 Ω, que está em série no caminho pelo centro, leva à D (6 A). Com ele, cada caminho entre X e Y tem 6 Ω.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente no amperímetro com a chave fechada.",
@@ -569,19 +569,15 @@
   ],
   "quadro": [
    {
-    "linha": "esquerda = topo = X",
-    "nota": "fio sem resistor"
+    "linha": "R_XO = (6 × 3)/(6 + 3) = 18/9 = 2 Ω",
+    "nota": "entre X e o centro"
    },
    {
-    "linha": "6 ∥ 3 = (6 · 3)/(6 + 3) = 2 Ω",
-    "nota": "ramos de X ao centro"
+    "linha": "R_centro = 2 + 4 = 6 Ω",
+    "nota": "caminho pelo centro"
    },
    {
-    "linha": "2 + 4 = 6 Ω",
-    "nota": "série com o 4 Ω"
-   },
-   {
-    "linha": "6 ∥ 6 = 3 Ω",
+    "linha": "R_eq = 6/2 = 3 Ω",
     "nota": "com o 6 Ω de baixo"
    },
    {
@@ -599,6 +595,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

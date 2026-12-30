@@ -1004,43 +1004,37 @@
    "passos": [
     {
      "faz": "Calcule a tensão no resistor R",
-     "conta": "U_R = R · i → U_R = 50 · 0,02 → U_R = 1 V",
-     "porque": "O LED e R estão em série, então os 20 mA do LED passam também por R.",
+     "conta": "U_R = R × i → U_R = 50 × 0,02 → U_R = 1 V",
+     "porque": "Lei de Ohm. O LED e R estão em série: os 20 mA do LED passam também por R. 20 mA = 0,02 A, porque 1 A tem 1000 mA.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a tensão do ramo",
-     "conta": "U_ramo = 2 V + 1 V = 3 V",
-     "porque": "Em série, as tensões do LED e do resistor se somam; o cursor precisa entregar 3 V ao ramo.",
+     "conta": "U_ramo = U_LED + U_R → U_ramo = 2 + 1 = 3 V",
+     "porque": "Em série as tensões somam. O cursor (a seta) precisa entregar 3 V ao ramo do LED com R.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a fração de r que dá 3 V",
-     "conta": "3/6 = 1/2 → o cursor fica na metade de r",
-     "porque": "As marcas dividem r em quatro partes iguais; como r << R, a tensão de cada trecho é proporcional ao comprimento, e metade de 6 V é 3 V.",
+     "conta": "U_ramo/U_fonte = 3/6 = 1/2",
+     "porque": "A fonte de 6 V está ligada nas duas pontas de r. Como r é muito menor que R, o ramo do LED quase não altera r, e a tensão de cada trecho é proporcional ao comprimento dele.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia a posição do cursor em cada desenho",
-     "conta": "A: 1/4 → 1,5 V | B: 1/2 → 3 V | C: 3/4 → 4,5 V | D: r inteira → 6 V",
-     "porque": "Conte, a partir da ponta direita (onde está R), quantos quartos de r ficam entre essa ponta e a seta.",
+     "conta": "A: 6 × (1/4) = 1,5 V | B: 6 × (1/2) = 3 V | C: 6 × (3/4) = 4,5 V | D: 6 V",
+     "porque": "As marcas dividem r em quatro partes iguais. Conte quantas ficam entre a seta e a ponta direita, onde o ramo está ligado. Só B dá os 3 V: alternativa B.",
      "tipo": "localizar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "cursor na marca do meio → 3 V → alternativa B",
-     "porque": "Só em B o ramo recebe os 3 V que fazem passar 20 mA com 2 V no LED.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — o cursor na marca do meio da resistência r, entregando 3 V ao ramo do LED com o resistor.",
    "checagem": "Volte com a tensão de B: 3 V no ramo, 2 V ficam no LED, sobra 1 V em R, e i = 1/50 = 0,02 A = 20 mA, exatamente a corrente de brilho ideal. A polaridade também confere: o polo positivo (placa maior) está à direita, e a corrente desce por R e atravessa o LED no sentido do triângulo.",
    "erradas": {
-    "A": "Cursor a um quarto de r: 6 × 1/4 = 1,5 V no ramo, menos que os 2 V que o LED sozinho precisa; o LED fica abaixo do brilho ideal.",
-    "C": "Cursor a três quartos de r: 6 × 3/4 = 4,5 V; sobram 2,5 V em R e a corrente seria 2,5/50 = 50 mA, acima dos 20 mA.",
-    "D": "Cursor na ponta: o ramo recebe os 6 V inteiros; com 2 V no LED, sobram 4 V em R e i = 4/50 = 80 mA, quatro vezes o ideal."
+    "A": "Quem marca A procura uma tensão perto dos 2 V do LED e esquece R. Com a seta a um quarto de r, o ramo recebe 6 × (1/4) = 1,5 V, e ele precisa de 2 + 1 = 3 V.",
+    "C": "Não confere: a três quartos de r, o ramo recebe 6 × (3/4) = 4,5 V. Sobram 2,5 V em R, e a corrente seria 2,5/50 = 0,05 A = 50 mA, acima dos 20 mA.",
+    "D": "Quem marca D dá ao ramo os 6 V inteiros da fonte. Com 2 V no LED, sobram 4 V em R e a corrente seria 4/50 = 0,08 A = 80 mA, quatro vezes a ideal."
    },
-   "armadilha": "Quem põe só os 2 V do LED esquece a queda de 1 V no resistor R em série e procura o cursor no lugar errado.",
+   "armadilha": "Contar só os 2 V do LED leva à A, a mais próxima (1,5 V no ramo). O resistor R, em série, fica com mais 1 V: o ramo precisa de 3 V.",
    "alerta": "",
    "essencial": {
     "pede": "A posição do cursor do divisor que acende o LED com 2 V e 20 mA.",
@@ -1056,20 +1050,20 @@
   ],
   "quadro": [
    {
-    "linha": "U_R = 50 · 0,02 = 1 V",
-    "nota": "tensão no resistor em série"
+    "linha": "U_R = 1 V",
+    "nota": "resistor em série"
    },
    {
     "linha": "U_ramo = 2 + 1 = 3 V",
-    "nota": "LED + resistor"
+    "nota": "LED e resistor"
    },
    {
-    "linha": "3/6 = 1/2",
-    "nota": "fração dos 6 V que o ramo pede"
+    "linha": "U_ramo/U_fonte = 3/6 = 1/2",
+    "nota": "metade de r"
    },
    {
-    "linha": "cursor na metade de r → B",
-    "nota": "r << R: divisão proporcional"
+    "linha": "B: 6 × (1/2) = 3 V",
+    "nota": "marca do meio"
    }
   ],
   "visual": null,
@@ -1095,7 +1089,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd7d43de1": {
   "n": "59",

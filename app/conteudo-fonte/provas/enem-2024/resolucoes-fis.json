@@ -1468,34 +1468,28 @@
    "pista": "Antes de qualquer conta, veja em que circuitos os LEDs apontam no sentido em que a corrente realmente passa.",
    "passos": [
     {
-     "faz": "Descarte os LEDs invertidos e a série",
-     "conta": "C e E: LEDs contra a corrente → apagados | D: 3,0 V + 3,0 V = 6,0 V > 4,5 V → apagados",
-     "porque": "A corrente sai do + e desce pelos ramos; um LED virado para cima não conduz. Em D, os dois LEDs em série precisariam de 6,0 V, e a bateria só tem 4,5 V.",
+     "faz": "Descarte LEDs invertidos e a série",
+     "conta": "D: 3,0 + 3,0 = 6,0 V",
+     "porque": "A corrente sai do polo + e desce pelos ramos. Em C e E, os LEDs apontam contra ela e não conduzem. Em D, os dois LEDs em série pedem 6,0 V, mais que os 4,5 V da bateria.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ache a tensão no resistor de cada ramo de B",
-     "conta": "U(R) = 4,5 V − 3,0 V → U(R) = 1,5 V",
-     "porque": "Em B cada ramo tem um resistor e um LED em série ligados direto na bateria; o LED fica com 3,0 V e o resistor com a sobra.",
+     "conta": "U_R = U_bateria − U_LED → U_R = 4,5 − 3,0 = 1,5 V",
+     "porque": "Em B, cada ramo tem um resistor e um LED em série, ligados direto na bateria. As tensões dos dois somam 4,5 V, e o LED aceso fica com 3,0 V.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a corrente de cada ramo",
-     "conta": "i = 1,5 V/1500 Ω → i = 0,001 A = 1,0 mA",
-     "porque": "Resistor e LED estão em série, então a corrente do resistor é a mesma que passa no LED.",
+     "conta": "i = U_R/R → i = 1,5/1500 = 0,001 A = 1,0 mA",
+     "porque": "Lei de Ohm no resistor, de 1,5 kΩ = 1500 Ω. Em série, a corrente do LED é a mesma do resistor: exatamente I_máx.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com o circuito A",
-     "conta": "A: i(total) = 1,5 V/1500 Ω = 1,0 mA → i(cada LED) = 1,0/2 = 0,5 mA",
-     "porque": "Em A os dois LEDs dividem a corrente de um único resistor; cada um fica com metade de Imáx.",
+     "conta": "i_LED = 1,0/2 = 0,5 mA",
+     "porque": "Em A há um só resistor, também com 1,5 V: passa 1,0 mA, que se divide entre os dois LEDs. Cada um fica com metade de I_máx. Resta B: alternativa B.",
      "tipo": "comparar"
-    },
-    {
-     "faz": "Escolha o circuito",
-     "conta": "B: dois ramos, cada um com 1,0 mA = Imáx",
-     "porque": "Só em B os dois LEDs acendem e cada um recebe exatamente a corrente máxima.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — dois ramos em paralelo com a bateria, cada um com um resistor de 1,5 kΩ em série com um LED no sentido da corrente.",
@@ -1522,20 +1516,12 @@
   ],
   "quadro": [
    {
-    "linha": "U(R) = 4,5 − 3,0",
-    "nota": "a sobra da bateria fica no resistor"
+    "linha": "U_R = 4,5 − 3,0 = 1,5 V",
+    "nota": "resistor de cada ramo"
    },
    {
-    "linha": "U(R) = 1,5 V",
-    "nota": "tensão em cada resistor de B"
-   },
-   {
-    "linha": "i = 1,5/1500",
-    "nota": "lei de Ohm no resistor"
-   },
-   {
-    "linha": "i = 0,001 A = 1,0 mA",
-    "nota": "igual a Imáx em cada LED"
+    "linha": "i = 1,5/1500 = 0,001 A = 1,0 mA",
+    "nota": "igual a I_máx"
    }
   ],
   "visual": null,
@@ -1548,7 +1534,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P25d4f7a8": {
   "n": "132",
@@ -1585,36 +1574,36 @@
    "passos": [
     {
      "faz": "Calcule a corrente nominal das lâmpadas",
-     "conta": "L1: 9/6 = 1,5 A | L2: 18/12 = 1,5 A",
-     "porque": "Correntes iguais: em série elas funcionam juntas nas especificações, sem corrente desviada pelo amperímetro.",
+     "conta": "i = P/U | i₁ = 9/6 = 1,5 A | i₂ = 18/12 = 1,5 A",
+     "porque": "P = U × i dá a potência elétrica; os valores são do enunciado. As correntes são iguais: em série, as duas funcionam certo se nenhuma corrente passar pelo amperímetro.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache a fração de tensão de L1",
-     "conta": "6/(6 + 12) → 6/18 = 1/3",
-     "porque": "Do lado de Q, L1 precisa de 6 V dos 18 V da bateria.",
+     "faz": "Ache a fração de tensão de L₁",
+     "conta": "V_QR = 6 + 12 = 18 V | 6/18 = 1/3",
+     "porque": "Em série as tensões somam. L₁ está do lado de Q e precisa de 6 V: um terço do total.",
      "tipo": "calcular"
     },
     {
      "faz": "Leve a fração para o fio",
-     "conta": "1/3 × 48 cm → 16 cm",
-     "porque": "No fio uniforme, um terço da tensão cai em um terço do comprimento, medido a partir de Q, do lado de L1.",
+     "conta": "d = (1/3) × 48 = 16 cm",
+     "porque": "Não passa corrente pelo amperímetro quando S e P têm o mesmo potencial. Então o trecho de Q até S também precisa ter um terço da tensão; no fio uniforme, isso é um terço do comprimento.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o ponto",
-     "conta": "cada segmento: 48/6 = 8 cm → 16 cm = 2 segmentos → ponto B",
-     "porque": "A, B, C, D e E ficam a 8, 16, 24, 32 e 40 cm de Q; 16 cm é o ponto B.",
-     "tipo": "concluir"
+     "conta": "48/6 = 8 cm | 16/8 = 2 segmentos",
+     "porque": "São seis segmentos iguais, de 8 cm. A partir de Q, dois segmentos levam ao ponto B: alternativa B.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa B — no ponto B.",
    "checagem": "Pelas resistências: R1 = 6²/9 = 4 Ω e R2 = 12²/18 = 8 Ω, razão 1 : 2. O fio tem de ser dividido na mesma razão: 16 cm : 32 cm, que é o ponto B.",
    "erradas": {
-    "A": "No ponto A (8 cm, um sexto do fio), L1 ficaria com 18/6 = 3 V e L2 com 15 V: L1 fraca e L2 acima da especificação.",
+    "A": "Quem marca A conta um segmento só. O ponto A está a 8 cm de Q, um sexto do fio, que corresponde a 18/6 = 3 V. L₁ precisa de 6 V, um terço: são dois segmentos.",
     "C": "Sai de dividir a tensão ao meio, como se as lâmpadas fossem iguais: 9 V em cada. L1 é de 6 V e L2 de 12 V.",
     "D": "Sai de inverter as lâmpadas: o ponto D (32 cm, dois terços) dá 12 V do lado de Q, onde está L1, que é de 6 V.",
-    "E": "No ponto E (40 cm, cinco sextos), L1 ficaria com 15 V e L2 com 3 V: L1 muito acima de 6 V."
+    "E": "Não confere: o ponto E está a 40 cm de Q, cinco sextos do fio, que correspondem a 15 V. L₁, desse lado, precisa de só 6 V, um terço: 16 cm."
    },
    "armadilha": "A tensão é medida a partir de Q, do lado de L1: quem a mede do lado de L2 inverte e cai no ponto D.",
    "alerta": "",
@@ -1632,24 +1621,28 @@
   ],
   "quadro": [
    {
-    "linha": "i1 = 9/6 = 1,5 A; i2 = 18/12 = 1,5 A",
-    "nota": "correntes iguais"
+    "linha": "i₁ = 9/6 = 1,5 A",
+    "nota": "L₁"
    },
    {
-    "linha": "U(QR) = 6 + 12 = 18 V",
-    "nota": "série nas especificações"
+    "linha": "i₂ = 18/12 = 1,5 A",
+    "nota": "L₂, igual"
+   },
+   {
+    "linha": "V_QR = 6 + 12 = 18 V",
+    "nota": "série"
    },
    {
     "linha": "6/18 = 1/3",
-    "nota": "fração de L1"
+    "nota": "fração de L₁"
    },
    {
-    "linha": "1/3 × 48 = 16 cm",
-    "nota": "mesma fração do fio"
+    "linha": "d = (1/3) × 48 = 16 cm",
+    "nota": "a partir de Q"
    },
    {
-    "linha": "16/8 = 2 segmentos → B",
-    "nota": "ponto a 16 cm de Q"
+    "linha": "16/8 = 2 segmentos",
+    "nota": "ponto B"
    }
   ],
   "visual": null,
@@ -1662,6 +1655,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -603,8 +603,8 @@
    "passos": [
     {
      "faz": "Leia o circuito",
-     "conta": "bateria → A → (B ∥ C) → bateria",
-     "porque": "B e C ligam nos mesmos dois pontos: paralelo; A fica sozinho no caminho da corrente toda.",
+     "conta": "A em série com o par B e C",
+     "porque": "B e C ligam os mesmos dois pontos: estão em paralelo. A fica sozinho no caminho por onde passa a corrente toda.",
      "tipo": "localizar"
     },
     {
@@ -615,15 +615,15 @@
     },
     {
      "faz": "Escreva as tensões",
-     "conta": "V_A = R × I | V_B = R × I/2",
-     "porque": "Mesma resistência; a tensão segue a corrente.",
+     "conta": "V_A = R × I | V_B = (R × I)/2",
+     "porque": "É a lei de Ohm, U = R × i. A resistência R é a mesma nos dois, porque os resistores são idênticos; só a corrente muda.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a razão",
-     "conta": "V_A/V_B = (R × I)/(R × I/2) → V_A/V_B = 2",
-     "porque": "R e I se cancelam; sobra 1/(1/2) = 2.",
-     "tipo": "concluir"
+     "conta": "V_A/V_B = (R × I)/((R × I)/2) → V_A/V_B = 2",
+     "porque": "R e I aparecem em cima e embaixo e cancelam; sobra 1 dividido por 1/2, que é 2. É a alternativa A.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa A — 2.",
@@ -633,7 +633,7 @@
     "C": "Sai de calcular a fração da tensão total que fica em A: V_A/V = 2/3, em vez de comparar A com B.",
     "D": "Sai de inverter a razão: V_B/V_A = 1/2. A, por onde passa toda a corrente, tem a tensão maior."
    },
-   "armadilha": "Inverter a razão ou comparar com a tensão total: A leva a corrente toda, então sua tensão é o dobro da de B.",
+   "armadilha": "Inverter a razão leva à D (1/2). A pergunta é V_A sobre V_B, e A, que leva a corrente toda, tem o dobro da tensão de B.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre as tensões em A e em B, com B e C iguais em paralelo e A em série.",
@@ -649,20 +649,16 @@
   ],
   "quadro": [
    {
-    "linha": "i_A = I | i_B = I/2",
+    "linha": "i_B = I/2",
     "nota": "a corrente se divide entre B e C"
    },
    {
-    "linha": "V_A = RI | V_B = RI/2",
-    "nota": "U = R × i"
-   },
-   {
-    "linha": "V_A/V_B = (RI)/(RI/2)",
-    "nota": "monta a razão"
+    "linha": "V_B = (R × I)/2",
+    "nota": "lei de Ohm em B"
    },
    {
     "linha": "V_A/V_B = 2",
-    "nota": "R e I se cancelam"
+    "nota": "R e I cancelam"
    }
   ],
   "visual": null,
@@ -677,6 +673,7 @@
    "lote": "fis-0064"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  }

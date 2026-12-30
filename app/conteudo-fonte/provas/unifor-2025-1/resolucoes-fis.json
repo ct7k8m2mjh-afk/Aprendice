@@ -604,26 +604,26 @@
     },
     {
      "faz": "Calcule o potencial de C e de D",
-     "conta": "V_C = V_D = U/2 → ΔV_CD = 0 → i_CD = 0/R = 0",
-     "porque": "Cada um divide a ddp U entre dois resistores iguais, ficando no meio do caminho. Sem diferença de potencial, não há corrente.",
+     "conta": "V_C = U/2 | V_D = U/2",
+     "porque": "Tome B em 0 V e A em U. De A até B passando por C há dois resistores iguais, e a tensão se divide ao meio; passando por D é igual.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "i entre C e D = zero",
-     "porque": "É a alternativa C.",
-     "tipo": "concluir"
+     "faz": "Calcule a corrente entre C e D",
+     "conta": "i_CD = (V_C − V_D)/R → i_CD = (U/2 − U/2)/R → i_CD = 0",
+     "porque": "Lei de Ohm: a corrente é a diferença de potencial dividida por R. Sem diferença, não passa corrente. É a alternativa C.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa C — a corrente no resistor entre C e D é zero.",
    "checagem": "Pela ponte de Wheatstone: A–C, C–B, A–D e D–B formam uma ponte com os quatro braços iguais, R · R = R · R, então a ponte está equilibrada e o resistor do meio, C–D, não conduz.",
    "erradas": {
-    "A": "U/2R é a corrente no resistor entre A e C (ou entre C e B): ΔV = U/2 sobre R. Não é a corrente no resistor C–D.",
+    "A": "É a corrente no resistor entre A e C (ou entre C e B): ele tem tensão U/2, e (U/2)/R = U/(2R). Entre C e D não há diferença de potencial.",
     "B": "3U/R não confere: a corrente total que entra em A é i = U/(R/2) = 2U/R, e nenhum resistor pode levar mais que a corrente total.",
-    "D": "Sai de ler o cruzamento do meio como um nó: aí C ficaria ligado a B, D teria potencial U/3 e a corrente em C–D seria (U/3)/R = U/3R. Sem o ponto de ligação, não é nó.",
+    "D": "Sai de ler o cruzamento do meio como ligação: aí C ficaria ligado a B, D teria potencial U/3 e a corrente em C–D seria (U/3)/R = U/(3R). Sem o ponto, os fios não se ligam.",
     "E": "2U/R é a corrente total i que entra por A (resistência equivalente R/2), não a corrente no resistor C–D."
    },
-   "armadilha": "Ler o cruzamento de fios sem ponto como ligação: sem o ponto, o fio só passa por cima, e o circuito vira o de seis resistores iguais ligando A, B, C e D.",
+   "armadilha": "Ler o cruzamento do meio como ligação leva à D (U/3R). Sem ponto, o fio de D até B só passa por cima do fio que vai de C até A.",
    "alerta": "A figura não marca com ponto nenhum dos encontros de fio. Pela convenção dos esquemas elétricos, encontro em T é ligação e cruzamento sem ponto não é: é essa leitura que dá o gabarito oficial, zero.",
    "essencial": {
     "pede": "A corrente no resistor que liga C e D quando a ddp U é aplicada entre A e B.",
@@ -639,20 +639,20 @@
   ],
   "quadro": [
    {
-    "linha": "C: R até A e R até B",
-    "nota": "mesma posição de D"
+    "linha": "V_C = U/2",
+    "nota": "A–C e C–B iguais"
    },
    {
-    "linha": "V_C = V_D = U/2",
-    "nota": "cada um no meio de dois R iguais"
+    "linha": "V_D = U/2",
+    "nota": "A–D e D–B iguais"
    },
    {
-    "linha": "ΔV_CD = U/2 − U/2 = 0",
-    "nota": "nenhuma diferença de potencial"
+    "linha": "i_CD = (U/2 − U/2)/R",
+    "nota": "lei de Ohm"
    },
    {
-    "linha": "i_CD = 0/R = 0",
-    "nota": "sem ddp, sem corrente"
+    "linha": "i_CD = 0",
+    "nota": "sem corrente"
    }
   ],
   "visual": null,
@@ -670,6 +670,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -543,27 +543,33 @@
    "passos": [
     {
      "faz": "Identifique os nós",
-     "conta": "nó A: gerador, 20 Ω, 80 Ω | nó B: 20 Ω, 60 Ω, 30 Ω | nó da direita: gerador, 80 Ω, 30 Ω, 60 Ω",
-     "porque": "Os fios sem resistor juntam pontos que parecem distantes no desenho. O 80 Ω liga A ao fio da direita, os mesmos pontos do gerador.",
+     "conta": "nó A: gerador, 20 Ω, 80 Ω | nó B: 20 Ω, 60 Ω, 30 Ω | nó C (fio da direita): gerador, 80 Ω, 30 Ω, 60 Ω",
+     "porque": "Fio sem resistor é um ponto só do circuito, chamado nó. O 80 Ω liga A a C, os mesmos nós do gerador: recebe 60 V sozinho e não muda o resto.",
      "tipo": "localizar"
     },
     {
-     "faz": "Reduza o paralelo",
-     "conta": "R = (60 × 30)/(60 + 30) → R = 1800/90 → R = 20 Ω",
-     "porque": "O 60 Ω e o 30 Ω ligam os mesmos dois nós (B e o fio da direita): estão em paralelo.",
+     "faz": "Junte o 60 Ω e o 30 Ω",
+     "conta": "R_eq = (R₁ × R₂)/(R₁ + R₂) → R_eq = (60 × 30)/(60 + 30) → R_eq = 1800/90 = 20 Ω",
+     "porque": "Os dois ligam B a C: estão em paralelo. Para dois resistores em paralelo, vale o produto dividido pela soma.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some o ramo de A até C",
+     "conta": "R_ramo = 20 + 20 = 40 Ω",
+     "porque": "A corrente passa pelo 20 Ω, de A até B, e depois pelo paralelo, de B até C: estão em série, e as resistências somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a corrente do ramo",
-     "conta": "R ramo = 20 + 20 = 40 Ω → i = 60/40 → i = 1,5 A",
-     "porque": "O 20 Ω entre A e B fica em série com o paralelo, e esse ramo recebe os 60 V do gerador. O 80 Ω, em paralelo direto com o gerador, não muda esse valor.",
+     "conta": "i = U/R_ramo → i = 60/40 = 1,5 A",
+     "porque": "Lei de Ohm. O ramo liga A a C, os polos do gerador: recebe os 60 V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule U entre A e B",
-     "conta": "U AB = 20 × 1,5 → U AB = 30 V",
-     "porque": "Entre A e B está só o resistor de 20 Ω, percorrido por 1,5 A: alternativa A.",
-     "tipo": "concluir"
+     "faz": "Calcule a tensão entre A e B",
+     "conta": "U_AB = R × i → U_AB = 20 × 1,5 = 30 V",
+     "porque": "Entre A e B está só o resistor de 20 Ω, com 1,5 A. É a alternativa A.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa A — 30 V.",
@@ -574,7 +580,7 @@
     "D": "50 V não confere: sobrariam 10 V para o paralelo equivalente de 20 Ω, com 0,5 A, enquanto o 20 Ω teria 2,5 A; em série as correntes teriam de ser iguais.",
     "E": "40 V não confere: o 20 Ω teria 2 A e o paralelo equivalente de 20 Ω só 20 V, com 1 A; num ramo em série a corrente teria de ser a mesma."
    },
-   "armadilha": "Ler o 80 Ω como parte do caminho entre A e B: ele está ligado direto aos polos do gerador e não interfere no ramo de A até B.",
+   "armadilha": "Somar o 80 Ω em série com o ramo leva à B (10 V). Ele está ligado direto nos polos do gerador e não faz parte do caminho entre A e B.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença de potencial entre A e B no circuito com gerador de 60 V.",
@@ -590,24 +596,20 @@
   ],
   "quadro": [
    {
-    "linha": "60 ∥ 30 = (60 × 30)/(60 + 30)",
-    "nota": "paralelo entre B e o fio da direita"
+    "linha": "R_eq = 1800/90 = 20 Ω",
+    "nota": "60 Ω e 30 Ω em paralelo"
    },
    {
-    "linha": "= 1800/90 = 20 Ω",
-    "nota": "equivalente do paralelo"
-   },
-   {
-    "linha": "R ramo = 20 + 20 = 40 Ω",
-    "nota": "série com o resistor de 20 Ω"
+    "linha": "R_ramo = 20 + 20 = 40 Ω",
+    "nota": "série"
    },
    {
     "linha": "i = 60/40 = 1,5 A",
     "nota": "corrente do ramo"
    },
    {
-    "linha": "U AB = 20 × 1,5 = 30 V",
-    "nota": "tensão no resistor entre A e B"
+    "linha": "U_AB = 20 × 1,5 = 30 V",
+    "nota": "resistor entre A e B"
    }
   ],
   "visual": null,
@@ -622,6 +624,7 @@
    "lote": "fis-0079"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  }

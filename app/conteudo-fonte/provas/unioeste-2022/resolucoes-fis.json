@@ -507,27 +507,27 @@
    "pista": "A lâmpada está em série com o resto. Descubra o que acontece com a resistência total quando R1 entra no paralelo.",
    "passos": [
     {
-     "faz": "Resistência com a chave aberta",
-     "conta": "R2 ∥ R3 = R/2 → R_total = R/2 + R + R_L = 3R/2 + R_L",
-     "porque": "Com S aberta, R1 não conduz; o paralelo tem só R2 e R3.",
+     "faz": "Ache a resistência com a chave aberta",
+     "conta": "R_aberta = R/2 + R + R_L = 3R/2 + R_L",
+     "porque": "Com S aberta não passa corrente por R1. R2 e R3 ligam os mesmos dois pontos (paralelo): dois iguais valem R/2. Esse bloco está em série com o resistor R e com a lâmpada, de resistência R_L.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resistência com a chave fechada",
-     "conta": "R1 ∥ R2 ∥ R3 = R/3 → R_total = R/3 + R + R_L = 4R/3 + R_L",
-     "porque": "Fechar S põe R1 como terceiro ramo do paralelo, e três iguais valem R/3.",
+     "faz": "Ache a resistência com a chave fechada",
+     "conta": "R_fechada = R/3 + R + R_L = 4R/3 + R_L",
+     "porque": "Fechar S põe R1 em paralelo com R2 e R3: três iguais valem R/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare a corrente",
-     "conta": "4R/3 + R_L < 3R/2 + R_L → i = ε/R_total aumenta",
-     "porque": "Com a bateria ideal, a mesma ε dividida por uma resistência menor dá corrente maior.",
+     "conta": "i = ε/R_total",
+     "porque": "4R/3 é menor que 3R/2, então a resistência total diminuiu. A bateria ideal mantém a mesma tensão ε: dividida por uma resistência menor, dá uma corrente maior.",
      "tipo": "comparar"
     },
     {
-     "faz": "Ligue ao brilho da lâmpada",
-     "conta": "i maior → P = i² · R_L maior → luminosidade aumenta → alternativa C",
-     "porque": "A lâmpada está em série: a corrente total inteira passa por ela.",
+     "faz": "Veja o brilho da lâmpada",
+     "conta": "P = R_L × i²",
+     "porque": "A lâmpada está em série: a corrente total passa por ela. O brilho depende da potência, que cresce com i. A luminosidade aumenta: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -539,7 +539,7 @@
     "D": "Acerta que R1 fica em paralelo, mas a tensão no bloco e na lâmpada muda, porque a corrente total aumenta com R_total menor.",
     "E": "A corrente se divide entre R1, R2 e R3, mas a total aumenta; a lâmpada está em série e recebe a corrente total, que cresceu."
    },
-   "armadilha": "Achar que \"mais um resistor\" sempre aumenta a resistência; em paralelo, ele a diminui.",
+   "armadilha": "Achar que mais um resistor sempre aumenta a resistência leva à B. Em paralelo ele abre outro caminho: a resistência total cai e a corrente aumenta.",
    "alerta": "",
    "essencial": {
     "pede": "O que acontece com o brilho da lâmpada ao fechar a chave que põe R1 em paralelo com R2 e R3.",
@@ -555,20 +555,20 @@
   ],
   "quadro": [
    {
-    "linha": "aberta: R/2 + R + R_L = 3R/2 + R_L",
-    "nota": "só R2 ∥ R3"
+    "linha": "R_aberta = R/2 + R + R_L = 3R/2 + R_L",
+    "nota": "só R2 e R3"
    },
    {
-    "linha": "fechada: R/3 + R + R_L = 4R/3 + R_L",
-    "nota": "R1 entra no paralelo"
+    "linha": "R_fechada = R/3 + R + R_L = 4R/3 + R_L",
+    "nota": "com R1"
    },
    {
-    "linha": "R_total menor → i = ε/R_total maior",
-    "nota": "bateria ideal"
+    "linha": "i = ε/R_total",
+    "nota": "corrente maior"
    },
    {
-    "linha": "P = i² · R_L maior",
-    "nota": "lâmpada em série brilha mais"
+    "linha": "P = R_L × i²",
+    "nota": "brilho maior"
    }
   ],
   "visual": null,
@@ -581,7 +581,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdfdaa205": {
   "n": "60",

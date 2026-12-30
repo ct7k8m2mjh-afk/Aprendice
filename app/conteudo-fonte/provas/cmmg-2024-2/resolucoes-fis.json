@@ -516,26 +516,20 @@
    "passos": [
     {
      "faz": "Associe cada posição à resistência",
-     "conta": "MORNO: 3R → P = U²/(3R) | QUENTE: 2R → P = U²/(2R) | SUPERQUENTE: R → P = U²/R",
-     "porque": "Com U fixa, mais resistores em série dão menos potência; a menor potência é a do MORNO.",
+     "conta": "P = U²/R_total | MORNO: 3R | QUENTE: 2R | SUPERQUENTE: R",
+     "porque": "A tensão U da rede é fixa, então menos resistência dá mais potência e água mais quente. A chave escolhe quantos resistores em série a corrente atravessa: três na posição mais fraca, um na mais forte.",
      "tipo": "comparar"
     },
     {
-     "faz": "Localize o trecho rompido",
-     "conta": "MORNO (3R) frio | QUENTE (2R) frio | SUPERQUENTE (R) aquece → rompido = 2º resistor",
-     "porque": "O trecho quebrado tem de estar nos caminhos de MORNO e QUENTE e fora do caminho de SUPERQUENTE: é o do meio.",
+     "faz": "Ache o resistor rompido",
+     "conta": "rompido: 2º resistor",
+     "porque": "Um resistor rompido corta a corrente de quem passa por ele. MORNO e QUENTE falharam, e SUPERQUENTE funciona. O 1º está nos três caminhos, e o 3º só em MORNO. Só o do meio está em MORNO e QUENTE, mas não em SUPERQUENTE.",
      "tipo": "localizar"
     },
     {
-     "faz": "Confira os diagramas",
-     "conta": "A: antes, chave no fim (3R) | depois, chave após o 1º R, resistor do meio rompido",
-     "porque": "O primeiro diagrama de A é o MORNO com os três em série; o segundo liga só o primeiro resistor e mostra o do meio aberto, sem impedir a corrente.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "antes: 3R em série | depois: só 1R, com o do meio rompido → A",
-     "porque": "Só A combina o estado de MORNO antes da queima com o SUPERQUENTE funcionando depois.",
+     "faz": "Escolha os diagramas",
+     "conta": "antes: chave depois do 3º resistor | depois: chave depois do 1º, com o 2º rompido",
+     "porque": "No desenho, a corrente passa pelos resistores da ponta esquerda até o ponto onde a chave encosta; o resistor interrompido é o rompido. Antes, em MORNO, passa pelos três. Depois, em SUPERQUENTE, só pelo primeiro. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -546,7 +540,7 @@
     "C": "O primeiro está certo (MORNO, 3R), mas no segundo o rompido é o terceiro resistor; então QUENTE, com os dois primeiros, teria aquecido, o que não aconteceu.",
     "D": "O primeiro liga só um resistor, não o MORNO; e no segundo o rompido está no caminho da corrente, então o chuveiro não aqueceria."
    },
-   "armadilha": "Achar que MORNO tem a menor resistência: com tensão fixa, P = U²/R, então a posição mais fraca é a de maior resistência (três em série).",
+   "armadilha": "Achar que MORNO usa só um resistor leva à B ou à D. Com tensão fixa, P = U²/R: a posição mais fraca é a de maior resistência, com os três.",
    "alerta": "",
    "essencial": {
     "pede": "Os diagramas do chuveiro em MORNO, antes da queima, e em SUPERQUENTE, depois.",
@@ -562,20 +556,20 @@
   ],
   "quadro": [
    {
-    "linha": "P = U²/R",
-    "nota": "tensão fixa: menos R, mais potência"
+    "linha": "P = U²/R_total",
+    "nota": "tensão fixa"
    },
    {
-    "linha": "MORNO: 3R | QUENTE: 2R | SUPERQUENTE: R",
-    "nota": "três posições"
+    "linha": "MORNO: 3R",
+    "nota": "a mais fraca"
    },
    {
-    "linha": "frio em 3R e 2R, quente em R",
-    "nota": "o rompido é o 2º resistor"
+    "linha": "SUPERQUENTE: R",
+    "nota": "a mais forte"
    },
    {
-    "linha": "antes 3R; depois R com o do meio aberto → A",
-    "nota": "conferência dos diagramas"
+    "linha": "rompido: 2º resistor",
+    "nota": "em MORNO e QUENTE"
    }
   ],
   "visual": null,
@@ -588,6 +582,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -819,39 +819,39 @@
    "pista": "Na figura 2, trate o cruzamento como um ponto único e veja o que fica entre P e esse ponto.",
    "passos": [
     {
-     "faz": "Calcule o circuito original",
-     "conta": "vermelho: 400 + 400 = 800 Ω | azul: 600 + 600 = 1200 Ω → (800 · 1200)/(800 + 1200) = 480 Ω",
-     "porque": "Figura 1: dois ramos em série, ligados em paralelo entre P e Q.",
+     "faz": "Figura 1: some cada ramo",
+     "conta": "vermelho: 400 + 400 = 800 Ω | azul: 600 + 600 = 1200 Ω",
+     "porque": "Em cada ramo os dois resistores estão um depois do outro (série): as resistências somam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o bloco entre P e o cruzamento",
-     "conta": "(400 · 600)/(400 + 600) → 240 Ω",
-     "porque": "Com o contato no cruzamento, o vermelho e o azul da esquerda vão de P ao mesmo nó: ficam em paralelo.",
+     "faz": "Figura 1: junte os ramos",
+     "conta": "R₁ = (800 × 1200)/(800 + 1200) = 960000/2000 = 480 Ω",
+     "porque": "Os dois ramos ligam P a Q (paralelo): produto dividido pela soma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os dois blocos",
-     "conta": "240 + 240 → 480 Ω",
-     "porque": "Do cruzamento até Q há outro par vermelho e azul em paralelo, também 240 Ω, em série com o primeiro.",
+     "faz": "Figura 2: ache um bloco",
+     "conta": "R_bloco = (400 × 600)/(400 + 600) = 240000/1000 = 240 Ω",
+     "porque": "Os fios que se cruzam se tocam: o cruzamento é um ponto só. O vermelho e o azul da esquerda ligam P a esse ponto (paralelo). Do cruzamento até Q há outro par igual.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare",
-     "conta": "480 Ω (figura 2) = 480 Ω (figura 1)",
-     "porque": "As duas configurações têm a mesma resistência equivalente.",
-     "tipo": "concluir"
+     "faz": "Figura 2: some os dois blocos",
+     "conta": "R₂ = 240 + 240 = 480 Ω",
+     "porque": "A corrente passa por um bloco e depois pelo outro (série). Deu o mesmo valor da figura 1: igual, alternativa C.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa C — igual.",
    "checagem": "Pela corrente: com 480 V entre P e Q, na figura 1 os ramos levam 480/800 = 0,6 A e 480/1200 = 0,4 A, total 1 A. Na figura 2, cada bloco de 240 Ω recebe 240 V e conduz 240/400 + 240/600 = 0,6 + 0,4 = 1 A. A mesma corrente total, a mesma resistência.",
    "erradas": {
-    "A": "Quem marca A calcula só o primeiro bloco, 400 Ω em paralelo com 600 Ω: (400 · 600)/1000 = 240 Ω. Falta somar o segundo bloco, igual e em série: 240 + 240 = 480 Ω, o mesmo do original.",
+    "A": "Quem marca A calcula só o primeiro bloco, 400 Ω em paralelo com 600 Ω: (400 × 600)/1000 = 240 Ω. Falta somar o segundo bloco, igual e em série: 240 + 240 = 480 Ω, o mesmo do original.",
     "B": "Quem marca B acha que o contato no cruzamento curto-circuita o circuito e zera a resistência (480 − 480 = 0). O cruzamento só liga os dois blocos de 240 Ω em série: 240 + 240 = 480 Ω.",
     "D": "Quem marca D calcula o original como um só paralelo de 400 Ω com 600 Ω (240 Ω) e esquece que cada ramo tem dois resistores em série. Ramos de 800 Ω e 1200 Ω em paralelo resultam em 480 Ω.",
     "E": "Maior em 480 Ω não confere: exigiria 960 Ω na figura 2; os blocos somam 240 + 240 = 480 Ω."
    },
-   "armadilha": "Achar que o contato no cruzamento muda a resistência, sem calcular as duas configurações até o fim.",
+   "armadilha": "Parar no primeiro bloco da figura 2 (240 Ω) leva à A. Falta somar o segundo bloco, igual e em série: 480 Ω, o mesmo da figura 1.",
    "alerta": "",
    "essencial": {
     "pede": "Comparar a resistência entre P e Q nas figuras 2 e 1.",
@@ -867,20 +867,16 @@
   ],
   "quadro": [
    {
-    "linha": "800 ∥ 1200 = (800 · 1200)/(800 + 1200) = 480 Ω",
+    "linha": "R₁ = (800 × 1200)/(800 + 1200) = 960000/2000 = 480 Ω",
     "nota": "figura 1"
    },
    {
-    "linha": "400 ∥ 600 = (400 · 600)/(400 + 600) = 240 Ω",
-    "nota": "bloco de cada lado do nó"
+    "linha": "R_bloco = (400 × 600)/(400 + 600) = 240000/1000 = 240 Ω",
+    "nota": "cada bloco da figura 2"
    },
    {
-    "linha": "240 + 240 = 480 Ω",
+    "linha": "R₂ = 240 + 240 = 480 Ω",
     "nota": "figura 2"
-   },
-   {
-    "linha": "480 Ω = 480 Ω",
-    "nota": "iguais"
    }
   ],
   "visual": null,
@@ -893,6 +889,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

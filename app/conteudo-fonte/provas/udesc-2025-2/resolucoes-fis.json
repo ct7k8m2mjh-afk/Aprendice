@@ -1164,39 +1164,45 @@
    "pista": "Qual a tensão no ramo de 2/3 Ω?",
    "passos": [
     {
-     "faz": "Paralelo",
-     "conta": "U = 1 × 2 = 2 V ; i(2/3 Ω) = 2/(2/3) = 3 A",
-     "porque": "Mesma tensão.",
+     "faz": "Ache a tensão no resistor de 1 Ω",
+     "conta": "U = R × i → U = 1 × 2 = 2 V",
+     "porque": "Lei de Ohm. A figura mostra 2 A nesse resistor.",
      "tipo": "calcular"
     },
     {
-     "faz": "Corrente total",
-     "conta": "2 + 3 = 5 A",
-     "porque": "Nó.",
+     "faz": "Ache a corrente no de 2/3 Ω",
+     "conta": "i₂ = U/R₂ → i₂ = 2/(2/3) → i₂ = 2 × (3/2) = 3 A",
+     "porque": "Ele liga os mesmos dois pontos que o de 1 Ω (paralelo): tem os mesmos 2 V. Dividir por uma fração é multiplicar pela inversa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Quedas em série",
-     "conta": "5 × (1/5 + 1/5) = 2 V",
-     "porque": "Resistores de 1/5 Ω.",
+     "faz": "Some as correntes",
+     "conta": "i = 2 + 3 = 5 A",
+     "porque": "A corrente da fonte se divide entre os dois resistores do paralelo; antes de se dividir, é a soma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Fem",
-     "conta": "ε = 2 + 2 = 4 V",
-     "porque": "É a alternativa C.",
-     "tipo": "concluir"
+     "faz": "Ache a tensão nos dois de 1/5 Ω",
+     "conta": "R_s = 1/5 + 1/5 = 2/5 Ω | U_s = R_s × i = (2/5) × 5 = 2 V",
+     "porque": "Os 5 A passam inteiros por esses dois resistores, que estão em série com a fonte: as resistências somam.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some as tensões",
+     "conta": "ε = U + U_s → ε = 2 + 2 = 4 V",
+     "porque": "No caminho da fonte até voltar a ela, a tensão ε se reparte entre as partes em série. É a alternativa C.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa C — 4 V.",
    "checagem": "Pela resistência equivalente: 1 ∥ (2/3) = (2/3)/(5/3) = 2/5 Ω; somado a 2/5 Ω, dá 4/5 Ω; com 5 A, ε = 5 × 4/5 = 4 V.",
    "erradas": {
-    "A": "Não confere: 6/5 = 1,2 V seria menor que os 2 V que já estão no paralelo.",
-    "B": "Não confere: 6 V exigiria 4 V nos dois resistores de 1/5 Ω, ou seja, 10 A, e a corrente é 5 A.",
-    "D": "Sai de usar só os 2 A do resistor de 1 Ω nos resistores em série: 2 + 2 × 2/5 = 14/5 = 2,8 V.",
-    "E": "Não confere: 1 V é menor que os 2 V do paralelo."
+    "A": "Sai de usar só os 3 A do resistor de 2/3 Ω nos dois de 1/5 Ω: 3 × (2/5) = 6/5 V. Falta somar os 2 A do outro ramo na corrente e os 2 V do paralelo na tensão.",
+    "B": "Sai de dar 2 V a cada resistor de 1/5 Ω: 2 + 2 + 2 = 6 V. Os 2 V são dos dois juntos; em cada um fica 5 × (1/5) = 1 V.",
+    "D": "Sai de usar só os 2 A do resistor de 1 Ω nos dois de 1/5 Ω: 2 + 2 × (2/5) = 14/5 V. Por eles passa a corrente toda, 5 A.",
+    "E": "É a tensão em um só resistor de 1/5 Ω: 5 × (1/5) = 1 V. A fonte alimenta também o outro de 1/5 Ω (1 V) e o paralelo (2 V)."
    },
-   "armadilha": "Esquecer a corrente do ramo de 2/3 Ω.",
+   "armadilha": "Usar só os 2 A do resistor de 1 Ω nos resistores de 1/5 Ω leva à D (14/5 V). Por eles passa a corrente toda, 2 + 3 = 5 A.",
    "alerta": "",
    "essencial": {
     "pede": "A fem da fonte.",
@@ -1217,11 +1223,15 @@
    },
    {
     "linha": "i = 2 + 3 = 5 A",
-    "nota": "total"
+    "nota": "corrente da fonte"
    },
    {
-    "linha": "ε = 2 + 5 × 2/5 = 4 V",
-    "nota": "C"
+    "linha": "U_s = R_s × i = (2/5) × 5 = 2 V",
+    "nota": "os dois de 1/5 Ω"
+   },
+   {
+    "linha": "ε = 2 + 2 = 4 V",
+    "nota": "fonte"
    }
   ],
   "visual": null,
@@ -1234,7 +1244,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P11eeab1b": {
   "n": "52",

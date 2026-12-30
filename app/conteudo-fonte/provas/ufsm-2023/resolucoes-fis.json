@@ -765,8 +765,8 @@
    "passos": [
     {
      "faz": "Traduza o objetivo",
-     "conta": "rede caiu: corrente alta → precisa de i menor → R_eq maior",
-     "porque": "Com U fixa, i = U/R_eq: quanto maior R_eq, menor a corrente. O dado de que a rede caiu por excesso de corrente vem da questão 31.",
+     "conta": "i = U/R_eq",
+     "porque": "A rede caiu porque passou corrente demais (é o que conta a questão 31 da prova). Pela lei de Ohm, com a tensão U da rede fixa, a corrente é menor quando a resistência equivalente R_eq, a do circuito todo, é maior.",
      "tipo": "localizar"
     },
     {
@@ -778,31 +778,25 @@
     {
      "faz": "Calcule c, d e e",
      "conta": "c: (2R × R)/(2R + R) = 2R/3 | d: R/2 + R = 3R/2 | e: R + 0 + R = 2R",
-     "porque": "Em c, duas em série (2R) ficam em paralelo com uma R; em d, duas em paralelo (R/2) ficam em série com uma R; em e, o fio por baixo da do meio a põe em curto, e sobram duas em série.",
+     "porque": "Em c, duas em série (2R) estão em paralelo com uma: produto dividido pela soma. Em d, o paralelo de duas (R/2) está em série com uma. Em e, um fio liga os dois lados da resistência do meio: a corrente vai pelo fio (curto-circuito) e ela não conta.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare",
      "conta": "3R > 2R > 3R/2 > 2R/3 > R/3",
-     "porque": "A série das três tem a maior resistência equivalente.",
+     "porque": "O circuito a, com as três em série, tem a maior resistência e a menor corrente: é o que melhor protege a rede. É a alternativa A.",
      "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "maior R_eq = 3R → alternativa A",
-     "porque": "Maior resistência, menor corrente: é o circuito que mais protege a rede.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — as três resistências em série.",
    "checagem": "Pelo caso extremo: em série a corrente tem de atravessar todas as resistências, uma após a outra, e ligar resistências em série sempre aumenta a resistência total; em paralelo cada nova resistência abre mais um caminho e a corrente total cresce. O circuito só com séries vence.",
    "erradas": {
-    "B": "B é o pior caso: três em paralelo dão R/3, a menor resistência, e a corrente fica 3 vezes maior que com uma só.",
-    "C": "C dá R_eq = 2R/3, menor que R: o ramo de uma resistência em paralelo deixa passar mais corrente que a resistência sozinha.",
-    "D": "D dá R_eq = R/2 + R = 3R/2: aumenta a resistência, mas menos que as três em série (3R).",
-    "E": "E dá 2R: o fio por baixo da resistência do meio a põe em curto e ela não conta; vale menos que 3R."
+    "B": "Quem marca B acha que dividir a corrente em três caminhos alivia a rede. Mas três em paralelo dão R/3, a menor resistência, e a corrente total fica 3 vezes maior que com uma só.",
+    "C": "Quem marca C vê duas em série e para aí. A terceira está em paralelo com elas: o conjunto dá 2R/3, menor que R, e a corrente total aumenta.",
+    "D": "Quem marca D vê que a série aumenta a resistência, mas duas delas estão em paralelo: R/2 + R = 3R/2. As três em série dão 3R, o dobro.",
+    "E": "Quem marca E conta três em série. Mas o fio por baixo da resistência do meio a põe em curto: ela não conta, e sobram 2R, menos que 3R."
    },
-   "armadilha": "Achar que pôr resistências em paralelo \"divide o trabalho\" e protege a rede: em paralelo a resistência cai e a corrente sobe.",
+   "armadilha": "Achar que pôr resistências em paralelo divide o esforço e protege a rede leva à B. Em paralelo a resistência do conjunto cai e a corrente puxada da rede aumenta.",
    "alerta": "A questão remete à \"situação reportada na questão anterior\" (questão 31 da mesma prova): é de lá que vem a informação de que a rede caiu por erro na escolha da resistência.",
    "essencial": {
     "pede": "Com resistências iguais, qual circuito evita que a rede caia por excesso de corrente.",
@@ -819,27 +813,15 @@
   "quadro": [
    {
     "linha": "i = U/R_eq",
-    "nota": "com U fixa, R_eq maior dá i menor"
+    "nota": "U fixa"
    },
    {
-    "linha": "a: R_eq = R + R + R = 3R",
+    "linha": "a: R + R + R = 3R",
     "nota": "três em série"
    },
    {
-    "linha": "b: R_eq = R/3",
-    "nota": "três em paralelo"
-   },
-   {
-    "linha": "c: R_eq = (2R × R)/(3R) = 2R/3",
-    "nota": "série de duas em paralelo com uma"
-   },
-   {
-    "linha": "d: R_eq = R/2 + R = 3R/2",
-    "nota": "paralelo de duas em série com uma"
-   },
-   {
-    "linha": "e: R_eq = R + R = 2R",
-    "nota": "a do meio está em curto"
+    "linha": "3R > 2R > 3R/2 > 2R/3 > R/3",
+    "nota": "comparação"
    }
   ],
   "visual": null,
@@ -854,6 +836,7 @@
    "lote": "fis-0080"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

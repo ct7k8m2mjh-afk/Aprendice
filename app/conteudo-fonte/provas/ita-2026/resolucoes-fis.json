@@ -1409,33 +1409,33 @@
    "pista": "Identifique na figura em paralelo com qual parte do potenciômetro fica a resistência do teste; depois pense no que um paralelo faz com a resistência dessa parte.",
    "passos": [
     {
-     "faz": "Monte o circuito equivalente",
-     "conta": "+12 V → R2 → cursor → (R1 // R3) → negativo",
-     "porque": "Na figura, R1 vai do cursor ao fio de baixo (negativo), R2 vai do cursor ao + da bateria, e R3 sai do cursor e desce ao mesmo fio de baixo.",
+     "faz": "Leia o circuito",
+     "conta": "R2 em série com o par R1 e R",
+     "porque": "R2 vai do cursor ao polo + da bateria. R1 vai do cursor ao polo negativo, e a resistência do teste (R, que é R3 ou R4) também: R1 e R estão em paralelo.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a tensão lida",
-     "conta": "V = 12·R1/(R1 + R2) → V = 12·(R1 // R)/(R2 + R1 // R)",
-     "porque": "O voltímetro lê a tensão no trecho de baixo do divisor; com a carga, esse trecho passa a ser R1 em paralelo com R.",
-     "tipo": "calcular"
+     "conta": "R_p = (R1 × R)/(R1 + R) | V = (12 × R_p)/(R2 + R_p)",
+     "porque": "R_p é a resistência do par em paralelo: produto dividido pela soma. O voltímetro mede a parte dos 12 V que fica nesse par; em série, a tensão se divide na proporção das resistências.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Compare os testes no gráfico",
-     "conta": "mesmo R1/R2: V(Teste 1) < V(Teste 2) → R1 // R3 < R1 // R4 → R3 < R4",
-     "porque": "Quanto menor o resistor em paralelo, menor o paralelo e menor a tensão. A curva do Teste 1 está abaixo da do Teste 2 em toda a faixa.",
+     "faz": "Compare os dois testes no gráfico",
+     "conta": "R3 < R4",
+     "porque": "Quanto menor R, menor R_p e menor V. A curva do Teste 1 (R3) está abaixo da do Teste 2 (R4) para o mesmo R1/R2. A afirmação A diz que R4 é a menor: falsa.",
      "tipo": "comparar"
     },
     {
-     "faz": "Teste as outras afirmações",
-     "conta": "A: R4 > R3 → falsa | B: i = V/R maior em R3 → falsa | C: sem carga, V = 6 V em R1/R2 = 1, perto do Teste 2 → falsa | E: razão → 1 no fim do gráfico → falsa",
-     "porque": "Cada afirmação é confrontada com o circuito equivalente e com a forma das curvas.",
+     "faz": "Teste B, C e E",
+     "conta": "sem R: V = (12 × R1)/(R1 + R2) → V = 12/2 = 6 V",
+     "porque": "B diz que passa menos corrente em R3: falsa, pois com R menor a corrente total aumenta e uma parte maior dela passa por R. C: sem R e com R1 = R2, V seria 6 V, perto do Teste 2 (cerca de 5,5 V) e longe do Teste 1: falsa. E diz que a razão é constante, mas as curvas se juntam à direita: falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conclua pela curva mais baixa",
-     "conta": "curva com R3 (Teste 1) abaixo da curva com R4 (Teste 2) para a mesma abscissa",
-     "porque": "É o que a alternativa D afirma.",
+     "faz": "Confira a D",
+     "conta": "V com R3 < V com R4",
+     "porque": "Para a mesma abscissa, a resistência menor dá sempre a tensão menor, também quando se usa R1/R3 e R1/R4. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1443,11 +1443,11 @@
    "checagem": "Teste com números: potenciômetro de 1 000 Ω e cursor no meio (R1 = R2 = 500 Ω). Sem carga, V = 6 V. Com R = 100 Ω, V = 1,71 V; com R = 10 Ω, V = 0,23 V. O resistor menor puxa a tensão para baixo, como o Teste 1.",
    "erradas": {
     "A": "É o contrário: a curva do Teste 2 fica acima, então o paralelo com R4 é maior e R4 > R3.",
-    "B": "Não confere: a corrente no resistor do teste é i = 12·R1/(R2·(R1 + R) + R1·R), que cresce quando R diminui. Como R3 < R4, passa mais corrente em R3, e não menos.",
-    "C": "Sem R3 e R4, V = 12·R1/(R1 + R2): em R1/R2 = 1 dá 6 V, enquanto o Teste 1 está perto de 0 V e o Teste 2 perto de 5,5 V. A curva aberta fica junto da do Teste 2.",
-    "E": "Não é constante: com potenciômetro de 1 000 Ω, R3 = 10 Ω e R4 = 100 Ω, a razão chega a cerca de 7,4 e cai para 1,09 no fim do gráfico."
+    "B": "Quem marca B vê a tensão menor no Teste 1 e conclui que a corrente também é menor. Mas R3 é menor que R4: a corrente total aumenta, e uma parte maior dela passa por R3.",
+    "C": "Quem marca C acha que tirar o resistor baixa a tensão, como no Teste 1. Sem R3 e R4, V = (12 × R1)/(R1 + R2): em R1/R2 = 1 dá 6 V. Ali o Teste 1 está perto de 0 V e o Teste 2, de 5,5 V.",
+    "E": "A razão não é constante. No gráfico, em R1/R2 = 10 o Teste 2 dá cerca de 10,5 V e o Teste 1, pouco mais de 1 V; em R1/R2 = 10⁴ os dois estão perto de 12 V, e a razão é quase 1."
    },
-   "armadilha": "Achar que a curva mais baixa vem do resistor maior: o resistor em paralelo com R1 'puxa' a tensão para baixo tanto mais quanto MENOR ele for.",
+   "armadilha": "Achar que a curva mais baixa é a do resistor maior leva à A. É o contrário: ligado em paralelo com R1, o resistor menor abaixa mais a tensão.",
    "alerta": "A alternativa D chama as curvas de 'V × R1/R3' e 'V × R1/R4', mas o gráfico tem abscissa R1/R2. A leitura que a banca aceita é: a curva do teste com R3 fica abaixo da do teste com R4 para a mesma abscissa. Mesmo tomando a abscissa literalmente como R1/R3 e R1/R4, a curva com R3 continua abaixo; o gabarito D se mantém.",
    "essencial": {
     "pede": "Qual afirmação sobre os dois testes do potenciômetro com carga é verdadeira.",
@@ -1463,20 +1463,16 @@
   ],
   "quadro": [
    {
-    "linha": "V = 12·R1/(R1 + R2)",
-    "nota": "divisor sem carga"
+    "linha": "V = (12 × R_p)/(R2 + R_p)",
+    "nota": "tensão no par em paralelo"
    },
    {
-    "linha": "R1 → R1 // R = (R1·R)/(R1 + R)",
-    "nota": "a carga entra em paralelo com R1"
+    "linha": "R3 < R4",
+    "nota": "curva mais baixa, resistor menor"
    },
    {
-    "linha": "V = 12·(R1 // R)/(R2 + R1 // R)",
-    "nota": "tensão com carga"
-   },
-   {
-    "linha": "R menor → R1 // R menor → V menor",
-    "nota": "Teste 1 abaixo: R3 < R4"
+    "linha": "V com R3 < V com R4",
+    "nota": "alternativa D"
    }
   ],
   "visual": null,
@@ -1494,7 +1490,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9233e304": {
   "n": "22",

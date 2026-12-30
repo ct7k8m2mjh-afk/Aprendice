@@ -1259,38 +1259,38 @@
    "passos": [
     {
      "faz": "Descarte a ligação em paralelo",
-     "conta": "paralelo: U(C) = U(fonte) = 1,2 U",
-     "porque": "Em paralelo o aparelho continua ligado direto na fonte e recebe os 20% a mais; isso derruba A e B.",
+     "conta": "em paralelo: U_C = 1,2 × U",
+     "porque": "U é a tensão recomendada; a fonte dá 20% a mais, 1,2 × U. Em paralelo o aparelho liga direto na fonte e recebe esse excesso. Saem A e B: o resistor vai em série.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ache a tensão que sobra para R(P)",
-     "conta": "U(P) = 1,2 U − U → U(P) = 0,2 U",
-     "porque": "Em série, a tensão da fonte se reparte: o aparelho fica com U e o resistor com o excesso.",
+     "faz": "Ache a tensão que sobra para R_P",
+     "conta": "U_P = 1,2 × U − U → U_P = 0,2 × U",
+     "porque": "Em série, a tensão da fonte se reparte: o aparelho precisa ficar com U, e o resistor de proteção fica com o excesso.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use a mesma corrente para achar R(P)",
-     "conta": "R(P)/R(C) = U(P)/U(C) = 0,2U/U → R(P) = 0,2 R(C)",
-     "porque": "A corrente é a mesma nos dois; o U de cima cancela com o de baixo e sobra 0,2.",
+     "faz": "Use a mesma corrente nos dois",
+     "conta": "i = U_P/R_P = U/R_C → R_P/R_C = U_P/U → R_P/R_C = 0,2 → R_P = 0,2 × R_C",
+     "porque": "Em série a corrente é a mesma, e pela lei de Ohm i = tensão/resistência. U cancela, e R_C passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o circuito",
-     "conta": "série com R(P) = 0,2 R(C)",
-     "porque": "É o circuito E.",
+     "conta": "R_P em série, com 0,2 × R_C",
+     "porque": "É a alternativa E.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa E — resistor de proteção em série com o equipamento, com R(P) = 0,2 R(C).",
+   "resposta": "Alternativa E — resistor de proteção em série com o equipamento, com R_P = 0,2 R_C.",
    "checagem": "Substitua: em série, R(total) = 1,2 R(C) e i = 1,2U/1,2R(C) = U/R(C); a tensão no aparelho fica R(C) × U/R(C) = U, exatamente a recomendada.",
    "erradas": {
-    "A": "O valor 0,2 R(C) está certo, mas em paralelo o aparelho continua com a tensão inteira da fonte, 1,2 U.",
-    "B": "Em paralelo o aparelho recebe 1,2 U qualquer que seja R(P); e 1,2 R(C) seria errado até em série.",
+    "A": "O valor 0,2 R_C está certo, mas em paralelo o aparelho continua com a tensão inteira da fonte, 1,2 U.",
+    "B": "Em paralelo o aparelho recebe 1,2 U qualquer que seja R_P; e 1,2 R_C seria errado até em série.",
     "C": "Sai de usar o 1,2 da tensão da fonte como se fosse a razão das resistências: em série, o aparelho ficaria com 1,2U/2,2 ≈ 0,55 U, quase metade do necessário.",
-    "D": "Sai de somar R(C) à razão 1,2: 1,2 R(C) + R(C) = 2,2 R(C). Em série, o aparelho ficaria com 1,2U/3,2 = 0,375 U, muito abaixo do recomendado."
+    "D": "Sai de somar R_C à razão 1,2: 1,2 R_C + R_C = 2,2 R_C. Em série, o aparelho ficaria com 1,2U/3,2 = 0,375 U, muito abaixo do recomendado."
    },
-   "armadilha": "O resistor tem de absorver só o excesso, 0,2 U, e não 1,2 U: a resistência de proteção é 0,2 R(C).",
+   "armadilha": "Usar o 1,2 da fonte como valor do resistor leva à C. Só o excesso, 0,2 × U, cai na proteção; por isso R_P = 0,2 × R_C.",
    "alerta": "",
    "essencial": {
     "pede": "Como ligar o resistor de proteção e qual o seu valor para o aparelho receber a tensão certa de uma fonte 20% maior.",
@@ -1306,20 +1306,16 @@
   ],
   "quadro": [
    {
-    "linha": "U(fonte) = 1,2 U",
-    "nota": "20% acima da recomendada"
+    "linha": "U_P = 0,2 × U",
+    "nota": "excesso da fonte"
    },
    {
-    "linha": "U(P) = 1,2 U − U = 0,2 U",
-    "nota": "o excesso cai no resistor em série"
+    "linha": "R_P/R_C = 0,2",
+    "nota": "mesma corrente em série"
    },
    {
-    "linha": "R(P)/R(C) = 0,2U/U",
-    "nota": "mesma corrente: tensões proporcionais às resistências"
-   },
-   {
-    "linha": "R(P) = 0,2 R(C)",
-    "nota": "o U cancela"
+    "linha": "R_P = 0,2 × R_C",
+    "nota": "resistor de proteção"
    }
   ],
   "visual": null,
@@ -1332,7 +1328,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pec09032f": {
   "n": "119",

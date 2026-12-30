@@ -394,27 +394,33 @@
    "pista": "Veja primeiro o que acontece com a corrente total quando RV muda; o resto segue dela.",
    "passos": [
     {
+     "faz": "Leia o circuito",
+     "conta": "R_total = R1 + R_p | i = E/R_total",
+     "porque": "RV e R2 ligam os mesmos dois pontos (paralelo); R_p é a resistência desse par. R1 está em série com ele e leva a corrente total i. E é a tensão da bateria, que não muda.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Analise a afirmativa I",
-     "conta": "RV ↑ → R(paralelo) ↑ → R(total) ↑ → i ↓ → U(R1) = R1 × i ↓",
-     "porque": "Com a fem fixa, mais resistência total significa menos corrente, e R1 leva toda essa corrente. I é correta.",
+     "conta": "U1 = R1 × i",
+     "porque": "Aumentar RV aumenta R_p e R_total. Com E fixa, i diminui. Como U1 = R1 × i (lei de Ohm), a tensão em R1 diminui: I é correta.",
      "tipo": "comparar"
     },
     {
      "faz": "Analise a afirmativa II",
-     "conta": "U(paralelo) = E − U(R1) → U(paralelo) ↑ → P(R2) = U²/R2 ↑",
-     "porque": "A tensão que deixa de cair em R1 vai para o paralelo; R2 é fixo, então dissipa mais. II é correta.",
+     "conta": "U_p = E − U1 | P2 = U_p²/R2",
+     "porque": "As tensões em série somam E. Se U1 diminui, sobra mais tensão U_p para o par RV e R2. R2 é fixo, então a potência dele aumenta: II é correta.",
      "tipo": "comparar"
     },
     {
      "faz": "Analise a afirmativa III",
-     "conta": "RV ↓ → i ↑ → U(R1) ↑ → U(paralelo) ↓ → i(R2) ↓ → B em P ↓",
-     "porque": "Diminuir RV faz o contrário: a tensão no paralelo cai, a corrente em R2 cai, e o campo em P diminui. III é falsa.",
-     "tipo": "eliminar"
+     "conta": "i2 = U_p/R2",
+     "porque": "Diminuir RV faz o contrário: i aumenta, U1 aumenta e U_p diminui. A corrente i2 em R2 cai. O campo magnético em P é proporcional a essa corrente, então diminui. III diz que ele aumenta: falsa.",
+     "tipo": "comparar"
     },
     {
      "faz": "Junte as afirmativas",
-     "conta": "I correta | II correta | III falsa",
-     "porque": "Só I e II estão certas.",
+     "conta": "corretas: I e II",
+     "porque": "É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -426,7 +432,7 @@
     "C": "Deixa de fora II, que é correta: a tensão que deixa de cair em R1 vai para o paralelo, e R2 dissipa mais.",
     "D": "Deixa de fora I, que é correta: com RV maior, a corrente total cai e a tensão em R1 diminui."
    },
-   "armadilha": "Em III, a corrente total aumenta, mas a corrente em R2 diminui: o campo em P depende só da corrente de R2.",
+   "armadilha": "Achar que a corrente em R2 aumenta junto com a corrente total leva à A ou à B. Quando RV diminui, a total aumenta, mas a parte que passa por R2 diminui, e o campo em P também.",
    "alerta": "",
    "essencial": {
     "pede": "Quais efeitos da variação de RV sobre R1, R2 e o campo em P são corretos.",
@@ -442,19 +448,19 @@
   ],
   "quadro": [
    {
-    "linha": "RV ↑ → R(total) ↑ → i ↓",
-    "nota": "fem fixa"
+    "linha": "i = E/R_total",
+    "nota": "corrente total"
    },
    {
-    "linha": "U(R1) = R1 × i ↓",
+    "linha": "U1 = R1 × i",
     "nota": "I correta"
    },
    {
-    "linha": "U(paralelo) = E − U(R1) ↑ → P(R2) ↑",
+    "linha": "P2 = U_p²/R2",
     "nota": "II correta"
    },
    {
-    "linha": "RV ↓ → U(paralelo) ↓ → i(R2) ↓ → B ↓",
+    "linha": "i2 = U_p/R2",
     "nota": "III falsa"
    }
   ],
@@ -468,7 +474,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe642a332": {
   "n": "39",

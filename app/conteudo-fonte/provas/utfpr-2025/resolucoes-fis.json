@@ -948,39 +948,33 @@
    "pista": "Escreva que fração dos 20 V pode ficar em R2; depois lembre que essa fração não depende da tensão do painel.",
    "passos": [
     {
-     "faz": "Monte a condição no valor máximo",
-     "conta": "U2 = 20·R2/(1000 + R2) = 5",
-     "porque": "O maior R2 é o que deixa exatamente 5,0 V sobre ele quando o painel dá 20 V.",
-     "tipo": "calcular"
+     "faz": "Escreva a tensão em R2",
+     "conta": "i = U/(R1 + R2) | U2 = R2 × i → U2 = (U × R2)/(R1 + R2)",
+     "porque": "R1 e R2 estão em série: a corrente é a mesma e as resistências somam. A lei de Ohm no conjunto dá i; em R2, dá U2, que é a tensão lida pelo Arduino.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Isole R2",
-     "conta": "20·R2 = 5·(1000 + R2) → 15·R2 = 5 000 → R2 = 333,3 Ω",
-     "porque": "Multiplica cruzado, o 5·R2 passa subtraindo e o 15 passa dividindo: R2 = 5000/15.",
+     "faz": "Ache o maior R2",
+     "conta": "5 = (20 × R2)/(1000 + R2) → 5000 + 5 × R2 = 20 × R2 → 15 × R2 = 5000 → R2 = 5000/15 → R2 ≈ 333,3 Ω",
+     "porque": "No limite, U2 = 5,0 V quando o painel dá U = 20 V. R1 = 1 kΩ = 1000 Ω. A soma passa multiplicando, o 5 × R2 passa subtraindo e o 15, dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a leitura com 16 V",
-     "conta": "U2 = 16·333,3/1333,3 → U2 = 16/4 = 4,0 V",
-     "porque": "R2 é um quarto da resistência total, então R2 fica sempre com um quarto da tensão do painel.",
+     "conta": "R2/(R1 + R2) = 5/20 = 1/4 | U2 = 16/4 = 4,0 V",
+     "porque": "A fração da tensão que fica em R2 só depende das resistências: era 5 V de 20 V, um quarto, e continua um quarto. É a alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Junte os dois resultados",
-     "conta": "R2 = 333,3 Ω e U2 = 4,0 V",
-     "porque": "Corresponde à alternativa D.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — R2 = 333,3 Ω e U2 = 4,0 V.",
    "checagem": "Pela tensão em R1: com 20 V, R1 fica com 15 V e R2 com 5 V; como a corrente é a mesma, R2/R1 = 5/15 = 1/3, e R2 = 1000/3 = 333,3 Ω. Com 16 V, a mesma razão 1 para 3 dá 4 V em R2 e 12 V em R1.",
    "erradas": {
-    "A": "250 Ω sai de tomar R2 como 5/20 de R1 (1 000·5/20 = 250 Ω), mas 5/20 é a fração da resistência TOTAL. E 3,0 V não confere: com 250 Ω e 16 V, U2 = 16·250/1250 = 3,2 V.",
-    "B": "250 Ω sai do mesmo erro de usar 5/20 de R1. Com ele, U2 a 16 V seria 3,2 V, e não 4,0 V; 250 Ω também não é o maior valor permitido.",
+    "A": "Sai de tomar R2 como 5/20 de R1: (1000 × 5)/20 = 250 Ω. Mas 5/20 é a fração da resistência total. E, com 250 Ω e 16 V, a leitura seria (16 × 250)/1250 = 3,2 V, não 3,0 V.",
+    "B": "Sai de tomar R2 como 5/20 de R1: (1000 × 5)/20 = 250 Ω. Mas 5/20 é a fração da resistência total. Os 4,0 V só aparecem com R2 = 333,3 Ω; com 250 Ω a leitura seria 3,2 V.",
     "C": "R2 está certo, mas 3,0 V não confere: com R2 = R1/3, U2 é sempre 1/4 da tensão do painel, e 16/4 = 4,0 V.",
-    "E": "3 000 Ω sai de pôr os 5 V em R1 em vez de R2 (R2 = 3·R1); assim R2 ficaria com 15 V, três vezes o limite do Arduino."
+    "E": "Sai de pôr os 5 V em R1 em vez de R2: R2 = 3 × R1 = 3000 Ω. Assim R2 ficaria com 15 V, três vezes o limite do Arduino."
    },
-   "armadilha": "Calcular R2 como fração de R1: a fração 5/20 é de R2 em relação à resistência total R1 + R2, não em relação a R1.",
+   "armadilha": "Tomar R2 como 5/20 de R1 (250 Ω) leva à A ou à B. A fração 5/20 é de R2 em relação à soma R1 + R2, não a R1.",
    "alerta": "",
    "essencial": {
     "pede": "O maior R2 que mantém 5 V sobre ele com 20 V no painel, e a leitura com 16 V.",
@@ -996,20 +990,20 @@
   ],
   "quadro": [
    {
-    "linha": "20·R2/(1000 + R2) = 5",
-    "nota": "limite de 5 V em R2"
+    "linha": "5 = (20 × R2)/(1000 + R2)",
+    "nota": "limite de 5 V"
    },
    {
-    "linha": "20·R2 = 5 000 + 5·R2",
-    "nota": "multiplica cruzado"
+    "linha": "15 × R2 = 5000",
+    "nota": "junta os R2"
    },
    {
-    "linha": "15·R2 = 5 000 → R2 = 333,3 Ω",
-    "nota": "5·R2 passa subtraindo; o 15 divide"
+    "linha": "R2 ≈ 333,3 Ω",
+    "nota": "maior valor"
    },
    {
-    "linha": "U2 = 16·(1/4) = 4,0 V",
-    "nota": "a fração do divisor é fixa"
+    "linha": "U2 = 16/4 = 4,0 V",
+    "nota": "um quarto de 16 V"
    }
   ],
   "visual": null,
@@ -1027,6 +1021,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

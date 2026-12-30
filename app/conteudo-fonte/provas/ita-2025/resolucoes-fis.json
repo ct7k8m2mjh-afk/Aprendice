@@ -1065,39 +1065,33 @@
    "pista": "Procure no gráfico o ponto em que o voltímetro marca zero. O que isso diz sobre os potenciais de C e B?",
    "passos": [
     {
-     "faz": "Leia no gráfico onde V = 0",
-     "conta": "V(C,B) = 0 V → R2 = 60 Ω",
-     "porque": "O ponto do gráfico em R2 = 60 Ω está exatamente na linha de 0 V: nessa situação a ponte está equilibrada.",
+     "faz": "Leia no gráfico onde a voltagem é zero",
+     "conta": "V_CB = 0 em R2 = 60 Ω",
+     "porque": "É o ponto que está exatamente na linha do zero. Ali C e B têm o mesmo potencial.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a condição de equilíbrio",
-     "conta": "Rx/R3 = R1/R2 → Rx = R1·R3/R2",
-     "porque": "Com C e B no mesmo potencial, Rx e R1 recebem a mesma tensão e R3 e R2 também; as duas divisões de tensão são iguais.",
+     "conta": "Rx/R3 = R1/R2 → Rx = (R1 × R3)/R2",
+     "porque": "Os dois ramos ligam A a D e recebem os mesmos 12 V. Em série, a tensão se divide na proporção das resistências. Se C e B têm o mesmo potencial, os dois ramos dividem a tensão na mesma proporção. R3 passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "Rx = 20·30/60 → Rx = 600/60 = 10 Ω",
-     "porque": "R1 = 20 Ω, R3 = 30 Ω e R2 = 60 Ω no equilíbrio.",
+     "conta": "Rx = (20 × 30)/60 → Rx = 600/60 = 10 Ω",
+     "porque": "R1 = 20 Ω e R3 = 30 Ω são do enunciado; R2 = 60 Ω veio do gráfico. É a alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "Rx = 10 Ω",
-     "porque": "É o valor da alternativa B.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 10 Ω",
    "checagem": "Teste outro ponto do gráfico com Rx = 10 Ω. Em R2 = 10 Ω: sobre Rx, 12·10/(10 + 30) = 3 V; sobre R1, 12·20/(20 + 10) = 8 V; a diferença é 3 − 8 = −5 V, exatamente o primeiro ponto do gráfico. Em R2 = 100 Ω: 3 − 12·20/120 = 3 − 2 = 1 V, o último ponto.",
    "erradas": {
-    "A": "Não confere: com Rx = 4 Ω, a tensão em R2 = 60 Ω seria 12·4/34 − 12·20/80 ≈ 1,41 − 3 = −1,59 V, e não zero como mostra o gráfico.",
-    "C": "Não confere: com Rx = 12 Ω, em R2 = 60 Ω a leitura seria 12·12/42 − 3 ≈ 0,43 V, não zero; e em R2 = 10 Ω daria −4,57 V, não −5 V.",
-    "D": "Não confere: Rx = 20 Ω igualaria Rx a R1, mas o equilíbrio exige Rx·R2 = R1·R3; com R2 = 60 Ω, 20·60 = 1 200 é diferente de 20·30 = 600.",
-    "E": "Não confere: Rx = 50 Ω é a soma R1 + R3, que não tem papel na ponte; em R2 = 60 Ω a leitura seria 12·50/80 − 3 = 4,5 V, longe de zero."
+    "A": "Não confere: com Rx = 4 Ω e R2 = 60 Ω, a voltagem seria (12 × 4)/34 − (12 × 20)/80 ≈ 1,41 − 3 = −1,59 V, e o gráfico mostra zero.",
+    "C": "Sai de ler o zero no ponto anterior do gráfico, R2 = 50 Ω: (20 × 30)/50 = 12 Ω. Nesse ponto a voltagem ainda é cerca de −0,4 V; o zero está em 60 Ω.",
+    "D": "Quem marca D iguala Rx a R1 (20 Ω). Isso só zeraria o voltímetro se R2 fosse igual a R3, 30 Ω. No gráfico, com R2 = 30 Ω a voltagem é cerca de −1,8 V, não zero.",
+    "E": "Sai de somar R1 + R3 = 20 + 30 = 50 Ω, como se estivessem em série. Eles estão em ramos diferentes; o que vale no zero é a proporção Rx/R3 = R1/R2."
    },
-   "armadilha": "Multiplicar resistências vizinhas ou usar um ponto do gráfico com V ≠ 0: a ponte só equilibra onde o voltímetro marca zero (R2 = 60 Ω), e aí Rx·R2 = R1·R3.",
+   "armadilha": "Ler o zero no ponto de 50 Ω leva à C (600/50 = 12 Ω). A voltagem só é zero no ponto de R2 = 60 Ω.",
    "alerta": "",
    "essencial": {
     "pede": "A resistência Rx a partir da curva da tensão entre C e B em função de R2.",
@@ -1113,23 +1107,19 @@
   ],
   "quadro": [
    {
-    "linha": "V(C,B) = 0 → R2 = 60 Ω",
-    "nota": "leitura do gráfico"
+    "linha": "V_CB = 0 em R2 = 60 Ω",
+    "nota": "gráfico"
    },
    {
     "linha": "Rx/R3 = R1/R2",
-    "nota": "ponte equilibrada"
+    "nota": "mesma divisão nos dois ramos"
    },
    {
-    "linha": "Rx·R2 = R1·R3",
-    "nota": "multiplicação cruzada"
+    "linha": "Rx = (20 × 30)/60",
+    "nota": "substitui"
    },
    {
-    "linha": "Rx = 20·30/60",
-    "nota": "o 60 passa dividindo"
-   },
-   {
-    "linha": "Rx = 10 Ω",
+    "linha": "Rx = 600/60 = 10 Ω",
     "nota": "resultado"
    }
   ],
@@ -1143,7 +1133,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1c143527": {
   "n": "23",

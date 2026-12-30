@@ -562,15 +562,27 @@
    "pista": "Com a chave de R₄ fechada, quantos resistores ficam em paralelo?",
    "passos": [
     {
-     "faz": "Equivalente",
-     "conta": "R_eq = 1200/4 = 300 Ω",
-     "porque": "Quatro iguais em paralelo.",
+     "faz": "Conte os ramos com o alarme ativado",
+     "conta": "R = 1,2 kΩ = 1200 Ω",
+     "porque": "Ativar o alarme fecha a chave de R₄. Os quatro blocos, de 1,2 kΩ cada (k vale mil), ligam os mesmos dois fios da bateria: são 4 resistores em paralelo.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a resistência equivalente",
+     "conta": "R_eq = R/n → R_eq = 1200/4 = 300 Ω",
+     "porque": "Para n resistores iguais em paralelo, a corrente tem n caminhos iguais, e a resistência do conjunto é R dividido por n. Aqui, n = 4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Corrente total",
-     "conta": "i = 9,0/300 = 0,030 A = 30 mA",
-     "porque": "É a alternativa D.",
+     "faz": "Calcule a corrente total",
+     "conta": "i = U_b/R_eq → i = 9,0/300 = 0,030 A",
+     "porque": "É a lei de Ohm, U = R × i, com i isolado. U_b = 9,0 V é a tensão da bateria.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para mA",
+     "conta": "i = 0,030 × 1000 = 30 mA",
+     "porque": "1 A tem 1000 mA. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -581,7 +593,7 @@
     "B": "Sai de dar a corrente de um só bloco: 9,0/1200 = 7,5 mA.",
     "C": "Sai de esquecer o alarme (R₄): três em paralelo dão 400 Ω e 9,0/400 = 22,5 mA, cerca de 22 mA."
    },
-   "armadilha": "Esquecer de incluir R₄, que entra quando o alarme é ativado.",
+   "armadilha": "Esquecer R₄ leva à C (cerca de 22 mA). Com o alarme ativado, a chave fecha e são 4 blocos em paralelo, não 3.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente total com o alarme ativado.",
@@ -598,11 +610,15 @@
   "quadro": [
    {
     "linha": "R_eq = 1200/4 = 300 Ω",
-    "nota": "paralelo"
+    "nota": "4 iguais em paralelo"
    },
    {
-    "linha": "i = 9,0/300 = 30 mA",
-    "nota": "D"
+    "linha": "i = 9,0/300 = 0,030 A",
+    "nota": "lei de Ohm"
+   },
+   {
+    "linha": "i = 0,030 × 1000 = 30 mA",
+    "nota": "em mA"
    }
   ],
   "visual": null,
@@ -615,7 +631,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2d1c4842": {
   "n": "68",
