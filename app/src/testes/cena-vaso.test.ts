@@ -51,6 +51,12 @@ describe('o vaso ilustrado', () => {
 /** as folhas de verdade: [altura, escala na tela, largura a mais], medidas em 1440x900, 1280x800, 1440x789, 1366x768, 1280x720, 1366x657 e 1920x945 */
 const TELAS = [[360, 1.007, 0], [360, 0.888, 0], [360, 0.874, 101], [360, 0.847, 82], [360, 0.785, 87], [270, 0.776, 151], [330, 1.101, 151]];
 describe('a frase dentro do desenho', () => {
+  it('as duas linhas são um bloco só: em toda folha, 26 px na tela em cima, 1,15 vez isso embaixo, e entrelinha de 0,82 (a prancha de espaços)', () => {
+    for (const [H, z, extra] of TELAS) for (const m of C.linha.M) {
+      const T = [...C.nota(H, estado(C.linha, m.fim - 0.01), { z, extra }).matchAll(/<text[^>]*font-size:([\d.]+)px" x="[^"]+" y="([\d.]+)"/g)].map((x) => [+x[1], +x[2]]); expect(T).toHaveLength(2);
+      expect(T[0][0] * z, `${H} ${z}`).toBeCloseTo(26.2, 0); expect(T[1][0] / T[0][0]).toBeCloseTo(1.15, 2); expect((T[1][1] - T[0][1]) / T[1][0]).toBeCloseTo(0.82, 1); expect(T[1][1] - T[0][1]).toBeLessThan(T[1][0] * 0.84);
+    }
+  });
   it('até 6 palavras, e 26 px ou mais na tela, em toda folha', () => {
     for (const m of C.linha.M) expect(m.fala.split(/\s+/).length, m.fala).toBeLessThanOrEqual(6);
     for (const [H, z, extra] of TELAS) for (const m of C.linha.M) for (const x of C.nota(H, estado(C.linha, m.fim - 0.01), { z, extra }).matchAll(/<text[^>]*font-size:([\d.]+)px/g)) expect(+x[1] * z, `${H} ${z}`).toBeGreaterThanOrEqual(26);
@@ -59,7 +65,6 @@ describe('a frase dentro do desenho', () => {
     const ruim = new Set<string>(), e0 = 40 - extra / 2, e1 = 636 + extra / 2;
     for (const t of cada(12)) {
       const Q = leQuadro(C.desenho(H, E(t), extra)), F = leQuadro(C.nota(H, estado(C.linha, t), { z, extra })), fr: Nome[] = F.nomes.filter((n) => n.op > 0.3); if (!fr.length) continue;
-      if (fr.length > 1 && batem(fr[0], fr[1], 0)) ruim.add(`"${fr[0].s}" encosta em "${fr[1].s}"`);
       for (const n of fr) {
         if (n.x0 < e0 || n.x1 > e1 || n.y0 < 0 || n.y1 > H) ruim.add(`"${n.s}" sai da figura (${n.x0.toFixed(0)} a ${n.x1.toFixed(0)}, ${n.y0.toFixed(0)} a ${n.y1.toFixed(0)})`);
         for (const o of Q.nomes) if (o.op > 0.3 && batem(n, o, 1)) ruim.add(`"${n.s}" bate em "${o.s}"${o.c.includes('t-viaja') ? ' (que passa)' : ''}`);
