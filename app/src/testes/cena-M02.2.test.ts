@@ -30,10 +30,12 @@ describe.each(process.env.SABOTA ? [C.alturas[0]] : C.alturas)('altura %i', (H) 
     const u = Q.nomes.find((n) => n.s === 'dias')!; expect(u.x0 - dias.at(-1)!.x1).toBeLessThan(26); expect(u.x0).toBeGreaterThan(dias.at(-1)!.x1);
   });
   it('as contas: 6 · 10 = 60 e 60 sobre 4 = 15, e cada número sai do lugar dele no muro', () => {
-    const V = viagens((t: number) => q(H, t), L.dur); expect(V.map((v) => v.s)).toEqual(['6', '10', '60', '4', '15']);
+    const V = viagens((t: number) => q(H, t), L.dur); expect(V.map((v) => v.s)).toEqual(['6', '10', '60', '60', '4', '15']);
     const antes = q(H, L.M[1].ini + 0.5), n = (s: string, onde: (y: number, x: number) => boolean) => antes.nomes.find((k) => k.s === s && onde(k.y, k.x))!, perto = (p: [number, number], k: { x: number; y: number }) => expect(Math.hypot(p[0] - k.x, p[1] - k.y)).toBeLessThan(9);
-    perto(V[0].de, n('6', (y) => y > 24)); perto(V[1].de, n('10', (y) => y < 24)); perto(V[3].de, n('4', (y) => y > 24)); perto(V[4].ate, q(H, L.dur).nomes.find((k) => k.s === '15' && k.y < 24)!);
+    perto(V[0].de, n('6', (y) => y > 24)); perto(V[1].de, n('10', (y) => y < 24)); perto(V[4].de, n('4', (y) => y > 24)); perto(V[5].de, q(H, L.dur).nomes.find((k) => k.s === '15' && k.y < 24)!);
+    // o 60 é contado no muro, de 10 em 10, uma linha por vez, e só então vai para a conta
+    const c = L.M[2].trilhas.find((x) => x.nome === 'conta')!; for (let l = 0; l < 6; l++) { const Q = q(H, L.M[2].ini + c.a + ((l + 0.6) / 6) * (c.b - c.a)); expect(Q.nomes.filter((k) => k.x > 430 && k.op > 0.3 && /^\d0$/.test(k.s)).map((k) => +k.s)).toEqual(Array.from({ length: l + 1 }, (_, i) => 10 * (i + 1))); expect(contas(Q).join(' ')).not.toMatch(/60/); } perto(V[2].de, q(H, L.M[2].ini + c.b).nomes.find((k) => k.s === '60')!);
     const Q = q(H, L.dur); expect(contas(Q)).toEqual(expect.arrayContaining(['60', '4'])); expect(contas(Q).join(' ')).toMatch(/6 · 10 = 60/); expect(contas(Q).join(' ')).toMatch(/= 15/); expect((6 * 10) / 4).toBe(15);
-    const [quatro, dias] = [V[3], V[4]]; expect(quatro.t1).toBeLessThan(dias.t0); expect(q(H, quatro.t1 - 0.1).nomes.some((k) => k.s === '15' && k.c.includes('f-mao') && k.op > 0.02), 'o 15 da conta só entra depois do 4').toBe(false);
+    const [quatro, dias] = [V[4], V[5]]; expect(quatro.t1).toBeLessThan(dias.t0); expect(q(H, quatro.t1 - 0.1).nomes.some((k) => k.s === '15' && k.c.includes('f-mao') && k.op > 0.02), 'o 15 da conta só entra depois do 4').toBe(false);
   });
 });

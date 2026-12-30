@@ -31,11 +31,11 @@ describe.each(process.env.SABOTA ? [C.alturas[0]] : C.alturas)('altura %i', (H) 
       const n = q(H, L.dur).nomes.filter((k) => k.c.includes('t-m') && Math.abs((k.x0 + k.x1) / 2 - S.cx[i]) < 50).sort((a, b) => a.x0 - b.x0).map((k) => k.s).join(' ').replace(/ \)/, ')').replace('− f', '−f'); expect(n).toBe(nome);
     });
   });
-  it('cada curva só anda depois de o 2 dela chegar; o 2 vai para a altura 2, para o x = 2 e para o x = −2', () => {
+  it('a curva anda primeiro; só depois o 2 sai do gráfico (altura 2, x = 2 e x = −2) e entra na fórmula, que não existia antes', () => {
     const V = viagens((t: number) => q(H, t), L.dur); expect(V.map((v) => v.s)).toEqual(['2', '2', '2']);
-    V.forEach((v, i) => expect(v.t1, `gráfico ${i + 1}`).toBeLessThanOrEqual(hora('g' + (i + 1))[0] + 0.04));
-    expect(Math.abs(V[0].ate[1] - 7 - (S.y0 - 2 * S.ey))).toBeLessThan(1); expect(Math.abs(V[1].ate[0] - (S.cx[1] + 2 * S.ex))).toBeLessThan(1); expect(Math.abs(V[2].ate[0] - (S.cx[2] - 2 * S.ex))).toBeLessThan(7);
-    const n = q(H, L.dur).nomes, m = n.find((k) => k.s === '−' && Math.abs(k.y - S.y0 - 21) < 1)!, d = n.find((k) => k.s === '2' && Math.abs(k.x0 - m.x1) < 5)!; expect(Math.abs((m.x0 + d.x1) / 2 - (S.cx[2] - 2 * S.ex))).toBeLessThan(2.5);
+    V.forEach((v, i) => { expect(v.t0, `gráfico ${i + 1}`).toBeGreaterThanOrEqual(hora('g' + (i + 1))[1]); const nome = (t: number) => q(H, t).nomes.some((k) => k.op > 0.02 && k.c.includes('t-m') && !k.c.includes('t-viaja') && Math.abs((k.x0 + k.x1) / 2 - S.cx[i]) < 50); expect(nome(v.t0 - 0.05), `gráfico ${i + 1}: a fórmula antes do gráfico`).toBe(false); expect(nome(v.t1)).toBe(true); });
+    expect(Math.abs(V[0].de[1] - 7 - (S.y0 - 2 * S.ey))).toBeLessThan(1); expect(Math.abs(V[1].de[0] - (S.cx[1] + 2 * S.ex))).toBeLessThan(1); expect(Math.abs(V[2].de[0] - (S.cx[2] - 2 * S.ex))).toBeLessThan(7);
+    const m = q(H, L.dur).nomes.find((k) => k.s === '−2')!; expect(Math.abs((m.x0 + m.x1) / 2 - (S.cx[2] - 2 * S.ex))).toBeLessThan(2.5);
   });
   it('na virada, cada ponto troca de lado do eixo: a abertura passa de 1 para −1 sem sair do vértice', () => {
     const [a, b] = hora('g4'), ab: number[] = [];

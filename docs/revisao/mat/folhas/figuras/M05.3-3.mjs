@@ -1,7 +1,7 @@
 /**
- * Mover e virar: os quatro gráficos pequenos da página, um por vez. Em cada um a curva azul sai de cima da tracejada, que é x². O 2 sai
- * da fórmula e vai para o gráfico (dono, 30/12/2026): fora do parêntese ele é altura, e a curva sobe 2; dentro, ele é o x que faz o
- * parêntese dar 0, e é ali que o vértice vai parar. No último, cada ponto troca de lado do eixo.
+ * Mover e virar: os mesmos quatro gráficos pequenos da página, um por vez. Em cada um a curva azul sai de cima da tracejada, que é x², e o
+ * vértice vai até um número do eixo. Só depois o número sai do gráfico e entra na fórmula embaixo (dono, 30/12/2026: "Tem que aparecer
+ * primeiro no grafico e depois na equacao"). Fora do parêntese ele é altura; dentro, é o x em que o parêntese dá 0, e o vértice está ali.
  */
 import { texto, some, seg, seta, ponto, ret, plano, viaja, caixinha, deixa, caminho } from './ferramentas.mjs';
 import { monta } from './tempo.mjs';
@@ -9,17 +9,17 @@ export const cena = 'M05.3-3';
 export const desc = 'Quatro gráficos pequenos; o tracejado é x². Em f(x) + 2, a curva sobe 2. Em f(x − 2), o parêntese dá 0 no x = 2, e a curva vai para a direita. Em f(x + 2), dá 0 no x = −2, e ela vai para a esquerda. Em −f(x), ela vira para baixo.';
 export const alturas = [330, 300, 270, 240, 210];
 const K = 2, R = 2.3, /* até onde vai cada curva, para os dois lados */ MEIO = 5.1; // MEIO: metade da largura do 2, para o − encostar sem o 2 sair do lugar
-export const numeros = () => ({ k: K, menos: -K, zero: 0 });
+export const numeros = () => ({ k: K, menos: -K, zero: 0, um: 1, menosUm: -1 });
 export const dados = ['k', 'zero']; // o que a frase dá de saída
-const G = (i, com) => ({ ['v' + i]: { ate: 1, em: 1, reto: true, conta: 0.15 }, ['g' + i]: { ate: 1, em: 1.4, reto: true, depois: 'v' + i } });
+const G = (i) => ({ ['g' + i]: { ate: 1, em: 0.8, reto: true, conta: 0.4 }, ['v' + i]: { ate: 1, em: 1.1, reto: true, conta: 0.8, depois: 'g' + i } });
 export const roteiro = {
   comeco: { base: 1, tudo: 0, a1: 0, a2: 0, a3: 0, a4: 0, v1: 0, v2: 0, v3: 0, g1: 0, g2: 0, g3: 0, g4: 0 },
   momentos: [
     { fala: 'Tracejado: f(x) = x², vértice no {zero}.', luz: { tudo: 1 } },
-    { fala: ['Com + {k} fora do f(x):', { com: 'g1', t: ' sobe {k}.' }], luz: { a1: 1 }, move: G(1) },
-    { fala: ['x − {k} dá {zero}', { com: 'g2', t: ' se x = {k}: vai à direita.' }], luz: { a2: 1 }, move: G(2) },
-    { fala: ['x + {k} dá {zero}', { com: 'g3', t: ' se x = {menos}: vai à esquerda.' }], luz: { a3: 1 }, move: G(3) },
-    { fala: ['O − troca o sinal da altura:', { com: 'g4', t: ' vira.' }], luz: { a4: 1 }, move: { g4: { ate: 1, em: 1.6, reto: true }, a4: { ate: 0, em: 0.25, depois: 'g4', apos: 0.6 } } },
+    { fala: ['A curva sobe {k}:', { com: 'v1', t: ' é f(x) + {k}.' }], luz: { a1: 1 }, move: G(1) },
+    { fala: ['Vértice no {k}:', { com: 'v2', t: ' x − {k} dá {zero} ali.' }], luz: { a2: 1 }, move: G(2) },
+    { fala: ['Vértice no {menos}:', { com: 'v3', t: ' x + {k} dá {zero} ali.' }], luz: { a3: 1 }, move: G(3) },
+    { fala: ['A curva vira:', { com: 'g4', t: ' a altura troca de sinal.' }], luz: { a4: 1 }, move: { g4: { ate: 1, em: 1.6, reto: true }, a4: { ate: 0, em: 0.25, depois: 'g4', apos: 1 } } },
   ],
 };
 export const linha = monta(roteiro, numeros);
@@ -41,19 +41,21 @@ export const desenho = (H, E = linha.fim) => {
     // a seta mostra quanto o vértice andou
     if (g > 0.12 && i === 0) o += seta(cx, y0, cx, Y(dy), 'f-arco'); if (g > 0.12 && (i === 1 || i === 2)) o += seta(cx, y0, X(dx), y0, 'f-arco');
     pts += some(ponto(X(dx), Y(dy), 'f-A', 5), Math.max(vez * (g < 1 ? 1 : luz), E.tudo));
-    if (i === 3) pts += [-1.5, 1.5].map((x) => some(ponto(X(x), Y(a * x * x), 'f-A', 4), luz)).join(''); // dois pontos mostram a altura trocando de sinal
-    // no 2 e no −2, o parêntese dá 0: a conta fica escrita embaixo
-    if (i === 1 || i === 2) letras += some(texto(cx + 7, y0 + 46, i === 1 ? `${N.k} − ${N.k} = ${N.zero}` : `−${N.k} + ${N.k} = ${N.zero}`, { c: 'l semh', a: 'start', solto: true }), fase(g, 0.4, 0.8));
-    // o nome, com o 2 numa peça à parte: é ele que sai da fórmula e vai para o gráfico
     const y = H - 40, ox = i === 2 ? cx + 13 : cx - (i === 3 && g > 0.5 ? 28 : 13); letras += some(texto(cx, H - 10, diz[i]), fase(g, 0.3, 0.6)) + some(texto(ox, y0 + 21, N.zero, { c: 'semh', solto: true }), i === 3 ? Math.max(1 - fase(g, 0, 0.2), fase(g, 0.85, 1)) : 1); // na última, a curva passa por cima do 0: ele sai e volta ao lado dela
-    if (i === 3) { const cor = luz > 0 ? 'm semh' : 'm p semh'; letras += texto(cx - 20.4, y, '−', { c: cor, solto: true }) + texto(cx - 11.5, y, 'f(x)', { c: cor, a: 'start', solto: true }); o += some(ret(cx - 28, y - 20, 15, 25, 'f-vez', 5), luz); continue; }
-    const cor = luz > 0 ? 'm semh' : 'm p semh', [pre, xk, pos] = [['f(x) +', cx + 33, ''], ['f(x −', cx + 24, ')'], ['f(x +', cx + 24, ')']][i], alvo = i === 0 ? { x: cx + 35, y: Y(K) + 7, l: 'n' } : { x: i === 1 ? X(K) : X(-K) + 5, y: y0 + 21, l: 'n' };
-    letras += texto(xk - 11, y, pre, { c: cor, a: 'end', solto: true }) + (pos ? texto(xk + 8.5, y, pos, { c: cor, a: 'start', solto: true }) : '') + some(texto(xk, y, N.k, { c: cor, solto: true }), deixa(v));
-    const neg = i === 2 ? fase(v, 0.5, 0.8) : 0; // o − do −2 já espera o 2, para ele nunca pousar sozinho à esquerda do 0
-    o += some(ret(xk - 7.5, y - 20, 15, 25, 'f-vez', 5), luz) + (v >= 1 || neg ? some(ret(alvo.x - 9.5 - (i === 2 ? 10 : 0), alvo.y - 20, 19 + (i === 2 ? 10 : 0), 25, 'f-vez', 5), luz * (v >= 1 ? 1 : neg)) : '');
-    voo += viaja(v, { x: xk, y, l: 'm' }, alvo, N.k, { sai: [0, -30], chega: [0, i === 0 ? 40 : 26] });
-    if (i === 0) o += some(seg(cx, Y(K), cx + 25, Y(K), 'f-pj'), fase(v, 0.6, 0.95)); // a altura 2, onde o vértice vai parar
-    letras += (neg > 0 ? some(texto(alvo.x - MEIO, alvo.y, '−', { c: 'semh', a: 'end', solto: true }), neg) : '') + (v >= 1 ? texto(alvo.x, alvo.y, N.k, { c: 'semh', solto: true }) : '');
+    const cor = luz > 0 ? 'm semh' : 'm p semh', y21 = y0 + 21;
+    if (i === 3) { // dois pontos na altura 1 descem para a altura −1, e o − entra na fórmula com eles
+      pts += [-1, 1].map((x) => some(ponto(X(x), Y(a * x * x), 'f-A', 4), luz)).join(''); letras += some(texto(cx + 27, Y(1) + 5, N.um, { c: 'semh', solto: true }), luz * (1 - fase(g, 0, 0.2))) + some(texto(cx + 30, Y(-1) + 5, '−1', { c: 'semh', solto: true }), luz * fase(g, 0.8, 1));
+      const op = fase(g, 0.4, 0.6); o += some(ret(cx - 28, y - 20, 15, 25, 'f-vez', 5), luz * op); letras += some(texto(cx - 20.4, y, '−', { c: cor, solto: true }) + texto(cx - 11.5, y, 'f(x)', { c: cor, a: 'start', solto: true }), op); continue;
+    }
+    // no gráfico: o número do eixo em que o vértice vai parar. Na primeira, a altura 2; nas outras duas, o x = 2 e o x = −2
+    const alvo = i === 0 ? { x: cx + 35, y: Y(K) + 7, l: 'n' } : { x: i === 1 ? X(K) : X(-K) + 5, y: y21, l: 'n' }, largo = i === 2 ? 10 : 0, visto = Math.max(luz, g > 0 ? 1 : 0), marca = i === 2 ? texto(alvo.x + MEIO, alvo.y, `−${N.k}`, { c: 'semh', a: 'end', solto: true }) : texto(alvo.x, alvo.y, N.k, { c: 'semh', solto: true });
+    if (i === 0) o += some(seg(cx, Y(K), cx + 25, Y(K), 'f-pj'), visto);
+    o += some(ret(alvo.x - 9.5 - largo, alvo.y - 20, 19 + largo, 25, 'f-vez', 5), luz); letras += some(marca, visto * (i === 2 ? 1 : deixa(v)));
+    // na fórmula: ela se escreve quando o número sai do gráfico, com o lugar dele vazio, e ele chega
+    const [pre, xk, pos] = [['f(x) +', cx + 33, ''], ['f(x −', cx + 24, ')'], ['f(x +', cx + 24, ')']][i], nasce = fase(v, 0, 0.12);
+    letras += some(texto(xk - 11, y, pre, { c: cor, a: 'end', solto: true }) + (pos ? texto(xk + 8.5, y, pos, { c: cor, a: 'start', solto: true }) : ''), nasce) + (v >= 1 ? texto(xk, y, N.k, { c: cor, solto: true }) : '');
+    o += some(ret(xk - 7.5, y - 20, 15, 25, 'f-vez', 5), luz * nasce);
+    voo += viaja(v, alvo, { x: xk, y, l: 'm' }, N.k, { sai: [0, i === 0 ? 40 : 26], chega: [0, -30] });
   }
   return o + pts + letras + voo;
 };
