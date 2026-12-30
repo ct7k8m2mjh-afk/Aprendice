@@ -82,6 +82,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F11.6 | 90 | 570 | 564 | 90 | 26 de 90 (1ª); 2ª: letras certas em todas, 61 de 64 só com a resolução; 3 tiveram 3ª correção | todas conferem; P4de453e6 e Pc292916a com ressalva |
 | F11.7 | 36 | 232 | 230 | 36 | 12 de 36 (1ª); 2ª: letras certas em todas, 21 de 24 só com a resolução; 2 tiveram 3ª correção | todas conferem; P475c2bc7 (UPE 2022) com print cortado, urgente |
 | F11.8 | 12 | 69 | 68 | 12 | 9 de 12 (1ª); 2ª: letras certas em todas, 2 de 3 só com a resolução | todas conferem |
+| F11.5 | 86 | 504 | 502 | 86 | 4 de 86 (1ª); 2ª: letras certas em todas, 78 de 82 só com a resolução; exceção: P8b03c753, letra errada também na 2ª, passo reescrito (3ª tentativa pedida); 4 tiveram 3ª correção | todas conferem |
 
 ## Para a coordenação
 
@@ -405,6 +406,6 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F11.5 e F12.2 (2ª rodada do leigo), F11.9 e F12.1 (professor novo), F12.2 a F12.5 (corretor); no fim: professor novo nos patch3, varrer frações soltas (trabalho/barra.ts), tela, testes
+## CONTINUAR DE: F11.9 e F12.1 (2ª rodada do leigo), F12.2 (3ª tentativa de P42817189; lotes 4 e 5 com o corretor), F12.3 e F12.5 (corretor), F12.4 (professor novo); 3ª tentativa do leigo em P8b03c753 (F11.5); no fim: professor novo nos patch3, varrer frações soltas (trabalho/barra.ts), tela, testes
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
