@@ -17,7 +17,7 @@ conta 1 (corrigidos lote a lote).
 
 ORDEM DO DONO (22/12): "realize todas sem parar e depois publique": terminar todos os conteúdos de Geografia (até G13.2) sem pedir confirmação e então publicar no ar.
 RETOMADA em 30/12/2026 por ordem do dono ("Comtinue e nao pare ate terminar"); tinha ficado pausada desde 22/12.
-TERMINADA a revisão em 30/12/2026: 2.684 questões em todas as etapas. Segunda fase feita: auditoria de 100% (G01.1 a G13.2), fatos conferidos em fonte de G06.3 a G10.1 (o resto teve busca na própria auditoria), textos acima de 385 palavras enxugados e refeitos pelo aluno iniciante, passos altos demais divididos. CONTINUAR DE: telas (varre.cjs, 1280 e 1440) no site montado e publicação por ordem do dono.
+TERMINADA a revisão em 30/12/2026: 2.684 questões em todas as etapas. Segunda fase feita: auditoria de 100% (G01.1 a G13.2), fatos conferidos em fonte de G06.3 a G10.1 (o resto teve busca na própria auditoria), textos acima de 385 palavras enxugados e refeitos pelo aluno iniciante, passos altos demais divididos. Telas de todas as questões conferidas (1280 escuro e 1440 claro) e PUBLICADA em 30/12/2026 (commit f2b0f694b). CONTINUAR DE: nada; só as pendências de "Para a coordenação".
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
