@@ -396,6 +396,11 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   (baixa) "(" fica sozinho no fim da linha antes de fração (P7263a3bd, E); afirmativa com T₂ ou ΔT é desenhada como conta, com "IV:" solto
   (Pb842b6e6, Pa4853a60). De dado, corrigidos por programa em toda a Física: último passo que só repetia a conta do anterior (36 questões) e
   frações que não empilhavam, como "Imp/Δv" e "|q|/m" (cerca de 85 questões).
+- F11 e F12 (23 questões; 1440 claro e 1280 escuro): sem erro de console, rolagem lateral ou animação travada. De código:
+  (média) o marca-texto da folha cai sempre no último item do passo, mesmo quando ele é o descartado (P2ce90036, Pe7504e05, Pc4869b3f;
+  contornado nos dados destas três); (média) número com espaço de milhar quebra entre linhas, "4 / 500 W" (P1944fcc1; falta espaço
+  inquebrável); (baixa) "ao" sai na letra de conta no meio da frase (Paaf25064, Pbac3da11, P7a81b2b1); (baixa) a nota do passo seguinte
+  aparece junto da linha anterior (P1944fcc1). De dado, corrigidos: notas iguais seguidas ao lado das linhas ficam só na primeira, em toda a Física.
 - F03.1–F03.5 (P8a70f9d5, P34d3dead, P597dab55, P95e35cfe, P00f118ba, Pd2e87147; 1440 claro e 1280 escuro): sem erro de
   console, rolagem lateral ou animação travada. De código, confirmado na captura:
   **(média) o motor risca termo que não se cancela**, em P34d3dead: no passo 1, "f = µ × M × g = 0,1 × 200 × 10" sai com o 0,1
