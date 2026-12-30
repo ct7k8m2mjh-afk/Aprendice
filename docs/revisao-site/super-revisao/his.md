@@ -19,7 +19,7 @@ CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
 H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 (31) fechado (auditado; P7191635b anulada; leigo fechou todas); H03.3 no professor.
 Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
--2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b.
+-2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b, P570c434c.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -149,6 +149,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P3af6a54d (UFSM 2025 · questão 35, H03.3, oficial B): anulada pela SR-7 (30/12): os dois professores às cegas marcaram D; a B generaliza o que o texto não sustenta.
 
 - P7191635b (UFSM 2024 q33, H03.2, oficial E): anulada pela SR-7 (30/12): a afirmativa I (porcos "preteridos") é exagerada; dois especialistas às cegas marcaram E e dois marcaram D: duas alternativas defensáveis.
+
+- P570c434c (UFSM 2024 q27, H03.1, oficial D; estava no ar sem resolução): anulada pela SR-7 (30/12): as afirmativas I e IV trazem restrições que não se confirmam; o especialista às cegas marcou B e o auditor não chegou à D. A resolução escrita fica no arquivo-fonte.
 
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
