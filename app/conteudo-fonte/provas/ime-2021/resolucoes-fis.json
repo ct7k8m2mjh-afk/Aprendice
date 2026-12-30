@@ -1946,38 +1946,44 @@
    "passos": [
     {
      "faz": "Separe o vertical do horizontal",
-     "conta": "B vertical → F = q·v×B horizontal → vertical: só a gravidade | horizontal: MCU",
-     "porque": "A força magnética é perpendicular a B; com B vertical ela fica no plano horizontal e não altera a queda.",
+     "conta": "B vertical: força magnética horizontal | na vertical: só a gravidade | na horizontal: gira em círculo",
+     "porque": "A força magnética é sempre perpendicular ao campo. Com B vertical, ela não mexe na subida nem na queda: só faz a partícula girar na horizontal.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache o tempo que resta até o solo",
-     "conta": "tempo de voo = 2v0 sen α/g → Δt = 2v0 sen α/g − t1",
-     "porque": "Como o movimento vertical não muda, a partícula chega ao solo no mesmo instante de um lançamento comum.",
+     "faz": "Ache o tempo que resta",
+     "conta": "tempo de subida = (v₀ × sen α)/g | Δt = (2 × v₀ × sen α)/g − t₁",
+     "porque": "v₀ × sen α é a velocidade vertical inicial, e a gravidade tira g dela a cada segundo. O voo todo dura o dobro da subida; já passou t₁, e Δt é o que falta para o solo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o tempo de uma volta",
+     "conta": "q × v × B = (m × v²)/R → R = (m × v)/(q × B) | T = (2 × π × R)/v = (2 × π × m)/(q × B)",
+     "porque": "Aqui v é a velocidade horizontal. A força magnética faz o papel da centrípeta. O período T é a volta, 2 × π × R, dividida por v, que cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Imponha voltas inteiras",
-     "conta": "T = 2πm/(qB) | voltar a x1 → Δt = n · T → B = (2πm · n)/(q · Δt)",
-     "porque": "O círculo horizontal começa em x1; a partícula só volta a esse ponto ao fim de cada volta completa.",
+     "conta": "Δt = n × T → Δt = (n × 2 × π × m)/(q × B) → B = (n × 2 × π × m)/(q × Δt)",
+     "porque": "A partícula começa a girar em x₁ e só volta a esse ponto depois de cada volta completa. O n é o número de voltas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha o menor B",
-     "conta": "n = 1 → B = 2πm/(q(2v0 sen α/g − t1))",
-     "porque": "B cresce com n, então o menor campo é o de uma volta só no tempo restante. É a alternativa A.",
+     "faz": "Escolha o menor campo",
+     "conta": "n = 1: B = (2 × π × m)/(q × Δt)",
+     "porque": "B cresce com n: o menor campo é o de uma volta só. Com o Δt do segundo passo, é a alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — B = 2πm/(q(2v0 sen α/g − t1)).",
+   "resposta": "Alternativa A — B = (2 × π × m)/(q × Δt), com Δt = (2 × v₀ × sen α)/g − t₁.",
    "checagem": "Confira a unidade: m/(q·t) dá kg/(C·s), que é o tesla, pois de F = qvB sai B = N/(C·m/s) = kg/(C·s). E o limite: se t1 se aproximar do tempo de voo, Δt vai a zero e B cresce sem limite, já que não sobra tempo para dar a volta.",
    "erradas": {
-    "B": "Sai de usar meia volta: Δt = T/2 dá πm/(q·Δt), mas depois de meia volta a partícula está no lado oposto do círculo, longe de x1.",
-    "C": "Sai de usar v0 sen α/g, o tempo até a altura máxima, como se a partícula chegasse ao solo no topo; o tempo de voo é 2v0 sen α/g.",
-    "D": "Sai de usar duas voltas (n = 2): 4πm/(q·Δt) também faz a partícula cair em x1, mas não é o menor campo.",
-    "E": "Não confere: junta meia volta (πm) com v0 sen α/(2g), que nem é o tempo até o topo (v0 sen α/g) nem o tempo de voo (2v0 sen α/g)."
+    "B": "Sai de usar meia volta: Δt = T/2 dá B = (π × m)/(q × Δt). Mas, depois de meia volta, a partícula está do lado oposto do círculo, longe de x₁.",
+    "C": "Sai de usar (v₀ × sen α)/g, o tempo só da subida, como se a partícula chegasse ao solo no ponto mais alto. O voo inteiro dura o dobro.",
+    "D": "Sai de usar duas voltas (n = 2): a partícula também cai em x₁, mas esse não é o menor campo. Com uma volta, B é a metade.",
+    "E": "Quem marca E usa meia volta e ainda erra o tempo de voo, dividindo por 2 em vez de multiplicar: (v₀ × sen α)/(2 × g). O certo é uma volta inteira e (2 × v₀ × sen α)/g."
    },
-   "armadilha": "Esquecer que o tempo disponível é o tempo de voo que sobra depois de t1, ou usar meia volta: só volta inteira devolve a partícula ao ponto x1.",
+   "armadilha": "Usar meia volta no lugar da volta inteira leva à alternativa B. Depois de meia volta, a partícula está do outro lado do círculo, longe de x₁.",
    "alerta": "",
    "essencial": {
     "pede": "O menor campo magnético vertical para a partícula cair exatamente sob o ponto em que o campo foi ligado.",
@@ -1993,20 +1999,40 @@
   ],
   "quadro": [
    {
-    "linha": "B vertical → F horizontal → queda não muda",
-    "nota": "separar os movimentos"
+    "linha": "B vertical: força magnética horizontal",
+    "nota": "perpendicular a B"
    },
    {
-    "linha": "Δt = 2v0 sen α/g − t1",
-    "nota": "tempo restante de voo"
+    "linha": "na vertical: só a gravidade",
+    "nota": "queda não muda"
    },
    {
-    "linha": "Δt = n · 2πm/(qB) → B = (2πm · n)/(q · Δt)",
-    "nota": "voltas inteiras"
+    "linha": "na horizontal: gira em círculo",
+    "nota": "volta ao mesmo ponto"
    },
    {
-    "linha": "n = 1 → B = 2πm/(q(2v0 sen α/g − t1))",
-    "nota": "menor B"
+    "linha": "tempo de subida = (v₀ × sen α)/g",
+    "nota": "até a velocidade vertical zerar"
+   },
+   {
+    "linha": "Δt = (2 × v₀ × sen α)/g − t₁",
+    "nota": "voo todo menos t₁"
+   },
+   {
+    "linha": "q × v × B = (m × v²)/R → R = (m × v)/(q × B)",
+    "nota": "a magnética faz a curva"
+   },
+   {
+    "linha": "T = (2 × π × R)/v = (2 × π × m)/(q × B)",
+    "nota": "v cancela"
+   },
+   {
+    "linha": "Δt = n × T → Δt = (n × 2 × π × m)/(q × B) → B = (n × 2 × π × m)/(q × Δt)",
+    "nota": "só volta inteira cai em x₁"
+   },
+   {
+    "linha": "n = 1: B = (2 × π × m)/(q × Δt)",
+    "nota": "uma volta só"
    }
   ],
   "visual": null,
@@ -2024,6 +2050,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
