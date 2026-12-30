@@ -9,7 +9,7 @@ import { questoesVencidas } from '../logica/estatisticas';
 import { retirada } from '../estado/migracao';
 import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { ehNivel, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
-import { Carregando, cap, formataTempo, useTitulo } from '../ui/comum';
+import { Carregando, cap, formataTempo, seguraEnter, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, questaoEmTexto, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
 import { CartaoTeoriaView } from './Tema';
@@ -197,7 +197,11 @@ export function QuestaoTela() {
         e.preventDefault();
         if (e.repeat) return; // tecla segurada: um toque, um passo
         if (!revelado) confirma();
-        else if (Date.now() - reveladoEm.current > 900) { if (avancaParte.current) avancaParte.current(); else vaiPara(prox); }
+        else if (Date.now() - reveladoEm.current > 900) {
+          // com a Teoria ou a Fonte abertas ao lado, primeiro volta à resolução, que ainda pode ter partes por ver
+          if (dupla && aba !== 'res') setAba('res');
+          else if (avancaParte.current) avancaParte.current(); else vaiPara(prox);
+        }
       }
       else if (k === 'H' && !revelado) { setPista(true); setAba('res'); }
       else if (k === 'P' && !revelado) crono.alterna();
@@ -296,8 +300,8 @@ export function QuestaoTela() {
                 </>
               ) : (
                 <>
-                  {ant && <button className="q-ant" onClick={() => vaiPara(ant, true)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
-                  <button key="proxima" className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+                  {ant && <button className="q-ant" onClick={() => vaiPara(ant, true)} onKeyDown={seguraEnter} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
+                  <button key="proxima" className="btn btn-conf" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
                 </>
               )}
             </RespostaCartao>
@@ -311,13 +315,13 @@ export function QuestaoTela() {
                 dupla ? (
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
                     avanca: avancaParte,
-                    fim: <button className={'btn' + (!prox && continuaRevisao ? ' longo' : '')} onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>,
+                    fim: <button className={'btn' + (!prox && continuaRevisao ? ' longo' : '')} onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>,
                   }} />
                 ) : <>
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
                   <div className="q-lado-fim">
-                    {ant ? <button className="btn sec" onClick={() => vaiPara(ant, true)}><Icone nome="esquerda" /> Anterior</button> : <span />}
-                    <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+                    {ant ? <button className="btn sec" onClick={() => vaiPara(ant, true)} onKeyDown={seguraEnter}><Icone nome="esquerda" /> Anterior</button> : <span />}
+                    <button className="btn" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
                   </div>
                 </>
               ) : (

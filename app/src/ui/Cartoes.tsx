@@ -1,4 +1,4 @@
-import { Fragment, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as TeclaReact, type ReactNode } from 'react';
+import { Fragment, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Completar, Flashcard, MateriaId } from '../dados/tipos';
 import { confereCompletarDet, criaCorretor, type Correcao, type Veredito } from '../logica/correcao';
@@ -16,6 +16,7 @@ import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { partesFracao } from '../logica/fracao';
 import { Protecao } from './Protecao';
+import { seguraEnter } from './comum';
 
 export type Nota = 'a' | 'q' | 'e';
 
@@ -42,10 +43,6 @@ export function Gosto({ m, id, tipo, mod }: { m: MateriaId; id: string; tipo?: s
     </div>
   );
 }
-
-/** Enter segurado: a repetição da tecla não aciona o botão. O foco vai a ele logo depois da correção, e o mesmo toque que
- *  corrigiu não pode avançar (30/12/2026). */
-const seguraEnter = (e: TeclaReact) => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); };
 
 export function BotoesNota({ aoNotar, sugestao, rec, foca }: { aoNotar: (n: Nota) => void; sugestao?: Nota | null; rec?: Parameters<typeof quandoVolta>[0]; foca?: boolean }) {
   // teclas 1, 2 e 3 só levam o foco ao botão (Errei, Quase, Acertei); quem confirma é o aluno, com Enter ou clique.

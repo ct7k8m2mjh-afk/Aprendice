@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import { Icone } from './Icone';
+import { seguraEnter } from './comum';
 
 /**
  * Correção em partes (dono, 02/12/2026): no computador, a resolução cabe inteira no painel da direita, sem rolagem.
@@ -111,7 +112,7 @@ export function Paginas({ pecas, fim, inicio, chave, avanca }: { pecas: Peca[]; 
       </div>
       <nav className="pg-pe" aria-label="Partes da resolução">
         {atual > 0
-          ? <button type="button" className="btn sec" onClick={() => vai(atual - 1)}><Icone nome="esquerda" /> Anterior</button>
+          ? <button type="button" className="btn sec" onClick={() => vai(atual - 1)} onKeyDown={seguraEnter}><Icone nome="esquerda" /> Anterior</button>
           : inicio ?? <span />}
         {total > 1 ? (
           <span className="pg-pontos">
@@ -125,7 +126,7 @@ export function Paginas({ pecas, fim, inicio, chave, avanca }: { pecas: Peca[]; 
           </span>
         ) : <span />}
         {atual < total - 1
-          ? <button type="button" className="btn" onClick={() => vai(atual + 1)}>{rotuloParte(pecas[pags?.[atual + 1]?.[0] ?? -1]?.id)} <Icone nome="direita" /></button>
+          ? <button type="button" className="btn" onClick={() => vai(atual + 1)} onKeyDown={seguraEnter}>{rotuloParte(pecas[pags?.[atual + 1]?.[0] ?? -1]?.id)} <Icone nome="direita" /></button>
           : fim}
       </nav>
     </div>

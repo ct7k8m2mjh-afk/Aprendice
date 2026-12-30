@@ -90,4 +90,37 @@ describe('Enter na correção passa as partes antes da próxima questão', () =>
     t.tecla('Enter');
     expect([onde, t.parte()]).toEqual(['/m/mat/q/PQ1', 'Parte 2 de 4']);
   });
+  // achados do revisor, 30/12/2026
+  it('com a Teoria ou a Fonte aberta, Enter volta à resolução em vez de ir à próxima questão', async () => {
+    const t = await abre();
+    t.tecla('A'); t.tecla('Enter'); await espera();
+    relogio += 1500;
+    for (const nome of ['Teoria', 'Fonte']) {
+      const aba = [...t.el.querySelectorAll<HTMLElement>('.q-lado button')].find((b) => b.textContent?.trim() === nome)!;
+      act(() => aba.click());
+      expect(t.parte(), nome).toBe('');
+      t.tecla('Enter'); // o foco está na página (o aluno clicou no texto), não na aba
+      expect([onde, t.parte()], nome).toEqual(['/m/mat/q/PQ1', 'Parte 1 de 4']);
+    }
+    t.tecla('Enter');
+    expect([onde, t.parte()]).toEqual(['/m/mat/q/PQ1', 'Parte 2 de 4']);
+  });
+  it('Enter segurado com o foco no botão do painel, ou no da próxima questão, não passa nada', async () => {
+    const t = await abre();
+    t.tecla('A'); t.tecla('Enter'); await espera();
+    relogio += 1500;
+    const doPainel = () => [...t.el.querySelectorAll<HTMLElement>('.pg-pe .btn')].pop()!;
+    const segura = () => { for (let i = 0; i < 6; i++) t.tecla('Enter', true); };
+    act(() => { doPainel().focus(); doPainel().click(); });
+    expect(t.parte()).toBe('Parte 2 de 4');
+    doPainel().focus(); segura();
+    expect([onde, t.parte()]).toEqual(['/m/mat/q/PQ1', 'Parte 2 de 4']);
+    t.tecla('Enter'); // um toque passa uma parte, também pelo botão
+    expect(t.parte()).toBe('Parte 3 de 4');
+    act(() => doPainel().click());
+    expect([t.parte(), t.botao()]).toEqual(['Parte 4 de 4', 'Próxima questão']);
+    doPainel().focus(); segura();
+    t.el.querySelector<HTMLElement>('.q-cartao .btn-conf')!.focus(); segura();
+    expect(onde).toBe('/m/mat/q/PQ1');
+  });
 });
