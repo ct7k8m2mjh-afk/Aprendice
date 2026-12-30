@@ -19,7 +19,7 @@ CONTINUAR DE (30/12): H02.1 e H02.2 fechados (commitados; tela conferida). H02.3
 (auditados; leigo fechou todas; P3c640aa5 com ressalva do leigo sobre a ordem do batismo, já no alerta).
 H02.5 (37) fechado (auditado; leigo fechou todas; Pb7e64c43 anulada). H02.6 (48) fechado (auditado; leigo fechou todas). H02.7 (33) fechado (auditado; leigo fechou todas); H02.8 (28) fechado (auditado; leigo fechou todas); H02.9 (40) fechado (auditado; leigo fechou todas). H03.1 (71) fechado (auditado; P1a2ce454 anulada; leigo fechou todas, menos P7636c995). H03.2 (31) fechado (auditado; P7191635b anulada; leigo fechou todas); H03.3 (19) fechado (auditado; P3af6a54d anulada; leigo fechou todas). H03.4 (20) fechado (auditado; leigo fechou todas). H03.5 (85) no professor; H03.6 e H03.7 no professor e no leigo.
 Depois: H03.2 em diante, na ordem de `sr3.py subs his`. No fim da matéria: auditoria de H01.1–H02.2 (H01.1-1aud e
--2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b, P570c434c, Pe42eec00.
+-2aud já auditados; falta conferente e aplicar). Anuladas no intervalo: P27384f69, Pe49c4e55, P4837704b, Pd3f20a6e, Pb7e64c43, P1a2ce454, P3af6a54d, P7191635b, P570c434c, Pe42eec00, Pb1506373.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -159,6 +159,8 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P570c434c (UFSM 2024 q27, H03.1, oficial D; estava no ar sem resolução): anulada pela SR-7 (30/12): as afirmativas I e IV trazem restrições que não se confirmam; o especialista às cegas marcou B e o auditor não chegou à D. A resolução escrita fica no arquivo-fonte.
 
 - Pe42eec00 (Acafe 2023 Verão q56, H03.7, oficial B): anulada pela SR-7 (30/12): a B diz que a Espanha governava a Holanda; os dois professores às cegas marcaram C.
+
+- Pb1506373 (UERJ 2026 2º EQ q60, H03.5, oficial D): anulada pela SR-7 (30/12): os dois professores às cegas marcaram B.
 
 Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo nota):
 
