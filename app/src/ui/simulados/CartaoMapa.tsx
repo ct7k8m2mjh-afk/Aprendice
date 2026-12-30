@@ -2,15 +2,18 @@ import { Link } from 'react-router-dom';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Icone } from '../Icone';
 import { plural } from '../comum';
-import { LINKS_DO_CATALOGO, ROMANOS, falaDoCartao, quantosVestibulares, verboDoCartao, type Escolha, type Grupo, type Instituicao, type Sugestao } from '../../logica/mapaProvas';
+import { LINKS_DO_CATALOGO, ROMANOS, falaDoCartao, quantosVestibulares, rotuloDosAtalhos, verboDoCartao, type Escolha, type Grupo, type Instituicao, type Sugestao } from '../../logica/mapaProvas';
 import type { ParteEnem } from '../../logica/simulados';
 import { setasDoGrupo } from './setas';
 
 /** O que o corpo do cartão do mapa mostra, do mais específico ao mais geral: o resultado da busca, a prova escolhida,
- *  a lista de uma cidade, o estado aberto ou, no Brasil inteiro, os atalhos do aluno. */
+ *  a lista de uma cidade, o estado aberto ou, no Brasil inteiro, os atalhos do aluno ("Suas provas" para quem escolheu
+ *  provas-alvo; "Prova nacional", com o ENEM, para quem ainda não escolheu). */
 export interface CartaoMapaProps {
   /** resultado da busca; null quando nada foi digitado */
   sug: { linhas: Sugestao[]; mais: number } | null;
+  /** a busca deu num estado que ainda não tem prova: a frase do mapa ("Ainda não temos provas da Bahia."); vazio nos outros casos */
+  semProva: string;
   escolha: Escolha | null;
   lugar: Grupo | null;
   /** o estado aberto: nome e instituições */
@@ -19,7 +22,8 @@ export interface CartaoMapaProps {
   /** para onde a seta do cartão volta ("São Paulo"); null no Brasil inteiro */
   voltaPara: string | null;
   aoVoltar: () => void;
-  aoAbrirProva: (id: string) => void;
+  /** `ano`: o ano digitado na busca ("enem 2024"); a prova abre nele */
+  aoAbrirProva: (id: string, ano?: string) => void;
   aoAbrirCidade: (id: string) => void;
   aoAbrirUf: (uf: string) => void;
   aoTrocarAno: (ano: string) => void;
@@ -46,7 +50,7 @@ export function CartaoMapa(p: CartaoMapaProps) {
   const cabeca = (nome: string, extra?: ReactNode) => <div className="sbr-cab">{seta}<h3 className="sbr-nome">{nome}</h3>{extra}</div>;
 
   if (p.sug) {
-    if (!p.sug.linhas.length) return <p className="sbr-cvazio" role="status">Não achamos essa prova.<span>Tente o nome da universidade, da cidade ou do estado.</span></p>;
+    if (!p.sug.linhas.length) return <p className="sbr-cvazio" role="status">{p.semProva || 'Não achamos essa prova.'}<span>Tente o nome da universidade, da cidade ou do estado.</span></p>;
     // setas para cima e para baixo andam pela lista; acima da primeira linha, o foco volta ao campo
     const anda = (ev: KeyboardEvent<HTMLUListElement>) => {
       if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
@@ -61,7 +65,7 @@ export function CartaoMapa(p: CartaoMapaProps) {
         <ul className="sbr-sug" aria-label="Resultados da busca" onKeyDown={anda}>
           {p.sug.linhas.map((x, i) => (
             <li key={x.tipo + (x.tipo === 'uf' ? x.uf : x.id)}>
-              <button type="button" data-k={`sug:${i}`} onClick={() => (x.tipo === 'uf' ? p.aoAbrirUf(x.uf) : x.tipo === 'cidade' ? p.aoAbrirCidade(x.id) : p.aoAbrirProva(x.id))}>
+              <button type="button" data-k={`sug:${i}`} onClick={() => (x.tipo === 'uf' ? p.aoAbrirUf(x.uf) : x.tipo === 'cidade' ? p.aoAbrirCidade(x.id) : p.aoAbrirProva(x.id, x.ano))}>
                 <b>{x.t}</b><span>{x.s}</span>
               </button>
             </li>
@@ -146,7 +150,7 @@ export function CartaoMapa(p: CartaoMapaProps) {
   if (!p.atalhos.provas.length) return null;
   return (
     <>
-      <span className="sbr-rot">{!p.atalhos.suas ? 'Para começar' : p.atalhos.provas.length > 1 ? 'Suas provas' : 'Sua prova'}</span>
+      <span className="sbr-rot">{rotuloDosAtalhos(p.atalhos)}</span>
       <div className="sbr-atalhos">{p.atalhos.provas.map((o) => <Atalho key={o.id} o={o} aoAbrir={p.aoAbrirProva} />)}</div>
     </>
   );

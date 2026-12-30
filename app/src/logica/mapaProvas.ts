@@ -3,6 +3,8 @@
  * mapa do Brasil. Toca no estado, o mapa chega mais perto; toca no ponto, aparece a prova, com o ano e o botão de
  * começar. Aqui ficam as regras, sem tela: onde cada instituição fica, como os pontos se juntam, o que a busca acha,
  * a câmera de cada nível e para onde cada botão leva. Só lê o que o aluno já tem salvo; nada muda nos dados dele.
+ * Rodadas 30, 38 e 39 da proposta (aprovadas pelo Aaron, 27 a 29/12/2026): a busca acha a sigla escrita junto e o ano,
+ * o estado sem prova responde com a frase do mapa, e o painel "Estados com prova" lista os estados por região.
  *
  * Referências de comportamento vistas no 21st.dev (só a ideia de avançar com zoom a cada toque e de um voltar no
  * próprio painel; nenhum código): "Map Lens Destinations" (systra-tools), "Region Picker" (lumesec) e "Expand Map"
@@ -29,6 +31,8 @@ export type Regiao = 'N' | 'NE' | 'CO' | 'SE' | 'S';
 export const REGIAO_DA_UF: Record<string, Regiao> = {};
 for (const [r, us] of Object.entries({ N: 'AC AM AP PA RO RR TO', NE: 'AL BA CE MA PB PE PI RN SE', CO: 'DF GO MS MT', SE: 'ES MG RJ SP', S: 'PR RS SC' }))
   for (const u of us.split(' ')) REGIAO_DA_UF[u] = r as Regiao;
+/** as regiões na ordem em que aparecem no painel "Estados com prova" */
+export const REGIOES: { id: Regiao; nome: string }[] = [{ id: 'N', nome: 'Norte' }, { id: 'NE', nome: 'Nordeste' }, { id: 'CO', nome: 'Centro-Oeste' }, { id: 'SE', nome: 'Sudeste' }, { id: 'S', nome: 'Sul' }];
 /** cada região do país leva um tom de uma cor de matéria do site (as mesmas dos botões de "Simulado por conteúdo") */
 export const MATERIA_DA_REGIAO: Record<Regiao, MateriaId> = { N: 'bio', NE: 'fis', CO: 'fs', SE: 'mat', S: 'por' };
 
@@ -78,8 +82,10 @@ export interface Instituicao {
   estado: string;
   /** o que vai escrito embaixo do nome: "São Paulo, SP", o estado ou "Brasil inteiro" */
   onde: string;
-  /** por onde a busca acha: sigla, nome, cidade, UF, estado e a sigla da instituição ("USP") */
+  /** por onde a busca acha: sigla, nome, cidade, UF, estado, a sigla da instituição ("USP") e a sigla escrita junto ("pucsp") */
   palavras: string[];
+  /** os nomes que são a própria prova, escritos junto: a sigla ("pucsp") e a sigla com o estado por extenso ("pucsaopaulo") */
+  iguais: string[];
   /** o ponto no desenho do mapa */
   xy: [number, number] | null;
   /** anos com prova, do mais novo ao mais antigo */
@@ -110,8 +116,13 @@ export function montaInstituicoes(indice: IndiceProva[], catalogo: Pick<ProvaCat
     const lugar = !uf ? null : cidade && CIDADES[cidade] ? cidade : SEDE[id] && CIDADES[SEDE[id]] ? SEDE[id] : cidade || estado;
     const onde = !uf ? 'Brasil inteiro' : cidade ? `${cidade}, ${uf}` : estado;
     const xy = !uf || !lugar ? null : CIDADES[lugar] ? projeta(mapa, CIDADES[lugar]) : mapa.uf[uf].c;
-    const palavras = pedacos([sigla, nome, cidade, uf, estado, c?.sigla].filter(Boolean).join(' '));
-    lista.push({ id, sigla, nome, uf, lugar, estado, onde, palavras, xy, anos: [...new Set(eds.map((e) => e.ano))], eds, alvo: alvos.indexOf(id) });
+    const daSigla = pedacos(sigla);
+    // a sigla escrita junto ("pucsp", "pucrio") também é uma palavra da prova
+    const palavras = pedacos([sigla, nome, cidade, uf, estado, c?.sigla].filter(Boolean).join(' ')).concat(daSigla.length > 1 ? [daSigla.join('')] : []);
+    // "PUC-SP" e "PUC São Paulo" são a mesma prova: quem digita o nome dela vê essa prova primeiro
+    const iguais = [daSigla.join('')];
+    if (uf && daSigla.length > 1 && daSigla[daSigla.length - 1] === uf.toLowerCase()) iguais.push(daSigla.slice(0, -1).join('') + pedacos(estado).join(''));
+    lista.push({ id, sigla, nome, uf, lugar, estado, onde, palavras, iguais, xy, anos: [...new Set(eds.map((e) => e.ano))], eds, alvo: alvos.indexOf(id) });
   }
   return lista.sort((a, b) => a.sigla.localeCompare(b.sigla, 'pt'));
 }
@@ -123,12 +134,39 @@ export function porEstado(lista: Instituicao[]): Record<string, Instituicao[]> {
   return r;
 }
 
+export interface EstadosComProva {
+  /** as regiões que têm algum estado com prova, na ordem de REGIOES; os estados em ordem alfabética da sigla */
+  regioes: { id: Regiao; nome: string; ufs: { uf: string; nome: string; n: number }[] }[];
+  /** quantos vestibulares têm estado (a prova nacional fica de fora) */
+  vestibulares: number;
+  estados: number;
+  /** "56 vestibulares em 15 estados" */
+  resumo: string;
+}
+/** O painel "Estados com prova" (rodada 39): os estados com prova no site, por região. A ordem alfabética dentro da
+ *  região é a que o aluno prevê sem ver o número. Tudo sai do catálogo de verdade. */
+export function estadosComProva(lista: Instituicao[]): EstadosComProva {
+  const doUf = porEstado(lista);
+  const regioes = REGIOES.map((r) => ({
+    ...r, ufs: Object.keys(doUf).filter((u) => REGIAO_DA_UF[u] === r.id).sort((a, b) => a.localeCompare(b, 'pt')).map((u) => ({ uf: u, nome: doUf[u][0].estado, n: doUf[u].length })),
+  })).filter((r) => r.ufs.length);
+  const estados = Object.keys(doUf).length, vestibulares = lista.filter((o) => o.uf).length;
+  return { regioes, vestibulares, estados, resumo: `${quantosVestibulares(vestibulares)} em ${estados} ${estados === 1 ? 'estado' : 'estados'}` };
+}
+
 /** Os atalhos do cartão: as provas-alvo do aluno que têm prova no site, na ordem dele; sem nenhuma, a prova nacional
  *  (a prova de todo mundo, como no convite antigo e no Início). `suas` diz qual dos dois casos é. */
 export function atalhosDoAluno(lista: Instituicao[]): { suas: boolean; provas: Instituicao[] } {
   const suas = lista.filter((o) => o.alvo >= 0).sort((a, b) => a.alvo - b.alvo);
   if (suas.length) return { suas: true, provas: suas };
   return { suas: false, provas: lista.filter((o) => !o.uf).slice(0, 1) };
+}
+/** O rótulo em cima dos atalhos: "Suas provas" só para quem escolheu provas-alvo; quem ainda não escolheu vê a prova
+ *  nacional com o nome que ela tem (rodada 39: o aluno novo não vê "Suas provas"). */
+export function rotuloDosAtalhos(a: { suas: boolean; provas: Pick<Instituicao, 'uf'>[] }): string {
+  /* o cadastro já deixa o ENEM marcado: quem só tem a prova nacional vê o nome que ela tem, e não "Sua prova" */
+  if (!a.suas || a.provas.every((o) => !o.uf)) return 'Prova nacional';
+  return a.provas.length > 1 ? 'Suas provas' : 'Sua prova';
 }
 
 /* ---------- o nome de cada prova de um ano ---------- */
@@ -426,8 +464,8 @@ export function voltaPara(n: Nivel, busca: string, mapa: MapaBrasil, lista: Inst
   const t = trilhaDoNivel(n, mapa, lista);
   return t.length > 1 ? t[t.length - 2].t : null;
 }
-const DE: Record<string, string> = { AC: 'do', AP: 'do', AM: 'do', CE: 'do', DF: 'do', ES: 'do', MA: 'do', MT: 'do', MS: 'do', PA: 'do', PR: 'do', PI: 'do', RJ: 'do', RN: 'do', RS: 'do', TO: 'do', BA: 'da', PB: 'da' };
-/** o recado do estado ainda sem prova no site */
+const DE: Record<string, string> = { AC: 'do', AP: 'do', AM: 'do', CE: 'do', DF: 'do', ES: 'do', MA: 'do', PA: 'do', PR: 'do', PI: 'do', RJ: 'do', RN: 'do', RS: 'do', TO: 'do', BA: 'da', PB: 'da' };
+/** o recado do estado ainda sem prova no site ("do Acre", "da Bahia"; Mato Grosso e Mato Grosso do Sul levam "de") */
 export const avisoSemProva = (uf: string, nome: string) => `Ainda não temos provas ${DE[uf] || 'de'} ${nome}.`;
 /** a dica do pé do mapa: o que tocar agora */
 export function dicaDoMapa(n: Nivel, nacional: boolean): string {
@@ -440,13 +478,27 @@ export function dicaDoMapa(n: Nivel, nacional: boolean): string {
 export type Sugestao =
   | { tipo: 'uf'; uf: string; t: string; s: string }
   | { tipo: 'cidade'; id: string; t: string; s: string }
-  | { tipo: 'prova'; id: string; t: string; s: string; sua: boolean };
+  /** `ano`: o ano digitado junto ("enem 2024"); o toque abre a prova já nesse ano */
+  | { tipo: 'prova'; id: string; t: string; s: string; sua: boolean; ano?: string };
 /** quantas linhas a busca mostra; o resto vira "E mais N. Continue digitando." */
 export const MAX_SUGESTOES = 7;
+/** "dia", "fase" e o número da fase ("1", "2ª") não são nome de prova: sozinhos não acham nada, junto de um nome não atrapalham */
+const ENFEITE = /^(dias?|fases?|\d{1,2}[ao]?)$/;
+const ehAno = (t: string) => /^\d{4}$/.test(t);
+/** a prova casa com o que foi digitado: cada pedaço é o começo de uma palavra dela ou um ano em que ela tem prova */
+function casaComProva(o: Pick<Instituicao, 'palavras' | 'anos'>, ts: string[]): boolean {
+  let achou = false;
+  for (const t of ts) {
+    if (o.palavras.some((p) => p.startsWith(t)) || (ehAno(t) && o.anos.includes(t))) { achou = true; continue; }
+    if (!ENFEITE.test(t)) return false;
+  }
+  return achou;
+}
 /**
  * A busca por prova, cidade ou estado: cada palavra digitada tem de ser o começo de uma palavra do nome. Primeiro os
- * estados, depois as cidades com mais de uma prova, depois as provas (a do aluno na frente, depois quem começa pelo
- * que foi digitado na sigla). null = nada digitado; linhas vazia = "não achamos".
+ * estados, depois as cidades com mais de uma prova, depois as provas (a de nome igual ao digitado na frente, depois a
+ * do aluno, depois quem começa pelo que foi digitado na sigla). Um ano de 4 dígitos filtra as provas que têm esse ano.
+ * null = nada digitado; linhas vazia = "não achamos".
  */
 export function sugestoes(busca: string, lista: Instituicao[], mapa: MapaBrasil): { linhas: Sugestao[]; mais: number } | null {
   const ts = pedacos(busca);
@@ -458,12 +510,26 @@ export function sugestoes(busca: string, lista: Instituicao[], mapa: MapaBrasil)
   for (const o of lista) if (o.lugar) (cid[o.lugar + '|' + o.uf] = cid[o.lugar + '|' + o.uf] || []).push(o);
   const cs: Sugestao[] = Object.entries(cid).filter(([k, l]) => l.length > 1 && ts.every((t) => pedacos(k.split('|')[0]).some((p) => p.startsWith(t))))
     .map(([k, l]) => ({ tipo: 'cidade', id: l[0].id, t: k.split('|')[0], s: `cidade · ${quantosVestibulares(l.length)}` }));
-  const ps = lista.filter((o) => ts.every((t) => o.palavras.some((p) => p.startsWith(t))))
-    .map((o) => ({ tipo: 'prova' as const, id: o.id, t: o.sigla, s: o.onde, sua: o.alvo >= 0 }));
-  ps.sort((a, b) => (Number(b.sua) - Number(a.sua)) || (Number(semAcento(b.t).startsWith(ts[0])) - Number(semAcento(a.t).startsWith(ts[0]))) || a.t.localeCompare(b.t, 'pt'));
-  const todas = [...ufs, ...cs, ...ps];
+  // o que foi digitado, junto, sem o ano e sem "dia"/"fase": para comparar com o nome da prova
+  const junto = ts.filter((t) => !ehAno(t) && !ENFEITE.test(t)).join('');
+  const ps = lista.filter((o) => casaComProva(o, ts))
+    .map((o) => ({ tipo: 'prova' as const, id: o.id, t: o.sigla, s: o.onde, sua: o.alvo >= 0, igual: !!junto && o.iguais.includes(junto), ano: ts.find((t) => ehAno(t) && o.anos.includes(t)) }));
+  ps.sort((a, b) => (Number(b.igual) - Number(a.igual)) || (Number(b.sua) - Number(a.sua)) || (Number(semAcento(b.t).startsWith(ts[0])) - Number(semAcento(a.t).startsWith(ts[0]))) || a.t.localeCompare(b.t, 'pt'));
+  const todas: Sugestao[] = [...ufs, ...cs, ...ps.map(({ igual: _igual, ano, ...x }): Sugestao => (ano ? { ...x, ano } : x))];
   const linhas = todas.slice(0, MAX_SUGESTOES);
   return { linhas, mais: todas.length - linhas.length };
+}
+/** A busca por um estado que ainda não tem prova responde com a mesma frase do toque no mapa ("Ainda não temos provas
+ *  da Bahia."); vazio quando o que foi digitado não aponta um só desses estados. */
+export function avisoDaBusca(busca: string, lista: Instituicao[], mapa: MapaBrasil): string {
+  const ts = pedacos(busca);
+  if (!ts.length) return '';
+  const doUf = porEstado(lista);
+  const us = Object.keys(mapa.uf).filter((u) => !doUf[u] && ts.every((t) => pedacos(mapa.uf[u].n + ' ' + u).some((p) => p.startsWith(t))));
+  // "Pará" também é o começo de "Paraíba": o nome escrito inteiro (ou a sigla) vale por ele mesmo
+  const exato = us.filter((u) => pedacos(mapa.uf[u].n).join(' ') === ts.join(' ') || u.toLowerCase() === ts.join(' '));
+  const u = us.length === 1 ? us[0] : exato.length === 1 ? exato[0] : '';
+  return u ? avisoSemProva(u, mapa.uf[u].n) : '';
 }
 
 /* ---------- "Seus simulados" e "Meus resultados" ---------- */

@@ -1,4 +1,4 @@
-/* Aba Simulados no mapa (pedido do Aaron, 24/12/2026; proposta "Simulados no mapa", rodadas 21 a 25).
+/* Aba Simulados no mapa (pedido do Aaron, 24/12/2026; proposta "Simulados no mapa", rodadas 21 a 25, 30, 38 e 39).
    O aluno acha a prova no mapa do Brasil; embaixo, o simulado por conteúdo, os simulados dele e os resultados.
    Tudo aqui começa por "sbr-" e vale só dentro de .sbr (a tela), para não encostar no resto do site.
    Só computador (1280 e 1440 px), tema claro; no tema Noite a tela usa os mesmos tokens e continua legível.
@@ -40,6 +40,14 @@
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='%23C9E43B' d='M3 9C28 4 61 7 96 5c34-2 71-4 100 1 3 6 2 12 1 18 2 5 1 9-1 12-33 4-66 1-99 3-31 1-62 3-93-2C1 31 3 26 2 20 0 16 1 12 3 9Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
 /* no tema Noite a pincelada fica apagada e a letra continua clara: legível de cima a baixo */
 [data-theme='dark'] .sbr-t2::before { opacity: .36; }
+/* rodada 30 (Aaron, 27/12/2026): a pincelada fica só no título do mapa, que é o começo da tela. Os três blocos de baixo
+   têm o título liso, na mesma fonte; "por conteúdo" assume a cor da matéria escolhida (a do botão "Escolher os conteúdos") */
+:is(.sbr-b2, .sbr-b3, .sbr-b4) .sbr-tt .sbr-t2 { padding: 0; }
+:is(.sbr-b2, .sbr-b3, .sbr-b4) .sbr-tt .sbr-t2::before { content: none; }
+.sbr-b2 .sbr-tt .sbr-t2 { transition: color .25s ease; }
+.sbr-b2.com-mat .sbr-tt .sbr-t2 { color: color-mix(in oklab, var(--sbr-mk) 88%, #000); }
+/* no tema Noite a cor da matéria já é clara: não escurece */
+[data-theme='dark'] .sbr-b2.com-mat .sbr-tt .sbr-t2 { color: var(--sbr-mk); }
 
 /* ---------- botões ---------- */
 /* tecla (o botão que afunda): só na ação principal de cada bloco */
@@ -53,7 +61,7 @@
 .sbr-tecla.lima { --sbr-k: var(--sbr-lima-2); --sbr-k2: var(--sbr-lima); --sbr-k-tx: var(--sbr-sobre-lima); --sbr-k-b: var(--sbr-lima-b); --sbr-k-luz: rgb(252 250 245 / .45); }
 .sbr-liso { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 11px;
   font: 600 15px/1 var(--fonte); white-space: nowrap; text-decoration: none; cursor: pointer; background: color-mix(in srgb, var(--tinta) 7%, transparent); color: var(--tinta);
-  transition: background-color .15s; }
+  transition: background-color .15s, transform .12s ease; }
 .sbr-liso:active { transform: translateY(1px); }
 /* a seta mora numa casinha à direita e anda quando o mouse chega */
 .sbr-seta { position: absolute; right: 9px; top: 50%; width: 34px; height: 34px; margin-top: -17px; display: grid; place-items: center; border-radius: 10px; background: rgb(23 24 28 / .11);
@@ -68,7 +76,7 @@
 .sbr-bloco { background: var(--folha); border: 1px solid var(--linha); border-radius: 18px; box-shadow: var(--sombra-cartao); }
 
 /* ---------- o palco do mapa ---------- */
-.sbr-palco { position: relative; isolation: isolate; height: 680px; border-radius: 18px; overflow: hidden; color: var(--tinta); box-shadow: var(--sombra-cartao);
+.sbr-palco { position: relative; isolation: isolate; height: 680px; scroll-margin-top: calc(var(--topo) + 23px); border-radius: 18px; overflow: hidden; color: var(--tinta); box-shadow: var(--sombra-cartao);
   background: repeating-linear-gradient(118deg, rgb(var(--sbr-som) / .022) 0 1px, transparent 1px 8px), radial-gradient(120% 130% at 12% 0%, var(--papel) 0%, var(--sbr-mar) 50%, var(--sbr-mar2) 100%); }
 .sbr-palco::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px var(--borda2); }
 /* dentro de um estado, as bordas do palco escurecem um pouco (como uma lente) */
@@ -174,6 +182,10 @@
   .sbr-pino:not(.sel):hover .sbr-pcx em { background: #FCFAF5; color: var(--sbr-forte); }
 }
 .sbr-palco[data-voando] .sbr-pino { pointer-events: none; }
+/* apertado (rodada 38): a etiqueta acende com o mesmo destaque que o mouse já acende */
+.sbr-pino:active { z-index: 3; }
+.sbr-pino:not(.sel):active .sbr-pcx { background: var(--sbr-forte); color: #FCFAF5; }
+.sbr-pino:not(.sel):active .sbr-pcx em { background: #FCFAF5; color: var(--sbr-forte); }
 @keyframes sbr-some { from { opacity: 0; } }
 @keyframes sbr-cresce { from { transform: scale(.6); } }
 
@@ -244,6 +256,31 @@
   .sbr-busca-x:hover { color: var(--tinta); }
 }
 
+/* rodada 38: os botões lisos que não respondiam ao aperto (matéria, quantidade, linha da busca, X da busca, degrau da
+   trilha) descem 1 px em .12s, como o .sbr-liso */
+:is(.sbr-sug button, .sbr-busca-x, .sbr-trilha li button) { transition: transform .12s ease; }
+:is(.sbr-mats button, .sbr-qtd button, .sbr-sug button, .sbr-busca-x, .sbr-trilha li button):active { transform: translateY(1px); }
+/* sem o clarão cinza do toque no campo, no mapa e nos blocos; sem a espera do toque duplo nos botões */
+.sbr :is(input, .sbr-mapa, .sbr-mapa path, .sbr-pinos, .sbr-busca, .sbr-corpo, .sbr-trilha, .sbr-extra, .sbr-b2, .sbr-b3, .sbr-b4) { -webkit-tap-highlight-color: transparent; }
+.sbr :is(button, a, [role='radio']) { touch-action: manipulation; }
+
+/* ---------- o painel "Estados com prova" (rodada 39): embaixo do cartão da busca, só no Brasil inteiro e sem busca ---------- */
+/* os estados com prova, por região, na cor que a região tem no mapa. A posição de cima vem do programa (fim do cartão + 12 px) */
+.sbr-extra { position: absolute; z-index: 4; right: 16px; width: 352px; padding: 16px 16px 14px; border-radius: 16px; background: var(--folha); color: var(--tinta); box-shadow: 0 0 0 1px var(--linha), var(--sombra-alta); animation: sbr-extra-entra .28s ease-out both; }
+@keyframes sbr-extra-entra { from { opacity: 0; transform: translateY(6px); } }
+.sbr-leg { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.sbr-leg li { --sbr-r: var(--t); display: grid; grid-template-columns: 114px minmax(0, 1fr); align-items: center; gap: 8px; }
+.sbr-leg-r { display: flex; align-items: center; gap: 9px; font: 600 15px/1.2 var(--fonte); color: var(--tinta); white-space: nowrap; }
+.sbr-leg-r::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 5px; background: color-mix(in oklab, var(--sbr-r) 42%, var(--folha)); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--sbr-r) 74%, var(--folha)); }
+.sbr-leg-u { display: flex; flex-wrap: wrap; gap: 6px; }
+.sbr-leg-u .sbr-chip { min-width: 44px; padding: 0 4px; }
+.sbr-leg-u .sbr-chip:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.sbr-leg-pe { margin: 13px 0 0; padding-top: 11px; border-top: 1px solid var(--linha); font-size: 15px; line-height: 1.3; color: var(--lapis); }
+@media (hover: hover) { .sbr-leg-u .sbr-chip:hover { border-color: color-mix(in oklab, var(--sbr-r) 74%, var(--folha)); background: color-mix(in oklab, var(--sbr-r) 16%, var(--folha)); } }
+@media (max-width: 1360px) {
+  .sbr-extra { width: 336px; padding: 14px 12px 12px; } .sbr-leg li { grid-template-columns: 108px minmax(0, 1fr); } .sbr-leg-r { gap: 7px; } .sbr-leg-r::before { width: 12px; height: 12px; border-radius: 4px; }
+}
+
 /* ---------- os blocos de baixo ---------- */
 .sbr-l2 { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 22px; margin-top: 22px; }
 
@@ -253,7 +290,7 @@
 .sbr-frase { margin: 10px 0 0; font-size: 16px; line-height: 1.4; color: var(--lapis); }
 .sbr-mats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .sbr-mats button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 15px 0 13px; border: 1px solid color-mix(in srgb, var(--t) 72%, var(--folha)); border-radius: 12px; background: var(--s); color: color-mix(in srgb, var(--t) 62%, var(--tinta));
-  font: 600 16px/1 var(--fonte); white-space: nowrap; transition: border-color .15s, box-shadow .15s; }
+  font: 600 16px/1 var(--fonte); white-space: nowrap; transition: border-color .15s, box-shadow .15s, transform .12s ease; }
 .sbr-mats button i { width: 10px; height: 10px; border-radius: 50%; background: var(--t); flex: none; }
 .sbr-mats button .ic { display: none; margin: 0 -3px; stroke-width: 2.6; }
 .sbr-mats button[aria-checked='true'] { border-color: currentColor; box-shadow: inset 0 0 0 1.5px currentColor; font-weight: 700; }
@@ -264,7 +301,7 @@
 .sbr-b2-nota:empty { visibility: hidden; }
 .sbr-b2-pe { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 12px; }
 .sbr-qtd { display: flex; gap: 8px; }
-.sbr-qtd button { width: var(--sbr-qtd); min-height: 52px; border: 1px solid var(--campo-borda); border-radius: 12px; background: var(--folha); color: var(--tinta); font: 800 21px/1 var(--titulo); letter-spacing: -.02em; transition: background-color .15s, border-color .15s; }
+.sbr-qtd button { width: var(--sbr-qtd); min-height: 52px; border: 1px solid var(--campo-borda); border-radius: 12px; background: var(--folha); color: var(--tinta); font: 800 21px/1 var(--titulo); letter-spacing: -.02em; transition: background-color .15s, border-color .15s, transform .12s ease; }
 .sbr-qtd button[aria-checked='true'] { border-color: var(--sbr-lima-txt); background: var(--sbr-lima); color: var(--sbr-sobre-lima); box-shadow: inset 0 0 0 2px var(--sbr-sobre-lima); }
 .sbr-qtd-rot { font-size: 16px; color: var(--lapis); }
 .sbr-b2-pe .sbr-tecla { margin-left: auto; }
@@ -315,7 +352,7 @@
 
 /* ---------- meus resultados: ingressos ---------- */
 /* corpo com o nome e a data, canhoto com a nota depois do picote, a melhor nota em lima, cada um um pouco inclinado;
-   cada ingresso abre, embaixo, os acertos por matéria daquele simulado */
+   cada ingresso abre, embaixo, os acertos por matéria daquele simulado. O bloco fica solto na página, sem caixa. */
 .sbr-b4 { --sbr-bi-borda: color-mix(in srgb, #4A3A1E 15%, var(--folha)); --sbr-bi-borda-f: color-mix(in srgb, #4A3A1E 28%, var(--folha));
   --sbr-bi-s1: 0 1px 1px rgb(var(--sbr-som) / .06), 0 6px 14px -6px rgb(var(--sbr-som) / .13), 0 28px 44px -28px rgb(var(--sbr-som) / .36);
   --sbr-bi-s2: 0 2px 2px rgb(var(--sbr-som) / .06), 0 14px 22px -8px rgb(var(--sbr-som) / .17), 0 42px 58px -30px rgb(var(--sbr-som) / .46);
@@ -324,14 +361,36 @@
 [data-theme='dark'] .sbr-b4 { --sbr-bi-borda: var(--linha); --sbr-bi-borda-f: var(--borda2); }
 /* o foco chega aqui pelos endereços ?aba=historico e #meus-resultados, só para o leitor de tela */
 .sbr-b4:focus { outline: none; }
-/* antes do primeiro simulado: o bloco fica, com uma frase no lugar dos números */
-.sbr-b4.sem-res { margin-top: 22px; padding: 26px 28px 28px; background: linear-gradient(315deg, var(--sbr-lima-suave) 0%, var(--folha) 44%); border: 1px solid var(--linha); border-radius: 18px; box-shadow: var(--sombra-cartao); }
-.sbr-r-vazio, .sbr-r-sub { margin: 9px 0 0; font: 400 17px/1.45 var(--fonte); color: var(--lapis); }
-.sbr-b4.sem-res .sbr-r-vazio { margin-top: 10px; font-size: 16px; }
+.sbr-r-sub { margin: 9px 0 0; font: 400 17px/1.45 var(--fonte); color: var(--lapis); }
+/* antes do primeiro simulado (rodada 39): o ingresso em branco, com os próximos embaixo dele */
+.sbr-zero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 184px; min-height: 188px; margin: 24px 6px 18px 0; border: 1px solid var(--sbr-bi-borda); border-radius: 20px; background: var(--folha); color: var(--tinta);
+  transform: rotate(-.45deg); box-shadow: 0 1px 1px rgb(var(--sbr-som) / .06), 0 8px 16px -8px rgb(var(--sbr-som) / .16), 0 30px 46px -30px rgb(var(--sbr-som) / .4); }
+/* os próximos ingressos, ainda em branco, aparecem por baixo */
+.sbr-zero::before, .sbr-zero::after { content: ''; position: absolute; z-index: -1; inset: 0; border: 1px solid var(--sbr-bi-borda); border-radius: 20px; background: color-mix(in srgb, var(--folha) 62%, var(--papel)); }
+.sbr-zero::before { transform: translate(7px, 9px) rotate(.9deg); box-shadow: 0 6px 12px -8px rgb(var(--sbr-som) / .2); }
+.sbr-zero::after { z-index: -2; transform: translate(12px, 17px) rotate(1.7deg); background: color-mix(in srgb, var(--folha) 34%, var(--papel)); }
+.sbr-rz-corpo { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 26px 52px 28px 34px; border-radius: 19px 0 0 19px; background: var(--folha); }
+.sbr-rz-t { margin: 0; max-width: 20ch; font: 700 21px/1.2 var(--titulo); letter-spacing: -.02em; text-wrap: balance; }
+.sbr-rz-s { max-width: 40ch; margin: 8px 0 0; font: 400 17px/1.45 var(--fonte); color: var(--lapis); text-wrap: pretty; }
+.sbr-rz-ir { margin-top: 20px; }
+/* as nove matérias, como no resultado de verdade (nome e barra), com a barra vazia */
+.sbr-rz-mats { flex: none; display: grid; grid-template-columns: repeat(3, auto); gap: 16px 24px; margin: 0; padding: 0; list-style: none; }
+.sbr-rz-mats li { display: grid; gap: 7px; min-width: 96px; }
+.sbr-rz-mats span { display: flex; align-items: center; gap: 8px; font: 600 15px/1.2 var(--fonte); color: var(--tinta); white-space: nowrap; }
+.sbr-rz-mats span::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--t); }
+.sbr-rz-mats i { height: 7px; border-radius: 999px; background: var(--s); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 22%, var(--folha)); }
+/* o canhoto, ainda sem a nota */
+.sbr-rz-canhoto { position: relative; display: grid; place-content: center; justify-items: center; gap: 10px; border-left: 2px dashed var(--sbr-bi-borda-f); border-radius: 0 19px 19px 0; background: color-mix(in srgb, var(--sbr-lima) 16%, var(--folha)); color: var(--sbr-escuro); }
+.sbr-rz-canhoto::before, .sbr-rz-canhoto::after { content: ''; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--papel); box-shadow: inset 0 0 0 1px var(--sbr-bi-borda); }
+.sbr-rz-canhoto::before { top: -11px; clip-path: inset(50% 0 0 0); } .sbr-rz-canhoto::after { bottom: -11px; clip-path: inset(0 0 50% 0); }
+.sbr-rz-n { display: flex; align-items: flex-end; gap: 5px; }
+.sbr-rz-n i { width: 27px; height: 42px; border: 2px dashed color-mix(in srgb, var(--sbr-escuro) 46%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--folha) 55%, transparent); }
+.sbr-rz-n small { margin-left: 2px; font: 800 26px/1.1 var(--titulo); }
+.sbr-rz-canhoto em { font: 700 15px/1 var(--fonte); font-style: normal; }
 .sbr-r-sobe { font-weight: 700; color: var(--sbr-lima-letra); white-space: nowrap; }
 .sbr-r-pilha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 24px; }
 .sbr-bi { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 124px; min-height: 98px; padding: 0; border: 1px solid var(--sbr-bi-borda); border-radius: 18px; background: var(--folha); color: var(--tinta); font: inherit; text-align: left; cursor: pointer; box-shadow: var(--sbr-bi-s1);
-  transform: rotate(var(--sbr-g, 0deg)); transition: transform .32s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; }
+  transform: rotate(var(--sbr-g, 0deg)); transition: transform .34s cubic-bezier(.2, .9, .25, 1.15), box-shadow .3s ease, background-color .25s ease; }
 .sbr-bi:nth-child(1) { --sbr-g: -1.1deg; } .sbr-bi:nth-child(2) { --sbr-g: .8deg; } .sbr-bi:nth-child(3) { --sbr-g: -.5deg; }
 .sbr-be { align-self: center; padding: 16px 16px 16px 22px; }
 .sbr-be b { display: block; font: 700 19px/1.25 var(--titulo); letter-spacing: -.02em; overflow-wrap: anywhere; }
@@ -345,12 +404,22 @@
 .sbr-bn small { margin-left: 1px; font: 800 21px/1 var(--titulo); }
 .sbr-bd em { font: 700 15px/1 var(--fonte); font-style: normal; }
 .sbr-bi.melhor .sbr-bd { color: #2B2722; background: color-mix(in srgb, var(--sbr-lima) 82%, var(--folha)); }
-/* o ingresso aberto: fica reto, sobe e ganha o contorno; uma seta liga ao detalhe */
-.sbr-bi[aria-checked='true'] { transform: rotate(0deg) translateY(-4px); border-color: var(--sbr-escuro); box-shadow: 0 0 0 1.5px var(--sbr-escuro), var(--sbr-bi-s3); }
-.sbr-bi[aria-checked='true'] .sbr-bd::before, .sbr-bi[aria-checked='true'] .sbr-bd::after { box-shadow: inset 0 0 0 2.5px var(--sbr-escuro); }
+/* o ingresso aberto (rodada 30; Aaron, 27/12/2026: "mostrar que está selecionado sem precisar colocar borda"): fica
+   reto, sobe, cresce um pouco e ganha a sombra de quem saiu da mesa; os outros ficam deitados, com o papel um tom abaixo
+   e sombra rasa. A seta do detalhe continua apontando para ele. */
+.sbr-bi[aria-checked='false'] { background: color-mix(in srgb, var(--folha) 45%, var(--papel)); box-shadow: 0 1px 1px rgb(var(--sbr-som) / .05), 0 5px 9px -6px rgb(var(--sbr-som) / .16); }
+.sbr-bi[aria-checked='false']:not(.melhor) .sbr-bn { color: color-mix(in srgb, var(--tinta) 78%, var(--papel)); }
+.sbr-bi[aria-checked='true'] { z-index: 1; transform: rotate(0deg) translateY(-10px) scale(1.035); border-color: var(--sbr-bi-borda);
+  box-shadow: 0 2px 2px rgb(var(--sbr-som) / .06), 0 18px 24px -12px rgb(var(--sbr-som) / .3), 0 46px 56px -30px rgb(var(--sbr-som) / .55); }
+.sbr-bi[aria-checked='true'] .sbr-bd::before, .sbr-bi[aria-checked='true'] .sbr-bd::after { box-shadow: inset 0 0 0 1px var(--sbr-bi-borda); }
+/* os ingressos das pontas crescem para dentro, sem sair da coluna */
+.sbr-bi:first-child { transform-origin: left center; }
+.sbr-bi:last-child { transform-origin: right center; }
+/* fechado, o canhoto da melhor nota fica um tom abaixo: quem chama é o ingresso aberto */
+.sbr-bi.melhor[aria-checked='false'] .sbr-bd { background: color-mix(in srgb, var(--sbr-lima) 48%, var(--folha)); }
 .sbr-bi:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; border-radius: 18px; }
 /* o detalhe: lima no canto, como no visual 1 que o Aaron deixou marcado */
-.sbr-r-det { position: relative; margin-top: 26px; padding: 24px 28px 28px; border: 1px solid var(--linha); border-radius: 18px; background: linear-gradient(315deg, var(--sbr-lima-suave) 0%, var(--folha) 44%); box-shadow: var(--sombra-cartao); }
+.sbr-r-det { position: relative; margin-top: 30px; padding: 24px 28px 28px; border: 1px solid var(--linha); border-radius: 18px; background: linear-gradient(315deg, var(--sbr-lima-suave) 0%, var(--folha) 44%); box-shadow: var(--sombra-cartao); }
 .sbr-r-det::before { content: ''; position: absolute; top: -13px; left: calc((100% - 44px) / 3 * (var(--sbr-sel) + .5) + var(--sbr-sel) * 22px); width: 24px; height: 24px; margin-left: -12px; border-left: 1px solid var(--linha); border-top: 1px solid var(--linha); border-radius: 3px 0 0 0; background: var(--folha); transform: rotate(45deg); }
 .sbr-r-topo { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .sbr-r-dc { min-width: 0; }
@@ -374,8 +443,9 @@
 .sbr-r-trilho { grid-column: 1 / -1; height: 10px; border-radius: 999px; background: var(--sbr-sv); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sbr-m) 26%, var(--folha)); overflow: hidden; }
 .sbr-r-trilho i { display: block; height: 100%; border-radius: 999px; background: var(--sbr-m); }
 @media (hover: hover) {
-  .sbr-bi:hover { transform: rotate(0deg); box-shadow: var(--sbr-bi-s2); }
-  .sbr-bi[aria-checked='true']:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 0 0 1.5px var(--sbr-escuro), var(--sbr-bi-s3); }
+  .sbr-bi[aria-checked='false']:hover { background: var(--folha); transform: rotate(0deg) translateY(-4px); box-shadow: var(--sbr-bi-s2); }
+  /* o aberto não muda com o mouse em cima */
+  .sbr-bi[aria-checked='true']:hover { transform: rotate(0deg) translateY(-10px) scale(1.035); }
 }
 
 /* ---------- a escolha de conteúdos (etapa do simulado por conteúdo) ---------- */
@@ -388,6 +458,7 @@
   .sbr-bil { width: 104px; height: 52px; } .sbr-bil::after { right: 30px; } .sbr-bil.a { bottom: 8px; } .sbr-bil.b { left: 14px; bottom: 50px; }
   .sbr-r-pilha { gap: 18px; } .sbr-bi { grid-template-columns: minmax(0, 1fr) 108px; } .sbr-be { padding: 14px 12px 14px 18px; } .sbr-be b { font-size: 18px; } .sbr-bn b { font-size: 40px; }
   .sbr-r-barras { gap: 16px 26px; } .sbr-r-det::before { left: calc((100% - 36px) / 3 * (var(--sbr-sel) + .5) + var(--sbr-sel) * 18px); }
+  .sbr-zero { grid-template-columns: minmax(0, 1fr) 164px; } .sbr-rz-corpo { gap: 28px; padding: 26px 32px 28px 28px; } .sbr-rz-t { font-size: 20px; } .sbr-rz-mats { gap: 14px 18px; } .sbr-rz-mats li { min-width: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sbr *, .sbr *::before, .sbr *::after { transition: none !important; animation: none !important; }

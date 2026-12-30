@@ -1,4 +1,4 @@
-import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react';
+import { Fragment, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import type { MapaBrasil } from '../../dados/mapaBrasil';
 import type { SimuladoAndamento, SimuladoFeito } from '../../estado/tipos';
@@ -6,8 +6,8 @@ import { atualiza } from '../../estado/loja';
 import { retomaSimulado } from '../../logica/simuladosAndamento';
 import type { ParteEnem } from '../../logica/simulados';
 import {
-  BRASIL, MATERIA_DA_REGIAO, REGIAO_DA_UF, agrupa, ancora, areaLivre, atalhosDoAluno, avisoSemProva, camDoNivel, chaveGrupo, contem, destinoDoCartao, dicaDoMapa,
-  escolhaDe, naRegiao, naTela, nivelDaProva, nivelDeVolta, nivelDoToque, porEstado, projeta, quantosVestibulares, sugestoes, trilhaDoNivel, voltaPara,
+  BRASIL, MATERIA_DA_REGIAO, REGIAO_DA_UF, agrupa, ancora, areaLivre, atalhosDoAluno, avisoDaBusca, avisoSemProva, camDoNivel, chaveGrupo, contem, destinoDoCartao, dicaDoMapa,
+  escolhaDe, estadosComProva, naRegiao, naTela, nivelDaProva, nivelDeVolta, nivelDoToque, porEstado, projeta, quantosVestibulares, sugestoes, trilhaDoNivel, voltaPara,
   type Camera, type EscolhaSalva, type Grupo, type Instituicao, type Nivel, type Palco,
 } from '../../logica/mapaProvas';
 import { Icone } from '../Icone';
@@ -21,6 +21,8 @@ const TEMPO = 900;
 const POS: Record<Grupo['pos'], string> = { c: 'translate(-50%, -100%) translateY(-7px)', b: 'translate(-50%, 7px)', d: 'translate(12px, -50%)', e: 'translate(-100%, -50%) translateX(-12px)' };
 /** onde ficam guardadas, na aba do navegador, as trocas de ano, prova e parte de cada cartão: sobrevivem a ir e voltar */
 const CHAVE_ESCOLHAS = 'ap-sim-mapa';
+/** o painel "Estados com prova" fica a esta distância do cartão da busca e do pé do palco, em pixels */
+const VAO_PAINEL = 12;
 const suave = (t: number) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const classeDaUf = (uf: string) => 'm-' + MATERIA_DA_REGIAO[REGIAO_DA_UF[uf] || 'SE'];
 
@@ -39,8 +41,15 @@ const Estados = memo(function Estados({ mapa, comProva, aberto, sobre, base }: {
  * escolhida. Toque no estado: o mapa voa até ele. Toque no ponto: a prova abre no cartão, com o ano e o botão de começar
  * (que leva à tela de preparo do simulado) ou de continuar (que retoma o simulado parado).
  * No endereço ficam a prova, o ano e a busca (?prova=&ano=&q=), para o Voltar do navegador devolver o mesmo cartão.
+ * Embaixo do cartão, no Brasil inteiro e sem busca, o painel "Estados com prova" (rodada 39): os estados por região;
+ * some quando há estado, prova, lugar ou busca abertos.
  */
-export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBrasil; lista: Instituicao[]; feitos: SimuladoFeito[]; andamentos: SimuladoAndamento[] }) {
+export interface MapaProvasApi {
+  /** volta ao Brasil inteiro, sobe a tela até o mapa e põe o cursor na busca ("Escolher uma prova", em "Meus resultados") */
+  irParaBusca: () => void;
+}
+interface MapaProvasProps { mapa: MapaBrasil; lista: Instituicao[]; feitos: SimuladoFeito[]; andamentos: SimuladoAndamento[] }
+export const MapaProvas = forwardRef<MapaProvasApi, MapaProvasProps>(function MapaProvas({ mapa, lista, feitos, andamentos }, ref) {
   const nav = useNavigate();
   const [qs, setQs] = useSearchParams();
   const [nivel, setNivel] = useState<Nivel>(BRASIL);
@@ -53,10 +62,17 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
 
   const palco = useRef<HTMLElement>(null), svg = useRef<SVGSVGElement>(null), gBase = useRef<SVGGElement>(null), gTopo = useRef<SVGGElement>(null), gGrade = useRef<SVGGElement>(null), gFina = useRef<SVGGElement>(null);
   const camada = useRef<HTMLDivElement>(null), cartao = useRef<HTMLElement>(null), corpo = useRef<HTMLDivElement>(null), campo = useRef<HTMLInputElement>(null), rotulo = useRef<HTMLParagraphElement>(null), titulo = useRef<HTMLHeadingElement>(null);
+  const painel = useRef<HTMLElement>(null);
   const cam = useRef<Camera>({ s: 1, cx: mapa.w / 2, cy: mapa.h / 2 });
   const voo = useRef(0), relAviso = useRef(0), dimDaCam = useRef<Palco | null>(null), mouse = useRef<{ x: number; y: number } | null>(null);
   /** o que ganha o foco depois de redesenhar: a chave data-k de um botão, ou uma função que acha o elemento */
   const foco = useRef<string | (() => HTMLElement | null | undefined) | null>(null);
+  /** o foco foi pedido para o primeiro ponto do estado: se o voo esconder o ponto na hora, o pedido é refeito quando o voo acaba */
+  const pedePino = useRef(false);
+  /** o ponto que estava com o foco quando o palco mudou de tamanho (a chave data-k dele) */
+  const pinoNoResize = useRef<string | null>(null);
+  /** há um estado levantado (mouse, teclado ou dedo): só ele usa a escala do mapa (--sbr-s) no meio do voo */
+  const temSobe = useRef(false);
   /** a prova e o ano que esta tela escreveu no endereço por último: o que chegar diferente veio de fora (link, Voltar) */
   const escrito = useRef<{ prova: string | null; ano: string | null }>({ prova: null, ano: null });
 
@@ -69,6 +85,10 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
   const nacional = !!prova && !prova.uf;
   const escolha = useMemo(() => (prova ? escolhaDe(prova, sel[prova.id], feitos, andamentos) : null), [prova, sel, feitos, andamentos]);
   const sug = useMemo(() => sugestoes(busca, lista, mapa), [busca, lista, mapa]);
+  const semProva = useMemo(() => (sug && !sug.linhas.length ? avisoDaBusca(busca, lista, mapa) : ''), [sug, busca, lista, mapa]);
+  const porRegiao = useMemo(() => estadosComProva(lista), [lista]);
+  // o painel "Estados com prova" só aparece no Brasil inteiro, sem busca aberta
+  const comPainel = !nivel.uf && !nivel.prova && !nivel.lugar && !busca.trim();
   const trilha = trilhaDoNivel(nivel, mapa, lista);
   const voando = () => palco.current?.dataset.voando === '1';
   const dica = aviso || dicaDoMapa(nivel, nacional);
@@ -90,7 +110,7 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
   const noEstado = useRef(false);
   noEstado.current = !!nivel.uf;
   /** põe o mapa e os pinos no lugar da câmera de agora (a cada quadro do voo e depois de cada desenho) */
-  const aplica = useCallback(() => {
+  const aplica = useCallback((emVoo = false) => {
     const d = dimDaCam.current, c = cam.current;
     if (!d || !gTopo.current || !gBase.current || !gGrade.current || !gFina.current || !camada.current) return;
     const l = areaLivre(d), [ax, ay] = ancora(d), tx = ax - c.cx * c.s, ty = ay - c.cy * c.s;
@@ -98,7 +118,8 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
     gTopo.current.setAttribute('transform', t); gGrade.current.setAttribute('transform', t); gFina.current.setAttribute('transform', t);
     gFina.current.style.opacity = Math.max(0, Math.min(1, (c.s - 1.2) / 1.6)).toFixed(2);
     gBase.current.setAttribute('transform', `translate(${tx.toFixed(2)} ${(ty + RELEVO).toFixed(2)}) scale(${c.s.toFixed(4)})`);
-    svg.current?.style.setProperty('--sbr-s', c.s.toFixed(4));
+    // a escala (--sbr-s) só serve ao estado levantado: no meio do voo, sem nenhum, não é gravada a cada quadro; o último quadro grava sempre
+    if (!emVoo || temSobe.current) svg.current?.style.setProperty('--sbr-s', c.s.toFixed(4));
     let ponto: HTMLElement | null = null;
     for (const el of camada.current.children as HTMLCollectionOf<HTMLElement>) {
       const x = Number(el.dataset.x) * c.s + tx, y = Number(el.dataset.y) * c.s + ty;
@@ -112,6 +133,15 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
       if (ponto) ponto.style.visibility = fora ? 'hidden' : '';
     }
   }, []);
+  /** o primeiro ponto do estado que está à vista (o mapa esconde os que saem da área livre) */
+  const primeiroPino = useCallback(() => [...(camada.current?.querySelectorAll<HTMLElement>('.sbr-pino') || [])].find((el) => el.style.visibility !== 'hidden'), []);
+  /** o voo acabou: se o foco pedido para o primeiro ponto se perdeu (o ponto estava escondido no começo do voo), ele é refeito */
+  const fimDoVoo = useCallback(() => {
+    if (!pedePino.current) return;
+    pedePino.current = false;
+    const a = document.activeElement;
+    if (!a || a === document.body) primeiroPino()?.focus({ preventScroll: true });
+  }, [primeiroPino]);
   /** a câmera voa até o alvo; sem movimento (preferência do aluno) ou parada, só troca de lugar */
   const voa = useCallback((para: Camera) => {
     cancelAnimationFrame(voo.current);
@@ -119,7 +149,7 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
     if (!el || !pinos) return;
     const de = { ...cam.current }, parado = Math.abs(Math.log(para.s / de.s)) < .01 && Math.hypot(para.cx - de.cx, para.cy - de.cy) * de.s < 2;
     const semMovimento = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (semMovimento || parado) { cam.current = { ...para }; delete el.dataset.voando; delete pinos.dataset.aposVoo; aplica(); return; }
+    if (semMovimento || parado) { cam.current = { ...para }; delete el.dataset.voando; delete pinos.dataset.aposVoo; aplica(); fimDoVoo(); return; }
     const t0 = performance.now(), ls0 = Math.log(de.s), ls1 = Math.log(para.s);
     el.dataset.voando = '1'; pinos.dataset.aposVoo = '1';
     const passo = (agora: number) => {
@@ -127,18 +157,20 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
       // o ponto de chegada anda mais depressa que o zoom: o destino entra na tela antes de crescer
       const m = 1 - Math.pow(1 - e, 1.6);
       cam.current = { s: Math.exp(ls0 + (ls1 - ls0) * e), cx: de.cx + (para.cx - de.cx) * m, cy: de.cy + (para.cy - de.cy) * m };
-      aplica();
-      if (k < 1) voo.current = requestAnimationFrame(passo); else delete el.dataset.voando;
+      aplica(k < 1);
+      if (k < 1) voo.current = requestAnimationFrame(passo); else { delete el.dataset.voando; fimDoVoo(); }
     };
     voo.current = requestAnimationFrame(passo);
-  }, [aplica]);
+  }, [aplica, fimDoVoo]);
 
   // o palco muda de tamanho: a câmera volta ao lugar do nível, sem voo
   useLayoutEffect(() => {
     const el = palco.current;
     if (!el) return;
     const mede = () => {
-      const r = el.getBoundingClientRect(), c = cartao.current?.offsetWidth || 352;
+      const r = el.getBoundingClientRect(), c = cartao.current?.offsetWidth || 352, a = document.activeElement as HTMLElement | null;
+      // quem estava com o foco num ponto continua com ele depois que o palco muda de tamanho
+      if (a && camada.current?.contains(a) && a.classList.contains('sbr-pino')) pinoNoResize.current = a.dataset.k || null;
       setDim((d) => (d && Math.abs(d.W - r.width) < 1 && Math.abs(d.H - r.height) < 1 && d.cartao === c ? d : { W: r.width, H: r.height, cartao: c }));
     };
     mede();
@@ -156,10 +188,15 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
       if (camada.current) delete camada.current.dataset.aposVoo;
       cam.current = { ...alvo };
       aplica();
+      const k = pinoNoResize.current;
+      pinoNoResize.current = null;
+      if (k && !camada.current?.contains(document.activeElement)) (camada.current?.querySelector<HTMLElement>(`[data-k="${CSS.escape(k)}"]`) || primeiroPino())?.focus({ preventScroll: true });
+      fimDoVoo();
       return;
     }
+    pinoNoResize.current = null;
     voa(alvo);
-  }, [alvo, dim, aplica, voa]);
+  }, [alvo, dim, aplica, voa, fimDoVoo, primeiroPino]);
   // depois de cada desenho: os pinos novos entram no lugar antes de aparecer
   useLayoutEffect(() => { aplica(); });
   useEffect(() => () => { cancelAnimationFrame(voo.current); window.clearTimeout(relAviso.current); }, []);
@@ -173,7 +210,6 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
     el?.focus({ preventScroll: true });
   });
   const pinoDe = (id: string) => () => [...(camada.current?.querySelectorAll<HTMLElement>('.sbr-pino') || [])].find((el) => (el.dataset.ids || '').split('|').includes(id));
-  const primeiroPino = () => camada.current?.querySelector<HTMLElement>('.sbr-pino');
 
   /* ---------- o endereço ---------- */
   const gravaUrl = useCallback((p: string | null, ano: string | null, q: string) => {
@@ -185,10 +221,12 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
     if (n.toString() !== qs.toString()) setQs(n, { replace: true });
   }, [qs, setQs]);
   /** muda o nível do mapa (e a busca), com o endereço junto */
-  const vai = (n: Nivel, q = '') => {
+  const vai = (n: Nivel, q = '', ano?: string) => {
     window.clearTimeout(relAviso.current); setAviso('');
+    // tela nova: o pedido de foco no primeiro ponto só vale se foi feito agora
+    pedePino.current = foco.current === primeiroPino;
     setNivel(n); setBusca(q);
-    gravaUrl(n.prova, n.prova ? sel[n.prova]?.ano || null : null, q);
+    gravaUrl(n.prova, n.prova ? ano || sel[n.prova]?.ano || null : null, q);
   };
   // prova e ano que chegam pelo endereço (link do Início, Voltar do navegador, menu): o mapa abre já na prova e no ano
   const provaUrl = qs.get('prova'), anoUrl = qs.get('ano');
@@ -206,6 +244,7 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
   /* ---------- andar entre os níveis ---------- */
   const vaiUf = (uf: string) => {
     if (!doUf[uf]) { // estado ainda sem prova: um recado no pé do mapa, por 4 segundos
+      foco.current = null;
       setBusca(''); gravaUrl(nivel.prova, nivel.prova ? sel[nivel.prova]?.ano || null : null, '');
       setAviso(avisoSemProva(uf, mapa.uf[uf].n));
       window.clearTimeout(relAviso.current); relAviso.current = window.setTimeout(() => setAviso(''), 4000);
@@ -219,12 +258,15 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
     foco.current = n.prova ? 'c-ir' : n.lugar ? () => corpo.current?.querySelector<HTMLElement>('.sbr-sig') : pinoDe(g.membros[0].id);
     vai(n);
   };
-  const vaiProva = (id: string, soCidade = false) => {
+  /** `anoPedido`: o ano digitado na busca ("enem 2024"); a prova abre já nele */
+  const vaiProva = (id: string, soCidade = false, anoPedido?: string) => {
     const o = porId.get(id);
     if (!o || !dim) return;
+    const ano = anoPedido && o.anos.includes(anoPedido) ? anoPedido : undefined;
+    if (ano) setSel((x) => ({ ...x, [o.id]: { ...x[o.id], ano, ed: undefined } }));
     const n = nivelDaProva(o, o.uf ? doUf[o.uf] || [] : [], mapa, dim, soCidade);
     foco.current = n.prova ? 'c-ir' : () => corpo.current?.querySelector<HTMLElement>('.sbr-sig');
-    vai(n);
+    vai(n, '', ano);
   };
   /** um nível para trás; devolve false quando já está no Brasil inteiro, sem busca */
   const volta = (): boolean => {
@@ -238,8 +280,8 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
     vai(n);
     return true;
   };
+  // as duas setas de voltar (a do cartão e a da trilha) valem também no meio do voo: o voo em curso é interrompido
   const voltaDoCartao = () => {
-    if (voando()) return;
     // no degrau da região o cartão já mostra o estado inteiro: a seta pula esse degrau
     if (naRegiao(nivel, busca)) { foco.current = `uf:${nivel.uf}`; vai(BRASIL); return; }
     volta();
@@ -263,6 +305,35 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
     document.addEventListener('keydown', tecla);
     return () => document.removeEventListener('keydown', tecla);
   }, []);
+
+  /* ---------- "Escolher uma prova", em "Meus resultados": de volta ao Brasil inteiro, com o cursor na busca ---------- */
+  const irParaBusca = () => {
+    if (nivel.uf || nivel.prova || nivel.lugar || busca) { foco.current = () => campo.current; vai(BRASIL); }
+    const semMovimento = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    palco.current?.scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth', block: 'start' });
+    campo.current?.focus({ preventScroll: true });
+  };
+  const irParaBuscaRef = useRef(irParaBusca);
+  irParaBuscaRef.current = irParaBusca;
+  useImperativeHandle(ref, () => ({ irParaBusca: () => irParaBuscaRef.current() }), []);
+
+  /* ---------- o painel "Estados com prova": embaixo do cartão da busca, se couber no palco ---------- */
+  const poePainel = useCallback(() => {
+    const ex = painel.current, c = cartao.current, pl = palco.current;
+    if (!ex || !c || !pl) return;
+    const topo = c.offsetTop + c.offsetHeight + VAO_PAINEL;
+    ex.style.top = topo + 'px';
+    // cartão alto (muitas provas-alvo): o painel não cabe no palco e fica de fora, em vez de aparecer cortado
+    ex.style.visibility = topo + ex.offsetHeight > pl.clientHeight - VAO_PAINEL ? 'hidden' : '';
+  }, []);
+  useLayoutEffect(poePainel);
+  useEffect(() => {
+    const c = cartao.current;
+    if (!c || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(poePainel);
+    ro.observe(c);
+    return () => ro.disconnect();
+  }, [poePainel]);
 
   /* ---------- o cartão da prova ---------- */
   const troca = (parte: EscolhaSalva, k: string) => {
@@ -298,6 +369,7 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
     el.style.top = Math.round(Math.max(noEstado.current ? liv.y : 8, Math.min(liv.y + liv.h - a, y - 30 - a))) + 'px';
   }, [sobre, mapa]);
   useLayoutEffect(poeRotulo);
+  temSobe.current = !!sobre;
   const passaSobre = (uf: string | null, ev?: PointerEvent) => {
     const vale = uf && doUf[uf] && uf !== nivel.uf && !nacional ? uf : null;
     if (ev && palco.current) { const r = palco.current.getBoundingClientRect(); mouse.current = { x: ev.clientX - r.left, y: ev.clientY - r.top }; } else mouse.current = null;
@@ -305,6 +377,12 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
   };
   const moveNoMapa = (ev: PointerEvent<SVGSVGElement>) => {
     if (ev.pointerType === 'touch') return;
+    const p = (ev.target as Element).closest<SVGPathElement>('.sbr-uf');
+    passaSobre(p ? p.dataset.uf || null : null, ev);
+  };
+  // o dedo acende o estado com o mesmo destaque do mouse, enquanto está em cima; apaga ao soltar, ao virar rolagem ou ao clicar
+  const dedoNoMapa = (ev: PointerEvent<SVGSVGElement>) => {
+    if (ev.pointerType !== 'touch') return;
     const p = (ev.target as Element).closest<SVGPathElement>('.sbr-uf');
     passaSobre(p ? p.dataset.uf || null : null, ev);
   };
@@ -320,7 +398,7 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
   return (
     <section className={'sbr-palco' + (nacional ? ' enem' : '')} ref={palco} data-nivel={nivel.uf ? 'uf' : 'br'} aria-labelledby="sbr-tit-mapa">
       <svg className="sbr-mapa" ref={svg} viewBox={`0 0 ${dim ? dim.W : 1000} ${dim ? dim.H : 680}`} aria-hidden="true" focusable="false"
-        onPointerMove={moveNoMapa} onPointerLeave={() => passaSobre(null)} onClick={cliqueNoMapa}>
+        onPointerMove={moveNoMapa} onPointerLeave={() => passaSobre(null)} onPointerDown={dedoNoMapa} onPointerCancel={() => passaSobre(null)} onClick={cliqueNoMapa}>
         <g ref={gGrade} className="sbr-g-grade"><path d={grades.g} /></g>
         <g ref={gBase}><Estados mapa={mapa} comProva={doUf} aberto={nivel.uf} sobre={sobre} base /></g>
         <g ref={gTopo}><Estados mapa={mapa} comProva={doUf} aberto={nivel.uf} sobre={sobre} base={false} /></g>
@@ -331,7 +409,7 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
         <h2 className="sbr-tt" id="sbr-tit-mapa" ref={titulo} tabIndex={-1}>Encontre <span className="sbr-t2">sua prova</span></h2>
         {trilha.length > 1 && (
           <nav className="sbr-trilha" aria-label="Onde você está no mapa">
-            <button type="button" className="sbr-volta" data-k="volta" aria-label={`Voltar para ${trilha[trilha.length - 2].t}`} onClick={() => { if (!voando()) volta(); }}><Icone nome="esquerda" tam={20} /></button>
+            <button type="button" className="sbr-volta" data-k="volta" aria-label={`Voltar para ${trilha[trilha.length - 2].t}`} onClick={() => { volta(); }}><Icone nome="esquerda" tam={20} /></button>
             <ol>
               {trilha.map((x, i) => (i === trilha.length - 1
                 ? <li key={x.k} aria-current="location"><span tabIndex={-1}>{x.t}</span></li>
@@ -347,9 +425,13 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
           ? Object.keys(doUf).sort((a, b) => mapa.uf[a].c[1] - mapa.uf[b].c[1]).map((u) => (
             <button key={'uf:' + u} type="button" className={`sbr-selo num ${classeDaUf(u)}${u === sobre ? ' sobe' : ''}`} data-k={`uf:${u}`} data-x={mapa.uf[u].c[0]} data-y={mapa.uf[u].c[1]}
               aria-label={`${mapa.uf[u].n}, ${quantosVestibulares(doUf[u].length)}`} tabIndex={nacional ? -1 : undefined}
+              // com a prova nacional aberta os selos somem: saem também do Tab e do leitor de tela
+              ref={(el) => { if (el) { if (nacional) el.setAttribute('inert', ''); else el.removeAttribute('inert'); } }}
               onPointerEnter={(ev) => { if (ev.pointerType !== 'touch') passaSobre(u); }} onPointerLeave={() => passaSobre(null)}
+              onPointerDown={(ev) => { if (ev.pointerType === 'touch') passaSobre(u); }} onPointerCancel={() => passaSobre(null)}
               onFocus={(ev) => { if (ev.currentTarget.matches(':focus-visible')) passaSobre(u); }} onBlur={() => passaSobre(null)}
-              onClick={(ev) => { if (voando()) return; setSobre(null); if (ev.detail === 0) foco.current = primeiroPino; vaiUf(u); }}>{doUf[u].length}</button>
+              // o foco vai para o primeiro ponto do estado também no clique do mouse (sem anel: não veio do teclado)
+              onClick={() => { if (voando()) return; setSobre(null); foco.current = primeiroPino; vaiUf(u); }}>{doUf[u].length}</button>
           ))
           : grupos.map((g, i) => {
             const n = g.membros.length, sua = g.membros.some((o) => o.alvo >= 0);
@@ -387,10 +469,10 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
           {busca && <button type="button" className="sbr-busca-x" aria-label="Apagar a busca" onClick={() => { foco.current = () => campo.current; vai(nivel); }}><Icone nome="fechar" tam={18} /></button>}
         </label>
         <div className="sbr-corpo" ref={corpo}>
-          <CartaoMapa sug={sug} escolha={escolha} lugar={nivel.lugar} atalhos={atalhos}
+          <CartaoMapa sug={sug} semProva={semProva} escolha={escolha} lugar={nivel.lugar} atalhos={atalhos}
             estado={nivel.uf ? { nome: mapa.uf[nivel.uf].n, lista: doUf[nivel.uf] || [] } : null}
             voltaPara={voltaPara(nivel, busca, mapa, lista)} aoVoltar={voltaDoCartao}
-            aoAbrirProva={(id) => vaiProva(id)} aoAbrirCidade={(id) => vaiProva(id, true)}
+            aoAbrirProva={(id, ano) => vaiProva(id, false, ano)} aoAbrirCidade={(id) => vaiProva(id, true)}
             aoAbrirUf={(uf) => { foco.current = primeiroPino; vaiUf(uf); }}
             aoTrocarAno={(ano) => troca({ ano, ed: undefined }, `ano:${ano}`)}
             aoTrocarProva={(ed) => troca({ ed }, `ed:${ed}`)}
@@ -398,6 +480,29 @@ export function MapaProvas({ mapa, lista, feitos, andamentos }: { mapa: MapaBras
             aoIr={ir} aoSairDaLista={() => campo.current?.focus()} />
         </div>
       </aside>
+
+      {comPainel && (
+        <aside className="sbr-extra" ref={painel} aria-label="Estados com prova">
+          <span className="sbr-rot" id="sbr-leg-t">Estados com prova</span>
+          <ul className="sbr-leg" aria-labelledby="sbr-leg-t">
+            {porRegiao.regioes.map((r) => (
+              <li key={r.id} className={'m-' + MATERIA_DA_REGIAO[r.id]}>
+                <span className="sbr-leg-r">{r.nome}</span>
+                <span className="sbr-leg-u">
+                  {r.ufs.map((x) => (
+                    // o estado da lista levanta no mapa quando o mouse passa ou o foco do teclado chega; o toque entra nele
+                    <button key={x.uf} type="button" className="sbr-chip" data-k={`leg:${x.uf}`} aria-label={`${x.nome}, ${quantosVestibulares(x.n)}`}
+                      onPointerEnter={(ev) => { if (ev.pointerType !== 'touch') passaSobre(x.uf); }} onPointerLeave={() => passaSobre(null)}
+                      onFocus={(ev) => { if (ev.currentTarget.matches(':focus-visible')) passaSobre(x.uf); }} onBlur={() => passaSobre(null)}
+                      onClick={() => { setSobre(null); foco.current = primeiroPino; vaiUf(x.uf); }}>{x.uf}</button>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="sbr-leg-pe num">{porRegiao.resumo}</p>
+        </aside>
+      )}
     </section>
   );
-}
+});

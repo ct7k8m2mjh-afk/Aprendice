@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATALOGO } from '../dados/provas';
 import { useIndiceProvas } from '../dados/provasCompletas';
 import type { MapaBrasil } from '../dados/mapaBrasil';
@@ -14,7 +14,7 @@ import { descreveFiltro, filtraRegiao } from '../logica/regiao';
 import { QTDS_CONTEUDO, entraNoSimuladoConteudo } from '../logica/simulados';
 import { LINKS_DO_CATALOGO, enderecoDaCorrecao, ingressos, linhasDosSimulados, montaInstituicoes } from '../logica/mapaProvas';
 import type { MateriaId } from '../dados/tipos';
-import { MapaProvas } from '../ui/simulados/MapaProvas';
+import { MapaProvas, type MapaProvasApi } from '../ui/simulados/MapaProvas';
 import { BlocoConteudo } from '../ui/simulados/BlocoConteudo';
 import { SeusSimulados } from '../ui/simulados/SeusSimulados';
 import { MeusResultados } from '../ui/simulados/MeusResultados';
@@ -35,6 +35,9 @@ function useMapaBrasil(): MapaBrasil | null | undefined {
  * A aba Simulados (pedido do Aaron, 24/12/2026: a tela "Simulados no mapa" da proposta, ligada às telas do site).
  * De cima para baixo: o mapa do Brasil, onde o aluno acha a prova e o ano (o botão leva à tela de preparo do simulado
  * ou retoma o que estava parado); o simulado por conteúdo; os simulados do aluno; e os resultados.
+ * Rodadas 30, 38 e 39 da proposta (aprovadas pelo Aaron, 27 a 29/12/2026): o marca-texto de lima fica só no título do
+ * mapa; quem ainda não escolheu provas-alvo vê "Prova nacional" no cartão; embaixo do cartão, os estados com prova; e
+ * "Meus resultados", antes do primeiro simulado, é um ingresso em branco que leva de volta à busca do mapa.
  *
  * Endereços que chegam aqui e continuam valendo:
  * - /simulados?prova=<id do catálogo>&ano=<ano>: o mapa abre já na prova e no ano (o Início manda para cá);
@@ -58,6 +61,7 @@ export function Simulados() {
   const linhas = useMemo(() => linhasDosSimulados(andamentos, feitos), [andamentos, feitos]);
   const tres = useMemo(() => ingressos(feitos).lista, [feitos]);
   const [aberto, setAberto] = useState<number | null>(null);
+  const oMapa = useRef<MapaProvasApi>(null);
   const noConteudo = qs.get('aba') === 'conteudo';
   const pronto = !!indice && mapa !== undefined;
   // ?aba=historico e #meus-resultados: a tela desce até os resultados (onde o histórico mora agora)
@@ -92,11 +96,16 @@ export function Simulados() {
     setAberto(ts);
     desce(true);
   };
+  // "Escolher uma prova", no ingresso em branco de "Meus resultados": de volta ao mapa do Brasil, com o cursor na busca
+  const escolheProva = () => {
+    if (oMapa.current) { oMapa.current.irParaBusca(); return; }
+    window.scrollTo({ top: 0 });
+  };
   return (
     <div className="conteudo sbr">
       {/* o menu já diz onde o aluno está; o h1 fica para leitores de tela */}
       <h1 className="sr">Simulados</h1>
-      {mapa && lista.length ? <MapaProvas mapa={mapa} lista={lista} feitos={feitos} andamentos={andamentos} /> : (
+      {mapa && lista.length ? <MapaProvas ref={oMapa} mapa={mapa} lista={lista} feitos={feitos} andamentos={andamentos} /> : (
         <div className="vazio sbr-bloco">
           <h2>Não foi possível carregar as provas</h2>
           <p>Verifique sua conexão e recarregue a página.</p>
@@ -108,7 +117,7 @@ export function Simulados() {
         <BlocoConteudo />
         <SeusSimulados linhas={linhas} aberto={tres.length ? (aberto !== null && tres.some((x) => x.ts === aberto) ? aberto : tres[0].ts) : null} aoContinuar={continua} aoVerResultado={veResultado} />
       </div>
-      <MeusResultados feitos={feitos} aberto={aberto} aoAbrir={setAberto} />
+      <MeusResultados feitos={feitos} aberto={aberto} aoAbrir={setAberto} aoEscolherProva={escolheProva} />
     </div>
   );
 }

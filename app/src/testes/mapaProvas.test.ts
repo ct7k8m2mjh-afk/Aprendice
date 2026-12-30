@@ -1,6 +1,8 @@
 // A aba Simulados no mapa (pedido do Aaron, 24/12/2026). Aqui: cada instituição com prova no site tem lugar no mapa,
 // os pontos se juntam e se separam ao chegar perto, a busca acha por prova, cidade e estado, e cada botão leva à tela
 // certa do site. Roda contra o índice das provas e o catálogo de verdade.
+// Rodadas 38 e 39 da proposta (aprovadas pelo Aaron, 28 e 29/12/2026): a busca acha a sigla escrita junto e o ano, o
+// estado sem prova responde com a frase do mapa, o aluno novo vê "Prova nacional" e o painel lista os estados por região.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -9,10 +11,11 @@ import type { SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
 import { CATALOGO } from '../dados/provas';
 import { MAPA } from '../dados/mapaBrasil';
 import { chaveAndamento } from '../logica/simuladosAndamento';
+import { questoesDaParte } from '../logica/simuladoConvite';
 import {
-  BRASIL, CIDADES, LINKS_DO_CATALOGO, MATERIA_DA_REGIAO, REGIAO_DA_UF, SEDE, agrupa, areaLivre, atalhosDoAluno, avisoSemProva, barrasDoResultado, camBrasil, camDoNivel, camUf, chaveGrupo, destinoDoCartao,
+  BRASIL, CIDADES, LINKS_DO_CATALOGO, MATERIA_DA_REGIAO, REGIAO_DA_UF, REGIOES, SEDE, agrupa, areaLivre, atalhosDoAluno, avisoDaBusca, avisoSemProva, barrasDoResultado, camBrasil, camDoNivel, camUf, chaveGrupo, destinoDoCartao,
   dicaDoMapa, enderecoDaCorrecao, enderecoDaEscolhaDeConteudo, enderecoDaProva, enderecoDeRefazer, enderecoNoMapa, escolhaDe, falaDoCartao, ingressos, linhasDosSimulados, montaInstituicoes, naRegiao, naTela,
-  nivelDaProva, nivelDeVolta, nivelDoToque, porEstado, projeta, sugestoes, tempoGasto, tipoDoSimulado, trilhaDoNivel, verboDoCartao, voltaPara, type Palco,
+  estadosComProva, nivelDaProva, nivelDeVolta, nivelDoToque, porEstado, projeta, quantosVestibulares, rotuloDosAtalhos, sugestoes, tempoGasto, tipoDoSimulado, trilhaDoNivel, verboDoCartao, voltaPara, type Palco,
 } from '../logica/mapaProvas';
 
 const INDICE = JSON.parse(readFileSync(join(__dirname, '../../public/conteudo/provas/indice.json'), 'utf8')) as IndiceProva[];
@@ -72,6 +75,50 @@ describe('as instituições no mapa (índice e catálogo de verdade)', () => {
     expect(semAlvo.provas.map((o) => o.id)).toEqual(['enem']);
     // prova-alvo que ainda não tem prova completa no site não vira atalho
     expect(atalhosDoAluno(montaInstituicoes(INDICE, CATALOGO, MAPA, ['nao-existe'])).suas).toBe(false);
+  });
+  it('rótulo dos atalhos: "Suas provas" só para quem escolheu provas-alvo; o aluno novo vê "Prova nacional"', () => {
+    expect(rotuloDosAtalhos(atalhosDoAluno(LISTA))).toBe('Suas provas');
+    expect(rotuloDosAtalhos(atalhosDoAluno(montaInstituicoes(INDICE, CATALOGO, MAPA, ['fuvest'])))).toBe('Sua prova');
+    // o cadastro já deixa o ENEM marcado: quem só tem a prova nacional também vê "Prova nacional"
+    for (const alvos of [[], ['nao-existe'], ['enem']]) {
+      const a = atalhosDoAluno(montaInstituicoes(INDICE, CATALOGO, MAPA, alvos));
+      expect(rotuloDosAtalhos(a)).toBe('Prova nacional');
+      expect(a.provas.map((o) => o.id)).toEqual(['enem']);
+    }
+  });
+});
+
+describe('o painel "Estados com prova"', () => {
+  const E = estadosComProva(LISTA);
+  it('as regiões na ordem do país, só as que têm prova, e os estados em ordem alfabética dentro da região', () => {
+    const ordem = REGIOES.map((r) => r.id);
+    expect(ordem).toEqual(['N', 'NE', 'CO', 'SE', 'S']);
+    expect(REGIOES.map((r) => r.nome)).toEqual(['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul']);
+    expect(E.regioes.map((r) => r.id)).toEqual(ordem.filter((id) => Object.keys(DO_UF).some((u) => REGIAO_DA_UF[u] === id)));
+    for (const r of E.regioes) {
+      expect(r.ufs.length, r.nome).toBeGreaterThan(0);
+      expect(r.ufs.map((x) => x.uf)).toEqual(r.ufs.map((x) => x.uf).sort());
+      for (const x of r.ufs) expect(REGIAO_DA_UF[x.uf], x.uf).toBe(r.id);
+    }
+    expect(E.regioes.find((r) => r.id === 'SE')!.ufs.map((x) => x.uf)).toEqual(['ES', 'MG', 'RJ', 'SP']);
+  });
+  it('todo estado com prova aparece uma vez, com o nome e a quantidade de vestibulares dele', () => {
+    const todos = E.regioes.flatMap((r) => r.ufs);
+    expect(todos.map((x) => x.uf).sort()).toEqual(Object.keys(DO_UF).sort());
+    for (const x of todos) { expect(x.n).toBe(DO_UF[x.uf].length); expect(x.nome).toBe(MAPA.uf[x.uf].n); }
+  });
+  it('o rodapé conta os vestibulares com estado (o ENEM fica de fora) e os estados, pelo catálogo de verdade', () => {
+    expect(E.estados).toBe(Object.keys(DO_UF).length);
+    expect(E.vestibulares).toBe(LISTA.length - 1);
+    expect(E.vestibulares).toBe(Object.values(DO_UF).reduce((a, l) => a + l.length, 0));
+    expect(E.resumo).toBe(`${quantosVestibulares(E.vestibulares)} em ${E.estados} estados`);
+    expect(E.resumo).toMatch(/^\d+ vestibulares em \d+ estados$/);
+  });
+  it('uma prova só, num estado só: tudo no singular', () => {
+    const um = estadosComProva(LISTA.filter((o) => o.id === 'fuvest'));
+    expect(um.resumo).toBe('1 vestibular em 1 estado');
+    expect(um.regioes.map((r) => r.id)).toEqual(['SE']);
+    expect(estadosComProva(LISTA.filter((o) => !o.uf))).toMatchObject({ regioes: [], vestibulares: 0, estados: 0 });
   });
 });
 
@@ -139,6 +186,10 @@ describe('os pontos de cada estado e a câmera', () => {
     expect(dicaDoMapa(enem, true)).toBe('O ENEM vale no Brasil inteiro.');
     expect(avisoSemProva('AC', 'Acre')).toBe('Ainda não temos provas do Acre.');
     expect(avisoSemProva('RR', 'Roraima')).toBe('Ainda não temos provas de Roraima.');
+    // Mato Grosso e Mato Grosso do Sul levam "de", nunca "do"
+    expect(avisoSemProva('MT', 'Mato Grosso')).toBe('Ainda não temos provas de Mato Grosso.');
+    expect(avisoSemProva('MS', 'Mato Grosso do Sul')).toBe('Ainda não temos provas de Mato Grosso do Sul.');
+    expect(avisoSemProva('BA', 'Bahia')).toBe('Ainda não temos provas da Bahia.');
     expect(naRegiao(noSp, '')).toBe(false);
   });
 });
@@ -165,6 +216,53 @@ describe('a busca do cartão', () => {
   });
   it('o que não existe devolve a lista vazia ("Não achamos essa prova.")', () => {
     expect(sugestoes('zzzz', LISTA, MAPA)).toEqual({ linhas: [], mais: 0 });
+    expect(avisoDaBusca('zzzz', LISTA, MAPA)).toBe('');
+  });
+  it('a sigla com o estado, escrita de qualquer jeito, traz a prova em primeiro lugar', () => {
+    for (const q of ['PUC-SP', 'puc sp', 'pucsp', 'PUCSP', 'puc são paulo', 'puc sao paulo']) {
+      const r = sugestoes(q, LISTA, MAPA)!.linhas;
+      expect(r.find((x) => x.tipo === 'prova'), q).toMatchObject({ id: 'pucsp' });
+    }
+    expect(sugestoes('pucsp', LISTA, MAPA)!.linhas).toHaveLength(1);
+    expect(sugestoes('pucrio', LISTA, MAPA)!.linhas[0]).toMatchObject({ tipo: 'prova', id: 'pucrio' });
+    // "puc" sozinho continua mostrando todas as PUC
+    expect(sugestoes('puc', LISTA, MAPA)!.linhas.filter((x) => x.tipo === 'prova').length).toBeGreaterThanOrEqual(5);
+  });
+  it('o ano digitado filtra as provas que têm esse ano e abre a prova nele', () => {
+    expect(sugestoes('enem 2024', LISTA, MAPA)!.linhas).toEqual([{ tipo: 'prova', id: 'enem', t: 'ENEM', s: 'Brasil inteiro', sua: false, ano: '2024' }]);
+    expect(sugestoes('2024 fuvest', LISTA, MAPA)!.linhas[0]).toMatchObject({ id: 'fuvest', ano: '2024' });
+    // a PUC-SP não tem prova de 2020 no site
+    expect(de('pucsp').anos).not.toContain('2020');
+    expect(sugestoes('pucsp 2020', LISTA, MAPA)!.linhas).toEqual([]);
+    // só o ano: todas as provas daquele ano, cada uma com o ano
+    const de2025 = sugestoes('2025', LISTA, MAPA)!;
+    expect(de2025.linhas.length + de2025.mais).toBe(LISTA.filter((o) => o.anos.includes('2025')).length);
+    for (const x of de2025.linhas) expect(x).toMatchObject({ tipo: 'prova', ano: '2025' });
+    // ano em que nenhuma prova existe não acha nada; sem ano, a linha não leva o campo
+    expect(sugestoes('1999', LISTA, MAPA)!.linhas).toEqual([]);
+    expect(sugestoes('fuvest', LISTA, MAPA)!.linhas[0]).not.toHaveProperty('ano');
+  });
+  it('"dia", "fase" e o número da fase não zeram a busca, e sozinhos não acham nada', () => {
+    for (const q of ['enem 2024 1 dia', 'enem dia 2', 'enem 2º dia', 'enem 1ª fase']) expect(sugestoes(q, LISTA, MAPA)!.linhas[0], q).toMatchObject({ id: 'enem' });
+    expect(sugestoes('fuvest 2 fase', LISTA, MAPA)!.linhas[0]).toMatchObject({ id: 'fuvest' });
+    expect(sugestoes('unesp 2025 fase 1', LISTA, MAPA)!.linhas[0]).toMatchObject({ id: 'unesp', ano: '2025' });
+    for (const q of ['dia', 'fase', '1 dia', 'fase 2']) expect(sugestoes(q, LISTA, MAPA)!.linhas.filter((x) => x.tipo === 'prova'), q).toEqual([]);
+  });
+  it('a busca por um estado ainda sem prova responde com a frase do mapa', () => {
+    const semProva = Object.keys(MAPA.uf).filter((u) => !DO_UF[u]);
+    expect(semProva).toContain('BA');
+    expect(sugestoes('bahia', LISTA, MAPA)!.linhas).toEqual([]);
+    expect(avisoDaBusca('Bahia', LISTA, MAPA)).toBe('Ainda não temos provas da Bahia.');
+    expect(avisoDaBusca('bah', LISTA, MAPA)).toBe('Ainda não temos provas da Bahia.');
+    for (const u of semProva) expect(avisoDaBusca(MAPA.uf[u].n, LISTA, MAPA), u).toBe(avisoSemProva(u, MAPA.uf[u].n));
+    // "Pará" é o começo de "Paraíba": o nome inteiro vale por ele mesmo; "par" serve aos dois e fica sem aviso
+    expect(avisoDaBusca('pará', LISTA, MAPA)).toBe('Ainda não temos provas do Pará.');
+    expect(avisoDaBusca('par', LISTA, MAPA)).toBe('');
+    // estado com prova, nada digitado e letra que serve a mais de um estado sem prova: sem aviso
+    expect(avisoDaBusca('São Paulo', LISTA, MAPA)).toBe('');
+    expect(avisoDaBusca('  ', LISTA, MAPA)).toBe('');
+    expect(semProva.filter((u) => MAPA.uf[u].n.startsWith('P')).length).toBeGreaterThan(1);
+    expect(avisoDaBusca('p', LISTA, MAPA)).toBe('');
   });
 });
 
@@ -199,6 +297,16 @@ describe('o cartão da prova e para onde os botões levam', () => {
     expect(destinoDoCartao(inteira).para).toBe(`/simulados/prova/${e.ed.id}?parte=inteira`);
     expect(inteira.q).toBeGreaterThan(e.q);
     expect(falaDoCartao(e)).toBe(`Começar ENEM ${o.anos[0]}, 1º dia`);
+  });
+  it('ENEM por dia: as questões de cada dia saem das áreas impressas da prova, e os dois dias somam a prova inteira', () => {
+    const enem = de('enem');
+    expect(enem.eds.length).toBeGreaterThanOrEqual(6);
+    for (const ed of enem.eds) {
+      const d1 = questoesDaParte(ed, 'd1'), d2 = questoesDaParte(ed, 'd2');
+      expect(d1 + d2, ed.id).toBe(questoesDaParte(ed, 'inteira'));
+      expect(d1, ed.id).toBeGreaterThan(80); expect(d1, ed.id).toBeLessThanOrEqual(90);
+      expect(d2, ed.id).toBeGreaterThan(80); expect(d2, ed.id).toBeLessThanOrEqual(90);
+    }
   });
   it('simulado parado: o cartão abre na parte parada e Continuar retoma direto, sem passar pelo preparo', () => {
     const o = de('enem'), ed = o.eds[0], parado = sim(`prova:${ed.id}:d2`, 38, 90);

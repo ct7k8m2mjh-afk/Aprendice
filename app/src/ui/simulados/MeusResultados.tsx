@@ -2,6 +2,7 @@ import { useMemo, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import type { SimuladoFeito } from '../../estado/tipos';
 import { barrasDoResultado, enderecoDaCorrecao, enderecoDeRefazer, ingressos } from '../../logica/mapaProvas';
+import { MATERIAS_MENU } from '../../dados/materias';
 import { Icone } from '../Icone';
 import { setasDoGrupo } from './setas';
 
@@ -9,9 +10,11 @@ import { setasDoGrupo } from './setas';
  * "Meus resultados" (pedido do Aaron, 24/12/2026; visual 1, o que ele deixou marcado): os três últimos simulados
  * entregues como ingressos (o nome e o dia no corpo, a nota no canhoto, a melhor em lima). O ingresso escolhido abre
  * embaixo: quantas certas, "Refazer as N erradas", "Ver correção" e os acertos por matéria.
- * Sem simulado entregue, fica uma frase no lugar dos números.
+ * O ingresso aberto não leva contorno: fica reto, sobe e ganha sombra, e os outros ficam deitados e mais apagados (rodada 30).
+ * Sem simulado entregue (rodada 39), fica um ingresso em branco: o que vai aparecer ali, as nove matérias com a barra
+ * vazia, o canhoto sem a nota e o botão "Escolher uma prova", que leva de volta à busca do mapa.
  */
-export function MeusResultados({ feitos, aberto, aoAbrir }: { feitos: SimuladoFeito[]; aberto: number | null; aoAbrir: (ts: number) => void }) {
+export function MeusResultados({ feitos, aberto, aoAbrir, aoEscolherProva }: { feitos: SimuladoFeito[]; aberto: number | null; aoAbrir: (ts: number) => void; aoEscolherProva: () => void }) {
   const { lista, subiu } = useMemo(() => ingressos(feitos), [feitos]);
   const sel = Math.max(0, lista.findIndex((x) => x.ts === aberto));
   const f = lista.length ? feitos.find((x) => x.ts === lista[sel].ts) || null : null;
@@ -21,7 +24,22 @@ export function MeusResultados({ feitos, aberto, aoAbrir }: { feitos: SimuladoFe
   if (!f || !det) return (
     <section className="sbr-b4 sem-res" id="meus-resultados" aria-labelledby="sbr-tit-res" tabIndex={-1} data-gt-livre="">
       {titulo}
-      <p className="sbr-r-vazio">Termine um simulado e veja aqui a sua nota e os acertos por matéria.</p>
+      <div className="sbr-zero">
+        <div className="sbr-rz-corpo">
+          <div>
+            <h3 className="sbr-rz-t">Termine um simulado para ver a sua nota.</h3>
+            <p className="sbr-rz-s">Aqui ficam a nota e os acertos por matéria de cada prova.</p>
+            <button type="button" className="sbr-tecla lima sbr-r-ir sbr-rz-ir" onClick={aoEscolherProva}>
+              Escolher uma prova<span className="sbr-seta" aria-hidden="true"><Icone nome="seta" tam={18} /></span>
+            </button>
+          </div>
+          {/* as matérias aparecem como no resultado de verdade (nome e barra), com a barra vazia: é enfeite */}
+          <ul className="sbr-rz-mats" aria-hidden="true">
+            {MATERIAS_MENU.map((x) => <li key={x.id} className={`m-${x.id}`}><span>{x.nome}</span><i /></li>)}
+          </ul>
+        </div>
+        <div className="sbr-rz-canhoto" aria-hidden="true"><span className="sbr-rz-n"><i /><i /><small>%</small></span><em>Sua nota</em></div>
+      </div>
     </section>
   );
 
@@ -51,7 +69,7 @@ export function MeusResultados({ feitos, aberto, aoAbrir }: { feitos: SimuladoFe
           <div className="sbr-r-acoes">
             {erradas > 0 && (
               <Link className="sbr-tecla lima sbr-r-ir" to={enderecoDeRefazer(f.ts)}>
-                {erradas === 1 ? 'Refazer a errada' : `Refazer as ${erradas} erradas`}<span className="sbr-seta" aria-hidden="true"><Icone nome="seta" tam={18} /></span>
+                {erradas === 1 ? 'Refazer a 1 errada' : `Refazer as ${erradas} erradas`}<span className="sbr-seta" aria-hidden="true"><Icone nome="seta" tam={18} /></span>
               </Link>
             )}
             <Link className="sbr-liso" to={enderecoDaCorrecao(f.ts)}>Ver correção</Link>
