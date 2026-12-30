@@ -83,6 +83,10 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
   do `LEIA.md`: a D diz que as empresas tomaram o lugar dos Estados, e um fato conferível a derruba (a reforma trabalhista foi
   feita pelo próprio Estado, Lei 13.467/2017, aprovada pelo Congresso); a UEL publicou comentário oficial ("A UEL comenta suas
   provas 2020", Sociologia). A resolução mostra isso na erradas.D e na armadilha.
+- P045d8ef7 (UERJ 2024 1º EQ q59, S03.6, oficial A): ANULADA pelo Aprendice. Professor e segundo professor às cegas marcaram D;
+  A (esforço braçal) e D (informalidade) descrevem, as duas, aspectos estruturais das atividades citadas.
+- P4d8adffc (UPE SSA3 2024, S04.1, oficial E): o professor marcou A (certeza baixa); o segundo professor às cegas marcou E. Mantida.
+- P00a0c56a (Unimontes 2024 q25, S03.1): o professor marcou B (certeza baixa); o segundo professor às cegas marcou D (oficial). Mantida.
 - P74d6e0cf (Unicamp, S01.2): o auditor marcou B às cegas; o professor marcou A (oficial) com certeza alta. Mantida.
 - P3002827e (Unicamp 2026 q23, S01.3, oficial D): professor e auditor às cegas marcaram D. O aluno leigo ficava entre C e D:
   a resolução agora mostra por que a C erra no final. Dado para a coordenação: o auditor achou o mesmo item na Unicamp 2025;
