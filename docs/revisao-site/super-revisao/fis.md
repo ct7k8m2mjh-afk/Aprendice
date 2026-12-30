@@ -85,6 +85,10 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F11.5 | 86 | 504 | 502 | 86 | 4 de 86 (1ª); 2ª: letras certas em todas, 78 de 82 só com a resolução; exceção: P8b03c753, letra errada também na 2ª, passo reescrito (3ª tentativa pedida); 4 tiveram 3ª correção | todas conferem |
 | F11.9 | 35 | 242 | 241 | 35 | 8 de 35 (1ª); 2ª: letras certas em todas, 26 de 27 só com a resolução | todas conferem; P78bfe63d (UFRR 2022, D) com ressalva |
 | F12.1 | 22 | 127 | 127 | 22 | 16 de 22 (1ª); 2ª: letras certas em todas, 6 de 6 só com a resolução; 1 pegadinha corrigida | todas conferem; P32811ab0 e P35c39459 com ressalva |
+| F12.4 | 46 | 304 | 301 | 46 | 21 de 46 (1ª); 2ª: letras certas em todas, 22 de 25 só com a resolução; o que resta está explicado no passo | Pd9c1dfbd (UFSM, C) discutível, o dono decide; Pd1159c8b com ressalva; as demais conferem |
+| F12.2 | 64 | 455 | 450 | 64 | 0 de 64 (1ª); 2ª: letras certas em todas, 55 de 64 só com a resolução; P42817189 só acertou na 3ª tentativa; 6 tiveram 3ª correção | P37b733c8 (UEA 2021, E) suspeito, o dono decide; P2c788e44 com dados só no cabeçalho; as demais conferem |
+| F12.3 | 27 | 192 | 190 | 27 | 5 de 27 (1ª); 2ª: letras certas em todas, 20 de 22 só com a resolução; 2 tiveram 3ª correção | P18fe5b0f (UECE 2022, D) discutível, o dono decide; Pbeca3447 com ressalva; as demais conferem |
+| F12.5 | 3 | 24 | 23 | 3 | 0 de 3 (1ª); 2ª: letras certas em todas, 2 de 3 só com a resolução; 1 teve 3ª correção | todas conferem |
 
 ## Para a coordenação
 
@@ -215,6 +219,9 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - **Gabarito discutível — o dono decide** P18fe5b0f (uece-ead-2022 q32; oficial D): o 2º professor marcou C, porque ser ferromagnético não basta (o objeto teria de estar
   imantado) e o enunciado não diz isso. A letra oficial supõe o objeto imantado. Letra mantida, com a ressalva no passo.
 - **Gabarito com ressalva** Pbeca3447 (unicentro-2026 q48; oficial A): a lei de Biot-Savart também leva ao campo do fio longo (E defensável); o 2º professor marcou A.
+- **Gabarito com ressalva** P1f070e95 (aceleração "linear" no giro uniforme; oficial B): a A também valeria se "linear" fosse a tangencial. Dito no passo.
+- **Avisos que o aluno não via (30/12):** o campo `alerta` não aparece na correção. Conferidos os 328 alertas que falam do enunciado, da banca ou
+  da figura: em 30 o aviso essencial não estava em campo visível e foi para o passo; nos outros já estava ou não fazia falta.
 - **Gabarito discutível — o dono decide** P10f927ec (UFAM 2023, F11.2; oficial E): dois professores às cegas marcaram B. A III diz que a
   carga positiva no ponto médio está em equilíbrio estável: só vale para desvios ao longo da reta que une as cargas, e o enunciado não
   diz isso. A E se sustenta nessa leitura; mantida, com a ressalva dita no passo e em erradas.B.
@@ -384,6 +391,11 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   (Pe9716302 passo 4, Pde134f32 passo 5) e, no quadro final de P20517bb8, a última linha fica cortada embaixo (baixa).
 - Para quem confere tela: depois do `converte.py`, reiniciar o vite; o servidor antigo devolve HTML no lugar dos arquivos
   novos e a correção aparece como "em revisão".
+- F08.6–F09.4 (21 questões, 7 conteúdos; 1440 claro e 1280 escuro): sem erro de console, rolagem lateral ou animação travada. De código:
+  (média) frações em linhas seguidas do texto se encostam, falta altura de linha quando há fração empilhada (P2ad6ac92, "as outras", D);
+  (baixa) "(" fica sozinho no fim da linha antes de fração (P7263a3bd, E); afirmativa com T₂ ou ΔT é desenhada como conta, com "IV:" solto
+  (Pb842b6e6, Pa4853a60). De dado, corrigidos por programa em toda a Física: último passo que só repetia a conta do anterior (36 questões) e
+  frações que não empilhavam, como "Imp/Δv" e "|q|/m" (cerca de 85 questões).
 - F03.1–F03.5 (P8a70f9d5, P34d3dead, P597dab55, P95e35cfe, P00f118ba, Pd2e87147; 1440 claro e 1280 escuro): sem erro de
   console, rolagem lateral ou animação travada. De código, confirmado na captura:
   **(média) o motor risca termo que não se cancela**, em P34d3dead: no passo 1, "f = µ × M × g = 0,1 × 200 × 10" sai com o 0,1
@@ -408,6 +420,6 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F12.2 a F12.5 (2ª rodada do leigo); no fim: avisos escondidos no alerta (trabalho/ALERTA.md), frações soltas (trabalho/empilha.ts), tela de F09.5 em diante, testes
+## CONTINUAR DE: TODOS OS CONTEÚDOS FECHADOS; falta a tela de F09.5 em diante e os testes
 Física retomada em 30/12/2026 por ordem do dono ("Continue e nao pare ate terminar").
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
