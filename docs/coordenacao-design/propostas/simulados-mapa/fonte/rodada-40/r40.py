@@ -26,7 +26,9 @@ s = troca(s, "  document.addEventListener('touchstart', () => {}, { passive: tru
 #    lista de "Seus simulados"
 s = troca(s, "sit: `${pct}% de acertos`", "sit: `${nota40(id, pct).join('/')} questões certas`", 2)
 #    a frase de cima comparava porcentagens de provas diferentes: sai
-s = troca(s, """${dif > 0 ? ` A nota subiu <b class="r-sobe">${dif} ${dif === 1 ? 'ponto' : 'pontos'}</b> desde o primeiro.` : ''}""", '')
+#    no lugar entra o porquê do selo "o melhor", sem porcentagem: com provas de totais diferentes, o maior número de acertos não é o melhor resultado
+s = troca(s, """${dif > 0 ? ` A nota subiu <b class="r-sobe">${dif} ${dif === 1 ? 'ponto' : 'pontos'}</b> desde o primeiro.` : ''}""",
+             """ O melhor foi <b class="r-sobe">${esc(tres[iTop][1])} ${tres[iTop][2]}</b>, com ${Math.round(top / 10)} ${Math.round(top / 10) === 1 ? 'acerto' : 'acertos'} a cada 10 questões.""")
 #    os ingressos
 s = troca(s, """aria-label="${esc(nome)} ${ano}, ${pct}% de acertos${tres.length > 1 && k === iTop ? ', a sua melhor nota' : ''}, ${curto}">""",
              """aria-label="${esc(nome)} ${ano}, ${nota40(id, pct).join(' de ')} questões certas${tres.length > 1 && k === iTop ? ', o seu melhor resultado' : ''}, ${curto}">""")
