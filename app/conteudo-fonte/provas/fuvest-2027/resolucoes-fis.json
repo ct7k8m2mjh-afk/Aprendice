@@ -903,32 +903,38 @@
    "passos": [
     {
      "faz": "Calcule a potência do elétrico",
-     "conta": "P = 400 V × 80 A → P = 32000 W = 32 kW",
-     "porque": "A ficha dá tensão e corrente para manter os 100 km/h, e potência é tensão vezes corrente.",
+     "conta": "P = V × i | P = 400 × 80 = 32000 W | 32000/1 000 = 32 kW",
+     "porque": "É a fórmula dada no \"Note e adote\": tensão vezes corrente, as duas na ficha do carro. A tarifa é por kWh, por isso passe para kW.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule as horas rodadas por mês",
-     "conta": "Δt = 2000 km/(100 km/h) → Δt = 20 h",
-     "porque": "Rodando a 100 km/h, cada 100 km leva 1 hora.",
+     "conta": "Δt = 2000/100 → Δt = 20 h",
+     "porque": "São 2.000 km por mês a 100 km/h: cada 100 km leva 1 hora.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o gasto mensal de cada carro",
-     "conta": "elétrico: 32 kW × 20 h = 640 kWh → 640 × 0,80 = R$ 512 | gasolina: 2000 km × 0,50 = R$ 1000",
-     "porque": "A tarifa está em kWh, então potência em kW vezes tempo em hora dá direto a energia cobrada.",
+     "faz": "Calcule o gasto mensal do elétrico",
+     "conta": "E = P × Δt | E = 32 × 20 = 640 kWh | 640 × 0,80 = 512 reais",
+     "porque": "Energia é potência vezes tempo. Cada kWh custa R$ 0,80.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some o custo total de 5 anos",
-     "conta": "elétrico: 160000 + 60 × 512 = R$ 190720 | gasolina: 120000 + 60 × 1000 = R$ 180000",
-     "porque": "Cinco anos são 60 meses; o custo total é o preço mais o gasto para rodar no período.",
+     "faz": "Calcule o gasto mensal da gasolina",
+     "conta": "2000 × 0,50 = 1000 reais",
+     "porque": "O enunciado dá R$ 0,50 por km.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare e ligue à alternativa",
-     "conta": "190720 − 180000 = R$ 10720 → bônus ≥ R$ 10720",
-     "porque": "Sem bônus, o elétrico sai R$ 10720 mais caro; só um bônus acima disso o torna atrativo, e só a alternativa A (pelo menos R$ 11000) garante isso.",
+     "faz": "Some preço e gasto em 5 anos",
+     "conta": "5 × 12 = 60 meses | elétrico: 160000 + 60 × 512 = 190720 | gasolina: 120000 + 60 × 1000 = 180000",
+     "porque": "O custo total é o preço de compra mais o gasto dos 60 meses.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare os dois",
+     "conta": "190720 − 180000 = 10720 reais",
+     "porque": "Sem bônus, o elétrico sai R$ 10.720 mais caro. O bônus tem de cobrir isso, e só R$ 11.000 cobre: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -940,7 +946,7 @@
     "D": "Sai de olhar só o gasto mensal (R$ 512 contra R$ 1000) e esquecer os R$ 40000 a mais no preço: sem bônus o elétrico sai R$ 10720 mais caro.",
     "E": "Quem marca E usa 32000 W como se fossem 32000 kW: 32000 × 20 = 640000 kWh, R$ 512000 por mês. O certo é 32 kW: 640 kWh, R$ 512 por mês. Assim, um bônus acima de R$ 10720 basta."
    },
-   "armadilha": "Comparar só o gasto por mês e esquecer que o elétrico é R$ 40000 mais caro na compra.",
+   "armadilha": "Comparar só o gasto por mês (R$ 512 contra R$ 1.000) leva à D. O elétrico custa R$ 40.000 a mais na compra, e 5 anos de economia não cobrem tudo.",
    "alerta": "",
    "essencial": {
     "pede": "Qual bônus torna o carro elétrico financeiramente melhor em 5 anos.",
@@ -956,28 +962,40 @@
   ],
   "quadro": [
    {
-    "linha": "P = 400 × 80 = 32000 W = 32 kW",
-    "nota": "potência = tensão × corrente"
+    "linha": "P = V × i",
+    "nota": "fórmula do Note e adote"
    },
    {
-    "linha": "Δt = 2000/100 = 20 h por mês",
-    "nota": "tempo rodando"
+    "linha": "32000/1 000 = 32 kW",
+    "nota": "a tarifa é por kWh"
    },
    {
-    "linha": "E = 32 × 20 = 640 kWh → R$ 512",
-    "nota": "vezes R$ 0,80 por kWh"
+    "linha": "Δt = 20 h",
+    "nota": "por mês"
    },
    {
-    "linha": "160000 + 60 × 512 = 190720",
-    "nota": "elétrico em 5 anos"
+    "linha": "E = 32 × 20 = 640 kWh",
+    "nota": "energia do mês"
    },
    {
-    "linha": "120000 + 60 × 1000 = 180000",
-    "nota": "gasolina em 5 anos"
+    "linha": "640 × 0,80 = 512 reais",
+    "nota": "elétrico, por mês"
    },
    {
-    "linha": "190720 − 180000 = 10720",
-    "nota": "bônus mínimo"
+    "linha": "2000 × 0,50 = 1000 reais",
+    "nota": "gasolina, por mês"
+   },
+   {
+    "linha": "elétrico: 160000 + 60 × 512 = 190720",
+    "nota": "em 5 anos"
+   },
+   {
+    "linha": "gasolina: 120000 + 60 × 1000 = 180000",
+    "nota": "em 5 anos"
+   },
+   {
+    "linha": "190720 − 180000 = 10720 reais",
+    "nota": "o que o bônus cobre"
    }
   ],
   "visual": null,
@@ -990,7 +1008,10 @@
    ],
    "data": "2026-11-20",
    "lote": "fis-pend-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6e1f0f1b": {
   "n": "35",

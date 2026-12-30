@@ -487,38 +487,32 @@
    "passos": [
     {
      "faz": "Calcule a resistência do chuveiro",
-     "conta": "R = 220²/4840 → R = 48400/4840 = 10 Ω",
-     "porque": "A resistência é a mesma em qualquer rede; os dados nominais servem para achá-la.",
+     "conta": "P = U²/R → R = U²/P → R = 220²/4840 → R = 10 Ω",
+     "porque": "A potência P depende da tensão U e da resistência R do chuveiro, que não muda com a rede. O que vem escrito nele, 4840 W/220 V, serve para achar R: R e P trocam de lugar.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a potência em 110 V",
-     "conta": "P = 110²/10 → P = 12100/10 = 1210 W",
-     "porque": "Na casa, a tensão aplicada é 110 V e a resistência continua 10 Ω.",
+     "faz": "Calcule a potência na casa",
+     "conta": "P = 110²/10 → P = 1210 W",
+     "porque": "É a mesma fórmula, P = U²/R. Agora a tensão é a da casa, 110 V, com o mesmo R = 10 Ω.",
      "tipo": "calcular"
     },
     {
      "faz": "Confira pela proporção",
-     "conta": "U/2 → P/4: 4840/4 = 1210 W",
-     "porque": "Com R fixa, a potência depende do quadrado da tensão: metade da tensão dá um quarto da potência.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Marque o que acontece",
-     "conta": "funciona com P = 1210 W → alternativa D",
-     "porque": "O chuveiro liga, mas aquece bem menos que o esperado.",
+     "conta": "4840/4 = 1210 W",
+     "porque": "A tensão caiu à metade e entra ao quadrado: a potência cai para um quarto. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — funcionou com potência de 1210 W.",
    "checagem": "Pela corrente: em 110 V, i = 110 ÷ 10 = 11 A, e P = 110 × 11 = 1210 W. Na rede certa seria i = 220 ÷ 10 = 22 A; com corrente menor, não há sobrecarga.",
    "erradas": {
-    "A": "Não queima: com metade da tensão, a corrente cai para 11 A, metade dos 22 A de projeto. Sobrecarga aconteceria no caso inverso, chuveiro de 110 V em 220 V.",
-    "B": "5000 W não confere: com R = 10 Ω, 5000 W exigiriam U = √(5000 × 10) ≈ 224 V, mais que os 110 V da casa.",
+    "A": "Quem marca A acha que tensão diferente da indicada sempre queima. Queimaria se fosse maior. Com 110 V, a corrente é 110/10 = 11 A, metade dos 220/10 = 22 A para os quais ele foi feito.",
+    "B": "Quem marca B acha que o chuveiro entrega a potência escrita nele, 4840 W, quase 5000 W, em qualquer rede. Esse valor só vale em 220 V. Em 110 V são 110²/10 = 1210 W.",
     "C": "Sai de achar que a potência cai na mesma proporção da tensão: 4840/2 = 2420 W. Com R fixa, P cai com o quadrado: fica dividida por 4.",
-    "E": "Há tensão de 110 V sobre a resistência, então passa corrente de 11 A e o chuveiro dissipa 1210 W: aquece, só que menos."
+    "E": "Quem marca E acha que, abaixo da tensão indicada, o chuveiro nem liga. Com 110 V passa corrente de 11 A e ele dissipa 110 × 11 = 1210 W: aquece, só que menos."
    },
-   "armadilha": "Achar que a potência cai pela metade junto com a tensão: com resistência fixa, P = U²/R cai para um quarto.",
+   "armadilha": "Achar que a potência cai pela metade junto com a tensão leva à C: 4840/2 = 2420 W. Na fórmula a tensão vai ao quadrado, e a potência cai para um quarto.",
    "alerta": "",
    "essencial": {
     "pede": "O que acontece com um chuveiro 4840 W/220 V ligado em 110 V.",
@@ -534,20 +528,24 @@
   ],
   "quadro": [
    {
-    "linha": "R = U²/P = 220²/4840",
-    "nota": "resistência pelos dados nominais"
+    "linha": "R = U²/P",
+    "nota": "R e P trocam de lugar"
    },
    {
-    "linha": "R = 48400/4840 = 10 Ω",
-    "nota": "a resistência não muda"
+    "linha": "R = 220²/4840",
+    "nota": "o que está escrito no chuveiro"
    },
    {
-    "linha": "P = 110²/10 = 12100/10",
-    "nota": "nova tensão na mesma resistência"
+    "linha": "R = 10 Ω",
+    "nota": "não muda com a rede"
    },
    {
-    "linha": "P = 1210 W",
-    "nota": "um quarto da nominal"
+    "linha": "P = 110²/10",
+    "nota": "tensão da casa"
+   },
+   {
+    "linha": "4840/4 = 1210 W",
+    "nota": "metade da tensão, um quarto da potência"
    }
   ],
   "visual": null,
@@ -562,6 +560,7 @@
    "lote": "fis-0065"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

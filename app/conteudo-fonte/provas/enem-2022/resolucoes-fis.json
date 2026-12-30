@@ -1813,27 +1813,33 @@
    "pista": "A potência está em joule por segundo e a vazão em litro por minuto: comece convertendo a vazão.",
    "passos": [
     {
+     "faz": "Ache o nível de maior potência",
+     "conta": "superquente: 3 L/min e 30 °C",
+     "porque": "O disjuntor protege em qualquer nível, então conta a maior corrente. Na mesma vazão, o superquente aquece mais. A linha de 6 L/min e 15 °C dá o mesmo produto: 3 × 30 = 6 × 15 = 90.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Converta a vazão para g/s",
-     "conta": "3 L/min → (3 × 1000 g)/60 s → 50 g/s",
-     "porque": "A potência é energia por segundo, então a massa de água precisa estar por segundo; 1 L de água tem 1 000 g.",
+     "conta": "3 × 1 000 = 3000 g | 3000/60 = 50 g/s",
+     "porque": "A potência é energia por segundo. Cada litro de água tem 1 000 g (a densidade dada), e 1 min tem 60 s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a potência no superquente",
-     "conta": "P = 50 × 4,2 × 30 → P = 6 300 W",
-     "porque": "É o nível de maior ΔT para a mesma vazão, então é a maior potência. Com 6 L/min e ΔT = 15 °C dá o mesmo: 100 × 4,2 × 15 = 6 300 W.",
+     "faz": "Calcule a potência",
+     "conta": "P = (massa por segundo) × c × ΔT | P = 50 × 4,2 × 30 → P = 6 300 W",
+     "porque": "O calor que aquece a água é massa × calor específico × variação de temperatura. Com a massa que passa em 1 segundo, sai a energia por segundo: a potência. Toda ela vem da rede.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a corrente máxima",
-     "conta": "i = 6300/220 → i ≈ 28,6 A",
-     "porque": "Com a tensão fixa em 220 V, a maior potência dá a maior corrente.",
+     "conta": "P = U × i → i = P/U | i = 6300/220 → i ≈ 28,6 A",
+     "porque": "Potência também é tensão vezes corrente. Falta i, então os 220 V passam dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha o múltiplo de 5 acima",
-     "conta": "28,6 A → 30 A",
-     "porque": "O disjuntor é o múltiplo de 5 A imediatamente superior à corrente máxima.",
+     "faz": "Escolha o disjuntor",
+     "conta": "25 A < 28,6 A | 30 A > 28,6 A",
+     "porque": "O enunciado pede o múltiplo de 5 A imediatamente superior à corrente máxima: 30 A, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1845,7 +1851,7 @@
     "D": "Sai de usar o nível morno: 50 × 4,2 × 10 = 2 100 W e 2100/220 ≈ 9,5 A, que vira 10 A.",
     "E": "Sai de não converter litro em grama: 0,05 × 4,2 × 30 = 6,3 W e 6,3/220 ≈ 0,03 A, que vira 5 A. A vazão é 50 g/s (1 L = 1 000 g)."
    },
-   "armadilha": "O disjuntor precisa proteger o nível de maior potência, o superquente, e não o nível mais comum de uso.",
+   "armadilha": "Usar o nível quente (20 °C) em vez do superquente leva à C: 19,1 A, disjuntor de 20 A. Ele desarmaria no superquente.",
    "alerta": "",
    "essencial": {
     "pede": "O disjuntor, múltiplo de 5 A logo acima da corrente máxima da ducha em 220 V.",
@@ -1861,23 +1867,27 @@
   ],
   "quadro": [
    {
-    "linha": "3 L/min = 3000 g/60 s = 50 g/s",
-    "nota": "vazão em massa por segundo"
+    "linha": "3000/60 = 50 g/s",
+    "nota": "3 L por minuto"
    },
    {
-    "linha": "P = 50 × 4,2 × 30",
-    "nota": "calor por segundo no superquente"
+    "linha": "P = (massa por segundo) × c × ΔT",
+    "nota": "calor por segundo"
    },
    {
     "linha": "P = 6 300 W",
-    "nota": "potência máxima"
+    "nota": "superquente"
    },
    {
-    "linha": "i = 6300/220 ≈ 28,6 A",
+    "linha": "i = P/U",
+    "nota": "a tensão passa dividindo"
+   },
+   {
+    "linha": "i ≈ 28,6 A",
     "nota": "corrente máxima"
    },
    {
-    "linha": "disjuntor: 30 A",
+    "linha": "30 A > 28,6 A",
     "nota": "múltiplo de 5 logo acima"
    }
   ],
@@ -1891,7 +1901,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb68cee09": {
   "n": "119",

@@ -479,32 +479,38 @@
    "pista": "Com U fixa, a potência máxima ocorre com a menor ou a maior resistência?",
    "passos": [
     {
-     "faz": "Resistência da potência máxima",
-     "conta": "R = 40 Ω (mínima)",
-     "porque": "P = U²/R.",
+     "faz": "Ache a resistência da potência máxima",
+     "conta": "P = U²/R | R = 40 Ω",
+     "porque": "A tensão U é constante (enunciado), então use a potência com U e R: vem de P = U × i, com i = U/R. O R divide: a potência é máxima com a menor resistência do LDR, 40 Ω.",
      "tipo": "localizar"
     },
     {
-     "faz": "Tensão",
-     "conta": "U² = P × R = 0,1 × 40 = 4 → U = 2 V",
-     "porque": "Isola U.",
+     "faz": "Passe a potência para watt",
+     "conta": "P = 100 mW → P = 0,1 W",
+     "porque": "mW é miliwatt, a milésima parte do watt. O valor é do enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Corrente",
-     "conta": "i = 2/40 = 0,05 A = 50 mA",
-     "porque": "É a alternativa B.",
+     "faz": "Ache a corrente ao quadrado",
+     "conta": "P = R × i² → i² = P/R → i² = 0,1/40 → i² = 0,0025",
+     "porque": "Agora P e R são conhecidos e falta a corrente i. Trocando U por R × i em P = U × i, sai P = R × i². O R passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire a raiz",
+     "conta": "i = √0,0025 → i = 0,05 A → i = 50 mA",
+     "porque": "0,05 × 0,05 = 0,0025. 1 A são 1000 mA. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 50 mA.",
    "checagem": "Direto por P = R × i²: i² = 0,1/40 = 0,0025 → i = 0,05 A = 50 mA.",
    "erradas": {
-    "A": "Sai de dividir a potência pela resistência sem tirar a raiz: 0,1/40 = 0,0025 A = 2,5 mA.",
-    "C": "Não confere: com 100 mA em 40 Ω, a potência seria 40 × 0,01 = 0,4 W, quatro vezes a máxima.",
-    "D": "Não confere: com 10 mA em 40 Ω, a potência seria 4 mW, não 100 mW."
+    "A": "Sai de esquecer a raiz: 0,1/40 = 0,0025, lido como 0,0025 A = 2,5 mA. Esse número é i². A corrente é a raiz dele: 0,05 A = 50 mA.",
+    "C": "100 é só o número da potência repetido. Com 0,1 A em 40 Ω, a potência seria 40 × 0,1² = 0,4 W, ou 400 mW, quatro vezes a máxima.",
+    "D": "Sai de tirar a raiz de 100 sem usar a resistência: √100 = 10. Com 10 mA em 40 Ω, a potência seria 40 × 0,01² = 0,004 W, ou 4 mW, e não 100 mW."
    },
-   "armadilha": "Esquecer a raiz: i² = P/R.",
+   "armadilha": "Esquecer a raiz: 0,1/40 = 0,0025 leva à alternativa A (2,5 mA). Esse número é a corrente ao quadrado.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente no LDR na potência máxima.",
@@ -521,15 +527,23 @@
   "quadro": [
    {
     "linha": "R = 40 Ω",
-    "nota": "mínima"
+    "nota": "menor resistência"
    },
    {
-    "linha": "U² = 0,1 × 40 = 4 → U = 2 V",
-    "nota": "tensão"
+    "linha": "P = 0,1 W",
+    "nota": "potência máxima"
    },
    {
-    "linha": "i = 2/40 = 50 mA",
-    "nota": "B"
+    "linha": "i² = 0,1/40",
+    "nota": "isola a corrente ao quadrado"
+   },
+   {
+    "linha": "i² = 0,0025",
+    "nota": "antes da raiz"
+   },
+   {
+    "linha": "i = 50 mA",
+    "nota": "corrente"
    }
   ],
   "visual": null,
@@ -542,7 +556,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc5dda67d": {
   "n": "45",

@@ -571,27 +571,27 @@
    "pista": "Escolha a forma da potência que usa só os dados que importam: tensão e potência.",
    "passos": [
     {
-     "faz": "Isole R na fórmula da potência",
-     "conta": "P = U²/R → R = U²/P",
-     "porque": "A resistência que divide passa para o outro lado, e P vai dividir.",
+     "faz": "Monte a fórmula com P, U e R",
+     "conta": "P = U × i | i = U/R | P = U²/R → R = U²/P",
+     "porque": "O quadro dá tensão U e potência P. Potência é tensão vezes corrente i, e i = U/R (lei de Ohm): trocando, a fórmula fica só com U e R. Depois, R e P trocam de lugar.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule R1",
-     "conta": "R1 = 127²/2500 = 16129/2500 ≈ 6,45 Ω",
-     "porque": "Chuveiro 1: 127 V e 2500 W.",
+     "conta": "R1 = 127²/2500 → R1 = 16 129/2500 → R1 ≈ 6,45 Ω",
+     "porque": "Chuveiro 1: 127 V e 2500 W (quadro).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule R2",
-     "conta": "R2 = 220²/6000 = 48400/6000 ≈ 8,07 Ω",
-     "porque": "Chuveiro 2: 220 V e 6000 W.",
+     "conta": "R2 = 220²/6000 → R2 = 48 400/6000 → R2 ≈ 8,07 Ω",
+     "porque": "Chuveiro 2: 220 V e 6000 W (quadro).",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida R1 por R2 e conclua",
-     "conta": "R1/R2 = 6,45/8,07 ≈ 0,80 → alternativa B",
-     "porque": "A ordem pedida é R1 sobre R2.",
+     "faz": "Divida R1 por R2",
+     "conta": "R1/R2 = 6,45/8,07 → R1/R2 ≈ 0,80",
+     "porque": "Razão entre R1 e R2 é a divisão da primeira pela segunda. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -599,11 +599,11 @@
    "checagem": "Em razões, sem calcular cada R: R1/R2 = (127/220)² × (6000/2500) ≈ 0,333 × 2,4 ≈ 0,80.",
    "erradas": {
     "A": "Sai de dividir os disjuntores: 25/30 ≈ 0,83. Disjuntor é a corrente máxima de proteção, não define a resistência.",
-    "C": "0,60 não confere: R1/R2 = (127²/2500)/(220²/6000) ≈ 0,80; nem a razão das tensões (127/220 ≈ 0,58) chega a 0,60.",
+    "C": "Chega perto quem divide só as tensões: 127/220 ≈ 0,58, e arredonda para 0,60. A resistência é U²/P: falta elevar a tensão ao quadrado e usar a potência.",
     "D": "Sai de dividir só as potências: 2500/6000 ≈ 0,42. A resistência depende também da tensão ao quadrado.",
-    "E": "0,20 não confere: R1 ≈ 6,45 Ω e R2 ≈ 8,07 Ω são quase iguais, e a razão fica perto de 0,8."
+    "E": "0,20 não confere: R1 ≈ 6,45 Ω e R2 ≈ 8,07 Ω são próximas, então a razão fica perto de 1. O engano comum é usar a potência multiplicando em vez de dividindo: (127² × 2500)/(220² × 6000) ≈ 0,14."
    },
-   "armadilha": "Usar a razão das potências ou dos disjuntores: a resistência vem de R = U²/P.",
+   "armadilha": "Usar outra coluna do quadro: dividir só as potências (2500/6000 ≈ 0,42) leva à alternativa D, e dividir os disjuntores (25/30 ≈ 0,83) leva à A.",
    "alerta": "",
    "essencial": {
     "pede": "A razão R1/R2 entre as resistências de dois chuveiros com tensão e potência dadas.",
@@ -620,19 +620,19 @@
   "quadro": [
    {
     "linha": "R = U²/P",
-    "nota": "isolar R"
+    "nota": "isola a resistência"
    },
    {
-    "linha": "R1 = 127²/2500 ≈ 6,45 Ω",
+    "linha": "R1 ≈ 6,45 Ω",
     "nota": "chuveiro 1"
    },
    {
-    "linha": "R2 = 220²/6000 ≈ 8,07 Ω",
+    "linha": "R2 ≈ 8,07 Ω",
     "nota": "chuveiro 2"
    },
    {
     "linha": "R1/R2 ≈ 0,80",
-    "nota": "dividir"
+    "nota": "razão pedida"
    }
   ],
   "visual": null,
@@ -645,6 +645,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

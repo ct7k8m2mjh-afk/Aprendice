@@ -504,44 +504,38 @@
    "passos": [
     {
      "faz": "Localize os dados de saída",
-     "conta": "Saída DC: 5 V | 1,55 A",
-     "porque": "A pergunta é a potência de saída; os 220 V e os 0,3 A são da entrada.",
+     "conta": "saída: 5 V e 1,55 A",
+     "porque": "A pergunta é a potência de saída. Os 220 V e os 0,3 A são da entrada, o lado da tomada.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a potência de saída",
-     "conta": "P = 5 V × 1,55 A → P = 7,75 W",
-     "porque": "Potência elétrica é tensão vezes corrente; volt vezes ampère dá watt.",
+     "conta": "P = U × i | P = 5 × 1,55 = 7,75 W",
+     "porque": "Potência é tensão vezes corrente.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta 1650 mAh para A · h",
-     "conta": "1650 mAh → 1650/1000 = 1,65 A · h",
-     "porque": "Cada ampère tem mil miliampères.",
+     "faz": "Converta a corrente da bateria",
+     "conta": "1650/1 000 = 1,65 A",
+     "porque": "A etiqueta da bateria traz 1650 mAh: 1650 miliampères durante 1 hora. Mili quer dizer milésimo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta hora em segundo",
-     "conta": "Q = 1,65 A × 3600 s → Q = 5940 C",
-     "porque": "Coulomb é ampère vezes segundo, e uma hora tem 3600 s.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Junte os dois resultados",
-     "conta": "7,75 W e 5940 C",
-     "porque": "É a alternativa B.",
+     "faz": "Calcule a carga",
+     "conta": "Q = i × Δt | Q = 1,65 × 3600 → Q = 5940 C",
+     "porque": "Carga é corrente vezes tempo. O coulomb (C) é ampère vezes segundo, e 1 hora tem 3600 s. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 7,75 W e 5940 C.",
    "checagem": "Confira a carga pela energia da etiqueta: 6,1 Wh com 3,7 V dá 6,1/3,7 ≈ 1,649 A · h, praticamente os 1650 mAh; em coulomb, 1,649 × 3600 ≈ 5935 C, que arredonda para os 5940 C.",
    "erradas": {
-    "A": "3,41 W não confere: a saída é 5 V × 1,55 A = 7,75 W, e a carga 5940 C sozinha não salva a alternativa.",
-    "C": "5900 C não confere: 1,65 A × 3600 s = 5940 C exatos; a potência está certa, a carga não.",
+    "A": "Quem marca A usa a tensão da tomada na saída: 220 × 1,55 = 341, e ainda erra a vírgula, 3,41. A saída do carregador é de 5 V: 5 × 1,55 = 7,75 W.",
+    "C": "Quem marca C arredonda a carga antes da hora. A conta é exata: 1,65 × 3600 = 5940 C, e há uma alternativa com esse valor.",
     "D": "Sai de copiar o 1650 da etiqueta como coulomb: mAh não é coulomb; falta passar mA para A e hora para segundo (1,65 × 3600 = 5940 C).",
     "E": "3,22 W e 5840 C não conferem: a saída dá 5 × 1,55 = 7,75 W e a carga dá 1,65 × 3600 = 5940 C."
    },
-   "armadilha": "Usar os 220 V da tomada na potência de saída ou ler 1650 mAh como 1650 C: a saída é 5 V e 1,55 A, e mAh precisa virar A · s.",
+   "armadilha": "Ler 1650 mAh como 1650 C leva à D. É preciso passar mA para A e hora para segundo: 5940 C.",
    "alerta": "",
    "essencial": {
     "pede": "A potência máxima de saída do carregador e a carga máxima da bateria em coulomb.",
@@ -557,20 +551,28 @@
   ],
   "quadro": [
    {
-    "linha": "P = 5 V × 1,55 A",
-    "nota": "dados da saída DC"
+    "linha": "P = U × i",
+    "nota": "tensão vezes corrente"
    },
    {
-    "linha": "P = 7,75 W",
-    "nota": "volt vezes ampère dá watt"
+    "linha": "P = 5 × 1,55 = 7,75 W",
+    "nota": "saída do carregador"
    },
    {
-    "linha": "Q = 1650 mAh = 1,65 A · h",
-    "nota": "mA para A"
+    "linha": "1650/1 000 = 1,65 A",
+    "nota": "mili é milésimo"
    },
    {
-    "linha": "Q = 1,65 A × 3600 s = 5940 C",
-    "nota": "hora para segundo"
+    "linha": "Q = i × Δt",
+    "nota": "corrente vezes tempo"
+   },
+   {
+    "linha": "Q = 1,65 × 3600",
+    "nota": "1 h = 3600 s"
+   },
+   {
+    "linha": "Q = 5940 C",
+    "nota": "carga da bateria"
    }
   ],
   "visual": null,
@@ -588,6 +590,9 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

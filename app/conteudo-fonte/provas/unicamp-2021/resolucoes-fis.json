@@ -761,15 +761,15 @@
    "pista": "Converta 15 minutos para horas.",
    "passos": [
     {
-     "faz": "Converta",
-     "conta": "0,1 kW ; 0,25 h",
-     "porque": "Unidades do kWh.",
+     "faz": "Passe para kW e hora",
+     "conta": "P = 100 W → P = 100/1000 → P = 0,1 kW | Δt = 15 min → Δt = 15/60 → Δt = 0,25 h",
+     "porque": "As alternativas estão em kWh, que é quilowatt vezes hora. 1 kW vale 1000 W e 1 h tem 60 min.",
      "tipo": "calcular"
     },
     {
-     "faz": "Energia",
-     "conta": "E = 0,1 × 0,25 = 0,025 kWh",
-     "porque": "É a alternativa C.",
+     "faz": "Calcule a energia",
+     "conta": "E = P × Δt → E = 0,1 × 0,25 → E = 0,025 kWh",
+     "porque": "A energia E é a potência P da lâmpada vezes o tempo Δt em que ela funciona (os dois do enunciado). É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -778,9 +778,9 @@
    "erradas": {
     "A": "Você dividiu a potência pelo tempo: (0,1 kW)/15 ≈ 0,0067, valor que bate com os 0,0066 da alternativa. Mas energia é potência vezes tempo, com o tempo em horas: 15 min = 0,25 h. Logo, 0,1 × 0,25 = 0,025 kWh.",
     "B": "Sai de tomar 15 min como 0,15 h: 0,1 × 0,15 = 0,015 kWh.",
-    "D": "Sai de multiplicar 0,1 kW pelos 15 min sem converter: 1,5."
+    "D": "Sai de usar os 15 minutos sem passar para hora: 0,1 × 15 = 1,5. Em kWh, o tempo tem de estar em horas: 15/60 = 0,25 h."
    },
-   "armadilha": "Tomar 15 min como 0,15 h.",
+   "armadilha": "Ler 15 min como 0,15 h: 0,1 × 0,15 = 0,015 leva à alternativa B. A hora tem 60 minutos: 15/60 = 0,25 h.",
    "alerta": "",
    "essencial": {
     "pede": "A energia consumida pela lâmpada UV.",
@@ -796,12 +796,20 @@
   ],
   "quadro": [
    {
-    "linha": "0,1 kW × 0,25 h",
-    "nota": "E = PΔt"
+    "linha": "P = 0,1 kW",
+    "nota": "em quilowatt"
    },
    {
-    "linha": "= 0,025 kWh",
-    "nota": "C"
+    "linha": "Δt = 0,25 h",
+    "nota": "15 min em hora"
+   },
+   {
+    "linha": "E = 0,1 × 0,25",
+    "nota": "potência vezes tempo"
+   },
+   {
+    "linha": "E = 0,025 kWh",
+    "nota": "energia"
    }
   ],
   "visual": null,
@@ -816,6 +824,7 @@
    "lote": "fis-0038"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },
@@ -847,15 +856,9 @@
    "pista": "Isole a corrente.",
    "passos": [
     {
-     "faz": "Isole i",
-     "conta": "i = P/U = 60/100",
-     "porque": "P = Ui.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Calcule",
-     "conta": "i = 0,60 A",
-     "porque": "É a alternativa B.",
+     "faz": "Isole e calcule a corrente",
+     "conta": "P = U × i → i = P/U → i = 60/100 → i = 0,60 A",
+     "porque": "A potência P é a tensão U vezes a corrente i. O enunciado dá P = 60 W e U = 100 V e pede i, então U passa dividindo. O kVA é só outra unidade de potência e não entra na conta. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -863,10 +866,10 @@
    "checagem": "Pela definição dada no texto: 1 kVA = 1000 V × 1 A = 1000 W; 60 W = 0,06 kVA, e 0,06 kVA/0,1 kV = 0,6 A.",
    "erradas": {
     "A": "Quem marca A acha a corrente certa, 60/100 = 0,6 A, mas depois eleva ao quadrado: 0,6² = 0,36. O quadrado é o da fórmula P = R × i² (R é a resistência), que não serve aqui: a pergunta é a própria corrente i, não i², e basta i = P/U, sem quadrado.",
-    "C": "Sai de inverter a divisão: U/P = 100/60 ≈ 1,6.",
-    "D": "Não confere: 3,6 A × 100 V = 360 W."
+    "C": "Sai de inverter a divisão: 100/60 ≈ 1,67, perto de 1,6. De P = U × i, quem passa dividindo é a tensão: i = 60/100 = 0,60 A.",
+    "D": "3,6 A não confere: com 100 V, a potência seria 100 × 3,6 = 360 W, seis vezes a da lâmpada. O engano comum é elevar 60 ao quadrado (3600) e se perder na vírgula."
    },
-   "armadilha": "Dividir U por P em vez de P por U.",
+   "armadilha": "Inverter a divisão: 100/60 ≈ 1,67 leva à alternativa C. A corrente é a potência dividida pela tensão.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente na lâmpada UV.",
@@ -882,12 +885,16 @@
   ],
   "quadro": [
    {
-    "linha": "i = 60/100",
-    "nota": "P = Ui"
+    "linha": "i = P/U",
+    "nota": "isola a corrente"
    },
    {
-    "linha": "= 0,60 A",
-    "nota": "B"
+    "linha": "i = 60/100",
+    "nota": "valores do enunciado"
+   },
+   {
+    "linha": "i = 0,60 A",
+    "nota": "corrente"
    }
   ],
   "visual": null,
@@ -900,7 +907,10 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P55467b84": {
   "n": "71",

@@ -627,39 +627,33 @@
    "pista": "Transforme o limite do disjuntor em watts antes de olhar os aparelhos.",
    "passos": [
     {
-     "faz": "Calcule a potência máxima do circuito",
-     "conta": "P máx = 120 V × 15 A → P máx = 1800 W",
-     "porque": "Com 120 V fixos, a corrente de 15 A corresponde a 1800 W. Qualquer combinação acima disso desarma o disjuntor.",
+     "faz": "Passe o limite do disjuntor para watt",
+     "conta": "P = U × i → P = 120 × 15 → P = 1800 W",
+     "porque": "O disjuntor desliga o circuito quando a corrente passa de 15 A. Os aparelhos vêm em watt, então ache a potência máxima: tensão U vezes corrente i, com 120 V e 15 A (enunciado).",
      "tipo": "calcular"
     },
     {
-     "faz": "Some cada combinação das alternativas",
-     "conta": "A: 850 + 1200 + 900 = 2950 W | B: 1200 + 900 = 2100 W | C: 850 + 1200 = 2050 W | D: 850 + 900 = 1750 W | E: 1900 + 850 = 2750 W",
-     "porque": "Aparelhos ligados ao mesmo tempo no circuito somam as potências.",
+     "faz": "Some cada combinação",
+     "conta": "A: 850 + 1200 + 900 → 2950 W | B: 1200 + 900 → 2100 W | C: 850 + 1200 → 2050 W | D: 850 + 900 → 1750 W | E: 1900 + 850 → 2750 W",
+     "porque": "Aparelhos ligados ao mesmo tempo somam as potências. Os valores são do enunciado: cafeteira 850 W, air fryer 900 W, micro-ondas 1200 W, forno elétrico 1900 W.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com o limite",
-     "conta": "1750 W ≤ 1800 W; todas as outras > 1800 W",
-     "porque": "Só a cafeteira com a air fryer fica abaixo do teto; o micro-ondas e o forno elétrico, sozinhos ou acompanhados, estouram o limite.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Marque a combinação que cabe",
-     "conta": "cafeteira + air fryer = 1750 W → alternativa D",
-     "porque": "É a única combinação que funciona sem desarmar o disjuntor.",
+     "conta": "1750 W < 1800 W",
+     "porque": "Só a cafeteira com a air fryer fica abaixo de 1800 W; as outras quatro somas passam. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — cafeteira e air fryer.",
    "checagem": "Pela corrente: i = 1750 W ÷ 120 V ≈ 14,6 A, abaixo de 15 A. A combinação seguinte em potência, cafeteira e micro-ondas, dá 2050 ÷ 120 ≈ 17,1 A, acima do limite.",
    "erradas": {
-    "A": "Cafeteira, micro-ondas e air fryer somam 2950 W, bem acima de 1800 W: i ≈ 24,6 A.",
-    "B": "Micro-ondas e air fryer somam 2100 W, acima de 1800 W: i = 17,5 A.",
-    "C": "Cafeteira e micro-ondas somam 2050 W, acima de 1800 W: i ≈ 17,1 A.",
-    "E": "Forno elétrico e cafeteira somam 2750 W; o forno sozinho (1900 W) já passa de 1800 W."
+    "A": "Quem marca A só tira o forno elétrico, o mais potente, e deixa os outros três. Eles somam 2950 W, e a corrente é 2950/120 ≈ 24,6 A, acima de 15 A.",
+    "B": "Quem marca B olha cada aparelho sozinho: 1200 W e 900 W ficam abaixo de 1800 W. Ligados juntos, somam 2100 W, e a corrente é 2100/120 = 17,5 A, acima de 15 A.",
+    "C": "Quem marca C olha cada aparelho sozinho: 850 W e 1200 W ficam abaixo de 1800 W. Ligados juntos, somam 2050 W, e a corrente é 2050/120 ≈ 17,1 A, acima de 15 A.",
+    "E": "Quem marca E não calcula o limite do circuito. O forno elétrico sozinho (1900 W) já passa de 1800 W; com a cafeteira, são 2750 W."
    },
-   "armadilha": "Comparar watts com ampères direto: antes é preciso converter o limite de 15 A em 1800 W.",
+   "armadilha": "Conferir cada aparelho sozinho: o micro-ondas (1200 W) e a air fryer (900 W) cabem separados, mas juntos dão 2100 W. É o erro da alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "Quais aparelhos funcionam juntos sem desarmar um disjuntor de 15 A em 120 V.",
@@ -675,20 +669,20 @@
   ],
   "quadro": [
    {
-    "linha": "P máx = U × i máx",
-    "nota": "limite do disjuntor em potência"
+    "linha": "P = U × i",
+    "nota": "limite em potência"
    },
    {
-    "linha": "P máx = 120 × 15 = 1800 W",
-    "nota": "substituir os valores"
+    "linha": "P = 1800 W",
+    "nota": "máximo do circuito"
    },
    {
-    "linha": "850 + 900 = 1750 W",
-    "nota": "cafeteira + air fryer"
+    "linha": "D: 850 + 900",
+    "nota": "cafeteira e air fryer"
    },
    {
-    "linha": "1750 W ≤ 1800 W: certo",
-    "nota": "única combinação abaixo do teto"
+    "linha": "1750 W < 1800 W",
+    "nota": "cabe no disjuntor"
    }
   ],
   "visual": null,
@@ -701,7 +695,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P510698a7": {
   "n": "34",

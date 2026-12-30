@@ -756,39 +756,33 @@
    "pista": "Escreva a energia do banho em watt-hora; o resto é dividir pela potência da lâmpada.",
    "passos": [
     {
-     "faz": "Leia as potências nas embalagens",
-     "conta": "lâmpada: 20 W | chuveiro: 7500 W",
-     "porque": "A pergunta é sobre energia, e para isso só a potência importa; a tensão de cada um não muda a energia consumida.",
-     "tipo": "localizar"
-    },
-    {
      "faz": "Passe o banho para hora",
-     "conta": "12 min/60 = 0,2 h",
-     "porque": "Hora tem 60 minutos, então 12 min são 0,2 h, não 0,12 h.",
+     "conta": "Δt = 12 min → Δt = 12/60 → Δt = 0,2 h",
+     "porque": "A resposta é em horas, e 1 h tem 60 min. Os 12 minutos são do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a energia do banho",
-     "conta": "E = 7500 W × 0,2 h = 1500 Wh",
-     "porque": "Energia é potência vezes tempo.",
+     "conta": "E = P × Δt → E = 7500 × 0,2 → E = 1500 Wh",
+     "porque": "A energia E é a potência P vezes o tempo Δt. A embalagem do chuveiro diz 7500 W. As tensões (V) não entram: para a energia bastam potência e tempo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o tempo da lâmpada",
-     "conta": "20 W × t = 1500 Wh → t = 1500/20 = 75 h",
-     "porque": "A lâmpada precisa gastar os mesmos 1 500 Wh; o 20 que multiplica t passa dividindo.",
+     "conta": "20 × t = 1500 → t = 1500/20 → t = 75 h",
+     "porque": "A lâmpada, de 20 W (embalagem), tem de gastar os mesmos 1500 Wh no tempo t. O 20 que multiplica passa dividindo. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 75 horas.",
    "checagem": "Pela razão das potências: o chuveiro tem 7500 ÷ 20 = 375 vezes a potência da lâmpada, então ela precisa ficar acesa 375 vezes os 12 min: 375 × 12 = 4 500 min = 75 h.",
    "erradas": {
-    "A": "36 h não confere: 20 W × 36 h = 720 Wh, menos da metade dos 1 500 Wh do banho.",
-    "C": "25 h não confere: 20 W × 25 h = 500 Wh, só um terço da energia do banho.",
-    "D": "90 h não confere: 20 W × 90 h = 1 800 Wh, mais que os 1 500 Wh do banho.",
-    "E": "100 h não confere: 20 W × 100 h = 2 000 Wh, mais que os 1 500 Wh do banho."
+    "A": "36 h não confere: a lâmpada gastaria 20 × 36 = 720 Wh, menos da metade dos 1500 Wh do banho. O engano comum é ler 12 min como 0,12 h, o que dá 7500 × 0,12 = 900 Wh e 900/20 = 45 h.",
+    "C": "Sai de dividir a energia por 60, como se ainda faltasse passar minutos para horas: 1500/60 = 25. O tempo já foi passado para hora; divida pela potência da lâmpada: 1500/20 = 75 h.",
+    "D": "Sai de usar os minutos sem passar para hora: 7500 × 12 = 90 000, lido como 90. O certo é 7500 × 0,2 = 1500 Wh e depois 1500/20 = 75 h.",
+    "E": "100 h não confere: a lâmpada gastaria 20 × 100 = 2000 Wh, mais que os 1500 Wh do banho. O engano comum é arredondar a energia do banho para 2000."
    },
-   "armadilha": "Ler 12 minutos como 0,12 h (daria 45 h, que nem está nas alternativas) ou pôr as tensões na conta, que não entram.",
+   "armadilha": "Usar os 12 minutos sem passar para hora: 7500 × 12 = 90 000, lido como 90, leva à alternativa D. São 12/60 = 0,2 h.",
    "alerta": "",
    "essencial": {
     "pede": "Quanto tempo a lâmpada de 20 W leva para consumir a energia de um banho de 12 min num chuveiro de 7 500 W.",
@@ -804,16 +798,20 @@
   ],
   "quadro": [
    {
-    "linha": "E = 7500 × 0,2 = 1500 Wh",
-    "nota": "energia de um banho"
+    "linha": "Δt = 0,2 h",
+    "nota": "banho em hora"
    },
    {
-    "linha": "20 · t = 1500",
+    "linha": "E = 7500 × 0,2",
+    "nota": "potência vezes tempo"
+   },
+   {
+    "linha": "E = 1500 Wh",
+    "nota": "energia do banho"
+   },
+   {
+    "linha": "20 × t = 1500",
     "nota": "mesma energia na lâmpada"
-   },
-   {
-    "linha": "t = 1500/20",
-    "nota": "o 20 passa dividindo"
    },
    {
     "linha": "t = 75 h",
@@ -830,6 +828,9 @@
    ],
    "data": "2026-11-20",
    "lote": "fis-pend-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

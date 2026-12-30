@@ -278,20 +278,20 @@
    "passos": [
     {
      "faz": "Ache a corrente da lâmpada",
-     "conta": "i = P/U → i = 24/6 = 4 A",
-     "porque": "Funcionando nas especificações, a lâmpada dissipa 24 W sob 6 V; essa corrente passa também pelo resistor em série.",
+     "conta": "P = U × i → i = P/U → i = 24/6 → i = 4 A",
+     "porque": "A potência P é a tensão U vezes a corrente i. A lâmpada foi feita para 24 W com 6 V (enunciado), então precisa de 4 A. Em série há um só caminho: os mesmos 4 A passam pelo resistor.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a tensão que sobra para o resistor",
-     "conta": "U_R = 12 − 6 = 6 V",
-     "porque": "Em série, as tensões se somam: a fonte de 12 V se divide entre a lâmpada (6 V) e o resistor.",
+     "conta": "12 = 6 + U₂ → U₂ = 12 − 6 → U₂ = 6 V",
+     "porque": "Em série, as tensões se somam até dar a da fonte, 12 V. A lâmpada fica com 6 V, e o resto, U₂, fica no resistor.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a resistência",
-     "conta": "R = U_R/i → R = 6/4 = 1,5 Ω",
-     "porque": "O resistor tem 6 V sobre ele e é atravessado pelos mesmos 4 A da lâmpada.",
+     "faz": "Calcule o resistor",
+     "conta": "R = U₂/i → R = 6/4 → R = 1,5 Ω",
+     "porque": "Pela lei de Ohm, a resistência R é a tensão no resistor dividida pela corrente que passa nele. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -300,10 +300,10 @@
    "erradas": {
     "A": "Sai de calcular a resistência total do circuito, (12 V)/(4 A) = 3,0 Ω, e esquecer de descontar a da lâmpada (1,5 Ω).",
     "B": "Sai de calcular a resistência da lâmpada com a tensão da fonte: 12²/24 = 6,0 Ω. A lâmpada é de 6 V, não de 12 V.",
-    "C": "2,5 Ω não confere: o total seria 1,5 + 2,5 = 4 Ω, a corrente 12/4 = 3 A e a lâmpada receberia só 4,5 V, abaixo dos 6 V.",
-    "E": "9,0 Ω não confere: o total seria 10,5 Ω, a corrente cerca de 1,1 A e a lâmpada receberia só cerca de 1,7 V."
+    "C": "2,5 Ω não confere: com a lâmpada (6/4 = 1,5 Ω), o total seria 4 Ω e a corrente 12/4 = 3 A, menos que os 4 A de que ela precisa. O engano comum é escolher o resistor sem achar antes a corrente.",
+    "E": "9,0 Ω não confere: com a lâmpada (1,5 Ω), o total seria 10,5 Ω e a corrente 12/10,5 ≈ 1,1 A, e ela precisa de 4 A. O engano comum é achar que mais resistência ajuda a acender a lâmpada."
    },
-   "armadilha": "Dividir os 12 V da fonte pela corrente: isso dá a resistência TOTAL (3 Ω), e o resistor pedido é só a parte que sobra depois da lâmpada.",
+   "armadilha": "Usar os 12 V da fonte no resistor: 12/4 = 3,0 Ω leva à alternativa A. Esse é o total do circuito; no resistor ficam só 6 V.",
    "alerta": "",
    "essencial": {
     "pede": "O resistor em série que faz uma lâmpada de 24 W e 6 V funcionar numa fonte de 12 V.",
@@ -319,20 +319,24 @@
   ],
   "quadro": [
    {
-    "linha": "i = 24 W/6 V = 4 A",
+    "linha": "i = P/U",
     "nota": "corrente da lâmpada"
    },
    {
-    "linha": "U_R = 12 − 6 = 6 V",
+    "linha": "i = 4 A",
+    "nota": "a mesma no resistor"
+   },
+   {
+    "linha": "U₂ = 6 V",
     "nota": "tensão que sobra"
    },
    {
-    "linha": "R = 6 V/4 A",
-    "nota": "mesma corrente em série"
+    "linha": "R = 6/4",
+    "nota": "tensão e corrente do resistor"
    },
    {
     "linha": "R = 1,5 Ω",
-    "nota": "resultado"
+    "nota": "resistor"
    }
   ],
   "visual": null,
@@ -347,6 +351,7 @@
    "lote": "fis-0065"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23"
   ]
  },

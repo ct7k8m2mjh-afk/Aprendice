@@ -1036,27 +1036,27 @@
    "pista": "Calcule (U′)²/R′ para cada alternativa.",
    "passos": [
     {
-     "faz": "A",
-     "conta": "(2U)²/(R/2) = 8U²/R → 8P₀",
-     "porque": "Não.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "B",
-     "conta": "(2U)²/(2R) = 4U²/(2R) = 2P₀",
-     "porque": "Dobra.",
+     "faz": "Monte a potência com U e R",
+     "conta": "P = U × i | i = U/R | P = U²/R",
+     "porque": "O enunciado fala da tensão U e da resistência R. Potência é tensão vezes corrente i, e i = U/R (lei de Ohm). Trocando, a potência fica só com U e R. Ela tem de virar 2U²/R, o dobro.",
      "tipo": "calcular"
     },
     {
-     "faz": "Outras",
-     "conta": "C: 4P₀ | D: 4P₀ | E: P₀/2",
-     "porque": "Não.",
-     "tipo": "eliminar"
+     "faz": "Teste as que duplicam U",
+     "conta": "A: (2U)²/(R/2) → 8U²/R | B: (2U)²/(2R) → 2U²/R | C: (2U)²/R → 4U²/R",
+     "porque": "Com U duplicada, o quadrado dá 2² = 4: (2U)² = 4U². Dividir por R/2 é multiplicar por 2; dividir por 2R corta pela metade.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "duplicar U e R",
-     "porque": "É a alternativa B.",
+     "faz": "Teste as que mantêm U",
+     "conta": "D: U²/(R/4) → 4U²/R | E: U²/(2R) → 0,5U²/R",
+     "porque": "Dividir por R/4 é multiplicar por 4; dividir por 2R corta pela metade.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare com o dobro",
+     "conta": "2U²/R = 2P",
+     "porque": "Só duplicar U e duplicar R ao mesmo tempo dá o dobro da potência. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1064,11 +1064,11 @@
    "checagem": "Com números: U = 100 V e R = 10 Ω dão 1000 W; com 200 V e 20 Ω, 40000/20 = 2000 W.",
    "erradas": {
     "A": "Quem marca A usa P = R × U² em vez de P = U²/R: (2U)² × R/2 = 2RU², o dobro. Com a fórmula certa, (2U)²/(R/2) = 8U²/R, oito vezes a potência.",
-    "C": "Sai de esquecer o quadrado: duplicar U multiplica a potência por 4, não por 2.",
-    "D": "Não confere: dividir R por 4 com U fixo multiplica a potência por 4.",
-    "E": "Sai de inverter a relação: duplicar R com U fixo divide a potência por 2."
+    "C": "Quem marca C esquece o quadrado e acha que duplicar U só duplica a potência. Em P = U²/R, (2U)² = 4U²: a potência fica 4 vezes maior, não 2.",
+    "D": "Quem marca D acha que o quadrado também vale para o R, como se dividir R por 4 só dobrasse a potência. Em P = U²/R, só o U está ao quadrado: dividir R por 4 multiplica a potência por 4.",
+    "E": "Quem marca E acha que mais resistência dá mais potência. Em P = U²/R, o R divide: com U igual e R duplicado, a potência cai para a metade."
    },
-   "armadilha": "Achar que duplicar U duplica a potência.",
+   "armadilha": "Esquecer o quadrado: achar que duplicar U duplica a potência leva à alternativa C. Duplicar U multiplica a potência por 4.",
    "alerta": "",
    "essencial": {
     "pede": "Como dobrar a potência do aquecimento.",
@@ -1084,12 +1084,20 @@
   ],
   "quadro": [
    {
-    "linha": "(2U)² = 4U²",
-    "nota": "tensão"
+    "linha": "P = U²/R",
+    "nota": "potência com tensão e resistência"
    },
    {
-    "linha": "4U²/(2R) = 2U²/R",
-    "nota": "B"
+    "linha": "B: (2U)²/(2R)",
+    "nota": "U e R duplicados"
+   },
+   {
+    "linha": "2U²/R",
+    "nota": "dobro da potência"
+   },
+   {
+    "linha": "2U²/R = 2P",
+    "nota": "o que se queria"
    }
   ],
   "visual": null,
@@ -1102,6 +1110,9 @@
    ],
    "data": "2026-11-12",
    "lote": "fis-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -1106,26 +1106,20 @@
    "passos": [
     {
      "faz": "Ache a nova resistência",
-     "conta": "L* = L/2 → R* = R/2",
-     "porque": "Pela segunda lei de Ohm, a resistência é proporcional ao comprimento: metade do fio, metade da resistência.",
+     "conta": "R = ρ × L/A | R* = R/2",
+     "porque": "Essa é a 2ª lei de Ohm: ρ depende do material, L é o comprimento e A, a área do corte do fio. O gaúcho usou só metade do fio: metade de L, metade de R.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a nova corrente",
-     "conta": "i* = U/(R/2) → i* = 2U/R → i* = 2i",
-     "porque": "Com a tensão fixa, dividir a resistência por 2 dobra a corrente.",
+     "conta": "i = U/R | i* = U/(R/2) → i* = 2 × U/R → i* = 2i",
+     "porque": "A corrente é a tensão dividida pela resistência. A tomada é a mesma, então U não muda. Dividir por R/2 é multiplicar por 2/R: a corrente dobra.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a nova potência",
-     "conta": "P* = U²/(R/2) → P* = 2U²/R → P* = 2P",
-     "porque": "Com U fixa, a potência é inversamente proporcional à resistência.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "i* = 2i e P* = 2P → alternativa D",
-     "porque": "Corrente e potência dobram juntas.",
+     "conta": "P = U × i | P* = U × 2i → P* = 2P",
+     "porque": "Potência é tensão vezes corrente. Com a mesma tensão e o dobro da corrente, a potência dobra. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1133,11 +1127,11 @@
    "checagem": "Por outro caminho: P = U × i. A tensão é a mesma e a corrente dobrou, então a potência também dobra: P* = U × 2i = 2P. E por P = R i²: (R/2) × (2i)² = (R/2) × 4i² = 2Ri² = 2P.",
    "erradas": {
     "A": "Sai de achar que a resistência dobrou: com R* = 2R, i* = i/2 e P* = P/2. Mas metade do fio tem METADE da resistência.",
-    "B": "Não confere: com U fixa, P = U × i; se a corrente caísse para i/2, a potência cairia, não dobraria.",
+    "B": "Quem marca B acerta que a potência dobra, mas acha que metade do resistor puxa metade da corrente. As duas coisas não combinam: com U fixa, P = U × i só dobra se a corrente dobrar.",
     "C": "Sai de usar P = R i² mantendo a resistência original com i/2: R × (i/2)² = P/4. A resistência mudou e a corrente subiu.",
-    "E": "Não confere: com a mesma tensão, P = U × i; se a corrente dobra, a potência dobra, não cai para P/4."
+    "E": "Quem marca E acerta a corrente, 2i, mas liga \"metade do resistor\" a uma potência menor, e ainda com o quadrado: P/4. Em P = U × i, com U fixa, a corrente dobrada dobra a potência."
    },
-   "armadilha": "Achar que a corrente cai por o resistor estar \"quebrado\": com metade da resistência na mesma tomada, a corrente dobra.",
+   "armadilha": "Achar que o resistor pela metade puxa metade da corrente leva à A. É o contrário: com metade da resistência na mesma tomada, a corrente dobra.",
    "alerta": "O enunciado avisa que o gaúcho \"fez o que não se deve fazer\": com potência dobrada, a corrente e o aquecimento do fio também dobram, o que é arriscado.",
    "essencial": {
     "pede": "Como ficam corrente e potência quando o resistor é trocado por metade dele, na mesma tomada.",
@@ -1154,23 +1148,27 @@
   "quadro": [
    {
     "linha": "R* = R/2",
-    "nota": "metade do comprimento, metade da resistência"
+    "nota": "metade do fio"
    },
    {
-    "linha": "i* = U/(R/2) = 2U/R",
-    "nota": "dividir por R/2 é multiplicar por 2/R"
+    "linha": "i = U/R",
+    "nota": "lei de Ohm"
+   },
+   {
+    "linha": "i* = U/(R/2)",
+    "nota": "mesma tomada"
    },
    {
     "linha": "i* = 2i",
-    "nota": "U/R era a corrente original"
+    "nota": "a corrente dobra"
    },
    {
-    "linha": "P* = U²/(R/2) = 2U²/R",
-    "nota": "mesma tensão, metade da resistência"
+    "linha": "P = U × i",
+    "nota": "tensão vezes corrente"
    },
    {
     "linha": "P* = 2P",
-    "nota": "U²/R era a potência original"
+    "nota": "a potência dobra"
    }
   ],
   "visual": null,
@@ -1183,7 +1181,10 @@
    ],
    "data": "2026-11-27",
    "lote": "fis-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd9c1dfbd": {
   "n": "99",

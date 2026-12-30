@@ -1427,38 +1427,32 @@
    "passos": [
     {
      "faz": "Identifique a ligação",
-     "conta": "lâmpada de 60 W ∥ lâmpada de 100 W | U = 120 V em cada",
-     "porque": "Os dois soquetes se ligam aos mesmos dois fios, um do polo positivo e outro que passa pelo interruptor.",
+     "conta": "60 W: tensão de 120 V | 100 W: tensão de 120 V",
+     "porque": "Na figura, os dois soquetes se ligam aos mesmos dois fios, um do polo positivo e outro que passa pelo interruptor. É a ligação em paralelo: cada lâmpada recebe a tensão inteira da fonte.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a corrente na de 60 W",
-     "conta": "i = 60/120 → i = 0,5 A",
-     "porque": "Em paralelo, a lâmpada recebe a tensão toda e dissipa a potência nominal.",
+     "faz": "Isole a corrente",
+     "conta": "P = U × i → i = P/U",
+     "porque": "Potência é tensão vezes corrente. Temos P e U de cada lâmpada; a tensão passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a corrente na de 100 W",
-     "conta": "i = 100/120 → i ≈ 0,83 A",
-     "porque": "Mesma tensão, potência maior: corrente maior.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "0,5 A (60 W) | 0,83 A (100 W)",
-     "porque": "É o par da alternativa B.",
+     "faz": "Calcule a corrente de cada lâmpada",
+     "conta": "60 W: i = 60/120 = 0,5 A | 100 W: i = 100/120 ≈ 0,83 A",
+     "porque": "Mesma tensão, potência maior: corrente maior. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 0,5 A na lâmpada de 60 W e 0,83 A na de 100 W.",
    "checagem": "Pelo total: a fonte entrega 160 W a 120 V, ou seja, 160/120 ≈ 1,33 A; e 0,5 + 0,83 = 1,33 A. As correntes de cada lâmpada somam a corrente total, como deve ser em paralelo.",
    "erradas": {
-    "A": "Não confere: 1,0 A a 120 V daria 120 W, e 2,0 A daria 240 W, o dobro e mais que o dobro das potências das lâmpadas.",
-    "C": "Não confere: 50 A a 120 V seriam 6000 W, cem vezes os 60 W da lâmpada.",
+    "A": "Chega perto quem inverte a divisão, U/P: 120/60 = 2,0 e 120/100 = 1,2. A corrente é P/U: 60/120 = 0,5 A e 100/120 ≈ 0,83 A.",
+    "C": "Quem marca C toma a corrente pela potência: 60 A é o número dos watts da outra lâmpada. Watt mede potência, não corrente. Com 50 A em 120 V a lâmpada teria 120 × 50 = 6000 W, cem vezes os 60 W dela.",
     "D": "0,31 A sai de ligar as lâmpadas em série: R = 120²/60 = 240 Ω e 120²/100 = 144 Ω; 120/(240 + 144) ≈ 0,31 A. Mas a figura mostra lâmpadas em paralelo.",
     "E": "1,33 A é a corrente total da fonte, 160/120; ela se divide entre as duas lâmpadas, não passa inteira por cada uma."
    },
-   "armadilha": "Achar que as lâmpadas estão em série e que a mesma corrente passa pelas duas.",
+   "armadilha": "Achar que as lâmpadas estão em série, com a mesma corrente nas duas, leva à D (0,31 A). Na figura elas estão em paralelo.",
    "alerta": "",
    "essencial": {
     "pede": "A corrente em cada lâmpada com o interruptor acionado.",
@@ -1474,20 +1468,16 @@
   ],
   "quadro": [
    {
-    "linha": "60 W ∥ 100 W, U = 120 V",
-    "nota": "mesma tensão nas duas"
+    "linha": "i = P/U",
+    "nota": "a tensão passa dividindo"
    },
    {
-    "linha": "i = 60/120 = 0,5 A",
-    "nota": "lâmpada de 60 W"
+    "linha": "60 W: i = 60/120 = 0,5 A",
+    "nota": "recebe os 120 V"
    },
    {
-    "linha": "i = 100/120 ≈ 0,83 A",
-    "nota": "lâmpada de 100 W"
-   },
-   {
-    "linha": "0,5 + 0,83 = 1,33 A",
-    "nota": "total da fonte"
+    "linha": "100 W: i = 100/120 ≈ 0,83 A",
+    "nota": "também recebe os 120 V"
    }
   ],
   "visual": null,
@@ -1500,7 +1490,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P69d5cae7": {
   "n": "69",

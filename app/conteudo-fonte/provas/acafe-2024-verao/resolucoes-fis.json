@@ -620,33 +620,27 @@
    "pista": "Mantenha R fixo e compare a potência em 220 V e em 110 V antes de pensar no tempo.",
    "passos": [
     {
-     "faz": "Ache a potência em 110 V",
-     "conta": "P' = 110²/R e P = 220²/R → P' = P/4 = 750/4 = 187,5 W",
-     "porque": "Com R fixo, a potência cai com o quadrado da tensão: metade da tensão, um quarto da potência.",
+     "faz": "Calcule o calor para aquecer a água",
+     "conta": "Q = m × c × Δθ | Q = 1000 × 4,2 × (100 − 25) → Q = 315000 J",
+     "porque": "É a fórmula do calor Q que muda a temperatura: massa m, calor específico c e variação de temperatura Δθ. 1 L de água tem 1000 g, e ao nível do mar ela ferve a 100 °C. O enunciado não dá c: use o valor conhecido da água, 4,2 J por grama e por °C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o calor para ferver",
-     "conta": "Q = 1000 g · 4,2 J/(g·°C) · (100 − 25) °C → Q = 315000 J",
-     "porque": "Um litro de água tem 1000 g; ao nível do mar a água ferve a 100 °C.",
+     "faz": "Ache a potência em 110 V",
+     "conta": "P = U²/R | (110/220)² = 1/4 | P₂ = 750/4 → P₂ = 187,5 W",
+     "porque": "A potência P depende da tensão U e da resistência R. O resistor é o mesmo, então R não muda. A tensão caiu à metade e entra ao quadrado: a potência cai para um quarto dos 750 W.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare os tempos",
-     "conta": "Δt = 315000/750 = 420 s = 7 min → Δt' = 315000/187,5 = 1680 s = 28 min",
-     "porque": "Com um quarto da potência, o mesmo calor leva quatro vezes mais tempo: 28 − 7 = 21 min, cerca de 20 minutos a mais.",
+     "conta": "Δt = Q/P | 220 V: 315000/750 = 420 s = 7 min | 110 V: 315000/187,5 = 1680 s = 28 min | 28 − 7 = 21 min",
+     "porque": "Potência é energia por segundo, então o tempo é o calor dividido pela potência. O aumento é de cerca de 20 minutos.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o novo comprimento",
-     "conta": "750 = 110²/R'' → R'' = R/4 → L'' = L/4",
-     "porque": "Para ter 750 W em 110 V, a resistência tem de ser um quarto da original; como R é proporcional a L, o fio fica com 25 % do comprimento.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "tempo: +21 min ≈ +20 min | comprimento: 100 % → 25 % (−75 %)",
-     "porque": "Só A tem aumento de cerca de 20 minutos e redução de 75 %.",
+     "conta": "R₂ = R/4 | L₂ = L/4 | L/4 = 25% de L | 100% − 25% = 75%",
+     "porque": "Em P = U²/R, com 110 V o U² vale um quarto. Para P voltar a 750 W, R também tem de cair para um quarto. Como a resistência cresce junto com o comprimento L do fio, sobra um quarto dele: diminuiu 75%. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -654,10 +648,10 @@
    "checagem": "Teste com a corrente: em 110 V, o resistor encurtado (R/4) puxa i = 110/(R/4) = 4 · 110/R, o dobro da corrente original 220/R; P = 110 · 2 · (220/R) = 220²/R = 750 W. A potência volta à original.",
    "erradas": {
     "B": "Quem marca B corta o fio na proporção da tensão: metade da tensão, metade do comprimento. Mas P = U²/R: com R/2 em 110 V, P = 375 W. Para 750 W, o fio cai a 1/4 (−75 %).",
-    "C": "Inverte o efeito: com tensão menor a potência cai para 187,5 W, então o tempo aumenta; e alongar o fio aumentaria R e reduziria ainda mais a potência.",
-    "D": "Inverte as duas coisas: o tempo aumenta (de 7 para 28 min) e o fio tem de ser encurtado, porque um fio mais longo tem R maior e potência menor."
+    "C": "Quem marca C acha os 20 minutos, mas inverte o sentido. Com tensão menor a potência cai para 187,5 W e a água demora mais. E alongar o fio aumentaria a resistência, baixando ainda mais a potência.",
+    "D": "Quem marca D lembra dos 75%, mas alonga o fio em vez de cortar. Fio mais longo tem mais resistência e, com 110 V, aquece menos. E o tempo não diminui: vai de 7 para 28 min."
    },
-   "armadilha": "Achar que a potência fica a mesma ou cai só pela metade: com R fixo, P cai com o quadrado da tensão, para um quarto.",
+   "armadilha": "Achar que tudo muda na proporção da tensão, com metade do fio, leva à B. A tensão entra ao quadrado: o fio cai para um quarto, isto é, diminui 75%.",
    "alerta": "O enunciado não dá o calor específico da água. Com 4,2 J/(g·°C), o aumento é de 21 min; com 4 J/(g·°C), exatamente 20 min. Em qualquer caso o tempo fica quatro vezes maior, e só a alternativa A é compatível.",
    "essencial": {
     "pede": "Como muda o tempo em 110 V com o resistor original e quanto mudar o comprimento para corrigir.",
@@ -673,24 +667,44 @@
   ],
   "quadro": [
    {
-    "linha": "P' = 750/4 = 187,5 W",
-    "nota": "R fixo, U pela metade"
+    "linha": "Q = m × c × Δθ",
+    "nota": "calor para aquecer"
    },
    {
-    "linha": "Q = 1000 · 4,2 · 75 = 315000 J",
-    "nota": "aquecer de 25 a 100 °C"
+    "linha": "Q = 315000 J",
+    "nota": "1000 g, de 25 a 100 °C"
    },
    {
-    "linha": "Δt = 315000/750 = 420 s = 7 min",
-    "nota": "em 220 V"
+    "linha": "P = U²/R",
+    "nota": "o resistor é o mesmo"
    },
    {
-    "linha": "Δt' = 315000/187,5 = 1680 s = 28 min",
-    "nota": "em 110 V: +21 min ≈ +20 min"
+    "linha": "P₂ = 187,5 W",
+    "nota": "um quarto de 750 W"
    },
    {
-    "linha": "R'' = 110²/750 = R/4 → L'' = L/4",
-    "nota": "−75 % do comprimento"
+    "linha": "Δt = Q/P",
+    "nota": "calor sobre potência"
+   },
+   {
+    "linha": "220 V: 315000/750 = 420 s = 7 min",
+    "nota": "tempo previsto"
+   },
+   {
+    "linha": "110 V: 315000/187,5 = 1680 s = 28 min",
+    "nota": "tempo real"
+   },
+   {
+    "linha": "28 − 7 = 21 min",
+    "nota": "cerca de 20 min a mais"
+   },
+   {
+    "linha": "R₂ = R/4",
+    "nota": "para voltar a 750 W"
+   },
+   {
+    "linha": "100% − 25% = 75%",
+    "nota": "fio que se tira"
    }
   ],
   "visual": null,
@@ -703,7 +717,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P409766cb": {
   "n": "32",
