@@ -63,6 +63,7 @@ const valendo = (l, t, primeiro) => { let o = [[primeiro, 1]]; for (const [a, v]
 const recorta = (svg, a, b, g) => `<svg class="f-corte" x="${a}" y="-20" width="${b - a}" height="${g + 60}" overflow="hidden" style="overflow:hidden"><g transform="translate(${-a} 20)">${svg}</g></svg>`;
 
 export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
+  const todos = Math.max(E.todos, E.seis); // o 1 vira 6 junto com a frase "6 pedreiros"
   const M = medidas(H, extra, z), LT = letras(z), { X, k: esc, g, c, cx, conta: K, s } = M, N = numeros();
   let o = '', nomes = '', voo = '', atras = '', corpos = '';
   const p = (nome, k) => ilustra('muro/' + nome, k), W = 784, x0 = 32 - 2 * s, x1 = 636 + 2 * s;
@@ -98,7 +99,7 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
   poses.sort((a, b) => a.y - b.y || b.x - a.x);
   for (const q of poses) {
     if (q.massa) { const [x, y] = lugar(M, q.massa.bloco), l = BW * esc * Math.min(1, q.massa.p * 1.15); if (l > 1) atras += `<path d="M${(x - BW * esc / 2 + 1.5).toFixed(1)} ${(y + BH * esc / 2 - 0.8).toFixed(1)}h${(l - 2).toFixed(1)}" style="fill:none;stroke:#301c16;stroke-width:4;stroke-linecap:round"/><path d="M${(x - BW * esc / 2 + 1.5).toFixed(1)} ${(y + BH * esc / 2 - 0.8).toFixed(1)}h${(l - 2).toFixed(1)}" style="fill:none;stroke:#d3cdc0;stroke-width:2.2;stroke-linecap:round"/>`; }
-    const x = X(q.x), y = g + q.y * esc, r = pedreiro(q.i, { ...q, x, y, esc }), b = q.bloco ? bloco(x + q.bloco.dx * q.vira * esc, y - q.bloco.h * esc, true) : '', op = (q.op ?? 1) * (q.i === 0 ? 1 : 1 - 0.55 * (1 - E.todos));
+    const x = X(q.x), y = g + q.y * esc, r = pedreiro(q.i, { ...q, x, y, esc }), b = q.bloco ? bloco(x + q.bloco.dx * q.vira * esc, y - q.bloco.h * esc, true) : '', op = (q.op ?? 1) * (q.i === 0 ? 1 : 1 - 0.55 * (1 - todos));
     const corpo = some(r.atras + b + r.frente, op); corpos += q.corta ? recorta(corpo, x0, x1, g) : corpo;
   }
   // as três contagens: pedreiros, blocos e a folhinha com o dia
@@ -106,7 +107,7 @@ export const desenho = (H, E = linha.fim, extra = 0, z = 1) => {
   const num = (x, y, v, op, est = '') => some(texto(x, y, v, { c: 'm semh', solto: true, t: LT.num }).replace('style="', `style="${est}`), op), papel = 'fill:#30201a;', yd = c - 1, kn = LT.num / 21, U = K.u;
   o += p('folhinha', { x: cx.d, y: c - 15, w: 48, h: 53.67 });
   o += some(caixinha(cx.p, c, 0, kn), Math.max(E.so, E.seis, E.dois, E.quatro, E.div, E.par)) + some(caixinha(cx.b, c, N.total, kn), E.sess) + some(ret(cx.d - 1 - 13 * kn, yd - 19 * kn, 27 * kn, 24 * kn, 'f-vez', 5).replace('<rect ', '<rect style="fill:#bcc7ec" '), Math.max(E.dez, E.div, E.par, E.seis, E.quatro));
-  nomes += num(cx.p, c, N.um, 1 - fase(E.todos, 0, 0.45)) + num(cx.p, c, P, fase(E.todos, 0.5, 1) * (1 - fase(E.sai, 0.3, 0.42)) * deixa(E.vp)) + num(cx.p, c, N.ficam, fase(E.sai, 0.46, 0.58) * deixa(E.vf));
+  nomes += num(cx.p, c, N.um, 1 - fase(todos, 0, 0.45)) + num(cx.p, c, P, fase(todos, 0.5, 1) * (1 - fase(E.sai, 0.3, 0.42)) * deixa(E.vp)) + num(cx.p, c, N.ficam, fase(E.sai, 0.46, 0.58) * deixa(E.vf));
   const mostra = (l, x, y, op, k = '') => l.map(([v, q]) => num(x, y, v, q * op(v), k)).join('');
   if (!outra) { const vai = 1 - fase(m, 0, 0.4), vem = fase(m, 0.6, 1); nomes += mostra(valendo(TROCA6.blocos, t, 0), cx.b, c, (v) => vai * (v === N.total ? deixa(E.vt) : 1)) + mostra(valendo(TROCA6.dias, t, 1), cx.d, yd, (v) => vai * (v === D ? deixa(E.vd) : 1), papel) + num(cx.b, c, 0, vem) + num(cx.d, yd, 1, vem, papel); }
   else nomes += mostra(valendo(TROCA4.blocos, t, 0), cx.b, c, () => 1) + mostra(valendo(TROCA4.dias, t, 1), cx.d, yd, (v) => (v === N.dias ? deixa(E.vq) : 1), papel);
