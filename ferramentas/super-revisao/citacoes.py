@@ -48,7 +48,9 @@ def citas(x):
     x = re.sub(r'\*\*|~~', '', x)
     o = re.findall(r'“([^“”]{8,600})”', x)
     p = re.sub(r'“[^“”]*”', ' … ', x).split('"')
-    return o + ([p[k] for k in range(1, len(p), 2) if len(p[k]) >= 8] if len(p) % 2 else [])
+    fora = p[::2] if len(p) % 2 else p  # aspas simples (P9eda50f6), só fora das aspas duplas
+    simples = [z for y in fora for z in re.findall(r"(?:^|(?<=[\s(:;,·/—]))['‘]([^'’‘\n]{8,400})['’](?=[\s.,;:)!?·/—]|$)", y)]
+    return o + ([p[k] for k in range(1, len(p), 2) if len(p[k]) >= 8] if len(p) % 2 else []) + simples
 
 
 def melhor(n, t):

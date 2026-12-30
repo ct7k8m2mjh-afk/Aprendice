@@ -13,7 +13,7 @@ import { ResolucaoView } from '../ui/Resolucao';
 import { CompletarView, FlashcardView, type Nota } from '../ui/Cartoes';
 import { registraTentativa } from './Questao';
 import { esqueceRespostas, marcaRespondida, respostaDaVisita } from '../logica/historico';
-import { notaFlash } from './Flashcards';
+import { notaFlash } from '../estado/notaFlash';
 import type { Letra, MateriaId, Questao } from '../dados/tipos';
 import { estadoMateriaVazio, type SessaoTreino } from '../estado/tipos';
 import { FiltroRegiaoChips, regiaoDoEstado, useRegiao } from '../ui/FiltroRegiao';
