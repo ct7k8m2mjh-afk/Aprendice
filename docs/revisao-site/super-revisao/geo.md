@@ -97,8 +97,53 @@ TERMINADA a revisão em 30/12/2026: 2.684 questões em todas as etapas. Segunda 
 | G13.1 | 50 | 4 | 203 | 14/85/105 | Pdfbdfbc5 C discutível (oficial mantida, alerta explica) | 48 / 2 |
 | G13.2 | 20 | 2 | 95 | 4/30/55 | — | 20 / 0 |
 
+## Anuladas pelo Aprendice (30/12/2026)
+Critério (`docs/coordenacao/LEIA.md`, seção 1): anula quando dois professores às cegas, só pela imagem, não chegam à letra oficial, quando há duas respostas certas ou nenhuma, ou quando o enunciado tem erro ou dado faltando. A letra não se troca e nada se apaga: a questão sai do site e volta se a linha sair de `anuladas-aprendice.json`, onde está o motivo por extenso.
+31 anuladas: 29 das 38 da lista de discutíveis e 2 do pente-fino das 34 ressalvas.
+
+| questão | prova | por quê |
+|---|---|---|
+| P16abe17c | UERR 2023 · questão 64 | gabarito contra os fatos |
+| Pdee25eed | UDESC 2024 Verão 2024.1 · questão 92 | nenhuma resposta certa |
+| P1177d57f | UECE 2026 2026.1 – 1ª fase · questão 38 | gabarito não se sustenta pela leitura da prova |
+| P035f3269 | UEL 2024 1ª fase · questão 48 | gabarito contra os fatos |
+| P003f65f8 | Cederj 2023 2023.2 · questão 20 | duas respostas certas |
+| P2ec6c1a3 | UPE 2023 SSA3 · questão 88 | duas respostas certas |
+| Pa85a142d | Unitins 2020 Vestibular 2020/1 · questão 23 | gabarito não se sustenta pela leitura da prova |
+| Peec6f587 | UFJF 2023 PISM III · questão 31 | duas respostas certas |
+| Pd45143b0 | UEMA 2026 PAES · questão 29 | duas respostas certas |
+| P12f00d36 | UFU 2022 1ª fase · questão 29 | gabarito não se sustenta pela leitura da prova |
+| P1638399d | Fuvest 2027 1ª fase · questão 44 | nenhuma resposta certa |
+| P355297ff | UNIRG 2026 Medicina 2026/1 · questão 43 | duas respostas certas |
+| Pd40bb8e7 | Santa Casa 2026 Medicina · questão 37 | gabarito contra os fatos |
+| P2ab6f5de | UFPR 2020 1ª fase · questão 72 | gabarito contra os fatos |
+| P8968ace3 | São Camilo 2020 1º semestre · questão 13 | duas respostas certas |
+| P6cbbac45 | UPE 2021 SSA3 · questão 92 | duas respostas certas |
+| P1cf35e0d | UERR 2025 · questão 67 | gabarito contra os fatos |
+| Pe9cc7515 | UEMA 2021 PAES · questão 18 | gabarito não se sustenta pela leitura da prova |
+| Pdfbdfbc5 | UERJ 2024 1º Exame de Qualificação · questão 53 | duas respostas certas |
+| P24573c2c | UFU 2022 1ª fase · questão 30 | nenhuma resposta certa |
+| Pb8514046 | Unitins 2025 Vestibular 2025/2 · questão 24 | gabarito não se sustenta pela leitura da prova |
+| P2ccc6710 | PUC Minas 2025 Medicina 2025/1 · questão 17 | gabarito contra os fatos |
+| Pc6b81824 | UFPR 2020 1ª fase · questão 74 | nenhuma resposta certa |
+| P0188451a | Unitins 2020 Vestibular 2020/1 · questão 17 | gabarito contra os fatos |
+| Pcbd6ccdb | UPE 2024 SSA3 · questão 97 | gabarito não se sustenta pela leitura da prova |
+| Pecb14576 | Fuvest 2023 1ª fase · questão 52 | duas respostas certas |
+| Pf99bdc98 | PUCPR 2026 Medicina 2026/1 · questão 48 | enunciado com erro ou dado faltando |
+| P049cc1d2 | UDESC 2025 Verão 2025.1 · questão 96 | gabarito contra os fatos |
+| P077a472a | FMABC 2023 · questão 35 | gabarito contra os fatos |
+| Pafbe7680 | Famema 2022 · questão 24 | três respostas certas (pede a incorreta; D e E também contrariam a tabela) |
+| Pc6512b1e | FMJ 2021 · questão 26 | duas respostas certas (relevo e vegetação) |
+
+Mantidas da lista de discutíveis (9):
+- Os dois professores chegaram à letra oficial; a ressalva fica explicada na resolução: P7c3d1af6, Pb1991949, P04bcb0e4, Pd4c8ba61, P5cbe9c3a, Pf2f395bf, Pca41f424.
+- Pd331313a (UPE 2020 SSA3 q86): às cegas não fecharam na oficial, mas há prova de fato: a afirmativa 3 é falsa, porque Camarões não fica nos Grandes Lagos. A resolução explica.
+- Pd4ca228f (Santa Casa 2024 q40): três professores marcaram D às cegas, mas a medida dos mapas dá razão à C. No D os paralelos são igualmente espaçados (cilíndrica equidistante, não conforme); no C os raios seguem a estereográfica polar, que é conforme. A resolução ensina essa armadilha.
+
+Pente-fino das 34 com ressalva séria no alerta: 18 ficam sem novo teste (redação imprecisa, resposta única, professores já na letra oficial); 16 foram às cegas com 2 questões de controle (as duas acertadas): 14 ficam e 2 foram anuladas. Ficam: P785654ae, Pabc60caf, P25690525, Pf4f68cc1, P7b0a1301, P89f346e0, Pc159040a (três marcaram A; um achou a B também certa), P3d04a6ff, P3d13e8bf, P9688242b, P1e59caca, P2e82ddd2, Peb94e0d6, Pda434a60.
+
 ## Gabaritos para a coordenação
-- Discutíveis, com o oficial mantido e explicado no alerta: P355297ff (UNIRG 2026 q43, D), P077a472a (FMABC 2023 q35, B), Pb8514046 (Unitins 2025/2 q24, B), P7c3d1af6 (São Camilo 2023, A), Pca41f424 (C), Pd4c8ba61 (UEA 2027, C), P8968ace3 (São Camilo 2020/1 q13, C), P049cc1d2 (UDESC 2025/1 q46 da prova, 96 no site, E; dois marcaram A às cegas com certeza alta, a mais frágil da lista; gabarito pós-recursos não achado na web), P2ab6f5de (UFPR 2020 q72, A), Pcbd6ccdb (UPE SSA3 2024, E), P6cbbac45 (UPE SSA3 2021, B), P1177d57f (UECE 2026/1 q38, B) P2ec6c1a3 (UPE SSA3 2023, A), P04bcb0e4 (UFPR 2025 q44, C), Pdee25eed (UDESC 2024/1 q92, B), Pf2f395bf (FMABC 2024 q36, B), P003f65f8 (Cederj 2023/2 q20, D), Pa85a142d (Unitins 2020/1 q23, A), Pd45143b0 (UEMA 2026 q29, A), P2ccc6710 (PUC Minas 2025/1 q17, A), P035f3269 (UEL 2024 q48, A; a afirmativa III é aceita em linguagem comum) e P1638399d (Fuvest 2027 q44, A; comando mal casado com a alternativa), Pd40bb8e7 (Santa Casa 2026 q37, B), Pf99bdc98 (E; o enunciado não dá o critério e dois marcaram C), Peec6f587 (C) e Pe9cc7515 (UEMA 2021 q18, C), Pb1991949 (UFJF 2020 PISM III q 31, A), Pd331313a (UPE 2020 SSA3 q 86, A), P5cbe9c3a (PUC-Rio 2024 Grupo 4 q 37, D), P0188451a (Unitins 2020 Vestibular 2020/1 q 17, B), Pecb14576 (Fuvest 2023 1ª fase q 52, E), P24573c2c (UFU 2022 1ª fase q 30, B), Pc6b81824 (UFPR 2020 1ª fase q 74, C), P12f00d36 (UFU 2022 1ª fase q 29, C), Pdfbdfbc5 (UERJ 2024 1º Exame de Qualificação q 53, C), P1cf35e0d (UERR 2025 q 67, B), P16abe17c (UERR 2023 q 64, D).
+- RESOLVIDO em 30/12 (ver "Anuladas pelo Aprendice", acima). Lista original de discutíveis: P355297ff (UNIRG 2026 q43, D), P077a472a (FMABC 2023 q35, B), Pb8514046 (Unitins 2025/2 q24, B), P7c3d1af6 (São Camilo 2023, A), Pca41f424 (C), Pd4c8ba61 (UEA 2027, C), P8968ace3 (São Camilo 2020/1 q13, C), P049cc1d2 (UDESC 2025/1 q46 da prova, 96 no site, E; dois marcaram A às cegas com certeza alta, a mais frágil da lista; gabarito pós-recursos não achado na web), P2ab6f5de (UFPR 2020 q72, A), Pcbd6ccdb (UPE SSA3 2024, E), P6cbbac45 (UPE SSA3 2021, B), P1177d57f (UECE 2026/1 q38, B) P2ec6c1a3 (UPE SSA3 2023, A), P04bcb0e4 (UFPR 2025 q44, C), Pdee25eed (UDESC 2024/1 q92, B), Pf2f395bf (FMABC 2024 q36, B), P003f65f8 (Cederj 2023/2 q20, D), Pa85a142d (Unitins 2020/1 q23, A), Pd45143b0 (UEMA 2026 q29, A), P2ccc6710 (PUC Minas 2025/1 q17, A), P035f3269 (UEL 2024 q48, A; a afirmativa III é aceita em linguagem comum) e P1638399d (Fuvest 2027 q44, A; comando mal casado com a alternativa), Pd40bb8e7 (Santa Casa 2026 q37, B), Pf99bdc98 (E; o enunciado não dá o critério e dois marcaram C), Peec6f587 (C) e Pe9cc7515 (UEMA 2021 q18, C), Pb1991949 (UFJF 2020 PISM III q 31, A), Pd331313a (UPE 2020 SSA3 q 86, A), P5cbe9c3a (PUC-Rio 2024 Grupo 4 q 37, D), P0188451a (Unitins 2020 Vestibular 2020/1 q 17, B), Pecb14576 (Fuvest 2023 1ª fase q 52, E), P24573c2c (UFU 2022 1ª fase q 30, B), Pc6b81824 (UFPR 2020 1ª fase q 74, C), P12f00d36 (UFU 2022 1ª fase q 29, C), Pdfbdfbc5 (UERJ 2024 1º Exame de Qualificação q 53, C), P1cf35e0d (UERR 2025 q 67, B), P16abe17c (UERR 2023 q 64, D).
 
 ## Texto da questão para a coordenação (DADO)
 - G02.6 (22/12): Pfb08161b (UFU 2023 q30) com o print cortado na última linha da alternativa D e o texto da D também sem o fim; P18c4344c com transcrição ilegível (OCR, D ilegível, sem campo de alternativas); Pf68c5b54 sem as lacunas "________" no comando.
@@ -113,7 +158,7 @@ Lista completa, questão por questão, em `geo-achados.jsonl` (linhas com `"pape
 - P7733f2cb (G01.1, UERR): texto da prova começa com lixo de OCR ("e / Questão 20 / <UERR225001A05E2636>").
 
 ## Para a coordenação
-- SEM RESOLUÇÃO (30/12): Pd4ca228f (Santa Casa 2024 q40, G01.4) é a única questão de Geografia no ar sem resolução; o site diz ao aluno que ela está em revisão. As alternativas são só imagens de projeções do Atlas Escolar do IBGE, sem legenda. A web traz C no gabarito do Objetivo (cópia do oficial) e A no Poliedro; falta abrir atlasescolar.ibge.gov.br ou curso-objetivo.br, bloqueados na rede, para dizer qual imagem é a projeção conforme. Outras 13 estão fora do ar (anuladas, indisponíveis ou à espera do gabarito do Aprendice) e não entraram na conta.
+- Santa Casa 2024 q40 (Pd4ca228f), RESOLVIDO em 30/12: era a única questão de Geografia no ar sem resolução. Resolução nova gravada, medida nos cinco mapas, conferida, lida pelo aluno iniciante e auditada; entra no ar na próxima publicação.
 - Dados da prova (30/12): nas duas Unitins 2023 (P9de89e24 e Pae619982) a legenda do mapa da própria prova está com as cores trocadas (a armadilha avisa); número da questão no site diferente do print em P6f871e61 (UDESC, 96 × 46), P14651913 (45 × 35) e Pe74245dc (24 × 03).
 - GABARITO OFICIAL DA UFRR 2025 EXISTE (30/12): o site guarda a prova toda só com gabarito preliminar ("gab": null em ufrr-2025/prova.json) e o alerta diz que a banca não publicou o oficial. O auditor achou na web o Edital 97/24-CPV da UFRR (13/12/2024) com o definitivo (questão 42 = E, igual ao preliminar; leitura do PDF por posição, a confirmar). Trocar o preliminar pelo oficial na prova inteira e tirar o aviso; vale olhar também a UFRR 2026. Não alterado aqui (dado da prova, todas as matérias).
 - ACHADO VISUAL PARA O ATELIÊ (22/12, vale para o site todo; não alterado aqui): na correção em 1440 px, os pontos de página (`.pg-pontos`) ficam no centro e o botão da direita (`.pg-pe .btn`, "Ver a resolução", "Próxima questão") encosta neles; com 7 partes ou mais o último ponto some debaixo do botão. Ver em `#/m/geo/q/P777cec7c`, respondendo B. Em 1280 px não acontece.
