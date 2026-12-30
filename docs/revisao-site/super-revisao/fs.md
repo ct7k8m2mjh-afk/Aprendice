@@ -24,6 +24,50 @@ CONTINUAR DE (30/12, noite): FILOSOFIA e SOCIOLOGIA revisadas (`falta.py fs`: TE
 | L01.4 | 2 | 7 | 0 | 2/2 | por módulo |
 | L01.5 | 5 | 19 | 0 | 4/5 (2ª ok) | por módulo |
 | L01.6 | 6 | 18 | 1 erro de conceito (P44390873: tarefa da ética chamada de sociologia) | 5/6 (2ª ok) | por módulo |
+| S01.1 | 38 | 68 correções | – | 29/38 | por varredura |
+| S01.2 | 35 | 82 correções | – | 28/35 | por varredura |
+| S01.3 | 15 | 22 correções | – | 11/15 | por varredura |
+| S01.4 | 10 | 15 correções | – | 9/10 | por varredura |
+| S01.5 | 45 | 88 correções | – | 35/45 | por varredura |
+| S01.6 | 47 | 126 correções | – | 39/47 | por varredura |
+| S01.7 | 12 | 29 correções | – | 12/12 | por varredura |
+| S02.1 | 8 | 16 correções | – | 8/8 | por varredura |
+| S02.2 | 8 | 19 correções | – | 4/8 | por varredura |
+| S02.3 | 3 | 13 correções | – | 3/3 | por varredura |
+| S02.4 | 6 | 8 correções | – | 4/6 | por varredura |
+| S03.1 | 69 | 184 correções | – | 57/69 | por varredura |
+| S03.2 | 5 | 12 correções | – | 5/5 | por varredura |
+| S03.3 | 6 | 23 correções | – | 4/6 | por varredura |
+| S03.4 | 14 | 29 correções | – | 13/14 | por varredura |
+| S03.5 | 51 | 127 correções | – | 41/51 | por varredura |
+| S03.6 | 12 | 26 correções | – | 8/12 | por varredura |
+| S04.1 | 18 | 40 correções | – | 14/18 | por varredura |
+| S04.2 | 16 | 46 correções | – | 14/16 | por varredura |
+| S04.3 | 89 | 224 correções | – | 76/89 | por varredura |
+| S04.4 | 61 | 128 correções | – | 56/61 | por varredura |
+| S04.5 | 6 | 13 correções | – | 4/6 | por varredura |
+| S04.6 | 13 | 26 correções | – | 11/13 | por varredura |
+| S05.1 | 21 | 31 correções | – | 15/21 | por varredura |
+| S05.2 | 30 | 47 correções | – | 23/30 | por varredura |
+| S05.3 | 20 | 52 correções | – | 17/20 | por varredura |
+| S05.4 | 22 | 51 correções | – | 18/22 | por varredura |
+| S05.5 | 9 | 17 correções | – | 7/9 | por varredura |
+| S05.6 | 22 | 48 correções | – | 16/22 | por varredura |
+| S06.1 | 17 | 29 correções | – | 11/17 | por varredura |
+| S06.2 | 2 | 8 correções | – | 2/2 | por varredura |
+| S06.4 | 14 | 45 correções | – | 13/14 | por varredura |
+| S06.5 | 10 | 23 correções | – | 9/10 | por varredura |
+| S06.6 | 4 | 9 correções | – | 3/4 | por varredura |
+| S07.1 | 13 | 30 correções | – | 8/13 | por varredura |
+| S07.2 | 14 | 44 correções | – | 12/14 | por varredura |
+| S07.3 | 9 | 38 correções | – | 7/9 | por varredura |
+| S07.4 | 14 | 66 correções | – | 11/14 | por varredura |
+| S07.5 | 16 | 56 correções | – | 14/16 | por varredura |
+| S08.1 | 27 | 123 correções | – | 25/27 | por varredura |
+| S08.2 | 8 | 28 correções | – | 6/8 | por varredura |
+| S08.3 | 17 | 79 correções | – | 14/17 | por varredura |
+| S08.4 | 5 | 22 correções | – | 5/5 | por varredura |
+| S08.5 | 10 | 56 correções | – | 6/10 | por varredura |
 
 ## Gabaritos para a coordenação (anular / errata)
 - Pf4b461c5 (UPE SSA3 2026 q37, S01.1): dois professores às cegas marcam A (endoculturação) contra o gabarito B (aculturação), certeza média; gabarito definitivo não localizado. Letra mantida; levar ao dono/anular?
