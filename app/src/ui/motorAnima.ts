@@ -68,7 +68,8 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
   const parado = new Map<Element, DOMRect>();
   folha.querySelectorAll<HTMLElement>('[data-i],[data-i] [data-p],[data-i] [data-s]').forEach((e) => { if (e.getClientRects().length) parado.set(e, mede1(e)); });
   const caixa = (el: HTMLElement) => parado.get(el) || mede1(el);
-  const rf = mede1(folha);
+  // origem da camada dos fantasmas: o canto da folha, contando o que já rolou (passo comprido, folha com rolagem)
+  const rf0 = mede1(folha), rf = new DOMRect(rf0.left, rf0.top - folha.scrollTop, rf0.width, rf0.height);
   const camada = folha.querySelector<HTMLElement>('.ra-fantasmas') || folha;
 
   // tudo é medido ANTES de qualquer animação (o layout é o final e não muda: só transform/opacity mexem)

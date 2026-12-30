@@ -354,6 +354,10 @@ Sim do dono na página de aprovação. Desde 21/12 (dono): problema visual sem s
 ### Da super revisão para a coordenação geral (30/12/2026)
 - **Motor da resolução animada, dois defeitos de código** (detalhe em `docs/revisao-site/super-revisao/fis.md`, seção "Tela"): ele risca termo
   que não se cancela (`P34d3dead`: em "0,1 × 200 × 10", o 0,1 sai riscado) e corta a última linha de passo comprido. O conteúdo está certo.
+  **Feito em 30/12 (ramo `motor-risco`):** fator que só se multiplica e dá 1 não é mais riscado (79 linhas do site); "V cancela" risca o V da
+  fração da própria linha. O corte era bem maior que o relatado: em janela de 1366 × 657, a folha tem 166 px de altura, e nas 8 questões
+  sorteadas todas tinham passo com o fim escondido. Agora o passo que quase cabe fica com a letra um pouco menor, e o que não cabe rola,
+  acompanhando a escrita.
 - **As anuladas só saem do site na próxima publicação.** A última, de 30/12 às 12:39 UTC, é anterior a elas.
 
 ### Pedidos do dono vindos do Ateliê

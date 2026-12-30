@@ -77,12 +77,15 @@ function velSalva(): number {
   try { const v = Number(localStorage.getItem('ra-vel')); return VELS.includes(v) ? v : 1; } catch { return 1; }
 }
 /** Páginas da folha encaixada (painel do computador sem rolagem, dono 02/12/2026): os passos, na altura final de cada um
- *  (medida numa cópia com todos à vista), vão enchendo a folha; o que não cabe começa uma folha nova. Devolve o índice
- *  do primeiro passo de cada folha. */
-function paginasDaFolha(f: HTMLElement): number[] {
+ *  (medida numa cópia com todos à vista), vão enchendo a folha; o que não cabe começa uma folha nova. `ini`: o primeiro
+ *  passo de cada folha. O passo que sozinho é mais alto que a folha tinha a última linha cortada (super revisão, 30/12/2026):
+ *  fica `justo` (letra e respiro um pouco menores) se assim couber; senão, a folha dele `rola`, para nada sumir. */
+interface Folhas { ini: number[]; justo: number[]; rola: number[] }
+const UMA_FOLHA: Folhas = { ini: [0], justo: [], rola: [] };
+function paginasDaFolha(f: HTMLElement): Folhas {
   const cs = getComputedStyle(f);
   const H = f.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8;
-  if (H <= 0) return [0];
+  if (H <= 0) return UMA_FOLHA;
   const c = f.cloneNode(true) as HTMLElement;
   c.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;height:auto;max-height:none;flex:none;width:${f.offsetWidth}px`;
   c.classList.remove('espera');
@@ -90,12 +93,23 @@ function paginasDaFolha(f: HTMLElement): number[] {
   c.querySelector('.ra-fantasmas')?.remove();
   f.parentElement!.appendChild(c);
   ajustaContas(c);
-  const alt = [...c.querySelectorAll<HTMLElement>('.ra-passo')].map((li) => li.offsetHeight + 6); // folga do acerto na grade do caderno
+  const alto = (li: HTMLElement) => li.offsetHeight + 6; // folga do acerto na grade do caderno
+  const lis = [...c.querySelectorAll<HTMLElement>('.ra-passo')], justo: number[] = [], rola: number[] = [];
+  // justo só quando resolve: se nem assim o passo cabe, a letra fica do tamanho de sempre e a folha rola
+  lis.forEach((li) => li.classList.remove('justo'));
+  const altos = lis.map((li, k) => (alto(li) > H ? k : -1)).filter((k) => k >= 0);
+  if (altos.length) {
+    altos.forEach((k) => lis[k].classList.add('justo'));
+    ajustaContas(c);
+    altos.forEach((k) => { if (alto(lis[k]) > H + 6) { rola.push(k); lis[k].classList.remove('justo'); } else justo.push(k); });
+    if (rola.length) ajustaContas(c);
+  }
+  const alt = lis.map(alto);
   c.remove();
   const ini = [0];
   let h = 0;
   alt.forEach((a, k) => { if (k > 0 && h + a > H) { ini.push(k); h = a; } else h += a; });
-  return ini;
+  return { ini, justo, rola };
 }
 export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; materia?: string;
   /** painel do computador: a folha ocupa a altura que sobra e os passos viram folhas (sem rolagem) */ encaixada?: boolean }) {
@@ -125,12 +139,12 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
   }, [rt]);
   const visivel = atual < 0 ? -1 : atual;
   // folha encaixada: primeiro passo de cada folha; mostra a folha do passo atual (no fim, a última)
-  const [inicios, setInicios] = useState<number[]>([0]);
-  const ini = encaixada ? inicios.filter((k) => k <= Math.max(0, Math.min(visivel, n - 1))).pop() ?? 0 : 0;
+  const [folhas, setFolhas] = useState<Folhas>(UMA_FOLHA);
+  const ini = encaixada ? folhas.ini.filter((k) => k <= Math.max(0, Math.min(visivel, n - 1))).pop() ?? 0 : 0;
   useLayoutEffect(() => {
     const f = folha.current;
     if (!encaixada || !f || atual < 0) return;
-    const mede = () => { const v = paginasDaFolha(f); setInicios((x) => (x.join() === v.join() ? x : v)); };
+    const mede = () => { const v = paginasDaFolha(f); setFolhas((x) => (JSON.stringify(x) === JSON.stringify(v) ? x : v)); };
     mede();
     if (typeof ResizeObserver === 'undefined') return;
     let w = f.clientWidth, h = f.clientHeight;
@@ -138,6 +152,9 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
     ro.observe(f);
     return () => ro.disconnect();
   }, [encaixada, rt, atual < 0]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // outra folha (ou de novo a mesma): começa do alto
+  useLayoutEffect(() => { if (encaixada && folha.current) folha.current.scrollTop = 0; }, [encaixada, ini, atual < 0]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // conta comprida: cabe na folha antes de animar (o efeito vem antes do que anima, para as medidas já serem as finais)
   useLayoutEffect(() => {
@@ -292,10 +309,10 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
           <button type="button" className="ra-bt ic" onClick={comeca} aria-label="Recomeçar" title="Recomeçar"><Icone nome="repetir" tam={16} /></button>
         </div></>
       ))}
-      <div className={'ra-folha' + (atual < 0 ? ' espera' : '')} ref={folha}>
+      <div className={'ra-folha' + (atual < 0 ? ' espera' : '') + (encaixada && folhas.rola.includes(ini) ? ' rola' : '')} ref={folha} tabIndex={encaixada && folhas.rola.includes(ini) ? 0 : undefined}>
         <ol className={'ra-passos de-' + rt.origem}>
           {rt.passos.map((p, k) => (
-            <li key={k} className={'ra-passo' + (k === ini && k > 0 ? ' fl-ini' : '')} data-passo={k} hidden={atual < 0 || k > visivel || k < ini ? true : undefined}>
+            <li key={k} className={'ra-passo' + (k === ini && k > 0 ? ' fl-ini' : '') + (encaixada && folhas.justo.includes(k) ? ' justo' : '')} data-passo={k} hidden={atual < 0 || k > visivel || k < ini ? true : undefined}>
               {rt.origem === 'passos' && <span className="ra-n" aria-hidden>{k + 1}</span>}
               <div className="ra-corpo">
                 {p.faz && <b className="ra-faz">{comFracoes(vis(p.faz), false, true)}</b>}

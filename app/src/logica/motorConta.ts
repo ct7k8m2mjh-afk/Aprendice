@@ -586,7 +586,9 @@ function planoProduto(a: Lado, aL: number[], aR: number[], b: Lado, bL: number[]
       let v = 1;
       for (const i of restoA) { const x = A[i]; if (x.p.num == null || !x.p.num) return null; v *= ((x.p.tipo === 'mul') === (x.lado === 0)) ? x.p.num : 1 / x.p.num; }
       if (Math.abs(v - 1) > 1e-9) return null;
-      for (const i of restoA) for (const z of A[i].p.slots) riscos.push(refDe(a.l, z));
+      // só fatores do mesmo lado e todos em cima (ou todos embaixo) não se cancelam: a conta foi feita ("0,1 × 2 × 10 = 2"; "π × 1² × 3 = 3π")
+      const { lado, p: { tipo } } = A[restoA[0]];
+      if (restoA.some((i) => A[i].lado !== lado || A[i].p.tipo !== tipo)) for (const i of restoA) for (const z of A[i].p.slots) riscos.push(refDe(a.l, z));
       restoA.length = 0;
     } else if (soltosB.length !== 1 || !restoA.length) return null;
   }
@@ -1691,12 +1693,42 @@ function ehUnidadeEscrita(ts: Tok[], i: number): boolean {
   return (j >= 0 && ts[j].k === 'num') || (!!prox && prox.k === 'op' && prox.v === '/');
 }
 
+/** risca o termo x em cima e embaixo da mesma fração, quando o membro seguinte da igualdade já vem sem ele */
+function riscaNaFracao(L: LinhaRot, l: number, x: string): boolean {
+  const tem = (t: Tok): boolean => t.v === x || (t.k === 'frac' && (t.nt!.some(tem) || t.dt!.some(tem)));
+  for (let i = 0; i < L.toks.length; i++) {
+    const t = L.toks[i];
+    if (t.k !== 'frac' || termosSoma(t.nt!, t.nt!.map((_, k) => k).filter((k) => t.nt![k].k !== 'esp'))?.length !== 1
+      || termosSoma(t.dt!, t.dt!.map((_, k) => k).filter((k) => t.dt![k].k !== 'esp'))?.length !== 1) continue;
+    // só fator inteiro: dentro de parênteses ("(p + q)"), o p sozinho não se cancela
+    const fator = (ts: Tok[]) => { let prof = 0; return ts.findIndex((u) => { if (u.k === 'abre') prof++; else if (u.k === 'fecha') prof--; return !prof && u.v === x; }); };
+    const n = fator(t.nt!), d = fator(t.dt!);
+    if (n < 0 || d < 0) continue;
+    let ini = i + 1;
+    while (ini < L.toks.length && L.toks[ini].k !== 'rel' && L.toks[ini].k !== 'seta') ini++;
+    if (ini >= L.toks.length || L.toks[ini].k === 'seta') continue;
+    ini++; while (ini < L.toks.length && L.toks[ini].k === 'esp') ini++;
+    let fim = ini;
+    while (fim < L.toks.length && L.toks[fim].k !== 'rel' && L.toks[fim].k !== 'seta') fim++;
+    if (fim === ini || L.toks.slice(ini, fim).some(tem)) continue;
+    const s = (ts: Tok[], k: number) => (ts.length === 1 ? undefined : k);
+    const riscos: Ref[] = [{ l, i, p: 'n', s: s(t.nt!, n) }, { l, i, p: 'd', s: s(t.dt!, d) }];
+    const plano = L.planos.find((p) => p.ini >= ini && p.ini < fim);
+    if (plano) plano.riscos.push(...riscos);
+    else { L.planos.push({ tipo: 'cancela', entradas: {}, riscos, ini, fim }); L.planos.sort((p, q) => p.ini - q.ini); }
+    return true;
+  }
+  return false;
+}
+
 function riscaDito(linhas: LinhaRot[], l: number, dito: string) {
   const L = linhas[l];
   if (!L.conta || L.diagrama || l === 0 || L.planos.some((p) => p.riscos.length)) return;
   const A = linhas[l - 1];
   if (!A.conta || A.diagrama) return;
   for (const x of termosDitos(dito)) {
+    // o termo está em cima e embaixo de uma fração desta linha e some no membro seguinte ("d = (30V)/(6V) = 5"): risca aqui mesmo
+    if (riscaNaFracao(L, l, x)) return;
     // ocorrências do termo na linha de antes (termos soltos e dentro de frações)
     const onde: Ref[] = [];
     A.toks.forEach((t, i) => {
