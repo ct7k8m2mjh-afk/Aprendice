@@ -568,7 +568,8 @@ def cmd_auditor(lote):
         q = {x: e[x] for x in ('id', 'prova', 'gabarito_oficial', 'texto_da_prova', 'alternativas', 'print',
                                 'ler_o_print', 'ocr_do_print', 'url_da_fonte') if x in e}
         q['campos_mudados_pelo_corretor'] = mud
-        q['resolucao_depois_das_correcoes'] = {k: r[k] for k in ('erradas', 'resposta', 'armadilha', 'passos') if k in r}
+        q['resolucao_depois_das_correcoes'] = {k: r[k] for k in ('erradas', 'resposta', 'armadilha', 'passos', 'antes', 'pista', 'checagem',
+                                                          'alerta', 'essencial', 'caminhos') if k in r}
         out.append(q)
     gravar(base + '.auditor.json', out)
     print(base + '.auditor.json', len(out), 'questões;', len(corr), 'correções aplicadas em memória')
