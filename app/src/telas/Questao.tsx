@@ -212,8 +212,6 @@ export function QuestaoTela() {
   };
   /** "Ver a resposta": sem a segunda tentativa, a correção é a de hoje, da letra que ele marcou */
   const verResposta = () => { if (!errou || revelado) return; setEscolha(errou); reveladoEm.current = Date.now(); setAba('res'); corrige(); };
-  // alternativas em texto: a linha da fonte vai embaixo delas; com o print, no pé do print (dono, 02/12/2026)
-  const emTexto = !!q && questaoEmTexto(q, urlPrint(m, q.id));
   const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
   const vaiPara = (x?: ItemRevisao) => {
     if (x) nav(doDia ? enderecoDaRevisao(x) : `/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}`, { replace: true });
@@ -240,7 +238,7 @@ export function QuestaoTela() {
       if (l && !revelado && l === errou) e.preventDefault(); // a letra que já foi não responde
       else if (l && !revelado) {
         e.preventDefault();
-        const voltou = dupla && aba !== 'res' && emTexto; // as alternativas estão no painel: a tecla volta para elas, com o foco nelas
+        const voltou = dupla && aba !== 'res'; // as alternativas estão no painel: a tecla volta para elas, com o foco nelas
         if (voltou) setAba('res');
         requestAnimationFrame(() => {
           const alt = document.querySelectorAll<HTMLElement>('.q-resp.no-painel [role="radio"]')['ABCDE'.indexOf(l)];
@@ -254,7 +252,7 @@ export function QuestaoTela() {
         if (e.repeat) return; // tecla segurada: um toque, um passo
         // o foco sai da aba que fechou: senão o Enter seguinte abria a Teoria de novo, e a resposta nunca era confirmada (30/12/2026)
         if (alvo?.closest('[role="tab"]')) requestAnimationFrame(() => document.querySelector<HTMLElement>('.q-lado [role="tab"][aria-selected="true"]')?.focus({ preventScroll: true }));
-        if (!revelado) { if (dupla && aba !== 'res' && emTexto) setAba('res'); else if (!errou || Date.now() - reveladoEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) confirma(); }
+        if (!revelado) { if (dupla && aba !== 'res') setAba('res'); else if (!errou || Date.now() - reveladoEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) confirma(); }
         else if (Date.now() - reveladoEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) {
           // com a Teoria ou a Fonte abertas ao lado, primeiro volta à resolução, que ainda pode ter partes por ver
           if (aba !== 'res') setAba('res');
@@ -332,10 +330,11 @@ export function QuestaoTela() {
   // questão em texto no computador (30/12/2026): até a resposta, as alternativas e o "Confirmar" ficam no painel da direita, que
   // estava vazio, e o texto fica à esquerda. Antes, em texto comprido, o aluno abria a questão sem ver nenhuma alternativa.
   // Depois de responder, o painel é da correção e as alternativas, com a certa e a marcada, voltam para baixo do texto.
-  const respNoPainel = dupla && altTexto && !revelado;
+  // Com o print é igual: as letras e o "Confirmar" saem de baixo dele, e o print ganha essa altura (proposta `print-responder-ao-lado`)
+  const respNoPainel = dupla && !revelado;
   // alternativas compridas: as duas colunas ficam da mesma largura, para caberem mais delas à vista; depois da resposta elas voltam para
   // baixo do texto, e a coluna dele volta a ser a larga
-  const altsLongas = respNoPainel && Object.values(q.alts).reduce((n, t) => n + (t || '').length, 0) > 380;
+  const altsLongas = respNoPainel && altTexto && Object.values(q.alts).reduce((n, t) => n + (t || '').length, 0) > 380;
   const jaRespondida = anteriores > 0 && (
     <p className="q-antes fraco"><Icone nome="repetir" tam={15} /> Você já respondeu esta questão {anteriores === 1 ? 'uma vez' : `${anteriores} vezes`}{f ? `; ela volta ${emDias(f.vence)}` : ''}.</p>
   );

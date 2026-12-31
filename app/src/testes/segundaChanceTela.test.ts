@@ -125,7 +125,7 @@ describe('uma tentativa a mais, só uma', () => {
   it('trocar de aba ou pausar, antes ou depois da segunda, não abre outra tentativa', async () => {
     const t = await abre(), aba = (n: string) => act(async () => { [...t.el.querySelectorAll<HTMLElement>('[role="tab"]')].find((x) => x.textContent!.includes(n))!.click(); });
     t.tecla('A'); t.tecla('Enter'); await espera(); relogio += 1500;
-    for (const n of ['Teoria', 'Fonte', 'Resolução']) await aba(n);
+    for (const n of ['Teoria', 'Fonte', 'Responder']) await aba(n);
     t.tecla('P'); await espera(); t.tecla('P'); await espera();
     expect([vivas(t.el), t.el.querySelector('.sc-tit')!.textContent]).toEqual([['B', 'C', 'D', 'E'], 'Não é a A. Última tentativa.']);
     t.tecla('A'); expect(t.el.querySelector('.alt.sel')).toBeNull(); // a letra que já foi não responde
