@@ -13,6 +13,18 @@
 .sc-erros:hover u { text-decoration-thickness: 2px; }
 /* no painel da questão em texto: em cima das alternativas, sem rolar com elas */
 .q-resp.no-painel > .sc { padding: 18px 20px 14px; border-bottom: 1px solid var(--linha); }
+/* questão com imagem, janela baixa (notebook): a folha encolhe um pouco para as letras e o "Confirmar" ficarem à vista, sem rolar */
+@media (max-height: 780px) {
+  .q-resp.no-painel:not(.com-texto):has(> .sc.com-folha) .q-bolhas::before { content: none; }
+  .q-resp.no-painel:not(.com-texto):has(> .sc.com-folha) .q-bolhas { padding-top: 12px; }
+  .q-resp.no-painel:not(.com-texto):has(> .sc.com-folha) .q-bolhas .alt { height: 46px; }
+  .q-resp.no-painel:not(.com-texto):has(> .sc.com-folha) .q-acoes { margin-top: 10px; }
+  .q-resp.no-painel:not(.com-texto) > .sc.com-folha { padding: 12px 20px 12px; }
+  .q-resp.no-painel:not(.com-texto) > .com-folha .sc-rot { margin: 10px 0 8px; }
+  .q-resp.no-painel:not(.com-texto) > .com-folha .sc-folha { padding: 14px 16px 12px 36px; font-size: 21px; }
+  .q-resp.no-painel:not(.com-texto) > .com-folha .sc-conta { margin-top: 12px; font-size: 26px; }
+  .q-resp.no-painel:not(.com-texto) > .com-folha .sc-dica { margin-top: 12px; font-size: 16px; }
+}
 /* numa coluna só: dentro do cartão, entre a questão e as letras */
 .q-cartao > .sc { margin: 20px 0 6px; padding-top: 18px; border-top: 1px solid var(--linha); scroll-margin: 70px 0 150px; }
 
