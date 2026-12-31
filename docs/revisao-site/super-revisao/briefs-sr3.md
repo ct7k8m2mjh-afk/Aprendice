@@ -56,6 +56,8 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   palavra tratada como sinônimo de dicionário quando a equivalência vem só do trecho (diga "aqui"); "eventualmente" explicado pelo inglês.
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
+- Último passo: se a `conta` traz entre aspas as palavras da alternativa, o `onde` é "Alternativas" ("2º parágrafo, em outras palavras" faz o aluno
+  procurar a frase no texto).
 - Questão que pede a INCORRETA, a EXCETO ou a que NÃO...: a `resposta` diz que a afirmação é falsa e por quê; nunca só repete a frase da alternativa
   (o aluno a lê como verdade). O `checa.py` avisa (`resp-falsa`): zere, como o `sem-motivo`.
 - Confira por programa, antes de gravar: nenhuma letra antes do último passo; "É a X." com a letra do gabarito; citações literais.
