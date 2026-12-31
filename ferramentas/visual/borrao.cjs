@@ -7,17 +7,20 @@
  *
  * Grava a tela de verdade ao lado da mesma tela desfocada: o que ainda se destaca no borrão é o que o aluno vê primeiro. Tem de ser o que
  * ele precisa guardar (a regra, a resposta), nunca o texto de apoio nem o botão.
+ * Tela que depende do que o aluno já fez: ESTADO=<arquivo .json com o conteúdo de aprendice.v1> usa esse progresso, e
+ * ANTES=<arquivo .cjs que exporta async (page) => {…}> faz os cliques até lá (responder a questão, por exemplo) antes da foto.
  * E lista os textos por tamanho, do maior para o menor, e avisa quando tamanhos diferentes estão perto demais para se distinguir.
  */
 const { chromium } = require('playwright');
 const [, , url, saida, area = 'body', janela = '1440x900'] = process.argv;
 if (!url || !saida) { console.error('uso: borrao.cjs <endereço> <saida.png> [seletor] [1440x900]'); process.exit(2); }
-const PERFIL = JSON.stringify({ versao: 8, perfil: { nome: 'Ana', email: 't@t.com', provasAlvo: ['enem'], meta: 50, criadoEm: 1 }, pref: { tema: process.env.TEMA || 'claro', menuFechado: false, ultimaMateria: null, regioes: null }, materias: {} });
+const PERFIL = process.env.ESTADO ? require('fs').readFileSync(process.env.ESTADO, 'utf8') : JSON.stringify({ versao: 8, perfil: { nome: 'Ana', email: 't@t.com', provasAlvo: ['enem'], meta: 50, criadoEm: 1 }, pref: { tema: process.env.TEMA || 'claro', menuFechado: false, ultimaMateria: null, regioes: null }, materias: {} });
 (async () => {
   const [width, height] = janela.split('x').map(Number), b = await chromium.launch();
   const p = await (await b.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })).newPage();
   await p.addInitScript((v) => { if (!localStorage.getItem('aprendice.v1')) localStorage.setItem('aprendice.v1', v); }, PERFIL);
   await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForSelector(area, { timeout: 20000 }); await p.waitForTimeout(+process.env.ESPERA || 2500);
+  if (process.env.ANTES) { await require(require('path').resolve(process.env.ANTES))(p); await p.waitForTimeout(600); }
   const nitida = (await p.screenshot()).toString('base64');
   const textos = await p.evaluate((sel) => {
     const o = {}, raiz = document.querySelector(sel), it = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);

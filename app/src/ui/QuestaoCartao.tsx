@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Letra, MateriaId, Questao } from '../dados/tipos';
 import { avisoGabarito, ehQuestaoAprendice, numeroQuestao, origemGabarito } from '../dados/tipos';
 import { creditoProva } from '../logica/creditoProva';
 import { rotuloNumero, useNumeroDaProva } from '../logica/numeroProva';
 import { origemDoLink } from '../logica/origemLink';
-import { blocosDoParagrafo, juntaQuebrasDoPdf, perdeDestaque } from '../logica/transcricao';
+import { blocosDoParagrafo, juntaQuebrasDoPdf, perdeDestaque, perguntaNoFim } from '../logica/transcricao';
 import { textoDoPrint, textoIncompleto } from '../logica/textoDoPrint';
 import { materiaDoCodigo } from '../logica/fracao';
 import { urlPrint } from '../dados/conteudo';
@@ -101,14 +101,14 @@ export function TextoBanca({ t }: { t: string }) {
 }
 
 /** Questão só de texto: transcrição da prova oficial, organizada como a banca organizou, com a fonte entre parênteses. */
-function EnunciadoTexto({ q }: { q: Questao }) {
+function EnunciadoTexto({ q, semPergunta }: { q: Questao; /** a pergunta (último parágrafo) está no painel, junto das alternativas */ semPergunta?: boolean }) {
   const tr = q.transcricao!;
   // quebras do PDF no meio da frase viram espaço; verso e quebra de propósito ficam (logica/transcricao.ts)
   const mat = materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub);
   return (
     <div className="q-transcricao">
       {/* o bloco de versos dentro do parágrafo sai como bloco próprio, como na prova (N13) */}
-      {tr.enun.flatMap((p, i) => blocosDoParagrafo(juntaQuebrasDoPdf(p.t, mat)).map((b, j) => (
+      {(semPergunta ? tr.enun.slice(0, -1) : tr.enun).flatMap((p, i) => blocosDoParagrafo(juntaQuebrasDoPdf(p.t, mat)).map((b, j) => (
         <p key={`${i}-${j}`} className={'tr-' + p.a}>
           {i === 0 && j === 0 && !ehQuestaoAprendice(q) && <b className="tr-fonte">({q.escola} {q.ano}) </b>}
           <TextoBanca t={b} />
@@ -118,9 +118,15 @@ function EnunciadoTexto({ q }: { q: Questao }) {
   );
 }
 
+/** A pergunta da questão em cima das alternativas, no painel do computador (texto comprido; ver `perguntaNoFim`). */
+export function PerguntaNoPainel({ q }: { q: Questao }) {
+  const t = perguntaNoFim(q.transcricao);
+  return t ? <p className={'q-pergunta' + (t.length > 180 ? ' longa' : '')}><TextoBanca t={juntaQuebrasDoPdf(t, materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub))} /></p> : null;
+}
+
 /** Largura do print (regra do protótipo, app-atual/design/materia.js: ajustaPrint). Acima de 700 px:
- *  - o print estreita até o print inteiro + letras + Confirmar caberem na altura da tela, sem ficar menor que 70% da
- *    escala de leitura (dono, 27/11/2026: "não é possível ver nem a metade da questão");
+ *  - o print estreita até o print inteiro + letras + Confirmar caberem na altura da tela (dono, 27/11/2026: "não é possível ver
+ *    nem a metade da questão"); se nem no menor tamanho couber, não encolhe: fica na escala de leitura (30/12/2026);
  *  - nunca passa de 1,3x o tamanho natural (1,05x quando a escala da letra foi medida): um print estreito não vira letra gigante;
  *  - senão fica na largura da coluna e a linha A–E + Confirmar fica presa ao pé da tela.
  *  A largura vai em --q-pw no cartão: o print fica centrado e a linha da resposta acompanha a largura dele. */
@@ -132,7 +138,7 @@ function passoDasLinhas(img: HTMLImageElement): number {
   const k = img.currentSrc || img.src;
   const ja = PASSO.get(k);
   if (ja !== undefined) return ja;
-  let passo = 0;
+  let passo = 0, viu = false;
   try {
     const nW = img.naturalWidth, W = Math.min(nW, 900), H = Math.round((W * img.naturalHeight) / nW);
     if (H > 0 && H <= 4000) {
@@ -149,6 +155,7 @@ function passoDasLinhas(img: HTMLImageElement): number {
           if (escuros >= minimo && !naLinha) { naLinha = true; y0 = y; inicios.push(y); }
           else if (escuros < minimo && naLinha) { naLinha = false; alturas.push(y - y0); faixas.push([y0, y - y0]); }
         }
+        viu = inicios.length > 0;
         if (inicios.length >= 4) {
           alturas.sort((a, b) => a - b);
           const hMed = alturas[alturas.length >> 1] || 1;
@@ -167,8 +174,7 @@ function passoDasLinhas(img: HTMLImageElement): number {
       }
     }
   } catch { passo = 0; }   // imagem de outra origem: sem medida, escala 1
-  PASSO.set(k, passo);
-  PASSO_DA_PROVA.set(pastaDe(k), passo);
+  if (viu || passo) { PASSO.set(k, passo); PASSO_DA_PROVA.set(pastaDe(k), passo); }   // imagem ainda em branco (não decodificada) não vale como medida: mede de novo na próxima vez
   return passo;
 }
 /** Os prints de uma prova vêm da mesma fonte: enquanto a imagem não chega, vale a última distância medida na prova. */
@@ -188,13 +194,13 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
     const cartao = pr?.closest<HTMLElement>('.q-cartao');
     const img = pr?.querySelector('img');
     if (!pr || !cartao || !img) return;
-    let respMax = 0, atual = 0;
+    let respMax = 0, atual = 0, voltas = 0, medida = '', inteiro = false;
     const tira = () => { atual = 0; cartao.style.removeProperty('--q-pw'); };
     const ajusta = () => {
       const resp = cartao.querySelector<HTMLElement>('.q-resp');
       // tamanho natural: o dos dados (prova completa, atributos da imagem), que vale antes de ela chegar; senão, o da imagem
       const natW = Number(img.getAttribute('width')) || img.naturalWidth, natH = Number(img.getAttribute('height')) || img.naturalHeight;
-      if (innerWidth <= 700 || !natW || !natH || resp?.classList.contains('com-texto')) { tira(); return; }
+      if (innerWidth <= 700 || !natW || !natH || resp?.classList.contains('com-texto') || cartao.closest('.q-grade.em-texto')) { tira(); return; }
       const cs = getComputedStyle(cartao);
       // resposta ao lado do print (simulado no computador, forma 2): o print usa a altura toda e a largura da sua coluna
       const lado = cartao.classList.contains('q-lado-a-lado') && innerWidth >= 1101;
@@ -205,7 +211,8 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       // a altura da resposta depende da largura do print e vice-versa: usar a maior já vista nesta questão evita oscilar
       respMax = Math.max(respMax, resp ? resp.offsetHeight : 0);
       const pe = pr.querySelector<HTMLElement>('.q-print-pe');
-      const topo = pr.getBoundingClientRect().top + scrollY;
+      const rolado = !lado && cartao.closest('.q-fixa') ? cartao.scrollTop : 0;   // o cartão rolado por dentro não muda a conta
+      const topo = pr.getBoundingClientRect().top + scrollY + rolado;
       const baixo = (resp && !lado ? respMax + 14 : 0) + (pe ? pe.offsetHeight : 0) + (lado ? 24 : 8) + (pr.querySelector('.np-topo') ? 6 : 0);
       // largura "natural" na escala de letra comum (linha de ~25 px); com escala medida, o teto é 1,05x em vez de 1,3x
       const passo = img.complete && img.naturalWidth ? passoDasLinhas(img) : PASSO.get(img.src) ?? PASSO_DA_PROVA.get(pastaDe(img.src)) ?? 0, esc = passo > 0 ? Math.max(0.55, Math.min(1.9, 25 / passo)) : 1;
@@ -217,11 +224,20 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       if (fixa) for (let e = pr.nextElementSibling as HTMLElement | null; e; e = e.nextElementSibling as HTMLElement | null) depois += e.offsetHeight + (parseFloat(getComputedStyle(e).marginTop) || 0);
       const chao = fixa ? cartao.getBoundingClientRect().bottom + scrollY - depois - 6 : innerHeight;
       const cabe = (chao - topo - baixo) * ar, alvo = Math.min(col, (esc !== 1 ? 1.05 : 1.3) * nw);
-      // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela, mas
-      // nunca abaixo de 40% da escala de leitura (a letra continua do tamanho do texto do site) (letra ainda legível); só o que não cabe nem assim fica para rolar.
-      // letra sem medida confiável (22/12/2026): 50%, porque em 12 prints de letra miúda os 40% deixavam as linhas a 8 px
-      const piso = Math.min(alvo, (lado ? 0.3 : passo < 0 ? 0.5 : 0.4) * nw);
-      const pw = Math.max(320, Math.round(Math.min(alvo, Math.max(piso, cabe))));
+      // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela, até 40% da escala de
+      // leitura (50% quando a letra do print não dá para medir e pode ser miúda; 30% com a resposta ao lado, no simulado).
+      const piso = Math.max(320, Math.min(alvo, (lado ? 0.3 : passo < 0 ? 0.5 : 0.4) * nw));
+      // Se nem no menor tamanho a questão aparece inteira em cima da linha A–E (o pé do print e o "Ver em texto" podem ficar para rolar),
+      // encolher não adianta (30/12/2026): ela fica com a letra perto do tamanho do texto do site e rola, com A–E e "Confirmar" presos no
+      // pé. Antes ia ao mínimo, com letra de ~8 px, e rolava do mesmo jeito. Uma vez inteira, aceita uns pixels a menos: o pé do print
+      // quebra em duas linhas quando ele estreita, e a largura iria e voltaria
+      const fundo = (fixa ? cartao.getBoundingClientRect().bottom + scrollY : innerHeight) - (resp && !lado ? respMax : 0) - (pr.querySelector('.np-topo') ? 6 : 0);
+      const cabeQuestao = (fundo - topo + 3) * ar, tela = `${Math.round(col)}x${innerHeight}`;
+      if (tela !== medida) { medida = tela; voltas = 0; }
+      const serve = cabeQuestao >= piso * (inteiro ? 0.94 : 1);
+      if (inteiro && !serve) voltas++;
+      inteiro = serve && voltas < 2;
+      const pw = Math.round(inteiro ? Math.min(alvo, Math.max(piso, cabe)) : Math.max(piso, Math.min(col, 0.8 * nw)));
       if (pw >= col - 1) { tira(); return; }
       if (!atual || Math.abs(pw - atual) > 24) { atual = pw; cartao.style.setProperty('--q-pw', pw + 'px'); }   // sem tremer por poucos pixels
       // cartão que só rola por causa do respiro do topo (print já na largura mínima): fica sem o respiro
@@ -266,7 +282,7 @@ export function LinhaFonte({ q, noPe }: { q: Questao; noPe?: boolean }) {
  *  direita; o print em papel branco com o pé "Ampliar" e a linha da fonte (link do site oficial da banca).
  *  `fonteEmBaixo`: quem chama põe a linha da fonte embaixo das alternativas (questão com alternativas em texto); sem ele,
  *  a linha vai no pé do print ou logo abaixo do texto. `semFonte` (simulado): sem a linha embaixo do texto. */
-export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, semFonte, fonteEmBaixo }: { m?: MateriaId; q: Questao; numero?: string; print?: string | null; antes?: ReactNode; depois?: ReactNode; acao?: ReactNode; semFonte?: boolean; fonteEmBaixo?: boolean }) {
+export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, semFonte, fonteEmBaixo, semPergunta }: { m?: MateriaId; q: Questao; numero?: string; print?: string | null; antes?: ReactNode; depois?: ReactNode; acao?: ReactNode; semFonte?: boolean; fonteEmBaixo?: boolean; semPergunta?: boolean }) {
   const [lupa, setLupa] = useState(false);
   const [txt, setTxt] = useState(false);
   const src = print !== undefined ? print : m ? urlPrint(m, q.id) : null;
@@ -298,7 +314,7 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
       {avisoGabarito(q) && <p className="q-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>}
       {q.transcricao && !original ? (
         <>
-          <EnunciadoTexto q={q} />
+          <EnunciadoTexto q={q} semPergunta={semPergunta} />
           {linhaTexto}
           {src && <button className="q-ver-txt" onClick={() => setOriginal(true)}><Icone nome="arquivo" tam={15} /> Ver a questão original (print da prova)</button>}
         </>
@@ -335,12 +351,40 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
 /** Resposta dentro do cartão (sistema do protótipo): "Sua resposta" + as cinco letras numa linha e, embaixo, a linha de ações
  *  (dica, confirmar / próxima). Presa ao pé da tela enquanto o print rola. */
 export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
-  riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; children?: ReactNode }) {
+  riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; children?: ReactNode;
+  /** no painel do computador (questão em texto, antes de responder): as alternativas rolam e as ações ficam presas embaixo */ noPainel?: boolean;
+  /** em cima das alternativas, no painel: o aviso de questão já respondida e a pergunta */ antes?: ReactNode; /** entre as alternativas e as ações, sempre à vista: a dica */ depois?: ReactNode }) {
+  const lista = useRef<HTMLDivElement>(null);
+  // no painel, alternativas compridas ganham letra e respiro um pouco menores quando só assim cabem todas à vista; se nem assim couberem,
+  // ficam do tamanho normal e a lista rola. Com a dica aberta nada muda de tamanho
+  useLayoutEffect(() => {
+    const el = lista.current;
+    if (!p.noPainel || !el) return;
+    const passa = () => el.scrollHeight > el.clientHeight + 1;
+    // há alternativa embaixo da dobra: o pé da lista ganha uma sombra (.tem-mais)
+    const sinal = () => el.classList.toggle('tem-mais', el.scrollHeight - el.scrollTop - el.clientHeight > 6);
+    const mede = () => {
+      if (el.parentElement?.querySelector('.q-dica-aberta')) { sinal(); return; }
+      el.classList.remove('juntas');
+      if (passa()) { el.classList.add('juntas'); if (passa()) el.classList.remove('juntas'); }
+      sinal();
+    };
+    el.addEventListener('scroll', sinal, { passive: true });
+    mede();
+    document.fonts?.ready.then(mede);
+    if (typeof ResizeObserver === 'undefined') return () => el.removeEventListener('scroll', sinal);
+    const ro = new ResizeObserver(mede), mo = new MutationObserver(mede); // a pergunta entra e sai da lista
+    ro.observe(el);
+    mo.observe(el, { childList: true });
+    return () => { ro.disconnect(); mo.disconnect(); el.removeEventListener('scroll', sinal); };
+  }, [p.noPainel, p.q.id]);
   return (
-    <div className={'q-resp' + (p.mostrarTexto ? ' com-texto' : '')}>
-      <div className="q-bolhas">
+    <div className={'q-resp' + (p.mostrarTexto ? ' com-texto' : '') + (p.noPainel ? ' no-painel' : '')}>
+      <div className="q-bolhas" ref={lista}>
+        {p.antes}
         <Alternativas q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} />
       </div>
+      {p.depois && <div className="q-dica-aberta" role="status">{p.depois}</div>}
       {children && <div className="q-acoes">{children}</div>}
     </div>
   );
@@ -349,10 +393,10 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
 export type AbaPainel = 'res' | 'teo' | 'fon';
 
 /** Abas do painel da questão: Resolução · Teoria · Fonte. */
-export function AbasPainel({ aba, aoMudar, sem }: { aba: AbaPainel; aoMudar: (a: AbaPainel) => void; sem?: AbaPainel[] }) {
-  const l = ([['res', 'Resolução'], ['teo', 'Teoria'], ['fon', 'Fonte']] as [AbaPainel, string][]).filter(([k]) => !sem?.includes(k));
+export function AbasPainel({ aba, aoMudar, sem, responder }: { aba: AbaPainel; aoMudar: (a: AbaPainel) => void; sem?: AbaPainel[]; /** as alternativas estão no painel: a 1ª aba é "Responder" até a resposta */ responder?: boolean }) {
+  const l = ([['res', responder ? 'Responder' : 'Resolução'], ['teo', 'Teoria'], ['fon', 'Fonte']] as [AbaPainel, string][]).filter(([k]) => !sem?.includes(k));
   return (
-    <div className="q-abas" role="tablist" aria-label="Resolução, teoria e fonte">
+    <div className="q-abas" role="tablist" aria-label={responder ? 'Responder, teoria e fonte' : 'Resolução, teoria e fonte'}>
       {l.map(([k, t]) => (
         <button key={k} role="tab" aria-selected={aba === k} tabIndex={aba === k ? 0 : -1} onClick={() => aoMudar(k)}
           onKeyDown={(e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); e.stopPropagation(); const i = l.findIndex(([x]) => x === k); const n = l[(i + (e.key === 'ArrowRight' ? 1 : l.length - 1)) % l.length][0]; aoMudar(n); (e.currentTarget.parentElement?.querySelectorAll('button')[l.findIndex(([x]) => x === n)] as HTMLElement | undefined)?.focus(); }}>{t}</button>

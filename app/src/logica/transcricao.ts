@@ -73,3 +73,34 @@ export function blocosDoParagrafo(t: string): string[] {
   if (atual.length) out.push(atual.join('\n'));
   return out.filter((x) => x.trim());
 }
+
+/** Palavra de comando: quem lê precisa dela para responder ("assinale a INCORRETA", "which of the following…"). */
+const COMANDO = /\b(assinal\w+|marque|marcar|indique|aponte|identifique|escolha|responda|complet\w+|preench\w+|consider\w+|analise|julgue|associe|relacione|numere|incorret\w+|exceto|alternativas?|choose|mark|select|complete[sd]?|fill|statements?|incorrect|except|which|according to)\b/i;
+
+/**
+ * A pergunta da questão, quando ela é o último parágrafo do texto da prova (30/12/2026). Em texto comprido, no computador, ela aparece
+ * no painel, logo acima das alternativas, para o aluno não ter de rolar o texto até o fim para saber o que se pede. Nada é reescrito:
+ * o parágrafo só muda de lugar na tela.
+ * Na dúvida fica tudo no texto (nulo): quando o último parágrafo é a fonte, um item de lista (I, II, III…), "Dados:", um trecho citado ou
+ * uma frase fechada sem comando, quando é comprido demais, e quando o comando está num dos três parágrafos de cima ("Marque a alternativa
+ * INCORRETA" seguido da frase a completar): a pergunta nunca aparece pela metade.
+ */
+export function perguntaNoFim(tr: Transcricao | undefined): string | null {
+  if (!tr || tr.enun.length < 2) return null;
+  const u = tr.enun[tr.enun.length - 1], t = limpa(u.t).trim();
+  if (u.a !== 'e' || !t || t.length > 420) return null;
+  if (/^(?:[IVX]{1,5}(?:\s?[.)–—-]|\s+[A-ZÀ-Ú“"])|\d{1,2}\s?[.)–-]|[a-z]\)|\(\s*[VF]?\s*\)|[•–—-]\s)/.test(t)) return null; // item de uma lista
+  if (/^\(|https?:|dispon[ií]vel em|available (?:in|at|from)|acess(?:o|ado) em|adaptad[oa]/i.test(t) || /^(?:dados?|considere|use|adote|note e adote)\b[^?]*:?\s*$/i.test(t) && !COMANDO.test(t.replace(/^considere\b/i, ''))) return null; // fonte do texto e dados da conta
+  if (/^dados?\s*:/i.test(t)) return null;
+  // "Essa passagem inicia…" fala do parágrafo de cima: longe dele não se entende
+  if (/^(?:(?:sobre|com base|a partir|a respeito|segundo|conforme|quanto a|em rela[cç][aã]o a|de acordo com|considerando|ao ler|ap[oó]s ler|por meio)\s+)?(?:[nd]?ess[ea]s?|[nd]?est[ea]s?|[nd]iss?t?o|isso|isto)\s+(?:segmento|trecho|passagem|fala|fragmento|excerto|frase|per[ií]odo|ora[cç][aã]o|versos?|estrofe|par[aá]grafo|cita[cç][aã]o|afirma[cç][aã]o|declara[cç][aã]o|enunciado|coment[aá]rio)/i.test(t)) return null;
+  const aberta = !/[.!”"’»]\s*$/.test(t) || /(?:\.{3}|…)[”"’»]?\s*$/.test(t);                        // frase a completar, ou que termina em ":" ou "?"
+  if (!aberta && !COMANDO.test(t) && !/\b(?:qual|quais|correta?s?|verdadeir[ao]s?|fals[ao]s?)\b/i.test(t)) return null;
+  // a abertura "Leia o texto para responder às questões 1 a 5" não é comando desta questão
+  const antes = tr.enun.slice(0, -1).slice(-3).map((p) => limpa(p.t)).filter((x) => !/^\s*(?:leia|observe|read|considere|analise)\b.{0,80}\b(?:quest|question)/i.test(x));
+  const comandoAntes = (x: string) => /\b(?:assinale|marque|indique|aponte|escolha|responda|complete|preencha|julgue|associe|numere|incorret\w+|exceto|alternativa|choose|mark the|select|fill in|incorrect)\b/i.test(x);
+  if (antes.some(comandoAntes)) return null;
+  // "Mark the only correct alternative." sozinho não diz nada: se a pergunta de verdade é o parágrafo de cima, os dois ficam no texto
+  const curto = t.length < 75 && /^(?:assinale|marque|indique|escolha|mark|choose|select)\b/i.test(t);
+  return curto && /(?:\?|:)\s*$|\b(?:which|what|qual|quais)\b/i.test(antes[antes.length - 1] || '') ? null : u.t;
+}
