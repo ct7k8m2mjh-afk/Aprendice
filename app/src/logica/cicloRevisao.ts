@@ -13,7 +13,7 @@
  */
 import type { Questao } from '../dados/tipos';
 import type { Slide, TemaRevisao } from '../dados/revisao';
-import type { AndamentoRevisao, EstadoMateria, Lembrou, RespRevisao, RevisaoConteudo, SessaoRevisao } from '../estado/tipos';
+import type { AndamentoRevisao, EstadoMateria, RespRevisao, RevisaoConteudo, SessaoRevisao } from '../estado/tipos';
 import { nivelDe, NIVEIS, type Nivel } from './nivel';
 import { ultimaResposta } from './respostas';
 import { emNDias, intervalo, SEM_AGENDA, type Agenda } from './revisao';
@@ -149,7 +149,7 @@ export function linhasFixe(s: Slide | null | undefined): string[] {
   return (s?.texto || '').split('\n').map((x) => x.trim()).filter(Boolean);
 }
 
-const SEM_ACENTO = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '');
+export const SEM_ACENTO = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '');
 /** palavras e símbolos que contam na conferência (sem acento, sem pontuação, sem palavras de ligação) */
 export function termos(x: string): string[] {
   const t = SEM_ACENTO(x.toLowerCase())
@@ -160,25 +160,6 @@ export function termos(x: string): string[] {
     .replace(/−/g, '-');
   return t.split(/\s+/).filter((w) => w && !FUNCAO.has(w) && w.length > 0);
 }
-
-/** Confere o que o aluno escreveu na lacuna: proporção dos termos da resposta que aparecem no que ele escreveu.
- *  É sugestão: quem decide é o aluno (botões Lembrei / Quase / Não lembrei). */
-export function confereLacuna(falta: string, escrito: string, pista = ''): Lembrou {
-  // "busca, não posse": quem escreve "busca" lembrou; o contraste do fim não conta contra ele
-  const certo = falta.replace(/,\s+não\s[^,;:.]*\.?$/, ''), alvo = [...new Set(termos(certo).map(singular))];
-  if (!alvo.length || !escrito.trim()) return 'e';
-  const tem = new Set(termos(escrito).map(singular));
-  const p = alvo.filter((w) => tem.has(w)).length / alvo.length;
-  // o "não" muda tudo: "é formado por células" não lembra "não é formado por células". Vale a primeira afirmação
-  // ("vem de outra, não do nada" não nega nada), e o "não" que já está na pista pode ser repetido
-  const contrario = nega(primeira(certo)) ? !nega(escrito) : nega(primeira(escrito)) && !nega(falta) && !nega(pista);
-  return p >= 0.6 && !contrario ? 'a' : p >= 0.3 ? 'q' : 'e';
-}
-/** singular e plural são a mesma palavra: células e célula, reações e reação, vegetais e vegetal, íons e íon, flores e flor */
-const singular = (w: string) => (w.length < 4 ? w : w.length > 4 && /(?:[oa]es|[ae]is)$/.test(w) ? w.replace(/[oa]es$/, 'ao').replace(/([ae])is$/, '$1l')
-  : w.replace(/([rz])es?$/, '$1').replace(/(?:ns?|m)$/, 'n').replace(/s$/, ''));
-const nega = (x: string) => termos(x).some((w) => /^(?:nao|sem|nem|nunca|jamais|nenhuma?)$/.test(w));
-const primeira = (x: string) => x.split(/[;:,.]/).find((c) => c.trim()) ?? '';
 
 /* ============================================================ resultado e volta */
 
