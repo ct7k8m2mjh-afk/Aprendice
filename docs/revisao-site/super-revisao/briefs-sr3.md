@@ -51,6 +51,7 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   subjuntivo "transforma o fato em hipótese" (com "embora" fala de fato); "provavelmente" do texto dado como certo;
   "desde que + indicativo = tempo" (também é causa); "para/por + infinitivo = finalidade/causa" como regra (vale o sentido da frase); "que integrante troca por isso" (quem troca é a oração
   inteira); "aonde = verbo de movimento" (decide a preposição "a" que o verbo pede: ir, chegar; jogar não); descarte "pediria/viria com tal conectivo".
+- **Frases para o aluno (31/12):** nunca "o print" (diga "a imagem da prova"); tradução de conectivo ou verbo com "quer dizer “…”", nunca "“X” é já que"; se o comando ou as alternativas usam "conotativo", "denotativo", "polissemia" ou outro termo técnico, os passos ligam o termo à palavra comum (figurado, ao pé da letra) antes do último passo.
 - **Sentido das palavras (P05), erros já vistos (31/12):** sentido figurado "fora do dicionário" (muitos estão no dicionário: é o sentido que se afasta do
   literal, por semelhança); "X é o contrário de Y" sem ser (hesitação é dúvida, não o contrário de êxito); "nem tudo" dito como contradição de "tudo";
   palavra tratada como sinônimo de dicionário quando a equivalência vem só do trecho (diga "aqui"); "eventualmente" explicado pelo inglês.
