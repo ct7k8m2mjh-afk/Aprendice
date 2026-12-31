@@ -418,3 +418,9 @@ seguidas quase se encostando (Pf2a416ee, Pc6b5295b); valor quebrado entre linhas
 5 questões desta matéria com letra discutível foram resolvidas às cegas, só pela imagem, por professores que não viram a letra oficial
 (dois em todas as que o primeiro errou ou achou duvidosas). Ficam 0. Anuladas 5: `P4a7315ba`, `Pe5e60c08`, `P3096b9d8`, `Pdb5c0ef7`, `P712b3cc3` (`E109d981` no banco). Motivo de cada uma em `app/conteudo-fonte/anuladas-aprendice.json`;
 vale sobre qualquer nota anterior deste arquivo que mandasse manter a oficial.
+
+## Prints sem a figura ou o texto (coordenação, 31/12/2026)
+
+Consertadas: `Pd0eeda35` (UFSM 2023 q56, com a tabela e o dado da questão anterior no alto) e `P6a37d19` (Unesp 2021 q57, com o texto comum às
+questões 56 e 57). Fora do ar até o print ser refeito com o caderno: `d6e49c70`, `b4a718ae` (Fatec 2017 q4 e q30), `ddea88c2` e `bb65cd86`
+(Fatec 2018/2 q30 e q31).

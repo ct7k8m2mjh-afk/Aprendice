@@ -280,3 +280,8 @@ Preconceito do personagem dito como fato (Pf23d181b, `erradas.A`, corrigida): bu
 7 questões desta matéria com letra discutível foram resolvidas às cegas, só pela imagem, por professores que não viram a letra oficial
 (dois em todas as que o primeiro errou ou achou duvidosas). Ficam 5. Anuladas 2: `P9efb2f59`, `P9e46b252`. Fora do ar até o print ser refeito: `P035e3f0`. Motivo de cada uma em `app/conteudo-fonte/anuladas-aprendice.json`;
 vale sobre qualquer nota anterior deste arquivo que mandasse manter a oficial.
+
+## Prints sem o texto (coordenação, 31/12/2026)
+
+`P996fe42` (Fatec 2017 q53) aparece agora escrita, com o poema de Camilo Pessanha que faltava no print. `P7ee3116` (Fatec 2019 q54) saiu do ar até
+o print ser refeito com o caderno: falta o excerto com que as alternativas são comparadas.

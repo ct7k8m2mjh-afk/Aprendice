@@ -447,8 +447,11 @@ A busca na web devolve as tabelas do IME embaralhadas e sugere uma questão anul
 - Dica (`pista`) nunca cita a letra certa nem um traço que só ela tem ("a que diz todos"). O `checa.py` já avisa quando é letra (`dica-letra`).
 
 **Varredura de 31/12/2026, segunda parte (coordenação das super revisões).** Para a próxima publicação da coordenação geral, já no ramo do site:
-- Conteúdo: cerca de 280 questões com texto corrigido, 48 fora do ar (47 anuladas pelo critério de 30/12 e uma à espera de print novo), quatro prints
-  consertados e dez descrições de figura. Registro em `docs/revisao-site/super-revisao/VARREDURAS.md`.
+- Conteúdo: cerca de 280 questões com texto corrigido, 53 fora do ar (47 anuladas pelo critério de 30/12 e seis à espera de print novo), seis
+  prints consertados, uma questão que passa a aparecer escrita (`P996fe42`) e dez descrições de figura. Registro em `docs/revisao-site/super-revisao/VARREDURAS.md`.
 - Código: siglas como COP30 e H1N1 deixam de ser lidas como fórmula (`app/src/logica/notacao.ts`), e o `converte.py` aceita na lista de anuladas a
-  questão antiga que não tem a prova completa no site. Os dois têm teste.
+  questão antiga que não tem a prova completa no site. O print refeito de questão antiga entra por `app/conteudo-fonte/prints-corrigidos/<m>/<id>.webp`
+  (`app-atual/` não muda), e `correcoes-enun/` aceita `transcricao`. Todos têm teste.
+- Achado para o código, sem pressa: 224 prints antigos do protótipo (152 de Português) não têm linha em `numero-print.json`, então o número da
+  questão ainda aparece neles fora do simulado, no meio da imagem, depois do texto de apoio.
 - História (2.497) e Filosofia e Sociologia (1.470) terminaram. Falta só Português, com a SR-3 trabalhando.
