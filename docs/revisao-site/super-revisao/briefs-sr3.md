@@ -42,7 +42,8 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   "termo da mesma oração não é retomado"; "essa/esta" como erro absoluto (é regra tradicional); "a função emotiva exige 1ª pessoa"; "intromissão do
   narrador exige 1ª pessoa"; "a" antes de substantivo "é artigo" (em "a pé" é preposição);
   "possessivo de 3ª pessoa é sempre anafórico" ("sua" pode ser "de você"); "o termo retomado vem sempre antes"; coesão referencial que "só retoma" (também antecipa);
-  "disso/nesse/dele é pronome" (é preposição + pronome); "aspas = discurso direto"; "definido marca o já conhecido"; "volte até o último sujeito escrito"; texto que diz "associado a" virar "causa"; em "faz-se justiça", "justiça" é sujeito, não objeto. `conta` do último passo nunca vazia.
+  "disso/nesse/dele é pronome" (é preposição + pronome); "aspas = discurso direto"; "definido marca o já conhecido"; "volte até o último sujeito escrito"; "que" relativo retoma "o nome imediatamente anterior" (nem sempre: prove pelo sentido);
+  "o" antes de verbo "é pronome" ("o zombarem" é artigo); "'o' só retoma masculino singular" (também retoma uma ideia inteira); teste "troque por o qual" só vale com o mesmo sentido; texto que diz "associado a" virar "causa"; em "faz-se justiça", "justiça" é sujeito, não objeto. `conta` do último passo nunca vazia.
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
 - Confira por programa, antes de gravar: nenhuma letra antes do último passo; "É a X." com a letra do gabarito; citações literais.
