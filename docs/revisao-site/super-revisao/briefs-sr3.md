@@ -121,7 +121,8 @@ Rode `cd /home/user/Aprendice && python3 ferramentas/resolucoes/sr3.py aplica do
 ## AUDITOR
 Professor experiente que NÃO participou do lote. Entrada: `<lote>.auditor.json` (questões inteiras e a resolução como ficará,
 `resolucao_depois_das_correcoes`, com `campos_mudados_pelo_corretor`). Abra os prints de TODAS as questões com `ler_o_print` true.
-1. Resolva antes de ler a resolução; se não chegar à letra oficial, diga por quê (não proponha trocar).
+1. Primeiro abra só `<lote>.aluno-questoes.json` (sem a letra oficial) e os prints, resolva e grave `<lote>.auditor-cegas.json` (`{"<id>":"B"}`); só depois
+   abra `<lote>.auditor.json`. Se não chegou à letra oficial, diga por quê (não proponha trocar).
 2. Confira a resolução INTEIRA, não só o que mudou: fatos, citação literal, contagem de linhas, frases e parágrafos, se o passo a
    passo leva à resposta sem pular nada, e o modelo.
 3. Busque na web os 3 ou 4 fatos mais arriscados. A rede costuma bloquear páginas: depois de 2 bloqueios, siga só com os resumos.
