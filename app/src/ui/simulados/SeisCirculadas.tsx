@@ -3,7 +3,7 @@ import type { MateriaCarregada } from '../../dados/conteudo';
 import type { ProvaCompleta } from '../../dados/provasCompletas';
 import type { Estado, SimuladoAndamento, SimuladoFeito } from '../../estado/tipos';
 import { atualiza } from '../../estado/loja';
-import { ehRodadaDireta, filaDeRefazer, POR_VEZ, proximaRodada, refeitasDe, rodadasDe, type Refeita } from '../../logica/refazer';
+import { ehRodadaDireta, filaDeRefazer, POR_VEZ, proximaRodada, refeitasDe, respostasDaRodada, rodadasDe, type Refeita } from '../../logica/refazer';
 import { planoRefazer, REFAZER } from '../../logica/simulados';
 import { abreSimulado, andamentoDaProva } from '../../logica/simuladosAndamento';
 import { Icone } from '../Icone';
@@ -13,8 +13,10 @@ export interface Rodada {
   ids: string[];
   /** a caneta circula as questões da rodada (há mais de seis para refazer) */
   circula: boolean;
-  /** já existe uma rodada começada e não terminada: o botão continua dela */
+  /** já existe uma rodada começada e não terminada: o botão continua dela, e `ids` são as que faltam responder nela */
   comecada: boolean;
+  /** a rodada ficou pela metade: já tem resposta, e ainda falta alguma */
+  metade: boolean;
   refeitas: Map<string, Refeita>;
   /** as questões da última rodada entregue, na ordem da prova, e se a caneta as tinha circulado; quantas rodadas já houve */
   ultima: string[];
@@ -33,6 +35,7 @@ export function useRodada(e: Estado, f: SimuladoFeito | undefined, prova: ProvaC
     const rodadas = rodadasDe(f.ts, simuladosFeitos), refeitas = refeitasDe(rodadas);
     const naProva = new Map((prova?.questoes || []).map((q) => [q.id, q]));
     const doItem = new Map(f.itens.map((x) => [x.id, x]));
+    const gab = (id: string) => { const x = doItem.get(id); return x?.p ? naProva.get(id)?.gab : todas.find((mc) => mc.id === x?.m)?.porId.get(id)?.gab; };
     const peso = (id: string) => {
       const x = doItem.get(id)!;
       if (x.p) { const q = naProva.get(id); return q?.gab ? { nivel: q.nivel || 99, trib: q.tri?.b, semResolucao: !q.res } : undefined; }
@@ -46,10 +49,14 @@ export function useRodada(e: Estado, f: SimuladoFeito | undefined, prova: ProvaC
       semProva: !!daProva && !prova,
     };
     const agora = proximaRodada(f.itens, filaDeRefazer(f.itens, refeitas, base.semProva ? () => ({ nivel: 99 }) : peso));
-    if (base.semProva) return { ...base, ...agora, circula: false, comecada: false };
+    if (base.semProva) return { ...base, ...agora, circula: false, comecada: false, metade: false };
     const aberta = andamentoDaProva({ simulado, simuladosPendentes }, f.sid.split(REFAZER)[0] + REFAZER + f.ts);
-    if (aberta) return { ...base, ids: aberta.itens.map((x) => x.id), circula: ehRodadaDireta(aberta) && agora.circula, comecada: true };
-    return { ...base, ...agora, comecada: false };
+    if (aberta) {
+      const dadas: Map<string, Refeita> = ehRodadaDireta(aberta) ? respostasDaRodada(aberta, gab) : new Map(), ids = aberta.itens.map((x) => x.id), faltam = ids.filter((id) => !dadas.has(id));
+      const metade = dadas.size > 0 && faltam.length > 0;
+      return { ...base, refeitas: new Map([...refeitas, ...dadas]), ids: metade ? faltam : ids, circula: ehRodadaDireta(aberta) && agora.circula, comecada: true, metade };
+    }
+    return { ...base, ...agora, comecada: false, metade: false };
   }, [f, prova, todas, simuladosFeitos, simulado, simuladosPendentes]);
 }
 
