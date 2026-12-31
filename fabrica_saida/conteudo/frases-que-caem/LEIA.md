@@ -1,0 +1,33 @@
+# Frases que caem: o que o slide manda completar de memória é o que a prova cobra? (31/12/2026)
+
+Critério e palavras do dono em `CRITERIO.md`. Medidor: `ferramentas/revisao/frases_que_caem.py`. Trava: `app/src/testes/frasesQueCaem.test.ts`.
+
+## Biologia, lida frase por frase (191 frases, 27 conteúdos, todas as questões de cada um)
+| | cai | cai de outro jeito | não cai |
+|---|---|---|---|
+| antes | 121 | 45 | 25 |
+
+63 frases trocadas, cada uma com questão real que a justifica; 7 ficaram, porque o slide inteiro trata do que não cai no conteúdo:
+B01.6#2, B02.4#3, B04.1#5, B04.2#4, B04.5#3, B09.1#2 e B11.3#2. Tudo em `bio.json` e, para o site, em `docs/revisao/bio/justificativas.json`.
+
+## As outras matérias (só a medida)
+Química, Matemática e Português não têm slides, e por isso nenhuma frase pedida.
+
+| matéria | frases | programa: cai | outro jeito | não cai | lidas às cegas: cai | outro jeito | não cai |
+|---|---|---|---|---|---|---|---|
+| Física | 383 | 292 | 68 | 23 | 11 | 4 | 1 |
+| Filosofia e Sociologia | 606 | 170 | 256 | 180 | 11 | 3 | 2 |
+| Geografia | 410 | 220 | 153 | 37 | 11 | 2 | 3 |
+| História | 408 | 161 | 189 | 58 | 8 | 4 | 4 |
+| Inglês | 186 | 71 | 69 | 46 | 2 | 7 | 7 |
+
+**Quanto vale o programa.** Ele compara palavras. Os limites saíram de 231 frases lidas; nas 40 da amostra B, que não entraram no ajuste,
+ele diz o mesmo que o leitor sobre cair ou não em 29, e acerta o grupo exato em 24. Serve para saber por onde começar, não para trocar
+frase sem ler. Em Filosofia e Sociologia ele é severo demais (o leitor achou que 11 de 16 caem). Nas 80 lidas, 43 caem, 20 caem de outro jeito
+e 17 não caem. São 16 por matéria: dá a ordem de grandeza, não o número exato.
+Os leitores das amostras viram o que cada questão mede e a alternativa certa, não as erradas, e até 60 questões por conteúdo.
+
+`medida.json` é a do programa depois da troca (Biologia era 129 / 48 / 14 e passou a 165 / 21 / 5).
+
+## Achado ao lado, não mexido
+Em 346 das 1.167 frases de conceito, pelo menos 60% das palavras da lacuna já estão no texto do próprio slide, que fica à vista em cima dela.
