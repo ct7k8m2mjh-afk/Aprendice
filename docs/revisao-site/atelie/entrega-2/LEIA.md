@@ -11,7 +11,7 @@ slides da revisão. Contagens por programa no conteúdo montado; "antes" é o ra
 | Fonte do slide cortada dentro do parêntese | 205 de 3.308 slides | 0 |
 | Nome do livro na frente de fonte que não é dele | 55 slides | 0 |
 | Fonte à vista cortada com reticências | 266 | 36 (só quando a primeira, sozinha, não cabe) |
-| Rótulo da imagem errado | 5 fotos como "Pintura"; 33 pinturas, desenhos e iluminuras como "Foto" ou "Mapa" | certo nas 203; na dúvida, "Imagem" |
+| Rótulo da imagem errado | 39 de 203: 5 fotos saíam como "Pintura"; 31 pinturas, desenhos, iluminuras e retratos, como "Foto"; 3 imagens, como "Mapa" | pelo que a descrição diz que a imagem é; na dúvida, "Imagem" |
 | Etiqueta "Gráfico" sem gráfico na tela | 268 slides (todas as matérias) | 0 |
 | Nome da matéria quebrado em coluna na barra da questão | 8 temas em 1280, 1 em 1366 | 0 |
 

@@ -41,7 +41,7 @@ export function FotoSlide({ m, v, anima = true }: { m: MateriaId; v: VisualSlide
 
 /**
  * "Foto", "Pintura", "Gravura", "Mapa"... pelo que a descrição diz que a imagem É: só o começo dela conta. Uma foto de gente com pintura corporal
- * é foto, e um retrato pintado não é (31/12/2026: 5 fotos saíam como "Pintura", e 33 pinturas, desenhos e iluminuras, como "Foto"). Na dúvida, "Imagem".
+ * é foto, e um retrato pintado não é (31/12/2026: 5 fotos saíam como "Pintura", e 31 pinturas, desenhos, iluminuras e retratos, como "Foto"). Na dúvida, "Imagem".
  */
 export function rotuloImagem(v: VisualSlide): string {
   const ini = [v.alt, v.descricao].map((x) => (x || '').toLowerCase().trim().replace(/^primeiro, /, '').split(/[.;:]|, (?:de|por|em|que) | em que /)[0]);
