@@ -251,6 +251,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import { SlideRevisao } from '../ui/revisao/SlideRevisao';
 import { avisoDe, rotuloImagem } from '../ui/revisao/FotoSlide';
+import { FonteSlide } from '../ui/revisao/FonteSlide';
 import { slideDaQuestao } from '../logica/cicloRevisao';
 
 describe('auditoria rodada 1 da revisão em slides', () => {
@@ -286,6 +287,13 @@ describe('auditoria rodada 1 da revisão em slides', () => {
     for (const { t } of TEMAS) for (const [sub, l] of Object.entries(t.slides)) for (const s of l) for (const p of partesFonte(s.fonte || '')) {
       expect(p.split('(').length, `${sub}: ${p}`).toBe(p.split(')').length);
       if (t.obra && !chave.test(p)) expect(fonteLegivel(p, t.obra), sub).not.toContain(t.obra);
+    }
+  });
+  it('fonte à vista: nunca com parêntese aberto; quando não cabem todas, as inteiras, e o resto em "Fonte completa"', () => {
+    for (const { t } of TEMAS) for (const [sub, l] of Object.entries(t.slides)) for (const s of l) if (s.fonte) {
+      const vista = /<p>(.*?)<\/p>/.exec(renderToStaticMarkup(createElement(FonteSlide, { fonte: s.fonte, obra: t.obra })))![1].replace(/<[^>]+>/g, '');
+      expect(vista.split('(').length, `${sub}: ${vista}`).toBe(vista.split(')').length);
+      expect(vista.length, sub).toBeLessThan(150);
     }
   });
   it('rótulo da imagem: o que ela é, não o que aparece nela', () => {
