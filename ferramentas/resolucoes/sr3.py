@@ -220,7 +220,7 @@ def caminho(alvo, campo):
     return cur, (int(partes[-1]) if isinstance(cur, list) else partes[-1])
 
 
-_ALT = re.compile(r'(^|[.!?:;] |\()A ([A-E])(?=[ ,.:;)])')
+_ALT = re.compile(r'(^|[.!?:;] |\()A ([A-E])(?=[ ,.:;)])(?!\. \w)')  # 'A D. Alba' e 'A E. coli' não são letra
 
 
 def _sem_nbsp(o):
