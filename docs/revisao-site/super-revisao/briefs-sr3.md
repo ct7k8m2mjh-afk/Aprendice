@@ -46,6 +46,8 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   "o" antes de verbo "é pronome" ("o zombarem" é artigo); "'o' só retoma masculino singular" (também retoma uma ideia inteira); teste "troque por o qual" só vale com o mesmo sentido; texto que diz "associado a" virar "causa"; em "faz-se justiça", "justiça" é sujeito, não objeto. `conta` do último passo nunca vazia.
 - **Conjunções, erros já vistos (31/12):** trocar "apesar de" por "embora" sem mudar o verbo; trocar "mas" por "e" como prova ("e" também pode opor); consequência
   "tem de ser efeito acabado"; comparação "exige" tão... quanto (também se faz com "como"); exemplo "pede" "por exemplo" e causa "pede" "porque" ("como" faz os dois);
+  "se colado ao verbo é pronome" ("se despertamos" é conjunção); "como no início da frase é causa"; "depois de imperativo é explicativo"; "concessão pede embora/mesmo que +
+  subjuntivo" (também "mesmo cansado", "apesar de"); "a fim de" no lugar de "para" depois de substantivo ("razão para") ou pedido pelo verbo ("contribui para");
   subjuntivo "transforma o fato em hipótese" (com "embora" fala de fato); "provavelmente" do texto dado como certo.
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
