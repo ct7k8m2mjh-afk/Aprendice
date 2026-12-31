@@ -23,10 +23,10 @@ describe('degrau da escada: o conceito só depois de responder', () => {
 
 describe('Revisão > Marcadas: a mesma regra do degrau (revisão 20/11, dados 4)', () => {
   it('marcada sem responder não mostra o conceito', () => {
-    expect(conceitoMarcada({ conceito: 'Só II e IV estão corretas: depois da fase S' }, false)).toBe('');
+    expect(conceitoMarcada({ escola: 'ENEM', ano: '2023', n: '', conceito: 'Só II e IV estão corretas: depois da fase S' }, false)).toBe('');
   });
   it('respondida mostra o conceito, cortado em 80 letras', () => {
     const c = 'x'.repeat(100);
-    expect(conceitoMarcada({ conceito: c }, true)).toBe('x'.repeat(80));
+    expect(conceitoMarcada({ escola: 'ENEM', ano: '2023', n: '', conceito: c }, true)).toBe('x'.repeat(80));
   });
 });

@@ -27,7 +27,7 @@ describe('lista de anuladas pelo Aprendice', () => {
   it('traz as 12 questões decididas pelo dono, cada uma com motivo e decisão', () => {
     for (const id of DECIDIDAS) expect(LISTA[id], id).toBeDefined();
     for (const [id, v] of Object.entries(LISTA)) {
-      expect(id).toMatch(/^P[0-9a-f]{8}$/);
+      expect(id).toMatch(/^P?[0-9a-f]{7,8}$/); // sem o P ou com 7: questão antiga do banco (protótipo) sem a prova completa no site
       expect(v.motivo.length, id).toBeGreaterThan(20);
       // a decisão cita o dono ou a regra que ele deu em 30/12/2026 ("Voce sabe quando se deve anular, nao me pergunte"), escrita no LEIA.md da coordenação
       expect(v.decisao, id).toMatch(/dono|docs\/coordenacao\/LEIA\.md/);
@@ -86,7 +86,10 @@ describe.skipIf(!montado)('questões anuladas pelo Aprendice (fora do site)', ()
       expect(pub.fora?.anuladas_aprendice).toEqual(anul.map((q) => q.n).sort((a, b) => a - b));
       expect(planoDaProva(pub).itens.some((x) => LISTA[x.id])).toBe(false);
     }
-    expect([...vistas].sort()).toEqual(Object.keys(LISTA).sort());
+    // questão antiga do banco (protótipo) sem a prova completa no site: não há simulado dela; o teste do banco, acima, garante que saiu do ar
+    const antigas = new Set((['bio', 'qui', 'mat', 'por'] as const).flatMap((m) =>
+      ler<{ banco: { id: string }[] }>(join(APP, '..', 'app-atual', m, 'dados.json')).banco.map((q) => q.id)));
+    expect([...vistas].sort()).toEqual(Object.keys(LISTA).filter((id) => vistas.has(id) || !antigas.has(id)).sort());
   });
 
   it('URCA 2025.1: anuladas da banca, do Aprendice e indisponíveis ficam fora, e as 120 da prova estão todas contadas', () => {

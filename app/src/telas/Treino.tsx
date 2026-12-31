@@ -4,7 +4,7 @@ import { EH_PREVIA, urlPrint, useMateria, useQuestaoComTexto, useResolucoes, typ
 import { materia as infoMateria } from '../dados/materias';
 import { atualiza, pegaEstado, useEstado } from '../estado/loja';
 import { feitaHoje, flashVencido } from '../logica/revisao';
-import { RODADA, composicaoRodada, semItensQueSairam } from '../logica/rodadaTreino';
+import { RODADA, composicaoRodada, semItensQueSairam, semPares } from '../logica/rodadaTreino';
 import { Carregando, cap, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, questaoEmTexto, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
@@ -14,7 +14,7 @@ import { CompletarView, FlashcardView, type Nota } from '../ui/Cartoes';
 import { registraTentativa } from './Questao';
 import { esqueceRespostas, marcaRespondida, respostaDaVisita } from '../logica/historico';
 import { notaFlash } from '../estado/notaFlash';
-import type { Letra, MateriaId, Questao } from '../dados/tipos';
+import type { Completar, Flashcard, Letra, MateriaId, Questao } from '../dados/tipos';
 import { estadoMateriaVazio, type SessaoTreino } from '../estado/tipos';
 import { FiltroRegiaoChips, regiaoDoEstado, useRegiao } from '../ui/FiltroRegiao';
 import { CabMateria, CapaTreinoGeral} from './Materia';
@@ -36,8 +36,10 @@ export function montaTreino(mc: MateriaCarregada): SessaoTreino {
   const vence = (id: string) => !!est?.flash[id]?.hist?.length && flashVencido(est.flash[id]);
   const antes = <T extends { id: string }>(l: T[]) => [...embaralha(l.filter((c) => vence(c.id))), ...embaralha(l.filter((c) => !vence(c.id)))];
   const comImg = antes(mc.conteudo.flashImg.filter((c) => gosto(c.id) && !EH_PREVIA)).slice(0, 2);
-  const fs = [...comImg, ...antes(mc.conteudo.flash.filter((c) => gosto(c.id)))].slice(0, RODADA.f);
-  const cz = antes(mc.conteudo.essencial.completar.filter((c) => gosto(c.id) && c.frase.split('___').length === 2)).slice(0, RODADA.c);
+  // nenhum item entrega a resposta de outro da mesma rodada (31/12/2026: "Maiêutica" saía no cartão e, logo depois, na frase)
+  const doCartao = (c: Flashcard) => ({ texto: c.frente, resp: c.verso }), daFrase = (c: Completar) => ({ texto: c.frase, resp: c.resp });
+  const fs = semPares([...comImg, ...antes(mc.conteudo.flash.filter((c) => gosto(c.id)))], RODADA.f, doCartao);
+  const cz = semPares(antes(mc.conteudo.essencial.completar.filter((c) => gosto(c.id) && c.frase.split('___').length === 2)), RODADA.c, daFrase, fs.map(doCartao));
   const nq = composicaoRodada(abc.length, fs.length, cz.length).q;
   const qs = [...embaralha(abc.filter((id) => !feitaHoje(est?.q[id]))), ...embaralha(abc.filter((id) => feitaHoje(est?.q[id])))].slice(0, nq);
   const it: SessaoTreino['it'] = [];
@@ -47,7 +49,8 @@ export function montaTreino(mc: MateriaCarregada): SessaoTreino {
 }
 
 /** Uma questão real dentro de um treino (o da matéria e o de todas as matérias, comando 32): responder, confirmar e a
- *  correção em 4 blocos. A resposta conta na matéria da questão; ctx diz de onde veio ('treino' ou 'misto'). */
+ *  correção em 4 blocos. A resposta conta na matéria da questão; ctx diz de onde veio ('treino' ou 'misto').
+ *  Quem chama põe `key` com a sessão e a questão: cada uma nasce em branco (sem a key, a certa da nova piscava em verde). */
 export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }: { mc: MateriaCarregada; q: Questao; aoTerminar: (ok: boolean) => void; ctx?: string; sessao?: number }) {
   const m = mc.id;
   // questão de prova só de texto: a transcrição chega à parte (como na tela da questão); enquanto isso, o print
@@ -64,12 +67,6 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }:
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
   const crono = useCronometro(!revelado, q.id);
   const reveladoEm = useRef(0);
-  const primeira = useRef(true);
-  useEffect(() => {
-    if (primeira.current) { primeira.current = false; return; }
-    const d = dada();
-    setEscolha(d || null); setRevelado(!!d); setRiscadas(new Set()); setAba('res');
-  }, [q.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const termina = () => { esqueceRespostas([chave]); aoTerminar(escolha === q.gab); };
   const confirma = () => {
     if (!escolha || revelado) return;
@@ -124,7 +121,7 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }:
           {aba === 'teo' && (
             <div className="q-teoria">
               <p className="q-teo-rot"><i className="ponto-sub" aria-hidden /><span>Teoria desta questão{revelado && <> · <b>{cap(sub?.nome || mod?.nome || '')}</b></>}</span></p>
-              {cartoes.length ? cartoes.map((c, i) => <CartaoTeoriaView key={i} c={c} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
+              {cartoes.length ? cartoes.map((c, i) => <CartaoTeoriaView key={i} c={c} q={revelado ? undefined : q} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
             </div>
           )}
           {aba === 'fon' && <FonteQuestao q={q} />}
@@ -228,7 +225,7 @@ export function Treino() {
       </div>
       {ses.i === 0 && <div className="q-regiao"><FiltroRegiaoChips compacto aoMudar={recomecar} /></div>}
       <div className="q-corpo">
-        {it.k === 'q' && mc.porId.get(it.id) && <QuestaoInline mc={mc} q={mc.porId.get(it.id)!} sessao={ses.t0} aoTerminar={(ok) => avanca(it.id, ok ? 'a' : 'e')} />}
+        {it.k === 'q' && mc.porId.get(it.id) && <QuestaoInline key={`${ses.t0}:${it.id}`} mc={mc} q={mc.porId.get(it.id)!} sessao={ses.t0} aoTerminar={(ok) => avanca(it.id, ok ? 'a' : 'e')} />}
         {/* sem a pilha dos próximos: no treino geral o item seguinte pode ser questão ou frase, não cartão */}
         {it.k === 'f' && (() => { const c = todos.find((x) => x.id === it.id); return c ? <FlashcardView m={m} c={c} todos={todos} dic={mc.conteudo.dic} rotuloProximo="Continuar" aoNotar={(n, o) => { notaFlash(m, c.id, n, o); avanca(c.id, n); }} /> : null; })()}
         {it.k === 'c' && (() => { const c = mc.conteudo.essencial.completar.find((x) => x.id === it.id); return c ? <CompletarView m={m} c={c} aoNotar={(n, o) => { notaFlash(m, c.id, n, o); avanca(c.id, n); }} /> : null; })()}

@@ -1,5 +1,5 @@
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { anteriorE, marcaRespondida, respostaDaVisita } from '../logica/historico';
+import { anteriorE, marcaNaRevisao, marcaRespondida, respostaDaVisita, respostaNaRevisao } from '../logica/historico';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import { adiantaQuestao, useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
@@ -102,8 +102,9 @@ export function QuestaoTela() {
   // tempo total da sessão (barra da questão): soma das questões já feitas nesta tela + a atual
   const acum = useRef(0);
   const cronoRef = useRef(crono);
-  cronoRef.current = crono;
   useEffect(() => () => { acum.current += cronoRef.current.total(); }, [id]);
+  // depois da soma acima, e não durante o desenho: ali o cronômetro já seria o da questão nova, correndo, e o tempo da correção entraria no Total
+  useEffect(() => { cronoRef.current = crono; });
   const telaCheia = useTelaCheia();
   useTitulo(q ? `${q.escola} ${q.ano}` : 'Questão');
 
@@ -111,8 +112,6 @@ export function QuestaoTela() {
   // revisão: a lista da sessão fica guardada enquanto o aluno anda por ela (a questão respondida sai das vencidas, mas
   // não da sessão; o contador segue "2 de 4", e não volta a "1 de 3"; revisão de 19/11/2026, casca 30)
   const filaRev = useRef<{ m: string; l: Questao[] } | null>(null);
-  // as respostas desta passagem pela revisão da matéria (as da sessão do dia ficam na própria sessão)
-  const dadasRev = useRef(new Map<string, Letra>());
   const fila = useMemo<Questao[]>(() => {
     if (!mc || !q || doDia) return [];
     if (mc.ocultas?.has(q.id)) return [q];
@@ -134,15 +133,19 @@ export function QuestaoTela() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mc, q?.sub, q?.id, ctx, nv, !!doDia]);
 
-  useEffect(() => {
-    setPista(false); setRiscadas(new Set()); setAba('res');
-    { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; } // a questão nova começa do começo do texto
+  // questão nova: tudo volta ao começo aqui, durante o desenho, e não num efeito. No efeito ela era pintada primeiro com o estado da
+  // anterior: a letra certa dela piscava em verde, com "A resposta correta é…" (31/12/2026, varredura "resposta antes da hora")
+  const chaveQ = `${ctx}:${m}:${id}`;
+  const [vista, setVista] = useState('');
+  if (vista !== chaveQ) {
+    setVista(chaveQ); setPista(false); setRiscadas(new Set()); setAba('res');
     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12). Na
     // revisão vale só a resposta dada nela: a questão que o aluno errou antes, no conteúdo, abre em branco (30/12/2026)
     const dada = ctx !== 'revisao' ? respostaDaVisita(id)?.letra as Letra | undefined
-      : doDia ? doDia.find((x) => x.m === m && x.id === id)?.letra : dadasRev.current.get(id);
+      : doDia ? doDia.find((x) => x.m === m && x.id === id)?.letra : respostaNaRevisao(m, id)?.letra as Letra | undefined;
     setEscolha(dada || null); setRevelado(!!dada);
-  }, [id, ctx]); // eslint-disable-line react-hooks/exhaustive-deps
+  }
+  useLayoutEffect(() => { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; }, [id, ctx]); // a questão nova começa do começo do texto
 
   const lista: ItemRevisao[] = doDia || fila.map((x) => ({ m, id: x.id }));
   const pos = lista.findIndex((x) => x.m === m && x.id === id);
@@ -162,7 +165,7 @@ export function QuestaoTela() {
     if (!q || !escolha || revelado) return;
     registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
     marcaRespondida(q.id, escolha);
-    if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') dadasRev.current.set(q.id, escolha);
+    if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') marcaNaRevisao(m, q.id, { letra: escolha });
     reveladoEm.current = Date.now();
     setRevelado(true);
     setAba('res');
@@ -180,8 +183,6 @@ export function QuestaoTela() {
       }
     });
   };
-  // alternativas em texto: a linha da fonte vai embaixo delas; com o print, no pé do print (dono, 02/12/2026)
-  const emTexto = !!q && questaoEmTexto(q, urlPrint(m, q.id));
   const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
   const vaiPara = (x?: ItemRevisao) => {
     if (x) nav(doDia ? enderecoDaRevisao(x) : `/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}`, { replace: true });
@@ -207,7 +208,7 @@ export function QuestaoTela() {
       const l = l0 && q && (q.alts[l0] !== undefined || !Object.keys(q.alts).length) ? l0 : undefined;
       if (l && !revelado) {
         e.preventDefault();
-        const voltou = dupla && aba !== 'res' && emTexto; // as alternativas estão no painel: a tecla volta para elas, com o foco nelas
+        const voltou = dupla && aba !== 'res'; // as alternativas estão no painel: a tecla volta para elas, com o foco nelas
         if (voltou) setAba('res');
         requestAnimationFrame(() => {
           const alt = document.querySelectorAll<HTMLElement>('.q-resp.no-painel [role="radio"]')['ABCDE'.indexOf(l)];
@@ -221,7 +222,7 @@ export function QuestaoTela() {
         if (e.repeat) return; // tecla segurada: um toque, um passo
         // o foco sai da aba que fechou: senão o Enter seguinte abria a Teoria de novo, e a resposta nunca era confirmada (30/12/2026)
         if (alvo?.closest('[role="tab"]')) requestAnimationFrame(() => document.querySelector<HTMLElement>('.q-lado [role="tab"][aria-selected="true"]')?.focus({ preventScroll: true }));
-        if (!revelado) { if (dupla && aba !== 'res' && emTexto) setAba('res'); else confirma(); }
+        if (!revelado) { if (dupla && aba !== 'res') setAba('res'); else confirma(); }
         else if (Date.now() - reveladoEm.current > ESPERA_DEPOIS_DE_CONFIRMAR) {
           // com a Teoria ou a Fonte abertas ao lado, primeiro volta à resolução, que ainda pode ter partes por ver
           if (aba !== 'res') setAba('res');
@@ -299,10 +300,11 @@ export function QuestaoTela() {
   // questão em texto no computador (30/12/2026): até a resposta, as alternativas e o "Confirmar" ficam no painel da direita, que
   // estava vazio, e o texto fica à esquerda. Antes, em texto comprido, o aluno abria a questão sem ver nenhuma alternativa.
   // Depois de responder, o painel é da correção e as alternativas, com a certa e a marcada, voltam para baixo do texto.
-  const respNoPainel = dupla && altTexto && !revelado;
+  // Com o print é igual: as letras e o "Confirmar" saem de baixo dele, e o print ganha essa altura (aprovado pelo dono em 31/12/2026, `print-responder-ao-lado`)
+  const respNoPainel = dupla && !revelado;
   // alternativas compridas: as duas colunas ficam da mesma largura, para caberem mais delas à vista; depois da resposta elas voltam para
   // baixo do texto, e a coluna dele volta a ser a larga
-  const altsLongas = respNoPainel && Object.values(q.alts).reduce((n, t) => n + (t || '').length, 0) > 380;
+  const altsLongas = respNoPainel && altTexto && Object.values(q.alts).reduce((n, t) => n + (t || '').length, 0) > 380;
   const jaRespondida = anteriores > 0 && (
     <p className="q-antes fraco"><Icone nome="repetir" tam={15} /> Você já respondeu esta questão {anteriores === 1 ? 'uma vez' : `${anteriores} vezes`}{f ? `; ela volta ${emDias(f.vence)}` : ''}.</p>
   );
@@ -398,7 +400,7 @@ export function QuestaoTela() {
               {aba === 'teo' && (
                 <div className="q-teoria">
                   <p className="q-teo-rot"><i className="ponto-sub" aria-hidden /><span>Teoria desta questão{revelado && <> · <b>{cap(sub?.nome || mod?.nome || '')}</b></>}</span></p>
-                  {cartoesTeoria.length ? cartoesTeoria.map((c, i) => <CartaoTeoriaView key={i} c={c} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
+                  {cartoesTeoria.length ? cartoesTeoria.map((c, i) => <CartaoTeoriaView key={i} c={c} q={revelado ? undefined : q} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
                 </div>
               )}
               {aba === 'fon' && <FonteQuestao q={q} />}
@@ -423,7 +425,14 @@ function TopoTexto({ nome, nivel, n, de }: { nome: string; nivel: string; n?: nu
     const cel = matchMedia('(max-width: 700px)');
     const mede = () => {
       el.removeAttribute('data-aperto');
-      if (!cel.matches) return;
+      const barra = el.parentElement, mat = barra?.querySelector<HTMLElement>('.n');
+      barra?.removeAttribute('data-sem-materia');
+      if (!cel.matches) {
+        // computador: com o tema de nome comprido, a matéria quebrava numa coluna ao lado dele (1280 px, "Filosofia e / Sociologia"). Aí o nome da
+        // matéria sai, como já sai até 1240 px: o ícone e o menu continuam dizendo qual é (31/12/2026)
+        if (mat && nome && mat.getBoundingClientRect().height > 1.6 * (parseFloat(getComputedStyle(mat).lineHeight) || 19)) barra!.setAttribute('data-sem-materia', '');
+        return;
+      }
       const lh = parseFloat(getComputedStyle(el).lineHeight) || 16;
       const sobra = () => el.scrollHeight > el.clientHeight + 1 || el.getBoundingClientRect().height > 3 * lh + 1;
       for (const v of ['2', '1']) { if (!sobra()) break; el.setAttribute('data-aperto', v); }

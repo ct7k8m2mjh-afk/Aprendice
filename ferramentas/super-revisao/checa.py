@@ -26,7 +26,13 @@ Conferências (cada uma vira um aviso com campo e motivo):
               III."): leve à letra o motivo, que está nos passos (varredura de 30/12/2026)
   dica-letra  a dica (`pista`), que aparece antes de responder, cita a letra do gabarito ("Na B, complete o quadrado..."): se a letra
               é ponto, matriz ou gráfico, pode ficar; se é alternativa, reescreva sem letra (31/12/2026)
+  dica-suspeita  a dica põe um item ou uma palavra sob suspeita ('Desconfie de "imutável"', "Procure o erro em III e V", "é mesmo
+              fria?"): o aluno acerta sem saber a matéria. Trate os itens por igual e diga o que lembrar ou comparar (31/12/2026)
   passo-raso  dois ou mais passos cujo porquê é só veredito ("Correta.", "Erradas."), ou porquês que somam menos de 60 letras
+  marca-crua  "**negrito**" ou "~~itálico~~" no que o aluno vê: a resolução não interpreta a marca, e ela aparece na tela (31/12/2026)
+  resp-falsa  questão que pede a INCORRETA, a EXCETO ou a que NÃO...: a `resposta` só copia a afirmação falsa, e o aluno a lê como
+              verdade ("Alternativa C — A vitamina K está associada ao raquitismo."): diga que é a incorreta e por quê (31/12/2026)
+  fim-vazio   último passo que só repete a letra ("Conclua: alternativa D. É a correta."): leve o resultado e o motivo (31/12/2026)
   sobrescrito expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"), em Química e Biologia
 Risco: alto = algum aviso, conta em algum passo, figura/print, ou nível >= 7; baixo = o resto.
 """
@@ -52,8 +58,8 @@ SO_ITENS = re.compile(r'\b(inclui|incluem|deixam?|de fora|fic(?:ou|aram)|fora|fa
                       r'verdadeir[ao]s?|errad[ao]s?|cert[ao]s?|[ao]s?|e|amb[ao]s|tod[ao]s?|únic[ao]s?|mas|só|apenas|somente|considera|aceita|marca|ite(?:m|ns)|'
                       r'afirma(?:ção|ções|tiva|tivas)|assertivas?|proposi(?:ção|ções)|esquece|sem|nem|além|disso|alternativa|já|troca|n[ao]|d[ao]|como|tem|traz|'
                       r'rejeita|descarta|exclui|não|ou|se|para|por|conta|poupa|deixar|incluir|el[ae]s?|duas|dois|três|quatro|uma?|outr[ao]s?|lista|reúne|junta|'
-                      r'põe|toma|leva|contém|inteira|sequência|ordem|posição|primeir[ao]|segund[ao]|terceir[ao]|quart[ao]|quint[ao]|[IVX]+|F|\d[ªº]?)\b', re.I)
-TEM_ITEM = re.compile(r'\b(?:I{1,3}|IV|VI{0,3}|\d[ªº])(?!\w)|\b(?:primeir|segund|terceir|quart|quint)[ao]\b|\bafirma(?:tiva|ção)')
+                      r'põe|toma|leva|contém|inteira|sequência|ordem|posição|primeir[ao]|segund[ao]|terceir[ao]|quart[ao]|quint[ao]|[IVX]+|F|\d[ªº]?)(?!\w)', re.I)
+TEM_ITEM = re.compile(r'\b(?:I{1,3}|IV|VI{0,3}|\d[ªº])(?!\w)|\b[Aa]s? \d(?=[\s.,;]|$)(?! *(?:e meia|h|horas?)\b)|\b(?:primeir|segund|terceir|quart|quint)[ao]\b|\bafirma(?:tiva|ção)')
 
 
 # letra de alternativa na dica: "Na B,", "Comece pela D", "a alternativa C", "Compare C e D", "leia os pares de A"
@@ -66,8 +72,41 @@ def dica_da_letra(pista, gab):
     return gab in {*LETRA_NA_DICA.findall(pista), *(x for par in PAR_NA_DICA.findall(pista) for x in par)}
 
 
+# item ou palavra sob suspeita na dica (varredura de 31/12/2026): 'Desconfie de "imutável"', "procure o erro em III", "é mesmo fria?"
+SUSPEITA_NA_DICA = re.compile(r'\b[Dd]esconfi\w+ d(?:[aeo]s?|e que)?\s*(?:["“\'‘]|(?:afirma\w+|ite[mn]s?|proposiç\w+|asser\w+)? ?(?:I{1,3}|IV|V|VI)\b)'
+                              r'|\b[Cc]uidado com\s+["“\'‘]|\b[Aa]tenção [àa]s? palavras? ["“\'‘(]|\b[Pp]rocur\w+ (?:nel[ae]s? )?o erro\b'
+                              r'|\b(?:é|são|foi|foram|pode|podem) mesmo\b[^.?!]*\?')
+
+
+def dica_suspeita(pista):
+    """A dica aponta o que derrubar? Pergunta feita a cada alternativa ("é mesmo do autor que ela cita?") trata todas por igual e pode."""
+    return any('mesmo' not in x.group(0) or not re.search(r'\bcada\b', pista[:x.start()].lower()) for x in SUSPEITA_NA_DICA.finditer(pista)
+               if 'respectivamente' not in pista[x.start():x.end() + 20])
+
+
 def sem_motivo(t):
     return bool(TEM_ITEM.search(t)) and not re.search(r'\d{2}|=', t) and len(re.sub(r'\W', '', SO_ITENS.sub('', t))) <= 14
+
+
+MARCA_CRUA = re.compile(r'\*\*\S.*?\*\*|~~\S.*?~~')
+SO_LETRA = re.compile(r'\b(alternativa|letra|resposta|opção|a|o|é|e|correta|certa|gabarito|conclua|marque|com|bate|valor|ligue|à|assinale|[A-E])\b', re.I)
+
+
+def fim_vazio(p):
+    """Último passo em que nem a conta nem o porquê dizem algo além da letra."""
+    return not re.sub(r'\W', '', SO_LETRA.sub('', f"{p.get('conta') or ''} {p.get('porque') or ''}"))
+
+
+NEGATIVA = re.compile(r'\b(INCORRET[AO]S?|incorret[ao]s?|EXCETO|exceto|N[ÃA]O|ERRAD[AO]|FALS[AO]|falsa)\b')
+
+
+def resposta_falsa(texto, resposta):
+    """Questão negativa (o comando logo antes das alternativas pede a errada) com `resposta` igual ao texto de uma alternativa."""
+    ini = [x.start() for x in re.finditer(r'(?:^|\n)\s*\(?[Aa]\s*[).–-]', texto)]
+    if not ini or not NEGATIVA.search(texto[max(0, ini[-1] - 260):ini[-1]]):
+        return False
+    so = re.sub(r'\W+', ' ', re.sub(r'^Alternativa [A-E]\W*', '', resposta)).strip().lower()
+    return len(so) > 25 and so in re.sub(r'\W+', ' ', texto[ini[-1]:]).lower()
 
 
 def ler(f, p=None):
@@ -244,12 +283,21 @@ def checa(q, r):
     for L, txt in err.items():
         if L != gab and txt and sem_motivo(str(txt)):
             av.append((f'erradas.{L}', 'sem-motivo', f'diz quais itens, sem o motivo: "{txt}"'))
+    if resposta_falsa(str(q.get('texto') or q.get('enun') or ''), str(r.get('resposta') or '')):
+        av.append(('resposta', 'resp-falsa', f'a questão pede a errada, e a resposta repete a afirmação como verdade: "{str(r["resposta"])[:120]}"'))
     dica = str(q.get('pista') or r.get('pista') or '')   # a mesma ordem do site (telas/Questao.tsx)
     if gab and dica_da_letra(dica, gab):
         av.append(('pista', 'dica-letra', f'a dica cita a letra certa ({gab}): "{dica[:120]}"'))
+    if dica_suspeita(dica):
+        av.append(('pista', 'dica-suspeita', f'a dica aponta o que derrubar: "{dica[:160]}"'))
     porques = [re.sub(r'\W', '', str(p.get('porque') or '')) for p in r.get('passos') or []]
     if porques and (sum(map(len, porques)) < 60 or sum(len(x) <= 10 for x in porques[:-1]) >= 2):
         av.append(('passos', 'passo-raso', 'porquês que só dão o veredito ou quase vazios'))
+    if r.get('passos') and fim_vazio(r['passos'][-1]):
+        av.append((f"passos.{len(r['passos']) - 1}", 'fim-vazio', 'o último passo só repete a letra'))
+    for c, t in visiveis(r):
+        if MARCA_CRUA.search(t):
+            av.append((c, 'marca-crua', f'marca que aparece na tela: "{MARCA_CRUA.search(t).group(0)}"'))
     # expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"): o certo é "3d⁴", "Na⁺", "CaCl₂" (SR-5, 03/12);
     # só em Química e Biologia, onde o padrão é de fórmula química; o texto citado da prova (entre aspas) não conta
     if q.get('id') and (q.get('materia') in ('qui', 'bio') or str(q.get('sub', ''))[:1] in ('Q', 'B')):
@@ -273,10 +321,11 @@ def main():
     out, n, nav, alto = {}, 0, 0, 0
     for s in subs:
         res = ler(os.path.join(pub, 'res', s + '.json'), {})
+        txt = ler(os.path.join(pub, 'txt', s + '.json'), {})
         for q in banco:
             if q['sub'] != s or q['id'] not in res:
                 continue
-            av, risco = checa(q, res[q['id']])
+            av, risco = checa({**q, 'texto': (txt.get(q['id']) or {}).get('enun')}, res[q['id']])
             n += 1
             nav += bool(av)
             alto += risco == 'alto'

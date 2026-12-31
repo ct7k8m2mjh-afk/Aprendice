@@ -180,3 +180,9 @@ Feito pela SR-4, no fluxo com auditor. P77e99026 (UECE 2025.2 q76, G10.1) ganhou
 Professor às cegas: todas as letras iguais à oficial. Aluno leigo (sonnet): todas certas só com a resolução. Auditor em cada resolução
 inteira e outro agente nas mudanças dele: nada a refazer. Tela, 47 questões das quatro matérias: 1440 claro e 1280 escuro, sem erro de console nem
 rolagem lateral; oito animações vistas do início ao fim. `falta.py` dá zero.
+
+## Alertas antigos julgados pela regra de 30/12 (coordenação, 31/12/2026)
+
+7 questões desta matéria com letra discutível foram resolvidas às cegas, só pela imagem, por professores que não viram a letra oficial
+(dois em todas as que o primeiro errou ou achou duvidosas). Ficam 5. Anuladas 2: `P04bcb0e4`, `Pd4c8ba61`. Motivo de cada uma em `app/conteudo-fonte/anuladas-aprendice.json`;
+vale sobre qualquer nota anterior deste arquivo que mandasse manter a oficial.

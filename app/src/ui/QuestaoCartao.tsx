@@ -194,7 +194,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
     const cartao = pr?.closest<HTMLElement>('.q-cartao');
     const img = pr?.querySelector('img');
     if (!pr || !cartao || !img) return;
-    let respMax = 0, atual = 0, voltas = 0, medida = '', inteiro = false;
+    let respMax = 0, atual = 0, voltas = 0, medida = '', inteiro = false, mediuSem = false, wAntes = 0;
     const tira = () => { atual = 0; cartao.style.removeProperty('--q-pw'); };
     const ajusta = () => {
       const resp = cartao.querySelector<HTMLElement>('.q-resp');
@@ -213,7 +213,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       const pe = pr.querySelector<HTMLElement>('.q-print-pe');
       const rolado = !lado && cartao.closest('.q-fixa') ? cartao.scrollTop : 0;   // o cartão rolado por dentro não muda a conta
       const topo = pr.getBoundingClientRect().top + scrollY + rolado;
-      const baixo = (resp && !lado ? respMax + 14 : 0) + (pe ? pe.offsetHeight : 0) + (lado ? 24 : 8) + (pr.querySelector('.np-topo') ? 6 : 0);
+      const baixo = (resp && !lado ? respMax + (cartao.closest('.q-fixa') ? 4 : 14) : 0) + (pe ? pe.offsetHeight : 0) + (lado ? 24 : 8) + (pr.querySelector('.np-topo') ? 6 : 0);
       // largura "natural" na escala de letra comum (linha de ~25 px); com escala medida, o teto é 1,05x em vez de 1,3x
       const passo = img.complete && img.naturalWidth ? passoDasLinhas(img) : PASSO.get(img.src) ?? PASSO_DA_PROVA.get(pastaDe(img.src)) ?? 0, esc = passo > 0 ? Math.max(0.55, Math.min(1.9, 25 / passo)) : 1;
       const nw = natW * esc, ar = 1 / Math.max(0.05, natH / natW - (Number(img.dataset.fora) || 0));   // sem o que foi cortado do topo e do pé (np)
@@ -226,20 +226,39 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       const cabe = (chao - topo - baixo) * ar, alvo = Math.min(col, (esc !== 1 ? 1.05 : 1.3) * nw);
       // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela, até 55% da escala de
       // leitura (com 40%, até 30/12/2026, a letra ficava com 7 a 8 px; 30% com a resposta ao lado, no simulado).
-      const piso = Math.max(320, Math.min(alvo, (lado ? 0.3 : 0.55) * nw));
+      // Com as letras no painel (aprovado pelo dono em 31/12/2026, `print-responder-ao-lado`) sobra a altura delas: o que já cabia fica maior, e o que não cabia só
+      // aparece inteiro se der para ler (60%). Ao responder, a linha de "Próxima questão" entra embaixo: o print inteiro cede só essa
+      // altura e continua inteiro (até 50%), e o que rola não muda de tamanho
+      const tela = `${Math.round(col)}x${innerHeight}`;
+      if (tela !== medida) { medida = tela; voltas = 0; if (resp) mediuSem = false; }
+      const semLetras = fixa && !resp, cedeu = fixa && !!resp;
+      const pisoSem = Math.max(320, Math.min(alvo, 0.6 * nw)), piso = semLetras ? pisoSem : Math.max(cedeu ? 260 : 320, Math.min(alvo, (lado ? 0.3 : cedeu ? 0.5 : 0.55) * nw));
       // Se nem no menor tamanho a questão aparece inteira em cima da linha A–E (o pé do print e o "Ver em texto" podem ficar para rolar),
       // encolher não adianta (30/12/2026): ela fica com a letra perto do tamanho do texto do site e rola, com A–E e "Confirmar" presos no
       // pé. Antes ia ao mínimo, com letra de ~8 px, e rolava do mesmo jeito. Uma vez inteira, aceita uns pixels a menos: o pé do print
       // quebra em duas linhas quando ele estreita, e a largura iria e voltaria
       const fundo = (fixa ? cartao.getBoundingClientRect().bottom + scrollY : innerHeight) - (resp && !lado ? respMax : 0) - (pr.querySelector('.np-topo') ? 6 : 0);
-      const cabeQuestao = (fundo - topo + 3) * ar, tela = `${Math.round(col)}x${innerHeight}`;
-      if (tela !== medida) { medida = tela; voltas = 0; }
-      const serve = cabeQuestao >= piso * (inteiro ? 0.94 : 1);
+      const cabeQuestao = (fundo - topo + 3) * ar;
+      const pisoAntigo = Math.max(320, Math.min(alvo, 0.55 * nw));   // a que cabia com as letras embaixo (138 px) continua inteira
+      if (cedeu && !mediuSem) {
+        // a questão já abriu respondida (F5, "Questão anterior") ou a janela mudou depois da resposta: refaz a conta de antes dela, para a
+        // imagem ficar do tamanho em que o aluno a deixou
+        const antes = cabeQuestao + respMax * ar;
+        inteiro = antes >= pisoSem || antes - 136 * ar >= pisoAntigo;
+        wAntes = Math.min(col, Math.round(inteiro ? Math.min(alvo, Math.max(Math.min(pisoSem, Math.floor(antes) - 2), cabe + (respMax + 4) * ar)) : Math.max(pisoSem, 0.8 * nw)));
+        mediuSem = true; atual = 0;
+        if (!inteiro) { if (wAntes < col - 1) { atual = wAntes; cartao.style.setProperty('--q-pw', wAntes + 'px'); } else tira(); }
+      }
+      const serve = cedeu ? inteiro : cabeQuestao >= piso * (inteiro ? 0.94 : 1) || (semLetras && cabeQuestao - 136 * ar >= pisoAntigo);
       if (inteiro && !serve) voltas++;
       inteiro = serve && voltas < 2;
-      const pw = Math.round(inteiro ? Math.min(alvo, Math.max(piso, cabe)) : Math.max(piso, Math.min(col, 0.8 * nw)));
+      if (semLetras) mediuSem = true;
+      if (cedeu && !inteiro) return;
+      if (semLetras) wAntes = atual || col;
+      const pw = Math.round(cedeu ? Math.min(wAntes, Math.max(260, cabe, Math.min(wAntes * 0.9, Math.floor(cabeQuestao) - 2))) : inteiro ? Math.min(alvo, Math.max(semLetras ? Math.min(piso, Math.floor(cabeQuestao) - 2) : piso, cabe)) : Math.max(piso, Math.min(col, 0.8 * nw)));
       if (pw >= col - 1) { tira(); return; }
-      if (!atual || Math.abs(pw - atual) > 24) { atual = pw; cartao.style.setProperty('--q-pw', pw + 'px'); }   // sem tremer por poucos pixels
+      const passouDoPe = inteiro && (semLetras || cedeu) && atual > cabeQuestao;   // uns pixels a mais já cortariam a última alternativa
+      if (!atual || Math.abs(pw - atual) > 24 || passouDoPe) { atual = pw; cartao.style.setProperty('--q-pw', pw + 'px'); if (semLetras) wAntes = pw; }   // sem tremer por poucos pixels
       // cartão que só rola por causa do respiro do topo (print já na largura mínima): fica sem o respiro
       if (fixa && pr.querySelector('.np-topo')) {
         const rola = cartao.scrollHeight - cartao.clientHeight + (pr.classList.contains('sem-respiro') ? 6 : 0);
@@ -251,7 +270,10 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
     addEventListener('resize', ajusta);
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => ajusta()) : null;
     ro?.observe(cartao);
-    return () => { img.removeEventListener('load', ajusta); removeEventListener('resize', ajusta); ro?.disconnect(); tira(); };
+    // as letras entram e saem de baixo do print (antes e depois da resposta) sem mudar o tamanho do cartão
+    const mo = typeof MutationObserver !== 'undefined' ? new MutationObserver(() => { respMax = 0; ajusta(); }) : null;
+    mo?.observe(cartao, { childList: true });
+    return () => { img.removeEventListener('load', ajusta); removeEventListener('resize', ajusta); ro?.disconnect(); mo?.disconnect(); tira(); };
   }, [pr, src]);
 }
 
@@ -355,6 +377,10 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
   /** no painel do computador (questão em texto, antes de responder): as alternativas rolam e as ações ficam presas embaixo */ noPainel?: boolean;
   /** em cima das alternativas, no painel: o aviso de questão já respondida e a pergunta */ antes?: ReactNode; /** entre as alternativas e as ações, sempre à vista: a dica */ depois?: ReactNode }) {
   const lista = useRef<HTMLDivElement>(null);
+  // saindo de uma questão corrigida, as letras da nova nascem de novo: sem isso, o verde e o vermelho da anterior se apagavam aos poucos em
+  // cima delas (31/12/2026). Só nesse caso: na prova sem correção, o foco do teclado continua onde estava
+  const [vez, setVez] = useState({ id: p.q.id, corrigida: p.revelado, n: 0 });
+  if (vez.id !== p.q.id || vez.corrigida !== p.revelado) setVez({ id: p.q.id, corrigida: p.revelado, n: vez.n + (vez.id !== p.q.id && vez.corrigida ? 1 : 0) });
   // no painel, alternativas compridas ganham letra e respiro um pouco menores quando só assim cabem todas à vista; se nem assim couberem,
   // ficam do tamanho normal e a lista rola. Com a dica aberta nada muda de tamanho
   useLayoutEffect(() => {
@@ -382,7 +408,7 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
     <div className={'q-resp' + (p.mostrarTexto ? ' com-texto' : '') + (p.noPainel ? ' no-painel' : '')}>
       <div className="q-bolhas" ref={lista}>
         {p.antes}
-        <Alternativas q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} />
+        <Alternativas key={vez.n} q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} />
       </div>
       {p.depois && <div className="q-dica-aberta" role="status">{p.depois}</div>}
       {children && <div className="q-acoes">{children}</div>}

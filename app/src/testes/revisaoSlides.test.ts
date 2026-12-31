@@ -9,7 +9,7 @@ import {
   confereLacuna, escolheQuestoes, fechaSessao, lacuna, linhasFixe, nivelDoAluno, novoAndamento, opcoesFormula, pedeTentativa,
   proximaVolta, revisoesVencidas, sessaoBoa, slidesDoCiclo, termos, VOLTA_DIAS,
 } from '../logica/cicloRevisao';
-import { fonteLegivel, limpaRoteiro, type TemaRevisao } from '../dados/revisao';
+import { fonteLegivel, limpaRoteiro, partesFonte, type TemaRevisao } from '../dados/revisao';
 import { passosParaMotor } from '../ui/revisao/SlideRevisao';
 import { mesclaRevs, migraEstado, VERSAO_ATUAL } from '../estado/migracao';
 import { estadoMateriaVazio, estadoVazio, type EstadoMateria, type Estado } from '../estado/tipos';
@@ -161,6 +161,11 @@ const q = (id: string, dif: number): Questao => ({ id, escola: 'X', ano: '2024',
 const tent = (ok: boolean, ts = 1) => ({ letra: 'A' as const, ok, ts, seg: 10 });
 
 describe('ciclo de 5 tempos', () => {
+  it('nenhuma frase para lembrar tem uma palavra só como pista', () => {
+    const uma = TEMAS.flatMap(({ t }) => Object.entries(t.slides).flatMap(([sub, l]) => l.flatMap((s, k) => (pedeTentativa(s) === 'frase' ? [s.destaque!] : s.tipo === 'fixe' ? linhasFixe(s) : [])
+      .map((f) => lacuna(f)).filter((x) => termos(x.pista).length < 2 && !/(?:[:=;,]| é| são)$/.test(x.pista) && termos(x.falta).length > 1).map((x) => `${sub}/${k + 1} ${x.pista} ___ ${x.falta}`))));
+    expect(uma).toEqual([]);
+  });
   const qs = [q('a', 1), q('b', 2), q('c', 3), q('d', 4), q('e', 5), q('f', 6), q('g', 7), q('h', 8), q('i', 9), q('j', 2)];
   it('nível do aluno: o primeiro ainda não firme', () => {
     const s: EstadoMateria = estadoMateriaVazio();
@@ -182,6 +187,18 @@ describe('ciclo de 5 tempos', () => {
     expect(lacuna('Sem tempo, Torricelli: v² = v₀² + 2·a·Δs.')).toEqual({ pista: 'Sem tempo, Torricelli:', falta: 'v² = v₀² + 2·a·Δs.' });
     expect(lacuna('Aceleração = variação da velocidade dividida pelo tempo; no MUV, constante.').pista).toBe('Aceleração =');
     expect(lacuna('Movimento, repouso e trajetória dependem do referencial.').pista).not.toMatch(/\se$/);
+    // uma palavra só não é pergunta (31/12/2026): 37 frases saíam assim ("Filosofia ___")
+    expect(lacuna('Filosofia é busca, não posse.')).toEqual({ pista: 'Filosofia é', falta: 'busca, não posse.' });
+    expect(lacuna('Preconceito é ideia; discriminação é ação.')).toEqual({ pista: 'Preconceito é ideia;', falta: 'discriminação é ação.' });
+    expect(lacuna('Espermiogênese é diferenciação, não divisão.').pista).toBe('Espermiogênese é');
+    expect(lacuna('Livre-arbítrio ≠ liberdade.')).toEqual({ pista: 'Livre-arbítrio ≠', falta: 'liberdade.' });
+    expect(lacuna("Negação de 'se p, então q': 'p e não q'.").pista).toBe("Negação de 'se p, então q':");
+  });
+  it('conferência da lacuna: o contraste "não..." do fim não derruba a resposta certa', () => {
+    expect(confereLacuna('busca, não posse.', 'busca')).toBe('a');
+    expect(confereLacuna('busca, não posse.', 'busca, não posse')).toBe('a');
+    expect(confereLacuna('busca, não posse.', 'posse')).toBe('e');
+    expect(confereLacuna('não maleficência e justiça.', 'justiça')).toBe('q');
   });
   it('conferência da lacuna: ignora acento, pontuação e palavras de ligação', () => {
     expect(confereLacuna('v² = v₀² + 2·a·Δs.', 'v2 = v02 + 2 a Δs')).toBe('a');
@@ -212,6 +229,8 @@ describe('ciclo de 5 tempos', () => {
     expect(fonteLegivel('L1-F1-C02 p. 24', 'PV Física (Poliedro)')).toBe('PV Física (Poliedro), livro 1, frente 1, cap. 2, p. 24');
     expect(fonteLegivel('FIL-L1-F1-C01 p. 11', '')).toBe('PV Filosofia (Poliedro), livro 1, frente 1, cap. 1, p. 11');
     expect(fonteLegivel('ING-L2-F1-C03 p. 40', '')).toBe('PV Língua Inglesa (Poliedro), livro 2, frente 1, cap. 3, p. 40');
+    // a obra só na parte que tem a chave do livro (31/12/2026)
+    expect(fonteLegivel('IBGE, Censo 2022', 'PV Sociologia (Poliedro)')).toBe('IBGE, Censo 2022');
     expect(limpaRoteiro('2. A faixa se pinta de laranja #F27700.')).toBe('A faixa se pinta de laranja.');
   });
 });
@@ -249,6 +268,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import { SlideRevisao } from '../ui/revisao/SlideRevisao';
 import { avisoDe, rotuloImagem } from '../ui/revisao/FotoSlide';
+import { FonteSlide } from '../ui/revisao/FonteSlide';
 import { slideDaQuestao } from '../logica/cicloRevisao';
 
 describe('auditoria rodada 1 da revisão em slides', () => {
@@ -273,6 +293,60 @@ describe('auditoria rodada 1 da revisão em slides', () => {
     expect(avisoDe(v)).toMatch(/execução/i);
     expect(rotuloImagem(v)).toBe('Pintura');
     expect(avisoDe({ tipo: 'foto', movimento: ['1. A foto aparece.'] })).toBeNull();
+  });
+  it('fonte: separa no ponto e vírgula fora de parênteses e tira a anotação de quem produziu', () => {
+    expect(partesFonte('FIL-L1-F1-C13 (O que as provas cobram; Unicentro); Britannica, ‘Kant’')).toEqual(['FIL-L1-F1-C13 (Unicentro)', 'Britannica, ‘Kant’']);
+    expect(partesFonte('fonte externa: Heidegger, Ser e tempo (1927); fora do livro, conferido na lente A: Decreto-Lei 5.452; sem base nas fichas (ver pendências)')).toEqual(['Heidegger, Ser e tempo (1927)', 'Decreto-Lei 5.452']);
+    expect(partesFonte('van Cleave, 2.07 (LibreTexts; IBGE')).toEqual(['van Cleave, 2.07 (LibreTexts', 'IBGE']);
+  });
+  it('fonte: seção das nossas fichas não aparece para o aluno; o livro, a página e a prova ficam', () => {
+    expect(partesFonte('FIL-L1-F1-C05 (O que as provas cobram)')).toEqual(['FIL-L1-F1-C05']);
+    expect(partesFonte('HIS-L3-F1-C08 p. 9 e Avisos (Uerr 2023, Fatec)')).toEqual(['HIS-L3-F1-C08 p. 9 (Uerr 2023, Fatec)']);
+    expect(partesFonte('SOC-L1-F1-C04 (Avisos: UEPG 2021)')).toEqual(['SOC-L1-F1-C04 (UEPG 2021)']);
+    expect(partesFonte('GEO-L3-F1-C08 p. 9–10 (Avisos e pegadinhas; UFPR 2024)')).toEqual(['GEO-L3-F1-C08 p. 9–10 (UFPR 2024)']);
+    expect(partesFonte('FIL-L1-F1-C09 Avisos (UFSC 2020); FIL-L1-F1-C09 p. 102 e Avisos')).toEqual(['FIL-L1-F1-C09 (UFSC 2020)', 'FIL-L1-F1-C09 p. 102']);
+    expect(partesFonte('L4-F2-C13 (O que as provas cobram; Avisos e pegadinhas)')).toEqual(['L4-F2-C13']);
+    expect(partesFonte('ING-L2-F1-C12 p. 25 (Avisos sobre op-ed); SOC-L1-F1-C16 (Avisos e exercícios: ENEM 2019)')).toEqual(['ING-L2-F1-C12 p. 25', 'SOC-L1-F1-C16 (exercícios: ENEM 2019)']);
+    expect(partesFonte('HIS-L3-F1-C09 p. 51 (data conferida); o livro diz 38%; datas conferidas (o livro imprime 1814); conferido: Britannica, ‘Montesquieu’')).toEqual(['HIS-L3-F1-C09 p. 51', 'Britannica, ‘Montesquieu’']);
+    for (const { t } of TEMAS) for (const [sub, l] of Object.entries(t.slides)) for (const s of l) if (s.fonte) {
+      const partes = partesFonte(s.fonte);
+      expect(partes.length, `${sub}: ${s.fonte}`).toBeGreaterThan(0);
+      for (const p of partes) {
+        expect(p, sub).not.toMatch(/provas cobram|avisos|fora dos? livros?|na lente \w\b|pendências|sem base n|Python/i);
+        expect(p, sub).toMatch(/^[^\s,;:)]/);
+      }
+    }
+  });
+  it('fonte de todos os slides: nenhuma parte com parêntese aberto, e a obra nunca na frente de outra fonte', () => {
+    const chave = /\b(?:(?:FIL|SOC|ING|GEO|HIS)-)?L\d+-F\d+-C\d+\b/;
+    for (const { t } of TEMAS) for (const [sub, l] of Object.entries(t.slides)) for (const s of l) for (const p of partesFonte(s.fonte || '')) {
+      expect(p.split('(').length, `${sub}: ${p}`).toBe(p.split(')').length);
+      if (t.obra && !chave.test(p)) expect(fonteLegivel(p, t.obra), sub).not.toContain(t.obra);
+    }
+  });
+  it('fonte à vista: nunca com parêntese aberto; quando não cabem todas, as inteiras, e o resto em "Fonte completa"', () => {
+    for (const { t } of TEMAS) for (const [sub, l] of Object.entries(t.slides)) for (const s of l) if (s.fonte) {
+      const vista = /<p>(.*?)<\/p>/.exec(renderToStaticMarkup(createElement(FonteSlide, { fonte: s.fonte, obra: t.obra })))![1].replace(/<[^>]+>/g, '');
+      expect(vista.split('(').length, `${sub}: ${vista}`).toBe(vista.split(')').length);
+      expect(vista.length, sub).toBeLessThan(150);
+    }
+  });
+  it('rótulo da imagem: o que ela é, não o que aparece nela', () => {
+    const v = (alt: string, descricao = '', autor = 'Fulano') => ({ tipo: 'foto', alt, descricao, foto: { img: 'x', autor } }) as never;
+    expect(rotuloImagem(v('Fila de homens indígenas com pintura corporal dançando no pátio', 'Foto em preto e branco do Kuarup'))).toBe('Foto');
+    expect(rotuloImagem(v('Pinturas rupestres vermelhas na Serra da Capivara', 'Foto de pinturas rupestres num paredão'))).toBe('Foto');
+    expect(rotuloImagem(v('Pintura A morte de Sócrates, de David', 'Foto da pintura A morte de Sócrates'))).toBe('Pintura');
+    expect(rotuloImagem(v('Retrato pintado de Martinho Lutero'))).toBe('Pintura');
+    expect(rotuloImagem(v('Iluminura medieval do mês de março'))).toBe('Imagem');
+    expect(rotuloImagem(v('Retrato de Juan Domingo Perón', 'Retrato oficial', 'autor desconhecido (foto oficial, 1948)'))).toBe('Foto');
+    expect(rotuloImagem(v('Imagem de satélite da mina de Carajás; em seguida, mapa da ferrovia'))).toBe('Imagem');
+    expect(rotuloImagem(v('Mapa-múndi português de 1502'))).toBe('Mapa');
+  });
+  it('"Gráfico" só no slide que mostra uma imagem', () => {
+    const t = TEMAS.find((x) => Object.values(x.t.slides).some((l) => l.some((s) => s.tipo === 'grafico' && !s.visual?.foto?.img)));
+    if (!t) return;
+    const [sub, l] = Object.entries(t.t.slides).find(([, x]) => x.some((s) => s.tipo === 'grafico' && !s.visual?.foto?.img))!, k = l.findIndex((s) => s.tipo === 'grafico' && !s.visual?.foto?.img);
+    expect(renderToStaticMarkup(createElement(SlideRevisao, { m: t.m as never, tema: t.t, sub, k, s: l[k], pos: 1, total: 1 }))).not.toContain('>Gráfico<');
   });
   it('M4: a questão errada marca o slide que fala dela, ou nenhum', () => {
     const sl = (titulo: string, texto: string) => ({ tipo: 'conceito' as const, titulo, texto });

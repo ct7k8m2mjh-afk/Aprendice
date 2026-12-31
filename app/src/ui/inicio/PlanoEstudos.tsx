@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import type { MateriaRevisao } from '../../dados/conteudo';
 import { MATERIAS_ATIVAS } from '../../dados/materias';
 import type { MateriaConteudo, MateriaId } from '../../dados/tipos';
+import { esqueceRespostas } from '../../logica/historico';
 import { atualiza } from '../../estado/loja';
 import type { Estado, PlanoEstudos as Plano } from '../../estado/tipos';
 import { minutosDe, segPorQuestao } from '../../logica/hoje';
@@ -36,6 +37,8 @@ interface Item {
   nq: number; min: number; destino: string;
   /** o que decide a marca automática de feito */
   respondidas?: number; restam?: number;
+  /** tema todo feito: o botão abre estas questões em branco de novo */
+  refaz?: string[];
   /** tamanho da sessão se entrasse no plano agora */
   sessao: number;
 }
@@ -84,7 +87,7 @@ export function PlanoEstudos({ e, todas, conteudos, revisao }: {
     if (!t || !mc || !mod || !info) return null;
     const tarefa = tarefaDoTema(mod.subs.map((s) => s.id), (s) => mc.porSub.get(s) || [], e.materias[t.m], conj, seg, plano.marcos?.[k]);
     return { k, casa: false, cls: `m-${t.m}`, mat: nomeMateriaDoTema(t.m, info.nome, t.mod), titulo: mod.nome, obj: objetoDe(t.m, t.mod), acao: 'Começar',
-      nq: tarefa.questoes, min: tarefa.minutos, destino: destinoDoItem(k, { revisao: revisao.destino, destinoTema: tarefa.destino }), respondidas: tarefa.respondidas, sessao: tarefa.sessao };
+      nq: tarefa.questoes, min: tarefa.minutos, destino: destinoDoItem(k, { revisao: revisao.destino, destinoTema: tarefa.destino }), refaz: tarefa.refaz, respondidas: tarefa.respondidas, sessao: tarefa.sessao };
   };
   const pronto = plano.itens.every((k) => k === REV || !!conteudos?.[temaDaChave(k)?.m as MateriaId]);
   const itens = pronto ? plano.itens.map(item).filter((x): x is Item => !!x) : [];
@@ -319,7 +322,7 @@ export function PlanoEstudos({ e, todas, conteudos, revisao }: {
                             : <span className="pz-chip"><IcQuestoes />{t.casa ? 'revisões em dia' : 'sem questões no ar'}</span>}
                         </p>
                         <div className="bp-bts">
-                          <button type="button" className={'pz-tecla ' + (t.casa ? '' : 'pz-tecla-mat ') + 'pz-tecla-g'} disabled={ok} onClick={() => vai(t.destino)}>{t.acao}</button>
+                          <button type="button" className={'pz-tecla ' + (t.casa ? '' : 'pz-tecla-mat ') + 'pz-tecla-g'} disabled={ok} onClick={() => { if (t.refaz) esqueceRespostas(t.refaz); vai(t.destino); }}>{t.acao}</button>
                           <button type="button" className="pz-feito" aria-pressed={ok} onClick={() => alternaFeita(i)}><i><IcCerto /></i><span>{ok ? 'Feita' : 'Marcar como feita'}</span></button>
                         </div>
                       </div>

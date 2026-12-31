@@ -1100,3 +1100,11 @@ Pedido: "Tira qualquer referência ao curso no print." Auditoria de 13/11/2026:
 | 2026-12-22 | ufpr-2020 a ufpr-2026 | ufpr-2020 q61, ufpr-2021 q8, q17, q25, ufpr-2022 q9, q11, q39, q47, q50, ufpr-2023 q24, q54, q69, q70, ufpr-2024 q3, q37, q47, q65, q70, q85, ufpr-2025 q2, q55, q64, q68, ufpr-2026 q23, q43, q47, q48, q79, q88, q90 | 30 questões | pontinho solto ao lado da letra certa e pernas 1 ponto mais curtas na linha de cima | sem pontinho e letras inteiras | recorte automático com `realinha()` corrigida: anda só a tinta da linha marcada |
 | 2026-12-27 | enem-2024 | 171 | P62cdcc10 | 945x407 | 1000x434 | 28: 24,61,545,287 (faltava a parte de baixo do 4 na letra E) |
 | 2026-12-30 | uerj-2020-1 | 23 | P0d18e438 | 1000x1487 | 1000x2741 | 3: 26,50,557,740; 18: 26,59,557,700; 19: 26,56,557,181 |
+| 2026-12-31 | ueg-2022-2 | 5 | P2cd9cb6e | 1000x1762 | 1000x1622 | sem recorte novo: saiu do alto a fonte da questão anterior, com o logotipo e o número da folha (aparecia no simulado) |
+| 2026-12-31 | ueg-2022-2 | 6 | Pf666899e | 1000x1644 | 1000x1504 | sem recorte novo: saiu do alto a fonte da questão anterior, com o logotipo e o número da folha (aparecia no simulado) |
+| 2026-12-31 | ueg-2022-2 | 7 | P816529cd | 1000x1706 | 1000x1566 | sem recorte novo: saiu do alto a fonte da questão anterior, com o logotipo e o número da folha (aparecia no simulado) |
+| 2026-12-31 | ueg-2022-2 | 8 | P7623eae7 | 1000x1617 | 1000x1477 | sem recorte novo: saiu do alto a fonte da questão anterior, com o logotipo e o número da folha (aparecia no simulado) |
+| 2026-12-31 | ueg-2022-2 | 9 | Pcf4d53bd | 1000x1699 | 1000x1559 | sem recorte novo: saiu do alto a fonte da questão anterior, com o logotipo e o número da folha (aparecia no simulado) |
+| 2026-12-31 | ueg-2023-1 | 36 | Pa6f4e564 | 1000x728 | 1000x670 | sem recorte novo: saiu do alto a fonte da questão anterior (aparecia no simulado) |
+| 2026-12-31 | ueg-2023-1 | 48 | P0cceb73c | 1000x473 | 1000x381 | sem recorte novo: saiu do alto a fonte da questão anterior, com o número da folha (aparecia no simulado) |
+| 2026-12-31 | ueg-medicina-2025-2 | 59 | P74755e20 | 1000x977 | 1000x931 | sem recorte novo: saiu do alto a fonte da questão anterior (aparecia no simulado) |

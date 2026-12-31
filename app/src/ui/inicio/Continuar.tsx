@@ -7,10 +7,11 @@ import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { MateriaConteudo, MateriaId } from '../../dados/tipos';
 import { nomeMateria } from '../../dados/materias';
+import { esqueceRespostas } from '../../logica/historico';
 import { ligaCamaleao } from './camaleao';
 import { medidasObjeto, nomeMateriaDoTema, objetoDe, urlObjeto } from './pecas';
 
-export interface OndeParou { m: MateriaId; sub: string; modulo: string; prox: string; posicao: number; total: number }
+export interface OndeParou { m: MateriaId; sub: string; modulo: string; prox: string; posicao: number; total: number; /** conteúdo todo feito: as questões que vão abrir em branco de novo */ refaz?: string[] }
 
 export function Continuar({ onde, conteudo }: { onde: OndeParou; conteudo: MateriaConteudo | undefined }) {
   const vai = useNavigate();
@@ -28,7 +29,7 @@ export function Continuar({ onde, conteudo }: { onde: OndeParou; conteudo: Mater
           <p className="nv-cont-linha"><span className="pz-mat">{nomeMateriaDoTema(onde.m, nomeMateria(onde.m), onde.modulo)}</span>{tema && <span className="nv-cont-tema">{tema}</span>}</p>
           {onde.total > 0 && onde.posicao > 0 && <p className="nv-cont-onde">Questão <b>{onde.posicao}</b> de {onde.total}</p>}
         </div>
-        <button type="button" className="pz-tecla pz-tecla-mat nv-tecla-x" onClick={() => vai(`/m/${onde.m}/q/${encodeURIComponent(onde.prox)}?ctx=escada`)}>Continuar</button>
+        <button type="button" className="pz-tecla pz-tecla-mat nv-tecla-x" onClick={() => { if (onde.refaz) esqueceRespostas(onde.refaz); vai(`/m/${onde.m}/q/${encodeURIComponent(onde.prox)}?ctx=escada`); }}>Continuar</button>
       </div>
     </section>
   );

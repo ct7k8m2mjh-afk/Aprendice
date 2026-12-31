@@ -1,0 +1,50 @@
+// A frase que o slide manda completar de memória é o que a prova cobra (dono, 31/12/2026: "esta pergunta nunca cairia em
+// vestibulares"; princípio 4). Toda frase nova ou mudada precisa de uma questão real do mesmo conteúdo que a justifique,
+// em docs/revisao/<m>/justificativas.json, uma lista por conteúdo:
+//   "<conteúdo>": [ { "frase": "...", "questoes": ["P..."], "porque": "...", "fonte": "Título — URL" (só na frase nova) },
+//                   { "frase": "...", "nao_cai": "motivo" } ]     slide inteiro fora do que cai, à espera de decisão
+// As matérias ainda não revistas têm as frases de 31/12/2026 em docs/revisao/frases-sem-justificativa.json: essa lista só
+// pode diminuir. Prende pela frase, não pela posição do slide: mudar a ordem ou pôr um slide no meio não quebra nada.
+import { describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { frasesPedidas } from '../../scripts/frasesPedidas';
+
+const RAIZ = join(__dirname, '..', '..', '..');
+const PASTA = join(RAIZ, 'docs', 'revisao');
+const ler = (p: string) => JSON.parse(readFileSync(p, 'utf-8'));
+type Justificativa = { frase: string; questoes?: string[]; porque?: string; fonte?: string; nao_cai?: string };
+
+/** Matérias com todas as frases lidas: nelas não se aceita frase da lista antiga. */
+const PRONTAS = ['bio'];
+const frases = frasesPedidas(PASTA);
+const antigas = ler(join(PASTA, 'frases-sem-justificativa.json')) as Record<string, string[]>;
+const materias = [...new Set(frases.map((f) => f.m))];
+const just = Object.fromEntries(materias.map((m) => {
+  const p = join(PASTA, m, 'justificativas.json');
+  return [m, existsSync(p) ? ler(p) as Record<string, Justificativa[]> : {}];
+}));
+
+describe('frase pedida nos slides: só entra com questão real que a justifique', () => {
+  for (const m of materias) {
+    it(`${m}: toda frase tem justificativa${PRONTAS.includes(m) ? '' : ' ou é uma das antigas, sem mudança'}`, () => {
+      const faltam = frases.filter((f) => f.m === m).filter((f) => {
+        const j = just[m][f.sub]?.find((x) => x.frase === f.frase);
+        if (j) return !(j.nao_cai || (j.questoes?.length && j.porque));
+        return PRONTAS.includes(m) || !antigas[f.sub]?.includes(f.frase);
+      }).map((f) => `${f.id}: ${f.frase}`);
+      expect(faltam).toEqual([]);
+    });
+  it.skipIf(!existsSync(join(RAIZ, 'app', 'public', 'conteudo', m, 'banco.json')))(`${m}: a questão citada está no ar e é do mesmo conteúdo`, () => {
+      const banco = new Map((ler(join(RAIZ, 'app', 'public', 'conteudo', m, 'banco.json')) as { id: string; sub: string; pendente?: string; retirada?: unknown }[]).map((q) => [q.id, q]));
+      // questão pode sair do ar depois (anulada): basta uma das citadas continuar valendo
+      const ruins = Object.entries(just[m]).flatMap(([sub, l]) => l.filter((j) => !j.nao_cai && !j.questoes!.some((q) => { const x = banco.get(q); return x && !x.pendente && !x.retirada && x.sub === sub; })).map((j) => `${sub}: ${j.frase}`));
+      expect(ruins).toEqual([]);
+    });
+  }
+  it('sem sobra: justificativa e lista antiga só de frase que existe', () => {
+    const tem = new Set(frases.map((f) => `${f.sub}|${f.frase}`)), pronta = new Set(frases.filter((f) => PRONTAS.includes(f.m)).map((f) => f.sub));
+    expect(Object.values(just).flatMap((j) => Object.entries(j)).flatMap(([sub, l]) => l.map((x) => `${sub}|${x.frase}`)).filter((x) => !tem.has(x))).toEqual([]);
+    expect(Object.entries(antigas).flatMap(([sub, l]) => l.filter((f) => pronta.has(sub) || !tem.has(`${sub}|${f}`)).map((f) => `${sub}|${f}`))).toEqual([]);
+  });
+});

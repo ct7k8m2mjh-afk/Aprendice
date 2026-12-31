@@ -129,7 +129,7 @@ export const desenho = (H, E = linha.fim) => {
   const LX = 460, LY = y0 + 25;
   f += some(caixa(LX, LY, N.n, TN, true), E.a5); n += some(rot(LX, LY, N.n, TN), deixa(E.v5)) + rot(LX + TN * 0.78, LY, 'amigos', TN, { a: 'start' });
   // a conta: a soma, e à direita a média, com o resultado na maior letra
-  const { L1, L2 } = linhas(H), PA = TC * 1.24, S = (i) => 58 + i * PA, SI = S(4) + TC * 0.55, S20 = SI + TC * 1.2, MX = S20 + TC * 1.9, IG = MX + largura('média', TC) + TC * 0.3, FX = IG + TC * 1.35, IG2 = FX + TC * 0.85, XR = IG2 + TC * 0.75 + largura('4', TM) / 2, m = (x, y, q, op = {}) => escreve(x, y, q, TC, op), em = (x, y) => ({ x, y, l: 'mao', dx: TC * 0.1, T: TC }), qd = (x, y, q) => caixa(x + TC * 0.1, y, q, TC), YA = L2 - TC * 0.5, YB = L2 + TC * 0.5;
+  const { L1, L2 } = linhas(H), PA = TC * 1.24, S = (i) => 58 + i * PA, SI = S(4) + TC * 0.55, S20 = SI + TC * 1.2, MX = S20 + TC * 1.9, IG = MX + largura('média', TC) + TC * 0.3, FX = IG + TC * 1.35, IG2 = FX + TC * 0.85, XR = IG2 + TC * 0.75 + largura('4', TM) / 2, m = (x, y, q, op = {}) => escreve(x, y, q, TC, op), em = (x, y) => ({ x, y, l: 'mao', dx: TC * 0.1, T: TC }), qd = (x, y, q) => caixa(x + TC * 0.1, y, q, TC), YA = L2 - TC * 0.5, YB = L2 + TC * 0.58;
   V.forEach((q, i) => {
     const p = E['s' + i], prox = i < 4 ? E['s' + (i + 1)] : E.soma; if (p <= 0) return;
     n += (i ? some(m(S(i) - PA / 2, L1, '+'), lim(p * 5 - 1)) : '') + (p >= 1 ? m(S(i), L1, q) : ''); f += p >= 1 ? some(qd(S(i), L1, q), 1 - lim(prox * 6)) : '';

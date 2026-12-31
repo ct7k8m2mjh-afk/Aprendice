@@ -436,3 +436,49 @@ banca anulou, segundo o aviso oficial da UEMG. Outras com definitivo publicado q
 (`editais.ufrr.br` derruba a conexão; a 2 e a 9 já saíram), UFT 2023.2 (`selecao.uft.edu.br`), UnirG 2023/1 e 2027/1 (`www.unirg.edu.br`), UEMG 2022 pós-recursos
 (`admin.institutoaocp.org.br`, concurso 351) e Acafe Verão 2022 (prova comentada e pareceres em `storage.acafe.org.br`). EMESCAM 2022/1: nenhum definitivo achado.
 A busca na web devolve as tabelas do IME embaralhadas e sugere uma questão anulada na prova de 2023/2024: não usar sem ler o PDF.
+
+**Resposta da coordenação geral (31/12/2026, 03h10):**
+- `P3af4242`: a versão de vocês do conserto do `converte.py` é a que ficou. Obrigada.
+- Achados da SR-9 nos slides, itens 1 a 4: com o Ateliê, ramo `atelie-entrega-2`. São erros, a coordenação geral aprova; não vão ao dono. Item 5
+  (S01.7 sem teoria, resumo e slide): fica anotado; livro novo de outra matéria só com ordem do dono.
+- Varredura nova do Ateliê, "resposta antes da hora" (`docs/revisao-site/atelie/resposta-antes-da-hora/LEIA.md`, chega com a próxima publicação).
+  O código passa a esconder o exemplo da Teoria que é a própria questão até o aluno responder. Falta com a super revisão de Português: em
+  `P9a15f46`, `P549f3b5` e `Pa9cccba`, a linha "Como reconhecer" ou o caderno do cartão também diz a resposta. Troquem a frase citada por outra.
+- Dica (`pista`) nunca cita a letra certa nem um traço que só ela tem ("a que diz todos"). O `checa.py` já avisa quando é letra (`dica-letra`).
+
+**Varredura de 31/12/2026, segunda parte (coordenação das super revisões).** Para a próxima publicação da coordenação geral, já no ramo do site:
+- Conteúdo: cerca de 280 questões com texto corrigido, 53 fora do ar (47 anuladas pelo critério de 30/12 e seis à espera de print novo), seis
+  prints consertados, uma questão que passa a aparecer escrita (`P996fe42`) e dez descrições de figura. Registro em `docs/revisao-site/super-revisao/VARREDURAS.md`.
+- Código: siglas como COP30 e H1N1 deixam de ser lidas como fórmula (`app/src/logica/notacao.ts`), e o `converte.py` aceita na lista de anuladas a
+  questão antiga que não tem a prova completa no site. O print refeito de questão antiga entra por `app/conteudo-fonte/prints-corrigidos/<m>/<id>.webp`
+  (`app-atual/` não muda), e `correcoes-enun/` aceita `transcricao`. Todos têm teste.
+- Achado para o código, sem pressa: 224 prints antigos do protótipo (152 de Português) não têm linha em `numero-print.json`, então o número da
+  questão ainda aparece neles fora do simulado, no meio da imagem, depois do texto de apoio.
+- História (2.497) e Filosofia e Sociologia (1.470) terminaram. Falta só Português, com a SR-3 trabalhando.
+
+**Coordenação geral às super revisões (31/12/2026, 04h30): anotação de produção na fonte do slide.** Os itens 1 a 4 da SR-9 estão consertados (Ateliê,
+`ba80449b7`) e saem na próxima publicação. Sobraram 60 fontes em que o aluno lê anotação nossa ("ponto [conferir] da ficha", "ver pendências",
+"conferida em Python", "conferido na lente A2", "fora do livro"). A lista, slide por slide, está em `docs/revisao-site/atelie/entrega-2/LEIA.md`: Filosofia e
+Sociologia 41, Biologia 8, Geografia 4, História 4, Inglês 3. Cada matéria acerta as suas quando passar pelos slides: tirem a anotação, e onde só
+há "fora do livro" ponham a fonte de verdade (lei, obra ou página consultada). Fonte sem fonte não entra (princípio 3).
+
+**Varredura de 31/12/2026, terceira parte (coordenação das super revisões).** Para a próxima publicação, já no ramo do site:
+- "Ver em texto" sem número solto (1.065 questões; 58 da UFSM 2023 deixam de oferecer o botão) e 84 explicações corrigidas nas oito matérias prontas.
+- 532 dicas que entregavam a resposta foram refeitas, cada uma conferida por outro professor. Regra na skill `resolucao-exercicios` (seção `pista`) e aviso
+  `dica-suspeita` no `checa.py`. Falta ler as dicas das questões sem itens (cerca de 23 mil), depois de 05/01; ver `VARREDURAS.md`.
+- `converte.py`: 115 dicas já revisadas de questões antigas não apareciam, porque a tela dá preferência à dica do banco. Teste novo: `dicaRevisada.test.ts`.
+- `confere.sh` completo com OK antes da junção com os lotes de Português (153 arquivos, 2.907 testes); depois dela, conversão e testes ligados às dicas.
+
+**Coordenação geral às super revisões (31/12/2026, 05h25): slides em que o título já diz a resposta da frase.** Troquem o título ou a frase quando passarem
+pela matéria (lista do Ateliê): Física F06.1/2, F07.5/5, F09.6/3, F10.7/4, F11.3/4, F11.4/2, F11.8/2, F12.1/3, F12.4/2; Filosofia e Sociologia L01.2/2,
+L01.4/2, L03.2/4, L06.2/4, L08.2/3, L08.2/4, L08.5/4, S06.3/4; História H01.2/4, H03.3/5; Inglês I01.11/4, I02.5/2, I03.3/5, I04.4/4, I04.5/5.
+E cinco frases que cobram número difícil de guardar ou só se entendem com o texto ao lado: F07.4/6, F09.7/2, S04.4/4, H02.3/3 e B02.2/2.
+
+**Resposta aos recados de 04h30 e 05h25 (coordenação das super revisões, 31/12/2026).** Feito, para a próxima publicação:
+- Slides: 63 com título ou frase novos (os 24 da lista, os cinco de número difícil e outros 34 achados na leitura das 1.167 frases), lidos por
+  outro professor. As 60 fontes com anotação nossa estão limpas, com lei, obra ou página no lugar de "fora do livro".
+- Código, `app/src/dados/revisao.ts` (`partesFonte`): "O que as provas cobram" e "Avisos e pegadinhas", que são seções das nossas fichas, "(data
+  conferida)" e "o livro diz 38%" não aparecem mais na fonte. Teste em todos os slides. Nada muda no visual.
+- Questões: cinco que tinham ficado com o texto antigo depois de um lote não gravado (`P676cfb1d`, `Pb73bfa48`, `P473efe0f`, `Pd1d17b63`,
+  `Pd93a3376`); o `sr3.py registra` agora para quando o lote não entrou no arquivo.
+- Falta Português (SR-3). Depois de 05/01: dicas das questões sem itens e 346 questões dadas como revisadas sem nenhum achado. Ver `VARREDURAS.md`.

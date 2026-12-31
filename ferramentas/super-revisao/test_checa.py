@@ -48,10 +48,19 @@ def test_citacao_da_prova_nao_avisa():
 
 
 def test_sem_motivo():
-    for ruim in ('Inclui a II, falsa, e deixa de fora a III.', 'A II e a V são falsas.', 'Só a III é verdadeira.', 'Deixa de fora a I e a III, que também estão corretas.'):
+    for ruim in ('Inclui a II, falsa, e deixa de fora a III.', 'A II e a V são falsas.', 'Só a III é verdadeira.', 'Deixa de fora a I e a III, que também estão corretas.',
+                 'Inclui a 2, a 3 e a 4, todas falsas, e deixa de fora a 1.'):
         assert 'sem-motivo' in tipos(res(erradas={'A': ruim})), ruim
     for bom in ('Inclui a II, mas a glicólise ocorre no citosol.', '1 sai de esquecer o 2.', 'Inclui a I, falsa: são 64 códons, não 16.'):
         assert 'sem-motivo' not in tipos(res(erradas={'A': bom})), bom
+
+
+def test_resposta_falsa():
+    q = dict(Q, enun='Sobre as vitaminas, assinale a INCORRETA.\nA) A vitamina C evita o escorbuto.\nB) A vitamina K está associada ao raquitismo.')
+    copia = 'Alternativa B — A vitamina K está associada ao raquitismo.'
+    assert 'resp-falsa' in tipos(res(resposta=copia), q)
+    assert 'resp-falsa' not in tipos(res(resposta='Alternativa B — é a incorreta: o raquitismo vem da falta de vitamina D.'), q)
+    assert 'resp-falsa' not in tipos(res(resposta=copia), dict(q, enun=q['enun'].replace('INCORRETA', 'correta')))
 
 
 def test_passo_raso():
@@ -68,6 +77,32 @@ def test_dica_letra():
         assert 'dica-letra' in tipos(res(pista=ruim), q), ruim
     for bom in ('Complete o quadrado e olhe o vértice.', 'Na C, conte os lados.', 'Calcule f(x) = Ax + B antes.', 'Pense em quem bebe e em que hora.'):
         assert 'dica-letra' not in tipos(res(pista=bom), q), bom
+
+
+def test_dica_suspeita():
+    """A dica não põe item nem palavra sob suspeita: o aluno acertaria sem saber a matéria (varredura de 31/12/2026)."""
+    q = {'gab': 'C', 'alts': {'A': 'I', 'B': 'II', 'C': 'III'}}
+    for ruim in ('Desconfie de "não são reconhecidas" e "imutável".', 'Desconfie das afirmativas II e III.', 'Leia I e V procurando o erro.',
+                 'Comece pela IV: a corrente do Golfo é mesmo fria?', 'Atenção às palavras "não" (IV) e "apenas" (V).'):
+        assert 'dica-suspeita' in tipos(res(pista=ruim), q), ruim
+    for bom in ('Em cada afirmativa, compare a data do fato com a data do texto.', 'O narrador começa a desconfiar em que frase?',
+                'Lembre o que cada pensador diz sobre a origem da desigualdade.',
+                'Para cada alternativa, pergunte: esse mecanismo é mesmo do autor que ela cita?'):
+        assert 'dica-suspeita' not in tipos(res(pista=bom), q), bom
+
+
+def test_fim_vazio():
+    for ruim in ({'faz': 'Conclua', 'conta': 'alternativa D', 'porque': 'É a correta.'}, {'faz': 'Conclua', 'conta': '→ B', 'porque': 'A alternativa B é a correta.'},
+                 {'faz': 'Conclua', 'conta': '', 'porque': 'É a alternativa C.'}):
+        assert 'fim-vazio' in tipos(res(passos=[ruim])), ruim
+    for bom in ({'faz': 'Conclua', 'conta': '2/4 = 50%: alternativa C', 'porque': 'É a metade.'}, {'faz': 'Conclua', 'conta': 'alternativa B', 'porque': 'Só o rato tem as duas marcas.'}):
+        assert 'fim-vazio' not in tipos(res(passos=[bom])), bom
+
+
+def test_marca_crua():
+    assert 'marca-crua' in tipos(res(armadilha='O gênero ~~Aedes~~ transmite a dengue.'))
+    assert 'marca-crua' in tipos(res(armadilha='"é **INCORRETO** afirmar"'))
+    assert 'marca-crua' not in tipos(res(armadilha='O verbo cabe na lacuna: ____.'))
 
 
 def test_campo_oculto():
