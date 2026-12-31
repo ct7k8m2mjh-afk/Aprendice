@@ -418,6 +418,9 @@ def converte_materia(m, amostra_ids=None):
         flash = novo.get('flash', flash)
         flash_img = novo.get('flash_img', flash_img)
         dic_extra = novo.get('dic_extra') or []  # formas novas para o corretor (revisão pedagógica, 17/12/2026)
+        # frases para completar reescritas (31/12/2026): o protótipo não se altera; {id: {campos que mudam}} vai por cima
+        for f in (d.get('essencial') or {}).get('completar') or []:
+            f.update((novo.get('completar') or {}).get(f['id']) or {})
     else:
         dic_extra = []
     materia = {
