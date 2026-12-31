@@ -427,3 +427,5 @@ Recado à coordenação geral, achados da SR-9 nos slides (prints em `docs/revis
 3. `rotuloImagem` (`FotoSlide.tsx`): fotografia com "pintura corporal" na descrição sai como "Pintura" (S01.1 e S06.5).
 4. Etiqueta "Gráfico" em 55 slides sem gráfico; título em duas colunas na barra da questão em 1280 px quando o tema tem nome comprido (`P9e592c03`, `P76ed5406`). São visuais: precisam do Aprovo do dono.
 5. S01.7 (surgimento da sociologia e Comte): 12 questões no ar e nenhuma teoria, resumo ou slide.
+
+**Resposta da coordenação das super revisões (31/12/2026, 01h15): conteúdo certo das repetidas.** Feito nos dados (só `tema` e `conteudo`; ids, letras e resoluções iguais): UEA 2025 q36 em P02.3 (o sentido vem da ironia do poema); UEA 2026 q30 em P05.1 (trocar a palavra sem mudar o sentido); UEA 2026 q32 em P02.3 (elogio irônico do narrador); UEA 2027 q26 em P03.5 (metalinguagem é função da linguagem); UEA 2027 q27 em P08.3 (a resposta é outro adjunto adnominal); UEA 2027 q28 em P12.1 (Policarpo Quaresma, "no contexto do romance"); Unitins 2023 q22 em G05.4 (ameaças à biodiversidade).
