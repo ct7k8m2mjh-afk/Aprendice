@@ -6,7 +6,7 @@
  *
  * Marcas do texto: `**negrito**` · `$…$` conta (LaTeX das revisões; a fração sai sempre empilhada) · quebra de linha ·
  * `[cos:…]` e `[sen:…]` nas cores do cosseno e do seno · `[r:…]` a resposta, marcada num tom suave · `[n:…]` não quebra no
- * fim da linha · `[m:a|b;c|d]` matriz · `[d:a|b;c|d]` determinante · `[b:n;k]` número binomial. As marcas podem ir umas
+ * fim da linha · `[f:…]` a parte que se guarda (a letra maior da página, folha.css, `.fo-prio`) · `[m:a|b;c|d]` matriz · `[d:a|b;c|d]` determinante · `[b:n;k]` número binomial. As marcas podem ir umas
  * dentro das outras. Aqui não há desenho: o HTML sai de ui/revisao-livro/folha/html.ts.
  */
 import { analisaLatex, type NoMat } from './latex';
@@ -45,7 +45,7 @@ export interface FolhasTopico { id: string; folhas: Folha[] }
 
 /* ============================================================ texto com marcas */
 
-export type MarcaTexto = 'cos' | 'sen' | 'r' | 'n';
+export type MarcaTexto = 'cos' | 'sen' | 'r' | 'n' | 'f';
 export type NoFolha =
   | { t: 'txt'; v: string }
   | { t: 'mat'; nos: NoMat[] }
@@ -54,7 +54,7 @@ export type NoFolha =
   | { t: 'quadro'; m: 'm' | 'd' | 'b'; lin: NoFolha[][][] }
   | { t: 'br' };
 
-const MARCA = /^\[(cos|sen|r|n|m|d|b):/;
+const MARCA = /^\[(cos|sen|r|n|m|d|b|f):/;
 /** o fim da marca que começa em `i` (o colchete que fecha), pulando as contas e os colchetes de dentro */
 function fimDaMarca(s: string, i: number): number {
   let prof = 0;
@@ -157,7 +157,7 @@ function confereTexto(s: string, onde: string, er: string[]) {
   const semMat = s.replace(/\$[^$]*\$/g, '');
   if ((s.match(/\$/g) || []).length % 2) er.push(`${onde}: cifrão sem par`);
   if ((s.match(/\*\*/g) || []).length % 2) er.push(`${onde}: negrito sem par`);
-  for (const m of semMat.matchAll(/\[(cos|sen|r|n|m|d|b):/g)) if (fimDaMarca(s, s.indexOf(m[0])) < 0) er.push(`${onde}: marca ${m[0]} sem fechar`);
+  for (const m of semMat.matchAll(/\[(cos|sen|r|n|m|d|b|f):/g)) if (fimDaMarca(s, s.indexOf(m[0])) < 0) er.push(`${onde}: marca ${m[0]} sem fechar`);
   if (FRACAO_NA_LINHA.test(semMat.replace(/\b(?:km|m|cm|g|L)\/(?:h|s|min|L|cm|m)\b[²³]?/g, ''))) er.push(`${onde}: fração ou raiz fora de $…$ ("${s.slice(0, 50)}")`);
   if (/<\/?[a-z]/i.test(s)) er.push(`${onde}: tem HTML`);
 }
