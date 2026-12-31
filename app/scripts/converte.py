@@ -605,7 +605,11 @@ NOTA_INTERNA = re.compile(
     r'brasil\s*escola|brasilescola|mundo\s*educa|prepara\s*enem|infoescola|estrat[eé]gia|curso[\s-]objetivo|'
     r'acesso autom|\bdono\b|\bdrive\b|c[oó]pia|daqui|n[aã]o respond|gab_preliminar|pacote|sess[aã]o d|tirad[oa] d|'
     r'\bocr\b|\btls\b|rob[oô]s|web\.archive|https?:|\w\.(?:br|com|org)\b|\bachad[oa]|apagad|reconferir|'
-    r'n[aã]o conferid|arquivo|\blink\b|baixad|obtid|bloqueia', re.I)
+    r'n[aã]o conferid|arquivo|\blink\b|baixad|obtid|bloqueia|nota de rodap[eé]|no p[eé] da p[aá]gina', re.I)
+# a nota aparece logo acima de "Começar simulado": número de questão com a letra do gabarito é a resposta por escrito
+# (31/12/2026, varredura "resposta antes da hora": 9 questões em 8 provas)
+NOTA_LETRA = re.compile(r'\b[Gg]abarito\s+(?:[ée]\s+)?[A-E]\b|\b[Qq]\.?\s*\d+\s*[=:]\s*[A-E]\b|\b(?:de|do)\s+[A-E]\s+para\s+(?:[oa]\s+)?[A-E]\b|'
+                        r'\b[A-E]\s+(?:passou|mudou|foi)\s+(?:a|para)\s+[A-E]\b|\b(?:letra|alternativa|resposta)\s+[A-E]\b')
 
 # reescritas de frases da coleta que têm uma parte útil ao aluno (aplicadas antes do filtro)
 NOTA_REESCRITA = [
@@ -627,7 +631,7 @@ NOTA_REESCRITA = [
 def _sem_parenteses_internos(s):
     """Tira os parênteses (sem aninhar) que trazem detalhe interno."""
     while True:
-        novo = re.sub(r'\s*\(([^()]*)\)', lambda m: '' if NOTA_INTERNA.search(m.group(1)) else m.group(0).replace('(', '\0').replace(')', '\1'), s)
+        novo = re.sub(r'\s*\(([^()]*)\)', lambda m: '' if NOTA_INTERNA.search(m.group(1)) or NOTA_LETRA.search(m.group(1)) else m.group(0).replace('(', '\0').replace(')', '\1'), s)
         if novo == s:
             return s.replace('\0', '(').replace('\1', ')')
         s = novo
@@ -695,6 +699,11 @@ def nota_aluno(nota, prova=None):
         f = _sem_parenteses_internos(f.strip().rstrip('.'))
         trechos = []
         for t in _divide_fora_de_parenteses(f, '; '):
+            m = NOTA_LETRA.search(t)
+            if m:
+                # sem a letra, o que vem antes da vírgula fica solto ("a 32, na mesma página"): só vale o trecho antes de ': '
+                k = t.rfind(': ', 0, m.start())
+                t = t[:k] if k > 0 else ''
             m = NOTA_INTERNA.search(t)
             if m:
                 # corta no último ', ' ou ': ' (fora de parênteses) antes do detalhe interno
@@ -710,7 +719,7 @@ def nota_aluno(nota, prova=None):
             s = '; '.join(trechos)
             out.append(s[0].upper() + s[1:] + '.')
     texto = ' '.join(out)
-    assert not NOTA_INTERNA.search(texto), texto
+    assert not NOTA_INTERNA.search(texto) and not NOTA_LETRA.search(texto), texto
     return texto
 
 

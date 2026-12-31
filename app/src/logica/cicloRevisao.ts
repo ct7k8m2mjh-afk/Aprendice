@@ -106,8 +106,10 @@ export function opcoesFormula(tema: TemaRevisao, sub: string, k: number): { opco
   // as distratoras: das outras, as de tamanho mais parecido (não dá para acertar pelo comprimento)
   const dist = outras.sort((a, b) => Math.abs(a.length - certa.length) - Math.abs(b.length - certa.length) || a.localeCompare(b)).slice(0, 2);
   const todas = [certa, ...dist];
-  const semente = [...(sub + '#' + k)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const ordem = todas.map((_, i) => i).sort((a, b) => ((a * 7919 + semente) % 13) - ((b * 7919 + semente) % 13) || a - b);
+  // cada opção recebe uma nota própria. A conta de antes somava só 2 de uma opção para a outra, e a certa saía em primeiro em 87 dos
+  // 108 slides (31/12/2026)
+  const nota = (f: string) => { let h = 2166136261; for (const c of `${sub}#${k}#${f}`) h = Math.imul(h ^ c.codePointAt(0)!, 16777619); h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^ (h >>> 16)) >>> 0; };
+  const ordem = todas.map((_, i) => i).sort((a, b) => nota(todas[a]) - nota(todas[b]) || a - b);
   return { opcoes: ordem.map((i) => todas[i]), certa: ordem.indexOf(0) };
 }
 

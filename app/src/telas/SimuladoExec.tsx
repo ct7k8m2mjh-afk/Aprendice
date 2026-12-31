@@ -333,14 +333,16 @@ export function SimuladoExec() {
     return (i: number) => { const j = origem ? origem.itens.findIndex((x) => x.id === sim?.itens[i]?.id) : -1; return doResultado && j >= 0 ? posDoItem(doResultado, j) : posDoItem(casas, i); };
   }, [origem, prova, casas, sim?.itens]);
 
-  useEffect(() => {
-    if (!sim || !it) return;
+  // questão nova: o estado dela nasce aqui, durante o desenho. Num efeito, ela era pintada primeiro como corrigida, com a letra certa em
+  // verde (31/12/2026, mesma regra de telas/Questao.tsx)
+  const chaveQ = sim && it ? `${sim.sid}:${sim.i}:${it.id}` : '';
+  const [vista, setVista] = useState('');
+  if (sim && it && vista !== chaveQ) {
     const r = sim.resp[it.id];
-    setEscolha(r?.letra || null); setRiscadas(new Set());
+    setVista(chaveQ); setEscolha(r?.letra || null); setRiscadas(new Set());
     setRevelado(sim.modo === 'treino' && viuCorrecao(sim, r));
-    tQ.current = Date.now();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sim?.i, sim?.sid]);
+  }
+  useEffect(() => { tQ.current = Date.now(); }, [chaveQ]);
   useEffect(() => { if (q && it?.m && !it.p && sim?.modo === 'treino') carregaResolucoes(it.m, q.sub).then(setRes); }, [q, sim?.modo, it]);
 
   // o print da próxima questão chega antes, enquanto o aluno resolve esta (a questão em texto não usa o print)

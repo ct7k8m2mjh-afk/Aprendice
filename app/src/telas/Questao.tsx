@@ -134,15 +134,19 @@ export function QuestaoTela() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mc, q?.sub, q?.id, ctx, nv, !!doDia]);
 
-  useEffect(() => {
-    setPista(false); setRiscadas(new Set()); setAba('res');
-    { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; } // a questão nova começa do começo do texto
+  // questão nova: tudo volta ao começo aqui, durante o desenho, e não num efeito. No efeito ela era pintada primeiro com o estado da
+  // anterior: a letra certa dela piscava em verde, com "A resposta correta é…" (31/12/2026, varredura "resposta antes da hora")
+  const chaveQ = `${ctx}:${m}:${id}`;
+  const [vista, setVista] = useState('');
+  if (vista !== chaveQ) {
+    setVista(chaveQ); setPista(false); setRiscadas(new Set()); setAba('res');
     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12). Na
     // revisão vale só a resposta dada nela: a questão que o aluno errou antes, no conteúdo, abre em branco (30/12/2026)
     const dada = ctx !== 'revisao' ? respostaDaVisita(id)?.letra as Letra | undefined
       : doDia ? doDia.find((x) => x.m === m && x.id === id)?.letra : dadasRev.current.get(id);
     setEscolha(dada || null); setRevelado(!!dada);
-  }, [id, ctx]); // eslint-disable-line react-hooks/exhaustive-deps
+  }
+  useLayoutEffect(() => { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; }, [id, ctx]); // a questão nova começa do começo do texto
 
   const lista: ItemRevisao[] = doDia || fila.map((x) => ({ m, id: x.id }));
   const pos = lista.findIndex((x) => x.m === m && x.id === id);
@@ -308,7 +312,8 @@ export function QuestaoTela() {
   );
   const dicaAberta = pista && textoPista && <div className="pista"><Icone nome="lampada" tam={18} /><p>{textoPista}</p></div>;
   const resposta = (
-    <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
+    // key: sem ela, o verde e o vermelho da questão anterior se apagam aos poucos em cima das letras da nova
+    <RespostaCartao key={q.id} q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
       aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
       mostrarTexto={altTexto} noPainel={respNoPainel}
       antes={respNoPainel ? <>{jaRespondida}{perguntaAoLado && <PerguntaNoPainel q={q} />}</> : undefined} depois={respNoPainel ? dicaAberta : undefined}>

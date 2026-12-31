@@ -15,6 +15,7 @@ import { CabMateria, FaixaTemas } from './Materia';
 import { comContasMarcadas, comFracoes, comNegrito, IndiceMaiusculo } from '../ui/Fracao';
 import { cadernoComLatexEhTexto, contaEhTexto, fraseLongaSemConta, materiaDoCodigo } from '../logica/fracao';
 import type { CartaoTeoria, Figura, MateriaId, Modulo } from '../dados/tipos';
+import { esqueceRespostas } from '../logica/historico';
 import { Formula, TextoMat, ehLatex } from '../ui/Formula';
 import { pontosDaFrase } from '../logica/caderno';
 import { useIndiceRevisao, useResumos } from '../dados/revisao';
@@ -278,7 +279,7 @@ export function Tema() {
           </div>
         )}
         <div className="tp-acoes">
-          {destino && <Link to={`/m/${m}/q/${destino}?ctx=escada`} className="btn tp-comecar"><Icone nome="raio" />{p.feitas === 0 ? 'Começar' : alvo ? 'Continuar' : 'Refazer'}</Link>}
+          {destino && <Link to={`/m/${m}/q/${destino}?ctx=escada`} className="btn tp-comecar" onClick={() => { if (!alvo) esqueceRespostas(todas.map((x) => x.id)); }}><Icone nome="raio" />{p.feitas === 0 ? 'Começar' : alvo ? 'Continuar' : 'Refazer'}</Link>}
           {todas.length > 0 && <p className="tp-comp num">Do mais fácil ao mais difícil</p>}
           {temRev && (
             <button className="btn sec tp-teo tp-rev" aria-pressed={aba === 'revisao'} onClick={() => setQs(aba === 'revisao' ? {} : { aba: 'revisao' })}>

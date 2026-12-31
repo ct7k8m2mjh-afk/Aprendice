@@ -283,7 +283,7 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
       <div className={'q-grade' + (feita && fase === 3 ? ' respondida' : '')}>
         <article className="folha q-cartao">
           <EnunciadoQuestao m={m} q={q} fonteEmBaixo={emTexto} antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>} />
-          <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={!!feita} riscadas={riscadas}
+          <RespostaCartao key={q.id} q={q} escolha={escolha} aoEscolher={setEscolha} revelado={!!feita} riscadas={riscadas}
             aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
             mostrarTexto={emTexto}>
             {!feita ? (

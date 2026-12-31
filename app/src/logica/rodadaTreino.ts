@@ -32,3 +32,24 @@ export function semItensQueSairam(s: SessaoTreino, existe: (id: string) => boole
   const it = s.it.filter((x, k) => k < s.i || x.k === 'q' || existe(x.id));
   return it.length === s.it.length ? s : { ...s, it };
 }
+
+/** Um item da rodada visto pelo que pergunta e pelo que responde (flashcard: frente e verso; frase: a frase e a palavra que falta). */
+export interface PecaRodada { texto: string; resp: string }
+
+const palavras = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^\p{L}\d]+/u).filter(Boolean).map((x) => (x.length > 4 ? x.replace(/s$/, '') : x)).join(' ');
+
+/**
+ * Um item entrega a resposta do outro: os dois têm a mesma resposta (a correção do primeiro mostra a do segundo) ou o enunciado de um
+ * traz a resposta do outro. Número e resposta de até 3 letras não contam: coincidem à toa.
+ */
+export function seRespondem(a: PecaRodada, b: PecaRodada): boolean {
+  const ra = palavras(a.resp), rb = palavras(b.resp), vale = (r: string) => r.length > 3 && !/^[\d ]+$/.test(r), dentro = (r: string, t: string) => ` ${palavras(t)} `.includes(` ${r} `);
+  return (vale(ra) && (ra === rb || dentro(ra, b.texto))) || (vale(rb) && dentro(rb, a.texto));
+}
+
+/** Os `n` primeiros da fila que não entregam nem recebem a resposta de quem já está na rodada; faltando, completa com os pulados. */
+export function semPares<T>(fila: T[], n: number, peca: (x: T) => PecaRodada, ja: PecaRodada[] = []): T[] {
+  const fica: T[] = [], pulados: T[] = [], na = [...ja];
+  for (const x of fila) { if (fica.length === n) break; const p = peca(x); if (na.some((o) => seRespondem(o, p))) pulados.push(x); else { fica.push(x); na.push(p); } }
+  return [...fica, ...pulados].slice(0, n);
+}

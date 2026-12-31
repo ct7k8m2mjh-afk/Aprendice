@@ -160,7 +160,7 @@ export function Escada() {
                 {lv.length > 0 && <span className={'num nv-acerto' + (fraco ? ' err' : '')}>{d.acerto === null ? 'Ainda sem respostas' : `${Math.round(d.acerto * 100)}% de acerto · ${plural(d.feitas, 'feita', 'feitas')}`}</span>}
                 {lvOutras.length > 0 && <span className="fraco nv-outras">{plural(lvOutras.length, 'questão', 'questões')} de outras regiões</span>}
                 {pv
-                  ? <Link to={`/m/${m}/q/${pv.id}?ctx=nivel&nv=${d.nivel}`} className="btn peq sec">Treinar {nomeNivel(d.nivel).toLowerCase()}</Link>
+                  ? <Link to={`/m/${m}/q/${pv.id}?ctx=nivel&nv=${d.nivel}`} className="btn peq sec" onClick={() => { if (feita(s.q[pv.id])) esqueceRespostas([...lv, ...lvOutras].map((x) => x.id)); }}>Treinar {nomeNivel(d.nivel).toLowerCase()}</Link>
                   : <span className="fraco" style={{ fontSize: 14 }}>Ainda sem questões neste nível</span>}
               </div>
             );
