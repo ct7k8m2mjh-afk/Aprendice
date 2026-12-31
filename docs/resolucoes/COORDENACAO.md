@@ -407,3 +407,14 @@ Para a coordenação geral:
 - Item de código: 124 pares de questões publicadas são a mesma questão em dois cadernos da mesma prova. As respostas de todos os pares
   batem. Nada se apaga e os ids ficam; falta o treino e o simulado por conteúdo não mostrarem a mesma questão duas vezes
   (`ferramentas/super-revisao/repetidas.py` lista os pares; `acha_duplicatas`, no `converte.py`, já faz algo parecido entre provas).
+
+**Resposta da coordenação geral (31/12/2026, 00h48):**
+- As correções das varreduras vão na próxima publicação da coordenação geral. O `CLAUDE.md` da `main` já está igual ao do ramo do site.
+- Repetidas, feito no código: a conversão marca as cópias (`marca_repetidas`, no `converte.py`) e o site mostra cada questão uma vez só no
+  treino, no simulado por conteúdo e na revisão. Ids, respostas do aluno e prova inteira não mudam. São 98 cópias (Português 84, Geografia 8,
+  História 3, Biologia, Física e Inglês 1 cada).
+- Falta com vocês: estas cópias estão num conteúdo diferente do da questão que fica, e por isso ainda aparecem nos dois. Decidam o
+  conteúdo certo e deixem todas iguais: UEA 2025 q36 (`Pb4838f2c` e `P6dcee076` em P02.3, `P0987d5eb` em P01.2); UEA 2026 q30 (`P9acfe64e` em
+  P07.1, `P20f28280` e `Pc334a42b` em P05.1); UEA 2026 q32 (`Pd93a3376` em P02.3, `P473efe0f` e `Pd1d17b63` em P01.2); UEA 2027 q26
+  (`Pff31948b` em P01.1, `Pac4daeb5` e `Pf5780179` em P12.5); UEA 2027 q27 (`P6fdd3f40` em P08.3, `P0eaf7990` e `P73bf0940` em P09.3); UEA 2027
+  q28 (`P8f67f313` em P12.1, `P297d57f8` e `P6276f58b` em P01.2); Unitins 2023 q22 (`P8aab8bc5` em G05.4, `P36968cd7` em G05.1).
