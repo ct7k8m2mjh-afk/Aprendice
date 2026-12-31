@@ -213,6 +213,7 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - P0d7c1401 (URCA 2023.2 q95, P03.5, oficial D; SR-3, 31/12): os dois professores marcaram C, com certeza baixa; a frase informa e opina ao mesmo tempo.
 - Pd78ad963 (UECE 2020.2 q11, P04.1, oficial A, definitiva; SR-3, 31/12): os dois professores marcaram D; a afirmação III, sobre as predicações, é defensável.
 - P274d8db7 (Unitins 2023/1 c2 q39, P04.1, oficial C; SR-3, 31/12): os dois professores marcaram E; a II é verdadeira pela gramática usual (oração sujeito de "é preciso").
+- Pb9f2caa5 (UFU 2023 1ª fase q50, P04.2, oficial D; SR-3, 31/12): os dois professores marcaram A (conclusão); "assim é que" aceita "portanto".
 - Confirmadas, não anuladas (31/12): P7dffd0b2 (PUC Minas Medicina 2022/2 q12, oficial B; a A é defensável para quem aceita "este" na retomada) e P28e29367 (Acafe 2025 Verão q2, oficial A): os dois professores às cegas chegaram à oficial; a ressalva está num campo visível.
 - Confirmada, não anulada: Pe96d3de9 (Fuvest 2027 q8, oficial D): os dois professores às cegas marcaram D com certeza alta.
 - P71b86b2c (UEMA PAES 2021 q7, oficial D): duas alternativas defensáveis: o "Senão" do poema vale "do contrário", que a gramática classifica como alternância (E), e a oficial é a D, adversidade.

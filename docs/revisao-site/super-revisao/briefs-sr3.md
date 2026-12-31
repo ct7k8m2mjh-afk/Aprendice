@@ -44,6 +44,9 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   "possessivo de 3ª pessoa é sempre anafórico" ("sua" pode ser "de você"); "o termo retomado vem sempre antes"; coesão referencial que "só retoma" (também antecipa);
   "disso/nesse/dele é pronome" (é preposição + pronome); "aspas = discurso direto"; "definido marca o já conhecido"; "volte até o último sujeito escrito"; "que" relativo retoma "o nome imediatamente anterior" (nem sempre: prove pelo sentido);
   "o" antes de verbo "é pronome" ("o zombarem" é artigo); "'o' só retoma masculino singular" (também retoma uma ideia inteira); teste "troque por o qual" só vale com o mesmo sentido; texto que diz "associado a" virar "causa"; em "faz-se justiça", "justiça" é sujeito, não objeto. `conta` do último passo nunca vazia.
+- **Conjunções, erros já vistos (31/12):** trocar "apesar de" por "embora" sem mudar o verbo; trocar "mas" por "e" como prova ("e" também pode opor); consequência
+  "tem de ser efeito acabado"; comparação "exige" tão... quanto (também se faz com "como"); exemplo "pede" "por exemplo" e causa "pede" "porque" ("como" faz os dois);
+  subjuntivo "transforma o fato em hipótese" (com "embora" fala de fato); "provavelmente" do texto dado como certo.
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
 - Confira por programa, antes de gravar: nenhuma letra antes do último passo; "É a X." com a letra do gabarito; citações literais.
