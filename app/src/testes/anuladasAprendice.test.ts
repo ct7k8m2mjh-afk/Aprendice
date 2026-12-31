@@ -86,7 +86,11 @@ describe.skipIf(!montado)('questões anuladas pelo Aprendice (fora do site)', ()
       expect(pub.fora?.anuladas_aprendice).toEqual(anul.map((q) => q.n).sort((a, b) => a - b));
       expect(planoDaProva(pub).itens.some((x) => LISTA[x.id])).toBe(false);
     }
-    expect([...vistas].sort()).toEqual(Object.keys(LISTA).sort());
+    // a que só existe no banco do protótipo (app-atual, sem a prova inteira no site) não tem simulado: basta estar fora do ar
+    const doPrototipo = new Set(['bio', 'qui', 'mat', 'por'].flatMap((m) => ler<{ banco: { id: string }[] }>(join(APP, '..', 'app-atual', m, 'dados.json')).banco.map((q) => q.id)));
+    const semProva = Object.keys(LISTA).filter((id) => !vistas.has(id));
+    for (const id of semProva) expect(doPrototipo.has(id), `${id}: não está em prova nenhuma nem no protótipo`).toBe(true);
+    expect([...vistas, ...semProva].sort()).toEqual(Object.keys(LISTA).sort());
   });
 
   it('URCA 2025.1: anuladas da banca, do Aprendice e indisponíveis ficam fora, e as 120 da prova estão todas contadas', () => {
