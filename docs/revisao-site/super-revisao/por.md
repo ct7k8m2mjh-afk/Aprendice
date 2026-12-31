@@ -204,6 +204,7 @@ Anuladas pelo Aprendice (em `app/conteudo-fonte/anuladas-aprendice.json`; saem n
 - Pb36032ab (Unimontes 2024 q5, P03.2, oficial A; SR-3, 31/12): nenhuma alternativa inteiramente certa, segundo os dois professores às cegas (um marcou D, o outro A com certeza baixa).
 - P6426a7ce (ENEM 2021 q43, P03.3, oficial D, confirmada em resoluções publicadas; SR-3, 31/12): dois de três professores marcaram B; o texto sustenta as duas leituras.
 - Pd233a30a (Acafe 2026 Inverno q9, P03.3, oficial D; SR-3, 31/12): os dois professores marcaram C, a única que trata dos movimentos, como o comando pede.
+- Pd8730ba0 (Unicamp 2020 1ª fase q67, P03.3, oficial B, confirmada em resoluções publicadas; SR-3, 31/12): os dois professores marcaram D e A; o "mesmo sendo" da B não opõe as ideias, e a A também se apoia no texto.
 - Confirmadas, não anuladas (31/12): P7dffd0b2 (PUC Minas Medicina 2022/2 q12, oficial B; a A é defensável para quem aceita "este" na retomada) e P28e29367 (Acafe 2025 Verão q2, oficial A): os dois professores às cegas chegaram à oficial; a ressalva está num campo visível.
 - Confirmada, não anulada: Pe96d3de9 (Fuvest 2027 q8, oficial D): os dois professores às cegas marcaram D com certeza alta.
 - P71b86b2c (UEMA PAES 2021 q7, oficial D): duas alternativas defensáveis: o "Senão" do poema vale "do contrário", que a gramática classifica como alternância (E), e a oficial é a D, adversidade.
