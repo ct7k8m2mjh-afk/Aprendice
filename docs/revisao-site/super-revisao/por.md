@@ -290,3 +290,5 @@ vale sobre qualquer nota anterior deste arquivo que mandasse manter a oficial.
 
 `P996fe42` (Fatec 2017 q53) aparece agora escrita, com o poema de Camilo Pessanha que faltava no print. `P7ee3116` (Fatec 2019 q54) saiu do ar até
 o print ser refeito com o caderno: falta o excerto com que as alternativas são comparadas.
+
+Varredura "sentido de dicionário" como sinônimo de literal (31/12, SR-3): o sentido figurado também está no dicionário; o que o define é afastar-se do literal. Corrigidas P2c96e244 (P01.2) e Pf1c764d2 (P02.2), já publicadas; em P05.2 se corrige nos lotes. Conferir ao chegar em P06.1 (Pf4ed647, P2bfc3a6a, P675d48a3, P37b980c4, Pb69670cb, P2d1bf76e), P10.4 P13e12fa2, P11.3 P98d53c6f e P12.3 P7281ff56. Varredura "alerta diz que a imagem não traz o texto", nas nove matérias: 9 avisos; ver no print em P05.2 P2572656 (já falso, sai no lote 1) e P10.5 P2d6face4.
