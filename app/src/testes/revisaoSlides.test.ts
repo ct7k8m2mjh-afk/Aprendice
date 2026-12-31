@@ -163,7 +163,7 @@ const tent = (ok: boolean, ts = 1) => ({ letra: 'A' as const, ok, ts, seg: 10 })
 describe('ciclo de 5 tempos', () => {
   it('nenhuma frase para lembrar tem uma palavra só como pista', () => {
     const uma = TEMAS.flatMap(({ t }) => Object.entries(t.slides).flatMap(([sub, l]) => l.flatMap((s, k) => (pedeTentativa(s) === 'frase' ? [s.destaque!] : s.tipo === 'fixe' ? linhasFixe(s) : [])
-      .map((f) => lacuna(f)).filter((x) => termos(x.pista).length < 2 && !/[:=;,]$/.test(x.pista) && termos(x.falta).length > 1).map((x) => `${sub}/${k + 1} ${x.pista} ___ ${x.falta}`))));
+      .map((f) => lacuna(f)).filter((x) => termos(x.pista).length < 2 && !/(?:[:=;,]| é| são)$/.test(x.pista) && termos(x.falta).length > 1).map((x) => `${sub}/${k + 1} ${x.pista} ___ ${x.falta}`))));
     expect(uma).toEqual([]);
   });
   const qs = [q('a', 1), q('b', 2), q('c', 3), q('d', 4), q('e', 5), q('f', 6), q('g', 7), q('h', 8), q('i', 9), q('j', 2)];
@@ -188,7 +188,9 @@ describe('ciclo de 5 tempos', () => {
     expect(lacuna('Aceleração = variação da velocidade dividida pelo tempo; no MUV, constante.').pista).toBe('Aceleração =');
     expect(lacuna('Movimento, repouso e trajetória dependem do referencial.').pista).not.toMatch(/\se$/);
     // uma palavra só não é pergunta (31/12/2026): 37 frases saíam assim ("Filosofia ___")
-    expect(lacuna('Filosofia é busca, não posse.')).toEqual({ pista: 'Filosofia é busca,', falta: 'não posse.' });
+    expect(lacuna('Filosofia é busca, não posse.')).toEqual({ pista: 'Filosofia é', falta: 'busca, não posse.' });
+    expect(lacuna('Preconceito é ideia; discriminação é ação.')).toEqual({ pista: 'Preconceito é ideia;', falta: 'discriminação é ação.' });
+    expect(lacuna('Espermiogênese é diferenciação, não divisão.').pista).toBe('Espermiogênese é');
     expect(lacuna('Livre-arbítrio ≠ liberdade.')).toEqual({ pista: 'Livre-arbítrio ≠', falta: 'liberdade.' });
     expect(lacuna("Negação de 'se p, então q': 'p e não q'.").pista).toBe("Negação de 'se p, então q':");
   });

@@ -113,14 +113,6 @@ export function opcoesFormula(tema: TemaRevisao, sub: string, k: number): { opco
   return { opcoes: ordem.map((i) => todas[i]), certa: ordem.indexOf(0) };
 }
 
-/** A tentativa que o slide pede de fato. Abre direto a fórmula sem outras do tema para comparar (não há escolha a fazer) e a frase que o título já diz. */
-export function perguntaDoSlide(tema: TemaRevisao, sub: string, k: number, s: Slide): 'frase' | 'formula' | null {
-  const p = pedeTentativa(s);
-  if (p === 'formula' && opcoesFormula(tema, sub, k).opcoes.length < 2) return null;
-  if (p === 'frase' && confereLacuna(lacuna(s.destaque!).falta, s.titulo) === 'a') return null;
-  return p;
-}
-
 /* ============================================================ lacunas ("lembrar sem olhar") */
 
 const FUNCAO = new Set(['e', 'de', 'da', 'do', 'das', 'dos', 'o', 'a', 'os', 'as', 'com', 'no', 'na', 'nos', 'nas', 'em', 'um', 'uma', 'é', 'são', 'que', 'se', 'por', 'para', 'ao', 'à']);
@@ -140,12 +132,15 @@ export function lacuna(frase: string): { pista: string; falta: string } {
   let k = 1;
   while (k < palavras.length - 1 && palavras.slice(0, k).join(' ').length < n * 0.3) k++;
   while (k > 1 && FUNCAO.has(palavras[k - 1].toLowerCase())) k--;
-  // uma palavra só não é pergunta ("Filosofia ___"): a pista vai até a primeira pausa da frase ("Filosofia é busca, ___") ou ganha a palavra seguinte
+  // uma palavra só não é pergunta ("Filosofia ___"): a pista vai até a primeira pausa da frase ("Preconceito é ideia; ___") ou ganha a palavra seguinte
   if (termos(palavras.slice(0, k).join(' ')).length < 2) {
     const pausa = [/[;:]$/, /,$/].map((r) => palavras.findIndex((w, i) => i > 0 && i < palavras.length - 1 && r.test(w)) + 1)
       .find((p) => p && palavras.slice(0, p).join(' ').length <= n * 0.7);
     if (pausa) k = pausa;
     else while (k < palavras.length - 1 && (termos(palavras.slice(0, k).join(' ')).length < 2 || FUNCAO.has(palavras[k - 1].toLowerCase()))) k++;
+    // "Filosofia é busca, não posse": a resposta é o que vem antes do "não"; a pista para no verbo ("Filosofia é ___")
+    const verbo = palavras[k].toLowerCase() === 'não' ? palavras.findIndex((w, i) => i < k && /^(?:é|são)$/.test(w)) + 1 : 0;
+    if (verbo) k = verbo;
   }
   return { pista: palavras.slice(0, k).join(' '), falta: palavras.slice(k).join(' ') };
 }

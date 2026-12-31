@@ -51,6 +51,8 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   subjuntivo "transforma o fato em hipótese" (com "embora" fala de fato); "provavelmente" do texto dado como certo;
   "desde que + indicativo = tempo" (também é causa); "para/por + infinitivo = finalidade/causa" como regra (vale o sentido da frase); "que integrante troca por isso" (quem troca é a oração
   inteira); "aonde = verbo de movimento" (decide a preposição "a" que o verbo pede: ir, chegar; jogar não); descarte "pediria/viria com tal conectivo".
+- **Tirinha e charge:** de quem é cada fala se vê pela ponta do balão no print; já saiu fala dada ao personagem errado (P42c23e69, P8d73768).
+- **Dica (`pista`), regra nova de 31/12 (vale para professor, corretor e auditor, em TODA questão do lote):** quem não sabe a matéria não pode acertar a letra só com a dica. Proibido: "Desconfie de...", "procure o erro em III", "é mesmo...?", pergunta de resposta óbvia, separar os itens certos dos errados, descrever a alternativa certa ou apontar a palavra que derruba uma errada. A dica diz o conceito a lembrar, o que comparar ou onde olhar. Teste: leia só o enunciado, as alternativas e a dica; se a letra cai, reescreva. Regra completa na seção `pista` da skill resolucao-exercicios; o checa.py avisa `dica-suspeita`.
 - **Frases para o aluno (31/12):** nunca "o print" (diga "a imagem da prova"); tradução de conectivo ou verbo com "quer dizer “…”", nunca "“X” é já que"; se o comando ou as alternativas usam "conotativo", "denotativo", "polissemia" ou outro termo técnico, os passos ligam o termo à palavra comum (figurado, ao pé da letra) antes do último passo.
 - **Sentido das palavras (P05), erros já vistos (31/12):** sentido figurado "fora do dicionário" (muitos estão no dicionário: é o sentido que se afasta do
   literal, por semelhança); "X é o contrário de Y" sem ser (hesitação é dúvida, não o contrário de êxito); "nem tudo" dito como contradição de "tudo";
@@ -142,3 +144,22 @@ no modelo, e não piorou nada? Recuse mudança por gosto. Veja também se outro 
 ficou, inclua item novo com `"fora_do_auditor": true` e `como_deve_ficar` completo.
 Grave `<lote>.conferencia2.json`: `[{"id","campo","ok":true|false,"problema","como_deve_ficar":<completo, só se precisar de ajuste>}]`,
 um item por mudança; `ok:false` sem `como_deve_ficar` = descartar a mudança.
+
+## DICAS (teste das dicas já publicadas, 31/12)
+
+Leia antes a seção `pista` da skill `.claude/skills/resolucao-exercicios/`. Seu arquivo: `trabalho/dicas/dicas-NN.json` (id, conteúdo, letra oficial, fim do enunciado, alternativas,
+imagem da prova, dica atual).
+
+1. Para cada questão, leia o comando, as alternativas e a dica como quem NÃO sabe Português. A dica **falha** se, só com ela, a letra cai ou sobram duas. Falhas mais comuns:
+   descreve a certa; usa a palavra (ou sinônimo) que só a certa traz; aponta o que derruba uma errada; diz o que as erradas têm em comum; separa itens certos dos errados;
+   faz pergunta de resposta óbvia ou de duas opções com a resposta à vista; manda ao trecho exato que contém a palavra da certa; diz "entrega a resposta".
+   Não falha a dica que diz o conceito a lembrar, o que comparar em TODAS as alternativas ou onde olhar sem dizer o que se vai achar. Na dúvida, falha.
+2. Para cada dica que falha, escreva outra: 1 ou 2 frases curtas, úteis para esta questão (nada de "leia com atenção"), que valham igual para todas as alternativas ou itens.
+   Faça o teste de novo com a dica nova. Sem letra de alternativa, sem "print", sem termo técnico que o enunciado não traz (ou explique em poucas palavras).
+   Confira no texto da prova o que a dica cita (parágrafo, verso, quadrinho); se o fim do enunciado não bastar, abra a imagem da prova.
+3. Grave `trabalho/dicas/dicas-NN.novas.json`: lista só das que falharam, `{"id","motivo" (poucas palavras),"nova"}`. Não toque em mais nada.
+
+## DICAS2 (conferente das dicas novas)
+
+Abra `trabalho/dicas/dicas-NN.json` e `dicas-NN.novas.json`. Para cada dica nova: (a) ela passa no teste acima? (b) o que ela diz da prova é verdade (parágrafo, verso, personagem)?
+(c) ajuda de verdade e se lê bem? Grave `trabalho/dicas/dicas-NN.ok.json`: lista `{"id","ok":true}` ou `{"id","ok":false,"problema","como_deve_ficar"}`. Abra a imagem da prova quando o texto não bastar.
