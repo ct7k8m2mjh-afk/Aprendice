@@ -295,9 +295,27 @@ describe('auditoria rodada 1 da revisão em slides', () => {
     expect(avisoDe({ tipo: 'foto', movimento: ['1. A foto aparece.'] })).toBeNull();
   });
   it('fonte: separa no ponto e vírgula fora de parênteses e tira a anotação de quem produziu', () => {
-    expect(partesFonte('FIL-L1-F1-C13 (O que as provas cobram; Unicentro); Britannica, ‘Kant’')).toEqual(['FIL-L1-F1-C13 (O que as provas cobram; Unicentro)', 'Britannica, ‘Kant’']);
+    expect(partesFonte('FIL-L1-F1-C13 (O que as provas cobram; Unicentro); Britannica, ‘Kant’')).toEqual(['FIL-L1-F1-C13 (Unicentro)', 'Britannica, ‘Kant’']);
     expect(partesFonte('fonte externa: Heidegger, Ser e tempo (1927); fora do livro, conferido na lente A: Decreto-Lei 5.452; sem base nas fichas (ver pendências)')).toEqual(['Heidegger, Ser e tempo (1927)', 'Decreto-Lei 5.452']);
     expect(partesFonte('van Cleave, 2.07 (LibreTexts; IBGE')).toEqual(['van Cleave, 2.07 (LibreTexts', 'IBGE']);
+  });
+  it('fonte: seção das nossas fichas não aparece para o aluno; o livro, a página e a prova ficam', () => {
+    expect(partesFonte('FIL-L1-F1-C05 (O que as provas cobram)')).toEqual(['FIL-L1-F1-C05']);
+    expect(partesFonte('HIS-L3-F1-C08 p. 9 e Avisos (Uerr 2023, Fatec)')).toEqual(['HIS-L3-F1-C08 p. 9 (Uerr 2023, Fatec)']);
+    expect(partesFonte('SOC-L1-F1-C04 (Avisos: UEPG 2021)')).toEqual(['SOC-L1-F1-C04 (UEPG 2021)']);
+    expect(partesFonte('GEO-L3-F1-C08 p. 9–10 (Avisos e pegadinhas; UFPR 2024)')).toEqual(['GEO-L3-F1-C08 p. 9–10 (UFPR 2024)']);
+    expect(partesFonte('FIL-L1-F1-C09 Avisos (UFSC 2020); FIL-L1-F1-C09 p. 102 e Avisos')).toEqual(['FIL-L1-F1-C09 (UFSC 2020)', 'FIL-L1-F1-C09 p. 102']);
+    expect(partesFonte('L4-F2-C13 (O que as provas cobram; Avisos e pegadinhas)')).toEqual(['L4-F2-C13']);
+    expect(partesFonte('ING-L2-F1-C12 p. 25 (Avisos sobre op-ed); SOC-L1-F1-C16 (Avisos e exercícios: ENEM 2019)')).toEqual(['ING-L2-F1-C12 p. 25', 'SOC-L1-F1-C16 (exercícios: ENEM 2019)']);
+    expect(partesFonte('HIS-L3-F1-C09 p. 51 (data conferida); o livro diz 38%; datas conferidas (o livro imprime 1814); conferido: Britannica, ‘Montesquieu’')).toEqual(['HIS-L3-F1-C09 p. 51', 'Britannica, ‘Montesquieu’']);
+    for (const { t } of TEMAS) for (const [sub, l] of Object.entries(t.slides)) for (const s of l) if (s.fonte) {
+      const partes = partesFonte(s.fonte);
+      expect(partes.length, `${sub}: ${s.fonte}`).toBeGreaterThan(0);
+      for (const p of partes) {
+        expect(p, sub).not.toMatch(/provas cobram|avisos|fora dos? livros?|na lente \w\b|pendências|sem base n|Python/i);
+        expect(p, sub).toMatch(/^[^\s,;:)]/);
+      }
+    }
   });
   it('fonte de todos os slides: nenhuma parte com parêntese aberto, e a obra nunca na frente de outra fonte', () => {
     const chave = /\b(?:(?:FIL|SOC|ING|GEO|HIS)-)?L\d+-F\d+-C\d+\b/;

@@ -473,3 +473,12 @@ há "fora do livro" ponham a fonte de verdade (lei, obra ou página consultada).
 pela matéria (lista do Ateliê): Física F06.1/2, F07.5/5, F09.6/3, F10.7/4, F11.3/4, F11.4/2, F11.8/2, F12.1/3, F12.4/2; Filosofia e Sociologia L01.2/2,
 L01.4/2, L03.2/4, L06.2/4, L08.2/3, L08.2/4, L08.5/4, S06.3/4; História H01.2/4, H03.3/5; Inglês I01.11/4, I02.5/2, I03.3/5, I04.4/4, I04.5/5.
 E cinco frases que cobram número difícil de guardar ou só se entendem com o texto ao lado: F07.4/6, F09.7/2, S04.4/4, H02.3/3 e B02.2/2.
+
+**Resposta aos recados de 04h30 e 05h25 (coordenação das super revisões, 31/12/2026).** Feito, para a próxima publicação:
+- Slides: 63 com título ou frase novos (os 24 da lista, os cinco de número difícil e outros 34 achados na leitura das 1.167 frases), lidos por
+  outro professor. As 60 fontes com anotação nossa estão limpas, com lei, obra ou página no lugar de "fora do livro".
+- Código, `app/src/dados/revisao.ts` (`partesFonte`): "O que as provas cobram" e "Avisos e pegadinhas", que são seções das nossas fichas, "(data
+  conferida)" e "o livro diz 38%" não aparecem mais na fonte. Teste em todos os slides. Nada muda no visual.
+- Questões: cinco que tinham ficado com o texto antigo depois de um lote não gravado (`P676cfb1d`, `Pb73bfa48`, `P473efe0f`, `Pd1d17b63`,
+  `Pd93a3376`); o `sr3.py registra` agora para quando o lote não entrou no arquivo.
+- Falta Português (SR-3). Depois de 05/01: dicas das questões sem itens e 346 questões dadas como revisadas sem nenhum achado. Ver `VARREDURAS.md`.
