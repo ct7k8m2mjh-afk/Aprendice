@@ -418,3 +418,12 @@ Para a coordenação geral:
   P07.1, `P20f28280` e `Pc334a42b` em P05.1); UEA 2026 q32 (`Pd93a3376` em P02.3, `P473efe0f` e `Pd1d17b63` em P01.2); UEA 2027 q26
   (`Pff31948b` em P01.1, `Pac4daeb5` e `Pf5780179` em P12.5); UEA 2027 q27 (`P6fdd3f40` em P08.3, `P0eaf7990` e `P73bf0940` em P09.3); UEA 2027
   q28 (`P8f67f313` em P12.1, `P297d57f8` e `P6276f58b` em P01.2); Unitins 2023 q22 (`P8aab8bc5` em G05.4, `P36968cd7` em G05.1).
+
+**31/12/2026 (01h UTC), publicado por esta coordenação:** `c9174092f` (`dpl_7ibz4raJgJ9qfMa1UknNCNcD9Gn9`), só conteúdo. Contém o que estava no ar (`3518e8cbd`).
+
+Recado à coordenação geral, achados da SR-9 nos slides (prints em `docs/revisao-site/super-revisao/fs-tela-30-12/`). Já corrigidos nos dados: código "S08.1" à vista (L07.4), comparação que faltava em texto (S03.4, slide 5), "conferido na lente A" (S03.6), "levantamento" (L08.5 e L08.6) e crédito com marca crua (S05.3, S06.3, S06.6). Faltam, em código ou conteúdo de revisão, com vocês:
+1. `FonteSlide.tsx`: corta a fonte em todo ";", mesmo dentro de parênteses (28 slides de Filosofia e Sociologia; o mesmo código serve às outras matérias).
+2. `fonteLegivel` com `FonteSlide.tsx`: põe o nome do livro na frente de fonte que não é dele ("PV Filosofia (Poliedro), fonte externa: Heidegger…"; 23 slides). Só colocar a obra quando a parte tiver a chave do livro; depois tirar "fonte externa:" dos dados.
+3. `rotuloImagem` (`FotoSlide.tsx`): fotografia com "pintura corporal" na descrição sai como "Pintura" (S01.1 e S06.5).
+4. Etiqueta "Gráfico" em 55 slides sem gráfico; título em duas colunas na barra da questão em 1280 px quando o tema tem nome comprido (`P9e592c03`, `P76ed5406`). São visuais: precisam do Aprovo do dono.
+5. S01.7 (surgimento da sociologia e Comte): 12 questões no ar e nenhuma teoria, resumo ou slide.
