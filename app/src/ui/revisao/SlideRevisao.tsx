@@ -184,7 +184,7 @@ export function Lacuna({ frase, id, valor, aoResponder, aoMudar, foco }: { frase
   useEffect(() => { if (!valor && conf != null) grupo.current?.focus({ preventScroll: true }); }, [valor, conf]);
   // as lacunas do passo 3 já estão montadas, escondidas: o autoFocus só valeria na montagem
   useEffect(() => { if (foco) inp.current?.focus(); }, [foco]);
-  const confere = (naoSei = false) => { setConf(naoSei ? 'e' : confereLacuna(falta, txt)); aoMudar?.('conferiu'); };
+  const confere = (naoSei = false) => { setConf(naoSei ? 'e' : confereLacuna(falta, txt, pista)); aoMudar?.('conferiu'); };
   const escreve = (v: string) => { setTxt(v); aoMudar?.(v.trim() ? 'escreve' : 'le'); };
   // teclas 1, 2 e 3 escolhem Não lembrei, Quase e Lembrei depois de conferir (auditoria B5)
   useEffect(() => {

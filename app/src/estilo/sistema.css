@@ -1075,7 +1075,7 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 }
 
 /* print ainda carregando (telas/Questao.tsx, q-espera): o que fica abaixo dele espera invisível, para não ser empurrado (CLS) */
-.questao-tela.q-espera .q-print-pe, .questao-tela.q-espera .q-ver-txt, .questao-tela.q-espera .q-lado { visibility: hidden; }
+.questao-tela.q-espera .q-print-pe, .questao-tela.q-espera .q-ver-txt, .questao-tela.q-espera:not(.q-fixa) .q-lado { visibility: hidden; }
 
 /* ===================== questão em texto no computador: responder sempre à vista (30/12/2026; proposta `questao-alternativas-a-vista`) ===================== */
 /* 1280 px com o menu aberto: a questão em texto também abre em duas colunas (o print continua em uma, para não encolher) */
@@ -1104,6 +1104,25 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .q-resp.no-painel .q-bolhas.juntas .alt { min-height: 44px; padding-block: 7px; font-size: 15px; }
 .q-resp.no-painel .q-bolhas.juntas .alt-t { line-height: 1.38; }
 .questao-tela.q-fixa .q-resp.no-painel .q-acoes { position: static; flex: none; margin: 0 20px; padding: 14px 0 16px; border-top: 1px solid var(--linha); }
+/* questão com print (aprovado pelo dono em 31/12/2026, `print-responder-ao-lado`): as cinco letras no alto do painel, com a dica e o "Confirmar" logo embaixo, como no
+   simulado (dono, 27/11/2026, "forma 2") */
+.q-resp.no-painel:not(.com-texto) .q-bolhas { flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.q-resp.no-painel:not(.com-texto) .q-bolhas > .q-antes { order: -1; margin: 0 0 16px; }
+.q-resp.no-painel:not(.com-texto) .q-bolhas::before { content: 'Sua resposta'; display: block; margin: 0 0 12px; }
+.q-resp.no-painel:not(.com-texto) .q-bolhas .alt { height: 58px; font-size: 19px; }
+.q-resp.no-painel:not(.com-texto) .q-dica-aberta { order: 3; max-height: none; flex: 0 1 auto; margin: 16px 20px; padding: 0; }
+.questao-tela.q-fixa .q-resp.no-painel:not(.com-texto) .q-acoes { border: 0; padding: 0; }
+@media (prefers-reduced-motion: no-preference) { .q-fixa .q-grade.respondida:not(.em-texto) .q-print { transition: width .28s var(--curva), max-width .28s var(--curva); } }
+/* depois de responder, o print continua grande: as letras, com a marcada e a certa, dividem uma linha só com "Próxima questão" */
+.q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-block: 14px 12px; }
+.q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp > .q-bolhas { order: 1; }
+.q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp > .q-bolhas::before { content: none; }
+.q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp .alts { gap: 6px; padding: 0; }
+.q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp .alt { flex: none; width: 54px; height: 46px; }
+.q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp .alt::after { content: none; }
+.q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp .alts .alt:is(.certa, .errada)::before { top: 4px; right: 4px; width: 12px; height: 12px; }
+.q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp > .q-acoes { display: contents; }
+.q-fixa .q-grade.respondida:not(.em-texto) .q-cartao > .q-resp > .q-acoes > .btn-conf { order: 2; margin-left: auto; }
 /* depois de responder, embaixo do texto: a linha de "Próxima questão" acompanha o pé do cartão também quando o aluno volta ao começo do texto */
 .questao-tela.q-fixa .q-resp.com-texto:not(.no-painel) { display: contents; }
 .questao-tela.q-fixa .q-resp.com-texto:not(.no-painel) > .q-bolhas { margin-top: auto; padding-top: 24px; }
