@@ -48,7 +48,9 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   "tem de ser efeito acabado"; comparação "exige" tão... quanto (também se faz com "como"); exemplo "pede" "por exemplo" e causa "pede" "porque" ("como" faz os dois);
   "se colado ao verbo é pronome" ("se despertamos" é conjunção); "como no início da frase é causa"; "depois de imperativo é explicativo"; "concessão pede embora/mesmo que +
   subjuntivo" (também "mesmo cansado", "apesar de"); "a fim de" no lugar de "para" depois de substantivo ("razão para") ou pedido pelo verbo ("contribui para");
-  subjuntivo "transforma o fato em hipótese" (com "embora" fala de fato); "provavelmente" do texto dado como certo.
+  subjuntivo "transforma o fato em hipótese" (com "embora" fala de fato); "provavelmente" do texto dado como certo;
+  "desde que + indicativo = tempo" (também é causa); "para/por + infinitivo = finalidade/causa" como regra (vale o sentido da frase); "que integrante troca por isso" (quem troca é a oração
+  inteira); "aonde = verbo de movimento" (decide a preposição "a" que o verbo pede: ir, chegar; jogar não); descarte "pediria/viria com tal conectivo".
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
 - Confira por programa, antes de gravar: nenhuma letra antes do último passo; "É a X." com a letra do gabarito; citações literais.
