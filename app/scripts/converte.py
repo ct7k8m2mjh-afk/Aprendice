@@ -558,9 +558,9 @@ def anuladas_aprendice():
 
 
 def marca_anuladas_aprendice(provas):
-    """Marca anuladaAprendice (motivo) na questão da prova completa. A questão que só existe no banco do protótipo
-    (app-atual) também vale: aplica_anuladas_aprendice tira ela do ar (P3af4242, 31/12/2026). Id da lista que não existe
-    em lugar nenhum para a conversão com erro (lista desatualizada)."""
+    """Marca anuladaAprendice (motivo) na questão da prova completa. Questão antiga do banco sem a prova completa no site
+    (31/12/2026) também pode estar na lista: quem a tira do ar é aplica_anuladas_aprendice. Id que não existe em nenhuma
+    prova nem no banco antigo para a conversão com erro (lista desatualizada)."""
     an = anuladas_aprendice()
     achou = set()
     for p in provas:
@@ -572,7 +572,7 @@ def marca_anuladas_aprendice(provas):
     if falta:
         falta -= {q['id'] for m in MATERIAS for q in ler(os.path.join(ORIGEM, m, 'dados.json'))['banco']}
     if falta:
-        raise SystemExit(f'anuladas-aprendice.json: ids que não estão em nenhuma prova nem no banco do protótipo: {sorted(falta)}')
+        raise SystemExit(f'anuladas-aprendice.json: ids que não estão em nenhuma prova nem no banco antigo: {sorted(falta)}')
     return len(achou)
 
 
