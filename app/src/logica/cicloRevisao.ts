@@ -163,19 +163,22 @@ export function termos(x: string): string[] {
 
 /** Confere o que o aluno escreveu na lacuna: proporção dos termos da resposta que aparecem no que ele escreveu.
  *  É sugestão: quem decide é o aluno (botões Lembrei / Quase / Não lembrei). */
-export function confereLacuna(falta: string, escrito: string): Lembrou {
-  // singular e plural são a mesma palavra: "não tem célula" lembra "não é formado por células"
-  const raizes = (x: string) => termos(x).map((w) => (w.length > 3 ? w.replace(/s$/, '') : w));
+export function confereLacuna(falta: string, escrito: string, pista = ''): Lembrou {
   // "busca, não posse": quem escreve "busca" lembrou; o contraste do fim não conta contra ele
-  const certo = falta.replace(/,\s+não\s[^,;:.]*\.?$/, ''), alvo = [...new Set(raizes(certo))];
+  const certo = falta.replace(/,\s+não\s[^,;:.]*\.?$/, ''), alvo = [...new Set(termos(certo).map(singular))];
   if (!alvo.length || !escrito.trim()) return 'e';
-  const tem = new Set(raizes(escrito));
+  const tem = new Set(termos(escrito).map(singular));
   const p = alvo.filter((w) => tem.has(w)).length / alvo.length;
-  // o "não" muda tudo: "é formado por células" não lembra "não é formado por células"
-  const nega = (x: string) => termos(x).some((w) => /^(?:nao|sem|nem|nunca|jamais|nenhuma?)$/.test(w));
-  const contrario = nega(certo) ? !nega(escrito) : nega(escrito) && !nega(falta);
+  // o "não" muda tudo: "é formado por células" não lembra "não é formado por células". Vale a primeira afirmação
+  // ("vem de outra, não do nada" não nega nada), e o "não" que já está na pista pode ser repetido
+  const contrario = nega(primeira(certo)) ? !nega(escrito) : nega(primeira(escrito)) && !nega(falta) && !nega(pista);
   return p >= 0.6 && !contrario ? 'a' : p >= 0.3 ? 'q' : 'e';
 }
+/** singular e plural são a mesma palavra: células e célula, reações e reação, vegetais e vegetal, íons e íon, flores e flor */
+const singular = (w: string) => (w.length < 4 ? w : w.length > 4 && /(?:[oa]es|[ae]is)$/.test(w) ? w.replace(/[oa]es$/, 'ao').replace(/([ae])is$/, '$1l')
+  : w.replace(/([rz])es?$/, '$1').replace(/(?:ns?|m)$/, 'n').replace(/s$/, ''));
+const nega = (x: string) => termos(x).some((w) => /^(?:nao|sem|nem|nunca|jamais|nenhuma?)$/.test(w));
+const primeira = (x: string) => x.split(/[;:,.]/).find((c) => c.trim()) ?? '';
 
 /* ============================================================ resultado e volta */
 
