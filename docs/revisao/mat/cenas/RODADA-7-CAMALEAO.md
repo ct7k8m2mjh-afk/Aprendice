@@ -12,11 +12,28 @@ Quem faz: Designer — animações da Revisão. Proposta: `rev-camaleao-carros-2
 
 **Se algo aqui não der certo na tela, melhore e diga o porquê na entrega.** O roteiro manda na ideia e na ordem; as medidas são ponto de partida. Teto: 60 créditos.
 
+
+> **O corpo passa a ser o 3D (31/12/2026, pela coordenação).** Dono, na sessão do mascote: "O camaleao no caderno precisa ser 3D igual o modelo original. Ele esta em 2D apenas para voce conseguir identificar onde ele entra no caderno". O desenho 2D (`bicho.mjs`, `conversa.mjs`) é só marcação de lugar e não vai ao dono. O que vale para o corpo 3D está em dados, sem desenho: `figuras/atuacao.mjs` (motor) e `atuacao`, exportada por cada cena (falas, sons, olhar, cabeça, corpo, cor e língua, em milésimos de segundo).
+
+## 0. Atuação: ele fala com o aluno (31/12/2026, vale por cima do que vem abaixo)
+
+**O dono**, em `rev-camaleao-carros-2`: "Eu quero que o camaleao tenha mais movimentos. Quero que o movimento da boca seja como se estivesse realmente falando cada palavra. E quero que ele olhe mais para o usuario e mexa mais a cabeca. Quero ele mais animado."
+
+Roteiro, falas, conta, cores e rosto continuam. Caem três regras: "ele nunca vira", "com o balão aberto, corpo e cauda ficam quietos" e "pisca só ao trocar de cor". No lugar delas:
+
+- **A boca diz cada palavra.** `fala(texto)`, em `conversa.mjs`, lê a fala som por som (os números por extenso) e dá uma forma de boca a cada um: fechada (m, b, p), aberta (a), meio aberta (e), esticada (i), redonda (o), bico (u), lábio de baixo no de cima (f, v), língua em cima (l, n, t, d), quase fechada (s, z, ch, j). Fecha entre as palavras e na vírgula. As palavras entram no balão uma a uma, na hora em que são ditas. Ele continua sem dente.
+- **Quem fala olha para o aluno.** Cabeça de frente e os dois olhos nele. Só olha o desenho quando algo anda, na hora de buscar o número e enquanto a conta se escreve; depois volta. A virada dura 0,2 s, com uma piscada no meio.
+- **A cabeça mexe em toda fala.** Acena na palavra com número (sem número, na mais comprida), inclina na pergunta, recua antes do bote.
+- **Nunca parado.** Respira, pisca a cada 2 a 4 s, balança a cauda, troca o peso. Dá um salto e ri na resposta, reage quando os carros se encontram e salta no "Fechou!".
+- **A conta manda.** Nenhum movimento dele cobre número, e quando a conta escreve ele olha para ela.
+- **A cena informa só o que é dela:** para onde ele olha e quando (`GESTOS`). Boca, aceno, piscada e respiração saem do texto e do relógio, em qualquer cena.
+- **Duração:** até 60 s (era 55), porque a fala agora leva o tempo de ser dita.
+
 ## 1. A ideia
 
 Os carros andam 1 hora e param. Com a estrada parada, o camaleão pergunta, monta e resolve a conta. Só quando a conta diz "2 horas" eles andam a segunda hora e se encontram: o encontro é a prova da conta.
 
-- **Ele nunca vira.** Entra e fica olhando para a direita.
+- **O corpo fica para a direita; a cabeça vira para o aluno** (seção 0).
 - **Tudo o que ele pega está na frente da boca.**
 - **Uma coisa de cada vez:** ou algo anda, ou se lê o balão, ou a conta escreve.
 - **Começa sozinha ao abrir a página,** como as outras cenas; no fim, "Assistir de novo".
@@ -54,8 +71,7 @@ A cor nasce no olho e corre até a cauda em 0,3 s, com borda nítida e sem mistu
 - O olho chega primeiro, a cabeça depois, o corpo por último.
 - **Rosto (31/12, revisão da coordenação):** com o balão na tela ele sorri de boca aberta, com a língua à vista; ela abre e fecha enquanto o texto entra e só fecha depois que o balão sai. Fechada, só quando ele pensa ou olha o desenho andar. O quadro final termina na boca aberta. Prova: três pessoas que não viram nada dizem "que cara ele faz?" no tamanho real, em 1440 e 1366 x 657.
 - **Resposta grande:** bloco #CFF002 com a letra escura nos dois temas. Com o risco fino do caderno, 3 de 3 viram a barra antes da resposta na tela desfocada.
-- A boca só mexe enquanto o texto está sendo escrito. Com o balão aberto, corpo e cauda ficam quietos.
-- Pisca só ao trocar de cor.
+- A boca só mexe enquanto o texto está sendo escrito. (Corpo, cauda e piscada: seção 0.)
 - O balão fecha antes de a língua sair.
 - **Passo:** 40 px. A pinça abre, passa à frente, fecha na borda, e só então o corpo avança.
 - **Bote:** mira 0,17 s, arma 0,08, dispara 0,08, gruda 0,07, volta 0,2. O número fica parado ao lado da boca por 0,4 s, em letra de 22. A entrega leva 0,1. O original continua no desenho.
@@ -132,7 +148,7 @@ A ponta gruda na beirada esquerda do número, sem cobrir.
 ## 6. O molde para as outras cenas
 
 1. **O camaleão mora numa beirada do desenho**, com chão embaixo dos pés, e mede algo com o corpo.
-2. **Olha para um lado só, e só pega o que está na frente da boca.** Se o número ficaria atrás, ele pega antes de andar.
+2. **Fala olhando para o aluno, com o corpo para um lado só, e só pega o que está na frente da boca.** Se o número ficaria atrás, ele pega antes de andar.
 3. **Ordem fixa:** pergunta, um pedaço do desenho, nome do que falta, conta, uma pergunta com 1,5 s de pausa, resposta, e o desenho termina para provar.
 4. **Cor = de quem ele fala.** Meio a meio = os dois juntos.
 5. **A língua leva cópia do desenho para a conta.** Dentro da conta os termos andam sozinhos.

@@ -2,17 +2,23 @@
  * O camaleão explica os carros (M04.5 p. 3, Rodada 7): o que ele faz e o que a conta mostra têm de bater com os carros, com a régua e com a
  * hora. Lido do desenho de cada quadro. O que vale para toda cena está em cenasLivro.test.ts.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { batem, leQuadro, viagens, type Area, type Quadro } from './quadro';
 // @ts-expect-error cena em .mjs
 import * as cenaMjs from '../ui/revisao-livro/folha/vivas/M04.5-3.mjs';
 // @ts-expect-error motor em .mjs
 import * as tempoMjs from '../ui/revisao-livro/folha/vivas/tempo.mjs';
+// @ts-expect-error motor em .mjs
+import * as conversaMjs from '../ui/revisao-livro/folha/vivas/conversa.mjs';
 
 type E = Record<string, number>;
 interface Est { k: number; pedacos: { t: string; op: number }[]; E: E }
-interface Pose { x: number; y: number; c: number; ciclo: number; pele: string; nova?: string; meio?: number; tinge?: number; boca: number; riso: number }
-const C = cenaMjs as { alturas: number[]; linha: { fim: E; dur: number; M: { ini: number; fim: number; fala: string }[] }; numeros: () => Record<string, number>; anda: (p: number) => number; palco: (H: number, extra?: number) => { X: (km: number) => number; KM: number; BAR: number; R: number }; pose: (H: number, e: E, extra?: number) => Pose; desenho: (H: number, e?: E, extra?: number) => string; nota: (H: number, e: Est, t?: { z: number; extra: number }) => string };
+interface Pose { x: number; y: number; c: number; ciclo: number; pele: string; nova?: string; meio?: number; tinge?: number; boca: number; riso: number; forma: Record<string, number>; vira: number; olhar: number[]; longe: number[]; cabeca: number; fecha: number; alto: number }
+interface Fala { dur: number; silabas: number; sons: { f: string; a: number; b: number; w: number }[] }
+const C = cenaMjs as { alturas: number[]; linha: { fim: E; dur: number; M: { ini: number; fim: number; fala: string }[] }; numeros: () => Record<string, number>; anda: (p: number) => number; palco: (H: number, extra?: number) => { X: (km: number) => number; KM: number; BAR: number; R: number }; pose: (H: number, e: E, extra?: number) => Pose; desenho: (H: number, e?: E, extra?: number) => string; semBicho: (H: number, e: E) => string; nota: (H: number, e: Est, t?: { z: number; extra: number }) => string };
+const V = conversaMjs as { fala: (s: string) => Fala; CONTENTE: Record<string, number> };
 const est = (t: number) => (tempoMjs as { estado: (L: unknown, t: number) => Est }).estado(C.linha, t), cada = (n: number) => Array.from({ length: Math.floor(C.linha.dur * n) + 1 }, (_, i) => i / n), H0 = C.alturas[0];
 const peca = (Q: Quadro, n: string) => Q.imagens.filter((i) => i.src.includes(n)), hora = (e: E) => C.anda(e.t1) + C.anda(e.t2), aberto = (e: E) => Math.ceil(e.voz) % 2 === 1 || e.voz % 1 > 0, x = (a: Area) => a.pts.map((p) => p[0]);
 const LINGUA = /<path d="M([-\d.]+) ([-\d.]+)L([-\d.]+) ([-\d.]+)" style="fill:none;stroke:#EE8F93;stroke-width:3;/;
@@ -45,8 +51,8 @@ describe('a resposta não chega antes da hora', () => {
   it('antes de a conta terminar, nada na tela diz 2 horas, 120 nem 180', () => {
     for (const t of cada(10)) { const s = est(t); if (s.E.res > 0) break; const tudo = [...leQuadro(C.desenho(H0, s.E)).nomes, ...leQuadro(C.nota(H0, s)).nomes].filter((n) => n.op > 0).map((n) => n.s).join(' '); expect(tudo, `${t} s`).not.toMatch(/\b2\b|120|180|\d horas/); }
   });
-  it('depois da pergunta, tudo fica parado pelo menos 1,4 s para o aluno pensar', () => {
-    const k = C.linha.M.findIndex((m) => m.fala.startsWith('Quantos')), m = C.linha.M[k]; let u = m.ini, ant = ''; for (let t = m.ini; t < m.fim; t += 1 / 30) { const s = est(t), q = C.desenho(H0, s.E) + C.nota(H0, s); if (q !== ant) u = t; ant = q; } expect(m.fim - u).toBeGreaterThan(1.4);
+  it('depois da pergunta, a conta e a estrada ficam paradas pelo menos 1,4 s para o aluno pensar', () => {
+    const k = C.linha.M.findIndex((m) => m.fala.startsWith('Quantos')), m = C.linha.M[k]; let u = m.ini, ant = ''; for (let t = m.ini; t < m.fim; t += 1 / 30) { const s = est(t), q = C.semBicho(H0, s.E) + C.nota(H0, s); if (q !== ant) u = t; ant = q; } expect(m.fim - u).toBeGreaterThan(1.4);
   });
   it('a equação fica inteira na tela no fim: 60t + 90t = 300, 150t = 300, t = 300 sobre 150 = 2 horas, e a resposta é a maior letra', () => {
     const N = leQuadro(C.desenho(H0)).nomes.filter((n) => n.op > 0.99), t = N.map((n) => n.s).join(' '); for (const s of ['60', '90', '150', '300', 't', '+', '2', 'horas', '60 · 2 = 120 km', '90 · 2 = 180 km', '2 h']) expect(t).toContain(s);
@@ -62,9 +68,20 @@ describe('o camaleão', () => {
   it('a cor diz de quem ele fala: azul, laranja, metade de cada nos "dois juntos", e verde', () => {
     const cor = C.linha.M.map((m) => { const p = C.pose(H0, est(m.fim - 0.01).E); return p.meio === 1 ? 'os dois' : p.pele; }); expect(cor).toEqual(['verde', 'azul', 'verde', 'azul', 'laranja', 'os dois', 'verde', 'verde', 'verde', 'verde']);
   });
-  it('com o balão na tela, ele fala de boca aberta e sorrindo; só muda de boca enquanto a fala é escrita; a festa é só na resposta, e ele termina sorrindo de boca aberta', () => {
-    let a: number | null = null; for (const t of cada(30)) { const e = est(t).E, p = C.pose(H0, e), solto = e.voz % 2; if (p.riso) expect(e.res).toBe(1); if (solto > 0) expect(p.boca, `${t} s: de boca fechada com o balão na tela`).toBeGreaterThan(0); if (solto === 1 && a !== null && !p.riso && e.voz < 19) expect(p.boca, `${t} s`).toBe(1); a = p.boca; }
-    expect(C.pose(H0, C.linha.fim).boca).toBe(2);
+  it('a boca fala cada palavra: uma forma por som, no mínimo uma por sílaba, e fecha entre as palavras; ele termina contente', () => {
+    for (const m of C.linha.M) { const F = V.fala(m.fala), formas = F.sons.filter((q) => q.f !== 'fecha'); expect(formas.length, m.fala).toBeGreaterThanOrEqual(F.silabas); expect(F.sons.filter((q) => q.f === 'fecha' && q.w < 0), m.fala).toHaveLength(m.fala.split(/\s+/).length - 1); expect(F.silabas / F.dur, `${m.fala}: sílabas por segundo`).toBeLessThan(8); }
+    // na tela: quase nunca a mesma boca por mais de 0,2 s enquanto fala
+    let a = '', d = 0, pior = 0; for (const t of cada(60)) { const e = est(t).E, v = e.voz % 2, b = JSON.stringify(C.pose(H0, e).forma); if (v > 0 && v < 1 && b === a) { d++; pior = Math.max(pior, d); } else d = 0; a = b; } expect(pior / 60).toBeLessThan(0.2);
+    expect(C.pose(H0, C.linha.fim).forma).toEqual(V.CONTENTE);
+  });
+  it('quem fala olha para o aluno: cabeça virada e os dois olhos nele em mais de 90% da fala; e a cabeça se mexe em toda fala', () => {
+    let fala = 0, olha = 0; for (const t of cada(30)) { const e = est(t).E, v = e.voz % 2, p = C.pose(H0, e); if (v > 0 && v < 1) { fala++; if (p.vira >= 0.5 && Math.hypot(...p.olhar) < 0.3 && Math.hypot(...p.longe) < 0.3) olha++; } } expect(olha / fala).toBeGreaterThan(0.9);
+    for (const m of C.linha.M) { const g: number[] = []; for (let t = m.ini; t < m.fim; t += 1 / 30) { const v = est(t).E.voz % 2; if (v > 0 && v < 1) g.push(C.pose(H0, est(t).E).cabeca); } expect(Math.max(...g) - Math.min(...g), m.fala).toBeGreaterThan(4); }
+  });
+  it('enquanto a língua traz o número e enquanto a conta se escreve, ele olha para lá', () => { for (const t of cada(10)) { const e = est(t).E; for (const n of ['p60', 'p90', 'p300']) if (e[n] > 0.05 && e[n] < 0.9) expect(C.pose(H0, e).vira, `${t} s`).toBe(0); if (e.soma > 0.15 && e.soma < 1) expect(C.pose(H0, e).vira, `${t} s`).toBe(0); } });
+  it('nunca fica parado; e nos quadros parados (cada momento pronto, para quem pede menos movimento) os olhos estão abertos e ele está no chão', () => {
+    let a = ''; for (const t of cada(10)) { const b = JSON.stringify(C.pose(H0, est(t).E)); expect(b === a, `${t} s`).toBe(false); a = b; }
+    for (const m of C.linha.M) { const p = C.pose(H0, est(m.fim - 1e-6).E); expect(p.fecha, m.fala).toBeLessThan(0.05); expect(p.alto, m.fala).toBeLessThan(0.5); } expect(C.pose(H0, C.linha.fim).fecha).toBe(0);
   });
   it.each(FOLHAS)('altura %i, escala %f, mais %i px: a língua sai reta e para a frente, com o balão fechado, e não risca nome nenhum', (H, _, extra) => {
     const ruins = new Set<string>(); let vezes = 0;
@@ -83,5 +100,25 @@ describe('a fala', () => {
       for (const m of svg.matchAll(/font-size:([\d.]+)px/g)) if (+m[1] * z < 19) ruins.add(`letra de ${(+m[1] * z).toFixed(1)} px`);
       for (const f of F.nomes) { if (f.x1 > Math.max(...x(B)) - 6) ruins.add(`"${f.s}" sai do balão`); for (const n of N) if (n.op > 0.3 && batem(f, n, 1)) ruins.add(`"${f.s}" e "${n.s}"`); } }
     expect([...ruins]).toEqual([]);
+  });
+});
+
+describe('a atuação em dados (o corpo 3D usa esta lista)', () => {
+  interface Momento { momento: number; ini: number; fim: number; aluno: number[][]; fala: { texto: string; silabas: number; ini: number; fim: number; palavras: { t: string; ini: number; fim: number }[]; sons: { som: string; ini: number; fim: number }[]; acenos: { em: number }[] }; gestos: { que: string; ini: number; fim: number }[]; anda: { ini: number; fim: number }[]; lingua: { numero: number; ini: number; gruda: number; naBoca: number; solta: number; fim: number }[] }
+  const A = (cenaMjs as { atuacao: Momento[] }).atuacao, V2 = conversaMjs as { SONS: string[] };
+  it('não depende do desenho: atuacao.mjs não importa nada, e a lista é só número e texto', () => { expect(readFileSync(join(__dirname, '../ui/revisao-livro/folha/vivas/atuacao.mjs'), 'utf8')).not.toMatch(/^import|\bfrom '\.\//m); expect(JSON.parse(JSON.stringify(A))).toEqual(A); });
+  it('tem um momento por fala, em ordem, com todas as palavras e um som por sílaba ou mais', () => {
+    expect(A.map((m) => m.fala.texto)).toEqual(C.linha.M.map((m) => m.fala));
+    for (const m of A) {
+      expect(m.fala.palavras.map((p) => p.t).join(' ')).toBe(m.fala.texto); expect(m.fala.sons.filter((q) => q.som !== 'fecha').length).toBeGreaterThanOrEqual(m.fala.silabas); expect(m.fala.sons.every((q) => V2.SONS.includes(q.som))).toBe(true); expect(m.fala.acenos.length).toBeGreaterThan(0);
+      for (const L of [m.fala.palavras, m.fala.sons]) L.forEach((q, i) => { expect(q.fim).toBeGreaterThan(q.ini); expect(q.ini).toBeGreaterThanOrEqual(i ? L[i - 1].fim : m.ini); expect(q.fim).toBeLessThanOrEqual(m.fim); });
+      for (const g of m.gestos) { expect(g.ini).toBeGreaterThanOrEqual(m.ini); expect(g.fim).toBeLessThanOrEqual(m.fim); }
+    }
+  });
+  it('bate com a cena: ele olha para o aluno nos trechos da lista, e o número chega à conta quando a língua o solta', () => {
+    for (const m of A) for (const [a, b] of m.aluno) for (const t of [a + 2, (a + b) / 2, b - 2]) { const p = C.pose(H0, est(t / 1000).E); expect(p.vira, `${t} ms`).toBeGreaterThan(0.95); expect(Math.hypot(...p.olhar, ...p.longe), `${t} ms`).toBeLessThan(0.05); }
+    const L = A.flatMap((m) => m.lingua); expect(L.map((q) => q.numero)).toEqual([60, 90, 300]);
+    const naConta = (t: number, n: number) => leQuadro(C.desenho(H0, est(t / 1000).E)).nomes.filter((q) => q.s === String(n) && q.c.includes('f-mao') && !q.c.includes('t-viaja')).length;
+    for (const q of L) { expect(naConta(q.solta - 5, q.numero)).toBe(0); expect(naConta(q.solta + 5, q.numero)).toBe(1); expect(LINGUA.test(C.desenho(H0, est((q.gruda + 5) / 1000).E))).toBe(true); }
   });
 });

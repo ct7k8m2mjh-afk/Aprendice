@@ -5,7 +5,7 @@ from PIL import Image
 from scipy import ndimage
 M=json.load(open('out/n-medidas.json')); FOLGA,PASSO=5,34; o={}
 bola=lambda r: np.hypot(*np.mgrid[-r:r+1,-r:r+1])<=r
-for n in ('cauda','corpo','cabeca-fechada','cabeca-meia','cabeca-aberta','cabeca-festa'):
+for n in ('cauda','corpo','cabeca-fechada','cabeca-meia','cabeca-aberta','cabeca-festa','frente','queixo'):
     m=M[n]; x,y,w,h=(m[k] for k in 'xywh') if isinstance(m,dict) else m; a=np.asarray(Image.open(f'out/n-{n}-verde.webp').convert('RGBA').split()[3].resize((round(w),round(h)),Image.LANCZOS))>110; B=60; a=np.pad(a,B)
     a=ndimage.binary_closing(a,bola(16)); a=ndimage.binary_fill_holes(a); r,q=ndimage.label(a); a=r==1+int(np.argmax(ndimage.sum(a,r,range(1,q+1)))); a=ndimage.gaussian_filter(ndimage.binary_dilation(a,bola(FOLGA)).astype(float),6)>.5
     ys,xs=np.nonzero(a); p=(int(ys[0]),int(xs[0])); C=[p]; c=p; d=6; V=[(0,1),(1,1),(1,0),(1,-1),(0,-1),(-1,-1),(-1,0),(-1,1)]

@@ -1,7 +1,7 @@
 /**
  * O CAMALEÃO EXPLICA OS CARROS (Rodada 7; dono, 31/12/2026: "voce pode melhorar.", "tudo"; roteiro em cenas/RODADA-7-CAMALEAO.md).
  * Os carros andam 1 hora e param. Com a estrada parada, ele pergunta, monta e resolve a conta. Só quando ela diz "2 horas" os carros andam a
- * segunda hora e se encontram: o encontro é a prova da conta. Ele fica na mureta, olhando para a direita, e mede com o focinho: a régua dos
+ * segunda hora e se encontram: o encontro é a prova da conta. Ele fica na mureta, fala olhando para o aluno, e mede com o focinho: a régua dos
  * 300 km é um trecho da mureta, na escala da estrada. Os números 60, 90 e 300 vão do desenho para a conta na língua dele; dentro da conta, os
  * termos andam sozinhos. A cor diz de quem ele fala: azul, laranja, os dois juntos (metade de cada) ou verde.
  * A frente do carro é o lugar dele: a régua se pinta até onde cada carro chegou, e o ponteiro grande do relógio dá uma volta por hora. O carro
@@ -12,13 +12,13 @@ import { conta, caixa } from './escala.mjs';
 import { ilustra } from './ilustra.mjs';
 import { largura } from './nota.mjs';
 import { bicho, boca, pecas as doBicho } from './bicho.mjs';
-import { atua, corpo, voz, diz, balao, falaDe, bote, dura, largou, lingua } from './conversa.mjs';
+import { atua, corpo, voz, falando, busca, diz, balao, falaDe, bote, dura, largou, lingua, momentos } from './conversa.mjs';
 import { monta } from './tempo.mjs';
 export const cena = 'M04.5-3';
 export const desc = 'Estrada de 300 km entre duas cidades. Um carro azul sai da esquerda a 60 km/h e um laranja sai da direita a 90 km/h. Um camaleão explica. Em 1 hora, o azul anda 60 km e o laranja, 90 km. Em t horas, 60t mais 90t é igual a 300; 150t é igual a 300; t é 300 sobre 150, que dá 2 horas. Em 2 horas eles se encontram: o azul andou 120 km e o laranja, 180 km.';
 export const alturas = [360, 330, 300];
-export const pecas = ['azul-3', 'laranja-3', 'roda', 'casas-2', 'predios-2', 'arvore-2', 'relogio-2'].map((x) => 'carros/' + x).concat(doBicho.filter((x) => !/festa-(azul|laranja)|fechada-laranja/.test(x)));
-/** cena explicada pelo camaleão novo: a fala pode ter 10 palavras, em duas linhas, e a cena, até 55 s (dono, 31/12/2026: "tudo") */
+export const pecas = ['azul-3', 'laranja-3', 'roda', 'casas-2', 'predios-2', 'arvore-2', 'relogio-2'].map((x) => 'carros/' + x).concat(doBicho.filter((x) => !/festa|aberta-(azul|laranja)/.test(x)));
+/** cena explicada pelo camaleão novo: a fala pode ter 10 palavras, em duas linhas, e a cena, até 60 s (dono, 31/12/2026: "tudo") */
 export const camaleao = true;
 /** onde o cenário termina, a partir da direita da folha: ali alinha o "Assistir de novo" */
 export const borda = 54;
@@ -55,7 +55,7 @@ const VOO = { p60: [44, 98], p90: [262, 98], p300: [118, 125] };
 
 const F = { 1: ['Em quanto tempo', 'eles se encontram?'], 2: ['Em {um} hora, o azul', 'andou {v1} km.'], 3: ['Da saída ao encontro,', 'chamo o tempo de t.'], 4: ['Em t horas, o azul', 'anda {v1} vezes t.'], 5: ['E o laranja anda', '{v2} vezes t.'], 6: ['Até o encontro, os dois', 'andam os {D} km.'], 7: ['[sen:{v1}] mais [cos:{v2}] são', '{junto} km a cada hora.'], 8: ['Quantos {junto}', 'cabem em {D}?'], 9: ['{D} dividido por {junto}', 'dá {h}.'], 10: ['{d1} mais {d2} são {D}.', 'Fechou!'] };
 const li = (n) => F[n].join(' ').replace(/\{(\w+)\}/g, (_, q) => N[q]);
-const pega = (nome, op = {}) => ({ ate: 1, em: dura(...VOO[nome]), reto: true, conta: 0.05, ...op }), HORA = 1.9;
+const pega = (nome, op = {}) => ({ ate: 1, em: dura(...VOO[nome]), reto: true, conta: 0.05, ...op }), HORA = 1.8;
 export const roteiro = {
   comeco: { voz: 0, t1: 0, k1: 0, tq: 0, p60: 0, c60: 0, anda: 0, p90: 0, c90: 0, p300: 0, soma: 0, f300: 0, f150: 0, res: 0, risco: 0, calma: 0, t2: 0, fim: 0, a60: 0, a90: 0, a300: 0, aJ: 0, aD: 0, aP: 0 },
   momentos: [
@@ -64,30 +64,33 @@ export const roteiro = {
     { fala: diz(...F[3]), move: { voz: voz(2, li(3), { antes: true, apos: 0.4 }), tq: { ate: 1, em: 0.35, depois: 'voz', apos: -0.35, conta: 0.55 } } },
     { fala: diz(...F[4]), luz: { a60: 1 }, move: { voz: voz(3, li(4)), p60: pega('p60', { depois: 'voz', apos: -0.35 }), c60: { ate: 1, em: 1.15, depois: 'p60', apos: -0.15, conta: 0.1 } } },
     { fala: diz(...F[5]), luz: { a90: 1 }, move: { anda: { ate: 1, em: 1, reto: true, conta: 0.05 }, voz: voz(4, li(5), { depois: 'anda' }), p90: pega('p90', { depois: 'voz' }), c90: { ate: 1, em: 0.78, depois: 'p90', apos: -0.15, conta: 0.1 } } },
-    { fala: diz(...F[6]), luz: { a300: 1 }, move: { voz: voz(5, li(6)), p300: pega('p300', { depois: 'voz', apos: -0.35, conta: 1.2 }) } },
-    { fala: diz(...F[7]), luz: { aJ: 1 }, move: { voz: voz(6, li(7)), soma: { ate: 1, em: 0.9, depois: 'voz', apos: -0.35, conta: 0.9 } } },
+    { fala: diz(...F[6]), luz: { a300: 1 }, move: { voz: voz(5, li(6)), p300: pega('p300', { depois: 'voz', apos: -0.35, conta: 0.95 }) } },
+    { fala: diz(...F[7]), luz: { aJ: 1 }, move: { voz: voz(6, li(7)), soma: { ate: 1, em: 0.9, depois: 'voz', apos: -0.35, conta: 0.7 } } },
     { fala: diz(...F[8]), luz: { aD: 1 }, move: { voz: voz(7, li(8), { fecha: false, fica: 0.3 }), calma: { ate: 1, em: 0.1, depois: 'voz' } } },
-    { fala: diz(...F[9], 'res'), luz: { aD: 1 }, move: { f300: { ate: 1, em: 0.8, reto: true, conta: 0.05 }, f150: { ate: 1, em: 0.85, apos: 0.62, reto: true, conta: 0.05 }, voz: [{ ate: 16, em: 0.15 }, { ate: 17, em: 0.7, depois: 'f150', conta: 0.7 }], res: { ate: 1, em: 0.4, depois: 'voz', conta: true } } },
+    { fala: diz(...F[9], 'res'), luz: { aD: 1 }, move: { f300: { ate: 1, em: 0.8, reto: true, conta: 0.05 }, f150: { ate: 1, em: 0.85, apos: 0.62, reto: true, conta: 0.05 }, voz: [{ ate: 16, em: 0.15 }, { ate: 17, em: falando(F[9][0].replace(/\{(\w+)\}/g, (_, q) => N[q])), reto: true, depois: 'f150', conta: 0.5 }], res: { ate: 1, em: 0.4, depois: 'voz', conta: true } } },
     { fala: diz(...F[10]), move: { t2: { ate: 1, em: HORA, reto: true, conta: 0.1 }, fim: { ate: 1, em: 0.35, depois: 't2', apos: -0.3 }, voz: [{ ate: 18, em: 0.15 }, { ...voz(9, li(10), { fecha: false })[0], depois: 'fim' }] } },
   ],
 };
 /** as cores por que ele passa, na ordem */
 export const CORES = ['verde', 'azul', 'verde', 'azul', 'laranja', 'meio', 'laranja', 'verde'];
-const FRENTE = { ox: 0.9, oy: -0.1, lx: 0.8, ly: 0, osso: 1, cabeca: 0, baixa: 0 };
+/** ele fala olhando para o aluno; só olha o desenho quando algo anda, na hora de buscar o número e enquanto a conta se escreve, e volta */
+const ESTRADA = { ox: -0.4, oy: -1, lx: 0.9, ly: -0.8, osso: 1, cabeca: -6, vira: 0 };
 const GESTOS = [
-  () => [['pergunta', 0]],
+  (t) => [['aluno', 0], [ESTRADA, t('voz').b + 0.35]],
   // um olho segue o azul, o outro o laranja
-  (t) => [[{ ox: -0.3, oy: -1, lx: 0.9, ly: -0.7, cabeca: -3 }, 0], [{ cor: 1 }, t('t1').b - 0.1], ['explica', t('k1').a], [{ ox: 0.2, oy: 0.1 }, t('voz', 1).a + 1.2]],
-  (t) => [[{ cor: 2 }, 0], ['pensa', 0], ['pergunta', t('voz', 1).a + 0.9], [{ ox: 0.8, oy: 0.9, osso: 1 }, t('tq').a - 0.2]],
-  (t) => [[{ cor: 3 }, 0], ['pergunta', 0], ['mira', t('voz', 1).b], ['explica', t('p60').b - 0.1], [{ ox: 0.7, oy: 0.9 }, t('p60').b]],
-  (t) => [[FRENTE, 0], [{ cor: 4 }, t('anda').b], ['explica', t('anda').b + 0.1], ['pergunta', t('voz').a + 0.7], ['mira', t('voz', 1).b], ['explica', t('p90').b - 0.1]],
-  (t) => [[{ cor: 5 }, 0], ['pergunta', 0.05], ['mira', t('voz', 1).b], ['explica', t('p300').b - 0.1]],
-  (t) => [[{ cor: 6 }, 0], [{ cor: 7 }, 0.3], [{ ox: -0.7, oy: 0.8, lx: 0.4, ly: 0.8, osso: 1, cabeca: 2 }, 0], [{ ox: 0.8, oy: 0.6, lx: 0.9, ly: 0.7 }, 0.75], ['pergunta', t('voz').a + 1.1], ['explica', t('soma').a - 0.15]],
-  (t) => [['pergunta', 0], ['pensa', t('voz').a + 1.7]],
-  (t) => [['explica', 0.1], [{ ox: 0.2, oy: 0.1 }, t('voz', 1).a + 0.2], [{ ox: 0.95, oy: 0.75, lx: 0.9, ly: 0.8, osso: 2, cabeca: 4 }, t('res').a - 0.2], [{ risco: 1 }, t('res').a - 0.2], [{ festa: 1 }, t('res').b + 0.1]],
-  (t) => [[{ festa: 0 }, t('voz').b], [FRENTE, t('voz').b], ['pergunta', t('fim').b - 0.1], [{ osso: 2.4 }, t('voz', 1).b - 0.1]],
+  (t) => [[ESTRADA, 0], [{ cor: 1 }, t('t1').b - 0.1], [{ ox: 0.3, lx: 0.4 }, t('t1').a + 0.5], [{ ox: 0.7, lx: -0.1, cabeca: -3 }, t('t1').a + 1.2], ['aluno', t('k1').a - 0.15]],
+  (t) => [[{ cor: 2 }, 0], ['aluno', 0], ['explica', t('tq').a - 0.2], ['aluno', t('tq').b + 0.3]],
+  (t) => [[{ cor: 3 }, 0], ['aluno', 0], ...busca(t('p60')), ['explica', t('p60').b - 0.4], ['aluno', t('c60').b + 0.05]],
+  (t) => [[{ ox: 0.9, oy: -0.1, lx: 0.8, ly: 0, osso: 1, cabeca: 2, vira: 0 }, 0], [{ cor: 4 }, t('anda').b], ['aluno', t('anda').b - 0.15], ...busca(t('p90')), ['explica', t('p90').b - 0.4], ['aluno', t('c90').b + 0.05]],
+  (t) => [[{ cor: 5 }, 0], ['aluno', 0.05], ...busca(t('p300')), ['explica', t('p300').b - 0.4], ['aluno', t('p300').b + 0.7]],
+  (t) => [[{ cor: 6 }, 0], [{ cor: 7 }, 0.3], ['aluno', 0], ['explica', t('soma').a - 0.15], ['aluno', t('soma').b + 0.5]],
+  (t) => [['aluno', 0], ['pensa', t('voz').b + 0.15], ['aluno', t('voz').b + 1.3]],
+  (t) => [['explica', 0], ['aluno', t('voz', 1).a - 0.15], [{ risco: 1 }, t('res').a - 0.2], [{ pulo: 1 }, t('res').b - 0.05], [{ festa: 1 }, t('res').b + 0.1]],
+  (t) => [[{ festa: 0 }, t('voz').b], [{ ...ESTRADA, ox: 0.9, oy: -0.4 }, t('voz').b], [{ pulo: 2 }, t('t2').b - 0.45], ['aluno', t('fim').b - 0.05], [{ pulo: 3, osso: 2.4 }, t('voz', 1).b - 0.4]],
 ];
 export const linha = atua(monta(roteiro, numeros), (t, k) => GESTOS[k](t));
+/** a atuação em dados, em milésimos, para qualquer corpo (o 3D usa esta lista); os campos estão explicados em atuacao.mjs, `momentos` */
+export const atuacao = momentos(linha, { cores: CORES, lugar: [['anda', 0, V1], ['t2', V1, 2 * V1]], botes: { p60: { numero: V1, voo: VOO.p60 }, p90: { numero: V2, voo: VOO.p90 }, p300: { numero: D, voo: VOO.p300 } } });
 
 /** a hora de estrada: 30% do tempo acelerando, 28% na mesma velocidade, 30% freando; no resto o carro já parou e a carroceria assenta */
 const AC = 0.3, FR = 0.3, FIM = 0.88, area = (s) => s ** 3 - s ** 4 / 2, PICO = 1 / (FIM - (AC + FR) / 2);
@@ -110,11 +113,11 @@ const relogio = (x, y, pe, t) => { const c = y - 18.2, p = (g, l, w) => `<line c
 /** O CAMALEÃO: o focinho está sempre no km de que ele fala */
 const CICLO = 40, C0 = 0.47, passeia = (p) => (p < 0.15 ? p * p / 0.3 : p > 0.85 ? 0.85 - (1 - p) ** 2 / 0.3 : p - 0.075) / 0.85;
 export const km = (E) => V1 * passeia(E.anda) + V1 * anda(E.t2);
-export const pose = (H, E, extra = 0) => { const P = palco(H, extra), k = km(E); return { x: P.X(k), y: P.BAR, s: 1, c: C0 + k * P.KM / CICLO, ciclo: CICLO, ...corpo(E, CORES, !E.voz || [E.t1, E.t2, E.anda].some((v) => v > 0 && v < 1) || E.oy < -0.6), ...(E.voz >= 19 ? { boca: 2 } : {}) }; }; // no fim, para sorrindo de boca aberta
+export const pose = (H, E, extra = 0) => { const P = palco(H, extra), k = km(E); return { x: P.X(k), y: P.BAR, s: 1, c: C0 + k * P.KM / CICLO, ciclo: CICLO, ...corpo(E, CORES, linha.M) }; };
 
 const impresso = (x, y, s, T, cor, { a = 'middle', c = '' } = {}) => `<text class="f-t t-m t-semh${c}" style="font-size:${n1(T)}px;fill:${cor}" x="${n1(x)}" y="${n1(y)}" text-anchor="${a}">${s}</text>`;
 const cheio = (x, y, w, h, cor, resto = '', rx = 0) => `<rect class="f-est" style="fill:${cor}${resto}" x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}"${rx ? ` rx="${rx}"` : ''}/>`;
-export const desenho = (H, E = linha.fim, extra = 0) => {
+export const desenho = (H, E = linha.fim, extra = 0, _z = 1, so = false) => {
   const P = palco(H, extra), { X, KM, E0, W1, ceu, R, BAR, PE, L1, L2, T, C, TM } = P, Q = lugares(P), t = anda(E.t1) + anda(E.t2), pe = E.t2 > 0 ? E.t2 : E.t1, [a, b] = lugar(t).map(X), CA = R - 5, LA = R - 18;
   let o = '', n = '', f = '', v = '';
   // a paisagem: um morro, as duas cidades e duas árvores
@@ -177,11 +180,13 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
     v += `<text class="${naMao ? 'f-mao' : 'f-t t-m'} t-viaja" style="font-size:${n1(Tn)}px;stroke:var(--folha);stroke-width:6px;paint-order:stroke;fill:${cor ? `var(--lv-${cor})` : 'var(--cad-tinta)'}" x="${n1(xn)}" y="${n1(y)}" text-anchor="middle">${s}</text>`;
   }
   const bb = bicho(pega ? { ...bi, boca: 1 } : bi, lin);
-  return o + bb.tras + m + f + n + bb.frente + v;
+  return so ? o + m + f + n + v : o + bb.tras + m + f + n + bb.frente + v;
 };
+/** o desenho sem ele, para os testes: ele nunca para, a conta sim */
+export const semBicho = (H, E) => desenho(H, E, 0, 1, true);
 
 /** a fala: um balão à direita da boca, no barranco, sempre no mesmo lugar em relação ao focinho */
 export const nota = (H, { E }, { z = 1, extra = 0 } = {}) => {
   const P = palco(H, extra), q = falaDe(linha.M, E); if (!q) return '';
-  const b = pose(H, E, extra); return balao(q.linhas, { x: b.x + 20, y: P.R + 9, boca: boca({ ...b, cabeca: 0 }), tam: Math.min(28, 24 / z ** 0.42), abre: q.abre });
+  const b = pose(H, E, extra); return balao(q.linhas, { x: b.x + 20, y: P.R + 9, boca: boca({ x: b.x, y: b.y }), tam: Math.min(28, 24 / z ** 0.42), abre: q.abre });
 };

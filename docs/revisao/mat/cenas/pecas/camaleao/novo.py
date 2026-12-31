@@ -63,6 +63,24 @@ def abre(L,mais=1.4):
     topo=np.interp(np.arange(W),xs,dentro[:,xs].argmax(0)); base=np.interp(np.arange(W),xs,H-1-dentro[::-1][:,xs].argmax(0)); v=np.where(np.arange(W)<xs[0],0,base-topo)
     topo=ndimage.gaussian_filter1d(topo,8*K); v=ndimage.gaussian_filter1d(v,12*K); v=np.maximum(v,1e-3); d=mais*np.maximum(v,.72*np.maximum.accumulate(v)); yy,xx=np.mgrid[0:H,0:W].astype(float); g=v+d # o queixo desce inteiro, até a ponta
     y=np.where(yy<topo,yy,np.where(yy<topo+g,topo+(yy-topo)*v/g,yy-d)); return ndimage.map_coordinates(L,[np.clip(y,0,H-1),xx],order=0)
+# ---------- a cabeça virada para o aluno (rodada "mais movimentos", 31/12/2026): sem boca, porque a boca que fala é riscada na cena (bicho.mjs); o queixo é outra peça e desce
+FC=lambda P:[((x+850)*1500/1376,y*1500/1376) for x,y in P]
+def frente():
+    L=rotula('bruto-novo-frente.webp'); sh=L.shape
+    L[~masc(sh,FC([(60,-60),(74,150),(82,205),(72,235),(67,290),(73,330),(84,352),(102,378),(103,405),(109,436),(125,462),(150,481),(185,491),(172,512),(170,570),(420,570),(526,430),(526,-60)]))]=0
+    L[np.isin(L,[ID['boca'],ID['fundoboca'],ID['lingua']])]=ID['tinta']; ox,oy=FC([(157,310)])[0]; bola(L,ox,oy,60,'pele'); # o olho de cá anda durante a virada
+    # as contas da sobrancelha saem: a sobrancelha que se mexe é riscada na cena
+    for p in ([(132,262),(136,225),(165,203),(200,212),(232,250),(252,300),(270,345),(256,352),(232,330),(205,270)],[(386,214),(372,214),(340,262),(322,310),(308,342),(322,352),(345,330),(372,270),(398,240)]):
+        m=masc(sh,FC(p)); L[m&(L!=0)]=ID['pele']
+    # o espaço da boca: o queixo desce
+    yy,xx=np.mgrid[0:sh[0],0:sh[1]].astype(float); y=yy/K-TOPO; x=xx/K; a,b,k=425,520,1.42; c=a+(b-a)*k; vy=np.where(y<a,y,np.where(y<c,a+(y-a)/k,y-(c-b)))
+    # o capacete tem a mesma altura do outro
+    y0,e=225,1.36; vy=np.where(y<y0,y0-(y0-y)/e,vy); L=ndimage.map_coordinates(L,[np.clip((vy+TOPO)*K,0,sh[0]-1),xx],order=0)
+    for p in ([(1072,-20),(1092,-24),(1108,60),(1122,150),(1136,214),(1112,218),(1098,150),(1084,60)],[(1130,-34),(1152,-30),(1174,50),(1190,130),(1206,206),(1184,214),(1168,140),(1150,50)]): L[masc(sh,curva(p+[p[0]]))&(L==ID['pele'])]=ID['faixa']
+    L=engrossa(L); return L
+QUEIXO=500 # daqui para baixo é queixo
+def partes_da_frente():
+    L=frente(); q=L.copy(); q[:int(Y(QUEIXO))]=0; return L,q
 # ---------- o corpo e a cauda, sem a cabeça e sem os restos de perna
 def corpo():
     L=rotula('bruto-novo-sem-pernas.webp'); sh=L.shape; T=ID
@@ -126,11 +144,12 @@ def silhueta(L,folga=5.5):
 def caixa(L,m=6): y,x=np.nonzero(L); return (int(x.min()/K)-m,int(y.min()/K-TOPO)-m,int(x.max()/K)+m,int(y.max()/K-TOPO)+m)
 if __name__=='__main__':
     M={}; C=corpo(); C=engrossa(C)
-    # a cauda se solta do corpo atrás do quadril; o corpo entra um pouco por baixo dela
-    sh=C.shape; cd=C.copy(); cd[~masc(sh,[(0,0),(425,250),(452,420),(425,560),(420,900),(0,900)])]=0; co=C.copy(); co[masc(sh,[(0,-100),(330,-100),(330,498),(418,512),(418,900),(0,900)])]=0
+    # a cauda se solta do corpo atrás do quadril; o corpo passa um pouco por cima dela, e ela dobra a partir da emenda (x 330)
+    sh=C.shape; cd=C.copy(); cd[~masc(sh,[(0,0),(350,250),(350,503),(425,536),(425,560),(420,900),(0,900)])]=0; co=C.copy(); co[masc(sh,[(0,-100),(330,-100),(330,502),(350,508),(418,536),(418,900),(0,900)])]=0
     M['cauda']=salva(cd,'cauda',caixa(cd),.30); M['corpo']=salva(co,'corpo',caixa(co),.30); F={'cauda':silhueta(cd),'corpo':silhueta(co)}
     H=[cabeca(f'bruto-novo-{n}.webp') for n in ('sem-pernas','boca-meia','boca-aberta','boca-festa')]; 
     H=[conta_atras(h,beira(h),25) for h in H]; b=[caixa(h) for h in H]; box=(min(q[0] for q in b),min(q[1] for q in b),max(q[2] for q in b),max(q[3] for q in b))
     for h,n in zip(H,('fechada','meia','aberta','festa')): M['cabeca-'+n]=salva(h,'cabeca-'+n,box,.36); F['cabeca-'+n]=silhueta(h)
+    fr,qx=partes_da_frente(); fr=conta_atras(fr,[],25); bx=caixa(fr); M['frente']=salva(fr,'frente',bx,.36); M['queixo']=salva(qx,'queixo',(lambda b:(b[0],QUEIXO+1,b[2],b[3]))(caixa(qx)),.36); F['frente']=silhueta(fr); F['queixo']=silhueta(qx)
     open('/tmp/claude-0/s/423840727008/scratchpad/fio.json','w').write(json.dumps(F,separators=(',',':'))); print({k:len(v) for k,v in F.items()})
     json.dump(M,open('out/n-medidas.json','w'),indent=1); print(M)

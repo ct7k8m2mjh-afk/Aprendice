@@ -71,6 +71,7 @@ export function leQuadro(svg: string): Quadro {
     const [, fim, tag, resto] = m, a = attrs(resto), n = (k: string) => { const v = +a[k]; if (!Number.isFinite(v)) throw new Error(`<${tag}> sem ${k}`); return v; };
     if (tag === 'g') {
       if (fim) { pilha.pop(); continue; }
+      if (/^matrix\(1 -?[\d.]+ 0 [\d.]+ 0 -?[\d.]+\)$/.test(a.transform || '')) { pilha.push({ ...G }); continue; } // a cauda do camaleão dobra até 3 px (bicho.mjs): conta como parada
       const t = a.transform ? /^translate\(([-\d.]+)[ ,]+([-\d.]+)\)(?: rotate\(([-\d.]+)\))?(?: scale\(([-\d.]+)[ ,]+([-\d.]+)\))?$/.exec(a.transform) : null; if (a.transform && !t) throw new Error('só translate(x y), com rotate e scale na imagem: ' + a.transform);
       if (t && G.vira) throw new Error('grupo com posição dentro de imagem girada');
       const vira = t && (t[3] || t[4]) ? { g: +(t[3] || 0), sx: +(t[4] || 1), sy: +(t[5] || 1) } : G.vira;
@@ -216,7 +217,7 @@ export function queixasDeImagem(Qs: { t: number; Q: Quadro }[], H: number, passo
       for (const n of q.Q.nomes) if (n.op >= 0.3 && (n.z ?? 0) < i.z && pega(i, n)) diz('cobre ' + i.src + n.s, `${s}: ${nome(i)} cobre "${n.s}"`);
     }
     if (ant) for (const [de, para, que] of [[ant.Q, q.Q, 'aparece de uma vez ou pula'], [q.Q, ant.Q, 'some de uma vez']] as [Quadro, Quadro, string][])
-      for (const i of para.imagens) if (i.op > 0.5 && !fina(i) && !de.imagens.some((v) => (v.src === i.src && longe(v, i) <= passo && i.op - v.op <= 0.5) || (v.src !== i.src && longe(v, i) <= 2 && v.op > 0.5))) diz(que + i.src, `${s}: ${nome(i)} ${que}`);
+      for (const i of para.imagens) if (i.op > 0.5 && !fina(i) && !(/n-queixo-/.test(i.src) && !de.imagens.some((v) => /n-frente-/.test(v.src))) && /* o queixo entra e sai com a cabeça do camaleão, que vira */ !de.imagens.some((v) => (v.src === i.src && longe(v, i) <= passo && i.op - v.op <= 0.5) || (v.src !== i.src && longe(v, i) <= 2 && v.op > 0.5))) diz(que + i.src, `${s}: ${nome(i)} ${que}`);
     ant = q;
   }
   return [...o.values()];

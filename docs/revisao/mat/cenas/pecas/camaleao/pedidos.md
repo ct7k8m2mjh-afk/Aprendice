@@ -42,3 +42,13 @@ Modelo `nano_banana_2`, 2k. 5 pedidos (previsto: 2 créditos cada um), a partir 
 `novo.py` transforma cada folha em cores chapadas, estica o capacete, põe as duas faixas escuras, 8 contas e as escamas, completa pescoço e
 barriga, engrossa o contorno de fora e pinta as três peles (`n-*`). Olho, sobrancelha, pernas e língua: `folhas/figuras/bicho.mjs`.
 `folha-novo.webp`: as 5 expressões e as cores, ao lado do retrato, no claro e no escuro.
+
+## A cabeça de frente (31/12/2026): para ele falar olhando para o aluno
+
+Modelo `nano_banana_2`, 2 pedidos, 4 créditos, a partir do `bruto-novo`.
+
+8. Cabeça virada para quem olha, com o mesmo corpo. Descartada: saiu com dois capacetes e com a boca desenhada.
+9. **`bruto-novo-frente`**: correção da 8, um capacete só, sem boca, para o programa riscar as formas da fala.
+
+`novo.py` (`frente()`) recorta, estica o queixo e o capacete e separa o queixo (`n-frente-*`, `n-queixo-*`). A boca, em 10 formas, é riscada em
+`bicho.mjs`; qual forma e quando, em `conversa.mjs`.
