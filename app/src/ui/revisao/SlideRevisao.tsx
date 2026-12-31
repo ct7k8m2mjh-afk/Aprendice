@@ -182,7 +182,7 @@ export function Lacuna({ frase, id, valor, aoResponder, foco }: { frase: string;
     if (valor || conf == null) return;
     const f = (e: KeyboardEvent) => {
       const alvo = e.target as HTMLElement;
-      if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA') || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA') || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       const v = ({ '1': 'e', '2': 'q', '3': 'a' } as Record<string, Lembrou>)[e.key];
       if (v) { e.preventDefault(); aoResponder(v); }
     };
@@ -203,7 +203,9 @@ export function Lacuna({ frase, id, valor, aoResponder, foco }: { frase: string;
         <span className="rv-pista">{textoRev(pista)}</span>
         {conf == null
           ? <input id={id} ref={inp} className="rv-in" value={txt} onChange={(e) => setTxt(e.target.value)} placeholder="complete de memória" autoComplete="off"
-              aria-label={`Complete: ${pista}`} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); confere(); } }} />
+              aria-label={`Complete: ${pista}`} onKeyDown={(e) => { // tecla ainda segurada da linha anterior: não escreve nem confere esta
+                if (e.repeat && (e.key === 'Enter' || !txt)) { e.preventDefault(); return; }
+                if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); confere(); } }} />
           : <mark className="rv-falta">{textoRev(falta)}</mark>}
       </p>
       {conf == null ? (

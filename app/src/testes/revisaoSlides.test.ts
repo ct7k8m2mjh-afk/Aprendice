@@ -194,6 +194,12 @@ describe('ciclo de 5 tempos', () => {
     expect(lacuna('Livre-arbítrio ≠ liberdade.')).toEqual({ pista: 'Livre-arbítrio ≠', falta: 'liberdade.' });
     expect(lacuna("Negação de 'se p, então q': 'p e não q'.").pista).toBe("Negação de 'se p, então q':");
   });
+  it('conferência da lacuna: o contraste "não..." do fim não derruba a resposta certa', () => {
+    expect(confereLacuna('busca, não posse.', 'busca')).toBe('a');
+    expect(confereLacuna('busca, não posse.', 'busca, não posse')).toBe('a');
+    expect(confereLacuna('busca, não posse.', 'posse')).toBe('e');
+    expect(confereLacuna('não maleficência e justiça.', 'justiça')).toBe('q');
+  });
   it('conferência da lacuna: ignora acento, pontuação e palavras de ligação', () => {
     expect(confereLacuna('v² = v₀² + 2·a·Δs.', 'v2 = v02 + 2 a Δs')).toBe('a');
     expect(confereLacuna('variação da velocidade dividida pelo tempo; no MUV, constante.', 'variacao velocidade pelo tempo')).toBe('q');

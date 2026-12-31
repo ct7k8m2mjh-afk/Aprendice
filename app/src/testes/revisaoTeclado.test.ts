@@ -14,7 +14,7 @@ describe('o teclado na frase para lembrar', () => {
   let raiz: Root, el: HTMLElement;
   beforeEach(() => { el = document.createElement('div'); document.body.append(el); raiz = createRoot(el); });
   afterEach(async () => { await act(async () => raiz.unmount()); el.remove(); });
-  const tecla = (alvo: EventTarget, key: string) => act(async () => { alvo.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })); });
+  const tecla = (alvo: EventTarget, key: string, repeat = false) => act(async () => { alvo.dispatchEvent(new KeyboardEvent('keydown', { key, repeat, bubbles: true, cancelable: true })); });
 
   it('Enter confere e o foco vai para as notas; a nota devolve o foco ao slide', async () => {
     await act(async () => raiz.render(createElement(SlideRevisao, { m: 'bio', tema: { id: 'B01', slides: { 'B01.3': [S] } } as unknown as TemaRevisao, sub: 'B01.3', k: 0, s: S, pos: 1, total: 6, aoLembrar: () => {} })));
@@ -31,5 +31,10 @@ describe('o teclado na frase para lembrar', () => {
     const campo = el.querySelector<HTMLInputElement>('#l0')!;
     await act(async () => campo.focus()); await tecla(campo, 'Enter'); await tecla(document.activeElement!, '3');
     expect(document.activeElement).toBe(el.querySelector('#l1'));
+    // tecla que ele ainda segura não confere nem escreve na linha nova; a de verdade, sim
+    const novo = el.querySelector<HTMLInputElement>('#l1')!, tres = new KeyboardEvent('keydown', { key: '3', repeat: true, bubbles: true, cancelable: true });
+    await tecla(novo, 'Enter', true); novo.dispatchEvent(tres);
+    expect([el.querySelector('#l1') === novo, tres.defaultPrevented]).toEqual([true, true]);
+    await tecla(novo, 'Enter'); expect(el.querySelector('#l1')).toBeNull();
   });
 });
