@@ -17,3 +17,16 @@ pescoço que fica escondido, engrossa o contorno e faz o fio claro do tema escur
 `camaleao-anda.py` tira a linha que sobrou na barriga e solta cauda, corpo, cabeça e mandíbula em três peles: verde (os dois juntos), azul (o
 carro azul) e laranja (o carro laranja). As pernas são riscadas por `figuras/camaleao.mjs`, com quadril e joelho: o pé que pisou não
 escorrega. A língua (`linguaPor`) faz curva para passar pelos vãos entre os números.
+
+## O rosto aprovado, em 2D (rodada "pode melhorar", 31/12/2026): ESTUDO, ainda fora da cena
+
+Referências: o retrato aprovado pelo dono (`docs/mascote/imagens/adulto-retrato.png`, ramo `claude/compassionate-galileo-r6foxn`) para o rosto, e
+`bruto-camaleao` para o traço. Modelo `nano_banana_2`, 2k, 2 pedidos (previsto: 2 créditos cada um).
+
+3. Folha com três cabeças (explicando, pensando, comemorando): olho raiado, crista de contas, listra lima no capacete e na bochecha, lábios
+   marcados, sem dentes e sem branco no olho. Descartada: o "pensando" saiu com branco no olho e pálpebra caída (lembrava o sapo Pepe).
+4. **`bruto-rosto`**: correção da folha 3. "Pensando" com a íris para cima e meio sorriso; "comemorando" com o olho fechado em arco.
+
+`rosto.py` tira as marcas que pareciam a letra E e põe escamas redondas (`rosto-limpo.webp`). `rosto-prova.webp`: a cabeça de hoje (1ª de cada
+fila) e as três novas, com 60 e 100 px de altura, no claro e no escuro. Falta para a cena: contorno mais grosso, íris um pouco maior, separar
+mandíbula, olho e pálpebra, e as peles azul e laranja.
