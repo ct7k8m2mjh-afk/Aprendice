@@ -311,3 +311,5 @@ A fala é escrita à mão, sai dele (rabinho curto até a boca), uma ideia por v
 
 **Entrega:** primeiro os carros, com uma versão decidida, e a caixa com o mesmo jeito, na mesma aba (`rev-camaleao-carros` e `rev-camaleao-caixa`). Título e no máximo 2 frases. Teto: 30 créditos. Se tiver Aprovo, vira o molde de todas as cenas.
 
+## Rodada 7 (31/12/2026): o camaleão melhor em tudo
+O dono, sobre o camaleão explicando os carros: "Peço mudanças", "voce pode melhorar.", "tudo". O pedido completo, com o roteiro, as medidas e as provas, está em `RODADA-7-CAMALEAO.md`. Começa pelos carros; caixa, média e as outras cenas esperam o Aprovo.
