@@ -29,12 +29,18 @@ const emEndereco = (fim: string, comeco: string) => /[/_\d]|\.\S/.test(fim) || /
 
 /** Numeração das linhas do texto, na margem (5, 10, 15… de três em três ou uma a uma): sai. Tabela, eixo de gráfico e
  *  qualquer outra fila de números ficam: são dado da questão. Só nas matérias de leitura e só com a conta certinha. */
-function semNumeracao(t: string, materia?: string): string {
+function semNumeracao(t: string, materia?: string, questao = 0, comNumero = false): string {
   if (!/^(por|ing|fs)$/.test(materia || '')) return t;
+  const seguida = (n: number[]) => {
+    const l = n[0] === 1 && n[1] === 5 ? n.slice(1) : n, passo = l[1] - l[0];
+    return l.every((v, i) => i === 0 || v - l[i - 1] === passo)
+      && ((passo === 5 && l[0] % 5 === 0 && l[0] > 0 && l.length >= 4) || (passo === 3 && l[0] % 3 === 0 && l[0] > 0 && l.length >= 5) || (passo === 1 && l.length >= 10));
+  };
   return t.replace(/(?:^\d{1,3}\n+){4,}/gm, (b) => {
-    const n = b.trim().split(/\n+/).map(Number), l = n[0] === 1 && n[1] === 5 ? n.slice(1) : n, passo = l[1] - l[0];
-    const seguida = l.every((v, i) => i === 0 || v - l[i - 1] === passo);
-    return seguida && ((passo === 5 && l[0] % 5 === 0 && l[0] > 0 && l.length >= 4) || (passo === 3 && l[0] % 3 === 0 && l[0] > 0 && l.length >= 5) || (passo === 1 && l.length >= 10)) ? '' : b;
+    const linhas = b.trim().split(/\n+/), n = linhas.map(Number), fim = n.length - 1;
+    // o número da questão grudado no fim da fila ("80 / 85 / 90 / 2"): sai com ela, e só fica na prova inteira
+    if (questao && n[fim] === questao && n[fim] < n[fim - 1] && seguida(n.slice(0, fim))) return comNumero ? linhas[fim] + '\n' : '';
+    return seguida(n) ? '' : b;
   });
 }
 
@@ -114,11 +120,12 @@ export function textoDoPrint(bruto: string, { numero, comNumero = false, materia
   let t = bruto.replace(/\r/g, '').replace(/[\u000e\u0010]/g, '–').replace(/[\u0000-\u0008\u000b\u000c\u000f\u0011-\u001f\u0080-\u009f]/g, ' ')   // travessão e marcas invisíveis da prova
     .replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   t = t.replace(/^.*?([A-Z]{3,}\s?\d{4})(?:\s?\1){2,}.*$/gm, '').trim();   // marca d'água da página
-  t = semNumeroNoPe(semSobrasDaPagina(t, comNumero, materia), Number(String(numero ?? '').match(/\d+/)?.[0]) || 0, comNumero, materia);
-  t = semNumeracao(t, materia)
+  const n = Number(String(numero ?? '').match(/\d+/)?.[0]) || 0;
+  t = semNumeroNoPe(semSobrasDaPagina(t, comNumero, materia), n, comNumero, materia);
+  t = semNumeracao(t, materia, n, comNumero)
     .replace(/(^|[^-\wà-ÿ])([a-zà-ÿ]*f[il]) (?=[a-zà-ÿ]{2})/gi, (m, a: string, b: string) => (/^(?:wifi|bfi|safi|molefi|sci-?fi|hi-?fi)$/i.test(b) ? m : a + b))   // "confi ssão"
     .replace(/(?<!\bm)([aiu]çã) o(?![a-zà-ÿ])/g, '$1o');                           // "consolidaçã o"
-  if (!comNumero) t = semNumeroDaQuestao(t, Number(String(numero ?? '').match(/\d+/)?.[0]) || 0);
+  if (!comNumero) t = semNumeroDaQuestao(t, n);
   const verso = materia === 'por' || materia === 'ing', minimo = verso ? 60 : 30;
   const ls = semPalavraPorLinha(t.split('\n'));
   let out = ls[0] || '';

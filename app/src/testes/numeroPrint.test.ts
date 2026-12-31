@@ -123,7 +123,10 @@ describe('"Ver em texto" embaixo do print (varredura de 22/12/2026)', () => {
     const apoio = 'Leia o texto para responder às questões de 01 a 05.\n' + 'O cronista escreve sobre a cidade e os seus moradores. '.repeat(6);
     expect(textoDoPrint(`${apoio}\n(Quando é dia de futebol, 2014.)\n04\nO narrador relata uma série de eventos`, { numero: 4, materia: 'por' })).toContain('2014.)\nO narrador relata');
     expect(textoDoPrint(`${apoio}\n(Quando é dia de futebol, 2014.)\n04\nO narrador relata uma série de eventos`, { numero: 4, materia: 'por', comNumero: true })).toContain('2014.)\n04\nO narrador');
-    expect(textoDoPrint(`${apoio}\nRetrieved on: July 2, 2019. Adapted.\n70\n80\n85\n2\nIn the fragment “The oldest ice`, { numero: 2, materia: 'ing' })).not.toContain('\n2\n');
+    // com a numeração das linhas grudada antes dele ("80 / 85 / 90 / 2"), sai a fila inteira
+    const fila = `${apoio}\nRetrieved on: July 2, 2019. Adapted.\n70\n75\n80\n85\n90\n2\nIn the fragment “The oldest ice`;
+    expect(textoDoPrint(fila, { numero: 2, materia: 'ing' })).toContain('Adapted.\nIn the fragment');
+    expect(textoDoPrint(fila, { numero: 2, materia: 'ing', comNumero: true })).toContain('Adapted.\n2\nIn the fragment');
   });
   it('número de fila (linha numerada uma a uma, lista, eixo) igual ao da questão fica', () => {
     const l = (n: number) => `${n}\nA hidratação deve começar imediatamente e o atendimento é fundamental para evitar o agravamento.`;
