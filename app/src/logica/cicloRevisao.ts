@@ -164,7 +164,8 @@ export function termos(x: string): string[] {
 /** Confere o que o aluno escreveu na lacuna: proporção dos termos da resposta que aparecem no que ele escreveu.
  *  É sugestão: quem decide é o aluno (botões Lembrei / Quase / Não lembrei). */
 export function confereLacuna(falta: string, escrito: string): Lembrou {
-  const alvo = [...new Set(termos(falta))];
+  // "busca, não posse": quem escreve "busca" lembrou; o contraste do fim não conta contra ele
+  const alvo = [...new Set(termos(falta.replace(/,\s+não\s[^,;:.]*\.?$/, '')))];
   if (!alvo.length || !escrito.trim()) return 'e';
   const tem = new Set(termos(escrito));
   const p = alvo.filter((w) => tem.has(w)).length / alvo.length;

@@ -10,11 +10,12 @@ Linha pronta do `const P`:
 ```
 
 - Imagens: `soA-*.jpg` (no ar) e `soD-*.jpg` (proposta), no mesmo instante: o aluno escrevendo. `soD-pc-abre.jpg`: o slide ao abrir, com o texto para ler. `soD-pc-confere.jpg`: depois de conferir, com o texto de volta. `borrao.jpg`: saltam o título e a caixa da frase.
-- **Medida:** 1.167 slides pedem uma frase. Em 228 deles, um em cada cinco, o texto acima traz pelo menos 60% das palavras da resposta, pela mesma conta que o site usa para dizer "Lembrei".
+- **Medida:** 1.167 slides pedem uma frase. Em 241 deles, um em cada cinco, o texto acima traz pelo menos 60% das palavras da resposta, pela mesma conta que o site usa para dizer "Lembrei".
 - **Como funciona:** o slide abre como hoje, com o texto para ler. Quando o aluno começa a escrever, o texto e a lista de baixo ficam borrados no mesmo lugar (nada pula). Voltam quando ele confere, pede "Não lembro: mostrar" ou apaga tudo. O rótulo da caixa acompanha: "O texto some quando você escreve", "O texto volta quando você conferir", "Compare com o texto". Foto, fonte e botões não mudam. Nenhuma letra, cor ou tamanho muda.
 - **Leitor de tela:** a mesma ordem. O texto coberto e a descrição da foto se calam enquanto ele escreve, e o rótulo é anunciado.
 - **Por que o texto não fica escondido desde a abertura** (a coordenação pediu "tentar lembrar antes de ver"): eu montei assim e descartei. Muitas frases viram adivinhação ("Especiarias, metais e fé: ___"), e o conteúdo volta amanhã quando mais de um quarto das frases termina em "Não lembrei" (`sessaoBoa`): a agenda do aluno ficaria errada. Lembrar antes de ver continua no passo 1, com as questões. Se o dono preferir esconder desde o começo, a troca é pequena.
 - **Referências:** [Spoiler text, no 21st](https://21st.dev/@xevrion/components/xevrion-spoiler-text) (o trecho escondido continua no lugar). Estudo de McDaniel, Howard e Einstein, 2009 ([ler, recitar, reler](https://profiles.wustl.edu/en/publications/the-read-recite-review-study-strategy-effective-and-portable-rese/)): quem lê e recita lembrou mais do que quem só relê ou anota. Li o resultado no resumo da busca; a página do estudo não abriu aqui.
+- **Revisor independente:** pode ir ao dono. 104 slides em três larguras (312 de 312): nada pula, o rótulo fica em uma linha, o texto só se cobre com algo escrito e sempre volta; borrado ilegível em tamanho real, claro e escuro; axe sem problema.
 - **Código:** ramo `atelie-slide-lembrar`, feito em cima de `atelie-entrega-3` (precisa dela no ar antes), com teste (`slideSemOlhar.test.ts`). Só vai ao site com o Aprovo; aí atualizo o DESIGN.md e a linha 19 de `docs/estrategia-revisao.md`, que diz "antes de revelar".
 
 ## Para as sessões de conteúdo (não depende do Aprovo)

@@ -399,7 +399,7 @@ function FaseLembrar({ sub, and, fixe, aoLembrar, aoFim }: {
       </ol>
       {primeira < 0 && (
         <div className="rv-lembrar-fim">
-          <button className="btn" autoFocus onClick={aoFim}>{and.idsApl.length ? 'Aplicar numa questão nova' : 'Concluir'} <Icone nome="direita" /></button>
+          <button className="btn" autoFocus onKeyDown={(e) => { if (e.repeat) e.preventDefault(); }} onClick={aoFim}>{and.idsApl.length ? 'Aplicar numa questão nova' : 'Concluir'} <Icone nome="direita" /></button>
         </div>
       )}
     </section>
