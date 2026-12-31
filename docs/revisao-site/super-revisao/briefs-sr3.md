@@ -40,7 +40,8 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
 - **Gramática, regras falsas já vistas (31/12; troque por "aqui", com a prova no trecho):** possessivo de 3ª pessoa "sempre" ligado ao sujeito; "lhe"
   "sempre" = a ele/a ela (também vale "seu" e pode ser "a você"); remissão que "só retoma" (há remissão para a frente); "este" só para o já dito;
   "termo da mesma oração não é retomado"; "essa/esta" como erro absoluto (é regra tradicional); "a função emotiva exige 1ª pessoa"; "intromissão do
-  narrador exige 1ª pessoa"; texto que diz "associado a" virar "causa"; em "faz-se justiça", "justiça" é sujeito, não objeto. `conta` do último passo nunca vazia.
+  narrador exige 1ª pessoa"; "a" antes de substantivo "é artigo" (em "a pé" é preposição);
+  "possessivo de 3ª pessoa é sempre anafórico" ("sua" pode ser "de você"); "o termo retomado vem sempre antes"; texto que diz "associado a" virar "causa"; em "faz-se justiça", "justiça" é sujeito, não objeto. `conta` do último passo nunca vazia.
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
 - Confira por programa, antes de gravar: nenhuma letra antes do último passo; "É a X." com a letra do gabarito; citações literais.
