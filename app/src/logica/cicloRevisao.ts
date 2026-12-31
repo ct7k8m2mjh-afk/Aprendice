@@ -164,17 +164,12 @@ export function termos(x: string): string[] {
 /** Confere o que o aluno escreveu na lacuna: proporção dos termos da resposta que aparecem no que ele escreveu.
  *  É sugestão: quem decide é o aluno (botões Lembrei / Quase / Não lembrei). */
 export function confereLacuna(falta: string, escrito: string): Lembrou {
-  // singular e plural são a mesma palavra: "não tem célula" lembra "não é formado por células"
-  const raizes = (x: string) => termos(x).map((w) => (w.length > 3 ? w.replace(/s$/, '') : w));
   // "busca, não posse": quem escreve "busca" lembrou; o contraste do fim não conta contra ele
-  const certo = falta.replace(/,\s+não\s[^,;:.]*\.?$/, ''), alvo = [...new Set(raizes(certo))];
+  const alvo = [...new Set(termos(falta.replace(/,\s+não\s[^,;:.]*\.?$/, '')))];
   if (!alvo.length || !escrito.trim()) return 'e';
-  const tem = new Set(raizes(escrito));
+  const tem = new Set(termos(escrito));
   const p = alvo.filter((w) => tem.has(w)).length / alvo.length;
-  // o "não" muda tudo: "é formado por células" não lembra "não é formado por células"
-  const nega = (x: string) => termos(x).some((w) => /^(?:nao|sem|nem|nunca|jamais|nenhuma?)$/.test(w));
-  const contrario = nega(certo) ? !nega(escrito) : nega(escrito) && !nega(falta);
-  return p >= 0.6 && !contrario ? 'a' : p >= 0.3 ? 'q' : 'e';
+  return p >= 0.6 ? 'a' : p >= 0.3 ? 'q' : 'e';
 }
 
 /* ============================================================ resultado e volta */
