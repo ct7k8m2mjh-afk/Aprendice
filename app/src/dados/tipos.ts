@@ -45,6 +45,8 @@ export interface Questao {
   /** anulada pelo Aprendice (motivo; conteudo-fonte/anuladas-aprendice.json, decisão do dono de 13/11/2026): vale como
    *  anulada pela banca, fora do site (vem com pendente) e fora do simulado da prova inteira */
   anuladaAprendice?: string;
+  /** 1: o nome do conteúdo traz a alternativa certa e nenhuma outra; 2: o conceito; 3: os dois (scripts/entrega.py). Ver logica/escada.ts */
+  ent?: 1 | 2 | 3;
   /** questão indisponível (conteudo-fonte/indisponiveis.json, decisão do dono de 19/11/2026: a banca do Aprendice acha o
    *  gabarito oficial errado, sem errata): aparece na lista do conteúdo com o print e o selo "Questão indisponível", sem
    *  responder, sem gabarito e sem correção; fora de treinos, simulados, revisão e contagens */

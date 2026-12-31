@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { fonteLegivel } from '../../dados/revisao';
+import { fonteLegivel, partesFonte } from '../../dados/revisao';
 
 const CHAVE = /\b(?:(?:FIL|SOC|ING|GEO|HIS)-)?L\d+-F\d+-C\d+\b/;
 const URL_RE = /\b(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+\.[a-z]{2,})(\/[^\s;,)]*)?/gi;
@@ -9,7 +9,7 @@ const URL_RE = /\b(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+\.[a-z]{
  * fica em "Outras fontes", fechado, com o endereço como link pelo nome do site, nunca a URL crua.
  */
 export function FonteSlide({ fonte, obra }: { fonte: string; obra?: string }) {
-  const partes = fonte.split(/;\s*/).map((x) => x.trim()).filter(Boolean);
+  const partes = partesFonte(fonte);
   const livro = partes.filter((p) => CHAVE.test(p));
   const outras = partes.filter((p) => !CHAVE.test(p));
   const curta = (livro.length ? livro : partes.slice(0, 1)).map((p) => fonteLegivel(p, obra)).join('; ');

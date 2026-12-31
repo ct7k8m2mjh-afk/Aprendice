@@ -39,14 +39,19 @@ export function FotoSlide({ m, v, anima = true }: { m: MateriaId; v: VisualSlide
   );
 }
 
-/** "Foto", "Pintura", "Gravura", "Mapa"... pelo que a descrição diz da imagem (auditoria B3). */
+/**
+ * "Foto", "Pintura", "Gravura", "Mapa"... pelo que a descrição diz que a imagem É: só o começo dela conta. Uma foto de gente com pintura corporal
+ * é foto, e um retrato pintado não é (31/12/2026: 5 fotos saíam como "Pintura", e 33 pinturas, desenhos e iluminuras, como "Foto"). Na dúvida, "Imagem".
+ */
 export function rotuloImagem(v: VisualSlide): string {
-  const t = `${v.descricao || ''} ${v.foto?.por_que || ''} ${v.alt || ''}`.toLowerCase();
-  if (/\bpintura|\bóleo sobre|\bquadro de\b|\btela de\b/.test(t)) return 'Pintura';
-  if (/\bgravura|\bxilogravura|\blitografia/.test(t)) return 'Gravura';
-  if (/\bmapa\b/.test(t) && !/\bfoto/.test(t)) return 'Mapa';
-  if (/\bilustração|\bdesenho\b|\bcharge\b|\bcartaz\b/.test(t) && !/\bfoto/.test(t)) return 'Imagem';
-  return 'Foto';
+  const ini = [v.alt, v.descricao].map((x) => (x || '').toLowerCase().trim().replace(/^primeiro, /, '').split(/[.;:]|, (?:de|por|em|que) | em que /)[0]);
+  const eh = (r: string) => ini.some((x) => new RegExp(`^(?:[oa]s? )?(?:(?:foto(?:grafia|rreprodução)?|reprodução|detalhe) d[aeo]s? (?:uma? )?)?(?:${r})(?![\\p{L}])`, 'u').test(x));
+  if (eh('pintura|óleo|quadro|tela|aquarela|afresco|retrato pintado')) return 'Pintura';
+  if (ini.some((x) => /(?<!\p{L})(?:(?:xilo)?gravura|litografia)(?!\p{L})/u.test(x))) return 'Gravura';
+  if (eh('mapa|planisfério')) return 'Mapa';
+  if (eh('desenhos?|ilustração|iluminura|miniatura|mosaico|charge|cartaz|esboço|planta|(?:primeira )?página|códice|frontispício|serpente|ouroboros')) return 'Imagem';
+  const ditaFoto = ini.some((x) => /^(?:uma? )?foto/.test(x)) || /(?<!\p{L})foto(?:grafia)? (?:oficial|de época|real|d[eoa])|embaixo da foto/u.test(`${v.descricao || ''} ${v.foto?.autor || ''}`.toLowerCase());
+  return !ditaFoto && eh('imagem|retrato|detalhe|reprodução') ? 'Imagem' : 'Foto';
 }
 
 /** O roteiro pede aviso antes da imagem? Devolve o texto do aviso (entre aspas no roteiro) ou um aviso geral. */

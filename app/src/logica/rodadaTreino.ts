@@ -47,6 +47,12 @@ export function seRespondem(a: PecaRodada, b: PecaRodada): boolean {
   return (vale(ra) && (ra === rb || dentro(ra, b.texto))) || (vale(rb) && dentro(rb, a.texto));
 }
 
+/** O nome do tema, no pé da sessão de flashcards, diz uma resposta aceita de um dos cartões dela ("Impulso e quantidade de movimento")? */
+export function temaDaResposta(tema: string, cartoes: { verso: string; aceita?: string[] }[]): boolean {
+  const t = ` ${palavras(tema)} `;
+  return cartoes.some((c) => [c.verso, ...(c.aceita || [])].map(palavras).some((r) => r.length > 2 && t.includes(` ${r} `)));
+}
+
 /** Os `n` primeiros da fila que não entregam nem recebem a resposta de quem já está na rodada; faltando, completa com os pulados. */
 export function semPares<T>(fila: T[], n: number, peca: (x: T) => PecaRodada, ja: PecaRodada[] = []): T[] {
   const fica: T[] = [], pulados: T[] = [], na = [...ja];
