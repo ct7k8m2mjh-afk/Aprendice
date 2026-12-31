@@ -91,7 +91,7 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
   let f = '', o = vaso({ cx, y0, k, ey }, E);
   // as alturas 8 e 16 atravessam do vaso para o gráfico
   o += seg(fora(L + DX) + 4, Y(8), X(4), Y(8), 'f-pj') + seg(fora(28 + DX) + 4, Y(16), X(8), Y(16), 'f-pj') + p.eixos + texto(X0 + 12, topo - 9, 'altura (cm)', { c: 'l', a: 'start', solto: true });
-  o += p.marcaY(8) + p.marcaY(16) + [4, 6, 8].map((x) => some(p.marcaX(x, String(x), { c: 'm semh' }), lim((t - x) * 3 + 1.01))).join('') + texto(X(8) + 12, y0 + 28, 'min', { c: 'l', a: 'start' });
+  o += p.marcaY(8, '8', { c: 'm semh' }) + p.marcaY(16, '16', { c: 'm semh' }) + [4, 6, 8].map((x) => some(p.marcaX(x, String(x), { c: 'm semh' }), lim((t - x) * 3 + 1.01))).join('') + texto(X(8) + 12, y0 + 28, 'min', { c: 'l', a: 'start' });
   // o nível da água e o ponto estão na mesma altura (de 4 a 6 min, é a própria linha do 8)
   if (t < FIM && (t < 4 || t > 6)) o += some(seg(fora(h > 8 ? 28 : L) + 2, yn, X(t), yn, 'f-pj'), lim((Math.min(Math.abs(h - 8), 16 - h, h * 2) * ey - 6) / 6));
   // a linha, até o minuto t
@@ -99,14 +99,14 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
   if (t > 6) o += seg(X(6), Y(8), X(t), yn, 'f-cos');
   if (t > 4) o += seg(X(4), Y(8), X(ate(4, 6)), Y(8), 'f-r').replace('/>', ' style="stroke-width:6"/>');
   if (t > 0) o += seg(X(0), Y(0), X(ate(0, 4)), Y(altura(ate(0, 4))), 'f-sen');
-  let n = some(texto(X0 + (H < 300 ? 5 : 9), Y(H < 300 ? 6.65 : 6.75), 'devagar', { c: 'm sen', a: 'start', solto: true }), lim((t - 3.5) * 2.5)) + some(texto(X(5) - 15, Y(8) - 14, 'parada', { c: 'm', solto: true }), lim(t * 1.4 - 6.2)) + some(texto(X(7) + 9, Y(10.5) + 7, 'rápido', { c: 'm cos', a: 'start', solto: true }), lim(t * 1.4 - 9.4));
+  let n = some(texto(X0 + (H < 300 ? 8 : 9), Y(H < 300 ? 6.6 : 6.75), 'devagar', { c: 'm sen', a: 'start', solto: true }).replace('<text ', H < 300 ? '<text style="font-size:18px" ' : '<text '), lim((t - 3.5) * 2.5)) + some(texto(X(5) - 15, Y(8) - 14, 'parada', { c: 'm', solto: true }), lim(t * 1.4 - 6.2)) + some(texto(X(7) + 9, Y(10.5) + 7, 'rápido', { c: 'm cos', a: 'start', solto: true }), lim(t * 1.4 - 9.4));
   f += some(caixinha(X(4), y0 + 28, 4), E.m4); // a torneira fecha no minuto 4
   // as três medidas do desenho que entram na conta
   const medida = (x, y, antes, s, depois, luz, v, op = 1) => { const w = 10.6 * String(s).length, x0 = x + (antes ? 42.5 : 0); /* o espaço de uma palavra, dos dois lados do número */ f += some(caixinha(x0 + w / 2, y, s), luz); n += some((antes ? texto(x, y, antes, { c: 'semh raiz', a: 'start', solto: true }) : '') + some(texto(x0 + w / 2, y, s, { c: 'semh raiz', solto: true }), deixa(v)) + texto(x0 + w + 4.5, y, depois, { c: 'semh raiz', a: 'start', solto: true }), op); return { x: x0 + w / 2, y, l: 'n' }; };
-  const dV = medida(cx + 20 * k + 6, y0 + (BOCA + 2) * k, '', N.v, 'cm³ por min', E.aV * (1 - E.r2), E.v1 < 1 ? E.v1 : E.v2, 1 - E.m4), d1 = medida(cx - 48, y0 + 28, 'base', N.b1, 'cm²', E.a1, E.d1), d2 = medida(fora(28 + DX) + 26, Y(8) - 10 * k - 6, 'base', N.b2, 'cm²', E.a2 * (1 - E.r2), E.d2);
+  const dV = medida(cx + 20 * k + 6, y0 + (BOCA + 2) * k, '', N.v, 'cm³ por min', E.aV * (1 - E.r2), E.v1 < 1 ? E.v1 : E.v2, 1 - E.m4), d1 = medida(cx - 48, y0 + 28, 'base', N.b1, 'cm²', E.a1, E.d1), d2 = medida(fora(28 + DX) + 32, Y(8) - 10 * k - 8, 'base', N.b2, 'cm²', E.a2 * (1 - E.r2), E.d2);
   // as duas contas, cada uma ao lado do pedaço da linha que ela explica
   let v = '';
-  [[X0 + (baixa ? 118 : 107), y0 - (baixa ? 24 : 35), E.v1, E.d1, E.r1, N.b1, N.r1, d1, { sai: [4, 116 * k], chega: [223, -121 * k] }, { sai: [0, -52], chega: [-220, 0] }, 'sen'], [X0 + 34, Y(baixa ? 12.2 : 12.8) + 1, E.v2, E.d2, E.r2, N.b2, N.r2, d2, { sai: [-34, 106 * k], chega: [-42, 56 * k] }, { sai: [-8, -44], chega: [-90, 0] }, 'cos']].forEach(([x, y, a, b, r, base, dá, de, c1, c2, cor]) => {
+  [[X0 + (baixa ? 114 : 107), y0 - (baixa ? 24 : 35), E.v1, E.d1, E.r1, N.b1, N.r1, d1, { sai: [4, 116 * k], chega: [223, -121 * k] }, { sai: [0, -52], chega: [-220, 0] }, 'sen'], [X0 + 34, Y(baixa ? 12.2 : 12.8) + 1, E.v2, E.d2, E.r2, N.b2, N.r2, d2, { sai: [-34, 106 * k], chega: [-42, 56 * k] }, { sai: [-8, -44], chega: [-90, 0] }, 'cos']].forEach(([x, y, a, b, r, base, dá, de, c1, c2, cor]) => {
     if (a <= 0) return; const m = (u, w, s, k = {}) => mao(u, w, s, { c: 'semh', ...k }), na = (w) => ({ x, y: w, l: 'mao', dx: 2.9 });
     n += some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.9" x1="${x - 25}" y1="${y - 7}" x2="${x + 25}" y2="${y - 7}"/>`, lim(a * 5 - 1)) + (a >= 1 ? m(x, y - 17, N.v) : '') + (b >= 1 ? m(x, y + 13, base) : '');
     f += (a >= 1 ? some(caixinha(x + 2.9, y - 17, N.v), 1 - lim(b * 6)) : '') + (b >= 1 ? some(caixinha(x + 2.9, y + 13, base), 1 - lim(r * 6)) : '');
