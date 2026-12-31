@@ -84,6 +84,8 @@ function medeRisco(h: HTMLElement) {
   s.style.setProperty('--gz', (parte * 100).toFixed(1) + '%');
 }
 
+/** o tamanho da regra e da resposta nesta página (--p1) */
+const guardar = (e: HTMLElement) => parseFloat(getComputedStyle(e).getPropertyValue('--p1')) || 54;
 /**
  * O título diz o que se vai estudar e é a maior letra do caderno (dono, 31/12/2026). Comprido: diminui até 49 e, daí em diante, vai para duas linhas;
  * na folha baixa, que não tem pauta sobrando, diminui até caber
@@ -91,8 +93,9 @@ function medeRisco(h: HTMLElement) {
 function acertaTitulo(h: HTMLElement, Hf: number) {
   h.style.fontSize = ''; h.classList.remove('fo-duas-l');
   const cabe = h.clientWidth, tem = h.scrollWidth, z = Math.floor(parseFloat(getComputedStyle(h).fontSize) * cabe / tem * 2) / 2;
-  if (tem <= cabe) return;
-  if (z >= 49 || Hf < 810 || h.dataset.uma) h.style.fontSize = Math.max(24, z) + 'px'; else h.classList.add('fo-duas-l');
+  if (tem > cabe) { if (z >= 49 || Hf < 810 || h.dataset.uma) h.style.fontSize = Math.max(24, z) + 'px'; else h.classList.add('fo-duas-l'); }
+  // a regra e a resposta vêm logo depois dele: no máximo 90% do título
+  h.closest<HTMLElement>('.fo-fich')?.style.setProperty('--p1', Math.min(54, Math.floor(parseFloat(getComputedStyle(h).fontSize) * 0.9)) + 'px');
 }
 
 export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }: {
@@ -131,14 +134,14 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
     // a regra à mão é a maior letra da página: só diminui quando não cabe na linha
     raiz.current?.querySelectorAll<HTMLElement>('.fo-regra .fo-g').forEach((g) => {
       g.style.fontSize = '';
-      for (let d = 54; d >= 36; d -= 2) { g.style.fontSize = d + 'px'; if (g.scrollWidth <= g.clientWidth) return; }
+      for (let d = guardar(g); d >= 36; d -= 2) { g.style.fontSize = d + 'px'; if (g.scrollWidth <= g.clientWidth) return; }
       g.style.fontSize = '';
     });
     // a regra em tabela é a maior conta da folha (dono, 28/12/2026); a letra só diminui quando a linha não cabe
     raiz.current?.querySelectorAll<HTMLElement>('.fo-regra.fo-quadro').forEach((q) => {
       const t = q.querySelector('table'); if (!t) return;
       const txt = q.classList.contains('fo-txt'); // a regra ocupa duas pautas por linha
-      for (let d = txt ? 54 : 50; d >= (txt ? 24 : 30); d -= 2) { q.style.setProperty('--rt', d + 'px'); t.style.width = 'auto'; const ok = t.offsetWidth <= q.clientWidth; t.style.width = ''; if (ok) return; }
+      for (let d = Math.min(guardar(q), txt ? 54 : 50); d >= (txt ? 24 : 30); d -= 2) { q.style.setProperty('--rt', d + 'px'); t.style.width = 'auto'; const ok = t.offsetWidth <= q.clientWidth; t.style.width = ''; if (ok) return; }
     });
   });
   const ys = [100 / M.m, Hf / 2, Hf - 100 / M.m];
