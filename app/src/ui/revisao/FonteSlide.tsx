@@ -2,7 +2,8 @@ import { Fragment, type ReactNode } from 'react';
 import { fonteLegivel, partesFonte } from '../../dados/revisao';
 
 const CHAVE = /\b(?:(?:FIL|SOC|ING|GEO|HIS)-)?L\d+-F\d+-C\d+\b/;
-const URL_RE = /\b(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+\.[a-z]{2,})(\/[^\s;,)]*)?/gi;
+// com http, qualquer domínio; sem ele, só o de dois pontos ou mais ("p. 14" não é site)
+const URL_RE = /\b(?:https?:\/\/(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)|(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+\.[a-z]{2,}))(\/[^\s;,)]*)?/gi;
 
 /**
  * Fonte do slide, curta (auditoria M7): à vista só o livro e a página; o resto (conferências em outras fontes, endereços)
@@ -41,10 +42,10 @@ function comLinks(t: string): ReactNode {
   URL_RE.lastIndex = 0;
   for (let m = URL_RE.exec(t); m; m = URL_RE.exec(t)) {
     // só endereço de verdade (com caminho ou com http): "R. Fitzpatrick" e "p. 14" não são sites
-    if (!m[2] && !/^https?:/i.test(m[0])) continue;
+    if (!m[3] && !/^https?:/i.test(m[0])) continue;
     if (m.index > ult) out.push(<Fragment key={'t' + ult}>{t.slice(ult, m.index)}</Fragment>);
     const href = /^https?:/i.test(m[0]) ? m[0] : 'https://' + m[0];
-    out.push(<a key={'a' + m.index} href={href} target="_blank" rel="noreferrer noopener">{m[1]}</a>);
+    out.push(<a key={'a' + m.index} href={href} target="_blank" rel="noreferrer noopener">{m[1] || m[2]}</a>);
     ult = m.index + m[0].length;
   }
   if (ult < t.length) out.push(<Fragment key="fim">{t.slice(ult)}</Fragment>);

@@ -293,7 +293,7 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
   const descricao = vazio
     ? `A questão que você errar volta aqui na data certa, até você acertar ${SAIDA} vezes em dias diferentes.`
     : (cheio ? `Abre a primeira: ${qual}${erroFolha ? `, ${quando}` : ''}` : `A próxima, ${qual}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`)
-      + `; ${marcou(erroFolha)}` + faltaSair + '.';
+      + (marcou(erroFolha) === quando ? '' : `; ${marcou(erroFolha)}`) + faltaSair + '.'; // "acertou com dica" uma vez só
   const idTit = useId();
   const classe = 'grande-item er-bloco' + (cheio ? ' er-cheio' : ' er-calmo') + (vazio ? ' er-vazio' : '');
 

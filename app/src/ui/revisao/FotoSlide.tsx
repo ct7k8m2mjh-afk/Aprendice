@@ -41,9 +41,19 @@ export function FotoSlide({ m, v, anima = true }: { m: MateriaId; v: VisualSlide
 
 /**
  * "Foto", "Pintura", "Gravura", "Mapa"... pelo que a descrição diz que a imagem É: só o começo dela conta. Uma foto de gente com pintura corporal
- * é foto, e um retrato pintado não é (31/12/2026: 5 fotos saíam como "Pintura", e 31 pinturas, desenhos, iluminuras e retratos, como "Foto"). Na dúvida, "Imagem".
+ * é foto, e um retrato pintado não é (31/12/2026: 5 fotos saíam como "Pintura"; pinturas, desenhos e iluminuras, como "Foto"). Na dúvida, "Imagem".
+ * A tabela traz as que a descrição não diz ou diz de um jeito em cada slide, olhadas uma a uma: a mesma imagem tem sempre o mesmo rótulo.
  */
+const ROTULO_ARQUIVO: Record<string, string> = {
+  'sanzio-01-plato-aristotle': 'Pintura', 'mona-lisa-by-leonardo-da-vinci-from-c2rmf-retouched': 'Pintura', 'portrait-of-niccol-machiavelli-by-santi-di-tito': 'Pintura',
+  'jean-jacques-rousseau-painted-portrait': 'Pintura', 'frans-hals-portret-van-ren-descartes': 'Pintura', 'painting-of-david-hume': 'Pintura', 'immanuel-kant-gemaelde-1': 'Pintura',
+  'louis-xiv-of-france': 'Pintura', 'a-brazilian-family-in-rio-de-janeiro-by-jean-baptiste-debret-1839': 'Pintura',
+  'encyclopedie-frontispice-full': 'Gravura', panopticon: 'Gravura', 'duck-rabbit-illusion': 'Imagem',
+  'max-weber-1918': 'Foto', 'getulio-vargas-1930': 'Foto', 'santos-dumont-voa-em-seu-14-bis-campo-de-bagatelle-1-13792-0000-0000-acervo-do-m': 'Foto',
+};
 export function rotuloImagem(v: VisualSlide): string {
+  const arq = ROTULO_ARQUIVO[(v.foto?.img || '').replace(/^.*\//, '').replace(/\.\w+$/, '')];
+  if (arq) return arq;
   const ini = [v.alt, v.descricao].map((x) => (x || '').toLowerCase().trim().replace(/^primeiro, /, '').split(/[.;:]|, (?:de|por|em|que) | em que /)[0]);
   const eh = (r: string) => ini.some((x) => new RegExp(`^(?:[oa]s? )?(?:(?:foto(?:grafia|rreprodução)?|reprodução|detalhe) d[aeo]s? (?:uma? )?)?(?:${r})(?![\\p{L}])`, 'u').test(x));
   if (eh('pintura|óleo|quadro|tela|aquarela|afresco|retrato pintado')) return 'Pintura';

@@ -22,9 +22,21 @@ describe('scripts/entrega.py: o rótulo traz a certa e nenhuma outra?', () => {
     { rotulo: 'ética e moral: conceitos', alts: alts('busca de lucro imediato', 'percepção de responsabilidade ética do empresário', 'medo da lei', 'pressão dos sócios'), gab: 'B', ok: false },
     // o rótulo bate com uma errada
     { rotulo: 'mitose', alts: alts('mitose', 'meiose', 'apoptose', 'necrose'), gab: 'B', ok: false },
+    // a mesma palavra em outra forma: -ismo e -ista, gênero e plural (casos do revisor)
+    { rotulo: 'Realismo e Naturalismo, com Machado de Assis', alts: alts('romântica.', 'barroca.', 'realista.', 'simbolista.'), gab: 'C', ok: true },
+    { rotulo: 'Barroco e Arcadismo', alts: alts('romântico.', 'realista.', 'simbolista.', 'árcade.'), gab: 'D', ok: true },
+    { rotulo: 'ligação covalente, fórmula eletrônica e estrutural', alts: alts('ligações iônicas.', 'ligações covalentes.', 'ligações metálicas.', 'forças de Van der Waals.'), gab: 'B', ok: true },
+    { rotulo: 'Identificar a fome como falta de um direito social.', alts: alts('Direitos políticos.', 'Direitos civis.', 'Direitos difusos.', 'Direitos sociais.'), gab: 'D', ok: true },
+    { rotulo: 'democracia, justiça e direitos humanos', alts: alts('oligárquico.', 'tirânico.', 'monárquico.', 'democrático.'), gab: 'D', ok: true },
+    { rotulo: 'protistas e fungos', alts: alts('Animal.', 'Fungi.', 'Protista.', 'Monera.'), gab: 'C', ok: false },
     // alternativas só no texto do print
     { rotulo: 'apoptose e câncer', alts: alts('', '', '', ''), enun: 'A morte celular programada chama-se\n(A) mitose. (B) autólise. (C) necrose. (D) apoptose.', gab: 'D', ok: true },
     { rotulo: 'apoptose e câncer', alts: alts('', '', '', ''), enun: 'Sem as alternativas no texto.', gab: 'D', ok: false },
+    { rotulo: 'ciclo hidrológico e bacias', alts: { ...alts('', '', '', ''), E: '' }, enun: 'afeta de forma imediata o(a)\nA \nA nível altimétrico.\nB \nB ciclo hidrológico.\nC \nC padrão climático.\nD \nD tectônica de placas.\nE \nE estrutura das rochas.', gab: 'B', ok: true },
+    { rotulo: 'ética e moral: conceitos', alts: { ...alts('', '', '', ''), E: '' }, enun: 'campo da ação humana, denominado\na) Filosofia. b) Ciência. c) Religião. d) Arte. e) Ética.', gab: 'E', ok: true },
+    { rotulo: 'autodeterminação dos povos', alts: alts('', '', '', ''), enun: 'defesa da ideia de:\n(A) estatização\n(B) apropriação\n(C) emancipação\n(D) autodeterminação\n55\nFoto: Beto Ricardo/ISA, acervo do instituto', gab: 'D', ok: true },
+    // cinco alternativas, e o texto só tem quatro itens marcados: não são elas
+    { rotulo: 'origina os tecidos condutores', alts: { ...alts('', '', '', ''), E: '' }, enun: '(A) Pelos. (B) Raízes. (C) Reveste o embrião. (D) Origina os tecidos condutores.', gab: 'D', ok: false },
   ];
   it('casos', () => {
     const saida = JSON.parse(execFileSync('python3', [join(APP, 'scripts', 'entrega.py')], { input: JSON.stringify(casos), encoding: 'utf-8' })) as boolean[];
