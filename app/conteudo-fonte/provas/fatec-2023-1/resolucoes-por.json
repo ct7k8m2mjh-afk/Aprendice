@@ -961,45 +961,73 @@
    "pista": "Liste as palavras do assunto 'atividade remunerada' e só depois passe cada uma por dois filtros: gênero e número de letras.",
    "passos": [
     {
-     "faz": "Localize as três pistas do verbete",
-     "conta": "\"s.m. 1 atividade profissional regular remunerada ou assalariada\" + \"formado por 8 letras\"",
-     "porque": "A palavra procurada tem de satisfazer sentido, gênero e tamanho juntos; uma pista sozinha deixa várias candidatas.",
-     "tipo": "localizar"
+     "faz": "Leia o comando",
+     "onde": "Comando",
+     "conta": "“substantivo masculino formado por 8 letras”",
+     "porque": "A palavra apagada tem de passar em três testes ao mesmo tempo: o sentido do verbete, o gênero masculino e o tamanho de 8 letras. A pergunta é só pela primeira letra dela.",
+     "tipo": "localizar",
+     "notas": [
+      [
+       "verbete",
+       "o texto do dicionário sobre uma palavra"
+      ],
+      [
+       "entrada",
+       "a palavra que o verbete define"
+      ]
+     ]
     },
     {
-     "faz": "Liste candidatas do campo semântico",
+     "faz": "Leia o verbete",
+     "onde": "Figura",
+     "conta": "“s.m. 1 atividade profissional regular remunerada ou assalariada”",
+     "porque": "“S.m.” é a abreviatura de substantivo masculino, palavra que aceita “o” antes. O sentido é o de uma atividade que a pessoa faz com regularidade e pela qual recebe.",
+     "tipo": "localizar",
+     "notas": [
+      [
+       "remunerada",
+       "paga"
+      ]
+     ]
+    },
+    {
+     "faz": "Liste palavras com esse sentido",
+     "onde": "Palavras que você conhece",
      "conta": "trabalho, emprego, serviço, ofício, ocupação, profissão",
-     "porque": "Todas se ligam à ideia de atividade profissional. O filtro de sentido sozinho não decide; é preciso aplicar os outros dois.",
+     "porque": "Todas podem indicar uma atividade paga. O sentido sozinho não decide, por isso é preciso aplicar os outros dois testes.",
      "tipo": "comparar"
     },
     {
-     "faz": "Aplique o filtro do gênero",
-     "conta": "a ocupação, a profissão (femininas) × o trabalho, o emprego, o serviço, o ofício (masculinas)",
-     "porque": "O verbete diz s.m.: a entrada aceita o artigo 'o'. Ocupação e profissão são femininas e saem, ainda que o sentido sirva.",
+     "faz": "Aplique o teste do gênero",
+     "onde": "Figura · “s.m.”",
+     "conta": "femininas: ocupação, profissão · masculinas: trabalho, emprego, serviço, ofício",
+     "porque": "Dizemos uma ocupação e uma profissão: são femininas e saem. Ocupação até tem 8 letras, mas não é masculina.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conte as letras das masculinas",
-     "conta": "trabalho = 8 | emprego = 7 | serviço = 7 | ofício = 6",
-     "porque": "Só trabalho tem exatamente 8 letras (t-r-a-b-a-l-h-o). As outras masculinas ficam curtas demais.",
-     "tipo": "calcular"
+     "onde": "Comando · “8 letras”",
+     "conta": "trabalho: 8 · emprego: 7 · serviço: 7 · ofício: 6",
+     "porque": "Só trabalho tem 8 letras: t-r-a-b-a-l-h-o. As outras três são mais curtas.",
+     "tipo": "eliminar"
     },
     {
-     "faz": "Leia a primeira letra da entrada",
-     "conta": "trabalho → T",
-     "porque": "Trabalho é a única palavra que passa nos três filtros; sua primeira letra é T.",
+     "faz": "Leia a primeira letra",
+     "onde": "Alternativas",
+     "conta": "trabalho começa por T",
+     "porque": "Trabalho tem o sentido do verbete, é masculino e tem 8 letras. A primeira letra é T, que está na última alternativa. É a E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — T: a entrada é \"trabalho\", substantivo masculino de 8 letras que significa atividade profissional remunerada.",
    "checagem": "Faça o caminho inverso: monte o verbete com a palavra achada, \"o trabalho: atividade profissional regular remunerada ou assalariada\". O artigo 'o' confirma o masculino, a frase faz sentido (\"ter um trabalho\" = ter uma atividade paga) e a contagem fecha em 8 letras.",
    "erradas": {
-    "A": "P não confere: a candidata do sentido com P é 'profissão', que é substantivo feminino (a profissão) e tem 9 letras. Falha nos dois filtros.",
-    "B": "E não confere: 'emprego' é masculino e cabe no sentido, mas tem 7 letras (e-m-p-r-e-g-o), uma a menos que o pedido.",
-    "C": "S não confere: 'serviço' é masculino e do mesmo campo, mas tem 7 letras (s-e-r-v-i-ç-o).",
-    "D": "O não confere: 'ocupação' tem 8 letras, mas é feminina (a ocupação), e o verbete diz s.m.; 'ofício' é masculino, mas tem 6 letras."
+    "A": "Com P há profissão, que serve no sentido, mas é feminina e tem 9 letras. Falha em dois testes: o gênero e o tamanho.",
+    "B": "Com E há emprego, que é masculino e serve no sentido, mas tem 7 letras, uma a menos que o pedido.",
+    "C": "Com S há serviço, que é masculino e serve no sentido, mas tem 7 letras, uma a menos que o pedido.",
+    "D": "Com O há ocupação, que tem 8 letras mas é feminina, e ofício, que é masculino mas tem 6 letras. Nenhuma das duas passa em todos os testes."
    },
-   "armadilha": "Parar no sentido ou na contagem: 'ocupação' tem 8 letras e 'emprego' é masculino, mas só 'trabalho' cumpre as duas condições ao mesmo tempo.",
+   "armadilha": "Contar 8 letras em ocupação e marcar a alternativa D sem olhar o gênero: “s.m.” pede uma palavra masculina, e ocupação é feminina.",
    "alerta": "",
    "essencial": {
     "pede": "A primeira letra da palavra que falta no verbete.",
