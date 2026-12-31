@@ -1,3 +1,5 @@
+import { iniDia } from './revisao';
+
 /**
  * Última página visitada fora da tela da questão, com a posição dela no histórico do navegador (revisão de caminhos,
  * 02/12/2026). O "Voltar" da questão volta no histórico quando a página anterior é a do conteúdo, em vez de abrir o
@@ -30,8 +32,20 @@ export function anteriorE(caminho: string): boolean {
  */
 type RespVisita = { letra: string };
 const CHAVE = 'ap-respostas-visita';
-function le(): Record<string, RespVisita> { try { return JSON.parse(sessionStorage.getItem(CHAVE) || '{}'); } catch { return {}; } }
-function grava(x: Record<string, RespVisita>) { try { sessionStorage.setItem(CHAVE, JSON.stringify(x)); } catch { /* sem armazenamento */ } }
+function le<T = RespVisita>(chave = CHAVE): Record<string, T> { try { return JSON.parse(sessionStorage.getItem(chave) || '{}'); } catch { return {}; } }
+function grava(x: Record<string, unknown>, chave = CHAVE) { try { sessionStorage.setItem(chave, JSON.stringify(x)); } catch { /* sem armazenamento */ } }
 export function marcaRespondida(id: string, letra: string) { const x = le(); x[id] = { letra }; grava(x); }
 export function respostaDaVisita(id: string): RespVisita | null { return le()[id] || null; }
 export function esqueceRespostas(ids: string[]) { const x = le(); for (const i of ids) delete x[i]; grava(x); }
+
+/**
+ * Respostas dadas hoje na revisão da matéria ("Revise seus erros"). Ficavam só na memória da tela: com F5, a questão reabria em branco e a
+ * segunda resposta era gravada por cima (31/12/2026). Valem só no dia: quando a questão volta à revisão, ela abre em branco.
+ */
+const CHAVE_REV = 'ap-respostas-revisao';
+type RespRevisao = RespVisita & { dia: number };
+export function marcaNaRevisao(m: string, id: string, r: RespVisita) {
+  const hoje = iniDia(Date.now()), x = Object.fromEntries(Object.entries(le<RespRevisao>(CHAVE_REV)).filter(([, v]) => v.dia === hoje));
+  x[`${m}/${id}`] = { ...r, dia: hoje }; grava(x, CHAVE_REV);
+}
+export function respostaNaRevisao(m: string, id: string): RespVisita | null { const r = le<RespRevisao>(CHAVE_REV)[`${m}/${id}`]; return r?.dia === iniDia(Date.now()) ? r : null; }

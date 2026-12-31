@@ -1,5 +1,5 @@
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { anteriorE, marcaRespondida, respostaDaVisita } from '../logica/historico';
+import { anteriorE, marcaNaRevisao, marcaRespondida, respostaDaVisita, respostaNaRevisao } from '../logica/historico';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import { adiantaQuestao, useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
@@ -112,8 +112,6 @@ export function QuestaoTela() {
   // revisão: a lista da sessão fica guardada enquanto o aluno anda por ela (a questão respondida sai das vencidas, mas
   // não da sessão; o contador segue "2 de 4", e não volta a "1 de 3"; revisão de 19/11/2026, casca 30)
   const filaRev = useRef<{ m: string; l: Questao[] } | null>(null);
-  // as respostas desta passagem pela revisão da matéria (as da sessão do dia ficam na própria sessão)
-  const dadasRev = useRef(new Map<string, Letra>());
   const fila = useMemo<Questao[]>(() => {
     if (!mc || !q || doDia) return [];
     if (mc.ocultas?.has(q.id)) return [q];
@@ -144,7 +142,7 @@ export function QuestaoTela() {
     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12). Na
     // revisão vale só a resposta dada nela: a questão que o aluno errou antes, no conteúdo, abre em branco (30/12/2026)
     const dada = ctx !== 'revisao' ? respostaDaVisita(id)?.letra as Letra | undefined
-      : doDia ? doDia.find((x) => x.m === m && x.id === id)?.letra : dadasRev.current.get(id);
+      : doDia ? doDia.find((x) => x.m === m && x.id === id)?.letra : respostaNaRevisao(m, id)?.letra as Letra | undefined;
     setEscolha(dada || null); setRevelado(!!dada);
   }
   useLayoutEffect(() => { const c = document.querySelector('.q-fixa .q-cartao'); if (c) c.scrollTop = 0; }, [id, ctx]); // a questão nova começa do começo do texto
@@ -167,7 +165,7 @@ export function QuestaoTela() {
     if (!q || !escolha || revelado) return;
     registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
     marcaRespondida(q.id, escolha);
-    if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') dadasRev.current.set(q.id, escolha);
+    if (doDia) anotaResposta(m, q.id, escolha); else if (ctx === 'revisao') marcaNaRevisao(m, q.id, { letra: escolha });
     reveladoEm.current = Date.now();
     setRevelado(true);
     setAba('res');
