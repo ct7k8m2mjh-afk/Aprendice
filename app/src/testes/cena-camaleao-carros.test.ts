@@ -58,6 +58,15 @@ describe('a resposta não chega antes da hora', () => {
     const N = leQuadro(C.desenho(H0)).nomes.filter((n) => n.op > 0.99), t = N.map((n) => n.s).join(' '); for (const s of ['60', '90', '150', '300', 't', '+', '2', 'horas', '60 · 2 = 120 km', '90 · 2 = 180 km', '2 h']) expect(t).toContain(s);
     const mao = N.filter((n) => n.c.includes('f-mao')), alto = (n: (typeof N)[0]) => n.y - n.y0; const ig = mao.filter((n) => n.s === '='); expect(ig).toHaveLength(4); expect(new Set(ig.map((n) => Math.round(n.x0))).size, 'os iguais das duas linhas, um embaixo do outro').toBe(3); const dois = mao.find((n) => n.s === '2')!; expect(alto(dois)).toBeGreaterThan(1.4 * Math.max(...mao.filter((n) => /^\d+$/.test(n.s) && n !== dois).map(alto)));
   });
+  it.each(FOLHAS)('altura %i, escala %f, mais %i px: "150t = 300" e "t = ?" não se leem como uma conta só (vão de 1,5 letra, e o dobro do espaço em volta do igual)', (H, _, extra) => {
+    const { C: letra } = C.palco(H, extra) as unknown as { C: number };
+    for (const t of cada(4)) {
+      const N = leQuadro(C.desenho(H, est(t).E, extra)).nomes.filter((n) => n.op > 0.3 && n.c.includes('f-mao') && !n.c.includes('t-viaja')), y = Math.max(...N.filter((n) => n.s === '=').map((n) => n.y));
+      const linha2 = N.filter((n) => Math.abs(n.y - y) < 3).sort((a, b) => a.x0 - b.x0), i = linha2.findIndex((n, k) => n.s === '300' && linha2[k + 1]?.s === 't'); if (i < 0) continue;
+      const vao = linha2[i + 1].x0 - linha2[i].x1, dentro = linha2[i].x0 - linha2[i - 1].x1; expect(vao, `${t} s`).toBeGreaterThanOrEqual(1.45 * letra); expect(vao, `${t} s`).toBeGreaterThan(2 * dentro);
+    }
+    const F = leQuadro(C.desenho(H, C.linha.fim, extra)).nomes, tres = F.filter((n) => n.s === '300' && n.c.includes('f-mao')); expect(tres.length).toBeGreaterThanOrEqual(3); expect(F.some((n) => n.s === 't' && n.x0 > Math.min(...tres.map((q) => q.x1)) + letra)).toBe(true);
+  });
 });
 
 describe('o camaleão', () => {

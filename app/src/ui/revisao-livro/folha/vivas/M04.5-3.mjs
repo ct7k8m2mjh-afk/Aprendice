@@ -44,9 +44,9 @@ export const palco = (H, extra = 0) => {
 };
 /** largura dos números da letra de imprensa (Inter Tight 700), por px de letra */
 const LI = { 0: 0.6553, 1: 0.3994, 2: 0.5972, 3: 0.627, 5: 0.6138, 6: 0.6299, 8: 0.6313, 9: 0.6299 }, larg = (s, T) => [...String(s)].reduce((w, q) => w + (LI[q] ?? 0.6) * T, 0);
-/** os lugares da conta: x60 e x90 = o meio dos números; os iguais das duas linhas ficam um embaixo do outro */
+/** os lugares da conta: x60 e x90 = o meio dos números; os iguais das duas linhas ficam um embaixo do outro. A conta começa antes da régua: entre 150t = 300 e t = ? o vão é de uma letra e meia, senão as duas se leem como uma só */
 const lugares = (P) => {
-  const { C, X, L1, L2, FY, TM } = P, w = (s) => largura(String(s), C), SN = C * 0.42, wt = w('t') + 1, a = X(0) - 4 + 9 * P.k, x60 = a + w(V1) / 2, t60 = a + w(V1) + 1, mais = t60 + wt + SN, x90 = mais + SN + w(V2) / 2, t90 = x90 + w(V2) / 2 + 1, ig = t90 + wt + SN, x300 = ig + SN + w(D) / 2, x150 = ig - SN - wt - w(N.junto) / 2, t150 = x150 + w(N.junto) / 2 + 1;
+  const { C, X, L1, L2, FY, TM } = P, w = (s) => largura(String(s), C), SN = C * 0.42, wt = w('t') + 1, a = X(0) - 36 + 9 * P.k, x60 = a + w(V1) / 2, t60 = a + w(V1) + 1, mais = t60 + wt + SN, x90 = mais + SN + w(V2) / 2, t90 = x90 + w(V2) / 2 + 1, ig = t90 + wt + SN, x300 = ig + SN + w(D) / 2, x150 = ig - SN - wt - w(N.junto) / 2, t150 = x150 + w(N.junto) / 2 + 1;
   const TX = X(0) + 200 + 60 * P.k, IT = TX + wt + SN, FX = IT + SN + C * 0.84, IG = FX + C * 0.72 + SN, HX = IG + SN + 2;
   return { w, SN, x60, t60, mais, x90, t90, ig, x300, x150, t150, TX, IT, FX, IG, HX, base: FY + C * 0.24, cima: FY - C * 0.17, baixo: FY + C * 0.7, HB: FY + TM * 0.22 };
 };
@@ -62,8 +62,8 @@ export const roteiro = {
     { fala: diz(...F[1]), luz: { aP: 1 }, move: { voz: voz(0, li(1), { fecha: false }) } },
     { fala: diz(...F[2]), move: { t1: { ate: 1, em: HORA, reto: true, conta: 0.1 }, k1: { ate: 1, em: 0.3, depois: 't1', apos: -0.3 }, voz: [{ ate: 2, em: 0.15 }, { ...voz(1, li(2), { fecha: false })[0], depois: 'k1' }] } },
     { fala: diz(...F[3]), move: { voz: voz(2, li(3), { antes: true, apos: 0.4 }), tq: { ate: 1, em: 0.35, depois: 'voz', apos: -0.35, conta: 0.55 } } },
-    { fala: diz(...F[4]), luz: { a60: 1 }, move: { voz: voz(3, li(4)), p60: pega('p60', { depois: 'voz', apos: -0.35 }), c60: { ate: 1, em: 1.15, depois: 'p60', apos: -0.15, conta: 0.1 } } },
-    { fala: diz(...F[5]), luz: { a90: 1 }, move: { anda: { ate: 1, em: 1, reto: true, conta: 0.05 }, voz: voz(4, li(5), { depois: 'anda' }), p90: pega('p90', { depois: 'voz' }), c90: { ate: 1, em: 0.78, depois: 'p90', apos: -0.15, conta: 0.1 } } },
+    { fala: diz(...F[4]), luz: { a60: 1 }, move: { voz: voz(3, li(4)), p60: pega('p60', { depois: 'voz', apos: -0.35 }), c60: { ate: 1, em: 1.15, reto: true, depois: 'p60', apos: -0.15, conta: 0.1 } } },
+    { fala: diz(...F[5]), luz: { a90: 1 }, move: { anda: { ate: 1, em: 1, reto: true, conta: 0.05 }, voz: voz(4, li(5), { depois: 'anda' }), p90: pega('p90', { depois: 'voz' }), c90: { ate: 1, em: 0.78, reto: true, depois: 'p90', apos: -0.15, conta: 0.1 } } },
     { fala: diz(...F[6]), luz: { a300: 1 }, move: { voz: voz(5, li(6)), p300: pega('p300', { depois: 'voz', apos: -0.35, conta: 0.95 }) } },
     { fala: diz(...F[7]), luz: { aJ: 1 }, move: { voz: voz(6, li(7)), soma: { ate: 1, em: 0.9, depois: 'voz', apos: -0.35, conta: 0.7 } } },
     { fala: diz(...F[8]), luz: { aD: 1 }, move: { voz: voz(7, li(8), { fecha: false, fica: 0.3 }), calma: { ate: 1, em: 0.1, depois: 'voz' } } },
