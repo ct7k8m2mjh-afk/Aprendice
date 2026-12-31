@@ -16,8 +16,8 @@ export interface Peca {
   cheia?: boolean;
   /** cola na peça de antes, sem o espaço entre blocos (passo seguinte da mesma lista) */
   junto?: boolean;
-  /** só se separa da peça de antes quando as duas não cabem numa parte (a pegadinha, embaixo da resposta). O número é a altura que elas
-   *  economizam juntas: um bloco só, sem os respiros do meio */
+  /** só se separa da peça de antes quando as duas não cabem numa parte (a pegadinha, embaixo da resposta). As duas são medidas juntas, num
+   *  bloco só; o número é a altura que cada uma ganha separada, com o respiro que falta de um lado */
   comAntes?: number;
 }
 
@@ -38,10 +38,11 @@ export function reparte(pecas: Peca[], alt: Map<string, number>, H: number): num
   let cur: number[] = [], h = 0;
   pecas.forEach((p, i) => {
     if (p.cheia) { if (cur.length) pags.push(cur); pags.push([i]); cur = []; h = 0; return; }
-    const a = (alt.get(p.id) || 0) - (cur.length ? p.comAntes || 0 : 0);
-    const v = cur.length && !p.junto ? VAO : 0;
-    const de = pecas[i + 1]?.comAntes, par = de ? a + (alt.get(pecas[i + 1].id) || 0) - de : 0;   // com a de baixo, se as duas couberem juntas
-    if (cur.length && !(p.comAntes && H <= 0) && h + v + (par <= H ? Math.max(a, par) : a) > H) { pags.push(cur); cur = [i]; h = a; } else { cur.push(i); h += v + a; }
+    const v = cur.length && !p.junto ? VAO : 0, de = pecas[i + 1]?.comAntes;
+    let a = alt.get(p.id) || 0;
+    const par = de ? a + (alt.get(pecas[i + 1].id) || 0) : 0;   // com a de baixo
+    if (de && par > H) a += de;   // não cabem juntas: esta fecha o bloco sozinha
+    if (cur.length && !(p.comAntes && H <= 0) && h + v + (par <= H ? Math.max(a, par) : a) > H) { pags.push(cur); cur = [i]; h = a + (p.comAntes || 0); } else { cur.push(i); h += v + a; }
   });
   if (cur.length) pags.push(cur);
   return pags.length ? pags : [[]];
@@ -65,9 +66,11 @@ export function Paginas({ pecas, fim, inicio, chave, avanca }: { pecas: Peca[]; 
   const corpo = useRef<HTMLDivElement>(null);
   const mede = useRef<HTMLDivElement>(null);
   const [pags, setPags] = useState<number[][] | null>(null);
-  const [pag, setPag] = useState(0);
+  // a parte em que o aluno está é a da peça que a abre: quando a divisão muda (a janela mudou de tamanho), ele continua nela, e a animação
+  // não recomeça (30/12/2026: guardava o número da parte, e ele caía em outra)
+  const [na, setNa] = useState<string | null>(null);
 
-  useEffect(() => { setPag(0); }, [chave]);
+  useEffect(() => { setNa(null); }, [chave]);
 
   useLayoutEffect(() => {
     const c = corpo.current, m = mede.current;
@@ -91,8 +94,8 @@ export function Paginas({ pecas, fim, inicio, chave, avanca }: { pecas: Peca[]; 
   }, [pecas]);
 
   const total = pags?.length || 1;
-  const atual = Math.min(pag, total - 1);
-  const vai = (k: number) => { setPag(k); const lc = corpo.current?.closest('.q-lado-corpo'); if (lc) { lc.scrollTop = 0; lc.scrollLeft = 0; } corpo.current?.querySelector<HTMLElement>('.pg-pagina')?.scrollTo?.({ top: 0 }); };
+  const atual = na && pags ? Math.max(0, pags.findIndex((l) => l.some((i) => pecas[i]?.id === na))) : 0;
+  const vai = (k: number) => { setNa(pecas[pags?.[k]?.[0] ?? 0]?.id ?? null); const lc = corpo.current?.closest('.q-lado-corpo'); if (lc) { lc.scrollTop = 0; lc.scrollLeft = 0; } corpo.current?.querySelector<HTMLElement>('.pg-pagina')?.scrollTo?.({ top: 0 }); };
   useLayoutEffect(() => {
     if (!avanca) return;
     avanca.current = atual < total - 1 ? () => vai(atual + 1) : null;
@@ -108,10 +111,10 @@ export function Paginas({ pecas, fim, inicio, chave, avanca }: { pecas: Peca[]; 
       <div className="pg-corpo" ref={corpo}>
         {/* medida: as peças na largura do painel, invisíveis (a animada não entra: ela usa a altura que sobra) */}
         <div className="pg-mede" ref={mede} aria-hidden="true" {...{ inert: '' }}>
-          {pecas.filter((p) => !p.cheia).map((p) => <div key={p.id} data-peca={p.id} className="pg-peca">{p.no}</div>)}
+          {pecas.filter((p) => !p.cheia).map((p) => <div key={p.id} data-peca={p.id} className={'pg-peca' + (p.comAntes ? ' junto' : '')}>{p.no}</div>)}
         </div>
         {pags && (
-          <div className={'pg-pagina' + (soCheia ? ' cheia' : '')} key={atual}>
+          <div className={'pg-pagina' + (soCheia ? ' cheia' : '')} key={daPagina[0]?.id ?? atual}>
             {daPagina.map((p) => <div key={p.id} className={'pg-peca' + (p.junto ? ' junto' : '')}>{p.no}</div>)}
           </div>
         )}

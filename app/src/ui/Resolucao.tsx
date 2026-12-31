@@ -222,7 +222,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes, oculta }
     if (blErrei) l.push({ id: 'errei', no: blErrei });
     if (blResposta) l.push({ id: 'resposta', no: blResposta });
     // resposta comprida: as duas não cabiam numa parte, e a pegadinha ficava cortada no meio, sem sinal (30/12/2026)
-    if (r?.resposta && blPegadinha) l.push({ id: 'pegadinha', junto: true, comAntes: 20, no: <div className="cor-bloco cor-resposta">{blPegadinha}</div> });
+    if (r?.resposta && blPegadinha) l.push({ id: 'pegadinha', junto: true, comAntes: 18, no: <div className="cor-bloco cor-resposta">{blPegadinha}</div> });
     if (r && temPassos) {
       if (animada) l.push({ id: 'animada', cheia: true, no: <ResolucaoAnimada r={r} materia={mat} encaixada oculta={oculta} /> });
       else l.push(...pecasTexto(r, mat));

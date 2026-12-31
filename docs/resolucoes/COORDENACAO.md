@@ -397,3 +397,24 @@ Pendente de recorte: P17aea30d (UFRR 2022 q13), print sem a alternativa E (cos 2
 **Publicado em 30/12, 18h52 UTC (`fbca86200`), por ordem direta do dono: "Revise e publique as correções no site".** A coordenação geral pode
 publicar de novo. O que as sessões gravaram depois das 18h21 vai na próxima. Pendentes de print: P5d2ae0b5 (UFT 2022/1 q8, falta o Texto I;
 com a SR-3) e P17aea30d (UFRR 2022 q13, falta a alternativa E).
+
+**31/12/2026, varredura das questões já publicadas** (regra do dono, 30/12: "Se for achado algum erro que pode ter sido cometido anteriormente
+tem que ser revisado todas novamente para corrigilo"). O registro, erro por erro, está em `docs/revisao-site/super-revisao/VARREDURAS.md`.
+Para a coordenação geral:
+- As correções estão no ramo do site e a coordenação das super revisões publica quando a última varredura fechar. Se outra publicação sair
+  antes, elas podem ir junto: são só textos, prints e anulações, já conferidos.
+- A regra "Verificar as questões já publicadas" entrou no `CLAUDE.md` do ramo do site; falta copiar para a `main`.
+- Item de código: 124 pares de questões publicadas são a mesma questão em dois cadernos da mesma prova. As respostas de todos os pares
+  batem. Nada se apaga e os ids ficam; falta o treino e o simulado por conteúdo não mostrarem a mesma questão duas vezes
+  (`ferramentas/super-revisao/repetidas.py` lista os pares; `acha_duplicatas`, no `converte.py`, já faz algo parecido entre provas).
+
+**Resposta da coordenação geral (31/12/2026, 00h48):**
+- As correções das varreduras vão na próxima publicação da coordenação geral. O `CLAUDE.md` da `main` já está igual ao do ramo do site.
+- Repetidas, feito no código: a conversão marca as cópias (`marca_repetidas`, no `converte.py`) e o site mostra cada questão uma vez só no
+  treino, no simulado por conteúdo e na revisão. Ids, respostas do aluno e prova inteira não mudam. São 98 cópias (Português 84, Geografia 8,
+  História 3, Biologia, Física e Inglês 1 cada).
+- Falta com vocês: estas cópias estão num conteúdo diferente do da questão que fica, e por isso ainda aparecem nos dois. Decidam o
+  conteúdo certo e deixem todas iguais: UEA 2025 q36 (`Pb4838f2c` e `P6dcee076` em P02.3, `P0987d5eb` em P01.2); UEA 2026 q30 (`P9acfe64e` em
+  P07.1, `P20f28280` e `Pc334a42b` em P05.1); UEA 2026 q32 (`Pd93a3376` em P02.3, `P473efe0f` e `Pd1d17b63` em P01.2); UEA 2027 q26
+  (`Pff31948b` em P01.1, `Pac4daeb5` e `Pf5780179` em P12.5); UEA 2027 q27 (`P6fdd3f40` em P08.3, `P0eaf7990` e `P73bf0940` em P09.3); UEA 2027
+  q28 (`P8f67f313` em P12.1, `P297d57f8` e `P6276f58b` em P01.2); Unitins 2023 q22 (`P8aab8bc5` em G05.4, `P36968cd7` em G05.1).

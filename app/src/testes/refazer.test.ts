@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
-import { ehRodadaDireta, faltamRefazer, filaDeRefazer, origemDoRefazer, proximaRodada, proximaSemResposta, refeitasDe, rodadasDe, semRodadas, type PesoDaQuestao } from '../logica/refazer';
+import { circuladasVizinhas, ehRodadaDireta, faltaAcertar, faltamRefazer, filaDeRefazer, origemDoRefazer, proximaRodada, proximaSemResposta, refeitasDe, respostasDaRodada, rodadaAcabou, rodadasDe, semRodadas, type PesoDaQuestao } from '../logica/refazer';
 import { casasDaFolha, planoRefazer } from '../logica/simulados';
 import { ingressos, linhasDosSimulados } from '../logica/mapaProvas';
 
@@ -66,6 +66,18 @@ describe('depois de uma rodada', () => {
   });
 });
 
+describe('a rodada que ficou pela metade (30/12/2026)', () => {
+  const gab = (id: string) => (id === 'x' ? undefined : 'A' as const);
+  it('as respondidas já valem como refeitas; a que falta e a que saiu do ar, não', () => {
+    const s = { itens: [{ id: 'q1' }, { id: 'q2' }, { id: 'q3' }, { id: 'x' }], resp: { q1: { letra: 'A' as const, seg: 1, ts: 7 }, q2: { letra: 'C' as const, seg: 1 }, x: { letra: 'A' as const, seg: 1 } } };
+    expect(Object.fromEntries(respostasDaRodada(s, gab))).toEqual({ q1: { letra: 'A', ok: true, ts: 7 }, q2: { letra: 'C', ok: false, ts: 0 } });
+  });
+  it('"Só erros" conta e mostra só o que ainda falta acertar', () => {
+    const ref = new Map([['q1', { letra: 'A' as const, ok: true, ts: 1 }], ['q2', { letra: 'C' as const, ok: false, ts: 1 }]]);
+    expect(base.itens.filter((x) => faltaAcertar(x, ref)).map((x) => x.id)).toEqual(['q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8']);
+  });
+});
+
 describe('a rodada, questão por questão', () => {
   const s = (m: Partial<SimuladoAndamento>): SimuladoAndamento => ({ sid: 'prova:x|refazer:1', titulo: '', modo: 'treino', itens: [{ id: 'a' }, { id: 'b' }, { id: 'c' }], resp: {}, marcadas: [], i: 0, limiteSeg: null, usadoSeg: 0, iniciadoEm: 1, pausado: false, ...m });
   const r = { letra: 'A' as const, seg: 1, ts: 1 };
@@ -79,6 +91,15 @@ describe('a rodada, questão por questão', () => {
     expect(proximaSemResposta(s({ i: 2, resp: { a: r, b: r, c: r } }))).toBe(-1);
     expect(proximaSemResposta(s({ i: 0 }), (x) => x.id === 'c')).toBe(2);  // a que saiu do ar é pulada
     expect(proximaSemResposta(s({ i: 2, resp: { c: r } }), (x) => x.id === 'c')).toBe(-1);
+  });
+  it('com todas respondidas, sair por qualquer caminho entrega a rodada; faltando uma, ela continua aberta', () => {
+    const sid = 'prova:x|refazer:1', cheia = { a: r, b: r, c: r };
+    expect([rodadaAcabou(s({ resp: cheia }), sid), rodadaAcabou(s({ resp: { a: r, b: r } }), sid), rodadaAcabou(s({ resp: cheia }), 'prova:x|refazer:2'), rodadaAcabou(null, sid)]).toEqual([true, false, false, false]);
+    expect(rodadaAcabou(s({ resp: { a: r, b: r } }), sid, (x) => x.id !== 'c')).toBe(true);           // a que falta saiu do ar
+    expect(rodadaAcabou(s({ resp: cheia, limiteSeg: 600 }), sid)).toBe(false);                       // com relógio, só o "Entregar" entrega
+  });
+  it('circuladas vizinhas: lado a lado na mesma linha ou uma embaixo da outra', () => {
+    expect([circuladasVizinhas([3, 4]), circuladasVizinhas([17, 18]), circuladasVizinhas([2, 20]), circuladasVizinhas([0, 2, 21])]).toEqual([true, false, true, false]);
   });
   it('a folha do "refazer" conta só as questões dele, sem as anuladas da prova', () => {
     const p = { questoes: [{ id: 'a', n: 91, gab: 'A' }, { id: 'x', n: 92, gab: undefined }, { id: 'b', n: 93, gab: 'B' }], fora: {} } as never;

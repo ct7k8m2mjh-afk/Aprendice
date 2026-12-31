@@ -24,16 +24,16 @@ describe('correção em partes (dono, 02/12/2026)', () => {
 
 import { rotuloParte } from '../ui/Paginas';
 describe('a pegadinha fica embaixo da resposta sempre que as duas cabem numa parte (30/12/2026)', () => {
-  const ps = [p('errei'), p('resposta'), p('pegadinha', { junto: true, comAntes: 20 }), p('passo-0')];
+  // as alturas da resposta e da pegadinha são as do bloco único; separadas, cada uma ganha 18 px de respiro
+  const ps = [p('errei'), p('resposta'), p('pegadinha', { junto: true, comAntes: 18 }), p('passo-0')];
   it('cabem as duas: não se separam, mesmo que a resposta sozinha coubesse na parte de antes', () => {
     expect(reparte(ps, alt({ errei: 200, resposta: 150, pegadinha: 150, 'passo-0': 300 }), 400)).toEqual([[0], [1, 2], [3]]);
     expect(reparte(ps, alt({ errei: 80, resposta: 150, pegadinha: 150, 'passo-0': 300 }), 400)).toEqual([[0, 1, 2], [3]]);
-  });
-  it('o respiro entre as duas some quando elas ficam juntas: não se separam por ele', () => {
-    expect(reparte(ps, alt({ errei: 80, resposta: 205, pegadinha: 210, 'passo-0': 300 }), 400)).toEqual([[0], [1, 2], [3]]);
+    expect(reparte(ps, alt({ errei: 80, resposta: 195, pegadinha: 205, 'passo-0': 300 }), 400)).toEqual([[0], [1, 2], [3]]);
   });
   it('não cabem juntas (resposta comprida): a pegadinha vai inteira para a parte seguinte, em vez de ficar cortada no meio', () => {
-    expect(reparte(ps, alt({ errei: 120, resposta: 250, pegadinha: 200, 'passo-0': 100 }), 400)).toEqual([[0, 1], [2, 3]]);
+    expect(reparte(ps, alt({ errei: 120, resposta: 230, pegadinha: 200, 'passo-0': 100 }), 400)).toEqual([[0, 1], [2, 3]]);
+    expect(reparte(ps, alt({ errei: 120, resposta: 250, pegadinha: 200, 'passo-0': 160 }), 400)).toEqual([[0], [1], [2, 3]]); // 250 + 18 não cabe com a de cima
     expect(rotuloParte('pegadinha')).toBe('Ver a pegadinha');
   });
 });

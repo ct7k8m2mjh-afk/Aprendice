@@ -4,11 +4,11 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { carregaResolucoes, urlPrint, useMateria, useTodasMaterias, type MateriaCarregada } from '../dados/conteudo';
 import { nomeMateria, ORDEM_MENU } from '../dados/materias';
 import { comoQuestao, urlPrintProva, useProvaCompleta, type ProvaCompleta } from '../dados/provasCompletas';
-import { atualiza, atualizaMateria, useEstado } from '../estado/loja';
+import { atualiza, atualizaMateria, pegaEstado, useEstado } from '../estado/loja';
 import { planoDaProva, planoDoConteudo, PREFIXO_REFAZER, classeCorSimulado, sidConteudoSemQtd, tituloDaBarra, ehParteEnem, temPartes, ORDEM_PARTES, casasDaFolha, posDoItem, ultimoDaFolha, andamentoNaFolha, type ParteEnem, type PlanoSimulado } from '../logica/simulados';
 import { EscolhaParte } from '../ui/EscolhaParte';
 import { abreSimulado, andamentoDaProva, emAndamento } from '../logica/simuladosAndamento';
-import { ehRodadaDireta, origemDoRefazer, proximaSemResposta } from '../logica/refazer';
+import { ehRodadaDireta, origemDoRefazer, proximaSemResposta, rodadaAcabou } from '../logica/refazer';
 import { abreRodada, useRodada } from '../ui/simulados/SeisCirculadas';
 import { deFiltro, filtraRegiao } from '../logica/regiao';
 import { useRegiao } from '../ui/FiltroRegiao';
@@ -370,6 +370,16 @@ export function SimuladoExec() {
     atualiza((x) => ({ ...x, simulado: null, ...(vazia ? {} : { simuladosFeitos: [...x.simuladosFeitos, f] }) }));
     if (origem) voltaAoResultado(); else nav(`/simulado/resultado/${f.ts}`, { replace: true });
   };
+  // com a última confirmada, a rodada acabou: sair pelo Voltar do navegador ou pelo menu também a entrega (30/12/2026: só o
+  // botão de baixo entregava, e quem saía por outro lado achava o resultado como se não tivesse refeito nada)
+  const confirmouAqui = useRef(false), entregaAoSair = useRef<() => void>(() => {});
+  entregaAoSair.current = () => {
+    const agora = pegaEstado().simulado;
+    if (!confirmouAqui.current || !todas || !rodadaAcabou(agora, sim?.sid, existe)) return;
+    const f = finaliza(agora, todas, prova, irmas);
+    atualiza((x) => ({ ...x, simulado: null, ...(f.total ? { simuladosFeitos: [...x.simuladosFeitos, f] } : {}) }));
+  };
+  useEffect(() => () => entregaAoSair.current(), []);
   /** rodada de "refazer": a letra só vale depois de confirmada; até lá, dá para trocar, sair e voltar */
   const escolhe = (l: Letra) => { if (direta) setEscolha(l); else grava(l); };
   /** só com a confirmação a questão está respondida de verdade: é ela que abre a correção e pinta a folha de respostas (30/12/2026) */
@@ -377,7 +387,7 @@ export function SimuladoExec() {
     if (!sim || !it || !q || !escolha || revelado) return;
     if (direta) grava(escolha);
     atualiza((x) => { const r = x.simulado?.resp[it.id]; return x.simulado && r ? { ...x, simulado: { ...x.simulado, resp: { ...x.simulado.resp, [it.id]: { ...r, vista: true } } } } : x; });
-    reveladoEm.current = Date.now(); setRevelado(true);
+    reveladoEm.current = Date.now(); confirmouAqui.current = true; setRevelado(true);
     requestAnimationFrame(() => requestAnimationFrame(() => mostraCorrecao(direta)));
   };
   /** rodada de "refazer": a próxima ainda sem resposta; com todas respondidas, volta ao resultado */
@@ -446,7 +456,7 @@ export function SimuladoExec() {
     <div className="questao-tela simulado">
       <div className="q-barra">
         {direta
-          ? <button className="q-volta" onClick={voltaAoResultado} title="Voltar ao resultado (o que você respondeu fica salvo)"><Icone nome="esquerda" /><span>Voltar ao resultado</span></button>
+          ? <button className="q-volta" onClick={ultimaDaRodada ? termina : voltaAoResultado} title="Voltar ao resultado (o que você respondeu fica salvo)"><Icone nome="esquerda" /><span>Voltar ao resultado</span></button>
           : <button className="q-volta" onClick={() => nav('/simulados')} aria-label="Sair do simulado (ele fica salvo)" title="Sair do simulado (ele fica salvo)"><Icone nome="esquerda" /><span>Sair do simulado</span></button>}
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome="arquivo" /></span>

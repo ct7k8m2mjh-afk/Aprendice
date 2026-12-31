@@ -11,6 +11,10 @@ set -u
 RAIZ="$(git rev-parse --show-toplevel)"
 APP="$RAIZ/app"
 SAIDA="${1:-$APP/dist}"
+# A montagem esvazia a pasta de saída: nunca pode ser a pasta do projeto, uma pasta de fora que a contenha, nem uma do git dentro dela.
+SAIDA="$(realpath -m "$SAIDA")"
+case "$RAIZ/" in "$SAIDA"/*) echo "CONFERE: FALHOU (a pasta de saída $SAIDA contém o projeto; dê uma pasta só para o site montado)"; exit 2;; esac
+if [ -n "$(git -C "$RAIZ" ls-files -- "$SAIDA" 2>/dev/null | head -1)" ]; then echo "CONFERE: FALHOU ($SAIDA tem arquivos do git; dê outra pasta de saída)"; exit 2; fi
 LOGS="${LOGS:-$APP/.confere}"
 mkdir -p "$LOGS"
 cd "$APP" || exit 2

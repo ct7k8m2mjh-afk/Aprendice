@@ -9,6 +9,10 @@ describe('a fração de letras da resposta grande fica empilhada (30/12/2026)', 
     expect(['Rgm/2.', 'hc/G', 'gu/v.', '2 CGmM/B².', 've/vp = √(1 − d/(2a)).', 'a razão |vA/vB| é 11.', 'L = √Δ/2A (tomado em módulo).'].map((t) => v(t)))
       .toEqual(['[Rgm ┃ 2].', '[hc ┃ G]', '[gu ┃ v].', '[2 CGmM ┃ B²].', '[ve ┃ vp] = √(1 − [d ┃ 2a]).', 'a razão |[vA ┃ vB]| é 11.', 'L = [√Δ ┃ 2A] (tomado em módulo).']);
   });
+  it('coeficiente colado, produto no parêntese e pressão, volume e temperatura', () => {
+    expect([v('2mg/A.'), v('são m/(mnp) e F²/(kmg)', 'fis', true), v('a nova pressão é P2 = P1V1/V2.', 'qui')]).toEqual(['[2mg ┃ A].', 'são [m ┃ mnp] e [F² ┃ kmg]', 'a nova pressão é P2 = [P1V1 ┃ V2].']);
+    expect([v('ms³/kg² não confere', 'fis', true), v('2 m/s')]).toEqual(['ms³/kg² não confere', '2 m/s']);
+  });
   it('concentrações da constante de equilíbrio', () => {
     expect(v('COCℓ₂ e Kc = [COCℓ₂] / [CO][Cℓ₂]', 'qui')).toBe('COCℓ₂ e Kc = [[COCℓ₂] ┃ [CO][Cℓ₂]]');
     expect(v('Keq = [Ag(NH₃)₂⁺][Cl⁻]/[NH₃]².', 'qui')).toBe('Keq = [[Ag(NH₃)₂⁺][Cl⁻] ┃ [NH₃]²].');
