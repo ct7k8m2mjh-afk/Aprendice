@@ -200,6 +200,17 @@ describe('ciclo de 5 tempos', () => {
     expect(confereLacuna('busca, não posse.', 'posse')).toBe('e');
     expect(confereLacuna('não maleficência e justiça.', 'justiça')).toBe('q');
   });
+  it('conferência da lacuna: singular e plural contam como a mesma palavra', () => {
+    expect(confereLacuna('não é formado por células.', 'não tem célula')).toBe('a');
+    expect(confereLacuna('muitas espécies de um ancestral comum.', 'espécie com ancestral comum')).toBe('a');
+    expect(confereLacuna('não é formado por células.', 'é uma bactéria')).toBe('e');
+  });
+  it('conferência da lacuna: quem escreve o contrário não lembrou', () => {
+    expect(confereLacuna('não é formado por células.', 'é formado por células')).toBe('q');
+    expect(confereLacuna('não é formado por células.', 'sem células, não formado')).toBe('a');
+    expect(confereLacuna('toda célula vem de outra.', 'toda célula não vem de outra')).toBe('q');
+    expect(confereLacuna('busca, não posse.', 'busca, não posse')).toBe('a');
+  });
   it('conferência da lacuna: ignora acento, pontuação e palavras de ligação', () => {
     expect(confereLacuna('v² = v₀² + 2·a·Δs.', 'v2 = v02 + 2 a Δs')).toBe('a');
     expect(confereLacuna('variação da velocidade dividida pelo tempo; no MUV, constante.', 'variacao velocidade pelo tempo')).toBe('q');
