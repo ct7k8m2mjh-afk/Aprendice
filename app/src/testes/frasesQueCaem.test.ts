@@ -16,7 +16,7 @@ const ler = (p: string) => JSON.parse(readFileSync(p, 'utf-8'));
 type Justificativa = { frase: string; questoes?: string[]; porque?: string; fonte?: string; nao_cai?: string };
 
 /** Matérias com todas as frases lidas: nelas não se aceita frase da lista antiga. */
-const PRONTAS = ['bio'];
+const PRONTAS = ['bio', 'ing'];
 const frases = frasesPedidas(PASTA);
 const antigas = ler(join(PASTA, 'frases-sem-justificativa.json')) as Record<string, string[]>;
 const materias = [...new Set(frases.map((f) => f.m))];

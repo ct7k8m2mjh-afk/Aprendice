@@ -10,7 +10,18 @@ Critério e palavras do dono em `CRITERIO.md`. Medidor: `ferramentas/revisao/fra
 63 frases trocadas, cada uma com questão real que a justifica; 7 ficaram, porque o slide inteiro trata do que não cai no conteúdo:
 B01.6#2, B02.4#3, B04.1#5, B04.2#4, B04.5#3, B09.1#2 e B11.3#2. Tudo em `bio.json` e, para o site, em `docs/revisao/bio/justificativas.json`.
 
-## As outras matérias (só a medida)
+<!-- lidas -->
+## Matérias lidas frase por frase
+
+| matéria | frases | cai | cai de outro jeito | não cai | trocadas | slide inteiro não cai (# conta do 0) |
+|---|---|---|---|---|---|---|
+| Biologia | 191 | 121 | 45 | 25 | 63 | B01.6#2, B02.4#3, B04.1#5, B04.2#4, B04.5#3, B09.1#2, B11.3#2 |
+| Inglês | 186 | 83 | 66 | 37 | 97 | I01.9#2, I02.1#4, I03.5#4, I04.4#3, I04.5#3, I04.6#4 |
+
+Cada matéria tem o seu `<m>.json` (antes, nova, questões, porquê, fonte) e as lentes em `<m>/`.
+<!-- /lidas -->
+
+## A primeira medida (31/12/2026, antes da leitura)
 Química, Matemática e Português não têm slides, e por isso nenhuma frase pedida.
 
 | matéria | frases | programa: cai | outro jeito | não cai | lidas às cegas: cai | outro jeito | não cai |
