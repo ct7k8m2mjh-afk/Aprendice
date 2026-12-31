@@ -84,9 +84,9 @@ describe('texto com marcas', () => {
     expect(textoFolha('[d:1|2;3|4]')).toBe('1 2; 3 4');
     expect(analisaFolha('intervalo [0, 2] e ]1, 3[')).toEqual([{ t: 'txt', v: 'intervalo [0, 2] e ]1, 3[' }]);
     expect(htmlFolha('[r:$\\frac{1}{2}$]', { mao: true })).toContain('<u class="fo-r"><span class="fo-fr">');
-    expect(htmlFolha('o agudo ([n:menor que 90°]).')).toBe('o agudo <span class="fo-nw">(<span class="fo-nw">menor que 90°</span>).</span>');
+    expect(htmlFolha('o agudo ([n:menor que 90°]).')).toBe('o\u00A0agudo <span class="fo-nw">(<span class="fo-nw">menor que 90°</span>).</span>');
     expect(htmlFolha('x ≤ 3', { mao: true })).toContain('<span class="sr">≤</span>');
-    expect(htmlFolha('a < b & c')).toBe('a &lt; b &amp; c');
+    expect(htmlFolha('a < b & c')).toBe('a\u00A0&lt; b\u00A0&amp; c');
     expect(htmlFolha('sen 1 110°')).toContain('<span class="fo-nw">1\u2009110</span>');
   });
   it('o marca-texto pinta a fração inteira, e não um pedaço dela', () => {

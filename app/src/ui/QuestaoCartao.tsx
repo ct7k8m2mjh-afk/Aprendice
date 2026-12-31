@@ -224,9 +224,9 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       if (fixa) for (let e = pr.nextElementSibling as HTMLElement | null; e; e = e.nextElementSibling as HTMLElement | null) depois += e.offsetHeight + (parseFloat(getComputedStyle(e).marginTop) || 0);
       const chao = fixa ? cartao.getBoundingClientRect().bottom + scrollY - depois - 6 : innerHeight;
       const cabe = (chao - topo - baixo) * ar, alvo = Math.min(col, (esc !== 1 ? 1.05 : 1.3) * nw);
-      // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela, até 40% da escala de
-      // leitura (50% quando a letra do print não dá para medir e pode ser miúda; 30% com a resposta ao lado, no simulado).
-      const piso = Math.max(320, Math.min(alvo, (lado ? 0.3 : passo < 0 ? 0.5 : 0.4) * nw));
+      // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela, até 55% da escala de
+      // leitura (com 40%, até 30/12/2026, a letra ficava com 7 a 8 px; 30% com a resposta ao lado, no simulado).
+      const piso = Math.max(320, Math.min(alvo, (lado ? 0.3 : 0.55) * nw));
       // Se nem no menor tamanho a questão aparece inteira em cima da linha A–E (o pé do print e o "Ver em texto" podem ficar para rolar),
       // encolher não adianta (30/12/2026): ela fica com a letra perto do tamanho do texto do site e rola, com A–E e "Confirmar" presos no
       // pé. Antes ia ao mínimo, com letra de ~8 px, e rolava do mesmo jeito. Uma vez inteira, aceita uns pixels a menos: o pé do print

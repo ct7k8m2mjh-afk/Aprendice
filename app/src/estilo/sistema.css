@@ -179,7 +179,10 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
   /* com a correção aberta (modo com resolução): a coluna da direita alarga e a correção vem logo abaixo das letras; o
      print fica preso no alto enquanto a correção rola (dono, 27/11/2026) */
   .q-cartao.q-lado-a-lado.com-correcao { --q-col: 460px; }
-  .q-lado-a-lado.com-correcao > .q-enun { position: sticky; top: calc(var(--topo, 61px) + 64px); }
+  /* ao rolar, a linha do topo (matéria · tema · conteúdo) sobe para trás da barra e só o print fica preso: ela ocupa as duas
+     colunas, e o fim do nome passava por cima da correção (30/12/2026) */
+  .q-lado-a-lado.com-correcao > .q-enun { position: sticky; top: calc(var(--topo, 61px) + 14px); transition: top .28s cubic-bezier(.2,.7,.2,1); }
+  .topo-escondido .q-lado-a-lado.com-correcao > .q-enun { top: 14px; } /* junto com a barra, quando o topo do site sobe */
   .q-lado-a-lado.com-correcao > .q-resp { position: static; }
   .q-lado-a-lado > .q-correcao-lado { grid-column: 2; grid-row: 2; min-width: 0; margin: 4px 0 16px; }
   .q-corpo:has(.q-lado-a-lado) > .q-correcao-baixo { display: none; }
@@ -218,7 +221,10 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .q-bolhas .alt.sel { border-color: var(--c); background: color-mix(in srgb, var(--c) 11%, var(--folha)); color: var(--t-texto); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 16%, transparent); }
 .q-bolhas .alt.certa { border-color: var(--certo); background: var(--certo-bg); color: var(--certo); box-shadow: none; }
 .q-bolhas .alt.errada { border-color: var(--errado); background: var(--errado-bg); color: var(--errado); box-shadow: none; }
-.q-bolhas .alt[disabled]:not(.certa):not(.errada) { opacity: .45; }
+/* as outras, depois da resposta: mais fracas que a certa e a marcada, mas de leitura fácil (5,4:1 no claro e 6,9:1 no escuro; com .45 eram
+   2,9:1): o aluno volta a elas para entender por que estão erradas (30/12/2026) */
+.q-bolhas .alt[disabled]:not(.certa):not(.errada) { opacity: .65; }
+.q-bolhas .alt.riscada[disabled] .alt-l, .q-bolhas .alt.riscada[disabled] .alt-t { color: inherit; }
 /* depois de responder: "Correta" e "Sua" embaixo das letras */
 .q-grade.respondida .q-bolhas .alts:not(.com-texto) { padding-bottom: 20px; }
 .q-grade.respondida .q-bolhas::before { visibility: hidden; }
@@ -300,9 +306,10 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .questao-tela.q-fixa .q-grade > .q-lado { position: static; height: 100%; max-height: none; min-height: 0; }
 /* clip, e não hidden: a escrita da resolução pede "role até a linha", e o hidden deixava o painel inteiro rolar por baixo, escondendo os
    controles (30/12/2026) */
-.q-lado-corpo:has(> .resolucao.em-partes) { display: flex; flex-direction: column; overflow: hidden; overflow: clip; padding-bottom: 16px; }
+.q-lado-corpo:has(> .resolucao.em-partes:not([hidden])) { display: flex; flex-direction: column; overflow: hidden; overflow: clip; padding-bottom: 16px; }
 
 /* correção em partes */
+.resolucao[hidden], .q-lado-fim[hidden] { display: none; }   /* guardada atrás da Teoria ou da Fonte */
 .resolucao.em-partes { flex: 1; min-height: 0; }
 .pg { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .pg-corpo { position: relative; flex: 1; min-height: 0; }
@@ -316,9 +323,24 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .pg-peca.junto > .cor-bloco { border-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; padding-top: 0; }
 .pg-peca:has(+ .pg-peca.junto) > .cor-bloco { border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: 0; }
 .pg-pagina > .pg-peca.junto:first-child > .cor-bloco { border-top: 1px solid var(--linha); border-top-left-radius: 12px; border-top-right-radius: 12px; padding-top: 16px; }
+/* a pegadinha que não coube embaixo da resposta abre a parte seguinte, sem a moldura verde, que é da resposta (30/12/2026) */
+.pg-pagina > .pg-peca.junto:first-child > .cor-resposta { border-top: 0; padding: 0; background: none; }
+.pg-pagina > .pg-peca.junto:first-child > .cor-resposta > .cor-pegadinha { padding: 14px 18px; border-radius: 12px; }
+.pg-peca.junto > .cor-resposta > .cor-pegadinha { margin-top: 0; }
+.pg-peca.junto:not(:first-child) > .cor-resposta { padding-top: 12px; }
 .pg-pagina.cheia > .pg-peca { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 @keyframes pg-entra { from { opacity: 0; transform: translateX(10px); } }
 @media (prefers-reduced-motion: reduce) { .pg-pagina { animation: none; } }
+/* peça sozinha mais alta que a parte (passo comprido, resposta que é uma frase inteira): ela rola, e a ponta esmaece enquanto há texto
+   escondido, como no menu do lado (.lado-rolo); antes o texto acabava cortado no meio, sem sinal (30/12/2026) */
+@property --pg-fim { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --pg-ini { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes pg-rolo { from { --pg-fim: 48px; --pg-ini: 0px; } to { --pg-fim: 0px; --pg-ini: 28px; } }
+@supports (animation-timeline: scroll()) {
+  .pg-pagina:not(.cheia) { animation: pg-entra .22s var(--curva), pg-rolo linear both; animation-timeline: auto, scroll(self);
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--pg-ini), #000 calc(100% - var(--pg-fim)), transparent); }
+  @media (prefers-reduced-motion: reduce) { .pg-pagina:not(.cheia) { animation: pg-rolo linear both; animation-timeline: scroll(self); } }
+}
 .pg-pe { flex: none; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: center; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linha); }
 .pg-pe > :first-child { justify-self: start; }
 .pg-pe > :last-child { justify-self: end; }
@@ -327,12 +349,13 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 /* as bolinhas ficam no meio e nunca embaixo do botão: no máximo 5 à vista (ui/Paginas.tsx, janela); a menor, na ponta, avisa
    que há mais partes daquele lado. No painel mais estreito, com "Próxima questão", elas se juntam um pouco (25/12/2026) */
 .pg-pontos { grid-column: 2; min-width: 0; display: flex; align-items: center; justify-content: center; }
-.pg-ponto { width: 16px; min-width: 10px; height: 32px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+.pg-fila { min-width: 0; height: 32px; display: flex; align-items: center; border-radius: 8px; cursor: pointer; touch-action: manipulation; }   /* um controle só: ver ui/Paginas.tsx */
+.pg-ponto { width: 16px; min-width: 10px; height: 32px; display: grid; place-items: center; }
 .pg-ponto::before { content: ''; width: 8px; height: 8px; border-radius: 4px; background: var(--borda2); transition: width .2s var(--curva), background-color .2s; }
 .pg-ponto.atual { flex: none; width: 26px; }
 .pg-ponto.atual::before { width: 18px; background: var(--c); }
 .pg-ponto.ponta::before { width: 4px; height: 4px; }   /* medida par: centraliza com as de 8 px */
-.pg-ponto:focus-visible { outline: 2px solid var(--c); outline-offset: -4px; border-radius: 8px; }
+.pg-fila:focus-visible { outline: 2px solid var(--c); outline-offset: -1px; }
 /* resolução animada encaixada: a folha do caderno ocupa o que sobra; os passos viram folhas (ui/ResolucaoAnimada.tsx) */
 /* continuação da lista de "Por que as outras" (uma letra por peça): sem a linha de cima, colada na de antes */
 .cor-outras.cont { border-top: 0; }
@@ -1095,6 +1118,7 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .cor-resp.curta .cor-valor { font-size: 29px; font-weight: 700; line-height: 1.25; }
 .cor-resp.curta { padding: 2px 0; }
 .cor-resp.curta .frac { font-size: .84em; margin: 0; }   /* a fração da resposta: do tamanho da letra ao lado, sem encostar na caixa de baixo */
+.cor-resp:is(.media, .longa, :not(.com-letra)) .frac { margin-block: .05em; }   /* a linha abre para a fração caber: em duas linhas, a de cima encostava na de baixo */
 .cor-resp.media .cor-valor { font-size: 22px; line-height: 1.3; }
 .cor-resp.longa { align-items: flex-start; }
 .cor-resp.longa .cor-valor { line-height: 1.45; }
@@ -1104,6 +1128,9 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 @media (min-width: 1101px) and (max-height: 700px) {
   .q-fixa .q-lado .cor-bloco { padding-block: 12px; }
   .q-fixa .q-lado .cor-pegadinha { margin-top: 8px; padding-block: 10px; }
+  .q-fixa .q-lado .pg-peca.junto:not(:first-child) > .cor-resposta { padding-top: 8px; }
+  .q-fixa .q-lado .pg-peca:has(+ .pg-peca.junto) > .cor-resposta { padding-bottom: 0; }
+  .q-fixa .q-lado .pg-peca.junto > .cor-resposta > .cor-pegadinha { margin-top: 0; }
   .q-fixa .q-lado .pg-pe { margin-top: 10px; padding-top: 10px; }
 }
 /* 2. um botão forte por vez: no painel, o da correção (quem errou) ou "Assistir resolução"; o outro fica no tom calmo, no mesmo lugar,

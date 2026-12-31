@@ -92,16 +92,16 @@ describe('a frase e o desenho dizem a mesma coisa', () => {
     }
   });
   it('em toda frase, o pedaço que diz o resultado entra com a peça que o mostra, e a peça já se vê quando ele acaba de acender', () => {
-    const casos: [number, RegExp, string, string][] = [[1, /Pitágoras/, 'c1', 'g² = 3² + 4²'], [1, /g = /, 'c5', '= 5'], [2, /corte/, 'corte', 'g'], [3, /2πr/, 'borda', 'borda 2πr'], [5, /base · g/, 'vezes', 'base'], [5, /sobre 2/, 'metade', '2'], [6, /2πr/, 'troca', '2πr'], [7, /πrg/, 'area', '= πrg']];
+    const casos: [number, RegExp, string, string][] = [[1, /Pitágoras/, 'c1', 'g² = 3² + 4²'], [1, /g = /, 'c5', '= 5'], [2, /corte atrás/, 'corte', 'g'], [3, /2πr/, 'borda', 'borda 2πr'], [5, /base vezes g/, 'vezes', 'base'], [5, /sobre 2/, 'metade', '2'], [6, /2πr/, 'troca', '2πr'], [7, /πrg/, 'area', '= πrg']];
     for (const [k, re, com, nome] of casos) { const p = pedaco(k, re), x = tri(k, com), t = L.M[k].ini + p.a; expect(p.com, `${re}`).toBe(com); expect(p.a).toBe(x.a); if (k !== 2 && nome !== 'base') expect(op(t, nome), `${nome} antes da hora`).toBe(0); if (com !== 'troca') expect(op(t + 0.25, nome), `${nome} atrasado`).toBeGreaterThanOrEqual(0.495); }
-    // "a geratriz" acende a linha azul com a frase; "vira um cone" só fica inteira com a volta fechada
-    expect(E(L.M[1].ini + 0.25).g).toBe(1); const cone = pedaco(0, /vira um cone/); expect(E(cone.a).ang, 'o cone quase fechado').toBeGreaterThan(325); expect(E(cone.a + 0.25).ang).toBe(360);
-    // "é a volta" entra quando os dois pontos começam a andar; o 2πr, só com a volta fechada
-    expect(pedaco(3, /é a volta/).a).toBe(tri(3, 'corre').a); expect(E(L.M[3].ini + pedaco(3, /2πr/).a).corre).toBe(1);
-    // "a borda" entra quando as bases começam a crescer; o 2πr, com a borda inteira
-    expect(pedaco(6, /a borda/).a).toBe(tri(6, 'junta').a); expect(E(L.M[6].ini + pedaco(6, /2πr/).a).junta).toBe(1);
+    // "a geratriz" acende a linha azul com a frase; "ele forma um cone" só fica inteira com a volta fechada
+    expect(E(L.M[1].ini + 0.25).g).toBe(1); const cone = pedaco(0, /forma um cone/); expect(E(cone.a).ang, 'o cone quase fechado').toBeGreaterThan(325); expect(E(cone.a + 0.25).ang).toBe(360);
+    // "mede a volta" entra quando os dois pontos começam a andar; o 2πr, só com a volta fechada
+    expect(pedaco(3, /mede a volta da base/).a).toBe(tri(3, 'corre').a); expect(E(L.M[3].ini + pedaco(3, /2πr/).a).corre).toBe(1);
+    // "dão a borda" entra quando as bases começam a crescer; o 2πr, com a borda inteira
+    expect(pedaco(6, /dão a borda/).a).toBe(tri(6, 'junta').a); expect(E(L.M[6].ini + pedaco(6, /2πr/).a).junta).toBe(1);
     // e nenhum resultado escapa para o pedaço que entra no segundo 0
-    expect(L.M.map((m) => m.partes[0].t)).toEqual(['Gire o triângulo:', 'A geratriz,', 'Tire a lateral,', 'A borda', 'Cada fatia', 'Área dela:', 'Todas as bases:', 'Corte os 2:']);
+    expect(L.M.map((m) => m.partes[0].t)).toEqual(['Gire o triângulo:', 'A geratriz', 'Tire a lateral,', 'A borda', 'Cada fatia', 'A área dela é', 'Juntas, as bases', 'Corte os dois 2:']);
   });
   it('a conta é devagar: cada linha pronta fica parada ao menos 1,6 s antes de a seguinte entrar, e cada passagem no meio da linha, 1 s', () => {
     const c = ['c1', 'c2', 'c3', 'c4', 'c5'].map((n) => tri(1, n)), vao = c.slice(1).map((x, i) => x.a - c[i].b); vao.forEach((v, i) => expect(v, `depois de c${i + 1}`).toBeGreaterThanOrEqual([1.6, 1, 1.6, 1][i] - 1e-3));

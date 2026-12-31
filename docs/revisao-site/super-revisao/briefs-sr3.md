@@ -37,6 +37,11 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   ("teatro não tem narrador", "nunca", "sempre"); teste de checagem ("tire/troque a palavra e releia", "exigiria um mas") que não funciona
   quando se faz: refaça cada um na prática; palavra tirada de frase com "não" e usada como afirmação; "primeiro trecho" ou "última
   frase" nos passos quando isso entrega a letra pela posição.
+- **Gramática, regras falsas já vistas (31/12; troque por "aqui", com a prova no trecho):** possessivo de 3ª pessoa "sempre" ligado ao sujeito; "lhe"
+  "sempre" = a ele/a ela (também vale "seu" e pode ser "a você"); remissão que "só retoma" (há remissão para a frente); "este" só para o já dito;
+  "termo da mesma oração não é retomado"; "essa/esta" como erro absoluto (é regra tradicional); "a função emotiva exige 1ª pessoa"; "intromissão do
+  narrador exige 1ª pessoa"; "a" antes de substantivo "é artigo" (em "a pé" é preposição);
+  "possessivo de 3ª pessoa é sempre anafórico" ("sua" pode ser "de você"); "o termo retomado vem sempre antes"; texto que diz "associado a" virar "causa"; em "faz-se justiça", "justiça" é sujeito, não objeto. `conta` do último passo nunca vazia.
 - Aponte e mude só o que está errado, falta ou impede o aluno de entender; o que já serve fica (nada por gosto). Ao mudar um
   campo, veja se outro campo da mesma questão (pista, checagem, armadilha, alerta, erradas, essencial, passos) ficou dizendo o contrário.
 - Confira por programa, antes de gravar: nenhuma letra antes do último passo; "É a X." com a letra do gabarito; citações literais.
@@ -47,6 +52,9 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   entraram ou ficaram de fora: leve o motivo do passo para a letra, com outras palavras) e `passo-raso` (porquê que só dá o veredito).
 - O aluno não vê `alerta`, `checagem`, `antes`, `pista` nem `essencial`: nunca "veja o alerta"; a ressalva que ele precisa ler vai no passo,
   na `resposta`, na `armadilha` ou na `erradas`.
+- " · " só em `conta`, separando trechos ou itens curtos; em `porque`, `erradas`, `armadilha` e `resposta` vira ponto ou vírgula.
+- Questão repetida em outro caderno da mesma prova (UEA, UnirG, Unitins, UPE, UFT, UECE): revise uma e leve a mesma resolução às outras,
+  com as letras ajustadas à ordem das alternativas de cada uma.
 - Erro que pode estar em outras questões já publicadas (dono, 30/12): diga no resumo a questão, o erro e como procurar os iguais.
 - Resumo final em 3 linhas, com os números e o que a sessão precisa decidir.
 

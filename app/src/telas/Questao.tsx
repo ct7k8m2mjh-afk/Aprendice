@@ -373,20 +373,22 @@ export function QuestaoTela() {
           <aside className="folha q-lado" id="q-lado" aria-label={respNoPainel ? 'Responder, teoria e fonte' : 'Resolução, teoria e fonte'}>
             <AbasPainel aba={aba} aoMudar={setAba} sem={ehQuestaoAprendice(q) ? ['fon'] : undefined} responder={respNoPainel} />
             <div className={'q-lado-corpo' + (revelado && dupla && !segueNoPainel ? ' calmo' : '')} id="q-lado-corpo">
-              {aba === 'res' && (respNoPainel ? resposta : revelado ? (
-                dupla ? (
-                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
+              {/* respondida, a correção não sai da tela quando o aluno abre a Teoria ou a Fonte: só fica escondida. Antes ela voltava à
+                  parte 1, com a animação do zero (30/12/2026) */}
+              {revelado && !respNoPainel && (dupla ? (
+                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} oculta={aba !== 'res'} partes={{
                     avanca: avancaParte,
                     fim: <button className="btn" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>,
                   }} />
                 ) : <>
-                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
-                  <div className="q-lado-fim">
+                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} oculta={aba !== 'res'} />
+                  <div className="q-lado-fim" hidden={aba !== 'res'}>
                     {ant ? <button className="btn sec" onClick={() => vaiPara(ant)} onKeyDown={seguraEnter}><Icone nome="esquerda" /> Anterior</button> : <span />}
                     <button className="btn" onClick={() => vaiPara(prox)} onKeyDown={seguraEnter}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>
                   </div>
                 </>
-              ) : (
+              )}
+              {aba === 'res' && (respNoPainel ? resposta : !revelado && (
                 <>
                   {jaRespondida}
                   <div className="q-trava"><Icone nome="lampada" /><div><b>A resolução aparece depois da sua resposta</b><p>Marque uma alternativa e confirme. Se precisar, peça uma dica: ela indica o caminho sem revelar a resposta.</p></div></div>

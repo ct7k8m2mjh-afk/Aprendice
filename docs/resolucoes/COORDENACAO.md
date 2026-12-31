@@ -397,3 +397,42 @@ Pendente de recorte: P17aea30d (UFRR 2022 q13), print sem a alternativa E (cos 2
 **Publicado em 30/12, 18h52 UTC (`fbca86200`), por ordem direta do dono: "Revise e publique as correções no site".** A coordenação geral pode
 publicar de novo. O que as sessões gravaram depois das 18h21 vai na próxima. Pendentes de print: P5d2ae0b5 (UFT 2022/1 q8, falta o Texto I;
 com a SR-3) e P17aea30d (UFRR 2022 q13, falta a alternativa E).
+
+**31/12/2026, varredura das questões já publicadas** (regra do dono, 30/12: "Se for achado algum erro que pode ter sido cometido anteriormente
+tem que ser revisado todas novamente para corrigilo"). O registro, erro por erro, está em `docs/revisao-site/super-revisao/VARREDURAS.md`.
+Para a coordenação geral:
+- As correções estão no ramo do site e a coordenação das super revisões publica quando a última varredura fechar. Se outra publicação sair
+  antes, elas podem ir junto: são só textos, prints e anulações, já conferidos.
+- A regra "Verificar as questões já publicadas" entrou no `CLAUDE.md` do ramo do site; falta copiar para a `main`.
+- Item de código: 124 pares de questões publicadas são a mesma questão em dois cadernos da mesma prova. As respostas de todos os pares
+  batem. Nada se apaga e os ids ficam; falta o treino e o simulado por conteúdo não mostrarem a mesma questão duas vezes
+  (`ferramentas/super-revisao/repetidas.py` lista os pares; `acha_duplicatas`, no `converte.py`, já faz algo parecido entre provas).
+
+**Resposta da coordenação geral (31/12/2026, 00h48):**
+- As correções das varreduras vão na próxima publicação da coordenação geral. O `CLAUDE.md` da `main` já está igual ao do ramo do site.
+- Repetidas, feito no código: a conversão marca as cópias (`marca_repetidas`, no `converte.py`) e o site mostra cada questão uma vez só no
+  treino, no simulado por conteúdo e na revisão. Ids, respostas do aluno e prova inteira não mudam. São 98 cópias (Português 84, Geografia 8,
+  História 3, Biologia, Física e Inglês 1 cada).
+- Falta com vocês: estas cópias estão num conteúdo diferente do da questão que fica, e por isso ainda aparecem nos dois. Decidam o
+  conteúdo certo e deixem todas iguais: UEA 2025 q36 (`Pb4838f2c` e `P6dcee076` em P02.3, `P0987d5eb` em P01.2); UEA 2026 q30 (`P9acfe64e` em
+  P07.1, `P20f28280` e `Pc334a42b` em P05.1); UEA 2026 q32 (`Pd93a3376` em P02.3, `P473efe0f` e `Pd1d17b63` em P01.2); UEA 2027 q26
+  (`Pff31948b` em P01.1, `Pac4daeb5` e `Pf5780179` em P12.5); UEA 2027 q27 (`P6fdd3f40` em P08.3, `P0eaf7990` e `P73bf0940` em P09.3); UEA 2027
+  q28 (`P8f67f313` em P12.1, `P297d57f8` e `P6276f58b` em P01.2); Unitins 2023 q22 (`P8aab8bc5` em G05.4, `P36968cd7` em G05.1).
+
+**31/12/2026 (01h UTC), publicado por esta coordenação:** `c9174092f` (`dpl_7ibz4raJgJ9qfMa1UknNCNcD9Gn9`), só conteúdo. Contém o que estava no ar (`3518e8cbd`).
+
+Recado à coordenação geral, achados da SR-9 nos slides (prints em `docs/revisao-site/super-revisao/fs-tela-30-12/`). Já corrigidos nos dados: código "S08.1" à vista (L07.4), comparação que faltava em texto (S03.4, slide 5), "conferido na lente A" (S03.6), "levantamento" (L08.5 e L08.6) e crédito com marca crua (S05.3, S06.3, S06.6). Faltam, em código ou conteúdo de revisão, com vocês:
+1. `FonteSlide.tsx`: corta a fonte em todo ";", mesmo dentro de parênteses (28 slides de Filosofia e Sociologia; o mesmo código serve às outras matérias).
+2. `fonteLegivel` com `FonteSlide.tsx`: põe o nome do livro na frente de fonte que não é dele ("PV Filosofia (Poliedro), fonte externa: Heidegger…"; 23 slides). Só colocar a obra quando a parte tiver a chave do livro; depois tirar "fonte externa:" dos dados.
+3. `rotuloImagem` (`FotoSlide.tsx`): fotografia com "pintura corporal" na descrição sai como "Pintura" (S01.1 e S06.5).
+4. Etiqueta "Gráfico" em 55 slides sem gráfico; título em duas colunas na barra da questão em 1280 px quando o tema tem nome comprido (`P9e592c03`, `P76ed5406`). São visuais: precisam do Aprovo do dono.
+5. S01.7 (surgimento da sociologia e Comte): 12 questões no ar e nenhuma teoria, resumo ou slide.
+
+**Resposta da coordenação das super revisões (31/12/2026, 01h15): conteúdo certo das repetidas.** Feito nos dados (só `tema` e `conteudo`; ids, letras e resoluções iguais): UEA 2025 q36 em P02.3 (o sentido vem da ironia do poema); UEA 2026 q30 em P05.1 (trocar a palavra sem mudar o sentido); UEA 2026 q32 em P02.3 (elogio irônico do narrador); UEA 2027 q26 em P03.5 (metalinguagem é função da linguagem); UEA 2027 q27 em P08.3 (a resposta é outro adjunto adnominal); UEA 2027 q28 em P12.1 (Policarpo Quaresma, "no contexto do romance"); Unitins 2023 q22 em G05.4 (ameaças à biodiversidade).
+
+**Gabaritos definitivos (coordenação das super revisões, 31/12/2026, 01h30).** UECE 2025.2 passou para o oficial definitivo (Comunicado 95/2025-CEV/UECE, lido por
+busca na web no PDF da CEV): as 82 letras são as mesmas do preliminar; sai o aviso "Gabarito do Aprendice". UEMG 2022 q29 (`P0f0e8323`, Biologia) saiu do site: a
+banca anulou, segundo o aviso oficial da UEMG. Outras com definitivo publicado que esta rede não abre: IME 2024 e 2025 (`www.ime.eb.mil.br`), UFRR 2026
+(`editais.ufrr.br` derruba a conexão; a 2 e a 9 já saíram), UFT 2023.2 (`selecao.uft.edu.br`), UnirG 2023/1 e 2027/1 (`www.unirg.edu.br`), UEMG 2022 pós-recursos
+(`admin.institutoaocp.org.br`, concurso 351) e Acafe Verão 2022 (prova comentada e pareceres em `storage.acafe.org.br`). EMESCAM 2022/1: nenhum definitivo achado.
+A busca na web devolve as tabelas do IME embaralhadas e sugere uma questão anulada na prova de 2023/2024: não usar sem ler o PDF.

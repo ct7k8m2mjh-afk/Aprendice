@@ -7,18 +7,19 @@ import type { ReactNode } from 'react';
 import { minuscula, type Folha, type RegraFolha, type TabFolha } from '../../../logica/folha';
 import { Exemplo, Figura, IcSeta, kf, T, type Mesa } from './Caderno';
 
-/** célula que explica com palavras ("base vezes altura"): não é conta, e a letra dela é a do apoio */
+/** célula que explica com palavras ("base vezes altura") ao lado de uma conta: a letra dela é a do apoio. Na regra, quando a linha não tem conta
+ *  ("base · altura", "k vezes"), as palavras são o que se guarda e ficam grandes, à mão */
 const eFala = (x: string) => { const t = x.replace(/\$[^$]*\$/g, ' ').replace(/\[(?:sen|cos|r|n):/g, ' '); return !/=/.test(t) && (t.match(/\p{L}{3,}/gu) || []).some((p) => !/^(sen|cos|tg|log|sec|cotg|cossec|arc|det)$/i.test(p)); };
 const comFracao = (x: string) => /\\frac|\[[mdb]:/.test(x);
-export function Tabela({ t, toks }: { t: TabFolha; toks?: string[] }) {
-  const mao = !t.txt;
+export function Tabela({ t, toks, regra }: { t: TabFolha; toks?: string[]; regra?: boolean }) {
+  const mao = !t.txt, temConta = (l: string[]) => l.some((x, i) => (i > 0 || !!t.sem1) && !eFala(x));
   return (
     <table className={t.sem1 ? 'fo-sem1' : undefined}>
       {t.cab && t.cab.length > 0 && <thead><tr>{t.cab.map((x, i) => <T key={i} tag="th" t={x} scope="col" />)}</tr></thead>}
       <tbody>
         {t.lin.map((l, j) => (
           <tr key={j} className={l.some(comFracao) ? 'fo-alta' : undefined}>
-            {l.map((x, i) => (i || t.sem1 ? <T key={i} tag="td" c={/^(\[(sen|cos):)?[+−]\]?$/.test(x) ? 'sinal' : mao && eFala(x) ? 'fala' : undefined} t={x} mao={mao} toks={toks} /> : <T key={i} tag="th" t={x} scope="row" toks={toks} />))}
+            {l.map((x, i) => (i || t.sem1 ? <T key={i} tag="td" c={/^(\[(sen|cos):)?[+−]\]?$/.test(x) ? 'sinal' : mao && eFala(x) && (!regra || temConta(l)) ? 'fala' : undefined} t={x} mao={mao} toks={toks} /> : <T key={i} tag="th" t={x} scope="row" toks={toks} />))}
           </tr>
         ))}
       </tbody>
@@ -33,7 +34,7 @@ export function Regra({ r, toks }: { r: RegraFolha; toks?: string[] }) {
     <div className={kf('regra', r.tabela ? 'quadro' : r.conta ? 'mao' : '', r.tabela?.larga && 'larga', r.tabela?.txt && 'txt', nomeCurto(r.tabela) && 'nome', !!r.tabela && r.tabela.lin.length <= 4 && 'dobro', r.alta && 'alta')}>
       {r.conta && <T tag="div" c="g" t={r.conta} mao />}
       {r.txt && <T tag="div" c="t" t={r.txt} toks={toks} />}
-      {r.tabela && <Tabela t={r.tabela} toks={toks} />}
+      {r.tabela && <Tabela t={r.tabela} toks={toks} regra />}
       {r.nota && <T tag="div" c="n" t={r.nota} toks={toks} />}
     </div>
   );

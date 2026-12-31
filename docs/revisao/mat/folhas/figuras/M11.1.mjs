@@ -71,7 +71,7 @@ export const esfera = (x, y, R, { cor = 'f-tri', roda: r = true } = {}) => (cor 
 export const desc = 'Prisma de base triangular com lados 3, 4 e 5 e altura 6, cortado em 6 camadas de 1 centímetro; cada camada tem 6 centímetros cúbicos. Ao lado, o mesmo prisma aberto: um retângulo com as três faces laterais e, presas nele, as duas bases iguais.';
 export const alturas = [330, 270];
 export const desenho = (H) => {
-  const g = H >= 330, u = 20, s = g ? 36 : 33, yb = g ? 295 : 265, P = cav(g ? 106 : 104, yb, s);
+  const g = H >= 330, u = 20, s = g ? 36 : 32, yb = g ? 295 : 257, P = cav(g ? 106 : 104, yb, s);
   const b = [[0, 0], [2.4, 3.2], [-2.4, 1.8]], h = 6, V = [...b.map(([x, y]) => [x, y, 0]), ...b.map(([x, y]) => [x, y, h])];
   const pr = poliedro(P, V, [[0, 1, 2], [3, 4, 5], [0, 1, 4, 3], [1, 2, 5, 4], [2, 0, 3, 5]], { cor: 'f-q' }), p = pr.p;
   // as 6 camadas de 1 cm: a de baixo pintada, com o volume dela (base de 6 cm², 1 cm de altura)

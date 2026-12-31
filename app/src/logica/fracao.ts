@@ -117,7 +117,7 @@ function parDeUnidades(num: string, den: string): boolean {
 /** Espécie química: só símbolos de elemento, com coeficiente, índice e carga ("O2", "OH⁻", "Cl⁻", "H₂O", "NH4+"); com
  *  `genericos`, também as letras de fórmula genérica ("HA", "A⁻", "BH⁺", "R–X") (revisão de 21/11/2026,
  *  questão-correção 2 R3) */
-function especie(x: string, genericos = false): boolean {
+export function especie(x: string, genericos = false): boolean {
   const t = x.replace(/^\d+/, '').replace(/[₀-₉\d²³⁴⁵⁶⁷⁸⁹¹⁰⁺⁻+−]/g, '');
   const simb = t.match(/[A-Z][a-z]?/g) || [];
   return !!t && simb.join('') === t && simb.every((e) => Z_DO_SIMBOLO.has(e) || (genericos && /^[ABRX]$/.test(e)));

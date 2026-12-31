@@ -69,8 +69,10 @@ describe('"Ver em texto" embaixo do print (varredura de 22/12/2026)', () => {
     // UEA 2026 q1, UFSM 2023 q86 e PUC-SP 2025 q32
     expect(textoDoPrint('A figura ilustra uma célula bacteriana e seus componentes\nestruturais.\nPilus\nRibossomo\nCápsula\nParede\ncelular\nFlagelo\nNucleoide (DNA)', { materia: 'bio' }))
       .toBe('A figura ilustra uma célula bacteriana e seus componentes estruturais.\nPilus\nRibossomo\nCápsula\nParede celular\nFlagelo\nNucleoide (DNA)');
-    for (const t of ['I’ve been searching for it\neverywhere” referem-se a\njar.\nlabel.\nmyself.\nhappiness.\neverywhere.\nc\nb\na\ne\nd', 'E) desmerecedora da situação do país\nconquistador.\nj\np\np'])
-      expect(textoDoPrint(t, { materia: 'ing' })).toBe(t);
+    const coluna = 'I’ve been searching for it\neverywhere” referem-se a\njar.\nlabel.\nmyself.\nhappiness.\neverywhere.\nc\nb\na\ne\nd';
+    expect(textoDoPrint(coluna, { materia: 'ing' })).toBe(coluna);
+    // as pernas das letras da linha cortada no pé ("j / p / p") não são texto da prova: saem (31/12/2026)
+    expect(textoDoPrint('E) desmerecedora da situação do país\nconquistador.\nj\np\np', { materia: 'ing' })).toBe('E) desmerecedora da situação do país\nconquistador.');
   });
   it('frase que começa por artigo, sem palavra de ligação no meio, também volta a ser uma linha', () => {
     // UEG 2021/1 q5 e UFAM 2021 q10

@@ -9,3 +9,4 @@
 - `ncxD-pc.jpg` (1440, claro, no fim), `ncxD-note.jpg` (o 2 indo para a conta), `ncxD-escuro.jpg`, `ncxD-passos.jpg` (quatro momentos).
 
 Só depois do Aprovo a cena vai ao site. Apagar esta pasta quando a proposta estiver na página.
+- `codigo.patch`: o código desta versão (sobre o ramo do site em 31/12/2026). Saiu do ramo porque o site tem a caixa que o dono aprovou; a próxima versão usa o camaleão novo.

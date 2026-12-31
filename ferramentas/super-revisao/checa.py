@@ -24,6 +24,8 @@ Conferências (cada uma vira um aviso com campo e motivo):
   dois-pontos dois-pontos seguidos na mesma frase ("A alternativa C erra: Conhecimento de História: ...")
   sem-motivo  "Por que eu errei" que só diz quais itens entraram ou ficaram de fora ("Inclui a II, falsa, e deixa de fora a
               III."): leve à letra o motivo, que está nos passos (varredura de 30/12/2026)
+  dica-letra  a dica (`pista`), que aparece antes de responder, cita a letra do gabarito ("Na B, complete o quadrado..."): se a letra
+              é ponto, matriz ou gráfico, pode ficar; se é alternativa, reescreva sem letra (31/12/2026)
   passo-raso  dois ou mais passos cujo porquê é só veredito ("Correta.", "Erradas."), ou porquês que somam menos de 60 letras
   sobrescrito expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"), em Química e Biologia
 Risco: alto = algum aviso, conta em algum passo, figura/print, ou nível >= 7; baixo = o resto.
@@ -52,6 +54,16 @@ SO_ITENS = re.compile(r'\b(inclui|incluem|deixam?|de fora|fic(?:ou|aram)|fora|fa
                       r'rejeita|descarta|exclui|não|ou|se|para|por|conta|poupa|deixar|incluir|el[ae]s?|duas|dois|três|quatro|uma?|outr[ao]s?|lista|reúne|junta|'
                       r'põe|toma|leva|contém|inteira|sequência|ordem|posição|primeir[ao]|segund[ao]|terceir[ao]|quart[ao]|quint[ao]|[IVX]+|F|\d[ªº]?)\b', re.I)
 TEM_ITEM = re.compile(r'\b(?:I{1,3}|IV|VI{0,3}|\d[ªº])(?!\w)|\b(?:primeir|segund|terceir|quart|quint)[ao]\b|\bafirma(?:tiva|ção)')
+
+
+# letra de alternativa na dica: "Na B,", "Comece pela D", "a alternativa C", "Compare C e D", "leia os pares de A"
+LETRA_NA_DICA = re.compile(r'\b(?:[Aa]lternativas?|[Oo]p[çc][ãa]o|[Ll]etras?|[Ff]rase|[Ll]inha|[Aa]firma(?:ção|tiva)|[Ii]tem|[Nn]a|[Ee]m|[Dd][ae]|[Pp]ara a|[Pp]ela|[Cc]ompare|[Ee]ntre)\s+'
+                           r'([A-E])(?=[\s,:;.?)]|$)(?!\s*[=+(→×·\d])')
+PAR_NA_DICA = re.compile(r'\b([A-E]) e ([A-E])\b')
+
+
+def dica_da_letra(pista, gab):
+    return gab in {*LETRA_NA_DICA.findall(pista), *(x for par in PAR_NA_DICA.findall(pista) for x in par)}
 
 
 def sem_motivo(t):
@@ -232,6 +244,9 @@ def checa(q, r):
     for L, txt in err.items():
         if L != gab and txt and sem_motivo(str(txt)):
             av.append((f'erradas.{L}', 'sem-motivo', f'diz quais itens, sem o motivo: "{txt}"'))
+    dica = str(q.get('pista') or r.get('pista') or '')   # a mesma ordem do site (telas/Questao.tsx)
+    if gab and dica_da_letra(dica, gab):
+        av.append(('pista', 'dica-letra', f'a dica cita a letra certa ({gab}): "{dica[:120]}"'))
     porques = [re.sub(r'\W', '', str(p.get('porque') or '')) for p in r.get('passos') or []]
     if porques and (sum(map(len, porques)) < 60 or sum(len(x) <= 10 for x in porques[:-1]) >= 2):
         av.append(('passos', 'passo-raso', 'porquês que só dão o veredito ou quase vazios'))

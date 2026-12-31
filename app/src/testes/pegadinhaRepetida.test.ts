@@ -36,6 +36,18 @@ describe('"Por que eu errei" e "A pegadinha" uma vez só quando contam o mesmo e
       armadilha: 'Calcular "no máximo uma" vitória, nenhuma (0,216) + exatamente uma (0,432) = 0,648, leva a 64,8%, alternativa B. "Pelo menos uma" é 1 − P(nenhuma).' };
     expect(erroEPegadinha(q, 'C', 'B')).toBeNull();
   });
+  it('os dois servem: fica o que tem a frase a mais, se nada se perde com a troca (30/12/2026)', () => {
+    // mat/Pb015019d: antes os dois blocos apareciam, com o mesmo erro
+    const r = { erradas: { B: '4 é o número de multiplicações por 10, não o de dias. Cada multiplicação leva 3 dias: 4 × 3 = 12.' },
+      armadilha: 'Responder 4 (alternativa B), o número de multiplicações por 10, sem multiplicar pelos 3 dias de cada uma: 4 × 3 = 12 dias.' };
+    expect(erroEPegadinha(r, 'D', 'B')).toBe(r.erradas.B);
+    // fis/P34f7e05c: só a pegadinha traz o 0,02 · mat/P26fe1502: só ela traz a regra
+    const n = { erradas: { D: '20 N sai de usar o coeficiente estático: 0,1 × 200 = 20. O disco está deslizando; vale o cinético.' }, armadilha: 'Usar o coeficiente estático: 0,1 × 200 = 20 N, e marcar D. O disco já está deslizando: vale o cinético, 0,02.' };
+    expect(erroEPegadinha(n, 'A', 'D')).toBeNull();
+    const b = { erradas: { D: '3 × 2! × 4! × 6! sai de contar 3 ordens para os blocos, em vez de 3! = 6; isso dá metade do total certo.' },
+      armadilha: 'Os blocos também trocam de lugar entre si: contar só 3 ordens para eles dá 3 × 2! × 4! × 6!, a alternativa D, metade do total certo.' };
+    expect(erroEPegadinha(b, 'E', 'D')).toBeNull();
+  });
   it('acha as letras citadas sem confundir conta e artigo', () => {
     expect(letrasCitadas('Marcar a alternativa D, aceitando a II.')).toEqual(['D']);
     expect(letrasCitadas('o arranjo A(3,2) e a energia E = mc²')).toEqual([]);

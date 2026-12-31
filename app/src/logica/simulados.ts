@@ -152,8 +152,8 @@ export function classeCorSimulado(sid: string): string {
 }
 
 /** Marca do sid de um simulado "Refazer erradas": `<sid de origem>|refazer:<ts do resultado>`. */
-const REFAZER = '|refazer:';
-const PREFIXO_REFAZER = 'Refazer erradas · ';
+export const REFAZER = '|refazer:';
+export const PREFIXO_REFAZER = 'Refazer erradas · ';
 
 /** Título na barra da prova (proposta "simulados-2-titulo-barra", Sim do dono em 07/12/2026): o simulado de um conteúdo
  *  só leva "Simulado de " + o nome inteiro do conteúdo (até ~100 letras), que não cabia em 2 linhas e saía cortado; na
@@ -207,6 +207,9 @@ export function anuladasDaProva(p: Pick<ProvaCompleta, 'questoes' | 'fora'>): nu
  *  prova: a folha fica como antes, só com os itens. Num dia do ENEM (sid com ":d1"/":d2") só entram as anuladas entre a
  *  primeira e a última questão do dia. */
 export function casasDaFolha(itens: { id: string }[], p: Pick<ProvaCompleta, 'questoes' | 'fora'> | null | undefined, sid = ''): CasaFolha[] {
+  // "Refazer erradas" é um simulado curto à parte: conta de 1 até o número de questões dele, sem as anuladas da prova
+  // (30/12/2026: seis questões apareciam como "1 de 7")
+  if (sid.includes(REFAZER)) return itens.map((_, i) => ({ anulada: false, pos: i + 1, i }));
   const nDe = new Map((p?.questoes || []).map((q) => [q.id, q.n]));
   const ns = itens.map((x) => nDe.get(x.id));
   if (!p || ns.some((n) => n === undefined)) return itens.map((_, i) => ({ anulada: false, pos: i + 1, i }));
@@ -215,16 +218,13 @@ export function casasDaFolha(itens: { id: string }[], p: Pick<ProvaCompleta, 'qu
     const lo = Math.min(...(ns as number[])), hi = Math.max(...(ns as number[]));
     anul = anul.filter((n) => n > lo && n < hi);
   }
-  // "Refazer erradas" é um simulado curto à parte: conta de 1 até o número de questões dele
-  const oficial = !sid.includes(REFAZER);
   const out: CasaFolha[] = [];
-  let k = 0, pos = 0;
-  const conta = (n: number) => { pos++; return oficial ? n : pos; };
+  let k = 0;
   ns.forEach((n, i) => {
-    while (k < anul.length && anul[k] < (n as number)) out.push({ anulada: true, pos: conta(anul[k++]) });
-    out.push({ anulada: false, pos: conta(n as number), i });
+    while (k < anul.length && anul[k] < (n as number)) out.push({ anulada: true, pos: anul[k++] });
+    out.push({ anulada: false, pos: n as number, i });
   });
-  while (k < anul.length) out.push({ anulada: true, pos: conta(anul[k++]) });
+  while (k < anul.length) out.push({ anulada: true, pos: anul[k++] });
   return out;
 }
 

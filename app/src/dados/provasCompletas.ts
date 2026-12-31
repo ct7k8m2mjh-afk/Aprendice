@@ -45,6 +45,8 @@ export interface QuestaoProva {
   /** resolução aprovada pela banca (resolvedor + corretores de fatos e de didática) */
   res?: Resolucao;
   materia?: MateriaId; tema?: string; conteudo?: string | null; nivel?: number; conceito?: string;
+  /** dificuldade medida pelo Inep (só ENEM); b = quanto maior, mais difícil */
+  tri?: { b: number };
   /** matéria real fora das 9 do site (decisão do dono, 13/11/2026): fica só aqui, no simulado da prova inteira */
   outraMateria?: string;
 }
