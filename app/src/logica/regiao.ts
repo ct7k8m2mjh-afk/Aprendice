@@ -107,18 +107,28 @@ export interface Filtrado<T> {
   poucas: boolean;
 }
 
+/** A mesma questão em dois cadernos da mesma prova (UEA por área, Unitins caderno 1 e 2) ou repetida em outra prova aparece uma vez
+ *  só na lista: fica a indicada em `rep` (scripts/converte.py, marca_repetidas) ou, se ela não está nesta lista, a primeira das cópias.
+ *  Os ids e as respostas do aluno não mudam, e a prova inteira continua com a dela (31/12/2026). */
+export function semRepetidas<T extends { id?: string; rep?: string }>(l: T[]): T[] {
+  if (!l.some((q) => q.rep)) return l;
+  const ja = new Set(l.filter((q) => !q.rep).map((q) => q.id));
+  return l.filter((q) => { if (!q.rep) return true; if (ja.has(q.rep)) return false; ja.add(q.rep); return true; });
+}
+
 /** Aplica o filtro de região com reserva: nunca devolve vazio se a lista inteira tem questões. */
-export function filtraRegiao<T extends Pick<Questao, 'escola'> & { rg?: string }>(l: T[], conj: Set<RegiaoId> | null): Filtrado<T> {
+export function filtraRegiao<T extends Pick<Questao, 'escola'> & { id?: string; rg?: string; rep?: string }>(lista: T[], conj: Set<RegiaoId> | null): Filtrado<T> {
+  const l = semRepetidas(lista);
   if (!conj) return { l, daRegiao: l.length, total: l.length, reserva: false, poucas: false };
-  const f = l.filter((q) => passa(q, conj));
+  const f = semRepetidas(lista.filter((q) => passa(q, conj)));
   const reserva = !f.length && l.length > 0;
   return { l: reserva ? l : f, daRegiao: f.length, total: l.length, reserva, poucas: f.length < POUCAS && l.length > f.length };
 }
 
 /** Fila de revisão (dono, 07/12/2026): só as da região, sem a reserva de outras regiões. As de fora entram só quando o
  *  aluno pede ("Ver de outras regiões", filtro "todas"); assim a fila diminui de verdade ao revisar. */
-export function soDaRegiao<T extends Pick<Questao, 'escola'> & { rg?: string }>(l: T[], conj: Set<RegiaoId> | null): T[] {
-  return conj ? l.filter((q) => passa(q, conj)) : l;
+export function soDaRegiao<T extends Pick<Questao, 'escola'> & { id?: string; rg?: string; rep?: string }>(l: T[], conj: Set<RegiaoId> | null): T[] {
+  return semRepetidas(conj ? l.filter((q) => passa(q, conj)) : l);
 }
 
 /** Nome do filtro para o aluno ("São Paulo e ENEM", "todas as regiões"...). */
@@ -155,11 +165,12 @@ export const TREINO_REGIAO_N = 40;
  * 3. sem nenhuma da região, a lista base inteira (nunca deixa o aluno sem treino).
  * Sem filtro (todas as regiões), é a lista base.
  */
-export function questoesTreinoGeral<T extends Pick<Questao, 'id' | 'escola' | 'modulo' | 'dif' | 'origem'> & { rg?: string; cr?: 1; pendente?: string; retirada?: true }>(
+export function questoesTreinoGeral<T extends Pick<Questao, 'id' | 'escola' | 'modulo' | 'dif' | 'origem'> & { rg?: string; rep?: string; cr?: 1; pendente?: string; retirada?: true }>(
   abc: string[], banco: T[], conj: Set<RegiaoId> | null,
 ): string[] {
-  if (!conj) return abc;
   const porId = new Map(banco.map((q) => [q.id, q]));
+  const umaSo = (ids: string[]) => semRepetidas(ids.map((id) => ({ id, rep: porId.get(id)?.rep }))).map((x) => x.id);
+  if (!conj) return umaSo(abc);
   const base = abc.filter((id) => { const q = porId.get(id); return !!q && passa(q, conj); });
   if (base.length < TREINO_REGIAO_N) {
     const temas = new Set(abc.map((id) => porId.get(id)?.modulo).filter(Boolean));
@@ -167,9 +178,10 @@ export function questoesTreinoGeral<T extends Pick<Questao, 'id' | 'escola' | 'm
     const extra = banco.filter((q) => !ja.has(q.id) && q.origem === 'prova' && !q.pendente && !q.retirada && q.dif <= 6
       && (!temas.size || temas.has(q.modulo)) && regiaoDaQuestao(q) !== null && conj.has(regiaoDaQuestao(q)!))
       .sort((a, b) => (a.cr ? 0 : 1) - (b.cr ? 0 : 1) || a.id.localeCompare(b.id));
-    base.push(...extra.slice(0, TREINO_REGIAO_N - base.length).map((q) => q.id));
+    const cabem = umaSo([...base, ...extra.map((q) => q.id)]);
+    return cabem.length ? cabem.slice(0, Math.max(TREINO_REGIAO_N, base.length)) : umaSo(abc);
   }
-  return base.length ? base : abc;
+  return umaSo(base);
 }
 
 /** Um tema (ou qualquer grupo de conteúdos) pelo filtro de região — o critério ÚNICO de contagem do site (revisão de
@@ -182,7 +194,7 @@ export interface FiltradoTema<T> extends Filtrado<T> {
   /** conteúdos que praticam com as de todas as regiões por não terem nenhuma da região */
   subsReserva: number;
 }
-export function filtraTema<T extends Pick<Questao, 'escola'> & { rg?: string }>(subs: string[], questoesDe: (sub: string) => T[], conj: Set<RegiaoId> | null): FiltradoTema<T> {
+export function filtraTema<T extends Pick<Questao, 'escola'> & { id?: string; rg?: string; rep?: string }>(subs: string[], questoesDe: (sub: string) => T[], conj: Set<RegiaoId> | null): FiltradoTema<T> {
   const porSub = new Map<string, Filtrado<T>>();
   const l: T[] = [];
   let daRegiao = 0, total = 0, subsReserva = 0;

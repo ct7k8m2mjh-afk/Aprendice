@@ -11,10 +11,10 @@ import { CabQuestaoSim, grupoDoItem, nomeConteudoDoItem, ordenaGrupos, questaoDo
 import { ResolucaoView } from '../ui/Resolucao';
 import { NumeroDaProva } from '../logica/numeroProva';
 import { classeCorSimulado, casasDaFolha, posDoItem, ultimoDaFolha, type CasaFolha } from '../logica/simulados';
-import { faltaAcertar } from '../logica/refazer';
 import { entraramNaRevisao } from '../logica/tentativasSimulado';
 import { useRegiao } from '../ui/FiltroRegiao';
 import { useIrmas } from '../dados/irmas';
+import { circuladasVizinhas, faltaAcertar } from '../logica/refazer';
 import { abreRodada, Circulo, useCaneta, useRodada, Visto, type Rodada } from '../ui/simulados/SeisCirculadas';
 import type { SimuladoFeito } from '../estado/tipos';
 import type { Letra, MateriaId, Resolucao } from '../dados/tipos';
@@ -136,7 +136,7 @@ export function SimuladoResultado() {
           <p className="num"><span>{Math.round(pct * 100)}% de acerto</span>{'\u00a0· '}<span>{formataTempo(f.seg)}</span>{'\u00a0· '}<span>{new Date(f.ts).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}</span></p>
         </div>
       </div>
-      <QuestoesDoResultado key={f.ts} f={f} casas={casas} rodada={rodada} filtro={filtro} aoFiltrar={setFiltro} aberta={aberta} aoAbrir={abre}>
+      <QuestoesDoResultado key={`${f.ts}:${rodada.feitas}`} f={f} casas={casas} rodada={rodada} filtro={filtro} aoFiltrar={setFiltro} aberta={aberta} aoAbrir={abre}>
         {itAberto && qAberta && (
           <div className={itAberto.m ? `m-${itAberto.m}` : ''} style={{ marginTop: 18 }}>
             <div className="sr-nav" ref={navRef} role="group" aria-label="Passar de uma questão para outra">
@@ -200,14 +200,18 @@ function QuestoesDoResultado({ f, casas, rodada, filtro, aoFiltrar, aberta, aoAb
   const refaz = () => { if (rodada.semProva) { nav(`/simulados/refazer/${f.ts}`); return; } abreRodada(f, rodada.ids); nav('/simulado/agora', { state: { resultado: f.ts } }); };
   const lista = casas.map((c) => (c.anulada ? { anulada: true as const, n: c.pos } : { ...f.itens[c.i], anulada: false as const, n: c.pos }))
     .filter((x) => filtro === 'todas' || (!x.anulada && faltaAcertar(x, rodada.refeitas)));
+  // duas circuladas vizinhas: os círculos ficam um pouco menores, para um não passar por cima do outro
+  const perto = circula && circuladasVizinhas(lista.flatMap((x, i) => (!x.anulada && alvo.includes(x.id) ? [i] : [])));
+  const rotulo = !rodada.comecada ? (rodada.circula ? 'Refazer estas seis' : uma ? 'Refazer a errada' : 'Refazer erradas')
+    : rodada.circula ? (uma ? 'Continuar esta' : `Continuar estas ${faltam}`) : !uma ? 'Continuar as erradas' : rodada.metade ? 'Continuar a que falta' : 'Refazer a errada';
   return (
     <section className="secao sr-questoes">
       <div className={'sr-cab' + (circula ? ' da-vez' : '')}>
         <div className="sr-tit"><h2>{titulo}</h2>{circula && primeira && !rodada.metade && <p>As mais fáceis que você não acertou.</p>}</div>
         <div className="chips"><button className="chip" aria-pressed={filtro === 'todas'} onClick={() => aoFiltrar('todas')}>Todas</button><button className="chip" aria-pressed={filtro === 'erros'} onClick={() => aoFiltrar('erros')}>Só erros ({nErros})</button></div>
-        {rodada.ids.length > 0 && <button className="btn sr-refazer" onClick={refaz}>{rodada.comecada ? (!rodada.circula ? 'Continuar as erradas' : uma ? 'Continuar esta' : `Continuar estas ${faltam}`) : rodada.circula ? 'Refazer estas seis' : 'Refazer erradas'}</button>}
+        {rodada.ids.length > 0 && <button className="btn sr-refazer" onClick={refaz}>{rotulo}</button>}
       </div>
-      <div className={'gabarito-grade' + (circula && (fase !== 'espera' || voltando) ? ' com-circulo' : '') + (fase === 'desenha' ? ' desenha' : '')}>
+      <div className={'gabarito-grade' + (circula && (fase !== 'espera' || voltando) ? ' com-circulo' : '') + (fase === 'desenha' ? ' desenha' : '') + (perto ? ' perto' : '')}>
         {lista.map((x) => {
           if (x.anulada) return <span key={`anul-${x.n}`} className="gq gq-anul"><span className="sr">Questão {x.n}, </span><span className="fr-anul-t">Anulada</span></span>;
           const na = rodada.ultima.indexOf(x.id);
