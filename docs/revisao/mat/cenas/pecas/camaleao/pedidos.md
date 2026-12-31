@@ -30,3 +30,15 @@ Referências: o retrato aprovado pelo dono (`docs/mascote/imagens/adulto-retrato
 `rosto.py` tira as marcas que pareciam a letra E e põe escamas redondas (`rosto-limpo.webp`). `rosto-prova.webp`: a cabeça de hoje (1ª de cada
 fila) e as três novas, com 60 e 100 px de altura, no claro e no escuro. Falta para a cena: contorno mais grosso, íris um pouco maior, separar
 mandíbula, olho e pálpebra, e as peles azul e laranja.
+
+## O camaleão inteiro da Rodada 7 (31/12/2026): vai para a cena
+
+Modelo `nano_banana_2`, 2k. 5 pedidos (previsto: 2 créditos cada um), a partir da folha das três cabeças, do `bruto-camaleao` e do retrato.
+
+5. **`bruto-novo`**: corpo inteiro para ser lido a 126 px, cabeça de três quartos e corpo de lado. Os espinhos do queixo lembravam dentes e as escamas, ovos.
+6. **`bruto-novo-sem-pernas`**: edição do 5, sem pernas, com papo de bolinhas e olho vazio.
+7. **`bruto-novo-boca-meia`, `-aberta`, `-festa`**: três edições do 6, só a boca. A cabeça caiu no mesmo lugar nas quatro.
+
+`novo.py` transforma cada folha em cores chapadas, estica o capacete, põe as duas faixas escuras, 8 contas e as escamas, completa pescoço e
+barriga, engrossa o contorno de fora e pinta as três peles (`n-*`). Olho, sobrancelha, pernas e língua: `folhas/figuras/bicho.mjs`.
+`folha-novo.webp`: as 5 expressões e as cores, ao lado do retrato, no claro e no escuro.
