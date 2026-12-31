@@ -147,6 +147,12 @@ def aplica_ajustes_temas(m, materia):
         mod['nome'] = temas.get(mod['id'], mod['nome'])
         for s in mod['subs']:
             s['nome'] = conteudos.get(s['id'], s['nome'])
+    # 31/12/2026: cartão da Teoria que dizia a resposta de uma questão ("conteúdo|título" -> campos trocados)
+    faltam = dict(aj.get('cartoes', {}))
+    for mod in materia['modulos']:
+        mod['cartoes'] = [{**c, **faltam.pop(f"{c.get('sub')}|{c.get('titulo')}", {})} for c in mod.get('cartoes', [])]
+    if faltam:
+        raise SystemExit(f'{m}: cartões de Teoria que não existem (conteudo-fonte/ajustes-temas.json): {sorted(faltam)}')
     fora = set(aj.get('areas_fora', []))
     materia['areas'] = [{**a, **aj.get('areas', {}).get(a['id'], {})} for a in materia.get('areas', []) if a['id'] not in fora]
     # cada tema em uma área só (item 10): para a conversão se o ajuste deixar tema repetido
