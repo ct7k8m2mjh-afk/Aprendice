@@ -483,7 +483,7 @@ E cinco frases que cobram número difícil de guardar ou só se entendem com o t
   `Pd93a3376`); o `sr3.py registra` agora para quando o lote não entrou no arquivo.
 - Falta Português (SR-3). Depois de 05/01: dicas das questões sem itens e 346 questões dadas como revisadas sem nenhum achado. Ver `VARREDURAS.md`.
 
-**Recado da coordenação geral (31/12/2026, 22h40): frases dos slides e seis textos de slide para vocês olharem.**
+**Recado da coordenação geral (31/12/2026, 22h32): frases dos slides e seis textos de slide para vocês olharem.**
 - **Quem mexe na frase dos slides agora:** o dono recusou uma frase de Biologia ("Certo! Porem esta pergunta nunca cairia em vestibulares.", 31/12, 21h06). A Fábrica dos flashcards está relendo as 2.184 frases das nove matérias contra as questões de cada conteúdo
   (ramo `frases-que-caem`; `docs/revisao/<matéria>/justificativas.json` guarda as questões que sustentam cada frase, e o teste `frasesQueCaem.test.ts` não deixa entrar frase nova sem questão). Biologia já está no ramo do site; Inglês, História, Geografia e Física
   estão em leitura independente; faltam Filosofia e Sociologia, Química, Matemática e Português. **Para não haver dois donos da mesma frase:** nesta rodada, a super revisão mexe em título e texto de slide; frase (`destaque`) e linha do "Para levar" ficam com a
