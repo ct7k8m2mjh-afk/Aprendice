@@ -335,3 +335,4 @@ Varredura de termo ofensivo ("mais favelado") e de "expressão popular" sem font
 - P528aa411 (P06.2, A): os dois professores às cegas chegaram à oficial, um com certeza média e o outro baixa (SR-3, 31/12). Ponto discutível: a III chama de antítese o que a tira só deixa pressuposto (a lealdade do cão). Fica com ressalva visível no `alerta`. Pfa97e375 (P06.2, C): os dois chegaram à oficial, com certeza média.
 - P4065093d (P06.1, C): os versos do comando atribuídos a "O operário em construção" não foram achados na busca; a resolução cita só o que a prova traz (só registro, SR-3, 31/12).
 Varredura "pleonasmo = repetição à toa" (31/12, SR-3): pode ser de propósito, para reforçar. Corrigidas P5e74fc4 (P03.3) e Pad337701 (P05.2); conferir no lote Pa7ab2ea e P2c0af68d (P06.2).
+Varredura "o print", segunda volta (31/12, SR-3): agora também em `alerta`, `antes`, `essencial` e `caminhos`; 11 questões de P01 a P05 corrigidas. De P06.2 em diante sai no lote (cerca de 45).
