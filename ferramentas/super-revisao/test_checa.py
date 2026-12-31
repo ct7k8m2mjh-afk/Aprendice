@@ -48,7 +48,8 @@ def test_citacao_da_prova_nao_avisa():
 
 
 def test_sem_motivo():
-    for ruim in ('Inclui a II, falsa, e deixa de fora a III.', 'A II e a V são falsas.', 'Só a III é verdadeira.', 'Deixa de fora a I e a III, que também estão corretas.'):
+    for ruim in ('Inclui a II, falsa, e deixa de fora a III.', 'A II e a V são falsas.', 'Só a III é verdadeira.', 'Deixa de fora a I e a III, que também estão corretas.',
+                 'Inclui a 2, a 3 e a 4, todas falsas, e deixa de fora a 1.'):
         assert 'sem-motivo' in tipos(res(erradas={'A': ruim})), ruim
     for bom in ('Inclui a II, mas a glicólise ocorre no citosol.', '1 sai de esquecer o 2.', 'Inclui a I, falsa: são 64 códons, não 16.'):
         assert 'sem-motivo' not in tipos(res(erradas={'A': bom})), bom

@@ -54,8 +54,8 @@ SO_ITENS = re.compile(r'\b(inclui|incluem|deixam?|de fora|fic(?:ou|aram)|fora|fa
                       r'verdadeir[ao]s?|errad[ao]s?|cert[ao]s?|[ao]s?|e|amb[ao]s|tod[ao]s?|únic[ao]s?|mas|só|apenas|somente|considera|aceita|marca|ite(?:m|ns)|'
                       r'afirma(?:ção|ções|tiva|tivas)|assertivas?|proposi(?:ção|ções)|esquece|sem|nem|além|disso|alternativa|já|troca|n[ao]|d[ao]|como|tem|traz|'
                       r'rejeita|descarta|exclui|não|ou|se|para|por|conta|poupa|deixar|incluir|el[ae]s?|duas|dois|três|quatro|uma?|outr[ao]s?|lista|reúne|junta|'
-                      r'põe|toma|leva|contém|inteira|sequência|ordem|posição|primeir[ao]|segund[ao]|terceir[ao]|quart[ao]|quint[ao]|[IVX]+|F|\d[ªº]?)\b', re.I)
-TEM_ITEM = re.compile(r'\b(?:I{1,3}|IV|VI{0,3}|\d[ªº])(?!\w)|\b(?:primeir|segund|terceir|quart|quint)[ao]\b|\bafirma(?:tiva|ção)')
+                      r'põe|toma|leva|contém|inteira|sequência|ordem|posição|primeir[ao]|segund[ao]|terceir[ao]|quart[ao]|quint[ao]|[IVX]+|F|\d[ªº]?)(?!\w)', re.I)
+TEM_ITEM = re.compile(r'\b(?:I{1,3}|IV|VI{0,3}|\d[ªº])(?!\w)|\b[Aa]s? \d(?=[\s.,;]|$)(?! *(?:e meia|h|horas?)\b)|\b(?:primeir|segund|terceir|quart|quint)[ao]\b|\bafirma(?:tiva|ção)')
 
 
 # letra de alternativa na dica: "Na B,", "Comece pela D", "a alternativa C", "Compare C e D", "leia os pares de A"
