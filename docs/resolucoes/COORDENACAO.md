@@ -494,5 +494,5 @@ E cinco frases que cobram número difícil de guardar ou só se entendem com o t
   - `G09.4`, slide 6: diz que o carro elétrico "só ajuda de fato se" a energia for limpa; pela EPA, em geral ele já emite menos que o a gasolina.
   - `G10.5`, slide 10: "Hamas em Gaza" aparece como situação atual; melhor datar (2007).
   - `S04.1`, slide 3 e "Para levar": castas "sem mobilidade", que o gabarito da Uece 2024 (`P979a45af`) dá como falso para hoje.
-  - `B04.1`, slide 6: o texto diz "postos de checagem"; as provas (UEL 2025, PUC Minas 2023, UNEMAT 2026) dizem "pontos de checagem".
+  - `B04.1`, slide 5: o texto diz "postos de checagem"; as provas (UEL 2025, PUC Minas 2023, UNEMAT 2026) dizem "pontos de checagem".
 - As listas de slides cujo assunto não cai naquele conteúdo (7 de Biologia, 6 de Inglês, 21 de História, 29 de Geografia, 9 de Física) estão no `VARREDURAS.md`: decidam se o slide muda de lugar ou sai.
