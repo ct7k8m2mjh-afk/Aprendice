@@ -144,3 +144,22 @@ no modelo, e não piorou nada? Recuse mudança por gosto. Veja também se outro 
 ficou, inclua item novo com `"fora_do_auditor": true` e `como_deve_ficar` completo.
 Grave `<lote>.conferencia2.json`: `[{"id","campo","ok":true|false,"problema","como_deve_ficar":<completo, só se precisar de ajuste>}]`,
 um item por mudança; `ok:false` sem `como_deve_ficar` = descartar a mudança.
+
+## DICAS (teste das dicas já publicadas, 31/12)
+
+Leia antes a seção `pista` da skill `.claude/skills/resolucao-exercicios/`. Seu arquivo: `trabalho/dicas/dicas-NN.json` (id, conteúdo, letra oficial, fim do enunciado, alternativas,
+imagem da prova, dica atual).
+
+1. Para cada questão, leia o comando, as alternativas e a dica como quem NÃO sabe Português. A dica **falha** se, só com ela, a letra cai ou sobram duas. Falhas mais comuns:
+   descreve a certa; usa a palavra (ou sinônimo) que só a certa traz; aponta o que derruba uma errada; diz o que as erradas têm em comum; separa itens certos dos errados;
+   faz pergunta de resposta óbvia ou de duas opções com a resposta à vista; manda ao trecho exato que contém a palavra da certa; diz "entrega a resposta".
+   Não falha a dica que diz o conceito a lembrar, o que comparar em TODAS as alternativas ou onde olhar sem dizer o que se vai achar. Na dúvida, falha.
+2. Para cada dica que falha, escreva outra: 1 ou 2 frases curtas, úteis para esta questão (nada de "leia com atenção"), que valham igual para todas as alternativas ou itens.
+   Faça o teste de novo com a dica nova. Sem letra de alternativa, sem "print", sem termo técnico que o enunciado não traz (ou explique em poucas palavras).
+   Confira no texto da prova o que a dica cita (parágrafo, verso, quadrinho); se o fim do enunciado não bastar, abra a imagem da prova.
+3. Grave `trabalho/dicas/dicas-NN.novas.json`: lista só das que falharam, `{"id","motivo" (poucas palavras),"nova"}`. Não toque em mais nada.
+
+## DICAS2 (conferente das dicas novas)
+
+Abra `trabalho/dicas/dicas-NN.json` e `dicas-NN.novas.json`. Para cada dica nova: (a) ela passa no teste acima? (b) o que ela diz da prova é verdade (parágrafo, verso, personagem)?
+(c) ajuda de verdade e se lê bem? Grave `trabalho/dicas/dicas-NN.ok.json`: lista `{"id","ok":true}` ou `{"id","ok":false,"problema","como_deve_ficar"}`. Abra a imagem da prova quando o texto não bastar.
