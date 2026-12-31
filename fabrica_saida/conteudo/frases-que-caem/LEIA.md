@@ -2,12 +2,20 @@
 
 Critério e palavras do dono em `CRITERIO.md`. Conteúdo com menos de 10 questões no ar aceita questão de outro conteúdo do mesmo tema; com 10 ou mais, só as dele (coordenação, 31/12/2026; está no teste). Medidor: `ferramentas/revisao/frases_que_caem.py`. Trava: `app/src/testes/frasesQueCaem.test.ts`.
 
+## Seis travas da frase nova (coordenação, 31/12/2026)
+1. A frase se confere no slide e não o contradiz.
+2. Nada de regra sem exceção quando o banco tem a exceção.
+3. A pista pergunta uma coisa só.
+4. No "Para levar", uma linha não entrega a resposta da seguinte.
+5. A questão citada vale quando a frase é o motivo da alternativa certa. Em questão de "incorreta" ou "exceto", vale também quando a frase mostra que uma das afirmações é verdadeira.
+6. A pista, lida sozinha, é um rótulo ou uma pergunta inteira: não termina em verbo nem em preposição. O teste confere isso no corte que o site faz (`lacuna()`).
+
 ## Biologia, lida frase por frase (191 frases, 27 conteúdos, todas as questões de cada um)
 | | cai | cai de outro jeito | não cai |
 |---|---|---|---|
 | antes | 121 | 45 | 25 |
 
-63 frases trocadas, cada uma com questão real que a justifica; 7 ficaram, porque o slide inteiro trata do que não cai no conteúdo:
+64 frases trocadas, cada uma com questão real que a justifica; 7 ficaram, porque o slide inteiro trata do que não cai no conteúdo:
 B01.6#2, B02.4#3, B04.1#5, B04.2#4, B04.5#3, B09.1#2 e B11.3#2. Tudo em `bio.json` e, para o site, em `docs/revisao/bio/justificativas.json`.
 
 <!-- lidas -->

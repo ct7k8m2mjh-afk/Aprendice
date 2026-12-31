@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { frasesPedidas } from '../../scripts/frasesPedidas';
+import { lacuna } from '../logica/cicloRevisao';
 
 const RAIZ = join(__dirname, '..', '..', '..');
 const PASTA = join(RAIZ, 'docs', 'revisao');
@@ -19,6 +20,9 @@ type Justificativa = { frase: string; questoes?: string[]; porque?: string; font
 const PRONTAS = ['bio', 'ing', 'fis', 'his', 'geo', 'fs'];
 /** Conteúdo que também aceita questão de outro do mesmo tema: o tipo de frase (simple, complex) só cai em I03.10 (coordenação, 31/12/2026). */
 const TAMBEM: Record<string, string> = { 'I03.7': 'I03.10' };
+/** Palavra que deixa a pista pela metade: "G1, S e G2 formam:". Pista que começa por "O que", "Como", "Quem"… é pergunta inteira; "A regra que a cidadania exige:" é rótulo inteiro. */
+const PELA_METADE = /(?:^| )(?:a|ao|com|como|contra|de|do|da|e|em|para|por|pelo|pela|que|é|são|foi|tem|têm|faz|gera|exige|pede|expressa|retoma|formam?|leva|levam|digere|sofrem|garante|dificulta|valoriza|substituiu|dizem|serve|antecipa|desconfiava|desacreditar|obedece-se):$/;
+const PERGUNTA = /^(?:(?:A|Com|Contra|De|Do|Em|No|Para|Por) )?(?:o que|quem|como|onde|quando|qual) | que /i;
 const frases = frasesPedidas(PASTA);
 const antigas = ler(join(PASTA, 'frases-sem-justificativa.json')) as Record<string, string[]>;
 const materias = [...new Set(frases.map((f) => f.m))];
@@ -47,6 +51,11 @@ describe('frase pedida nos slides: só entra com questão real que a justifique'
       expect(ruins).toEqual([]);
     });
   }
+  it('frase nova: a pista que aparece ao aluno é um rótulo ou uma pergunta inteira, não uma frase cortada', () => {
+    const novas = Object.values(just).flatMap((j) => Object.entries(j)).flatMap(([sub, l]) => l.filter((x) => x.fonte).map((x) => ({ sub, frase: x.frase })));
+    const ruins = novas.map((x) => ({ ...x, pista: lacuna(x.frase)!.pista })).filter((x) => !x.pista.endsWith(':') || (PELA_METADE.test(x.pista) && !PERGUNTA.test(x.pista)));
+    expect(ruins).toEqual([]);
+  });
   it('sem sobra: justificativa e lista antiga só de frase que existe', () => {
     const tem = new Set(frases.map((f) => `${f.sub}|${f.frase}`)), pronta = new Set(frases.filter((f) => PRONTAS.includes(f.m)).map((f) => f.sub));
     expect(Object.values(just).flatMap((j) => Object.entries(j)).flatMap(([sub, l]) => l.map((x) => `${sub}|${x.frase}`)).filter((x) => !tem.has(x))).toEqual([]);
