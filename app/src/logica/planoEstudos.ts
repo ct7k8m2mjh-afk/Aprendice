@@ -105,6 +105,8 @@ export interface TarefaTema {
   sessao: number;
   /** questões do tema respondidas desde que ele entrou no plano (0 sem marco) */
   respondidas: number;
+  /** tema todo feito: as questões que "Começar" abre em branco de novo */
+  refaz?: string[];
 }
 
 /**
@@ -127,7 +129,7 @@ export function tarefaDoTema(subs: string[], questoesDe: (sub: string) => Questa
   if (marco && s) for (const sub of subs) for (const q of questoesDe(sub)) if (respostas(s.q[q.id]).some((t) => t.ts >= marco.t)) respondidas++;
   // com o tema já no plano, a sessão é a de quando ele entrou e o cartão mostra o que falta dela
   const questoes = marco && marco.n > 0 ? (respondidas >= marco.n ? marco.n : Math.max(1, Math.min(marco.n - respondidas, porFazer || marco.n))) : sessao;
-  return { destino: alvo || primeira, questoes, minutos: questoes ? minutosDe(questoes, segPorQuestao) : 0, porFazer, sessao, respondidas };
+  return { destino: alvo || primeira, questoes, minutos: questoes ? minutosDe(questoes, segPorQuestao) : 0, porFazer, sessao, respondidas, ...(alvo || !primeira ? {} : { refaz: ft.l.map((x) => x.id) }) };
 }
 
 /** Para onde vai o botão de um item do plano. Um lugar só, para trocar fácil se o dono decidir outro destino. */
