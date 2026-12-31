@@ -71,12 +71,33 @@ function medeRisco(h: HTMLElement) {
   const s = h.firstElementChild as HTMLElement | null, L = s?.getBoundingClientRect();
   if (!s || !L?.width) return;
   const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), r = document.createRange(); let parte = 1;
+  // em duas linhas, o risco fica na de baixo, embaixo do fim do texto
+  r.selectNodeContents(s);
+  const fim = [...r.getClientRects()].reduce((a, b) => (b.bottom > a.bottom + 4 || (b.bottom > a.bottom - 4 && b.right > a.right) ? b : a)), duas = h.classList.contains('fo-duas-l');
+  s.style.setProperty('--gd', duas ? ((L.right - fim.right) / L.width * 100).toFixed(1) + '%' : '0%');
   for (let n = w.nextNode(); n; n = w.nextNode()) for (const m of n.nodeValue!.matchAll(/\S+/g)) {
     r.setStart(n, m.index!); r.setEnd(n, m.index! + m[0].length);
-    const p = (L.right - r.getBoundingClientRect().left) / L.width;
+    const b = r.getBoundingClientRect(), p = ((duas ? fim.right : L.right) - b.left) / L.width;
+    if (duas && b.bottom < fim.bottom - 8) continue;
     if (p < parte && p * s.offsetWidth >= 84) parte = p;
   }
   s.style.setProperty('--gz', (parte * 100).toFixed(1) + '%');
+}
+
+/**
+ * O título cresce e nada mais muda (dono, 31/12/2026: "Eu pedi para mudar o tamanho da fonte apenas em REGRA SIMPLES DE TRES. Os outros NAO!").
+ * Ele começa ocupando as duas pautas de antes; ganha uma pauta de ar, ou a segunda linha se for comprido, só enquanto `igual()` disser que o
+ * resto da folha continua como estava. Comprido: diminui até 49; daí em diante, duas linhas. Na folha baixa, diminui até caber.
+ */
+function acertaTitulo(h: HTMLElement, Hf: number, igual: () => boolean) {
+  h.style.fontSize = ''; h.classList.remove('fo-duas-l', 'fo-justo');
+  const cabe = h.clientWidth, tem = h.scrollWidth, z = tem > cabe ? Math.max(24, Math.floor(parseFloat(getComputedStyle(h).fontSize) * cabe / tem * 2) / 2) : 0;
+  const poe = (duas: boolean, justo: boolean) => { h.classList.toggle('fo-duas-l', duas); h.classList.toggle('fo-justo', justo); h.style.fontSize = z && !duas ? z + 'px' : ''; };
+  poe(false, Hf >= 810);
+  if (Hf < 810) return;
+  igual(); // a medida de partida
+  for (const [duas, justo] of z && z < 49 ? [[true, false], [true, true], [false, false]] : [[false, false]]) { poe(duas, justo); if (igual()) return; }
+  poe(false, true);
 }
 
 export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }: {
@@ -91,12 +112,10 @@ export function Caderno({ M, esq, dir, abas, area, rotuloAbas, troca, aoClicar }
     if (!r || reduz()) return;
     r.classList.remove('fo-troca'); void r.offsetWidth; r.classList.add('fo-troca');
   }, [troca]);
-  // título comprido: a letra diminui até caber na linha
   useLayoutEffect(() => {
     raiz.current?.querySelectorAll<HTMLElement>('h1').forEach((h) => {
-      h.style.fontSize = '';
-      const cabe = h.clientWidth, tem = h.scrollWidth, cheio = parseFloat(getComputedStyle(h).fontSize);
-      if (tem > cabe) h.style.fontSize = Math.max(24, Math.floor(cheio * cabe / tem * 2) / 2) + 'px';
+      const f = h.closest<HTMLElement>('.fo-folha');
+      if (!f?.querySelector('.fo-figura')) acertaTitulo(h, Hf, () => !f || f.scrollHeight <= f.clientHeight + 1); // com desenho, quem acerta é a Figura
       medeRisco(h);
     });
     // janela baixa: se a folha da direita passa por uma ou duas linhas, os passos do exemplo cedem a sobra que têm em cima e embaixo; a letra não muda
@@ -181,12 +200,24 @@ export function Figura({ f, M, c }: { f: FigFolha; M: Mesa; /** classe a mais */
     }
     const resto = ([...fo.children] as HTMLElement[]).filter((e) => e !== fe && fe.compareDocumentPosition(e) & 4)
       .reduce((a, e) => a + e.offsetHeight + (e.classList.contains('fo-sec') ? 30 : 0), 0);
-    const livre = fo.clientHeight - fe.offsetTop - resto - 10 - pe, larga = fe.clientWidth;
-    let s = 1, H = Math.max(90, alturaDaFigura(f, livre));
-    if (M.m < 1) { // a pauta encolheu, o desenho não: na tela ele fica do tamanho de sempre, ou o maior que couber
-      const cabe = Math.floor(livre / 30) * 30, alts = f.tipo === 'svg' ? (f as FigPronta).svgs.map((x) => x.alt) : [H], ate = Math.min(larga / 668, 1.06 / M.m);
-      const servem = alts.filter((a) => a <= cabe), o = (servem.length ? servem : [Math.min(...alts)]).map((alt) => ({ alt, s: Math.max(1, Math.min(ate, cabe / alt)) })).sort((a, b) => b.s * b.alt - a.s * a.alt || b.alt - a.alt)[0]; H = o.alt; s = o.s;
+    const larga = fe.clientWidth;
+    const mede = () => {
+      const livre = fo.clientHeight - fe.offsetTop - resto - 10 - pe;
+      let s = 1, H = Math.max(90, alturaDaFigura(f, livre));
+      if (M.m < 1) { // a pauta encolheu, o desenho não: na tela ele fica do tamanho de sempre, ou o maior que couber
+        const cabe = Math.floor(livre / 30) * 30, alts = f.tipo === 'svg' ? (f as FigPronta).svgs.map((x) => x.alt) : [H], ate = Math.min(larga / 668, 1.06 / M.m);
+        const servem = alts.filter((a) => a <= cabe), o = (servem.length ? servem : [Math.min(...alts)]).map((alt) => ({ alt, s: Math.max(1, Math.min(ate, cabe / alt)) })).sort((a, b) => b.s * b.alt - a.s * a.alt || b.alt - a.alt)[0]; H = o.alt; s = o.s;
+      }
+      return { H, s, livre };
+    };
+    let o = mede();
+    const h1 = fo.querySelector<HTMLElement>('h1');
+    if (h1) {
+      let antes: typeof o | null = null; // o desenho não muda de tamanho nem passa do pé por causa do título
+      acertaTitulo(h1, M.Hf, () => { o = mede(); antes ??= o; return o.H === antes.H && Math.abs(o.s - antes.s) < 0.001 && (o.H * o.s <= o.livre || o.livre === antes.livre); });
+      o = mede(); medeRisco(h1);
     }
+    const { H, s } = o;
     const W = larga / s; setT((a) => (a && a.W === W && a.H === H && a.s === s ? a : { W, H, s }));
   }, [f, M, pe]);
   useEffect(() => {
