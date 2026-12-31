@@ -79,6 +79,17 @@ def test_dica_letra():
         assert 'dica-letra' not in tipos(res(pista=bom), q), bom
 
 
+def test_dica_suspeita():
+    """A dica não põe item nem palavra sob suspeita: o aluno acertaria sem saber a matéria (varredura de 31/12/2026)."""
+    q = {'gab': 'C', 'alts': {'A': 'I', 'B': 'II', 'C': 'III'}}
+    for ruim in ('Desconfie de "não são reconhecidas" e "imutável".', 'Desconfie das afirmativas II e III.', 'Leia I e V procurando o erro.',
+                 'Comece pela IV: a corrente do Golfo é mesmo fria?', 'Atenção às palavras "não" (IV) e "apenas" (V).'):
+        assert 'dica-suspeita' in tipos(res(pista=ruim), q), ruim
+    for bom in ('Em cada afirmativa, compare a data do fato com a data do texto.', 'O narrador começa a desconfiar em que frase?',
+                'Lembre o que cada pensador diz sobre a origem da desigualdade.'):
+        assert 'dica-suspeita' not in tipos(res(pista=bom), q), bom
+
+
 def test_fim_vazio():
     for ruim in ({'faz': 'Conclua', 'conta': 'alternativa D', 'porque': 'É a correta.'}, {'faz': 'Conclua', 'conta': '→ B', 'porque': 'A alternativa B é a correta.'},
                  {'faz': 'Conclua', 'conta': '', 'porque': 'É a alternativa C.'}):

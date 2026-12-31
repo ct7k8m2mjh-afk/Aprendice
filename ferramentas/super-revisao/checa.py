@@ -26,6 +26,8 @@ Conferências (cada uma vira um aviso com campo e motivo):
               III."): leve à letra o motivo, que está nos passos (varredura de 30/12/2026)
   dica-letra  a dica (`pista`), que aparece antes de responder, cita a letra do gabarito ("Na B, complete o quadrado..."): se a letra
               é ponto, matriz ou gráfico, pode ficar; se é alternativa, reescreva sem letra (31/12/2026)
+  dica-suspeita  a dica põe um item ou uma palavra sob suspeita ('Desconfie de "imutável"', "Procure o erro em III e V", "é mesmo
+              fria?"): o aluno acerta sem saber a matéria. Trate os itens por igual e diga o que lembrar ou comparar (31/12/2026)
   passo-raso  dois ou mais passos cujo porquê é só veredito ("Correta.", "Erradas."), ou porquês que somam menos de 60 letras
   marca-crua  "**negrito**" ou "~~itálico~~" no que o aluno vê: a resolução não interpreta a marca, e ela aparece na tela (31/12/2026)
   resp-falsa  questão que pede a INCORRETA, a EXCETO ou a que NÃO...: a `resposta` só copia a afirmação falsa, e o aluno a lê como
@@ -68,6 +70,16 @@ PAR_NA_DICA = re.compile(r'\b([A-E]) e ([A-E])\b')
 
 def dica_da_letra(pista, gab):
     return gab in {*LETRA_NA_DICA.findall(pista), *(x for par in PAR_NA_DICA.findall(pista) for x in par)}
+
+
+# item ou palavra sob suspeita na dica (varredura de 31/12/2026): 'Desconfie de "imutável"', "procure o erro em III", "é mesmo fria?"
+SUSPEITA_NA_DICA = re.compile(r'\b[Dd]esconfi\w+ d(?:[aeo]s?|e que)?\s*(?:["“\'‘]|(?:afirma\w+|ite[mn]s?|proposiç\w+|asser\w+)? ?(?:I{1,3}|IV|V|VI)\b)'
+                              r'|\b[Cc]uidado com\s+["“\'‘]|\b[Aa]tenção [àa]s? palavras? ["“\'‘(]|\b[Pp]rocur\w+ (?:nel[ae]s? )?o erro\b'
+                              r'|\b(?:é|são|foi|foram|pode|podem) mesmo\b[^.?!]*\?')
+
+
+def dica_suspeita(pista):
+    return SUSPEITA_NA_DICA.search(pista)
 
 
 def sem_motivo(t):
@@ -274,6 +286,8 @@ def checa(q, r):
     dica = str(q.get('pista') or r.get('pista') or '')   # a mesma ordem do site (telas/Questao.tsx)
     if gab and dica_da_letra(dica, gab):
         av.append(('pista', 'dica-letra', f'a dica cita a letra certa ({gab}): "{dica[:120]}"'))
+    if dica_suspeita(dica):
+        av.append(('pista', 'dica-suspeita', f'a dica aponta o que derrubar: "{dica[:160]}"'))
     porques = [re.sub(r'\W', '', str(p.get('porque') or '')) for p in r.get('passos') or []]
     if porques and (sum(map(len, porques)) < 60 or sum(len(x) <= 10 for x in porques[:-1]) >= 2):
         av.append(('passos', 'passo-raso', 'porquês que só dão o veredito ou quase vazios'))
