@@ -29,7 +29,8 @@ for (const { e } of textos) {
 }
 const nums = (t: string) => t.match(/\d+/g) || [];
 // sobras do caderno que saem de propósito (semSobrasDaPagina, 31/12/2026): AA, R A S C U N H O, "V"/"VI" antes de "Questão 46" e as
-// pernas das letras da linha cortada no pé; os números que saem com elas ("{67}", "10 / 27") aparecem na conta das numerações
+// pernas das letras da linha cortada no pé; os números que saem com elas ("{67}", "10 / 27") e o número solto no pé da questão
+// (UERJ, Fatec, página da PUC Minas e da UEL) aparecem na conta das numerações
 const semSobras = (t: string, m: string) => {
   const r = t.replace(/ ?\n ?/g, '\n').replace(/^(?:AA|R A S C U N H O)$/gm, '').replace(/^VI? (?=Questão \d{1,3}$)/gm, '').trim();
   return /^(mat|fis|qui)$/.test(m) ? r : r.replace(/\n[jpqçgy ,\n]{3,}$/, '');

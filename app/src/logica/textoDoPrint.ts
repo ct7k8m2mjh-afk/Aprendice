@@ -90,6 +90,23 @@ function semSobrasDaPagina(t: string, comNumero: boolean, materia?: string): str
   return r.replace(/\n{3,}/g, '\n\n').trim();
 }
 
+/** Número solto na última linha, depois do fim da questão (31/12/2026: a UERJ e a Fatec põem o número da questão no pé; a PUC
+ *  Minas e a UEL deixam o da página). Sai só depois de frase ou de alternativa escrita: embaixo de outro número, de fração, de letra
+ *  sem texto ("E)" / "5") ou de eixo de gráfico, fica. No simulado da prova inteira, o número do pé sobe para a primeira linha. */
+function semNumeroNoPe(t: string, n: number, comNumero: boolean, materia?: string): string {
+  const m = /^(mat|fis|qui)$/.test(materia || '') ? null : t.match(/^([\s\S]*\n)?([^\n]*\S[^\n]*)\n\s*(\d{1,3})$/);
+  if (!m) return t;
+  const corpo = (m[1] || '') + m[2], linha = m[2].trim();
+  if (PEDE_NUMERO.test(corpo) || /^\(?[A-Ea-e]\s?[).]?$/.test(linha)) return t;
+  if (n && Number(m[3]) === n) {
+    if (/^[\d\s.,–-]+$/.test(linha)) return t;
+    return comNumero && !new RegExp(`^(?:quest\\S*\\s*)?0*${n}(?!\\d)`, 'i').test(corpo) ? `${m[3]}.\n${corpo}` : corpo;
+  }
+  // número da página: só depois da última alternativa, escrita com palavra ou com algarismo romano
+  const fim = corpo.slice(corpo.search(/^\(?[Dd]\s?[).]/m));
+  return /^\(?[Dd]\s?[).]/.test(fim) && fim.length < 900 && /(?:\p{L}{3,}|\b[IVX]+(?:-[A-E])?)[)"”]?[.;]?$/u.test(linha) ? corpo : t;
+}
+
 /** a frase de cima pede um número ("responda às questões 13 e" / "14.", "para responder a QUESTÃO" / "21."): ele fica */
 const PEDE_NUMERO = /(?:^|[\s(])(?:e|a|ao|à|às|and|to|de|n[º°o]\.?|quest(?:ão|ões|oes|ao)|questions?|itens|item|textos?)$/i;
 
@@ -97,7 +114,7 @@ export function textoDoPrint(bruto: string, { numero, comNumero = false, materia
   let t = bruto.replace(/\r/g, '').replace(/[\u000e\u0010]/g, '–').replace(/[\u0000-\u0008\u000b\u000c\u000f\u0011-\u001f\u0080-\u009f]/g, ' ')   // travessão e marcas invisíveis da prova
     .replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   t = t.replace(/^.*?([A-Z]{3,}\s?\d{4})(?:\s?\1){2,}.*$/gm, '').trim();   // marca d'água da página
-  t = semSobrasDaPagina(t, comNumero, materia);
+  t = semNumeroNoPe(semSobrasDaPagina(t, comNumero, materia), Number(String(numero ?? '').match(/\d+/)?.[0]) || 0, comNumero, materia);
   t = semNumeracao(t, materia)
     .replace(/(^|[^-\wà-ÿ])([a-zà-ÿ]*f[il]) (?=[a-zà-ÿ]{2})/gi, (m, a: string, b: string) => (/^(?:wifi|bfi|safi|molefi|sci-?fi|hi-?fi)$/i.test(b) ? m : a + b))   // "confi ssão"
     .replace(/(?<!\bm)([aiu]çã) o(?![a-zà-ÿ])/g, '$1o');                           // "consolidaçã o"
@@ -147,9 +164,29 @@ export function semNumeroDaQuestao(texto: string, n: number): string {
     });
   }
   t = t.replace(new RegExp(`^${QUESTAO}\\d{1,3}[ ]*[.:)–-]?\\s+`), () => { tirou = true; return ''; });
+  if (n && !tirou) t = semNumeroNoMeio(t, n);
   // provas em que a numeração recomeça: outro número abre o texto. Se ele abre uma lista ("1 –", "2 –"), fica
   if (!tirou) t = t.replace(new RegExp(`^(\\d{1,3})(?:[ ]?[.)–-]\\s+|\\n\\s*)(?=${FRASE})`), (m, k: string) => (new RegExp(`^0*${+k + 1}\\s?[.)–-]\\s`, 'm').test(t) ? m : ''));
   return t.trim();
+}
+
+/** Texto de apoio comprido antes: o número da questão vem sozinho numa linha, entre o fim do texto (ponto, fonte, nota) e a frase
+ *  do enunciado (31/12/2026: Santa Casa, FMABC, Famerp, PUC-Rio…). Sai só quando é um número só e não faz parte de uma fila: nem o
+ *  vizinho (n − 1, n + 1) nem o passo de 5 da numeração das linhas aparecem sozinhos perto dele, e a linha de cima não é "4" nem "1". */
+function semNumeroNoMeio(t: string, n: number): string {
+  const ls = t.split('\n').map((x) => x.trim()), so = (x: string) => (/^\d{1,3}$/.test(x) ? Number(x) : -1);
+  const solto = new Set(ls.map(so)), antes = (i: number) => { let j = i - 1; while (j > 0 && !ls[j]) j--; return ls[j] || ''; };
+  const vale = ls.map((_, i) => i).filter((i) => {
+    if (i === 0 || so(ls[i]) !== n || !/^["“‘'(\[A-ZÀ-Ú]/.test(ls.slice(i + 1).find(Boolean) || '') || /^\(?[A-E]\s?[).]/.test(ls.slice(i + 1).find(Boolean) || '')) return false;
+    const cima = antes(i);
+    if (PEDE_NUMERO.test(cima)) return false;
+    if (so(cima) >= 0) return so(cima) > n + 5 && !solto.has(n + 1);     // depois da numeração das linhas ("85 / 90 / 3")
+    return /(?:[.!?:;…)\]>”"’]|\d{4})$|https?:|www\./.test(cima) && ![n - 1, n + 1, ...(n % 5 ? [] : [n - 5, n + 5])].some((k) => solto.has(k));
+  });
+  if (vale.length !== 1) return t;
+  const linhas = t.split('\n');
+  linhas.splice(vale[0], 1);
+  return linhas.join('\n');
 }
 
 /** O texto do PDF perdeu alguma coisa que só o print mostra (fração, potência, índice, símbolo, letra de figura)? */
@@ -158,6 +195,9 @@ export function textoIncompleto(bruto: string, materia?: string): boolean {
   // PDF com letra embaralhada (PUC-SP 2024: "-v0-u-|-vŊ") ou sinal de conta perdido: vem com caractere invisível no lugar
   if (/[\u0018-\u001f]/.test(bruto) || (bruto.match(/[\u0002-\u0006\u0008\u0080-\u009f]/g) || []).length >= 3) return true;
   const ls = bruto.split('\n').map((x) => x.trim()).filter(Boolean);
+  // bolinhas do gabarito soltas ("c / b / a / e / d", UFSM 2023): as alternativas perderam a letra e o texto saiu fora de ordem
+  const bolas = ls.filter((x) => /^[a-e]$/.test(x)).join('');
+  if (bolas.length === 5 && new Set(bolas).size === 5 && bolas !== 'abcde') return true;
   if (ls.slice(1).some((x) => /^[.,;:](\s|$)/.test(x))) return true;          // a frase continua depois de uma fração que sumiu
   if (/[×x·.]\s?10\s?[-–−]?\s?\d/.test(bruto)) return true;                      // potência que desceu para a linha: "2 × 10–24", "10 · 1010"
   if (!/^(mat|fis|qui)$/.test(materia || '')) return false;
