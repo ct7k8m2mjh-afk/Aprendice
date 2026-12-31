@@ -861,7 +861,8 @@ function CompletarCartao({ m, c, aoNotar }: { m: MateriaId; c: Completar; aoNota
   const inp = useRef<HTMLInputElement>(null);
   useEffect(() => { setResp(''); setVer(null); setGrafia(undefined); setNaoSei(false); setTimeout(() => inp.current?.focus(), 30); }, [c.id]);
   const [a, b] = c.frase.split('___');
-  const larg = Math.max(6, Math.min(26, c.resp.length + 3));
+  // a caixa começa igual em todas as frases e cresce com o que o aluno escreve; antes tinha o tamanho da resposta ("artéria" ou "veia"?)
+  const larg = Math.max(16, Math.min(26, resp.length + 3));
   const corrigir = (ns = false) => {
     if (!ns && !resp.trim()) { inp.current?.focus(); return; }
     const d = ns ? null : confereCompletarDet(c, resp);
@@ -873,7 +874,7 @@ function CompletarCartao({ m, c, aoNotar }: { m: MateriaId; c: Completar; aoNota
       <p className="cz-frase">
         {comFracoes(a)}
         <input ref={inp} className={'cz-in' + (ver ? (ver === 'certo' ? ' ok' : ver === 'quase' ? ' qs' : ' er') : '')} style={{ width: `${larg}ch` }}
-          value={resp} readOnly={!!ver} onChange={(e) => setResp(e.target.value)} aria-label="Palavra que falta"
+          value={resp} readOnly={!!ver} onChange={(e) => setResp(e.target.value)} aria-label="Palavra que falta" autoComplete="off" spellCheck={false}
           onKeyDown={(e) => { if (e.key === 'Enter' && !ver) { e.preventDefault(); corrigir(); } }} />
         {b !== undefined && comFracoes(b)}
       </p>
