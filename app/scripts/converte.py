@@ -299,6 +299,14 @@ def banco_antigo(m, d=None):
     # antigas; app-atual/ não se altera, a correção fica em conteudo-fonte/correcoes-enun/<m>.json ({id: {enun?, alts?, pista?}});
     # a pista entrou em 31/12/2026: três dicas antigas entregavam a letra certa; a transcrição também, para a questão só de
     # texto cujo print saiu sem o poema: ela aparece escrita, como as das provas completas
+    # a dica da questão antiga fica no banco, e o site mostra essa antes da que está na resolução: quando a super revisão
+    # refez a resolução, vale a dica refeita (31/12/2026: 115 dicas revisadas não chegavam ao aluno)
+    f_res = os.path.join(APP, 'conteudo-fonte', 'correcoes-res', m + '.json')
+    if os.path.exists(f_res):
+        corr_res = ler(f_res)
+        for q in banco:
+            if q['pista'] and (corr_res.get(q['id']) or {}).get('pista'):
+                q['pista'] = corr_res[q['id']]['pista']
     f_enun = os.path.join(APP, 'conteudo-fonte', 'correcoes-enun', m + '.json')
     if os.path.exists(f_enun):
         corr_enun = ler(f_enun)
