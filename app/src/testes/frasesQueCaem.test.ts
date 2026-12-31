@@ -17,6 +17,8 @@ type Justificativa = { frase: string; questoes?: string[]; porque?: string; font
 
 /** Matérias com todas as frases lidas: nelas não se aceita frase da lista antiga. */
 const PRONTAS = ['bio'];
+/** Conteúdo que também aceita questão de outro do mesmo tema: o tipo de frase (simple, complex) só cai em I03.10 (coordenação, 31/12/2026). */
+const TAMBEM: Record<string, string> = { 'I03.7': 'I03.10' };
 const frases = frasesPedidas(PASTA);
 const antigas = ler(join(PASTA, 'frases-sem-justificativa.json')) as Record<string, string[]>;
 const materias = [...new Set(frases.map((f) => f.m))];
@@ -35,10 +37,13 @@ describe('frase pedida nos slides: só entra com questão real que a justifique'
       }).map((f) => `${f.id}: ${f.frase}`);
       expect(faltam).toEqual([]);
     });
-  it.skipIf(!existsSync(join(RAIZ, 'app', 'public', 'conteudo', m, 'banco.json')))(`${m}: a questão citada está no ar e é do mesmo conteúdo`, () => {
+  it.skipIf(!existsSync(join(RAIZ, 'app', 'public', 'conteudo', m, 'banco.json')))(`${m}: a questão citada está no ar e é do mesmo conteúdo (ou do tema, se o conteúdo tem poucas)`, () => {
       const banco = new Map((ler(join(RAIZ, 'app', 'public', 'conteudo', m, 'banco.json')) as { id: string; sub: string; pendente?: string; retirada?: unknown }[]).map((q) => [q.id, q]));
+      // conteúdo com menos de 10 questões no ar aceita questão de outro conteúdo do mesmo tema (coordenação, 31/12/2026; I01.10 tem uma só)
+      const noAr = [...banco.values()].filter((q) => !q.pendente && !q.retirada), n = (sub: string) => noAr.filter((q) => q.sub === sub).length;
+      const vale = (q: string, sub: string) => { const x = noAr.find((y) => y.id === q); return !!x && (x.sub === sub || x.sub === TAMBEM[sub] || (n(sub) < 10 && x.sub.split('.')[0] === sub.split('.')[0])); };
       // questão pode sair do ar depois (anulada): basta uma das citadas continuar valendo
-      const ruins = Object.entries(just[m]).flatMap(([sub, l]) => l.filter((j) => !j.nao_cai && !j.questoes!.some((q) => { const x = banco.get(q); return x && !x.pendente && !x.retirada && x.sub === sub; })).map((j) => `${sub}: ${j.frase}`));
+      const ruins = Object.entries(just[m]).flatMap(([sub, l]) => l.filter((j) => !j.nao_cai && !j.questoes!.some((q) => vale(q, sub))).map((j) => `${sub}: ${j.frase}`));
       expect(ruins).toEqual([]);
     });
   }
