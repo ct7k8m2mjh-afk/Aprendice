@@ -62,7 +62,10 @@ describe('o camaleão', () => {
   it('a cor diz de quem ele fala: azul, laranja, metade de cada nos "dois juntos", e verde', () => {
     const cor = C.linha.M.map((m) => { const p = C.pose(H0, est(m.fim - 0.01).E); return p.meio === 1 ? 'os dois' : p.pele; }); expect(cor).toEqual(['verde', 'azul', 'verde', 'azul', 'laranja', 'os dois', 'verde', 'verde', 'verde', 'verde']);
   });
-  it('a boca só mexe enquanto a fala é escrita, e a alegria é só na resposta', () => { for (const t of cada(30)) { const e = est(t).E, p = C.pose(H0, e); if (p.riso) expect(e.res).toBe(1); else if (p.boca) expect(e.voz % 1, `${t} s`).toBeGreaterThan(0); } });
+  it('com o balão na tela, ele fala de boca aberta e sorrindo; só muda de boca enquanto a fala é escrita; a festa é só na resposta, e ele termina sorrindo de boca aberta', () => {
+    let a: number | null = null; for (const t of cada(30)) { const e = est(t).E, p = C.pose(H0, e), solto = e.voz % 2; if (p.riso) expect(e.res).toBe(1); if (solto > 0) expect(p.boca, `${t} s: de boca fechada com o balão na tela`).toBeGreaterThan(0); if (solto === 1 && a !== null && !p.riso && e.voz < 19) expect(p.boca, `${t} s`).toBe(1); a = p.boca; }
+    expect(C.pose(H0, C.linha.fim).boca).toBe(2);
+  });
   it.each(FOLHAS)('altura %i, escala %f, mais %i px: a língua sai reta e para a frente, com o balão fechado, e não risca nome nenhum', (H, _, extra) => {
     const ruins = new Set<string>(); let vezes = 0;
     for (const t of cada(30)) { const s = est(t), svg = C.desenho(H, s.E, extra), m = LINGUA.exec(svg); if (!m) continue; vezes++; if (aberto(s.E)) ruins.add(`${t} s: balão aberto`); const [x1, y1, x2, y2] = m.slice(1).map(Number); if (x2 < x1) ruins.add(`${t} s: a língua vai para trás`);

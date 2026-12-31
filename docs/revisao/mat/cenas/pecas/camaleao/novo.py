@@ -48,7 +48,21 @@ def cabeca(f):
     for p in ([(1085,18),(1102,40),(1112,120),(1122,190),(1112,246),(1092,250),(1088,190),(1078,100)],[(1130,38),(1160,72),(1186,150),(1200,205),(1176,214),(1152,150),(1135,90)]): L[masc(sh,curva(p+[p[0]]))&(L==ID['pele'])]=ID['faixa']
     # as escamas da bochecha
     for a,b,r in ((1090,318,13),(1112,346,13),(1086,352,13),(1108,378,11),(1084,384,11)): bola(L,a,b,r,'narina',[ID['pele']])
-    L=engrossa(L); L[~masc(sh,CORTE)]=0; return L
+    L=sorri(L,'sem-pernas' in f); L=abre(L) if 'meia' in f else L; L=engrossa(L); L[~masc(sh,CORTE)]=0; return L
+# ---------- o sorriso do retrato: o canto da boca sobe até embaixo do olho, o meio desce, a ponta sobe; nas quatro bocas
+def sorri(L,fechada):
+    yy,xx=np.mgrid[0:L.shape[0],0:L.shape[1]].astype(float); y=yy/K-TOPO; x=xx/K
+    d=np.interp(x,[1040,1090,1135,1180,1250,1330,1400,1445,1500],[0,-26,-38,-14,14,14,-2,-12,-12]); d=ndimage.gaussian_filter1d(d,14*K,axis=1); v=np.clip((y-335)/70,0,1)*np.clip((620-y)/110,0,1)
+    L=ndimage.map_coordinates(L,[np.clip(yy-d*v*K,0,L.shape[0]-1),xx],order=0)
+    if fechada: # a boca fechada é só um risco: mais grosso, para o sorriso aparecer no tamanho real
+        b=masc(L.shape,[(1100,360),(1200,400),(1330,428),(1448,415),(1448,480),(1180,520),(1100,430)]); t=ndimage.binary_dilation((L==ID['tinta'])&b,iterations=int(3.2*K)); L=L.copy(); L[t&b&(L!=0)]=ID['tinta']
+    return L
+# ---------- a boca "meia" mais aberta: no tamanho real a original virava um risco e o rosto parecia sério
+def abre(L,mais=1.4):
+    dentro=np.isin(L,[ID['boca'],ID['fundoboca'],ID['lingua']]); dentro[:int(Y(400))]=False; H,W=L.shape; xs=np.nonzero(dentro.sum(0)>6)[0]
+    topo=np.interp(np.arange(W),xs,dentro[:,xs].argmax(0)); base=np.interp(np.arange(W),xs,H-1-dentro[::-1][:,xs].argmax(0)); v=np.where(np.arange(W)<xs[0],0,base-topo)
+    topo=ndimage.gaussian_filter1d(topo,8*K); v=ndimage.gaussian_filter1d(v,12*K); v=np.maximum(v,1e-3); d=mais*np.maximum(v,.72*np.maximum.accumulate(v)); yy,xx=np.mgrid[0:H,0:W].astype(float); g=v+d # o queixo desce inteiro, até a ponta
+    y=np.where(yy<topo,yy,np.where(yy<topo+g,topo+(yy-topo)*v/g,yy-d)); return ndimage.map_coordinates(L,[np.clip(y,0,H-1),xx],order=0)
 # ---------- o corpo e a cauda, sem a cabeça e sem os restos de perna
 def corpo():
     L=rotula('bruto-novo-sem-pernas.webp'); sh=L.shape; T=ID

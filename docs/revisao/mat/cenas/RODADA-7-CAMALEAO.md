@@ -52,6 +52,8 @@ A cor nasce no olho e corre até a cauda em 0,3 s, com borda nítida e sem mistu
 
 **Regras de atuação**
 - O olho chega primeiro, a cabeça depois, o corpo por último.
+- **Rosto (31/12, revisão da coordenação):** com o balão na tela ele sorri de boca aberta, com a língua à vista; ela abre e fecha enquanto o texto entra e só fecha depois que o balão sai. Fechada, só quando ele pensa ou olha o desenho andar. O quadro final termina na boca aberta. Prova: três pessoas que não viram nada dizem "que cara ele faz?" no tamanho real, em 1440 e 1366 x 657.
+- **Resposta grande:** bloco #CFF002 com a letra escura nos dois temas. Com o risco fino do caderno, 3 de 3 viram a barra antes da resposta na tela desfocada.
 - A boca só mexe enquanto o texto está sendo escrito. Com o balão aberto, corpo e cauda ficam quietos.
 - Pisca só ao trocar de cor.
 - O balão fecha antes de a língua sair.

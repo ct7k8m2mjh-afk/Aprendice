@@ -17,9 +17,11 @@ import { monta } from './tempo.mjs';
 export const cena = 'M04.5-3';
 export const desc = 'Estrada de 300 km entre duas cidades. Um carro azul sai da esquerda a 60 km/h e um laranja sai da direita a 90 km/h. Um camaleão explica. Em 1 hora, o azul anda 60 km e o laranja, 90 km. Em t horas, 60t mais 90t é igual a 300; 150t é igual a 300; t é 300 sobre 150, que dá 2 horas. Em 2 horas eles se encontram: o azul andou 120 km e o laranja, 180 km.';
 export const alturas = [360, 330, 300];
-export const pecas = ['azul-3', 'laranja-3', 'roda', 'casas-2', 'predios-2', 'arvore-2', 'relogio-2'].map((x) => 'carros/' + x).concat(doBicho.filter((x) => !/festa-(azul|laranja)/.test(x)));
+export const pecas = ['azul-3', 'laranja-3', 'roda', 'casas-2', 'predios-2', 'arvore-2', 'relogio-2'].map((x) => 'carros/' + x).concat(doBicho.filter((x) => !/festa-(azul|laranja)|fechada-laranja/.test(x)));
 /** cena explicada pelo camaleão novo: a fala pode ter 10 palavras, em duas linhas, e a cena, até 55 s (dono, 31/12/2026: "tudo") */
 export const camaleao = true;
+/** onde o cenário termina, a partir da direita da folha: ali alinha o "Assistir de novo" */
+export const borda = 54;
 /** a língua, só ela, dispara */
 export const rapido = 36;
 const V1 = 60, V2 = 90, D = 300;
@@ -45,7 +47,7 @@ const LI = { 0: 0.6553, 1: 0.3994, 2: 0.5972, 3: 0.627, 5: 0.6138, 6: 0.6299, 8:
 /** os lugares da conta: x60 e x90 = o meio dos números; os iguais das duas linhas ficam um embaixo do outro */
 const lugares = (P) => {
   const { C, X, L1, L2, FY, TM } = P, w = (s) => largura(String(s), C), SN = C * 0.42, wt = w('t') + 1, a = X(0) - 4 + 9 * P.k, x60 = a + w(V1) / 2, t60 = a + w(V1) + 1, mais = t60 + wt + SN, x90 = mais + SN + w(V2) / 2, t90 = x90 + w(V2) / 2 + 1, ig = t90 + wt + SN, x300 = ig + SN + w(D) / 2, x150 = ig - SN - wt - w(N.junto) / 2, t150 = x150 + w(N.junto) / 2 + 1;
-  const TX = X(0) + 206 + 60 * P.k, IT = TX + wt + SN, FX = IT + SN + C * 0.84, IG = FX + C * 0.72 + SN, HX = IG + SN;
+  const TX = X(0) + 200 + 60 * P.k, IT = TX + wt + SN, FX = IT + SN + C * 0.84, IG = FX + C * 0.72 + SN, HX = IG + SN + 2;
   return { w, SN, x60, t60, mais, x90, t90, ig, x300, x150, t150, TX, IT, FX, IG, HX, base: FY + C * 0.24, cima: FY - C * 0.17, baixo: FY + C * 0.7, HB: FY + TM * 0.22 };
 };
 /** distâncias da língua: da boca até o número e da boca até a conta (elas dão a duração de cada bote) */
@@ -82,8 +84,8 @@ const GESTOS = [
   (t) => [[{ cor: 5 }, 0], ['pergunta', 0.05], ['mira', t('voz', 1).b], ['explica', t('p300').b - 0.1]],
   (t) => [[{ cor: 6 }, 0], [{ cor: 7 }, 0.3], [{ ox: -0.7, oy: 0.8, lx: 0.4, ly: 0.8, osso: 1, cabeca: 2 }, 0], [{ ox: 0.8, oy: 0.6, lx: 0.9, ly: 0.7 }, 0.75], ['pergunta', t('voz').a + 1.1], ['explica', t('soma').a - 0.15]],
   (t) => [['pergunta', 0], ['pensa', t('voz').a + 1.7]],
-  (t) => [['explica', 0.1], [{ ox: 0.2, oy: 0.1 }, t('voz', 1).a + 0.2], [{ ox: 0.95, oy: 0.75, lx: 0.9, ly: 0.8, osso: 2, cabeca: 4 }, t('res').a - 0.2], [{ risco: 1 }, t('res').b + 0.05], [{ festa: 1 }, t('res').b + 0.1], [{ festa: 0 }, t('res').b + 0.95], ['pergunta', t('res').b + 1.05]],
-  (t) => [[FRENTE, 0], ['pergunta', t('fim').b - 0.1], [{ osso: 2.4 }, t('voz', 1).b - 0.1]],
+  (t) => [['explica', 0.1], [{ ox: 0.2, oy: 0.1 }, t('voz', 1).a + 0.2], [{ ox: 0.95, oy: 0.75, lx: 0.9, ly: 0.8, osso: 2, cabeca: 4 }, t('res').a - 0.2], [{ risco: 1 }, t('res').a - 0.2], [{ festa: 1 }, t('res').b + 0.1]],
+  (t) => [[{ festa: 0 }, t('voz').b], [FRENTE, t('voz').b], ['pergunta', t('fim').b - 0.1], [{ osso: 2.4 }, t('voz', 1).b - 0.1]],
 ];
 export const linha = atua(monta(roteiro, numeros), (t, k) => GESTOS[k](t));
 
@@ -108,7 +110,7 @@ const relogio = (x, y, pe, t) => { const c = y - 18.2, p = (g, l, w) => `<line c
 /** O CAMALEÃO: o focinho está sempre no km de que ele fala */
 const CICLO = 40, C0 = 0.47, passeia = (p) => (p < 0.15 ? p * p / 0.3 : p > 0.85 ? 0.85 - (1 - p) ** 2 / 0.3 : p - 0.075) / 0.85;
 export const km = (E) => V1 * passeia(E.anda) + V1 * anda(E.t2);
-export const pose = (H, E, extra = 0) => { const P = palco(H, extra), k = km(E); return { x: P.X(k), y: P.BAR, s: 1, c: C0 + k * P.KM / CICLO, ciclo: CICLO, ...corpo(E, CORES) }; };
+export const pose = (H, E, extra = 0) => { const P = palco(H, extra), k = km(E); return { x: P.X(k), y: P.BAR, s: 1, c: C0 + k * P.KM / CICLO, ciclo: CICLO, ...corpo(E, CORES, !E.voz || [E.t1, E.t2, E.anda].some((v) => v > 0 && v < 1) || E.oy < -0.6), ...(E.voz >= 19 ? { boca: 2 } : {}) }; }; // no fim, para sorrindo de boca aberta
 
 const impresso = (x, y, s, T, cor, { a = 'middle', c = '' } = {}) => `<text class="f-t t-m t-semh${c}" style="font-size:${n1(T)}px;fill:${cor}" x="${n1(x)}" y="${n1(y)}" text-anchor="${a}">${s}</text>`;
 const cheio = (x, y, w, h, cor, resto = '', rx = 0) => `<rect class="f-est" style="fill:${cor}${resto}" x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}"${rx ? ` rx="${rx}"` : ''}/>`;
@@ -157,8 +159,10 @@ export const desenho = (H, E = linha.fim, extra = 0) => {
   n += some(some(c(tt, Q.base, 't', { a: 'start' }), Math.min(saindo(E.c60), saindo(E.c90))) + c(Q.IT, Q.base, '='), E.tq) + some(c(Q.FX, Q.base, '?'), E.tq * (1 - lim(E.f300 * 5)));
   n += some(`<line class="f-r" style="stroke:var(--cad-tinta);stroke-width:1.8" x1="${n1(Q.FX - C * 0.72)}" y1="${n1(P.FY)}" x2="${n1(Q.FX + C * 0.72)}" y2="${n1(P.FY)}"/>`, lim(E.f150 * 4 - 3)) + (E.f300 >= 1 ? c(Q.FX, Q.cima, D) : '') + (E.f150 >= 1 ? c(Q.FX, Q.baixo, N.junto) : '');
   f += (E.f300 >= 1 ? some(qd(Q.FX, Q.cima, D), 1 - lim(E.res * 4)) : '') + (E.f150 >= 1 ? some(qd(Q.FX, Q.baixo, N.junto), 1 - lim(E.res * 4)) : '');
-  const r = lim(E.res * 1.5), wh = largura(N.h + ' horas', TM); n += some(c(Q.IG, Q.base, '=') + conta(Q.HX, Q.HB, N.h, TM, { cor: 'f', a: 'start' }) + conta(Q.HX + largura(N.h + ' ', TM), Q.HB, 'horas', TM, { cor: 'f', a: 'start' }), r);
-  if (E.risco > 0) f += `<path class="f-est" style="fill:none;stroke:light-dark(#DDE52E,#3F460D);stroke-width:${n1(TM * 0.62)};stroke-linecap:butt" d="M${n1(Q.HX - 4)} ${n1(Q.HB - TM * 0.24)}Q${n1(Q.HX - 4 + (wh + 7) * 0.45 * E.risco)} ${n1(Q.HB - TM * 0.3)} ${n1(Q.HX - 4 + (wh + 7) * E.risco)} ${n1(Q.HB - TM * 0.26)}"/>`;
+  const r = lim(E.res * 1.5), wh = largura(N.h + ' horas', TM); n += some(c(Q.IG, Q.base, '='), r) + `<g style="--lv-p:#2B2722;--tinta:#2B2722;--lapis:#2B2722">` + some(conta(Q.HX, Q.HB, N.h, TM, { cor: 'l', a: 'start' }), r) + some(conta(Q.HX + largura(N.h + ' ', TM), Q.HB, 'horas', TM, { cor: 'l', a: 'start' }), Math.min(r, lim(E.risco * 3 - 2))) + '</g>';
+  // o traço de quem confere, o mesmo do caderno (--giz-r1): vai e volta embaixo da resposta
+  // a resposta: marca-texto no verde do caderno, com a letra escura nos dois temas. Com o risco fino embaixo, a barra ganhava dela na tela desfocada
+  if (E.risco > 0) f += `<rect class="f-est" x="${n1(Q.HX - 2)}" y="${n1(Q.HB - TM * 0.7)}" width="${n1((wh + 9) * E.risco)}" height="${n1(TM * 0.88)}" rx="4" style="fill:#CFF002;stroke:none"/>`;
   // na divisão, uma cópia do 300 sobe para cima do traço e uma do 150 vai para baixo. Elas passam por baixo da linha, sem tocar em nada: onde falta espaço, encolhem no caminho
   const fundo = Math.min(L2 + C * 0.8, H), curto = Math.min(C, (fundo - L2 - 3.5) / 0.7), vai = (p, s, de, ate) => {
     const q = /x="([-\d.]+)" y="([-\d.]+)"/.exec(viaja(p, { x: de, y: L2, l: 'mao' }, { x: Q.FX, y: ate, l: 'mao' }, s, { por: esquinas([[de, L2], [de, fundo], [Q.FX, fundo], [Q.FX, ate]], 9) }).split('<text')[1]); if (!q) return;

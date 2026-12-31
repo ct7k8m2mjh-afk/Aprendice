@@ -3,7 +3,7 @@
  * a hora de cada fala, a atuação (olho primeiro, depois a cabeça), a troca de cor, o balão e o bote da língua. A cena só informa o lugar, a
  * cor, a fala e o número.
  *   Fala: até 10 palavras, em duas linhas, uma por momento. É escrita em 0,9 s e fica o tempo de ler (13 letras por segundo, mais 0,2 s).
- *   Ou algo anda, ou se lê o balão, ou a conta escreve: o balão fecha antes de a língua sair, e a boca só mexe enquanto o texto é escrito.
+ *   Ou algo anda, ou se lê o balão, ou a conta escreve: o balão fecha antes de a língua sair, e a boca só mexe enquanto o texto é escrito; o resto do tempo ela sorri.
  */
 import { largura } from './nota.mjs';
 const lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, p) => a + (b - a) * p, n1 = (v) => (Math.round(v * 10) / 10).toString(), r3 = (x) => Math.round(x * 1000) / 1000, suave = (p) => p * p * (3 - 2 * p);
@@ -48,11 +48,12 @@ export const atua = (L, gestos) => {
   });
   L.fim = { ...L.fim, ...agora }; return L;
 };
-/** o que E diz do bicho, no formato de bicho.mjs. `cores` = a lista por que ele passa: 'verde', 'azul', 'laranja' ou 'meio' (cabeça laranja, cauda azul) */
-export const corpo = (E, cores) => {
-  const i = Math.floor(E.cor + 1e-9), p = E.cor - i, a = cores[i], b = cores[i + 1], pisca = p > 0 ? Math.sin(Math.PI * p) ** 2 : 0, f = (E.voz || 0) % 2, escrevendo = f > 0 && f < 1 && Math.floor(E.voz) % 2 === 0;
+/** A boca: com o balão na tela, sorri aberta e mexe enquanto o texto entra; sem balão, só fecha (`quieto`) quando ele pensa ou olha o desenho andar.
+ * O que E diz do bicho, no formato de bicho.mjs. `cores` = a lista por que ele passa: 'verde', 'azul', 'laranja' ou 'meio' (cabeça laranja, cauda azul) */
+export const corpo = (E, cores, quieto = false) => {
+  const i = Math.floor(E.cor + 1e-9), p = E.cor - i, a = cores[i], b = cores[i + 1], pisca = p > 0 ? Math.sin(Math.PI * p) ** 2 : 0, f = (E.voz || 0) % 2, falando = f > 0 && f < 1;
   const pele = a === 'meio' ? { pele: 'laranja', nova: 'azul', meio: 1 - p } : p <= 0 ? { pele: a } : b === 'meio' ? { pele: a, nova: 'azul', meio: p } : { pele: a, nova: b, tinge: p };
-  return { ...pele, fecha: a === 'meio' || b === 'meio' ? 0 : pisca, olhar: [E.ox, E.oy], longe: [E.lx, E.ly], osso: E.osso + 0.5 * E.festa, cabeca: mix(E.cabeca, -12, suave(lim(E.festa))), baixa: E.baixa, riso: E.festa >= 0.5 ? 1 : 0, boca: E.festa >= 0.5 ? 3 : escrevendo ? [1, 2, 1, 0, 2, 1, 0][Math.floor(f * 11) % 7] : 0 };
+  return { ...pele, fecha: a === 'meio' || b === 'meio' ? 0 : pisca, olhar: [E.ox, E.oy], longe: [E.lx, E.ly], osso: E.osso + 0.5 * E.festa, cabeca: mix(E.cabeca, -12, suave(lim(E.festa))), baixa: E.baixa, riso: E.festa >= 0.5 ? 1 : 0, boca: E.festa >= 0.5 ? 3 : falando ? [1, 2, 1, 2, 2, 1][Math.floor(f * 11) % 6] : f > 0 ? 1 : quieto ? 0 : 1 };
 };
 
 /* ---- O BALÃO ---- */

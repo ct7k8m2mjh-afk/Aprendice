@@ -23,7 +23,7 @@ import * as tempoMjs from './vivas/tempo.mjs';
 type Valores = Record<string, number>;
 interface Estado { k: number; fala: string; pedacos: { t: string; op: number }[]; E: Valores }
 interface Linha { M: { ini: number; fim: number; fala: string }[]; dur: number }
-interface Cena { linha: Linha; desenho: (H: number, E?: Valores, /** quanto a folha é mais larga que os 668 px da figura */ extra?: number, /** quanto a folha encolhe a figura: a letra compensa (figuras/letras.mjs) */ z?: number) => string; /** imagens da cena (figuras/ilustra.mjs) */ pecas?: string[]; /** a frase escrita dentro do desenho, no lugar da linha do pé (figuras/nota.mjs) */ nota?: (H: number, e: Estado, tela: { z: number; extra: number }) => string }
+interface Cena { linha: Linha; /** onde o cenário termina, a partir da direita da folha (unidades do desenho): o "Assistir de novo" alinha ali e só aparece quando a cena acaba */ borda?: number; desenho: (H: number, E?: Valores, /** quanto a folha é mais larga que os 668 px da figura */ extra?: number, /** quanto a folha encolhe a figura: a letra compensa (figuras/letras.mjs) */ z?: number) => string; /** imagens da cena (figuras/ilustra.mjs) */ pecas?: string[]; /** a frase escrita dentro do desenho, no lugar da linha do pé (figuras/nota.mjs) */ nota?: (H: number, e: Estado, tela: { z: number; extra: number }) => string }
 const TP = tempoMjs as {
   PASSO: number; estado: (L: Linha, t: number) => Estado;
   volta: (L: Linha, t: number) => number; avanca: (L: Linha, t: number) => number; pronto: (L: Linha, k: number) => number;
@@ -91,7 +91,7 @@ export function FiguraCena({ f, W, H, s = 1 }: { f: FigPronta; W: number; H: num
   };
   const toca = (de: number, avisa = false) => { if (!L) return; larga(); TOCADAS.add(nome); tomaVez(vez.current); mostra(de, avisa); r.anda = true; r.ant = 0; setModo('toca'); r.id = requestAnimationFrame((a) => ac.current.passo(a)); };
   /** o botão "Assistir de novo" e a barra de espaço */
-  const deNovo = () => { if (L && !parado) toca(0, true); };
+  const deNovo = () => { if (!L || parado) return; if (cena?.borda && document.activeElement !== svg.current) svg.current?.focus({ preventScroll: true }); toca(0, true); }; // o botão some: o foco vai para o desenho
   /** ‹ e ›: o momento toca de novo desde o começo; com "reduzir movimento", aparece pronto, parado */
   const momento = (d: 1 | -1) => {
     if (!L) return;
@@ -178,12 +178,12 @@ export function FiguraCena({ f, W, H, s = 1 }: { f: FigPronta; W: number; H: num
         {...(viva ? { role: 'slider', tabIndex: 0, 'aria-label': 'Passos da figura', 'aria-valuemin': 1, 'aria-valuemax': n, onPointerDown: pega, onPointerMove: leva, onPointerUp: solta, onPointerCancel: solta } : { 'aria-hidden': true })}>
         <g ref={g} transform={`translate(${(W - LARGURA_PRONTA) / 2} 0)`} />
       </svg>
-      <div className="fo-cena-pe" style={viva ? undefined : { visibility: 'hidden' }}>
+      <div className="fo-cena-pe" style={{ visibility: viva ? undefined : 'hidden', paddingRight: cena?.borda ? cena.borda * s : undefined }}>
         <p ref={frase} aria-hidden="true" style={cena?.nota ? { visibility: 'hidden' } : undefined} />
         {parado ? <>
           <button type="button" className="fo-cena-seta" onClick={() => { if (!primeiro) momento(-1); }} aria-disabled={primeiro} aria-label="Passo anterior" title="Passo anterior"><Icone nome="esquerda" tam={18} /></button>
           <button type="button" className="fo-cena-seta" onClick={() => { if (!ultimo) momento(1); }} aria-disabled={ultimo} aria-label="Próximo passo" title="Próximo passo"><Icone nome="direita" tam={18} /></button>
-        </> : <button type="button" className="fo-cena-de" onClick={() => { deNovo(); setVoltas((v) => v + 1); }}>
+        </> : <button type="button" className="fo-cena-de" style={cena?.borda && !ultimo ? { visibility: 'hidden' } : undefined} onClick={() => { deNovo(); setVoltas((v) => v + 1); }}>
           <SetaDeNovo voltas={voltas} />Assistir de novo
         </button>}
       </div>
