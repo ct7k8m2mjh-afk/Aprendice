@@ -5,7 +5,7 @@ ff=''.join(f"@font-face{{font-family:'LivroE';font-weight:{w};size-adjust:97%;as
 IT="'Inter Tight','Inter Tight Grego','Inter Tight Sinais',sans-serif"; LE="'LivroE','Inter Tight Grego','Inter Tight Sinais','Noto Sinais',serif"
 I=lambda **k:';'.join(f"{a.replace('_','-')}:{v}!important" for a,v in k.items())
 # papéis comuns às três
-TITG='.fcard-cab h1,.rm-tp h1,.lv-sum-cab h1,.in2-ing-a h1'
+TITG='.rm-tp h1,.lv-sum-cab h1,.in2-ing-a h1'
 TIT='.titulo-pag h1,.tema-cab h1,.tp-cab-txt h1,.capa-txt h1,.capa-txt h2,.grande-tit,.rg-capa-txt h1,.fl-capa-txt h1,.rv-capa h1,.rg-tit,.in2-des-cab h2,.nv-cont .tt,.s9-tit .tt,.pv-cab .tt,.sbr-b1 .sbr-tt,.sbr-topo .sbr-tt,.sbr-b2 .sbr-tt,.sbr-b4 .sbr-tt,.ne-tit'
 BLO='.sec-tit,.tp-h,.vazio h3,.mp-tit,.sbr-b3 .sbr-tt,.cor-tit,.ra-faz,.cor-trilha-faz,.teoria-resumo h3,.cor-pegadinha>b,.es-pegadinha>b,.rs-tit,.bar-cab h2,.sc-grupo legend'
 TEX='.cor-valor,.cor-valor *,.res-certa,.cartao-teoria h3'
@@ -29,5 +29,6 @@ def op(k):
     if k!='C': s+=f".lv .fo-cuid b.fo-f{{{I(font_family=IT,font_weight=800,letter_spacing='-.02em')}}}"
     if k=='C': s+=f".lv .fo-regra.fo-txt b.fo-f,.lv .fo-regra.fo-quadro.fo-txt.fo-nome tbody th,.lv .fo-regra .fo-t,.lv .fo-regra.fo-quadro.fo-txt b.fo-f *{{{I(font_family=LE,font_weight=700,letter_spacing='-.01em')}}}.lv .fo-regra.fo-txt b.fo-f,.lv .fo-regra.fo-quadro.fo-txt.fo-nome tbody th{{font-size:min(33px,var(--rt,33px))!important}}"
     if k=='C': s+=f".lv .fo-fich.fo-prio .fo-regra.fo-quadro.fo-txt.fo-nome tbody th{{{I(font_family=LE,font_weight=700,letter_spacing='-.01em')}}}.cor-valor[data-longo],.cor-valor[data-longo] *{{font-size:21px!important}}"
+    s+='@media (max-height:760px){.cor-valor,.cor-valor *{font-size:22px!important}.cor-valor[data-longo],.cor-valor[data-longo] *{font-size:18px!important}.cor-tit,.ra-faz,.cor-trilha-faz,.cor-pegadinha>b{font-size:16px!important}.cor-expl,.ra-porque{font-size:16px!important;line-height:1.5!important}}'
     open(f'op{k}.css','w').write(s)
 for k in 'ABC': op(k)
