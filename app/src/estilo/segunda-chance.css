@@ -13,6 +13,9 @@
 .sc-erros:hover u { text-decoration-thickness: 2px; }
 /* no painel da questão em texto: em cima das alternativas, sem rolar com elas */
 .q-resp.no-painel > .sc { padding: 18px 20px 14px; border-bottom: 1px solid var(--linha); }
+/* questão com imagem: a dica comprida que não cabe rola, e as letras e o "Confirmar" ficam sempre à vista */
+.q-resp.no-painel:not(.com-texto) > .sc { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+.q-resp.no-painel:not(.com-texto):has(> .sc) .q-acoes { margin-bottom: 16px; }
 /* questão com imagem, janela baixa (notebook): a folha encolhe um pouco para as letras e o "Confirmar" ficarem à vista, sem rolar */
 @media (max-height: 780px) {
   .q-resp.no-painel:not(.com-texto):has(> .sc.com-folha) .q-bolhas::before { content: none; }

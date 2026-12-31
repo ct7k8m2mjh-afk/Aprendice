@@ -113,6 +113,8 @@ export function QuestaoTela() {
   // depois da soma acima, e não durante o desenho: ali o cronômetro já seria o da questão nova, correndo, e o tempo da correção entraria no Total
   useEffect(() => { cronoRef.current = crono; });
   const telaCheia = useTelaCheia();
+  // a letra da dica e da correção já fica baixada: sem isso, na primeira questão, ela chegava depois e empurrava as letras
+  useEffect(() => { void document.fonts?.load?.('400 17px Literata').catch(() => undefined); }, []);
   useTitulo(q ? `${q.escola} ${q.ano}` : 'Questão');
 
   // a fila da revisão é fixada ao abrir (responder não muda a ordem no meio da sessão)
