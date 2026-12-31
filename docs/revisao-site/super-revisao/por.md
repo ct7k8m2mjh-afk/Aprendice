@@ -324,3 +324,8 @@ Lotes que não tinham chegado ao site (achado de 31/12, 05h30): P04.2-7, P04.2-9
 Varredura "de dicionário" como sinônimo de literal, segunda volta (31/12, SR-3): agora também em `antes` e `essencial`; 13 questões de P01 a P05 corrigidas. Fica onde a prova traz um verbete.
 Varredura "passo N" citado fora dos passos (31/12, SR-3), nas nove matérias: cerca de 60 lidas, comparadas com o passo; só a P2f0afb16 (P05.4) estava errada, corrigida no lote.
 - Print da P704392f2 (UEMA PAES 2026 q4): meia linha do texto introdutório repetida (para a coordenação).
+Varredura "comparação exige conectivo" (31/12, SR-3), nas questões de Português: a frase é falsa como regra ("parece", "é maior que" também comparam). P06.1 Pd0e4e26d e P72c63bdf vão no lote 4; conferir ao chegar em P09.4 Pd083131e e P12.5 P120d2264. "Parágrafo anterior/seguinte" na checagem: 20 lidas, sem erro à vista.
+- P63008e79 (UFU 2025 q53, A): os dois professores às cegas chegaram à oficial, com certeza média (SR-3, 31/12); a D disputa por "nova era", mas o texto fala em "capítulos" e não sustenta ruptura.
+Transcrição (31/12, SR-3): na Pf5b95e48 a E traz colado o enunciado da questão seguinte; na P28433228 a E termina com o link da imagem (para a coordenação).
+- P991f680d (P06.1, B): os dois professores às cegas chegaram à oficial, com certeza média (SR-3, 31/12); o assíndeto da C existe no trecho, e a resolução explica por que ele não é o que a C descreve.
+Varredura "antítese = opostos na mesma frase" (31/12, SR-3): os opostos podem estar em frases ou versos diferentes. Corrigidas P61ea787b (P02.3) e P811754e2 (P04.4); conferir no lote Pae8fd1b8 e Pcf2bf6a9 (P06.2). "Do dicionário" como literal: faltava a Pc937c585 (P01.2), corrigida.
