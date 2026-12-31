@@ -165,16 +165,35 @@ export function useResumos(m: MateriaId | null | undefined): Record<string, Resu
   return x;
 }
 
+/**
+ * As fontes do slide, uma por item: separa no ";" que está fora de parênteses e de colchetes, e tira o que é anotação de quem produziu ("fonte externa:",
+ * "fora do livro, conferido na lente A:", "sem base nas fichas"), que não é fonte.
+ */
+export function partesFonte(fonte: string): string[] {
+  const partes: string[] = [];
+  let nivel = 0, atual = '';
+  for (const c of fonte) {
+    if (c === '(' || c === '[') nivel++; else if (c === ')' || c === ']') nivel = Math.max(0, nivel - 1);
+    if (c === ';' && !nivel) { partes.push(atual); atual = ''; } else atual += c;
+  }
+  // parêntese que ninguém fechou: vale o corte simples, para não juntar tudo numa fonte só
+  const l = nivel ? fonte.split(';') : [...partes, atual];
+  const NOTA = /^(?:fontes? externas?|externa|(?:conferid[oa]s? )?fora dos? livros?(?:,? conferid[oa]s?(?: na lente \w)?)?(?: \([^)]*\))?)\s*:\s*/i;
+  return l.map((x) => { const t = x.trim(), f = t.replace(NOTA, ''); return f === t ? t : f.charAt(0).toUpperCase() + f.slice(1); }).filter((x) => x && !/^(?:sem base n[ao]s .*|fontes? externas?|fora dos? livros?(?: \(ver pendências\))?)$/i.test(x));
+}
+
 /** "L1-F1-C02 p. 24" → "PV Física (Poliedro), livro 1, frente 1, cap. 2, p. 24"; "FIL-L1-F1-C01 p. 11" → "PV Filosofia
- *  (Poliedro), livro 1, ..." (chaves desconhecidas ficam como estão). */
+ *  (Poliedro), livro 1, ..." (chaves desconhecidas ficam como estão). A obra só entra na parte que tem a chave do livro: antes, "PV Filosofia
+ *  (Poliedro)" saía na frente de Heidegger e do IBGE (31/12/2026). */
 export function fonteLegivel(fonte: string, obra?: string): string {
-  let usouPrefixo = false;
+  let usouPrefixo = false, temLivro = false;
   const t = fonte.replace(/\b(?:(FIL|SOC|ING|GEO|HIS)-)?L(\d+)-F(\d+)-C(\d+)\b/g, (_, pre, l, f, c) => {
     const base = `livro ${+l}, frente ${+f}, cap. ${+c}`;
+    temLivro = true;
     if (pre && OBRA_PREFIXO[pre]) { usouPrefixo = true; return `${OBRA_PREFIXO[pre]}, ${base}`; }
     return base;
   }).replace(/(cap\. \d+) (p\.)/g, '$1, $2');
-  return obra && !usouPrefixo ? `${obra}, ${t}` : t;
+  return obra && temLivro && !usouPrefixo ? `${obra}, ${t}` : t;
 }
 
 /** Tira do texto do roteiro o código de cor ("laranja #F27700" → "laranja"): o aluno vê a cor, não o código. */

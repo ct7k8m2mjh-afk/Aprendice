@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import icones_tema  # noqa: E402  (ícones de tema do dono: docs/icones/)
 import capas  # noqa: E402  (capas e ícone da matéria do dono: docs/capas/, comando 32)
 import revisao  # noqa: E402  (revisão em slides: docs/revisao/<m>/<TEMA>.json, comandos 24 e 26)
+from entrega import alternativas, entrega  # noqa: E402  (nome do conteúdo ou conceito que traz a certa, 31/12/2026)
 import resolucao_irma  # noqa: E402  (resolução da questão antiga na prova completa, 30/12/2026)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -1511,6 +1512,36 @@ def marca_caiu(m='mat'):
     return {p: sum(v) for p, v in g['caiu']['provas'].items()}
 
 
+def marca_entrega():
+    """Nome do conteúdo ou conceito que traz a alternativa certa e nenhuma outra: 'ent' na questão (scripts/entrega.py). Nas listas,
+    enquanto ela espera ser refeita, a fonte aparece no lugar (app/src/logica/escada.ts)."""
+    rel = {'lidas': 0, 'conteudo': 0, 'conceito': 0}
+    for m in MATERIAS + NOVAS:
+        arq = os.path.join(DESTINO, m, 'banco.json')
+        if not os.path.exists(arq):
+            continue
+        banco, textos = ler(arq), {}
+        for f in glob.glob(os.path.join(DESTINO, m, 'txt', '*.json')):
+            textos.update(ler(f))
+        nome = {s['id']: s['nome'] for x in ler(os.path.join(DESTINO, m, 'materia.json'))['modulos'] for s in x['subs']}
+        for q in banco:
+            q.pop('ent', None)
+            if q.get('pendente') or q.get('outraMateria') or q.get('indisponivel') or not q.get('gab'):
+                continue
+            t = textos.get(q['id']) or {}
+            alts = alternativas({**(q.get('alts') or {}), **((t.get('transcricao') or {}).get('alts') or {})}, t.get('enun') or q.get('enun'))
+            if not alts:
+                continue
+            c, k = entrega(nome.get(q['sub'], ''), alts, q['gab']), entrega(q.get('conceito'), alts, q['gab'])
+            rel['lidas'] += 1
+            rel['conteudo'] += c
+            rel['conceito'] += k
+            if c or k:
+                q['ent'] = c + 2 * k
+        gravar(arq, banco)
+    return rel
+
+
 def marca_repetidas():
     """A mesma questão em dois cadernos da mesma prova (UEA por área, Unitins caderno 1 e 2) ou repetida em outra prova: as
     cópias ganham 'rep' (o id da que fica) e o site não mostra as duas na mesma lista (semRepetidas, logica/regiao.ts).
@@ -1662,6 +1693,8 @@ def main():
     print('questões com resolução', relatorio['com_resolucao'])
     relatorio['repetidas'] = marca_repetidas()
     print('a mesma questão em outro caderno ou prova', relatorio['repetidas'])
+    relatorio['rotulo_que_entrega'] = marca_entrega()
+    print('nome do conteúdo ou conceito que traz a certa', relatorio['rotulo_que_entrega'])
     relatorio['resolucoes_das_irmas'] = resolucoes_das_irmas()
     print('resolução da questão antiga nas provas completas', relatorio['resolucoes_das_irmas']['embutidas'],
           '| fora, para conferir (relatorio.json):', len(relatorio['resolucoes_das_irmas']['fora']))

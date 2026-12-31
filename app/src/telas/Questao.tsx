@@ -428,7 +428,14 @@ function TopoTexto({ nome, nivel, n, de }: { nome: string; nivel: string; n?: nu
     const cel = matchMedia('(max-width: 700px)');
     const mede = () => {
       el.removeAttribute('data-aperto');
-      if (!cel.matches) return;
+      const barra = el.parentElement, mat = barra?.querySelector<HTMLElement>('.n');
+      barra?.removeAttribute('data-sem-materia');
+      if (!cel.matches) {
+        // computador: com o tema de nome comprido, a matéria quebrava numa coluna ao lado dele (1280 px, "Filosofia e / Sociologia"). Aí o nome da
+        // matéria sai, como já sai até 1240 px: o ícone e o menu continuam dizendo qual é (31/12/2026)
+        if (mat && nome && mat.getBoundingClientRect().height > 1.6 * (parseFloat(getComputedStyle(mat).lineHeight) || 19)) barra!.setAttribute('data-sem-materia', '');
+        return;
+      }
       const lh = parseFloat(getComputedStyle(el).lineHeight) || 16;
       const sobra = () => el.scrollHeight > el.clientHeight + 1 || el.getBoundingClientRect().height > 3 * lh + 1;
       for (const v of ['2', '1']) { if (!sobra()) break; el.setAttribute('data-aperto', v); }

@@ -9,7 +9,7 @@ import {
   confereLacuna, escolheQuestoes, fechaSessao, lacuna, linhasFixe, nivelDoAluno, novoAndamento, opcoesFormula, pedeTentativa,
   proximaVolta, revisoesVencidas, sessaoBoa, slidesDoCiclo, termos, VOLTA_DIAS,
 } from '../logica/cicloRevisao';
-import { fonteLegivel, limpaRoteiro, type TemaRevisao } from '../dados/revisao';
+import { fonteLegivel, limpaRoteiro, partesFonte, type TemaRevisao } from '../dados/revisao';
 import { passosParaMotor } from '../ui/revisao/SlideRevisao';
 import { mesclaRevs, migraEstado, VERSAO_ATUAL } from '../estado/migracao';
 import { estadoMateriaVazio, estadoVazio, type EstadoMateria, type Estado } from '../estado/tipos';
@@ -212,6 +212,8 @@ describe('ciclo de 5 tempos', () => {
     expect(fonteLegivel('L1-F1-C02 p. 24', 'PV Física (Poliedro)')).toBe('PV Física (Poliedro), livro 1, frente 1, cap. 2, p. 24');
     expect(fonteLegivel('FIL-L1-F1-C01 p. 11', '')).toBe('PV Filosofia (Poliedro), livro 1, frente 1, cap. 1, p. 11');
     expect(fonteLegivel('ING-L2-F1-C03 p. 40', '')).toBe('PV Língua Inglesa (Poliedro), livro 2, frente 1, cap. 3, p. 40');
+    // a obra só na parte que tem a chave do livro (31/12/2026)
+    expect(fonteLegivel('IBGE, Censo 2022', 'PV Sociologia (Poliedro)')).toBe('IBGE, Censo 2022');
     expect(limpaRoteiro('2. A faixa se pinta de laranja #F27700.')).toBe('A faixa se pinta de laranja.');
   });
 });
@@ -249,6 +251,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
 import { SlideRevisao } from '../ui/revisao/SlideRevisao';
 import { avisoDe, rotuloImagem } from '../ui/revisao/FotoSlide';
+import { FonteSlide } from '../ui/revisao/FonteSlide';
 import { slideDaQuestao } from '../logica/cicloRevisao';
 
 describe('auditoria rodada 1 da revisão em slides', () => {
@@ -273,6 +276,42 @@ describe('auditoria rodada 1 da revisão em slides', () => {
     expect(avisoDe(v)).toMatch(/execução/i);
     expect(rotuloImagem(v)).toBe('Pintura');
     expect(avisoDe({ tipo: 'foto', movimento: ['1. A foto aparece.'] })).toBeNull();
+  });
+  it('fonte: separa no ponto e vírgula fora de parênteses e tira a anotação de quem produziu', () => {
+    expect(partesFonte('FIL-L1-F1-C13 (O que as provas cobram; Unicentro); Britannica, ‘Kant’')).toEqual(['FIL-L1-F1-C13 (O que as provas cobram; Unicentro)', 'Britannica, ‘Kant’']);
+    expect(partesFonte('fonte externa: Heidegger, Ser e tempo (1927); fora do livro, conferido na lente A: Decreto-Lei 5.452; sem base nas fichas (ver pendências)')).toEqual(['Heidegger, Ser e tempo (1927)', 'Decreto-Lei 5.452']);
+    expect(partesFonte('van Cleave, 2.07 (LibreTexts; IBGE')).toEqual(['van Cleave, 2.07 (LibreTexts', 'IBGE']);
+  });
+  it('fonte de todos os slides: nenhuma parte com parêntese aberto, e a obra nunca na frente de outra fonte', () => {
+    const chave = /\b(?:(?:FIL|SOC|ING|GEO|HIS)-)?L\d+-F\d+-C\d+\b/;
+    for (const { t } of TEMAS) for (const [sub, l] of Object.entries(t.slides)) for (const s of l) for (const p of partesFonte(s.fonte || '')) {
+      expect(p.split('(').length, `${sub}: ${p}`).toBe(p.split(')').length);
+      if (t.obra && !chave.test(p)) expect(fonteLegivel(p, t.obra), sub).not.toContain(t.obra);
+    }
+  });
+  it('fonte à vista: nunca com parêntese aberto; quando não cabem todas, as inteiras, e o resto em "Fonte completa"', () => {
+    for (const { t } of TEMAS) for (const [sub, l] of Object.entries(t.slides)) for (const s of l) if (s.fonte) {
+      const vista = /<p>(.*?)<\/p>/.exec(renderToStaticMarkup(createElement(FonteSlide, { fonte: s.fonte, obra: t.obra })))![1].replace(/<[^>]+>/g, '');
+      expect(vista.split('(').length, `${sub}: ${vista}`).toBe(vista.split(')').length);
+      expect(vista.length, sub).toBeLessThan(150);
+    }
+  });
+  it('rótulo da imagem: o que ela é, não o que aparece nela', () => {
+    const v = (alt: string, descricao = '', autor = 'Fulano') => ({ tipo: 'foto', alt, descricao, foto: { img: 'x', autor } }) as never;
+    expect(rotuloImagem(v('Fila de homens indígenas com pintura corporal dançando no pátio', 'Foto em preto e branco do Kuarup'))).toBe('Foto');
+    expect(rotuloImagem(v('Pinturas rupestres vermelhas na Serra da Capivara', 'Foto de pinturas rupestres num paredão'))).toBe('Foto');
+    expect(rotuloImagem(v('Pintura A morte de Sócrates, de David', 'Foto da pintura A morte de Sócrates'))).toBe('Pintura');
+    expect(rotuloImagem(v('Retrato pintado de Martinho Lutero'))).toBe('Pintura');
+    expect(rotuloImagem(v('Iluminura medieval do mês de março'))).toBe('Imagem');
+    expect(rotuloImagem(v('Retrato de Juan Domingo Perón', 'Retrato oficial', 'autor desconhecido (foto oficial, 1948)'))).toBe('Foto');
+    expect(rotuloImagem(v('Imagem de satélite da mina de Carajás; em seguida, mapa da ferrovia'))).toBe('Imagem');
+    expect(rotuloImagem(v('Mapa-múndi português de 1502'))).toBe('Mapa');
+  });
+  it('"Gráfico" só no slide que mostra uma imagem', () => {
+    const t = TEMAS.find((x) => Object.values(x.t.slides).some((l) => l.some((s) => s.tipo === 'grafico' && !s.visual?.foto?.img)));
+    if (!t) return;
+    const [sub, l] = Object.entries(t.t.slides).find(([, x]) => x.some((s) => s.tipo === 'grafico' && !s.visual?.foto?.img))!, k = l.findIndex((s) => s.tipo === 'grafico' && !s.visual?.foto?.img);
+    expect(renderToStaticMarkup(createElement(SlideRevisao, { m: t.m as never, tema: t.t, sub, k, s: l[k], pos: 1, total: 1 }))).not.toContain('>Gráfico<');
   });
   it('M4: a questão errada marca o slide que fala dela, ou nenhum', () => {
     const sl = (titulo: string, texto: string) => ({ tipo: 'conceito' as const, titulo, texto });

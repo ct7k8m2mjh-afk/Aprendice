@@ -70,7 +70,8 @@ export function SlideRevisao({ m, tema, sub, k, s, pos, total, aviso, lembrou, a
   return (
     <article className={`rv-slide folha t-${s.tipo}` + (temVisual ? ' com-vis' : '')} aria-labelledby={`rv-tit-${k}`}>
       <header className="rv-cab">
-        <span className="etq cor">{NOME_TIPO[s.tipo]}</span>
+        {/* "Gráfico" só quando há imagem: o motor ainda não desenha os dos roteiros, e a etiqueta prometia o que não está na tela (31/12/2026) */}
+        {(s.tipo !== 'grafico' || temVisual) && <span className="etq cor">{NOME_TIPO[s.tipo]}</span>}
         {aviso && <span className="etq rv-aviso"><Icone nome="alvo" tam={14} />{aviso}</span>}
         <span className="rv-pos num">{pos} de {total}</span>
       </header>

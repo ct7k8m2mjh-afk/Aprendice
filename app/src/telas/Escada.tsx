@@ -205,7 +205,7 @@ export function Escada() {
                 const ult = ultimaResposta(s.q[q.id]);
                 const f = filaDe(s.q[q.id], ag);
                 // o conceito só depois de responder (não entrega a resposta antes; logica/escada.ts)
-                const tx = textoDegrau(q, !!ult);
+                const tx = textoDegrau(q, !!ult, !!f);
                 const apoio = [tx.apoio, f ? `volta ${emDias(f.vence)}` : ''].filter(Boolean).join(' · ');
                 return (
                   <li key={q.id}>
