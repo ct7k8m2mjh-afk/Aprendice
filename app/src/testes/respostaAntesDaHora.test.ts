@@ -63,10 +63,20 @@ describe('a questão nova nunca nasce corrigida', () => {
     act(() => vai('/m/mat/q/PQ1?ctx=escada')); await espera(5);
     expect(el.querySelectorAll('.alt.certa, .alt.errada')).toHaveLength(2);
   });
+  it('o tempo Total soma só o que se levou respondendo, sem a leitura da correção', async () => {
+    const el = document.createElement('div'); document.body.appendChild(el); raiz = createRoot(el);
+    await act(async () => { raiz!.render(createElement(MemoryRouter, { initialEntries: ['/m/mat/q/PQ1'] }, createElement(Routes, null, createElement(Route, { path: '/m/:m/q/:id', element: createElement(QuestaoTela) })), createElement(Espia))); });
+    await espera(20);
+    const tecla = (key: string) => act(() => { document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })); });
+    relogio += 3000; tecla('A'); tecla('Enter'); await espera();
+    relogio += 10000; act(() => vai('/m/mat/q/PQ2?ctx=escada')); await espera(5);
+    relogio += 1000; await espera(600); // o relógio da tela anda de meio em meio segundo
+    expect(el.querySelector('.crono-tot')!.textContent).toMatch(/0:04$/);
+  });
   it('nenhuma tela zera a correção num efeito, que roda depois de a questão nova ser pintada', () => {
-    for (const f of ['Questao', 'SimuladoExec', 'Treino', 'RevisaoSlides']) {
+    for (const f of ['Questao', 'SimuladoExec', 'RevisaoSlides', 'Treino']) {
       const s = readFileSync(join(__dirname, '..', 'telas', f + '.tsx'), 'utf-8');
-      for (const m of s.matchAll(/use(?:Layout)?Effect\(\(\) => \{\n([\s\S]*?)\n  \}, \[/g)) expect(/setRevelado\(/.test(m[1]), `${f}: ${m[1].slice(0, 80)}`).toBe(false);
+      for (const m of s.matchAll(/use(?:Layout)?Effect\(\(\) => \{([\s\S]*?)\}, \[/g)) expect(/setRevelado\(|setEscolha\((?:dada|r\?|feita)/.test(m[1]), `${f}: ${m[1].slice(0, 80)}`).toBe(false);
     }
   });
 });
@@ -77,6 +87,10 @@ describe('aba Teoria: o exemplo que é a própria questão espera a resposta', (
     expect(exemploDaQuestao('Real: “**mesmo que** nos custem amigos, a vida ou o sono”: **concessão**.', Q)).toBe(true);
     expect(exemploDaQuestao('Real: “soldado” e “exército” (Unesp 2024): parte e todo.', Q)).toBe(true);
     expect(exemploDaQuestao('Real: “mesmo que nos custem amigos...” → concessão.', Q)).toBe(true);
+  });
+  it('a escola do banco com o nome comprido', () => {
+    expect(exemploDaQuestao('Real: trecho que confirma (Fernando Gabeira, Santa Casa 2018).', { ...Q, escola: 'Santa Casa (FCMSCSP)', ano: '2018' })).toBe(true);
+    expect(exemploDaQuestao('Real: “veria” (Einstein 2023).', { ...Q, escola: 'Albert Einstein', ano: '2023' })).toBe(true);
   });
   it('exemplo de outra frase continua à vista', () => {
     expect(exemploDaQuestao('Criado: “Vou, mesmo que chova.” Concessão.', Q)).toBe(false);

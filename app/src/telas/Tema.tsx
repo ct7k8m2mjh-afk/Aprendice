@@ -38,14 +38,16 @@ function LinhaTexto({ t }: { t: string }) {
 /** `q`: a questão aberta ao lado, ainda sem resposta. O exemplo que é ela mesma, já resolvida, só aparece depois de responder. */
 export function CartaoTeoriaView({ c, figs, q }: { c: CartaoTeoria; figs?: Figura[]; q?: Questao }) {
   const [lupa, setLupa] = useState<{ src: string; alt: string } | null>(null);
+  const cita = (t: string) => !!q && exemploDaQuestao(t, q);
+  const caderno = c.caderno?.filter((x) => !cita(x));
   return (
     <article className="cartao-teoria">
       <h3>{comContasMarcadas(c.titulo, true)}</h3>
       {c.oque && <p>{comNegrito(c.oque, true)}</p>}
       {c.identificar && <p><b>Como reconhecer na prova. </b>{comNegrito(c.identificar.replace(/^Pistas:\s*/i, ''), true)}</p>}
-      {c.exemplo && !(q && exemploDaQuestao(c.exemplo, q)) && <p><b>Exemplo. </b>{comNegrito(c.exemplo, true)}</p>}
-      {c.caderno && c.caderno.length > 0 && (
-        <ul className="caderno">{c.caderno.map((x, i) => ehLatex(x)
+      {c.exemplo && !cita(c.exemplo) && <p><b>Exemplo. </b>{comNegrito(c.exemplo, true)}</p>}
+      {caderno && caderno.length > 0 && (
+        <ul className="caderno">{caderno.map((x, i) => ehLatex(x)
           // revisão (docs/revisao): texto na letra da interface com as fórmulas entre $…$ à mão
           ? <li key={i} className="texto com-fm"><TextoMat t={x} prosa={contaEhTexto('1 + 1', materiaDoCodigo(c.sub))} /></li>
           // a letra vem da lista inteira, não de cada linha (questão-correção 2 R9), também com linhas $…$ na lista (4ª passada T2)
@@ -53,7 +55,7 @@ export function CartaoTeoriaView({ c, figs, q }: { c: CartaoTeoria; figs?: Figur
           : cadernoComLatexEhTexto(c.caderno!, materiaDoCodigo(c.sub), ehLatex, true) || fraseLongaSemConta(x) ? <LinhaTexto key={i} t={x} />
             : <li key={i}>{comFracoes(x, false, false, true)}</li>)}</ul>
       )}
-      {c.cuidado && <p className="cuidado"><Icone nome="info" tam={16} /> <span><b>Cuidado: </b>{comNegrito(c.cuidado, true)}</span></p>}
+      {c.cuidado && !cita(c.cuidado) && <p className="cuidado"><Icone nome="info" tam={16} /> <span><b>Cuidado: </b>{comNegrito(c.cuidado, true)}</span></p>}
       {figs && figs.map((f, i) => {
         // figura com paleta própria para o escuro (Bio): uma imagem por tema, trocada pelo botão Dia/Noite (matérias-2 R3)
         const esc = figuraEscura(f.u, materiaDoCodigo(c.sub));

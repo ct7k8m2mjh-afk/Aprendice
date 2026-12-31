@@ -500,7 +500,7 @@ export function SimuladoExec() {
               <EnunciadoQuestao q={q} print={qq?.print ?? null} semFonte
                 antes={<CabQuestaoSim n={numero(sim.i)} grupo={it.m ? nomeMateria(it.m) : grupoDoItem(it)} nome={revelado ? nomeConteudoDoItem(it, q.sub, todas) : null} />}
                 acao={!direta && <button className={'q-marca' + (sim.marcadas.includes(it.id) ? ' marcado' : '')} onClick={marca} aria-pressed={sim.marcadas.includes(it.id)} aria-label="Revisar depois" title={sim.marcadas.includes(it.id) ? 'Marcada para revisar' : 'Revisar depois'}><Icone nome="bandeira" /></button>} />
-              <RespostaCartao key={q.id} q={q} escolha={escolha} aoEscolher={escolhe} revelado={revelado} riscadas={riscadas}
+              <RespostaCartao q={q} escolha={escolha} aoEscolher={escolhe} revelado={revelado} riscadas={riscadas}
                 aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={questaoEmTexto(q, qq?.print)}>
                 {escolha && !revelado && sim.modo === 'prova' && <button className="btn fantasma" onClick={() => grava(null)}>Apagar resposta</button>}
                 {sim.modo === 'treino' && !revelado ? (

@@ -149,7 +149,7 @@ export function Escada() {
             const lv = l.filter((q) => nivelDe(q.dif) === d.nivel);
             // nível sem questão da região: o botão treina o nível com as de outras regiões (nunca sem questão)
             const lvOutras = lv.length ? [] : todasRegioes.filter((q) => nivelDe(q.dif) === d.nivel);
-            const pv = lv.find((q) => !feita(s.q[q.id])) || lv[0] || lvOutras[0];
+            const pv = [...lv, ...lvOutras].find((q) => !feita(s.q[q.id])) || lv[0] || lvOutras[0];
             const fraco = d.acerto !== null && d.feitas >= 3 && d.acerto < 0.6;
             return (
               // apagado só o nível sem questão nenhuma (sem botão); o que treina com as de outras regiões fica normal, com a frase

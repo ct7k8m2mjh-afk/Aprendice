@@ -81,7 +81,7 @@ interface MateriaLeve { id: MateriaId; banco: QuestaoLeve[]; porSub: Map<string,
  * A resposta dada num simulado de prova inteira não conta aqui: a prova passa por todas as matérias, e o lugar do aluno
  * continua sendo o conteúdo que ele estava treinando.
  */
-export function ondeParouLeve(todas: MateriaLeve[], e: Estado, filtra: (l: QuestaoLeve[]) => QuestaoLeve[]): { m: MateriaId; sub: string; modulo: string; prox: string; posicao: number; total: number; refaz?: string[] } | null {
+export function ondeParouLeve(todas: MateriaLeve[], e: Estado, filtra: (l: QuestaoLeve[]) => QuestaoLeve[], naVisita: (id: string) => boolean = () => false): { m: MateriaId; sub: string; modulo: string; prox: string; posicao: number; total: number; refaz?: string[] } | null {
   const ult: { m: MateriaId; id: string; ts: number }[] = [];
   const daProva = momentosDeProva(e);
   for (const [m, s] of Object.entries(e.materias)) if (s) for (const [id, eq] of Object.entries(s.q)) {
@@ -97,8 +97,10 @@ export function ondeParouLeve(todas: MateriaLeve[], e: Estado, filtra: (l: Quest
     const f = filtra(todasRegioes);
     const escada = f.some((x) => x.id === q.id) ? f : todasRegioes;
     const s = e.materias[mc.id]!;
-    const porFazer = escada.find((x) => !feita(s.q[x.id])), prox = porFazer || q;
-    // conteúdo todo feito: "Continuar" refaz, e as respostas desta visita saem para as questões abrirem em branco
+    // conteúdo todo feito: "Continuar" refaz, na ordem: a seguinte à última que ainda não foi respondida nesta visita. Quando todas já foram,
+    // recomeça da primeira, e as respostas da visita saem para as questões abrirem em branco
+    const i = escada.findIndex((x) => x.id === q.id), volta = [...escada.slice(i + 1), ...escada.slice(0, i + 1)];
+    const porFazer = escada.find((x) => !feita(s.q[x.id])) || volta.find((x) => !naVisita(x.id)), prox = porFazer || escada[0];
     return { m: mc.id, sub: q.sub, modulo: q.modulo, prox: prox.id, posicao: escada.findIndex((x) => x.id === prox.id) + 1, total: escada.length, ...(porFazer ? {} : { refaz: escada.map((x) => x.id) }) };
   }
   return null;

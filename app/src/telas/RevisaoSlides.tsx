@@ -235,7 +235,10 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
   const t0 = useRef(Date.now());
   // tecla segurada ou Enter-Enter não pode pular a correção (igual à questão, ao treino e ao simulado)
   const feitaEm = useRef(0);
-  useEffect(() => { setEscolha(feita?.letra || null); setRiscadas(new Set()); t0.current = Date.now(); }, [q0?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // a questão nova nasce sem a letra marcada na anterior (durante o desenho, como em telas/Questao.tsx)
+  const [vista, setVista] = useState(q0?.id);
+  if (vista !== q0?.id) { setVista(q0?.id); setEscolha(feita?.letra || null); setRiscadas(new Set()); }
+  useEffect(() => { t0.current = Date.now(); }, [q0?.id]);
 
   const confirma = useCallback(() => {
     if (!q || !escolha || feita) return;
@@ -283,7 +286,7 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
       <div className={'q-grade' + (feita && fase === 3 ? ' respondida' : '')}>
         <article className="folha q-cartao">
           <EnunciadoQuestao m={m} q={q} fonteEmBaixo={emTexto} antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>} />
-          <RespostaCartao key={q.id} q={q} escolha={escolha} aoEscolher={setEscolha} revelado={!!feita} riscadas={riscadas}
+          <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={!!feita} riscadas={riscadas}
             aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
             mostrarTexto={emTexto}>
             {!feita ? (

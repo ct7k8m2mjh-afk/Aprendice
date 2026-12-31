@@ -355,6 +355,10 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
   /** no painel do computador (questão em texto, antes de responder): as alternativas rolam e as ações ficam presas embaixo */ noPainel?: boolean;
   /** em cima das alternativas, no painel: o aviso de questão já respondida e a pergunta */ antes?: ReactNode; /** entre as alternativas e as ações, sempre à vista: a dica */ depois?: ReactNode }) {
   const lista = useRef<HTMLDivElement>(null);
+  // saindo de uma questão corrigida, as letras da nova nascem de novo: sem isso, o verde e o vermelho da anterior se apagavam aos poucos em
+  // cima delas (31/12/2026). Só nesse caso: na prova sem correção, o foco do teclado continua onde estava
+  const [vez, setVez] = useState({ id: p.q.id, corrigida: p.revelado, n: 0 });
+  if (vez.id !== p.q.id || vez.corrigida !== p.revelado) setVez({ id: p.q.id, corrigida: p.revelado, n: vez.n + (vez.id !== p.q.id && vez.corrigida ? 1 : 0) });
   // no painel, alternativas compridas ganham letra e respiro um pouco menores quando só assim cabem todas à vista; se nem assim couberem,
   // ficam do tamanho normal e a lista rola. Com a dica aberta nada muda de tamanho
   useLayoutEffect(() => {
@@ -382,7 +386,7 @@ export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra 
     <div className={'q-resp' + (p.mostrarTexto ? ' com-texto' : '') + (p.noPainel ? ' no-painel' : '')}>
       <div className="q-bolhas" ref={lista}>
         {p.antes}
-        <Alternativas q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} />
+        <Alternativas key={vez.n} q={p.q} escolhida={p.escolha} aoEscolher={p.aoEscolher} revelado={p.revelado} riscadas={p.riscadas} aoRiscar={p.aoRiscar} mostrarTexto={p.mostrarTexto} />
       </div>
       {p.depois && <div className="q-dica-aberta" role="status">{p.depois}</div>}
       {children && <div className="q-acoes">{children}</div>}

@@ -181,13 +181,17 @@ describe('Continue de onde parou (índice leve)', () => {
     responde(e.materias.mat!, 'sumiu', true, AGORA);
     expect(ondeParouLeve([mat], e, (l) => l)).toMatchObject({ m: 'mat', prox: 'b' });
   });
-  it('conteúdo todo feito: diz quais questões abrem em branco de novo; com questão por fazer, nenhuma', () => {
+  it('conteúdo todo feito: segue na ordem, sem reabrir a que acabou de ser respondida', () => {
     const e = estadoVazio();
     e.materias.bio = estadoMateriaVazio();
     responde(e.materias.bio!, 'x', true, AGORA - 5000);
     expect(ondeParouLeve([bio], e, (l) => l)!.refaz).toBeUndefined();
     responde(e.materias.bio!, 'y', false, AGORA);
-    expect(ondeParouLeve([bio], e, (l) => l)).toMatchObject({ prox: 'y', refaz: ['x', 'y'] });
+    // a seguinte à última, sem esquecer nada; respondida nesta visita, ela não volta; com todas respondidas na visita, recomeça da primeira
+    const x = ondeParouLeve([bio], e, (l) => l)!;
+    expect([x.prox, x.posicao, x.refaz]).toEqual(['x', 1, undefined]);
+    expect(ondeParouLeve([bio], e, (l) => l, (id) => id === 'x')).toMatchObject({ prox: 'y' });
+    expect(ondeParouLeve([bio], e, (l) => l, () => true)).toMatchObject({ prox: 'x', refaz: ['x', 'y'] });
   });
 });
 

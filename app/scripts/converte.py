@@ -706,6 +706,9 @@ def nota_aluno(nota, prova=None):
             if m:
                 # sem a letra, o que vem antes da vírgula fica solto ("a 32, na mesma página"): só vale o trecho antes de ': '
                 k = t.rfind(': ', 0, m.start())
+                e = t.rfind(' e ', max(k, 0), m.start())
+                # "a questão 16 foi anulada e a 36 mudou de B para D": a primeira oração, inteira, fica
+                k = e if k > 0 and e > 0 and re.search(r'\bfo(?:i|ram)\b', t[k:e]) else k
                 t = t[:k] if k > 0 else ''
             m = NOTA_INTERNA.search(t)
             if m:

@@ -102,8 +102,9 @@ export function QuestaoTela() {
   // tempo total da sessão (barra da questão): soma das questões já feitas nesta tela + a atual
   const acum = useRef(0);
   const cronoRef = useRef(crono);
-  cronoRef.current = crono;
   useEffect(() => () => { acum.current += cronoRef.current.total(); }, [id]);
+  // depois da soma acima, e não durante o desenho: ali o cronômetro já seria o da questão nova, correndo, e o tempo da correção entraria no Total
+  useEffect(() => { cronoRef.current = crono; });
   const telaCheia = useTelaCheia();
   useTitulo(q ? `${q.escola} ${q.ano}` : 'Questão');
 
@@ -312,8 +313,7 @@ export function QuestaoTela() {
   );
   const dicaAberta = pista && textoPista && <div className="pista"><Icone nome="lampada" tam={18} /><p>{textoPista}</p></div>;
   const resposta = (
-    // key: sem ela, o verde e o vermelho da questão anterior se apagam aos poucos em cima das letras da nova
-    <RespostaCartao key={q.id} q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
+    <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
       aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
       mostrarTexto={altTexto} noPainel={respNoPainel}
       antes={respNoPainel ? <>{jaRespondida}{perguntaAoLado && <PerguntaNoPainel q={q} />}</> : undefined} depois={respNoPainel ? dicaAberta : undefined}>
