@@ -204,3 +204,9 @@ Anuladas pela própria banca no gabarito oficial da URCA 2027.1, de 13/11/2026: 
 ## P0ffb2963 anulada pelo Aprendice (30/12/2026)
 EMESCAM Medicina 2022/1 q21 (cetamina, Q11.4), à espera de gabarito do Aprendice: dois especialistas às cegas marcaram B, e o preliminar é C, que tem ligação
 dupla no anel que o enunciado pede saturado. Sem gabarito definitivo achado na web. Motivo em `app/conteudo-fonte/anuladas-aprendice.json`.
+
+## Alertas antigos julgados pela regra de 30/12 (coordenação, 31/12/2026)
+
+6 questões desta matéria com letra discutível foram resolvidas às cegas, só pela imagem, por professores que não viram a letra oficial
+(dois em todas as que o primeiro errou ou achou duvidosas). Ficam 2. Anuladas 4: `P68140e57`, `Pddabe029`, `Pb6da421d`, `Pb03189ad`. Motivo de cada uma em `app/conteudo-fonte/anuladas-aprendice.json`;
+vale sobre qualquer nota anterior deste arquivo que mandasse manter a oficial.

@@ -147,6 +147,12 @@ def aplica_ajustes_temas(m, materia):
         mod['nome'] = temas.get(mod['id'], mod['nome'])
         for s in mod['subs']:
             s['nome'] = conteudos.get(s['id'], s['nome'])
+    # 31/12/2026: cartão da Teoria que dizia a resposta de uma questão ("conteúdo|título" -> campos trocados)
+    faltam = dict(aj.get('cartoes', {}))
+    for mod in materia['modulos']:
+        mod['cartoes'] = [{**c, **faltam.pop(f"{c.get('sub')}|{c.get('titulo')}", {})} for c in mod.get('cartoes', [])]
+    if faltam:
+        raise SystemExit(f'{m}: cartões de Teoria que não existem (conteudo-fonte/ajustes-temas.json): {sorted(faltam)}')
     fora = set(aj.get('areas_fora', []))
     materia['areas'] = [{**a, **aj.get('areas', {}).get(a['id'], {})} for a in materia.get('areas', []) if a['id'] not in fora]
     # cada tema em uma área só (item 10): para a conversão se o ajuste deixar tema repetido
@@ -290,15 +296,32 @@ def banco_antigo(m, d=None):
     banco = [questao(q) for q in d['banco'] if (q.get('tipo') or 'prova') != 'site']
     # super revisão SR-T (03/12/2026): texto da prova (enunciado/alternativas) corrigido contra o print, para as questões
     # antigas; app-atual/ não se altera, a correção fica em conteudo-fonte/correcoes-enun/<m>.json ({id: {enun?, alts?, pista?}});
-    # a pista entrou em 31/12/2026: três dicas antigas entregavam a letra certa
+    # a pista entrou em 31/12/2026: três dicas antigas entregavam a letra certa; a transcrição também, para a questão só de
+    # texto cujo print saiu sem o poema: ela aparece escrita, como as das provas completas
     f_enun = os.path.join(APP, 'conteudo-fonte', 'correcoes-enun', m + '.json')
     if os.path.exists(f_enun):
         corr_enun = ler(f_enun)
         for q in banco:
             c = corr_enun.get(q['id'])
             if c:
-                q.update({k: v for k, v in c.items() if k in ('enun', 'alts', 'pista')})
+                q.update({k: v for k, v in c.items() if k in ('enun', 'alts', 'pista', 'transcricao')})
     return banco
+
+
+def troca_prints_corrigidos(m, prints):
+    """31/12/2026: print do protótipo que saiu sem o texto comum ou a figura de que a pergunta depende. O print refeito com o
+    recorte da própria prova fica em conteudo-fonte/prints-corrigidos/<m>/<id>.webp e entra no lugar do antigo; app-atual/ não
+    se altera. Arquivo com id que não tem print antigo é engano de nome: a conversão para."""
+    pasta = os.path.join(APP, 'conteudo-fonte', 'prints-corrigidos', m)
+    for f in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+        qid, ext = os.path.splitext(f)
+        if ext != '.webp':
+            continue
+        if qid not in prints:
+            raise SystemExit(f'prints-corrigidos/{m}/{f}: a questão {qid} não tem print antigo para trocar')
+        with open(os.path.join(pasta, f), 'rb') as arq:
+            prints[qid] = 'data:image/webp;base64,' + base64.b64encode(arq.read()).decode()
+    return prints
 
 
 def resolucoes_das_irmas(saida=None):
@@ -355,6 +378,7 @@ def converte_materia(m, amostra_ids=None):
             novo = next(q['sub'] for q in banco if q['id'] == qid)
             res_por_sub.setdefault(novo, {})[qid] = r
     res_por_sub = {k: v for k, v in res_por_sub.items() if v}
+    troca_prints_corrigidos(m, prints)
 
     # ícones: só os de tema enviados pelo dono (docs/icones/); os antigos (ic.json do protótipo) não entram no site
     icones = icones_da_materia(m)

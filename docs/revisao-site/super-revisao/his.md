@@ -350,3 +350,9 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela, salvo not
 - H02.3 (SR-7, 30/12; dois professores às cegas na letra oficial): Pf3010891 (UECE 2023.1 q28, B), P81b78b91 (Acafe 2023 q55, D; o enunciado põe a ocupação árabe da Península Ibérica no século VII, foi em 711, alerta), P65e0aa02 (UDESC 2026.2 q82, D; a D exagera o "amplo apoio popular" à iconoclastia, alerta), P313991d1 (UEMA 2021 q14, E), Pb661d6e4 (UEG 2025/1 q43, C; o mapa não se liga à resposta).
 - H02.4: P3c640aa5 (PUCPR 2025/2 q43, D; a III troca a ordem: Mvemba a Nzinga foi batizado em 1491, antes da disputa de 1506; alerta).
 - P78151718 (Unespar 2025 q38, D)
+
+## Alertas antigos julgados pela regra de 30/12 (coordenação, 31/12/2026)
+
+18 questões desta matéria com letra discutível foram resolvidas às cegas, só pela imagem, por professores que não viram a letra oficial
+(dois em todas as que o primeiro errou ou achou duvidosas). Ficam 17. Anuladas 1: `P7d45ec3a`. Motivo de cada uma em `app/conteudo-fonte/anuladas-aprendice.json`;
+vale sobre qualquer nota anterior deste arquivo que mandasse manter a oficial.
