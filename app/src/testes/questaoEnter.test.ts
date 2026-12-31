@@ -93,6 +93,19 @@ describe('Enter na correção passa as partes antes da próxima questão', () =>
     expect([t.parte(), t.el.querySelector('.resolucao')!.hasAttribute('hidden')]).toEqual(['Parte 3 de 4', false]);
     expect(t.el.querySelector('.ra')).toBe(animada); // a mesma animação, não outra do zero
   });
+  it('as bolinhas são um controle só: as setas passam as partes, sem ir à próxima questão (31/12/2026)', async () => {
+    const t = await abre();
+    t.tecla('A'); t.tecla('Enter'); await espera();
+    const fila = t.el.querySelector<HTMLElement>('.pg-fila')!;
+    expect([fila.getAttribute('role'), fila.getAttribute('aria-valuenow'), fila.getAttribute('aria-valuemax'), t.el.querySelectorAll('.pg-ponto').length]).toEqual(['slider', '1', '4', 4]);
+    fila.focus();
+    t.tecla('ArrowRight'); t.tecla('ArrowRight');
+    expect([onde, t.parte()]).toEqual(['/m/mat/q/PQ1', 'Parte 3 de 4']);
+    t.tecla('End'); t.tecla('ArrowRight'); // na última não há para onde ir
+    expect([onde, t.parte()]).toEqual(['/m/mat/q/PQ1', 'Parte 4 de 4']);
+    t.tecla('Home'); t.tecla('ArrowLeft');
+    expect([onde, t.parte()]).toEqual(['/m/mat/q/PQ1', 'Parte 1 de 4']);
+  });
   it('confirmando com o mouse, o foco não fica em "Próxima questão" e o Enter mostra a resolução', async () => {
     const t = await abre();
     act(() => { (t.el.querySelectorAll('[role="radio"]')[0] as HTMLElement).click(); });
