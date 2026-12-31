@@ -1,6 +1,6 @@
 # Frases que caem: o que o slide manda completar de memória é o que a prova cobra? (31/12/2026)
 
-Critério e palavras do dono em `CRITERIO.md`. Medidor: `ferramentas/revisao/frases_que_caem.py`. Trava: `app/src/testes/frasesQueCaem.test.ts`.
+Critério e palavras do dono em `CRITERIO.md`. Conteúdo com menos de 10 questões no ar aceita questão de outro conteúdo do mesmo tema; com 10 ou mais, só as dele (coordenação, 31/12/2026; está no teste). Medidor: `ferramentas/revisao/frases_que_caem.py`. Trava: `app/src/testes/frasesQueCaem.test.ts`.
 
 ## Biologia, lida frase por frase (191 frases, 27 conteúdos, todas as questões de cada um)
 | | cai | cai de outro jeito | não cai |
@@ -16,7 +16,8 @@ B01.6#2, B02.4#3, B04.1#5, B04.2#4, B04.5#3, B09.1#2 e B11.3#2. Tudo em `bio.jso
 | matéria | frases | cai | cai de outro jeito | não cai | trocadas | slide inteiro não cai (# conta do 0) |
 |---|---|---|---|---|---|---|
 | Biologia | 191 | 121 | 45 | 25 | 63 | B01.6#2, B02.4#3, B04.1#5, B04.2#4, B04.5#3, B09.1#2, B11.3#2 |
-| Inglês | 186 | 83 | 66 | 37 | 97 | I01.9#2, I02.1#4, I03.5#4, I04.4#3, I04.5#3, I04.6#4 |
+| Inglês | 186 | 82 | 67 | 37 | 98 | I01.9#2, I02.1#4, I03.5#4, I04.4#3, I04.5#3, I04.6#4 |
+| Física | 383 | 296 | 56 | 31 | 78 | F01.1#1, F01.1#3, F01.2#6, F03.3#4, F06.1#1, F08.1#2, F09.7#6, F10.5#3, F10.7#3 |
 
 Cada matéria tem o seu `<m>.json` (antes, nova, questões, porquê, fonte) e as lentes em `<m>/`.
 <!-- /lidas -->
