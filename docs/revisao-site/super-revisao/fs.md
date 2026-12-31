@@ -172,6 +172,8 @@ Ficam no site com a letra oficial (os dois professores chegaram a ela):
 - Citações: 86 questões com aviso do `citacoes.py`, vistas uma a uma no print; 14 corrigidas, o resto é literal ou não é citação da prova.
 - Letra solta ("a B erra"): corrigida em toda a matéria, com conferência.
 - Telas: as 1470 questões abertas e respondidas errado em 1280 e 1440 px, claro e escuro. Um passo alto demais (P8495123d), dividido em dois.
+- `checa.py`: avisos `sem-motivo` e `passo-raso` zerados nas questões no ar (98 questões, 333 textos: "Por que eu errei" agora diz o motivo de
+  cada item), com conferente separado; essas 98 e a P8495123d foram abertas de novo nas 4 combinações de tela, sem defeito.
 - Testes: tsc sem erro; vitest 2570 de 2570.
 - Limite: a rede da sessão bloqueia a maioria das páginas; os fatos conferidos na web foram vistos nos resumos da busca (anotado por fonte).
 
