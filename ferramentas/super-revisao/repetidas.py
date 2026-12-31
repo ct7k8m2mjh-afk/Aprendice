@@ -1,18 +1,15 @@
 """Procura a mesma questão publicada mais de uma vez na matéria (cadernos da mesma prova com as alternativas em outra ordem, ou
 questão que caiu em duas provas). Compara o conjunto das alternativas de texto, sem a ordem.
 Uso: python3 ferramentas/super-revisao/repetidas.py [mat]"""
-import collections, glob, json, re, sys, unicodedata
+import collections
+import glob
+import json
+import os
+import re
+import sys
 
-
-def norm(s):
-    return re.sub(r'\W+', '', unicodedata.normalize('NFD', re.sub(r'[~*]', '', str(s))).lower())
-
-
-def alternativas(t):
-    p = re.split(r'(?:^|\n)\s*\(?([A-Ea-e])\)\s+', t)
-    if len(p) < 9:
-        return None
-    return p[-10:][1::2] if len(p) >= 11 and p[-10].upper() == 'A' else p[-8:][1::2]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from repetidas_util import alternativas, norm  # noqa: E402
 
 
 tot = collections.Counter()
