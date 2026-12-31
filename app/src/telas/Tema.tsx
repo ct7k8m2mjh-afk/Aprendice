@@ -14,7 +14,8 @@ import { IcTema } from '../ui/IconeTema';
 import { CabMateria, FaixaTemas } from './Materia';
 import { comContasMarcadas, comFracoes, comNegrito, IndiceMaiusculo } from '../ui/Fracao';
 import { cadernoComLatexEhTexto, contaEhTexto, fraseLongaSemConta, materiaDoCodigo } from '../logica/fracao';
-import type { CartaoTeoria, Figura, MateriaId, Modulo } from '../dados/tipos';
+import type { CartaoTeoria, Figura, MateriaId, Modulo, Questao } from '../dados/tipos';
+import { exemploDaQuestao } from '../logica/exemploDaQuestao';
 import { esqueceRespostas } from '../logica/historico';
 import { Formula, TextoMat, ehLatex } from '../ui/Formula';
 import { pontosDaFrase } from '../logica/caderno';
@@ -34,14 +35,15 @@ function LinhaTexto({ t }: { t: string }) {
   return <li className="texto">{pontosDaFrase(t).map((p, k) => <span key={k} className="cad-ponto">{comFracoes(p)}</span>)}</li>;
 }
 
-export function CartaoTeoriaView({ c, figs }: { c: CartaoTeoria; figs?: Figura[] }) {
+/** `q`: a questão aberta ao lado, ainda sem resposta. O exemplo que é ela mesma, já resolvida, só aparece depois de responder. */
+export function CartaoTeoriaView({ c, figs, q }: { c: CartaoTeoria; figs?: Figura[]; q?: Questao }) {
   const [lupa, setLupa] = useState<{ src: string; alt: string } | null>(null);
   return (
     <article className="cartao-teoria">
       <h3>{comContasMarcadas(c.titulo, true)}</h3>
       {c.oque && <p>{comNegrito(c.oque, true)}</p>}
       {c.identificar && <p><b>Como reconhecer na prova. </b>{comNegrito(c.identificar.replace(/^Pistas:\s*/i, ''), true)}</p>}
-      {c.exemplo && <p><b>Exemplo. </b>{comNegrito(c.exemplo, true)}</p>}
+      {c.exemplo && !(q && exemploDaQuestao(c.exemplo, q)) && <p><b>Exemplo. </b>{comNegrito(c.exemplo, true)}</p>}
       {c.caderno && c.caderno.length > 0 && (
         <ul className="caderno">{c.caderno.map((x, i) => ehLatex(x)
           // revisão (docs/revisao): texto na letra da interface com as fórmulas entre $…$ à mão

@@ -9,6 +9,7 @@ import { QuestaoTela } from '../telas/Questao';
 import { opcoesFormula } from '../logica/cicloRevisao';
 import { semPares, seRespondem } from '../logica/rodadaTreino';
 import type { TemaRevisao } from '../dados/revisao';
+import { exemploDaQuestao } from '../logica/exemploDaQuestao';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -67,6 +68,20 @@ describe('a questão nova nunca nasce corrigida', () => {
       const s = readFileSync(join(__dirname, '..', 'telas', f + '.tsx'), 'utf-8');
       for (const m of s.matchAll(/use(?:Layout)?Effect\(\(\) => \{\n([\s\S]*?)\n  \}, \[/g)) expect(/setRevelado\(/.test(m[1]), `${f}: ${m[1].slice(0, 80)}`).toBe(false);
     }
+  });
+});
+
+describe('aba Teoria: o exemplo que é a própria questão espera a resposta', () => {
+  const Q = { escola: 'Unesp', ano: '2024', enun: 'Leia: “devemos dizê-las, mesmo que nos custem\namigos, a vida ou o sono”. A oração destacada exprime', alts: { A: 'causa.', B: 'condição.', C: 'concessão.' } };
+  it('trecho citado que está no enunciado, ou a prova da questão', () => {
+    expect(exemploDaQuestao('Real: “**mesmo que** nos custem amigos, a vida ou o sono”: **concessão**.', Q)).toBe(true);
+    expect(exemploDaQuestao('Real: “soldado” e “exército” (Unesp 2024): parte e todo.', Q)).toBe(true);
+    expect(exemploDaQuestao('Real: “mesmo que nos custem amigos...” → concessão.', Q)).toBe(true);
+  });
+  it('exemplo de outra frase continua à vista', () => {
+    expect(exemploDaQuestao('Criado: “Vou, mesmo que chova.” Concessão.', Q)).toBe(false);
+    expect(exemploDaQuestao('Real: “a vida” é sujeito (Unesp 2023).', Q)).toBe(false);
+    expect(exemploDaQuestao(undefined, Q)).toBe(false);
   });
 });
 
