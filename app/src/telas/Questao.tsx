@@ -300,7 +300,7 @@ export function QuestaoTela() {
   // questão em texto no computador (30/12/2026): até a resposta, as alternativas e o "Confirmar" ficam no painel da direita, que
   // estava vazio, e o texto fica à esquerda. Antes, em texto comprido, o aluno abria a questão sem ver nenhuma alternativa.
   // Depois de responder, o painel é da correção e as alternativas, com a certa e a marcada, voltam para baixo do texto.
-  // Com o print é igual: as letras e o "Confirmar" saem de baixo dele, e o print ganha essa altura (proposta `print-responder-ao-lado`)
+  // Com o print é igual: as letras e o "Confirmar" saem de baixo dele, e o print ganha essa altura (aprovado pelo dono em 31/12/2026, `print-responder-ao-lado`)
   const respNoPainel = dupla && !revelado;
   // alternativas compridas: as duas colunas ficam da mesma largura, para caberem mais delas à vista; depois da resposta elas voltam para
   // baixo do texto, e a coluna dele volta a ser a larga

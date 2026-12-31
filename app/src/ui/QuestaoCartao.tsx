@@ -226,7 +226,7 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
       const cabe = (chao - topo - baixo) * ar, alvo = Math.min(col, (esc !== 1 ? 1.05 : 1.3) * nw);
       // dono, 27/11/2026: a questão inteira tem de aparecer sem rolar. O print diminui até caber na altura da tela, até 55% da escala de
       // leitura (com 40%, até 30/12/2026, a letra ficava com 7 a 8 px; 30% com a resposta ao lado, no simulado).
-      // Com as letras no painel (proposta `print-responder-ao-lado`) sobra a altura delas: o que já cabia fica maior, e o que não cabia só
+      // Com as letras no painel (aprovado pelo dono em 31/12/2026, `print-responder-ao-lado`) sobra a altura delas: o que já cabia fica maior, e o que não cabia só
       // aparece inteiro se der para ler (60%). Ao responder, a linha de "Próxima questão" entra embaixo: o print inteiro cede só essa
       // altura e continua inteiro (até 50%), e o que rola não muda de tamanho
       const tela = `${Math.round(col)}x${innerHeight}`;
