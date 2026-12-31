@@ -323,3 +323,4 @@ Lotes que não tinham chegado ao site (achado de 31/12, 05h30): P04.2-7, P04.2-9
 - Pa2c5401c (ENEM 2021 q41, D): dois de três professores às cegas chegaram à oficial (o segundo marcou C); o terceiro avisou que tinha lembrança vaga da letra, mas a justificativa sai do texto (1º verso e fecho) e bate com Descomplica e Assaad, que publicam D; mantida com ressalva no `alerta` (SR-3, 31/12). P60da47bf (UFPR 2021 q9, B): os dois professores chegaram à oficial.
 Varredura "de dicionário" como sinônimo de literal, segunda volta (31/12, SR-3): agora também em `antes` e `essencial`; 13 questões de P01 a P05 corrigidas. Fica onde a prova traz um verbete.
 Varredura "passo N" citado fora dos passos (31/12, SR-3), nas nove matérias: cerca de 60 lidas, comparadas com o passo; só a P2f0afb16 (P05.4) estava errada, corrigida no lote.
+- Print da P704392f2 (UEMA PAES 2026 q4): meia linha do texto introdutório repetida (para a coordenação).
