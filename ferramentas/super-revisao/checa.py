@@ -79,7 +79,9 @@ SUSPEITA_NA_DICA = re.compile(r'\b[Dd]esconfi\w+ d(?:[aeo]s?|e que)?\s*(?:["“\
 
 
 def dica_suspeita(pista):
-    return SUSPEITA_NA_DICA.search(pista)
+    """A dica aponta o que derrubar? Pergunta feita a cada alternativa ("é mesmo do autor que ela cita?") trata todas por igual e pode."""
+    return any('mesmo' not in x.group(0) or not re.search(r'\bcada\b', pista[:x.start()].lower()) for x in SUSPEITA_NA_DICA.finditer(pista)
+               if 'respectivamente' not in pista[x.start():x.end() + 20])
 
 
 def sem_motivo(t):

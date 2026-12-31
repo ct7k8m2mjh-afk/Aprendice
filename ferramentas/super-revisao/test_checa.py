@@ -86,7 +86,8 @@ def test_dica_suspeita():
                  'Comece pela IV: a corrente do Golfo é mesmo fria?', 'Atenção às palavras "não" (IV) e "apenas" (V).'):
         assert 'dica-suspeita' in tipos(res(pista=ruim), q), ruim
     for bom in ('Em cada afirmativa, compare a data do fato com a data do texto.', 'O narrador começa a desconfiar em que frase?',
-                'Lembre o que cada pensador diz sobre a origem da desigualdade.'):
+                'Lembre o que cada pensador diz sobre a origem da desigualdade.',
+                'Para cada alternativa, pergunte: esse mecanismo é mesmo do autor que ela cita?'):
         assert 'dica-suspeita' not in tipos(res(pista=bom), q), bom
 
 

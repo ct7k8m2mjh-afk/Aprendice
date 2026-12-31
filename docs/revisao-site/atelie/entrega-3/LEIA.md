@@ -8,3 +8,5 @@
 Revisor independente, duas passadas: ele achou as frases com "não", a tecla segurada e o "Quase", acertados aqui. Detalhe que fica: em 1280, no slide com foto, os três botões têm larguras diferentes (129, 92 e 99 px), porque iguais não caberiam sem quebrar a palavra.
 
 Nenhuma letra, cor ou tamanho mudou.
+
+Prova do borrão (`telas/borrao-1366.jpg`), em ordem de prioridade: 1. o título; 2. a caixa com a frase certa; 3. as três notas, agora inteiras; 4. o texto de apoio. A foto pesa ao lado, como já era.

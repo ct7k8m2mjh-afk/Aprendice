@@ -44,6 +44,7 @@ Pasta de trabalho: `/home/user/Aprendice/docs/revisao-site/super-revisao/trabalh
   "possessivo de 3ª pessoa é sempre anafórico" ("sua" pode ser "de você"); "o termo retomado vem sempre antes"; coesão referencial que "só retoma" (também antecipa);
   "disso/nesse/dele é pronome" (é preposição + pronome); "aspas = discurso direto"; "definido marca o já conhecido"; "volte até o último sujeito escrito"; "que" relativo retoma "o nome imediatamente anterior" (nem sempre: prove pelo sentido);
   "o" antes de verbo "é pronome" ("o zombarem" é artigo); "'o' só retoma masculino singular" (também retoma uma ideia inteira); teste "troque por o qual" só vale com o mesmo sentido; texto que diz "associado a" virar "causa"; em "faz-se justiça", "justiça" é sujeito, não objeto. `conta` do último passo nunca vazia.
+  Função sintática: "predicativo exige verbo de ligação"; "sujeito paciente só na voz passiva"; "complemento nominal sempre tem preposição"; "adjetivo + preposição + termo é sempre complemento nominal"; "o/a só substitui objeto direto"; "tire o termo e a frase continua completa" como prova de vocativo ou aposto (adjunto também sai); "termo entre vírgulas" como definição de aposto; "o sujeito concorda com o verbo" (é o verbo que concorda com o sujeito).
 - **Conjunções, erros já vistos (31/12):** trocar "apesar de" por "embora" sem mudar o verbo; trocar "mas" por "e" como prova ("e" também pode opor); consequência
   "tem de ser efeito acabado"; comparação "exige" tão... quanto (também se faz com "como"); exemplo "pede" "por exemplo" e causa "pede" "porque" ("como" faz os dois);
   "se colado ao verbo é pronome" ("se despertamos" é conjunção); "como no início da frase é causa"; "depois de imperativo é explicativo"; "concessão pede embora/mesmo que +
@@ -152,10 +153,13 @@ imagem da prova, dica atual).
 
 1. Para cada questão, leia o comando, as alternativas e a dica como quem NÃO sabe Português. A dica **falha** se, só com ela, a letra cai ou sobram duas. Falhas mais comuns:
    descreve a certa; usa a palavra (ou sinônimo) que só a certa traz; aponta o que derruba uma errada; diz o que as erradas têm em comum; separa itens certos dos errados;
-   faz pergunta de resposta óbvia ou de duas opções com a resposta à vista; manda ao trecho exato que contém a palavra da certa; diz "entrega a resposta".
-   Não falha a dica que diz o conceito a lembrar, o que comparar em TODAS as alternativas ou onde olhar sem dizer o que se vai achar. Na dúvida, falha.
+   faz pergunta de resposta óbvia ou de duas opções com a resposta à vista; diz "entrega a resposta".
+   **Mandar ao parágrafo, ao verso ou à fala NÃO é falha** (é "onde olhar", que a regra permite), desde que a dica não diga o que se vai achar lá nem repita a palavra que só a certa traz:
+   o aluno ainda tem de ler e entender o trecho. Também não falha a dica que diz o conceito a lembrar, a primeira tarefa a fazer ou o que comparar.
+   Falha é entregar a letra a quem NÃO leu nem entendeu o texto. **Na dúvida, fica a dica atual:** a nova costuma ser mais genérica, e dica genérica não ajuda ninguém.
 2. Para cada dica que falha, escreva outra: 1 ou 2 frases curtas, úteis para esta questão (nada de "leia com atenção"), que valham igual para todas as alternativas ou itens.
-   Faça o teste de novo com a dica nova. Sem letra de alternativa, sem "print", sem termo técnico que o enunciado não traz (ou explique em poucas palavras).
+   Faça o teste de novo com a dica nova. A dica nova é tão concreta quanto a antiga (nomeia o parágrafo, a palavra, a cena ou o conceito desta questão); nada de "lembre que o comando pede a exceção" como enchimento.
+   Sem letra de alternativa, sem "print", sem termo técnico que o enunciado não traz (ou explique em poucas palavras).
    Confira no texto da prova o que a dica cita (parágrafo, verso, quadrinho); se o fim do enunciado não bastar, abra a imagem da prova.
 3. Grave `trabalho/dicas/dicas-NN.novas.json`: lista só das que falharam, `{"id","motivo" (poucas palavras),"nova"}`. Não toque em mais nada.
 
